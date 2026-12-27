@@ -1072,6 +1072,7 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
 /* the pass slip on a phone: broad and flat, the order under it stays readable */
 @media (max-width:759px){#slip:has(.keeps){width:calc(100vw - 16px);display:grid;grid-template-columns:1fr 1fr;gap:0 8px}#slip:has(.keeps)>*{grid-column:1/3}#slip:has(.keeps)>.sx{grid-area:1/2;justify-self:end;float:none}#slip:has(.keeps)>h3{grid-area:1/1}#slip:has(.keeps) .keeps{grid-template-columns:repeat(3,1fr);gap:5px}#slip:has(.keeps) .keep{padding:4px;font-size:15px;line-height:1.05}#slip:has(.keeps):has(.go~.wide)>.btn{grid-column:auto;width:100%;margin-top:6px;font-size:16px;padding:6px 4px}}
 body:not(.vg-mine) .goal.ready::after{display:none}   /* "Ready" is an invitation: only on my turn */
+#qbox .ch .btn.gift, #qbox .ch .btn.gift .g.wd, #qbox .ch .btn.gift .g.wd b { white-space: normal; min-width: 0; max-width: 100%; }
 
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
@@ -4305,7 +4306,7 @@ window.VG_MUSIC=[];
   var FEAR_TILES = 10, DREAD_SUPPLY = 19;   // Dread cards in the box (2 start in each deck); when they run out, a fear tile worth -2 instead
   var GLASS_VP = [0, 1, 2, 4, 6, 9, 12, 16, 23], NOTE_VP = [0, 0, 1, 2, 4, 6, 8, 10, 10], TOP = 8;
   // temple tiles: three prices (a coin and 2 tablets | a jewel | a compass and an arrowhead); 2 points for one, 6 for two next to each other, 11 for all three
-  var TP = [{ coin: 1, tablet: 2 }, { jewel: 1 }, { compass: 1, arrow: 1 }], sum = function () { return Object.assign.apply(null, [{}].concat([].slice.call(arguments))); };
+  var TP = [{ coin: 1, tablet: 2 }, { jewel: 1 }, { compass: 1, arrow: 1 }], sum = function () { var o = {}; [].slice.call(arguments).forEach(function (c) { for (var k in c) o[k] = (o[k] || 0) + c[k]; }); return o; };
   var tiles = function (TP) { return [{ vp: 11, cost: sum(TP[0], TP[1], TP[2]) }, { vp: 6, cost: sum(TP[0], TP[1]) }, { vp: 6, cost: sum(TP[1], TP[2]) }, { vp: 2, cost: TP[0] }, { vp: 2, cost: TP[1] }, { vp: 2, cost: TP[2] }]; }, TEMPLE = tiles(TP);
   // ---- the second side of the board: other travel signs, another climb. An idol is the price of the lost explorer; two steps frighten the magnifier. ----
   var TRACK2 = [
@@ -4340,7 +4341,10 @@ window.VG_MUSIC=[];
   var STYLES = { research: { name: 'scholar', say: 'climbs to the temple' }, explore: { name: 'explorer', say: 'finds ruins and beats guardians' }, cards: { name: 'collector', say: 'collects strong cards' }, mixed: { name: 'all-rounder', say: 'takes what is best' } };
   var signs = function (t) { return t.split('').map(function (x) { return TL[x]; }); };
   function mk(arr, t) { var o = {}; arr.forEach(function (r) { o[r[0]] = { id: r[0], t: t, name: r[1], cost: r[2], tr: signs(r[3]), vp: r[4], ops: r[5], free: !!r[6], ref: r[7] }; }); return o; }
-  var CARDS = Object.assign({}, BASIC, mk(I, 'item'), mk(A, 'art'));
+  // ---- the four single cards given away with the game (content/x2.json, x6.json)
+  var PI = [['marching-cornet', 'Marching Cornet', 4, 'sc', 2, [{ st: 'cornet', val: 2.8, face: 'skills ×3', say: 'use the silver skill of up to three waiting helpers' }], 0, 'p01'], ['pocket-shrew', 'Pocket Shrew', 1, 'cs', 1, [{ st: 'shrew', val: 1.3, face: '1 home', say: 'one of your explorers comes home from a camp' }], 0, 'p04']],
+    PA = [['listening-stones', 'Listening Stones', 3, 'p', 1, [{ st: 'spy', val: 2.5, face: 'copy a card', say: 'choose a card in another player\'s deck, use a copy of it, then that card goes on top of their deck' }], 0, 'p02'], ['spiral-antler', 'Spiral Antler', 2, 'p', 1, [pay(1), { st: 'antler', val: 1.8, face: 'beat, no gift', say: 'beat a guardian where you stand, but its gift is lost' }], 0, 'p03']];
+  var CARDS = Object.assign({}, BASIC, mk(I, 'item'), mk(A, 'art'), mk(PI, 'item'), mk(PA, 'art'));
   var GUARD = {}; GU.forEach(function (r) { GUARD[r[0]] = { id: r[0], name: r[1], cost: r[2], tr: signs(r[3]), boon: r[4], ref: r[5], use: r[6] || 0 }; });
   var SITE = {}; [S1, S2].forEach(function (S, k) { S.forEach(function (r) { SITE[r[0]] = { id: r[0], lvl: k + 1, name: r[1], rew: r[2], more: r[3] || [], ref: r[4], alt: r[5] || 0 }; }); });
   CAMP.forEach(function (c) { SITE[c.id] = { id: c.id, lvl: 0, name: c.name, rew: c.rew, use: c.use, more: [] }; });
@@ -4357,6 +4361,7 @@ window.VG_MUSIC=[];
       if (o.gr) return 'one guardian gift is ready again';
       if (o.gx) return 'turn down an unused guardian gift';
       if (o.unset) return 'remove an idol in a shrine from the game';
+      if (o.say) return o.say;
       if (o.net) return 'items you buy this round may go on top of your deck';
       if (o.rider) return 'this round a guardian gift may also change a good one step up';
       if (o.pick) return (o.pick === 'lens' ? 'one, two or all three (by 2, 4 or 7 steps climbed): ' : 'pick ' + o.pick + ': ') + o.of.map(opText).join(' / ');
@@ -4490,7 +4495,7 @@ window.VG_MUSIC=[];
     [X.s1 || [], X.s2 || []].forEach(function (S, k) { S.forEach(function (r) { SITE[r[0]] = { id: r[0], lvl: k + 1, name: r[1], rew: r[2], more: r[3] || [], ref: r[4], alt: r[5] || 0 }; }); });
     (X.idol || []).forEach(function (r) { IDOL[r[0]] = { id: r[0], name: r[1], gift: r[2] }; }); (X.help || []).forEach(function (r) { HELP[r[0]] = { id: r[0], name: r[1], job: r[2], s: r[3], g: r[4], main: !!r[5] }; });
   }
-  var VD = { kit: { g: g, pay: pay, signs: signs, c: c, tiles: tiles, add: add }, STORY: STORY, RES: RES, RNAME: RNAME, TRAVEL: TRAVEL, TNAME: TNAME, CARDS: CARDS, START_DECK: START_DECK, ITEMS: I.map(function (r) { return r[0]; }), ARTS: A.map(function (r) { return r[0]; }),
+  var VD = { kit: { g: g, pay: pay, signs: signs, c: c, tiles: tiles, add: add }, STORY: STORY, RES: RES, RNAME: RNAME, TRAVEL: TRAVEL, TNAME: TNAME, CARDS: CARDS, START_DECK: START_DECK, ITEMS: I.map(function (r) { return r[0]; }), ARTS: A.map(function (r) { return r[0]; }), PROMO: { ITEMS: PI.map(function (r) { return r[0]; }), ARTS: PA.map(function (r) { return r[0]; }) },
     GUARD: GUARD, GUARDS: GU.map(function (r) { return r[0]; }), SITE: SITE, CAMP: CAMP, CAMP2: CAMP2, SLOT1: SLOT1, SLOT2: SLOT2, DISC: DISC, S1: S1.map(function (r) { return r[0]; }), S2: S2.map(function (r) { return r[0]; }),
     IDOL: IDOL, IDOLS: ID.map(function (r) { return r[0]; }), SHRINE: SHRINE, SLOTS: SLOTS, HELP: HELP, HELPERS: AS.map(function (r) { return r[0]; }), BOARDS: BOARDS, bd: bd, TRACK: TRACK, TILES: TILES, DREAD_SUPPLY: DREAD_SUPPLY, NOTE_VP: NOTE_VP, GLASS_VP: GLASS_VP, TOP: TOP, TEMPLE: TEMPLE, TEMPLE_ARRIVE: TEMPLE_ARRIVE,
     GUARD_VP: GUARD_VP, IDOL_SLOT_VP: IDOL_SLOT_VP, IDOL_VP: IDOL_VP, ROUNDS: ROUNDS, HAND: HAND, ROW: ROW, EXPL: EXPL, START: START, RIVAL: RIVAL, RIVAL_BOLD: RIVAL_BOLD, RIVAL_FIND: RIVAL_FIND, GOALS: GOALS, FEAR_TILES: FEAR_TILES, STYLES: STYLES, siteOps: siteOps, siteText: function (S) { return opText(siteOps(S)); }, UPG: UPG, opText: opText, resText: resText };
@@ -5123,21 +5128,42 @@ window.VG_MUSIC=[];
 
 </script>
 <script>
-/* Box x1, "The lost scholar": the free story of four chapters for one player, with the pieces of the base box only. Rules read from the public rule sheet (23 Dec 2026); names, words and the story cards are ours. See STORY1-RULES.md.
+/* Box x1, "The lost scholar": the free story of four chapters for one player, with the pieces of the base box only. Rules read from the public rule sheet (23 Dec 2026); names and words are ours; the story cards do what the printed ones do (content/x1.json). See STORY1-RULES.md.
    Chapters 11 to 14 of V.SAGA: newGame({story: {ch, n, add, item, art, help}}), n = 0 to 10 how strong the crew is. State in G.z.st like the second story (tale.js), only ever replaced.
    make() wraps the hooks of tale.js: a chapter above 10 uses the new ones, or the old one where it already fits. fresh1 / options1 / alone1 / close1 / choose1 = the story between the chapters. */
 (function (root) {
   var V = (typeof module !== 'undefined' && module.exports) ? require('./tale.js') : root.VD, S5 = V.SAGA, g = V.kit.g, make0 = S5.make, HERON = 'bone-heron';
   var COINS = [4, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1], SIXES = [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], WATER = [0, 1, 2, 5, 7, 7], TOOLS = ['rope', 'hatchet', 'canteen', 'lantern', 'ropebridge', 'sling'], HOARD = { 3: 'world-seed', 4: 'vine-crown', 5: 'rain-drum' };
-  // the story cards (ours: the printed ones are not public): two choices each; the ones for the temple are one gift instead of the arrival tile
-  var D = { d: 1 }, X = { x: 1 }, F = { fear: 1 }, c = function (name, say, a, b) { return { name: name, say: say, a: a, b: b }; };
+  // the story cards: every effect and number as on the printed cards (content/x1.json, key), names and words ours. {st: ...} = an effect only the story has (N.run), say = its words
+  var op = function (st, say, more) { return Object.assign({ st: st, say: say }, more || {}); }, fear = { fear: 1 }, x1 = { x: 1 }, gr = { gr: 1 }, UPG = V.UPG;
+  var P = function (coin, compass, tablet, arrow, jewel) { return { p: g(coin, compass, tablet, arrow, jewel).g }; }, pt = function (t) { return { pt: [t] }; }, drop = function () { var L = [].slice.call(arguments); return op('discard', 'discard a card that is no Dread' + (L.length ? ', then ' + V.opText(L) : ''), { then: L }); };
+  var two = function (n, name, say, a, b) { return { key: 's1_c1_' + n, name: name, say: say, a: a, b: b }; }, one = function (ch, n, name, say, ops) { return { key: 's1_c' + ch + '_' + n, name: name, say: say, alt: ops }; };
   var CARDS = {
-    11: [c('Lost Lunch Box', 'A tin box with coins in it, and a compass that still points north.', [g(2)], [g(0, 2)]), c('Wet Map', 'The map is soaked. You can save a stone rubbing or read the back.', [g(0, 0, 1)], [D]), c('Rag Doll', 'Somebody\'s doll sits on a stump. It makes the night less dark.', [X], [g(1)]), c('Broken Spear', 'An old spear lies across the path, and under it a flat stone.', [g(0, 0, 0, 1)], [g(0, 0, 1)]),
-      c('Name in a Tree', '"Lund was here", cut into the bark, with an arrow below it.', [g(0, 1), D], [g(2)]), c('Warm Ashes', 'The camp fire is a week old. Beside it lie notes on two tablets.', [g(0, 0, 2)], [X]), c('Red Pebble', 'It glows. Something in the leaves would like to have it back.', [g(0, 0, 0, 0, 1), F], [g(2)]), c('Bird Bones', 'A ring of small bones. The cook turns round, you look closer.', [D, D], [g(0, 2)])],
-    12: { 2: [c('Forgotten Rucksack', 'Hardly used. Why would anybody leave this behind?', [g(2)], [g(0, 1), D]), c('Bandage Tin', 'Half the bandages are gone. Somebody was hurt here.', [X], [g(0, 0, 1)])], 6: [c('Cut Rope', 'The rope over the gap was cut, and not by a beast.', [g(0, 0, 0, 1)], [D, D]), c('Snake Relief', 'The wall shows a snake that eats its own tail.', [g(0, 0, 2)], [X])], 8: [c('The Gate Stands Open', 'Fresh scratches on the lock. Lund went in here.', [g(1, 0, 0, 0, 1)]), c('A Lamp Still Warm', 'You are close. Behind the gate a stair goes down.', [g(0, 0, 1, 1)])] },
-    13: [c('Lund\'s Chalk Marks', 'White arrows on the wall. Somebody counted his steps.', [X], [g(2)]), c('Bat Ceiling', 'Thousands of eyes. If you whisper, they let you pass.', [g(0, 2)], [g(0, 0, 1)]), c('The Last Door', 'It smells of rain. Behind this door is the sky.', [g(0, 0, 0, 1)], [X, X])],
-    14: { 2: [c('Tide Clock', 'A stone bowl fills drop by drop. It is a clock.', [g(2)], [g(0, 1), D]), c('Dry Shelf', 'High on a shelf lie things that never got wet.', [X], [g(0, 0, 1)])], 6: [c('Air Pocket', 'You breathe, laugh, and read the wall by lamp light.', [g(0, 0, 0, 1)], [D, D]), c('Stone Fish', 'The fish opens its mouth when you pull its fin.', [g(0, 0, 2)], [X])], 8: [c('Priest\'s Robe Room', 'Hooks for three things: a crown, a drum, a seed.', [g(1, 0, 0, 0, 1)]), c('The Dry Hall', 'Water ends at the last step, as if it were polite.', [g(0, 0, 1, 1)])] }
+    11: [
+      two('01', 'The Barter Raft', 'Traders paddle up with a raft full of crates.', [op('trade', 'swap an item of your hand for one of the stall, worth up to 2 coins more')], [fear, g(0, 0, 0, 0, 1)]),
+      two('02', 'Flattened Tents', 'Something heavy walked through this camp.', [g(1, 0, 1)], [op('cheap', 'mark a guardian on the island: beating it costs 1 compass only')]),
+      two('03', 'Cold Feet', 'One of your people wants to turn back.', [{ sw: 1 }], [g(0, 0, 0, 1)]),
+      two('04', 'Something Shines', 'A flash at the bottom of the brook.', [g(3)], [g(0, 0, 1), UPG]),
+      two('05', 'A Gift Left Behind', 'A little carved figure stands on a flat stone.', [UPG, UPG], [g(1, 1)]),
+      two('06', 'The Frog Marker', 'A stone frog points two ways.', [g(0, 1, 1)], [x1, g(0, 1)]),
+      two('07', 'A Hole in the Floor', 'Steps lead down, and a draught comes up.', [fear, g(0, 1, 0, 1)], [op('here', 'move the explorer who found this ruin to a camp and use it')]),
+      two('08', 'Quiet Water', 'The pool does not move at all.', [{ d: 1 }, g(1)], [g(0, 0, 2)]),
+      two('09', 'A Face from Home', 'Somebody you once travelled with waves from the trees.', [op('loan', 'borrow one explorer from the crew for one use')], [x1, g(0, 0, 1)]),
+      two('10', 'The Animal That Stays', 'A large beast lies in the path and yawns.', [{ use: 'g' }], [g(1), gr])],
+    12: {
+      2: [one(2, '01', 'Hot Words', 'A quarrel by the fire clears the air.', [x1]), one(2, '02', 'Follow the Shell', 'A turtle knows the dry way.', [{ d: 1 }, g(1)]), one(2, '03', 'The Calling Rock', 'A rock hums when you come near.', [fear, op('idol', 'gain 1 idol')]), one(2, '04', 'The Heap', 'Somebody buried more than rubbish here.', [{ b: 'a', o: 2 }])],
+      6: [one(2, '05', 'White Haze', 'A haze fills the cave.', [P(2)]), one(2, '06', 'Sour Faces', 'Nobody speaks on the march.', [{ tire: 1 }]), one(2, '07', 'Long Way Round', 'The path does not feel right.', [{ gx: 1 }]), one(2, '08', 'Watched', 'Something follows in the leaves.', [drop()])],
+      8: [one(2, '09', 'A Day of Drawing', 'You sit and copy the walls.', [P(0, 1), g(0, 0, 2)]), one(2, '10', 'The Stuck Door', 'Somebody has to run back for help.', [drop({ bk: 1 })]), one(2, '11', 'The Little Passage', 'A crawl space beside the gate.', [P(1, 1), g(0, 0, 0, 0, 1)]), one(2, '12', 'An Old Acquaintance', 'A shape you know stands by the pillar.', [gr])] },
+    13: [
+      one(3, '01', 'A Nook', 'A stone slides aside.', [g(1), { d: 1 }]), one(3, '02', 'Water from Above', 'Cold drops and strange scratches.', [fear, { d: 1 }, g(0, 0, 2)]), one(3, '03', 'What the Beast Left', 'You search the empty nest.', [fear, g(1, 0, 0, 1)]), one(3, '04', 'A Snake Somewhere', 'You stand very still.', [x1, g(0, 0, 1)]),
+      one(3, '05', 'The Singing Surveyor', 'Somebody sketches by candle light and hums.', [g(0, 1), op('tag', 'mark one helper: once, at any time, you may make that helper ready again')]), one(3, '06', 'Lines on the Wall', 'A rhyme tells where to look twice.', [op('twice', 'mark a camp or ruin: your next visit there counts twice')]), one(3, '07', 'The Old Bones', 'A chamber nobody has opened.', [fear, g(0, 0, 0, 1), UPG]), one(3, '08', 'A Soft Growl', 'This beast only wants company.', [x1, g(2)])],
+    14: {
+      2: [one(4, '01', 'The Brook Climbs', 'Time to pack and hurry.', [{ d: 1 }, g(0, 1)]), one(4, '02', 'The Last Dry Room', 'One camp can still be reached.', [{ act: 1, l: 0 }]), one(4, '03', 'Marks Overhead', 'The ceiling is a lesson.', [g(0, 1), UPG]), one(4, '04', 'Something in the Pack', 'What is this at the very bottom?', [op('one', 'turn up items until one costs 1 coin and take it into your hand')])],
+      6: [one(4, '05', 'Fin or Feather', 'Two carvings, one lever.', [P(0, 1)]), one(4, '06', 'Niche Figures', 'The statues look hungry.', [P(0, 0, 1)]), one(4, '07', 'The Greedy Question', 'Pay well and the wall pays back.', [P(0, 0, 0, 0, 1), g(0, 0, 0, 1)]), one(4, '08', 'A Doubtful Channel', 'Only a boat would get through.', [pt('ship')])],
+      8: [one(4, '09', 'Into the Light', 'A friend shows you how it is done.', [op('own', 'use the silver skill of one of your helpers')]), one(4, '10', 'You Trip', 'Your foot finds what your eyes missed.', [pt('boot'), g(0, 0, 0, 1)]), one(4, '11', 'Letters over the Door', 'The words ask for wings.', [pt('plane'), { off: 1 }]), one(4, '12', 'A Bet on a Watch', 'One coin says you are too tired.', [P(1), { rf: 1 }])] }
   };
+  // the cards that only tell something (no choice, no gain)
+  var SPECIAL = { s1_c1_11: { name: 'The Bird with a Book', say: 'The Bone Heron gives way to 3 tablets only. Then it is yours, and the journal comes into your hand.' }, s1_c2_13: { name: 'One of Their Own', say: 'One of Lund\'s people joins you, tired. The deep ruins are open to you now.' }, s1_c3_09: { name: 'Sun on Your Face', say: 'The tunnel ends in daylight.' }, s1_c4_13: { name: 'The Other Friend', say: 'Lund\'s friend is alive!' }, s1_c4_14: { name: 'The Keepers Wake', say: 'Three treasures lie in the temple, and their keepers stir.' } };
   var CH = {
     11: { side: 1, title: 'The Heron\'s Diary', goal: 'Reach the Bone Heron with your magnifier and beat it.', intro: 'Professor Lund sailed here a year ago and never came back. Behind the beach lies his plane. A huge stone heron flies off with a book in its beak.',
       rules: ['Each ruin near the shore holds a story marker. Find the ruin: pick 1 of 2 places, read a story card, then put the marker beside a step of the climb.', 'Your markers may only enter steps that have a story marker. Step 6 has one from the start, the temple needs one too.', 'The Bone Heron sits on the right stone of step 6. Beat it there with 3 tablets, no other way. Nobody passes before.', 'The deep ruins stay closed and there are no idols.', 'Pay 5 coins at any time for the plane at the wreck: it comes into your hand and the camp is free again.'],
@@ -5147,11 +5173,12 @@ window.VG_MUSIC=[];
       win: 'You found one of Lund\'s people alive, and you stand in the temple first. On the floor somebody has opened a door. It leads down.', loss: 'The temple was not yours today. The trail is still there.' },
     13: { side: 1, title: 'The Tunnel of Terror', goal: 'Clear all three tunnels and take a temple tile worth 11.', intro: 'Tunnels run under the island in every direction. Your tracker does not want to go in. "Beasts," she says. "Not one. Many."',
       rules: ['The left column is one long tunnel: three places with 1, 2 and 3 sleeping guardians. Each place opens when the one below is empty.', 'Your first dig wakes everybody there. Beat them one by one, in any order.', 'At night you take a Dread card for each guardian where you stand.', 'The 6 tunnel guardians are worth no points, but their gifts work.', 'An empty place brings a story card. You start with one more helper.'],
-      win: 'Light at last. In a hall of old writing sits Professor Lund, thin, hurt and happy. "One of my friends is still in the water temple," he says.', loss: 'You come out where you went in. The tunnel can wait one more day.' },
+      win: SPECIAL.s1_c3_09.name + '. Light at last. In a hall of old writing sits Professor Lund, thin, hurt and happy. "One of my friends is still in the water temple," he says.', loss: 'You come out where you went in. The tunnel can wait one more day.' },
     14: { side: 2, title: 'The Temple of Tides', goal: 'Reach step 4 and the temple ahead of the water, and take its three artifacts.', intro: 'The water temple is dry for a few hours only. Lund gives you his notes, an idol and an artifact. "Do not stop on the stairs," he says.',
       rules: ['Water rises after each round, to steps 1, 2, 5 and 7. A magnifier under water loses at once. The notebook takes a Dread card for each step it needs to get above the water. The temple stays dry.', 'After round 1 the sea takes three camps, after round 2 all of them. The wreck then serves as a camp.', 'In the temple three artifacts lie under small tiles worth 2. Take the last tile of a pile and its artifact is used at once. Then every temple tile can be bought.', 'Give back a tile worth 2 for 1 compass, as a free action.', 'Your notebook starts on step 3 and may enter the temple. When you find a place, pick 1 of 2.'],
       win: 'With crown, drum and seed you walk out, and the guardians sit down in the grass. Lund\'s friend is with you. Marsh too: she has some explaining to do.', loss: 'The water was faster. Lund only nods: "It took me four tries."' }
   };
+  var SAY = V.T5; V.T5 = function (o) { return o.say || (SAY && SAY(o)); };
   // ---- the tasks: they need not be done to win, they bring points and a better present for the next chapter
   var all = function (p) { return p.deck.concat(p.hand, p.play); }, dreads = function (p) { return all(p).filter(function (id) { return id === 'dread'; }).length; }, six = function (p) { return p.temple.filter(function (v) { return v === 6; }).length; };
   var TASK = {
@@ -5186,14 +5213,14 @@ window.VG_MUSIC=[];
         under(S.item || 'journal'); var three = E.shuf(G, G.items.filter(function (id) { return card(id).cost === 3; })).slice(0, 8); st.card = {}; three.forEach(function (id, i) { pull(G.items, id); st.card[5 + i] = id; }); st.pool = E.shuf(G, free(L1)); L2.forEach(function (x) { x.shut = 1; }); G.temple[0] = 1; G.rival.vp += 11; st.camp = G.rescue.slice();
       }
       if (ch === 13) {
-        away(G, 'vine-crown'); under(S.item || E.shuf(G, TOOLS.slice())[0]); ['snake-ford', 'echo-pit'].forEach(function (id) { pull(G.s1, id); }); pull(G.s2, 'thorn-palace'); st.tun = [5, 9, 13]; st.hid = {}; st.more = {}; st.box = { 5: 1, 9: 1, 13: 1 }; st.deck = E.shuf(G, [0, 1, 2]);
+        away(G, 'vine-crown'); under(S.item || E.shuf(G, TOOLS.slice())[0]); ['snake-ford', 'echo-pit'].forEach(function (id) { pull(G.s1, id); }); pull(G.s2, 'thorn-palace'); st.tun = [5, 9, 13]; st.hid = {}; st.more = {}; st.box = { 5: 1, 9: 1, 13: 1 }; st.deck = E.shuf(G, CARDS[13].map(function (x, i) { return i; })).slice(0, 3);
         st.tun.forEach(function (i, k) { var x = G.sites[i]; free([x]); x.tile = ['snake-ford', 'echo-pit', 'thorn-palace'][k]; if (k) x.shut = 1; st.hid[i] = G.guards.splice(-(k + 1)); });
       }
       if (ch === 14) {
         ['star-chart', 'world-seed', 'vine-crown', 'rain-drum'].forEach(function (id) { away(G, id); }); under(S.art || 'twin-idols'); p.note = 3; p.ns = 0; G.temple = [0, 0, 0, 2, 3, 2]; st.hoard = Object.assign({}, HOARD); st.tide = 0; G.rival.vp += 6 * SIXES[n];
         var bi = G.sites.findIndex(function (x) { return x.lvl === 1 && x.cost.join() === 'boot,boot'; }), w = G.sites[bi]; st.pool = free([w]); pull(G.s1, 'hollow-tree'); w.tile = 'hollow-tree'; w.shut = 1; w.both = 1; st.hull = bi; p.idols.push({ id: st.pool.pop(), used: false });
       }
-      if (ch === 12 || ch === 14) { st.deck = {}; [2, 6, 8].forEach(function (r) { st.deck[r] = Math.floor(E.rng(G) * 2); }); }
+      if (ch === 12 || ch === 14) { st.deck = {}; [2, 6, 8].forEach(function (r) { st.deck[r] = Math.floor(E.rng(G) * 4); }); }
       if (ch > 12) { var help = S.help, H = G.helpers; if (help) H.forEach(function (L) { pull(L, help); }), pull(G.rescue, help); else { var full = H.filter(function (L) { return L.length; }); help = full[Math.floor(E.rng(G) * full.length)].pop(); } p.helpers.push({ id: help, gold: false, used: false }); E.setz(p, { more: 1 }); }   // the first helper needs no place
       E.setz(G, { st: st }); E.refillRow(G);
     };
@@ -5216,6 +5243,19 @@ window.VG_MUSIC=[];
       if (on(G).ch !== 11) return B.beaten(G, s, ref); G.p[s].guards.push({ id: HERON, used: false }); G.p[s].hand.push('journal'); put(G, { bars: [] });
       log(G, s, nm(G, s) + ' beats ' + V.GUARD[HERON].name + '! Dusty Journal comes into your hand. +' + V.GUARD_VP + ' points and a gift.', { k: 'beat', guard: HERON });
     };
+    function trades(G, s) { var out = []; G.p[s].hand.forEach(function (id, i) { var c = card(id); if (c.t !== 'item' && c.t !== 'basic') return; var max = (c.t === 'basic' ? 0 : c.cost) + 2; if (G.row.some(function (r) { return r && card(r).t === 'item' && card(r).cost <= max; })) out.push({ i: i, max: max }); }); return out; }
+    // may this choice be offered: its price can be paid and there is something for it to work on
+    function can(G, s, ops) {
+      var p = G.p[s], S = on(G), camp = function (x, i) { return x.lvl === 0 && !E.mine(x, s) && !x.shut && (x.occ === -1 || x.o2 === -1); };
+      return ops.every(function (o) {
+        if (o.p) return E.has(p, o.p); if (o.pt) return !!E.payPlan(G, s, o.pt); if (o.x) return p.hand.length + p.play.length > 0; if (o.gx) return p.guards.some(function (z) { return !z.used; }); if (o.gr) return p.guards.some(function (z) { return z.used; });
+        if (o.tire) return p.helpers.some(function (h) { return !h.used; }); if (o.rf) return p.helpers.some(function (h) { return h.used; }); if (o.off) return p.idols.some(function (d) { return d.used; }); if (o.bk) return G.sites.some(function (x) { return E.mine(x, s); }); if (o.sw) return p.helpers.length > 0;
+        if (o.use) return G.helpers.some(function (L) { return L.length; }); if (o.b) return G.row.some(function (id) { return id && card(id).t === 'art' && E.afford(p, id, o.o); }); if (o.act) return G.sites.some(function (x) { return x.lvl === 0 && !x.shut; });
+        if (o.st === 'trade') return trades(G, s).length > 0; if (o.st === 'cheap') return G.sites.some(function (x) { return x.guard; }); if (o.st === 'here') return S.found != null && E.mine(G.sites[S.found], s) && G.sites.some(camp);
+        if (o.st === 'discard') return p.hand.some(function (id) { return id !== 'dread'; }) && can(G, s, o.then); if (o.st === 'own') return p.helpers.length > 0; if (o.st === 'one') return G.items.some(function (id) { return card(id).cost === 1; }); if (o.st === 'idol') return !!((S.pool || []).length || (G.spare || []).length);
+        return true;
+      });
+    }
     function tell(G, s, x) { log(G, s, x.name + '. ' + x.say, { k: 'tale', name: x.name }); put(G, { now: { name: x.name, say: x.say } }); }
     N.late = function (G, i) { return on(G).box && on(G).box[i] && !on(G).tun ? [{ st: 'tale', i: i }, { st: 'mark' }] : []; };
     N.after = function (G) {
@@ -5225,30 +5265,51 @@ window.VG_MUSIC=[];
     N.run = function (G, s, o, rest, main, ask) {
       var S = on(G), p = G.p[s];
       if (o.st === 'card') { var id = S.card && S.card[o.i]; if (id) { rec(G, 'card', o.i); p.deck.push(id); log(G, s, nm(G, s) + ' picks up ' + card(id).name + ' (under the deck).', { k: 'buy', card: id }); } return 0; }
-      if (o.st === 'tale') { var L = S.deck.slice(), x = CARDS[S.ch][L.pop()]; put(G, { deck: L }); rec(G, 'box', o.i); if (!x) return 0; tell(G, s, x); E.runOps(G, s, [{ or: [x.a, x.b], why: 'tale' }].concat(rest), main); return 1; }
+      if (o.st === 'tale') { var L = S.deck.slice(), x = CARDS[S.ch][L.pop()]; put(G, { deck: L }); rec(G, 'box', o.i); if (!x) return 0; tell(G, s, x); E.runOps(G, s, [S.ch === 13 ? op('pick', '', { opts: [x.alt], why: 'tale', must: 1 }) : op('pick', '', { opts: [x.a, x.b], why: 'tale' })].concat(rest), main); return 1; }
+      var again = function (ops) { E.runOps(G, s, ops.concat(rest), main); return 1; }, or = function (opts, why, must) { if (!opts.length) return 0; G.q = { h: 'or', seat: s, ops: rest, main: main, d: { opts: opts, why: why, must: must } }; return 1; };
+      var each = function (L, fn) { var out = []; L.forEach(function (v, i) { var y = fn(v, i); if (y) out.push(y); }); return out; };
+      if (o.st === 'pick') { var opts = o.opts.filter(function (a) { return a.length; }); if (opts.length > 1) opts = opts.filter(function (a) { return can(G, s, a); }); return o.row && opts.length === 1 ? again(opts[0]) : or(opts, o.why, o.must); }
+      if (o.st === 'trade') return or(trades(G, s).map(function (t) { return [op('give', 'give up ' + card(p.hand[t.i]).name, { i: t.i, max: t.max })]; }), 'card');
+      if (o.st === 'give') { var gone = p.hand.splice(o.i, 1)[0]; p.exiled.push(gone); log(G, s, nm(G, s) + ' drops ' + card(gone).name + ' for good.', { k: 'exile', card: gone }); return or(each(G.row, function (id, r) { return id && card(id).t === 'item' && card(id).cost <= o.max && [op('take', 'take ' + card(id).name, { r: r })]; }), 'card', 1); }
+      if (o.st === 'take') { var got = G.row[o.r]; G.row[o.r] = null; p.hand.push(got); E.refillRow(G); log(G, s, nm(G, s) + ' takes ' + card(got).name + ' into the hand.', { k: 'buy', card: got }); return 0; }
+      if (o.st === 'cheap') return or(each(G.sites, function (y) { return y.guard && S.cheap !== y.guard && [op('cheap2', 'mark ' + V.GUARD[y.guard].name, { gd: y.guard })]; }), 'card');
+      if (o.st === 'cheap2') { put(G, { cheap: o.gd }); log(G, s, V.GUARD[o.gd].name + ' is marked: 1 compass beats it.', { k: 'tale' }); return 0; }
+      if (o.st === 'here') { if (!can(G, s, [o])) return 0; G.q = { h: 'to', seat: s, ops: rest, main: main, d: { l: 0, a: S.found } }; return 1; }
+      if (o.st === 'loan') { p.ex++; p.loan = 1; log(G, s, nm(G, s) + ' borrows an explorer from the crew.', { k: 'tale' }); return 0; }
+      if (o.st === 'idol') { var pool = (S.pool || []).slice(), iid = pool.length ? pool.pop() : (G.spare || []).pop(); if (!iid) return 0; put(G, { pool: pool }); p.idols.push({ id: iid, used: false }); log(G, s, nm(G, s) + ' gains the ' + V.IDOL[iid].name + '.', { k: 'idolfind', idol: iid }); return 0; }
+      if (o.st === 'discard') return or(each(p.hand, function (id, i) { return id !== 'dread' && [op('drop', 'discard ' + card(id).name, { i: i })].concat(o.then); }), 'card', 1);
+      if (o.st === 'drop') { p.play.push(p.hand.splice(o.i, 1)[0]); return 0; }
+      if (o.st === 'tag') return or(p.helpers.map(function (h) { return [op('tag2', 'mark ' + V.HELP[h.id].name, { id: h.id })]; }), 'card', 1);
+      if (o.st === 'tag2') { put(G, { tag: o.id }); return 0; }
+      if (o.st === 'twice') return or(each(G.sites, function (y, i) { return y.lvl < 2 && [op('twice2', y.tile ? V.SITE[y.tile].name : 'hidden ruin, row ' + (1 + Math.floor((i - 5) / 4)) + ', no. ' + (1 + (i - 5) % 4) + ' from left', { i: i })]; }), 'card', 1);
+      if (o.st === 'twice2') { put(G, { twice: o.i }); return 0; }
+      if (o.st === 'own') return or(p.helpers.map(function (h) { return [op('own2', V.HELP[h.id].name + ': ' + V.opText(V.HELP[h.id].s), { id: h.id })]; }), 'card');
+      if (o.st === 'own2') return again(V.HELP[o.id].s);
+      if (o.st === 'one') { var k = G.items.length - 1; while (k >= 0 && card(G.items[k]).cost !== 1) k--; if (k < 0) return 0; var it = G.items.splice(k, 1)[0]; E.shuf(G, G.items); p.hand.push(it); log(G, s, nm(G, s) + ' turns up ' + card(it).name + ' and takes it into the hand.', { k: 'buy', card: it }); return 0; }
       if (o.st === 'mark') return N.marks(G).length && ask('mark', {}) ? 1 : 0;
       return 0;
     };
     N.marks = function (G) { var S = on(G), L = []; for (var r = 1; r <= TOP(G); r++) if (!S.rows[r]) L.push(r); return L; };
     N.mark = function (G, s, r) { rec(G, 'rows', r, 1); log(G, s, nm(G, s) + ' puts the story marker beside ' + (r === TOP(G) ? 'the temple' : 'step ' + r) + '.', { k: 'mark', row: r }); };
-    N.stepped = function (G, s, k, r, n) {
-      var S = on(G), p = G.p[s], ops = []; if (k !== 'g') return ops;
+    N.stepped = function (G, s, k, r, n, ops) {   // ops = what the step itself gives: on rows 2 and 6 the story card stands beside one of them
+      var S = on(G); if (k !== 'g') return [];
+      if ((S.ch === 12 || S.ch === 14) && (r === 2 || r === 6)) { var i = ops.findIndex(function (o) { return r === 2 ? o.g && o.g.coin === 2 : !!o.fear; }), x = CARDS[S.ch][r][S.deck[r]]; if (i >= 0) { tell(G, s, x); return [op('pick', '', { opts: [ops.splice(i, 1), x.alt], why: 'tale', must: 1, row: 1 })]; } }
       if (S.ch === 11 && r === 6 && n === 1 && !S.met) { put(G, { met: 1 }); log(G, s, 'You stand before the Bone Heron. It guards a book.', { k: 'prof', row: 6 }); }
-      if ((S.ch === 12 || S.ch === 14) && r === 4 && !S.met) { put(G, { met: 1 }); log(G, s, S.ch === 12 ? 'One of Lund\'s people, alive! The deep ruins are open to you now.' : 'Lund\'s friend is alive! Now up to the temple.', { k: 'prof', row: 4 }); if (S.ch === 12) G.sites.forEach(function (x) { if (x.lvl === 2 && !x.tile) x.shut = undefined; }); }
-      if ((S.ch === 12 || S.ch === 14) && (r === 2 || r === 6)) { var x = CARDS[S.ch][r][S.deck[r]]; tell(G, s, x); ops.push({ or: [x.a, x.b], why: 'tale' }); }
-      return ops;
+      if ((S.ch === 12 || S.ch === 14) && r === 4 && !S.met) { put(G, { met: 1 }); log(G, s, S.ch === 12 ? SPECIAL.s1_c2_13.name + '. ' + SPECIAL.s1_c2_13.say : SPECIAL.s1_c4_13.name + '. ' + SPECIAL.s1_c4_13.say + ' Now up to the temple.', { k: 'prof', row: 4 }); if (S.ch === 12) G.sites.forEach(function (x) { if (x.lvl === 2 && !x.tile) x.shut = undefined; }); }
+      return [];
     };
-    N.arrive = function (G, s, ops, k) { var S = on(G); if (k === 'n') { put(G, { noteAt: G.templeOrder.length - 1 }); return ops; } if (S.ch !== 12 && S.ch !== 14) return ops; var x = CARDS[S.ch][8][S.deck[8]]; tell(G, s, x); return [{ or: [G.tstack.length ? ops : [], x.a].filter(function (L) { return L.length; }), why: 'gate' }]; };
+    N.arrive = function (G, s, ops, k) { var S = on(G); if (k === 'n') { put(G, { noteAt: G.templeOrder.length - 1 }); return ops; } if (S.ch !== 12 && S.ch !== 14) return ops; var x = CARDS[S.ch][8][S.deck[8]]; tell(G, s, x); return [op('pick', '', { opts: [G.tstack.length ? ops : [], x.alt], why: 'gate', must: 1 })]; };
     N.deep = function (G) { return on(G).ch === 14; };   // the notebook may enter the temple
     N.noteVP = function (G) { var S = on(G); return S.ch === 14 && S.noteAt != null ? V.bd(G).ARRIVE[Math.min(3, S.noteAt)] : null; };
     N.less = function (G) { var S = on(G); return S.tun ? V.GUARD_VP * Math.min(6 - tun(G, S), G.p[0].guards.length) : 0; };
     N.moves = function (G, s, out) {
-      var S = on(G), p = G.p[s]; if (S.wreck && p.res.coin >= 5) out.push({ t: 'plane' }); if (S.ch === 14 && p.temple.indexOf(2) >= 0) out.push({ t: 'back', free: true });
+      var S = on(G), p = G.p[s]; if (S.wreck && p.res.coin >= 5) out.push({ t: 'plane' }); if (S.tag && p.helpers.some(function (h) { return h.id === S.tag && h.used; })) out.push({ t: 'back', tag: 1, free: true }); if (S.ch === 14 && p.temple.indexOf(2) >= 0) out.push({ t: 'back', free: true });
       if (S.ch === 12 && p.guards.length) { var w = p.guards.findIndex(function (x) { return x.used; }), gd = w >= 0 ? w : 0; ['g', 'n'].forEach(function (k) { E.steps(G, s, k).forEach(function (x) { out.push({ t: 'res', k: k, n: x.n, gd: gd }); }); }); }
     };
     N.apply = function (G, s, m) {
       var S = on(G), p = G.p[s];
       if (m.t === 'plane') { G.turns++; p.res.coin -= 5; p.hand.push('seaplane'); G.sites[S.wreck.i].tile = S.wreck.id; put(G, { wreck: null }); log(G, s, nm(G, s) + ' pays 5 coins and mends the plane. ' + card('seaplane').name + ' comes into your hand, the old camp is back.', { k: 'buy', card: 'seaplane' }); E.endTurn(G); return { ok: true }; }
+      if (m.t === 'back' && m.tag) { var k = p.helpers.findIndex(function (h) { return h.id === S.tag; }); p.helpers[k] = { id: S.tag, gold: p.helpers[k].gold, used: false }; put(G, { tag: null }); log(G, s, V.HELP[S.tag].name + ' is ready again.', { k: 'wake' }); return { ok: true }; }
       if (m.t === 'back') { p.temple.splice(p.temple.indexOf(2), 1); p.res.compass++; log(G, s, nm(G, s) + ' gives back a tile worth 2 for a compass.', { k: 'gain', g: { compass: 1 } }); return { ok: true }; }
       return B.apply(G, s, m);
     };
@@ -5279,10 +5340,11 @@ window.VG_MUSIC=[];
     N.goal = function (G) { return !on(G).lost && N.goals(G).every(function (x) { return x[1]; }); };
     N.over = function (G) { var w = N.goal(G); if (!w && !on(G).lost) put(G, { lost: 'Not reached: ' + N.goals(G).filter(function (x) { return !x[1]; }).map(function (x) { return x[0].toLowerCase(); }).join(', ') + '.' }); G.winner = w ? 0 : -2; };
     N.result = function (G) { var S = on(G), mine = E.score(G, 0).total, rival = E.rivalScore(G), L = done(G), add = L.reduce(function (n, i) { return n + TASK[S.ch][i].vp; }, 0); return { ch: S.ch, win: G.phase === 'over' && G.winner === 0, why: S.lost || '', mine: mine, rival: rival, add: add, vp: mine - rival + add, got: [], signs: '', done: L }; };
-    N.blind = function (H) { var S = on(H), o = {}, q = {}; if (Array.isArray(S.deck)) o.deck = E.shuf(H, S.deck.slice()); if (S.pool) o.pool = E.shuf(H, S.pool.slice()); if (S.hid) { for (var i in S.hid) q[i] = S.hid[i].map(function (id) { H.guards.unshift(id); return H.guards.pop(); }); o.hid = q; } put(H, o); };
+    N.blind = function (H) { var S = on(H), o = {}, q = {}; if (Array.isArray(S.deck)) o.deck = E.shuf(H, S.deck.slice()); else if (S.deck) { o.deck = {}; for (var r in S.deck) o.deck[r] = H.p[0].glass < +r ? Math.floor(E.rng(H) * 4) : S.deck[r]; } if (S.pool) o.pool = E.shuf(H, S.pool.slice()); if (S.hid) { for (var i in S.hid) q[i] = S.hid[i].map(function (id) { H.guards.unshift(id); return H.guards.pop(); }); o.hid = q; } put(H, o); };
     // for the computer player: what the goals are worth to it now, on top of the points
     N.worth = function (G, s) {
       var S = on(G), p = G.p[s], v = 0, top = TOP(G), late = 1 + 0.25 * (G.round - 1); if (S.lost) return -60; N.goals(G).forEach(function (x) { if (x[1]) v += 14; }); done(G).forEach(function (i) { v += TASK[S.ch][i].vp; });
+      v += (S.tag ? 1.5 : 0) + (S.twice != null ? 2 : 0) + (S.cheap && G.sites.some(function (x) { return x.guard === S.cheap; }) ? 2 : 0);
       var near = function (k) { var b = 0; E.steps(G, s, k).forEach(function (x) { var need = 0, got = 0; for (var q in x.cost) { need += x.cost[q]; got += Math.min(x.cost[q], q === 'idol' ? p.idols.filter(function (d) { return !d.used; }).length : p.res[q] || 0); } b = Math.max(b, got / (need || 1)); }); return b; }; v += 4 * near('g');
       if (S.ch === 11) { var up = 0; for (var r = p.glass + 1; r <= 6 && S.rows[r]; r++) up++; v += 9 * p.glass + 7 * up + 5 * Object.keys(S.rows).length; if (S.bars.length) v += p.glass === 6 ? (p.gs === 1 ? 6 + 2 * Math.min(3, p.res.tablet) : -30) : 0; }
       if (S.ch === 12) v += 4 * p.glass + 6 * Math.min(2, p.idols.length) - (G.rival.row >= 6 && p.glass < top ? 4 : 0);
@@ -5312,7 +5374,58 @@ window.VG_MUSIC=[];
   function settle1(W) { W.ask = W.ask.filter(function (a) { if (a.L.length > 1) return true; if (a.L.length) W[a.k] = a.L[0]; return false; }); }
   function choose1(C, id) { if (!C.ask.length || C.ask[0].L.indexOf(id) < 0) return C; var W = JSON.parse(JSON.stringify(C)); W[W.ask.shift().k] = id; return W; }
   var END1 = ['Marsh writes the book, and it is a good one. Your name stands in the thanks. Lund still sends you a card every spring.', 'All your goals are reached. The university gives you a room with a window, and the next ship waits in the harbour.', 'Everybody talks about the beasts of the island. Letters come from six countries, and Marsh asks if you travel together next time.', 'The three treasures of the old temple change what people know about the island. You sign the first page, Lund the second.'];
-  Object.assign(S5, { fresh1: fresh1, options1: options1, alone1: alone1, close1: close1, choose1: choose1, END1: END1, CARDS1: CARDS, WATER1: WATER, COINS1: COINS, SIXES1: SIXES, TOOLS1: TOOLS, HOARD1: HOARD });
+  Object.assign(S5, { fresh1: fresh1, options1: options1, alone1: alone1, close1: close1, choose1: choose1, END1: END1, CARDS1: CARDS, SPECIAL1: SPECIAL, WATER1: WATER, COINS1: COINS, SIXES1: SIXES, TOOLS1: TOOLS, HOARD1: HOARD });
+  if (typeof module !== 'undefined' && module.exports) module.exports = V;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* The effects of single printed cards that the engine has no op for: the four single cards (boxes x2 and x6, content/x2.json, x6.json) and what the story cards of box x1 change at the table (a cheap guardian,
+   a place that counts twice, a borrowed explorer; the cards themselves: scholar.js). Wraps the hooks of tale.js and scholar.js; an op is {st: ...}, run here. */
+(function (root) {
+  var V = (typeof module !== 'undefined' && module.exports) ? require('./scholar.js') : root.VD, S5 = V.SAGA, make1 = S5.make;
+  S5.make = function (E) {
+    var H = make1(E), card = E.card, log = E.log, nm = E.nm, run0 = H.run, used0 = H.used, mix0 = H.mix, FX = {};
+    function ask(G, s, rest, main, opts) { if (!opts.length) return 0; G.q = { h: 'or', seat: s, ops: rest, main: main, d: { opts: opts, why: 'card', must: 1 } }; return 1; }
+    function then(G, s, ops, rest, main) { E.runOps(G, s, ops.concat(rest), main); return 1; }
+    // up to three different helpers of the supply board, their silver side
+    FX.cornet = function (G, s, o, rest, main) {
+      var no = o.no || []; return ask(G, s, rest, main, G.helpers.map(function (L, k) { return L.length && no.indexOf(k) < 0 && [{ st: 'cornet2', k: k, no: no, say: V.HELP[L[0]].name + ': ' + V.opText(V.HELP[L[0]].s) }]; }).filter(Boolean));
+    };
+    FX.cornet2 = function (G, s, o, rest, main) { var no = o.no.concat(o.k); return then(G, s, V.HELP[G.helpers[o.k][0]].s.concat(no.length < 3 ? [{ st: 'cornet', no: no }] : []), rest, main); };
+    // a card of another deck: use a copy, the card goes on top of that deck. Sorted, so the order of the deck stays secret
+    FX.spy = function (G, s, o, rest, main) {
+      var L = []; G.p.forEach(function (z, j) { if (j !== s) z.deck.forEach(function (id) { if (!L.some(function (y) { return y.of === j && y.id === id; })) L.push({ st: 'copy', id: id, of: j, say: 'use a copy of ' + card(id).name + ' (' + z.name + ')' }); }); });
+      return ask(G, s, rest, main, L.sort(function (a, b) { return a.say < b.say ? -1 : 1; }).map(function (y) { return [y]; }));
+    };
+    FX.copy = function (G, s, o, rest, main) {
+      var q = G.p[o.of], at = q.deck.indexOf(o.id); if (at >= 0) q.deck.unshift(q.deck.splice(at, 1)[0]); log(G, s, nm(G, s) + ' copies ' + card(o.id).name + '. It lies on top of ' + q.name + '\'s deck.', { k: 'play', card: o.id });
+      return then(G, s, card(o.id).ops.filter(function (x) { return !x.ex; }), rest, main);
+    };
+    // beat a guardian, its gift is lost
+    FX.antler = function (G, s, o, rest, main) { return then(G, s, [{ beat: 1 }, { st: 'down', n: G.p[s].guards.length }], rest, main); };
+    FX.down = function (G, s, o) { var L = G.p[s].guards; if (L.length > o.n) L[L.length - 1] = { id: L[L.length - 1].id, used: true }; return 0; };
+    // one explorer of mine leaves its camp
+    FX.shrew = function (G, s, o, rest, main) {
+      var at = G.sites.map(function (x, i) { return x.lvl === 0 && E.mine(x, s) ? i : -1; }).filter(function (i) { return i >= 0; }); if (at.length === 1) return FX.home(G, s, { i: at[0] });
+      return ask(G, s, rest, main, at.map(function (i) { return [{ st: 'home', i: i, say: V.SITE[G.sites[i].tile].name }]; }));
+    };
+    FX.home = function (G, s, o) { var x = G.sites[o.i]; if (x.occ === s) x.occ = -1; else x.o2 = -1; G.p[s].ex++; log(G, s, nm(G, s) + '\'s explorer comes home from ' + V.SITE[x.tile].name + '.', { k: 'home', site: o.i }); return 0; };
+    H.run = function (G, s, o, rest, main) { var f = FX[o.st]; return f ? f(G, s, o, rest, main) : run0.apply(null, arguments); };
+    H.mix = function (G, o) {
+      if (o.story) return mix0(G, o); G.items = E.shuf(G, G.items.concat(V.PROMO.ITEMS)); G.arts = E.shuf(G, G.arts.concat(o.solo ? V.PROMO.ARTS.filter(function (id) { return id !== 'listening-stones'; }) : V.PROMO.ARTS));   // alone there is no other deck
+    };
+    // the price of a guardian: 1 compass for the one a story card marked
+    H.gd = function (G, id) { var S = H.on(G); return S && S.cheap === id ? Object.assign({}, V.GUARD[id], { cost: { compass: 1 }, tr: [], use: 0 }) : V.GUARD[id]; };
+    // a place is used: the marked one counts twice, the borrowed explorer goes back to the crew
+    H.used = function (G, s, i, rest) {
+      used0.call(null, G, s, i); var S = H.on(G), x = G.sites[i], p = G.p[s]; if (S.ch < 11 || !E.mine(x, s)) return rest; H.put(G, { found: i });
+      if (p.loan && p.ex === 0) { if (x.occ === s) x.occ = -1; else x.o2 = -1; p.loan = 0; log(G, s, 'The borrowed explorer goes back to the crew.', { k: 'tale' }); }
+      if (S.twice === i) { H.put(G, { twice: null }); return [{ on: i }].concat(rest || []); }
+      return rest;
+    };
+    return H;
+  };
   if (typeof module !== 'undefined' && module.exports) module.exports = V;
 })(typeof window !== 'undefined' ? window : this);
 
@@ -5320,11 +5433,11 @@ window.VG_MUSIC=[];
 <script>
 /* Vinegrave rules engine. All state in one JSON-safe G. Node + page (window.VG).
    VG.newGame(o) · VG.moves(G) (for the seat to act) · VG.apply(G, m) -> {ok, err} · VG.actor(G) · VG.score(G, s) · VG.check(G) (invariants) · VG.text(G)
-   Main actions: dig{s} disc{s} beat{s} buy{r} play{i} res{k:'g'|'n', n:stone} temple{k} pass{keep:[hand index]} · asst{k} (the buyer)
-   With the leaders of box x4: play{i, b:1} (a card's second, main effect) camp{k} (marshal: a waiting helper) bird{k} (hawker) idol{.., sl:shrine} boon{.., alt:'up'|'bird'} beat{s:'t'} (the guardian on the climb) buy{r:'s0'} (scholar's shelf) dig/disc{.., sn:snack}
-   Free actions: play{i} (cards marked free) boon{k} idol{k,sh} asst{k} · answers to G.q: ans{v}. dig, disc and beat take an optional pay:{cards:[hand index], coins:n}. */
+   Main: dig{s} disc{s} beat{s} buy{r} play{i} res{k:'g'|'n', n:stone} temple{k} pass{keep:[hand index]} · asst{k} (the buyer)
+   Leaders of x4: play{i, b:1} (second effect) camp{k} (marshal) bird{k} (hawker) idol{.., sl:shrine} boon{.., alt:'up'|'bird'} beat{s:'t'} (the guardian on the climb) buy{r:'s0'} dig/disc{.., sn:snack}
+   Free actions: play{i} (free) boon{k} idol{k,sh} asst{k} · answers to G.q: ans{v}. dig, disc and beat take an optional pay:{cards:[hand index], coins:n}. */
 (function (root) {
-  var V = (typeof module !== 'undefined' && module.exports) ? require('./scholar.js') : root.VD;
+  var V = (typeof module !== 'undefined' && module.exports) ? require('./story-cards.js') : root.VD;
   function rng(G) { var t = G.rng = (G.rng + 0x6D2B79F5) >>> 0; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }
   function shuf(G, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng(G) * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -5353,7 +5466,7 @@ window.VG_MUSIC=[];
         deck: shuf(G, V.START_DECK.slice()), hand: [], play: [], ex: V.EXPL, note: 0, ns: 0, glass: 0, gs: 0, guards: [], idols: [], temple: [], helpers: [], trav: [], passed: false, exiled: [], fearTiles: 0, found: 0 });
     }
     G.items = shuf(G, V.ITEMS.slice()); G.arts = shuf(G, V.ARTS.slice()); G.s1 = shuf(G, V.S1.slice()); G.s2 = shuf(G, V.S2.slice()); G.guards = shuf(G, V.GUARDS.slice());
-    if (o.x4 || o.leaders || o.track || o.red || o.x5 || o.lead5 || o.x7) box4(G, o); if (o.story) ST.mix(G, o);
+    if (o.x4 || o.leaders || o.track || o.red || o.x5 || o.lead5 || o.x7) box4(G, o); if (o.story || o.promo) ST.mix(G, o);
     var idols = shuf(G, V.IDOLS.concat(G.x && G.x.x4 ? V.X4.IDOLS : [], (G.x && G.x.x5) || (o.story && o.story.ch < 11) ? V.X5.IDOLS : [], o.x7 ? V.X7.IDOLS : []).filter(function (i) { return !V.bd(G).day || !V.IDOL[i].gift.some(function (q) { return q.take2 || q.d; }); })), open2 = np === 4 ? [0, 1, 2, 3, 4] : np === 3 ? shuf(G, [0, 1, 2, 3, 4]).slice(0, 2) : [];   // the second space of a camp: all with 4, two with 3, none with 2
     if (V.bd(G).CHAM) preIdols(G, idols, tn);
     (V.bd(G).CAMP || V.CAMP).forEach(function (c, k) { G.sites.push({ id: c.id, lvl: 0, cost: c.cost.slice(), tile: c.id, occ: -1, o2: open2.indexOf(k) >= 0 ? -1 : null, guard: null, idol: null, idol2: null }); if (c.b) G.sites[k].c2 = c.b; });
@@ -5671,7 +5784,7 @@ window.VG_MUSIC=[];
   function freeSite(G, s, i) { var x = G.sites[i]; return !!x && known(x) && (x.occ === -1 || x.o2 === -1) && !(G.p[s] && G.p[s].left && G.p[s].left.indexOf(i) >= 0); }
   function digCost(x) { return x.occ !== -1 && x.o2 === -1 ? x.c2 || V.CAMP2 : x.cost; }   // the second space of a camp costs two Boots
   function mine(x, s) { return x.occ === s || x.o2 === s; }
-  function canGuard(G, s, id, dbl) { var g = V.GUARD[id], p = G.p[s]; return has(p, priceOf(g, dbl)) && (!g.use || p.hand.length > 0) && (!g.tr.length || !!payPlan(G, s, g.tr, g.cost.coin)); }
+  function canGuard(G, s, id, dbl) { var g = ST.gd(G, id), p = G.p[s]; return has(p, priceOf(g, dbl)) && (!g.use || p.hand.length > 0) && (!g.tr.length || !!payPlan(G, s, g.tr, g.cost.coin)); }
   function priceOf(g, dbl) { if (!dbl) return g.cost; var c = {}; for (var k in g.cost) c[k] = 2 * g.cost[k]; return c; }
   // the stones a marker can step on next: [{n, cost, tile}]
   function steps(G, s, k) {
@@ -5730,7 +5843,7 @@ window.VG_MUSIC=[];
     switch (q.h) {
       case 'exile': p.hand.forEach(function (id, i) { a({ z: 'hand', i: i }); }); p.play.forEach(function (id, i) { a({ z: 'play', i: i }); }); if (p.fearTiles) a({ z: 'tile', i: 0 }); a(null); break;
       case 'use': p.hand.forEach(function (id, i) { if (!q.d.last || i >= p.hand.length - q.d.last) a(i); }); if (!q.d.must) a(null); break;
-      case 'or': q.d.opts.forEach(function (o, i) { if (canOps(G, s, o)) a(i); }); a(null); break;
+      case 'or': q.d.opts.forEach(function (o, i) { if (canOps(G, s, o)) a(i); }); q.d.must || a(null); break;
       case 'buy': G.row.forEach(function (id, r) { if (id && (q.d.k === 'i') === (card(id).t === 'item') && afford(p, id, q.d.o)) a(r); }); if (q.d.k === 'a' && p.shelf) p.shelf.forEach(function (id, r) { if (afford(p, id, q.d.o)) a('s' + r); }); if (q.d.k === 'a' && p.z && p.z.spec) gone5(G).forEach(function (id, r) { if (afford(p, id, q.d.o)) a('x' + r); }); if (q.d.top && afford(p, q.d.top, q.d.o)) a('top'); a(null); break;
       case 'site': each(function (x, i) { return freeSite(G, s, i) && (q.d.l == null || x.lvl <= q.d.l || x.both); }); a(null); break;
       case 'go': each(function (x, i) { return mayGo(G, s, i, q.d); }); a(null); break;
@@ -5881,7 +5994,7 @@ window.VG_MUSIC=[];
     if (G.tg && k === 'g' && r === G.tg.r && !G.tg.open) { G.tg.open = true; log(G, s, V.GUARD[G.tg.id].name + ' bars the climb!', { k: 'guardian', guard: G.tg.id }); }
     if (r === B.TOP) { G.templeOrder.push(s); ops = [{ tile: 1 }]; ops = ST.arrive(G, s, ops, k); }
     else { if (t != null) { delete G.tiles[key]; ops = ops.concat(V.TILES[t]); log(G, s, nm(G, s) + ' is first on this stone: ' + V.opText(V.TILES[t]) + '.', { k: 'first', row: r }); } if (r === 7 && snake(G)) ops.push({ tile: 1, from: 'seven' }); if (G.pool && (G.pool[r] || G.pool[key])) ops.push({ tile: 1, key: G.pool[r] ? String(r) : key }); ops = ops.concat(lan ? B.TRACK[r].l : B.TRACK[r].sp[n][k] || B.TRACK[r][k]); }
-    if (G.z || p.z) ops = ops.concat(after5(G, p, k, r, n)); if (ST.on(G)) ops = ST.stepped(G, s, k, r, n).concat(ops);
+    if (G.z || p.z) ops = ops.concat(after5(G, p, k, r, n)); if (ST.on(G)) ops = ST.stepped(G, s, k, r, n, ops).concat(ops);
     runOps(G, s, ops.concat(rest || []), main);
   }
   function comeHome(G, s, i) { var x = G.sites[i]; if (x.occ === s) x.occ = -1; else x.o2 = -1; G.p[s].ex++; log(G, s, nm(G, s) + '\'s explorer comes home from ' + V.SITE[x.tile].name + '.', { k: 'home', site: i }); }
@@ -5903,7 +6016,7 @@ window.VG_MUSIC=[];
   function digSite(G, s, i, rest, main) {
     var x = G.sites[i], p = G.p[s]; if (x.occ === -1) x.occ = s; else x.o2 = s; p.ex--; met(G, s, 'crew'); var dk7 = V.bd(G).DARK && V.bd(G).DARK[i]; useSite(G, s, i, dk7 ? dk7.concat(rest || []) : rest, main, ' digs at ');
   }
-  function useSite(G, s, i, rest, main, verb) { var tile0 = G.sites[i].tile; if (ST.on(G)) ST.used(G, s, i);
+  function useSite(G, s, i, rest, main, verb) { var tile0 = G.sites[i].tile; if (ST.on(G)) rest = ST.used(G, s, i, rest);
     var site = V.SITE[tile0], plain = !site.use && !site.alt && !site.pays, zc = G.p[s].z && G.p[s].z.coins; if (plain) gain(G.p[s], site.rew);
     if (zc && zc.indexOf(i) >= 0) { var ci = zc.indexOf(i); setz(G.p[s], { coins: zc.filter(function (c, j) { return j !== ci; }) }); gain(G.p[s], { coin: 1 }); log(G, s, nm(G, s) + ' picks up the coin left there.', { k: 'gain', g: { coin: 1 } }); }
     log(G, s, nm(G, s) + verb + site.name + (plain ? ': +' + V.resText(site.rew) + '.' : '.'), { k: 'dig', site: i, g: plain ? site.rew : null });
@@ -5946,7 +6059,7 @@ window.VG_MUSIC=[];
     if (m.t === 'disc') {
       x = G.sites[m.s]; plan = planOf(G, s, x.cost, m.pay, (sc.coin || 0) + (x.xc || 0)); if (!plan) return no; G.turns++; spendTravel(G, s, plan); moveOn(G, s, sn); discover(G, s, m.s, 0, [], true); return { ok: true };
     }
-    if (m.t === 'beat') { x = G.sites[m.s]; var ga = m.s !== 't' && typeof m.s === 'string' ? ST.guardAt(G, m.s) : { id: m.s === 't' ? G.tg.id : x.guard }, gd = V.GUARD[ga.id]; plan = gd.tr.length ? planOf(G, s, gd.tr, m.pay, gd.cost.coin) : null; if (gd.tr.length && !plan) return no; G.turns++; if (plan) spendTravel(G, s, plan); pay(p, priceOf(gd, ga.dbl)); runOps(G, s, gd.use ? [{ u: [{ bt: m.s }], must: 1 }] : [{ bt: m.s }], true); return { ok: true }; }
+    if (m.t === 'beat') { x = G.sites[m.s]; var ga = m.s !== 't' && typeof m.s === 'string' ? ST.guardAt(G, m.s) : { id: m.s === 't' ? G.tg.id : x.guard }, gd = ST.gd(G, ga.id); plan = gd.tr.length ? planOf(G, s, gd.tr, m.pay, gd.cost.coin) : null; if (gd.tr.length && !plan) return no; G.turns++; if (plan) spendTravel(G, s, plan); pay(p, priceOf(gd, ga.dbl)); runOps(G, s, gd.use ? [{ u: [{ bt: m.s }], must: 1 }] : [{ bt: m.s }], true); return { ok: true }; }
     G.turns++;
     if (m.t === 'pass') {   // cards left in hand: keep the ones named, the others go to the play area
       leave(G, s, m.keep || []); return { ok: true };
@@ -6106,7 +6219,7 @@ window.VG_MUSIC=[];
     var errs = [], seen = {}, dn = G.dread, hs = 0;
     G.p.forEach(function (p, i) {
       for (var k in p.res) if (p.res[k] < 0 || p.res[k] !== Math.floor(p.res[k])) errs.push('seat ' + i + ' ' + k + ' = ' + p.res[k]);
-      var on = 0; G.sites.forEach(function (x) { on += (x.occ === i) + (x.o2 === i); }); if (on + p.ex + (p.tent ? 1 : 0) !== expl(p)) errs.push('seat ' + i + ' explorers ' + on + '+' + p.ex);
+      var on = 0; G.sites.forEach(function (x) { on += (x.occ === i) + (x.o2 === i); }); if (on + p.ex + (p.tent ? 1 : 0) !== expl(p) + (p.loan | 0)) errs.push('seat ' + i + ' explorers ' + on + '+' + p.ex);
       if (p.note > topOf(p) + (p.lead === 'reporter' ? 1 : 0) && !(ST.on(G) && G.z.st.ch % 10 === 4)) errs.push('seat ' + i + ' notebook above magnifier'); dn += p.pile || 0; if (p.glass > V.bd(G).TOP) errs.push('seat ' + i + ' glass too high'); if (mates(p) > roomFor(p)) errs.push('seat ' + i + ' has 3 helpers'); hs += mates(p);
       p.deck.concat(p.hand, p.play, p.exiled).forEach(function (id) { var c = card(id); if (!c) return errs.push('bad card ' + id); if (id === 'dread') dn++; else { if (seen[id + (c.t === 'basic' ? i : '')]) errs.push('dup owned ' + id); seen[id + (c.t === 'basic' ? i : '')] = 1; } });
     });
@@ -6145,7 +6258,7 @@ window.VG_MUSIC=[];
       if (o.p) for (var k2 in o.p) v -= w[k2] * o.p[k2];
       if (o.pt) v -= 0.8; if (o.d) v += w.draw * o.d; if (o.x) v += w.dread; if (o.u) v += (o.u.length ? opVal(o.u, w) : 0) - 0.8; if (o.tv) v += 0.7 * o.tv.length; if (o.r) v += 2.6; if (o.rd) v += 0.8 * w[Object.keys(o.rd)[0]] * o.rd[Object.keys(o.rd)[0]]; if (o.b) v += 0.55 * Math.min(4, o.o) + (o.top ? 0.3 : 0) + (o.to ? 0.9 : 0); if (o.end) v -= 0.8; if (o.look) v += w.draw * (o.look > 2 ? 1.6 : o.look > 1 ? 1.35 : 1); if (o.peek) v += o.peek === 2 ? 5.6 : 3; if (o.dug) v += 2.4; if (o.res) v += 2.6; if (o.fear) v -= 1.1;
       if (o.fd) v += o.tw ? 4.4 : 1.2; if (o.mv != null) v += 2 + o.mv * 0.5; if (o.act) v += o.act > 1 ? 4.6 : o.l ? 3.2 : 2.4; if (o.own) v += 2.8; if (o.go) v += 1 + 0.8 * o.go.length + (o.cp || 0) * 0.6; if (o.bk) v += 1.3; if (o.wild) v += 0.7; if (o.brave) v += 0.6; if (o.cr) v += 3; if (o.off) v += 2.2; if (o.sw) v += 1; if (o.beat) v += 2.4; if (o.up) v += 1.2; if (o.rf) v += 0.9 * o.rf; if (o.use) v += o.use === 'g' ? 1.7 : 1.1;
-      if (o.xr) v += 0.15; if (o.gr) v += 0.9; if (o.gx) v -= 1; if (o.unset) v -= 1; if (o.net) v += 0.7; if (o.rider) v += 0.4; if (o.pick) v += 1.7; if (o.aid) v += 1.5; if (o.bor) v += 2.2; if (o.alone) v += 2; if (o.slot) v += 1.8; if (o.burn) v -= 0.6;
+      if (o.val) v += o.val; if (o.xr) v += 0.15; if (o.gr) v += 0.9; if (o.gx) v -= 1; if (o.unset) v -= 1; if (o.net) v += 0.7; if (o.rider) v += 0.4; if (o.pick) v += 1.7; if (o.aid) v += 1.5; if (o.bor) v += 2.2; if (o.alone) v += 2; if (o.slot) v += 1.8; if (o.burn) v -= 0.6;
       if (o.tier) v += opVal(o.of[1], w); if (o.bird) v += 1; if (o.cs) v += 0.85 * (o.cs.compass || 0) * w.compass + 0.7 * (o.cs.tablet || 0) * w.tablet; if (o.swa) v += 0.2; if (o.sn) v -= 1.2; if (o.idf) v += 1; if (o.dbl) v += 0.2; if (o.blind) v += 0.2; if (o.rit) v += 1.6; if (o.so) v += 1.6; if (o.vol) v += 3; if (o.mart) v += 1.5;
       if (o.dark) v += w.tablet + 0.3; if (o.fb) v += 0.3; if (o.sig) v += 0.4 * opVal(o.of, w); if (o.spec) v += 0.6; if (o.lamp) v += 0.5; if (o.load) { for (var k3 in o.g) v += 0.85 * w[k3] * o.g[k3]; } if (o.stick) v += 2.6; if (o.ups) v += 1.6; if (o.tale) v += 0.6; if (o.bare) v += opVal(o.bare[1], w); if (o.sift) v += 2; if (o.gxc) v += 1.6; if (o.ifb) v += Math.min(opVal(o.ifb[0], w), opVal(o.ifb[1], w)) + 0.2; if (o.plus) v += 1.1;
       if (o.enc) v += 2; if (o.peekg) v += 0.4; if (o.strew) v += 0.8; if (o.twice) v += 1.4; if (o.crate) v += 2.9; if (o.gw) v -= 0.2; if (o.tire) v -= 0.9; if (o.slate) v += 0.6 * w.tablet * o.slate; if (o.flint) v += 0.8 * w.arrow * o.flint; if (o.take2) v += 2; if (o.gid) v += 4; if (o.feat) v += 1.3; if (o.shove) v += 0.1; if (o.gear) v += o.gear === 'g' ? 2 : 1.15; if (o.cog) v += 3; if (o.cham) v += 0.6; if (o.idp) v += 4.4; if (o.hid) v += 2.6; if (o.xa) v -= 2;
@@ -6350,6 +6463,10 @@ var PIC = (function () {
     'spirit-bowl': P('M8 50H92Q88 88 50 88T8 50Z', teal) + E(50, 50, 42, 11, dteal) + P('M34 46Q30 30 42 22Q38 8 52 4Q48 18 60 24Q70 34 64 46Q50 54 34 46Z', '#bfeee6', 2.6) + c(44, 34, 3, K) + c(56, 34, 3, K) + L('M22 68H78', cream, 3.5) + R(36, 86, 28, 8, dteal, 3),
     'wind-chime': R(18, 14, 64, 10, wood, 4) + L('M50 14V2M28 24V38M43 24V38M58 24V38M73 24V38', K, 2.4) + R(23, 38, 10, 40, gold, 3) + R(38, 38, 10, 52, teal, 3) + R(53, 38, 10, 44, red, 3) + R(68, 38, 10, 34, purple, 3) + L('M86 50Q96 46 94 38M88 64Q100 62 98 54', blue, 3),
     'gilded-beetle': L('M22 40L6 30M20 58H3M24 74L10 86M78 40L94 30M80 58H97M76 74L90 86M42 14L34 2M58 14L66 2', K, 4) + E(50, 58, 30, 34, gold) + C(50, 23, 15, dgold) + L('M50 34V92M22 46Q50 58 78 46', K, 3) + e(38, 62, 5, 11, '#fbe08c') + c(44, 20, 3, K) + c(56, 20, 3, K) + C(63, 66, 5, '#e8558a', 2.2),
+    'marching-cornet': P('M8 40Q22 44 34 44H58Q78 40 94 22V82Q78 64 58 60H34Q22 60 8 64Z', '#f2bb3b') + P('M40 30h8v14h-8zM54 30h8v14h-8z', '#e8e0cc') + L('M30 60Q30 76 46 76T62 60'),
+    'pocket-shrew': P('M14 70Q16 42 48 40Q70 40 90 62Q74 76 40 76Q20 78 14 70Z', '#b08a66') + P('M52 42Q50 24 64 28Q72 34 66 46Z', '#e8b4a0') + L('M16 70Q4 72 6 56') + L('M76 56h2') + L('M90 62L98 58M90 62L98 68'),
+    'listening-stones': P('M10 78Q8 52 28 50Q46 52 44 78Z', '#9aa7a2') + P('M48 80Q46 38 70 36Q94 40 92 80Z', '#7d8b88') + L('M22 40Q30 30 40 38') + L('M16 32Q30 16 46 30') + L('M62 56h2M78 56h2') + L('M62 68Q70 74 78 68'),
+    'spiral-antler': P('M20 88Q14 50 40 36Q66 24 62 8Q92 18 84 48Q76 70 52 64Q38 62 40 76Q36 90 20 88Z', '#e8e0cc') + L('M26 62l18 8M36 44l14 14M56 34l8 22M70 24l10 20'),
     'storm-horn': P('M10 74Q4 40 38 30Q66 24 82 6L98 28Q80 54 52 60Q34 64 34 82Q22 92 10 74Z', bone) + P('M82 6Q100 8 98 28Q90 34 84 24T82 6Z', dwood) + L('M32 34L40 62M54 26L62 56', gold, 6) + P('M66 62L52 82H64L56 98L82 74H70L78 62Z', '#ffd34d', 2.6),
     'coral-throne': P('M22 92V38Q10 30 14 12Q24 14 26 26Q32 6 42 10Q42 20 50 24Q58 20 58 10Q68 6 74 26Q76 14 86 12Q90 30 78 38V92Z', '#f0776b') + R(18, 58, 64, 14, '#f7a59a', 5) + C(50, 40, 9, '#fff', 2.6) + R(32, 72, 36, 20, '#c9503f', 2) + c(26, 48, 3, cream) + c(74, 48, 3, cream),
     'ancestor-mask': P('M24 14H76L82 48Q78 88 50 94Q22 88 18 48Z', wood) + P('M24 14H76L78 28H22Z', cream, 2.6) + L('M34 14V28M50 14V28M66 14V28', red, 5) + L('M28 44H42M58 44H72', K, 6) + P('M46 44H54L58 64H42Z', dwood, 2.6) + E(50, 76, 13, 7, K, 0) + L('M24 60H34M66 60H76M26 68H34M66 68H74', cream, 3.4),
@@ -7065,7 +7182,7 @@ const gPrice = g => price(g.cost) + g.tr.map(t => ic(t)).join('') + (g.use ? ic(
 const goods = (r, sign) => Object.keys(r).filter(k => r[k]).map(k => `<span class="g"><b>${sign === '-' ? '' : '+'}${r[k]}</b>${ic(k)}</span>`).join('');
 const price = r => Object.keys(r).filter(k => r[k]).map(k => `<span class="g"><b>${r[k]}</b>${ic(k)}</span>`).join('');
 function effHTML(ops) {   // an effect with the real tokens
-  const w = t => `<span class="g wd"><b>${t}</b></span>`, cds = n => `<span class="g"><b>${n > 0 ? '+' + n : '−' + -n}</b>${ic('card', n > 0 ? 'draw a card' : 'use up a card')}</span>`, better = `<span class="g">${ic('tablet')}<b>›</b>${ic('arrow')}<b>›</b>${ic('jewel')}</span>`, one = o => boxEff(o, w, one) || (o.better ? better : o.per ? goods(o.g) + w(o.per === 'out' ? 'each out' : 'per ' + (o.per === 'idol' ? 'idol' : 'guard')) : o.g ? goods(o.g) : o.p ? goods(o.p, '-').replace(/<b>/g, '<b>−') + '<em>:</em>' : o.pt ? w('pay') + o.pt.map(x => ic(x)).join('') + '<em>:</em>' : o.d ? cds(o.d) : o.x ? w('drop 1') : o.u ? cds(-1) + (o.u.length ? '<em>:</em>' + o.u.map(one).join('') : '')
+  const w = t => `<span class="g wd"><b>${t}</b></span>`, cds = n => `<span class="g"><b>${n > 0 ? '+' + n : '−' + -n}</b>${ic('card', n > 0 ? 'draw a card' : 'use up a card')}</span>`, better = `<span class="g">${ic('tablet')}<b>›</b>${ic('arrow')}<b>›</b>${ic('jewel')}</span>`, one = o => (o.say ? w(esc(o.face || o.say)) : boxEff(o, w, one)) || (o.better ? better : o.per ? goods(o.g) + w(o.per === 'out' ? 'each out' : 'per ' + (o.per === 'idol' ? 'idol' : 'guard')) : o.g ? goods(o.g) : o.p ? goods(o.p, '-').replace(/<b>/g, '<b>−') + '<em>:</em>' : o.pt ? w('pay') + o.pt.map(x => ic(x)).join('') + '<em>:</em>' : o.d ? cds(o.d) : o.x ? w('drop 1') : o.u ? cds(-1) + (o.u.length ? '<em>:</em>' + o.u.map(one).join('') : '')
     : o.tv ? o.tv.map(x => ic(x)).join('') : o.r ? `<span class="g"><b>climb</b>${ic('note')}</span>` : o.rd ? w('climb −') + price(o.rd) : o.res ? w('rescue') + ic('help') : o.fear ? catPic('dread') : o.go ? w('go') + o.go.map(x => ic(x)).join('') + (o.cp ? `<span class="g"><b>−${o.cp}</b>${ic('compass')}</span>` : '') : o.own ? w('my place again') : o.bk ? w('1 home') : o.wild ? w('all =') + ic('plane') : o.brave ? w('no') + catPic('dread') : o.cr ? w('send off') + ic('guard') : o.off ? w('back') + ic('idol') : o.sw ? w('swap') + ic('help') : o.look ? w(o.look > 1 ? (o.low ? 'last ' : 'look ') + o.look + ', keep 1' : o.low ? 'last card' : 'draw 1') : o.peek ? w('look') + `<i class="ic">${PIC.hidden(o.peek, 0)}</i>` : o.dug ? w('old item') : o.b ? o.to ? w('item') + w(o.to === 'hand' ? 'to hand' : 'on top') : o.o >= 9 ? w('free ' + (o.b === 'i' ? 'item' : 'artifact')) : w(o.b === 'i' ? 'item' : 'artifact') + w('−' + o.o) : o.fd ? w(o.tw ? 'a camp, twice' : 'free trip') : o.mv != null ? w('move on') : o.act ? w('use') + w(o.act > 1 ? o.act + ' camps' : (o.un ? 'free ' : o.oc ? 'full ' : o.row ? 'near ' : 'any ') + (o.l > 1 ? 'deep ruin' : o.l ? 'ruin' : 'camp')) : o.beat ? w('beat') + ic('guard') : o.as ? w('hire') + ic('help') : o.up ? w('train') + ic('help') : o.rf ? w(o.rf > 1 ? 'wake 2' : 'wake') + ic('help') : o.use ? w('ask') + ic('help') : o.ex ? w('once:') : o.two ? w('pick 2') : o.or ? (o.or.every(x => x[0] && x[0].rd) ? w('climb −') + o.or.map(x => price(x[0].rd)).join('<em>/</em>') : o.or.every(x => x[0] && x[0].look) ? one(o.or[o.or.length - 1][0]) : o.or.map(effHTML).join('<em>/</em>')) : '');
   if (ops && ops.length > 1 && ops[ops.length - 1].end) return w('pass') + ops.slice(0, -1).map(o => o.g ? price(o.g) : one(o)).join('');
   return (ops || []).map(one).join('');
@@ -7165,7 +7282,7 @@ function drawChart() {
 }
 const siteGoods = (r, more) => { const K = Object.keys(r); return !phone() || K.length + (more || 0) < 2 ? goods(r) : K.map(k => `<span class="g">${r[k] === 1 ? '' : '<b>' + r[k] + '</b>'}${ic(k)}</span>`).join(''); };   // little room on a phone
 function siteHTML(x, i, o) {
-  const hid = !x.tile, nm = siteName(x), S = x.tile && V.SITE[x.tile], at = spotOf(i), gd = x.guard && V.GUARD[x.guard], who1 = x.occ === -1 ? '' : short(x.occ), full = x.occ !== -1 && x.o2 !== -1, cost = VG.digCost(x), w = UI.want[i];
+  const hid = !x.tile, nm = siteName(x), S = x.tile && V.SITE[x.tile], at = spotOf(i), gd = x.guard && VG.ST.gd(G, x.guard), who1 = x.occ === -1 ? '' : short(x.occ), full = x.occ !== -1 && x.o2 !== -1, cost = VG.digCost(x), w = UI.want[i];
   const lab = nm + '. Travel ' + cost.map(t => V.TNAME[t]).join(' and ') + (hid ? ' and ' + V.DISC[x.lvl] + ' compasses to discover it' + (x.idol ? '. An idol lies here: ' + V.opText(V.IDOL[x.idol].gift) : '') : '. Gives: ' + (S.use ? resWords(S.rew) + ' for a used-up card' : V.siteText(S))) + (gd ? '. Guardian: ' + gd.name + ', price ' + gWords(gd) : '') + (who1 ? '. ' + who1 + ' is here' : '') + (w != null ? '. ' + short(w) + ' wants to go here' : '');
   const n = G.sites.filter((y, j) => j < i && y.lvl === x.lvl).length;
   return `<button type="button" class="site l${x.lvl}${hid ? ' hid' : ''}${x.shut ? ' shut' : ''}${o.glow ? ' glow' : o.soft ? ' soft' : ''}${o.sel ? ' sel' : ''}${full ? ' taken' : ''}${UI.rung['s' + i] ? ' rung' : ''}" data-a="site" data-i="${i}" style="left:${at[0]}%;top:${at[1]}%" aria-label="${esc(lab)}">
@@ -7343,13 +7460,13 @@ function pick(k, x) {
   if (!myTurn()) { peek(k, x); return; }
   if (k === 'hand' && UI.sel && UI.sel.pay && (!G.q || G.q.h === 'go') && payWith(x)) return;
   const m = movesFor(k, x)[0], s = { k, x, at: turnKey(), go: m && k === 'site' && !G.q && typeof m.s !== 'string' ? m : null };
-  if (s.go) { const y = G.sites[x], gd = V.GUARD[y.guard], pl = m.t === 'beat' ? (gd.tr.length ? VG.payPlan(G, UI.view, gd.tr, gd.cost.coin) : null) : VG.payPlan(G, UI.view, VG.digCost(y)); s.need = m.t === 'beat' ? gd.tr : VG.digCost(y); if (pl) { s.pay = pl.cards; s.coins = pl.coins; } }
+  if (s.go) { const y = G.sites[x], gd = y.guard && VG.ST.gd(G, y.guard), pl = m.t === 'beat' ? (gd.tr.length ? VG.payPlan(G, UI.view, gd.tr, gd.cost.coin) : null) : VG.payPlan(G, UI.view, VG.digCost(y)); s.need = m.t === 'beat' ? gd.tr : VG.digCost(y); if (pl) { s.pay = pl.cards; s.coins = pl.coins; } }
   if (m && k === 'site' && G.q && G.q.h === 'go') { const pl = goPlan(x); s.go = m; s.need = VG.digCost(G.sites[x]); s.off = G.q.d.go; if (pl) { s.pay = pl.cards; s.coins = pl.coins; } }
   UI.sel = s; sfx.play('tap'); render();
 }
 const goPlan = i => VG.payPlan(G, VG.actor(G), VG.digCost(G.sites[i]), 0, G.q.d.go);   // what is left to pay when a card brings signs for the trip
 function payWith(i) {   // my own choice of card for the trip that is open: it takes the place of a card or of the hired Plane
-  const S = UI.sel, keep = S.go.t === 'beat' ? V.GUARD[G.sites[S.x].guard].cost.coin || 0 : 0, ok = o => VG.planOf(G, UI.view, S.need, o, keep, S.off), c = V.CARDS[G.p[UI.view].hand[i]]; if (S.pay.indexOf(i) >= 0) return false;
+  const S = UI.sel, keep = S.go.t === 'beat' ? VG.ST.gd(G, G.sites[S.x].guard).cost.coin || 0 : 0, ok = o => VG.planOf(G, UI.view, S.need, o, keep, S.off), c = V.CARDS[G.p[UI.view].hand[i]]; if (S.pay.indexOf(i) >= 0) return false;
   const T = S.pay.map((o, j) => ({ cards: S.pay.map((z, n) => n === j ? i : z), coins: S.coins })).concat(S.coins ? [{ cards: S.pay.concat(i), coins: S.coins - G.planeCost }] : []), hit = T.find(ok);
   if (!hit) { toast(c.name + ' cannot pay this trip.'); return false; } S.pay = hit.cards; S.coins = hit.coins; S.own = true; sfx.play('tap'); render(); return true;
 }
@@ -7498,7 +7615,7 @@ function passSlip() {
 // a question from a card: drop a card, or choose one of two
 function renderQ(q) {
   const b = $('#qbox'); if (!q || SITEQ[q.h] || (q.h === 'buy' && (!q.d.top || q.d.shut) && !shelfAsk(q)) || q.h === 'use' || ROWQ[q.h]) { b.hidden = $('#qshade').hidden = true; b.innerHTML = ''; return; } const ms = VG.moves(G), p = G.p[UI.view], some = ms.some(m => m.v === null), skip = l => some ? mvBtn({ t: 'ans', v: null }, l, 'alt') : '', big = (m, pic, t, s) => mvBtn(m, `<span class="qp">${pic}</span><span><b>${t}</b><small>${s}</small></span>`, 'hire');
-  const H = { mark: () => mark1(ms), or: () => `${card1(q)}<h3>${card1(q) ? 'Choose one' : q.d.why === 'put' ? 'Where does it go?' : q.d.why === 'snack' ? 'Which snack do you pay?' : q.d.why === 'left' ? 'Drop the first item of the stall?' : q.d.left ? 'Pick ' + (q.d.left > 1 ? q.d.left + ' different things' : 'one') : q.d.may ? 'Use the ' + esc(V.CARDS[q.d.may].name) + ' now?' : q.d.two ? 'Pick two different things' : 'Choose one'}</h3><div class="ch">${q.d.opts.map((o, i) => { const m = ms.find(x => x.v === i); return m ? mvBtn(m, effHTML(o) || 'Nothing', 'gift', '', V.opText(o)) : `<button type="button" class="btn gift" disabled>${effHTML(o)}</button>`; }).join('')}</div>${skip(q.d.may ? 'Not now' : q.d.why === 'put' ? 'Under my deck' : q.d.why === 'left' ? 'Leave it' : q.d.opts.length === 1 ? 'No thanks' : 'Neither')}`,
+  const H = { mark: () => mark1(ms), or: () => `${card1(q)}<h3>${card1(q) ? (q.d.opts.length > 1 ? 'Choose one' : 'What happens') : q.d.why === 'put' ? 'Where does it go?' : q.d.why === 'snack' ? 'Which snack do you pay?' : q.d.why === 'left' ? 'Drop the first item of the stall?' : q.d.left ? 'Pick ' + (q.d.left > 1 ? q.d.left + ' different things' : 'one') : q.d.may ? 'Use the ' + esc(V.CARDS[q.d.may].name) + ' now?' : q.d.two ? 'Pick two different things' : 'Choose one'}</h3><div class="ch">${q.d.opts.map((o, i) => { const m = ms.find(x => x.v === i); return m ? mvBtn(m, effHTML(o) || 'Nothing', 'gift', '', V.opText(o)) : `<button type="button" class="btn gift" disabled>${effHTML(o)}</button>`; }).join('')}</div>${skip(q.d.may ? 'Not now' : q.d.why === 'put' ? 'Under my deck' : q.d.why === 'left' ? 'Leave it' : q.d.opts.length === 1 ? 'No thanks' : 'Neither')}`,
     ...boxQ(q, ms, p, skip, big),
     keep: () => `<h3>You pass</h3><p>Touch a card you want to keep. The others go under your deck.</p><div class="ch cds">${ms.filter(m => m.v !== null).map(m => qCard(m, p.hand[m.v])).join('')}</div>${skip(q.d.k.length ? 'That is all' : 'Keep none')}`,
     mate: () => `<h3>Who leaves?</h3><p>The new one is as well trained, and ready.</p><div class="hl">${ms.filter(m => m.v !== null).map(m => { const h = p.helpers[m.v], A = V.HELP[h.id]; return big(m, PIC.help(A.job, h.gold), esc(helpName(A.id)), esc(cap1(V.opText(A[h.gold ? 'g' : 's']))) + '.'); }).join('')}</div>${skip('Nobody')}`,
@@ -7571,7 +7688,7 @@ function doMove(m) {
   if (fgOn() && s === UI.view) { const k = fgKind(m); if (k) G.fg.did[k] = 1; }
   if (!free) { UI.acted = G.round; UI.seen = []; UI.rung = {}; UI.got = null; UI.lastR = ''; UI.fresh = null; UI.skip = false; }
   const wide = !phone(); if (m.t === 'buy' || (m.t === 'ans' && G.q.h === 'buy')) { if (!wide) UI.stallAfter = true; } else UI.stall = false;
-  const F = before(m, s), q0 = G.q, pl0 = m.pay || (m.t === 'dig' || m.t === 'disc' ? VG.payPlan(G, s, VG.digCost(G.sites[m.s])) : m.t === 'beat' ? VG.payPlan(G, s, V.GUARD[gdAt(G, m.s)].tr, V.GUARD[gdAt(G, m.s)].cost.coin) : m.t === 'res' && m.gd == null ? resPlan(m, s) : q0 && q0.h === 'go' && m.v != null ? goPlan(m.v) : null); UI.lost = [].concat(m.t === 'play' ? m.i : [], pl0 && pl0.cards || [], q0 && m.v != null && (q0.h === 'use' ? m.v : q0.h === 'exile' && m.v.z === 'hand' ? m.v.i : []) || []);
+  const F = before(m, s), q0 = G.q, pl0 = m.pay || (m.t === 'dig' || m.t === 'disc' ? VG.payPlan(G, s, VG.digCost(G.sites[m.s])) : m.t === 'beat' ? VG.payPlan(G, s, VG.ST.gd(G, gdAt(G, m.s)).tr, VG.ST.gd(G, gdAt(G, m.s)).cost.coin) : m.t === 'res' && m.gd == null ? resPlan(m, s) : q0 && q0.h === 'go' && m.v != null ? goPlan(m.v) : null); UI.lost = [].concat(m.t === 'play' ? m.i : [], pl0 && pl0.cards || [], q0 && m.v != null && (q0.h === 'use' ? m.v : q0.h === 'exile' && m.v.z === 'hand' ? m.v.i : []) || []);
   const r = VG.apply(G, m); if (!r.ok) { UI.auto = null; render(); return; } if (m.t === 'ans' || !free) G.told = 1;
   if (G.q && (G.q.h === 'buy' || ROWQ[G.q.h]) && !shelfAsk(G.q)) { UI.stall = true; UI.stallAfter = false; }
   UI.busy = true; UI.showing = s; save(); render(); say(capMine(m, was), gainLine(was, s)); const d = travel(m, s, was, F); if (!free) UI.open = m.t;
@@ -7743,7 +7860,7 @@ const RIVALS = ['Tamsin Reed', 'Dr Okoro Bell', 'Mira Holt'], LIKES = { 'Tamsin 
 function startGame(mode, o) {
   o = o || {}; clearTimeout(wait.t); wait.fn = null; const np = o.np || 2, seats = [];
   for (let i = 0; i < np; i++) seats.push(mode === 'hot' ? { name: 'Player ' + (i + 1) } : i === 0 ? { name: 'You' } : { name: (o.names && o.names[i - 1]) || RIVALS[(i - 1) % 3], ai: o.lvl || 'normal' }); seats.forEach(s => { if (s.ai) s.style = LIKES[s.name] || 'mixed'; }); if (o.seats) seats.splice(0, 9, ...o.seats);
-  G = VG.newGame({ np, seats, side: o.side, seed: o.seed, solo: !!o.solo, rivalLevel: o.rivalLevel == null ? o.lvl : o.rivalLevel, rivalName: o.rivalName, first: o.first, twist: o.twist || null, rounds: o.rounds, x4: o.x4, x5: o.x5, lead5: o.lead5, lead4: o.lead4, leaders: o.leaders, track: o.track, red: o.red, goals: o.goals, goalTop: o.goalTop, fierce: o.fierce, story: o.story, x7: o.x7 });
+  G = VG.newGame({ np, seats, side: o.side, seed: o.seed, solo: !!o.solo, rivalLevel: o.rivalLevel == null ? o.lvl : o.rivalLevel, rivalName: o.rivalName, first: o.first, twist: o.twist || null, rounds: o.rounds, x4: o.x4, x5: o.x5, lead5: o.lead5, lead4: o.lead4, leaders: o.leaders, track: o.track, red: o.red, goals: o.goals, goalTop: o.goalTop, fierce: o.fierce, story: o.story, x7: o.x7, promo: o.promo });
   UI.mode = mode; UI.humans = seats.map((s, i) => s.ai ? -1 : i).filter(i => i >= 0); UI.view = UI.humans[0] || 0; UI.camp = o.camp || null; UI.resDone = false;
   if (o.setup) o.setup(G); enterGame(); return G;
 }
@@ -8003,12 +8120,12 @@ function site1(S, x, i) {
   if (S.wreck && S.wreck.i === i) h += `<div class="grow">${PIC.obj('seaplane')}<p><b>${esc(V.CARDS.seaplane.name)}</b> for 5 coins, into your hand. No explorer needed.<br>${esc(cap1(V.opText(V.CARDS.seaplane.ops)))}.</p></div>` + plane1(); return h;
 }
 const plane1 = () => { const m = myTurn() && !G.q && VG.moves(G).find(m => m.t === 'plane'); return m ? mvBtn(m, 'Mend the plane ' + price({ coin: 5 }), 'go') : '<p class="sm">The plane at the wreck costs 5 coins, on your turn.</p>'; };
-const back1 = ms => { const m = ms.find(m => m.t === 'back'); return m ? mvBtn(m, `Give back a tile worth 2 for ${ic('compass')}`, 'alt') : ''; };
+const back1 = ms => { const m = ms.find(m => m.t === 'back' && !m.tag), t = ms.find(m => m.tag); return (m ? mvBtn(m, `Give back a tile worth 2 for ${ic('compass')}`, 'alt') : '') + (t ? mvBtn(t, `Make ${esc(helpName(in1().tag))} ready again`, 'go') : ''); };
 const hoard1 = S => S.hoard ? `<div class="wl">${[3, 4, 5].map(k => { const id = S5.HOARD1[k]; return `<div class="${S.hoard[k] ? '' : 'done'}"><span class="qp">${PIC.obj(id)}</span><span><b>${esc(V.CARDS[id].name)}</b><small>${S.hoard[k] ? 'under ' + pl1(G.temple[k], 'tile') + ' for ' : 'yours'}</small></span><span class="gb">${S.hoard[k] ? price(V.bd(G).TEMPLE[k].cost) : ''}</span></div>`; }).join('')}</div>` : '', pl1 = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 function climb1(S, ms) {
   let h = ''; if (S.rows) { const no = VG.ST.marks(G); h += `<p><b>Open: ${esc(list(Object.keys(S.rows).map(Number).sort((a, b) => a - b).map(rowW)))}.</b> ${no.length ? 'Find a ruin to open one more.' : ''}</p>`; }
   if (S.tide != null) { const t = G.phase === 'play' ? S5.WATER1[G.round] : 0; h += `<p><b>Tonight the water comes to step ${t}.</b> Your magnifier must be higher, or all is lost. The notebook takes a Dread card for each step up to the dry one.</p>` + hoard1(S) + back1(ms); }
-  if (S.ch === 12 && G.p[UI.view].guards.length) h += '<p class="sm">A guardian you beat can pay a step. It leaves the game.</p>'; return h;
+  if (S.tide == null) h += back1(ms); if (S.ch === 12 && G.p[UI.view].guards.length) h += '<p class="sm">A guardian you beat can pay a step. It leaves the game.</p>'; return h;
 }
 function chip1(S, L) { const g = VG.ST.goals(G), n = g.filter(x => x[1]).length; return `<button type="button" class="fnd ch5${L.some(m => m.t === 'back') ? ' glow' : ''}" data-a="chap" data-k="0" aria-label="Chapter ${S.ch - 10}: ${n} of ${g.length} goals reached">${PIC.encBack(S.ch - 10)}<b>${n}/${g.length}</b></button>`; }
 const T1PIC = { 11: [() => PIC.note('#f2bb3b'), () => PIC.obj('journal'), () => PIC.glass('#f2bb3b')], 12: [() => PIC.idol('idol-sun'), () => catPic('dread')], 13: [() => PIC.temple(), () => PIC.temple(), () => catPic('dread')], 14: [() => PIC.note('#f2bb3b'), () => PIC.guard('ash-jaguar'), () => catPic('dread')] };
@@ -8236,21 +8353,21 @@ const crewKind = id => VG.fierce(G.rival, id) ? 'fierce' : G.rival.bold.indexOf(
 function crewTiles() { return `<div class="ctl">${Object.keys(TPIC).map(id => { const k = crewKind(id), out = G.rival.played.indexOf(id) >= 0; return `<span class="ct ${k}${out ? ' out' : ''}" aria-label="${esc(VG.rvOf(id).name)}, ${k}${out ? ', played' : ''}">${TPIC[id]()}<small>${k}</small></span>`; }).join('')}</div>`; }
 // ---------------------------------------------------------------- before the game: which boxes lie on the table, and who leads us
 // Every box that joins the game is on from the first visit; the add-ons for playing alone and the other climbs are offered, never forced. v 2: an "off" stored before was only the old default
-const JOIN = { x4: 'New finds', x5: 'More finds', x7: 'New pieces', lead: 'Leaders', lead5: 'More leaders', red: 'Red moon' }, allBox = () => Object.keys(JOIN).reduce((o, k) => (o[k] = true, o), { v: 2 });
+const JOIN = { x4: 'New finds', x5: 'More finds', x7: 'New pieces', lead: 'Leaders', lead5: 'More leaders', red: 'Red moon', promo: 'Extra cards' }, allBox = () => Object.keys(JOIN).reduce((o, k) => (o[k] = true, o), { v: 2 });
 // a new kind of piece: one line, the first time it matters
 const once = (k, t) => { const N = UI.prefs.news = UI.prefs.news || {}, now = G.round + '.' + G.turns; if (!N[k]) { N[k] = now; savePrefs(); } return N[k] === now ? t : ''; };
 const BOXES = () => { const b = UI.prefs.box; return b && b.v === 2 ? b : UI.prefs.box = Object.assign({ saga1: true }, b || {}, allBox()); };
 const boxOn = () => Object.keys(JOIN).filter(k => BOXES()[k]), withW = () => { const n = boxOn().length; return n ? 'with ' + n + ' extra' + (n > 1 ? 's' : '') : 'base box only'; };
 // "Surprise me": any shore or climb, drawn when the game starts
 const drawTrack = () => { const L = ['near', 'far', 'mimic', 'ember', 'cascade', 'root', 'night', 'day'], k = L[Math.floor(Math.random() * L.length)]; return k === 'near' ? { side: 1, track: 0 } : k === 'far' ? { side: 2, track: 0 } : { side: UI.opts.side || 1, track: k }; };
-const boxOpts = () => { const b = BOXES(); return Object.assign({ x4: !!b.x4, x5: !!b.x5, x7: !!b.x7, lead5: !!b.lead5, lead4: !!b.lead, track: b.track || 0, red: !!b.red }, b.track === 'any' ? drawTrack() : {}, UI.opts.opp === 0 && !UI.opts.hot ? { goals: +b.goals || 0, goalTop: !!b.top, fierce: !!b.fierce } : {}); };
+const boxOpts = () => { const b = BOXES(); return Object.assign({ x4: !!b.x4, x5: !!b.x5, x7: !!b.x7, lead5: !!b.lead5, lead4: !!b.lead, track: b.track || 0, red: !!b.red, promo: !!b.promo }, b.track === 'any' ? drawTrack() : {}, UI.opts.opp === 0 && !UI.opts.hot ? { goals: +b.goals || 0, goalTop: !!b.top, fierce: !!b.fierce } : {}); };
 function boxWords() { const b = BOXES(), L = [withW(), b.track && (b.track === 'any' ? 'a drawn island' : V.CLIMBS[b.track].name.toLowerCase()), alone() && +b.goals && 'crew goals', alone() && b.fierce && 'fierce crew'].filter(Boolean); return ', ' + list(L); }
 // alone: the two add-ons and the second story stand right under the choice of players
 function alonePanel() { const b = BOXES(), chip = boxChip; return `<b>Two add-ons for playing alone</b><div class="seg">${chip('goals', '0', !+b.goals, 'No goals', 'as always')}${[2, 3, 4].map(n => chip('goals', n, +b.goals === n, n + ' goals', n === 2 ? 'a taste' : n === 3 ? 'best' : 'harder')).join('')}</div><div class="seg">${chip('top', '', b.top, 'First goal: 4', 'instead of 2')}${chip('fierce', '', b.fierce, 'Fierce crew', 'levels 5 to 10')}${s1Chip()}</div>`; }
 const boxChip = (k, v, on, l, s) => `<button type="button" class="chipb${on ? ' on' : ''}" data-a="box" data-k="${k}" data-v="${v}" aria-pressed="${!!on}">${l}<small>${s}</small></button>`;
 function boxPanel() {
   const b = BOXES(), chip = boxChip, on = boxOn();
-  return `<div class="tsets tbox2"><b>${cap1(withW())}${on.length ? ': ' + on.map(k => JOIN[k].toLowerCase()).join(', ') : ''}</b><div class="seg"><button type="button" class="chipb${on.length ? '' : ' on'}" data-a="boxall" data-v="0">Base box only</button><button type="button" class="chipb${on.length === 6 ? ' on' : ''}" data-a="boxall" data-v="1">All extras</button></div><b>Leaders</b><div class="seg">${chip('x4', '', b.x4, 'New finds', '46 pieces')}${chip('lead', '', b.lead, 'Leaders', 'six to choose')}${chip('red', '', b.red, 'Red moon', 'stall moves faster')}</div>${panel5(b, chip)}<b>Which climb?</b><div class="seg">${chip('track', '', !b.track, 'The shore\'s own', 'as always')}${chip('track', 'any', b.track === 'any', 'Surprise me', 'any island')}${['mimic', 'ember'].map(k => chip('track', k, b.track === k, V.CLIMBS[k].name, 'harder')).join('')}</div><div class="seg">${climbs5(b, chip)}</div>${panel7(b, chip)}${alone() ? alonePanel() : '<p class="sm">Alone, two more add-ons wait at the choice of players.</p>'}<div class="b2end"><button type="button" class="btn" data-a="tale">The second story<small>six chapters, alone</small></button>${s1Btn()}<button type="button" class="btn" data-a="boxes">Done</button></div></div>`;
+  return `<div class="tsets tbox2"><b>${cap1(withW())}${on.length ? ': ' + on.map(k => JOIN[k].toLowerCase()).join(', ') : ''}</b><div class="seg"><button type="button" class="chipb${on.length ? '' : ' on'}" data-a="boxall" data-v="0">Base box only</button><button type="button" class="chipb${on.length === 7 ? ' on' : ''}" data-a="boxall" data-v="1">All extras</button></div><b>Leaders</b><div class="seg">${chip('x4', '', b.x4, 'New finds', '46 pieces')}${chip('lead', '', b.lead, 'Leaders', 'six to choose')}${chip('red', '', b.red, 'Red moon', 'stall moves faster')}${chip('promo', '', b.promo, 'Extra cards', 'four single cards')}</div>${panel5(b, chip)}<b>Which climb?</b><div class="seg">${chip('track', '', !b.track, 'The shore\'s own', 'as always')}${chip('track', 'any', b.track === 'any', 'Surprise me', 'any island')}${['mimic', 'ember'].map(k => chip('track', k, b.track === k, V.CLIMBS[k].name, 'harder')).join('')}</div><div class="seg">${climbs5(b, chip)}</div>${panel7(b, chip)}${alone() ? alonePanel() : '<p class="sm">Alone, two more add-ons wait at the choice of players.</p>'}<div class="b2end"><button type="button" class="btn" data-a="tale">The second story<small>six chapters, alone</small></button>${s1Btn()}<button type="button" class="btn" data-a="boxes">Done</button></div></div>`;
 }
 UIACT.boxes = () => { UI.tset = UI.tset === 'box' ? true : 'box'; showTitle(); };
 UIACT.boxall = t => { const b = UI.prefs.box = Object.assign({}, BOXES()); Object.keys(JOIN).forEach(k => { b[k] = t.dataset.v === '1'; }); b.saga1 = t.dataset.v === '1'; savePrefs(); showTitle(); };
@@ -8275,7 +8392,7 @@ const BXP = (() => {
     x4: () => G1(X4.ITEMS, X4.ARTS.concat('twin-idols2'), X4.S1.concat(X4.S2), X4.GUARDS, X4.IDOLS, X4.HELPERS.concat('h-digger2'), V.LEADS),
     x5: () => G1(X5.ITEMS, X5.ARTS, X5.S1.concat(X5.S2), X5.GUARDS, X5.IDOLS, X5.HELPERS.concat('h-rusty'), V.LEADS5.filter(k => !V.LEAD[k].plain)).concat({ k: 'e', l: 'Encounters', ids: T('e', Object.keys(V.ENC)) }, { k: 'pl', l: 'Two simple starts', extra: 1, note: 'No own rules, only two good items in the deck from the start.', ids: T('l', V.LEADS5.filter(k => V.LEAD[k].plain)) }),
     x7: () => G1([], [], X7.S1.concat(X7.S2), X7.GUARDS, X7.IDOLS, X7.HELPERS),
-    x1: () => [], x3: () => [{ k: 'w', l: 'What the crew wants', ids: T('w', V.GOALS.map(g => g.id)) }, { k: 'f', l: 'Fierce crew tiles', ids: T('f', Object.keys(TPIC)) }], x2: () => []
+    x1: () => [], x3: () => [{ k: 'w', l: 'What the crew wants', ids: T('w', V.GOALS.map(g => g.id)) }, { k: 'f', l: 'Fierce crew tiles', ids: T('f', Object.keys(TPIC)) }], x2: () => G1(V.PROMO.ITEMS, V.PROMO.ARTS, [], [], [], []), x8: () => []
   };
   const W = (n, a, b) => n + ' ' + (n === 1 ? a : b), dot = t => cap1(t).replace(/\.?$/, '.');
   const signs = c => `<span class="bpsg">${c.cost && c.cost < 90 ? `<b>${c.cost}</b>${ic(c.t === 'item' ? 'coin' : 'compass')}` : ''}${c.tr.map(x => ic(x)).join('')}${c.vp ? `<b>${c.vp}</b>${ic('star')}` : ''}</span>`;
@@ -8297,9 +8414,10 @@ const BXP = (() => {
     box('x4', 'Leaders and two temples', 'Six leaders with their own cards, new finds, two harder climbs.', ['x4', 'lead', 'red'], 81, { p: 'The Ape stairs and the ember climb: choose them under Rivals and island. The Red moon makes the stall move faster.' }),
     box('x5', 'The second story', 'Encounters, two leaders, two more climbs and a story in six chapters.', ['x5', 'lead5'], 121, { p: 'Two climbs, a waterfall, cogs and newspapers. The version of the story for two players together is missing.' }),
     box('x7', 'Night and day temples', 'A new island with two sides, guardians, helpers and idols.', ['x7'], 26, { p: 'The night temple and the day temple with their own camps, 24 temple tiles, dark tablets and lanterns. Choose the island under Rivals and island.' }),
-    box('x1', 'The lost scholar', 'A story in four chapters for one player.', ['saga1'], 0, { say: '4 chapters', p: 'Four chapters, played alone. The printed story cards are not public, so our 23 story cards are our own. You meet them in the story.' }),
+    box('x1', 'The lost scholar', 'A story in four chapters for one player.', ['saga1'], 0, { say: '4 chapters, 47 story cards', p: 'Four chapters, played alone. All 47 story cards do what the printed ones do; their names and words are ours. You meet them in the story.' }),
     box('x3', 'Two add-ons for playing alone', 'What the crew wants, and a fiercer crew.', null, 10, { inL: 'play alone', inT: 'choose them under Rivals and island, Alone' }),
-    box('x2', 'Four single cards', 'Given away in 2021 and 2024.', null, 0, { say: 'missing: 0 of 4 cards', inL: 'missing', inT: 'not in the game', p: 'What is printed on these four cards is not public, so they are missing here.' })];
+    box('x2', 'Four single cards', 'Given away in 2021 and 2024.', ['promo'], 4, { p: 'Listening Stones needs another player, so it stays out of a solo game. The stories use their own cards only.' }),
+    box('x8', 'Not in the game yet', 'A later card expansion.', null, 0, { say: '0 of 52 pieces', inL: 'missing', inT: 'not in the game', p: '30 artifacts, 20 items and 2 deep ruins of a later card expansion. Also missing: the version of the second story for two players together.' })];
   return GXBOX({ boxes: B, card, open: '[data-bx-open]', get: k => k === 'saga1' ? !!BOXES().saga1 : !!BOXES()[k], put: (k, v) => { BOXES()[k] = v; }, save: savePrefs, title: () => !$('#start').hidden, render: () => { if (!$('#start').hidden) showTitle(); }, play: () => { const b = $('#start [data-a="start"]'); if (b) b.click(); } });
 })();
 // ===================== the first game teaches the rules: the aim, what a turn is, then every kind of action once, when it can really be done =====================
@@ -8859,7 +8977,7 @@ GXR.init({key:'vinegrave',title:'Rules',pages:PAGES,drawer:'rulesd',
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '246854a5dabb0f5bfa12da644dde48db', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '8e8987286f31a4880020ae6341494179', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

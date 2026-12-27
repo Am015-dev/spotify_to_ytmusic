@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "vinegrave",
+  "title": "Story cards as printed",
+  "items": [
+   "The solo story now deals the 47 printed cards; our own 23 are out",
+   "Four single cards are in, with a switch of their own",
+   "The big temple tile now costs what the printed one does"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "hoardbreakers",
   "title": "Only the printed adventures",
   "items": [
