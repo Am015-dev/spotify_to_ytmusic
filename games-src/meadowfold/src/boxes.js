@@ -7,22 +7,22 @@ MF.HOLES = { C: { '3,2': 1 } };
 MF.FRESH = { D: { '0,1': 1, '0,2': 1, '1,0': 1, '1,2': 1, '6,0': 1, '7,0': 1, '7,1': 1 } };
 MF.SIDES = { A: 'river', B: 'islands', C: 'city', D: 'dry land' };
 // ---- three-colour habitats: 10 more animals (ids 51-60). Their habitats may also be mirrored. ----
-// Read on the publisher's pictures; card 59: its third token is hidden on every public picture, the building there is our own choice (the only colour mix the other nine leave open with water and leaves).
+// Read on the publisher's pictures; compared with content/x3.json.
 MF.THREE = [
   { id: 51, an: 'armadillo', name: 'Scree Armadillo', pts: [7, 16], pat: [{ d: -1, n: 'water' }, { d: 0, n: 'mount2', cube: 1 }, { d: 0, n: 'field' }] },
-  { id: 52, an: 'gecko', name: 'Moss Gecko', pts: [3, 10, 15], pat: [{ d: -1, n: 'water' }, { d: 1, n: 'mount1' }, { d: 0, n: 'tree1', cube: 1 }] },
+  { id: 52, an: 'gecko', name: 'Moss Gecko', pts: [3, 10, 16], pat: [{ d: -1, n: 'water' }, { d: 1, n: 'mount1' }, { d: 0, n: 'tree1', cube: 1 }] },
   { id: 53, an: 'praying-mantis', name: 'Wheat Mantis', pts: [5, 12], pat: [{ d: -1, n: 'build' }, { d: 0, n: 'field', cube: 1 }, { d: 0, n: 'mount1' }] },
   { id: 54, an: 'raven', name: 'Chimney Raven', pts: [4, 10, 17], pat: [{ d: -1, n: 'tree1' }, { d: 5, n: 'mount1' }, { d: 1, n: 'build', cube: 1 }] },
   { id: 55, an: 'crane', name: 'Reed Crane', pts: [6, 13], pat: [{ d: -1, n: 'field' }, { d: 1, n: 'tree3' }, { d: 0, n: 'water', cube: 1 }] },
   { id: 56, an: 'chicken', name: 'Yard Hen', pts: [5, 11], pat: [{ d: -1, n: 'water' }, { d: 1, n: 'field' }, { d: 0, n: 'build', cube: 1 }] },
   { id: 57, an: 'snail', name: 'Pool Snail', pts: [7, 16], pat: [{ d: -1, n: 'mount2' }, { d: 1, n: 'tree2' }, { d: 5, n: 'water', cube: 1 }] },
   { id: 58, an: 'badger', name: 'Sett Badger', pts: [4, 9, 16], pat: [{ d: -1, n: 'build' }, { d: 1, n: 'mount1', cube: 1 }, { d: 0, n: 'field' }] },
-  { id: 59, an: 'parrot-head', name: 'Canopy Parrot', pts: [4, 8, 15], pat: [{ d: -1, n: 'water' }, { d: 1, n: 'tree1', cube: 1 }, { d: 0, n: 'build' }] },
+  { id: 59, an: 'parrot-head', name: 'Canopy Parrot', pts: [4, 8, 15], pat: [{ d: -1, n: 'water' }, { d: 1, n: 'tree1', cube: 1 }, { d: 0, n: 'field' }] },
   { id: 60, an: 'ostrich', name: 'Plain Ostrich', pts: [5, 13], pat: [{ d: -1, n: 'tree3' }, { d: 5, n: 'mount1' }, { d: 1, n: 'field', cube: 1 }] }];
 MF.MIRROR = [4, 3, 2, 1, 0, 5];   // direction of the mirrored habitat for each direction 0-5
 // ---- refuges: 10 tiles, one for each pair of colours. st = the stack from the ground up, cols = the 2 colours that score and whose animals may move in. ----
 MF.REFUGE = [
-  { id: 1, name: 'Cliff Hamlet', st: ['build', 'build', 'mount', 'mount'], cols: ['mount', 'build'] },
+  { id: 1, name: 'Cliff Hamlet', st: ['trunk', 'build', 'mount', 'mount'], cols: ['mount', 'build'] },
   { id: 2, name: 'Golden Mesa', st: ['field', 'field', 'mount', 'mount'], cols: ['mount', 'field'] },
   { id: 3, name: 'Flower Hill', st: ['leaf', 'leaf', 'field', 'field'], cols: ['field', 'leaf'] },
   { id: 4, name: 'Warm Springs', st: ['field', 'water', 'water', 'water'], cols: ['water', 'field'] },
@@ -41,4 +41,4 @@ MF.ECHO = [
   { id: 69, name: 'Grotto Echo', pat: [{ d: -1, n: 'water' }, { d: 3, n: 'mount1', cube: 1 }] }, { id: 70, name: 'Heath Echo', pat: [{ d: -1, n: 'mount1' }, { d: 3, n: 'tree1', cube: 1 }] }];
 MF.ECHO.forEach(function (c) { c.echo = 1; c.an = 'echo'; });
 // ---- launch gift: an 11th spirit card and clear pawns for the settled spirits. The bonus is the published one; the habitat is on no public picture, so this one is ours. ----
-MF.GIFT = { id: 43, an: 'gorilla', name: 'Spirit of the Full Clearing', sc: 'friends', pat: [{ d: -1, n: 'tree1' }, { d: 3, n: 'field', cube: 1 }, { d: 5, n: 'tree1' }] };
+MF.GIFT = { id: 43, an: 'gorilla', name: 'Spirit of the Full Clearing', sc: 'friends', pat: [{ d: -1, n: 'mount3' }, { d: 0, n: 'field', cube: 1 }, { d: 0, n: 'tree3' }] };

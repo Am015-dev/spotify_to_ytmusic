@@ -26,8 +26,6 @@ var BXP = (function () {
     if (c.echo) { o.ty = 'Echo card'; o.x = 'Take it instead of an animal. Each of its 2 blocks scores 2 alone, or 5 on a hex with an animal or spirit block, whichever came first.'; }
     else if (c.pts) { o.ty = n > 50 ? 'Animal card, three colours' : 'Animal card'; o.x = 'The animal lives where its picture is.' + (n > 50 ? ' The habitat may also be mirrored.' : '') + ' Each animal you settle uncovers the next number; you score the highest one.'; o.y.push(['Points', c.pts.join(', ')]); }
     else { o.ty = 'Spirit card'; o.x = 'Settle the spirit once. Its bonus counts at the end.'; o.y.push(['Bonus', spiritText(c.sc)]); }
-    if (n === 43) o.foot = ['The habitat of this card is our own: the printed one is on no public picture.'];
-    if (n === 59) o.foot = ['The third token of this habitat is hidden on every public picture: the building is our own choice.'];
     if (alt) { o.n += ', second picture'; o.foot = ['Our own second drawing. It changes no rule.']; }
     return o;
   }

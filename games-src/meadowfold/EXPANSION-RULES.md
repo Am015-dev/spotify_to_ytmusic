@@ -15,7 +15,7 @@ All boxes: 1-4 players. Turn order and end triggers do not change in any box unl
 - Set-up: shuffle 10 new animal cards into the 32.
 - **Replaced:** a habitat may now be turned AND mirrored. Engine: `E.ways` needs the mirrored pattern (direction map `[4,3,2,1,0,5]`, as in the rules test) when the box is on.
   No effect on base animal cards. The test "every habitat matches its mirror image" must stay base-only.
-- Added: habitats with three colours. All ten are read on publisher pictures (data: src/boxes.js, ids 51-60), but for the third token of card 59, which lies hidden on every one: ours is a building.
+- Added: habitats with three colours. All ten are read on publisher pictures (data: src/boxes.js, ids 51-60).
 - Scoring, turn, end: unchanged.
 
 ## x4a Refuge tiles (2026)

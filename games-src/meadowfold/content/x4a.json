@@ -1,0 +1,189 @@
+{
+ "box": "x4a",
+ "printed": 10,
+ "in_source": 10,
+ "legend": "cells: col and halfrow as drawn on the card (flat-topped hexes; neighbours differ by halfrow 2 in one column or by 1 in the next). treeN = leaf on N-1 trunks, mountN = N grey, build = red on one token, trunk1/red1 = that token alone; home = where the animal cube goes. track = points from first cube taken to last.",
+ "cards": [
+  {
+   "key": 1,
+   "kind": "refuge tile",
+   "copies": 1,
+   "stack_from_ground": [
+    "trunk",
+    "build",
+    "mount",
+    "mount"
+   ],
+   "colours": [
+    "mount",
+    "build"
+   ],
+   "points_per_neighbour": 3,
+   "text": "Build this stack; then 3 per neighbouring space topped by one of its two colours.",
+   "source": "photo"
+  },
+  {
+   "key": 2,
+   "kind": "refuge tile",
+   "copies": 1,
+   "stack_from_ground": [
+    "field",
+    "field",
+    "mount",
+    "mount"
+   ],
+   "colours": [
+    "mount",
+    "field"
+   ],
+   "points_per_neighbour": 3,
+   "text": "Build this stack; then 3 per neighbouring space topped by one of its two colours.",
+   "source": "photo"
+  },
+  {
+   "key": 3,
+   "kind": "refuge tile",
+   "copies": 1,
+   "stack_from_ground": [
+    "leaf",
+    "leaf",
+    "field",
+    "field"
+   ],
+   "colours": [
+    "field",
+    "leaf"
+   ],
+   "points_per_neighbour": 3,
+   "text": "Build this stack; then 3 per neighbouring space topped by one of its two colours.",
+   "source": "photo"
+  },
+  {
+   "key": 4,
+   "kind": "refuge tile",
+   "copies": 1,
+   "stack_from_ground": [
+    "field",
+    "water",
+    "water",
+    "water"
+   ],
+   "colours": [
+    "water",
+    "field"
+   ],
+   "points_per_neighbour": 3,
+   "text": "Build this stack; then 3 per neighbouring space topped by one of its two colours.",
+   "source": "photo"
+  },
+  {
+   "key": 5,
+   "kind": "refuge tile",
+   "copies": 1,
+   "stack_from_ground": [
+    "mount",
+    "mount",
+    "water",
+    "water"
+   ],
+   "colours": [
+    "water",
+    "mount"
+   ],
+   "points_per_neighbour": 3,
+   "text": "Build this stack; then 3 per neighbouring space topped by one of its two colours.",
+   "source": "photo"
+  },
+  {
+   "key": 6,
+   "kind": "refuge tile",
+   "copies": 1,
+   "stack_from_ground": [
+    "water",
+    "trunk",
+    "leaf",
+    "leaf"
+   ],
+   "colours": [
+    "leaf",
+    "water"
+   ],
+   "points_per_neighbour": 3,
+   "text": "Build this stack; then 3 per neighbouring space topped by one of its two colours.",
+   "source": "photo"
+  },
+  {
+   "key": 7,
+   "kind": "refuge tile",
+   "copies": 1,
+   "stack_from_ground": [
+    "mount",
+    "mount",
+    "trunk",
+    "leaf"
+   ],
+   "colours": [
+    "leaf",
+    "mount"
+   ],
+   "points_per_neighbour": 3,
+   "text": "Build this stack; then 3 per neighbouring space topped by one of its two colours.",
+   "source": "photo"
+  },
+  {
+   "key": 8,
+   "kind": "refuge tile",
+   "copies": 1,
+   "stack_from_ground": [
+    "water",
+    "water",
+    "trunk",
+    "build"
+   ],
+   "colours": [
+    "build",
+    "water"
+   ],
+   "points_per_neighbour": 3,
+   "text": "Build this stack; then 3 per neighbouring space topped by one of its two colours.",
+   "source": "photo"
+  },
+  {
+   "key": 9,
+   "kind": "refuge tile",
+   "copies": 1,
+   "stack_from_ground": [
+    "trunk",
+    "trunk",
+    "build",
+    "leaf"
+   ],
+   "colours": [
+    "leaf",
+    "build"
+   ],
+   "points_per_neighbour": 3,
+   "text": "Build this stack; then 3 per neighbouring space topped by one of its two colours.",
+   "source": "photo"
+  },
+  {
+   "key": 10,
+   "kind": "refuge tile",
+   "copies": 1,
+   "stack_from_ground": [
+    "field",
+    "trunk",
+    "trunk",
+    "build"
+   ],
+   "colours": [
+    "build",
+    "field"
+   ],
+   "points_per_neighbour": 3,
+   "text": "Build this stack; then 3 per neighbouring space topped by one of its two colours.",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}

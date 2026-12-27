@@ -1,0 +1,47 @@
+{
+ "box": "x4b",
+ "printed": 2,
+ "in_source": 2,
+ "legend": "cells: col and halfrow as drawn on the card (flat-topped hexes; neighbours differ by halfrow 2 in one column or by 1 in the next). treeN = leaf on N-1 trunks, mountN = N grey, build = red on one token, trunk1/red1 = that token alone; home = where the animal cube goes. track = points from first cube taken to last.",
+ "cards": [
+  {
+   "key": "C",
+   "kind": "board side",
+   "copies": 4,
+   "columns": [
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3
+   ],
+   "spaces": 26,
+   "hole": "centre space of column 4",
+   "text": "Building 8 points with 4 or more colours around (rule book).",
+   "source": "photo"
+  },
+  {
+   "key": "D",
+   "kind": "board side",
+   "copies": 4,
+   "columns": [
+    2,
+    3,
+    3,
+    4,
+    3,
+    4,
+    4,
+    2
+   ],
+   "spaces": 25,
+   "ordinary_at_start": "column 1 both; column 2 top and bottom; column 7 top; column 8 both (7); other 18 dry",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "scores of C and D are not on the board faces: rule book"
+ ]
+}

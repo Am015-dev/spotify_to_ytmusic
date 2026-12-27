@@ -540,9 +540,9 @@
      "what": "Habitat of that card",
      "published": 1,
      "ours": 1,
-     "state": "ours",
-     "source": "FORUM",
-     "note": "no picture of the card found (publisher site, shops, event pages, two searches); ours: a field between two single leaves"
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read on a card picture: rock of 3, field (home), tree of 3 in a straight line"
     },
     {
      "what": "Clear spirit pawns that replace the spirit cubes (looks only)",
@@ -650,12 +650,12 @@
      "note": "a page of the rules book with both ways of one home, instead of a card"
     },
     {
-     "what": "Last card face: water, tree of 1 (home), third token hidden; track 4/8/15",
+     "what": "Last card face: water, tree of 1 (home), field; track 4/8/15",
      "published": 1,
      "ours": 1,
-     "state": "ours",
+     "state": "in",
      "source": "PHOTO",
-     "note": "the third token lies under another card on every public picture (publisher, 3 shops, reviews); we use a building, the only colour mix the other nine cards leave open"
+     "note": "read on a card picture"
     }
    ],
    "rules": [

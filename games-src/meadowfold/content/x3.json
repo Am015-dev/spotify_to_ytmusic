@@ -1,0 +1,323 @@
+{
+ "box": "x3",
+ "printed": 10,
+ "in_source": 10,
+ "legend": "cells: col and halfrow as drawn on the card (flat-topped hexes; neighbours differ by halfrow 2 in one column or by 1 in the next). treeN = leaf on N-1 trunks, mountN = N grey, build = red on one token, trunk1/red1 = that token alone; home = where the animal cube goes. track = points from first cube taken to last.",
+ "cards": [
+  {
+   "key": 51,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "mount2",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "field",
+     "home": false
+    }
+   ],
+   "track": [
+    7,
+    16
+   ],
+   "text": "Three-colour habitat; may be turned or mirrored.",
+   "source": "photo"
+  },
+  {
+   "key": 52,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "mount1",
+     "home": false
+    },
+    {
+     "col": 2,
+     "halfrow": 1,
+     "stack": "tree1",
+     "home": true
+    }
+   ],
+   "track": [
+    3,
+    10,
+    16
+   ],
+   "text": "Three-colour habitat; may be turned or mirrored.",
+   "source": "photo"
+  },
+  {
+   "key": 53,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "build",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "field",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "mount1",
+     "home": false
+    }
+   ],
+   "track": [
+    5,
+    12
+   ],
+   "text": "Three-colour habitat; may be turned or mirrored.",
+   "source": "photo"
+  },
+  {
+   "key": 54,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree1",
+     "home": false
+    },
+    {
+     "col": 0,
+     "halfrow": 2,
+     "stack": "mount1",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "build",
+     "home": true
+    }
+   ],
+   "track": [
+    4,
+    10,
+    17
+   ],
+   "text": "Three-colour habitat; may be turned or mirrored.",
+   "source": "photo"
+  },
+  {
+   "key": 55,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "tree3",
+     "home": false
+    },
+    {
+     "col": 2,
+     "halfrow": 1,
+     "stack": "water",
+     "home": true
+    }
+   ],
+   "track": [
+    6,
+    13
+   ],
+   "text": "Three-colour habitat; may be turned or mirrored.",
+   "source": "photo"
+  },
+  {
+   "key": 56,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 2,
+     "halfrow": 1,
+     "stack": "build",
+     "home": true
+    }
+   ],
+   "track": [
+    5,
+    11
+   ],
+   "text": "Three-colour habitat; may be turned or mirrored.",
+   "source": "photo"
+  },
+  {
+   "key": 57,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "mount2",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "tree2",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 2,
+     "stack": "water",
+     "home": true
+    }
+   ],
+   "track": [
+    7,
+    16
+   ],
+   "text": "Three-colour habitat; may be turned or mirrored.",
+   "source": "photo"
+  },
+  {
+   "key": 58,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "build",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "mount1",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 1,
+     "stack": "field",
+     "home": false
+    }
+   ],
+   "track": [
+    4,
+    9,
+    16
+   ],
+   "text": "Three-colour habitat; may be turned or mirrored.",
+   "source": "photo"
+  },
+  {
+   "key": 59,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "tree1",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 1,
+     "stack": "field",
+     "home": false
+    }
+   ],
+   "track": [
+    4,
+    8,
+    15
+   ],
+   "text": "Three-colour habitat; may be turned or mirrored.",
+   "source": "photo"
+  },
+  {
+   "key": 60,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree3",
+     "home": false
+    },
+    {
+     "col": 0,
+     "halfrow": 2,
+     "stack": "mount1",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "field",
+     "home": true
+    }
+   ],
+   "track": [
+    5,
+    13
+   ],
+   "text": "Three-colour habitat; may be turned or mirrored.",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}

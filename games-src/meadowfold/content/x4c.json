@@ -1,0 +1,219 @@
+{
+ "box": "x4c",
+ "printed": 10,
+ "in_source": 10,
+ "legend": "cells: col and halfrow as drawn on the card (flat-topped hexes; neighbours differ by halfrow 2 in one column or by 1 in the next). treeN = leaf on N-1 trunks, mountN = N grey, build = red on one token, trunk1/red1 = that token alone; home = where the animal cube goes. track = points from first cube taken to last.",
+ "cards": [
+  {
+   "key": 61,
+   "kind": "echo",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "mount1",
+     "home": true
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "tree2",
+     "home": false
+    }
+   ],
+   "text": "Two echo cubes; each goes on this home. No points printed on the card.",
+   "source": "photo"
+  },
+  {
+   "key": 62,
+   "kind": "echo",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "build",
+     "home": true
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "tree1",
+     "home": false
+    }
+   ],
+   "text": "Two echo cubes; each goes on this home. No points printed on the card.",
+   "source": "photo"
+  },
+  {
+   "key": 63,
+   "kind": "echo",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "field",
+     "home": true
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "trunk1",
+     "home": false
+    }
+   ],
+   "text": "Two echo cubes; each goes on this home. No points printed on the card.",
+   "source": "photo"
+  },
+  {
+   "key": 64,
+   "kind": "echo",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "water",
+     "home": true
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "trunk1",
+     "home": false
+    }
+   ],
+   "text": "Two echo cubes; each goes on this home. No points printed on the card.",
+   "source": "photo"
+  },
+  {
+   "key": 65,
+   "kind": "echo",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree2",
+     "home": true
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "water",
+     "home": false
+    }
+   ],
+   "text": "Two echo cubes; each goes on this home. No points printed on the card.",
+   "source": "photo"
+  },
+  {
+   "key": 66,
+   "kind": "echo",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "field",
+     "home": true
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "red1",
+     "home": false
+    }
+   ],
+   "text": "Two echo cubes; each goes on this home. No points printed on the card.",
+   "source": "photo"
+  },
+  {
+   "key": 67,
+   "kind": "echo",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "build",
+     "home": true
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "trunk1",
+     "home": false
+    }
+   ],
+   "text": "Two echo cubes; each goes on this home. No points printed on the card.",
+   "source": "photo"
+  },
+  {
+   "key": 68,
+   "kind": "echo",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "water",
+     "home": true
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "field",
+     "home": false
+    }
+   ],
+   "text": "Two echo cubes; each goes on this home. No points printed on the card.",
+   "source": "photo"
+  },
+  {
+   "key": 69,
+   "kind": "echo",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "mount1",
+     "home": true
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "water",
+     "home": false
+    }
+   ],
+   "text": "Two echo cubes; each goes on this home. No points printed on the card.",
+   "source": "photo"
+  },
+  {
+   "key": 70,
+   "kind": "echo",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree1",
+     "home": true
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "mount1",
+     "home": false
+    }
+   ],
+   "text": "Two echo cubes; each goes on this home. No points printed on the card.",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}

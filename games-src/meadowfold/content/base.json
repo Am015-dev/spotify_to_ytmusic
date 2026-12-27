@@ -1,0 +1,1258 @@
+{
+ "box": "base",
+ "printed": 42,
+ "in_source": 42,
+ "legend": "cells: col and halfrow as drawn on the card (flat-topped hexes; neighbours differ by halfrow 2 in one column or by 1 in the next). treeN = leaf on N-1 trunks, mountN = N grey, build = red on one token, trunk1/red1 = that token alone; home = where the animal cube goes. track = points from first cube taken to last.",
+ "cards": [
+  {
+   "key": 1,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree3",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "water",
+     "home": true
+    }
+   ],
+   "track": [
+    4,
+    9,
+    15
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 2,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "mount1",
+     "home": false
+    },
+    {
+     "col": 0,
+     "halfrow": 2,
+     "stack": "mount1",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "water",
+     "home": true
+    }
+   ],
+   "track": [
+    4,
+    10,
+    16
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 3,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "mount3",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "water",
+     "home": true
+    }
+   ],
+   "track": [
+    3,
+    6,
+    10,
+    16
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 4,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree1",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "tree1",
+     "home": false
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "water",
+     "home": true
+    }
+   ],
+   "track": [
+    5,
+    10,
+    16
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 5,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree1",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "water",
+     "home": true
+    }
+   ],
+   "track": [
+    2,
+    4,
+    6,
+    10,
+    15
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 6,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "build",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "water",
+     "home": true
+    }
+   ],
+   "track": [
+    2,
+    4,
+    8,
+    13
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 7,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 0,
+     "halfrow": 2,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "water",
+     "home": true
+    }
+   ],
+   "track": [
+    4,
+    10,
+    16
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 8,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "build",
+     "home": true
+    }
+   ],
+   "track": [
+    5,
+    10,
+    16
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 9,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "build",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 1,
+     "stack": "field",
+     "home": false
+    }
+   ],
+   "track": [
+    5,
+    10,
+    17
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 10,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "build",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 1,
+     "stack": "water",
+     "home": false
+    }
+   ],
+   "track": [
+    5,
+    10,
+    17
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 11,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree3",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "build",
+     "home": true
+    }
+   ],
+   "track": [
+    4,
+    9,
+    15
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 12,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree2",
+     "home": false
+    },
+    {
+     "col": 0,
+     "halfrow": 2,
+     "stack": "tree2",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "build",
+     "home": true
+    }
+   ],
+   "track": [
+    5,
+    12
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 13,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 2,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 2,
+     "halfrow": 1,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "tree2",
+     "home": true
+    }
+   ],
+   "track": [
+    8,
+    18
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 14,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "mount2",
+     "home": false
+    },
+    {
+     "col": 0,
+     "halfrow": 2,
+     "stack": "mount2",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "tree1",
+     "home": true
+    }
+   ],
+   "track": [
+    5,
+    11
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 15,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "build",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "tree1",
+     "home": false
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "tree1",
+     "home": true
+    }
+   ],
+   "track": [
+    5,
+    10,
+    17
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 16,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 0,
+     "halfrow": 2,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "tree2",
+     "home": true
+    }
+   ],
+   "track": [
+    4,
+    9,
+    14
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 17,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "build",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "tree2",
+     "home": true
+    }
+   ],
+   "track": [
+    4,
+    8,
+    13
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 18,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree1",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "tree2",
+     "home": true
+    }
+   ],
+   "track": [
+    3,
+    6,
+    10,
+    15
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 19,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 0,
+     "halfrow": 2,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "tree3",
+     "home": true
+    }
+   ],
+   "track": [
+    4,
+    10,
+    16
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 20,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "tree3",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 1,
+     "stack": "water",
+     "home": false
+    }
+   ],
+   "track": [
+    5,
+    11,
+    18
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 21,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "mount1",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 1,
+     "stack": "water",
+     "home": false
+    }
+   ],
+   "track": [
+    4,
+    10,
+    16
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 22,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree3",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "mount1",
+     "home": true
+    }
+   ],
+   "track": [
+    3,
+    6,
+    10,
+    15
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 23,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "mount1",
+     "home": false
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "mount1",
+     "home": true
+    }
+   ],
+   "track": [
+    4,
+    9,
+    16
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 24,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 0,
+     "halfrow": 2,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "mount2",
+     "home": true
+    }
+   ],
+   "track": [
+    5,
+    11
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 25,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "mount3",
+     "home": true
+    }
+   ],
+   "track": [
+    5,
+    11
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 26,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "mount1",
+     "home": true
+    }
+   ],
+   "track": [
+    2,
+    5,
+    9,
+    14
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 27,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "build",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "field",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 1,
+     "stack": "build",
+     "home": false
+    }
+   ],
+   "track": [
+    4,
+    9
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 28,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "mount2",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "field",
+     "home": true
+    }
+   ],
+   "track": [
+    5,
+    12
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 29,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "tree2",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "field",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 1,
+     "stack": "tree2",
+     "home": false
+    }
+   ],
+   "track": [
+    5,
+    10,
+    17
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 30,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 2,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 2,
+     "halfrow": 1,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "field",
+     "home": true
+    }
+   ],
+   "track": [
+    6,
+    12
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 31,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree1",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "field",
+     "home": true
+    }
+   ],
+   "track": [
+    2,
+    5,
+    8,
+    12,
+    17
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 32,
+   "kind": "animal",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree2",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "tree2",
+     "home": false
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "field",
+     "home": true
+    }
+   ],
+   "track": [
+    5,
+    11
+   ],
+   "text": "Invite it, settle its cubes on this habitat; score the highest uncovered value.",
+   "source": "photo"
+  },
+  {
+   "key": 33,
+   "kind": "spirit",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree2",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "field",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "field",
+     "home": false
+    }
+   ],
+   "text": "At game end, if its cube is placed: per field group: size 1 = 2, size 2 = 2, size 3 or more = 10.",
+   "source": "photo"
+  },
+  {
+   "key": 34,
+   "kind": "spirit",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 2,
+     "stack": "water",
+     "home": false
+    },
+    {
+     "col": 2,
+     "halfrow": 1,
+     "stack": "field",
+     "home": true
+    }
+   ],
+   "text": "At game end, if its cube is placed: 5 per field group, any size.",
+   "source": "photo"
+  },
+  {
+   "key": 35,
+   "kind": "spirit",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree3",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "tree2",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "tree1",
+     "home": false
+    }
+   ],
+   "text": "At game end, if its cube is placed: 4 per tree of height 2 or 3.",
+   "source": "photo"
+  },
+  {
+   "key": 36,
+   "kind": "spirit",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree1",
+     "home": false
+    },
+    {
+     "col": 0,
+     "halfrow": 2,
+     "stack": "tree1",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "tree3",
+     "home": true
+    }
+   ],
+   "text": "At game end, if its cube is placed: trees by height 1/2/3: 3/3/1.",
+   "source": "photo"
+  },
+  {
+   "key": 37,
+   "kind": "spirit",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "build",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "tree1",
+     "home": false
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "build",
+     "home": true
+    }
+   ],
+   "text": "At game end, if its cube is placed: 4 per building group.",
+   "source": "photo"
+  },
+  {
+   "key": 38,
+   "kind": "spirit",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "field",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "build",
+     "home": false
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "build",
+     "home": true
+    }
+   ],
+   "text": "At game end, if its cube is placed: 6 per group of 2 or more buildings.",
+   "source": "photo"
+  },
+  {
+   "key": 39,
+   "kind": "spirit",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "mount2",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "mount3",
+     "home": true
+    }
+   ],
+   "text": "At game end, if its cube is placed: 4 per mountain of height 2 or 3.",
+   "source": "photo"
+  },
+  {
+   "key": 40,
+   "kind": "spirit",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 1,
+     "stack": "mount1",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 0,
+     "stack": "mount2",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 1,
+     "stack": "mount1",
+     "home": false
+    }
+   ],
+   "text": "At game end, if its cube is placed: mountains by height 1/2/3: 3/3/1.",
+   "source": "photo"
+  },
+  {
+   "key": 41,
+   "kind": "spirit",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "tree2",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "water",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "tree2",
+     "home": false
+    }
+   ],
+   "text": "At game end, if its cube is placed: 7 per water group of 2 or more.",
+   "source": "photo"
+  },
+  {
+   "key": 42,
+   "kind": "spirit",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "mount2",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "water",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "water",
+     "home": false
+    }
+   ],
+   "text": "At game end, if its cube is placed: 2 per water token.",
+   "source": "photo"
+  }
+ ],
+ "notes": [
+  "Side A 23 spaces (columns 5,4,5,4,5) and side B 25 spaces (columns 4,3,4,3,4,3,4) confirmed on flat board pictures."
+ ],
+ "unknown": []
+}

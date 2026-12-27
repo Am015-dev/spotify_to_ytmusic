@@ -1,0 +1,36 @@
+{
+ "box": "x1",
+ "printed": 1,
+ "in_source": 1,
+ "legend": "cells: col and halfrow as drawn on the card (flat-topped hexes; neighbours differ by halfrow 2 in one column or by 1 in the next). treeN = leaf on N-1 trunks, mountN = N grey, build = red on one token, trunk1/red1 = that token alone; home = where the animal cube goes. track = points from first cube taken to last.",
+ "cards": [
+  {
+   "key": 43,
+   "kind": "spirit",
+   "copies": 1,
+   "cells": [
+    {
+     "col": 0,
+     "halfrow": 0,
+     "stack": "mount3",
+     "home": false
+    },
+    {
+     "col": 1,
+     "halfrow": 1,
+     "stack": "field",
+     "home": true
+    },
+    {
+     "col": 2,
+     "halfrow": 2,
+     "stack": "tree3",
+     "home": false
+    }
+   ],
+   "text": "At game end, if its cube is placed: 2 per animal cube on a space next to the spirit cube. Straight line: grey 3 high, field (home), tree 3 high.",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}
