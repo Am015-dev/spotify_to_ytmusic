@@ -19,6 +19,7 @@
  "differs": [
   {
    "key": "ships-only board, cart area",
+   "settled": "the publisher rule sheet shows the prize boxes as we have them (print-maps.json); the photo with one track was probably an early copy",
    "ours": "12 prize spaces in boxes, taken in any order",
    "printed": "one track of 7 spaces left to right: 1 brick, 2 grain, 3 three coins, 4 tool, 5 wine, 6 cloth, 7 buy a card at full price; one move can go several spaces",
    "source": "c",
