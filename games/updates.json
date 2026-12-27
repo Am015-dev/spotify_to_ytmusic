@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-27",
+  "game": "doorkick-dungeon",
+  "title": "Right names, right door",
+  "items": [
+   "Six more boxes: steeds, wild things, centaurs, tooth and fossil, and two boxes of dungeons",
+   "You choose the boxes and can look at every card",
+   "Our own made-up cards and dungeons are out",
+   "All 108 printed cards of the first expansion are in; the other four in the box are blank",
+   "Every count was checked against the published card lists again",
+   "Flung Toy Saurs completes the ninth expansion: 112 of 112",
+   "Fixed: an Elf-only weapon stayed on after you sold what let you wear it",
+   "Questions name the right players again.",
+   "The big door opens a portal when you hold one."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "redline-rally",
   "title": "Every circuit in 3D",
   "items": [
@@ -408,21 +425,6 @@
    "The market sells looks only; coins spent on tools are back",
    "Blue and red tiles can wear a second pattern",
    "It is only a look: switch it on under Boxes and cards"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "doorkick-dungeon",
-  "title": "The last card is in",
-  "items": [
-   "Six more boxes: steeds, wild things, centaurs, tooth and fossil, and two boxes of dungeons",
-   "You choose the boxes and can look at every card",
-   "Our own made-up cards and dungeons are out",
-   "All 108 printed cards of the first expansion are in; the other four in the box are blank",
-   "Every count was checked against the published card lists again",
-   "Flung Toy Saurs completes the ninth expansion: 112 of 112",
-   "Fixed: an Elf-only weapon stayed on after you sold what let you wear it"
   ],
   "check": ""
  },
