@@ -1,6 +1,18 @@
 [
  {
   "date": "2026-12-27",
+  "game": "twin-thrones",
+  "title": "Warnings before it is too late",
+  "items": [
+   "The gift wonder now costs what the printed card says",
+   "Every other card was compared: all the same",
+   "The tip warns you when the rival is close to winning, also by halls.",
+   "Clearer totals and wording."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "meadowfold",
   "title": "A larger board and whole cards",
   "items": [
@@ -468,16 +480,6 @@
   "items": [
    "With two divers you now choose the seat of the drone, as in the printed rules",
    "All 96 job cards and 32 dives were compared: no difference"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "twin-thrones",
-  "title": "One wonder corrected",
-  "items": [
-   "The gift wonder now costs what the printed card says",
-   "Every other card was compared: all the same"
   ],
   "check": ""
  },
