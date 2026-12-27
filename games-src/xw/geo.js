@@ -5,6 +5,8 @@ let MATX=MAT;// the width of the mat: 1829 mm in an epic battle (two mats side b
 const HGAP=80.5,hugeLen=m=>m.s?30+m.s*35:0;function hugeAt(p0,m,u){const L=hugeLen(m),c=sub(p0,mul(fwd(p0.h),HGAP/2)),t=m.d?m.s*Math.PI/12*(m.d<0?1:-1):0,h=p0.h+(L?t*u/L:0);let x=c.x,y=c.y;for(let i=0;i<8;i++){const a=p0.h+(L?t*u/L:0)*(i+.5)/8;x+=Math.cos(a)*u/8;y+=Math.sin(a)*u/8}return {x:x+Math.cos(h)*HGAP/2,y:y+Math.sin(h)*HGAP/2,h}}
 // template centreline geometry (see rules-notes [G1]-[G4]); the research sheet may refine these
 var GEO={straight:40, bankR:[0,80,130,180], turnR:[0,35,62.5,90], bankA:Math.PI/4, turnA:Math.PI/2, small:40, large:80};
+// two separate tables on one mat (a mission with tables:2): SEAM = the strip between them, [from, to] in x. Nothing may stand on it and nothing reaches across
+let SEAM=null;const SEAMW=260,tableOf=p=>SEAM&&p.x>(SEAM[0]+SEAM[1])/2?1:0,sameTable=(a,b)=>!SEAM||tableOf(a)===tableOf(b);
 const V=(x,y)=>({x,y}),add=(a,b)=>V(a.x+b.x,a.y+b.y),sub=(a,b)=>V(a.x-b.x,a.y-b.y),mul=(a,k)=>V(a.x*k,a.y*k),dot=(a,b)=>a.x*b.x+a.y*b.y,len=a=>Math.hypot(a.x,a.y);
 const fwd=h=>V(Math.cos(h),Math.sin(h)),leftOf=h=>V(-Math.sin(h),Math.cos(h));
 const normA=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a};
@@ -54,14 +56,15 @@ function inArc(att,pt,arc,Ba){if(arc==='T')return true;if(arc==='W')return inArc
   if(arc==='H')return x>=-1e-6;// the whole front half: front arc plus both side arcs
   return arc==='A'&&(-x)>=h-1e-6&&Math.abs(y)<=h-ins+(-x-h)*t+1e-6}
 // closest distance from attacker base to the part of the defender base inside the arc; returns {d, p (on defender), q (on attacker)} or null
-function arcReach(att,Ba,def,Bd,arc){const PA=corners(att,Ba),pts=perimeter(corners(def,Bd),3).concat([V(def.x,def.y)]);let best=null;
+function arcReach(att,Ba,def,Bd,arc){if(!sameTable(att,def))return null;const PA=corners(att,Ba),pts=perimeter(corners(def,Bd),3).concat([V(def.x,def.y)]);let best=null;
   for(const p of pts){if(!inArc(att,p,arc,Ba))continue;let d=1e9,q=null;for(let i=0;i<4;i++){const a=PA[i],b=PA[(i+1)%4],ab=sub(b,a),t=Math.max(0,Math.min(1,dot(sub(p,a),ab)/dot(ab,ab))),c=add(a,mul(ab,t)),dd=len(sub(p,c));if(dd<d){d=dd;q=c}}
     if(!best||d<best.d)best={d,p,q}}
   // an arc that only catches the defender between two sample points: also test the arc edge rays
   return best}
-function baseDist(a,Ba,b,Bb){const A=corners(a,Ba),Bq=corners(b,Bb);if(polyOverlap(A,Bq))return 0;let d=1e9;for(const p of A)d=Math.min(d,polyPointDist(p,Bq));for(const p of Bq)d=Math.min(d,polyPointDist(p,A));return d}
+function baseDist(a,Ba,b,Bb){if(!sameTable(a,b))return 1e6;const A=corners(a,Ba),Bq=corners(b,Bb);if(polyOverlap(A,Bq))return 0;let d=1e9;for(const p of A)d=Math.min(d,polyPointDist(p,Bq));for(const p of Bq)d=Math.min(d,polyPointDist(p,A));return d}
 const rangeOf=d=>d<=RANGE?1:d<=2*RANGE?2:d<=3*RANGE?3:Math.ceil(d/RANGE);
-function offBoard(p,B){return corners(p,B).some(c=>c.x<0||c.y<0||c.x>MATX||c.y>MAT)}
+const offPt=c=>c.x<0||c.y<0||c.x>MATX||c.y>MAT||!!SEAM&&c.x>SEAM[0]&&c.x<SEAM[1];
+function offBoard(p,B){return corners(p,B).some(offPt)}
 // ---- obstacles: convex-ish rock polygons ----
 const rockName=o=>o.wreck?'wreck':o.deb?'debris cloud':'asteroid',aRock=o=>o.wreck?'the wreck':o.deb?'a debris cloud':'an asteroid';
 function rockPoly(o){if(o.wreck)return wreckPoly(o);const out=[];for(let i=0;i<o.n;i++){const a=o.rot+i/o.n*2*Math.PI;out.push(V(o.x+Math.cos(a)*o.r*o.k[i],o.y+Math.sin(a)*o.r*o.k[i]))}return out}

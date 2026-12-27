@@ -39,5 +39,6 @@ var JYLOOK = (function () {
     if (FAB) { RT.style.setProperty('--cl-coin', 'url(' + K.url(L.button ? 'button:' + item(L.button).c.slice(1) : 'button', 24) + ')'); RT.style.setProperty('--cl-tme', 'url(' + K.url(L.token ? item(L.token).art : 'spool', 30) + ')'); }
     if (G && UI.started && $('#start').hidden) render();
   }
-  apply.slot = slot; apply(); return apply;
+  apply.slot = slot; apply.look = function () { return { v: variant(), button: L.button && item(L.button).c, border: L.border && item(L.border).c, token: L.token && item(L.token).art }; };   // for ?look=3d
+  apply(); return apply;
 })();

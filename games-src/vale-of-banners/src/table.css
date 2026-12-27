@@ -327,3 +327,12 @@ body:has(#start:not([hidden])) :is(.gx-drawer.on,.gx-scrim.on){z-index:70}
 .fig12{position:absolute;left:50%;top:46%;width:calc(var(--hex)*.6);transform:translate(-50%,-50%);pointer-events:none;z-index:1;filter:drop-shadow(0 2px 2px #0007)}.fig12 svg,.ban.fig svg{display:block;width:100%;height:100%}
 .fig12 path,.ban.fig path{fill:#b3392f;stroke:#3a1410;stroke-width:1.6;stroke-linejoin:round}.fig12 .d{fill:#4a1712}.fig12 .l,.ban.fig .l{fill:none;stroke:#ffd9b0;stroke-width:1.6;stroke-linecap:round}.fig12 .b{fill:#5c1b16}
 html body .ban.fig{background:none;clip-path:none;width:20px;height:24px}.ban.fig path{fill:var(--fig);stroke:#1d140a}.ban.fig .s{fill:#f0cfa6;stroke:#1d140a;stroke-width:1.6}
+
+/* ---- ?look=3d: the land is drawn behind the same spaces (estate3d.js) ---- */
+#es.est3{background:#2f7ba4;overflow:hidden}#est3d{position:absolute;left:0;top:0;display:block;pointer-events:none}#es.est3::after{content:'';position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 3px var(--sc,#8a6a3a);pointer-events:none;z-index:9}
+.est3 .hx{background:none!important;filter:none!important;height:calc(var(--hex)*1.1547*var(--k3));position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.est3 .hx .nn{bottom:3%}.est3 .ter{display:none}.est3 .cell{height:calc(var(--hex)*.866*var(--k3));filter:none!important}
+.est3 .fig12{width:calc(var(--hex)*.34);top:72%;left:24%}.est3.small .ftag{font-size:15px;line-height:18px;padding:0 6px;border-radius:9px}
+.est3 .cell.tagged .num{top:calc(50% - var(--hex)*.11)}
+.est3 .cell:is(.fmark,.hov) .hx{background:rgba(255,255,255,.5)!important}
+.est3 .cell.afar .num{color:#1d140a!important;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff}
+.ltag{position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);background:#fffdf4;color:#8f1d1a;border-radius:7px;padding:0 5px;font-size:14px;line-height:17px;font-weight:900;box-shadow:0 1px 2px rgba(0,0,0,.45);z-index:3;pointer-events:none}.sideon .ltag{font-size:16px;line-height:20px}

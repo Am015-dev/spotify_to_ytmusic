@@ -1,8 +1,18 @@
 [
  {
   "date": "2026-12-27",
+  "game": "vale-of-banners",
+  "title": "Every box as printed",
+  "items": [
+   "All estates, road spaces, solo estates and steward cards are the printed ones now",
+   "Nothing made up is left, and no box is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "vinegrave",
-  "title": "The second story for two",
+  "title": "Two people: no more freezing",
   "items": [
    "The solo story now deals the 47 printed cards; our own 23 are out",
    "Four single cards are in, with a switch of their own",
@@ -17,7 +27,103 @@
    "You may copy nothing and only put a card on top",
    "Play its six chapters with a second person on one screen, or with a computer partner",
    "Send goods to each other with the message birds",
-   "Three rule mistakes in the solo story corrected"
+   "Three rule mistakes in the solo story corrected",
+   "In the second story for two, using a meeting your partner kept no longer stops the game."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "ochre-horizon",
+  "title": "Every card compared",
+  "items": [
+   "Two spaces of the North Sea map were swapped; now they are as printed",
+   "All other maps and the outpost tiles were compared: no difference",
+   "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
+   "Both goals we were not sure about are right as they were"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "shipwreck-isle",
+  "title": "Scouting no longer freezes the day",
+  "items": [
+   "The fever island of the Survey Ship is in, with the printed rules",
+   "Seven journey stops that hardly anybody could win have new goals",
+   "Islands 3 and 4 wait: how much wins them is not known yet",
+   "Five linked islands, one after the other, as printed",
+   "New: sail and repair the ship on island 3, win over the tribes on island 4",
+   "Islands 1, 2 and 5 follow the printed goals and set-up",
+   "39 of the 52 logbook stories can be played, sorted by difficulty",
+   "The danger mark now also counts when you build or gather",
+   "The boxes page names the stories still missing",
+   "Nine more logbook stories, among them the monkey king, the walking dead and a TV island",
+   "On seven sheets a mark meant throw again, not danger: corrected",
+   "Special jobs can be done several times a day, as printed",
+   "A horror box with mind, cultists and helpers, two single islands and five linked ones with a diary",
+   "48 of 52 logbook stories; seven sheets no longer mistake throw again for danger",
+   "Switch the box on under Boxes and cards",
+   "Scouting the next lands works again when only one or two lands are left."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "sands-of-qamar",
+  "title": "One djinn corrected",
+  "items": [
+   "The promo djinn of the extras is worth 5 points",
+   "The gold on both wish cards was compared: as printed",
+   "Majlis counts only your other djinns"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "onyx-atelier",
+  "title": "Refill as printed",
+  "items": [
+   "New gems now fill the board in the printed order: down first, then clockwise",
+   "The line about a long rival turn fits on a phone"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "final-approach",
+  "title": "Rough air, as printed",
+  "items": [
+   "Rough Air: all 20 strip sides are the printed ones now",
+   "Two altitude tracks and one airport corrected",
+   "Penguins on the strip can be seen again",
+   "All 59 flight cards, the ability cards and the extra boards match the printed ones",
+   "Two ability cards explain better what they do",
+   "On a big screen the phrases of your partner are no longer cut off",
+   "A die that is put aside no longer starts a reroll"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "meadowfold",
+  "title": "Four cards corrected",
+  "items": [
+   "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
+   "Boxes and cards: see every card and piece, box by box"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "wildmark",
+  "title": "Three more far waymarks",
+  "items": [
+   "Tiles with two lands were drawn mirrored; now you see exactly what is scored",
+   "The 45 tiles of the big box are the printed ones, and the missing elk card is in",
+   "Eight waymark cards of our own are out",
+   "In pairs for peak and river, Wide land for the meadow",
+   "One fox card corrected to the printed points"
   ],
   "check": ""
  },
@@ -41,29 +147,6 @@
    "Play against Dame Gossamer with a second person on one screen, or with the computer",
    "She plays with every box you switch on",
    "To win you need more points than she has"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "shipwreck-isle",
-  "title": "The Whispering Dark",
-  "items": [
-   "The fever island of the Survey Ship is in, with the printed rules",
-   "Seven journey stops that hardly anybody could win have new goals",
-   "Islands 3 and 4 wait: how much wins them is not known yet",
-   "Five linked islands, one after the other, as printed",
-   "New: sail and repair the ship on island 3, win over the tribes on island 4",
-   "Islands 1, 2 and 5 follow the printed goals and set-up",
-   "39 of the 52 logbook stories can be played, sorted by difficulty",
-   "The danger mark now also counts when you build or gather",
-   "The boxes page names the stories still missing",
-   "Nine more logbook stories, among them the monkey king, the walking dead and a TV island",
-   "On seven sheets a mark meant throw again, not danger: corrected",
-   "Special jobs can be done several times a day, as printed",
-   "A horror box with mind, cultists and helpers, two single islands and five linked ones with a diary",
-   "48 of 52 logbook stories; seven sheets no longer mistake throw again for danger",
-   "Switch the box on under Boxes and cards"
   ],
   "check": ""
  },
@@ -212,16 +295,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "onyx-atelier",
-  "title": "Refill as printed",
-  "items": [
-   "New gems now fill the board in the printed order: down first, then clockwise",
-   "The line about a long rival turn fits on a phone"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "sunglaze",
   "title": "Other tile looks",
   "items": [
@@ -256,17 +329,6 @@
    "Every count was checked against the published card lists again",
    "Flung Toy Saurs completes the ninth expansion: 112 of 112",
    "Fixed: an Elf-only weapon stayed on after you sold what let you wear it"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "sands-of-qamar",
-  "title": "One djinn corrected",
-  "items": [
-   "The promo djinn of the extras is worth 5 points",
-   "The gold on both wish cards was compared: as printed",
-   "Majlis counts only your other djinns"
   ],
   "check": ""
  },
@@ -307,40 +369,12 @@
  },
  {
   "date": "2026-12-27",
-  "game": "final-approach",
-  "title": "Rough air, as printed",
-  "items": [
-   "Rough Air: all 20 strip sides are the printed ones now",
-   "Two altitude tracks and one airport corrected",
-   "Penguins on the strip can be seen again",
-   "All 59 flight cards, the ability cards and the extra boards match the printed ones",
-   "Two ability cards explain better what they do",
-   "On a big screen the phrases of your partner are no longer cut off",
-   "A die that is put aside no longer starts a reroll"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "thornbound",
   "title": "Solo cards compared",
   "items": [
    "Six of the twelve plan cards had the wrong region on the back; now they are right",
    "Boxes and cards: see every card, box by box",
    "One threat card has one mist mark, as printed"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wildmark",
-  "title": "Three more far waymarks",
-  "items": [
-   "Tiles with two lands were drawn mirrored; now you see exactly what is scored",
-   "The 45 tiles of the big box are the printed ones, and the missing elk card is in",
-   "Eight waymark cards of our own are out",
-   "In pairs for peak and river, Wide land for the meadow",
-   "One fox card corrected to the printed points"
   ],
   "check": ""
  },
@@ -405,43 +439,11 @@
  },
  {
   "date": "2026-12-27",
-  "game": "ochre-horizon",
-  "title": "Every card compared",
-  "items": [
-   "Two spaces of the North Sea map were swapped; now they are as printed",
-   "All other maps and the outpost tiles were compared: no difference",
-   "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
-   "Both goals we were not sure about are right as they were"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "lantern-dive",
   "title": "Choose where the drone sits",
   "items": [
    "With two divers you now choose the seat of the drone, as in the printed rules",
    "All 96 job cards and 32 dives were compared: no difference"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "meadowfold",
-  "title": "Four cards corrected",
-  "items": [
-   "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
-   "Boxes and cards: see every card and piece, box by box"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "vale-of-banners",
-  "title": "Every box as printed",
-  "items": [
-   "All estates, road spaces, solo estates and steward cards are the printed ones now",
-   "Nothing made up is left, and no box is missing"
   ],
   "check": ""
  },

@@ -278,7 +278,7 @@ function tollRoad(r){const z={n:0,t:0};for(const k of G.fd[r].tiles){const T=G.t
   if(TT[T.t].trv&&on(TT[T.t].trv))z.t++;for(const q of illMarks(G.im[k]))if(on(q.s))z.n++}return z}
 const tollEnds=k=>{const T=G.tiles[k];return [...new Set(TSEG[T.t].map((s,i)=>s.ty==='R'&&s.e.length===1?find(T.s0+i):-1).filter(r=>r>=0))]};
 function tollPay(F,r,c){let z=null;G.toll.at.forEach((k,p)=>{if(!k||!tollEnds(k).includes(r))return;z=z||tollRoad(r);const rate=G.toll.rate[p],pts=(z.n+3*z.t)*rate;if(!pts)return;
-  pay(p,pts,'extra','toll');lg(`${P(p).nm}’s toll house takes ${pts}: ${z.n} picture${z.n===1?'':'s'}, ${z.t} group${z.t===1?'':'s'} of travellers, rate ${rate}.`,'good');fx('score',{r:-1,pts,win:[p],by:c.p,fs:[],extra:'toll',k});if(z.t&&!(c.tlf=c.tlf||[]).includes(p))c.tlf.push(p)})}
+  pay(p,pts,'extra','toll');lg(`${P(p).nm}’s toll house takes ${pts}: ${z.n} picture${z.n===1?'':'s'}, ${z.t} group${z.t===1?'':'s'} of travellers, rate ${rate}.`,'good');fx('score',{r:-1,pts,win:[p],by:c.p,fs:[],extra:'toll',k,tn:z.t,n:z.n});if(z.t&&!(c.tlf=c.tlf||[]).includes(p))c.tlf.push(p)})}
 function tollTurn(c){for(const p of c.tlf||[]){G.toll.rate[p]=3-G.toll.rate[p];lg(`${P(p).nm}’s toll house turns to rate ${G.toll.rate[p]}.`)}c.tlf=null}
 function tollEnd(){const o=[];G.toll.at.forEach((k,p)=>{if(k)for(const r of tollEnds(k)){if(G.fd[r].done)continue;const z=tollRoad(r),pts=z.n+z.t;if(pts)o.push({ty:'TL',r:-1,pts,win:[p],k:'toll',at:k})}});return o}
 // what a toll house at k may still bring: half of what lies at its roads now, and a little for each open road
