@@ -11,7 +11,7 @@ const VIEW = { phone: { viewport: { width: 402, height: 724 }, deviceScaleFactor
 // ---- drawn over the page: dimming with holes, rings, arrows, number tags, the finger, the caption band, the step counter
 function overlay() {
   const seedRnd = () => { let v = 7; Math.random = () => (v = (v * 48271) % 2147483647) / 2147483647; }; seedRnd();
-  const S = { boxes: [], tags: [], arrows: [], dim: 0, cap: '', sum: '', big: null, capA: 0, side: 'bottom', step: 0, fx: null, fy: null, press: 0 };
+  const S = { boxes: [], tags: [], arrows: [], dim: 0, cap: '', sum: '', big: null, capA: 0, side: null, step: 0, fx: null, fy: null, press: 0 };
   let host, svg, band, count, finger;
   const make = () => {
     host = document.createElement('div'); host.id = 'film'; host.setAttribute('popover', 'manual');
@@ -35,7 +35,7 @@ function overlay() {
   // steps every CSS / element animation by hand, so that pictures taken slowly still move evenly
   const T = new WeakMap(), anim = ms => document.getAnimations().forEach(a => { try { const e = a.effect && a.effect.getComputedTiming().endTime, t = (T.has(a) ? T.get(a) : 0) + ms; T.set(a, t); a.pause(); if (e !== Infinity && t >= e) a.finish(); else a.currentTime = t; } catch (x) { } });
   // where the band stands: the first place that covers nothing that is meant
-  const place = () => { draw(); const h = band.offsetHeight, H = innerHeight, W = innerWidth, bw = band.offsetWidth, x0 = (W - bw) / 2; const all = S.boxes.concat(S.big ? [S.big.r] : [], S.tags.map(t => [t[0] - 40, t[1] - 16, 80, 32])); const hit = y => all.reduce((n, b) => n + Math.max(0, Math.min(y + h + 8, b[1] + b[3]) - Math.max(y - 20, b[1])) * (b[0] < x0 + bw && b[0] + b[2] > x0 ? 1 : 0), 0);
+  const place = () => { if (!S.boxes.length && !S.big) S.side = 'bottom'; draw(); const h = band.offsetHeight, H = innerHeight, W = innerWidth, bw = band.offsetWidth, x0 = (W - bw) / 2; const all = S.boxes.concat(S.big ? [S.big.r] : [], S.tags.map(t => [t[0] - 40, t[1] - 16, 80, 32])); const hit = y => all.reduce((n, b) => n + Math.max(0, Math.min(y + h + 8, b[1] + b[3]) - Math.max(y - 20, b[1])) * (b[0] < x0 + bw && b[0] + b[2] > x0 ? 1 : 0), 0);
     const can = [['bottom', H - h - 12], ['top', 24]]; if (W < 900) can.unshift([H * .6 - h, H * .6 - h]); const was = can.find(c => c[0] === S.side || typeof c[0] === 'number' && typeof S.side === 'number'); if (was) can.unshift(was); for (let y = H - h - 40; y > 40; y -= 12) can.push([y, y]); let best = can[0]; for (const c of can) { if (hit(c[1]) < hit(best[1])) best = c; } S.side = best[0]; draw(); return hit(best[1]); };
   window.FILM = { S, draw, anim, place };
 }
@@ -62,7 +62,7 @@ async function record(view, br, url) {
     for (const [t, w, dx, dy] of o.tags || []) { const b = await rect(t, 0); tags.push([b[0] + b[2] * (dx == null ? .5 : dx), b[1] + b[3] * (dy == null ? .5 : dy), w]); }
     const big = o.big ? await enlarge(o.big) : null; const over = await F(([s, when, cap, boxes, tags, arrows, sum, big]) => { Object.assign(FILM.S, { step: s, when, cap, boxes, tags, arrows: arrows || [], sum: sum || '', big, capA: 0 }); return FILM.place(); }, [scene, when, text, boxes, tags, o.arrows ? await F(o.arrows) : [], o.sum, big]);
     if (over > 6) console.log(view + ', scene ' + scene + ': the band covers ' + Math.round(over) + ' px of what is meant: ' + text);
-    await fade(1, dim, 5); const start = now, need = 1 + .35 * words + (o.sum ? 1.6 : 0) + (o.more || 0); await hold(need); caps.push({ scene, start: +start.toFixed(2), end: 0, text, picture: list[list.length - 1][0] }); const c = caps[caps.length - 1]; c.end = +now.toFixed(2);
+    await fade(1, dim, 5); const start = now, need = 1 + .35 * words + (o.sum ? 1.2 : 0) + (o.more || 0); await hold(need); caps.push({ scene, start: +start.toFixed(2), end: 0, text, picture: list[list.length - 1][0] }); const c = caps[caps.length - 1]; c.end = +now.toFixed(2);
   };
   // one small thing of the page, sharp and larger, over its own place
   const enlarge = async t => { const b = await rect(t, 0), W = VIEW[view].viewport.width, H = VIEW[view].viewport.height, z = Math.min(2.2, (W - 60) / b[2], H * .36 / b[3]); await F(() => { document.getElementById('film').style.visibility = 'hidden'; }); const s = await (await cdp).send('Page.captureScreenshot', { format: 'png', clip: { x: b[0], y: b[1], width: b[2], height: b[3], scale: z } }); await F(() => { document.getElementById('film').style.visibility = ''; }); const w = b[2] * z, h = b[3] * z; return { src: 'data:image/png;base64,' + s.data, r: [Math.max(14, Math.min(W - w - 14, b[0] + b[2] / 2 - w / 2)), Math.max(14, Math.min(H - h - 14, b[1] + b[3] / 2 - h / 2)), w, h] }; };
@@ -88,7 +88,7 @@ async function record(view, br, url) {
   sheet(caps, view + '-all-captions.jpg'); sheet(caps.filter((c, i) => !caps[i + 1] || caps[i + 1].scene !== c.scene), view + '-contact.jpg');
   if (STILLS) return console.log(view, 'pictures', caps.length, 'reading time', Math.round(now), 's');
   const txt = path.join(dir, 'list.txt'); fs.writeFileSync(txt, 'ffconcat version 1.0\n' + list.map(([f, d]) => `file ${f}\nduration ${d.toFixed(3)}`).join('\n') + `\nfile ${list[list.length - 1][0]}\n`);
-  const mp4 = path.join(OUT, view + '.mp4'); execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-safe', '0', '-i', txt, '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2:out_color_matrix=bt709:out_range=tv,fps=' + FPS, '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-maxrate', '290k', '-bufsize', '2M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-movflags', '+faststart', mp4]);
+  const mp4 = path.join(OUT, view + '.mp4'); execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-safe', '0', '-i', txt, '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2:out_color_matrix=bt709:out_range=tv,fps=' + FPS, '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-maxrate', '245k', '-bufsize', '2M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-movflags', '+faststart', mp4]);
   console.log(mp4, now.toFixed(1) + ' s', (fs.statSync(mp4).size / 1048576).toFixed(2) + ' MB');
 }
 
