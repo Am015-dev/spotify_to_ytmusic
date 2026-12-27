@@ -115,7 +115,8 @@ function pxAhead(cur) {
 // ---- layout read ----
 let pxQueued = false;
 // first paint: draw the pot synchronously once (a busy or software-rendered pc can starve rAF for seconds, leaving an empty fairground)
-function pxDirty() { if (PX.on && !PX.painted) { try { pxSync(); if (PX.boardSp && PX.boardSp.visible) { PX.app.renderer.render(PX.app.stage); PX.painted = true; PX.dirty = false; } } catch (e) { } }
+function pxDirty() { if (window.POT3D && POT3D.sync()) return;   // ?look=3d: the 3D pot shows it instead (pot3d.js)
+  if (PX.on && !PX.painted) { try { pxSync(); if (PX.boardSp && PX.boardSp.visible) { PX.app.renderer.render(PX.app.stage); PX.painted = true; PX.dirty = false; } } catch (e) { } }
   if (!PX.on || pxQueued) return; pxQueued = true; requestAnimationFrame(() => { pxQueued = false; try { pxSync(); } catch (e) { console.error(e); } }); }
 function pxResize(force) {
   if (!PX.app) return; const bd = $('#bd'); const w = Math.max(16, bd.clientWidth), h = Math.max(16, bd.clientHeight);
@@ -186,6 +187,7 @@ function pxMakeChip(c) {
 const pxEase = t => 1 - Math.pow(1 - t, 3);
 // ---- events from the engine (playEvents) ----
 function pxEvent(e) {
+  if (window.POT3D && POT3D.on) { POT3D.event(e); return; }
   if (!PX.on || !G) return; const f = focusSeat(); if (e.seat !== f) { return; }
   const q = PXQ[PX.q];
   if (e.t === 'place' || e.t === 'side') { if (e.t === 'place' && !PX.flyIds[e.chip.i]) PX.flyIds[e.chip.i] = 1;   /* keep the delay bfEvent set: first the chip comes out of the bag, then it flies */ }
@@ -247,7 +249,7 @@ function pxAmbient(dt) {
   for (const b of PX.amb) { b.__ph += dt * b.__sp * hot; if (b.__ph > 1) { b.__ph = 0; b.__a = Math.random() * 6.28; b.__r = Math.sqrt(Math.random()) * .8; } const u = b.__ph, rr = b.__r * KIT.GEO.R * PX.k; b.x = PX.cx + Math.cos(b.__a) * rr; b.y = PX.cy + Math.sin(b.__a) * rr - u * PX.k * .4; const s = Math.sin(Math.PI * u); b.scale.set(PX.k * (.12 + (.26 + .22 * HT) * s) / 96); b.alpha = (.55 + .3 * HT) * s; b.tint = PX.boomNow ? 0xffc89a : HT > .7 ? 0xffd2b0 : 0xffffff; }
 }
 function pxFrame(ts) {
-  if (!PX.on) return;
+  if (!PX.on || window.POT3D && POT3D.on) return;
   const now = performance.now(), dt = Math.min(.05, Math.max(0, (now - (PX.last || now)) / 1000)); PX.last = now; PX.t += dt;
   const q = PXQ[PX.q], snap = !ANIM || pxRM() || UI.sim;
   pxStepTweens(now); pxStepParts(dt); pxAmbient(dt);
