@@ -10,7 +10,9 @@ function whereGo(pid){let r=null;const c=(t,g,alt)=>!placeWhy(pid,t,g,alt)&&(r=[
 const canGo=pid=>!!whereGo(pid);
 // find or make the planned action for a target
 const MULTI=['rest','camp','hunt'];
-function findAct(type,tgt){const key=JSON.stringify(tgt);const l=G.plan.acts.filter(a=>a.type===type&&JSON.stringify(a.tgt)===key);if(MULTI.includes(type))return l.find(a=>a.pw.length<actNeed(a).max)||null;return l[0]||null}
+// a job of a story that can be done more than once a day: when its pawns are all there, the next pawn starts a new one
+const manyJob=(type,tgt)=>type==='special'?!!(SPEC(tgt)||{}).many:type==='build'&&!!tgt&&!!((SCENARIOS[G.scen].invs||{})[tgt.k]||{}).many;
+function findAct(type,tgt){const key=JSON.stringify(tgt);const l=G.plan.acts.filter(a=>a.type===type&&JSON.stringify(a.tgt)===key);if(MULTI.includes(type)||manyJob(type,tgt))return l.find(a=>a.pw.length<actNeed(a).max)||null;return l[0]||null}
 function placeWhy(pid,type,tgt,alt){if(!planOpen())return 'not planning now';const a=findAct(type,tgt)||{id:-1,type,tgt,alt:alt||0,pw:[]};
   const p=pawnInfo(pid);if(!p)return 'no such pawn';const lead=a.pw.map(pawnInfo).find(q=>q&&q.c!=null);
   const w=targetWhy(type,tgt,a.alt,p.c!=null?P(p.c):lead?P(lead.c):null);if(w&&!(w==='already planned'&&a.id>=0))return w;

@@ -249,7 +249,7 @@
   "items":[
    {"what": "Stories of the book that we have from other boxes", "published": 11, "ours": 11, "state": "in", "source": "PHOTO", "note": "the 6 base islands and 5 of the Driftwood Box"},
    {"what": "Easier and harder sheets of islands we have", "published": 18, "ours": 17, "state": "partly", "source": "PHOTO", "note": "logbook.js, facts in content/x4.json; missing: the hardest sheet of Yesterday and Today, three of its signs cannot be read in the scan"},
-   {"what": "New stories", "published": 20, "ours": 11, "state": "partly", "source": "PHOTO", "note": "logbook-tales.js, logbook-lands.js; the entries with an ours key in content/x4.json are built; missing: monkey_king, small_folk, walking_dead, torn_map, tv_island, restless, sinking_lands, mountain_photo, underground"},
+   {"what": "New stories", "published": 20, "ours": 20, "state": "in", "source": "PHOTO", "note": "logbook-tales.js, logbook-lands.js, logbook-folk.js, logbook-roads.js, logbook-peaks.js; facts in content/x4.json, readings of unclear words in content/differences.md"},
    {"what": "Stories of a film licence", "published": 3, "ours": 0, "state": "ours", "source": "PHOTO", "note": "not built: the sheets belong to a film licence"}],
   "rules":[
    {"rule": "The base rules", "change": "Each story brings its own goal, days, weather, finds, tools and special jobs; the base rules stay", "kind": "adds", "state": "in", "test": "logic-test.js X4-01 to X4-30", "source": "PHOTO", "note": "28 of the 38 sheets we did not have; a story is offered only when it is complete"}]}]}

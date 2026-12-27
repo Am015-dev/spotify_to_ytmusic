@@ -2,7 +2,7 @@
 // Everything here only READS the game (G and today's plan). The table (table.js) shows it, table-test.js checks it against the rules.
 const pl=(n,s,p)=>`${n} ${n===1?s:p||s+'s'}`;
 const frac=n=>({1:'1 in 6',2:'1 in 3',3:'1 in 2',4:'2 in 3',5:'5 in 6',6:'always'})[n]||'never';
-const SRCN={wood:'wood',fish:'fish',parrot:'birds'};
+const SRCN={wood:'wood',fish:'fish',parrot:'birds',mush:'fungi',grub:'grubs'};
 const TERRW={beach:'Beach',river:'River',plains:'Plain',hills:'Hills',mountains:'Mountains'};
 const STEPN={fire:'a fire'};
 // how often each die face comes up for a kind of work: successes, wounds and surprise cards out of 6
@@ -45,7 +45,7 @@ function givesWords(type,tgt,alt){switch(type){
   case 'special':return ({ada:'Brings Ada to camp.',temple:G.story?'3 mystery cards: at most 2 treasures and 1 trap count.':'Up to 3 treasures, and maybe a creature.',reclaim:'Makes one ruined place useful again.'})[tgt]||(SPEC(tgt).gives?SPEC(tgt).gives():'');
   case 'threat':{const c=CARD[G.ev.threat[tgt]];if(!c)return '';const r=c.th.rw1?`${plain(opsText(c.th.rw1))} With two pawns: ${plain(opsText(c.th.rw2)).replace(/^./,x=>x.toLowerCase())}`:plain(opsText(c.th.rw));return (r||'The trouble is gone.')}
   case 'build':switch(tgt.k){case 'shelter':return 'Nobody loses life by sleeping outside any more.';case 'roof':return 'Keeps 1 more cloud off our food and wood.';case 'pal':return 'Takes 1 hit of a storm or an animal for us.';case 'weapon':return 'Weapon +1: 1 life less lost in each fight.';case 'cross':return crossAll()===6?'One of the six altars of the ring that breaks the curse.':'One of the five crosses that break the curse.';case 'fire':return G.scen==='marooned'?'Ships look for smoke: this is half of our rescue. Palisade +1 too.':plain(invReq('fire').x);default:return plain(invReq(tgt.k).x)}}return ''}
-function jobName(type,tgt){switch(type){case 'explore':return 'Explore';case 'gather':{const s=srcs(tgt.pos).find(x=>x.i===tgt.i);return s?({wood:'Gather wood',fish:'Catch fish',parrot:'Hunt birds'})[s.s]:'Gather'}
+function jobName(type,tgt){switch(type){case 'explore':return 'Explore';case 'gather':{const s=srcs(tgt.pos).find(x=>x.i===tgt.i);return s?({wood:'Gather wood',fish:'Catch fish',parrot:'Hunt birds',mush:'Pick fungi',grub:'Dig for grubs'})[s.s]:'Gather'}
   case 'hunt':return 'Hunt an animal';case 'camp':return 'Tidy the camp';case 'rest':return 'Rest';case 'tmap':return 'Follow the map';case 'special':return ({ada:'Row out to Ada',temple:'Search the temple',reclaim:'Restore the land'})[tgt]||SPEC(tgt).n;
   case 'threat':{const c=CARD[G.ev.threat[tgt]];return c?c.n:'No card'}
   case 'build':return ({shelter:'Build a shelter',roof:'Raise the roof',pal:'Build a palisade',weapon:'Make a better weapon',cross:'Raise '+crossW()})[tgt.k]||'Make '+(tgt.k==='fire'?'fire':invReq(tgt.k).n)}return ''}
@@ -62,7 +62,7 @@ function jobWords(type,tgt,alt){const a=findAct(type,tgt)||{id:-1,type,tgt,alt:a
   if(!why&&a.id<0&&type==='build'&&['shelter','roof','pal'].includes(tgt.k)&&!afford(a)){a.pay='fur';}
   const cost=costW(type==='build'||type==='threat'||type==='special'?actCost(a):c);const l=[];
   if(!why){if(!n.roll)l.push(`${pl(n.need,'pawn')}${n.max>n.need?' or '+n.max:''}: sure, no dice.`);else{l.push(`${pl(n.need,'pawn')}: ${riskOf(type,tgt,n.need,a).text.replace(/^./,x=>x.toLowerCase())}`);if(n.max>n.need)l.push(`${n.max} pawns: sure.`)}
-    if((SCENARIOS[G.scen].danger||[]).includes(dtype({type,tgt}))&&G.weapon<1)l.push('Dangerous: without a weapon it costs 1 life.');
+    if((SCENARIOS[G.scen].again||[]).includes(dtype({type,tgt})))l.push('A good throw must be thrown again on this island.');{const p=actPos({type,tgt});if(!G.x&&p!=null&&G.map[p].tok.reroll)l.push('A good throw here must be thrown again.')}
     if(type==='build'&&/wood/.test(cost)&&(G.tok.build.wood||G.cost[tgt.k]))l.push('A card made this 1 wood dearer.');
     if(G.x){const t=dtype({type,tgt}),p=actPos({type,tgt});for(const x of [t&&mysSay(G.tok[t]),p!=null&&mysSay(G.map[p].tok),p!=null&&G.map[p].tok.reroll&&'A good throw here must be thrown again.'])if(x)l.push(x)}
     if(n.roll&&n.need>1){let k=n.need-1;const p=type==='gather'?tgt.pos:type==='explore'?tgt:type==='special'&&SPEC(tgt).pos?SPEC(tgt).pos():null,s=type==='special'&&SPEC(tgt).more?SPEC(tgt).more(a):0,add=t=>{k--;l.push(t)};

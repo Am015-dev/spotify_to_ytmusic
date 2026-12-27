@@ -149,7 +149,7 @@
     "fog does not touch cross building"
    ],
    "book": "2 fog marks on two places, each 1 more pawn and its terrain is lost",
-   "totem": "numbers in order: 1 temple; 2 a wound mark on exploring; 3-6 fog here",
+   "totem": "numbers in order: 1 temple; 2 a mark 'a success is thrown again' on exploring; 3-6 fog here",
    "finds": [
     "1 build pawn once",
     "medicine for free",
@@ -219,7 +219,7 @@
     "from day 5 lava turns lands face down by the map (5 to 9); camp there: lost",
     "a snow cloud in the weather stops the lava of the next day"
    ],
-   "book": "exploring today: draw 2 lands, keep 1; the first drawn: wound mark there; the second: 1 wound for each job there",
+   "book": "exploring today: draw 2 lands, keep 1; the first drawn: mark 'a success is thrown again' there; the second: 1 wound for each job there",
    "totem": "digging possible",
    "finds": [
     "1 mystery card fewer when digging",
@@ -434,7 +434,7 @@
    "goal": [
     "3 cages built, then 3 wounded beasts saved, camp on tile 8 at the end of a day"
    ],
-   "setup": "river tiles face down in the middle, closed all game; the drought morning card out; the Soldier may play with any number; a wound mark on gathering for the whole game; 3 random beasts of strength 4 face down are the wounded ones",
+   "setup": "river tiles face down in the middle, closed all game; the drought morning card out; the Soldier may play with any number; a mark 'a success is thrown again' on gathering for the whole game; 3 random beasts of strength 4 face down are the wounded ones",
    "rules": [
     "a new land gives its goods at once (next day's store)",
     "dam and map need a mountain instead of a river",
@@ -618,7 +618,7 @@
     "8 fish on the beach + fish on a river, no vessel"
    ],
    "book": "weapon -1",
-   "totem": "a random number and a wound mark (or a 1 more pawn mark) for good: 1 cover a source; 2 morale -1; 3 3 wounds without medicine; 4 a recipe is gone; 5, 6 1 dry food",
+   "totem": "a random number and a mark 'a success is thrown again' (or a 1 more pawn mark) for good: 1 cover a source; 2 morale -1; 3 3 wounds without medicine; 4 a recipe is gone; 5, 6 1 dry food",
    "finds": [
     "1 wood on any recipe",
     "2 dry food",
@@ -646,7 +646,7 @@
    "goal": [
     "5 parts of the ark and 5 beasts of different strength on it"
    ],
-   "setup": "choose: shelter and roof 1, one 1 more pawn mark on build, gather and explore; or a natural shelter, 2 dry food, island stack face up, a wound mark on the three",
+   "setup": "choose: shelter and roof 1, one 1 more pawn mark on build, gather and explore; or 1 wood more on the camp land, 2 dry food, island stack face up, a mark 'a success is thrown again' on the three",
    "rules": [
     "with the knife: 1 wood to draw 2 beasts, keep 1",
     "lure costs food = strength, from the hunt or a totem land; no fight, no gain; a strength already aboard must be hunted"
@@ -665,7 +665,7 @@
    ],
    "actions": [
     "shipwright, build, 1-2 pawns",
-    "bait, gather, 1-2 pawns, all three gather dice: 2 dry food for luring",
+    "bait, gather, 1-2 pawns, and the wound dice of all three colours whatever the pawns: 2 dry food for luring",
     "lure, 2 pawns, last job of the day"
    ],
    "kind": "new",
@@ -698,7 +698,8 @@
     "scout, 1 pawn on a tree: lay the 18 branch cards in 3 rows of 6",
     "climb, 1 pawn: throw all 9 job dice (1 determination each for a reroll), then walk column by column: die colour = row, starting item needs ?, invention needs a success, beast needs a wound face; no step between the grey and the green row; last column = a bunch, else 3 wounds; then the branches are shuffled; once a day"
    ],
-   "kind": "new"
+   "kind": "new",
+   "ours": "monkeys"
   },
   {
    "p": 54,
@@ -742,15 +743,16 @@
    "for": "experts",
    "length": "long",
    "days": 11,
-   "weather": "rain 4, winter and rain 5, rain 6, beast mark 8, beast mark and animals 9, beast mark and rain 10, rain 11",
+   "weather": "rain 4, winter and rain 5, rain 6, storm 8, storm and animals 9, storm and rain 10, rain 11",
    "goal": [
     "10 gold, alive after day 11"
    ],
-   "setup": "1 more pawn mark on hunting for good; 22 morning cards; relations at 0; shelter, shovel, knife, fire, pot, cellar, lantern and bed made",
+   "setup": "1 more pawn mark on gathering for good; 22 morning cards; relations at 0; shelter, shovel, knife, fire, pot, cellar, lantern and bed made",
    "rules": [
     "2 morning cards a day: one works, one goes face down to the discontent pile",
     "relations track from -5 to 5 with effects at each step, over 5 heal 1 each, under -5 1 wound each",
-    "a hunt: relations +1"
+    "a hunt: relations +1",
+    "effects of the track add up: an effect stays until the marker goes below it"
    ],
    "book": "relations -2",
    "night": "once: 1 food, wood or fur for relations +1",
@@ -762,8 +764,8 @@
     "relations -1 and a discontent threat"
    ],
    "tools": [
-    "cannon: weapon +2 at each beast attack",
-    "fishing rod: mountain, rope, 1 wood: 1 food more at fish"
+    "cannon: lantern, belts, 4 wood: weapon +2 at each beast attack",
+    "fishing rod: river, rope, 1 wood: 1 food more at fish"
    ],
    "actions": [
     "trade, gather, 1-2 pawns, 1 good, relations 2+: relations +1, 1 gold",
@@ -779,7 +781,8 @@
     "-3, -4: the gift costs 1 good more",
     "-5: no trade",
     "under -5: 1 wound each"
-   ]
+   ],
+   "ours": "smallfolk"
   },
   {
    "p": 58,
@@ -816,7 +819,8 @@
    "actions": [
     "clear, hunt, 2 pawns: 1-5 zombies strength 1, 3, 5, 7, 9, weapon loss 0, 1, 1, 2, 4"
    ],
-   "kind": "new"
+   "kind": "new",
+   "ours": "livingdead"
   },
   {
    "p": 60,
@@ -1042,8 +1046,9 @@
     "sail: 1 fur 2 wood, paddle +3",
     "paddle: 1 wood, +1, again and again"
    ],
-   "check": "map picture",
-   "kind": "new"
+   "kind": "new",
+   "ours": "tornmap",
+   "map": "chart of 5 rows of hexagons: tile 8 at row 4, first place; group 1 at the upper left (two above, one below), group 2 at the upper right, group 3 at the lower right, all in the same shape; the raft starts at the upper right corner of tile 8"
   },
   {
    "p": 80,
@@ -1063,7 +1068,7 @@
     "3 gather bird and fish / a totem job",
     "4 tidy the camp / shelter on the beach with roof 1+",
     "5 hills, mountain and plains open / warning traps made",
-    "6 tile 8 turns over, wound marks next to it; build, gather and explore only with 2 pawns / only threat, build, rest and tidy jobs",
+    "6 tile 8 turns over, a mark on every tile next to it: a success must be thrown again; build, gather and explore only with 2 pawns / only threat, build, rest and tidy jobs",
     "7 each does the treasure hunt / a hunt",
     "8 all 6 totem jobs done / morale on the box of 2 determination or heal"
    ],
@@ -1072,14 +1077,15 @@
    ],
    "book": "animal die: 1 more pawn on hunt, gather, explore or build",
    "night": "morale +1 for both tasks; +1 for a success in all three jobs; -1 if a threat struck; -1 for 2 failed jobs",
-   "totem": "numbers from 2 on: 1 gather and 1 food: hunt pawn for good; 2 explore: tidying possible, 1 more pawn; 3 build: natural shelter / shelter; 4 gather: 4 determination or 2 treasures; 5 gather: roof +1; 6 build: weapon +2",
+   "totem": "numbers from 2 on: 1 gather and 1 food: hunt pawn for good; 2 explore: tidying possible, but for good with 1 more pawn; 3 build: natural shelter / shelter; 4 gather: 4 determination or 2 treasures; 5 gather: roof +1; 6 build: weapon +2",
    "tools": [
     "warning traps: hill, 1 fur, knife: may look at the top beast"
    ],
    "actions": [
     "treasure hunt, 1 pawn in camp: 2 mystery cards, trap and treasure only"
    ],
-   "kind": "new"
+   "kind": "new",
+   "ours": "show"
   },
   {
    "p": 82,
@@ -1156,7 +1162,7 @@
     "roof and palisade stay when we move to a totem land"
    ],
    "book": "animal die tonight; at least one job must be risky; 60 seconds for the plan (90 with 3-4), pawns left over do nothing and running out costs 1 wound each",
-   "totem": "numbers in order, enter / leave: 1 knife / weapon 0; 2 map / morale 0 or less; 3 from the next day a snow cloud every day; rope made / no threats; 4 pay 2 fur, 3 food, 3 dry food; then palisade 1 wins",
+   "totem": "numbers in order, enter / leave: 1 knife / weapon 0; 2 map / morale 0 or less; 3 from the next day a snow cloud every day; rope made / no threats; 4 have 2 fur, 3 food, 3 dry food; then palisade 1 wins",
    "finds": [
     "move camp 2 lands at night",
     "weapon down by any number, heal as much",
@@ -1169,7 +1175,8 @@
    "actions": [
     "support, 1 pawn of every castaway, end of the day: morale to 0, 2 determination each"
    ],
-   "kind": "new"
+   "kind": "new",
+   "ours": "restless"
   },
   {
    "p": 88,
@@ -1209,7 +1216,7 @@
    ],
    "setup": "knife and shovel made; camp on tile 10",
    "rules": [
-    "exploring always 1 more pawn and a wound mark for good",
+    "exploring always 1 more pawn and a mark 'a success is thrown again' for good",
     "lava from day 4 by the map 4 to 8",
     "each snow cloud thrown: the boat costs 1 more pawn"
    ],
@@ -1350,7 +1357,8 @@
     "make clean, explore, 1-2 pawns with the number: that harm stops",
     "go back, gather, 1-2 pawns: the left backpack"
    ],
-   "kind": "new"
+   "kind": "new",
+   "ours": "sinking"
   },
   {
    "p": 102,
@@ -1382,7 +1390,8 @@
     "sew, build, 1-2 pawns: hat 1 fur, coat 2, gloves 2; a success must be thrown again and be a success too, else the fur is lost",
     "photo, explore, 1-2 pawns, top row, map and all clothes"
    ],
-   "kind": "new"
+   "kind": "new",
+   "ours": "photo"
   },
   {
    "p": 104,
@@ -1463,7 +1472,7 @@
    "book": {
     "plains": [
      "free: 1 more pawn on building",
-     "caught: wound mark on building"
+     "caught: mark 'a success is thrown again' on building"
     ],
     "river": [
      "free: first player eats 1 food more tonight",
@@ -1517,12 +1526,12 @@
    "goal": [
     "find tile 11, rope and lantern made, camp there, the way-in job, alive that night"
    ],
-   "setup": "camp on the lowest of 4 printed cave lands; tile 2 on the leftmost place, tile 8 out; shovel made; 4 random inventions and the lantern; 2 rubble marks on each of 4 edges, 1 more for a wound on the wound die",
+   "setup": "camp on the lowest of 4 printed cave lands; tile 2 on the leftmost place, tile 8 out; shovel made; 4 random inventions and the lantern; 2 rubble marks on each of 5 edges (top, top-left, top-right, lowest-left, lowest-right), 1 more for a wound on the wound die",
    "rules": [
     "no shelter needed or possible below, fire there gives no palisade step",
     "an edge without rubble lets the camp pass; the top one leads to tile 2",
     "finds and beasts of a cave land come once when the camp arrives",
-    "two new food sources: mushrooms cost 1 determination, the other 1 wound unless fire is made",
+    "two new food sources: grubs cost 1 determination, mushrooms 1 wound unless fire is made; from production the first player pays",
     "still below at the end of day 5: lost"
    ],
    "book": "cover a source next to the camp",
@@ -1531,7 +1540,7 @@
     "any special find: 1 gather pawn once"
    ],
    "tools": [
-    "helmets: 3 fur, no wounds when the camp moves to tile 11, else 2 each"
+    "helmets: 2 fur, no wounds when the camp moves to tile 11, else 2 each"
    ],
    "actions": [
     "rubble, gather, 1-2 pawns: 1 mark off",
@@ -1540,10 +1549,11 @@
    "kind": "new",
    "cave_lands": [
     "top (leads to tile 2): river, wood and mushrooms, 2 finds",
-    "left: river, beast, the other food, 3 finds",
+    "left: river, beast, grubs, 3 finds",
     "right: mountain, wood and mushrooms, 1 find",
-    "lowest (start): mountain, the other food and wood"
-   ]
+    "lowest (start): mountain, grubs and wood"
+   ],
+   "ours": "grotto"
   }
  ]
 }

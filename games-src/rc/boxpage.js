@@ -115,7 +115,7 @@ const BXP = (() => {
       G_('Tools on these sheets', boxScen('log').filter(k => !sheetOf(k).base).flatMap(sheetInv), { extra: 1 })
     ]
   };
-  const LOGGAP = 'Choose a story under Change on the title screen. Not in the game yet: the hardest sheet of Yesterday and Today, because our scan does not show three of its signs; ' + LOGLEFT.length + ' new stories we have read but not built: ' + LOGLEFT.join(', ') + '; and 3 stories of a film licence, which stay out.';
+  const LOGGAP = 'Choose a story under Change on the title screen. Not in the game yet: the hardest sheet of Yesterday and Today, because our scan does not show three of its signs; and 3 stories of a film licence, which stay out.';
   const sum2 = BX2.reduce((n, [, c]) => n + c, 0);
   const box = (b, n, d, k, book, o) => Object.assign({ b, n, d, k, book, what: 'cards and pieces', groups: () => GR[b]().filter(g => g.ids.length) }, o);
   const B = [

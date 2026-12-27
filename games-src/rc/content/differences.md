@@ -43,3 +43,27 @@ Unreadable or printed nowhere: how well the ship is repaired when island 3 is pl
 Read from the text of the sheets, not said outright there: the child's idea of settlers_e may take the place of one of the 9 random tools; Ada's morale mark counts only once she is in our camp; the robbers' marks of the day are thrown before supper.
 
 The printed sheets of cove, clocks, cages and captain were compared again with our data: no other difference in days, weather, finds, book sign and totems.
+
+## 27 Dec, fifth round: the last nine stories, and the sheets checked again
+
+All 20 new stories are in: monkeys, smallfolk, livingdead, tornmap, show, restless, sinking, photo and grotto came in this round.
+
+| our key | ours before | printed | now |
+|---|---|---|---|
+| round orange mark with an arrow ("throw a success again") on hexed_e, volcano_e, volcano_h, cages_e, cooks, ark, nightbeasts | read as the danger mark: 1 wound without a weapon | the next good throw is thrown again; on volcano_h, cages_e and the rivals of cooks it stays all game | as printed |
+| special jobs (page 2 of the book) | most of them once a day | as often as we have pawns, unless the sheet says otherwise | as printed: porridge, medicine, caves, bait, luring, digging for water, wrecks, looking into a pile, cages |
+| ark, family of workers | a cave on the camp land | 1 wood more on the camp land | as printed |
+| ark, bait | always the three gathering dice | the usual job, and the hurt dice of all three colours on top, whatever the pawns | as printed |
+| ark, robbers: what the set-up asks | asked after the first morning's production | before the first day | before the first day |
+| mother and others, tools the sheet adds | one idea too few when chance had dealt one of them already | 3 random ideas and these two | as printed |
+| ark, an animal hunted earlier on the same day | luring it again stopped the game | - | it is simply gone |
+| dry, the animal of the book card; other jobs of the evening | after supper | before supper | before supper |
+| x4.json: smallfolk pawn mark, storm days, fishing rod; grotto helmets, rubble, the two foods | misread in the first reading | gathering, storm on days 8 to 10, river; 2 fur, 5 stacks, grubs cost determination and mushrooms life | corrected |
+
+Readings where the sheet leaves room (our choice, the text allows it):
+- tornmap: the camp may move to the raft at the start of the night, before supper; if it stays on another island, everybody sleeps outside and eats only what this day brought. Tools and rest are possible there, but not shelter, roof, palisade or tidying.
+- restless: the 2 fur, 3 food and 3 dry food for place 4 must be there, they are not paid.
+- grotto: we win when the last job is done and the camp stands in the grotto (the sheet names both).
+- livingdead: tile 8 is not in the pile, as on the other sheets where the camp starts on another land; the find with the pit works at once.
+- photo: one exploring job takes one find; a land counts as unexplored until its last find is taken; the photo itself needs no explored top.
+- sinking: a job done by Friday with the hourglass at work costs him 1 life instead of the extra card, like every surprise card.

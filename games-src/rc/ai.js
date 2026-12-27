@@ -52,26 +52,30 @@ function weatherAhead(){const S=SCENARIOS[G.scen];for(let r=G.round;r<=Math.min(
 function cloudsAhead(){const S=SCENARIOS[G.scen];let m=0;for(let r=G.round;r<=Math.min(G.rounds,G.round+3);r++){const d=wxTab()[r]||[];let c=0;if(d.includes('rain'))c+=1.5;if(d.includes('snow'))c+=1.7;m=Math.max(m,c)}return m+G.wx.rain+G.wx.snow}
 const INV_BASE={glass:5,magnifier:3,mirror:3,hourglass:4,thermometer:1,oillamp:5,telescope:3,glassspear:4,jam:4,home_mountains:3,home_plains:1,home_river:6,home_hills:3,sraft:4,fire:5,knife:7,rope:7,shovel:5,pot:5,medicine:3,map:3,bricks:4,dam:4,snare:9,fireplace:4,shortcut:6,spear:5,basket:5,sack:5,bed:2,belts:3,bow:4,cellar:3,corral:5,diary:3,drums:4,furnace:2,lantern:3,moat:3,pit:3,raft:3,shield:2,sling:3,wall:3,
   hatchet:5,mast:8,cross:10,bell:3,jraft:13,lifeboat:22,ladder:7,skiff:30,ballista:12,canoe:3,fence:3,garden:4};
-function invValue(k){if(!k)return 0;let v=INV_BASE[k]||2;const I=invReq(k)||{};
+function invValue(k){if(!k)return 0;let v=(INV_BASE[k]||2)+(goalPath().t.has(k)?6:0);const I=invReq(k)||{};
   // enablers: worth more when other boards cards need them
   for(const b of G.inv.board.concat(Object.keys(SCENARIOS[G.scen].invs||{}))){const J=invReq(b);if(J&&(J.it||[]).includes(k)&&!has(b))v+=['jraft','lifeboat','mast','skiff'].includes(b)?4:1.2}
   if(G.scen==='marooned'&&k==='fire')v+=G.round>=5?10:5;if(G.scen==='settlers'&&G.sc.goals&&G.sc.goals.includes(k))v+=6;if(k==='furnace'&&!Object.values(SCENARIOS[G.scen].wx).some(d=>d.includes('snow')))v=0;
-  if(SC().invWorth)v+=SC().invWorth(k);
+  if(SC().invWorth)v+=SC().invWorth(k)*AIW.goal;
   if(k==='bell')v+=G.map.filter(m=>m.fog).length*1.5;if(['bricks','fire','wall','moat','fence'].includes(k)&&!hasShelter())v-=1;
   if(G.round>G.rounds-2&&!['cross','lifeboat','jraft','mast','fire','skiff'].includes(k)&&!(G.scen==='settlers'&&G.sc.goals&&G.sc.goals.includes(k)))v*=.4;return v}
+// what the goal's tools need: every tool in their recipes, and the kinds of land that open them
+const goalTool=k=>!SC().invWorth||SC().invWorth(k)>=10||['jraft','lifeboat','skiff','cure','necklace','motor','green','well'].includes(k);
+function goalPath(all){const S=G.scen==='marooned'?{}:SCENARIOS[G.scen].invs||{},t=new Set(),l=new Set(),go=k=>{if(t.has(k)||!all&&has(k))return;t.add(k);const I=invReq(k);if(!I)return;if(I.t)l.add(I.t);for(const x of I.it||[])go(x)};for(const k in S)if(all||!has(k)&&goalTool(k))go(k);return {t,l}}
 function aiMoveCamp(){if(SC().aiMove)return SC().aiMove();const m=G.map[G.camp.pos];const t=campTile();if(!t)return null;const bad=m.fog||t.src.every((s,i)=>m.exh[i]);if(!bad||G.camp.shelter)return null;
   let best=null,bv=0;for(const p of MAP[G.camp.pos].adj){const u=tileAt(p);if(!campCan(p)||G.map[p].fog)continue;const v=u.src.filter((s,i)=>!G.map[p].exh[i]).length+(u.shelter?2:0);if(v>bv){bv=v;best=p}}return best}
 // ---------- the planner ----------
-var AIW=Object.assign({wp:2.2,ap:1.4,stop:.9,food:6,wood:2,camp:1.2,roof:8,hunt:4,expl:3.5,fneed:2,wneed:.9,inv:1,pal:1,wpn:1,rest:1.5,resth:6,campm:1.6,xneed:.6,xearly:1.5,pile:0,shel:9,thr:1,sure:.8,huntw:1.8,keep:.7,keepl:.3,shkeep:2,brothd:4,brothf:0,pepd:5,pepm:2,thrd:4,rem:4,spare:5,fire:5,roofn:0},typeof AIWX!=='undefined'?AIWX:{});
+// found by search over simulated games on 22 islands (27 Dec): days survived and progress towards the goal
+var AIW=Object.assign({wp:11,ap:6.9,stop:.96,food:15.1,wood:.58,camp:1.65,roof:15.5,hunt:1.44,expl:4,fneed:3.4,wneed:.7,inv:.57,pal:.34,wpn:.28,rest:1.25,resth:1.66,campm:6.9,xneed:.23,xearly:1.2,pile:0,shel:14.4,thr:5.9,sure:2.2,huntw:.77,keep:.7,keepl:.3,shkeep:2.4,brothd:13.4,brothf:.37,pepd:3.3,pepm:4.1,thrd:38,rem:28,spare:12,fire:3.5,roofn:.29,spec:1.84,goal:1.67,cross:1.5},typeof AIWX!=='undefined'?AIWX:{});
 // Marooned has its own job values, found by search over simulated games (rules-notes.md, Computer castaways)
 const AIWM={wp:0.84,ap:-0.37,stop:0.78,food:3.12,wood:3.06,camp:2.81,roof:8.33,hunt:2.74,expl:5.86,fneed:1.02,wneed:0.68,inv:-0.48,pal:0.54,wpn:0.47,rest:1.55,resth:3.29,campm:3.92,xneed:0.8,xearly:1.24,pile:0.5,shel:12.66,thr:1.39,sure:1.66,huntw:1.59,keep:-0.37,spare:0.49,fire:4.81,roofn:0.71,keepl:-0.2,shkeep:2.4,brothd:3.41,brothf:-0.06,pepd:5.54,pepm:4.19,thrd:2.32,rem:6.33};
 // what kind of day a plan leans to: the lookahead compares them (tools, hunt, roof, wood in hand, new land, food)
-var AISTYLE=null,AIHINT=0;   // AIHINT: only pawns and wood on the pile, no items or skills (the hint of words.js)
+var AISTYLE=null,AIHINT=0,AITABOO=[],AIBOLD=1;   // AITABOO: jobs this try leaves out. AIBOLD: how much the risk of a job with one pawn counts   // AIHINT: only pawns and wood on the pile, no items or skills (the hint of words.js)
 const STYLES=[{},{inv:.6,wpn:1},{hunt:9,huntw:1.2,wpn:1.5,inv:.2},{roof:13,keep:1.2},{keep:9,wood:4},{expl:9,xearly:3},{inv:1.2},{food:7,rest:4}];
 const PSUCC={build:4/6,gather:5/6,explore:5/6},PWOUND={build:4/6,gather:1/6,explore:3/6},PADV={build:3/6,gather:3/6,explore:5/6};
 function eatersNeed(){const n=living().filter(c=>!c.out).length;return n*(1+G.night.food)+((G.sc&&G.sc.kids)||0)}
 function aiCandidates(st){const o=[];const ex=explored();const np=living().length;const r=G.round;
-  const add=(type,tgt,v,extra)=>{if(v<=0.2)return;if(!MULTI.includes(type)&&findAct(type,tgt))return;const why=targetWhy(type,tgt,extra&&extra.alt||0,extra&&extra.forC);if(why)return;o.push(Object.assign({type,tgt,v},extra||{}))};
+  const add=(type,tgt,v,extra)=>{if(v<=0.2)return;if(!MULTI.includes(type)&&findAct(type,tgt)||manyJob(type,tgt)&&G.plan.acts.filter(a=>a.type===type&&JSON.stringify(a.tgt)===JSON.stringify(tgt)).length>2)return;const why=targetWhy(type,tgt,extra&&extra.alt||0,extra&&extra.forC);if(why)return;o.push(Object.assign({type,tgt,v},extra||{}))};
   // threats
   G.ev.threat.forEach((k,i)=>{if(!k)return;const th=CARD[k].th;const harm=SCENARIOS[G.scen].noThreat?0:-opsValue(CARD[k].te);const rw=opsValue(th.rw||th.rw2||th.rw1||[]);const r0=th.req||{};const alts=r0.alt?r0.alt.length:1;
     for(let al=0;al<alts;al++)add('threat',i,AIW.thr*((i===0?harm+1:harm*.35)+rw*.8)+(k==='crates'?2:0),{alt:al})});
@@ -79,11 +83,11 @@ function aiCandidates(st){const o=[];const ex=explored();const np=living().lengt
   const cl=cloudsAhead();
   if(!hasShelter())add('build',{k:'shelter'},r<=2?AIW.shel:AIW.shel+3);
   else{if(G.camp.roof<Math.ceil(cl))add('build',{k:'roof'},weatherAhead()?AIW.roof-G.camp.roof+AIW.roofn*(Math.ceil(cl)-G.camp.roof):4);else add('build',{k:'roof'},1.2);
-    add('build',{k:'pal'},(G.camp.pal<1?SC().wantPal?9:3:G.camp.pal<2?2:1)*AIW.pal)}
+    add('build',{k:'pal'},(SC().palWorth?SC().palWorth():G.camp.pal<1?SC().wantPal?9:3:G.camp.pal<2?2:1)*AIW.pal)}
   add('build',{k:'weapon'},(G.weapon<2?4:G.weapon<4?2.2:1)*AIW.wpn+(SC().weaponWorth?SC().weaponWorth():0));
   for(const k of new Set(G.inv.board.concat(Object.keys(SCENARIOS[G.scen].invs||{})).concat(Object.keys(INVENTIONS).filter(x=>INVENTIONS[x].kind==='personal'||INVENTIONS[x].kind==='home'&&X('homes'))))){if(has(k)&&!(invReq(k)||{}).multi)continue;if(k==='cross')continue;
     const own=isOwn(k)?G.chars.find(c=>c.k===INVENTIONS[k].owner&&!c.dead):null;if(isOwn(k)&&!own)continue;add('build',{k},invValue(k)*(k==='fire'&&G.scen==='marooned'?1:AIW.inv)+(k==='fire'&&G.scen==='marooned'?AIW.fire:0),{forC:own||undefined,owner:own?own.i:null})}
-  if(G.scen==='hexed'){for(const m of G.map){if(tileAt(m.id)&&!G.sc.crosses.includes(m.id)&&(!SC().ring||SC().ring().includes(m.id)))add('build',{k:'cross',cross:m.id},(SC().ring?14:10)-(m.fog?2:0)+(G.round>6?4:0))}}
+  if(G.scen==='hexed'){for(const m of G.map){if(tileAt(m.id)&&!G.sc.crosses.includes(m.id)&&(!SC().ring||SC().ring().includes(m.id)))add('build',{k:'cross',cross:m.id},((SC().ring?14:10)-(m.fog?2:0)+(G.round>6?4:0))*AIW.cross)}}
   // gathering
   const rainNow=(wxTab()[G.round]||[]).filter(d=>d!=='animals').length*1.5+G.wx.rain+G.wx.snow;const soak=SC().clouds?0:Math.max(0,Math.round(rainNow)-G.camp.roof);
   const fneed=Math.max(0,eatersNeed()+soak+(SC().foodNeed?SC().foodNeed():0)-st.food);
@@ -97,11 +101,14 @@ function aiCandidates(st){const o=[];const ex=explored();const np=living().lengt
   for(const c of living())if(!c.npc&&c.w>=CHARS[c.k].die*.4&&!G.plan.acts.some(a=>a.type==='rest'&&a.pw.some(p=>pawnInfo(p)&&pawnInfo(p).c===c.i)))add('rest',null,AIW.rest+c.w/CHARS[c.k].die*AIW.resth,{owner:c.i})
   // exploring
   const need=new Set();for(const k of G.inv.board.concat(Object.keys(SCENARIOS[G.scen].invs||{})))if(!has(k)){const I=invReq(k);if(I&&I.t&&!ex.has(I.t))need.add(I.t)}
-  if(G.tileDeck.length)for(const m of MAP){if(G.map[m.id].tile!=null)continue;if(!m.adj.some(p=>tileAt(p)))continue;add('explore',m.id,(need.size?AIW.expl+need.size*AIW.xneed:2)+(r<=3?AIW.xearly:0)+(G.scen==='hexed'?1.2:0)+(SC().exploreWorth?SC().exploreWorth(m.id):0)-(G.round>G.rounds-2?2:0))}
+  const gl=[...goalPath().l].filter(t=>!ex.has(t)).length,look=gl?8+2*gl:0;
+  if(G.tileDeck.length)for(const m of MAP){if(G.map[m.id].tile!=null)continue;if(!m.adj.some(p=>tileAt(p))&&!(SC().reach&&SC().reach(m.id)))continue;add('explore',m.id,look+(need.size?AIW.expl+need.size*AIW.xneed:2)+(r<=3?AIW.xearly:0)+(G.scen==='hexed'?1.2:0)+(SC().exploreWorth?SC().exploreWorth(m.id):0)-(G.round>G.rounds-2?2:0))}
   // hunting
   if(G.hunt.length){const short=Math.max(0,4-G.weapon);add('hunt',null,AIW.hunt-short*AIW.huntw+(G.res.fur<2?1:0))}
   // scenario actions
-  for(const k in SPECS()){const v={temple:6,ada:18,reclaim:1.5}[k]||(SPEC(k).worth?SPEC(k).worth():3);add('special',k,v,SPEC(k).nat&&natC()?{owner:natC().i}:undefined)}
+  for(const k in SPECS()){const v={temple:6,ada:18,reclaim:1.5}[k]||(SPEC(k).worth?SPEC(k).worth():3)*AIW.spec;add('special',k,v,SPEC(k).nat&&natC()?{owner:natC().i}:undefined)}
+  // what this story wants done today, whatever else is going on
+  if(SC().aiJobs)for(const [t,g,v] of SC().aiJobs()){const c=o.find(c=>c.type===t&&JSON.stringify(c.tgt)===JSON.stringify(g));if(c)c.v=Math.max(c.v,v);else add(t,g,v)}
   if(G.kept.m_tmap)add('tmap',null,4);
   return o}
 // Marooned: wood a day that the signal pile still needs beyond what the camp makes
@@ -109,14 +116,14 @@ function aiCandidates(st){const o=[];const ex=explored();const np=living().lengt
 function stormTonight(){const d=wxTab()[G.round]||[],sn=G.wx.snow+(d.includes('snow')?1.2:0)+(d.includes('rain')?.17:0),rn=G.wx.rain+(d.includes('rain')?1.2:0)+(d.includes('snow')?.33:0);return sn+Math.max(0,sn+rn-G.camp.roof)}
 function pileNeed(){if(G.scen!=='marooned')return 0;const left=pileAll()-G.sc.pile,days=Math.max(1,G.rounds-G.round);return Math.max(0,left/days-.5)}
 function aiPawnPool(forChars){const placed=placedIds();return allPawns().filter(p=>!placed.has(p.id)&&(p.c==null?(typeof helperAI!=='function'||helperAI()):forChars.includes(p.c)))}
-function aiPlan(forChars){const kw=Object.assign({},AIW);if(G.scen==='marooned')Object.assign(AIW,AIWM);if(AISTYLE!=null){Object.assign(AIW,STYLES[AISTYLE%STYLES.length]);if(AISTYLE%2)AIW.wp*=2.5}
+function aiPlan(forChars){const kw=Object.assign({},AIW);if(G.scen==='marooned')Object.assign(AIW,AIWM);if(AISTYLE!=null){Object.assign(AIW,STYLES[AISTYLE%STYLES.length]);if(AISTYLE%2)AIW.wp*=2.5}AIW.wp*=AIBOLD;AIW.ap*=AIBOLD;AIW.sure*=AIBOLD;
   try{aiPlan1(forChars)}finally{Object.assign(AIW,kw)}}
 function aiPlan1(forChars){if(!planOpen())return;forChars=forChars||G.chars.filter(c=>!c.dead).map(c=>c.i);
   for(const c of forChars.map(P))if(c.npc){const pid='c'+c.i+'_0';if(!placedIds().has(pid))place(pid,'rest',null)}
   // hard rule: a castaway close to death rests before anything else
   for(const c of forChars.map(P))if(c&&!c.dead&&!c.npc&&!c.out&&CHARS[c.k].die-c.w<=3&&!G.plan.acts.some(a=>a.type==='rest'&&a.pw.some(p=>{const q=pawnInfo(p);return q&&q.c===c.i}))){const p=aiPawnPool(forChars).find(p=>p.c===c.i);if(p)place(p.id,'rest',null)}
   aiPrePlan(forChars);if(!planOpen())return;
-  const st={food:food(),wood:G.res.wood};let guard=0;const bad=new Set();
+  const st={food:food(),wood:G.res.wood};let guard=0;const bad=new Set(AITABOO);
   while(guard++<30){const pool=aiPawnPool(forChars);const chars=pool.filter(p=>p.c!=null&&!P(p.c).npc);if(!chars.length)break;
     const cands=aiCandidates(st).map(c=>AIW.noise?Object.assign(c,{v:c.v*Math.exp((Math.random()*2-1)*AIW.noise)}):c).filter(c=>!bad.has(c.type+JSON.stringify(c.tgt)));let best=null,bs=-1;
     for(const cd of cands){const probe={id:-9,type:cd.type,tgt:cd.tgt,alt:cd.alt||0,pw:[],pay:'wood'};const n=actNeed(probe);
@@ -143,11 +150,14 @@ function aiPlan1(forChars){if(!planOpen())return;forChars=forChars||G.chars.filt
   for(const fr of aiPawnPool(forChars).filter(p=>p.f))if(fr.f===2?XCREW[G.crew.k].die-G.crew.w>1:G.fri.w<FRIDAY.die-1){const c2=aiCandidates(st).filter(c=>c.type==='gather'&&!findAct(c.type,c.tgt)&&actNeed({type:'gather',tgt:c.tgt,pw:[]}).need===1).sort((a,b)=>b.v-a.v)[0];if(c2)place(fr.id,'gather',c2.tgt)}
   // leftover character pawns: rest when hurt, otherwise arrange the camp
   for(const p of aiPawnPool(forChars).filter(p=>p.c!=null)){const c=P(p.c);const hurt=c.w>0&&(c.w>=CHARS[c.k].die*.35||G.round>=G.rounds-1);const campOk=actNeed({type:'camp'}).need===1;if(!place(p.id,hurt||!campOk?'rest':'camp',null))continue;if(campOk&&!place(p.id,'camp',null))continue;if(!place(p.id,'rest',null))continue;const w=whereGo(p.id);if(w)place(p.id,...w)}
+  // a helper who found nothing to do tidies the camp, or rests
+  for(const p of aiPawnPool(forChars).filter(p=>p.f))if(actNeed({type:'camp'}).need!==1||place(p.id,'camp',null))place(p.id,'rest',null);
   // spare helpers raise dice actions to sure success
   for(const p of aiPawnPool(forChars).filter(p=>p.c==null))for(const a of G.plan.acts){const n=actNeed(a);if(n.roll&&a.pw.length<n.max&&!pawnWhy(p.id,a)){a.pw.push(p.id);break}}
   // a job left with too few pawns gets a free one, or is given up
   for(let n=0;n<3;n++){for(const a of G.plan.acts.slice()){for(const p of aiPawnPool(forChars))if(a.pw.length<actNeed(a).need&&!pawnWhy(p.id,a))a.pw.push(p.id);if(a.pw.length<actNeed(a).need&&a.pw.every(q=>{const o=pawnInfo(q);return o&&(o.c==null||forChars.includes(o.c))}))for(const q of a.pw.slice())unplace(q)}
     for(const p of aiPawnPool(forChars).filter(p=>p.c!=null)){const w=whereGo(p.id);if(w)place(p.id,...w)}}
+  if(SC().aiMend)SC().aiMend(forChars);
   if(!AIHINT&&G.plan.acts.some(a=>a.type==='build')&&living().some(c=>forChars.includes(c.i)&&c.k==='carpenter'&&!skillWhy(c.i,'thrifty')&&c.det>=AIW.thrd))useSkill(living().find(c=>c.k==='carpenter').i,'thrifty')}
 // cheap boosts before planning: tokens, items, skills, the signal pile
 function aiPrePlan(forChars){if(!AIHINT)aiBoosts(forChars);if(planOpen())aiPile()}
@@ -181,7 +191,7 @@ const DAWN=[[0.09,0.1,0.23,0.17,0.23,0.21,0.2,0.35,0.34,0.34,-0.02,0.23,0.78,0.0
 function dawnScore(g){if(g.over)return g.over.win?1:-.02+g.round*.001;const w=DAWN[Math.min(12,Math.max(2,g.round))-2],f=dawnFacts(g);let s=w[f.length];for(let i=0;i<f.length;i++)s+=w[i]*f[i];return 1/(1+Math.exp(-s))}
 // a stop of the journey with its own goal: how much of it is done (so partner and hint work for the goal, not for the whole island)
 function goalScore(){const p=G.cmp&&campParts();return p?p.reduce((s,[,have,need])=>s+60*Math.min(1,have/(need===true?1:need)),0):0}
-function stateScore(g){const cg=g.cmp&&g.cmp.goal&&g.cmp.goal.type==='custom';if(g.scen==='marooned'&&!cg)return dawnScore(g);if(g.over)return g.over.win?5000:-5000+g.round*60;let s=0;const S=SCENARIOS[g.scen];
+function stateScore0(g){const cg=g.cmp&&g.cmp.goal&&g.cmp.goal.type==='custom';if(g.scen==='marooned'&&!cg)return dawnScore(g);if(g.over)return g.over.win?5000:-5000+g.round*60;let s=0;const S=SCENARIOS[g.scen];
   for(const c of g.chars){if(c.dead)continue;const life=CHARS[c.k].die-c.w;s+=life*3-(life<=3?(4-life)*12:0)+Math.min(c.det,8)*.4}
   if(g.fri&&!g.fri.dead)s+=3;s+=g.morale*2.5;s+=(g.res.food+g.res.pfood*1.3)*1.2+g.res.wood*1.3+g.res.fur*1.1;
   const shel=g.camp.shelter||!!((TILES.find(t=>t.no===g.map[g.camp.pos].tile)||{}).shelter);s+=shel?15:0;s+=Math.min(g.camp.roof,4)*4+Math.min(g.camp.pal,3)*1.5+Math.min(g.weapon,5)*2;
@@ -193,6 +203,11 @@ function stateScore(g){const cg=g.cmp&&g.cmp.goal&&g.cmp.goal.type==='custom';if
   if(g.scen==='settlers')s+=g.sc.goals.filter(k=>g.inv.built[k]).length*8-(g.sc.kids||0)*2;
   if(cg&&g===G)s+=goalScore();
   return s}
+// life, stores and walls count less when few days are left, the goal always counts, and what opens the goal's tools counts too
+const goalOf=g=>(SCEN[g.scen].score?SCEN[g.scen].score(g):0)+(g.scen==='hexed'?g.sc.crosses.length*25:0)+(g.scen==='stranded'?(g.sc.rescued?70:0)+(g.inv.built.jraft?20:0)+(g.inv.built.lifeboat?40:0):0);
+function stateScore(g){if(g.over||g.scen==='marooned')return stateScore0(g);const go=goalOf(g),f=Math.min(1,.15+Math.max(0,g.rounds-g.round)/6);let s=stateScore0(g)-go,l=0;
+  for(const c of g.chars)if(!c.dead){const n=CHARS[c.k].die-c.w;s-=n*3-(n<=3?(4-n)*12:0);l+=n*5*f;for(let j=0;j<n;j++)l+=25*Math.exp(-j/3)}
+  const p=goalPath(1),ex=explored();for(const k of p.t)if(g.inv.built[k]&&INVENTIONS[k])l+=16;for(const t of p.l)if(ex.has(t))l+=14;return s*f+l+go*1.5}
 // what today's plan is worth so far (the planner's own job values, scaled by the odds of a dice job): a half-staffed job is wasted pawns
 function planValue(){if(!G||G.over||G.phase!=='plan'||!G.plan)return 0;let t=0;const st={food:food(),wood:G.res.wood};
   for(const a of G.plan.acts.slice()){const n=actNeed(a),k=a.pw.length;if(k<n.need){t-=1.5*k;continue}
@@ -206,8 +221,16 @@ function simOnce(json,seed){const keep=G,hint=AIHINT;AIHINT=0;G=JSON.parse(json)
   shuffle(G.ev.deck);shuffle(G.tileDeck);shuffle(G.mys.deck);shuffle(G.hunt);shuffle(G.beast);shuffle(G.discs);for(const d in G.adv)shuffle(G.adv[d]);
   G.stk.push({f:'fn',k:'go'});const r0=G.round;let n=0;while(!G.over&&n++<80){run();if(G.phase==='plan'&&G.round>=r0+(SC().hor||AIHOR))break;if(G.phase==='plan'&&!G.q){aiPlan();G.stk.push({f:'fn',k:'go'});continue}if(!G.stk.length)break}
   const sc=stateScore(G);G=keep;AIHINT=hint;return sc}
-function aiPlanBest(forChars){if(UI.sim||AIPLANS<=1)return aiPlan(forChars);const base=JSON.stringify(G);const fxn=UI.fx.length;UI.sim=1;let best=null,bs=-1e9;const seen=new Set();
-  try{for(let i=0;i<AIPLANS;i++){G=JSON.parse(base);AIW.noise=i?1:0;AISTYLE=i||null;aiPlan(forChars);AIW.noise=0;AISTYLE=null;if(planProblems().length)continue;const js=JSON.stringify(G);const key=JSON.stringify(G.plan.acts.map(a=>[a.type,a.tgt,a.pw.length]))+G.res.wood;if(seen.has(key))continue;seen.add(key);
-    let t=0;for(let k=0;k<AISIMS;k++)t+=simOnce(js,(G.seed*31+G.round*977+k*7919)>>>0);if(t/AISIMS>bs){bs=t/AISIMS;best=js}}}
-  finally{UI.sim=0;AIW.noise=0;AISTYLE=null;UI.fx.length=Math.min(UI.fx.length,fxn)}
-  if(best){G=JSON.parse(best)}else{G=JSON.parse(base);aiPlan(forChars)}}
+// first 32 plans of different kinds, then the best three are changed bit by bit: a job or two go out and something else comes in
+var AIMS=900;   // most time for one day's plan in the browser, in milliseconds
+function aiPlanBest(forChars){if(UI.sim||AIPLANS<=1)return aiPlan(forChars);forChars=forChars||living().map(c=>c.i);const base=JSON.stringify(G),fxn=UI.fx.length,t0=performance.now(),late=()=>AIMS&&performance.now()-t0>AIMS,seed=k=>(G0.seed*31+G0.round*977+k*7919)>>>0,G0=G,seen=new Set(),L=[],any=n=>Math.floor(Math.random()*n);let best=null;UI.sim=1;
+  const more=(e,n)=>{while(e.n<n){e.t+=simOnce(e.js,seed(e.n));e.n++}e.v=e.t/e.n;return e},
+   add=()=>{if(planProblems().length)return null;const key=JSON.stringify(G.plan.acts.map(a=>[a.type,a.tgt,a.pw.length,a.pay]))+G.res.wood+G.items.length+G.own.length;if(seen.has(key))return null;seen.add(key);const e={js:JSON.stringify(G),t:0,n:0,v:0};L.push(e);return e},ours=id=>{const p=pawnInfo(id);return !!p&&(p.c==null||forChars.includes(p.c))};
+  try{for(let i=0;i<AIPLANS&&!(L.length>3&&late());i++){G=JSON.parse(base);AIW.noise=i?1:0;AISTYLE=i||null;AIBOLD=[1,.08,.35][i%3];aiPlan(forChars);AIW.noise=0;AISTYLE=null;const e=add();if(e)more(e,3)}
+    L.sort((a,b)=>b.v-a.v);for(const e of L.slice(0,6))more(e,AISIMS);let top=L.filter(e=>e.n>=AISIMS).sort((a,b)=>b.v-a.v).slice(0,3);
+    for(let i=0;i<40&&top.length&&!late();i++){G=JSON.parse(top[i%top.length].js);const mine=G.plan.acts.filter(a=>a.pw.some(ours));if(!mine.length)break;
+      for(let j=i%3===2?2:1;j>0&&mine.length;j--){const a=mine.splice(any(mine.length),1)[0];AITABOO.push(a.type+JSON.stringify(a.tgt));for(const id of a.pw.slice())if(ours(id))unplace(id)}
+      AIW.noise=1.2;AISTYLE=1+any(7);AIBOLD=[1,.08,.35][any(3)];aiPlan(forChars);AIW.noise=0;AISTYLE=null;AITABOO=[];const e=add();if(!e)continue;more(e,3);if(e.v>top[top.length-1].v-8){more(e,AISIMS);top.push(e);top=top.sort((a,b)=>b.v-a.v).slice(0,3)}}
+    best=top[0]}
+  finally{UI.sim=0;AIW.noise=0;AISTYLE=null;AITABOO=[];AIBOLD=1;UI.fx.length=Math.min(UI.fx.length,fxn)}
+  if(best)G=JSON.parse(best.js);else{G=JSON.parse(base);aiPlan(forChars)}}
