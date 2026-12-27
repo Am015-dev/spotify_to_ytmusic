@@ -148,7 +148,7 @@ const gate=(k,run)=>{if(BF.wave&&BF.wave.g===G){const g=G;then[k]=()=>{if(G===g)
 const resWords=R=>{const a=ship(R.a),d=ship(R.d);return R.dead?`${nmS(d)} is destroyed!`:R.dmg?`${nmS(a)} hits ${nmS(d)}: ${R.dmg} damage`:`${nmS(d)} takes no damage`};
 // ---- one-line text, banners, pops ----
 const SHOOT=die('hit','atk');
-function setHint(t,side){if(!hint)return;if(hint.innerHTML!==t)hint.innerHTML=t;hint.className=side||''}
+function setHint(t,side){if(!hint)return;if(hint.innerHTML!==t)hint.innerHTML=t;hint.className=side||'';stripFit()}
 // owner rule (8 Nov): a message stays at least 4 s plus 1 s per 10 words; one at a time; a newer one waits its turn (latest 2 kept)
 function readMs(h){const w=String(h).replace(/<[^>]+>/g,' ').trim().split(/\s+/).filter(Boolean).length;return 4000+w*100}
 function banner(h,ms){if(!ban)return;const now=performance.now();if(!ban.hidden&&BF.banUntil&&now<BF.banUntil&&ms<1e9&&BF.banMs<1e9){BF.banQ=(BF.banQ||[]).concat([[h,ms]]).slice(-2);return}
@@ -187,7 +187,9 @@ function mvLabel(m){if(!m)return '';if(m.s===0)return '■';if(m.t==='V'&&!m.d)r
 // ---- render: rebuild the overlay when the situation changes ----
 function legend(h){const el=document.createElement('div');el.className='bfleg';el.innerHTML=h;ov.appendChild(el);BF.leg=el}
 function clear(){if(BF.dial&&!(G&&G.phase==='plan'&&BF.sel))BF.dial.hidden=true;if(BF.leg){BF.leg.remove();BF.leg=null}BF.items=BF.items.filter(it=>{if(it.tmp)return true;it.el.remove();return false});svg.innerHTML='';BF.paths=[];BF.mark={};BF.shot=null;BF.fing=null;if(fing)fing.hidden=true;setBtns('')}
-function setBtns(h){if(btns&&btns._h!==h){btns._h=h;btns.innerHTML=h}}
+function setBtns(h){if(btns&&btns._h!==h){btns._h=h;btns.innerHTML=h;stripFit()}}
+// the phone's pilot strip never grows under the buttons: its height is the tray minus the bar, measured once the bar has its new buttons
+function stripFit(){const e=$('bfside');if(!e||e.hidden||e.className!=='strip'||!btns||!bar)return;e.style.maxHeight=(tray()-barH()-8)+'px'}
 function item(html,cls,o){const el=document.createElement(o&&o.tag||'button');if(el.tagName==='BUTTON')el.type='button';el.className=cls;el.innerHTML=html;for(const k in (o&&o.data)||{})el.dataset[k]=o.data[k];if(o&&o.label)el.setAttribute('aria-label',o.label);el.style.visibility='hidden';lay.appendChild(el);const it=Object.assign({el},o||{});BF.items.push(it);return it}
 function pathW(pts,cls,h){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class',cls);svg.appendChild(p);BF.paths.push({el:p,pts,h:h||.4});return p}
 // ghost of the ship where a maneuver ends: the base outline plus a nose wedge that shows the FINAL facing (a K-turn's nose points back)
@@ -226,7 +228,7 @@ function trails(k){if(BF.hg!==G)forget();for(const c of BF.chg){if(BF.wave&&BF.w
 const WIDE=()=>innerWidth>=1200&&innerWidth>innerHeight*1.4;
 function sideMats(k){let e=$('bfside');const wide=WIDE();R.classList.toggle('bf-wide',wide);const on=wide||!!G&&(k==='target'||k==='fly'||k==='watch'||k==='sub'||k==='plan'&&!BF.sel)&&!PHN.pop;   // on a phone the pilot cards lie in the tray whenever the dial, the dice or the actions do not need it
   if(!on){if(e)e.hidden=true;return}
-  if(!e){e=document.createElement('div');e.id='bfside';ov.appendChild(e);e.addEventListener('click',x=>{const c=x.target.closest('[data-card-ship]');if(c&&!(typeof tutOn==='function'&&tutOn()))PHN.openPop('info',c.dataset.cardShip)})}e.hidden=false;e.className=wide?'':'strip';if(!wide)e.style.maxHeight=(tray()-barH()-8)+'px',e.style.setProperty('--y',shownShips(me()).length),e.style.setProperty('--e',shownShips(1-me()).length);
+  if(!e){e=document.createElement('div');e.id='bfside';ov.appendChild(e);e.addEventListener('click',x=>{const c=x.target.closest('[data-card-ship]');if(c&&!(typeof tutOn==='function'&&tutOn()))PHN.openPop('info',c.dataset.cardShip)})}e.hidden=false;e.className=wide?'':'strip';if(!wide)stripFit(),e.style.setProperty('--y',shownShips(me()).length),e.style.setProperty('--e',shownShips(1-me()).length);
   const k0=me(),card=s=>{const art=typeof paintedShip==='function'&&paintedShip(s)||typeof shipArt==='function'&&shipArt(s),hp=Math.max(0,s.hull-hullDmg(s)),tk=[s.stress?tok('stress')+s.stress:'',s.focus?tok('focus')+s.focus:'',s.evade?tok('evade')+s.evade:'',s.cloak?'cloaked':'',...TOKWORD(s).map(t=>`<small>${esc(t.split(':')[0])}</small>`),s.tl&&ship(s.tl)?tok('lock')+esc(shortName(ship(s.tl))):''].filter(Boolean).join(' ');
     return `<button type="button" class="scard${s.alive||s.docked?'':' dead'}${G.cur===s.id&&G.phase!=='plan'?' on':''}" data-card-ship="${s.id}" aria-label="${esc(s.name)}: open the ship card"><b>${esc(shortName(s))}</b>${wide&&art?`<img src="${art}" alt="">`:''}<span>${s.alive?`${tok('hull')}${hp}/${s.hull}${s.shMax?` ${tok('shield')}${s.sh}/${s.shMax}`:''}`:s.docked==='wait'?'not here yet':s.docked?'docked':'destroyed'}</span><span>${die('hit','atk')}${primary(s)} ${die('evade','def')}${agility(s)} <small>skill ${psOf(s)}</small></span>${tk?`<span>${tk}</span>`:''}</button>`};
   const h=[k0,1-k0].map((k,i)=>`<section class="${i?'e':'y'}"><h3>${i?'Rival':mineS({side:k0})?'You':'Side 1'}</h3>${shownShips(k).map(card).join('')}</section>`).join('');if(e._h!==h){e._h=h;e.innerHTML=h}}
