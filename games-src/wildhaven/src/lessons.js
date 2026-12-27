@@ -16,6 +16,7 @@ var WHL = (function () {
   function give(G, id) { [G.deck, G.disc].forEach(function (a) { var k; while ((k = a.indexOf(id)) >= 0) a.splice(k, 1); }); G.disp = G.disp.map(function (c) { return c === id ? null : c; }); G.pl[1].hand = G.pl[1].hand.filter(function (c) { return c !== id; }); G.pl[0].hand.push(id); }
   function gotN(G) { return Object.keys(G.pl[0].got || {}).length; }
   function ui() { return WHP.ui() || {}; }
+  function armed(a) { return ui().act === a && top(WHP.game()).k === 'turn'; }   // picked, not yet played
   function legalHex(pref) {
     var all = [].slice.call(document.querySelectorAll('#wh-map .wh-hex.wh-legal'));
     if (pref) { var b = all.filter(pref)[0]; if (b) return b; }
@@ -38,8 +39,8 @@ var WHL = (function () {
     { id: 'l1', title: 'Your First Zoo', short: 'Enclosure + first animal', goal: 'Pick a fence that fits the wombat, then move it in!', voice: 'Fresh grass, a fence and one happy wombat: that is a zoo!', finale: 'You built a zoo!',
       reward: { stem: 'a-450', name: 'Burrow Wombat', line: 'Your first resident' },
       setup: function () { var G = base(22); var p = G.pl[0]; p.bld[1].occ = false; G.pl[0].bld.splice(1, 1); setSlot(G, 0, 'build', 3); setSlot(G, 0, 'animals', 2); p.money = 16; give(G, 'a450'); return G; },
-      stars: [{ text: 'Enclosure built', want: 'Build an enclosure', how: 'Build any enclosure' }, { text: 'Animal moved in', want: 'Welcome an animal', how: 'Place the wombat' }, { text: 'Under 90 seconds', want: 'Finish in 90 seconds', how: 'Follow the glow without stopping' }],
-      got: function (G) { var p = G.pl[0]; return [p.bld.slice(startBld).some(function (x) { return /^enc/.test(x.type); }), p.zoo.length > startZoo, Date.now() - t0 <= 90000]; },
+      stars: [{ text: 'Enclosure built', want: 'Build an enclosure', how: 'Build any enclosure' }, { text: 'Animal moved in', want: 'Welcome an animal', how: 'Place the wombat' }, { text: 'Size 2 pen', want: 'Build the right size', how: 'Pick the pen that just fits the wombat' }],
+      got: function (G) { var p = G.pl[0]; return [p.bld.slice(startBld).some(function (x) { return /^enc/.test(x.type); }), p.zoo.length > startZoo, p.bld.slice(startBld).some(function (x) { return x.type === 'enc2'; })]; },
       done: function (G) { return G.pl[0].zoo.length > startZoo && si >= cur.steps.length; },
       steps: [   // the turn loop (play one card, strength = slot, it drops to slot 1) and the score (appeal + conservation) in 8 steps
         { t: '[data-act="build"]', say: 'Most appeal plus conservation wins, so tap Build to start.', ok: function (G) { return ui().act === 'build' || top(G).k === 'build' || G.pl[0].bld.length > startBld; }, learn: 'Slot number = strength.' },
@@ -47,7 +48,7 @@ var WHL = (function () {
           ok: function (G) { return /^enc[2-9]/.test(ui().bld || '') || G.pl[0].bld.length > startBld; }, learn: 'Animals need a pen at least their size.' },
         { t: function () { return legalHex(); }, say: 'Tap a lit space touching your zoo to build the pen there.', ok: function (G) { return G.pl[0].bld.length > startBld; }, learn: 'New buildings touch your zoo.' },
         { t: '[data-act="build"]', read: true, say: 'Build dropped to slot 1 and the cards you skipped moved up: they are stronger now.', learn: 'Played cards reset to slot 1.' },
-        { t: '[data-act="animals"]', say: 'Animals moved up a slot: tap it to bring an animal in.', ok: function (G) { return ui().act === 'animals' || top(G).k === 'animals' || G.pl[0].zoo.length > startZoo; }, learn: 'Animals brings residents in.' },
+        { t: function () { return armed('animals') ? first('.wht-tok.wht-prim') : first('[data-act="animals"]'); }, say: function () { return armed('animals') ? 'Now tap Play Animals to start it.' : 'Animals moved up a slot: tap it to bring an animal in.'; }, ok: function (G) { return top(G).k === 'animals' || G.pl[0].zoo.length > startZoo; }, learn: 'Animals brings residents in.' },
         { t: '[data-hand="a450"]', say: 'Tap the wombat card (size 2, costs 9 money).', ok: function (G) { return !!ui().card || G.pl[0].zoo.length > startZoo; }, learn: 'Pay the cost, fit the size.' },
         { t: function () { return legalHex(); }, say: 'Tap your new pen to move the wombat in.', ok: function (G) { return G.pl[0].zoo.length > startZoo; }, learn: 'One animal fills one pen.' },
         { t: function () { return big('.wht-st-appeal') || first('#barstat'); }, read: true, say: 'The game ends when both track markers meet, and most points win.', learn: 'Appeal + conservation = your score.' }
@@ -88,7 +89,7 @@ var WHL = (function () {
     { id: 'l5', title: 'Friends Abroad', short: 'Sign a partner zoo', goal: 'Sign your first partner zoo!', voice: 'A friend overseas makes their animals cheaper for us.', finale: 'Partner zoo signed!',
       reward: { stem: 'z-PZ-Africa', name: 'Partner zoo', line: 'Matching animals cost 3 less' },
       setup: function () { var G = base(25); setSlot(G, 0, 'assoc', 5); give(G, 'a450'); give(G, 'a404'); return G; },
-      stars: [{ text: 'Partner zoo signed', want: 'Get a partner zoo', how: 'Pick the partner zoo task' }, { text: 'Helper used', want: 'Send a helper', how: 'Every task uses one helper' }, { text: 'Matched an animal', want: 'Match an animal you hold', how: 'Australia (wombat) or Africa (desert cat): 3 cheaper' }],
+      stars: [{ text: 'Partner zoo signed', want: 'Get a partner zoo', how: 'Pick the partner zoo task' }, { text: 'Helper used', want: 'Send a helper', how: 'Every task uses one helper' }, { text: 'Matched an animal', want: 'Match an animal you hold', how: 'Oceania (wombat) or Africa (desert cat): 3 cheaper' }],
       got: function (G) { var p = G.pl[0]; return [p.partners.length > 0, p.wFree < p.wTotal, p.partners.some(function (z) { return z === 'aus' || z === 'afr'; })]; },
       done: function (G) { return G.pl[0].partners.length > 0; },
       steps: [
@@ -234,7 +235,7 @@ var WHL = (function () {
       if (top(G).k === 'pouch') say = 'Pouch: tuck a card from your hand under the wombat for +2 appeal' + stake;
       else if (top(G).k === 'turn' && !ui().act) {
         alt = function () { return [].filter.call(document.querySelectorAll('.wh-act.wh-ok, [data-act].wht-lit'), function (x) { return x !== e && shown(x); }); };
-        say = (e && e.getAttribute('data-act') === 'animals' ? 'A pen is ready, so Animals can fill it' : 'Nothing to house yet, so Build a pen first') + stake;
+        say = (e && e.getAttribute('data-act') === 'animals' ? 'A pen is ready, so Animals can fill it' : WH.strength(G, 0, 'animals') < 2 ? 'Build first: Animals is only strength 1, and it moves up when you play Build' : 'Nothing to house yet, so Build a pen first') + stake;
       } else if (e && /^enc(\d)/.test(e.getAttribute('data-bld') || '')) { say = 'Pick the size ' + e.getAttribute('data-bld').slice(3) + ' pen: bigger pens house bigger animals' + stake;
       } else say = say.replace(/[.!]\s*$/, '') + stake;
     }
