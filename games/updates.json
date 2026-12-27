@@ -1,6 +1,83 @@
 [
  {
   "date": "2026-12-27",
+  "game": "shipwreck-isle",
+  "title": "The horror box tells you more",
+  "items": [
+   "The fever island of the Survey Ship is in, with the printed rules",
+   "Seven journey stops that hardly anybody could win have new goals",
+   "Islands 3 and 4 wait: how much wins them is not known yet",
+   "Five linked islands, one after the other, as printed",
+   "New: sail and repair the ship on island 3, win over the tribes on island 4",
+   "Islands 1, 2 and 5 follow the printed goals and set-up",
+   "39 of the 52 logbook stories can be played, sorted by difficulty",
+   "The danger mark now also counts when you build or gather",
+   "The boxes page names the stories still missing",
+   "Nine more logbook stories, among them the monkey king, the walking dead and a TV island",
+   "On seven sheets a mark meant throw again, not danger: corrected",
+   "Special jobs can be done several times a day, as printed",
+   "A horror box with mind, cultists and helpers, two single islands and five linked ones with a diary",
+   "48 of 52 logbook stories; seven sheets no longer mistake throw again for danger",
+   "Switch the box on under Boxes and cards",
+   "Scouting the next lands works again when only one or two lands are left.",
+   "Morning cards are shown before you start, and wrong card texts are corrected.",
+   "Totem lands are marked, and lost mind is named at the end of the day."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "rampart-and-vine",
+  "title": "The new parts explain themselves",
+  "items": [
+   "436 tiles in 36 boxes were compared with the printed ones and corrected",
+   "Rising signs, way markers and the second river set are in as printed",
+   "Boxes with tiles we could not check are out; the boxes page names them",
+   "24 half tiles: lay one instead of drawing",
+   "Fog and ghosts: 60 tiles, guards and 15 ghosts, with its own start",
+   "A country map of 157 squares with printed towns",
+   "A game you win or lose together, in six levels, with two hounds",
+   "Two more country maps, with ferries and wine villages",
+   "The 30 markers of the maps",
+   "Seven more maps, each with its own marker rule",
+   "One switch, then choose your map",
+   "Fixed: a crash with ghosts and carts, and the score hidden on the phone",
+   "The walled capital, the wheel of luck, toll houses, the market city, the arcade, ten fair tiles and a sixth shrine",
+   "Two country maps can lie side by side as one big map",
+   "Three printed village rules to choose from",
+   "Tolls, village costs and the wheel are named correctly.",
+   "The big map starts larger and in the middle."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "hoardbreakers",
+  "title": "3D dungeon and a fifth region",
+  "items": [
+   "The mountain now holds the 13 adventures of the first box and those of the second",
+   "All tiles, tokens and doors are as printed; several cards corrected",
+   "Our own side adventures and cards are out",
+   "All 15 villains and the rules of the adventures were compared; seven adventures corrected",
+   "A missing adventure of Duskholm is in",
+   "Several choices are yours now: the order of cards, map edges, who rides along",
+   "Oskar, Nela, Runa, Pim and Ulrich join the camp with 49 powers",
+   "The Host heals only when he hits, as printed",
+   "The computer heroes play three hard adventures better",
+   "Stops 17 to 22 in Duskholm, open from the start",
+   "All 50 powers of the five new heroes are in",
+   "The chapel and robbing the Host follow the printed rules, so they are harder",
+   "The Hollow Range: nine adventures with cracks, stances and allies",
+   "The Four Quarrels: thirteen adventures as one long story, with a town, a shop and traps",
+   "Switch them on under Boxes and cards",
+   "The dungeon is now in 3D, with a real 20-sided die. Weak devices keep the flat table.",
+   "New region: The Upside-down Peak, thirteen adventures with a town and a shop. Switch it on under Boxes and cards.",
+   "Level 2 now costs its experience, and a lost game says what felled the hero."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "crown-city-smash",
   "title": "Better advice, clearer choices",
   "items": [
@@ -99,30 +176,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "shipwreck-isle",
-  "title": "Scouting no longer freezes the day",
-  "items": [
-   "The fever island of the Survey Ship is in, with the printed rules",
-   "Seven journey stops that hardly anybody could win have new goals",
-   "Islands 3 and 4 wait: how much wins them is not known yet",
-   "Five linked islands, one after the other, as printed",
-   "New: sail and repair the ship on island 3, win over the tribes on island 4",
-   "Islands 1, 2 and 5 follow the printed goals and set-up",
-   "39 of the 52 logbook stories can be played, sorted by difficulty",
-   "The danger mark now also counts when you build or gather",
-   "The boxes page names the stories still missing",
-   "Nine more logbook stories, among them the monkey king, the walking dead and a TV island",
-   "On seven sheets a mark meant throw again, not danger: corrected",
-   "Special jobs can be done several times a day, as printed",
-   "A horror box with mind, cultists and helpers, two single islands and five linked ones with a diary",
-   "48 of 52 logbook stories; seven sheets no longer mistake throw again for danger",
-   "Switch the box on under Boxes and cards",
-   "Scouting the next lands works again when only one or two lands are left."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "sands-of-qamar",
   "title": "One djinn corrected",
   "items": [
@@ -200,52 +253,6 @@
    "Play against Dame Gossamer with a second person on one screen, or with the computer",
    "She plays with every box you switch on",
    "To win you need more points than she has"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "rampart-and-vine",
-  "title": "Eight more parts",
-  "items": [
-   "436 tiles in 36 boxes were compared with the printed ones and corrected",
-   "Rising signs, way markers and the second river set are in as printed",
-   "Boxes with tiles we could not check are out; the boxes page names them",
-   "24 half tiles: lay one instead of drawing",
-   "Fog and ghosts: 60 tiles, guards and 15 ghosts, with its own start",
-   "A country map of 157 squares with printed towns",
-   "A game you win or lose together, in six levels, with two hounds",
-   "Two more country maps, with ferries and wine villages",
-   "The 30 markers of the maps",
-   "Seven more maps, each with its own marker rule",
-   "One switch, then choose your map",
-   "Fixed: a crash with ghosts and carts, and the score hidden on the phone",
-   "The walled capital, the wheel of luck, toll houses, the market city, the arcade, ten fair tiles and a sixth shrine",
-   "Two country maps can lie side by side as one big map",
-   "Three printed village rules to choose from"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "hoardbreakers",
-  "title": "Two new boxes",
-  "items": [
-   "The mountain now holds the 13 adventures of the first box and those of the second",
-   "All tiles, tokens and doors are as printed; several cards corrected",
-   "Our own side adventures and cards are out",
-   "All 15 villains and the rules of the adventures were compared; seven adventures corrected",
-   "A missing adventure of Duskholm is in",
-   "Several choices are yours now: the order of cards, map edges, who rides along",
-   "Oskar, Nela, Runa, Pim and Ulrich join the camp with 49 powers",
-   "The Host heals only when he hits, as printed",
-   "The computer heroes play three hard adventures better",
-   "Stops 17 to 22 in Duskholm, open from the start",
-   "All 50 powers of the five new heroes are in",
-   "The chapel and robbing the Host follow the printed rules, so they are harder",
-   "The Hollow Range: nine adventures with cracks, stances and allies",
-   "The Four Quarrels: thirteen adventures as one long story, with a town, a shop and traps",
-   "Switch them on under Boxes and cards"
   ],
   "check": ""
  },

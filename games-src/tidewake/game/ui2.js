@@ -9,8 +9,8 @@ const setPace=v=>{try{TWKit.setSpeed(v)}catch(e){}};
 // a log line in table words ("You lay a tile"); the Log window keeps the full sentence
 function capText(t){t=String(t);const me=youSeat(),mine=me>=0&&!hotSeat()?nm(me):null;let you=false;
   if(mine&&t.indexOf(mine)===0){you=true;t=t.slice(mine.length);t=t.indexOf("'s ")===0?'Your '+t.slice(3):'You'+t.replace(/^ is /,' are ').replace(/^ has /,' have ').replace(/^ (already )?(\w+?)s\b/,(m,a,v)=>/^(i|ha)$/.test(v)?m:' '+(a||'')+v)}
-  else if(mine)t=t.split(mine).join('you');
-  return t.replace(/ lays? a current at column \d+, row \d+\./,you?' lay a tile.':' lays a tile.').replace(/^A current at column \d+, row \d+ is torn from the sea\./,'A tile is torn from the sea.').replace(/ moves (north|east|south|west)/,' swims $1').replace('stays put: a new leviathan rises instead','a new leviathan will rise')}
+  else if(mine)t=t.split(mine+"'s").join('your').split(mine).join('you');
+  return t.replace(/ lays? a tile at [^.]+\./,you?' lay a tile.':' lays a tile.').replace(/^The tile at [^.]+ is torn from the sea\./,'A tile is torn from the sea.').replace(/ moves (north|east|south|west)/,' swims $1').replace('stays put: a new leviathan rises instead','a new leviathan will rise')}
 // eased 0..1 over ms; a tap (sleepFlush) jumps to the end
 function slide(ms,f){if(calmMotion()){f(1);return sleep(ms)}let on=true;const t0=performance.now(),d=Math.max(1,ms/(UI.speed||1));
   const st=()=>{if(!on)return;const k=Math.min(1,(performance.now()-t0)/d);f(k<.5?2*k*k:1-2*(1-k)*(1-k));if(k<1)requestAnimationFrame(st)};st();return sleep(ms).then(()=>{on=false;f(1)})}
@@ -106,7 +106,7 @@ async function playEv(e,gen){
     else if(/ran into|crushed|blocked/.test(w)){how='leviathan';const mm=e.pos&&e.pos.on?e.pos.on:(e.pos&&e.pos.x!=null?[e.pos.x,e.pos.y]:null);if(mm)TWKit.leviathanRoar(mm[0],mm[1]);sfx('leviathan_roar')}
     else if(/capsized/.test(w)){how='wave';sfx('rogue_wave')}else sfx('splash');
     if(window.TWFX)TWFX.sink(k);sfx('ship_sink',{at:.2});delete KS.hold[e.seat];delete KS.ships[id];UI.trig.sunk=1;await kitWait(TWKit.sinkShip(id,{how,at}),2500);try{TWKit.removeShip(id)}catch(x){}await sleep(250);break}
-  case 'wavenew':{kitWave({x:e.x,y:e.y,r:e.r});if(window.TWFX)TWFX.wave(e);sfx('rogue_wave');say(`A Rogue Wave arrives: ${(e.r&1)?'column '+(e.x+1):'row '+(e.y+1)}, strength 2. A junk in that band must roll 2 or more or capsize; the wave moves on and gets stronger.`,'big');await sleep(2000);break}
+  case 'wavenew':{kitWave({x:e.x,y:e.y,r:e.r});if(window.TWFX)TWFX.wave(e);sfx('rogue_wave');say(`A Rogue Wave arrives on ${bandName(e)}, strength 2. A junk in that band must roll 2 or more or capsize; the wave moves on and gets stronger.`,'big');await sleep(2000);break}
   case 'wave':{sfx('rogue_wave');TWKit.shake&&TWKit.shake(.04,500);kitWave(e.to);if(window.TWFX)TWFX.wave(e.to);await sleep(1000);break}
   }
 }
