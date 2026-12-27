@@ -1,6 +1,6 @@
-/* map3d: puts the relief of relief3d.js under the map (?look=3d, loaded by look3d.js). It only looks: the rules, the taps, names, numbers and
+/* map3d: puts the relief of relief3d.js under the map (the normal look, loaded by look3d.js). It only looks: the rules, the taps, names, numbers and
    prices stay the ones of today's map. Every sign and every place to tap is moved to where the camera sees its spot, always upright and full size. */
-(function () { 'use strict';
+(function () { 'use strict'; if (window.GXL3 && !GXL3.may()) return;
 var T = THREE, Q = RELIEF, S = null, dead = false, LAND = Q.LAND, TILT = .55, SI = Math.sin(TILT), CO = Math.cos(TILT), WAVE = matchMedia('(prefers-reduced-motion: reduce)');
 var GOLD = '#ffc21f', base = {}, clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, now = function () { return performance.now(); };
 var strip = function (p) { return p.y > 458 && (D.M.TRACK || D.M.SEAS && p.x < 466); };
@@ -92,7 +92,7 @@ function begin() {
     S = { r: r, cv: cv, scene: new T.Scene(), cam: new T.PerspectiveCamera(20, 1, 10, 5000), go: {}, born: {}, pieces: {}, was: {}, from: {}, lit: [], name: {}, sign: {}, sea: {}, frames: 0, ms: 0 };
     var sun = new T.DirectionalLight('#fff3dc', 2.35), t = sun.target; sun.position.set(490 - 330, 620, 300 + 260); t.position.set(490, 0, 300); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -590, right: 590, top: 420, bottom: -420, near: 100, far: 1500 }); sun.shadow.bias = -.0012; sun.shadow.normalBias = .8; sun.shadow.radius = 3;
     S.scene.add(sun, t, new T.HemisphereLight('#fffaf0', '#d8c4a4', 1.75)); S.mat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }); S.sun = sun;
-    cv.addEventListener('webglcontextlost', function () { if (!S || S.cv !== cv) return; dead = true; end(); flat(); });
+    cv.addEventListener('webglcontextlost', function () { if (!S || S.cv !== cv) return; if (window.GXL3) GXL3.lost(); dead = true; end(); flat(); });
     document.body.classList.add('v3');
   }
   S.W = 0; S.key = ''; S.gr = null; S.go = {}; S.was = {}; S.first = true; S.lit = D.PROVS.map(function () { return 0; }); S.pulse = {}; aim();
@@ -227,7 +227,7 @@ function tick(t) {
   if (live) { pieces(); signs(); } else if (S.busy) S.busy = pieces(); for (k in S.born) if (S.born[k] > 1) { if (n - S.born[k] < 800) S.busy = true; else S.born[k] = 1; }
   if (Object.keys(S.pulse).length) paint();
   if (!S.dirty && (WAVE.matches || n - (S.last || 0) < 90)) return;
-  S.last = n; S.dirty = false; S.time.value = WAVE.matches ? 0 : n / 1000; var a = performance.now(); S.r.render(S.scene, S.cam); S.ms += performance.now() - a; S.frames++;
+  S.last = n; S.dirty = false; S.time.value = WAVE.matches ? 0 : n / 1000; var a = performance.now(); S.r.render(S.scene, S.cam); S.ms += performance.now() - a; S.frames++; if (window.GXL3) GXL3.frame();
 }
 function end() {
   if (!S) return; cancelAnimationFrame(S.raf); ['landM', 'seaM', 'sceneM', 'townM', 'glowM'].forEach(wipe); wipePieces(); [S.tex, S.glowT, S.mat, S.sun.shadow.map].forEach(function (o) { if (o) o.dispose(); });
@@ -235,7 +235,7 @@ function end() {
 }
 function flat() { if (!G) return; base.buildMap(); if (UI.view) base.setView(UI.view); }   // today's map again
 
-function titleArt() { var t = document.querySelector('#start .title-art'); if (t && mapNow() === 'small') { var im = new Image(); im.onload = function () { t.style.backgroundImage = 'url(' + im.src + ')'; t.style.backgroundPosition = '50% 40%'; }; im.src = 'models/title3d.webp'; } }   // the finished 3D map as a picture (tools/title3d.js), only for the map it shows
+function titleArt() { if (dead) return; var t = document.querySelector('#start .title-art'); if (t && mapNow() === 'small') { var im = new Image(); im.onload = function () { t.style.backgroundImage = 'url(' + im.src + ')'; t.style.backgroundPosition = '50% 40%'; }; im.src = 'models/title3d.webp'; } }   // the finished 3D map as a picture (tools/title3d.js), only for the map it shows
 
 // ---------- hooks: the flat map does its work first, then the relief follows ----------
 function after(name, f) { base[name] = window[name]; window[name] = function () { var r = base[name].apply(this, arguments); f.apply(this, arguments); return r; }; }
@@ -256,6 +256,7 @@ document.head.appendChild(document.createElement('style')).textContent = '#map3{
   '.v3 .city:not(.f3) .disc,.v3 .city:not(.f3)>circle:not(.ring):not(.hit):not([stroke="#e2b44f"]),.v3 .city:not(.f3)>use,.v3 .city:not(.f3)>rect:not(.ring),.v3 .city:not(.f3)>path,.v3 .city:not(.f3)>.ring,.v3 .ly-cols .halo,.v3 .city:not(.f3) .house>use,.v3 .city:not(.f3) .house>ellipse{opacity:0}.v3 .city:not(.f3)>g:not(.pc):not(.cost){translate:0 4px}' +
   '#result.v3end{background:linear-gradient(rgba(27,18,10,.18),rgba(27,18,10,.42));transition:background .4s}#result.v3end .panel{transition:transform .45s cubic-bezier(.2,.8,.2,1)}#result.v3scene{background:none}#result.v3scene .panel{transform:translateY(120vh)}#result.v3scene::before{content:attr(data-win);position:absolute;top:47%;left:50%;transform:translateX(-50%);padding:10px 22px;border-radius:12px;border:3px solid #e2b44f;background:#fbf5e6;color:#8f3516;font:700 26px var(--serif);white-space:nowrap;box-shadow:0 8px 24px rgba(27,18,10,.45)}@media(min-width:900px){#result.v3end{justify-content:flex-end;background:none;padding-right:16px}#result.v3end .panel{width:min(392px,100%)}}' +
   '.v3 #lbl .lab{stroke-width:5.5px;stroke:#fffaee}.v3 .prov .mk{filter:drop-shadow(0 2px 1.5px rgba(40,25,10,.45))}.v3 .col:not([data-flat]) .pc>use,.v3 .col:not([data-flat]) .pc>ellipse{opacity:0}.v3 .slot{stroke-width:3}.v3 .col[data-t="S"]:not([data-flat]) .pc>path{translate:-14px -13px}';
+if (window.GXL3) GXL3.run(function () { end(); dead = true; flat(); }, function () { return !!(UI.busy || S && Object.keys(S.go).length > 0); });
 window.LAND3D = { stats: function () { if (!S) return { on: false }; S.r.info.autoReset = false; S.r.info.reset(); S.r.shadowMap.needsUpdate = true; S.r.render(S.scene, S.cam); var i = S.r.info; i.autoReset = true; return { map: D.map, calls: i.render.calls, tris: i.render.triangles, ms: +(S.ms / Math.max(1, S.frames)).toFixed(1), px: S.r.getPixelRatio() }; }, state: function () { return S; }, draw: function () { if (S && S.landM) S.r.render(S.scene, S.cam); }, end: end, begin: begin };
 if (G && $('#start').hidden) { buildMap(); if (UI.view) setView(UI.view); render(); } else if (!$('#start').hidden) showTitle();
 })();

@@ -468,6 +468,46 @@ function monteCarlo(G, seat, scored, rand, opt) {
 
 AI.NMC = AI.NMC || { top: 3, samples: 3, ms: 250 };   // normal: a small Monte Carlo over the partner's unknown dice
 AI.HMC = AI.HMC || { top: 5, samples: 10, ms: 450 };   // hard: a bigger one
+// ---------- advice for a person: the line's move, corrected ----------
+// true when the move does not end the flight and this seat can still fill its Axis / Engines spaces without ending it
+function lives(S, seat, m) {
+  const T = FA.cloneLite(S); if (!FA.performMove(T, m, seat, true).ok) return false;
+  if (T.result) return !!T.result.win; if (T.round !== S.round) return true;
+  T.turn = seat;
+  if (T.pend) { const next = FA.validMoves(T, seat); return !next.length || next.some(y => lives(T, seat, y)); }
+  if (doomed(T, seat)) return false;
+  const moves = FA.validMoves(T, seat);
+  return ['ax', 'en'].every(k => !T.keys.includes(k + seat) || T.slots[k + seat] || !T.slots[k + (1 - seat)] || moves.some(y => y.t === 'place' && y.to === k + seat && lives(T, seat, y)));
+}
+const switches = S => ['lg', 'fl', 'br'].reduce((n, k) => n + S.pl.sw[k].reduce((a, x) => a + x, 0), S.pl.ice || 0);
+// advise(G, seat, m) -> { m, crash }: never a move that ends the flight while another does not; no die wasted while one can lower gear,
+// set flaps or brakes, or reset an alarm on a system still needed. crash = every move left ends the flight.
+function advise(G, seat, m) {
+  if (!m || m.t !== 'place' || G.phase !== 'place') return { m };
+  const S = FA.stripView(G, seat); S.nolog = true; S.turn = seat;
+  const all = FA.validMoves(S, seat), places = all.filter(x => x.t === 'place');
+  const val = x => (x.d === 'p' ? S.pend.d.val : S.dice[seat][x.d].v) + (x.c || 0);
+  const mand = x => x.to === 'ax' + seat || x.to === 'en' + seat;
+  const ok = places.filter(x => lives(S, seat, x));
+  if (!ok.length) { const rr = !S.pend && all.find(x => x.t === 'rr'); return rr ? { m: rr } : { m: places.find(mand) || m, crash: true }; }
+  const rank = list => list.map(x => [x, Math.abs(x.c || 0) * 1000 + Math.min(999, cost(afterMove(S, x, seat), seat))]).sort((a, b) => a[1] - b[1]).map(a => a[0])[0];
+  let pick = ok.find(x => x.d === m.d && x.to === m.to && (x.c || 0) === (m.c || 0)) || rank(ok.filter(mand)) || rank(ok);
+  if (S.pend) return { m: pick };
+  const need = ['ax', 'en'].filter(k => S.keys.includes(k + seat) && !S.slots[k + seat]).length, spare = FA.leftDice(S, seat) > need;
+  if (!spare) return { m: pick };
+  // another die (with the coffee left) can still make the value this mandatory space was to get
+  const free = x => !mand(pick) || x.d !== pick.d || FA.unusedDice(S, seat).some(i => i !== x.d && Math.abs(S.dice[seat][i].v - val(pick)) <= S.coffee - Math.abs(x.c || 0));
+  const gain = x => switches(afterMove(S, x, seat)) > switches(S);
+  const full = x => x.to.slice(0, 2) === 'co' && S.coffee >= D.coffeeMax;
+  const idle = x => full(x) || (x.to.slice(0, 2) === 'ra' && !S.planes[S.pl.pos + val(x) - 2]);
+  const stopped = { gear: 'lg', flaps: 'fl', brakes: 'br' };
+  const reset = x => { if (FA.SLOT[x.to].grp !== 'alarm') return false; const k = stopped[FA.ALARMS[FA.SLOT[x.to].ix].sys]; return !!k && S.pl.sw[k].some(v => !v); };
+  if (!mand(pick) && !gain(pick) && !reset(pick)) { const a = rank(ok.filter(reset)); if (a) return { m: a }; }
+  if (!gain(pick) && !reset(pick) && (FA.isFinal(S) || idle(pick))) { const g = rank(ok.filter(x => gain(x) && free(x))); if (g) return { m: g }; }
+  if (full(pick)) { const o = rank(ok.filter(x => !full(x) && !mand(x))); if (o) return { m: o }; }
+  return { m: pick };
+}
+AI.advise = advise;
 AI.doomed = doomed; AI.brakeFix = brakeFix;
 AI.move = move; AI.say = (G, seat) => sayCodes(G, seat); AI.cost = cost; AI.features = features; AI.schedCost = schedCost; AI.score = cost;
 if (typeof module === 'object' && module.exports) module.exports = FA;

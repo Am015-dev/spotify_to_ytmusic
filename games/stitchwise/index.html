@@ -3893,6 +3893,7 @@ var d = K.ring(K.loops(cells)[0], .08, .06).replace(/A([\d.]+) ([\d.]+) 0 0 (\d)
 var e = h('div.clrun', { 'aria-hidden': 'true', style: '--ago:' + -ago + 'ms', html: '<svg width="' + 9 * cs + '" height="' + 9 * cs + '"><path d="' + d + '" pathLength="1"/></svg><i style="offset-path:path(\'' + d + '\');background-image:url(' + K.url('needle:fdf6e4', 14, 44) + ')"></i>' }); setTimeout(function () { e.remove(); }, 560 - ago); return e;
 }
 F.thumb = function (seat) { var c = h('canvas.thumb'); c.width = c.height = 90; var x = c.getContext('2d'); x.fillStyle = '#f2e6cb'; x.fillRect(0, 0, 90, 90); G.board[seat].forEach(function (p, i) { if (p === -1) return; x.fillStyle = p === 99 ? '#8d7f70' : p === 100 ? C.leather : p === 101 ? OLD[(i * 7) % 8] : pcol(p); x.fillRect(i % 9 * 10 + .5, (i / 9 | 0) * 10 + .5, 9, 9); }); return c; };
+F.skin = { ONE: ONE, OLD: OLD, OLDM: OLDM, turnOf: turnOf };  
 function patchPic(pid, cs, cells) { var b = bbox(cells || PATCHES[pid].cells), s = h('div.clshape', { style: 'width:' + b[0] * cs + 'px;height:' + b[1] * cs + 'px' }); s.appendChild(put(K.patch(cells || PATCHES[pid].cells, cs * D, pid, 0), 0, 0, cs, b[0], b[1])); return s; }
 F.shape = function (s, pid, oc, cells) { s.appendChild(patchPic(pid, oc, cells)); };
 F.ghost = function (g) { var p = curPatch(), c = curCells(); if (F.wk !== p.id + ':' + UI.cs) { F.wk = p.id + ':' + UI.cs; F.warm(p.id); } var b = bbox(c); g.insertBefore(put(K.patch(c, UI.cs * D, p.id, turnOf(p.id, c)), 0, 0, UI.cs, b[0], b[1]), g.firstChild); };
@@ -4520,6 +4521,7 @@ try { if (typeof coachRender === 'function') coachRender(); } catch (e) { }
 try { if (typeof hlpRefresh === 'function') hlpRefresh(); } catch (e) { }
 JY.bag(); placeRest();
 try { if (typeof T2 !== 'undefined' && T2) t2Show(); } catch (e) { }  
+if (window.QUILT3D) QUILT3D.sync();  
 }
 function patchShape(pid, cls, oc, cells) { var p = PATCHES[pid], c = cells || p.cells, w = 0, ht = 0; c.forEach(function (q) { if (q[0] > w) w = q[0]; if (q[1] > ht) ht = q[1]; }); var s = h('div.shape' + (cls ? '.' + cls : ''), { style: 'grid-template-columns:repeat(' + (w + 1) + ',' + oc + 'px);grid-template-rows:repeat(' + (ht + 1) + ',' + oc + 'px);--pc:' + pcol(pid) }), set = {}; c.forEach(function (q) { set[q[0] + ',' + q[1]] = 1; });
 for (var y = 0; y <= ht; y++) for (var x = 0; x <= w; x++) { var e = h('i.sc' + (set[x + ',' + y] ? '' : '.e')); e.style.width = e.style.height = oc + 'px'; if (set[x + ',' + y] && artHas(fabricStem(pid))) { var sz = Math.max(w + 1, ht + 1) * oc; e.style.backgroundImage = 'url(media/' + fabricStem(pid) + '.webp)'; e.style.backgroundSize = sz + 'px ' + sz + 'px'; e.style.backgroundPosition = (-x * oc) + 'px ' + (-y * oc) + 'px'; } s.appendChild(e); }
@@ -4693,7 +4695,7 @@ var fab = artHas(fabricStem(p.id)) ? 'url(media/' + fabricStem(p.id) + '.webp)' 
 for (var y = 0; y < b[1]; y++) for (var x = 0; x < b[0]; x++) { var gc = h('div.gc' + (set[x + ',' + y] ? '' : '.hid')); if (fab && set[x + ',' + y]) { gc.style.backgroundImage = fab; gc.style.backgroundSize = fsz + 'px ' + fsz + 'px'; gc.style.backgroundPosition = (-x * cs) + 'px ' + (-y * cs) + 'px'; } g.appendChild(gc); }
 if (FAB) FAB.ghost(g); q.appendChild(g); sewBtn();
 var bd = G.board[viewSeat()], lg = {}; for (var yy = 0; yy + b[1] <= 9; yy++) for (var xx = 0; xx + b[0] <= 9; xx++) if (swFits(bd, c, xx, yy)) c.forEach(function (q2) { lg[(yy + q2[1]) * 9 + xx + q2[0]] = 1; });
-Array.prototype.forEach.call(q.querySelectorAll('.qc'), function (e, i) { e.classList.toggle('lg', !!lg[i]); });
+Array.prototype.forEach.call(q.querySelectorAll('.qc'), function (e, i) { e.classList.toggle('lg', !!lg[i]); }); if (window.QUILT3D) QUILT3D.touch();
 }
 function sewBtn() {
 var q = $('#quilt'), old = $('[data-a=sew]'), c = curCells(); if (old) old.remove(); if (!q || !c || G.over || G.pend || !ghostOk()) return; var b = bbox(c), cs = UI.cs, e = h('button.btn.go', { type: 'button', 'data-a': 'sew' }, 'Sew it on'); q.appendChild(e);
@@ -4716,7 +4718,7 @@ function rotate() { if (!t2Allow('rot') || !tutAct({ what: 'rot' })) return; xfo
 function onGhost(ev) { var c = cellAt(ev), cc = curCells(); return !!c && !!cc && cc.some(function (q) { return q[0] + UI.gx === c[0] && q[1] + UI.gy === c[1]; }); }
 function flip() { if (!t2Allow('flip') || !tutAct({ what: 'flip' })) return; xform(function (q) { return [-q[0], q[1]]; }); snapNear(true); drawGhost(); renderDockLight(); }
 function placeLine(ok) { return ok ? 'It fits here. Sew it on, or try another place' : 'No room here: drag, rotate or flip it'; }
-function renderDockLight() { var ok = ghostOk(), pr = $('#prompt'); sewBtn(); if (UI.sel >= 0 && pr && !UI.coach && !UI.hints && !T2) pr.textContent = placeLine(ok); }
+function renderDockLight() { var ok = ghostOk(), pr = $('#prompt'); sewBtn(); if (UI.sel >= 0 && pr && !UI.coach && !UI.hints && !T2) pr.textContent = placeLine(ok); if (window.QUILT3D) QUILT3D.touch(); }
 function showSpot() { var p = curPatch(); if (!p || T2) return; var b = bestPlacement(p.id, viewSeat()); UI.o = b[0]; UI.gx = b[1]; UI.gy = b[2]; sfx('pick'); render(); }  
 function snapNear(soft) {
 var s = viewSeat(), p = curPatch(); if (!p) return false; if (soft && T2) return ghostOk(); /* tutorial: the player drags it in */ if (ghostOk()) return true; var best = null, bd = 1e9;
@@ -4724,7 +4726,7 @@ var pl = swPlacements(G.board[s], p).filter(function (q) { return q[0] === UI.o;
 pl.forEach(function (q) { var d = Math.abs(q[1] - UI.gx) + Math.abs(q[2] - UI.gy); if (d < bd) { bd = d; best = q; } });
 if (best && bd <= 1) { UI.o = best[0]; UI.gx = best[1]; UI.gy = best[2]; return true; } return false;
 }
-function cellAt(ev) { var q = $('#quilt'); if (!q) return null; var r = q.getBoundingClientRect(), cs = UI.cs, x = ev.clientX - r.left - q.clientLeft, y = ev.clientY - r.top - q.clientTop; return [Math.floor(x / cs), Math.floor(y / cs)]; }
+function cellAt(ev) { var q = $('#quilt'); if (!q) return null; if (window.QUILT3D && QUILT3D.on) return QUILT3D.cellAt(ev); var r = q.getBoundingClientRect(), cs = UI.cs, x = ev.clientX - r.left - q.clientLeft, y = ev.clientY - r.top - q.clientTop; return [Math.floor(x / cs), Math.floor(y / cs)]; }
 var DR = { on: false, moved: false };
 function bindQuilt() {
 var bd = $('#bd'); if (bd._b) return; bd._b = 1;
@@ -6037,7 +6039,8 @@ RT.style.setProperty('--jl-b', item(L.border).c || 'transparent'); RT.style.setP
 if (FAB) { RT.style.setProperty('--cl-coin', 'url(' + K.url(L.button ? 'button:' + item(L.button).c.slice(1) : 'button', 24) + ')'); RT.style.setProperty('--cl-tme', 'url(' + K.url(L.token ? item(L.token).art : 'spool', 30) + ')'); }
 if (G && UI.started && $('#start').hidden) render();
 }
-apply.slot = slot; apply(); return apply;
+apply.slot = slot; apply.look = function () { return { v: variant(), button: L.button && item(L.button).c, border: L.border && item(L.border).c, token: L.token && item(L.token).art }; };  
+apply(); return apply;
 })();
 
 </script>
@@ -6323,6 +6326,16 @@ var BXP = (function () {
 
 </script>
 <script>
+/* ?look=3d: the sewing table in 3D (off by default). This little piece is all that every player loads: it fetches models/quilt3d.js
+   (three + cloth3d.js + quilt3d.js, joined by build.py) only when the address asks for it. No WebGL or no file: today's table stays. */
+(function () { 'use strict';
+  if (new URLSearchParams(location.search).get('look') !== '3d') return;
+  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
+  var s = document.createElement('script'); s.src = 'models/quilt3d.js?v=d443d4ab'; s.async = true; document.head.appendChild(s);
+})();
+
+</script>
+<script>
 /* Stitchwise game state for the dev bug notes (shell/gx-devreport.js). Dev builds only (?dev=1); returns at once otherwise. */
 (function () {
   var q = new URLSearchParams(location.search);
@@ -6368,7 +6381,7 @@ var BXP = (function () {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'cf6c5d5d57bfd2ff5b91203231b22286', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '31da518f30a266b928a7574c3150abaf', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

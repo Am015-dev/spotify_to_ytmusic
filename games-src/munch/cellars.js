@@ -265,3 +265,5 @@ Object.assign(OPS2,{
   ehhen(p){if(p.eq.map(e=>e.id).concat(p.curse).some(id=>/\b(hen|chicken)\b/i.test(cname(id)))){p.ehhen=1;lg(p.i,`${p.nm} struts: a hen is in play, +10.`);return}ehAsk(p,'hen',['No chicken','Yes, I am eating chicken'],'Are you eating real chicken right now?',()=>'No chicken')},
   ehkit(p){p.ehkit=0;ehAsk(p,'kit',['None of these','Cat ears on my head: +2','Cat-like surname: +5','Surname and ears: +7','I am a cat: +5','A cat with a cat-like surname: +10'],'Kitty Crypt: which is true for you?',()=>'None of these')}
 });
+
+wildFaces(); // the second faces for the boxes loaded after wilds.js

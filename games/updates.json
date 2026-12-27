@@ -1,6 +1,145 @@
 [
  {
   "date": "2026-12-27",
+  "game": "tidewake",
+  "title": "Deepwater Perils are back",
+  "items": [
+   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
+   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found",
+   "The gate, the wave, the whirlpool and the five cannons work as printed",
+   "Each has its own switch, under Play or Boxes and cards",
+   "Three lessons show how they work"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "wickdeep",
+  "title": "All floor plans compared",
+  "items": [
+   "Ghouls, elite monks and two bosses now hit as the printed cards say",
+   "The road maps are still our own; we are redrawing them from the printed ones",
+   "All 25 road maps are the printed ones now, with walls and doors between the rooms",
+   "Moving traps, the current, fallen doorways and other map rules are in",
+   "Our own two heroes and old adventures are out; an old campaign is kept aside",
+   "The Hint button names one useful step: the next door, chest, card or space",
+   "No more waiting in an empty room",
+   "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
+   "The plans of all 25 adventures match the printed book",
+   "The boxes page says which two extra adventures are not public"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "wildhaven",
+  "title": "A First game button",
+  "items": [
+   "The 8 redrawn park maps are in",
+   "Every animal, sponsor, project and final card was compared with the printed one",
+   "The Sea Wing waits until all its cards are found",
+   "Five new zoo maps, as printed",
+   "The Sea Wing box is complete: switch it on under Boxes and cards",
+   "Several cards corrected to the printed ones",
+   "The lessons speak at every step and point at the right thing.",
+   "Every choice can be reached on the phone, and you see the map before you start.",
+   "First game starts at once with the basic map, the base box and Easy.",
+   "The level choice is in view on the phone, and passed markers show both numbers."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "sunglaze",
+  "title": "Other tile looks",
+  "items": [
+   "Our own tools, secret orders and surprise rules are out",
+   "All boards and tiles were compared: every number is as printed",
+   "The market sells looks only; coins spent on tools are back",
+   "Blue and red tiles can wear a second pattern",
+   "It is only a look: switch it on under Boxes and cards"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "stitchwise",
+  "title": "All in fabric",
+  "items": [
+   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
+   "Boxes and cards: see every piece, box by box",
+   "Card 12 was right all along, so nothing is missing any more",
+   "The game now always looks like sewn cloth",
+   "The choice between two looks is gone"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "lantern-dive",
+  "title": "Choose where the drone sits",
+  "items": [
+   "With two divers you now choose the seat of the drone, as in the printed rules",
+   "All 96 job cards and 32 dives were compared: no difference"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "thornbound",
+  "title": "Solo cards compared",
+  "items": [
+   "Six of the twelve plan cards had the wrong region on the back; now they are right",
+   "Boxes and cards: see every card, box by box",
+   "One threat card has one mist mark, as printed"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "kaiten-kitchen",
+  "title": "The bowl's printed colour",
+  "items": [
+   "The promo bowl's dot is now orange, as on the printed card",
+   "Base cards and counts compared with the printed sheet: no difference"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "doorkick-dungeon",
+  "title": "Right names, right door",
+  "items": [
+   "Six more boxes: steeds, wild things, centaurs, tooth and fossil, and two boxes of dungeons",
+   "You choose the boxes and can look at every card",
+   "Our own made-up cards and dungeons are out",
+   "All 108 printed cards of the first expansion are in; the other four in the box are blank",
+   "Every count was checked against the published card lists again",
+   "Flung Toy Saurs completes the ninth expansion: 112 of 112",
+   "Fixed: an Elf-only weapon stayed on after you sold what let you wear it",
+   "Questions name the right players again.",
+   "The big door opens a portal when you hold one."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "redline-rally",
+  "title": "Every circuit in 3D",
+  "items": [
+   "The automated rivals and the 18 trick pairs are the printed ones",
+   "Our own short circuits are out: every race runs on a printed circuit",
+   "Corner letters as on the printed boards",
+   "Start lines, floods, tunnels, gravel and rival arrows match the printed boards",
+   "All rival cards and abilities are the printed ones",
+   "All ten circuits are now real landscapes: mountains, harbour, desert, dunes, vineyards and more.",
+   "Tunnels, a bridge, rain, and a finish with a cheering crowd.",
+   "Weak devices keep the drawn table."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "via-tessera",
   "title": "Promises that hold",
   "items": [
@@ -59,22 +198,6 @@
    "Boxes and cards: see every card and piece, box by box",
    "On the laptop the board is larger, and Undo and the rival's cards show in full.",
    "On the phone everything in your hand is readable."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wildhaven",
-  "title": "Lessons that guide you",
-  "items": [
-   "The 8 redrawn park maps are in",
-   "Every animal, sponsor, project and final card was compared with the printed one",
-   "The Sea Wing waits until all its cards are found",
-   "Five new zoo maps, as printed",
-   "The Sea Wing box is complete: switch it on under Boxes and cards",
-   "Several cards corrected to the printed ones",
-   "The lessons speak at every step and point at the right thing.",
-   "Every choice can be reached on the phone, and you see the map before you start."
   ],
   "check": ""
  },
@@ -232,19 +355,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "tidewake",
-  "title": "Deepwater Perils are back",
-  "items": [
-   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
-   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found",
-   "The gate, the wave, the whirlpool and the five cannons work as printed",
-   "Each has its own switch, under Play or Boxes and cards",
-   "Three lessons show how they work"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "nebula-aces",
   "title": "Five more missions, and Fly works on the phone",
   "items": [
@@ -361,70 +471,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "redline-rally",
-  "title": "Every board compared",
-  "items": [
-   "The automated rivals and the 18 trick pairs are the printed ones",
-   "Our own short circuits are out: every race runs on a printed circuit",
-   "Corner letters as on the printed boards",
-   "Start lines, floods, tunnels, gravel and rival arrows match the printed boards",
-   "All rival cards and abilities are the printed ones"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "stitchwise",
-  "title": "All in fabric",
-  "items": [
-   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
-   "Boxes and cards: see every piece, box by box",
-   "Card 12 was right all along, so nothing is missing any more",
-   "The game now always looks like sewn cloth",
-   "The choice between two looks is gone"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "kaiten-kitchen",
-  "title": "The bowl's printed colour",
-  "items": [
-   "The promo bowl's dot is now orange, as on the printed card",
-   "Base cards and counts compared with the printed sheet: no difference"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "sunglaze",
-  "title": "Other tile looks",
-  "items": [
-   "Our own tools, secret orders and surprise rules are out",
-   "All boards and tiles were compared: every number is as printed",
-   "The market sells looks only; coins spent on tools are back",
-   "Blue and red tiles can wear a second pattern",
-   "It is only a look: switch it on under Boxes and cards"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "doorkick-dungeon",
-  "title": "The last card is in",
-  "items": [
-   "Six more boxes: steeds, wild things, centaurs, tooth and fossil, and two boxes of dungeons",
-   "You choose the boxes and can look at every card",
-   "Our own made-up cards and dungeons are out",
-   "All 108 printed cards of the first expansion are in; the other four in the box are blank",
-   "Every count was checked against the published card lists again",
-   "Flung Toy Saurs completes the ninth expansion: 112 of 112",
-   "Fixed: an Elf-only weapon stayed on after you sold what let you wear it"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "eternal-decks",
   "title": "Solo story as printed",
   "items": [
@@ -443,45 +489,6 @@
    "Towers and catapults wait until every printed piece is found",
    "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
    "Switch it on or off under Boxes and cards"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "thornbound",
-  "title": "Solo cards compared",
-  "items": [
-   "Six of the twelve plan cards had the wrong region on the back; now they are right",
-   "Boxes and cards: see every card, box by box",
-   "One threat card has one mist mark, as printed"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wickdeep",
-  "title": "All floor plans compared",
-  "items": [
-   "Ghouls, elite monks and two bosses now hit as the printed cards say",
-   "The road maps are still our own; we are redrawing them from the printed ones",
-   "All 25 road maps are the printed ones now, with walls and doors between the rooms",
-   "Moving traps, the current, fallen doorways and other map rules are in",
-   "Our own two heroes and old adventures are out; an old campaign is kept aside",
-   "The Hint button names one useful step: the next door, chest, card or space",
-   "No more waiting in an empty room",
-   "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
-   "The plans of all 25 adventures match the printed book",
-   "The boxes page says which two extra adventures are not public"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "lantern-dive",
-  "title": "Choose where the drone sits",
-  "items": [
-   "With two divers you now choose the seat of the drone, as in the printed rules",
-   "All 96 job cards and 32 dives were compared: no difference"
   ],
   "check": ""
  },

@@ -1,0 +1,1 @@
+const M=require('module'),o=M._load;M._load=function(n,...a){const r=o.call(this,n,...a);if(/^(playwright|playwright-core|@playwright\/test)$/.test(n)||/node_modules\/playwright(-core)?$/.test(n)){if(r.chromium&&!r.chromium.__f){const l=r.chromium.launch.bind(r.chromium);r.chromium.launch=x=>l({...x,executablePath:'/opt/pw-browsers/chromium'});r.chromium.__f=1}}return r};

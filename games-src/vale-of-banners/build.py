@@ -23,7 +23,7 @@ SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js
 css = rd(SH('shell.css')) + '\n' + rd(SH('gx-kit.css')) + '\n' + rd(SH('gx-campaign.css')) + '\n' + rd(SH('gx-journey.css')) + '\n' + rd(SH('gx-story.css')) + '\n' + rd(os.path.join(S, 'journey.css')) + '\n' + rd(SH('gx-help.css')) + '\n' + rd(SH('gx-tutor.css')) + '\n' + rd(SH('gx-scenario-tutor.css')) + '\n' + rd(SH('gx-rules.css')) + '\n' + rd(SH('gx-boxes.css')) + '\n' + rd(os.path.join(S, 'boxpage.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', css).replace('/*TABLE_CSS*/', rd(os.path.join(S, 'table.css')))
 body = rd(os.path.join(S, 'body.html')); js = lambda p: json.dumps(json.load(open(p, encoding='utf-8')), separators=(',', ':'), ensure_ascii=False)
-# ?look=3d: one lazy file, three.js + the 3D estate, asked for only then (src/look3d.js). It is written to games/vale-of-banners/models/, which goes out with the page
+# 3D is the normal look: one lazy file, three.js + the 3D estate, fetched through GXL3 (shell/gx-look3d.js + src/look3d.js). It is written to games/vale-of-banners/models/, which goes out with the page
 look = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + '\n;\n' + rd(os.path.join(S, 'models3d.js')) + '\n;\n' + rd(os.path.join(S, 'estate3d.js'))
 M3 = os.path.join(REPO, 'games', SLUG, 'models'); os.makedirs(M3, exist_ok=True); open(os.path.join(M3, 'estate3d.js'), 'w', encoding='utf-8').write(look)
 for f, p in SRC.items():
@@ -31,7 +31,7 @@ for f, p in SRC.items():
     src = ('window.CAMPAIGN = ' + js(os.path.join(D, 'campaign.json')) + ';\nwindow.JSTORY = ' + js(os.path.join(D, 'journey-story.json')) + ';') if p is None else rd(p)
     if f == 'place.js': src += '\nVB_PLACE.pieces = ' + js(os.path.join(S, 'place-pieces.json')) + ';'
     if f == 'data.js': src = pre + src
-    if f == 'look3d.js': src = src.replace('@V3@', hashlib.md5(look.encode()).hexdigest()[:8])
+    if f == 'look3d.js': src = rd(SH('gx-look3d.js')) + '\n' + src.replace('@V3@', hashlib.md5(look.encode()).hexdigest()[:8])
     body = body.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
 for _f in (os.path.join(S, 'dev.js'), os.path.join(SP, 'shell', 'gx-devreport.js')):   # dev bug notes: inert unless ?dev=1
     body = body.replace('</body>', '<script>\n' + rd(_f).replace('</script', '<\\/script') + '\n</script>\n</body>', 1)

@@ -30,7 +30,7 @@ if os.path.exists(os.path.join(S, 'table.css')): h = h.replace('</head>', '<styl
 
 h = re.sub(r'@@([\w-]+)@@', lambda m: __import__('base64').b64encode(open(os.path.join(D, 'fonts', m.group(1) + '.woff2'), 'rb').read()).decode(), h)   # Lilita One (heads) and Nunito (text), both OFL
 
-# ?look=3d: three + the four 3D files go into games/wildhaven/models/zoo3d.js, fetched only when the address asks for it (src/look3d.js)
+# 3D is the normal look: three + the four 3D files go into games/wildhaven/models/zoo3d.js, fetched through GXL3 (shell/gx-look3d.js + src/look3d.js)
 zoo3 = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + '\n;\n' + '\n;\n'.join(rd(os.path.join(S, f)) for f in ('clay3d.js', 'zoo3d.js', 'place3d.js', 'valley3d.js'))
 M3 = os.path.join(REPO, 'games', 'wildhaven', 'models'); os.makedirs(M3, exist_ok=True); open(os.path.join(M3, 'zoo3d.js'), 'w', encoding='utf-8').write(zoo3)
 js, skipped = [], []
@@ -41,7 +41,7 @@ for f, p, optional in SRC:
         raise SystemExit('build: required file missing: ' + p)
     src = rd(p)
     if f == 'data.js': src = pre + src
-    if f == 'look3d.js': src = src.replace('@V@', __import__('hashlib').md5(zoo3.encode('utf-8')).hexdigest()[:8])
+    if f == 'look3d.js': src = rd(os.path.join(SH, 'gx-look3d.js')) + '\n' + src.replace('@V@', __import__('hashlib').md5(zoo3.encode('utf-8')).hexdigest()[:8])
     js.append('<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
 js.append('<script>\n' + rd(os.path.join(SH, 'gx-devreport.js')) + '\n</script>')   # dev bug notes: inert unless ?dev=1
 body = body.replace('<!--SCRIPTS-->', '\n'.join(js))

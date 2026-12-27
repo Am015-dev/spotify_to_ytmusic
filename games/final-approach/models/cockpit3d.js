@@ -133,10 +133,10 @@ window.FA_LAND = (function () { 'use strict';
 })();
 
 ;
-/* ?look=3d: the landing seen from the cockpit (trial, off by default). Drawing only: it reads G and never writes a rule.
+/* ?look=3d: the landing seen from the cockpit (the normal look, loaded by look3d.js). Drawing only: it reads G and never writes a rule.
    One rule for the camera: the track says how far the runway is, the altitude row how high we are, the axis how far the horizon leans. Everything else is easing.
    render() calls FA3.sync() after every move, onEnd() calls FA3.end(). No WebGL, a lost context or the title screen: everything is released, the painted window is back. */
-window.FA3 = (function () { 'use strict';
+window.FA3 = (function () { 'use strict'; if (window.GXL3 && !GXL3.may()) return null;
   const L = window.FA_LAND, STEP = 700, NEAR0 = 500, LEAN = 9 * Math.PI / 180, W3 = {}, V = { pos: 1, alt: 0, roll: 0, z: 0, h: 0, spd: 0 };
   let r = null, dead = false, raf = 0, last = 0, drawn = 0, scene, cam, pip, pcam, land, key = '', E = null, sig = '', tw = [], flock = [], own, bits, tags = {}, mats, SZ = { w: 0, h: 0, pr: 0 }, ms = 0, nudge = 0, flash = 0;
   const still = () => !ANIM || pxRM(), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), soft = p => p * p * (3 - 2 * p), root = document.documentElement.classList;
@@ -157,7 +157,7 @@ window.FA3 = (function () { 'use strict';
   function start() {
     try { r = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' }); } catch (e) { dead = true; return false; }
     r.outputColorSpace = THREE.SRGBColorSpace; r.autoClear = false; r.info.autoReset = false; const cv = r.domElement; cv.id = 'w3'; cv.setAttribute('aria-hidden', 'true');
-    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!r) return; dead = true; stop(); if (G && UI.started) render(); });
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!r) return; if (window.GXL3) GXL3.lost(); dead = true; stop(); if (G && UI.started) render(); });
     W3.cv = cv; W3.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); W3.svg.id = 'w3s'; W3.svg.setAttribute('aria-hidden', 'true');
     document.head.appendChild(css); scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(40, 2, 3, 70000); cam.rotation.order = 'ZYX'; pip = new THREE.Scene(); pcam = new THREE.PerspectiveCamera(30, 1.6, 1, 800);
     mats = { v: new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, fog: false, transparent: true }), ink: new THREE.MeshBasicMaterial({ color: '#1b2540', side: THREE.BackSide, fog: false, transparent: true }), smoke: null };
@@ -293,7 +293,7 @@ window.FA3 = (function () { 'use strict';
     land.g.visible = true; if (out) { flock.forEach(q => { q.g.visible = false; }); for (const i in W3.tags) W3.tags[i].visible = false; W3.pin.visible = W3.ring.visible = false; } else { flock.forEach(q => { q.g.visible = true; }); fly(f, w); }
     r.info.reset(); r.setScissorTest(false); r.setViewport(0, 0, w, h); r.clear(); r.render(scene, cam);
     if (!E) { for (const b of bits.gear) { b.visible = b.k > .02; b.scale.y = b.scale.z = .15 + b.k * .85; } for (const b of bits.flap) b.rotation.x = .02 + b.k * .72, b.position.z = b.position.z; own.rotation.set(.04, 0, V.roll * LEAN); const P = SZ.pip; pcam.position.set(-52, -14, 74); pcam.fov = 27; pcam.aspect = P.w / P.h; pcam.lookAt(0, -1.5, 2); pcam.updateProjectionMatrix(); r.setViewport(P.x, h - P.y - P.h, P.w, P.h); r.setScissor(P.x, h - P.y - P.h, P.w, P.h); r.setScissorTest(true); r.clearDepth(); r.render(pip, pcam); r.setScissorTest(false); }
-    drawn = r.info.render.calls; W3.tris = r.info.render.triangles; ms += (performance.now() - t0 - ms) * .1;
+    drawn = r.info.render.calls; W3.tris = r.info.render.triangles; ms += (performance.now() - t0 - ms) * .1; if (window.GXL3) GXL3.frame();
   }
   W3.nd = 0;
   function tick(ts) {
@@ -305,6 +305,7 @@ window.FA3 = (function () { 'use strict';
     if (nudge) { W3.np = (W3.np || 0) + dt / 1.1; W3.nd = Math.sin(Math.min(1, W3.np) * Math.PI) * nudge; if (W3.np >= 1) { nudge = W3.np = W3.nd = 0; } }
     if (land) { land.am.run.value += dt * (70 + Math.max(0, V.spd) * 62 + (tw.some(q => q.k === 'pos') ? 260 : 0)) * (E && !E.out ? .25 : 1); draw(dt); if (E && E.t > E.at) say(E); }
   }
+  if (window.GXL3) GXL3.run(function () { stop(); dead = true; if (G && UI.started) render(); }, function () { return !!(tw.length || E || nudge); });
   return { head() { if (dead || root.contains('ph-l') || !G) { root.remove('look3d'); if (r) stop(); return 0; } if (!r && !start()) return 0; root.add('look3d'); return headH(); },
     sync, end, stop, get on() { return !!r; }, stats: () => ({ calls: drawn, tris: W3.tris, ms: +ms.toFixed(1), pr: SZ.pr, geo: r ? r.info.memory.geometries : 0, tex: r ? r.info.memory.textures : 0 }), view: V, get busy() { return tw.length > 0 || !!nudge; }, step(dt) { const n = last; last = 0; cancelAnimationFrame(raf); tick(dt * 1000); last = n; } };
 })();

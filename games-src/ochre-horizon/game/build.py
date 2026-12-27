@@ -10,9 +10,10 @@ J=lambda f:json.dumps(json.load(open(os.path.join(D,'..',f),encoding='utf-8')),e
 def script(m):
     f=m.group(1)
     if f=='campaign.json':return '<script>\nwindow.CAMPAIGN='+J('campaign.json')+';window.JSTORY='+J('journey-story.json')+';\n</script>'
+    if f=='look3d.js':return '<script>\n'+rd(SP,'shell','gx-look3d.js')+'\n'+rd(D,'src',f)+'\n</script>'
     p=os.path.join(SP,'shell',f) if f.startswith('gx-') else os.path.join(D,f) if f=='scn.js' else os.path.join(D,'src',f)
     return '<script>\n'+rd(p).replace('</script','<\\/script')+'\n</script>'
-# ?look=3d: three + the two 3D files go into games/ochre-horizon/models/planet3d.js, fetched only on demand (src/look3d.js)
+# 3D is the normal look: three + the two 3D files go into games/ochre-horizon/models/planet3d.js, fetched through GXL3 (shell/gx-look3d.js + src/look3d.js)
 three=re.sub(r"^console\.warn\([^)]*\),","!",rd(SP,'node_modules','three','build','three.min.js'),count=1).strip()
 look='\n;\n'.join([three]+[rd(D,'src',f) for f in ('planet3d.js','tiles3d.js')])
 M3=os.path.join(SP,'..','games','ochre-horizon','models');os.makedirs(M3,exist_ok=True);open(os.path.join(M3,'planet3d.js'),'w',encoding='utf-8').write(look)

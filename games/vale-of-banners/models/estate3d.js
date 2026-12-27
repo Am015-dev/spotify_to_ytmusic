@@ -142,10 +142,10 @@ var VBM3 = (function () {
 })();
 
 ;
-/* My estate as land in the river, in 3D (?look=3d). Drawing only: ui.js calls show() with what lies on the table and never asks for a rule.
+/* My estate as land in the river, in 3D (the normal look). Drawing only: ui.js calls show() with what lies on the table and never asks for a rule.
    The spaces stay the page's own buttons with their own numbers and tags; at() tells ui.js where each one lies in this view, so touching, dragging,
    the lit thing, the lessons and the tests work as before. The camera stands still. A picture is drawn only when something has changed. */
-var EST3 = (function () {
+var EST3 = (function () { if (window.GXL3 && !GXL3.may()) return null;
   var R3 = 1.7320508, TOP = .14, WET = -.13, SEA = -.34, PI = Math.PI, HP = VBM3.Heap;
   var X = { r: null, cells: {}, geos: {}, anims: [], fit: null, fitKey: '', key: '', dead: false, zoomT: 0, wait: {} };
   var SEAC = '#2f7ba4', DRY = { castle: '#2f6b3f', mine: '#7b7f86', know: '#e8c840', bld: '#cda274', pas: '#7fbf45', ship: '#4f8fd2' };
@@ -227,7 +227,7 @@ var EST3 = (function () {
   function open3() {
     var cv = document.createElement('canvas'), r; cv.id = 'est3d'; cv.setAttribute('aria-hidden', 'true');
     try { r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'low-power' }); } catch (e) { X.dead = true; return false; }
-    cv.addEventListener('webglcontextlost', function () { if (X.r !== r) return; X.dead = true; free(); UI.redraw(); });
+    cv.addEventListener('webglcontextlost', function () { if (X.r !== r) return; if (window.GXL3) GXL3.lost(); X.dead = true; free(); UI.redraw(); });
     X.r = r; X.cv = cv; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; r.setClearColor(SEAC); X.scene = new THREE.Scene(); X.cam = new THREE.PerspectiveCamera(20, 1, 8, 70); X.mat = new THREE.MeshLambertMaterial({ vertexColors: true });
     var sun = X.sun = new THREE.DirectionalLight('#fff3da', 2.35); sun.position.set(-9, 14, 4.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .02; var c = sun.shadow.camera; c.left = c.bottom = -10; c.right = c.top = 10; c.near = 2; c.far = 34; X.scene.add(sun, new THREE.HemisphereLight('#f4f8ff', '#b59a78', 1.55)); return true;
   }
@@ -238,7 +238,7 @@ var EST3 = (function () {
 
   function draw() {
     var f = X.fit, z = 1, x = 0, y = 0, el = document.getElementById('esin'), t = el && getComputedStyle(el).transform; if (t && t !== 'none') { var q = new DOMMatrix(t); z = q.a; x = q.e; y = q.f; }
-    X.seen = el ? el.style.transform + t : ''; X.r.shadowMap.needsUpdate = X.dirty; X.dirty = false; shoot(f, z, x, y);
+    X.seen = el ? el.style.transform + t : ''; X.r.shadowMap.needsUpdate = X.dirty; X.dirty = false; shoot(f, z, x, y); if (window.GXL3) GXL3.frame();
   }
   function shoot(f, z, x, y) {
     var c = X.cam, W = f.W, H = f.H; c.fov = 2 * Math.atan(H / 2 / f.k) * 180 / PI; c.aspect = W / H; c.position.set(0, f.D * Math.sin(f.e), f.D * Math.cos(f.e)); c.lookAt(0, 0, 0); c.setViewOffset(W * z, H * z, (W / 2 - f.cx) * z - x, (H / 2 - f.cy) * z - y, W, H); X.r.render(X.scene, c);
@@ -260,6 +260,7 @@ var EST3 = (function () {
   function shape(t) { var k = VBM3.key(t), o; if (!X.geos[k]) { o = new HP(); VBM3.tile(o, t); X.geos[k] = o.geo(); } return X.geos[k]; }
   function signs(es, mp, p) { mp.CELLS.forEach(function (c) { var t = p.estate[c.i], g = t && VBM3.tag(t); if (g) es.querySelector('[data-ci="' + c.i + '"]').appendChild(h('span.ltag', { text: g })); }); }   /* the number of a lore rule, as on its picture */
 
+  if (window.GXL3) GXL3.run(function () { free(); X.dead = true; UI.redraw(); }, function () { return !!(UI.busy || X.anims.length); });
   return {
     small: small, finished: function (W) { var p = G && G.P[0], m, q; if (!X.r || p.stew || !this.ok(p)) return null; m = VB.mapOf(p); q = small(p, m, W, Math.round(W * .7), 0); return q && h('div.fin3', {}, [q.cv]); },
     ok: function (p) { var m = VB.mapOf(p); return !X.dead && !p.stew && !m.river && !m.links; },   /* the river land of the solo game keeps its flat drawing */

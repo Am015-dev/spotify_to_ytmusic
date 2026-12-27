@@ -53,7 +53,7 @@ function dieHint(v) {
 // ---------- the overlay layer: round animation, ghost finger, dragged die ----------
 function fxLayer() { const bd = $('#bd'); if (!bd) return null; let f = $('#fx'); if (!f) { f = h('div#fx', { 'aria-hidden': 'true' }); bd.appendChild(f); } return f; }
 const bdRect = () => $('#bd').getBoundingClientRect();
-function relRect(el) { if (!el) return null; const b = bdRect(), r = el.getBoundingClientRect(); return { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height, cx: r.left - b.left + r.width / 2, cy: r.top - b.top + r.height / 2 }; }
+function relRect(el) { if (!el) return null; const z = gxZ(), b = bdRect(), r = el.getBoundingClientRect(), x = (r.left - b.left) / z, y = (r.top - b.top) / z, w = r.width / z, h = r.height / z; return { x, y, w, h, cx: x + w / 2, cy: y + h / 2 }; }
 function fxPop(x, y, txt, cls, delay) {
   const f = fxLayer(); if (!f) return; const e = h('div.pop' + (cls ? '.' + cls : ''), { style: 'left:' + Math.round(x) + 'px;top:' + Math.round(y) + 'px;animation-delay:' + (delay || 0) + 'ms' }, txt);
   f.appendChild(e); setTimeout(() => { try { e.remove(); } catch (er) { } }, 2400 + (delay || 0));
@@ -152,12 +152,15 @@ function phPost() {
 // ---------- the ending, on the board: the picture plus at most 8 words; tap the banner to look at the panel ----------
 function showEndBoard() {
   const f = fxLayer(); if (!f || !G || !G.result) return; try { render(); } catch (e) { }   // the Fly again / Next airport buttons come with the banner
-  $$('#fx .endb').forEach(e => e.remove());
+  $$('#fx .endb,#fx .endgo').forEach(e => e.remove());
   f.appendChild(h('button.endb.' + (G.result.win ? 'win' : 'lose'), { type: 'button', 'data-a': 'lookpanel', 'aria-label': endWords() + '. ' + endVoice() + ' Tap to look at the panel.' }, h('b', endWords()), h('span.ev', endVoice())));
+  const go = (t, a, c) => h('button.btn' + c, { type: 'button', 'data-a': a }, t), host = UI.mode !== 'net' || (typeof isHost === 'function' && isHost());
+  f.removeAttribute('aria-hidden');
+  f.appendChild(h('div.endgo', host ? go('Fly again', 'again', '.go') : null, UI.mode !== 'net' && G.result.win ? go('Next airport', 'nextsc', '') : null, go('Look at the panel', 'lookpanel', '.alt')));
 }
 // one line of the crew's voice under the result (campaign.json tutorial.voice), picked by the round count so it varies
 function endVoice() { const story = G.result.win ? '' : missStory(G.result); if (story) return story; try { const v = window.CAMPAIGN.tutorial.voice[G.result.win ? 'win' : 'lose']; return v[(G.round + (G.pl.pos | 0)) % v.length]; } catch (e) { return ''; } }
-function lookPanel() { if (typeof pxClearEnd === 'function') pxClearEnd(); const b = $('#fx .endb'); if (b) b.classList.add('small'); render(); }
+function lookPanel() { if (typeof pxClearEnd === 'function') pxClearEnd(); const b = $('#fx .endb'); if (b) b.classList.add('small'); $$('#fx .endgo').forEach(e => e.remove()); render(); }
 // ---------- playable layer: turn banner, the rival's caption, tap to speed up (owner, 7 Nov 2026). TEST: ../playable-test.js ----------
 // Every turn is a short sequence: banner ("Your turn" / "<Rival>'s turn") -> one instruction line (phPrompt) -> glowing targets -> the move animates -> a caption says why.
 (function () {

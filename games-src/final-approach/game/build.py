@@ -50,10 +50,11 @@ ptag = '<script type="text/plain" id="pixi-src" src="pixi.min.js"></script>'
 assert ptag in body
 body = body.replace(ptag, '<script type="text/plain" id="pixi-src">\n' + px + '\n</script>')
 body = body.replace('</body>', '<script>\n' + rd(os.path.join(D, 'dev.js')) + '\n</script>\n<script>\n' + rd(os.path.join(SP, 'shell', 'gx-devreport.js')) + '\n</script>\n</body>', 1)   # dev bug notes: inert unless ?dev=1
-# ?look=3d: three.js and the 3D cockpit window in one lazy file next to the page
+# 3D is the normal look: three.js and the 3D cockpit window in one lazy file next to the page, fetched through GXL3 (shell/gx-look3d.js + src/look3d.js)
 three = rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')); three = '!' + three[three.index('),') + 2:]   # without its console note, as in the other games
 look = '\n;\n'.join([three, rd(S('world3d.js')), rd(S('cockpit3d.js'))]) + '\n'
 open(os.path.join(SP, '..', 'games', 'final-approach', 'models', 'cockpit3d.js'), 'w', encoding='utf-8').write(look)
+body = body.replace('</body>', '<script>\n' + rd(os.path.join(SP, 'shell', 'gx-look3d.js')) + '\n' + rd(S('look3d.js')) + '\n</script>\n</body>', 1)   # the loader, inlined (it names @V3@ below)
 body = body.replace('@V3@', __import__('hashlib').md5(look.encode()).hexdigest()[:8])
 out = h + body
 out = out.replace('__GX_BUILD_MD5__', __import__('hashlib').md5(out.encode('utf-8')).hexdigest())

@@ -108,8 +108,10 @@ for(const c of CARDS.slice(first))c.pub=2;
 XCOPY.d=['elf','dwarf','halfling','mixed','double','loophole','uninvited','uninvited','weighted','undoring','undoring','xa-orc','xb-gnome'];
 {const j=XOUT.findIndex(e=>e.k==='d');if(j>=0){const e=XOUT.splice(j,1)[0],k=EXPS.findIndex(x=>x.k>'d');EXPS.splice(k<0?EXPS.length:k,0,e)}}
 // ---- cards with two faces: the key with a '~' is the same card counted the other way; G.C[id] says which face is up ----
-{const face=(k,z)=>Object.defineProperty(DEF,k+'~',{value:Object.assign({},DEF[k],{k:k+'~'},z),enumerable:false,configurable:true});
-  for(const k of Object.keys(DEF)){const c=DEF[k];if(c.t==='item'&&!c.steed&&!c.att&&!c.gear&&!c.pony&&(c.slot==='head'||c.slot==='foot'))face(k,{slot:c.slot==='head'?'foot':'head'})}
+const wildFace=(k,z)=>Object.defineProperty(DEF,k+'~',{value:Object.assign({},DEF[k],{k:k+'~'},z),enumerable:false,configurable:true});
+// boxes loaded after this file bring headgear and footgear too: cellars.js, the last box, calls this again
+function wildFaces(){for(const k of Object.keys(DEF)){const c=DEF[k];if(!DEF[k+'~']&&c.t==='item'&&!c.steed&&!c.att&&!c.gear&&!c.pony&&(c.slot==='head'||c.slot==='foot'))wildFace(k,{slot:c.slot==='head'?'foot':'head'})}}
+{const face=wildFace;wildFaces();
   face('xd-p-sneakers',{steed:1,slot:'steed',big:false});
   face('xd-p-pebble',{t:'oneshot',n:'Your Pebble',b:1,g:null,cb:1,rock:1,x:'A rock. Single use: +1 to either side in any fight.',ops:undefined})}
 ATT['headgear or footgear']=c=>(c.slot==='head'||c.slot==='foot')&&!c.steed&&!c.pony;
