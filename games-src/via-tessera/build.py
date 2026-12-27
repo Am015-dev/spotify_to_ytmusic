@@ -23,8 +23,8 @@ for f in ('lessons-a.js', 'lessons-b.js', 'lessons-c.js', 'lessons-d.js'):
     else: body = body.replace('<script src="%s"></script>' % f, '')
 for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f; assert tag in body, f
-    body = body.replace(tag, '<script>\n' + rd(p).replace('</script', '<\\/script') + '\n</script>')
-# ?look=3d: three + the 3D map go into games/via-tessera/models/map3d.js, fetched only on demand (src/look3d.js)
+    body = body.replace(tag, '<script>\n' + ((rd(SH('gx-look3d.js')) + '\n') if f == 'look3d.js' else '') + rd(p).replace('</script', '<\\/script') + '\n</script>')
+# 3D is the normal look: three + the 3D map go into games/via-tessera/models/map3d.js, fetched through GXL3 (shell/gx-look3d.js + src/look3d.js)
 three = rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')); map3 = '\n;\n'.join(['!' + three[three.index('),') + 2:]] + [rd(os.path.join(S, f)) for f in ('relief3d.js', 'map3d.js')]) + '\n'
 M3 = os.path.join(SP, '..', 'games', 'via-tessera', 'models'); os.makedirs(M3, exist_ok=True); open(os.path.join(M3, 'map3d.js'), 'w', encoding='utf-8').write(map3)
 body = body.replace('@V@', hashlib.md5(map3.encode()).hexdigest()[:8])
