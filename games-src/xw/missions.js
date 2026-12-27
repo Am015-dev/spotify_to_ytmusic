@@ -17,8 +17,8 @@ const disabledNow=s=>msIs('drive')&&G.ms.dis===s.id&&G.round<5;
 const msDialOK=(s,m)=>MX()?!MX().dialOK||MX().dialOK(s,m):!disabledNow(s)||m.s<=2;// a disabled ship may only be given speed 1 and 2 maneuvers
 
 // ---- setup ----
-function msInit(k,big){G.toks=[];if(MSN[k]){const D=G.fac[0]===MSN[k].facs[0]?0:1;G.ms={k,big:!!big,D,A:1-D,lost:0};G.sats=[];return}const D=G.fac[0]===0?0:1;G.ms={k,big:!!big,D,A:1-D,lost:0};G.sats=[]}
-function msSquads(k){if(MSN[k]){const q=MSN[k].squads();return G.ms.D===0?q:[q[1],q[0]]}const sq=MISSIONS[k].sq,c=l=>l.map(e=>({p:e.p,u:e.u.slice()}));return G.fac.map(f=>c(f===0?sq.f0:sq.f1))}
+function msInit(k,big){G.toks=[];if(MSN[k]){const F=MSN[k].facs,[D,A,T]=F.length>2?F.map(f=>G.fac.indexOf(f)):G.fac[0]===F[0]?[0,1]:[1,0];G.ms={k,big:!!big,D,A,lost:0};if(T!=null)G.ms.T=T;G.sats=[];return}const D=G.fac[0]===0?0:1;G.ms={k,big:!!big,D,A:1-D,lost:0};G.sats=[]}
+function msSquads(k){if(MSN[k]){const q=MSN[k].squads();return G.fac.map((f,k)=>q[roleOf(k)])}const sq=MISSIONS[k].sq,c=l=>l.map(e=>({p:e.p,u:e.u.slice()}));return G.fac.map(f=>c(f===0?sq.f0:sq.f1))}
 function msSetup(done){const M=MX();if(M){for(const s of G.ships)if((!s.token||s.body)&&!s.docked){s.flags.unplaced=true;s.x=s.y=-400}return M.setup(()=>{if(M.marksUp)M.marksUp();M.ready?M.ready(done):done()})}const {k,big,D,A}=G.ms;
   if(k==='escort'){addShip(D,{p:'envoy',u:[]});const e=envoy();if(big)e.sh=e.shMax=6;Object.assign(e,{x:MAT/2,y:DEPLOY_Y(e),h:faceIn(D)});}
   for(const s of G.ships)if(!s.token)s.flags.unplaced=true;
