@@ -57,7 +57,7 @@ function xp3Say(){const a=G.cur.ask||{};return {
   comark:['Whose marker?',`Pick who moves ${a.pts} on.`,'Picks a marker.'],
   cohound:['The hound is here','Pick a follower for it. Ghosts beside him will flee.','Calls the hound.'],
   codog:['The hound',(a.used||[]).length?'One more tile: tap its ghosts.':'Tap ghosts on two tiles, up to 3 each.','Sends the hound.'],
-  arc:UI.arcS==null?['The arcade','Pick one use. Swap: tap your follower first.','Picks a use of the arcade.']:['Swap with whom?','Tap a rival’s follower. He may refuse.','Picks a use of the arcade.'],
+  arc:UI.arcS==null?['The arcade','Once. Town bonus: at the end, open towns count as finished. Or swap: tap yours.','Picks a use of the arcade.']:['Swap with whom?','Tap a rival’s follower. He may refuse.','Picks a use of the arcade.'],
   arcr:['Swap?',G.step==='arcr'?`${who(G.arc.sw.p)} wants your ${FIGN[G.arc.sw.k2]}’s place. To refuse, give one follower out of the game.`:'','Thinks about the swap.'],
   codead:['Haunted graveyard','A hidden tile goes beside it. Pick a square.','Lays a hidden tile.']}[G.step]}
 const xp3Go=m=>{if(UI.moved||!myTurn())return;buzz(10);performMove(m,sideToAct());markSeen()};
@@ -106,8 +106,8 @@ function arcSpots(s){const v=validMoves(s),near=l=>{const [x,y]=unkey(G.cur.k),d
   else{const sw=v.filter(m=>m.do==='swap');if(UI.arcS&&!sw.some(m=>m.s+m.k===UI.arcS))UI.arcS=null;const seen={};
     l=near(UI.arcS==null?sw.filter(m=>!seen[m.s+m.k]&&(seen[m.s+m.k]=1)).map(m=>({s:m.s,k:m.k,p:s,L:'Swap him',f:()=>{UI.arcS=m.s+m.k;render()}})):sw.filter(m=>m.s+m.k===UI.arcS).map(m=>({s:m.s2,k:m.k2,p:m.p2,L:'With him',f:()=>{UI.arcS=null;xp3Go(m)}})))}
   if(G.step==='arcr'){const W=G.arc.sw;for(const [q,p] of [[W.s,W.p],[W.s2,W.p2]]){const e=document.createElement('div');e.className='spotring arc-ring';e.style.pointerEvents='none';e.style.setProperty('--c',PCOL[p]);addOv(e,...spotWorld(G.sk[q],G.sl[q]))}}   // the two followers that would swap
-  for(const q of l){const [x,y]=spotWorld(G.sk[q.s],G.sl[q.s]);xpGlowBtn({},q.p,x,y,pcHtml(FIGICON[q.k]||'meeple',q.p),q.L,`${q.L}: ${seatName(P(q.p))}’s ${FIGN[q.k]}`,q.f)}placeOverlay()}
+  for(const q of l){const [x,y]=spotWorld(G.sk[q.s],G.sl[q.s]);xpGlowBtn({},q.p,x,y,pcHtml(FIGICON[q.k]||'meeple',q.p),q.L,`${q.L}: ${seatName(P(q.p))==='You'?'your':P(q.p).nm+'’s'} ${FIGN[q.k]}`,q.f)}placeOverlay()}
 function arcHand(h,s){const b=(t,f,alt)=>{const e=document.createElement('button');e.type='button';e.className='btn'+(alt?' alt':'')+' xp3b';e.textContent=t;e.onclick=f;h.appendChild(e)};
-  if(G.step==='arcr'){b('Agree',()=>performMove({act:'arcr',yes:1},s));const m=validMoves(s).find(m=>m.sup);if(m)b(`Refuse, lose a ${FIGN[m.k]}`,()=>performMove(m,s),1);return}
+  if(G.step==='arcr'){b('Agree',()=>performMove({act:'arcr',yes:1},s));const m=validMoves(s).find(m=>m.sup);if(m)b(`Refuse, lose ${/^a/.test(FIGN[m.k])?'an':'a'} ${FIGN[m.k]}`,()=>performMove(m,s),1);return}
   if(UI.arcS!=null){b('Back',()=>{UI.arcS=null;render()},1);return}
   b('Town bonus',()=>performMove({act:'arc',do:'bonus'},s));b('No use',()=>performMove({act:'arc',do:'no'},s),1)}

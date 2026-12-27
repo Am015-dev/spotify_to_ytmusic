@@ -155,7 +155,8 @@ function chDraw(){if(!G.chDeck.length){G.chDeck=shuffle(G.chDisc);G.chDisc=[]}re
 const CHTXT={e:n=>'+'+n+' ⚡',h:n=>'+'+n+' ♥',v:n=>'+'+n+' ★',foe:n=>`the rival loses ${n} ♥`,hurt:n=>`a monster you pick in the challenge loses ${n} ♥`,claim:()=>'you take the mask, if one is lost',steal:()=>'you take the reward of the monster you help',
   dbl:()=>"twice what your helper's card gives it",copy:()=>"what the rival's card gives",free:()=>'a card for sale, free',mask:()=>'a mask from the monster with the most'};
 const gainText=r=>Object.entries(r).map(([k,n])=>CHTXT[k](n)).join(' and ')||'no extra reward';
-const chText=p=>{const c=CHAL[p.ch];return `Your card: ${c.n}, strength ${c.s}. If you win: ${gainText(c.r)}.`};
+const CHRULE='A challenge: the higher card wins, the winner takes a mask worth 2 ★.';
+const chText=p=>{const c=CHAL[p.ch];return `${CHRULE} Your card: ${c.n}, strength ${c.s}. If you win: ${gainText(c.r)}.`};
 /* pay reward r to w. ctx: the rival, the helper of w's side, everybody involved, and whether the rival showed its card */
 function chPay(w,r,ctx,done){if(!w.alive){done();return}if(r.v)gainVP(w,r.v);if(r.h)heal(w,r.h);if(r.e)gainE(w,r.e);const {foe,ally}=ctx;
   const hit=(q,n)=>hitAll([{q,a:n,src:w,kind:'fx'}],()=>{deaths();done()});
@@ -169,12 +170,12 @@ function chPay(w,r,ctx,done){if(!w.alive){done();return}if(r.v)gainVP(w,r.v);if(
   done()}
 function challengeStep(p,R,done){if(!exOn('mask')||R.inT||!p.alive||p.hp<=0){done();return}
   const L=R.stay.filter(q=>q.hp>0&&inCity(q.i));if(!L.length||G.bayOn&&!(L.length===2&&G.city>=0&&G.bay>=0)){done();return}
-  ask(p.i,'Challenge a monster?',`${L.map(mname).join(' and ')} stayed in the city. ${chText(p)} The winner takes a mask (2 ★).`,[...L.map(q=>({k:String(q.i),l:'Challenge '+mname(q)})),{k:'n',l:'No'}],()=>CHAL[p.ch].s>=4?String(L.slice().sort((a,b)=>b.vp-a.vp)[0].i):'n',k=>{if(k==='n'){done();return}
+  ask(p.i,'Challenge a monster?',`${L.map(mname).join(' and ')} stayed in the city. ${chText(p)}`,[...L.map(q=>({k:String(q.i),l:'Challenge '+mname(q)})),{k:'n',l:'No'}],()=>CHAL[p.ch].s>=4?String(L.slice().sort((a,b)=>b.vp-a.vp)[0].i):'n',k=>{if(k==='n'){done();return}
     const q=P(+k),ally={};cov('challenge');lg(p.i,`${mname(p)} challenges ${mname(q)}!`);
     /* the caller may ask for help; the others say if they would; the caller picks one */
     const help=(c,foe,next)=>{const T=others(p).filter(x=>x!==q&&!Object.values(ally).includes(x));if(!T.length){next();return}
       ask(c.i,'Call for help?',`One other monster may add its card to yours. ${chText(c)}`,[{k:'y',l:'Call for help'},{k:'n',l:'Fight alone'}],()=>CHAL[c.ch].s<=4?'y':'n',a=>{if(a==='n'){next();return}const V=[];
-        seq(T,(x,nx)=>{const h=CHAL[x.ch];ask(x.i,`Help ${mname(c)}?`,`${mname(c)} fights ${mname(foe)}. Your card adds ${h.b}. If ${mname(c)} wins: ${gainText(h.a)}.`,[{k:'y',l:'Help'},{k:'n',l:'Stay out'}],()=>c.vp<=foe.vp?'y':'n',b=>{if(b==='y')V.push(x);nx()})},
+        seq(T,(x,nx)=>{const h=CHAL[x.ch];ask(x.i,`Help ${mname(c)}?`,`${CHRULE} ${mname(c)} fights ${mname(foe)}. Your card adds ${h.b}. If ${mname(c)} wins: ${gainText(h.a)}.`,[{k:'y',l:'Help'},{k:'n',l:'Stay out'}],()=>c.vp<=foe.vp?'y':'n',b=>{if(b==='y')V.push(x);nx()})},
           ()=>{if(!V.length){next();return}ask(c.i,'Who helps you?','Pick one.',V.map(x=>({k:String(x.i),l:mname(x)})),()=>String(V[0].i),b=>{ally[c.i]=P(+b);cov('challenge:ally');lg(+b,`${mname(P(+b))} helps ${mname(c)}.`);next()})})})};
     const show=(c,foe,cb)=>ask(c.i,'Show your card?',`${chText(c)} If both cards are shown, the loser gives up a mask. If you hide yours, you lose no mask.`,[{k:'y',l:'Show it'},{k:'n',l:'Keep it hidden'}],()=>CHAL[c.ch].s+(ally[c.i]?2:0)>=3?'y':'n',a=>cb(a==='y'));
     const tot=c=>CHAL[c.ch].s+(ally[c.i]?CHAL[ally[c.i].ch].b:0);

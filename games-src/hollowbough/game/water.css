@@ -67,3 +67,12 @@
 #bd.pv .m-spider .wmarked{background:#4a2d73;white-space:nowrap}
 .sppick select{flex:1 1 150px;min-height:44px;font:inherit;font-size:16px;border-radius:10px;border:2px solid #b9a27a;background:#fffaf0;color:#2a1f19;padding:0 8px}
 #bd.pv.tall .tile.m-spider{overflow:visible!important}#bd.pv.tall .m-spider .wmarked{bottom:-14px;line-height:16px}#bd.pv.tall .pv-cell:has(.m-spider){z-index:4}
+
+/* the spider with two people: badge on the card's picture, pass screen as narrow as its words, its start choices as one group, tall trays */
+#bd.pv .pvc-art .wmarked.spweb{bottom:0;top:auto;line-height:18px;padding:0 6px}#bd.pv .mc.spnear.blocked .pvc{opacity:1;filter:grayscale(.7) brightness(.82)}
+#acts.tray.wrap.spup .tchip:not(.tcard):not(.tx):not(.teff){flex:1 1 30%;min-width:0}
+#pc[data-card="pass"] .ph-head,#pc[data-card="pass"] .ph-body{width:min(460px,100%);margin-left:auto;margin-right:auto;box-sizing:border-box}#pc .spsince{margin:2px 0;font-weight:600}
+.spgroup{display:flex;flex-direction:column;gap:8px;border:2px solid #7d57b5;border-radius:16px;padding:10px}
+#bd.pv.tall .mc.spnear .pvc-pts .pvc-w{display:none}#bd.pv.tall .pvc-art .wmarked.spweb{left:1px;transform:none}
+#acts.spup{flex-wrap:wrap;align-content:flex-start;overflow:visible}
+#bd.pv.tall .pvc-art .wmarked.spweb{padding:0 2px;letter-spacing:-.4px}#bd.pv.tall .mc.spnear .pvc-pts{padding:0 3px;min-width:0}

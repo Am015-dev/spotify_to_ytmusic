@@ -153,7 +153,7 @@
     if (was === 'roll' && ph === 'buy') resolvedPop();
     if (!mine() && G.active !== meSeat()) T.first = T.first && T.first.tid === G.tid ? T.first : null;
   }
-  const friendly = t => t.replace(/(\d+)★ from (\d+)×(\d)/g, (m, n, c, f) => `+${n}★ for ${c === '3' ? 'three' : c === '4' ? 'four' : c} ${f}s`).replace(/^(\d+)⚡$/, '+$1⚡ energy').replace(/^(\d+)★$/, '+$1★');
+  const friendly = t => t.replace(/(\d+)★ from (\d+)×(\d)/g, (m, n, c, f) => `+${n}★ for ${{ 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight' }[c] || c} ${f}s`).replace(/^(\d+)⚡$/, '+$1⚡ energy').replace(/^(\d+)★$/, '+$1★');
   function resolvedPop() {
     const p = cur(), me = meSeat(); const ev = G.log.find(l => l.s === me && /resolves/.test(l.t)); if (!ev) return;
     const body = String(ev.t).replace(/^.*?resolves[^:]*:\s*/, '').replace(/\.$/, '');

@@ -4,3 +4,4 @@
 #gxBoxes .bpp>span{display:block;width:100%;height:100%}
 .bxrow{display:flex;gap:8px;align-self:stretch;justify-content:center}#modal .bxrow .btn{flex:1 1 0;padding-inline:0;min-width:0;margin-top:0;margin-bottom:0}
 @media (max-width:759px){#modal .bxrow{gap:4px}#modal .bxrow .btn{flex:1 1 34%;font-size:16px;white-space:nowrap}#modal .bxrow .btn+.btn{flex:1 1 58%}}
+@media (max-width:759px){#gxBoxes .bpc .bpp{align-self:start;height:116px}}   /* the picture stays at the top of a long card */

@@ -4,13 +4,13 @@ function startGame(mode, o) {
   o = o || {}; clearTimeout(wait.t); wait.fn = null; const np = o.np || 2, seats = [];
   for (let i = 0; i < np; i++) seats.push(mode === 'hot' ? { name: 'Player ' + (i + 1) } : i === 0 ? { name: 'You' } : { name: (o.names && o.names[i - 1]) || RIVALS[(i - 1) % 3], ai: o.lvl || 'normal' }); seats.forEach(s => { if (s.ai) s.style = LIKES[s.name] || 'mixed'; }); if (o.seats) seats.splice(0, 9, ...o.seats);
   G = VG.newGame({ np, seats, side: o.side, seed: o.seed, solo: !!o.solo, rivalLevel: o.rivalLevel == null ? o.lvl : o.rivalLevel, rivalName: o.rivalName, first: o.first, twist: o.twist || null, rounds: o.rounds, x4: o.x4, x5: o.x5, lead5: o.lead5, lead4: o.lead4, leaders: o.leaders, track: o.track, red: o.red, goals: o.goals, goalTop: o.goalTop, fierce: o.fierce, story: o.story, x7: o.x7, x8: o.x8, promo: o.promo });
-  UI.mode = mode; UI.humans = seats.map((s, i) => s.ai ? -1 : i).filter(i => i >= 0); UI.view = UI.humans[0] || 0; UI.camp = o.camp || null; UI.resDone = false;
+  UI.mode = mode; UI.said = null; UI.humans = seats.map((s, i) => s.ai ? -1 : i).filter(i => i >= 0); UI.view = UI.humans[0] || 0; UI.camp = o.camp || null; UI.resDone = false;
   if (o.setup) o.setup(G); enterGame(); return G;
 }
 function enterGame() {
   ['#start', '#rs', '#pass', '#stagec', '#fx'].forEach(s => { $(s).hidden = true; }); Object.assign(UI, { endTip: '', started: true, busy: false, sel: null, undo: [], seen: [], chain: [], auto: null, batch: null, scale: 1, want: {}, intent: {}, rung: {}, got: null, slots: null, lastR: '', tip: '', showing: null, stall: false, skip: false, rivalOn: false, fresh: null });
   try { GX.close(); } catch (e) { } if (UI.mode === 'first') UI.tip = ''; else if (UI.camp && UI.camp.goal) UI.tip = 'Goal: ' + UI.camp.goal.text; else if (G.turns < G.np) UI.tip = G.p[UI.view].lead ? leadTip(G.p[UI.view].lead) : G.goals ? 'The crew wants ' + G.goals.length + ' things. Do them first: the grey note shows them.' : 'Most points after ' + G.rounds + ' rounds wins. The notes show what to go for.';
-  if (!G.mark) markRound(); UI.acted = 0; UI.t0 = null; UI.told = null; CH.w = 0; render(); musicSync(); if (fgOn() && !G.fg.seen) return fgAim(); goOn();
+  if (!G.mark) markRound(); UI.acted = 0; UI.t0 = null; UI.told = null; CH.w = 0; render(); musicSync(); if (fgOn() && !G.fg.seen) return fgAim(); if (UI.humans.length > 1 && G.phase === 'play' && isHuman(VG.actor(G))) { save(); return showPass(VG.actor(G)); } goOn();
 }
 function showTitle() {
   clearTimeout(wait.t); wait.fn = null; UI.busy = false; UI.rivalOn = false; UI.camp = null; closeSlip(); fxHide(); $('#stagec').hidden = true; const o = UI.opts; o.side = UI.prefs.side || 1; const done = !!UI.prefs.firstDone, sf = hasSave(FIRSTKEY), sv = hasSave(), st = $('#start');
