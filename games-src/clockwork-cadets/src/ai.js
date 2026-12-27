@@ -7,6 +7,16 @@ let seed = 7; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223)
 const man = (a, b, c, d) => Math.abs(a - c) + Math.abs(b - d);
 const mapOf = (G, id, L) => { const c = CACHE[id + G.m + (G.wall < 99 ? '/' + G.wall : '')]; if (c) return c; return CACHE[id + G.m + (G.wall < 99 ? '/' + G.wall : '')] = S.flood(G, L); }, CACHE = {};
 
+// Steps for a suit from every space to the nearest of L: round rocks, a shut rune gate counts as 5 more, lava as 2 more.
+const FAR = new Map();
+function far(G, L) {
+  const id = G.m + '|' + (G.wall < G.H ? G.wall : '') + '|' + G.rune.R + G.rune.G + G.rune.B + G.rune.Y + '|' + L.join(';'); let m = FAR.get(id); if (m) return m;
+  m = new Int16Array(G.H * G.W).fill(99); const Q = [L.map(([r, c]) => r * G.W + c)]; Q[0].forEach(k => { m[k] = 0; });
+  for (let n = 0; n < Q.length; n++) for (const k of Q[n] || []) { if (m[k] !== n) continue; const r = Math.floor(k / G.W), c = k % G.W;
+    for (let d = 0; d < 4; d++) { const a = r + DR[d], b = c + DC[d]; if (S.solid(G, a, b)) continue; const g = S.gateAt(G, r, c, d), v = n + 1 + (g && G.rune[g] ? 5 : 0) + (S.cell(G, r, c) === 'L' ? 2 : 0), z = a * G.W + b; if (v < m[z]) { m[z] = v; (Q[v] = Q[v] || []).push(z); } } }
+  if (FAR.size > 4000) FAR.clear(); FAR.set(id, m); return m;
+}
+
 // How good the table looks for the team. Bigger is better.
 function value(G) {
   if (G.over) return G.over.win ? 500 : -400;
@@ -24,10 +34,11 @@ function value(G) {
     let best = 0; for (let d = 0; d < 4; d++) {   // somebody should stand behind the heart, looking the right way
       const nr = b.r + DR[d], nc = b.c + DC[d]; if (S.solid(G, nr, nc) || dist(nr, nc) >= now) continue;
       const hr = b.r - DR[d], hc = b.c - DC[d]; let q = 0;
-      if (!S.solid(G, hr, hc)) for (const s of G.suits) { const n = man(s.r, s.c, hr, hc); q += Math.max(0, 5 - n) * (s.f === d ? 1 : 0.55); }
+      const W = m === 8 ? far(G, [[hr, hc]]) : null; if (!S.solid(G, hr, hc)) for (const s of G.suits) { const n = W ? W[s.r * G.W + s.c] : man(s.r, s.c, hr, hc); if (W) v -= 0.25 * Math.min(n, 30); q += Math.max(0, 5 - n) * (s.f === d ? 1 : 0.55); }
       for (const s of G.suits) if (man(s.r, s.c, b.r, b.c) === 1 && s.f === d) q += 1.5;
       best = Math.max(best, q);
     }
+    if (F) { let [r, c] = [b.r, b.c]; for (let n = 0; n < 6; n++) { const d = [1, 3, 0, 2].find(q => F[K(r + DR[q], c + DC[q])] < F[K(r, c)]); if (d === undefined) break; const g = S.gateAt(G, r, c, d); if (g && G.rune[g]) v -= 7 - n; r += DR[d]; c += DC[d]; } }   // shut gates ahead: the heart passes, the one who shoves does not
     v += Math.min(best, 14) * (m === 8 ? 1.5 : 0.8);
     for (const [r, c] of B) { const n = man(r, c, b.r, b.c); if (n < 5) v -= [0, 5, 2.6, 1.4, 0.7][n] * (m === 5 ? 1.7 : 0.9); }
     if (m === 5) v -= Math.max(0, 5 - (G.wall - b.r)) * 4;
@@ -47,13 +58,13 @@ function value(G) {
   }
   if (m === 6 || m === 10) { const L = G.shards.filter(s => s.st === 'board'); v -= 17 * L.length; const free = G.suits.slice(); for (const g of L) { let j = 0; free.forEach((s, q) => { if (man(s.r, s.c, g.r, g.c) < man(free[j].r, free[j].c, g.r, g.c)) j = q; }); if (free.length) v -= 1.1 * man(free[j].r, free[j].c, g.r, g.c), free.splice(j, 1); } }
   if (m === 4 || m === 6 || m === 9) {
-    const F = mapOf(G, 'row', Array.from({ length: G.W }, (_, c) => [0, c])), w = m === 6 ? (G.shards.some(s => s.st === 'board') ? 0.35 : 1.6) : m === 9 ? 2.4 : 1.3;
-    let far = 0; for (const s of G.suits) { const n = F[K(s.r, s.c)]; far = Math.max(far, n || 0); v -= w * (n === undefined ? 40 : n) + (n > 0 ? w : 0); if (m === 9) v -= 4 * Math.max(0, 3 + 2 * G.speed - (G.wall - s.r)); } if (m !== 6) v -= 1.5 * far;
+    const F = far(G, Array.from({ length: G.W }, (_, c) => [0, c])), w = m === 6 ? (G.shards.some(s => s.st === 'board') ? 0.35 : 1.6) : m === 9 ? 2.4 : 1.3;
+    let most = 0; for (const s of G.suits) { const n = F[s.r * G.W + s.c]; most = Math.max(most, n); v -= w * n + (n > 0 ? w : 0); if (m === 9) v -= 4 * Math.max(0, 3 + 2 * G.speed - (G.wall - s.r)); } if (m !== 6) v -= 1.5 * most;
   }
   if (m === 4) { const step = G.easy ? 2 : 3; for (const [r] of B) { const t = Math.ceil((17 - r) / step); v -= [60, 16, 6, 2.5, 1, 0.4][t] || 0; } }
   if (m === 7) {
     const free = [[2, 8], [2, 9], [3, 8], [3, 9]].filter(([r, c]) => S.shardAt(G, r, c, 'locked') < 0), F = mapOf(G, 'zone' + free, free); v += 5 * G.hp + 50 * G.home;
-    for (const g of G.shards) if (g.st === 'carry') { const s = G.suits[g.by]; v += 14 - 1.2 * (F[K(s.r, s.c)] || 0); } else if (g.st === 'board') v -= 1.2 * suitTo(g.r, g.c)[0];
+    for (const g of G.shards) if (g.st === 'carry') { const s = G.suits[g.by]; v += 14 - 1.2 * far(G, free)[s.r * G.W + s.c]; } else if (g.st === 'board') v -= 1.2 * suitTo(g.r, g.c)[0];
     for (const [r, c] of B) v -= [0, 5, 5, 2, 2, 1, 1][F[K(r, c)]] || 0;
   }
   return v;
