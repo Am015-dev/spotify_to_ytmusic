@@ -12,9 +12,9 @@ var CFG = { v: 2, box: null, n: 2, kinds: ['human', 'ai', 'ai', 'ai', 'ai'], lvl
 try { var c0 = JSON.parse(localStorage.getItem('pp-cfg') || 'null'); if (c0 && c0.n) CFG = c0; } catch (e) { }
 if (CFG.v !== 2 || !CFG.box) { CFG.box = Object.assign({}, DEFBOX); CFG.v = 2; }
 function firstTime() { try { return !localStorage.getItem('pp-played'); } catch (e) { return true; } }
-function tutBtn(first) { return '<button type="button" class="btn' + (first ? ' big primary' : '') + '" data-t="first">First game<span>Learn while you play one whole game</span></button>'; }
+function tutBtn(first) { return '<button type="button" class="btn' + (first ? ' big primary' : '') + '" data-t="first">First game: learn in 4 stages<span>One whole game against Pip</span></button>'; }
 function showTitle() { 
-  stopTimers(); UI.camp = null;
+  stopTimers(); UI.camp = null; FG.close();
   try { GX.close(); } catch (e) { }
   var el = $('#title'), sv = loadSave(), first = firstTime(), tut = tutBtn(first);
   el.innerHTML = artHTML('bg-title', 'bgart', '') + '<div class="ttl">Perch &amp; Plume</div><div class="sub">A naturalist\'s year of birds</div>' +

@@ -13,7 +13,7 @@ sh = lambda *p: rd(os.path.join(SP, *p))
 # shared kits inlined (no local copies): viewport + tutor (+ their css), audio helper and music slots
 gxs += '\n' + '\n'.join([sh('shell', 'shell.js'), sh('shell', 'gx-kit.js'), sh('shell', 'gx-viewport.js'), sh('shell', 'gx-help.js'), sh('shell', 'gx-boxes.js'), sh('shell', 'gx-tutor.js'), sh('shell', 'gx-scenario-tutor.js'), sh('shell', 'gx-campaign.js'), sh('audio', 'gameaudio.js'), sh('shell', 'gx-music.js')])
 shellcss = sh('shell', 'shell.css') + '\n' + sh('shell', 'gx-kit.css') + '\n' + sh('shell', 'gx-help.css') + '\n' + sh('shell', 'gx-tutor.css') + '\n' + sh('shell', 'gx-scenario-tutor.css') + '\n' + sh('shell', 'gx-campaign.css') + '\n' + sh('shell', 'gx-rules.css') + '\n' + sh('shell', 'gx-boxes.css')
-sound = rd(os.path.join(S, 'sound.js')); tutor = rd(os.path.join(S, 'tutor.js')) + '\n' + rd(os.path.join(S, 'lessons.js')); camp = rd(os.path.join(S, 'camp.js'))
+sound = rd(os.path.join(S, 'sound.js')); tutor = rd(os.path.join(S, 'tutor.js')) + '\n' + rd(os.path.join(S, 'lessons.js')) + '\n' + rd(os.path.join(S, 'stages.js')); camp = rd(os.path.join(S, 'camp.js'))
 scn = rd(os.path.join(S, 'scn.js'))
 # stems that have a picture file right now (games/emberclimb/media or a local media/ folder): the page only requests those, so a missing file never causes a 404
 present = set()
@@ -23,7 +23,7 @@ for d in (os.path.join(D, 'media'), os.path.join(SP, '..', 'games', 'emberclimb'
 mus = set()
 for d in (os.path.join(D, 'music'), os.path.join(SP, '..', 'games', 'emberclimb', 'music')):
     if os.path.isdir(d): mus |= {os.path.splitext(f)[0] for f in os.listdir(d) if f.endswith('.mp3')}
-out = rd(os.path.join(S, 'head.html')).replace('/*SHELLCSS*/', shellcss).replace('/*TAVERNCSS*/', rd(os.path.join(S, 'tavern.css')) + rd(os.path.join(S, 'extras.css')) + rd(os.path.join(S, 'boxpage.css'))) + rd(os.path.join(S, 'body.html'))
+out = rd(os.path.join(S, 'head.html')).replace('/*SHELLCSS*/', shellcss).replace('/*TAVERNCSS*/', rd(os.path.join(S, 'tavern.css')) + rd(os.path.join(S, 'extras.css')) + rd(os.path.join(S, 'boxpage.css')) + rd(os.path.join(S, 'stages.css'))) + rd(os.path.join(S, 'body.html'))
 out = out.replace('/*DEV*/', rd(os.path.join(S, 'dev.js'))).replace('/*DEVREPORT*/', sh('shell', 'gx-devreport.js'))
 out = out.replace('/*ASSETS*/', 'window.ASSETS=' + json.dumps({'items': [{k: x[k] for k in ('stem', 'kind', 'alpha') if k in x} for x in json.loads(assets)['items']]}, separators=(',', ':')) + ';window.MEDIA_PRESENT=' + json.dumps(sorted(present)) + ';').replace('/*CORE*/', core.replace('</script', '<\\/script')).replace('/*GXSCN*/', gxs.replace('</script', '<\\/script')).replace('/*SCN*/', scn.replace('</script', '<\\/script')).replace('/*UI*/', (rd(os.path.join(S, 'story.js')) + '\n' + ui).replace('</script', '<\\/script')).replace('/*SOUND*/', 'window.MUSIC_PRESENT=' + json.dumps(sorted(mus)) + ';' + sound).replace('/*HELP*/', rd(os.path.join(S, 'help.js'))).replace('/*TUTOR*/', tutor).replace('/*GXR*/', sh('shell', 'gx-rules.js')).replace('/*RULES*/', rd(os.path.join(S, 'rules.js'))).replace('/*CAMP*/', 'window.CAMPAIGN=' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'))), separators=(',', ':')) + ';' + camp)
 # ?look=3d: three + the 3D table go into games/emberclimb/models/table3d.js, fetched only on demand (src/look3d.js)

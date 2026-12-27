@@ -21,8 +21,9 @@
   };
   // ---- one line beside a thing (sel); it moves with the thing when the table is laid again and leaves with it
   var T = null;
-  function drop() { if (T) T.d.remove(); T = null; }
-  function place() { if (!T) return; var el = $(T.sel); if (!el || !el.getBoundingClientRect().width || $('.itip') || $('.ec-potpop') || $('.w4boss')) return drop(); UI.besides(T.d, el); if (g().scr === 'battle') clearOf(T.d, el);
+  function drop() { if (T) T.d.remove(); T = null; ring(); }
+  function ring() { [].forEach.call(document.querySelectorAll('.ecpoint'), function (n) { n.classList.remove('ecpoint'); }); var el = T && $(T.sel); if (el) el.classList.add('ecpoint'); }
+  function place() { if (!T) return; var el = $(T.sel); if (!el || !el.getBoundingClientRect().width || $('.itip') || $('.ec-potpop') || $('.w4boss')) return drop(); UI.besides(T.d, el); ring(); if (g().scr === 'battle') clearOf(T.d, el);
     if (el.classList.contains('t-rm') && innerWidth < 700) { var r = el.getBoundingClientRect(); if (r.left < 20) { T.d.style.left = r.right + 4 + 'px'; T.d.style.maxWidth = innerWidth - r.right - 10 + 'px'; T.d.style.top = r.top + 'px'; T.d.style.bottom = 'auto'; } } }   // phone shop: the last row is empty beside "Remove a card", so no ware is covered
   function show(sel, title, text) {
     drop(); var d = document.createElement('div'), s = document.createElement('span'); d.className = 'ectip'; d.setAttribute('role', 'status'); if (title) { var b = document.createElement('b'); b.textContent = title; d.appendChild(b); } s.textContent = text; d.appendChild(s);
@@ -31,7 +32,7 @@
   // in a fight the bubble takes the freest place near its thing: figures, plans, energy and End turn stay in sight
   function clearOf(d, el) {
     var vw = document.documentElement.clientWidth, w = d.offsetWidth, hh = d.offsetHeight, a = el.getBoundingClientRect(), best = null;
-    var R = [].map.call(document.querySelectorAll('.lh .tvfig, .lh .tvslab, .en .tvfig, .en .tvslab, .intent, .energy, #end, .hand .card, .w7now'), function (n) { var r = n.getBoundingClientRect(), mine = n === el || el.contains(n) || n.contains(el); return { l: r.left, t: r.top, r: r.right, b: r.bottom, k: mine ? 4 : n.classList.contains('intent') ? 5 : n.id === 'end' || n.classList.contains('energy') ? 3 : n.classList.contains('card') ? 5 : 1 }; });
+    var R = [el].concat([].slice.call(document.querySelectorAll('.lh .tvfig, .lh .tvslab, .en .tvfig, .en .tvslab, .intent, .energy, #end, .hand .card, .w7now'))).map(function (n) { var r = n.getBoundingClientRect(), mine = n === el || el.contains(n) || n.contains(el); return { l: r.left, t: r.top, r: r.right, b: r.bottom, k: n === el ? 40 : mine ? 4 : n.classList.contains('intent') ? 5 : n.id === 'end' || n.classList.contains('energy') ? 3 : n.classList.contains('card') ? 5 : 1 }; });
     for (var y = 42; y <= innerHeight - hh - 4; y += 6) [6, (vw - w) / 2, vw - w - 6, a.left + a.width / 2 - w / 2, a.left - w - 8, a.right + 8].forEach(function (x) {
       x = Math.max(6, Math.min(vw - w - 6, x)); var cost = R.reduce(function (s, r) { return s + r.k * Math.max(0, Math.min(x + w, r.r) - Math.max(x, r.l)) * Math.max(0, Math.min(y + hh, r.b) - Math.max(y, r.t)); }, 0) * 100 + Math.hypot(x + w / 2 - a.left - a.width / 2, y + hh / 2 - a.top - a.height / 2); if (!best || cost < best.c) best = { c: cost, x: x, y: y }; });
     if (best) { d.style.transform = 'none'; d.style.left = Math.round(best.x) + 'px'; d.style.top = Math.round(best.y) + 'px'; d.style.bottom = 'auto'; }
@@ -55,8 +56,9 @@
     if (G.scr === 'event' && G.evn.start) return !G.td.length && (rule('aim') || rule('bless'));
     if (G.scr === 'map') return rule('map') || (G.relics.length > 2 && rule('relic')) || (G.gold > 4 && rule('gold'));
     if (/^(reward|shop)$/.test(G.scr)) return; if (/^(rest|event)$/.test(G.scr)) return rule(G.scr); if (G.scr !== 'battle' || !b || b.ph !== 'p' || UI.busy) return;
+    if (b.die) CO.rules.die = 'Die shows ' + b.die + '. It picks foe moves and wakes relics.';   // the newcomer could not read the roll
     var al = b.en.filter(function (e) { return !e.dead; }), up = h.hand.some(function (c) { return E.canPlay(h, c) && (E.cost(h, c) <= h.en || E.eff(c).cost === 'X'); });
-    return rule('intent') || rule('energy') || (UI.sel < 0 && rule('attack')) || (al.some(function (e) { return e.intent && e.intent.atk; }) && rule('block')) || (!up && rule('endturn')) || (b.kind === 'b' && rule('boss')) || (b.kind === 'e' && rule('elite')) || rule('vuln') || rule('weak') || rule('poison') || rule('strength') || (al.length > 1 && rule('target')) || (h.hp * 3 < h.mhp && rule('lose')) || (b.turn > 1 && (rule('potion') || rule('power') || rule('exhaust') || rule('junk') || rule('die') || (h.draw.length > C.lastDraw && rule('piles')))) || (b.en.some(function (e) { return e.spawn; }) && rule('split')) || (C.lastDraw = h.draw.length, false);
+    return rule('intent') || rule('energy') || (UI.sel < 0 && rule('attack')) || (al.some(function (e) { return e.intent && e.intent.atk; }) && rule('block')) || (!up && rule('endturn')) || rule('die') || rule('potion') || rule('exhaust') || (b.kind === 'b' && rule('boss')) || (b.kind === 'e' && rule('elite')) || rule('vuln') || rule('weak') || rule('poison') || rule('strength') || (al.length > 1 && rule('target')) || (h.hp * 3 < h.mhp && rule('lose')) || (b.turn > 1 && (rule('power') || rule('junk') || (h.draw.length > C.lastDraw && rule('piles')))) || (b.en.some(function (e) { return e.spawn; }) && rule('split')) || (C.lastDraw = h.draw.length, false);
   }
   // hero tricks and tokens, in every game, once on this device
   function once(k) { try { if (localStorage.getItem('ec-tip-' + k) === '1') return false; localStorage.setItem('ec-tip-' + k, '1'); return true; } catch (e) { return false; } }
@@ -66,7 +68,7 @@
       [].some.call(document.querySelectorAll('.rows .tvt'), function (n) { var t = n.tip, w = n.closest('[data-w]'); if (!t || !w || C.seen[({ str: 'strength' })[t.k] || t.k] || !once('tok-' + t.k)) return false; show('[data-w="' + w.getAttribute('data-w') + '"] .k-' + t.k, t.t, t.say); return true; });
   }
   setInterval(function () {
-    if (T && Date.now() > T.end) drop(); var G = g(); C.on = UI.coachOn(); if (!G || UI.mode !== 'game' || G.scr === 'over' || T || window.EC_NOSAVE || UI.ov || $('.itip,.ec-potpop,.ec-say,.gx-drawer.on,#gxr:not([hidden]),.w4boss,.gxst-card') || (/[?&]scn=/.test(location.search) && !/[?&]tips=1/.test(location.search))) return;
+    if (T && Date.now() > T.end) drop(); var G = g(); C.on = UI.coachOn(); if (!G || UI.mode !== 'game' || G.scr === 'over' || T || window.EC_NOSAVE || UI.ov || $('.ecstg,.itip,.ec-potpop,.ec-say,.gx-drawer.on,#gxr:not([hidden]),.w4boss,.gxst-card') || (/[?&]scn=/.test(location.search) && !/[?&]tips=1/.test(location.search))) return;
     if (!(C.on && tick())) tips();
   }, 400);
   // after a good or a poor play (ui.js calls this), only while learning
