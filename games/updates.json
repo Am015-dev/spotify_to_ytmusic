@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "tidewake",
+  "title": "Board and sea monsters as printed",
+  "items": [
+   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
+   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "sunglaze",
   "title": "Only the printed rules",
   "items": [

@@ -864,6 +864,7 @@ html:not(.ph-w) #sealine{white-space:normal;width:190px;padding:7px 10px;text-al
 #gxBoxes{--bx-bg:#fbf6e8;--bx-ink:#10262d;--bx-soft:#3c545b;--bx-line:#10262d;--bx-rule:#d9ceb2;--bx-sheet:#fffdf6;--bx-off:#ece3cb;--bx-hover:#fdeec2;--bx-acc:#e3b24b;--bx-accink:#10262d;--bx-link:#8a3412;--bx-head:#0f3f49;--bx-headink:#fff3d6;--bx-pic:#b4d8cf;font-family:var(--fb);user-select:text}
 #gxBoxes .bpp{position:relative}#gxBoxes .bpp>*{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);max-width:none;max-height:none;object-fit:contain;margin:0}
 #gxBoxes .bpp .die svg{width:100%;height:100%}
+#gxBoxes .bpq{display:none}
 
 </style>
 <script>/* painted sea + compass for the board paint (kit patch 9): TW_ART.water is set only when all four tiles loaded */
@@ -1608,8 +1609,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   GXS.add({
     id: 'tw-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their pieces?', seed: 4, group: 'UI', when: function () { return booted() && typeof BXP !== 'undefined'; },
     setup: function () { showStart(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
-    checks: [{ kind: 'fn', name: 'every box holds the printed pieces', fn: function () { return BXP.missing().join(', ') || BXP.total('base') + BXP.total('x1') === 86 || 'wrong total'; } },
-      { kind: 'tap', sel: '.bplist [data-bpsw="x1"]', name: 'leave the expansion out', state: function () { return !!UI.setup.exp.cannon; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
+    checks: [{ kind: 'fn', name: 'every box holds the printed pieces', fn: function () { return BXP.missing().join(', ') || BXP.total('base') === 77 || 'wrong total ' + BXP.total('base'); } },
       { kind: 'tap', sel: '[data-bpbox="base"]', name: 'see the base box', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 56 || b + ' different pieces shown'; } },
       { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one piece big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big piece'; } }] });
   // painted art wired: each plate is painted on the element, its skin switch is on, the element visible
@@ -3343,7 +3343,7 @@ function paintBoard(x, S_) {
   // coordinates 1-6 on every edge + start marks
   x.font = '700 ' + pu * .27 + 'px ' + FD; x.textAlign = 'center'; x.textBaseline = 'middle';
   function medal(wx_, wy_, n) { var cx = X(wx_), cy = X(wy_); x.beginPath(); x.arc(cx, cy, pu * .19, 0, 7); x.fillStyle = 'rgba(12,40,50,.9)'; x.fill(); x.strokeStyle = C.gold; x.lineWidth = pu * .017; x.stroke(); x.beginPath(); x.arc(cx, cy, pu * .155, 0, 7); x.strokeStyle = 'rgba(227,178,75,.45)'; x.lineWidth = pu * .006; x.stroke(); x.fillStyle = '#fff2c4'; x.fillText(String(n), cx, cy + pu * .012); }
-  for (var n = 1; n <= 6; n++) { var u = n - 4; medal(u, -G - .42, n); medal(u, G + .42, n); medal(-G - .42, u, n); medal(G + .42, u, n); }
+  [[-2, '1'], [-1, '2'], [0, '3·4'], [1, '5'], [2, '6']].forEach(function (q) { medal(q[0], -G - .42, q[1]); medal(q[0], G + .42, q[1]); medal(-G - .42, -q[0], q[1]); medal(G + .42, -q[0], q[1]); });
   // start marks at the outer ports
   for (var e = 0; e < 7; e++) for (var pp2 = 0; pp2 < 2; pp2++) {
     var f = e + (pp2 ? 2 / 3 : 1 / 3) - G;
@@ -3399,7 +3399,7 @@ function paintLeviTile(x, w, arrows) {
     var ang = (a.dir * 45 - 90) * Math.PI / 180, cx = w / 2 + Math.cos(ang) * w * .395, cy = w / 2 + Math.sin(ang) * w * .395;
     x.save(); x.translate(cx, cy); x.rotate(a.dir * Math.PI / 4);
     x.beginPath(); x.moveTo(0, -w * .09); x.lineTo(w * .065, -w * .01); x.lineTo(w * .025, -w * .01); x.lineTo(w * .025, w * .075); x.lineTo(-w * .025, w * .075); x.lineTo(-w * .025, -w * .01); x.lineTo(-w * .065, -w * .01); x.closePath();
-    x.fillStyle = C.gold; x.fill(); x.strokeStyle = C.ink; x.lineWidth = w * .008; x.stroke(); x.restore();
+    x.fillStyle = a.g === 0 ? '#5b93e8' : C.gold; x.fill(); x.strokeStyle = C.ink; x.lineWidth = w * .008; x.stroke(); x.restore();
     var nx = w / 2 + Math.cos(ang) * w * .29, ny = w / 2 + Math.sin(ang) * w * .29;
     x.beginPath(); x.arc(nx, ny, w * .052, 0, 7); x.fillStyle = C.ink; x.fill(); x.strokeStyle = C.gold; x.lineWidth = w * .008; x.stroke();
     x.fillStyle = '#fff2c4'; x.font = '700 ' + w * .07 + 'px ' + FD; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(a.n), nx, ny + w * .004);
@@ -4306,8 +4306,8 @@ TWKit.R2 = R2;
 </script>
 <script>
 // ===================== Tidewake data =====================
-// Board: 7x7 squares (the published board; see rules-notes.md). Gold numbers 1-6 over columns 1-6, blue 1-6 over rows 1-6 (gold die = column, blue die = row):
-// column 7 and row 7 carry no number, so leviathans (and Rift Gate jumps) can never be rolled onto them; ships sail everywhere. Ports on a square run clockwise from the
+// Board: 7x7 squares. The printed numbers sit on columns 2,3,4,4,5,6 (die 1-6) and on rows likewise, counted from the bottom (content/base.json):
+// the outer ring carries no number, so leviathans can never be rolled onto it; ships sail everywhere. Ports on a square run clockwise from the
 // top-left: 0,1 top (left to right), 2,3 right (top to bottom), 4,5 bottom (right to left), 6,7 left (bottom to top).
 // Direction of port p = p>>1 (0 N, 1 E, 2 S, 3 W). Rotating a current 90 degrees clockwise adds 2 to every port.
 var BW=7,BC=(BW-1)/2;   // BC: board centre, for square -> world coordinates
@@ -4315,26 +4315,32 @@ var SHIP_NAMES=['Crimson','Azure','Jade','Amber','Violet','Teal','Ivory','Onyx']
 var SHIP_HEX=['#c0392b','#2f6fb5','#2e9c6a','#d9a21b','#7b4fb5','#1fa3a3','#e8e1cf','#2a2f3a'];
 // the 35 distinct currents = every perfect matching of the 8 ports (CONFIRMED set, same as the original tile set)
 var BASE_PATHS=[[[0,4],[1,5],[2,7],[3,6]],[[0,4],[1,5],[2,6],[3,7]],[[0,5],[1,4],[2,7],[3,6]],[[0,4],[1,3],[2,6],[5,7]],[[0,7],[1,2],[3,4],[5,6]],[[0,4],[1,2],[3,7],[5,6]],[[0,4],[1,2],[3,6],[5,7]],[[0,3],[1,6],[2,5],[4,7]],[[0,3],[1,5],[2,6],[4,7]],[[0,3],[1,4],[2,7],[5,6]],[[0,3],[1,4],[2,6],[5,7]],[[0,3],[1,2],[4,7],[5,6]],[[0,2],[1,7],[3,5],[4,6]],[[0,2],[1,7],[3,4],[5,6]],[[0,2],[1,6],[3,5],[4,7]],[[0,2],[1,6],[3,4],[5,7]],[[0,2],[1,5],[3,7],[4,6]],[[0,2],[1,5],[3,6],[4,7]],[[0,2],[1,4],[3,7],[5,6]],[[0,2],[1,4],[3,6],[5,7]],[[0,2],[1,3],[4,7],[5,6]],[[0,2],[1,3],[4,6],[5,7]],[[0,1],[2,7],[3,6],[4,5]],[[0,1],[2,7],[3,5],[4,6]],[[0,1],[2,7],[3,4],[5,6]],[[0,1],[2,6],[3,7],[4,5]],[[0,1],[2,6],[3,5],[4,7]],[[0,1],[2,6],[3,4],[5,7]],[[0,1],[2,5],[3,7],[4,6]],[[0,1],[2,5],[3,6],[4,7]],[[0,1],[2,4],[3,7],[5,6]],[[0,1],[2,4],[3,6],[5,7]],[[0,1],[2,3],[4,7],[5,6]],[[0,1],[2,3],[4,6],[5,7]],[[0,1],[2,3],[4,5],[6,7]]];
-// DESIGN CHOICE (the real multiset of the 21 duplicates is unverified): 56 currents = the 35 distinct + these 21 types, spread evenly
-var EXTRA_TYPES=[0,1,3,5,6,8,10,11,13,15,16,18,20,21,23,25,26,28,30,31,33];
+// The doubled currents as printed (content/base.json, read from 54 of the 56 tiles). Type 11 was not among them: its two copies are the two unread tiles (our reading).
+var EXTRA_TYPES=[0,3,3,5,5,6,8,9,11,12,14,15,17,18,20,21,22,23,28,28,30];
 var NCUR=56,GATE_ID=56,CANNON_IDS=[57,58,59,60,61];
 var CUR_TYPE=[];for(let i=0;i<35;i++)CUR_TYPE.push(i);for(const t of EXTRA_TYPES)CUR_TYPE.push(t);
 var PAIR=BASE_PATHS.map(ps=>{const a=new Array(8);for(const [x,y] of ps){a[x]=y;a[y]=x}return a});
 // ROTP[type][r][port] = exit port when entering at that port with the tile turned r quarter-turns clockwise
 var ROTP=PAIR.map(a=>[0,1,2,3].map(r=>{const o=new Array(8);for(let p=0;p<8;p++)o[(p+2*r)%8]=(a[p]+2*r)%8;return o}));
-// leviathans: GUESSED layouts (official arrow layouts not found). arr = what die faces 1..5 do (N/E/S/W = step, R = turn by rd quarter-turns), 6 = spawn.
-// order = the activation number in the tile corner; gold = tie-break arrow. Their facing (rot 0-3) is random on placement and turns the arrows with it.
+// leviathans as printed: five layouts, each once with blue and once with gold arrows. arr = what die faces 1..5 do (N/E/S/W = step, R = a quarter turn
+// counterclockwise, rd=-1), 6 = a new one rises. The face that turns equals the order number. order = activation number; gold moves before blue of the same number.
+// Facing (rot 0-3) is random on placement and turns the arrows with it. Names are ours.
 var LEV=[
- {id:0,nm:'Brinemaw',order:1,gold:0,arr:['N','E','S','W','R'],rd:1},
- {id:1,nm:'Krakenreach',order:2,gold:0,arr:['E','R','W','N','S'],rd:-1},
- {id:2,nm:'Tidegrave',order:3,gold:1,arr:['S','W','R','E','N'],rd:1},
- {id:3,nm:'Reefwyrm',order:3,gold:0,arr:['R','N','E','S','W'],rd:-1},
- {id:4,nm:'Gloomfin',order:4,gold:0,arr:['W','S','N','R','E'],rd:1},
- {id:5,nm:'Stormcoil',order:5,gold:0,arr:['E','N','R','W','S'],rd:-1},
- {id:6,nm:'Hollowmaw',order:6,gold:0,arr:['S','R','N','E','W'],rd:1},
- {id:7,nm:'Dredgeback',order:7,gold:1,arr:['N','W','E','R','S'],rd:-1},
- {id:8,nm:'Saltshade',order:7,gold:0,arr:['R','E','S','N','W'],rd:1},
- {id:9,nm:'Abyssal Crown',order:8,gold:0,arr:['W','N','S','E','R'],rd:-1}];
+ {id:0,nm:'Brinemaw',order:1,gold:0,arr:['R','N','W','S','E'],rd:-1},
+ {id:1,nm:'Krakenreach',order:2,gold:0,arr:['E','R','N','W','S'],rd:-1},
+ {id:2,nm:'Tidegrave',order:3,gold:0,arr:['S','E','R','N','W'],rd:-1},
+ {id:3,nm:'Reefwyrm',order:4,gold:0,arr:['W','S','E','R','N'],rd:-1},
+ {id:4,nm:'Gloomfin',order:5,gold:0,arr:['N','W','S','E','R'],rd:-1},
+ {id:5,nm:'Stormcoil',order:1,gold:1,arr:['R','N','W','S','E'],rd:-1},
+ {id:6,nm:'Hollowmaw',order:2,gold:1,arr:['E','R','N','W','S'],rd:-1},
+ {id:7,nm:'Dredgeback',order:3,gold:1,arr:['S','E','R','N','W'],rd:-1},
+ {id:8,nm:'Saltshade',order:4,gold:1,arr:['W','S','E','R','N'],rd:-1},
+ {id:9,nm:'Abyssal Crown',order:5,gold:1,arr:['N','W','S','E','R'],rd:-1}];
+// the square a die names: column = SQ[gold-1], row (0 = top) = SQY[blue-1]. SQW: how many die faces name each column (or row)
+var SQ=[1,2,3,3,4,5],SQY=[5,4,3,3,2,1],SQW=[0,1,1,2,1,1,0];
+// only printed content can be started: the expansion box, Calm sea and Short solo are off (named on the Boxes page); the Journey's stops use printed pieces
+var PRINTED_ONLY=1;
+function printedOnly(s){if(PRINTED_ONLY){s.exp={rift:0,wave:0,maelstrom:0,cannon:0};s.calmV=false;if(s.variant==='easysolo')s.variant=null}return s}
 var WAVE_ID=10,MAEL_ID=11;            // Rogue Wave and Maelstrom ride in the leviathan deck
 var MAEL_ARR=['E','S','W','N',null,null]; // maelstrom: die 1-6 (5 and 6 = no move)
 var DIRN={N:0,E:1,S:2,W:3};
@@ -4394,8 +4400,8 @@ window.levURL=(id,z)=>url(box(levArt(id),z||96));
 // the leviathan card in the rules and in the window you get when you tap one: its face, and round it what each die face makes it do
 TWKit.leviathanSVG=function(arrows,o){o=o||{};const id=o.id!=null?o.id:0,z=o.size||120;let h=`<rect width="100" height="100" rx="9" fill="${style().sea}" stroke="${INK}" stroke-width="2"/><g transform="translate(50 50) scale(50)">${levArt(id)}</g>`;
   for(const a of arrows||[]){const d=(a.dir+(o.rot||0)*2)%8,t=(d*45-90)*Math.PI/180,x=50+Math.cos(t)*(d&1?52:40),y=50+Math.sin(t)*(d&1?52:40);
-    h+=d&1?`<g transform="translate(${f(x)} ${f(y)})"><circle r="8.5" fill="#fff" stroke="${INK}" stroke-width="1.6"/><text y="4.200" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}" font-family="sans-serif">${a.n}</text></g>`
-      :`<g transform="translate(${f(x)} ${f(y)})"><path transform="rotate(${d*45})" d="M0-11L10 2V9H-10V2Z" fill="#fff" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><text y="6" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}" font-family="sans-serif">${a.n}</text></g>`}
+    h+=d&1?`<g transform="translate(${f(x)} ${f(y)})"><circle r="8.5" fill="${a.g?'#f3c957':'#9cc3ff'}" stroke="${INK}" stroke-width="1.6"/><text y="4.200" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}" font-family="sans-serif">${a.n}</text></g>`
+      :`<g transform="translate(${f(x)} ${f(y)})"><path transform="rotate(${d*45})" d="M0-11L10 2V9H-10V2Z" fill="${a.g?'#f3c957':'#9cc3ff'}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><text y="6" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}" font-family="sans-serif">${a.n}</text></g>`}
   return `<svg xmlns="${NS}" width="${z}" height="${z}" viewBox="0 0 100 100">${h}</svg>`};
 // ---------------------------------------------------------------- junks: one clean piece, the sail carries the captain's colour and shape
 const SH=['M10 4l6 11H4z','M10 5.2a4.8 4.8 0 1 0 .01 0z','M10 3.6l5.6 6.4L10 16.4 4.4 10z','M5.4 5.4h9.2v9.2H5.4z','M10 3.4l2 4.6 4.9.4-3.7 3.2 1.1 4.9-4.3-2.6-4.3 2.6 1.1-4.9L3.1 8.4 8 8z','M7 4.6h6l3.2 5.4-3.2 5.4H7L3.8 10z','M10 16L4.4 10a3.3 3.3 0 0 1 5.6-3.6A3.3 3.3 0 0 1 15.6 10z','M8 4h4v4h4v4h-4v4H8v-4H4V8h4z'],INKED=[0,1,0,0,0,1,1,1];
@@ -4418,15 +4424,15 @@ R.build=function(){const host=K.fallback;if(!host)return;const c=style();host.in
   let h=`<rect x="${-V}" y="${-V}" width="${2*V}" height="${2*V}" fill="${c.paper}"/>`;
   // the chart border: a ruled map scale, black and white by half squares
   const e=V-.05,q=.075;h+=`<rect x="${-e}" y="${-e}" width="${2*e}" height="${2*e}" fill="none" stroke="${c.band}" stroke-width=".02"/>`;for(let i=0;i<14;i++)if(i%2){const a=-G+i*.5;h+=`<path d="M${a} ${-e+q/2}h.5M${a} ${e-q/2}h.5M${-e+q/2} ${a}v.5M${e-q/2} ${a}v.5" stroke="${c.band}" stroke-width="${q}"/>`}
-  for(let y=0;y<N;y++)for(let x=0;x<N;x++)h+=`<rect x="${x-G}" y="${y-G}" width="1" height="1" fill="${x===6||y===6?c.shoal:(x+y)%2?c.sea2:c.sea}"/>`;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++)h+=`<rect x="${x-G}" y="${y-G}" width="1" height="1" fill="${x%6===0||y%6===0?c.shoal:(x+y)%2?c.sea2:c.sea}"/>`;
   h+=`<image href="media/compass-rose.webp" x="-2.65" y="-2.65" width="4.300" height="4.300" opacity=".13"/>`;
   let gl='';for(let i=1;i<N;i++)gl+=`M${i-G} ${-G}V${G}M${-G} ${i-G}H${G}`;h+=`<path d="${gl}" stroke="${c.grid}" stroke-width=".022" fill="none"/>`;
-  // row 7 and column 7 are the shoals: the dice only say 1 to 6, so no leviathan can rise there
-  h+=`<path d="M${G-1} ${-G}V${G-1}H${-G}" fill="none" stroke="${c.ink}" stroke-width=".035" stroke-dasharray=".12 .1"/><rect x="${-G}" y="${-G}" width="7" height="7" fill="none" stroke="${c.ink}" stroke-width=".05"/>`;
+  // the outer ring is the shoals: the printed numbers never name it, so no leviathan can rise there
+  h+=`<rect x="${1-G}" y="${1-G}" width="5" height="5" fill="none" stroke="${c.ink}" stroke-width=".035" stroke-dasharray=".12 .1"/><rect x="${-G}" y="${-G}" width="7" height="7" fill="none" stroke="${c.ink}" stroke-width=".05"/>`;
   const T=`font-family="'Alegreya Sans',sans-serif" font-size=".290" fill="${c.ink}"`;
-  h+=`<text x="0" y="${G+.37}" text-anchor="middle" ${T} data-shoal="1">Row 7 and column 7: no leviathan rises here</text>`;
+  h+=`<text x="0" y="${G+.37}" text-anchor="middle" ${T} data-shoal="1">Outer ring: no leviathan rises here</text>`;
   // gold die = column, blue die = row: the numbers wear the colours of the dice
-  for(let i=1;i<=6;i++){const u=i-4;h+=`<g font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size=".3" text-anchor="middle"><circle cx="${u}" cy="${-G-.31}" r=".18" fill="#f3c957" stroke="${c.ink}" stroke-width=".025"/><text x="${u}" y="${-G-.21}" fill="${INK}">${i}</text><circle cx="${-G-.31}" cy="${u}" r=".18" fill="#2f66bd" stroke="${c.ink}" stroke-width=".025"/><text x="${-G-.31}" y="${u+.1}" fill="#fff">${i}</text></g>`}
+  for(const [u,i] of [[-2,'1'],[-1,'2'],[0,'3·4'],[1,'5'],[2,'6']]){h+=`<g font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size="${i.length>1?.24:.3}" text-anchor="middle"><circle cx="${u}" cy="${-G-.31}" r=".18" fill="#f3c957" stroke="${c.ink}" stroke-width=".025"/><text x="${u}" y="${-G-.21}" fill="${INK}">${i}</text><circle cx="${-G-.31}" cy="${-u}" r=".18" fill="#2f66bd" stroke="${c.ink}" stroke-width=".025"/><text x="${-G-.31}" y="${.1-u}" fill="#fff">${i}</text></g>`}
   let sm='';for(let i=0;i<N;i++)for(const k of [1/3,2/3]){const u=i+k-G;sm+=`M${f(u-.07)} ${-G-.13}h.14l-.07 .13zM${f(u-.07)} ${G+.13}h.14l-.07-.13zM${-G-.13} ${f(u-.07)}v.14l.13-.07zM${G+.13} ${f(u-.07)}v.14l-.13-.07z`}h+=`<path d="${sm}" fill="#fff" stroke="${c.ink}" stroke-width=".025" stroke-linejoin="round"/>`;
   add(svg,h);
   for(const k of ['gLine','gTiles','gLegal','gSpecial','gLev','gGhost','gHover','gShips','gRoute','gDice','gFx'])R[k]=add(svg,'',k==='gLine'||k==='gGhost'||k==='gRoute'||k==='gHover'||k==='gFx'?{'pointer-events':'none'}:{});
@@ -4441,8 +4447,9 @@ R.legal=function(){if(!R.svg)return;R.gLegal.innerHTML=S.legal.map(s=>`<rect x="
 R.tileInner=(paths,c,r)=>tileArt(paths,1,c-G,r-G);
 R.tile=function(T,now){if(!R.svg)return;if(T.node)T.node.remove();T.node=add(R.gTiles,R.tileInner(T.paths,T.c,T.r),{'data-c':T.c,'data-r':T.r,'pointer-events':'none',class:'tw-fade'});if(now)return;T.node.style.opacity=.2;requestAnimationFrame(()=>{if(T.node)T.node.style.opacity=1})};
 const WHO={},_pl=TWKit.placeLeviathan;TWKit.placeLeviathan=function(c,r,o){WHO[c+','+r]=o&&o.arrows&&o.arrows.id||0;return _pl(c,r,o)};   // which leviathan stands on a square
+const levBadge=id=>{const l=LEV[id];return l?`<circle cx=".33" cy="-.33" r=".15" fill="${l.gold?'#f3c957':'#2f66bd'}" stroke="${INK}" stroke-width=".03"/><text x=".33" y="-.25" text-anchor="middle" font-family="sans-serif" font-size=".23" font-weight="700" fill="${l.gold?INK:'#fff'}">${l.order}</text>`:''};
 R.lev=function(L){if(!R.svg)return;if(L.node)L.node.remove();const id=WHO[L.c+','+L.r]||0;
-  L.node=add(R.gLev,`<g transform="translate(${L.c-G+.5} ${L.r-G+.5})"><g class="lv">${levArt(id)}</g></g>`,{'pointer-events':'none','data-lev':id})};
+  L.node=add(R.gLev,`<g transform="translate(${L.c-G+.5} ${L.r-G+.5})"><g class="lv">${levArt(id)}</g>${levBadge(id)}</g>`,{'pointer-events':'none','data-lev':id})};
 R.ship=function(s){if(!R.svg)return;if(s.node)s.node.remove();const me=mine(s);s.node=add(R.gShips,'',{'data-ship':s.id,'pointer-events':'none'});
   s.hull=add(s.node,`<path d="M.43-.1L.56 0L.43 .1Z" fill="${TWKit.SHIP_COLORS[s.color%8].sail}" stroke="${INK}" stroke-width=".028" stroke-linejoin="round"/>`);
   s.sail=add(s.node,junkArt(s.color,me?{me:1,wood:LOOK.wood,sail:LOOK.sail,uid:s.id}:{uid:s.id}));s.sailRot=s.sail};
@@ -4495,7 +4502,7 @@ LOOK.junkArt=junkArt;LOOK.levArt=levArt;LOOK.tileArt=tileArt;
 // (handler key + data, never closures); a pending question (a choice, an interrupt, a bonus swap) is G.q={who,kind,title,opts:[{l,h,d}]}
 // and is answered with the move {a:'q',i}. Cards are ints: 0-55 currents, 56 Rift Gate, 57-61 Deck Cannons. Leviathan ids: 0-9, 10 Rogue Wave, 11 Maelstrom.
 var ANIM=1,AIDELAY=500,DEFSEED=null,TUT=null;   // TUT: the staged tutorial's dice script (kind,arg)=>value|null; null = real dice
-const SAVE='tidewake_save1';
+const SAVE='tidewake_save2';
 let G=null;const UI={sim:0};
 function rnd(n){let t=(G.rng=(G.rng+0x6D2B79F5)|0);t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return Math.floor(((t^t>>>14)>>>0)/4294967296*n)}
 function setSeed(s){DEFSEED=s>>>0;if(G)G.rng=s>>>0}
@@ -4574,7 +4581,7 @@ function newGame(o){o=o||{};const seed=o.seed!=null?o.seed>>>0:DEFSEED!=null?DEF
   const variant=o.variant||null;const solo=variant==='solo'||variant==='easysolo';
   let np=solo?1:Math.max(2,Math.min(8,o.players||o.np||2));if(variant==='teams'){if(np<4)np=4;else if(np%2)np--}  // teams: 4, 6 or 8 players only (two equal teams)
   const ex=Object.assign({rift:0,wave:0,maelstrom:0,cannon:0},o.exp||{});if(o.noMon)ex.wave=ex.maelstrom=ex.cannon=0;   // no leviathans: nothing to ride in their pile, nothing to shoot
-  G={v:1,seed,rng:seed,np,variant,exp:ex,opts:{noMon:!!o.noMon,goal:o.goalTurns||24},phase:'setup',step:null,turn:0,cur:-1,first:0,order:[],sp:0,
+  G={v:1,seed,rng:seed,np,variant,exp:ex,opts:{noMon:!!o.noMon,goal:o.goalTurns||24,turnGoal:variant==='solo'&&!!o.goalTurns},phase:'setup',step:null,turn:0,cur:-1,first:0,order:[],sp:0,
     ships:[],hands:[],team:null,seats:[],deck:[],gone:[],limbo:null,mdeck:[],mons:[],mgone:[],wave:null,gates:[],bd:new Array(BW*BW).fill(null),
     dice:[0,0],refill:false,arr:null,mq:[],placeElim:[],pool:[],bq:null,batch:[],over:null,ag:[],agI:0,q:null,log:[],logN:0,stats:{}};
   G.first=o.first!=null?o.first%np:rnd(np);
@@ -4609,7 +4616,7 @@ const monExists=id=>!!monById(id)||(G.arr&&G.arr.id===id);
 function tileToDeck(c){if(G.variant==='easysolo')G.gone.push(c);else G.deck.push(c)}
 function destroyTile(x,y,gone){const c=cellAt(G,x,y);if(!c)return;G.bd[y*BW+x]=null;if(gone)G.gone.push(c[0]);else tileToDeck(c[0]);stat('tileDestroyed');lg(`A current at column ${x+1}, row ${y+1} is torn from the sea.`)}
 // the Rogue Wave and the Maelstrom may share the Rift Gate's square (share); leviathans are never put there
-function rollSq(avoidMon,share){let x,y,k=0;do{x=d6()-1;y=d6()-1;k++}while(k<200&&(monAt(G,x,y)&&avoidMon||!share&&gateAt(G,x,y)));return [x,y]}
+function rollSq(avoidMon,share){let x,y,k=0;do{x=SQ[d6()-1];y=SQY[d6()-1];k++}while(k<200&&(monAt(G,x,y)&&avoidMon||!share&&gateAt(G,x,y)));return [x,y]}
 AG.spawn=d=>{if(!G.mdeck.length){lg('The deep stirs, but no leviathan is left to rise.');return}
   const id=G.mdeck.shift();
   if(id===WAVE_ID){const [x,y]=rollSq(false,true);const own=G.cur>=0?G.cur:(G.first+G.np-1)%G.np;G.wave={x,y,r:rnd(4),n:0,owner:own,pt:G.turn};stat('waveSpawn');lg(`A Rogue Wave rises at column ${x+1}, row ${y+1}, heading ${DNAME[G.wave.r]}.`,'big');if(G.phase==='play'&&G.cur>=0)now('waveRoll',{seat:G.cur});return}   // placed on the active junk's row: it rolls at once
@@ -4678,9 +4685,11 @@ function eliminate(seat,why,bonus){const s=G.ships[seat];if(!s.alive)return;s.al
   const h=G.hands[seat];G.hands[seat]=[];
   if(bonus&&G.variant!=='teams'||bonus&&G.team[seat]!==G.team[G.cur]){G.pool.push(...h);G.placeElim.push(seat)}else for(const c of h)G.deck.push(c)}
 AG.check=d=>{const batch=G.batch;if(d.clear)G.batch=[];checkEnd(batch)};
+const timedGoal=()=>G.variant==='easysolo'||!!G.opts.turnGoal;   // a stay-afloat-N-turns game
 function checkEnd(batch){if(G.phase!=='play')return;const A=G.ships.filter(s=>s.alive).map(s=>s.i);let win=null,why='';
   if(G.variant==='solo'){if(!A.length){finish([],'The last junk went down.');return}
-    if(!G.mdeck.some(x=>x<10)&&levCount(G)===0&&!G.arr&&!G.opts.noMon){finish([0],'You outlasted every leviathan!');return}return}
+    if(!G.mdeck.some(x=>x<10)&&levCount(G)===0&&!G.arr&&!G.opts.noMon){finish([0],'You outlasted every leviathan!');return}
+    if(G.opts.turnGoal&&G.turn>=G.opts.goal){finish([0],`You kept afloat for ${G.turn} turns!`);return}return}
   if(G.variant==='easysolo'){if(!A.length){finish([],'The last junk went down.');return}
     if(!G.deck.length&&!G.hands[0].length&&!G.limbo){finish([0],'You sailed through every current!');return}
     if(G.turn>=G.opts.goal){finish([0],`You kept afloat for ${G.turn} turns!`);return}return}
@@ -4863,7 +4872,7 @@ function hypo(K,S,tile,rot){const sim=simPlace(K,S.x,S.y,tile,rot);const B=Objec
 function monRisk(B,front,on,L,handAfter){if(!L.rk)return 0;let pf=0,po=0;
   for(const m of B.mons){if(m.k==='L'){for(let die=1;die<=5;die++){const a=LEV[m.id].arr[die-1];if(a==='R')continue;const dd=DIR[(DIRN[a]+m.r)%4],tx=m.x+dd[0],ty=m.y+dd[1];
         if(front&&tx===front[0]&&ty===front[1])pf+=1/6;if(on&&tx===on[0]&&ty===on[1])po+=1/6}
-      pf+=1/216;po+=1/216}
+      const rise=q=>q?SQW[q[0]]*SQW[BW-1-q[1]]/216:0;pf+=rise(front);po+=rise(on)}   // its 6: a new one rises on that square
     else{for(let die=1;die<=4;die++){const dd=DIR[DIRN[MAEL_ARR[die-1]]],tx=m.x+dd[0],ty=m.y+dd[1];const w=20/36*0.6;
         if(front&&tx===front[0]&&ty===front[1])pf+=w/6;if(on&&tx===on[0]&&ty===on[1])po+=w/6}}}
   const alive=B.ships.filter(s=>s.alive).length;const per=Math.min(.95,(16/36)*(pf+po));let risk=1-Math.pow(1-per,Math.max(1,alive));
@@ -4876,7 +4885,7 @@ function mcRisk(B,front,on,hand,N){const key=front[0]+','+front[1]+'/'+(on?on[0]
     for(let e=0;e<events&&!died;e++){if(rng()>=16/36)continue;
       const order=mons.slice().sort((a,b)=>LEV[a.id].order-LEV[b.id].order||LEV[b.id].gold-LEV[a.id].gold);
       for(const m of order){if(!mons.includes(m))continue;const die=1+Math.floor(rng()*6);
-        if(die===6){if(B.mdeck.some(x=>x<10)){const x=Math.floor(rng()*6),y=Math.floor(rng()*6);if(on&&x===on[0]&&y===on[1])died=true;mons=mons.filter(o=>!(o.x===x&&o.y===y));mons.push({id:m.id,x,y,r:0,spawn:1,nm:1})}continue}
+        if(die===6){if(B.mdeck.some(x=>x<10)){const x=SQ[Math.floor(rng()*6)],y=SQY[Math.floor(rng()*6)];if(on&&x===on[0]&&y===on[1])died=true;mons=mons.filter(o=>!(o.x===x&&o.y===y));mons.push({id:m.id,x,y,r:0,spawn:1,nm:1})}continue}
         const a=LEV[m.id].arr[die-1];if(a==='R'){m.r=(m.r+LEV[m.id].rd+4)%4;continue}
         const dd=DIR[(DIRN[a]+m.r)%4],tx=m.x+dd[0],ty=m.y+dd[1];
         if(!inB(tx,ty)){mons=mons.filter(o=>o!==m);continue}
@@ -4987,7 +4996,7 @@ function sinkRisk(B,seat,ev,N){const S=B.ships[seat];if(!S||!S.alive)return 1;if
   if(ev==null){ev=B.ships.filter(s=>s.alive).length}
   const M0=B.mons.filter(m=>m.k==='L').map(m=>({id:m.id,x:m.x,y:m.y,r:m.r})),D0=(B.mdeck||[]).filter(x=>x<10);let dead=0;
   for(let n=0;n<N;n++){let mons=M0.map(m=>Object.assign({},m));const deck=D0.slice();let refill=!!B.refill,died=false;
-    const spawn=()=>{if(!deck.length)return;let x,y,k=0;do{x=Math.floor(rng()*6);y=Math.floor(rng()*6);k++}while(k<200&&(mons.some(o=>o.x===x&&o.y===y)||gates.some(g=>g.x===x&&g.y===y)));
+    const spawn=()=>{if(!deck.length)return;let x,y,k=0;do{x=SQ[Math.floor(rng()*6)];y=SQY[Math.floor(rng()*6)];k++}while(k<200&&(mons.some(o=>o.x===x&&o.y===y)||gates.some(g=>g.x===x&&g.y===y)));
       const id=deck.splice(Math.floor(rng()*deck.length),1)[0];if(on&&x===on[0]&&y===on[1])died=true;mons.push({id,x,y,r:Math.floor(rng()*4)})};
     for(let e=0;e<ev&&!died;e++){
       if(refill){refill=false;while(mons.length<3&&deck.length&&!died)spawn();continue}
@@ -4998,7 +5007,7 @@ function sinkRisk(B,seat,ev,N){const S=B.ships[seat];if(!S||!S.alive)return 1;if
         const a=LEV[m.id].arr[die-1];if(a==='R'){m.r=(m.r+LEV[m.id].rd+4)%4;continue}
         const dd=DIR[(DIRN[a]+m.r)%4];let tx=m.x+dd[0],ty=m.y+dd[1];
         if(!inB(tx,ty)){mons=mons.filter(o=>o!==m);continue}
-        if(gates.some(g=>g.x===tx&&g.y===ty)){let k=0;do{tx=Math.floor(rng()*6);ty=Math.floor(rng()*6);k++}while(k<200&&mons.some(o=>o.x===tx&&o.y===ty))}
+        if(gates.some(g=>g.x===tx&&g.y===ty)){let k=0;do{tx=SQ[Math.floor(rng()*6)];ty=SQY[Math.floor(rng()*6)];k++}while(k<200&&mons.some(o=>o.x===tx&&o.y===ty))}
         if(on&&tx===on[0]&&ty===on[1])died=true;
         mons=mons.filter(o=>o===m||!(o.x===tx&&o.y===ty));m.x=tx;m.y=ty}
       if(mons.length<3&&deck.length)refill=true}
@@ -5073,9 +5082,14 @@ var VOYAGES=[
  {id:'v18',nm:'All the Deep',np:3,who:['Patrol','Patrol'],ex:{rift:1,wave:1,maelstrom:1,cannon:1},c:[40,5,0],lev:[5,6,9],say:'Everything the sea has is in these waters. But Harrow keeps his word: only two ships come after you.',off:'Harrow keeps his word: only two ships come after you.',nw:'All four pieces are in play.',nwOff:'The best of the Admiral\'s crews.',end:'Far off, you hear Harrow\'s guns, pointing the other way.'},
  {id:'v19',nm:'The Last Night',np:1,alone:1,who:[],ex:{rift:1,wave:1,maelstrom:1,cannon:1},turns:[26,26,34],lev:[5,8,9],say:'The Far Light stands black against the sky. Hold on through one more night.',nw:'Alone, against all four pieces.',nwOff:'Alone, for the longest watch of all.',end:'They lay round your ship until dawn. Now there is one sail between you and the light.'},
  {id:'v20',nm:'The Admiral',np:4,boss:'Ysolde',who:['Ysolde','Patrol','Patrol'],ex:{rift:1,wave:1,maelstrom:1,cannon:1},hold:{1:['cannon']},first:1,c:[75,40,5],push:50,lev:[5,6,6],say:'If the light burns, people will climb the stairs and read the book. Ysolde will not have it.',nw:'Ysolde sails first, holds a cannon and crowds you to the edge.',nwOff:'Ysolde sails first, plans ahead and crowds you to the edge.',end:'The Far Light burns. One by one the ships come home, and nine leviathans are fast asleep.',gift:['title','keeper','Keeper of the Far Light']}];
+// Printed pieces only (PRINTED_ONLY, data.js): no expansion piece, the printed number of leviathans at every stop, a stop alone is the printed solo
+// game with our own turn goal. The stops' lines then come from `off` / `nwOff`; these are the ones that still named a piece.
+var PRINTED_STOPS={v6:{nm:'The Last Toll',nw:'One rival: stay off the edge and out of reach of the leviathans.'},v7:{nw:'Two rivals on one chart. Watch where their tiles send you.'},
+ v8:{nm:'The Gatekeepers',nw:'Two keepers: your tile can push them off their lines.'},v11:{nm:'The Scouts',nw:'Stay clear of the other junks, and of the leviathans.'},v12:{nm:'Running Before Them'},v13:{nm:'The Short Way',nw:'The leviathans wake on 6, 7 or 8: end away from them.'}};
+if(PRINTED_ONLY)VOYAGES.forEach(v=>{v.say=v.off||v.say;v.nw=v.nwOff||v.nw;v.c=v.cOff||v.c;for(const k of ['ex','early','hold','lev','off','nwOff','cOff'])delete v[k];Object.assign(v,PRINTED_STOPS[v.id])});
 // the newGame options of one voyage: L = 0 easy, 1 medium, 2 hard; on = with its expansion pieces; ease = after a loss, one step gentler
-function voyageGame(v,L,on,ease){const ex=on&&v.ex||{},c5=x=>'c'+Math.max(0,Math.min(100,Math.round(x/5)*5)),c=v.c?(on||!v.cOff?v.c:v.cOff)[L]+(ease?25:0):0,lv=v.lev?Math.max(3,v.lev[L]-(ease?1:0)):0,early=on&&v.early?[v.early==='wave'?WAVE_ID:MAEL_ID]:[],n=lv+early.length;
-  const o={players:v.np,seats:['human'],names:['You'],lv:['normal'],exp:{rift:ex.rift||0,wave:ex.wave||0,maelstrom:ex.maelstrom||0,cannon:ex.cannon||0},variant:v.alone?'easysolo':v.team?'teams':null,noMon:!!v.calm,early,hold:on?v.hold:null,first:v.first};
+function voyageGame(v,L,on,ease){const ex=on&&v.ex||{},c5=x=>'c'+Math.max(0,Math.min(100,Math.round(x/5)*5)),c=v.c?(on||!v.cOff?v.c:v.cOff)[L]+(ease?25:0):0,lv=v.lev?Math.max(3,v.lev[L]-(ease?1:0)):v.calm?0:v.alone?6:LEV_AT_START[v.np],early=on&&v.early?[v.early==='wave'?WAVE_ID:MAEL_ID]:[],n=lv+early.length;
+  const o={players:v.np,seats:['human'],names:['You'],lv:['normal'],exp:{rift:ex.rift||0,wave:ex.wave||0,maelstrom:ex.maelstrom||0,cannon:ex.cannon||0},variant:v.alone?(PRINTED_ONLY?'solo':'easysolo'):v.team?'teams':null,noMon:!!v.calm,early,hold:on?v.hold:null,first:v.first};
   if(v.alone){o.soloLev=n;o.goalTurns=v.turns[L]-(ease?2:0)}else if(!v.calm)o.startLev=n;
   v.who.forEach((w,i)=>{o.seats.push('ai');o.names.push(w);o.lv.push(c5(v.team&&i===1?v.ally[L]-(ease?15:0):w===v.boss?c/2:c))});
   o.push=v.push?{seat:1,v:v.push}:null;return o}
@@ -6790,7 +6804,7 @@ function installRecorders(){
 // ---------- the kit mirror: what the kit is told to show, reconciled with G ----------
 function kitReset(){try{TWKit.clearBoard();TWKit.rogueMarker('top',1,false);if(KS.wave)TWKit.rogueWaveTile(KS.wave.x,KS.wave.y,false);TWKit.highlightLine(null);for(const k in KS.gates){const a=k.split(',');TWKit.riftGate(+a[0],+a[1],false)}}catch(e){console.error(e)}
   KS={tiles:{},mons:{},ships:{},gates:{},mael:{},wave:null,hold:{}}}
-const levArrows=id=>Object.assign(LEV[id].arr.map((a,i)=>({dir:a==='R'?1:DIRN[a]*2,n:i+1})),{id});
+const levArrows=id=>Object.assign(LEV[id].arr.map((a,i)=>({dir:a==='R'?1:DIRN[a]*2,n:i+1,g:LEV[id].gold})),{id});
 function shipPos(s){if(!s.alive)return null;if(s.x==null){if(s.on)return {c:s.on[0],r:s.on[1],port:0};if(s.tp)return {c:s.tp.x,r:s.tp.y,port:0};return null}
   if(s.on)return {c:s.on[0],r:s.on[1],port:MATE[s.e]};return {c:s.x,r:s.y,port:s.e}}
 function waveEdge(w){const r=w.r;return {edge:EDGES[r],index:(r&1)?w.y+1:w.x+1}}
@@ -7036,8 +7050,8 @@ function overHTML(){const o=G.over,w=o.win||[];const me=viewSeat();const hs=huma
 function oppHTML(d){const now=UI.busy&&UI.curTurn!=null&&G.seats[UI.curTurn]?UI.curTurn:d;
   return `<div class="prompt opp"><h4>Opponents</h4><p class="tiny">${now>=0?dot(now)+' <b>'+esc(nm(now))+'</b> is playing':'The sea moves'}. The computers play by themselves.</p><div class="row">${UI.busy?'<button class="btn small" data-a="skip">Skip animation</button>':''}${humans().length===0?`<button class="btn small" data-a="pause">${UI.pause?'Resume':'Pause'}</button>`:''}</div></div>`}
 function goalHTML(){if(!G)return '';const L=G.mons.filter(m=>m.k==='L').length,toRise=G.mdeck.filter(x=>x<10).length;
-  if(G.variant==='solo')return `<div class="goal"><b>Goal:</b> outlast every leviathan. ${toRise} still to rise, ${L} on the board; you win when none are left.</div>`;
-  if(G.variant==='easysolo')return `<div class="goal"><b>Goal:</b> stay afloat for ${G.opts.goal} turns (turn ${G.turn} now), or play out the whole tile pile.</div>`;return `<div class="goal" data-goal role="button" tabindex="0"><b>Goal:</b> last junk afloat wins. <u>How?</u></div>`}
+  if(G.variant==='solo'&&!timedGoal())return `<div class="goal"><b>Goal:</b> outlast every leviathan. ${toRise} still to rise, ${L} on the board; you win when none are left.</div>`;
+  if(timedGoal())return `<div class="goal"><b>Goal:</b> stay afloat for ${G.opts.goal} turns (turn ${G.turn} now)${G.variant==='easysolo'?', or play out the whole tile pile':''}.</div>`;return `<div class="goal" data-goal role="button" tabindex="0"><b>Goal:</b> last junk afloat wins. <u>How?</u></div>`}
 function mainHTML(){const gh=goalHTML();const h=mainHTML0();return G.over&&!UI.busy||!h?h:gh+h}
 function mainHTML0(){
   if(UI.fg&&UI.fg.win&&!UI.busy)return FG.windowHTML();if(UI.charmAsk&&!UI.busy)return JR.charmHTML();if(UI.jr&&G.over&&!UI.busy)return JR.overHTML();
@@ -7068,7 +7082,7 @@ function relocHTML(d,q,you,timed){const key=G.logN+':'+q.opts.length;if(UI.rlKey
   ${oth.length||sq.length?`<div class="opts${oth.length?'':' pair'}">${oth.map(i=>`<button class="btn" data-a="q" data-i="${i}">${esc(q.opts[i].l)}</button>`).join('')}${sq.map(r=>bt(r,' pri')).join('')}</div>`:''}
   <div class="rlrow">${rl.length?`<details class="rlmore"${UI.rlOpen===key?' open':''}><summary class="btn small">All free marks (${rl.length})</summary><div class="rlgrid">${rl.map(r=>bt(r,' small')).join('')}</div></details>`:''}${acc>=0?`<button class="btn warn small" data-a="q" data-i="${acc}">Accept your fate</button>`:''}</div>${timed?`<div class="qtimer" title="Time left"><i id="qbar"></i></div><p class="cd" id="qtxt" data-short="1" style="margin:2px 0">${UI.qTime>0?UI.qTime:25} s left, then the best choice is made.</p>`:''}</div>`}
 // ===================== part 4: the rest of the dock, popups, start screen =====================
-function renderBar(){const el=$('#barstat');if(!el||!G)return;const L=G.mons.filter(m=>m.k==='L').length;const solo=G.variant==='solo',es=G.variant==='easysolo';
+function renderBar(){const el=$('#barstat');if(!el||!G)return;const L=G.mons.filter(m=>m.k==='L').length;const es=timedGoal(),solo=G.variant==='solo'&&!es;
   const toRise=G.mdeck.filter(x=>x<10).length;const R=UI.lastRoll;
   el.innerHTML=G.phase==='setup'?`<span class="lg">Setup</span>`:`<span class="lg" title="Turns played">Turn <b>${G.turn}</b>${es?` of ${G.opts.goal}`:''}</span><span class="lg" title="Current tiles left in the draw pile">Tiles left <b>${G.deck.length}</b></span><span title="Leviathans (sea monsters) on the board now">Monsters<span class="lg2"> on board</span> <b>${L}</b></span>${solo?`<span title="Leviathans that have not risen yet. You win when they are all gone.">Still to rise <b>${toRise}</b></span>`:''}${R?`<span class="lg" title="Leviathans wake when the two dice total 6, 7 or 8">Wake roll <b>${R[0]}+${R[1]}=${R[0]+R[1]}</b> ${R[0]+R[1]>=6&&R[0]+R[1]<=8?'(stir)':'(calm)'}</span>`:''}`;
   $('#dockt').textContent=G.over?'Game over':UI.busy?'Watch the sea':G.phase==='setup'?'Start marks':'What to do now'}
@@ -7198,20 +7212,20 @@ function saveSettings(){lsSet('tw_set',{speed:UI.speed,anim:UI.anim,autoRoll:UI.
 function saveAll(){try{if(!NET.on&&G&&!G.over&&!UI.tut){saveGame();lsSet('tw_ui1',{cols:UI.cols,guide:UI.guide,seen:UI.seen,trig:UI.trig,guided:UI.guided,setup:UI.lastSetup,jr:UI.jr})}}catch(e){}}
 function clearSave(){if(NET.on)return;try{localStorage.removeItem(SAVE)}catch(e){}}
 function savedGame(){try{const s=localStorage.getItem(SAVE);if(!s)return null;const g=JSON.parse(s);if(!g||g.phase==='over'||!g.seats)return null;return g}catch(e){return null}}
-function piecesHTML(){const cnt=t=>1+(EXTRA_TYPES.indexOf(t)>=0?1:0);
+function piecesHTML(){const cnt=t=>1+EXTRA_TYPES.filter(x=>x===t).length;
   const exIcon={gate:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="#6d3fd0" stroke="#e3b24b" stroke-width="4"/><circle cx="24" cy="24" r="7" fill="#c9b3ff"/></svg>`,wave:`<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="8" fill="#1e4aa0"/><path d="M6 30q6-10 12 0t12 0t12 0M6 20q6-10 12 0t12 0t12 0" fill="none" stroke="#ffe9a8" stroke-width="4" stroke-linecap="round"/></svg>`,mael:`<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="8" fill="#14606b"/><path d="M24 24m0-4a4 4 0 1 1-4 4a9 9 0 1 1 9 9a14 14 0 1 1-14-14" fill="none" stroke="#bff" stroke-width="3" stroke-linecap="round"/></svg>`,cannon:`<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="8" fill="#3a3f46"/><rect x="8" y="18" width="26" height="10" rx="5" fill="#14171a" transform="rotate(-18 24 24)"/><circle cx="18" cy="34" r="6" fill="#7a5a14"/><circle cx="38" cy="16" r="3" fill="#ffb347"/></svg>`};
-  return `<div id="piecesnow">${piecesNowHTML()}</div><h3>Current tiles: 56 in the pile</h3><p class="tiny">35 different layouts (every way to join the 8 edge points in 4 pairs). The "x2" ones appear twice: we spread the 21 repeats evenly (our guess, the real list is unknown). A layout can be turned any of 4 ways.</p><div class="pgrid">${Array.from({length:35},(_,t)=>`<div class="pc"><img alt="Current layout ${t+1}" src="${TWKit.cardURL(BASE_PATHS[t],{uid:'pp'+t,size:96})}">${cnt(t)>1?'<span class="x2">x2</span>':''}#${t+1}</div>`).join('')}</div>
-  <h3>Leviathans: 10 in the pile (our own layouts)</h3><p class="tiny">Arrow N on the tile = what die face N does. Arrows are shown for the tile facing north; a leviathan's facing is random when it rises and turns the arrows with it. The diagonal arrow is the quarter-turn. Face 6: it stays and another rises. The number is its move order, "gold" wins ties.</p>
-  <div class="lgrid">${LEV.map(L=>`<div class="lcard"><img alt="${esc(L.nm)}" src="${TWKit.leviathanURL(levArrows(L.id),{id:L.id,uid:'lv'+L.id,size:84})}"><br><b>${esc(L.nm)}</b><br>Order ${L.order}${L.gold?' (gold)':''}<br>${L.arr.map((a,i)=>(i+1)+(a==='R'?(L.rd>0?'&#8635;':'&#8634;'):a)).join(' ')}</div>`).join('')}</div>
-  <h3>Expansion pieces (Deepwater Perils)</h3><div class="xgrid"><div class="xcard">${exIcon.gate}<b>Rift Gate</b> x1<br><small>In the current pile. Stays on its square; sends junks and leviathans to a rolled square.</small></div><div class="xcard">${exIcon.wave}<b>Rogue Wave</b> x1 (+ edge marker)<br><small>In the leviathan pile. Sweeps a row or column; strength 2, then 3, then 4.</small></div><div class="xcard">${exIcon.mael}<b>Maelstrom</b> x1<br><small>In the leviathan pile. Moves on calm turns: 1 E, 2 S, 3 W, 4 N, 5-6 stays. Destroys what it enters.</small></div><div class="xcard">${exIcon.cannon}<b>Deck Cannon</b> x5<br><small>In the current pile, two per hand. Removes a leviathan about to sink you.</small></div></div>
-  <h3>Other things on the board</h3><ul><li><b>Gold marks</b> on the edge: where junks start (two per number).</li><li><b>Gold line</b> on a tile preview: the exact path your junk will sail.</li><li><b>Teal frames</b>: squares you may choose.</li><li><b>Blue strip</b>: the Rogue Wave's row or column.</li></ul>`}
+  return `<div id="piecesnow">${piecesNowHTML()}</div><h3>Current tiles: 56 in the pile</h3><p class="tiny">35 different layouts (every way to join the 8 edge points in 4 pairs). The "x2" and "x3" ones come twice or three times, as printed. A layout can be turned any of 4 ways.</p><div class="pgrid">${Array.from({length:35},(_,t)=>`<div class="pc"><img alt="Current layout ${t+1}" src="${TWKit.cardURL(BASE_PATHS[t],{uid:'pp'+t,size:96})}">${cnt(t)>1?'<span class="x2">x'+cnt(t)+'</span>':''}#${t+1}</div>`).join('')}</div>
+  <h3>Leviathans: 10 in the pile</h3><p class="tiny">Arrow N on the tile = what die face N does. Arrows are shown for the tile facing north; a leviathan's facing is random when it rises and turns the arrows with it. The diagonal arrow is a quarter turn counterclockwise. Five layouts, each in blue and in gold. Face 6: it stays and another rises. The number is its move order; gold moves before blue.</p>
+  <div class="lgrid">${LEV.map(L=>`<div class="lcard"><img alt="${esc(L.nm)}" src="${TWKit.leviathanURL(levArrows(L.id),{id:L.id,uid:'lv'+L.id,size:84})}"><br><b>${esc(L.nm)}</b><br>Order ${L.order}${L.gold?' (gold)':' (blue)'}<br>${L.arr.map((a,i)=>(i+1)+(a==='R'?(L.rd>0?'&#8635;':'&#8634;'):a)).join(' ')}</div>`).join('')}</div>
+  ${PRINTED_ONLY?'':`<h3>Expansion pieces (Deepwater Perils)</h3><div class="xgrid"><div class="xcard">${exIcon.gate}<b>Rift Gate</b> x1<br><small>In the current pile. Stays on its square; sends junks and leviathans to a rolled square.</small></div><div class="xcard">${exIcon.wave}<b>Rogue Wave</b> x1 (+ edge marker)<br><small>In the leviathan pile. Sweeps a row or column; strength 2, then 3, then 4.</small></div><div class="xcard">${exIcon.mael}<b>Maelstrom</b> x1<br><small>In the leviathan pile. Moves on calm turns: 1 E, 2 S, 3 W, 4 N, 5-6 stays. Destroys what it enters.</small></div><div class="xcard">${exIcon.cannon}<b>Deck Cannon</b> x5<br><small>In the current pile, two per hand. Removes a leviathan about to sink you.</small></div></div>`}
+  <h3>Other things on the board</h3><ul><li><b>Gold marks</b> on the edge: where junks start (two per number).</li><li><b>Gold line</b> on a tile preview: the exact path your junk will sail.</li><li><b>Teal frames</b>: squares you may choose.</li>${PRINTED_ONLY?'':"<li><b>Blue strip</b>: the Rogue Wave's row or column.</li>"}</ul>`}
 // ---------- start screen ----------
 function teamN(s){const n=s.np;if(s.variant!=='teams')return n;return [4,6,8].includes(n)?n:n<4?4:n%2?n-1:n}
 // xv:2 = the setup knows the four extras are on by default. An older saved setup (no xv) gets them all on once; after that the player's switches are kept.
 function defaultSetup(){const s=lsGet('tw_setup',null);const seats=[];for(let i=0;i<8;i++)seats.push({h:i===0,lv:'normal',col:[0,3,2,1,4,5,6,7][i]});
   const o=Object.assign({mode:'me',np:3,seats,exp:{rift:1,wave:1,maelstrom:1,cannon:1},variant:null,noMon:false,calmV:false},s&&s.seats&&s.seats.length===8?s:{});
   if(o.xv!==2){o.exp={rift:1,wave:1,maelstrom:1,cannon:1};o.xv=2}
-  return o}
+  return printedOnly(o)}
 // ---------- the four expansion pieces: one line the first time each one matters on this device (never in lessons, First game or Journey) ----------
 const XHINT={cannon:'Deck Cannon: shoot a leviathan about to sink you.',rift:'Rift Gate: sends junks and leviathans to a rolled square.',wave:'Rogue Wave: sweeps a row. Roll high or capsize.',maelstrom:'Maelstrom: moves on calm turns and swallows what it enters.'};
 function xpieceHint(){if(!G||!UI.started||UI.busy||UI.tut||UI.fg||UI.jr||G.over)return;try{if(typeof lessonOn==='function'&&lessonOn())return}catch(e){return}
@@ -7219,7 +7233,7 @@ function xpieceHint(){if(!G||!UI.started||UI.busy||UI.tut||UI.fg||UI.jr||G.over)
   const k=!lsGet('tw_xh_cannon',0)&&h.some(c=>CANNON_IDS.includes(c))?'cannon':!lsGet('tw_xh_rift',0)&&(h.includes(GATE_ID)||G.gates.length)?'rift':!lsGet('tw_xh_wave',0)&&G.wave?'wave':!lsGet('tw_xh_maelstrom',0)&&G.mons.some(m=>m.k==='M')?'maelstrom':null;
   if(!k)return;lsSet('tw_xh_'+k,1);say(XHINT[k],'')}
 function startGame(s,o){o=o||{};if(isClient())return;let plan=null;if(isHost()){plan=netPlan(s);if(plan.err){NET.err=plan.err;UI.netOpen=true;netRender();return}NET.err='';s.np=plan.np;s.seats.forEach((x,i)=>{x.h=i<plan.hum.length});o.guided=false}
-  UI.gen++;clearTimeout(UI.tm);kitReset();
+  UI.gen++;clearTimeout(UI.tm);kitReset();if(!o.game)printedOnly(s);
   const solo=s.variant==='solo'||s.variant==='easysolo';let np=solo?1:teamN(s);const seats=s.seats.slice(0,np);
   const _1h=!plan&&seats.filter(x=>x.h).length===1&&!o.tutorial;let fc=0;seats.forEach((x,i)=>{SHIP_NAMES[i]=x.h?(_1h?'You':COL[x.col].name):_1h&&!o.names?FACES[fc++%FACES.length][0]:COL[x.col].name});UI.cols=seats.map(x=>x.col);
   if(o.game)seats.forEach((x,i)=>{SHIP_NAMES[i]=o.game.names[i]});
@@ -7409,7 +7423,7 @@ function ovRouteLabels(it,root){const sp=it.el&&it.el.lastChild,st=it.el2&&it.el
 function ovLoop(){try{if(!document.hidden&&OV.items.length)ovPos()}catch(e){}OV.raf=requestAnimationFrame(ovLoop)}
 document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('[data-mon]');const id=t&&t.dataset.mon!=null&&t.dataset.mon!==''?+t.dataset.mon:null;if(t&&t.classList.contains('otag'))return;if(id!==UI.hov){UI.hov=id;ovUpdate()}});
 // ---------- the Pieces drawer: what is on the board right now ----------
-function piecesNowHTML(){if(!G||!UI.started)return '<p class="tiny">Start a game to see where the expansion pieces are.</p>';const o=[];
+function piecesNowHTML(){if(PRINTED_ONLY)return '';if(!G||!UI.started)return '<p class="tiny">Start a game to see where the expansion pieces are.</p>';const o=[];
   for(const g of G.gates)o.push(`<li><b>Rift Gate</b> on column ${g.x+1}, row ${g.y+1}: junks and leviathans that touch it are thrown to a rolled square.</li>`);
   if(G.wave){const w=G.wave;o.push(`<li><b>Rogue Wave</b> sweeping ${(w.r&1)?'column '+(w.x+1):'row '+(w.y+1)}, heading ${DNAME[w.r]}, strength ${waveStr()}: any junk in that band rolls a die and must reach ${waveStr()} or capsize.</li>`)}
   for(const m of G.mons)if(m.k==='M')o.push(`<li><b>Maelstrom</b> on column ${m.x+1}, row ${m.y+1}: moves on calm rolls (1 east, 2 south, 3 west, 4 north) and destroys what it enters.</li>`);
@@ -7552,7 +7566,7 @@ function openGoal(){const o=document.getElementById('twgoal');if(o){o.remove();r
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-goalok]')){e.stopPropagation();close()}});const b=d.querySelector('[data-goalok]');try{b.focus()}catch(e){}}
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-goal]');if(g){e.stopPropagation();g.setAttribute('aria-expanded',g.getAttribute('aria-expanded')==='true'?'false':'true');openGoal()}},true);
 // the goal and the race, always on screen: who is still afloat
-function phGoal(){if(!G||!UI.started||G.phase==='setup'&&!G.turn)return '';const so=G.variant==='solo',es=G.variant==='easysolo';const me=youSeat();
+function phGoal(){if(!G||!UI.started||G.phase==='setup'&&!G.turn)return '';const es=timedGoal(),so=G.variant==='solo'&&!es;const me=youSeat();
   if(so||es){const toRise=G.mdeck.filter(x=>x<10).length,L=G.mons.filter(m=>m.k==='L').length;return `<div class="ps-goal" data-goal>${so?`Goal: outlast every leviathan &middot; ${toRise} still to rise, ${L} on the board`:`Goal: stay afloat until turn ${G.opts.goal} (now ${G.turn})`}</div>`}
   const lab=i=>`${dot(i)}${i===me&&me>=0&&!hotSeat()?'You':esc(nm(i))}`;const up=G.order.filter(i=>G.ships[i].alive),dn=G.order.filter(i=>!G.ships[i].alive);
   return `<button type="button" class="ps-goal" data-goal aria-label="Goal: be the last junk still afloat. Tap for the rules in short."><span class="gl">Goal<span class="gl2">: last junk afloat</span></span><span class="race">${up.map(lab).join('')}${dn.length?`<s>${dn.map(lab).join('')}</s>`:''}</span></button>`}
@@ -7644,7 +7658,7 @@ function phAfter(){if(!PH.on)return;try{phCards();phPopup();phStrip();phZoom()}c
  const _rb=renderBar;renderBar=function(){_rb.apply(this,arguments);if(!PH.on||!G)return;const el=$('#barstat');if(!el)return;
    const race=PH.land||G.np<2?'':`<button type="button" class="racebar" data-gx="crewd" aria-label="Captains afloat: ${esc(G.order.filter(i=>G.ships[i].alive).map(nm).join(', '))}. Tap for the captains.">${G.order.map(i=>`<span class="${afloat(i)?'':'out'}${(UI.busy&&UI.curTurn!=null&&G.phase!=='setup'?UI.curTurn:sideToAct())===i&&!G.over?' now':''}">${dot(i)}</span>`).join('')}</button>`;
    if(G.phase==='setup'&&!UI.fg){el.innerHTML='<span class="chip" aria-label="Choose start marks"><b>Setup</b></span>'+race;return}
-   const L=G.mons.filter(m=>m.k==='L').length,toRise=G.mdeck.filter(x=>x<10).length,es=G.variant==='easysolo',so=G.variant==='solo';
+   const L=G.mons.filter(m=>m.k==='L').length,toRise=G.mdeck.filter(x=>x<10).length,es=timedGoal(),so=G.variant==='solo'&&!es;
    const T=UI.busy&&UI.curTurnN!=null?UI.curTurnN:G.turn;
    if(UI.fg){el.innerHTML=`<span class="chip"><b>Stage ${UI.fg.stage} of 4</b></span>`+race;return}
    el.innerHTML=`<span class="chip" aria-label="Turn ${T}${es?' of '+G.opts.goal:''}, ${G.deck.length} tiles left, ${L} monsters on the board${so?', '+toRise+' still to rise':''}"><span class="c2"><b>Turn ${T}${es?'/'+G.opts.goal:''}</b><small>${G.deck.length} tiles${so?' &middot; '+toRise+' to rise':''}</small></span></span>`+race};
@@ -7941,7 +7955,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 UI.page='home';
 const DIFF=[['easy','Easy','Rivals often lay the first tile they see.'],['medium','Medium','Rivals sail with care and take their chances.'],['hard','Hard','Rivals plan ahead and try to sink you.']];
 const DIFF_LV={easy:'easy',medium:'normal',hard:'hard'};
-const EXPS=[['cannon','Deck Cannon','Shoots a leviathan that is about to sink you.'],['rift','Rift Gate','Throws junks to another square. It stays all game.'],['wave','Rogue Wave','Sweeps one row. Roll high or capsize.'],['maelstrom','Maelstrom','A whirlpool that swallows what it enters.']];
+const EXPS=PRINTED_ONLY?[]:[['cannon','Deck Cannon','Shoots a leviathan that is about to sink you.'],['rift','Rift Gate','Throws junks to another square. It stays all game.'],['wave','Rogue Wave','Sweeps one row. Roll high or capsize.'],['maelstrom','Maelstrom','A whirlpool that swallows what it enters.']];
 const expArt=k=>k==='rift'?gateArt():k==='cannon'?cannonArt():k==='wave'?`<svg class="cardart" viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="10" fill="#cfe6ee" stroke="#10262d" stroke-width="3"/><path d="M10 82C18 40 40 14 64 20C84 26 86 48 70 54C72 42 58 38 52 48C46 66 66 78 90 82Z" fill="#2f7fc4" stroke="#10262d" stroke-width="4" stroke-linejoin="round"/><path d="M25 70C32 46 46 32 60 31" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`
   :`<svg class="cardart" viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="10" fill="#0d3f4c" stroke="#10262d" stroke-width="3"/><g fill="none" stroke-linecap="round"><path d="M86 50A36 36 0 0 0 46 14M14 50A36 36 0 0 0 54 86" stroke="#fff" stroke-width="7"/><path d="M50 26A24 24 0 0 0 26 53M50 74A24 24 0 0 0 74 47" stroke="#8fd6d0" stroke-width="7"/></g><circle cx="50" cy="50" r="7" fill="#10262d" stroke="#fff" stroke-width="3"/></svg>`;
 const bt=(t,at,o)=>{o=o||{};return `<button type="button" class="bn${o.go?' go':''}${o.cls?' '+o.cls:''}" ${at}><span>${t}</span>${o.sub?`<small>${o.sub}</small>`:''}</button>`};
@@ -7961,21 +7975,21 @@ function homeHTML(){const s=UI.setup,n=soloV(s.variant)?1:teamN(s),r=n-1,fg=FG.s
   return `<svg class="tart" aria-hidden="true"><image href="media/title.webp" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"/></svg><div class="home"><div class="nm"><h1>Tidewake</h1><p>Lay the current, sail its line. The last junk afloat wins.</p></div><nav>
    ${sv?bt('Continue','data-a="cont"',{go:!first,sub:contLine()}):''}
    ${NET.on?'':first?F(1):J(!sv)}
-       <div class="rw big">${bt('Play','data-pg="quick" id="quickgo"',{sub:(n===1?'Solo':`The full game, ${r} rival${r>1?'s':''}`)+', '+xsub(s)})}${NET.on?'':first?J():F()}</div>
+       <div class="rw big">${bt('Play','data-pg="quick" id="quickgo"',{sub:(n===1?'Solo':`The full game, ${r} rival${r>1?'s':''}`)+(PRINTED_ONLY?'':', '+xsub(s))})}${NET.on?'':first?J():F()}</div>
    ${bt('Boxes and cards','data-a="boxes"',{cls:'bxb'})}
    <div class="rw">${bt(NET.on?'Online game':'Friends','data-pg="friends"')}${bt('Settings','data-gx="optd"')}${bt('Rules','data-gx="rulesd"')}</div></nav></div>`}
 function quickHTML(){const s=UI.setup,onl=isHost(),solo=soloV(s.variant),n=solo?1:teamN(s),ppl=s.seats.slice(0,n).filter(x=>x.h).length,lv=levelOf(s);
   const what=solo?'Alone against the deep':s.variant==='teams'?`${n} captains, two teams`:ppl>1?`${ppl} people at this screen, ${n-ppl} computer${n-ppl===1?'':'s'}`:ppl===0?'The computers play, you watch':'';
-  return sheet('The full game',`<section class="xtop"><p class="xl"><b>${xline(s)}</b></p><div class="row"><button type="button" class="btn small" data-a="expall" data-v="0">Base box only</button><button type="button" class="btn small" data-a="expall" data-v="1">All extras</button></div></section>
+  return sheet('The full game',`${PRINTED_ONLY?'':`<section class="xtop"><p class="xl"><b>${xline(s)}</b></p><div class="row"><button type="button" class="btn small" data-a="expall" data-v="0">Base box only</button><button type="button" class="btn small" data-a="expall" data-v="1">All extras</button></div></section>`}
     <section><h2>Difficulty</h2>${ch('data-a="diff"',lv,DIFF.map(d=>[d[0],d[1]]),'Difficulty')}<p>${(DIFF.find(d=>d[0]===lv)||[0,0,'Each rival has its own level.'])[2]}</p></section>
     ${solo?'':`<section><h2>Captains</h2>${steps('data-a="np"',n,s.variant==='teams'?4:2,8,onl?`${n} junks`:ppl===1&&s.variant!=='teams'?`You and ${n-1} rival${n>2?'s':''}`:`${n} junks`)}</section>`}
-    <section><h2>Expansions</h2>${EXPS.map(([k,t,l])=>{const z=xrest(s,k);return sw(s.exp[k]&&!z,`data-a="expsw" data-k="${k}"${z?' disabled':''}`,t,z?'Rests: this game has no leviathans.':l,expArt(k))}).join('')}</section>
-    <section class="more">${what?`<p><b>${what}</b></p>`:''}${bt('Other ways to play','data-pg="ways"',{sub:'Share the screen, teams, solo, calm sea'})}</section>`,onl?'friends':'home',bt('Set sail','data-a="start" id="startbtn"',{go:1,sub:xsub(s)}))}
+    ${PRINTED_ONLY?'':`<section><h2>Expansions</h2>${EXPS.map(([k,t,l])=>{const z=xrest(s,k);return sw(s.exp[k]&&!z,`data-a="expsw" data-k="${k}"${z?' disabled':''}`,t,z?'Rests: this game has no leviathans.':l,expArt(k))}).join('')}</section>`}
+    <section class="more">${what?`<p><b>${what}</b></p>`:''}${bt('Other ways to play','data-pg="ways"',{sub:'Share the screen, teams, solo'+(PRINTED_ONLY?'':', calm sea')})}</section>`,onl?'friends':'home',bt('Set sail','data-a="start" id="startbtn"',{go:1,sub:PRINTED_ONLY?'':xsub(s)}))}
 function waysHTML(){const s=UI.setup,solo=soloV(s.variant),n=solo?1:teamN(s),ppl=s.seats.slice(0,n).filter(x=>x.h).length,lev=s.noMon?'none':s.calmV?'calm':'full';
   const GOAL={std:'Last junk afloat wins.',teams:'Two teams, every other seat. You may lay a tile for your partner.',solo:'Outlast all ten leviathans on your own.',easysolo:'Stay afloat for 24 turns on your own.'},LV={full:'Six leviathans at the start.',calm:'Only three leviathans at the start.',none:'No leviathans at all, only junks and the edge.'};
-  return sheet('Other ways to play',`<section><h2>What to win</h2>${ch('data-a="var"',s.variant||'std',[['std','Last afloat'],['teams','Teams'],['solo','Solo'],['easysolo','Short solo']],'What to win')}<p>${GOAL[s.variant||'std']}</p></section>
+  return sheet('Other ways to play',`<section><h2>What to win</h2>${ch('data-a="var"',s.variant||'std',[['std','Last afloat'],['teams','Teams'],['solo','Solo'],['easysolo','Short solo']].filter(v=>!PRINTED_ONLY||v[0]!=='easysolo'),'What to win')}<p>${GOAL[s.variant||'std']}</p></section>
    ${isHost()?'':`<section><h2>People at this screen</h2>${steps('data-a="ppl"',ppl,0,n,ppl===0?'Watch only':ppl===1?'Just me':`${ppl} people`)}<p>${ppl>1?'Hands stay hidden while you pass the device.':ppl?'The computers play every other junk.':'The computers play each other.'}</p></section>`}
-   ${solo?'':`<section><h2>Leviathans</h2>${ch('data-a="levs"',lev,[['full','Six'],['calm','Three'],['none','None']],'Leviathans')}<p>${LV[lev]}</p></section>`}
+   ${solo?'':`<section><h2>Leviathans</h2>${ch('data-a="levs"',lev,[['full','Six'],['calm','Three'],['none','None']].filter(v=>!PRINTED_ONLY||v[0]!=='calm'),'Leviathans')}<p>${LV[lev]}</p></section>`}
    <section><h2>Your sail</h2><div class="cols" role="radiogroup" aria-label="Your sail">${COL.map((c,k)=>`<button type="button" role="radio" aria-checked="${k===s.seats[0].col}" aria-label="${c.name}" data-a="mycol" data-v="${k}"><img alt="" src="${junkURL(k,{uid:'c'+k})}"></button>`).join('')}</div></section>`,'quick',bt('Done','data-pg="quick"',{go:1}))}
 function friendsHTML(){return sheet('Play with friends',`<section class="net"><div id="netblock">${onlineInner()}</div></section><section><p>Sitting together? Share this screen: Play, then Other ways to play.</p></section>`,'home',isHost()?bt('Choose the game','data-pg="quick"',{go:1}):'')}
 function renderStart(){const el=$('#start');UI.setup=UI.setup||defaultSetup();const p=UI.page;el.dataset.page=p;if(p!=='journey')el.classList.remove('jr');
@@ -8157,7 +8171,7 @@ function begin(stage){const riv=stage<3?[WICK]:[WICK,SABEL],s=defaultSetup();s.m
   UI.curTurn=0;kitSync();render();store();schedule()}
 // stage 2: three leviathans come up, never next to a junk. The race of stage 1 goes on when both junks are still afloat
 function rise(){G.opts.noMon=false;G.mgone=G.mgone.filter(x=>x>9);G.mdeck=[];const ids=[0,3,6,1,4,2,5,7,8,9],free=[];
-  for(let y=0;y<6;y++)for(let x=0;x<6;x++)if(!cellAt(G,x,y)&&G.ships.every(s=>s.x==null||Math.abs(s.x-x)+Math.abs(s.y-y)>2&&(!s.on||Math.abs(s.on[0]-x)+Math.abs(s.on[1]-y)>2)))free.push([x,y]);
+  for(let y=1;y<6;y++)for(let x=1;x<6;x++)if(!cellAt(G,x,y)&&G.ships.every(s=>s.x==null||Math.abs(s.x-x)+Math.abs(s.y-y)>2&&(!s.on||Math.abs(s.on[0]-x)+Math.abs(s.on[1]-y)>2)))free.push([x,y]);
   G.mons=[];for(const id of ids){const k=free.findIndex(q=>G.mons.every(m=>Math.abs(m.x-q[0])+Math.abs(m.y-q[1])>2));if(G.mons.length<3&&k>=0){const q=free[k];G.mons.push({id,k:'L',x:q[0],y:q[1],r:id%4})}else G.mdeck.push(id)}
   if(G.mons.length<3)G.refill=true}
 function go(){const s=saved();if(!s){begin(1);return}
@@ -8369,6 +8383,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       hints: ['Keep your junk away from the leviathans and the edge.', { say: 'Pick a tile that pushes Cobalt toward the edge or a leviathan.', target: function () { return T(0); } }],
       debrief: 'Last junk afloat: you won the lantern.' }
   ];
+  if (PRINTED_ONLY) lessons = lessons.filter(function (s) { return ['cannon', 'gate', 'wave'].indexOf(s.id) < 0; });   // pieces not in the game yet
   lessons.forEach(function (s) { s.moves = function () { return L.n; }; });
   // ---- hooks while a lesson runs: scripted dice, scripted rival, nothing saved over the player's real game
   function hook() {
@@ -8554,7 +8569,7 @@ const PAGES=()=>{const W=both(),names=W.map(x=>`the [[${x[0]==='wave'?'wave':'ma
  {id:'setup',title:'Setting up',blocks:[
   ['row',HP.tile,'Three tiles each','From a pile of 56 currents.'],
   ['table',[['Captains','Leviathans'],['2 to 4','6'],['5 or 6','5'],['7 or 8','4']]],
-  ['row',HP.dice,'Where they rise','Gold die is the column, blue die the row. Column 7 and row 7 have no number. A taken square is rolled again.'],
+  ['row',HP.dice,'Where they rise','Gold die is the column, blue die the row, counted from the bottom. 1 to 6 mean the 2nd, 3rd, 4th, 4th, 5th and 6th. The outer ring is never rolled. A taken square is rolled again.'],
   ['row',HP.mark,'Start marks','All junks take a mark before the first tile. A new game starts with the first captain.'],
   ['line','If a leviathan blocks your start, you may move to another mark on that edge.']],size:[64,64]},
  {id:'interrupt',on:on('cannon','rift'),title:[C&&'Deck Cannon',R&&'Rift Gate'].filter(Boolean).join(' and '),blocks:[
@@ -8579,21 +8594,20 @@ const PAGES=()=>{const W=both(),names=W.map(x=>`the [[${x[0]==='wave'?'wave':'ma
  {id:'modes',title:'Other ways to play',blocks:[
   ['row',J(2),'Teams','4, 6 or 8 captains in two teams, every other seat. You may lay a tile for a teammate. The last team afloat wins.'],
   ['row',J(3),'Solo','Six leviathans. Outlast all ten. The top bar shows how many are still to rise.'],
-  ['row',J(4),'Easy solo','Destroyed tiles are thrown away. Four leviathans. Stay afloat 24 turns, or through the whole pile.'],
-  ['line','<b>Calm sea:</b> only three leviathans at the start. <b>None:</b> no leviathans.']]},
+  ...(PRINTED_ONLY?[]:[['row',J(4),'Easy solo','Destroyed tiles are thrown away. Four leviathans. Stay afloat 24 turns, or through the whole pile.'],
+  ['line','<b>Calm sea:</b> only three leviathans at the start.']]),
+  ['line','<b>None:</b> no leviathans.']]},
  {id:'keys',title:'Taps and keys',blocks:[
   ['table',[['To do this','Use'],['Choose a tile','Tap it, or 1 2 3'],['Turn it','Turn buttons, R or Q'],['Lay it','Place, or Enter'],['Start','Tap a gold mark'],['Close a popup','Esc']]],
   ['line','<b>Hint</b> explains a danger. It never picks your tile.']]},
  {id:'about',title:'About this version',blocks:[
-  ['line','Every tile, piece and rule of the box and its expansion is in. Names, pictures and texts are ours.'],
-  ['line','No public list shows which 21 of the 35 currents come twice, or how the arrows lie on the leviathans. Both are our own spread.'],
-  ['line','Calm sea and None are choices we added.'+(W.length?` The ${plain} ${W.length>1?'count':'counts'} toward the leviathans at the start.`:'')]]},
+  ['line','The base box is in: the chart and its numbers, the currents and how many of each, the ten leviathan tiles. Names, pictures and texts are ours.'],
+  ['line','Two of the 56 currents could not be read. We take them to be two copies of the one pattern not seen.'],
+  ['line','Not in the game yet: the Deepwater Perils box. See Boxes and cards.']]},
  {id:'guess',title:'Our own choices',blocks:[
   ['line','Where the published rules did not say, we chose.'],
-  ['line','The chart is 7 by 7. The dice numbers run over columns and rows 1 to 6.'],
   ['line','Head on wakes sink both junks.'],
-  ['line','Easy solo starts with four leviathans and ends after 24 turns, because the dice squares cannot hold the whole pile.'],
-  ...when('wave',['line','The Rogue Wave rises to strength 3, then 4.'])]}]};
+  ['line','Teams are 4, 6 or 8 captains.']]}]};
 GXR.init({key:'tidewake',title:'How to play',pages:PAGES,drawer:'rulesd',onClose:()=>schedule(),
   colors:{paper:'#fbf6e8',ink:'#10262d',soft:'#3c545b',line:'#d9ceb2',head:'#0f3f49',headInk:'#fff3d6',go:'#e3b24b',goInk:'#10262d',tile:'#b4d8cf'}});
 })();
@@ -8665,9 +8679,9 @@ const BXP = (() => {
   function card(id) {
     const [t, v] = id.split(':'), n = +v;
     if (t === 'w') return { n: 'Current ' + (n + 1), ty: 'Wake tile', pic: img(TWKit.cardURL(BASE_PATHS[n], { uid: 'bx' + n, size: 160 })), x: 'Four wake lines on one tile. Lay it on the square in front of your junk, turned any of four ways; your junk rides the line it enters. You may not lay it so that it sinks you, loops forever, or puts two junks on one wake going the same way, unless every tile does.' };
-    if (t === 'l') { const L = LEV[n]; return { n: L.nm, ty: 'Leviathan, moves in order ' + L.order + (L.gold ? ', gold arrow wins a tie' : ''), pic: img(TWKit.leviathanURL(levArrows(n), { id: n, uid: 'bxl' + n, size: 160 })), x: 'It rolls one die when the leviathans wake and does what that number says. A junk in its square sinks.', y: L.arr.map((a, i) => ['Die ' + (i + 1), a === 'R' ? (L.rd > 0 ? 'turn clockwise' : 'turn anticlockwise') : 'swim ' + ARR_TXT[a]]).concat([['Die 6', 'it stays, and a new leviathan rises']]) }; }
+    if (t === 'l') { const L = LEV[n]; return { n: L.nm, ty: 'Leviathan, moves in order ' + L.order + (L.gold ? ', gold: moves before blue' : ', blue'), pic: img(TWKit.leviathanURL(levArrows(n), { id: n, uid: 'bxl' + n, size: 160 })), x: 'It rolls one die when the leviathans wake and does what that number says. A junk in its square sinks.', y: L.arr.map((a, i) => ['Die ' + (i + 1), a === 'R' ? (L.rd > 0 ? 'turn clockwise' : 'turn counterclockwise') : 'swim ' + ARR_TXT[a]]).concat([['Die 6', 'it stays, and a new leviathan rises']]) }; }
     if (t === 's') return { n: COL[n].name + ' junk', ty: 'Ship', pic: img(junkURL(n, { uid: 'bx' + n }, 160)), x: 'One captain, one junk. You never steer it: you lay current tiles and the wake lines carry it. The last junk afloat wins. A junk sinks off the edge, in a leviathan square, or when two junks meet on one wake.' };
-    if (t === 'b') return { n: 'The sea chart', ty: 'Game board, ' + n + ' by ' + n + ' squares', pic: img(boardPic()), x: 'The dice number columns and rows 1 to 6, so no leviathan rises in column 7 or row 7. Junks sail every square. The gold marks on the edge are where junks start.' };
+    if (t === 'b') return { n: 'The sea chart', ty: 'Game board, ' + n + ' by ' + n + ' squares', pic: img(boardPic()), x: 'Die 1 to 6 names the 2nd, 3rd, 4th, 4th, 5th and 6th column, and the same rows counted from the bottom, so no leviathan rises on the outer ring. Junks sail every square. The gold marks on the edge are where junks start.' };
     if (t === 'd') return { n: v === 'g' ? 'Gold die' : 'Blue die', ty: 'Die', pic: dieHTML(5, v), x: (v === 'g' ? 'Gives the column.' : 'Gives the row.') + ' Roll both at the start of your turn: a total of 6, 7 or 8 wakes the leviathans. Together they pick the square where a leviathan rises.' };
     if (t === 'g') return { n: GATE_NAME, ty: 'Special current, in the current pile', pic: gateArt(), x: 'Play it instead of a current, or to escape a sinking. It stays on its square for the whole game. Junks and leviathans that touch it go to a square rolled on the dice. On a current, choose a wake and a direction; on an empty square, lay a current from your hand first.' };
     if (t === 'r') return { n: WAVE_NAME, ty: 'In the leviathan pile', pic: expArt('wave'), x: 'It sweeps the whole row or column across its heading. A junk in its line rolls one die and must reach the strength, or it capsizes: 2 when new, 3 after one or two moves, 4 later. It moves one square each round, spares the tiles, and is gone when it leaves the chart.' };
@@ -8676,8 +8690,10 @@ const BXP = (() => {
     return { n: CANNON_NAME, ty: 'In the current pile', pic: cannonArt(), x: 'Fire it when a leviathan is about to sink you, even out of turn. Or, instead of a tile, shoot one beside your junk\'s tile or its front square. It goes to the bottom of its pile. You may show a new cannon and draw again. Hold two at most.' };
   }
   const box = (b, name, d, k, book, o) => Object.assign({ b, n: name, d, k, book, what: 'pieces', groups: () => GR[b]() }, o);
-  const B = [box('base', 'Base box', 'The sea chart, the wake tiles, leviathans, junks and dice.', null, 77, { inT: 'always in the game', p: 'Which of the 35 currents come twice, and the arrows on the leviathans, are not public: the spread and the arrows are our own.' }),
-    box('x1', 'Deepwater Perils', 'Rift Gate, Rogue Wave, Maelstrom and five deck cannons.', ['cannon', 'rift', 'wave', 'maelstrom'], 9, { p: 'Each piece also has its own switch under Play. The arrows on the wave and maelstrom tiles are our own.' })];
+  const later = (b, name, d, p) => box(b, name, d, null, 0, { groups: () => [], say: 'Not in the game yet', inL: 'not yet', inT: 'not in the game yet', p });
+  const B = [box('base', 'Base box', 'The sea chart, the wake tiles, leviathans, junks and dice.', null, 77, { inT: 'always in the game', p: 'Board numbers, leviathan arrows and doubled currents are as printed. Two of the 56 currents could not be read: we use two copies of the one pattern not seen. Leviathan names are ours.' }),
+    ...(PRINTED_ONLY ? [later('x1', 'Deepwater Perils', 'Not in the game yet.', 'Rogue Wave, Maelstrom, Rift Gate and five deck cannons. The printed arrows of the wave and whirlpool tiles could not be found.')]
+      : [box('x1', 'Deepwater Perils', 'Rift Gate, Rogue Wave, Maelstrom and five deck cannons.', ['cannon', 'rift', 'wave', 'maelstrom'], 9, { p: 'Each piece also has its own switch under Play. The arrows on the wave and maelstrom tiles are our own.' })])];
   return GXBOX({ boxes: B, card, get: k => !!setup().exp[k], put: (k, v) => { setup().exp[k] = v ? 1 : 0; }, save: () => lsSet('tw_setup', setup()), title: () => !$('#start').hidden, render: () => { if (!$('#start').hidden) renderStart(); }, play: () => goPage('quick') });
 })();
 
@@ -8723,7 +8739,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '31fdaa503d75a6527eda2faebcd9aa97', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'd413a3fa8c544a32a222908baddf23d9', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
