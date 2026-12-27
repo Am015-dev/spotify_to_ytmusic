@@ -354,7 +354,9 @@ function restart(G, p) {
 }
 
 // ---------- moves ----------
-const L = (o, label) => { o.label = label; return o; };
+const CHIPCOL = { Fizzpod: 'white', Marrow: 'orange', Mossback: 'green', 'Wren Feather': 'blue', 'Scarlet Cap': 'red', Sunroot: 'yellow', 'Dusk Sigh': 'purple', 'Cinder Moth': 'black', Moonbell: 'teal' };
+const withColours = t => t.replace(/\b(Fizzpod|Marrow|Mossback|Wren Feather|Scarlet Cap|Sunroot|Dusk Sigh|Cinder Moth|Moonbell)s?\b(?! \()/g, (m, n) => m + ' (' + CHIPCOL[n] + ')');
+const L = (o, label) => { o.label = withColours(label === 'Keep the penny' ? label + ' (' + D.X2.penny + ' points at the end)' : label); return o; };
 function buyList(G, p, coins) {
   const items = [];
   for (const c of shopColors(G)) {
@@ -831,8 +833,8 @@ function tuneOn(G, p) {
     placeChip(G, p, c, 'tune'); if (p.side.length > n && !p.q) ask(G, p, 'side', { id: c.i });
   }
 }
-const glassText = x => ({ rat: 'rat stone 1 further tomorrow', ruby: 'a ruby', ruby3: '3 rubies', O1: 'a Marrow 1', R1: 'a Scarlet Cap 1', flask: 'a full flask', drop2: '2 droplet steps', die2: 'roll the die twice', die4: 'roll the die 4 times', up2: 'a 1 becomes a 2', up4: 'a 1 becomes a 4', vp1: '1 point', vp2: '2 points' })[x];
-function glassLine(id, n) { const g = PAT[id].glass[n].split(' ').filter(Boolean), t = g.map(x => x[0] === 'n' ? (id === 'tooth' ? x.slice(1) + ' coins for a chip' : x.slice(1) + (x === 'n1' ? ' chip' : ' chips')) : glassText(x)); return t.join(' and ') || 'no prize'; }
+const glassText = x => ({ rat: 'start 1 space further tomorrow (rat stone)', ruby: 'a ruby', ruby3: '3 rubies', O1: 'a Marrow 1', R1: 'a Scarlet Cap 1', flask: 'a full flask', drop2: '2 droplet steps', die2: 'roll the die twice', die4: 'roll the die 4 times', up2: 'a 1 becomes a 2', up4: 'a 1 becomes a 4', vp1: '1 point', vp2: '2 points' })[x];
+function glassLine(id, n) { const g = PAT[id].glass[n].split(' ').filter(Boolean), t = g.map(x => x[0] === 'n' ? (id === 'tooth' ? x.slice(1) + ' coins for a chip' : id === 'tune' ? 'draw ' + x.slice(1) + ' more chip' + (x === 'n1' ? '' : 's') + ', no explosion' : id === 'jitters' ? 'tomorrow, ' + x.slice(1) + ' chip' + (x === 'n1' ? '' : 's') + ' laid out first' : x.slice(1) + (x === 'n1' ? ' chip' : ' chips')) : glassText(x)); return t.join(' and ') || 'no prize'; }
 function stillMoves(G, p, q, out) {
   const d = q.d;
   switch (q.h) {
