@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-27",
+  "game": "crown-city-smash",
+  "title": "Eight more monsters",
+  "items": [
+   "New: the mask box with its 18 challenge cards, as printed",
+   "New: 14 origin cards and four later single cards",
+   "The question about stealing a roll is easier to read",
+   "Eight new monsters, each with its own eight powers as printed",
+   "Two older powers corrected, and every new card has a picture",
+   "Last time: the mask box with 18 challenge cards"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "wildhaven",
   "title": "Five plots and the Sea Wing",
   "items": [
@@ -55,17 +69,6 @@
    "Twenty legends in two sets, allotments, a founder, more powers and finds",
    "Each has its own switch under Boxes and cards",
    "On the phone your city is no longer cut off"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "crown-city-smash",
-  "title": "Masks and challenges",
-  "items": [
-   "New: the mask box with its 18 challenge cards, as printed",
-   "New: 14 origin cards and four later single cards",
-   "The question about stealing a roll is easier to read"
   ],
   "check": ""
  },
