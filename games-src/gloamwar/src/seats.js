@@ -3,8 +3,9 @@
 var SEATS = {};
 SEATS.NAT = { D1: ['au', 'gr'], D2: ['va', 'hl', 'df'], G1: ['pt'], G2: ['cv', 'sh'] };
 SEATS.names = function (l) { l = l.map(function (n) { return NATIONS[n].short; }); return l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0]; };
-SEATS.all = function () { var x = {}; Object.keys(XBOX).forEach(function (k) { x[k] = 1; (XBOX[k].opts || []).forEach(function (q) { if (!q.fun && !q.off) x[q.k] = 1; }); }); return x; };   // the joke cards never join by themselves
-SEATS.opt = function () { var o = ls('gw-table') || {}; var mp = o.mp === 3 || o.mp === 4 ? o.mp : 0, own = o.v === 2 && !!o.x; return { mp: mp, seat: o.seat || 'D1', own: own, x: own ? o.x : SEATS.std(mp) }; };   // an "off" from before v 2 was only the old default
+SEATS.all = function () { var x = {}; SEATS.offered().forEach(function (k) { x[k] = 1; (XBOX[k].opts || []).forEach(function (q) { if (!q.fun && !q.off) x[q.k] = 1; }); }); return x; };   // the joke cards never join by themselves
+SEATS.offered = function () { return Object.keys(XBOX).filter(function (k) { return !XBOX[k].soon; }); };   // a box with something invented in it is not offered
+SEATS.opt = function () { var o = ls('gw-table') || {}; var mp = o.mp === 3 || o.mp === 4 ? o.mp : 0, own = o.v === 2 && !!o.x; var x = own ? o.x : SEATS.std(mp); Object.keys(XBOX).forEach(function (k) { if (XBOX[k].soon) delete x[k]; }); return { mp: mp, seat: o.seat || 'D1', own: own, x: x }; };   // an "off" from before v 2 was only the old default
 SEATS.std = function (mp) { var x = SEATS.all(); if (mp === 3) { delete x.smithy; delete x.towns; } return x; };   // what is on until I choose: with three players the smithy gives the Empire 8 wars of 10 (200 played), without it 7, as in the base box
 SEATS.boxes = function (x) { return Object.keys(XBOX).filter(function (k) { return x[k]; }).map(function (k) { return XBOX[k].n; }); };
 SEATS.with = function () { var n = SEATS.boxes(SEATS.opt().x).length; return n ? 'with ' + n + ' extra' + (n > 1 ? 's' : '') : 'base box only'; };
@@ -23,7 +24,7 @@ SEATS.open = function () {
   var h = '<div class="scard dkwin sttab"><h3>Players and boxes</h3><p><b>' + SEATS.with().replace(/^./, function (c) { return c.toUpperCase(); }) + (SEATS.boxes(o.x).length ? ':</b> ' + SEATS.boxes(o.x).join(', ') + '.' : '.</b>') + '</p><p>For the full war. The computer plays the other places.</p><div class="strow">' + [2, 3, 4].map(function (n) { return bt('n', n, (o.mp || 2) === n, n + ' players', ''); }).join('') + '</div>';
   if (o.mp) h += '<h4>Your place</h4><div class="strow two">' + seats.map(function (s) { return bt('s', s, o.seat === s, s === 'D1' && three ? 'The Empire' : MPNAMES[s], three && s === 'D1' ? 'All five nations' : SEATS.names(SEATS.NAT[s])); }).join('') + '</div>';
   var on = SEATS.boxes(o.x), fun = [], same = Object.keys(SEATS.all()).every(function (k) { return o.x[k]; });
-  h += '<h4>Boxes</h4><div class="strow two">' + bt('a', 'none', !on.length, 'Base box only', '') + bt('a', 'all', same, 'All extras', '') + '</div><div class="strow two">' + Object.keys(XBOX).map(function (k) { var b = XBOX[k]; return bt('x', k, o.x[k], b.n, b.line || ''); }).join('')
+  h += '<h4>Boxes</h4><div class="strow two">' + bt('a', 'none', !on.length, 'Base box only', '') + bt('a', 'all', same, 'All extras', '') + '</div><div class="strow two">' + SEATS.offered().map(function (k) { var b = XBOX[k]; return bt('x', k, o.x[k], b.n, b.line || ''); }).join('')
     + Object.keys(XBOX).map(function (k) { return (XBOX[k].opts || []).map(function (q) { if (q.fun) { fun.push(bt('x', q.k, o.x[q.k], q.n, q.line)); return ''; } return o.x[k] ? bt('x', q.k, o.x[q.k], q.n, q.line) : ''; }).join(''); }).join('') + '</div><h4>For a laugh</h4><div class="strow two">' + fun.join('') + '</div>' + (three && !o.x.smithy ? '<p>The fallen smithy is off with 3 players: it makes the Empire too strong.</p>' : '') + '<button type="button" class="phdo" id="stGo">Done</button></div>';
   T2.zoom(h, null); var z = document.getElementById('t2zoom');
   z.querySelectorAll('.stb').forEach(function (b) { b.onclick = function (e) {
@@ -61,7 +62,7 @@ SEATS.PAGES = [
     ['heading', 'Mixed armies'], ['line', 'More units lead, then more elites, then the leading player. Only he attacks and plays battle cards. The other may march his own troops out.'],
     ['line', 'With the Hierophant in play, elites of the Corsairs lead too.'], ['heading', 'Three players'], ['line', 'One player leads the whole Empire. He never uses the same nation, or the same mixed army, twice in a row.'],
     ['heading', 'Who has won?'], ['line', 'Of the Court: points taken minus own points lost. Of the Empire: who lost fewer points.']] }];
-SEATS.pages = function () { return SEATS.PAGES.concat(Object.keys(XBOX).reduce(function (l, k) { return l.concat(XBOX[k].pages || []); }, [])); };
+SEATS.pages = function () { return SEATS.PAGES.concat(SEATS.offered().reduce(function (l, k) { return l.concat(XBOX[k].pages || []); }, [])); };
 XBOX.smithy.pages = [{ id: 'box-smithy', title: 'Box: The fallen smithy', blocks: [
   ['line', 'The Night Court took ' + REG.hammerdeep.n + ' long ago. Everything else is as in the war you know.'], ['heading', 'The map'],
   ['line', '<b>' + REG.hammerdeep.n + '</b> is a stronghold of the Throne: 2 points for the Empire, none for the Court.'], ['line', '<b>' + REG.brightwater.n + '</b> is a fortification without a nation. <b>' + REG.ironreach.n + '</b> is a city of the Smiths.'],

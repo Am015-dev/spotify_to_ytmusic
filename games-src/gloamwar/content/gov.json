@@ -1,0 +1,364 @@
+{
+ "governors": [
+  {
+   "name": "Anthimos, Abbot of Dendropolis",
+   "nation": "gr",
+   "level": 2,
+   "leadership": 1,
+   "strength": 4,
+   "dieFaceOfSecondGift": "C",
+   "does": "At war, at home: a Levy die turns a skutatos of the monks beside him into a cataphract. Governor's die, Envoy: the relic walks and the Watch rolls 1 lower, or heroes walk 1 farther.",
+   "source": "photo"
+  },
+  {
+   "name": "Petros of Sideros",
+   "nation": "df",
+   "level": 1,
+   "leadership": 1,
+   "strength": 4,
+   "dieFaceOfSecondGift": "M",
+   "does": "At war, at home: a Levy die turns a skutatos of the smiths beside him into a cataphract. Governor's die, Levy, at war: 1 skutatos or cataphract beside him, also in a siege, then 1 skutatos or strategos in another free place of the smiths.",
+   "source": "photo"
+  },
+  {
+   "name": "Nikephoros the Regent",
+   "nation": "au",
+   "level": 1,
+   "leadership": 1,
+   "strength": 3,
+   "dieFaceOfSecondGift": "E",
+   "does": "At war, at home: a Levy die turns a skutatos of the city beside him into a cataphract. Governor's die, Decree, at home: after drawing or playing a card draw one more.",
+   "source": "photo"
+  },
+  {
+   "name": "Andronikos of Hydrea",
+   "nation": "hl",
+   "level": 1,
+   "leadership": 1,
+   "strength": 2,
+   "dieFaceOfSecondGift": "M",
+   "does": "Once a battle, with a unit of Anatol: give up your card's effect, the Court's card is cancelled. Governor's die, Levy, at war: 1 skutatos or strategos in each of two free places of Anatol, and 1 beside him.",
+   "source": "photo"
+  },
+  {
+   "name": "Romanos of Agrinia",
+   "nation": "va",
+   "level": 2,
+   "leadership": 1,
+   "strength": 3,
+   "dieFaceOfSecondGift": "M",
+   "does": "Leadership 3 in the first round of a battle. Governor's die, Levy, at war: 1 skutatos or strategos in each of two free places of the Thrakans, and 1 beside him.",
+   "source": "photo"
+  }
+ ],
+ "warlords": [
+  {
+   "name": "The Night Wing, warlord of the Throne",
+   "level": 3,
+   "leadership": 1,
+   "does": "Walks 3. Brings the governor's die. In battle, before the cards are shown, give up your card's effect: he does not lead, +1 to your roll again. With Black Cloud the Empire's card is cancelled too.",
+   "source": "photo"
+  },
+  {
+   "name": "The Red Scorpion, warlord of the Corsairs",
+   "level": 2,
+   "leadership": 2,
+   "does": "Walks 2. Brings the governor's die. In battle, before the cards are shown, give up your card's effect: take 1 hit, +1 to your roll. +2 with No Rest.",
+   "source": "photo"
+  },
+  {
+   "name": "Drakos the Runner, warlord of the Cult",
+   "level": 2,
+   "leadership": 1,
+   "does": "When the Thrakans are at war or the relic is revealed. Walks 2. Brings the governor's die. Beside the relic or next to it: +1 on the Watch's rolls again. In battle give up your card's effect: +1 to every die of both armies; with Nobody Gives Way only to yours.",
+   "source": "photo"
+  }
+ ],
+ "cards": [
+  {
+   "id": "xgov-dc30",
+   "name": "Help in the Hour of Need",
+   "deck": "DC",
+   "die": "C",
+   "replaces": null,
+   "effect": "Move any of your companions on the map. Then wake one governor beside whom one of them stands.",
+   "battle": {
+    "name": "The Queen's Banner",
+    "at": 4,
+    "effect": "With the crowned Queen: she does not lead, the Court has no re-roll."
+   },
+   "sign": null,
+   "source": "photo"
+  },
+  {
+   "id": "xgov-dc23",
+   "name": "The House of the Regents",
+   "deck": "DC",
+   "die": "C",
+   "replaces": "dc23",
+   "effect": "With Leon in the land of the Golden City: raise 1 Golden City unit where he stands, or one hidden tile on the governor of Chrysopolis goes back. Then draw 2 strategy cards.",
+   "battle": {
+    "name": "Shoulder to Shoulder",
+    "at": 3,
+    "effect": "1 Court die less for each companion here, at least 1 stays."
+   },
+   "sign": "au",
+   "source": "photo"
+  },
+  {
+   "id": "xgov-dc25",
+   "name": "Not So Dark Here",
+   "deck": "DC",
+   "die": "C",
+   "replaces": null,
+   "effect": "One Empire nation steps toward war. Then look at the tiles on a governor who is not lost and put one back in the cup.",
+   "battle": {
+    "name": "Like One of the Old",
+    "at": 2,
+    "effect": "With an awake governor: first strike, 1 die per his leadership, 3+ hits."
+   },
+   "sign": null,
+   "source": "photo"
+  },
+  {
+   "id": "xgov-ds25",
+   "name": "Ever at Your Side",
+   "deck": "DS",
+   "die": "M",
+   "replaces": null,
+   "effect": "Choose a governor who is not lost: raise 1 unit of his nation where he stands. Then one hidden tile on him, by chance, goes back.",
+   "battle": {
+    "name": "Hope Yet",
+    "at": 4,
+    "effect": "With a governor who is not lost: he wakes where he stands, +1 to your re-roll."
+   },
+   "sign": null,
+   "source": "photo"
+  },
+  {
+   "id": "xgov-ds26",
+   "name": "Folk from the Hamlets",
+   "deck": "DS",
+   "die": "M",
+   "replaces": null,
+   "effect": "Raise 1 skutatos or strategos for each of four Empire nations, each in a free town or stronghold of its own.",
+   "battle": {
+    "name": "Hope Yet",
+    "at": 4,
+    "effect": "With a governor who is not lost: he wakes where he stands, +1 to your re-roll."
+   },
+   "sign": null,
+   "source": "photo"
+  },
+  {
+   "id": "xgov-ds19",
+   "name": "Men of Hydrea",
+   "deck": "DS",
+   "die": "M",
+   "replaces": "ds19",
+   "effect": "If the governor of Anatol is lost, remove him. Otherwise raise 2 Anatol skutatoi in Hydrea or take one hidden tile off him, then draw a strategy card.",
+   "battle": {
+    "name": "Locked Shields",
+    "at": 6,
+    "effect": "2 or more hits on you: 1 less."
+   },
+   "sign": "va",
+   "source": "photo"
+  },
+  {
+   "id": "xgov-ds22",
+   "name": "The Armourers' Guard",
+   "deck": "DS",
+   "die": "M",
+   "replaces": "ds22",
+   "effect": "If the governor of Sideros is lost, remove him. Otherwise raise 1 Smiths unit and 1 strategos there or take one hidden tile off him, then draw a strategy card.",
+   "battle": {
+    "name": "Cheer the Line",
+    "at": 3,
+    "effect": "With a cataphract: +1 to your roll."
+   },
+   "sign": "va",
+   "source": "photo"
+  },
+  {
+   "id": "xgov-ds16",
+   "name": "Thrakan Horsemen",
+   "deck": "DS",
+   "die": "M",
+   "replaces": "ds16",
+   "effect": "If the governor of Agrinia is lost, remove him. Otherwise raise 1 Thrakans unit and 1 strategos in Agrinia or by a companion among the Thrakans, or take one hidden tile off him, then draw a strategy card.",
+   "battle": {
+    "name": "Sun in Their Eyes",
+    "at": 3,
+    "effect": "3 Court dice at most."
+   },
+   "sign": "va",
+   "source": "photo"
+  },
+  {
+   "id": "xgov-ds24",
+   "name": "Bowmen of Dendropolis",
+   "deck": "DS",
+   "die": "M",
+   "replaces": "ds24",
+   "effect": "If the Abbot is lost, remove him. Otherwise raise 1 Monks unit in Dendropolis or take one hidden tile off him, then draw a strategy card.",
+   "battle": {
+    "name": "Cheer the Line",
+    "at": 3,
+    "effect": "With a cataphract: +1 to your roll."
+   },
+   "sign": "au",
+   "source": "photo"
+  },
+  {
+   "id": "xgov-ds08",
+   "name": "Wise Counsel",
+   "deck": "DS",
+   "die": "M",
+   "replaces": "ds08",
+   "effect": "Wake one Empire nation and move it a step toward war. Or look at the tiles on a governor who is not lost and put one back in the cup.",
+   "battle": {
+    "name": "They Fight Each Other",
+    "at": 4,
+    "effect": "Each 1 of the Court's roll hits the Court, without a re-roll."
+   },
+   "sign": null,
+   "source": "photo"
+  },
+  {
+   "id": "xgov-gc25",
+   "name": "A Cold Welcome",
+   "deck": "GC",
+   "die": "C",
+   "replaces": null,
+   "effect": "Stays on the table: no tile leaves a governor, and he wakes only when his nation is at war. The Empire ends it with an Any die, or an Envoy die when a companion stands beside a governor who is not lost.",
+   "battle": {
+    "name": "Servant of the Dark",
+    "at": 3,
+    "effect": "A champion does not lead: 1 Empire die less for each point, at least 1 stays."
+   },
+   "sign": null,
+   "source": "photo"
+  },
+  {
+   "id": "xgov-gc26",
+   "name": "The West Has Failed",
+   "deck": "GC",
+   "die": "C",
+   "replaces": null,
+   "effect": "Try to corrupt a governor in or next to a region with Lamp Wraiths. No die leaves the watch box for it.",
+   "battle": {
+    "name": "This Battle Is Vain",
+    "at": 1,
+    "effect": "Rest up to 5 Wraith leadership: the Empire's leadership is as much lower."
+   },
+   "sign": null,
+   "source": "photo"
+  },
+  {
+   "id": "xgov-gs25",
+   "name": "The Lamp of the Capital Burns",
+   "deck": "GS",
+   "die": "M",
+   "replaces": null,
+   "effect": "Stays on the table: once a round a Levy die of the Court may be used as a Decree die. The Empire ends it with an Any die, or with any die and one Lamp.",
+   "battle": {
+    "name": "The Lamp Waxes",
+    "at": 3,
+    "effect": "Defender beside a governor: +1 to all dice of both armies; if he is lost, only to yours."
+   },
+   "sign": "pt",
+   "source": "photo"
+  },
+  {
+   "id": "xgov-gs26",
+   "name": "The Work of the Court",
+   "deck": "GS",
+   "die": "A",
+   "replaces": null,
+   "effect": "Choose a region with a governor and an Empire army: 3 dice, each 5+ hits, 4+ if he is lost.",
+   "battle": {
+    "name": "The Lamp Waxes",
+    "at": 3,
+    "effect": "Defender beside a governor: +1 to all dice of both armies; if he is lost, only to yours."
+   },
+   "sign": null,
+   "source": "photo"
+  },
+  {
+   "id": "xgov-gs06",
+   "name": "Bringer of Bad News",
+   "deck": "GS",
+   "die": "M",
+   "replaces": "gs06",
+   "effect": "The Relic or a companion is in an Empire nation that is not at war: it goes 1 step back. If its governor is neither awake nor lost, lay a hidden tile on him and the Empire removes 1 unit of that nation.",
+   "battle": {
+    "name": "Drowned in Numbers",
+    "at": 7,
+    "effect": "After the losses: 1 hit if you are twice their number."
+   },
+   "sign": null,
+   "source": "photo"
+  },
+  {
+   "id": "xgov-gs18",
+   "name": "A Ruler Stands Up",
+   "deck": "GS",
+   "die": "M",
+   "replaces": "gs18",
+   "effect": "With Zoe crowned or the governor of Chrysopolis awake: raise 5 Throne skutatoi and 1 Lamp Wraith in Phasma Pass, and 1 skutatos or Wraith more for each awake governor.",
+   "battle": {
+    "name": "No Rest",
+    "at": 3,
+    "effect": "First take up to 2 hits: +1 to your roll for each."
+   },
+   "sign": "pt",
+   "source": "photo"
+  },
+  {
+   "id": "xgov-gs05",
+   "name": "Threats and Sweet Words",
+   "deck": "GS",
+   "die": "M",
+   "replaces": "gs05",
+   "effect": "Stays on the table: the Empire cannot use a Levy die for a sleeping nation or to wake a governor. Ends when a governor is lost, or an Empire nation steps toward war through an attack or a companion's gift.",
+   "battle": {
+    "name": "Fire Siphons",
+    "at": 3,
+    "effect": "With Lamp Cult troops, defender behind walls: +1 to your roll."
+   },
+   "sign": null,
+   "source": "photo"
+  },
+  {
+   "id": "xgov-gs03",
+   "name": "The Regent Despairs",
+   "deck": "GS",
+   "die": "A",
+   "replaces": "gs03",
+   "effect": "While the governor of Chrysopolis sleeps: he cannot wake, and the Empire plays no battle card in Chrysopolis or where he stands. It ends this with an Any die, or any die if Kosmas, Leon or crowned Zoe stands beside him.",
+   "battle": {
+    "name": "Fire Siphons",
+    "at": 3,
+    "effect": "With Lamp Cult troops, defender behind walls: +1 to your roll."
+   },
+   "sign": null,
+   "source": "photo"
+  },
+  {
+   "id": "xgov-gs01",
+   "name": "The Monks Sail Away",
+   "deck": "GS",
+   "die": "A",
+   "replaces": "gs01",
+   "effect": "When you hold a stronghold of the Monks or a governor is lost: in each of the monks' strongholds not under siege, a die for each of their units (up to 5). Each 6 hits; 5+ when two governors are lost.",
+   "battle": {
+    "name": "Knives in the Mud",
+    "at": 3,
+    "effect": "Both sides: +2 to roll and re-roll."
+   },
+   "sign": null,
+   "source": "photo"
+  }
+ ]
+}

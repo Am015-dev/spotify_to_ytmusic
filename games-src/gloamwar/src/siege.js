@@ -1,6 +1,6 @@
 /* Box "siege", Towers and catapults (2026). Rules and sources: EXPANSION-RULES.md. Everything hangs on G.sg, which exists only in a war with this box.
    G.sg = {at: {region: {t: towers, c: catapults, d: despair markers}}}. In a battle: B.sg = 1, B.deed = {l: strategoi, cs: heroes who left the army for the deed, r: the last throw}. */
-XBOX.siege = { n: 'Towers and catapults', year: 2026, line: 'Engines for the Court before your walls, brave deeds for the besieged' };
+XBOX.siege = { soon: 1, n: 'Towers and catapults', year: 2026, line: 'Engines for the Court before your walls, brave deeds for the besieged' };
 var SGMAX = 6, SGDOOM = 12, SGHERE = 5, DEED = ['hit', 'hit', 'save', 'save', 'fall', ''];   // the six faces of the deed die are ours
 function sgSetup(G) { G.sg = { at: {} }; }
 function sgHere(G, r) { return G.sg && G.sg.at[r] || null; }

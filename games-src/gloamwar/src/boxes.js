@@ -9,7 +9,7 @@ function xActive(G) { var out = []; if (G && G.x) for (var k in G.x) if (G.x[k])
 // ------------------------------------------------ heroes of a box: CHARS entries with x exist only in a war with that box (G.C has the key)
 var XHERO = {};   // who comes by a Levy die: where he may stand now, or null
 XBOX.oak = { n: 'The old oak', year: 2012, line: 'A tree joins the heroes of the Empire' };
-CHARS.oak = { n: 'Drys the Old Oak', short: 'Drys', lv: 0, ld: 0, nat: null, still: 1, start: 'out', x: 'oak', icon: 'oak', guide: '', out: '+1 combat die when the defender stands in ' + REG.whisperwood.n + ', ' + REG.corvel.n + ' or among the Thrakans. The wood\'s cards roll one miss again. Walks 2 after the first of them. Wakes nobody.' };
+CHARS.oak = { n: 'Drys the Old Oak', short: 'Drys', lv: 0, ld: 0, nat: null, still: 1, start: 'out', x: 'oak', icon: 'oak', guide: '', out: '+1 combat die when the defender stands in ' + REG.whisperwood.n + ', ' + REG.corvel.n + ' or among the Thrakans. The wood\'s cards roll one miss again. Walks 2 after the first of them. Wakes nobody. With the hidden peoples: the peoples\' die brings him too, and the wood\'s march and call roll one miss again.' };
 HEROES.push('oak');
 XHERO.oak = function (G) { return isOnMap(G, 'kindled') && compOnMap(G).some(function (c) { return G.C[c] === 'whisperwood'; }) ? ['whisperwood'] : null; };
 function oakHome(r) { return r === 'whisperwood' || landOf(r) === 'va'; }   // only there he counts as a hero for cards
@@ -60,10 +60,10 @@ function deckIds(G, k) {
   var out = [];
   CARDS.forEach(function (c) {
     if (c.deck !== k) return;
-    var rep = XCARDS.some(function (x) { return x.rep === c.id && !!(G.x && G.x[x.x]); });
+    var rep = XCARDS.some(function (x) { return x.rep === c.id && !!(G.x && G.x[x.x]) && !(x.off && G.x[x.off]); });
     if (!rep) out.push(c.id);
   });
-  XCARDS.forEach(function (x) { if (x.deck === k && G.x && G.x[x.x]) out.push(x.id); });
+  XCARDS.forEach(function (x) { if (x.deck === k && G.x && G.x[x.x] && !(x.off && G.x[x.off])) out.push(x.id); });
   return out;
 }
 // a card of a box: like K() in cards.js; rep = the base card it replaces

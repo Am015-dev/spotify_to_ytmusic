@@ -216,7 +216,7 @@ function declareTargets(G) {
   return Object.keys(companyDist(G, G.F.loc, G.F.prog)).filter(function (r) { return r !== G.F.loc || G.F.prog > 0 || dawnHold(G, r) && (G.F.taint > 0 || !G.pol[REG[r].nat].a); });   // staying is a declaration too: a day of rest in a city heals again
 }
 function dawnHold(G, rid) { var s = REG[rid].set; return (s === 'city' || s === 'strong') && ownerSide(rid) === 'D' && controller(G, rid) === 'D'; }
-function declare(G, to) {
+function declare(G, to) { tableDrop(G, 'lastgates'); 
   var from0 = G.F.loc, walk0 = G.F.prog; G.F.loc = to; G.F.prog = 0; G.F.declared = true; log(G, 'D', 'The Relic is declared at ' + REG[to].n, 'company');
   if (dawnHold(G, to)) { tableDrop(G, 'sorrow'); tableDrop(G, 'crows'); wake(G, REG[to].nat, 'the Relic arrives', 'relic'); if (G.F.taint > 0) { G.F.taint--; log(G, 'D', 'Rest in ' + REG[to].n + ': corruption -1', 'heal'); } }
   ev(G, { k: 'company', rid: to }); thingWakes(G, from0, to, walk0); if (G.sp) kpPath(G, from0, to, walk0, true);
@@ -234,12 +234,12 @@ function drawTile(G) {
   if (!G.pool.length) return { v: 0, r: 0 };
   var i = Math.floor(rngNext(G) * G.pool.length), t = G.pool.splice(i, 1)[0]; G.drawn.push(t); G.stats.tiles++; return t;
 }
+function gvHuntPlus(G) { return G.gv && isOnMap(G, 'gvrun') && G.F.road < 0 && DIST[G.C.gvrun][G.F.loc] <= 1 ? 1 : 0; }   // Drakos beside the relic: +1 on every roll again
 function rerollReasons(G) {
   var rid = G.F.loc, n = [];
   if (REG[rid].set === 'strong' && controller(G, rid) === 'G') n.push('stronghold');
   if (armyAt(G, rid, 'G') || G.pp && ppWatch(G, rid)) n.push('army');
   if ((ridersAt(G, rid) > 0 || G.C.marshal === rid)) n.push('riders');
-  if (G.gv && isOnMap(G, 'gvrun') && G.F.road < 0 && DIST[G.C.gvrun][rid] <= 1) n.push('runner');
   return n;
 }
 var OWN_CAP = 2;   // hunting chapters: one own hunt counts at most this much corruption toward the goal (goal.cap overrides)
@@ -275,7 +275,7 @@ function revealTargets(G) {
   var d = companyDist(G, G.F.loc, Math.max(0, G.F.prog));
   var t = Object.keys(d).filter(function (r) { return !dawnHold(G, r); }); if (!t.length) t = [G.F.loc]; return t;
 }
-function revealCompany(G) {
+function revealCompany(G) { tableDrop(G, 'lastgates'); 
   G.F.hid = false; log(G, 'D', 'The Relic is revealed', 'reveal'); ev(G, { k: 'reveal' });
   var t = revealTargets(G);
   if (t.length === 1 || G.F.prog === 0) { placeRevealed(G, t[0]); return; }
@@ -564,7 +564,7 @@ function afterAction(G) {
   nextActor(G);
 }
 function doDie(G, s, mv) {
-  useDie(G, s, mv.i); var f = mv.as || G.dice[s][mv.i]; if (s === 'G' && mv.as === 'A' && G.dice.G[mv.i] === 'M') G.flags.turn.voice = 1; if (G.sp) kpDie(G, s, mv);
+  useDie(G, s, mv.i); var f = mv.bar ? 'E' : mv.as || G.dice[s][mv.i]; if (mv.bar) G.flags.turn.barad = 1; if (s === 'G' && mv.as === 'A' && G.dice.G[mv.i] === 'M') G.flags.turn.voice = 1; if (G.sp) kpDie(G, s, mv);
   if (G.gv && gvAct(G, s, mv, f) || G.sg && sgAct(G, mv)) { afterAction(G); return; }
   switch (mv.a) {
     case 'skip': log(G, s, 'A die is set aside', 'skip'); break;

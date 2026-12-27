@@ -66,7 +66,15 @@ function mpName(G, seat) { return seat === 'D1' && G.mp.n === 3 ? 'The Empire' :
 // ---- which seat may use the event half of a card: null = both
 function mpOps(l, f) { (l || []).forEach(function (o) { f(o); if (Array.isArray(o.q)) o.q.forEach(function (q) { mpOps(Array.isArray(q) ? q : [q], f); }); }); }
 var MPOWN = { tribes: 'cv', forge: 'pt', fleet: 'sh', gonorth: 'pt', command: 'pt' };
+// the player's sign printed on a card (au = the tree: monks and city; va = the horse; pt = the eye; cv = the fan); no sign = both
+var MPSIGN = {};
+(function () { var add = function (k, l) { l.split(' ').forEach(function (i) { MPSIGN[i] = k; }); };
+  add('au', 'ds02 ds06 ds13 ds14 ds15 ds18 ds21 ds24 xgov-dc23 xgov-ds24 xkeepers-dc28 xkeepers-ds25');
+  add('va', 'ds03 ds04 ds07 ds09 ds16 ds17 ds19 ds20 ds22 ds23 xgov-ds19 xgov-ds22 xgov-ds16 xkeepers-ds26 xsmithy-ds04 xsmithy-ds19 xsmithy-ds22');
+  add('pt', 'gc20 gc24 gs12 gs14 gs15 gs18 gs19 gs20 gs22 gs24 xgov-gs18 xgov-gs25 xkeepers-gc28 xkeepers-gc17 xkeepers-gs25 xkeepers-gs26 xsmithy-gs20 xsmithy-gs22');
+  add('cv', 'gc21 gc22 gs02 gs10 gs11 gs13 gs16 gs17 gs21'); })();
 function mpCard(G, id) {
+  if (!/^(p-|call)/.test(id)) return MPSIGN[id] ? mpSeatOf(G, MPSIGN[id]) : null;
   var c = CARD[id], t = {}, add = function (k) { var x = k && mpSeatOf(G, k); if (x) t[x] = 1; };
   mpOps(c.eff, function (o) { add(o.nat); add(o.home); add(MPOWN[o.o]); if (MPCHAR[o.c]) add(o.c); }); String(c.pre).split(':').slice(1).forEach(function (k) { if (NATIONS[k] || MPCHAR[k]) add(k); });
   var l = Object.keys(t); return l.length === 1 ? l[0] : null;

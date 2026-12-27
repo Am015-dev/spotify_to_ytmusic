@@ -60,8 +60,8 @@ function K(no, deck, type, n, cb, art, pre, eff, text, tab) {
   var id = deck.toLowerCase() + (no < 10 ? '0' : '') + no, b = CB[cb], c = { id: id, no: no, deck: deck, type: type, n: cardWords(n), pre: pre || '', eff: eff, text: cardWords(text), art: art, cb: { op: cb, t: b.t, i: b.i, text: b.text }, tab: tab || null };
   CARDS.push(c); CARD[id] = c;
 }
-var ROADTILE = ' It joins the cup on the Furnace Road.', WOOD = 'With {vael} in play and {orrin} the Kindled among the {va} or in {whisperwood}: 3 dice, each 4+ hits the Court\'s army in {corvel}. If none is left there, {vael} falls. A companion in {whisperwood}: play one more character card.';
-var WOODQ = [{ o: 'wood' }, { o: 'if', who: 'any', at: ['whisperwood'], q: [{ o: 'freecard' }] }];
+var ROADTILE = ' It joins the cup on the Furnace Road.', WOOD = 'With {orrin} the Kindled in play and a companion in {whisperwood}: 3 dice, each 4+ hits the Court\'s army in {corvel}. If no army is left there, {vael} falls. With the Kindled among the {va} or in {whisperwood}: play one more character card.';
+var WOODQ = [{ o: 'wood' }, { o: 'ifwise', q: [{ o: 'freecard' }] }];
 // ------------------------------------------------ Empire: character deck
 K(1, 'DC', 'C', 'Pilgrim Cloaks', 'shine', 'dc03', '', [{ o: 'tile', k: 'dcloak' }], 'Put aside the tile Pilgrim cloaks (0).' + ROADTILE);
 K(2, 'DC', 'C', 'The Prayer Rope', 'shine', 'dc04', '', [{ o: 'tile', k: 'drope' }], 'Put aside the tile Prayer rope (0).' + ROADTILE);
@@ -88,7 +88,7 @@ K(22, 'DC', 'C', 'The Drowned Legion', 'sudden', 'x-dc22', 'heirVa', [{ o: 'legi
 K(23, 'DC', 'C', 'The Regents\' Keys', 'brave', 'x-dc23', 'darianAu', [{ o: 'rec', hero: 'darian', nat: 'au', u: ['u'] }, { o: 'draw', d: 'DS', n: 2 }], 'With {darian} in the land of the {au}: raise 1 {au} unit where he stands. Then draw 2 strategy cards.');
 K(24, 'DC', 'C', 'Riders without Banners', 'brave', 'x-dc24', 'heirUp', [{ o: 'upgrade' }, { o: 'draw', d: 'DS', n: 2 }], 'With {kestrel} and an army: 1 of its skutatoi becomes a cataphract of the same nation. Then draw 2 strategy cards.');
 // ------------------------------------------------ Empire: strategy deck
-K(1, 'DS', 'A', 'Before the Last Gates', 'day', 'ds16', 'lastgates', [], 'Only with {kestrel} crowned or {orrin} the Kindled and an army at the gates of the Night Throne or beyond. Stays while an Empire army is there: dice that move the Relic do not go to the watch box.', 'lastgates');
+K(1, 'DS', 'A', 'Before the Last Gates', 'day', 'ds16', 'lastgates', [], 'Only with {kestrel} crowned and in an army outside the Empire\'s nations. Stays until the Relic is declared or revealed: dice that move the Relic do not go to the watch box.', 'lastgates');
 K(2, 'DS', 'A', 'The Monks\' Vigil', 'quarter', 'dc23', '', [{ o: 'pol', nat: 'gr', n: 1 }], 'The {gr} step toward war. Stays on the table: the Court cannot enter or attack {silverbough}, {lanternvale} or {sailhaven}. It ends this with any die, 1 army card and 1 character card.', 'vigil');
 K(3, 'DS', 'A', 'The Old Man of the Wold', 'ground', 'dc17', '', [{ o: 'pol', nat: 'hl', n: 1 }], '{hl} steps toward war. Stays on the table: the Court cannot enter or attack the three western regions around {thistledown}. It ends this with any die, 1 army card and 1 character card.', 'oldman');
 K(4, 'DS', 'M', 'The Book under the Mountain', 'ground', 'ds10', '', [{ o: 'charmove' }, { o: 'if', who: 'any', at: ['hammerdeep', 'westdelve'], q: [{ o: 'atwar', nat: 'df' }] }], 'Move any of your companions on the map. Then, with one in {hammerdeep} or {westdelve}: the {df} go to war at once, even asleep.');
@@ -98,7 +98,7 @@ K(7, 'DS', 'M', 'The Beacons Are Lit', 'wall', 'ds12', '', [{ o: 'charmove' }, {
 K(8, 'DS', 'M', 'Council of the Themes', 'panic', 'ds11', 'anyPol', [{ o: 'polpick' }], 'Wake one Empire nation. It steps toward war.');
 K(9, 'DS', 'M', 'The Red Pennant', 'scouts', 'ds09', 'awake:au', [{ o: 'pol', nat: 'va', n: 1 }, { o: 'rec', at: ['hallowmead'], nat: 'va', u: ['u', 'l'] }], 'When the {au} is awake: the {va} step toward war. Raise 1 {va} unit and 1 strategos in {hallowmead}.');
 K(10, 'DS', 'A', 'Relief Column', 'quarter', 'ds20', 'relief', [{ o: 'attack', relief: 1 }], 'An army attacks a Court army that besieges a stronghold next to it. For the whole battle the Court rolls 1 die less for each unit behind the walls (at least 1).');
-K(11, 'DS', 'A', 'Path of the Charcoal Burners', 'sudden', 'x-ds11', 'woses', [{ o: 'woses' }], 'With the {va} at war and an Empire army in {citadel}: an army among the {va} goes straight to {citadel}, or to a free region next to it when it is besieged.');
+K(11, 'DS', 'A', 'Path of the Charcoal Burners', 'sudden', 'x-ds11', 'woses', [{ o: 'woses' }], 'With the {va} at war: an army among the {va} goes straight to {citadel}, or to a free region next to it when the Court holds or besieges it.');
 K(12, 'DS', 'A', 'Without Sleep', 'panic', 'ds23', 'compArmyMove', [{ o: 'far', steps: 2, comp: 1 }], 'An army with a companion moves up to 2 regions. The way must be free. It picks up nobody on the way.');
 K(13, 'DS', 'M', 'The Pharion Dromons', 'charge', 'ds04', 'coast', [{ o: 'rec', coast: 1, nat: 'gr', u: ['u', 'u'] }], 'When the {gr} are at war: raise 2 of their units in one coast region with an Empire army.');
 K(14, 'DS', 'M', 'Keepers of the Golden Gate', 'charge', 'ds03', '', [{ o: 'rec', at: ['citadel'], nat: 'au', u: ['u', 'l'] }], 'Raise 1 {au} unit and 1 strategos in {citadel}.');

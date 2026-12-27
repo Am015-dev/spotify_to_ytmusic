@@ -12,7 +12,7 @@ function tableEndOfTurn(G) { tableCheck(G); }
 function tableCheck(G) {   // a card whose condition has ended leaves the table at once
   if (G.pp) ppCheck(G);
   if (!G.table.D.length && !G.table.G.length) return; var F = function (c) { return G.C[c] === 'F'; };
-  var gone = { axes: !F('sylwen') && !F('brokk'), horn: !F('darian'), staff: !F('orrin'), lastgates: !AT.last.some(function (r) { return anyArmy(G, r, 'D'); }), seer: !isOnMap(G, 'vael'), tongue: !isOnMap(G, 'vael') || G.pol.va.a, folly: !(inAt(G, 'citadel') && armySide(G.IN.citadel) === 'D'), despair: G.C.wretch === 'F' };
+  var gone = { axes: !F('sylwen') && !F('brokk'), horn: !F('darian'), staff: !F('orrin'), seer: !isOnMap(G, 'vael'), tongue: !isOnMap(G, 'vael') || G.pol.va.a, folly: !(inAt(G, 'citadel') && armySide(G.IN.citadel) === 'D'), despair: G.C.wretch === 'F' };
   for (var k in gone) if (gone[k] && tableHas(G, k)) tableDrop(G, k);
 }
 function anyArmy(G, r, s) { return !!(armyAt(G, r, s) || G.IN[r] && armySide(G.IN[r]) === s && units(G.IN[r]) > 0); }
@@ -91,9 +91,9 @@ function cardPre(G, side, c, die) {
     case 'heirVa': return !!h && landOf(G.C[h]) === 'va';
     case 'anyComp': return cs.length > 0 && F.road < 0 || compOnMap(G).length > 0;
     case 'eagles': return eagleTargets(G).length > 0;
-    case 'wood': return isOnMap(G, 'vael') && isOnMap(G, 'kindled') && (landOf(G.C.kindled) === 'va' || G.C.kindled === 'whisperwood');
+    case 'wood': return isOnMap(G, 'kindled') && compOnMap(G).some(function (c) { return G.C[c] === 'whisperwood'; });
     case 'darianAu': return isOnMap(G, 'darian') && landOf(G.C.darian) === 'au';
-    case 'lastgates': return ['queen', 'kindled'].some(function (x) { return isOnMap(G, x) && AT.last.indexOf(G.C[x]) >= 0 && anyArmy(G, G.C[x], 'D'); });
+    case 'lastgates': return isOnMap(G, 'queen') && anyArmy(G, G.C.queen, 'D') && !(landOf(G.C.queen) && natSide(landOf(G.C.queen)) === 'D');
     case 'mixedG': return hitTargets(G, side, { at: 'mixed' }).length > 0;
     case 'gAt': return hitTargets(G, side, { at: a.split(',') }).length > 0 || anyArmy(G, 'crossing', 'D');
     case 'anyPol': return EMP.some(function (n) { return G.pol[n].s > 0; });
@@ -103,7 +103,7 @@ function cardPre(G, side, c, die) {
     case 'allWar': return allWar(G, side);
     case 'allWarMove': return allWar(G, side) && armiesOf(G, side).some(function (r) { return moveArmyTargets(G, side, r).length; });
     case 'relief': return cardAttacks(G, side, { relief: 1 }).length > 0;
-    case 'woses': return atWar(G, 'va') && anyArmy(G, 'citadel', 'D') && armiesOf(G, 'D').some(function (r) { return landOf(r) === 'va'; });
+    case 'woses': return atWar(G, 'va') && OPS.woses.opts(G, 'D').length > 0;
     case 'compArmyMove': return farOpts(G, side, { steps: 2, comp: 1 }, {}).length > 0;
     case 'coast': return atWar(G, 'gr') && AT.coast.some(function (r) { return anyArmy(G, r, 'D'); });
     case 'freeSet': return REGIONS.some(function (r) { return r.nat === a && isSettle(r.id) && controller(G, r.id) === side && !armyAt(G, r.id, other(side)); });
@@ -124,6 +124,7 @@ function cardPre(G, side, c, die) {
     case 'forge': return atWar(G, 'pt') && forgeSpots(G).length > 0;
     case 'queen': return isOnMap(G, 'queen');
     case 'pp': return ppPre(G, side, k); case 'holdcap': return controller(G, 'citadel') === 'G' || !!G.gv && gvBad(G, 'au'); case 'gvking': return isOnMap(G, 'queen') || !!G.gv && gvAwake(G, 'au');
+    case 'gv': return gvPre(G, k[1]);
     case 'tame': return G.C.tame === 'F';
     case 'captain': return isOnMap(G, 'marshal') && G.C.wretch !== 'F';
     case 'black': return ridersAt(G, a) > 0 || G.C.marshal === a;
@@ -224,6 +225,7 @@ var OPS = {
   atwar: { run: function (G, s, op) { toWar(G, op.nat, 'card'); ev(G, { k: 'pol', n: op.nat }); } },
   polpick: { opts: function (G, s, op, d) { return EMP.filter(function (n) { return G.pol[n].s > 0; }).map(function (n) { return { t: 'epol', n: n }; }); }, take: function (G, s, op, d, m) { nextOp(d); wake(G, m.n, 'card'); polStep(G, m.n, 1, 'card'); log(G, s, NATIONS[m.n].n + ' steps toward war', 'pol'); ev(G, { k: 'pol', n: m.n }); } },
   'if': { run: function (G, s, op, d) { var cs = op.who === 'any' ? compOnMap(G) : op.who; if (cs.some(function (c) { return op.at.map(at1).indexOf(G.C[c]) >= 0; })) d.q.splice.apply(d.q, [d.i, 0].concat(op.q)); } },
+  ifwise: { run: function (G, s, op, d) { if (isOnMap(G, 'kindled') && (G.C.kindled === 'whisperwood' || landOf(G.C.kindled) === 'va')) d.q.splice.apply(d.q, [d.i, 0].concat(op.q)); } },
   ifarmy: { run: function (G, s, op, d) { if (anyArmy(G, op.at, s)) d.q.splice.apply(d.q, [d.i, 0].concat(op.q)); } },
   ifwraith: { run: function (G, s, op, d) { if (riderRegions(G).indexOf(G.F.loc) >= 0) d.q.splice.apply(d.q, [d.i, 0].concat(op.q)); } },
   reveal: { run: function (G) { if (G.F.hid) revealCompany(G); } },
@@ -252,7 +254,7 @@ var OPS = {
     nextOp(d); var p = G.A[m.r].pt, n = Math.min(5, p[2]), h = Math.min(p[2], hitsOf(dRoll(G, n), 5)); p[2] -= h; G.R.pt[2] += h; log(G, 'D', 'The eagles strike: ' + h + ' Lamp Wraith' + (h === 1 ? '' : 's') + ' gone', 'hit'); ev(G, { k: 'hit', rid: m.r, n: h }); if (p[2]) d.q.splice(d.i, 0, { o: 'roost', from: m.r }); } },
   roost: { opts: function (G) { return REGIONS.filter(function (r) { return r.set === 'strong' && r.nat === 'pt' && controller(G, r.id) === 'G'; }).map(function (r) { return { t: 'eopt', rid: r.id, w: r.n }; }); }, take: function (G, s, op, d, m) { nextOp(d); var p = G.A[op.from] && G.A[op.from].pt; if (!p) return; var n = p[2]; if (op.from !== m.rid) for (var i = 0; i < n; i++) moveRider(G, op.from, m.rid); } },
   wood: { run: function (G, s) { var oak = isOnMap(G, 'oak'), k = armyAt(G, 'corvel', 'G') ? 'corvel' : G.IN.corvel && armySide(G.IN.corvel) === 'G' && units(G.IN.corvel) ? 'in:corvel' : null; if (oak) oakWakes(G);
-    if (k) { var roll = dRoll(G, 3); if (oak) for (var i = 0; i < 3; i++) if (roll[i] < 4) { roll[i] = d6(G); log(G, 'D', CHARS.oak.short + ' strikes again: ' + roll[i], 'hit'); break; } hitArmy(G, k, hitsOf(roll, 4), s); } if (!anyArmy(G, 'corvel', 'G')) killChar(G, 'vael', 'the wood'); } },
+    if (k) { var roll = dRoll(G, 3); if (oak) for (var i = 0; i < 3; i++) if (roll[i] < 4) { roll[i] = d6(G); log(G, 'D', CHARS.oak.short + ' strikes again: ' + roll[i], 'hit'); break; } hitArmy(G, k, hitsOf(roll, 4), s); } if (isOnMap(G, 'vael') && !anyArmy(G, 'corvel', 'G')) killChar(G, 'vael', 'the wood'); } },
   freecard: { may: true, opts: function (G, s) { return G.hand[s].filter(function (c) { return CARD[c].type === 'C' && cardPre(G, s, CARD[c]); }).map(function (c) { return { t: 'eplay', c: c, w: CARD[c].n }; }); }, take: function (G, s, op, d, m) { nextOp(d); playCard(G, s, m.c, ''); } },
   legion: { ask: 1, opts: function (G, s, op, d) { var h = heir(G); if (!h) return []; var cs = groupsAt(G, G.C[h]).filter(function (c) { return d.got.indexOf(c) < 0; }), o = ['tomb', 'field', 'brinemouth'].map(at1).map(function (r) { return { t: 'cm', c: h, cs: cs, to: r }; }); cs.forEach(function (c) { if (c !== h) o.push({ t: 'epick', c: c, w: pickW(c) + ' stays' }); }); return o; },
     take: function (G, s, op, d, m) {
@@ -272,7 +274,7 @@ var OPS = {
   killlead: { run: function (G, s, op) { var a = G.IN[op.at]; for (var n in a || {}) if (a[n][2] > 0) { a[n][2]--; G.dead[n][2]++; log(G, 'G', 'A strategos falls at ' + REG[op.at].n, 'death'); return; } } },
   dawnless: { run: function (G) { var n = 0; G.dice.D.forEach(function (f, i) { if (f === 'W' && !G.used.D[i]) { G.used.D[i] = true; n++; } }); log(G, 'G', n + ' Any ' + (n === 1 ? 'die is' : 'dice are') + ' lost', 'skip'); } },
   crow: { opts: function (G) { return crowNats(G).map(function (n) { return { t: 'epol', n: n }; }); }, take: function (G, s, op, d, m) { nextOp(d); G.pol[m.n].s = Math.min(3, G.pol[m.n].s + 1); log(G, 'G', NATIONS[m.n].n + ' steps back from war', 'pol'); ev(G, { k: 'pol', n: m.n }); d.q.splice(d.i, 0, { o: 'loseone', nat: m.n }); } },
-  loseone: { foe: 1, opts: function (G, s, op) { var o = []; armyKeys(G, 'D').forEach(function (k) { var x = keyArmy(G, k)[op.nat]; if (!x) return; ['Skutatos', 'Cataphract', 'Strategos'].forEach(function (w, i) { if (x[i] > 0) o.push({ t: 'eopt', rid: keyRid(k), at: k, v: i, w: w + ', ' + REG[keyRid(k)].n }); }); }); return o; },
+  loseone: { foe: 1, opts: function (G, s, op) { var o = []; armyKeys(G, 'D').forEach(function (k) { var x = keyArmy(G, k)[op.nat]; if (!x) return; ['Skutatos', 'Cataphract', 'Strategos'].forEach(function (w, i) { if (x[i] > 0 && !(op.army && i === 2)) o.push({ t: 'eopt', rid: keyRid(k), at: k, v: i, w: w + ', ' + REG[keyRid(k)].n }); }); }); return o; },
     take: function (G, s, op, d, m) { nextOp(d); keyArmy(G, m.at)[op.nat][m.v]--; G.dead[op.nat][m.v]++; log(G, 'D', NATIONS[op.nat].n + ' lose a ' + ['skutatos', 'cataphract', 'strategos'][m.v] + ' at ' + REG[m.rid].n, 'hit'); clean(G, m.rid); var ins = m.at !== m.rid; if (ins && !inAt(G, m.rid) && armyAt(G, m.rid, 'G')) capture(G, m.rid, 'G'); } },
   lure: { run: function (G, s, op, d) { if (guideOf(G) === 'wretch') { taintUp(G, 1); return; } var cs = companions(G); if (!cs.length) return; var c = cs[Math.floor(rngNext(G) * cs.length)]; log(G, 'G', 'The Relic calls ' + CHARS[c].short, 'hunt'); d.q.splice(d.i, 0, { o: 'lured', c: c }); } },
   lured: { foe: 1, ask: 1, opts: function (G, s, op) { return [{ t: 'eopt', v: 'taint', w: CHARS[op.c].lv + ' corruption' }, { t: 'eopt', v: 'fall', c: op.c, w: CHARS[op.c].short + ' falls' }]; }, take: function (G, s, op, d, m) { nextOp(d); if (m.v === 'taint') taintUp(G, CHARS[op.c].lv); else fallF(G, op.c); } },
@@ -380,7 +382,7 @@ function tileqMove(G, mv) {
 function huntRoll(G, need, asked) {   // the Watch looks for the Relic: one die per Court die in the box, at most five
   var n = Math.min(5, G.hb.g), hits = 0, rolls = []; need = need == null ? 6 - G.hb.d : need; if (G.gv && G.gd.hush && !asked) { need++; G.gd.hush = 0; }
   if (n > 0 && !asked && tableHas(G, 'crows')) { G.pend = { h: 'tileq', side: 'G', d: { k: 'crows', need: need, back: G.pend } }; return; }
-  if (n > 0) { var rr = rerollReasons(G).length; for (var i = 0; i < n; i++) { var r = d6(G), ok = r !== 1 && r >= need; if (!ok && rr > 0) { rr--; r = d6(G); ok = r !== 1 && r >= need; } rolls.push(r); if (ok) hits++; } G.stats.hunts++; }
+  if (n > 0) { var rr = rerollReasons(G).length; for (var i = 0; i < n; i++) { var r = d6(G), ok = r !== 1 && r >= need; if (!ok && rr > 0) { rr--; r = d6(G); ok = r !== 1 && r + gvHuntPlus(G) >= need; } rolls.push(r); if (ok) hits++; } G.stats.hunts++; }
   ev(G, { k: 'hunt', rolls: rolls, need: need, hits: hits });
   if (hits > 0) { ownHunt(G); log(G, 'G', 'The Watch finds them (' + hits + ' hit' + (hits > 1 ? 's' : '') + ')', 'hunt'); askTile(G, 'hunt', hits); } else if (n > 0) log(G, 'D', 'The Watch misses', 'hunt');
 }
@@ -421,7 +423,7 @@ function cbNeed(G, B, side, k) {   // may this battle half be played now
     case 'cruel': return w >= 2; case 'dread': case 'terror': case 'stench': return w >= 1; case 'breath': case 'words': return wraithsIn(G, B) > 0;
     case 'bane': return dist(B.to, 2)[AT.mine] != null; case 'engine': return x.cv > 0 && B.siege;   // the defender is inside a stronghold
     case 'beasts': return x.shE > 0;
-    case 'banner': return cs.indexOf('queen') >= 0 || !!G.gv && !!gvBanner(G, cs); case 'vain': return w >= 1; case 'withdraw': return ld && !B.siege; case 'masters': return bChars(G, B, 'G').length > 0; case 'servant': return leadersG(G, B).length > 0; case 'bane2': return dist(B.to, 2)[AT.mine] != null || bChars(G, B, 'G').indexOf('below') >= 0;
+    case 'banner': return cs.indexOf('queen') >= 0 || !!G.gv && !!gvBanner(G, cs); case 'vain': return w >= 1; case 'gvgod': return gvInBattle(G, B, true).length > 0; case 'gvhope': return gvInBattle(G, B).length > 0; case 'gvwax': return !!G.gv && govs(G).some(function (n) { return gvReg(G, n) === B.to; }); case 'withdraw': return ld && !B.siege; case 'masters': return bChars(G, B, 'G').length > 0; case 'servant': return leadersG(G, B).length > 0; case 'bane2': return dist(B.to, 2)[AT.mine] != null || bChars(G, B, 'G').indexOf('below') >= 0;
   }
   return true;
 }
@@ -429,7 +431,7 @@ function wraithsIn(G, B) { return inBattle(G, B, 'G').pt + (bChars(G, B, 'G').in
 function combatOK(G, B, side, cid) {
   var c = CARD[cid]; if (!c || c.deck[0] !== side) return false;
   if (side === 'G' && B.glory) return false; if (CALL[cid]) return !(side === 'D' && (B.to === 'citadel' && tableHas(G, 'folly') || B.nod && B.round <= 1 && !bChars(G, B, 'D').length)) && ppCall(G, B, cid);
-  if (side === 'D' && (B.to === 'citadel' && tableHas(G, 'folly') || B.nod && B.round <= 1 && !bChars(G, B, 'D').length)) return false;
+  if (side === 'D' && (B.to === 'citadel' && tableHas(G, 'folly') || tableHas(G, 'folly2') && (B.to === 'citadel' || B.to === gvReg(G, 'au')) || B.nod && B.round <= 1 && !bChars(G, B, 'D').length)) return false;
   return cbNeed(G, B, side, c.cb.op);
 }
 function battleCards(G, B, side) { var h = G.hand[side].slice(); if (side === 'G' && tableHas(G, 'thing')) h.push(tableCard(G, 'thing')); if (G.pp) for (var k in CALL) h.push(k); return h.filter(function (c) { return combatOK(G, B, side, c); }); }   // the Thing may fight from the table
@@ -502,6 +504,9 @@ function cbOp(G, B, step, s) {   // the card of side s at this step; true = wait
     case 'words': var cs = bChars(G, B, 'D'); if (cs.length === 1) { r.mute = cs[0]; return false; } return cs.length ? cbQ(G, B, 'G', k, cs.map(function (h) { return { v: h, w: CHARS[h].short }; })) : false;
     case 'sudden': return first(Math.min(5, leadOf(G, B, 'D')), baseNeed(G, B, 'D')); case 'charge': return first(Math.min(5, x.e), baseNeed(G, B, 'D')); case 'bane': case 'bane2': return first(3, 4);
     case 'gvred': case 'gvbat': case 'gvrun': return gvFight(G, B, k);
+    case 'gvgod': var gl = gvInBattle(G, B, true); return gl.length ? first(Math.max.apply(null, gl.map(function (n) { return n === 'va' && B.round === 1 ? 3 : CHARS[GOV[n].c].ld; })), 3) : false;
+    case 'gvhope': var gh = gvInBattle(G, B); if (gh.length && G.gv[gh[0]].st === 'up') gvWake(G, gh[0], gvReg(G, gh[0])); r.lplus[s]++; return false;
+    case 'gvwax': (govs(G).some(function (n) { return gvReg(G, n) === B.to && gvBad(G, n); }) && s === 'G' ? [s] : [s, f]).forEach(function (q) { r.plus[q]++; r.lplus[q]++; }); return false;
     case 'banner': var bc = bChars(G, B, 'D'); r.restC[bc.indexOf('queen') >= 0 && !(G.gv && gvBanner(G, bc)) ? 'queen' : G.gv && gvBanner(G, bc) || 'queen'] = 1; r.nolead.G = 1; return false; case 'vain': var vw = Math.min(5, wraithLead(G, B)); return vw ? cbQ(G, B, 'G', k, nums(1, vw, function (i) { return i + ' of leadership'; })) : false;
     case 'masters': r.nolead.G = 1; r.plus.G += 2; r.masters = 1; return false;
     case 'servant': var sv = leadersG(G, B); if (sv.length > 1) return cbQ(G, B, 'G', k, sv.map(function (h) { return { v: h, w: CHARS[h].short + ' rests: ' + CHARS[h].ld + ' Empire ' + (CHARS[h].ld > 1 ? 'dice' : 'die') + ' less' }; })); serve(G, B, sv[0]); return false;

@@ -1,0 +1,144 @@
+{
+ "signs": {
+  "ds02": "au",
+  "ds06": "au",
+  "ds13": "au",
+  "ds14": "au",
+  "ds15": "au",
+  "ds18": "au",
+  "ds21": "au",
+  "ds24": "au",
+  "xgov-dc23": "au",
+  "xgov-ds24": "au",
+  "xkeepers-dc28": "au",
+  "xkeepers-ds25": "au",
+  "ds03": "va",
+  "ds04": "va",
+  "ds07": "va",
+  "ds09": "va",
+  "ds16": "va",
+  "ds17": "va",
+  "ds19": "va",
+  "ds20": "va",
+  "ds22": "va",
+  "ds23": "va",
+  "xgov-ds19": "va",
+  "xgov-ds22": "va",
+  "xgov-ds16": "va",
+  "xkeepers-ds26": "va",
+  "xsmithy-ds04": "va",
+  "xsmithy-ds19": "va",
+  "xsmithy-ds22": "va",
+  "gc20": "pt",
+  "gc24": "pt",
+  "gs12": "pt",
+  "gs14": "pt",
+  "gs15": "pt",
+  "gs18": "pt",
+  "gs19": "pt",
+  "gs20": "pt",
+  "gs22": "pt",
+  "gs24": "pt",
+  "xgov-gs18": "pt",
+  "xgov-gs25": "pt",
+  "xkeepers-gc28": "pt",
+  "xkeepers-gc17": "pt",
+  "xkeepers-gs25": "pt",
+  "xkeepers-gs26": "pt",
+  "xsmithy-gs20": "pt",
+  "xsmithy-gs22": "pt",
+  "gc21": "cv",
+  "gc22": "cv",
+  "gs02": "cv",
+  "gs10": "cv",
+  "gs11": "cv",
+  "gs13": "cv",
+  "gs16": "cv",
+  "gs17": "cv",
+  "gs21": "cv"
+ },
+ "signKey": {
+  "au": "monks and city",
+  "va": "Thrakans, smiths and Anatol",
+  "pt": "Throne",
+  "cv": "Cult and Corsairs"
+ },
+ "fixed": [
+  {
+   "id": "ds01",
+   "name": "Before the Last Gates",
+   "deck": "DS",
+   "die": "A",
+   "replaces": null,
+   "effect": "Only with Zoe crowned and in an army outside the Empire's nations. Stays until the Relic is declared or revealed: dice that move the Relic do not go to the watch box.",
+   "battle": {
+    "name": "Sun in Their Eyes",
+    "at": 3,
+    "effect": "3 Court dice at most."
+   },
+   "sign": null,
+   "source": "photo"
+  },
+  {
+   "id": "ds11",
+   "name": "Path of the Charcoal Burners",
+   "deck": "DS",
+   "die": "A",
+   "replaces": null,
+   "effect": "With the Thrakans at war: an army among the Thrakans goes straight to Chrysopolis, or to a free region next to it when the Court holds or besieges it.",
+   "battle": {
+    "name": "First Blood",
+    "at": 2,
+    "effect": "With a strategos or companion: first strike, 1 die per leadership."
+   },
+   "sign": null,
+   "source": "photo"
+  },
+  {
+   "id": "dc19",
+   "name": "The Wood Wakes: Old Roots",
+   "deck": "DC",
+   "die": "C",
+   "replaces": null,
+   "effect": "With Kosmas the Kindled in play and a companion in Psithyra: 3 dice, each 4+ hits the Court's army in Pyrgion. If no army is left there, Hierax falls. With the Kindled among the Thrakans or in Psithyra: play one more character card.",
+   "battle": {
+    "name": "Wrath of the Wood",
+    "at": 3,
+    "effect": "Among the Thrakans, in Psithyra or Pyrgion: +2 to your roll."
+   },
+   "sign": null,
+   "source": "photo"
+  },
+  {
+   "id": "dc20",
+   "name": "The Wood Wakes: Night of Leaves",
+   "deck": "DC",
+   "die": "C",
+   "replaces": null,
+   "effect": "With Kosmas the Kindled in play and a companion in Psithyra: 3 dice, each 4+ hits the Court's army in Pyrgion. If no army is left there, Hierax falls. With the Kindled among the Thrakans or in Psithyra: play one more character card.",
+   "battle": {
+    "name": "Under the Trees",
+    "at": 3,
+    "effect": "Among the Thrakans, in Psithyra or Pyrgion: 2 Court dice at most."
+   },
+   "sign": null,
+   "source": "photo"
+  },
+  {
+   "id": "dc21",
+   "name": "The Wood Wakes: The Long Council",
+   "deck": "DC",
+   "die": "C",
+   "replaces": null,
+   "effect": "With Kosmas the Kindled in play and a companion in Psithyra: 3 dice, each 4+ hits the Court's army in Pyrgion. If no army is left there, Hierax falls. With the Kindled among the Thrakans or in Psithyra: play one more character card.",
+   "battle": {
+    "name": "Thorns",
+    "at": 5,
+    "effect": "Among the Thrakans, in Psithyra or Pyrgion: any hit brings 2 more."
+   },
+   "sign": null,
+   "source": "photo"
+  }
+ ],
+ "source": "photo"
+}

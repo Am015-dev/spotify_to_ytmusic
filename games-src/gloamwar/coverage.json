@@ -838,10 +838,10 @@
     },
     {
      "rule": "Four players: the player's sign printed on an event card",
-     "state": "not public",
-     "test": "",
-     "source": "BOOK",
-     "note": "The book explains the sign, no public list says which cards carry it (searched: card lists, card databases, forum). Our 36 one-player cards follow from the nation or champion the card names. Photograph needed"
+     "state": "in",
+     "test": "gov-test.js",
+     "source": "PHOTO",
+     "note": "Signs read on the cards"
     },
     {
      "rule": "Four players: mixed armies, who leads them",
@@ -944,10 +944,10 @@
      "rule": "The three wood cards",
      "change": "With the hidden peoples: his second card",
      "kind": "combination",
-     "state": "not public",
-     "test": "",
-     "source": "BOOK",
-     "note": "Only the sentence that it exists is public; its text was found nowhere. Photograph needed"
+     "state": "in",
+     "test": "peoples-test.js",
+     "source": "PHOTO",
+     "note": ""
     }
    ],
    "offered": true
@@ -1345,10 +1345,10 @@
     {
      "what": "Signs on five Empire and five Court cards of the peoples (which die plays them)",
      "published": 10,
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "In no public list; ours: the Decree die and the face that fits the card. Photograph needed"
+     "ours": 10,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "Read on the cards; 13 other signs corrected too"
     },
     {
      "what": "Call cards, Empire",
@@ -1381,10 +1381,10 @@
     {
      "what": "Second card of the old oak",
      "published": 1,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "Only two of its lines are public"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "Built"
     }
    ],
    "rules": [
@@ -1725,25 +1725,25 @@
      "what": "Governors, awake",
      "published": 5,
      "ours": 5,
-     "state": "ours",
+     "state": "in",
      "source": "PHOTO",
-     "note": "All five cards seen on a public photo (23 Dec). Read and built: how each wakes, level, leadership, strength, first gift, the die face of the second. Hard to read or hidden, filled by us: levels of Dendropolis and Agrinia (2), the 3 of Agrinia's leadership, the end of the second gift of Sideros, Hydrea and Agrinia"
+     "note": "All five cards read in full (26 Dec)"
     },
     {
      "what": "Governors, corrupted",
      "published": 5,
      "ours": 5,
-     "state": "ours",
+     "state": "in",
      "source": "PHOTO",
-     "note": "All five cards seen on a public photo (23 Dec) and built. Hidden behind another card: the end of the second weakness of Hydrea; ours: the Court gives up its card, the Empire's is cancelled"
+     "note": "All five cards read in full (26 Dec)"
     },
     {
      "what": "Dark warlords",
      "published": 3,
      "ours": 3,
-     "state": "ours",
+     "state": "in",
      "source": "PHOTO",
-     "note": "Throne and Corsairs read and built. The card of the Cult's warlord is too blurred: when he comes, his 2 and 2, his battle gift and what he does in the hunt are ours"
+     "note": "All three read in full (26 Dec)"
     },
     {
      "what": "Figures",
@@ -1755,18 +1755,18 @@
     {
      "what": "Event cards of the Empire",
      "published": 10,
-     "ours": 1,
-     "state": "not public",
+     "ours": 10,
+     "state": "in",
      "source": "PHOTO",
-     "note": "1 of 10 readable (the new hero card) and built. The words of 3 new and 6 replaced ones are not public (searched 22 and 23 Dec: publisher refuses programs, rule sites, reviews, shops): the old cards stay"
+     "note": "All ten read and built"
     },
     {
      "what": "Event cards of the Court",
      "published": 9,
-     "ours": 1,
-     "state": "not public",
+     "ours": 9,
+     "state": "in",
      "source": "PHOTO",
-     "note": "1 of 9 readable (war card 18, replaced) and built. The words of 4 new and 4 replaced ones are not public (searched as above): the old cards stay"
+     "note": "All nine read and built"
     },
     {
      "what": "Watch tiles with a crown",
@@ -1802,10 +1802,10 @@
      "rule": "Set-up",
      "change": "Five governors stand as leaders in Hydrea, Sideros, Chrysopolis, Agrinia and Dendropolis; 11 cards replaced, 8 added; two crown tiles in the cup",
      "kind": "adds",
-     "state": "ours",
+     "state": "in",
      "test": "gov-test.js",
      "source": "BOOK",
-     "note": "Governors and tiles as published; of the cards one is replaced and one added, the other 17 are not public"
+     "note": "As published"
     },
     {
      "rule": "Dice",
@@ -1976,7 +1976,7 @@
      "state": "in",
      "test": "small-test.js",
      "source": "BOOK",
-     "note": "The second glass is one of the governors' cards whose words are not public: the seen card always goes back into the deck"
+     "note": "With the second lamp on the table the seen card leaves play (small box of the governors, built)"
     },
     {
      "rule": "Leaders roll again",
@@ -1993,7 +1993,7 @@
    "id": "x8",
    "name": "Towers and catapults",
    "year": 2026,
-   "switch": "on by default in the full war",
+   "switch": "not offered",
    "items": [
     {
      "what": "Siege towers",
@@ -2012,10 +2012,10 @@
     {
      "what": "Dice of the brave deed",
      "published": 3,
-     "ours": 3,
-     "state": "ours",
+     "ours": 0,
+     "state": "not public",
      "source": "GUIDE",
-     "note": "Three dice as published. Public is only that they strike, protect or ask for a sacrifice; the six faces (2, 2, 1, 1 blank) are ours"
+     "note": "The six faces are not known. The box is not offered"
     },
     {
      "what": "Despair markers",
@@ -2046,7 +2046,7 @@
      "ours": 1,
      "state": "ours",
      "source": "GUIDE",
-     "note": "Its rule is public and built (window \"Who dares the deed?\"); the printed words are not"
+     "note": "Its printed words are not known. The box is not offered"
     },
     {
      "what": "Small set with it: event card and hero card",
@@ -2113,16 +2113,16 @@
      "state": "ours",
      "test": "siege-test.js",
      "source": "GUIDE",
-     "note": "Public: the catapult goes, dice by the markers, no cards, no answer. Ours: it needs a 6 like every throw at walls, and the markers stay"
+     "note": "The box is not offered (26 Dec)"
     },
     {
      "rule": "A battle card each round",
      "change": "A brave deed takes its place: leaders and heroes of the garrison leave the army for up to 3 special dice; it lasts for later rounds of the storm",
      "kind": "adds",
-     "state": "ours",
+     "state": "not public",
      "test": "siege-test.js",
      "source": "GUIDE",
-     "note": "Public and built: who leaves the army, dice by leadership up to 3, never rolled again, not counted for the limit, it lasts, cards from the next round on. Ours: the faces"
+     "note": "Die faces not known; the box is not offered"
     },
     {
      "rule": "Tokens",
