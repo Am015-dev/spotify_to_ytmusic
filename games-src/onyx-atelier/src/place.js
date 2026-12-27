@@ -87,7 +87,7 @@ var OPLACE = (function () {
     var r = rng(seed), out = [], n = 0; for (var y = box[1]; y <= box[3]; y += sy, n++) for (var x = box[0] + (n % 2) * sx * .5; x <= box[2]; x += sx) { var X = x + (r() - .5) * sx * .5, Y = y + (r() - .5) * sy * .4, L0 = make(X, Y, r(), r()) || []; for (var i = 0; i < L0.length; i++) if (o.f.clear(X - L0[i][0], Y - L0[i][1], X + L0[i][0], Y + 5) && !o.taken.some(function (t) { return X - L0[i][0] < t[2] && X + L0[i][0] > t[0] && Y > t[3] - 34 && Y < t[3] + L0[i][1] * .62; })) { out.push([Y, L0[i][2]]); o.taken.push([X - L0[i][0], Y - L0[i][1], X + L0[i][0], Y]); break; } }
     return out;
   }
-  function paint(a) { return a.sort(function (p, q) { return p[0] - q[0]; }).map(function (p) { return p[1]; }).join(''); }
+  function paint(a) { return a.sort(function (p, q) { return p[0] - q[0]; }).map(function (p) { return '<g class="t3">' + p[1] + '</g>'; }).join(''); }   // t3: one thing each, for map3d.js
   function part(o, a, b) { return o.f.pts.slice(Math.round(a * 20), Math.round(b * 20) + 1).map(function (q, i) { return (i ? 'L' : 'M') + n1(q[0]) + ' ' + n1(q[1]); }).join(''); }
   function pier(o, a, b, w) {   // planks on posts along the road
     var d = part(o, a, b), s = L(d, '#4a2f18', w, ' transform="translate(0 15)"') + L(d, '#a8703e', w) + L(d, '#c08a4c', w - 9), q = o.f.pts.slice(Math.round(a * 20), Math.round(b * 20) + 1);

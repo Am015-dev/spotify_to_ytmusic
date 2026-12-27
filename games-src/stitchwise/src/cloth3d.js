@@ -1,5 +1,5 @@
 /* cloth3d.js: the materials of ?look=3d (joined into models/quilt3d.js by build.py, fetched only on demand): cloth with thickness and hems,
-   running stitches, buttons, spool, pincushion, needle, pins, scissors. Colours and prints come from cloth.js, so every patch stays the one of the page.
+   running stitches, buttons, spool, pincushion, needle, scissors. Colours and prints come from cloth.js, so every patch stays the one of the page.
    All cloth is measured in squares of the quilt: x to the right, z towards the player, y up. */
 (function () { 'use strict';
 var T = THREE, K = CLOTH, C = K.C, Q = window.Q3K = {};
@@ -80,7 +80,6 @@ Q.cushionGeo3 = function (c) { // a tomato of cloth, stuffed and tied, with pins
   for (i = 0; i < 6; i++) { var t = i * Math.PI / 3; b.add(new T.SphereGeometry(.5, 8, 5), col3('#6d8a3f'), mat3(Math.cos(t) * .27, 1.17, Math.sin(t) * .27, 0, -t, -.22, .62, .09, .26)); }
   [[.55, .2, '#f6e3b0'], [-.4, .5, '#7fb7d6'], [-.35, -.5, '#fdf6e4']].forEach(function (q) { b.add(new T.CylinderGeometry(.03, .03, .6, 5), [.75, .75, .78], mat3(q[0] * 1.1, 1.25, q[1] * 1.1, q[1] * .5, 0, -q[0] * .5)); b.add(new T.SphereGeometry(.12, 10, 8), col3(q[2]), mat3(q[0] * 1.27, 1.56, q[1] * 1.27)); }); return b.geo();
 };
-Q.pinGeo3 = function () { var b = new Bag3(); b.add(new T.CylinderGeometry(.018, .012, .62, 6), [.8, .8, .84], mat3(0, .05, 0, 0, 0, Math.PI / 2 + .1)); b.add(new T.SphereGeometry(.075, 12, 8), col3('#b9473c', 1.2), mat3(-.33, .09, 0)); return b.geo(); };
 Q.needleGeo3 = function () { var b = new Bag3(), m = [.86, .87, .92]; b.add(new T.CylinderGeometry(.028, .003, .95, 8), m, mat3(0, 0, 0, 0, 0, Math.PI / 2)); b.add(new T.SphereGeometry(.5, 8, 6), m, mat3(-.5, 0, 0, 0, 0, 0, .2, .05, .085)); return b.geo(); };   // the point looks along +x
 Q.thimbleBag3 = function (b, m) { var s = col3('#aab2bd'), pts = [[1, 0], [1.06, .06], [1, .16], [.93, .3], [.8, 1.25], [.66, 1.55], [.35, 1.68], [0, 1.7]].map(function (p) { return new T.Vector2(p[0], p[1]); }), i, j; b.add(new T.LatheGeometry(pts, 24), s, m); b.add(new T.TorusGeometry(1.01, .08, 6, 28), col3('#e0ae4a'), m.clone().multiply(mat3(0, .12, 0, Math.PI / 2)));
   for (j = 0; j < 4; j++) for (i = 0; i < 14; i++) { var a = (i + j % 2 / 2) / 14 * Math.PI * 2, y = .5 + j * .22, r = .965 - y * .13; b.add(new T.SphereGeometry(.05, 5, 4), col3('#6f7884'), m.clone().multiply(mat3(Math.cos(a) * r, y, Math.sin(a) * r))); } };
@@ -91,5 +90,5 @@ Q.scissorsBag3 = function (b, m) { // open a little; the pivot is the middle, 1 
 Q.flowerBag3 = function (b, m, c, n) { for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2; b.add(new T.SphereGeometry(.5, 12, 6), col3(c, i % 2 ? 1 : .94), m.clone().multiply(mat3(Math.cos(a) * .52, .09, Math.sin(a) * .52, 0, -a, .16, .82, .17, .6))); } b.add(new T.SphereGeometry(.24, 14, 8), col3('#e9b24a'), m.clone().multiply(mat3(0, .15, 0, 0, 0, 0, 1, .6, 1)));
   [[.9, 2.2], [1.2, 2.75]].forEach(function (l) { b.add(new T.SphereGeometry(.5, 10, 5), col3('#7f9143'), m.clone().multiply(mat3(Math.cos(l[1]) * l[0], .04, Math.sin(l[1]) * l[0], 0, -l[1] - .3, 0, .95, .09, .34))); }); };
 // the light of a window with four panes, thrown over the table
-Q.window3 = function (X, Y) { var c = K.cv(80, 80), g = c.getContext('2d'), o = K.cv(320, 320), q = o.getContext('2d'); g.fillStyle = '#c3beb6'; g.fillRect(0, 0, 80, 80); g.fillStyle = '#fff'; [[4, X - 2], [X + 2, 76]].forEach(function (a) { [[4, Y - 2], [Y + 2, 76]].forEach(function (b) { g.fillRect(a[0], b[0], a[1] - a[0], b[1] - b[0]); }); }); q.imageSmoothingQuality = 'high'; q.drawImage(c, 0, 0, 320, 320); return o; };
+Q.window3 = function (X, Y) { var c = K.cv(80, 80), g = c.getContext('2d'), o = K.cv(320, 320), q = o.getContext('2d'); g.fillStyle = '#e8e4dd'; g.fillRect(0, 0, 80, 80); g.fillStyle = '#fff'; [[4, X - 2], [X + 2, 76]].forEach(function (a) { [[4, Y - 2], [Y + 2, 76]].forEach(function (b) { g.fillRect(a[0], b[0], a[1] - a[0], b[1] - b[0]); }); }); q.imageSmoothingQuality = 'high'; q.drawImage(c, 0, 0, 320, 320); return o; };
 })();
