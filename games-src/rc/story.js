@@ -29,8 +29,8 @@ function dayChanges(i){const {r,A,B}=daySumData(i);const ch=[];if(!A||!B)return 
     if(A.weapon!==B.weapon)ch.push({t:`Weapon: ${A.weapon} → ${B.weapon}`,c:B.weapon>A.weapon?'good':'bad'});
     for(const k of Object.keys(B.inv.built))if(!A.inv.built[k])ch.push({t:`Made: ${withState(B,()=>invReq(k).n)}`,c:'good'});
     const ea=A.map.filter(m=>m.tile!=null).length,ez=B.map.filter(m=>m.tile!=null).length;if(ez>ea)ch.push({t:`Explored ${ez-ea} new place${ez-ea>1?'s':''}`,c:'good'});
-    if(G.scen==='marooned'&&A.sc.pile!==B.sc.pile)ch.push({t:`Signal pile: ${A.sc.pile} → ${B.sc.pile} of 15 wood`,c:'good'});
-    if(G.scen==='hexed'&&A.sc.crosses.length!==B.sc.crosses.length)ch.push({t:`Crosses: ${A.sc.crosses.length} → ${B.sc.crosses.length} of 5`,c:'good'})
+    if(G.scen==='marooned'&&A.sc.pile!==B.sc.pile)ch.push({t:`Signal pile: ${A.sc.pile} → ${B.sc.pile} of ${pileAll()} wood`,c:'good'});
+    if(G.scen==='hexed'&&A.sc.crosses.length!==B.sc.crosses.length)ch.push({t:`Crosses: ${A.sc.crosses.length} → ${B.sc.crosses.length} of ${crossAll()}`,c:'good'})
   return ch}
 // why life and food went down on day r, read from the log: {hurt:{name:['no shelter ×2',...]}, food:['eaten 2','spoiled 1',...]}
 function dayWhy(r){const hurt={};const cnt={};
@@ -46,5 +46,5 @@ function endLine(){const fs=(FL().scen||{})[G.scen]||{};if(!G.over)return '';if(
     const how=DEATH_LINE[why]||(BEASTS.some(b=>b.n===why)?`was killed by the ${why}`:why?`died (${why})`:'died of their wounds');
     return `${who} ${how}. We bury our friend above the tide line. Without them the rest of us cannot hold out, and the journal ends here.`}
   if(/cut off/.test(w))return 'The ground gives way beneath the camp. Everything we built slides into the dark, and the journal ends here.';
-  if(/Time ran out/.test(w))return G.scen==='marooned'?(has('fire')?`The last day passes. The pile never reached the top (${G.sc.pile} of 15), and the ships sailed by without seeing us.`:`The last day passes. Without a fire nobody saw our pile (${G.sc.pile} of 15), and the ships sailed by.`):fs.lose||'';
+  if(/Time ran out/.test(w))return G.scen==='marooned'?(has('fire')?`The last day passes. The pile never reached the top (${G.sc.pile} of ${pileAll()}), and the ships sailed by without seeing us.`:`The last day passes. Without a fire nobody saw our pile (${G.sc.pile} of ${pileAll()}), and the ships sailed by.`):fs.lose||'';
   return fs.lose||''}

@@ -19,21 +19,21 @@ const BXP = (() => {
   const item = k => ['it:' + k, () => ({ n: ITEMS[k].n, ty: 'Starting item, 2 uses', pic: pic(artOk('item-' + k) ? ART_DIR + 'item-' + k + '.webp' : icon('act-camp')), x: ITEMS[k].x })];
   const invTy = I => I.kind === 'start' ? 'Starting invention' : I.kind === 'glass' ? 'Glass invention' : I.kind === 'home' ? 'Better shelter' : I.kind === 'personal' ? 'Own invention of the ' + CHARS[I.owner].n : 'Invention';
   const inv = (k, ty) => ['v:' + k, () => { const I = INVENTIONS[k]; return { n: I.n, ty: ty || invTy(I), pic: pic(invPic(k)), x: I.x, foot: ['Needs: ' + invNeedPlain(I) + '.'] }; }];
-  const sheetInv = scen => Object.entries(SCENARIOS[scen].invs).map(([k, I]) => ['si:' + scen + '.' + k, () => ({ n: I.n, ty: 'Tool of ' + SCENARIOS[scen].n, pic: pic(invPic(k)), x: I.x, foot: ['Needs: ' + invNeedPlain(I) + (I.rp ? `, ${I.rp} rope` : '') + '.'] })]);
-  const tile = t => ['t:' + t.no, () => ({ n: `Tile ${t.no}: ${t.terr}`, ty: 'Island tile' + (t.no === SCENARIOS.volcano.startTile ? ', with the volcano side' : ''), pic: pic(`media/hex-${t.terr}.webp`), x: `Sources: ${t.src.map(s => RXW[s].toLowerCase()).join(', ') || 'none'}.${t.beast ? ' An animal joins the hunt.' : ''}${t.disc ? ` Finds: ${t.disc}.` : ''}${t.totem ? ' A totem.' : ''}${t.shelter ? ' A natural shelter.' : ''}` })];
+  const sheetInv = scen => Object.entries(sheetOf(scen).invs).map(([k, I]) => ['si:' + scen + '.' + k, () => ({ n: I.n, ty: 'Tool of ' + sheetOf(scen).n, pic: pic(invPic(k)), x: I.x, foot: ['Needs: ' + invNeedPlain(I) + (I.rp ? `, ${I.rp} rope` : '') + '.'] })]);
+  const tile = t => ['t:' + t.no, () => ({ n: `Tile ${t.no}: ${t.terr}`, ty: 'Island tile' + (t.no === 10 ? ', with the volcano side' : ''), pic: pic(`media/hex-${t.terr}.webp`), x: `Sources: ${t.src.map(s => RXW[s].toLowerCase()).join(', ') || 'none'}.${t.beast ? ' An animal joins the hunt.' : ''}${t.disc ? ` Finds: ${t.disc}.` : ''}${t.totem ? ' A totem.' : ''}${t.shelter ? ' A natural shelter.' : ''}` })];
   const space = p => ['sp:' + p, () => ({ n: 'Island space ' + (ISLE10.indexOf(p) + 1), ty: 'Space on the board', pic: pic('media/hex-fog-a.webp'), x: `A tile lies here once it is explored. It borders ${MAP[p].adj.filter(q => ISLE10.includes(q)).length} other spaces.` })];
   const RESPIC = { food: 'res-food', pfood: 'res-pfood', wood: 'res-wood', fur: 'res-fur', weapon: 'res-weapon', pal: 'res-palisade', roof: 'res-roof', det: 'act-rest', morale: 'act-camp', heal: 'act-rest' };
   const sign = ops => { for (const o of ops || []) { const p = RESPIC[o[0] === 'res' ? o[1] : o[0]]; if (p) return icon(p); } return icon('act-explore'); };
   const DSIGN = { fallentree: 'res-wood', goat: 'res-fur', healherbs: 'act-rest', herbs: 'act-camp', leaves: 'res-roof', larvae: 'res-food', machete: 'res-weapon', poison: 'res-weapon', thorns: 'res-palisade', tobacco: 'act-camp', veggies: 'res-food', candles: 'act-build' };
   const find = (k, ty) => ['d:' + k, () => { const d = DISCS[k]; return { n: d.n, ty: ty || 'Find from new land', pic: pic(icon(DSIGN[k] || (/rum|grog|spy|cross/.test(k) ? 'act-rest' : /pistol|sling|totem/.test(k) ? 'res-weapon' : /biscuits|coconuts|salt/.test(k) ? 'res-food' : 'act-explore'))), x: d.x + (d.pot ? ' Only with the Pot.' : '') }; }];
   const copies = (l, f) => l.flatMap(k => Array(DISCS[k].cp || 1).fill(f(k)));
-  const scFind = i => ['sf:' + i, () => ({ n: 'Scenario find ' + (i + 1), ty: 'Find whose effect the scenario gives', pic: pic(icon('act-explore')), x: 'What it does depends on the island we play:', y: SCEN_ORDER.filter(s => !SCENARIOS[s].box).map(s => [SCENARIOS[s].n, `${SCENARIOS[s].finds[i].n}. ${SCENARIOS[s].finds[i].x}`]) })];
+  const scFind = i => ['sf:' + i, () => ({ n: 'Scenario find ' + (i + 1), ty: 'Find whose effect the scenario gives', pic: pic(icon('act-explore')), x: 'What it does depends on the island we play:', y: SCEN_ORDER.filter(s => !sheetOf(s).box).map(s => [sheetOf(s).n, `${sheetOf(s).finds[i].n}. ${sheetOf(s).finds[i].x}`]) })];
   const who = k => ['ch:' + k, () => { const c = CHARS[k]; return { n: c.n, ty: `Castaway, ${c.die - 1} life`, pic: pic(facePic(k)), y: c.skills.map(s => [`${s.n} (${s.c} determination)`, s.x]), foot: c.inv && INVENTIONS[c.inv] ? [`Own invention: ${INVENTIONS[c.inv].n}.`] : [] }; }];
   const face = (k, s) => ['po:' + k + s, () => ({ n: CHARS[k].n, ty: `Portrait, side ${s + 1} of the sheet`, pic: pic(s ? XFACE(k + '2') : `media/camp-${k}.webp`), x: 'Both sides play the same. Choose the side under Change on the title screen.' })];
   const DN = { 'build-wound': 'Building: hurt die', 'build-success': 'Building: success die', 'build-adventure': 'Building: surprise die', 'gather-wound': 'Gathering: hurt die', 'gather-success': 'Gathering: success die', 'gather-adventure': 'Gathering: surprise die', 'explore-wound': 'Exploring: hurt die', 'explore-success': 'Exploring: success die', 'explore-adventure': 'Exploring: surprise die', 'weather-rain': 'Weather: rain die', 'weather-winter': 'Weather: winter die', 'weather-animals': 'Weather: animal die' };
   const FW = { wound: 'cross', blank: 'dot', success: 'tick', '?': 'ask' };
   const dice = k => ['di:' + k, () => ({ n: DN[k] || k, ty: 'Die, six sides', pic: die(k === 'weather-animals' ? 'paw' : k === 'weather-winter' ? 'snow' : k === 'weather-rain' ? 'cloud' : FW[DICE[k][0]] || 'tick'), x: 'Sides: ' + DICE[k].join(', ') + '.' })];
-  const scen = k => ['sc:' + k, () => { const S = SCENARIOS[k]; return { n: S.n, ty: `Scenario, ${S.rounds} days`, pic: pic(GOALP[k]), x: S.x }; }];
+  const scen = k => ['sc:' + k, () => { const S = sheetOf(k), t = taleOf(k); return { n: S.n, ty: `Scenario, ${S.rounds} days`, pic: pic(GOALP[k]), x: S.x, y: [['Goal', t[1]], ['Special', t[2]]].concat(S.box === 'log' ? S.finds.map(f => ['Find: ' + f.n, f.x]) : []) }; }];
   // counters, boards and tokens without a text of their own: [id, name, how many, what it is here, picture]
   const MARK = (id, n, num, x, p) => Array(num).fill(['mk:' + id, () => ({ n, ty: 'Marker or board', pic: p && p[0] === '<' ? p : pic(p || icon('act-build')), x })]);
   const helper = (id, n, x, p) => ['h:' + id, () => ({ n, ty: 'Helper', pic: pic(p), x })];
@@ -44,7 +44,7 @@ const BXP = (() => {
   const trait = (k, T, ty) => ['tr:' + ty + k, () => ({ n: T[k].n, ty, pic: die(ty === 'Trait' ? 'dot' : 'ask'), x: T[k].x, y: T[k].y ? [['But', T[k].y]] : [] })];
   const nat = (k, ty) => ['c:' + k.k, () => ({ n: k.n, ty, pic: pic(ty === 'Plant card' ? 'art/inv-corral.webp' : facePic('naturalist')), html: html(cardText(k)) })];
 
-  const baseScen = () => SCEN_ORDER.filter(k => !SCENARIOS[k].box), boxScen = b => SCEN_ORDER.filter(k => SCENARIOS[k].box === b);
+  const baseScen = () => SCEN_ORDER.filter(k => !sheetOf(k).box), boxScen = b => SCEN_ORDER.filter(k => sheetOf(k).box === b);
   const invs = f => Object.keys(INVENTIONS).filter(k => f(INVENTIONS[k], k));
   const BASECH = ['carpenter', 'cook', 'explorer', 'soldier'];
   const GR = {
@@ -109,8 +109,13 @@ const BXP = (() => {
       G_('Scenarios', boxScen('isles').map(scen)),
       G_('Also on these sheets', [].concat([inv('sraft'), inv('eshield')], ...boxScen('isles').map(sheetInv), Object.keys(DISCS).filter(k => DISCS[k].card).map(k => find(k, 'Card dug up on The Old Captain’s Chart')), Object.keys(LETTERS).map(n => ['le:' + n, () => ({ n: 'Letter ' + n, ty: 'Letter of the old captain', pic: pic('art/inv-map.webp'), x: LETTERS[n] })])), { extra: 1 })
     ],
-    x4: () => []
+    x4: () => [
+      G_('Stories we have from the other boxes', baseScen().concat(boxScen('isles')).map(scen)),
+      ...LEVELS.slice(0, 4).flatMap(([v, t]) => [G_(`${t}: the same islands, played differently`, boxScen('log').filter(k => sheetOf(k).base && taleOf(k)[0] === v).map(scen)), G_(`${t}: new stories`, boxScen('log').filter(k => !sheetOf(k).base && taleOf(k)[0] === v).map(scen))]),
+      G_('Tools on these sheets', boxScen('log').filter(k => !sheetOf(k).base).flatMap(sheetInv), { extra: 1 })
+    ]
   };
+  const LOGGAP = 'Choose a story under Change on the title screen. Not in the game yet: the hardest sheet of Yesterday and Today, because our scan does not show three of its signs; ' + LOGLEFT.length + ' new stories we have read but not built: ' + LOGLEFT.join(', ') + '; and 3 stories of a film licence, which stay out.';
   const sum2 = BX2.reduce((n, [, c]) => n + c, 0);
   const box = (b, n, d, k, book, o) => Object.assign({ b, n, d, k, book, what: 'cards and pieces', groups: () => GR[b]().filter(g => g.ids.length) }, o);
   const B = [
@@ -118,7 +123,7 @@ const BXP = (() => {
     box('x1', 'The Survey Ship', 'Mornings, mystery marks, a ship’s crew and five linked islands.', xOf('ship'), 130, { off: xOf('crew'), p: 'Everything of this box is in the game. The switch turns on the pieces for every island; choose the crew under Change on the title screen, and the five islands in the list of islands.' }),
     box('x2', 'The Whispering Dark', 'Not built: a horror mode and its own campaign.', null, sum2, { say: `missing: 0 of ${sum2} cards and pieces`, inL: 'missing', inT: 'not in the game', p: 'Nothing of this box is in the game. Most of its card texts are not public, and we do not invent them. In the box: ' + BX2.map(([w, c]) => `${c} ${w}`).join('; ') + '.' }),
     box('x3', 'The Driftwood Box', 'More cards, two castaways, glass, a crew and five scenarios.', xOf(''), 139, { off: ['crew', 'hdog'], p: 'Missing, 9 pieces: the blank cards, 3 morning cards and 6 surprise cards with nothing printed on them. The box leaves them to your pen. Choose one crew member or the dog under Change on the title screen; its scenarios are in the list of islands.' }),
-    box('x4', 'The Thick Logbook', 'A book of scenarios sold on its own.', null, 0, { say: 'missing: 41 of its 52 stories', inL: 'missing', inT: 'not in the game', p: 'A book of 52 stories. We have 11 of them: the 6 islands of the base game and the 5 of the Driftwood Box. Missing, 41: 18 easier or harder versions of these islands and 20 new stories, both read but not built yet, and 3 of a film licence, which stay out.' })];
+    box('x4', 'The Thick Logbook', 'Easier and harder sheets of our islands, and new stories.', null, 52, { what: 'stories', inL: 'in the list', inT: 'in the list of stories on the title', p: LOGGAP })];
   const put = (k, v) => { const x = UI.setup.x = UI.setup.x || {}; if (v) x[k] = 1; else delete x[k]; };
   const save = () => { UI.setup.chars = UI.setup.chars.filter(c => playable(UI.setup).includes(c)); if (!UI.setup.chars.length) UI.setup.chars = ['carpenter', 'cook']; setMode(UI.setup); try { localStorage.setItem('swi_x2', JSON.stringify(UI.setup.x)); } catch (e) { } };
   const api = GXBOX({ boxes: B, card: id => R[id](), get: k => !!(UI.setup.x || {})[k], put, save, title: () => UI.modal === 'start', render: () => renderModal(), play: () => { const b = $('#modal [data-a="start"]'); if (b) b.click(); } });

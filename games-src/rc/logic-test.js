@@ -4,7 +4,7 @@
 // usage: node logic-test.js            (quiet: failures + one summary line)
 //        node logic-test.js --md       (rewrite RULES-CHECKLIST.md from this table)
 const fs=require('fs'),vm=require('vm');
-const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ship.js','survey.js','survey-ship.js','survey-sea.js','survey-tribes.js','voyage-sea.js','voyage-tribes.js','survey-fever.js','ai.js'];
+const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ship.js','survey.js','survey-ship.js','survey-sea.js','survey-tribes.js','voyage-sea.js','voyage-tribes.js','survey-fever.js','logbook.js','logbook-tales.js','logbook-lands.js','ai.js'];
 const SRC=files.map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n')+';UI.pause=true;';
 // helpers that run inside the engine context
 const PRE=`
@@ -31,7 +31,7 @@ function NA(id,sec,rule,why){nas.push({id,sec,rule,why})}
 require('./logic-driftwood.js')(R,NA);
 require('./logic-ship.js')(R,NA);
 require('./logic-survey.js')(R,NA);
-require('./logic-isles.js')(R,NA);require('./logic-voyage.js')(R);
+require('./logic-isles.js')(R,NA);require('./logic-voyage.js')(R);require('./logic-log.js')(R);
 
 // ======================================================================= A. SETUP
 const A='Setup';

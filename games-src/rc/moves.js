@@ -57,7 +57,7 @@ function skillWhy(ci,k){const c=P(ci);if(!c||c.dead)return 'not here';const s=sk
   if(!PLANSKILLS.includes(k))return s.reroll?'offered when you roll the dice':k==='rage'||k==='knows'?'offered when you fight':k==='moonshine'?'offered in the weather phase':'not now';
   if(G.phase!=='plan'||G.q||G.over)return 'use it while planning';if(XSKILL[k])return XSKILL[k].why();
   switch(k){case 'thrifty':return thriftyTarget()?null:'plan a job that costs wood first';case 'idea':return G.inv.deck.length?null:'no inventions left in the deck';case 'hands':return G.plan.hands?'already active':null;
-  case 'remedy':return food()-(planOpen()?committed().food:0)<1?'needs 1 spare food (the plan uses the rest)':living().some(x=>x.w>0)?null:'nobody is wounded';case 'keeneye':return G.discs.length?null:'no tokens left';case 'recon':return G.tileDeck.length>1?null:'no tiles left';
+  case 'remedy':return food()-(planOpen()?committed().food:0)<1?'needs 1 spare food (the plan uses the rest)':living().some(x=>x.w>0)?null:'nobody is wounded';case 'keeneye':return G.discs.length||SC().keen?null:'no tokens left';case 'recon':return G.tileDeck.length>1?null:'no tiles left';
   case 'track':return G.hunt.length?null:'no beasts in the hunting deck';case 'drive':return G.beast.length?null:'the beast deck is empty';case 'fortify':return null}return null}
 function thriftyTarget(){let best=null,bw=0;for(const a of G.plan.acts){const w=actCost(a).wood;if(w>bw){bw=w;best=a}}return best}
 function useSkill(ci,k){const why=skillWhy(ci,k);if(why)return why;const c=P(ci);const s=skillsOf(c).find(x=>x.k===k);c.det-=s.c;c.used[k]=1;lg(`${c.nm} uses ${s.n}.`,'step');fx('skill',ci);
@@ -68,7 +68,7 @@ function useSkill(ci,k){const why=skillWhy(ci,k);if(why)return why;const c=P(ci)
   case 'remedy':pay('food',1,[],true);healWho(2,'Home Remedy: who is treated?');break;
   case 'broth':gain('food',1,{});break;
   case 'peptalk':morale(1);break;
-  case 'keeneye':{const a=G.discs.shift(),b=G.discs.shift();const o=[a,b].filter(Boolean).map((x,i,arr)=>({l:`Keep ${discName(x)}: ${discText(x)}`,frames:[{f:'fn',k:'keepDisc',k1:x,k2:arr[1-i]||null}]}));ask(ci,'Keen Eye: keep one token',o,{kind:'disc',force:1});break}
+  case 'keeneye':{if(SC().keen){SC().keen(ci);break}const a=G.discs.shift(),b=G.discs.shift();const o=[a,b].filter(Boolean).map((x,i,arr)=>({l:`Keep ${discName(x)}: ${discText(x)}`,frames:[{f:'fn',k:'keepDisc',k1:x,k2:arr[1-i]||null}]}));ask(ci,'Keen Eye: keep one token',o,{kind:'disc',force:1});break}
   case 'recon':{const top=G.tileDeck.slice(0,3);ask(ci,'Scout Ahead: which tile goes on top?',top.map(n=>({l:`Tile ${n}: ${TILES.find(t=>t.no===n).terr}${TILES.find(t=>t.no===n).src.length?' ('+TILES.find(t=>t.no===n).src.join(', ')+')':''}`,frames:[{f:'fn',k:'tileTop',n}]})),{kind:'tiles',force:1});break}
   case 'track':{const k2=G.hunt[0];ask(ci,BEAST[k2]?`Tracker: the next beast is ${cname(k2)} (strength ${BEAST[k2].str}).`:`Tracker: no beast yet, but this: ${cname(k2)}.`,[{l:'Leave it on top',frames:[]},{l:'Put it at the bottom',ops:[['huntTopBottom']]}],{kind:'track',force:1,beast:k2});break}
   case 'fortify':{const o=[{l:'Weapon +1',ops:[['weapon',1]]}];if(hasShelter())o.unshift({l:'Palisade +1',ops:[['pal',1]]});ask(ci,'Fortify',o,{kind:'fortify'});break}
@@ -102,13 +102,13 @@ function useKept(k){const w=keptWhy(k);if(w)return w;
   run();R();return null}
 FN.charm=fr=>{const o=fr.o,m=G.map[o.p];delete G.kept.m_amulet;if(o.t==='exh')delete m.exh[o.i];else if(o.t==='cov')m.cov=false;else if(o.t==='tok')delete m.tok[o.i];else if(o.t==='fog')m.fog=0;else delete m[o.t];lg(`${o.l} is gone.`,'good')};
 // ---------- discovery tokens ----------
-function discWhy(i){const o=G.own[i];if(!o)return 'gone';if(o.fut)return 'usable after the actions';const d=DISCS[o.k];if(G.over||G.q)return 'not now';if(holdOf(o.k))return 'it waits for its moment';
+function discWhy(i){const o=G.own[i];if(!o)return 'gone';if(o.fut)return 'usable after the actions';const d=DISCS[o.k];if(G.over||G.q)return 'not now';if(holdOf(o.k))return 'it waits for its moment';if(d.sc!=null&&SCENARIOS[G.scen].findCost&&(!richest()||richest().det<1))return 'needs 1 determination';
   if(XDISC[o.k]){const w=XDISC[o.k].why();if(w)return w}
   if(d.pot&&!has('pot'))return 'needs the Pot';if(o.k==='leaves')return 'used in the weather phase';if(o.k==='goat'&&G.weapon<1)return 'needs weapon 1';if(o.k==='thorns'&&!hasShelter())return 'needs a shelter';if(o.k==='healherbs'&&has('medicine'))return 'medicine is already made';if(o.k==='veggies')return 'used at night';
   if(G.phase!=='plan'&&!['night','weather'].includes(G.phase))return 'use it while planning';return null}
 function discUse(i){const why=discWhy(i);if(why)return why;useDisc(i);run();R();return null}
 // ---------- the signal pile (Marooned) ----------
-function pileWhy(n){if(G.scen!=='marooned')return 'not this scenario';if(!planOpen())return 'only while planning';const room=SCEN.marooned.pileRoom();if(!room)return G.sc.pile>=15?'the pile is complete':'one stage per round: done for this round';if(G.res.wood-committed().wood<1)return 'no spare wood';return null}
+function pileWhy(n){if(G.scen!=='marooned')return 'not this scenario';if(!planOpen())return 'only while planning';const room=SCEN.marooned.pileRoom();if(!room)return G.sc.pile>=pileAll()?'the pile is complete':'one stage per round: done for this round';if(G.res.wood-committed().wood<1)return 'no spare wood';return null}
 function pileAdd(n){const w=pileWhy(n);if(w)return w;SCEN.marooned.pileAdd(n);R();return null}
 // wood laid on the pile today can be taken back until the day starts (nothing hidden was shown)
-function pileTake(){const d=G.sc&&G.sc.today;if(!planOpen())return 'only while planning';if(!d||d.r!==G.round||d.n<1)return 'nothing was laid today';d.n--;G.sc.pile--;G.res.wood++;if(!PILE_CUM.includes(G.sc.pile)||G.sc.stageRound===G.round)G.sc.stageRound=0;lg(`1 wood comes back from the signal pile (${G.sc.pile}/15).`);return null}
+function pileTake(){const d=G.sc&&G.sc.today;if(!planOpen())return 'only while planning';if(!d||d.r!==G.round||d.n<1)return 'nothing was laid today';d.n--;G.sc.pile--;G.res.wood++;if(!pileCum().includes(G.sc.pile)||G.sc.stageRound===G.round)G.sc.stageRound=0;lg(`1 wood comes back from the signal pile (${G.sc.pile}/15).`);return null}

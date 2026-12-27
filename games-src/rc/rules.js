@@ -1,7 +1,7 @@
 // ===== The rules book (shell/gx-rules.js): the rules as this game applies them, at most 90 words a page. Pictures are the game's own. =====
 (function(){
 const M=k=>'media/'+k+'.webp',res=k=>M('icon-res-'+k),act=k=>M('icon-act-'+k),A=k=>'art/'+k+'.webp',die=s=>()=>DFACE(s),pawn=()=>pawnSvg({});
-const goal=k=>()=>GOALP[k],S=k=>SCENARIOS[k];
+const goal=k=>()=>GOALP[k],S=k=>sheetOf(k);
 const exNight=()=>`<div style="display:flex;justify-content:space-around;align-items:flex-start;padding:14px 8px;font-weight:700">${[['cloud','2 rain'],['snow','1 snow'],['paw','palisade −1']].map(([f,t])=>`<span style="display:grid;justify-items:center;gap:6px;width:112px;text-align:center"><span style="display:block;width:72px;height:72px">${DFACE(f).replace('<svg ','<svg style="width:72px;height:72px" ')}</span>${t}</span>`).join('')}<span style="display:grid;justify-items:center;gap:6px;width:112px;text-align:center"><img alt="" src="${res('roof')}" style="width:72px;height:72px;object-fit:contain">roof 1</span></div>`;
 const scen=(k,title,blocks,id)=>({id:id||k,title,blocks});
 // a page or a row of an added box is there only while that part is on (mixOn: ui.js)
@@ -287,9 +287,13 @@ const PAGES=[
   ['line','Four castaways: Carpenter, Cook, Explorer and Soldier. Tap Goal, then <b>All cards</b>, to see everything, with search.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','Names, card text and art are ours. Rules and numbers follow a published co-operative survival board game.'],
-  ['line','Six scenarios, and more in the Driftwood Box and the Survey Ship. Sheet 7 is a licensed bonus and is not offered.'],
+  ['line','Six scenarios, and more in the Driftwood Box, the Survey Ship and the Thick Logbook. Sheet 7 is a licensed bonus and is not offered.'],
   ['line','You pick who plays under <b>Change</b>. The Soldier is of less use with one or two castaways.'],
   ['line','Healing and moving camp at night are offered to you then.']]}];
+// the Thick Logbook: a page or more for every story of the list, from its own sheet (logbook*.js), at most about 75 words each
+{const out=[];for(const k of SCEN_ORDER){const s=S(k);if(s.box!=='log')continue;const t=taleOf(k),parts=[[]];let n=0;for(const x of `${s.x} ${s.more||''}`.match(/[^.!?]+[.!?]+(?:[”’)]+)?/g)){const w=x.trim().split(/\s+/).length;if(n+w>70){parts.push([]);n=0}parts[parts.length-1].push(x.trim());n+=w}
+  parts.forEach((p,i)=>out.push({id:k+(i||''),title:s.n+(i?', more':''),blocks:(i?[]:[['example',goal(k),`Thick Logbook, ${s.rounds} days. ${t[1]}.`]]).concat(p.length>2?[['line',p.slice(0,Math.ceil(p.length/2)).join(' ')],['line',p.slice(Math.ceil(p.length/2)).join(' ')]]:[['line',p.join(' ')]])}))}
+ PAGES.splice(PAGES.findIndex(p=>p.id==='mystery'),0,...out)}
 GXR.init({key:'shipwreck-isle',title:'Rules',pages:()=>PAGES.map(p=>Object.assign({},p,{blocks:p.blocks.filter(b=>!b.x||mixOn(b.x))})),opens:'[data-open="rules"]',onClose:()=>{if(typeof G!=='undefined'&&G)schedule()},
   colors:{paper:'#fffaf0',ink:'#43342a',soft:'#6a5748',line:'#d9c6a5',head:'#43342a',headInk:'#fffaf0',go:'#a83c28',goInk:'#ffffff'}});
 })();

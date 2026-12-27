@@ -129,7 +129,8 @@
     "hatchet: mountain and 1 wood, +1 wood source on the camp land",
     "mast: rope, 1 wood, 1 fur, 3 wood for the pile"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "marooned_e"
   },
   {
    "p": 14,
@@ -162,7 +163,8 @@
    "actions": [
     "temple, explore, 1-2 pawns, once a day: draw 3 mystery cards, take 2 treasures and 1 trap at most"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "hexed_e"
   },
   {
    "p": 16,
@@ -178,7 +180,7 @@
    ],
    "setup": "draw 3 starting items, keep 2, no storm glass",
    "rules": [
-    "on the rock 1 wound a night and 1 for each rain cloud",
+    "on the rock 1 wound a night and 1 for each cloud, rain or snow",
     "saved: she eats, sleeps, gets weather and event harm like a player, no determination, never first, costs stay",
     "she may rest, or gather with a sure hurt"
    ],
@@ -194,7 +196,8 @@
     "raft: rope 2 wood, then an explore job of 1-2 pawns fetches her, the ? face is a wound",
     "lifeboat: 6 wood, rope, 4 fur, knife"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "stranded_e"
   },
   {
    "p": 18,
@@ -231,7 +234,8 @@
    "actions": [
     "dig, explore, 1-2 pawns, on a totem: numbers in order, 3 / 4 / 4 / 5 mystery cards, all must be taken; 3 determination: draw all first, drop 1"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "volcano_e"
   },
   {
    "p": 20,
@@ -267,7 +271,7 @@
     "porridge, 1 pawn, 1 food: she heals 1"
    ],
    "kind": "new",
-   "check": "the two ? rule of the cave"
+   "ours": "mother"
   },
   {
    "p": 22,
@@ -303,7 +307,8 @@
     "dig, shovel, 1-2 pawns with the Explorer",
     "bridge, build, 1-2 pawns, four parts 2, 1, 1, 2 wood in order"
    ],
-   "kind": "new"
+   "kind": "new",
+   "ours": "drawbridge"
   },
   {
    "p": 24,
@@ -372,7 +377,8 @@
     "ballista: 2 wood rope, palisade +2 weapon +1",
     "canoe: river 1 wood, exploring draws 2 lands, keep 1"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "raiders_e"
   },
   {
    "p": 32,
@@ -405,7 +411,8 @@
     "garden: shovel 2 food, 4 food",
     "fence: shovel, palisade +1"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "settlers_e"
   },
   {
    "p": 34,
@@ -448,7 +455,8 @@
    "actions": [
     "save, 2 pawns, 1 cage: take a wounded beast, strength and weapon loss as in a fight, no food, fur or effects"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "cages_e"
   },
   {
    "p": 38,
@@ -479,7 +487,8 @@
     "ingredient, gather, 1-2 pawns",
     "antidote, build, 1-2 pawns"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "clocks_e"
   },
   {
    "p": 40,
@@ -506,7 +515,8 @@
     "search, 1-2 pawns: first 3: fight a beast without food or fur, then pay determination for cards; 4th: pay 3, the card number names the letter"
    ],
    "extra_paper": "letters, not in the scan",
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "captain_h"
   },
   {
    "p": 42,
@@ -527,7 +537,8 @@
     "1 explore pawn once",
     "1 determination each"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "cove_h"
   },
   {
    "p": 44,
@@ -577,7 +588,8 @@
    "actions": [
     "testimony, 1 pawn, determination = the clue space, after resting"
    ],
-   "kind": "new"
+   "kind": "new",
+   "ours": "lake"
   },
   {
    "p": 48,
@@ -620,7 +632,8 @@
    "actions": [
     "cook, 2 pawns"
    ],
-   "kind": "new"
+   "kind": "new",
+   "ours": "cooks"
   },
   {
    "p": 50,
@@ -642,20 +655,21 @@
    "book": "a rain cloud",
    "totem": "a beast lies face up here: each job there 1 wound, 2 without medicine",
    "finds": [
-    "stop a snow cloud",
+    "stop a rain cloud",
     "stop a snow cloud",
     "2 dry food for luring",
     "weapon +3 once"
    ],
    "tools": [
-    "pen: 1 wood and bricks: a beast there (strength does not count): each morning throw a wound-type die, a marked face gives 1 food (read the die on page 51 before building)"
+    "pen: 1 wood and bricks: a beast there (strength does not count): each morning throw the build wound die, a wound gives 1 food"
    ],
    "actions": [
     "shipwright, build, 1-2 pawns",
     "bait, gather, 1-2 pawns, all three gather dice: 2 dry food for luring",
     "lure, 2 pawns, last job of the day"
    ],
-   "kind": "new"
+   "kind": "new",
+   "ours": "ark"
   },
   {
    "p": 52,
@@ -693,7 +707,7 @@
    "for": "all",
    "length": "middle",
    "days": 10,
-   "weather": "rain 4, animals 5, rain 6, animals 7, winter 8, animals 9, winter 10, and wound marks of a colour on days 1-10",
+   "weather": "rain 4, animals 5, rain 6, animals 7, winter 8, animals 9, winter 10; wound marks: 1 brown, 2 brown grey, 3 brown, 4 green, 5 green, 6 brown grey, 7 none, 8 green, 9 grey, 10 grey",
    "goal": [
     "fight robbers of strength 9 or more in all, alive that night"
    ],
@@ -716,9 +730,10 @@
    ],
    "actions": [
     "high ground, explore, 1-2 pawns, camp on a mountain: 1 cover next to the camp off",
-    "scout, 1-2 pawns on a robber: turn it up or do the book effect at once"
+    "scout: 1 pawn the build success, gather wound and explore wound dice; 2 pawns the explore success and explore wound dice; turn it up or do the book effect at once"
    ],
-   "kind": "new"
+   "kind": "new",
+   "ours": "robbers"
   },
   {
    "p": 56,
@@ -818,7 +833,8 @@
    "rules": [
     "each night from day 2 each drinks 1 water, the rest dries up",
     "too little water: throw winter and animal die, the camp wanders that way; unknown land: 1 determination each and it is explored; off the map 1 wound each",
-    "fish and birds cost 1 more gather pawn, beasts give 1 food less"
+    "fish and birds cost 1 more gather pawn, beasts give 1 food less",
+    "mirage, winter die and build wound die: 1 cloud left / right, 2 snow clouds up, 2 rain clouds down; a wound is left, a blank right"
    ],
    "book": "before the river: a cover on the camp land or the next one, no digging there; after it: one player fights a beast in the weather phase",
    "totem": "morale -1 and 1 more random invention",
@@ -833,9 +849,10 @@
     "garden: shovel, 4 wood and the well, camp on a river: win"
    ],
    "actions": [
-    "dig, 1 pawn, needs a tool (its sign is faint, shovel by the job picture): two ? dice, 1 water each"
+    "dig, 1 pawn, needs the shovel: the ? dice of building and gathering, 1 water each"
    ],
-   "kind": "new"
+   "kind": "new",
+   "ours": "dry"
   },
   {
    "p": 62,
@@ -865,7 +882,8 @@
     "dive, rope made, end of the day: 1 pawn 1 die, 1 mark; 2 pawns 2 dice, 2 marks; 3 pawns 3 dice, 4 marks; blue ones go back",
     "offer, 2 pawns on the farthest land"
    ],
-   "kind": "new"
+   "kind": "new",
+   "ours": "pearls"
   },
   {
    "p": 64,
@@ -893,7 +911,8 @@
    "tools": [
     "hatchet and mast as in base sheet 1"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "marooned_h"
   },
   {
    "p": 66,
@@ -965,7 +984,8 @@
     "altar: 3 wood, again and again, one a day",
     "bell: mountain and rope, 1 more pawn, 4 fog off"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "hexed_h"
   },
   {
    "p": 76,
@@ -983,14 +1003,15 @@
     "whenever the palisade changes: 1 determination from every castaway or her top life box is lost; a lost box on her marker: all lost"
    ],
    "book": "palisade -1",
-   "totem": "numbers in order: 1 finder 2 wounds; 2 morale -2, and without the spear or shovel (sign unclear) beasts at night count 5; 3 rope, without the dam the animal die also costs 1 palisade; 4 2 fur",
+   "totem": "numbers in order: 1 finder 2 wounds; 2 morale -2, and without the shovel beasts at night count 5; 3 rope, without the dam the animal die also costs 1 palisade; 4 2 fur",
    "finds": [
     "girl heals 1",
     "2 wood for raft and lifeboat",
     "animal die off once",
     "1 dry food"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "stranded_h"
   },
   {
    "p": 78,
@@ -1085,7 +1106,8 @@
     "look, 1 pawn, woman found: see one pile, shuffle it",
     "wrecks, gather, 1-2 pawns in camp: 2 finds of one pile, keep 1"
    ],
-   "kind": "new"
+   "kind": "new",
+   "ours": "evil"
   },
   {
    "p": 84,
@@ -1115,7 +1137,8 @@
     "stall: shovel 1 wood",
     "salt barrels: 2 wood, each night 1 food becomes 1 dry food"
    ],
-   "kind": "new"
+   "kind": "new",
+   "ours": "debt"
   },
   {
    "p": 86,
@@ -1205,7 +1228,8 @@
    "actions": [
     "dig, 1-2 pawns: 3 / 5 / 5 / 5 mystery cards, all taken; places 3 and 4 cost 1 more pawn"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "volcano_h"
   },
   {
    "p": 94,
@@ -1242,7 +1266,8 @@
    "actions": [
     "clear land, 2 pawns in camp: 1 cover off"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "settlers_h"
   },
   {
    "p": 96,
@@ -1284,7 +1309,8 @@
    "actions": [
     "save, 2 pawns"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "cages_h"
   },
   {
    "p": 100,
@@ -1387,7 +1413,8 @@
    "tools": [
     "ballista and canoe as in the base sheet"
    ],
-   "kind": "variant"
+   "kind": "variant",
+   "ours": "raiders_h"
   },
   {
    "p": 106,
@@ -1416,7 +1443,7 @@
     "ingredient, gather, 2-3 pawns",
     "antidote, build, 2-3 pawns"
    ],
-   "check": "three faint signs",
+   "check": "looked at again in high resolution on 27 Dec: the kind of the mystery card in the past, the first sign of the present find 1 and the kind in find 3 cannot be read; the trap in find 4 can. Not built.",
    "kind": "variant"
   },
   {
@@ -1476,7 +1503,8 @@
     "8": "mountain, hills",
     "9": "river, plains",
     "10": "mountain, hills"
-   }
+   },
+   "ours": "nightbeasts"
   },
   {
    "p": 110,

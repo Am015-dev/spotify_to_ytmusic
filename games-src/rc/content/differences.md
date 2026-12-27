@@ -32,4 +32,14 @@ Unreadable or printed nowhere: how well the ship is repaired when island 3 is pl
 | cove, first find | pay 1 wood: morale +1 | 1 wood and palisade +1 (box sheet and book agree) | as printed |
 | base, sheet 7 | missing | a film licence | stays out |
 
+## 27 Dec, fourth round: the logbook
+
+| our key | ours before | printed | now |
+|---|---|---|---|
+| x4, easier and harder sheets | none | 18 | 17 as printed; the hardest sheet of clocks is not built: three signs cannot be read |
+| x4, new stories | none | 20 | 11 as printed: mother, drawbridge, pearls, ark, robbers, lake, cooks, dry, debt, evil, nightbeasts |
+| mark for danger on building or gathering | did nothing | 1 wound without a weapon, like on exploring | as printed |
+
+Read from the text of the sheets, not said outright there: the child's idea of settlers_e may take the place of one of the 9 random tools; Ada's morale mark counts only once she is in our camp; the robbers' marks of the day are thrown before supper.
+
 The printed sheets of cove, clocks, cages and captain were compared again with our data: no other difference in days, weather, finds, book sign and totems.
