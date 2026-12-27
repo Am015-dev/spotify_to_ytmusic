@@ -17,4 +17,5 @@ The same seeded position in all three looks: after-phone.jpg, after-laptop.jpg, 
 Scores, my own and not an independent audit: readable 9, beautiful 8, feels like a game 9, clear next step 8, fits the style 9.
 Cost: at most 46 draw calls and 138,000 triangles (laptop, five players), 68,000 on the phone. Download 36 KB plus the 200 KB bomb.
 Tests: job 1 by taps to the win at 402x724 and 1366x768, with and without 3D: same history, no page error. Lost context, a loss, a lesson and five players checked. The page without the switch is the same byte for byte except the address of the lazy file. guard.py ok.
-Hook lines unchanged. Not good yet: never run on a real phone; the first picture without the bomb model can last a moment on a slow line.
+Until the bomb model has loaded, or if it never does, today's painting lies in its place.
+Hook lines unchanged. Not good yet: never run on a real phone, so its speed is unknown.
