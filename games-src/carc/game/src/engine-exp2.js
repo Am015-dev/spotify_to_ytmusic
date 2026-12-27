@@ -449,9 +449,9 @@ function doMktno(){const p=G.cur.mq[0].p;lg(`${P(p).nm} scores the road.`);mktNe
 // the quarters' points, when a road, town or priory is finished (not in the final scoring): wagon, mint, binder
 function mktPaid(F,r,pts,win,fs){if(!G.mkt)return;const has=(q,p)=>G.mkt.q[q].some(f=>f.p===p);
   for(let p=0;p<G.np;p++){
-    if(F.ty==='R'&&pts>0&&win.includes(p)&&has('wagon',p)){const v=units(F).length;pay(p,v,'extra','mkt');lg(`${P(p).nm}’s wagon scores ${v} for the road.`,'good')}
-    if(F.ty==='C'&&F.pen>0&&has('mint',p)&&fs.some(f=>f.p===p&&isFol(f.k))){const v=3*F.pen;pay(p,v,'extra','mkt');lg(`${P(p).nm}’s mint scores ${v} for the town.`,'good')}
-    if(F.ty==='M'&&has('binder',p)){pay(p,4,'extra','mkt');lg(`${P(p).nm}’s binder scores 4 for the priory.`,'good')}}}
+    if(F.ty==='R'&&pts>0&&win.includes(p)&&has('wagon',p)){const v=units(F).length;pay(p,v,'extra','mkt');fx('score',{r:-1,pts:v,win:[p],by:G.cur.p,fs:[],extra:'wagon',k:F.tiles[0]});lg(`${P(p).nm}’s wagon scores ${v} for the road.`,'good')}
+    if(F.ty==='C'&&F.pen>0&&has('mint',p)&&fs.some(f=>f.p===p&&isFol(f.k))){const v=3*F.pen;pay(p,v,'extra','mkt');fx('score',{r:-1,pts:v,win:[p],by:G.cur.p,fs:[],extra:'mint',k:F.tiles[0]});lg(`${P(p).nm}’s mint scores ${v} for the town.`,'good')}
+    if(F.ty==='M'&&has('binder',p)){pay(p,4,'extra','mkt');fx('score',{r:-1,pts:4,win:[p],by:G.cur.p,fs:[],extra:'books',k:F.tiles[0]});lg(`${P(p).nm}’s binder scores 4 for the priory.`,'good')}}}
 // ---------- fog and ghosts (switch gh) ----------
 // Fog lies on roads and fields: TT.fog lists the tile's sides it reaches. A tile that continues a fog bank sets a ghost beside a follower of another seat; a foggy side
 // against a side without fog sets one beside an own follower. G.cur.ghq holds what is still due ('o' another seat, 'm' my own). Two ghosts at most stand by a follower (f.gh): the third drives it off.

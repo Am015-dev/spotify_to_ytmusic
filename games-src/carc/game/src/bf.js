@@ -86,6 +86,8 @@ function scoreCap(d,final){const F=G.fd[d.r];const ty=F?FEATW[F.ty]:'feature',n=
   if(d.extra==='sprite')return `${nm} +${d.pts}: the sprite`;
   if(d.extra==='wine')return `${nm} +${d.pts}: a wine`;
   {const x={mkisle:'the island',cart:'the cart square',treat:'a treat',flip:'the hidden tile',sight:'the road'}[d.extra];if(x)return `${nm} ${d.pts<0?'−'+-d.pts:'+'+d.pts}: ${x}`}
+  {const x={wagon:'wagons',mint:'the mint',books:'books',vil:'a village'}[d.extra];if(x)return `${nm} ${d.pts<0?'−'+-d.pts:'+'+d.pts}: ${x}`}
+  if(d.extra==='toll')return `${nm} +${d.pts}: toll, ${[d.n?d.n+' picture'+(d.n>1?'s':''):'',d.tn?d.tn+' group'+(d.tn>1?'s':'')+' of travellers':''].filter(Boolean).join(' and ')}`;
   if(d.extra==='mk')return `${nm} +${d.pts}: a marker`;
   if(d.extra==='rob')return `${nm} +${d.pts}: the robber`;
   if(d.extra==='fruit'||d.extra==='sell')return `${nm} +${d.pts}: fruit`;
