@@ -7720,6 +7720,7 @@ var LD_ART = {"emb0":"data:image/webp;base64,UklGRlolAABXRUJQVlA4IE4lAADwpQCdASp
 //   LD.stripView(G, seat) / LD.checkInvariants(G) / LD.text(G)
 // 2 players: a third seat, the drone "Echo", plays 14 cards laid out in a double row (face-up top, face-down underneath). The Captain flies it.
 // Cards: 0..35 colour cards (suit*9 + value-1), 36..39 Lanterns 1..4 (trumps). Seats are clockwise: seat i+1 sits to the left of seat i.
+// With two divers they choose the drone's side (o.drone): 'right' of seat 0 (clockwise 0, 1, drone) or 'left' (0, drone, 1; G.step = 2).
 (function (g) {
 'use strict';
 const LD = g.LD = g.LD || {};
@@ -8012,7 +8013,7 @@ const secs = m => m.timer ? m.timer.sec : 0;
 function newGame(o) {
   o = o || {};
   const hn = Math.max(2, Math.min(5, o.players | 0 || 3)), two = hn === 2, np = two ? 3 : hn;
-  const G = { v: 1, rng: ((o.seed | 0) || 1) | 0, seed: (o.seed | 0) || 1, hn, np, two, helper: two ? 2 : -1, stack: o.stack || null, att: 0, logN: 0, evN: 0, log: [], events: [], used: {}, tdeck: [], tdisc: [], timerOn: !!o.timer, nolog: !!o.nolog };
+  const G = { v: 1, step: two && o.drone === 'left' ? 2 : 1, rng: ((o.seed | 0) || 1) | 0, seed: (o.seed | 0) || 1, hn, np, two, helper: two ? 2 : -1, stack: o.stack || null, att: 0, logN: 0, evN: 0, log: [], events: [], used: {}, tdeck: [], tdisc: [], timerOn: !!o.timer, nolog: !!o.nolog };
   G.players = [];
   for (let i = 0; i < hn; i++) G.players.push({ seat: i, name: (o.names && o.names[i]) || D.names[i % 5], ai: (o.ai && o.ai[i]) || null, hand: [], stacks: null, pingUsed: 0, mem: {} });
   if (two) G.players.push({ seat: 2, name: D.helper.name, ai: null, helper: 1, hand: [], stacks: [], pingUsed: 1, mem: {} });
@@ -8058,8 +8059,9 @@ function applyStack(G) {
 function nextAttempt(G, o) { if (G.phase !== 'over') return G; if (G.result && G.result.free) G.free = (G.free || 0) + 1; G.events = []; startAttempt(G, o || {}); return G; }
 
 // ---------- job selection ----------
+const nxt = (G, s) => (s + (G.step || 1)) % G.np;   // the seat that plays after s
 const rem = G => G.tasks.map((t, i) => t.owner < 0 ? i : -1).filter(i => i >= 0);
-function orderFrom(G, s0, skipCap) { const o = []; for (let k = 0; k < G.np; k++) { const s = (s0 + k) % G.np; if (skipCap && s === G.cap) continue; o.push(s); } return o; }
+function orderFrom(G, s0, skipCap) { const o = []; for (let k = 0; k < G.np; k++) { const s = (s0 + k * (G.step || 1)) % G.np; if (skipCap && s === G.cap) continue; o.push(s); } return o; }
 function initAssign(G) {
   const m = G.mission, K = G.tasks.length;
   const A = G.as = { mode: m.sel, order: orderFrom(G, G.cap), i: 0, K0: K, idle: 0, stage: '', votes: {}, asked: [], vol: [], need: 0, actor: G.cap, owners: [] };
@@ -8068,7 +8070,7 @@ function initAssign(G) {
   if (m.sel === 'hard') { A.mode = 'hardfirst'; A.actor = G.cap; }
   if (m.sel === 'cmd') { A.mode = 'cmd'; A.stage = 'keep'; A.actor = G.cap; }
   if (m.sel === 'vote') { A.mode = 'vote'; A.actor = -1; }
-  if (m.sel === 'one' || m.sel === 'two') { A.mode = 'vol'; A.need = m.sel === 'one' ? 1 : 2; A.cands = orderFrom(G, (G.cap + 1) % G.np).filter(s => s !== G.cap && isDiver(G, s)).concat([G.cap]); A.ci = 0; A.actor = A.cands[0]; }
+  if (m.sel === 'one' || m.sel === 'two') { A.mode = 'vol'; A.need = m.sel === 'one' ? 1 : 2; A.cands = orderFrom(G, nxt(G, G.cap)).filter(s => s !== G.cap && isDiver(G, s)).concat([G.cap]); A.ci = 0; A.actor = A.cands[0]; }
   // an open briefing has no fixed order: after everybody has said what they would like, the people choose before the computer divers
   if (m.sel === 'free') { A.mode = 'free'; A.order = A.order.filter(s => isDiver(G, s) && !G.players[s].ai).concat(A.order.filter(s => !isDiver(G, s) || G.players[s].ai)); }
   if (A.mode === 'draft' || A.mode === 'free') A.actor = A.order[0];
@@ -8137,7 +8139,7 @@ function assignApply(G, c, m) {
   const adv = () => { A.i++; A.actor = A.order[A.i % A.order.length]; };
   switch (m.t) {
     case 'take':
-      if (A.mode === 'hardfirst') { take(G, act, m.i); A.mode = 'draft'; A.order = orderFrom(G, (G.cap + 1) % G.np); A.i = -1; if (rem(G).length) { A.i = 0; A.actor = A.order[0]; } if (A.K0 < G.np) A.pass = true; break; }
+      if (A.mode === 'hardfirst') { take(G, act, m.i); A.mode = 'draft'; A.order = orderFrom(G, nxt(G, G.cap)); A.i = -1; if (rem(G).length) { A.i = 0; A.actor = A.order[0]; } if (A.K0 < G.np) A.pass = true; break; }
       take(G, act, m.i);
       if (A.mode === 'draft') { A.idle = 0; if (rem(G).length) adv(); }
       else if (A.mode === 'free') A.idle = 0;
@@ -8146,7 +8148,7 @@ function assignApply(G, c, m) {
     case 'pass': lg(G, sv(G, act, 'passes', 'pass') + '.'); ev(G, { t: 'pass', seat: act }); adv(); break;
     case 'done': A.idle++; if (A.mode === 'split') { const k = A.owners.indexOf(act); A.actor = A.owners[(k + 1) % A.owners.length]; } else adv(); break;
     case 'keep': for (const t of G.tasks) t.owner = G.cap; lg(G, sv(G, G.cap, 'keeps', 'keep') + ' every job.'); break;
-    case 'offer': A.stage = 'ask'; A.cands = orderFrom(G, (G.cap + 1) % G.np).filter(s => s !== G.cap && isDiver(G, s)); A.ci = 0; A.actor = A.cands[0]; ev(G, { t: 'offer' }); break;
+    case 'offer': A.stage = 'ask'; A.cands = orderFrom(G, nxt(G, G.cap)).filter(s => s !== G.cap && isDiver(G, s)); A.ci = 0; A.actor = A.cands[0]; ev(G, { t: 'offer' }); break;
     case 'accept': for (const t of G.tasks) t.owner = act; G.offered = true; lg(G, sv(G, act, 'takes', 'take') + ' every job. All signalling happens before the first trick.'); break;
     case 'decline': A.ci++; if (A.ci >= A.cands.length) { for (const t of G.tasks) t.owner = G.cap; lg(G, 'Nobody volunteers: ' + sv(G, G.cap, 'keeps', 'keep') + ' every job.'); } else A.actor = A.cands[A.ci]; break;
     case 'vote': {
@@ -8387,7 +8389,7 @@ function canWin(G, H0, own, left) {
       const c = check(), r = c < 0 ? false : c > 0 ? true : go(w, [], -1);
       flip.forEach(i => { st[i] = [-2, st[i][0]]; }); S.tricks.pop(); return r;
     }
-    const s = (lead + plays.length) % np, drone = st && s === G.helper; let cards = drone ? st.map(x => x[0]).filter(x => x >= 0) : H[s].slice();
+    const s = (lead + plays.length * (G.step || 1)) % np, drone = st && s === G.helper; let cards = drone ? st.map(x => x[0]).filter(x => x >= 0) : H[s].slice();
     if (!plays.length) { if (m.m12) { cards = cards.filter(x => suit(x) !== 0 && suit(x) !== LAN); } } else { const f = cards.filter(x => suit(x) === ls); if (f.length) cards = f; }
     if (m.m27 && !(S.tricks.length === S.ntr - 1 && plays.length === np - 1)) cards = cards.filter(x => x !== SU5);
     for (const c of cards) {
@@ -8440,7 +8442,7 @@ function doPlay(G, s, c) {
   ev(G, { t: 'play', seat: s, c, n: T.n });
   if (G.mission.m27 && c === SU5 && !(T.n === G.ntr - 1 && T.plays.length === G.np)) { T.bad27 = 1; finish(G, false, 'Trick ' + (T.n + 1) + ': ' + G.players[s].name + ' played the Sunstar 5 too early. It must be the very last card of the dive.'); return; }
   if (T.bad) { finish(G, false, 'Trick ' + (T.n + 1) + ': ' + G.players[T.lead].name + ' had to lead with ' + cn(T.plays[0].c) + ', but no trick may be led with a Coral card or a Lantern.'); return; }
-  if (T.plays.length < G.np) { T.turn = (s + 1) % G.np; return; }
+  if (T.plays.length < G.np) { T.turn = nxt(G, s); return; }
   const w = trickWinner(T.plays, T.ls, T.cu), wc = T.plays.find(p => p.s === w).c;
   const k = { n: T.n, lead: T.lead, ls: T.ls, plays: T.plays.map(p => ({ s: p.s, c: p.c })), w, wc, cu: T.cu || '' };
   G.tricks.push(k);
@@ -8568,7 +8570,7 @@ function checkInvariants(G) {
   if (G.phase === 'play' && G.cap >= 0 && !G.players[G.cap].hand.length && G.tricks.length === 0) e.push('captain lost lantern 4');
   return e;
 }
-Object.assign(LD, { tries, hopeless, reminder, curseAt, newGame, nextAttempt, moves, apply, pending, stripView, checkInvariants, text, expire, clone, jobStatus, condBroken, suit, val, trickWinner, explainJob, explainText, ntrOf, playable, canPing, pingMoves, ctl, isDiver, diverSeats, orderFrom, conflict, splitOK, claims, noJobs, talking, canTake, needRedeal,
+Object.assign(LD, { tries, hopeless, reminder, curseAt, newGame, nextAttempt, moves, apply, pending, stripView, checkInvariants, text, expire, clone, jobStatus, condBroken, suit, val, trickWinner, explainJob, explainText, ntrOf, playable, canPing, pingMoves, ctl, isDiver, diverSeats, orderFrom, nxt, conflict, splitOK, claims, noJobs, talking, canTake, needRedeal,
   validMoves: moves, performMove: (G, m, s) => apply(G, s, m), sideToAct: pending, render_game_to_text: text,
   _: { rnd, shuffle, KIND, tw, ntrOf, startPlay, finish, afterTrick, dealHands, drawTasks, holdsMission, statusAll, doPlay, playable, remVal, remSuit, wonBy, cardsWon, longestRun, startAttempt, TASKS } });
 // the status functions read S.tricks: make G answer to it
@@ -8677,7 +8679,7 @@ function sampleHands(V, B, rng) {
 // ---------- a simulation state shaped like G (so the real rules run unchanged) ----------
 function simBase(V) {
   const W = {
-    v: 1, boss: V.boss || null, np: V.np, hn: V.hn, two: V.two, helper: V.helper, mission: V.mission, comm: V.comm, cap: V.cap, ntr: V.ntr, nolog: true, phase: 'play', att: V.att, logN: 0, evN: 0, log: [], events: [], pool: 0,
+    v: 1, step: V.step, boss: V.boss || null, np: V.np, hn: V.hn, two: V.two, helper: V.helper, mission: V.mission, comm: V.comm, cap: V.cap, ntr: V.ntr, nolog: true, phase: 'play', att: V.att, logN: 0, evN: 0, log: [], events: [], pool: 0,
     pl: V.pl.slice(), tricks: V.tricks.slice(), pings: V.pings, firstW: V.firstW, lastCard: V.lastCard, offered: V.offered, result: null, rng: 1, seed: 1,
     tasks: V.tasks.map(t => ({ id: t.id, owner: t.owner, pn: t.pn, st: 0 })),
     players: V.players.map(p => ({ seat: p.seat, helper: p.helper, hand: [], stacks: null })), trick: null
@@ -8766,14 +8768,14 @@ function ruleU(W, T, w, cur, last) {
   }
   if (m.m27) {   // the Sunstar 5 must be the very last card: its owner sits last in the final trick, so the next diver wins the one before
     const S5 = 3 * 9 + 4, own = W.players.findIndex(p => (p.helper ? p.stacks.some(st => st[0] === S5 || st[1] === S5) : p.hand.includes(S5)));
-    if (own >= 0) { if (T.n === W.ntr - 2) u += w === (own + 1) % np ? 30 : -30; const mine = cur.find(p => p.s === own); if (mine && suit(mine.c) === 3 && T.ls !== 3 && T.plays.length) u -= 2; if (!last && w !== own && suit(cur[0].c) === 3) u -= 1; }
+    if (own >= 0) { if (T.n === W.ntr - 2) u += w === LD.nxt(W, own) ? 30 : -30; const mine = cur.find(p => p.s === own); if (mine && suit(mine.c) === 3 && T.ls !== 3 && T.plays.length) u -= 2; if (!last && w !== own && suit(cur[0].c) === 3) u -= 1; }
   }
   return u;
 }
 function trickU(W, s, c, ori) {
   const T = W.trick, np = W.np; const cur = T.plays.map(p => ({ s: p.s, c: p.c })); cur.push({ s, c }); const ls = T.plays.length ? T.ls : suit(c);
-  let turn = (s + 1) % np; const added = [c];
-  while (cur.length < np) { const lc = lowestLegal(W, turn, ls, cur); if (lc < 0) return -99; cur.push({ s: turn, c: lc }); added.push(lc); turn = (turn + 1) % np; }
+  let turn = LD.nxt(W, s); const added = [c];
+  while (cur.length < np) { const lc = lowestLegal(W, turn, ls, cur); if (lc < 0) return -99; cur.push({ s: turn, c: lc }); added.push(lc); turn = LD.nxt(W, turn); }
   const w = LD.trickWinner(cur, ls, T.cu), wc = cur.find(p => p.s === w).c;
   const k = { n: T.n, lead: T.lead, ls, plays: cur, w, wc };
   const before = W.tasks.map((t, i) => soft(W, i));
@@ -8861,7 +8863,7 @@ function rate(V, me, ti, level, actor) {
   const key = stable(V, me) + '|' + ti + '|' + actor + '|' + level; if (RC.has(key)) return RC.get(key);
   if (RC.size > 4000) RC.clear();
   const mine = fit(V, me, ti, actor, K, null);
-  const others = LD.orderFrom(V, (actor + 1) % V.np).filter(s => s !== actor && !V.players[s].helper).slice(0, 2);
+  const others = LD.orderFrom(V, LD.nxt(V, actor)).filter(s => s !== actor && !V.players[s].helper).slice(0, 2);
   let oth = 0; for (const s of others) oth += fit(V, me, ti, s, Math.max(2, K >> 1), null); oth /= Math.max(1, others.length);
   const r = { mine, oth }; RC.set(key, r); return r;
 }
@@ -8918,7 +8920,7 @@ function rateAll(V, me, level, asOwner) {
   const lv = lvl(level), K = Math.max(2, Math.round(lv.K * .8));
   const wl = worlds(V, me, K, 77).W; let ok = 0, ok2 = 0, n = 0;
   for (const W0 of wl) {
-    for (const who of [me, V.cap === me ? (me + 1) % V.np : V.cap]) {
+    for (const who of [me, V.cap === me ? LD.nxt(V, me) : V.cap]) {
       const W = cloneW(W0); W.tasks.forEach(t => { t.owner = who; }); W.phase = 'play'; W.trick = { n: 0, lead: V.cap, turn: V.cap, plays: [], ls: -1, cu: LD.curseAt(W, 0) }; W.tricks = []; W.pl = new Array(40).fill(0); roll(W);
       if (who === me) { ok += W.result && W.result.ok ? 1 : 0; n++; } else ok2 += W.result && W.result.ok ? 1 : 0;
     }
@@ -9773,7 +9775,7 @@ const suitOf = D.suitOf, valOf = D.valOf;
 const $ = s => /^#[\w-]+$/.test(s) ? document.getElementById(s.slice(1)) : document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const DEF = { np: 4, level: 'normal', lv: ['hard', 'normal', 'normal', 'easy'], seats: [0, 1, 2], mission: 1, kind: 'log', d: 7, cmt: 'normal', deep: 18, job: 1, timer: false };
+const DEF = { np: 4, level: 'normal', lv: ['hard', 'normal', 'normal', 'easy'], seats: [0, 1, 2], mission: 1, kind: 'log', d: 7, cmt: 'normal', deep: 18, job: 1, timer: false, drone: 'right' };
 const YOU = 4;     // diver portrait index of "you"
 // tiny element builder: h('div.cls#id', {attr:..}, ...kids)
 function h(sel, at) {
@@ -9821,7 +9823,7 @@ function jobSt(i) { if (!G) return 0; if (UI.holdJobs && UI.holdJobs.has(i)) ret
 function tricksWon() { const a = new Array(G.np).fill(0); for (const k of G.tricks) a[k.w]++; if (UI.fz && UI.fz.winner != null && a[UI.fz.winner] > 0) a[UI.fz.winner]--; return a; }
 // the cards a seat has shown with the ping and not yet played
 function shownBy(s) { return G.pings.filter(p => p.seat === s && !G.pl[p.c]); }
-function seatsClockwise(from) { const o = []; for (let k = 1; k < G.np; k++) o.push((from + k) % G.np); return o; }
+function seatsClockwise(from) { const o = []; for (let k = 1; k < G.np; k++) o.push((from + k * (G.step || 1)) % G.np); return o; }
 function myMoves() { const v = viewSeat(); return v >= 0 && G ? LD.moves(G, v) : []; }
 function mvKey(m) { return m ? m.t + ':' + (m.c != null ? m.c : '') + ':' + (m.i != null ? m.i : '') + ':' + (m.n != null ? m.n : '') + ':' + (m.f != null ? m.f : '') + ':' + (m.on != null ? m.on : '') + ':' + (m.dir || '') + ':' + (m.k || '') : ''; }
 function canAct() { const v = viewSeat(); return !!G && v >= 0 && !UI.busy && !UI.cards.length && !UI.fz && !isOver() && !(NET.on && NET.role === 'client' && !NET.hostPeer); }
@@ -10741,11 +10743,11 @@ function newGame(mode, o) {
   const gs = mode === 'tutorial' ? tutorialStack(D.first) : (o.stack || null);
   const early = mode === 'vs' && !gs && opt.kind === 'log' && opt.mission <= 5 && UI.seed == null;
   do {
-    G = LD.newGame({ players: np, seed, names, ai, mission, timer: !!opt.timer, stack: gs, boss: mode === 'descent' ? opt.boss || null : null });
+    G = LD.newGame({ players: np, seed, names, ai, mission, timer: !!opt.timer, stack: gs, drone: opt.drone, boss: mode === 'descent' ? opt.boss || null : null });
   } while (early && G.tasks.some(t => FAST_JOBS.includes(t.id)) && ++tries < 20 && (seed = (seed + 7919) | 0, true));   // the first dives of a quick game deal other jobs than those a single early trick can lose
   if (mode !== 'tutorial') G.share = 1;   // the computer crew passes (when the rules let it) so every human diver holds a job: the crew does not carry you
   G.noProg = mode === 'tutorial' || (mission.kind !== 'log' && mission.kind !== 'deep');
-  resetUI(mode, { np, level: opt.level, lv: (opt.lv || DEF.lv).slice(), seats: chefs ? chefs.slice(1) : null, kind: opt.kind, mission: opt.mission, d: opt.d, cmt: opt.cmt, deep: opt.deep, job: opt.job, timer: !!opt.timer });
+  resetUI(mode, { np, level: opt.level, lv: (opt.lv || DEF.lv).slice(), seats: chefs ? chefs.slice(1) : null, kind: opt.kind, mission: opt.mission, d: opt.d, cmt: opt.cmt, deep: opt.deep, job: opt.job, timer: !!opt.timer, drone: opt.drone });
   UI.news = [];
   UI.coach = { level: mode === 'tutorial' || !UI.prefs.hints ? 'off' : 'light', seen: {}, keep: false };
   UI.said = {}; UI.dlg = null; try { drawDlg(); } catch (e) { }
@@ -11412,6 +11414,7 @@ function setupEl() {
     ph ? h('div.cfghead', h('b', 'Set up the dive'), h('button.btn', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null,
     diveCfg(o),
     h('div.seg', h('span.lbl', 'Team size'), [2, 3, 4, 5].map(v => h('button.chipb' + (o.np === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'np', 'data-v': v, type: 'button', 'aria-pressed': o.np === v ? 'true' : 'false' }, v))),
+    o.np !== 2 ? null : h('div.seg', h('span.lbl', 'Drone sits'), [['left', 'On your left'], ['right', 'On your right']].map(v => h('button.chipb' + (o.drone === v[0] ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'drone', 'data-v': v[0], type: 'button', 'aria-pressed': o.drone === v[0] ? 'true' : 'false' }, v[1]))),
     h('div.dgrid', [0, 1, 2, 3].map(c => dinerCard(c, o))),
     ph ? h('div.cfgfoot', h('button.btn.go', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null);
   // first visit (nothing in the logbook yet): the guided dive is the big button, so a player who taps the big button learns first
@@ -12717,6 +12720,7 @@ var PADIMG = null;
       ['line', 'Echo has 14 cards: 7 face down with 7 face up on top. Each diver gets 13. Lantern 4 always goes to a diver.'],
       ['line', 'The Captain takes Echo\'s jobs and plays its face-up cards, without discussion.'],
       ['line', 'A face-down card turns up after the trick, once the card on top is gone.'],
+      ['line', 'You choose where Echo sits, on your left or your right: set it beside Team size before the dive.'],
       ['note', 'Echo follows colour with its face-up cards only.']] },
     { id: 'setup', title: 'Setting up', blocks: [
       ['step', 'Tap <b>Play</b> on the title for your next logbook dive.'],
@@ -12889,7 +12893,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'db57dca0d929ecd7ca67fd5002e3e795', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '7c7b64b98f99d4ddb0321108cec0d90e', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
