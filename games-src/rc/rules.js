@@ -241,6 +241,15 @@ const PAGES=[
   ['line','<b>Search for animals</b> on land with animal signs: one more card for the hunt, once on each land.'],
   ['line','Rain every day, animals from day 3, a storm every night from day 6. Book cards: everybody loses 1 determination. There is a morning card on day 1 too.'],
   ['line','After a won first island you can go on with the same castaways. The storm takes half of your tools, and more points give a better start.']]),
+ scen('survey5','The Fever',[
+  ['example',goal('survey5'),'Survey Ship, fifth island. 8 days.'],
+  ['line','Stay alive to the evening of day 8. Plants and animals count 2 once cared for, 5 twice; fossils 1, then 2; a whole set 4; a beach pair 2.'],
+  ['line','Only the Naturalist heals (1 herb) and feeds (1 food). From day 4 a plant dies each evening, from day 5 an animal, until cared for.']]),
+ scen('survey5b','Herbs, sets and sickness',[
+  ['line','Fossils need explored mountains, then hills.'],
+  ['line','To mend a set, keep a wood or food that a totem land gave.'],
+  ['line','Each day a die brings trouble. 1 herb, picked on plains, stops it or a sickness.'],
+  ['line','Each book card costs everybody one skill.']]),
  {id:'mystery',title:'Mystery cards',blocks:[
   ['line','A search says what counts: treasures, traps or creatures. Other cards are put aside and do not count.'],
   ['step','Turn cards until one counts. A trap or creature strikes at once.'],

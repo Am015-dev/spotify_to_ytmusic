@@ -53,7 +53,7 @@ FN.prod3=fr=>{const {food,wd}=fr;
 FN.plan=fr=>{G.phase='plan';beat('plan');if(G.items.some(i=>i.k==='stormglass'&&i.uses>0)&&false){}
   lg('Plan the day: place every pawn on an action.','step');SC().prePlan&&SC().prePlan();if(G.x)push({f:'fn',k:'xplan'},{f:'fn',k:'surgeon'})};
 // ---------- planning: actions and pawns ----------
-function pawnsOf(c){if(c.npc)return c.dead?0:1;if(c.nat)return c.dead||c.out||c.idle===G.round?0:1;if(sec(c)&&sec(c).p1&&!c.dead&&!c.out)return 1;return c.dead||c.out?0:Math.max(1,2-(c.pawnMinus||0))}
+function pawnsOf(c){if(c.npc)return c.dead?0:1;if(c.nat)return c.dead||c.out||c.idle===G.round?0:Math.max(0,1-(c.pawnMinus||0))+(G.sc&&G.sc.tok||0);if(sec(c)&&sec(c).p1&&!c.dead&&!c.out)return 1;return c.dead||c.out?0:Math.max(1,2-(c.pawnMinus||0))}
 // extra pawns available this round: [{id,t:[types],one}] from items, finds, skills
 function extraPawns(){const o=[];const add=(id,t,n)=>o.push({id,t:[].concat(t),n:n||''});
   if(has('map'))add('map','explore','Map');if(has('belts'))add('belts','gather','Belts');if(has('raft'))add('raft',['gather','explore'],'Raft');if(has('lantern'))add('lantern','build','Lantern');if(has('shield')||has('eshield'))add('shield','hunt','Shield');
@@ -124,7 +124,7 @@ function targetWhy(type,tgt,alt,forC){
   }return null}
 // validate the whole plan: returns list of problems (empty = ready)
 function planProblems(){const pr=[];const placed=placedIds();
-  for(const p of allPawns())if(p.c!=null&&!P(p.c).npc&&!placed.has(p.id)&&canGo(p.id))pr.push(`${P(p.c).nm} still has a pawn to place.`);
+  for(const p of allPawns())if(p.c!=null&&!P(p.c).npc&&!placed.has(p.id)&&canGo(p.id)&&!(SC().spare&&SC().spare(p)))pr.push(`${P(p.c).nm} still has a pawn to place.`);
   for(const a of G.plan.acts){const n=actNeed(a);const ps=a.pw.map(pawnInfo).filter(Boolean);const lead=ps.find(p=>p.c!=null)||ps.find(p=>p.f);
     if(!lead)pr.push(`${actLabel(a)} needs a character (or Friday) to lead it.`);
     else if(isAttack(a)&&lead.c==null)pr.push(`${actLabel(a)} needs a castaway to lead it.`);
@@ -238,7 +238,7 @@ FN.success=fr=>{const a=G.plan.acts.find(x=>x.id===fr.id);const ctx=fr.ctx;
     else if(t==='cross')SC().built&&SC().built('cross',ctx.actor,a.tgt.cross);else completeInv(t,ctx.actor,false,true);return}
   if(a.type==='gather'){const s=srcs(a.tgt.pos).find(x=>x.i===a.tgt.i);if(!s)return;const r=s.s==='wood'?'wood':'food';if(G.map[a.tgt.pos].exh[a.tgt.i]==='lost'){delete G.map[a.tgt.pos].exh[a.tgt.i];lg('We find the lost food place again.','good');return}let n=SCENARIOS[G.scen].gather2?2:1;const m=G.map[a.tgt.pos];if(r==='food'&&m.tok.food&&!s.tok||r==='wood'&&m.tok.wood)n++;
     for(const it of ['basket','sack'])if(hadItem(it)&&!G.plan.used[it]){G.plan.used[it]=1;n++}
-    lg(`${c?c.nm:handN()} gathers ${n} ${r}.`,'good');gain(r,n,ctx);if(G.x)xGathered(a,s,n,ctx);return}
+    lg(`${c?c.nm:handN()} gathers ${n} ${r}.`,'good');gain(r,n,ctx);if(SC().gathered)SC().gathered(a.tgt.pos,s.s,r);if(G.x)xGathered(a,s,n,ctx);return}
   if(a.type==='explore'){exploreTile(a.tgt,ctx)}
   if(a.type==='special'){if(!isAttack(a))lg(`${actLabel(a)}: success!`,'good');SPEC(a.tgt).win(ctx)}};
 function exploreTile(pos,ctx,picked){
@@ -319,7 +319,7 @@ FN.weather3=fr=>{const w=G.wxNow;if(G.over)return;
   if(w.storm){lg('The storm batters the camp.','bad');roofPal('pal',-1,false,false,inCamp())}
   G.wx={rain:0,snow:0,storm:0,animals:0};SC().afterWeather&&SC().afterWeather()};
 // ---------- night ----------
-FN.night=fr=>{if(!fr.fed){if(SC().nightfall){SC().nightfall();if(G.over)return}push({f:'fn',k:'needNight'},Object.assign({},fr,{fed:1}));return}G.phase='night';beat('night');lg('Night falls.','step');fx('night');const eaters=inCamp();if(G.tonight&&G.tonight.length&&!fr.gift){push(Object.assign({},fr,{gift:1}));xNight();return}
+FN.night=fr=>{if(!fr.fed){if(SC().nightfall){SC().nightfall();if(G.over)return}push({f:'fn',k:'needNight'},Object.assign({},fr,{fed:1}));return}G.phase='night';beat('night');lg('Night falls.','step');fx('night');const eaters=inCamp().filter(c=>!(G.sc&&G.sc.fast===c.i));if(G.tonight&&G.tonight.length&&!fr.gift){push(Object.assign({},fr,{gift:1}));xNight();return}
   // out in the wild we eat what we carry, or go hungry; the rest of the fresh food spoils
   for(const c of living())if(c.out){const b=c.out.box=c.out.box||{};if(b.food>0)b.food--;else if(b.pfood>0)b.pfood--;else wound(c,2,'hunger in the wild');b.food=0;(G.outBox=G.outBox||{})[c.i]=b}if(G.over)return;
   const need=eaters.length;const have=G.res.food+G.res.pfood;

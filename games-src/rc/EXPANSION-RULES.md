@@ -62,7 +62,9 @@ Built as its own island in the choice of islands (`survey1`). The Naturalist is 
 Our goal for island 2 (OURS): all 6 parts repaired, small or best, and a full barrel for each of us and one for the Naturalist, in the evening of any day up to day 8. Our readings: one big tree on each land with a totem and wood, also on land we find later; one search for animals on each land; the 2 life more of the best bonus are two wounds that do not count; the ship brings its lasting food also when the island is played alone; the harder starts put lands, used-up spots, ideas and tools down at random.
 Going on from island 1: `carryOut()` keeps it in `swi_survey` on the device, `storm2()` applies the storm, the ship and the bonus.
 
-**Islands 3 to 5: what is ours.** The printed goals, the effects of the encounters, shoals, risk cards, diseases and beach cards, the prices of the sea tools and the numbers of the tribe table are not public. Below, "OURS" marks what we made up for them; everything else is the published rule.
+**Islands 3 to 5, 27 Dec (later):** printed facts in `content/islands.json`. Island 5 is built from them and offered alone (`survey-fever.js`, tests X1-140 to X1-156). Islands 3 and 4 stay off: the number of shoals and of tribe secrets that wins is printed nowhere we could read. Their code and the old notes below (OURS) serve old saves only.
+
+**Old notes on islands 3 and 4: what was ours.** The printed goals, the effects of the encounters, shoals, risk cards, diseases and beach cards, the prices of the sea tools and the numbers of the tribe table are not public. Below, "OURS" marks what we made up for them; everything else is the published rule.
 
 **Scenario 3, 12 days** at sea: no island. Weather: 2 ship dice each day, days 9-12 also the animal die.
 - Board: 12 sea places, start and goal, 14 encounters, 6 shoals, 3 islets. Hull 10 wood and 5 rope (rope is counted here). Each part starts at damage I (best) or II (small). Repair I step 1/2 pw: from IV 1 wood, from V 2 wood; then a reroll token on it. Damage beyond V: the ship is lost.
@@ -87,14 +89,6 @@ Our goal for island 4 (OURS): on the evening of day 10 at least 3 culture points
 - Tribe table (OURS): boxes 0 to 10, start 5. 0-1 worst, 2-3 bad, 4-6 calm, 7-8 good, 9-10 best. Only tribes on our land or next to it react at night. Enticing: the tribe comes to our land and its mood rises 1. A gift: 1 of what it wants (weapon: 1 weapon level), mood +1, once a night for each tribe near us. A secret can be asked for from mood 7 on, once for each tribe; best gives it by itself.
 - Brainstorm needs no pawn; all of us together pay the determination. Trade (our reading): with a tribe near us, up to 3 finds a night, each for one tool from the ideas, made at once.
 - Animal die: anything but the empty side lowers the mood of the tribe nearest to us by 1.
-
-**Scenario 5, 8 days** a die each day (first player 1 pawn less tomorrow; morale -1; all 1 wound; rain now; 1 food or a rare beast; an old disease back), day 4 also 1 plant, days 5-8 also 1 plant and 1 beast. A herb stops the die. 5 diseases in the event pile (one per castaway and the naturalist). Start: knife, rope, pot, morale -1 / -2 / -3 / -3 and a wound, 4 wounds each. Naturalist: heal beasts (1 pw + herb: 2, then 5 points each), fossils (mountains 1, hills 2), mend a set, feed plants (food: 2, then 5). Herbs: gather on plains. Beach: 1 pw, turn 2 of 9 cards, find pairs. Culture points give 1 / 2 / 3 single-use pawns.
-
-Our goal for island 5 (OURS): on the evening of day 8 the collection is worth 12 points or more again.
-- Weather die: 1 the first castaway has 1 pawn less tomorrow, 2 morale -1, 3 all 1 wound, 4 a rain cloud now, 5 we lose 1 food (none: a rare animal), 6 an old disease comes back. 1 herb stops it. The plant and the animal lost on days 4 to 8 are ones nobody has fed or healed yet; if none is left, nothing is lost (our reading).
-- Diseases (OURS): shaking fever (1 pawn less tomorrow), red rash (all -1 det), deep cough (2 wounds), weak eyes (today only Rest or Tidy), great thirst (tonight 1 more food or 2 wounds). Each hits the first castaway at once, then another card is drawn; no threat card.
-- Beach (OURS): 4 pairs and 1 single: 3 food, 3 wood, 2 herbs, 3 det for all; the single is a crab (1 wound). The two cards are turned back when they are no pair.
-- Mending a set costs 1 wood (OURS) and gives its 4 points back. Played alone we begin with 3 plants, 2 rare animals and 2 sets; from island 1 on with what we really collected, at least these.
 
 **Single scenarios**: tables for easy / normal / hard (finds 2 / 3 and 4 / 5; weapon 3 / 2 / 1; pawns 3 / 2 / 1; scenario 2 with 5 / 6 / 7 lands, 3 / 4 / 5 exhausted, 3 / 2 / 1 random ideas, 5 / 4 / 3 tools, 0 / 1 / 2 wounds, 5 / 3 / 2 roof and palisade, morale +1 / 0 / -1, 3 / 1 / 0 wood and fur).
 

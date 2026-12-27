@@ -1,16 +1,16 @@
 // ---------- the frame around the table: title, windows, menu, settings, start of a game, taps ----------
 const $=s=>document.querySelector(s);const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // the end of a won island of the Survey Ship: the next one can go on from it
-const PREV={survey2:'survey1',survey3:'survey2',survey4:'survey3',survey5:'survey4'},NTH=['first','second','third','fourth','fifth'],nextOf=k=>Object.keys(PREV).find(n=>PREV[n]===k&&SCEN_ORDER.includes(n)),carryKey=k=>'swi_survey'+(k==='survey2'?'':k.slice(6));
+const PREV={survey2:'survey1',survey3:'survey2',survey4:'survey3'},NTH=['first','second','third','fourth','fifth'],nextOf=k=>Object.keys(PREV).find(n=>PREV[n]===k&&SCEN_ORDER.includes(n)),carryKey=k=>'swi_survey'+(k==='survey2'?'':k.slice(6));
 const carry1=k=>{try{const c=JSON.parse(localStorage.getItem(carryKey(k||'survey2'))||'null');return c&&c.chars&&(k&&k!=='survey2'||c.map)?c:null}catch(e){return null}};
 function carrySave(){const n=nextOf(G.scen);
   // the whole voyage without one lost island is worth 10 points more
-  if(G.scen in PREV||n){if(!UI.cmpDef&&!netOn())try{if(!G.over.win)localStorage.setItem('swi_survey_lost','1');else if(G.scen==='survey1')localStorage.removeItem('swi_survey_lost');else if(G.scen==='survey5'&&G.from1&&!G.bonus&&!localStorage.getItem('swi_survey_lost')){G.bonus=1;G.over.why+=` All five without a repeat: 10 points more, ${worth5()+10} in all.`}}catch(e){}}
+  if(G.scen in PREV||n){if(!UI.cmpDef&&!netOn())try{if(!G.over.win)localStorage.setItem('swi_survey_lost','1');else if(G.scen==='survey1')localStorage.removeItem('swi_survey_lost');}catch(e){}}
   if(n&&G.over.win&&!UI.cmpDef&&!netOn())try{localStorage.setItem(carryKey(n),JSON.stringify(G.scen==='survey1'?carryOut():carryNext()))}catch(e){}}
 const goesOn=s=>!!PREV[s.scen]&&s.goOn!==false&&!!carry1(s.scen);
 function goOnSet(on){const s=UI.setup,c=carry1(s.scen);s.goOn=on;if(on&&c){s.chars=c.chars.filter(x=>!x.nat).map(x=>x.k);if(s.chars.includes('missionary'))s.x.sfolk=1;if(s.chars.some(k=>k==='gamer'||k==='sailor'))s.x.folk=1}setMode(s)}
 const boxN=S=>S.box==='survey'?', Survey Ship':', Driftwood Box';
-const SCEN_ORDER=['marooned','hexed','stranded','volcano','raiders','settlers','doctor','captain','cages','clocks','cove','survey1','survey2'];   // survey3 to survey5 are not offered: what wins them is not public. Their code stays so that an old save opens.
+const SCEN_ORDER=['marooned','hexed','stranded','volcano','raiders','settlers','doctor','captain','cages','clocks','cove','survey1','survey2','survey5'];   // survey3 and survey4 are not offered: how much wins them is printed nowhere. Their code stays so that an old save opens.
 // one die: an ivory cube, a drawn sign and the word for it
 const DSYM={tick:'<path d="M13 25l8 8 15-18" stroke="#2c7a36" stroke-width="6"/>',cross:'<path d="M15 15l18 18M33 15L15 33" stroke="#b3271c" stroke-width="6"/>',drop:'<path d="M24 9c-6 9-10 14-10 19a10 10 0 0 0 20 0c0-5-4-10-10-19z" fill="#b3271c"/>',ask:'<path d="M17 18c0-9 15-9 15 0 0 6-8 5-8 12M24 37v.5" stroke="#8a5200" stroke-width="5"/>',dot:'<circle cx="24" cy="24" r="4" fill="#6b5a3c"/>',
  cloud:'<path d="M14 28a6 6 0 0 1 2-11 9 9 0 0 1 17 2 5 5 0 0 1 0 9z" fill="#4c7ba3"/><path d="M17 33l-2 5M25 33l-2 5M33 33l-2 5" stroke="#4c7ba3" stroke-width="3"/>',snow:'<path d="M24 10v28M12 17l24 14M36 17L12 31" stroke="#3d7fb5" stroke-width="4"/>',paw:'<ellipse cx="24" cy="30" rx="8" ry="6.500" fill="#5a3a1c"/><circle cx="14" cy="22" r="3.500" fill="#5a3a1c"/><circle cx="21" cy="16" r="3.500" fill="#5a3a1c"/><circle cx="28" cy="16" r="3.500" fill="#5a3a1c"/><circle cx="35" cy="22" r="3.500" fill="#5a3a1c"/>'};

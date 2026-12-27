@@ -1,0 +1,46 @@
+{
+ "source": "campaign book (two translations), scenario sheets, reference tables and cards seen in photos, 27 Dec; numbers and effects as printed, names ours",
+ "offered": [1, 2, 5],
+ "carry_over": "specimens (plants, animals, sets, fossils), soundings, tribe secrets, crew order; island 3 takes weapon level and repair quality, island 5 takes spare Naturalist pawns from the culture points of island 4",
+ "single_island_table": {"animals_plants": {"easy": [2, 2], "standard": [3, 4], "hard": [5, 5]}, "fossils": 3, "sets": 3, "sea_weapon": [3, 2, 1], "fever_spare_pawns": [3, 2, 1]},
+ "sea": {
+  "offered": false, "missing": "how many shoals must be sounded to win (less than 6)",
+  "days": 12, "weather": "2 part dice each day; days 9-12 also the animal die (palisade face: 1 wood or rope of the hull)",
+  "setup": "12 sea places, start and goal; 14 of 16 encounter markers face down, 6 shoals, 3 islets; ship on start facing right; hull 10 wood 5 rope; part damage I (best repair) or II; 12 morning cards, 3 of each sign; 6 sea tools; 4 islet finds; heal 6; morale below 0: +1; 1 food each; only lasting food and goods carried",
+  "signs": {"book": "turn marker, turn the ship one side", "brown": "lose 1 rope or wood of the hull", "green": "one more face down encounter here", "grey": "lose 1 resource, else first player hurt"},
+  "production": "1 food",
+  "night": "eat, no wounds for sleeping, no food spoils, sail 1 place ahead unless an encounter lies here or the mast is critical; leave only from the goal",
+  "jobs": {"hunt": "2 pawns: fight, food = weapon level, then weapon -1", "tools": "build 1-2", "repair": "build 1-2: V to IV 2 wood, IV to III 1 wood, lower free; then a reroll marker on the part", "islet": "gather 1-2: tree, 2 wood or 3 food; after the day 1 islet find, islet used up", "take_apart": "gather 1-2: 1 wood or rope of the hull", "clear": "explore 1-2: remove an encounter here", "turn": "explore 1-2: 1 side", "sound": "Naturalist 1 pawn, no dice"},
+  "fight": "3 wound dice minus weapon = wounds",
+  "critical": {"mast": "no sailing", "cabin": "morale -2", "guns": "no hunting", "rudder": "no turning", "main_hold": "each round 1 barrel and what it kept", "fore_hold": "1 set"},
+  "shoals": ["1 extra pawn once", "+5 determination, after the work", "a part is damaged by the die", "1 extra build or gather pawn once", "1 food", "2 wood of the hull"],
+  "encounters": [["curse", "turn marker, turn twice", "Missionary"], ["kraken", "fight", "Soldier"], ["mist", "lose 1 food", "Cook"], ["shallows", "one more face down encounter here", "Explorer"], ["rocks", "lose 1 wood of the hull", "Carpenter"], ["sea god", "remove any encounter or turn 1", "-"], ["current", "turn marker, turn 1", "Explorer"], ["siren", "Naturalist does no job", "Cook"], ["ghost ship", "morale -1", "Missionary"], ["whirlpool", "1 damage, part by die", "Carpenter"], ["seaweed", "each loses 1 determination", "Soldier"]],
+  "tools": [{"part": 1, "item": "lookout post: 1 wood, no green ? die", "threat": "each -1 determination; fix: 1 pawn 1 wood"}, {"part": 2, "item": "study: 1 food, +2 life", "threat": "Naturalist no job; fix: 1 pawn 1 food"}, {"part": 3, "item": "nets: 1 rope, weapon +2, again and again", "threat": "1 wood of hull; fix: 1 pawn 1 wood"}, {"part": 4, "item": "oars: 1 big tree, 2 oar markers", "threat": "turn marker, turn; fix: 1 pawn 1 rope"}, {"part": 5, "item": "chests: 1 wood, no grey ? die", "threat": "morale -1; fix: 1 pawn"}, {"part": 6, "item": "tools: 1 wood 1 rope, no brown ? die", "threat": "first player fights; fix: 1 pawn, weapon"}],
+  "islet_finds": ["each who worked there 1 wound; one more pawn to the end", "Naturalist no job next round", "Naturalist +3 determination", "1 treasure card"],
+  "risk_cards": "see content/x1.json",
+  "bonus": "each shoal beyond the needed ones: a gift any tribe accepts"
+ },
+ "tribes": {
+  "offered": false, "missing": "how many tribe secrets must be learned to win",
+  "days": 10, "weather": "animal die every day, it only lowers one tribe's mood by 1 box",
+  "tribes_by_players": {"1-2": 2, "3": 3, "4": 4}, "wants": ["wood", "food", "fur", "weapon"],
+  "boxes_worst_bad_calm_start_calm_good_best": [[1,3,2,1,2,2,1], [1,3,2,1,2,2,1], [1,3,1,1,1,2,1], [1,3,2,1,1,2,1]],
+  "night_reaction": {"worst": "palisade -1, each -1 determination", "bad": "each -1 determination", "calm": "-", "good": "1 culture", "best": "1 culture and the secret"},
+  "rules": "a totem land places the next tribe; tribes move by a die after the morning card; think up an idea: determination players+1, draw 2 keep 1; lure: 1 pawn and the wanted good next to camp, good comes back; secret: explore 1-2; night: camp moves 1 toward a tribe, trade 3 things against 3 finds (fewer: mood -1), gifts +1 each; new lands give determination, not finds",
+  "book": "every mood -1",
+  "finds": ["2 fur with a knife", "weapon +2 with a knife", "1 food and a beast card to the hunt", "gift any tribe accepts"],
+  "bonus": {"culture 1-5": 1, "6-11": 2, "12+": 3}
+ },
+ "fever": {
+  "offered": true, "days": 8, "goal": "none printed: finish alive; rank by knowledge (1-18, 19-36, 37-65, 66-77, 78+). Reading: at least 1 knowledge",
+  "setup": "camp on tile 8; knife, rope, pot made; no wreck card; morning card on day 1; 1 lasting food and 1 common determination each and the Naturalist; 1 sickness card each in the morning cards; all 4 wounds; morale -1/-2/-3/-3 (four players 1 wound more); a die per set damages bird (1-2), fish (3-4) or wood (5-6); 9 beach cards",
+  "die": ["first player 1 pawn less tomorrow", "morale -1", "each 1 wound", "rain cloud now", "1 food or a rare animal", "a past sickness back into the morning cards"],
+  "herb": "1 herb stops the die or a sickness",
+  "losses": "day 4 a plant, days 5-8 a plant and an animal, until fed or healed once",
+  "jobs": {"heal": "Naturalist, 1 herb: animals 2 each, again 5", "feed": "Naturalist, 1 food: plants 2, again 5", "fossils": "Naturalist: mountains explored 1 each, hills too 2", "mend": "Naturalist gives 1 restorative good: 1 damaged part, whole set 4", "herbs": "gather on plains, once a land a day, 1 herb", "beach": "1 pawn, no dice, 3+ cards: turn 2; pair = 2"},
+  "restorative": "goods from a totem land may be set aside for mending",
+  "sicknesses": ["? on explore, gather, build", "first player 1 wound", "first player -2 determination", "player right of first does not eat", "first player 1 pawn less"],
+  "book": "each covers one skill to the end",
+  "finds": ["1 herb", "2 food", "cover the Naturalist's morale mark", "3 determination"]
+ }
+}

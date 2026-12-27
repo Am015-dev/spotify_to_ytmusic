@@ -1,8 +1,8 @@
 {
  "box": "x1",
- "in_game": 76,
+ "in_game": 90,
  "published": 130,
- "why_the_islands_are_out": "islands 3, 4 and 5: what wins them is in the campaign book, not found in rule book or photos; islands 1 and 2 are offered",
+ "why_the_islands_are_out": "islands 3 and 4: the number of shoals and of secrets that wins is printed nowhere we could read; islands 1, 2 and 5 are offered (islands.json)",
  "public_found_26_dec": {
   "source": "rule book",
   "risk_cards_at_sea": {
