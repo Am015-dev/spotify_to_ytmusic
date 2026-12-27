@@ -52,7 +52,7 @@
    "key": "fox P",
    "kind": "scoring",
    "copies": 1,
-   "text": "Each fox: a single, a pair and a triple of one other animal beside it score 1, 2, 2.",
+   "text": "Each fox: a single, a pair and a triple of one other animal beside it score 1, 2, 2. A kind with 4 or more beside the fox scores nothing for that fox.",
    "source": "photo",
    "numbers": [
     1,
@@ -62,7 +62,7 @@
   }
  ],
  "unknown": [
-  "whether a pair may belong to a larger elk group: the card does not say",
-  "rule sheet"
- ]
+  "whether a pair may belong to a larger elk group: the card does not say"
+ ],
+ "rule_sheet": "Bears: one chosen group size per player. Elk: each direction counted on its own. Salmon: only animals beside the run count. Hawks: each free space once. Foxes: each amount once, 4 or more of a kind scores nothing (photo of the Russian sheet)."
 }

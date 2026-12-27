@@ -66,7 +66,7 @@ All 45 as printed, listed in content/x3.json: 20 split 4 to 2, 5 with three land
 
 ## x4 Far Waymarks: 3 more waymark cards per land (adds; needs x3)
 P1: marsh 4 points; peak 1 per waymark you have, this one too; forest 3 acorns at once; river 1 per 2 acorns at the end; meadow NOT PUBLIC (half hidden).
-P2: 1 per two of the same animal on that land. P3: largest group 5, 6-7, 8-9, 10-11, 12+ = 1 2 3 4 5. Both are on record for forest only: the other eight are not offered and are named on the boxes page.
+P2: 1 per two of the same animal on that land. P3: largest group 5, 6-7, 8-9, 10-11, 12+ = 1 2 3 4 5. Seen in photos: P2 for peak, forest, river; P3 for forest, meadow. The other five, and the meadow P1, are not offered and are named on the boxes page.
 
 ## Together
 All boxes mix freely; x4 needs x3's waymarks. A rule limit and a scenario are never played together. Limit 7 (no starting tiles) with waymarks: the extra keystone still comes. Limit 5 stays at three pairs.

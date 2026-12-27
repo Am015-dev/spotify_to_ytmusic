@@ -418,10 +418,10 @@
     {
      "what": "Rule sheet",
      "published": 1,
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "only its front is pictured"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "checked": "27 Dec: read on a photo of the Russian sheet, its rules are those of the five cards"
     }
    ],
    "rules": [
@@ -599,10 +599,10 @@
      "what": "Waymark cards, 12 per land",
      "published": 60,
      "ours": 60,
-     "state": "not public",
+     "state": "in",
      "source": "BOOK, PHOTO",
-     "note": "all 12 kinds and 60 cards are in the game; which animals stand on 8 of the 60 (meadow B D, marsh C D, river B C D, forest D) is hidden in every picture and follows the pattern of the others",
-     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
+     "note": "all 60 cards seen in full",
+     "checked": "27 Dec: the animals of cards A to D of all five lands equal the pictures"
     },
     {
      "what": "Scenarios",
@@ -913,7 +913,7 @@
    "id": "x4",
    "name": "Far Waymarks (small card pack)",
    "year": 2024,
-   "switch": "on by default, needs Waymarks (9 cards are not in the game yet and are named on the boxes page)",
+   "switch": "on by default, needs Waymarks (6 cards are not in the game yet and are named on the boxes page)",
    "items": [
     {
      "what": "Waymark cards P1: peak, forest, marsh, river",
@@ -928,7 +928,7 @@
      "ours": 0,
      "state": "not public",
      "source": "PHOTO",
-     "note": "half hidden in every picture; searched 23 Dec: 7 shops, publisher, two catalogues"
+     "note": "no picture shows it; searched 23 and 27 Dec: workshop mods, shops, publisher, catalogues"
     },
     {
      "what": "Waymark cards P2, P3: forest",
@@ -938,12 +938,20 @@
      "source": "PHOTO"
     },
     {
-     "what": "Waymark cards P2, P3: the other four lands",
-     "published": 8,
+     "what": "Waymark cards P2 peak, P2 river, P3 meadow",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "PHOTO",
+     "checked": "27 Dec: read on photos of the Russian cards"
+    },
+    {
+     "what": "Waymark cards P2 meadow and marsh, P3 peak, marsh and river",
+     "published": 5,
      "ours": 0,
      "state": "not public",
      "source": "PHOTO",
-     "note": "not in the game yet, named on the boxes page: the texts of these eight are not on record"
+     "note": "not in the game yet, named on the boxes page: no picture of these five has been seen"
     }
    ],
    "rules": [

@@ -5,6 +5,9 @@ Same: 85 base tiles, scoring cards A-G, P (except elk) and T, all 60 waymark car
 Status 27 Dec: the first five points below are done (content-test.js). The five base triads were compared with photos of the pieces: equal.
 
 ## Differences
+- fixed 27 Dec: fox P gave 2 points for 4 or more of one kind beside a fox; the printed rule sheet gives none.
+- fixed 27 Dec: x4 peak P2, river P2 and meadow P3 were not offered; photos show them.
+- confirmed 27 Dec from full pictures of the cards: the animals of the 8 worked-out waymark cards (meadow B D, marsh C D, river B C D, forest D).
 - elk P: ours missing; printed: same-direction pairs 1/2/3/4 = 5/12/20/29 (x1.json).
 - x3 tiles, 14 of 45 equal; 31 of ours do not exist, 26 printed ones are missing. Replace W.TILES2 with the codes in x3.json.
 - x3 keystones: ours 10 three-land trios once each; printed 5 trios (M F R bear, M F P elk, F W P fox, W R P salmon, M R W hawk), each twice.
@@ -17,5 +20,5 @@ Status 27 Dec: the first five points below are done (content-test.js). The five 
 - Journey, 20 stops (campaign.json, campaign.js): own chain of games, own score targets 82/85/88 solo, own rival styles and table set-ups (scoring cards themselves are printed).
 - Lessons, 8 puzzles (lessons.js): own small valleys, own markets, own goals.
 - First game / practice game coaching (first.js, tutor.js): own guided set-up.
-- x4 waymark cards P2 and P3 of peak, meadow, marsh, river (8 cards): our copy of the forest function; printed text unknown.
+- x4 waymark cards not offered (no picture seen): P1 meadow, P2 meadow and marsh, P3 peak, marsh, river.
 - x3 animals and compositions on the tiles listed above (until replaced).
