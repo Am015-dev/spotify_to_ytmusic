@@ -13,7 +13,7 @@ function noteSet(u,codes){const m=notes();if(codes.length)m[u]=codes.sort((a,b)=
 const clNm=c=>c===13?'Y':c===14?'R':c===15?'E':String(c);
 function clShort(a){const b=a.filter(c=>c<13),c=a.filter(c=>c>12).map(clNm).join(''),n=b.length,run=n>2&&b[n-1]-b[0]===n-1;
   const t=run?b[0]+'-'+b[n-1]:n>3?b.slice(0,2).join('·')+'…':b.join('·');return t+c}
-function noteBtn(){return clCan()&&!(window.GXST&&GXST.active())&&UI.V.stands.some(s=>!s.mine&&s.slots.some(x=>!x.cut))?`<button class="chip sm nb${CL.noting?' on':''}" data-note aria-pressed="${CL.noting}">${CL.noting?'Done':'Notes'}</button>`:''}
+function noteBtn(){return UI.first?FG.undoBtn():clCan()&&!(window.GXST&&GXST.active())&&UI.V.stands.some(s=>!s.mine&&s.slots.some(x=>!x.cut))?`<button class="chip sm nb${CL.noting?' on':''}" data-note aria-pressed="${CL.noting}">${CL.noting?'Done':'Notes'}</button>`:''}
 function padClose(){if(CL.pad){CL.pad.remove();CL.pad=null}}
 function padOpen(u){padClose();const f=clSlot(u),t=tileEl(u),tb=document.getElementById('tb');if(!f||!t)return;const V=UI.V;
   const codes=[];for(let v=1;v<=V.blueMax;v++)codes.push(v);if(V.tot.Y)codes.push(13);if(V.markers.redN)codes.push(14);if(V.ew)codes.push(15);
@@ -64,6 +64,7 @@ function clDecorate(){const tb=document.getElementById('tb');if(!tb)return;tb.qu
 (function(){const o=refresh;refresh=function(){if(CL.noting&&!clCan()){CL.noting=false;padClose()}o();try{if(G&&UI.started){const x=CL.ex;clExample();clDecorate();if(CL.ex!==x)setSay(sayText(UI.V))}}catch(e){console.error(e)}}})();
 (function(){const o=kitReset;kitReset=function(){CL.hint=CL.ex=null;CL.noting=false;padClose();return o.apply(this,arguments)}})();
 (function(){const o=sayText;sayText=function(V){const t=o(V);if(!clCan())return t;
+  if(UI.first&&FG.now&&!hintOn())return FG.now.t;
   if(CL.noting)return CL.pad?'Tap every number it could be.':'Notes: tap a crew wire, then its numbers.';
   const s=UI.sel,on=u=>!s||(s.mode==='dual'&&s.v==null&&s.tg.length===1&&G.st[s.tg[0].st].w[s.tg[0].k].u===u);
   if(hintOn()&&(!s||on(CL.hint.us[0])))return CL.hint.txt;
