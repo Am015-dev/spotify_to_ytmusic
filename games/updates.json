@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-27",
+  "game": "hoardbreakers",
+  "title": "Villains and adventures as printed",
+  "items": [
+   "The mountain now holds the 13 adventures of the first box and those of the second",
+   "All tiles, tokens and doors are as printed; several cards corrected",
+   "Our own side adventures and cards are out",
+   "All 15 villains and the rules of the adventures were compared; seven adventures corrected",
+   "A missing adventure of Duskholm is in",
+   "Several choices are yours now: the order of cards, map edges, who rides along"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "ochre-horizon",
   "title": "Every card compared",
   "items": [
@@ -184,17 +198,6 @@
   "items": [
    "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
    "Boxes and cards: see every card and piece, box by box"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "hoardbreakers",
-  "title": "Only the printed adventures",
-  "items": [
-   "The mountain now holds the 13 adventures of the first box and those of the second",
-   "All tiles, tokens and doors are as printed; several cards corrected",
-   "Our own side adventures and cards are out"
   ],
   "check": ""
  },
