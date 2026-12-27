@@ -247,7 +247,7 @@ function newGame(o) {
   let pl = o.players && o.players.length ? o.players : [{ name: 'You', ai: null }];
   let solo = o.solo || null;
   if (!solo && pl.length === 1) solo = { difficulty: 1 };
-  if (solo) { pl = [pl[0]]; if (typeof solo.difficulty === 'string') solo.difficulty = Math.max(1, DATA.soloLevels.indexOf(solo.difficulty) + 1) || +solo.difficulty || 1; solo = { difficulty: Math.max(1, Math.min(3, solo.difficulty | 0 || 1)), harder: (solo.harder || []).filter(k => HB.HARDER[k]) }; }
+  const two = !!(solo && solo.two); if (solo) { pl = pl.slice(0, two ? 2 : 1); if (typeof solo.difficulty === 'string') solo.difficulty = Math.max(1, DATA.soloLevels.indexOf(solo.difficulty) + 1) || +solo.difficulty || 1; solo = { difficulty: Math.max(1, Math.min(3, solo.difficulty | 0 || 1)), harder: (solo.harder || []).filter(k => HB.HARDER[k]) }; }
   else if (pl.length > 4 || pl.length < 2) throw new Error('2-4 players (or solo)');
   const np = pl.length;
   G = {
@@ -263,9 +263,9 @@ function newGame(o) {
   pl.forEach((x, i) => {
     G.players.push({ name: x.name || ('Player ' + (i + 1)), ai: x.ai || null, seat: i, hand: [], city: [], res: newRes(), pts: 0, workers: 2, lost: 0, season: 0, passed: false, dep: [] });
   });
-  for (let i = 0; i < np; i++) draw(i, 5 + i, true);
+  for (let i = 0; i < np; i++) draw(i, two ? 5 : 5 + i, true);   // two against the spider: 5 cards each
   const fi = []; for (let i = 0; i < DATA.forest.length; i++) if (inBox(DATA.forest[i])) fi.push(i);
-  shuffle(fi); G.forest = fi.slice(0, np >= 3 ? 4 : 3);
+  shuffle(fi); G.forest = fi.slice(0, np >= 3 || two ? 4 : 3);   // she counts as a player
   DATA.basicEvents.forEach((e, i) => { if (inBox(e)) G.bev.push({ k: i, o: -1 }); });
   const si = []; for (let i = 0; i < DATA.specialEvents.length; i++) if (inBox(DATA.specialEvents[i])) si.push(i);
   shuffle(si); for (const i of si.slice(0, 4)) G.sev.push({ k: i, o: -1, tuck: [], hid: false, stock: newRes() });
@@ -411,7 +411,7 @@ function placeable(seat, id, excl) {
   if (!c.leg && p.city.some(e => def(e.id).leg && def(e.id).as === (c.as || k) && !(excl && excl.has(e.id)))) return false;
   if (c.leg || c.nospace || (JB() && BOX.jubilee.freePlot && BOX.jubilee.freePlot(seat, id))) return true;
   if (c.stack && p.city.some(e => key(e.id) === k && !(excl && excl.has(e.id)))) return true;
-  if (k === 'mudpie_jester') return G.grim ? !SP() || BOX.spider.foolOK() : foolTargets(seat).length > 0;
+  if (k === 'mudpie_jester') return G.grim ? !SP() || BOX.spider.foolOK(seat) : foolTargets(seat).length > 0;
   if (k === 'toppled_hall') return p.city.some(e => def(e.id).kind === 'construction' && !stuck(e) && !(excl && excl.has(e.id)) && cityCount(p, new Set([...(excl || []), e.id])) < CITY);   // razing it must free a space
   if (k === 'footsore_drifter') return true;
   if (k === 'goodman_vole' || k === 'goodwife_vole') { const pk = k === 'goodman_vole' ? 'goodwife_vole' : 'goodman_vole'; if (p.city.some(e => isA(e.id, pk) && e.pair == null && !(excl && excl.has(e.id)))) return true; }
@@ -543,14 +543,13 @@ function finish() {
   if (G.grim) { grimClaimBasic(); boxes('grimEnd'); }
   const sc = G.players.map(p => scoreOf(p.seat));
   const over = { scores: sc };
-  if (G.grim) {
-    const gs = grimScore(); over.grim = gs; over.win = sc[0].total > gs.total; over.winner = over.win ? 0 : -1;
-  } else {
+  {
     let best = -1;
     sc.forEach((s, i) => { if (best < 0) { best = i; return; } const b = sc[best]; if (s.total > b.total || (s.total === b.total && (s.evCount > b.evCount || (s.evCount === b.evCount && s.left > b.left)))) best = i; });
     over.winner = best;
     over.tie = sc.some((s, i) => i !== best && s.total === sc[best].total && s.evCount === sc[best].evCount && s.left === sc[best].left);
   }
+  if (G.grim) { const gs = grimScore(), b = over.winner; over.grim = gs; over.win = sc[b].total > gs.total; if (!over.win) { over.winner = -1; over.tie = false; } }   // nobody wins who has not more points than the rival
   G.over = over; G.phase = 'over'; G.q = null; G.ag = [];
   lg('The game is over.');
 }

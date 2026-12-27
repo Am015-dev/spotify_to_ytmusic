@@ -89,9 +89,9 @@ H.jDig = d => { P(d.seat).res[d.r]--; P(d.seat).res.pebble++; note(d.seat, 'trad
 
 // ---------- ribbon prize ----------
 const count = o => (o === 'G' ? gs().grim.city : P(o).city.map(e => e.id)).filter(id => { const r = J.ribbons[S().rib], c = X.def(id); return r.color ? c.color === r.color : c.kind === r.kind; }).length;
-// against the spider a tie gives nobody the prize, and the second needs half of the winner's number
+// alone against the spider a tie gives nobody the prize, and the second needs half of the winner's number
 function duel(o) { const v = count(o), w = count(o === 'G' ? 0 : 'G'); return v > w ? 6 : v < w && v > 0 && 2 * v >= w ? 3 : 0; }
-function ribbon(o) { if (gs().x.spider) return duel(o); const who = gs().players.map((_, i) => i).concat(gs().grim ? ['G'] : []), all = who.map(count), v = count(o); if (v < 1) return 0; const top = Math.max(...all); if (v === top) return 6; return v === Math.max(...all.filter(x => x < top)) ? 3 : 0; }
+function ribbon(o) { if (gs().x.spider && gs().np < 2) return duel(o); const who = gs().players.map((_, i) => i).concat(gs().grim ? ['G'] : []), all = who.map(count), v = count(o); if (v < 1) return 0; const top = Math.max(...all); if (v === top) return 6; return v === Math.max(...all.filter(x => x < top)) ? 3 : 0; }
 
 HB.BOX.jubilee = {
   did: 'uses the market', ribbon,

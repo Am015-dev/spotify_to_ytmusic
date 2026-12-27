@@ -298,11 +298,11 @@
     },
     {
      "what": "Event cards",
-     "published": 51,
-     "ours": 51,
+     "published": 52,
+     "ours": 52,
      "state": "in",
      "source": "PHOTO",
-     "note": "12/14/11, ascension 6/5/2, 1 in the unlock deck; test: rules-test.js \"relics, boss relics, potions, blessings, events\""
+     "note": "12/14/11, ascension 6/5/3, 1 in the unlock deck; test: rules-test.js \"relics, boss relics, potions, blessings, events\""
     },
     {
      "what": "Boss cards (11; 26 including unlocks)",
@@ -374,10 +374,10 @@
      "ours": 2,
      "state": "in",
      "source": "LIST",
-     "note": "layouts from a card/board copy listed in rules-notes.md; test: rules-test.js \"the act boards: rows, printed rooms, links and the token supply\""
+     "note": "rooms and links read from photos of the four printed boards, 27 Dec; test: rules-test.js \"the act boards: rows, printed rooms, links and the token supply\""
     },
     {
-     "what": "Map tokens (dark 3 fights, 3 elites, 2 events; light 3 campfires, 2 merchants, 2 treasures)",
+     "what": "Map tokens (dark 3 fights, 3 elites, 2 events; light 3 campfires, 2 merchants, 1 event, 1 fight)",
      "published": 15,
      "ours": 15,
      "state": "in",

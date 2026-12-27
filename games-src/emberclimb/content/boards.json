@@ -1,0 +1,7 @@
+{"source":"photo","note":"rows from the bottom up, as in data.js: room + the rooms of the next row it leads to; D/L = dark/light space for a shuffled token. Elite decks, encounter and summon decks: the ascension marks match foes.js; events by deck 12/14/12 (one unlock card) + 6/5/3",
+"tokens":{"dark":{"fight":3,"elite":3,"event":2},"light":{"campfire":3,"merchant":2,"event":1,"fight":1}},
+"maps":{
+"1":[["m012","v0 v1 v2","m01 m12 v3","s0 L1 v2 m3","D0 m01 L12 L23","v0 D0 m12 D3","t01 t1 t2 t2","m01 D12 D23","L0 v1 L2 L3","m0 L12 v2 D3","v0 D1 D2 v3","r r r r"],
+     ["m012","v0 v1 v2","v0 m12 m23","m01 L12 v2 v3","D0 m1 D1 L2","L01 L12 D2","t0 t12 t23","m0 v0 D1 m2","D01 L12 D3","L0 m1 v2 L23","D0 s1 D2 v3","r r r r"]],
+"2":[["m012","m0 v1 v2","s0 L12 m23","D01 D1 m12 L3","L01 L12 D3 D34","D0 D1 D12 L2 L3","v0 L01 v23 v3","D0 m1 v2 e3","r r r r"]],
+"3":[["m012","v0 v12 m3","L0 L01 D2 v3","D01 v2 L2 L23","m01 L2 D23 D4","L0 D1 m1 L23 v3","D0 s1 D2 D3","r r r r"]]}}

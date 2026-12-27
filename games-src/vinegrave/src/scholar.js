@@ -2,7 +2,7 @@
    Chapters 11 to 14 of V.SAGA: newGame({story: {ch, n, add, item, art, help}}), n = 0 to 10 how strong the crew is. State in G.z.st like the second story (tale.js), only ever replaced.
    make() wraps the hooks of tale.js: a chapter above 10 uses the new ones, or the old one where it already fits. fresh1 / options1 / alone1 / close1 / choose1 = the story between the chapters. */
 (function (root) {
-  var V = (typeof module !== 'undefined' && module.exports) ? require('./tale.js') : root.VD, S5 = V.SAGA, g = V.kit.g, make0 = S5.make, HERON = 'bone-heron';
+  var V = (typeof module !== 'undefined' && module.exports) ? require('./coop.js') : root.VD, S5 = V.SAGA, g = V.kit.g, make0 = S5.make, HERON = 'bone-heron';
   var COINS = [4, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1], SIXES = [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], WATER = [0, 1, 2, 5, 7, 7], TOOLS = ['rope', 'hatchet', 'canteen', 'lantern', 'ropebridge', 'sling'], HOARD = { 3: 'world-seed', 4: 'vine-crown', 5: 'rain-drum' };
   // the story cards: every effect and number as on the printed cards (content/x1.json, key), names and words ours. {st: ...} = an effect only the story has (N.run), say = its words
   var op = function (st, say, more) { return Object.assign({ st: st, say: say }, more || {}); }, fear = { fear: 1 }, x1 = { x: 1 }, gr = { gr: 1 }, UPG = V.UPG;
@@ -223,7 +223,7 @@
       return v;
     };
     // the old hooks and the new ones under one roof. What only the new story has does nothing in the old one
-    var NONE = { starts: function (G) { return !on(G); }, scout: function (G, R, lv) { return lv; }, crewTook: function () { }, idle: function () { return ''; }, six: function () { return false; }, two: function () { return false; }, late: function () { return []; }, arrive: function (G, s, ops) { return ops; }, deep: function () { return false; }, noteVP: function () { return null; }, less: function () { return 0; }, taken: function () { return null; }, marks: function () { return []; }, mark: function () { }, goals: function () { return []; } }, H = { left: B.left, done: done };
+    var NONE = { duo: function () { return false; }, shared: function () { return { ok: false, err: 'not here' }; }, next: function () { return true; }, order: function () { }, starts: function (G) { return !on(G); }, scout: function (G, R, lv) { return lv; }, crewTook: function () { }, idle: function () { return ''; }, six: function () { return false; }, two: function () { return false; }, late: function () { return []; }, arrive: function (G, s, ops) { return ops; }, deep: function () { return false; }, noteVP: function () { return null; }, less: function () { return 0; }, taken: function () { return null; }, marks: function () { return []; }, mark: function () { }, goals: function () { return []; } }, H = { left: B.left, done: done };
     Object.keys(Object.assign({}, B, NONE)).forEach(function (f) { if (f === 'on' || f === 'put' || f === 'left') { H[f] = B[f]; return; } var old = B[f] || NONE[f]; H[f] = N[f] ? function (G) { return ((f === 'options' ? G.story.ch > 10 : f === 'setup' || f === 'mix' ? arguments[1].story.ch > 10 : ours(G)) ? N[f] : old).apply(null, arguments); } : old; });
     return H;
   };

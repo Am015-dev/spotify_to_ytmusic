@@ -128,7 +128,7 @@ document.addEventListener('click', ev => {
     case 'menu': UI.camp = null; showStart(); break;
     case 'story': storyOpen(); break;
     case 'campfin': campFinish(); break;
-    case 'start': if (d.m === 'spider') { const go = () => newGame('solo', { spider: spiderOpt() }); if (!tutOffer(go)) go(); break; } if (d.m !== 'ai' && tutOffer(() => newGame(d.m))) break; newGame(d.m); break;
+    case 'start': if (d.m === 'spider') { const go = () => newGame({ ai: 'vs', hot: 'hot' }[spiderOpt().who] || 'solo', { spider: spiderOpt(), np: 2 }); if (!tutOffer(go)) go(); break; } if (d.m !== 'ai' && tutOffer(() => newGame(d.m))) break; newGame(d.m); break;
     case 'play': { const m = (UI.opt && UI.opt.mode) || 'vs'; if (m === 'guided') { if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break; } if (m === 'story') { storyOpen(); break; } if (m !== 'ai' && tutOffer(() => newGame(m))) break; newGame(m); break; }
     case 'learn': tutStart(); break;
     case 'guided': if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break;

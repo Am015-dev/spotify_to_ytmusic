@@ -128,12 +128,16 @@ const PAGES=[
   on('x5')&&['row',()=>PIC.encBack(2),'[[enc|Encounters]]','Five new ruins make you draw one.'],
   on('lead5')&&['row',()=>PIC.leader('reporter'),'[[leaders3|Reporter and tinkerer]]','Two more leaders, and two simple ones.'],
   on('climb5')&&['row',()=>PIC.temple(),'[[temples2|'+pair('cascade','root','Two more climbs')+']]','Laid over either shore.'],
-  on('tale')&&['row',card('patched-plane'),'[[tale|The second story]]','Six chapters alone against a crew.']])}},
+  on('tale')&&['row',card('patched-plane'),'[[tale|The second story]]','Six chapters, alone or two together against a crew.']])}},
  {id:'tale',on:()=>on('tale'),title:'The second story',blocks:[
   ['line','Each chapter has a <b>goal</b>. Miss it and you play again, or go on with −10 and a handicap.'],
   ['line','<b>Three tasks</b> bring cards on top of your deck. Tasks and encounters bring signs for your paths; a gold ring there is a card for the next chapter.'],
   ['line','Your score minus the crew\'s is the chapter score. Paths and total decide one of twelve endings.'],
-  ['line','You start rounds 1, 3 and 5. The chapter card beside your finds shows the goal, the tasks and the rules.']]},
+  ['line','You start rounds 1, 3 and 5. The chapter card beside your finds shows the goal, the tasks and the rules.'],
+  ['heading','Two players together'],
+  ['line','Two people on one screen, or you and a computer partner. Goals and tasks are for both. The chapter score is <b>half of your points together</b> minus the crew\'s.'],
+  ['line','A <b>message bird</b> brings your partner 1 of your goods, free. It stays there until the next round. The partner button beside your finds shows it.'],
+  ['line','Either of you may use a kept meeting and take the card of a task. The start goes round: first player, second player, crew.']]},
  {id:'saga1',on:()=>on('saga1'),title:'The lost scholar',blocks:[
   ['line','Four chapters alone against a crew, with the pieces of the base box. The crew starts every round.'],
   ['line','Reach <b>every goal</b> of a chapter within 5 rounds to go on, also with fewer points. Else play it again.'],

@@ -13,11 +13,11 @@
   // the act boards as printed, rows from the bottom up: type + the rooms of the next row it leads to. D / L = a dark / light space that gets a shuffled token.
   // Act 1 has two boards, one is drawn. The links are the board's; COLS only spreads the rooms of a row over the width (0 to 3).
   var MAPS = {
-    1: [['m012', 'v0 v1 v2', 'm01 m12 v3', 's0 L1 v2 m3', 'D0 m01 L12 L23', 'v0 D01 m12 D23', 't01 t1 t2 t2', 'm01 D12 D23', 'L0 v1 L23 L3', 'm0 L12 v2 D3', 'v0 D1 D2 v3', 'r r r r'],
-      ['m012', 'v0 v1 v2', 'v0 m12 m23', 'm01 L12 v2 v3', 'D0 m01 D1 L2', 'L01 L12 D2', 't0 t12 t23', 'm0 v01 D1 m2', 'D01 L12 D3', 'L0 m1 v2 L23', 'D0 s1 D2 v3', 'r r r r']],
-    2: [['m012', 'm0 v1 v2', 's01 L12 m23', 'D0 D01 m12 L23', 'L01 L1 D2 D23', 'D0 D12 L23 L3', 'v0 L01 v23 v3', 'D0 m1 v2 e3', 'r r r r']],
-    3: [['m012', 'v0 v12 m3', 'L0 L01 D2 v3', 'D01 v01 L2 L23', 'm01 L12 D23 D34', 'L0 D1 m12 L23 v3', 'D0 s1 D2 D3', 'r r r r']]
-  }, COLS = { 1: [1.5], 3: [0.5, 1.5, 2.5], 4: [0.2, 1.1, 2, 2.9], 5: [0, 0.75, 1.5, 2.25, 3] }, TOKENS = { D: ['m', 'm', 'm', 'e', 'e', 'e', 'v', 'v'], L: ['r', 'r', 'r', 's', 's', 't', 't'] };
+    1: [['m012', 'v0 v1 v2', 'm01 m12 v3', 's0 L1 v2 m3', 'D0 m01 L12 L23', 'v0 D0 m12 D3', 't01 t1 t2 t2', 'm01 D12 D23', 'L0 v1 L2 L3', 'm0 L12 v2 D3', 'v0 D1 D2 v3', 'r r r r'],
+      ['m012', 'v0 v1 v2', 'v0 m12 m23', 'm01 L12 v2 v3', 'D0 m1 D1 L2', 'L01 L12 D2', 't0 t12 t23', 'm0 v0 D1 m2', 'D01 L12 D3', 'L0 m1 v2 L23', 'D0 s1 D2 v3', 'r r r r']],
+    2: [['m012', 'm0 v1 v2', 's0 L12 m23', 'D01 D1 m12 L3', 'L01 L12 D3 D34', 'D0 D1 D12 L2 L3', 'v0 L01 v23 v3', 'D0 m1 v2 e3', 'r r r r']],
+    3: [['m012', 'v0 v12 m3', 'L0 L01 D2 v3', 'D01 v2 L2 L23', 'm01 L2 D23 D4', 'L0 D1 m1 L23 v3', 'D0 s1 D2 D3', 'r r r r']]
+  }, COLS = { 1: [1.5], 3: [0.5, 1.5, 2.5], 4: [0.2, 1.1, 2, 2.9], 5: [0, 0.75, 1.5, 2.25, 3] }, TOKENS = { D: ['m', 'm', 'm', 'e', 'e', 'e', 'v', 'v'], L: ['r', 'r', 'r', 's', 's', 'v', 'm'] };
   var C = EC.CARDSET, I = EC.ITEMS, F = EC.FOES;
   EC.D = { SCALE: SCALE, CAPS: CAPS, CARDS: C.CARDS, ORDER: C.ORDER, H: H, ENEMIES: F.ENEMIES, ENC: F.ENC, IMPS: F.IMPS, RELICS: I.RELICS, POTIONS: I.POTIONS, BLESS: I.BLESS, EVENTS: EC.EVENTSET, EVDECK: EC.EVENTDECK, NODES: NODES, MAPS: MAPS, COLS: COLS, TOKENS: TOKENS,
     GENTLE: { hp: 2, pots: 3, pot: 'healing-draught', rest: 6, foe: [90, 75, 65, 65] } };   // Easy, a named choice: double HP, 3 Healing Draughts, Rest heals 6, foes have 90 / 75 / 65 % of their HP in act 1 / 2 / 3.

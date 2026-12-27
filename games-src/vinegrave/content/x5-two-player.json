@@ -1,52 +1,59 @@
 {
  "box": "x5",
- "note": "second story, version for two players together. Facts only, not built.",
- "source": "rule book",
+ "note": "Second story, two players together. Read 27 Dec 2026 from the campaign book (48 pages), the expansion rule book and all 12 chapter overview cards, as photos in the public table-top mods. Built: src/coop.js, src/tale.js; tests: tale2-test.js.",
+ "source": "photo, rule book",
  "common": [
-  "Two players work together as two leaders of one expedition, each with their own board and deck; each chooses a leader, which may change between chapters.",
-  "Every chapter is set up for one player more than are playing (the rival is the third): temple tile stacks hold 3.",
-  "Each player has a carrier pigeon: a free action sends the partner 1 resource token; receiving is free too, also during the partner's turn. A used pigeon comes back at the end of the round.",
-  "A kept encounter card can be used by either player. An earned reward card may go to either player, whoever's turn it is. A plot point card may start with either player.",
-  "Chapter score: add both scores, divide by two, subtract the rival's score (solo rules). Points from rewards are added after that. An accepted loss scores -10. Campaign score: the sum, rounded up.",
-  "The two may play on different difficulty; the harder rules bind only that player, with exceptions per chapter."
+  "Two players, one goal, two boards and decks; each chooses a leader, new for every chapter.",
+  "Set up for one player more: 3 tiles in each temple pile; no space is closed. The crew plays its tiles by the solo rules.",
+  "Order in round 1: first player, second player, crew. The start marker is passed on each round.",
+  "Start: first player 2 coins, second player 1 coin and 1 compass.",
+  "Message birds: 2, one each. Free action: 1 coin, compass, tablet, arrowhead or jewel to the partner; the partner may also send during my turn. The bird stays there, used, and is ready again next round. With two birds a player can send two.",
+  "A kept meeting can be used by either player. The card of a task goes to either player, whoever's turn it is. A plot card starts under either deck.",
+  "Chapter score: half of the two scores together, minus the crew's; points of tasks (chapter 6) after that. Accepted loss: -10.",
+  "Different levels are allowed; the harder rules bind only that player, with the exceptions below."
  ],
  "chapters": {
   "1": [
-   "the plane is repaired with 7 repair tokens",
-   "a second guardian (eagle) lies beside the owl guardian",
-   "each player starts with a pack animal item on top of the deck",
-   "both guardians must be beaten; each player must research one of the required tiles for the climbing reward"
+   "7 repair tokens",
+   "second bird guardian (boot and jewel) on the left stone of step 6; its card is the sketches of beasts; both must be beaten",
+   "fog: 2 finds and 2 boots a step, the partner may pay a part or all",
+   "tasks: wreck 7 times; 14 coins on items; both a tile of 6 or 11",
+   "easy: a beast card each; hard: a coin less each, both guardians double and only for goods; one hard player: only the first guardian is double, for both players"
   ],
   "2": [
-   "2 random helpers instead of 1, and 2 pieces where the solo game takes 3",
-   "one player starts with the owl guardian, the other with the eagle",
-   "the icon ruins of the leader box are needed, else 3 random base ruins",
-   "two 2-point temple tiles under each of three rows",
-   "2 discovered ruins move the fog tile, as a free action with a cost the partner may help pay; 2 tokens are removed per step"
+   "2 new helpers, 8 meetings; both in the temple before the crew",
+   "tasks: 8 meetings; 6 guardians together; 3 idols not in shrines, together",
+   "easy: one guardian each (the two birds); hard: artifacts of 3 on the 12 places; one hard player: only on the six outer places, and only that player suffers the trail"
   ],
   "3": [
-   "two artifacts lie beside the row at a lower price",
-   "in the hard mode both topmost ruins get added guardians",
-   "when the rival digs, both supply convoys move one space; one action moves only one convoy figure back; either convoy in the temple loses"
+   "three more tunnels in the right column, with the three Dread places of the leader box; one of the 8 meetings on each; 2, 2, 3 guardians",
+   "2 tiles below each barred step; each 2-point pile of the temple keeps 2 tiles",
+   "tasks: 12 Dread cards; 8 unused gifts together; 10 artifacts together",
+   "easy: a second artifact beside the stall, 2 compasses each; one easy player: only the first one, only for that player; hard: 3 beaten guardians of either player to both top tunnels; one hard player: only to the first one"
   ],
   "4": [
-   "2 random helpers with an explorer each form the lost professor's party",
-   "once one player has found the professor, either may move that figure",
-   "to win, both magnifiers and both professor figures reach the temple",
-   "the rescue reward needs both figures rescued in time"
+   "2 helpers, 2 professor figures; 8 meetings; either player moves either figure once one has found them",
+   "all magnifiers and figures stay above the water and reach the temple",
+   "tasks: 8 meetings; 8 guardians together; both figures before the end of round 4"
   ],
   "5": [
-   "two convoy figures; a convoy in the temple loses",
-   "the reward needs both convoy figures and both magnifiers on the hidden space",
-   "both players must reach the temple and play all 5 rounds"
+   "two convoys; each crew dig moves both; one card or one gift moves one back; own explorer and own guardian",
+   "tasks: 12 cards of 3 or more; 5 places; both magnifiers and both convoys on the hidden place",
+   "one hard player: the coin tile moves only the convoy farther from the temple"
   ],
   "6": [
-   "the notebook reward needs both notebooks in the row of the enemy figure",
-   "in the easy mode each player starts with a vehicle item"
+   "18 guardians; 2 idols in each chamber; guardians are compared together",
+   "alone outside the story: 4 meetings at random",
+   "tasks: two columns found; both notebooks on his step; every guardian",
+   "easy: a vehicle each; hard: a coin less each and both in the temple; one hard player: only that one"
   ]
  },
- "unknown": [
-  "cost icons of pigeon and fog do not come through as text",
-  "rules given only in icons or boxes without the words two-player may be missed: check the chapter pages before building"
+ "unknown": [],
+ "our_ruling": [
+  "Chapter 5: the overview card also asks for the magnifiers in the temple, the chapter page says that you win after round 5 if no convoy arrives. We follow the page, as in the version for one player.",
+  "Hard, chapter 3: used guardians go first, then those of the player who digs.",
+  "The partner pays fog boots with cards, helpers' or coin trips; a free card effect that gives a trip sign cannot be used in the partner's turn.",
+  "Penalties of an accepted loss hit both players.",
+  "After a won chapter 1 the sketches of beasts join the item deck, also alone (printed, was missing)."
  ]
 }

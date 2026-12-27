@@ -69,8 +69,7 @@ const BXP = (() => {
   };
   const box = (b, n, d, book, p, o) => Object.assign({ b, n, d, k: GR[b] && b !== 'base' && b !== 'none' ? [b] : null, book, what: 'cards and tiles', p, groups: () => GR[b]().filter(g => g.ids.length) }, o || {});
   // Printed boxes a player cannot start: one short list under the playable ones, no switch. Old saves with them still play on (data and engine stay).
-  const NOTIN = [    'The spider with a friend at the table: not in the game yet',
-    'Collector table pieces: not in the game yet (no cards, no rules)'];
+  const NOTIN = ['Collector table pieces: not in the game yet (no cards, no rules)'];
   const B = [
     box('base', 'Base box', 'The deck, the places and the events.', 92, 'Also: workers in 4 colours (6 each), the four kinds of goods, point and occupied tokens, the die of the solo rival and the board. All drawn on the screen.'),
     box('river', 'The River Deep', 'The river box as printed, in our words. On for a new player.', 46, 'All 46 printed cards and tiles work: 8 new deck cards (20 copies), 12 river cards, 12 keepsakes, 4 great works, 6 special events, 4 forest places. The 14 extras of the collector edition (4 keepsakes, 4 forest places, 6 events) are among them. New paintings are still to come.', { say: '46 of 46 printed cards and tiles' }),
@@ -86,7 +85,7 @@ const BXP = (() => {
     box('founder', 'Tansy the Founder', 'The 5 founder cards as printed. Strong cards for players who know the game.', 5, 'All 5 work: one copy each in the deck. New paintings are still to come.', { say: '5 of 5 printed cards' }),
     box('morepow', 'Four More Powers', 'Four powers of the misty wood box as printed. They join the powers of The Jubilee and need that box.', 4, 'All 4 work.', { say: '4 of 4 printed powers' }),
     box('trailx', 'More Finds', 'The 9 extra finds of the mountain box as printed, 3 of them great beasts. They need The Mountain Trail.', 9, 'All 9 work. New paintings are still to come.', { say: '9 of 9 printed cards' }),
-    Object.assign(box('spider', 'The Spider', 'The solo rival of the misty wood box as printed. Start her on the title under More, with or without other boxes.', 79, 'Also hers: her den, her figure, 8 spiderlings, 14 webs and 2 season tokens, all drawn on the screen. Moods, plans and plots go with the base box only, as printed. Not yet: a game for two people against her. Paintings are still to come.', { say: '79 of 79 printed cards', inL: 'under More', inT: 'a solo game, on the title under More' }), { k: null }),
+    Object.assign(box('spider', 'The Spider', 'The rival of the misty wood box as printed, against you alone or two players. Start her on the title under More, with or without other boxes.', 79, 'Also hers: her den, her figure, 8 spiderlings, 14 webs and 2 season tokens, all drawn on the screen. Moods, plans and plots go with the base box only, and plans and plots with one person only, as printed. Two players: two people on one screen, or you and the computer. Paintings are still to come.', { say: '79 of 79 printed cards', inL: 'under More', inT: 'a game for 1 or 2, on the title under More' }), { k: null }),
     box('none', 'Not in the game', NOTIN.join('\n'), 0, '', { say: 'these cannot be played', inL: 'missing', inT: 'not in the game' })
   ];
   const total = b => b.groups().reduce((s, g) => s + g.ids.length, 0);

@@ -1,6 +1,6 @@
 // ===================== part 5: the pieces of the added boxes on the table. Leaders: one portrait beside my finds opens everything that is theirs =====================
 const gdAt = (g, s) => s === 't' ? g.tg.id : VG.ST.guardAt(g, s).id;   // the guardian at a place, or on the climb
-const rowId = (g, s, r) => r === 'top' ? g.q.d.top : r === 'y0' ? g.z.st.side : typeof r === 'string' ? (r[0] === 'x' ? VG.gone5(g) : g.p[s].shelf)[+r.slice(1)] : g.row[r];
+const rowId = (g, s, r) => r === 'top' ? g.q.d.top : r === 'y0' || r === 'y1' ? VG.ST.sideId(g, r) : typeof r === 'string' ? (r[0] === 'x' ? VG.gone5(g) : g.p[s].shelf)[+r.slice(1)] : g.row[r];
 const resPlan = (m, s) => { const x = VG.steps(G, s, m.k).find(z => z.n === m.n); return x && x.tr.length ? VG.payPlan(G, s, x.tr, x.cost.coin) : null; };
 const sideW = (r, n) => { if (n === 9) return ' by the short way'; const S = V.bd(G).TRACK[r].sp, N = S.length; if (S[n].same != null || (N > 1 && stonesOf(r) === 1)) return n ? ', right bridge' : ', left bridge'; if (S[n].k || N < 2) return ''; return ', ' + ['left', N > 2 ? 'middle' : 'right', 'right'][n]; };
 const ROWQ = { xrow: 1, bor: 1, take: 1 };   // answered with a card of the stall

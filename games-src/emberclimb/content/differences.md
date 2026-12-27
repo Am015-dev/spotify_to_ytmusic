@@ -23,4 +23,14 @@ Compared card by card: all player cards of the four heroes (base and upgraded), 
 | summoned bone-caller, bile-blob | 10 HP | 12 HP |
 | summoned mad-imp | 4 HP | 5 HP (the encounter card stays 4) |
 
-Left open: the ascension 1 faces of the three act 1 elites were not seen (one of the two unmarked sets shows 15 HP where the other shows 14, ours has 17 at ascension 1); one older act 3 bonfire card loses 2 HP for a Curse (ours 1, as the other faces); act boards, status cards and the deck make-up of the encounter decks were not compared.
+## 27 Dec, second pass: the rest of the base box (photo)
+
+| our key | ours before | printed |
+|---|---|---|
+| map tokens, light | 3 campfires, 2 merchants, 2 treasures | 3 campfires, 2 merchants, 1 event, 1 fight (treasure only as the printed row of act 1) |
+| act 2 board | 7 dark spaces, several links wrong | 8 dark spaces; rows 3 to 6 from the bottom relinked |
+| act 3 board | links wrong in rows 4, 5, 6 | relinked |
+| act 1 boards | two links too many on the first, one on the second (and one wrong on each) | relinked (content/boards.json) |
+| act 3 events from ascension 3 | 2 cards | 3 (the second "fight" card); the box total is 52 |
+
+Same as ours: the act 1 elites at all three levels (the middle set has 17 / 35 / 53 / 70 for the brute, as ours; the set showing 15 is the act 2 whip master), the status and Dazed cards, encounter decks (3 cards per act swapped from ascension 7; the rule book says 2, the cards show 3), summon decks. One summoned orb of act 3 is marked 11, its caller card is marked 7: we add it from 7. An older printing of the act 3 bonfire asks 2 HP for a Curse; the other faces ask 1, as ours.

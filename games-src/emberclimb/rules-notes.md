@@ -33,9 +33,9 @@ In the data every entry carries `pub`: 1 = published function and numbers, `'n'`
 | Encounters | 12 / 12 / 10, +3 each from ascension 7, 4 first ones | act 1, then 3 and 2 foes | 12 / 12 / 10, +3 each, 4 first ones, one card per hero | RB PR |
 | Elites, bosses | 3 elites and 3 bosses per act | act 1's re-used | 3 and 3 per act, none used twice; the harder ones as variants | RB ST PR |
 | Foes | health and moves on the cards | - | 64 (some old ones were one foe with two starts): all published, versions with an own first move, the harder faces from ascension 1, 4, 7 and 10 on; three with a doubt | CD MD |
-| Events | 12 / 14 / 12, +6 / 5 / 2 | 12 | 41 different events on these 51 cards, all published | RB CD |
+| Events | 12 / 14 / 12, +6 / 5 / 3 | 12 | 41 different events on these 52 cards, all published | RB CD |
 | Players | 1 to 4, a row each | 2 at most | 1 to 4, a row each, any order of play | RB |
-| Map | printed boards with shuffled tokens and printed rooms | random web | act 1: two boards of 12 rows, act 2: 9 rows, act 3: 8 rows, links as printed; tokens: dark 3 fights, 3 elites, 2 events; light 3 campfires, 2 merchants, 2 treasures | CD |
+| Map | printed boards with shuffled tokens and printed rooms | random web | act 1: two boards of 12 rows, act 2: 9 rows, act 3: 8 rows, links as printed; tokens: dark 3 fights, 3 elites, 2 events; light 3 campfires, 2 merchants, 1 event, 1 fight; treasure rooms only where printed (act 1) | photo of the boards and tokens |
 | Merchant | cards 2 / 3 / 6, first relic 1 cheaper, removal 3 | same, times 8 | 2 / 3 / 6, -1, 3 | RB |
 | Keys, finale | three keys, then act 4 | open from the start, no keys | three keys, own map, two elites from ascension 11, last boss | RB PR |
 | Ascension | 13 levels | 6 of our own, on no screen | 13 as printed, on the setup screen | RB |

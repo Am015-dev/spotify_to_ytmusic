@@ -30,7 +30,7 @@ function titleArt() {
 // ---- end art: a painted banner on top of the result card
 function hbWon() {
   if (!G || !G.over) return true; const ov = G.over;
-  if (campOn()) return campWon(); if (G.grim) return !!ov.win; if (watching()) return true;
+  if (campOn()) return campWon(); if (G.grim && (G.np < 2 || !ov.win)) return !!ov.win; if (watching()) return true;
   return ov.tie || humans().includes(ov.winner);
 }
 function endBanner() {
@@ -144,7 +144,7 @@ function goalCard() {
   const src = typeof HB_ART !== 'undefined' && HB_ART.elderheart_oak ? HB_ART.elderheart_oak : null;   // the great tree painting
   UI.cards.unshift({ kind: 'goal', title: 'Your goal', sub: 'Win the Elderheart Oak', body: () => h('div.hb-goal', src ? h('img.hb-goal-art', { src, alt: '', draggable: 'false' }) : null,
     h('div.hb-goal-k', 'Your goal'), h('h2.hb-goal-t', 'Win the Elderheart Oak'),
-    h('ul.goal', h('li', 'Build a city of critters and buildings.'), h('li', 'Cards, tokens and events all score points.'), h('li', 'Most points after Autumn wins.'))), buttons: [{ label: 'Start', a: 'cont' }] }); render();
+    h('ul.goal', h('li', 'Build a city of critters and buildings.'), h('li', 'Cards, tokens and events all score points.'), h('li', spOn() ? 'Most points win, and more than ' + SPQ.short + '.' : 'Most points after Autumn wins.'))), buttons: [{ label: 'Start', a: 'cont' }] }); render();
 }
 const SEE = { vals: null, key: '', last: null, scores: null, actor: -1, rate: null };
 function seeToast(id, html, ms, top) {

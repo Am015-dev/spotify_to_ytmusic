@@ -1,6 +1,6 @@
 # The second story (box x5): what is built
 
-Six chapters for one player against a rival crew. Read page by page from the public story book, the twelve chapter cards and the path sheet (22 Dec 2026). Names and texts are ours. Engine: `src/tale.js`; screens: `src/boxes-s5.js`; tests: `tale-test.js` (94 rules, `--md` prints them).
+Six chapters for one player, or two together, against a rival crew. Read page by page from the public story book, the twelve chapter cards and the path sheet (22 Dec 2026). Names and texts are ours. Engine: `src/tale.js`; screens: `src/boxes-s5.js`; tests: `tale-test.js` (94 rules, `--md` prints them).
 Start: Rivals and island > More for the table > The second story. Off by default; nothing of it runs in another game. It is not the journey and does not touch it.
 
 ## For every chapter
@@ -25,5 +25,6 @@ End: heart + 2 x mask, or feather + paw + hat, or gold + stone + drop, the highe
 - Chapter 6: the sign of each meeting is on the back of the card, which is not public. Each front picture fits exactly one sign; we matched them that way.
 - Chapter 5, stall columns: our stall runs from items to artifacts, the printed one the other way, so column 1 is our last place. The card that counts is marked "Convoy".
 
-## Not built
-The two-player co-op version (message birds, partner goods, doubled goals): the game has no computer partner that shares a goal, and the story for one is complete without it.
+## Two players together
+Two people on one screen, or you and a computer partner (plays at Hard strength, starts on the Easy rules of a chapter). Its own story sheet, beside the one for one player.
+Engine: `src/coop.js` (turn order, message birds, shared meetings, task cards, doubled tasks) and the `two` lines of `src/tale.js`; screens: `src/boxes-duo.js`; tests: `tale2-test.js` (28 rules, `--fuzz 6`, `--play 4 easy`). Facts and rulings: content/x5-two-player.json.

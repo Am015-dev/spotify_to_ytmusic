@@ -179,7 +179,7 @@ const PAGES = () => [
     boxShown('founder') ? [['heading', HB.FOUNDER.name], ['line', 'Five strong single cards join the deck.']].concat(HB.FOUNDER.cards.map(c => ['row', cardPic(c.key), c.name, c.text])) : [],
     boxShown('morepow') ? [['heading', HB.MOREPOW.name], ['line', 'They are dealt with the powers of The Jubilee: you see 2 and keep 1.']].concat(HB.MOREPOW.powers.map(p => ['line', '<b>' + p.name + '</b>: ' + p.text])) : [],
     boxShown('trailx') ? [['heading', HB.TRAILX.name], ['line', 'They join the finds of The Mountain Trail.']].concat(HB.TRAILX.finds.map(f => ['line', '<b>' + f.name + '</b> (' + HB.TRAIL.areas[f.area] + '): ' + f.text])) : []), size: CARD },
-  { id: 'spider', title: 'Solo against the spider', blocks: [
+  { id: 'spider', title: 'Against the spider', blocks: [
     ['line', 'Dame Gossamer goes first, then you take turns. You must have more points than she has. A tie is a loss.'],
     ['line', 'Each turn she turns over a card. She does its first choice for her season. If that cannot be done, the second. Else the line below.'],
     ['line', 'She pays nothing and ignores what cards say. Her workers go only to places for one worker. Is one taken, she goes round the board to the next.'],
@@ -188,6 +188,11 @@ const PAGES = () => [
     ['line', 'Give her a card: she takes it and 1 token. Give her goods: she draws as many cards.'],
     ['line', 'Your year may end before hers. She then plays on alone.'],
     ['table', [['Her points', ''], ['Cards, tokens, road, basic events', 'as printed'], ['Special event, by level', '3, 4, 5, 6, 6'], ['Card worth 0, by level', '+0, 1, 1, 1, 2'], ['Purple card, legend, station card, by level', '+0, 0, 1, 2, 3'], ['Keepsake, by level', '3, 4, 5, 6, 7']]],
+    ['heading', 'Two players against her'],
+    ['line', 'Two people, or you and a computer player. Each plays alone. The most points win, but only with more than she has. Else she wins.'],
+    ['line', 'Four forest places. Each of you starts with 5 cards, she with 2. She goes first, then the first player, then the second.'],
+    ['line', 'Does a card of hers need a person? With the clockwise arrow it is the first player, with the other arrow the second. If that one has nothing for her, it is the other one.'],
+    ['line', 'A mood is allowed. Plans and plots are for one person only.'],
     ['heading', 'To make her harder'], ['line', 'A <b>mood</b> changes the meadow cards around her while she sits there. A <b>long plan</b> holds the whole game. A new <b>plot</b> comes at each of her Prepares. Some can be stopped for a price, before anything else happens.'],
     ['line', 'Plans and plots do not go together. With a mood, a plan or plots no other box may be in the game. No Grand Hollow Games event.'],
     ['heading', 'With other boxes'],
