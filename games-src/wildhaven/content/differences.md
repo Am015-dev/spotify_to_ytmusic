@@ -24,3 +24,5 @@ Source: photo of the piece, checked against the glossary or rule sheet of the bo
 | maps 11 to 14 and T1 | not built | built: content/x3.json |
 
 Open: a released animal that could live in a tank or the reptile house always leaves the one it lives in; reef effects run newest first, the printed rule lets you choose the order; kept tiles are offered before the action, the printed rule allows them at any time of your turn.
+
+Round 9 (27 Dec): 5 base action cards, both sides (photo): all numbers equal. All numbered cards in the mods (295) are in content/. No promo or box found that we do not list (mod lists, mod search, web search).
