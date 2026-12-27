@@ -126,7 +126,7 @@ const api={
   // after every move: cheats whose items are gone, shoes, the coin, the rerun
   tick(){if(!G.ex||!G.ex.f)return;for(const p of G.pl){if(p.dc){for(const d of p.dc)d.ids=d.ids.filter(id=>p.eq.some(e=>e.id===id&&e.two));for(const d of p.dc.filter(d=>!d.ids.length))discard(d.id);p.dc=p.dc.filter(d=>d.ids.length)}
       if(p.jr!=null&&cd(p.jr).dk==='diaper'&&p.race.length){discard(p.jr);lg(p.i,`${p.nm} has a race now: the diapers come off.`);p.jr=null}
-      const feet=p.eq.filter(e=>e.on&&own(e)&&e.to==null&&cd(e.id).slot==='foot'&&!cd(e.id).over2);if(feet.length>1&&!p.eq.some(e=>e.on&&cd(e.id).shoes))for(const e of feet.slice(1))e.on=false}
+      const feet=p.eq.filter(e=>e.on&&own(e)&&e.to==null&&cd(e.id).slot==='foot'&&!cd(e.id).over2);if(feet.length>1&&!P1.twoFeet(p))for(const e of feet.slice(1))e.on=false}
     if(G.q||G.ops.length||G.winner)return;
     if(G.lost){const l=G.lost;G.lost=null;G.asks=[];for(const o of alive())for(const coin of o.hand.filter(id=>cd(id).dk==='coin')){const ids=l.filter(x=>x[0]!==o.i).map(x=>x[1]);if(ids.length)G.asks.push({p:o.i,coin,ids})}}
     while(G.asks&&G.asks.length&&!G.q){const a=G.asks.shift(),ids=a.ids.filter(id=>G.td.includes(id)||G.dd.includes(id));if(ids.length&&P(a.p).hand.includes(a.coin)&&!P(a.p).dead)ask(a.p,'coin',ids.concat('No'),'A rival lost an item. Pay your coin and take it?',{p:a.p,coin:a.coin})}
@@ -154,7 +154,7 @@ function checkInvariants(){if(!G)return[];const v=[];const seen={};const note=(i
   for(const p of G.pl){p.hand.forEach(i=>note(i,'hand'+p.i));p.eq.forEach(e=>{note(e.id,'eq'+p.i);if(e.cheat!=null)note(e.cheat,'cheat'+p.i)});p.race.forEach(i=>note(i,'race'+p.i));p.cls.forEach(i=>note(i,'cls'+p.i));p.curse.forEach(i=>note(i,'curse'+p.i));
     for(const z of ['half','sup','hire','hire2','hcheat','tame','pet','jr'])if(p[z]!=null)note(p[z],z+p.i);moreCheck(p,v,note);
     if(p.lvl<1||p.lvl>R.WIN)v.push(`${p.nm} level ${p.lvl}`);if(p.race.length>capOf(p.half))v.push(`${p.nm} has too many races`);if(p.cls.length>capOf(p.sup))v.push(`${p.nm} has too many classes`);
-    const on=p.eq.filter(e=>e.on&&own(e)&&e.to==null).map(e=>cd(e.id));for(const e of p.eq)if(isB(cd(e.id))&&!p.eq.some(x=>x.id===e.to)&&!(e.to!=null&&p.tame===e.to))v.push(`${p.nm}: ${cname(e.id)} is fixed to nothing`);for(const s of SLOTS)if(!(s==='steed'&&isRace(p,'centaur'))&&on.filter(c=>c.slot===s&&!c.over2).length>(s==='foot'&&on.some(c=>c.shoes)?2:1))v.push(`${p.nm} wears two ${s}`);if(on.reduce((a,c)=>a+handsOf(p,c),0)>handCap(p))v.push(`${p.nm} uses more than two hands`);
+    const on=p.eq.filter(e=>e.on&&own(e)&&e.to==null).map(e=>cd(e.id));for(const e of p.eq)if(isB(cd(e.id))&&!p.eq.some(x=>x.id===e.to)&&!(e.to!=null&&p.tame===e.to))v.push(`${p.nm}: ${cname(e.id)} is fixed to nothing`);for(const s of SLOTS)if(!(s==='steed'&&isRace(p,'centaur'))&&on.filter(c=>c.slot===s&&!c.over2).length>(s==='foot'&&P1.twoFeet(p)?2:1))v.push(`${p.nm} wears two ${s}`);if(on.reduce((a,c)=>a+handsOf(p,c),0)>handCap(p))v.push(`${p.nm} uses more than two hands`);
     if(bigCount(p)>bigCap(p))v.push(`${p.nm} carries too many Big items`);for(const e of p.eq)if(e.on&&!reqOK(p,cd(e.id),e))v.push(`${p.nm} wears ${cd(e.id).n} illegally`)}
   if(G.cb){for(const m of G.cb.mons){note(m.id,'combat');m.enh.forEach(i=>note(i,'enh'))}G.cb.os.forEach(o=>note(o.id,'os'));G.cb.killed.forEach(k=>{note(k.id,'killed');k.enh.forEach(i=>note(i,'kenh'))})}
   (G.rip||[]).forEach(i=>note(i,'rip'));if(G.ek)G.ek.todo.concat(G.ek.mons,G.ek.enh).forEach(i=>note(i,'two doors'));for(const o of G.ops)if(o.op[0]==='ekmon'||o.op[0]==='ekenh')note(o.op[1],'two doors');if(G.loot){G.loot.pool.forEach(i=>note(i,'loot'));Object.values(G.loot.kids||{}).forEach(l=>l.forEach(i=>note(i,'loot')))}if(G.pile)G.pile.got.forEach(i=>note(i,'pile'));if(G.q&&G.q.kind==='orc')note(G.q.curse,'pending curse');(G.two||[]).forEach(i=>note(i,'two'));if(G.q&&G.q.cont&&G.q.cont.r&&G.q.cont.r.f==='amulet')note(G.q.cont.r.id,'amulet');if(G.q&&G.q.kind==='dodge')note(G.q.curse,'pending curse');if(G.q&&(G.q.kind==='wild'||G.q.kind==='eat'))note(G.q.card,'wild steed');
@@ -165,3 +165,6 @@ function checkInvariants(){if(!G)return[];const v=[];const seen={};const note=(i
   if(!G.winner&&sideToAct()>=0&&!validMoves(sideToAct()).length)v.push(`no legal move for seat ${sideToAct()} in ${G.phase}${G.q?' q '+G.q.kind:''}`);
   if(!G.winner&&(G.ops.length||G.then)&&!G.q)v.push('ops left unprocessed');
   return v}
+
+// who may wear two pairs of footgear: a race that says so (box i), four legs (box d), the shoe card (box f)
+P1.twoFeet=p=>!!p.xlegs||p.race.some(id=>cd(id).shoes2)||p.eq.some(e=>e.on&&cd(e.id).shoes);

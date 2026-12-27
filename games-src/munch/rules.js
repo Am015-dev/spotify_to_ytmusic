@@ -127,8 +127,8 @@ const PAGES=[
   ['row',art('xc-guide'),'They hold an item','Some hold one item that their own race or class may use. It counts for you and leaves with them. If they are fired, you keep it.'],
   ['row',art('horde'),'Monsters see them','A plus or minus against a race, class or sex also counts for your hireling. Send him away and it stops. A Mishap ignores him.'],
   ['row',art('loophole'),'Loophole','It may also give you a second steed or hireling, or let a hireling hold a forbidden item. Never the Budget Goblin.'],
-  w(x('i'),'row',art('xi-rex'),'Biter, a Good Boy','He has a price, so he is an item: trade him or sell him. No other hireling can be sold.'),
-  w(x('i'),'row',art('xi-pink'),'…Painted Rose, with Nails','A booster for your steed or for an item. It stays there.')]},
+  w(x('i'),'row',art('xi-p-tyrant'),'Tiny-Arm Tyrant','When you get it, choose: ride it as a steed, or hire it. Hired, it cannot be sold.'),
+  w(x('i'),'row',art('xi-p-brusher'),'Paleontologists','Three hirelings are paleontologists: +1 more against a monster with Dino or Saur in its name.')]},
  {id:'boost',on:x('abcdfgi'),title:'Boosters',blocks:[
   w(x('abcdfi'),'line','Fix one to an item you have in play. It stays there for good and is sold, stolen, looted or lost with it.'),
   w(x('cdgi'),'line','Some go on the steed you ride, in the same way.'),

@@ -10,7 +10,7 @@ The earlier sets a to e and the epic rules: `rules-notes.md` and `coverage-rules
 | `g` | x7 | Hooves and Scales | 77 doors, 35 treasures | `cards-g.js`, `more.js` |
 | `e` | x5 | Shifting Cellars (one open rule) | portal that splits the party | `more.js` |
 | `h` | x8 | Deeper Cellars | 16 portals, 20 dungeons | `cards-h.js`, `more.js` |
-| `i` | x9 | Tooth and Fossil | 67 doors, 45 treasures | `cards-i.js`, `more.js` |
+| `i` | x9 | Tooth and Fossil | 67 doors, 44 treasures | `fossils.js` |
 
 Switch letters: `ep` is the epic rules, the tests write it `z`. A set that is off leaves nothing behind.
 
@@ -55,16 +55,15 @@ One portal takes only the hero who opens it into the new dungeon. The others fol
 5. Two dungeons that contradict each other: the newest counts. No moment between two dungeons.
 
 ## x9 Tooth and Fossil (i)
-Kinds, doors 67: copies 18 (7 races, 6 classes, two-race, two-class, cheat, guest 2); curses 7; steeds 5; hirelings 5; monster boosts 6; monsters 26.
-Treasures 45: copies 4 (weighted die 2, ring 2); items 18; one-shots 10; boosters 2; level cards 6; other 5.
-
-1. **One hireling is an item.** It has a price: it may be traded and sold. All others may not.
-2. **Two boosters for steeds.** One goes on steeds only, the other on a steed or on any item with a bonus. Neither moves once played.
-3. Steeds and hirelings as in x3 and x7. A steed behind the door may be fought: twice its bonus, one level, one treasure, mishap a level; monster boosts work on it.
+As printed (fossils.js, facts content/x9.json): 111 of the 112 cards, doors 67, treasures 44 (one treasure is not public). Ours where the card does not say:
+1. A jaw hat means rivals are not offered monster boosts against you (consent is never given).
+2. The duck counts any other card that showed a duck picture (on a table, in a fight or in the discards).
+3. Birds at home: a human fighter is asked; the computer has none.
+4. The sneakers and the bucket act after the run-away roll has failed. The steed for higher-level rivals stops cards, not backstabs or thefts.
 
 ## Together
 - Cheat cards of every set, guest cards of every set, boosters of every set follow the same rules.
 - f + epic: the early card makes no second door.
 - g + x4: a Centaur may ride a tamed monster beside the steeds.
 - e + h: 40 dungeons, 32 portals; the splitting portal works with dungeons of both.
-- i without g: the box still holds one Centaur and one Scalefolk card, with their rules.
+- i without g: the box still holds its own Centaur and Scalefolk card.

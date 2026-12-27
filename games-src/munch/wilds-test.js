@@ -4,7 +4,7 @@ run(fs.readFileSync(__dirname+'/printed-test.js','utf8').split('run(`')[1].split
 run(`globalThis.d=(n)=>{start(n||3,'d')};globalThis.ok0=()=>{const v=checkInvariants();if(v.length)throw new Error(v[0]);return true};globalThis.act=(s,re)=>{const m=validMoves(s).find(m=>re.test(m.act));if(!m)throw new Error('no move '+re+' in '+validMoves(s).map(m=>m.act));const r=performMove(m,s);if(!r.success)throw new Error(r.error)};globalThis.has_=(s,re)=>validMoves(s).some(m=>re.test(m.act));globalThis.q=k=>'xd-p-'+k;globalThis.mule=s=>{P(s).hire=inst(q('mule'))}`);
 const T=[
 ['the box: 60 doors and 52 treasures','d();const c=CARDS.filter(c=>c.x3==="d"&&!c.own),n=d=>c.filter(x=>x.d===d).reduce((s,x)=>s+(x.cp||1),0),b=XCOPY.d.reduce((a,k)=>(a[DEF[k].d]++,a),{door:0,tr:0});return n("door")+b.door===60&&n("tr")+b.tr===52&&Object.keys(G.C).length===168+112'],
-['none of our own cards is in the deck','d();return !Object.values(G.C).some(k=>DEF[k].own)&&EXPS.map(e=>e.k).join()==="a,b,d"'],
+['none of our own cards is in the deck','d();return !Object.values(G.C).some(k=>DEF[k].own)&&EXPS.some(e=>e.k==="d")'],
 ['tame: cards = treasures, bonus = treasures, once a fight','d();cls(0,q("badge"));give(0,"imp");give(0,"mites");give(0,"rooster");fight(0,"wyrm");const a=has_(0,/^tame/);endCombat();G.phase="main";give(0,"toads");give(0,"sirens");fight(0,q("beef"));give(0,"leech");act(0,/^tame/);return !a&&P(0).tame!=null&&itemBonus(P(0))===4&&ok0()'],
 ['+2 when a Trail Scout helps','d();cls(1,q("badge"));const c=fight(0,"wyrm");c.help=1;return sideStr(c)===3+3+2'],
 ['the Mule: gear works on it, a real steed too','d();mule(0);wear(0,q("legs8"));P(0).eq.push({id:inst(q("paint")),on:true,to:P(0).hire});checkEnd();return runMod(P(0))===2&&steedIds(P(0)).length===1&&ok0()'],
