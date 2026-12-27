@@ -422,7 +422,7 @@
     return why + '. ' + (can.length ? 'Use ' + can.join(', ').replace(/, ([^,]*)$/, ' or $1') + '.' : 'Pick another card.');
   }
   function prompt() { U.clear.picked = 0; U.clear.give = null;
-    var G = U.G; if (G.over) return ''; if (U.why) return U.why.txt; if (U.cap) return U.cap; if (U.ask) return 'Let the others play on by themselves?'; if (U.tip) return U.tip; if (!myTurn()) return G.cur ? NAMES[G.cur] + '’s turn' : '';
+    var G = U.G; if (U.cap) return U.cap; if (G.over) return ''; if (U.why) return U.why.txt; if (U.ask) return 'Let the others play on by themselves?'; if (U.tip) return U.tip; if (!myTurn()) return G.cur ? NAMES[G.cur] + '’s turn' : '';
     if (U.pend) return { wake: L.port ? 'Row full! Choose who wakes: 8 new cards for you.' : 'Choose who wakes:', bonus: 'Top row done! Put the Any card on a row', gemTo: 'Tap the Sleeper that gets the Gem: its curse stops.', stone: 'Put your stone on a row', coil: 'Tap the second River card', draw: 'Take ' + (U.pend.got ? U.pend.opts[0].draw.length - U.pend.got.length : 3) + ' more: tap a deck' }[U.pend.k];
     if (X() && !U.sel.length) { var xl = X().line(G); if (xl) return xl; }
     if (U.sel.length > 1) { var rks = Object.keys(targets().recs), rk = rks[0]; return rks.length > 1 ? 'These cards pay one of these Gems. Choose it.' : rk ? 'These cards pay the “' + REC_LABEL[rk] + '” Gem. Tap it.' : 'Pick the next card for this Gem.'; }
