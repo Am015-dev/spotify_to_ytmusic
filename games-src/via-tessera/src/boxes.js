@@ -1,5 +1,5 @@
 // boxes: "Maps and options", the page behind the title button: which boxes, which map, which other rules, and the ways to play beside the number of players.
-// Every finished box is on from the first visit; the choice is remembered (key opt2). A new option = one line in OPTS (its key goes straight into VT.newGame).
+// The first visit is the base box; "All extras" turns every finished box on; the choice is remembered (key opt2). A new option = one line in OPTS (its key goes straight into VT.newGame).
 // box: 1 = on by default and counted as an extra; alt = the other form of a box that is on; the rest are other rules of the base box
 var OPTS = [
   { k: 'salt', box: 1, n: 'Salt', t: 'Salt cities. Salt stands for any other good.' },
@@ -19,7 +19,8 @@ function waysNow() { return Object.keys(WAYS).filter(function (w) { return WAYS[
 var NEMO_OFF = { fish: 'Off here: Nemo gets much stronger with it. ', salt: 'Off here: Nemo gets stronger with it. ' };
 function nemoWay(w) { return !!(WAYS[w] && (WAYS[w].o === 'lone' || WAYS[w].o === 'third')); }
 function optKey() { return nemoWay(UI.way) ? 'optnemo' : 'opt2'; }
-function loadSet() { UI.opt = {}; allBoxes(); if (nemoWay(UI.way)) for (var k in NEMO_OFF) UI.opt[k] = 0; try { Object.assign(UI.opt, JSON.parse(LS.get(optKey()))); } catch (e) { } }
+function loadSet() { UI.opt = {}; OPTS.forEach(function (o) { UI.opt[o.k] = 0; });   // a newcomer starts with the base box
+  if (nemoWay(UI.way)) for (var k in NEMO_OFF) UI.opt[k] = 0; try { Object.assign(UI.opt, JSON.parse(LS.get(optKey()))); } catch (e) { } }
 function setWay(w) {   // the way decides about Nemo and teams
   var l = waysNow(), was = UI.way; UI.way = l.indexOf(w) >= 0 ? w : l[0]; if (!was || nemoWay(was) !== nemoWay(UI.way)) loadSet(); ['lone', 'third', 'team'].forEach(function (k) { UI.opt[k] = WAYS[UI.way].o === k ? 1 : 0; }); UI.opt.camp = UI.way === 'camp' ? 1 : 0;
 }
