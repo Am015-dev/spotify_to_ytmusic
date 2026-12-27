@@ -573,10 +573,10 @@
     {
      "what": "Its build cost",
      "published": 1,
-     "ours": 0,
-     "state": "not public",
-     "source": "FORUM",
-     "note": "searched the publisher's leaflet (effect and points only, no cost), retailer pages, fan listings; ours has the cost of the nearest wonder, 2 clay 2 glass 1 papyrus"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "1 wood, 2 clay, 1 glass, 1 papyrus, read on the card in a workshop mod (27 Dec, content/differences.md)"
     }
    ],
    "rules": [
