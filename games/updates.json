@@ -1,6 +1,24 @@
 [
  {
   "date": "2026-12-27",
+  "game": "wickdeep",
+  "title": "All floor plans compared",
+  "items": [
+   "Ghouls, elite monks and two bosses now hit as the printed cards say",
+   "The road maps are still our own; we are redrawing them from the printed ones",
+   "All 25 road maps are the printed ones now, with walls and doors between the rooms",
+   "Moving traps, the current, fallen doorways and other map rules are in",
+   "Our own two heroes and old adventures are out; an old campaign is kept aside",
+   "The Hint button names one useful step: the next door, chest, card or space",
+   "No more waiting in an empty room",
+   "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
+   "The plans of all 25 adventures match the printed book",
+   "The boxes page says which two extra adventures are not public"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "wildhaven",
   "title": "A First game button",
   "items": [
@@ -471,24 +489,6 @@
    "Towers and catapults wait until every printed piece is found",
    "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
    "Switch it on or off under Boxes and cards"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wickdeep",
-  "title": "All floor plans compared",
-  "items": [
-   "Ghouls, elite monks and two bosses now hit as the printed cards say",
-   "The road maps are still our own; we are redrawing them from the printed ones",
-   "All 25 road maps are the printed ones now, with walls and doors between the rooms",
-   "Moving traps, the current, fallen doorways and other map rules are in",
-   "Our own two heroes and old adventures are out; an old campaign is kept aside",
-   "The Hint button names one useful step: the next door, chest, card or space",
-   "No more waiting in an empty room",
-   "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
-   "The plans of all 25 adventures match the printed book",
-   "The boxes page says which two extra adventures are not public"
   ],
   "check": ""
  },
