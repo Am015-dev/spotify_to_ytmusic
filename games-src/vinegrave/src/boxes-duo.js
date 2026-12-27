@@ -19,7 +19,10 @@ UIACT.mate = () => pick('mate', 0);
 function mateSlip(ms) {
   const S = stS(), s = UI.view, he = G.p[1 - s], nm = esc(short(1 - s)), D = of => ms.filter(m => m.t === 'dove' && (of ? m.of != null : m.of == null)), row = (L, say) => `<div class="dvs">${L.map(m => mvBtn(m, `<span>${ic(m.g)}<br>1 ${V.RNAME[m.g]}</span>`, 'go', '', say(m))).join('')}</div>`, out = D(0), inn = D(1), A = S.birds[s], B = S.birds[1 - s];
   let h = `<h3>Message birds</h3><p>A bird brings 1 good to the other side. Free: it costs no turn.</p><p><b>You have ${A || 'no'} ${A === 1 ? 'bird' : 'birds'}.</b> ${A ? (out.length ? 'Send ' + nm + ':' : 'You have no goods to send.') : 'It comes back into play next round.'}</p>` + (out.length ? row(out, m => 'Send ' + V.RNAME[m.g]) : '');
-  h += `<p><b>${nm} has ${B || 'no'} ${B === 1 ? 'bird' : 'birds'}.</b> ${B ? (inn.length ? 'Ask for:' : nm + ' has no goods to send.') : ''}</p>` + (inn.length ? row(inn, m => 'Ask for ' + V.RNAME[m.g]) : '');
+  h += `<p><b>${nm} has ${B || 'no'} ${B === 1 ? 'bird' : 'birds'}.</b> ${B ? (inn.length ? 'Ask for:' : nm + ' has no goods to send.') : ''}</p>` + (!inn.length ? '' : UI.humans.length > 1 ? askRow(inn, nm) : row(inn, m => 'Ask for ' + V.RNAME[m.g]));
   const K = he.z && he.z.enc || []; if (K.length) h += `<h4>Meetings ${nm} kept</h4>` + K.map((e, k) => { const E = V.ENC[e], m = ms.find(q => q.t === 'enc' && q.k === k && q.of != null); return `<div class="grow">${PIC.enc(e)}<p><b>${esc(E.name)}</b><br>${esc(cap1(V.opText(E.r)))}. ${E.free ? 'Free.' : 'Your main action.'}</p></div>${m ? mvBtn(m, 'Use it now', 'go') : ''}`; }).join('');
   return h;
 }
+// two people on one screen: the goods are the partner's, so the partner says yes
+function askRow(L, nm) { const m = L.find(x => x.g === UI.ask); return m ? `<p>${nm}, do you send 1 ${V.RNAME[m.g]}?</p><div class="dvs">${mvBtn(m, 'Yes, send it', 'go')}<button type="button" class="btn alt" data-a="birdask" data-g="">No</button></div>` : `<div class="dvs">${L.map(x => `<button type="button" class="btn go" data-a="birdask" data-g="${x.g}" aria-label="Ask for ${V.RNAME[x.g]}"><span>${ic(x.g)}<br>1 ${V.RNAME[x.g]}</span></button>`).join('')}</div>`; }
+UIACT.birdask = t => { UI.ask = t.dataset.g; render(); };
