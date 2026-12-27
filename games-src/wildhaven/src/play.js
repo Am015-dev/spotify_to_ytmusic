@@ -838,9 +838,9 @@ var WHP = (function () {
   function hasSave() { try { var s = localStorage.getItem('wh-save'); return !!s && !WH.deserialize(s).over; } catch (e) { return false; } }   // a finished game is nothing to continue
   var quick = { n: 1, lvl: 'normal', len: 0, how: null, map: null, deal: null };   // real rules by default: the game ends when the tracks meet (REAL-GAME-DIFF.md); the 18-round house rule is no longer offered
   // the boxes a player can switch on: printed content only. Every one is on from the first visit; what the player switches off is remembered (new key: an old "off" was only the old default)
-  var EXTRA = [['guests', 'Guests'], ['maps', 'New maps']];
+  var EXTRA = [['guests', 'Guests'], ['maps', 'New maps'], ['redrawn', 'Redrawn maps']];
   function offered(o) { var k = {}; EXTRA.forEach(function (x) { if (o && o[x[0]]) k[x[0]] = 1; }); return k; }   // a saved choice of a box that is gone is dropped
-  function allSets() { return { guests: 1, maps: 1 }; }
+  function allSets() { return { guests: 1, maps: 1, redrawn: 1 }; }
   function saveSets() { try { localStorage.setItem('wh-extras', JSON.stringify(quick.sets)); } catch (e) { } }
   function extraWord(on) { var n = EXTRA.filter(function (x) { return on[x[0]]; }).length; return n ? 'with ' + n + ' extra' + (n > 1 ? 's' : '') : 'base box only'; }
   quick.sets = allSets(); try { var xs = JSON.parse(localStorage.getItem('wh-extras')); if (xs) quick.sets = offered(xs); } catch (e) { }
@@ -896,7 +896,7 @@ var WHP = (function () {
     if (ch) { quick.sets = offered(ch.sets); if (Object.keys(ch.sets || {}).length > Object.keys(quick.sets).length) ch.box = null; }   // a challenge from before a box left the game goes on with a fresh deck
     var xl = el('p', 'wh-solo wh-xline'), xa = el('div', 'wh-seg'), xb = el('div', 'wh-seg'), bt = function (box, label, f) { var b = el('button', '', label); b.type = 'button'; b.onclick = f; box.appendChild(b); return b; }, press = function (b, on) { b.className = on ? 'on' : ''; b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
     [[xa, 'Play with'], [xb, 'Extra boxes']].forEach(function (q) { q[0].setAttribute('role', 'group'); q[0].setAttribute('aria-label', q[1]); q[0].appendChild(el('span', '', q[1])); });
-    var setX = function (sets) { var m = !!quick.sets.maps; quick.sets = sets; saveSets(); showX(); if (m !== !!sets.maps) { pool(); quick.deal = shuffled(ADV).slice(0, 2); row = null; cards(); } };
+    var setX = function (sets) { var m = [quick.sets.maps, quick.sets.redrawn].join(); quick.sets = sets; saveSets(); showX(); if (m !== [sets.maps, sets.redrawn].join()) { pool(); quick.deal = shuffled(ADV).slice(0, 2); row = null; cards(); } };
     var none = bt(xa, 'Base box only', function () { setX({}); }), all = bt(xa, 'All extras', function () { setX(allSets()); });
     var one = EXTRA.map(function (it) { return bt(xb, it[1], function () { var o = Object.assign({}, quick.sets); if (o[it[0]]) delete o[it[0]]; else o[it[0]] = 1; setX(o); }); });   // any of them together
     var showX = function () {
@@ -904,7 +904,7 @@ var WHP = (function () {
       xl.textContent = w[0].toUpperCase() + w.slice(1) + (on.length ? ': ' + on.join(', ') : '') + '.'; press(none, !on.length); press(all, on.length === EXTRA.length); one.forEach(function (b, i) { press(b, !!quick.sets[EXTRA[i][0]]); });
     }; showX();
     op.insertBefore(xa, op.firstChild); op.insertBefore(xl, op.firstChild); op.appendChild(xb);
-    op.appendChild(el('p', 'wh-solo', 'Guests: 3 zoo cards. New maps: 2 maps.'));
+    op.appendChild(el('p', 'wh-solo', 'Guests: 3 zoo cards. New maps: 2 maps. Redrawn maps: 8 maps.'));
     op.appendChild(sl); op.appendChild(three); op.appendChild(att);
     // the zoo map: dealt two and keep one (the real setup), any of the ten, or the first-game map for everybody
     var ADV, ALL, pool = function () { ALL = allMaps(quick.sets).map(function (m) { return m.id; }); ADV = allMaps(quick.sets).filter(function (m) { return m.ability; }).map(function (m) { return m.id; }); }; pool();
@@ -950,7 +950,7 @@ var WHP = (function () {
     return u ? [u.cat ? '1 ' + WHR.iconName(u.cat) + ' icon and the next card of that kind' : '', u.hand ? 'hand limit ' + u.hand : '', u.sci ? '+' + u.sci + ' Research' : '', u.rp ? '+' + u.rp + ' reputation' : '', printedNote('uniBonus', G.pl[H].unis.length - 1)].filter(Boolean).join(', ') : '';
   }
   function shuffled(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function allMaps(sets) { sets = sets || {}; return WH.DATA.maps.concat(sets.maps ? WH.DATA.printedMaps : [], sets.own ? WH.DATA.newMaps.concat(WH.DATA.plotMaps) : []); }
+  function allMaps(sets) { sets = sets || {}; return WH.DATA.maps.concat(sets.maps ? WH.DATA.printedMaps : [], sets.redrawn ? WH.DATA.redrawnMaps : [], sets.own ? WH.DATA.newMaps.concat(WH.DATA.plotMaps) : []); }
   function dealMaps(mine, rivals, sets) {   // beginner map: everybody plays it; advanced map: every rival has another one of its own
     var m = allMaps(sets).filter(function (x) { return x.id === mine; })[0], out = [mine];
     var pool = m.ability ? shuffled(allMaps(sets).filter(function (x) { return x.ability && x.id !== mine; }).map(function (x) { return x.id; })) : [mine, mine, mine];

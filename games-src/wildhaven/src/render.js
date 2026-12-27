@@ -206,7 +206,7 @@ var WHR = (function () {
     E: 'The spaces around the lake pay back 2 money each.', F: 'Trade dock: build beside it, then sell 1 hand card a turn for 3 money.',
     G: 'Garden kitchen: every built space around it pays 1 money at each break.', H: 'Study house: build beside it, then every animal may miss 1 condition.',
     I: 'Three spaces give a free kiosk. Cover all three: every kiosk pays 1 more.', J: 'Three patron spaces each find you a sponsor. Cover all three: sponsors count 1 level lower.' };
-  function mapInfo(id) { var m = D.everyMap.filter(function (x) { return x.id === id; })[0]; return m ? { id: id, name: m.name, text: MAPTX[id], tag: m.tag } : null; }
+  function mapInfo(id) { var m = D.everyMap.filter(function (x) { return x.id === id; })[0]; return m ? { id: id, name: m.name, text: MAPTX[id] || MAPTX[id.charAt(0)], tag: m.tag } : null; }
   function mapPreview(id) {   // the bare map, for choosing one
     var m = D.everyMap.filter(function (x) { return x.id === id; })[0], b = m.kiosk ? [{ type: 'kiosk', cells: [m.kiosk], an: [], printed: true }, { type: 'enc3', cells: m.enc3.slice(), an: [] }] : [];
     var s = map({ pl: [{ map: id, bld: b, got: {} }] }, 0, {}); s.setAttribute('aria-label', m.name); return s;
@@ -492,6 +492,9 @@ var WHR = (function () {
       case 'alt': { var al = D.wing.alts.filter(function (a) { return a.id === mv.c; })[0]; return D.wing.altName[al.kind] + ', ' + al.name + ': ' + al.text; }
       case 'pay': return mv.yes ? 'Pay 2 money for 1 appeal' : 'Keep the money';
       case 'spCard': { var sc = G.pend[G.pend.length - 1]; return sc.alt === 4 ? 'Swap a sponsor with the display' : sc.side === 2 ? 'Sell a card for 4 money' : 'Sell a sponsor for 4 money'; }
+      case 'spTrade': return { money: '1 X-token for 5 money', x: '5 money for 1 X-token', repx: '1 X-token for 1 reputation', repm: '5 money for 1 reputation' }[mv.o];
+      case 'assocGo': return 'Skip the task and take another action';
+      case 'assocDraw': return 'Take a card instead of donating';
       case 'spLess': return 'One sponsor counts 2 levels less';
       case 'shift': { var mb = G.pl[WH.toMove(G)].bld[mv.i]; return 'Move the ' + bldName(mb.type); }
       case 'grow': return 'Enlarge the enclosure';

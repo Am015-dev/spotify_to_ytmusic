@@ -1357,10 +1357,10 @@
     {
      "what": "New sponsor cards 265-280",
      "published": 16,
-     "ours": 12,
-     "state": "missing",
+     "ours": 16,
+     "state": "in",
      "source": "PHOTO",
-     "note": "265-270, 272, 273, 275-277, 280 in (tests/wing-test.js S265-S280); 4 open: 271, 274, 278, 279 need unpublished building outlines"
+     "note": "265-280 printed; tests/wing-test.js S265-S280, S271, S274, S278, S279. content/x2.json"
     },
     {
      "what": "New base project 133",
@@ -1373,10 +1373,10 @@
     {
      "what": "New management-plan projects 134-139",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the extra of each place is not public in words"
+     "note": "printed (photo of each card); tests/wing-test.js P134-P139"
     },
     {
      "what": "New final scoring cards 012-017",
@@ -1413,10 +1413,10 @@
     {
      "what": "Alternate action cards (4 per action)",
      "published": 20,
-     "ours": 18,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "18 in with the draft (tests/wing-test.js D1, x-*); open: one Association (side I act again) and one Sponsors card (side II reputation), record not complete"
+     "ours": 20,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "all 20, both sides read from the cards; tests/wing-test.js D1, x-*, X-sponsors-1, X-association-4, X-association-1b"
     },
     {
      "what": "Replacement standard action cards",
@@ -1445,10 +1445,10 @@
     {
      "what": "Unique buildings",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "outlines not public"
+     "ours": 4,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "outlines read from the cards; tests/wing-test.js S271-S279"
     },
     {
      "what": "Kiosk / pavilion tiles",
@@ -1520,7 +1520,7 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "outlines of the unique buildings were never published"
+     "note": "unique building outlines now read from the cards; university bonuses as listed"
     }
    ],
    "rules": [
@@ -1882,26 +1882,26 @@
    "id": "x6",
    "name": "Redrawn Maps",
    "year": 2026,
-   "switch": "nothing public to build",
+   "switch": "on by default (Redrawn maps)",
    "items": [
     {
-     "what": "Rebalanced zoo maps printed with a 2026 accessory set",
-     "published": null,
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "the new drawings are public as pictures of the online version; not built yet"
+     "what": "Redrawn zoo maps 1a to 8a: spaces, borders, powers, left edge",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "tests/redrawn-test.js R0-R10. content/x6.json"
     }
    ],
    "rules": [
     {
      "rule": "Printed zoo maps",
-     "state": "not public",
-     "test": "",
-     "source": "LIST",
-     "change": "some are redrawn for balance; which and how: not public",
+     "state": "in",
+     "test": "tests/redrawn-test.js",
+     "source": "PHOTO",
+     "change": "the same eight powers and track bonuses, spaces drawn anew",
      "kind": "replaces",
-     "note": "searched the web"
+     "note": "offered beside the first maps"
     }
    ]
   }

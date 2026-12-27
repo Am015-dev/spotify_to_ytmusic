@@ -24,7 +24,7 @@ var WHART = (function () {
     Object.keys(W.art).forEach(function (n) { WH_TOY[n] = WH_TOY[W.art[n]]; if (B[W.art[n]]) B[n] = B[W.art[n]]; });
     Object.keys(W.sponsorArt).forEach(function (n) { WH_WORLD.sponsors[n] = WH_WORLD.sponsors[W.sponsorArt[n]]; });
     Object.keys(W.finalArt).forEach(function (n) { WH_WORLD.finals[n] = WH_WORLD.finals[W.finalArt[n]]; });
-    WH_WORLD.projects[133] = WH_WORLD.projects[601]; })();
+    [133, 134, 135, 136, 137, 138, 139].forEach(function (n) { WH_WORLD.projects[n] = WH_WORLD.projects[601]; }); })();
   function pad3(d) { while (d.length < 3) d = '0' + d; return d; }
   function cardStem(id) {
     id = { a561: 'a525', s281: 's652', s282: 's651', 'b-s281': 's652' }[id] || id;   // our nearest drawings; own paintings still to come
@@ -43,6 +43,6 @@ var WHART = (function () {
     alone: function (id) { var m = /^a?(\d+)$/.exec(String(id)); return m ? url('c-' + m[1]) : null; },   /* the animal without its card, for the pen */
     box: function (id) { var m = /^a?(\d+)$/.exec(String(id)); return m && window.WH_WORLD ? WH_WORLD.box(m[1]) : null; },
     icon: function (key) { return ICON[key] ? url(ICON[key]) : null; },   /* sci (research) has no picture */
-    bld: function (type) { return url(BLD[type] || 'b-' + (type === 's281' ? 's652' : type)); }   /* b-s243 ...: the special buildings of sponsor cards */
+    bld: function (type) { return url(BLD[type] || 'b-' + ({ s281: 's652', s271: 's246', s274: 's652', s278: 's247', s279: 's256' }[type] || type)); }   /* b-s243 ...: the special buildings of sponsor cards */
   };
 })();

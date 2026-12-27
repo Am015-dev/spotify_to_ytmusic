@@ -1394,39 +1394,71 @@
   },
   {
    "id": "s271",
-   "name": "Sponsor 271",
+   "name": "Bone Diggings",
    "kind": "sponsor",
-   "effect": "building; its placement bonuses count twice; end all covered: 1 conservation",
-   "public": "partly: outline not public",
-   "why": "not built yet",
-   "in": false
+   "effect": "level 5, science; 5-space building; its placement bonuses count twice; end all bonuses covered: 1 conservation",
+   "public": "yes",
+   "in": true,
+   "sources": [
+    "photo"
+   ],
+   "level": 5,
+   "needs": {},
+   "icons": [
+    "sci"
+   ]
   },
   {
    "id": "s274",
-   "name": "Sponsor 274",
+   "name": "Zoo Mascot",
    "kind": "sponsor",
-   "effect": "building; 1 appeal now and each break; end 2 appeal per zoo ahead",
-   "public": "partly: outline not public",
-   "why": "not built yet",
-   "in": false
+   "effect": "level 3; 1-space building; 1 appeal now and each break; end, last: 2 appeal per zoo with more appeal",
+   "public": "yes",
+   "in": true,
+   "sources": [
+    "photo"
+   ],
+   "level": 3,
+   "needs": {},
+   "icons": []
   },
   {
    "id": "s278",
-   "name": "Sponsor 278",
+   "name": "Rainforest Hall",
    "kind": "sponsor",
-   "effect": "building beside water and rock; 1 reputation, 2 conservation, 4 appeal",
-   "public": "partly: outline not public",
-   "why": "not built yet",
-   "in": false
+   "effect": "level 6; upgraded sponsors, an Americas icon, reputation 6; beside water and rock; 5-space building; 4 appeal, 2 conservation, 1 reputation; sea, grazer, primate icons",
+   "public": "yes",
+   "in": true,
+   "sources": [
+    "photo"
+   ],
+   "level": 6,
+   "needs": {
+    "s2": 1,
+    "ame": 1,
+    "rep": 6
+   },
+   "icons": [
+    "sea",
+    "herb",
+    "prim"
+   ]
   },
   {
    "id": "s279",
-   "name": "Sponsor 279",
+   "name": "Glass Passage",
    "kind": "sponsor",
-   "effect": "building on 2 water, holds 2 sea tokens; 2 appeal; end 3 or 5 for adjacent aquariums",
-   "public": "partly: outline not public",
-   "why": "not built yet",
-   "in": false
+   "effect": "level 4; upgraded sponsors; 2-space building on 2 water; 2 appeal; holds 2 sea animals; end 3 or 5 appeal for 1 or 2 aquariums beside it",
+   "public": "yes",
+   "in": true,
+   "sources": [
+    "photo"
+   ],
+   "level": 4,
+   "needs": {
+    "s2": 1
+   },
+   "icons": []
   },
   {
    "id": "s280",
@@ -1441,57 +1473,69 @@
   },
   {
    "id": "p134",
-   "name": "Plan 134",
+   "name": "Hunters Charter",
    "kind": "plan project",
-   "effect": "2 icons of one kind; three equal places of 2 conservation, each with its own extra",
-   "public": "partly",
-   "why": "the extra of each place is not public in words",
-   "in": false
+   "effect": "plan: 2 predator icons; places give 2 conservation each plus: hunter (cards = predator icons) / 1 reputation per 2 research icons / find a predator card. Playing it: the first extra",
+   "public": "yes",
+   "in": true,
+   "sources": [
+    "photo"
+   ]
   },
   {
    "id": "p135",
-   "name": "Plan 135",
+   "name": "Flock Charter",
    "kind": "plan project",
-   "effect": "2 icons of one kind; three equal places of 2 conservation, each with its own extra",
-   "public": "partly",
-   "why": "the extra of each place is not public in words",
-   "in": false
+   "effect": "plan, birds: free kiosk or pavilion / research reputation / find a bird card. Playing it: the first extra",
+   "public": "yes",
+   "in": true,
+   "sources": [
+    "photo"
+   ]
   },
   {
    "id": "p136",
-   "name": "Plan 136",
+   "name": "Scale Charter",
    "kind": "plan project",
-   "effect": "2 icons of one kind; three equal places of 2 conservation, each with its own extra",
-   "public": "partly",
-   "why": "the extra of each place is not public in words",
-   "in": false
+   "effect": "plan, reptiles: sell 2 cards for 4 each / research reputation / find a reptile card. Playing it: the first extra",
+   "public": "yes",
+   "in": true,
+   "sources": [
+    "photo"
+   ]
   },
   {
    "id": "p137",
-   "name": "Plan 137",
+   "name": "Grazing Charter",
    "kind": "plan project",
-   "effect": "2 icons of one kind; three equal places of 2 conservation, each with its own extra",
-   "public": "partly",
-   "why": "the extra of each place is not public in words",
-   "in": false
+   "effect": "plan, grazers: swap up to 2 cards / research reputation / find a grazer card. Playing it: the first extra",
+   "public": "yes",
+   "in": true,
+   "sources": [
+    "photo"
+   ]
   },
   {
    "id": "p138",
-   "name": "Plan 138",
+   "name": "Tide Charter",
    "kind": "plan project",
-   "effect": "2 icons of one kind; three equal places of 2 conservation, each with its own extra",
-   "public": "partly",
-   "why": "the extra of each place is not public in words",
-   "in": false
+   "effect": "plan, sea: all reef effects / research reputation / find a sea card. Playing it: 1 reputation",
+   "public": "yes",
+   "in": true,
+   "sources": [
+    "photo"
+   ]
   },
   {
    "id": "p139",
-   "name": "Plan 139",
+   "name": "Troop Charter",
    "kind": "plan project",
-   "effect": "2 icons of one kind; three equal places of 2 conservation, each with its own extra",
-   "public": "partly",
-   "why": "the extra of each place is not public in words",
-   "in": false
+   "effect": "plan, primates: a card to slot 1 / research reputation / find a primate card. Playing it: the first extra",
+   "public": "yes",
+   "in": true,
+   "sources": [
+    "photo"
+   ]
   },
   {
    "id": "r001",
@@ -1713,12 +1757,14 @@
   },
   {
    "id": "x-association-4",
-   "name": "Alternate association 4",
+   "name": "Second Wind",
    "kind": "action card",
-   "effect": "I at 5: move to slot 1 and act again; II draw 1 instead of donating",
+   "effect": "I at strength 5: instead put this card on slot 1 and take another action; II instead of the donation take 1 card (deck or range)",
    "public": "yes",
-   "why": "which action is taken again is not recorded; the two records of side II differ",
-   "in": false
+   "in": true,
+   "sources": [
+    "photo"
+   ]
   },
   {
    "id": "x-build-1",
@@ -1786,12 +1832,14 @@
   },
   {
    "id": "x-sponsors-1",
-   "name": "Alternate sponsors 1",
+   "name": "Coin Trader",
    "kind": "action card",
-   "effect": "X-token for 5 money or back (II also reputation)",
+   "effect": "1 X-token for 5 money or back; II or pay either for 1 reputation",
    "public": "yes",
-   "why": "what side II does with reputation is not recorded",
-   "in": false
+   "in": true,
+   "sources": [
+    "photo"
+   ]
   },
   {
    "id": "x-sponsors-2",
@@ -2031,37 +2079,49 @@
    "id": "ub1",
    "name": "Unique building 1",
    "kind": "unique building",
-   "effect": "goes with sponsor 271, 274, 278, 279",
-   "public": "no",
-   "why": "outline not public",
-   "in": false
+   "effect": "outline of the building of sponsor 271, read from the card",
+   "public": "yes",
+   "in": false,
+   "built": true,
+   "sources": [
+    "photo"
+   ]
   },
   {
    "id": "ub2",
    "name": "Unique building 2",
    "kind": "unique building",
-   "effect": "goes with sponsor 271, 274, 278, 279",
-   "public": "no",
-   "why": "outline not public",
-   "in": false
+   "effect": "outline of the building of sponsor 274, read from the card",
+   "public": "yes",
+   "in": false,
+   "built": true,
+   "sources": [
+    "photo"
+   ]
   },
   {
    "id": "ub3",
    "name": "Unique building 3",
    "kind": "unique building",
-   "effect": "goes with sponsor 271, 274, 278, 279",
-   "public": "no",
-   "why": "outline not public",
-   "in": false
+   "effect": "outline of the building of sponsor 278, read from the card",
+   "public": "yes",
+   "in": false,
+   "built": true,
+   "sources": [
+    "photo"
+   ]
   },
   {
    "id": "ub4",
    "name": "Unique building 4",
    "kind": "unique building",
-   "effect": "goes with sponsor 271, 274, 278, 279",
-   "public": "no",
-   "why": "outline not public",
-   "in": false
+   "effect": "outline of the building of sponsor 279, read from the card",
+   "public": "yes",
+   "in": false,
+   "built": true,
+   "sources": [
+    "photo"
+   ]
   },
   {
    "id": "ubird",

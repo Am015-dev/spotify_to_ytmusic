@@ -31,7 +31,7 @@ var WHBX = (function () {
     x4: function () { return [G('c', 'Cards', tag('c', ['a561', 's282']))]; },
     x5: function () { return [G('c', 'Card', tag('c', ['s281'])), G('B', 'Special building', bld(D.promo.sponsors))]; },
     own: function () { var S = D.sea; return [G('s', 'Our sea cards', tag('c', ids(S.animals.concat(S.sponsors, S.projects, S.finals)))), G('w', 'Action twists', tag('w', ids(S.twists))), G('B', 'Sea buildings', bld(S.sponsors)), G('t', 'Kept tiles', tag('t', newTiles())), G('c', 'Cards', tag('c', ['a651', 's651', 's652'])), G('B', 'Special building', bld(D.guests.sponsors)), G('m', 'Zoo maps', tag('m', ids(D.newMaps.concat(D.plotMaps))))]; },
-    x6: function () { return []; }
+    x6: function () { return [G('m', 'Zoo maps', tag('m', ids(D.redrawnMaps)))]; }
   };
   // the printed rule text of an action card: the pages of the rules book about that action
   function rule(page) {
@@ -84,14 +84,14 @@ var WHBX = (function () {
   }
   var box = function (b, n, d, k, book, o) { return Object.assign({ b: b, n: n, d: d, k: k, book: book, what: 'cards and tiles', groups: GR[b] }, o || {}); };
   // Printed boxes a player cannot start: one short list under the playable ones, no switch. Old saves with them still play on (data and engine stay).
-  var NOTIN = ['Sea Wing: not in the game yet (77 of 139 cards and tiles in)',
-    'Five Plots: not in the game yet (0 of 5 maps)',
-    'Redrawn Maps: not in the game yet (0 of 8 maps)'];
+  var NOTIN = ['Sea Wing: not in the game yet (93 of 139 cards and tiles in)',
+    'Five Plots: not in the game yet (0 of 5 maps)'];
   var B = [
     box('base', 'Base box', 'Animals, sponsors, projects, action cards, maps and buildings.', null, 297, { p: 'Also in the box, with no text of their own: the game board and the helper board, enclosure, kiosk and pavilion tiles without limit, money, X-tokens, double, sting and squeeze tokens, the break token, the solo tile and each player’s counters, helpers and cubes. The rules are under Rules and Words.' }),
     box('x1', 'Ravine Maps', 'Two more zoo maps. Switch: New maps.', ['maps'], 2, { what: 'maps' }),
     box('x4', 'Guest Cards', 'Two more cards. The Guests switch also turns the Game Hall.', ['guests'], 2, { what: 'cards' }),
     box('x5', 'Game Hall', 'One card and its building. The Guests switch also turns the Guest Cards.', ['guests'], 2),
+    box('x6', 'Redrawn Maps', 'Eight of the base maps with their spaces drawn anew.', ['redrawn'], 8, { what: 'maps' }),
     box('none', 'Not in the game', NOTIN.join('\n'), null, 0, { say: 'these cannot be played', inL: 'missing', inT: 'not in the game', groups: function () { return []; } })];
   return GXBOX({
     boxes: B, card: card, title: function () { var T = document.querySelector('#wh-title'); return !!T && !T.hidden; },

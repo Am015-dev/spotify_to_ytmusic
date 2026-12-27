@@ -5,8 +5,9 @@
   "kind": "zoo map",
   "public": "yes",
   "built": false,
-  "effect": "3 store spaces; a stored hand card pays 2 money each break and may be taken back",
-  "source": "fan board picture and fan map texts"
+  "effect": "caves: 3 notepad spaces; gaining one stores 1 hand card under the notepad (take back at any time), each break 2 money per stored card. Left edge: cards, enclosure of size 2, 5 money (3 pink), then determination-like II upgrade, helper, 12 money, 3 X-tokens",
+  "source": "photo (board picture read)",
+  "why": "needs new engine rules; not built yet"
  },
  {
   "id": "12",
@@ -14,8 +15,9 @@
   "kind": "zoo map",
   "public": "yes",
   "built": false,
-  "effect": "4 covers over action strengths, lowest open first, strength 3 stays",
-  "source": "fan board picture and fan map texts"
+  "effect": "4 black cover spaces (map, one university, one helper place); each covers the lowest open action strength 1, 2, 4, 5; strength 3 stays; an action moves up to the next open number (up to 6)",
+  "source": "photo (board picture read)",
+  "why": "needs new engine rules; not built yet"
  },
  {
   "id": "13",
@@ -23,8 +25,9 @@
   "kind": "zoo map",
   "public": "yes",
   "built": false,
-  "effect": "4 areas; a filled area pays at once and each break",
-  "source": "fan board picture and fan map texts"
+  "effect": "4 corner areas split by rock and water lines; a fully covered area pays its bonus at once and at every break (3 money, a pouch-like card bonus, 2 appeal, 1 reputation); full map pays nothing; a 2-appeal space in the middle",
+  "source": "photo (board picture read)",
+  "why": "needs new engine rules; not built yet"
  },
  {
   "id": "14",
@@ -32,8 +35,9 @@
   "kind": "zoo map",
   "public": "yes",
   "built": false,
-  "effect": "find a person sponsor, also once at the start",
-  "source": "fan board picture and fan map texts"
+  "effect": "3 wave spaces; find a person sponsor, once at the start and on each gain; left edge has a fourth pink place that finds one; partner zoo and university track differ",
+  "source": "photo (board picture read)",
+  "why": "needs new engine rules; not built yet"
  },
  {
   "id": "T1",
@@ -41,7 +45,8 @@
   "kind": "zoo map",
   "public": "yes",
   "built": false,
-  "effect": "after the top left space is freed: discard 1 hand card a turn for 1 strength",
-  "source": "fan board picture and fan map texts"
+  "effect": "3 university places and partner zoos as other maps; once the top left bonus space is freed: once a turn discard 1 hand card for +1 strength",
+  "source": "photo (board picture read)",
+  "why": "needs new engine rules; not built yet"
  }
 ]

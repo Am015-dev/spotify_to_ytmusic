@@ -94,6 +94,8 @@ var WH_WING = (function () {
     { id: 'f016', name: 'Open Gates', key: 'conds', th: [4, 7, 10, 12], text: 'Conditions printed on the cards in your zoo' },
     { id: 'f017', name: 'World Zoo', key: 'intl', th: [], text: '1 conservation for each continent where you have more icons than the zoo on your right, partner zoos count twice, at most 4' }];
   // ---- alternate action cards: two a zoo, each replaces the card of that kind. short: what the action row says (side I, side II)
+  // the four sponsors with a building of their own (photo); outlines in the map's q,r
+  function B(n, name, lvl, req, icons, o, text, kinds, shape) { var s = S(n, name, lvl, req, icons, 0, text, kinds); s.bld = true; for (var k in o) s[k] = o[k]; D.shapes['s' + n] = shape; sponsors.push(s); }
   var KNAME = { animals: 'Animals', build: 'Build', cards: 'Cards', assoc: 'Association', sponsors: 'Sponsors' }, alts = [];
   function L(kind, v, name, short, short2, text) { alts.push({ id: 'x-' + (kind === 'assoc' ? 'association' : kind) + '-' + v, kind: kind, v: v, name: name, short: short, short2: short2 || short, text: text }); }
   L('animals', 1, 'Easygoing Keeper', 'Waive 1 need', null, 'If you play only 1 animal, it may miss 1 condition.');
@@ -116,6 +118,37 @@ var WH_WING = (function () {
   L('assoc', 3, 'Spare Time', 'Spare: X', 'Cheap donation', 'Side I: strength left over gives 1 X-token. Side II: a donation costs 1 less per X-token you hold.');
   sponsors.push(S(269, 'Paddock Stretcher', 5, {}, ['aus'], 0, 'Each Australia icon you add: make an empty standard enclosure 1 space larger, or take 2 appeal. End: 1 appeal per tucked card, at most 5.', ['PASSIVE', 'ENDGAME']));
   sponsors.push(S(280, 'Grand Makeover', 3, {}, [], 0, 'No more map bonuses. Now: move up to 3 buildings, then you may build a pavilion and a kiosk. End: 5 appeal if your map is full.', ['IMMEDIATE', 'ENDGAME']));
+  B(271, 'Bone Diggings', 5, {}, ['sci'], {}, 'Build it in your zoo (5 spaces). Placement bonuses it covers count twice. End: 1 conservation if every placement bonus of the map is covered.', ['ENDGAME'], [[0, 0], [1, -1], [2, -1], [3, -2], [0, 1]]);
+  B(274, 'Zoo Mascot', 3, {}, [], { ap: 1 }, 'Build it in your zoo (1 space). Each break: 1 appeal. End, counted last: 2 appeal for each zoo with more appeal than yours.', ['INCOME', 'ENDGAME'], [[0, 0]]);
+  B(278, 'Rainforest Hall', 6, { s2: 1, ame: 1, rep: 6 }, ['sea', 'herb', 'prim'], { ap: 4, cp: 2, rp: 1, rock: 1, water: 1 }, 'Build it beside water and rock (5 spaces).', ['IMMEDIATE'], [[0, 0], [1, 0], [2, -1], [3, -2], [2, 0]]);
+  B(279, 'Glass Passage', 4, { s2: 1 }, [], { ap: 2 }, 'Build it on 2 water spaces. It houses up to 2 sea animals. End: 3 or 5 appeal for 1 or 2 aquariums beside it.', ['ENDGAME'], [[0, 0], [1, 0]]);
+  // ---- management plans: 2 icons, three equal places of 2 conservation, each with its own extra; playing the card gives the bonus in 'play'
+  function M(n, name, icon, first, play, word, gift) {
+    projects.push({ id: 'p' + n, name: name, kind: 'plan', icon: icon, play: play, set: 'wing', slots: [{ cp: 2, rp: 0, need: 2, extra: first }, { cp: 2, rp: 0, need: 2, extra: 'sci' }, { cp: 2, rp: 0, need: 2, extra: 'find:' + icon }],
+      text: 'Needs 2 ' + word + ' icons. Playing it: ' + gift + '. Three places of 2 conservation. First: ' + gift.replace(/^1 reputation$/, 'your reef effects') + '. Second: 1 reputation per 2 research icons. Third: find a ' + word + ' card in the deck.' });
+  }
+  M(134, 'Hunters Charter', 'pred', 'hunt', 'hunt', 'predator', 'look at 1 card per predator icon, keep 1 animal');
+  M(135, 'Flock Charter', 'bird', 'stall', 'stall', 'bird', 'a free kiosk or pavilion');
+  M(136, 'Scale Charter', 'rept', 'sun', 'sun', 'reptile', 'sell up to 2 cards for 4 money each');
+  M(137, 'Grazing Charter', 'herb', 'dig', 'dig', 'grazer', 'swap up to 2 cards');
+  M(138, 'Tide Charter', 'sea', 'reef', 'rep', 'sea', '1 reputation');
+  M(139, 'Troop Charter', 'prim', 'clever', 'clever', 'primate', 'one action card may go to slot 1');
+  L('sponsors', 1, 'Coin Trader', 'Trade X / 5', 'Trade or rep', 'Once an action: change 1 X-token into 5 money or back. Side II: or pay either one for 1 reputation.');
+  L('assoc', 4, 'Second Wind', 'Go again at 5', 'Again, or draw', 'At strength 5 you may skip the task, put this card on slot 1 and take another action. Side II: instead of a donation you may take 1 card (deck or reputation range).');
+  function plan(G, s, what, pr) {
+    var p = P(G, s), why = pr.name, c, out = [];
+    if (what === 'hunt') return top(G, s, E.icons(G, s).pred || 0, 'animal', why);
+    if (what === 'stall') return E.push(G, { k: 'freeBuild', seat: s, types: ['kiosk', 'pavilion'], n: 1, why: why });
+    if (what === 'sun') return E.ability(G, s, 'SUN_BATHING', 2, pr);
+    if (what === 'dig') return E.ability(G, s, 'DIGGING', 2, pr);
+    if (what === 'clever') return E.ability(G, s, 'CLEVER', null, pr);
+    if (what === 'rep') return E.gainRep(G, s, 1, why);
+    if (what === 'sci') return E.gainRep(G, s, Math.floor((E.icons(G, s).sci || 0) / 2), why);
+    if (what === 'reef') return p.zoo.slice().reverse().forEach(function (id) { var a = E.CARD[id]; if (a.reef) E.ability(G, s, a.reef.k, a.reef.v, a); });
+    var icon = what.slice(5);
+    while ((c = E.drawOne(G)) && out.length < 300) { var x = E.CARD[c]; if ((x.cat || x.icons || []).indexOf(icon) >= 0) { p.hand.push(c); E.log(G, s, 'finds ' + E.nameOf(c), why); break; } out.push(c); }
+    out.forEach(function (y) { G.deck.unshift(y); });
+  }
   sponsors.sort(function (a, b) { return a.n - b.n; });
   D.wing = { alts: alts, altName: KNAME, animals: animals, sponsors: sponsors, projects: projects, finals: finals, art: art, sponsorArt: { 269: 252, 280: 215, 270: 209, 272: 263, 265: 210, 266: 236, 267: 252, 268: 211, 273: 208, 275: 253, 276: 215, 277: 209 }, finalArt: { 12: 4, 13: 9, 14: 9, 15: 2, 16: 3, 17: 9 } };
 
@@ -164,7 +197,8 @@ var WH_WING = (function () {
       case 276: E.push(G, { k: 'gardener', seat: s, why: sp.name }); return E.push(G, { k: 'freeBuild', seat: s, types: ['pavilion'], n: 1, why: sp.name });
     }
   }
-  function income(G, s, sp) { if (sp.n === 265) E.gainMoney(G, s, G.pl.reduce(function (n, q, i) { return n + (i === s ? 0 : count(q, 'kiosk')); }, 0), sp.name); }
+  function income(G, s, sp) { if (sp.n === 274) E.gainAppeal(G, s, 1, sp.name);
+    if (sp.n === 265) E.gainMoney(G, s, G.pl.reduce(function (n, q, i) { return n + (i === s ? 0 : count(q, 'kiosk')); }, 0), sp.name); }
   function endCons(G, s, sp) {
     var p = P(G, s);
     if (sp.n === 269) { E.gainAppeal(G, s, Math.min(5, Object.keys(p.tuck).reduce(function (m, k) { return m + p.tuck[k]; }, 0)), sp.name); return 0; }
@@ -172,9 +206,19 @@ var WH_WING = (function () {
     if (sp.n === 265) return count(p, 'kiosk') >= 5 ? 1 : 0;
     if (sp.n === 268) return (p.donations || 0) >= 3 ? 1 : 0;
     if (sp.n === 272) return Object.keys(E.mapInfo(p).border).every(function (k) { return E.covered(p)[k]; }) ? 1 : 0;
+    if (sp.n === 271) { var at = E.mapInfo(p), got = E.covered(p); return at.keys.every(function (k) { return !at.cells[k].bonus || got[k]; }) ? 1 : 0; }
+    if (sp.n === 279) {
+      var here = E.mapInfo(p), mine = p.bld.filter(function (b) { return b.type === 's279'; })[0];
+      var by = !mine ? 0 : p.bld.filter(function (b) { return /^tank/.test(b.type) && b.cells.some(function (k) { return mine.cells.some(function (m) { return here.nb[m].indexOf(k) >= 0; }); }); }).length;
+      E.gainAppeal(G, s, by >= 2 ? 5 : by ? 3 : 0, sp.name); return 0;
+    }
     if (sp.n !== 267) return 0;
     var I = E.mapInfo(p), cov = E.covered(p);
     return Math.min(3, p.bld.filter(function (b) { return b.type === 'kiosk' && I.nb[b.cells[0]].filter(function (k) { return I.buildable(k) && !cov[k]; }).length >= 3; }).length);
+  }
+  function last(G) {   // Zoo Mascot: after everything else
+    var a = G.pl.map(function (p) { return p.appeal; });
+    G.pl.forEach(function (p, s) { if (has(p, 274)) { var g = 2 * a.filter(function (v, i) { return i !== s && v > a[s]; }).length; E.gainAppeal(G, s, g, 'Zoo Mascot (end)'); if (p.endBk) { p.endBk.appeal += g; p.endBk.sponsorAppeal += g; p.endBk.vp = E.vpOf(p); } } });
   }
   function icons(G, s, cnt) {   // cnt: icons just added to the zoo of seat s
     G.pl.forEach(function (q, i) {
@@ -351,6 +395,6 @@ var WH_WING = (function () {
     };
     H.gardener = { auto: function (G, e) { E.gainAppeal(G, e.seat, count(P(G, e.seat), 'pavilion'), e.why); } };
   }
-  return { install: install, on: on, ability: ability, sponsor: sponsor, income: income, endCons: endCons, icons: icons, placed: placed, finalCount: finalCount, intl: intl, marks: marks, shape: shape, draft: draft, altOf: altOf };
+  return { install: install, plan: plan, last: last, on: on, ability: ability, sponsor: sponsor, income: income, endCons: endCons, icons: icons, placed: placed, finalCount: finalCount, intl: intl, marks: marks, shape: shape, draft: draft, altOf: altOf };
 })();
 if (typeof module !== 'undefined') module.exports = WH_WING;

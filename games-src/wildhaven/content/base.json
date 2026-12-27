@@ -1,7 +1,7 @@
 {
  "box": "base",
  "checked": "2026-12-26",
- "same": "yes = numbers, copies and abilities (by name and number) match the public data; not public = some part has no public source",
+ "same": "yes = numbers, needs, icons and abilities compared with pictures of the printed cards (photo), card by card",
  "not_listed": "the 5 action cards (two sides) are rules and were not compared here",
  "cards": [
   {
@@ -25,7 +25,8 @@
    "reputation": 0,
    "effect": "Dash: Draw 3 deck cards.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -51,7 +52,8 @@
    "reputation": 0,
    "effect": "Pack: Gain 1 appeal per predator icon in your zoo.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -77,7 +79,8 @@
    "reputation": 0,
    "effect": "Prowl: Reveal the top 4 deck cards; keep 1 animal among them, discard the rest.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -101,7 +104,8 @@
    "reputation": 0,
    "effect": "Prowl: Reveal the top 2 deck cards; keep 1 animal among them, discard the rest.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -125,7 +129,8 @@
    "reputation": 0,
    "effect": "Quick Wit: After this action, you may move any 1 of your action cards to slot 1.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -151,7 +156,8 @@
    "reputation": 1,
    "effect": "",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -177,7 +183,8 @@
    "reputation": 1,
    "effect": "",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -202,7 +209,8 @@
    "reputation": 0,
    "effect": "Rally: After this action, you may move your Association card to slot 1 or slot 5.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -229,7 +237,8 @@
    "reputation": 0,
    "effect": "Extra Errand: After this action, take a bonus Association action at its current strength (X-tokens may help); that card then goes to slot 1.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -253,7 +262,8 @@
    "reputation": 0,
    "effect": "Prowl: Reveal the top 1 deck cards; keep 1 animal among them, discard the rest.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -281,7 +291,8 @@
    "reputation": 0,
    "effect": "Den Tinker: Gain 1 X-token per bear icon in all zoos (max 3). Rally Call: Wake 1 more helper (association worker).",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -307,7 +318,8 @@
    "reputation": 0,
    "effect": "Prowl: Reveal the top 4 deck cards; keep 1 animal among them, discard the rest.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -331,7 +343,8 @@
    "reputation": 0,
    "effect": "Leap: Move the break marker 3 spaces and gain 3 money.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -356,7 +369,8 @@
    "reputation": 0,
    "effect": "Tinker: Gain 1 X-token.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -381,7 +395,8 @@
    "reputation": 0,
    "effect": "Rally: After this action, you may move your Association card to slot 1 or slot 5.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -409,7 +424,8 @@
    "reputation": 0,
    "effect": "Echo: Put a Double token on your Association card. Rally Call: Wake 1 more helper (association worker).",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -433,7 +449,8 @@
    "reputation": 0,
    "effect": "Pack: Gain 1 appeal per predator icon in your zoo.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -459,7 +476,8 @@
    "reputation": 0,
    "effect": "Icon: Gain 1 appeal per Europe icon in all zoos (max 8).",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -483,7 +501,8 @@
    "reputation": 0,
    "effect": "Rally: After this action, you may move your Animals card to slot 1 or slot 5.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -509,7 +528,8 @@
    "reputation": 0,
    "effect": "Prowl: Reveal the top 1 deck cards; keep 1 animal among them, discard the rest.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -535,7 +555,8 @@
    "reputation": 0,
    "effect": "Rally Call: Wake 1 more helper (association worker).",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -561,7 +582,8 @@
    "reputation": 0,
    "effect": "Bask: Sell up to 3 hand cards for 4 money each.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -585,7 +607,8 @@
    "reputation": 0,
    "effect": "Pack: Gain 1 appeal per predator icon in your zoo.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -609,7 +632,8 @@
    "reputation": 0,
    "effect": "Pack: Gain 1 appeal per predator icon in your zoo.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -635,7 +659,8 @@
    "reputation": 1,
    "effect": "Pouch: Tuck up to 1 hand cards under this card; 2 appeal each.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -662,7 +687,8 @@
    "reputation": 1,
    "effect": "Grit: Draw 2 final scoring cards, keep 1.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -688,7 +714,8 @@
    "reputation": 0,
    "effect": "Claim: Take any 1 base conservation project that is not in play into your hand.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -712,7 +739,8 @@
    "reputation": 0,
    "effect": "Rally: After this action, you may move your Sponsors card to slot 1 or slot 5.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -738,7 +766,8 @@
    "reputation": 1,
    "effect": "Rally: After this action, you may move your Sponsors card to slot 1 or slot 5. Herd: May join a grazer already living in a standard enclosure of size 2 or more, needing no new enclosure.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -764,7 +793,8 @@
    "reputation": 0,
    "effect": "Extra Errand: After this action, take a bonus Sponsors action at its current strength (X-tokens may help); that card then goes to slot 1.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -791,7 +821,8 @@
    "reputation": 0,
    "effect": "Grit: Draw 2 final scoring cards, keep 1.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -817,7 +848,8 @@
    "reputation": 0,
    "effect": "Claim: Take any 1 base conservation project that is not in play into your hand.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -846,7 +878,8 @@
    "reputation": 1,
    "effect": "",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -873,7 +906,8 @@
    "reputation": 0,
    "effect": "Echo: Put a Double token on your Sponsors card.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -897,7 +931,8 @@
    "reputation": 1,
    "effect": "Rummage: Up to 3 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -924,7 +959,8 @@
    "reputation": 0,
    "effect": "Icon: Gain 1 appeal per Americas icon in all zoos (max 8).",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -950,7 +986,8 @@
    "reputation": 0,
    "effect": "Draw Crowds: Take every sponsor card in the display into your hand.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -974,7 +1011,8 @@
    "reputation": 0,
    "effect": "Herd: May join a grazer already living in a standard enclosure of size 3 or more, needing no new enclosure.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -998,7 +1036,8 @@
    "reputation": 0,
    "effect": "Herd: May join a grazer already living in a standard enclosure of size 2 or more, needing no new enclosure.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1022,7 +1061,8 @@
    "reputation": 0,
    "effect": "Rummage: Up to 2 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1049,7 +1089,8 @@
    "reputation": 0,
    "effect": "Draw Crowds: Take every sponsor card in the display into your hand.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1075,7 +1116,8 @@
    "reputation": 0,
    "effect": "Echo: Put a Double token on your Sponsors card. Herd: May join a grazer already living in a standard enclosure of size 4 or more, needing no new enclosure.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1099,7 +1141,8 @@
    "reputation": 0,
    "effect": "Herd: May join a grazer already living in a standard enclosure of size 3 or more, needing no new enclosure.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1123,7 +1166,8 @@
    "reputation": 0,
    "effect": "Leap: Move the break marker 2 spaces and gain 2 money.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1147,7 +1191,8 @@
    "reputation": 0,
    "effect": "Rummage: Up to 2 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1174,7 +1219,8 @@
    "reputation": 0,
    "effect": "Rummage: Up to 4 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1198,7 +1244,8 @@
    "reputation": 0,
    "effect": "Pouch: Tuck up to 2 hand cards under this card; 2 appeal each. Herd: May join a grazer already living in a standard enclosure of size 4 or more, needing no new enclosure.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1225,7 +1272,8 @@
    "reputation": 1,
    "effect": "Pouch: Tuck up to 2 hand cards under this card; 2 appeal each.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1249,7 +1297,8 @@
    "reputation": 0,
    "effect": "Sting: Every zoo ahead of you on appeal gets a Sting token on its lowest card. A turn that removes none costs it 2 money. Solo or friendly game: gain 1 X-token.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1273,7 +1322,8 @@
    "reputation": 0,
    "effect": "Pouch: Tuck up to 1 hand cards under this card; 2 appeal each.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1300,7 +1350,8 @@
    "reputation": 0,
    "effect": "Troop Call: Take the base primate project into your hand if it is not in play.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1326,7 +1377,8 @@
    "reputation": 0,
    "effect": "Icon: Gain 1 appeal per Africa icon in all zoos (max 8).",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1352,7 +1404,8 @@
    "reputation": 0,
    "effect": "Extra Errand: After this action, take a bonus Cards action at its current strength (X-tokens may help); that card then goes to slot 1.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1376,7 +1429,8 @@
    "reputation": 0,
    "effect": "Bask: Sell up to 3 hand cards for 4 money each.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1400,7 +1454,8 @@
    "reputation": 0,
    "effect": "Quick Wit: After this action, you may move any 1 of your action cards to slot 1.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1426,7 +1481,8 @@
    "reputation": 0,
    "effect": "Swipe: The zoo with the most appeal gives you 1 hand card or 5 money (they choose). Solo or friendly game: draw 1 deck card.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1453,7 +1509,8 @@
    "reputation": 0,
    "effect": "Echo: Put a Double token on your Cards card.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1479,7 +1536,8 @@
    "reputation": 0,
    "effect": "Double Swipe: Swipe from the rival with most appeal and from the rival with most conservation. Solo or friendly game: draw 2 deck cards.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1505,7 +1563,8 @@
    "reputation": 1,
    "effect": "Troop Tinker: Gain 1/2/3 X-tokens for 1/3/5 primate icons in your zoo.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1529,7 +1588,8 @@
    "reputation": 0,
    "effect": "Quick Wit: After this action, you may move any 1 of your action cards to slot 1.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1555,7 +1615,8 @@
    "reputation": 2,
    "effect": "Leap: Move the break marker 4 spaces and gain 4 money.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1579,7 +1640,8 @@
    "reputation": 0,
    "effect": "Leap: Move the break marker 3 spaces and gain 3 money.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1605,7 +1667,8 @@
    "reputation": 0,
    "effect": "Swipe: The zoo with the most appeal gives you 1 hand card or 5 money (they choose). Solo or friendly game: draw 1 deck card.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1631,7 +1694,8 @@
    "reputation": 0,
    "effect": "Troop Tinker: Gain 1/2/3 X-tokens for 1/3/5 primate icons in your zoo.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1655,7 +1719,8 @@
    "reputation": 0,
    "effect": "Quick Wit: After this action, you may move any 1 of your action cards to slot 1.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1679,7 +1744,8 @@
    "reputation": 0,
    "effect": "Rally: After this action, you may move your Cards card to slot 1 or slot 5.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1703,7 +1769,8 @@
    "reputation": 0,
    "effect": "Quick Wit: After this action, you may move any 1 of your action cards to slot 1.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1729,7 +1796,8 @@
    "reputation": 1,
    "effect": "",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1760,7 +1828,8 @@
    "reputation": 0,
    "effect": "Double Snap: Twice: take any 1 card from the display (refill in between).",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1792,7 +1861,8 @@
    "reputation": 0,
    "effect": "Sting: Every zoo ahead of you on appeal gets Sting tokens on its 2 lowest cards. A turn that removes none costs it 2 money. Solo or friendly game: gain 2 X-tokens.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1821,7 +1891,8 @@
    "reputation": 0,
    "effect": "Bask: Sell up to 3 hand cards for 4 money each.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1850,7 +1921,8 @@
    "reputation": 0,
    "effect": "Bask: Sell up to 3 hand cards for 4 money each.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1879,7 +1951,8 @@
    "reputation": 0,
    "effect": "Bask: Sell up to 2 hand cards for 4 money each.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1910,7 +1983,8 @@
    "reputation": 0,
    "effect": "Squeeze: Every zoo ahead of you on appeal or conservation gets a token on its highest card (on two if ahead on both): 2 strength less, once. Solo or friendly game: after this action you may move any action card to slot 1.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1942,7 +2016,8 @@
    "reputation": 0,
    "effect": "Trance: After this action, use the card in slot 1, 2 or 3 of the zoo with the most appeal (X-tokens may help); it then goes to slot 1. Solo or friendly game: after this action, take 1 other action.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -1973,7 +2048,8 @@
    "reputation": 0,
    "effect": "Icon: Gain 1 appeal per Asia icon in all zoos (max 8).",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2002,7 +2078,8 @@
    "reputation": 0,
    "effect": "Snap: Take any 1 card from the display.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2031,7 +2108,8 @@
    "reputation": 0,
    "effect": "Bask: Sell up to 2 hand cards for 4 money each.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2060,7 +2138,8 @@
    "reputation": 0,
    "effect": "Snap: Take any 1 card from the display.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2089,7 +2168,8 @@
    "reputation": 0,
    "effect": "Snap: Take any 1 card from the display.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2121,7 +2201,8 @@
    "reputation": 1,
    "effect": "Bask: Sell up to 4 hand cards for 4 money each.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2152,10 +2233,10 @@
    "reputation": 0,
    "effect": "Squeeze: Every zoo ahead of you on appeal or conservation gets a token on its highest card (on two if ahead on both): 2 strength less, once. Solo or friendly game: after this action you may move any action card to slot 1.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
-   "same": "no",
-   "printed": "water 0 (one source)"
+   "same": "yes"
   },
   {
    "id": "a483",
@@ -2184,7 +2265,8 @@
    "reputation": 0,
    "effect": "Squeeze: Every zoo ahead of you on appeal or conservation gets a token on its highest card (on two if ahead on both): 2 strength less, once. Solo or friendly game: after this action you may move any action card to slot 1.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2213,7 +2295,8 @@
    "reputation": 0,
    "effect": "",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2244,7 +2327,8 @@
    "reputation": 0,
    "effect": "Trance: After this action, use the card in slot 1, 2 or 3 of the zoo with the most appeal (X-tokens may help); it then goes to slot 1. Solo or friendly game: after this action, take 1 other action.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2273,7 +2357,8 @@
    "reputation": 0,
    "effect": "",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2302,7 +2387,8 @@
    "reputation": 0,
    "effect": "Quick Wit: After this action, you may move any 1 of your action cards to slot 1.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2331,7 +2417,8 @@
    "reputation": 0,
    "effect": "",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2363,7 +2450,8 @@
    "reputation": 0,
    "effect": "Double Snap: Twice: take any 1 card from the display (refill in between).",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2392,7 +2480,8 @@
    "reputation": 0,
    "effect": "Scavenge: Shuffle the discards, draw 2, keep 1, discard the rest.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2421,7 +2510,8 @@
    "reputation": 0,
    "effect": "Dash: Draw 1 deck cards.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2453,7 +2543,8 @@
    "reputation": 0,
    "effect": "Sting: Every zoo ahead of you on appeal gets Sting tokens on its 2 lowest cards. A turn that removes none costs it 2 money. Solo or friendly game: gain 2 X-tokens.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2482,7 +2573,8 @@
    "reputation": 0,
    "effect": "",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2511,7 +2603,8 @@
    "reputation": 0,
    "effect": "Dash: Draw 2 deck cards.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2540,7 +2633,8 @@
    "reputation": 0,
    "effect": "",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2569,7 +2663,8 @@
    "reputation": 0,
    "effect": "Scavenge: Shuffle the discards, draw 2, keep 1, discard the rest.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2593,7 +2688,8 @@
    "reputation": 0,
    "effect": "Strut: Up to 1 times: place a free kiosk or pavilion.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2624,7 +2720,8 @@
    "reputation": 0,
    "effect": "",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2653,7 +2750,8 @@
    "reputation": 0,
    "effect": "Scavenge: Shuffle the discards, draw 3, keep 1, discard the rest.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2684,7 +2782,8 @@
    "reputation": 1,
    "effect": "Scavenge: Shuffle the discards, draw 3, keep 1, discard the rest.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2710,7 +2809,8 @@
    "reputation": 0,
    "effect": "Strut: Up to 2 times: place a free kiosk or pavilion.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2734,7 +2834,8 @@
    "reputation": 0,
    "effect": "Rally: After this action, you may move your Build card to slot 1 or slot 5.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2760,7 +2861,8 @@
    "reputation": 1,
    "effect": "Keen Eye: Draw 4 deck cards; keep 2, discard 2.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2791,7 +2893,8 @@
    "reputation": 1,
    "effect": "Scavenge: Shuffle the discards, draw 4, keep 1, discard the rest.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2822,7 +2925,8 @@
    "reputation": 0,
    "effect": "Drive: After this action, take 1 other action of your choice.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2853,7 +2957,8 @@
    "reputation": 0,
    "effect": "Scavenge: Shuffle the discards, draw 5, keep 1, discard the rest.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2877,7 +2982,8 @@
    "reputation": 0,
    "effect": "Dash: Draw 1 deck cards.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2903,7 +3009,8 @@
    "reputation": 0,
    "effect": "Strut: Up to 3 times: place a free kiosk or pavilion.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2934,7 +3041,8 @@
    "reputation": 0,
    "effect": "Drive: After this action, take 1 other action of your choice.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2965,7 +3073,8 @@
    "reputation": 0,
    "effect": "Echo: Put a Double token on your Build card.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -2989,7 +3098,8 @@
    "reputation": 0,
    "effect": "Strut: Up to 1 times: place a free kiosk or pavilion.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3015,7 +3125,8 @@
    "reputation": 0,
    "effect": "Keen Eye: Draw 4 deck cards; keep 2, discard 2.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3039,7 +3150,8 @@
    "reputation": 0,
    "effect": "Keen Eye: Draw 4 deck cards; keep 2, discard 2.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3065,7 +3177,8 @@
    "reputation": 0,
    "effect": "Display: Place a big bird aviary for free if there is room.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3089,7 +3202,8 @@
    "reputation": 0,
    "effect": "Extra Errand: After this action, take a bonus Build action at its current strength (X-tokens may help); that card then goes to slot 1.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3115,7 +3229,8 @@
    "reputation": 0,
    "effect": "Echo: Put a Double token on your Build card.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3141,7 +3256,8 @@
    "reputation": 0,
    "effect": "Icon: Gain 1 appeal per Oceania icon in all zoos (max 8).",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3165,7 +3281,8 @@
    "reputation": 0,
    "effect": "Strut: Up to 1 times: place a free kiosk or pavilion.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3193,7 +3310,8 @@
    "reputation": 0,
    "effect": "Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3221,7 +3339,8 @@
    "reputation": 0,
    "effect": "Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3249,7 +3368,8 @@
    "reputation": 1,
    "effect": "Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3277,7 +3397,8 @@
    "reputation": 0,
    "effect": "Tinker: Gain 1 X-token. Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3305,7 +3426,8 @@
    "reputation": 0,
    "effect": "Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3333,7 +3455,8 @@
    "reputation": 0,
    "effect": "Rummage: Up to 1 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card. Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3361,7 +3484,8 @@
    "reputation": 0,
    "effect": "Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3389,7 +3513,8 @@
    "reputation": 0,
    "effect": "Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3417,7 +3542,8 @@
    "reputation": 0,
    "effect": "Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3445,7 +3571,8 @@
    "reputation": 0,
    "effect": "Pouch: Tuck up to 1 hand cards under this card; 2 appeal each. Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3469,7 +3596,8 @@
    "effect": "Each break: take 1 card (deck or reputation range). Now: take 1 card. End: 1/2 conservation for 3/6 research icons.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3493,7 +3621,8 @@
    "effect": "Each research icon you add to your zoo: +1 reputation.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3515,10 +3644,10 @@
    "effect": "Supporting a conservation project needs Association strength 4 instead of 5. Now: 2/5/10 money for 1/2/3 universities. End: 1 conservation for 3 universities.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame, immediate part"
+   "same": "yes"
   },
   {
    "id": "s204",
@@ -3540,10 +3669,10 @@
    "effect": "Each research icon you add to your zoo: +1 conservation. Now: 2 money per research icon you own.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s205",
@@ -3565,7 +3694,8 @@
    "effect": "No ability; brings conservation and reputation.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3589,10 +3719,10 @@
    "effect": "Each break: +1 conservation. Now: 2 appeal per project support you have made.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s207",
@@ -3615,7 +3745,8 @@
    "effect": "Now: +1 conservation per 2 different continent/category icons you own; rivals gain 2 money per point.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3637,10 +3768,10 @@
    "effect": "Each research icon added to any zoo: +2 money. Now: 1 appeal per research icon you own. End: 1 conservation for 5 different category icons.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s209",
@@ -3660,10 +3791,10 @@
    "effect": "Each break: +1 X-token. Now: +1 X-token. End: 1 conservation for 3 universities.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame, immediate part"
+   "same": "yes"
   },
   {
    "id": "s210",
@@ -3683,10 +3814,10 @@
    "effect": "Each Americas icon you add: you may place a free kiosk. Now: 1 appeal per Americas icon you own. End: 1 conservation for 5 kiosks.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame, immediate part"
+   "same": "yes"
   },
   {
    "id": "s211",
@@ -3706,10 +3837,10 @@
    "effect": "Each Europe icon you add: you may place a free size-1 enclosure. Now: 1 appeal per Europe icon you own. End: 1 conservation for 5 occupied size-1 enclosures.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame, immediate part"
+   "same": "yes"
   },
   {
    "id": "s212",
@@ -3729,10 +3860,10 @@
    "effect": "Each Oceania icon you add: you may tuck 1 hand card here for 2 appeal. Now: 1 appeal per Oceania icon you own.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s213",
@@ -3752,10 +3883,10 @@
    "effect": "Each Asia icon you add: you may place a free pavilion. Now: 1 appeal per Asia icon you own.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s214",
@@ -3775,10 +3906,10 @@
    "effect": "Each Africa icon you add: after the action you may move any action card to slot 1. Now: 1 appeal per Africa icon you own. End: 1 appeal per X-token you hold.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame, immediate part"
+   "same": "yes"
   },
   {
    "id": "s215",
@@ -3798,7 +3929,8 @@
    "effect": "Holds 2 tokens; when supporting a base project, spend 1 as any icon. End: 1 conservation if you made 5 project supports.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3820,10 +3952,10 @@
    "effect": "Now: wake 1 more helper. End: 1 conservation for 9 reputation.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame part"
+   "same": "yes"
   },
   {
    "id": "s217",
@@ -3841,10 +3973,10 @@
    "effect": "When you build with the Build action, you may build 1 more of the same kind (not special enclosures) at normal cost. End: +5 appeal if your map is fully covered.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame part"
+   "same": "yes"
   },
   {
    "id": "s218",
@@ -3864,7 +3996,8 @@
    "effect": "Holds 2 tokens; when supporting a base project, spend 1 as any icon. End: 1 conservation if you made 5 project supports.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -3888,10 +4021,10 @@
    "effect": "You may build over rock and water and ignore rock/water needs. Now: 2 money per rock or water icon in your zoo. End: 2 appeal per pair of 1 rock and 1 water icon, at most 3 pairs.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame part"
+   "same": "yes"
   },
   {
    "id": "s220",
@@ -3911,10 +4044,10 @@
    "effect": "Each break: +3 money. Now: +3 money. End: 1 conservation for 9 reputation.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame, immediate part"
+   "same": "yes"
   },
   {
    "id": "s221",
@@ -3936,10 +4069,10 @@
    "effect": "Each time you take a placement bonus on a border space, also gain any 1 bonus still open on your map. End: 1 conservation if all border spaces are built on.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame part"
+   "same": "yes"
   },
   {
    "id": "s222",
@@ -3959,10 +4092,10 @@
    "effect": "Now: +1 conservation per research icon you own, at most 3; rivals gain 2 money per point.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "no",
-   "printed": "+1 conservation per research icon with no upper limit (one source; ours stops at 3)"
+   "same": "yes"
   },
   {
    "id": "s223",
@@ -3983,7 +4116,8 @@
    "effect": "No ability; brings 2 research icons.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4007,10 +4141,10 @@
    "effect": "Each Return project support: +1 conservation, and you may support each Return project more than once. Now: +1 X-token.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s225",
@@ -4030,10 +4164,10 @@
    "effect": "Sting, Squeeze, Trance and Swipe cannot hit you. Now: +1 X-token. End: 1 conservation for 5 different continent icons.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s226",
@@ -4053,7 +4187,8 @@
    "effect": "Brings 2 reputation. End: 1 conservation for 5 different continent icons.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4075,7 +4210,8 @@
    "effect": "Now: pick small or large; reveal deck cards until an animal of that kind and take it. You may never play the other kind; each animal of your kind: +2 (small) or +4 (large) appeal.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4097,10 +4233,10 @@
    "effect": "When an Animals action plays only small animals, you may play 1 more small animal from your hand at normal cost, then take a small animal from the display. Now: 2 money per small animal in your zoo.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s229",
@@ -4118,10 +4254,10 @@
    "effect": "Small animals (size 1-2) cost you 3 less. Now: 1 appeal per small animal in your zoo.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s230",
@@ -4139,10 +4275,10 @@
    "effect": "Large animals (size 4-5) cost you 4 less. Now: 2 appeal per large animal in your zoo.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s231",
@@ -4162,10 +4298,10 @@
    "effect": "Each break: 3/6/9 money for 1/3/5 primate icons. Now: 1 appeal per primate icon you own.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s232",
@@ -4185,10 +4321,10 @@
    "effect": "Each break: 3/6/9 money for 1/3/5 reptile icons. Now: 1 appeal per reptile icon you own.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s233",
@@ -4208,10 +4344,10 @@
    "effect": "Each break: 3/6/9 money for 1/3/5 bird icons. Now: 1 appeal per bird icon you own.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s234",
@@ -4231,10 +4367,10 @@
    "effect": "Each break: 3/6/9 money for 1/3/5 predator icons. Now: 1 appeal per predator icon you own.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s235",
@@ -4254,10 +4390,10 @@
    "effect": "Each break: 3/6/9 money for 1/3/5 grazer icons. Now: 1 appeal per grazer icon you own.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s236",
@@ -4277,7 +4413,8 @@
    "effect": "Each primate icon added to any zoo: +3 money.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4299,7 +4436,8 @@
    "effect": "Each reptile icon added to any zoo: +3 money.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4321,7 +4459,8 @@
    "effect": "Each bird icon added to any zoo: +3 money.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4343,7 +4482,8 @@
    "effect": "Each predator icon added to any zoo: +3 money.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4365,7 +4505,8 @@
    "effect": "Each grazer icon added to any zoo: +3 money.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4387,10 +4528,10 @@
    "effect": "+1 money per space you cover next to water. Now: 1 appeal per water icon you own. End: 1 conservation if all water spaces touch your buildings.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "one source gives a water need of 1, ours has none"
+   "same": "yes"
   },
   {
    "id": "s242",
@@ -4410,10 +4551,10 @@
    "effect": "+1 money per space you cover next to rock. Now: 3 appeal per 2 rock icons you own. End: 1 conservation if all rock spaces touch your buildings.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "one source gives a rock need of 1, ours has none"
+   "same": "yes"
   },
   {
    "id": "s243",
@@ -4435,10 +4576,10 @@
    "effect": "Building next to 1 rock. Each grazer icon you add: +2 appeal. End: 1 conservation for 6 grazer icons.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame part"
+   "same": "yes"
   },
   {
    "id": "s244",
@@ -4460,10 +4601,10 @@
    "effect": "Building next to 1 water. Each bird icon you add: +2 appeal. End: 1 conservation for 6 bird icons.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame part"
+   "same": "yes"
   },
   {
    "id": "s245",
@@ -4483,10 +4624,10 @@
    "effect": "Building next to 2 water. Each water icon you add: +2 appeal. End: 1 conservation for 6 water icons.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame part"
+   "same": "yes"
   },
   {
    "id": "s246",
@@ -4504,10 +4645,10 @@
    "effect": "Building next to 2 rock. Each rock icon you add: +2 appeal. End: 1 conservation for 6 rock icons.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame part"
+   "same": "yes"
   },
   {
    "id": "s247",
@@ -4527,10 +4668,10 @@
    "effect": "Building next to 1 rock. Each primate icon you add: +2 appeal. End: 1 conservation for 6 primate icons.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame part"
+   "same": "yes"
   },
   {
    "id": "s248",
@@ -4550,10 +4691,10 @@
    "effect": "Building. Each primate icon you add: +1 X-token.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s249",
@@ -4573,10 +4714,10 @@
    "effect": "Building. Each bird icon you add: draw 2, keep 1.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s250",
@@ -4596,10 +4737,10 @@
    "effect": "Building next to 1 water. Each reptile icon you add: sell up to 2 hand cards for 4 money each.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s251",
@@ -4620,10 +4761,10 @@
    "effect": "Building next to 1 water. Each bear icon added to any zoo: +2 appeal. End: 1/2 conservation for 3/6 bear icons.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our endgame, immediate part"
+   "same": "yes"
   },
   {
    "id": "s252",
@@ -4643,10 +4784,10 @@
    "effect": "Building next to 1 rock. Each predator icon you add: reveal cards equal to your predator icons, keep 1 animal.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s253",
@@ -4666,10 +4807,10 @@
    "effect": "Building with 3 tokens. Each grazer icon you add: spend a token to play a hand sponsor paying money equal to its level.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "visible parts match; no public wording for our immediate part"
+   "same": "yes"
   },
   {
    "id": "s254",
@@ -4687,10 +4828,10 @@
    "effect": "Building on 2 border spaces. Now: take 1 card (deck or reputation range).",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
-   "same": "not public",
-   "note": "the older list marks a lasting ability that neither our card nor the card data has"
+   "same": "yes"
   },
   {
    "id": "s255",
@@ -4708,7 +4849,8 @@
    "effect": "Building next to 1 rock.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4728,7 +4870,8 @@
    "effect": "Building next to 1 water.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4748,7 +4891,8 @@
    "effect": "Building on 2 border spaces, need not touch others. Each break: +2 money per adjacent building (not empty enclosures). End: +5 appeal if your map is fully covered.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4772,7 +4916,8 @@
    "effect": "Now: +1 appeal per water space touching your buildings. End: 1 conservation per 2 untouched water spaces.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4796,7 +4941,8 @@
    "effect": "Now: +1 appeal per rock space touching your buildings. End: 1 conservation per 2 untouched rock spaces.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4820,7 +4966,8 @@
    "effect": "Now: +1 appeal per empty border space touching your buildings. End: 1 conservation per 6 empty building spaces that lie together.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4840,7 +4987,8 @@
    "effect": "Brings 1 conservation and 1 appeal. End: 1 conservation for 5 different category icons.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4862,7 +5010,8 @@
    "effect": "Each new continent or category icon type you gain: +1 appeal and 2 money. Now: 2 money per different continent/category icon type you own.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4885,7 +5034,8 @@
    "effect": "A large animal may ignore 1 condition. Now: you may place a free size-5 enclosure.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4909,7 +5059,8 @@
    "effect": "Now: +1 appeal per placement-bonus space touching your buildings. End: 1 conservation per 2 untouched bonus spaces.",
    "source": [
     "fan card data",
-    "older fan list"
+    "older fan list",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4938,7 +5089,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4967,7 +5119,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -4996,7 +5149,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5025,7 +5179,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5054,7 +5209,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5083,7 +5239,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5112,7 +5269,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5141,7 +5299,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5170,7 +5329,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5199,7 +5359,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5228,7 +5389,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5257,7 +5419,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5286,7 +5449,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5315,7 +5479,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5344,7 +5509,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5373,7 +5539,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5402,7 +5569,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5431,7 +5599,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5460,7 +5629,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5489,7 +5659,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5518,7 +5689,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5547,7 +5719,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5576,7 +5749,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5605,7 +5779,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5634,7 +5809,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5663,7 +5839,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5692,7 +5869,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5721,7 +5899,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5750,26 +5929,10 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
-   "same": "no",
-   "printed": [
-    [
-     5,
-     4,
-     0
-    ],
-    [
-     4,
-     3,
-     0
-    ],
-    [
-     2,
-     2,
-     0
-    ]
-   ]
+   "same": "yes"
   },
   {
    "id": "p130",
@@ -5796,7 +5959,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5825,7 +5989,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5854,7 +6019,8 @@
    ],
    "source": [
     "fan card data",
-    "rule book (release sizes)"
+    "rule book (release sizes)",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5871,7 +6037,8 @@
    ],
    "effect": "Large animals (size 4-5) in your zoo",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5888,7 +6055,8 @@
    ],
    "effect": "Small animals (size 1-2) in your zoo",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5905,7 +6073,8 @@
    ],
    "effect": "Research icons in your zoo",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5917,7 +6086,8 @@
    "thresholds": [],
    "effect": "1 each: all water touched, all rock touched, all border spaces covered, map fully covered",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5934,7 +6104,8 @@
    ],
    "effect": "Conservation projects you supported",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5951,7 +6122,8 @@
    ],
    "effect": "Empty building spaces on your map",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5968,7 +6140,8 @@
    ],
    "effect": "Your reputation",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5985,7 +6158,8 @@
    ],
    "effect": "Sponsor cards in your zoo",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -5997,7 +6171,8 @@
    "thresholds": [],
    "effect": "1 per animal category where you have more icons than the player on your right (max 4)",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -6014,7 +6189,8 @@
    ],
    "effect": "Rock icons in your zoo",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -6031,7 +6207,8 @@
    ],
    "effect": "Water icons in your zoo",
    "source": [
-    "fan card data"
+    "fan card data",
+    "photo"
    ],
    "same": "yes"
   },
@@ -6040,243 +6217,270 @@
    "name": "Keeper College",
    "kind": "university",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "u2",
    "name": "Twin Lab University",
    "kind": "university",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "u3",
    "name": "Field Studies Institute",
    "kind": "university",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "zafr",
    "name": "Savanna Partner Zoo",
    "kind": "partner zoo",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "zame",
    "name": "Americas Partner Zoo",
    "kind": "partner zoo",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "zasi",
    "name": "Asia Partner Zoo",
    "kind": "partner zoo",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "zaus",
    "name": "Oceania Partner Zoo",
    "kind": "partner zoo",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "zeur",
    "name": "Europe Partner Zoo",
    "kind": "partner zoo",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "A",
    "name": "Meadow Gate",
    "kind": "zoo map",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "B",
    "name": "River Bend",
    "kind": "zoo map",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "C",
    "name": "Lookout Hill",
    "kind": "zoo map",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "D",
    "name": "Open Range",
    "kind": "zoo map",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "E",
    "name": "Mirror Lake",
    "kind": "zoo map",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "F",
    "name": "Trade Dock",
    "kind": "zoo map",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "G",
    "name": "Garden Kitchen",
    "kind": "zoo map",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "H",
    "name": "Study House",
    "kind": "zoo map",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "I",
    "name": "Kiosk Lane",
    "kind": "zoo map",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "J",
    "name": "Patron Heights",
    "kind": "zoo map",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "x3",
    "name": "x3",
    "kind": "bonus tile",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "enc3",
    "name": "enc3",
    "kind": "bonus tile",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "card3",
    "name": "card3",
    "kind": "bonus tile",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "m10",
    "name": "m10",
    "kind": "bonus tile",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "mult",
    "name": "mult",
    "kind": "bonus tile",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "uni",
    "name": "uni",
    "kind": "bonus tile",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "zoo",
    "name": "zoo",
    "kind": "bonus tile",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "spon",
    "name": "spon",
    "kind": "bonus tile",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   },
   {
    "id": "rep2",
    "name": "rep2",
    "kind": "bonus tile",
    "copies": 1,
-   "source": [],
-   "same": "not public",
-   "note": "not compared in this run"
+   "source": [
+    "photo"
+   ],
+   "same": "yes"
   }
  ]
 }
