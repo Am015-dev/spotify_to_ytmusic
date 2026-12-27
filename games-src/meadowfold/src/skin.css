@@ -831,3 +831,46 @@ html body .gxst-btn{border:2px solid #cdb389;background:#fff}html body .gxst-btn
   .handrow:has(.htok:nth-child(4)) #undoB,.handrow:has(.htok:nth-child(4)) #endB{grid-column:1/-1;height:44px;min-height:44px}
 }
 @media (max-width:759px) and (max-height:600px) and (orientation:portrait){#strip .acard{height:100%}}
+/* ===== newcomer test 27 Dec ===== */
+.optgo .more{display:block;text-align:center;font-size:14px;font-weight:800;color:var(--go);margin:-4px 0 4px}.optgo .more[hidden]{display:none}
+/* laptop: the options stand in the middle of the screen, two columns, the whole list */
+@media (min-width:1100px) and (min-height:521px){
+  .opts[open] .setup{position:fixed;left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(720px,94vw);max-height:calc(100dvh - 24px);display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;gap:4px 10px}
+  .opts[open] .setup .seg button{min-height:40px}
+}
+@media (min-width:1600px) and (min-height:950px){.opts[open] .setup{max-height:calc((100dvh - 24px)/1.35)}}
+/* the rival's cards whole: the valley takes what it needs, the cards the rest */
+@media (min-width:1100px) and (min-height:521px){
+  #foe.n1 .fo{grid-template-rows:auto minmax(0,40%) minmax(0,1fr)}
+  #foe.n1 .fo .fside{height:auto;overflow:hidden}
+  #foe.n1 .fcards{flex:1 1 0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,170px);align-content:start}
+  #foe.n1 .fcards .acard{display:flex;flex-direction:column;justify-content:space-between;height:100%;overflow:hidden}
+  #foe.n1 .fcards .acard .pat{flex:1 1 0;min-height:0;height:auto}
+  #foe.n1 .fcards .acard .track{flex:0 0 auto;gap:2px}
+  #foe.n1 .fcards .acard .track.sp{font-size:14px;line-height:1.1;text-align:center}
+  #foe.n1 .fcards .slot,#foe.n1 .fcards .slot i{font-size:14px!important;min-width:16px;padding:0}
+  #foe.n1 .fcards .ahead{min-height:0}#foe.n1 .fcards .ahead .nm{font-size:15px!important;line-height:1.05}
+}
+@media (min-width:1900px) and (min-height:1000px){#foe.n1 .fcards .acard .track.sp{font-size:18px}#foe.n1 .fcards .slot,#foe.n1 .fcards .slot i{font-size:18px!important;min-width:26px}#foe.n1 .fcards .ahead .nm{font-size:20px!important}}
+/* laptop: the score table keeps its words, beside the name, once my cards take room */
+@media (min-width:1100px) and (min-height:1000px){#board:has(#strip .sg-mine .acard:nth-child(3)) #tally td span{display:inline;font-size:14px;margin-left:4px}}
+/* one column: the rival's cards keep their points */
+@media (max-width:1099px),(max-height:520px){
+  .fcards .acard .track,.fcards .acard:only-child .track{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;line-height:1.05}
+  .fcards .acard .pat{height:30px}.fcards .acard{gap:1px;padding:2px}
+  .fcards .slot,.fcards .slot i{min-width:15px!important;padding:0 1px;font-size:14px!important}
+  .fcards .acard .track.sp{font-size:12px}
+}
+@media (max-width:759px){
+  #toast{top:6px}
+  #spd{top:auto!important;height:auto!important;max-height:64dvh!important}
+}
+/* narrow phones: the rival's name stays whole */
+@media (max-width:389px){
+  #topbar{padding-left:4px;padding-right:4px}#barstat{gap:4px;flex-basis:calc(100vw - 206px)}
+  .pill,.pill.cur{border-left-width:4px;padding:0 2px;gap:2px}.pill span{font-size:15px}.pill .badge{font-size:17px}
+}
+/* an empty hand takes no room from the rival's cards; on the laptop his tokens lie over the valley's edge, so nothing changes size */
+.fhand:empty{display:none}
+@media (min-width:1100px) and (min-height:521px){#foe.n1 .fo{position:relative}#foe.n1 .fhand{position:absolute;left:8px;top:32px;flex-direction:column;height:auto;z-index:2}}
+#spd .acard .ahead .nm{max-height:none;overflow:visible}
