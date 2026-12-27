@@ -1,0 +1,8 @@
+[
+ {"id":1,"land":["crag","crag","fen","fen","fen","fen","crag","crag","pine","heath","heath","fen","pine","pine","pine","heath","heath","heath"],"beast":[null,null,null,null,null,null,null,null,null,"owl",null,null,null,null,"owl","owl",null,null]},
+ {"id":2,"land":["pine","pine","pine","pine","heath","heath","pine","pine","pine","crag","crag","mere","pine","pine","fen","fen","crag","mere"],"beast":[null,null,null,null,null,null,null,null,null,"hart","hart",null,null,null,null,null,"hart",null]},
+ {"id":3,"land":["mere","mere","crag","crag","crag","heath","mere","mere","mere","mere","crag","pine","mere","mere","mere","mere","pine","pine"],"beast":[null,null,null,null,null,null,null,"owl","owl",null,null,null,null,null,"owl",null,null,null]},
+ {"id":4,"land":["fen","fen","pine","heath","heath","heath","fen","fen","pine","heath","heath","crag","fen","mere","mere","heath","heath","heath"],"beast":[null,"hart","hart",null,null,null,null,"hart",null,null,null,null,null,null,null,null,null,null]},
+ {"id":5,"land":["crag","crag","pine","pine","heath","heath","crag","crag","crag","fen","heath","heath","crag","crag","fen","fen","fen","heath"],"beast":[null,null,null,null,null,null,null,"owl",null,null,null,null,"owl","owl",null,null,null,null]},
+ {"id":6,"land":["pine","heath","crag","crag","fen","fen","pine","pine","heath","mere","fen","fen","pine","pine","heath","heath","mere","mere"],"beast":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"hart","hart","hart"]}
+]

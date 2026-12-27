@@ -6,7 +6,7 @@ const TUT_GAME = 'lantern-dive';
 const tutOn = () => typeof GXT !== 'undefined' && GXT.active() && UI.mode === 'tutorial';
 const tutCoach = () => false;
 const tutBtn = cls => '<button type="button" class="' + cls + ' gxt-menu" data-lessons-open="1" data-help><b>Lessons</b></button>';   // one rule at a time (lessons.js)
-const firstBtn = (cls, first) => GXT.menuHTML({ game: TUT_GAME, first, cls, sub: false, launch: tutStart });   // the first dive
+const firstBtn = cls => lfBtn(cls);   // the first game, three stages (first.js)
 const tcard = t => { const L = { C: 0, T: 1, K: 2, S: 3, L: 4 }; return D.card(L[t[0]], +t.slice(1)); };
 const tutAuto = () => false;
 function tutPaused() { try { const s = GXT.state(); return !!(s.active && s.shown && !s.wait); } catch (e) { return false; } }
@@ -80,7 +80,7 @@ function tutSteps() {
     Object.assign(tutLook('readping', 'Dag shows Tide 4, Dag\'s only Tide. Tap Dag\'s picture.', tutBox('#opp .seat[data-seat="1"]'), () => lead(1)() && G.pings.length > 0), { title: 'A signal', wrong: 'Tap Dag.' }),
     Object.assign(tutTap('nowin', 'Dag must win that Tide 4. Lead your Tide 2 or 9?', tutHand('T2'), pick('T2', 'T9'), lead(1)), { title: 'Your choice', also: tutHand('T9'), wrong: 'Tap Tide 2 or Tide 9.' }),
     { id: 'theirs', title: () => tutLost() ? 'Too high' : 'Dag\'s job is done', say: () => tutLost() ? 'Your 9 won Dag\'s card: dive lost. Tap to take it back.' : 'Your 2 was lower, so Dag wins it. Well played.', target: mat, ready: () => tutTrick(1), wait: go, wrong: on },
-    Object.assign(tutTap('trump', 'Sumi\'s Kelp 8 must win; a Lantern beats any colour. Which card?', tutHand('S9'), pick('S9', 'L1'), lead(2)), { title: 'You have no Kelp', also: tutHand('L1'), avoid: () => ['#hand .hc', '#felt .tc'].map(q => { const r = tutBox(q)(); return r && { left: r.left, top: r.top, right: r.left + r.width, bottom: r.top + r.height }; }), wrong: 'Tap Sunstar 9 or Lantern 1.' }),
+    Object.assign(tutTap('trump', 'Sumi needs this trick, and a Lantern beats it. Which card?', tutHand('S9'), pick('S9', 'L1'), lead(2)), { title: 'You have no Kelp', also: tutHand('L1'), avoid: () => ['#hand .hc', '#felt .tc'].map(q => { const r = tutBox(q)(); return r && { left: r.left, top: r.top, right: r.left + r.width, bottom: r.top + r.height }; }), wrong: 'Tap Sunstar 9 or Lantern 1.' }),
     { id: 'won', title: () => tutLost() ? 'Lanterns beat every colour' : 'All jobs are done', say: () => tutLost() ? 'Your Lantern took Sumi\'s card: dive lost. Tap to take it back.' : 'Another colour never wins, so Sumi takes it. The crew wins!', target: mat, ready: () => tutTrick(2), wait: go, wrong: on }
   ];
 }
@@ -89,9 +89,9 @@ function tutStart() {
   if (typeof GXT === 'undefined') return;
   GXT.start({
     game: TUT_GAME, steps: tutSteps(), story: !!(window.CAMPAIGN && typeof GXC !== 'undefined'),
-    endTitle: 'Dive won! Know the rules of a real dive', endText: 'New there: a fourth diver. You take a job or pass. The flare lets all pass one card (+1 attempt). You may signal one card once.',
-    endButtons: [{ id: 'play', label: 'Play a real game' }, { id: 'story', label: 'Journey' }],
-    setup: () => { try { GX.close(); } catch (e) { } try { GXC.close(); } catch (e) { } closePop(true); newGame('tutorial'); clearTimeout(UI.tm);
+    endTitle: 'Stage 1 done', endText: 'Three tricks, all three jobs done, yours was Coral 3. Next: stage 2, jobs and the flare.',
+    endButtons: [{ id: 'next', label: 'Next stage' }, { id: 'story', label: 'Journey' }],
+    setup: () => { try { GX.close(); } catch (e) { } try { GXC.close(); } catch (e) { } closePop(true); newGame('tutorial', { lf: 1 }); lfPut({ stage: 1 }); clearTimeout(UI.tm);
       [0, 1, 2].forEach(i => LD.apply(G, G.as.actor, { t: 'take', i })); if (G.phase === 'distress') LD.apply(G, G.cap, { t: 'dist', on: false });   // the jobs lie at their owners: the first tap is a card
       G.events = []; UI.evN = G.evN; UI.preReady = true; render(); schedule(); },
     onDone: r => tutFinish(r),
@@ -99,10 +99,9 @@ function tutStart() {
   });
 }
 function tutFinish(r) {
-  try { GXT.markDone(TUT_GAME); } catch (e) { }
   tutLeave(); const c = r && r.choice;
   if (c === 'story' && typeof GXC !== 'undefined') { showStart(); GXC.open(); }
-  else newGame('vs');   // straight into a real game
+  else lfOpen(2);
 }
 function tutLeave() {
   clearInterval(UI.tcT); UI.tc = null; ['tbub', 'tend', 'tskip'].forEach(i => { const e = document.getElementById(i); if (e) e.remove(); });
@@ -128,7 +127,7 @@ function ruleStepCheck() {   // true while a rule step is up (the turn driver wa
   if (UI.rstep) return true;
   if (!G || UI.mode === 'tutorial' || NET.on || UI.busy || UI.fz || UI.cards.length || UI.dlg || G.phase === 'over') return false;
   const seen = ruleSeen();
-  for (const r of RULE_STEPS) { let on = false; try { on = !seen[r.id] && r.when(); } catch (e) { } if (on && ruleStepShow(r)) return true; }
+  for (const r of lfRuleSteps().concat(RULE_STEPS)) { let on = false; try { on = !seen[r.id] && r.when(); } catch (e) { } if (on && ruleStepShow(r)) return true; }
   return false;
 }
 function ruleBox(sel) {

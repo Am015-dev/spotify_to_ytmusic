@@ -82,7 +82,7 @@ var WHW = (function () {
   function menuOpts() {
     return {
       id: 'setd', title: 'Menu',
-      menu: function () { return [['Rules', function () { GXR.open(); }], ['Lessons', function () { closeAll(); try { WHL.listWin(); } catch (e) { } }],
+      menu: function () { return [['Rules', function () { GXR.open(); }], ['Practise one rule', function () { closeAll(); try { WHL.listWin(); } catch (e) { } }],
         ['New game', function () { closeAll(); try { WHP.newGame(WHP.opts()); } catch (e) { } }, true], ['Leave', function () { closeAll(); try { WHP.title(); } catch (e) { } }]]; },
       game: function (S) {
         tableRows(S);

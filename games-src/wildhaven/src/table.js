@@ -304,6 +304,7 @@ var WHT = (function () {
     if ((x = t.closest('[data-act]'))) {
       var k = x.getAttribute('data-act'), U = WHP.ui();
       if (window.WHL && WHL.tapAct && WHL.tapAct(k)) { stop(); return; }
+      if (WHF.tapAct(k)) { stop(); sfx('slide'); return; }
       if (U.act === k && P.primary) { stop(); sfx('slide'); P.primary.fn(); return; }
       if (!P.acts[k]) { stop(); shake(x); var tk = top(G); if (tk && tk.k === 'turn' && !WHP.state().ai) say(why(G, k)); else say(WHP.state().ai ? 'Wait: it is the rival\'s turn' : 'First: ' + lowFirst(caption(G, P, true, null, ''))); return; }
       sfx('slide'); return;   // play.js plays it (one tap) and re-renders
@@ -654,7 +655,7 @@ var WHT = (function () {
     if (P.acts.animals && free) return 'animals';
     var pens = p.bld.filter(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked; }).map(function (b) { return b.cells.length; });
     var cost = function (id) { try { var v = WH.animalCost(G, H, C[id], 0); return typeof v === 'number' ? v : (C[id].cost || 0); } catch (e) { return C[id].cost || 0; } };   // animalCost takes the card, not its id
-    var afford = animals.filter(function (id) { return cost(id) <= p.money; });
+    var afford = animals.filter(function (id) { return cost(id) <= p.money && WH.reqOk(G, H, C[id]); });   // a pen does not help an animal whose signs are missing
     var homeless = afford.filter(function (id) { try { return !WH.homes(G, H, C[id]).length; } catch (e) { var z = C[id].size || 1; return !pens.some(function (n) { return n >= z; }); } });   // no pen it may live in (size AND rocks/water beside it)
     var rightOf = function (target) { var ts = (p.slots || []).indexOf(target), best = null, bs = -1; ['cards', 'sponsors', 'assoc', 'build', 'animals'].forEach(function (a) { var si = p.slots.indexOf(a); if (a !== target && P.acts[a] && si > ts && si > bs) { bs = si; best = a; } }); return best; };   // playing the right-most card moves every card before it up a slot
     var bStr = (p.slots || []).indexOf('build') + 1;   // Build can make a pen up to its slot number now
@@ -688,6 +689,7 @@ var WHT = (function () {
     if (step === 'rival') return G.endLeft > 0 ? rname + ' plays a last turn: the end is near' : fit(rname + ' is taking a turn now');
     if (step === 'break' && !mine) return 'Break: every zoo gets income';
     if (!mine || !t) return 'The rival plays next';
+    var fg = !peek && !P.xpick && WHF.line(G, P); if (fg) return fg;   // the first game in stages
     var k = t.k;
     if ($('#wh-event')) return 'Story card: pick one of the two options';
     if (k === 'finalDrop') return '10 conservation reached: drop one secret goal';
@@ -705,8 +707,15 @@ var WHT = (function () {
       if (G.endLeft >= 0 && G.endBy != null && !P.xpick && !G.solo) return 'Pick an action: this is your last turn';
       if (DIET && !(G.coach && !peek && !P.xpick)) { if (peek) return 'Your hand: tap the pile to put it away'; if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Pick an action: Sponsors can take money' : 'Pick an action: its number is its strength'; }
       if (!G.coach && G.turn < 2 * G.n && !(window.WHL && WHL.cur && WHL.cur())) return 'Pick an action: its number is its strength';
-      var a = suggest(G, P), an = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; })[0];
+      var a = suggest(G, P), wait = p.hand.map(function (id) { return C[id]; }).filter(function (c) { return c && c.type === 'animal' && c.std && WH.reqOk(G, H, c) && WH.homes(G, H, c).length; });   // animals whose pen stands ready
+      if (a !== 'animals' && wait.length) {   // why it is not Animals, or what brings the animal in
+        if (WH.strength(G, H, 'animals') < (p.up.animals ? 1 : 2)) return 'Animals needs strength 2. Play another card: it grows';
+        if (a === 'sponsors' && wait.every(function (c) { return WH.animalCost(G, H, c) > p.money; })) return 'Your animal costs more than you have: Sponsors brings money';
+      }
+      var an = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; })[0];
       if (a === 'animals') return fit('Pick Animals: an empty pen is waiting');
+      var np = a === 'build' && p.hand.map(function (id) { return C[id]; }).filter(function (c) { return c && c.type === 'animal' && c.std && WH.reqOk(G, H, c) && WH.animalCost(G, H, c) <= p.money && !WH.homes(G, H, c).length && c.size <= WH.strength(G, H, 'build'); }).sort(function (x, y) { return x.size - y.size; })[0];
+      if (np) return 'Pick Build: ' + nm(np.id) + ' needs a size ' + np.size + ' pen';
       if (a === 'build') return an ? 'Pick Build: your animal needs a pen' : 'Pick Build: animals need a pen first';
       if (a === 'cards') return 'Pick Cards: draw new animals to play';
       if (a === 'sponsors') return 'Pick Sponsors: play a sponsor or take money';
@@ -715,7 +724,7 @@ var WHT = (function () {
     }
     var nx = /^(drop|handLimit)$/.test(k) ? k === 'drop' ? t.n || 1 : WH.over(G, H) : 0, pk = (U.picks || []).length;
     if (nx > 1 && pk) return pk < nx ? 'Discard ' + numw(nx - pk) + ' more hand card' + (nx - pk > 1 ? 's' : '') : 'Tap the button to discard them';
-    if (k === 'handLimit') { var hl = WH.over(G, H), bb = G.breakBy; return 'Break!' + (bb != null && !G.solo ? (bb === H ? ' You' : ' ' + who(G, bb)) + ' filled the track:' : '') + ' discard ' + numw(Math.max(1, hl)); }
+    if (k === 'handLimit') { var hl = WH.over(G, H), bb = G.breakBy; return 'Break!' + (bb != null && !G.solo ? (bb === H ? ' You' : ' ' + who(G, bb)) + ' filled the track:' : '') + ' keep ' + numw(p.hand.length - Math.max(1, hl)) + ', discard ' + numw(Math.max(1, hl)); }
     if (/^(drop|handLimit)$/.test(k)) { var nd = k === 'drop' ? (t.n || 1) : Math.max(1, WH.over(G, H)); return nd > 1 ? fit('Too many cards: discard ' + numw(nd)) : 'Tap the card you want to discard'; }
     if (k === 'turn' && U.act) { var s2 = p.up[U.act] && !p.upNext[U.act], two = s2 ? 'II = upgraded: ' + (p.alt && p.alt[U.act] ? altCard(p, U.act).short2 : WHR.UPWORDS[U.act]) + '. ' : '';
       if (P.sum) return 'Strength ' + P.sum + ' with X-tokens. ' + (s2 ? two : 'Tap Play');
@@ -744,6 +753,7 @@ var WHT = (function () {
     if (k === 'animRep') { var rp = p.rep + 1, rc = WH.folderMax({ rep: rp }); if (p.rep >= (p.up.cards ? WH.DATA.maxRep : 9)) return 'Take 1 reputation? You are at your limit'; return 'Take 1 reputation? At ' + rp + ' you reach display card' + (rc > 1 ? 's 1 to ' + rc : ' 1'); }
     if (k === 'twist') { fresh1 = 'sea2'; return t.n > 1 ? 'Pick 2 twists for your action cards' : 'Pick 1 more twist for your action cards'; }
     if (k === 'again') return 'Double token: do ' + ACT[t.a] + ' again?';
+    if (k === 'slotMove') return t.to.indexOf(5) >= 0 ? 'Free move: a card in slot 5 is strongest. Or Skip' : 'Free move: a card to slot 1, the others grow. Or Skip';
     if (k === 'target') return 'Two zoos tie: pick the one to take from';
     return /^(Bonus|Keep)/.test(P.prompt || '') ? P.prompt : fit(P.prompt || 'Tap a lit piece to continue');
   }
@@ -938,6 +948,7 @@ var WHT = (function () {
     var tk0 = top(G), prim0 = root.querySelector('.wht-tok.wht-prim'), pH = G.pl[WHP.seat()];
     var multi = tk0 && /^(drop|handLimit)$/.test(tk0.k) && (tk0.k === 'drop' ? (tk0.n || 1) : WH.over(G, WHP.seat())) > 1;
     if (multi && prim0 && prim0.offsetParent !== null) return prim0;   // the picks are made: the token finishes
+    var fe = !peek && !P.xpick && WHF.el(G, P); if (fe) return fe;
     var lit = [].slice.call(root.querySelectorAll('.wht-lit')).filter(function (e) { return (e.offsetParent !== null || e instanceof SVGElement) && !(multi && e.classList.contains('wht-sel')); });   // multi-pick: never point at a card already picked
     var hexLit = [].slice.call(R.board.querySelectorAll('.wh-hex.wh-legal'));
     var U0 = WHP.ui(), t0 = top(G);

@@ -2756,9 +2756,9 @@ body #gxse .gxse-strip li:not(.done):not(.cur) span { background: #f3e2c0; color
 #wht .whm-mk-cons { border-radius: 7px; border-color: #c8ecbd; }
 /* the two markers sit at their real spaces: the gap in spaces is the distance between the two cell centres. The conservation marker is one marker's width
    further out (translate 100% of its own width), so at met the two touch, and it crosses to the other side once it has passed the appeal marker. */
-.whm-lane .whm-mk-cons { translate: calc(100% + 4px) 0; transition: left .6s cubic-bezier(.3, .8, .3, 1), translate .6s cubic-bezier(.3, .8, .3, 1); }
-.whm-lane .whm-mk-cons.whm-met { translate: calc(100% - 4px) 0; }   /* met: the two press into each other, so "1 to go" (a clear slit) never looks the same */
-.whm-lane .whm-mk-cons.whm-passed { translate: -100% 0; }
+.whm-lane .whm-mk-cons { transform: translateX(calc(100% + 4px)); }   /* transform, never `translate`: the slide in table.js flip() sets and clears `translate` and would wipe this offset */
+.whm-lane .whm-mk-cons.whm-met { transform: translateX(calc(100% - 4px)); }   /* met: the two press into each other, so "1 to go" (a clear slit) never looks the same */
+.whm-lane .whm-mk-cons.whm-passed { transform: translateX(-100%); }
 .wht-goals { flex: 1 1 auto; min-width: 0; } .wht-goals[hidden], .wht-goalb[hidden] { display: none !important; }
 .whm-goals { display: flex; gap: 10px; }
 .whm-goal { flex: 0 1 auto; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center; padding: 3px 10px; border-radius: 7px; background: #fff6e5; color: #4a3540; font-size: var(--t2); line-height: 1.2; }
@@ -15688,7 +15688,7 @@ var WHBX = (function () {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '8896ad31cfb3fdb50279bc9af0fe693f', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '8c5cf596912537516df754e1a13f781c', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

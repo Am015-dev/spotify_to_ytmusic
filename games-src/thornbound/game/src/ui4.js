@@ -159,13 +159,16 @@ function popBramble(s){const V=UI.V,P=V.pl[s],S=V.sim,W=S.cw>=0?TB.SOLO.WILL[S.c
   const ks=P.ks.filter(T=>T);h+='<p class="lc-h"><b>Kingdom Cards:</b></p><div class="rv-kc">'+(ks.length?ks.map(T=>'<span class="kcs">'+esc(TB.kingdomInfo(T.kc).name)+' <small>'+esc(SUIT_N[TB.kingdomInfo(T.kc).suit])+'<br>seed '+seedNo(T.occ)+'</small></span>').join(''):'<em>none</em>')+'</div>';
   h+='<p class="hint">Its Kingdom Cards have no text, only their suit counts.</p>';
   return popShell(esc(P.name),h,'rv-b')}
+// one short line, the whole rule one tap below it
+function tbShortTac(txt){const all=txt.replace(/^SETUP[^.]*\.\s*/,''),one=all.split(/(?<=\.)\s+/)[0];return one===all?gloss(all):gloss(one)+'<details><summary>All of it</summary>'+gloss(all)+'</details>'}
 function popRival(s){if(G&&G.sim&&G.sim.s===s&&UI.V.sim)return popBramble(s);const V=UI.V,P=V.pl[s],f=TBKit.FACTIONS[FK[P.fac]];let h='';
   h+='<div class="rv-top" style="--fc:'+f.main+'"><span>'+emb(s,40)+'</span><div><b>'+esc(f.name)+'</b><br><small>'+esc(DD.FBLURB[P.fac])+'</small></div></div>';
   h+='<ul class="kv"><li class="ki ki-influence"><b>Influence</b> '+P.inf+'</li><li><b>Cards in hand</b> '+P.hand.length+' (limit '+P.hs+')</li><li><b>Deck / Discard / Lost</b> '+P.deck.length+' / '+P.disc.length+' / '+V.lost.filter(id=>ownerOf(id)===s).length+'</li><li class="ki ki-lore"><b>Lore</b> '+P.lore+'</li><li class="ki ki-supporter"><b>Supporters</b> '+P.supp.b+' at home, '+(P.supp.r.reduce((a,b)=>a+b,0)+P.supp.x.reduce((a,b)=>a+b,0))+' on the map, '+P.supp.l+' lost</li>'+(V.fav.h===s?'<li><b>Kingdom\'s Favour</b> '+V.fav.u+' uses left</li>':'')+'</ul>';
   const ks=P.ks.map((T,j)=>T?'<button class="lk" data-a="kc" data-n="'+T.kc+'">'+esc(TB.kingdomInfo(T.kc).name)+'</button>':'').filter(Boolean).concat(P.sup.map(n=>'<button class="lk" data-a="kc" data-n="'+n+'">'+esc(TB.kingdomInfo(n).name)+' (Supply)</button>'));
   h+='<p class="lc-h"><b>Kingdom Cards:</b> '+(ks.join(', ')||'<em>none</em>')+'</p>';
   h+=xRival(s);h+='<p class="lc-h ki ki-pledge"><b>Councils (votes):</b> '+DD.COUNCILS.map(c=>SUIT_N[c]+' '+TB.votes(G,s,c)).join(' · ')+'</p>';
-  h+='<p class="lc-h"><b>'+gloss('Tactics')+':</b></p><ul class="tacl">'+TB.tacs(G,s).map((t,i)=>P.tac[i].gone?'':'<li class="tac'+(P.tac[i].burn?' burn':P.tac[i].ex?' ex':'')+'"><b>'+esc(t.nm)+'</b> <small>'+(P.tac[i].burn?'burned':P.tac[i].ex?'used up':t.mk>0?P.tac[i].mk+' use'+(P.tac[i].mk===1?'':'s')+' left, once a round':'once per game')+'</small><br>'+gloss(t.txt.replace(/^SETUP[^.]*\.\s*/,''))+'</li>').join('')+'</ul>';
+  const top=h.length;h+='<p class="lc-h"><b>'+gloss('Tactics')+':</b></p><ul class="tacl">'+TB.tacs(G,s).map((t,i)=>P.tac[i].gone?'':'<li class="tac'+(P.tac[i].burn?' burn':P.tac[i].ex?' ex':'')+'"><b>'+esc(t.nm)+'</b> <small>'+(P.tac[i].burn?'burned':P.tac[i].ex?'used up':t.mk>0?P.tac[i].mk+' use'+(P.tac[i].mk===1?'':'s')+' left, once a round':'once per game')+'</small><br>'+(s===vs()?tbShortTac(t.txt):gloss(t.txt.replace(/^SETUP[^.]*\.\s*/,'')))+'</li>').join('')+'</ul>';
+  if(s===vs()){const tac=h.slice(top);h=tac+h.slice(0,top)}
   h+='<p class="lc-h"><b>Site of Power:</b> '+(P.site.length?P.site.map(id=>esc(TB.cardName(G,id))+' ('+cinfo(id).cost+')').join(', '):'<em>empty</em>')+(P.hq.length?'. HQ: '+P.hq.map(id=>esc(TB.cardName(G,id))).join(', '):'')+'</p>';
   h+='<p class="lc-h"><b>'+gloss('Favour')+' power:</b> '+esc(DD.FAVOUR[P.fac].nm)+': '+gloss(DD.FAVOUR[P.fac].txt)+'</p>';
   return popShell(esc(P.name),h,'rv-b')}
@@ -197,7 +200,7 @@ function renderCard(){const el=$('#pc');if(!el)return;const c=UI.card;
   let h='';
   if(c.kind==='pass'){const s=c.seat;h='<div class="cd cd-pass" style="--fc:'+fcol(s)+'"><div class="cd-sc"><div class="cd-e">'+emb(s,56)+'</div><h3>Pass the device to '+esc(nameOf(s))+'</h3><p>Everyone else look away.</p></div><div class="cd-ft"><button class="btn pri big" data-a="take" data-s="'+s+'">I am '+esc(shortName(s))+': show my cards</button></div></div>'}
   else if(c.kind==='over'){h=overHTML()}
-  el.innerHTML=h;
+  el.innerHTML=h;el.style.overflowAnchor='none';for(const x of [el,...el.querySelectorAll('*')])x.scrollTop=0;
   const b=el.querySelector('.btn.pri');if(b)try{b.focus({preventScroll:true})}catch(e){}}
 function cdWrap(cls,body,foot){return '<div class="cd '+cls+'"><div class="cd-sc">'+body+'</div><div class="cd-ft">'+foot+'</div></div>'}
 function bidWhy(b){const pr=cinfo(b.id).strength;if(b.str===pr)return '';const ed=G.log.filter(e=>e.r===G.round&&/Royal Audit/.test(e.t)&&/plays/.test(e.t));

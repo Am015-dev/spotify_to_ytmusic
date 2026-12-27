@@ -28,10 +28,10 @@ function prevCalc(x, y, r) {
     const hl = best.hl;
     if (best.k === 'close' && best.mine) out = { badge: '+' + best.pts, line: 'Finishes your ' + best.name + ': +' + best.pts + ' for you.', hl, pts: best.pts, kind: 'good' };
     else if (best.k === 'close') out = { badge: nm(best.rv[0]) + ' +' + best.pts, line: 'Finishes ' + nm(best.rv[0]) + '’s ' + best.name + ': +' + best.pts + ' for them.', hl, pts: -best.pts, kind: 'bad' };
-    else if (best.k === 'closefree') out = { badge: 'closes', line: 'Closes a ' + best.name + ' nobody holds: no points.', hl, pts: 0 };
+    else if (best.k === 'closefree') out = UI.stg && P(me).sup.f ? { badge: '+' + best.pts + ' if claimed', line: 'Finishes a ' + best.name + '. Claim it for +' + best.pts + '.', hl, pts: 0 } : { badge: 'closes', line: 'Closes a ' + best.name + ' nobody holds: no points.', hl, pts: 0 };
     else if (best.k === 'grow') out = { badge: 'grows', line: 'Grows your ' + best.name + ' to ' + best.n + ' tiles: +' + best.pts + ' when finished.', hl, pts: 0, kind: 'good' };
-    else out = { badge: 'helps them', line: 'Grows ' + nm(best.rv[0]) + '’s ' + best.name + ' to ' + best.n + ' tiles.', hl, pts: 0, kind: 'bad' };
-  }
+    else out = { badge: UI.stg ? 'helps ' + nm(best.rv[0]) : 'helps them', line: 'Grows ' + nm(best.rv[0]) + '’s ' + best.name + ' to ' + best.n + ' tiles.', hl, pts: 0, kind: 'bad' };
+  } else if (UI.stg && FG.besideMine(x, y)) out = { badge: '+1 priory', line: 'One more tile beside your priory.', hl: [k], pts: 0, kind: 'good' };
   UI.pvc[ck] = out; return out;
 }
 // the plain label for a follower spot: what it is and what it is worth
@@ -40,7 +40,7 @@ function prevFig(l) {
   const nm = PV_TY[F.ty];
   if (F.ty === 'F') return 'farmer';
   if (isRing(F) && ghName(F)) return ghName(F);
-  if (isRing(F)) return PV_TY[F.ty] + ' 9';
+  if (isRing(F)) return PV_TY[F.ty] + (UI.stg ? ', up to 9' : ' 9');
   const done = F.oe && F.oe.length === 0;
   if (done) return nm + ' +' + featPoints(F, true) + ' now';
   return nm + ' +' + featPoints(F, true);
