@@ -11,5 +11,5 @@ function scHint(V,m){if(!m)return '';if(m.a==='solo')return `You hold every ${VN
   const ow=ownerOf(m.st),who=ow===V.seat?'Your':nm(ow)+"'s",k=m.ks[0],kn=scKnown(V,m.st,k);
   return kn!=null?`${who} token says ${VN(kn)}: do you hold one?`:`${who} ${scOrd(k+1)} wire: which of your numbers fits?`}   // never the number to say
 // ---------- the job chip ----------
-function scPaint(){const jc=document.getElementById('jobchip');if(!jc||!G||!UI.V)return;jc.hidden=!UI.started;const t=(G.mission>90?'Lesson':'Job '+G.mission)+(G.over?' \u00b7 Done':G.phase==='turn'?' \u00b7 Turn '+Math.max(1,G.turn||1):' \u00b7 Setup');if(jc.textContent!==t)jc.textContent=t}
+function scPaint(){const jc=document.getElementById('jobchip');if(!jc||!G||!UI.V)return;jc.hidden=!UI.started||!$('#start').hidden;const t=(G.mission>90?'Lesson':'Job '+G.mission)+(G.over?' \u00b7 Done':G.phase==='turn'?' \u00b7 Turn '+Math.max(1,G.turn||1):' \u00b7 Setup');if(jc.textContent!==t)jc.textContent=t}
 (function(){const o=refresh;refresh=function(){o();try{if(G&&UI.started)scPaint()}catch(e){console.error(e)}}})();

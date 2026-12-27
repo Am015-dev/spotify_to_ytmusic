@@ -26,6 +26,7 @@
   // build one position: sp = {me:[..], s1:[..], s2:[..], dial, eq, real}
   function stack(sp) {
     try { GX.close(); } catch (e) { } try { hideStart(); } catch (e) { } try { GXH.setEnabled(false); GXH.hide(); } catch (e) { }
+    L.on = 1;   // from here on the table is the practice bomb: never saved, gone when the card closes
     var M = mission();
     UI.tut = false; UI.coach = null; kitReset(); clearTimeout(UI.aiT); UI.aiT = null; UI.rt = false; UI.started = false; UI.sel = null; UI.prev = null; UI.holder = -1; UI.offSeat = null; UI.campDone = 0; UI.campShown = 0; UI.wwk = null; UI.pause = false; UI.camp = null; UI.brief = null; UI.aiNotBefore = 0; UI.lastPrompt = null; UI.ghost = { info: 0, turn: 0 };
     UI.started = true;
@@ -69,7 +70,7 @@
       hints: ['One crew wire carries a token. What does it say?', { say: 'Point at the wire with the 5 token, then tap your 5.', target: two(tile(1, 5), 5) }],
       debrief: 'Token said 5, you hold a 5: both cut.' },
     { id: 'order', title: 'Read the rack', rule: 'Each rack runs low to high, left to right. A wire left of a 3 is never a 9.', par: 1,
-      goal: 'Example: right of Teal\'s 3 must be 3 or more. Now you: what is left of it? Cut that pair.',
+      goal: 'Each rack runs low to high. So right of Teal\'s 3 is 3 or more. What is left of it? Cut that pair.',
       setup: function () { return stack({ me: ['1', '9', '12'], s1: ['1', '3t', '10'], s2: ['7', '11t'] }); },
       success: function () { return cutOf(1) >= 2; },
       fail: missMsg('Racks run low to high: the wire left of the 3 is the small one, so the 1.'),
@@ -137,15 +138,15 @@
 
   // leaving the practice bomb: nothing of it is saved, and the board goes quiet
   function leave() {
-    if (!G || !UI.started || !L.on) return;
-    L.on = 0; UI.started = false; clearTimeout(UI.aiT); UI.aiT = null; UI.sel = null; UI.V = null;
+    var on = L.on; L.on = 0; if (!on || !G || !UI.started) return;
+    UI.started = false; clearTimeout(UI.aiT); UI.aiT = null; UI.sel = null; UI.V = null;
     if (L.mine) { delete MISSIONS[98]; delete BRIEFS[98]; L.mine = false; }
     G = null; try { GXH.hide(); } catch (e) { }
     ['over', 'cover'].forEach(function (id) { var e = document.getElementById(id); if (e) { e.hidden = true; e._s = ''; } });
     ['crew', 'mine', 'gear', 'tray', 'fuse', 'track', 'cutc', 'clk'].forEach(function (id) { var e = document.getElementById(id); if (e) { e._s = null; e.innerHTML = ''; } });
     try { showStart(); } catch (e) { }
   }
-  window.lessonsOpen = function () { if (!ready()) return; L.on = 1; GXST.picker(); };
+  window.lessonsOpen = function () { if (!ready()) return; GXST.picker(); };
   var go = function () {
     if (!ready() || typeof aiStep !== 'function') { setTimeout(go, 200); return; }
     // the practice crew waits for you (no misses, no cuts on your wires); the last lesson uses the real crew
@@ -155,9 +156,9 @@
       return oas.apply(this, arguments);
     };
     // lesson games are never saved over the player's real game
-    var sn = saveNow; saveNow = function () { if (!(window.GXST && GXST.active() && L.on)) return sn.apply(this, arguments); };
+    var sn = saveNow; saveNow = function () { if (!L.on) return sn.apply(this, arguments); };
     var settle = function () { if (!G) return false; if (G.logN !== L.ln) { L.ln = G.logN; L.t = Date.now(); } return Date.now() - L.t > 900; };   // the verdict comes at once: the practice crew's turn is not waited for
-    window.addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if (t === 'start' || t === 'retry') L.on = 1; if (t === 'close' && L.on) leave();
+    window.addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if (t === 'close') leave();
       document.documentElement.classList.toggle('lesson', t !== 'close' && t !== 'picker'); });
     GXST.init({ game: 'short-fuse', scenarios: lessons, noBtn: true, keepClear: ['.gx-bar', '#strip', '#say', '#tb .eqk', '#tb .tile', '#tb .plate', '#crew .sg', '#tray'], settled: settle });
   };
