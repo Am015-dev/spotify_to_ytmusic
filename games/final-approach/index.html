@@ -561,9 +561,11 @@ html.ph.ph-l .goalb .gr,html.ph.ph-l .gstrip{font-size:15px}
 .slot.done .ic,.slot.done .sl,.slot.done .seat{opacity:.28}
 .slot.deadly::after{right:-2px;top:-8px}
 .pop.spd{background:#10303f;border-color:#fff}.pop.alt{background:#14202c;border-color:#9fd0ff;font-size:16px}
-.endb{position:absolute;left:7%;right:7%;bottom:12%;z-index:12;pointer-events:auto;text-align:center;font:inherit;color:#fff;background:rgba(10,20,30,.82);border:3px solid #f2b92c;border-radius:20px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.6);animation:endin .6s cubic-bezier(.3,1.4,.5,1) both;cursor:pointer}
+.endb{position:absolute;left:7%;right:7%;bottom:calc(2% + 112px);z-index:12;pointer-events:auto;text-align:center;font:inherit;color:#fff;background:rgba(10,20,30,.82);border:3px solid #f2b92c;border-radius:20px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.6);animation:endin .6s cubic-bezier(.3,1.4,.5,1) both;cursor:pointer}
 .endb b{font-size:clamp(20px,6.4vw,30px);line-height:1.15;font-weight:900}
 .endb.win{border-color:#43d65a}.endb.lose{border-color:#e0402c}
+.endgo{position:absolute;left:7%;right:7%;bottom:2%;z-index:12;pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.endgo .btn{flex:0 1 200px;min-height:44px}
+#bd.ending #fx .endgo{display:flex}
 .endb.small{bottom:auto;top:6px;padding:4px 12px;border-radius:999px;animation:none}.endb.small b{font-size:17px}
 @keyframes endin{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
 #bd.ending #fx .endb{display:block}
@@ -775,7 +777,7 @@ html:not(.ph) #goal{padding:0 0 6px 8px;margin-top:-8px}html:not(.ph) #goal .ckr
 .badge.gld{display:grid;place-items:center;text-align:center;font-weight:900}
 /* box x3: alarm board, signs on the strip and the altitude track, waiting dice */
 .sgn{display:inline-grid;place-items:center;font-style:normal}.sgn span,.sgn svg,.sgn img{display:block;width:100%;height:100%}.sgn svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.s-penguin svg{stroke:#fff;stroke-width:1.2}
-.almx{position:absolute;display:grid;place-items:center;border:2px solid #14202c;border-radius:12px;background:#c8321f;color:#fff;padding:0;cursor:help}.almx .sgn{width:44%;height:70%}
+.almx{position:absolute;display:grid;place-items:center;border:2px solid #14202c;border-radius:12px;background:#3b4c5c;color:#c9d6e0;padding:0;cursor:help}.almx .sgn{width:44%;height:70%}
 .almx.out{background:rgba(13,27,38,.5);border:2px dashed #7f93a5;color:#7ff0a0;font-weight:900;font-size:18px}
 html.fapx .slot.alm,.slot.alm{border:3px solid #ff7a63!important;border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;gap:4px;background:#5a6672!important}
 html.fapx .slot.alm.p,.slot.alm.p{background:#2f6fd0!important}html.fapx .slot.alm.c,.slot.alm.c{background:#c8650f!important}html.fapx .slot.alm.n,.slot.alm.n{background:linear-gradient(90deg,#2f6fd0 50%,#c8650f 50%)!important}
@@ -806,6 +808,11 @@ html.slip:not(.ph) .gx-dock-body{display:flex!important;flex-direction:row;align
 html.slip.ph #bd>#acts .cof{margin-left:31px}
 @media (max-height:620px){html.slip.ph #news{display:none}html.slip.ph.ph-p #bd>#promptDock>#prompt{font-size:16px!important}}
 @media (min-width:700px) and (max-width:1100px){html.slip:not(.ph) .gx-main{grid-template-rows:minmax(0,1fr) 76px!important}html.slip:not(.ph) #ftrk{display:none}html.slip:not(.ph) #goal .ckrow{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 6px}}
+/* laptop: the goal chips shrink beside the round tracker instead of running off the screen; Start stays in view on "Choose your flight" */
+html:not(.ph) #goal{min-width:0;flex:1 1 0}
+@media (min-width:1101px) and (max-width:1600px){html.sk:not(.ph) #goal .ck,html.sk:not(.ph) #goal .ck *{font-size:14px;letter-spacing:-.3px}html.sk:not(.ph) #goal .ck{padding:0 1px}html.slip:not(.ph) #ftrk,html.slip:not(.ph) #ftrk *{font-size:14px}html.slip:not(.ph) .gx-dock-body{gap:10px;padding:6px 8px}html.slip:not(.ph) #goal .ck .cw{padding:0!important}html.slip:not(.ph) #goal .ckrow .ck{flex:1 1 auto}}
+html:not(.ph) #start[data-v=setup] .sbtn.big{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(520px,90%);z-index:3;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+html:not(.ph) #start[data-v=setup] .scard{margin-bottom:96px}
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
   --gxc-go:#c9662a;--gxc-go-ink:#fff8ec;--gxc-gold:#f2b93b;--gxc-a1:#4f8a4b;--gxc-a2:#c07a2c;--gxc-a3:#8e3b46;--gxc-road:#b98a52;--gxc-radius:16px;
@@ -8334,6 +8341,46 @@ function monteCarlo(G, seat, scored, rand, opt) {
 
 AI.NMC = AI.NMC || { top: 3, samples: 3, ms: 250 };   // normal: a small Monte Carlo over the partner's unknown dice
 AI.HMC = AI.HMC || { top: 5, samples: 10, ms: 450 };   // hard: a bigger one
+// ---------- advice for a person: the line's move, corrected ----------
+// true when the move does not end the flight and this seat can still fill its Axis / Engines spaces without ending it
+function lives(S, seat, m) {
+  const T = FA.cloneLite(S); if (!FA.performMove(T, m, seat, true).ok) return false;
+  if (T.result) return !!T.result.win; if (T.round !== S.round) return true;
+  T.turn = seat;
+  if (T.pend) { const next = FA.validMoves(T, seat); return !next.length || next.some(y => lives(T, seat, y)); }
+  if (doomed(T, seat)) return false;
+  const moves = FA.validMoves(T, seat);
+  return ['ax', 'en'].every(k => !T.keys.includes(k + seat) || T.slots[k + seat] || !T.slots[k + (1 - seat)] || moves.some(y => y.t === 'place' && y.to === k + seat && lives(T, seat, y)));
+}
+const switches = S => ['lg', 'fl', 'br'].reduce((n, k) => n + S.pl.sw[k].reduce((a, x) => a + x, 0), S.pl.ice || 0);
+// advise(G, seat, m) -> { m, crash }: never a move that ends the flight while another does not; no die wasted while one can lower gear,
+// set flaps or brakes, or reset an alarm on a system still needed. crash = every move left ends the flight.
+function advise(G, seat, m) {
+  if (!m || m.t !== 'place' || G.phase !== 'place') return { m };
+  const S = FA.stripView(G, seat); S.nolog = true; S.turn = seat;
+  const all = FA.validMoves(S, seat), places = all.filter(x => x.t === 'place');
+  const val = x => (x.d === 'p' ? S.pend.d.val : S.dice[seat][x.d].v) + (x.c || 0);
+  const mand = x => x.to === 'ax' + seat || x.to === 'en' + seat;
+  const ok = places.filter(x => lives(S, seat, x));
+  if (!ok.length) { const rr = !S.pend && all.find(x => x.t === 'rr'); return rr ? { m: rr } : { m: places.find(mand) || m, crash: true }; }
+  const rank = list => list.map(x => [x, Math.abs(x.c || 0) * 1000 + Math.min(999, cost(afterMove(S, x, seat), seat))]).sort((a, b) => a[1] - b[1]).map(a => a[0])[0];
+  let pick = ok.find(x => x.d === m.d && x.to === m.to && (x.c || 0) === (m.c || 0)) || rank(ok.filter(mand)) || rank(ok);
+  if (S.pend) return { m: pick };
+  const need = ['ax', 'en'].filter(k => S.keys.includes(k + seat) && !S.slots[k + seat]).length, spare = FA.leftDice(S, seat) > need;
+  if (!spare) return { m: pick };
+  // another die (with the coffee left) can still make the value this mandatory space was to get
+  const free = x => !mand(pick) || x.d !== pick.d || FA.unusedDice(S, seat).some(i => i !== x.d && Math.abs(S.dice[seat][i].v - val(pick)) <= S.coffee - Math.abs(x.c || 0));
+  const gain = x => switches(afterMove(S, x, seat)) > switches(S);
+  const full = x => x.to.slice(0, 2) === 'co' && S.coffee >= D.coffeeMax;
+  const idle = x => full(x) || (x.to.slice(0, 2) === 'ra' && !S.planes[S.pl.pos + val(x) - 2]);
+  const stopped = { gear: 'lg', flaps: 'fl', brakes: 'br' };
+  const reset = x => { if (FA.SLOT[x.to].grp !== 'alarm') return false; const k = stopped[FA.ALARMS[FA.SLOT[x.to].ix].sys]; return !!k && S.pl.sw[k].some(v => !v); };
+  if (!mand(pick) && !gain(pick) && !reset(pick)) { const a = rank(ok.filter(reset)); if (a) return { m: a }; }
+  if (!gain(pick) && !reset(pick) && (FA.isFinal(S) || idle(pick))) { const g = rank(ok.filter(x => gain(x) && free(x))); if (g) return { m: g }; }
+  if (full(pick)) { const o = rank(ok.filter(x => !full(x) && !mand(x))); if (o) return { m: o }; }
+  return { m: pick };
+}
+AI.advise = advise;
 AI.doomed = doomed; AI.brakeFix = brakeFix;
 AI.move = move; AI.say = (G, seat) => sayCodes(G, seat); AI.cost = cost; AI.features = features; AI.schedCost = schedCost; AI.score = cost;
 if (typeof module === 'object' && module.exports) module.exports = FA;
@@ -9616,7 +9663,7 @@ function renderDrawers() { if (!GX.open || !G) return; if (GX.open === 'logd') {
 function optObj() { return UI.opt = UI.opt || { scenario: 'g1', role: 0, level: 'normal', abil: [] }; }
 function logoSVG() { return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#2c5f6c" stroke="#fff4dc" stroke-width="1.4"/><path d="M12 3l2.4 7 6.6 2.4-6.6 1.8L12 21l-2.4-6.8L3 12.4 9.6 10z" fill="#fff4dc"/></svg>'; }
 function renderStart() {
-  const s = $('#start'); s.hidden = false; s.innerHTML = '';
+  const s = $('#start'), kept = s.dataset.v === UI.sv && !s.hidden ? [s.scrollTop, ($('#cfg') || {}).scrollTop || 0] : null; s.hidden = false; s.innerHTML = '';
   const rs = $('#rs'); if (rs && !UI.rsOpen) rs.hidden = true;
   if (typeof NET !== 'undefined' && NET.on) { s.dataset.v = 'net'; netStartScreen(s); return; }
   if (!UI.sv) UI.sv = UI.onl ? 'online' : 'title';
@@ -9625,6 +9672,7 @@ function renderStart() {
   if (ART.title) s.appendChild(h('img.ttl-bg.dim', { src: ART.title, alt: '' }));
   if (UI.sv === 'online') { s.appendChild(onlineEl()); return; }
   s.appendChild(setupEl());
+  if (kept) { s.scrollTop = kept[0]; const c = $('#cfg'); if (c) c.scrollTop = kept[1]; }
 }
 // a first-time Play goes straight to chapter 1 of the flight school; everybody else picks a flight
 function playNow() { newGame('vs'); }   // R3: a quick game is a real flight (Goal card first); the ladder lives in Story
@@ -9759,8 +9807,6 @@ function boot() {
   if (typeof netInit === 'function') netInit();
   window.render_game_to_text = () => G ? FA.toText(G, viewSeat()) : 'no game';
   renderStart();
-  // ?look=3d: the landing seen through the cockpit windows (world3d.js, cockpit3d.js), one extra file, fetched only then. No file, no WebGL: the painted window stays
-  if (/[?&]look=3d\b/.test(location.search)) { const s = document.createElement('script'); s.src = 'models/cockpit3d.js?v=ed013f57'; s.onload = () => { if (G && UI.started) render(); }; document.head.appendChild(s); }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // ===================== part 6: sound (shared gameaudio samples; silent without Web Audio) =====================
@@ -9852,7 +9898,8 @@ async function pxTextures() {
   PX.tex.violet = mk(64, 64, radial([[0, 'rgba(170,120,255,.95)'], [.5, 'rgba(140,90,230,.45)'], [1, 'rgba(120,70,220,0)']]));
 }
 // ---- objects ----
-function pxRect(el) { const b = $('#bd').getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height }; }
+const gxZ = () => (window.GXW && GXW.z) || 1;
+function pxRect(el) { const z = gxZ(), b = $('#bd').getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: (r.left - b.left) / z, y: (r.top - b.top) / z, w: r.width / z, h: r.height / z }; }
 const tx = n => PX.tex[n] || PIXI.Texture.EMPTY;
 function pxObj(key, kind, make) { let o = PX.objs.get(key); if (!o) { o = make(); o.key = key; o.kind = kind; o.seen = 0; o.fresh = true; PX.objs.set(key, o); } else o.fresh = false; o.seen = PX.seq; return o; }
 function pxSprite(layer, texName, anchor) { const s = new PIXI.Sprite(tx(texName)); s.anchor.set(anchor == null ? .5 : anchor); layer.addChild(s); return s; }
@@ -10108,7 +10155,7 @@ function dieHint(v) {
 // ---------- the overlay layer: round animation, ghost finger, dragged die ----------
 function fxLayer() { const bd = $('#bd'); if (!bd) return null; let f = $('#fx'); if (!f) { f = h('div#fx', { 'aria-hidden': 'true' }); bd.appendChild(f); } return f; }
 const bdRect = () => $('#bd').getBoundingClientRect();
-function relRect(el) { if (!el) return null; const b = bdRect(), r = el.getBoundingClientRect(); return { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height, cx: r.left - b.left + r.width / 2, cy: r.top - b.top + r.height / 2 }; }
+function relRect(el) { if (!el) return null; const z = gxZ(), b = bdRect(), r = el.getBoundingClientRect(), x = (r.left - b.left) / z, y = (r.top - b.top) / z, w = r.width / z, h = r.height / z; return { x, y, w, h, cx: x + w / 2, cy: y + h / 2 }; }
 function fxPop(x, y, txt, cls, delay) {
   const f = fxLayer(); if (!f) return; const e = h('div.pop' + (cls ? '.' + cls : ''), { style: 'left:' + Math.round(x) + 'px;top:' + Math.round(y) + 'px;animation-delay:' + (delay || 0) + 'ms' }, txt);
   f.appendChild(e); setTimeout(() => { try { e.remove(); } catch (er) { } }, 2400 + (delay || 0));
@@ -10207,12 +10254,15 @@ function phPost() {
 // ---------- the ending, on the board: the picture plus at most 8 words; tap the banner to look at the panel ----------
 function showEndBoard() {
   const f = fxLayer(); if (!f || !G || !G.result) return; try { render(); } catch (e) { }   // the Fly again / Next airport buttons come with the banner
-  $$('#fx .endb').forEach(e => e.remove());
+  $$('#fx .endb,#fx .endgo').forEach(e => e.remove());
   f.appendChild(h('button.endb.' + (G.result.win ? 'win' : 'lose'), { type: 'button', 'data-a': 'lookpanel', 'aria-label': endWords() + '. ' + endVoice() + ' Tap to look at the panel.' }, h('b', endWords()), h('span.ev', endVoice())));
+  const go = (t, a, c) => h('button.btn' + c, { type: 'button', 'data-a': a }, t), host = UI.mode !== 'net' || (typeof isHost === 'function' && isHost());
+  f.removeAttribute('aria-hidden');
+  f.appendChild(h('div.endgo', host ? go('Fly again', 'again', '.go') : null, UI.mode !== 'net' && G.result.win ? go('Next airport', 'nextsc', '') : null, go('Look at the panel', 'lookpanel', '.alt')));
 }
 // one line of the crew's voice under the result (campaign.json tutorial.voice), picked by the round count so it varies
 function endVoice() { const story = G.result.win ? '' : missStory(G.result); if (story) return story; try { const v = window.CAMPAIGN.tutorial.voice[G.result.win ? 'win' : 'lose']; return v[(G.round + (G.pl.pos | 0)) % v.length]; } catch (e) { return ''; } }
-function lookPanel() { if (typeof pxClearEnd === 'function') pxClearEnd(); const b = $('#fx .endb'); if (b) b.classList.add('small'); render(); }
+function lookPanel() { if (typeof pxClearEnd === 'function') pxClearEnd(); const b = $('#fx .endb'); if (b) b.classList.add('small'); $$('#fx .endgo').forEach(e => e.remove()); render(); }
 // ---------- playable layer: turn banner, the rival's caption, tap to speed up (owner, 7 Nov 2026). TEST: ../playable-test.js ----------
 // Every turn is a short sequence: banner ("Your turn" / "<Rival>'s turn") -> one instruction line (phPrompt) -> glowing targets -> the move animates -> a caption says why.
 (function () {
@@ -10496,7 +10546,7 @@ function hlpWhy(m, v) {
     case 'flaps': return 'Extends a flap. All four must be out to land.';
     case 'brakes': case 'ice': return 'Sets a brake. The last-round speed must stay within it.';
     case 'alarm': return 'Resets this alarm: ' + ALSYS[FA.ALARMS[S.ix].sys].toLowerCase() + ' works again at once.';
-    case 'conc': return 'A spare die on Coffee earns a token to bend a later die by one.';
+    case 'conc': return G.coffee >= D.coffeeMax ? 'Coffee is full: this only uses up a spare die.' : 'A spare die on Coffee earns a token to bend a later die by one.';
     case 'kero': return 'Fuel space: this burns ' + val + ', skipping it burns ' + D.keroSkip + '.';
     case 'intern': return 'This trains the trainee: place the next token too.';
   }
@@ -10524,8 +10574,8 @@ function hlpPlan(opt) {
   if (!m) return null;
   if (m.t === 'rrpick') { const ds = m.m.map((x, i) => x ? i : -1).filter(i => i >= 0); const vs = ds.map(i => G.dice[v][i].v).join(' and ');
     return { m, why: ds.length ? 'Roll your ' + vs + ' again: they fit no open job. Then tap Reroll.' : 'Every die fits a job: keep them all.', to: () => document.querySelector('#acts [data-a=rrpick]'), from: null, rr: ds }; }
-  if (!named) m = hlpSafe(m, v);
-  const why = capW(hlpWhy(m, v), 15) || 'This keeps the flight on track.';
+  let crash = false; if (!named) ({ m, crash } = FA.AI.advise(G, v, m));
+  const why = crash ? 'Warning: every move left ends this flight.' : capW(hlpWhy(m, v), 15) || 'This keeps the flight on track.';
   const sel = typeof UI.sel === 'number' ? UI.sel : -1;
   if (m.t === 'say') { const q = '#says [data-a=say][data-c="' + m.c + '"]'; return (e => e && e.getBoundingClientRect().width > 0)(document.querySelector(q)) ? { m, why, to: () => document.querySelector(q), from: null } : null; }
   if (m.t === 'ready') return { m, why, to: () => document.querySelector('#acts [data-a=ready]'), from: null };
@@ -10542,18 +10592,7 @@ function hlpPlan(opt) {
     if ((UI.cof || 0) !== m.c) return { m, why: cw, to: btn, from: null };
     return { m, why: cw, to: slotEl, from: null };
   }
-  return { m, why, to: slotEl, from: sel === m.d ? null : () => hlpDie(v, m.d) };
-}
-// the advice never leaves an Axis or Engine space empty: when the dice left are only just enough for them, they go there first
-// (also when the flight is already lost and every move scores the same, so the last turns still read right)
-function hlpSafe(m, v) {
-  if (!m || m.t !== 'place' || G.pend) return m;
-  const mand = ['ax' + v, 'en' + v].filter(k => G.keys.includes(k) && !G.slots[k]);
-  if (!mand.length || mand.includes(m.to) || FA.leftDice(G, v) > mand.length) return m;
-  const ms = FA.validMoves(G, v).filter(x => x.t === 'place' && mand.includes(x.to)).sort((a, b) => Math.abs(a.c || 0) - Math.abs(b.c || 0));
-  if (!ms.length) return m;
-  const ok = x => { try { const c = FA.clone(G); const r = FA.performMove(c, x, v); return r.ok && !(c.result && !c.result.win); } catch (e) { return false; } };
-  return ms.find(ok) || ms[0];
+  return { m, why, crash, to: slotEl, from: sel === m.d ? null : () => hlpDie(v, m.d) };
 }
 function hlpSuggest() { const p = hlpPlan(); return p && p.to() ? { why: p.why, key: p.m.t + ':' + (p.m.to || p.m.c || p.m.d), target: p.to, from: p.from } : null; }
 // ---------------------------------------------------------------- wiring
@@ -10577,7 +10616,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('[data-a=ask]'); if (a) { e.stopPropagation(); e.preventDefault();
     // a coach line this seat cannot act on (Ravi's flaps, a die you do not hold) goes away before other advice is given
     if (tutGame() && UI.ff && UI.ff.cur && UI.aim && !aimMove(actSeat(), UI.aim)) { UI.ff.off = UI.ff.key; UI.ff.cur = null; render(); }
-    const p = hlpPlan(true); if (p && p.m) { UI.cpt = p.m.t === 'place' ? { k: p.m.to, d: p.m.d, c: p.m.c || 0 } : null; if (p.rr) UI.rrm = [0, 1, 2, 3].map(i => p.rr.includes(i)); UI.askWhy = p.m.t === 'place' && p.m.c ? p.why : (p.m.t === 'place' ? 'Try your ' + (p.m.d === 'p' ? '' : G.dice[actSeat()][p.m.d].v + ' on ') + slotName(p.m.to) + ': ' + p.why.charAt(0).toLowerCase() + p.why.slice(1) : p.why); } else UI.askWhy = 'Any open job is fine: no move is clearly better.'; render(); }
+    const p = hlpPlan(true); if (p && p.m) { UI.cpt = p.m.t === 'place' ? { k: p.m.to, d: p.m.d, c: p.m.c || 0 } : null; if (p.rr) UI.rrm = [0, 1, 2, 3].map(i => p.rr.includes(i)); UI.askWhy = p.crash || (p.m.t === 'place' && p.m.c) ? p.why : (p.m.t === 'place' ? 'Try your ' + (p.m.d === 'p' ? '' : G.dice[actSeat()][p.m.d].v + ' on ') + slotName(p.m.to) + ': ' + p.why.charAt(0).toLowerCase() + p.why.slice(1) : p.why); } else UI.askWhy = 'Any open job is fine: no move is clearly better.'; render(); }
 }, true);
 setTimeout(hintsSync, 300);
 // ===================== part 11: the goal always in view (plane picture + landing checklist), what a die would do, the co-pilot's reason chips =====================
@@ -10680,7 +10719,7 @@ function slotPreview(k, v, val) {
     case 'gear': return G.pl.sw.lg[S.ix] ? { big: '=', cap: 'same' } : { big: '↓', cap: 'down', good: true };
     case 'flaps': return G.pl.sw.fl[S.ix] ? { big: '=', cap: 'same' } : { big: '↓', cap: 'out', good: true };
     case 'brakes': return G.pl.sw.br[S.ix] ? { big: '=', cap: 'same' } : { big: String(S.vals[0]), cap: 'brake', good: true };
-    case 'conc': return { big: '+1', cap: 'coffee', good: true };
+    case 'conc': return G.coffee >= D.coffeeMax ? { big: '0', cap: 'full' } : { big: '+1', cap: 'coffee', good: true };
   }
   return null;
 }
@@ -10699,7 +10738,7 @@ function aiChip(m, seat) {
     case 'gear': return G.pl.sw.lg[S.ix] ? 'Gear already down.' : 'Lowers a landing gear.';
     case 'flaps': return G.pl.sw.fl[S.ix] ? 'Flap already out.' : 'Extends a flap.';
     case 'brakes': return G.pl.sw.br[S.ix] ? 'Brake already set.' : 'Sets the brakes to ' + S.vals[0] + '.';
-    case 'conc': return 'Earns a coffee token.';
+    case 'conc': return G.coffee >= D.coffeeMax ? 'Coffee is full: no token, the die is just spent.' : 'Earns a coffee token.';
     case 'kero': return 'Burns ' + val + ' fuel.';
     case 'intern': return 'Trains the trainee.';
   }
@@ -10808,7 +10847,7 @@ function roShow(a) {
   roHide();
   const el = h('div.fa-ro.' + (hintsMode() ? rt[0] : 'good'), { role: 'dialog', 'aria-label': 'Round ' + (a.r + 1) + ' over' },
     h('div.rh', h('b', 'Round ' + (a.r + 1) + ' over'), h('span', why)), h('ul', ...lines.map(t => h('li', t))),
-    nxt || G.opens && b.r === 3 ? h('p.rr', nxt || 'Next: the landing round. The plane stops moving.') : null,
+    nxt || G.opens && FA.isFinal(G) ? h('p.rr', nxt || 'Next: the landing round. The plane stops moving.') : null,
     hintsMode() ? h('p.rr', h('b', rt[0] === 'good' ? 'Good' : rt[0] === 'okay' ? 'Okay' : 'Watch out'), ' ' + rt[1]) : null, h('button.rgo', { type: 'button', 'data-ro': 'go' }, 'Next round'));
   el.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-ro]')) roHide(); });
   document.body.appendChild(el); FT.ro = el; clearTimeout(FT.roT); FT.roT = setTimeout(roHide, tutGame() ? 14000 : 8000);
@@ -10817,7 +10856,7 @@ function roShow(a) {
 // what this flight changes at set-up (add-on boxes): a later start, more planes
 const setupNote = sc => [sc.start ? 'You start at ' + sc.start + ' feet: one round less, no reroll token at the start.' : '', sc.add ? 'One more plane on space ' + sc.add.join(' and on space ') + '.' : ''].filter(Boolean).join(' ');
 function goalCard(inStory) {
-  const n = D.rounds - G.row0, mods = flightMods(scenOf()).map(m => D.mods[m] && D.mods[m].name).filter(Boolean);
+  const n = D.rounds - G.row0;
   // a short visual checklist: the landing conditions, each with its icon and an empty tick box that the in-game checklist fills
   const rows = [['air', 'At the airport'], ['planes', 'No planes ahead'], ['gear', 'Gear 3 down'], ['flaps', 'Flaps 4 out'], ['axis', 'Wings level'], ['speed', 'Speed ≤ brakes']].filter(r => !(r[0] === 'speed' && G.mods.glide || r[0] === 'gear' && G.mods.belly));
   if (scenOf().mods.includes('intern')) rows.push(['intern', 'Trainee done']); if (scenOf().mods.includes('ice')) rows.push(['ice', 'Icy brakes done']);
@@ -10826,9 +10865,9 @@ function goalCard(inStory) {
     h('ul.gcl', { 'aria-label': 'To land you need' }, ...rows.map(([k, t]) => h('li', { 'data-k': k }, h('span.gbx', { 'aria-hidden': 'true' }), ico(k), h('span', t)))),
     h('p.gcr', G.mods.glide ? 'Every round: fill the Axis. You place 3 of your 4 dice.' : 'Every round: fill both Axis and Engines.'),
     (ap => ap ? h('p.fwx', wxImg('wx-' + ap.wx, ap.wx), wxImg('time-' + ap.tod, ap.tod), ap.name + ': ' + ap.wx + ', ' + ap.tod + '.') : null)(D.airports[scenOf().ap]),
-    mods.length ? h('p', 'Today also: ' + mods.join(', ') + '.') : null,
     setupNote(scenOf()) ? h('p', setupNote(scenOf())) : null,
-    inStory ? null : flightMods(scenOf()).filter(m => D.mods[m].box).map(m => h('p.sm', h('b', D.mods[m].name + ': '), D.mods[m].text)));
+    inStory ? null : flightMods(scenOf()).map(m => D.mods[m]).concat(G.mods.traffic ? [D.mods.traffic] : [], G.mods.tabs ? [D.mods.turns] : []).map(m => h('p.sm', h('b', m.name + ': '), m.text)),
+    inStory ? null : G.abil.map(a => h('p.sm', h('b', 'Your ability card, ' + D.abilities[a].name + ': '), D.abilities[a].text)));
 }
 function goalShow() {
   roHide(); const el = h('div.fa-ro.fa-goal', { role: 'dialog', 'aria-label': 'Goal' }, goalCard(false), h('button.rgo', { type: 'button', 'data-ro': 'go' }, 'Got it'));
@@ -10868,7 +10907,7 @@ document.addEventListener('pointerover', e => { if (!hintsMode()) return; const 
     '#ftrk .ftd.p i.on{background:#3d7fe0;border-color:#cfe0ff;opacity:1}#ftrk .ftd.c i.on{background:#f08a24;border-color:#ffe0c0;opacity:1}' +
     '#fprev{margin:4px 0;padding:6px 10px;border-radius:10px;background:#e9f6ea;color:#0d2a12;border:2px solid #2e8b45;font-size:15px;line-height:1.3;font-weight:700}#fprev.bad{background:#fde9e6;color:#5c0f08;border-color:#c0392b}' +
     'html.ph #ftrk{display:none!important}.altdots.ftk{gap:2px}.altdots .dk{width:10px;height:14px;border-radius:3px;border:1.5px solid rgba(255,255,255,.6);opacity:.4}.altdots .dk.p.on{background:#3d7fe0;opacity:1}.altdots .dk.c.on{background:#f08a24;opacity:1}.altdots .dsep{width:4px}html.ph #fprev{font-size:14px;padding:4px 8px;margin:2px 0}' +
-    '.gcl{list-style:none;padding:0!important;margin:8px 0!important;display:grid;grid-template-columns:1fr 1fr;gap:6px}.gcl li{display:flex;align-items:center;gap:6px;margin:0!important;min-height:36px;padding:4px 6px;border-radius:10px;background:rgba(29,79,154,.10);font-size:15px;font-weight:800;line-height:1.15}.gcl .gbx{flex:0 0 20px;height:20px;border-radius:6px;background:#fff;border:2px solid #5d6f7f}.gcl .gci{flex:0 0 22px;height:22px;color:#1d4f9a}.gcl .gci svg{width:22px;height:22px}.gcr{margin:4px 0 6px;font-size:15px;font-weight:700}' + '.fa-goal{border-color:#1d4f9a}.fa-goal b,.fa-goal h3{display:block;font-size:17px;line-height:1.3;margin:0 0 6px}.fa-goal ul{margin:6px 0 10px}.fgoal ul{padding-left:18px}.fgoal li{margin:3px 0}.stbox .fgoal{background:#e8f0fb;color:#10223a;border-radius:12px;padding:10px 14px;margin:0 0 10px}' +
+    '.gcl{list-style:none;padding:0!important;margin:8px 0!important;display:grid;grid-template-columns:1fr 1fr;gap:6px}.gcl li{display:flex;align-items:center;gap:6px;margin:0!important;min-height:36px;padding:4px 6px;border-radius:10px;background:rgba(29,79,154,.10);font-size:15px;font-weight:800;line-height:1.15}.gcl .gbx{flex:0 0 20px;height:20px;border-radius:6px;background:#fff;border:2px solid #5d6f7f}.gcl .gci{flex:0 0 22px;height:22px;color:#1d4f9a}.gcl .gci svg{width:22px;height:22px}.gcr{margin:4px 0 6px;font-size:15px;font-weight:700}' + '.fa-goal{border-color:#1d4f9a;max-height:calc(100vh - 24px);overflow:auto}.fa-goal b,.fa-goal h3{display:block;font-size:17px;line-height:1.3;margin:0 0 6px}.fa-goal ul{margin:6px 0 10px}.fgoal ul{padding-left:18px}.fgoal li{margin:3px 0}.stbox .fgoal{background:#e8f0fb;color:#10223a;border-radius:12px;padding:10px 14px;margin:0 0 10px}' +
     '#acts .btn.ask{background:#fff4d6;color:#3a2a00;border:2px solid #c98a12}.gxh-bulb.hon{box-shadow:0 0 0 3px #ffd46b,0 0 14px #ffd46b}' +
     '#pz .slot .sword{display:block;font-size:15px;line-height:1.1;font-weight:800;letter-spacing:-.3px;color:#fff;background:rgba(10,18,30,.9);border-radius:5px;padding:0 3px;white-space:nowrap}html.ph #pz .slot.hasv .sl{background:rgba(10,18,30,.9);border-radius:5px;padding:0 3px;color:#fff}html.ph #pz .slot .r1{pointer-events:none}html.ph #pz .slot .sword,html.ph #pz .slot .sl{position:relative;z-index:1}html.ph #pz .slot.hasv .sl{font-size:15px;line-height:1.05}' +
     '#pz .trayhit{position:absolute;inset:0;min-height:44px;background:transparent;border:0;padding:0;margin:0;z-index:3;cursor:help}#pz .tray .die.cover{pointer-events:none}#pz .slot[data-slot^=co] .sword{letter-spacing:-.8px;padding:0 1px}#acts .btn[data-a=rr]:not(.go){flex:0 0 auto;width:auto;min-width:0;margin:0 0 0 auto;padding:0 18px;font-size:15px}.ck .cw{font-size:14px;font-weight:800;white-space:nowrap;padding:0 3px}html.ph .gstrip.chk .ckrow{gap:5px;flex-wrap:nowrap;padding-right:0}html.ph .ck{padding:0 1px}html.ph .ckrow:has(.ck:nth-child(6)) .ck .cw{letter-spacing:-.5px;padding:0 1px}html.ph .ckrow:has(.ck:nth-child(6)){gap:3px}html.ph .gstrip.chk .gi{display:none}html.ph .gstrip.chk{padding:2px 4px}html.ph .gstrip.chk .ckrow.ckwrap,.ckwrap{flex-wrap:wrap!important;row-gap:4px;justify-content:center}html.ph .gstrip.chk:has(.ckwrap){height:auto!important;min-height:44px}'+
@@ -10905,12 +10944,13 @@ function ffPick() {
   if (FA.isFinal(G) && !S.land) return ['land', 'Landing: the Engines total must not be higher than the brakes.', '#pz .grp[data-g=gBrakes]'];
   const mi = mandInfo(0); if (S.axis && S.engines && mi && (mi.tight || mi.lost)) return null;   // my last dice belong to Axis and Engines: no new rule now, the guide line says it
   if (open('br0') && !G.pl.sw.br[0] && !S.brakes) return ['brakes', 'Brakes go 2, then 4, then 6. They limit landing speed.', ringSlot('br0')];
-  if (open('lg1') && !S.gear) return ['gear', 'All landing gear must be down. A 3 or 4 fits here.', ringSlot('lg1')];
+  const held = f => FA.unusedDice(G, 0).some(i => f(G.dice[0][i].v));   // a line that names a number only when a die can make it
+  if (open('lg1') && !S.gear && held(v => FA.SLOT.lg1.vals.some(x => Math.abs(x - v) <= G.coffee))) return ['gear', 'All landing gear must be down. A 3 or 4 fits here.', ringSlot('lg1')];
   if (r > 0 && !S.flaps && G.keys.includes('fl0')) return ['flaps', 'Flaps are Ravi’s job. All four must be out to land.', '#pz .grp[data-g=gFlaps]'];
   if (open('ax0') && !S.axis) return ['axis', 'Put a die on Axis. Equal dice keep the wings level.', ringSlot('ax0')];
   if (open('en0') && !S.engines) return ['engines', 'Both Engines dice add up: ' + (G.pl.aeroB + 1) + ' to ' + G.pl.aeroO + ' flies one space.', ringSlot('en0')];
   const at = G.planes.findIndex((n, i) => n && i >= G.pl.pos - 1) + 1, need = at - G.pl.pos + 1;
-  if (at && open('ra0') && !S.radio && need <= 6) return ['radio', 'A plane blocks space ' + at + '. A ' + need + ' on Radio clears it.', ringSlot('ra0'), need];
+  if (at && open('ra0') && !S.radio && need <= 6 && held(v => Math.abs(v - need) <= G.coffee)) return ['radio', 'A plane blocks space ' + at + '. A ' + need + ' on Radio clears it.', ringSlot('ra0'), need];
   if (r === 1 && open('ra0') && !S.radio) return ['radio', 'Radio clears planes: a 1 our space, a 2 the next.', ringSlot('ra0')];
   if (G.rrHand > 0 && !S.reroll) return ['reroll', 'Bad dice? The reroll token rolls them again, once.', '#acts [data-a=rr]'];
   if (open('co0') && !S.coffee) return ['coffee', 'Spare die? Coffee takes any number and gives a token.', ringSlot('co0')];
@@ -10939,7 +10979,7 @@ function ffBefore(seat, m) { if (!tutGame()) return; if (seat === 0 && m.t === '
 function ffAfter(was) { if (!tutGame()) return; if (G.round !== was.round) { UI.ff.undo = null; UI.ff.start = JSON.stringify(G); } }
 function ffLoad(s) {
   clearTimeout(UI.tm); UI.seq++; G = JSON.parse(s); UI.sel = -1; UI.cof = 0; UI.warnK = null; UI.ff.undo = null; UI.overShown = false; UI.rrm = [false, false, false, false]; UI.rrAsk = false; TB.key = ''; tbHide(); UI.just = null; UI.hold = null; FT.round = G.round; FT.snap = roSnap();
-  try { if (typeof pxClearEnd === 'function') pxClearEnd(); } catch (e) { } $$('#fx .endb,.fa-fin').forEach(e => e.remove()); render(); schedule();
+  try { if (typeof pxClearEnd === 'function') pxClearEnd(); } catch (e) { } $$('#fx .endb,#fx .endgo,.fa-fin').forEach(e => e.remove()); render(); schedule();
 }
 function tutStart() {
   try { GX.close(); } catch (e) { } try { if (typeof GXC !== 'undefined') GXC.close(); } catch (e) { }
@@ -11521,7 +11561,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'afdc02e9ec7ed895f00a0c3e7b779169', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'ebf2b5e9659ffbbdeb865891c1404aac', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
@@ -11732,6 +11772,104 @@ const BXP = (() => {
     window.GXDEV = { queue: queue, note: startNote, list: openList, freeze: freeze, render: render };
   }
   if (D.body) boot(); else D.addEventListener('DOMContentLoaded', boot);
+})();
+
+</script>
+<script>
+/* Shared choice of the 3D look for the games, decided once after the title by start().
+   The 3D file is fetched only when this says so; until then, and whenever 3D is not right, the flat table stays.
+   Flat at once: ?look=flat, the game has 3D off, or a slow machine was remembered within the last 7 days.
+   Flat later: no WebGL, a software renderer, a missing or late file, a lost context (lost()), or pictures that stay too slow (frame()).
+   ?look=3d tries 3D even where the machine is slow and ignores the memory.
+   The lazy 3D file asks may() first, hands over run(stop, busy), and calls frame() after each picture it draws. */
+(function () { 'use strict';
+  var m = /[?&]look=([^&#]*)/.exec(location.search || ''), Q = m ? m[1] : '';
+  var KEY = 'gx_flat3_', WEEK = 7 * 864e5;
+  var G = { state: 'idle', why: '', start: start, may: may, run: run, frame: frame, lost: lost };
+  var opts = {}, stopFn = null, busyFn = null, timer = 0, open = false, tiring = false, slow = 16, bad = 0, vis = 0;
+  window.GXL3 = G;
+  document.addEventListener('visibilitychange', function () { vis++; });
+
+  function quiet(why) { G.state = 'flat'; G.why = why; return false; }
+  function call(f, a) { try { if (typeof f === 'function') f(a); } catch (e) { } }
+  function mem() { try { var t = +localStorage.getItem(KEY + opts.id); return !!t && Date.now() - t < WEEK; } catch (e) { return false; } }
+
+  function start(o) {
+    opts = o || {}; G.state = 'idle'; G.why = '';
+    if (Q === 'flat') return quiet('asked');
+    if (!opts.on && Q !== '3d') return quiet('off');
+    if (Q !== '3d' && mem()) return quiet('slow before');
+    G.state = 'loading';
+    var go = function () { setTimeout(poll, 250); };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
+    return true;
+  }
+  function poll() {
+    if (G.state !== 'loading') return;
+    var ok = false; try { ok = !opts.when || !!opts.when(); } catch (e) { ok = false; }
+    if (ok) checkGL(); else setTimeout(poll, 40);
+  }
+  function checkGL() {
+    var c = null, chip = '', x = null;
+    try { c = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: Q !== '3d' }); } catch (e) { c = null; }
+    if (!c) return flat('no webgl');
+    try { var d = c.getExtension('WEBGL_debug_renderer_info'); chip = String(c.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : c.RENDERER)); } catch (e) { chip = ''; }
+    try { x = c.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { }
+    if (Q !== '3d' && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip)) return flat('software');
+    fetch3d();
+  }
+  function fetch3d() {
+    var s = document.createElement('script');
+    s.src = opts.src; s.async = true;
+    s.onload = function () { clearTimeout(timer); if (G.state === 'loading') { G.state = 'ready'; call(opts.ready); } };
+    s.onerror = function () { flat('missing'); };
+    timer = setTimeout(function () { flat('late'); }, Q === '3d' ? 60000 : 6000);
+    document.head.appendChild(s);
+  }
+  function flat(why) { if (G.state === 'flat') return; G.state = 'flat'; G.why = why; call(opts.flat, why); }
+  function may() { return G.state !== 'flat'; }
+  function run(stop, busy) { stopFn = stop; busyFn = busy; }
+  function lost() { if (G.state === 'flat') return; G.state = 'flat'; G.why = 'lost'; }
+
+  function frame() {
+    if (Q === '3d' || G.state !== 'ready' || open || tiring) return;
+    open = true;
+    var t0 = performance.now(), v = vis, hid = document.hidden, done = false;
+    var end = function () { done = true; open = false; };
+    try {
+      requestAnimationFrame(function () {
+        if (done) return;
+        var gap = performance.now() - t0; end();
+        if (!hid && !document.hidden && v === vis) sample(gap);
+      });
+    } catch (e) { end(); return; }
+    setTimeout(function () { if (done) return; end(); if (!hid && !document.hidden && v === vis) sample(900); }, 900);   // slower than one picture a second counts too
+  }
+  function sample(gap) {
+    slow = slow * .85 + gap * .15;
+    if (slow > 80) bad++; else bad = Math.max(0, bad - 2);
+    if (bad > 45) tire();
+  }
+  function tire() {
+    tiring = true;
+    try { localStorage.setItem(KEY + opts.id, String(Date.now())); } catch (e) { }
+    settle();
+  }
+  function settle() {
+    var b = false;
+    try { b = typeof busyFn === 'function' && !!busyFn(); } catch (e) { b = false; }
+    if (b) { setTimeout(settle, 200); return; }
+    if (G.state !== 'ready') return;
+    G.state = 'flat'; G.why = 'slow';
+    try { if (typeof stopFn === 'function') stopFn(); } catch (e) { }
+  }
+})();
+
+/* 3D is the normal look: the landing seen through the cockpit windows (world3d.js, cockpit3d.js). The shared decision and all ways out stand in shell/gx-look3d.js;
+   DEFAULT_3D = false makes it a trial behind ?look=3d again. This little piece is all that every player loads; models/cockpit3d.js is fetched through GXL3. */
+(function () { 'use strict';
+  var DEFAULT_3D = true;
+  GXL3.start({ id: 'final-approach', on: DEFAULT_3D, src: 'models/cockpit3d.js?v=7b25dfa6', ready: function () { if (G && UI.started) render(); } });
 })();
 
 </script>

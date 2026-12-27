@@ -13,7 +13,7 @@ for f in ['gx-scenario.js','scn.js','shell.js','gx-viewport.js','gx-skin.js','gx
 h=h.replace('</head>','<style>\n'+open('../../../shell/gx-skin.css').read()+open('skin.css').read()+open('../../../shell/gx-help.css').read()+open('../../../shell/gx-tutor.css').read()+open('../../../shell/gx-scenario-tutor.css').read()+open('extra.css').read()+open('journey.css').read()+open('../../../shell/gx-rules.css').read()+open('../../../shell/gx-story.css').read()+open('../../../shell/gx-boxes.css').read()+open('boxpage.css').read()+'\n</style>\n</head>',1)
 b=b.replace('</body>','<script>\n'+open('dev.js').read()+'\n</script>\n<script>\n'+open('../../../shell/gx-devreport.js').read()+'\n</script>\n</body>',1)   # dev bug notes: inert unless ?dev=1
 # ?look=3d: kit3d.js + workshop3d.js go to games/sunglaze/models/workshop3d.js, fetched only on demand (look3d.js); three.js is in the page already
-w3=open('kit3d.js',encoding='utf-8').read()+'\n'+open('workshop3d.js',encoding='utf-8').read()
+w3=open('kit3d.js',encoding='utf-8').read()+'\n'+open('workshop3d.js',encoding='utf-8').read()+'\n'+open('map3d.js',encoding='utf-8').read()
 open('../../../../games/sunglaze/models/workshop3d.js','w',encoding='utf-8').write(w3)
 b=b.replace('@V@',__import__('hashlib').md5(w3.encode()).hexdigest()[:8])
 out=h+b

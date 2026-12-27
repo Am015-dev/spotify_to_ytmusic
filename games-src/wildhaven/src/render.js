@@ -74,6 +74,30 @@ var WHR = (function () {
     l.forEach(function (q) { var x = el('i', q.bad ? 'wh-nono' : ''); x.appendChild(q.ic()); if (!q.flag) x.appendChild(document.createTextNode((q.max ? '\u2264' : '') + q.need)); w.appendChild(x); });
     w.setAttribute('role', 'img'); w.setAttribute('aria-label', 'needs ' + l.map(function (q) { return q.flag ? q.name : (q.max ? 'at most ' : '') + q.need + ' ' + q.name; }).join(', ')); return w;
   }
+  // what a project counts, one line a level, in words
+  var UPTO = { 4: 'size 4+', 3: 'size 3', 2: 'size 1-2' };
+  function projLines(c) {
+    var k = c.icon, what = k === 'kinds' ? 'different animal kinds' : k === 'lands' ? 'different continents' : k === 'small' ? 'animals of size 1-2' : k === 'large' ? 'animals of size 4+' : c.kind === 'breed' ? iconName(k) + ' animals with a partner zoo for their continent' : iconName(k) + ' icons';
+    var out = [c.kind === 'release' ? 'Release: one ' + iconName(k) + ' animal leaves your zoo for good (you lose its appeal). Its size sets the reward:' : 'Counts your ' + what + ':'];
+    (c.slots || []).forEach(function (s) { out.push((c.kind === 'release' ? UPTO[s.need] : s.need + ' or more') + ' \u2192 +' + s.cp + ' conservation'); });
+    return out;
+  }
+  // upgraded (II) side of each action card, from the engine's side 2
+  var UPWORDS = { animals: '2 animals from strength 3, also from the display', build: 'several buildings a turn, and the II buildings and spaces', cards: 'more cards, also from the display; reputation past 9', assoc: 'several tasks a turn, donations, more partner zoos', sponsors: 'several sponsors, also from the display; double money' };
+  // everything an animal or sponsor needs before it can be played: [words, met]
+  function needList(c, id, G, seat) {
+    var p = G.pl[seat], out = reqs(id, G, seat).map(function (q) { return [(q.max ? 'At most ' : '') + (q.flag ? 'Upgraded ' + (q.k === 'a2' ? 'Animals' : 'Sponsors') + ' card' : q.need + ' ' + q.name) + (q.have == null || q.flag ? '' : ' (you have ' + q.have + ')'), !q.bad, q.ic()]; });
+    if (c.type === 'animal') {
+      var fits = WH.homes(G, seat, c).length > 0, free = p.bld.filter(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked && b.cells.length >= c.size; });
+      out.push([homeName(c) && !c.std ? 'A free home: ' + homeName(c) : 'An empty pen of size ' + c.size + ' or more', fits || free.length > 0, ic('hexz')]);
+      ['rock', 'water'].forEach(function (k) { if (c[k]) out.push([c[k] + ' ' + k + ' space' + (c[k] > 1 ? 's' : '') + ' touching that pen', fits || free.some(function (b) { return WH.API.adjCount(p, b.cells, k === 'rock' ? 'R' : 'W') >= c[k]; }), ic(k)]); });
+      var cost = WH.animalCost(G, seat, c); out.push([cost + ' money (you have ' + p.money + ')', p.money >= cost, ic('money')]);
+    } else {
+      var have = WH.strength(G, seat, 'sponsors') + (p.up.sponsors ? 1 : 0);
+      out.unshift(['Sponsors strength ' + c.lvl + ' (yours reaches ' + have + '). The purple number is strength, not money', have >= c.lvl, ic('up')]);
+    }
+    return out;
+  }
   function card(id, o) {
     o = o || {};
     var c = CARD[id] || {}, type = c.type || (/^a/.test(id) ? 'animal' : /^s/.test(id) ? 'sponsor' : /^p/.test(id) ? 'project' : 'other');
@@ -102,10 +126,14 @@ var WHR = (function () {
       row.appendChild(el('span', 'wh-size', 'Sponsor'));
     } else if (type === 'project') {
       row.appendChild(el('span', 'wh-size', 'Project'));
-      (c.slots || []).forEach(function (s) { row.appendChild(el('span', 'wh-req', s.need + ' : +' + s.cp)); });
+      if (!o.big) (c.slots || []).forEach(function (s) { row.appendChild(el('span', 'wh-req', s.need + ' : +' + s.cp)); });
     }
     if (!o.mini) e.appendChild(row);
-    if (o.big) reqs(id, o.G, o.seat).forEach(function (q) { var x = el('div', 'wh-need' + (q.bad ? ' wh-nono' : '')); x.appendChild(q.ic()); x.appendChild(document.createTextNode((q.max ? 'At most ' : 'Needs ') + (q.flag ? 'your ' + q.name : q.need + ' ' + q.name) + (q.have == null || q.flag ? '' : ' (you have ' + q.have + ')'))); e.appendChild(x); });
+    if (o.big && type === 'project') projLines(c).forEach(function (t) { e.appendChild(el('div', 'wh-need wh-pline', t)); });
+    if (o.big && o.G && (type === 'animal' || type === 'sponsor')) {
+      if (type === 'animal') e.appendChild(el('div', 'wh-need wh-pline', 'Adds to your zoo: ' + (c.cat || []).concat(c.cont || []).map(iconName).join(', ')));
+      needList(c, id, o.G, o.seat).forEach(function (q) { var x = el('div', 'wh-need' + (q[1] ? ' wh-met' : ' wh-nono')); x.appendChild(q[2]); x.appendChild(document.createTextNode(q[0] + (q[1] ? ': met' : ': not yet'))); e.appendChild(x); });
+    }
     if (!o.mini && !o.dock && c.text) {   /* phone dock cards: no rules text (the i button reads it big) */
  var tb = el('div', 'wh-ctext wh-len-' + (c.text.length > 150 ? 'xl' : c.text.length > 95 ? 'l' : c.text.length > 50 ? 'm' : 's'), c.text); e.appendChild(tb); if (!o.big) fitText(e, tb, id); }
     var gain = el('div', 'wh-gain');
@@ -514,7 +542,7 @@ var WHR = (function () {
       case 'left': { var lp = G.pl[WH.toMove(G)], lc = lp && lp.left[mv.i]; return 'Take marker ' + (mv.i + 1) + (lc ? ': ' + chooseName(lc) + '' : ''); }
       case 'animRep': return mv.yes ? 'Yes, gain reputation' : 'No';
       case 'extra': return 'Extra ' + actName(mv.a) + ' action' + plusX(mv);
-      case 'slot': return (G.pend[G.pend.length - 1].cost ? 'Pay ' + G.pend[G.pend.length - 1].cost + ' money: ' : '') + 'Move ' + actName(mv.a) + ' to slot ' + mv.to + (mv.to === 5 ? ': strength 5 next time' : ': the cards above it gain 1 strength');
+      case 'slot': return (G.pend[G.pend.length - 1].cost ? 'Pay ' + G.pend[G.pend.length - 1].cost + ' money: ' : '') + 'Move ' + actName(mv.a) + ' to slot ' + mv.to;
       case 'tok': return 'Token on ' + actName(mv.a);
       case 'mult': return 'Multiplier on ' + actName(mv.a);
       case 'zoo': return 'Partner zoo: ' + iconName(mv.c);
@@ -566,6 +594,6 @@ var WHR = (function () {
     if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });
     return who + ' ' + what + (e.why ? ' (' + e.why + ')' : '');
   }
-  return { el: el, iconName: iconName, BONUS: BONUS, MAPTX: MAPTX, bonusG: bonusG, homeName: homeName, reqChips: reqChips, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, mapInfo: mapInfo, mapPreview: mapPreview, lockWhy: lockWhy, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
+  return { projLines: projLines, UPWORDS: UPWORDS, el: el, iconName: iconName, BONUS: BONUS, MAPTX: MAPTX, bonusG: bonusG, homeName: homeName, reqChips: reqChips, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, mapInfo: mapInfo, mapPreview: mapPreview, lockWhy: lockWhy, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
 })();
 if (typeof module !== 'undefined') module.exports = WHR;

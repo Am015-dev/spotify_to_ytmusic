@@ -1,7 +1,7 @@
 /* ?look=3d, part 1: the things in the workshop (camera and planes, glazed tiles, broken tiles, plates, boards, bench, floor, sunlight).
    Loaded only by look3d.js. Drawing only. World units are screen pixels at the middle of the bench, so every piece can be put exactly
    where the page's own element for it lies: the page stays the hand, the words and the hit area, this file is what the eye sees. */
-const WSK={TH:38*Math.PI/180,LEAN:15*Math.PI/180,FOV:20,DROP:150,TT:.27};   // camera tilt, lean of the boards, long lens, height of the bench, tile thickness
+const WSK={TH:31*Math.PI/180,LEAN:12*Math.PI/180,FOV:20,DROP:150,TT:.27};   // camera tilt, lean of the boards, long lens, height of the bench, tile thickness
 const wsHash=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
 function wsCam(S,W,H){S.W=W;S.H=H;const c=S.cam,d=S.D=H/2/Math.tan(WSK.FOV*Math.PI/360);c.fov=WSK.FOV;c.aspect=W/H;c.near=d*.3;c.far=d*2.2;c.position.set(0,Math.cos(WSK.TH)*d,Math.sin(WSK.TH)*d);c.lookAt(0,0,0);c.updateProjectionMatrix();c.updateMatrixWorld();S.back=new THREE.Vector3(0,Math.cos(WSK.TH),Math.sin(WSK.TH))}
 // a plane is {p:point, a:lean}; the screen point (x,y) on it
@@ -49,12 +49,14 @@ function wsTex(S,c,srgb){const t=c instanceof HTMLImageElement?new THREE.Texture
 // the clay body: pale biscuit with the glaze run a little over the shoulder
 function wsBodyTex(S,k){const W=256,H=64,c=mkCanvas(W,H),x=c.getContext('2d'),R=rng(500+k);x.fillStyle='#d9b48a';x.fillRect(0,0,W,H);for(let i=0;i<260;i++){x.fillStyle=R()<.5?'rgba(255,240,215,.25)':'rgba(120,70,40,.2)';x.fillRect(R()*W,R()*H,1+R()*3,1+R()*2)}
   x.fillStyle=TBASE[k];x.beginPath();x.moveTo(0,0);x.lineTo(W,0);for(let i=W;i>=0;i-=8)x.lineTo(i,20+Math.sin(i*2*Math.PI/64+k)*4+(R()<.14?9:0));x.closePath();x.fill();const t=wsTex(S,c,true);t.wrapS=THREE.RepeatWrapping;return t}
+// the whole glaze first, laid down pale afterwards: painted pale in layers, the light petals of red and black vanished
+function wsPrint(k){const c=mkCanvas(160,160);paintGlaze(c.getContext('2d'),k,0,0,160);return c}
 // a board: plaster in a frame of the player's colour, the game's own painted cells, and the pale motif of every wall space
 function wsPaintPanel(S,o){const q=o.k,c=mkCanvas(Math.round(o.r.w*q),Math.round(o.r.h*q)),x=c.getContext('2d'),R=rng(9);x.scale(q,q);const W=o.r.w,H=o.r.h;
-  x.fillStyle='#ead8b4';x.fillRect(0,0,W,H);for(let i=0;i<W*H/60;i++){x.fillStyle=R()<.5?'rgba(255,250,235,.3)':'rgba(140,95,50,.09)';const s=.6+R()*2.4;x.beginPath();x.arc(R()*W,R()*H,s,0,7);x.fill()}
+  x.fillStyle='#f8efda';x.fillRect(0,0,W,H);for(let i=0;i<W*H/60;i++){x.fillStyle=R()<.5?'rgba(255,250,235,.3)':'rgba(140,95,50,.05)';const s=.6+R()*2.4;x.beginPath();x.arc(R()*W,R()*H,s,0,7);x.fill()}
   const f=o.frame;x.lineWidth=f;x.strokeStyle=o.pc;x.strokeRect(f/2,f/2,W-f,H-f);x.lineWidth=1;x.strokeStyle='rgba(255,240,210,.55)';x.strokeRect(f+.5,f+.5,W-2*f-1,H-2*f-1);
   const cell=(im,r,fb,g)=>{const X=r.x-o.r.x-g,Y=r.y-o.r.y-g,w=r.w+2*g,h=r.h+2*g;if(im)x.drawImage(im,X,Y,w,h);else{x.fillStyle=fb;x.fillRect(X,Y,w,h)}};
-  for(const r of o.cells){const s=r.w*.055;if(r.t==='l')cell(S.im.rack,r,'#a9753f',s);else if(r.t==='x')cell(S.im.floor,r,'#e3a99c',s);else{cell(S.im.wall,r,'#fffaf0',s);if(r.c!=null)paintGlaze(x,r.c,r.x-o.r.x+r.w*.13,r.y-o.r.y+r.w*.13,r.w*.74,o.print)}}
+  for(const r of o.cells){const s=r.w*.055;if(r.t==='l')cell(S.im.rack,r,'#a9753f',s);else if(r.t==='x')cell(S.im.floor,r,'#e3a99c',s);else{cell(S.im.wall,r,'#fffaf0',s);if(r.c!=null){x.globalAlpha=o.print;x.drawImage(wsPrint(r.c),r.x-o.r.x+r.w*.1,r.y-o.r.y+r.w*.1,r.w*.8,r.w*.8);x.globalAlpha=1}}}
   return c}
 // the stone floor below the bench, with the seven clay flags where broken tiles lie
 function wsPaintFloor(S,o){const q=o.k,c=mkCanvas(Math.round(o.r.w*q),Math.round(o.r.h*q)),x=c.getContext('2d'),R=rng(21);x.scale(q,q);const W=o.r.w,H=o.r.h;x.fillStyle='#4d3c31';x.fillRect(0,0,W,H);

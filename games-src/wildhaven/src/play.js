@@ -141,8 +141,30 @@ var WHP = (function () {
   }
   function handValue(ids) {
     var fi = firstIn(ids), v = 0;
-    ids.forEach(function (c) { var a = WH.CARD[c]; if (a.type === 'animal') v += fi.indexOf(c) >= 0 ? 6 + (a.ap || 0) + 2 * (a.cp || 0) + (a.rp || 0) : (WH.reqOk(G, H, a) ? 2 : 0) + (a.ap || 0) * 0.2; else if (a.type === 'sponsor') v += a.lvl <= 3 && WH.sponsorOk(G, H, a) ? 4 : 1.5; else v += 1.5; });
+    ids.forEach(function (c) { var a = WH.CARD[c]; var later = a.req && (a.req.a2 || a.req.s2) && !(a.type === 'animal' ? WH.reqOk(G, H, a) : WH.sponsorOk(G, H, a)); if (later) return;   // needs an upgraded card: not in the first turns
+      if (a.type === 'animal') v += fi.indexOf(c) >= 0 ? 6 + (a.ap || 0) + 2 * (a.cp || 0) + (a.rp || 0) : WH.reqOk(G, H, a) ? 2 + (a.ap || 0) * 0.2 : (a.ap || 0) * 0.05; else if (a.type === 'sponsor') v += a.lvl <= 3 && WH.sponsorOk(G, H, a) ? 4 : 1.5; else v += 1.5; });
     return v;
+  }
+  function pickWhy(ids) {   // one line: why these cards
+    var f = firstIn(ids).slice(0, narrow() ? 1 : 2).map(WHR.nm);
+    return f.length ? f.join(' and ') + ' can move in first. Tap Keep' : 'Picked what you can use soonest. Tap Keep';
+  }
+  function dispWhy(i) {   // why this display card cannot be taken or played now
+    var t = top(); if (!t || !G.disp[i] || isAI(t.seat)) return '';
+    var p = G.pl[t.seat], k = t.k, max = WH.folderMax(p);
+    var far = 'Out of reach: this is card ' + (i + 1) + ', your reputation reaches card ' + (max > 1 ? '1 to ' + max : '1') + '.';
+    if (k === 'cards') return 'Taking a display card needs Cards at strength ' + (t.alt === 3 ? (t.side === 2 ? 2 : 3) : (t.side === 2 ? 3 : 5)) + '.';
+    if ((k === 'animals' || k === 'sponsors') && t.side !== 2) return 'Only an upgraded (II) ' + WHR.actName(k) + ' card plays from the display.';
+    if (i + 1 > max) return far;
+    if (k === 'animals') return animalWhy(G.disp[i]) || 'It has no home you can afford now.';
+    if (k === 'sponsors') return sponsorWhy(G.disp[i]) || '';
+    return k === 'turn' ? '' : 'This step cannot take that card.';
+  }
+  function slotChange(mv, seat) {   // each card whose strength the move changes: old → new
+    var p = G.pl[seat], o = p.slots.filter(function (a) { return a !== mv.a; });
+    if (mv.to === 5) o.push(mv.a); else o.unshift(mv.a);
+    var out = o.map(function (a, i) { var was = WH.strength(G, seat, a), now = i + 1 + was - (p.slots.indexOf(a) + 1); return was === now ? '' : (a === 'assoc' ? 'Assoc.' : WHR.actName(a)) + ' ' + was + '\u2192' + now; }).filter(Boolean);
+    return out.length ? out.join(', ') : 'No strength changes';
   }
   function act0() {   // after applying moves directly (suggested keep): same follow-up as act() without a new move
     U = { mapWhole: U.mapWhole }; sfx('card'); toast('Hand kept'); save();
@@ -203,14 +225,14 @@ var WHP = (function () {
       if (sug) {   // first-time friendly: one suggested starting hand (AI pick), one tap; picking your own is opt-in
         P.only = P.kept.concat(sug);
         P.prompt = 'Your starting hand';
-        P.sub = P.keepWhy = 'Tap Keep, or choose your own cards';
+        P.sub = P.keepWhy = pickWhy(sug);
         P.primary = { label: 'Start with ' + (left === 1 ? 'this card' : 'these ' + left + ' cards'), fn: function () { if (window.WH_ORACLE) { sug.forEach(function (c) { WH_ORACLE({ t: 'keep', c: c }); }); return; } sug.forEach(function (c) { var m = WH.legal(G).filter(function (x) { return x.t === 'keep' && x.c === c; })[0]; if (m) WH.apply(G, m); }); act0(); } };
         P.alt.push({ label: 'Choose my own', fn: function () { U.keepOwn = 1; render(); } });
       } else {
         multi(km, left, 'keep', function (n) { return n === 1 ? 'Keep this one' : 'Keep these ' + n; });
         P.prompt = 'Pick ' + left + ' cards to keep';
-        var np = (U.picks || []).length, fs = U.sug && U.sug === (U.picks || []).join() ? firstIn(U.picks).slice(0, narrow() ? 1 : 2) : [];
-        P.keepWhy = fs.length ? 'Tap Keep, or change the marked cards' : np ? np + ' of ' + left + ' picked' + (np === left ? ': tap Keep' : ': tap ' + (left - np) + ' more hand card' + (left - np > 1 ? 's' : '')) : 'Tap ' + left + ' of your ' + km.length + ' hand cards to keep';
+        var np = (U.picks || []).length;
+        P.keepWhy = U.sug && U.sug === (U.picks || []).join() ? pickWhy(U.picks) : np ? np + ' of ' + left + ' picked' + (np === left ? ': tap Keep' : ': tap ' + (left - np) + ' more hand card' + (left - np > 1 ? 's' : '')) : 'Tap ' + left + ' of your ' + km.length + ' hand cards to keep';
         if (!G.scn) P.alt.push({ label: 'Suggest', fn: function () { U.picks = suggestKeep(left) || []; U.sug = U.picks.join(); sfx('select'); render(); } });   // advice only when asked; the row keeps its place, so the map keeps its size
         P.sub = 'Tap to pick, tap again to put back.';
       }
@@ -242,6 +264,7 @@ var WHP = (function () {
         var n = WH.strength(G, t.seat, U.act) + U.x, mv = { t: 'act', a: U.act, x: U.x };
         P.selAct = U.act; P.prompt = WHR.actName(U.act) + ' at strength ' + n;
         var sd = p.up[U.act] && !p.upNext[U.act] ? 2 : 1, av = p.alt && p.alt[U.act];
+        if (U.x) P.sum = (n - U.x) + ' + ' + U.x + ' = ' + n;
         P.sub = strengthLine(U.act, U.act === 'build' && av === 3 ? n + 1 : n, sd);
         if (av) { var ac = WH.DATA.wing.alts.filter(function (a) { return a.kind === U.act && a.v === av; })[0]; if (U.act === 'cards' && av === 1) P.sub = P.sub.replace(/, then discard \d+/, ''); P.sub = ac.name + ': ' + ac.text + ' ' + P.sub; }
         if (maxX > minX) P.xstep = { x: U.x, max: maxX, min: minX };
@@ -333,7 +356,7 @@ var WHP = (function () {
       P.showDisp = true; P.prompt = k === 'dig' ? 'Discard a display card' : k === 'spTake' ? 'Take a lit sponsor' : 'Take a lit card';
     } else {
       // every other decision: a plain list of choices with their previews
-      L.forEach(function (m) { use(m); P.choices.push({ label: WHR.describe(G, m), card: m.t === 'keepOf' ? m.c : null, sub: (previewLines(m)[0] || ''), note: taskNote(m), fn: function () { act(m); } }); });
+      L.forEach(function (m) { use(m); P.choices.push({ label: WHR.describe(G, m), card: m.t === 'keepOf' ? m.c : null, sub: m.t === 'upgrade' ? 'II: ' + (p.alt && p.alt[m.a] ? WH.DATA.wing.alts.filter(function (a) { return a.kind === m.a && a.v === p.alt[m.a]; })[0].short2 : WHR.UPWORDS[m.a]) : m.t === 'slot' ? slotChange(m, t.seat) : (previewLines(m)[0] || ''), note: taskNote(m), fn: function () { act(m); } }); });
       P.prompt = k === 'altPick' || k === 'altKeep' ? (k === 'altPick' ? 'Draft action cards: keep 2, Side II needs upgrade' : 'Keep ' + (2 - Object.keys(p.alt).length) + ' action cards; Side II needs upgrade') : k === 'assoc' ? 'Pick an association task' : k === 'keepOf' ? (L.length > 1 ? 'Keep ' + t.keep + ' of these ' + L.length + ' cards' : 'Keep this card') : k === 'finalDrop' ? '10 conservation reached: drop one secret goal' : k === 'tile' ? t.at + ' conservation reached: pick a bonus tile' : (t.why ? 'Bonus: ' + t.why : 'Make a choice');
       if (k === 'assoc') P.sub = 'Helpers free: ' + p.wFree;
     }
@@ -959,6 +982,9 @@ var WHP = (function () {
   function printedNote(kind, i) { var c = (WH.MAP.info(G.pl[H].map).m[kind] || [])[i]; return c ? 'also ' + WHR.BONUS[c][1].toLowerCase() : ''; }   // what my map prints under the next partner zoo or university
   function taskNote(m) {   // what a partner zoo or a university is worth to me, on its button (facts, no advice)
     if (m.t !== 'task' && m.t !== 'zoo' && m.t !== 'uni') return '';
+    if (m.k === 'proj') { var pr = WH.CARD[m.p], lv = pr.slots[m.slot];
+      if (pr.kind === 'release') return m.animal ? WHR.nm(m.animal) + ' LEAVES your zoo, -' + WH.CARD[m.animal].ap + ' appeal, +' + lv.cp + ' conservation' : '';
+      return lv ? WHR.projLines(pr)[0].replace(/:$/, '') + ' (needs ' + lv.need + '), +' + lv.cp + ' conservation' : ''; }
     if (m.c && (m.k === 'zoo' || m.t === 'zoo')) { var zb = printedNote('zooBonus', G.pl[H].partners.length - 1), n = G.pl[H].hand.filter(function (id) { return (WH.CARD[id].cont || []).indexOf(m.c) >= 0 && WH.CARD[id].type === 'animal'; }).length; return [n ? n + (n > 1 ? ' hand animals' : ' hand animal') : '', zb].filter(Boolean).join(', '); }
     var u = m.u && WH.API.uniOf(m.u);
     return u ? [u.cat ? '1 ' + WHR.iconName(u.cat) + ' icon and the next card of that kind' : '', u.hand ? 'hand limit ' + u.hand : '', u.sci ? '+' + u.sci + ' Research' : '', u.rp ? '+' + u.rp + ' reputation' : '', printedNote('uniBonus', G.pl[H].unis.length - 1)].filter(Boolean).join(', ') : '';
@@ -1061,7 +1087,7 @@ var WHP = (function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
   return {
     tapAct: function (k) { tapAct(k); }, newGame: newGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
-    sponsorWhy: sponsorWhy, animalWhy: animalWhy, noUse: noUse, rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
+    dispWhy: dispWhy, sponsorWhy: sponsorWhy, animalWhy: animalWhy, noUse: noUse, rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
     plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait, aiPre: aiPre, aiText: aiWait ? String(aiWait.text || '') : '', aiAct: aiWait ? aiAct : '', aiTap: !!(aiWait && aiWait.tap) }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
     boxes: boxes,
     mix: function () { var T = $('#wh-title'); return !G || T && !T.hidden ? (quick.sets.own ? Object.assign({ sea: 1 }, quick.sets) : quick.sets) : G.sets || {}; },   // the extra boxes of the game on the table, on the title the switches

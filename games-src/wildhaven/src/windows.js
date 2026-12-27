@@ -12,6 +12,7 @@ var WHW = (function () {
 
   // ------------------------------------------------------------------ glossary (glossary + abilities + icons + tracks, with search)
   var ABIL = (N().abilityText) || {};   // generated definitions (names.js); X = the number on the card
+  ABIL.Echo = 'Put a Double token on the action card named on this card: next time you may do that action twice.';   // four cards, four different action cards
   var TRACKS = {
     'Appeal': 'Your main score track, 0 to 113. Pays income at each break.',
     'Conservation': 'Your conservation track, 0 to 41. Each point is worth 2 appeal at the end (3 above 10).',

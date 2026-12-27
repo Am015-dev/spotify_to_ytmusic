@@ -12,14 +12,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    One cell = 1; x right, z towards the player, y up. The camera never moves. */
 (function () { 'use strict';
 var T = THREE, $ = function (s) { return document.querySelector(s); }, D2R = Math.PI / 180;
-var TILT = 24 * D2R, FOV = 9, STRETCH = 1 / Math.cos(TILT), SEAT = .13, UP = .46, FRAME = .18, HALF = 2.56, LIGHT = new T.Vector3(-.52, .8, -.42).normalize();
+var TILT = 24 * D2R, FOV = 9, STRETCH = 1 / Math.cos(TILT), SEAT = .13, UP = .3, BIG = 1.13, FRAME = .18, HALF = 2.56, LIGHT = new T.Vector3(-.52, .8, -.42).normalize();
 var quiet = matchMedia('(prefers-reduced-motion:reduce)').matches, ratio = Math.max(1.5, Math.min(2, window.devicePixelRatio || 1));
 var O3 = window.O3 = { T: T, quiet: quiet, ratio: ratio, LIGHT: LIGHT, on: false };
 
 var css = document.createElement('style'), moved = document.createElement('style'); css.textContent = [
   '#c3{position:absolute;pointer-events:none;display:none;z-index:0}.l3 #c3{display:block}',
   '.l3 #boardwrap{background:none;box-shadow:none}.l3 #board{background:none;box-shadow:none;position:relative;z-index:1}',
-  '.l3 .cell::before{background:none!important;box-shadow:none!important}.l3 .cell>.gm{opacity:0!important;filter:none}.l3 #board .cell .gh{opacity:.5}',
+  '.l3 .cell::before{background:none!important;box-shadow:none!important}.l3 .cell>.gm{opacity:0!important;filter:none}.l3 #board .cell .gh{opacity:.6}',
   '.l3 .cell:focus-visible{outline:3px solid var(--brass);outline-offset:-3px;border-radius:50%}'].join('\n');
 
 // ---------- the cut: a stone is what is left between flat planes; the outline and the table are those of the game's own drawing (art.js)
@@ -72,7 +72,7 @@ function stoneSkin(k) { var L = planesOf(k), o = LOOK[k], arr = L.slice(); while
       '  t=max(t,0.); p+=r*t; way+=t; vec3 o=refract(r,-m,ior); vec3 dim=exp(-soak*way); if(dot(o,o)>.01){ float e=.12; sum+=left*(1.-e)*room(turn(o))*dim; left*=e; } r=reflect(r,m); if(b==3) sum+=left*room(turn(r))*dim*.8; }',
       ' float edge=9.; for(int i=0;i<COUNT;i++){ float k=dot(P[i].xyz,n); if(k<.9995) edge=min(edge,(P[i].w-dot(P[i].xyz,vp))/sqrt(max(1e-4,1.-k*k))); }   // where two facets meet the stone catches a thin line of light: the shape reads without the colour\n',
       ' vec3 w=turn(n); float lit=.52+.62*max(0.,dot(w,normalize(vec3(-.52,.8,-.42)))); vec3 flatc=body*lit; vec3 col=mix(sum*.95,flatc,mixb)+shine*F;',
-      ' if(mixb>.99){ float up=dot(w,normalize(vec3(-.52,.8,-.42))); col=mix(vec3(.012,.012,.018),vec3(.105,.11,.15),smoothstep(-.1,1.,up)*smoothstep(.999,.9,w.y))+vec3(.018,.018,.026)*smoothstep(.98,1.,w.y)+shine*F*.8; } col=mix(col,vec3(1.),smoothstep(.013,.004,edge)*(mixb>.99?.2:.34)); float g=dot(col,vec3(.3,.55,.15)); col=mix(mix(vec3(g),vec3(.27,.23,.17),.5),col,.34+.66*vs.x)*(.42+.58*vs.x); col*=1.+vs.y*.22;',
+      ' if(mixb>.99){ float up=dot(w,normalize(vec3(-.52,.8,-.42))); col=mix(vec3(.003,.003,.006),vec3(.03,.032,.046),smoothstep(-.1,1.,up)*smoothstep(.999,.9,w.y))+max(shine-.7,0.)*F*1.1; } col=mix(col,vec3(1.),smoothstep(.013,.004,edge)*(mixb>.99?.16:.34)); col=mix(vec3(.36,.29,.2),col,.42+.58*vs.x); col*=1.+vs.y*.22;',
       ' col=col/(1.+max(0.,max(col.r,max(col.g,col.b))-.85)*.55); gl_FragColor=vec4(col,1.);', '#include <colorspace_fragment>', '}'].join('\n') });
   return { mat: m, geo: meshOf(L) }; }
 /* room for n pieces of one kind; set() gives place, size and state (x: 1 awake .. 0 asleep, y: chosen) */
@@ -80,7 +80,7 @@ var cuts = {};
 function crowd(k, n) { var c = cuts[k] = cuts[k] || (LOOK[k] ? stoneSkin(k) : k === 'p' ? { geo: new T.SphereGeometry(.31, 32, 20), mat: pearlSkin() } : { geo: coinShape(), mat: coinSkin() }), g = c.geo.clone(), m = new T.InstancedMesh(g, c.mat, n);
   g.setAttribute('state', new T.InstancedBufferAttribute(new Float32Array(n * 4), 4)); m.castShadow = true; m.frustumCulled = false; m.count = 0;
   m.put = function (mx, a, b) { var i = m.count++; m.setMatrixAt(i, mx); g.attributes.state.setXYZW(i, a, b, 0, 0); }; m.done = function () { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; g.attributes.state.needsUpdate = true; }; return m; }
-function dimmed(m) { m.onBeforeCompile = function (s) { s.vertexShader = 'attribute vec4 state; varying vec4 vs;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvs=state;'); s.fragmentShader = 'varying vec4 vs;\n' + s.fragmentShader.replace('#include <opaque_fragment>', 'float gg=dot(outgoingLight,vec3(.3,.55,.15)); outgoingLight=mix(mix(vec3(gg),vec3(.27,.23,.17),.5),outgoingLight,.34+.66*vs.x)*(.42+.58*vs.x);\n#include <opaque_fragment>'); }; return m; }
+function dimmed(m) { m.onBeforeCompile = function (s) { s.vertexShader = 'attribute vec4 state; varying vec4 vs;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvs=state;'); s.fragmentShader = 'varying vec4 vs;\n' + s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight=mix(vec3(.36,.29,.2),outgoingLight,.52+.48*vs.x);\n#include <opaque_fragment>'); }; return m; }
 function pearlSkin() { return dimmed(new T.MeshPhysicalMaterial({ color: 0xffece6, roughness: .24, metalness: 0, envMap: O3.env, envMapIntensity: .75, sheen: 1, sheenColor: new T.Color(0xffb7c4), sheenRoughness: .35, clearcoat: .8, clearcoatRoughness: .12 })); }
 function coinSkin() { return dimmed(new T.MeshStandardMaterial({ color: 0xffc640, metalness: .85, roughness: .34, envMap: O3.env, envMapIntensity: 1.35, emissive: 0x6a4200, emissiveIntensity: .7 })); }
 /* gold: a thick milled coin with a raised rim and the star of the drawing */
@@ -102,7 +102,7 @@ function lampRoom() { var s = new T.Scene(), add = function (c, x, y, z, w) { va
   var p = new T.PMREMGenerator(O3.R), t = p.fromScene(s, .03).texture; p.dispose(); return t; }
 
 // ---------- the tray
-var scene, cam, sun, stones = {}, rings, rails, pools, cell = 0, cw = 0, ch = 0, ctx, canvas, now3 = [], raf = 0, last = 0, W3 = 0, H3 = 0, mx = new T.Matrix4(), qt = new T.Quaternion(), ps = new T.Vector3(), sc = new T.Vector3(), eu = new T.Euler(), col = new T.Color();
+var scene, cam, sun, stones = {}, rings, discs, rails, pools, cell = 0, cw = 0, ch = 0, ctx, canvas, now3 = [], raf = 0, last = 0, W3 = 0, H3 = 0, mx = new T.Matrix4(), qt = new T.Quaternion(), ps = new T.Vector3(), sc = new T.Vector3(), eu = new T.Euler(), col = new T.Color();
 function sunFor(s, r) { var l = new T.DirectionalLight(0xfff0d8, 2.5); l.position.copy(LIGHT).multiplyScalar(12); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); Object.assign(l.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 2, far: 24 }); l.shadow.bias = -.0006; l.shadow.normalBias = .02; l.shadow.radius = 4; l.shadow.intensity = .8; s.add(l, new T.HemisphereLight(0xfff4e2, 0x6b4a2c, 1.25)); return l; }
 O3.sunFor = sunFor;
 function buildTray() {
@@ -117,7 +117,8 @@ function buildTray() {
   var a = HALF, b = HALF + FRAME, r = new T.Shape(); r.moveTo(-a, a); r.lineTo(a, a); r.lineTo(b - .03, b); r.lineTo(-b + .03, b); r.closePath(); var rail = new T.ExtrudeGeometry(r, { depth: .42, bevelEnabled: true, bevelSize: .035, bevelThickness: .05, bevelSegments: 3 }); rail.rotateX(-Math.PI / 2); rail.translate(0, -.26, 0);
   m = new T.InstancedMesh(rail, new T.MeshStandardMaterial({ map: woodTex([.4, 1.6]), roughness: .42, metalness: 0, envMap: O3.env, envMapIntensity: .55 }), 4); for (i = 0; i < 4; i++) m.setMatrixAt(i, mx.makeRotationY(i * Math.PI / 2)); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; root.add(m);
   // what may be taken: brass rings round the wells, and rails of brass along the line
-  rings = new T.InstancedMesh(new T.TorusGeometry(.462, .034, 10, 48).rotateX(Math.PI / 2), new T.MeshBasicMaterial({ color: 0xffffff }), 25); rails = new T.InstancedMesh(new T.BoxGeometry(1, .03, 1), new T.MeshBasicMaterial({ color: 0xffffff }), 24); [rings, rails].forEach(function (q) { q.frustumCulled = false; q.count = 0; q.setColorAt(0, col); root.add(q); });
+  rings = new T.InstancedMesh(new T.TorusGeometry(.462, .034, 10, 48).rotateX(Math.PI / 2), new T.MeshBasicMaterial({ color: 0xffffff }), 25); rails = new T.InstancedMesh(new T.BoxGeometry(1, .03, 1), new T.MeshBasicMaterial({ color: 0xffffff }), 24); discs = new T.InstancedMesh(new T.CircleGeometry(.462, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xffffff }), 25);   // a light disc: what the rival took, and the place of a stone I lifted
+  [rings, rails, discs].forEach(function (q) { q.frustumCulled = false; q.count = 0; q.setColorAt(0, col); root.add(q); });
   // the coloured light a stone throws on the suede
   var gl = paintTex(64, 64, function (x) { var g = x.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.45, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); });
   pools = new T.InstancedMesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: gl, transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending }), 25); pools.frustumCulled = false; pools.renderOrder = 1; pools.setColorAt(0, col); root.add(pools);
@@ -132,18 +133,19 @@ function near(a, b) { return Math.max(Math.abs(a % 5 - b % 5), Math.abs((a / 5 |
 function layRail(a, b, w, c, y) { var x0 = a % 5 - 2, z0 = (a / 5 | 0) - 2, dx = b % 5 - 2 - x0, dz = (b / 5 | 0) - 2 - z0, L = Math.hypot(dx, dz), i = rails.count++; qt.setFromEuler(eu.set(0, -Math.atan2(dz, dx), 0)); rails.setMatrixAt(i, mx.compose(ps.set(x0 + dx / 2, y, z0 + dz / 2), qt, sc.set(L - .1, 1, w))); rails.setColorAt(i, col.set(c)); }
 function drawTray(t) {
   var dt = Math.min(.05, (t - last) / 1000 || .016), S = readCells(), busy = false, chosen = [], i; last = t; if (S.length !== 25) return false; var ease = quiet ? 1 : 1 - Math.exp(-dt * 13);
-  O3.KINDS.forEach(function (k) { stones[k].count = 0; }); rings.count = rails.count = pools.count = 0;
+  O3.KINDS.forEach(function (k) { stones[k].count = 0; }); rings.count = rails.count = pools.count = discs.count = 0;
   S.forEach(function (s, i) { var q = now3[i], x = i % 5 - 2, z = (i / 5 | 0) - 2, ty = s.sel ? UP : s.hint ? .2 : 0, ta = s.dim ? 0 : 1; if (s.sel) chosen.push(i);
     if (s.k !== q.k) { q.k = s.k; q.r = 0; if (s.k) { q.y = quiet || OA_TEST.U.G.n === 0 ? 0 : .5; q.s = quiet ? 1 : .8; q.a = ta; } }
     q.y += (ty - q.y) * ease; q.a += (ta - q.a) * ease; q.s += (1 - q.s) * ease; if (Math.abs(ty - q.y) > .004 || Math.abs(ta - q.a) > .01 || q.s < .995) busy = true; else { q.y = ty; q.a = ta; q.s = 1; }
     if (s.sel && !quiet) { q.r += dt; busy = true; } else if (q.r) { q.r = q.r < .02 ? 0 : q.r * (1 - ease); busy = busy || q.r > 0; }
-    if (s.sel || s.can || s.rv || s.hint) { var n = rings.count++; rings.setMatrixAt(n, mx.compose(ps.set(x, .025, z), qt.identity(), sc.set(1, 1, 1))); rings.setColorAt(n, col.set(s.rv ? 0xe2561c : s.sel ? 0x4f9bf0 : 0xffd23f)); }
+    if (s.sel || s.can || s.rv || s.hint) { var n = rings.count++; rings.setMatrixAt(n, mx.compose(ps.set(x, .025, z), qt.identity(), s.rv || s.sel ? sc.set(1.03, 1.5, 1.03) : sc.set(1, 1, 1))); rings.setColorAt(n, col.set(s.rv ? 0xa83a10 : s.sel ? 0x2f7fe0 : 0xffd23f)); }
+    if (s.rv || s.sel) { n = discs.count++; discs.setMatrixAt(n, mx.makeTranslation(x, .012, z)); discs.setColorAt(n, col.set(s.sel ? 0xfff6e4 : 0xf9dcc8)); }
     if (!q.k) return; var f = 1 + q.y * .12, sway = Math.min(1, q.r * 2) * (q.r ? 1 : 0); qt.setFromEuler(eu.set(Math.sin(q.r * 1.7) * .15 * sway, Math.sin(q.r * 1.1) * .22 * sway, Math.cos(q.r * 1.4) * .13 * sway));
-    stones[q.k].put(mx.compose(ps.set(x, (q.k === 'o' ? .06 : q.k === 'p' ? .12 : SEAT) + q.y, z), qt, sc.setScalar(q.s * f)), q.a, q.y / UP);
+    stones[q.k].put(mx.compose(ps.set(x, (q.k === 'o' ? .06 : q.k === 'p' ? .12 : SEAT) + q.y, z), qt, sc.setScalar(q.s * f * BIG)), q.a, q.y / UP);
     if (q.k !== 'k') { n = pools.count++; pools.setMatrixAt(n, mx.compose(ps.set(x + .13 + q.y * .5, .02, z + .13 + q.y * .42), qt.identity(), sc.setScalar(1.02 + q.y * .5))); pools.setColorAt(n, col.set(POOL[q.k]).multiplyScalar((.2 - q.y * .1) * (.15 + .85 * q.a))); } });
   // the line: solid between the chosen, thin towards what may join
   if (chosen.length && S[chosen[0]].k !== 'o') { for (i = 0; i + 1 < chosen.length; i++) if (near(chosen[i], chosen[i + 1])) layRail(chosen[i], chosen[i + 1], .15, 0x4f9bf0, .045); S.forEach(function (s, j) { if (s.can) chosen.forEach(function (c) { if (near(c, j)) layRail(c, j, .085, 0xffd23f, .03); }); }); }
-  O3.KINDS.forEach(function (k) { stones[k].done(); }); [rings, rails, pools].forEach(function (m) { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
+  O3.KINDS.forEach(function (k) { stones[k].done(); }); [rings, rails, pools, discs].forEach(function (m) { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
   shoot(scene, cam, W3, H3, ctx); O3.trayInfo = [O3.R.info.render.calls, O3.R.info.render.triangles]; return busy; }
 
 // ---------- one drawing board, many pictures
@@ -163,8 +165,8 @@ O3.wake = wake;
 // ---------- small pictures of the same stones, for the mats and the pieces that travel (cards keep their flat drawings)
 function stamps() { var s = new T.Scene(), c = new T.PerspectiveCamera(12, 1, 1, 30), out = document.createElement('canvas'), x = out.getContext('2d'), rules = []; out.width = out.height = 144; sunFor(s, 1); c.position.set(0, 4.3, 1.1); c.up.set(0, 0, -1); c.lookAt(0, 0, 0);
   O3.KINDS.forEach(function (k) { var m = crowd(k, 1); m.castShadow = false; m.put(mx.identity(), 1, 0); m.done(); s.add(m); shoot(s, c, 144, 144, x); s.remove(m); m.geometry.dispose(); m.dispose();
-    rules.push(':is(.l3 .ps .cols,.l3 .fly,.l3 #ask,.l3 .cell .gh,.l3 .pcols) .gm:has(use[href="#gm-' + k + '"]){background:url(' + out.toDataURL() + ') center/112% no-repeat}'); });
-  rules.push(':is(.l3 .ps .cols,.l3 .fly,.l3 #ask,.l3 .cell .gh,.l3 .pcols) .gm:not(img)>use{display:none}.l3 .fly .card .gm{background:none!important}.l3 .fly .card .gm>use{display:inline!important}.l3 .fly>.gm{filter:drop-shadow(0 6px 5px rgba(20,10,0,.45))}'); css.textContent += '\n' + rules.join('\n'); }
+    rules.push(':is(.l3 .ps .cols,.l3 .fly,.l3 #ask,.l3 .cell .gh,.l3 .pcols) .gm:has(use[href="#gm-' + k + '"]){background:url(' + out.toDataURL() + ') center/124% no-repeat}.l3 .ps .cols .col:not(.none) .gm:has(use[href="#gm-' + k + '"]){filter:contrast(1.18) saturate(1.15) drop-shadow(0 0 .6px #2a1c10) drop-shadow(0 1px 1px rgba(42,28,16,.6))}'); });
+  rules.push(':is(.l3 .ps .cols,.l3 .fly,.l3 #ask,.l3 .cell .gh,.l3 .pcols) .gm:not(img)>use:is(' + O3.KINDS.map(function (k) { return '[href="#gm-' + k + '"]'; }).join() + '){display:none}.l3 .fly .card .gm{background:none!important}.l3 .fly .card .gm>use{display:inline!important}.l3 .fly>.gm{filter:drop-shadow(0 6px 5px rgba(20,10,0,.45))}'); css.textContent += '\n' + rules.join('\n'); }
 
 // ---------- on and off
 var eyes;
@@ -189,10 +191,10 @@ O3.start = start;
    same cut stones as the tray; the points stand under each jewel as flat text. It reads G.pl[p].cards and never changes them. */
 (function () { 'use strict';
 var O3 = window.O3, T = O3.T, BAYS = ['w', 'u', 'g', 'r', 'k', ''], SW = 1.16, RAD = Math.PI / 180, PITCH = 30 * RAD;
-var scene, cam, gold = {}, gems = {}, box, glass, floor, back, posts, walls, views = [], mx = new T.Matrix4(), loc = new T.Matrix4(), qt = new T.Quaternion(), ps = new T.Vector3(), sc = new T.Vector3(), eu = new T.Euler(), v3 = new T.Vector3(), aspect = 0, high = 0;
+var scene, cam, gold = {}, gems = {}, box, glass, floor, back, posts, walls, lining, views = [], mx = new T.Matrix4(), loc = new T.Matrix4(), qt = new T.Quaternion(), ps = new T.Vector3(), sc = new T.Vector3(), eu = new T.Euler(), v3 = new T.Vector3(), aspect = 0, high = 0;
 var css = document.createElement('style'); css.textContent = [
   '.case3{display:block;width:100%;pointer-events:none}',
-  '.l3 #app.wide .ps.has3 .pips{display:none}.l3 #app.wide .ps.has3 .cols{flex:0 0 var(--c3h)!important;height:var(--c3h);grid-template-rows:1fr 1fr!important}.l3 #app.wide:not(.x2) .ps.has3 .tot{grid-column:4;grid-row:2;flex-direction:column;gap:0}',
+  '.l3 #app.wide:not(.x2) .ps.has3 .pips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:100%;flex:none}.l3 #app.wide:not(.x2) .ps.has3 .tot>b{display:inline}.l3 #app.wide.x2 .ps.has3 .pips{display:none}.l3 #app.wide .ps.has3 .cols{flex:0 0 var(--c3h)!important;height:var(--c3h);grid-template-rows:1fr 1fr!important}.l3 #app.wide:not(.x2) .ps.has3 .tot{grid-column:4;grid-row:2;flex-direction:column;flex-wrap:nowrap;gap:0;line-height:1}',
   '.l3 #app.wide .ps.has3 .col{min-height:0!important;align-content:center}.l3 #app.wide.wide .ps.has3 .case3{flex:1 1 0;min-height:0;height:0}',
   '.modal .case3{height:168px;margin:6px 0 2px}'].join('\n');
 
@@ -211,6 +213,7 @@ function buildCase() {
   ['w', 'u', 'g', 'r', 'k', 'p'].forEach(function (c) { gems[c] = O3.crowd(c, 40); scene.add(gems[c]); });
   var cloth = new T.MeshLambertMaterial({ map: O3.suede([4, 1]) }); floor = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), cloth, 3); floor.receiveShadow = floor.castShadow = true; scene.add(floor);
   walls = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), new T.MeshStandardMaterial({ map: O3.wood([1, 1]), roughness: .45, envMap: O3.env, envMapIntensity: .5 }), 9); walls.castShadow = walls.receiveShadow = true; scene.add(walls);
+  lining = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), new T.MeshLambertMaterial(), 12); lining.receiveShadow = true; lining.frustumCulled = false; scene.add(lining);
   posts = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), m, 4); scene.add(posts);
   var c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 512; c.height = 128; [[60, 70, .3], [150, 16, .2], [330, 110, .22]].forEach(function (s) { x.fillStyle = 'rgba(255,255,255,' + s[2] + ')'; x.beginPath(); x.moveTo(s[0] + 60, 0); x.lineTo(s[0] + 60 + s[1], 0); x.lineTo(s[0] + s[1] - 20, 128); x.lineTo(s[0] - 20, 128); x.fill(); });
   var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; glass = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: t, transparent: true, opacity: .5, depthWrite: false })); glass.renderOrder = 5; scene.add(glass); }
@@ -218,30 +221,35 @@ function setBox(m, i, x, y, z, w, h, d) { m.setMatrixAt(i, mx.compose(ps.set(x, 
 /* the case is always as wide as its six bays; a taller window gives deeper steps */
 function shapeCase(a) { if (Math.abs(a - aspect) < .01) return; aspect = a; var w = 6 * SW, W = w + .34, view = W * 1.015 / a, i, dep = Math.min(2.4, Math.max(1.5, view * .8)); high = dep;
   setBox(floor, 0, 0, -.1, dep * .25, w, .2, dep * .5); setBox(floor, 1, 0, .2, -dep * .25, w, .8, dep * .5); setBox(floor, 2, 0, .75, -dep * .5 - .03, w, 1.7, .06); floor.instanceMatrix.needsUpdate = true;
-  setBox(walls, 0, -w / 2 - .08, .12, 0, .16, .66, dep + .3); setBox(walls, 1, w / 2 + .08, .12, 0, .16, .66, dep + .3); setBox(walls, 2, 0, -.04, dep / 2 + .1, W, .4, .18); setBox(walls, 3, 0, .72, -dep / 2 - .14, W, 1.76, .16); for (i = 0; i < 5; i++) setBox(walls, 4 + i, (i - 2) * SW, .16, 0, .035, .9, dep); walls.instanceMatrix.needsUpdate = true;
+  setBox(walls, 0, -w / 2 - .08, .12, 0, .16, .66, dep + .3); setBox(walls, 1, w / 2 + .08, .12, 0, .16, .66, dep + .3); setBox(walls, 2, 0, -.04, dep / 2 + .1, W, .4, .18); setBox(walls, 3, 0, .72, -dep / 2 - .14, W, 1.76, .16); walls.instanceMatrix.needsUpdate = true;
   // a sloping lid: brass from the back wall down to the front edge, nothing in front of the jewels
   var zb = -dep / 2 - .14, zf = dep / 2 + .1, yb = 1.62, yf = .2, run = Math.hypot(zf - zb, yb - yf), tilt = Math.atan2(yb - yf, zf - zb); setBox(posts, 0, 0, yf - .015, zf, W, .05, .2); setBox(posts, 1, 0, yb, zb, W, .05, .2);
   for (i = 0; i < 2; i++) posts.setMatrixAt(2 + i, mx.compose(ps.set((i - .5) * (W - .08), (yb + yf) / 2, (zb + zf) / 2), qt.setFromEuler(eu.set(tilt, 0, 0)), sc.set(.06, .05, run))); posts.instanceMatrix.needsUpdate = true;
   var dist = W / a / 2 / Math.tan(cam.fov / 2 * RAD); dist = Math.max(dist, W * 1.03 / a / 2 / Math.tan(cam.fov / 2 * RAD)) + dep * .42; cam.aspect = a; cam.position.set(0, dist * Math.sin(PITCH) + .5, dist * Math.cos(PITCH)); cam.lookAt(0, .5, 0); cam.near = Math.max(.5, dist - 6); cam.far = dist + 6; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   glass.scale.set(w, run, 1); glass.position.set(0, (yb + yf) / 2, (zb + zf) / 2); glass.rotation.x = tilt - Math.PI / 2; }
 
+// a bay with jewels in it is twice as wide as an empty one, so what is there is seen large; every bay is lined in the colour it collects
+var LINING = [0xdfeaf4, 0x8fb0f2, 0x8fd3ae, 0xf09aa5, 0x8d8b98, 0xf0e2c4], bays = [], tone = new T.Color();
+function shapeBays(n) { var sum = 0, x = -3 * SW; n = n.map(function (k) { return k ? 2 : 1; }); n.forEach(function (k) { sum += k; }); bays = n.map(function (k, i) { var w = k / sum * 6 * SW, b = { x: x + w / 2, w: w }; x += w; if (i < 5) setBox(walls, 4 + i, x, .16, 0, .035, .9, high);
+    [0, 1].forEach(function (s) { setBox(lining, i * 2 + s, b.x, s ? .61 : .01, (s ? -.25 : .25) * high, w - .08, .02, high * .5 - .06); lining.setColorAt(i * 2 + s, tone.set(LINING[i])); }); return b; }); walls.instanceMatrix.needsUpdate = lining.instanceMatrix.needsUpdate = lining.instanceColor.needsUpdate = true; }
 // ---------- laying the jewels out: one alone stands large; more share the two steps
-var SPOTS = { 1: [[0, 0]], 2: [[0, 1], [0, 0]], 3: [[-.27, 1], [.27, 1], [0, 0]], 4: [[-.27, 1], [.27, 1], [-.27, 0], [.27, 0]] };
+var SPOTS = { 1: [[0, 0]], 2: [[-.24, 1], [.24, 0]], 3: [[-.27, 1], [.27, 1], [0, 0]], 4: [[-.27, 1], [.27, 1], [-.27, 0], [.27, 0]] };
 function spotOf(i, n) { if (n <= 4) return SPOTS[n][i]; var per = Math.ceil(n / 2), up = i < per, c = up ? per : n - per, j = up ? i : i - per; return [c === 1 ? 0 : (j / (c - 1) - .5) * .74, up ? 1 : 0]; }
 function drawOne(v, t) {
   var P = OA_TEST.U.G.pl[v.p], E = OA_TEST.E, w = v.c.clientWidth, h = v.c.clientHeight, k, busy = false, tags = [], r = O3.ratio; if (!w || !h) return false;
   if (v.c.width !== Math.round(w * r) || v.c.height !== Math.round(h * r)) { v.c.width = Math.round(w * r); v.c.height = Math.round(h * r); } shapeCase(w / h);
   var key = P.cards.join() + '|' + JSON.stringify(P.att) + v.c.width + 'x' + v.c.height; if (key === v.key && !v.busy) return false; if (!v.seen || v.G !== OA_TEST.U.G) { v.seen = {}; P.cards.forEach(function (id) { v.seen[id] = -1e9; }); v.G = OA_TEST.U.G; }
   for (k in gold) gold[k].count = 0; for (k in gems) gems[k].count = 0;
-  BAYS.forEach(function (b, bi) { var l = P.cards.filter(function (id) { return (E.colourOf(P, id) || '') === b; }).sort(function (x, y) { return E.card(y).lvl - E.card(x).lvl || y - x; });
-    l.forEach(function (id, i) { var c = E.card(id), s = spotOf(i, l.length), at = SEATS[c.lvl], big = l.length === 1 ? 1.38 : l.length === 2 ? 1.3 : l.length < 5 ? .86 : .7; if (c.lvl === 3) big *= .86; if (v.seen[id] === undefined) v.seen[id] = O3.quiet ? -1e9 : t; var q = Math.min(1, (t - v.seen[id]) / 700), e = 1 - Math.pow(1 - q, 3); if (q < 1) busy = true;
-      var x = (bi - 2.5) * SW + s[0], y = s[1] ? .6 : 0, z = s[1] ? -high * .27 : high * .2; mx.compose(ps.set(x, y + (1 - e) * .9, z), qt.setFromEuler(eu.set(0, (1 - e) * 2.4, 0)), sc.setScalar(big)); var g = gold[c.lvl]; g.setMatrixAt(g.count++, mx);
+  shapeBays(BAYS.map(function (b) { return P.cards.filter(function (id) { return (E.colourOf(P, id) || '') === b; }).length; }));
+  BAYS.forEach(function (b, bi) { var wide3 = Math.min(1.45, bays[bi].w / SW), l = P.cards.filter(function (id) { return (E.colourOf(P, id) || '') === b; }).sort(function (x, y) { return E.card(y).lvl - E.card(x).lvl || y - x; });
+    l.forEach(function (id, i) { var c = E.card(id), s = spotOf(i, l.length), at = SEATS[c.lvl], big = l.length === 1 ? 1.38 : l.length === 2 ? 1.12 : l.length < 5 ? .86 : .7; if (c.lvl === 3) big *= .86; big *= wide3; if (v.seen[id] === undefined) v.seen[id] = O3.quiet ? -1e9 : t; var q = Math.min(1, (t - v.seen[id]) / 700), e = 1 - Math.pow(1 - q, 3); if (q < 1) busy = true;
+      var x = bays[bi].x + s[0] * wide3, y = s[1] ? .6 : 0, z = s[1] ? -high * .27 : high * .2; mx.compose(ps.set(x, y + (1 - e) * .9, z), qt.setFromEuler(eu.set(0, (1 - e) * 2.4, 0)), sc.setScalar(big)); var g = gold[c.lvl]; g.setMatrixAt(g.count++, mx);
       loc.compose(ps.fromArray(at.p), qt.setFromEuler(eu.set(at.a * RAD, 0, 0)), sc.setScalar(at.s)); gems[b || 'p'].put(loc.premultiply(mx), 1, .35);
       if (c.pts && q > .6) { v3.set(x + .3 * big, y, z + .2 * big).project(cam); tags.push([(v3.x + 1) / 2 * v.c.width, (1 - v3.y) / 2 * v.c.height, c.pts]); } }); });
   for (k in gold) { gold[k].visible = gold[k].count > 0; gold[k].instanceMatrix.needsUpdate = true; } for (k in gems) gems[k].done();
   var x = v.c.getContext('2d'); O3.shoot(scene, cam, v.c.width, v.c.height, x); O3.caseInfo = [O3.R.info.render.calls, O3.R.info.render.triangles];
   // points: the same dark disc and pale figure as on the cards
-  var d = Math.max(9, Math.min(12, w / 36)) * r; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 ' + Math.round(d * 1.55) + 'px "Alegreya Sans"'; tags.forEach(function (q) { x.fillStyle = '#2a1c10'; x.beginPath(); x.arc(q[0], q[1], d, 0, 7); x.fill(); x.lineWidth = r; x.strokeStyle = '#fff6e4'; x.stroke(); x.fillStyle = '#fff6e4'; x.fillText(q[2], q[0], q[1] + d * .06); });
+  var d = Math.max(10, Math.min(13, w / 30)) * r; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 ' + Math.round(d * 1.55) + 'px "Alegreya Sans"'; tags.forEach(function (q) { x.fillStyle = '#2a1c10'; x.beginPath(); x.arc(q[0], q[1], d, 0, 7); x.fill(); x.lineWidth = r; x.strokeStyle = '#fff6e4'; x.stroke(); x.fillStyle = '#fff6e4'; x.fillText(q[2], q[0], q[1] + d * .06); });
   v.key = key; v.busy = busy; return busy; }
 O3.drawCase = function (t) { var b = false; views.forEach(function (v) { if (v.c.isConnected && OA_TEST.U.G && drawOne(v, t)) b = true; }); return b; };
 
@@ -255,4 +263,47 @@ function inPanel() { var h = document.querySelector('.modal [data-case]'); views
 O3.startCase = function () { document.head.appendChild(css); buildCase(); mats = [0, 1].map(function (p) { return { p: p, c: caseCanvas(p) }; }); views = mats.slice(); eye = new MutationObserver(stand); ['#me', '#rival'].forEach(function (s) { eye.observe(document.querySelector(s), { childList: true }); }); eye.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] }); eye2 = new MutationObserver(inPanel); eye2.observe(document.body, { childList: true, subtree: false }); if (document.fonts) document.fonts.ready.then(function () { views.forEach(function (v) { v.key = ''; }); O3.wake(); }); stand(); };
 O3.endCase = function () { eye.disconnect(); eye2.disconnect(); views.forEach(function (v) { v.c.remove(); }); [].forEach.call(document.querySelectorAll('.has3'), function (e) { e.classList.remove('has3'); }); css.remove(); };
 O3.start();
+})();
+
+;
+/* The journey map as a model (?look=3d): the drawn place of place.js, raised and lit. Every house, tree and hill keeps its own drawing and its place; it only gets
+   a body, a light side and a shadow. Drawn ONCE for every opening of the map and laid under the stops, signs and figures, which stay as they are.
+   No WebGL or any fault: the drawn map stays. */
+(function () { 'use strict';
+  // two pictures in (the colours; how high everything stands, white = high), one out: the same place as a model, lit from the top left, with shadows that fall
+  var LIT = ['precision highp float; varying vec2 vUv; uniform sampler2D pic; uniform sampler2D hgt; uniform vec2 px; uniform float high; uniform float gloss; uniform float cut;',
+    'float H(vec2 p){ float a=texture2D(hgt,p).r, b=textureLod(hgt,p,2.2).r, c=textureLod(hgt,p,3.6).r; a*=smoothstep(cut,cut*1.6+.001,a); return a*clamp(.25+.45*b/max(a,.02)+.4*c/max(a,.02),0.,1.); }',   // full in the middle, rounded towards every edge
+    'void main(){ float h=H(vUv); vec2 e=px*1.6; vec3 n=normalize(vec3((H(vUv-vec2(e.x,0.))-H(vUv+vec2(e.x,0.)))*high,(H(vUv-vec2(0.,e.y))-H(vUv+vec2(0.,e.y)))*high,3.2));',
+    ' vec3 l=normalize(vec3(-.55,.62,.62)); float d=max(0.,dot(n,l)), sh=0.; for(int i=1;i<=30;i++){ float t=float(i)*high*.055; vec2 q=vUv+vec2(-.66,.75)*t*px; sh=max(sh,smoothstep(0.,.1,H(q)-h-t*.66/high)*(1.-float(i)/42.)); }',
+    ' float ao=clamp((textureLod(hgt,vUv,4.).r-h)*1.1,0.,.3); vec3 c=pow(texture2D(pic,vUv).rgb,vec3(2.2)); float s=pow(max(0.,dot(reflect(-l,n),vec3(0.,0.,1.))),26.)*gloss*step(.05,h);',
+    ' c*=(.5+.82*d*(1.-.62*sh))*(1.-ao)*mix(vec3(1.),vec3(.9,.94,1.08),sh*.8); c+=s*(1.-sh)*vec3(1.,.95,.85); gl_FragColor=vec4(pow(c,vec3(1./2.2))+(fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5)-.5)/120.,1.); }'].join('\n');
+  function lit(R, pic, hgt, high, gloss, cut) {
+    var tx = function (c) { var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t; }, a = tx(pic), b = tx(hgt), g = new THREE.PlaneGeometry(2, 2), s = new THREE.Scene(), c = document.createElement('canvas'); c.width = pic.width; c.height = pic.height;
+    var m = new THREE.ShaderMaterial({ uniforms: { pic: { value: a }, hgt: { value: b }, px: { value: new THREE.Vector2(1 / pic.width, 1 / pic.height) }, high: { value: high }, gloss: { value: gloss }, cut: { value: cut || 0 } }, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: LIT, depthTest: false }), q = new THREE.Mesh(g, m); q.frustumCulled = false; s.add(q);
+    R.setSize(pic.width, pic.height, false); R.render(s, new THREE.Camera()); c.getContext('2d').drawImage(R.domElement, 0, 0); [a, b, g, m].forEach(function (o) { o.dispose(); }); return c;
+  }
+  var kept = null, turn = 0, NS = 'http://www.w3.org/2000/svg';
+  var FILT = '<defs>' + [0, 1, 2].map(function (k) { var a = .16, b = .5 + k * .11; return '<filter id="h3' + k + '" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feColorMatrix values="' + [0, 0, 0].map(function () { return a * .3 + ' ' + a * .6 + ' ' + a * .1 + ' 0 ' + b; }).join(' ') + ' 0 0 0 1 0"/><feComponentTransfer><feFuncA type="linear" slope="4" intercept="-1.6"/></feComponentTransfer></filter>'; }).join('') + '</defs>';   // faint painted shadows have no height
+  function raster(svg, w, h) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(i, 0, 0, w, h); URL.revokeObjectURL(i.src); ok(c); }; i.onerror = no; i.src = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); }); }
+  function still(svg) { var L = []; for (var e = svg.firstElementChild; e && !/gxj-(bossfig|stop|me)/.test(e.getAttribute('class') || ''); e = e.nextElementSibling) L.push(e); return L; }   // ground, scenery and road: all that never moves
+  function lay(svg, L, P) { var at = L[L.length - 1].nextSibling, road = svg.querySelector('.gxj-road'); P.forEach(function (p) { var i = document.createElementNS(NS, 'image'); i.setAttribute('href', p.src); ['x', 'y', 'width', 'height'].forEach(function (k, j) { i.setAttribute(k, p.box[j]); }); i.setAttribute('preserveAspectRatio', 'none'); i.setAttribute('class', 'map3'); svg.insertBefore(i, at); });
+    L.forEach(function (e) { if (e !== road) e.style.display = 'none'; }); if (road) { [].forEach.call(road.children, function (e) { e.style.display = 'none'; }); svg.insertBefore(road, at); } }   // the road stays in place for my piece, which draws its way as it walks
+  function raise() {
+    var map = document.querySelector('.gxj-map'), svg = map && map.querySelector('.gxj-svg'); if (!svg || svg.querySelector('.map3')) return; var L = still(svg), me = ++turn; if (!L.length) return;
+    var m = svg.getScreenCTM(), r = map.getBoundingClientRect(), vb = svg.viewBox.baseVal, tall = map.classList.contains('tall'), x0 = (r.left - m.e) / m.a, x1 = (r.right - m.e) / m.a, y0 = tall ? 0 : (r.top - m.f) / m.d, y1 = tall ? vb.height : (r.bottom - m.f) / m.d;
+    var k = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1)) * m.a; if (!tall) k = Math.min(k, 2600 / (x1 - x0));
+    var road = svg.querySelector('.gxj-road'), css = function (e, f) { var q = getComputedStyle(e); return '<path d="' + e.getAttribute('d') + '" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="' + (f || q.stroke) + '" stroke-width="' + q.strokeWidth + '"' + (q.strokeDasharray !== 'none' ? ' stroke-dasharray="' + q.strokeDasharray + '"' : '') + '/>'; };
+    var S = new XMLSerializer(), tag = L.map(function (e) { return e === road ? [].map.call(e.children, function (c) { return css(c); }).join('') : S.serializeToString(e); }), key = [tag.join('').length, tag[tag.indexOf(tag[tag.length - 1])].length, road && road.innerHTML, x0, x1, y0, y1, k].join('|');
+    if (kept && kept.key === key) return lay(svg, L, kept.P);
+    var n = 0, up = L.map(function (e) { if (e === road) return [].map.call(e.children, function (c, i) { return css(c, ['#5a5a5a', '#4a4a4a', '#747474'][Math.min(2, i)]); }).join(''); if (e.tagName !== 'g') return ''; return '<g filter="url(#h3' + n++ % 3 + ')">' + S.serializeToString(e) + '</g>'; }).join('');
+    var step = 1300, M = 48, jobs = [], y; for (y = y0; y < y1 - 1; y += step) jobs.push([x0, y, x1 - x0, Math.min(step, y1 - y)]);
+    var R = null, P = [], done = Promise.resolve();
+    jobs.forEach(function (b) { done = done.then(function () { if (me !== turn) throw 0; var w = Math.round((b[2] + 2 * M) * k), h = Math.round((b[3] + 2 * M) * k), head = '<svg xmlns="' + NS + '" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + w + '" height="' + h + '" viewBox="' + [b[0] - M, b[1] - M, b[2] + 2 * M, b[3] + 2 * M].join(' ') + '">';
+        return Promise.all([raster(head + tag.join('') + '</svg>', w, h), raster(head + FILT + '<rect x="-9999" y="-9999" width="29999" height="29999"/>' + up + '</svg>', w, h)]).then(function (c) {
+          if (!R) R = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); R.outputColorSpace = THREE.LinearSRGBColorSpace; R.setPixelRatio(1); var o = lit(R, c[0], c[1], 30 * k, .4), q = document.createElement('canvas'), z = Math.round(M * k); q.width = w - 2 * z; q.height = h - 2 * z; q.getContext('2d').drawImage(o, -z, -z);
+          return new Promise(function (ok) { q.toBlob(function (f) { P.push({ src: URL.createObjectURL(f), box: [b[0], b[1], b[2], b[3] + .4] }); ok(); }, 'image/webp', .93); }); }); }); });
+    done.then(function () { if (me !== turn || !svg.isConnected) return P.forEach(function (p) { URL.revokeObjectURL(p.src); }); if (kept) kept.P.forEach(function (p) { URL.revokeObjectURL(p.src); }); kept = { key: key, P: P }; lay(svg, L, P); }).catch(function (e) { if (e) console.warn('map stays drawn:', e); }).then(function () { if (R) { R.dispose(); R.forceContextLoss(); } });
+  }
+  if (!window.GXJ || !window.THREE) return; var map0 = GXJ.map; GXJ.map = function () { var r = map0.apply(this, arguments); try { raise(); } catch (e) { console.warn('map stays drawn:', e); } return r; };
+  if (document.querySelector('.gxj-map')) raise();
 })();

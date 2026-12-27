@@ -18,13 +18,13 @@ html.ws3 #bf .bf-row.dim{opacity:1}html.ws3 #bf .bf-row.dim .bf-rack{background:
 html.ws3 #bf .bf-floor{margin-top:15px;background:none}html.ws3 #bf .bf-fll{color:#fff3dc;text-shadow:0 1px 2px #2a170b,0 0 6px #2a170b}
 html.ws3 #bf .bf-floor.ok .bf-fl{box-shadow:0 0 0 2.5px #ff9a76}
 html.ws3 #bf .bf-floor .bf-c>span{background:none}
-html.ws3 #bf .bf-c em{color:#0f4f23!important;text-shadow:none;inset:18%;background:#fffdf4;border-radius:7px;box-shadow:0 1px 3px rgba(40,20,0,.45)}html.ws3 #bf .bf-c em.soon{opacity:1}
+html.ws3 #bf .bf-c em{color:#0f4f23!important;text-shadow:none;inset:auto -5px 0 auto;min-width:22px;height:19px;font-size:14px!important;line-height:19px;background:#fffdf4;border-radius:7px;box-shadow:0 1px 3px rgba(40,20,0,.45)}html.ws3.bf-wide #bf .bf-c em{min-width:30px;height:25px;font-size:18px!important}html.ws3 #bf .bf-c em.soon{opacity:1}
 html.ws3 #bf .bf-c.tgt2{box-shadow:inset 0 0 0 3px #2f8a4a}
 html.ws3 #bf .bf-riv{background:none;box-shadow:none}html.ws3 #bf .bf-riv .rv-bd{background:none;box-shadow:none}
 html.ws3 #bf .bf-pl{top:0!important;bottom:auto!important;margin-top:-17px!important}
 html.ws3 #bf .rv-hd,html.ws3 #bf .rv-say{background:rgba(10,20,50,.86);padding:2px 8px}html.ws3 #bf .rv-hd{justify-self:start;border-radius:9px 9px 0 0;box-sizing:border-box}html.ws3 #bf .rv-say{border-radius:0 9px 9px 9px;justify-self:start;padding-bottom:5px}html.ws3.bf-wide #bf .rv-hd,html.ws3.bf-wide #bf .rv-say{padding:7px 12px;border-radius:10px}html.ws3 #bf .rv-row.need{background:rgba(255,196,40,.3)}
 html.ws3.bf-wide #bf .bf-bd.wsc{font-size:16px}html.ws3 #bf .bf-sayw:not(:has(.bf-did)):not(:has(svg)):has(>.bf-say>span:empty){visibility:hidden}html.ws3 #bf .bf-drag{filter:none}html.ws3 #bf .bf-drag .bf-t{visibility:hidden}html.ws3 #bf .bf-drag b{position:relative;z-index:1;transform:translate(calc(var(--cs)*1.2),calc(var(--cs)*-.9))}html.ws3 #bf .bf-dov .bf-rack{outline:none;box-shadow:0 0 0 4px #ffe36b,0 0 22px 6px rgba(255,214,90,.9)}
-html.ws3 #bf .bf-bd.wsc{padding:0 7px;font-size:13px;white-space:nowrap}html.ws3 #bf .bf-bd.wsr{left:0;padding:0 5px}
+html.ws3 #bf .bf-bd.wsc{padding:0 7px;font-size:13px;white-space:nowrap}html.ws3 #bf .bf-bd.wsr{left:0;padding:0 5px}html.ws3 #bf .bf-bd.wsc>b{display:inline-block;margin:0 6px 0 -7px;padding:0 7px;border-radius:12px;background:#2f8a4a;font-weight:900}html.ws3 #bf .bf-bd.wsc.wsr>b{margin:0 4px 0 -5px;padding:0 5px}
 html.ws3 #bf .rv-src{animation:none}`;
 const wsBusyPage=()=>BF.busy||BF.q.length>0;
 const wsSun=6,wsRnd=rng(77);   // its own dice: the game's are never touched
@@ -47,9 +47,10 @@ function wsOn(){if(WS3.on||!BF.root)return;let r;const cv=document.createElement
     S.ghost.push(wsInst(S,tg,[new THREE.MeshBasicMaterial({map:t.map,transparent:true,opacity:.8,depthWrite:false}),new THREE.MeshBasicMaterial({color:TRIM[k],transparent:true,opacity:.35,depthWrite:false})],24,false))}
   S.held=wsInst(S,tg,new THREE.MeshBasicMaterial({color:0xffe14d,side:THREE.BackSide}),20,false);S.held.receiveShadow=false;
   // the sun token: a brass medal with the owner's picture
-  const dg=new THREE.CylinderGeometry(.5,.5,.14,40);dg.translate(0,.07,0);S.geo.push(dg);const brass=new THREE.MeshStandardMaterial({color:0xd99a35,metalness:.55,roughness:.3}),st=S.im.sun?wsTex(S,S.im.sun,true):null;if(st){st.center.set(.5,.5);st.rotation=0}
-  S.sunT=wsInst(S,dg,[brass,st?new THREE.MeshStandardMaterial({map:st,color:0xffffff,metalness:.1,roughness:.32}):brass,brass],4,true);
-  const pg=wsPlateGeo();S.geo.push(pg);const pm=i=>new THREE.MeshStandardMaterial(i?{map:wsTex(S,i,true),roughness:.26,envMapIntensity:.8}:{color:0xc0673f,roughness:.3});S.full=wsInst(S,pg,pm(S.im.empty),10,true);S.bare=S.full;
+  const dg=new THREE.CylinderGeometry(.5,.5,.14,40);dg.translate(0,.07,0);S.geo.push(dg);const brass=new THREE.MeshStandardMaterial({color:0xffc53a,metalness:.25,roughness:.3,emissive:0x8a5200}),st=S.im.sun?wsTex(S,S.im.sun,true):null;if(st){st.center.set(.5,.5);st.rotation=0}
+  S.sunT=wsInst(S,dg,[brass,st?new THREE.MeshStandardMaterial({map:st,emissiveMap:st,emissive:0xffb040,emissiveIntensity:.6,roughness:.32}):brass,brass],4,true);
+  const pg=wsPlateGeo();S.geo.push(pg);const pm=i=>new THREE.MeshStandardMaterial(i?{map:wsTex(S,i,true),roughness:.26,envMapIntensity:.8}:{color:0xc0673f,roughness:.3});S.full=wsInst(S,pg,pm(S.im.empty),10,true);S.bare=wsInst(S,pg,Object.assign(pm(S.im.empty),{transparent:true,opacity:.36,depthWrite:false}),10,false);
+  S.halo=wsInst(S,new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffc21f}),1,false);S.halo.receiveShadow=false;
   const rg=new THREE.RingGeometry(1.0,1.09,64);rg.rotateX(-Math.PI/2);S.geo.push(rg);S.ring=wsInst(S,rg,new THREE.MeshBasicMaterial({transparent:true,opacity:.96}),10,false);S.ring.receiveShadow=false;
   const cg=new THREE.TetrahedronGeometry(1);S.geo.push(cg);S.chips=wsInst(S,cg,new THREE.MeshStandardMaterial({roughness:.7}),40,true);
   BF.root.insertBefore(cv,BF.root.firstChild);document.documentElement.classList.add('ws3');
@@ -78,28 +79,29 @@ function wsRoom(){const S=WS3.S,W=S.cv.clientWidth,H=S.cv.clientHeight,me=BF.me,
   // the front edge of the bench lies just under my board; below it, far down, the stone floor
   const eY=side?H+60:A.y+A.h+2;S.floor=side?{p:new THREE.Vector3(0,2,0),a:0}:{p:new THREE.Vector3(0,-WSK.DROP,0),a:0};
   const R={x:-60,y:-40,w:W+120,h:eY+40};const setT=()=>{const t=S.tableT,i=t&&t.image;return (x,y)=>{if(!i)return [x/W,1-y/H];const s=Math.max(W/i.width,H/i.height);return [.5+(x-W/2)/(i.width*s),.5-(y-H/2)/(i.height*s)]}};
-  const lay=()=>{if(WS3.S!==S)return;const o=room.getObjectByName('bench');if(o){room.remove(o);o.geometry.dispose();o.material.dispose()}add(wsDrape(S,R,bench,4,24,setT()),S.tableT?{map:S.tableT,roughness:.8}:{color:0xe2c8a4},true,'bench').material.shadowSide=THREE.DoubleSide;WS3.dirty=true;wsWake()};
+  const lay=()=>{if(WS3.S!==S)return;const o=room.getObjectByName('bench');if(o){room.remove(o);o.geometry.dispose();o.material.dispose()}const g=wsDrape(S,R,bench,48,32,setT()),wide=document.documentElement.classList.contains('bf-wide');if(wide)wsShade(g,R,48,32,[wsBox(BF.tbl),m,RB]);add(g,Object.assign({vertexColors:wide},S.tableT?{map:S.tableT,roughness:.8}:{color:0xe2c8a4}),true,'bench').material.shadowSide=THREE.DoubleSide;WS3.dirty=true;wsWake()};
   lay();if(table&&table!==S.tableU){S.tableU=table;wsPic(table).then(i=>{if(!i||WS3.S!==S)return;if(S.tableT)S.tableT.dispose();S.tableT=wsTex(S,i,true);S.tableT.wrapS=S.tableT.wrapT=THREE.MirroredRepeatWrapping;lay()})}
   const pc=i=>'#'+new THREE.Color(PCOL[i]).lerp(new THREE.Color('#7a4a24'),.35).getHexString();
-  add(wsDrape(S,A,S.board,14,10,null,'solid'),{map:wsTex(S,wsPaintPanel(S,{r:A,k:2,cells:cells(me).filter(b=>b.t!=='x'),pc:pc(bfFocus()),frame:4,print:.4}),true)},true);
+  add(wsDrape(S,A,S.board,14,10,null,'solid'),{map:wsTex(S,wsPaintPanel(S,{r:A,k:2,cells:cells(me).filter(b=>b.t!=='x'),pc:pc(bfFocus()),frame:4,print:.5}),true)},true);
   if(RB)add(wsDrape(S,RB,S.rival,8,6,null,'solid'),{map:wsTex(S,wsPaintPanel(S,{r:RB,k:2.5,cells:cells(BF.rvp),pc:pc(rvSeat()),frame:2.5,print:.5}),true)},true);
-  const F=side?{x:fb.x-4,y:fb.y-3,w:fb.w+8,h:fb.h+6}:{x:-60,y:eY-30,w:W+120,h:H-eY+90};add(wsDrape(S,F,S.floor,2,2),{map:wsTex(S,wsPaintFloor(S,{r:F,k:Math.min(2,3000/F.w),s:fb.h,cells:cells(me).filter(b=>b.t==='x')}),true)},false);{const m=room.children[room.children.length-1].material;m.emissive=new THREE.Color(.34,.34,.34);m.emissiveMap=m.map}
+  const wide=document.documentElement.classList.contains('bf-wide'),F=side?{x:fb.x-4,y:fb.y-3,w:fb.w+8,h:fb.h+6}:{x:-60,y:eY-30,w:W+120,h:H-eY+90};const fg=wsDrape(S,F,S.floor,48,6);if(wide)wsShade(fg,F,48,6,[fb]);add(fg,{vertexColors:wide,map:wsTex(S,wsPaintFloor(S,{r:F,k:Math.min(2,3000/F.w),s:fb.h,cells:cells(me).filter(b=>b.t==='x')}),true)},false);{const m=room.children[room.children.length-1].material;m.emissive=new THREE.Color(.34,.34,.34);m.emissiveMap=m.map}
   if(!side){const l=wsHit(S,-60,eY,bench),q=wsHit(S,W+60,eY,bench),g=new THREE.BoxGeometry(q.x-l.x,15,8);g.translate((l.x+q.x)/2,-7.5,l.z);add(g,{color:0x9a6234,roughness:.5},true)}
   // the tray in the middle: the owner's inlaid wood in a rim
-  {const c=mkCanvas(420,300),x=c.getContext('2d');x.fillStyle='#8a5526';x.fillRect(0,0,420,300);const im=S.im.tray;if(im)x.drawImage(im,140,98,360,188,16,16,388,268);x.fillStyle='rgba(94,54,22,.42)';x.fillRect(16,16,388,268);x.strokeStyle='rgba(50,26,8,.75)';x.lineWidth=5;x.strokeRect(18,18,384,264);
+  {const c=mkCanvas(420,300),x=c.getContext('2d');x.fillStyle='#8a5526';x.fillRect(0,0,420,300);const im=S.im.tray;if(im)x.drawImage(im,140,98,360,188,16,16,388,268);x.fillStyle='rgba(56,112,130,.88)';x.fillRect(16,16,388,268);x.strokeStyle='rgba(216,241,242,.4)';x.lineWidth=4;x.setLineDash([16,11]);x.strokeRect(40,40,340,220);
     const up={p:new THREE.Vector3(0,6,0),a:0},cy=pool.y+pool.h/2,cx=pool.x+pool.w/2,a={x:wsHit(S,pool.x+2,cy,up).x,z:wsHit(S,cx,pool.y,up).z},b={x:wsHit(S,pool.x+pool.w-2,cy,up).x,z:wsHit(S,cx,pool.y+pool.h,up).z},e=wsUnit(S,wsHit(S,cx,cy,up))*5;
     const bed=new THREE.PlaneGeometry(b.x-a.x,b.z-a.z);bed.rotateX(-Math.PI/2);bed.translate((a.x+b.x)/2,5,(a.z+b.z)/2);add(bed,{map:wsTex(S,c,true),roughness:.5});for(const [w,d,x0,z0] of [[b.x-a.x+e,e,(a.x+b.x)/2,a.z],[b.x-a.x+e,e,(a.x+b.x)/2,b.z],[e,b.z-a.z,a.x,(a.z+b.z)/2],[e,b.z-a.z,b.x,(a.z+b.z)/2]]){const g=new THREE.BoxGeometry(w,12,d);g.translate(x0,6,z0);add(g,{color:0xa8692f,roughness:.45},true)}}
+  {const g=pool.w*.045,q=[[pool.x-g,pool.y+pool.h/2],[pool.x+pool.w+g,pool.y+pool.h/2],[pool.x+pool.w/2,pool.y-g],[pool.x+pool.w/2,pool.y+pool.h+g]].map(p=>wsHit(S,p[0],p[1],bench));S.trayB={x:(q[0].x+q[1].x)/2,z:(q[2].z+q[3].z)/2,w:q[1].x-q[0].x,d:q[3].z-q[2].z+16}}
   S.plates=ks.map(({b})=>{const p=wsHit(S,b.x+b.w/2,b.y+b.h/2,bench);return {p,r:b.w*.56*wsUnit(S,p)}});
   // sunlight from the window at the back left; it must reach every corner of the picture
-  const L=Math.max(W,H*1.25),sun=S.sun,sc=sun.shadow.camera;sun.position.set(-.62*L,1.0*L,-.5*L);sun.target.position.set(0,0,0);const h=Math.max(W,H*1.3)*.6;sc.left=-h;sc.right=h;sc.top=h*.95;sc.bottom=-h*.95;sc.near=L*.3;sc.far=L*2.4;sc.updateProjectionMatrix();
-  if(S.leaf){S.scene.remove(S.leaf);S.leaf.geometry.dispose();S.leaf.material.dispose();S.leaf=null}
-  if(document.documentElement.classList.contains('bf-wide'))wsFrameShade(S,W,H);return true}
-// the window frame: its shadow lies left and right of the pieces, so the middle of the bench stands in the sun
-function wsFrameShade(S,W,H){const P=[],I=[],d=S.sun.position.clone().normalize();const bar=(x0,x1)=>{const i=P.length/3;for(const [x,y] of [[x0,-60],[x1,-60],[x1-W*.05,H+60],[x0-W*.05,H+60]]){const p=wsHit(S,x,y,S.bench).addScaledVector(d,700);P.push(p.x,p.y,p.z)}I.push(i,i+1,i+2,i,i+2,i+3)};
-  bar(-W*.4,W*.07);bar(W*.175,W*.19);bar(W*.845,W*.86);bar(W*.97,W*1.4);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);const q=S.leaf=new THREE.Mesh(g,new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:THREE.DoubleSide}));q.castShadow=true;q.frustumCulled=false;S.scene.add(q)}
+  const L=Math.max(W,H*1.25),sun=S.sun,sc=sun.shadow.camera;sun.position.set(-.62*L,1.0*L,-.5*L);sun.target.position.set(0,0,0);const h=Math.max(W,H*1.3)*(wide?.75:.6);sc.left=-h;sc.right=h;sc.top=h*.95;sc.bottom=-h*.95;sc.near=L*.3;sc.far=L*2.4;sc.updateProjectionMatrix();
+  return true}
+// on a wide screen only the place where we play stands in the sun; pots and brushes round it lie in calm shade, as in today's view
+function wsShade(g,R,nx,ny,B){const c=[],b=B.filter(Boolean);
+  for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const x=R.x+R.w*i/nx,y=R.y+R.h*j/ny,d=Math.min(...b.map(q=>Math.hypot(Math.max(q.x-x,0,x-q.x-q.w),Math.max(q.y-y,0,y-q.y-q.h)))),u=Math.min(1,Math.max(0,(d-14)/130)),k=u*u*(3-2*u);c.push(1-.76*k,1-.77*k,1-.7*k)}
+  g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return g}
 // where a piece whose page element has the box b must lie: {p,a,s,yaw}
 function wsSpot(b,key,want){const S=WS3.S,cx=b.x+b.w/2,cy=b.y+b.h/2,h=wsHash(key.length*3+key.charCodeAt(0),+(key.match(/\d+/g)||[0]).join('')+1);
-  if(key[0]==='f'&&S.plates){const i=+key.slice(1).split('_')[0],K=S.plates[S.kEls.findIndex(k=>+k.e.dataset.bfsrc===i)];if(K){const kb=S.kEls.find(k=>+k.e.dataset.bfsrc===i).b,u=wsUnit(S,K.p),n=(G.fac[i]||[]).length>4||(BF.disp.fac[i]||[]).length>4,f=n?1.02:.86;const s=Math.min(want*(n?1:1.08),K.r*.66/1.1)*u/ u;
+  if(key[0]==='f'&&S.plates){const i=+key.slice(1).split('_')[0],K=S.plates[S.kEls.findIndex(k=>+k.e.dataset.bfsrc===i)];if(K){const kb=S.kEls.find(k=>+k.e.dataset.bfsrc===i).b,u=wsUnit(S,K.p),n=(G.fac[i]||[]).length>4||(BF.disp.fac[i]||[]).length>4,f=n?1.02:Math.max(.86,.65*want/Math.max(1,Math.abs(cx-kb.x-kb.w/2)));const s=Math.min(want*(n?1:1.08),K.r*.66/1.1)*u/ u;
       return {p:new THREE.Vector3(K.p.x+(cx-kb.x-kb.w/2)*f*u,K.r*.062,K.p.z+(cy-kb.y-kb.h/2)*f*u),a:0,s:s*u,yaw:(h-.5)*.2}}}
   const at=(pl,y,k,yaw)=>{const p=wsHit(S,cx,cy,pl),s=want*k*wsUnit(S,p);p.addScaledVector(wsNormal(pl.a),y*s);return {p,a:pl.a,s,yaw}};
   const inR=(r,g)=>r&&cx>r.x-g&&cx<r.x+r.w+g&&cy>r.y-g&&cy<r.y+r.h+g;
@@ -128,7 +130,7 @@ function wsCost(ghosts){const hp=!BF.busy&&me(),sel=hp&&G.phase==='offer'&&UI.se
   // the line over the board says the price of the place under my finger
   const say=BF.hint.querySelector('.bf-say>span:last-child');if(say&&BF.dg&&BF.dg.on){if(say.dataset.w==null)say.dataset.w=say.textContent;let t=say.dataset.w;if(dg>=0){const m=ms.find(m=>m.line===dg);if(!m)t=`Rack ${dg+1} can't take these`;else{try{const X=phNow(m,hp.i),c=X.tp?`${X.n} break${X.n>1?'':'s'} ${String(X.tp).replace('-','−')}`:X.pv.full?'full, none break':'none break';t=(dg<5?`Rack ${dg+1}: `:'Floor: ')+c}catch(e){}}}if(say.textContent!==t)say.textContent=t}
   for(const m of ms){let X;try{X=phNow(m,hp.i)}catch(e){continue}const row=BF.me.querySelector(`[data-bfrow="${m.line}"]`);if(!row)continue;
-    if(m.line<5&&X.tp){const b=row.querySelector('.bf-bd:not(.rec)');if(b&&!b.classList.contains('wsc')){b.className='bf-bd bad wsc'+(m.line>2?' wsr':'');b.textContent=(m.line<(document.documentElement.classList.contains('bf-wide')?3:2)?`${X.n} break${X.n>1?'':'s'} `:'')+String(X.tp).replace('-','−')}
+    if(m.line<5&&X.tp){const b=row.querySelector('.bf-bd:not(.rec)');if(b&&!b.classList.contains('wsc')){b.className='bf-bd bad wsc'+(m.line>2?' wsr':'');b.innerHTML=(X.pv.full&&X.pv.pts?`<b>+${X.pv.pts}</b>`:'')+(m.line<(document.documentElement.classList.contains('bf-wide')?3:X.pv.full&&X.pv.pts?1:2)?`${X.n} break${X.n>1?'':'s'} `:'')+String(X.tp).replace('-','−')}
       const t=row.querySelector('.bf-c.tgt');if(t&&!t.querySelector('em')&&X.pv.pts)t.insertAdjacentHTML('beforeend',`<em>+${X.pv.pts}</em>`)}
     if(m.line===show)for(const g of X.pv.ghost)if(g.sl[0]==='x'&&g.k<6){const e=BF.me.querySelector(`[data-s="${g.sl}"]`);if(e){const b=wsBox(e);ghosts.push({c:g.k,sp:wsSpot(b,g.sl,b.w)})}}}}
 // ---------- a tile on its way ----------
@@ -170,14 +172,15 @@ function wsStep(dt){const S=WS3.S,fast=BF.fast?4:1;let busy=false;const drag=BF.
   WS3.objs=WS3.objs.filter(o=>!o.dead);for(const c of WS3.ps){c.t+=dt;c.v.y-=dt*620*S.H/724;c.p.addScaledVector(c.v,dt);if(c.p.y<c.y+c.s*.5){c.p.y=c.y+c.s*.5;c.v.multiplyScalar(.35);c.v.y=Math.abs(c.v.y)}}WS3.ps=WS3.ps.filter(c=>c.t<.75);return busy||WS3.ps.length>0}
 const wsTmp={};
 function wsDraw(){const S=WS3.S,V=wsTmp.M?wsTmp:Object.assign(wsTmp,{M:new THREE.Matrix4(),Q:new THREE.Quaternion(),Y:new THREE.Quaternion(),v:new THREE.Vector3(),s:new THREE.Vector3(),X:new THREE.Vector3(1,0,0),U:new THREE.Vector3(0,1,0),c:new THREE.Color()});
-  const all=[...S.tile,...S.brk,...S.ghost,S.sunT,S.full,S.ring,S.chips,S.held];for(const m of all)m.count=0;
+  const all=[...S.tile,...S.brk,...S.ghost,S.sunT,S.full,S.bare,S.halo,S.ring,S.chips,S.held];for(const m of all)m.count=0;
   const put=(m,p,ax,yaw,s,sy,col)=>{V.Q.setFromAxisAngle(V.X,ax);V.Q.multiply(V.Y.setFromAxisAngle(V.U,yaw));V.M.compose(p,V.Q,V.s.set(s,sy==null?s:sy,s));const i=m.count++;m.setMatrixAt(i,V.M);m.setColorAt(i,col)};
   const inHand=!S.bareTable&&BF.dg&&BF.dg.g&&BF.dg.g.querySelector('.wshand');
   for(const o of WS3.objs){if(o.wait>0||inHand&&o.up)continue;const w=o.k<1?o.k:1;V.v.copy(o.p);if(o.h)V.v.addScaledVector(wsNormal(o.a+.35),o.h*o.s);V.c.setScalar(o.dim==null?1:o.dim);
-    const m=o.c===wsSun?S.sunT:(o.broken&&!o.fly?S.brk:S.tile)[o.c];put(m,V.v,o.a+o.tip,o.yaw,o.s*w,o.s*w*(o.k>1?o.k:1),V.c);if(o.up&&!o.fly&&o.c!==wsSun){V.c.setScalar(1);V.v.addScaledVector(wsNormal(o.a+o.tip),-o.s*.05);put(S.held,V.v,o.a+o.tip,o.yaw,o.s*1.17,o.s*1.35,V.c)}}
+    const m=o.c===wsSun?S.sunT:(o.broken&&!o.fly?S.brk:S.tile)[o.c];put(m,V.v,o.a+o.tip,o.yaw,o.s*w,o.s*w*(o.k>1?o.k:1),V.c);if(o.c===wsSun&&o.key==='sun'&&!o.fly&&!o.out){V.c.setHex(0xfff3b8);put(S.ring,V.v.set(o.p.x,o.p.y+o.s*.1,o.p.z),0,0,o.s*.5,null,V.c)}if(o.up&&!o.fly&&o.c!==wsSun){V.c.setScalar(1);V.v.addScaledVector(wsNormal(o.a+o.tip),-o.s*.05);put(S.held,V.v,o.a+o.tip,o.yaw,o.s*1.17,o.s*1.35,V.c)}}
   for(const g of S.gh||[]){V.c.setScalar(1);if(g.c<6)put(S.ghost[g.c],V.v.copy(g.sp.p),g.sp.a,g.sp.yaw,g.sp.s*.86,g.sp.s*.5,V.c)}
-  if(!S.bareTable)S.kEls.forEach(({e},i)=>{const K=S.plates[i],n=+e.dataset.bfsrc,empty=!(BF.disp.fac[n]||[]).length,cl=e.classList;V.c.setScalar(empty?.62:1);if(cl.contains('k-gold'))V.c.multiply(wsTmp.g||(wsTmp.g=new THREE.Color(1.25,1.0,.55)));put(S.full,K.p,0,n*1.3,K.r,null,V.c);
-    const can=cl.contains('can')||cl.contains('shto'),kind=cl.contains('k-share')?0x35b8ac:cl.contains('k-keep')?0x6b6d73:0;if((can&&!cl.contains('allno'))||kind){V.c.setHex(cl.contains('shto')?0xfff0a0:can&&!kind?0xffc21f:kind);put(S.ring,V.v.set(K.p.x,2.5,K.p.z),0,0,K.r,null,V.c)}});
+  if(!S.bareTable)S.kEls.forEach(({e},i)=>{const K=S.plates[i],n=+e.dataset.bfsrc,empty=!(BF.disp.fac[n]||[]).length,cl=e.classList;V.c.setScalar(1);if(cl.contains('k-gold'))V.c.multiply(wsTmp.g||(wsTmp.g=new THREE.Color(1.25,1.0,.55)));put(empty?S.bare:S.full,K.p,0,n*1.3,K.r,null,V.c);
+    const can=cl.contains('can')||cl.contains('shto'),kind=empty?0:cl.contains('k-share')?0x35b8ac:cl.contains('k-keep')?0x6b6d73:0;if((can&&!cl.contains('allno'))||kind){V.c.setHex(cl.contains('shto')?0xfff0a0:can&&!kind?0xffc21f:kind);put(S.ring,V.v.set(K.p.x,2.5,K.p.z),0,0,K.r,null,V.c)}});
+  if(!S.bareTable&&S.trayB&&BF.tbl.querySelector('.bf-pool.can')){const t=S.trayB;V.M.compose(V.v.set(t.x,1.5,t.z),V.Q.identity(),V.s.set(t.w,1,t.d));S.halo.setMatrixAt(0,V.M);S.halo.setColorAt(0,V.c.setScalar(1));S.halo.count=1}
   for(const c of WS3.ps)put(S.chips,c.p,c.r+c.t*9,c.r,c.s*Math.min(1,(.75-c.t)*5),null,c.c);
   for(const m of all){m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;m.visible=m.count>0}
   S.r.info.reset();S.r.render(S.scene,S.cam)}
@@ -192,11 +195,11 @@ WS3.info=()=>{const S=WS3.S;return S?{calls:S.r.info.render.calls,tris:S.r.info.
  bfDrop=function(c,from,o){if(!WS3.on||!from||!ANIM)return d0.apply(this,arguments);const ob=wsClaim(c,from);ob.up=false;ob.out={t:-bfD((o&&o.delay)||0)/1000,kind:'fade',hop:1};wsWake();return new Promise(k=>setTimeout(k,bfD(((o&&o.delay)||0)+260)))};
  bfFlip=function(){if(!WS3.on)return p0.apply(this,arguments)};
  const wide=()=>WS3.on&&document.documentElement.classList.contains('bf-wide')&&innerHeight>900;
- bfSizes=function(){z0.apply(this,arguments);if(!wide())return;BF.cs=64;BF.root.style.setProperty('--cs','64px');BF.root.style.setProperty('--rc','40px');BF.root.style.setProperty('--th','320px');BF.th=BF.tbl.clientHeight||320;BF.tw=BF.tbl.clientWidth||BF.tw};
+ bfSizes=function(){z0.apply(this,arguments);if(!wide())return;BF.cs=64;BF.root.style.setProperty('--cs','64px');BF.root.style.setProperty('--rc','52px');BF.root.style.setProperty('--th','320px');BF.th=BF.tbl.clientHeight||320;BF.tw=BF.tbl.clientWidth||BF.tw};
  bfRing=function(W,H,n){if(!wide())return r0.apply(this,arguments);const k=1.1,R=r0(W/k,H/k,n);R.K.forEach(p=>{p.x*=k;p.y*=k});for(const a of ['ks','cx','cy','pw','ph','gr'])R[a]*=k;return R};
  document.addEventListener('pointermove',e=>{if(!WS3.on)return;WS3.drag={x:e.clientX,y:e.clientY};if(BF.dg&&BF.dg.on){WS3.dirty=true;if(WS3.S.A){if(!BF.dg.g.querySelector('.wshand')){wsSync();wsSprite(BF.dg.g)}}wsWake();return}
    if(e.pointerType!=='touch'&&UI.sel){const r=e.target.closest&&e.target.closest('.bf-me [data-bfrow]'),v=r?+r.dataset.bfrow:-1;if(v!==WS3.over){WS3.over=v;WS3.dirty=true;wsWake()}}});
  addEventListener('resize',()=>{WS3.dirty=true;wsWake()});addEventListener('pagehide',()=>wsOff());
  // the workshop opens with a game and closes with it
- const look=()=>{if(WS3.dead)return;const want=!!G&&BF.on&&!BF.root.hidden&&!BF.root.classList.contains('empty')&&document.documentElement.classList.contains('sg-ingame');if(want&&!WS3.on&&!WS3.loading){WS3.loading=true;wsLoad().then(()=>{WS3.loading=false;wsOn()})}};
+ const look=()=>{if(WS3.dead)return;const want=!!G&&BF.on&&!BF.root.hidden&&!BF.root.classList.contains('empty')&&!UI.modal;if(want&&!WS3.on&&!WS3.loading){WS3.loading=true;wsLoad().then(()=>{WS3.loading=false;wsOn()})}};
  const _wr=bfRender;bfRender=function(){const r=_wr.apply(this,arguments);look();return r};look()}
