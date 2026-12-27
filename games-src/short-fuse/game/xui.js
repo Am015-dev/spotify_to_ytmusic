@@ -9,7 +9,7 @@ function xBook(id){const g=UI.started&&G&&!G.over&&$('#start').hidden?G:null,b=X
 function jobList(){const o=[];for(let n=1;n<=66;n++)o.push(n);for(const b of XBOX)if(b.jobs&&xOn(b.id))o.push(...b.jobs);return o}
 function jobStep(n,d){const l=jobList(),i=l.indexOf(n);return i<0?null:l[i+d]||null}
 function xBoxes(){return XBOX.filter(b=>b.jobs&&xOn(b.id)).map(b=>[b.jobs[0],b.jobs[b.jobs.length-1],'Extra: '+b.nm])}
-function xTitle(){const on=XBOX.filter(b=>xOn(b.id)).map(b=>b.lv?b.lv[xGet()[b.id]-1]:b.nm);return on.length?`<p class="xon">With ${on.length} extra${on.length===1?'':'s'}: ${esc(on.join(', '))}${xGet().x5>1&&!ewOK(UI.setup.job)?'. Not in this job: end wires':''}</p>`:'<p class="xon">Base box only.</p>'}
+function xTitle(){const on=XBOX.filter(b=>xOn(b.id)&&(!b.jobs||b.jobs.includes(UI.setup.job))).map(b=>b.lv?b.lv[xGet()[b.id]-1]:b.nm);return on.length?`<p class="xon">With ${on.length} extra${on.length===1?'':'s'}: ${esc(on.join(', '))}${xGet().x5>1&&!ewOK(UI.setup.job)?'. Not in this job: end wires':''}</p>`:`<p class="xon">${XBOX.some(b=>b.jobs&&xOn(b.id))?'This job uses the base box only.':'Base box only.'}</p>`}
 // the boxes are switched on the "Boxes and cards" page (boxpage.js); under More only the kit's level is left, while the kit is on
 function xSwitches(){const b=XBOX.find(q=>q.lv);return xOn(b.id)?`<div class="xsw">${xLevels(b)}</div>`:''}
 function xToggle(id,v){xGet()[id]=+v;lsSet(X_KEY,xGet());sfx('select');renderStart()}
@@ -35,6 +35,11 @@ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest
 function xNow(V){const S=shOf(V);if(!S)return [];const D=SHEETS[S.k],o=[],n=r=>D.cells[r].map(boxName).join(' and ');
   if(S.k==='dialGrid')o.push(`The fuse started at ${S.start}. Full pairs: ${S.t.filter(t=>!t.includes(0)).length} of 13.`,`Burn a step: ${D.fx.map((f,r)=>f>0&&S.t[r].includes(0)?n(r):0).filter(Boolean).join('; ')||'none left'}.`,`Turn it back: ${D.fx.map((f,r)=>f<0&&S.t[r].includes(0)?n(r):0).filter(Boolean).join('; ')||'none left'}.`);
   else{const v=NUMS.concat(['Y']).filter(x=>shOpen(S.k,S,x).length).map(boxName);o.push(`May be cut now: ${v.join(', ')||'nothing'}.`,`Break cups ready: ${S.cups}.`)}return o}
+// ---------- 66: the bunker floor, shown while the crew picks where to go ----------
+function xBunkerMap(V){const q=V.q,b=V.ms&&V.ms.bunker;if(!b||!q||q.who!==V.seat||(q.kind!=='bkMove'&&q.kind!=='bkArrange'))return '';const F=BUNKER.floors[b.f];let h='';
+  for(let r=0;r<4;r++)for(let c=0;c<3;c++){const k=r+','+c,me=b.r===r&&b.c===c,wall=(a,z)=>(F.walls||[]).includes(a+'|'+z);
+    h+=`<span class="${me?'me':''}${wall(k,r+','+(c+1))?' wr':''}${wall(k,(r+1)+','+c)?' wb':''}">${me?'<b>Crew</b>':''}${F.squares[k]||''}</span>`}
+  const s=b.sides;return `<div class="bkmap"><small>${esc(F.name)} · up ${s.U}, right ${s.R}, down ${s.D}, left ${s.L}, action ${b.action}</small><div>${h}</div></div>`}
 // ---------- 71: the hearts, and a couple's years together ----------
 function heartPic(){const u=typeof window!=='undefined'&&window.gxExp&&gxExp('token-heart');return u?`<img alt="" src="${u}" style="width:100%;height:100%;object-fit:contain">`:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.500 2 12 2 8a5.200 5.200 0 0 1 10-2 5.200 5.200 0 0 1 10 2c0 4-3 7.500-10 13z" fill="#e0315a" stroke="#1d1712" stroke-width="2"/></svg>'}
 function xHeart(V,st){const h=V.ms.hearts;return h&&h.at[st.owner]===st.i?`<i class="hrt" title="${st.mine?'Your heart: your partner may point here':'The heart: you may point here'}">${heartPic()}</i>`:''}

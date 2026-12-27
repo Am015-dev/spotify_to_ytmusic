@@ -6,7 +6,7 @@ const STORY={
  // Quick game: a one-line flavour on the brief card, a result line on the end card (voice: dry, warm, a bit smug rival)
  quick:{
   flavour:['A new device is ticking. Cut every wire together before the fuse dies.','Quill left his brass key on this one. Prove him wrong.','The crew has one chance. Talk it through, then cut.'],
-  win:['Quiet room, quiet fuse. Quill will have to try harder.','Every wire cut and not a scorch mark. Brix nods.','Defused together. The crew earned that coffee.'],
+  win:['Quiet room, quiet fuse. Quill will have to try harder.','Every single wire cut. Brix nods.','Defused together. The crew earned that coffee.'],
   lose:['Quill is laughing somewhere. Shake it off and go again.','That one went off. Read the tokens closer next time.','Boom. Brix says: "Everybody breathes. Again."']},
  // the tutorial is the PROLOGUE: Brix teaches on a practice rig Quill left at the shop door
  tut:{

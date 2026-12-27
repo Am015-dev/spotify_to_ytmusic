@@ -7,18 +7,20 @@
   D.MON = {
     rat:     { n: 'Mire Rat', tile: 'dk:hellmouse', cnt: 10, tip: 'Quick and weak. Comes in packs and steals coins.' },
     spider:  { n: 'Loom Spider', tile: 'dk:hatmuncher', cnt: 10, tip: 'Leaps, and every bite poisons. Worse with friends beside you.' },
-    bandit:  { n: 'Saltknife', tile: 'dk:heist', cnt: 6, tip: 'A smuggler: throws from range and leaves traps.' },
+    bandit:  { n: 'Saltknife', tile: 'dk:heist', cnt: 6, tip: 'A smuggler. Its card each round says what it does.' },
     acolyte: { n: 'Ash Acolyte', tile: 'dk:wizard', cnt: 6, tip: 'Burns and curses, close up and from range. Drinks back what it hurts.' },
     hush:    { n: 'Hush', tile: 'dk:cloak', cnt: 10, tip: 'A small floating silence. Slow, poisons from range.' },
     bat:     { n: 'Bell Bat', tile: 'dk:poser', cnt: 10, tip: 'Shrieks from range: every hit muddles.' },
     ooze:    { n: 'Ink Ooze', tile: 'dk:pyramid', cnt: 6, tip: 'Slow and shielded. Spits, and sometimes needs no reach at all.' },
-    ghoul:   { n: 'Chain Ghoul', tile: 'dk:gnawers', cnt: 6, tip: 'Bursts when it falls: 1 damage to everybody next to it.' },
+    ghoul:   { n: 'Chain Ghoul', tile: 'dk:gnawers', cnt: 6, tip: 'Bursts when it falls and hurts everybody next to it.' },
     mother:  { n: 'Rat Mother', tile: 'dk:horde', tint: 'rgba(120,60,30,.35)', cnt: 10, tip: 'Swollen. Bursts when it falls and hurts everybody next to it.' },
     thrall:  { n: 'Tide Thrall', tile: 'dk:stubby', cnt: 4, tip: 'Fast and strong. Uses up every element you leave in the air.' },
     wight:   { n: 'Tallow Wight', tile: 'dk:rattle', cnt: 6, tip: 'A body of old candle wax. Slow, hits hard.' },
     monk:    { n: 'Drowned Monk', tile: 'dk:toads', cnt: 4, tip: 'Hard to hurt, throws brine from range.' },
     ogre:    { n: 'Quarry Ogre', tile: 'dk:troll', cnt: 6, tip: 'Stone skin. Slow, and its big blows cost it blood.' }
   };
+  // a foe's note at a level: the burst number comes from its stat line, so it is never written by hand
+  D.monTip = function (t, L) { var tip = D.MON[t].tip, n = D.monStats(t, L, false).boom, e = D.monStats(t, L, true).boom; return t === 'ghoul' && n ? 'Bursts when it falls: ' + n + ' damage' + (e !== n ? ' (elite ' + e + ')' : '') + ' to everybody next to it.' : tip; };
   // our own maps were drawn with seven more kinds: until the published maps are in, the nearest published kind stands there
   D.MON_AS = { crab: 'ooze', hound: 'rat', mimic: 'ogre', archer: 'bandit', nun: 'acolyte', mole: 'mother', lancer: 'thrall' };
   Object.keys(D.SCEN).forEach(function (id) {

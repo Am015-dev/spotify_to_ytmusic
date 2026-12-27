@@ -51,7 +51,7 @@ function tutRig(){const g=G;g.q=null;g.ag=[];g.wave=null;g.arr=null;
   for(const k in _tutWq)delete _tutWq[k]}
 // the Rogue Wave appears at the start of turn 5 (Cobalt's turn), owned by you, so it first moves (and rolls) at the start of turn 6
 {const _ts=AG.turnStart;AG.turnStart=function(d){_ts(d);const w=TS.wave;if(TS.on&&G&&G.exp.wave&&G.turn===w.at&&!G.wave&&G.mdeck.includes(WAVE_ID)){
-  G.mdeck=G.mdeck.filter(x=>x!==WAVE_ID);G.wave={x:w.x,y:w.y,r:w.r,n:0,owner:TS.me,pt:G.turn};lg(`A Rogue Wave rises at column ${w.x+1}, row ${w.y+1}, heading ${DNAME[w.r]}.`,'big')}}}
+  G.mdeck=G.mdeck.filter(x=>x!==WAVE_ID);G.wave={x:w.x,y:w.y,r:w.r,n:0,owner:TS.me,pt:G.turn};lg(`A Rogue Wave rises at ${squareName(w.x,w.y)}, heading ${DNAME[w.r]}.`,'big')}}}
 // Cobalt's moves: the start mark, then the same unturned tile every turn. Everything else (a question) is left to the normal computer.
 function tutAI(seat){if(!TS.on||!G||seat!==TS.co)return null;
   if(G.q)return null;

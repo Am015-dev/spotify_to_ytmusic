@@ -7,7 +7,10 @@ const SEAT_NAMES=['Amber','Slate','Teal','Coral','Olive'];
 function rnd(n){let t=(G.rng=(G.rng+0x6D2B79F5)|0);t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return Math.floor(((t^t>>>14)>>>0)/4294967296*n)}
 function setSeed(s){DEFSEED=s>>>0;if(G)G.rng=s>>>0}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function lg(t,c){G.logN++;G.log.unshift({t,c:c||'',i:G.logN,turn:G.turn});if(G.log.length>400)G.log.length=400}
+// a player called "You" needs the other verb form (turn headers stay: turnActor reads them)
+const YOU_V={is:'are',has:'have',does:'do',goes:'go',misses:'miss',ticks:'tick',links:'link',takes:'take',puts:'put',moves:'move',places:'place',uses:'use',points:'point',cuts:'cut','solo-cuts':'solo-cut',picks:'pick',reveals:'reveal',accuses:'accuse',says:'say',signs:'sign',calls:'call',flips:'flip',draws:'draw',turns:'turn',tests:'test',passes:'pass',holds:'hold',gives:'give',swaps:'swap',keeps:'keep',hits:'hit',shows:'show',claims:'claim'};
+function youFix(t){return String(t).replace(/\b([Yy]ou) ([a-z-]+)\b/g,(m,y,v)=>YOU_V[v]?y+' '+YOU_V[v]:m).replace(/\bYou's\b/g,'Your').replace(/^(You point .*) and (say|sign)s\b/,'$1 and $2')}
+function lg(t,c){if(c!=='turn')t=youFix(t);G.logN++;G.log.unshift({t,c:c||'',i:G.logN,turn:G.turn});if(G.log.length>400)G.log.length=400}
 const VN=v=>v==='Y'?'yellow':v==='R'?'red':v==='E'?'end-wire':String(v);
 const VK=v=>v==='Y'||v==='E'?v:+v;   // an object key back to a wire value
 const NUMS=[1,2,3,4,5,6,7,8,9,10,11,12];
@@ -329,11 +332,11 @@ function dualMiss(d){const seat=d.seat;const T=d.us.map(u=>findU(u));const owner
   lg(`Miss: none of those is ${d.vals.map(VN).join(' or ')}.`,'bad');
   const silent=conFlag(seat,'silent')||conFlag(owner,'silent');
   let nonRed=T.filter(x=>!isRed(x.sl.id));if(ends.length&&nonRed.length>ends.length)nonRed=nonRed.filter(x=>!isEnd(x));   // an end wire takes no token while another wire can
-  const fin=()=>{if(damper)lg('The Damper holds the fuse still.','good');else advance(steps,'missed cut',{miss:1});if(G.over)return;afterMiss({seat,v:d.v,kind:'dual'});if(!G.q&&!G.over)endAction();else if(!G.over)G.tfx.endAfterQ=1};
+  const fin=()=>{if(damper)lg('The Damper holds the fuse still.','good');else advance(steps,'missed cut',{miss:1});if(G.over){G.over.last={seat,v:d.v};return}afterMiss({seat,v:d.v,kind:'dual'});if(!G.q&&!G.over)endAction();else if(!G.over)G.tfx.endAfterQ=1};
   if(silent||G.tokFam==='none'){fin();return}
   if(nonRed.length>1){ask(owner,'tagPick','Choose which pointed wire gets the info token',nonRed.map(x=>({l:`Tag slot ${x.k+1}`,h:'tagMiss',d:{u:x.sl.u,called:d.v,seat,steps,damper:damper?1:0}})));G.tfx.missFin={steps,damper:damper?1:0,v:d.v};return}
   const x=nonRed[0];putTok(x.s,x.sl,trueTok(x.s,x.sl,d.v));fin()}
-QH.tagMiss=d=>{const f=findU(d.u);putTok(f.s,f.sl,trueTok(f.s,f.sl,d.called));if(d.damper)lg('The Damper holds the fuse still.','good');else advance(d.steps,'missed cut',{miss:1});if(G.over)return;afterMiss({seat:d.seat,v:d.called,kind:'dual'});endAction()};
+QH.tagMiss=d=>{const f=findU(d.u);putTok(f.s,f.sl,trueTok(f.s,f.sl,d.called));if(d.damper)lg('The Damper holds the fuse still.','good');else advance(d.steps,'missed cut',{miss:1});if(G.over){G.over.last={seat:d.seat,v:d.called};return}afterMiss({seat:d.seat,v:d.called,kind:'dual'});endAction()};
 // ---------- solo cut ----------
 function legalSolo(seat,m){if(G.step!=='act'||seat!==G.actor||G.tfx.acted)return 'not your action now';if(conFlag(seat,'noSolo'))return 'restriction: no solo cut';
   const r=canName(seat,m.v,{kind:'solo',m});if(r)return r;const h=heldVals(seat)[m.v]||0;const R=remaining(m.v);

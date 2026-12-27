@@ -34,6 +34,16 @@
     return l;
   };
 
+  // what this adventure does not pay (reward.noXp / noGold), in words; '' when it pays both
+  C.payNote = function (id) { var s = pub(id), R = s && s.reward || {}; return R.noGold && R.noXp ? 'Practice adventure: no win bonus XP, and coins are worth nothing.' : R.noXp ? 'No win bonus XP in this adventure.' : R.noGold ? 'Coins are worth nothing in this adventure.' : ''; };
+  C.payLine = function (id, L) { var s = pub(id), R = s && s.reward || {}; return 'Coins worth ' + (R.noGold ? 0 : D.goldPerCoin(L)) + 'g \u00b7 win bonus ' + (R.noXp ? 0 : D.bonusXp(L)) + ' XP'; };
+
+  // cards of `now` that carry a name already held in `before` with other powers, said in one line ('' when none)
+  C.newVersions = function (before, now) {
+    var n = now.filter(function (id) { var c = D.CARD[id]; return before.indexOf(id) < 0 && before.some(function (o) { return D.CARD[o].n === c.n; }); }).map(function (id) { return D.CARD[id].n; });
+    return n.length ? 'New version' + (n.length > 1 ? 's' : '') + ' of ' + n.join(' and ') + ': same name, other powers. Read ' + (n.length > 1 ? 'them' : 'it') + ' again.' : '';
+  };
+
   // ---------- after an adventure ----------
   var pe = C.perksEarned; C.perksEarned = function (h) { return pe(h) + (h.perk || 0); };
   function give(c, item, first) { var h = [c.party[first || 0]].concat(c.party).filter(function (x) { return x && x.items.indexOf(item) < 0; })[0]; if (h && C.left(c, item) > 0) { h.items.push(item); return h; } return null; }

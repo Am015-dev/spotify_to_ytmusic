@@ -45,7 +45,7 @@ const ico = (n, s, a) => KIT.icon(n, s || 18, a);
 const nameList = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 const plural = (n, w, p) => n + ' ' + (n === 1 ? w : (p || w + 's'));
 const cname = key => D.COLORS[key[0]].name;
-const keyName = key => D.COLORS[key[0]].name + ' ' + key.slice(1);
+const keyName = key => D.COLORS[key[0]].name + ' (' + ({ W: 'white', O: 'orange', G: 'green', B: 'blue', R: 'red', Y: 'yellow', P: 'purple', K: 'black', T: 'teal' })[key[0]] + ') ' + key.slice(1);
 // ---- game helpers
 const humans = () => G ? G.players.map((p, i) => p.ai ? -1 : i).filter(i => i >= 0) : [];
 const hotSeat = () => !!G && !(typeof NET !== 'undefined' && NET.on) && humans().length > 1;

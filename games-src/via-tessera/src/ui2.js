@@ -26,7 +26,7 @@ function renderPrompt() {
   if (G.drop && G.drop.length) { say(me + 'Storehouse full: pick goods'); acts([]); openTake(); return; }
   if (!pd) {
     if (UI.sel == null) { say((me || 'Your turn: ') + 'pick a card'); var why = teamHint(pi) || !me && !window.GXST_LESSON() && G.pl[pi].houses.length === 0 && !UI.lastRecap ? 'Most points wins. Your cards already score ' + VT.score(G, pi).total + '.' : !me && UI.lastRecap; if (why) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(why) + '</small>'); acts([]); showChips(); }
-    else { var c = D.CARDS[p.hand[UI.sel]]; say('Play ' + c.n + ', or pick another', false, cardWhat(c) + '. Scores for ' + godName(c.god)); acts([{ t: 'Play ' + c.n, glow: true, f: function () { playSel(); } }]); var an = answerText(c); if (an) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(an) + '</small>'); }
+    else { var c = D.CARDS[p.hand[UI.sel]]; say('Play ' + c.n + ', or pick another', false, cardWhat(c) + '. Scores for ' + godName(c.god)); acts([{ t: 'Play ' + c.n, glow: true, f: function () { playSel(); } }]); if (c.act === 'dipl' && !VT.copyMoves(G, pi).length) $('#prompt').insertAdjacentHTML('beforeend', '<small>Warning: there is nothing to copy now</small>'); var an = answerText(c); if (an) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(an) + '</small>'); }
     return;
   }
   var h = pd.h;
@@ -85,13 +85,21 @@ function buildWhy(pi) {
   if (p.goods.brick < 1 && near.every(function (c) { return G.city[c].g !== 'brick'; })) return 'Need 1 brick to build';
   return 'Need more goods or coins';
 }
-// what ruling a region would give, before you commit
+// what ruling a region would give, before you commit: only what fits in each storehouse
 function prodPreview(pid) {
-  var pi = VT.sideToAct(G), gains = G.pl.map(function () { return 0; }), st = G.prov[pid];
+  var pi = VT.sideToAct(G), gains = G.pl.map(function () { return 0; }), st = G.prov[pid], flood = D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0, fish = 0, short = [];
   D.CITIES.forEach(function (c) { if (c.p === pid) G.city[c.id].h.forEach(function (o) { gains[o]++; }); });
-  if (G.mk) { var fl = D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0; return 'You +' + fishN(st.f + (G.pm === pi ? 1 : 0)) + (gains[pi] + fl ? ', +' + word(gains[pi] + fl, 'good', 'goods') : '') + G.pl.map(function (q, o) { return o === pi || !gains[o] ? '' : ', ' + q.name + ' +' + gains[o]; }).join(''); }
-  gains[pi] += (st.ash ? 0 : G.pm === pi ? 2 : 1) + (D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0);
-  return 'You +' + gains[pi] + G.pl.map(function (q, o) { return o === pi || (G.np > 2 && !gains[o]) ? '' : ', ' + q.name + ' +' + gains[o]; }).join('') + ' goods';
+  if (G.mk) { var me = G.pl[pi], want = st.f + (G.pm === pi ? 1 : 0); fish = Math.max(0, Math.min(want, 2 * VT.room(me) + (me.fish || 0) % 2)); if (fish < want) short.push(pi); gains[pi] += flood; }
+  else gains[pi] += (st.ash ? 0 : G.pm === pi ? 2 : 1) + flood;
+  var fit = gains.map(function (n, o) {
+    var p = G.pl[o]; if (p.bot) return n;
+    var room = VT.room(p) - (o === pi && G.mk ? Math.ceil(((p.fish || 0) + fish) / 2) - Math.ceil((p.fish || 0) / 2) : 0), k = Math.max(0, Math.min(n, room));
+    if (k < n && short.indexOf(o) < 0) short.push(o); return k;
+  });
+  var full = short.map(function (o) { return o === pi ? 'your storehouse is full' : G.pl[o].name + '’s storehouse is full'; }).join(', ');
+  var rest = G.pl.map(function (q, o) { return o === pi || (!gains[o] && (G.np > 2 || G.mk)) ? '' : ', ' + q.name + ' +' + fit[o]; }).join('');
+  var mine = G.mk ? 'You +' + fishN(fish) + (gains[pi] ? ', +' + word(fit[pi], 'good', 'goods') : '') + rest : 'You +' + fit[pi] + rest + ' goods';
+  return mine + (full ? ' (' + full + ')' : '');
 }
 
 // ---------- taps ----------
@@ -112,7 +120,7 @@ function onMapTap(e) {
   }
   if (pd && pd.h === 'arch-build' && city) { var cid = city.getAttribute('data-c'); if (VT.canBuild(G, pi, cid)) move({ t: 'build', c: cid }); else bump(city); return; }
   if (pd && pd.h === 'start' && city) { var cs = city.getAttribute('data-c'); if (VT.canStart(G, cs)) move({ t: 'begin', c: cs }); else bump(city); return; }
-  if (pd && pd.h === 'pref' && prov) { var p = prov.getAttribute('data-p'); if (G.prov[p].up) { UI.selProv = UI.selProv === p ? null : p; render(); } else bump(prov); return; }
+  if (pd && pd.h === 'pref' && prov) { var p = prov.getAttribute('data-p'); var ok = UI.selProv === p && UI._acts && UI._acts[0]; if (ok && ok.t === 'Produce') ok.f(); else if (G.prov[p].up) { UI.selProv = p; render(); } else bump(prov); return; }
   if (pd && pd.h === 'colo' && city) { var c2 = city.getAttribute('data-c'); var kinds = ['L', 'S'].filter(function (k) { return VT.canPlaceCol(G, pi, c2, k); }); if (!kinds.length) { bump(city); return; } if (kinds.length === 1) move({ t: 'place', c: c2, k: kinds[0] }); else openPlace(c2); return; }
   if (pd && pd.h === 'crew' && city) { if (!crewTap(pi, city.getAttribute('data-c'))) bump(city); return; }
   if (pd && pd.h === 'trib' && (D.M.SAIL || D.M.SEAS) && city) { var hc = city.getAttribute('data-c'), hm = VT.validMoves(G).filter(function (m) { return m.t === 'place' && m.c === hc; }); if (hm.length > 1) openPlace(hc); else if (hm.length) move(hm[0]); else bump(city); return; }
@@ -150,7 +158,7 @@ function gn(g, n) { return g === 'tool' && Math.abs(n) === 1 ? 'tool' : D.GOOD_N
 function lineName(rid) { var r = VT.ROUTE[rid]; return VT.CITY[r.a].n + '–' + VT.CITY[r.b].n; }
 // one plain sentence for a move (call it before the move is made)
 function phrase(m, pi) {
-  var p = G.pl[pi], you = p.name === 'You', who = p.name + ' ', v = function (s) { return who + (you ? s : /(s|x|ch|sh|y)$/.test(s) && s !== 'buy' && s !== 'play' ? s.replace(/y$/, 'i') + 'es' : s + 's'); };
+  var p = G.pl[pi], you = p.name === 'You', who = p.name + ' ', v = function (s) { return who + (you ? s : /(s|x|ch|sh|[^aeiou]y)$/.test(s) ? s.replace(/y$/, 'i') + 'es' : s + 's'); };
   if (m.t === 'play') return v('play') + ' ' + D.CARDS[p.hand[m.i]].n;
   if (D.M.SEAS && (m.t === 'mv' || m.t === 'prize')) return openPhrase(m, v);
   if (m.t === 'mv') return v('move') + ' a ' + (p.cols[m.k].t === 'L' ? 'cart' : 'ship') + ' to the ' + lineName(m.r) + (VT.ROUTE[m.r].t === 'land' ? ' road' : ' sea lane');
@@ -252,6 +260,7 @@ function move(m) {
   else if (UI.mode === 'hot' && VT.sideToAct(G) !== pi) banner(G.pl[VT.sideToAct(G)].name + '’s turn');
 }
 function warnMarket() {
+  if (G.ender >= 0 && G.why && G.phase === 'play' && UI._ended !== G.why) { UI._ended = G.why; UI._warned = 0; UI._warn = G.pl[G.ender].name + ' ' + G.why + ': last turn'; return; }
   var left = G.deck.length + G.disp.filter(function (x) { return x != null; }).length;
   if (left <= 2 && left !== UI._warned && G.phase === 'play') { UI._warned = left; UI._warn = left ? 'Only ' + word(left, 'market card', 'market cards') + ' left before the end' : 'The market is empty: last turn'; }
 }
@@ -283,6 +292,15 @@ document.addEventListener('pointerdown', function (e) {
   if (e.target.closest('#board,#dock')) hurry();
 });
 function caption(t) { UI.cap = t; say(t, true); }
+// one sentence for what a rival did with one kind of action since the last tap
+function groupLine(g) {
+  var n = g.ms.length, who = G.pl[g.pi].name;
+  if (g.k === 'mv' && n > 1) return who + ' moves carts and ships ' + n + ' times';
+  else if (g.k === 'build' && n > 1) return who + ' builds in ' + g.ms.map(function (m) { return VT.CITY[m.c].n; }).join(', ');
+  else if (g.k === 'stall' && n > 1) return who + ' pays at the ' + g.ms.map(function (m) { return D.STALLS[m.s].n.toLowerCase(); }).join(' and ') + ' stalls';
+  else if (g.k === 'buy' && n > 1) return who + ' buys ' + g.cards.join(' and ');
+  return g.line;
+}
 function runAI() {
   if (window.GXR && GXR.isOpen()) { setTimeout(runAI, 400); return; }
   if (!G || G.phase !== 'play') return;
@@ -292,10 +310,7 @@ function runAI() {
   var end = function () { UI.busy = false; UI.cap = ''; UI._aiCard = null; UI.skipR = false; UI._tapw = false; mark(); };
   // one line for the whole group, every stop ringed, then the tap
   var tell = function (p2, f, on) {
-    var g = grp, n = g.ms.length, res = changes(g.before, g.pi, g.k !== 'mv'), line = g.line;
-    if (g.k === 'mv' && n > 1) line = G.pl[g.pi].name + ' moves carts and ships ' + n + ' times';
-    else if (g.k === 'build' && n > 1) line = G.pl[g.pi].name + ' builds in ' + g.ms.map(function (m) { return VT.CITY[m.c].n; }).join(', ');
-    else if (g.k === 'buy' && n > 1) line = G.pl[g.pi].name + ' buys ' + g.cards.join(' and ');
+    var g = grp, n = g.ms.length, res = changes(g.before, g.pi, g.k !== 'mv'), line = groupLine(g);
     grp = null; UI.cap = line + (res ? ': ' + res : ''); render(); mark(g.pts); afterRead(f, on);
   };
   var step = function () {

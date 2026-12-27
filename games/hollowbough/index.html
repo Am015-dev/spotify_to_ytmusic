@@ -1725,6 +1725,15 @@ html:has(#bd.lap:not(.lap-s)) #pc[data-card="goal"]{padding-right:788px}   /* St
 .sppick select{flex:1 1 150px;min-height:44px;font:inherit;font-size:16px;border-radius:10px;border:2px solid #b9a27a;background:#fffaf0;color:#2a1f19;padding:0 8px}
 #bd.pv.tall .tile.m-spider{overflow:visible!important}#bd.pv.tall .m-spider .wmarked{bottom:-14px;line-height:16px}#bd.pv.tall .pv-cell:has(.m-spider){z-index:4}
 
+/* the spider with two people: badge on the card's picture, pass screen as narrow as its words, its start choices as one group, tall trays */
+#bd.pv .pvc-art .wmarked.spweb{bottom:0;top:auto;line-height:18px;padding:0 6px}#bd.pv .mc.spnear.blocked .pvc{opacity:1;filter:grayscale(.7) brightness(.82)}
+#acts.tray.wrap.spup .tchip:not(.tcard):not(.tx):not(.teff){flex:1 1 30%;min-width:0}
+#pc[data-card="pass"] .ph-head,#pc[data-card="pass"] .ph-body{width:min(460px,100%);margin-left:auto;margin-right:auto;box-sizing:border-box}#pc .spsince{margin:2px 0;font-weight:600}
+.spgroup{display:flex;flex-direction:column;gap:8px;border:2px solid #7d57b5;border-radius:16px;padding:10px}
+#bd.pv.tall .mc.spnear .pvc-pts .pvc-w{display:none}#bd.pv.tall .pvc-art .wmarked.spweb{left:1px;transform:none}
+#acts.spup{flex-wrap:wrap;align-content:flex-start;overflow:visible}
+#bd.pv.tall .pvc-art .wmarked.spweb{padding:0 2px;letter-spacing:-.4px}#bd.pv.tall .mc.spnear .pvc-pts{padding:0 3px;min-width:0}
+
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
 #gxr#gxr.gxr{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;margin:0;padding:0;background:rgba(8,10,18,.62);font:400 var(--t)/1.5 "Atkinson Hyperlegible","Exo 2",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--gxr-ink);color-scheme:light;letter-spacing:0;text-align:left;text-transform:none;text-shadow:none;zoom:1;-webkit-user-select:text;user-select:text;cursor:auto;pointer-events:auto;font-variant-numeric:lining-nums}
@@ -11133,6 +11142,7 @@ const seat = () => gs().np < 2 ? 0 : S().tg >= 0 ? S().tg : gs().cur, me = () =>
 const def = X.def, key = X.key, cn = X.cn, BO = [4, 6, 3, 1], JO = [2, 1, 0], RING = [0, 1, 2, 3, 7, 6, 5, 4];   // single basic places, single road places, the way round the meadow
 const goods = () => X.rsum(me().res), act = i => Q.acts[i], find = (l, k) => l.find(x => x.key === k);
 const plot = k => S().plot.includes(k), plan = k => S().plan === k, mood = k => S().mood === k && S().slot >= 0;
+const people = () => gs().players.filter(p => !p.ai).length;
 const say = t => { S().did.push(t[0].toUpperCase() + t.slice(1)); X.lg(Q.short + ': ' + t + '.'); };
 const pts = (n, why) => { if (n > 0) { R().pts += n; say((why ? why + ': ' : '') + 'takes ' + n + (n === 1 ? ' token' : ' tokens')); } };
 const OPEN = ['lantern_rest', 'dovecote_depot'], isOpen = id => OPEN.includes(key(id)) || !!def(id).open || key(id) === 'river_crossing', CAP = id => ['mossgrave_glade', 'quietstone_cloister', 'mist_barrow'].includes(key(id)) ? 2 : 1;
@@ -11188,7 +11198,7 @@ H.spYes = d => { X.use('spider:foil'); if (d.r) me().res[d.r] -= d.num; else X.n
 H.spSay = d => say(d.t);
 // pay one by one to make something smaller: num goes down by 1 for each
 H.spLess = d => { const o = d.num > 0 ? payOpts(d.only, 'spLessGo', d) : []; if (!o.length) { X.now(d.h, { num: d.num }); return; } ask('spless', d.t + ': ' + d.num, o.concat([{ label: 'Enough', h: d.h, d: { num: d.num } }])); };
-H.spLessGo = d => { paid(d); X.now('spLess', { num: d.h === 'spMirror' || d.h === 'spStrings' ? me().hand.length : d.num - 1, only: d.only, t: d.t, h: d.h }); };
+H.spLessGo = d => { if (people() > 1) X.lg(me().name + (d.r ? ' pays 1 ' + X.rn(d.r, 1) : d.tok ? ' pays 1 point token' : ' discards ' + cn(d.c)) + ' to ' + Q.short + '.'); paid(d); X.now('spLess', { num: d.h === 'spMirror' || d.h === 'spStrings' ? me().hand.length : d.num - 1, only: d.only, t: d.t, h: d.h }); };
 
 // ---------- her cards ----------
 const full = () => R().city.filter(id => !def(id).leg && !(plan('inns') && isOpen(id))).length >= HB.CITY;
@@ -11411,7 +11421,7 @@ H.spMood = d => {   // I took or built the meadow card id that lay beside her; i
   }
 };
 H.spPtsLeft = d => pts(d.num, 'Spiteful');
-H.spFill = d => { const h = me().hand; h.splice(h.indexOf(d.id), 1); gs().meadow[d.slot] = d.id; };
+H.spFill = d => { if (people() > 1) X.lg(me().name + ' lays down ' + cn(d.id) + ' to fill the gap.'); const h = me().hand; h.splice(h.indexOf(d.id), 1); gs().meadow[d.slot] = d.id; };
 const famous = (id, from) => { const i = gs().meadow.indexOf(id); return from === 'meadow' && mood('famous') && i >= 0 && near(i); };
 const costUp = (id, f) => { const c = def(id), old = c.cost; c.cost = Object.assign({}, old, { berry: (old.berry || 0) + 1 }); try { return f(); } finally { c.cost = old; } };
 
@@ -13396,6 +13406,13 @@ function trayChip(m, i, tg) {
   if (m.label) b.setAttribute('aria-label', m.label);
   UI.tgEls[tg] = b; return b;
 }
+// the tray grows upwards from its own bottom edge; the order line moves up and the panels above give it room
+function growUp(a, od, col, box) {
+  a.classList.add('wrap', 'spup'); a.style.height = 'auto'; const hh = Math.max(box.h, a.offsetHeight + 4), d = hh - box.h;
+  if (od && d >= 0) { od.style.flex = 'none'; od.style.height = Math.max(od.offsetHeight + d, hh + 62) + 'px'; }   // the order keeps its words and makes room for the buttons under them
+  const put = (k, v) => a.style.setProperty(k, v, 'important');   // over the style that pins power choices to the bottom of the screen
+  put('top', (od ? col.offsetTop + od.offsetTop + od.offsetHeight - hh - 2 : box.y - d) + 'px'); put('bottom', 'auto'); put('height', hh + 'px');
+}
 function renderActs(mm, qm, qShown) {
   const R = UI.lay; if (!R || !G) return;
   const old = $('#acts'); if (old) old.remove();
@@ -13429,6 +13446,7 @@ function renderActs(mm, qm, qShown) {
       a.classList.add('tall', 'wrap'); grow(hh);
     }
     chips.forEach(c => a.appendChild(c));
+    if (chips.some(c => c.classList.contains('jpow')) || (isPh() && chips.length > 3 && !hasCard && qShown.size)) { growUp(a, od, col, box); return; }
     if (od && !a.classList.contains('wrap') && a.scrollWidth > a.clientWidth + 1) { a.classList.add('tall', 'wrap'); grow(Math.max(box.h, a.scrollHeight + 6)); }   // long answers go below each other, never off the side
     if (a.classList.contains('wrap') && (!hasCard || big) && a.scrollHeight > a.clientHeight + 1) grow(a.scrollHeight + 6);   // G8: grow to fit every choice
     if (UI.sel) a.appendChild(h('button.tchip.tx', { 'data-a': 'selx', type: 'button', 'aria-label': 'Cancel' }, '×'));
@@ -13709,6 +13727,7 @@ const skiffIc = (s, px) => h('span.wskiff', { title: pname(s), html: `<svg viewB
 function mapSwitch(bd, pPl, okw, mm) {
   if (!boxTabs().some(t => t[0] === UI.wPan)) UI.wPan = 'map';
   const b = (k, t, dot) => { const on = UI.wPan === k; return h('button.wsw' + (on ? '.on' : dot ? '.hot' : ''), { type: 'button', 'aria-pressed': on ? 'true' : 'false', 'data-a': 'wsw', 'data-v': k }, t); };
+  if (G.q && mm.length && G.q.opts.some(o => o.d && o.d.loc && /^(forest|basic|haven)$/.test(o.d.loc.k))) UI.wPan = 'map';   // a question about a place shows the places
   bd.classList.toggle('wshow', UI.wPan !== 'map');
   pPl.parentNode.insertBefore(h('div.wsws', b('map', 'Map', okw.size > 0), boxTabs().map(([k, t, , box]) => b(k, t, mm.some(m => m.box === box || (m.from === 'legend' && t === 'Legends'))))), pPl);
 }
@@ -13958,6 +13977,7 @@ function pvRender() {
   if (UI.pvCityN != null && fs === UI.pvSeat && me.city.length > UI.pvCityN && fs === viewSeat()) { UI.pvForce = 'city'; UI.pvCityAt = Date.now(); }
   UI.pvCityN = me.city.length; UI.pvSeat = fs;
   if (UI.pvForce) { UI.pvTab = UI.pvForce; UI.pvForce = null; }
+  else if (mine && G.q && bd.querySelector('.pv-panel [data-t^="q:"]') && !bd.querySelector('.pv-panel[data-p="' + (UI.pvTab || 'places') + '"] [data-t^="q:"]')) UI.pvTab = bd.querySelector('.pv-panel [data-t^="q:"]').closest('.pv-panel').dataset.p;
   else if (mine && (G.q || UI.sel) && !glowIn(UI.pvTab || 'places')) { const k = TABS.map(x => x[0]).find(glowIn); if (k) UI.pvTab = k; }
   UI.pvMine = myNow;
   if (UI.tutTab && typeof tutOn === 'function' && tutOn()) UI.pvTab = UI.tutTab;   // Learn: the panel the current step points at stays in front
@@ -14117,7 +14137,8 @@ function deadSay(tg) {
     if (UI.boxWhy && UI.boxWhy[tg]) { toast(UI.boxWhy[tg]); return; }
     const m = /^x:([hm])(\d+)$/.exec(tg);
     if (m) {
-      const id = +m[2], c = cdef(id), cost = c.cost || {}, miss = [];
+      const id = +m[2], c = cdef(id), cost = c.cost || {}, miss = [], mood = m[1] === 'm' ? spWhy(id) : '';
+      if (mood) { toast(mood); return; }
       for (const r of HB.RES) { const n = (cost[r] || 0) - (p.res[r] || 0); if (n > 0) miss.push(n + ' more ' + (r === 'berry' ? (n > 1 ? 'berries' : 'berry') : r === 'resin' ? 'resin' : r + (n > 1 ? 's' : ''))); }
       if (miss.length) { toast('Needs ' + miss.join(' and ')); return; }
       if (p.city.length >= HB.CITY) { toast('Your city is full'); return; }
@@ -14443,9 +14464,10 @@ const overOrder = ov => G.players.map((p, i) => i).sort((a, b) => (b === ov.winn
 function overTable(ov) {
   const ord = overOrder(ov);
   let of = s => ov.scores[s]; if (G.grim) { const g = ov.grim, i = ord.findIndex(s => ov.scores[s].total <= g.total), x = { cards: g.cardPts, tokens: g.tokens, events: g.basic + g.special, journey: g.journey, boxes: g.more, total: g.total }; ord.splice(i < 0 ? ord.length : i, 0, 'G'); of = s => s === 'G' ? x : ov.scores[s]; }   // the spider has a column of her own
-  const t = h('table.vs.ovt'); t.appendChild(h('tr', h('th', ''), ord.map((s, k) => h('th' + (k === 0 ? '.win' : ''), pawn(s, 20), ' ' + (s === 'G' ? SPQ.short : G.players[s].name)))));
-  [['Cards in city', 'cards'], ['Purple bonuses', 'bonus'], ['Point tokens', 'tokens'], ['Goals', 'events'], ['Journey', 'journey'], ['Extra boxes', 'boxes']].forEach(([k, f]) => { if (ord.some(s => of(s)[f])) t.appendChild(h('tr', h('td', k), ord.map((s, i) => h('td' + (i === 0 ? '.win' : ''), of(s)[f] || 0)))); });
-  t.appendChild(h('tr.tot', h('td', 'Total'), ord.map((s, i) => h('td' + (i === 0 ? '.win' : ''), h('b', of(s).total)))));
+  const top = k => k === 0 || (ov.tie && ord[0] !== 'G' && ord[k] !== 'G' && ['total', 'evCount', 'left'].every(f => of(ord[k])[f] === of(ord[0])[f]));
+  const t = h('table.vs.ovt'); t.appendChild(h('tr', h('th', ''), ord.map((s, k) => h('th' + (top(k) ? '.win' : ''), pawn(s, 20), ' ' + (s === 'G' ? SPQ.short : G.players[s].name)))));
+  [['Cards in city', 'cards'], ['Purple bonuses', 'bonus'], ['Point tokens', 'tokens'], ['Goals', 'events'], ['Journey', 'journey'], ['Extra boxes', 'boxes']].forEach(([k, f]) => { if (ord.some(s => of(s)[f])) t.appendChild(h('tr', h('td', k), ord.map((s, i) => h('td' + (top(i) ? '.win' : ''), of(s)[f] || 0)))); });
+  t.appendChild(h('tr.tot', h('td', 'Total'), ord.map((s, i) => h('td' + (top(i) ? '.win' : ''), h('b', of(s).total)))));
   if (ov.tie) t.appendChild(h('tr', h('td', 'Goods left (tie-break)'), ord.map(s => h('td', of(s).left || 0))));
   return t;
 }
@@ -14485,7 +14507,7 @@ function schedule() {
   UI.aiRun0 = 0;
   if (hotSeat() && UI.holder !== a) {
     UI.holder = -1; closePop(); render();
-    pushCard({ kind: 'pass', seat: a, title: 'Pass the device to ' + p.name, sub: 'Hidden information', body: h('p', 'Your hand stays hidden until you tap.'), buttons: [{ label: "I am " + p.name, a: 'take' }] });
+    pushCard({ kind: 'pass', seat: a, title: 'Pass the device to ' + p.name, sub: 'Hidden information', body: h('div', spOn() && spSince().map(t => h('p.spsince', t)), h('p', 'Your hand stays hidden until you tap.')), buttons: [{ label: "I am " + p.name, a: 'take' }] });
     return;
   }
   if (UI.turnSnd !== G.turn + ':' + a && (!NET.on || a === viewSeat())) { UI.turnSnd = G.turn + ':' + a; if (ANIM && !(UI.cfg && UI.cfg.tutorial) && UI.bannerFor !== 'h:' + a + ':' + G.turn) { UI.bannerFor = 'h:' + a + ':' + G.turn; turnBanner(hotSeat() ? p.name + "'s turn" : HBS.turn.you); } snd('turn', { vol: .6 }); GX.buzz(15); }
@@ -16061,31 +16083,39 @@ function spiderBlock(more) {
   const o = spiderOpt(), pick = (l, k, v, list) => h('label.seg.sppick', h('span.lbl', l), h('select', { 'data-sp': k }, list.map(([a, b]) => h('option', { value: a, selected: String(a) === String(v) ? true : null }, b))));
   const mood = SPQ.moods.find(m => m.key === o.mood), plan = SPQ.plans.find(p => p.key === o.plan);
   const alone = o.mood || o.plan || o.plots, n = Object.keys(SPQ.with(o, boxesOn())).length;
-  return [more('The spider', 'spider', ({ ai: 'You, a computer player and ', hot: 'Two people on one screen and ' }[o.who] || 'Solo against ') + SPQ.name + (n ? '. With ' + n + (n === 1 ? ' extra' : ' extras') : '. Base box only')),
+  return [h('div.spgroup',
     pick('Who plays', 'who', o.who, [['', 'Just you'], ['ai', 'You and the computer'], ['hot', 'Two people, one screen']]),
     o.who ? h('p.sm', 'Each plays alone. The most points win, but only with more than ' + SPQ.short + ' has.') : null,
     alone ? h('p.sm', o.who ? 'Moods go with the base box only.' : 'Moods and schemes go with the base box only.') : null,
     pick('She is', 'lv', o.lv, SPQ.levels.map((x, i) => [i, x.name])),
     pick('Her mood', 'mood', o.mood, [['', 'None']].concat(SPQ.moods.map(m => [m.key, m.name]))), mood ? h('p.sm', mood.text) : null,
     o.who ? null : pick('Her schemes', 'extra', o.plots ? 'plots' : o.plan, [['', 'None'], ['plots', 'A new plot each season']].concat(SPQ.plans.filter(p => o.lv >= (p.min || 0)).map(p => [p.key, 'Long plan: ' + p.name]))),
-    o.plots ? h('p.sm', 'At each of her Prepares she turns over 1 of 33 plots.') : plan ? h('p.sm', plan.text) : null];
+    o.plots ? h('p.sm', 'At each of her Prepares she turns over 1 of 33 plots.') : plan ? h('p.sm', plan.text) : null,
+    more('The spider', 'spider', ({ ai: 'You, a computer player and ', hot: 'Two people on one screen and ' }[o.who] || 'Solo against ') + SPQ.name + (n ? '. With ' + n + (n === 1 ? ' extra' : ' extras') : '. Base box only')))];
 }
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.sp; if (!k) return; const s = spStore(); s[k] = e.target.value; try { localStorage.setItem('hb_spider', JSON.stringify(s)); } catch (x) { } UI.moreOpen = true; renderStart(); });
 // ---- her figures: small spiderlings on the places, she herself in the meadow
 const spFig = (px, big) => '<svg viewBox="0 0 64 64" width="' + px + '" height="' + px + '" aria-hidden="true"><g fill="none" stroke="#2c1838" stroke-width="' + (big ? 3 : 4) + '" stroke-linecap="round"><path d="M22 34L10 24L5 34M22 38L9 36L5 48M24 42L13 47L12 58M42 34L54 24L59 34M42 38L55 36L59 48M40 42L51 47L52 58"/></g><ellipse cx="32" cy="24" rx="12" ry="15" fill="#5b3a8c" stroke="#2c1838" stroke-width="2.5"/><circle cx="32" cy="42" r="9.500" fill="#7d57b5" stroke="#2c1838" stroke-width="2.500"/><circle cx="28.500" cy="42" r="2.300" fill="#fff"/><circle cx="35.500" cy="42" r="2.300" fill="#fff"/><circle cx="28.800" cy="42.500" r="1.100" fill="#1b0f24"/><circle cx="35.200" cy="42.500" r="1.100" fill="#1b0f24"/>' + (big ? '<path d="M22 33Q32 27 42 33L40 29Q32 24 24 29Z" fill="#d9a441" stroke="#2c1838" stroke-width="1.500"/>' : '') + '</svg>';
 function spPawn(px) { const w = h('span.pawnw.spfig', { html: spFig(px) }); w.style.setProperty('--pw', px + 'px'); return w; }
+function spWhy(id) {
+  if (!spOn()) return ''; const i = G.meadow.indexOf(id); if (i < 0 || !HB._.withG(G, () => HB.BOX.spider.shut(i))) return '';
+  return { vain: SPQ.short + ' is vain: no card beside her can be built', greedy: SPQ.short + ' is greedy: you need 1 point token to take a card beside her', contrary: SPQ.short + ' is contrary: you hold no card of its colour to fill the gap' }[G.x.spider.mood] || '';
+}
 function spMeadow(e, i) {
   const s = G.x.spider; if (s.slot < 0) return;
   if (s.slot === i) { e.classList.remove('empty'); e.classList.add('spseat'); e.setAttribute('aria-label', SPQ.name + ' sits here'); e.appendChild(h('span.sphere', { html: spFig(72, true) }, h('b', SPQ.short))); return; }
   if (!s.mood || !(G.meadow[i] >= 0) || !HB._.withG(G, () => HB.BOX.spider.near(i))) return;
   const m = SPQ.moods.find(x => x.key === s.mood), shut = HB._.withG(G, () => HB.BOX.spider.shut(i));
-  e.classList.add('spnear'); if (shut) e.classList.add('blocked'); e.appendChild(h('span.wmarked.spweb', shut ? 'Not now' : { spiteful: 'She +' + Math.max(1, cdef(G.meadow[i]).pts), contrary: 'Fill the gap', greedy: '1 token', grabby: HB._.withG(G, () => HB.BOX.spider.adj(s.slot, true)).includes(i) ? 'Hers soon' : '', careless: 'All go', restless: 'She moves', famous: '+1 berry' }[s.mood] || m.name));
-  if (!e.lastChild.textContent) { e.lastChild.remove(); e.classList.remove('spnear'); }
+  e.classList.add('spnear'); if (shut) e.classList.add('blocked'); const badge = h('span.wmarked.spweb', shut ? 'Not now' : { spiteful: 'She +' + Math.max(1, cdef(G.meadow[i]).pts), contrary: 'Fill the gap', greedy: '1 token', grabby: HB._.withG(G, () => HB.BOX.spider.adj(s.slot, true)).includes(i) ? 'Hers soon' : '', careless: 'All go', restless: 'She moves', famous: '+1 berry' }[s.mood] || m.name);
+  if (badge.textContent) (e.querySelector('.pvc-art') || e).appendChild(badge); else e.classList.remove('spnear');
 }
 // ---- what she did stands in the quiet line until I act
 // with a computer player its own line stands before hers
+// two people: the log lines of the turn before mine, and hers since
+function spSince() { const l = G.log.filter(x => x.turn === G.turn - 1 || (x.turn === G.turn && x.t.startsWith(SPQ.short + ':'))).map(x => x.t).filter(t => !/^A (solo )?game /.test(t)), hers = t => t.startsWith(SPQ.short + ':'); return l.filter(t => !hers(t)).concat(l.filter(hers)); }
 function spLine() {
-  if (!spOn() || G.phase === 'over') return; if (UI.rline && UI.rline.g === G && UI.rline.a !== 'G') UI.spPal = { g: G, turn: G.turn, t: UI.rline.t };
+  if (!spOn() || G.phase === 'over') return;
+  if (hotSeat()) { const a = G.players[HB.actor(G)], l = spSince(); if (l.length) { let t = l.join(' '); const mx = isPh() ? 90 : 170; if (t.length > mx) t = t.slice(0, Math.max(t.lastIndexOf(' ', mx - 12), 40)) + ', and more.'; UI.rline = { g: G, a: 'G', m: {}, t: isPh() ? t : t + ' ' + a.name + '\'s turn.' }; return; } } if (UI.rline && UI.rline.g === G && UI.rline.a !== 'G') UI.spPal = { g: G, turn: G.turn, t: UI.rline.t };
   const pal = UI.spPal && UI.spPal.g === G && UI.spPal.turn === G.turn ? UI.spPal.t.replace(/\.?$/, '. ') : '', a = G.players[HB.actor(G)], next = a.ai ? '.' : hotSeat() ? '. ' + a.name + '\'s turn.' : '. Your turn.';
   const s = G.x.spider, l = s.did.length ? s.did : s.last; let t = SPQ.short + ': ' + l.map(x => x[0].toLowerCase() + x.slice(1)).join(', '); const mx = Math.max(48, (isPh() ? 78 : 150) - (isPh() ? pal.length / 2 : 0)); if (t.length > mx) t = t.slice(0, Math.max(t.lastIndexOf(',', mx - 16), 20)) + ', and more'; UI.rline = l.length ? { g: G, a: 'G', m: {}, t: pal + t + (s.done ? '. Her year is over.' : isPh() ? '.' : next) } : null;
 }
@@ -16515,7 +16545,7 @@ GXR.init({ key: 'hollowbough', title: 'How to play', pages: PAGES, drawer: 'rule
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'b2837fe2bfac78245e8d5a571193e68e', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'a724aa0ec1cb042018d5db71a231d150', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
