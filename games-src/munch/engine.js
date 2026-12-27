@@ -82,7 +82,7 @@ const hireC=p=>p.hire!=null?cd(p.hire):null;
 const hires=p=>p.hire==null?[]:p.hire2==null?[cd(p.hire)]:[cd(p.hire),cd(p.hire2)];   // the second one needs a cheat card (p.hcheat)
 // one item may be held by the hireling (eq entry with hb): it works, but outside your slots, hands and Big limit [card: Porter; rules of the hirelings]
 const own=e=>e.cheat==null&&!e.hb&&!e.two&&!e.flam;
-function hireOK(p,c,h){if(h===undefined)h=hireC(p);if(!h||!h.carry||c.steed||c.gear||c.att||h.only1&&c.req!==h.carry)return false;if(h.carry==='any'||c.req1&&c.req1.includes(h.carry))return true;if(c.req1)return false;
+function hireOK(p,c,h){if(h===undefined)h=hireC(p);if(!h||!h.carry||c.steed||c.gear||c.att||c.hup||h.only1&&c.req!==h.carry)return false;if(h.carry==='any'||c.req1&&c.req1.includes(h.carry))return true;if(c.req1)return false;
   return [].concat(c.req||[]).every(r=>{const neg=r[0]==='!',k=neg?r.slice(1):r,ok=k==='male'||k==='female'?!h.sex||h.sex===k[0]:k==='human'?RACES.indexOf(h.carry)<0:k===h.carry;return neg?k==='male'||k==='female'||!ok:ok})}
 // which hireling can hold the item: 1, 2 or 0 (nobody)
 const loadBy=(p,id)=>[1,2].find(n=>hireOK(p,cd(id),n===1?hireC(p):p.hire2!=null?cd(p.hire2):null)&&!p.eq.some(e=>e.hb===n&&e.id!==id))||0;
@@ -92,7 +92,7 @@ function nextHire(p){if(p.hire2==null)return;p.hire=p.hire2;p.hire2=null;for(con
 // a new hireling takes the place of the first one; one that a cheat card allows stays
 function newHire(p,id){if(saddleTwo(p,id))return;const h2=p.hire2;p.hire2=null;if(p.hire!=null)dropHire(p,'only one hireling each');p.hire=id;if(h2!=null)p.hire2=h2}
 function swapHire(p){[p.hire,p.hire2]=[p.hire2,p.hire];for(const e of p.eq)if(e.hb)e.hb=3-e.hb}
-function leaveHire(p,keep){const e=p.eq.find(e=>e.hb===1);kidsGo(p,p.hire);p.hire=null;nextHire(p);if(!e)return;if(keep){e.hb=0;e.on=false;if(!equipWhy(p,e.id)||e.cheat!=null)e.on=true}else loseCard(p,e.id,'it went with the hireling')}
+function leaveHire(p,keep){kidsGo(p,p.hire);const e=p.eq.find(e=>e.hb===1);p.hire=null;nextHire(p);if(!e)return;if(keep){e.hb=0;e.on=false;if(!equipWhy(p,e.id)||e.cheat!=null)e.on=true}else loseCard(p,e.id,'it went with the hireling')}
 const fgt=()=>G&&G.cb?P(G.cb.who):null;   // a fight has the rules of the fighter's place
 const undeadM=m=>!!mdef(m).undead||!!m.und||!!dn('undead',fgt())||(m.enh||[]).some(id=>cd(id).und);
 // a card's extra bonus in this fight: vu = against undead, vh = against a monster of level 10 or more
