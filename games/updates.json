@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "redline-rally",
+  "title": "Rivals and tricks as printed",
+  "items": [
+   "The automated rivals and the 18 trick pairs are the printed ones",
+   "Our own short circuits are out: every race runs on a printed circuit",
+   "Corner letters as on the printed boards"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "stitchwise",
   "title": "The paper rival plays the printed cards",
   "items": [
