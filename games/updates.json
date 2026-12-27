@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-27",
+  "game": "wildhaven",
+  "title": "Five plots and the Sea Wing",
+  "items": [
+   "The 8 redrawn park maps are in",
+   "Every animal, sponsor, project and final card was compared with the printed one",
+   "The Sea Wing waits until all its cards are found",
+   "Five new zoo maps, as printed",
+   "The Sea Wing box is complete: switch it on under Boxes and cards",
+   "Several cards corrected to the printed ones"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "rampart-and-vine",
   "title": "Half tiles, ghosts and a map",
   "items": [
@@ -304,17 +318,6 @@
   "items": [
    "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
    "Boxes and cards: see every piece, box by box"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wildhaven",
-  "title": "Redrawn Maps, as printed",
-  "items": [
-   "The 8 redrawn park maps are in",
-   "Every animal, sponsor, project and final card was compared with the printed one",
-   "The Sea Wing waits until all its cards are found"
   ],
   "check": ""
  },
