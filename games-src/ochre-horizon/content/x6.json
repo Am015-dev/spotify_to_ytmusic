@@ -1,0 +1,66 @@
+{
+ "box": "x6",
+ "printed": "16 cards",
+ "in_source": "16 faces; 8 sampled",
+ "cards": [
+  {
+   "key": "t02",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  },
+  {
+   "key": "t04",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  },
+  {
+   "key": "t05",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  },
+  {
+   "key": "t06",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  },
+  {
+   "key": "t09",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  },
+  {
+   "key": "t12",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  },
+  {
+   "key": "t15",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  },
+  {
+   "key": "t16",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "8 other cards, 5 companies and 36 events not compared with pictures"
+ ]
+}

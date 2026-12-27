@@ -25,7 +25,7 @@
       ['CC', '', 'P', 'O:HH', 'O:HHP', 'O:C', 'P', 'TT'],
       ['V:T', 'S', 'O', 'O:HH', 'PP', 'P', ''],
       ['P', '', 'P', 'PS', 'S', 'P'],
-      ['D', '', 'C', 'S', 'T']
+      ['D', '', 'C', 'T', 'S']
     ],
     e: [   // the north flats: no volcanoes
       ['', '', 'EE', '', ''],

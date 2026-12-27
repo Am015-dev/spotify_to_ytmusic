@@ -1,0 +1,15 @@
+{
+ "box": "x1",
+ "printed": "10 wild tiles",
+ "in_source": "all",
+ "cards": [
+  {
+   "key": "prism",
+   "kind": "tile",
+   "copies": 10,
+   "text": "3-4 players: take out 2 of each colour, add 10. 2 players: take out 1 of each, add 5. You may take all wild tiles of one place plus all of one other colour there, into one rack. A full rack with wilds moves a wild to the wall: onto the colour space of that rack, or any free space of the row if the rack is all wild. A colour covered by a wild is closed for that rack. Wilds never count for the colour bonus.",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}

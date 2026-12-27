@@ -1,0 +1,264 @@
+{
+ "box": "x5",
+ "printed": "11 outpost tiles, 49 cards",
+ "in_source": "11 tiles read; 8 cards sampled",
+ "cards": [
+  {
+   "key": "power",
+   "kind": "outpost tile",
+   "copies": 1,
+   "trade": "energy",
+   "steps": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    10,
+    13
+   ],
+   "settler_bonus": "3 energy",
+   "on_settling": "1 energy production",
+   "source": "photo"
+  },
+  {
+   "key": "steel",
+   "kind": "outpost tile",
+   "copies": 1,
+   "trade": "steel",
+   "steps": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    10
+   ],
+   "settler_bonus": "2 steel",
+   "on_settling": "1 steel production",
+   "source": "photo"
+  },
+  {
+   "key": "microbe",
+   "kind": "outpost tile",
+   "copies": 1,
+   "trade": "microbes",
+   "steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    4,
+    5
+   ],
+   "settler_bonus": "1 microbe",
+   "on_settling": "3 microbes",
+   "source": "photo"
+  },
+  {
+   "key": "sea",
+   "kind": "outpost tile",
+   "copies": 1,
+   "trade": "production",
+   "steps": [
+    "mc",
+    "mc",
+    "energy",
+    "energy",
+    "plant",
+    "plant",
+    "plant"
+   ],
+   "settler_bonus": "1 credit",
+   "on_settling": "place an ocean",
+   "source": "photo"
+  },
+  {
+   "key": "plant",
+   "kind": "outpost tile",
+   "copies": 1,
+   "trade": "plants",
+   "steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "settler_bonus": "1 plant",
+   "on_settling": "1 plant production",
+   "source": "photo"
+  },
+  {
+   "key": "heat",
+   "kind": "outpost tile",
+   "copies": 1,
+   "trade": "heat",
+   "steps": [
+    2,
+    3,
+    4,
+    6,
+    8,
+    10,
+    13
+   ],
+   "settler_bonus": "2 heat",
+   "on_settling": "1 heat production",
+   "source": "photo"
+  },
+  {
+   "key": "credit",
+   "kind": "outpost tile",
+   "copies": 1,
+   "trade": "credits",
+   "steps": [
+    1,
+    2,
+    4,
+    7,
+    10,
+    13,
+    17
+   ],
+   "settler_bonus": "2 credits",
+   "on_settling": "2 credit production",
+   "source": "photo"
+  },
+  {
+   "key": "animal",
+   "kind": "outpost tile",
+   "copies": 1,
+   "trade": "animals",
+   "steps": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "settler_bonus": "draw 1",
+   "on_settling": "1 animal",
+   "source": "photo"
+  },
+  {
+   "key": "cards",
+   "kind": "outpost tile",
+   "copies": 1,
+   "trade": "cards",
+   "steps": [
+    0,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4
+   ],
+   "settler_bonus": "draw 1 then discard 1",
+   "on_settling": "draw 2",
+   "source": "photo"
+  },
+  {
+   "key": "floater",
+   "kind": "outpost tile",
+   "copies": 1,
+   "trade": "floaters",
+   "steps": [
+    0,
+    1,
+    1,
+    2,
+    3,
+    3,
+    4
+   ],
+   "settler_bonus": "1 floater",
+   "on_settling": "3 floaters",
+   "source": "photo"
+  },
+  {
+   "key": "ti",
+   "kind": "outpost tile",
+   "copies": 1,
+   "trade": "titanium",
+   "steps": [
+    0,
+    1,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "settler_bonus": "1 titanium",
+   "on_settling": "3 titanium",
+   "source": "photo"
+  },
+  {
+   "key": "k15",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  },
+  {
+   "key": "k16",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  },
+  {
+   "key": "k17",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  },
+  {
+   "key": "k20",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  },
+  {
+   "key": "k21",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  },
+  {
+   "key": "k22",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  },
+  {
+   "key": "k26",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  },
+  {
+   "key": "k30",
+   "kind": "card",
+   "copies": 1,
+   "text": "checked against its printed face: agrees",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "41 cards of the box not compared with pictures"
+ ]
+}

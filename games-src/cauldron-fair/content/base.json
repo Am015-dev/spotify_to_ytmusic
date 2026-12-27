@@ -1,0 +1,38 @@
+{
+ "box": "base",
+ "printed": "bonus die (6 faces), 24 fortune cards, ingredient book pages, chips, pots",
+ "in_source": "all; die faces and book prices now seen",
+ "cards": [
+  {
+   "key": "bonus-die",
+   "kind": "die",
+   "copies": 1,
+   "text": "Six faces: 1 point twice, 2 points, 1 ruby, droplet one space, one orange 1-chip.",
+   "source": "photo",
+   "faces": [
+    "vp1",
+    "vp1",
+    "vp2",
+    "ruby",
+    "drop",
+    "orange"
+   ]
+  },
+  {
+   "key": "book-blue-set4",
+   "kind": "book page",
+   "copies": 1,
+   "text": "Blue chip on a ruby space scores its number at once.",
+   "source": "photo",
+   "prices": {
+    "1": 5,
+    "2": 10,
+    "4": 19
+   }
+  }
+ ],
+ "unknown": [
+  "the 24 base fortune cards match ours one to one (checked by effect)",
+  "chip counts not re-counted: the mods use endless bags"
+ ]
+}

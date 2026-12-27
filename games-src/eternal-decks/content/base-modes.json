@@ -1,0 +1,24 @@
+{
+ "box": "base-modes",
+ "printed": 8,
+ "in_source": 8,
+ "cards": [
+  {
+   "key": "clay sleepers",
+   "kind": "sleeper",
+   "copies": 3,
+   "text": "8 unknown cards of the Drift deck; gives a Gem when woken.",
+   "source": "photo"
+  },
+  {
+   "key": "doorkeeper starting cards",
+   "kind": "start",
+   "copies": 5,
+   "text": "Purple 1-5.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "story record sheets and titles: not in the mod; the growth-step prices stay unknown"
+ ]
+}

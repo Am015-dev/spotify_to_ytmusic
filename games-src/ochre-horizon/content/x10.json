@@ -1,0 +1,82 @@
+{
+ "box": "x10",
+ "printed": "35 goals, 35 prizes",
+ "in_source": "mod goal and prize texts, two tile pictures",
+ "cards": [
+  {
+   "key": "store2",
+   "kind": "goal",
+   "need": 2,
+   "source": "photo"
+  },
+  {
+   "key": "moons4",
+   "kind": "goal",
+   "need": 4,
+   "source": "photo"
+  },
+  {
+   "key": "build7",
+   "kind": "goal",
+   "need": 7,
+   "source": "photo"
+  },
+  {
+   "key": "high",
+   "kind": "goal",
+   "need": 29,
+   "source": "photo"
+  },
+  {
+   "key": "terms4",
+   "kind": "goal",
+   "need": 4,
+   "source": "photo"
+  },
+  {
+   "key": "news4",
+   "kind": "goal",
+   "need": 4,
+   "source": "photo"
+  },
+  {
+   "key": "table",
+   "kind": "goal",
+   "need": 10,
+   "source": "photo"
+  },
+  {
+   "key": "seas",
+   "kind": "goal",
+   "need": 4,
+   "source": "photo"
+  },
+  {
+   "key": "warm5",
+   "kind": "goal",
+   "need": 5,
+   "source": "photo"
+  },
+  {
+   "key": "total",
+   "kind": "goal",
+   "need": 16,
+   "source": "photo"
+  },
+  {
+   "key": "rich",
+   "kind": "goal",
+   "need": 20,
+   "source": "photo"
+  },
+  {
+   "key": "kind5",
+   "kind": "goal",
+   "need": 5,
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "map-board values of store3 and moons3 (see differences.md)"
+ ]
+}

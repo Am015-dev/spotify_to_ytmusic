@@ -1,0 +1,48 @@
+{
+ "box": "base-c",
+ "printed": 17,
+ "in_source": 17,
+ "cards": [
+  {
+   "key": "mirror row",
+   "kind": "row",
+   "copies": 1,
+   "text": "Numbers read the same from both ends.",
+   "source": "photo"
+  },
+  {
+   "key": "puzzles",
+   "kind": "puzzle",
+   "copies": 16,
+   "text": "All 16 shapes equal ours.",
+   "source": "photo",
+   "shapes": [
+    [
+     "r/r/r",
+     "b/b/b",
+     "g/g/g",
+     "y/y/y"
+    ],
+    [
+     "g./pr",
+     "y./pb",
+     "r./pg",
+     "b./py"
+    ],
+    [
+     "rg/gr",
+     "br/rb",
+     "yb/by",
+     "gy/yg"
+    ],
+    [
+     "b.p/.g./p.y",
+     "prp/..r/..p",
+     ".yg/b.b/ry.",
+     "y.b/gpg/.r."
+    ]
+   ]
+  }
+ ],
+ "unknown": []
+}

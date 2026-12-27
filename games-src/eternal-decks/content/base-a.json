@@ -1,0 +1,146 @@
+{
+ "box": "base-a",
+ "printed": 156,
+ "in_source": 156,
+ "cards": [
+  {
+   "key": "ash",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "Curse {\"n\":[1]}. Crown stand piece.",
+   "source": "photo",
+   "cards": "3g 6r 6y 7r 8r 8r 9r",
+   "ability": true
+  },
+  {
+   "key": "salt",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "Curse {\"n\":[4]}. Crown stand piece.",
+   "source": "photo",
+   "cards": "1b 2g 5b 5r 6b 7b 7b",
+   "ability": true
+  },
+  {
+   "key": "crown",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "Curse {\"n\":[6]}. Crown stand piece.",
+   "source": "photo",
+   "cards": "1y 3r 4g 5y 8y 9y 9y",
+   "ability": true
+  },
+  {
+   "key": "fox",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "Curse {\"n\":[9]}. Crown stand piece.",
+   "source": "photo",
+   "cards": "1g 1g 2b 3y 6g 7g 8g",
+   "ability": true
+  },
+  {
+   "key": "lantern",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "Curse {\"n\":[5,7]}. Everyone shows their hand.",
+   "source": "photo",
+   "cards": "2g 2p 3p 6g 8g 9p P",
+   "ability": true
+  },
+  {
+   "key": "bones",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "Curse {\"n\":[2,8]}. Get back one Favor.",
+   "source": "photo",
+   "cards": "1p 3y 4y 4p 7p 9y P",
+   "ability": true
+  },
+  {
+   "key": "brew",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "Curse {\"prism\":1}. Make a Gem for free.",
+   "source": "photo",
+   "cards": "2b 3p 4b 5p 6p 7b 8p",
+   "ability": true
+  },
+  {
+   "key": "count",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "Curse {\"c\":[\"purple\"]}. No power card.",
+   "source": "photo",
+   "cards": "1r 3b 3g 3y 5r 8r P P",
+   "ability": false
+  },
+  {
+   "key": "mirror",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "Curse {\"c\":[\"red\"]}. A used Prism goes back to the River pile.",
+   "source": "photo",
+   "cards": "1by 2g 3by 4by 6by 8by 8g",
+   "ability": true
+  },
+  {
+   "key": "maze",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "Curse {\"c\":[\"blue\"]}. Swap with a Field card.",
+   "source": "photo",
+   "cards": "1r 2rg 4r 4rg 5rg 9r 9rg",
+   "ability": true
+  },
+  {
+   "key": "coil",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "Curse {\"c\":[\"green\"]}. Take up to two River cards.",
+   "source": "photo",
+   "cards": "2by 4b 5y 5by 7y 7by 9by",
+   "ability": true
+  },
+  {
+   "key": "dust",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "Curse {\"c\":[\"yellow\"]}. Draw 3 cards from any decks.",
+   "source": "photo",
+   "cards": "1rg 1b 3rg 5b 6rg 7rg 8rg",
+   "ability": true
+  },
+  {
+   "key": "starting cards",
+   "kind": "start",
+   "copies": 20,
+   "text": "1-5 in each of the four colours.",
+   "source": "photo"
+  },
+  {
+   "key": "row cards",
+   "kind": "row",
+   "copies": 11,
+   "text": "Up, Down, Any (two), Apart, Ring, Edges, Odd, Even, Stairs, Low Ring, with the same number and colour limits as ours.",
+   "source": "photo"
+  },
+  {
+   "key": "River Prisms",
+   "kind": "prism",
+   "copies": 3,
+   "text": "Prism cards.",
+   "source": "photo"
+  },
+  {
+   "key": "gem recipes",
+   "kind": "board",
+   "copies": 8,
+   "text": "Any 2, any 3 (both left out for 3 players), one colour x3, three colours, one 1 or 9, pair, three of a kind, 1+5+9 with a Star.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "wooden stones, favors, stars: not cards"
+ ]
+}

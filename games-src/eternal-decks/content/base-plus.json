@@ -1,0 +1,17 @@
+{
+ "box": "base-plus",
+ "printed": 2,
+ "in_source": 2,
+ "cards": [
+  {
+   "key": "attack card",
+   "kind": "card",
+   "copies": 1,
+   "text": "Picture only.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "Dusk rules are in the rule book, not on cards; die faces not checked"
+ ]
+}

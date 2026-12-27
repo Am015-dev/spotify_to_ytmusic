@@ -1,0 +1,40 @@
+{
+ "box": "base-f",
+ "printed": 16,
+ "in_source": 16,
+ "cards": [
+  {
+   "key": "river recipes",
+   "kind": "board",
+   "copies": 7,
+   "text": "Same seven as ours.",
+   "source": "photo",
+   "recipes": {
+    "rv1": "rbgy*",
+    "rv2": "rbgyp",
+    "rv3": "PSrb*",
+    "rv4": "PSgy*",
+    "rkey": "77777",
+    "rstar": "33888",
+    "rdisc": "PVpp*"
+   }
+  },
+  {
+   "key": "hand recipes",
+   "kind": "board",
+   "copies": 3,
+   "text": "Any three, three of a kind, 1+5+9.",
+   "source": "photo"
+  },
+  {
+   "key": "key bonus",
+   "kind": "card",
+   "copies": 4,
+   "text": "Favors back; a Prism fixed in the River that lets skulls in; Any card; a Prism for the pile.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "only two of the four key bonus cards were looked at (the other two are the Any card and a Prism)"
+ ]
+}

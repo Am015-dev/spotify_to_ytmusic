@@ -1,0 +1,29 @@
+{
+ "box": "x2",
+ "printed": "2 special kilns, 5 doubling chips",
+ "in_source": "all",
+ "cards": [
+  {
+   "key": "kiln-walled",
+   "kind": "kiln",
+   "copies": 1,
+   "text": "Tiles not taken stay on it.",
+   "source": "photo"
+  },
+  {
+   "key": "kiln-sharing",
+   "kind": "kiln",
+   "copies": 1,
+   "text": "The taker moves the other tiles to the direct left and right neighbours in any split; one colour is never split. The walled kiln may receive.",
+   "source": "photo"
+  },
+  {
+   "key": "doubling-chip",
+   "kind": "chip",
+   "copies": 5,
+   "text": "One per colour in a shared supply. Once per game per player, when setting a tile whose colour chip is still there, double that placement and keep the chip. Wall step goes in turn order from the starter.",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}

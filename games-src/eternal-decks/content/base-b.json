@@ -1,0 +1,31 @@
+{
+ "box": "base-b",
+ "printed": 14,
+ "in_source": 14,
+ "cards": [
+  {
+   "key": "ghost rows",
+   "kind": "row",
+   "copies": 4,
+   "text": "Same rules as ours: one colour rising; all one number; one colour 3 or more apart; any order, up to two cards a turn.",
+   "source": "photo"
+  },
+  {
+   "key": "purple Star cards",
+   "kind": "card",
+   "copies": 9,
+   "text": "Purple 1-9.",
+   "source": "photo"
+  },
+  {
+   "key": "stage card",
+   "kind": "board",
+   "copies": 1,
+   "text": "Gem for one 4 or any two cards.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "Keys (wooden)"
+ ]
+}

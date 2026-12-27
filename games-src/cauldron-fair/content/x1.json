@@ -1,0 +1,54 @@
+{
+ "box": "x1",
+ "printed": "1 rack in 2 parts, two sides of 13 glasses",
+ "in_source": "both sides now readable",
+ "cards": [
+  {
+   "key": "rack-side-score",
+   "kind": "board side",
+   "copies": 1,
+   "text": "End: add the numbers of all your chips (white too), divide by the number of your glass, score that many points, rounded down.",
+   "source": "photo",
+   "glasses": [
+    15,
+    13,
+    11,
+    9,
+    7,
+    6,
+    5,
+    5,
+    4,
+    4,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "key": "rack-side-shop",
+   "kind": "board side",
+   "copies": 1,
+   "text": "Whenever you shop, you may also buy points, as many as you can pay for; the price of one point is the number at your droplet glass. A droplet step may go to the pot or to this rack. Front side of the pots only.",
+   "source": "photo",
+   "glasses": [
+    12,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    5,
+    4,
+    4,
+    3,
+    3,
+    2
+   ]
+  }
+ ],
+ "unknown": [
+  "whether bought points count towards the limit of 2 purchases: the sheet names no limit for points"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "box": "x4",
+ "printed": "9 two-sided kilns",
+ "in_source": "all",
+ "cards": [
+  {
+   "key": "gold-extra",
+   "kind": "kiln side",
+   "copies": 1,
+   "text": "Each round all 9 kilns are shuffled plain side up, 5/7/9 are laid, then as many as there are players are turned over. After the fill it gets 1 more tile.",
+   "source": "photo"
+  },
+  {
+   "key": "gold-pull-cobalt",
+   "kind": "kiln side",
+   "copies": 1,
+   "text": "After the fill it takes 1 tile of its colour from each direct neighbour, if there.",
+   "source": "photo"
+  },
+  {
+   "key": "gold-pull-saffron",
+   "kind": "kiln side",
+   "copies": 1,
+   "text": "After the fill it takes 1 tile of its colour from each direct neighbour, if there.",
+   "source": "photo"
+  },
+  {
+   "key": "gold-pull-garnet",
+   "kind": "kiln side",
+   "copies": 1,
+   "text": "After the fill it takes 1 tile of its colour from each direct neighbour, if there.",
+   "source": "photo"
+  },
+  {
+   "key": "gold-pull-obsidian",
+   "kind": "kiln side",
+   "copies": 1,
+   "text": "After the fill it takes 1 tile of its colour from each direct neighbour, if there.",
+   "source": "photo"
+  },
+  {
+   "key": "gold-pull-frost",
+   "kind": "kiln side",
+   "copies": 1,
+   "text": "After the fill it takes 1 tile of its colour from each direct neighbour, if there.",
+   "source": "photo"
+  },
+  {
+   "key": "gold-keep",
+   "kind": "kiln side",
+   "copies": 1,
+   "text": "Tiles not taken stay on it.",
+   "source": "photo"
+  },
+  {
+   "key": "gold-share",
+   "kind": "kiln side",
+   "copies": 1,
+   "text": "The taker splits the other tiles between the two direct neighbours, one colour never split.",
+   "source": "photo"
+  },
+  {
+   "key": "gold-spare",
+   "kind": "kiln side",
+   "copies": 1,
+   "text": "The other tiles go to the middle; the taker keeps the kiln by their floor line until the round ends. Their next tile that must go to the floor lies on it, with no penalty.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "which of the five plain kiln faces is the keeper and which the pullers was matched by count only (the face with four inward arrows has no caption)",
+  "order when two set-up effects meet"
+ ]
+}

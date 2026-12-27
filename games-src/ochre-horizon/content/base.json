@@ -1,0 +1,96 @@
+{
+ "box": "base",
+ "printed": "1 maps",
+ "in_source": "mod map table, board picture for the north sea",
+ "cards": [
+  {
+   "key": "base",
+   "kind": "map",
+   "copies": 1,
+   "rows": [
+    [
+     "steel+steel",
+     "O:steel+steel",
+     "",
+     "O:card",
+     "O:"
+    ],
+    [
+     "",
+     "V:steel",
+     "",
+     "",
+     "",
+     "O:card+card"
+    ],
+    [
+     "V:card",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "steel"
+    ],
+    [
+     "V:plant+ti",
+     "plant",
+     "plant",
+     "plant",
+     "plant+plant",
+     "plant",
+     "plant",
+     "O:plant+plant"
+    ],
+    [
+     "V:plant+plant",
+     "plant+plant",
+     "R:plant+plant",
+     "O:plant+plant",
+     "O:plant+plant",
+     "O:plant+plant",
+     "plant+plant",
+     "plant+plant",
+     "plant+plant"
+    ],
+    [
+     "plant",
+     "plant+plant",
+     "plant",
+     "plant",
+     "plant",
+     "O:plant",
+     "O:plant",
+     "O:plant"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plant",
+     ""
+    ],
+    [
+     "steel+steel",
+     "",
+     "card",
+     "card",
+     "",
+     "ti"
+    ],
+    [
+     "steel",
+     "steel+steel",
+     "",
+     "",
+     "O:ti+ti"
+    ]
+   ],
+   "text": "Spaces top row first, left to right: O ocean, V volcano, R reserved city; after it the placement bonus.",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}

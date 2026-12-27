@@ -1,0 +1,29 @@
+{
+ "box": "base-e",
+ "printed": 60,
+ "in_source": 60,
+ "cards": [
+  {
+   "key": "drift deck",
+   "kind": "card",
+   "copies": 40,
+   "text": "1-9 in red, blue, green, yellow and 4 Prisms.",
+   "source": "photo"
+  },
+  {
+   "key": "drift sleepers",
+   "kind": "sleeper",
+   "copies": 4,
+   "text": "Lose top card; two cards leave the rows; a River Prism leaves; takes a Gem back.",
+   "source": "photo"
+  },
+  {
+   "key": "task cards",
+   "kind": "task",
+   "copies": 16,
+   "text": "4 start tasks (hold a 1-5 of your colour at Star 3 or 4), 6 7 8 9 before Star 3, 8 general: Gem recipe x2, Star x2, column of one colour, Gem to Sleeper 7-9, hold a Prism at Star 2 or 4, two Prisms side by side.",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}

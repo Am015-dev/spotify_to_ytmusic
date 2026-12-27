@@ -1,0 +1,129 @@
+{
+ "box": "base",
+ "printed": "100 tiles, 9 kilns, 4 two-sided boards, 1 starter marker, 4 score markers",
+ "in_source": "all but score markers",
+ "cards": [
+  {
+   "key": "tile-cobalt",
+   "kind": "tile",
+   "copies": 20,
+   "text": "Plain glaze tile.",
+   "source": "photo"
+  },
+  {
+   "key": "tile-saffron",
+   "kind": "tile",
+   "copies": 20,
+   "text": "Plain glaze tile.",
+   "source": "photo"
+  },
+  {
+   "key": "tile-garnet",
+   "kind": "tile",
+   "copies": 20,
+   "text": "Plain glaze tile.",
+   "source": "photo"
+  },
+  {
+   "key": "tile-obsidian",
+   "kind": "tile",
+   "copies": 20,
+   "text": "Plain glaze tile.",
+   "source": "photo"
+  },
+  {
+   "key": "tile-frost",
+   "kind": "tile",
+   "copies": 20,
+   "text": "Plain glaze tile.",
+   "source": "photo"
+  },
+  {
+   "key": "kiln",
+   "kind": "kiln",
+   "copies": 9,
+   "text": "Holds 4 tiles each round. 5, 7 or 9 are used for 2, 3 or 4 players.",
+   "source": "photo"
+  },
+  {
+   "key": "board-painted",
+   "kind": "board side",
+   "copies": 4,
+   "text": "Five racks of size 1 to 5, a 5x5 wall, a floor line and a score track from 0 to 100.",
+   "source": "photo",
+   "floor": [
+    -1,
+    -1,
+    -2,
+    -2,
+    -2,
+    -3,
+    -3
+   ],
+   "end_bonus": {
+    "row": 2,
+    "column": 7,
+    "colour": 10
+   },
+   "wall": [
+    [
+     "cobalt",
+     "saffron",
+     "garnet",
+     "obsidian",
+     "frost"
+    ],
+    [
+     "frost",
+     "cobalt",
+     "saffron",
+     "garnet",
+     "obsidian"
+    ],
+    [
+     "obsidian",
+     "frost",
+     "cobalt",
+     "saffron",
+     "garnet"
+    ],
+    [
+     "garnet",
+     "obsidian",
+     "frost",
+     "cobalt",
+     "saffron"
+    ],
+    [
+     "saffron",
+     "garnet",
+     "obsidian",
+     "frost",
+     "cobalt"
+    ]
+   ]
+  },
+  {
+   "key": "board-blank",
+   "kind": "board side",
+   "copies": 4,
+   "text": "Same board, wall without colours: any free space of the row, each colour once per row and column.",
+   "source": "photo"
+  },
+  {
+   "key": "sun-token",
+   "kind": "marker",
+   "copies": 1,
+   "text": "Goes to the first taker from the middle, sits on the floor line and counts there as a tile.",
+   "source": "photo"
+  },
+  {
+   "key": "first-player",
+   "kind": "set-up rule",
+   "copies": 1,
+   "text": "The player who last visited a certain country starts.",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}

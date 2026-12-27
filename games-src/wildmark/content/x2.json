@@ -1,0 +1,22 @@
+{
+ "box": "x2",
+ "printed": 2,
+ "in_source": 2,
+ "cards": [
+  {
+   "key": "bear T",
+   "kind": "scoring",
+   "copies": 1,
+   "text": "Bears beside a salmon and beside no bear; 1..7 score 3 6 9 13 17 22 27.",
+   "source": "photo"
+  },
+  {
+   "key": "hawk T",
+   "kind": "scoring",
+   "copies": 1,
+   "text": "Hawks with a straight sight line to both an elk and a fox; 1..7 score 3 6 9 13 17 22 27.",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}

@@ -1,0 +1,64 @@
+{
+ "box": "x3",
+ "printed": "4 two-sided boards, 4 clear overlays",
+ "in_source": "boards yes, overlays no (look)",
+ "cards": [
+  {
+   "key": "glass-doubling",
+   "kind": "board side",
+   "copies": 4,
+   "text": "Unmarked wall with five printed x2 spaces that accept only their colour; a tile set there scores its placement twice. Positions are row,column counted from 1.",
+   "source": "photo",
+   "floor": [
+    -1,
+    0,
+    -1,
+    -2,
+    -1,
+    -2,
+    -3
+   ],
+   "end_bonus": {
+    "row": 2,
+    "column": 7,
+    "colour": 10
+   },
+   "spaces": {
+    "1,4": "obsidian",
+    "2,1": "frost",
+    "3,3": "saffron",
+    "4,5": "cobalt",
+    "5,2": "garnet"
+   }
+  },
+  {
+   "key": "glass-bonus",
+   "kind": "board side",
+   "copies": 4,
+   "text": "Unmarked wall with five printed colour spaces that accept only their colour; no doubling.",
+   "source": "photo",
+   "floor": [
+    -1,
+    0,
+    -1,
+    -2,
+    -1,
+    -2,
+    -3
+   ],
+   "end_bonus": {
+    "row": 3,
+    "column": 10,
+    "colour": 12
+   },
+   "spaces": {
+    "2,2": "cobalt",
+    "2,4": "garnet",
+    "3,3": "frost",
+    "4,2": "obsidian",
+    "4,4": "saffron"
+   }
+  }
+ ],
+ "unknown": []
+}

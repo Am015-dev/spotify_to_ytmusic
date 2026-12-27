@@ -1,0 +1,63 @@
+{
+ "box": "base",
+ "printed": 105,
+ "in_source": 105,
+ "cards": [
+  {
+   "key": "tiles",
+   "kind": "tiles",
+   "copies": 85,
+   "text": "All 85 tiles (25 keystones, 60 two-land) read and compared with data.js: identical lands and animals.",
+   "source": "photo"
+  },
+  {
+   "key": "scoring A-D",
+   "kind": "scoring cards",
+   "copies": 20,
+   "text": "All 20 cards read; every point table matches ours.",
+   "source": "photo",
+   "numbers": {
+    "bear": {
+     "A": "pairs 4 11 19 27",
+     "B": "group of 3: 10",
+     "C": "1/2/3: 2 5 8, +3 all sizes",
+     "D": "2/3/4: 5 8 13"
+    },
+    "elk": {
+     "A": "lines 2 5 9 13",
+     "B": "shapes 2 5 9 13",
+     "C": "group 1..8+: 2 4 7 10 14 18 23 28",
+     "D": "ring 1..6: 2 5 8 12 16 21"
+    },
+    "salmon": {
+     "A": "run 1..7+: 2 5 8 12 16 20 25",
+     "B": "run 1..5+: 2 4 9 11 17",
+     "C": "run 3/4/5+: 10 12 15",
+     "D": "run 3+: 1 per salmon and per adjacent animal"
+    },
+    "hawk": {
+     "A": "lone 1..8+: 2 5 8 11 14 18 22 26",
+     "B": "lone and seeing 2..8: 5 9 12 16 20 24 28",
+     "C": "3 per sight line",
+     "D": "pair, kinds between 1/2/3+: 4 7 9"
+    },
+    "fox": {
+     "A": "1 per kind beside, foxes count",
+     "B": "kinds of pairs 1/2/3: 3 5 7",
+     "C": "most common kind, 1 each",
+     "D": "fox pair, kinds of pairs 1..4: 5 7 9 11"
+    }
+   }
+  },
+  {
+   "key": "starting triads",
+   "kind": "start",
+   "copies": 5,
+   "text": "The 5 unmarked triads; compared by sight only for count.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "Family and Middle cards, 15 scenarios, goals, trail: not looked for (rule book content)"
+ ]
+}

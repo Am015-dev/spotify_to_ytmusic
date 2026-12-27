@@ -1,0 +1,74 @@
+{
+ "box": "x3",
+ "printed": "20 fortune cards, 8 patients, 20 two-sided essence cards, 4 teal book pages",
+ "in_source": "all but the 9 cards below; glasses and book prices checked and equal",
+ "cards": [
+  {
+   "key": "card-aunt-guest",
+   "kind": "fortune card, lasts the day, needs the aunts box",
+   "copies": 1,
+   "text": "Turn up one aunt tile that is not in this game. Everyone may use it once this day, free.",
+   "source": "photo"
+  },
+  {
+   "key": "card-twofold-sale",
+   "kind": "fortune card, lasts the day",
+   "copies": 1,
+   "text": "If you buy 2 chips this day, take a second copy of the cheaper one free.",
+   "source": "photo"
+  },
+  {
+   "key": "card-red-offer",
+   "kind": "fortune card, at once, choose",
+   "copies": 1,
+   "text": "Either take 1 ruby, roll the bonus die once and move your rat stone 3 further, or take a red 2.",
+   "source": "photo"
+  },
+  {
+   "key": "card-nosy-neighbour",
+   "kind": "fortune card, at once, choose",
+   "copies": 1,
+   "text": "Either your left neighbour removes a white 1 from their bag for good, or that neighbour takes any chip they like from the supply.",
+   "source": "photo"
+  },
+  {
+   "key": "card-rat-trade",
+   "kind": "fortune card, at once, may",
+   "copies": 1,
+   "text": "Move your rat stone back 2, 4 or 6 to take any 1, 2 or 4 chip, not purple.",
+   "source": "photo"
+  },
+  {
+   "key": "card-ruby-draw",
+   "kind": "fortune card, at once",
+   "copies": 1,
+   "text": "Everyone draws 1 chip, takes as many rubies as its number and puts it back.",
+   "source": "photo"
+  },
+  {
+   "key": "card-rat-hire",
+   "kind": "fortune card, at once, may",
+   "copies": 1,
+   "text": "Pay 1 ruby to move your rat stone 1 further, up to 3 times.",
+   "source": "photo"
+  },
+  {
+   "key": "card-kind-return",
+   "kind": "fortune card, lasts the day",
+   "copies": 1,
+   "text": "While your pot has not exploded you may, once, put your white 3 back in the bag at any time; your left neighbour then gets 2 rubies.",
+   "source": "photo"
+  },
+  {
+   "key": "card-rat-coin",
+   "kind": "fortune card, lasts the day",
+   "copies": 1,
+   "text": "When shopping, you have 1 coin more for each rat tail between you and the leader.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "who picks between the two halves of card-nosy-neighbour is read as the card holder",
+  "card texts read from the second English edition"
+ ]
+}

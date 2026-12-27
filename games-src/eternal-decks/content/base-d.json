@@ -1,0 +1,65 @@
+{
+ "box": "base-d",
+ "printed": 55,
+ "in_source": 55,
+ "cards": [
+  {
+   "key": "wind",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "You may play one or two cards a turn.",
+   "source": "photo",
+   "cards": "Sr Sr Sr 1r 3b 6b 6g 9g",
+   "ability": false
+  },
+  {
+   "key": "ruff",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "Two cards of one colour may touch.",
+   "source": "photo",
+   "cards": "Sb Sb Sb 2b 2g 3g 8y 9y",
+   "ability": false
+  },
+  {
+   "key": "lamp",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "Everyone draws back to 4 cards.",
+   "source": "photo",
+   "cards": "Sg Sg Sg 4g 4r 5r 6y 7y",
+   "ability": false
+  },
+  {
+   "key": "ember",
+   "kind": "sleeper + deck",
+   "copies": 8,
+   "text": "Two equal numbers may touch.",
+   "source": "photo",
+   "cards": "Sy Sy Sy 3y 3b 5b 6r 9r",
+   "ability": false
+  },
+  {
+   "key": "doorkeeper deck",
+   "kind": "card",
+   "copies": 16,
+   "text": "First half: skull red blue green yellow, pair Gem, mix hands, two idle (3 players). Second half: skull red blue green yellow purple purple, three-of-a-kind Gem, mix hands.",
+   "source": "photo"
+  },
+  {
+   "key": "blank skulls",
+   "kind": "card",
+   "copies": 4,
+   "text": "Star bonus skull without a colour.",
+   "source": "photo"
+  },
+  {
+   "key": "strength track",
+   "kind": "board",
+   "copies": 1,
+   "text": "0-20, Keys marked at 15, 10, 5, 0.",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}

@@ -1,0 +1,43 @@
+{
+ "box": "x4",
+ "printed": 15,
+ "in_source": 3,
+ "cards": [
+  {
+   "key": "forest P2",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point per two animals of the same kind on forest.",
+   "source": "photo"
+  },
+  {
+   "key": "forest P3",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "Largest forest area 5, 6-7, 8-9, 10-11, 12+ tiles: 1 2 3 4 5.",
+   "source": "photo",
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "key": "marsh P1",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "4 points.",
+   "source": "photo",
+   "numbers": [
+    4
+   ]
+  }
+ ],
+ "unknown": [
+  "meadow P1",
+  "P1 peak, forest, river: not in these mods (ours from earlier photos)",
+  "P2 and P3 of peak, meadow, marsh, river (8 cards): in no mod checked"
+ ]
+}

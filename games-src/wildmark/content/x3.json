@@ -1,0 +1,806 @@
+{
+ "box": "x3",
+ "printed": 120,
+ "in_source": 120,
+ "cards": [
+  {
+   "key": "peak A",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your hawk on peak.",
+   "source": "photo"
+  },
+  {
+   "key": "peak B",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your bear on peak.",
+   "source": "photo"
+  },
+  {
+   "key": "peak C",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your elk on peak.",
+   "source": "photo"
+  },
+  {
+   "key": "peak D",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your fox and salmon on peak.",
+   "source": "photo"
+  },
+  {
+   "key": "peak E",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 per different animal on the largest area of this land.",
+   "source": "photo"
+  },
+  {
+   "key": "peak F",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "3 per two keystones of this land that hold an animal.",
+   "source": "photo"
+  },
+  {
+   "key": "peak G",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 per area of this land.",
+   "source": "photo"
+  },
+  {
+   "key": "peak H",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "2 per area of 2 or more tiles.",
+   "source": "photo"
+  },
+  {
+   "key": "peak I",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "The two largest areas count together.",
+   "source": "photo"
+  },
+  {
+   "key": "peak J",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "The largest area counts 2 tiles more.",
+   "source": "photo"
+  },
+  {
+   "key": "peak K",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "6 points, less 1 per area of this land.",
+   "source": "photo"
+  },
+  {
+   "key": "peak L",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "3 points.",
+   "source": "photo"
+  },
+  {
+   "key": "forest A",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your bear on forest.",
+   "source": "photo"
+  },
+  {
+   "key": "forest B",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your elk on forest.",
+   "source": "photo"
+  },
+  {
+   "key": "forest C",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your fox on forest.",
+   "source": "photo"
+  },
+  {
+   "key": "forest D",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your hawk and salmon on forest.",
+   "source": "photo"
+  },
+  {
+   "key": "forest E",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 per different animal on the largest area of this land.",
+   "source": "photo"
+  },
+  {
+   "key": "forest F",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "3 per two keystones of this land that hold an animal.",
+   "source": "photo"
+  },
+  {
+   "key": "forest G",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 per area of this land.",
+   "source": "photo"
+  },
+  {
+   "key": "forest H",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "2 per area of 2 or more tiles.",
+   "source": "photo"
+  },
+  {
+   "key": "forest I",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "The two largest areas count together.",
+   "source": "photo"
+  },
+  {
+   "key": "forest J",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "The largest area counts 2 tiles more.",
+   "source": "photo"
+  },
+  {
+   "key": "forest K",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "6 points, less 1 per area of this land.",
+   "source": "photo"
+  },
+  {
+   "key": "forest L",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "3 points.",
+   "source": "photo"
+  },
+  {
+   "key": "meadow A",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your elk on meadow.",
+   "source": "photo"
+  },
+  {
+   "key": "meadow B",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your fox on meadow.",
+   "source": "photo"
+  },
+  {
+   "key": "meadow C",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your salmon on meadow.",
+   "source": "photo"
+  },
+  {
+   "key": "meadow D",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your hawk and bear on meadow.",
+   "source": "photo"
+  },
+  {
+   "key": "meadow E",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 per different animal on the largest area of this land.",
+   "source": "photo"
+  },
+  {
+   "key": "meadow F",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "3 per two keystones of this land that hold an animal.",
+   "source": "photo"
+  },
+  {
+   "key": "meadow G",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 per area of this land.",
+   "source": "photo"
+  },
+  {
+   "key": "meadow H",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "2 per area of 2 or more tiles.",
+   "source": "photo"
+  },
+  {
+   "key": "meadow I",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "The two largest areas count together.",
+   "source": "photo"
+  },
+  {
+   "key": "meadow J",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "The largest area counts 2 tiles more.",
+   "source": "photo"
+  },
+  {
+   "key": "meadow K",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "6 points, less 1 per area of this land.",
+   "source": "photo"
+  },
+  {
+   "key": "meadow L",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "3 points.",
+   "source": "photo"
+  },
+  {
+   "key": "marsh A",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your fox on marsh.",
+   "source": "photo"
+  },
+  {
+   "key": "marsh B",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your salmon on marsh.",
+   "source": "photo"
+  },
+  {
+   "key": "marsh C",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your hawk on marsh.",
+   "source": "photo"
+  },
+  {
+   "key": "marsh D",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your bear and elk on marsh.",
+   "source": "photo"
+  },
+  {
+   "key": "marsh E",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 per different animal on the largest area of this land.",
+   "source": "photo"
+  },
+  {
+   "key": "marsh F",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "3 per two keystones of this land that hold an animal.",
+   "source": "photo"
+  },
+  {
+   "key": "marsh G",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 per area of this land.",
+   "source": "photo"
+  },
+  {
+   "key": "marsh H",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "2 per area of 2 or more tiles.",
+   "source": "photo"
+  },
+  {
+   "key": "marsh I",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "The two largest areas count together.",
+   "source": "photo"
+  },
+  {
+   "key": "marsh J",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "The largest area counts 2 tiles more.",
+   "source": "photo"
+  },
+  {
+   "key": "marsh K",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "6 points, less 1 per area of this land.",
+   "source": "photo"
+  },
+  {
+   "key": "marsh L",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "3 points.",
+   "source": "photo"
+  },
+  {
+   "key": "river A",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your salmon on river.",
+   "source": "photo"
+  },
+  {
+   "key": "river B",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your hawk on river.",
+   "source": "photo"
+  },
+  {
+   "key": "river C",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your bear on river.",
+   "source": "photo"
+  },
+  {
+   "key": "river D",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point for each of your elk and fox on river.",
+   "source": "photo"
+  },
+  {
+   "key": "river E",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 per different animal on the largest area of this land.",
+   "source": "photo"
+  },
+  {
+   "key": "river F",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "3 per two keystones of this land that hold an animal.",
+   "source": "photo"
+  },
+  {
+   "key": "river G",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 per area of this land.",
+   "source": "photo"
+  },
+  {
+   "key": "river H",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "2 per area of 2 or more tiles.",
+   "source": "photo"
+  },
+  {
+   "key": "river I",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "The two largest areas count together.",
+   "source": "photo"
+  },
+  {
+   "key": "river J",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "The largest area counts 2 tiles more.",
+   "source": "photo"
+  },
+  {
+   "key": "river K",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "6 points, less 1 per area of this land.",
+   "source": "photo"
+  },
+  {
+   "key": "river L",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "3 points.",
+   "source": "photo"
+  },
+  {
+   "key": "tile 1",
+   "kind": "tile",
+   "copies": 1,
+   "text": "PRWs*",
+   "source": "photo",
+   "code": "PRWs*"
+  },
+  {
+   "key": "tile 2",
+   "kind": "tile",
+   "copies": 1,
+   "text": "RFMb*",
+   "source": "photo",
+   "code": "RFMb*"
+  },
+  {
+   "key": "tile 3",
+   "kind": "tile",
+   "copies": 1,
+   "text": "PFMe*",
+   "source": "photo",
+   "code": "PFMe*"
+  },
+  {
+   "key": "tile 4",
+   "kind": "tile",
+   "copies": 1,
+   "text": "MFRb*",
+   "source": "photo",
+   "code": "MFRb*"
+  },
+  {
+   "key": "tile 5",
+   "kind": "tile",
+   "copies": 1,
+   "text": "MMb*",
+   "source": "photo",
+   "code": "MMb*"
+  },
+  {
+   "key": "tile 6",
+   "kind": "tile",
+   "copies": 1,
+   "text": "MFPe*",
+   "source": "photo",
+   "code": "MFPe*"
+  },
+  {
+   "key": "tile 7",
+   "kind": "tile",
+   "copies": 1,
+   "text": "FWPf*",
+   "source": "photo",
+   "code": "FWPf*"
+  },
+  {
+   "key": "tile 8",
+   "kind": "tile",
+   "copies": 1,
+   "text": "PPf*",
+   "source": "photo",
+   "code": "PPf*"
+  },
+  {
+   "key": "tile 9",
+   "kind": "tile",
+   "copies": 1,
+   "text": "RRs*",
+   "source": "photo",
+   "code": "RRs*"
+  },
+  {
+   "key": "tile 10",
+   "kind": "tile",
+   "copies": 1,
+   "text": "WRPs*",
+   "source": "photo",
+   "code": "WRPs*"
+  },
+  {
+   "key": "tile 11",
+   "kind": "tile",
+   "copies": 1,
+   "text": "FFe*",
+   "source": "photo",
+   "code": "FFe*"
+  },
+  {
+   "key": "tile 12",
+   "kind": "tile",
+   "copies": 1,
+   "text": "MRWh*",
+   "source": "photo",
+   "code": "MRWh*"
+  },
+  {
+   "key": "tile 13",
+   "kind": "tile",
+   "copies": 1,
+   "text": "WWh*",
+   "source": "photo",
+   "code": "WWh*"
+  },
+  {
+   "key": "tile 14",
+   "kind": "tile",
+   "copies": 1,
+   "text": "PWFf*",
+   "source": "photo",
+   "code": "PWFf*"
+  },
+  {
+   "key": "tile 15",
+   "kind": "tile",
+   "copies": 1,
+   "text": "WRMh*",
+   "source": "photo",
+   "code": "WRMh*"
+  },
+  {
+   "key": "tile 16",
+   "kind": "tile",
+   "copies": 1,
+   "text": "WP4sf",
+   "source": "photo",
+   "code": "WP4sf"
+  },
+  {
+   "key": "tile 17",
+   "kind": "tile",
+   "copies": 1,
+   "text": "PR4sb",
+   "source": "photo",
+   "code": "PR4sb"
+  },
+  {
+   "key": "tile 18",
+   "kind": "tile",
+   "copies": 1,
+   "text": "PW4eh",
+   "source": "photo",
+   "code": "PW4eh"
+  },
+  {
+   "key": "tile 19",
+   "kind": "tile",
+   "copies": 1,
+   "text": "FR4es",
+   "source": "photo",
+   "code": "FR4es"
+  },
+  {
+   "key": "tile 20",
+   "kind": "tile",
+   "copies": 1,
+   "text": "RW4sf",
+   "source": "photo",
+   "code": "RW4sf"
+  },
+  {
+   "key": "tile 21",
+   "kind": "tile",
+   "copies": 1,
+   "text": "MF4eb",
+   "source": "photo",
+   "code": "MF4eb"
+  },
+  {
+   "key": "tile 22",
+   "kind": "tile",
+   "copies": 1,
+   "text": "MW4bf",
+   "source": "photo",
+   "code": "MW4bf"
+  },
+  {
+   "key": "tile 23",
+   "kind": "tile",
+   "copies": 1,
+   "text": "FM4fh",
+   "source": "photo",
+   "code": "FM4fh"
+  },
+  {
+   "key": "tile 24",
+   "kind": "tile",
+   "copies": 1,
+   "text": "MP4bs",
+   "source": "photo",
+   "code": "MP4bs"
+  },
+  {
+   "key": "tile 25",
+   "kind": "tile",
+   "copies": 1,
+   "text": "FP4fh",
+   "source": "photo",
+   "code": "FP4fh"
+  },
+  {
+   "key": "tile 26",
+   "kind": "tile",
+   "copies": 1,
+   "text": "FW4bh",
+   "source": "photo",
+   "code": "FW4bh"
+  },
+  {
+   "key": "tile 27",
+   "kind": "tile",
+   "copies": 1,
+   "text": "WF4ef",
+   "source": "photo",
+   "code": "WF4ef"
+  },
+  {
+   "key": "tile 28",
+   "kind": "tile",
+   "copies": 1,
+   "text": "WR4bf",
+   "source": "photo",
+   "code": "WR4bf"
+  },
+  {
+   "key": "tile 29",
+   "kind": "tile",
+   "copies": 1,
+   "text": "WM4es",
+   "source": "photo",
+   "code": "WM4es"
+  },
+  {
+   "key": "tile 30",
+   "kind": "tile",
+   "copies": 1,
+   "text": "RM4bh",
+   "source": "photo",
+   "code": "RM4bh"
+  },
+  {
+   "key": "tile 31",
+   "kind": "tile",
+   "copies": 1,
+   "text": "PF4eb",
+   "source": "photo",
+   "code": "PF4eb"
+  },
+  {
+   "key": "tile 32",
+   "kind": "tile",
+   "copies": 1,
+   "text": "RP4hs",
+   "source": "photo",
+   "code": "RP4hs"
+  },
+  {
+   "key": "tile 33",
+   "kind": "tile",
+   "copies": 1,
+   "text": "PM4sh",
+   "source": "photo",
+   "code": "PM4sh"
+  },
+  {
+   "key": "tile 34",
+   "kind": "tile",
+   "copies": 1,
+   "text": "MR4ef",
+   "source": "photo",
+   "code": "MR4ef"
+  },
+  {
+   "key": "tile 35",
+   "kind": "tile",
+   "copies": 1,
+   "text": "RF4eh",
+   "source": "photo",
+   "code": "RF4eh"
+  },
+  {
+   "key": "tile 36",
+   "kind": "tile",
+   "copies": 1,
+   "text": "PRMbfh",
+   "source": "photo",
+   "code": "PRMbfh"
+  },
+  {
+   "key": "tile 37",
+   "kind": "tile",
+   "copies": 1,
+   "text": "PRFseh",
+   "source": "photo",
+   "code": "PRFseh"
+  },
+  {
+   "key": "tile 38",
+   "kind": "tile",
+   "copies": 1,
+   "text": "WFMbes",
+   "source": "photo",
+   "code": "WFMbes"
+  },
+  {
+   "key": "tile 39",
+   "kind": "tile",
+   "copies": 1,
+   "text": "WPMbsf",
+   "source": "photo",
+   "code": "WPMbsf"
+  },
+  {
+   "key": "tile 40",
+   "kind": "tile",
+   "copies": 1,
+   "text": "WRFefh",
+   "source": "photo",
+   "code": "WRFefh"
+  },
+  {
+   "key": "tile 41",
+   "kind": "tile",
+   "copies": 1,
+   "text": "PPsef",
+   "source": "photo",
+   "code": "PPsef"
+  },
+  {
+   "key": "tile 42",
+   "kind": "tile",
+   "copies": 1,
+   "text": "RRbhs",
+   "source": "photo",
+   "code": "RRbhs"
+  },
+  {
+   "key": "tile 43",
+   "kind": "tile",
+   "copies": 1,
+   "text": "WWfhs",
+   "source": "photo",
+   "code": "WWfhs"
+  },
+  {
+   "key": "tile 44",
+   "kind": "tile",
+   "copies": 1,
+   "text": "FFbef",
+   "source": "photo",
+   "code": "FFbef"
+  },
+  {
+   "key": "tile 45",
+   "kind": "tile",
+   "copies": 1,
+   "text": "MMbeh",
+   "source": "photo",
+   "code": "MMbeh"
+  },
+  {
+   "key": "scoring E F G",
+   "kind": "scoring cards",
+   "copies": 15,
+   "text": "All 15 read: numbers and effects match ours.",
+   "source": "photo"
+  },
+  {
+   "key": "starting triads",
+   "kind": "start",
+   "copies": 5,
+   "text": "Keystone, left, right: RRb*/MWfbh/PFes; WWs*/MPsbf/RFeh; MMh*/PRfbh/WFes; PPe*/MFheb/RWfs; FFf*/PWshf/MRbe. Match ours.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "exact rotation of the two halves on each tile is given only as edge counts",
+  "20 scenarios and 20 goals: not in this mod (rule book)"
+ ],
+ "legend": "lands M peak, F forest, P meadow, W marsh, R river; animals b bear, e elk, s salmon, h hawk, f fox; 4 = first land holds 4 edges, second 2; three lands = 2 edges each, clockwise; * = keystone with acorn"
+}

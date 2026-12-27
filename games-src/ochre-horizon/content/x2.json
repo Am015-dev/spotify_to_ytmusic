@@ -1,0 +1,184 @@
+{
+ "box": "x2",
+ "printed": "2 maps",
+ "in_source": "mod map table, board picture for the north sea",
+ "cards": [
+  {
+   "key": "a",
+   "kind": "map",
+   "copies": 1,
+   "rows": [
+    [
+     "O:plant+plant",
+     "plant+plant",
+     "plant+plant",
+     "plant+steel",
+     "plant"
+    ],
+    [
+     "O:plant+plant",
+     "plant+plant",
+     "plant",
+     "plant+steel",
+     "plant",
+     "plant"
+    ],
+    [
+     "O:plant",
+     "plant",
+     "steel",
+     "steel",
+     "",
+     "plant+plant",
+     "card+plant"
+    ],
+    [
+     "O:plant",
+     "plant",
+     "steel",
+     "steel+steel",
+     "steel",
+     "O:plant",
+     "O:plant",
+     "plant"
+    ],
+    [
+     "card",
+     "",
+     "",
+     "steel+steel",
+     "",
+     "O:card",
+     "O:heat+heat+heat",
+     "O:",
+     "plant"
+    ],
+    [
+     "ti",
+     "",
+     "steel",
+     "",
+     "",
+     "O:",
+     "O:steel",
+     ""
+    ],
+    [
+     "O:ti+ti",
+     "",
+     "",
+     "card",
+     "",
+     "",
+     "ti"
+    ],
+    [
+     "steel",
+     "card",
+     "heat+heat",
+     "heat+heat",
+     "ti",
+     "ti"
+    ],
+    [
+     "",
+     "heat+heat",
+     "pay6_ocean",
+     "heat+heat",
+     ""
+    ]
+   ],
+   "text": "Spaces top row first, left to right: O ocean, V volcano, R reserved city; after it the placement bonus.",
+   "source": "photo"
+  },
+  {
+   "key": "b",
+   "kind": "map",
+   "copies": 1,
+   "rows": [
+    [
+     "O:",
+     "O:ti",
+     "O:card",
+     "O:steel",
+     "card"
+    ],
+    [
+     "V:ti",
+     "",
+     "",
+     "O:",
+     "O:",
+     "steel+steel"
+    ],
+    [
+     "V:ti+ti",
+     "",
+     "card",
+     "",
+     "O:plant",
+     "O:",
+     "V:card+card+card"
+    ],
+    [
+     "plant",
+     "plant",
+     "plant",
+     "O:plant+plant",
+     "plant",
+     "O:plant",
+     "O:plant",
+     "plant+steel"
+    ],
+    [
+     "plant+plant",
+     "plant+plant",
+     "plant+plant",
+     "O:plant+plant",
+     "plant+plant",
+     "plant+plant+plant",
+     "plant+plant",
+     "plant+plant",
+     "V:plant+ti"
+    ],
+    [
+     "steel",
+     "plant",
+     "plant",
+     "plant",
+     "plant",
+     "plant",
+     "plant",
+     ""
+    ],
+    [
+     "ti",
+     "steel",
+     "",
+     "",
+     "steel",
+     "",
+     ""
+    ],
+    [
+     "steel+steel",
+     "",
+     "",
+     "",
+     "steel+steel",
+     ""
+    ],
+    [
+     "steel",
+     "",
+     "card",
+     "card",
+     "steel+steel"
+    ]
+   ],
+   "text": "Spaces top row first, left to right: O ocean, V volcano, R reserved city; after it the placement bonus.",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}
