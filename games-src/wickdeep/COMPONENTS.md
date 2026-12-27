@@ -21,7 +21,7 @@ All content is original (names, card effects, monsters, maps, story). Counts and
 | Perks | the published list per hero | modifier-deck changes | same |
 | Secret goals | 32 | the 32 published conditions, 1 check each (test/goals.test.js) | the same |
 | Items | 36 kinds, 52 cards | src/gear.js: head, body, legs, hand, small | same by function |
-| Adventures | 25 on the road (src/pub.js) + 34 extra ones of our own | foes, things, rules, goals, rewards, links as published; map shapes ours | 25-scenario campaign |
+| Adventures | 25 on the road (src/pub.js) + 34 extra ones of our own | foes, things, rules, goals, rewards, links as published; floor plans as printed | 25-scenario campaign |
 | Town events | 22 on the road (src/pubevents.js) | published effects, own story | the same |
 | Map tiles | per scenario ASCII hex maps | rooms, doors, obstacles, traps, brine, rubble, coins, chests, exits | hex map tiles and overlays |
 | Goals used | kill all, boss, loot N chests, escape, reach, survive N rounds, destroy N objectives | same kinds of goals |

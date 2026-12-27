@@ -1,5 +1,5 @@
 // The road: 25 adventures in the published order (ids 301 to 325). Foes per party size, things to break, rules, goals, losses, rewards and links are the published ones
-// (sources and what we had to deduce: coverage.json). Maps, names, story and pictures are ours. Read by src/pubrules.js. No DOM. Loads after foes.js + gear.js, before regions.js.
+// (sources and what we had to deduce: coverage.json). Names, story and pictures are ours; the maps drawn here are replaced by the printed ones of src/maps-a.js, -b and -c. Read by src/pubrules.js. No DOM. Loads after foes.js + gear.js, before regions.js.
 // map: ' ' '#' wall, '.' floor, S start, D door, L barred door (a rule opens it), X exit, o block, ^ trap, : rubble, ~ brine, $ coin.
 //   a b c d e = foe places of room 1 2 3 4 5, filled in reading order from `foes`; 1 to 5 = names a room without foes; A B C E = marks the rules point at.
 // foes: 'kind 2n+1e / 3n / 4e; kind ...' for 2 / 3 / 4 heroes. Rules get Q, the helpers of pubrules.js.

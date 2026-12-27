@@ -149,12 +149,12 @@
      "source": "BOOK"
     },
     {
-     "what": "Shape of the 25 maps: where doors, obstacles, traps, rubble and coins lie",
+     "what": "Floor plans of the 25 maps: spaces, walls, doors, obstacles, traps, rubble, coins, starting spaces, foes by party size",
      "published": 25,
      "ours": 25,
-     "state": "ours",
-     "source": "LIST",
-     "note": "searched the learning book, the glossary, the player wiki, two open data sets and guides: only the first map has a public picture. Rooms, their order, foes, things and chests are the published ones, the floor plan is ours"
+     "state": "in",
+     "source": "BOOK",
+     "note": "All 25 laid over the pages of the printed adventure book and its second book on 27 Dec: no difference (src/maps-a.js, maps-b.js, maps-c.js). Between the stands and the ring of adventure 23 stands a row of blocked spaces instead of a gap"
     },
     {
      "what": "Story and names",
@@ -2284,10 +2284,10 @@
     },
     {
      "rule": "Adventure 10, goal: every foe",
-     "state": "not public",
+     "state": "in",
      "test": "test/pub.test.js: 10 traps",
-     "source": "LIST",
-     "note": "Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: every foe beaten. Photo wanted: adventure book, first page of adventure 10 (goal and special rules)"
+     "source": "BOOK",
+     "note": "read in the printed adventure book, 27 Dec"
     },
     {
      "rule": "Adventure 10: a sprung trap hurts everybody beside it",
@@ -2351,10 +2351,10 @@
     },
     {
      "rule": "Adventure 13, goal: every foe",
-     "state": "not public",
+     "state": "in",
      "test": "test/pub.test.js: 13 a bat",
-     "source": "LIST",
-     "note": "Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: every foe beaten. Photo wanted: adventure book, first page of adventure 13 (goal and special rules)"
+     "source": "BOOK",
+     "note": "read in the printed adventure book, 27 Dec"
     },
     {
      "rule": "Adventure 13: a bat comes each round while a slime of the last room lives",
@@ -2370,10 +2370,10 @@
     },
     {
      "rule": "Adventure 14, goal: every foe",
-     "state": "not public",
+     "state": "in",
      "test": "test/pub.test.js: 14 spiders",
-     "source": "LIST",
-     "note": "Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. One video text says all enemies are beaten; no wording of the book. Ours: every foe beaten. Photo wanted: adventure book, first page of adventure 14 (goal and special rules)"
+     "source": "BOOK",
+     "note": "read in the printed adventure book, 27 Dec"
     },
     {
      "rule": "Adventure 14: from round 2 a spider beside an acolyte turns into elite bats, two for an elite",
@@ -2412,24 +2412,17 @@
      "source": "LIST"
     },
     {
-     "rule": "Adventure 16, goal: two waves, then hold the last",
-     "state": "not public",
+     "rule": "Adventure 16, goal: every foe, three waves of them",
+     "state": "in",
      "test": "test/pub.test.js: 16 three waves",
-     "source": "LIST",
-     "note": "Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: two waves beaten, then two rounds against the third; with all three to beat no floor plan of ours was ever won. Photo wanted: adventure book, first page of adventure 16 (goal and special rules)"
+     "source": "BOOK",
+     "note": "read in the printed adventure book, 27 Dec"
     },
     {
      "rule": "Adventure 16: the waves by party size; the second leaves bats, the third elite floaters",
      "state": "in",
      "test": "test/pub.test.js: 16 three waves",
      "source": "LIST"
-    },
-    {
-     "rule": "Adventure 16: a lift: the middle of the map sinks one floor each round past a fixed platform",
-     "state": "not public",
-     "test": "",
-     "source": "FORUM",
-     "note": "One garbled public text only: which hexes sink and what stands there is not in it, so it is not in the game. Photo wanted: adventure book, pages of adventure 16"
     },
     {
      "rule": "Adventure 17, goal: the boss",
@@ -2560,10 +2553,10 @@
     },
     {
      "rule": "Adventure 23: how many fans stand round the ring",
-     "state": "not public",
+     "state": "in",
      "test": "test/pub.test.js: 23 fans: half for each side",
-     "source": "FORUM",
-     "note": "Searched as for adventure 10. Ours: 8, half and half. Photo wanted: the map of adventure 23"
+     "source": "BOOK",
+     "note": "8, half for each side: read on the printed map, 27 Dec"
     },
     {
      "rule": "Adventure 24, goal: every wave",
@@ -2660,7 +2653,7 @@
      "ours": 0,
      "state": "not public",
      "source": "LIST",
-     "note": "its existence, year and \"a map already in the book\" are public; searched the player wiki, two open data sets, shop pages and the forum listing: no foes, no rules"
+     "note": "A paid file for the backers of a fundraiser, never sold in the box. Searched on 27 Dec: 13 workshop mods (PDFs listed, all object names searched), 22 workshop searches in ten languages, the publisher's shop, the forum database entry (title and year only; its threads are closed to us), a data set of adventures (25 only), web search"
     }
    ],
    "rules": [
@@ -2686,7 +2679,7 @@
      "ours": 0,
      "state": "not public",
      "source": "LIST",
-     "note": "its existence, year and \"a map already in the book\" are public; searched the player wiki, two open data sets, shop pages and the forum listing: no foes, no rules"
+     "note": "A paid file for the backers of a fundraiser, never sold in the box. Searched on 27 Dec: 13 workshop mods (PDFs listed, all object names searched), 22 workshop searches in ten languages, the publisher's shop, the forum database entry (title and year only; its threads are closed to us), a data set of adventures (25 only), web search"
     }
    ],
    "rules": [

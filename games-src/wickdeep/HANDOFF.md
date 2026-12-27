@@ -4,7 +4,7 @@
 - Files: `src/pub.js` (one entry per adventure: map, foes per party size, things, rules, win, lose, reward, links, teaching text), `src/pubrules.js` (reads the rules; Q = what a rule may ask and do), `src/pubcamp.js`, `src/pubevents.js`, `src/roadui.js`.
 - To change an adventure: edit its entry in pub.js, then `node --test test/pub.test.js` (foes are compared with `test/pub-foes.json`, taken from the public data).
 - Players for testing: `test/pubsim.js` (quick player and random), `test/road.js` (grown parties, easy to hard, played by the Hint helper of src/plan.js), `tap-play.js <w> <h> <out> <id> <heroes>` (real taps).
-- Open: floor plans of the maps are ours; goals of 10, 13, 14, 16, 17, 18, 23 are read off the public data (no text found); two extra adventures (2021, 2023) have no public rules. Photos of those pages would close all of it.
+- Floor plans and goals of all 25 are as printed (27 Dec, src/maps-*.js). Open: the two extra adventures (2021, 2023) were paid files for backers; no public source shows them.
 
 ## Helper and balance of the road (23 Dec)
 - `src/plan.js` = the player of the test parties. The Hint button (`WDAI.plan`, src/ai.js) asks it again since 27 Dec, 0.7 s at most: the plain helper before it won 2 % of the road. With no foe in sight every turn must lead nearer to a door, chest, lever or exit, and only an empty hand rests. Law 3 (always the hint under 60 %) is measured with `test/road.js`. For a hero's cards it plays candidate pairs (and resting) through the round on copies of the game, on his turn every sensible line; it shuffles

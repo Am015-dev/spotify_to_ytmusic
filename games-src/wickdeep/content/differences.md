@@ -19,12 +19,14 @@ series is the "do not open until level 5" stop card. rules-notes.md (the "one ca
 - foe values of the other kinds, all 8 levels, normal and elite; boss hit points per hero, move, attack, immunities
 - hero modifier cards (12, 13, 11, 13) and every perk; level XP steps
 
-## Gap now closable
-- coverage.md says only the first map has a public picture: the mods hold a board picture for all 25 adventures and the adventure and section books (PDF).
-  Our floor plans are our own; the printed ones (hexes, walls, doors, traps, obstacles, coins, start spots, foes per party size) can be transcribed.
-
 ## Not found
-- the extra adventures of 2021 and 2023: in none of the mods searched
+- the extra adventures of 2021 and 2023: each was a paid file for the backers of a fundraiser. In none of 13 workshop mods (PDFs listed, all object names searched), none of 22 workshop searches
+  in ten languages, not in the publisher's shop, not in a data set of adventures. The forum database shows only title, year and "uses a map already in the book".
+
+## Floor plans, second check (27 Dec, against the printed adventure book and its second book, both PDF)
+- Our plans of all 25 were laid over the printed pages (second-book parts of 4, 8, 15 and 18 compared by eye): spaces, doors, obstacles, traps, rubble, coins, chests, things to break, starting spaces and marks fall on the printed ones. No difference.
+- Foes: 2, 7, 14, 19 and 22 read badge by badge (75 of 75 equal for 2, 3 and 4 heroes). The colours of the badges of all 25 read by a script: 260 of 260 equal.
+- Goals of 10, 13, 14 and 16 (every foe), the three waves of 16 and the 8 fans of 23 are as printed. A sinking floor in 16, once told in a forum, is not in the printed book: row taken out of coverage.json.
 
 ## Floor plans, all 25 (read from the board pictures, 27 Dec): what is still different
 - 24, 16: closed 27 Dec. Foes go for the ward lamps (they count as initiative 99); all of the last wave must be beaten; the bats have the rank of the foe that fell; an elite hush comes only where somebody died of a burst.
