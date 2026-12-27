@@ -186,7 +186,7 @@ function aiPlan(s,lvIn){const lv=lvIn||lvOf(s),t0=G.cur.t;const places=legalPlac
     let wb=0;if(G.wyr&&TT[t].lady!=null){const g=pr.groups[pr.segGroup[TT[t].lady]];if(g){const sh=shares(g.figs);if(!sh[s]&&Object.keys(sh).length)wb+=.6*worth(descGroup(g,pr,lv,virt),lv)}}
     if(G.kr)for(const g of pr.groups){if(!g.done)continue;if((g.ty==='C'&&g.tiles>G.kr.cs)||(g.ty==='R'&&g.tiles>G.kr.os))wb+=Math.min(6,1+tilesLeft()/10)}
                        const rb=roseGain(q,t),gb=goldGain(pr,virt,s,lv);
-                       const tot=pv.v+bonus+wb+bfv+vb+cr+rb+gb+ghGain(q,t,s)-(q.br?3:0);const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
+                       const tot=pv.v+bonus+wb+bfv+vb+cr+rb+gb+ghGain(q,t,s)+mkGain(q,lv)+wineGain(q,s,lv)-(q.br?3:0);const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
   if(lv==='hard'&&all.length>1&&tilesLeft()>1)best=lookAhead(s,all)||best;
   if(lv==='easy'&&all.length){// mostly random, nudged toward points
     // a beatable first rival: mostly a random spot, one claim now and then, never a farmer; bridge spots only when no other spot exists
@@ -317,11 +317,12 @@ function aiFairMove(s){const lv=lvOf(s);
   if(G.step==='toss')return {act:'toss',d:50+2*rnd(23)};
   if(G.step==='grab'){const mean=lv==='easy'?55:lv==='hard'?78:68,[z]=fairGauss();return {act:'grab',h:Math.min(100,Math.max(0,Math.round(mean+15*z)))}}
   return null}
-function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
+function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;if(G.co)return aiCo(s);
   if(G.step==='place'){if(G.tow&&lvOf(s)!=='easy'&&P(s).score>=6&&tilesLeft()>G.np*4){const b=buyMoves().find(m=>P(s).sup.f<=1||m.k==='big');if(b)return b}
     const plan=aiPlan(s);AIPLAN={turn:G.turn,p:s,bonus:G.cur.bonus,plan};return plan.place}
   if(G.step==='pre')return aiPre(s,lvOf(s));
   if(G.step==='ghost')return aiGhost(s,lvOf(s));
+  {const x3=aiX3(s,lvOf(s));if(x3)return x3}
   if(G.step==='cart')return aiCart(s);
   if(G.step==='wyrm')return aiWyrm(s);
   if(G.step==='cap')return aiCap(s);

@@ -205,5 +205,13 @@ All 24 half tiles are in, compared side by side by half-test.js. The start hand 
 ## x50 (gh) 60/60
 All 60 tiles and the large start tile are in, compared by ghost-test.js. Corrected from the publisher's rule sheet: 2 points a ghost (not 1), 2 points a foggy tile for a surrounded castle (not 1), 2 guards each at the start (not 1). Fog sides of tiles 13, 29, 51, 55 and 60 measured again from the photo.
 
-## x45 (mp) first sheet
-157 squares, 7 printed towns and 14 border links as on the photo, compared by map-test.js. The 30 markers and the other sheets are missing.
+## x45 country maps: three sheets (mp, mb, mc) and the 30 markers (mk)
+First 157 squares, 7 printed towns, 14 links; second 138, 10 towns, 18 links, 2 ferry lines; third 156, 8 towns, 18 links, 15 wine villages: all as printed, compared by map-test.js. The markers: 3 colours of 10, six 1s and four 2s each (photo of all six kinds, copies counted in the mod). Corrected: the third printed town of the second sheet has 2 banners (noted as 3), the sheet has 138 squares (noted as 136).
+Markers work as printed for each sheet: first, 4 points make a follower count as two; second, the isle and one more turn; third, wine for 5 or 9.
+Missing: seven more sheets. Clean pictures of all are in the publisher's shop; the marker rules of the islands and treats sheets are in the rule book, those of the five later sheets are not found.
+Ours: the optional village rules (pick one of three) are not offered. When one new marker completes both kinds of set on the second sheet, three of one value are spent.
+
+## x50 (co) the game together against the fog
+All six levels, both hounds, goal and level board as printed (rule book, level board, photo), compared by together-test.js: ghost symbols of all 60 tiles, 15/15/15/13/13/12 ghosts, targets 50 | 75 | 15-50-100 | 20-60-120 | 15-50-100 | 10-25-50 for each of three markers.
+Ours: a removal always takes as many ghosts as it can (up to 3); the printed rule lets you take fewer. The start tile counts as four tiles for removals too (the book says it counts as 4).
+

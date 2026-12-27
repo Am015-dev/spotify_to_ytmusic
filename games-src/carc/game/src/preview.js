@@ -10,6 +10,7 @@ function pvTilesOfRoots(roots, k) { const t = new Set([k]); for (const r of root
 // what placing the current tile at x,y with rotation r would do now. Returns {badge, line, hl:[tile keys], pts}
 function prevCalc(x, y, r) {
   const ck = G.turn + ':' + x + ',' + y + ',' + r; UI.pvc = UI.pvc || {}; if (UI.pvc[ck]) return UI.pvc[ck];
+  if (G.co) return UI.pvc[ck] = coPrev(x, y, r);
   const me = pvMe(), k = key(x, y), pr = probe(G.cur.t, r, x, y), items = [];
   for (const g of pr.groups) {
     if (g.ty !== 'C' && g.ty !== 'R') continue;
@@ -53,7 +54,7 @@ function pvRank(pv) { if (!pv || !pv.badge) return 0; return pv.kind === 'good' 
 function pvHide() { UI.prev = null; let hl = null; if (UI.sel) try { hl = prevCalc(UI.sel.x, UI.sel.y, UI.sel.r).hl; } catch (e) { } pvHighlight(hl); if (G && G.cur) try { renderStatus(); } catch (e) { } }
 // ---------- always-visible score sheet ----------
 function renderSheet() {   // PLAY: one score line (you vs rivals); tap it for where the points came from. HINTS adds the move rating.
-  const el = document.getElementById('sheet'); if (!el || !G) return;
+  const el = document.getElementById('sheet'); if (!el || !G || G.co) return;
   const cat = [['road', 'Road'], ['town', 'Town'], ['priory', 'Priory'], ['field', 'Field']];
   const tot = '<span class="stot">' + G.pl.map(p => '<span class="sc"><i>' + esc(seatName(p)) + '</i><b style="--c:' + PCOL[p.i] + '">' + p.score + '</b></span>').join('<u>–</u>') + '</span>';
   const rt = hintsOn() ? UI.rating : null, w = rt ? rt.word.toLowerCase() : '';

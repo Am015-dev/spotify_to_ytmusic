@@ -2,7 +2,7 @@
  "box": "x50",
  "printed": "60 land tiles + 1 large start tile",
  "in_source": 60,
- "key_to_fields": "edges = north,east,south,west (C town, R lane, F field). mist = edges the mist bank reaches (mist lies on top of lanes and fields, it is not terrain). towns = separate walled parts. graveyard = the cemetery feature.",
+ "key_to_fields": "edges = north,east,south,west (C town, R lane, F field). mist = edges the mist bank reaches (mist lies on top of lanes and fields, it is not terrain). towns = separate walled parts. graveyard = the cemetery feature. ghosts = ghost symbols printed in the fog. Every fog patch on a tile is one piece.",
  "rules_competitive": [
   "Used with the base game: all 60 tiles shuffled with the base stack; the large start tile replaces the base one and counts as 4 tiles.",
   "Each player has 5 normal followers and 2 guards; 3 more guards of each colour wait in a supply; 15 ghosts in one supply.",
@@ -27,7 +27,8 @@
     "N ends"
    ],
    "source": "photo",
-   "feature": "graveyard"
+   "feature": "graveyard",
+   "ghosts": 0
   },
   {
    "key": "x50_t02",
@@ -42,7 +43,8 @@
     "E ends"
    ],
    "source": "photo",
-   "feature": "graveyard"
+   "feature": "graveyard",
+   "ghosts": 0
   },
   {
    "key": "x50_t03",
@@ -55,7 +57,8 @@
    ],
    "lanes": [],
    "source": "photo",
-   "feature": "graveyard"
+   "feature": "graveyard",
+   "ghosts": 0
   },
   {
    "key": "x50_t04",
@@ -68,7 +71,8 @@
    ],
    "lanes": [],
    "source": "photo",
-   "feature": "graveyard"
+   "feature": "graveyard",
+   "ghosts": 0
   },
   {
    "key": "x50_t05",
@@ -81,7 +85,8 @@
     "S ends"
    ],
    "source": "photo",
-   "feature": "graveyard"
+   "feature": "graveyard",
+   "ghosts": 0
   },
   {
    "key": "x50_t06",
@@ -93,7 +98,8 @@
    "lanes": [
     "N-E"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 2
   },
   {
    "key": "x50_t07",
@@ -105,7 +111,8 @@
    "lanes": [
     "N-S"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 1
   },
   {
    "key": "x50_t08",
@@ -117,7 +124,8 @@
     "S"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 3
   },
   {
    "key": "x50_t09",
@@ -130,7 +138,8 @@
    ],
    "lanes": [],
    "source": "photo",
-   "shield": true
+   "shield": true,
+   "ghosts": 2
   },
   {
    "key": "x50_t10",
@@ -144,7 +153,8 @@
    "lanes": [
     "N-S"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 2
   },
   {
    "key": "x50_t11",
@@ -159,7 +169,8 @@
     "N ends",
     "E ends"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 1
   },
   {
    "key": "x50_t12",
@@ -173,7 +184,8 @@
    "lanes": [
     "S-W"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 0
   },
   {
    "key": "x50_t13",
@@ -185,7 +197,8 @@
    "lanes": [
     "E-S"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 1
   },
   {
    "key": "x50_t14",
@@ -199,7 +212,8 @@
    "lanes": [
     "E-W"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 2
   },
   {
    "key": "x50_t15",
@@ -211,7 +225,8 @@
     "E"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 2
   },
   {
    "key": "x50_t16",
@@ -223,7 +238,8 @@
     "S+W"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 2
   },
   {
    "key": "x50_t17",
@@ -237,7 +253,8 @@
     "W"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 0
   },
   {
    "key": "x50_t18",
@@ -249,7 +266,8 @@
     "N+E"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 2
   },
   {
    "key": "x50_t19",
@@ -261,7 +279,8 @@
     "W"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 3
   },
   {
    "key": "x50_t20",
@@ -273,7 +292,8 @@
    "lanes": [
     "N-E"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 0
   },
   {
    "key": "x50_t21",
@@ -286,7 +306,8 @@
     "W"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 2
   },
   {
    "key": "x50_t22",
@@ -298,7 +319,8 @@
    "lanes": [
     "E-W"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 1
   },
   {
    "key": "x50_t23",
@@ -310,7 +332,8 @@
     "W"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 3
   },
   {
    "key": "x50_t24",
@@ -324,7 +347,8 @@
    "lanes": [
     "E-S"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 2
   },
   {
    "key": "x50_t25",
@@ -336,7 +360,8 @@
     "S"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 3
   },
   {
    "key": "x50_t26",
@@ -348,7 +373,8 @@
     "N+S"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 0
   },
   {
    "key": "x50_t27",
@@ -361,7 +387,8 @@
     "S"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 0
   },
   {
    "key": "x50_t28",
@@ -373,7 +400,8 @@
     "N+W"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 0
   },
   {
    "key": "x50_t29",
@@ -387,7 +415,8 @@
    "lanes": [
     "N-E"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 1
   },
   {
    "key": "x50_t30",
@@ -400,7 +429,8 @@
     "E+S"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 0
   },
   {
    "key": "x50_t31",
@@ -412,7 +442,8 @@
     "S+W"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 2
   },
   {
    "key": "x50_t32",
@@ -426,7 +457,8 @@
    ],
    "lanes": [],
    "source": "photo",
-   "shield": true
+   "shield": true,
+   "ghosts": 1
   },
   {
    "key": "x50_t33",
@@ -440,7 +472,8 @@
    "lanes": [
     "W-S"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 2
   },
   {
    "key": "x50_t34",
@@ -455,7 +488,8 @@
     "S"
    ],
    "source": "photo",
-   "feature": "village"
+   "feature": "village",
+   "ghosts": 1
   },
   {
    "key": "x50_t35",
@@ -468,7 +502,8 @@
    ],
    "lanes": [],
    "source": "photo",
-   "shield": true
+   "shield": true,
+   "ghosts": 1
   },
   {
    "key": "x50_t36",
@@ -482,7 +517,8 @@
    "lanes": [
     "E ends"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 0
   },
   {
    "key": "x50_t37",
@@ -494,7 +530,8 @@
    "lanes": [
     "E-W"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 2
   },
   {
    "key": "x50_t38",
@@ -506,7 +543,8 @@
    "lanes": [
     "E-W"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 2
   },
   {
    "key": "x50_t39",
@@ -518,7 +556,8 @@
     "S"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 0
   },
   {
    "key": "x50_t40",
@@ -532,7 +571,8 @@
    "lanes": [
     "N-E"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 1
   },
   {
    "key": "x50_t41",
@@ -545,7 +585,8 @@
     "E"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 2
   },
   {
    "key": "x50_t42",
@@ -559,7 +600,8 @@
    "lanes": [
     "N-E"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 3
   },
   {
    "key": "x50_t43",
@@ -571,7 +613,8 @@
    "lanes": [
     "E-S"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 1
   },
   {
    "key": "x50_t44",
@@ -583,7 +626,8 @@
     "W"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 0
   },
   {
    "key": "x50_t45",
@@ -597,7 +641,8 @@
    "lanes": [
     "N ends"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 1
   },
   {
    "key": "x50_t46",
@@ -612,7 +657,8 @@
     "W"
    ],
    "source": "photo",
-   "feature": "village"
+   "feature": "village",
+   "ghosts": 0
   },
   {
    "key": "x50_t47",
@@ -624,7 +670,8 @@
    "lanes": [
     "E-S"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 2
   },
   {
    "key": "x50_t48",
@@ -638,7 +685,8 @@
    "lanes": [
     "N ends"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 0
   },
   {
    "key": "x50_t49",
@@ -655,7 +703,8 @@
     "S"
    ],
    "source": "photo",
-   "feature": "village"
+   "feature": "village",
+   "ghosts": 1
   },
   {
    "key": "x50_t50",
@@ -667,7 +716,8 @@
     "N+S+W"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 1
   },
   {
    "key": "x50_t51",
@@ -680,7 +730,8 @@
     "N ends"
    ],
    "source": "photo",
-   "feature": "keep on a crag"
+   "feature": "keep on a crag",
+   "ghosts": 1
   },
   {
    "key": "x50_t52",
@@ -693,7 +744,8 @@
     "S ends"
    ],
    "source": "photo",
-   "feature": "keep on a crag"
+   "feature": "keep on a crag",
+   "ghosts": 2
   },
   {
    "key": "x50_t53",
@@ -706,7 +758,8 @@
    ],
    "lanes": [],
    "source": "photo",
-   "feature": "keep on a crag"
+   "feature": "keep on a crag",
+   "ghosts": 1
   },
   {
    "key": "x50_t54",
@@ -720,7 +773,8 @@
     "W ends"
    ],
    "source": "photo",
-   "feature": "keep on a crag"
+   "feature": "keep on a crag",
+   "ghosts": 1
   },
   {
    "key": "x50_t55",
@@ -735,7 +789,8 @@
     "S ends"
    ],
    "source": "photo",
-   "feature": "keep on a crag"
+   "feature": "keep on a crag",
+   "ghosts": 1
   },
   {
    "key": "x50_t56",
@@ -749,7 +804,8 @@
    "lanes": [
     "E ends"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 3
   },
   {
    "key": "x50_t57",
@@ -762,7 +818,8 @@
    ],
    "lanes": [],
    "source": "photo",
-   "shield": true
+   "shield": true,
+   "ghosts": 2
   },
   {
    "key": "x50_t58",
@@ -775,7 +832,8 @@
     "W"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 3
   },
   {
    "key": "x50_t59",
@@ -788,7 +846,8 @@
     "W"
    ],
    "lanes": [],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 2
   },
   {
    "key": "x50_t60",
@@ -802,11 +861,11 @@
    "lanes": [
     "S ends"
    ],
-   "source": "photo"
+   "source": "photo",
+   "ghosts": 1
   }
  ],
  "unknown": [
-  "co-operative levels, goal tile and hounds are read but not built (a different game)",
   "mist and field borders were measured from the photo; on tiles 2 and 4 the ground round the graveyard is taken as one field, on tile 54 the ground above the castle too"
  ],
  "start_tile": {
@@ -830,6 +889,90 @@
    "text": "the south road runs through mist and ends at the ruin"
   },
   "fields": "two: north of the ruin (north side, along the town) and south-west of it; ruin, roads and mist part them",
-  "source": "picture in the publisher's rule book"
+  "source": "picture in the publisher's rule book",
+  "ghosts": {
+   "north-west": 1,
+   "south-east": 2
+  }
+ },
+ "together": {
+  "source": "rule book, level board and photo",
+  "levels": [
+   {
+    "level": 1,
+    "ghosts": 15,
+    "points": [
+     50
+    ],
+    "graveyards_and_castles": false
+   },
+   {
+    "level": 2,
+    "ghosts": 15,
+    "points": [
+     75
+    ]
+   },
+   {
+    "level": 3,
+    "ghosts": 15,
+    "points": [
+     15,
+     50,
+     100
+    ]
+   },
+   {
+    "level": 4,
+    "ghosts": 13,
+    "points": [
+     20,
+     60,
+     120
+    ]
+   },
+   {
+    "level": 5,
+    "ghosts": 13,
+    "points": [
+     15,
+     50,
+     100
+    ],
+    "haunted": true
+   },
+   {
+    "level": 6,
+    "ghosts": 12,
+    "points": [
+     10,
+     25,
+     50
+    ],
+    "haunted": true,
+    "three_score_markers": true
+   }
+  ],
+  "pieces": [
+   "score track 0 to 50",
+   "goal tile (plain and coloured side)",
+   "hound 1",
+   "hound 2",
+   "level board, both sides"
+  ],
+  "rules": [
+   "Only the 60 tiles and the large start tile; no field is ever claimed. Three to five players: 5 followers each. Two: two colours of 3 each. Alone: four colours of 3. On a turn any of the own colours may be placed.",
+   "3 ghosts start on the printed ghosts of the start tile.",
+   "Turn: lay a tile; a finished fog bank (every foggy side meets fog) loses all its ghosts; bury a follower if a graveyard is closed; add ghosts; place a follower; score.",
+   "Ghosts to add: as many as printed on the tile, one fewer if it continued a fog bank, none if it finished it. Too few left in the supply: the game is lost.",
+   "Each finished road, town or castle with followers: take its points, once for each colour in it, or remove up to 3 ghosts from one tile.",
+   "The start tile counts as four tiles.",
+   "Levels 2 to 4: a graveyard is closed with tiles on its 4 sides; a follower from anywhere on the map (from the supply if there is none) lies there to the end and its ghosts leave. Whenever ghosts are added to fog, one more goes to an open graveyard.",
+   "Levels 5 and 6: closed by all 8 tiles. Laying a graveyard adds a ghost to each foggy tile round it. While one is open, each turn ends with an unseen tile laid face down beside it; nothing next to it can be finished any more, only graveyards.",
+   "From level 3: three piles of 20. A pile that runs out before its target is reached loses the game. Reaching a target sends the hound to a follower on the map: up to 3 ghosts leave each of 2 different tiles among the nine there; the rest of the pile goes on the next one.",
+   "When the follower with a hound is scored, the hound scores 1 for every ghost on the map; never a removal instead. A buried follower loses its hound.",
+   "Level 6: three score markers in three colours that play. Each colour moves its own; other colours choose. A target counts when all three have reached it.",
+   "Reaching the last target wins at once. No tile left to draw loses."
+  ]
  }
 }

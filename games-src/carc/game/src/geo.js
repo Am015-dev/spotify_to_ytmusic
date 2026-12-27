@@ -141,7 +141,7 @@ let FOGD=0;
 const fogPoly=(s,q)=>townShape(s,{capD:q,c3D:Math.max(1,62-q),bandT:Math.max(1,62-q),bandB:Math.min(99,38+q),cornerC:q*1.25}).poly;   // the outline of the fog on the sides s, q deep
 const RUIN={GH_00:[100,100],GH_10:[0,100],GH_01:[100,0],GH_11:[0,0]};   // the ruin in the middle of the large start tile: a quarter on each square
 function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];if(d.half||d.pair)return GEO[t]=d.half?halfGeo(t):pairGeo(t);
-  if(d.stub)return GEO[t]={towns:[],roads:[],rivers:[],ponds:[],hubs:[],hedges:[],inns:[],marks:[],mon:null,err:[],adjWarn:[],spots:[[50,18]]};
+  if(d.stub||d.back)return GEO[t]={towns:[],roads:[],rivers:[],ponds:[],hubs:[],hedges:[],inns:[],marks:[],mon:null,err:[],adjWarn:[],spots:d.back?[]:[[50,18]]};
   // a foggy tile: the fog is drawn as deep as it must be to part the fields the way the tile does
   if(d.fog&&!FOGD){let b=null;for(const q of [30,36,42,48,54,60,66]){FOGD=q;delete GEO[t];const g=buildGeo(t);if(!b||g.err.length<b.err.length)b=g;if(!b.err.length)break}FOGD=0;return GEO[t]=b}
   // a bridged tile: the geometry of its base tile, one more follower spot on the bridge (its road is the last segment)
@@ -283,8 +283,9 @@ function townRoofs(t,g,d,T,i){const N=GRID,sp=g.spots[i],c=d.C[i],o=[];let h=t*9
 // the fog: pale swirls; a graveyard, an old castle on its rock, the ruin of the start tile
 function fogWisps(t,g){let h=t*131+7,s='',top='';const rnd=()=>{h=(h*1664525+1013904223)>>>0;return (h>>>8)%1000/1000},I=(x,y)=>inPoly(x,y,g.fog);
   for(let y=5;y<100;y+=9)for(let x=5;x<100;x+=9){const a=x+rnd()*6-3,b=y+rnd()*6-3,r=6+rnd()*4;if(!I(a,b))continue;const deep=I(a-9,b)&&I(a+9,b)&&I(a,b-9)&&I(a,b+9);s+=`<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${r.toFixed(1)}" fill="${rnd()<.45?'#ffffff':'#aeb2ad'}" opacity="${deep?.42:.5}"/>`}
-  let n=0;for(let k=0;k<40&&n<2;k++){const x=14+rnd()*72,y=14+rnd()*72;if(![[-9,0],[9,0],[0,-9],[0,9]].every(([a,b])=>I(x+a,y+b))||Math.hypot(x-50,y-50)<17||g.roads.some(R=>dLine(x,y,R.pts)<13)||g.towns.some(T=>[[-8,0],[8,0],[0,8],[0,-8],[0,0]].some(([a,b])=>inPoly(x+a,y+b,T.poly))))continue;n++;
-    top+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${-90*TXR}) scale(.34) translate(-32 -32)" opacity=".85"><path d="M14 56V28C14 4 50 4 50 28V56L42 49L36 56L30 49L22 56Z" fill="#e8f4fa" stroke="#7c97a6" stroke-width="3"/><circle cx="25" cy="27" r="4" fill="#54707f"/><circle cx="39" cy="27" r="4" fill="#54707f"/></g>`;k+=8}
+  let n=0;const put=[];   // as many ghosts as the printed tile shows; the rules on their places loosen when none is found
+  for(let k=0;k<900&&n<(TT[t].gs||0);k++){const x=14+rnd()*72,y=14+rnd()*72,ease=k>600;if(put.some(([a,b])=>Math.hypot(a-x,b-y)<(ease?13:20)))continue;if(![[-9,0],[9,0],[0,-9],[0,9]].every(([a,b])=>I(x+(ease?a/2:a),y+(ease?b/2:b)))||Math.hypot(x-50,y-50)<17&&!ease&&TT[t].mon||g.roads.some(R=>dLine(x,y,R.pts)<(ease?6:13))||g.towns.some(T=>[[-8,0],[8,0],[0,8],[0,-8],[0,0]].some(([a,b])=>inPoly(x+a,y+b,T.poly))))continue;n++;put.push([x,y]);
+    top+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${-90*TXR}) scale(.34) translate(-32 -32)" opacity=".85"><path d="M14 56V28C14 4 50 4 50 28V56L42 49L36 56L30 49L22 56Z" fill="#e8f4fa" stroke="#7c97a6" stroke-width="3"/><circle cx="25" cy="27" r="4" fill="#54707f"/><circle cx="39" cy="27" r="4" fill="#54707f"/></g>`}
   return s+top}
 const stone=(x,y,h)=>`<path d="M${x-3} ${y}v${-h}q3-4 6 0v${h}Z" fill="#c9cdc6" stroke="#2c2f2a" stroke-width="1"/>`;
 function yardSVG(m){return `<ellipse cx="${m.x}" cy="${m.y}" rx="24" ry="21" fill="#4f6b3c" stroke="#2c2f2a" stroke-width="2.4" stroke-dasharray="2 2.6"/>`+[[-13,-3,7],[-4,-8,8],[7,-7,7],[14,1,7],[-9,9,7],[2,6,8],[10,12,7]].map(([a,b,h])=>stone(m.x+a,m.y+b,h)).join('')+`<path d="M${m.x-19} ${m.y-9}v-13m0 6l-5-5m5 2l5-6" stroke="#2c2418" stroke-width="2" fill="none" stroke-linecap="round"/>`}
@@ -294,8 +295,10 @@ const COAT=(x,y)=>`<path d="M${x-6} ${y-7}h12v8l-6 6l-6-6z" fill="#23509f" strok
 // a link over the border of the country map: a piece of road or town that looks at the map, with its banners
 function stubSVG(d){const n=(d.C[0]||d.R[0]).p,up=(x,y)=>`<g transform="rotate(${-90*TXR} ${x} ${y})">${COAT(x,y)}</g>`;
   return d.C.length?`<path d="M0 0Q50 72 100 0Z" fill="${TX('town',PAL.town)}" stroke="${PAL.townEdge}" stroke-width="4"/>${[[28,10],[70,10],[50,27]].map(([x,y],i)=>roof(x,y,11,8,i*90,ROOFS[i])).join('')}${up(50,11)}`
-    :`<path d="M50 0V30" stroke="${PAL.roadEdge}" stroke-width="12"/><path d="M50 0V30" stroke="${TX('road',PAL.road)}" stroke-width="8.5"/>${n>1?up(40,34)+up(60,34):up(50,34)}`}
-function tileSVG(t,opt){opt=opt||{};if(TT[t].stub)return stubSVG(TT[t]);if(TT[t].half)return halfSVG(t);if(TT[t].pair){const [a,b]=TT[t].pair,s=halfSVG(a);TXR=(TXR+2)&3;const z=`${s}<g transform="rotate(180 50 50)">${halfSVG(b)}</g>`;TXR=(TXR+2)&3;return z}const g=buildGeo(t),d=TT[t];let s='';
+    :`<path d="M50 0V30" stroke="${PAL.roadEdge}" stroke-width="12"/><path d="M50 0V30" stroke="${TX('road',PAL.road)}" stroke-width="8.5"/>${n>1?up(40,34)+up(60,34):n?up(50,34):''}`}
+// the back of a tile that lies face down
+const backSVG=()=>`<rect x="1" y="1" width="98" height="98" rx="5" fill="#4d4a5e" stroke="#23202e" stroke-width="3"/><rect x="10" y="10" width="80" height="80" rx="4" fill="none" stroke="#8d89a6" stroke-width="2.4" stroke-dasharray="7 5"/><path d="M36 74V44C36 22 64 22 64 44V74L57 68L50 74L43 68Z" fill="#77738f"/><circle cx="45" cy="44" r="3.4" fill="#23202e"/><circle cx="55" cy="44" r="3.4" fill="#23202e"/>`;
+function tileSVG(t,opt){opt=opt||{};if(TT[t].stub)return stubSVG(TT[t]);if(TT[t].back)return backSVG();if(TT[t].half)return halfSVG(t);if(TT[t].pair){const [a,b]=TT[t].pair,s=halfSVG(a);TXR=(TXR+2)&3;const z=`${s}<g transform="rotate(180 50 50)">${halfSVG(b)}</g>`;TXR=(TXR+2)&3;return z}const g=buildGeo(t),d=TT[t];let s='';
   s+=`<rect width="100" height="100" fill="${TX('field',PAL.field)}"/>`;if(TEXSET.field)s+='<rect width="100" height="100" fill="#c9d67c" opacity=".38"/>';
   if(!TEXSET.field)s+=`<path d="M0 22H100M0 46H100M0 70H100M0 94H100" stroke="${PAL.field2}" stroke-width="6" opacity=".45"/>`;
   {let h=[...String(t)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);for(let i=0;i<3;i++){h=(h*1664525+1013904223)>>>0;const x=9+h%82,y=9+(h>>>8)%82,r=3+(h>>>16)%3;   // a few trees on the grass (drawn first: roads, rivers and towns paint over them), so the field tiles are not one flat texture

@@ -46,6 +46,19 @@
   });
 
   GXS.add({
+    id: 'rv-together', name: 'Together against the fog', ask: 'Are points, ghosts and tiles left clear?', seed: 4, when: booted,
+    setup: function () {
+      return table(4).then(function () { beginGame({ np: 3, seats: ['human', 'ai', 'ai'], lv: ['hard', 'hard', 'hard'], ex: { co: 3 }, seed: 4 }); try { GXH.setEnabled(false); GXH.hide(); } catch (e) { }
+        return GXS.wait(function () { return G.co && G.step === 'place' && myTurn('place') && document.querySelectorAll('#world .glow').length && !UI.tw; }, 12000).then(function () { return idle(900); }); });
+    },
+    checks: [
+      { kind: 'visible', sel: '#sheet .cobar', name: 'target bar' },
+      { kind: 'fn', name: 'level, points, ghosts and pile', fn: function () { var t = document.querySelector('.cobar').getAttribute('aria-label'), n = [].map.call(document.querySelectorAll('.cobar .con b'), function (e) { return e.textContent; }).join(' '); return (t === 'Level 3: 0 of 100 points, 12 ghosts left' && n === '0 12 19') || t + ' | ' + n; } },
+      { kind: 'fn', name: 'three ghosts on the start tile', fn: function () { return [].map.call(document.querySelectorAll('.npc.coghost b'), function (e) { return e.textContent; }).sort().join() === '1,2' || 'other ghosts'; } }
+    ]
+  });
+
+  GXS.add({
     id: 'rv-zoom', name: 'Tile zoom: place a follower', ask: 'Is the zoomed tile and its spots clear?', seed: 8, when: booted,
     setup: function () {
       return table(8).then(function () {
@@ -147,7 +160,7 @@
     id: 'rv-boxes', name: 'Boxes and cards', ask: 'Is every box listed with its count?', seed: 12, group: 'UI', when: function () { return typeof BXP !== 'undefined' && typeof showStart === 'function'; },
     setup: function () { showStart(); document.querySelector('#modal [data-a="boxes"]').click(); },
     checks: [
-      { kind: 'fn', name: 'only the known gaps', fn: function () { var m = BXP.missing(), want = ['Base box 112 of 117', 'Taverns and basilicas 32 of 33', 'Merchants and masons 56 of 57', 'Watch keeps and hostages 48 of 49', 'Shrines, sieges and blank tiles 9 of 12', 'Gliders 9 of 10', 'Royal messengers 14 of 15', 'River crossings by ferry 16 of 17', 'Buried silver-and-gold 25 of 26', 'The two spellcasters 10 of 11', 'Toll thieves 14 of 15', 'Country map 22 of 52'];
+      { kind: 'fn', name: 'only the known gaps', fn: function () { var m = BXP.missing(), want = ['Base box 112 of 117', 'Taverns and basilicas 32 of 33', 'Merchants and masons 56 of 57', 'Watch keeps and hostages 48 of 49', 'Shrines, sieges and blank tiles 9 of 12', 'Gliders 9 of 10', 'Royal messengers 14 of 15', 'River crossings by ferry 16 of 17', 'Buried silver-and-gold 25 of 26', 'The two spellcasters 10 of 11', 'Toll thieves 14 of 15'];
         var got = m.map(function (s) { return s.replace(/ tiles and pieces$/, ''); }); return got.join('; ') === want.join('; ') || got.join('; '); } },
       { kind: 'fn', name: 'a switch moves', fn: function () { BXP.open('x7'); var a = BXP.on('x7'); document.querySelector('#gxBoxes [data-bpsw="x7"]').click(); var b = BXP.on('x7'); document.querySelector('#gxBoxes [data-bpsw="x7"]').click(); return (a !== b && BXP.on('x7') === a) || 'switch stuck'; } },
       { kind: 'fn', name: 'the base box shows its real number', fn: function () { document.querySelector('#gxBoxes [data-bpbox="base"]').click(); var t = document.querySelector('#gxBoxes .bph').textContent; return /112 of 117/.test(t) || t; } },

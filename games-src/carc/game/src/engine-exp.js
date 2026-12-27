@@ -25,7 +25,7 @@ function doMage(m){const c=G.cur,p=P(c.p),was=G.mag[m.w]!=null,old=was?magRoot(m
 function magPts(pts,F,on){for(const w of on)pts=w==='m'?pts+units(F).length:Math.ceil(pts/2);return pts}
 // the figures on the road or town r leave the map (after they have been paid, or with no winner)
 function magLeave(r){for(const w of magOn(r))G.mag[w]=null}
-function figMoves(pi){const c=G.cur,p=P(pi),T=G.tiles[c.k],o=[{act:'skip'}];if(!T)return o;
+function figMoves(pi){if(G.co)return coFigMoves(pi);const c=G.cur,p=P(pi),T=G.tiles[c.k],o=[{act:'skip'}];if(!T)return o;
   // tunnels (switch tu): once a turn, a token goes on any unclaimed mouth on the map; it does not end the step (see doTun)
   if(G.ex.tu&&!c.tund&&p.tun>0)for(const m of tunMouths())o.push({act:'tun',k:m.k,l:m.l});
   if(G.whl&&!c.figPlaced&&!c.ph)crownMoves(pi,o);
@@ -184,7 +184,7 @@ function abbeyOn(){return !!(G.ex.mo||G.ex.m2)}
 function abbotAt(k){return G.figs.some(q=>q.ab&&G.sk[q.s]===k)}
 // the abbot's points at the end: 1 for the abbey tile and 1 for each tile in the four straight lines up to the first empty square
 function abbotPts(x,y){let n=1;for(let s=0;s<4;s++)for(let j=1;G.tiles[key(x+DX[s]*j,y+DY[s]*j)];j++)n++;return n}
-function doFig(m){const c=G.cur,p=P(c.p),T=G.tiles[c.k];const s=TSEG[T.t][m.l];p.sup[m.k]--;const f={p:c.p,k:m.k,s:T.s0+m.l};if(m.ab)f.ab=1;if(m.k==='shp')f.sh=[];if(m.pr){f.pr=1;riCharge(c.p,4)}G.figs.push(f);c.figPlaced={k:m.k,l:m.l};if(G.ex.ph&&m.k==='ph')c.ph=1;
+function doFig(m){if(G.co){coFig(m);return}const c=G.cur,p=P(c.p),T=G.tiles[c.k];const s=TSEG[T.t][m.l];p.sup[m.k]--;const f={p:c.p,k:m.k,s:T.s0+m.l};if(m.ab)f.ab=1;if(m.k==='shp')f.sh=[];if(m.pr){f.pr=1;riCharge(c.p,4)}G.figs.push(f);c.figPlaced={k:m.k,l:m.l};if(G.ex.ph&&m.k==='ph')c.ph=1;
   lg(m.ab?`${p.nm} lies down as an abbot on the monastery.`:`${p.nm} puts ${m.k==='abb'?'an':'a'} ${m.k==='f'?ROLE[s.ty]:FIGN[m.k]+(m.k==='big'?' ('+ROLE[s.ty]+')':'')} on the ${FEAT[s.ty]}.`);fx('fig',c.k);
   if(m.k==='shp')drawSheep(f,c.k);
   finishTurn()}
@@ -256,7 +256,7 @@ function crownCheck(F,p){const K=G.kr;if(!K)return;
     if(first||ch){lg(`${P(p).nm} takes the crown: a town of ${units(F).length} tiles.`,'good');fx('crown',{p,k:'crown'})}}
   if(F.ty==='R'&&units(F).length>K.os){const first=K.outlaw==null;const ch=K.outlaw!==p;K.outlaw=p;K.os=units(F).length;
     if(first||ch){lg(`${P(p).nm} takes the outlaw: a road of ${units(F).length} tiles.`,'good');fx('crown',{p,k:'outlaw'})}}}
-function finishTurn(){if(secondFig())return;if(fleaDue())return;if(ferryDue())return;if(moveDue())return;if(fruitDue())return;const c=G.cur;if(G.ex.ph)c.ph=1;   // a shadow that comes home later this turn (the wyrm) is not asked for again
+function finishTurn(){if(G.co){G.cur.q.push(['score']);coRun();return}if(secondFig())return;if(mkupAsk()||wineAsk())return;if(fleaDue())return;if(ferryDue())return;if(moveDue())return;if(fruitDue())return;const c=G.cur;if(G.ex.ph)c.ph=1;   // a shadow that comes home later this turn (the wyrm) is not asked for again
  
   if(G.wyr&&c.k&&TT[G.tiles[c.k].t].wyr&&G.wyr.at!=null&&!c.walked){c.walked=1;G.wyr.mv={seen:[G.wyr.at],left:6,p:c.p};if(wyrmDirs().length){G.step='wyrm';lg('The wyrm is loose. Six steps.','big');return}G.wyr.mv=null}
   // the hills box: the shepherd's flock. Once a turn, after the figure step: a seat whose shepherd (put down before this turn) stands in a field the new tile touches is asked to draw again or drive home
@@ -499,6 +499,7 @@ function showAward(fs,r,by){for(const f of fs){if(f.k!=='shw')continue;const pts
 function bazHeld(){const b=G&&G.baz,o=[];if(b){o.push(...b.tiles);for(const p in b.own)o.push(b.own[p]);if(b.pick)o.push(b.pick.t)}if(G&&G.bazQ)for(const q of G.bazQ)o.push(q.t);return o}
 // after the mover's turn (and any mason extra turn): lay the queued bazaar tiles, or start a waiting auction, or the next seat
 function turnsOver(){
+  if(isleAsk())return;
   if(G.bazQ&&G.bazQ.length){bazTurn();return}
   if(G.bazDue){const by=G.bazDue.p;G.bazDue=null;if(G.stack.length>=G.np){startBazaar(by);return}lg('Too few tiles are left for a bazaar. None is auctioned.')}
   if(G.bazAfter!=null){G.cur.p=G.bazAfter;G.bazAfter=null}

@@ -1,6 +1,6 @@
 // save-test.js: a saved game of a version with fewer tiles loads right (fixSave): the abbey and the bridged kinds move with the end of the tile list.
 // Run: node games-src/carc/save-test.js
-const fs=require('fs'),vm=require('vm'),D=__dirname+'/game/src/',F=['data.js','exp-data.js','geo.js','engine.js','engine-exp.js','engine-exp2.js','ai.js'];
+const fs=require('fs'),vm=require('vm'),D=__dirname+'/game/src/',F=['data.js','exp-data.js','geo.js','engine.js','engine-exp.js','engine-exp2.js','engine-exp3.js','ai.js'];
 function load(cut){let src=F.map(f=>{let s=fs.readFileSync(D+f,'utf8');return f==='exp-data.js'&&cut?s+`\n;TT.length-=${cut};`:s}).join('\n')+';globalThis.X={get G(){return G},set G(v){G=v},TT,UI,newGame,setSeed,performMove,sideToAct,aiMove,checkInvariants,fixSave};';
   const c={console,Math,JSON};vm.createContext(c);vm.runInContext(src,c);c.X.UI.sim=1;return c.X}
 let bad=0;const ex={ab:true,sp:true,wy:true,ic:true};

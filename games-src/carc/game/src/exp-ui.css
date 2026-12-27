@@ -239,3 +239,18 @@ html .seat:has(.xpheld) .sl1{flex:0 0 auto}html .seat:has(.xpheld) .sl2{min-widt
 .mp .ghb{position:absolute;right:-24%;top:-16%;display:flex;pointer-events:none;z-index:2}.mp .ghb svg{width:calc(var(--ms,40px)*.5);height:calc(var(--ms,40px)*.5);margin-left:calc(var(--ms,40px)*-.16);filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 /* the country map (switch mp) */
 #ground .mapsh{position:absolute;left:-100px;top:-100px;width:1400px;height:2000px}
+/* map markers (switch mk) */
+.npc.mapchip{width:calc(var(--sc,.6)*46px);min-width:20px}.npc.onisle{width:calc(var(--sc,.6)*40px);min-width:18px}
+/* together against the fog (switch co): ghosts on tiles, a buried follower, a hound beside a follower, the target bar */
+.npc.coghost{width:calc(var(--sc,.6)*50px);min-width:26px;z-index:4}.npc.coghost svg{filter:drop-shadow(0 0 4px #7fd0ff)}.npc.coghost b{position:absolute;right:-22%;bottom:-8%;min-width:1.35em;padding:1px 3px;border-radius:9px;background:#23445a;color:#fff;font:800 15px/1.25 var(--ff);text-align:center}
+.npc.coburied{width:calc(var(--sc,.6)*44px);min-width:24px;transform-origin:center}.npc.coburied .pc{display:block;width:100%;height:100%;rotate:90deg;filter:grayscale(.45)}
+.mp .cohd{position:absolute;left:-34%;bottom:-10%;width:62%;pointer-events:none;z-index:2}.mp .cohd svg{display:block;width:100%;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+html body #sheet.co{height:auto;padding:0!important}
+.cobar{display:flex;align-items:center;gap:10px;padding:5px 12px 6px;background:#281b12;color:#fff3dc;font:700 14px/1.1 var(--ff)}
+.cobar .colv{flex:0 0 auto;color:#ffe2a6;font-size:15px}.cobar .con{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap}.cobar .con b{font-size:18px}.cobar .con svg{width:20px;height:20px}.cobar .con small{font-size:14px;color:#e7d3b0}.cobar .con.low b{color:#ff9a7a}
+.cobar .cotr{position:relative;flex:1 1 60px;min-width:60px;height:12px;margin:19px 14px 2px 4px;border-radius:7px;background:#5a4433}.cobar .cof{position:absolute;inset:0 auto 0 0;border-radius:7px;background:#e0a83a}
+.cobar .cot{position:absolute;top:-3px;width:3px;height:18px;margin-left:-1px;background:#fff3dc;font-style:normal}.cobar .cot svg{position:absolute;width:19px;height:19px;left:-8px;top:-19px;background:#fff3dc;border-radius:50%}.cobar .cot u{position:absolute;display:none}.cobar .cot.got{opacity:.45}
+.cobar .cop{position:absolute;top:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--c);border:2px solid #1b1208;box-sizing:border-box}
+@media(max-width:560px){.cobar{gap:7px;padding:4px 8px 5px}.cobar .con small{display:none}}
+@media(min-width:1024px){.cobar{font-size:16px;padding:7px 20px 8px;gap:18px}.cobar .colv{font-size:18px}.cobar .con b{font-size:21px}.cobar .con small{font-size:16px}}
+.mat dl[hidden]{display:none!important}

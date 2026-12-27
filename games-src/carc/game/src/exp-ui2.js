@@ -348,7 +348,10 @@ function ghostSpots(){if(!G||!G.gh||!G.cur||!myTurn('ghost'))return;const s=side
   placeOverlay()}
 function ghostCam(){if(!myTurn('ghost'))return;const s=sideToAct();tweenView(frameCells(validMoves(s).map(m=>unkey(G.sk[m.s])).concat([unkey(G.cur.k)]),GLOWMIN(),CAMMAX()),400)}
 // ---------- the country map (switch mp): the printed squares, with a cottage on each village; a red edge on the villages where a game may start ----------
-function mapSheet(){let s='';MAPA.grid.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='.')return;const X=x*100,Y=y*100;
+function mapSheet(M){let s='';for(const [a,b] of M.ferry||[]){const e=k=>{const [,x,y,r]=M.link.find(l=>l[1]+','+l[2]===k);return [x*100+[50,74,50,26][r],y*100+[26,50,74,50][r],r]},[x,y,r]=e(a),[u,v,w]=e(b),L=90;
+    const d=`M${x} ${y}C${x-[0,1,0,-1][r]*L} ${y+[1,0,-1,0][r]*L} ${u-[0,1,0,-1][w]*L} ${v+[1,0,-1,0][w]*L} ${u} ${v}`;s+=`<path d="${d}" fill="none" stroke="#8a6a3a" stroke-width="12"/><path d="${d}" fill="none" stroke="#efe2bf" stroke-width="8.5" stroke-dasharray="14 5"/>`}
+  if(M.isle)s+=`<ellipse cx="${M.isle[0]*100}" cy="${M.isle[1]*100}" rx="66" ry="100" fill="#cfd9ae" stroke="#4a7a3a" stroke-width="4"/>`;
+  M.grid.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='.')return;const X=x*100,Y=y*100;
     s+=`<rect x="${X+2}" y="${Y+2}" width="96" height="96" rx="5" fill="${(x+y)%2?'#dcd3a8':'#d6cc9d'}" stroke="${c==='s'?'#a8322a':'#8f8152'}" stroke-width="${c==='s'?5:2}"/>`;
-    if(c==='t'||c==='s')s+=roof(X+44,Y+48,26,17,0,ROOFS[0])+roof(X+60,Y+60,17,12,90,ROOFS[1])}));
+    if(c==='t'||c==='s')s+=roof(X+44,Y+48,26,17,0,ROOFS[0])+roof(X+60,Y+60,17,12,90,ROOFS[1]);const w=(M.wine||{})[x+','+y];if(w!=null)s+=`<path d="M${X+80} ${Y+84}v-32l4-6v-14h8v14l4 6v32z" fill="${MKCOL[w]}" stroke="#2c2418" stroke-width="2.4" stroke-linejoin="round"/>`}));
   return `<svg class="mapsh" viewBox="-100 -100 1400 2000" aria-hidden="true">${s}</svg>`}

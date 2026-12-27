@@ -3982,20 +3982,33 @@
      "source": "photo"
     },
     {
-     "what": "Other map sheets (sold singly)",
-     "published": "not public",
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "border links of a second sheet are not read; the others not seen"
+     "what": "Second map sheet (138 squares, 10 printed towns, 18 border links, 2 ferry lines), switch mb",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "photo"
     },
     {
-     "what": "Map markers",
-     "published": 30,
+     "what": "Third map sheet (156 squares, 8 printed towns, 18 border links, 15 wine villages), switch mc",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "photo"
+    },
+    {
+     "what": "Other map sheets (sold singly)",
+     "published": 7,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK",
-     "note": "only for variants; the split of the values 1 and 2 is not public"
+     "source": "photo",
+     "note": "clean pictures are in the publisher's shop, not yet copied; marker rules of the five later ones not found"
+    },
+    {
+     "what": "Map markers (six 1s and four 2s in each of three colours), switch mk",
+     "published": 30,
+     "ours": 30,
+     "state": "in",
+     "source": "photo"
     }
    ],
    "rules": [
@@ -4048,7 +4061,7 @@
      "source": "BOOK"
     },
     {
-     "rule": "Village variants and markers",
+     "rule": "Village variants",
      "change": "Optional ways to play",
      "kind": "adds",
      "state": "missing",
@@ -4057,11 +4070,19 @@
      "note": "optional in the rule sheet"
     },
     {
-     "rule": "Ferry lines",
-     "change": "Only on other sheets",
+     "rule": "Ferry line",
+     "change": "Joins two squares over the sea, counts as one tile of the road, its banners pay",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "map-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Markers",
+     "change": "1 or 2 points at once; first sheet: 4 points make a follower count as two; second: the isle and one more turn; third: wine for 5 or 9",
+     "kind": "adds",
+     "state": "in",
+     "test": "map-test.js",
      "source": "BOOK"
     }
    ]
@@ -4341,12 +4362,11 @@
      "source": "BOOK"
     },
     {
-     "what": "Goal tile and hounds (only the co-operative game)",
+     "what": "Goal tile and hounds (the game together, six levels)",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "co-operative levels are not built"
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -4431,11 +4451,11 @@
      "source": "BOOK"
     },
     {
-     "rule": "Co-operative game",
-     "change": "Six levels, all players against the fog",
-     "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "rule": "Played together",
+     "change": "Six levels against the fog: ghosts on tiles, targets, piles, hounds, haunted graveyards; one to five players",
+     "kind": "adds",
+     "state": "in",
+     "test": "together-test.js",
      "source": "BOOK"
     }
    ]

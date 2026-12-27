@@ -422,13 +422,15 @@ Pieces: Land tiles: 10; Toll tokens: 6.
 - [adds, LIST, not public] Road: a toll token goes on, or moves to, a crossing instead of a follower; it multiplies by 1 or 2 and turns over after each use. What it counts are small pictures beside the road and travellers on the new tiles; neither the pictures nor the full text are public, so it is not built
 
 ## x45: Country maps (2019)
-Pieces: Map sheets (sold singly, several countries): the first one is in; Map markers: 30, only for variants. Switch mp, test map-test.js, facts content/x45.json.
+Pieces: Map sheets (sold singly, ten found): three are in (switches mp, mb, mc); Map markers: 30 (switch mk). Test map-test.js, facts content/x45.json.
 
 - [replaces, BOOK] Map is open: Tiles only on printed squares; the start tile and two random tiles on the three start villages; not with the rivers or another box with a start of its own
 - [replaces, BOOK] 7 followers: 9 per player
 - [adds, BOOK] Printed towns join when a tile touches them. Links at the border must match and count as a tile; a plain border fits anything and finishes it
 - [exception, BOOK] A banner pays 2 on roads too, 1 at the end. A priory at the border needs and pays only the squares there are
-- [adds, BOOK] Not built: the variants with villages and markers (the markers' values are not public), ferry lines (other sheets)
+- [adds, BOOK] Ferry line (second sheet): joins two squares over the sea, one tile of the road, its banners pay
+- [adds, BOOK] Markers: 1 or 2 points at once. First sheet: 4 points make a follower count as two. Second: a follower on the isle for one more turn a round, three of one value or of three colours bring all back. Third: 2 of one colour are a wine, one sold a turn, 9 in its village, 5 at a border link
+- Not built: the optional village rules, seven more sheets
 
 ## x46: Peasant risings (2020)
 Pieces: Land tiles: 12; of these: town sign: 5; of these: road sign: 4; of these: monastery sign: 3.
@@ -471,7 +473,7 @@ Pieces: Land tiles: 60; large start tile: 1 (four squares); Guards: 30; Ghosts: 
 - [adds, BOOK] Fog need not match and parts fields. A longer fog bank: 1 ghost to a rival's follower; a foggy side against a clear one: 1 to an own follower; theirs first
 - [adds, BOOK] The third ghost drives a follower off. A scored follower loses 2 a ghost, at the end 1 a ghost; no total below 0. Guards get none
 - [adds, BOOK] Graveyard: surrounded, the keeper brings a guard. Old castle: surrounded, 2 for each foggy tile of the nine; at the end 1 and 1 for each foggy tile round it
-- [replaces, BOOK] Co-operative game in six levels: not built
+- [replaces, BOOK] Together against the fog in six levels (ex.co = 1 to 6, picker on the Extras page, test together-test.js): ghosts lie on tiles, points or three ghosts away for each finished feature, targets with piles and hounds from level 3, haunted graveyards in 5 and 6, three markers in 6
 
 ## x51: Other promo tiles and regional sets (after 2014) (2015)
 Pieces: Fair, magazine and country promos, building sets, sheds: not public.

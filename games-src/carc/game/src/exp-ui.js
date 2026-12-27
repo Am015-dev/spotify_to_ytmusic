@@ -194,6 +194,11 @@ function xpSvg(n){
       '<path d="M22 30 V58 M32 26 V58 M42 30 V58" stroke="#6a655a" stroke-width="1.2"/>',
     // the country map (switch mp)
     sheet:'<path d="M6 12L24 6L40 12L58 6V52L40 58L24 52L6 58Z" fill="#e6dcb0" stroke="#3a1a10" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 6V52M40 12V58M6 28L24 22L40 28L58 22M6 43L24 37L40 43L58 37" stroke="#8f8152" stroke-width="1.8" fill="none"/><rect x="28" y="28" width="9" height="9" fill="#c0613a" stroke="#3a1a10"/>',
+    // a map marker (switch mk), the two hounds and the goal (switch co)
+    mapchip:'<circle cx="32" cy="32" r="24" fill="var(--k,#9a958c)" stroke="#3a1a10" stroke-width="2.6"/><circle cx="32" cy="32" r="18" fill="none" stroke="#f1d27a" stroke-width="2"/>',
+    flag:'<path d="M18 58V8" stroke="#3a1a10" stroke-width="4" stroke-linecap="round"/><path d="M20 10H52L44 21L52 32H20Z" fill="#e0a83a" stroke="#3a1a10" stroke-width="2.4" stroke-linejoin="round"/>',
+    tileback:'<rect x="8" y="8" width="48" height="48" rx="4" fill="#4d4a5e" stroke="#23202e" stroke-width="3"/><rect x="15" y="15" width="34" height="34" rx="3" fill="none" stroke="#8d89a6" stroke-width="2" stroke-dasharray="5 4"/>',
+    hound:'<path d="M10 24L20 12L34 14L46 22L58 26L56 34L44 36L42 54H16L14 38Z" fill="#4a3426" stroke="#1d120a" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 24L20 12L22 34L12 40Z" fill="#2c1c12"/><path d="M40 30L58 26L56 34L44 36Z" fill="#c98a4e"/><circle cx="57" cy="27" r="3" fill="#120a06"/><circle cx="37" cy="22" r="2.8" fill="#fff3dc"/><path d="M16 48H42" stroke="#e0a83a" stroke-width="4"/>',
     // a ghost (switch gh)
     ghost:'<path d="M14 56V28C14 4 50 4 50 28V56L42 49L36 56L30 49L22 56Z" fill="#cfe9f7" stroke="#23445a" stroke-width="3" stroke-linejoin="round"/><circle cx="25" cy="27" r="4" fill="#23445a"/><circle cx="39" cy="27" r="4" fill="#23445a"/><ellipse cx="32" cy="38" rx="4" ry="5" fill="#23445a"/>',
     // the half tile (switch hf): a triangle of land with a road
@@ -928,6 +933,10 @@ function xpAI(m,s,end){
     capend:`${who(s)} sends a follower from the capital.`,
     crown:`${who(s)} puts a follower on the wheel.`,
     wplag:`${who(s)} takes a follower home.`,
+    mkup:m.no?`${who(s)} keeps the markers.`:`${who(s)} makes a follower stronger.`,
+    wine:m.no?`${who(s)} keeps the wine.`:`${who(s)} sells a wine.`,
+    isle:m.go?`${who(s)} sails to the isle.`:`${who(s)} stays ashore.`,
+    cobury:`${who(s)} buries a follower.`,coyard:`${who(s)} sends a ghost to a graveyard.`,cocut:m.pts?`${who(s)} takes the points.`:`${who(s)} drives ghosts away.`,comark:`${who(s)} picks a marker.`,cohound:`${who(s)} calls the hound.`,codog:`${who(s)} sends the hound.`,codead:`${who(s)} lays a tile face down.`,
     ghost:m.act!=='ghost'?'':`${who(s)} ${who(s)==='You'?'send':'sends'} a ghost to ${who(m.p)==='You'?'you':m.p===s?'an own follower':who(m.p)}.`,
     bet:m.no?`${who(s)} lays no chip.`:`${who(s)} lays a chip.`,
     betw:`${who(s)} picks what counts.`,
@@ -998,7 +1007,7 @@ function xpAI(m,s,end){
 }
 
 // small crown / outlaw icons for the seat that holds them
-function xpHeld(i){
+function xpHeld(i){if(G&&G.mk)return mkHeld(i);
   if(!G||(!G.kr&&!G.tow&&!(G.ex&&G.ex.ab)&&!(G.ex&&G.ex.sp)&&!(G.ex&&G.ex.go)))return '';
   let h='';
   if(G.ex&&G.ex.go&&P(i)&&P(i).bars!=null)h+=`<span class="xpheld" title="Gold bars" data-w="1">${xpSvg('gold')}<em>${P(i).bars}</em></span>`;
@@ -1036,12 +1045,13 @@ function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const old=$('#modal .xpcard'),top=keep!=null?keep:(old?old.scrollTop:0);
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const peopleVals=[[1,'1 person'],[2,'2 people'],[3,'3 people'],[4,'4 people'],[5,'5 people'],...(o.ic?[[6,'6 people']]:[])];
-  const rivalVals=[...(o.people>1?[[0,'No rivals']]:[]),[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals'],[4,'4 rivals'],[5,'5 rivals']].filter(v=>v[0]<=cap-o.people);
+  const rivalVals=[...(o.people>1?[[0,'No rivals']]:[]),[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals'],[4,'4 rivals'],[5,'5 rivals']].map(v=>o.co?[v[0],v[0]?v[0]+(v[0]>1?' helpers':' helper'):'No helpers']:v).filter(v=>v[0]<=cap-o.people);if(o.co&&o.people<2)rivalVals.unshift([0,'Alone']);
   const rows=[{k:'river',pic:'meeple',n:'River',t:'12 tiles. A river starts the valley.'},{k:'ic',pic:'meeple',n:'Taverns and basilicas',t:'18 tiles. Taverns, basilicas and a champion.'},{k:'tb',pic:'meeple',n:'Merchants and masons',t:'24 tiles. Goods, a mason and a hog.'},...XPBOX.filter(b=>!b.h)].map(b=>{const on=!!o[b.k];return `<button type="button" class="xprow" data-x="${b.k}" aria-pressed="${on}"><span class="xppic">${b.pic==='meeple'?pcHtml('meeple',0):xpSvg(b.pic)}</span><span class="xptx"><b>${esc(b.n)}</b><span>${XNOTYET.includes(b.k)?'Not finished yet. ':''}${esc(b.t)}${XSTART.includes(b.k)?' Has its own start: the river stays home.':''}</span></span><span class="xpmark">${on?'On':'Off'}</span></button>`}).join('');
   $('#modal').innerHTML=`<div class="scrim"><div class="card drawer xpcard" role="dialog" aria-label="More players and boxes"><h1>Extras</h1>
     <p class="sub xpl xline">${xLine(o)}</p><div class="opts"><button type="button" class="opt" data-xs="0" aria-pressed="${!xOn(o).length}">Base box only</button><button type="button" class="opt" data-xs="1" aria-pressed="${XDONE.every(k=>o[k])}">All extras</button></div>
     <p class="sub xpl">People at this screen</p><div class="opts">${chips('people',peopleVals)}</div>
     <p class="sub xpl">Computer rivals</p><div class="opts">${chips('rivals',rivalVals)}</div>
+    <h2 class="xph">Together against the fog</h2><p class="sub xpl">Everybody wins or loses. Its own 60 tiles, no other box.</p><div class="opts">${chips('co',[[0,'Off'],...[1,2,3,4,5,6].map(i=>[i,'Level '+i])])}</div>
     <h2 class="xph">Added boxes</h2><div class="xplist">${rows}</div>
     <button class="btn big" data-a="done">Done</button></div></div>`;
   const m=$('#modal');const card=m.querySelector('.xpcard');if(card)card.scrollTop=top;

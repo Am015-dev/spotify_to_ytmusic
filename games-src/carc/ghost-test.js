@@ -1,7 +1,7 @@
 // ghost-test.js: the fog and ghosts box (switch gh) against content/x50.json, its rules one position at a time, and whole games of computer players.
 // Run: node games-src/carc/ghost-test.js [games]  -> FAIL lines, then "N passed, M failed"; exit 1 on failure
 const fs=require('fs'),vm=require('vm');const D=(process.env.RV_SRC||__dirname+'/game/src')+'/';
-const src=['data.js','exp-data.js','geo.js','engine.js','engine-exp.js','engine-exp2.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,aiMove,sideToAct,TT,TSEG,find,checkInvariants,rebuildCheck,UI,place,canPlace,legalPlacements,probe,units,featPoints,nbrCount,HALF2,HF0,halfPool,fixSave,fogTouch,ghLeft,figsIn,finalScores,tileSVG,buildGeo}';
+const src=['data.js','exp-data.js','geo.js','engine.js','engine-exp.js','engine-exp2.js','engine-exp3.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,aiMove,sideToAct,TT,TSEG,find,checkInvariants,rebuildCheck,UI,place,canPlace,legalPlacements,probe,units,featPoints,nbrCount,HALF2,HF0,halfPool,fixSave,fogTouch,ghLeft,figsIn,finalScores,tileSVG,buildGeo}';
 const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);const X=ctx.__X;X.UI.sim=1;
 let pass=0,fail=0;const ok=(c,n)=>{if(c)pass++;else{fail++;console.log('FAIL '+n)}},eq=(n,e,g)=>ok(JSON.stringify(e)===JSON.stringify(g),n+': expected '+JSON.stringify(e)+', got '+JSON.stringify(g));
 const tst=(n,fn)=>{try{fn()}catch(e){ok(false,n+' threw '+e.stack.split('\n').slice(0,6).join(' | '))}};

@@ -219,7 +219,7 @@
   {
    "key": "x45_map_b",
    "name": "second country map",
-   "squares": 136,
+   "squares": 138,
    "grid": [
     "..ooooo.....",
     "..oooto.....",
@@ -233,26 +233,654 @@
     "ooo.ooCCooo.",
     "ooC.oooooooo",
     "ooo.oooCooot",
-    "oso.ooooooto",
-    "ooooooootoo.",
+    "osooooooooto",
+    "ooooooootooo",
     "o....tsooCCo",
     "....oooooooo",
     "...ooooooto.",
     "..ooC......."
    ],
-   "printed_city_shields": "(2,4)3 (2,6)3 (6,2)3 (9,6)+(9,7) 2 and ? (10,2)2 (11,7)2 (14,9)+(14,10) 3 (17,4)3",
-   "border_links": "ferry lines with shields join separate land parts",
-   "chip_spots": "coloured dots in three areas (10 each) for the island-figure variant",
-   "extra": "one oval island space that holds figures"
+   "towns": [
+    {
+     "at": [
+      4,
+      2
+     ],
+     "sides": "SW",
+     "shields": 2
+    },
+    {
+     "at": [
+      6,
+      2
+     ],
+     "sides": "SW",
+     "shields": 2
+    },
+    {
+     "at": [
+      2,
+      6
+     ],
+     "sides": "SW",
+     "shields": 2
+    },
+    {
+     "at": [
+      6,
+      9
+     ],
+     "sides": "ES",
+     "shields": 2
+    },
+    {
+     "at": [
+      7,
+      9
+     ],
+     "sides": "NW",
+     "shields": 0
+    },
+    {
+     "at": [
+      2,
+      10
+     ],
+     "sides": "NSW",
+     "shields": 2
+    },
+    {
+     "at": [
+      7,
+      11
+     ],
+     "sides": "NE",
+     "shields": 2
+    },
+    {
+     "at": [
+      9,
+      14
+     ],
+     "sides": "NEW",
+     "shields": 3
+    },
+    {
+     "at": [
+      10,
+      14
+     ],
+     "sides": "NW",
+     "shields": 0
+    },
+    {
+     "at": [
+      4,
+      17
+     ],
+     "sides": "NW",
+     "shields": 2
+    }
+   ],
+   "links": [
+    {
+     "square": [
+      4,
+      0
+     ],
+     "side": "N",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      2,
+      0
+     ],
+     "side": "W",
+     "kind": "road",
+     "shields": 2
+    },
+    {
+     "square": [
+      6,
+      1
+     ],
+     "side": "E",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      2,
+      3
+     ],
+     "side": "W",
+     "kind": "road",
+     "shields": 2
+    },
+    {
+     "square": [
+      7,
+      4
+     ],
+     "side": "E",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      2,
+      5
+     ],
+     "side": "N",
+     "kind": "road",
+     "shields": 2
+    },
+    {
+     "square": [
+      0,
+      6
+     ],
+     "side": "W",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      9,
+      6
+     ],
+     "side": "E",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      0,
+      8
+     ],
+     "side": "W",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      0,
+      10
+     ],
+     "side": "W",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      11,
+      10
+     ],
+     "side": "E",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      0,
+      12
+     ],
+     "side": "W",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      11,
+      12
+     ],
+     "side": "E",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      3,
+      13
+     ],
+     "side": "S",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      0,
+      14
+     ],
+     "side": "W",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      11,
+      15
+     ],
+     "side": "E",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      7,
+      16
+     ],
+     "side": "S",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      10,
+      16
+     ],
+     "side": "S",
+     "kind": "road",
+     "shields": 1
+    }
+   ],
+   "ferry_lines": [
+    {
+     "from": [
+      2,
+      8
+     ],
+     "side": "E",
+     "to": [
+      4,
+      9
+     ],
+     "to_side": "W",
+     "shields": 2
+    },
+    {
+     "from": [
+      0,
+      14
+     ],
+     "side": "S",
+     "to": [
+      2,
+      17
+     ],
+     "to_side": "W",
+     "shields": 2
+    }
+   ],
+   "marker_spots": {
+    "plum": [
+     "5,9",
+     "4,10",
+     "8,10",
+     "11,10",
+     "5,12",
+     "9,12",
+     "4,15",
+     "8,15",
+     "11,15",
+     "6,16"
+    ],
+    "sky": [
+     "2,0",
+     "5,0",
+     "3,1",
+     "5,2",
+     "2,3",
+     "4,4",
+     "7,4",
+     "9,6",
+     "6,7",
+     "8,8"
+    ],
+    "amber": [
+     "0,5",
+     "3,5",
+     "1,6",
+     "2,7",
+     "0,8",
+     "1,9",
+     "0,11",
+     "2,13",
+     "4,13",
+     "0,14"
+    ]
+   },
+   "note": "an oval island space in the sea between the two lands holds the followers that wait there; read from two pictures of the sheet, a photo and a clean print"
+  },
+  {
+   "key": "x45_map_c",
+   "name": "third country map",
+   "squares": 156,
+   "grid": [
+    ".....oC.....",
+    "....oooo....",
+    ".o.toooooo..",
+    ".ooooCotoooo",
+    "oooooCooosot",
+    "otosoooooooo",
+    "oooootoooooo",
+    "oCoooooootoo",
+    ".ootooooooo.",
+    ".ooooootoooo",
+    ".ooosoooCooo",
+    ".otooooootoo",
+    ".ooooooooooo",
+    ".ooooooooooo",
+    ".oooCootoCot",
+    "..ooooC.....",
+    ".....oo....."
+   ],
+   "towns": [
+    {
+     "at": [
+      6,
+      0
+     ],
+     "sides": "SW",
+     "shields": 2
+    },
+    {
+     "at": [
+      5,
+      3
+     ],
+     "sides": "NESW",
+     "shields": 4
+    },
+    {
+     "at": [
+      5,
+      4
+     ],
+     "sides": "NE",
+     "shields": 0
+    },
+    {
+     "at": [
+      1,
+      7
+     ],
+     "sides": "NE",
+     "shields": 2
+    },
+    {
+     "at": [
+      8,
+      10
+     ],
+     "sides": "SW",
+     "shields": 2
+    },
+    {
+     "at": [
+      4,
+      14
+     ],
+     "sides": "NW",
+     "shields": 2
+    },
+    {
+     "at": [
+      9,
+      14
+     ],
+     "sides": "NEW",
+     "shields": 2
+    },
+    {
+     "at": [
+      6,
+      15
+     ],
+     "sides": "N",
+     "shields": 3
+    }
+   ],
+   "links": [
+    {
+     "square": [
+      5,
+      0
+     ],
+     "side": "N",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      1,
+      2
+     ],
+     "side": "N",
+     "kind": "road",
+     "shields": 2
+    },
+    {
+     "square": [
+      9,
+      2
+     ],
+     "side": "N",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      11,
+      3
+     ],
+     "side": "E",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      0,
+      4
+     ],
+     "side": "W",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      0,
+      5
+     ],
+     "side": "W",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      11,
+      5
+     ],
+     "side": "E",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      0,
+      6
+     ],
+     "side": "W",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      11,
+      7
+     ],
+     "side": "E",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      1,
+      9
+     ],
+     "side": "W",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      11,
+      9
+     ],
+     "side": "E",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      1,
+      11
+     ],
+     "side": "W",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      11,
+      12
+     ],
+     "side": "E",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      1,
+      14
+     ],
+     "side": "W",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      11,
+      14
+     ],
+     "side": "S",
+     "kind": "road",
+     "shields": 2
+    },
+    {
+     "square": [
+      2,
+      15
+     ],
+     "side": "S",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      3,
+      15
+     ],
+     "side": "S",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      6,
+      16
+     ],
+     "side": "E",
+     "kind": "road",
+     "shields": 1
+    }
+   ],
+   "wine": {
+    "plum": [
+     "11,4",
+     "3,5",
+     "9,7",
+     "3,8",
+     "9,11"
+    ],
+    "sky": [
+     "3,2",
+     "7,3",
+     "5,6",
+     "4,10",
+     "11,14"
+    ],
+    "amber": [
+     "9,4",
+     "1,5",
+     "7,9",
+     "2,11",
+     "7,14"
+    ]
+   },
+   "note": "read from the picture in the publisher's own shop"
   }
  ],
  "cards": [
   {
-   "key": "x45_chip",
+   "key": "x45_chip_plum1",
    "kind": "map marker",
-   "copies": 30,
-   "text": "10 each of 3 colours, each worth 1 or 2 (split per colour ?)",
-   "source": "rule sheet"
+   "copies": 6,
+   "colour": "plum",
+   "value": 1,
+   "source": "photo and the mod that holds all thirty"
+  },
+  {
+   "key": "x45_chip_plum2",
+   "kind": "map marker",
+   "copies": 4,
+   "colour": "plum",
+   "value": 2,
+   "source": "photo and the mod that holds all thirty"
+  },
+  {
+   "key": "x45_chip_sky1",
+   "kind": "map marker",
+   "copies": 6,
+   "colour": "sky",
+   "value": 1,
+   "source": "photo and the mod that holds all thirty"
+  },
+  {
+   "key": "x45_chip_sky2",
+   "kind": "map marker",
+   "copies": 4,
+   "colour": "sky",
+   "value": 2,
+   "source": "photo and the mod that holds all thirty"
+  },
+  {
+   "key": "x45_chip_amber1",
+   "kind": "map marker",
+   "copies": 6,
+   "colour": "amber",
+   "value": 1,
+   "source": "photo and the mod that holds all thirty"
+  },
+  {
+   "key": "x45_chip_amber2",
+   "kind": "map marker",
+   "copies": 4,
+   "colour": "amber",
+   "value": 2,
+   "source": "photo and the mod that holds all thirty"
   }
  ],
  "rules": [
@@ -267,11 +895,10 @@
   "Variant wine (a third map): 30 markers face down, one per square, not orthogonal neighbours; covering one takes it; 2 points of one colour make a wine; sell one per turn: 5 when your tile reaches a border link, 9 when covering a village of that colour; unsold scores 0.",
   "Variant islands (a fourth map): 20 markers on squares, 6 face-up stacks of 5 tiles on 3 islands (2 stacks each), 3 wave squares unusable; pay a marker of an island's colour to take its top tile instead of drawing.",
   "Variant second turn (second map): markers on coloured spots; once per turn send a follower to the island space for an extra turn; 3 markers of equal value or of 3 different colours are spent at once and bring all your followers back.",
-  "Variant upgrade (first map): 30 markers face down, taken when covered (1 or 2 points at once); 4 points of markers turn a follower into one that counts as 2 until it scores."
+  "Variant upgrade (first map): 30 markers face down, taken when covered (1 or 2 points at once); 4 points of markers turn a follower into one that counts as 2 until it scores.",
+  "Variant treats (a fifth map): 30 markers face down; a taken marker is worth 1 or 2 and goes back on the map face up in the third of the sheet of its colour; taking a face-up one pays double and removes it. Island squares need a ferry line; covering a square with shields pays 2 each at once."
  ],
  "unknown": [
-  "split of the markers' values 1 and 2 per colour",
-  "border links of the second map",
-  "the other sheets"
+  "seven more sheets (islands, treats and five later ones): clean pictures are in the publisher's shop, not yet copied; for the five later ones the marker rules are not found"
  ]
 }

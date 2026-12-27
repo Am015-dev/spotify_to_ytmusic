@@ -1,7 +1,7 @@
 // Every finished extra on by default. node extras-on-sim.js mix <np> <from> <to>  |  node extras-on-sim.js win <np> <games>
 // mix: each switch alone, every pair, all on, all off and random mixes; invariants after every move. win: random play and the hint (normal computer) against easy.
 const fs=require('fs'),vm=require('vm'),D=__dirname+'/game/src/';
-const src=['data.js','exp-data.js','geo.js','engine.js','engine-exp.js','engine-exp2.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},get TT(){return TT},get SIDESEG(){return SIDESEG},get TSEG(){return TSEG},newGame,setSeed,performMove,validMoves,sideToAct,aiMove,checkInvariants,UI};';
+const src=['data.js','exp-data.js','geo.js','engine.js','engine-exp.js','engine-exp2.js','engine-exp3.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},get TT(){return TT},get SIDESEG(){return SIDESEG},get TSEG(){return TSEG},newGame,setSeed,performMove,validMoves,sideToAct,aiMove,checkInvariants,UI};';
 const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);const X=ctx.__X;X.UI.sim=1;
 // START: boxes with a start of their own, never with a river or each other; ms (messages) has an open row
 const K=['river','ic','tb','kr','wy','tw','ab','sp','hi','ci','sg','sk','sh','fe','cs','c2','ph','lb','go','fl','rb','mg','fr','tr','ri','si','lo','mo','m2','r2','r3','gi','tu','pl','sl','da','be','hf'],START=['sc','wr','cp','wf','fm'];let x=7;const r=n=>{x=(x*1103515245+12345)&0x7fffffff;return Math.floor(x/7)%n};

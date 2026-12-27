@@ -287,6 +287,29 @@ const PAGES=[
   ['line','Where nothing is printed, any side fits. A road or town that reaches the border is finished there.'],
   ['line','Each banner pays 2, on roads too, and 1 at the end of the game.'],
   ['line','A priory at the border needs only the squares there are, and pays 1 for each.']]},
+ {id:'sheet2',title:'The second country map',blocks:[
+  ['line','It follows the rules of the first sheet: tiles only on squares, printed towns, links over the border, banners that pay 2.'],
+  ['line','A ferry line joins two squares over the sea. Once a road reaches one end, everybody may go on at the other.'],
+  ['line','The line counts as one more tile of the road, and its two banners pay.']]},
+ {id:'chips',title:'Map markers',blocks:[
+  ['line','Lay a tile on a marker: take it and score its 1 or 2 points at once.'],
+  ['line','First sheet: 4 points of markers make one of your followers on the map count as two until he comes home. Once in a turn, after the follower.'],
+  ['line','Third sheet: 2 points of one colour are a wine. Sell one a turn: 9 for the colour of the village your tile covers, or 5 for any colour when your tile meets a road or town printed over the border.'],
+  ['line','Second sheet: once a round, after your turn, you may send a follower to the isle and take one more turn.'],
+  ['line','Three markers of one value, or of three colours, are spent at once: all your followers on the isle come back.'],
+  ['line','Markers left at the end pay nothing.']]},
+ {id:'together',title:'Together against the fog',blocks:[
+  ['line','You all win or lose together. Reach the points of the level before the tiles or the ghosts run out.'],
+  ['line','Lay a tile. As many ghosts come as it shows, one fewer when it continues a fog bank. When every foggy side of a bank meets fog, all its ghosts leave.'],
+  ['line','Put a follower on a road, a town or an old castle. No farmers, nobody on a graveyard.'],
+  ['line','A finished feature pays its points once for each colour in it. Or take none, and drive up to 3 ghosts off one tile.'],
+  ['line','Three to five players have 5 followers each. Two play two colours of 3, one alone plays four colours of 3.']]},
+ {id:'together2',title:'Graveyards and hounds',blocks:[
+  ['line','Levels 2 to 4: tiles on all four sides close a graveyard. One follower from the map rests there for good and its ghosts leave. While it is open, one more ghost comes there with every fog.'],
+  ['line','From level 3 the tiles lie in three piles of 20. Reach each target before its pile is empty.'],
+  ['line','A target sends a hound to a follower: up to 3 ghosts leave each of two tiles beside him. When he scores, the hound scores 1 for each ghost on the map.'],
+  ['line','Levels 5 and 6: eight tiles close a graveyard. A new one brings a ghost to each foggy tile round it. While one is open, every turn ends with a hidden tile beside it. Nothing next to that tile can be finished.'],
+  ['line','Level 6: three colours have a marker each, and a target counts when all three reach it.']]},
  {id:'capital',title:'The walled capital',blocks:[
   ['line','When your tile gives points to others and none to you, put a follower in one of four quarters and move the overseer.'],
   ['line','Before a town is finished and paid, everybody may send followers from the castle there. The smithy serves roads, the minster priories.'],
@@ -318,7 +341,7 @@ const PAGES=[
 window.RV_PAGES=PAGES.map(p=>({id:p.id,blocks:p.blocks}));   // the Boxes and cards page shows the same rule text
 // a page of an added box shows only when its box is in play (on the start screen: when it is switched on)
 const PAGE_ON={river:'river r2 r3',taverns:'ic',merchants:'tb',crown:'kr',wyrm:'wy',lady:'wy',towers:'tw',prisoners:'tw',abbey:'ab',cart:'ab',granary:'ab',bridge:'sp',keep:'sp',bazaar:'sp',shepherd:'hi',hills:'hi',circus:'ci',acrobats:'ci',showmaster:'ci',
-  small1:'sg sk sh fe',small2:'cs c2 ph lb',small3:'go fl',small4:'mg wr',small5:'rb',small6:'sc',small7:'fr',small8:'ms',small9:'tr',small10:'ri',small11:'si',small12:'tu',small13:'lo',small14:'mo m2',small15:'gi',small16:'pl',wheel:'wf',fair:'sl',festival:'da',wagers:'be',capital:'cp',market:'fm',half:'hf',fog:'gh',sheet:'mp'};
+  small1:'sg sk sh fe',small2:'cs c2 ph lb',small3:'go fl',small4:'mg wr',small5:'rb',small6:'sc',small7:'fr',small8:'ms',small9:'tr',small10:'ri',small11:'si',small12:'tu',small13:'lo',small14:'mo m2',small15:'gi',small16:'pl',wheel:'wf',fair:'sl',festival:'da',wagers:'be',capital:'cp',market:'fm',half:'hf',fog:'gh',sheet:'mp mb mc',sheet2:'mb',chips:'mk',together:'co',together2:'co'};
 // pages that share several small boxes: [switches, name, number of blocks]; only the parts in play are shown
 const PAGE_PARTS={small1:[['sg sk','sieges',2],['sh','shrines',2],['fe','festival',1]],small2:[['cs c2','field signs',1],['c2','',1],['ph','shadow helper',1],['lb','little buildings',1]],small4:[['mg','mage and witch',2],['wr','wind roses',3]],small3:[['go','gold',3],['fl','gliders',2]]};
 for(const p of PAGES){const ks=PAGE_ON[p.id],parts=PAGE_PARTS[p.id],all=p.blocks;if(ks)p.on=()=>{const e=G&&G.ex&&!G.over&&G.order.length?G.ex:UI.setup||{},has=q=>q.split(' ').some(k=>e[k]);
