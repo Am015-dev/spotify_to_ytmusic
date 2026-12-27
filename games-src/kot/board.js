@@ -39,6 +39,7 @@ function bfLineText0(){if(!G)return '';if(G.winner)return '';const p=cur();if(UI
     if(G.rolls<=0||!nk)return G.rolls>0?'You keep all your dice: tap SMASH':'No rolls left: tap SMASH';
     if(!G.dice.some(d=>d.k))return 'Tap dice to keep, then roll the rest';
     return `Keep more, roll the other ${nk}, or SMASH`}
+  if(G.phase==='buy'&&winCard(p)>=0)return 'This card wins now: '+CARDS[base(G.market[winCard(p)])].n;
   if(G.phase==='buy'&&!G.bug&&p.vp>=GOAL())return GOAL()+'★ reached: End turn to win';
   if(G.phase==='buy'){if(BF.sel>=0&&G.market[BF.sel]!==undefined&&!canBuy(p,BF.sel))return whyNot(p,G.market[BF.sel])||'Can’t buy this one';
     const fk=typeof OB!=='undefined'&&OB.pinK>=0?OB.pinK:-1;return fk>=0&&canBuy(p,fk)?'Tap Buy, or Not now':G.market.some((_,k)=>canBuy(p,k))?'Tap a card to read, or End turn':noBuyLine(p)}
@@ -166,7 +167,7 @@ function bfFinger(){const f=$bf('bfinger');if(!f)return;let el=null;
   return `<div class="intro bfintro"><p class="you" style="--mc:${MONS[q.m].c}">${monFace(q.m)}<span>You are <b>${esc(UP(mname(q)))}</b></span>${typeof tutOffer==='function'&&tutOffer()?tutMini():''}</p>
    <div class="goal nocut"><p class="aim">Get <b>${GOAL()} ★</b> first, or be the last monster standing.</p>
    <ul class="how"><li>Three of a kind scores stars: three 3s = 3 ★.</li><li>Downtown pays: ${payIn()} going in, ${payStay()} each turn.</li><li>Claws knock hearts off rivals. 0 ♥ is out.</li>${curseLi()}</ul></div>
-   <div class="acts"><button class="btn primary" data-a="story">▶ Let's smash${G.evoOn?'<small>First you pick a secret power</small>':''}</button></div></div>`}}
+   <div class="acts"><button class="btn primary" data-a="story">▶ Let's smash${G.evoOn?`<small>First you pick ${exOn('cost')?'a costume, then ':''}a secret power</small>`:''}</button></div></div>`}}
 // ---- render hook ----
 // the score strip: in the top bar in portrait; landscape keeps its bar buttons and the chips stay in the rail
 function bfPlaceChips(){const bar=document.querySelector('header.gx-bar'),ch=$bf('pchips'),dk=document.querySelector('.gx-dock');if(!bar||!ch||!dk)return;
@@ -214,7 +215,7 @@ function bfRace(){const dk=document.querySelector('.gx-dock');if(!dk)return;let 
    document.querySelectorAll('#pchips .pchip').forEach(c=>{const k=+c.dataset.pm,s=BF.snap[k];if(!s)return;[['h','♥'],['v','★'],['e','⚡']].forEach(([f,sym])=>{if(BF.rel[k+f])return;const em=c.querySelector('em.'+f);if(em)em.textContent=sym+s[f]})})};
  // the tray labels: big words, pips for the rolls left
  const _pa=phActs;phActs=function(){_pa.apply(this,arguments);const pa=$bf('pacts');if(!pa||!G||!humanTurn())return;
-   const r=pa.querySelector('[data-act="reroll"]');if(r&&G.phase==='roll'){const nk=G.dice.filter(d=>!d.k).length;r.innerHTML=`<span class="bl"> Roll</span><small class="pips">${Array.from({length:Math.max(G.rolls,rerollsOf(cur()))},(_,k)=>`<i class="${k<G.rolls?'':'used'}"></i>`).join('')}</small>`;r.setAttribute('aria-label',`Roll the ${nk} unkept dice, ${G.rolls} rolls left`)}
+   const r=pa.querySelector('[data-act="reroll"]');if(r&&G.phase==='roll'){const nk=G.dice.filter(d=>!d.k).length;r.innerHTML=`<span class="bl"> Roll</span><small>${G.rolls} left</small>`;r.setAttribute('aria-label',`Roll the ${nk} unkept dice, ${G.rolls} rolls left`)}
    const d=pa.querySelector('[data-act="resolve"]');if(d)d.innerHTML='<span class="bl">✔ Done</span><small>use these dice</small>';
    const e=pa.querySelector('[data-act="end"]');if(e&&G.phase==='buy'){const win=!G.bug&&cur().vp>=GOAL();e.innerHTML=`<span class="bl">✔ ${G.bug?'Finish turn':'Done'}</span><small>${win?'end your turn to win':'end your turn'}</small>`}
    const s=pa.querySelector('[data-act="sweep"]');if(s&&G.phase==='buy'){s.innerHTML='<span class="bl">♻</span><small>new · 2⚡</small>';s.setAttribute('aria-label','Throw these 3 cards away and deal 3 new ones, 2 energy')}};

@@ -6,7 +6,7 @@
 (function (root) {
   'use strict';
   var DATA = root.PP_DATA || (typeof require !== 'undefined' ? require('./data.js') : null);
-  var DATAX = root.PP_DATAX || (typeof require !== 'undefined' ? require('./data-x.js') : {}), PPX = root.PPX || (typeof require !== 'undefined' ? require('./engine-x.js') : { K: {} }), XK = PPX.K;   // the add-on boxes: cards, and what their powers do
+  var DATAX = root.PP_DATAX || (typeof require !== 'undefined' ? require('./data-x.js') : {}), PPX = root.PPX || (typeof require !== 'undefined' ? require('./engine-x.js') : { K: {} }), SOLO = root.PPSOLO || require('./engine-solo.js'), XK = PPX.K;   // the add-on boxes: cards, and what their powers do
   var FOODS = ['grub', 'seed', 'fish', 'berry', 'rodent'];
   var PURSE = FOODS.concat(['nectar']);   // nectar is only in play with box x2
   var FACES = ['grub', 'seed', 'fish', 'berry', 'rodent', 'gs'];   // gs = grub or seed (the player chooses)
@@ -63,11 +63,12 @@
       if (G.box.short) G.cubes = G.cubes.map(function (n) { return n - 1; });
       if (G.box.x3) G.bdeck = G.bdeck.filter(function (b) { var t = BON[b].test; return !(t.t === 'word' && t.w.indexOf('Dawn') >= 0); });   // the sky-names card stays in the box
       if (G.box.pair && opts.seats.length === 2) { G.pair = { m: PMAP.map(function () { return null; }), sp: [0, 0], at: [0, 0] }; tiles = DATAX.x3.pair.tiles; } else delete G.box.pair;
-      if (opts.seats.some(function (o) { return o.kind === 'automa'; })) tiles = tiles.filter(function (y) { return !/m-edge|odd-/.test(y); });   // count unknown
+      if (opts.seats.some(function (o) { return o.kind === 'automa'; })) tiles = tiles.filter(function (y) { return !/m-edge/.test(y); });   // count unknown
     }
     shuffle(G, G.deck); shuffle(G, G.bdeck);
     if (opts.seats.length > 5) { G.grp = [null, { deck: G.deck.splice(0, Math.floor(G.deck.length / 2)), disc: [], tray: [null, null, null], feeder: [] }]; G.gi = 0; G.k = 0; G.hold = []; G.mate = null; }
-    G.goals = shuffle(G, tiles).slice(0, G.rounds).map(function (t) { return t[Math.floor(rnd(G) * 2)]; });   // 4 tiles, each on a random side
+    var pile = shuffle(G, tiles).slice(), solo = opts.seats.some(function (o) { return o.kind === 'automa'; }); G.goals = [];   // 4 tiles, each on a random side; solo passes by a side the rival has no count for in that round
+    while (G.goals.length < G.rounds && pile.length) { var sd = Math.floor(rnd(G) * 2), ti = solo ? pile.findIndex(function (t) { return SOLO.goalOk(t[sd], G.goals.length); }) : 0; G.goals.push(pile.splice(Math.max(ti, 0), 1)[0][sd]); }
     if (opts.goals) G.goals = opts.goals;
     opts.seats.forEach(function (s, i) {
       var p = { name: s.name, kind: s.kind || 'ai', lvl: s.lvl || 'normal', hand: [], food: food0(G), bonus: [], board: [[], [], []], pink: false, cubes: 0, ready: false, offer: null, cardsUsed: 0 };
@@ -236,7 +237,6 @@
   function goalCount(G, seat, gid) {
     var p = G.pl[seat], t = GOL[gid].test;
     if (t.t === 'm') return Math.max(0, mapCount(G, seat, t.k) + (p.auto ? (t.k === 'fewBonus' ? -1 : 1) * p.auto.marks : 0));
-    if (p.auto && /^trk/.test(t.t)) return p.trk ? (t.t === 'trk' ? p.trk.pos[GROUPS.indexOf(t.g)] : Math.max(0, trkPts(p))) + p.auto.marks : 0;
     if (p.auto) return autoGoal(G, seat, gid, G.round);
     var bs = birds(p).concat(minis(p));   // hummingbirds are birds: worth 0, no nest
     var many = function (f) { return bs.reduce(function (a, x) { return a + (f(x) ? (XK[x.b.pw] && XK[x.b.pw].twice ? 2 : 1) : 0); }, 0); };   // some count double
@@ -775,21 +775,21 @@
   var AUTO_BASE = { birds: [0, 1, 2, 3], nestEgg: [0, 1, 2, 3], eggsIn: [1, 3, 5, 7], eggsNest: [1, 3, 5, 7], sets: [-1, 0, 1, 2], total: [2, 5, 8, 11] };   // its count by round, as published; so only the expert card still adds a goal cube
   var FKEY = { g: 'grub', s: 'seed', f: 'fish', b: 'berry', r: 'rodent', x: 'gs' };
   var AUTO_BASEX = { 'one-row': [1, 1, 2, 3], columns: [-1, -1, 0, 1], tucked: [-1, -1, 1, 2], whites: [-1, 0, 1, 1], 'over-4': [-1, 0, 1, 2], supply: [2, 1, 3, 3], inhand: [2, 2, 3, 3], 'no-egg': [1, 3, 5, 6], browns: [0, 2, 4, 5], 'food-cost': [3, 8, 14, 20],
-    'nest-room': [6, 12, 18, 24], 'all-values': [2, 3, 4, 5], grubs: [1, 3, 5, 5], 'berry-seed': [1, 2, 4, 6], 'rodent-fish': [0, 1, 2, 3], 'beak-left': [0, 2, 2, 3], 'beak-right': [0, 2, 2, 3], 'cubes-play': [1, 1, 1, 0], 'small-worth': [0, 2, 2, 3], 'no-goal': [0, 0, 0, 0] };   // x1 (first ten) and x2 (grubs on) goal-count cards, rounds 1-4 (photo)
+    grubs: [1, 3, 5, 5], 'berry-seed': [1, 2, 4, 6], 'rodent-fish': [0, 1, 2, 3], 'beak-left': [0, 2, 2, 3], 'beak-right': [0, 2, 2, 3], 'cubes-play': [1, 1, 1, 0], 'small-worth': [0, 2, 2, 3], 'no-goal': [0, 0, 0, 0] };   // x1 (first ten) and x2 (grubs on) goal-count cards, rounds 1-4 (photo)
   var AUTO_X2 = { r: ['P-', 'F:bsrfxg+', 'D+', 'P-'] };   // box x2: one more action card, as published
   var AUTO_ONLY = [{ n: 'Middle shelf', lo: 3, hi: 4, keep: 2 }, { n: 'Top shelf', lo: 5, hi: 7, keep: 1 }, { n: 'Low branches', lo: 2, hi: 3, up: 1, keep: 2, low: 1 }, { n: 'High branches', lo: 4, hi: 6, up: 1, keep: 1, low: 1 }, { n: 'Hummingbird friends', keep: 1, hb: 1 }];   // box x1: what the rival looks for instead of a bonus card
   var AUTO_BONUS_OK = ['ws', 'eats', 'only', 'power', 'nest', 'wild', 'eatsOnly', 'word'];   // bonus tests about the bird card itself (egg ones are skipped)
   function autoSetup(G, p, lvl) {
-    p.auto = { deck: [], all: AUTO_CARDS.map(function (c, i) { return i; }).concat(lvl === 'hard' ? ['xp'] : []).concat(G.box && G.box.x2 ? ['x2'] : []), birds: [], down: [], eggs: 0, tuck: 0, marks: 0, gpts: 0, bonus: null, last: null };
+    p.auto = { deck: [], all: AUTO_CARDS.map(function (c, i) { return i; }).concat(lvl === 'hard' ? ['xp'] : []).concat(G.box && G.box.x2 ? ['x2'] : [], G.pair ? ['pair'] : []), birds: [], down: [], eggs: 0, tuck: 0, marks: 0, gpts: 0, bonus: null, last: null };
     var k = G.bdeck.findIndex(function (id) { return AUTO_BONUS_OK.indexOf(BON[id].test.t) >= 0; });
     if (G.box && (G.box.x1 || G.box.x3 || G.hb)) { var from = (G.box.x1 ? [0, 1] : []).concat(G.box.x3 ? [2, 3] : [], G.hb ? [4] : []); p.auto.only = from[Math.floor(rnd(G) * from.length)]; } else if (k >= 0) p.auto.bonus = G.bdeck.splice(k, 1)[0];
     shuffle(G, G.bdeck);
   }
-  function autoCard(k) { return k === 'xp' ? AUTO_XP : k === 'x2' ? AUTO_X2 : AUTO_CARDS[k]; }
+  function autoCard(k) { return k === 'xp' ? AUTO_XP : k === 'x2' ? AUTO_X2 : k === 'pair' ? SOLO.PAIR : AUTO_CARDS[k]; }
   function autoDeal(G, p) {
     var a = p.auto;
     if (G.round > 0) a.all = a.all.filter(function (k) { return !AUTO_CARDS[k] || AUTO_CARDS[k].rm !== G.round; });   // the card marked for the round just played leaves
-    a.deck = shuffle(G, a.all.slice()); a.marks = 0;
+    a.deck = shuffle(G, a.all.slice()); a.marks = 0; if (G.hb) a.hd = shuffle(G, SOLO.garden(p.lvl, G.round));
   }
   function autoFits(G, p, id) {
     if (p.auto.only != null) { var o = AUTO_ONLY[p.auto.only]; if (o.hb) return !!(XK[B[id].pw] && XK[B[id].pw].hb) || / Hummingbird$/.test(B[id].n); var u = o.up ? { easy: 0, normal: 1, hard: 2 }[p.lvl] || 0 : 0; return B[id].p >= o.lo + u && B[id].p <= o.hi + u; }
@@ -824,11 +824,13 @@
     if (sec.indexOf('+') >= 0) { a.marks++; parts.push('adds a goal cube'); }
     if (sec.indexOf('-') >= 0) { if (a.marks > 0) { a.marks--; parts.push('removes a goal cube'); } }
     if (sec.indexOf('K') >= 0) { parts.push('wakes your pink powers'); queuePinks(G, seat, 'all'); }
-    if (G.pair && (act === 'P' || act === 'D')) autoMark(G, seat, act);
-    if (G.hb) { var hw = autoHum(G, seat); if (hw) parts.push(hw); }
+    var show = G.pair || G.hb ? { card: k == null ? ['E1'] : autoCard(k).r, round: G.round, map: null, hum: null } : null;   // the card for the page to show
+    if (G.hb) { var hu = show.hum = SOLO.hum(G, p, { B: B, GROUPS: GROUPS, TRKS: TRKS, fillGarden: fillGarden, shuffle: shuffle }); if (hu.id) parts.push('moves ' + B[hu.id].n); else if (!hu.line) parts.push('it rains in the garden'); }
+    if (G.pair && (act === 'P' || act === 'D')) show.map = SOLO.token(G, seat, show.card, act, { PMAP: PMAP, mapCount: mapCount, mapMine: mapMine, goal: GOL[G.goals[G.round]].test.k });
     var txt = parts.join(', ') || 'rests';
     log(G, p.name + ' ' + txt + '.');
-    fx(G, { k: 'auto', seat: seat, a: { P: 'play', D: 'draw', F: 'food', E: 'eggs' }[act], txt: txt });
+    var e1 = { k: 'auto', seat: seat, a: { P: 'play', D: 'draw', F: 'food', E: 'eggs' }[act], txt: txt }; if (show) e1.solo = a.show = show; fx(G, e1);
+    if (show && show.map && show.map.i >= 0) { G.pair.m[show.map.i] = seat; fx(G, { k: 'mark', seat: seat, i: show.map.i }); }
     G.q = null; run(G);
   }
   function autoNectar(G, none) {   // box x2, printed (photo): two action cards beside the rows at round end; section 1-3 = forest, grassland, wetland; cube +1, crossed -1
@@ -836,7 +838,7 @@
       for (var k = 0; k < 2; k++) { if (!a.deck.length) a.deck = shuffle(G, a.all.slice()); var r = autoCard(a.deck.shift()).r; for (var h = 0; h < 3; h++) { var s = r[h] || ''; if (s.indexOf('+') >= 0) n[h]++; else if (s.indexOf('-') >= 0 && n[h] > 0) n[h]--; } } });
   }
   function autoGoal(G, seat, gid, r) {
-    var a = G.pl[seat].auto, t = GOL[gid].test.t, base = (AUTO_BASEX[gid] || AUTO_BASE[t] || [0, 0, 0, 0])[Math.min(r, 3)], n = base + a.marks;
+    var a = G.pl[seat].auto, t = GOL[gid].test.t, base = (SOLO.GOALS[gid] || AUTO_BASEX[gid] || AUTO_BASE[t] || [0, 0, 0, 0])[Math.min(r, 3)], n = base + a.marks;
     return t === 'none' ? 0 : t === 'birds' || t === 'oneRow' ? Math.min(n, 5) : Math.max(0, n);
   }
 
@@ -1148,10 +1150,6 @@
     p.trk.pos[i]++; log(G, nameOf(G, seat) + ': the ' + g + ' token goes up to ' + TRKPTS[p.trk.pos[i]] + '.'); fx(G, { k: 'step', seat: seat, g: g, n: p.trk.pos[i] });
     if (TRKS[p.trk.side][i].indexOf(p.trk.pos[i]) >= 0) G.work.unshift({ k: 'hum', seat: seat, h: null, mode: 'any' });
   }
-  function autoHum(G, seat) {   // the solo rival: in one of four sections it rains; else a bird moves in the garden and its token goes up, once more on a marked step
-    var p = G.pl[seat]; if (rnd(G) < .25) return 'It rains in the garden'; var a = Math.floor(rnd(G) * 5), b = (a + 1 + Math.floor(rnd(G) * 4)) % 5, id = G.hb.gar[a].pop(); if (!id) return ''; G.hb.gar[b].push(id); if (!G.hb.gar[a].length) fillGarden(G);
-    var i = GROUPS.indexOf(B[id].g), more = 1, k = 0; while (more && k++ < 40) { if (p.trk.pos[i] >= 8) { if (p.trk.pos.every(function (n) { return n >= 8; })) break; i = (i + 1) % 5; continue; } p.trk.pos[i]++; more = TRKS[p.trk.side][i].indexOf(p.trk.pos[i]) >= 0; } return 'moves ' + B[id].n;
-  }
 
   // ---------------- box x3, two players: the pair map. 6 rows of 6 spaces, every second row half a space to the right.
   // a space = [habitat, what the bird must have, bonus]: a nest, a food that was paid, wings from 50 cm (big) or under (small), the side the beak points to
@@ -1187,13 +1185,6 @@
     if (k === 'nest') return n(function (s) { return ['bowl', 'cavity', 'ground', 'platform'].indexOf(s[1]) >= 0; }); if (k === 'food') return n(function (s) { return FOODS.indexOf(s[1]) >= 0; }); if (k === 'fewBonus') return n(function (s) { return !!s[2]; });
     if (k === 'pairs') { var c = {}; l.forEach(function (i) { c[PMAP[i][1]] = (c[PMAP[i][1]] || 0) + 1; }); return Object.keys(c).reduce(function (a, x) { return a + 2 * Math.floor(c[x] / 2); }, 0); }
     return l.length;
-  }
-  function autoMark(G, seat, act) {   // the solo rival's token: after a bird the first space that helps its goal, after cards one of a drawn habitat and kind
-    if (mapMine(G, seat).length >= 15) return; var k = GOL[G.goals[G.round]].test.k, up = Math.floor(rnd(G) * 2), right = Math.floor(rnd(G) * 2), way = [], free, i;
-    for (var y = 0; y < 6; y++) for (var x = 0; x < 6; x++) way.push((up ? 5 - y : y) * 6 + (right ? 5 - x : x)); free = way.filter(function (j) { return G.pair.m[j] == null; }); if (!free.length) return;
-    if (act === 'P') { var now = mapCount(G, seat, k), few = k === 'fewBonus'; i = free.filter(function (j) { G.pair.m[j] = seat; var v = mapCount(G, seat, k); G.pair.m[j] = null; return few ? v === now : v > now; })[0]; if (i == null) i = free[0]; }
-    else { var hb = HK[Math.floor(rnd(G) * 3)], kd = Math.floor(rnd(G) * 3); i = free.filter(function (j) { var s = PMAP[j]; return s[0] === hb && (FOODS.indexOf(s[1]) >= 0 ? 1 : s[1].length > 2 && s[1] !== 'big' && s[1] !== 'small' ? 0 : 2) === kd; })[0]; if (i == null) return; }
-    G.pair.m[i] = seat; fx(G, { k: 'mark', seat: seat, i: i });
   }
 
   // ---------------- checks and text

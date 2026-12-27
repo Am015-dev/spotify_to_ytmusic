@@ -45,6 +45,7 @@ var FAB = CLOTH.on ? (function () {
     var e = h('div.clrun', { 'aria-hidden': 'true', style: '--ago:' + -ago + 'ms', html: '<svg width="' + 9 * cs + '" height="' + 9 * cs + '"><path d="' + d + '" pathLength="1"/></svg><i style="offset-path:path(\'' + d + '\');background-image:url(' + K.url('needle:fdf6e4', 14, 44) + ')"></i>' }); setTimeout(function () { e.remove(); }, 560 - ago); return e;
   }
   F.thumb = function (seat) { var c = h('canvas.thumb'); c.width = c.height = 90; var x = c.getContext('2d'); x.fillStyle = '#f2e6cb'; x.fillRect(0, 0, 90, 90); G.board[seat].forEach(function (p, i) { if (p === -1) return; x.fillStyle = p === 99 ? '#8d7f70' : p === 100 ? C.leather : p === 101 ? OLD[(i * 7) % 8] : pcol(p); x.fillRect(i % 9 * 10 + .5, (i / 9 | 0) * 10 + .5, 9, 9); }); return c; };
+  F.skin = { ONE: ONE, OLD: OLD, OLDM: OLDM, turnOf: turnOf };   // for ?look=3d
   // ---------- a patch in a card, a window, a list
   function patchPic(pid, cs, cells) { var b = bbox(cells || PATCHES[pid].cells), s = h('div.clshape', { style: 'width:' + b[0] * cs + 'px;height:' + b[1] * cs + 'px' }); s.appendChild(put(K.patch(cells || PATCHES[pid].cells, cs * D, pid, 0), 0, 0, cs, b[0], b[1])); return s; }
   F.shape = function (s, pid, oc, cells) { s.appendChild(patchPic(pid, oc, cells)); };
