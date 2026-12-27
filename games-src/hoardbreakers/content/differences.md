@@ -27,5 +27,5 @@ Fixed, box B:
 Still not as printed:
 - "Quiet minute" on the monster pile: the next monster card drawn brings no monster (as printed); the card does not lie visibly on the pile.
 - Adventure 11 of box A is not offered as a sequel (one surge) after a lost 10.
-- The 5 heroes of box B and their 50 powers: all facts in b.json, not built.
+- 1 of the 50 powers of box B, `w-crowd`: b.json does not say who stands next to a marker that fills a tile, or who may enter it. The 5 heroes and the other 49 powers are in.
 - 3 treasures of box B used only by the extra adventures; 6 extra adventures: no source.

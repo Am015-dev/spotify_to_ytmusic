@@ -107,12 +107,22 @@ row(rbHero('paladin'), 'Heroes', 'Each has a hero card, power cards, a treasure 
 ['line', 'The first game starts with fixed stacks and fewer kinds of cards, so one new thing comes at a time.'],
 ['line', 'Heroes start it without a treasure.'],
 ['line', 'Ask for advice in the Menu when you are stuck.']] },
-{ id: 'heroes', title: 'The five heroes', blocks: [
+{ id: 'heroes', title: 'Five from the mountain', blocks: [
 row(rbHero('fighter'), 'Berta', 'Armour 17, 8 hit points, speed 5, surge 4. +5 to shake off poison.'),
 row(rbHero('cleric'), 'Anselm', '16, 8, 5, surge 4. Healing on his tile also removes one condition.'),
 row(rbHero('paladin'), 'Isaude', '17, 8, 6, surge 4. A surge on her tile gives 1 more.'),
 row(rbHero('rogue'), 'Fitch', '14, 8, 6, surge 4. A 20 on his tile turns Fury up again.'),
 row(rbHero('wizard'), 'Sefa', '14, 6, 6, surge 3. Opens doors from anywhere on the tile.')] },
+{ id: 'crew', title: 'Five from Duskholm', blocks: [
+row(rbHero('ferry'), 'Oskar', 'Armour 17, 10 hit points, speed 5, surge 5. Others on his tile have +1 armour.'),
+row(rbHero('midwife'), 'Nela', '16, 8, 5, surge 4. A move without a blow: another hero on her tile heals 1.'),
+row(rbHero('hunter'), 'Runa', '15, 8, 6, surge 4. Opens any open edge of her tile, or none.'),
+row(rbHero('sweep'), 'Pim', '14, 8, 6, surge 4. +5 against traps.'),
+row(rbHero('clock'), 'Ulrich', '14, 6, 6, surge 3. Others on his tile have +1 on the die when they strike.')] },
+{ id: 'team', title: 'Who goes in', blocks: [
+['line', '<b>One to five heroes</b> go in, from either box or from both.'],
+row(rbCard('power', 'c-word'), 'Cards', 'One of your own that is always there, one that helps, two for every turn, one for once. Runa has no card of her own: she takes four.'),
+row(rbCard('power', 'c-column'), 'Level 2', '+1 armour, +2 hit points, +1 surge value and one more card for once. A 20 does 1 more.')] },
 { id: 'road', title: 'The mountain', blocks: [
 ['line', 'The road has <b>13 adventures</b>. They open along it one after the other.'],
 ['line', 'Each card tells its goal and its own rule before you go.'],
@@ -134,7 +144,7 @@ row(rbItem('qcourage'), 'Blessing', 'Helps all heroes until the end of your next
 row(rbTile('q02'), 'The sun', 'In some places every white arrow brings sunset one step closer. The place card tells what comes then.')] },
 { id: 'ours', title: 'What is ours', blocks: [
 ['line', 'Names, pictures, tile drawings and stories are ours.'],
-['line', 'The road, its chambers and villains, the 53 encounters, 33 treasures and 50 hero cards do what those of the real game do.']] },
+['line', 'The road, its chambers and villains, the 53 encounters, 33 treasures and 99 hero cards do what those of the real game do.']] },
 { id: 'about', title: 'About this version', blocks: [
 ['line', 'Tiles, doors, tokens and villagers are the printed ones.'],
 ['line', 'Cards do what the printed cards do, in our own words. Market prices come from a public fan list.'],

@@ -51,6 +51,14 @@ Power cards: the hero card says how many of each kind; the player picks them, or
 | paladin | Isaude, sworn guard, 19, by the book | 17 | 8 | 6 | 4 | surge on her tile gives 1 more |
 | rogue | Fitch, lock mender, 26, jokes | 14 | 8 | 6 | 4 | a natural 20 on his tile turns Fury up again |
 | wizard | Sefa, star reader, 33, curious | 14 | 6 | 6 | 3 | opens doors from anywhere on the tile (doors: later) |
+| ferry | Oskar, ferryman, 57 (second box) | 17 | 10 | 5 | 5 | others on his tile +1 armour |
+| midwife | Nela, midwife, 41 (second box) | 16 | 8 | 5 | 4 | a move without a blow: one other hero on her tile heals 1 |
+| hunter | Runa, poacher, 24 (second box) | 15 | 8 | 6 | 4 | may open any open edge of her tile; no card of her own, four cards |
+| sweep | Pim, chimney sweep, 17 (second box) | 14 | 8 | 6 | 4 | +5 against traps |
+| clock | Ulrich, clockmaker, 72 (second box) | 14 | 6 | 6 | 3 | others on his tile +1 on the die when they strike |
+
+Powers of the second box, as we read content/b.json where it is short: `o-deep` does 2 on a hit and 2 more, hit or miss, next to another hero; `c-ground` takes a trap or hazard
+away, not monsters; `w-cloud` hurts monsters only and needs a tile with no marker; +2 armour or die "within 1" is given to those who are within 1 when the card is played.
 
 ## Monsters (published armour, hit points, attacks, orders, experience)
 | id | Armour | HP | XP | Orders, first that fits |

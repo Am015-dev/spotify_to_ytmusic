@@ -10,7 +10,8 @@ const HOLD={sword:()=>W.sword(112),kingsword:()=>W.sword(120,'#ffe9b0')+G(0,-14,
 const PLACE={sword:'hand',kingsword:'hand',whisper:'hand',hammer:'hand',fang:'hand',staff:'hand',amulet:'neck',round:'arm',shield:'arm',gloves:'hands',bracers:'arms',boots:'feet',helm:'head',cloak:'back',armor:'chest'};
 const wears=id=>PLACE[itemKey(id)]||'';
 /* neck, head (middle of the brow, half width), feet (half distance), shoulders right and left */
-const BODY={fighter:{n:[102,120],h:[101,50,35],f:20,s:[[138,120],[64,118]]},cleric:{n:[101,150],h:[99,84,32],f:20,s:[[136,138],[66,140]]},paladin:{n:[100,106],h:[101,40,33],f:15,s:[[130,106],[72,110]]},rogue:{n:[102,150],h:[101,86,34],f:23,s:[[124,152],[76,152]]},wizard:{n:[101,132],h:[100,72,30],f:20,s:[[122,128],[80,128]]}};
+const BODY={fighter:{n:[102,120],h:[101,50,35],f:20,s:[[138,120],[64,118]]},cleric:{n:[101,150],h:[99,84,32],f:20,s:[[136,138],[66,140]]},paladin:{n:[100,106],h:[101,40,33],f:15,s:[[130,106],[72,110]]},rogue:{n:[102,150],h:[101,86,34],f:23,s:[[124,152],[76,152]]},wizard:{n:[101,132],h:[100,72,30],f:20,s:[[122,128],[80,128]]},
+  ferry:{n:[100,140],h:[100,58,38],f:20,s:[[140,120],[62,118]]},midwife:{n:[100,118],h:[100,44,34],f:26,s:[[126,108],[74,108]]},hunter:{n:[100,116],h:[100,42,36],f:15,s:[[124,106],[78,106]]},sweep:{n:[100,156],h:[101,76,34],f:17,s:[[122,150],[80,150]]},clock:{n:[100,112],h:[100,42,28],f:11,s:[[119,102],[82,102]]}};
 function dress(items){const keys=(items||[]).map(i=>itemKey(i.id||i)).filter(k=>PLACE[k]);if(!keys.length)return null;const arm=keys.filter(k=>HOLD[k]).pop();
   return{hold:arm?HOLD[arm]:null,on:(id,r,l,p)=>{const b=BODY[id];let s='';const has=k=>keys.includes(k);if(p==='down')return s;
     if(has('armor'))s+=G(b.n[0],b.n[1]+18,0,IT.armor(),.62);
@@ -25,7 +26,7 @@ function dress(items){const keys=(items||[]).map(i=>itemKey(i.id||i)).filter(k=>
     return s}}}
 /* the green face and the bubbles of the poisoned */
 const green=(x,y)=>[[-46,20,7],[-58,-6,4.5],[50,-34,6],[58,-8,8],[44,18,4.5],[-40,-34,5]].map(q=>E(x+q[0],y+q[1],q[2],q[2],'#a6e05a')+E(x+q[0]-q[2]*.3,y+q[1]-q[2]*.35,q[2]*.26,q[2]*.3,'#f6ffd8')).join('');
-const FRAME={fighter:[20,2,214,182],cleric:[14,18,190,169],paladin:[-2,-26,214,188],rogue:[8,28,222,164],wizard:[18,-18,210,188]};
+const FRAME={fighter:[20,2,214,182],cleric:[14,18,190,169],paladin:[-2,-26,214,188],rogue:[8,28,222,164],wizard:[18,-18,210,188],ferry:[-4,10,222,182],midwife:[-6,4,218,186],hunter:[-8,-10,222,186],sweep:[-4,14,226,176],clock:[0,-4,212,186]};
 const wkey=items=>(items||[]).map(i=>itemKey(i.id||i)).filter(k=>PLACE[k]).sort().join('.');
 const big=(id,items,o)=>{o=o||{};const f=FRAME[id],full=o.full,p=o.pose||'stand',vb=full?[-2,f[1]-8,236,232-f[1]]:f;return draw(['big',id,wkey(items),p,full?1:0,o.poison?1:0].join('-'),vb[2]*2,vb[3]*2,{gear:dress(items),vb},()=>{const fig=(full?E(108,212,64,10,'rgba(10,6,26,.5)'):'')+(dress(items)&&(items||[]).some(i=>itemKey(i.id||i)==='cloak')?B([[70,104],[132,104],[150,160],[158,214],[128,206],[100,214],[70,206],[42,214],[52,160]],'#5a3f9a'):'')+H[id](p,100,210);
   return fig+(o.poison?green(100,f[1]+f[3]*.36):'')})};

@@ -216,3 +216,8 @@ body:has(.spot) .mark{pointer-events:none}.spot{position:absolute;width:400px;he
 /* menu, settings and rules windows: words on flat buttons, one left edge */
 #peek .menu .btn{background:#2f3f86;background-image:none;border-image:none;color:#fff;align-items:flex-start;text-align:left}#peek .menu .btn:not(.quiet){background:#f0c04a;color:#241a12}
 @media(max-width:899px){#hb:has(#stage .find) .myhp{visibility:hidden}}/* a found thing lies over the hearts: no sliver of them stays touchable */
+/* ten heroes at the camp: two rows of five on a phone, one long row on a wide screen */
+.tall .line{flex-wrap:wrap;top:58px}.tall .who img{width:122%;margin:0 -11%}.tall .who.look{transform:scale(1.08)}.tall .who b{margin-top:-9px;line-height:1.15}.tall .seat{top:calc(24.5vh + 64px)}.tall .rug{top:calc(24.5vh + 114px)}
+.wide .line{gap:calc(12*var(--u))}.wide .who{width:calc(176*var(--u))}
+.pawn.cloud{width:170px;height:170px}.pawn.clean{width:110px;height:110px;z-index:41}
+.tall .rug.many{overflow:visible;justify-content:center!important;padding:0}.tall .rug.many .pc{width:18.4vw;margin:0 -1.2vw;font-size:13.5px}.wide .rug.many{overflow:visible;justify-content:center!important;padding:0}.wide .rug.many .pc{width:calc(142*var(--u));margin:0 calc(-13*var(--u))}

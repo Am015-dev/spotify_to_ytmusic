@@ -644,17 +644,20 @@
     {
      "what": "Heroes, two levels each",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "LIST",
-     "note": "All printed facts read (content/b.json), not built. The heroes of the first box play here"
+     "note": "Oskar, Nela, Runa, Pim, Ulrich. Chosen together with the heroes of the first box, one to five go in",
+     "test": "heroes-test.js: heroes: both levels"
     },
     {
      "what": "Power cards, ten a hero",
      "published": 50,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 49,
+     "state": "part",
+     "source": "LIST",
+     "test": "heroes-test.js: one position for every power",
+     "note": "w-crowd is left out: the facts do not say who stands next to a marker that fills a tile, or who may enter it"
     },
     {
      "what": "Tiles of the stack",
@@ -1254,6 +1257,22 @@
      "kind": "adds",
      "state": "in",
      "test": "dusk-test.js: the two rare guests",
+     "source": "LIST"
+    },
+    {
+     "rule": "Each hero takes one card of his own, 1 that helps, 2 for every turn, 1 for once",
+     "change": "Runa has no card of her own: four cards. Heroes of both boxes go in together, one to five",
+     "kind": "exception",
+     "state": "in",
+     "test": "heroes-test.js: the hand",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heroes have one gift",
+     "change": "Five new gifts: armour or +1 on the die for the others on the tile, healing without a blow, opening any edge of the tile, +5 against traps",
+     "kind": "adds",
+     "state": "in",
+     "test": "heroes-test.js: ferryman, midwife, poacher, sweep, clockmaker",
      "source": "LIST"
     }
    ]
