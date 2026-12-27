@@ -186,17 +186,17 @@
     setup: function () { go(base(5, true)); setTimeout(function () { var b = document.querySelector('#menubtn'); if (b) b.click(); if (window.GX) GX.menuPage('settings'); }, 80); },
     checks: [{ kind: 'fn', name: 'Scores, log, speed on the Settings page', fn: function () { var t = (document.querySelector('.gx-drawer.on') || {}).textContent || ''; return (/Scores/.test(t) && /Game log/.test(t) && /Speed/.test(t)) || 'menu: ' + t.slice(0, 80); } }] });
   /* dev bug notes (shell/gx-devreport.js): ids ending in -devreport switch the dev tool on, like ?dev=1 */
-  var dq = function () { return (window.GXDEV && GXDEV.queue) || []; };
+  var dq = function () { return (window.GXDEV && GXDEV.queue) || []; }, note = null;   // note: Add also sends, and a sent note leaves the queue
   GXS.add({ id: pre('devreport'), name: 'Dev: bug note with frozen shot', ask: 'Press F1 or Bug, type a note, Add', ls: LS, when: when, sizes: 'all',
     setup: function () { go(base(5, true)); },
     checks: [{ kind: 'visible', sel: '.gxdev-btn', name: 'Bug button' },
       { kind: 'play', name: 'Bug tap opens the note box', snap: function () { return {}; }, steps: [{ sel: '.gxdev-btn:not(.gxdev-cnt)', after: 200 }],
         idle: function () { return !!document.querySelector('.gxdev-box textarea'); }, verify: function () { return !!document.querySelector('.gxdev-box textarea') || 'no note box'; } },
       { kind: 'fn', name: 'Add queues the note, box closes, counter shows 1', fn: function () { var t = document.querySelector('.gxdev-box textarea'); if (!t) return 'no box'; t.value = 'this text overflows';
-        document.querySelector('.gxdev-box .gxdev-pri').click(); var c = document.querySelector('.gxdev-cnt'); return (!document.querySelector('.gxdev-box') && dq().length === 1 && c && !c.hidden && c.textContent === '1') || 'queue ' + dq().length; } },
+        document.querySelector('.gxdev-box .gxdev-pri').click(); note = dq()[0]; var c = document.querySelector('.gxdev-cnt'); return (!document.querySelector('.gxdev-box') && dq().length === 1 && c && !c.hidden && c.textContent === '1') || 'queue ' + dq().length; } },
       { kind: 'play', name: 'shot is a PNG of the board without the tool', snap: function () { return {}; }, steps: [],
-        idle: function () { return dq()[0] && dq()[0].shot; },
-        verify: function () { var s = dq()[0].shot, st = dq()[0].state; return (s.png && /^data:image\/png/.test(s.png) && s.png.length > 20000 && st.game && st.game.summary && st.game.summary.phase && st.build && st.viewport.w === innerWidth) || 'shot ' + Object.keys(s) + ' phase ' + (st.game && st.game.summary && st.game.summary.phase); } },
+        idle: function () { return note && note.shot; },
+        verify: function () { var s = note.shot, st = note.state; return (s.png && /^data:image\/png/.test(s.png) && s.png.length > 20000 && st.game && st.game.summary && st.game.summary.phase && st.build && st.viewport.w === innerWidth) || 'shot ' + Object.keys(s) + ' phase ' + (st.game && st.game.summary && st.game.summary.phase); } },
       { kind: 'fn', name: 'state snapshot behind window.__devState', fn: function () { var s = window.__devState(); return (s.game.summary.players.length === 2 && s.scn === 'wh-devreport' && /^[0-9a-f]{32}$/.test(s.build)) || JSON.stringify(s).slice(0, 80); } }] });
   GXS.add({ id: pre('boxes'), name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', ls: LS, when: function () { return when() && typeof WHBX !== 'undefined'; },
     setup: function () { WHP.title(); WHBX.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
