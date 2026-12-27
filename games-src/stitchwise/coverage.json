@@ -462,7 +462,7 @@
      "ours": 24,
      "state": "in",
      "source": "PHOTO",
-     "note": "test R90: every card against content/x3.json. Card 12: the first two rules could not be read and are left out; only the last one (distance, on every card) is in. It can pay 0 and one patch is free, so they never matter",
+     "note": "test R90: every card against content/x3.json. Card 12 prints no rule rows (read again on the face): ours matches, it can pay 0 and one patch is free",
      "pic": {
       "kind": "none"
      }

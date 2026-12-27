@@ -10,3 +10,4 @@ Same card in ours: plain 1 tbd 4, 8 btd 0, and 0 _ 5 (ours 0 tbd 5); planning 8 
 ## base
 - 33 patches: shape, time, income identical; price identical for 32; Wide Block price blank on the scan (ours 0): no difference shown.
 - time board: 9 income marks and 5 leather spots, order matches ours: no difference found.
+- card 12: the face (read again, 27 Dec) has budget 0, income 5 and no filter rows at all: nothing is unread, ours matches.

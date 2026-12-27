@@ -1,7 +1,7 @@
 // The paper rival (box x3): one person against a deck of 12 cards. G.solo = {lvl, deck, draw, disc, card, mark, why}; seat 1 is the deck. Loaded after engine.js, which calls these only when G.solo is set.
 // A card: [budget, filters from top to bottom, income]. t = does not pass your token, b = most buttons, s = most squares, d = furthest from the marker.
 // All 24 are the printed cards (content/x3.json, card 1 to 12 then 13 to 24; logic-test.js R90 compares them).
-// Card 12: the first two rules could not be read; every card ends with d, and at budget 0 only one patch is free, so they never matter.
+// Card 12 prints no rule rows (a product label takes their place): at budget 0 only one patch is free, so none are needed.
 var SOLO_CARDS = { plain: [
   [1, 'tbd', 4], [2, 'tbd', 4], [3, 'tsd', 3], [4, 'tsd', 1], [5, 'tbd', 1], [6, 'tsd', 0], [7, 'bsd', 0], [8, 'sbd', 0], [8, 'btd', 0], [10, 'bsd', 0], [10, 'bsd', 0], [0, 'd', 5]
 ], plan: [

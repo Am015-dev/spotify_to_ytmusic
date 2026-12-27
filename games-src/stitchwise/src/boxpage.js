@@ -24,7 +24,7 @@ var BXP = (function () {
   function card(id) {
     var a = id.split(':'), t = a[0];
     if (t === 'p') { var p = PATCHES[+a[1]]; return { n: p.name, ty: 'Patch, ' + W(p.n, 'square', 'squares'), face: face(shape(p.id)), x: patchText(p), foot: ['You can turn and flip it when you place it.'] }; }
-    if (t === 'plain' || t === 'plan') { var c = SOLO_CARDS[t][+a[1]]; return { n: 'Paper rival card ' + (+a[1] + 1), ty: (t === 'plan' ? 'Open deck' : 'Hidden deck'), face: face(XT.card(c, '').outerHTML), x: 'It can pay ' + W(c[0], 'button', 'buttons') + '. When it has a choice it goes by: ' + c[1].split('').map(XT.ruleName).join(', then ').toLowerCase() + '. Every button spot it passes this turn pays it ' + c[2] + '.' + (c[1].length < 3 ? ' Not in the game yet: the first two rules of this card. They could not be read, and with one free patch they never matter.' : '') }; }
+    if (t === 'plain' || t === 'plan') { var c = SOLO_CARDS[t][+a[1]]; return { n: 'Paper rival card ' + (+a[1] + 1), ty: (t === 'plan' ? 'Open deck' : 'Hidden deck'), face: face(XT.card(c, '').outerHTML), x: 'It can pay ' + W(c[0], 'button', 'buttons') + '. When it has a choice it goes by: ' + c[1].split('').map(XT.ruleName).join(', then ').toLowerCase() + '. Every button spot it passes this turn pays it ' + c[2] + '.' + (c[1].length < 3 ? ' The card has no other rules: with 0 to pay only one patch is free.' : '') }; }
     var one = {
       quilt: ['Quilt board', 'Board, 2 in the box, one for each player', face('<span class="swq">' + R(81).map(function () { return '<i></i>'; }).join('') + '</span>'), 'Your own ' + SW.N + ' by ' + SW.N + ' quilt. Sew patches on it. Every square still empty at the end costs ' + SW.EMPTY_PEN + ' points.'],
       track: ['Time board', 'Board', face(track()), SW_BASE.TRACK + ' spaces after the start. The token further back plays. Pass a button spot (' + SW_BASE.BTN_SPOTS.length + ' on the track) and your patches pay you. Pass a leather patch first to sew it on.'],
@@ -46,6 +46,6 @@ var BXP = (function () {
     box('base', 'Base box', 'The patches, two quilt boards, the time board and the tokens.', null, 44, 'Missing: the button tokens of value 1, 5, 10 and 20 (32, 12, 5 and 1 of them). The game counts your buttons as a number, so there are no tokens to show.'),
     box('x1', 'The button box', 'Nicer pieces. No rule changes.', ['box'], 4),
     box('x2', 'The small ribbon card', 'One more bonus, for the first full 5×5.', ['five'], 1),
-    box('x3', 'The paper rival', 'Play alone against a deck of cards.', ['solo'], 24, 'Five levels, chosen with the deck on the Play screen. The 24 cards carry their printed values. Not in the game yet: the first two rules of card 12.')];
+    box('x3', 'The paper rival', 'Play alone against a deck of cards.', ['solo'], 24, 'Five levels, chosen with the deck on the Play screen. The 24 cards carry their printed values.')];
   return GXBOX({ boxes: B, card: card, open: '[data-a="boxes"]', get: XT.has, put: XT.put, save: function () { if (G && UI.started && $('#start').hidden) render(); }, title: function () { return !$('#start').hidden; }, render: function () { if (!$('#start').hidden) showStart(); }, play: function () { var b = $('#start [data-a="start"]'); if (b) b.click(); } });
 })();

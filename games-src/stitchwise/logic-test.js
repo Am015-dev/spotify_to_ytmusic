@@ -162,7 +162,7 @@ const offer = (G, ids3) => { G.ring = [0].concat(ids3, ALL.filter(i => i && ids3
 const his = G => { G.cur = 1; return L.swApply(G, { t: 'auto' }); };
 R(90, () => { const C = JSON.parse(fs.readFileSync(path.join(__dirname, 'content', 'x3.json'), 'utf8')).cards; eq(24, C.length, '24 printed cards'); eq([12, 12], [L.SOLO_CARDS.plain.length, L.SOLO_CARDS.plan.length], 'two decks of 12');
   C.forEach(c => eq([c.budget, c.number === 12 ? 'd' : c.filters, c.income], L.SOLO_CARDS[c.deck][(c.number - 1) % 12], 'card ' + c.number));
-  eq(1, PATCHES.filter(p => p.cost === 0).length, 'card 12 (rules unread): one free patch, so its filters never matter'); });
+  eq(1, PATCHES.filter(p => p.cost === 0).length, 'card 12 (prints no filter rows): one free patch, so none are needed'); });
 R(91, () => { const G = pap(); eq(false, 'solo' in L.swNew({ seed: 4 }), 'off: no trace'); eq([5, 0], G.btn, 'no buttons for the rival'); eq(0, G.cur, 'the person starts, always'); eq([10, 2], [G.solo.draw.length, G.solo.disc.length], '12 shuffled, 2 aside'); eq(12, new Set(G.solo.draw.concat(G.solo.disc)).size); eq(true, J(pap(1, 'plain', { seed: 5 }).solo.draw) !== J(G.solo.draw), 'shuffled'); });
 R(92, () => eq([52, 44, 41, 38, 35], [1, 2, 3, 4, 5].map(l => pap(l).solo.mark), 'marker 1, 9, 12, 15, 18 before the end'));
 R(93, () => { const G = pap(), z = L.swApply(G, { t: 'adv' }); eq(true, z.ok); eq([{ t: 'auto' }], L.swMoves(G), 'it has no choice'); eq(false, L.swApply(G, { t: 'adv' }).ok, 'and nobody chooses for it'); });

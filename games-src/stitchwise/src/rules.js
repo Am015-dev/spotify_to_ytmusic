@@ -91,7 +91,7 @@ const PAGES=[
   ['row',prize,'The 7×7 bonus','It takes it when its token reaches the 7 on the track, unless you filled 7×7 first.'],
   ['table',[['Level','7 on space, and it scores'],['1','52: the bonus only'],['2','44: also its buttons'],['3','41: also 1 for each patch with buttons'],['4','38: buttons, 1 for each button on patches'],['5','35: all of these']]],
   ['line','Hidden cards surprise you. Open cards show what it can pay next.'],
-  ['note','Not in the game yet: the first two rules of card 12. It can pay 0, so they never matter.']]},
+  ['note','Card 12 pays nothing and prints no rules: it takes only a free patch.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','Everything of the box is in: 33 patches, 5 leather patches and the 7×7 bonus. Two extras wait under Play.'],
   ['line','Shapes, costs, times and buttons follow public lists of the real patches. Names, pictures and story are ours.'],
