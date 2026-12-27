@@ -3,7 +3,7 @@
 // Either role may be the player: mz / mp turn a zone or a pose of the map to the side of the mat where that role really sits. G.ms.D = the side of role 0, G.ms.A = of role 1.
 // Steps a mission may fill, all (k)=>k(): plan (start of a round), act (dials set), actEnd, cbt (start of combat), cbtEnd, endStart, endEnd (new ships).
 const msInfo=k=>MISSIONS[k]||MSN[k];
-const F0=()=>G.ms.D,F1=()=>G.ms.A,roleOf=side=>side===G.ms.D?0:1,sideOf=r=>r?G.ms.A:G.ms.D,msTop=()=>G.ms.D===1;
+const F0=()=>G.ms.D,F1=()=>G.ms.A,F2=()=>G.ms.T,roleOf=side=>side===G.ms.D?0:side===G.ms.T?2:1,sideOf=r=>r===2?G.ms.T:r?G.ms.A:G.ms.D,msTop=()=>G.ms.D===1;
 // a table deeper than wide lies turned by a quarter: role 0 then sits at the left end (or the right one). MW, MD = width and depth of the map
 const MW=()=>msTurn()?MAT:MATX,MD=()=>msTurn()?MATX:MAT;
 const mz=z=>msTurn()?msTop()?[MATX-z[3],z[0],MATX-z[1],z[2]]:[z[1],MAT-z[2],z[3],MAT-z[0]]:msTop()?[MATX-z[2],MAT-z[3],MATX-z[0],MAT-z[1]]:z;
@@ -36,7 +36,7 @@ function thingGone(d,src){d.alive=false;for(const o of G.ships){if(o.tl===d.id){
 const satRock=(p,th)=>({x:p.x,y:p.y,r:SAT_R,n:12,rot:0,k:Array(12).fill(1),sat:1,th});
 // ---- the steps ----
 function mSeq(l,f,k){let i=0;const nx=()=>{if(G.winner){refresh();return}if(i>=l.length)return k();f(l[i++],nx)};nx()}
-function mxInit(){const i=MX().init;return typeof i==='function'?i():i==='low'?(G.pts[0]===G.pts[1]?F1():G.pts[0]<G.pts[1]?0:1):sideOf(i)}
+function mxInit(){const M=MX(),i=M.init;if(M.order){G.ord=M.order.map(sideOf);return G.ord[0]}return typeof i==='function'?i():i==='low'?(G.pts[0]===G.pts[1]?F1():G.pts[0]<G.pts[1]?0:1):sideOf(i)}
 const mWin=(r,text)=>msWin(sideOf(r),text);
 function mDraw(text){G.winner='draw';G.winText='Draw: '+text;G.phase='over';G.step=5;lg(-1,G.winText);return true}
 // ships of a role still in the fight: on the mat, waiting beside it, docked, or about to fire a last time
@@ -56,7 +56,7 @@ let KPUT=null;
 const inward=(p,side)=>{const c=[[MATX/2-p.x,0],[0,MAT/2-p.y]].sort((a,b)=>Math.abs(b[0]+b[1])-Math.abs(a[0]+a[1]))[0];return p.y<RANGE||p.y>MAT-RANGE?p.y<MAT/2?Math.PI/2:-Math.PI/2:p.x<RANGE?0:p.x>MATX-RANGE?Math.PI:faceIn(side)};
 function mPut(side,S,put,none){const kind=S.kind,rock=S.rock,b=kind==='ship'||kind==='huge'?B(S.s):kind==='rock'?rock.r*2:S.tok.sq||(S.tok.r||SAT_R)*2;
   const shape=p=>kind==='huge'?hugePoly(p):kind==='rock'?rockPoly(Object.assign({},rock,{x:p.x,y:p.y,rot:p.h})):kind==='ship'?corners(p,b):tokPoly(Object.assign({},S.tok,p));
-  const why=p=>{const P=shape(p);if(P.some(c=>c.x<-1e-6||c.y<-1e-6||c.x>MATX+1e-6||c.y>MAT+1e-6))return 'Off the mat';const at=kind==='huge'&&!S.whole?[P,corners(p,80),corners(sternOf(p),80)]:[P];if(S.zones&&!at.some(Q=>inZones(Q,S.zones)))return 'Drag it back into the lit zone';
+  const why=p=>{const P=shape(p);if(P.some(c=>c.x<-1e-6||c.y<-1e-6||c.x>MATX+1e-6||c.y>MAT+1e-6||SEAM&&c.x>SEAM[0]+1e-6&&c.x<SEAM[1]-1e-6))return SEAM?'Off the table':'Off the mat';const at=kind==='huge'&&!S.whole?[P,corners(p,80),corners(sternOf(p),80)]:[P];if(S.zones&&!at.some(Q=>inZones(Q,S.zones)))return 'Drag it back into the lit zone';
     if(kind==='ship'||kind==='huge'){if(alive().some(o=>o!==S.s&&o.id!==S.s.mate&&!o.flags.unplaced&&polyOverlap(P,corners(o,B(o)))))return 'On top of another ship';const on=!S.onRock&&G.rocks.find(o=>polyOverlap(P,rockPoly(o)));if(on)return 'On top of '+aRock(on)}
     return S.why?S.why(p,P)||'':''};
   const cand=[],Z=S.zones||[[0,0,MATX,MAT]],hsOf=p=>S.hs?S.hs(p):kind==='ship'?[inward(p,side)]:[kind==='rock'?rock.rot:0];
@@ -80,7 +80,7 @@ function mShips(l,S,k){let n=0;mSeq(l.slice().sort((a,b)=>psOf(a)-psOf(b)),(s,nx
 const newcomers=side=>G.ships.filter(s=>s.side===side&&!s.token&&!s.docked&&!s.aft);
 // n obstacles; by(i) = the role that places number i; test(shape, gaps, obstacle) = '' or a reason; o.deb(i) = a debris cloud
 function mRocks(n,by,test,k,o){o=o||{};mSeq([...Array(n).keys()],(i,nx)=>{const r=rockShape(),side=sideOf(by(i));r.rid=G.rocks.length+1;if(o.deb&&o.deb(i))r.deb=1;
-    mPut(side,{kind:'rock',rock:r,key:'rock',what:rockName(r),title:`Place ${rockName(r)} ${i+1} of ${n}`,text:o.text||'Anywhere the rules allow: a red outline shows a spot that is not allowed.',why:(p,P)=>test(P,edgeGap(P),r),ai:o.ai,noise:90},p=>{if(p){Object.assign(r,{x:p.x,y:p.y,rot:p.h});G.rocks.push(r)}nx()})},k)}
+    mPut(side,{kind:'rock',rock:r,key:'rock',what:rockName(r),title:`Place ${rockName(r)} ${i+1} of ${n}`,text:o.text||'Anywhere the rules allow: a red outline shows a spot that is not allowed.',why:(p,P)=>test(P,edgeGap(P),r),ai:o.ai,noise:90,zones:o.zones},p=>{if(p){Object.assign(r,{x:p.x,y:p.y,rot:p.h});G.rocks.push(r)}nx()})},k)}
 // the obstacle a token lies on (t.on), and its shape; when the obstacle is gone, the token itself
 const rockOf=t=>G.rocks.find(o=>o.rid===t.on),seatOf=t=>rockOf(t)?rockPoly(rockOf(t)):tokPoly(t);
 const rockGapOK=(P,g)=>G.rocks.every(q=>polyGap(P,rockPoly(q))>g);
@@ -105,7 +105,7 @@ function mArrive(l,S,k){mSeq(l,(s,nx)=>{Object.assign(s,{alive:true,docked:null,
 function mLeave(s){s.deadHull=hullDmg(s);s.alive=false;s.fled=true;for(const o of G.ships){if(o.tl===s.id){o.tl=o.tl2;o.tl2=null}else if(o.tl2===s.id)o.tl2=null}}
 const EDGE={0:0,1:1,L:'l',R:'r'};const edgeMap=()=>msTurn()?msTop()?{L:1,R:0,0:'l',1:'r'}:{L:0,R:1,0:'r',1:'l'}:msTop()?{0:1,1:0,L:'r',R:'l'}:EDGE,edgeName=(p,b)=>edgeMap()[edgeOut(p,b)];
 // whose edge is each side of the mat (bottom, top, left, right): 1 + the side, 0 = nobody's. A mission with other edges than one each says so: edges:[of role 0, of role 1]
-const matEdges=()=>{const E=MX().edges||[[0],[1]],m=edgeMap();return ['0','1','L','R'].map(k=>{const r=E.findIndex(l=>l.includes(m[k]));return r<0?0:sideOf(r)+1})};
+const matEdges=()=>{if(MX().rims)return MX().rims();const E=MX().edges||[[0],[1]],m=edgeMap();return ['0','1','L','R'].map(k=>{const r=E.findIndex(l=>l.includes(m[k]));return r<0?0:sideOf(r)+1})};
 // ---- actions of a mission: MACT(key, label, text, {when: which mission, list(s): null or [{k,l,p}], ai(s,list): index or null, go(s,choice,k), stress: also while stressed, nofree}) ----
 const MACTS=[];function MACT(a,l,d,o){MACTS.push(Object.assign({a,l,d},o));ACTS[a]=(s,i,rec,k)=>{const L=o.list(s);if(!L)return false;const c=L.length?L[i||0]:null;rec();mark(a);o.go(s,c,k);return true}}
 on('actList',(l,s)=>{if(!MX()||s.token||(s.flags.redlining))return l;for(const o of MACTS){if(o.when!==G.ms.k||(s.doneR||[]).includes(o.a)||s.stress&&!o.stress&&!exCanActStressed(s))continue;const L=o.list(s);if(!L)continue;const e={a:o.a,l:o.l,d:o.d};if(o.nofree)e.nofree=1;if(L.length)e.opts=L;if(!isHuman(s.side))e.ai=o.ai?o.ai(s,L):true;l.push(e)}return l});

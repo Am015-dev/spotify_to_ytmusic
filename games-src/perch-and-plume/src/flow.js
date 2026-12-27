@@ -72,7 +72,7 @@ function movesOf(A, Z, e) {
 function placeOf(n) { for (var i = 0, k = -1; i < 5; i++) if (UI.dice[i] && ++k === n) return i; return 0; }
 // ---------------- the cube
 function cubeFrom(seat) { var c = UI.cube; return c && c.seat === seat && c.c >= 0 ? { k: 'cell', seat: seat, h: c.h, c: Math.min(c.c, seat === UI.view ? 5 : 4) } : { k: 'heap', seat: seat }; }
-function cubeFly(seat, to, ms) { $$('.qstand').forEach(function (x) { if (UI.cube && UI.cube.seat === seat) x.classList.add('gone'); }); return flyAll([{ from: cubeFrom(seat), to: to, html: cube(seat), w: isPhone() ? 26 : 44 }], ms || 480); }
+function cubeFly(seat, to, ms) { if (window.PP3 && PP3.hop && PP3.hop(seat, to, ms || 480)) return wait(aMs(ms || 480)); $$('.qstand').forEach(function (x) { if (UI.cube && UI.cube.seat === seat) x.classList.add('gone'); }); return flyAll([{ from: cubeFrom(seat), to: to, html: cube(seat), w: isPhone() ? 26 : 44 }], ms || 480); }
 function cubeTo(seat, h, c) {   // it steps left over the birds
   if (UI.cube && UI.cube.seat === seat && UI.cube.h === h && UI.cube.c === c) return Promise.resolve();
   return cubeFly(seat, { k: 'cell', seat: seat, h: h, c: c }, 420).then(function () { UI.cube = { seat: seat, h: h, c: c }; render(); });
@@ -146,7 +146,8 @@ function step(e, A) {
     case 'left': say(e.seat, B[e.id].n + ' moves away.'); return flyAll(e.to >= 0 ? [{ from: { k: 'cell', seat: e.seat, h: e.h, c: e.c }, to: { k: 'cell', seat: e.to, h: e.th, c: Math.max(0, Z.pl[e.to].board[e.th].length - 1) }, html: birdHTML(e.id, ''), card: 1, w: 120, h: 150 }] : [], 760).then(function () { show(Z); return rest(700); });
     case 'goal': return goalStep(e, A);
     case 'round': return roundStep(e, A);
-    case 'auto': say(e.seat, cap1(e.txt) + '.'); show(Z); return rest(1700);
+    case 'auto': say(e.seat, cap1(e.txt) + '.'); show(Z); if (!e.solo) return rest(1700);
+      showSoloCard(e.solo); return rest(2600).then(function () { $$('#flockcard').forEach(dropEl); });
   }
   show(Z); return null;
 }

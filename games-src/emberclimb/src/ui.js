@@ -137,6 +137,7 @@
     setTimeout(function () { clearInterval(iv); d.innerHTML = dieSvg(n); }, ms);
   }
   function showEv(f) {
+    if (UI.L3) UI.L3.ev(f);
     var g = G(), bossF = !!(g && g.b ? g.b.kind === 'b' : UI.fs && UI.fs.kind === 'b');
       var el = document.querySelector('[data-w="' + f.w + '"]');
       switch (f.k) {
@@ -517,7 +518,7 @@
   function flyStage(ci, ti, done) {
     var g = G(), cel = document.querySelector('.hand [data-c="' + ci + '"]'), tel = ti != null ? document.querySelector('[data-w="e' + ti + '"]') : document.querySelector('[data-w="h' + (g.b.cur >= 0 ? g.b.cur : 0) + '"]');
     if (!moOk() || !cel || !tel || !cel.animate) return done();
-    var hd = cel.parentNode, cw = hd ? getComputedStyle(hd).getPropertyValue('--cw') : '', w = cel.offsetWidth, hh = cel.offsetHeight, a = cel.getBoundingClientRect(), b = tel.getBoundingClientRect();
+    var hd = cel.parentNode, cw = hd ? getComputedStyle(hd).getPropertyValue('--cw') : '', w = cel.offsetWidth, hh = cel.offsetHeight, a = cel.getBoundingClientRect(), b = ((UI.L3 && UI.L3.play(ci, ti)) || tel).getBoundingClientRect();
     var f = cel.cloneNode(true); f.classList.remove('sel'); f.classList.add('fly', 'w485play'); f.style.cssText = (cw ? '--cw:' + cw + ';' : '') + 'position:fixed;z-index:90;margin:0;left:0;top:0;width:' + w + 'px;height:' + hh + 'px;pointer-events:none';
     var vw = document.documentElement.clientWidth, vh = window.innerHeight, x0 = a.left + a.width / 2 - w / 2, y0 = a.top + a.height / 2 - hh / 2, xt = b.left + b.width / 2 - w / 2, yt = b.top + b.height * .4 - hh / 2;
     var T = function (x, y, s2, r) { return 'translate(' + x + 'px,' + y + 'px) scale(' + s2 + ') rotate(' + (r || 0) + 'deg)'; };
@@ -594,7 +595,7 @@
   function wt(ms) { var p = GX.pref(UI.phaseE ? 'ai' : 'anim'), k = p === 'slow' ? 1.6 : p === 'fast' || p === 'off' ? .5 : 1; var b = (G() || {}).b, many = UI.phaseE && b ? b.en.filter(function (e) { return !e.dead; }).length : 0; if (many > 3) k *= .55; return Math.round(ms * k / (UI.fast ? 3 : 1)); }   // four and more foes: brisker, or one turn lasts half a minute
   function flyTok(k, from, to, done) {
     var a = rectOf(from), b = rectOf(to); if (!moOk() || !a || !b) return done();
-    var t = h('div', 'flytok ic-' + k, null, [svgIc(k)]); document.body.appendChild(t); if (!t.animate) { t.remove(); return done(); }
+    if (UI.L3) UI.L3.foe(from, to, wt(650)); var t = h('div', 'flytok ic-' + k, null, [svgIc(k)]); document.body.appendChild(t); if (!t.animate) { t.remove(); return done(); }
     var P = function (r) { return 'translate(' + (r.left + r.width / 2 - 26) + 'px,' + (r.top + r.height / 2 - 26) + 'px)'; }, ms = wt(650), fin = 0, end = function () { if (fin) return; fin = 1; t.remove(); done(); };
     var an = t.animate([{ transform: P(a) + ' scale(.6)' }, { transform: P(a) + ' scale(1.15)', offset: .25 }, { transform: P(b) + ' scale(1)' }], { duration: ms, easing: 'ease-in-out', fill: 'forwards' }); an.onfinish = end; setTimeout(end, ms + 300);
   }
