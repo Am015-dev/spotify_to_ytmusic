@@ -127,6 +127,7 @@ function stageClear() { const s = $('#stage'); if (s) s.remove(); UI.cur = null;
 const dishName = k => ICONS[k] ? ICONS[k] + (ICONS[k] === 1 ? ' Roll' : ' Rolls') : TY[k].name;
 const signed = d => (d > 0 ? '+' : '\u2212') + Math.abs(d);
 const gapPop = async (s, k, d) => { const e = trayEl(s, k); if (e) await tallyPop(signed(d), e, chipOf(s), d < 0 ? 'neg' : ''); };
+const rollWhy = (rank, d, me) => d > 0 ? (rank === 1 ? 'most rolls' : 'second on rolls') : rank === 1 ? (me ? 'you still lead the rolls' : 'still leads the rolls') : rank === 2 ? 'still second on rolls' : 'still not enough rolls';
 // one line for a revealed dish: who took it, what it scores now and why, or what it is building towards
 function revealLine(s, pk, d, t1) {
   const me = s === viewSeat() && !hotSeat(), nm = me ? 'You' : pname(s), c = KK.tableCounts(t1[s]), k = pk.cards[0].key, n = pk.cards.length;
@@ -136,7 +137,7 @@ function revealLine(s, pk, d, t1) {
     if (k === 'tempura') why = d ? 'a pair' : 'a second one makes 5';
     else if (k === 'sashimi') why = d ? 'a set of three' : c.sashimi % 3 + ' of 3';
     else if (k === 'dumpling') why = c.dumpling > 1 ? 'bun number ' + c.dumpling : '';
-    else if (ICONS[k]) why = d > 0 ? makiRank(liveScores(t1).map(r => r.icons))[s].rank === 1 ? 'most rolls' : 'second on rolls' : 'still not enough rolls';
+    else if (ICONS[k]) why = rollWhy(makiRank(liveScores(t1).map(r => r.icons))[s].rank, d, me);
     else if (k === 'wasabi') why = 'the next nigiri triples'; else if (k === 'chop') why = 'two dishes on a later turn'; else if (k === 'pudding') why = 'it counts at the end';
   }
   return nm + '|' + nm + (me ? ' take ' : ' takes ') + what + ': ' + (d ? signed(d) + (why ? ', ' + why : '') : why || 'no points yet') + '.';

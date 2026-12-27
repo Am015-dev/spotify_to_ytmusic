@@ -54,14 +54,21 @@ var COUNTRY3 = (function () {
   }
   function ripple2(o, x, z, y, d) { ripple(o, x, z, y + .3, .1 + (d % 3) * .16, 11); }
 
+  function rim(o, x, z, r, y, w, f, parts) {   // a hexagon round (x, z); parts = pieces of each side, from 0 to 1
+    for (var i = 0; i < 6; i++) { var a = (i - .5) * A60, b = a + A60, A = [x + Math.cos(a) * r, z - Math.sin(a) * r], B = [x + Math.cos(b) * r, z - Math.sin(b) * r]; (parts || [[-.03, 1.03]]).forEach(function (t) { o.strip([A[0] + (B[0] - A[0]) * t[0], A[1] + (B[1] - A[1]) * t[0]], [A[0] + (B[0] - A[0]) * t[1], A[1] + (B[1] - A[1]) * t[1]], y, w, f); }); }
+  }
+
   // env = cells as in G, hot = the cell on its own piles, faded(c) = lay this tile back
   function land3(env, hot, faded) {
-    var P = { still: new Pile(), tall: new Pile(), hot: new Pile(), hotTall: new Pile() }, R = SZ, hp = hot && pix(hot); if (hp) [P.hot, P.hotTall].forEach(function (o) { o.ox = hp[0]; o.oz = hp[1]; });
+    var P = { still: new Pile(), tall: new Pile(), lines: new Pile(), hot: new Pile(), hotTall: new Pile(), hotLines: new Pile() }, R = SZ, hp = hot && pix(hot); if (hp) [P.hot, P.hotTall, P.hotLines].forEach(function (o) { o.ox = hp[0]; o.oz = hp[1]; });
     Object.keys(env).forEach(function (c) {
       var x = env[c], p = pix(c), cx = p[0], cz = p[1], nb = WM.nb(c), g = c === hot ? P.hot : P.still, T = nb.map(function (n, d) { return WM.edgeT(x, d); }), q = WM.pk(c), fade = faded(c) ? .5 : 0, seed = q[0] * 13 + q[1] * 29;
       var K = [0, 1, 2, 3, 4, 5].map(function (d) { var a = (d - .5) * A60; return [cx + Math.cos(a) * R, cz - Math.sin(a) * R]; });   // K[d], K[d + 1] = the two corners of side d
-      var rays = K.map(function (k, d) { var t0 = T[(d + 5) % 6], t1 = T[d], L = [[cx, cz]], n = t0 === t1 ? 1 : 6; for (var i = 1; i < n; i++) { var u = i / n, w = Math.sin(u * Math.PI * 2 + seed) * 2.2 * Math.sin(u * Math.PI), dx = (k[0] - cx) / R, dz = (k[1] - cz) / R; L.push([cx + dx * R * u - dz * w, cz + dz * R * u + dx * w]); } L.push(k); return L; });   // where two lands meet inside a tile the border winds
+      var rays = K.map(function (k, d) { var t0 = T[(d + 5) % 6], t1 = T[d], L = [[cx, cz]], n = t0 === t1 ? 1 : 6; for (var i = 1; i < n; i++) { var u = i / n, w = Math.sin(u * Math.PI * 2 + seed) * 1.4 * Math.sin(u * Math.PI), dx = (k[0] - cx) / R, dz = (k[1] - cz) / R; L.push([cx + dx * R * u - dz * w, cz + dz * R * u + dx * w]); } L.push(k); return L; });   // where two lands meet inside a tile the border winds
       g.wash = fade;
+      var ln = c === hot ? P.hotLines : P.lines; ln.wash = fade;   // read at a glance, over trees and hills, under the animals: a white line where two lands meet inside a tile, a full gold rim on a keystone
+      rays.forEach(function (L, d) { if (T[(d + 5) % 6] !== T[d]) [[4.2, '#4a5a44', 4], [2.4, '#fbfcf4', 4.1]].forEach(function (q) { for (var i = 1; i < L.length; i++) ln.strip(L[i - 1], L[i], q[2], q[0], q[1]); }); });
+      if (x.key) [[37, 5.6, '#7d5410', 4.2], [37, 3.8, '#f2b130', 4.3]].forEach(function (q) { rim(ln, cx, cz, q[0], q[3], q[1], q[2]); });
       T.forEach(function (t, d) {
         var y = LEVEL[t], a = rays[d], b = rays[(d + 1) % 6], m = [cx + Math.cos(d * A60) * 20, cz - Math.sin(d * A60) * 20], ring = a.concat(b.slice(1).reverse()), n = env[nb[d]], tn = n ? WM.edgeT(n, (d + 3) % 6) : null, col = GROUND[t];
         ring.forEach(function (v, i) { var w = ring[(i + 1) % ring.length]; g.tri([m[0], y, m[1]], [v[0], y, v[1]], [w[0], y, w[1]], col); });
@@ -73,7 +80,7 @@ var COUNTRY3 = (function () {
     });
     return P;
   }
-  return { land: land3, Pile: Pile, LEVEL: LEVEL, blend: blend };
+  return { land: land3, Pile: Pile, LEVEL: LEVEL, rim: rim, blend: blend };
 })();
 
 ;
@@ -81,7 +88,7 @@ var COUNTRY3 = (function () {
    fixed angle without perspective, so the flat map's own pan, zoom, taps, rings and point badges (ui.js drawMap) fit on top: only its heights shrink by VK.
    A picture is drawn when something changed; while nothing moves, nothing is computed. */
 var VALE3D = (function () {
-  var TILT = 52 * Math.PI / 180, SQ = Math.sin(TILT), LEAN = 26 * Math.PI / 180, S = null, dead = false, base = VK, CO = COUNTRY3;
+  var TILT = 60 * Math.PI / 180, SQ = Math.sin(TILT), LEAN = 26 * Math.PI / 180, S = null, dead = false, base = VK, CO = COUNTRY3;
   var calm = function () { return !ANIM || UI.fast || matchMedia('(prefers-reduced-motion:reduce)').matches; };
 
   // ---------- the animals: the game's own drawings, whole, cut out and set on a foot; and the small round signs of who may live on a tile
@@ -116,14 +123,15 @@ var VALE3D = (function () {
   }
   var AX = AW * 5, AY = AH + CW, FWD = [0, Math.sin(TILT), Math.cos(TILT)];   // towards the eye: a step along it does not move a thing on the screen, only in front of the hills before it
   function figure(o, foot, a, x, z, y) {
-    var i = WM.ANI.indexOf(a), uv = [i * AW / AX, 1 - AH / AY, (i + 1) * AW / AX, 1], H = 54, W = H * AW / AH;
-    foot.cone(x, z, y - .4, y + 2.6, 15.5, 14.6, FACE_RING[a], 18); foot.disc(x, z, y + 2.6, 14.6, FACE_TINT[a], 18);
+    var i = WM.ANI.indexOf(a), uv = [i * AW / AX, 1 - AH / AY, (i + 1) * AW / AX, 1], H = 48, W = H * AW / AH;
+    z += 6; foot.cone(x, z, y - .4, y + 2.6, 15.5, 14.6, FACE_RING[a], 18); foot.disc(x, z, y + 2.6, 14.6, FACE_TINT[a], 18);
     for (var k = 4; k >= 0; k--) { var d = 34 - k * .75; o.card([x, y + .6 + FWD[1] * d, z + 5 + FWD[2] * d], W, H, LEAN, uv, k ? .2 : 1); }
   }
   function signs(o, x, z, y, list) {
     var n = list.length, r = n === 1 ? 15 : n === 2 ? 13 : 11.6, off = n === 1 ? [[0, 0]] : n === 2 ? [[-14, 0], [14, 0]] : [[-12.6, 8], [12.6, 8], [0, -13]];
     list.forEach(function (a, i) { var k = WM.ANI.indexOf(a), uv = [k * CW / AX, 0, (k + 1) * CW / AX, CW / AY], h = 2 * r; for (var j = 3; j >= 0; j--) { var d = 26 - j * .9; o.card([x + off[i][0], y + FWD[1] * d, z + (off[i][1] / SQ) + r * SQ + FWD[2] * d], h, h, Math.PI / 2 - TILT, uv, j ? .32 : 1); } });
   }
+  function guest(o, foot, x, X, Z) { var y = Math.max.apply(null, x.t.map(function (t) { return CO.LEVEL[t]; })) + .5; if (x.tok) figure(o, foot, x.tok, X, Z, y); else if (!x.way) signs(o, X, Z, y, x.a); }
 
   // ---------- the scene
   function build() {
@@ -137,13 +145,13 @@ var VALE3D = (function () {
     var table = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.ShadowMaterial({ color: '#3a2208', opacity: .34 })); table.rotation.x = -Math.PI / 2; table.position.y = -9.2; table.receiveShadow = true; sc.add(table);
     var rest = new THREE.Group(), hot = new THREE.Group(), plates = new THREE.Group(), rings = new THREE.Group(); sc.add(plates, rest, hot, rings);
     S = { r: r, cv: cv, sc: sc, cam: cam, sun: sun, land: land, cards: cards, plate: plate, table: table, rest: rest, hot: hot, plates: plates, marks: rings, line: new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, depthTest: false, depthWrite: false }), msig: '', sig: '', psig: '', calls: 0, tris: 0, ms: 0, builds: 0 };
-    atlas(function (c) { if (!S || S.cards !== cards) return; var x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 4; cards.map = x; cards.needsUpdate = true; r.shadowMap.needsUpdate = true; ask(); });
+    atlas(function (c) { if (!S || S.cards !== cards) return; var x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 4; cards.map = x; cards.needsUpdate = true; r.shadowMap.needsUpdate = true; ask(); if (G) render(); });   // the pictures of the tiles need the animals
     document.documentElement.classList.add('wm3d'); VK = SQ; UI.pans = {}; return true;
   }
   function empty(g) { g.children.slice().forEach(function (m) { g.remove(m); m.geometry.dispose(); }); }
   function leave() {
     if (!S) return; var s = S; S = null; cancelAnimationFrame(s.raf); [s.rest, s.hot, s.plates, s.marks].forEach(empty); s.table.geometry.dispose(); s.table.material.dispose(); [s.land, s.cards, s.plate, s.line].forEach(function (m) { if (m.map) m.map.dispose(); m.dispose(); });
-    s.sun.dispose(); s.r.dispose(); if (!dead) s.r.forceContextLoss(); s.cv.remove(); document.documentElement.classList.remove('wm3d'); VK = base; UI.pans = {};
+    s.sun.dispose(); s.r.dispose(); if (!dead) s.r.forceContextLoss(); s.cv.remove(); document.documentElement.classList.remove('wm3d'); VK = base; UI.pans = {}; album.clear();
   }
   function mesh(to, geo, mat, cast, get, order) { if (!geo.attributes.position.count) { geo.dispose(); return; } var m = new THREE.Mesh(geo, mat); m.castShadow = !!cast; m.receiveShadow = !!get; m.frustumCulled = false; m.renderOrder = order || 0; to.add(m); return m; }
   function lay() {   // build what changed: the country, the tile in hand on its spot, the open spots
@@ -155,12 +163,13 @@ var VALE3D = (function () {
     if (sig !== S.sig) {
       S.sig = sig; S.builds++; empty(S.rest); empty(S.hot); S.last = hot; S.view = UI.view;
       var P = CO.land(env, hot, function (c) { return dim && !tgt(c); }), up = new Cards(), hup = new Cards(), foot = new CO.Pile(), hfoot = new CO.Pile(), hp = hot ? pix(hot) : [0, 0]; hfoot.ox = 0;
-      Object.keys(env).forEach(function (c) { var x = env[c], p = pix(c), h = c === hot, y = Math.max.apply(null, x.t.map(function (t) { return CO.LEVEL[t]; })) + .5, X = h ? 0 : p[0], Z = h ? 0 : p[1]; if (x.tok) figure(h ? hup : up, h ? hfoot : foot, x.tok, X, Z, y); else if (!x.way) signs(h ? hup : up, X, Z, y, x.a); });
+      Object.keys(env).forEach(function (c) { var h = c === hot, p = h ? [0, 0] : pix(c); guest(h ? hup : up, h ? hfoot : foot, env[c], p[0], p[1]); });
+      mesh(S.rest, P.lines.geo(), S.line, 0, 0, 1); mesh(S.hot, P.hotLines.geo(), S.line, 0, 0, 1);
       mesh(S.rest, P.still.geo(), S.land, 1, 1); mesh(S.rest, P.tall.geo(), S.land, 1, 1); mesh(S.rest, foot.geo(), S.land, 0, 1, 2); mesh(S.rest, up.geo(), S.cards, 1, 0, 2);
       S.hot.position.set(hp[0], 0, hp[1]); mesh(S.hot, P.hot.geo(), S.land, 1, 1); S.grow = mesh(S.hot, P.hotTall.geo(), S.land, 1, 1); mesh(S.hot, hfoot.geo(), S.land, 0, 1, 2); S.up = mesh(S.hot, hup.geo(), S.cards, 1, 0, 2);
       var key = gh ? gh.c + '|' + gh.rot : ''; if (gh && key !== S.key && !calm()) { var turn = S.key && S.key.split('|')[0] === gh.c ? ((gh.rot - S.key.split('|')[1] + 9) % 6 - 3) : 0; S.move = { t0: performance.now(), ms: turn ? 300 : 340, turn: turn * Math.PI / 3, from: turn ? 0 : 16, rise: 1 }; }
       if (hop && hop.k === 'drop' && !calm()) S.move = { t0: performance.now(), ms: 260, turn: 0, from: 5, rise: 0 };
-      S.key = key; S.gh = !!gh; S.r.shadowMap.needsUpdate = true; light(env);
+      S.key = key; S.gh = !!gh; S.r.shadowMap.needsUpdate = true; S.env = env; light(env);
     }
     if (hop && hop.k === 'hop' && !calm() && S.hopped !== hop.until) { S.hopped = hop.until; S.move = { t0: performance.now(), ms: 320, turn: 0, from: 0, hop: 26 }; }
     marks(env);
@@ -172,32 +181,27 @@ var VALE3D = (function () {
     var L = [], sum = !!$('#map .pvring:not(.brk)');
     $$('#map .hx, #map .ghost').forEach(function (e) {
       var c = e.getAttribute('data-c'), has = function (k) { return e.classList.contains(k); }, x = env[c]; if (!x) return;
-      if (x.key && !x.tok) L.push([c, '#e6a52e', 3.4, 35.5, [[-.02, .2], [.8, 1.02]]]);   // a keystone: gold corners, never mistaken for a ring that asks to be tapped
       if (e.querySelector('.nwr')) L.push([c, '#1f5f8f', 5, 34]);
       if (has('pvlit') || sum && has('ghost')) L.push([c, '#2f6b36', 3.4, 36]);
       if (has('pvbrk')) L.push([c, '#a83a2a', 3.4, 36, [[0, .24], [.36, .6], [.72, .96]]]);
       if (has('lit')) L.push([c, '#fffdf0', 4, 34]);
-      if (has('tgt') || has('ghost')) L.push([c, '#f0a412', 4.2, has('ghost') ? 38 : 35]);
+      if (has('tgt')) L.push([c, '#fffdf0', 8.4, 34]);   // a ring that asks to be tapped has a white edge, a keystone's rim a dark one
+      if (has('tgt') || has('ghost')) L.push([c, '#f0a412', 4.2, has('ghost') && !has('tgt') ? 38 : 34]);
     });
     var sig = JSON.stringify(L); if (sig === S.msig) return; S.msig = sig; empty(S.marks); var o = new CO.Pile();
-    L.forEach(function (q) {
-      var p = pix(q[0]);
-      for (var i = 0; i < 6; i++) {
-        var a = (i - .5) * Math.PI / 3, b = a + Math.PI / 3, A = [p[0] + Math.cos(a) * q[3], p[1] - Math.sin(a) * q[3]], B = [p[0] + Math.cos(b) * q[3], p[1] - Math.sin(b) * q[3]];
-        (q[4] || [[-.03, 1.03]]).forEach(function (t) { o.strip([A[0] + (B[0] - A[0]) * t[0], A[1] + (B[1] - A[1]) * t[0]], [A[0] + (B[0] - A[0]) * t[1], A[1] + (B[1] - A[1]) * t[1]], 4, q[2], q[1]); });
-      }
-    });
-    mesh(S.marks, o.geo(), S.line, 0, 0, 1);
+    L.forEach(function (q) { var p = pix(q[0]); CO.rim(o, p[0], p[1], q[3], 4, q[2], q[1], q[4]); });
+    mesh(S.marks, o.geo(), S.line, 0, 0, 1.5);
   }
   function light(env) {   // the sun stands over the valley's upper left; its shadow map holds the whole valley
     var x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; Object.keys(env).forEach(function (c) { var p = pix(c); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); z0 = Math.min(z0, p[1]); z1 = Math.max(z1, p[1]); });
     var x = (x0 + x1) / 2, z = (z0 + z1) / 2, d = Math.hypot(x1 - x0, z1 - z0) / 2 + 110, c = S.sun.shadow.camera; S.sun.position.set(x - 210, 470, z + 70); S.sun.target.position.set(x, 0, z); c.left = c.bottom = -d; c.right = c.top = d; c.near = 50; c.far = 520 + d * 2; c.updateProjectionMatrix();
   }
   function view() {   // the same pan and zoom as the map on top
-    if (!S) return; var wh = boardWH(), P = UI.pan, w = wh[0] / P.z / 2, h = wh[1] / P.z / 2, c = S.cam, x = (wh[0] / 2 - P.tx) / P.z, z = (wh[1] / 2 - P.ty) / P.z / SQ, q = Math.max(1.5, Math.min(2, devicePixelRatio || 1));
+    if (!S) return; var wh = boardWH(), P = UI.pan, w = wh[0] / P.z / 2, h = wh[1] / P.z / 2, x = (wh[0] / 2 - P.tx) / P.z, z = (wh[1] / 2 - P.ty) / P.z / SQ, q = Math.max(1.5, Math.min(2, devicePixelRatio || 1));
     if (S.w !== wh[0] || S.h !== wh[1] || S.q !== q) { S.w = wh[0]; S.h = wh[1]; S.q = q; S.r.setPixelRatio(q); S.r.setSize(wh[0], wh[1], false); }
-    c.left = -w; c.right = w; c.top = h; c.bottom = -h; c.position.set(x, 1500 * Math.sin(TILT), z + 1500 * Math.cos(TILT)); c.lookAt(x, 0, z); c.updateProjectionMatrix(); ask();
+    lens(x, z, w, h); ask();
   }
+  function lens(x, z, w, h) { var c = S.cam; c.left = -w; c.right = w; c.top = h; c.bottom = -h; c.position.set(x, 1500 * Math.sin(TILT), z + 1500 * Math.cos(TILT)); c.lookAt(x, 0, z); c.updateProjectionMatrix(); }
   function ask() { if (S && !S.raf) S.raf = requestAnimationFrame(draw); }
   function draw(now) {
     if (!S) return; S.raf = 0; var m = S.move, g = S.hot, lift = S.gh ? 3 : 0, more = false;
@@ -207,6 +211,32 @@ var VALE3D = (function () {
     var t0 = performance.now(); S.r.render(S.sc, S.cam); S.ms = performance.now() - t0; S.calls = S.r.info.render.calls; S.tris = S.r.info.render.triangles; if (more) ask();
   }
 
+  // ---------- small pictures of the same land: the tiles in the market and in my hand, the rival's valley beside mine, my finished valley in the result window
+  var album = new Map();
+  function photo(env, px) {   // px = pixels per unit of the map; gives [picture, x, y, width, height] in map units, null while the animals are still being drawn
+    if (!S || !S.cards.map) return null; var K = Object.keys(env), key = px + JSON.stringify(K.map(function (c) { var x = env[c]; return [c, x.id, x.rot, x.tok, x.t, x.a, x.key, x.way]; })), got = album.get(key); if (got) return got;
+    var X = K.map(function (c) { return pix(c)[0]; }), Y = K.map(function (c) { return pix(c)[1] * SQ; }), x0 = Math.min.apply(null, X) - SZ - 2, x1 = Math.max.apply(null, X) + SZ + 2, y0 = Math.min.apply(null, Y) - SZ - 2, y1 = Math.max.apply(null, Y) + SZ + 6, w = x1 - x0, h = y1 - y0;
+    var g = new THREE.Group(), P = CO.land(env, null, function () { return false; }), up = new Cards(), foot = new CO.Pile(), all = [S.rest, S.hot, S.plates, S.marks, S.table], r = S.r, c = S.cam, cv = document.createElement('canvas');
+    K.forEach(function (c) { var p = pix(c); guest(up, foot, env[c], p[0], p[1]); });
+    mesh(g, P.still.geo(), S.land, 1, 1); mesh(g, P.tall.geo(), S.land, 1, 1); mesh(g, P.lines.geo(), S.line, 0, 0, 1); mesh(g, foot.geo(), S.land, 0, 1, 2); mesh(g, up.geo(), S.cards, 1, 0, 2);
+    all.forEach(function (o) { o.visible = false; }); S.sc.add(g); light(env); r.setPixelRatio(1); r.setSize(Math.round(w * px), Math.round(h * px), false);
+    lens((x0 + x1) / 2, (y0 + y1) / 2 / SQ, w / 2, h / 2); r.shadowMap.needsUpdate = true; r.render(S.sc, c); cv.width = r.domElement.width; cv.height = r.domElement.height; cv.getContext('2d').drawImage(r.domElement, 0, 0);
+    S.sc.remove(g); empty(g); all.forEach(function (o) { o.visible = true; }); S.w = 0; light(S.env || env); r.shadowMap.needsUpdate = true; view();
+    if (album.size > 60) album.clear(); got = [cv.toDataURL(), x0, y0, w, h]; album.set(key, got); return got;
+  }
+  function image(q) { return '<image href="' + q[0] + '" x="' + q[1].toFixed(1) + '" y="' + q[2].toFixed(1) + '" width="' + q[3].toFixed(1) + '" height="' + q[4].toFixed(1) + '"/>'; }
+  function pic(t, s, rot) {   // one tile, as large as the flat drawing of mkTile
+    var q = s !== SZ && photo({ '0,0': WM.cell(t, t.t.length > 1 ? (rot == null ? 1 : rot) : 0) }, 4), w = SZ * SQ3; return q ? '<svg viewBox="' + (-w / 2 - 3) + ' -43 ' + (w + 6) + ' 94" aria-hidden="true">' + image(q) + '</svg>' : '';   // SZ = the rule book's pages, which stay flat like the drawings beside them
+  }
+  function rival(env, ring, nx) {   // a rival's valley, the cells he changed ringed
+    var q = photo(env, 3), b, out = ''; if (!q) return ''; b = [q[1], q[2], q[1] + q[3], q[2] + q[4]]; KY = VK;
+    var hex = function (c, cls, s, more) { var p = mpix(c); return '<polygon class="' + cls + '" points="' + poly(p[0], p[1], s, [0, 1, 2, 3, 4, 5]) + '"' + (more || '') + '/>'; };
+    if (nx) { var p = mpix(nx); b = [Math.min(b[0], p[0] - 44), Math.min(b[1], p[1] - 44), Math.max(b[2], p[0] + 44), Math.max(b[3], p[1] + 44)]; out += '<g data-c="' + nx + '">' + hex(nx, 'plot3', SZ - 1, ' fill="#fff6df" stroke="#1f5f8f" stroke-width="4"') + '</g>'; }
+    out += image(q); Object.keys(env).forEach(function (c) { out += '<g data-c="' + c + '">' + hex(c, 'hit3', SZ - 1, ' fill="transparent"') + (env[c].way ? waySvg(env[c].way, mpix(c)[0], mpix(c)[1] - 3, 26) : '') + (ring.indexOf(c) >= 0 ? hex(c, 'nwr', SZ - 3) : '') + '</g>'; }); KY = 1;
+    return '<svg viewBox="' + [b[0], b[1], b[2] - b[0], b[3] - b[1]].map(Math.round).join(' ') + '" aria-hidden="true">' + out + '</svg>';
+  }
+  function finished() { var v = G && rival(G.seats[meSeat()].env, []); return v ? '<div class="vfin">' + v + '</div>' : ''; }
+
   var WHEAT = '<path d="M12 23V6M5 23V11M19 23V11" stroke="#8a6414" stroke-width="2.4" stroke-linecap="round"/><path d="M12 1q4 5 0 11q-4-6 0-11ZM5 6q4 5 0 10q-4-5 0-10ZM19 6q4 5 0 10q-4-5 0-10Z" fill="#a87414"/>';   // the flat map's field pattern, cut this small, looks like bricks
   // ---------- the point badge of an open spot, with the reason under it: the land that grows or the animal that scores
   function badge(env, p, best, c) {
@@ -215,11 +245,11 @@ var VALE3D = (function () {
     parts.forEach(function (x, i) { var X = (i - (parts.length - 1) / 2) * 23; out += x.t ? '<polygon points="' + poly(X, 12, 11, [0, 1, 2, 3, 4, 5]) + '" fill="' + TER_FLAT[x.t] + '" stroke="' + TER_BAND[x.t] + '" stroke-width="2.4"/><g transform="translate(' + (X - 7.2) + ',4.4) scale(.6)">' + (x.t === 'meadow' ? WHEAT : TER_PAT[x.t]) + '</g>' : tokenSvg(x.a, X, 12, 11, ' sm'); });
     return out + '</g>';
   }
-  var css = document.createElement('style'); css.textContent = '#vale3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.wm3d #map .hit3{fill:transparent}.wm3d #map .spot,.wm3d #map .spot.hov,.wm3d #map .plot{fill:transparent;stroke:none}.wm3d #map.dimtok .hx:not(.tgt){opacity:1}.wm3d #map .ring,.wm3d #map .gring,.wm3d #map .nwr,.wm3d #map .pvring{stroke:none}.pvb.spot3 text{font:800 21px var(--font);fill:var(--ink);stroke:#f7f8e6;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.pvb.spot3.dn text{fill:var(--go)}'; document.head.appendChild(css);
+  var css = document.createElement('style'); css.textContent = '#vale3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.wm3d #map .hit3{fill:transparent}.wm3d #map .spot,.wm3d #map .spot.hov,.wm3d #map .plot{fill:transparent;stroke:none}.wm3d #map.dimtok .hx:not(.tgt){opacity:1}.wm3d #map .ring,.wm3d #map .gring,.wm3d #map .nwr,.wm3d #map .pvring{stroke:none}.vfin svg{display:block;margin:6px auto 2px;width:100%;height:min(24vh,300px)}.pvb.spot3 text{font:800 21px var(--font);fill:var(--ink);stroke:#f7f8e6;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.pvb.spot3.dn text{fill:var(--go)}'; document.head.appendChild(css);
   return {
     ready: function () { return !dead && $('#start').hidden && (S || build()); },   // asked by drawMap: true = the country is drawn here
     tile: function (x, y) { return '<polygon class="hit3" points="' + poly(x, y, SZ - 1, [0, 1, 2, 3, 4, 5]) + '"/>'; },
-    badge: badge, lay: function () { if (S) lay(); }, view: view, leave: leave, S: function () { return S; },
+    badge: badge, pic: pic, rival: rival, finished: finished, lay: function () { if (S) lay(); }, view: view, leave: leave, S: function () { return S; },
     stats: function () { return S && { calls: S.calls, tris: S.tris, ms: S.ms, q: S.q, builds: S.builds, geo: S.r.info.memory.geometries, tex: S.r.info.memory.textures }; }
   };
 })();

@@ -348,3 +348,26 @@ html.ph.gxr-on .gx-bar{visibility:hidden}
 
 html:not(.bf-w) #main{bottom:calc(100% + var(--tbh,52px))}
 html.desk #road .roadrow{display:grid!important;grid-template-columns:repeat(2,max-content)}   /* two and two, as deskKcW counts them */
+
+/* laptop: the action buttons have their own row under the instruction, so they never lie on it; a picked card stays above the strip */
+html.desk.bf-w body .gx-main{grid-template-rows:auto minmax(0,1fr) auto auto auto!important;grid-template-areas:"lg bd mn" "lg bd rd" "lg tb rd" "lg ac rd" "hd hd hd"!important}
+html.desk body .gx-main #act{grid-area:ac;justify-self:center;max-width:100%;width:100%;height:auto;flex-wrap:wrap;justify-content:center;padding:4px 8px!important}
+html.desk body .gx-main #act .btn{max-height:none;overflow:visible;flex:0 1 auto;white-space:normal}
+html.desk body .gx-main #act [data-a=powers]{flex-direction:row;white-space:nowrap}
+html.desk body .gx-main:has(#act:not(:empty)) #tbturn .tbt-line.tbt-line{flex:1 1 auto;font-size:18px}
+html.desk body .gx-main:has(#act:not(:empty)) #tbturn .tbt-chip{display:block}
+html.desk body .gx-main:has(#act:not(:empty)) #tbturn .tbt-sub{display:block}
+html.desk body #handw{position:relative;z-index:6}
+/* phone, 3 players or more, or two road cards: the rival's name has its own line on the plate, whole */
+html:not(.desk) #rivals :is(.many .rv,.rv:has(.rv-k ~ .rv-k)){flex-wrap:wrap;justify-content:center;row-gap:0}
+html:not(.desk) #rivals :is(.many .rv,.rv:has(.rv-k ~ .rv-k)) .rv-t{order:-1;flex:1 0 100%;text-align:center;min-width:0}
+html:not(.desk) #rivals :is(.many .rv,.rv:has(.rv-k ~ .rv-k)) .rv-t b{font-size:14px!important;overflow:visible;text-overflow:clip;white-space:nowrap}
+/* phone: four or more things in front of me lie in two rows */
+html:not(.bf-w) #mine:has(.mk:nth-child(4)){flex-wrap:wrap;height:auto;row-gap:3px}
+html:not(.bf-w) #mine:has(.mk:nth-child(4)) .mk{flex:1 1 31%;line-height:1.05}
+html:not(.bf-w) #mine:has(.mk:nth-child(4)) .mk .mt>span{display:none}   /* picture and whole name; a tap shows what it does */
+html:not(.desk) #rivals .many .rv:has(.rv-k){column-gap:1px;padding-left:1px;padding-right:1px}
+html:not(.desk) #rivals .many .rv .rv-k{width:20px!important;height:30px!important;min-width:0!important;min-height:0!important;flex:0 0 20px!important;margin:0!important;padding:0!important}
+.ovwhy .bdh{display:none}
+html.desk body .gx-main #act .autc{flex:0 1 auto;justify-content:center;flex-wrap:wrap}
+html.desk body .gx-main #act .autc .btn{flex:0 1 auto}

@@ -1,6 +1,156 @@
 [
  {
   "date": "2026-12-27",
+  "game": "wildhaven",
+  "title": "Lessons that guide you",
+  "items": [
+   "The 8 redrawn park maps are in",
+   "Every animal, sponsor, project and final card was compared with the printed one",
+   "The Sea Wing waits until all its cards are found",
+   "Five new zoo maps, as printed",
+   "The Sea Wing box is complete: switch it on under Boxes and cards",
+   "Several cards corrected to the printed ones",
+   "The lessons speak at every step and point at the right thing.",
+   "Every choice can be reached on the phone, and you see the map before you start."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "emberclimb",
+  "title": "Clearer choices",
+  "items": [
+   "The claw pack holds the eight printed claws: each one you play in a fight hits harder",
+   "Our own second box with four heroes is out, and the second chapter has a printed boss",
+   "The maps of acts 2 and 3 now have the printed rooms and paths",
+   "Foes, prices, events, two cards, a relic and a blessing corrected to the printed ones",
+   "On a phone the Join buttons no longer cover rooms",
+   "Your HP now shows at the campfire, in events, in the shop and on the map.",
+   "On the laptop a card you cannot play says why.",
+   "A full belt can swap a potion."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "perch-and-plume",
+  "title": "Clearer from the first turn",
+  "items": [
+   "Which action comes in which round is now as printed, and so are the goal counts",
+   "All rival cards of the base box and the nectar box are in",
+   "Brown powers now give the rival tokens by kind, as printed",
+   "Two more round goals in the Hummingbird Garden: birds with odd points, birds with even points",
+   "Birds, bonus cards and goals of that box are now complete",
+   "Reasons can be read, and the first plan plays a bird.",
+   "Phone cards show nest and eggs, and the final score can be opened in full.",
+   "The solo rival follows its printed cards on the map for two and in the garden."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "hollowbough",
+  "title": "Two people against the spider: clearer",
+  "items": [
+   "All 92 pieces of the Station Yard and all 69 of the Mountain Trail are in, as printed",
+   "Three small packs too: Little Ones, Fairground News and Old Schemer",
+   "One big box at a time: river, station or mountain",
+   "Twenty legends in two sets, allotments, a founder, more powers and finds",
+   "Each has its own switch under Boxes and cards",
+   "On the phone your city is no longer cut off",
+   "Dame Gossamer: a new solo rival with webs, moods, plans and plots",
+   "Five levels, on the title page under More",
+   "She plays with the base box for now",
+   "Dame Gossamer now plays with the river, mountain, jubilee, railway and small boxes",
+   "She uses the boxes you chose on the title page",
+   "Three river events corrected to the printed ones",
+   "Play against Dame Gossamer with a second person on one screen, or with the computer",
+   "She plays with every box you switch on",
+   "To win you need more points than she has",
+   "The table says which tab to use, and what the other player just did.",
+   "No more cards or buttons covered in her games."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "shipwreck-isle",
+  "title": "The horror box tells you more",
+  "items": [
+   "The fever island of the Survey Ship is in, with the printed rules",
+   "Seven journey stops that hardly anybody could win have new goals",
+   "Islands 3 and 4 wait: how much wins them is not known yet",
+   "Five linked islands, one after the other, as printed",
+   "New: sail and repair the ship on island 3, win over the tribes on island 4",
+   "Islands 1, 2 and 5 follow the printed goals and set-up",
+   "39 of the 52 logbook stories can be played, sorted by difficulty",
+   "The danger mark now also counts when you build or gather",
+   "The boxes page names the stories still missing",
+   "Nine more logbook stories, among them the monkey king, the walking dead and a TV island",
+   "On seven sheets a mark meant throw again, not danger: corrected",
+   "Special jobs can be done several times a day, as printed",
+   "A horror box with mind, cultists and helpers, two single islands and five linked ones with a diary",
+   "48 of 52 logbook stories; seven sheets no longer mistake throw again for danger",
+   "Switch the box on under Boxes and cards",
+   "Scouting the next lands works again when only one or two lands are left.",
+   "Morning cards are shown before you start, and wrong card texts are corrected.",
+   "Totem lands are marked, and lost mind is named at the end of the day."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "rampart-and-vine",
+  "title": "The new parts explain themselves",
+  "items": [
+   "436 tiles in 36 boxes were compared with the printed ones and corrected",
+   "Rising signs, way markers and the second river set are in as printed",
+   "Boxes with tiles we could not check are out; the boxes page names them",
+   "24 half tiles: lay one instead of drawing",
+   "Fog and ghosts: 60 tiles, guards and 15 ghosts, with its own start",
+   "A country map of 157 squares with printed towns",
+   "A game you win or lose together, in six levels, with two hounds",
+   "Two more country maps, with ferries and wine villages",
+   "The 30 markers of the maps",
+   "Seven more maps, each with its own marker rule",
+   "One switch, then choose your map",
+   "Fixed: a crash with ghosts and carts, and the score hidden on the phone",
+   "The walled capital, the wheel of luck, toll houses, the market city, the arcade, ten fair tiles and a sixth shrine",
+   "Two country maps can lie side by side as one big map",
+   "Three printed village rules to choose from",
+   "Tolls, village costs and the wheel are named correctly.",
+   "The big map starts larger and in the middle."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "hoardbreakers",
+  "title": "3D dungeon and a fifth region",
+  "items": [
+   "The mountain now holds the 13 adventures of the first box and those of the second",
+   "All tiles, tokens and doors are as printed; several cards corrected",
+   "Our own side adventures and cards are out",
+   "All 15 villains and the rules of the adventures were compared; seven adventures corrected",
+   "A missing adventure of Duskholm is in",
+   "Several choices are yours now: the order of cards, map edges, who rides along",
+   "Oskar, Nela, Runa, Pim and Ulrich join the camp with 49 powers",
+   "The Host heals only when he hits, as printed",
+   "The computer heroes play three hard adventures better",
+   "Stops 17 to 22 in Duskholm, open from the start",
+   "All 50 powers of the five new heroes are in",
+   "The chapel and robbing the Host follow the printed rules, so they are harder",
+   "The Hollow Range: nine adventures with cracks, stances and allies",
+   "The Four Quarrels: thirteen adventures as one long story, with a town, a shop and traps",
+   "Switch them on under Boxes and cards",
+   "The dungeon is now in 3D, with a real 20-sided die. Weak devices keep the flat table.",
+   "New region: The Upside-down Peak, thirteen adventures with a town and a shop. Switch it on under Boxes and cards.",
+   "Level 2 now costs its experience, and a lost game says what felled the hero."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "crown-city-smash",
   "title": "Better advice, clearer choices",
   "items": [
@@ -99,30 +249,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "shipwreck-isle",
-  "title": "Scouting no longer freezes the day",
-  "items": [
-   "The fever island of the Survey Ship is in, with the printed rules",
-   "Seven journey stops that hardly anybody could win have new goals",
-   "Islands 3 and 4 wait: how much wins them is not known yet",
-   "Five linked islands, one after the other, as printed",
-   "New: sail and repair the ship on island 3, win over the tribes on island 4",
-   "Islands 1, 2 and 5 follow the printed goals and set-up",
-   "39 of the 52 logbook stories can be played, sorted by difficulty",
-   "The danger mark now also counts when you build or gather",
-   "The boxes page names the stories still missing",
-   "Nine more logbook stories, among them the monkey king, the walking dead and a TV island",
-   "On seven sheets a mark meant throw again, not danger: corrected",
-   "Special jobs can be done several times a day, as printed",
-   "A horror box with mind, cultists and helpers, two single islands and five linked ones with a diary",
-   "48 of 52 logbook stories; seven sheets no longer mistake throw again for danger",
-   "Switch the box on under Boxes and cards",
-   "Scouting the next lands works again when only one or two lands are left."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "sands-of-qamar",
   "title": "One djinn corrected",
   "items": [
@@ -182,75 +308,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "hollowbough",
-  "title": "Two against the spider",
-  "items": [
-   "All 92 pieces of the Station Yard and all 69 of the Mountain Trail are in, as printed",
-   "Three small packs too: Little Ones, Fairground News and Old Schemer",
-   "One big box at a time: river, station or mountain",
-   "Twenty legends in two sets, allotments, a founder, more powers and finds",
-   "Each has its own switch under Boxes and cards",
-   "On the phone your city is no longer cut off",
-   "Dame Gossamer: a new solo rival with webs, moods, plans and plots",
-   "Five levels, on the title page under More",
-   "She plays with the base box for now",
-   "Dame Gossamer now plays with the river, mountain, jubilee, railway and small boxes",
-   "She uses the boxes you chose on the title page",
-   "Three river events corrected to the printed ones",
-   "Play against Dame Gossamer with a second person on one screen, or with the computer",
-   "She plays with every box you switch on",
-   "To win you need more points than she has"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "rampart-and-vine",
-  "title": "Eight more parts",
-  "items": [
-   "436 tiles in 36 boxes were compared with the printed ones and corrected",
-   "Rising signs, way markers and the second river set are in as printed",
-   "Boxes with tiles we could not check are out; the boxes page names them",
-   "24 half tiles: lay one instead of drawing",
-   "Fog and ghosts: 60 tiles, guards and 15 ghosts, with its own start",
-   "A country map of 157 squares with printed towns",
-   "A game you win or lose together, in six levels, with two hounds",
-   "Two more country maps, with ferries and wine villages",
-   "The 30 markers of the maps",
-   "Seven more maps, each with its own marker rule",
-   "One switch, then choose your map",
-   "Fixed: a crash with ghosts and carts, and the score hidden on the phone",
-   "The walled capital, the wheel of luck, toll houses, the market city, the arcade, ten fair tiles and a sixth shrine",
-   "Two country maps can lie side by side as one big map",
-   "Three printed village rules to choose from"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "hoardbreakers",
-  "title": "Two new boxes",
-  "items": [
-   "The mountain now holds the 13 adventures of the first box and those of the second",
-   "All tiles, tokens and doors are as printed; several cards corrected",
-   "Our own side adventures and cards are out",
-   "All 15 villains and the rules of the adventures were compared; seven adventures corrected",
-   "A missing adventure of Duskholm is in",
-   "Several choices are yours now: the order of cards, map edges, who rides along",
-   "Oskar, Nela, Runa, Pim and Ulrich join the camp with 49 powers",
-   "The Host heals only when he hits, as printed",
-   "The computer heroes play three hard adventures better",
-   "Stops 17 to 22 in Duskholm, open from the start",
-   "All 50 powers of the five new heroes are in",
-   "The chapel and robbing the Host follow the printed rules, so they are harder",
-   "The Hollow Range: nine adventures with cracks, stances and allies",
-   "The Four Quarrels: thirteen adventures as one long story, with a town, a shop and traps",
-   "Switch them on under Boxes and cards"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "redline-rally",
   "title": "Every board compared",
   "items": [
@@ -264,19 +321,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "perch-and-plume",
-  "title": "The last goal tile",
-  "items": [
-   "Which action comes in which round is now as printed, and so are the goal counts",
-   "All rival cards of the base box and the nectar box are in",
-   "Brown powers now give the rival tokens by kind, as printed",
-   "Two more round goals in the Hummingbird Garden: birds with odd points, birds with even points",
-   "Birds, bonus cards and goals of that box are now complete"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "stitchwise",
   "title": "All in fabric",
   "items": [
@@ -285,19 +329,6 @@
    "Card 12 was right all along, so nothing is missing any more",
    "The game now always looks like sewn cloth",
    "The choice between two looks is gone"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "emberclimb",
-  "title": "Compared card by card",
-  "items": [
-   "The claw pack holds the eight printed claws: each one you play in a fight hits harder",
-   "Our own second box with four heroes is out, and the second chapter has a printed boss",
-   "The maps of acts 2 and 3 now have the printed rooms and paths",
-   "Foes, prices, events, two cards, a relic and a blessing corrected to the printed ones",
-   "On a phone the Join buttons no longer cover rooms"
   ],
   "check": ""
  },
@@ -411,20 +442,6 @@
    "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
    "The plans of all 25 adventures match the printed book",
    "The boxes page says which two extra adventures are not public"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wildhaven",
-  "title": "Five plots and the Sea Wing",
-  "items": [
-   "The 8 redrawn park maps are in",
-   "Every animal, sponsor, project and final card was compared with the printed one",
-   "The Sea Wing waits until all its cards are found",
-   "Five new zoo maps, as printed",
-   "The Sea Wing box is complete: switch it on under Boxes and cards",
-   "Several cards corrected to the printed ones"
   ],
   "check": ""
  },

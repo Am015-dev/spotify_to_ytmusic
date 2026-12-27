@@ -3,7 +3,7 @@
 const QINFO = {
   pick: ['Pedlar\'s Pick', () => 'Take a chip or 3 rubies'],
   swap: ['Swap Stall', () => 'Trade 1 ruby for a chip'],
-  clear: ['Clear the Pods', () => 'Score 4, or drop a white 1'],
+  clear: ['Clear the Pods', () => 'Score 4, or remove a white 1'],
   bribe: ['Rat Bribe', (p, d) => 'Move the rat back: 1 ruby a space'],
   bounty: ['Rat Bounty', p => p.ratTails > 0 ? 'Take a 4-chip or points' : 'Take a 4-chip. No rat tails, no points.'],
   fork: ['Fork in the Road', () => CF.bookOut(G, 'P') && G.supply.P1 > 0 ? 'Take droplet +2, or a Dusk Sigh' : G.supply.P1 > 0 ? 'Take droplet +2. Dusk Sighs arrive day 3.' : 'Take droplet +2. No Dusk Sighs left.'],
@@ -59,7 +59,7 @@ function promptInfo() {
   if (G.phase === 'brew') {
     if (p.st === 'draw' && p.lock) return { text: wn.length ? 'Decided. Waiting for others...' : 'Revealing...' };
     if (p.st === 'draw') return { text: (G.round === LASTD() ? 'Last day: Draw or Stop, secretly.' : p.pot.length ? 'Draw another, or stop.' : 'Tap Draw for your first chip.'), mine: true };
-    return { text: (p.boom ? 'Your cauldron exploded. ' : 'You stopped. ') + (wn.length ? 'Waiting for others...' : 'Everyone is done.') };
+    return { text: (p.boom ? (bangDue() ? '' : 'Your cauldron exploded. ') : 'You stopped. ') + (wn.length ? 'Waiting for others...' : 'Everyone is done.') };
   }
   if (G.phase === 'prep') return { text: wn.length ? 'Waiting for others...' : 'The day begins.' };
   if (G.phase === 'eval') return { text: p.q ? QINFO[p.q.h][1](p, p.q.d) : (wn.length ? 'Waiting for others...' : 'Counting the day.'), mine: !!p.q };
@@ -118,7 +118,8 @@ function tubesEl(p, lit) {
 }
 function renderTubes() {
   let e = $('#tubes'); const on = G.opts && (G.opts.tubes || G.opts.rack); if (!on) { if (e) e.remove(); return; }
-  if (!e) { e = h('div#tubes'); $('#me').after(e); } const p = G.players[focusSeat()]; e.innerHTML = ''; e.appendChild(tubesEl(p, p.q && /^tube/.test(p.q.h) ? p.q.d.max : 0));
+  if (!e) { e = h('div#tubes'); $('#me').after(e); }
+  if (G.opts.rack && !UI.prefs.rackSeen && !UI.sim && viewSeat() >= 0 && G.phase === 'brew' && !G.players[viewSeat()].q && !UI.rsOpen && !$('#goalcard') && !$('#auntsheet')) { UI.prefs.rackSeen = true; savePrefs(); say('The numbers on top: your rack. It turns chips into points at the end. Tap it.'); } const p = G.players[focusSeat()]; e.innerHTML = ''; e.appendChild(tubesEl(p, p.q && /^tube/.test(p.q.h) ? p.q.d.max : 0));
 }
 function renderStage() {
   renderTubes(); renderStill(); renderAunts();

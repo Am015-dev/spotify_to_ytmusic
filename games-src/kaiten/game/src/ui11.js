@@ -49,6 +49,10 @@ function fgWindow(skipped) {
     last ? [b('fgnext', 'Play the full game'), b('fgstop', 'Stop here', 1)] : [b('fgnext', 'Go on'), b('fgskip', 'I know this, skip it', 1)]));
   rs.classList.add('kkfin'); try { rs.querySelector('button').focus({ preventScroll: true }); } catch (e) { }
 }
+function fgStageEnd() {
+  clearTimeout(FG.idle); FG.undo = []; if (FG.stage === 3) lsSet('kk_done', '1'); fgSave();
+  say('Stage ' + FG.stage + ' scored|Look at the trays, then tap.'); rsBar([{ label: 'Stage result', a: 'fgres', cls: 'go' }]);
+}
 function fgClose() { const rs = $('#rs'); rs.classList.remove('kkfin'); }
 function fgNext() { fgClose(); if (FG.stage === 3) { closeRS(); fgBegin(4); return; } FG.stage++; FG.key = ''; afterRound(null); }
 function fgSkip(now) {   // now = the stage on the table, else the one after it
@@ -58,7 +62,7 @@ function fgSkip(now) {   // now = the stage on the table, else the one after it
 }
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('[data-a]'), a = t && t.dataset.a;
-  if (a === 'first') { try { GX.close(); } catch (x) { } fgStart(); } else if (a === 'fgnext') fgNext(); else if (a === 'fgskip') fgSkip(); else if (a === 'fgknow') { GX.close(); fgSkip(true); }
+  if (a === 'first') { try { GX.close(); } catch (x) { } fgStart(); } else if (a === 'fgres') fgWindow(); else if (a === 'fgnext') fgNext(); else if (a === 'fgskip') fgSkip(); else if (a === 'fgknow') { GX.close(); fgSkip(true); }
   else if (a === 'fgstop') { fgClose(); showStart(); } else if (a === 'undo') fgUndo(); else if (a === 'replay') replayReveal();
 });
 // the full game of stage 4 ends like every full game; "Play again" is then a normal quick game

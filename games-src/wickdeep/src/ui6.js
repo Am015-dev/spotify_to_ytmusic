@@ -15,7 +15,7 @@
         var m = D.MON[t], n = E.foeSheet(G, t, false), e = E.foeSheet(G, t, true), tr = D.statTraits(n), te = D.statTraits(e);
         h += '<h4>' + esc(m.n) + ' ×' + fs.length + '</h4><p>Normal: HP ' + n.hp + ', Hit ' + n.atk + ', Move ' + n.mv + ' · Elite: HP ' + e.hp + ', Hit ' + e.atk + ', Move ' + e.mv + '</p>';
         if (tr.length || te.length) h += '<p><b>' + (tr.join() === te.join() ? tr.map(esc).join(' · ') : 'Normal: ' + (tr.map(esc).join(', ') || '–') + ' · Elite: ' + te.map(esc).join(', ')) + '</b></p>';
-        h += '<p>' + esc(m.tip) + '</p>';
+        h += '<p>' + esc(D.monTip(t, G.L)) + '</p>';
       }
       if (card && shown) h += '<p class="mnow">This round, initiative ' + card.i + ': <b>' + esc(card.a.indexOf('sp') === 0 && boss ? D.BOSS[t].sp[+card.a[2] - 1].text : words(card.a)) + '</b>' + (card.sh ? ' (deck reshuffles after this round)' : '') + '</p>';
       else h += '<p class="mnow">Its card is revealed after you pick yours.</p>';

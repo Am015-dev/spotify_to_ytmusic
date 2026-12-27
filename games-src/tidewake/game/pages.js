@@ -20,7 +20,7 @@ const xplays=k=>G&&UI.started?!!G.exp[k]:xon(UI.setup||defaultSetup()).some(x=>x
 const xsub=s=>{const k=xon(s).length;return k?`with ${k} extra${k>1?'s':''}`:'base box only'};
 const xline=s=>{const on=xon(s);return on.length?`With ${on.length} extra${on.length>1?'s':''}: ${on.map(x=>x[1]).join(', ')}`:'Base box only'};
 function homeHTML(){const s=UI.setup,n=soloV(s.variant)?1:teamN(s),r=n-1,fg=FG.saved(),first=!!fg||firstTime()&&!FG.done(),sv=!!savedGame()&&!NET.on;const J=(go)=>bt('Journey','data-pg="journey" id="storybtn"',{go,sub:JR.line()}),F=(go)=>bt('First game',`data-fg="go" aria-label="${fg?'Play on: first game, stage '+fg.stage+' of 4':'Play your first game'}"`,{go,sub:fg?`Go on: stage ${fg.stage} of 4`:FG.done()?'Play it again':'New here?'});
-  return `<svg class="tart" aria-hidden="true"><image href="media/title.webp" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"/></svg><div class="home"><div class="nm"><h1>Tidewake</h1><p>Lay the current, sail its line. The last junk afloat wins.</p></div><nav>
+  return `<svg class="tart" aria-hidden="true"><image href="media/title.webp" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"/></svg><div class="home"><div class="nm"><h1>Tidewake</h1><p>Lay a tile, sail its wake. The last junk afloat wins.</p></div><nav>
    ${sv?bt('Continue','data-a="cont"',{go:!first,sub:contLine()}):''}
    ${NET.on?'':first?F(1):J(!sv)}
        <div class="rw big">${bt('Play','data-pg="quick" id="quickgo"',{sub:(n===1?'Solo':`The full game, ${r} rival${r>1?'s':''}`)+(!PERILS?'':', '+xsub(s))})}${NET.on?'':first?J():F()}</div>

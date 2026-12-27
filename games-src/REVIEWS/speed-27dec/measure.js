@@ -36,7 +36,7 @@ const IN_PAGE = `(() => {
     const t = document.elementFromPoint(x, y); return t && (t === e || e.contains(t)) ? { x, y } : null; };
   const label = e => (e.innerText || e.getAttribute('aria-label') || '').trim().replace(/\\s+/g, ' ');
   const btns = () => [...document.querySelectorAll('button,[role=button],a[href],[data-a],.btn')].filter(e => !e.disabled);
-  window.__find = res => { if (document.readyState === 'loading') return null; for (const s of res) { const re = new RegExp(s, 'i'); for (const e of btns()) { const t = label(e); if (t.length < 160 && !/^(rules|how to|journey|boxes|settings|practi)|\\bonline\\b/i.test(t) && re.test(t)) { const p = vis(e); if (p) return { x: p.x, y: p.y, t, now: performance.now() }; } } } return null; };
+  window.__find = res => { if (document.readyState === 'loading') return null; for (const s of res) { const re = new RegExp(s, 'i'); for (const e of btns()) { const t = label(e); if (t.length < 160 && !/^(rules|how to|journey|boxes|settings|practi|next \\+)|\\bonline\\b/i.test(t) && re.test(t)) { const p = vis(e); if (p) return { x: p.x, y: p.y, t, now: performance.now() }; } } } return null; };
   window.__targets = () => [...document.querySelectorAll('.bf-tgt,.glow,[data-legal],.legal,.playable,.can,.valid,.selectable,.canplay,.hl')].filter(e => vis(e)).length;
   window.__watch = () => { window.__mut = 0; const o = new MutationObserver(() => { window.__mut = performance.now(); o.disconnect(); }); o.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true }); };
 })();`;

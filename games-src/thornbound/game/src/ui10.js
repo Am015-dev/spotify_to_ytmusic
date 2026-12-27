@@ -9,7 +9,7 @@ function bfModel(s,mv,rm){const q=G.q,k=q.kind;const M={s,q,mv,rec:rm,kind:'othe
   else if(k==='herald'||k==='location'||k==='sol21'||k==='beast'||k==='lightMove'||k==='charmPlace'||k==='promiseLoc'){M.kind=k==='herald'||k==='location'?k:'location';M.locs=mv.filter(m=>m.loc!=null).map(m=>m.loc)}   // sol21 (Fair Wind): the Locations glow and a tap on one chooses it
   if(M.kind!=='bid'&&M.kind!=='place'&&M.kind!=='tie'&&M.kind!=='other')M.use=new Set();
   // Autumn on the table: the hand cards that can Govern or Journey glow; tap one for its choices (UI.cfg.oldAutumn = the Powers list only)
-  if(autOn()&&M.kind==='menu'&&menuPhase(q)==='Autumn'){M.aut=true;for(const m of mv)if(m.t==='act'&&(m.a==='govern'||m.a==='journey')&&m.p&&m.p.id!=null)M.use.add(m.p.id);M.powers=M.powers.filter(m=>m.a!=='govern'&&m.a!=='journey')}
+  if(autOn()&&M.kind==='menu'&&menuPhase(q)==='Autumn'){M.aut=true;for(const m of visibleActs(mv))if(m.t==='act'&&(m.a==='govern'||m.a==='journey')&&m.p&&m.p.id!=null)M.use.add(m.p.id);M.powers=M.powers.filter(m=>m.a!=='govern'&&m.a!=='journey')}
   M.regsFor=id=>{const o=[];for(const m of mv){if(m.id!==id)continue;if(k==='place'&&m.r!=null)o.push(m.r);else if(k==='tie'&&G.clash)o.push(G.clash.r)}return [...new Set(o)]};
   M.nextRegs=()=>{const o=UI.ord||[];const set=new Set();for(const m of mv)if(m.order&&o.every((r,i)=>m.order[i]===r)&&m.order.length>o.length)set.add(m.order[o.length]);return [...set]};
   return M}
@@ -117,15 +117,17 @@ function bfEvent(c){const ev=c.ev;if(ev.t==='bids')bfBids(c);else if(ev.t==='cla
 function bfBids(c){const ev=c.ev;c.rank=ev.bids.slice().sort((a,b)=>a.str-b.str||ev.order.indexOf(b.seat)-ev.order.indexOf(a.seat)).map(b=>b.seat);c.revN=0;
   const step=()=>{if(UI.card!==c)return;if(c.revN<c.rank.length){c.revN++;if(typeof sfx==='function')sfx('flip');renderRivals();setTimeout(step,ANIM?700/spd():0)}else{c.done=1;if(window.tbPaint)tbPaint();bfAuto(c,1800)}};
   renderBar();renderRivals();setTimeout(step,ANIM?900/spd():0)}
-function clashLine(ev){const me=vs(),w=ev.winner,reg=REG[ev.r];if(w<0)return reg.replace(/^The /,'')+' is tied, '+Math.max(...ev.parts.map(x=>ev.tot[x]))+' each.';
-  const best=Math.max(0,...ev.parts.filter(x=>x!==w).map(x=>ev.tot[x]));return (w===me?'You win ':sideName(w)+' wins ')+reg.replace(/^The /,'')+', '+ev.tot[w]+' to '+best+'.'}
+function clashLine(ev){const me=vs(),w=ev.winner,reg=REG[ev.r],al=(G.x&&G.x.al)||[],mates=s=>al.filter(p=>p.includes(s)).map(p=>p[0]===s?p[1]:p[0]),who=s=>s===me?'you':sideName(s);
+  if(w<0){const top=Math.max(...ev.parts.map(x=>ev.tot[x])),t=ev.parts.filter(x=>ev.tot[x]===top);if(t.length===2&&mates(t[0]).includes(t[1])){const n=t.map(who).join(' and ')+' win together with '+top+'.';return n.charAt(0).toUpperCase()+n.slice(1)}}
+  if(w<0)return reg.replace(/^The /,'')+' is tied, '+Math.max(...ev.parts.map(x=>ev.tot[x]))+' each.';
+  const best=Math.max(0,...ev.parts.filter(x=>x!==w&&!mates(w).includes(x)).map(x=>ev.tot[x]));return (w===me?'You win ':sideName(w)+' wins ')+reg.replace(/^The /,'')+', '+ev.tot[w]+' to '+best+'.'}
 function elimLine(ev){const d=ev.dead||{};const me=vs();const o=Object.keys(d).map(Number).filter(s=>d[s]&&d[s].length);if(!o.length)return '';const s=o.sort((a,b)=>(b===me)-(a===me))[0];const n=d[s].length;
   return (s===me?'You lose ':sideName(s)+' loses ')+n+' card'+(n>1?'s':'')}
 function bfClash(c){const ev=c.ev;UI.noAnim=true;UI.clashBrk=UI.clashBrk||{};UI.clashBrk[ev.r]={tot:ev.tot,brk:ev.brk,parts:ev.parts};
-  const fin=()=>{if(UI.card!==c)return;UI.clashRes[ev.r]={winner:ev.winner,tot:ev.tot};try{drawOverlay()}catch(e){}UI._clashLine=clashLine(ev);renderBar();if(window.tbPaint)tbPaint();if(typeof sfx==='function')sfx(ev.winner<0?'tie':'win');
+  const fin=()=>{if(UI.card!==c)return;UI.clashRes[ev.r]={winner:ev.winner,tot:ev.tot};try{drawOverlay()}catch(e){}const why=elimWhyLine(ev);UI._clashLine=why||clashLine(ev);renderBar();if(window.tbPaint)tbPaint();if(typeof sfx==='function')sfx(ev.winner<0?'tie':'win');
     try{bfClashHit(ev.r,ev.winner<0?'#c8c0d8':fcol(ev.winner),ev.winner<0)}catch(x){}
-    const el=elimLine(ev);const hold=el?3600:2000;
-    if(el)setTimeout(()=>{if(UI.card===c){UI._clashLine=el+'.';renderBar();if(window.tbPaint)tbPaint()}},1900/spd());
+    const hold=why?3600:2000;
+    if(why)setTimeout(()=>{if(UI.card===c){UI._clashLine=clashLine(ev);renderBar();if(window.tbPaint)tbPaint()}},1900/spd());
     bfAuto(c,hold)};
   UI._clashLine='';renderBar();try{evMark()}catch(e){}
   if(!ANIM){fin();return}
