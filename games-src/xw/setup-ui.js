@@ -66,9 +66,9 @@ function msBar(ov,k){let e=document.getElementById('bfms');if(!e){if(!ov)return;
 const msAim=side=>msInfo(G.ms.k).win[MX()?roleOf(side):G.fac[side]===0?0:1];
 function startMission(k,o){o=o||{};try{boot3D()}catch(e){}if(typeof NET!=='undefined'&&NET.on)netLeave(true);const L=Object.assign({side:0,big:false},UI.ms,o);
   Object.assign(UI,{msn:false,info:false,stats:false,rules:false,draft:{},pass:null,sel:null,sugCache:null,autoSetup:false,advOpen:false,camp:null,mode:'solo',pl:null});
-  const X=MSN[k],F=X?X.facs:[0,1],fac=L.side===0?F.slice():[F[1],F[0]];newGame({mission:k,big:L.big&&(!X||!!X.big),fac,players:[{human:true},{human:false,lvl:UI.lvl}],ex:o.ex||Object.assign({},UI.ex),cp:o.cp,squads:o.squads||(L.big&&!X?fac.map(f=>randomSquad(f,100,UI.ex)):undefined),seed:freshSeed()});resetGuide();camView('tilt');render()}
+  const X=MSN[k],F=X?X.facs:[0,1],F1=o.facs||F,fac=F1.length>2?[F1[L.role||0]].concat(X.order.filter(r=>r!==(L.role||0)).map(r=>F1[r])):L.side===0?F1.slice():[o.fac1!=null?o.fac1:F1[1],F1[0]];newGame({mission:k,big:L.big&&(!X||!!X.big),fac,players:fac.map((f,i)=>i?{human:false,lvl:UI.lvl}:{human:true}),ex:o.ex||Object.assign({},UI.ex),cp:o.cp,squads:o.squads||(L.big&&!X?fac.map(f=>randomSquad(f,100,UI.ex)):undefined),seed:freshSeed()});resetGuide();camView('tilt');render()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ms]');if(!b)return;const a=b.dataset.ms,L=UI.ms=UI.ms||{side:0,big:false};sfx('click');
-  if(a==='open')UI.msn=true;else if(a==='x')UI.msn=false;else if(a==='side0'||a==='side1')L.side=+a[4];else if(a==='big'||a==='small')L.big=a==='big';else if(MISSIONS[a]||MSN[a]&&msReady(a)){startMission(a);return}render()});
+  if(a==='open')UI.msn=true;else if(a==='x')UI.msn=false;else if(a==='side0'||a==='side1')L.side=+a[4];else if(a==='big'||a==='small')L.big=a==='big';else if(MISSIONS[a]||MSN[a]&&msReady(a)){const o={};if(b.dataset.role)o.role=+b.dataset.role;if(b.dataset.fac1)o.fac1=+b.dataset.fac1;startMission(a,o);return}render()});
 // ---- what you fly in Play: one tap on the title. The ready squadrons, every ship class, or your own ----
 function fleetCount(all){const X=all?UI.ex:{},P=Object.keys(PILOTS).filter(k=>!PILOTS[k].tk&&(!PILOTS[k].ex||X[PILOTS[k].ex]));return {ships:new Set(P.map(k=>PILOTS[k].ship)).size,pilots:P.length,ups:Object.keys(UPGRADES).filter(u=>!UPGRADES[u].ex||X[UPGRADES[u].ex]).length}}
 const FLEETS=[['ready','Ready squadrons','100 points a side'],['all','Random ships'],['custom','Build my squadron','100 points']];
@@ -92,7 +92,7 @@ function newShip(){if(!G||G.phase!=='plan'||/[?&]scn=/.test(location.search)||!(
 function readyRow(){const l=EXPS.filter(e=>UI.ex[e.k]&&READYX[e.k]&&READYX[e.k].slice(0,2).concat(UI.ex.x10?[READYX[e.k][2]]:[]).every(q=>sqIn(q,UI.ex)));if(UI.size!=='ready'||!l.length)return '';const now=UI.ex[UI.ex.ready]&&UI.ex.ready||'';return `<h3>Ready squadrons from</h3><div class="row">${[{k:'',n:'A new mix'}].concat(l).map(e=>`<button class="btn ${now===e.k?'on':''}" data-ready="${e.k}" aria-pressed="${now===e.k}">${esc(e.n)}</button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ready]');if(!b)return;sfx('click');if(b.dataset.ready)UI.ex.ready=b.dataset.ready;else delete UI.ex.ready;saveSetup();render()});
 // ---- team play on one screen: whose ships are these? ----
-const sharedScreen=()=>!!G&&!(typeof NET!=='undefined'&&NET.on)&&(bothHuman()||[0,1].some(k=>isHuman(k)&&seatsOf(k)>1));
+const sharedScreen=()=>!!G&&!(typeof NET!=='undefined'&&NET.on)&&(bothHuman()||SIDES().some(k=>isHuman(k)&&seatsOf(k)>1));
 const passKey=()=>planSide()+':'+(planSide()>=0?planSeat(planSide()):0);
 const needPass=()=>!!G&&G.phase==='plan'&&UI.pass!=null&&planSide()>=0&&UI.pass!==passKey()&&sharedScreen();
 function playerName(side,own){let n=own||0;for(let k=0;k<side;k++)if(isHuman(k))n+=seatsOf(k);return 'Player '+(n+1)}

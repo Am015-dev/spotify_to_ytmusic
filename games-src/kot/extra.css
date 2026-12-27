@@ -37,7 +37,7 @@ body.three #map{display:none}
 .tag b{display:block;font:1rem/1 Bangers,Impact,sans-serif;letter-spacing:.05em}
 .tag b i{font:italic 14px Nunito,sans-serif;background:#1a1320;color:#ffd23f;padding:0 .25rem;border-radius:4px;margin-left:.15rem}
 .tag span{display:flex;gap:.25rem;justify-content:center;font-weight:900}
-.tag em{font-style:normal}.tag .h{color:#e63946}.tag .v{color:#c98500}.tag .e{color:#1f9d5c}.tag .m{color:#b0306f}
+.tag em{font-style:normal}.tag em.m::before{content:'brains ';font-size:.85em}.tag .h{color:#e63946}.tag .v{color:#c98500}.tag .e{color:#1f9d5c}.tag .m{color:#b0306f}
 .tag.on{background:var(--yellow);transform-origin:bottom center;box-shadow:0 0 0 3px #fff,4px 4px 0 #1a1320}
 .tag.ko{opacity:.55;filter:grayscale(1)}
 .tag.city{border-color:#e63946;border-top-color:var(--mc)}

@@ -18,7 +18,7 @@ const evoName=e=>EVO[e]?EVO[e].n:'?';
 const evoText=e=>EVO[e]?EVO[e].x:'';
 const plu=(n,w)=>n+' '+w+(n===1?'':'s');
 const evoGist=e=>(typeof EVOG!=='undefined'&&EVOG[e])||'';
-function evoWhy(e){const w=EVO[e]&&EVO[e].w;return w==='perm'?'it works by itself every turn, with no timing to learn.':w==='now'?'an instant boost you can play on any of your turns.':w==='react'?'you get a pop-up at the moment it can save you.':w==='city'?'strong once you hold Downtown.':w==='kw'?'a one-time power used at its keyword moment (you get a pop-up).':'a strong one-time play at the right moment.'}
+function evoWhy(e){const w=EVO[e]&&EVO[e].w;return w==='perm'?'tap Play evolution once, then it works by itself.':w==='now'?'an instant boost you can play on any of your turns.':w==='react'?'you get a pop-up at the moment it can save you.':w==='city'?'strong once you hold Downtown.':w==='kw'?'a one-time power used at its keyword moment (you get a pop-up).':'a strong one-time play at the right moment.'}
 const exOn=k=>!!(G&&G.ex&&G.ex[k]);
 /* what the city pays: stars, or with the printed two-monster variant 1 energy for each */
 const payIn=()=>exOn('duo')?'+1⚡':'+1★',payStay=()=>exOn('duo')?'+1⚡':'+2★';
@@ -94,12 +94,14 @@ function askDie(i,title,text,filter,aiPick,cb,canSkip){
 function askFace(i,title,text,faces,aiPick,cb){ask(i,title,text,(faces||FACES).map(f=>({k:f,l:fname(f)})),aiPick,cb,{dice:true})}
 
 /* ---------- setup ---------- */
+/* later monsters borrow an earlier one's figure: seat those last, so two rivals never look alike */
+function lookFirst(L){const seen=new Set(),a=[],b=[];L.forEach(m=>{const k=MONS[m].art??m;(seen.has(k)?b:a).push(m);seen.add(k)});return a.concat(b)}
 function newGame(mode,n,mon){
   n=n||UI.n||DEFN;mon=(mon===undefined?UI.mon:mon);const xp=UI.xp||DEFX,evoOn=UI.evo;
   const pool=monPool(xp,DEFEX||UI.ex);
   if(mon!==undefined&&mon!==null&&!pool.includes(mon))mon=pool[rnd(pool.length)];
   const oth=shuffle(pool.filter(m=>m!==mon));
-  const mons=mode==='solo'?[mon,...oth]:shuffle(pool.slice());
+  const mons=lookFirst(mode==='solo'?[mon,...oth]:shuffle(pool.slice()));
   const lvl=UI.lvl||DEFLV;const pl=[];for(let i=0;i<n;i++)pl.push({i,m:mons[i],hp:10,vp:0,en:0,mb:xp==='base'?0:1,cards:[],evo:[],hand:[],edeck:[],edisc:[],alive:true,human:mode==='hot',tok:{},lvl:LVMIX?LVMIX[i%LVMIX.length]:lvl,cult:0,wk:0,dmod:0});
   if(mode==='solo'){const seat=rnd(n);const hm=pl[0].m;pl[0].m=pl[seat].m;pl[seat].m=hm;pl[seat].human=true}
   if(mode==='net'){const used=new Set();const desc=NET.seats.slice(0,n).map(h=>{let m=h.mon;if(!(Number.isInteger(m)&&pool.includes(m))||used.has(m))m=null;if(m!==null)used.add(m);return Object.assign({},h,{m})});
@@ -400,8 +402,8 @@ function clawStep(p,R,done){const c=R.c,inT=R.inT;let claws=c.C*(G.tf.tiger?2:1)
   snd('smash');
   hitAll(items,res=>{
     const lostBy={};res.forEach(r=>{if(r.it.kind==='claw'){lostBy[r.q.i]=(lostBy[r.q.i]||0)+r.lost}});
-    R.out.push(`smashes ${tg.map(q=>mname(q)+' −'+(lostBy[q.i]||0)).join(', ')||'nobody'}`);
-    lg(p.i,`${mname(p)} smashes ${res.map(r=>mname(r.q)+' (−'+r.lost+(r.it.fire?' fire':'')+')').join(', ')}.`);
+    R.out.push(`smashes ${tg.filter(q=>lostBy[q.i]).map(q=>mname(q)+' −'+lostBy[q.i]).join(', ')||'nobody'}`);
+    lg(p.i,`${mname(p)} smashes ${res.filter(r=>r.lost).map(r=>mname(r.q)+' (−'+r.lost+(r.it.fire?' fire':'')+')').join(', ')||'nobody'}.`);
     tg.forEach(q=>{const l=lostBy[q.i]||0;if(l>0)R.hurt.push(q);if(inCity(q.i))R.hitList.push({j:q.i,lost:l})});
     const woundAny=Object.keys(G.tf.wound[p.i]||{}).length>0;
     if(woundAny&&hasE(p,46)&&!G.tf.alphaMale){G.tf.alphaMale=true;gainVP(p,hasE(p,46));cov('evo:46')}
