@@ -66,8 +66,8 @@ on('acted',(s,a,was,k)=>{if((a!=='BO'&&a!=='BR')||!up(s,'u_collide')||!s.alive)r
 on('rockDie',(f,s)=>f==='crit'&&up(s,'u_collide')?'blank':f);
 // ---- pilots ----
 on('lender',(o,s,d)=>o||friendsOf(s).find(f=>pilotHas(f,'lirae')&&lockOn(f,d)&&within(f,s,2))||null);
-on('amods',(o,A,s,d)=>{const hex=pilotHas(d,'hex'),U=A.w!=='P'&&UPGRADES[s.ups[A.ups].id],front=inFront(s,d),rear=s.arc==='A'&&!front&&inRear(s,d),f=cnt(A.dice,'focus'),me=!isHuman(s.side);
-  if(!hex&&pilotHas(s,'odessa')&&lockOn(s,d))o.push({k:'odessa',l:`${s.name}: add a focus result`,d:'Spend your lock on the defender.',ai:me&&s.focus>0&&!rerollPool('tl').some(i=>A.dice[i]==='blank')});
+on('amods',(o,A,s,d)=>{const front=inFront(s,d),rear=s.arc==='A'&&!front&&inRear(s,d),f=cnt(A.dice,'focus'),me=!isHuman(s.side);
+  if(pilotHas(s,'odessa')&&lockOn(s,d))o.push({k:'odessa',l:`${s.name}: add a focus result`,d:'Spend your lock on the defender.',ai:me&&s.focus>0&&!rerollPool('tl').some(i=>A.dice[i]==='blank')});
   if(rear&&pilotHas(s,'backb')&&!A.used.includes('backb'))o.push({k:'backb',l:`${s.name}: add 1 crit`,d:'The target is in your rear arc.',ai:1});
   if(rear&&up(s,'t_over2')&&A.w==='P'&&f&&!A.used.includes('over2'))o.push({k:'over2',l:'Compact Overhaul: focus → crit',d:'Change 1 focus to a crit.',ai:1});
   if(up(s,'u_r3')&&A.w==='P'&&f&&!once(s,'r3'))o.push({k:'r3',l:'Mech "Barter": focus → evade token',d:'Cancel 1 focus result, take 1 evade token.',ai:me&&!s.focus&&!s.evade});
@@ -90,10 +90,11 @@ on('suffered',(d,i,src,k)=>{if(!i.sh||!d.alive||!pilotHas(d,'snapd')||once(d,'sn
 on('atkDice',(s,d,w,t)=>(pilotHas(s,'garro')&&t.rg===1?1:0)+(up(s,'t_over2')&&w.k==='P'&&inFront(s,d)?1:0));on('defDice',(s,d,bonus,rg)=>pilotHas(d,'garro')&&rg===1?1:0);
 on('defDice',(s,d)=>up(s,'u_rearg')&&s.arc==='A'&&!inFront(s,d)&&inRear(s,d)&&agility(d)>0?-1:0);
 on('flown',(s,m,green,k)=>{if(m&&m.c==='r'&&pilotHas(s,'ryke')){gainFocus(s,2);mark('ryke');lg(s.side,`${sname(s)} loves a wild ride: 2 focus tokens.`)}k()});
-const pickFoe=(key,test,title,text,none,go,sort)=>on('startCombat',(s,k)=>{if(!pilotHas(s,key))return k();const l=enemiesOf(s).filter(o=>!o.token&&test(s,o));if(!l.length)return k();const f=o=>{if(!o)return k();mark(key);go(s,o,k)};if(isHuman(s.side))return askShip(s.side,key,s.name,text,l.map(o=>o.id),none,f);f(l.sort(sort||((a,b)=>remaining(a)-remaining(b)))[0])});
+// any: friends may be chosen too (by a person)
+const pickFoe=(key,test,title,text,none,go,sort,any)=>on('startCombat',(s,k)=>{if(!pilotHas(s,key))return k();const l=(any&&isHuman(s.side)?alive().filter(o=>o!==s):enemiesOf(s)).filter(o=>!o.token&&test(s,o));if(!l.length)return k();const f=o=>{if(!o)return k();mark(key);go(s,o,k)};if(isHuman(s.side))return askShip(s.side,key,s.name,text,l.map(o=>o.id),none,f);f(l.sort(sort||((a,b)=>remaining(a)-remaining(b)))[0])});
 pickFoe('wenlock',(s,o)=>within(o,s,1)&&inArcs(o,s)&&o.focus+o.evade>0,'','Which enemy at range 1 loses its focus and evade tokens?','Nobody',(s,o,k)=>{o.focus=o.evade=0;lg(s.side,`${sname(s)} stares down ${sname(o)}: its tokens are gone.`);k()},(a,b)=>b.focus+b.evade-a.focus-a.evade);
-pickFoe('maeva',(s,o)=>within(o,s,1)&&inFront(s,o)&&inMob(s,o,1),'','Which ship at range 1 gets a tractor token?','Nobody',(s,o,k)=>giveTractor(o,k));
-pickFoe('nyssa',(s,o)=>inMob(s,o,2),'','Which ship in your turning arc gets 1 stress token?','Nobody',(s,o,k)=>{addStress(o);lg(s.side,`${sname(s)} rattles ${sname(o)}: 1 stress.`);flushStress(k)},(a,b)=>a.stress-b.stress);
+pickFoe('maeva',(s,o)=>within(o,s,1)&&inFront(s,o)&&inMob(s,o,1),'','Which ship at range 1 gets a tractor token?','Nobody',(s,o,k)=>giveTractor(o,k,s.side),null,1);
+pickFoe('nyssa',(s,o)=>inMob(s,o,2),'','Which ship in your turning arc gets 1 stress token?','Nobody',(s,o,k)=>{addStress(o);lg(s.side,`${sname(s)} rattles ${sname(o)}: 1 stress.`);flushStress(k)},(a,b)=>a.stress-b.stress,1);
 // ---- upgrades that follow an attack ----
 on('preRoll',(s,d,w,t,P,k)=>{if(!up(s,'t_spec')||w.k!=='P'||!inFront(s,d)||G.bonus)return k();const back=enemiesOf(s).some(e=>e!==d&&inRear(s,e)&&!inFront(s,e)&&within(e,s,3));may(s,'spec','Raider Drill','Roll 1 more die? If not, you may attack again to the rear.','1 more die','Rear attack later',!back,()=>{P.extra++;setOnce(s,'spec');mark('spec');k()},k)});
 on('afterAttack',(s,d,A,k)=>{if(!up(s,'t_spec')||A.w!=='P'||A.gun||once(s,'spec')||!s.alive)return k();setOnce(s,'spec');bonusAttack(s,{arc:'R'},did=>{if(did)mark('spec2');k()})});

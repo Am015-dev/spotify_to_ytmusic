@@ -1,6 +1,6 @@
 // "Boxes and cards" (shell/gx-boxes.js) for this game. book = the different pilot, upgrade and condition cards of each box, print = with reprints and copies (coverage.json).
 const BXP=(function(){
-  const BOOK={base:[15],w1:[23,35],w2:[42,52],w3:[34,44],x4:[9,20],x5:[27,31],x6:[17,26],x7:[27,36],x8:[11,21],x9:[25,34],x10:[53,77],x11:[17,40],x12:[34,53],x13:[14,18],x14:[60,83],x15:[19,39],x16:[11,21],x17:[35,46],x18:[20,28],x19:[53,65],x20:[19,40],x21:[26,35],x22:[12,18],x23:[27,35],x24:[17,33],x25:[27,42]};
+  const BOOK={base:[15,18],w1:[23,35],w2:[42,52],w3:[34,44],x4:[9,20],x5:[27,31],x6:[17,26],x7:[27,36],x8:[11,21],x9:[25,34],x10:[53,77],x11:[17,40],x12:[34,53],x13:[14,18],x14:[60,83],x15:[19,39],x16:[11,21],x17:[35,46],x18:[20,28],x19:[53,69],x20:[19,40],x21:[26,35],x22:[12,22],x23:[27,35],x24:[17,35],x25:[27,44]};
   const COND={omen:'x19',faith:'x19',pinned:'x19',debt:'x19',copyps:'x22',copyab:'x22',barb:'x22',rattled:'x24',scrambled:'x25',protogun:'x25'};
   const exOf=c=>c.ex||'base',facOf=P=>P.fac!=null?P.fac:SHIPS[P.ship].fac!=null?SHIPS[P.ship].fac:P.ship==='lancer'?0:1;
   const stern=t=>/_a$/.test(t);   // the stern half of a one-card ship is no card of its own

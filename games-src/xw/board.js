@@ -316,7 +316,7 @@ function placeDice(a,d){if(!WIDE()){dice.style.top=dice.style.left='';return}con
 function shotLine(aId,dId){const a=ship(aId),d=ship(dId);if(!a||!d)return;BF.shot=[shownXY(a),shownXY(d)];pathW(BF.shot,'bfshot fire',2.5)}
 function diceUI(){const A=G.atk;if(!A)return watchUI();const a=ship(A.a),d=ship(A.d);shotLine(A.a,A.d);marks(A.a,A.d);dice.innerHTML=diceBox(A);dice.hidden=false;dice.className='';placeDice(a,d);
   if(BF.wave){setHint(BF.wave.h,capSide());setBtns(skipB());return}
-  if(G.phase==='ask'){const q=G.q;setHint(esc(q.title));
+  if(G.phase==='ask'){const q=G.q;askHint(q);
     // picking dice to reroll: tap the dice themselves
     if(q.key==='dice'){const row=dice.querySelector(/Defen/.test(q.opts[0]&&q.opts[0].l)?'.def .dice':'.atk .dice');const els=row?row.querySelectorAll('.die'):[];
       q.opts.forEach(o=>{const m=/^[td](\d+)$/.exec(o.k);if(!m||!els[+m[1]])return;const el=els[+m[1]];el.dataset.bfq=o.k;el.setAttribute('role','button');el.setAttribute('aria-label',o.l);el.classList.add('pick');if(/^☑/.test(o.l))el.classList.add('on')});
@@ -349,10 +349,12 @@ function noteUI(){const n=UI.hold.n;const s=n&&ship(n.id);setHint(s?`${esc(short
 function autoHold(k){if(BF.holdT)return;if(k==='res'&&UI.hold&&UI.hold.R&&waits({R:UI.hold.R})){tapOn(true);return}const ms=k==='res'?2800:1500;BF.holdT=setTimeout(()=>{BF.holdT=0;if(typeof tutHold==='function'&&tutHold(k))return;if(UI.hold&&BF.on)releaseHold()},ANIM?ms*(UI.speed==='slow'?1.5:UI.speed==='fast'?.6:1):0)}
 function overUI(){const w=winLine();const k0=me();const won=G.winner==='P'+(k0+1);{const Q=LORE.quick,pick=a=>a[(((G.seed|0)%a.length)+a.length)%a.length]||a[0];const line=G.winner==='draw'?Q.draw:won?pick(Q.win):pick(Q.lose);banner(`<div data-keep><b>${won?'VICTORY!':G.winner==='draw'?'DRAW':'DEFEAT'}</b><span>${line}</span><span>${esc(w)}</span><span>Round ${G.round}. Ships left: you ${alive().filter(s=>s.side===k0).length}, rival ${alive().filter(s=>s.side!==k0).length}.</span></div>`,1e9)};setHint('');
   setBtns(`<button class="btn" data-bf="stats">Debrief</button><button class="btn primary big" data-a="new">Play again</button>`)}
+// what it is about, then the question itself
+function askHint(q){const L=askLine(q);setHint((L[0]?`<small class="bfabout" data-keep>${esc(L[0].replace(/[^.!?:]$/,'$&:'))}</small>`:'')+esc(teamTag(q.side)+L[1]))}
 function askUI(){const q=G.q;setHint(esc(teamTag(q.side)+q.title));let any=false;const rolls=q.opts.filter(o=>o.sh!=null),me=rolls.length&&ship(G.cur);let rr=null;if(rolls.length){const own=G.ships.find(s=>s.alive&&rollOptions(s).some(o=>o.p.x===rolls[0].p.x&&o.p.y===rolls[0].p.y))||me;rr=rollUI(kit,own,rolls,o=>uiAct({act:'ask',k:o.k}))}
   q.opts.forEach((o,i)=>{if(!o.p||o.sh!=null)return;any=true;item(q.key==='envoy'?mvLabel(dialOf(envoy())[+o.k]):'◎','bfm w',{x:o.p.x,y:o.p.y,data:{bfq:o.k},label:o.l,relax:true})});if(q.key==='envoy'){const e=envoy(),b=B(e);BF.mark[e.id]=GOLD;for(const m of dialOf(e)){pathW(tplPoints(e,b,m,4),'bfp w');ghostW(e,m,'w')}setHint('Tap where the shuttle flies');setBtns('<button class="btn" data-bfq="-">Stay here</button>');return}
   // a big table asks in the bar, under the ships: what it is about, then the question itself, right above its answers
-  if(WIDE()&&!rr){const L=askLine(q);setHint((L[0]?`<small class="bfabout" data-keep>${esc(L[0].replace(/[^.!?:]$/,'$&:'))}</small>`:'')+esc(teamTag(q.side)+L[1]));setBtns(q.opts.map((o,i)=>`<button class="btn${(q.opts.some(x=>x.pri)?o.pri:i===0)?' primary':''}" data-bfq="${esc(o.k)}">${esc(o.l)}</button>`).join(''));return}
+  if(WIDE()&&!rr){askHint(q);setBtns(q.opts.map((o,i)=>`<button class="btn${(q.opts.some(x=>x.pri)?o.pri:i===0)?' primary':''}" data-bfq="${esc(o.k)}">${esc(o.l)}</button>`).join(''));return}
   setBtns(rr?rr.html:'');if(rr)rr.on()}
 function watchUI(s){if(performance.now()-(BF.flyUntil||0)<1500&&hint.innerHTML&&!UI.paused){setBtns('');return}/* the last caption stays up in the short gap before the next step */
   let t='';if(G.phase==='plan')t=[0,1].every(planDone)?'All moves are locked in':'Waiting for the other player';else if(s&&!mineS(s))t=`${nmS(s)} ${G.step===3?'picks a target':'picks an action'}`;

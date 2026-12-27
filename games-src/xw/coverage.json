@@ -500,7 +500,7 @@
           "ours": 23,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -648,7 +648,7 @@
           "ours": 42,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -842,7 +842,7 @@
           "ours": 34,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -928,7 +928,7 @@
           "ours": 9,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -1037,10 +1037,10 @@
         {
           "what": "Pilot and upgrade cards printed in the box set, reprints and copies included",
           "published": 31,
-          "ours": 28,
+          "ours": 27,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Transport damage decks fore and aft",
@@ -1266,10 +1266,10 @@
         {
           "what": "Pilot and upgrade cards printed in the box set, reprints and copies included",
           "published": 26,
-          "ours": 15,
+          "ours": 17,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Damage decks of this huge ship",
@@ -1429,7 +1429,7 @@
           "ours": 27,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -1536,7 +1536,7 @@
           "ours": 11,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -1649,7 +1649,7 @@
           "ours": 25,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -1832,7 +1832,7 @@
           "ours": 53,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -1953,7 +1953,7 @@
           "ours": 17,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Damage decks of this huge ship",
@@ -2123,7 +2123,7 @@
           "ours": 34,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -2249,7 +2249,7 @@
           "ours": 14,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Replacement damage deck (14 kinds)",
@@ -2487,7 +2487,7 @@
           "ours": 60,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -2625,7 +2625,7 @@
           "ours": 19,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Damage decks of this huge ship",
@@ -2718,7 +2718,7 @@
           "ours": 11,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -2874,7 +2874,7 @@
           "ours": 35,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -2987,7 +2987,7 @@
           "ours": 20,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -3144,7 +3144,7 @@
           "ours": 49,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -3293,10 +3293,10 @@
         {
           "what": "Pilot and upgrade cards printed in the box set, reprints and copies included",
           "published": 40,
-          "ours": 20,
+          "ours": 19,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Damage decks of this huge ship",
@@ -3457,7 +3457,7 @@
           "ours": 26,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -3557,7 +3557,7 @@
           "ours": 9,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -3698,7 +3698,7 @@
           "ours": 27,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -3839,10 +3839,10 @@
         {
           "what": "Pilot and upgrade cards printed in the box set, reprints and copies included",
           "published": 33,
-          "ours": 18,
+          "ours": 16,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -3974,10 +3974,10 @@
         {
           "what": "Pilot and upgrade cards printed in the box set, reprints and copies included",
           "published": 42,
-          "ours": 27,
+          "ours": 25,
           "state": "ours",
           "source": "LIST",
-          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed"
+          "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec)"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",

@@ -9,13 +9,13 @@ addBox('x24',{
   hush:{n:'"Hush"',ship:'whisper',ps:7,pts:31,u:['T','Sy','Te'],uniq:1,ab:'hush',t:'When your attack is obstructed, the defender rolls 2 fewer defense dice.'},
   veteran24:{n:'Testbed Pilot',ship:'whisper',ps:6,pts:29,u:['T','Sy','Te']},
   proving:{n:'Proving Pilot',ship:'whisper',ps:4,pts:26,u:['Sy','Te']},
-  redlead:{n:'Cinder Leader',ship:'fortress',ps:7,pts:29,u:['Bo','Bo','Sy','Te'],uniq:1,ab:'redlead',t:'When attacking, you may spend 1 hit or crit result to give the defender the condition Rattled.'},
+  redlead:{n:'Cinder Leader',ship:'fortress',ps:7,pts:29,u:['Bo','Bo','Sy','Te'],uniq:1,ab:'redlead',t:'When attacking a ship in your front arc, you may spend 1 hit or crit result to give it the condition Rattled.'},
   coblead:{n:'Azure Leader',ship:'fortress',ps:6,pts:28,u:['Bo','Bo','Sy','Te'],uniq:1,ab:'coblead',t:'When attacking, if the defender is at range 1 of a bomb, it rolls 1 fewer defense die.'},
   redspec:{n:'Rust Specialist',ship:'fortress',ps:4,pts:27,u:['Bo','Bo','Sy','Te'],uniq:1,ab:'redspec',t:'When you drop a bomb after showing your dial, you may put it anywhere touching your ship.'},
   redsq:{n:'Scarlet Squadron Bomber',ship:'fortress',ps:1,pts:25,u:['Bo','Bo','Sy','Te']}},{
   u_silos:{n:'Deep Magazines',slot:'Bo',pts:2,ship:'fortress',t:'Your other bomb cards each get 3 spare charges.'},
   u_lob:{n:'Lobbing Computer',slot:'Sy',pts:1,t:'You may throw a bomb ahead along the straight 5 instead of dropping it. Not for bombs that need an action.'},
-  t_van:{n:'Lead Interceptor',slot:'Ti',pts:2,ship:'whisper',uniq:1,t:'When attacking the only enemy in your firing arc at range 1-3, you may reroll 1 attack die. When defending, you may discard this card to reroll all your defense dice.'},
+  t_van:{n:'Lead Interceptor',slot:'Ti',pts:2,ship:'whisper',uniq:1,t:'When attacking the only ship in your firing arc at range 1-3, you may reroll 1 attack die. When defending, you may discard this card to reroll all your defense dice.'},
   u_primed:{n:'Steady Reticle',slot:'Te',pts:2,t:'You can have only 1 focus token, and you keep it between rounds.'},
   t_crossf:{n:'Crossing Fire',slot:'Ti',pts:2,ship:'fortress',t:'When defending, if another friendly New Guard ship is at range 1-2 of the attacker, you may add 1 focus result.'},
   m_plating:{n:'Blast Plating',slot:'Mo',pts:1,ship:'fortress',t:'When a friendly bomb goes off, you may ignore it. Then roll 1 attack die: on a hit, discard this card.'},
@@ -24,12 +24,12 @@ addBox('x24',{
 CONDN.rattled={n:'Rattled',t:'The next time a bomb damages this ship, it suffers 1 extra crit; then this goes. An action and 1 attack die with a hit or focus remove it.'};
 PILOTS.kestan2.own=1;
 // ships of the New Guard: the part of the Free Compact that came with the later waves
-const newGuard=s=>['lancer2','dropship','fortress'].includes(s.type)||s.type==='hauler'&&PILOTS[s.pilot].ex==='x18';
+const newGuard=s=>['lancer2','fortress'].includes(s.type)||s.type==='hauler'&&PILOTS[s.pilot].ex==='x18';
 // ---- dice ----
 const nearBomb=d=>G.bombs.some(t=>Math.max(0,polyPointDist(t,corners(d,B(d)))-BOMB_R)<=RANGE);
 on('defDice',(s,d,bonus,rg,obs)=>(obs&&pilotHas(s,'hush')?-2:0)-(pilotHas(s,'coblead')&&nearBomb(d)?1:0));
-const onlyInArc=(s,d)=>up(s,'t_van')&&enemiesOf(s).filter(o=>!o.token&&within(o,s,3)&&inArcs(s,o)).map(o=>o.id).join()===d.id;
-on('amods',(o,A,s,d)=>{if(pilotHas(s,'redlead')&&!A.used.includes('redlead')&&!hasCond(d,'rattled')&&A.dice.some(f=>f==='hit'||f==='crit'))o.push({k:'redlead',l:'Rattle the defender',d:'Spend 1 hit or crit: the defender gets Rattled.',ai:!isHuman(s.side)&&A.dice.includes('hit')&&s.ups.some(u=>!u.gone&&UPGRADES[u.id].bomb)&&within(s,d,2)});
+const onlyInArc=(s,d)=>up(s,'t_van')&&alive().filter(o=>o!==s&&within(o,s,3)&&inArcs(s,o)).map(o=>o.id).join()===d.id;
+on('amods',(o,A,s,d)=>{if(pilotHas(s,'redlead')&&inFront(s,d)&&!A.used.includes('redlead')&&!hasCond(d,'rattled')&&A.dice.some(f=>f==='hit'||f==='crit'))o.push({k:'redlead',l:'Rattle the defender',d:'Spend 1 hit or crit: the defender gets Rattled.',ai:!isHuman(s.side)&&A.dice.includes('hit')&&s.ups.some(u=>!u.gone&&UPGRADES[u.id].bomb)&&within(s,d,2)});
   if(!pilotHas(d,'hex')&&onlyInArc(s,d)&&!A.used.includes('van')&&rerollPool('all').length)o.push({k:'van',l:'Lead Interceptor: reroll 1 die',d:'Reroll 1 attack die.',ai:reAI(s,'van')})});
 AMOD.redlead=(A,s,d,k)=>{const f=A.dice.includes('hit')?'hit':'crit',i=A.dice.indexOf(f);A.dice.splice(i,1);A.rr.splice(i,1);giveCond(d,'rattled',s.id);lg(s.side,`${sname(s)} gives up a ${f} to rattle ${sname(d)}.`);k()};
 ARER.van=()=>({max:1,pool:rerollPool('all')});
@@ -58,4 +58,4 @@ READYX.x24=[rdy('redlead+u_silos+u_quake+u_lob redspec+u_silos+u_quake+t_crossf+
 BOXPAGES.push((mv,pic,H)=>[{id:'x24',title:'Expansion: Bomb run',size:[112,56],blocks:[
   ['row',pic('whisper'),'Talon Whisper','Iron Armada. Quick, well armed, half rolls at speed 3.'],['row',pic('fortress'),'Bastion','Free Compact. A large bomber: a turret and two bomb bays, but slow.'],
   ['heading','Bombs'],['line','<b>Deep Magazines</b>: 3 spare charges on each other bomb card.'],['line','<b>Lobbing Computer</b>: the bomb flies ahead along the straight 5.'],
-  ['line','<b>Rattled</b>: the next bomb that damages the ship adds 1 crit. As an action, roll 1 attack die: a hit or focus removes it.'],['line','<b>New Guard</b>: every Lancer II, Dropship and Bastion, and the Longhaul pilots of its box.']]}]);
+  ['line','<b>Rattled</b>: the next bomb that damages the ship adds 1 crit. As an action, roll 1 attack die: a hit or focus removes it.'],['line','<b>New Guard</b>: every Lancer II and Bastion, and the Longhaul pilots of its box.']]}]);
