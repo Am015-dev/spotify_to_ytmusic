@@ -1119,6 +1119,29 @@ html.ph.gxr-on .gx-bar{visibility:hidden}
 
 html:not(.bf-w) #main{bottom:calc(100% + var(--tbh,52px))}
 html.desk #road .roadrow{display:grid!important;grid-template-columns:repeat(2,max-content)}   /* two and two, as deskKcW counts them */
+
+/* laptop: the action buttons have their own row under the instruction, so they never lie on it; a picked card stays above the strip */
+html.desk.bf-w body .gx-main{grid-template-rows:auto minmax(0,1fr) auto auto auto!important;grid-template-areas:"lg bd mn" "lg bd rd" "lg tb rd" "lg ac rd" "hd hd hd"!important}
+html.desk body .gx-main #act{grid-area:ac;justify-self:center;max-width:100%;width:100%;height:auto;flex-wrap:wrap;justify-content:center;padding:4px 8px!important}
+html.desk body .gx-main #act .btn{max-height:none;overflow:visible;flex:0 1 auto;white-space:normal}
+html.desk body .gx-main #act [data-a=powers]{flex-direction:row;white-space:nowrap}
+html.desk body .gx-main:has(#act:not(:empty)) #tbturn .tbt-line.tbt-line{flex:1 1 auto;font-size:18px}
+html.desk body .gx-main:has(#act:not(:empty)) #tbturn .tbt-chip{display:block}
+html.desk body .gx-main:has(#act:not(:empty)) #tbturn .tbt-sub{display:block}
+html.desk body #handw{position:relative;z-index:6}
+/* phone, 3 players or more, or two road cards: the rival's name has its own line on the plate, whole */
+html:not(.desk) #rivals :is(.many .rv,.rv:has(.rv-k ~ .rv-k)){flex-wrap:wrap;justify-content:center;row-gap:0}
+html:not(.desk) #rivals :is(.many .rv,.rv:has(.rv-k ~ .rv-k)) .rv-t{order:-1;flex:1 0 100%;text-align:center;min-width:0}
+html:not(.desk) #rivals :is(.many .rv,.rv:has(.rv-k ~ .rv-k)) .rv-t b{font-size:14px!important;overflow:visible;text-overflow:clip;white-space:nowrap}
+/* phone: four or more things in front of me lie in two rows */
+html:not(.bf-w) #mine:has(.mk:nth-child(4)){flex-wrap:wrap;height:auto;row-gap:3px}
+html:not(.bf-w) #mine:has(.mk:nth-child(4)) .mk{flex:1 1 31%;line-height:1.05}
+html:not(.bf-w) #mine:has(.mk:nth-child(4)) .mk .mt>span{display:none}   /* picture and whole name; a tap shows what it does */
+html:not(.desk) #rivals .many .rv:has(.rv-k){column-gap:1px;padding-left:1px;padding-right:1px}
+html:not(.desk) #rivals .many .rv .rv-k{width:20px!important;height:30px!important;min-width:0!important;min-height:0!important;flex:0 0 20px!important;margin:0!important;padding:0!important}
+.ovwhy .bdh{display:none}
+html.desk body .gx-main #act .autc{flex:0 1 auto;justify-content:center;flex-wrap:wrap}
+html.desk body .gx-main #act .autc .btn{flex:0 1 auto}
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
   --gxc-go:#c9662a;--gxc-go-ink:#fff8ec;--gxc-gold:#f2b93b;--gxc-a1:#4f8a4b;--gxc-a2:#c07a2c;--gxc-a3:#8e3b46;--gxc-road:#b98a52;--gxc-radius:16px;
@@ -2391,7 +2414,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
     },
     checks: [
       { kind: 'fn', name: 'four boxes, nothing missing, 297 and 60', fn: function () { var m = BXP.missing(), n = document.querySelectorAll('#gxBoxes .bpr').length; return (!m.length && n === 4 && BXP.total('base') === 297 && BXP.total('x1') === 60) || n + ' boxes, ' + BXP.total('base') + '/' + BXP.total('x1') + ' ' + m.join('; '); } },
-      { kind: 'fn', name: 'the switch moves the game\'s own choice', fn: function () { var sw = function () { document.querySelector('#gxBoxes [data-bpsw="x1"]').click(); return xWant().length; }, a = sw(), b = sw(); return (a === 0 && b === 7) || a + ',' + b; } },
+      { kind: 'fn', name: 'the switch moves the game\'s own choice', fn: function () { var sw = function () { document.querySelector('#gxBoxes [data-bpsw="x1"]').click(); return xWant().length; }, a = sw(), b = sw(); return (a + b === 7 && a * b === 0) || a + ',' + b; } },
       { kind: 'fn', name: 'the expansion box shows its cards, one opens big', fn: function () { document.querySelector('#gxBoxes [data-bpbox="x1"]').click(); var c = document.querySelectorAll('#gxBoxes [data-bpcard]'), times = document.querySelectorAll('#gxBoxes .bpx').length; c[0].click(); var big = !!document.querySelector('#gxBoxes .bpbig .tb-card, #gxBoxes .bpbig .bpf'); document.querySelector('#gxBoxes [data-bpclose]').click(); return (c.length === 56 && times === 4 && big) || c.length + ' tiles, ' + times + ' doubled, big ' + big; } }
     ]
   });
@@ -4975,7 +4998,7 @@ TB.DATA={
 "SITE":{"nobility":[{"id":"nob_a1","nm":"Salt Chancellor","kind":"advanced","s":11,"ar":"champion","tr":["res"],"cm":[],"v":2,"l":0,"lc":2,"fx":["steal0"],"txt":"When this card steals a Kingdom Card, the occupier's Strength counts as 0."},{"id":"nob_a2","nm":"Shifting Bench","kind":"advanced","s":5,"ar":"trader","tr":["inv"],"cm":[],"v":2,"l":0,"lc":3,"fx":["hallseats"],"txt":"Autumn, in a Council: move this card to another Council."},{"id":"nob_a3","nm":"Brine Queen","kind":"advanced","s":10,"ar":"heir","tr":["path","res"],"cm":[{"n":"rally","x":1,"self":1}],"v":1,"l":1,"lc":4,"fx":["acqGovern3"],"txt":"When you acquire this card, Govern up to three cards from your Lost or Discard Pile, each into a different Council."},{"id":"nob_a4","nm":"Pan Bulwark","kind":"advanced","s":3,"ar":"war_machine","tr":["inv"],"cm":[{"n":"deploy","x":1}],"v":0,"l":0,"lc":2,"fx":["rampart"],"txt":"Autumn: with two or more of your Supporters in its Region, place 1 Influence token on it. One token leaves each Winter."},{"id":"nob_hq","nm":"Salt Exchange","kind":"hq","s":0,"ar":"","tr":[],"cm":[],"v":0,"l":0,"lc":3,"fx":["counting"],"txt":"Your cards with no printed Votes gain +1 Vote. Action: return a Captain from Discard to Hand, OR gain 1 Influence. Not first on the Order Track? Do both."}],"clans":[{"id":"cln_a1","nm":"Reed Herald","kind":"advanced","s":11,"ar":"champion","tr":["res","path"],"cm":[],"v":0,"l":2,"lc":2,"fx":["steal0"],"txt":"When this card steals a Kingdom Card, the occupier's Strength counts as 0."},{"id":"cln_a2","nm":"Marsh Outriders","kind":"advanced","s":3,"ar":"cavalry","tr":[],"cm":[{"n":"flank"},{"n":"deadly"}],"v":0,"l":0,"lc":3,"fx":["flankSupp"],"txt":"When this card Flanks, any of your Supporters may move with it to the new Region."},{"id":"cln_a3","nm":"Heron Lancers","kind":"advanced","s":11,"ar":"cavalry","tr":["inv","path"],"cm":[{"n":"flank"}],"v":0,"l":2,"lc":5,"fx":["skyrun"],"txt":"Win a Clash where this card is Active? Before rewards, gain 1 Influence."},{"id":"cln_hq1","nm":"Ferry Network","kind":"hq","s":0,"ar":"","tr":[],"cm":[],"v":0,"l":0,"lc":2,"fx":["roving"],"txt":"Your Traders gain Flank. Cards leaving a Council may go to Hand. Action: move any Active Flank cards into one Council."},{"id":"cln_hq2","nm":"Stilt Village","kind":"hq","s":0,"ar":"","tr":[],"cm":[],"v":0,"l":0,"lc":2,"fx":["haven"],"txt":"All your cards gain Resilient. Action (Spring): move up to two Supporters from your Lost Pile to one Region."}],"uprising":[{"id":"upr_a1","nm":"Guild Firebrand","kind":"advanced","s":11,"ar":"champion","tr":[],"cm":[],"v":2,"l":2,"lc":2,"fx":["steal0"],"txt":"When this card steals a Kingdom Card, the occupier's Strength counts as 0."},{"id":"upr_a2","nm":"Blast Charge","kind":"advanced","s":5,"ar":"agent","tr":["res"],"cm":[],"v":0,"l":0,"lc":3,"fx":["cellar"],"txt":"Night: Eliminate every rival Heir and Captain in this Clash. If any card was Eliminated this way, gain 1 Influence or 1 Lore."},{"id":"upr_a3","nm":"Soot Saboteurs","kind":"advanced","s":5,"ar":"agent","tr":["res"],"cm":[{"n":"ambush"}],"v":0,"l":0,"lc":5,"fx":["hedge"],"txt":"While Active in a Clash, rivals' cards except Heirs count as blank except Strength. An opposing Heir in the Clash Eliminates this card."},{"id":"upr_hq1","nm":"Secret Foundry","kind":"hq","s":0,"ar":"","tr":[],"cm":[],"v":0,"l":0,"lc":2,"fx":["hollow"],"txt":"Extra space to Occupy a Kingdom Card. Action: acquire a face-up Great Road card with a Hand Captain or Champion. It stays here."},{"id":"upr_hq2","nm":"Guild Ledger","kind":"hq","s":0,"ar":"","tr":[],"cm":[],"v":0,"l":0,"lc":2,"fx":["ring"],"txt":"When you acquire a Kingdom Card, mark the Council of its Suit (max 2 each). Each marker is +1 Vote there."}],"gathering":[{"id":"gth_a1","nm":"Synod Inquisitor","kind":"advanced","s":11,"ar":"champion","tr":["res"],"cm":[],"v":1,"l":2,"lc":2,"fx":["steal0"],"txt":"When this card steals a Kingdom Card, the occupier's Strength counts as 0."},{"id":"gth_a2","nm":"Keeper of Seals","kind":"advanced","s":5,"ar":"captain","tr":["inv"],"cm":[],"v":1,"l":0,"lc":2,"fx":["whisperer"],"txt":"Autumn, in a Council: seal any Council. While this is in a Council, each seal is 1 Vote. Leaving, it may go to the Lost Pile."},{"id":"gth_a3","nm":"Relic Theft","kind":"advanced","s":5,"ar":"cavalry","tr":["res"],"cm":[],"v":0,"l":0,"lc":3,"fx":["fang"],"txt":"Day: burn one of your cards in the Lost Pile. Until end of Round, this card adds its Strength, Traits, Commands and text."},{"id":"gth_a4","nm":"Vow of Smallness","kind":"advanced","s":3,"ar":"agent","tr":["res"],"cm":[],"v":0,"l":0,"lc":4,"fx":["watcher"],"txt":"While Active in a Clash, the lowest total Strength above 0 wins instead of the highest."},{"id":"gth_hq","nm":"Hidden Cloister","kind":"hq","s":0,"ar":"","tr":[],"cm":[],"v":0,"l":0,"lc":2,"fx":["gate"],"txt":"Place three seal markers here when acquired. Action: remove one; an Active card gains Ambush this Round. Remove another to Ambush from your Discard Pile."}]},
 "TACTICS":{"nobility":[{"id":"nob_t1","nm":"Salt Levy","txt":"This Round each of your Supporters gives +1 extra Strength (2 in all). In Winter your Supporters on the Map stay put.","mk":0,"step":"spring"},{"id":"nob_t2","nm":"Closed Gates","txt":"SETUP 2 markers. Remove one: choose a Region with your Active War Machine. Rivals cannot add, move or swap cards into it during its first Clash.","mk":2,"step":"spring"},{"id":"nob_t3","nm":"Royal Audit","txt":"When Bids are revealed, set each rival's Bidding Strength to 0 this Round. Single use.","mk":0,"step":"passive"},{"id":"nob_t4","nm":"Purge the Benches","txt":"Choose a Council: discard all rivals' cards there. Then move any of your Council cards to your Deck top, 1 Lore each.","mk":0,"step":"autumn"}],"clans":[{"id":"cln_t1","nm":"Big Crowd","txt":"You place the Clash Markers this Round. Before rewards per Region: most Supporters gains 1 Influence, most Active cards 1 Lore.","mk":0,"step":"spring"},{"id":"cln_t2","nm":"Hidden Fords","txt":"SETUP 3 markers. Remove one: an Active Heir, Captain or War Machine of yours here gains Flank this Round. Exhaust when markers are gone.","mk":3,"step":"day"},{"id":"cln_t3","nm":"Reed Ambush","txt":"Steal a rival's Kingdom Card, however strong its occupier. Occupy it with a card from your Hand.","mk":0,"step":"autumn"},{"id":"cln_t4","nm":"Cards Come Home","txt":"Return any of your Active or Discard Pile cards to your Hand, within your Hand Size.","mk":0,"step":"autumn"}],"uprising":[{"id":"upr_t1","nm":"Hot Iron","txt":"Your Heirs gain Deadly this Round. In each Clash where your cards Eliminate, gain 1 Influence and 1 Lore.","mk":0,"step":"spring"},{"id":"upr_t2","nm":"Smoke Exits","txt":"SETUP 3 markers. Remove one: one of your Active cards in this Clash gains Retreat for this Clash. Exhaust when markers are gone.","mk":3,"step":"day"},{"id":"upr_t3","nm":"Work Stoppage","txt":"Each rival discards 1 Hand card for every Kingdom Card you Occupy.","mk":0,"step":"spring"},{"id":"upr_t4","nm":"False Orders","txt":"Any number of rivals: swap two of each one's face-down cards next to Regions.","mk":0,"step":"spring"}],"gathering":[{"id":"gth_t1","nm":"Toll of Bells","txt":"Send two of your Supporters here to the Lost Pile. Then bring one of your Lost Pile cards here, Active.","mk":0,"step":"day"},{"id":"gth_t2","nm":"Alms Sifting","txt":"Look at five random Kingdom Discard cards. You may acquire one with a Hand card.","mk":0,"step":"spring"},{"id":"gth_t3","nm":"Silent Passage","txt":"Swap the places of two of your Active cards.","mk":0,"step":"day"},{"id":"gth_t4","nm":"Ash Vigil","txt":"Send up to three of your Active or Discard cards to the Lost Pile, 1 Lore each. Then you may take a Discard card to Hand.","mk":0,"step":"autumn"}]},
 "FAVOUR":{"nobility":{"nm":"Royal Grace","txt":"Choose one: gain 1 Influence, OR your Heirs gain Invulnerable this Round.","step":"spring"},"clans":{"nm":"Rising Waters","txt":"Move your Herald to a Location in the current Region. Then bring up to two Supporters here from other Regions.","step":"day"},"uprising":{"nm":"Spyglass","txt":"Look at all face-down cards in one Region. You may swap one of your face-down cards with a Hand card or an occupier.","step":"spring"},"gathering":{"nm":"Quiet Return","txt":"Return one Active card in your Herald's Region to your Hand.","step":"autumn"}},
-"KC":[{"n":1,"id":"kc01","nm":"Wayfarer Camp","suit":"relics","place":"board","txt":"All your cards gain Pathfinder. You may Journey with your Active cards."},{"n":2,"id":"kc02","nm":"Marble Gallery","suit":"relics","place":"board","txt":"Spring: with a card in any Council, gain 1 Influence. With cards in all three, you may discard this for 2 more."},{"n":3,"id":"kc03","nm":"Ribbon Charter","suit":"relics","place":"board","txt":"Your Followers gain +1 Vote while you are first on the Order Track, otherwise +2 Votes."},{"n":4,"id":"kc04","nm":"Hidden Granary","suit":"relics","place":"supply","txt":"Bold: discard your bid; put this in your Supply. When your deck runs empty, it saves your hand size once. Then discard it."},{"n":5,"id":"kc05","nm":"Ward Towers","suit":"relics","place":"board","txt":"+5 Strength to your bid and your occupiers. First to resolve a Bid? Gain 1 Influence. You may not steal."},{"n":6,"id":"kc06","nm":"Sunken Vault","suit":"relics","place":"board","txt":"Spring: burn one of your Tactics. Gain 1 Lore, or 3 Lore if it was Unexhausted."},{"n":7,"id":"kc07","nm":"Beacon Spire","suit":"relics","place":"none","txt":"Bold: discard your bid. Take your cheapest Site of Power card for free, then discard this."},{"n":8,"id":"kc08","nm":"Scribes' Loft","suit":"relics","place":"board","txt":"Your Faction Cards with exactly 1 printed Lore gain +1 Lore."},{"n":9,"id":"kc09","nm":"Knife Guild","suit":"relics","place":"board","txt":"+3 Strength when you steal a Kingdom Card. Whenever one is stolen, gain 1 Influence. Whoever steals this card gains it instead."},{"n":10,"id":"kc10","nm":"Pilgrim Chapel","suit":"relics","place":"region","txt":"Bold: discard your bid; place this on a Region. Autumn: Govern with one of your Active cards there."},{"n":11,"id":"kc11","nm":"Toll Bridge","suit":"relics","place":"loc","txt":"Bold: discard your bid; place this on a Location. Whenever anyone claims its Reward, you gain 1 Influence."},{"n":12,"id":"kc12","nm":"Glow Caves","suit":"relics","place":"board","txt":"When you Journey with a Pathfinder card, gain 1 Influence and 1 extra Lore."},{"n":13,"id":"kc13","nm":"Hilltop Retreat","suit":"relics","place":"board","txt":"Spring: with no Lore in your Supply, gain 1 Influence. Otherwise gain 1 Lore."},{"n":14,"id":"kc14","nm":"Pardon Scroll","suit":"relics","place":"board","txt":"Spring: move a card from your Discard Pile to your Hand."},{"n":15,"id":"kc15","nm":"Favour Wardens","suit":"relics","place":"board","txt":"Use your Favour even without its disc. While you hold the disc, you may use it twice a Round."},{"n":16,"id":"kc16","nm":"Old Barracks","suit":"relics","place":"board","txt":"Autumn: discard one of your Council cards. Hand Size +1. Discard this."},{"n":17,"id":"kc17","nm":"Crown Signet","suit":"relics","place":"board","txt":"On acquire: Hand Size +1; -1 when it leaves. Win a Clash with an Active Heir there? Gain 1 Influence."},{"n":18,"id":"kc18","nm":"Cloud Dock","suit":"secrets","place":"board","txt":"Your cards leaving a Council may go to your Hand. After a Journey, you may put the card at your Deck bottom."},{"n":19,"id":"kc19","nm":"Tavern Gossip","suit":"secrets","place":"board","txt":"Spring: choose any players. Each puts their Hand at their Deck bottom, then draws that many cards."},{"n":20,"id":"kc20","nm":"Messenger Kites","suit":"secrets","place":"board","txt":"Spring, and again in Autumn: swap a Hand card with one of yours in a Council or occupying a card."},{"n":21,"id":"kc21","nm":"True Ledger","suit":"secrets","place":"board","txt":"Day: reveal your Hand. Rival cards here sharing a shown Strength or type return to their Hands. Discard this."},{"n":22,"id":"kc22","nm":"Smoke Signal","suit":"secrets","place":"board","txt":"Day: move any of your Supporters here to another unresolved Region or your board."},{"n":23,"id":"kc23","nm":"Lookout Post","suit":"secrets","place":"board","txt":"Spring: look at all face-down cards in one Region. Then you may swap two of your own face-down cards."},{"n":24,"id":"kc24","nm":"Steward's Seal","suit":"secrets","place":"board","txt":"Autumn: move an Active card into a Council. Discard any cards you like there. Discard this."},{"n":25,"id":"kc25","nm":"River Boat","suit":"secrets","place":"board","txt":"Spring: swap a Hand card with one of yours in the Lost Pile."},{"n":26,"id":"kc26","nm":"Harvest Witch","suit":"secrets","place":"board","txt":"Spring: burn this. Acquire up to 2 Great Road cards; occupy each with a Hand card."},{"n":27,"id":"kc27","nm":"Crier's Bell","suit":"secrets","place":"board","txt":"At Start of Year, you choose everyone's place on the Order Track."},{"n":28,"id":"kc28","nm":"Mask Maker","suit":"secrets","place":"board","txt":"Once per Round, use a rival's Favour in its step. Their disc does not turn."},{"n":29,"id":"kc29","nm":"Glass Double","suit":"secrets","place":"board","txt":"Day: your Active card here copies a card in the Lost Pile this Round. Its Strength stays."},{"n":30,"id":"kc30","nm":"Lure Song","suit":"secrets","place":"board","txt":"Spring: choose a Location. Move any Heralds there. Discard this."},{"n":31,"id":"kc31","nm":"Morning Bell","suit":"secrets","place":"board","txt":"Autumn: put all your Lost Pile cards on the top or bottom of your Deck. Discard this."},{"n":32,"id":"kc32","nm":"Iron Giant","suit":"secrets","place":"board","txt":"Autumn: return one of your Active cards to your Hand."},{"n":33,"id":"kc33","nm":"Grave Candle","suit":"secrets","place":"board","txt":"When one of your cards is Eliminated, you may take it to your Hand."},{"n":34,"id":"kc34","nm":"Seer's Eye","suit":"secrets","place":"supply","txt":"Bold: discard your bid; put this in your Supply. When you take a card, you may take one of the top 2 Kingdom Deck cards."},{"n":35,"id":"kc35","nm":"Night Blades","suit":"oaths","place":"board","txt":"Your Heirs gain Deadly and Retreat. When your Heir Eliminates, gain 1 Influence. An Active rival Follower in its Clash Eliminates it."},{"n":36,"id":"kc36","nm":"Militia Call","suit":"oaths","place":"board","txt":"Your Followers and Cavalry gain Deploy (1). Autumn: move a Follower from your Discard Pile to your Hand."},{"n":37,"id":"kc37","nm":"Engine Yard","suit":"oaths","place":"board","txt":"Your Deploy (1) cards may also Deploy in Spring. Autumn: put 1 token on one of your Active Deploy cards."},{"n":38,"id":"kc38","nm":"Melee Trial","suit":"oaths","place":"board","txt":"Spring: all play a Hand card face-down. Equal Strengths are discarded. Highest remaining wins any Location Reward. Discard this."},{"n":39,"id":"kc39","nm":"Swift Stables","suit":"oaths","place":"board","txt":"Your Heirs gain Flank."},{"n":40,"id":"kc40","nm":"Secret Stair","suit":"oaths","place":"board","txt":"Day: swap your Active card here with one of yours in a Council or occupying a card."},{"n":41,"id":"kc41","nm":"War Banner","suit":"oaths","place":"board","txt":"Your Heirs gain Deploy (1). If your Heir is Eliminated, take it to your Hand and discard this."},{"n":42,"id":"kc42","nm":"Muster Horn","suit":"oaths","place":"board","txt":"Autumn: return up to 2 of your Supporters from the Map or Lost Pile to your board."},{"n":43,"id":"kc43","nm":"Ice Wall","suit":"oaths","place":"region","txt":"Bold: discard your bid; place this on a Region. Rivals' total Strength there is halved (rounded up). Discard in Winter."},{"n":44,"id":"kc44","nm":"Escape Tunnel","suit":"oaths","place":"board","txt":"Day: your Active card here gains Retreat this Clash. If it Retreats, you may Journey with it."},{"n":45,"id":"kc45","nm":"Signal Horn","suit":"oaths","place":"board","txt":"Day: your Active card here gains Ambush this Clash."},{"n":46,"id":"kc46","nm":"Dream Blade","suit":"oaths","place":"board","txt":"Day: +5 Strength in this Clash. Discard this and its occupier."},{"n":47,"id":"kc47","nm":"Stopped Clock","suit":"oaths","place":"board","txt":"Spring: place this on a Region and discard its occupier. No Day or Night steps there this Round."},{"n":48,"id":"kc48","nm":"Tinker Troupe","suit":"oaths","place":"board","txt":"Autumn: make one of your Tactics Unexhausted again, with its markers. Discard this and its occupier."},{"n":49,"id":"kc49","nm":"Bramble Feast","suit":"oaths","place":"region","txt":"Bold: discard your bid; place this on a Region. Rivals' cards there count as blank except Strength and type. Discard in Winter."},{"n":50,"id":"kc50","nm":"Bone Spear","suit":"oaths","place":"board","txt":"Day: your Active card here gains Deadly this Clash. Discard this and its occupier."},{"n":51,"id":"kc51","nm":"Guardian Cloak","suit":"oaths","place":"board","txt":"Day: your Active card here gains Invulnerable this Clash. Discard this; its occupier returns to Hand."}],
+"KC":[{"n":1,"id":"kc01","nm":"Wayfarer Camp","suit":"relics","place":"board","txt":"All your cards gain Pathfinder. You may Journey with your Active cards."},{"n":2,"id":"kc02","nm":"Marble Gallery","suit":"relics","place":"board","txt":"Spring: with a card in any Council, gain 1 Influence. With cards in all three, you may discard this for 2 more."},{"n":3,"id":"kc03","nm":"Ribbon Charter","suit":"relics","place":"board","txt":"Your Followers gain +1 Vote while you are first on the Order Track, otherwise +2 Votes."},{"n":4,"id":"kc04","nm":"Hidden Granary","suit":"relics","place":"supply","txt":"When you take it: discard your bid; put this in your Supply. When your deck runs empty, it saves your hand size once. Then discard it."},{"n":5,"id":"kc05","nm":"Ward Towers","suit":"relics","place":"board","txt":"+5 Strength to your bid and your occupiers. First to resolve a Bid? Gain 1 Influence. You may not steal."},{"n":6,"id":"kc06","nm":"Sunken Vault","suit":"relics","place":"board","txt":"Spring: burn one of your Tactics. Gain 1 Lore, or 3 Lore if it was Unexhausted."},{"n":7,"id":"kc07","nm":"Beacon Spire","suit":"relics","place":"none","txt":"When you take it: discard your bid. Take your cheapest Site of Power card for free, then discard this."},{"n":8,"id":"kc08","nm":"Scribes' Loft","suit":"relics","place":"board","txt":"Your Faction Cards with exactly 1 printed Lore gain +1 Lore."},{"n":9,"id":"kc09","nm":"Knife Guild","suit":"relics","place":"board","txt":"+3 Strength when you steal a Kingdom Card. Whenever one is stolen, gain 1 Influence. Whoever steals this card gains it instead."},{"n":10,"id":"kc10","nm":"Pilgrim Chapel","suit":"relics","place":"region","txt":"When you take it: discard your bid; place this on a Region. Autumn: Govern with one of your Active cards there."},{"n":11,"id":"kc11","nm":"Toll Bridge","suit":"relics","place":"loc","txt":"When you take it: discard your bid; place this on a Location. Whenever anyone claims its Reward, you gain 1 Influence."},{"n":12,"id":"kc12","nm":"Glow Caves","suit":"relics","place":"board","txt":"When you Journey with a Pathfinder card, gain 1 Influence and 1 extra Lore."},{"n":13,"id":"kc13","nm":"Hilltop Retreat","suit":"relics","place":"board","txt":"Spring: with no Lore in your Supply, gain 1 Influence. Otherwise gain 1 Lore."},{"n":14,"id":"kc14","nm":"Pardon Scroll","suit":"relics","place":"board","txt":"Spring: move a card from your Discard Pile to your Hand."},{"n":15,"id":"kc15","nm":"Favour Wardens","suit":"relics","place":"board","txt":"Use your Favour even without its disc. While you hold the disc, you may use it twice a Round."},{"n":16,"id":"kc16","nm":"Old Barracks","suit":"relics","place":"board","txt":"Autumn: discard one of your Council cards. Hand Size +1. Discard this."},{"n":17,"id":"kc17","nm":"Crown Signet","suit":"relics","place":"board","txt":"On acquire: Hand Size +1; -1 when it leaves. Win a Clash with an Active Heir there? Gain 1 Influence."},{"n":18,"id":"kc18","nm":"Cloud Dock","suit":"secrets","place":"board","txt":"Your cards leaving a Council may go to your Hand. After a Journey, you may put the card at your Deck bottom."},{"n":19,"id":"kc19","nm":"Tavern Gossip","suit":"secrets","place":"board","txt":"Spring: choose any players. Each puts their Hand at their Deck bottom, then draws that many cards."},{"n":20,"id":"kc20","nm":"Messenger Kites","suit":"secrets","place":"board","txt":"Spring, and again in Autumn: swap a Hand card with one of yours in a Council or occupying a card."},{"n":21,"id":"kc21","nm":"True Ledger","suit":"secrets","place":"board","txt":"Day: reveal your Hand. Rival cards here sharing a shown Strength or type return to their Hands. Discard this."},{"n":22,"id":"kc22","nm":"Smoke Signal","suit":"secrets","place":"board","txt":"Day: move any of your Supporters here to another unresolved Region or your board."},{"n":23,"id":"kc23","nm":"Lookout Post","suit":"secrets","place":"board","txt":"Spring: look at all face-down cards in one Region. Then you may swap two of your own face-down cards."},{"n":24,"id":"kc24","nm":"Steward's Seal","suit":"secrets","place":"board","txt":"Autumn: move an Active card into a Council. Discard any cards you like there. Discard this."},{"n":25,"id":"kc25","nm":"River Boat","suit":"secrets","place":"board","txt":"Spring: swap a Hand card with one of yours in the Lost Pile."},{"n":26,"id":"kc26","nm":"Harvest Witch","suit":"secrets","place":"board","txt":"Spring: burn this. Acquire up to 2 Great Road cards; occupy each with a Hand card."},{"n":27,"id":"kc27","nm":"Crier's Bell","suit":"secrets","place":"board","txt":"At Start of Year, you choose everyone's place on the Order Track."},{"n":28,"id":"kc28","nm":"Mask Maker","suit":"secrets","place":"board","txt":"Once per Round, use a rival's Favour in its step. Their disc does not turn."},{"n":29,"id":"kc29","nm":"Glass Double","suit":"secrets","place":"board","txt":"Day: your Active card here copies a card in the Lost Pile this Round. Its Strength stays."},{"n":30,"id":"kc30","nm":"Lure Song","suit":"secrets","place":"board","txt":"Spring: choose a Location. Move any Heralds there. Discard this."},{"n":31,"id":"kc31","nm":"Morning Bell","suit":"secrets","place":"board","txt":"Autumn: put all your Lost Pile cards on the top or bottom of your Deck. Discard this."},{"n":32,"id":"kc32","nm":"Iron Giant","suit":"secrets","place":"board","txt":"Autumn: return one of your Active cards to your Hand."},{"n":33,"id":"kc33","nm":"Grave Candle","suit":"secrets","place":"board","txt":"When one of your cards is Eliminated, you may take it to your Hand."},{"n":34,"id":"kc34","nm":"Seer's Eye","suit":"secrets","place":"supply","txt":"When you take it: discard your bid; put this in your Supply. When you take a card, you may take one of the top 2 Kingdom Deck cards."},{"n":35,"id":"kc35","nm":"Night Blades","suit":"oaths","place":"board","txt":"Your Heirs gain Deadly and Retreat. When your Heir Eliminates, gain 1 Influence. An Active rival Follower in its Clash Eliminates it."},{"n":36,"id":"kc36","nm":"Militia Call","suit":"oaths","place":"board","txt":"Your Followers and Cavalry gain Deploy (1). Autumn: move a Follower from your Discard Pile to your Hand."},{"n":37,"id":"kc37","nm":"Engine Yard","suit":"oaths","place":"board","txt":"Your Deploy (1) cards may also Deploy in Spring. Autumn: put 1 token on one of your Active Deploy cards."},{"n":38,"id":"kc38","nm":"Melee Trial","suit":"oaths","place":"board","txt":"Spring: all play a Hand card face-down. Equal Strengths are discarded. Highest remaining wins any Location Reward. Discard this."},{"n":39,"id":"kc39","nm":"Swift Stables","suit":"oaths","place":"board","txt":"Your Heirs gain Flank."},{"n":40,"id":"kc40","nm":"Secret Stair","suit":"oaths","place":"board","txt":"Day: swap your Active card here with one of yours in a Council or occupying a card."},{"n":41,"id":"kc41","nm":"War Banner","suit":"oaths","place":"board","txt":"Your Heirs gain Deploy (1). If your Heir is Eliminated, take it to your Hand and discard this."},{"n":42,"id":"kc42","nm":"Muster Horn","suit":"oaths","place":"board","txt":"Autumn: return up to 2 of your Supporters from the Map or Lost Pile to your board."},{"n":43,"id":"kc43","nm":"Ice Wall","suit":"oaths","place":"region","txt":"When you take it: discard your bid; place this on a Region. Rivals' total Strength there is halved (rounded up). Discard in Winter."},{"n":44,"id":"kc44","nm":"Escape Tunnel","suit":"oaths","place":"board","txt":"Day: your Active card here gains Retreat this Clash. If it Retreats, you may Journey with it."},{"n":45,"id":"kc45","nm":"Signal Horn","suit":"oaths","place":"board","txt":"Day: your Active card here gains Ambush this Clash."},{"n":46,"id":"kc46","nm":"Dream Blade","suit":"oaths","place":"board","txt":"Day: +5 Strength in this Clash. Discard this and its occupier."},{"n":47,"id":"kc47","nm":"Stopped Clock","suit":"oaths","place":"board","txt":"Spring: place this on a Region and discard its occupier. No Day or Night steps there this Round."},{"n":48,"id":"kc48","nm":"Tinker Troupe","suit":"oaths","place":"board","txt":"Autumn: make one of your Tactics Unexhausted again, with its markers. Discard this and its occupier."},{"n":49,"id":"kc49","nm":"Bramble Feast","suit":"oaths","place":"region","txt":"When you take it: discard your bid; place this on a Region. Rivals' cards there count as blank except Strength and type. Discard in Winter."},{"n":50,"id":"kc50","nm":"Bone Spear","suit":"oaths","place":"board","txt":"Day: your Active card here gains Deadly this Clash. Discard this and its occupier."},{"n":51,"id":"kc51","nm":"Guardian Cloak","suit":"oaths","place":"board","txt":"Day: your Active card here gains Invulnerable this Clash. Discard this; its occupier returns to Hand."}],
 "COUNCIL_NAMES":{"relics":"Purse Council","secrets":"Veil Council","oaths":"Bond Council"},
 "COUNCIL_TXT":{"relics":"With your Herald Reward, you may cash in your cards or markers here: gain 1 Influence per Vote. Cards go to Discard.","secrets":"Action (Autumn): place one marker per Vote here on Locations. At 4+ of your markers, clear them and take that reward, without Influence.","oaths":"Action (Autumn): return Supporters from the Map or Lost Pile to your board, one per Vote here. Most Votes here? One more."},
 "REGIONS":["The North Reach","The Crossroads","The South Weald"],
@@ -5145,11 +5168,11 @@ H(19,'Lost Whistle','reveal','When turned up: all Supporters in this Region go t
 H(20,'Two-faced Coin','day','Day: swap this card with a card in your hand.')],
 KC:[
 K(52,'The Lost Crown','relics','board','At the end of the game, before the final count: gain 3 Influence. Tied for the most Influence? You win.'),
-K(53,'Parting Gift','relics','none','Bold: burn your bid. Your Hand Size grows by 2. Then discard this.'),
-K(54,'Gold Caravan','relics','loc','Bold: discard your bid; put this on a Location. Claim its Location Reward: gain 2 Influence, then it moves on. A rival who claims it gains 1.'),
+K(53,'Parting Gift','relics','none','When you take it: burn your bid. Your Hand Size grows by 2. Then discard this.'),
+K(54,'Gold Caravan','relics','loc','When you take it: discard your bid; put this on a Location. Claim its Location Reward: gain 2 Influence, then it moves on. A rival who claims it gains 1.'),
 K(55,'Dark Bargain','relics','board','Winter: burn all your cards in the Lost Pile and gain 2 Lore. No card burned? Discard this.'),
-K(56,'Sun Cellar','relics','none','Bold: burn your bid. Gain 7 Influence minus the Round number. Then discard this.'),
-K(57,'Cloud Garden','secrets','supply','Bold: discard your bid; put this in your Supply. It holds any number of Kingdom Cards, each occupied by Strength 10. A card that would occupy there is discarded.'),
+K(56,'Sun Cellar','relics','none','When you take it: burn your bid. Gain 7 Influence minus the Round number. Then discard this.'),
+K(57,'Cloud Garden','secrets','supply','When you take it: discard your bid; put this in your Supply. It holds any number of Kingdom Cards, each occupied by Strength 10. A card that would occupy there is discarded.'),
 K(58,'Too Much of Everything','secrets','board','Spring: this Round there are no Herald Rewards, and every other Influence gain is doubled. Then discard this.'),
 K(59,'Upside-down Court','secrets','board','Spring: move any cards, markers and tokens from Councils to other Councils.'),
 K(60,'Tether Stone','secrets','board','Your Lore may buy cards from rivals\' Sites of Power. They are your Allies for the rest of the game.'),
@@ -5157,7 +5180,7 @@ K(61,'The Still','secrets','board','Autumn: take any card of the Lost Pile into 
 K(62,'The Long Worm','oaths','board','Each Round your Herald gives +5 Strength in the first Clash of its Region. Winter: burn all your Supporters on the Map.'),
 K(63,'Thirsty Box','oaths','board','When one or more cards are Eliminated in a Clash: gain 1 Influence and 1 Lore.'),
 K(64,'True Arrows','oaths','board','Spring: this Round Invulnerable, printed or gained, counts for nobody.'),
-K(65,'Black Noon','oaths','region','Bold: discard your bid; put this on a Region. Its Location Rewards are blank until the end of Summer. Autumn: claim one of them. Winter: discard this.'),
+K(65,'Black Noon','oaths','region','When you take it: discard your bid; put this on a Region. Its Location Rewards are blank until the end of Summer. Autumn: claim one of them. Winter: discard this.'),
 K(66,'Velvet Room','oaths','board','Autumn: give a rival 1 Influence and 1 Lore. Take one of their used Tactics, ready, with its markers. It is yours.')],
 DEALS:[-6,-3,0,3,6]   // Influence at the end for 0, 1, 2, 3, 4 or more deal cards
 };
@@ -5589,6 +5612,8 @@ function nightMarks(all){const E={};const mark=(t,src,why,with_)=>{(E[t]=E[t]||[
     if(e.fx.has('cellar'))for(const t of all)if(opp(id,t)&&['heir','captain'].includes(eff(t).ar))mark(t,id,'cellar');
     if(holds(sd,35)&&e.ar==='heir'){const f=all.find(t=>opp(id,t)&&eff(t).fol);if(f!=null)mark(id,id,'knives',f)}}
   return E}
+// the first expansion takes marks away (allies, Wax Seal) and adds allied Strength together (x1-table.js)
+const marksNow=all=>G.x&&TB.x?TB.x.liveMarks(nightMarks(all)):nightMarks(all),allySum=(tot,parts)=>G.x&&TB.x?TB.x.allyTotals(tot,parts):[];
 function elimWhy(id,marks){const sd=own(id),who=nm(sd)+'\'s '+cname(id)+' ('+strOf(id)+')';
   const ext=marks.filter(x=>x.src!==id),self=marks.find(x=>x.src===id);
   if(ext.length){const srcs=[...new Set(ext.map(x=>x.src))];const kinds=[...new Set(ext.map(x=>x.why))];
@@ -5601,9 +5626,7 @@ function elimWhy(id,marks){const sd=own(id),who=nm(sd)+'\'s '+cname(id)+' ('+str
     if(self.why==='knives')return {t:who+' is eliminated by its own Night Blades. An opposing Follower ('+w+') joined the Heir\'s Clash.',why:'Night Blades',by:[id]}}
   return {t:who+' is eliminated',why:'eliminated',by:[]}}
 AG.clashNight=()=>{const c=G.clash,R=G.reg[c.r];G.step='night';const all=[];for(const s of c.parts)for(const id of (c.cards[s]||[]))all.push(id);
-  const E=nightMarks(all);
-  if(G.x&&G.x.al)for(const id in E){E[id]=E[id].filter(x=>!allied(own(x.src),own(+id)));if(!E[id].length)delete E[id]}   // allies
-  if(G.x&&G.x.ch)for(const id in E){E[id]=E[id].filter(x=>x.why!=='deadly'||!TB.x.charmBlocks(own(x.src)));if(!E[id].length)delete E[id]}   // Wax Seal: no rival Command, Deadly included
+  const E=marksNow(all);
   const dead=[],kills={};
   for(const id of all){if(!E[id])continue;if(eff(id).tr.has('inv')){stat('invulnerable');const W=elimWhy(id,E[id]);lg(nm(own(id))+'\'s '+cname(id)+' is Invulnerable: '+W.t.replace(/ eliminates .*$/,'').replace(/ (eliminates itself|is eliminated).*$/,'')+' cannot remove it.',own(id),'',{k:'inv',ids:[id],by:W.by,why:W.why,r:c.r});continue}
     dead.push(id);for(const x of E[id])if(x.src!==id)kills[x.src]=(kills[x.src]||0)+1}
@@ -5613,7 +5636,7 @@ AG.clashNight=()=>{const c=G.clash,R=G.reg[c.r];G.step='night';const all=[];for(
   if(!dead.length){now('clashTally');return}
   const trig=[];
   for(const id of dead){const res=eff(id).tr.has('res'),sd=own(id);if(res)stat('resilient');const W=elimWhy(id,E[id]);detach(id);
-    if(res)G.pl[sd].disc.push(id);else G.lost.push(id);stat('elim');lg(W.t+(res?'. Resilient: it goes to the Discard Pile, not the Lost Pile.':'. It goes to the Lost Pile.'),sd,'warn',{k:'elim',ids:[id],by:W.by,why:W.why,to:res?'disc':'lost',r:c.r});
+    if(res)G.pl[sd].disc.push(id);else G.lost.push(id);stat('elim');lg(W.t.replace(/\.$/,'')+(res?'. Resilient: it goes to the Discard Pile, not the Lost Pile.':'. It goes to the Lost Pile.'),sd,'warn',{k:'elim',ids:[id],by:W.by,why:W.why,to:res?'disc':'lost',r:c.r});
     if(eff0(id,'heir')&&holds(sd,41)){const j=slotOf(sd,41);if(j>=0){toHand(sd,id);dropKC(sd,j,'hand','kdisc');stat('kc41');lg('War Banner returns the Heir to hand and is discarded.',sd,'',{k:'save',ids:[id],why:'War Banner'})}}
     else if(holds(sd,33))trig.push({t:'helm',id,seat:sd})}
   const hotIron={};for(const sc in kills){const sd=own(+sc);if(G.rm.lanes.includes(sd)&&!hotIron[sd])hotIron[sd]=+sc}
@@ -5641,7 +5664,7 @@ function clashStrength(seat,brk){const c=G.clash;let t=0;const B=brk||[];for(con
 AG.clashTally=()=>{if(G.sim)TB.solo.afterNight();const c=G.clash,R=G.reg[c.r];G.step='tally';const tot={},brk={};for(const s of c.parts){brk[s]=[];tot[s]=clashStrength(s,brk[s])}c.tot=tot;c.brk=brk;
   lg('Strength in '+regionName(c.r)+': '+c.parts.map(s=>nm(s)+' '+tot[s]).join(', ')+'.',-1,'',{k:'tally',r:c.r,tot:Object.assign({},tot),brk:JSON.parse(JSON.stringify(brk))});
   const watcher=c.parts.some(s=>(c.cards[s]||[]).some(id=>eff(id).fx.has('watcher')));
-  if(G.x&&G.x.al&&G.x.al.some(p=>p.every(s=>c.parts.includes(s)))){const ot=Object.assign({},tot);for(const [a,b] of G.x.al)if(c.parts.includes(a)&&c.parts.includes(b)){tot[a]=tot[b]=ot[a]+ot[b];lg(nm(a)+' and '+nm(b)+' are allied: '+tot[a]+' together.')}}
+  for(const [a,b] of allySum(tot,c.parts))lg(nm(a)+' and '+nm(b)+' are allied: '+tot[a]+' together.');
   let w;if(watcher){const pos_=c.parts.filter(s=>tot[s]>0);if(pos_.length){const b=Math.min(...pos_.map(s=>tot[s]));w=pos_.filter(s=>tot[s]===b);lg('A Vow of Smallness is Active. The lowest Strength above 0 wins this Clash.')}else{w=c.parts.slice()}}
   else{const b=Math.max(...c.parts.map(s=>tot[s]));w=c.parts.filter(s=>tot[s]===b)}
   if(G.sim&&w.length===1&&TB.solo.tied18(w[0]))w=c.parts.slice();
@@ -6106,12 +6129,14 @@ TB.xdef=(Gx,id)=>{G=Gx;return xdef(id)};
 TB.cardInfo=function(Gx,id){G=Gx;if(id<0)return {hidden:true,owner:-id-1};const e=eff(id),d=cdef(id);return {id,name:cname(id),owner:own(id),kind:d.kind,strength:e.s,archetype:e.ar,traits:[...e.tr],commands:Object.keys(e.cm),cmp:JSON.parse(JSON.stringify(e.cm)),fx:[...e.fx],votes:e.v,lore:e.l,cost:d.lc,text:d.txt,tokens:(Gx.cmod[id]&&Gx.cmod[id].tok)||0}};
 // what the Night step and the tally would give if nothing else happened (pure: works on a copy; a stripped view is enough because Clash cards are face up)
 TB.clashPreview=function(Gx){if(!Gx||!Gx.clash)return null;const keep=G;const S=clone(Gx);G=S;try{const c=S.clash;const all=[];for(const s of c.parts)for(const id of (c.cards[s]||[]))if(id>=0)all.push(id);
-    const dead=[],saved=[];if(!c.skip){const E=nightMarks(all);for(const id of all){if(!E[id])continue;const W=elimWhy(id,E[id]);if(eff(id).tr.has('inv'))saved.push({id,t:W.t,by:W.by});else dead.push({id,t:W.t,why:W.why,by:W.by,res:eff(id).tr.has('res')})}}
+    const dead=[],saved=[];if(!c.skip){const E=marksNow(all);for(const id of all){if(!E[id])continue;const W=elimWhy(id,E[id]);if(eff(id).tr.has('inv'))saved.push({id,t:W.t,by:W.by});else dead.push({id,t:W.t,why:W.why,by:W.by,res:eff(id).tr.has('res')})}}
     for(const d of dead)for(const s in c.cards)removeFrom(c.cards[s],d.id);
     const tot={},brk={};for(const s of c.parts){brk[s]=[];tot[s]=clashStrength(s,brk[s])}
+    const pairs=allySum(tot,c.parts);
     const watcher=c.parts.some(s=>(c.cards[s]||[]).some(id=>id>=0&&eff(id).fx.has('watcher')));let win;
     if(watcher){const p=c.parts.filter(s=>tot[s]>0);const b=p.length?Math.min(...p.map(s=>tot[s])):0;win=p.length?p.filter(s=>tot[s]===b):c.parts.slice()}else{const b=Math.max(...c.parts.map(s=>tot[s]));win=c.parts.filter(s=>tot[s]===b)}
-    return {r:c.r,dead,saved,tot,brk,win,watcher,hidden:(S.reg[c.r].down||[]).filter(id=>id<0).length,skip:!!c.skip}}
+    const ally=win.length===2&&allied(win[0],win[1])?win.slice():null;
+    return {r:c.r,dead,saved,tot,brk,win,ally,pairs,watcher,hidden:(S.reg[c.r].down||[]).filter(id=>id<0).length,skip:!!c.skip}}
   finally{G=keep}};
 TB.kingdomInfo=n=>{const k=KCD(n);return {n,name:k.nm,suit:k.suit,text:k.txt,place:k.place}};
 TB.votes=(Gx,seat,c)=>{G=Gx;return cvotes(seat,c)};
@@ -7833,7 +7858,7 @@ function tradables(seat,own){const I=TB.internal,G=I.G,X=G.x,P=G.pl[seat],L=[];
   P.mk.forEach((n,l)=>{if(n>0)L.push({v:'v'+l,label:'1 Veil marker at '+I.locName(l)})});
   if(G.fav.h===seat)L.push({v:'f',label:'the Kingdom\'s Favour'});
   for(const n of ((X.ch&&X.ch.own&&X.ch.own[seat])||[]))L.push(own?{v:'x'+n,label:'Charm '+TB.X1.CHARMS[n-1].nm}:{v:'y1',label:'1 charm'});
-  X.dc[seat].forEach((c,j)=>{if(c.m===-1)L.push({v:'d'+j,label:'a deal card'})});
+  X.dc[seat].forEach((c,j)=>{if(c.m===-1)L.push({v:'d'+j,label:'a deal card (Influence at the end)'})});
   return L.filter((x,i)=>L.findIndex(y=>y.v===x.v)===i);
 }
 
@@ -8006,7 +8031,15 @@ function init(){const I=TB.internal;
   };
 }
 
-Object.assign(TB.x=TB.x||{},{tableSetup,tableRound,tradables,give,allied,dealScore,tableAI,tableSel,broken,promised,passCard:pass});
+// Night marks that do not count: allies never remove each other's cards; Wax Seal stops rival Commands, Deadly included
+function liveMarks(E){const I=TB.internal,X=I.G.x;
+  if(X.al)for(const id in E){E[id]=E[id].filter(x=>!allied(I.own(x.src),I.own(+id)));if(!E[id].length)delete E[id]}
+  if(X.ch)for(const id in E){E[id]=E[id].filter(x=>x.why!=='deadly'||!TB.x.charmBlocks(I.own(x.src)));if(!E[id].length)delete E[id]}
+  return E}
+// allies in one Clash add their Strength: both of each pair get the sum; returns the pairs
+function allyTotals(tot,parts){const pairs=(TB.internal.G.x.al||[]).filter(p=>parts.includes(p[0])&&parts.includes(p[1])),ot=Object.assign({},tot);for(const [a,b] of pairs)tot[a]=tot[b]=ot[a]+ot[b];return pairs}
+
+Object.assign(TB.x=TB.x||{},{liveMarks,allyTotals,tableSetup,tableRound,tradables,give,allied,dealScore,tableAI,tableSel,broken,promised,passCard:pass});
 if(TB.internal)init();
 if(typeof module!=="undefined")module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);
@@ -8110,6 +8143,7 @@ if(typeof module!=='undefined')module.exports=TB;
 //   hard   : heuristics plus determinised rollouts: for the big hidden-information decisions (bid, face-down cards, Herald, clash order, tied
 //            Clash, Day actions, Great Road choice) it samples worlds consistent with its view, plays each candidate to the end of the round
 //            with the normal policy for everybody, and keeps the best average result. Time-boxed (default 220 ms per decision).
+//   solo   : one player (or allies) against the Bramble: normal and hard, and so the hint, plan every answer to the end of the Round (soloChoose).
 // API: TB.AI.choose(G,seat,level) -> a move from TB.moves(G,seat);  TB.AI.step(G) plays every pending computer seat once;
 //      TB.AI.run(G,{maxSteps,stopFor:[humanSeats]}) plays until a human decision (or the end).
 (function(g){const TB=g.TB,D=TB.DATA;const AI=TB.AI={};
@@ -8272,7 +8306,7 @@ function G_lostStrong(S,seat){return G_ownLost(S,seat).some(id=>cd(S,id).s>=7)}
 function opponentsHave(S,seat){let n=0;for(const o of S.clash.parts)if(o!==seat)n+=(S.clash.cards[o]||[]).length;return n}
 function oppDeadly(S,seat){const c=S.clash;if(!c)return false;for(const o of c.parts){if(o===seat)continue;for(const id of (c.cards[o]||[]))if(TB.cardInfo(S,id).commands.includes('deadly'))return true}return false}
 function bestRegion(S,seat){let b=0,bs=-1;for(let r=0;r<NREG;r++){const s=regionValue(S,seat,r);if(s>bs){bs=s;b=r}}return b}
-function favScore(S,seat,p){switch(p.f){case 'nobility':return 2.8;case 'clans':return S.clash&&clashPic(S,seat)&&clashPic(S,seat).me<=clashPic(S,seat).best?2.0:0.6;case 'uprising':return 1.6;case 'gathering':return 1.2}return 0.5}
+function favScore(S,seat,p){switch(p.f){case 'nobility':return 2.8;case 'clans':return S.clash&&clashPic(S,seat)&&clashPic(S,seat).me<=clashPic(S,seat).best?2.0:0.6;case 'uprising':return 1.6;case 'gathering':return 1.2;case 'bramble':return -1}return 0.5}
 function governScore(S,seat,p,lv){lv=lv||LV.normal;const id=p.id,d=cd(S,id);const keep=keepValue(S,seat,id);if(d.kind==='heir')return -1;
   const v=TB.cardInfo(S,id).votes;const want=bestCouncil(S,seat,lv);const cb=p.c===want?0.8:0;const sc=1.0+v*0.7+cb-keep*0.18+(lv.gb||0);return sc>1.15?sc:-1}
 function bestCouncil(S,seat,lv){lv=lv||LV.normal;const v=c=>TB.votes(S,seat,c);let best='relics',b=-1;for(const c of ['relics','oaths','secrets']){const s=v(c)*1.0+(c==='relics'?0.6:c==='oaths'?0.5+(lv.oaths||0):0);if(s>b){b=s;best=c}}return best}
@@ -8448,9 +8482,31 @@ function hardChoose(G,seat,rng,budget,samples){const q=G.q,k=q.kind;const mv=TB.
 function menuCritical(G,seat,mv){return mv.some(m=>m.t==='act'&&['cmd:ambush','cmd:retreat','cmd:flank','kc46','kc50','kc51','kc45'].includes(m.a))}
 function menuCandidates(S,seat,mv){const sc=mv.map(m=>m.t==='act'?{m,s:scoreAct(S,seat,m,LV.hard)}:{m,s:0.5}).sort((a,b)=>b.s-a.s);const out=sc.filter(x=>x.s>0.5).slice(0,4).map(x=>x.m);const d=mv.find(m=>m.t==='done');if(d&&!out.includes(d))out.push(d);return out}
 function bidCandidates(S,seat,mv,rng){const hand=mv.slice().sort((a,b)=>cd(S,a.id).s-cd(S,b.id).s);const out=[];const pick=pickBidCard(S,seat,mv,LV.hard,rng);if(pick)out.push(pick);for(const m of hand){if(out.length>=4)break;if(!out.includes(m)&&cd(S,m.id).kind!=='heir')out.push(m)}return out}
+// ---------------------------------------------------------------- the solo game: plan against the Bramble
+// Its worth at the end of the Round: Influence, and what tokens, Lore, cards and Votes will still pay in the Rounds left
+function soloWorth(S,seat){const b=S.sim.s,A=S.pl[seat],B=S.pl[b],co=S.sim.co,rl=S.phase==='over'?0:Math.max(0,S.rounds-S.round+(S.phase==='winter'||S.phase==='start'?0:1));
+  if(S.over)return A.inf-B.inf+(S.over.winner===b?-6:6);
+  const mine=A.inf+sum(A.ks.filter(x=>x).map(x=>kcv(x.kc)))*0.12*rl+(5-A.site.length)*0.35*rl+A.lore*0.25+A.hs*0.1*rl+(A.supp.b*0.25+keepSum(S,seat)*0.05)*Math.min(1,rl)+0.35*rl*Math.min(4,TB.votes(S,seat,'oaths'))+0.3*rl*Math.min(4,TB.votes(S,seat,'secrets'))+0.5*Math.min(1,rl)*TB.votes(S,seat,'relics');
+  const its=B.inf+rl*(0.45*co.relics+0.42*Math.min(6,co.secrets)+0.3*Math.min(5,co.oaths))+B.lore*0.3+B.supp.b*0.25*Math.min(1,rl)+0.5*rl*B.ks.filter(x=>x).length+(S.fav.h===b?0.7*rl:0);
+  return mine-its}
+function keepSum(S,seat){const P=S.pl[seat];return sum(P.hand.concat(P.deck,P.disc).map(id=>cd(S,id).s))}
+// Every sensible answer is played to the end of the Round in worlds that fit what the seat sees (the Bramble's card backs, its open Will card); the best average wins.
+// opts.samples = worlds, else as many as fit in AI.soloMs. The answer is kept while the question stands: the hint asks more than once.
+const soloKept=new WeakMap();
+function soloChoose(G,seat,opts){const q=G.q,k=q.kind,mv=TB.moves(G,seat);if(mv.length<=1)return mv[0];
+  const key=[G.logN,seat,opts.samples||0].concat(mv.map(m=>m.k)).join('|'),old=soloKept.get(q);if(old&&old.key===key)return mv.find(m=>m.k===old.k);
+  const S=TB.poison(G,seat,mkRng(viewSeed(G,seat,5))),base=policy(S,seat,LV.hard,mkRng(viewSeed(G,seat,1)));if(q.t==='sel')return base;
+  let cs=k==='menu'?mv.filter(m=>m.t!=='act'||m.a==='supp'||scoreAct(S,seat,m,LV.hard)>-1):mv;cs=cs.slice(0,24);if(!cs.includes(base))cs.push(base);
+  const t0=Date.now(),pr=mkRng(viewSeed(G,seat,99)),tot=cs.map(()=>0);
+  for(let i=0;i<40&&(opts.samples?i<opts.samples:!i||Date.now()-t0<AI.soloMs);i++){const W=TB.poison(G,seat,pr),sd=(pr()*1e9)|0;cs.forEach((m,j)=>{tot[j]+=soloPlay(W,seat,m,mkRng(sd))+(m===base?0.2:0)})}
+  const m=cs[tot.indexOf(Math.max(...tot))];soloKept.set(q,{key,k:m.k});return m}
+function soloPlay(W,seat,m,rng){const S=JSON.parse(JSON.stringify(W));S.log=[];const r0=S.round;let n=0;if(!TB.apply(S,m).ok)return -99;
+  while(S.phase!=='over'&&S.round===r0&&n++<600){const p=TB.pending(S);if(!p)break;const x=policy(S,p.seats[0],LV.normal,rng);if(!x||!TB.apply(S,x).ok)return -99}
+  return soloWorth(S,seat)}
 // ---------------------------------------------------------------- public API
 AI.choose=function(G,seat,level,opts){opts=opts||{};level=level||(G.pl[seat].ai)||'normal';const rng=mkRng(viewSeed(G,seat,1));
   const lv=LV[level]||LV.normal;
+  if(G.sim&&(G.np===2||G.sim.mode==='coop')&&!G.pl[seat].ai&&(level==='normal'||level==='hard')&&(opts.samples||AI.soloMs))return soloChoose(G,seat,opts);
   if(level==='easy'&&!LV.easy.rnd){   // Easy plays by the rules and sensibly (no random moves): looser judgement, and a rival far ahead of every human eases off
     const mv=TB.moves(G,seat);if(mv.length<=1)return mv[0];const hum=G.pl.map((p,i)=>i).filter(i=>!G.pl[i].ai||G.pl[i].asHuman);
     const lead=hum.length?G.pl[seat].inf-Math.max.apply(null,hum.map(i=>G.pl[i].inf)):0;const e=LV.easy;
@@ -8467,6 +8523,7 @@ AI.choose=function(G,seat,level,opts){opts=opts||{};level=level||(G.pl[seat].ai)
   if(level==='hard')return hardChoose(G,seat,rng,opts.budget||AI.budgetMs,opts.samples);
   const S=TB.poison(G,seat,mkRng(viewSeed(G,seat,5)));return policy(S,seat,lv,rng)};
 AI.budgetMs=200;
+AI.soloMs=typeof document==='undefined'?0:150;   // in Node (tests that play hundreds of games) the plain heuristics answer unless samples are asked for
 AI.step=function(G,opts){opts=opts||{};const p=TB.pending(G);if(!p)return {moved:0,waiting:[]};const waiting=[];let moved=0;
   for(const s of p.seats.slice()){const q=TB.pending(G);if(!q||!q.seats.includes(s))continue;const ai=G.pl[s].ai;if(!ai||(opts.humans&&opts.humans.includes(s))){waiting.push(s);continue}
     const m=AI.choose(G,s,ai,opts);if(!m)throw new Error('AI found no move for seat '+s+' in '+q.kind);const r=TB.apply(G,m);if(!r.ok)throw new Error('AI made an illegal move ('+q.kind+' '+m.k+'): '+r.err+(r.stack?'\n'+r.stack:''));moved++}
@@ -8476,6 +8533,16 @@ AI.run=function(G,opts){opts=opts||{};let n=0;const max=opts.maxSteps||20000;
   return {steps:n,waiting:[],over:G.phase==='over'}};
 })(typeof globalThis!=="undefined"?globalThis:this);
 if(typeof module!=="undefined")module.exports=TB;
+
+</script>
+<script>
+// Sensible trade at the Long Table. Easy answers many questions at random in rounds 1 and 2, and what to put on the table was one of them,
+// so a rival gave away everything or asked for everything. Questions of the Long Table are always answered by judgement (Normal).
+(function(g){const TB=g.TB;if(!TB||!TB.AI)return;
+const KINDS=['table','tablePartner','give','want','deal','dealHand','promise','promiseLoc','promisePay','alliance','acquireX','allyWin','allyOk'];
+const choose=TB.AI.choose;
+TB.AI.choose=function(G,seat,level,opts){level=level||G.pl[seat].ai||'normal';if(level==='easy'&&G.q&&KINDS.includes(G.q.kind))level='normal';return choose.call(this,G,seat,level,opts)};
+})(typeof globalThis!=="undefined"?globalThis:this);
 
 </script>
 <script>
@@ -10395,26 +10462,26 @@ var TBSTORY={
   // the always-visible line, by decision kind (<= 2 short lines)
   // what this move wins me and what the rival threatens: never the best move itself (the bulb gives advice when asked)
   ask:{bid:()=>'Pick a card to bid in secret.\nThe highest bid takes a road card first.',
-    bidRes:'Take a road card, or keep your card.\nA road card works for you every round.',
+    bidRes:'Take a road card, or keep your card.\nYour bid card stays under it.',
     edict:'Set every rival bid to 0 with Royal Audit?',
     herald:()=>'Place your Herald on a lit place.\n+1 if you win there. '+tbThreat(),
-    place:()=>'Pick a card to hide in a region.\n'+(tbThreat()||'One per region. The highest total wins.'),
+    place:()=>{const rs=[...new Set(TB.moves(G,vs()).filter(m=>m.r!=null).map(m=>m.r))];return 'Pick a card '+(rs.length===1?'for '+REG[rs[0]].replace(/^The /,'')+'.':'to hide in a region.')+'\n'+(tbThreat()||'One per region. The highest total wins.')},
     clashOrder:()=>'Tap the region that fights '+['first','second','last'][Math.min(2,(UI.ord||[]).length)]+'.\n'+tbThreat(),
-    location:()=>'You won: claim a lit place.\n'+[0,1].map(i=>G.clash?G.clash.r*2+i:-1).filter(l=>l>=0).map(l=>LOCN[LK(l)]+' +'+tbPays(vs(),l)).join(', ')+'.',
+    location:()=>'You won: claim a place.\n'+[0,1].map(i=>G.clash?G.clash.r*2+i:-1).filter(l=>l>=0).map(l=>LOCN[LK(l)]+' +'+tbPays(vs(),l)+' '+PLACE_WORDS[LK(l)]).join(', ')+'.',
     castle:'Put a card into a Council, or skip.\nGift of Bell Tower: a card with votes.',
     wilderness:'Send a card away for Lore, or skip.\nGift of Standing Stones.',
     shrine:'Put used cards under your deck, or skip.\nGift of Wishing Well.',
-    ossuary:'Take used cards back, or skip.\nGift of Ash Heap.',
+    ossuary:'Throw away hand cards, or skip.\nThey go to your used pile.',
     siteBuy:()=>'Buy a stronger card, or keep your Lore.\nYou have '+G.pl[vs()].lore+' Lore.',
     occupier:'Pick a weak card to give up.\nIt lies under your new road card.',
     applause:'Pick your turn slot.',
     discardPick:'Tap a card to discard.',
     menu:'Use a power now, or go on.',
-    menuSpring:()=>'Send Supporters to a region, or go on.\nEach adds +1. '+tbThreat(),
+    menuSpring:()=>'Send Supporters to a region, or go on.\nEach adds +1, then is lost. '+tbThreat(),
     menuDay:()=>'Use a power, or count the Clash.\n'+TBSTORY.ask.dayScore(),
-    dayScore:()=>{const P=preview(),m=vs();if(!P||P.tot[m]==null)return '';const o=Math.max(0,...Object.keys(P.tot).filter(s=>+s!==m).map(s=>P.tot[s])),w=tbBest(m,P.r);
-      return (P.tot[m]>o?'You lead '+P.tot[m]+' to '+o:P.tot[m]===o?'It is level at '+o:'You are behind '+P.tot[m]+' to '+o)+'. A win pays +'+w+'.'},
-    menuAutumn:'Tap a lit card, or end the round.\nIt can still earn Lore or votes.',
+    dayScore:()=>{const P=preview(),m=vs();if(!P||P.tot[m]==null)return '';const mate=(P.pairs||[]).find(p=>p.includes(m))||[m],o=Math.max(0,...Object.keys(P.tot).filter(s=>!mate.includes(+s)).map(s=>P.tot[s])),w=tbBest(m,P.r);
+      return (mate.length>1?'With your ally: ':'')+(P.tot[m]>o?'You lead '+P.tot[m]+' to '+o:P.tot[m]===o?'It is level at '+o:'You are behind '+P.tot[m]+' to '+o)+'. A win pays +'+w+'.'},
+    menuAutumn:()=>taught('lore')||taught('govern')?'Tap a lit card, or end the round.\nIt can still earn Lore or votes.':visibleActs(TB.moves(G,vs())).some(m=>m.t==='act')?'Use a power, or end the round.':'Nothing to do yet.\nEnd the round.',
     menuAutumnCard:'Choose what this card does.'},
   // Kingdom Cards: what each one does, in one short line (the full text is one tap away)
   kc:{1:'Lore from played cards',2:'In a Council: +1',3:'Followers: 1-2 votes',4:'Saves hand size, once',5:'+5 to your bids',6:'Burn a Tactic: 3 Lore',7:'A free card of yours',8:'1-Lore cards: +1 Lore',9:'+3 to steal a card',10:'Votes from one region',11:'Claims there pay you +1',12:'Pathfinders pay +1',13:'No Lore: +1 Influence',14:'Take a used card',15:'Favour without disc',16:'Votes for hand size +1',17:'Hand size +1',18:'Council cards return',19:'New hands for anyone',20:'Take a laid card back',21:'Send equal cards home',22:'Move your Supporters',23:'Peek, then swap yours',24:'Push out Council cards',25:'Swap for a lost card',26:'Trade for 2 road cards',27:'You set the turn order',28:'Borrow a rival\u2019s Favour',29:'Copy any lost card',30:'Move any Heralds, once',31:'Lost cards come back',32:'Take a played card',33:'Removed cards return',34:'See 2 more cards',35:'Heirs remove cards',36:'A Follower comes back',37:'Engines stay on map',38:'Big card wins a place',39:'Your Heir can move',40:'Swap in a laid card',41:'Your Heir stays on',42:'2 Supporters return',43:'Halve rivals once',44:'Leave a lost Clash',45:'Add a hidden card',46:'+5 in one Clash, once',47:'One region: no powers',48:'A Tactic works again',49:'Rival cards lose powers',50:'One card removes all',51:'Survive one Clash'},
@@ -10523,7 +10590,7 @@ function cardLine(id){return cardLineI(cinfo(id))}
 const SAY_N={'Salt Chancellor':"Steal with it: the occupier counts 0.",'Reed Herald':"Steal with it: the occupier counts 0.",'Guild Firebrand':"Steal with it: the occupier counts 0.",'Synod Inquisitor':"Steal with it: the occupier counts 0.",'Shifting Bench':'In Autumn, it moves to another Council.','Salt Exchange':'Your cards without Votes count 1 Vote.','Ferry Network':'Your Traders can change region by day.','Stilt Village':'Your lost cards go to Discard instead.','Blast Charge':'At night, it removes rival Heirs and Captains.','Secret Foundry':'You can hold one more Kingdom Card.','Guild Ledger':'Each road card you take adds 1 Vote.','Keeper of Seals':'In Autumn, it seals a Council for 1 Vote.','Relic Theft':'By day, it burns a lost card for its powers.','Vow of Smallness':'Here the lowest total above 0 wins.','Hidden Cloister':'Spend a seal to give a card Ambush.'};
 const SAY_C={ambush:'By day, it adds a hidden card to this fight.',retreat:'By day, it takes your cards here back to hand.',ambret:'By day, add a hidden card or take yours back.',flank:'By day, it moves to a region still to fight.',deploy:'In Autumn, place it face-up beside a region.',deadly:'At night, it removes every rival card here.'};
 function cardSay(id){const i=cinfo(id);if(Object.prototype.hasOwnProperty.call(SAY_N,i.name))return SAY_N[i.name];
-  const c=(i.commands||[])[0];const P=(i.cmp||{})[c]||{};
+  const c=taught('cmd')?(i.commands||[])[0]:undefined;const P=(i.cmp||{})[c]||{};
   if(c==='rally'){if(P.self)return 'In Autumn, it comes back to your hand.';const N=P.x||1;return N===1?'In Autumn, take back one of your cards.':'In Autumn, take back up to '+N+' of your cards.'}
   if(c&&Object.prototype.hasOwnProperty.call(SAY_C,c))return SAY_C[c];
   if((i.traits||[]).includes('inv'))return 'Nothing can remove it. It fights with its Strength.';
@@ -10557,7 +10624,7 @@ function hookEngine(){const I=TB.internal;if(!I||!I.AG||I.__hooked)return;I.__ho
     EV.cur.cardsF={};for(const s in EV.cur.cards)EV.cur.cardsF[s]=EV.cur.cards[s].slice();
     const ci=G.clash.cards;for(const s in ci)EV.cur.cardsF[s]=ci[s].slice();
     EV.cur.str={};for(const s in EV.cur.cardsF)EV.cur.str[s]=EV.cur.cardsF[s].map(id=>cinfo(id).strength);
-    EV.cur.brk=c.brk?JSON.parse(JSON.stringify(c.brk)):null;EV.cur.elims=logSince(EV.cur.log0).filter(e=>e.m&&(e.m.k==='elim'||e.m.k==='inv')).map(e=>({t:e.t,k:e.m.k,ids:e.m.ids.slice(),by:(e.m.by||[]).slice()}));
+    EV.cur.brk=c.brk?JSON.parse(JSON.stringify(c.brk)):null;EV.cur.elims=logSince(EV.cur.log0).filter(e=>e.m&&(e.m.k==='elim'||e.m.k==='inv')).map(e=>({t:e.t,k:e.m.k,ids:e.m.ids.slice(),by:(e.m.by||[]).slice(),why:e.m.why}));
     EV.cur.dead={};for(const e of EV.cur.elims)if(e.k==='elim')for(const id of e.ids){const o=(id/100)|0;(EV.cur.dead[o]=EV.cur.dead[o]||[]).push(id)}
     flush()});  // the result card comes right after the tally, before the winner is asked to claim a location
   wrap('regionDone',()=>{flush()});
@@ -10783,7 +10850,7 @@ function drawOverlay(){const ov=MAP.ov,m=MAP.m;if(!ov||!m)return;const V=UI.V,f=
     if(LK(l)===2&&V.fav.h<0&&taught('favour'))f.push('<g transform="translate('+(p.x+54)+' '+(p.y-36)+') scale(3.2)"><circle r="10.5" fill="#7c1b2c" stroke="#fff3c4" stroke-width="1.4"/><path d="M0 -7.5 L2.1 -2.2 7.5 -2.2 3.2 1.4 4.8 6.6 0 3.4 -4.8 6.6 -3.2 1.4 -7.5 -2.2 -2.1 -2.2Z" fill="#ffd86a"/></g>');
     const kl=V.loc[l].kc.length;if(kl)f.push('<g transform="translate('+(p.x+side*52)+' '+(p.y+26)+')"><rect x="-22" y="-24" width="44" height="48" rx="7" fill="#f0dfb2" stroke="#4a3208" stroke-width="4"/><text y="'+Math.round(fs*.36)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#3a1a0c" font-family="'+F+'">K</text></g>');
     const w=LOCN[LK(l)].split(' '),lines=w.length>1?[w[0],w.slice(1).join(' ')]:w;
-    f.push('<g class="locname">'+lines.map((t,i)=>'<text x="'+p.x+'" y="'+Math.round(p.y+58-(fs-36)*.6+fs*.76+i*fs*.92)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+fs+'" fill="#3a1a0c"'+(t.length*fs*.7>174?' textLength="174" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(t)+'</text>').join('')+'</g>')}   // a long name is set narrower: it stays on its region and clear of the pawns
+    f.push('<g class="locname">'+lines.map((t,i)=>'<text x="'+p.x+'" y="'+Math.round(p.y+58-(fs-36)*.6+fs*.76+i*fs*.92)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+Math.min(fs,Math.floor(180/(Math.max(...lines.map(x=>x.length))*.66)))+'" fill="#3a1a0c">'+esc(t)+'</text>').join('')+'</g>')}   // a long name is set narrower: it stays on its region and clear of the pawns
   // fight order: a flag beside the region's name
   for(let r=0;r<3;r++){let ci=V.cord?V.cord.indexOf(r):-1;const oi=(UI.ord||[]).indexOf(r);if(oi>=0&&G.q&&G.q.kind==='clashOrder')ci=oi;
     if(ci>=0){const done=V.reg[r].done,cur=V.clash&&V.clash.r===r;
@@ -10800,7 +10867,7 @@ function drawOverlay(){const ov=MAP.ov,m=MAP.m;if(!ov||!m)return;const V=UI.V,f=
   {const K=rivalMarks(),ring=(x,y,w,h,s,rx)=>{for(const [c,k] of [[fcol(s),9],['#fff3c4',16]])f.unshift('<rect class="tb-mark" pointer-events="none" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="none" stroke="'+c+'" stroke-width="'+k+'"/>')};
     for(const [l,s] of K.loc){const p=m.locPos(LOCID[l]);ring(p.x-52,p.y-52,104,104,s,52)}
     for(const [r,s] of K.slot){const w=slotW()*CARDH/slotH();ring(Math.round(seatX(s)-w/2-9),cardY(r)-9,Math.round(w+18),CARDH+18,s,14)}}
-  ov.innerHTML=f.join('');supFly();evMark()}
+  ov.innerHTML=f.join('');supFly();evMark();if(window.TB3K)TB3K.sync()}
 // Supporters walk from their owner's mat to the region
 function supFly(){const now={},V=UI.V;for(let r=0;r<3;r++)for(let s=0;s<G.np;s++)now[r+'|'+s]=V.pl[s].supp.r[r]+V.pl[s].supp.x[r];const was=MAP.supPrev;MAP.supPrev=now;if(!was||!ANIM||UI.noAnim||typeof flyEl!=='function')return;
   for(const k in now)if(now[k]>(was[k]||0)){const [r,s]=k.split('|').map(Number),from=typeof seatEl==='function'&&seatEl(s);if(!from)continue;const f=from.getBoundingClientRect(),p=mapToClient(seatX(s)+(G.np>2?48:80),cardY(r)+66);flyEl(pawnSVG(fcol(s),now[k]-(was[k]||0),36),{left:f.left+f.width/2-18,top:f.top+f.height/2-18,width:36,height:36},{left:p.x-18,top:p.y-18,width:36,height:36},{ms:900})}}
@@ -10812,7 +10879,7 @@ function setHl(ids,regs,rec){MAP.hl=ids||[];MAP.hlR=regs||[];MAP.rec=rec||{};app
 function applyHl(){const m=MAP.m;if(!m)return;const sel=null;m.highlight(MAP.hl.map(l=>LOCID[l]));m.select(sel);
   for(let l=0;l<6;l++){const g=m.locEl(LOCID[l]);if(g){const on=MAP.hl.includes(l);g.classList.toggle('glow',on);g.classList.toggle('rec',on&&MAP.rec.loc===l)}}
   if(MAP.pan)MAP.pan.querySelectorAll('[data-reg]').forEach(g=>{const r=+g.getAttribute('data-reg');const on=(MAP.hlR||[]).includes(r);g.classList.toggle('rglow',on);g.classList.toggle('rrec',on&&MAP.rec.reg===r)});
-  drawSelName()}
+  drawSelName();if(window.TB3K)TB3K.sync()}
 function drawSelName(){}
 // brief flourish when the region's cards are flipped (kit reveal on the region's slots)
 function mapReveal(ev){if(!MAP.m||!ANIM)return Promise.resolve();const a=LOCID[2*ev.r];const ents=ev.parts.filter(s=>ev.cardsF&&ev.cardsF[s]&&ev.cardsF[s].length).map(s=>{const ids=ev.cardsF[s];let tot=0;for(const id of ids)tot+=TB.cardInfo(G,id).strength;return {seat:s,value:tot,winner:ev.winner===s}});
@@ -10820,9 +10887,9 @@ function mapReveal(ev){if(!MAP.m||!ANIM)return Promise.resolve();const a=LOCID[2
 function mapResetReveal(r){try{MAP.m&&MAP.m.resetReveal(LOCID[2*r])}catch(e){}MAP.slotDirty=true}
 // strength chips per region: what you know of each side (your hidden cards, revealed cards, Supporters; a rival's hidden card is "?"),
 // the live preview during a Clash, and the final totals (crown = winner) once it is fought
-function regionChips(f){if(!G||!UI.V||G.phase==='setup')return;const V=UI.V,me=vs();const live=G.clash&&['day','night','tally'].includes(G.step)?preview(V):null;
+function regionChips(f){MAP.pills=[[],[],[]];if(!G||!UI.V||G.phase==='setup')return;const V=UI.V,me=vs();const live=G.clash&&['day','night','tally'].includes(G.step)?preview(V):null;
   for(let r=0;r<3;r++){const R=V.reg[r];const res=UI.clashRes[r];const anySup=V.pl.some(p=>p.supp.r[r]);if(!R.down.length&&!R.up.length&&!anySup&&!res)continue;if(R.done&&!res&&!flipNow(r))continue;
-    const seats=youFirst(V.pl.map(p=>p.seat));const pills=[];
+    const seats=youFirst(V.pl.map(p=>p.seat));const pills=MAP.pills[r]=[];
     const fv=flipNow(r);
     for(const s of seats){let txt,win=false;
       if(fv){if(fv[s])txt=String(fv[s].reduce((a,b)=>a+b,0)+V.pl[s].supp.r[r]);else continue}else
@@ -10842,6 +10909,9 @@ function renderCouncils(){const el=$('#cstrip');if(!el)return;const V=UI.V;if(!V
   const n=DD.COUNCILS.reduce((a,c)=>a+V.council[c].length,0);const all='<button class="cs-c cs-f" data-a="road4" aria-label="Councils and Favour"><b>Councils</b><span>'+(n?n+(n>1?' cards':' card'):'empty')+'</span></button>';
   let tac='';if(me>=0){const P=V.pl[me];const left=P.tac.filter(t=>!t.ex&&!t.burn).length;tac='<button class="cs-c cs-t" data-a="rival" data-s="'+me+'" aria-label="Your Tactics"><b>Tactics</b><span>'+left+' left</span></button>'}
   const h=(taught('council')?all:'')+(taught('tactic')?tac:'');if(el._h!==h){el._h=h;el.innerHTML=h}}
+// ?look=3d: the kingdom as a landscape (kingdom3d.js, a trial, off by default). One extra file, fetched only then; no WebGL, no file: this map stays
+(function(){if(new URLSearchParams(location.search).get('look')!=='3d')return;try{const g=document.createElement('canvas').getContext('webgl2');if(!g)return;const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(e){return}
+  addEventListener('load',()=>{const s=document.createElement('script');s.src='models/kingdom3d.js?v=f66c07de';s.async=true;document.head.appendChild(s)})})();
 // ===================== part 3: the dock (round roadmap, the one decision to make now) =====================
 const ROAD=['Bids','Heralds','Cards','Spring','Clashes','Autumn','Winter'];
 function roadIdx(){const st=G.step,ph=G.phase;if(ph==='over')return 6;if(ph==='winter')return 6;
@@ -11337,7 +11407,7 @@ function overHTML(){const o=G.over;const rk=o.ranking;const win=o.winner;const m
   const crown=UI.lowGfx?'':'<div class="crownrow" aria-hidden="true"><img class="crown3" src="models/crown'+(innerWidth<700?'@512':'')+'.webp" alt="" draggable="false" decoding="async" onerror="this.parentNode.remove()"></div>';
   const por=s=>'<img class="ovp" src="media/'+(TB_LEAD[FK[G.pl[s].fac]]||'camp-ysolde')+'.webp" alt="" draggable="false" onerror="this.style.visibility=\'hidden\'">';
   const card='<div class="ovcard">'+endImg+'<div class="ovwin" style="--fc:'+fcol(win)+'">'+crown+por(win)+'</div></div>';
-  const body=card+'<h3>'+head+'</h3><p class="sub">'+esc(DD.FNAME[G.pl[win].fac])+' ends with <b>'+G.pl[win].inf+'</b> Influence'+(o.tieBreak?'. Tie broken by '+(o.tieBreak==='favour'?'the Kingdom\'s Favour':'turn order'):'')+'.</p>'+(solo?soloEnd(solo):md==='coop'&&!o.coop.won?'<div class="soloend"><p>Everybody had to end ahead of it.</p></div>':'')+'<ol class="rank pic">'+rk.map((s,i)=>'<li style="--fc:'+fcol(s)+'"'+(s===win?' class="w"':'')+'>'+por(s)+'<b>'+esc(nmS(s))+'</b><span class="rn">'+G.pl[s].inf+'</span>'+(o.bonus&&o.bonus[s]?'<small>+'+o.bonus[s]+' from the emptied Site of Power</small>':'')+'</li>').join('')+'</ol>'+(typeof overBreakdown==='function'?'<details class="ovwhy"><summary>Where the Influence came from</summary>'+overBreakdown()+'</details>':'');
+  const body=card+'<h3>'+head+'</h3><p class="sub">'+esc(DD.FNAME[G.pl[win].fac])+' ends with <b>'+G.pl[win].inf+'</b> Influence'+(o.tieBreak?'. Tie broken by '+(o.tieBreak==='favour'?'the Kingdom\'s Favour':'turn order'):'')+'.</p>'+(solo?soloEnd(solo):md==='coop'&&!o.coop.won?'<div class="soloend"><p>Everybody had to end ahead of it.</p></div>':'')+'<ol class="rank pic">'+rk.map((s,i)=>'<li style="--fc:'+fcol(s)+'"'+(s===win?' class="w"':'')+'>'+por(s)+'<b>'+esc(nmS(s))+'</b><span class="rn">'+G.pl[s].inf+'</span>'+(o.bonus&&o.bonus[s]?'<small>+'+o.bonus[s]+' from the emptied Site of Power</small>':'')+'</li>').join('')+'</ol>'+(typeof overTip==='function'?overTip():'')+(typeof overBreakdown==='function'?'<details class="ovwhy" ontoggle="if(this.open)this.scrollIntoView({block:&#39;start&#39;})"><summary>Where the Influence came from</summary>'+overBreakdown()+'</details>':'');
   const foot=NET.on?(isHost()?'<button class="btn pri" data-a="again">Play again</button><button class="btn" data-a="netopen">Lobby</button>':'<button class="btn" data-a="netleave">Leave</button>'):'<button class="btn pri" data-a="again">Play again</button><button class="btn" data-a="menu">Main menu</button>';
   const gnote=typeof isGuided==='function'&&isGuided()?'<p class="coach">'+gloss('You have played a whole game. Next time, try a full game from Play. Choose the faction whose story you like. Pick 3 players, 5 rounds. Suggestions show in rounds 1 and 2. After that, tap Suggest a move when you want one.')+'</p>':'';
   return cdWrap('cd-over',body+gnote+(NET.on&&!isHost()?'<p class="sub">The host can start another game.</p>':''),foot)}
@@ -11708,7 +11778,7 @@ function coachFor(s,mv,rm){UI._coachShown=null;if(!isGuided()||!G.q||UI.cfg.tuto
     if(q.t==='menu'&&menuPhase(q)==='Day')return {title:STEPN(6,'The Clash in '+(G.clash?REG[G.clash.r]:'a region')),pulse:1,noRec:1,text:'The cards are face up: the box shows each side\'s Strength. Later you can use Day powers here. For now, tap Done and the Clash is fought.'};
     if(k==='location')return {title:'You won: claim a location',pulse:1,noRec:1,text:'Pick one of the region\'s two locations.'+(rm?' '+whyFor(s,rm):'')};
     if(k==='tie')return {title:'A tie!',pulse:1,text:'Both sides have the same total. Each of you may add one more hidden card, or pass. If nobody adds one, nobody wins here.'};
-    if(BONUSK.includes(k))return {title:'Location bonus: '+(QNAME[k]||'a bonus'),pulse:1,noRec:1,text:({castle:'The Bell Tower lets you put a card into a Council. Councils come in round 3: skip it for now.',wilderness:'Standing Stones lets you send a card on a Journey for Lore. Lore comes in round 2: skip it for now.',harvest:'The Market Cross gives you the Kingdom\'s Favour. It is a power for later, and it wins ties. Claim it.',shrine:'Wishing Well lets you put cards at the bottom of your deck. Choose none for now.',ossuary:'You drew cards back from your Discard Pile. You may also discard some: choose none for now.'})[k]}}
+    if(BONUSK.includes(k))return {title:'Location bonus: '+(QNAME[k]||'a bonus'),pulse:1,noRec:1,text:({castle:'The Bell Tower lets you put a card into a Council. Councils come in round 3: skip it for now.',wilderness:'Standing Stones lets you send a card on a Journey for Lore. Lore comes in round 2: skip it for now.',harvest:'The Market Cross gives you the Kingdom\'s Favour. It is a power for later, and it wins ties. Claim it.',shrine:'Wishing Well lets you put cards at the bottom of your deck. Choose none for now.',ossuary:'The Ash Heap may bring used cards back. Now you may throw hand cards away: choose none for now.'})[k]}}
   if(q.t==='menu'){const L=visibleActs(mv).filter(m=>m.t==='act');for(const K of ['cmd','lore','tactic','favour','govern','council','kc']){if(UI.coachDone['new_'+K])continue;if(L.some(m=>actKind(m.a)===K)){UI._coachShown='new_'+K;return {title:'New: '+NEWK[K][0],text:NEWK[K][1]}}}}
   if(k==='siteBuy'&&!UI.coachDone.new_site){UI._coachShown='new_site';return {title:'New: spend Lore',text:'Lore buys your Site of Power cards. A card with a Strength goes to your hand. An HQ card is a permanent power in front of you. Keep the Lore if nothing fits yet.'}}
   return null}
@@ -11719,6 +11789,11 @@ function coachEvent(ev){return '';if(!isGuided())return '';UI.coachDone=UI.coach
   return ''}
 // guided: a "New: ..." line counts as read once you act on that screen
 (function(){const o=humanMove;humanMove=function(k){if(G)UI.nowMark=G.logN;const sh=UI._coachShown;const r=o(k);if(r&&sh&&UI.coachDone)UI.coachDone[sh]=1;return r}})();
+// end screen: one thing to do better, read from my own score: where the winner earned most that I did not
+function overTip(){const me=vs();if(!G.infl||!G.over||me<0||G.over.winner===me)return '';const mine=G.infl[me]||{},his=G.infl[G.over.winner]||{};
+  const gap=Object.keys(his).map(k=>[k,his[k]-(mine[k]||0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1])[0];if(!gap)return '';
+  const how=gap[0]==='Herald Reward'?'put your Herald where your strongest cards fight':LOCN.includes(gap[0])?'win the region with '+gap[0]:'watch for '+gap[0];
+  return '<p class="sub ovtip"><b>Next time:</b> '+esc(how)+'. It gave the winner '+gap[1]+' more Influence than you.</p>'}
 // end screen: where the Influence came from (from the engine's own counters; a client without them shows nothing)
 function overBreakdown(){if(!G.infl)return '';const rows=youFirst(G.pl.map(p=>p.seat)).map(s=>{const L=G.infl[s]||{};const parts=Object.keys(L).map(k=>[k,L[k]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
   return '<li style="--fc:'+fcol(s)+'"><b>'+esc(s===vs()?'You':sideName(s))+'</b><span>'+(parts.length?parts.map(x=>gloss(x[0])+' '+(x[1]>0?'+':'−')+Math.abs(x[1])).join(', '):'nothing')+'</span><em>= '+G.pl[s].inf+'</em></li>'}).join('');
@@ -11821,7 +11896,7 @@ function soloSurprise(){const N=[];for(let i=1;i<=30;i++)N.push(i);for(let i=N.l
 // 2 or 3 players: the Bramble may sit down too, as one more rival or as the enemy of all (kept on this device)
 // ---- the first expansion: one switch for each part, all on from the first visit; the choice is kept on this device (tb_x2; the old tb_x1 had them off)
 const XDONE=['night','strange','ferry','beasts','market','light','table'];
-function xWant(){try{const v=localStorage.getItem('tb_x2');return v==null?XDONE.slice():v.split(',').filter(p=>XDONE.includes(p))}catch(e){return XDONE.slice()}}
+function xWant(){try{const v=localStorage.getItem('tb_x2');return v==null?(newcomer()?[]:XDONE.slice()):v.split(',').filter(p=>XDONE.includes(p))}catch(e){return XDONE.slice()}}
 function xSet(L){try{localStorage.setItem('tb_x2',L.join())}catch(e){}}
 const xCan=p=>p!=='table'||sv.np>2&&joinMode()==='off';   // the Long Table needs 3 or 4 players and no Bramble; its switch keeps what the player chose
 function xOn(){return xWant().filter(xCan)}
@@ -11890,7 +11965,8 @@ function auditLine(s){const me=vs();return (s===me?'You play':sideName(s)+' play
 function bidNote(){const me=vs();if(me<0||!G||!G.bidRev||!G.bstr)return null;const b=G.pl[me].bid;if(b==null||b<0)return null;const pr=cinfo(b).strength,v=G.bstr[me];return v==null||v<0||v===pr?null:{pr,v,why:v>pr?'Towers':'Audit'}}
 // cards turned up for a Clash: one caption with every side's card and its number
 function flipItem(l0){const L=G.log.filter(e=>e.i>l0&&/ reveals .*\(\d+\)/.test(e.t)&&!/reveals their hand/.test(e.t));if(!L.length||!G.clash)return null;const me=vs(),nums=e=>(e.t.match(/\((\d+)\)/g)||[]).map(x=>+x.slice(1,-1)),vals={};for(const e of L)vals[e.s]=nums(e);
-  return {t:'news',at:L[0].i,s:null,lab:'Flip',flip:1,vals,text:(L.length<3?REG[G.clash.r].replace(/^The /,'')+': ':'')+L.sort((a,b)=>(b.s===me)-(a.s===me)).map(e=>(e.s===me?(L.length<3?'you ':'You '):sideName(e.s)+' ')+nums(e).join('+')).join(', ')+'.',k:'flip',big:false,keep:true,mine:true,m:{k:'flip',r:G.clash.r}}}
+  const r=G.clash.r,sup=s=>G.pl[s].supp.r[r]*(G.rm.masonry.includes(s)?2:1),sum=e=>nums(e).reduce((a,b)=>a+b,0)+sup(e.s),how=e=>sup(e.s)?' ('+nums(e).join('+')+' and '+sup(e.s)+' from Supporters)':nums(e).length>1?' ('+nums(e).join('+')+')':'';
+  return {t:'news',at:L[0].i,s:null,lab:'Flip',flip:1,vals,text:REG[r].replace(/^The /,'')+': '+L.sort((a,b)=>(b.s===me)-(a.s===me)).map(e=>(e.s===me?'you ':sideName(e.s)+' ')+sum(e)+(L.length<3?how(e):'')).join(', ')+'.',k:'flip',big:false,keep:true,mine:true,m:{k:'flip',r:G.clash.r}}}
 function newsItem(e,human,me){const t=e.t,m=e.m||{};
   if(/^(Strength in |Clash [IV]+: |The Thornbound Throne begins|Round \d+ of \d+ begins)/.test(t)||/ reveals /.test(t)||/ bids .*\(Strength/.test(t)||/ wins the Clash in |^Tie in /.test(t))return null;   // the flip and the Clash itself tell these
   if(m.k==='rm'&&m.why==='Winter'||m.k==='supp')return null;            // listed on the end-of-round card
@@ -11964,15 +12040,15 @@ function sideName(s){return shortName(s).replace(' (you)','')}
 function youFirst(parts){const me=vs();return parts.slice().sort((a,b)=>(b===me)-(a===me))}
 function scoreLine(P){if(!P)return '';return youFirst(Object.keys(P.tot).map(Number)).map(s=>esc(s===vs()?'You':sideName(s))+' <b>'+P.tot[s]+'</b>').join(' · ')}
 function previewHTML(P,title){if(!P)return '';const me=vs();let h='<div class="pv" aria-label="Clash preview">'+(title===''?'':'<p class="pv-t">'+esc(title||('Clash in '+REG[P.r]))+(P.skip?' (no Day or Night steps here)':'')+'</p>');
-  h+='<div class="pv-g'+(Object.keys(P.tot).length>2?' stack':'')+'">'+youFirst(Object.keys(P.tot).map(Number)).map(s=>'<div class="pv-s'+(P.win.length===1&&P.win[0]===s?' win':'')+'" style="--fc:'+fcol(s)+'"><b>'+esc(s===me?'You':sideName(s))+'</b><ul>'+(P.brk[s]||[]).map(x=>'<li><span>'+gloss(x.l)+'</span><i>'+(x.n<0?'−'+(-x.n):(x.n>0?'+':'')+x.n)+'</i></li>').join('')+
+  h+='<div class="pv-g'+(Object.keys(P.tot).length>2?' stack':'')+'">'+youFirst(Object.keys(P.tot).map(Number)).map(s=>'<div class="pv-s'+((P.win.length===1||P.ally)&&P.win.includes(s)?' win':'')+'" style="--fc:'+fcol(s)+'"><b>'+esc(s===me?'You':sideName(s))+'</b><ul>'+(P.brk[s]||[]).map(x=>'<li><span>'+gloss(x.l)+'</span><i>'+(x.n<0?'−'+(-x.n):(x.n>0?'+':'')+x.n)+'</i></li>').join('')+
     P.dead.filter(d=>ownerOf(d.id)===s).map(d=>'<li class="dead"><span>'+esc(TB.cardName(G,d.id))+'</span><small class="dn">dies at Night</small><i>'+TB.cardInfo(G,d.id).strength+'</i></li>').join('')+'</ul><p class="pv-tot">= '+P.tot[s]+'</p></div>').join('')+'</div>';
   for(const d of P.dead)h+='<p class="pv-n warn">'+ico('eye')+'<span>At Night: '+gloss(plain(d.t))+'.</span></p>';
   for(const d of P.saved)h+='<p class="pv-n">'+ico('eye')+'<span>'+gloss(plain(TB.cardName(G,d.id)+' is Invulnerable: it survives the Night'))+'.</span></p>';
   if(P.hidden)h+='<p class="pv-n">'+P.hidden+' face-down card'+(P.hidden>1?'s':'')+' added by Ambush will be revealed before the Night.</p>';
   if(P.watcher)h+='<p class="pv-n">'+gloss('A Vow of Smallness is in this Clash. The lowest Strength above 0 wins.')+'</p>';
-  const w=P.win;h+='<p class="pv-r">'+(w.length>1?'As it stands: a tie.':w[0]===me?'As it stands: <b>you win</b> this Clash.':'As it stands: <b>'+esc(sideName(w[0]))+'</b> wins this Clash.')+(G.q&&G.q.t==='menu'?' Rivals may still act.':'')+'</p>';
+  const w=P.win;h+='<p class="pv-r">'+(P.ally?'As it stands: <b>'+esc(P.ally.map(s=>s===me?'you':sideName(s)).join(' and '))+'</b> win together with '+P.tot[w[0]]+'.':w.length>1?'As it stands: a tie.':w[0]===me?'As it stands: <b>you win</b> this Clash.':'As it stands: <b>'+esc(sideName(w[0]))+'</b> wins this Clash.')+(G.q&&G.q.t==='menu'?' Rivals may still act.':'')+'</p>';
   return h+'</div>'}
-function outcome(P,me){if(!P)return 0;return P.win.length===1?(P.win[0]===me?2:0):(P.win.includes(me)?1:0)}
+function outcome(P,me){if(!P)return 0;if(P.ally&&P.ally.includes(me))return 2;return P.win.length===1?(P.win[0]===me?2:0):(P.win.includes(me)?1:0)}
 // try one Day move on a copy of my own view: the resulting preview (sub-questions are tried option by option, one level deep)
 function simDay(m){const me=vs();const tryOne=(V,mv)=>{const r=TB.apply(V,Object.assign({},mv,{seat:me}));if(!r.ok)return null;return V};
   let V=JSON.parse(JSON.stringify(UI.V));if(!tryOne(V,m))return null;
@@ -12058,6 +12134,8 @@ function firstCard(){const c=UI.cfg;if(!c||!c.first||c.known||!G||G.over||NET.on
   const me=vs(),a=G.pl[me].inf,o=G.pl[1-me].inf,rv=sideName(1-me),w=a>=o?me:1-me,y=firstWhy(w).replace(/^its Herald$/,w===me?'your Herald':'its Herald'),hi=Math.max(a,o),lo=Math.min(a,o);
   const head=n===1?'Have the most Influence after '+G.rounds+' rounds.':a===o?'It is level at '+a+'.':(w===me?'You lead ':rv+' leads ')+hi+' to '+lo+(y?', most of it from '+y:'')+'.';
   const li=n===1?['You lead the Reedfolk. '+rv+' plays against you.','Win a Clash in a region: its place pays you Influence.','One thing more comes with every round. Play, on the title, has all of it at once.']:x?['New: '+x[1]+'. '+x[3],n===4?'This is the full game now.':'Round '+n+' of '+G.rounds+'. You choose freely.']:['Round '+n+' of '+G.rounds+(n>=G.rounds?', the last one.':'.'),'You choose freely.'];
+  if(n===1)li.push('Sent Supporters do not come back. Votes count in Councils, later. The Order Track is the turn order.');
+  else{const sp=G.pl[me].supp;if(sp.l&&!sp.b)li.push('All your Supporters are lost, so that step is skipped now.')}
   tbCard(head,li,n===1?'Play':'Go on',n<4?'I know this: play with everything':'',()=>{c.known=1;saveGame();renderAll()})}
 function firstDone(){try{localStorage.setItem('tb_first','done')}catch(e){}}
 // ---------------------------------------------------------------- the journey (gx-campaign.js + gx-journey.js; stops: campaign.json, tables: journey-rules.js, map: place.js, people: folk.js)
@@ -12121,7 +12199,7 @@ function bfModel(s,mv,rm){const q=G.q,k=q.kind;const M={s,q,mv,rec:rm,kind:'othe
   else if(k==='herald'||k==='location'||k==='sol21'||k==='beast'||k==='lightMove'||k==='charmPlace'||k==='promiseLoc'){M.kind=k==='herald'||k==='location'?k:'location';M.locs=mv.filter(m=>m.loc!=null).map(m=>m.loc)}   // sol21 (Fair Wind): the Locations glow and a tap on one chooses it
   if(M.kind!=='bid'&&M.kind!=='place'&&M.kind!=='tie'&&M.kind!=='other')M.use=new Set();
   // Autumn on the table: the hand cards that can Govern or Journey glow; tap one for its choices (UI.cfg.oldAutumn = the Powers list only)
-  if(autOn()&&M.kind==='menu'&&menuPhase(q)==='Autumn'){M.aut=true;for(const m of mv)if(m.t==='act'&&(m.a==='govern'||m.a==='journey')&&m.p&&m.p.id!=null)M.use.add(m.p.id);M.powers=M.powers.filter(m=>m.a!=='govern'&&m.a!=='journey')}
+  if(autOn()&&M.kind==='menu'&&menuPhase(q)==='Autumn'){M.aut=true;for(const m of visibleActs(mv))if(m.t==='act'&&(m.a==='govern'||m.a==='journey')&&m.p&&m.p.id!=null)M.use.add(m.p.id);M.powers=M.powers.filter(m=>m.a!=='govern'&&m.a!=='journey')}
   M.regsFor=id=>{const o=[];for(const m of mv){if(m.id!==id)continue;if(k==='place'&&m.r!=null)o.push(m.r);else if(k==='tie'&&G.clash)o.push(G.clash.r)}return [...new Set(o)]};
   M.nextRegs=()=>{const o=UI.ord||[];const set=new Set();for(const m of mv)if(m.order&&o.every((r,i)=>m.order[i]===r)&&m.order.length>o.length)set.add(m.order[o.length]);return [...set]};
   return M}
@@ -12229,15 +12307,17 @@ function bfEvent(c){const ev=c.ev;if(ev.t==='bids')bfBids(c);else if(ev.t==='cla
 function bfBids(c){const ev=c.ev;c.rank=ev.bids.slice().sort((a,b)=>a.str-b.str||ev.order.indexOf(b.seat)-ev.order.indexOf(a.seat)).map(b=>b.seat);c.revN=0;
   const step=()=>{if(UI.card!==c)return;if(c.revN<c.rank.length){c.revN++;if(typeof sfx==='function')sfx('flip');renderRivals();setTimeout(step,ANIM?700/spd():0)}else{c.done=1;if(window.tbPaint)tbPaint();bfAuto(c,1800)}};
   renderBar();renderRivals();setTimeout(step,ANIM?900/spd():0)}
-function clashLine(ev){const me=vs(),w=ev.winner,reg=REG[ev.r];if(w<0)return reg.replace(/^The /,'')+' is tied, '+Math.max(...ev.parts.map(x=>ev.tot[x]))+' each.';
-  const best=Math.max(0,...ev.parts.filter(x=>x!==w).map(x=>ev.tot[x]));return (w===me?'You win ':sideName(w)+' wins ')+reg.replace(/^The /,'')+', '+ev.tot[w]+' to '+best+'.'}
+function clashLine(ev){const me=vs(),w=ev.winner,reg=REG[ev.r],al=(G.x&&G.x.al)||[],mates=s=>al.filter(p=>p.includes(s)).map(p=>p[0]===s?p[1]:p[0]),who=s=>s===me?'you':sideName(s);
+  if(w<0){const top=Math.max(...ev.parts.map(x=>ev.tot[x])),t=ev.parts.filter(x=>ev.tot[x]===top);if(t.length===2&&mates(t[0]).includes(t[1])){const n=t.map(who).join(' and ')+' win together with '+top+'.';return n.charAt(0).toUpperCase()+n.slice(1)}}
+  if(w<0)return reg.replace(/^The /,'')+' is tied, '+Math.max(...ev.parts.map(x=>ev.tot[x]))+' each.';
+  const best=Math.max(0,...ev.parts.filter(x=>x!==w&&!mates(w).includes(x)).map(x=>ev.tot[x]));return (w===me?'You win ':sideName(w)+' wins ')+reg.replace(/^The /,'')+', '+ev.tot[w]+' to '+best+'.'}
 function elimLine(ev){const d=ev.dead||{};const me=vs();const o=Object.keys(d).map(Number).filter(s=>d[s]&&d[s].length);if(!o.length)return '';const s=o.sort((a,b)=>(b===me)-(a===me))[0];const n=d[s].length;
   return (s===me?'You lose ':sideName(s)+' loses ')+n+' card'+(n>1?'s':'')}
 function bfClash(c){const ev=c.ev;UI.noAnim=true;UI.clashBrk=UI.clashBrk||{};UI.clashBrk[ev.r]={tot:ev.tot,brk:ev.brk,parts:ev.parts};
-  const fin=()=>{if(UI.card!==c)return;UI.clashRes[ev.r]={winner:ev.winner,tot:ev.tot};try{drawOverlay()}catch(e){}UI._clashLine=clashLine(ev);renderBar();if(window.tbPaint)tbPaint();if(typeof sfx==='function')sfx(ev.winner<0?'tie':'win');
+  const fin=()=>{if(UI.card!==c)return;UI.clashRes[ev.r]={winner:ev.winner,tot:ev.tot};try{drawOverlay()}catch(e){}const why=elimWhyLine(ev);UI._clashLine=why||clashLine(ev);renderBar();if(window.tbPaint)tbPaint();if(typeof sfx==='function')sfx(ev.winner<0?'tie':'win');
     try{bfClashHit(ev.r,ev.winner<0?'#c8c0d8':fcol(ev.winner),ev.winner<0)}catch(x){}
-    const el=elimLine(ev);const hold=el?3600:2000;
-    if(el)setTimeout(()=>{if(UI.card===c){UI._clashLine=el+'.';renderBar();if(window.tbPaint)tbPaint()}},1900/spd());
+    const hold=why?3600:2000;
+    if(why)setTimeout(()=>{if(UI.card===c){UI._clashLine=clashLine(ev);renderBar();if(window.tbPaint)tbPaint()}},1900/spd());
     bfAuto(c,hold)};
   UI._clashLine='';renderBar();try{evMark()}catch(e){}
   if(!ANIM){fin();return}
@@ -12549,7 +12629,7 @@ window.addEventListener('pointerdown',e=>{try{const b=document.getElementById('b
 function bulbState(){const b=$('#bulbbtn');if(!b)return;const on=UI.guide==='full'&&G&&UI.started;b.classList.toggle('on',!!on);b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Hints are on. Tap to see why':'Hint: what should I do?')}
 // the note sits just above the pile chips / action row, over the lower map: never on the turn prompt, the score bar or the hand
 function bfMsgPlace(el){try{const vis=e=>{if(!e)return null;const r=e.getBoundingClientRect();return r.width&&r.height&&r.top>0&&r.top<innerHeight?r:null};
-  const a=vis($('#cstrip'))||vis($('#act'))||vis($('#handw'));const tt=vis($('.gx-bar'));const top=tt?tt.bottom:0;const h=el.offsetHeight||48;
+  const a=vis($('#tbturn'))||vis($('#cstrip'))||vis($('#act'))||vis($('#handw'));const tt=vis($('.gx-bar'));const top=tt?tt.bottom:0;const h=el.offsetHeight||48;
   let y=a?a.top-h-8:innerHeight*.6;if(y<top+6)y=top+6;el.style.top=Math.round(y)+'px';el.style.bottom='auto'}catch(e){}}
 function bfMsg(t){toast(t);let el=$('#tbhmsg');if(!el){el=document.createElement('div');el.id='tbhmsg';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.hidden=false;bfMsgPlace(el);clearTimeout(bfMsg._t);bfMsg._t=setTimeout(()=>{el.hidden=true},2200)}
 function hlpAfter(){hlpInit();if(typeof GXH==='undefined')return;
@@ -12946,12 +13026,12 @@ function xPieces(l){const X=G.x,o=[];if(!X)return o;const at=X.at||{};
   for(const p of G.pl)if(p.b===l)o.push({k:p.fac,nm:beastNm(p.seat),col:fcol(p.seat),txt:(p.seat===vs()?'Your':shortName(p.seat)+'\'s')+' second Herald.'});
   return o}
 function xOverlay(f,m,V,fs,F){if(!G.x)return;xShip(f,fs,F);xGems(f,V,F);
-  for(let l=0;l<6;l++){const p=m.locPos(LOCID[l]),side=l%2?1:-1,L=xPieces(l),x0=p.x-side*78;
-    L.forEach((q,i)=>f.push('<g class="xpiece" data-x="'+q.k+'" transform="translate('+(x0-side*Math.floor(i/2)*56)+' '+(p.y+6+(i%2)*60)+')"><circle r="29" fill="'+q.col+'" stroke="#2a1608" stroke-width="3"/><circle r="25" fill="none" stroke="#fff3c4" stroke-width="2"/><g transform="scale(.86)">'+XICON[q.k]+'</g>'+(q.n?'<g transform="translate('+(-side*24)+' -22)"><circle r="17" fill="#f0c860" stroke="#4a3208" stroke-width="3"/><text y="9" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="26" fill="#2a1608">'+q.n+'</text></g>':'')+'</g>'));
+  for(let l=0;l<6;l++){const p=m.locPos(LOCID[l]),side=l%2?1:-1,L=xPieces(l),x0=p.x-side*(UI.phone?62:78);
+    L.forEach((q,i)=>f.push('<g class="xpiece" data-x="'+q.k+'" transform="translate('+(UI.phone?x0+' '+(p.y-30+i*42)+') scale(.72':(x0-side*Math.floor(i/2)*56)+' '+(p.y+6+(i%2)*60))+')"><circle r="29" fill="'+q.col+'" stroke="#2a1608" stroke-width="3"/><circle r="25" fill="none" stroke="#fff3c4" stroke-width="2"/><g transform="scale(.86)">'+XICON[q.k]+'</g>'+(q.n?'<g transform="translate('+(-side*24)+' -22)"><circle r="17" fill="#f0c860" stroke="#4a3208" stroke-width="3"/><text y="9" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="26" fill="#2a1608">'+q.n+'</text></g>':'')+'</g>'));
     const n=G.x.li&&G.x.li[l];if(n)f.push('<g transform="translate('+(p.x+side*8)+' '+(p.y+30)+')"><circle r="19" fill="#f0c860" stroke="#7c1b2c" stroke-width="4"/><text y="10" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="28" fill="#2a1608">'+n+'</text></g>')}}
 // the ship stands in a Region with its 3 Strength
 function xShip(f,fs,F){const X=G.x;if(!X||X.ship==null||X.ship<0||X.shipR<0)return;
-  f.push('<g transform="translate('+Math.round(seatX(X.ship)+(G.np>2?48:84))+' '+(cardY(X.shipR)+12)+')'+(X.shipU?'" opacity=".55':'')+'"><circle r="31" fill="'+fcol(X.ship)+'" stroke="#fff3c4" stroke-width="4"/><g transform="scale(.9)">'+XICON.ferry+'</g><g transform="translate(24 -20)"><circle r="18" fill="'+fcol(X.ship)+'" stroke="#fff3c4" stroke-width="3"/><text y="10" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="28" fill="#fff">3</text></g></g>')}
+  f.push('<g transform="translate('+Math.round(seatX(X.ship)+(G.np>2?48:84))+' '+(cardY(X.shipR)+12)+')'+(UI.phone?' scale(.7)':'')+(X.shipU?'" opacity=".55':'')+'"><circle r="31" fill="'+fcol(X.ship)+'" stroke="#fff3c4" stroke-width="4"/><g transform="scale(.9)">'+XICON.ferry+'</g><g transform="translate(24 -20)"><circle r="18" fill="'+fcol(X.ship)+'" stroke="#fff3c4" stroke-width="3"/><text y="10" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="28" fill="#fff">3</text></g></g>')}
 // the lines of the Location sheet
 function xLoc(l){if(!G.x)return '';let h=xPieces(l).map(q=>'<p class="lc-x"><b>'+esc(q.nm)+'.</b> '+esc(q.txt)+'</p>').join('');
   const n=G.x.li&&G.x.li[l];if(n)h+='<p class="lc-x"><b>'+n+' Influence lies here.</b> Whoever claims this place takes it.</p>';return h}
@@ -12993,6 +13073,29 @@ const XWHY={beast:()=>'A second Herald earns too. Put it where you can win, or w
   lightUp:m=>m.yes?'One more charm for you.':'Too late in the game for more charms.',lightTop:m=>m.yes?'Three new charms to choose from for 1 Lore.':'The Lore is worth more.',lightKeep:()=>'The better charm for you. Mind who gets the other.',lightMove:()=>'Put it where a rival hopes for the normal reward.',
   allyBid:m=>m.pass?'Allies are strong. Keep them for the Clashes.':'You have nothing better to bid.',allyPlace:m=>m.pass?'Keep it for later.':'A strong Ally wins this region.',table:m=>m.k==='ally'?'Together you can catch the leader.':m.k==='trade'?'A little Lore more buys a Site card.':'Nothing to gain from talking now.',
   deal:m=>m.yes?'You get more than you give.':'You give more than you get.',promise:m=>m.yes?'Good pay for a place you may not need.':'The place is worth more.',alliance:m=>m.yes?'Together you can catch the leader.':'You are ahead. You need no ally.',allyWin:()=>'The reward is worth most to you.',still:()=>'The strongest card there. It is yours for good.'};
+
+</script>
+<script>
+// ===================== the strip's captions as whole sentences, and words for places and Tactics =====================
+// A strip line is at most 8 words. Cutting a long log line left broken sentences, so the known long lines are said in their own short words.
+const TAC_SHORT={nob_t1:'their Supporters give 2 and stay',nob_t2:'one region is locked',nob_t3:'rival bids count 0',nob_t4:'rivals leave a Council',cln_t1:'they set the Clash order',cln_t2:'a card can Flank',cln_t3:'they take a road card',cln_t4:'cards come back to them',
+  upr_t1:'their Heirs become Deadly',upr_t2:'a card can Retreat',upr_t3:'rivals must discard',upr_t4:'they swap hidden cards',gth_t1:'a lost card comes back',gth_t2:'they take a road card',gth_t3:'they swap two cards',gth_t4:'cards traded for Lore'};
+// a word for what each place does, shown before claiming it
+const PLACE_WORDS=['(Govern)','(Lore)','(Favour)','(big prize)','(redraw)','(cards)'];
+function capWhole(it){try{const x=plain(String(it&&it.text||'')),m=it&&it.m||{};let a;
+  const nm=s=>{G.pl.forEach((p,i)=>{for(const f of [DD.FNAME&&DD.FNAME[p.fac],p.name,shortName(i)])if(f&&s===f)s=sideName(i)});return s==='you'?'You':s};
+  if(m.k==='tac'&&TAC_SHORT[m.id]){const d=TB.tacs(G,m.s).find(t=>t.id===m.id);if(d)return d.nm+': '+TAC_SHORT[m.id]+'.'}
+  if((a=x.match(/^(.+?) and (.+?) are allied/)))return nm(a[1])+' and '+nm(a[2]).replace(/^You$/,'you')+' are now allies.';
+  if((a=x.match(/^(.+?) and (.+?) close a trade/)))return nm(a[1])+' and '+nm(a[2]).replace(/^You$/,'you')+' make a trade.';
+  if((a=x.match(/places? an Ally face-down next to (.+?)\./)))return (it.s===vs()?'You hide':'Hides')+' an Ally at '+a[1].replace(/^The /i,'')+'.';
+  if((a=x.match(/^Order Track chosen by (.+?) \([^)]*\): (.+?)[,.]/)))return 'Turn order changed: '+(nm(a[2])==='You'?'you go':nm(a[2])+' goes')+' first.';
+  if((a=x.match(/^(.+?)(?:'s|\u2019s)? ([^'\u2019]+?)(?: \([^)]*\))? (?:goes|moves) to the (Lost|Discard) Pile/))&&!/eliminat|under/i.test(x))return (a[1]==='Your'?'Your':nm(a[1])+'\u2019s')+' '+a[2]+' leaves for the '+a[3]+' Pile.';
+}catch(e){}return null}
+// the reason a card left a Clash, said before the result
+function elimWhyLine(ev){try{const e=(ev.elims||[]).find(x=>x.k==='elim');if(!e)return '';const id=e.ids[0],s=(id/100)|0,who=(s===vs()?'Your ':sideName(s)+'\u2019s ')+TB.cardName(G,id),more=ev.elims.filter(x=>x.k==='elim').length-1,tail=more>0?' (+'+more+' more)':'';
+  const by=e.by&&e.by[0]!=null&&e.by[0]!==id?TB.cardName(G,e.by[0]):'';
+  const why={Deadly:(by||'A Deadly card')+' is Deadly',drawback:'a rival '+(/Heir joins/.test(e.t||'')?'Heir':'Follower')+' is there','Blast Charge':'Blast Charge hits it','Night Blades':'its own Night Blades'}[e.why]||'it was eliminated';
+  return who+' leaves: '+why+tail+'.'}catch(x){return ''}}
 
 </script>
 <script>
@@ -13088,7 +13191,7 @@ const one=t=>{t=String(t||'').trim();const m=t.match(/^.+?[.!?](?=\s|$)/);t=m?m[
   if(t.length>66)t=t.replace(/\s*\([^()]*(\([^()]*\)[^()]*)*\)\.?$/,'.');   // a long line drops its closing bracket note (the Log keeps it)
   if(t.length>84){const i=t.lastIndexOf(': ');if(i>30)t=t.slice(0,i)+'.'}return t.replace(/ Flanks from .+ to /,' Flanks to ').replace(/place the Clash Markers: /,'set the Clash order: ').replace(/, then /g,', ').replace(/\bThe (North Reach|Crossroads|South Weald)\b/g,'$1')};window.tbOne=one;
 // a strip line is at most 8 words (owner rule): faction names go short, then the line is cut at its last clause or preposition (never an ellipsis); the Log keeps the full sentence
-const eight=(t,N)=>{N=N||8;t=String(t||'').trim();const wc=x=>x.replace(/[^a-zA-Z0-9'\u2019]+/g,' ').trim().split(' ').filter(Boolean).length;
+const eight=(t,N)=>{N=N||8;t=String(t||'').trim().replace(/ face-up next to /,' to ').replace(/ \(tokens?: \d+\)/,'');const wc=x=>x.replace(/[^a-zA-Z0-9'\u2019]+/g,' ').trim().split(' ').filter(Boolean).length;
   try{G.pl.forEach((p,s)=>{const f=DD.FNAME&&DD.FNAME[p.fac];if(f&&t.indexOf(f)>=0)t=t.split(f).join(sideName(s))})}catch(e){}
   if(wc(t)<=N)return t;t=t.replace(/ from the Great Road/,'').replace(/ the Tactic /,' Tactic ').replace(/\s*\([^()]*\)/g,'');if(wc(t)<=N)return t;
   const w=t.split(/\s+/);let k=w.length-1;while(k>3&&wc(w.slice(0,k).join(' '))>N)k--;
@@ -13096,13 +13199,13 @@ const eight=(t,N)=>{N=N||8;t=String(t||'').trim();const wc=x=>x.replace(/[^a-zA-
   while(k>3&&/^(this|the|a|an|your|their|its|to|of|in|on|at|with|from|and|or)$/i.test(w[k-1]))k--;
   return w.slice(0,k).join(' ').replace(/[,;:]$/,'')+'.'};window.tbEight=eight;
 // the chip already names the seat: the line starts with what happened
-const noName=(t,s)=>{if(s==null||s<0)return t;const f=DD.FNAME&&DD.FNAME[G.pl[s].fac];const n=[s===vs()?'You':sideName(s),f,shortName(s),G.pl[s].name].find(x=>x&&t.indexOf(x+' ')===0);if(!n)return t;t=t.slice(n.length+1);return /^[+\u2212]/.test(t)?t.replace(/^([+\u2212]\d+):/,'$1 Influence:'):t.charAt(0).toUpperCase()+t.slice(1)};   // a step is told in its first sentence (the log has the rest)
+const noName=(t,s)=>{if(s==null||s<0)return t;const f=DD.FNAME&&DD.FNAME[G.pl[s].fac];const n=[s===vs()?'You':sideName(s),f,shortName(s),G.pl[s].name].find(x=>x&&t.indexOf(x+' ')===0);if(!n||t.indexOf(n+' and ')===0)return t;t=t.slice(n.length+1);return /^[+\u2212]/.test(t)?t.replace(/^([+\u2212]\d+):/,'$1 Influence:'):t.charAt(0).toUpperCase()+t.slice(1)};   // a step is told in its first sentence (the log has the rest)
 const bidsLine=e=>{const me=vs(),b=e.bids.slice().sort((x,y)=>y.str-x.str||e.order.indexOf(x.seat)-e.order.indexOf(y.seat)),n=x=>x.seat===me?'you':sideName(x.seat),cap=t=>t.charAt(0).toUpperCase()+t.slice(1);if(!b.length)return 'Nobody bid.';
   const bn=bidNote();if(bn)return bn.why+': your '+bn.pr+' is '+bn.v+'. '+cap(n(b[0]))+' first.';
   return cap(n(b[0]))+(b[0].seat===me?' pick':' picks')+' first with '+b[0].str+'.'};
 function cardMsg(c){try{if(c.kind==='news'&&c.items&&c.items.length){if(c.items.every(infK)){const il=infLine(c.items);if(il)return {t:eight(noName(il,c.items[0].s)),s:c.items[0].s}}
-    const s0=c.items[0].s;const it=c.items.slice(0,1).map(x=>eight(noName(infK(x)?(infLine([x])||one(plain(x.text))):one(plain(x.text)),x.s))).join(' ');return {t:it,s:c.items[0].s}}
-  if(c.kind==='event'){const e=c.ev;if(e.t==='bids')return {t:c.done?bidsLine(e):'Bids flip. The highest bid picks first.',s:null};if(e.t==='clash')return {t:UI._clashLine||('Fight for '+REG[e.r].replace(/^The /,'')+'. Highest total wins.'),s:null};if(e.t==='summary')return {t:e.last?'The last round is over.':'Round '+e.round+' is over.',s:null}}}catch(x){}
+    const s0=c.items[0].s;const it=c.items.slice(0,1).map(x=>capWhole(x)||eight(noName(infK(x)?(infLine([x])||one(plain(x.text))):one(plain(x.text)),x.s))).join(' ');return {t:it,s:c.items[0].s}}
+  if(c.kind==='event'){const e=c.ev;if(e.t==='bids')return {t:c.done?bidsLine(e):'Bids flip. The highest bid picks first.',s:null};if(e.t==='clash')return {t:UI._clashLine||('Fight for '+REG[e.r].replace(/^The /,'')+'. Highest total wins.'),s:null};if(e.t==='summary')return {t:e.last?'The last round is over.':'Round '+e.round+' is over.'+(vs()>=0&&G.pl[vs()].supp.l?' Sent Supporters are lost.':''),s:null}}}catch(x){}
   return {t:'Tap anywhere to go on.',s:null}}
 // one line per game word, shown when the word is tapped (the first time it appears in a game)
 const JARGON={clash:['Clash','The fight in one region. Highest total Strength wins.'],herald:['Herald','Your envoy. Win its region to score its location, plus 1.'],
@@ -13710,7 +13813,7 @@ const PAGES=[
   ['row',X('market'),'Visit it','Take all Influence on its card. Then take one road card.'],
   ['row',road(1),'It works for you','The card lies on the Market. It needs no card under it. Nobody can steal it.'],
   ['line','The Market has two spaces for all players. Both full? Your card replaces one of them.'],
-  ['line','A card with a <b>Bold</b> text works at once. It needs no bid card.'],
+  ['line','A card that says <b>When you take it</b> works at once. It needs no bid card.'],
   ['line','Winter: 1 Influence more on its card, 2 if nobody came. And 1 on the place it leaves: whoever claims that place takes it.']],size:[60,86]},
  {id:'ferry',on:()=>on('ferry'),title:'The Sky Ferry',blocks:[
   ['row',X('ferry'),'Visit it','Take 1 Influence or 1 Lore. Then choose one of its crew: the card goes to your hand.'],
@@ -13921,7 +14024,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '46e9fc03a319558839c388d3ff0c7799', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'fd7294f99637c8015cb753f7736536fd', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

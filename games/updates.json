@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "thornbound",
+  "title": "Solo cards compared",
+  "items": [
+   "Six of the twelve plan cards had the wrong region on the back; now they are right",
+   "Boxes and cards: see every card, box by box",
+   "One threat card has one mist mark, as printed"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "kaiten-kitchen",
   "title": "The bowl's printed colour",
   "items": [
@@ -448,17 +459,6 @@
    "Towers and catapults wait until every printed piece is found",
    "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
    "Switch it on or off under Boxes and cards"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "thornbound",
-  "title": "Solo cards compared",
-  "items": [
-   "Six of the twelve plan cards had the wrong region on the back; now they are right",
-   "Boxes and cards: see every card, box by box",
-   "One threat card has one mist mark, as printed"
   ],
   "check": ""
  },
