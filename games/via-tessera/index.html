@@ -387,6 +387,11 @@ body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; to
 /* boxes on: a phone on its side keeps the prompt and every good whole */
 @media (max-height: 520px) and (orientation: landscape) { .prow:has(#ptrow) { flex-wrap: wrap; } body.hassalt #store { --tok: 20px; gap: 2px; } body.hassalt .storebtn { padding: 0 2px; font-size: 14px; } body.hassalt .coins, body.hassalt .room { font-size: 14px; gap: 1px; } body.hassalt .sl { gap: 1px; } }
 #hand.paged .cd.off { visibility: hidden; } #hand .hmore { position: sticky; right: -3px; z-index: 3; flex: none; box-sizing: border-box; align-self: stretch; margin: 6px 0 2px; padding: 0; border: 2px solid var(--grout); border-radius: 8px; background: var(--marble); color: var(--ink); font: 700 16px/1.1 inherit; font-family: inherit; }
+/* market window on a wide screen: every card in full, side by side */
+@media (min-width: 1500px) and (min-height: 800px) { .sheet:has(.mrow) { width: min(1120px, 96vw); } .sheet .mc { width: 148px; } .sheet .mrow { gap: 8px; } }
+/* the same in the Market tab: whole cards, two rows, no overlap */
+@media (min-width: 600px) and (min-height: 521px) { #drawer .tabrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 10px; } #drawer .tabrow .mc { width: calc(var(--cw) + 22px); } #drawer .tabrow .mc .cd { height: min(var(--ch), 142px); } }
+@media (min-width: 1500px) and (min-height: 800px) { #drawer .tabrow .mc .cd .art { width: 44px; height: 44px; } }
 
 /* gx-scenario-tutor.css: scenario lesson card, picker, result card, hint ring (shell/gx-scenario-tutor.js, docs GXST.md).
    Never dims, never blocks taps outside the card. Override with --gxst-* variables. */
@@ -1256,7 +1261,7 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
     mut: [{ name: 'cannot buy', js: 'VT.canBuyCard = function(){ return false; }' }] });
   GXS.add({ id: 'vt-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 9, when: function () { return booted() && typeof BXP !== 'undefined'; },
     setup: function () { showTitle(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
-    checks: [{ kind: 'fn', name: 'only the card display is missing', fn: function () { var m = BXP.missing().join(', '); return m === 'Partners 78 of 79 cards, tiles and maps' || m || 'no gap named'; } },
+    checks: [{ kind: 'fn', name: 'nothing is missing', fn: function () { var m = BXP.missing().join(', '); return m === '' || m; } },
       { kind: 'fn', name: 'every map holds the printed numbers', fn: function () { return BXP.mapGaps().join(', ') || true; } },
       { kind: 'tap', sel: '.bplist [data-bpsw="x4"]', name: 'switch one box', state: function () { return !!VTUI.UI.opt.forum8; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
       { kind: 'tap', sel: '[data-bpbox="x4"]', name: 'see its tiles', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 8 || b + ' tiles shown'; } },
@@ -1293,6 +1298,8 @@ VTD.START_GOODS = { food: 2, brick: 1, tool: 1, wine: 1, cloth: 1 };
 VTD.START_COLS = [{ t: 'L', board: 1 }, { t: 'S', board: 1 }, { t: 'L' }, { t: 'L' }, { t: 'S' }, { t: 'S' }];
 // market slot surcharge: slot 1 free, 2-3 one good of your choice, 4-5 one cloth, 6 any + cloth, 7 two cloth
 VTD.SURCHARGE = [{}, { any: 1 }, { any: 1 }, { cloth: 1 }, { cloth: 1 }, { any: 1, cloth: 1 }, { cloth: 2 }];
+// the other side of the card display (Partners box, a switch): wine where the first side asks for more cloth
+VTD.WINE_SURCHARGE = [{}, { any: 1 }, { any: 1 }, { wine: 1 }, { cloth: 1 }, { any: 1, wine: 1 }, { wine: 1, cloth: 1 }];
 // patrons (scoring symbols on the cards)
 VTD.GODS = [
   { id: 'hearth', n: 'Hearth', icon: 'hearth', rule: '1 point per 10 coins of wealth (goods count at price)' },
@@ -1376,7 +1383,7 @@ if (typeof module !== 'undefined') module.exports = VTD;
 var VTD = root.VTD;
 VTD.GOOD_NAME.salt = 'salt'; VTD.PRICE.salt = 7;   // salt has no price of its own: it may become cloth at any time, so it is worth 7 at the end
 VTD.CITY_COIN.salt = 5;
-VTD.SALT_SWAP = { A: 'tool', B: 'wine', C: 'cloth', D: 'brick' };   // salt cities in a game without salt
+VTD.SALT_SWAP = { A: 'food', B: 'tool', C: 'wine', D: 'brick' };   // the token of each letter that the salt token stands for: in play without salt, out with it
 VTD.FORUM_NEED = [4, 6, 8, 10];   // cards a Herald takes back for place 1, 2, 3, 4
 var T = {}, add = function (id, blue, role, n, k, what, box) { T[id] = { id: id, blue: !!blue, role: role, n: n, k: k, what: what, box: box || 1 }; };
 add('store', 1, '', 'Storekeeper', '+4 spaces', '4 more storehouse spaces, and 1 brick now');
@@ -1692,7 +1699,7 @@ if (typeof module !== 'undefined') module.exports = L;
   // ---- setup ----
   VT.newGame = function (o) {
     o = o || {};
-    var G = { v: 1, rs: (o.seed == null ? (Date.now() & 0xffffff) : o.seed) >>> 0, np: o.lone ? (o.lone === 'solo' ? 1 : 2) : o.team ? (o.np === 6 ? 6 : 4) : Math.max(2, Math.min(5, o.np || 2)), cur: 0, turn: 0, phase: 'play', pend: null, log: [], ender: -1, left: -1, lastPlayed: null };
+    var G = { v: 1, rs: (o.seed == null ? Math.floor(Math.random() * 0x1000000) : o.seed) >>> 0, np: o.lone ? (o.lone === 'solo' ? 1 : 2) : o.team ? (o.np === 6 ? 6 : 4) : Math.max(2, Math.min(5, o.np || 2)), cur: 0, turn: 0, phase: 'play', pend: null, log: [], ender: -1, left: -1, lastPlayed: null };
     G.seed = G.rs;
     if (o.lone && D.MAPS[o.map] && D.MAPS[o.map].SEAS) o.map = null;   // the book of the Open Sea does not say how Nemo sails there
     G.map = D.mapsFor(G.np).indexOf(o.map) >= 0 ? o.map : D.mapsFor(G.np)[0]; VT.useMap(G.map);
@@ -1701,6 +1708,7 @@ if (typeof module !== 'undefined') module.exports = L;
     // early = each player's points are noted at their first Herald and paid once in coins (the points never count for the score)
     if (o.rich) G.rich = true;
     if (o.salt) G.salt = true;
+    if (o.wine) G.wine = true;   // the other side of the card display; a map with its own display wins
     if (o.fish || o.hill) G.mk = { b: o.hill ? 'hill' : 'coast', pos: [], coins: D.FMARKET[o.hill ? 'hill' : 'coast'].map(function () { return 0; }) };   // the fish market
     if (o.lone) { var li = D.LONE.level(o.lvl), lv = D.LONE.LEVELS[li]; G.lone = { mode: o.lone, lvl: li, start: o.start != null ? o.start : lv.start, fst: (o.first || 0) % (o.lone === 'solo' ? 1 : 2) }; }
     if (o.lone) { if (o.lone === 'coop') G.team = true; } else if (o.team) G.team = true; else if (o.venus) G.venus = true;   // the Partners box: solo cards or team play
@@ -1720,9 +1728,9 @@ if (typeof module !== 'undefined') module.exports = L;
     var byLetter = {};
     D.CITIES.forEach(function (c) { if (c.L) (byLetter[c.L] = byLetter[c.L] || []).push(c.id); });
     for (var L in byLetter) {
-      // one salt token per letter: an extra city on the maps made for it, else it takes the place of a token. Without salt those cities make another good
+      // one salt token per letter: an extra city on the maps made for it, else it takes the place of that letter's swap token. Without salt the extra city gets that token
       var base = D.TOKENS[L].slice(), extra = byLetter[L].length > base.length;
-      if (G.salt && !extra) base.splice(Math.floor(rnd(G) * base.length), 1);
+      if (G.salt && !extra) base.splice(base.indexOf(D.SALT_SWAP[L]), 1);
       if (G.salt) base.push('salt'); else if (extra) base.push(D.SALT_SWAP[L]);
       var toks = shuffle(G, base);
       byLetter[L].forEach(function (id, k) { G.city[id] = { g: toks[k], h: [] }; });
@@ -1997,9 +2005,10 @@ if (typeof module !== 'undefined') module.exports = L;
   VT.incoming = function (G, pi) { return G.inc && G.inc[pi] || null; };
 
   // ---- card prices ----
-  VT.surcharge = function (slot) { return (D.M.SURCH || D.SURCHARGE)[slot] || {}; };
+  function surAll(G) { return D.M.SURCH || (G && G.wine ? D.WINE_SURCHARGE : D.SURCHARGE); }
+  VT.surcharge = function (slot, G) { return surAll(G)[slot] || {}; };
   VT.cardCost = function (G, slot, consul, pi) {
-    var id = G.disp[slot], SUR = D.M.SURCH || D.SURCHARGE; if (id == null) return null;
+    var id = G.disp[slot], SUR = surAll(G); if (id == null) return null;
     var cost = { coins: 0, goods: emptyGoods(), any: 0 };
     var cg = D.CARDS[id].cost; for (var g in cg) cost.goods[g] += cg[g];
     if (!consul) { var sc = SUR[slot] || {}; var broker = pi != null && has(G.pl[pi], 'broker'); for (var k in sc) { if (k === 'any' || broker) cost.any += sc[k]; else cost.goods[k] += sc[k]; } }
@@ -4072,7 +4081,7 @@ function closeSheet() { var s = $('#sheet'); if (!s.hidden) { s.hidden = true; l
 function priceHTML(slot, consul) {
   var c = D.CARDS[G.disp[slot]], h = '';
   for (var g in c.cost) for (var i = 0; i < c.cost[g]; i++) h += gIcon(g);
-  if (!consul) { var s = D.SURCHARGE[slot]; if (G.pend && isHuman(VT.sideToAct(G)) && VT.has(G.pl[VT.sideToAct(G)], 'broker')) s = { any: (s.any || 0) + (s.cloth || 0) }; if (s.any) for (var j = 0; j < s.any; j++) h += '<span class="g any sur" title="any good">?</span>'; if (s.cloth) for (var k = 0; k < s.cloth; k++) h += gIcon('cloth', 'sur'); }
+  if (!consul) { var s = VT.surcharge(slot, G); if (G.pend && isHuman(VT.sideToAct(G)) && VT.has(G.pl[VT.sideToAct(G)], 'broker')) s = { any: (s.any || 0) + (s.cloth || 0), wine: s.wine }; if (s.any) for (var j = 0; j < s.any; j++) h += '<span class="g any sur" title="any good">?</span>'; for (var sg in s) if (sg !== 'any') for (var k = 0; k < s[sg]; k++) h += gIcon(sg, 'sur'); }
   return h || '<span class="small">free</span>';
 }
 function openMarket(buying) {
@@ -4883,6 +4892,7 @@ var OPTS = [
   { k: 'fish', box: 1, n: 'Fish market', t: 'Regions give fish. Pay fish at the harbour stalls before your card.' },
   { k: 'venus', box: 1, n: 'Partner cards', t: 'The Scholar, two-in-one cards and the seventh patron.' },
   { k: 'hill', alt: 1, n: 'Hillside market', t: 'The other side of the fish market board. Only one side can be used.' },
+  { k: 'wine', alt: 1, n: 'Wine display', t: 'The other side of the card display: slots 4 to 7 also ask for wine.' },
   { k: 'auction', alt: 1, n: 'Tile auction', t: 'Bid points for your first forum tile, instead of getting one.' },
   { k: 'early', n: 'Early scoring', t: 'Your first Herald counts your points. Best gets 2 coins, second 1.' },
   { k: 'rich', n: 'Coins instead of goods', t: 'Start with an empty storehouse and 25 coins or more.' }];
@@ -5404,6 +5414,7 @@ const BXP = (() => {
     x4: () => [{ k: 'fb', l: 'Forum tiles, blue', ids: tiles(2, true) }, { k: 'fg', l: 'Forum tiles, green', ids: tiles(2, false) }],
     x5: () => [maps('river', 'bull')],
     x6: () => [{ k: 'sc', l: 'Scholar, one per player', ids: seq(seats).map(() => 'c:' + D.SCHOLAR) },
+      { k: 'cd', l: 'Card display, the other side', ids: ['cd:wine'] },
       { k: 'two', l: 'Two-in-one market cards', ids: T('c', flat(D.STACKS({ np: seats, venus: true })).filter(id => D.CARDS[id].acts)) },
       { k: 'th', l: 'Team starting cards, six seats', ids: T('c', hands(team(), 6)) },
       { k: 'tm', l: 'Team market cards', ids: T('c', flat(D.STACKS(team()))) }, maps('isles', 'seas', 'copper')],
@@ -5443,6 +5454,7 @@ const BXP = (() => {
     if (t === 'f') { const f = D.TILES[k]; return { n: f.n, ty: 'Forum tile, ' + (f.blue ? 'blue: stays all game' : 'green: used once'), face: tile(k), x: D.tileText(k, true), y: [['When', tileWhen(f)]] }; }
     if (t === 'mk') return { n: k === 'coast' ? 'Harbour market' : 'Hillside market', ty: 'Fish market board', face: `<span class="bxst">${D.FMARKET[k].map(s => '<i>' + s.map(x => esc(D.STALLS[x].n)).join(', ') + '</i>').join('')}</span>`, x: k === 'coast' ? 'Ten stalls, one at each step of the way.' : 'Five steps with two stalls each.' };
     if (t === 'st') { const s = D.STALLS[k]; return { n: s.n, ty: 'Market stall, ' + s.f + ' fish', face: `<span class="stall"><span class="fc">${icon('fish').repeat(s.f)}</span><b>${esc(s.n)}</b><span>${esc(s.w)}</span></span>`, x: s.t || s.w }; }
+    if (t === 'cd') { const sur = D.WINE_SURCHARGE.map(x => Object.keys(x).map(g => x[g] + ' ' + (g === 'any' ? 'good of your choice' : D.GOOD_NAME[g])).join(' and ') || 'nothing'); return { n: 'Wine display', ty: 'Card display, the other side', face: gIcon('wine', 'bxg'), x: 'Turned over, the display asks for other extra costs. Choose it under Maps and options.', y: [['Extra cost, slot 1 to 7', sur.join('; ') + '.']] }; }
     if (t === 'v') return { n: 'Veto', ty: 'Card for two players and Nemo', face: chip('Veto', 'masks'), x: 'Once a game each player may make Nemo roll a die again.' };
     if (t === 'die') { const f = L.DICE[k].map(v => FACE[v] || D.GOOD_NAME[v] || v); return { n: DIE[k][0], ty: 'Die with six faces', face: `<span class="bxdie">${f.map(v => '<i>' + v + '</i>').join('')}</span>`, x: DIE[k][1], y: [['Faces', f.join(', ')]], foot: ['Three faces are seen in the published pictures, the other three are our best guess.'] }; }
     if (t === 'vr' || t === 'vn') {
@@ -5459,7 +5471,7 @@ const BXP = (() => {
     box('x3', 'Two western maps', 'Twin Coasts and Narrow Island.', 2),
     box('x4', 'Eight more forum tiles', 'Mixed into the forum.', 8, { k: ['forum8'] }),
     box('x5', 'River and bull maps', 'Great River and Bull Island.', 2),
-    box('x6', 'Partners', 'The Scholar, team cards, a seventh patron and three maps.', 79, { k: ['venus'], inT: 'teams: choose In teams on the title at 4 or 6 players', p: 'Also a sixth player colour. Missing: the card display with other extra costs (1 card). Its costs are not public.' }),
+    box('x6', 'Partners', 'The Scholar, team cards, a seventh patron and three maps.', 79, { k: ['venus'], inT: 'teams: choose In teams on the title at 4 or 6 players', p: 'Also a sixth player colour. The wine side of the card display is chosen under Maps and options.' }),
     box('x7', 'Fish market', 'Fish instead of region markers.', 4, { k: ['fish'], p: '35 fish markers: the game counts fish as a number. The hillside side of the board is chosen under Maps and options.' }),
     box('x8', 'Nemo, the lone rival', 'Alone, with a partner, or as a third player.', 76, { inL: 'on the title', inT: 'choose it on the title at 1 or 2 players' }),
     box('x9', 'City and volcano maps', 'Seven Quarters and the Volcano.', 23, { p: 'The 25 new region markers and the 6 special and no-building markers have no face here: the game keeps them as numbers on each region (1 coin more, stages of the volcano).' }),
@@ -6211,7 +6223,7 @@ var example = function () {
 // pages follow the mix: in a game what lies on the table, on the title what is chosen. Maps are a choice, so the title shows them all
 var inGame = function () { return !!G && $('#start').hidden; };
 var plays = function (k) {
-  if (inGame()) return !!{ salt: G.salt, forum: G.forum && !G.forum.closed, forum8: G.forum && G.forum.n !== 27, auction: G.auc || G.pl.some(function (p) { return p.bid != null; }), venus: G.venus, fish: G.mk && G.mk.b === 'coast', hill: G.mk && G.mk.b === 'hill', team: G.team && !G.lone, lone: G.lone, early: G.early, rich: G.rich }[k];
+  if (inGame()) return !!{ salt: G.salt, forum: G.forum && !G.forum.closed, forum8: G.forum && G.forum.n !== 27, auction: G.auc || G.pl.some(function (p) { return p.bid != null; }), venus: G.venus, fish: G.mk && G.mk.b === 'coast', hill: G.mk && G.mk.b === 'hill', team: G.team && !G.lone, lone: G.lone, early: G.early, rich: G.rich, wine: G.wine }[k];
   return k === 'team' ? !!UI.opt.team : k === 'lone' ? !!(UI.opt.lone || UI.opt.third) : optsOn().some(function (o) { return o.k === k; });
 };
 var any = function () { var a = arguments; return function () { return [].some.call(a, plays); }; }, maps = function () { var a = [].slice.call(arguments); return function () { return !inGame() || a.indexOf(G.map) >= 0; }; }, when = function (k, b) { return plays(k) ? [b] : []; };
@@ -6306,6 +6318,9 @@ var PAGES = function () { return [
   ['row', function () { return card(kind('dual')); }, 'Two in one', 'Magistrate, Contractor and Purveyor: choose one of the two roles.'],
   ['row', god('rose'), 'Rose', 'The seventh patron: 2 points per region with 2 or more of your houses, up to 14.'],
   ['line', 'The Potter lies in deck II. Four cards of decks I to IV give way to the new ones.']] },
+ { id: 'winedisplay', on: any('wine'), title: 'Box: Partners, wine display', blocks: [
+  ['line', 'The other side of the card display. Extra cost of slots 1 to 7:'],
+  ['line', 'nothing, any good, any good, wine, cloth, any good and wine, wine and cloth.']] },
  { id: 'teams', on: any('team'), title: 'Box: Partners, teams', blocks: [
   ['step', '4 or 6 players in teams of two. Partners sit opposite and add up their points.'],
   ['step', 'One plays a card. Then the partner does the <b>same action</b>, without a card.'],
@@ -6346,7 +6361,7 @@ var PAGES = function () { return [
   ['table', [['Map', 'Players', 'Regions', 'Cities'], ['Strait', '2 to 5', '10', '28'], ['Western Coast', '2 to 5', '9', '23'], ['Archipelago', '2 to 6', '10', '25'], ['Two Seas', '2 to 6', '12', '30'], ['Two Seas, east side', '2, 3', '9', '22'], ['Copper Island', '2 to 6', '12', '30'], ['Misty Isle', '2 to 4', '10', '23'], ['River Forts', '2 to 5', '12', '30'], ['Twin Coasts', '2 to 5', '10', '25'], ['Narrow Island', '2 to 5', '8', '20'], ['Great River', '2 to 5', '10', '22'], ['Bull Island', '2 to 5', '9', '20'], ['Three Islands', '2 to 5', '9', '22'], ['Seven Quarters', '2 to 5', '7', '25'], ['Volcano', '2 to 5', '9', '23']]],
   ['line', 'Pick a map under <b>Maps and options</b>. The start town of the map takes the place of Caput.'],
   ['line', '<b>Two Seas:</b> carts may cross the strait from Brundara to Apolona for 1 step, but never stop on it.'],
-  ].concat(plays('salt') ? [] : [['line', 'On the Strait and Western Coast maps some cities always make the same good: tools (A), wine (B), cloth (C) or brick (D).']]) },
+  ].concat(plays('salt') ? [] : [['line', 'On the Strait and Western Coast maps some cities always make the same good: grain (A), tools (B), wine (C) or brick (D).']]) },
  { id: 'north', on: maps('misty', 'rivers'), title: 'Maps: Misty Isle, River Forts', blocks: [
   ['line', '<b>Misty Isle:</b> your cart starts in Londana, your ship in Itiona. New carts and ships start there too.'],
   ['line', '<b>River Forts:</b> ships use the rivers. Any number of ships may share a river line.'],

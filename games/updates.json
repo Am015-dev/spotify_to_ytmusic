@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-27",
+  "game": "via-tessera",
+  "title": "Salt as printed, market cards in full",
+  "items": [
+   "The rival in the solo game now uses the printed die and cards",
+   "Its levels are Standard, Veteran and Expert; our own levels are out",
+   "Partners get the printed team cards",
+   "A salt token now takes the place of the printed goods: grain, tools, wine and brick",
+   "The other side of the card display for partners is in, with a switch of its own",
+   "On a big screen the market cards no longer cover each other"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "vinegrave",
   "title": "New box: Later cards",
   "items": [
@@ -183,17 +197,6 @@
   "items": [
    "Six of the twelve plan cards had the wrong region on the back; now they are right",
    "Boxes and cards: see every card, box by box"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "via-tessera",
-  "title": "The lone rival as printed",
-  "items": [
-   "The rival in the solo game now uses the printed die and cards",
-   "Its levels are Standard, Veteran and Expert; our own levels are out",
-   "Partners get the printed team cards"
   ],
   "check": ""
  },
