@@ -22,6 +22,6 @@ function learnKey(p){if(G.phase==='bid')return G.bidQueue.filter(m=>m.p===p.i).l
   if(G.step==='move'){if(G.move)return G.move.drops.length||G.move.hand.length<2||UI.dropAt!=null?null:'hand';return G.learn.seen.look&&G.learn.seen.look!==G.turn?'second':'look'}
   if(G.step==='tribe')return G.act.color;if(G.step==='tile')return G.board[G.act.tile].k;if(G.step==='sell')return p.res.length?'sell':null;return null}
 // a text belongs to the turn in which it was first needed; after that the table speaks for itself, and the helper only proposes
-function learnLine(t,p){if(!G.learn||UI.replaying)return null;const k=learnKey(p),s=G.learn.seen;if(!k||!LEARN[k])return null;if(G.q||UI.pend||UI.sell||UI.mk.length||UI.shot)return null;
+function learnLine(t,p){if(G.first)return firstLine(t,p);if(!G.learn||UI.replaying)return null;const k=learnKey(p),s=G.learn.seen;if(!k||!LEARN[k])return null;if(G.q||UI.pend||UI.sell||UI.mk.length||UI.shot)return null;
   if(s[k]&&s[k]!==G.turn)return null;s[k]=G.turn;
   if(autoMove()&&s.ok!==k+G.turn)UI.holdLine=k+G.turn;return LEARN[k]()}
