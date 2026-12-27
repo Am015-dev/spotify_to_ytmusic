@@ -121,14 +121,15 @@ async function play(base, slug) {
   delete r.first.atTitle;
   let seed = 7; const rnd = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
   const collect = async () => {   // long tasks: within 400 ms of a tap = answering the player; the rest = rival turns and animation
-    const d = await ev(page, () => { const x = { lt: __lt.splice(0), taps: __taps.slice(-60) }; return x; }); if (!d) return;
+    const d = await ev(page, () => { const b = (window.__bot || []).splice(0), x = { lt: __lt.splice(0).filter(([t, d]) => !b.some(([a, z]) => t < z && t + d > a)), taps: __taps.slice(-60) }; return x; }); if (!d) return;
     for (const [t, dur] of d.lt) (d.taps.some(p => t + dur > p && t < p + 400) ? r.own : r.rival).push(Math.round(dur));
   };
   await collect(); r.own = []; r.rival = [];
   const t0 = Date.now(); let same = 0, prev = '', next = 60000;
   while (Date.now() - t0 < MIN * 60000) {
     await ev(page, MK);
-    const s = await ev(page, () => ({ a: window.__mk.actionable(), text: (document.body.innerText || '').slice(0, 3000) }));
+    // the bot's own scan is timed, so that its long tasks are not counted as the game's
+    const s = await ev(page, () => { const t = performance.now(), r = { a: window.__mk.actionable(), text: (document.body.innerText || '').slice(0, 3000) }; (window.__bot = window.__bot || []).push([t, performance.now()]); return r; });
     if (!s) { await sleep(1000); continue; }
     same = s.text === prev ? same + 1 : 0; prev = s.text;
     let c = s.a.filter(x => !x.deny);
