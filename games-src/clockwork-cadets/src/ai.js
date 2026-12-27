@@ -30,7 +30,7 @@ function value(G) {
   if (G.bomb) {
     const b = G.bomb, goal = m === 1 ? [3, 9] : m === 5 ? E.D.MISSION[5].pads[Math.min(G.pads, 2)] : [10, 15];
     const F = m === 8 ? mapOf(G, 'dep', [goal]) : null, dist = (r, c) => F ? (F[K(r, c)] === undefined ? 60 : F[K(r, c)]) + (S.cell(G, r, c) === 'L' ? 1 : 0) : man(r, c, goal[0], goal[1]) + (r !== goal[0] && c !== goal[1] ? 0.5 : 0);
-    const now = dist(b.r, b.c), T = { 1: [5, 6], 5: G.easy && G.pads < 2 ? [14, 2] : [8, 5], 8: [4, 9] }[m]; v += T[0] * b.hp - (b.hp < 3 ? T[0] * (3 - b.hp) * 0.6 : 0) - T[1] * now + 60 * G.pads;
+    const now = dist(b.r, b.c), T = { 1: [5, 6], 5: G.easy && G.pads < 2 && G.round < 25 ? [14, 2] : [8, 5], 8: [4, 9] }[m]; v += T[0] * b.hp - (b.hp < 3 ? T[0] * (3 - b.hp) * 0.6 : 0) - T[1] * now + 60 * G.pads;
     let best = 0; for (let d = 0; d < 4; d++) {   // somebody should stand behind the heart, looking the right way
       const nr = b.r + DR[d], nc = b.c + DC[d]; if (S.solid(G, nr, nc) || dist(nr, nc) >= now) continue;
       const hr = b.r - DR[d], hc = b.c - DC[d]; let q = 0;
