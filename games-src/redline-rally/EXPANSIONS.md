@@ -11,7 +11,7 @@ list (some read only through a search engine). **FORUM** = rules primer on an on
 | 1 | Cactus Bend: rival lines before corners 1b (limit 7, exit) and 2 (limit 6) | FOUND 23 Dec 2026 on a photo of the board: 5 and 9 |
 | 2 | Cactus Bend: aggressive marks on spaces 12-18, 34-36, 41, 42 | FOUND 23 Dec 2026: also on 12 and 13, none on the others |
 | 3 | Dune Ring: aggressive marks before corners 8 and 4 (spaces 22-25 and 30-33) | FOUND 23 Dec 2026: no mark there |
-| 4 | Cactus Bend: which corner carries press letter C (its circuit card could not be read) | ours: count each chicane once in racing order, so C = the limit 4 corner |
+| 4 | Cactus Bend: the press letters of its circuit card | FOUND on the printed card (content/x1.json): see Press letters in section 2 |
 | 5 | Event e18: which pile the lost heat card comes from, and what happens with no heat there | ours: engine, else hand, else discard; none left = nothing |
 | 6 | Event e16: does crossing by slipstream still earn a card? The card text says only "slower than the limit" | ours: speed below the limit is the only condition |
 | 7 | Automated rival cards for car colours 7 and 8 (the shared cards have 6 columns) | automated rivals only use colours 1 to 6 |
@@ -65,7 +65,7 @@ Two lines with one limit and "chicane" = section 3.1. `legs` = spaces between th
 
 **Press letters** (BOOK or PHOTO, circuit cards). A letter on a chicane always means its exit line.
 Storm Bridge: A and E = chicane exit, B = limit 2, C = limit 5, D = limit 3. Dune Ring: A and E = chicane exit, B = 3, C = 8, D = 4.
-Blackrock Pass: A = the limit 4 at 15, B = first chicane exit (32), C = the limit 5 at 65, D = the limit 2 at 85, E = second chicane exit (98). Cactus Bend: NOT FOUND 4.
+Blackrock Pass: A = the limit 4 at 15, B = first chicane exit (32), C = the limit 5 at 65, D = the limit 2 at 85, E = second chicane exit (98). Cactus Bend: A and E = first chicane exit, B = the limit 6, C = the limit 4, D = second chicane exit.
 ## 3. Rules both expansions share
 Turn steps as in the engine: 1 shift, 2 play cards, 3 reveal and move, 4 last-car bonus, 5 react, 6 slipstream, 7 corners, 8 discard, 9 draw.
 ### 3.1 Chicane (BOOK)

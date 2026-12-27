@@ -92,9 +92,7 @@
       ['row', rbCar(4), 'The grid', 'Behind the line, places by lot, filled from the front.'],
       ['line', 'Gear 1, 7 cards. Choose circuit, laps and rivals under <b>Change race</b>.']], size: [72, 80] },
     { id: 'circuits', title: 'Circuits', blocks: [
-      ['table', [['Circuit', 'Spaces', 'Laps']].concat(['canyon', 'moor', 'riviera', 'lagoon'].map(function (k) { var d = TRACKDEFS[k]; return [d.name, '' + d.N, '' + d.laps]; }))],
-      ['line', '<b>Short practice</b> (ours, not the real length), one lap each:'],
-      ['table', [['Circuit', 'Spaces']].concat(['sunline', 'hairpin', 'harbour'].map(function (k) { var d = TRACKDEFS[k]; return [d.name, '' + d.N]; }))]] },
+      ['table', [['Circuit', 'Spaces', 'Laps']].concat(['canyon', 'moor', 'riviera', 'lagoon'].map(function (k) { var d = TRACKDEFS[k]; return [d.name, '' + d.N, '' + d.laps]; }))],] },
     { id: 'full', title: 'The full race', blocks: [
       ['line', 'Everything before this page, and:'],
       ['row', rbCard('u:g1'), '[[garage|Garage]]', 'Better cards for your deck.'],
@@ -179,7 +177,7 @@
       ['row', rbCar(9), 'Up to 12 cars', 'Choose <b>Automated</b> rivals under Full race or Season. The cards of this box take the place of the old ones.'],
       ['line', 'An automated rival at the back drives 1 further. With 5 or more cars: the last two.'],
       ['table', [['Level', 'Cards', 'Stars'], ['1', 'one pack', 'do nothing'], ['2', 'green', '2 of 12 colours'], ['3', 'green and yellow', '2 or 4'], ['4', 'yellow', '4'], ['5', 'yellow and red', '4 or 6'], ['6', 'red', '6']]],
-      ['line', '<b>Rivals drive:</b> Hard is the card as printed. Normal and Easy are ours: top speed 4 or 6 lower, corner number 1 lower.'],
+      ['line', 'Automated rivals drive: the card as printed. Easier and harder automated rivals: Not in the game yet.'],
       ['note', '[[tricks|Tricks]], [[arch|arch-rivals]], [[rivalss|its sponsor cards]].']], size: [96, 66] },
     { id: 'tricks', on: on(4), title: 'Rivals: tricks', blocks: [
       ['line', 'From level 2 a trick card lies open each round. Every rival with a star on its colour uses the trick on the left.'],

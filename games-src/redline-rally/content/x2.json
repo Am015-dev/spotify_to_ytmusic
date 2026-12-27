@@ -1,0 +1,203 @@
+{
+ "box": "x2",
+ "cards": [
+  {
+   "key": "circuit-pass",
+   "kind": "circuit card",
+   "copies": 1,
+   "laps": 1,
+   "spaces": 109,
+   "corners": 11,
+   "gaps": [
+    4,
+    14,
+    3,
+    12,
+    21,
+    20,
+    7,
+    3,
+    3,
+    5,
+    17
+   ],
+   "letters": {
+    "A": 4,
+    "B": 4,
+    "C": 5,
+    "D": 2,
+    "E": 4
+   },
+   "text": "Circuit Blackrock Pass: 1 lap(s) of 109 spaces; press letters by the speed limit of their corner.",
+   "source": "photo"
+  },
+  {
+   "key": "circuit-dune",
+   "kind": "circuit card",
+   "copies": 1,
+   "laps": 3,
+   "spaces": 55,
+   "corners": 5,
+   "gaps": [
+    4,
+    3,
+    10,
+    8,
+    30
+   ],
+   "letters": {
+    "A": 5,
+    "B": 3,
+    "C": 8,
+    "D": 4,
+    "E": 5
+   },
+   "text": "Circuit Dune Ring: 3 lap(s) of 55 spaces; press letters by the speed limit of their corner.",
+   "source": "photo"
+  },
+  {
+   "key": "e15",
+   "kind": "event card",
+   "copies": 1,
+   "season": 5,
+   "race": 1,
+   "circuit": "moor",
+   "sponsors": 2,
+   "press": [
+    3
+   ],
+   "rules": {
+    "discmax": 1
+   },
+   "text": "You may throw away only 1 card a turn.",
+   "source": "photo"
+  },
+  {
+   "key": "e16",
+   "kind": "event card",
+   "copies": 1,
+   "season": 5,
+   "race": 2,
+   "circuit": "canyon",
+   "sponsors": 0,
+   "press": [
+    2
+   ],
+   "rules": {
+    "pressslow": 1
+   },
+   "text": "The press gives a card only when you drive slower than the limit.",
+   "source": "photo"
+  },
+  {
+   "key": "e17",
+   "kind": "event card",
+   "copies": 1,
+   "season": 5,
+   "race": 3,
+   "circuit": "pass",
+   "sponsors": 0,
+   "press": [
+    1,
+    5
+   ],
+   "rules": {
+    "disc": "X"
+   },
+   "text": "You may throw Stress cards away at the end of your turn, but not in a tunnel.",
+   "source": "photo"
+  },
+  {
+   "key": "e18",
+   "kind": "event card",
+   "copies": 1,
+   "season": 5,
+   "race": 4,
+   "circuit": "dune",
+   "sponsors": 1,
+   "press": [
+    2
+   ],
+   "rules": {
+    "laps": 1,
+    "lapheat": 1
+   },
+   "text": "One lap more. After each lap you lose 1 heat for the rest of the race.",
+   "source": "photo"
+  },
+  {
+   "key": "g55",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "plus": 1,
+   "draft": 3,
+   "text": "+1 speed card from the deck. Draft 3.",
+   "source": "photo"
+  },
+  {
+   "key": "g56",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "draft": 1,
+   "now": 1,
+   "back": 1,
+   "text": "Comes back. Quick play. Draft 1.",
+   "source": "photo"
+  },
+  {
+   "key": "g57",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 2,
+   "draft": 2,
+   "dig": 2,
+   "scrap": 5,
+   "text": "Speed 2. Scrap 5. Salvage 2. Draft 2.",
+   "source": "photo"
+  },
+  {
+   "key": "g58",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 3,
+   "lim": 1,
+   "draft": 1,
+   "scrap": 3,
+   "text": "Speed 3. Scrap 3. Corner limits +1. Draft 1.",
+   "source": "photo"
+  },
+  {
+   "key": "g59",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 4,
+   "draft": 1,
+   "back": 1,
+   "scrap": 4,
+   "text": "Speed 4. Scrap 4. Comes back. Draft 1.",
+   "source": "photo"
+  },
+  {
+   "key": "g60",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 6,
+   "heat": 1,
+   "draft": 2,
+   "text": "Speed 6. Pay 1 heat. Draft 2.",
+   "source": "photo"
+  },
+  {
+   "key": "s7",
+   "kind": "sponsor card",
+   "copies": 7,
+   "sp": 5,
+   "draft": 2,
+   "text": "Speed 5. One use. Draft 2.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [],
+ "printed": "see coverage.md",
+ "in_source": "cards, circuit cards, event cards seen as photos"
+}

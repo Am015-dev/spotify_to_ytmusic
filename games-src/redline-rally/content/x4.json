@@ -1,0 +1,1462 @@
+{
+ "box": "x4",
+ "printed": "36 rival cards, 36 ability cards, 12 marker cards, 21 sponsor cards",
+ "in_source": "36 rival, 36 ability (18 pairs x2), sponsor and marker sheets",
+ "colour_order": [
+  "crimson",
+  "azure",
+  "jade",
+  "amber",
+  "violet",
+  "graphite",
+  "tangerine",
+  "orchid",
+  "ivory",
+  "teal",
+  "pink",
+  "brown"
+ ],
+ "rival_rows": [
+  [
+   9,
+   11,
+   10,
+   12,
+   14,
+   13,
+   15,
+   17,
+   20,
+   19,
+   16,
+   18
+  ],
+  [
+   10,
+   14,
+   12,
+   16,
+   20,
+   18,
+   9,
+   13,
+   19,
+   17,
+   11,
+   15
+  ],
+  [
+   11,
+   17,
+   14,
+   20,
+   15,
+   12,
+   18,
+   19,
+   16,
+   13,
+   9,
+   10
+  ],
+  [
+   12,
+   19,
+   16,
+   10,
+   13,
+   9,
+   17,
+   11,
+   15,
+   20,
+   18,
+   14
+  ],
+  [
+   13,
+   9,
+   18,
+   14,
+   19,
+   20,
+   11,
+   10,
+   17,
+   12,
+   15,
+   16
+  ],
+  [
+   15,
+   20,
+   9,
+   11,
+   10,
+   17,
+   14,
+   12,
+   18,
+   16,
+   19,
+   13
+  ],
+  [
+   17,
+   10,
+   13,
+   15,
+   11,
+   19,
+   16,
+   14,
+   9,
+   18,
+   20,
+   12
+  ],
+  [
+   19,
+   16,
+   17,
+   9,
+   18,
+   14,
+   13,
+   15,
+   11,
+   10,
+   12,
+   20
+  ],
+  [
+   20,
+   18,
+   15,
+   17,
+   16,
+   10,
+   12,
+   9,
+   13,
+   11,
+   14,
+   19
+  ],
+  [
+   18,
+   15,
+   19,
+   13,
+   9,
+   16,
+   10,
+   20,
+   12,
+   14,
+   17,
+   11
+  ],
+  [
+   16,
+   13,
+   11,
+   19,
+   12,
+   15,
+   20,
+   18,
+   14,
+   9,
+   10,
+   17
+  ],
+  [
+   14,
+   12,
+   20,
+   18,
+   17,
+   11,
+   19,
+   16,
+   10,
+   15,
+   13,
+   9
+  ]
+ ],
+ "row_note": "the three packs hold the same 12 number rows; only the stars differ",
+ "cards": [
+  {
+   "key": "green-01",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "green",
+   "row": 1,
+   "numbers": {
+    "crimson": 9,
+    "azure": 11,
+    "jade": 10,
+    "amber": 12,
+    "violet": 14,
+    "graphite": 13,
+    "tangerine": 15,
+    "orchid": 17,
+    "ivory": 20,
+    "teal": 19,
+    "pink": 16,
+    "brown": 18
+   },
+   "stars_on_numbers": [
+    11,
+    17
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "green-02",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "green",
+   "row": 2,
+   "numbers": {
+    "crimson": 10,
+    "azure": 14,
+    "jade": 12,
+    "amber": 16,
+    "violet": 20,
+    "graphite": 18,
+    "tangerine": 9,
+    "orchid": 13,
+    "ivory": 19,
+    "teal": 17,
+    "pink": 11,
+    "brown": 15
+   },
+   "stars_on_numbers": [
+    11,
+    17
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "green-03",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "green",
+   "row": 3,
+   "numbers": {
+    "crimson": 11,
+    "azure": 17,
+    "jade": 14,
+    "amber": 20,
+    "violet": 15,
+    "graphite": 12,
+    "tangerine": 18,
+    "orchid": 19,
+    "ivory": 16,
+    "teal": 13,
+    "pink": 9,
+    "brown": 10
+   },
+   "stars_on_numbers": [
+    11,
+    17
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "green-04",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "green",
+   "row": 4,
+   "numbers": {
+    "crimson": 12,
+    "azure": 19,
+    "jade": 16,
+    "amber": 10,
+    "violet": 13,
+    "graphite": 9,
+    "tangerine": 17,
+    "orchid": 11,
+    "ivory": 15,
+    "teal": 20,
+    "pink": 18,
+    "brown": 14
+   },
+   "stars_on_numbers": [
+    11,
+    17
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "green-05",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "green",
+   "row": 5,
+   "numbers": {
+    "crimson": 13,
+    "azure": 9,
+    "jade": 18,
+    "amber": 14,
+    "violet": 19,
+    "graphite": 20,
+    "tangerine": 11,
+    "orchid": 10,
+    "ivory": 17,
+    "teal": 12,
+    "pink": 15,
+    "brown": 16
+   },
+   "stars_on_numbers": [
+    11,
+    17
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "green-06",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "green",
+   "row": 6,
+   "numbers": {
+    "crimson": 15,
+    "azure": 20,
+    "jade": 9,
+    "amber": 11,
+    "violet": 10,
+    "graphite": 17,
+    "tangerine": 14,
+    "orchid": 12,
+    "ivory": 18,
+    "teal": 16,
+    "pink": 19,
+    "brown": 13
+   },
+   "stars_on_numbers": [
+    11,
+    17
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "green-07",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "green",
+   "row": 7,
+   "numbers": {
+    "crimson": 17,
+    "azure": 10,
+    "jade": 13,
+    "amber": 15,
+    "violet": 11,
+    "graphite": 19,
+    "tangerine": 16,
+    "orchid": 14,
+    "ivory": 9,
+    "teal": 18,
+    "pink": 20,
+    "brown": 12
+   },
+   "stars_on_numbers": [
+    11,
+    17
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "green-08",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "green",
+   "row": 8,
+   "numbers": {
+    "crimson": 19,
+    "azure": 16,
+    "jade": 17,
+    "amber": 9,
+    "violet": 18,
+    "graphite": 14,
+    "tangerine": 13,
+    "orchid": 15,
+    "ivory": 11,
+    "teal": 10,
+    "pink": 12,
+    "brown": 20
+   },
+   "stars_on_numbers": [
+    11,
+    17
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "green-09",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "green",
+   "row": 9,
+   "numbers": {
+    "crimson": 20,
+    "azure": 18,
+    "jade": 15,
+    "amber": 17,
+    "violet": 16,
+    "graphite": 10,
+    "tangerine": 12,
+    "orchid": 9,
+    "ivory": 13,
+    "teal": 11,
+    "pink": 14,
+    "brown": 19
+   },
+   "stars_on_numbers": [
+    11,
+    17
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "green-10",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "green",
+   "row": 10,
+   "numbers": {
+    "crimson": 18,
+    "azure": 15,
+    "jade": 19,
+    "amber": 13,
+    "violet": 9,
+    "graphite": 16,
+    "tangerine": 10,
+    "orchid": 20,
+    "ivory": 12,
+    "teal": 14,
+    "pink": 17,
+    "brown": 11
+   },
+   "stars_on_numbers": [
+    11,
+    17
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "green-11",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "green",
+   "row": 11,
+   "numbers": {
+    "crimson": 16,
+    "azure": 13,
+    "jade": 11,
+    "amber": 19,
+    "violet": 12,
+    "graphite": 15,
+    "tangerine": 20,
+    "orchid": 18,
+    "ivory": 14,
+    "teal": 9,
+    "pink": 10,
+    "brown": 17
+   },
+   "stars_on_numbers": [
+    11,
+    17
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "green-12",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "green",
+   "row": 12,
+   "numbers": {
+    "crimson": 14,
+    "azure": 12,
+    "jade": 20,
+    "amber": 18,
+    "violet": 17,
+    "graphite": 11,
+    "tangerine": 19,
+    "orchid": 16,
+    "ivory": 10,
+    "teal": 15,
+    "pink": 13,
+    "brown": 9
+   },
+   "stars_on_numbers": [
+    11,
+    17
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "yellow-01",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "yellow",
+   "row": 1,
+   "numbers": {
+    "crimson": 9,
+    "azure": 11,
+    "jade": 10,
+    "amber": 12,
+    "violet": 14,
+    "graphite": 13,
+    "tangerine": 15,
+    "orchid": 17,
+    "ivory": 20,
+    "teal": 19,
+    "pink": 16,
+    "brown": 18
+   },
+   "stars_on_numbers": [
+    9,
+    13,
+    15,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "yellow-02",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "yellow",
+   "row": 2,
+   "numbers": {
+    "crimson": 10,
+    "azure": 14,
+    "jade": 12,
+    "amber": 16,
+    "violet": 20,
+    "graphite": 18,
+    "tangerine": 9,
+    "orchid": 13,
+    "ivory": 19,
+    "teal": 17,
+    "pink": 11,
+    "brown": 15
+   },
+   "stars_on_numbers": [
+    9,
+    13,
+    15,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "yellow-03",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "yellow",
+   "row": 3,
+   "numbers": {
+    "crimson": 11,
+    "azure": 17,
+    "jade": 14,
+    "amber": 20,
+    "violet": 15,
+    "graphite": 12,
+    "tangerine": 18,
+    "orchid": 19,
+    "ivory": 16,
+    "teal": 13,
+    "pink": 9,
+    "brown": 10
+   },
+   "stars_on_numbers": [
+    9,
+    13,
+    15,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "yellow-04",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "yellow",
+   "row": 4,
+   "numbers": {
+    "crimson": 12,
+    "azure": 19,
+    "jade": 16,
+    "amber": 10,
+    "violet": 13,
+    "graphite": 9,
+    "tangerine": 17,
+    "orchid": 11,
+    "ivory": 15,
+    "teal": 20,
+    "pink": 18,
+    "brown": 14
+   },
+   "stars_on_numbers": [
+    9,
+    13,
+    15,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "yellow-05",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "yellow",
+   "row": 5,
+   "numbers": {
+    "crimson": 13,
+    "azure": 9,
+    "jade": 18,
+    "amber": 14,
+    "violet": 19,
+    "graphite": 20,
+    "tangerine": 11,
+    "orchid": 10,
+    "ivory": 17,
+    "teal": 12,
+    "pink": 15,
+    "brown": 16
+   },
+   "stars_on_numbers": [
+    9,
+    13,
+    15,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "yellow-06",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "yellow",
+   "row": 6,
+   "numbers": {
+    "crimson": 15,
+    "azure": 20,
+    "jade": 9,
+    "amber": 11,
+    "violet": 10,
+    "graphite": 17,
+    "tangerine": 14,
+    "orchid": 12,
+    "ivory": 18,
+    "teal": 16,
+    "pink": 19,
+    "brown": 13
+   },
+   "stars_on_numbers": [
+    9,
+    13,
+    15,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "yellow-07",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "yellow",
+   "row": 7,
+   "numbers": {
+    "crimson": 17,
+    "azure": 10,
+    "jade": 13,
+    "amber": 15,
+    "violet": 11,
+    "graphite": 19,
+    "tangerine": 16,
+    "orchid": 14,
+    "ivory": 9,
+    "teal": 18,
+    "pink": 20,
+    "brown": 12
+   },
+   "stars_on_numbers": [
+    9,
+    13,
+    15,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "yellow-08",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "yellow",
+   "row": 8,
+   "numbers": {
+    "crimson": 19,
+    "azure": 16,
+    "jade": 17,
+    "amber": 9,
+    "violet": 18,
+    "graphite": 14,
+    "tangerine": 13,
+    "orchid": 15,
+    "ivory": 11,
+    "teal": 10,
+    "pink": 12,
+    "brown": 20
+   },
+   "stars_on_numbers": [
+    9,
+    13,
+    15,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "yellow-09",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "yellow",
+   "row": 9,
+   "numbers": {
+    "crimson": 20,
+    "azure": 18,
+    "jade": 15,
+    "amber": 17,
+    "violet": 16,
+    "graphite": 10,
+    "tangerine": 12,
+    "orchid": 9,
+    "ivory": 13,
+    "teal": 11,
+    "pink": 14,
+    "brown": 19
+   },
+   "stars_on_numbers": [
+    9,
+    13,
+    15,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "yellow-10",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "yellow",
+   "row": 10,
+   "numbers": {
+    "crimson": 18,
+    "azure": 15,
+    "jade": 19,
+    "amber": 13,
+    "violet": 9,
+    "graphite": 16,
+    "tangerine": 10,
+    "orchid": 20,
+    "ivory": 12,
+    "teal": 14,
+    "pink": 17,
+    "brown": 11
+   },
+   "stars_on_numbers": [
+    9,
+    13,
+    15,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "yellow-11",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "yellow",
+   "row": 11,
+   "numbers": {
+    "crimson": 16,
+    "azure": 13,
+    "jade": 11,
+    "amber": 19,
+    "violet": 12,
+    "graphite": 15,
+    "tangerine": 20,
+    "orchid": 18,
+    "ivory": 14,
+    "teal": 9,
+    "pink": 10,
+    "brown": 17
+   },
+   "stars_on_numbers": [
+    9,
+    13,
+    15,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "yellow-12",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "yellow",
+   "row": 12,
+   "numbers": {
+    "crimson": 14,
+    "azure": 12,
+    "jade": 20,
+    "amber": 18,
+    "violet": 17,
+    "graphite": 11,
+    "tangerine": 19,
+    "orchid": 16,
+    "ivory": 10,
+    "teal": 15,
+    "pink": 13,
+    "brown": 9
+   },
+   "stars_on_numbers": [
+    9,
+    13,
+    15,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "red-01",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "red",
+   "row": 1,
+   "numbers": {
+    "crimson": 9,
+    "azure": 11,
+    "jade": 10,
+    "amber": 12,
+    "violet": 14,
+    "graphite": 13,
+    "tangerine": 15,
+    "orchid": 17,
+    "ivory": 20,
+    "teal": 19,
+    "pink": 16,
+    "brown": 18
+   },
+   "stars_on_numbers": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "red-02",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "red",
+   "row": 2,
+   "numbers": {
+    "crimson": 10,
+    "azure": 14,
+    "jade": 12,
+    "amber": 16,
+    "violet": 20,
+    "graphite": 18,
+    "tangerine": 9,
+    "orchid": 13,
+    "ivory": 19,
+    "teal": 17,
+    "pink": 11,
+    "brown": 15
+   },
+   "stars_on_numbers": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "red-03",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "red",
+   "row": 3,
+   "numbers": {
+    "crimson": 11,
+    "azure": 17,
+    "jade": 14,
+    "amber": 20,
+    "violet": 15,
+    "graphite": 12,
+    "tangerine": 18,
+    "orchid": 19,
+    "ivory": 16,
+    "teal": 13,
+    "pink": 9,
+    "brown": 10
+   },
+   "stars_on_numbers": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "red-04",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "red",
+   "row": 4,
+   "numbers": {
+    "crimson": 12,
+    "azure": 19,
+    "jade": 16,
+    "amber": 10,
+    "violet": 13,
+    "graphite": 9,
+    "tangerine": 17,
+    "orchid": 11,
+    "ivory": 15,
+    "teal": 20,
+    "pink": 18,
+    "brown": 14
+   },
+   "stars_on_numbers": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "red-05",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "red",
+   "row": 5,
+   "numbers": {
+    "crimson": 13,
+    "azure": 9,
+    "jade": 18,
+    "amber": 14,
+    "violet": 19,
+    "graphite": 20,
+    "tangerine": 11,
+    "orchid": 10,
+    "ivory": 17,
+    "teal": 12,
+    "pink": 15,
+    "brown": 16
+   },
+   "stars_on_numbers": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "red-06",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "red",
+   "row": 6,
+   "numbers": {
+    "crimson": 15,
+    "azure": 20,
+    "jade": 9,
+    "amber": 11,
+    "violet": 10,
+    "graphite": 17,
+    "tangerine": 14,
+    "orchid": 12,
+    "ivory": 18,
+    "teal": 16,
+    "pink": 19,
+    "brown": 13
+   },
+   "stars_on_numbers": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "red-07",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "red",
+   "row": 7,
+   "numbers": {
+    "crimson": 17,
+    "azure": 10,
+    "jade": 13,
+    "amber": 15,
+    "violet": 11,
+    "graphite": 19,
+    "tangerine": 16,
+    "orchid": 14,
+    "ivory": 9,
+    "teal": 18,
+    "pink": 20,
+    "brown": 12
+   },
+   "stars_on_numbers": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "red-08",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "red",
+   "row": 8,
+   "numbers": {
+    "crimson": 19,
+    "azure": 16,
+    "jade": 17,
+    "amber": 9,
+    "violet": 18,
+    "graphite": 14,
+    "tangerine": 13,
+    "orchid": 15,
+    "ivory": 11,
+    "teal": 10,
+    "pink": 12,
+    "brown": 20
+   },
+   "stars_on_numbers": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "red-09",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "red",
+   "row": 9,
+   "numbers": {
+    "crimson": 20,
+    "azure": 18,
+    "jade": 15,
+    "amber": 17,
+    "violet": 16,
+    "graphite": 10,
+    "tangerine": 12,
+    "orchid": 9,
+    "ivory": 13,
+    "teal": 11,
+    "pink": 14,
+    "brown": 19
+   },
+   "stars_on_numbers": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "red-10",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "red",
+   "row": 10,
+   "numbers": {
+    "crimson": 18,
+    "azure": 15,
+    "jade": 19,
+    "amber": 13,
+    "violet": 9,
+    "graphite": 16,
+    "tangerine": 10,
+    "orchid": 20,
+    "ivory": 12,
+    "teal": 14,
+    "pink": 17,
+    "brown": 11
+   },
+   "stars_on_numbers": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "red-11",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "red",
+   "row": 11,
+   "numbers": {
+    "crimson": 16,
+    "azure": 13,
+    "jade": 11,
+    "amber": 19,
+    "violet": 12,
+    "graphite": 15,
+    "tangerine": 20,
+    "orchid": 18,
+    "ivory": 14,
+    "teal": 9,
+    "pink": 10,
+    "brown": 17
+   },
+   "stars_on_numbers": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "red-12",
+   "kind": "rival card",
+   "copies": 1,
+   "pack": "red",
+   "row": 12,
+   "numbers": {
+    "crimson": 14,
+    "azure": 12,
+    "jade": 20,
+    "amber": 18,
+    "violet": 17,
+    "graphite": 11,
+    "tangerine": 19,
+    "orchid": 16,
+    "ivory": 10,
+    "teal": 15,
+    "pink": 13,
+    "brown": 9
+   },
+   "stars_on_numbers": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ],
+   "corner_number": "9-10:0, 11-14:1, 15-18:2, 19-20:3",
+   "text": "Each colour drives its number; a star gives it the star ability.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-slip-slip",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "slip",
+   "arch": "slip",
+   "text": "Starred rivals use slip; arch-rivals also use slip.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-slip-throttle",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "slip",
+   "arch": "throttle",
+   "text": "Starred rivals use slip; arch-rivals also use throttle.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-slip-speed2",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "slip",
+   "arch": "speed2",
+   "text": "Starred rivals use slip; arch-rivals also use speed2.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-slip-nimble",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "slip",
+   "arch": "nimble",
+   "text": "Starred rivals use slip; arch-rivals also use nimble.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-slip-impede",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "slip",
+   "arch": "impede",
+   "text": "Starred rivals use slip; arch-rivals also use impede.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-slip-reckless",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "slip",
+   "arch": "reckless",
+   "text": "Starred rivals use slip; arch-rivals also use reckless.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-throttle-slip",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "throttle",
+   "arch": "slip",
+   "text": "Starred rivals use throttle; arch-rivals also use slip.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-throttle-throttle",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "throttle",
+   "arch": "throttle",
+   "text": "Starred rivals use throttle; arch-rivals also use throttle.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-throttle-speed2",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "throttle",
+   "arch": "speed2",
+   "text": "Starred rivals use throttle; arch-rivals also use speed2.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-throttle-nimble",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "throttle",
+   "arch": "nimble",
+   "text": "Starred rivals use throttle; arch-rivals also use nimble.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-throttle-impede",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "throttle",
+   "arch": "impede",
+   "text": "Starred rivals use throttle; arch-rivals also use impede.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-throttle-reckless",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "throttle",
+   "arch": "reckless",
+   "text": "Starred rivals use throttle; arch-rivals also use reckless.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-draft-slip",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "draft",
+   "arch": "slip",
+   "text": "Starred rivals use draft; arch-rivals also use slip.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-draft-throttle",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "draft",
+   "arch": "throttle",
+   "text": "Starred rivals use draft; arch-rivals also use throttle.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-draft-speed2",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "draft",
+   "arch": "speed2",
+   "text": "Starred rivals use draft; arch-rivals also use speed2.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-draft-nimble",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "draft",
+   "arch": "nimble",
+   "text": "Starred rivals use draft; arch-rivals also use nimble.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-draft-impede",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "draft",
+   "arch": "impede",
+   "text": "Starred rivals use draft; arch-rivals also use impede.",
+   "source": "photo"
+  },
+  {
+   "key": "ability-draft-reckless",
+   "kind": "ability card",
+   "copies": 2,
+   "star": "draft",
+   "arch": "reckless",
+   "text": "Starred rivals use draft; arch-rivals also use reckless.",
+   "source": "photo"
+  },
+  {
+   "key": "s9",
+   "kind": "sponsor card",
+   "copies": 7,
+   "sp": 2,
+   "now": 1,
+   "text": "Speed 2. One use. Quick play.",
+   "source": "photo"
+  },
+  {
+   "key": "s10",
+   "kind": "sponsor card",
+   "copies": 7,
+   "sp": 4,
+   "dig": 2,
+   "text": "Speed 4. One use. Salvage 2.",
+   "source": "photo"
+  },
+  {
+   "key": "s11",
+   "kind": "sponsor card",
+   "copies": 7,
+   "sp": 7,
+   "lim": -1,
+   "text": "Speed 7. Corner limits -1. One use.",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}

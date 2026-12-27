@@ -1,0 +1,209 @@
+{
+ "box": "x3",
+ "cards": [
+  {
+   "key": "circuit-ochre",
+   "kind": "circuit card",
+   "copies": 1,
+   "laps": 2,
+   "spaces": 71,
+   "corners": 7,
+   "gaps": [
+    7,
+    6,
+    10,
+    12,
+    9,
+    7,
+    20
+   ],
+   "letters": {
+    "A": 4,
+    "B": 3,
+    "C": 6,
+    "D": 5,
+    "E": 4
+   },
+   "text": "Circuit Ochre Valley: 2 lap(s) of 71 spaces; press letters by the speed limit of their corner.",
+   "source": "photo"
+  },
+  {
+   "key": "circuit-wood",
+   "kind": "circuit card",
+   "copies": 1,
+   "laps": 2,
+   "spaces": 62,
+   "corners": 6,
+   "gaps": [
+    12,
+    1,
+    13,
+    8,
+    7,
+    21
+   ],
+   "letters": {
+    "A": 5,
+    "B": 2,
+    "C": 6,
+    "D": 4,
+    "E": 4
+   },
+   "text": "Circuit Ironwood Ring: 2 lap(s) of 62 spaces; press letters by the speed limit of their corner.",
+   "source": "photo"
+  },
+  {
+   "key": "e19",
+   "kind": "event card",
+   "copies": 1,
+   "season": 6,
+   "race": 1,
+   "circuit": "riviera",
+   "sponsors": 1,
+   "press": [
+    4
+   ],
+   "rules": {
+    "slipless": 1
+   },
+   "text": "Every slipstream is 1 space shorter.",
+   "source": "photo"
+  },
+  {
+   "key": "e20",
+   "kind": "event card",
+   "copies": 1,
+   "season": 6,
+   "race": 2,
+   "circuit": "wood",
+   "sponsors": 1,
+   "press": [
+    3
+   ],
+   "rules": {
+    "calmstart": 1
+   },
+   "text": "All your Stress cards start in your discard.",
+   "source": "photo"
+  },
+  {
+   "key": "e21",
+   "kind": "event card",
+   "copies": 1,
+   "season": 6,
+   "race": 3,
+   "circuit": "lagoon",
+   "sponsors": 0,
+   "press": [],
+   "rules": {
+    "crossB": {
+     "corner": 1,
+     "n": 2
+    }
+   },
+   "text": "Every lap, the first 2 cars over corner B get a sponsor card.",
+   "source": "photo"
+  },
+  {
+   "key": "e22",
+   "kind": "event card",
+   "copies": 1,
+   "season": 6,
+   "race": 4,
+   "circuit": "ochre",
+   "sponsors": 1,
+   "press": [
+    1
+   ],
+   "rules": {
+    "tune": 1
+   },
+   "text": "Before the race you choose: 1 heat and 1 stress more, or 1 of each less.",
+   "source": "photo"
+  },
+  {
+   "key": "g61",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "lim": 1,
+   "plus": 1,
+   "again": 1,
+   "calm": 1,
+   "text": "+1 speed card from the deck. Corner limits +1. Drop 1 stress. Slipstream again.",
+   "source": "photo"
+  },
+  {
+   "key": "g62",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 1,
+   "again": 1,
+   "slip": 1,
+   "text": "Speed 1. Slipstream +1. Slipstream again.",
+   "source": "photo"
+  },
+  {
+   "key": "g63",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 1,
+   "again": 1,
+   "back": 1,
+   "text": "Speed 1. Comes back. Slipstream again.",
+   "source": "photo"
+  },
+  {
+   "key": "g64",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 2,
+   "again": 1,
+   "now": 1,
+   "text": "Speed 2. Quick play. Slipstream again.",
+   "source": "photo"
+  },
+  {
+   "key": "g65",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 3,
+   "vals": [
+    2,
+    3
+   ],
+   "again": 1,
+   "text": "Speed 2 or 3. Slipstream again.",
+   "source": "photo"
+  },
+  {
+   "key": "g66",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 6,
+   "vals": [
+    4,
+    6
+   ],
+   "again": 1,
+   "heat": 1,
+   "text": "Speed 4 or 6. Pay 1 heat. Slipstream again.",
+   "source": "photo"
+  },
+  {
+   "key": "s8",
+   "kind": "sponsor card",
+   "copies": 7,
+   "sp": 4,
+   "vals": [
+    0,
+    4
+   ],
+   "again": 1,
+   "text": "Speed 0 or 4. One use. Slipstream again.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [],
+ "printed": "see coverage.md",
+ "in_source": "cards, circuit cards, event cards seen as photos"
+}

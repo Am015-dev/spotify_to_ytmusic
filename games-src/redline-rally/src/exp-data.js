@@ -59,10 +59,10 @@ EVENTS.push(
 );
 
 /* Box 4, the rivals: 36 rival cards (3 packs of 12) and 36 ability cards. Every pack has the same 12 rows of top speeds, one for each of the 12 colours (order of COLS);
-   the corner number and the star follow from the top speed. Rows 1-6 from photos, 7-12 ours (which numbers each colour still needs is certain, only how they fall together is not). */
-var RIVAL_ROWS = [[9, 11, 10, 12, 14, 13, 15, 17, 20, 19, 16, 18], [10, 14, 12, 16, 20, 18, 9, 13, 19, 17, 11, 15], [15, 20, 9, 11, 10, 17, 14, 12, 18, 16, 19, 13], [16, 13, 11, 19, 12, 15, 20, 18, 14, 9, 10, 17],
-  [20, 18, 15, 17, 16, 10, 12, 9, 13, 11, 14, 19], [19, 16, 17, 9, 18, 14, 13, 15, 11, 10, 12, 20], [12, 10, 13, 15, 9, 16, 11, 19, 17, 18, 20, 14], [14, 12, 18, 20, 11, 9, 19, 10, 15, 13, 17, 16],
-  [11, 15, 20, 13, 17, 19, 10, 14, 16, 12, 18, 9], [13, 9, 14, 18, 19, 12, 17, 16, 10, 20, 15, 11], [18, 17, 19, 14, 13, 11, 16, 20, 12, 15, 9, 10], [17, 19, 16, 10, 15, 20, 18, 11, 9, 14, 13, 12]];
+   the corner number and the star follow from the top speed. Rows and ability pairs as printed (content/x4.json). */
+var RIVAL_ROWS = [[9, 11, 10, 12, 14, 13, 15, 17, 20, 19, 16, 18], [10, 14, 12, 16, 20, 18, 9, 13, 19, 17, 11, 15], [11, 17, 14, 20, 15, 12, 18, 19, 16, 13, 9, 10], [12, 19, 16, 10, 13, 9, 17, 11, 15, 20, 18, 14],
+  [13, 9, 18, 14, 19, 20, 11, 10, 17, 12, 15, 16], [15, 20, 9, 11, 10, 17, 14, 12, 18, 16, 19, 13], [17, 10, 13, 15, 11, 19, 16, 14, 9, 18, 20, 12], [19, 16, 17, 9, 18, 14, 13, 15, 11, 10, 12, 20],
+  [20, 18, 15, 17, 16, 10, 12, 9, 13, 11, 14, 19], [18, 15, 19, 13, 9, 16, 10, 20, 12, 14, 17, 11], [16, 13, 11, 19, 12, 15, 20, 18, 14, 9, 10, 17], [14, 12, 20, 18, 17, 11, 19, 16, 10, 15, 13, 9]];
 var RIVAL_STARS = [[11, 17], [9, 13, 15, 19], [9, 11, 13, 15, 17, 19]], RIVAL_PACK = ['green', 'yellow', 'red'], RIVAL_LEVELS = { 1: [0], 2: [0], 3: [0, 1], 4: [1], 5: [1, 2], 6: [2] };   /* level: its packs. Level 1 has no stars */
 var RIVAL_NAMES = ['Frost', 'Thorn', 'Slate', 'Birch', 'Marsh', 'Cole'];   /* rivals 6 to 11, after LEGEND_NAMES */
 var ABILITIES = {
@@ -70,5 +70,8 @@ var ABILITIES = {
   slip: ['Slipstream', 'Beside or right behind a car: 2 further.'], reckless: ['Reckless', 'In a corner: it may cross one more corner line.'], impede: ['Roadblock', 'It stands across the road. Its space is full, and nobody may slipstream from right behind it.'],
   nimble: ['Nimble', 'Never blocked. On a full space it stands beside the road and drives first next round.']
 };
-/* ability card k = [star ability, ability of the arch-rivals]. Six pairs are printed so for certain; the shares of the other 30 are ours */
-function abilityCard(k) { return [['throttle', 'draft', 'slip'][Math.floor(k / 12)], ['throttle', 'speed2', 'nimble', 'slip', 'draft', 'impede', 'reckless'][k % 7]]; }
+/* ability card k = [star ability, ability of the arch-rivals]: 18 pairs, two cards of each */
+function abilityCard(k) { k %= 18; return [['slip', 'throttle', 'draft'][Math.floor(k / 6)], ['slip', 'throttle', 'speed2', 'nimble', 'impede', 'reckless'][k % 6]]; }
+/* corner letters as on the printed circuit cards, one entry per corner in racing order ('' = no letter). Circuits without an entry: A, B, C.. in order */
+Object.entries({ canyon: ['A/E', 'B', 'C', 'D'], lagoon: ['A/D', 'B/E', 'C'], storm: ['', 'A/E', 'B', 'C', 'D'], cactus: ['', 'A/E', 'B', 'C', '', 'D'], pass: ['', 'A', '', 'B', '', 'C', 'D', '', '', 'E', ''],
+  dune: ['', 'A/E', 'B', 'C', 'D'], ochre: ['A', 'B', '', 'C', 'D', '', 'E'], wood: ['A', '', 'B', 'C', 'D', 'E'] }).forEach(function (q) { TRACKDEFS[q[0]].post = q[1]; });

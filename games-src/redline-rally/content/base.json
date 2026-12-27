@@ -1,0 +1,1218 @@
+{
+ "box": "base",
+ "cards": [
+  {
+   "key": "circuit-canyon",
+   "kind": "circuit card",
+   "copies": 1,
+   "laps": 2,
+   "spaces": 69,
+   "corners": 4,
+   "gaps": [
+    21,
+    16,
+    8,
+    24
+   ],
+   "letters": {
+    "A": 7,
+    "B": 3,
+    "C": 3,
+    "D": 2,
+    "E": 7
+   },
+   "text": "Circuit Red Canyon: 2 lap(s) of 69 spaces; press letters by the speed limit of their corner.",
+   "source": "photo"
+  },
+  {
+   "key": "circuit-moor",
+   "kind": "circuit card",
+   "copies": 1,
+   "laps": 2,
+   "spaces": 63,
+   "corners": 5,
+   "gaps": [
+    15,
+    7,
+    6,
+    5,
+    30
+   ],
+   "letters": {
+    "A": 10,
+    "B": 6,
+    "C": 5,
+    "D": 4,
+    "E": 3
+   },
+   "text": "Circuit Foxmoor Park: 2 lap(s) of 63 spaces; press letters by the speed limit of their corner.",
+   "source": "photo"
+  },
+  {
+   "key": "circuit-riviera",
+   "kind": "circuit card",
+   "copies": 1,
+   "laps": 2,
+   "spaces": 60,
+   "corners": 5,
+   "gaps": [
+    8,
+    7,
+    12,
+    8,
+    25
+   ],
+   "letters": {
+    "A": 5,
+    "B": 2,
+    "C": 4,
+    "D": 3,
+    "E": 4
+   },
+   "text": "Circuit Riviera Coast: 2 lap(s) of 60 spaces; press letters by the speed limit of their corner.",
+   "source": "photo"
+  },
+  {
+   "key": "circuit-lagoon",
+   "kind": "circuit card",
+   "copies": 1,
+   "laps": 3,
+   "spaces": 54,
+   "corners": 3,
+   "gaps": [
+    9,
+    7,
+    38
+   ],
+   "letters": {
+    "A": 5,
+    "B": 2,
+    "C": 3,
+    "D": 5,
+    "E": 2
+   },
+   "text": "Circuit Lagoon Straight: 3 lap(s) of 54 spaces; press letters by the speed limit of their corner.",
+   "source": "photo"
+  },
+  {
+   "key": "e1",
+   "kind": "event card",
+   "copies": 1,
+   "season": 1,
+   "race": 1,
+   "circuit": "moor",
+   "sponsors": 2,
+   "press": [
+    0
+   ],
+   "rules": {
+    "lap1": 3
+   },
+   "text": "The first three cars to finish lap 1 get a sponsor card.",
+   "source": "photo"
+  },
+  {
+   "key": "e2",
+   "kind": "event card",
+   "copies": 1,
+   "season": 1,
+   "race": 2,
+   "circuit": "canyon",
+   "sponsors": 1,
+   "press": [
+    1
+   ],
+   "rules": {
+    "fast": 15
+   },
+   "text": "Every time you reach speed 15 you get a sponsor card.",
+   "source": "photo"
+  },
+  {
+   "key": "e3",
+   "kind": "event card",
+   "copies": 1,
+   "season": 1,
+   "race": 3,
+   "circuit": "lagoon",
+   "sponsors": 1,
+   "press": [
+    2
+   ],
+   "rules": {
+    "laps": -1,
+    "win": 2
+   },
+   "text": "One lap less. The winner gets 2 extra points.",
+   "source": "photo"
+  },
+  {
+   "key": "e4",
+   "kind": "event card",
+   "copies": 1,
+   "season": 2,
+   "race": 1,
+   "circuit": "lagoon",
+   "sponsors": 2,
+   "press": [
+    1
+   ],
+   "rules": {
+    "eng": 1
+   },
+   "text": "Everyone has 1 heat more in the engine.",
+   "source": "photo"
+  },
+  {
+   "key": "e5",
+   "kind": "event card",
+   "copies": 1,
+   "season": 2,
+   "race": 2,
+   "circuit": "moor",
+   "sponsors": 1,
+   "press": [
+    2,
+    4
+   ],
+   "rules": {
+    "laps": 1,
+    "hand": 1
+   },
+   "text": "One lap more, and everyone holds 8 cards instead of 7.",
+   "source": "photo"
+  },
+  {
+   "key": "e6",
+   "kind": "event card",
+   "copies": 1,
+   "season": 2,
+   "race": 3,
+   "circuit": "riviera",
+   "sponsors": 1,
+   "press": [
+    2
+   ],
+   "rules": {
+    "podium": 1
+   },
+   "text": "The first three each get 1 extra point.",
+   "source": "photo"
+  },
+  {
+   "key": "e7",
+   "kind": "event card",
+   "copies": 1,
+   "season": 3,
+   "race": 1,
+   "circuit": "canyon",
+   "sponsors": 3,
+   "press": [
+    0
+   ],
+   "rules": {},
+   "text": "Everyone starts with 3 sponsor cards.",
+   "source": "photo"
+  },
+  {
+   "key": "e8",
+   "kind": "event card",
+   "copies": 1,
+   "season": 3,
+   "race": 2,
+   "circuit": "moor",
+   "sponsors": 1,
+   "press": [
+    1,
+    3
+   ],
+   "rules": {
+    "pass": 3
+   },
+   "text": "Pass 3 cars in one turn: you get a sponsor card.",
+   "source": "photo"
+  },
+  {
+   "key": "e9",
+   "kind": "event card",
+   "copies": 1,
+   "season": 3,
+   "race": 3,
+   "circuit": "riviera",
+   "sponsors": 1,
+   "press": [
+    3
+   ],
+   "rules": {
+    "eng": -2,
+    "x": -1,
+    "hand": -1
+   },
+   "text": "2 heat less, 1 stress card less, and a hand of 6.",
+   "source": "photo"
+  },
+  {
+   "key": "e10",
+   "kind": "event card",
+   "copies": 1,
+   "season": 3,
+   "race": 4,
+   "circuit": "lagoon",
+   "sponsors": 0,
+   "press": [
+    0
+   ],
+   "rules": {
+    "x": 1,
+    "out": 1
+   },
+   "text": "1 stress card more. Spin, and you are out of the race with 0 points.",
+   "source": "photo"
+  },
+  {
+   "key": "g1",
+   "kind": "garage card",
+   "copies": 2,
+   "sp": 4,
+   "plus": 1,
+   "text": "Speed 4. +1 speed card from the deck.",
+   "source": "photo"
+  },
+  {
+   "key": "g2",
+   "kind": "garage card",
+   "copies": 2,
+   "plus": 3,
+   "text": "+3 speed cards from the deck.",
+   "source": "photo"
+  },
+  {
+   "key": "g3",
+   "kind": "garage card",
+   "copies": 2,
+   "cool": 3,
+   "plus": 1,
+   "text": "+1 speed card from the deck. Cool 3.",
+   "source": "photo"
+  },
+  {
+   "key": "g4",
+   "kind": "garage card",
+   "copies": 2,
+   "sp": 3,
+   "calm": 2,
+   "text": "Speed 3. Drop 2 stress.",
+   "source": "photo"
+  },
+  {
+   "key": "g5",
+   "kind": "garage card",
+   "copies": 2,
+   "sp": 5,
+   "calm": 1,
+   "text": "Speed 5. Drop 1 stress.",
+   "source": "photo"
+  },
+  {
+   "key": "g6",
+   "kind": "garage card",
+   "copies": 2,
+   "sp": 1,
+   "calm": 3,
+   "text": "Speed 1. Drop 3 stress.",
+   "source": "photo"
+  },
+  {
+   "key": "g7",
+   "kind": "garage card",
+   "copies": 2,
+   "sp": 4,
+   "vals": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "heat": 1,
+   "text": "Speed 1, 2, 3 or 4. Pay 1 heat.",
+   "source": "photo"
+  },
+  {
+   "key": "g8",
+   "kind": "garage card",
+   "copies": 2,
+   "sp": 3,
+   "vals": [
+    1,
+    3
+   ],
+   "text": "Speed 1 or 3.",
+   "source": "photo"
+  },
+  {
+   "key": "g9",
+   "kind": "garage card",
+   "copies": 2,
+   "sp": 4,
+   "vals": [
+    2,
+    4
+   ],
+   "text": "Speed 2 or 4.",
+   "source": "photo"
+  },
+  {
+   "key": "g10",
+   "kind": "garage card",
+   "copies": 2,
+   "sp": 5,
+   "vals": [
+    1,
+    5
+   ],
+   "text": "Speed 1 or 5.",
+   "source": "photo"
+  },
+  {
+   "key": "g11",
+   "kind": "garage card",
+   "copies": 2,
+   "sp": 6,
+   "cool": 1,
+   "heat": 1,
+   "text": "Speed 6. Pay 1 heat. Cool 1.",
+   "source": "photo"
+  },
+  {
+   "key": "g12",
+   "kind": "garage card",
+   "copies": 2,
+   "sp": 1,
+   "cool": 2,
+   "text": "Speed 1. Cool 2.",
+   "source": "photo"
+  },
+  {
+   "key": "g13",
+   "kind": "garage card",
+   "copies": 2,
+   "sp": 3,
+   "cool": 1,
+   "text": "Speed 3. Cool 1.",
+   "source": "photo"
+  },
+  {
+   "key": "g14",
+   "kind": "garage card",
+   "copies": 2,
+   "sp": 1,
+   "slip": 2,
+   "text": "Speed 1. Slipstream +2.",
+   "source": "photo"
+  },
+  {
+   "key": "g15",
+   "kind": "garage card",
+   "copies": 2,
+   "sp": 2,
+   "slip": 2,
+   "text": "Speed 2. Slipstream +2.",
+   "source": "photo"
+  },
+  {
+   "key": "g16",
+   "kind": "garage card",
+   "copies": 2,
+   "sp": 3,
+   "slip": 2,
+   "text": "Speed 3. Slipstream +2.",
+   "source": "photo"
+  },
+  {
+   "key": "g17",
+   "kind": "garage card",
+   "copies": 2,
+   "hot": 1,
+   "text": "Works like any heat card. It starts in your deck.",
+   "source": "photo"
+  },
+  {
+   "key": "g18",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 6,
+   "heat": 1,
+   "calm": 3,
+   "text": "Speed 6. Pay 1 heat. Drop 3 stress.",
+   "source": "photo"
+  },
+  {
+   "key": "g19",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 2,
+   "cool": 1,
+   "scrap": 2,
+   "calm": 1,
+   "text": "Speed 2. Scrap 2. Cool 1. Drop 1 stress.",
+   "source": "photo"
+  },
+  {
+   "key": "g20",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 2,
+   "calm": 1,
+   "slip": 1,
+   "text": "Speed 2. Slipstream +1. Drop 1 stress.",
+   "source": "photo"
+  },
+  {
+   "key": "g21",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 4,
+   "cool": 1,
+   "scrap": 2,
+   "text": "Speed 4. Scrap 2. Cool 1.",
+   "source": "photo"
+  },
+  {
+   "key": "g22",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 2,
+   "dig": 2,
+   "text": "Speed 2. Salvage 2.",
+   "source": "photo"
+  },
+  {
+   "key": "g23",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "cool": 1,
+   "plus": 1,
+   "dig": 2,
+   "text": "+1 speed card from the deck. Cool 1. Salvage 2.",
+   "source": "photo"
+  },
+  {
+   "key": "g24",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 1,
+   "now": 1,
+   "scrap": 1,
+   "text": "Speed 1. Scrap 1. Quick play.",
+   "source": "photo"
+  },
+  {
+   "key": "g25",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 2,
+   "now": 1,
+   "scrap": 2,
+   "text": "Speed 2. Scrap 2. Quick play.",
+   "source": "photo"
+  },
+  {
+   "key": "g26",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 3,
+   "now": 1,
+   "scrap": 3,
+   "text": "Speed 3. Scrap 3. Quick play.",
+   "source": "photo"
+  },
+  {
+   "key": "g27",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 4,
+   "cool": 1,
+   "now": 1,
+   "heat": 1,
+   "text": "Speed 4. Pay 1 heat. Cool 1. Quick play.",
+   "source": "photo"
+  },
+  {
+   "key": "g28",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 1,
+   "now": 1,
+   "scrap": 5,
+   "gas": 1,
+   "text": "Speed 1. Scrap 5. Quick play. Full gas.",
+   "source": "photo"
+  },
+  {
+   "key": "g29",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "plus": 1,
+   "slip": 3,
+   "text": "+1 speed card from the deck. Slipstream +3.",
+   "source": "photo"
+  },
+  {
+   "key": "g30",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 1,
+   "heat": 1,
+   "slip": 3,
+   "text": "Speed 1. Pay 1 heat. Slipstream +3.",
+   "source": "photo"
+  },
+  {
+   "key": "g31",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 2,
+   "vals": [
+    1,
+    2
+   ],
+   "slip": 1,
+   "text": "Speed 1 or 2. Slipstream +1.",
+   "source": "photo"
+  },
+  {
+   "key": "g32",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 2,
+   "back": 1,
+   "calm": 1,
+   "text": "Speed 2. Drop 1 stress. Comes back.",
+   "source": "photo"
+  },
+  {
+   "key": "g33",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 2,
+   "cool": 1,
+   "back": 1,
+   "text": "Speed 2. Cool 1. Comes back.",
+   "source": "photo"
+  },
+  {
+   "key": "g34",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 4,
+   "back": 1,
+   "text": "Speed 4. Comes back.",
+   "source": "photo"
+  },
+  {
+   "key": "g35",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 1,
+   "back": 1,
+   "slip": 1,
+   "text": "Speed 1. Slipstream +1. Comes back.",
+   "source": "photo"
+  },
+  {
+   "key": "g36",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 1,
+   "lim": 1,
+   "scrap": 2,
+   "text": "Speed 1. Scrap 2. Corner limits +1.",
+   "source": "photo"
+  },
+  {
+   "key": "g37",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 2,
+   "lim": 1,
+   "scrap": 2,
+   "text": "Speed 2. Scrap 2. Corner limits +1.",
+   "source": "photo"
+  },
+  {
+   "key": "g38",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 2,
+   "cool": 3,
+   "lim": -1,
+   "text": "Speed 2. Corner limits -1. Cool 3.",
+   "source": "photo"
+  },
+  {
+   "key": "g39",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 3,
+   "cool": 2,
+   "lim": -1,
+   "text": "Speed 3. Corner limits -1. Cool 2.",
+   "source": "photo"
+  },
+  {
+   "key": "g40",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "lim": 2,
+   "plus": 2,
+   "text": "+2 speed cards from the deck. Corner limits +2.",
+   "source": "photo"
+  },
+  {
+   "key": "g41",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "cool": 1,
+   "lim": 1,
+   "plus": 1,
+   "slip": 1,
+   "text": "+1 speed card from the deck. Corner limits +1. Cool 1. Slipstream +1.",
+   "source": "photo"
+  },
+  {
+   "key": "g42",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 7,
+   "cool": 3,
+   "heat": 2,
+   "text": "Speed 7. Pay 2 heat. Cool 3.",
+   "source": "photo"
+  },
+  {
+   "key": "g43",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 8,
+   "heat": 1,
+   "scrap": 6,
+   "text": "Speed 8. Pay 1 heat. Scrap 6.",
+   "source": "photo"
+  },
+  {
+   "key": "g44",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 4,
+   "lim": 2,
+   "heat": 1,
+   "scrap": 2,
+   "text": "Speed 4. Pay 1 heat. Scrap 2. Corner limits +2.",
+   "source": "photo"
+  },
+  {
+   "key": "g45",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 3,
+   "lim": 2,
+   "heat": 1,
+   "scrap": 2,
+   "text": "Speed 3. Pay 1 heat. Scrap 2. Corner limits +2.",
+   "source": "photo"
+  },
+  {
+   "key": "g46",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 6,
+   "lim": 3,
+   "heat": 2,
+   "text": "Speed 6. Pay 2 heat. Corner limits +3.",
+   "source": "photo"
+  },
+  {
+   "key": "g47",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "plus": 1,
+   "gas": 1,
+   "text": "+1 speed card from the deck. Full gas.",
+   "source": "photo"
+  },
+  {
+   "key": "g48",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "hot": 1,
+   "text": "Works like any heat card. It starts in your deck.",
+   "source": "photo"
+  },
+  {
+   "key": "s1",
+   "kind": "sponsor card",
+   "copies": 7,
+   "sp": 1,
+   "slip": 2,
+   "text": "Speed 1. One use. Slipstream +2.",
+   "source": "photo"
+  },
+  {
+   "key": "s2",
+   "kind": "sponsor card",
+   "copies": 7,
+   "sp": 3,
+   "lim": 1,
+   "text": "Speed 3. Corner limits +1. One use.",
+   "source": "photo"
+  },
+  {
+   "key": "s3",
+   "kind": "sponsor card",
+   "copies": 7,
+   "sp": 4,
+   "vals": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "text": "Speed 1, 2, 3 or 4. One use.",
+   "source": "photo"
+  },
+  {
+   "key": "s4",
+   "kind": "sponsor card",
+   "copies": 7,
+   "sp": 4,
+   "cool": 2,
+   "text": "Speed 4. One use. Cool 2.",
+   "source": "photo"
+  },
+  {
+   "key": "s5",
+   "kind": "sponsor card",
+   "copies": 7,
+   "sp": 6,
+   "text": "Speed 6. One use.",
+   "source": "photo"
+  },
+  {
+   "key": "legend-1",
+   "kind": "base rival card",
+   "copies": 1,
+   "corner_and_speed_by_colour": [
+    [
+     1,
+     13
+    ],
+    [
+     3,
+     18
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     1,
+     14
+    ],
+    [
+     2,
+     16
+    ]
+   ],
+   "text": "One row [corner number, top speed] per colour.",
+   "source": "photo"
+  },
+  {
+   "key": "legend-2",
+   "kind": "base rival card",
+   "copies": 1,
+   "corner_and_speed_by_colour": [
+    [
+     2,
+     17
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     1,
+     12
+    ],
+    [
+     1,
+     13
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     3,
+     18
+    ]
+   ],
+   "text": "One row [corner number, top speed] per colour.",
+   "source": "photo"
+  },
+  {
+   "key": "legend-3",
+   "kind": "base rival card",
+   "copies": 1,
+   "corner_and_speed_by_colour": [
+    [
+     0,
+     11
+    ],
+    [
+     1,
+     14
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     1,
+     13
+    ],
+    [
+     2,
+     17
+    ]
+   ],
+   "text": "One row [corner number, top speed] per colour.",
+   "source": "photo"
+  },
+  {
+   "key": "legend-4",
+   "kind": "base rival card",
+   "copies": 1,
+   "corner_and_speed_by_colour": [
+    [
+     2,
+     15
+    ],
+    [
+     1,
+     12
+    ],
+    [
+     3,
+     18
+    ],
+    [
+     2,
+     17
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     1,
+     14
+    ]
+   ],
+   "text": "One row [corner number, top speed] per colour.",
+   "source": "photo"
+  },
+  {
+   "key": "legend-5",
+   "kind": "base rival card",
+   "copies": 1,
+   "corner_and_speed_by_colour": [
+    [
+     0,
+     10
+    ],
+    [
+     2,
+     17
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     1,
+     12
+    ],
+    [
+     1,
+     13
+    ]
+   ],
+   "text": "One row [corner number, top speed] per colour.",
+   "source": "photo"
+  },
+  {
+   "key": "legend-6",
+   "kind": "base rival card",
+   "copies": 1,
+   "corner_and_speed_by_colour": [
+    [
+     1,
+     14
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     1,
+     13
+    ],
+    [
+     1,
+     12
+    ],
+    [
+     3,
+     18
+    ],
+    [
+     3,
+     19
+    ]
+   ],
+   "text": "One row [corner number, top speed] per colour.",
+   "source": "photo"
+  },
+  {
+   "key": "legend-7",
+   "kind": "base rival card",
+   "copies": 1,
+   "corner_and_speed_by_colour": [
+    [
+     3,
+     18
+    ],
+    [
+     1,
+     13
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     1,
+     14
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     2,
+     15
+    ]
+   ],
+   "text": "One row [corner number, top speed] per colour.",
+   "source": "photo"
+  },
+  {
+   "key": "legend-8",
+   "kind": "base rival card",
+   "copies": 1,
+   "corner_and_speed_by_colour": [
+    [
+     1,
+     12
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     1,
+     14
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     11
+    ]
+   ],
+   "text": "One row [corner number, top speed] per colour.",
+   "source": "photo"
+  },
+  {
+   "key": "legend-9",
+   "kind": "base rival card",
+   "copies": 1,
+   "corner_and_speed_by_colour": [
+    [
+     3,
+     19
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     2,
+     17
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     1,
+     12
+    ]
+   ],
+   "text": "One row [corner number, top speed] per colour.",
+   "source": "photo"
+  },
+  {
+   "key": "legend-10",
+   "kind": "base rival card",
+   "copies": 1,
+   "corner_and_speed_by_colour": [
+    [
+     2,
+     16
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     3,
+     18
+    ],
+    [
+     2,
+     17
+    ],
+    [
+     0,
+     10
+    ]
+   ],
+   "text": "One row [corner number, top speed] per colour.",
+   "source": "photo"
+  },
+  {
+   "key": "weather-snow",
+   "kind": "weather token",
+   "copies": 1,
+   "text": "Everyone starts with 1 heat less.",
+   "source": "photo"
+  },
+  {
+   "key": "weather-storm",
+   "kind": "weather token",
+   "copies": 1,
+   "text": "Everyone gets 1 extra stress card.",
+   "source": "photo"
+  },
+  {
+   "key": "weather-rain",
+   "kind": "weather token",
+   "copies": 1,
+   "text": "3 of your heat cards start in your deck.",
+   "source": "photo"
+  },
+  {
+   "key": "weather-fog",
+   "kind": "weather token",
+   "copies": 1,
+   "text": "Everyone starts with 1 heat more.",
+   "source": "photo"
+  },
+  {
+   "key": "weather-cloud",
+   "kind": "weather token",
+   "copies": 1,
+   "text": "Everyone has 1 stress card less.",
+   "source": "photo"
+  },
+  {
+   "key": "weather-sun",
+   "kind": "weather token",
+   "copies": 1,
+   "text": "3 of your heat cards start in your discard.",
+   "source": "photo"
+  },
+  {
+   "key": "sign-high",
+   "kind": "road sign",
+   "copies": 2,
+   "text": "Corner limit 1 higher.",
+   "source": "photo"
+  },
+  {
+   "key": "sign-low",
+   "kind": "road sign",
+   "copies": 2,
+   "text": "Corner limit 1 lower.",
+   "source": "photo"
+  },
+  {
+   "key": "sign-over",
+   "kind": "road sign",
+   "copies": 2,
+   "text": "Too fast here costs 1 heat more.",
+   "source": "photo"
+  },
+  {
+   "key": "sign-slip",
+   "kind": "road sign",
+   "copies": 2,
+   "text": "Slipstream from here may go 1 further.",
+   "source": "photo"
+  },
+  {
+   "key": "sign-boost",
+   "kind": "road sign",
+   "copies": 2,
+   "text": "A boost here costs no heat.",
+   "source": "photo"
+  },
+  {
+   "key": "sign-sky",
+   "kind": "road sign",
+   "copies": 2,
+   "text": "The weather counts in this part.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [],
+ "printed": "see coverage.md",
+ "in_source": "cards, circuit cards, event cards seen as photos"
+}

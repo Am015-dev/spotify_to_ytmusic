@@ -1,0 +1,195 @@
+{
+ "box": "x1",
+ "cards": [
+  {
+   "key": "circuit-storm",
+   "kind": "circuit card",
+   "copies": 1,
+   "laps": 2,
+   "spaces": 60,
+   "corners": 5,
+   "gaps": [
+    2,
+    6,
+    27,
+    8,
+    17
+   ],
+   "letters": {
+    "A": 4,
+    "B": 2,
+    "C": 5,
+    "D": 3,
+    "E": 4
+   },
+   "text": "Circuit Storm Bridge: 2 lap(s) of 60 spaces; press letters by the speed limit of their corner.",
+   "source": "photo"
+  },
+  {
+   "key": "circuit-cactus",
+   "kind": "circuit card",
+   "copies": 1,
+   "laps": 3,
+   "spaces": 60,
+   "corners": 6,
+   "gaps": [
+    5,
+    19,
+    6,
+    6,
+    1,
+    23
+   ],
+   "letters": {
+    "A": 7,
+    "B": 6,
+    "C": 4,
+    "D": 2,
+    "E": 7
+   },
+   "text": "Circuit Cactus Bend: 3 lap(s) of 60 spaces; press letters by the speed limit of their corner.",
+   "source": "photo"
+  },
+  {
+   "key": "e11",
+   "kind": "event card",
+   "copies": 1,
+   "season": 4,
+   "race": 1,
+   "circuit": "storm",
+   "sponsors": 0,
+   "press": [
+    2,
+    3
+   ],
+   "rules": {
+    "press2": 1
+   },
+   "text": "The press gives 2 sponsor cards, not 1.",
+   "source": "photo"
+  },
+  {
+   "key": "e12",
+   "kind": "event card",
+   "copies": 1,
+   "season": 4,
+   "race": 2,
+   "circuit": "riviera",
+   "sponsors": 1,
+   "press": [
+    1
+   ],
+   "rules": {
+    "slipgear": 3
+   },
+   "text": "You may slipstream only in gear 3 or 4.",
+   "source": "photo"
+  },
+  {
+   "key": "e13",
+   "kind": "event card",
+   "copies": 1,
+   "season": 4,
+   "race": 3,
+   "circuit": "cactus",
+   "sponsors": 1,
+   "press": [
+    3
+   ],
+   "rules": {
+    "disc": "H"
+   },
+   "text": "You may throw Heat cards away at the end of your turn.",
+   "source": "photo"
+  },
+  {
+   "key": "e14",
+   "kind": "event card",
+   "copies": 1,
+   "season": 4,
+   "race": 4,
+   "circuit": "storm",
+   "sponsors": 1,
+   "press": [],
+   "rules": {
+    "noadr": 1
+   },
+   "text": "The last cars get no help: nothing further, no extra cooling.",
+   "source": "photo"
+  },
+  {
+   "key": "g49",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 1,
+   "lim": -1,
+   "ice": 1,
+   "dig": 4,
+   "text": "Speed 1. Corner limits -1. Salvage 4. Deep cool 1.",
+   "source": "photo"
+  },
+  {
+   "key": "g50",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "ice": 1,
+   "calm": 1,
+   "slip": 1,
+   "text": "Slipstream +1. Drop 1 stress. Deep cool 1.",
+   "source": "photo"
+  },
+  {
+   "key": "g51",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 1,
+   "cool": 1,
+   "ice": 1,
+   "scrap": 1,
+   "text": "Speed 1. Scrap 1. Cool 1. Deep cool 1.",
+   "source": "photo"
+  },
+  {
+   "key": "g52",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 3,
+   "ice": 1,
+   "scrap": 3,
+   "text": "Speed 3. Scrap 3. Deep cool 1.",
+   "source": "photo"
+  },
+  {
+   "key": "g53",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "sp": 4,
+   "ice": 1,
+   "scrap": 4,
+   "text": "Speed 4. Scrap 4. Deep cool 1.",
+   "source": "photo"
+  },
+  {
+   "key": "g54",
+   "kind": "advanced garage card",
+   "copies": 2,
+   "lim": -1,
+   "plus": 1,
+   "ice": 1,
+   "back": 1,
+   "text": "+1 speed card from the deck. Corner limits -1. Comes back. Deep cool 1.",
+   "source": "photo"
+  },
+  {
+   "key": "s6",
+   "kind": "sponsor card",
+   "copies": 7,
+   "ice": 2,
+   "text": "One use. Deep cool 2.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [],
+ "printed": "see coverage.md",
+ "in_source": "cards, circuit cards, event cards seen as photos"
+}

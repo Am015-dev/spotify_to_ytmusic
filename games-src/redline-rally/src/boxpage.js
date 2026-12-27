@@ -21,7 +21,7 @@ var BXP = (function () {
     },
     4: function () {
       var rows = []; RIVAL_PACK.forEach(function (p, i) { RIVAL_ROWS.forEach(function (r, k) { rows.push(i * 12 + k); }); });
-      return [{ k: 'rc', l: 'Automated rival cards', ids: pre('rc', rows) }, { k: 'ab', l: 'Ability cards', note: 'The same pair of tricks can stand on more than one card.', ids: pre('ab', rows) }, sponsors(4)];
+      return [{ k: 'rc', l: 'Automated rival cards', ids: pre('rc', rows) }, { k: 'ab', l: 'Ability cards', note: 'Every pair of tricks stands on two cards.', ids: pre('ab', rows) }, sponsors(4)];
     }
   };
   [1, 2, 3].forEach(function (b) { GR[b] = function () { return [circuits(b), garage('ga', 'Advanced garage cards', b), sponsors(b), events(b), symbols(b)]; }; });
@@ -34,7 +34,7 @@ var BXP = (function () {
     return '<svg viewBox="80 0 1900 1210" aria-hidden="true"><polygon points="' + pts + '" fill="none" stroke="#2a2140" stroke-width="100" stroke-linejoin="round"/><polygon points="' + pts + '" fill="none" stroke="#8d82a0" stroke-width="64" stroke-linejoin="round"/>' + m + '<path d="M0-62V62" stroke="#fff" stroke-width="44" stroke-dasharray="20 12" transform="translate(' + s.x.toFixed(0) + ' ' + s.y.toFixed(0) + ') rotate(' + (s.a * 57.2958).toFixed(0) + ')"/></svg>';
   }
   var SIGN = { high: ['#23694a', '+1'], low: ['#b3271a', '-1'], over: ['#2a2140', 'Oil'], slip: ['#1f7f8c', 'Slip +1'], boost: ['#23694a', 'Free boost'], sky: ['#5a4a92', 'Weather'] };
-  var corners = function (press) { return andList(press.map(cornerName)) || 'none'; };
+  var corners = function (press, id) { return andList(press.map(function (k) { return cornerName(k, id); })) || 'none'; };
   var fc = function (x) { return '<span class="bpcd">' + x.map(function (c) { return card(c); }).join('') + '</span>'; };
   function info(id) {
     var i = id.indexOf(':'), t = id.slice(0, i), k = id.slice(i + 1), u = upgId(k);
@@ -45,11 +45,10 @@ var BXP = (function () {
     }
     if (t === 'tr') {
       var d = TRACKDEFS[k], trk = TK[k], legs = d.legs || [];
-      var y = [['Corners', trk.list.map(function (q, n) { return cornerName(n) + ' limit ' + q.limit; }).join(', ') + '.'], ['Rival lines', legs.join(', ') + ' spaces before the corners.']];
+      var y = [['Corners', trk.list.map(function (q, n) { return cornerName(n, k) + ' limit ' + q.limit; }).join(', ') + '.'], ['Rival lines', legs.join(', ') + ' spaces before the corners.']];
       if (d.flood) y.push(['Water', 'Start your turn on it: every gear down costs 1 heat more.']); if (d.tunnel) y.push(['Tunnels', 'Inside, no card leaves your hand for the discard.']);
       if (d.gravel) y.push(['Gravel', 'End your turn on it: 1 heat, if you have one. Often only the outside lane has it.']); if (d.chic) y.push(['Blue signs', 'Two lines close together. Pay for each. They share one road sign.']);
       if (d.eng || d.x) y.push(['Your car', (d.eng || ENGINE0) + ' heat and ' + (d.x || 3) + ' stress on this circuit.']);
-      if (k === 'cactus') y.push(['Missing', 'The 5 press letters on this circuit card are not public. The one event here uses corner C.']);
       return { n: d.name, ty: 'Circuit, ' + d.N + ' spaces, ' + plural(d.laps, 'lap'), pic: trackPic(k), x: d.blurb, y: y };
     }
     if (t === 'w') { var w = WEATHERS[k], s = w.set, cards = s.x ? ['X'] : s.deck || s.disc ? ['H', 'H', 'H'] : ['H']; return { n: w.name, ty: 'Weather token', face: fc(cards), x: w.txt, y: Object.keys(w.zone).map(function (z) { return ['In a Weather Zone', ZONETXT[z]]; }) }; }
@@ -62,7 +61,7 @@ var BXP = (function () {
     if (t === 'ab') { var a = abilityCard(+k); return { n: 'Ability card ' + (+k + 1), ty: ABILITIES[a[0]][0] + ' and ' + ABILITIES[a[1]][0], html: abilityFace(+k, true) }; }
     if (t === 'e') {
       var e = EVENTS.filter(function (x) { return x.id === k; })[0];
-      return { n: e.name, ty: 'Event, season ' + e.season + ', race ' + e.race, pic: trackPic(e.track), x: e.txt, y: [['Circuit', TRACKDEFS[e.track].name + '.'], ['Sponsor cards at the start', String(e.spon) + '.'], ['Press at corner', corners(e.press) + '.']] };
+      return { n: e.name, ty: 'Event, season ' + e.season + ', race ' + e.race, pic: trackPic(e.track), x: e.txt, y: [['Circuit', TRACKDEFS[e.track].name + '.'], ['Sponsor cards at the start', String(e.spon) + '.'], ['Press at corner', corners(e.press, e.track) + '.']] };
     }
     var q = SYMBOLS.filter(function (y) { return y[0] === k; })[0], art = window.gxExp && gxExp('icon-' + k);
     return { n: q[1], ty: 'Card symbol', pic: art ? '<img alt="" src="' + art + '">' : '', x: q[2].replace(/#/g, 'n').replace('(s)', 's') + (q[3] ? ' Must be done.' : '') };
@@ -72,10 +71,10 @@ var BXP = (function () {
   var extraCar = function (b, heat) { return 'Also in this box: 1 car with mat and gear stick, 12 speed, 3 start, ' + heat + ' heat and ' + EXP_STRESS[b] + ' stress cards (the same faces as in the base box), 2 circuit cards and a score pad.'; };
   var B = [
     box(0, 'Base box', 'Four circuits, the garage, weather, road signs, automated rivals and three seasons.', 97, { p: 'Also in this box: 6 cars with mats and gear sticks, 72 speed, 18 start, 37 stress and 48 heat cards (copies of the faces above), 4 circuit cards (shown with their circuits), 2 press markers, a score pad and 2 mats for seasons and rivals.' }),
-    box(1, 'Rain box', 'Water on the road, deep cooling and a fourth season.', 13, { k: ['1'], p: extraCar(1, 15), print: 'Missing: the 5 press letters of the Cactus Bend circuit card (not public).' }),
+    box(1, 'Rain box', 'Water on the road, deep cooling and a fourth season.', 13, { k: ['1'], p: extraCar(1, 15) }),
     box(2, 'Tunnel box', 'Dark road, draft and a fifth season.', 13, { k: ['2'], p: extraCar(2, 9) }),
     box(3, 'Gravel box', 'Stones, slipstream again and a sixth season.', 13, { k: ['3'], p: extraCar(3, 15) }),
-    box(4, 'Rivals box', 'Automated rivals with tricks, and new sponsors.', 75, { k: ['4'], p: 'The 12 rival marker cards have no card here: the names of the two arch-rivals stand in the race info and on their page.', print: 'The list of the rival and ability cards is not public: the numbers and shares not seen in photos are ours.' }),
+    box(4, 'Rivals box', 'Automated rivals with tricks, and new sponsors.', 75, { k: ['4'], p: 'The 12 rival marker cards have no card here: the names of the two arch-rivals stand in the race info and on their page.' }),
     box('promo', 'Promo circuits and cards', 'Small give-aways.', 0, { say: 'missing: not public', inL: 'missing', inT: 'not in the game', groups: function () { return []; }, p: 'No list of these circuits and cards is public, so they are not in the game.' })
   ];
   var has = function (n) { return (UI.set.exp || []).indexOf(+n) >= 0; };

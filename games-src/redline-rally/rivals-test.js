@@ -11,8 +11,8 @@ T('every colour has every number 9 to 20 once', R[0].map((_, c) => R.map(r => r[
 T('every row has every number once', R.every(r => new Set(r).size === 12), true);
 T('stars on a row: green 2, yellow 4, red 6', st.map(s => s.length), [2, 4, 6]);
 const ab = Array.from({ length: 36 }, (_, k) => X.abilityCard(k)), cnt = (a, f) => a.reduce((m, x) => (m[f(x)] = (m[f(x)] || 0) + 1, m), {});
-T('star abilities 12 each', cnt(ab, x => x[0]), { throttle: 12, draft: 12, slip: 12 }); T('seven arch abilities, 5 or 6 each', Object.values(cnt(ab, x => x[1])).sort(), [5, 5, 5, 5, 5, 5, 6]);
-T('the six pairs seen in photos', ['throttle,throttle', 'throttle,speed2', 'throttle,nimble', 'throttle,slip', 'draft,impede', 'draft,reckless'].every(p => ab.some(x => x.join() === p)), true);
+T('star abilities 12 each', cnt(ab, x => x[0]), { slip: 12, throttle: 12, draft: 12 }); T('six arch abilities, 6 each', Object.values(cnt(ab, x => x[1])), [6, 6, 6, 6, 6, 6]);
+T('18 pairs, two cards each', Object.values(cnt(ab, x => x.join())), Array(18).fill(2));
 T('sponsor cards', ['s9', 's10', 's11'].map(k => { const u = X.UPG[k]; return [u.sp, u.now || 0, u.dig || 0, u.lim, u.once]; }), [[2, 1, 0, 0, 1], [4, 0, 2, 0, 1], [7, 0, 0, -1, 1]]);
 const mk = o => X.newGame(Object.assign({ track: 'moor', n: 1, legends: 4, exp: [4], rlvl: 2, seed: 7 }, o));
 T('packs of the six levels', [1, 2, 3, 4, 5, 6].map(l => { const g = mk({ rlvl: l }); return [g.leg.deck.length, Object.keys(cnt(g.leg.deck, x => Math.floor(x / 12))).join('')]; }), [[12, '0'], [12, '0'], [24, '01'], [12, '1'], [24, '12'], [12, '2']]);

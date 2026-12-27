@@ -536,10 +536,10 @@
     {
      "what": "Press letters on Cactus Bend",
      "published": 5,
-     "ours": 0,
-     "state": "not public",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK, PHOTO",
-     "note": "its circuit card is in no public picture (publisher, shops, reviews, two more searches on 23 Dec 2026); event Safety Kerbs uses letter C = the limit 4 corner, counted as on the other cards"
+     "note": "as printed on the circuit card (content/x1.json)"
     }
    ],
    "rules": [
