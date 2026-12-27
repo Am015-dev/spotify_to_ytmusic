@@ -10,7 +10,7 @@ E.progress = function (G) {   // how far we are: {t, n, of}
 E.ending = function (G) {   // the end in three lines: the story, what decided it, how close it was
   var A = D.ADV[G.adv], st = G.stat, p = E.progress(G), low = G.heroes.slice().sort(function (x, y) { return x.hp - y.hp; })[0], nm = D.HEROES[low.id].nm, s = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
   if (G.over && G.over.win) return [A.after, s(E.beaten(G), 'monster') + ' beaten, ' + s(st.tiles, 'tile') + ' found, ' + s(st.enc, 'encounter') + ' survived.', low.hp <= 0 ? nm + ' lay on the floor when it was over.' : st.surges ? 'Closest call: ' + s(st.surges, 'surge') + ' spent, ' + nm + ' has ' + s(low.hp, 'hit point') + ' left.' : 'Nobody needed a surge.'];
-  return [A.lost, (G.over ? G.over.why : '') + (st.last ? ' What did it: ' + st.last + '.' : ''), p ? p.t + ': ' + p.n + ' of ' + p.of + '.' : G.c.tile && G.stack.indexOf(G.c.tile) >= 0 ? 'It was still ' + s(G.stack.indexOf(G.c.tile) + 1, 'tile') + ' away.' : 'You had already found the place.']; };
+  return [A.lost, (G.over ? G.over.why : '') + (low.hp <= 0 && low.felled ? ' What did it: ' + low.felled + '.' : ''), p ? p.t + ': ' + p.n + ' of ' + p.of + '.' : G.c.tile && G.stack.indexOf(G.c.tile) >= 0 ? 'It was still ' + s(G.stack.indexOf(G.c.tile) + 1, 'tile') + ' away.' : 'You had already found the place.']; };
 E.stops = function (done) { var n = D.ROAD.filter(function (k) { return done && done[k]; }).length; return D.ROAD.filter(function (k) { return D.ADV[k].no <= n + 4 || done && done[k]; }); };   // four places open, one more with every win
 if (N) module.exports = E;
 })(typeof window !== 'undefined' ? window : globalThis);
