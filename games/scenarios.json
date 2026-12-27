@@ -3815,7 +3815,7 @@
   {
    "id": "wd-road-lever",
    "name": "The road: the lever",
-   "ask": "Pull the lever: does the water take everybody one hex down each round?",
+   "ask": "End a turn on the lever: does the water push everybody in the middle room one hex each round?",
    "sizes": "all",
    "group": "Road",
    "mut": 0

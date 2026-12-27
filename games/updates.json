@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "wickdeep",
+  "title": "The printed road maps",
+  "items": [
+   "Ghouls, elite monks and two bosses now hit as the printed cards say",
+   "The road maps are still our own; we are redrawing them from the printed ones",
+   "All 25 road maps are the printed ones now, with walls and doors between the rooms",
+   "Moving traps, the current, fallen doorways and other map rules are in",
+   "Our own two heroes and old adventures are out; an old campaign is kept aside"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "nebula-aces",
   "title": "Huge ships as printed",
   "items": [
@@ -196,16 +209,6 @@
   "items": [
    "All estates, road spaces, solo estates and steward cards are the printed ones now",
    "Nothing made up is left, and no box is missing"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wickdeep",
-  "title": "Foes as printed",
-  "items": [
-   "Ghouls, elite monks and two bosses now hit as the printed cards say",
-   "The road maps are still our own; we are redrawing them from the printed ones"
   ],
   "check": ""
  },
