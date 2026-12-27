@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "cauldron-fair",
+  "title": "All fortune cards are in",
+  "items": [
+   "The nine missing cards of the second book of fortune are in: 20 of 20",
+   "The second side of the rack can be chosen, with points to buy in the shop",
+   "One green book corrected"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "short-fuse",
   "title": "Jobs 67 to 71 as printed",
   "items": [
@@ -378,17 +389,6 @@
    "The market sells looks only; coins spent on tools are back",
    "Blue and red tiles can wear a second pattern",
    "It is only a look: switch it on under Boxes and cards"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "cauldron-fair",
-  "title": "All fortune cards are in",
-  "items": [
-   "The nine missing cards of the second book of fortune are in: 20 of 20",
-   "The second side of the rack can be chosen, with points to buy in the shop",
-   "One green book corrected"
   ],
   "check": ""
  },
