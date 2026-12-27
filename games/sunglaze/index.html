@@ -2064,7 +2064,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
       { kind: 'fn', name: 'giving a thing back returns the full price', fn: function () { var c = JY.state().coins; GXS.click('[data-jy="buy:board-rose"]'); var d = JY.state().coins; GXS.click('[data-jy="back:board-rose"]'); return (c === 20 && d === 14 && JY.state().coins === 20) || [c, d, JY.state().coins].join(' '); } }] });
   GXS.add({ id: 'sg-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4, when: function () { return booted() && typeof SGBX !== 'undefined'; },
     setup: function () { try { GX.close(); } catch (e) { } UI.modal = 'start'; render(); GXS.click('#modal [data-a="boxes"]'); return jWait('#gxBoxes'); },
-    checks: [{ kind: 'fn', name: 'only the named gaps: score marker, clear frames', fn: function () { var m = SGBX.missing().join('|'); return m === 'The base game 10 of 11 pieces|Glass-frame boards 2 of 3 pieces' || m; } },
+    checks: [{ kind: 'fn', name: 'only the named gaps: score marker, clear frames, 4 tile sets', fn: function () { var m = SGBX.missing().join('|'); return m === 'The base game 10 of 11 pieces|Glass-frame boards 2 of 3 pieces|Other tile looks 2 of 6 tile sets' || m; } },
       { kind: 'tap', sel: '.bplist [data-bpsw="x1"]', name: 'the switch moves', state: function () { return !!UI.setup.ex.prism; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
       { kind: 'tap', sel: '[data-bpbox="x4"]', name: 'gold kilns show 9', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 9 || b + ' cards shown'; } },
       { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig svg'); }, expect: function (a, b) { return b || 'no big card'; } }] });
@@ -3686,6 +3686,17 @@ const MOTIF=[
   // Prism: soft rainbow bands and a four-point sparkle
   [{d:'M0 0H22L0 22ZM0 34L34 0H48L0 48ZM0 60L60 0H74L0 74Z',f:'#9ad1f0',a:.55},{d:'M100 100H78L100 78ZM100 66L66 100H52L100 52ZM100 40L40 100H26L100 26Z',f:'#f5b3d4',a:.55},
    {d:starPath(50,50,4,40,9,-Math.PI/2),f:'#8a63d2'},{d:starPath(50,50,4,20,5,-Math.PI/4),f:'#ffd66b'}]];
+// The second look of two glazes (a look only, no rule changes): a ring knot on blue, nested diamonds on red. Chosen on the Boxes page.
+const LOOK2={
+  0:[{d:circ(35,35,21)+circ(65,35,21)+circ(35,65,21)+circ(65,65,21),f:'#8fc0f0',a:.9},{d:circ(35,35,13)+circ(65,35,13)+circ(35,65,13)+circ(65,65,13),f:'#1d4aa3'},{d:starPath(50,50,4,20,7,0),f:'#f5ecd6'},{d:circ(50,50,5),f:'#2c5fbf'}],
+  2:[{d:'M50 9L91 50L50 91L9 50Z',f:'#f6dcb3'},{d:'M50 21L79 50L50 79L21 50Z',f:'#8f2420'},{d:'M50 33L67 50L50 67L33 50Z',f:'#f0b27a'},{d:circ(50,50,7),f:'#8f2420'},{d:circ(12,12,6)+circ(88,12,6)+circ(12,88,6)+circ(88,88,6),f:'#f0b27a'}]};
+const LOOK1={0:MOTIF[0],2:MOTIF[2]};
+let sgLook=false;try{sgLook=localStorage.getItem('sgz_look')==='1'}catch(e){}
+function sgUseLook(){for(const k in LOOK2)MOTIF[k]=(sgLook?LOOK2:LOOK1)[k]}
+sgUseLook();
+function sgSetLook(v){if(v===sgLook)return;sgLook=v;try{localStorage.setItem('sgz_look',v?'1':'0')}catch(e){}sgUseLook();
+  const d=document.querySelector('#defs');if(d)d.innerHTML=glazeDefs();if(typeof retile==='function')retile()}
+const motifSVG=paths=>paths.map(p=>`<path d="${p.d}" fill="${p.f}"${p.a?` opacity="${p.a}"`:''}/>`).join('');
 // SVG <symbol>s for every glaze, and a tile at (x,y) of size s
 function glazeDefs(){return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${MOTIF.map((m,k)=>`<symbol id="gz${k}" viewBox="0 0 100 100">${k===PRISM&&window.gxExp&&gxExp('tile-prism')?`<image href="${gxExp('tile-prism')}" width="100" height="100" preserveAspectRatio="xMidYMid slice"/></symbol>`:`<rect width="100" height="100" rx="12" fill="${TBASE[k]}"/>${m.map(p=>`<path d="${p.d}" fill="${p.f}"${p.a?` opacity="${p.a}"`:''}/>`).join('')}<rect x="3" y="3" width="94" height="94" rx="10" fill="none" stroke="${TRIM[k]}" stroke-width="5"/><path d="M8 14Q12 8 22 8H60" stroke="#fff" stroke-opacity=".45" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>`}`).join('')}
   <symbol id="gzsun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#f6c84c" stroke="#a8661a" stroke-width="5"/><path d="${rays(50,50,12,22,42,5)}" fill="#e07a1f"/><circle cx="50" cy="50" r="20" fill="#ffe7a0" stroke="#a8661a" stroke-width="3"/><text x="50" y="58" text-anchor="middle" font-size="24" font-weight="700" fill="#8a4a10">1</text></symbol></defs></svg>`}
@@ -4145,6 +4156,8 @@ function buildTileMats(){V3.tmat=[];V3.gmat=[];const wf=fbm(77,4,3,128);const WH
       const m=emat(new THREE.MeshPhysicalMaterial({map:t.map,roughnessMap:t.rough,roughness:1,normalMap:t.nrm,normalScale:new THREE.Vector2(.8,.8),clearcoat:1,clearcoatRoughness:.04,clearcoatNormalMap:wob,clearcoatNormalScale:new THREE.Vector2(.22,.22),metalness:0,envMapIntensity:1.1}));
       if(k===PRISM){m.iridescence=.9;m.iridescenceIOR=1.5;m.iridescenceThicknessRange=[180,520]}vs.push([m,side])}
     V3.tmat.push(vs);V3.gmat.push([new THREE.MeshBasicMaterial({map:vs[0][0].map,transparent:true,opacity:.55,depthWrite:false}),new THREE.MeshBasicMaterial({color:TBASE[k],transparent:true,opacity:.4,depthWrite:false})])}}
+// a new tile look: paint the textures of the two changed glazes again
+function retile(){if(!V3.tmat)return;for(const k in LOOK2)V3.tmat[k].forEach(([m],v)=>{const t=tileTextures(+k,rng(1000+k*17+v*5));for(const [a,b] of [['map','map'],['roughnessMap','rough'],['normalMap','nrm']]){m[a].dispose();m[a]=t[b]}if(!v){V3.gmat[k][0].map=t.map}})}
 function tileGeo(){const s=TSZ/2-.06,r=.1,bt=.05,bs=.05,dp=TD-.1;const sh=rrPath(new THREE.Shape(),-s,-s,2*s,2*s,r);
   const g=new THREE.ExtrudeGeometry(sh,{depth:dp,bevelEnabled:true,bevelThickness:bt,bevelSize:bs,bevelSegments:3,curveSegments:4});
   extrudeUV(g,(x,y)=>[x/(2*s)+.5,y/(2*s)+.5],(x,y,z)=>[Math.atan2(y,x)/(2*Math.PI)+.5,(z+bt)/(dp+2*bt)]);g.rotateX(-Math.PI/2);g.translate(0,bt,0);g.computeBoundingSphere();return g}
@@ -7087,6 +7100,7 @@ const SGBX=(()=>{
   const copies=e=>e.c+' in the box';
   function card(id){
     const t=id[0],k=id.slice(2);
+    if(t==='l'){const n=TNAME[k]+' tile, second look';return {n,ty:'A look, not a rule',face:face(svg('0 0 100 100',`<rect width="100" height="100" rx="12" fill="${TBASE[k]}"/>`+motifSVG(LOOK2[k])+`<rect x="3" y="3" width="94" height="94" rx="10" fill="none" stroke="${TRIM[k]}" stroke-width="5"/>`)),x:'With this box in, the '+TNAME[k].toLowerCase()+' tiles wear this pattern. They score as before.'}}
     if(t==='t'){const e=ref(TNAME[k]);return {n:TNAME[k]+' tile',ty:copies(e),face:face(tile(+k)),x:e.t}}
     if(t==='p'){const e=ref(k);return {n:k,ty:'Piece, '+copies(e),face:face(COMP[k]()),x:e.t,y:(e.sub||[]).map((s,i)=>[i?'Also':'Note',s]).concat(k==='Player board'?[['Printed wall','each colour has its own space in every row'],['Unmarked wall',ref('Unmarked wall').t.replace('Grey wall: s','S')],['Floor line',FLOOR.join(', ')]]:[])}}
     if(t==='w'){const e=ref('Prism tile');return {n:e.n,ty:'Wild tile, '+copies(e),face:face(tile(PRISM)),x:e.t,y:(e.sub||[]).map(s=>{const [a,...b]=s.split(': ');return [a,b.join(': ')]})}}
@@ -7109,12 +7123,12 @@ const SGBX=(()=>{
       {print:'4 two-sided boards and the clear frames for them.',p:'Missing: the 4 clear frames. Tiles cannot slip on a screen, so the board has a glass rim. Choose the side under Wall in Quick game, Change.'}),
     box('x4','Gold kilns','Kilns with a gold side and five kinds of effect.',['gold'],9,()=>[G1('k','Gold sides',ids('k',gold))],{print:'9 two-sided kilns: 1 adds a tile, 5 pull a colour, 1 keeps, 1 shares, 1 is a spare floor.',p:'One special kiln set at a time.'}),
     box('x5','Festival kilns','The mixed kiln and the big kiln.',['fest'],2,()=>[G1('f','Kilns',ids('f',fest))],{p:'One of the two is in a game. Choose which in Quick game, Change.'}),
-    box('x6','Other tile looks','Extra tile sets that change a look, not a rule.',null,6,()=>[G1('p','Solid first-player marker',['p:Sun token'])],{say:'missing: 0 of 6 tile sets',inL:'missing',inT:'not in the game',p:'Missing: 6 other tile sets of 20 tiles. Their looks are not public. The solid first-player marker is our Sun token.'})];
+    box('x6','Other tile looks','New patterns for two colours. A look, not a rule.',['looks'],6,()=>[G1('l','Tile looks',ids('l',Object.keys(LOOK2))),Object.assign(G1('p','Solid first-player marker',['p:Sun token']),{extra:true})],{what:'tile sets',p:'Not in the game yet: 4 other tile sets. Their looks are not public. The solid first-player marker is our Sun token.'})];
   const ex=()=>UI.setup.ex,one={odd:'kilns',gold:'kilns'};
   let bulk=false;   // "All expansions" turns every switch in one go: the first kiln set keeps the place
   return GXBOX({boxes:B,card,
-    get:k=>k==='prism'?!!ex().prism:k==='glass'?!!ex().glass:k==='fest'?fest.includes(ex().kilns):ex().kilns===k,
-    put:(k,v)=>{const e=ex();if(k==='prism')e.prism=v;else if(k==='glass')e.glass=v?e.glass||'x2':'';else{const now=k==='fest'?fest.includes(e.kilns):e.kilns===k;
+    get:k=>k==='looks'?sgLook:k==='prism'?!!ex().prism:k==='glass'?!!ex().glass:k==='fest'?fest.includes(ex().kilns):ex().kilns===k,
+    put:(k,v)=>{const e=ex();if(k==='looks')sgSetLook(v);else if(k==='prism')e.prism=v;else if(k==='glass')e.glass=v?e.glass||'x2':'';else{const now=k==='fest'?fest.includes(e.kilns):e.kilns===k;
         if(!v){if(now)e.kilns=''}else if(!bulk){if(!now)e.kilns=k==='fest'?fest[0]:k;bulk=true;queueMicrotask(()=>bulk=false)}}},
     save:saveExtras,title:()=>UI.modal==='start'||UI.modal==='quick',render:()=>{BF.menu=false;render()},play:()=>{const b=$('#modal [data-ui="start"]');if(b)b.click()}});
 })();
@@ -7158,7 +7172,7 @@ const SGBX=(()=>{
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '5d6daa8349f3b2bd9f41a28383519ee7', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '9f57dc1f2fa6352150aa1bf10fad08bc', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

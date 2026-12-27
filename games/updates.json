@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "sunglaze",
+  "title": "Other tile looks",
+  "items": [
+   "Our own tools, secret orders and surprise rules are out",
+   "All boards and tiles were compared: every number is as printed",
+   "The market sells looks only; coins spent on tools are back",
+   "Blue and red tiles can wear a second pattern",
+   "It is only a look: switch it on under Boxes and cards"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "hollowbough",
   "title": "Two against the spider",
   "items": [
@@ -350,17 +363,6 @@
   "items": [
    "The claw pack holds the eight printed claws: each one you play in a fight hits harder",
    "Our own second box with four heroes is out, and the second chapter has a printed boss"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "sunglaze",
-  "title": "Only the printed rules",
-  "items": [
-   "Our own tools, secret orders and surprise rules are out",
-   "All boards and tiles were compared: every number is as printed",
-   "The market sells looks only; coins spent on tools are back"
   ],
   "check": ""
  },
