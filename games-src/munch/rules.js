@@ -109,7 +109,7 @@ const PAGES=[
   ['note','3 to 6 heroes. Choose computer skill and expansions under <b>Play</b>.']]},
  {id:'exp',on:x('abcdefghi'),title:'Expansions',blocks:[
   ['line','Each one is a switch under Play. Their cards carry a coloured letter.'],
-  ['table',[['Expansion','Letter','Brings']].concat([w(x('a'),'Orcs at the Door','O','[[orc|Orcs]], monsters, items'),w(x('b'),'Songs and Small Folk','S','[[orc|Gnomes, Bards]]'),w(x('c'),'Saddle Up','U','[[ride|Steeds, hirelings]]'),w(x('d'),'Wild Things','W','[[ride|Rangers]], steeds'),w(x('e'),'Shifting Cellars','C','[[dungeon|Dungeons, portals]]'),w(x('f'),'Stacked Decks','D','[[stacked|More of everything]]'),w(x('g'),'Hooves and Scales','H','[[hooves|Centaurs, Scalefolk, titles]]'),w(x('h'),'Deeper Cellars','P','[[dungeon|More dungeons, portals]]'),w(x('i'),'Tooth and Fossil','T','[[ride|Steeds, hirelings, old monsters]]')])],
+  ['table',[['Expansion','Letter','Brings']].concat([w(x('a'),'Orcs at the Door','O','[[orc|Orcs]], monsters, items'),w(x('b'),'Songs and Small Folk','S','[[orc|Gnomes, Bards]]'),w(x('c'),'Saddle Up','U','[[ride|Steeds, hirelings]]'),w(x('d'),'Wild Things','W','[[ride|Rangers]], steeds'),w(x('e'),'Shifting Cellars','C','[[dungeon|Dungeons, portals]]'),w(x('f'),'Stacked Decks','D','[[stacked|More of everything]]'),w(x('g'),'Hooves and Scales','H','[[hooves|Centaurs, Scalefolk, upgrades]]'),w(x('h'),'Deeper Cellars','P','[[dungeon|More dungeons, portals]]'),w(x('i'),'Tooth and Fossil','T','[[ride|Steeds, hirelings, old monsters]]')])],
   ['line','With a switch on, every hero starts with at least one new door card. The first doors (two for each hero) hold new cards from every expansion that is on.'],
   ['note','Rivals get the same deal. After that the deck is an ordinary shuffle.']]},
  {id:'orc',on:x('abcdi'),size:[88,88],title:'Added races and classes',blocks:[
@@ -148,10 +148,12 @@ const PAGES=[
   ['row',art('xf-p-party'),'Several guests','Send in any number of monsters from your hand, or let every player add one.'],
   ['row',art('xf-p-fib'),'Cheats','One cheat covers two items. Another counts all your items for one fight.'],
   ['row',art('xf-p-rerun'),'Asked at the moment','The pendant, the coin and the rerun ask you when their time comes.']]},
- {id:'hooves',on:x('gi'),size:[88,88],title:'Centaurs, Scalefolk, titles',blocks:[
-  ['row',art('centaur'),'Centaur','Any number of steeds, all at once. +1 to run away while you have none. Your race goes? You keep the best steed.'],
-  ['row',art('scale'),'Scalefolk','No armor on: +2. Caught while running, once a fight: leave an item behind and get away.'],
-  w(x('g'),'row',art('xg-board'),'Titles','Put one on a race or class you have. It leaves with it. Never two with the same name, but different ones add up.'),
+ {id:'hooves',on:x('gi'),size:[88,88],title:'Centaurs and Scalefolk',blocks:[
+  w(no('g'),'row',art('centaur'),'Centaur','Any number of steeds, all at once. +1 to run away while you have none. Your race goes? You keep the best steed.'),
+  w(no('g'),'row',art('scale'),'Scalefolk','No armor on: +2. Caught while running, once a fight: leave an item behind and get away.'),
+  w(x('g'),'row',art('centaur'),'Centaur','Two footgears and any number of steeds. Your race goes? You keep the best steed.'),
+  w(x('g'),'row',art('scale'),'Scalefolk','Your single-use cards for the monsters count double. Running from level 10 to 15: +1, from 16 up: +2.'),
+  w(x('g'),'row',art('xg-p-oldtimer'),'Upgrades','Put one on a race or class you have. It leaves with it. Never two with the same name.'),
   w(x('g'),'note','With few expansions on, some Centaur and Scalefolk cards stay in the box.')]},
  {id:'epic',on:x('z'),title:'Beyond Level Ten',blocks:[
   ['line','A switch of its own under Play, off at first. Play to <b>level 20</b>. Level 10 needs no kill, levels 19 and 20 do.'],
