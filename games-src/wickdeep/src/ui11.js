@@ -57,7 +57,8 @@
     y = near(same ? y : (b.y0 + b.y1) / 2, (b.y0 + b.y1) / 2 + b.h / 2 - hh, (b.y0 + b.y1) / 2 - b.h / 2 + hh);
     CAM.z = z; CAM.x = x; CAM.y = y - off / z; held = key;
   };
-  function keyBox(ks) { var b = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }; ks.forEach(function (k) { var w = hexWorld(k); b.x0 = Math.min(b.x0, w.x); b.x1 = Math.max(b.x1, w.x); b.y0 = Math.min(b.y0, w.y); b.y1 = Math.max(b.y1, w.y); }); b.w = b.x1 - b.x0 + SQ3 + 0.3; b.h = b.y1 - b.y0 + 2.5; return b; }
+  function head3() { return window.WD3 && WD3.on && WD3.on() && PH() ? .7 : 0; }   // a standing figure reaches higher than a badge: its head stays below the faces of the round
+  function keyBox(ks) { var b = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }; ks.forEach(function (k) { var w = hexWorld(k); b.x0 = Math.min(b.x0, w.x); b.x1 = Math.max(b.x1, w.x); b.y0 = Math.min(b.y0, w.y); b.y1 = Math.max(b.y1, w.y); }); b.y0 -= head3(); b.w = b.x1 - b.x0 + SQ3 + 0.3; b.h = b.y1 - b.y0 + 2.5; return b; }
   function needKeys() {
     if (UI.busy && UI.focus && UI.focus.length) return UI.focus.slice();
     var hs = E.liveHeroes(G).filter(function (f) { return f.pos; }), a = (G.ask && E.fig(G, G.ask.h === 'place' ? G.ask.m : G.ask.id)) || (G.ask && G.ask.h === 'sel' && hs[UI.tab]) || hs[0], ks = a && a.pos ? [a.pos] : [];
@@ -81,7 +82,7 @@
     if (dr.left >= br.right - 1 || dr.right <= br.left + 1) return dockOver(); return Math.max(dockOver(), Math.min(BH, br.bottom - dr.top));
   }
   function figKeys() { var ks = G.figs.filter(function (f) { return f.pos && f.hp > 0 && E.seen(G, f.pos); }).map(function (f) { return f.pos; }); return ks; }
-  function figScreenBox(ks) { var b = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 }, R = CAM.z; ks.forEach(function (k) { var s = toScreen(k); b.l = Math.min(b.l, s.x - R * 0.95); b.r = Math.max(b.r, s.x + R * 0.95); b.t = Math.min(b.t, s.y - R * 1.15); b.b = Math.max(b.b, s.y + R * 1.05); }); return b; }
+  function figScreenBox(ks) { var b = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 }, R = CAM.z; ks.forEach(function (k) { var s = toScreen(k); b.l = Math.min(b.l, s.x - R * 0.95); b.r = Math.max(b.r, s.x + R * 0.95); b.t = Math.min(b.t, s.y - R * 1.15); b.b = Math.max(b.b, s.y + R * 1.05); }); b.t -= head3() * R; return b; }
   function figsOff() { if (!G || G.done || !BH) return false; var ks = needKeys(); if (!ks.length) return false; var b = figScreenBox(ks), top = topRes() + 2, hi = BH - underDock() - 2 - botRes(); return b.l < 0 || b.r > BW || b.t < top || b.b > hi; }
   var userAt = 0, pd = null, bd0 = $('board');   // a real pan, pinch or zoom (not a tap to speed turns up): leave the player's view alone for a while
   if (bd0) { bd0.addEventListener('pointerdown', function (e) { pd = { x: e.clientX, y: e.clientY }; }, { passive: true, capture: true });
@@ -167,8 +168,10 @@
     document.body.classList.toggle('zfig', hit);
   }
   setInterval(zoomAside, 300);
+  // the strip's real height, for what has to stand above it (table.css)
+  if (window.ResizeObserver && $('nstrip')) new ResizeObserver(function () { var h = $('nstrip').offsetHeight; if (h) document.documentElement.style.setProperty('--nsh', h + 'px'); }).observe($('nstrip'));
   // phone toast sits over the board (the dock height changes with the phase; a fixed offset landed on Continue and the cards)
-  var _to = toast; toast = function (t) { if (UI.busy && UI.cap) return; _to(t); var el = $('toast'), dk = $('dock'); if (!el || !dk || !(PH() || LSP() || isDesk())) return; var bd = $('board'), br = bd && bd.getBoundingClientRect(); var ns = $('nstrip'), nr = ns && ns.offsetParent && ns.getBoundingClientRect(); if (nr && nr.height) { el.style.setProperty('top', Math.round(nr.top) + 'px', 'important'); el.style.setProperty('left', Math.round(nr.left) + 'px', 'important'); el.style.setProperty('transform', 'none', 'important'); el.style.setProperty('min-height', Math.round(nr.height) + 'px', 'important'); el.style.setProperty('width', Math.round(nr.width) + 'px', 'important'); el.style.setProperty('max-width', 'none', 'important'); el.style.setProperty('display', 'flex', 'important'); el.style.alignItems = el.style.justifyContent = 'center'; el.style.boxSizing = 'border-box'; el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; el.style.setProperty('height', 'auto', 'important'); el.style.setProperty('min-height', Math.round(Math.max(nr.height, ns.scrollHeight)) + 'px', 'important'); ns.style.visibility = 'hidden'; clearTimeout(ns._tt); ns._tt = setTimeout(function () { ns.style.visibility = ''; }, 1700); } else if (br && br.height) { el.style.setProperty('top', Math.round(br.top + br.height * 0.3) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; } };   // over the instruction strip for its 1.6 s (never over a figure, the hand, Go or the zoom buttons); no strip: the board's middle
+  var _to = toast; toast = function (t) { if (UI.busy && UI.cap) return; _to(t); var el = $('toast'), dk = $('dock'); if (!el || !dk || !(PH() || LSP() || isDesk())) return; var bd = $('board'), br = bd && bd.getBoundingClientRect(); var ns = $('nstrip'), nr = ns && ns.offsetParent && ns.getBoundingClientRect(); if (nr && nr.height) { el.style.setProperty('top', Math.round(nr.top) + 'px', 'important'); el.style.setProperty('left', Math.round(nr.left) + 'px', 'important'); el.style.setProperty('transform', 'none', 'important'); el.style.setProperty('min-height', Math.round(nr.height) + 'px', 'important'); el.style.setProperty('width', Math.round(nr.width) + 'px', 'important'); el.style.setProperty('max-width', 'none', 'important'); el.style.setProperty('display', 'flex', 'important'); el.style.alignItems = el.style.justifyContent = 'center'; el.style.boxSizing = 'border-box'; el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; el.style.setProperty('height', 'auto', 'important'); el.style.setProperty('min-height', Math.round(Math.max(nr.height, ns.scrollHeight)) + 'px', 'important'); el.classList.add('strip'); }   /* table.css hides the instruction while the note stands */ else if (br && br.height) { el.classList.remove('strip'); el.style.setProperty('top', Math.round(br.top + br.height * 0.3) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; } };   // over the instruction strip for its 1.6 s (never over a figure, the hand, Go or the zoom buttons); no strip: the board's middle
   var _rd = renderDock; renderDock = function () {
     _rd(); WDSEAT(); toBar(); goInPlan(); pickGrid(); dockMode(); fitHand(); if (window.renderFoePlan && isDesk()) renderFoePlan();
   };
@@ -181,7 +184,8 @@
   function placePlate(el) {
     if (!el || !G || !BH) return; var h = el.offsetHeight, w = el.offsetWidth; if (!h) return;
     var R = CAM.z, l = BW / 2 - w / 2 - 4, r = BW / 2 + w / 2 + 4, boxes = figKeys().map(function (k) { var p = toScreen(k); return [p.x - R, p.x + R, p.y - R * 1.2, p.y + R * 1.1]; });
-    var lo = topRes() + 6, hi = BH - underDock() - h - 8, hit = function (y) { return boxes.reduce(function (n, b) { return n + (b[1] > l && b[0] < r ? Math.max(0, Math.min(b[3], y + h) - Math.max(b[2], y)) : 0); }, 0); };
+    var ns = $('nstrip'), foot = PH() && ns && !ns.hidden ? ns.offsetHeight : 0;   // the phone's message strip lies over the board's foot
+    var lo = topRes() + 6, hi = BH - underDock() - foot - h - 8, hit = function (y) { return boxes.reduce(function (n, b) { return n + (b[1] > l && b[0] < r ? Math.max(0, Math.min(b[3], y + h) - Math.max(b[2], y)) : 0); }, 0); };
     var y = lo, best = hit(lo); for (var t = lo; t <= hi && best > 0; t += 8) { var ht = hit(t); if (ht < best) { best = ht; y = t; } }   // the highest free band; none free = the one that hides least
     el.style.top = Math.max(0, Math.round(y)) + 'px';
   }

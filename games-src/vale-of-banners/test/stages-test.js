@@ -1,0 +1,42 @@
+// The first game by real touches, all four stages to the result: node test/stages-test.js [phone|pc] [3d|flat] [shots=dir]   (needs python3 build.py; default: all four at once)
+// Follows the ring, else the bulb's move. Fails on: a page error, a covered or missing target, a line over 12 words, a wait without a line, a wrong stage in the bar, something cut
+// off at the edge, a card that is missing or out of order, a reload in stage 2 that comes back elsewhere, "I know this" that does not go on, a plan window that opens by itself.
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { turbo } = require('../../scripts/turbo'), PL = require('./player');
+const html = fs.readFileSync(path.join(__dirname, '..', 'vale-of-banners.html')), LIVE = path.join(__dirname, '..', '..', '..', 'games', 'vale-of-banners'), arg = process.argv.slice(2), only = (l, d) => l.filter(x => arg.includes(x)).length ? l.filter(x => arg.includes(x)) : d || l;
+const SIZES = { phone: [402, 724], pc: [1366, 768] }, dir = (arg.find(a => a.startsWith('shots=')) || '').slice(6);
+async function run(size, look) {
+  const b = await chromium.launch(), [w, hh] = SIZES[size], ctx = await b.newContext({ viewport: { width: w, height: hh }, hasTouch: true, isMobile: size === 'phone' }), bad = [], cards = [], pointed = new Set(); await turbo(ctx);
+  await ctx.route('**/*', r => { const u = new URL(r.request().url()).pathname, f = path.join(LIVE, u); return u === '/' ? r.fulfill({ contentType: 'text/html', body: html }) : look === '3d' && fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: '' }); });
+  await ctx.addInitScript(() => addEventListener('DOMContentLoaded', () => { const tv = document.getElementById('tv'); window.CARDS = JSON.parse(sessionStorage.cards || '[]'); new MutationObserver(() => { const t = tv.querySelector('.stagec h2'); if (t && !tv.hidden && t !== window.LASTC) { window.LASTC = t; CARDS.push(t.textContent); sessionStorage.cards = JSON.stringify(CARDS); } }).observe(tv, { childList: true, attributes: true }); }));
+  const p = await ctx.newPage(), note = m => { if (bad.length < 15 && !bad.includes(m)) bad.push(m); }; p.on('pageerror', e => note('ERROR ' + e.message)); const url = 'https://vb.test/' + (look === 'flat' ? '?look=flat' : ''); await p.goto(url);
+  const tap = async sel => {
+    const at = await p.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, u = document.elementFromPoint(x, y); return { x, y, ok: !!u && (u === e || e.contains(u)), by: u && (u.id || u.className) }; }, sel);
+    if (!at) return note('not there: ' + sel); if (!at.ok) note(sel.replace(/\d+/g, 'N') + ' covered by ' + at.by); await p.touchscreen.tap(at.x, at.y);
+  };
+  const shot = async n => { if (dir) await p.screenshot({ path: path.join(dir, size + '-' + look + '-' + n + '.png') }); };
+  if (await p.textContent('#tutB') !== 'First game: learn in 4 stages') note('title button'); await tap('#tutB');
+  let end = false, quiet = 0, touches = 0, reloaded = false; const t0 = Date.now(), seen = new Set();
+  while (Date.now() - t0 < 100000 && quiet < 500) {
+    const c = await p.evaluate(() => {
+      if (!G || !document.getElementById('start').hidden) return null; const out = [], s = document.getElementById('say').textContent, n = s.replace(/[^\w' +/-]/g, ' ').trim().split(/\s+/).length, tv = document.getElementById('tv'), hd = !tv.hidden && tv.querySelector('h2'), my = myTurn();
+      if (n > 12) out.push(n + ' words: ' + s); if (my && !s) out.push('no line'); const chip = (document.getElementById('stageC') || {}).textContent || ''; if (UI.first && chip.indexOf('Stage ' + UI.first.stage + ' of 4: ') !== 0) out.push('bar says ' + chip);
+      document.querySelectorAll('#stageC,#goalC,#knowB,#tv .card,#acts .btn,#say').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && (r.left < 0 || r.right > innerWidth + 1 || r.top < 0 || r.bottom > innerHeight + 1)) out.push('cut off: ' + (e.id || e.className)); });
+      const R = e => e && e.getBoundingClientRect(), a = R(document.getElementById('stageC')), g = R(document.getElementById('goalC')); if (a && g && a.bottom <= g.top) out.push('stage and goal on two lines'); if (document.querySelector('.gx-drawer.open,.gx-drawer.on')) out.push('a drawer opened by itself');
+      const ring = my && document.querySelector('.vbpoint'), f = UI.first && UI.first.now; if (my && f && f.el && !UI.note && !ring) out.push('nothing ringed for: ' + f.t); return { out, card: hd && hd.textContent, ring: ring && ring.id, line: s, stage: UI.first && UI.first.stage, my, mid: my && G.P[0].used[0] !== G.P[0].used[1] };
+    });
+    if (c) c.out.forEach(note);
+    if (c && c.card) { cards.push(c.card); await shot('card' + cards.length); if (await p.evaluate(() => { const e = document.querySelector('#tv .card'); return e.scrollHeight > e.clientHeight + 2; })) note('card scrolls: ' + c.card); await tap('#tv .acts .btn:not(.alt)'); await p.waitForTimeout(20); continue; }
+    if (c && c.my && !seen.has(c.stage)) { seen.add(c.stage); await p.waitForTimeout(look === '3d' ? 1500 : 60); await shot('stage' + c.stage); }
+    if (c && c.stage === 2 && c.mid && !reloaded) { reloaded = true; const was = await p.evaluate(() => JSON.stringify(G)); await p.reload(); const tx = await p.textContent('#tutB'); if (!/stage 2 of 4/.test(tx)) note('title after a reload: ' + tx); await tap('#tutB'); if (await p.evaluate(() => JSON.stringify(G)) !== was) note('another table after the reload'); if (!/^Stage 2 of 4/.test(await p.textContent('#tv h2'))) note('reload: not in stage 2'); await tap('#stageGo'); continue; }
+    if (c && c.my && c.ring && !pointed.has(c.line + '|' + touches)) { pointed.add(c.line); if (c.ring === 'die-x' || c.ring === 'lane' || c.ring === 'store') { const did = await PL.step(p, tap, 'hint'); if (did) touches++; } else { await tap('#' + c.ring); touches++; } await p.waitForTimeout(25); quiet = 0; continue; }
+    const did = await PL.step(p, tap, 'hint'); if (did === 'result') { end = true; break; } if (did) { touches++; quiet = 0; } else quiet++; await p.waitForTimeout(did ? 15 : 25);
+  }
+  if (!end) note('no result: ' + await p.evaluate(() => VB.text(G) + ' | ' + document.getElementById('say').textContent)); await p.waitForTimeout(100); await shot('result');
+  cards.splice(0, 99, ...(await p.evaluate(() => CARDS)).filter((x, i, l) => x !== l[i - 1])); const want = ['Stage 1 of 4', 'Stage 1 done', 'Stage 2 of 4', 'Stage 2 done', 'Stage 3 of 4', 'Stage 3 done', 'Stage 4 of 4']; if (cards.length !== 7 || cards.some((x, i) => x.indexOf(want[i]) !== 0)) note('cards: ' + cards.join(' > '));
+  const res = await p.evaluate(() => { const o = [...document.querySelectorAll('.rsrc tr')].slice(1).map(r => [...r.querySelectorAll('td')].slice(1).map(x => +x.textContent)), tot = o.pop(); return { sum: tot && tot.every((t, i) => o.reduce((a, r) => a + r[i], 0) === t), open: !!document.querySelector('.det[open]'), why: document.querySelectorAll('.rwhy').length === o.length, b: (document.getElementById('fullB') || {}).textContent, vp: G.P.map(x => x.vp).join('-') }; });
+  if (!res.sum || !res.open || !res.why || res.b !== 'Play the full game') note('result ' + JSON.stringify(res)); await tap('#fullB'); if (await p.evaluate(() => !!UI.first || G.nPhases !== 5)) note('the full game did not start');
+  await p.evaluate(() => showTitle()); await tap('#tutB'); await tap('#stageGo');   /* "I know this": every stage in turn, on the same table */
+  for (let s = 2; s <= 4; s++) { await p.waitForTimeout(60); await tap('#knowB'); await p.waitForTimeout(30); const x = await p.evaluate(() => (document.querySelector('#tv:not([hidden]) h2') || {}).textContent); if ((x || '').indexOf('Stage ' + s + ' of 4') !== 0) note('I know this ' + s + ': ' + x); await tap('#stageGo'); }
+  await b.close(); console.log((bad.length ? 'FAIL ' : 'PASS ') + size + ' ' + look + ': ' + touches + ' touches, ' + pointed.size + ' pointed moves, ' + res.vp + ', ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s'); bad.forEach(x => console.log('   ' + x)); if (arg.includes('lines')) console.log([...pointed].join('\n')); return bad.length;
+}
+(async () => { const J = []; for (const s of only(['phone', 'pc'])) for (const l of only(['3d', 'flat'])) J.push(run(s, l)); process.exit((await Promise.all(J)).reduce((a, x) => a + x, 0) ? 1 : 0); })();

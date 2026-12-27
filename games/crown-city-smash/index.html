@@ -2509,6 +2509,10 @@ html.sk.ph.ph.ph #ob #pacts .btn,html.sk.ph.ph.ph #ob #pacts .btn *{text-shadow:
 html.ph .dlg.start .xts>p{margin-left:8px}
 /* a question is open: the curse never lies over its headline (law 2) */
 html.ph body:has(#ob #choice:not(.hidden)) #curse{visibility:hidden}
+/* the buy box is open: with many buttons under the shop it reaches up to the curse, so the curse steps aside (owner, 27 Dec: name and Buy were hidden) */
+html.ph body:has(#ob #obcard.on) #curse{visibility:hidden}
+/* the bar under the table is never wider than the screen, whatever its dock measures (owner, 27 Dec: Log was cut off) */
+html.ph.ph-p .gx-dock #bfrace:not([hidden]){right:auto;width:100%;max-width:100vw;box-sizing:border-box}
 /* the eye stays (law 1): what I can play besides stands right under the dice (onboard.js obExtras), and a card read during the roll opens over the dice, its OK near those buttons */
 #obxa{display:none}html.ph-p:not(.ph-l) #ob #obxa:not(:empty){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;order:1;pointer-events:auto}
 #obxa .btn{margin:0;width:100%;min-height:46px;padding:4px 8px;box-sizing:border-box;display:block;font-size:15px;line-height:1.15;color:var(--ink);text-shadow:none;max-width:none}#obxa .btn:only-child{grid-column:1/-1}
@@ -9211,6 +9215,7 @@ function makePortraits(){if(!V3.on||V3.portraitsDone)return;V3.portraitsDone=tru
 <script>
 /* Shared choice of the 3D look for the games, decided once after the title by start().
    The 3D file is fetched only when this says so; until then, and whenever 3D is not right, the flat table stays.
+   on: true, false, or 'laptop' (3D only from 1000 px width).
    Flat at once: ?look=flat, the game has 3D off, or a slow machine was remembered within the last 7 days.
    Flat later: no WebGL, a software renderer, a missing or late file, a lost context (lost()), or pictures that stay too slow (frame()).
    ?look=3d tries 3D even where the machine is slow and ignores the memory.
@@ -9230,7 +9235,8 @@ function makePortraits(){if(!V3.on||V3.portraitsDone)return;V3.portraitsDone=tru
   function start(o) {
     opts = o || {}; G.state = 'idle'; G.why = '';
     if (Q === 'flat') return quiet('asked');
-    if (!opts.on && Q !== '3d') return quiet('off');
+    var on = opts.on === 'laptop' ? innerWidth >= 1000 && innerHeight >= 600 : opts.on;   // 'laptop': the phone keeps the flat table
+    if (!on && Q !== '3d') return quiet('off');
     if (Q !== '3d' && mem()) return quiet('slow before');
     G.state = 'loading';
     var go = function () { setTimeout(poll, 250); };

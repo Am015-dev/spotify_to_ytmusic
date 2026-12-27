@@ -394,6 +394,14 @@ body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; to
 @media (min-width: 1500px) and (min-height: 800px) { #drawer .tabrow .mc .cd .art { width: 44px; height: 44px; } }
 .fnote em { font-style: normal; font-weight: 700; opacity: .7; } .fnote b { font-size: 14px; margin-left: -4px; }
 
+/* a pile of equal cards; Taxes keeps its place at the right end; a sheet has one button and stands clear of the edge */
+.cd .xn { position: absolute; right: 2px; bottom: 2px; padding: 0 4px; border-radius: 7px; background: var(--grout); color: var(--cream); font-size: 15px; line-height: 19px; }
+.prow:has(.tax) { justify-content: space-between; } .prow:has(.tax) #prompt, body:not(.rivalturn) .prow:has(.tax) #prompt { flex: 1 1 0; min-width: 0; max-width: none; }
+.prow:has(.tax) #acts { margin-left: auto; }
+body:has(#sheet:not([hidden])) #acts .btn.opens { display: none; }
+@media (min-width: 900px) and (min-height: 521px) { .sheet { bottom: 12px; } }
+body.many #result .sc-table td .small { display: block; }   /* several columns: the sum under the points */
+
 /* gx-scenario-tutor.css: scenario lesson card, picker, result card, hint ring (shell/gx-scenario-tutor.js, docs GXST.md).
    Never dims, never blocks taps outside the card. Override with --gxst-* variables. */
 :root{--gxst-z:88;--gxst-bg:#fffaf0;--gxst-ink:#2e241c;--gxst-mute:#6b5a48;--gxst-head:#3b2f25;--gxst-on:#fffaf0;--gxst-acc:#e8907e;--gxst-ok:#5d9c58;--gxst-bad:#b5482f;--gxst-star:#e0a41c;--gxst-ring:#ffd36b}
@@ -2039,7 +2047,7 @@ if (typeof module !== 'undefined') module.exports = L;
       var cs = count[gd.id] || [], pts = 0;
       if (gd.id === 'owl') cs.forEach(function (c) { pts += val.owl[c.spec] || 0; });
       else pts = cs.length * val[gd.id];
-      out.by[gd.id] = { n: cs.length, each: gd.id === 'owl' ? null : val[gd.id], pts: pts }; out.total += pts;
+      out.by[gd.id] = { n: cs.length, each: gd.id === 'owl' ? null : val[gd.id], vals: gd.id === 'owl' ? cs.map(function (c) { return val.owl[c.spec] || 0; }) : null, pts: pts }; out.total += pts;
     });
     if (p.bid) { out.by.bid = { n: 1, pts: -p.bid }; out.total -= p.bid; }   // points bid for the first tile
     if (p.pts) { out.by.start = { n: 1, pts: p.pts }; out.total += p.pts; }   // against Nemo: your points at the start; his, scored in the game
@@ -3457,7 +3465,7 @@ function renderMap() {
     else if (st.up && !st.g) { el('circle', { cx: -w / 2 + 16, r: 12.5, fill: '#fff8ec', stroke: '#2b2018', 'stroke-width': 1.5 }, g); el('text', { x: -w / 2 + 16, y: 1, 'class': 'num' }, g).textContent = '?'; }
     else goodSVG(st.up ? st.g : 'coins', -w / 2 + 16, 0, 25, g);
     if (D.M.flood && D.M.flood[G.flood] === pv.id) { el('circle', { cx: w / 2, cy: -14, r: 14, fill: '#4f9cc0', stroke: '#fff8ec', 'stroke-width': 1.5 }, g); goodSVG('food', w / 2, -14, 17, g); }
-    if (!st.up && !G.mk && VT.stage(G, pv.id) < 4) el('text', { x: -w / 2 + 16, y: 1, 'class': 'num' }, g).textContent = VT.coinsOf(G, pv.id);
+    if (!st.up && !G.mk && VT.stage(G, pv.id) < 4) el('text', { x: -w / 2 + 16, y: 1, 'class': 'num' }, g).textContent = '+' + VT.coinsOf(G, pv.id);
     stageBadge(pv.id, w, g);
     el('text', { 'class': 'pl', x: 14, y: 1 }, g).textContent = pv.n;
     if (mine) { pieceSVG('house', me, w / 2 + 2, -16, 30, g); el('text', { x: w / 2 + 2, y: -14, 'class': 'num lt' }, g).textContent = mine; }
@@ -3690,16 +3698,25 @@ function renderStore() {
   $('#store').innerHTML = h;
 }
 function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-// a played card leaves its place empty: the others lie still until my turn is over or cards come back (the played pile waits too)
+// equal cards lie together as one, always in the same order; a kind played out leaves its place empty until my turn is over or cards come back
+function cardKind(id) { var c = D.CARDS[id]; return [Object.keys(D.ACTS).indexOf(c.act), c.n, c.spec, c.god, c.coins, c.acts, c.gods, c.pm].join('|'); }
 function handPlaces(p, pi) {
-  var S = UI.places, k = G.turn + ':' + pi; if (!S || S.k !== k || p.hand.some(function (id) { return S.ids.indexOf(id) < 0; })) S = UI.places = { k: k, ids: p.hand.slice(), pile: p.disc.length > 0 };
+  var S = UI.places, k = G.turn + ':' + pi, now = p.hand.map(cardKind);
+  if (!S || S.k !== k || now.some(function (x) { return S.ids.indexOf(x) < 0; })) S = UI.places = { k: k, ids: now.filter(function (x, i) { return now.indexOf(x) === i; }).sort(function (a, b) { return parseInt(a, 10) - parseInt(b, 10) || (a < b ? -1 : 1); }), pile: p.disc.length > 0 };
   return S;
 }
 function renderHand() {
   var pi = UI.mode === 'hot' ? Math.max(0, VT.sideToAct(G)) : 0, p = G.pl[pi], t = targets(), h = '', hd = $('#hand'), sl = hd.scrollLeft;
-  var hintI = UI.hint && UI.learn && UI.hint.t === 'play' ? UI.hint.i : -1;
+  var hintI = UI.hint && UI.hint.t === 'play' ? UI.hint.i : -1;
   var P = handPlaces(p, pi);
-  P.ids.forEach(function (id) { var i = p.hand.indexOf(id); if (i < 0) h += '<span class="cd gap"></span>'; else h += cardHTML(id, (t.cards[i] ? 'glow ' : '') + (UI.sel === i ? 'sel ' : '') + (hintI === i ? 'hint' : ''), 'data-i="' + i + '"'); });
+  hideTip();
+  P.ids.forEach(function (kind) {
+    var all = []; p.hand.forEach(function (id, i) { if (cardKind(id) === kind) all.push(i); });
+    if (!all.length) { h += '<span class="cd gap"></span>'; return; }
+    var i = all.indexOf(UI.sel) >= 0 ? UI.sel : all.indexOf(hintI) >= 0 ? hintI : all[0];   // one copy answers for the pile: the picked or hinted one
+    var card = cardHTML(p.hand[i], (t.cards[i] ? 'glow ' : '') + (UI.sel === i ? 'sel ' : '') + (hintI === i && UI.learn ? 'hint' : ''), 'data-i="' + i + '"');
+    h += all.length > 1 ? card.replace('</button>', '<b class="xn">×' + all.length + '</b></button>').replace('aria-label="', 'aria-label="' + all.length + ' of ') : card;
+  });
   if (P.pile && p.disc.length) h += '<button type="button" class="pile" id="pileb" aria-label="Played cards"><b>' + p.disc.length + '</b>played</button>';
   hd.innerHTML = h; fanHand(); hd.scrollLeft = sl;
   var s = hd.querySelector('.cd.sel'); if (s) { var r = s.getBoundingClientRect(), q = hd.getBoundingClientRect(); if (r.right > q.right) hd.scrollLeft += r.right - q.right + 6; else if (r.left < q.left) hd.scrollLeft -= q.left - r.left + 6; }
@@ -3740,7 +3757,7 @@ function render() {
 function word(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
 function acts(list) {
   list = withTiles(list);   // forum tiles that can be used now (forum.js)
-  $('#acts').innerHTML = list.map(function (a, i) { return '<button type="button" class="btn' + (a.alt ? ' alt' : '') + (a.glow ? ' glow' : '') + '" data-act="' + i + '"' + (a.dis ? ' disabled' : '') + '>' + esc(a.t) + '</button>'; }).join('');
+  $('#acts').innerHTML = list.map(function (a, i) { return '<button type="button" class="btn' + (a.alt ? ' alt' : '') + (a.glow ? ' glow' : '') + (a.cls ? ' ' + a.cls : '') + '" data-act="' + i + '"' + (a.dis ? ' disabled' : '') + '>' + esc(a.t) + '</button>'; }).join('');
   UI._acts = list;
 }
 // t: the order (a verb and the thing). more: a second, quieter line: what a card does, why, what the rival did
@@ -3763,7 +3780,7 @@ function renderPrompt() {
   if (vetoPrompt(pi, me) || seawayPrompt(pi, me) || fishPrompt(pi, me) || partnerPrompt(pi, me) || forumPrompt(pi, me)) return;   // the Herald's tile, or tiles after the card (forum.js)
   if (G.drop && G.drop.length) { say(me + 'Storehouse full: pick goods'); acts([]); openTake(); return; }
   if (!pd) {
-    if (UI.sel == null) { say((me || 'Your turn: ') + 'pick a card'); var why = teamHint(pi) || !me && !window.GXST_LESSON() && G.pl[pi].houses.length === 0 && !UI.lastRecap ? 'Most points wins. Your cards already score ' + VT.score(G, pi).total + '.' : !me && UI.lastRecap; if (why) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(why) + '</small>'); acts([]); showChips(); }
+    if (UI.sel == null) { say(G.ender >= 0 && G.ender !== pi ? (me || '') + 'Last turn: pick a card' : (me || 'Your turn: ') + 'pick a card'); var why = teamHint(pi) || !me && !window.GXST_LESSON() && G.pl[pi].houses.length === 0 && !UI.lastRecap ? 'Most points wins. Your cards already score ' + VT.score(G, pi).total + '.' : !me && UI.lastRecap; if (why) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(why) + '</small>'); acts([]); showChips(); }
     else { var c = D.CARDS[p.hand[UI.sel]]; say('Play ' + c.n + ', or pick another', false, cardWhat(c) + '. Scores for ' + godName(c.god)); acts([{ t: 'Play ' + c.n, glow: true, f: function () { playSel(); } }]); if (c.act === 'dipl' && !VT.copyMoves(G, pi).length) $('#prompt').insertAdjacentHTML('beforeend', '<small>Warning: there is nothing to copy now</small>'); var an = answerText(c); if (an) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(an) + '</small>'); }
     return;
   }
@@ -3781,11 +3798,11 @@ function renderPrompt() {
     acts([{ t: 'Done', alt: n > 0, glow: n === 0, f: function () { move({ t: 'done' }); } }]);
   } else if (h === 'pref') {
     var tx = taxSum();
-    if (UI.selProv) { say('Produce in ' + D.PROVS.filter(function (x) { return x.id === UI.selProv; })[0].n + '?', false, prodPreview(UI.selProv) + '. Or tap another'); acts([{ t: 'Produce', glow: true, f: function () { var x = UI.selProv, ms = VT.validMoves(G).filter(function (m) { return m.t === 'prov' && m.p === x; }); if (ms.length > 1) { chooseMove('Your bonus good', ms); return; } UI.selProv = null; move({ t: 'prov', p: x }); } }, { t: 'Taxes +' + tx, alt: true, f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }]); }
-    else { say('Tap a glowing region to produce', false, 'Your houses there pay you.' + (wideTable() ? '' : ' Drag for more')); acts([{ t: 'Taxes +' + tx, alt: true, f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }].concat(VT.maySpy(G, pi) && VT.copyMoves(G, pi).length ? [{ t: 'Copy a card', alt: true, f: openCopy }] : [])); }
-  } else if (h === 'merc') { say(pd.six ? 'Trade 6 single goods' : 'Trade up to ' + VT.tradeKinds(G, pi) + ' kinds of goods'); acts([{ t: 'Trade', glow: true, f: openTrade }]); var ls = window.GXST && GXST.active();   // the first lesson ends on the card itself: no sheet flashing under its success card
+    if (UI.selProv) { say('Produce in ' + D.PROVS.filter(function (x) { return x.id === UI.selProv; })[0].n + '?', false, prodPreview(UI.selProv) + '. Or tap another'); acts([{ t: 'Produce', glow: true, f: function () { var x = UI.selProv, ms = VT.validMoves(G).filter(function (m) { return m.t === 'prov' && m.p === x; }); if (ms.length > 1) { chooseMove('Your bonus good', ms); return; } UI.selProv = null; move({ t: 'prov', p: x }); } }, { t: 'Taxes +' + tx, alt: true, cls: 'tax', f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }]); }
+    else { say('Tap a glowing region to produce', false, 'Your houses there pay you.' + (wideTable() ? '' : ' Drag for more')); acts((VT.maySpy(G, pi) && VT.copyMoves(G, pi).length ? [{ t: 'Copy a card', alt: true, f: openCopy }] : []).concat([{ t: 'Produce', dis: true }, { t: 'Taxes +' + tx, alt: true, cls: 'tax', f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }])); }
+  } else if (h === 'merc') { say(pd.six ? 'Trade 6 single goods' : 'Trade up to ' + VT.tradeKinds(G, pi) + ' kinds of goods'); acts([{ t: 'Trade', glow: true, cls: 'opens', f: openTrade }]); var ls = window.GXST && GXST.active();   // the first lesson ends on the card itself: no sheet flashing under its success card
     if (!UI.sheet && !(ls && ls.id === 'play') && UI._auto !== 'm' + G.turn + !!pd.fish) { UI._auto = 'm' + G.turn + !!pd.fish; openTrade(); } }
-  else if (h === 'buy') { say('Buy ' + (pd.consul ? '1 card, no extra' : 'up to ' + word(pd.left, 'card', 'cards'))); acts([{ t: 'Market', glow: true, f: function () { openMarket(true); } }, { t: 'Done', alt: true, f: function () { closeSheet(); move({ t: 'done' }); } }]); if (!UI.sheet && UI._auto !== 'b' + G.turn + !!pd.fish) { UI._auto = 'b' + G.turn + !!pd.fish; openMarket(true); } }
+  else if (h === 'buy') { say('Buy ' + (pd.consul ? '1 card, no extra' : 'up to ' + word(pd.left, 'card', 'cards'))); acts([{ t: 'Market', glow: true, cls: 'opens', f: function () { openMarket(true); } }, { t: 'Done', alt: true, f: function () { closeSheet(); move({ t: 'done' }); } }]); if (!UI.sheet && UI._auto !== 'b' + G.turn + !!pd.fish) { UI._auto = 'b' + G.turn + !!pd.fish; openMarket(true); } }
   else if (h === 'colo') {
     var coins = D.COLONIST_COINS + VT.onBoard(p), can = VT.validMoves(G).some(function (m) { return m.t === 'place'; });
     say(pd.placed ? (can ? 'Place more, or finish' : 'All placed: tap Done') : (can ? 'Tap a city for a cart or ship' : 'Take the coins'));
@@ -3934,6 +3951,9 @@ function changes(before, pi, costs) {
     var df = a.fish - b.fish; if (df > 0 || (df < 0 && costs)) t.push((df > 0 ? '+' : '−') + Math.abs(df) + ' fish');
     var dc = a.coins - b.coins; if (dc > 0 || (dc < 0 && costs)) t.push((dc > 0 ? '+' : '−') + word(Math.abs(dc), 'coin', 'coins'));
     if (a.score !== b.score && i === pi) t.push((a.score > b.score ? '+' : '−') + word(Math.abs(a.score - b.score), 'point', 'points'));
+    if (a.laurel && !b.laurel) t.push('takes the Laurel +' + D.LAUREL_VP);
+    var lost = b.hearth ? b.hearth.n * (b.worth - a.worth) : 0;   // Hearth counts goods and coins: what the cards held before are worth less now
+    if (lost > 0) t.push('Hearth −' + lost + (i === pi && isHuman(i) ? ' (you spent ' : ' (spent ') + (VT.goodsOf(G.pl[i]).some(function (g) { return a.goods[g] < b.goods[g]; }) ? 'goods)' : 'coins)'));
     if (t.length) out.push((i === pi ? '' : G.pl[i].name + ' ') + t.join(', '));
   });
   return out.join('. ');
@@ -3973,7 +3993,7 @@ function showMove(m, pi, before, src) {
   if (n) sfx('coin');
 }
 // ---------- moves ----------
-function snap() { return G.pl.map(function (p, i) { return { coins: p.coins, goods: Object.assign({}, p.goods), fish: p.fish || 0, score: VT.score(G, i).total, houses: p.houses.length, hand: p.hand.length }; }); }
+function snap() { return G.pl.map(function (p, i) { return { coins: p.coins, goods: Object.assign({}, p.goods), fish: p.fish || 0, score: VT.score(G, i).total, laurel: p.laurel, hearth: VT.score(G, i).by.hearth, worth: VT.patronValues(G, i).hearth, houses: p.houses.length, hand: p.hand.length }; }); }
 function move(m) {
   if (!G || G.phase !== 'play') return;
   var before = snap(), pi = VT.sideToAct(G), wasPend = G.pend && G.pend.h, pre = isHuman(pi) ? JSON.stringify(G) : null, say1 = '', src = null;
@@ -4070,7 +4090,7 @@ function runAI() {
       VT.performMove(G, m);
       if (m.t === 'play') list.push(D.CARDS[UI._aiCard].n); else if (m.t === 'build') list.push('house in ' + VT.CITY[m.c].n); else if (m.t === 'buy') list.push('bought ' + D.CARDS[G.pl[p2].hand[G.pl[p2].hand.length - 1]].n); else if (m.t === 'tile' || m.t === 'grab') list.push(m.t === 'tile' ? 'used ' + D.TILES[m.id].n : 'took a forum tile'); else if (m.t === 'prov') list.push(D.PROVS.filter(function (x) { return x.id === m.p; })[0].n + ' produced');
       if (!grp || grp.k === 'play') grp = { k: m.t, pi: p2, before: before, ms: [], pts: [], line: t };
-      if (m.t === 'play') grp.line = t + '. ' + cardWhat(D.CARDS[UI._aiCard]).replace('a rival’s', G.np > 2 ? 'another player’s' : 'your');
+      if (m.t === 'play') grp.line = t + '. ' + cardWhat(D.CARDS[UI._aiCard]).replace(/\bYour\b/g, 'Their').replace(/\byour\b/g, 'their').replace('a rival’s', G.np > 2 ? 'another player’s' : 'your');
       if (m.t === 'buy') grp.cards = (grp.cards || []).concat(D.CARDS[G.pl[p2].hand[G.pl[p2].hand.length - 1]].n);
       grp.ms.push(m); grp.pts = grp.pts.concat(m.t === 'mv' ? pts.slice(1) : pts);
       render(); mark(pts); showMove(m, p2, before, src); bumpScores(before); warnMarket(); save();
@@ -4093,7 +4113,7 @@ function openSheet(title, html, closable) {
 function liftProw() {
   var pr = document.querySelector('.prow'), s = $('#sheet'); if (!pr) return; pr.style.transform = '';
   if (innerWidth < 900 || innerHeight < 521 || s.hidden) return;
-  var d = pr.getBoundingClientRect().bottom - (innerHeight - s.offsetHeight - 10); if (d > 0) pr.style.transform = 'translateY(-' + d.toFixed(0) + 'px)';
+  var d = pr.getBoundingClientRect().bottom - (innerHeight - s.offsetHeight - 22); if (d > 0) pr.style.transform = 'translateY(-' + d.toFixed(0) + 'px)';
 }
 function closeSheet() { var s = $('#sheet'); if (!s.hidden) { s.hidden = true; liftProw(); } UI.sheet = null; UI.mktSel = null; }
 function priceHTML(slot, consul) {
@@ -4135,7 +4155,7 @@ function needText(pi, s, consul) {
 }
 // one line after the rival's turn: what they did and what it scored
 function recap(pi, start, list) {
-  var now = VT.score(G, pi).total, d = now - start[pi].score, txt = G.pl[pi].name + ': ' + (list.length ? list.join(', ') : 'passed') + (d ? ' (' + (d > 0 ? '+' : '−') + word(Math.abs(d), 'point', 'points') + ')' : '');
+  var now = VT.score(G, pi).total, d = now - start[pi].score, txt = G.pl[pi].name + ': ' + (list.length ? list.join(', ') : 'passed') + (G.pl[pi].laurel && !start[pi].laurel ? ', takes the Laurel +' + D.LAUREL_VP : '') + (d ? ' (' + (d > 0 ? '+' : '−') + word(Math.abs(d), 'point', 'points') + ')' : '');
   UI.recaps = UI.recaps || []; UI.recaps[pi] = txt;
 }
 function openTrade() {
@@ -4392,10 +4412,15 @@ function showTitle() {
 }
 
 // ---------- result ----------
+// cards x value; the Owl's makers are worth different amounts, so equal ones are grouped
+function timesTxt(b) {
+  if (!b.vals) return b.n + '×' + b.each;
+  return b.vals.filter(function (v, i) { return b.vals.indexOf(v) === i; }).map(function (v) { return b.vals.filter(function (x) { return x === v; }).length + '×' + v; }).join(' + ');
+}
 function showResult() {
   if (!G) return;
   var sc = G.pl.map(function (p, i) { return VT.score(G, i); }), w = VT.winner(G), r = $('#result');
-  var rows = gods().map(function (gd) { return '<tr><td><span class="gi">' + icon(gd.icon) + gd.n + '</span></td>' + sc.map(function (s) { var b = s.by[gd.id]; return '<td>' + (b.n ? b.pts + ' <span class="small">(' + b.n + (b.each != null ? '×' + b.each : '') + ')</span>' : '–') + '</td>'; }).join('') + '</tr>'; }).join('');
+  var rows = gods().map(function (gd) { return '<tr><td><span class="gi">' + icon(gd.icon) + gd.n + '</span></td>' + sc.map(function (s) { var b = s.by[gd.id]; return '<td>' + (b.n ? b.pts + ' <span class="small">(' + timesTxt(b) + ')</span>' : '–') + '</td>'; }).join('') + '</tr>'; }).join('');
   rows += '<tr><td><span class="gi">' + icon('laurel') + 'Laurel</span></td>' + sc.map(function (s) { return '<td>' + (s.by.laurel ? s.by.laurel.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (sc.some(function (s) { return s.by.bid; })) rows += '<tr><td><span class="gi">' + icon('scroll') + 'Bid for a tile</span></td>' + sc.map(function (s) { return '<td>' + (s.by.bid ? s.by.bid.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (D.M.SQ) rows += '<tr><td><span class="gi">' + icon('laurel') + 'Incense and gold</span></td>' + sc.map(function (s) { return '<td>' + (s.by.square ? s.by.square.pts : '–') + '</td>'; }).join('') + '</tr>';
@@ -4446,7 +4471,7 @@ function scoreTable() {
   var me0 = seatOf(), all = G.pl.map(function (p, i) { return sources(i); });
   return '<p class="lead">Every card you own scores for the patron on it. Value × your cards = points.</p><table class="sc-table srcs"><thead><tr><th>Patron</th>' + headHTML() + '</tr></thead>' +
     all[me0].map(function (o, k) {
-      return '<tbody><tr><td><span class="gi">' + icon(o.icon) + '<b>' + o.n + '</b></span></td>' + all.map(function (a) { var x = a[k]; return '<td><b>' + x.pts + '</b>' + (x.cards ? '<br><span class="small">' + (x.val != null ? x.val + '×' + x.cards : word(x.cards, 'card', 'cards')) + '</span>' : '') + '</td>'; }).join('') + '</tr>' +
+      return '<tbody><tr><td><span class="gi">' + icon(o.icon) + '<b>' + o.n + '</b></span></td>' + all.map(function (a) { var x = a[k]; return '<td><b>' + x.pts + '</b>' + (x.cards ? '<br><span class="small">' + (x.val != null ? x.cards + '×' + x.val : word(x.cards, 'card', 'cards')) + '</span>' : '') + '</td>'; }).join('') + '</tr>' +
         '<tr class="nx"><td colspan="' + (seats() + 1) + '">' + (teamed() && gods()[k].id === 'rose' ? D.ROSE_TEAM : gods()[k].rule) + '.<br>' + (addTxt(o) ? '<b>Next: ' + o.step + ' ' + addTxt(o) + '.</b> ' : o.step === 'Complete' ? '<b>Complete.</b> ' : '') + esc(o.cost) + '.' + (o.card != null ? ' One more ' + o.n + ' card: <b>+' + o.card + '</b>.' : '') + '</td></tr></tbody>';
     }).join('') +
     '<tbody><tr class="tot"><td>Total</td>' + G.pl.map(function (p, i) { return '<td>' + VT.score(G, i).total + '</td>'; }).join('') + '</tr></tbody></table>' +
@@ -6436,6 +6461,7 @@ GXR.init({ key: 'via-tessera', title: 'How to play', pages: PAGES,
 <script>
 /* Shared choice of the 3D look for the games, decided once after the title by start().
    The 3D file is fetched only when this says so; until then, and whenever 3D is not right, the flat table stays.
+   on: true, false, or 'laptop' (3D only from 1000 px width).
    Flat at once: ?look=flat, the game has 3D off, or a slow machine was remembered within the last 7 days.
    Flat later: no WebGL, a software renderer, a missing or late file, a lost context (lost()), or pictures that stay too slow (frame()).
    ?look=3d tries 3D even where the machine is slow and ignores the memory.
@@ -6455,7 +6481,8 @@ GXR.init({ key: 'via-tessera', title: 'How to play', pages: PAGES,
   function start(o) {
     opts = o || {}; G.state = 'idle'; G.why = '';
     if (Q === 'flat') return quiet('asked');
-    if (!opts.on && Q !== '3d') return quiet('off');
+    var on = opts.on === 'laptop' ? innerWidth >= 1000 && innerHeight >= 600 : opts.on;   // 'laptop': the phone keeps the flat table
+    if (!on && Q !== '3d') return quiet('off');
     if (Q !== '3d' && mem()) return quiet('slow before');
     G.state = 'loading';
     var go = function () { setTimeout(poll, 250); };

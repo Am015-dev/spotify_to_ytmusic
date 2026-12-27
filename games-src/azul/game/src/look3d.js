@@ -1,4 +1,5 @@
-/* ?look=3d: the table as a sunlit tile workshop (off by default). This small piece is all that every player loads: it fetches
-   models/workshop3d.js (kit3d.js + workshop3d.js, joined by build.py) only when the address asks for it. No WebGL or no file: today's table stays. */
-(function(){if(typeof THREE==='undefined'||!BF.on||new URLSearchParams(location.search).get('look')!=='3d')return;
-  const s=document.createElement('script');s.src='models/workshop3d.js?v=@V@';s.async=true;document.head.appendChild(s)})();
+/* 3D is the normal look on the laptop, the phone keeps the flat table: the table as a sunlit tile workshop. The shared decision and all ways out stand in
+   shell/gx-look3d.js; DEFAULT_3D = false makes it a trial behind ?look=3d again, true gives it to the phone too. This small piece is all that every player
+   loads: models/workshop3d.js (kit3d.js + workshop3d.js + map3d.js, joined by build.py) is fetched through GXL3; three.js is in the page already. */
+(function(){const DEFAULT_3D='laptop';if(typeof THREE==='undefined'||!BF.on)return;
+  GXL3.start({id:'sunglaze',on:DEFAULT_3D,src:'models/workshop3d.js?v=@V@'})})();

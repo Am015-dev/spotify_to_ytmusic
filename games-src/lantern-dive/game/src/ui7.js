@@ -267,6 +267,8 @@ function pxAmbient(dt) {
   pxPart('bub', x, y, { vx: (Math.random() - .5) * 10, vy: -(24 + Math.random() * 30), life: 6 + Math.random() * 4, s0: .5 + Math.random() * .7, s1: .6 + Math.random() * .8, a0: .5, noFilter: true });
 }
 // ---- the frame ----
+// idle life (pulsing glow, drifting light, bubbles) only for 20 seconds after a touch: then nothing is drawn until something moves (battery)
+let pxTouch = 0; ['pointerdown', 'keydown'].forEach(k => addEventListener(k, () => { pxTouch = performance.now(); }, true));
 function pxLoop() {
   const PH = window.PerfHUD && PerfHUD.live ? PerfHUD : null;
   const tick = ts => { PX.raf = (PH ? PH.raf : requestAnimationFrame)(tick); try { pxFrame(ts); } catch (e) { console.error(e); } };
@@ -276,11 +278,11 @@ function pxMoving() { return PX.tweens.length > 0 || [...PX.objs.values()].some(
 const PerfHUDtesting = () => !!(window.PerfHUD && PerfHUD.testing);
 function pxFrame(ts) {
   if (!PX.on) return;
-  const now = performance.now(), dt = Math.min(.05, Math.max(0, (now - (PX.last || now)) / 1000)); PX.last = now; PX.t += dt;
+  const now = performance.now(), dt = Math.min(.05, Math.max(0, (now - (PX.last || now)) / 1000)); PX.last = now; const awake = now - pxTouch < 20000; if (awake) PX.t += dt;
   const q = PXQ[PX.q], snap = !ANIM || pxRM();
-  pxStepTweens(now); pxStepParts(dt); pxAmbient(dt);
+  pxStepTweens(now); pxStepParts(dt); if (now - pxTouch < 10000) pxAmbient(dt);
   let moving = PX.tweens.length > 0 || PX.parts.length > 0;
-  if (PX.caus && PX.caus.visible && !snap) { PX.caus.tilePosition.x += dt * 9; PX.caus.tilePosition.y += dt * 5; moving = true; }
+  if (PX.caus && PX.caus.visible && !snap && awake) { PX.caus.tilePosition.x += dt * 9; PX.caus.tilePosition.y += dt * 5; moving = true; }
   const kf = snap ? 1 : 1 - Math.exp(-dt * 13);
   for (const [, o] of PX.objs) {
     if (o.kind !== 'card') continue;
@@ -298,7 +300,7 @@ function pxFrame(ts) {
     const lan = o.id >= 36, pulse = .8 + .2 * Math.sin(PX.t * 3 + o.id);
     o.gl.width = w * (o.pk ? 1.14 : 1.5); o.gl.height = h * (o.pk ? 1.1 : 1.35); o.gl.tint = o.pk ? 0x35c27b : 0xffffff; o.gl.alpha = tex ? (o.lift * (q.fx ? .9 : .6) + (o.pk ? .55 : 0) + (o.gw && !o.detached && o.layer === 'hand' ? .5 : 0)) * pulse : 0;
     o.lg.width = w * 1.9; o.lg.height = w * 1.9; o.lg.alpha = lan && q.fx && !o.dim ? .28 * pulse : 0;
-    if (o.lift > .01 && o.lift < .99) moving = true; if (o.pk || o.gw || (lan && q.fx)) moving = true;
+    if (o.lift > .01 && o.lift < .99) moving = true; if (awake && (o.pk || o.gw || (lan && q.fx))) moving = true;
   }
   PX.moving = moving;
   if (moving || PX.dirty || PerfHUDtesting()) { PX.dirty = false; try { PX.app.renderer.render(PX.app.stage); PX.frames = (PX.frames || 0) + 1; } catch (e) { pxOff('render: ' + (e && e.message)); } }

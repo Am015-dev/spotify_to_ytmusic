@@ -8,7 +8,7 @@ const plEsc=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const signs=()=>!!G&&(hasRule(G.mission,'speech')||{}).what==='numbers';
 // "Amber" (the viewer) becomes "you"/"your": the log is written for everyone, the caption for the person holding the phone
 function plain(t){const me=plSeat();t=String(t||'');
-  t=t.replace(/All four (\S+)s are cut: validation token \S+ goes on the track\./,'All four $1s are done.').replace(/solo-cuts 2 × (\S+)\./,'cuts both $1s alone.').replace(/solo-cuts 4 × (\S+)\./,'cuts all four $1s alone.')
+  t=t.replace(/All four (\S+)s are cut: validation token \S+ goes on the track\./,'All $1s are done.').replace(/solo-cuts 2 × (\S+)\./,'cuts both $1s alone.').replace(/solo-cuts 4 × (\S+)\./,'cuts all four $1s alone.')
     .replace(/(\d+) wires of (\w+)\b/g,"$1 of $2's wires").replace(/a wire of (\w+)\b/g,"one of $1's wires").replace(/says "([^"]+)"/,(signs()?'signs':'says')+' $1');
   if(me<0)return t;const n=plEsc(nm(me));
   return t.replace(new RegExp("one of "+n+"'s wires",'g'),'one of your wires').replace(new RegExp("of "+n+"'s wires",'g'),'of your wires')

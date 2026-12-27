@@ -68,7 +68,7 @@ function crewOrder(V){const me=V.seat>=0?V.seat:kitMe();const o=[];for(let j=1;j
 function fuseTotal(){if(G.dial==null)return G.ms.robotFuse?13:0;const M=MISSIONS[G.mission];let st=M.dial==='players'?G.np:M.dial==='players+1'?Math.min(DIAL_MAX,G.np+1):M.dial;if(G.twist&&G.twist.id==='short-fuse')st-=G.twist.param||1;st=Math.max(1,st);UI.fuseMax=Math.max(UI.fuseMax||0,st,G.dial);if(UI.fuseG!==G.seed+':'+G.mission){UI.fuseG=G.seed+':'+G.mission;UI.fuseMax=Math.max(st,G.dial)}return UI.fuseMax}
 function fuseHTML(){const tot=fuseTotal();if(!tot)return '';const left=G.dial!=null?G.dial:Math.max(0,13-(G.ms.robotFuse?G.ms.robotFuse.at:0));const burnt=Math.max(0,Math.min(tot,tot-left));
   let seg='';for(let i=0;i<tot;i++)seg+=`<i class="${i<burnt?'ash':'rope'}${i===burnt?' next':''}"></i>`;
-  return `<div class="fz${left<=1?' danger':''}" data-left="${left}" data-tot="${tot}"><span class="lit">${ico('fuse')}</span><div class="rp">${seg}<b class="spark" style="left:${(burnt/tot*100).toFixed(1)}%"></b></div><svg class="bm" viewBox="0 0 24 24" width="26" height="26">${ICO.bomb}</svg></div>`}
+  return `<div class="fz${left<=1?' danger':''}" data-left="${left}" data-tot="${tot}"><span class="lit">${ico('fuse')}</span><div class="rp">${seg}<b class="spark" style="left:${(burnt/tot*100).toFixed(1)}%"></b></div><svg class="bm" viewBox="0 0 24 24" width="26" height="26">${ICO.bomb}</svg>${G.dial!=null?'<span class="mlc">misses left</span>':''}</div>`}
 function trackHTML(V){if(V.validOff)return '';let h='';for(let v=1;v<=12;v++){if(V.blueMax&&v>V.blueMax)break;const done=V.valid.includes(v);h+=`<i class="cn12${done?' done':''}">${done?'✓':v}</i>`}return `<div class="trk">${h}</div>`}
 // the wires the crew must cut: reds are not among them (never named, they show themselves at the end), except where the job is to grab the reds
 function wires(f){const reds=hasRule(G.mission,'redTriple');return G.st.reduce((a,s)=>a+s.w.filter(x=>(reds||!isRed(x.id))&&(!f||f(x))).length,0)}
@@ -466,8 +466,8 @@ document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest
 // review R1 (row 6): job 1 is short, so its result card shows which core moves you used, and what to try next job
 function job1Check(){if(!G||G.mission!==1||UI.coach||UI.tut||UI.camp)return '';const me=UI.V&&UI.V.seat>=0?UI.V.seat:-1;if(me<0)return '';
   const H=G.hist.filter(h=>h.seat===me);const it=G.seats[me]&&G.seats[me].ch&&CHARS[G.seats[me].ch]?ITEMS[CHARS[G.seats[me].ch].item]:null;
-  const L=[['Match',H.some(h=>h.kind==='dual'&&h.ok)],['Wrong guess',H.some(h=>h.kind==='dual'&&!h.ok)],['Solo cut',H.some(h=>h.kind==='solo')]];if(it)L.push([it.n,!!G.seats[me].chUsed]);
+  const L=[['Match',H.some(h=>h.kind==='dual'&&h.ok)],...(H.some(h=>h.kind==='dual'&&!h.ok)?[['Wrong guess',true]]:[]),['Solo cut',H.some(h=>h.kind==='solo')]];if(it)L.push([it.n,!!G.seats[me].chUsed]);
   const miss=L.filter(x=>!x[1]).map(x=>x[0]);
-  return `<p class="jchk">${L.map(x=>`<span class="${x[1]?'on':''}">${x[1]?'✓':'○'} ${esc(x[0])}</span>`).join('')}</p>${miss.length?`<p class="jnext">Next job, try: ${esc(miss.filter(x=>x!=='Wrong guess').join(', ')||'reading the tokens')}.</p>`:''}`}
+  return `<p class="jchk">${L.map(x=>`<span class="${x[1]?'on':''}">${x[1]?'✓':'○'} ${esc(x[0])}</span>`).join('')}</p>${miss.length?`<p class="jnext">Next job, try: ${esc(miss.join(', ')||'reading the tokens')}.</p>`:''}`}
 // a drawer is taller than its text: a tap on its blank part closes it, like a tap outside a popup (never a silent tap over the board)
 document.addEventListener('click',e=>{const b=e.target;if(b&&b.classList&&b.classList.contains('gx-drawer-body')&&typeof GX!=='undefined'&&GX.open){GX.close()}});

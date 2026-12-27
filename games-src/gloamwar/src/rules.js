@@ -28,7 +28,7 @@ var BOOK = (function () {
     { id: 'turn', t: 'A turn in six phases', blocks: [
       ['step', '<b>[[cards|Cards]]</b>. Dice come back. Each side draws from both its decks.'],
       ['step', '<b>[[relic|Relic]]</b>. The Empire may show the Embassy, choose a guide, or step onto the Furnace Road.'],
-      ['step', '<b>[[watch|Hunt]]</b>. The Night Court puts dice into the Watch box.'],
+      ['step', '<b>[[watch|Watch]]</b>. The Night Court puts dice into the Watch box.'],
       ['step', '<b>[[dice|Roll]]</b>. Both sides roll all their other action dice.'],
       ['step', '<b>Actions</b>. Use one die in turn, Empire first.'],
       ['step', '<b>[[victory|Victory]]</b>. If nobody has won, a new turn starts.'],
@@ -57,7 +57,7 @@ var BOOK = (function () {
       ['row', key('kiln'), 'Five steps', 'They reach the Furnace.'],
       ['note', 'On the Road, a turn without a step or hiding adds 1 Corruption.']] },
     { id: 'watch', t: 'The Watch', blocks: [
-      ['row', face('Y'), 'Hunt phase', 'The Night Court puts in none, up to one die per hero with the Embassy. At least one if the Empire took dice back from the box this turn.'],
+      ['row', face('Y'), 'Watch phase', 'The Night Court puts in none, up to one die per hero with the Embassy. At least one if the Empire took dice back from the box this turn.'],
       ['row', key('company'), 'The roll', 'Each time the Relic walks, up to 5 Watch dice roll. A 6 finds it. A 1 always misses.'],
       ['row', key('hero'), 'Easier', 'Each Empire die already in the box this turn makes it one easier.'],
       ['row', key('rider'), 'Re-rolls', 'A Court stronghold, army or Lamp Wraiths at the Relic each give one.']] },

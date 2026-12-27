@@ -120,15 +120,15 @@ var TT3P = (function () { 'use strict';
 })();
 
 ;
-/* Twin Thrones in 3D (?look=3d, loaded by look3d.js): my city left, the rival's right, the war road between the two gates.
+/* Twin Thrones in 3D (loaded by look3d.js): my city left, the rival's right, the war road between the two gates.
    It only looks: it reads TT_UI.U.G and what the table shows right now, and never touches a rule. The pyramid, prices, buttons and texts stay the flat table.
    What it says at one glance: how far the front is from a gate, and what each city is made of (one quarter a colour). It takes the place of the war track only:
    the score, the symbols and both rows of built cards stay where today's table has them.
-   World: one step of the war track = 1, the road lies on z 0, up = y, my city at -x. The camera never moves. (FLAG: ?look=3d) */
+   World: one step of the war track = 1, the road lies on z 0, up = y, my city at -x. The camera never moves. (FLAG: DEFAULT_3D in look3d.js) */
 (function () { 'use strict';
-  if (!window.TT_UI || !window.TT3P) return;
+  if (!window.TT_UI || !window.TT3P || window.GXL3 && !GXL3.may()) return;
   var T = THREE, Q = TT3P, UI = TT_UI, U = UI.U, E = UI.E, el = UI.$, ELEV, SINE, DIST = 300;
-  var app = document.querySelector('.gx-app'), board = el('board'), on = false, dead = false, S3 = null, dirty = 0, last = 0;
+  var app = document.querySelector('.gx-app'), board = el('board'), on = false, dead = false, S3 = null, dirty = 0, last = 0, draws = 0;
   var still = function () { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || typeof window.AIDELAY === 'number' && window.AIDELAY < 60; };
   var wide = function () { return innerWidth >= 1000; }, soft = function (t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 
@@ -141,27 +141,30 @@ var TT3P = (function () { 'use strict';
     '.hot3{position:absolute;pointer-events:auto;cursor:pointer;background:none;border:0;padding:0}.hot3:focus-visible{outline:3px solid #f2c230}',
     '#res .end3{display:block;width:100%;border-radius:10px}#res:has(.end3) .rcity{display:none}',
     /* the pyramid keeps the height it needs to show every price */ '@media (max-width:999px){.tt3 #bd#bd #mil{height:77px;margin-bottom:-4px}.tt3 #bd#bd>#s1{padding:2px 6px;gap:1px;margin-bottom:-3px}.tt3 #bd#bd>#s1 .tab{min-height:38px;height:38px}}',
-    '@media (min-width:1000px){.tt3 #bd#bd #mil{height:138px}.tt3 #mil .mend{font-size:17px!important;line-height:20px!important}#war3{font-size:17px;height:22px;line-height:22px}}',
-    '@media (min-width:1000px) and (max-height:800px){.tt3 #bd#bd #mil{height:98px}}'].join('\n');
+    /* the laptop: the cards of the pyramid are never smaller than on the flat table; the order's place, the gaps and the land above the road give the height */
+    '@media (min-width:1000px){.tt3 #bd#bd:not(.drafting){row-gap:6px;padding-bottom:6px}.tt3 #bd#bd:not(.drafting)>#slip{height:134px;padding-bottom:4px}.tt3 #bd#bd:not(.drafting)>#instr{height:48px;min-height:48px;margin-top:4px}.tt3 #zoom#zoom .lift.lift{padding:4px 12px}.tt3 #zoom#zoom .zb3 .zb{min-height:56px!important;height:56px!important}.tt3 #zoom#zoom .zhd>.zone,.tt3 #zoom#zoom .zhd>.zone.long{font-size:17px;line-height:1.15}.tt3 #zoom .zone>b{font-size:18px}.tt3 #zoom#zoom .zhd>span:not([class]){font-size:18px;line-height:1.15}}',
+    '@media (min-width:1000px) and (max-height:900px){.tt3 #bd#bd:not(.drafting){row-gap:4px;padding-bottom:4px}.tt3 #bd#bd:not(.drafting)>#slip{height:118px}.tt3 #bd#bd:not(.drafting)>#instr{height:44px;min-height:44px}.tt3 #zoom#zoom .zb3 .zb{min-height:52px!important;height:52px!important}.tt3 #zoom#zoom .zhd>.zone,.tt3 #zoom#zoom .zhd>.zone.long{font-size:16px;line-height:1.12}.tt3 #zoom .zone>b{font-size:17px}.tt3 #zoom#zoom .zhd>span:not([class]){font-size:16px}}',
+    '@media (min-width:1000px){.tt3 #bd#bd #mil{height:94px}.tt3 #mil .mend{font-size:17px!important;line-height:20px!important}#war3{font-size:17px;height:22px;line-height:22px}}',
+    '@media (min-width:1000px) and (max-height:900px){.tt3 #bd#bd #mil{height:64px}}'].join('\n');
   document.head.appendChild(css);
 
   // ---------- one renderer for as long as a game is on the table
   function open3() {
     var cv = document.createElement('canvas'); cv.id = 'cities3'; cv.setAttribute('aria-hidden', 'true'); board.insertBefore(cv, board.firstChild);
-    var r; try { r = new T.WebGLRenderer({ canvas: cv, antialias: true }); } catch (e) { cv.remove(); dead = true; return false; }
-    r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; r.setClearColor('#5b8f4a');
+    var r; try { r = new T.WebGLRenderer({ canvas: cv, antialias: true }); } catch (e) { cv.remove(); if (window.GXL3) GXL3.lost(); dead = true; return false; }
+    r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; r.setClearColor('#5d7a48');
     var sc = new T.Scene(), sun = new T.DirectionalLight('#fff1d2', 2.7); sc.add(new T.HemisphereLight('#dcecff', '#a08a5c', 1.55), sun, sun.target);
     sun.position.set(-16, 26, 14); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; sun.shadow.radius = 2.5;
     var lay = document.createElement('div'); lay.id = 'lay3'; lay.innerHTML = [0, 1].map(function (p) { return '<button class="hot3" data-city="' + p + '" aria-label="' + (p ? 'Rival city' : 'Your city') + ': cards built"></button>'; }).join('') + '<span id="war3"></span>';
     el('bd').insertAdjacentElement('afterend', lay);
     S3 = { r: r, cv: cv, sc: sc, sun: sun, lay: lay, cam: new T.PerspectiveCamera(2, 2, DIST - 60, DIST + 80), mat: new T.MeshLambertMaterial({ vertexColors: true }), city: [null, null], moving: [], war: null, at: null, land: null };
-    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (S3 && S3.cv === cv) { dead = true; close3(); } });
+    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (S3 && S3.cv === cv) { if (window.GXL3) GXL3.lost(); dead = true; close3(); } });
     S3.ro = new ResizeObserver(function () { if (S3) S3.fit = ''; }); S3.ro.observe(board); return true;
   }
   function close3() {
     if (!S3) return; var o = S3; S3 = null; on = false; app.classList.remove('tt3'); o.ro.disconnect();
     o.sc.traverse(function (m) { if (m.geometry) m.geometry.dispose(); if (m.material) { if (m.material.map) m.material.map.dispose(); m.material.dispose(); } if (m.isInstancedMesh) m.dispose(); if (m.shadow && m.shadow.map) m.shadow.map.dispose(); });
-    o.mat.dispose(); o.r.dispose(); if (!dead) o.r.forceContextLoss(); o.cv.remove(); o.lay.remove(); if (U.G && !el('bd').classList.contains('drafting')) UI.renderPyr();
+    o.mat.dispose(); o.r.dispose(); if (!o.r.getContext().isContextLost()) o.r.forceContextLoss(); o.cv.remove(); o.lay.remove(); if (U.G && !el('bd').classList.contains('drafting')) UI.renderPyr();
   }
   function solid(g, shade) { var m = new T.Mesh(g, S3.mat); m.castShadow = shade !== 0; m.receiveShadow = true; m.frustumCulled = false; return m; }
   function swap(k, m) { if (S3[k]) { S3.sc.remove(S3[k]); S3[k].geometry.dispose(); } S3[k] = m; S3.sc.add(m); }
@@ -170,7 +173,7 @@ var TT3P = (function () { 'use strict';
   function fit3() {
     var m = el('mil').getBoundingClientRect(), b = board.getBoundingClientRect(), W = wide(), u = m.width / 19, key = [m.left, m.top, m.width, b.width, b.height].join();
     if (key === S3.fit) return false; S3.fit = key; ELEV = (W ? 25 : 32) * Math.PI / 180; SINE = Math.sin(ELEV);
-    var roadY = m.bottom - (W ? 42 : 28), H = m.bottom + (W ? 3 : 1); S3.L = { u: u, W: W, f: W ? .62 : 1, z1: W ? -1.25 : -1.7, zw: W ? -2.45 : -3.35, kc: W ? .78 : 1.22, kw: W ? .66 : 1 };   /* f: how big a man, a gate and the road's width are; quarters and wonders stand in two rows behind the road */
+    var roadY = m.bottom - (W ? innerHeight > 900 ? 42 : 38 : 28), H = m.bottom + (W ? 3 : 1), low = W ? Math.min(1, H / u / 3) : 1;   /* low: less land above the road, lower houses */ S3.L = { u: u, W: W, f: W ? .62 : 1, z1: W ? -1.25 + (1 - low) * .6 : -1.7, zw: W ? -2.45 + (1 - low) * 2.2 : -3.35, kc: W ? .78 * low : 1.22, kw: W ? .66 * low : 1 };   /* f: how big a man, a gate and the road's width are; quarters and wonders stand in two rows behind the road */
     app.style.setProperty('--roady', (m.bottom - roadY) + 'px');
     S3.cv.style.top = -b.top + 'px'; S3.cv.style.width = b.width + 'px'; S3.cv.style.height = H + 'px'; S3.top = b.top; S3.W = b.width; S3.H = H;
     S3.r.setPixelRatio(Math.max(1.5, Math.min(2, devicePixelRatio || 1))); S3.r.setSize(b.width, H, false);
@@ -186,19 +189,19 @@ var TT3P = (function () { 'use strict';
   function spot3(x, y, z) { var v = new T.Vector3(x, y, z).project(S3.cam); return { x: (v.x + 1) / 2 * S3.W, y: (1 - v.y) / 2 * S3.H }; }
 
   // ---------- the land: hexes, the road with its nineteen steps, a river under the middle, woods and hills behind
-  var GREENS = ['#a9b83c', '#b4c247', '#9fae36', '#adbd45'], SANDS = ['#e6cf9c', '#ecd8aa', '#dfc790'], ROADR = ['#e9a896', '#f0b7a6'], ROADB = ['#9cc0ea', '#aecbee'];
+  var GREENS = ['#8c9d4a', '#95a652', '#839445', '#90a14e'], SANDS = ['#e6cf9c', '#ecd8aa', '#dfc790'], ROADR = ['#e9a896', '#f0b7a6'], ROADB = ['#9cc0ea', '#aecbee'];
   function chance(n) { return function () { n = n * 16807 % 2147483647; return n / 2147483647; }; }
   function inTown(x, z) { var L = S3.L, a = Math.abs(x); return a > .7 && a < 8.9 && z > L.zw - .9 && z < -.6; }
   function country() {
     var S = Q.piece(), L = S3.L, r = chance(77), R = .8, w = R * 1.732, x1 = S3.W / L.u / 2 + 3, zb = Math.min(-13, -(S3.H / L.u) / SINE - 3), zf = 3, i, j, z;
-    Q.box(S, 0, -.6, (zb + zf) / 2, 2 * x1 + 6, .5, zf - zb + 6, '#86983a');
+    Q.box(S, 0, -.6, (zb + zf) / 2, 2 * x1 + 6, .5, zf - zb + 6, '#6f8040');
     var river = function (z) { return Math.sin(z * .55) * .8; };
     for (j = 0, z = zb; z < zf; j++, z += R * 1.5) for (i = -Math.ceil(x1 / w); i <= x1 / w; i++) {
       var x = i * w + (j & 1 ? w / 2 : 0), t = r(), wet = Math.abs(x - river(z)) < 1.15, c = wet ? (t < .5 ? '#4fa3cc' : '#5cb0d6') : inTown(x, z) ? SANDS[t * 3 | 0] : GREENS[t * 4 | 0];
       Q.drum(S, 6, x, -.4, z, R * .995, R * .97, wet ? .28 : .4, c, 0, 1, 1);
       if (wet || inTown(x, z) || inTown(x, z - .9) || Math.abs(z) < 1.6 || z > 1) continue; var q = r(), far = z < L.zw - .8;
-      if (q < (far ? .72 : .3)) { Q.stand(S, x, 0, z, 1 + r() * .7); Q.fir(S, 0, 0, 2.1, r() < .5 ? '#3a9a55' : '#2f8450'); if (far && r() < .6) Q.fir(S, .5, .3, 1.6, '#3a9a55'); }
-      else if (q < (far ? .86 : .36)) { Q.stand(S, x, 0, z, 1 + r()); Q.boulder(S, 0, 0, 2.4, '#a3a8ae'); } Q.stand(S, 0, 0, 0);
+      if (q < (far ? .5 : .2)) { Q.stand(S, x, 0, z, 1 + r() * .7); Q.fir(S, 0, 0, 2.1, r() < .5 ? '#3a9a55' : '#2f8450'); if (far && r() < .6) Q.fir(S, .5, .3, 1.6, '#3a9a55'); }
+      else if (q < (far ? .6 : .24)) { Q.stand(S, x, 0, z, 1 + r()); Q.boulder(S, 0, 0, 2.4, '#a3a8ae'); } Q.stand(S, 0, 0, 0);
     }
     for (i = -9; i <= 9; i++) { var e = Math.abs(i) === 9, col = i === 0 ? '#fff8e6' : e ? (i < 0 ? '#1f66b5' : '#bb3527') : (i < 0 ? ROADR : ROADB)[Math.abs(i) & 1]; Q.box(S, i, -.1, 0, .95, .17, 1.62 * (L.W ? .74 : 1), col); }
     [-.98, .98].forEach(function (z) { Q.box(S, 0, -.1, z * (L.W ? .74 : 1), 19.2, .24, .16, '#b9ad93'); });
@@ -256,19 +259,23 @@ var TT3P = (function () { 'use strict';
   // there is no pawn here: the words speak of the army
   var PAWN = /\b(?:war |conflict )?pawn\b/gi;
   function words3(n) { if (n.nodeType === 3) { if (/pawn/i.test(n.data)) n.data = n.data.replace(PAWN, function (w) { return w[0] < 'a' ? 'Army' : 'army'; }); } else if (n.nodeType === 1 && !/^(SCRIPT|STYLE)$/.test(n.tagName) && /pawn/i.test(n.textContent)) n.childNodes.forEach(words3); }
-  new MutationObserver(function (l) { if (on) l.forEach(function (m) { if (m.type === 'characterData') words3(m.target); else m.addedNodes.forEach(words3); }); }).observe(document.body, { childList: true, characterData: true, subtree: true });
+  function room3() { return innerHeight >= 600 && (wide() || innerWidth < innerHeight); }   // else the flat table stays
+  if (room3()) words3(document.body);   // the list of lessons and the title too
+  new MutationObserver(function (l) { if (!dead && room3()) l.forEach(function (m) { if (m.type === 'characterData') words3(m.target); else m.addedNodes.forEach(words3); }); }).observe(document.body, { childList: true, characterData: true, subtree: true });
 
   function tick3() {
     requestAnimationFrame(tick3); var now = performance.now(), G = U.G, bd = el('bd');
-    var go = !!G && !dead && el('start').hidden && el('mil') && !bd.classList.contains('drafting') && innerHeight >= 600 && (wide() || innerWidth < innerHeight);
+    var go = !!G && !dead && el('start').hidden && el('mil') && !bd.classList.contains('drafting') && room3();
     if (!go) { if (S3 && !el('start').hidden) close3(); else if (on) { on = false; app.classList.remove('tt3'); if (G && !bd.classList.contains('drafting') && el('mil')) UI.renderPyr(); } return; }
     if (!S3 && !open3()) return; if (!on) { on = true; app.classList.add('tt3'); S3.fit = ''; fit3(); UI.renderPyr(); UI.dock(); words3(document.body); }
     if (now - last > 120 || S3.moving.length) { last = now; fit3(); city3(0, now); city3(1, now); }
     front3(now);
     if (S3.moving.length) { var done = {}; S3.moving = S3.moving.filter(function (q) { var t = (now - q.t) / q.ms; q.m.visible = t > 0; q.m.position.y = -q.h * (1 - soft(t)); if (t < 1) return true; done[q.p] = 1; S3.sc.remove(q.m); q.m.geometry.dispose(); return false; }); Object.keys(done).forEach(function (p) { settle3(+p); }); dirty = 2; }
     if (G.over && !el('res').hidden && S3.at === S3.goal && !S3.moving.length) end3();
-    if (dirty) { S3.r.shadowMap.needsUpdate = true; S3.r.render(S3.sc, S3.cam); dirty--; }
+    if (dirty) { S3.r.shadowMap.needsUpdate = true; S3.r.render(S3.sc, S3.cam); dirty--; draws++; if (window.GXL3) GXL3.frame(); }
   }
-  window.TT3D = { info: function () { return S3 && { calls: S3.r.info.render.calls, tris: S3.r.info.render.triangles, geo: S3.r.info.memory.geometries, tex: S3.r.info.memory.textures, h: S3.H }; }, on: function () { return on; }, moving: function () { return S3 ? S3.moving.length + (S3.at !== S3.goal ? 1 : 0) : 0; }, lose: function () { S3.r.forceContextLoss(); }, close: close3 };
+  function moving3() { return S3 ? S3.moving.length + (S3.at !== S3.goal ? 1 : 0) : 0; }
+  if (window.GXL3) GXL3.run(function () { dead = true; close3(); }, function () { return !!(U.busy || moving3()); });
+  window.TT3D = { info: function () { return S3 && { draws: draws, calls: S3.r.info.render.calls, tris: S3.r.info.render.triangles, geo: S3.r.info.memory.geometries, tex: S3.r.info.memory.textures, h: S3.H }; }, on: function () { return on; }, moving: moving3, stir: function () { dirty = 1; }, lose: function () { S3.r.forceContextLoss(); }, close: close3 };
   requestAnimationFrame(tick3);
 })();

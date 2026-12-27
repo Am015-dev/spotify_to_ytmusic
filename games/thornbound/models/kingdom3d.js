@@ -70,11 +70,11 @@ window.TB3ART = (function () { 'use strict';
 })();
 
 ;
-/* The kingdom as a landscape at dusk (?look=3d, fetched by the last lines of ui2.js; drawings: realm3d.js). It only looks: it reads G, UI and MAP and never touches a rule.
+/* The kingdom as a landscape at dusk (the normal look on laptops: fetched through GXL3 by src/look3d.js; drawings: realm3d.js). It only looks: it reads G, UI and MAP and never touches a rule.
    Today's board (an svg) stays where it is, with its thorn frame, score track, painted throne, round shield, names, coins and seals. Only the cream panels, medallions, heralds
    and laid cards give way: the land is seen through a hole in the frame, laid out backwards from the board: at(x, y) is the point of the ground seen at the board place x, y.
    So every tap, ring, flight and number of every extra is where it always was. */
-(function () { 'use strict';
+(function () { 'use strict'; if (window.GXL3 && !GXL3.may()) return;
   const T = THREE, A = TB3ART, VB = [0, 0, 1000, 1016], CX = VB[0] + VB[2] / 2, CY = VB[1] + VB[3] / 2, HH = VB[3] / 2, ELEV = 47 * Math.PI / 180, SE = Math.sin(ELEV), CE = Math.cos(ELEV), FOV = 24, TAN = Math.tan(FOV * Math.PI / 360), DIST = HH / 100 / TAN,
     LEAN = 16 * Math.PI / 180, UP = 1 / Math.cos(ELEV - LEAN), STEP = [1.2, .68, .16, -.36], CUT = [[20, 312], [312, 536], [536, 760], [760, 960]];
   const CARD = [76, 96], HMAX = 12, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), $ = s => document.querySelector(s);
@@ -116,13 +116,15 @@ window.TB3ART = (function () { 'use strict';
     [['dkF', 104, 806, .5], ['bare', 900, 812, .55], ['bush', 440, 800, .5], ['stoneA', 408, 806, .5], ['dkF', 480, 796, .44], ['firA', 640, 792, .44], ['dkA', 770, 794, .46]].forEach(t => put(t[0], 3, t[1], t[2], t[3]));
     const mf = far.mesh(new T.MeshBasicMaterial({ map: tex, alphaTest: .5, color: '#59686b' })); mf.castShadow = false; scene.add(mf); const mw = wood.mesh(mLeaf); scene.add(mw); }
   let places = null, placed = '';
-  function locations() { const k = [0, 1, 2, 3, 4, 5].map(LK).join(); if (k === placed) return; placed = k; if (places) { scene.remove(places); places.geometry.dispose(); } const q = new Pile(); for (let l = 0; l < 6; l++) { const n = DD.LOCS[LK(l)][0]; q.stand(sheet['L' + n], spot(l >> 1, LOCPOS[l][0], LOCPOS[l][1] + 47), n === 'castle' ? .8 : .92); } places = q.mesh(mPlain); scene.add(places);
-    if (!halos) { const h = new Pile(), g = sheet.glow; for (let l = 0; l < 6; l++) h.stand(g, Object.assign(spot(l >> 1, LOCPOS[l][0], LOCPOS[l][1] + 62)), 1.25); halos = h.mesh(glow); halos.castShadow = false; halos.renderOrder = 2; scene.add(halos); } }
+  /* the places: a place that cannot be chosen now (can: the Locations of the herald or claim step) is drawn grey and gets no halo; can null: all normal */
+  function locations(can) { const k = [0, 1, 2, 3, 4, 5].map(LK).join() + '|' + (can ? can.join() : '-'); if (k === placed) return; placed = k; if (places) { scene.remove(places); places.geometry.dispose(); } if (halos) { scene.remove(halos); halos.geometry.dispose(); halos = null; }
+    const q = new Pile(), h = new Pile(), g = sheet.glow; for (let l = 0; l < 6; l++) { const n = DD.LOCS[LK(l)][0], on = !can || can.includes(l); q.stand(sheet['L' + n], spot(l >> 1, LOCPOS[l][0], LOCPOS[l][1] + 47), n === 'castle' ? .8 : .92, on ? undefined : { c: [.34, .34, .36] }); if (on) h.stand(g, spot(l >> 1, LOCPOS[l][0], LOCPOS[l][1] + 62), 1.25); }
+    places = q.mesh(mPlain); scene.add(places); halos = h.mesh(glow); halos.castShadow = false; halos.renderOrder = 2; scene.add(halos); }
 
   // ---------- the stage
   const many = (g, m, n, cast) => { const e = new T.InstancedMesh(g, m, n); e.count = 0; e.frustumCulled = false; e.castShadow = cast !== 0; e.receiveShadow = true; e.setColorAt(0, new T.Color('#fff')); scene.add(e); return e; };
-  async function build() { const c = document.createElement('canvas'); c.id = 'k3c'; c.setAttribute('aria-hidden', 'true'); box = c; R = new T.WebGLRenderer({ canvas: c, antialias: true, powerPreference: 'high-performance' }); R.outputColorSpace = T.SRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.info.autoReset = false; ratio = clamp(devicePixelRatio || 1, 1.5, 2);
-    c.addEventListener('webglcontextlost', e => { e.preventDefault(); if (R && box === c) { dead = true; leave(); } });   // not when we gave it back ourselves
+  async function build() { const c = document.createElement('canvas'); c.id = 'k3c'; c.setAttribute('aria-hidden', 'true'); box = c; R = new T.WebGLRenderer({ canvas: c, antialias: true, powerPreference: 'high-performance' }); c.removeAttribute('data-engine'); R.outputColorSpace = T.SRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.autoUpdate = false; R.shadowMap.type = T.PCFSoftShadowMap; R.info.autoReset = false; ratio = innerWidth > 900 ? clamp(devicePixelRatio || 1, 1, 1.5) : clamp(devicePixelRatio || 1, 1.5, 2);
+    c.addEventListener('webglcontextlost', e => { e.preventDefault(); if (R && box === c) { if (window.GXL3) GXL3.lost(); dead = true; leave(); } });   // not when we gave it back ourselves
     const [s, img, rock] = await Promise.all([A.sheet(2048), A.land(CUT, 1.55), A.cliff()]); if (!R) return; sheet = s.at; tex = new T.CanvasTexture(s.canvas); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
     scene = new T.Scene(); sky = new T.Color(); scene.background = sky; cam = new T.PerspectiveCamera(FOV, VB[2] / VB[3], 1, 60); cam.position.set(0, DIST * SE, DIST * CE); cam.rotation.set(-ELEV, 0, 0);
     uni = { snow: { value: 0 }, grass: { value: new T.Vector3(1, 1, 1) }, leaf: { value: new T.Vector3(1, 1, 1) } }; const cut = () => new T.MeshLambertMaterial({ map: tex, vertexColors: true, alphaTest: .5, alphaToCoverage: true, side: T.DoubleSide }); mPlain = cut(); mLeaf = tinted(cut()); glow = new T.MeshBasicMaterial({ map: tex, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: .26 });
@@ -135,6 +137,7 @@ window.TB3ART = (function () { 'use strict';
   /* a card to stand up, as today's small one: its number on cream, its picture below; or the house's painted back; the frame has the house's colour */
   function face(f, img, v, n) { const k = [f, img || 'back', v, n].join('|'); if (faces[k]) return faces[k]; const c = document.createElement('canvas'), x = c.getContext('2d'), P = TBKit.FACTIONS[f], W = 246, H = 324, top = img ? 140 : 14; c.width = W; c.height = H; const t = faces[k] = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
     const draw = im => { x.fillStyle = P.main; x.fillRect(0, 0, W, H); x.fillStyle = img ? P.paper : P.dark; x.fillRect(12, 12, W - 24, H - 24); const w = W - 28, h = H - top - 14; if (im) { const z = Math.max(w / im.width, h / im.height); x.drawImage(im, (im.width - w / z) / 2, (im.height - h / z) / 2, w / z, h / z, 14, top, w, h); } else if (img) { x.fillStyle = P.main; x.fillRect(14, top, w, h); }
+      if (!img) { x.save(); x.globalCompositeOperation = 'screen'; x.fillStyle = P.main; x.globalAlpha = .42; x.fillRect(14, top, w, h); x.restore(); }
       x.textAlign = 'center'; x.font = '700 142px ' + TBKit.fonts.display; if (img) { x.fillStyle = P.dark; x.fillText(v, W / 2, 126); }
       if (n > 1) { x.beginPath(); x.arc(W - 44, img ? 180 : 46, 34, 0, 7); x.fillStyle = '#1b0b10'; x.fill(); x.lineWidth = 6; x.strokeStyle = '#d9b24f'; x.stroke(); x.fillStyle = '#f6e6b4'; x.font = '700 50px ' + TBKit.fonts.display; x.fillText(n, W - 44, (img ? 180 : 46) + 17); }
       t.needsUpdate = true; wake(200); }; draw();
@@ -147,7 +150,7 @@ window.TB3ART = (function () { 'use strict';
     for (let r = 0; r < 3; r++) { let top = 8; const res = UI.clashRes[r]; P[r].forEach(p => { p.sum = +(/\d+$/.exec(p.txt) || [0])[0]; top = Math.max(top, p.sum); });
       for (let s = 0; s < n; s++) { let st = null; try { st = JSON.parse(MAP.slotPrev[r + '|' + s]); } catch (e) { } const p = P[r].find(a => a.s === s); o.side.push({ r, s, st, tall: p ? HMAX * p.sum / top : 0, lead: !!(p && p.win), win: !!(res && res.winner === s), out: !!(res && res.winner >= 0 && res.winner !== s && st), busy: !!(ev && ev.parts.includes(s) && !res) }); } }
     /* the pieces of the extras stand where xOverlay (ui15.js) has them */
-    for (let l = 0; l < 6; l++) { const sd = l % 2 ? 1 : -1; xPieces(l).forEach((q, i) => o.extra.push({ k: q.k, col: q.col, r: l >> 1, x: LOCPOS[l][0] - sd * (84 + (i >> 1) * 56), y: LOCPOS[l][1] + 36 + (i % 2) * 60 })); } return o; }
+    for (let l = 0; l < 6; l++) { const sd = l % 2 ? 1 : -1; xPieces(l).forEach((q, i) => o.extra.push({ k: q.k, col: q.col, r: l >> 1, x: LOCPOS[l][0] - sd * (84 + (i >> 1) * 56), y: LOCPOS[l][1] + 36 + (i % 2) * 60 })); } o.can = UI.bf && (UI.bf.kind === 'herald' || UI.bf.kind === 'location') && !UI.card && (MAP.hl || []).length ? MAP.hl.slice() : null; return o; }
   const sideX = s => seatX(s), baseY = r => LANE[r] + 178;
 
   // ---------- the hole in the board, and the thorns around it. One svg layer, drawn once
@@ -160,49 +163,49 @@ window.TB3ART = (function () { 'use strict';
     const g = MAP.k3 = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'k3'); g.setAttribute('pointer-events', 'none'); g.innerHTML = f.join(''); MAP.m.el.insertBefore(g, MAP.m.el.querySelector('.tb-m-static').nextSibling); }
 
   // ---------- from the table to the pieces: put() says where all should stand, move() brings them there
-  const ease = (a, b, dt, v) => a + (b - a) * (calm ? 1 : 1 - Math.exp(-dt * v));
+  let stir = false, shadowDue = false, moving = false; const ease = (a, b, dt, v) => { const n = calm ? b : a + (b - a) * (1 - Math.exp(-dt * v)); if (Math.abs(b - n) > .005) { stir = true; return n; } return b; };
   function actor(name, r, x, y, z) { const m = single(name), p = spot(r, x, y); scene.add(m); return { m, name, x: p.x, y: p.y, z: p.z, k: p.k * 100 * z, tx: p.x, ty: p.y, tz: p.z, tk: p.k * 100 * z, hop: 0 }; }
   function send(a, r, x, y, z) { const p = spot(r, x, y); if (Math.hypot(p.x - a.tx, p.z - a.tz) > .02) { a.hop = 1; a.fx = a.x; a.fy = a.y; a.fz = a.z; } a.tx = p.x; a.ty = p.y; a.tz = p.z; a.tk = p.k * 100 * z; }
   function put() { if (dead || !R || !scene) return; const ok = G && UI.started && UI.V && MAP.m && MAP.slotPrev && !UI.lowGfx; if (!ok) { leave(1); return; } if (!on) enter(); if (box.nextSibling !== MAP.m.el) $('#mapbox').insertBefore(box, MAP.m.el);
-    size(); const o = sum = read(); locations(); rim(); const sg = o.fac.join(); const fresh = sg !== put.sg; if (fresh) { put.sg = sg; folk.concat(crowns).forEach(a => gone(a.m || a)); Object.values(cards).forEach(c => gone(c.m)); cards = {}; folk = o.fac.map((f, s) => actor('P' + f, 3, courtX(s), 902, .4)); crowns = [0, 1, 2].map(() => { const c = single('crown'); c.visible = false; c.castShadow = false; scene.add(c); return c; }); }
+    size(); const o = sum = read(); locations(o.can); rim(); const sg = o.fac.join(); const fresh = sg !== put.sg; if (fresh) { put.sg = sg; folk.concat(crowns).forEach(a => gone(a.m || a)); Object.values(cards).forEach(c => gone(c.m)); cards = {}; folk = o.fac.map((f, s) => actor('P' + f, 3, courtX(s), 902, .4)); crowns = [0, 1, 2].map(() => { const c = single('crown'); c.visible = false; c.castShadow = false; scene.add(c); return c; }); }
     const here = {}; o.herald.forEach((l, s) => { if (l < 0) { send(folk[s], 3, courtX(s), 902, .4); return; } const i = here[l] = (here[l] || 0) + 1, inn = l % 2 ? -1 : 1; send(folk[s], l >> 1, LOCPOS[l][0] + [0, 34, -34, 8, -8][i] * inn, LOCPOS[l][1] + 57 + (i % 2) * 3, .46); });
     if (fresh) folk.forEach(a => { a.hop = 0; a.k = a.tk; });   // a game that is taken up again: they stand where they stood
     for (const a of o.side) { const id = a.r + '|' + a.s; let c = cards[id]; if (!a.st) { if (c) { gone(c.m); delete cards[id]; } continue; } const f = o.fac[a.s], img = a.st.faceDown ? a.st.card && a.st.card.img : a.st.img || 'basic-' + f, t = face(f, img, a.st.card ? a.st.card.value : a.st.value, a.st.count); if (!c) { c = cards[id] = { m: new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: t })), h: 0, lean: LEAN, dim: 1, turn: 0, tilt: 0, rise: calm ? 1 : 0, x: 0 }; c.m.geometry.translate(0, .5, 0); scene.add(c.m); } else if (c.t !== t) c.turn = calm ? 0 : 1; c.t = t; c.a = a; if (!c.turn) c.m.material.map = t; }
     { const k = o.extra.map(e => e.k + e.col + e.r + '|' + e.x + '|' + e.y).join(); if (k !== put.xk) { put.xk = k; extras.forEach(gone); extras = o.extra.map(e => { const m = single('X' + e.k), p = spot(e.r, e.x, e.y); m.position.set(p.x, p.y + .07, p.z); m.scale.setScalar(p.k * 100 * 1.12); m.userData = { p, col: e.col }; scene.add(m); return m; }); } }
     /* the season */
     if (o.season !== want0) { want0 = o.season; want = SEASON[o.season]; seasonAt = performance.now(); if (!now3) now3 = JSON.parse(JSON.stringify(want)), now3.c = [want.sky, want.sun, want.up, want.down].map(c => new T.Color(c)); flakes.material.color.set({ winter: '#ffffff', autumn: '#e8792e', spring: '#ffd6e0', summer: '#fff0b0' }[o.season]); wake(4200); }
-    wake(900); }
+    wake(120); }
   const courtX = s => 246 + s * (G.np > 2 ? 18 : 34);
   const gone = m => { scene.remove(m); if (m.geometry) m.geometry.dispose(); if (m.material && m.material !== mPlain) m.material.dispose(); };
   const M = new T.Matrix4(), Qn = new T.Quaternion(), V1 = new T.Vector3(), V2 = new T.Vector3(), V3 = new T.Vector3(), Q2 = new T.Quaternion(), EU = new T.Euler();
   const lay = (e, x, y, z, sx, sy, sz, c, rx, ry, q) => { if (e.count >= e.instanceMatrix.count) return; if (!q) Qn.setFromEuler(EU.set(rx || 0, ry || 0, 0)); M.compose(V3.set(x, y, z), q || Qn, V2.set(sx, sy, sz)); e.setMatrixAt(e.count, M); e.setColorAt(e.count, c); e.count++; };
-  function move(dt, now) { let busy = false; const o = sum, S = now3, N = [stands, caps, backs, bases]; N.forEach(e => { e.count = 0; });
+  function move(dt, now) { let busy = false; stir = false; const o = sum, S = now3, N = [stands, caps, backs, bases]; N.forEach(e => { e.count = 0; });
     /* light */
-    const v = 1.6; ['k', 'hemi', 'snow'].forEach(k => { S[k] = ease(S[k], want[k], dt, v); }); ['at', 'leaf', 'grass'].forEach(k => S[k].forEach((q, i) => { S[k][i] = ease(q, want[k][i], dt, v); })); [want.sky, want.sun, want.up, want.down].forEach((c, i) => S.c[i].lerp(col(c), calm ? 1 : 1 - Math.exp(-dt * v)));
+    const v = 2.4; ['k', 'hemi', 'snow'].forEach(k => { S[k] = ease(S[k], want[k], dt, v); }); ['at', 'leaf', 'grass'].forEach(k => S[k].forEach((q, i) => { S[k][i] = ease(q, want[k][i], dt, v); })); [want.sky, want.sun, want.up, want.down].forEach((c, i) => S.c[i].lerp(col(c), calm ? 1 : 1 - Math.exp(-dt * v)));
     sky.copy(S.c[0]); sun.color.copy(S.c[1]); sun.intensity = S.k; sun.position.set(...S.at).multiplyScalar(1.25); hemi.color.copy(S.c[2]); hemi.groundColor.copy(S.c[3]); hemi.intensity = S.hemi; uni.snow.value = S.snow; uni.grass.value.set(...S.grass); uni.leaf.value.set(...S.leaf);
     mLand.forEach((m, r) => { const on = o.lit.length ? o.lit.includes(r) : r === o.fight, t = on ? 1.28 : r < 3 && (o.lit.length || o.fight >= 0) ? .66 : 1; if (Math.abs(m.color.r - t) > .01) busy = true; m.color.setScalar(ease(m.color.r, t, dt, 4)); });
     const age = (now - seasonAt) / 1000, fall = calm ? 0 : clamp(Math.min(age * 2, (4 - age)), 0, 1); flakes.visible = fall > 0; flakes.material.opacity = fall * (want0 === 'winter' ? .95 : .7); if (fall) { const p = flakes.geometry.attributes.position; for (let i = 0; i < p.count; i++) { let y = p.getY(i) - dt * (want0 === 'winter' ? .8 : .55); if (y < -.4) y += 5; p.setY(i, y); p.setX(i, p.getX(i) + Math.sin(now / 700 + i) * dt * .25); } p.needsUpdate = true; busy = true; }
     /* the sides of the three regions: stand, card, followers */
     for (const a of o.side) { const id = a.r + '|' + a.s, c = cards[id], F = TBKit.FACTIONS[o.fac[a.s]], p = spot(a.r, sideX(a.s), baseY(a.r)), k = p.k, up = k / CE; let h = 0, x = p.x;
-      if (c) { const t = a.tall; c.h = ease(c.h, t, dt, 3.2); if (Math.abs(c.h - t) > .2) busy = true; h = c.h; c.rise = Math.min(1, c.rise + dt * 2.6); if (c.rise < 1) busy = true; c.lean = ease(c.lean, a.busy ? -.02 : LEAN, dt, 5); c.tilt = ease(c.tilt, a.out ? (sideX(a.s) < 500 ? .3 : -.3) : 0, dt, 5); c.dim = ease(c.dim, a.out ? .45 : 1, dt, 5); c.x = ease(c.x, a.busy ? Math.sign(500 - sideX(a.s)) * 9 : 0, dt, 6); if (Math.abs(c.dim - (a.out ? .45 : 1)) > .02) busy = true; x += c.x * k; if (c.turn) { c.turn = Math.max(0, c.turn - dt * 2.4); if (c.turn < .5) c.m.material.map = c.t; busy = true; } }
+      if (c) { const t = a.tall; c.h = ease(c.h, t, dt, 3.2); if (Math.abs(c.h - t) > .2) busy = true; h = c.h; c.rise = Math.min(1, c.rise + dt * 2.6); if (c.rise < 1) busy = true; c.lean = ease(c.lean, a.busy ? -.02 : LEAN, dt, 5); c.tilt = ease(c.tilt, a.out ? (sideX(a.s) < 500 ? .12 : -.12) : 0, dt, 5); c.dim = ease(c.dim, a.out ? .82 : 1, dt, 5); c.x = ease(c.x, a.busy ? Math.sign(500 - sideX(a.s)) * 9 : 0, dt, 6); if (Math.abs(c.dim - (a.out ? .82 : 1)) > .02) busy = true; x += c.x * k; if (c.turn) { c.turn = Math.max(0, c.turn - dt * 2.4); if (c.turn < .5) c.m.material.map = c.t; busy = true; } }
       const y0 = p.y - .03, top = y0 + .14 + h * up; lay(stands, x, y0, p.z, 92 * k, .12 + h * up, .56, col('#8a8371')); lay(caps, x, top - .02, p.z, 78 * k, .04, .42, col(a.win || a.lead ? '#ffcf4a' : F.main, .8)); lay(caps, x, y0 + .02, p.z + .285, 40 * k, .07 + h * up, .012, col(F.main, 1.15));
       if (c) { const w = CARD[0] * k, ch = CARD[1] * k * UP, turn = Math.sin(c.turn * Math.PI) * 1.45, m = c.m, s = 1 - (1 - c.rise) * (1 - c.rise); m.position.set(x, top + .05, p.z); m.scale.set(w, ch * s + .001, 1); m.rotation.set(-c.lean, turn, c.tilt, 'YXZ'); m.material.color.setScalar(c.dim); m.updateMatrix(); m.getWorldQuaternion(Q2); m.position.add(V1.set(0, 0, .03).applyQuaternion(Q2));
-        for (let i = 0; i < Math.min(3, a.st.count); i++) { V1.set(i * .07, ch * s / 2, -.06 - i * .09).applyQuaternion(Q2); lay(backs, m.position.x + V1.x, m.position.y + V1.y, m.position.z + V1.z, w * 1.03, ch * s * 1.02, .05, col(F.main, a.out ? .5 : i ? .8 : 1), 0, 0, Q2); } }
+        for (let i = 0; i < Math.min(3, a.st.count); i++) { V1.set(i * .07, ch * s / 2, -.06 - i * .09).applyQuaternion(Q2); lay(backs, m.position.x + V1.x, m.position.y + V1.y, m.position.z + V1.z, w * 1.03, ch * s * 1.02, .05, col(F.main, a.out ? .8 : i ? .8 : 1), 0, 0, Q2); } }
     }
     extras.forEach(m => { const p = m.userData.p; lay(bases, p.x, p.y - .01, p.z, .27, .09, .2, col(m.userData.col)); });
     folk.forEach((a, s) => { if (a.hop) { a.hop = Math.max(0, a.hop - dt * 1.5); if (calm) a.hop = 0; const t = 1 - a.hop, e = t * t * (3 - 2 * t); a.x = a.fx + (a.tx - a.fx) * e; a.z = a.fz + (a.tz - a.fz) * e; a.y = a.fy + (a.ty - a.fy) * e + Math.sin(e * Math.PI) * 1.1; busy = true; } else { a.x = a.tx; a.y = a.ty; a.z = a.tz; } a.k = ease(a.k, a.tk, dt, 5); a.m.position.set(a.x, a.y + .07, a.z); a.m.scale.setScalar(a.k); const F = TBKit.FACTIONS[o.fac[s]]; lay(bases, a.x, a.y - .01, a.z, .21, .09, .16, col(F.main, 1.4)); });
     /* a crown for the winner of a clash */
     crowns.forEach((m, r) => { let to = null; { const w = o.side.find(a => a.r === r && a.win), c = w && cards[r + '|' + w.s]; if (c) to = [c.m.position.x, c.m.position.y + Math.cos(c.lean) * c.m.scale.y + .03, c.m.position.z - Math.sin(c.lean) * c.m.scale.y, .62]; else if (w || UI.clashRes[r] && UI.clashRes[r].winner >= 0) { const q = spot(r, sideX(UI.clashRes[r].winner), baseY(r)), a = o.side.find(a => a.r === r && a.s === UI.clashRes[r].winner); to = [q.x, q.y + .2 + a.tall * q.k / CE, q.z, .62]; } } if (!to) { m.visible = false; m.fall = 1; return; } m.fall = calm ? 0 : Math.max(0, (m.visible ? m.fall : 1) - dt * 2.2); m.visible = true; if (m.fall) busy = true; m.position.set(to[0], to[1] + m.fall * m.fall * 1.2, to[2]); m.scale.setScalar(to[3] * at(CX, 400, .3).k * 100); });
-    N.forEach(e => { e.instanceMatrix.needsUpdate = true; e.instanceColor.needsUpdate = true; }); return busy; }
+    N.forEach(e => { e.instanceMatrix.needsUpdate = true; e.instanceColor.needsUpdate = true; }); return busy || stir; }
   function size() { const w = box.parentNode ? box.parentNode.clientWidth : 0, h = box.parentNode ? box.parentNode.clientHeight : 0; if (!w || (w === W && h === H)) return; W = w; H = h; R.setPixelRatio(ratio); R.setSize(w, h, false); cam.aspect = VB[2] / VB[3]; cam.updateProjectionMatrix(); wake(200); }
-  function wake(ms) { live = Math.max(live, performance.now() + (calm ? Math.min(ms, 60) : ms)); if (!raf && on) { last = performance.now(); raf = requestAnimationFrame(tick); } }
-  function tick() { raf = 0; if (!on || !R) return; const now = performance.now(), gap = now - last, dt = clamp(gap / 1000, 0, .05); last = now; if (document.hidden) { return; }
+  function wake(ms) { live = Math.max(live, performance.now() + (calm ? Math.min(ms, 60) : ms)); shadowDue = true; if (!raf && on) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+  function tick() { raf = 0; if (!on || !R) return; const now = performance.now(), gap = now - last, dt = clamp(gap / 1000, 0, .12); last = now; if (document.hidden) { return; }
     if (gap > 45 && gap < 400) { if (++slow > 40 && ratio > 1.5) { ratio = 1.5; R.setPixelRatio(ratio); R.setSize(W, H, false); } } else if (slow) slow--;
-    const busy = move(dt, now); R.info.reset(); R.render(scene, cam); if (busy || now < live) raf = requestAnimationFrame(tick); }
+    const busy = moving = move(dt, now); if (busy || shadowDue) R.shadowMap.needsUpdate = true; shadowDue = false; R.info.reset(); R.render(scene, cam); if (window.GXL3) GXL3.frame(); if (busy || now < live) raf = requestAnimationFrame(tick); }
 
   // ---------- coming and going
   const css = document.createElement('style'), MB = 'html.l3 body #mapwrap #mapbox '; css.textContent = ['#k3c{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:10px}',
-    MB + '.tb-m-static{clip-path:url(#k3hole)}', ['.tb-m-roads', '.tb-m-heralds', '.tbx-slots', '.tbx-pan>rect', '.tb-loc:not(.tb-throne)>*:not(.tb-ring)'].map(a => MB + a).join() + '{opacity:0}' + ['circle', 'g:first-of-type'].map(a => MB + '.xpiece>' + a).join() + '{display:none}',
+    MB + '.tb-m-static{clip-path:url(#k3hole)}', ['.tb-m-roads', '.tb-m-heralds', '.tbx-slots>.tb-slot:has(.tb-slotcard)', '.tbx-pan>rect', '.tb-loc:not(.tb-throne)>*:not(.tb-ring)'].map(a => MB + a).join() + '{opacity:0}' + ['circle', 'g:first-of-type'].map(a => MB + '.xpiece>' + a).join() + '{display:none}',
     /* two ids outweigh the cream panels that a hint bubble or the finger brings back (head.html) */
     MB + '.tbx-pan g[data-reg] rect{fill:transparent!important;stroke:transparent!important;stroke-width:9!important;animation:none!important}',
     'html.l3 body:not(:has(#handw .hc.rg,.kcb.rg)) #mapwrap #mapbox .tbx-pan g.rglow rect,' + MB + '.tbx-pan g.ev rect{stroke:#ffc21a!important;fill:rgba(255,214,120,.08)!important}' + MB + '.tbx-pan g.rsel rect{stroke:#fff!important;fill:rgba(255,236,170,.16)!important}',
@@ -217,5 +220,6 @@ window.TB3ART = (function () { 'use strict';
   const WAIT = { sync: () => again(), info: null }; window.TB3K = WAIT;
   let queued = false; const API = { sync() { if (queued) return; queued = true; Promise.resolve().then(() => { queued = false; put(); }); }, get info() { return R && Object.assign({ ratio, on }, R.info.render); } };
   again(); window.TB3 = { get on() { return on; } };
+  if (window.GXL3) GXL3.run(function () { dead = true; leave(); }, function () { return !!(UI.busy || moving); });
 })();
 
