@@ -96,14 +96,14 @@ var FORTUNE = [
   { id: 'haggle', kind: 'purple', name: 'Haggler\'s Hour', text: 'Draw 4 chips. You may upgrade one to the next size. If none can, take a green 1. Chips go back.' }
 ];
 
-// ---- bonus die: six faces (one repeated; which one is repeated is a guess, see rules-notes)
+// ---- bonus die: six faces (1 point is on two of them)
 // the test-tube side of the pots (an option): a second droplet starts on glass 0; every step gives what the next glass shows, at once
 var TUBES = ['', 'ruby', 'vp1', 'B1', 'vp2', 'K1', 'vp2', 'R2', 'vp3', 'P1', 'vp3', 'Y4', 'vp4'];
 // box x1, the Exchange Rack (switch opts.rack; never with the tubes, both use the second droplet): at the end all own chip numbers are divided by the number of the glass
 var RACK = [15, 13, 11, 9, 7, 6, 5, 5, 4, 4, 3, 3, 2];
 // the second side: no end scoring by chips; instead every shopping visit sells points, one for the number at your glass
 var RACK2 = [12, 10, 9, 8, 7, 6, 5, 5, 4, 4, 3, 3, 2];
-var DIE = ['vp1', 'vp1', 'vp2', 'ruby', 'drop', 'orange'];   // guessed: the rules list five outcomes for six faces; the fan tool repeats 1 VP
+var DIE = ['vp1', 'vp1', 'vp2', 'ruby', 'drop', 'orange'];
 var DIE_TEXT = { vp1: '1 victory point', vp2: '2 victory points', ruby: '1 ruby', drop: 'droplet one space', orange: 'a Marrow chip in your bag' };
 
 // ---- the fair-goers. Colours are the player colours of the box (green, yellow, blue, red).

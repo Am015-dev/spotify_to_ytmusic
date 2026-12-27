@@ -179,7 +179,7 @@ tie-break by furthest in the last round, fortune cards as described by the fan t
 effects match what I remember of the box).
 
 **Guessed or interpreted** (all are single constants or small functions in the engine, listed in the report):
-1. Bonus die faces: the rules list five outcomes for six faces. We use 1 VP, 1 VP, 2 VP, ruby, droplet, orange (the fan tool's reading: the repeated face is 1 VP). Unverified; check against the physical die.
+1. Bonus die faces: 1 VP twice, 2 VP, ruby, droplet, orange (seen on a photo of the printed die, 27 Dec).
 2. (settled 22 Dec: the whole track is in the 2024 rule book, see "A round" 2.)
 3. Rat stone: always moved the full distance (the rules say "can"). An optional "fewer" stepper exists before the
    first draw.
@@ -231,4 +231,4 @@ Source: the publisher's current rule book (PDF 2024, page 8, text and picture of
 Balance (tubes-sim.js, 1000 games each, 2 players): always tubes against always pot 43 to 57 %; the computer's own mix against always pot 51 %.
 600 games with 2, 3 and 4 players: no error, no stuck game, 48 points on average, 229 / 338 / 450 steps.
 
-The rules page names what is not in (the expansions) and the guessed sixth face of the bonus die.
+The rules page names what is not in (the expansions).

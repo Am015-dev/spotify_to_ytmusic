@@ -10,7 +10,7 @@ const BXP = (() => {
   const GR = {
     base: () => [g('c', 'Chips', chips('base', D.SUPPLY)), g('b', 'Ingredient book pages', baseBooks), g('f', 'Fortune cards', D.FORTUNE.map(c => 'f:' + c.id)),
       g('t', 'Test-tube rewards', D.TUBES.map((r, i) => r && 't:' + i).filter(Boolean), { extra: 1, note: 'The back of the pots: an empty glass, then these 12 prizes.' }),
-      g('d', 'Bonus die faces', [...new Set(D.DIE)].map(f => 'd:' + f), { extra: 1, note: 'The die has 6 faces. Only 5 of them are known from public sources, so the 1-point face is there twice here.' }),
+      g('d', 'Bonus die faces', [...new Set(D.DIE)].map(f => 'd:' + f), { extra: 1, note: 'The die has 6 faces. The 1-point face is on two of them.' }),
       g('m', 'The four makers', D.CHARS.slice(0, 4).map((c, i) => 'm:' + i), { extra: 1 })],
     x1: () => [g('r', 'Glasses, first side: points at the end', D.RACK.map((v, i) => 'r:' + i)), g('r2', 'Glasses, second side: buy points while shopping', D.RACK2.map((v, i) => 'q:' + i))],
     x2: () => [g('c', 'Chips', chips('x2', X2.supply)), g('b', 'Ingredient book pages', books(['O'], 1, 1).concat(books(['G', 'B', 'R', 'Y', 'P', 'K'], 5, 6), books(['T'], 1, 2))),

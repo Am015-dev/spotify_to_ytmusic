@@ -12,7 +12,7 @@
   {"what": "Score track of 50 spaces with 23 rat tails, and the day lamps 1 to 9", "published": 1, "ours": 1, "state": "in", "source": "PHOTO"},
   {"what": "Day marker", "published": 1, "ours": 1, "state": "in", "source": "BOOK"},
   {"what": "Rubies", "published": 20, "ours": 20, "state": "in", "source": "BOOK", "note": "the book gives no rule for running out, so ours do not run out"},
-  {"what": "Bonus die: 6 faces, 5 of them known (1 point, 2 points, ruby, droplet, orange chip)", "published": 6, "ours": 5, "state": "not public", "source": "BOOK", "note": "which face is there twice is printed nowhere; searched: the rule books of 2018 and 2024 in English and German, three rules sites, two fan programs (both guess, and differently). We repeat 1 point."},
+  {"what": "Bonus die: 6 faces (1 point twice, 2 points, ruby, droplet, orange chip)", "published": 6, "ours": 6, "state": "in", "source": "PHOTO"},
   {"what": "White chips: 20 x 1, 8 x 2, 4 x 3", "published": 32, "ours": 32, "state": "in", "source": "BOOK, PHOTO"},
   {"what": "Orange chips: 20 x 1", "published": 20, "ours": 20, "state": "in", "source": "PHOTO"},
   {"what": "Green chips: 15 x 1, 10 x 2, 13 x 4", "published": 38, "ours": 38, "state": "in", "source": "PHOTO"},

@@ -6,7 +6,7 @@ Checked: all 44 fortune cards, die, rack both sides, 12 aunt tiles, the book pag
 - x1 rack second side: not in ours; printed 12 10 9 8 7 6 5 5 4 4 3 3 2, points can be bought when shopping.
 - book-blue-set4 price of the 4-chip: ours 20; printed picture 19 (one scan, seen in several mods; German print not checked).
 - green book set 5: ours one chip kept for tomorrow in all; printed page says one for every green chip that is last or next-to-last.
-- coverage and the note in data.js: the die's sixth face is no longer a guess, it is a second 1 point (ours is right).
+- bonus die: the sixth face is a second 1 point (ours is right; coverage and notes say so now).
 - spare white chips: left out on purpose (nothing wears out).
 - days 1 to 8 drawn together: ours last day only (our choice).
 
