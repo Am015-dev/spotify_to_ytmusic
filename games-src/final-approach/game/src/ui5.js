@@ -145,5 +145,7 @@ function boot() {
   if (typeof netInit === 'function') netInit();
   window.render_game_to_text = () => G ? FA.toText(G, viewSeat()) : 'no game';
   renderStart();
+  // ?look=3d: the landing seen through the cockpit windows (world3d.js, cockpit3d.js), one extra file, fetched only then. No file, no WebGL: the painted window stays
+  if (/[?&]look=3d\b/.test(location.search)) { const s = document.createElement('script'); s.src = 'models/cockpit3d.js?v=@V3@'; s.onload = () => { if (G && UI.started) render(); }; document.head.appendChild(s); }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

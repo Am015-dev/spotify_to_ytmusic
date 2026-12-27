@@ -120,7 +120,7 @@ Versions and what is missing: `python3 games-src/scripts/game-status.py` writes 
 ## Efficiency rules (from CLAUDE.md)
 - Test once, at the end: iterate with `build-all.py --quick <slug>`, then `--deploy <slug>` (no sweep; `--full` only for engine/rules changes). After merging origin, run only `--quick` unless the merge touched your game's logic. Never run the full sweep twice in a row; never restart a full sweep just because origin moved (owner, 8 Oct 2026: "extremely slow").
 - One worker per game, a tiny brief that names the files; reports under 150 words; worker count: PLAYBOOK-MISTAKES.md 6.8.
-- Always set the model: orchestrator on main, workers on Sonnet, plain copying/downloads on Haiku. No new cloud sessions.
+- Always set the model: orchestrator on main, workers on Sonnet, plain copying/downloads on Haiku. Worker count and cloud sessions: PLAYBOOK-MISTAKES.md 6.8.
 - Scripts do the checking (build-all, phone-check, sweep); AI testers only for new-game blind tests, never for bugs.
 - Keep the orchestrator session short: plan, dispatch, review the PASS/FAIL table, deploy. Don't read big files; use ls/grep/head.
 - No PR subscriptions, polling or wake-ups. Merge your own work (`git fetch origin alex/brave-carson-rbpmlk && git merge`, never force-push).
