@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "eternal-decks",
+  "title": "Solo story as printed",
+  "items": [
+   "Green and yellow start with the printed step and prices",
+   "At most four growth points a chapter, and rare cards in the River score"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "short-fuse",
   "title": "Jobs 67 to 71 as printed",
   "items": [
