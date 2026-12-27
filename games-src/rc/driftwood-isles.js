@@ -13,7 +13,7 @@ SCENARIOS.cove={ref:'scen-j1',box:'isles',n:'The Clock and the Crocodile',no:'Ex
  x:'A boy and his friends need help against a pirate captain. By the end of day 6: explore a way to the pirate bay, lure the crocodile there, make a spear for each of us (Friday too), and have 2 determination each. Nobody can use skills, but each gather job gives 2.',
  goal1:'Help the lost children: in 6 days find the way to the pirate bay, lure the crocodile there, make a spear for each of us and keep 2 determination each.',more:'We win only at the end of day 6, with all four things done. Each gather job gives 2. Threats of cards never strike here.',
  wx:{2:['animals'],3:['animals'],4:['animals'],5:['animals'],6:['animals']},
- finds:[{n:'A Dropped Chest',x:'Spend 1 wood: morale +1.',ops:[['woodMorale']]},{n:'The Captain’s Hook',x:'Weapon +2.',ops:[['weapon',2]]},{n:'Magic Hourglass',x:'A one-time extra pawn for an explore action.',ops:[['keepPawn','explore',1]]},{n:'Torn Pirate Flag',x:'2 determination.',ops:[['det','choose',2]]}],
+ finds:[{n:'A Dropped Chest',x:'1 wood, and palisade +1.',ops:[['res','wood',1],['pal',1,'shelter']]},{n:'The Captain’s Hook',x:'Weapon +2.',ops:[['weapon',2]]},{n:'Magic Hourglass',x:'A one-time extra pawn for an explore action.',ops:[['keepPawn','explore',1]]},{n:'Torn Pirate Flag',x:'2 determination.',ops:[['det','choose',2]]}],
  invs:{pike:{n:'Spear',kind:'scen',t:'hills',r:{wood:1},multi:1,x:'Weapon +2. One for each of us.'}},book:'none',totem:'cove'};
 // Yesterday and Today (10 days): odd days in the past, even days in the present
 SCENARIOS.clocks={ref:'scen-11',box:'isles',n:'Yesterday and Today',no:11,pic:'art/item-bottle.webp',rounds:10,spaces:ISLE10,start:8,startTile:8,out:[],
@@ -24,8 +24,8 @@ SCENARIOS.clocks={ref:'scen-11',box:'isles',n:'Yesterday and Today',no:11,pic:'a
   {n:'Tin of Cookies',x:'1 non-perishable food.',ops:[['res','pfood',1]]},{n:'First Aid Box',x:'Heal 1 wound.',ops:[['heal','choose',1]]},{n:'Energy Drink',x:'A one-time extra pawn for a build action.',ops:[['keepPawn','build',1]]},{n:'Pocket Navigator',x:'2 determination.',ops:[['det','choose',2]]}],
  invs:{},book:'poison',totem:'clocks'};
 for(const i of [5,6,7,8])DISCS['sc'+i]={n:'Scenario find',cp:0,sc:i-1,x:''};
-Object.assign(XOP,{resHalf:([,r],ctx)=>gain(r,Math.ceil(G.np/2),ctx),woodMorale:()=>{if(G.res.wood<1){lg('No wood to pay with: the chest stays shut.');return}pay('wood',1,[],true);morale(1)}});
-Object.assign(XTEXT,{resHalf:([,r])=>`we get 1 ${r} for every two of us`,woodMorale:()=>'for 1 wood morale goes up by 1'});
+Object.assign(XOP,{resHalf:([,r],ctx)=>gain(r,Math.ceil(G.np/2),ctx)});
+Object.assign(XTEXT,{resHalf:([,r])=>`we get 1 ${r} for every two of us`});
 const boxWin=(t)=>win(t);
 SCEN.cages={
  setup(){G.map[9].down=G.map[10].down='wild';const l=shuffle(BEASTS.filter(b=>b.str===4).map(b=>b.k)).slice(0,3);G.beast=G.beast.filter(k=>!l.includes(k));G.sc={totemN:0,cages:0,made:0,hurt:l,saved:[],kids:0};if(G.chars.some(c=>c.k==='explorer')){for(const p of ['board','deck'])G.inv[p]=G.inv[p].filter(k=>k!=='shield')}},

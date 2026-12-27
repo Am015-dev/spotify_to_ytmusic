@@ -171,7 +171,7 @@ Section "Checked again" (PB1 to PB59): every event, adventure, mystery, animal a
 | X3-210 | Spear: hills and 1 wood, weapon +2, as often as we need. | 2 spears, weapon 4 |
 | X3-211 | The spell throws any die again, twice in the game. | offered, 1 left |
 | X3-212 | Totem lands draw one of 6: 2 food, a night in the wild, a fight with the top hunting animal, no finds here, morale +1, heal 2. | each once |
-| X3-213 | Finds: 1 wood for morale +1, weapon +2, an exploring pawn once, 2 determination. Book cards do nothing. | as printed |
+| X3-213 | Finds: 1 wood and palisade +1, weapon +2, an exploring pawn once, 2 determination. Book cards do nothing. | as printed |
 | X3-214 | Win only after day 6 with all four: a way, the crocodile in the bay, a spear for each and for Friday, 2 determination each. | missing one: no; all: yes |
 | X3-220 | The chart: 6 days, animals every day. Shovel and shelter stand, the Empty Bottle and 1 more item (never the Storm Glass), no animal above strength 5, the sea chest instead of the crates. | as printed |
 | X3-221 | No hunting here: an animal of new land lies beside the event cards, the newest on top. | no hunt job; newest first |

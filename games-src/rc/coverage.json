@@ -30,7 +30,7 @@
    {"what": "Weather marks, one of each kind", "published": 3, "ours": 3, "state": "in", "source": "BOOK"},
    {"what": "Adventure marks, one for each job", "published": 3, "ours": 3, "state": "in", "source": "BOOK"},
    {"what": "Scenario sheet 7, a licensed film story", "published": 1, "ours": 0, "state": "ours", "source": "PHOTO", "note": "Not built: the sheet belongs to a film licence. Its rules are known; a version with our own giant beast could be made if the owner wants it."},
-   {"what": "Two portrait sides of each castaway sheet", "published": 8, "ours": 4, "state": "ours", "source": "PHOTO", "note": "The two sides play the same. We show one portrait for each castaway."}],
+   {"what": "Two portrait sides of each castaway sheet", "published": 8, "ours": 8, "state": "in", "source": "PHOTO", "note": "the two sides play the same; the player turns a sheet over under Change on the title screen"}],
   "rules":[
    {"rule": "Set-up: 9 starting and 5 random inventions, own inventions beside their castaway", "state": "in", "test": "logic-test.js A7", "source": "BOOK"},
    {"rule": "Set-up: event deck, half of the rounds from each pile", "state": "in", "test": "logic-test.js A10", "source": "BOOK"},
@@ -208,8 +208,8 @@
    {"what": "The Gamer, a castaway", "published": 1, "ours": 1, "state": "in", "source": "PHOTO"},
    {"what": "The Sailor, a castaway", "published": 1, "ours": 1, "state": "in", "source": "PHOTO"},
    {"what": "Scenarios", "published": 5, "ours": 5, "state": "in", "source": "PHOTO"},
-   {"what": "Blank cards to write on", "published": 9, "ours": 0, "state": "ours", "source": "BOOK", "note": "no rules; a computer game has nothing to write on"},
-   {"what": "Coloured food pieces", "published": 16, "ours": 0, "state": "ours", "source": "BOOK", "note": "only another look: both kinds count as food"}],
+   {"what": "Blank cards to write on", "published": 9, "ours": 0, "state": "ours", "source": "BOOK", "note": "seen in a workshop mod on 27 Dec: 3 morning cards and 6 surprise cards (2 for each job) with nothing printed on them, so there is nothing to build"},
+   {"what": "Coloured food pieces", "published": 16, "ours": 16, "state": "in", "source": "BOOK", "note": "8 fish and 8 parrots, only another look; they lie in the food store while the box is on. One later edition prints 8 bananas, 6 dry food, 8 fur and 20 wood pieces and a sheet of stickers too, all without rules"}],
   "rules":[
    {"rule": "The piles of the base box", "change": "Each part of the box can be mixed in alone or together with the others", "kind": "adds", "state": "in", "test": "logic-test.js X3-2, 3", "source": "BOOK"},
    {"rule": "A game without the box", "change": "Nothing of it is in any pile", "kind": "exception", "state": "in", "test": "logic-test.js X3-1", "source": "BOOK"},
@@ -245,8 +245,11 @@
    {"rule": "Scenario: The Clock and the Crocodile", "change": "6 days, no skills, a gather job gives 2, luring, spears, the spell, one random totem each", "kind": "adds", "state": "in", "test": "logic-test.js X3-203 to 214", "source": "PHOTO"},
    {"rule": "Scenario: The Old Captain’s Chart", "change": "Digging, 32 cards of finds, 8 letters over several games, animals attack instead of being hunted, gold to leave", "kind": "adds", "state": "in", "test": "logic-test.js X3-220 to 232", "source": "PHOTO"},
    {"rule": "Scenario: The Missing Surgeon", "change": "Five old camps, a story of 30 pages and 16 endings, rain hurts people, ideas must be thought up", "kind": "adds", "state": "in", "test": "logic-test.js X3-240 to 278", "source": "PHOTO"}]},
- {"id": "x4", "name": "The Thick Logbook", "year": 2024, "switch": "not public, not offered",
+ {"id": "x4", "name": "The Thick Logbook", "year": 2024, "switch": "not built, not offered; 11 of its stories are in the game through the base game and the Driftwood Box",
   "items":[
-   {"what": "Stories of the book", "published": 0, "ours": 0, "state": "not public", "source": "LIST", "note": "a book of scenarios sold on its own; no public rule text or card list found, only shop texts; not taken from scans"}],
+   {"what": "Stories of the book that we have from other boxes", "published": 11, "ours": 11, "state": "in", "source": "PHOTO", "note": "the 6 base islands and 5 of the Driftwood Box"},
+   {"what": "Easier and harder sheets of islands we have", "published": 18, "ours": 0, "state": "missing", "source": "PHOTO", "note": "read on 27 Dec from a workshop mod with the whole book: goals, days, weather and rules in content/x4.json"},
+   {"what": "New stories", "published": 20, "ours": 0, "state": "missing", "source": "PHOTO", "note": "read on 27 Dec, content/x4.json"},
+   {"what": "Stories of a film licence", "published": 3, "ours": 0, "state": "ours", "source": "PHOTO", "note": "not built: the sheets belong to a film licence"}],
   "rules":[
-   {"rule": "The base rules", "change": "Not public which of them the book changes", "kind": "adds", "state": "not public", "test": "", "source": "LIST", "note": "searched on 22 Dec 2026: shop pages and announcements only"}]}]}
+   {"rule": "The base rules", "change": "Each story brings its own goal, days, weather, finds, tools and special jobs; the base rules stay", "kind": "adds", "state": "missing", "test": "", "source": "PHOTO", "note": "content/x4.json"}]}]}

@@ -21,3 +21,15 @@ Sources: scenario sheets with their goal half, campaign book, both reference tab
 | fever, start after island 4 | always played alone | collection and spare pawns come from islands 1 to 4 | as printed |
 
 Unreadable or printed nowhere: how well the ship is repaired when island 3 is played alone ("?"; we use 0 / 2 / 5 parts at damage II from an unofficial table).
+
+## 27 Dec, third round: small gaps
+
+| our key | ours before | printed | now |
+|---|---|---|---|
+| base, castaway sheets | 1 portrait each | 2 sides with a portrait each, same skills | both; turned over on the title screen |
+| x3, food pieces | not shown | 16: fish and parrots, plain food | shown in the food store and on the boxes page |
+| x3, blank cards | missing | 9: 3 morning cards, 6 surprise cards, nothing printed on them | not built, named on the boxes page |
+| cove, first find | pay 1 wood: morale +1 | 1 wood and palisade +1 (box sheet and book agree) | as printed |
+| base, sheet 7 | missing | a film licence | stays out |
+
+The printed sheets of cove, clocks, cages and captain were compared again with our data: no other difference in days, weather, finds, book sign and totems.

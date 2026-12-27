@@ -1,0 +1,1521 @@
+{
+ "box": "x4",
+ "read_on": "27 Dec 2026",
+ "source": "photo scan of the whole printed book (116 pages, one PDF) in a workshop mod; numbers and effects as printed, names and wording ours; key words: totem = a new land with a totem, book = a morning card with the book sign, finds = the four scenario finds in the order of the sheet",
+ "stories": 52,
+ "by_level": {
+  "1": 8,
+  "2": 20,
+  "3": 14,
+  "4": 10
+ },
+ "by_kind": {
+  "in the game": 11,
+  "variant": 18,
+  "new": 20,
+  "licence": 3
+ },
+ "not_in_the_scan": [
+  "the letters of the gold island (our game has them from the Driftwood Box)",
+  "the newspaper of the lost doctor (our game has it from the Driftwood Box)"
+ ],
+ "unsure": "shops speak of 54 stories, and of 60 in the crowdfunding edition; the contents page of the scanned book lists 52. The other sheets were not found.",
+ "general_rules": [
+  "new special jobs show their sign and the pawns they need (1 pawn with dice, 2 without, unless said); they can be done more than once a day unless said",
+  "a job on the island counts the way from the camp",
+  "levels: 1 there is hope, 2 small chance, 3 no chance, 4 the hardest"
+ ],
+ "build_order_hint": "the 18 variants need only other numbers and a few small rules on islands we have; then the new ones with few new rules: cave of the ill mother, drawbridge, ark, robbers, debt",
+ "scenarios": [
+  {
+   "p": 8,
+   "key": "old_map_easy",
+   "level": 1,
+   "for": "family",
+   "length": "short",
+   "days": 6,
+   "weather": "animal die every day",
+   "like": "as the printed sheet of the Driftwood Box, which our game has; this book text is shorter, the box sheet says: weapon falls by the strength of the beast",
+   "goal": [
+    "search 4 totem lands, the last one gives a letter",
+    "pay 20 gold, then leave at the start of a night phase"
+   ],
+   "setup": "shelter and shovel made; captain's chest as wreck card; empty bottle as one starting item, storm glass out; only beasts of strength 1-5; a deck of playing cards 3-10 of four suits; letters on separate sheets",
+   "rules": [
+    "no hunting pile: a new beast lies on the morning cards and all fight it next morning, first player first; weapon column ignored, each takes strength minus weapon, then weapon -1 once and food, fur and effects once; one beast a day",
+    "each unused find card is 1 gold"
+   ],
+   "book": "palisade -1",
+   "totem": "the chest search is possible there",
+   "finds": [
+    "2 determination to one player",
+    "2 treasure cards",
+    "1 gather pawn once",
+    "2 gold"
+   ],
+   "cards": "number x: diamonds x gold, hearts x healing to share, spades weapon +x, clubs x wood",
+   "actions": [
+    "search, gather sign, 1-2 pawns: the first 3 successes: pay any determination, draw as many cards; the 4th: pay 1, the top card's number names the letter to read; the totem is closed after each"
+   ],
+   "extra_paper": "letters, not in the scan",
+   "kind": "in the game",
+   "ours": "captain"
+  },
+  {
+   "p": 10,
+   "key": "boys_island_easy",
+   "level": 1,
+   "for": "family",
+   "length": "short",
+   "days": 6,
+   "weather": "animal die from day 2",
+   "goal": [
+    "alive after day 6, and all of:",
+    "lands explored from tile 8 to tile 2",
+    "the alligator lured onto tile 8",
+    "as many pikes built as castaways",
+    "2 determination each at the end"
+   ],
+   "setup": "start on tile 2 with a natural shelter, no find; tile 3 with the alligator beside it (picture); each castaway starts 5 wounds down without marks; no own inventions; only the 9 starting inventions; no starting items but a spell with 2 uses: throw any die again; one use each of a build, gather, second gather and explore pawn; tidying the camp gives no determination",
+   "rules": [
+    "gathering gives 2",
+    "no skills",
+    "threat effects of morning cards ignored",
+    "no gathering on the alligator's land"
+   ],
+   "book": "nothing",
+   "totem": "a random number: 1 2 food; 2 sleeps outside the camp; 3 fight the top beast; 4 no find here; 5 morale +1; 6 heal 2",
+   "finds": [
+    "1 wood and palisade +1",
+    "weapon +2",
+    "1 explore pawn once",
+    "2 determination"
+   ],
+   "tools": [
+    "pike: hill and 1 wood, weapon +2, again and again"
+   ],
+   "actions": [
+    "bait, gather sign, 1-2 pawns, 1 food, next to the alligator: it moves there"
+   ],
+   "kind": "in the game",
+   "ours": "cove",
+   "like": "as the printed sheet of the Driftwood Box, which our game has; the box sheet also puts 1 wood on the camp land and 2 beasts into the hunt, and Friday needs a pike"
+  },
+  {
+   "p": 12,
+   "key": "signal_fire_easy",
+   "level": 1,
+   "for": "family",
+   "length": "long",
+   "days": 12,
+   "weather": "rain day 6, rain, winter and animal dice days 7-12",
+   "like": "our first island (base sheet 1), easy",
+   "goal": [
+    "fire and the whole wood pile on day 10, 11 or 12"
+   ],
+   "rules": [
+    "15 wood in stages 1,2,3,4,5, one stage a day, before the jobs",
+    "resting in a camp on the beach heals 1 more"
+   ],
+   "book": "1 wood off the open stage",
+   "totem": "1 wood",
+   "finds": [
+    "heal 3",
+    "4 wood for one stage",
+    "weapon +2",
+    "5 determination"
+   ],
+   "tools": [
+    "hatchet: mountain and 1 wood, +1 wood source on the camp land",
+    "mast: rope, 1 wood, 1 fur, 3 wood for the pile"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 14,
+   "key": "exorcists_easy",
+   "level": 1,
+   "for": "all",
+   "length": "middle",
+   "days": 10,
+   "weather": "rain day 6, winter 7, winter 8, rain 9, winter 10",
+   "like": "our base sheet of the crosses, easy",
+   "goal": [
+    "5 crosses on 5 lands"
+   ],
+   "rules": [
+    "fog on the camp: no production",
+    "fog does not touch cross building"
+   ],
+   "book": "2 fog marks on two places, each 1 more pawn and its terrain is lost",
+   "totem": "numbers in order: 1 temple; 2 a wound mark on exploring; 3-6 fog here",
+   "finds": [
+    "1 build pawn once",
+    "medicine for free",
+    "2 fog away",
+    "weapon +3 for a fight, 1 wound each use"
+   ],
+   "tools": [
+    "cross: 2 wood, again and again",
+    "bell: hill and rope, 3 fog away, again and again; bell and cross on one day: 2 determination each"
+   ],
+   "actions": [
+    "temple, explore, 1-2 pawns, once a day: draw 3 mystery cards, take 2 treasures and 1 trap at most"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 16,
+   "key": "girl_on_rock_easy",
+   "level": 1,
+   "for": "family",
+   "length": "short",
+   "days": 8,
+   "weather": "rain days 5-8",
+   "like": "our base sheet of the girl on the rock, easy",
+   "goal": [
+    "raft, fetch the girl, then the lifeboat"
+   ],
+   "setup": "draw 3 starting items, keep 2, no storm glass",
+   "rules": [
+    "on the rock 1 wound a night and 1 for each rain cloud",
+    "saved: she eats, sleeps, gets weather and event harm like a player, no determination, never first, costs stay",
+    "she may rest, or gather with a sure hurt"
+   ],
+   "book": "a rain cloud",
+   "totem": "numbers in order: 1 finder 2 wounds and the storm glass; 2 morale -2 if above 0, else -1; 3 rope; 4 fur 3 / 2 / 1 on days 1-3 / 4-6 / 7-8",
+   "finds": [
+    "girl heals 2",
+    "2 wood 1 fur",
+    "weapon +2",
+    "palisade +1"
+   ],
+   "tools": [
+    "raft: rope 2 wood, then an explore job of 1-2 pawns fetches her, the ? face is a wound",
+    "lifeboat: 6 wood, rope, 4 fur, knife"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 18,
+   "key": "volcano_easy",
+   "level": 1,
+   "for": "family",
+   "length": "middle",
+   "days": 9,
+   "weather": "rain 4, 5, 6, winter 7, rain 8, 9",
+   "like": "our base sheet of the volcano, easy",
+   "goal": [
+    "7 lands explored",
+    "9 treasures",
+    "jolly boat"
+   ],
+   "setup": "knife, medicine, shovel made; camp on tile 10, its totem and find ignored; tile 8 volcano side",
+   "rules": [
+    "exploring always 1 more pawn",
+    "from day 5 lava turns lands face down by the map (5 to 9); camp there: lost",
+    "a snow cloud in the weather stops the lava of the next day"
+   ],
+   "book": "exploring today: draw 2 lands, keep 1; the first drawn: wound mark there; the second: 1 wound for each job there",
+   "totem": "digging possible",
+   "finds": [
+    "1 mystery card fewer when digging",
+    "stop 1 trap",
+    "stop 1 creature",
+    "stop 1 rain cloud"
+   ],
+   "tools": [
+    "rope ladder: rope, 1 explore pawn for totem lands",
+    "jolly boat: rope 3 wood"
+   ],
+   "actions": [
+    "dig, explore, 1-2 pawns, on a totem: numbers in order, 3 / 4 / 4 / 5 mystery cards, all must be taken; 3 determination: draw all first, drop 1"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 20,
+   "key": "ill_mother",
+   "level": 1,
+   "for": "experts",
+   "length": "short",
+   "days": 8,
+   "weather": "rain 3, 4, 5, winter and rain 6, rain 7, 8",
+   "goal": [
+    "her health on the top box"
+   ],
+   "setup": "cave pile: 5 book events and 3 of each ? kind; 3 black marks on the 6 top boxes; 3 random inventions, bed and basket",
+   "rules": [
+    "night: she loses 1 without shelter, 2 without food",
+    "life track with four arrows, start at the 9th box",
+    "life track from the top: 2 boxes, arrow, 2, arrow, 2, start box, 2, arrow, 1, arrow, 1, dead"
+   ],
+   "book": "for each numbered land 1 resource gone, each missing one is 1 wound to her",
+   "totem": "a random number",
+   "finds": [
+    "morale +1",
+    "she heals 2",
+    "1 ingredient of any colour",
+    "weapon +3 once"
+   ],
+   "tools": [
+    "medicine: 2 ingredients of one colour, mortar and pot: 1 black mark off, again and again",
+    "blankets: 1 fur, porridge heals 1 more"
+   ],
+   "actions": [
+    "cave, 2 pawns, no dice: up to 3 cave cards, stop when we want; ? = that ingredient; book = by number 1/4 1 wound, 2/5 1 determination, 3/6 1 wood; two ? of the same or mixed kinds close the cave (wording: any two ?)",
+    "porridge, 1 pawn, 1 food: she heals 1"
+   ],
+   "kind": "new",
+   "check": "the two ? rule of the cave"
+  },
+  {
+   "p": 22,
+   "key": "drawbridge",
+   "level": 1,
+   "for": "family",
+   "length": "short",
+   "days": 8,
+   "weather": "none",
+   "goal": [
+    "build the drawbridge, 4 fossils, live through that night",
+    "the cut-off crew (3 life) must not die"
+   ],
+   "setup": "a chasm of wood pieces cuts the island (picture); 4 random inventions and the basket; no own inventions, no skills; the Explorer must play",
+   "rules": [
+    "Explorer alone may dig; Cook marks each found creature as plant or meat eater (food or animal source on that land); Carpenter 2 wood less for the bridge; Soldier has a lasting hunt pawn and a build pawn for weapon jobs",
+    "nothing beyond the chasm before the bridge",
+    "camp must touch the chasm and rope be made"
+   ],
+   "book": "tonight the crew loses 1, or 2 food if the connection is built",
+   "totem": "a random number: a fossil",
+   "finds": [
+    "lose 2 determination",
+    "2 wounds",
+    "morale -1",
+    "left threat works now"
+   ],
+   "tools": [
+    "connection: rope and basket, food may go to the crew",
+    "crow feeder: hill, with birds at or next to the camp 2 mystery cards, without a treasure the birds go"
+   ],
+   "actions": [
+    "dig, shovel, 1-2 pawns with the Explorer",
+    "bridge, build, 1-2 pawns, four parts 2, 1, 1, 2 wood in order"
+   ],
+   "kind": "new"
+  },
+  {
+   "p": 24,
+   "key": "exorcists",
+   "level": 2,
+   "for": "all",
+   "length": "middle",
+   "days": 10,
+   "weather": "winter 6-10",
+   "like": "base sheet of the crosses, as in our game",
+   "kind": "in the game",
+   "ours": "hexed"
+  },
+  {
+   "p": 26,
+   "key": "girl_on_rock",
+   "level": 2,
+   "for": "family",
+   "length": "short",
+   "days": 8,
+   "weather": "animal die 5-8",
+   "like": "base sheet of the girl on the rock, as in our game",
+   "kind": "in the game",
+   "ours": "stranded"
+  },
+  {
+   "p": 28,
+   "key": "lost_doctor",
+   "level": 2,
+   "for": "family",
+   "length": "short",
+   "days": 10,
+   "weather": "rain 1-10",
+   "like": "our Driftwood island of the lost doctor",
+   "extra_paper": "newspaper, missing in this scan; the Driftwood sheets have it",
+   "kind": "in the game",
+   "ours": "doctor"
+  },
+  {
+   "p": 30,
+   "key": "cannibals_easy",
+   "level": 2,
+   "for": "family",
+   "length": "middle",
+   "days": 10,
+   "weather": "none",
+   "like": "our base sheet of the man-eaters, easy",
+   "goal": [
+    "burn their city: strength 19 minus 3 for each burned village"
+   ],
+   "setup": "tile 4 face down on the map place; rum and pipe as starting items",
+   "rules": [
+    "day 4: tile 4 turns up, number 6, no finds",
+    "no camp on a village or the city; a job there needs weapon 3, else 1 more pawn",
+    "burn: always 2 pawns, path needed, weapon against strength, 1 wound for each missing"
+   ],
+   "book": "day 1-2: tonight 1 wound each for each land but the beach; day 3+: 3 minus burned villages wounds each",
+   "totem": "numbers in order: 1, 2, 3 finder throws the gather / explore / build wound die twice; 4 finder 1 wound, 3 without medicine, and 1 wood or food lost; village strength 4 + open totems; burned ones are covered",
+   "finds": [
+    "heal 4",
+    "weapon +1, +1 more with medicine",
+    "weapon +2 once",
+    "look at 3 lands, order them"
+   ],
+   "tools": [
+    "ballista: 2 wood rope, palisade +2 weapon +1",
+    "canoe: river 1 wood, exploring draws 2 lands, keep 1"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 32,
+   "key": "settlers_easy",
+   "level": 2,
+   "for": "all",
+   "length": "long",
+   "days": 12,
+   "weather": "rain 4-6, from 7 rain and animals, 9-10 winter and animals; food -1,-1,-2,-2,-3,-3 from day 7",
+   "like": "our base sheet of the family, easy",
+   "goal": [
+    "shelter, roof, palisade, weapon 1 each and all 9 random inventions"
+   ],
+   "setup": "9 random inventions, not 5",
+   "rules": [
+    "days 7, 9, 11 a child is born; each night draw 1 invention, may swap one of the 9 starting ones; 1 food for each child or lost",
+    "more than one +1 food mark may lie on the camp land",
+    "mountain explored: once a night 2 determination give 1 build pawn once"
+   ],
+   "book": "half production, rounded down",
+   "totem": "first time this terrain is found: covered, counts as not explored",
+   "finds": [
+    "animal die off once",
+    "2 dry food",
+    "rope, pot or knife free",
+    "2 covers off"
+   ],
+   "tools": [
+    "ditches: shovel, no totem effect",
+    "garden: shovel 2 food, 4 food",
+    "fence: shovel, palisade +1"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 34,
+   "key": "giant_ape_1",
+   "level": 2,
+   "licence": true,
+   "note": "film licence, left out",
+   "kind": "licence"
+  },
+  {
+   "p": 36,
+   "key": "poachers_easy",
+   "level": 2,
+   "for": "all",
+   "length": "middle",
+   "days": 10,
+   "weather": "animals 4, 5, rain 6, animals 7, rain 8, both 9, 10",
+   "like": "our Driftwood island of the poachers, easy",
+   "goal": [
+    "3 cages built, then 3 wounded beasts saved, camp on tile 8 at the end of a day"
+   ],
+   "setup": "river tiles face down in the middle, closed all game; the drought morning card out; the Soldier may play with any number; a wound mark on gathering for the whole game; 3 random beasts of strength 4 face down are the wounded ones",
+   "rules": [
+    "a new land gives its goods at once (next day's store)",
+    "dam and map need a mountain instead of a river",
+    "each saved beast eats 1 food a night or all is lost"
+   ],
+   "book": "morale -1; if still above 0, 1 explore pawn once",
+   "totem": "numbers in order: 1 sleeps outside; 2 two mystery cards (trap and treasure only) and 1 wound; 3 fight strength 3; 4 morale -1 and the knife",
+   "finds": [
+    "food as many as players",
+    "weapon +3",
+    "2 gather pawns once",
+    "save a beast without a fight, said before; the job then costs 1 more pawn"
+   ],
+   "tools": [
+    "cage: rope 2 wood, 3 times",
+    "fishing pole: mountain, 1 wood, rope; each morning throw the gather success die: success 2 food"
+   ],
+   "actions": [
+    "save, 2 pawns, 1 cage: take a wounded beast, strength and weapon loss as in a fight, no food, fur or effects"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 38,
+   "key": "time_machine_easy",
+   "level": 2,
+   "for": "all",
+   "length": "middle",
+   "days": 10,
+   "weather": "odd days past: animals 3, 5, 7, 9; even days present: rain 4, 6, 8, 10",
+   "like": "our Driftwood island of the time machine, easy",
+   "goal": [
+    "4 ingredients, then the antidote on a present day, alive that night"
+   ],
+   "setup": "a jeep (explore pawn) on tile 8: usable on present days if the camp is on its land, it stays on the land it explored",
+   "rules": [
+    "past totems take 1 and 3, present ones 2 and 4; each ingredient only in its own time",
+    "each present night 1 wound each until the antidote is made"
+   ],
+   "book": "past: first player 2 mystery cards (trap and treasure only); present: each 2 determination or 1 wound",
+   "totem": "past 1, 3: a creature; present 2: leg mark; 4: the marked one 3 wounds without medicine",
+   "finds": [
+    "past 1 fur / present 1 dry food",
+    "2 wood / heal 1",
+    "1 explore pawn once / 1 rest pawn once (colour of the second one: rest or build)",
+    "1 treasure / 2 determination"
+   ],
+   "actions": [
+    "ingredient, gather, 1-2 pawns",
+    "antidote, build, 1-2 pawns"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 40,
+   "key": "old_map",
+   "level": 2,
+   "for": "family",
+   "length": "short",
+   "days": 7,
+   "weather": "animals 2, 3, 4, winter 5, 6, 7",
+   "like": "harder sheet of the same island as p 8: not in our game",
+   "goal": [
+    "search 4 totem lands, letter",
+    "20 gold, leave at the start of a night phase"
+   ],
+   "setup": "captain's chest as wreck card; pistol as one starting item; beasts of strength 3-6; 1 wood mark on palisade and roof",
+   "book": "palisade -1",
+   "finds": [
+    "2 determination",
+    "2 treasures",
+    "1 gather pawn once",
+    "2 gold"
+   ],
+   "actions": [
+    "search, 1-2 pawns: first 3: fight a beast without food or fur, then pay determination for cards; 4th: pay 3, the card number names the letter"
+   ],
+   "extra_paper": "letters, not in the scan",
+   "kind": "variant"
+  },
+  {
+   "p": 42,
+   "key": "boys_island",
+   "level": 2,
+   "for": "family",
+   "length": "short",
+   "days": 6,
+   "weather": "animals 2-6",
+   "like": "harder sheet of the same island as p 10: not in our game; bait costs 2 food, 4 determination each at the end, no explore helper, only the hunt, build and gather ones",
+   "rules": [
+    "once a game, at night, a castaway may eat 1 food more for 2 determination"
+   ],
+   "book": "morale -1",
+   "finds": [
+    "1 wood palisade +1",
+    "weapon +4 once",
+    "1 explore pawn once",
+    "1 determination each"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 44,
+   "key": "signal_fire",
+   "level": 2,
+   "for": "family",
+   "length": "long",
+   "days": 12,
+   "weather": "rain 4-6, rain winter animals 7-12",
+   "like": "base sheet 1, as in our game",
+   "kind": "in the game",
+   "ours": "marooned"
+  },
+  {
+   "p": 46,
+   "key": "lake_monster",
+   "level": 2,
+   "for": "all",
+   "length": "long",
+   "days": 11,
+   "weather": "none",
+   "goal": [
+    "5 testimonies heard and 5 explanations shown, alive that night"
+   ],
+   "setup": "no determination from tidying the camp; pistol and rum; shelter built; 1 determination on the clue space",
+   "rules": [
+    "tidying the camp only once a day"
+   ],
+   "book": "1 more determination on the clue space",
+   "totem": "a random number: a witness lives here",
+   "finds": [
+    "2 determination for a testimony only",
+    "any invention made",
+    "stop 1 wound while exploring",
+    "2 wood"
+   ],
+   "explanations": [
+    "1 foam: mortar and 1 fur",
+    "2 3 wood and an exploring job on a river land",
+    "3 three gatherings at a fish source, the food is laid aside",
+    "4 an exploring job, then 3 mystery cards; it counts if a creature comes",
+    "5 one pawn of every castaway tidies the camp as one job"
+   ],
+   "tools": [
+    "magnifying glass: fire 2 wood, number 6 stands for any witness"
+   ],
+   "actions": [
+    "testimony, 1 pawn, determination = the clue space, after resting"
+   ],
+   "kind": "new"
+  },
+  {
+   "p": 48,
+   "key": "cooking_contest",
+   "level": 2,
+   "for": "all",
+   "length": "middle",
+   "days": 8,
+   "weather": "rain 5, winter 6-8",
+   "goal": [
+    "4 dishes"
+   ],
+   "rules": [
+    "ingredients come from named sources, terrains or beasts and lie on the recipe, they do not spoil",
+    "throw the build success die: success = dish; else a reroll for 3+ determination and one for weapon 3+, then the ingredients are lost",
+    "dishes 1-4 on even days, 5-8 on odd days"
+   ],
+   "recipes": [
+    "1 fish on a river + wood on a mountain, pot",
+    "2 beast + wood on the beach, pan",
+    "3 bird on plains + wood on hills, pan and oven",
+    "4 beast + beast, pot and pan",
+    "5 wood on plains + beast, oven",
+    "6 bird on a mountain + 1 wood from a find, oven",
+    "7 goat (beast or find) + 1 dry food, pot",
+    "8 fish on the beach + fish on a river, no vessel"
+   ],
+   "book": "weapon -1",
+   "totem": "a random number and a wound mark (or a 1 more pawn mark) for good: 1 cover a source; 2 morale -1; 3 3 wounds without medicine; 4 a recipe is gone; 5, 6 1 dry food",
+   "finds": [
+    "1 wood on any recipe",
+    "2 dry food",
+    "weapon +1",
+    "pot made"
+   ],
+   "tools": [
+    "pan: 1 wood and pot",
+    "oven: 1 wood and bricks"
+   ],
+   "actions": [
+    "cook, 2 pawns"
+   ],
+   "kind": "new"
+  },
+  {
+   "p": 50,
+   "key": "ark",
+   "level": 2,
+   "for": "all",
+   "length": "short",
+   "days": 8,
+   "weather": "rain 1-8, then the flood",
+   "goal": [
+    "5 parts of the ark and 5 beasts of different strength on it"
+   ],
+   "setup": "choose: shelter and roof 1, one 1 more pawn mark on build, gather and explore; or a natural shelter, 2 dry food, island stack face up, a wound mark on the three",
+   "rules": [
+    "with the knife: 1 wood to draw 2 beasts, keep 1",
+    "lure costs food = strength, from the hunt or a totem land; no fight, no gain; a strength already aboard must be hunted"
+   ],
+   "parts": "port 2 wood, stern 1, hut 1 wood and 1 fur, bow 1, starboard 2",
+   "book": "a rain cloud",
+   "totem": "a beast lies face up here: each job there 1 wound, 2 without medicine",
+   "finds": [
+    "stop a snow cloud",
+    "stop a snow cloud",
+    "2 dry food for luring",
+    "weapon +3 once"
+   ],
+   "tools": [
+    "pen: 1 wood and bricks: a beast there (strength does not count): each morning throw a wound-type die, a marked face gives 1 food (read the die on page 51 before building)"
+   ],
+   "actions": [
+    "shipwright, build, 1-2 pawns",
+    "bait, gather, 1-2 pawns, all three gather dice: 2 dry food for luring",
+    "lure, 2 pawns, last job of the day"
+   ],
+   "kind": "new"
+  },
+  {
+   "p": 52,
+   "key": "monkey_king",
+   "level": 2,
+   "for": "experts",
+   "length": "middle",
+   "days": 9,
+   "weather": "none",
+   "goal": [
+    "3 bunches of red bananas, alive that night"
+   ],
+   "setup": "a branch pile of 6 inventions, 6 starting items, 6 beasts; no inventions on the board, the rest in a pile; one extra pawn each for gathering, building, exploring",
+   "rules": [
+    "not both special jobs on one day"
+   ],
+   "book": "tonight the first player eats 3 food or takes 4 wounds",
+   "totem": "a random number: a banana tree",
+   "finds": [
+    "3 determination",
+    "1 wood",
+    "1 gather pawn once",
+    "morale +1"
+   ],
+   "actions": [
+    "scout, 1 pawn on a tree: lay the 18 branch cards in 3 rows of 6",
+    "climb, 1 pawn: throw all 9 job dice (1 determination each for a reroll), then walk column by column: die colour = row, starting item needs ?, invention needs a success, beast needs a wound face; no step between the grey and the green row; last column = a bunch, else 3 wounds; then the branches are shuffled; once a day"
+   ],
+   "kind": "new"
+  },
+  {
+   "p": 54,
+   "key": "tomb_robbers",
+   "level": 2,
+   "for": "all",
+   "length": "middle",
+   "days": 10,
+   "weather": "rain 4, animals 5, rain 6, animals 7, winter 8, animals 9, winter 10, and wound marks of a colour on days 1-10",
+   "goal": [
+    "fight robbers of strength 9 or more in all, alive that night"
+   ],
+   "setup": "6 weak beasts are the robbers; all lands face up, camp on a mountain, all other terrains covered; numbers on the totem lands; shovel made; no wreck card",
+   "rules": [
+    "a covered land costs 1 more pawn, no camp there",
+    "a robber is scouted, then hunted: no food or fur; 4 marks on it and it leaves"
+   ],
+   "book": "a robber on the land with the lowest number, the number goes",
+   "morning_question_mark": "also a wound mark of that colour in the weather",
+   "weather_rule": "each mark: throw the wound die of that colour for each robber, a wound puts a mark on it",
+   "finds": [
+    "weapon +2",
+    "weapon +3 once",
+    "1 hunt pawn once",
+    "1 explore pawn once"
+   ],
+   "tools": [
+    "assembled parts: hill, draw 2 starting items keep 1, 3 times"
+   ],
+   "actions": [
+    "high ground, explore, 1-2 pawns, camp on a mountain: 1 cover next to the camp off",
+    "scout, 1-2 pawns on a robber: turn it up or do the book effect at once"
+   ],
+   "kind": "new"
+  },
+  {
+   "p": 56,
+   "key": "small_folk",
+   "level": 2,
+   "for": "experts",
+   "length": "long",
+   "days": 11,
+   "weather": "rain 4, winter and rain 5, rain 6, beast mark 8, beast mark and animals 9, beast mark and rain 10, rain 11",
+   "goal": [
+    "10 gold, alive after day 11"
+   ],
+   "setup": "1 more pawn mark on hunting for good; 22 morning cards; relations at 0; shelter, shovel, knife, fire, pot, cellar, lantern and bed made",
+   "rules": [
+    "2 morning cards a day: one works, one goes face down to the discontent pile",
+    "relations track from -5 to 5 with effects at each step, over 5 heal 1 each, under -5 1 wound each",
+    "a hunt: relations +1"
+   ],
+   "book": "relations -2",
+   "night": "once: 1 food, wood or fur for relations +1",
+   "totem": "a random number: 1 village, trade; 2-4 a cave; 5 three mystery cards; 6 two discontent threats",
+   "finds": [
+    "1 gold 3 determination",
+    "relations +1",
+    "1 starting item, relations -1",
+    "relations -1 and a discontent threat"
+   ],
+   "tools": [
+    "cannon: weapon +2 at each beast attack",
+    "fishing rod: mountain, rope, 1 wood: 1 food more at fish"
+   ],
+   "actions": [
+    "trade, gather, 1-2 pawns, 1 good, relations 2+: relations +1, 1 gold",
+    "cave, explore, 1-2 pawns: relations -2, -1 more for each treasure seen; up to 3 mystery cards, a creature stops it and gives gold = cards drawn"
+   ],
+   "kind": "new",
+   "track": [
+    "over 5: heal 1 each, back to 5",
+    "3 to 5: each night we help against a beast of strength 5, weapon -1, wounds shared as we like",
+    "1, 2: each morning 1 hunt, build, gather or explore pawn once",
+    "0: nothing",
+    "-1, -2: each night the threat of the top discontent card",
+    "-3, -4: the gift costs 1 good more",
+    "-5: no trade",
+    "under -5: 1 wound each"
+   ]
+  },
+  {
+   "p": 58,
+   "key": "walking_dead",
+   "level": 2,
+   "for": "all",
+   "length": "middle",
+   "days": 9,
+   "weather": "six-sided die 1, 1, 1, 1, 2, 2, 3, 1, 0 times on days 1-9, animals 5-9",
+   "goal": [
+    "one castaway alive after day 9; better: no zombie left"
+   ],
+   "setup": "camp in the middle (tile picture), numbers 1-6 around it; one zombie by a throw; drums among the inventions",
+   "rules": [
+    "a death does not end the game",
+    "palisade: each step puts 2 wood on camp edges, each minus takes 2",
+    "camp and shelter never move",
+    "shovel without its terrain",
+    "a job on a zombie land throws the wound die of each zombie's colour; medicine: one reroll",
+    "gathering may draw a zombie from next land"
+   ],
+   "book": "2 wood for weapon +1, else the first player has 1 pawn less",
+   "weather_rule": "each throw a zombie on that side; more zombies than wood there: 1 wood off, none left: one castaway dies",
+   "totem": "1 mystery card",
+   "finds": [
+    "2 fur",
+    "3 dry food",
+    "morale -2 and first player 2 wounds",
+    "weapon +2"
+   ],
+   "tools": [
+    "nets: 1 hunt pawn for good"
+   ],
+   "actions": [
+    "clear, hunt, 2 pawns: 1-5 zombies strength 1, 3, 5, 7, 9, weapon loss 0, 1, 1, 2, 4"
+   ],
+   "kind": "new"
+  },
+  {
+   "p": 60,
+   "key": "dry_island",
+   "level": 2,
+   "for": "all",
+   "length": "long",
+   "days": 10,
+   "weather": "animals 2-10",
+   "goal": [
+    "build the garden on a river land"
+   ],
+   "setup": "tiles 3 and 10 each hidden among 3 in two fixed areas",
+   "rules": [
+    "each night from day 2 each drinks 1 water, the rest dries up",
+    "too little water: throw winter and animal die, the camp wanders that way; unknown land: 1 determination each and it is explored; off the map 1 wound each",
+    "fish and birds cost 1 more gather pawn, beasts give 1 food less"
+   ],
+   "book": "before the river: a cover on the camp land or the next one, no digging there; after it: one player fights a beast in the weather phase",
+   "totem": "morale -1 and 1 more random invention",
+   "finds": [
+    "2 water",
+    "weapon +1",
+    "skip a book sign once",
+    "map made"
+   ],
+   "tools": [
+    "well: shovel 2 wood, camp on a river: each morning three ? dice, 1 water for each ?",
+    "garden: shovel, 4 wood and the well, camp on a river: win"
+   ],
+   "actions": [
+    "dig, 1 pawn, needs a tool (its sign is faint, shovel by the job picture): two ? dice, 1 water each"
+   ],
+   "kind": "new"
+  },
+  {
+   "p": 62,
+   "key": "pearl_divers",
+   "level": 2,
+   "for": "experts",
+   "length": "short",
+   "days": 8,
+   "weather": "animals 5-8",
+   "goal": [
+    "pearl necklace, offer it to the spirits on the farthest land, alive that night"
+   ],
+   "setup": "a hunt pawn marks the farthest land; bag with 5 white, 5 black, 5 blue marks",
+   "book": "a rain cloud",
+   "totem": "a random number: 1 2 wounds; 2 throw the ? die, may lose a pearl; 3 two mystery cards (creature and treasure only); 4 1 more pawn for diving; 5 morale +1; 6 a beast to the hunt",
+   "finds": [
+    "2 blue marks out",
+    "1 treasure",
+    "stop 1 palisade loss",
+    "2 food"
+   ],
+   "tools": [
+    "shucking knife: 1 wood and knife, 2 blue marks out",
+    "necklace: rope, 2 white and 2 black pearls"
+   ],
+   "actions": [
+    "dive, rope made, end of the day: 1 pawn 1 die, 1 mark; 2 pawns 2 dice, 2 marks; 3 pawns 3 dice, 4 marks; blue ones go back",
+    "offer, 2 pawns on the farthest land"
+   ],
+   "kind": "new"
+  },
+  {
+   "p": 64,
+   "key": "signal_fire_hard",
+   "level": 3,
+   "for": "all",
+   "length": "long",
+   "days": 12,
+   "weather": "rain 4-6, rain winter animals 7-12",
+   "like": "base sheet 1, hard",
+   "goal": [
+    "fire and pile on day 10, 11 or 12"
+   ],
+   "rules": [
+    "21 wood in stages 1-6, one a day"
+   ],
+   "book": "for each totem land throw the rain die: a cloud, no wood from it today",
+   "totem": "its finds are thrown away",
+   "finds": [
+    "heal 1",
+    "2 wood for one stage",
+    "weapon +1",
+    "3 determination"
+   ],
+   "tools": [
+    "hatchet and mast as in base sheet 1"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 66,
+   "key": "volcano",
+   "level": 3,
+   "for": "experts",
+   "length": "short",
+   "days": 8,
+   "weather": "rain 4-8",
+   "like": "base sheet of the volcano, as in our game; table: 2 players 6 lands and 3 totems, 3 players 7 and 4, 4 players 8 and 4",
+   "kind": "in the game",
+   "ours": "volcano"
+  },
+  {
+   "p": 68,
+   "key": "settlers",
+   "level": 3,
+   "for": "all",
+   "length": "long",
+   "days": 12,
+   "weather": "rain 3, 4, winter 5, 6, then both with animals",
+   "like": "base sheet of the family, as in our game",
+   "kind": "in the game",
+   "ours": "settlers"
+  },
+  {
+   "p": 70,
+   "key": "giant_ape_2",
+   "level": 3,
+   "licence": true,
+   "note": "film licence, left out",
+   "kind": "licence"
+  },
+  {
+   "p": 72,
+   "key": "poachers",
+   "level": 3,
+   "for": "all",
+   "length": "middle",
+   "days": 10,
+   "weather": "animals 3, rain 4, animals 5, rain 6, animals 7, rain 8, both 9, winter and animals 10",
+   "like": "our Driftwood island of the poachers; the box sheet and the book agree",
+   "kind": "in the game",
+   "ours": "cages"
+  },
+  {
+   "p": 74,
+   "key": "exorcists_hard",
+   "level": 3,
+   "for": "all",
+   "length": "middle",
+   "days": 10,
+   "weather": "winter 6-10",
+   "like": "base sheet of the crosses, hard",
+   "goal": [
+    "6 altars on 6 lands that form a ring"
+   ],
+   "rules": [
+    "as base; an altar in fog costs 1 more pawn"
+   ],
+   "totem": "numbers in order: 1 three mystery cards at once, all taken, 1 wound for each treasure; 2 wounds up to the next arrow, morale falls; 3-6 fog here and wounds up to the next arrow, without morale loss",
+   "finds": [
+    "2 build pawns once",
+    "medicine free",
+    "2 fog off",
+    "weapon +3, 1 wound each use"
+   ],
+   "tools": [
+    "altar: 3 wood, again and again, one a day",
+    "bell: mountain and rope, 1 more pawn, 4 fog off"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 76,
+   "key": "girl_on_rock_hard",
+   "level": 3,
+   "for": "family",
+   "length": "short",
+   "days": 8,
+   "weather": "animals 4-8",
+   "like": "base sheet of the girl on the rock, hard",
+   "goal": [
+    "raft, girl, lifeboat; before the lifeboat her marker must be above the arrow"
+   ],
+   "rules": [
+    "whenever the palisade changes: 1 determination from every castaway or her top life box is lost; a lost box on her marker: all lost"
+   ],
+   "book": "palisade -1",
+   "totem": "numbers in order: 1 finder 2 wounds; 2 morale -2, and without the spear or shovel (sign unclear) beasts at night count 5; 3 rope, without the dam the animal die also costs 1 palisade; 4 2 fur",
+   "finds": [
+    "girl heals 1",
+    "2 wood for raft and lifeboat",
+    "animal die off once",
+    "1 dry food"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 78,
+   "key": "torn_map",
+   "level": 3,
+   "for": "all",
+   "length": "long",
+   "days": 10,
+   "weather": "animals 5-10",
+   "goal": [
+    "the 3 map pieces, one on each island"
+   ],
+   "setup": "tile 8 and three groups of 3 lands far apart (picture), one totem in each; a raft of 3 wood pieces at the corner of tile 8; paddle level 1 on the weapon track",
+   "rules": [
+    "jobs only on the island where the raft is, counted from the raft",
+    "night: camp may move to the raft's land, roof and palisade stay; raft elsewhere: all sleep outside",
+    "sailing phase after production: 1 paddle level for each corner step, must end at a land, never at level 0"
+   ],
+   "book": "paddle -1",
+   "totem": "the first on an island: a map piece; more: morale -1 and 2 wounds",
+   "finds": [
+    "paddle +2",
+    "weapon +2",
+    "3 determination",
+    "1 fur, lose 1 determination"
+   ],
+   "tools": [
+    "sail: 1 fur 2 wood, paddle +3",
+    "paddle: 1 wood, +1, again and again"
+   ],
+   "check": "map picture",
+   "kind": "new"
+  },
+  {
+   "p": 80,
+   "key": "tv_island",
+   "level": 3,
+   "for": "all",
+   "length": "middle",
+   "days": 8,
+   "weather": "rain 4, 5, animals 6, rain and animals 7, winter and animals 8",
+   "goal": [
+    "every day one of the two tasks of that day, alive after day 8"
+   ],
+   "setup": "tile 10 beside tile 8 with number 1, no finds; tidying the camp blocked; Explorer without the morale skill; no bible, no bottle; morale -2",
+   "daily": [
+    "1 explore hills / build an invention",
+    "2 weapon 1+ at night / explore 2 lands",
+    "3 gather bird and fish / a totem job",
+    "4 tidy the camp / shelter on the beach with roof 1+",
+    "5 hills, mountain and plains open / warning traps made",
+    "6 tile 8 turns over, wound marks next to it; build, gather and explore only with 2 pawns / only threat, build, rest and tidy jobs",
+    "7 each does the treasure hunt / a hunt",
+    "8 all 6 totem jobs done / morale on the box of 2 determination or heal"
+   ],
+   "rules": [
+    "each special find: 3 determination"
+   ],
+   "book": "animal die: 1 more pawn on hunt, gather, explore or build",
+   "night": "morale +1 for both tasks; +1 for a success in all three jobs; -1 if a threat struck; -1 for 2 failed jobs",
+   "totem": "numbers from 2 on: 1 gather and 1 food: hunt pawn for good; 2 explore: tidying possible, 1 more pawn; 3 build: natural shelter / shelter; 4 gather: 4 determination or 2 treasures; 5 gather: roof +1; 6 build: weapon +2",
+   "tools": [
+    "warning traps: hill, 1 fur, knife: may look at the top beast"
+   ],
+   "actions": [
+    "treasure hunt, 1 pawn in camp: 2 mystery cards, trap and treasure only"
+   ],
+   "kind": "new"
+  },
+  {
+   "p": 82,
+   "key": "evil_isle",
+   "level": 3,
+   "for": "all",
+   "length": "short",
+   "days": "5, up to 8",
+   "weather": "rain 3, 5, animals 6, 7, rain and animals 8",
+   "goal": [
+    "the 4 special finds, motorboat built, alive that night"
+   ],
+   "setup": "finds in 4 even piles; days 6, 7, 8 covered; morning cards as for 8 days",
+   "rules": [
+    "finds of one job come from one pile",
+    "tile 2 or 11: the woman is found; then 3 common finds open 1 more day"
+   ],
+   "book": "1 wound each and the animal die tonight",
+   "totem": "numbers in order: 1 four mystery cards (1 trap, 3 treasures at most); 2 draw 2 lands, tile 2 or 11 is laid here; 3 2 wounds, 4 without medicine; 4 cover 4 sources near the camp or 1 wound each; 5 cover 3 terrains likewise; 6 lose the last day, on it 1 wound each",
+   "tools": [
+    "motorboat: bricks and knife, all 4 special finds"
+   ],
+   "actions": [
+    "look, 1 pawn, woman found: see one pile, shuffle it",
+    "wrecks, gather, 1-2 pawns in camp: 2 finds of one pile, keep 1"
+   ],
+   "kind": "new"
+  },
+  {
+   "p": 84,
+   "key": "debt",
+   "level": 3,
+   "for": "all",
+   "length": "middle",
+   "days": 9,
+   "weather": "rain 5, 6, rain and animals 7-9",
+   "goal": [
+    "50 gold"
+   ],
+   "setup": "price of all five goods 3 (wood, fur, bird, fish, dry food; 1 to 5)",
+   "rules": [
+    "stall built: end of the jobs, sell up to 3 of one good, its price then falls 1; only gathered fish and birds can be sold",
+    "a new land: goods on it fall 1, the others rise 1"
+   ],
+   "book": "1 more pawn on gather or explore (both marked: first player 1 wound); cheapest good +1, dearest -1",
+   "totem": "numbers in order: 1 morale -1; 2 palisade -1, morale -1; 3 roof -1, morale -1; 4 2 wounds, lose 1 determination; 5 the finder has 1 pawn less tomorrow (check); 6 a fight of strength 10",
+   "finds": [
+    "prices never under 2",
+    "heal 2",
+    "weapon +2 once",
+    "one sale without price fall"
+   ],
+   "tools": [
+    "stall: shovel 1 wood",
+    "salt barrels: 2 wood, each night 1 food becomes 1 dry food"
+   ],
+   "kind": "new"
+  },
+  {
+   "p": 86,
+   "key": "restless",
+   "level": 3,
+   "for": "all",
+   "length": "middle",
+   "days": 10,
+   "weather": "none printed",
+   "goal": [
+    "camp on all 4 totem lands, at the end palisade 1"
+   ],
+   "setup": "morning cards: 6 book, 4 of each ? kind; no cellar, no crates (mystery), no biscuits; a clock",
+   "rules": [
+    "roof and palisade stay when we move to a totem land"
+   ],
+   "book": "animal die tonight; at least one job must be risky; 60 seconds for the plan (90 with 3-4), pawns left over do nothing and running out costs 1 wound each",
+   "totem": "numbers in order, enter / leave: 1 knife / weapon 0; 2 map / morale 0 or less; 3 from the next day a snow cloud every day; rope made / no threats; 4 pay 2 fur, 3 food, 3 dry food; then palisade 1 wins",
+   "finds": [
+    "move camp 2 lands at night",
+    "weapon down by any number, heal as much",
+    "threats away",
+    "skip a book sign"
+   ],
+   "tools": [
+    "smoked meat: fire; each night 1 food and 1 wood become 1 dry food"
+   ],
+   "actions": [
+    "support, 1 pawn of every castaway, end of the day: morale to 0, 2 determination each"
+   ],
+   "kind": "new"
+  },
+  {
+   "p": 88,
+   "key": "cannibals",
+   "level": 3,
+   "for": "family",
+   "length": "middle",
+   "days": 9,
+   "weather": "none",
+   "like": "base sheet of the man-eaters, as in our game (city 21 minus 3 for each village)",
+   "kind": "in the game",
+   "ours": "raiders"
+  },
+  {
+   "p": 90,
+   "key": "time_machine",
+   "level": 3,
+   "for": "all",
+   "length": "middle",
+   "days": 10,
+   "weather": "animals on odd days, rain on even days",
+   "like": "our Driftwood island of the time machine; one find differs: this book prints 1 explore pawn once in the past, the box sheet 1 build pawn once (we keep the box sheet)",
+   "kind": "in the game",
+   "ours": "clocks"
+  },
+  {
+   "p": 92,
+   "key": "volcano_hard",
+   "level": 4,
+   "for": "experts",
+   "length": "middle",
+   "days": 8,
+   "weather": "rain 4-8",
+   "like": "base sheet of the volcano, hard",
+   "goal": [
+    "lands and totems: 2 players 6 and 3, 3 players 7 and 4, 4 players 8 and 4; jolly boat"
+   ],
+   "setup": "knife and shovel made; camp on tile 10",
+   "rules": [
+    "exploring always 1 more pawn and a wound mark for good",
+    "lava from day 4 by the map 4 to 8",
+    "each snow cloud thrown: the boat costs 1 more pawn"
+   ],
+   "book": "2 ash marks, each 1 more pawn there",
+   "totem": "digging possible",
+   "finds": [
+    "1 mystery card fewer",
+    "stop 2 traps",
+    "stop 2 creatures",
+    "stop 2 rain clouds"
+   ],
+   "tools": [
+    "rope ladder",
+    "jolly boat: rope 3 wood"
+   ],
+   "actions": [
+    "dig, 1-2 pawns: 3 / 5 / 5 / 5 mystery cards, all taken; places 3 and 4 cost 1 more pawn"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 94,
+   "key": "settlers_hard",
+   "level": 4,
+   "for": "all",
+   "length": "long",
+   "days": 12,
+   "weather": "rain 3, 4, winter 5, 6, winter and animals 7-10, rain and animals 11, 12; food -1,-1,-2,-2,-3,-3 from day 7",
+   "like": "base sheet of the family, hard",
+   "goal": [
+    "shelter, roof, palisade, weapon 1 each and all 9 random inventions"
+   ],
+   "setup": "9 random inventions; one player is the mother",
+   "rules": [
+    "days 8, 10, 12 the mother only builds, tidies, rests or clears land",
+    "children as in the base sheet",
+    "after day 7 shelter, roof and palisade cost 1 wood more, not when paid with fur",
+    "after day 7 each night 1 unbuilt invention goes; losing what a needed one needs: lost"
+   ],
+   "book": "production gives only food or only wood",
+   "totem": "first time this terrain: covered",
+   "finds": [
+    "each find costs 1 determination to use",
+    "any weather die again",
+    "2 food",
+    "rope, pot, knife, bricks or fire free",
+    "1 cover off"
+   ],
+   "tools": [
+    "fence: shovel, palisade +1",
+    "garden: shovel 2 food, 4 food"
+   ],
+   "actions": [
+    "clear land, 2 pawns in camp: 1 cover off"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 96,
+   "key": "giant_ape_3",
+   "level": 4,
+   "licence": true,
+   "note": "film licence, left out",
+   "kind": "licence"
+  },
+  {
+   "p": 98,
+   "key": "poachers_hard",
+   "level": 4,
+   "for": "all (contents page: experts)",
+   "length": "middle",
+   "days": 10,
+   "weather": "animals 3, rain 4, animals 5, rain 6, winter and animals 7, winter 8, winter and animals 9, 10",
+   "like": "our Driftwood island of the poachers, hard",
+   "goal": [
+    "3 cages, 3 wounded beasts, camp on tile 8"
+   ],
+   "setup": "river tiles closed; no drought card, no shortcut (Explorer has the shield), dam and map replaced; 1 more pawn on gathering for good; 3 random beasts of strength 5",
+   "rules": [
+    "a new land gives 1 of its goods, our choice",
+    "saved beasts eat 1 food each night or lost"
+   ],
+   "book": "an animal-strength mark on the saving job; if one is there, morale -1",
+   "totem": "numbers in order: 1 sleeps outside; 2 three mystery cards (2 traps, 1 treasure at most) and 1 wound; 3 fight strength 4, weapon -1; 4 morale -1",
+   "finds": [
+    "food as many as players",
+    "weapon +3",
+    "1 gather pawn once",
+    "rope free"
+   ],
+   "tools": [
+    "cage: rope 2 wood, 3 times",
+    "fishing pole as in the easy sheet"
+   ],
+   "actions": [
+    "save, 2 pawns"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 100,
+   "key": "sinking_lands",
+   "level": 4,
+   "for": "family",
+   "length": "middle",
+   "days": 9,
+   "weather": "animals 1-9",
+   "goal": [
+    "4 relics found and made clean, then the floating camp"
+   ],
+   "setup": "weapon 5; no invention set-up: each player takes one of lantern, sack, belts, basket, diary, pot, medicine, shovel, map, knife, drums, spear, sling into a backpack, the others are the inventions; numbers 1-4 are the relics",
+   "rules": [
+    "no terrain needed for building; a made thing goes to its builder's backpack, only the owner uses it in the job phase, swaps at night",
+    "moving camp: each throws the build success die (2 determination: again); a failure leaves the backpack on the old land",
+    "from day 2 after production the land with the lowest number sinks for good; camp there: lost"
+   ],
+   "relic_harm": [
+    "1 each build, gather or explore job draws an adventure card too",
+    "2 each totem found: weapon -2 or a trap",
+    "3 each night the first player fights a beast without food or fur",
+    "4 each night a random invention goes, none left: 1 wound each"
+   ],
+   "book": "morale -1",
+   "totem": "a random relic number",
+   "finds": [
+    "weapon +3 once",
+    "1 explore pawn once",
+    "2 dry food",
+    "morale +1"
+   ],
+   "tools": [
+    "floating camp: 5 wood 1 fur: camp may lie on a sunken land, 2 food each morning"
+   ],
+   "actions": [
+    "make clean, explore, 1-2 pawns with the number: that harm stops",
+    "go back, gather, 1-2 pawns: the left backpack"
+   ],
+   "kind": "new"
+  },
+  {
+   "p": 102,
+   "key": "mountain_photo",
+   "level": 4,
+   "for": "all",
+   "length": "long",
+   "days": 11,
+   "weather": "rain 4, winter 5, 6, 7, 9, rain and winter 10, 11",
+   "goal": [
+    "hat, coat, gloves sewn, map built, photo taken on the top"
+   ],
+   "setup": "lands face up as a mountain of 4 rows: 4, 3, 2, 1 by terrain; no beasts from lands; random numbers on totem lands; a find on each find sign; camp in the bottom row",
+   "rules": [
+    "no terrain needed for building",
+    "a land with a find counts as unexplored, exploring gives one",
+    "each production or gathering puts a frost mark on the source, 3 close it",
+    "row 2 needs 2 clothes, row 3 needs 3: each missing one costs 1 more pawn (explore, hunt) or 1 wound (gather), the camp may not go there"
+   ],
+   "book": "a frost mark on a source of the camp land",
+   "totem": "goats: a hunt of strength 3 for 1 fur or strength 6, weapon -1, for 2 fur; then the number goes",
+   "finds": [
+    "pot made",
+    "2 frost marks off",
+    "1 fur",
+    "rope made"
+   ],
+   "actions": [
+    "sew, build, 1-2 pawns: hat 1 fur, coat 2, gloves 2; a success must be thrown again and be a success too, else the fur is lost",
+    "photo, explore, 1-2 pawns, top row, map and all clothes"
+   ],
+   "kind": "new"
+  },
+  {
+   "p": 104,
+   "key": "cannibals_hard",
+   "level": 4,
+   "for": "family",
+   "length": "middle",
+   "days": 9,
+   "weather": "none",
+   "like": "base sheet of the man-eaters, hard",
+   "goal": [
+    "burn the city: twice their strength"
+   ],
+   "setup": "tile 4 face down on the map place; their strength 3 on the weapon track; bible and pipe",
+   "rules": [
+    "the city shows after the 3rd village",
+    "their strength 6+: gathering on village or city land costs 1 more pawn",
+    "burn: always 3 pawns, village strength = their strength"
+   ],
+   "book": "3 minus burned villages wounds each; camp must move, else shelter, roof and palisade are lost, without shelter 2 wounds each; their strength +2",
+   "totem": "numbers in order: 1 finder 1 wound; 2, 3 a trap; 4 1 wound, 3 without medicine",
+   "finds": [
+    "heal 1",
+    "weapon +1",
+    "with fire weapon +3 once",
+    "look at 3 lands"
+   ],
+   "tools": [
+    "ballista and canoe as in the base sheet"
+   ],
+   "kind": "variant"
+  },
+  {
+   "p": 106,
+   "key": "time_machine_hard",
+   "level": 4,
+   "for": "all",
+   "length": "middle",
+   "days": 10,
+   "weather": "animals on odd days, rain 2, 4, winter 6, 8, 10",
+   "like": "our Driftwood island of the time machine, hard",
+   "goal": [
+    "4 ingredients and the antidote on a present day"
+   ],
+   "rules": [
+    "each present night 1 wound each until the antidote is made"
+   ],
+   "book": "past: a mystery card (kind faint in the scan: a trap, as on the middle sheet?); present: each 1 wound and lose 1 determination",
+   "totem": "past 1, 3: a creature, its wounds doubled (sign faint); present 2 leg mark, 4 without medicine or morale 2: the marked one 5 wounds",
+   "finds": [
+    "past 1 fur / present 1 dry food (faint: maybe one good more)",
+    "2 wood / heal 1",
+    "skip a mystery card / 1 rest pawn once",
+    "3 mystery cards, 2 treasures and 1 trap at most / 1 explore pawn once"
+   ],
+   "actions": [
+    "ingredient, gather, 2-3 pawns",
+    "antidote, build, 2-3 pawns"
+   ],
+   "check": "three faint signs",
+   "kind": "variant"
+  },
+  {
+   "p": 108,
+   "key": "night_beasts",
+   "level": 4,
+   "for": "all",
+   "length": "middle",
+   "days": 10,
+   "weather": "animals 3, rain 4, animals 5, rain 6, 7, winter and animals 8, rain 9, winter and animals 10; each day also shows 1-2 terrains",
+   "goal": [
+    "4 beasts of 4 different terrains in cages"
+   ],
+   "rules": [
+    "a beast is caught only on a land of today's terrain"
+   ],
+   "book": {
+    "plains": [
+     "free: 1 more pawn on building",
+     "caught: wound mark on building"
+    ],
+    "river": [
+     "free: first player eats 1 food more tonight",
+     "caught: the next exploring costs 1 wood"
+    ],
+    "hills": [
+     "free: without medicine the first player takes 2 wounds tonight",
+     "caught: ? mark on gathering"
+    ],
+    "mountain": [
+     "free: beast mark in the weather",
+     "caught: the next gathering costs 2 determination"
+    ]
+   },
+   "totem": "a random number is a treat; the finder loses 1 determination for each caught beast",
+   "finds": [
+    "roof +1",
+    "throw the weather dice early",
+    "any mark off",
+    "3 determination"
+   ],
+   "actions": [
+    "cage, build, 1-2 pawns in camp, 2 wood",
+    "treat, gather, 1-2 pawns on a numbered land",
+    "catch, explore, 1-2 pawns: pay a treat, the empty cage of that terrain is full",
+    "trap, gather, 1-2 pawns, once a game, shovel and 2 fur: tomorrow any beast can be caught, with that terrain's weather die on top"
+   ],
+   "kind": "new",
+   "terrains": {
+    "1": "plains",
+    "2": "plains",
+    "3": "hills",
+    "4": "plains, river",
+    "5": "hills",
+    "6": "river",
+    "7": "river",
+    "8": "mountain, hills",
+    "9": "river, plains",
+    "10": "mountain, hills"
+   }
+  },
+  {
+   "p": 110,
+   "key": "underground",
+   "level": 4,
+   "for": "all",
+   "length": "middle",
+   "days": 9,
+   "weather": "rain 7, winter 8, 9; day 5 collapse",
+   "goal": [
+    "find tile 11, rope and lantern made, camp there, the way-in job, alive that night"
+   ],
+   "setup": "camp on the lowest of 4 printed cave lands; tile 2 on the leftmost place, tile 8 out; shovel made; 4 random inventions and the lantern; 2 rubble marks on each of 4 edges, 1 more for a wound on the wound die",
+   "rules": [
+    "no shelter needed or possible below, fire there gives no palisade step",
+    "an edge without rubble lets the camp pass; the top one leads to tile 2",
+    "finds and beasts of a cave land come once when the camp arrives",
+    "two new food sources: mushrooms cost 1 determination, the other 1 wound unless fire is made",
+    "still below at the end of day 5: lost"
+   ],
+   "book": "cover a source next to the camp",
+   "totem": "also tile 2 the first time: morale -1 and 1 wound",
+   "finds": [
+    "any special find: 1 gather pawn once"
+   ],
+   "tools": [
+    "helmets: 3 fur, no wounds when the camp moves to tile 11, else 2 each"
+   ],
+   "actions": [
+    "rubble, gather, 1-2 pawns: 1 mark off",
+    "way in, 1 pawn of every castaway on tile 11, end of the day"
+   ],
+   "kind": "new",
+   "cave_lands": [
+    "top (leads to tile 2): river, wood and mushrooms, 2 finds",
+    "left: river, beast, the other food, 3 finds",
+    "right: mountain, wood and mushrooms, 1 find",
+    "lowest (start): mountain, the other food and wood"
+   ]
+  }
+ ]
+}

@@ -146,10 +146,10 @@ Fourteen small modules, each its own part; "All of the box" and single parts can
 14. *3 spyglasses*: once each 5 det (break it). *Volcano trail*: on the volcano scenario, days 1-3, once a day an Explore job on the volcano: 2 mystery cards (1 treasure), weapon +2, or 2 starting items, each once.
 - *Gamer*: life 4, down, 3, down, 2, down, 3. No own idea. 3 det: a free build or gather pawn once this round; 2 det: 1 wound less hunting; 3 det: an adventure card done is discarded, not shuffled in; 3 det: 2 mystery cards, only the first treasure.
 - *Sailor*: life 2, down, 8. Own idea Raft: rope + 2 wood: a gather or explore pawn. 2 det: river lands do not count as distance for explore or gather; 3 det: special gather on a totem land, once per land: 1 mystery card, only trap or treasure; 2 det: 1 food into lasting food; 1 det: reroll any wound die.
-- *Blank cards* (3 events, 6 adventures) and *food pieces*: no rules.
+- *Blank cards* (3 events, 6 adventures): nothing printed on them, not built. *Food pieces* (8 fish, 8 parrots): only another look, shown in the food store.
 - *5 scenarios*: treasure chart (6 days), poachers (10), two times (10), the boy's island (6, for children too), the lost doctor (10). Sheets read; rules in `coverage.json`.
   Built: *The Cage Thieves* (sheet 10), *Yesterday and Today* (sheet 11), *The Clock and the Crocodile* (extra sheet). `driftwood-isles.js`, tests X3-180 to X3-214. *The Missing Surgeon* (sheet 8) and *The Old Captain’s Chart* (sheet 9): `driftwood-letters.js`, tests X3-220 to X3-278. Our readings where the sheets are silent: several slow markers all count for the next exploring job; the roof stops snow before rain; an ending that only says when we win counts as lost otherwise. The food for luring is paid even when the throw fails; a cage finished today is used from tomorrow on (hunts come before building).
 
 ## x4, The Thick Logbook (2024)
 
-A book of separate stories sold on its own. No official public rule text or card list found: every value stays "not public". It is not built from scans.
+A book of separate stories sold on its own. 27 Dec: a workshop mod holds the whole book as a photo scan. 52 stories: 11 we already have (6 base, 5 Driftwood), 18 easier or harder sheets of those islands, 20 new ones, 3 of a film licence (stay out). Goals, days, weather, finds, tools and jobs of all are in `content/x4.json`. Nothing is built yet.

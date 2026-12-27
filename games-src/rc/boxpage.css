@@ -4,3 +4,6 @@
 #gxBoxes .bpp>:is(img,svg){position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);max-width:none;max-height:none;object-fit:contain}
 #gxBoxes .bpt span b{font-size:inherit;line-height:inherit}
 #gxBoxes .bpin,#gxBoxes .bps,#gxBoxes .bpt em,#gxBoxes .bpx{font-size:16px}
+.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0}.faces button{background:#f4e8d2;border-radius:12px;padding:6px;box-shadow:inset 0 0 0 1.500px var(--line);line-height:1.15}.faces img{width:100%;max-width:120px;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;margin:0 auto 5px}.faces b,.faces small{display:block}.faces small{color:var(--soft)}
+@media(max-width:700px){.faces{grid-template-columns:repeat(2,minmax(0,1fr))}.faces img{max-width:84px}}
+.fbits{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
