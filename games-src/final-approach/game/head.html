@@ -454,9 +454,11 @@ html.ph.ph-l .goalb .gr,html.ph.ph-l .gstrip{font-size:15px}
 .slot.done .ic,.slot.done .sl,.slot.done .seat{opacity:.28}
 .slot.deadly::after{right:-2px;top:-8px}
 .pop.spd{background:#10303f;border-color:#fff}.pop.alt{background:#14202c;border-color:#9fd0ff;font-size:16px}
-.endb{position:absolute;left:7%;right:7%;bottom:12%;z-index:12;pointer-events:auto;text-align:center;font:inherit;color:#fff;background:rgba(10,20,30,.82);border:3px solid #f2b92c;border-radius:20px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.6);animation:endin .6s cubic-bezier(.3,1.4,.5,1) both;cursor:pointer}
+.endb{position:absolute;left:7%;right:7%;bottom:calc(2% + 112px);z-index:12;pointer-events:auto;text-align:center;font:inherit;color:#fff;background:rgba(10,20,30,.82);border:3px solid #f2b92c;border-radius:20px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.6);animation:endin .6s cubic-bezier(.3,1.4,.5,1) both;cursor:pointer}
 .endb b{font-size:clamp(20px,6.4vw,30px);line-height:1.15;font-weight:900}
 .endb.win{border-color:#43d65a}.endb.lose{border-color:#e0402c}
+.endgo{position:absolute;left:7%;right:7%;bottom:2%;z-index:12;pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.endgo .btn{flex:0 1 200px;min-height:44px}
+#bd.ending #fx .endgo{display:flex}
 .endb.small{bottom:auto;top:6px;padding:4px 12px;border-radius:999px;animation:none}.endb.small b{font-size:17px}
 @keyframes endin{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
 #bd.ending #fx .endb{display:block}

@@ -18,12 +18,13 @@ function ffPick() {
   if (FA.isFinal(G) && !S.land) return ['land', 'Landing: the Engines total must not be higher than the brakes.', '#pz .grp[data-g=gBrakes]'];
   const mi = mandInfo(0); if (S.axis && S.engines && mi && (mi.tight || mi.lost)) return null;   // my last dice belong to Axis and Engines: no new rule now, the guide line says it
   if (open('br0') && !G.pl.sw.br[0] && !S.brakes) return ['brakes', 'Brakes go 2, then 4, then 6. They limit landing speed.', ringSlot('br0')];
-  if (open('lg1') && !S.gear) return ['gear', 'All landing gear must be down. A 3 or 4 fits here.', ringSlot('lg1')];
+  const held = f => FA.unusedDice(G, 0).some(i => f(G.dice[0][i].v));   // a line that names a number only when a die can make it
+  if (open('lg1') && !S.gear && held(v => FA.SLOT.lg1.vals.some(x => Math.abs(x - v) <= G.coffee))) return ['gear', 'All landing gear must be down. A 3 or 4 fits here.', ringSlot('lg1')];
   if (r > 0 && !S.flaps && G.keys.includes('fl0')) return ['flaps', 'Flaps are Ravi’s job. All four must be out to land.', '#pz .grp[data-g=gFlaps]'];
   if (open('ax0') && !S.axis) return ['axis', 'Put a die on Axis. Equal dice keep the wings level.', ringSlot('ax0')];
   if (open('en0') && !S.engines) return ['engines', 'Both Engines dice add up: ' + (G.pl.aeroB + 1) + ' to ' + G.pl.aeroO + ' flies one space.', ringSlot('en0')];
   const at = G.planes.findIndex((n, i) => n && i >= G.pl.pos - 1) + 1, need = at - G.pl.pos + 1;
-  if (at && open('ra0') && !S.radio && need <= 6) return ['radio', 'A plane blocks space ' + at + '. A ' + need + ' on Radio clears it.', ringSlot('ra0'), need];
+  if (at && open('ra0') && !S.radio && need <= 6 && held(v => Math.abs(v - need) <= G.coffee)) return ['radio', 'A plane blocks space ' + at + '. A ' + need + ' on Radio clears it.', ringSlot('ra0'), need];
   if (r === 1 && open('ra0') && !S.radio) return ['radio', 'Radio clears planes: a 1 our space, a 2 the next.', ringSlot('ra0')];
   if (G.rrHand > 0 && !S.reroll) return ['reroll', 'Bad dice? The reroll token rolls them again, once.', '#acts [data-a=rr]'];
   if (open('co0') && !S.coffee) return ['coffee', 'Spare die? Coffee takes any number and gives a token.', ringSlot('co0')];
@@ -52,7 +53,7 @@ function ffBefore(seat, m) { if (!tutGame()) return; if (seat === 0 && m.t === '
 function ffAfter(was) { if (!tutGame()) return; if (G.round !== was.round) { UI.ff.undo = null; UI.ff.start = JSON.stringify(G); } }
 function ffLoad(s) {
   clearTimeout(UI.tm); UI.seq++; G = JSON.parse(s); UI.sel = -1; UI.cof = 0; UI.warnK = null; UI.ff.undo = null; UI.overShown = false; UI.rrm = [false, false, false, false]; UI.rrAsk = false; TB.key = ''; tbHide(); UI.just = null; UI.hold = null; FT.round = G.round; FT.snap = roSnap();
-  try { if (typeof pxClearEnd === 'function') pxClearEnd(); } catch (e) { } $$('#fx .endb,.fa-fin').forEach(e => e.remove()); render(); schedule();
+  try { if (typeof pxClearEnd === 'function') pxClearEnd(); } catch (e) { } $$('#fx .endb,#fx .endgo,.fa-fin').forEach(e => e.remove()); render(); schedule();
 }
 function tutStart() {
   try { GX.close(); } catch (e) { } try { if (typeof GXC !== 'undefined') GXC.close(); } catch (e) { }
