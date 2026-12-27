@@ -54,10 +54,12 @@ P3.height = height3;
 // ---------- the page: where the 3D lies, what the flat map no longer draws ----------
 var css3 = document.createElement('style'); css3.textContent = [
   '#c3{position:absolute;inset:0;width:100%;height:100%;display:none}.l3 #c3{display:block}.l3 #map{position:relative}#air3{position:fixed;inset:0;pointer-events:none;display:none;transition:opacity 1.6s}.l3 #air3{display:block}',
-  '.l3 #map .paint3,.l3 .hex.vo>path:not(.ho):not(.ringed):not(.tlit){display:none}.l3 #map .band3{fill:none!important;stroke:#0a1828;stroke-width:10.6}.l3 .hex .art3{opacity:0;animation:none}.l3 .hex .art3.sign3{opacity:1}',
+  '.l3 #map .paint3,.l3 .shot3 .paint3{display:none}.l3 .hex.vo>path:not([class]){translate:0 1.5px;scale:1.55;stroke-width:.5}.l3 #map .band3,.l3 .shot3 .band3{fill:none!important;stroke:#0a1828;stroke-width:10.6}.l3 .hex .art3{opacity:0;animation:none}.l3 .hex .art3.sign3{opacity:1}',
   '.l3 .hex .ho{fill:rgba(60,18,16,.04)!important;stroke:rgba(255,232,205,.5)!important;stroke-width:.55}.l3 .hex.oc .ho{fill:rgba(40,130,190,.2)!important;stroke:#a6e2f6!important;stroke-width:.95}.l3 .hex.rs .ho{fill:rgba(210,225,240,.16)!important;stroke:#fff!important}',
-  '.l3 .hex.tgt .ho{fill:rgba(255,236,170,.3)!important;stroke:#fff6d2!important;stroke-width:1.5;animation:tg3 1.1s infinite alternate}@keyframes tg3{to{fill:rgba(255,240,180,.52)}}.l3 .hex.sel .ho,.l3 .hex.see3 .ho{fill:rgba(255,255,255,.12)!important;stroke:#fff!important;stroke-width:2.2;animation:none}',
-  '.l3 .hex .bon3{transition:none}.l3 #map text.sea3{fill:#fff;stroke:#10202e;stroke-width:2.2;paint-order:stroke;stroke-linejoin:round}',
+  '.l3 .hex.tgt .ho{fill:rgba(176,240,250,.62)!important;stroke:#e6fdff!important;stroke-width:1.7;animation:tg3 1.1s infinite alternate}@keyframes tg3{to{fill:rgba(206,248,255,.8)}}.l3 .hex.sel .ho,.l3 .hex.see3 .ho{fill:rgba(255,255,255,.12)!important;stroke:#fff!important;stroke-width:2.2;animation:none}.l3 .hex.see3>g{translate:0 6.6px;scale:.8}',   // the signs step down to the lower edge: what grows here stays in sight
+  '.l3 .rim3{fill:none;stroke:rgba(10,26,20,.82);stroke-width:1;pointer-events:none}.l3 .rim3.ocean{stroke:rgba(200,240,252,.9);stroke-width:.8}',
+  '.shot3{position:relative;width:min(34vh,300px,38vw);aspect-ratio:1;margin:0 auto 6px;pointer-events:none}.shot3>*{position:absolute;inset:0;width:100%;height:100%}',
+  '.l3 .hex .bon3{transition:none}.l3 #map text.sea3,.l3 .shot3 text.sea3{fill:#fff;stroke:#10202e;stroke-width:2.2;paint-order:stroke;stroke-linejoin:round}',
   '#nb3{pointer-events:none}#nb3 .nbo{fill:none;stroke:#fff;stroke-width:1.1;stroke-dasharray:2.2 1.6}#nb3 .nbo.pay{stroke:#ffd76a;stroke-dasharray:none;stroke-width:1.5}#nb3 .nbo.room{stroke:#c9f5a0}#nb3 text{font:700 7.6px var(--bd);fill:#2a1a22;text-anchor:middle}',
   '@media (prefers-reduced-motion:reduce){.l3 .hex.tgt .ho{animation:none}}'].join('\n'); document.head.appendChild(css3);
 var cv = document.createElement('canvas'), air = document.createElement('div'), pl = $3('#pl'); cv.id = 'c3'; cv.setAttribute('aria-hidden', 'true'); air.id = 'air3'; pl.insertBefore(cv, pl.firstChild); pl.parentNode.insertBefore(air, pl);
@@ -115,7 +117,7 @@ function paintSkin(landSVG) {
     for (y = 0; y < n; y++) for (x = 0; x < n; x++, i += 4) { var u = x / n * 30, v = y / n * 30, w = fbm3(u + fbm3(u * .5, v * .5, 2) * 3, v * 1.25, 4), z = val3(u * 9, v * 9), m = .74 + w * .46 + (z - .5) * .1; a[i] *= m; a[i + 1] *= m * (1 + (w - .5) * .16); a[i + 2] *= m * (1 + (w - .5) * .22); }
     g.putImageData(d, 0, 0); var M = OH.MAP, z = n / (2 * RIM); M.order.forEach(function (id) {   // black cones with fire in the mouth, pale salt on the dry sea beds
       var S = M.spaces[id], c = P3.xy[id], x = (c[0] + RIM) * z, y = (c[1] + RIM) * z, R = P3.k * z, blot = function (x, y, r, l) { var q = g.createRadialGradient(x, y, 0, x, y, r); l.forEach(function (o) { q.addColorStop(o[0], o[1]); }); g.fillStyle = q; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
-      if (S.volcanic) blot(x, y - 3.6 * R, 9.4 * R, [[0, '#fff0a0'], [.12, '#ff9a2e'], [.2, '#d8401a'], [.27, 'rgba(48,20,22,.95)'], [.6, 'rgba(62,26,26,.75)'], [1, 'rgba(70,30,28,0)']]); if (S.ocean) blot(x, y, 9 * R, [[0, 'rgba(206,214,222,.62)'], [.55, 'rgba(178,176,190,.42)'], [1, 'rgba(150,130,140,0)']]); });
+      if (S.volcanic) blot(x, y - 3.6 * R, 9.4 * R, [[0, '#fff0a0'], [.14, '#ffa53a'], [.25, '#e8501c'], [.33, 'rgba(96,36,28,.9)'], [.7, 'rgba(120,46,32,.7)'], [1, 'rgba(120,46,32,0)']]); if (S.ocean) blot(x, y, 9 * R, [[0, 'rgba(206,214,222,.62)'], [.55, 'rgba(178,176,190,.42)'], [1, 'rgba(150,130,140,0)']]); });
     if (skin3) skin3.dispose(); skin3 = new T.CanvasTexture(c); skin3.colorSpace = T.SRGBColorSpace; skin3.anisotropy = 4; mat3.map = skin3; mat3.needsUpdate = true; P3.wake();
   };
   lay(null); if (!landSVG) return; var im = new Image(); im.onload = function () { lay(im); }; im.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + n + '" height="' + n + '" viewBox="' + -RIM + ' ' + -RIM + ' ' + 2 * RIM + ' ' + 2 * RIM + '">' + landSVG + '</svg>');
@@ -129,7 +131,7 @@ function sync3() {   // called right after the flat map was drawn (view.js, play
   var fresh = P3.key !== M.key + M.id; P3.key = M.key + M.id;
   if (fresh) { P3.k = hexK(); P3.xy = {}; P3.at = {}; P3.own = null; P3.st = {}; M.order.forEach(function (id) { var S = M.spaces[id]; P3.xy[id] = hexXY(id); P3.at[S.q + ',' + S.r] = id; }); }
   var old = P3.want || {}, now = {}, diff = []; M.order.forEach(function (id) { var t = G.tiles[id]; if (t) now[id] = { t: /^(ocean|city|greenery)$/.test(t.t) ? t.t : 'special', card: t.card }; if ((now[id] || {}).t !== (old[id] || {}).t) diff.push(id); }); P3.want = now;
-  M.order.forEach(function (id) { var g = map.querySelector('[data-s="' + id + '"]>g'); if (g && now[id]) { g.setAttribute('class', 'art3' + (now[id].t === 'special' ? ' sign3' : '')); if (now[id].t === 'special') g.setAttribute('transform', 'translate(0 -3.2) scale(.74)'); } });
+  M.order.forEach(function (id) { var g = map.querySelector('[data-s="' + id + '"]>g'); if (g && now[id]) { g.setAttribute('class', 'art3' + (now[id].t === 'special' ? ' sign3' : '')); if (now[id].t === 'special') g.setAttribute('transform', 'translate(0 -3.2) scale(.74)'); var e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('class', 'rim3 ' + now[id].t); e.setAttribute('d', OHART.HEX); g.after(e); } });   // the edge of every tile, so that woods, towns and seas can be counted
   P3.goal = { warm: clamp3((G.temp + 30) / 38, 0, 1), air: clamp3(G.oxy / 14, 0, 1), sea: clamp3(G.oceans / OH.OCEAN_MAX, 0, 1) }; var jump = fresh || diff.length > 4 || calm;
   if (fresh) { paintSkin(landSVG); shapeLand(); } else if (diff.length) shapeLand(diff.length > 12 ? null : diff);
   P3.hover = null; aim3(jump); peek3(UI.sel && pd ? UI.sel : null); if (jump) { ['warm', 'air', 'sea'].forEach(function (k) { U3[k].value = P3.goal[k]; }); } P3.tint(); P3.wake();
@@ -176,6 +178,9 @@ function tick3(t) {
 }
 function draw3() { var a = performance.now(); r3.info.reset(); r3.render(sc3, cam3); P3.ms = performance.now() - a; P3.calls = Math.max(P3.calls || 0, r3.info.render.calls); P3.tris = Math.max(P3.tris || 0, r3.info.render.triangles); }
 P3.draw = draw3;
+P3.picture = function () {   // the planet as it is now, with its cubes and signs, for the result window
+  if (!P3.on || !P3.goal) return ''; aim3(true); soil3(); draw3(); var m = $3('#map'); return '<div class="shot3" role="img" aria-label="The planet at the end"><img alt="" src="' + cv.toDataURL() + '"><svg viewBox="' + m.getAttribute('viewBox') + '">' + m.innerHTML + '</svg></div>';
+};
 function size3() { var w = pl.clientWidth, h = pl.clientHeight; if (!w || !h) return; r3.setSize(w, h, false); if (P3.goal) { P3.tint(); draw3(); } }
 
 // ---------- on and off ----------
@@ -183,7 +188,7 @@ var ro3 = new ResizeObserver(size3);
 function vis3() { if (!document.hidden) P3.wake(); }
 function stop3(gone) {   // back to today's planet, everything given back
   if (!P3.on) return; P3.on = false; cancelAnimationFrame(raf3); raf3 = 0; ro3.disconnect(); document.removeEventListener('visibilitychange', vis3); document.body.classList.remove('l3'); pl.removeEventListener('pointermove', hover3); pl.removeEventListener('pointerleave', hover3);
-  sc3.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); if (o.dispose) o.dispose(); }); if (skin3) skin3.dispose(); r3.dispose(); if (gone !== 'lost') r3.forceContextLoss(); cv.remove(); air.remove(); css3.remove(); if (UI.on) render(); else if (!UI.win && gone !== 'leave') title();
+  sc3.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); if (o.dispose) o.dispose(); }); if (skin3) skin3.dispose(); r3.dispose(); if (gone !== 'lost') r3.forceContextLoss(); cv.remove(); air.remove(); css3.remove(); [].forEach.call(document.querySelectorAll('.shot3'), function (e) { e.remove(); }); if (UI.on) render(); else if (!UI.win && gone !== 'leave') title();
 }
 P3.start = function () {   // called by tiles3d.js, the last piece of the file
   cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop3('lost'); }); addEventListener('pagehide', function (e) { if (!e.persisted) stop3('leave'); }); document.addEventListener('visibilitychange', vis3);
@@ -208,20 +213,20 @@ stand3('pine', shapeAll([new T.ConeGeometry(1, 1.5, 6, 1, true).translate(0, .95
 stand3('tree', shapeAll([new T.IcosahedronGeometry(1, 0).scale(1, .95, 1).translate(0, 1.35, 0)]), leaf, 700);
 var stone = new T.MeshLambertMaterial(); stone.onBeforeCompile = function (s) {   // windows: a grid on the walls, lit once the town stands
   s.vertexShader = 'attribute float aLit; varying float vLit; varying vec3 vWall; varying float vSide;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLit=aLit; vSide=abs(normal.y)<.5?1.:0.; vWall=position*vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz))+vec3(20.);');
-  s.fragmentShader = 'varying float vLit; varying vec3 vWall; varying float vSide;\n' + s.fragmentShader.replace('#include <opaque_fragment>', 'vec2 w=vec2((vWall.x+vWall.z)*.78,vWall.y*.62); vec2 f=fract(w); float on=step(.28,f.x)*step(f.x,.8)*step(.3,f.y)*step(f.y,.78)*vSide; float r=fract(sin(dot(floor(w),vec2(12.99,78.2)))*43758.5); outgoingLight=mix(outgoingLight,mix(vec3(.10,.14,.22),vec3(1.,.72,.28)*1.15,vLit*step(.28,r)),on);\n#include <opaque_fragment>');
+  s.fragmentShader = 'varying float vLit; varying vec3 vWall; varying float vSide;\n' + s.fragmentShader.replace('#include <opaque_fragment>', 'vec2 w=vec2((vWall.x+vWall.z)*.78,vWall.y*.62); vec2 f=fract(w); float on=step(.36,f.x)*step(f.x,.74)*step(.36,f.y)*step(f.y,.72)*vSide; float r=fract(sin(dot(floor(w),vec2(12.99,78.2)))*43758.5); outgoingLight=mix(outgoingLight,mix(vec3(.10,.14,.22),vec3(1.,.72,.28)*1.15,vLit*step(.28,r)),on);\n#include <opaque_fragment>');
 };
 stand3('tower', new T.BoxGeometry(1, 1, 1).translate(0, .5, 0), stone, 420); stands.tower.m.geometry.setAttribute('aLit', new T.InstancedBufferAttribute(new Float32Array(420), 1));
-stand3('dome', new T.SphereGeometry(1, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), new T.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying vec3 n; void main(){ mat3 m=mat3(instanceMatrix); n=normalize(m*normal); gl_Position=projectionMatrix*viewMatrix*instanceMatrix*vec4(position,1.); }', fragmentShader: 'varying vec3 n; void main(){ float f=pow(1.-abs(n.z),2.2); float s=pow(max(dot(n,normalize(vec3(-.45,.5,.75))),0.),40.); gl_FragColor=vec4(vec3(.62,.9,1.)+s,min(.8,.03+f*.6+s*.7)); }' }), 70, false);
+stand3('dome', new T.SphereGeometry(1, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), new T.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying vec3 n; varying vec3 q; void main(){ q=position; mat3 m=mat3(instanceMatrix); n=normalize(m*normal); gl_Position=projectionMatrix*viewMatrix*instanceMatrix*vec4(position,1.); }', fragmentShader: 'varying vec3 n; varying vec3 q; void main(){ float rib=smoothstep(.055,.025,abs(q.z+.42))+smoothstep(.055,.025,abs(q.z-.2))+smoothstep(.045,.02,abs(q.x))*step(-.42,q.z)*step(q.z,.2); rib=min(1.,max(rib,smoothstep(.11,.06,q.y))); float f=pow(1.-abs(n.z),2.2); float s=pow(max(dot(n,normalize(vec3(-.45,.5,.75))),0.),40.); gl_FragColor=vec4(mix(vec3(.62,.9,1.)+s,vec3(.93,.99,1.),rib),max(rib*.92,min(.8,.12+f*.6+s*.7))); }' }), 70, false);
 stand3('plate', new T.CylinderGeometry(1, 1, 1, 6).translate(0, .5, 0), new T.MeshLambertMaterial({ flatShading: true }), 40);
 
-var TINT = { pine: ['#2f6b2c', '#3f7f34', '#285f36'], tree: ['#5f9a37', '#7bb044', '#4d8a35'], tower: ['#e6edf2', '#cfd9e2', '#f0e2cc', '#d8e6ee'] };
+var TINT = { pine: ['#3a8038', '#4a963e', '#327346'], tree: ['#74b043', '#90c455', '#5f9e40'], tower: ['#f4f8fb', '#f6dfb4', '#dcecf6', '#ffffff'] };
 function put3(k, id, x, y, r, h, col, late) { var c = P3.xy[id], a = stands[k]; if (a.l.length < a.max) a.l.push({ id: id, u: c[0] + x * P3.k, v: c[1] + y * P3.k, r: r * P3.k, h: h * P3.k, col: col, late: late || 0 }); }
 P3.refill = function () {   // which things stand where: the same each time for the same space
   var id, i; for (i in stands) stands[i].l = []; var ids = Object.keys(P3.st).sort();
   ids.forEach(function (id) {
     var t = P3.st[id].t, d = dice3(id, t), n, x, y;
-    if (t === 'greenery') for (n = 0; n < 21; n++) { var a = n * 2.4 + d() * .5, q = Math.sqrt((n + .6) / 21) * 8; x = Math.cos(a) * q; y = Math.sin(a) * q * .98; if (x > 1.2 && y > 2.2 && x < 9 && y < 9.4) continue; var pine = d() < .58, s = .85 + d() * .55; put3(pine ? 'pine' : 'tree', id, x, y, pine ? s * 1.3 : s * 1.45, pine ? s * 2.3 : s * 1.7, TINT[pine ? 'pine' : 'tree'][Math.floor(d() * 3)], d() * .45); }   // the corner of the owner's cube stays free
-    if (t === 'city') { [[-4.4, .6, 5, 1.5], [-1.9, -3.400, 9, 1.65], [1.5, -2.400, 13.5, 1.9], [4.7, -.6, 7, 1.6], [-1, 2.8, 5.2, 1.7], [-4.5, 4.600, 2.6, 1.25], [4.4, -4.900, 4, 1.300], [-5, -3.800, 3.600, 1.300]].forEach(function (b, n) { put3('tower', id, b[0], b[1], b[3] * 2, b[2] * (.88 + d() * .24), TINT.tower[n % 4], n * .06); }); put3('dome', id, 0, .3, 8.7, 8.6, '#ffffff', .3); }
+    if (t === 'greenery') for (n = 0; n < 21; n++) { var a = n * 2.4 + d() * .5, q = Math.sqrt((n + .6) / 21) * 7.3; x = Math.cos(a) * q; y = Math.sin(a) * q * .98; if (x > 1.2 && y > 2.2 && x < 9 && y < 9.4) continue; var pine = d() < .58, s = .85 + d() * .55; put3(pine ? 'pine' : 'tree', id, x, y, pine ? s * 1.3 : s * 1.45, pine ? s * 2.3 : s * 1.7, TINT[pine ? 'pine' : 'tree'][Math.floor(d() * 3)], d() * .45); }   // the corner of the owner's cube stays free
+    if (t === 'city') { [[-3.9, .8, 5, 1.7], [-1.2, -1.6, 8.4, 1.8], [2.2, -.6, 6.2, 1.8], [.4, 3.2, 3.4, 1.7]].forEach(function (b, n) { put3('tower', id, b[0], b[1], b[3] * 2, b[2] * (.88 + d() * .24), TINT.tower[n % 4], n * .06); }); put3('dome', id, 0, .3, 8.8, 9.6, '#ffffff', .3); }
     if (t === 'special') { put3('plate', id, 0, .4, 9.3, 1.1, '#d9a24a', 0); put3('plate', id, 0, .4, 8.2, 1.4, '#3a4458', 0); }
   });
   for (i in stands) { var S = stands[i]; S.m.count = S.l.length; S.l.forEach(function (o, n) { COL.set(o.col); S.m.instanceColor.setXYZ(n, COL.r, COL.g, COL.b); }); S.m.instanceColor.needsUpdate = true; }
