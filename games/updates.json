@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "perch-and-plume",
+  "title": "The last goal tile",
+  "items": [
+   "Which action comes in which round is now as printed, and so are the goal counts",
+   "All rival cards of the base box and the nectar box are in",
+   "Brown powers now give the rival tokens by kind, as printed",
+   "Two more round goals in the Hummingbird Garden: birds with odd points, birds with even points",
+   "Birds, bonus cards and goals of that box are now complete"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "crown-city-smash",
   "title": "Gift monsters, as printed",
   "items": [
@@ -312,17 +325,6 @@
    "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
    "The plans of all 25 adventures match the printed book",
    "The boxes page says which two extra adventures are not public"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "perch-and-plume",
-  "title": "Solo rival, southern birds",
-  "items": [
-   "Which action comes in which round is now as printed, and so are the goal counts",
-   "All rival cards of the base box and the nectar box are in",
-   "Brown powers now give the rival tokens by kind, as printed"
   ],
   "check": ""
  },
