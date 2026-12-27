@@ -12,7 +12,7 @@ Box F is in (switch `peak`, off by default; facts in box-f.json): 294 cards and 
 - Level 4 of the heroes: which armour, hit points and surge value it adds (a photo of the printed level 4 marker would do).
 - The number of the Scorpion's sting on a hit (1 here, as its miss) and the errata list named in differences.md.
 - The base size of the villains (1 space here).
-- The bots alone with level 1 hardly win adventures 3, 5, 6, 8, 9, 11, 12 and 13; in the campaign, with levels and tokens, all but 13 were won. The Scorpion (5) is the wall: 7 % of the tries. The rules of adventure 5 have NOT been checked move by move yet; the printed numbers stay until then.
+- The bots alone with level 1 hardly win adventures 3, 5, 6, 8, 9, 11, 12 and 13; in the campaign, with levels and tokens, all but 13 were won. The Scorpion (5) is the wall: 7 % of the tries. Adventures 5 and 13 were checked move by move on 27 Dec (60 games each): no rule fault explains the losses, the printed numbers stay. Open readings: a win without a surge lowers the starting surges for good (src/peakcamp.js:32), the content says 'next adventure 1 fewer'; the Scorpion counts a hero lying at 0 (src/hollowrules.js:47). The bots' danger count (src/ai.js:8) sees no villain spells and only the first of three blows.
 
 Box D is in (switch `quarrels`, off by default; facts in box-d.json): everything printed, 263 cards and tiles, the town, 13 adventures, the campaign. Open: which villains besides the dragon have a large base (no source shows it, 1 space here).
 
