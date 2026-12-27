@@ -1459,6 +1459,14 @@
    "mut": 0
   },
   {
+   "id": "hb-spider",
+   "name": "Solo against the spider",
+   "ask": "Is it clear what she did and that it is your turn?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
    "id": "ui-log",
    "name": "UI bar: diary panel",
    "ask": "Is the diary panel readable?",
