@@ -266,3 +266,6 @@ html body #sheet.co{height:auto;padding:0!important}
 .mat dl[hidden]{display:none!important}
 /* toll houses */
 .npc.tollh{width:40px;height:40px}.tollp{position:relative;display:inline-block;width:100%;height:100%;min-width:26px}.tollp svg{width:100%;height:100%;display:block}.tollp em{position:absolute;right:-4px;top:-4px;min-width:15px;height:15px;line-height:15px;border-radius:8px;background:#3a1a10;color:#fff3dc;font:800 12px/15px inherit;font-style:normal;text-align:center}
+.xnote{display:block;color:#8a2416}
+@media (min-width:1024px){.card.xpcard{width:min(880px,92vw)!important;max-width:none!important}.xpcard .xplist{grid-template-columns:1fr 1fr}}
+.xpcard .xplist>:not(.xprow){grid-column:1/-1}

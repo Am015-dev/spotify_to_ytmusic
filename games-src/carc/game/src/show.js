@@ -111,6 +111,7 @@ const PIECEDO={abb:'Scores 9 when eight tiles surround it. May come home early f
 function showPiece(e){const f=e._f;if(!f)return;const ty=G.fd[find(f.s)]?G.fd[find(f.s)].ty:'R',old=$('#pinfo');if(old)old.remove();
   const d=document.createElement('button');d.type='button';d.id='pinfo';d.style.setProperty('--c',PCOL[f.p]);const nm=f.k==='f'?ROLE[ty]:FIGN[f.k];
   d.innerHTML=`${pcHtml(FIGICON[f.k],f.p)}<span><b>${esc(who(f.p)==='You'?'Your '+nm:who(f.p)+'’s '+nm)}</b><i>${PIECEDO[f.k==='f'?ty:f.k]}</i></span>`;
-  d.onclick=()=>d.remove();clearTimeout(UI.pinT);UI.pinT=setTimeout(()=>d.remove(),5000);boardEl().appendChild(d);
+  d.onclick=()=>d.remove();setTimeout(()=>addEventListener('pointerdown',()=>d.remove(),{capture:true,once:true}),0);   // the next tap anywhere takes it away
+  clearTimeout(UI.pinT);UI.pinT=setTimeout(()=>d.remove(),5000);boardEl().appendChild(d);
   const b=boxOf(e),m=measure();d.classList.toggle('up',b.y-m.T>m.H*.6);if(d.classList.contains('up'))d.style.top=topSafe()+'px'}
 document.addEventListener('click',e=>{const p=e.target.closest('#ov .mp');if(!p||UI.moved||UI.show)return;const g=myTurn('place')&&glowAt(e.clientX,e.clientY);if(g)onGlow(+g.dataset.x,+g.dataset.y);else showPiece(p)});   // on a small view a figure leans over the open square beside it
