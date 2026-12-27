@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "wildmark",
+  "title": "Three more far waymarks",
+  "items": [
+   "Tiles with two lands were drawn mirrored; now you see exactly what is scored",
+   "The 45 tiles of the big box are the printed ones, and the missing elk card is in",
+   "Eight waymark cards of our own are out",
+   "In pairs for peak and river, Wide land for the meadow",
+   "One fox card corrected to the printed points"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "vinegrave",
   "title": "The second story for two",
   "items": [
@@ -328,19 +341,6 @@
    "Six of the twelve plan cards had the wrong region on the back; now they are right",
    "Boxes and cards: see every card, box by box",
    "One threat card has one mist mark, as printed"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wildmark",
-  "title": "Three more far waymarks",
-  "items": [
-   "Tiles with two lands were drawn mirrored; now you see exactly what is scored",
-   "The 45 tiles of the big box are the printed ones, and the missing elk card is in",
-   "Eight waymark cards of our own are out",
-   "In pairs for peak and river, Wide land for the meadow",
-   "One fox card corrected to the printed points"
   ],
   "check": ""
  },
