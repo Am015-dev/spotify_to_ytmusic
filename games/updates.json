@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "thornbound",
+  "title": "Solo cards compared",
+  "items": [
+   "Six of the twelve plan cards had the wrong region on the back; now they are right",
+   "Boxes and cards: see every card, box by box",
+   "One threat card has one mist mark, as printed"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "redline-rally",
   "title": "Every board compared",
   "items": [
@@ -315,16 +326,6 @@
   "items": [
    "With two divers you now choose the seat of the drone, as in the printed rules",
    "All 96 job cards and 32 dives were compared: no difference"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "thornbound",
-  "title": "Solo plan cards as printed",
-  "items": [
-   "Six of the twelve plan cards had the wrong region on the back; now they are right",
-   "Boxes and cards: see every card, box by box"
   ],
   "check": ""
  },
