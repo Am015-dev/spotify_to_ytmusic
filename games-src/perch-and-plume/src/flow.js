@@ -146,7 +146,8 @@ function step(e, A) {
     case 'left': say(e.seat, B[e.id].n + ' moves away.'); return flyAll(e.to >= 0 ? [{ from: { k: 'cell', seat: e.seat, h: e.h, c: e.c }, to: { k: 'cell', seat: e.to, h: e.th, c: Math.max(0, Z.pl[e.to].board[e.th].length - 1) }, html: birdHTML(e.id, ''), card: 1, w: 120, h: 150 }] : [], 760).then(function () { show(Z); return rest(700); });
     case 'goal': return goalStep(e, A);
     case 'round': return roundStep(e, A);
-    case 'auto': say(e.seat, cap1(e.txt) + '.'); show(Z); return rest(1700);
+    case 'auto': say(e.seat, cap1(e.txt) + '.'); show(Z); if (!e.solo) return rest(1700);
+      showSoloCard(e.solo); return rest(2600).then(function () { $$('#flockcard').forEach(dropEl); });
   }
   show(Z); return null;
 }

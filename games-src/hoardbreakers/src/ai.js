@@ -105,7 +105,7 @@ A.think = function (G) { var P = G.pend, h = G.heroes[G.cur];
     if (P.k === 'daily') return { m: { t: 'ans', v: P.opts[0] }, why: 'This one I always wanted to try.' };
     if (P.k === 'struck') { var so = P.opts.filter(function (o) { return !/cloak|charm/.test(o) || P.dmg > 1 || G.heroes[P.who].hp <= 2; })[0]; return { m: { t: 'ans', v: so === undefined ? null : so }, why: so === undefined ? 'That was nothing.' : 'Not today.' }; } if (P.k === 'miss' && P.what) return { m: { t: 'ans', v: P.what === 'save' && P.h !== P.who && P.by > 5 ? 0 : 1 }, why: 'Once more!' }; if (P.k === 'miss') { var r = G.todo[0], m = G.mons.filter(function (o) { return o.uid === r.uid; })[0]; return { m: { t: 'ans', v: E.chance(r.atk, E.armour(m)) >= .3 ? 1 : 0 }, why: 'Once more!' }; } return { m: { t: 'ans', v: 1 }, why: P.k === 'fury' ? 'And one for luck!' : 'I have learned something.' }; }
   if (G.phase !== 'hero') return { m: E.legal(G, 1)[0], why: '' };
-  var dd = G.c.box === 'd' && E.AT.deed(G, h); if (dd) return dd;
+  var dd = /[df]/.test(G.c.box || '') && E.AT.deed(G, h); if (dd) return dd;
   var tk = E.legal(G, 1).filter(function (m) { return m.t === 'take'; })[0]; if (tk) return { m: tk, why: 'This comes with me.' };
   tk = E.legal(G, 1).filter(function (m) { return m.t === 'hclose'; })[0]; if (tk) return { m: tk, why: 'Push! It closes.' };
   var wk = E.work(G, h), H = helpful(G, h); if (H) return { m: H.m, why: H.why };
