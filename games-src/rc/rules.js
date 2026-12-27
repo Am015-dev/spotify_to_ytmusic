@@ -4,13 +4,17 @@ const M=k=>'media/'+k+'.webp',res=k=>M('icon-res-'+k),act=k=>M('icon-act-'+k),A=
 const goal=k=>()=>GOALP[k],S=k=>sheetOf(k);
 const exNight=()=>`<div style="display:flex;justify-content:space-around;align-items:flex-start;padding:14px 8px;font-weight:700">${[['cloud','2 rain'],['snow','1 snow'],['paw','palisade −1']].map(([f,t])=>`<span style="display:grid;justify-items:center;gap:6px;width:112px;text-align:center"><span style="display:block;width:72px;height:72px">${DFACE(f).replace('<svg ','<svg style="width:72px;height:72px" ')}</span>${t}</span>`).join('')}<span style="display:grid;justify-items:center;gap:6px;width:112px;text-align:center"><img alt="" src="${res('roof')}" style="width:72px;height:72px;object-fit:contain">roof 1</span></div>`;
 const scen=(k,title,blocks,id)=>({id:id||k,title,blocks});
-// a page or a row of an added box is there only while that part is on (mixOn: ui.js)
-const x=(k,b)=>Object.assign(b,{x:k}),any=l=>()=>l.split(' ').some(mixOn);
+// a page or a row of an added box is there only while that part is on (mixOn: ui.js).
+// The horror mode is on in its own game when G.dark is set (its parts are not in G.x).
+const x=(k,b)=>Object.assign(b,{x:k}),nx=(k,b)=>Object.assign(b,{nx:k});
+const darkNow=()=>typeof G!=='undefined'&&G&&UI.modal!=='start'?!!G.dark:!!(UI.setup.x&&UI.setup.x.dark);
+const boxOn=k=>k==='dark'?darkNow():mixOn(k),any=l=>()=>l.split(' ').some(boxOn),showB=b=>(!b.x||boxOn(b.x))&&(!b.nx||!boxOn(b.nx));
 const PAGES=[
  {id:'win',title:'How you win',blocks:[
   ['line','You are castaways on a wild island. Everyone wins or loses together.'],
   ['example',goal('marooned'),'Finish the goal of the scenario before the last day ends.'],
-  ['line','Keep every castaway alive. If anyone dies, you all lose. Friday is the exception.'],
+  nx('dark',['line','Keep every castaway alive. If anyone dies, you all lose. Friday is the exception.']),
+  x('dark',['line','Keep every castaway alive and sound of mind. When one of us dies or goes mad, a helper goes on in that place. Without a helper all is lost.']),
   ['line','Each scenario has its own goal. See [[marooned|Marooned]], the first one.']]},
  {id:'day',title:'Your day',blocks:[
   ['step','<b>Morning.</b> A new [[cards|event card]] comes, [[morale|morale]] counts and the camp gives food and wood.'],
@@ -136,7 +140,7 @@ const PAGES=[
   ['line','Three cards of whoever went mad join the surprise piles.']]},
  {id:'dark2',title:'Dark: helpers and guide',on:any('dark'),blocks:[
   ['line','Two helpers stand by (four with help, none in the hard game). Each helps once a day under <b>Our things</b>, for 1 of its 3 mind. After that it goes mad.'],
-  ['row',()=>XFACE('d_guide'),'The guide','Takes the place of Friday: 2 pawns with one or two castaways, else 1. When he would die, a breakdown comes and for two days he can do less.']]},
+  ['row',()=>XFACE('d_guide'),'The guide','Takes the place of Friday: 2 pawns with one or two castaways, else 1. With one castaway, when he would die, a breakdown comes and for two days he can do less. With two or more, he is dead for good.']]},
  {id:'dark3',title:'Dark: magic and cultists',on:any('dark'),blocks:[
   ['line','<b>Cultists</b> hide among the animals. Most have magic strength: only our <b>magic weapon</b> counts, and what is missing costs mind, not life.'],
   ['line','The <b>Spiral Spear</b> (1 stone, mountains) gives magic weapon +1. The <b>Stone Amulet</b> costs 1 stone, <b>White Paint</b> needs a plain. We can make them again and again.'],
@@ -317,6 +321,6 @@ const PAGES=[
 {const out=[];for(const k of SCEN_ORDER){const s=S(k);if(s.box!=='log')continue;const t=taleOf(k),parts=[[]];let n=0;for(const x of `${s.x} ${s.more||''}`.match(/[^.!?]+[.!?]+(?:[”’)]+)?/g)){const w=x.trim().split(/\s+/).length;if(n+w>70){parts.push([]);n=0}parts[parts.length-1].push(x.trim());n+=w}
   parts.forEach((p,i)=>out.push({id:k+(i||''),title:s.n+(i?', more':''),blocks:(i?[]:[['example',goal(k),`Thick Logbook, ${s.rounds} days. ${t[1]}.`]]).concat(p.length>2?[['line',p.slice(0,Math.ceil(p.length/2)).join(' ')],['line',p.slice(Math.ceil(p.length/2)).join(' ')]]:[['line',p.join(' ')]])}))}
  PAGES.splice(PAGES.findIndex(p=>p.id==='mystery'),0,...out)}
-GXR.init({key:'shipwreck-isle',title:'Rules',pages:()=>PAGES.map(p=>Object.assign({},p,{blocks:p.blocks.filter(b=>!b.x||mixOn(b.x))})),opens:'[data-open="rules"]',onClose:()=>{if(typeof G!=='undefined'&&G)schedule()},
+GXR.init({key:'shipwreck-isle',title:'Rules',pages:()=>{const l=PAGES.map(p=>Object.assign({},p,{blocks:p.blocks.filter(showB)})),own=p=>darkNow()&&/^dark\d*$/.test(p.id);return l.filter(own).concat(l.filter(p=>!own(p)))},opens:'[data-open="rules"]',onClose:()=>{if(typeof G!=='undefined'&&G)schedule()},
   colors:{paper:'#fffaf0',ink:'#43342a',soft:'#6a5748',line:'#d9c6a5',head:'#43342a',headInk:'#fffaf0',go:'#a83c28',goInk:'#ffffff'}});
 })();
