@@ -118,7 +118,7 @@ function cell(x,y){return Math.min(49,Math.max(0,Math.floor(y*50/100)))*50+Math.
 // the flag pictures (set da, be): the betting table lies on field with its disc clear of roads and towns; follower spots, trees and
 // houses keep 15 from it; the hall tile has its hall, a town all round and the follower spot at [22,78]; the lily is on the flag tiles
 {const old=[];X.TT.forEach((d,t)=>{if(d.set==='da'||d.set==='be'||d.set==='fm'||d.set==='r3')return;old.push(JSON.stringify(X.buildGeo(t).spots)+X.tileSVG(t))});
-  const h=crypto.createHash('md5').update(old.join('\n')).digest('hex');check(h==='e4b31e7d78ee37ee24da80075913d191',`non-flag tiles changed: md5 ${h}`);}
+  const h=crypto.createHash('md5').update(old.join('\n')).digest('hex');check(h==='36ff749500992cd644be8e43e9b4eecf',`non-flag tiles changed: md5 ${h}`);}
 X.TT.forEach((d,t)=>{if(d.set!=='be')return;
   const g=X.buildGeo(t),svg=X.tileSVG(t);const b=g.bet;
   check(!!b&&svg.includes('class="bet"'),`${d.id} has no betting table`);if(!b)return;

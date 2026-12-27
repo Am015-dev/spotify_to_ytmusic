@@ -186,7 +186,7 @@ function aiPlan(s,lvIn){const lv=lvIn||lvOf(s),t0=G.cur.t;const places=legalPlac
     let wb=0;if(G.wyr&&TT[t].lady!=null){const g=pr.groups[pr.segGroup[TT[t].lady]];if(g){const sh=shares(g.figs);if(!sh[s]&&Object.keys(sh).length)wb+=.6*worth(descGroup(g,pr,lv,virt),lv)}}
     if(G.kr)for(const g of pr.groups){if(!g.done)continue;if((g.ty==='C'&&g.tiles>G.kr.cs)||(g.ty==='R'&&g.tiles>G.kr.os))wb+=Math.min(6,1+tilesLeft()/10)}
                        const rb=roseGain(q,t),gb=goldGain(pr,virt,s,lv);
-                       const tot=pv.v+bonus+wb+bfv+vb+cr+rb+gb+ghGain(q,t,s)+mkGain(q,lv)+wineGain(q,s,lv)-(q.br?3:0);const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
+                       const tot=pv.v+bonus+wb+bfv+vb+cr+rb+gb+ghGain(q,t,s)+mkGain(q,lv)+vilGain(key(q.x,q.y))+wineGain(q,s,lv)-(q.br?3:0);const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
   if(lv==='hard'&&all.length>1&&tilesLeft()>1)best=lookAhead(s,all)||best;
   if(lv==='easy'&&all.length){// mostly random, nudged toward points
     // a beatable first rival: mostly a random spot, one claim now and then, never a farmer; bridge spots only when no other spot exists
@@ -249,7 +249,7 @@ function backBest(s,lv){if(lv==='easy'||!G.ex.fe||tilesLeft()<=0)return null;con
   if(bw<1.5&&tilesLeft()>4*G.np)v+=1.5-bw;
   return v>0?{m:best,v}:null}
 // figure acts the code below knows (by name, or handled elsewhere: esc by escMove, bridge by the place step); any other act is judged by simBest
-const KNOWN_ACTS=['fig','skip','abb','barn','bridge','esc','back','lady','gate','spr','acro','pyr','tower','top'];
+const KNOWN_ACTS=['fig','skip','abb','barn','bridge','esc','back','lady','gate','spr','acro','pyr','tower','top','toll'];
 // the worth of the position G for seat s: each seat's score, plus for every open feature with a figure of p whose shares include p its worth (normal level) times the chance (1 for priories and fields), plus 0.5 per follower in supply (at most 4); s minus the best rival
 function posVal(s){const V={};for(const q of G.pl)V[q.i]=q.score;
   if(G.ex.go)for(const q of G.pl)V[q.i]+=goldPts(q.bars);
@@ -280,6 +280,7 @@ function extraFig(s,lv){const cache={};let best=null;
     else if(m.act==='spr'&&m.ac!=null){v=1}   // the sprite to a stack: worth 1
     else if(m.act==='spr'){const sv=q=>{const d=descRoot(find(q.s),lv);return 1.2*Math.min(4,tilesLeft()/G.np)*.7+3*((d.ty==='M'||d.ty==='F')?.5:d.p)};v=sv(m);
       const cur=G.spr&&G.spr.id&&G.figs.find(q=>q.p===s&&q.s+q.k+q.p===G.spr.id);if(cur)v-=sv(cur)}   // already with me: only the gain counts
+    else if(m.act==='toll'){const at=G.toll.at[s];v=tollVal(m.k)-(at?tollVal(at)+.6:0)-(lv==='easy'?1.2:.4)}
     else if(m.act==='back'){const b=backBest(s,lv);if(!b||b.m.s!==m.s||b.m.k!==m.k)continue;v=b.v}
     else if(m.act==='acro'){v=acroVal(m.k,s,lv);if(v<=0)continue}
     else if(m.act==='pyr'){v=pyrVal(m.k,s);if(v<=3)continue}
@@ -328,7 +329,7 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;if(G.co)return ai
   if(G.step==='cap')return aiCap(s);
   if(G.step==='fig'){const ok=AIPLAN&&AIPLAN.turn===G.turn&&AIPLAN.p===s&&!(G.ex.ph&&G.cur.ph)&&isLegal(AIPLAN.plan.fig,s);
     if(G.ex.sg||G.ex.sk){const es=escMove(s,lvOf(s));if(es)return es}   // the escape comes before the figure; the step stays 'fig'
-    if(G.wyr||G.tow||G.ex.ab||G.ex.hi||G.ex.ci||G.ex.fe||G.ex.ph||figMoves(s).some(m=>!KNOWN_ACTS.includes(m.act))){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;
+    if(G.wyr||G.tow||G.toll||G.ex.ab||G.ex.hi||G.ex.ci||G.ex.fe||G.ex.ph||figMoves(s).some(m=>!KNOWN_ACTS.includes(m.act))){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;
       // easy: an acrobat or pyramid only when no other figure is chosen, one time in three
       const ciE=e&&(e.m.act==='acro'||e.m.act==='pyr'||(e.m.act==='gate'&&e.m.ac!=null));
       if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||(ciE?!(ok&&AIPLAN.plan.figOpt)&&rnd(3)===0:rnd(3)===0)))return e.m}
@@ -369,7 +370,7 @@ function bestFigNow(s,lvIn){const lv=lvIn||lvOf(s);const T=G.tiles[G.cur.k];let 
   // first step: the shadow only when no other follower is in supply (see phFirstOk)
   for(const m of figMoves(s)){if(m.act!=='fig'||(m.k==='ph'&&!(G.ex.ph&&!ph2&&phFirstOk(s))))continue;const r=find(T.s0+m.l);const v=figValue(m.k==='ph'?'f':m.k,descRoot(r,lv),figsIn(r),s,lv);if(v>bv){bv=v;best=m}}
   if(ph2){for(const m of figMoves(s)){if(m.act!=='fig'||m.k!=='ph')continue;const r=find(T.s0+m.l);const v=figValue('ph',descRoot(r,lv),figsIn(r),s,lv);if(v>.8&&v>bv&&(lv!=='easy'||rnd(2)===0)){bv=v;best=m}}}
-  if(G.wyr||G.tow||G.ex.ab||G.ex.fe){const e=extraFig(s,lv);if(e&&e.v>Math.max(bv,.8)&&(lv!=='easy'||rnd(3)===0))best=e.m}
+  if(G.wyr||G.tow||G.toll||G.ex.ab||G.ex.fe){const e=extraFig(s,lv);if(e&&e.v>Math.max(bv,.8)&&(lv!=='easy'||rnd(3)===0))best=e.m}
   return best.act==='skip'?abbotHome(s)||best:best}
 // ---------- the abbey box: the abbey, the cart (the granary is in extraFig) ----------
 // gain of laying the abbey into hole (x,y) for seat s: a road or town it closes (its last open edge) pays me or costs me when a rival leads alone; a priory it surrounds frees its monk; my own monk may stand on the abbey

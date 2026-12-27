@@ -62,9 +62,10 @@ function figMoves(pi){if(G.co)return coFigMoves(pi);const c=G.cur,p=P(pi),T=G.ti
   // the festival (switch fe): every own figure on the map but a granary may be sent home; that is the figure of the turn (see doBack)
   if(TT[T.t].fes)for(const f of G.figs)if(f.p===pi&&f.k!=='brn')o.push({act:'back',s:f.s,k:f.k});
   if(G.ex.ri)riMoves(pi,T,o);
+  if(G.toll&&!c.figPlaced)for(const k of G.order)if(!G.toll.at.includes(k)&&crossing(G.tiles[k].t))o.push({act:'toll',k});
   return o}
 // a besieged town may be left when a priory, shrine or abbey stands on one of the eight squares round one of its siege tiles
-function escOpen(r){const F=G.fd[r];for(const k of F.tiles){const T=G.tiles[k];if(!TT[T.t].siege)continue;const [x,y]=unkey(k);
+function escOpen(r){const F=G.fd[r];for(const k of F.tiles){const T=G.tiles[k];if(!TT[T.t].siege&&!G.ex.cz)continue;const [x,y]=unkey(k);   // switch cz: any tile of the besieged town will do
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const N=G.tiles[key(x+dx,y+dy)];if(N&&hasM(N.t))return true}}
   return false}
 // the escape: the follower goes home without points; the step stays 'fig' (no figure of the turn)
@@ -449,7 +450,7 @@ function buildKeep(r,p){const c=G.cur,F=G.fd[r],o=P(p);o.kee--;
   lg(`${o.nm} turns the small town into a keep.`,'good');fx('keep',{p,ks})}
 // merchants: whoever closes a town takes its goods
 function takeGoods(F,who){if(F.ty==='C'&&G.ex.tb){const got=GOODS.filter(g=>F.gd[g]);if(got.length){const p=P(who);for(const g of GOODS)p.goods[g]+=F.gd[g];lg(`${p.nm} finished it and takes ${got.map(g=>F.gd[g]+' '+g).join(', ')}.`,'good');fx('goods',who)}}}
-function endTurn(){const c=G.cur;if(G.bets&&betTurn())return;if(G.ex.sl&&c.k&&TT[G.tiles[c.k].t].fair&&!c.fairD){c.fairD=1;fairStart(c.k,c.p);return}G.step=null;if(G.tea)teaAfter(c);
+function endTurn(){const c=G.cur;if(G.bets&&betTurn())return;if(G.ex.sl&&c.k&&TT[G.tiles[c.k].t].fair&&!c.fairD){c.fairD=1;fairStart(c.k,c.p);return}G.step=null;if(G.toll)tollTurn(c);if(G.tea)teaAfter(c);
   if(G.ex.go)goldShare(c);
   // the circus: the tent's value is shown and scored, then the tent moves to the circus tile just laid (after the features, keeps and carts)
   if(c.circ!=null){const k=c.circ;c.circ=null;scoreCircus();moveTent(k)}

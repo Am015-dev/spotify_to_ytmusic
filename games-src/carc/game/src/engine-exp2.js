@@ -37,10 +37,13 @@ function completeNow(r){const F=G.fd[r];lookDo(F,r);F.done=1;const fs=figsIn(r),
   if(G.mag&&(F.ty==='C'||F.ty==='R')&&magOn(r).length){const on=magOn(r);if(win.length)pts=magPts(pts,F,on);lg(`The ${on.map(w=>MAGN[w]).join(' and ')} leaves the ${FEAT[F.ty]}.`);magLeave(r)}
   // little buildings: the buildings on the feature's tiles add to a feature that pays (see houseKeys)
   if(G.ex.lb&&pts>0&&win.length)pts+=houseSum(houseKeys(F));
+  if(G.ex.vil===3&&F.ty==='R'&&win.length){const v=vilRoad(F);if(v){pts+=2*v;lg(`${v} open village${v>1?'s':''} beside the road: +${2*v}.`,'good')}}
   const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]=(G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]||0)+1;
   const what=F.ty==='C'?`town of ${units(F).length} tile${units(F).length>1?'s':''}${F.pen?` and ${F.pen} banner${F.pen>1?'s':''}`:''}${F.cat?' with a basilica':''}`:F.ty==='R'?`road of ${units(F).length} tile${units(F).length>1?'s':''}${F.inn?' with a tavern':''}`:G.gh&&ghPlace(F)?{yard:'graveyard',crag:'old castle'}[ghPlace(F)]:FEAT[F.ty];
   for(const w of win)pay(w,ghCut(w,pts,fs),cat,'complete');
   if(G.gh&&ghPlace(F)==='yard')for(const w of win)ghGuard(w);
+  if(G.toll&&F.ty==='R')tollPay(F,r,c);
+  if(G.arc&&F.ty==='C')arcTown(F,fs);
   if(G.tea&&win.length)teaPay(pts,r,c);   // before any new teacher (teaAfter, at the end of the turn)
   // the gold switch: a town, road or priory with a winner shares the bars on its tiles (its 3x3 for a priory); see goldShare
   if(G.ex.go&&win.length&&(F.ty==='C'||F.ty==='R'||F.ty==='M'||F.ty==='G'))(c.gl=c.gl||[]).push({ks:F.ty==='C'||F.ty==='R'?F.tiles.slice():ciNine(key(F.x,F.y)),win:win.slice()});
@@ -306,7 +309,7 @@ function doCapstay(){if(G.step==='capout'){const p=G.cur.coq[0].p;G.cur.coq.shif
 // The field segments round it are joined by hand (WHEEL_FIELDS). G.whl.at is the sector of the hog; the sectors run clockwise from 0 (luck).
 function wheelLay(){for(let x=0;x<4;x++)for(let y=0;y<4;y++)place(TT.findIndex(t=>t.id==='WB_'+x+y),0,x,y);
   const C=G.tiles[key(1,1)],r=find(C.s0+TSEG[C.t].findIndex(s=>s.ty==='C'));G.fd[r].done=1;G.fd[r].whb=1;
-  for(const L of WHEEL_FIELDS){const [a,...rest]=L.map(([id,h])=>{const N=G.tiles[key(+id[3],+id[4])];return N.s0+HALFSEG[N.t][h]});for(const b of rest)merge(a,b)}}
+  for(const L of WHEEL_FIELDS){const [a,...rest]=L.map(([id,h])=>{const N=G.tiles[key(+id[3],+id[4])];return N.s0+(h==null?TSEG[N.t].findIndex(s=>s.ty==='F'):HALFSEG[N.t][h])});for(const b of rest)merge(a,b)}}
 // the points of seat s when the hog stops on sector at (the active seat p): luck 3, tax, famine, storm, inquisition; plague is for part 2
 function wheelPts(s,at,p){
   if(at===0)return s===p?3:0;
@@ -402,26 +405,25 @@ function fairEnd(){const F=G.fair,R=F.res;let win=[];
   fx('fairend',{k:F.k,win});G.fair=null;G.step=null;endTurn()}
 
 // ---------- the market city (switch fm) ----------
-// the eight tiles FM_xy lie at x 0..3, y 0..1; their closed town is one town done at once (no points, a finished town for the fields; see cpLay).
-// The fields round it are joined by hand (FM_FIELDS). G.mkt.q[quarter] lists the figures {p,k} there (not on the map); they stay to the end.
+// four double tiles, each a town square (d) and the road that leads to it (a), lie like the sails of a mill round one point: the town in the middle is closed and done at once (no points,
+// a finished town for the fields). The field behind each road joins the field before the next one by hand (fmLay). G.mkt.q[quarter] lists the figures {p,k} there (not on the map); they stay to the end.
 // Four roads leave the city (MKT_ROADS). A finished road linked to one of them (mktLinked) is offered to each seat that would score it (mktDue):
 // the seat may send one of its followers to a quarter it has none in, and then gets nothing for that road.
 const MKTQ=['wagon','mint','binder','tanner'];
-const MKT_ROADS=['1,0','3,0','2,1','0,1'];
-const FM_FIELDS=[[['1,0',1],['2,0',0],['3,0',0]],[['3,0',3],['3,1',2],['2,1',4]],[['2,1',5],['1,1',4],['0,1',4]],[['0,1',7],['0,0',6],['1,0',0]]];
-function fmLay(){for(let x=0;x<4;x++)for(let y=0;y<2;y++)place(TT.findIndex(t=>t.id==='FM_'+x+y),0,x,y);
+const MKT_SQ={t:['1,2','0,2',0],w:['1,1','1,0',1],m:['2,1','3,1',2],b:['2,2','2,3',3]};   // quarter: its town square, its road square, the turn
+const MKT_ROADS=Object.values(MKT_SQ).map(q=>q[0]);
+function fmLay(){for(const q in MKT_SQ){const [d,a,r]=MKT_SQ[q],at=(id,k)=>place(TT.findIndex(t=>t.id===id),r,...unkey(k));at('FM_'+q+'d',d);at('FM_'+q+'a',a)}
   const fld=(k,h)=>{const N=G.tiles[k];return N.s0+HALFSEG[N.t][h]};
-  for(const L of FM_FIELDS){const [a,...rest]=L.map(([k,h])=>fld(k,h));for(const b of rest)merge(a,b)}
+  MKT_ROADS.forEach((k,i)=>merge(fld(k,7),fld(MKT_ROADS[(i+1)%4],4)));
   const C=G.tiles[key(1,1)],r=find(C.s0+TSEG[C.t].findIndex(s=>s.ty==='C'));G.fd[r].done=1}
 // the roots of the four roads that leave the city
 function mktRoadRoots(){return MKT_ROADS.map(k=>{const T=G.tiles[k];return find(T.s0+segsOf(T.t).findIndex(s=>s.ty==='R'))})}
-// a road is linked if it is one of the four, or reaches one of them: from a road to every other road on a tile where the roads meet (3 or more road ends, or a hub)
+// a road is linked if it is one of the four, or reaches one of them over crossroads (see crossing)
 function mktLinked(root){const F=G.fd[root];if(!F||F.ty!=='R')return false;const goal=new Set(mktRoadRoots());
   const seen=new Set([root]),todo=[root];
   while(todo.length){const r=todo.pop();if(goal.has(r))return true;
     for(const k of G.fd[r].tiles){const T=G.tiles[k],S=segsOf(T.t);
-      const ends=S.filter(s=>s.ty==='R'&&s.e.length===1).length;
-      if(!(ends>=3||buildGeo(T.t).hubs.length>0))continue;
+      if(!crossing(T.t))continue;
       S.forEach((s,j)=>{if(s.ty!=='R')return;const q=find(T.s0+j);if(!seen.has(q)){seen.add(q);todo.push(q)}})}}
   return false}
 // after the capital's questions, before the scoring: each seat that will score a linked road (the majority) is asked, in turn order from the mover
@@ -434,7 +436,7 @@ function mktDue(c){if(!G.mkt||c.mkDone)return false;c.mkDone=1;
   if(!c.mq.length){c.mq=null;return false}
   G.step='mkt';lg('The market city: the seats that score a road it leads to may send a follower to a quarter.','big');return true}
 // the winners of road r for completeNow: the majority taken before any send, without the seats that sent
-function mktWin(r,w){const c=G.cur;if(!c||!c.mkW||!c.mkW[r])return w;return c.mkW[r].filter(p=>!c.mkS.some(q=>q.r===r&&q.p===p))}
+function mktWin(r,w){const c=G.cur;if(!c||!c.mkW||!c.mkW[r])return w;return c.mkW[r].filter(p=>!c.mkS.some(q=>q.r===r&&q.p===p)||figsIn(r).some(f=>f.p===p&&isFol(f.k)))}   // another follower of the seat still on the road scores it
 // step mkt: the seat asked (mq[0]) sends one of its followers on the road to a quarter it has none in, or says mktno
 function mktMoves(){const e=G.cur.mq[0],o=[];const ks=[...new Set(figsIn(e.r).filter(f=>f.p===e.p&&isFol(f.k)).map(f=>f.k))];
   for(const q of MKTQ)if(!G.mkt.q[q].some(f=>f.p===e.p))for(const k of ks)o.push({act:'mkt',q,k});
@@ -442,7 +444,7 @@ function mktMoves(){const e=G.cur.mq[0],o=[];const ks=[...new Set(figsIn(e.r).fi
 function mktNext(){const c=G.cur;c.mq.shift();if(c.mq.length)return;c.mq=null;G.step=null;scoreDone()}
 function doMkt(m){const c=G.cur,e=c.mq[0],p=e.p;const i=G.figs.findIndex(f=>f.p===p&&f.k===m.k&&isFol(f.k)&&find(f.s)===e.r);const f=G.figs[i];
   sprGone(f);G.figs.splice(i,1);G.mkt.q[m.q].push({p,k:m.k});c.mkS.push({r:e.r,p});
-  lg(`${P(p).nm}’s ${FIGN[m.k]} goes to the ${m.q} of the market city; ${P(p).nm} scores nothing for the road.`,'good');fx('mkt',{p,q:m.q,k:m.k});mktNext()}
+  lg(`${P(p).nm}’s ${FIGN[m.k]} goes to the ${m.q} of the market city${figsIn(e.r).some(q=>q.p===p&&isFol(q.k))?'. The other one scores the road':`; ${P(p).nm} scores nothing for the road`}.`,'good');fx('mkt',{p,q:m.q,k:m.k});mktNext()}
 function doMktno(){const p=G.cur.mq[0].p;lg(`${P(p).nm} scores the road.`);mktNext()}
 // the quarters' points, when a road, town or priory is finished (not in the final scoring): wagon, mint, binder
 function mktPaid(F,r,pts,win,fs){if(!G.mkt)return;const has=(q,p)=>G.mkt.q[q].some(f=>f.p===p);

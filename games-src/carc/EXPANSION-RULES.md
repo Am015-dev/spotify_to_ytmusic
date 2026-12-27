@@ -223,7 +223,7 @@ Pieces: Outbreak tiles: 6; Outbreak markers: 6; Flea markers: 18.
 ## x20: The arcade (single tile) (2010)
 Pieces: Land tile: 1.
 
-- [adds, LIST, not public] Final scoring: Placer picks one of two uses of the tile; one gives a follower owner of the finished town a bonus at game end (only partly given in the compilation; unofficial set)
+- [adds, LIST] The placer picks one of two uses, content/x20.json (switch px)
 
 ## x21: Jubilee festival (2011)
 Pieces: Land tiles: 10.
@@ -398,7 +398,7 @@ Pieces: Land tiles: 20; of these: circus tiles: 12; of these: acrobat tiles: 8; 
 - [combination, LIST] With x17: Keep figures score if part of the keep is in the 3x3; a stack does not pay a keep; bridges as in x17
 
 ## x42: Fair-city markets (2017)
-Pieces: Double-size tiles: 4 (we lay them as 8 squares, 4 by 2; the outer faces are ours).
+Pieces: Double-size tiles: 4 (we lay them as 8 squares round one point, as printed).
 Sources: a detailed review with all four quarters, and a general encyclopedia that names the same bonuses.
 
 - [replaces] Start: The four double tiles form a closed town that starts the map; it counts as a finished town for fields
@@ -406,7 +406,7 @@ Sources: a detailed review with all four quarters, and a general encyclopedia th
 - [adds] Wagon makers: 1 more for each tile of every finished road the seat scores
 - [adds] Mint: 3 for each banner of a finished town in which the seat has a follower, majority or not
 - [adds] Book binders: 4 for every finished priory, whoever owns it
-- [adds] Tanners: at the end 2 for each farm building in fields with the majority. Our tiles have no farm buildings: we count the finished towns beside the field (ours)
+- [adds] Tanners: at the end 2 for each farm building in fields with the majority.
 
 ## x43: Orchards (2018)
 Pieces: Tree tiles: 6; Fruit tokens (values 5,4,3,2 for each of 6 fruits): 24.
@@ -419,7 +419,7 @@ Pieces: Tree tiles: 6; Fruit tokens (values 5,4,3,2 for each of 6 fruits): 24.
 ## x44: Toll houses (2019)
 Pieces: Land tiles: 10; Toll tokens: 6.
 
-- [adds, LIST, not public] Road: a toll token goes on, or moves to, a crossing instead of a follower; it multiplies by 1 or 2 and turns over after each use. What it counts are small pictures beside the road and travellers on the new tiles; neither the pictures nor the full text are public, so it is not built
+- [adds, LIST, not public] Road: a toll token goes on, or moves to, a crossing instead of a follower; it multiplies by 1 or 2 and turns over after each use. What it counts are small pictures beside the road and travellers on the new tiles; (pictures at the road + 3 a group of travellers) x rate; a toll with travellers turns the house; at the end open roads pay 1 each. Switch tl, content/x44.json
 
 ## x45: Country maps (2019)
 Pieces: Map sheets (sold singly, ten found): all ten are in (switch mp, picker ex.map 1 to 10); Map markers: 30 (switch mk). Test map-test.js, facts content/x45.json.
@@ -431,7 +431,8 @@ Pieces: Map sheets (sold singly, ten found): all ten are in (switch mp, picker e
 - [adds, BOOK] Ferry line (second sheet): joins two squares over the sea, one tile of the road, its banners pay
 - [adds, BOOK] Markers: 1 or 2 points at once. First sheet: 4 points make a follower count as two. Second: a follower on the isle for one more turn a round, three of one value or of three colours bring all back. Third: 2 of one colour are a wine, one sold a turn, 9 in its village, 5 at a border link
 - [adds, BOOK] Markers, sheets four to ten: content/x45.json has each rule. Four: open tiles on islands for a marker. Five: a marker goes out again and pays double. Six and seven: hidden tiles, 2 points or 2 lost. Eight: colours and sights for finished roads. Nine: as the first. Ten: secret markers traded on cart squares
-- Not built: the optional village rules, sheets six and seven as one big map
+- [adds, BOOK] Village rules (ex.vil), one of three: one more tile at once; 2 points; a finished road 2 for each open village beside it
+- [replaces, BOOK] Sheets six and seven together (ex.map 11): the half squares join to one more column; four starts, 30 hidden tiles, 30 markers, every tile twice
 
 ## x46: Peasant risings (2020)
 Pieces: Land tiles: 12; of these: town sign: 5; of these: road sign: 4; of these: monastery sign: 3.

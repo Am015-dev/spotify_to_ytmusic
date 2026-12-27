@@ -1,8 +1,8 @@
 // ---------- Rampart & Vine engine, the added boxes, part three (loaded after engine-exp2.js): the map markers (switch mk) and the game together against the fog (switch co) ----------
 // x3Moves and doX3 serve every step of this file
-function x3Moves(s){if(G.step==='mkup')return mkupMoves(s).concat([{act:'mkup',no:1}]);if(G.step==='wine')return wineMoves(s).concat([{act:'wine',no:1}]);if(G.step==='isle')return [{act:'isle',go:1},{act:'isle',go:0}];
+function x3Moves(s){if(G.step==='arc')return arcMoves(s);if(G.step==='arcr')return arcrMoves(s);if(G.step==='mkup')return mkupMoves(s).concat([{act:'mkup',no:1}]);if(G.step==='wine')return wineMoves(s).concat([{act:'wine',no:1}]);if(G.step==='isle')return [{act:'isle',go:1},{act:'isle',go:0}];
   if(G.step==='isl')return islMoves(s).concat([{act:'isl',no:1}]);if(G.step==='treat')return treatMoves();if(G.step==='peek')return peekMoves();if(G.step==='flip')return flipMoves();if(G.step==='norse')return norseMoves().concat([{act:'norse',no:1}]);if(G.step==='trade')return tradeMoves(s).concat([{act:'trade',no:1}]);return G.co?coMoves():[]}
-function doX3(m){if(m.act==='mkup')doMkup(m);else if(m.act==='wine')doWine(m);else if(m.act==='isle')doIsle(m);else if(m.act==='isl')doIsl(m);else if(m.act==='treat')doTreat(m);else if(m.act==='peek')doPeek(m);else if(m.act==='flip'){doFlipTo(m.r);preFig()}else if(m.act==='norse')doNorse(m);else if(m.act==='trade')doTrade(m);else if(G.co)coDo(m)}
+function doX3(m){if(m.act==='arc'){doArc(m);return}if(m.act==='arcr'){doArcr(m);return}if(m.act==='toll'){doToll(m);return}if(m.act==='mkup')doMkup(m);else if(m.act==='wine')doWine(m);else if(m.act==='isle')doIsle(m);else if(m.act==='isl')doIsl(m);else if(m.act==='treat')doTreat(m);else if(m.act==='peek')doPeek(m);else if(m.act==='flip'){doFlipTo(m.r);preFig()}else if(m.act==='norse')doNorse(m);else if(m.act==='trade')doTrade(m);else if(G.co)coDo(m)}
 // ---------- map markers (switch mk) ----------
 // Thirty round markers, ten each in three colours (MKV: six worth 1, four worth 2). G.mk.on maps a square to its marker [colour,value]; p.mks holds the ones a seat has taken.
 // The first sheet: they lie face down anywhere, and 4 points of them make a follower count as two (f.up) until he comes home.
@@ -98,7 +98,7 @@ const canTrade=()=>mkRule()==='cart'&&!G.cur.mkD&&!G.cur.figPlaced&&tradeMoves(G
 function tradeAsk(){if(!canTrade())return false;G.cur.mkD=1;G.step='trade';return true}
 function doTrade(m){const c=G.cur,p=P(c.p);if(!m.no){for(const i of cartFit(c.p,m.k).slice(0,m.n)){const [a,v]=cartSpace(m.k,i);G.mk.sq[m.k][i]=p.mks.splice(p.mks.findIndex(q=>q[0]===a&&q[1]===v),1)[0]}mkPay(c.p,CARTPT[m.n],m.k,'cart',`trades ${mkSay(m.n,'marker')}: ${mkSay(CARTPT[m.n])}.`)}finishTurn()}
 // ---------- the computer ----------
-function aiX3(s,lv){const mm=G.mk&&aiMk(s,lv);if(mm)return mm;
+function aiX3(s,lv){if(G.step==='arc'||G.step==='arcr')return aiArc(s,lv);const mm=G.mk&&aiMk(s,lv);if(mm)return mm;
   if(G.step==='isle')return {act:'isle',go:(tilesLeft()<G.np*3?P(s).sup.f>1:P(s).sup.f>4&&P(s).isl<(lv==='easy'?1:3))?1:0};
   if(G.step==='wine'){const ms=wineMoves(s);return ms.find(m=>m.w===9)||ms.sort((a,b)=>P(s).mks.filter(q=>q[0]===b.c).length-P(s).mks.filter(q=>q[0]===a.c).length)[0]}
   if(G.step==='mkup'){let best=null,bv=lv==='easy'?1:tilesLeft()<G.np*3?.1:.9;
@@ -257,3 +257,60 @@ function coPlan(s,lv){const t=G.cur.t,d=TT[t],left=coLeft(),gw=COK.g0+COK.g1/(1+
 // which of the own colours goes down: the one with most followers left; in level 6 first a colour whose marker is behind
 const coCol=own=>own.slice().sort((a,b)=>(G.co.m?(a<3?G.co.m[a]:99)-(b<3?G.co.m[b]:99):0)||P(b).sup.f-P(a).sup.f)[0];
 function coBestFig(s){let best={act:'skip'},bv=.4;for(const m of coFigMoves(s)){if(m.act==='skip'||m.c!=null&&m.c!==coCol(coOwn(s).filter(c=>P(c).sup.f>0)))continue;const e=descOf(find(G.tiles[G.cur.k].s0+m.l)),v=coPot(e);if(v>bv){bv=v;best=m}}return best}
+
+// ---------- small pictures on the tiles (switches tl and fm): farm buildings, road rogues, herb gardens (ILLS) ----------
+// the copies of a tile carry different pictures: G.ill[id] holds what is still to come, G.im[key] what lies on a square
+function illInit(){G.ill={};G.im={};for(const id in ILLS){const t=TT.findIndex(d=>d.id===id),d=TT[t];if(d.c&&!(['base','river'].includes(d.set)||G.ex[d.set]))continue;const l=ILLS[id].split('|');G.ill[id]=l.length>1?shuffle(l.concat(G.ex.mp?l:[])):l}}
+const illId=t=>TT[TT[t].base0!=null?TT[t].base0:t].id;
+function illLay(k,t){const l=G.ill[illId(t)];if(!l)return;const v=l.length>1?l.shift():l[0];if(v)G.im[k]=v}
+const illMarks=v=>(v||'').split('+').filter(Boolean).map(q=>{const [a,h]=q.split('.');return {k:a[0],s:[...a.slice(1)].map(Number),h:h==null?null:+h}});
+// the farm buildings in the field r; a building without a named field belongs to the only field of its tile
+function illFarms(F,r){let n=0;for(const k of F.tiles){const T=G.tiles[k];for(const q of illMarks(G.im&&G.im[k])){if(q.k!=='f')continue;
+  const s=q.h!=null?HALFSEG[T.t][q.h]:TSEG[T.t].findIndex(z=>z.ty==='F');if(s>=0&&find(T.s0+s)===r)n++}}return n}
+// a crossroads: two or more roads end at a place on the tile that is no town, priory, tower, lake, tunnel or field sign
+const CROSS={};
+function crossing(t){if(CROSS[t]!=null)return CROSS[t];const d=TT[t];return CROSS[t]=!d.mon&&!d.lake&&d.base==null&&d.tun==null&&!d.school&&!d.sign&&!d.pair&&!d.half&&!d.stub&&!d.mpc&&(n=>n>2||n>1&&(d.id==='FE_CRCR'||buildGeo(t).hubs.length>0))(d.R.filter(q=>q.e.length===1).length)}
+// ---------- toll houses (switch tl) ----------
+// Instead of a follower a seat puts or moves its toll house to a free crossroads. When a road at it is finished: (pictures at the road + 3 for each group of travellers) times the rate, 1 or 2.
+// A house that counted travellers turns to its other rate at the end of the turn. At the end of the game open roads pay 1 for each picture and group, without the rate.
+function doToll(m){const c=G.cur,p=P(c.p),old=G.toll.at[c.p];G.toll.at[c.p]=m.k;c.figPlaced={k:'toll',toll:m.k};lg(`${p.nm} ${old?'moves the':'puts a'} toll house to “${TT[G.tiles[m.k].t].n}”.`,'good');fx('toll',{p:c.p,k:m.k});finishTurn()}
+function tollRoad(r){const z={n:0,t:0};for(const k of G.fd[r].tiles){const T=G.tiles[k],on=l=>l.some(s=>{const i=SIDESEG[T.t][s];return i>=0&&TSEG[T.t][i].ty==='R'&&find(T.s0+i)===r});
+  if(TT[T.t].trv&&on(TT[T.t].trv))z.t++;for(const q of illMarks(G.im[k]))if(on(q.s))z.n++}return z}
+const tollEnds=k=>{const T=G.tiles[k];return [...new Set(TSEG[T.t].map((s,i)=>s.ty==='R'&&s.e.length===1?find(T.s0+i):-1).filter(r=>r>=0))]};
+function tollPay(F,r,c){let z=null;G.toll.at.forEach((k,p)=>{if(!k||!tollEnds(k).includes(r))return;z=z||tollRoad(r);const rate=G.toll.rate[p],pts=(z.n+3*z.t)*rate;if(!pts)return;
+  pay(p,pts,'extra','toll');lg(`${P(p).nm}’s toll house takes ${pts}: ${z.n} picture${z.n===1?'':'s'}, ${z.t} group${z.t===1?'':'s'} of travellers, rate ${rate}.`,'good');fx('score',{r:-1,pts,win:[p],by:c.p,fs:[],extra:'toll',k});if(z.t&&!(c.tlf=c.tlf||[]).includes(p))c.tlf.push(p)})}
+function tollTurn(c){for(const p of c.tlf||[]){G.toll.rate[p]=3-G.toll.rate[p];lg(`${P(p).nm}’s toll house turns to rate ${G.toll.rate[p]}.`)}c.tlf=null}
+function tollEnd(){const o=[];G.toll.at.forEach((k,p)=>{if(k)for(const r of tollEnds(k)){if(G.fd[r].done)continue;const z=tollRoad(r),pts=z.n+z.t;if(pts)o.push({ty:'TL',r:-1,pts,win:[p],k:'toll',at:k})}});return o}
+// what a toll house at k may still bring: half of what lies at its roads now, and a little for each open road
+function tollVal(k){const o=Math.min(1,tilesLeft()/(G.np*6));return tollEnds(k).reduce((a,r)=>{if(G.fd[r].done)return a;const z=tollRoad(r);return a+(z.n+3*z.t)*.8+1.1*o},0)}
+// ---------- the city festival at the end of the game (switch da) ----------
+function festEnd(){const o=[];for(const k of G.order){const T=G.tiles[k],d=TT[T.t];if(d.hall){const r=find(T.s0);if(!G.fd[r].done){const win=majority(figsIn(r));if(win.length)o.push({ty:'DA',r,pts:3,win,k:'hall'})}}
+  if(d.lily){const r=find(T.s0+TSEG[T.t].findIndex(s=>s.ty==='M'));if(G.fd[r].done)continue;const near=ciNine(k),n={};for(const f of G.figs)if(isFol(f.k)&&near.includes(G.sk[f.s]))n[f.p]=(n[f.p]||0)+1;
+    const top=Math.max(0,...Object.values(n));if(top)o.push({ty:'DA',r,pts:3,win:Object.keys(n).map(Number).filter(p=>n[p]===top),k:'lily'})}}return o}
+// ---------- the arcade (switch px) ----------
+// Whoever lays the tile picks one of two uses. swap: one own follower on the map changes places with a rival's; the rival may refuse by giving one follower of his out of the game.
+// bonus: when the arcade's town is finished, every seat with a follower in it counts its open towns as finished at the end of the game (G.arc.el).
+const arcFols=()=>{const seen=new Set();return G.figs.filter(f=>{const id=f.s+f.k+f.p;if(!isFol(f.k)||f.ab||seen.has(id))return false;seen.add(id);return true})};
+const arcFits=(k,r)=>{const ty=G.fd[r].ty;return k==='may'?ty==='C':k==='abb'?ty==='G'||ty==='M':k==='car'?ty!=='F'&&ty!=='G':ty!=='G'};
+function arcMoves(s){const L=arcFols(),o=[{act:'arc',do:'bonus'},{act:'arc',do:'no'}];for(const a of L)if(a.p===s)for(const b of L){if(b.p===s)continue;const ra=find(a.s),rb=find(b.s);if(ra!==rb&&arcFits(a.k,rb)&&arcFits(b.k,ra))o.push({act:'arc',do:'swap',s:a.s,k:a.k,s2:b.s,k2:b.k,p2:b.p})}return o}
+function arcAsk(c){if(c.arcD||!c.k||!TT[G.tiles[c.k].t].arc)return false;c.arcD=1;G.arc.by=c.p;G.step='arc';lg(`${P(c.p).nm} lays the arcade and picks one of its two uses.`,'big');return true}
+function doArc(m){const c=G.cur;if(m.do!=='swap'){G.arc.mode=m.do;lg(m.do==='bonus'?`${P(c.p).nm} picks the town bonus: who has a follower in the arcade’s town when it is finished counts open towns as finished at the end.`:`${P(c.p).nm} does not use the arcade.`,'good');preFig();return}
+  G.arc.mode='swap';G.arc.sw={s:m.s,k:m.k,p:c.p,s2:m.s2,k2:m.k2,p2:m.p2};G.step='arcr';lg(`${P(c.p).nm} wants to swap a ${FIGN[m.k]} with a ${FIGN[m.k2]} of ${P(m.p2).nm}.`,'big')}
+function arcrMoves(s){const o=[{act:'arcr',yes:1}];for(const k in P(s).sup)if(isFol(k)&&P(s).sup[k]>0)o.push({act:'arcr',k,sup:1});for(const f of arcFols())if(f.p===s)o.push({act:'arcr',k:f.k,s:f.s});return o}
+function doArcr(m){const W=G.arc.sw,p=P(W.p2),fig=(s,k,q)=>G.figs.find(f=>f.s===s&&f.k===k&&f.p===q);G.arc.sw=null;
+  if(m.yes){const a=fig(W.s,W.k,W.p),b=fig(W.s2,W.k2,W.p2),id=f=>f.s+f.k+f.p,sp=G.spr&&[a,b].find(f=>id(f)===G.spr.id);[a.s,b.s]=[b.s,a.s];if(sp)G.spr.id=id(sp);dropMasons([find(W.s),find(W.s2)]);
+    lg(`${P(W.p).nm} and ${p.nm} swap the places of two followers.`,'good')}
+  else{if(m.sup)p.sup[m.k]--;else{const f=fig(m.s,m.k,W.p2),r=find(f.s);sprGone(f);G.figs.splice(G.figs.indexOf(f),1);dropMasons([r])}G.figTotal[W.p2][m.k]--;lg(`${p.nm} refuses the swap and gives a ${FIGN[m.k]} out of the game.`,'bad')}
+  fx('arc',{p:W.p,q:W.p2,yes:m.yes||0});preFig()}
+function arcTown(F,fs){if(!G.arc||G.arc.mode!=='bonus'||!F.tiles.some(k=>TT[G.tiles[k].t].arc))return;for(const f of fs)if(isFol(f.k))G.arc.el[f.p]=1;const l=Object.keys(G.arc.el);if(l.length)lg(`The arcade’s town is finished: ${l.map(p=>P(+p).nm).join(', ')} count${l.length>1?'':'s'} open towns as finished at the end.`,'good')}
+function aiArc(s,lv){const val=(sw,p)=>{const L=sw?[[sw.s,sw.k,sw.p],[sw.s2,sw.k2,sw.p2]].map(([a,k,q])=>G.figs.find(f=>f.s===a&&f.k===k&&f.p===q)):[],t=()=>[...new Set([sw.s,sw.s2].map(find))].reduce((a,r)=>{const d=descRoot(r,lv),h=shares(figsIn(r));return a+(h[p]?worth(d,lv)*(d.p!=null?d.p:1)/Object.keys(h).length:0)},0);
+    const a=t();[L[0].s,L[1].s]=[L[1].s,L[0].s];const b=t();[L[0].s,L[1].s]=[L[1].s,L[0].s];return b-a};
+  if(G.step==='arcr'){const l=val(G.arc.sw,s);return l<-7&&P(s).sup.f>1&&lv!=='easy'?{act:'arcr',k:'f',sup:1}:{act:'arcr',yes:1}}
+  let best={act:'arc',do:'bonus'},bv=lv==='easy'?99:3.5;for(const m of arcMoves(s).slice(2)){const v=val({...m,p:s},s);if(v>bv){bv=v;best=m}}return best}
+// ---------- the printed village rules of the country maps (ex.vil: 1, 2 or 3) ----------
+// 1: a tile laid on a village brings one more tile at once, once a turn. 2: it costs 2 points. 3: a finished road pays 2 more for each open village beside it.
+const vilAt=k=>{const [x,y]=unkey(k),c=(mapNow().grid[y]||'')[x];return c==='t'||c==='s'};
+function vilCover(c){if(!vilAt(c.k))return;if(G.ex.vil===2)mkPay(c.p,-2,c.k,'vil','covers a village: 2 points lost.','bad');
+  else if(G.ex.vil===1&&!c.bonus&&!c.vil){c.vil=1;c.bonusEarned=true;lg(`${P(c.p).nm} covers a village and lays one more tile after this one.`,'good')}}
+function vilRoad(F){const o=new Set();for(const k of F.tiles)if(onMap(...unkey(k)))for(const q of side4(k))if(!G.tiles[q]&&vilAt(q))o.add(q);return o.size}
+const vilGain=k=>!G.ex.vil||!vilAt(k)?0:G.ex.vil===1?G.cur.bonus?0:4:G.ex.vil===2?-2:-.4;

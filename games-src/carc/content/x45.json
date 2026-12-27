@@ -2692,10 +2692,11 @@
   "Sheet 8: two of three start squares; two markers face down at each of the 15 places. A tile laid beside a printed town takes its markers and their points at once. A finished road pays 1 more for each of its tiles for every colour spent (one marker a colour); a road that reaches a sight has that sight's colour for free, for everybody who scores it. A ferry is one tile of road. Beside a sight every side is closed. Nothing of this counts at the end of the game.",
   "Sheet 9: the marker rule of the first sheet (four points make a follower count twice). Its rule sheet does not explain the shields printed on five island squares; they are read as on sheet 5.",
   "Sheet 10: two of three start squares; the markers are a face-down supply. A tile laid beside a cart square draws 2 markers with a road towards it, 1 otherwise; they stay secret. A tile laid on a cart square scores the numbers of the markers lying there, which go back to the supply. In a turn without a follower: put 1 to 4 markers on matching free spaces of one cart square for 1, 3, 6 or 10 points.",
-  "Suggested tiles: 110-120 for sheets 4 to 7 and 9, 115-125 for sheets 8 and 10."
+  "Suggested tiles: 110-120 for sheets 4 to 7 and 9, 115-125 for sheets 8 and 10.",
+  "Sheets 6 and 7 together: the east sheet lies over the west one; the half squares on both edges make one column of twelve whole squares. Four start squares, 30 hidden tiles, 30 markers, twice as many tiles (220 to 240).",
+  "Village rules, one of three (rule sheet): a) covering a village: one more tile at once, once a draw; b) it costs 2 points; c) a finished road gets 2 for each village still open that touches it side by side."
  ],
  "unknown": [
-  "the big map made of sheets 6 and 7 side by side (220-240 tiles) is not built",
   "what the shields on the island squares of sheet 9 do (read as on sheet 5)"
  ]
 }

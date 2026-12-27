@@ -25,9 +25,9 @@ tst('wf on: the sixteen wheel tiles lie at x,y 0 to 3',()=>{const X=fresh({wf:tr
   for(let x=0;x<4;x++)for(let y=0;y<4;y++){const T=X.G.tiles[X.key(x,y)];eqT('tile '+x+','+y,'WB_'+x+y,X.TT[T.t].id)}});
 tst('wf on: the wheel is one closed town with no points and the whb flag',()=>{const X=fresh({wf:true},2,1);
   const F=X.G.fd[X.find(townOf(X,1,1))];eqT('done',1,F.done);eqT('whb',1,F.whb);eqT('no crown or outlaw keeps',true,!F.kr);});
-tst('wf on: the wheel fields are joined: the first field spans five segments',()=>{const X=fresh({wf:true},2,1);
-  const L=[['WB_10',1],['WB_20',0],['WB_30',0],['WB_31',2],['WB_32',2]];const roots=L.map(([id,h])=>{const x=+id[3],y=+id[4];const T=X.G.tiles[X.key(x,y)];return X.find(T.s0+X.HALFSEG[T.t][h])});
-  eqT('one root',1,new Set(roots).size);});
+tst('wf on: the wheel fields are joined: the south and west field is one, past the corner town too',()=>{const X=fresh({wf:true},2,1);
+  const L=[['WB_33',5],['WB_23',4],['WB_13',4],['WB_02',6],['WB_01',6]];const roots=L.map(([id,h])=>{const x=+id[3],y=+id[4];const T=X.G.tiles[X.key(x,y)];return X.find(T.s0+X.HALFSEG[T.t][h])});
+  eqT('one root',1,new Set(roots).size);eqT('three fields round the wheel',3,new Set(X.G.order.flatMap(k=>X.TSEG[X.G.tiles[k].t].map((s,i)=>s.ty==='F'?X.find(X.G.tiles[k].s0+i):-1)).filter(r=>r>=0)).size);const all=X.G.stack.concat(X.G.cur.t);eqT('72 land tiles, 19 with a mark',[72,19],[all.length,all.filter(t=>X.TT[t].whl).length]);});
 tst('wf on: the wheel town is no finished town for the fields',()=>{const X=fresh({wf:true},2,1);
   const F=X.G.fd[X.find(X.G.tiles[X.key(0,0)].s0+X.HALFSEG[X.G.tiles[X.key(0,0)].t][7])];eqT('the field touches no finished town',0,X.fieldCities(F).size);});
 tst('wf on: the exList names the switch once the wheel is laid',()=>{const X=fresh({wf:true},2,1);ok(X.G.whl!=null,'whl set');});

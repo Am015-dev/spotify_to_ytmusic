@@ -65,8 +65,15 @@
   }
  ],
  "unknown": [
-  "how the four double tiles lie together as the start",
-  "rule sheet not in the mods read"
+  "no printed rule sheet read; the working program of a mod gives layout and rules"
  ],
- "note": "tile pictures and data: the north edge of the right square is half field (west) and half town (east), a seam where two double tiles meet; badges: +1 wagon makers, +2 tanners, +3 mint, +4 book binders"
+ "note": "tile pictures and data: the north edge of the right square is half field (west) and half town (east), a seam where two double tiles meet; badges: +1 wagon makers, +2 tanners, +3 mint, +4 book binders",
+ "layout": "like the sails of a mill round one point: every double tile lies with its north-east corner (half field, half town on both edges) at the middle; clockwise from the north-west: wagon makers, mint, book binders, tanners",
+ "rules": [
+  "A finished road that leads to the city, over crossroads too: each seat that would score it may send one of its followers on it to a trade where it has none yet; he stays to the end. If another follower of the seat stands on the road, the road still scores.",
+  "Wagon makers: 1 more for each tile of each finished road the seat scores.",
+  "Mint: 3 for each banner of a finished town with a follower of the seat.",
+  "Book binders: 4 for each finished priory of anybody.",
+  "Tanners: at the end 2 for each farm building in the fields of the seat."
+ ]
 }

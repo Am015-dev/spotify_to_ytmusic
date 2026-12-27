@@ -1060,31 +1060,21 @@
    "id": "x5",
    "name": "The walled capital",
    "year": 2004,
-   "switch": "off: not in the game yet",
+   "switch": "off by default (a start of its own)",
    "items": [
     {
-     "what": "Big city tiles, 2x3 each (one city, 12 squares)",
-     "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "printed city squares on record, the walled board is not built"
-    },
-    {
-     "what": "First printing: separate small city tiles",
+     "what": "City squares (two big tiles of 6, or 12 small ones in the first printing)",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "printed city squares on record, the walled board is not built"
+     "ours": 12,
+     "state": "in",
+     "source": "photo, mod tile data, open tile list"
     },
     {
      "what": "Overseer figure",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "printed city squares on record, the walled board is not built"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -1193,7 +1183,7 @@
      "source": "BOOK"
     }
    ],
-   "offered": false
+   "offered": true
   },
   {
    "id": "x6",
@@ -1588,23 +1578,21 @@
    "id": "x10",
    "name": "Magazine river set (second publisher)",
    "year": 2006,
-   "switch": "off: not in the game yet",
+   "switch": "off by default",
    "items": [
     {
-     "what": "Land tiles, 1 source included",
-     "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST",
-     "note": "10 land and 2 water tiles on record; set-up of the water pieces not public"
+     "what": "Land tiles",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "mod tile data, open tile list"
     },
     {
-     "what": "Tile functions (mirrored or plain versions of known tiles; a source with a road)",
-     "published": "not public",
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST",
-     "note": "10 land and 2 water tiles on record; set-up of the water pieces not public"
+     "what": "River tiles, 1 source with a road",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "mod tile data, open tile list"
     }
    ],
    "rules": [
@@ -1617,7 +1605,7 @@
      "source": "LIST"
     }
    ],
-   "offered": false
+   "offered": true
   },
   {
    "id": "x11",
@@ -1828,37 +1816,30 @@
    "name": "Shrines, sieges and blank tiles (second publisher)",
    "year": 2008,
    "switch": "off by default",
-   "offered": false,
+   "offered": true,
    "items": [
     {
-     "what": "Shrine tiles (x12 again plus one crossroads)",
+     "what": "Shrine tiles (x12 again plus one)",
      "published": 6,
-     "ours": 5,
-     "state": "part",
-     "source": "LIST",
-     "note": "the five of x12; the extra crossroads tile is a base tile"
+     "ours": 6,
+     "state": "in",
+     "source": "mod tile data, open tile list",
+     "note": "the sixth: town, a road on each side"
     },
     {
      "what": "Siege tiles (x6 redrawn)",
      "published": 4,
      "ours": 4,
      "state": "in",
-     "source": "LIST",
-     "note": "the same four tiles as in x6"
+     "source": "mod tile data"
     },
     {
      "what": "Blank tiles",
      "published": 2,
      "ours": 0,
      "state": "missing",
-     "source": "LIST"
-    },
-    {
-     "what": "Land tiles in all (two sources of one compilation say 10 plus 2 blanks)",
-     "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "source": "LIST",
+     "note": "to draw on; no use on a screen"
     }
    ],
    "rules": [
@@ -1866,10 +1847,10 @@
      "rule": "Besieged town",
      "change": "As x6, but the escape monastery may touch any tile of the besieged town",
      "kind": "replaces",
-     "state": "part",
-     "test": "small-test.js",
+     "state": "in",
+     "test": "promo-test.js",
      "source": "LIST",
-     "note": "played by the rule of x6: the priory must touch a siege tile"
+     "note": "only with this switch (cz)"
     },
     {
      "rule": "Shrines",
@@ -1975,39 +1956,36 @@
    "id": "x15",
    "name": "Wheel of luck (stand-alone set)",
    "year": 2009,
-   "switch": "off: not in the game yet",
+   "switch": "off by default (a start of its own)",
    "items": [
     {
      "what": "Land tiles",
      "published": 72,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "printed wheel board not on record"
+     "ours": 72,
+     "state": "in",
+     "source": "mod tile data, photo",
+     "note": "its own tiles take the place of the base tiles"
     },
     {
      "what": "of these: tiles with a wheel mark",
      "published": 19,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "printed wheel board not on record"
+     "ours": 19,
+     "state": "in",
+     "source": "mod tile data"
     },
     {
      "what": "Wheel board (4x4 tiles, also start tile)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "printed wheel board not on record"
+     "ours": 1,
+     "state": "in",
+     "source": "photo"
     },
     {
      "what": "Big pig marker",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "printed wheel board not on record"
+     "ours": 1,
+     "state": "in",
+     "source": "photo"
     }
    ],
    "rules": [
@@ -2092,7 +2070,7 @@
      "source": "BOOK"
     }
    ],
-   "offered": false
+   "offered": true
   },
   {
    "id": "x16",
@@ -2413,22 +2391,39 @@
     {
      "what": "Land tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "photo, mod tile data"
     }
    ],
    "rules": [
     {
-     "rule": "Final scoring",
-     "change": "Placer picks one of two uses of the tile; one gives a follower owner of the finished town a bonus at game end",
+     "rule": "Laying the tile",
+     "change": "The seat picks one of two uses, once",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
+     "state": "in",
+     "test": "promo-test.js",
+     "source": "LIST"
+    },
+    {
+     "rule": "Swap",
+     "change": "An own follower and a rival one change places; the rival may refuse by giving a follower out of the game",
+     "kind": "adds",
+     "state": "in",
+     "test": "promo-test.js",
+     "source": "LIST"
+    },
+    {
+     "rule": "Town bonus",
+     "change": "When the town is finished, every seat in it counts its open towns as finished at the end",
+     "kind": "adds",
+     "state": "in",
+     "test": "promo-test.js",
      "source": "LIST",
-     "note": "only partly given in the compilation; unofficial set"
+     "note": "two sources in mods, no printed sheet read"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x21",
@@ -2502,23 +2497,22 @@
    "id": "x23",
    "name": "The schoolhouse",
    "year": 2011,
-   "switch": "off: not in the game yet",
+   "switch": "off by default (a start of its own)",
    "items": [
     {
      "what": "School tiles (one block by the start tile)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "tile record shows six roads at the school, rules count five"
+     "ours": 2,
+     "state": "in",
+     "source": "photo, mod tile data",
+     "note": "six roads reach the school"
     },
     {
      "what": "Teacher figure",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "tile record shows six roads at the school, rules count five"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -2555,7 +2549,7 @@
      "source": "BOOK"
     }
    ],
-   "offered": false
+   "offered": true
   },
   {
    "id": "x24",
@@ -2581,10 +2575,10 @@
     {
      "what": "Field-sign bonus tile (not sold alone)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST",
-     "note": "one promo tile of the field-sign kind; no public picture found"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "one of the six tiles of x30, which is a box of its own here (printed rule sheet: each small box holds one tile of the seventh)"
     }
    ],
    "rules": [
@@ -2622,10 +2616,10 @@
     {
      "what": "Field-sign bonus tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST",
-     "note": "one promo tile of the field-sign kind; no public picture found"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "one of the six tiles of x30, which is a box of its own here (printed rule sheet: each small box holds one tile of the seventh)"
     }
    ],
    "rules": [
@@ -2752,10 +2746,10 @@
     {
      "what": "Field-sign bonus tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST",
-     "note": "one promo tile of the field-sign kind; no public picture found"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "one of the six tiles of x30, which is a box of its own here (printed rule sheet: each small box holds one tile of the seventh)"
     }
    ],
    "rules": [
@@ -2824,10 +2818,10 @@
     {
      "what": "Field-sign bonus tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST",
-     "note": "one promo tile of the field-sign kind; no public picture found"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "one of the six tiles of x30, which is a box of its own here (printed rule sheet: each small box holds one tile of the seventh)"
     }
    ],
    "rules": [
@@ -2888,10 +2882,10 @@
     {
      "what": "Field-sign bonus tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST",
-     "note": "one promo tile of the field-sign kind; no public picture found"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "one of the six tiles of x30, which is a box of its own here (printed rule sheet: each small box holds one tile of the seventh)"
     }
    ],
    "rules": [
@@ -2945,10 +2939,10 @@
     {
      "what": "Field-sign bonus tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST",
-     "note": "one promo tile of the field-sign kind; no public picture found"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "one of the six tiles of x30, which is a box of its own here (printed rule sheet: each small box holds one tile of the seventh)"
     }
    ],
    "rules": [
@@ -3542,21 +3536,20 @@
    "id": "x38",
    "name": "City festival promo",
    "year": 2014,
-   "switch": "off: not in the game yet",
+   "switch": "off by default",
    "items": [
     {
      "what": "Land tiles",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "the two tile records disagree"
+     "ours": 3,
+     "state": "in",
+     "source": "photo, open tile list"
     }
    ],
    "rules": [
     {
      "rule": "Finished town",
-     "change": "With the congress hall: majority +3",
+     "change": "With the congress hall: who scores it +3, finished or at the end",
      "kind": "adds",
      "state": "in",
      "test": "small17-test.js",
@@ -3564,40 +3557,40 @@
     },
     {
      "rule": "Churches",
-     "change": "Score as monasteries; then the player with most followers on the 3x3 gets 3 more (ties all)",
+     "change": "Score as monasteries; then the player with most followers on the 3x3 gets 3 more (ties all), finished or at the end",
      "kind": "adds",
      "state": "in",
      "test": "small17-test.js",
      "source": "BOOK"
     }
    ],
-   "offered": false
+   "offered": true
   },
   {
    "id": "x39",
-   "name": "Fair promo tile",
+   "name": "Fair tiles, one a year",
    "year": 2014,
    "switch": "off by default",
    "items": [
     {
-     "what": "Land tile",
-     "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "what": "Land tiles, one a year from 2014 to 2023",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "photo, mod tile data"
     }
    ],
    "rules": [
     {
      "rule": "Rules",
-     "change": "No rules of its own",
+     "change": "No rules of their own",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
-     "source": "LIST",
-     "note": "compilation: the tile came without rules"
+     "state": "in",
+     "test": "content-test.js",
+     "source": "LIST"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x40",
@@ -3812,15 +3805,14 @@
    "id": "x42",
    "name": "Fair-city markets",
    "year": 2017,
-   "switch": "off: not in the game yet",
+   "switch": "off by default (a start of its own)",
    "items": [
     {
      "what": "Double-size tiles",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "one outer edge of the double tiles not on record"
+     "ours": 4,
+     "state": "in",
+     "source": "photo, mod tile data"
     }
    ],
    "rules": [
@@ -3834,7 +3826,7 @@
     },
     {
      "rule": "Finished road",
-     "change": "Linked with the city: each scoring seat may give up the points and send one follower from it to a trade; one a seat in each; it stays",
+     "change": "Linked with the city: each scoring seat may send one follower from it to a trade; one a seat in each; it stays; without another follower on the road the seat gives up its points",
      "kind": "adds",
      "state": "in",
      "test": "x42-test.js",
@@ -3868,13 +3860,13 @@
      "rule": "Tanners",
      "change": "At the end 2 for each farm building in fields with the majority",
      "kind": "adds",
-     "state": "ours",
+     "state": "in",
      "test": "x42-test.js",
      "source": "BOOK",
-     "note": "our tiles have no farm buildings: 2 for each finished town beside the field"
+     "note": "the farm buildings of the newer printing are on the tiles"
     }
    ],
-   "offered": false
+   "offered": true
   },
   {
    "id": "x43",
@@ -3936,37 +3928,51 @@
    "id": "x44",
    "name": "Toll houses",
    "year": 2019,
-   "switch": "off: not in the game yet",
+   "switch": "off by default",
    "items": [
     {
      "what": "Land tiles",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST",
-     "note": "needs a way of play that is not built"
+     "ours": 10,
+     "state": "in",
+     "source": "photo, mod tile data"
     },
     {
-     "what": "Toll tokens",
+     "what": "Toll houses, sides 1 and 2",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST",
-     "note": "needs a way of play that is not built"
+     "ours": 6,
+     "state": "in",
+     "source": "mod"
     }
    ],
    "rules": [
     {
-     "rule": "Road",
-     "change": "Toll crossroads",
+     "rule": "Place a follower",
+     "change": "Or put or move the toll house to a free crossroads",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
+     "state": "in",
+     "test": "promo-test.js",
+     "source": "LIST"
+    },
+    {
+     "rule": "Finished road",
+     "change": "(pictures at the road + 3 a group of travellers) times 1 or 2; with travellers the house turns",
+     "kind": "adds",
+     "state": "in",
+     "test": "promo-test.js",
      "source": "LIST",
-     "note": "searched the web and publisher pages; only counts from an encyclopedia"
+     "note": "read from the working program of a mod, no printed sheet"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "Open roads: 1 for each picture and group",
+     "kind": "adds",
+     "state": "in",
+     "test": "promo-test.js",
+     "source": "LIST"
     }
    ],
-   "offered": false
+   "offered": true
   },
   {
    "id": "x45",
@@ -4174,6 +4180,22 @@
      "test": "",
      "source": "BOOK",
      "note": "each sheet is playable alone"
+    },
+    {
+     "rule": "Village rules",
+     "change": "One of three: one more tile at once; 2 points; a finished road 2 for each open village beside it",
+     "kind": "adds",
+     "state": "in",
+     "test": "promo-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sheets six and seven together",
+     "change": "346 squares with the joined half squares, four starts, 30 hidden tiles, 30 markers, tiles twice",
+     "kind": "replaces",
+     "state": "in",
+     "test": "promo-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -4181,39 +4203,21 @@
    "id": "x46",
    "name": "Peasant risings",
    "year": 2020,
-   "switch": "off: not in the game yet",
+   "switch": "off by default",
    "items": [
     {
      "what": "Land tiles",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "rising sign of each tile not on record"
+     "ours": 12,
+     "state": "in",
+     "source": "mod tile data"
     },
     {
-     "what": "of these: town sign",
-     "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "rising sign of each tile not on record"
-    },
-    {
-     "what": "of these: road sign",
-     "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "rising sign of each tile not on record"
-    },
-    {
-     "what": "of these: monastery sign",
-     "published": 3,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "rising sign of each tile not on record"
+     "what": "of these: town, road, monastery sign",
+     "published": "5, 4, 3",
+     "ours": "5, 4, 3",
+     "state": "in",
+     "source": "mod tile data"
     }
    ],
    "rules": [
@@ -4242,7 +4246,7 @@
      "source": "BOOK"
     }
    ],
-   "offered": false
+   "offered": true
   },
   {
    "id": "x47",
@@ -4312,15 +4316,14 @@
    "id": "x48",
    "name": "Way markers",
    "year": 2021,
-   "switch": "off: not in the game yet",
+   "switch": "off by default",
    "items": [
     {
      "what": "Land tiles (each shows 2 of 3 sign types)",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "signs of each tile not on record"
+     "ours": 12,
+     "state": "in",
+     "source": "mod tile data"
     }
    ],
    "rules": [
@@ -4349,7 +4352,7 @@
      "source": "BOOK"
     }
    ],
-   "offered": false
+   "offered": true
   },
   {
    "id": "x49",

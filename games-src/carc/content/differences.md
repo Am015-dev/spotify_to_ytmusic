@@ -193,7 +193,6 @@ Ours: halves 0..7 and sides 0..3 (0 = north); printed: sides 1..4 and halves 5..
 ## Read from photos (not geometry)
 - x40 lookout towers: printed bonus per tile: 2 per follower (x2), 1 per lane tile (x3), 3 per priory (x2), 1 per town tile (x3), 2 per shield (x2); compare ours.
 - base town band (FCFC): ours 2 with shield + 1 without; older-printing data in the mod: 1 with + 2 without; newer printing 71/72 identical otherwise: settle on a box.
-- x44 toll houses: 10 printed tiles + 6 houses in the mods; our table says 6 tiles + 6 tokens.
 - x49 wagers: all 10 faces and all 6 chip kinds read; ours has 7 own faces; the 3/5 chip is printed.
 - x1 river, current compilation: 17 pieces (14 + 2 lakes + double source), see x1.json.
 - x10: the printed set in the mod is 10 land tiles + 2 water tiles, not 12 river tiles.
@@ -220,10 +219,26 @@ Sheets four to ten: read from the clean pictures in the publisher's shop, drawn 
 | 9 High Island | 129 squares, 8 towns, 8 links, 5 ferry lines | the same |
 | 10 Ox-Cart Steppe | 142 squares, 9 towns, 11 links, 1 ferry lines | the same |
 
-Not in: sheets six and seven laid side by side as one map (220-240 tiles). Not explained by any rule sheet: the banners on five island squares of the ninth sheet; they pay 2 each at once, as on the fifth. The small islands of sheets five and nine lie off the grid in print and stand on the nearest squares here. Hidden tiles and start tiles are plain tiles of the first boxes (base, taverns, merchants).
-Ours: the optional village rules (pick one of three) are not offered. When one new marker completes both kinds of set on the second sheet, three of one value are spent.
+Not explained by any rule sheet: the banners on five island squares of the ninth sheet; they pay 2 each at once, as on the fifth. The small islands of sheets five and nine lie off the grid in print and stand on the nearest squares here. Hidden tiles and start tiles are plain tiles of the first boxes (base, taverns, merchants).
+Ours: when one new marker completes both kinds of set on the second sheet, three of one value are spent.
 
 ## x50 (co) the game together against the fog
 All six levels, both hounds, goal and level board as printed (rule book, level board, photo), compared by together-test.js: ghost symbols of all 60 tiles, 15/15/15/13/13/12 ghosts, targets 50 | 75 | 15-50-100 | 20-60-120 | 15-50-100 | 10-25-50 for each of three markers.
 Ours: a removal always takes as many ghosts as it can (up to 3); the printed rule lets you take fewer. The start tile counts as four tiles for removals too (the book says it counts as 4).
 
+
+## x5 (cp), x15 (wf), x42 (fm), x38 (da), x39 (fa), x20 (px), x13 (cz), x44 (tl), x45 villages and big map
+All squares, edges and copies as printed, compared by content-test.js; rules by promo-test.js, x5-, x15-, x42- and small17-test.js.
+
+| our key | ours | printed |
+|---|---|---|
+| wf, board | outer edges corrected: town N, road N, town E, road S, corner town S and W, road W | the same (photo) |
+| wf, tiles | 72 of its own, marks 1, 2 and 3 on 11, 5 and 3 tiles | the same; the base tiles stay in the box |
+| fm | four double tiles round one point | the same; no sheet says which trade lies where, we take the order of a mod |
+| da | the second church stands at one bending road; the 3 points also at the end | the same |
+| tl | tile 8: two roads that end at the village | the photo; the tile data joins them |
+| 11 Coast to Coast | 346 squares, 19 towns, 23 links, 30 hidden, 4 starts | the same (rule sheet and photo of the seam) |
+
+Farm buildings, road rogues and herb gardens at the roads (ILLS in exp-data.js) are those of the newer printing. They are drawn and counted only with tl or fm; boxes known only in an older printing have none.
+A double tile counts as two tiles of a road. A swap or a toll uses the rules of a working program (mod), no printed sheet was read.
+Not in: the 2 blank tiles of x13.

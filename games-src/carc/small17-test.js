@@ -28,7 +28,9 @@ function hall(X){clear(X);lay(X,'DA_C4',0,0,0);lay(X,'BA_C',2,0,-1);lay(X,'BA_C'
 tst('three tiles, only with the switch',()=>{eqT('3',3,fresh({da:true},2,1).G.total-fresh({},2,1).G.total);ok(!fresh({},2,1).G.stack.some(t=>fresh({},2,1).TT[t].set==='da'),'none without it')});
 tst('hall: the seat with the majority gets 3 more',()=>{const X=fresh({da:true},2,1);hall(X);putFig(X,0,at(X,'0,0','C'));turn(X,1,'BA_C',1,-1,0);eqT('5 tiles, 10 points and 3',[13,0],sc(X))});
 tst('hall: a tie pays both',()=>{const X=fresh({da:true},2,1);hall(X);putFig(X,0,at(X,'0,0','C'));putFig(X,1,at(X,'0,1','C'));turn(X,1,'BA_C',1,-1,0);eqT('13 each',[13,13],sc(X))});
-tst('hall: nothing in the final scoring',()=>{const X=fresh({da:true},2,1);hall(X);putFig(X,0,at(X,'0,0','C'));X.finalScores?.();const s=X.finalScores&&X.finalScores();ok(!JSON.stringify(s||'').includes('hall'),'no hall points at the end')});
+tst('hall and churches, unfinished: 3 at the end of the game',()=>{const X=fresh({da:true},2,1);hall(X);putFig(X,0,at(X,'0,0','C'));church2(X);putFig(X,1,at(X,'9,8','M'));const f=X.finalScores();eqT('hall for seat 0, church for the seat with most round it',[3,3],[f.add[0].extra,f.add[1].extra])});
+function church2(X){lay(X,'DA_RRRR',0,9,9);lay(X,'BA_L',0,9,8)}
+tst('the second church stands at one bending road',()=>{const X=fresh({da:true},2,1);eqT('one road, two ends',[[1,2]],X.TT[id(X,'DA_RR')].R.map(r=>r.e))});
 function church(X){clear(X);X.place(id(X,'DA_RR'),0,0,0);for(const [x,y,t,r] of [[-1,-1,'BA_L',0],[0,-1,'BA_L',0],[1,-1,'BA_L',0],[-1,0,'BA_L',0],[1,0,'BA_LR',1],[-1,1,'BA_L',0],[0,1,'BA_LR',2]])X.place(id(X,t),r,x,y)}
 tst('lily: 9 for the monk and 3 for most followers round it',()=>{const X=fresh({da:true},2,1);church(X);putFig(X,0,at(X,'0,0','M'));putFig(X,1,at(X,'-1,-1','M'));putFig(X,1,at(X,'1,-1','M'));turn(X,1,'BA_L',0,1,1);eqT('monk 9, rival 3',[9,3],sc(X))});
 tst('lily: the monk counts too, ties all get 3',()=>{const X=fresh({da:true},2,1);church(X);putFig(X,0,at(X,'0,0','M'));putFig(X,1,at(X,'-1,-1','M'));turn(X,1,'BA_L',0,1,1);eqT('both 3',[12,3],sc(X))});

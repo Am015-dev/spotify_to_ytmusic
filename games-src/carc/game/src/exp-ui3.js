@@ -1,5 +1,5 @@
 // page code of the map markers (switch mk) and of the game together against the fog (switch co); the rules are in engine-exp3.js
-const XP3=['mkup','isle','wine','isl','treat','peek','flip','norse','trade','cobury','coyard','cocut','comark','cohound','codog','codead'];
+const XP3=['mkup','isle','wine','isl','treat','peek','flip','norse','trade','cobury','coyard','cocut','comark','cohound','codog','codead','arc','arcr'];
 const xp3Step=()=>!!G&&XP3.includes(G.step);
 const MKCOL=['#7c3f86','#2f8fcb','#e08a1e'];
 const mkChip=(c,v)=>xpSvg('mapchip').replace('<svg ',`<svg style="--k:${c==null?'#9a958c':MKCOL[c]}" `).replace('</svg>',v?`<text x="32" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#fff3dc" font-family="inherit">${v}</text></svg>`:'</svg>');
@@ -57,10 +57,13 @@ function xp3Say(){const a=G.cur.ask||{};return {
   comark:['Whose marker?',`Pick who moves ${a.pts} on.`,'Picks a marker.'],
   cohound:['The hound is here','Pick a follower for it. Ghosts beside him will flee.','Calls the hound.'],
   codog:['The hound',(a.used||[]).length?'One more tile: tap its ghosts.':'Tap ghosts on two tiles, up to 3 each.','Sends the hound.'],
+  arc:UI.arcS==null?['The arcade','Pick one use. Swap: tap your follower first.','Picks a use of the arcade.']:['Swap with whom?','Tap a rival’s follower. He may refuse.','Picks a use of the arcade.'],
+  arcr:['Swap?',G.step==='arcr'?`${who(G.arc.sw.p)} wants your ${FIGN[G.arc.sw.k2]}’s place. To refuse, give one follower out of the game.`:'','Thinks about the swap.'],
   codead:['Haunted graveyard','A hidden tile goes beside it. Pick a square.','Lays a hidden tile.']}[G.step]}
 const xp3Go=m=>{if(UI.moved||!myTurn())return;buzz(10);performMove(m,sideToAct());markSeen()};
-function xp3Spots(){for(const e of document.querySelectorAll('.trsq'))e.remove();if(!xp3Step()||!myTurn())return;const s=sideToAct();
+function xp3Spots(){for(const e of document.querySelectorAll('.trsq,.arc-ring'))e.remove();if(!xp3Step()||!myTurn())return;const s=sideToAct();
   if(G.step==='treat'){for(const m of validMoves(s)){const [x,y]=unkey(m.k),b=document.createElement('button');b.type='button';b.className='trsq';b.style.left=x*100+'px';b.style.top=y*100+'px';b.setAttribute('aria-label','Lay the treat here');b.onclick=()=>xp3Go(m);$('#world').appendChild(b)}return}
+  if(G.step==='arc'||G.step==='arcr'){arcSpots(s);return}
   const tr=G.step==='trade',lim=UI.trN||4;
   for(const m of validMoves(s)){if(G.step==='flip'||tr&&!m.no&&m.n!==Math.min(lim,cartFit(s,m.k).length))continue;
     if(m.k!=null&&['peek','trade'].includes(G.step)){const [x,y]=unkey(m.k),L=tr?'+'+CARTPT[m.n]:'Look';
@@ -73,6 +76,7 @@ function xp3Spots(){for(const e of document.querySelectorAll('.trsq'))e.remove()
 function xp3Hand(h){h.innerHTML='';const s=sideToAct(),a=G.cur.ask||{};
   if(G.step==='trade'){const mx=Math.max(...tradeMoves(s).map(m=>m.n));for(let n=1;mx>1&&n<=mx;n++){const b=document.createElement('button');b.type='button';b.className='opt xp3b';b.textContent=n;b.setAttribute('aria-label',`Trade at most ${n}`);b.setAttribute('aria-pressed',String(Math.min(UI.trN||4,mx)===n));b.onclick=()=>{UI.trN=n;render()};h.appendChild(b)}}
   if(G.step==='trade'){const e=document.createElement('span');e.className='mkhand';e.innerHTML=P(s).mks.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(q=>mkChip(...q)).join('');e.setAttribute('aria-label','Your markers: '+P(s).mks.map(q=>MKC[q[0]]+' '+q[1]).join(', '));e.setAttribute('role','img');h.appendChild(e)}
+  if(G.step==='arc'||G.step==='arcr'){arcHand(h,s);return}
   const B={
     isl:G.step!=='isl'?[]:validMoves(s).map(m=>m.no?['Draw a tile',m]:['',m,mapNow().isles[m.i>>1][0],tileSvg(G.mk.st[m.i][0],0)]),flip:G.step!=='flip'?[]:validMoves(s).map(m=>['',m,mapNow().out[m.k],tileSvg(G.mk.cov[m.k],m.r)]),
     norse:G.step!=='norse'?[]:validMoves(s).map(m=>[m.no?'Keep them':`${MKC[m.c][0].toUpperCase()+MKC[m.c].slice(1)}: +${G.mk.nq[0].n}`,m,m.no?null:m.c]),trade:[['No trade',{act:'trade',no:1}]],
@@ -80,7 +84,7 @@ function xp3Hand(h){h.innerHTML='';const s=sideToAct(),a=G.cur.ask||{};
     cocut:[[`Take ${a.pts*(a.cols||[]).length} points`,{act:'cocut',pts:1}]],codog:[['Enough',{act:'codog',no:1}]],comark:G.step!=='comark'?[]:[0,1,2].map(i=>[`${who(i)}: ${G.co&&G.co.m?G.co.m[i]:0}`,{act:'comark',i},i])}[G.step]||[];
   if(!B.length){h.innerHTML='<div class="slot" aria-hidden="true"></div>';return}
   B.forEach(([t,m,c,pic],i)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(i&&c==null?' alt':'')+' xp3b';b.textContent=t;if(c!=null)b.style.setProperty('--c',G.co?PCOL[c]:MKCOL[c]);if(pic){b.innerHTML=pic;b.classList.add('til');b.setAttribute('aria-label',m.act==='flip'?'Lay it this way':`Take this tile for a ${MKC[c]} marker`)}b.onclick=()=>performMove(m,s);h.appendChild(b)})}
-function xp3Cam(){if(!xp3Step()||!myTurn())return;const ks=[...new Set(validMoves(sideToAct()).map(m=>m.s!=null?G.sk[m.s]:m.k).filter(Boolean))].map(unkey);if(ks.length)tweenView(frameCells(ks,GLOWMIN(),CAMMAX()),400)}
+function xp3Cam(){if(!xp3Step()||!myTurn())return;if(G.step==='arcr'){const W=G.arc.sw;tweenView(frameCells([W.s,W.s2].map(s=>unkey(G.sk[s])),GLOWMIN(),CAMMAX()),400);return}const ks=[...new Set(validMoves(sideToAct()).map(m=>m.s!=null?G.sk[m.s]:m.k).filter(Boolean))].map(unkey);if(ks.length)tweenView(frameCells(ks,GLOWMIN(),CAMMAX()),400)}
 // the end of a level: won or lost together
 function coResult(){const C=G.co,won=G.over.win.length>0,T=coLv().t,next=won&&C.lv<6;
   $('#modal').innerHTML=`<div class="scrim"><div class="card" role="dialog" aria-label="Result"><h2>${won?`Level ${C.lv} won!`:'The fog wins'}</h2><p class="sub">${won?(C.lv<6?'The valley can see again. The next level is harder.':'All six levels are done. The fog is gone for good.'):G.over.why==='ghosts'?'No ghosts were left to put down.':'The tiles ran out too early.'}</p>
@@ -88,3 +92,22 @@ function coResult(){const C=G.co,won=G.over.win.length>0,T=coLv().t,next=won&&C.
     <div class="resbtns">${next?`<button class="btn big" data-a="next">Level ${C.lv+1}</button>`:''}<button class="btn ${next?'alt':'big'}" data-a="again">Play again</button><button class="btn alt" data-a="menu">Menu</button></div></div></div>`;
   const q=a=>$(`#modal [data-a=${a}]`),go=l=>{if(UI.setup.co){UI.setup.co=l;setupSave()}beginGame({...UI.lastOpts,ex:{co:l}})};
   if(next)q('next').onclick=()=>go(C.lv+1);q('again').onclick=()=>go(C.lv);q('menu').onclick=()=>showStart()}
+
+// ---------- toll houses (switch tl) ----------
+const tollPic=p=>`<span class="tollp" style="--c:${PCOL[p]}">${xpSvg('toll')}<em>${G.toll.rate[p]}</em></span>`;
+// the houses on the map: the colour of the seat, the rate on a plate
+function renderTolls(){const L=[];if(G.toll)G.toll.at.forEach((k,p)=>{if(!k)return;const [x,y]=unkey(k);L.push([p+k+G.toll.rate[p],x*100+50,y*100+50,tollPic(p),`${seatName(P(p))}: toll house, rate ${G.toll.rate[p]}`])});npcLayer('tollh',L)}
+// at most nine crossroads: those that promise most
+const tollShown=all=>all.filter(m=>m.act==='toll').map(m=>[tollVal(m.k),m]).sort((a,b)=>b[0]-a[0]).slice(0,9).map(q=>q[1]);
+function tollCam(){if(myTurn('fig'))tweenView(frameCells(tollShown(figMoves(sideToAct())).map(m=>unkey(m.k)).concat([unkey(G.cur.k)]),GLOWMIN(),CAMMAX()),400)}
+// ---------- the arcade (switch px): first an own follower, then the rival's; UI.arcS holds the first ----------
+function arcSpots(s){const v=validMoves(s),near=l=>{const [x,y]=unkey(G.cur.k),d=q=>{const [a,b]=unkey(G.sk[q]);return Math.abs(a-x)+Math.abs(b-y)};return l.sort((a,b)=>d(a.s)-d(b.s)).slice(0,9)};let l=[];
+  if(G.step==='arcr')l=near(v.filter(m=>m.s!=null).map(m=>({s:m.s,k:m.k,p:s,L:'Gives up',f:()=>xp3Go(m)})));
+  else{const sw=v.filter(m=>m.do==='swap');if(UI.arcS&&!sw.some(m=>m.s+m.k===UI.arcS))UI.arcS=null;const seen={};
+    l=near(UI.arcS==null?sw.filter(m=>!seen[m.s+m.k]&&(seen[m.s+m.k]=1)).map(m=>({s:m.s,k:m.k,p:s,L:'Swap him',f:()=>{UI.arcS=m.s+m.k;render()}})):sw.filter(m=>m.s+m.k===UI.arcS).map(m=>({s:m.s2,k:m.k2,p:m.p2,L:'With him',f:()=>{UI.arcS=null;xp3Go(m)}})))}
+  if(G.step==='arcr'){const W=G.arc.sw;for(const [q,p] of [[W.s,W.p],[W.s2,W.p2]]){const e=document.createElement('div');e.className='spotring arc-ring';e.style.pointerEvents='none';e.style.setProperty('--c',PCOL[p]);addOv(e,...spotWorld(G.sk[q],G.sl[q]))}}   // the two followers that would swap
+  for(const q of l){const [x,y]=spotWorld(G.sk[q.s],G.sl[q.s]);xpGlowBtn({},q.p,x,y,pcHtml(FIGICON[q.k]||'meeple',q.p),q.L,`${q.L}: ${seatName(P(q.p))}’s ${FIGN[q.k]}`,q.f)}placeOverlay()}
+function arcHand(h,s){const b=(t,f,alt)=>{const e=document.createElement('button');e.type='button';e.className='btn'+(alt?' alt':'')+' xp3b';e.textContent=t;e.onclick=f;h.appendChild(e)};
+  if(G.step==='arcr'){b('Agree',()=>performMove({act:'arcr',yes:1},s));const m=validMoves(s).find(m=>m.sup);if(m)b(`Refuse, lose a ${FIGN[m.k]}`,()=>performMove(m,s),1);return}
+  if(UI.arcS!=null){b('Back',()=>{UI.arcS=null;render()},1);return}
+  b('Town bonus',()=>performMove({act:'arc',do:'bonus'},s));b('No use',()=>performMove({act:'arc',do:'no'},s),1)}

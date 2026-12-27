@@ -167,6 +167,7 @@ const PAGES=[
          ['line','A priory beside a siege tile, corners too, lets one follower a turn slip out of the town.'],
          ['row',()=>xpSvg('shrine'),'Shrine','Works like a priory. No tile may put two shrines beside one priory, or two priories beside one shrine.'],
          ['line','Followers on a shrine and a priory side by side race. The first finished scores 9, the other gets nothing.'],
+         ['line','With the sixth shrine box the priory may stand beside any tile of the besieged town.'],
          ['row',()=>xpSvg('firework'),'Festival','After a firework tile, place a follower as usual, or take any one figure of yours home.']]},
          {id:'small2',title:'Signs, shadow, houses',blocks:[
           ['row',()=>xpSvg('meeple'),'Field signs','On a sign tile, all players add a follower beside one of their own, or all take one home.'],
@@ -247,7 +248,7 @@ const PAGES=[
                ['line','Before you lay a tile, one follower beside the fever may flee along its road, town or field.'],
                 ['line','When regions meet, only the newest outbreak stays alive. When the 18 fleas are used up, the oldest outbreak ends.']]},
                 {id:'wheel',title:'Wheel of luck',blocks:[
-                ['line','A tile with a wheel mark moves the hog 1, 2 or 3 sectors. The sector where it stops counts at once.'],
+                ['line','The box has 72 tiles of its own in place of the base tiles. One with a wheel mark moves the hog 1, 2 or 3 sectors. The sector where it stops counts at once.'],
                 ['line','Luck: 3 points for you. Tax: each follower in a town brings 1 for each of your followers and each banner there. Famine: each farmer brings 1 for each finished town of its field.'],
                 ['line','Storm: 1 for each follower at home. Inquisition: 2 for each monk. Plague: everybody takes one follower home.'],
                 ['line','Instead of a follower on the tile you may put one on a crown space. When the hog stops there it brings 3, or 6 when it is alone in a sector with two spaces.']]},
@@ -258,8 +259,18 @@ const PAGES=[
                  ['line','Swap: your follower may take the place of the nearest rival.'],
                  ['line','Catch: throw to the next player. A catch brings them 5, a miss brings you 5. Too short brings them 5.']]},
  {id:'festival',title:'City festival',blocks:[
-  ['line','A finished town with the hall gives 3 more.'],
-  ['line','A finished church with the lily gives 3 more to the player with most followers on its nine tiles. Ties all get them.']]},
+  ['line','The town with the hall gives 3 more to whoever scores it. Ties all get them.'],
+  ['line','The two churches with the lily score like a priory. The player with most followers on the church and the eight tiles round it gets 3 more. Ties all get them.'],
+  ['line','Unfinished at the end of the game, they give the same 3.']]},
+ {id:'toll',title:'Toll houses',blocks:[
+  ['row',()=>xpSvg('toll'),'Toll house','Instead of placing a follower, put your toll house on a free crossroads or village where two or more roads end. Later you may move it the same way.'],
+  ['line','When a road that ends there is finished, by anybody, you take toll: 1 for each farm, garden or rogue beside the road and 3 for each group of travellers, times the number on your house, 1 or 2.'],
+  ['line','After a toll with travellers the house turns to its other number at the end of the turn.'],
+  ['line','At the end of the game an open road there pays 1 for each picture and each group.']]},
+ {id:'arcade',title:'The arcade',blocks:[
+  ['row',()=>xpSvg('arcade'),'The arcade','Whoever lays it picks one of two uses at once.'],
+  ['line','Swap: one of your followers on the map changes places with a rival’s. The rival may refuse, but then gives one follower out of the game.'],
+  ['line','Town bonus: when the arcade’s town is finished, everybody with a follower in it counts open towns as finished at the end of the game.']]},
  {id:'wagers',title:'Wagers',blocks:[
   ['line','After a tile with a betting table everybody may lay one chip face down.'],
   ['line','When its road or town is finished, count the tiles. A chip with that number brings that many points. The single 4 brings 8.'],
@@ -281,13 +292,18 @@ const PAGES=[
   ['line','A follower on a graveyard comes home when eight tiles surround it and brings one more guard.'],
   ['line','An old castle, once surrounded, pays 2 for each of the nine tiles with fog. At the end of the game it pays 1, and 1 for each foggy tile round it.']]},
  {id:'sheet',title:'The country maps',blocks:[
-  ['line','Choose one of ten sheets on the Extras page. Tiles lie only on its squares. The start tile and one or two tiles from the bag lie on villages with a red edge. Everybody has nine followers.'],
+  ['line','Choose a map on the Extras page. Coast to Coast is two sheets in one: 346 squares, four start villages, every tile twice in the bag. Tiles lie only on its squares. The start tile and one or two tiles from the bag lie on villages with a red edge. Everybody has nine followers.'],
   ['line','A tile touches a laid tile as always. A printed town counts as laid once a tile touches it: then everybody may build on beside it.'],
   ['line','Where a road or a town is printed over the border, your tile must match it. It counts as one more tile.'],
   ['line','Where nothing is printed, any side fits. A road or town that reaches the border, waves or a sight is finished there.'],
   ['line','Each banner pays 2, on roads too, and 1 at the end of the game.'],
   ['line','A priory at the border needs only the squares there are, and pays 1 for each.'],
   ['line','A ferry line joins two squares over the sea. Once a road reaches one end, everybody may go on at the other. The line counts as one more tile of the road, and its banners pay.']]},
+ {id:'villages',title:'Village rules',blocks:[
+  ['line','On a country map you may play with one of three rules for the villages, the squares with a small house.'],
+  ['line','One more tile: whoever lays a tile on a village lays one more at once, once a turn.'],
+  ['line','2 points: a tile on a village costs 2 points.'],
+  ['line','Village roads: a finished road pays 2 more for each open village that touches one of its tiles side by side.']]},
  {id:'chips',title:'Map markers, maps 1 to 3',blocks:[
   ['line','Lay a tile on a marker: take it and score its 1 or 2 points at once.'],
   ['line','Seven Towns (and High Island): 4 points of markers make one of your followers on the map count as two until he comes home. Once in a turn, after the follower.'],
@@ -295,7 +311,7 @@ const PAGES=[
   ['line','Two Lands: once a round, after your turn, you may send a follower to the isle and take one more turn.'],
   ['line','Three markers of one value, or of three colours, are spent at once: all your followers on the isle come back.'],
   ['line','Markers left at the end pay nothing.']]},
- {id:'chips2',title:'Map markers, maps 4 to 10',blocks:[
+ {id:'chips2',title:'Map markers, maps 4 to 11',blocks:[
   ['line','Low Coast: before you draw, pay a marker of an island\u2019s colour and take the open tile of one of its two stacks instead. The game ends with the bag.'],
   ['line','Sunny Cape: a marker you take goes out again, face up, on a free square in the rows of its colour. Whoever covers it scores double, and it is gone. A square with banners pays 2 for each at once.'],
   ['line','Eastern Plains and Western Range: a marker lets you look at one hidden tile on a square of its colour. Then it is out of the game.'],
@@ -324,9 +340,9 @@ const PAGES=[
   ['line','Nobody leaves the quarter where the overseer stands.'],
   ['line','At the end the market sends farmers to the fields.']]},
  {id:'market',title:'The market city',blocks:[
-  ['line','Four roads leave the city. When a road that leads there is finished you may give up its points and send one follower from it to a trade.'],
+  ['line','Four roads leave the city. When a road that leads there is finished, over crossroads too, whoever scores it may send one follower from it to a trade. Without another follower on the road you give up its points.'],
   ['line','Wagons: 1 more for each tile of every road you finish. Mint: 3 for each banner of a finished town you stand in.'],
-  ['line','Books: 4 for each finished priory, also of others. Tannery: at the end 2 for each finished town beside your fields.'],
+  ['line','Books: 4 for each finished priory, also of others. Tannery: at the end 2 for each farm building in your fields.'],
   ['line','The follower stays there to the end. One of yours in each trade.']]},
 
 
@@ -349,9 +365,9 @@ const PAGES=[
 window.RV_PAGES=PAGES.map(p=>({id:p.id,blocks:p.blocks}));   // the Boxes and cards page shows the same rule text
 // a page of an added box shows only when its box is in play (on the start screen: when it is switched on)
 const PAGE_ON={river:'river r2 r3',taverns:'ic',merchants:'tb',crown:'kr',wyrm:'wy',lady:'wy',towers:'tw',prisoners:'tw',abbey:'ab',cart:'ab',granary:'ab',bridge:'sp',keep:'sp',bazaar:'sp',shepherd:'hi',hills:'hi',circus:'ci',acrobats:'ci',showmaster:'ci',
-  small1:'sg sk sh fe',small2:'cs c2 ph lb',small3:'go fl',small4:'mg wr',small5:'rb',small6:'sc',small7:'fr',small8:'ms',small9:'tr',small10:'ri',small11:'si',small12:'tu',small13:'lo',small14:'mo m2',small15:'gi',small16:'pl',wheel:'wf',fair:'sl',festival:'da',wagers:'be',capital:'cp',market:'fm',half:'hf',fog:'gh',sheet:'mp',chips:'mk',chips2:'mk',together:'co',together2:'co'};
+  small1:'sg sk sh cz fe',toll:'tl',arcade:'px',villages:'mp',small2:'cs c2 ph lb',small3:'go fl',small4:'mg wr',small5:'rb',small6:'sc',small7:'fr',small8:'ms',small9:'tr',small10:'ri',small11:'si',small12:'tu',small13:'lo',small14:'mo m2',small15:'gi',small16:'pl',wheel:'wf',fair:'sl',festival:'da',wagers:'be',capital:'cp',market:'fm',half:'hf',fog:'gh',sheet:'mp',chips:'mk',chips2:'mk',together:'co',together2:'co'};
 // pages that share several small boxes: [switches, name, number of blocks]; only the parts in play are shown
-const PAGE_PARTS={small1:[['sg sk','sieges',2],['sh','shrines',2],['fe','festival',1]],small2:[['cs c2','field signs',1],['c2','',1],['ph','shadow helper',1],['lb','little buildings',1]],small4:[['mg','mage and witch',2],['wr','wind roses',3]],small3:[['go','gold',3],['fl','gliders',2]]};
+const PAGE_PARTS={small1:[['sg sk','sieges',2],['sh cz','shrines',2],['cz','',1],['fe','festival',1]],small2:[['cs c2','field signs',1],['c2','',1],['ph','shadow helper',1],['lb','little buildings',1]],small4:[['mg','mage and witch',2],['wr','wind roses',3]],small3:[['go','gold',3],['fl','gliders',2]]};
 for(const p of PAGES){const ks=PAGE_ON[p.id],parts=PAGE_PARTS[p.id],all=p.blocks;if(ks)p.on=()=>{const e=G&&G.ex&&!G.over&&G.order.length?G.ex:UI.setup||{},has=q=>q.split(' ').some(k=>e[k]);
   if(parts){const on=parts.filter(q=>has(q[0])),t=on.map(q=>q[1]).filter(Boolean).join(', ');let i=0;p.blocks=[];for(const q of parts){if(has(q[0]))p.blocks.push(...all.slice(i,i+q[2]));i+=q[2]}if(t)p.title=t[0].toUpperCase()+t.slice(1)}
   return has(ks)}}

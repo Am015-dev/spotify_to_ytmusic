@@ -22,7 +22,7 @@ function turn(X,p,tid,r,x,y,left){const t=id(X,tid);X.G.stack=Array(left==null?1
   const q=X.performMove({act:'place',x,y,r},p);if(!q.success)throw new Error('place '+tid+' '+q.error);if(X.G.step==='fig')X.performMove({act:'skip'},p)}
 // a turn on tile k with a figure step, for seat p
 function turnOn(X,k,p){X.G.stack=[id(X,'FL_F6')];X.G.cur={p,t:X.G.tiles[k].t,k,bonus:false,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='fig'}
-const fmTiles=['FM_00','FM_10','FM_20','FM_30','FM_01','FM_11','FM_21','FM_31'];
+const fmTiles=['wd','wa','md','ma','bd','ba','td','ta'].map(q=>'FM_'+q);
 const cityRoot=X=>X.ev('find(G.tiles["1,1"].s0+TSEG[G.tiles["1,1"].t].findIndex(s=>s.ty==="C"))');
 const roadRoot=(X,k)=>X.ev(`find(G.tiles["${k}"].s0+TSEG[G.tiles["${k}"].t].findIndex(s=>s.ty==="R"))`);
 // the finished city (set-up) and a mkt step set up by hand: seat asked p for road r, the scoring seat c
@@ -38,11 +38,11 @@ tst('the 8 tiles start the map; the start tile is not in the stack',()=>{const X
   ok(G.stack.every(t=>X.TT[t].set!=='fm'),'no city tile in the bag')});
 tst('the city counts as a finished town for a farmer outside',()=>{const X=fresh({fm:true},2,2),G=X.G;
   const C=cityRoot(X);eqT('city finished at once',1,G.fd[C].done);eqT('a town',"C",G.fd[C].ty);
-  ok(X.ev(`fieldCities(G.fd[find(G.tiles["0,0"].s0+TSEG[G.tiles["0,0"].t].findIndex(s=>s.ty==="F"))]).has(${C})`),'a field beside the city counts it')});
+  ok(X.ev(`fieldCities(G.fd[find(G.tiles["0,2"].s0+TSEG[G.tiles["0,2"].t].findIndex(s=>s.ty==="F"))]).has(${C})`),'a field beside the city counts it')});
 tst('the four roads are linked; a road behind a crossing is linked; one that is not joined is not',()=>{const X=fresh({fm:true},2,3),G=X.G;
-  for(const k of ['1,0','3,0','2,1','0,1'])ok(X.ev(`mktLinked(${roadRoot(X,k)})`),'road of '+k+' is linked');
-  // a three-way tile BE_RRR east of the east gate: its road to the east lies behind the crossing
-  lay(X,'BE_RRR',0,4,0);const behind=X.ev(`find(G.tiles["4,0"].s0+TSEG[G.tiles["4,0"].t].findIndex((s,i)=>s.ty==="R"&&s.e[0]===1))`);
+  for(const k of ['1,0','3,1','2,3','0,2'])ok(X.ev(`mktLinked(${roadRoot(X,k)})`),'road of '+k+' is linked');
+  // a three-way tile BE_RRR east of the east road: its road to the east lies behind the crossing
+  lay(X,'BE_RRR',0,4,1);const behind=X.ev(`find(G.tiles["4,1"].s0+TSEG[G.tiles["4,1"].t].findIndex((s,i)=>s.ty==="R"&&s.e[0]===1))`);
   ok(X.ev(`mktLinked(${behind})`),'road behind the crossing is linked');
   lay(X,'BA_LR',0,6,6);eqT('a lone road is not linked',false,X.ev(`mktLinked(find(G.tiles["6,6"].s0+TSEG[G.tiles["6,6"].t].findIndex(s=>s.ty==="R")))`))});
 tst('finishing a linked road asks each scorer in turn order from the mover',()=>{const X=fresh({fm:true},3,4),G=X.G;
@@ -76,11 +76,12 @@ tst('mint: 3 per banner of a finished town with a follower in it, also without t
   X.ev(`G.fd[${C}].pen=2;mktPaid(G.fd[${C}],${C},3,[],[{p:1,k:'f'}])`);eqT('mint 3 per banner for seat 1',6,G.pl[1].score)});
 tst('binder: 4 for every finished priory of anybody',()=>{const X=fresh({fm:true},2,11),G=X.G;G.mkt.q.binder.push({p:0,k:'f'});
   X.ev(`mktPaid({ty:'M'},0,0,[],[])`);eqT('binder 4 for seat 0 on the priory of anybody',4,G.pl[0].score)});
-tst('tanner: 2 per finished town beside a field with the majority, in finalScores(); wagon, mint, binder nothing there',()=>{const X=fresh({fm:true},2,12),G=X.G;
-  G.mkt.q.tanner.push({p:0,k:'f'});G.mkt.q.wagon.push({p:0,k:'f'});G.mkt.q.mint.push({p:0,k:'f'});G.mkt.q.binder.push({p:0,k:'f'});
-  putFig(X,0,sOf(X,'0,0','F'));const fs=X.finalScores();const mk=fs.det.filter(d=>d.ty==='MK');
-  ok(mk.length>0,'a tanner entry');ok(mk.every(d=>d.k==='tanner'),'only the tanner entries');for(const d of mk){X.__r=d.r;eqT('2 per finished town beside it',2*X.ev('fieldCities(G.fd['+d.r+']).size'),d.pts)}
-  ok(fs.add[0].extra>=mk.reduce((a,d)=>a+d.pts,0),'counted in the extra of seat 0')});
+tst('tanner: 2 for each farm building in a field with the majority, only in finalScores()',()=>{const X=fresh({fm:true},2,12),G=X.G;
+  for(const q of ['tanner','wagon','mint','binder'])G.mkt.q[q].push({p:0,k:'f'});
+  putFig(X,0,sOf(X,'1,0','F'));const mk=X.finalScores().det.filter(d=>d.ty==='MK');   // the first field of the wagon makers' road: the south field of the double tile, it holds its farm building
+  eqT('one farm building, 2 points',[[2,[0],'tanner']],mk.map(d=>[d.pts,d.win,d.k]))});
+tst('a second follower on the road scores it although the first was sent',()=>{const X=fresh({fm:true},2,14),G=X.G;closeNorth(X,0,[0,0,1]);
+  X.performMove({act:'mkt',q:'wagon',k:'f'},0);eqT('3 squares and 3 from the wagon makers',[6,0],G.pl.map(p=>p.score));eqT('one stays, one is home again',1,G.mkt.q.wagon.length)});
 tst('not with the river: the market city is off with the river',()=>{const X=fresh({fm:true,river:true},2,13);ok(!X.G.mkt,'no market with the river')});
 
 // ---- whole games ----
