@@ -1,9 +1,9 @@
 {
  "about": "Every way to play that the sources name. engine = key in RULES of engine.js. offered: may the player choose it.",
- "play": "home",
+ "play": "tour",
  "variants": [
-  {"id": "home", "engine": "home", "offered": true, "what": "Rule sheet of the box. 12 discs a side (6 each in pairs). The better side of a round scores the difference. First to 100. This is what Play starts.", "source": "BOOK, ENC"},
-  {"id": "tour", "engine": "tour", "offered": true, "what": "Match rules. 8 discs each, 6 each in pairs. 4 rounds; 2 points for a round, 1 each when level. Level after 4: one more round (that last point CHAMP only). The disc may stick out over the quadrant line.", "source": "MATCH, CHAMP"},
+  {"id": "home", "engine": "home", "offered": true, "what": "Rule sheet of the box. 12 discs a side (6 each in pairs). The better side of a round scores the difference. First to 100.", "source": "BOOK, ENC"},
+  {"id": "tour", "engine": "tour", "offered": true, "what": "Match rules. 8 discs each, 6 each in pairs. 4 rounds; 2 points for a round, 1 each when level. Level after 4: one more round (that last point CHAMP only). The disc may stick out over the quadrant line. This is what Play starts.", "source": "MATCH, CHAMP"},
   {"id": "race", "engine": "race", "offered": true, "what": "Final of a tournament: match rules, but first to 9 points (some play to 11, or best of three races to 5).", "source": "MATCH"},
   {"id": "youth", "engine": "youth", "offered": true, "what": "Match rules with 6 discs each.", "source": "CHAMP"},
   {"id": "hide-off", "change": {"hide": "off"}, "offered": true, "what": "Without the rule about the middle: with no rival disc on the board a shot may stop anywhere.", "source": "BOOK, ENC"},

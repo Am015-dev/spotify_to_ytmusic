@@ -24,7 +24,7 @@ window.FireRoom = (() => {
     const nt = new THREE.CanvasTexture(night); nt.colorSpace = THREE.SRGBColorSpace; const pane = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 5.6), new THREE.MeshBasicMaterial({ map: nt })); pane.position.set(wx, 6.6, -1.1); B.add(pane); for (const [w, h, x, y] of [[5.4, .5, 0, 3], [5.6, .6, 0, -3], [.5, 6.4, -2.5, 0], [.5, 6.4, 2.5, 0], [.22, 5.6, 0, 0], [4.8, .22, 0, .2]]) put(w, h, .7, beam, wx + x, 6.6 + y, -.9);
     if (wide) { put(1, 17, 1, beam, -3.4, 6, -.7); put(46, 1, 1.2, beam, 0, 11.6, -.5); } const bench = box(12, .5, 1.6, beam, 0, Y + .5, -9.2); bench.castShadow = false;
     // things on the table, outside the board and the bowls
-    const cd = candle(ft), m1 = mug('#8a5a34'), m2 = mug('#6d7f86'); if (wide) { cd.position.set(-7.4, Y, -1.4); m1.position.set(7.3, Y, .8); m2.position.set(-6.9, Y, 3.4); m2.rotation.y = 2; m1.rotation.y = -.6; } else { cd.position.set(-3.55, Y, -5.2); m1.position.set(3.7, Y, -5.3); m2.visible = false; } cd.scale.setScalar(wide ? 1.25 : .95); m1.scale.setScalar(wide ? 1.35 : 1); m2.scale.setScalar(1.35); R.add(cd, m1, m2);
+    const cd = candle(ft), m1 = mug('#8a5a34'), m2 = mug('#6d7f86'); if (wide) { cd.position.set(-8.3, Y, -3.9); m1.position.set(7.9, Y, -3.3); m2.position.set(-7.5, Y, 4); m2.rotation.y = 2; m1.rotation.y = -.6; } else { cd.position.set(-3.55, Y, -5.2); m1.position.set(3.7, Y, -5.3); m2.visible = false; } cd.scale.setScalar(wide ? 1.25 : .95); m1.scale.setScalar(wide ? 1.35 : 1); m2.scale.setScalar(1.35); R.add(cd, m1, m2);
     return { root: R, flames: fl, candle: cd, fire: new THREE.Vector3(X, 0, zB + 2.4) };
   }
   return { build, tex };

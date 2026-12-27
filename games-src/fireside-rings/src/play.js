@@ -20,14 +20,15 @@ const FRP = (() => {
     for (const s of [0, 1]) { const p = $('#pl' + s), old = p.dataset.c; p.querySelector('.pt').textContent = c[s]; if (old != null && +old !== c[s]) { p.classList.remove('tick'); void p.offsetWidth; p.classList.add('tick'); } p.dataset.c = c[s]; }
     const turn = busy === 'end' ? -1 : G.turn; document.querySelectorAll('.seat').forEach(e => e.classList.toggle('turn', +e.dataset.seat === turn));
     $('#pl0').classList.toggle('turn', turn >= 0 && sideOf(turn) === 0); $('#pl1').classList.toggle('turn', turn >= 0 && sideOf(turn) === 1);
-    $('#score').innerHTML = prac ? '<b>Practice</b>' : `<span>${G.rules.rounds ? 'Round ' + G.round + ' of ' + Math.max(G.rules.rounds, G.round) : 'First to ' + G.rules.target}</span><b><i class="r"></i>${G.score[0]} : ${G.score[1]}<i class="b"></i></b>`;
+    const rn = busy === 'end' && rounds.length ? rounds[rounds.length - 1].n : G.round;   // while we count, it is still the old round
+    $('#score').innerHTML = prac ? '' : `<span>${G.rules.rounds ? 'Round ' + rn + ' of ' + Math.max(G.rules.rounds, rn) : 'First to ' + G.rules.target}</span><b><i class="r"></i>${G.score[0]} : ${G.score[1]}<i class="b"></i></b>`;
     tags();
   }
   // counted from what lies on the table in this moment, so the number changes when the disc does
   function shown() { const c = [0, 0]; for (const d of T.items) if (d.where === 'bowl') c[d.side] += 20; else if (d.where === 'board') c[d.side] += E.ptsAt(d.x, d.y); return c; }
   function tags() { // the two bowls and the two stacks say their number
     if (!FRT.box()) return; for (const s of [0, 1]) { const b = $('#tb' + s), k = $('#ts' + s), [bx, by] = FRT.BOWLS[s], [sx, sy] = FRT.STACKS[s], n = FRT.inW('bowl', s).length, l = FRT.inW('stack', s).length + (T.items.some(d => d.where === 'me' && d.side === s) ? 1 : 0);
-      const put = (e, x, y, t) => { const p = FRT.at(x, y - 66, 0); if (e.dataset.t !== t) { e.innerHTML = t; e.dataset.t = t; } e.style.transform = `translate(${Math.round(Math.max(36, Math.min(innerWidth - 36, p.x)))}px,${Math.round(p.y)}px) translate(-50%,-30%)`; };
+      const put = (e, x, y, t) => { const p = FRT.at(x, y - (s ? -74 : 66), 0); if (e.dataset.t !== t) { e.innerHTML = t; e.dataset.t = t; } e.style.transform = `translate(${Math.round(Math.max(36, Math.min(innerWidth - 36, p.x)))}px,${Math.round(p.y)}px) translate(-50%,-30%)`; };
       put(b, bx, by, prac ? '' : `20s <b>${n}</b>`); put(k, sx, sy, prac ? '' : `<b>${l}</b> left`); }
     const t = $('#talk'); if (t.dataset.seat) { const f = document.querySelector('.seat[data-seat="' + t.dataset.seat + '"]'); if (f) { const r = f.getBoundingClientRect(); t.style.left = Math.min(innerWidth - 226, Math.max(8, r.left)) + 'px'; t.style.top = r.bottom + 8 + 'px'; } }
   }
@@ -35,7 +36,7 @@ const FRP = (() => {
   function seats() { // the regulars: who is who, and whose colour
     const h = i => { const p = W.PEOPLE[cfg.who[i - 1]]; return `<div class="seat s${sideOf(i)}" data-seat="${i}"><img alt="" src="media/face-${cfg.who[i - 1]}.webp"><span><b>${p.n}</b><small>${G.n === 4 && i === 2 ? 'your partner' : p.job}</small></span></div>`; };
     $('#them').innerHTML = prac ? '' : G.seats.map((s, i) => i ? h(i) : '').join(''); $('#pl1').hidden = $('#pl0').hidden = !!prac; $('#top').classList.toggle('four', G.n === 4);
-    if (FRT.view() && FRT.view().people) FRT.view().people(prac ? [] : cfg.who.slice(0, G.n - 1), G.seats.map(s => s.q));
+    if (FRT.view() && FRT.view().people) FRT.view().people(prac ? ['jost'] : cfg.who.slice(0, G.n - 1), G.seats.map(s => s.q));
   }
 
   // ---- a shot, step by step as the engine saw it ----
@@ -61,8 +62,8 @@ const FRP = (() => {
   async function second(R, name) {
     const ev = R.r.events, a = ev.find(e => e.type === 'knock' || e.type === 'peg'), z = ev.filter(e => e.type === 'knock' || e.type === 'sunk' || e.type === 'edge').pop(); if (!a || !z || GX.reduced() || !GX.animMs(1)) return;
     const f = Math.max(0, a.t - .13), to = Math.min(R.T, z.t + .2), i = Math.round(a.t / R.dt), p = R.F[Math.min(i, R.F.length - 1)][R.ids.indexOf(a.a)], lim = 150, d = Math.hypot(p[0], p[1]) || 1, c = Math.min(1, lim / d), Z = { k: 1, x: p[0] * c, y: p[1] * c };
-    skip = { on: false }; $('#again').hidden = false; $('#again b').textContent = name; T.zoom = Z; show(R, f); const len = to - f, sp = Math.max(.16, Math.min(.35, len / 2.6));
-    await FRT.move(260, k => { Z.k = 1 + .3 * k; }); await run(R, sp, f, to, true); await FRT.wait(260); show(R, R.T); await FRT.move(skip.on ? 1 : 240, k => { Z.k = 1.3 - .3 * k; }); T.zoom = null; $('#again').hidden = true; skip = null; FRT.wake();
+    skip = { on: false }; $('#sign').hidden = true; $('#again').hidden = false; $('#again b').textContent = name; T.zoom = Z; show(R, f); const len = to - f, sp = Math.max(.16, Math.min(.35, len / 2.6));
+    const g = gen; await FRT.move(260, k => { Z.k = 1 + .3 * k; }); await run(R, sp, f, to, true); await FRT.wait(260); if (g !== gen) return; show(R, R.T); await FRT.move(skip && skip.on ? 1 : 240, k => { Z.k = 1.3 - .3 * k; }); T.zoom = null; $('#again').hidden = true; skip = null; FRT.wake();
   }
   // What came of it: 20s into the bowls, lost discs into the ditch, each with its reason at the disc.
   async function settle(R, my) {
@@ -78,7 +79,7 @@ const FRP = (() => {
     plates(); if (told || over.length) await FRT.wait(200);
   }
   async function shoot(shot, seat, how) {
-    const my = seat === 0, g = gen, R = record(shot), before = G, res = E.play(G, shot); busy = 'run'; shots++; L.lit = []; L.ring = L.rail = L.aim = L.plan = null; L.gauge = 0; $('#sign').classList.remove('mine');
+    const my = seat === 0, g = gen, R = record(shot), before = G, res = E.play(G, shot); busy = 'run'; shots++; L.lit = []; L.ring = L.rail = L.aim = L.plan = null; L.gauge = 0; $('#sign').classList.remove('mine'); if (my) $('#say').textContent = '';
     const me = T.items.find(d => d.where === 'me'); if (me) { me.id = R.r.id; me.where = 'board'; }
     const pts = R.r.discs.find(d => d.id === R.r.id), text = W.tell(seatName(seat), R.r, pts ? E.ptsAt(pts.x, pts.y) : 0);
     if (!prac) { // the evening is saved the moment the disc leaves the finger
@@ -129,7 +130,7 @@ const FRP = (() => {
   function tally(o) { const n = names(); return `<table class="tally"><tr><th></th><th class="s0">${n[0]}</th><th class="s1">${n[1]}</th></tr><tr><td>In the bowl</td>${[0, 1].map(s => `<td>${cell(o.t[s], 20)}</td>`).join('')}</tr>${[15, 10, 5].map(w => `<tr><td>${{ 15: 'Inner circle', 10: 'Middle ring', 5: 'Outer ring' }[w]}</td>${[0, 1].map(s => `<td>${cell(o.p[w][s], w)}</td>`).join('')}</tr>`).join('')}<tr class="sum"><td>On the table</td><td>${o.c[0]}</td><td>${o.c[1]}</td></tr></table>`; }
   const names = () => G.n === 4 ? ['You and ' + seatName(2), seatName(1) + ' and ' + seatName(3)] : ['You', seatName(1)];
   function roundEnd(e) {
-    busy = 'end'; const o = rounds[rounds.length - 1], up = e.side, nm = names(); said = ''; line(''); plates(o.c); FRS.play('round'); const last = G.over;
+    busy = 'end'; const o = rounds[rounds.length - 1], up = e.side, nm = names(); said = ''; line(''); $('#pops').innerHTML = ''; plates(o.c); FRS.play('round'); const last = G.over;
     const pts = o.won[up] === 1 ? '1 point' : o.won[up || 0] + ' points';
     card(`<h2>${up == null ? 'Round ' + e.round + ' is level' : up ? nm[1] + ' take'.concat(G.n === 4 ? '' : 's') + ' round ' + e.round : 'Round ' + e.round + ' is yours'}</h2>${tally(o)}<p class="won">${up == null ? (G.rules.score === 'diff' ? 'Nobody scores.' : 'One point each.') : (up ? nm[1] + (G.n === 4 ? ' score ' : ' scores ') : 'You score ') + pts + (G.rules.score === 'diff' ? ', the difference.' : '.')} <b>${e.score[0]} : ${e.score[1]}</b></p>`, [[last ? 'See the result' : 'Next round', () => last ? end() : fresh()]]);
     if (last) store.put({ G, cfg, ditch, rounds, said: '', shots }); else save();

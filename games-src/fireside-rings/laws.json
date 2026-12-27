@@ -1,0 +1,32 @@
+{
+ "slug": "fireside-rings",
+ "commit": "c4e71f13",
+ "eye": {
+  "laptop": {
+   "touches": 30,
+   "median": 271,
+   "far": 0,
+   "most": 512
+  },
+  "phone": {
+   "touches": 30,
+   "median": 125,
+   "far": 0,
+   "most": 215
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 32,
+  "silent": 0,
+  "who": "not yet shown to a stranger (step 4)"
+ },
+ "random": {
+  "games": 40,
+  "normal": 0,
+  "easy": 0,
+  "hint": 0,
+  "empty": 0,
+  "note": "this game has no hint; every shot is free in place, direction and force"
+ }
+}
