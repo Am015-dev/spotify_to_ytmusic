@@ -322,7 +322,7 @@ function dockSelect() {
 // the helper's pick for one hero
 function hintSel(f, quick) {   // quick: nobody asked, only the line of text needs a card
   var save = G.sel, m; if (quick) { G.sel = {}; E.liveHeroes(G).forEach(function (h) { if (h.id !== f.id) G.sel[h.id] = 1; }); }
-  try { if (!quick) { G.sel = Object.assign({}, G.sel); E.liveHeroes(G).forEach(function (h) { if (h.id !== f.id) G.sel[h.id] = 1; }); } m = quick ? AI.choose(G) : AI.plan(G); } catch (e) { m = null; }
+  try { m = quick ? AI.choose(G) : AI.plan(G, f.id); } catch (e) { m = null; }
   G.sel = save; return m && m.t === 'sel' ? m.cards : null;
 }
 // a half whose attack would find nobody while another half would do something: the first tap says so, a second tap plays it

@@ -71,7 +71,8 @@
     if (w && t.kind === 'boss' && (G.figs.some(function (f) { return f.type === w && f.pos; }) || keys(G, function (h) { return h.t === 'door' && !h.open; }).length)) { T.ev(G, { e: 'warded', id: t.id }); return 0; }
     if ((s.hard || {})[t.type] && !G.falls) return Math.min(n, t.hp - 1); return n;
   };
-  R.hurt = function (G, t, n, src) {   // somebody was hurt: the fans see it, the Engine drinks it
+  R.hurt = function (G, t, n, src, by) {   // somebody was hurt: the fans see it, the Engine drinks it. by = the id of who did it, when that one has left the board
+    by = by || src && src.id; if (on(G) && G.pr.burst && G.pr.burst[by] && t.hp <= n && t.kind !== 'obj') (G.pr.imps = G.pr.imps || []).push(t.pos);   // 16: dead of a burst, an elite hush comes where he stood
     var a = on(G) && sc(G).arena && src && src.team !== t.team && t.kind !== 'obj', b = a && nearFan(G, t.team === 'm' ? src.pos : t.pos); if (b && (t.cls === 'ringer' && src.team === 'm' || t.team === 'm' && src.kind === 'hero' && src.cls !== 'ringer')) turn(G, b, 'm');
     if (!on(G) || !sc(G).drink || t.kind === 'boss' || t.kind === 'obj') return;
     G.figs.forEach(function (b) { if (b.kind !== 'boss' || !b.pos) return; var h = Math.min(n, b.max - b.hp); if (h > 0) { b.hp += h; T.ev(G, { e: 'heal', id: b.id, n: h, drink: 1 }); } });
@@ -82,7 +83,7 @@
     if (!on(G)) return; var P = G.pr;
     if (t.kind === 'obj') { P.gone[t.tag] = (P.gone[t.tag] || 0) + 1; P.at[t.tag] = P.at.last = k; if (t.hides) G.hex[k].tr = t.hides; if (t.bang) beside(G, t).forEach(function (f) { if (f.pos) T.damage(G, f, t.bang, null); }); return; }
     if (t.kind !== 'mon' && t.kind !== 'boss') return; var b = base(t.type); P.killed[b] = (P.killed[b] || 0) + 1; P.at[t.type] = k;
-    var lv = (D.MON[t.type] || {}).leaves; if (lv) put(G, lv[0], lv[1], k);
+    var lv = (D.MON[t.type] || {}).leaves; if (lv) put(G, lv, t.elite, k); if ((D.MON[t.type] || {}).imps) (P.burst = P.burst || {})[t.id] = 1;
   };
   function beside(G, t) { return G.figs.filter(function (f) { return f !== t && f.pos && f.kind !== 'obj' && [t.pos, t.pos2].some(function (k) { return k && E.dist(f.pos, k, G) === 1; }); }); }   // figures next to a thing (things are no figures)
   // ---------- the ring (23): fans in a row between the fight and the stands. Red fans (team m) can be struck or healed, 2 x (heroes - 1) turns one; blue ones (team h) are left alone by everybody
@@ -167,7 +168,7 @@
       current: function (n) { G.figs.filter(function (f) { return f.pos && f.kind !== 'obj' && !G.hex[f.pos].ex && (!n || inRoom(G, f, n)); }).sort(function (a, b) { return n ? rc(a.pos)[1] - rc(b.pos)[1] : -reading(a.pos, b.pos); }).forEach(function (f) { if (E.fig(G, f.id) && f.pos) step(G, f, 1); }); },
       hatch: function (a, by, into) { G.figs.filter(function (f) { return f.type === a && f.pos && G.figs.some(function (o) { return o.type === by && o.pos && E.dist(o.pos, f.pos, G) === 1; }); }).forEach(function (f) { var k = f.pos, n = f.elite ? 2 : 1; gone(G, f); for (var i = 0; i < n; i++) put(G, into, true, k); }); },
       swallow: function (by, a, r, into) { G.figs.filter(function (f) { return f.type === by && f.pos; }).forEach(function (o) { var p = G.figs.filter(function (f) { return f.type === a && f.pos && E.rdist(G, o.pos, f.pos) <= r; }).sort(function (x, y) { return E.dist(x.pos, o.pos) - E.dist(y.pos, o.pos); })[0]; if (!p) return; var k = p.pos; gone(G, p); put(G, into, true, k); T.addCond(G, o, 'stn'); }); },
-      become: function (a, b) { G.figs.filter(function (f) { return f.type === a; }).forEach(function (f) { var st = D.monStats(b, G.L, f.elite), lost = f.max - f.hp; f.type = b; f.max = st.hp; f.hp = Math.max(1, st.hp - lost); if (!G.md[b]) G.md[b] = E.clone(G.md[a]); }); delete G.md[a]; G.order.forEach(function (o) { if (o.mt === a) o.mt = b; }); G.place.forEach(function (p) { if (p.L.m === a) p.L.m = b; }); T.ev(G, { e: 'become', a: a, b: b }); },
+      become: function (a, b) { if (G.md[a] && !G.md[b]) G.md[b] = E.clone(G.md[a]); G.figs.filter(function (f) { return f.type === a; }).forEach(function (f) { var st = D.monStats(b, G.L, f.elite), lost = f.max - f.hp; f.type = b; f.max = st.hp; f.hp = Math.max(1, st.hp - lost); }); delete G.md[a]; G.order.forEach(function (o) { if (o.mt === a) o.mt = b; }); G.place.forEach(function (p) { if (p.L.m === a) p.L.m = b; }); T.ev(G, { e: 'become', a: a, b: b }); },
       collapse: function (n, dmg) {
         var ks = keys(G, function (h) { return rooms(G, n).indexOf(h.t === 'door' ? -1 : h.room) >= 0; }), hit = [], ds = keys(G, function (h) { return h.t === 'door' && h.rooms.some(function (r) { return rooms(G, n).indexOf(r) >= 0; }); }); ks = ks.concat(ds); ds.forEach(function (k) { var d = G.hex[k]; if (d.open) return; delete d.lock; d.open = true; T.ev(G, { e: 'door', k: k, self: 1 }); d.rooms.forEach(function (r) { T.reveal(G, r); }); }); G.falls = 1; G.dopen = null;
         G.figs.filter(function (f) { return f.pos && ks.indexOf(f.pos) >= 0; }).forEach(function (f) { if (f.kind === 'hero') hit.push(f); else if (f.kind !== 'obj') gone(G, f); });
@@ -189,7 +190,7 @@
 
   // ---------- when the rules are read ----------
   R.run = function (G, when) {
-    if (!on(G) || G.done || !G.pr) return; var s = sc(G), q = Q(G), op = G.pr.op = G.pr.op || {};
+    if (!on(G) || G.done || !G.pr) return; (G.pr.imps || []).splice(0).forEach(function (k) { put(G, 'hush', true, k); }); var s = sc(G), q = Q(G), op = G.pr.op = G.pr.op || {};
     Object.keys(G.rm).forEach(function (n) { if (op[n] == null && q.open(+n)) op[n] = G.round; });
     (s.rules || []).forEach(function (r, i) {
       if ((r.on || 'now') !== when || G.pr.f[i] != null && (!r.every || G.pr.f[i] === G.round) || !r.if(q)) return;
@@ -203,7 +204,7 @@
   var flush = W.flush; W.flush = function (G) { flush(G); R.run(G, 'now'); };
   var lost = W.lost; W.lost = function (G, gl) { if (on(G) && sc(G).lose) { var why = sc(G).lose(Q(G)); if (why) { G.why = why; return true; } } return lost(G, gl); };
   // a rule that is due but not read yet comes before the goal: the blow that breaks the last stone also calls the last foes
-  function due(G, q) { return (sc(G).rules || []).some(function (r, i) { return (r.on || 'now') === 'now' && !r.every && G.pr.f[i] == null && r.if(q); }); }
+  function due(G, q) { return (G.pr.imps || []).length > 0 || (sc(G).rules || []).some(function (r, i) { return (r.on || 'now') === 'now' && !r.every && G.pr.f[i] == null && r.if(q); }); }
   var reached = W.reached; W.reached = function (G, gl) { if (gl.t !== 'pub') return reached(G, gl); var q = Q(G); return !!sc(G).win(q) && !due(G, q); };
   // the goal chip: a few words and a number
   R.prog = function (G) {

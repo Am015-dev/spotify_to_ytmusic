@@ -202,7 +202,7 @@
     if (a.self) return [f];
     if (a.same) return [E.fig(G, c.who)].filter(function (o) { return o && o.pos && !o.exh; });
     return G.figs.filter(function (o) {
-      var fan = a.friend && a.t === 'heal' && o.tag === 'fan' && o.team === 'm'; if (!o.pos || o.exh || (o.kind === 'obj' && !a.obj && !fan)) return false;
+      var fan = a.friend && a.t === 'heal' && o.tag === 'fan' && o.team === 'm'; if (!o.pos || o.exh || (o.kind === 'obj' && !a.obj && !fan && !(o.ours && f.team === 'm'))) return false;
       if (a.obj && a.t === 'aff' && o.kind !== 'obj') return false;
       if (a.both ? o === f : a.friend ? !fan && (o.team !== f.team || (o === f && !a.me)) : o.team !== foe) return false;
       if (a.friend && o.kind === 'sum' && o.ally && !(a.t === 'heal')) return false;

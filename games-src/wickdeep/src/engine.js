@@ -1085,7 +1085,7 @@
   }
   function findFocus0(G, m, spec, info) {
     var R = reach(G, m, null, { fly: info.fly }), best = null;
-    var foes = G.figs.filter(function (o) { return o.team !== m.team && o.pos && !o.exh && !o.cond.inv && o.kind !== 'obj'; });
+    var foes = G.figs.filter(function (o) { return o.team !== m.team && o.pos && !o.exh && !o.cond.inv && (o.ours || o.kind !== 'obj'); });
     foes.forEach(function (o) {
       var range = spec.r || 1, bc = null;
       attackHexes(G, m, o, range).forEach(function (k) { var x = R[k]; if (!x) return; var oc = figAt(G, k); if (oc && oc !== m) return; var c = x.c + x.pen * 1000; if (bc === null || c < bc) bc = c; });
@@ -1142,7 +1142,7 @@
       return;
     }
     var range = spec.r || 1;
-    var cands = G.figs.filter(function (o) { return o.team !== m.team && o.pos && !o.exh && !o.cond.inv && o.kind !== 'obj' && rdist(G, m.pos, o.pos) <= range && los(G, m.pos, o.pos); });
+    var cands = G.figs.filter(function (o) { return o.team !== m.team && o.pos && !o.exh && !o.cond.inv && (o.ours || o.kind !== 'obj') && rdist(G, m.pos, o.pos) <= range && los(G, m.pos, o.pos); });
     if (!cands.length) return;
     if (focus && cands.indexOf(focus) < 0) return;   // no attack unless the focus can be attacked; extra targets only with it (truth AI-15)
     cands.sort(function (a, b) { return (a === focus ? -1 : 0) - (b === focus ? -1 : 0) || dist(a.pos, m.pos) - dist(b.pos, m.pos) || initOf(G, a) - initOf(G, b); });
@@ -1492,7 +1492,7 @@
     var A = G.ask; G.ask = null;
     var alive = true;
     if (A.ward && mv.t === 'take') { var wd = fig(G, A.ward); if (wd) alive = damage(G, wd, A.n, A.src ? fig(G, A.src) : null, true); }
-    else if (mv.t === 'take' && A.n > 0) { W.pub.hurt(G, f, A.n); if (f.lrest && A.src && (fig(G, A.src) || {}).team === 'm') up(f, 'woken'); f.hp -= A.n; f.taken = (f.taken || 0) + A.n; f.minhp = Math.min(f.minhp == null ? f.max : f.minhp, Math.max(0, f.hp)); ev(G, { e: 'dmg', id: f.id, n: A.n, hp: f.hp }); if (f.hp <= 0) { kill(G, f, A.src ? fig(G, A.src) : null); alive = false; } }
+    else if (mv.t === 'take' && A.n > 0) { W.pub.hurt(G, f, A.n, 0, A.src); if (f.lrest && A.src && (fig(G, A.src) || {}).team === 'm') up(f, 'woken'); f.hp -= A.n; f.taken = (f.taken || 0) + A.n; f.minhp = Math.min(f.minhp == null ? f.max : f.minhp, Math.max(0, f.hp)); ev(G, { e: 'dmg', id: f.id, n: A.n, hp: f.hp }); if (f.hp <= 0) { kill(G, f, A.src ? fig(G, A.src) : null); alive = false; } }
     else if (mv.t === 'block') { f.hand.splice(f.hand.indexOf(mv.c), 1); f.lost.push(mv.c); ev(G, { e: 'block', id: f.id, n: A.n, cards: [mv.c] }); }
     else if (mv.t === 'block2') { var two = mv.cs && mv.cs.length === 2 && mv.cs.every(function (c) { return f.disc.indexOf(c) >= 0; }) ? mv.cs.slice() : f.disc.slice(0, 2); f.disc = f.disc.filter(function (c) { return two.indexOf(c) < 0; }); f.lost = f.lost.concat(two); ev(G, { e: 'block', id: f.id, n: A.n, cards: two }); }
     if (A.after) { A.after.dmg = mv.t === 'take' ? A.n : 0; attackRest(G, A.after, alive); if (G.pend) { G.ask = G.pend; G.pend = null; return; } }

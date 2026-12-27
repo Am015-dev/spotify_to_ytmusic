@@ -9,7 +9,7 @@
   // 'on' rings every step. Menu > Help > Guide.
   var GKEY = 'wickdeep-coach';
   function guideMode() { try { return localStorage.getItem(GKEY) || 'auto'; } catch (e) { return 'auto'; } }
-  function guideOn() { var m = guideMode(); if (m === 'on') return true; return !!NX.hint || !!lesson(); }
+  function guideOn() { var m = guideMode(); if (m === 'on') return true; return !!NX.hint && NX.hint === JSON.stringify(G && G.ask) + '|' + (G && G.round) || !!lesson(); }   // an old hint is over at once: the button is back for the next question
   window.WDGuide = { mode: guideMode, set: function (m) { try { localStorage.setItem(GKEY, m); } catch (e) { } nxUpdate(); }, on: guideOn, hint: function () { NX.hint = JSON.stringify(G.ask) + '|' + G.round; nxUpdate(); } };
   var RKEY = 'wickdeep-rooms-v1';
   // ---------- the first game: three small fights (D.ROOMS in scen.js), free choice, no ring unless 8 s pass without a tap ----------
@@ -161,12 +161,12 @@
       if ((s === 'rest' || f.hand.length < 2) && $('lrbtn')) return { el: $('lrbtn'), say: who(f) + (f.hand.length < 2 ? 'Out of cards: tap Rest to get them back.' : 'Low on cards: tap Rest to get your played cards back.') };
       if (s === 'rest') s = [];   // resting is not allowed yet (fewer than 2 played cards): ring a card instead
       var c = s.filter(function (x) { return p.indexOf(x) < 0; })[0] || f.hand.filter(function (x) { return p.indexOf(x) < 0; })[0];
-      var say = p.length ? who(f) + 'Pick one more card.' : who(f) + (think && s[0] ? (D.CARD[s[0]].i <= 30 ? 'be early. ' : D.CARD[s[0]].i >= 60 ? 'let them come. ' : '') : '') + 'Tap the glowing card.';
+      var say = p.length ? who(f) + (think ? 'now ' + D.CARD[c].n + ', the glowing card.' : 'Pick one more card.') : who(f) + (think && AI.toward(G, f) ? 'no foe in sight, walk to ' + AI.toward(G, f) + '. ' : think && s[0] ? (D.CARD[s[0]].i <= 30 ? 'be early. ' : D.CARD[s[0]].i >= 60 ? 'let them come. ' : '') : '') + (think && s[0] ? 'Tap ' + D.CARD[c].n + ', the glowing card.' : 'Tap the glowing card.');
       return { el: cardBtn(c), say: say };
     }
     if (UI.useK && G.hex[UI.useK] && G.hex[UI.useK].ob ) return { el: q('#usebtn'), say: PLACE.useText(UI.useK) };   // a thing on the board is picked: say what it will do
     var m = aiMove(), fig = curFig(); if (!m) return { el: q('#pbtns .btn.go') || q('#pbtns .btn'), say: 'Tap the glowing button.' };
-    var pre = who(fig);
+    var pre = who(fig), way = AI.toward(G, fig);
     switch (m.t) {
       case 'el': return { el: btnByText(D.EL_NAME[m.e]), say: pre + 'choose an element.' };
       case 'card': if (A.h === 'haste') return { el: cardBtn(m.c), say: pre + 'one more bottom half.' }; break;
@@ -174,12 +174,12 @@
       case 'half': {
         var el = m.basic ? q('#tray .cd[data-c="' + m.c + '"] .basic button[data-b="' + m.h + '"]') : q('#tray .cd[data-c="' + m.c + '"] .half[data-h="' + m.h + '"]'), k = halfKind(m);
         var noFoe = k === 'atk' && fig && !E.attackTargets(G, fig, E.parse(m.basic ? 'a2' : D.CARD[m.c][m.h])[0]).length;
-        return { el: el, say: pre + (k === 'move' ? 'tap the glowing ' + (!m.basic && E.parse(D.CARD[m.c][m.h])[0].jump ? 'Jump.' : 'Move to walk.') : noFoe ? 'no foe in reach. Tap the glowing Attack to ' + (A.h === 'second' ? 'end your turn.' : 'use up this card.') : k === 'atk' ? 'tap the glowing Attack.' : k === 'heal' ? 'tap the glowing Heal.' : k === 'shield' ? 'tap the glowing Shield.' : 'tap the glowing half.') };
+        return { el: el, say: pre + (k === 'move' ? 'tap the glowing ' + (!m.basic && E.parse(D.CARD[m.c][m.h])[0].jump ? 'Jump.' : way ? 'Move to walk to ' + way + '.' : 'Move to walk.') : noFoe ? 'no foe in reach. Tap the glowing Attack to ' + (A.h === 'second' ? 'end your turn.' : 'use up this card.') : k === 'atk' ? 'tap the glowing Attack.' : k === 'heal' ? 'tap the glowing Heal.' : k === 'shield' ? 'tap the glowing Shield.' : 'tap the glowing half: ' + halfWords(m.basic ? 'a2' : D.CARD[m.c][m.h]).split(/[.;,]/)[0] + '.') };
       }
       case 'hex': {
-        var h = G.hex[m.k], dt = UI.doorK === m.k || (h && (h.t === 'door' || h.ex));
+        var h = G.hex[m.k], dt = UI.doorK === m.k || (h && (h.t === 'door' && !h.open || h.ex && !/the (door|chest)/.test(way)));
         if (offBoard(m.k) && nxHex !== m.k) { nxHex = m.k; var hw = hexWorld(m.k), fw2 = fig && fig.pos ? hexWorld(fig.pos) : hw; CAM.fit = false; CAM.x = (hw.x + fw2.x) / 2; CAM.y = (hw.y + fw2.y) / 2; clampCam(); drawNow(); }   // the helper's hex is off the screen: bring it on, never ring a different hex
-        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'start' ? 'tap a glowing start hex to place your hero.' : A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'place' ? 'choose where the foe stops.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : A.h === 'cmdhex' ? askWords(A) + '.' : A.h === 'dig' ? 'tap the obstacle to break it.' : h && h.plate ? 'walk onto the floor plate: it opens the barred door.' : dt ? 'walk to the glowing ' + (h && h.ex ? 'exit.' : 'door.') : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
+        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'start' ? 'tap a glowing start hex to place your hero.' : A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'place' ? 'choose where the foe stops.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : A.h === 'cmdhex' ? askWords(A) + '.' : A.h === 'dig' ? 'tap the obstacle to break it.' : h && h.tr ? 'walk to the glowing chest and end your turn there.' : h && h.plate ? 'walk onto the floor plate: it opens the barred door.' : dt ? 'walk to the glowing ' + (h && h.ex ? 'exit.' : 'door.') : way ? 'tap the glowing tile: it is on the way to ' + way + '.' : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
       }
       case 'endturn': return { el: $('endbtn'), say: pre + 'nothing more to do: tap End turn.' };
       case 'more': return { el: hot(m.k), say: pre + 'step closer first.' };
@@ -188,7 +188,7 @@
       case 'finish': return { el: $('finbtn'), say: 'Goal met and no foe left: finish the round.' };
       case 'tgt': { var t = E.fig(G, m.id); if (UI.aim === m.id && $('mycard')) return { el: $('mycard'), say: pre + 'turn your card.' }; if (t && t.pos && offBoard(t.pos) && nxTgt !== t.pos) { nxTgt = t.pos; var tw = hexWorld(t.pos), fw = fig && fig.pos ? hexWorld(fig.pos) : tw; CAM.fit = false; CAM.x = (tw.x + fw.x) / 2; CAM.y = (tw.y + fw.y) / 2; clampCam(); drawNow(); }   // the foe to hit is off the board view: bring it (and the hero) in
         return { el: (t && hot(t.pos)) || q('#hot .hot.atk') || q('#hot .hot'), say: pre + (A.h === 'heal' ? 'tap the glowing hero to heal.' : A.h === 'cmd' || A.h === 'cmdtgt' ? askWords(A) : 'tap the glowing foe to hit it.') }; }
-      case 'skip': return { el: btnByText('Skip'), say: pre + 'nothing in reach: tap Skip.' };
+      case 'skip': return { el: btnByText('Skip'), say: pre + (A.h === 'move' ? 'you stand well here: tap Skip.' : 'nothing in reach: tap Skip.') };
       case 'ok': return { el: btnByText('OK'), say: pre + 'stunned this turn: tap OK.' };
       case 'srest': return { el: $('srb') || btnByText('Rest') || btnByText('OK'), say: pre + 'rest: lose 1 random played card, get the others back in your hand.' };
       case 'nosrest': return { el: btnByText('No'), say: pre + 'a short rest loses 1 random played card to get the others back. Not needed yet: tap No.' };

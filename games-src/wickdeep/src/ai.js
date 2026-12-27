@@ -21,6 +21,15 @@
     return out;
   }
   function spots(l) { return l.map(function (o) { return o.pos; }).concat(l.filter(function (o) { return o.pos2; }).map(function (o) { return o.pos2; })); }   // every space they stand on
+  // nobody to fight in sight (R.wise: nobody worth it): the round is for walking
+  // is a friend who can still walk here more than two rounds behind this door?
+  function behind(G, f, k) { var F = field(G, [k]); return E.liveHeroes(G).some(function (o) { return o !== f && o.pos && F[o.pos] > 6; }); }
+  function calm(G) { return !foes(G, { team: 'h' }).length; }
+  // on an empty floor: what the hero walks to, in words ('' while there is somebody to fight)
+  function toward(G, f) {
+    if (!f || !f.pos || !calm(G)) return ''; var F = field(G, [f.pos]), k = goalHexes(G).filter(function (x) { return F[x] != null; }).sort(function (a, b) { return F[a] - F[b]; })[0], h = k && G.hex[k]; if (!h) return '';
+    return h.t === 'door' ? 'the door' : h.tr ? 'the chest' : h.ex ? 'the exit' : h.plate ? 'the floor plate' : h.lot ? 'the crate' : h.ob ? 'the ' + (D.OB_NAME[h.ob.t] || 'way on').toLowerCase() : '';
+  }
   // walking distance from a set of hexes (walls and pillars respected, doors passable)
   function field(G, targets) {
     var F = {}, q = targets.slice(); targets.forEach(function (k) { F[k] = 0; });
@@ -38,10 +47,11 @@
   }
   var CV = { stn: 2.6, dis: 2, imm: 1.3, mud: 1, poi: 1, wnd: 1.2, crs: 1.2, str: 1.6, bls: 1.4, inv: 1.5 };
   function condValue(l) { return (l || []).reduce(function (s, c) { return s + (CV[c] || 0.8); }, 0); }
-  function halfValue(G, f, text, isTop) {
-    var v = 0, acts = E.parse(text), near = nearestFoeDist(G, f), hurt = f.max - f.hp, mv = 0;
+  // worth: what the card is good for in a fight, wherever the hero stands now (which one to lose)
+  function halfValue(G, f, text, isTop, worth) {
+    var v = 0, acts = E.parse(text), near = nearestFoeDist(G, f), walk = near === 99 && !worth, hurt = f.max - f.hp, mv = 0;
     var dig = acts.some(function (a) { return a.t === 'dig'; }) && f.pos ? E.digHexes(G, f, acts.filter(function (a) { return a.t === 'dig'; })[0].v).length : 0;
-    acts.forEach(function (a) { if (a.t === 'move') mv = a.v; });
+    acts.forEach(function (a) { if (a.t === 'move') mv = a.v; }); if (worth) near = Math.min(near, 2);
     acts.forEach(function (a) {
       if (a.ifd && !dig || a.ifgo || a.ifkill && !(f.rnd.kill > 0) || a.ifdoor) return; if (a.need && !E.can(G, a.need.e)) return;
       var w = 0;
@@ -58,13 +68,13 @@
         case 'mktrap': w = near <= (a.r || 1) + 2 ? 1.5 : 0.3; break; case 'mtrap': w = 0.3; break; case 'token': w = near <= 4 ? 4 : 2; break; case 'mbless': w = -1.5; break;
         case 'rnd': w = { dis: near <= 3 ? 1.6 : 0.3, atk: 1.2, matk: 1.2, dbl: 3, xshd: near <= 2 ? 3 : 0.5, imm: 1.2, bait: -2 }[a.k] || 0; break;
         case 'turn': w = a.k === 'grant' ? 1.5 : 1; break;
-        case 'move': w = a.v * (near > 1 ? 0.8 : 0.25) + (a.jump ? 0.5 : 0) + (a.by ? 1.5 : 0); break;
+        case 'move': w = a.v * (walk ? 2 : near > 1 ? 0.8 : 0.25) + (a.jump ? 0.5 : 0) + (a.by ? 1.5 : 0); break;
         case 'heal': w = Math.min(a.v, a.r ? Math.max(hurt, 2) : hurt) * (a.all ? 1.5 : 1.1) + condValue(a.cond) * 0.3; break;
         case 'shield': w = a.v * (near <= 4 ? 1.4 + (f.pers.some(function (p) { return p.k === 'spk'; }) ? 1 : 0) : 0.3); break;
         case 'retal': w = a.v * (near <= 3 ? 1.2 : 0.2); break;
-        case 'pers': w = lasting(G, f, a, near); break;
-        case 'summon': w = 5; break; case 'blessall': w = 2; break; case 'loot': w = 0.5; break; case 'xp': w = a.v * 0.25; break;
-        case 'lost': w = -(f.hand.length + f.disc.length > 6 ? 2.5 : 4); break;
+        case 'pers': w = lasting(G, f, a, near) * (walk ? 0.2 : 1); break;
+        case 'summon': w = walk ? 1 : 5; break; case 'blessall': w = 2; break; case 'loot': w = 0.5; break; case 'xp': w = a.v * 0.25; break;
+        case 'lost': w = walk ? -12 : -(f.hand.length + f.disc.length > 6 ? 2.5 : 4); break;
         case 'infuse': w = 0.4; break; case 'selfc': w = a.c === 'crs' ? -1 : 1.5; break; case 'recover': w = f.disc.length ? 2 : 0; break;
       }
       if (a.use && E.can(G, a.use.e)) w += 1.2; if (a.use2 && E.can(G, a.use2.e)) w += 1.2; v += w;
@@ -117,8 +127,9 @@
         // one hero at a time
         var hid = mv[0].id, h = E.fig(G, hid), mine = mv.filter(function (m) { return m.id === hid; });
         var lr = mine.filter(function (m) { return m.t === 'lrest'; })[0];
+        if (calm(G)) { var must = mine.filter(function (m) { return m.t === 'srest'; })[0]; if (h.hand.length < 2 && (lr || must)) return must && (!lr || h.hp * 2 >= h.max) ? must : lr; lr = null; }   // cards are the clock: on an empty floor only an empty hand rests
         if (lr && (h.hand.length < 2 || (h.hand.length <= 3 && h.disc.length >= 3 && h.hp * 2 < h.max) || (h.hand.length <= 2 && h.disc.length >= 4))) return lr;
-        var sr = mine.filter(function (m) { return m.t === 'srest'; })[0]; if (sr && h.hand.length <= 2 && h.hand.length + h.disc.length >= 3) return sr;
+        var sr = mine.filter(function (m) { return m.t === 'srest'; })[0]; if (sr && !calm(G) && h.hand.length <= 2 && h.hand.length + h.disc.length >= 3) return sr;
         var best = null, bv = -1e9;
         mine.forEach(function (m) { if (m.t !== 'sel') return; var v = pairValue(G, h, m.cards[0], m.cards[1]); if (v > bv) { bv = v; best = m; } });
         return best || mine[0];
@@ -153,6 +164,7 @@
           if (sc.goal.t === 'loot' && G.hex[k].tr || sc.goal.t === 'look' && G.hex[k].lot) s += 80;
           if (sc.goal.t === 'escort' && G.hex[k].ex) s -= 40;   // keep the exits free for the ally
           if (sc.goal.t === 'survive' && fs.length && d < 99) s += Math.min(d, 5) * 5 - (atk && d <= range ? 0 : 0); else if (fs.length && d < 99) s -= d * 3; else { var gdd = GF[k] != null ? GF[k] : 99; s -= gdd * 4; }
+          if (!fs.length && G.hex[k].t === 'door' && !G.hex[k].open && behind(G, f, k)) s -= 6;   // stand before the door until the last friend is close
           if (G.hex[k].coin) s += 2; if (f.clap && f.clap.at === k) s += 12;
           var hx = G.hex[k]; if (hx.web) s -= 9; if (G.devil && G.devil.k === k) s -= 12; if (W.wet(G, hx)) s -= 4; if (hx.cur != null) s -= 3; if (sc.goal.t !== 'light' && D.SCEN[G.sc].reg === 'wax' && W.lit(G, k)) s += 4; if (hx.ob && hx.ob.t === 'note' && !hx.ob.read) s += 1;
           if (G.hex[k].t === 'trap') s -= 25; if (G.hex[k].t === 'haz') s -= 8;
@@ -200,7 +212,7 @@
       case 'heal': { var bh = null, br = 2; A.ids.forEach(function (id) { var o = E.fig(G, id), r = o.hp / o.max; if (r < br) { br = r; bh = id; } }); if (bh && br >= 1 && (A.a.cond || []).indexOf('poi') >= 0) return { t: 'skip' }; return { t: 'tgt', id: bh }; }
       case 'summon': { var bk = null, bd = 99; A.hexes.forEach(function (k) { var d = nearestFoeDist(G, f, k); if (d < bd) { bd = d; bk = k; } }); return { t: 'hex', k: bk || A.hexes[0] }; }
       case 'recover': return mv[0];
-      case 'lrest': { var low = null, lv = 1e9; f.disc.forEach(function (c) { var C = D.CARD[c], v = halfValue(G, f, C.top, 1) + halfValue(G, f, C.bot, 0); if (v < lv) { lv = v; low = c; } }); return { t: 'lose', c: low }; }
+      case 'lrest': { var low = null, lv = 1e9; f.disc.forEach(function (c) { var C = D.CARD[c], v = halfValue(G, f, C.top, 1, 1) + halfValue(G, f, C.bot, 0, 1); if (v < lv) { lv = v; low = c; } }); return { t: 'lose', c: low }; }
       case 'srest': return (A.must || f.hand.length <= 2) ? { t: 'srest' } : { t: 'nosrest' };
       case 'srest2': return { t: 'srest' };
       case 'push': { var pk = A.hexes.filter(function (k) { return G.hex[k].t === 'pit' && E.fig(G, A.t).team === 'm'; })[0] || A.hexes.filter(function (k) { return G.hex[k].t === 'trap' || G.hex[k].t === 'haz'; })[0]; return { t: 'hex', k: pk || A.hexes[0] }; }
@@ -212,22 +224,20 @@
         if (arm && A.n >= 2) return arm;   // spent armour comes back on a long rest: use it on a real hit
         var left = f.hand.length + f.disc.length;
         if (left <= 2 || (A.n < f.hp && !(A.n >= 5 && left >= 8))) return { t: 'take' };
-        var b2s = mv.filter(function (m) { return m.t === 'block2'; }), val = function (c) { var C = D.CARD[c]; return halfValue(G, f, C.top, 1) + halfValue(G, f, C.bot, 0); };
+        var b2s = mv.filter(function (m) { return m.t === 'block2'; }), val = function (c) { var C = D.CARD[c]; return halfValue(G, f, C.top, 1, 1) + halfValue(G, f, C.bot, 0, 1); };
         var cheap2 = b2s.sort(function (x, y) { return val(x.cs[0]) + val(x.cs[1]) - val(y.cs[0]) - val(y.cs[1]); })[0];
         if (cheap2 && f.hand.length >= 3) return cheap2;
         var okc = mv.filter(function (m) { return m.t === 'block'; }).map(function (m) { return m.c; });
-        var cheap = null, cv = 1e9; okc.forEach(function (c) { var C = D.CARD[c], v = halfValue(G, f, C.top, 1) + halfValue(G, f, C.bot, 0); if (v < cv) { cv = v; cheap = c; } });
+        var cheap = null, cv = 1e9; okc.forEach(function (c) { var C = D.CARD[c], v = halfValue(G, f, C.top, 1, 1) + halfValue(G, f, C.bot, 0, 1); if (v < cv) { cv = v; cheap = c; } });
         return (okc.length >= 2 && cheap) ? { t: 'block', c: cheap } : (cheap2 || { t: 'take' });
       }
     }
     return mv[0];
   }
-  // the Hint button: a sound plan anybody could say at the table (the two earliest cards, the nearest foe), not the best move (that is plan.js, the test parties' player)
-  function plan(G) {
-    var m = choose(G), A = G.ask; if (!m) return m;
-    if (m.t === 'sel') { var I = function (x) { return x.cards.map(function (c) { return D.CARD[c].i; }).sort(function (a, b) { return a - b; }); }; return E.validMoves(G).filter(function (x) { return x.t === 'sel' && x.id === m.id; }).sort(function (a, b) { var p = I(a), q = I(b); return p[0] - q[0] || p[1] - q[1]; })[0]; }
-    if (m.t === 'tgt' && A.h === 'target') { var f = E.fig(G, A.id); return { t: 'tgt', id: A.ids.slice().sort(function (a, b) { return E.dist(f.pos, E.fig(G, a).pos) - E.dist(f.pos, E.fig(G, b).pos); })[0] }; }
-    return m;
+  // the Hint button: the planner's answer (plan.js), thought about for less than a second. id = the hero who picks cards
+  function plan(G, id) {
+    var m = g.WDPLAN && g.WDPLAN.choose(G, { ms: 700, id: id }) || choose(G), walk = function (c) { return E.parse(D.CARD[c].bot).reduce(function (n, a) { return n + (a.t === 'move' ? a.v : 0); }, 0); };
+    return m && m.t === 'sel' && calm(G) ? Object.assign({}, m, { cards: m.cards.slice().sort(function (a, b) { return walk(b) - walk(a); }) }) : m;   // on an empty floor the card that walks is named first
   }
-  g.WDAI = { choose: choose, plan: plan, halfValue: halfValue, pairValue: pairValue, foes: foes, field: field, spots: spots, goalHexes: goalHexes };
+  g.WDAI = { choose: choose, plan: plan, halfValue: halfValue, pairValue: pairValue, foes: foes, field: field, spots: spots, goalHexes: goalHexes, calm: calm, toward: toward, behind: behind };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -117,7 +117,7 @@ ok('I choose the elements (ww26), and turn one into another (ww19)', () => { con
 ok('modifier cards that push, shield, heal a friend, call two elements, hurt all around', () => { const { G, f, g, ms: [a, b] } = arena('ratter', 9, [['wight', E1], ['wight', W1]]); g.hp -= 3; const h = g.hp; f.amd.draw.push({ v: 1, push: 2, shd: 1, fh: 1, near: 1, e: ['fire', 'light'] }); half(G, 'ra2', 'top', on(a)); return E.dist(a.pos, at) === 3 && f.rnd.shd === 1 && g.hp === h + 1 && lost(b) === 1 && G.infq.join() === 'fire,light'; });
 // ---------- foes ----------
 ok('foes: burst when they fall (ghoul), thorns this round (ogre), more with a friend beside me (spider), self damage (wight)', () => {
-  const x = arena('warden', 9, [['ghoul', E1, 1]]); x.G.blockAsk = false; const h = x.f.hp; T.damage(x.G, x.ms[0], 5, null); const a = x.f.hp === h - 1;
+  const x = arena('warden', 9, [['ghoul', E1, 1]]); x.G.blockAsk = false; const h = x.f.hp; T.damage(x.G, x.ms[0], 5, null); const a = x.f.hp === h - 4;
   const y = arena('warden', 9, [['ogre', E1]]); y.G.blockAsk = false; foeTurn(y.G, y.ms[0], 'rnd:thorn:3'); y.ms[0].rnd.thorn = 3; const h2 = y.f.hp; half(y.G, 'wa4', 'top'); const b = y.f.hp === h2 - 3;
   const z = arena('warden', 9, [['spider', E1], ['ogre', W1]]); z.G.blockAsk = false; const h3 = z.f.hp; foeTurn(z.G, z.ms[0], 'm+0, a+0 W:pal:+2'); const c = z.f.hp === h3 - 5;
   const w = arena('warden', 9, [['wight', E1]]); w.G.blockAsk = false; foeTurn(w.G, w.ms[0], 'a+2, d1 self ifatk'); return a && b && c && lost(w.ms[0]) === 1; });
@@ -128,11 +128,11 @@ ok('foes: a trap beside them (bandit), the eye that needs no reach (ooze), coins
   const w = arena('warden', 9, [['acolyte', E1]]); w.G.blockAsk = false; w.ms[0].hp -= 20; foeTurn(w.G, w.ms[0], 'a+0 leech'); const d = lost(w.ms[0]) === 15;
   const v = arena('warden', 9, [['thrall', E1], ['thrall', W1]]); v.G.blockAsk = false; v.G.el.fire = 2; foeTurn(v.G, v.ms[0], 'a-5 C:fire:wnd'); return a && b && c && d && !v.G.el.fire && v.f.cond.wnd; });
 ok('foes that are hard to hit and foes that aim well (elite Hush, elite Rat Mother)', () => { const x = arena('warden', 9, [['hush', E1]]); x.ms[0].elite = true; x.G.ev = []; half(x.G, 'wa4', 'top'); const a = x.G.log.some(e => e.e === 'atk' && e.dis); const y = arena('warden', 9, [['mother', E1]]); y.ms[0].elite = true; T.doAttack(y.G, y.ms[0], y.f, { t: 'atk', v: 1 }); return a && y.G.log.some(e => e.e === 'atk' && e.adv); });
-ok('bosses: the engine mends itself, the abbot leaps and raises, the Unlit snuffs, calls bats and jumps on', () => {
+ok('bosses: the engine mends itself, the abbot leaps and raises, the Unlit snuffs, calls a Hush and jumps on', () => {
   const put = (b, k) => { const x = arena('warden', 9, []); x.G.blockAsk = false; const m = { id: 'b1', kind: 'boss', team: 'm', type: b, pos: k, hp: 30, max: 60, cond: {}, rnd: {}, num: 1 }; x.G.figs.push(m); return Object.assign(x, { m }); };
   const a = put('engine', E3); foeTurn(a.G, a.m, 'sp1'); const b = put('abbot', E3); b.G.dead = [{ type: 'acolyte', elite: false, k: hx(8, 1) }]; foeTurn(b.G, b.m, 'sp1'); const c = put('abbot', E3); foeTurn(c.G, c.m, 'sp1');
   const d = put('unlit', E1); const h = d.f.hp; foeTurn(d.G, d.m, 'sp1'); const e = put('unlit', E1); e.g.pos = hx(4, 3); const h1 = e.f.hp, h2 = e.g.hp; foeTurn(e.G, e.m, 'sp2');
-  return a.m.hp === 30 + Math.floor(2 + 7 / 2) && b.G.figs.some(f => f.type === 'acolyte') && E.dist(b.m.pos, hx(8, 1)) <= 2 && E.dist(c.m.pos, c.g.pos) === 1 && d.f.hp === h - 2 && d.G.figs.some(f => f.type === 'bat') && e.f.hp < h1 && e.g.hp < h2; });
+  return a.m.hp === 30 + Math.floor(2 + 7 / 2) && b.G.figs.some(f => f.type === 'acolyte') && E.dist(b.m.pos, hx(8, 1)) <= 2 && E.dist(c.m.pos, c.g.pos) === 1 && d.f.hp === h - 2 && d.G.figs.some(f => f.type === 'hush') && e.f.hp < h1 && e.g.hp < h2; });
 // ---------- things ----------
 const withItem = (id, cls, foes, o) => arena(cls || 'ringer', 9, foes || [['wight', E1]], Object.assign({ items: [id] }, o));
 const useAt = h => (q, mv) => q.h === h ? mv.find(m => m.t === 'item') || null : null;
