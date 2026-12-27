@@ -1,11 +1,11 @@
 // Records the tutorial film of Wildhaven on the real page (the words: SCRIPT.md). One command, again after every change of the look:
-//   node games-src/wildhaven/film/make-film.js [phone|laptop] [--look=3d] [--stills] [--page=built.html] [--out=dir]
+//   node games-src/wildhaven/film/make-film.js [phone|laptop] [--look=3d: the map as a model; without it the drawn map] [--stills] [--page=built.html] [--out=dir]
 // Without --page it builds the game first. --stills: one picture per caption and no film (about a minute), to look at the pictures.
 // The clock is stepped: every picture is 40 ms of the game, however slow the machine. While a caption is read the game stands still.
 const { chromium } = require('playwright'), { execFileSync } = require('child_process'), fs = require('fs'), path = require('path');
 const gx = require('../../scripts/gx-serve.js'), ROOT = path.resolve(__dirname, '../../..');
 const arg = k => (process.argv.find(a => a.startsWith('--' + k + '=')) || '').slice(k.length + 3), STILLS = process.argv.includes('--stills');
-const OUT = path.resolve(arg('out') || '/tmp/wildhaven-film'), FPS = 25, SCENES = 12;
+const OUT = path.resolve(arg('out') || '/tmp/wildhaven-film'), FPS = 25, SCENES = 13;
 const VIEW = { phone: { viewport: { width: 402, height: 724 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }, laptop: { viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 } };
 
 // ---- drawn over the page: dimming with holes, rings, arrows, number tags, the finger, the caption band, the step counter
@@ -48,11 +48,12 @@ async function record(view, br, url) {
   await p.clock.pauseAt(new Date('2026-12-01T11:00:00'));
   const cdp = p.context().newCDPSession(p), list = [], caps = []; let k = 0, scene = 0, when = '', now = 0;
   const pic = async dur => { const f = String(k++).padStart(5, '0') + '.jpg'; const o = { path: path.join(dir, f), type: 'jpeg', quality: 93, timeout: 15000 }; await p.screenshot(o).catch(() => p.screenshot(o)); list.push([f, dur]); now += dur; };
+  const step1 = async () => { if (STILLS) now += 1 / FPS; else await pic(1 / FPS); };
   const F = (fn, a) => p.evaluate(fn, a), tick = async ms => { await p.clock.runFor(ms); await F(ms => { FILM.anim(ms); FILM.draw(); }, ms); };
-  const run = async (sec, till) => { for (let i = 0; i < sec * FPS; i++) { await tick(40); if (!STILLS) await pic(1 / FPS); if (till && i > 3 && await F(till)) return true; } return !till; };
+  const run = async (sec, till) => { for (let i = 0; i < sec * FPS; i++) { await tick(40); await step1(); if (till && i > 3 && await F(till)) return true; } return !till; };
   const hold = async sec => { if (sec > 0) await pic(sec); };
   // the words and rings fade; the dimmed table behind them stays dim from one caption to the next (no pulsing)
-  const fade = async (cap, dim, n) => { const [c0, d0] = await F(() => [FILM.S.capA, FILM.S.dim]); for (let i = 1; i <= n; i++) { await F(([c, d]) => { FILM.S.capA = c; FILM.S.dim = d; }, [c0 + (cap - c0) * i / n, d0 + (dim - d0) * i / n]); await tick(40); if (!STILLS) await pic(1 / FPS); } };
+  const fade = async (cap, dim, n) => { const [c0, d0] = await F(() => [FILM.S.capA, FILM.S.dim]); for (let i = 1; i <= n; i++) { await F(([c, d]) => { FILM.S.capA = c; FILM.S.dim = d; }, [c0 + (cap - c0) * i / n, d0 + (dim - d0) * i / n]); await tick(40); await step1(); } };
   // a target: css selector, or a function in the page that gives an element or [x, y, w, h]
   const rect = async (t, pad = 5) => { const r = await F(([t, pad]) => { const v = /^(\(|function|[a-z]+ =>)/.test(t) ? (0, eval)('(' + t + ')')() : [...document.querySelectorAll(t)].find(e => { const q = e.getBoundingClientRect(); return q.width > 2 && q.height > 2 && getComputedStyle(e).visibility !== 'hidden'; }); if (!v) return null; if (Array.isArray(v)) return v; const q = v.getBoundingClientRect(), x = Math.max(4, q.left - pad), y = Math.max(4, q.top - pad); return [x, y, Math.min(innerWidth - 4, q.right + pad) - x, Math.min(innerHeight - 4, q.bottom + pad) - y]; }, [String(t), pad]); if (!r) throw new Error(view + ', scene ' + scene + ': not on the screen: ' + t); return r; };
   const clear = async (dim = 0) => { if (await F(d => FILM.S.cap || FILM.S.dim > d, dim)) await fade(0, dim, dim ? 3 : 5); await F(() => { Object.assign(FILM.S, { boxes: [], tags: [], arrows: [], cap: '', sum: '', big: null, fx: null }); FILM.draw(); }); };
@@ -71,8 +72,8 @@ async function record(view, br, url) {
   const tap = async (t, o = {}) => {
     const b = await rect(t, 0), x = b[0] + b[2] * (o.at ? o.at[0] : .5), y = b[1] + b[3] * (o.at ? o.at[1] : .5), from = await F(() => [FILM.S.fx, FILM.S.fy]), sx = from[0] == null ? Math.min(VIEW[view].viewport.width - 40, x + 70) : from[0], sy = from[0] == null ? Math.min(VIEW[view].viewport.height - 50, y + 90) : from[1];
     if (await F(b => { const q = document.querySelector('#film .c').getBoundingClientRect(); return FILM.S.cap && b[0] < q.right && b[0] + b[2] > q.left && b[1] < q.bottom && b[1] + b[3] > q.top - 14; }, b)) { last(); await fade(0, 0, 3); await F(() => { FILM.S.cap = ''; }); }   // never a tap under the band
-    for (let i = 1; i <= 9; i++) { const e = 1 - Math.pow(1 - i / 9, 3); await F(([x, y, d]) => { Object.assign(FILM.S, { fx: x, fy: y, press: 0 }); if (d != null) FILM.draw(); }, [sx + (x - sx) * e, sy + (y - sy) * e, null]); if (!STILLS) await pic(1 / FPS); }
-    for (const v of [.6, 1, 1]) { await F(v => { FILM.S.press = v; FILM.draw(); }, v); if (!STILLS) await pic(1 / FPS); }
+    for (let i = 1; i <= 9; i++) { const e = 1 - Math.pow(1 - i / 9, 3); await F(([x, y, d]) => { Object.assign(FILM.S, { fx: x, fy: y, press: 0 }); if (d != null) FILM.draw(); }, [sx + (x - sx) * e, sy + (y - sy) * e, null]); await step1(); }
+    for (const v of [.6, 1, 1]) { await F(v => { FILM.S.press = v; FILM.draw(); }, v); await step1(); }
     last(); await F(() => { Object.assign(FILM.S, { dim: 0, boxes: [], tags: [], arrows: [], big: null, sum: '', cap: '' }); FILM.draw(); });
     if (phone) await p.touchscreen.tap(x, y); else { await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.up(); }
     await F(() => { FILM.S.press = 0; FILM.draw(); }); await run(o.wait == null ? .3 : o.wait, o.till);
@@ -86,7 +87,7 @@ async function record(view, br, url) {
   // contact sheets: every caption, and one picture per scene
   const sheet = (l, f) => execFileSync('montage', [...l.map(c => path.join(dir, c.picture)), '-tile', phone ? '6x' : '3x', '-geometry', (phone ? '402x' : '683x') + '+6+6', path.join(OUT, f)]);
   sheet(caps, view + '-all-captions.jpg'); sheet(caps.filter((c, i) => !caps[i + 1] || caps[i + 1].scene !== c.scene), view + '-contact.jpg');
-  if (STILLS) return console.log(view, 'pictures', caps.length, 'reading time', Math.round(now), 's');
+  if (STILLS) return console.log(view, 'pictures', caps.length, 'length', now.toFixed(1), 's');
   const txt = path.join(dir, 'list.txt'); fs.writeFileSync(txt, 'ffconcat version 1.0\n' + list.map(([f, d]) => `file ${f}\nduration ${d.toFixed(3)}`).join('\n') + `\nfile ${list[list.length - 1][0]}\n`);
   const mp4 = path.join(OUT, view + '.mp4'); execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-safe', '0', '-i', txt, '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2:out_color_matrix=bt709:out_range=tv,fps=' + FPS, '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-maxrate', '245k', '-bufsize', '2M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-movflags', '+faststart', mp4]);
   console.log(mp4, now.toFixed(1) + ' s', (fs.statSync(mp4).size / 1048576).toFixed(2) + ' MB');
@@ -95,7 +96,7 @@ async function record(view, br, url) {
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); let page = arg('page');
   if (!page) { const st = path.join(OUT, 'build'); execFileSync('python3', [path.join(ROOT, 'games-src/scripts/build-all.py'), 'wildhaven', '--no-check', '--out', st], { cwd: ROOT, stdio: 'ignore' }); page = path.join(st, 'wildhaven/index.html'); }
-  const url = await gx.url('wildhaven', { file: page, query: '?fx=1' + (arg('look') ? '&look=' + arg('look') : '') });
+  const url = await gx.url('wildhaven', { file: page, query: '?fx=1&look=' + (arg('look') || 'flat') });
   const exe = '/opt/pw-browsers/chromium', br = await chromium.launch({ ...(fs.existsSync(exe) ? { executablePath: exe } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const views = ['phone', 'laptop'].filter(v => !process.argv.some(a => a === 'phone' || a === 'laptop') || process.argv.includes(v));
   const done = await Promise.allSettled(views.map(v => record(v, br, url))); done.forEach((d, i) => { if (d.reason) { console.log(views[i], 'FAILED', d.reason.message.slice(0, 400)); process.exitCode = 1; } });
