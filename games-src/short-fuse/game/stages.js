@@ -6,7 +6,7 @@ const FG=(function(){
   const on=()=>!!(UI.first&&G&&G.mission===F.N),st=()=>UI.first?UI.first.stage:0;
   const pl=(n,w)=>n+' '+w+(n===1?'':'s'),Who=s=>nm(s)+"'s",word=v=>v==='Y'?'yellow':String(v);
   const left=()=>wires()-wires(x=>x.cut);
-  const fresh=s=>({stage:s,turns:0,n:{},told:{},missed:UI.first?UI.first.missed:0,sum:UI.first?UI.first.sum:{}});
+  const fresh=s=>({stage:s,turns:0,n:{},told:UI.first?UI.first.told:{},missed:UI.first?UI.first.missed:0,sum:UI.first?UI.first.sum:{}});
   const saved=()=>{const s=lsGet(KEY,null);return s&&s.G&&s.G.st&&!s.G.over&&s.f&&s.f.stage>=1&&s.f.stage<=F.STAGES?s:null};
   const done=()=>!!lsGet(KEY+'_done',0);
   function store(){if(on()&&!G.over)lsSet(KEY,{f:UI.first,G})}
@@ -41,7 +41,7 @@ const FG=(function(){
       const w=W.find(q=>q.si===sel.tg[0].st&&q.k===sel.tg[0].k);if(!w)return null;const r=factRead(V,w.si,w.k),one=r.vals.length===1?UNCODE(r.vals[0]):null;
       if(one!=null&&held[one]){if(one==='Y')return say(null,'Tap your yellow: yellow matches only yellow.',my('Y').slice(0,1));return say(null,s===1?`Tap your ${one}: the same number cuts both wires.`:`Tap your ${one}.`,my(one).slice(0,1))}
       return say(null,`This wire can be ${factList(r.vals)}. Tap yours.`,[])}
-    if(s===1){const w=W.find(q=>q.t&&held[q.t.v]);return w?say(null,`${Who(w.who)} token says ${w.t.v} and you hold a ${w.t.v}. Tap it.`,[w.x.u]):null}
+    if(s===1){const w=W.find(q=>q.t&&held[q.t.v]);return w?say(null,`${Who(w.who)} token says ${w.t.v} and you hold one. Tap ${Who(w.who)} ${w.t.v}.`,[w.x.u]):null}
     if(s===3){
       const r=G.eq.find(e=>e.id==='eq6');if(r&&r.st==='ready'&&G.dial<3&&!f.n.gear)return say(null,'The fuse lost a step. Tap Rewind to win it back.',[],{el:'#gear [data-eq="eq6"]'});
       if(F.yLeft()&&held.Y){const y=W.find(q=>q.t&&(q.t.t==='y'||q.t.v==='Y'));return y?say(null,`${Who(y.who)} wire is yellow, and you hold a yellow. Tap it.`,[y.x.u]):say('ypos','Yellow 4.1 sits right after the 4s. Which wire fits?',[],{el:'#gear .mk'})}
@@ -67,9 +67,9 @@ const FG=(function(){
   const wire=(v,c)=>`<i class="fw ${c||''}">${v}</i>`;
   const PIC=[ '',()=>wire('','q" data-t="6')+'<b>+</b>'+wire(6,'b')+'<b>=</b>'+wire(6,'b x')+wire(6,'b x'),()=>wire(3,'b x')+wire('?','q')+wire(4,'b x'),()=>'<i class="fg" style="background-image:var(--a-eq6)"></i>'+wire('Y','y')+wire('Y','y')+wire('R','r'),()=>'<i class="fg" style="background-image:var(--a-dd)"></i>'+wire('?','q')+wire('?','q')];
   const news=s=>s===1?['You and your crew win together: cut every wire on the table.','Your turn: tap a crew wire, then your wire with the same number.','Right: both wires are cut. Wrong: the fuse burns a step.','The fuse has '+pl(G.dial,'step')+'. At 0 the bomb goes off.']:
-    s===2?['Every rack runs low to high, left to right.','So a cut or shown wire tells you about its neighbours.','Between a 3 and a 4 sits only a 3 or a 4.']:
+    s===2?['Every rack runs low to high. There are four of each number.','So a cut or shown wire tells you about its neighbours.','Between a 3 and a 4 sits only a 3 or a 4.']:
     s===3?['Gear opens when two wires of its number are cut. Each works once.','Yellow matches only yellow. 4.1 means: right after the 4s.','Red is never cut. Point at it and the bomb goes off.']:
-    ['Now you choose alone. The bulb at the top works out one wire.','Twin Probe: once a job, point at two wires with one number.','Whoever holds only red shows it. All wires gone: you win.'];
+    ['Now you choose alone. Stuck? The bulb at the top works out one wire.','Your crew uses the gear now too. Tap a card to read it.','Twin Probe: once a job, point at two wires with one number.','Whoever holds only red shows it. All wires gone: you win.'];
   const goalLong=s=>s===1?'cut your first pair.':s===2?'cut a wire that shows no token.':s===3?'cut the yellow pair, and stay off the red.':`cut the last ${left()} wires. The fuse has ${pl(G.dial,'step')}.`;
   const met=()=>{const n=UI.first.n,s=st();return s===1?!!n.hit:s===2?!!n.blind:s===3?!F.yLeft():false};
   function shut(){if(card){card.remove();card=null}}
@@ -88,7 +88,7 @@ const FG=(function(){
   function stageEnd(){const s=st();UI.first.end=1;store();sfx('phew');show('fgdone',`Stage ${s} done`,list(did(s))+`<p class="fgsum">${esc(total())}</p><p>Next: <b>${esc(title(s+1))}</b></p>`,[['Go on',()=>{UI.first=fresh(s+1);hist=[];store();openCard()}]].concat(s<F.LAST?[['I know this: skip stage '+(s+1),()=>{UI.first=fresh(s+2);hist=[];store();openCard()}]]:[]))}
   function boom(){const by=G.over.by;show('fgboom','BOOM!',`<p>${esc(overWhy(G.over.why,by,UI.V)+lastMissSay(G.over,UI.V))}.</p><p>In a real job that is the end. Here you take the last move back.</p>`,hist.length?[['Take it back',undo]]:[['Start again',start]])}
   function win(){const c=UI.first.sum,m=G.stats.miss||0,row=(a,b,t)=>`<tr><th>${a}</th><td><b>${b}</b>${esc(t)}</td></tr>`;lsSet(KEY,null);lsSet(KEY+'_done',1);
-    show('fgwin','Defused! You all win',`<table>${row('Wires cut',`${wires(x=>x.cut)} of ${wires()}`,'All cut is the only way to win.')}${row('Yours',c.mine||0,'The crew cut the rest: you win together.')}${row('Misses',m,m?'Each burnt one step and showed a wire.':'Not one step burnt.')}${row('Fuse left',G.dial,'At 0 you would all have lost.')}${row('Red','not touched','Shown at the end by whoever held it.')}</table><p>The full game has 12 numbers, and each job adds a twist.</p>`,[['Play the full game',full],['To the title',()=>showStart()]])}
+    show('fgwin','Defused! You all win',`<table>${row('Wires cut',`${wires(x=>x.cut)} of ${wires()}`,'All cut is the only way to win.')}${row('Yours',c.mine||0,'The crew cut the rest: you win together.')}${row('Misses',m,m?'Each burnt one step and showed a wire.':'Not one step burnt.')}${row('Fuse left',G.dial,'At 0 you would all have lost.')}${row('Red','not touched','Shown at the end by whoever held it.')}</table><p>The full game starts at job 4: 12 numbers, red, yellow, three new gear cards.</p>`,[['Play the full game',full],['To the title',()=>showStart()]])}
   // ---------- called from the files that own the table: ui.js, tbl.js, clues.js, scorecard.js, start.js ----------
   const crew=x=>F.crewMove(x,UI.first);
   function toTitle(){if(G&&!G.over)store();leave();tutLeave()}
