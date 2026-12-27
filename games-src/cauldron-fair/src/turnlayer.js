@@ -1,6 +1,7 @@
 // ===================== part 13: the turn layer: a banner for whose turn it is, one always-visible instruction line, the rivals' draws one chip at a time,
 // the story voice in the tutorial bubbles and a loss outro for Story chapters. It only READS the game (G, UI) and never sends a move. =====================
 const RF = { n: -1, log: 0, cur: null };
+const bangDue = () => !!window.POT3D && Date.now() < (window.POT3D.bangAt || 0);   // 3D look: nothing says "exploded" before the bang is on the screen
 const msgOK = () => { try { return typeof GXH !== 'undefined' && GXH.enabled() && !(typeof COACH !== 'undefined' && COACH.on) && UI.mode !== 'tutorial'; } catch (e) { return false; } };   // W471: extra messages only with Hints on, never over the coach bubble
 // what just happened, who did it and the result, in words. It is shown in the instruction bar until the next step replaces it.
 function rfCaption(e) {
@@ -24,6 +25,7 @@ function rfScan() {
 // ---- the instruction line
 function instrInfo() {
   if (!G || !UI.started || G.phase === 'over' || UI.rsOpen || UI.sim || tutOn() || (UI.start && !$('#start').hidden)) return null;
+  if (bangDue()) return { who: 'UH OH', text: 'The pot is rumbling\u2026' };
   const v = viewSeat(); if (v < 0 || hotSeat() || UI.pass != null) return null;
   const cur = RF.cur && RF.cur.round === G.round ? RF.cur : null, say = c => ({ who: c.seat === v ? 'YOU' : G.players[c.seat].name.toUpperCase(), text: c.text, rival: c.seat === v ? 0 : 1 });
   if (cur && Date.now() < BF.fxUntil) return say(cur);                      // the result of the last step stays up while the board holds
@@ -89,9 +91,9 @@ function goalCard(force) {
   let e = $('#goalcard'); if (e) e.remove(); if (!G) return;
   if (!force && (/[?&]scn=/.test(location.search) || (typeof GXS !== 'undefined' && GXS.running && GXS.running()))) return;   // scenario runs drive the board directly
 
-  const n = LASTD();
+  const n = LASTD(), c = G.round === 1 ? fcardOf(G.fcard) : null, today = c ? '<div class="dcf ' + c.kind + '"><div><b>Today\'s card: ' + c.name + '</b><p>' + fortShort(c) + '</p><small>' + (c.kind === 'blue' ? 'Lasts all day' : 'Happens now') + '</small></div></div>' : '';
   e = h('div#goalcard', { role: 'dialog', 'aria-label': 'The goal' });
-  e.innerHTML = '<div class="gc"><h3>Have the most points after ' + n + ' days.</h3><ul><li>Chips from your bag move along your pot.</li><li>Stop before the whites pass 7, or it explodes.</li><li>Your last space pays coins and points.</li></ul><button type="button" class="gcok">Got it, let\u2019s brew</button></div>';
+  e.innerHTML = '<div class="gc"><h3>Have the most points after ' + n + ' days.</h3><ul><li>Chips from your bag move along your pot.</li><li>Stop before the whites pass 7, or it explodes.</li><li>Your last space pays coins and points.</li></ul>' + today + '<button type="button" class="gcok">Got it, let\u2019s brew</button></div>';
   e.addEventListener('click', () => { e.remove(); schedule(); });
   document.body.appendChild(e);
 }

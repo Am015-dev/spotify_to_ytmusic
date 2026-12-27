@@ -1,15 +1,15 @@
 // ===================== Tidewake: our own texts =====================
 const COACH=[
  {id:'start',t:'Welcome aboard',x:'You sail one junk; the last junk afloat wins. After this card, tap an edge square, then Start here, to put your junk on the board.'},
- {id:'cur',t:'Your move',x:'Each turn you lay one tile on the square in front of your junk, and it sails along that tile\'s line. A tick means safe, a cross means you would sink. Press Turn to change the route.'},
+ {id:'cur',t:'Your move',x:'Each turn you lay one tile on the square in front of your junk, and it sails along that tile\'s wake. A tick means safe, a cross means you would sink. Press Turn to change the route.'},
  {id:'edge',t:'The edge',x:'Sailing off the edge of the board sinks you. Early on, pick routes that point back inward.'},
- {id:'coll',t:'Collisions',x:'Two junks that end on the same line heading the same way both sink. A junk already waiting on your square sails too.'},
+ {id:'coll',t:'Collisions',x:'Two junks that end on the same wake heading the same way both sink. A junk already waiting on your square sails too.'},
  {id:'lev',t:'Leviathans',x:'The sea serpents sink any junk that sails into them, or that they swim onto. Keep a square of space between you and them.'},
  {id:'roll',t:'The roll',x:'Every turn starts with two dice added together. 6, 7 or 8 wakes the leviathans and each one moves; any other total is calm.'},
  {id:'move',t:'How leviathans move',x:'Each leviathan rolls its own die and follows the arrow with that number on its tile. On a 6 it stays and a new one rises. Tap a leviathan to read its arrows.'},
  {id:'sunk',t:'A junk goes down',x:'A sunk captain is out of the game. The card says exactly why it sank. Fewer rivals means fewer wakes to dodge.'},
  {id:'min3',t:'Leviathans refill',x:'There are always at least three leviathans. When fewer are left, the next captain skips the roll and new ones rise.'},
- {id:'end',t:'Nicely sailed',x:'That is the whole game: lay a tile, sail its line, dodge the edge, other junks and leviathans. Start a bigger game from the Menu.'}];
+ {id:'end',t:'Nicely sailed',x:'That is the whole game: lay a tile, sail its wake, dodge the edge, other junks and leviathans. Start a bigger game from the Menu.'}];
 const GLOSS_HTML='';
 function dirName(a){return ['north','east','south','west'][a]}
 const ARR_TXT={N:'north',E:'east',S:'south',W:'west'};
@@ -23,10 +23,10 @@ const OSK_TEXT={
  goal:['The Lantern Race','Cobalt swears the Reach is his. Last junk afloat keeps the lantern. Pick a gold mark.'],
  reloc:['Your berth','A leviathan blocks your start? Move to another free mark there.'],
  roll:['Dice at dawn','Each turn starts with two dice. {n}: {wake}'],
- lay:['Lay a current','Pick a tile, Turn it, Place it at your bow. SAFE floats; SINKS means off the chart.'],
- sail:['Well sailed!','Your junk rode the current to its end. Now draw back to three.'],
- chain:['Cobalt moves','{riv} laid a current. His tiles join yours. You can ride them.'],
- collide:['Mind his wake','Never stop on another junk\'s line. Two junks on one wake both sink.'],
+ lay:['Lay a tile','Pick a tile, Turn it, Place it at your bow. SAFE floats; SINKS means off the chart.'],
+ sail:['Well sailed!','Your junk rode the wake to its end. Now draw back to three.'],
+ chain:['Cobalt moves','{riv} laid a tile. His tiles join yours. You can ride them.'],
+ collide:['Mind his wake','Never stop on another junk\'s wake. Two junks on one wake both sink.'],
  levmove:['The deep stirs','A leviathan swims one square along an arrow, or turns.'],
  levsink:['Leviathans bite','A leviathan entering your square sinks you. Stay clear of its arrows.'],
  cannon:['A Deck Cannon!','Keep it. If a leviathan would sink you, fire. It is gone.'],
@@ -41,5 +41,5 @@ const OSK_TEXT={
  more:['Teams and solo','Bigger games add more captains, teams, and a solo race.']
 };
 // rival comments (Osk on Cobalt's moves), picked in turn; {riv} {n}
-const OSK_RIVAL=['{riv} sailed {n} square(s). Watch where his line ends: never end on it.','{riv} hugs the middle: leviathans have fewer arrows to reach him there.','{riv} is getting bold. A tile that sinks him wins you the lantern.','{riv} turned his tile to dodge the edge. Turn yours too when you see SINKS.'];
+const OSK_RIVAL=['{riv} sailed {n} square(s). Watch where his wake ends: never end on it.','{riv} hugs the middle: leviathans have fewer arrows to reach him there.','{riv} is getting bold. A tile that sinks him wins you the lantern.','{riv} turned his tile to dodge the edge. Turn yours too when you see SINKS.'];
 

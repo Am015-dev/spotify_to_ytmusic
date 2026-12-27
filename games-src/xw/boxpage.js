@@ -26,7 +26,7 @@ const BXP=(function(){
   const also=(b,t)=>{boxes.find(x=>x.b===b).p=t};
   also('x5','One huge wreck that drifts among the rocks instead of 3 asteroids. A mission and a campaign of 3 missions: tap Missions on the title.');
   also('x6','A campaign of 6 missions with branches: tap Missions on the title.');also('x11','A mission and a campaign of 5 missions with branches: tap Missions on the title.');also('x15','A campaign of 4 missions with branches: tap Missions on the title.');
-  also('x20','Not in the game yet: the campaign of this box (4 missions). It needs three sides and two tables at once.');also('x10','Not in the game yet: the mission for exactly three players.');
+  also('x20','A campaign of 3 battles with one cruiser, rosters and a reserve: tap Missions on the title.');also('x10','A mission for exactly three sides: tap Missions on the title.');
   return GXBOX({boxes,tilesL:'New ships',card,get:k=>!!UI.ex[k],put:(k,v)=>{UI.ex[k]=v},save:()=>saveSetup(),render:()=>render(),title:()=>!!UI.info,
     play:()=>{const p=document.querySelector('.launchbar [data-start]:not([data-first])');if(p)p.click()}});
 })();

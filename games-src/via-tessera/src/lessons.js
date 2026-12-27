@@ -38,7 +38,7 @@
       var t = document.querySelector(st[0]); if (!t || t.contains(e.target) || e.target.contains(t)) return;
       setTimeout(function () { banner(s.no + ' ' + st[1], t); }, 0);
     }, true);
-    addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if (t === 'win' || t === 'fail') { closeSheet(); hideNote(); showFinger(null); if (t === 'win') { say(''); acts([]); } } });
+    addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if (t === 'win' || t === 'fail') { closeSheet(); hideNote(); showFinger(null); if (t === 'win') { VTUI.UI.lessonDone = true; renderPrompt(); } } });
     // ?lesson=<id>: start that lesson directly (after the page has loaded, so the title screen does not cover it)
     var m = /[?&]lesson=([^&#]+)/.exec(location.search);
     if (m) {

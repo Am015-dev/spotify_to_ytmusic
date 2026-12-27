@@ -5,4 +5,4 @@
 7 fixed: the prompt starts with the player's name; the line under it says what the partner did last turn.
 8 fixed: chapter and leaders are saved at the start; a lost screen names who missed the temple or both birds, shows no score beside "Accept it: -10"; asking for goods needs the partner's "Yes, send it".
 Seen: phone 402x724 and laptop 2048x1085 (pictures here), by taps, no page error. x5-test and tale-test pass; one-person rules and seeds untouched.
-Not seen by eye: a lost screen. play-test.js: the two "first" lesson games stick on the first tap, the same without this change; not fixed (outside these faults).
+Lost screens of chapters 1 and 2 seen afterwards (set-up tables, both sizes); the new task wording was not opened on screen. play-test.js: the two "first" lesson games stick on the first tap, the same on the code from before all of this work; not fixed (outside these faults).

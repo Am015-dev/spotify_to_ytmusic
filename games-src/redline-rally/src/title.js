@@ -6,7 +6,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$
 /* the title is the grid: the same place, my car and the others waiting, engines running */
 function showGrid() {
   UI.seat = 0; G = window.G = newGame({ track: 'canyon', laps: 1, n: 5, humans: 1, seed: 4 }); G.cars[0].drv = ''; [-1, -1, -2, -2, -3].forEach(function (p, i) { G.cars[i].pos = p; G.cars[i].tie = i; G.cars[i].spot = i % 2; }); freshVis();
-  $('#title').hidden = false; $('#game').hidden = false; $('#game').inert = true; $('#game').classList.add('attract'); MAP.tags = []; MAP.ring = -1; ghost(null); buildMap(); liveStart();
+  $('#title').hidden = false; $('#game').hidden = false; $('#game').inert = true; $('#game').classList.add('attract'); MAP.tags = []; MAP.ring = -1; UI.whole = false; UI.act = -1; ghost(null); if (window.ROAD3D) ROAD3D.hold = false; buildMap(); liveStart();
 }
 function gridCam() { var w = isWide(), q = sp(-1, 0), s = w ? MAP.H / 590 : MAP.W / 500; return { x: q.x + (w ? -MAP.W * .17 / s : 10), y: Math.max(q.y - (w ? 172 : 70), WORLD.y0 + MAP.H / 2 / s), s: s }; }
 function showTitle() {
@@ -56,12 +56,12 @@ function showResult() {
 function boot() {
   try { var s = JSON.parse(lsGet('rr_set4') || 'null'), old = !s && JSON.parse(lsGet('rr_set3') || 'null'); if (old) s = { speed: old.speed, f: old.f }; if (s) for (var k in s) if (k !== 'f' && !(k === 'exp' && !s.xv)) UI.set[k] = s[k]; if (s && s.f) Object.assign(UI.set.f, s.f); if (UI.set.xv < 2) { if ((UI.set.exp || []).length) UI.set.exp = UI.set.exp.concat(4); UI.set.xv = 2; } } catch (e) { } boxFix();   /* xv 2: box 4 came, on once for everybody who plays with boxes */ UI.set.opp = Math.max(1, Math.min(maxCars() - 1, +UI.set.opp || 3)); if (!TRACKDEFS[UI.set.track] || !TRACKDEFS[UI.set.track].full) { UI.set.track = 'canyon'; UI.set.laps = 0; }   /* a saved circuit that is no longer on offer */
   if (!TRACKDEFS[UI.set.f.track] || !TRACKDEFS[UI.set.f.track].full) UI.set.f.track = 'canyon'; if (!SPEEDS[UI.set.speed]) UI.set.speed = 'calm';
-  GX.init({ key: 'rr' }); soundBoot(); var q = new URLSearchParams(location.search); if (q.get('seed')) UI.seedArg = +q.get('seed'); if (q.get('look') === '3d') load3();
+  GX.init({ key: 'rr' }); soundBoot(); var q = new URLSearchParams(location.search); if (q.get('seed')) UI.seedArg = +q.get('seed');
   $('#menuB').onclick = menu; $('#wxB').onclick = raceInfo; $('#skipB').onclick = function () { if (!UI.busy) toStage(UI.stage.n + 1); };
-  $('#mapB').onclick = function () { UI.whole = !UI.whole; $('#mapB').textContent = UI.whole ? 'My car' : 'Whole track'; if (on3()) { ROAD3D.moving = true; drawLive(0); } else if (UI.whole) setCam(wholeCam(), 600); else lookAtMe(); };
+  $('#mapB').onclick = function () { UI.whole = !UI.whole; $('#mapB').textContent = UI.whole ? 'My car' : 'Whole track'; if (on3()) { ROAD3D.moving = true; ROAD3D.soon(); } else if (UI.whole) setCam(wholeCam(), 600); else lookAtMe(); };
   $('#rivals').addEventListener('click', function (e) { var b = e.target.closest('.rm'); if (b) rivalSheet(+b.dataset.car); });
   $('#map').addEventListener('click', function (e) { var g = e.target.closest('.car,.sign'); if (!g || UI.busy) return; if (g.dataset.road) roadSay(g.dataset.road); else if (g.dataset.car != null) { if (+g.dataset.car !== UI.seat) rivalSheet(+g.dataset.car); else say('This is your car.'); } else if (g.dataset.idx) say('Corner limit ' + g.querySelector('text').textContent + ': each point faster costs 1 heat.'); else say('First over this line wins.'); });
   $('#foot').addEventListener('click', function (e) { if (UI.busy || UI.asking) return; var p = e.target.closest('.pile,.engine,.dial,.thermo'); if (p) say(p.matches('.dial') ? 'Your speed. Red begins above the next corner\'s limit.' : p.matches('.thermo') ? 'It rises with every heat card you pay. At the top you would spin.' : p.classList.contains('engine') ? 'Your engine: heat cards you can still pay.' : p.classList.contains('deck') ? 'Your draw pile. You always draw back to 7.' : 'Your discard. It is shuffled when the draw pile is empty.'); });
-  if (window.ResizeObserver) new ResizeObserver(function () { if (G && !$('#game').hidden) sizeMap(); }).observe($('#mapw')); showTitle();
+  if (window.ResizeObserver) new ResizeObserver(function () { if (G && !$('#game').hidden) sizeMap(); }).observe($('#mapw')); showTitle(); var go = function () { setTimeout(load3, 200); }; if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);

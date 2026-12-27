@@ -281,3 +281,18 @@ html #tb.up .stand::before{display:none}   /* no rack: thick tiles that stand on
 html:not(.lesson) #tb #crew:not(.two):not(.scroll):not(.zm){justify-content:safe flex-end;gap:10px;padding-bottom:8px}html:not(.lesson) #tb #crew.two{align-content:safe end;row-gap:10px;padding-bottom:8px}   /* the crew sits down at the line, the free space is above them */
 /* upright phone: my buttons lie under my wires, so line, crew wires and my wires stay close together */
 @media (max-width:600px) and (orientation:portrait){#tb #mine .sg.me{padding-top:10px}#tb #mine .sg.me .mh{order:9;margin-top:2px}}
+/* newcomer fixes, 27 Dec */
+#tb #gear .eqk.locked,#tb #gear.mini .eqk.locked{width:66px;height:54px}
+#tb #gear .eqk.locked .en{display:block;position:absolute;left:0;right:0;top:0;padding:1px 2px;background:rgba(20,17,12,.85);color:#fff;font-weight:700;font-size:12px!important;line-height:14px;max-height:30px;overflow:hidden;text-align:center}
+#tb #gear .eqk.locked .lkc{display:none}
+#tb.gut .mh:has(.chip+.chip+.chip){flex-wrap:wrap;row-gap:4px}
+#tb .tile.mine .nt{top:auto;bottom:1px}
+#tb .tile.mine:has(.nt):not(:has(.coin)) .f{transform:translateY(calc(var(--tw)*-.14))}
+.bkmap{flex:1 0 100%;display:grid;justify-items:center;gap:3px;color:var(--cream)}
+.bkmap small{font-size:14px}
+.bkmap>div{display:grid;grid-template-columns:repeat(3,76px);grid-auto-rows:34px}
+.bkmap span{display:grid;place-items:center;align-content:center;border:1px solid #6b5d45;background:var(--panel);font-size:13px;line-height:14px}
+.bkmap span.me{background:#ffd34d;color:#1d1712;font-weight:700}
+.bkmap span.wr{border-right:4px solid #e0553a}.bkmap span.wb{border-bottom:4px solid #e0553a}
+/* a big screen has room: the number track, the count and the gear strip grow with the wires */
+@media (min-width:1500px) and (min-height:850px){#track{zoom:1.6}#cutc{zoom:1.25}}

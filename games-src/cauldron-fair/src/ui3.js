@@ -6,7 +6,7 @@ function cfgOf(o) {
 }
 // players: seat 0 = you (or the first person), the others follow
 function newGame(mode, o) {
-  if (mode !== 'guided' && mode !== 'tutorial' && !UI.prefs.played) { UI.prefs.played = true; try { savePrefs(); } catch (e) { } }
+  if (mode !== 'guided' && mode !== 'tutorial' && !UI.prefs.played) { const f = optObj(); UI.prefs.aunts2 = f.aunts; UI.prefs.still2 = f.still; UI.prefs.rack1 = f.rack; UI.prefs.played = true; try { savePrefs(); } catch (e) { } }
   o = o || {}; const c = cfgOf(o); if (mode === 'guided' || mode === 'tutorial' || o.camp) c.aunts = c.still = c.rack = 0; if (c.sets === 'own') c.sets = ownSets(c); clearTimeout(UI.tm0); Object.keys(UI.tm).forEach(k => clearTimeout(UI.tm[k])); UI.tm = {}; UI.seq++;
   let np = Math.max(2, Math.min(c.aunts && !o.camp ? 5 : 4, c.np || 3)); const me = c.me != null ? c.me : 0;
   let chars = [me]; for (const s of c.seats) { if (chars.length >= np) break; if (chars.indexOf(s) < 0) chars.push(s); } for (let k = 0; chars.length < np; k++) if (chars.indexOf(k) < 0) chars.push(k);

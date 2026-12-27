@@ -12,7 +12,7 @@ MSN.m14={edges:[[0,1],[]],box:'x12',big:1,bigL:['Printed hunter','A gang of 100 
   hurt:(d,h,c,src)=>h+c*(src&&['grosh','pod'].includes(src.pilot)?2:1),
   endEnd(k){const M=G.ms;if(G.round!==3||!M.late.length)return k();const l=M.late.map(ship);M.late=[];const Z=[sideBand('l',1),sideBand('r',1)];let i=0;mArrive(l,{key:'reinforce',text:'Within range 1 of a side edge, at least one ship at each.',per:()=>{i++;const one=i===l.length&&l.length>1&&Z.find(z=>!l.some(o=>o.alive&&!o.flags.unplaced&&o.x>0&&inZone(corners(o,B(o)),z)));return {zones:one?[one]:Z,ai:p=>-Math.min(...enemiesOf(l[0]).map(e=>Math.abs(near(e,p)-250)))/5}}},k)},
   check(){if(!crew(1).length)return mWin(0,'the hunter is destroyed.');if(!afoot().length)return mWin(1,'every satellite is destroyed.');return crew(0).length?false:mWin(1,'every enemy ship is destroyed.')},
-  line:r=>r?`Satellites left: ${afoot().length} of 4. Shoot them to break free.`:`Destroy the hunter${G.ships.some(s=>s.pilot==='pod')?' shuttle':''}.${G.ms.late.length?` Help comes after round 3, now ${Math.max(1,G.round)}.`:` Satellites left: ${afoot().length}.`}`,
+  line:r=>r?`Satellites left: ${afoot().length} of 4. Shoot them to break free.`:`Destroy the hunter${G.ships.some(s=>s.pilot==='pod')?' shuttle':''}.${G.ms.late.length?` Help comes after round 3. This is round ${Math.max(1,G.round)}.`:` Satellites left: ${afoot().length}.`}`,
   goal(s,p,m){if(s.side!==F1())return 0;const t=afoot().sort((a,b)=>near(a,s)-a.hurt*60-near(b,s)+b.hurt*60)[0];return mLook(s,p,m,q=>mHunt(s,q,t,5)-Math.max(0,near(q,t)-220)/25)-(mWayOut(s,p,m)?0:60)-(m&&m.c==='r'?6:0)},worth:(s,d)=>d.thing?5:1};
 const shortNm=s=>s.name.replace(/ (Squadron|Pilot|Wing).*/,'');
 // m15: an agent hides among five charges
@@ -180,7 +180,7 @@ MSN.f2={box:'x13',n:'Hold the Array',d:'Raiders have eight rounds to take down e
   endEnd(k){const M=G.ms,fell=(M.dead||[]).some(x=>x.side===F0());M.dead=[];const fin=()=>{if(G.round>=8&&!G.winner&&fleet(0).length&&toksOf('sat').length)mWin(0,'the array stands after 8 rounds.');k()};if(!fell||M.used)return fin();M.used=1;
     addShip(F0(),{p:'ashw',u:[]});const s=G.ships[G.ships.length-1];mShip(s,{key:'reinforce',title:'A friend arrives: '+s.name,zones:[band(0,1)]},()=>{mark('reinforce');lg(s.side,`${sname(s)} joins the fight.`);G.phase='end';fin()})},
   check(){if(!toksOf('sat').length)return mWin(1,'every satellite is sabotaged.');if(!crew(1).length)return mWin(0,'every raider is destroyed.');return !crew(0).length&&G.ms.used?mWin(1,'every defender is destroyed.'):false},
-  line:r=>{const n=toksOf('sat').length;return r?`Satellites left: ${n}. End a move on one, then sabotage. Round ${G.round} of 8.`:`Hold ${pl(n,'satellite')} until round 8, now ${G.round}.`},
+  line:r=>{const n=toksOf('sat').length;return r?`Satellites left: ${n}. End a move on one, then sabotage. Round ${G.round} of 8.`:`Hold ${pl(n,'satellite')} until round 8. This is round ${G.round}.`},
   goal(s,p,m){if(s.side!==F1())return 0;const T=toksOf('sat'),L=fleet(1).slice().sort((a,b)=>a.id<b.id?-1:1),free=T.slice();let t=null;for(const x of L){const c=free.length?free:T;t=c.slice().sort((a,b)=>near(a,x)-near(b,x))[0];if(x===s)break;free.splice(free.indexOf(t),1)}if(!t)return 0;return mLook(s,p,m,q=>polyOverlap(corners(q,B(s)),tokPoly(t))?16:-near(q,t)/18)},worth:()=>1};
 // f3: a crippled friend flies home
 SHIPS.t_mate={n:'Crippled fighter',model:'lance',ex:'thing',fac:0,atk:2,agi:2,hull:4,sh:2,arc:'T',acts:[],dial:[{s:2,t:'S',d:0,c:'g'},{s:1,t:'B',d:-1,c:'g'},{s:1,t:'B',d:1,c:'g'}]};

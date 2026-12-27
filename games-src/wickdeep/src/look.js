@@ -157,13 +157,18 @@
     CX.lineCap = 'round';
     [[OUT, 0.27, 0], [W, 0.2, 0], [lt(W, 0.38), 0.07, -0.05]].forEach(function (c) { CX.strokeStyle = c[0]; CX.lineWidth = Math.max(1, q * c[1]); CX.beginPath(); cap.forEach(function (l) { CX.moveTo(l[0], l[1] + q * c[2]); CX.lineTo(l[2], l[3] + q * c[2]); }); CX.stroke(); });
   };
+  // which thing stands on a hex, and its state
+  L.kind = function (k, reg) {
+    var h = G.hex[k], o = h.ob, t;
+    if (o && o.t !== 'plank') { t = o.t; return [t, t === 'candle' ? (o.lit > 0 ? 1 : 0) : t === 'lever' ? (o.on ? 1 : 0) : t === 'gate' || t === 'cage' ? (o.open ? 1 : 0) : t === 'bell' ? (o.cool > 0 ? 1 : 0) : t === 'altar' ? (o.used ? 1 : 0) : t === 'note' ? (o.read ? 1 : 0) : 0]; }
+    if (h.t === 'o') { var a = STAND[reg]; return [a[hash(k) % a.length], null]; }
+    return h.t === 'trap' ? ['trap', null] : h.t === 'diff' ? ['rubble', null] : null;
+  };
+  L.face = face;
   // what stands on a hex; true = drawn here
   L.feature = function (k, s, reg) {
-    var h = G.hex[k], q = CAM.z, o = h.ob, t = null, st = null;
-    if (o && o.t !== 'plank') { t = o.t; st = t === 'candle' ? (o.lit > 0 ? 1 : 0) : t === 'lever' ? (o.on ? 1 : 0) : t === 'gate' || t === 'cage' ? (o.open ? 1 : 0) : t === 'bell' ? (o.cool > 0 ? 1 : 0) : t === 'altar' ? (o.used ? 1 : 0) : t === 'note' ? (o.read ? 1 : 0) : 0; }
-    else if (h.t === 'o') { var a = STAND[reg]; t = a[hash(k) % a.length]; }
-    else if (h.t === 'trap') t = 'trap';
-    else if (h.t === 'diff') { var rc = R[reg].wall; put(CX, stamp('r' + reg, 2.2, 2.4, function (x) { x.translate(0, 0.12); T.rubble(x, lt(rc, 0.2)); }), s, q * 0.92, -q * 0.1); return true; }
+    var h = G.hex[k], q = CAM.z, w = L.kind(k, reg), t = w && w[0], st = w && w[1];
+    if (t === 'rubble') { var rc = R[reg].wall; put(CX, stamp('r' + reg, 2.2, 2.4, function (x) { x.translate(0, 0.12); T.rubble(x, lt(rc, 0.2)); }), s, q * 0.92, -q * 0.1); return true; }
     if (!t) return h.t === 'f' || h.t === 'haz' || h.t === 'pit';
     put(CX, thing(t, st), s, q * 0.94, -q * 0.1); return true;
   };

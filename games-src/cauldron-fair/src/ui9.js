@@ -12,7 +12,7 @@ const FORT_SHORT = {
   thick: 'White limit is 9 today.', marrowfair: 'Orange chips move one extra today.', peek: 'Stop safely: draw 5, place one.', glint: 'Ruby space scores 2 points, even boomed.',
   spring: 'Flasks refill free tonight.', froth: 'First white chip may go back.', spark: 'Ruby space gives one extra ruby.', pick: 'Black chip, any 2-chip, or 3 rubies.',
   slide: 'Droplet moves one space.', swap: 'Trade 1 ruby for a 1-chip.', alms: 'Fewest rubies take 1 ruby.', underdog: 'Fewest points take a green 1.',
-  clear: 'Score 4 points, or drop a white 1.', swarm: 'Rat stone moves by your rat tails.', dip: 'Draw 5: lowest gets blue 2.', bribe: 'Rat back 1 to 3 spaces for rubies.',
+  clear: 'Score 4 points, or remove a white 1.', swarm: 'Rat stone moves by your rat tails.', dip: 'Draw 5: lowest gets blue 2.', bribe: 'Rat back 1 to 3 spaces for rubies.',
   bounty: 'Take a 4-chip, or points per tail.', fork: 'Droplet +2, or take a purple chip.', dice: 'Everyone rolls the bonus die once.', haggle: 'Draw 4: swap one for a bigger chip.',
   whiteluck: 'Last chip white: its number in points.', softland: 'Explode today: 2 more essence.', bettertrade: 'After stopping: swap one 2 or 4.', pennyback: 'One spent penny comes back tonight.',
   givetake: 'Pay rubies for a chip, or take 2.', fullbasket: '8 rat tails, 4 die rolls or 3 steps.', smallgift: '2 rat tails or more: roll the die.', strongdrop: 'Droplet back for a 2-chip or 4-chip.'
@@ -340,7 +340,7 @@ function rubyBoard(p) {   // the ruby-only screen: a zoomed cauldron, the drople
     pot.appendChild(h('button.rtg.tglow' + (here ? '.here' : '') + (key === UI.rubyBest ? '.sug' : ''), { 'data-a': 'rubysel', 'data-k': key, type: 'button', 'aria-pressed': here ? 'true' : 'false', 'aria-label': k ? 'Start ' + k + ' further on' : 'Keep the droplet here', style: 'left:' + ((q.x - vx) / sz * 100).toFixed(2) + '%;top:' + ((q.y - vy) / sz * 100).toFixed(2) + '%;width:' + (1.15 / sz * 100).toFixed(2) + '%;height:' + (1.15 / sz * 100).toFixed(2) + '%' },
       here ? null : h('span.rgh', { html: ico('drop', 26) }), k ? h('i', { html: ico('ruby', 12) }, k * CF.rubyCost(p)) : null));
   }
-  wrap.appendChild(pot); wrap.appendChild(h('div.rhelp', 'Tap a glowing drop, the flask, or start.'));   // under the pot: near the drops, the flask and the button
+  wrap.appendChild(pot); wrap.appendChild(h('div.rhelp', 'A drop moves your start further, every day from now. Tap one, the flask, or start.'));   // under the pot: near the drops, the flask and the button
   const fk = S.flaskKey();
   wrap.appendChild(h('div.rside', h('button.rbt.rflask.big' + (S.sel.flask ? '.on' : '') + (fk ? '.tglow' : '') + (fk && fk === UI.rubyBest ? '.sug' : ''), { 'data-a': 'rubysel', 'data-k': fk || '', type: 'button', disabled: fk ? null : true, 'aria-label': p.flask ? 'Flask is full' : 'Refill the flask for ' + plural(CF.rubyCost(p), 'ruby', 'rubies') }, h('span', { html: ico('flask', 54, p.flask || S.sel.flask) }), p.flask ? null : h('i', '−' + D.rubySpend), h('em.rlb', p.flask ? 'Flask full' : S.sel.flask ? 'Refilled' : 'Refill flask')),
     h('span.rdp', { html: ico('drop', 22) }, h('b', p.droplet + S.sel.drop), h('em.rlb', 'Start space'))));

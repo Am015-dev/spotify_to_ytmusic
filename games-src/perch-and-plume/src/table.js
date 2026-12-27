@@ -128,7 +128,7 @@ function drawFeeder(s) {
 function drawShop(s) { setH($('#shop'), shopHTML(s)); }
 function shopHTML(s) {
   var me = G.pl[UI.view];
-  return s.tray.map(function (id, i) { return id ? birdHTML(id, 'data-a="tray" data-i="' + i + '"', bonusAdv(me, id) ? 'star' : '') : '<div class="bird none" data-i="' + i + '"></div>'; }).join('') +
+  return s.tray.map(function (id, i) { return id ? birdHTML(id, 'data-a="tray" data-i="' + i + '"', starOn(me, id) ? 'star' : '') : '<div class="bird none" data-i="' + i + '"></div>'; }).join('') +
     '<button type="button" class="deck" data-a="deck" aria-label="Deck, ' + s.deckN + ' birds">' + artHTML('card-back') + '<span><b>Deck</b> ' + s.deckN + '</span></button>';
 }
 function foodPieces(food) { return PP.PURSE.filter(function (f) { return food[f]; }).map(function (f) { return '<span class="fq" data-f="' + f + '">' + foodIcon(f) + '<b>' + food[f] + '</b></span>'; }).join(''); }
@@ -157,14 +157,14 @@ function drawGoals(s) {
     G.goals.map(function (gid, r) {
       var res = s.gres[r], now = r === s.round && s.phase !== 'over', cnt = res ? res.cnt : s.pl.map(function (p) { return p.gc[r]; }), pts = (G.grp ? PP.BIGPTS : PP.GOALPTS)[Math.min(r, 3)];
       var place = function (k) { return G.pl.map(function (p, i) { return i; }).filter(function (i) { return cnt[i] > 0 && cnt.filter(function (x, j) { return x > cnt[i] && (!G.grp || cnt.indexOf(x) === j); }).length === k; }); };
-      return '<div class="gr' + (now ? ' now' : '') + (res ? ' done' : '') + '" data-r="' + r + '" data-gx="goalsd" role="button" tabindex="0"><i>' + (r + 1) + '</i><div class="gtx"><b>' + esc(PP.GOL[gid].n) + '</b><span>' + (PP.GOL[gid].test.t === 'none' ? 'no points, 1 more turn in later rounds' : blue ? 'each 1 point, up to 5' : 'most: ' + pts[0] + ' points, second: ' + pts[1]) + '</span></div>' +
+      return '<div class="gr' + (now ? ' now' : '') + (res ? ' done' : '') + '" data-r="' + r + '" data-gx="goalsd" role="button" tabindex="0"><i>' + (r + 1) + '</i><div class="gtx"><b>' + esc(PP.GOL[gid].n) + '</b><span>' + (PP.GOL[gid].test.t === 'none' ? 'no points, 1 more turn in later rounds' : blue ? 'each 1 point, up to 5' : 'most: ' + pts[0] + ' pts, 2nd: ' + pts[1] + ', tie: shared') + '</span></div>' +
         '<div class="gp">' + (blue ? G.pl.map(function (p, i) { return '<span class="pl"><small>' + esc(whoIs(i)) + '</small><b>' + Math.min(5, cnt[i]) + '</b></span>'; }).join('') : (N > 2 ? [0, 1, 2] : [0, 1]).map(function (k) {
           return '<span class="pl p' + k + '"><small>' + th[k] + '</small><small class="wp">+' + pts[k] + '</small><span class="pt">' + (N > 4 && !res ? crowd(place(k), cnt) : '') + place(k).filter(function () { return N < 5 || res; }).map(function (i) { return res ? cube(i) : '<u class="' + (i === UI.view ? 'me' : '') + '">' + esc(whoIs(i)) + ' ' + cnt[i] + '</u>'; }).join('') + '</span></span>'; }).join('')) + '</div></div>';
     }).join(''));
 }
 // the score pad: the six sources of points, one column for each player
 var SRC6 = [['birds', 'Birds', 'the number on each bird'], ['eggs', 'Eggs', '1 point each'], ['goals', 'Round goals', 'counted after each round'], ['bonus', 'Bonus card', 'counts at the end'], ['cache', 'Stored food', '1 point each'], ['tuck', 'Tucked cards', '1 point each']];
-function srcs() { return SRC6.concat(G && G.box && G.box.x2 ? [['nectar', 'Spent nectar', 'most in a row 5, second 2']] : [], G && G.pair ? [['map', 'Map group', '1 point for each token of the largest group']] : [], G && G.hb ? [['track', 'Hummingbirds', 'where the five tokens stand']] : []); }
+function srcs() { return SRC6.concat(G && G.box && G.box.x2 ? [['nectar', 'Spent nectar', 'most in a row 5, second 2']] : [], G && G.pair ? [['map', 'Map group', '1 point for each token of the largest group']] : [], G && G.hb ? [['track', 'Hummingbirds, from \u221215', 'where the five tokens stand']] : []); }
 function firstToken() { return '<span class="fst" title="Starts this round" aria-label="starts this round">' + cSVG(CK.p('M8 34 Q4 16 20 5 Q36 16 32 34Z', '#ffd34d') + CK.l('M20 14 V28 M15 18 L20 13', 3.6), 0) + '</span>'; }   // the first player's token: it goes to the left after each round
 function drawPad(s) {
   var me = UI.view, o = [me].concat(rivals()), SRC6 = srcs();
@@ -214,7 +214,7 @@ function drawHand(s, me) {
   el.style.setProperty('--n', Math.max(ids.length, 1));
   setH(el, hide ? '' : ids.length ? ids.map(function (id) {
     var sel = UI.sel && UI.sel.id === id, can = mine && (!Q || Q.h === 'play2') && (!UI.sel || sel) && canPlay(id);   // something chosen: the other cards rest
-    return birdHTML(id, 'data-a="hand" data-id="' + id + '"', (sel ? 'sel ' : '') + (can ? 'can ' : '') + (tuck || xh.indexOf(id) >= 0 ? 'can ' : '') + (bonusAdv(G.pl[me], id) ? 'star' : ''), missHTML(p, id), missOf(p, id));
+    return birdHTML(id, 'data-a="hand" data-id="' + id + '"', (sel ? 'sel ' : '') + (can ? 'can ' : '') + (tuck || xh.indexOf(id) >= 0 ? 'can ' : '') + (starOn(G.pl[me], id) ? 'star' : ''), missHTML(p, id), missOf(p, id));
   }).join('') : '<span class="empty">No birds in hand. The wetland row draws new ones.</span>');
   el.scrollLeft = at;
 }

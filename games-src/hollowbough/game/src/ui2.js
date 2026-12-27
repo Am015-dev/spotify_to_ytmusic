@@ -455,6 +455,13 @@ function trayChip(m, i, tg) {
   if (m.label) b.setAttribute('aria-label', m.label);
   UI.tgEls[tg] = b; return b;
 }
+// the tray grows upwards from its own bottom edge; the order line moves up and the panels above give it room
+function growUp(a, od, col, box) {
+  a.classList.add('wrap', 'spup'); a.style.height = 'auto'; const hh = Math.max(box.h, a.offsetHeight + 4), d = hh - box.h;
+  if (od && d >= 0) { od.style.flex = 'none'; od.style.height = Math.max(od.offsetHeight + d, hh + 62) + 'px'; }   // the order keeps its words and makes room for the buttons under them
+  const put = (k, v) => a.style.setProperty(k, v, 'important');   // over the style that pins power choices to the bottom of the screen
+  put('top', (od ? col.offsetTop + od.offsetTop + od.offsetHeight - hh - 2 : box.y - d) + 'px'); put('bottom', 'auto'); put('height', hh + 'px');
+}
 function renderActs(mm, qm, qShown) {
   const R = UI.lay; if (!R || !G) return;
   const old = $('#acts'); if (old) old.remove();
@@ -488,6 +495,7 @@ function renderActs(mm, qm, qShown) {
       a.classList.add('tall', 'wrap'); grow(hh);
     }
     chips.forEach(c => a.appendChild(c));
+    if (chips.some(c => c.classList.contains('jpow')) || (isPh() && chips.length > 3 && !hasCard && qShown.size)) { growUp(a, od, col, box); return; }
     if (od && !a.classList.contains('wrap') && a.scrollWidth > a.clientWidth + 1) { a.classList.add('tall', 'wrap'); grow(Math.max(box.h, a.scrollHeight + 6)); }   // long answers go below each other, never off the side
     if (a.classList.contains('wrap') && (!hasCard || big) && a.scrollHeight > a.clientHeight + 1) grow(a.scrollHeight + 6);   // G8: grow to fit every choice
     if (UI.sel) a.appendChild(h('button.tchip.tx', { 'data-a': 'selx', type: 'button', 'aria-label': 'Cancel' }, '×'));
@@ -768,6 +776,7 @@ const skiffIc = (s, px) => h('span.wskiff', { title: pname(s), html: `<svg viewB
 function mapSwitch(bd, pPl, okw, mm) {
   if (!boxTabs().some(t => t[0] === UI.wPan)) UI.wPan = 'map';
   const b = (k, t, dot) => { const on = UI.wPan === k; return h('button.wsw' + (on ? '.on' : dot ? '.hot' : ''), { type: 'button', 'aria-pressed': on ? 'true' : 'false', 'data-a': 'wsw', 'data-v': k }, t); };
+  if (G.q && mm.length && G.q.opts.some(o => o.d && o.d.loc && /^(forest|basic|haven)$/.test(o.d.loc.k))) UI.wPan = 'map';   // a question about a place shows the places
   bd.classList.toggle('wshow', UI.wPan !== 'map');
   pPl.parentNode.insertBefore(h('div.wsws', b('map', 'Map', okw.size > 0), boxTabs().map(([k, t, , box]) => b(k, t, mm.some(m => m.box === box || (m.from === 'legend' && t === 'Legends'))))), pPl);
 }
@@ -1017,6 +1026,7 @@ function pvRender() {
   if (UI.pvCityN != null && fs === UI.pvSeat && me.city.length > UI.pvCityN && fs === viewSeat()) { UI.pvForce = 'city'; UI.pvCityAt = Date.now(); }
   UI.pvCityN = me.city.length; UI.pvSeat = fs;
   if (UI.pvForce) { UI.pvTab = UI.pvForce; UI.pvForce = null; }
+  else if (mine && G.q && bd.querySelector('.pv-panel [data-t^="q:"]') && !bd.querySelector('.pv-panel[data-p="' + (UI.pvTab || 'places') + '"] [data-t^="q:"]')) UI.pvTab = bd.querySelector('.pv-panel [data-t^="q:"]').closest('.pv-panel').dataset.p;
   else if (mine && (G.q || UI.sel) && !glowIn(UI.pvTab || 'places')) { const k = TABS.map(x => x[0]).find(glowIn); if (k) UI.pvTab = k; }
   UI.pvMine = myNow;
   if (UI.tutTab && typeof tutOn === 'function' && tutOn()) UI.pvTab = UI.tutTab;   // Learn: the panel the current step points at stays in front

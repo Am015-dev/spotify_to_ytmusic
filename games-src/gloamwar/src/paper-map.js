@@ -16,7 +16,7 @@ const grow=(q,d,amp,r)=>{const s=area(q)>0?1:-1,n=q.length;return tame(q.map((a,
 /* the whole board as steps on one canvas; geometry is read now, cut later */
 X.board=function(z){
   const W=MAPW,H=MAPH,r=A.rng(41),coast=cutLine(COAST,26,3.4,r),cd=poly(coast),l=[],put=[],cp=a=>a.map(q=>q.slice()),R=REGIONS.map(q=>({id:q.id,x:q.x,y:q.y,nat:q.nat,set:q.set,poly:cp(q.poly)})),lakes=LAKES.map(cp),mts=MOUNTAINS.map(m=>cp(m.pts)),riv=RIVERS.map(q=>cp(q.pts)),kiln=KILN.slice();
-  const spr={},sp=(name,art,x,y,k)=>{const key=name+k;put.push([y,{fn:(g,m,zz)=>{const c=spr[key]=spr[key]||X.cutNow(Object.assign({},art),z*k);g.drawImage(c,Math.round(x*z-c.width/2),Math.round(y*z-c.height+4*k*z))}}])};
+  const spr={},sp=(name,art,x,y,k)=>{const key=name+k;put.push([y,{fn:(g,m,zz)=>{const c=spr[key]=spr[key]||X.cutNow(Object.assign({},art),z*k);g.drawImage(c,Math.round(x*z-c.width/2),Math.round(y*z-c.height+4*k*z))}},name,x,k])};
   l.push({fn:g=>{g.fillStyle='#2b6385';g.fillRect(0,0,g.canvas.width,g.canvas.height);g.globalAlpha=.6;const p=g.createPattern(X.grain(),'repeat');g.fillStyle=p;g.fillRect(0,0,g.canvas.width,g.canvas.height);g.globalAlpha=1}});
   [[190,'#30708f',16],[126,'#3b82a0',12],[74,'#529bb0',8],[36,'#79b9c0',5],[14,'#aad6cd',3]].forEach(q=>l.push(D(X.soft(grow(coast,q[0],q[2],r)),q[1],{h:4.2})));
   const sea=(x,y,m)=>!inside(coast,x,y)&&near(ring(coast),x,y)>m;
@@ -40,15 +40,15 @@ X.board=function(z){
   /* the sea has its own life */
   const fl=[],free=(m,x0)=>{for(let i=0;i<900;i++){const x=70+r()*(W-140),y=80+r()*(H-150);if(sea(x,y,m)&&fl.every(q=>Math.hypot(q[0]-x,q[1]-y)>m*2.4)){fl.push([x,y]);return[x,y]}}};
   let s=free(86)||free(64);if(s)sp('rose',S.rose,s[0],s[1]+50,1);[C.red,C.lapis,C.gold].forEach((c,i)=>{s=free(46);if(s)sp('boat'+i,S.boat(c),s[0],s[1]+20,[1,.84,.92][i])});s=free(54);if(s)sp('serpent',S.serpent,s[0],s[1]+20,1);
-  put.sort((a,b)=>a[0]-b[0]).forEach(q=>l.push([q[1]]));
+  put.sort((a,b)=>a[0]-b[0]).forEach(q=>{if(!X.bare||q[2]==='rose')l.push([q[1]])});   /* bare: ?look=3d sets these up itself */
   /* one lamp over the table, upper left */
   l.push({fn:g=>{const w=g.canvas.width,h=g.canvas.height,q=g.createRadialGradient(w*.22,h*.05,0,w*.3,h*.2,Math.hypot(w,h)*.86);q.addColorStop(0,'rgba(255,236,190,.2)');q.addColorStop(.45,'rgba(255,236,190,0)');q.addColorStop(1,'rgba(30,10,50,.26)');g.fillStyle=q;g.fillRect(0,0,w,h)}});
-  return{w:W,h:H,l};
+  return{w:W,h:H,l,put,coast};
 };
 const boards={},sharp=()=>Math.min((PH.wide()?Math.max(innerWidth/MAPW,1):PH.read())*Math.min(3,devicePixelRatio||1),Math.sqrt(12e6/(MAPW*MAPH)));
 /* a wide board only stretches along its length, so one cut for nearly the same length is laid down a little stretched and every place still lies right */
 const boardNow=X.boardNow=()=>{const o=Object.values(boards).find(b=>b.x===XKEY&&b.h===MAPH&&Math.abs(b.w-MAPW)<MAPW*.06);if(o){o.c.style.width=MAPW+'px';return o}
-  const s=sharp(),q=X.plan(X.board(s),s),b=boards[MAPW+'x'+MAPH+XKEY]={x:XKEY,c:q.c,w:MAPW,h:MAPH,ok:0,at:null};q.c.id='land';q.c.style.width=MAPW+'px';q.c.style.height=MAPH+'px';X.run(q.ops,q.c).then(ms=>{b.ok=1;b.ms=ms;if(b.at)b.at()});return b};
+  const s=sharp(),a=X.board(s),q=X.plan(a,s),b=boards[MAPW+'x'+MAPH+XKEY]={art:a,x:XKEY,c:q.c,w:MAPW,h:MAPH,ok:0,at:null};q.c.id='land';q.c.style.width=MAPW+'px';q.c.style.height=MAPH+'px';X.run(q.ops,q.c).then(ms=>{b.ok=1;b.ms=ms;if(b.at)b.at()});return b};
 X.land=m=>{if(MV.laid==null&&PH.wide())return;const b=boardNow(),go=()=>{const e=m.querySelector('#land');if(e&&e!==b.c)e.replaceWith(b.c)};if(b.ok)go();b.at=go};
 /* ---- pieces: table.js, land.js and battle.js ask here when the look is on; where a piece stands stays their business ---- */
 const dp=Math.min(3,devicePixelRatio||1),SZ=innerWidth>899?1.5*dp:3.1*(dp/3);

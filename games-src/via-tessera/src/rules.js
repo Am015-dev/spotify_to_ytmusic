@@ -52,10 +52,10 @@ var PAGES = function () { return [
   ['table', [['Slot', 'Extra'], ['1', 'Nothing'], ['2, 3', '1 good you choose'], ['4, 5', '1 cloth'], ['6', '1 good you choose and 1 cloth'], ['7', '2 cloth']]]] },
  { id: 'copy', title: 'Envoy and Herald', size: [84, 112], blocks: [
   ['row', face('dipl'), 'Envoy', 'Do what the top card of a rival\'s pile does. Not if the pile is empty or shows an Envoy.'],
-  ['row', face('trib'), 'Herald', 'Take your whole pile back, Herald too: 1 coin per card over 3. Then you may buy 1 cart or ship (1 grain and 1 tools) for Caput.'],
+  ['row', face('trib'), 'Herald', 'Take your whole pile back, Herald too: 1 coin per card over 3. Then you may buy 1 cart or ship (1 grain and 1 tool) for Caput.'],
   ['line', 'Gaps in the market close, and it refills after your turn.']] },
  { id: 'bought', title: 'Settler and Makers', size: [84, 112], blocks: [
-  ['row', face('colo'), 'Settler', 'New carts or ships, 1 grain and 1 tools each, in Caput or a city with your house. 6 in all. Or take 5 coins plus 1 per cart and ship on the map.'],
+  ['row', face('colo'), 'Settler', 'New carts or ships, 1 grain and 1 tool each, in Caput or a city with your house. 6 in all. Or take 5 coins plus 1 per cart and ship on the map.'],
   ['row', face('spec'), 'Makers', 'Potter, Reaper, Tinker, Presser or Dyer: each of your houses in cities of that good makes 1. Only for you.'],
   ['note', 'Both are bought from the market.']] },
  { id: 'goods', title: 'Goods and storehouse', blocks: [
@@ -83,7 +83,7 @@ var PAGES = function () { return [
  { id: 'setup', title: 'Setting up', blocks: [
   ['row', rIcon('house'), '15 houses', 'And 7 cards each.'],
   ['row', rIcon('cart'), 'Carts and ships', '1 cart and 1 ship in Caput, 2 of each in the storehouse.'],
-  ['row', good('food'), 'Goods', '2 grain, 1 brick, 1 tools, 1 wine, 1 cloth.'],
+  ['row', good('food'), 'Goods', '2 grain, 1 brick, 1 tool, 1 wine, 1 cloth.'],
   ['row', rIcon('coins'), 'Coins', 'The start player has 5, the next 6, and so on up to 9.'],
   ['line', 'Every region gets a marker showing its most valuable good. 7 market cards lie face up.']] },
  { id: 'maps', title: 'Players and maps', blocks: [
@@ -92,7 +92,7 @@ var PAGES = function () { return [
   ['line', 'Each rival can be the computer, or share one device.']] },
  { id: 'salt', on: any('salt'), title: 'Box: Salt', blocks: [
   ['row', good('salt'), 'Salt', 'Stands for any other good, at any time in your turn. Never bought or sold.'],
-  ['row', rIcon('house'), 'Salt cities', 'One for every city letter. A house costs 1 tools, 1 wine and 5 coins, times the houses there after yours.'],
+  ['row', rIcon('house'), 'Salt cities', 'One for every city letter. A house costs 1 tool, 1 wine and 5 coins, times the houses there after yours.'],
   ['row', god('eagle'), 'Points', 'Salt cities count for Eagle and Sickle, not for Wing. Every Maker card counts them as its own good.'],
   ['line', 'At the end each salt counts 7 coins for Hearth, as it could become cloth.']] },
  { id: 'forum', on: any('forum'), title: 'Box: Forum tiles', blocks: [

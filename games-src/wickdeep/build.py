@@ -1,6 +1,6 @@
 # Builds wickdeep.html (one self-contained file) and x.js (all scripts joined, for node --check).
 # Shelf shell inlined from games-src/shell (never copied): gx-scenario, shell.js + gx-kit + gx-viewport, plus gameaudio.
-import os, re, base64, json
+import os, re, base64, json, hashlib
 D = os.path.dirname(os.path.abspath(__file__)); SP = os.path.abspath(os.path.join(D, '..'))
 S = os.path.join(D, 'src')
 rd = lambda p: open(p, encoding='utf-8').read()
@@ -53,7 +53,7 @@ OWN_PATCH = r'''
 SH = lambda f: os.path.join(SP, 'shell', f)
 SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': SH('shell.js'), 'gx-kit.js': SH('gx-kit.js'), 'gx-viewport.js': SH('gx-viewport.js'), 'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'),
        'fx.js': None, 'data.js': os.path.join(S, 'data.js'), 'scen.js': os.path.join(S, 'scen.js'), **{f: os.path.join(S, f) for f in ('foes.js', 'gear.js', 'cards.js', 'craft.js', 'pub.js', 'pubrules.js', 'walls.js', 'pubevents.js', 'pubcamp.js', 'roadui.js')}, 'heroes2.js': os.path.join(S, 'heroes2.js'),
-       'regions.js': os.path.join(S, 'regions.js'), 'tune.js': os.path.join(S, 'tune.js'), **{f: os.path.join(S, f) for f in ('maps-a.js', 'maps-b.js', 'maps-c.js')}, 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'plan.js': os.path.join(S, 'plan.js'), 'camp.js': os.path.join(S, 'camp.js'), 'delve.js': os.path.join(S, 'delve.js'), 'gx-stage-end.js': SH('gx-stage-end.js'), 'town.js': os.path.join(S, 'town.js'), 'legacy.js': os.path.join(S, 'legacy.js'), 'story.js': os.path.join(S, 'story.js'), 'ui.js': os.path.join(D, 'ui.js'), **{f: os.path.join(S, f) for f in ('look.js', 'around.js', 'place.js', 'journey.js', 'well.js', 'party.js')}, 'lessons.js': os.path.join(S, 'lessons.js'), 'gx-rules.js': SH('gx-rules.js'), 'rules.js': os.path.join(S, 'rules.js'), 'gx-boxes.js': SH('gx-boxes.js'), 'boxpage.js': os.path.join(S, 'boxpage.js')}
+       'regions.js': os.path.join(S, 'regions.js'), 'tune.js': os.path.join(S, 'tune.js'), **{f: os.path.join(S, f) for f in ('maps-a.js', 'maps-b.js', 'maps-c.js')}, 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'plan.js': os.path.join(S, 'plan.js'), 'camp.js': os.path.join(S, 'camp.js'), 'delve.js': os.path.join(S, 'delve.js'), 'gx-stage-end.js': SH('gx-stage-end.js'), 'town.js': os.path.join(S, 'town.js'), 'legacy.js': os.path.join(S, 'legacy.js'), 'story.js': os.path.join(S, 'story.js'), 'ui.js': os.path.join(D, 'ui.js'), **{f: os.path.join(S, f) for f in ('look.js', 'around.js', 'place.js', 'journey.js', 'well.js', 'party.js', 'cardsay.js')}, 'lessons.js': os.path.join(S, 'lessons.js'), 'gx-rules.js': SH('gx-rules.js'), 'rules.js': os.path.join(S, 'rules.js'), 'gx-boxes.js': SH('gx-boxes.js'), 'boxpage.js': os.path.join(S, 'boxpage.js')}
 # painted backdrops reused from Doorkick Dungeon (owner art): title + result screens, inlined as CSS variables
 pics = ':root{' + ''.join("--wd-%s:url(%s);" % (n, own.get('bg-' + n) or 'data:image/webp;base64,' + b64(os.path.join(D, 'art', 'wd-%s.webp' % n))) for n in ('title', 'title-phone', 'end-win', 'end-lose')) + '}\n'
 css = '\n'.join(rd(SH(f)) for f in ('shell.css', 'gx-kit.css', 'gx-scenario-tutor.css', 'gx-stage-end.css')) + '\n' + pics + rd(os.path.join(S, 'style.css')) + '\n' + rd(os.path.join(S, 'place.css')) + '\n' + rd(os.path.join(S, 'table.css')) + '\n' + rd(SH('gx-rules.css')) + '\n' + rd(SH('gx-boxes.css')) + '\n' + rd(os.path.join(S, 'boxpage.css'))
@@ -70,6 +70,10 @@ for f, p in SRC.items():
     body = body.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
 for _f in (os.path.join(S, 'dev.js'), os.path.join(SP, 'shell', 'gx-devreport.js')):   # dev bug notes: inert unless ?dev=1
     body = body.replace('</body>', '<script>\n' + rd(_f).replace('</script', '<\\/script') + '\n</script>\n</body>', 1)
+# ?look=3d: three + the 3D files + the cut lines of the figures go into games/wickdeep/models/dungeon3d.js, fetched only on demand (src/stage3d.js)
+look = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + "\n;\nwindow.WD3_CUT='data:image/png;base64," + b64(os.path.join(D, 'art', 'cuts3d.png')) + "';\n" + '\n;\n'.join(rd(os.path.join(S, f)) for f in ('props3d.js', 'crew3d.js', 'crypt3d.js'))
+M3 = os.path.join(D, '..', '..', 'games', 'wickdeep', 'models'); os.makedirs(M3, exist_ok=True); open(os.path.join(M3, 'dungeon3d.js'), 'w', encoding='utf-8').write(look)
+body = body.replace('</body>', '<script>\n' + rd(os.path.join(S, 'stage3d.js')).replace('@V@', hashlib.md5(look.encode()).hexdigest()[:8]) + '\n</script>\n</body>', 1)
 out = h + body
 open(os.path.join(D, 'wickdeep.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S)))

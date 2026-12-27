@@ -79,7 +79,7 @@ function cardTold(k,late){const c=CARD[k];
   const real=o=>(o||[]).flatMap(x=>x[0]==='ifItem'?real(has(x[1])?x[2]:x[3]):x[0]==='ifWeapon'?real(G.weapon>=x[1]?x[2]:x[3]):x[0]==='spw'?(G.chars.some(p=>!p.dead&&p.sp&&p.sp[x[1]])&&real(x[2]).length?[[x[0],x[1],real(x[2])]]:[]):[x]);
   const say=o=>real(o).filter(x=>!(x[0]==='book'&&!bookText())).map(x=>plain(opText(x)).replace(/for that person/,'for whoever does it').replace(/: whoever has that injury/,''));
   const now=say(late?c.ev.ops:c.ev);
-  if(!late){if(c.icon==='book'&&bookText())now.push(bookText());else if(['build','gather','explore'].includes(c.icon))now.push(tokText(c.icon,'adv'))}
+  if(!late){if(c.icon==='book'&&bookText())now.push(bookText());else if(['build','gather','explore'].includes(c.icon))now.push(c.mad?`whoever ${VERB[c.icon]}s next loses 1 mind`:tokText(c.icon,'adv'))}
   const n={};for(const x of now)if(x)n[x]=(n[x]||0)+1;
   const t={name:late?c.ev.n:c.n,now:sent(Object.entries(n).map(([x,m])=>m>1?x+' (twice)':x).join('; ')||(late?'nothing happens':'nothing happens yet'))};
   if(late||!c.th){t.can='Nothing to do: it happens once.';t.leave='';return t}

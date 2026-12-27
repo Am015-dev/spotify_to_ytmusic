@@ -49,7 +49,7 @@ function lineNow() {   // {t: text, b: buttons}
     var n = PP.rowYield(p, x.h, G), brown = p.board[x.h].filter(function (s) { return !s.fill && PP.power(s.id).col === 'brown'; }).length, room = roomFor(p), t;
     t = x.h === 0 ? 'Take ' + n.n + ' food' : x.h === 1 ? (room ? 'Lay ' + pl(Math.min(n.n, room), 'egg') + ' on your birds' : 'No nest has room for an egg: pick another row') : 'Take ' + pl(n.n, 'bird card');
     if (brown) t += brown === 1 ? ', then 1 bird uses its power' : ', then ' + brown + ' birds use their power';
-    return { t: t + '.', b: aBtn('go', 'Use the ' + HABN[x.h], 'pri') + aBtn('cancel', 'Cancel') };
+    var idle = x.h === 1 && !room && !brown; return { t: t + '.', b: aBtn('go', idle ? 'Use it anyway' : 'Use the ' + HABN[x.h], idle ? '' : 'pri') + aBtn('cancel', 'Cancel') };
   }
   if (x && x.k === 'card') {
     var b = B[x.id], inf = playOf(x), rs = rowsFor(x.id);
@@ -57,16 +57,16 @@ function lineNow() {   // {t: text, b: buttons}
     if (!rs.length && !ov.length) return { t: whyCant(x.id), b: aBtn('read', 'Read card') + aBtn('cancel', 'Back') };
     if (!inf) return { t: 'Where shall ' + b.n + ' live?', b: rs.map(function (h) { var c = PP.slotCost(p.board[h].length); return aBtn('put', cap1(HABN[h]) + (c ? ' ' + c + eggIcon() : ''), 'pri', 'data-h="' + h + '"'); }).join('') +
       ov.map(function (o) { return aBtn('put', 'On ' + esc(B[p.board[o.h][o.c].id].n.split(' ').pop()), '', 'data-h="' + o.h + '" data-c="' + o.c + '" data-over="1"'); }).join('') + aBtn('cancel', 'Cancel') + aBtn('read', 'Read card') };
-    var pay = inf.pays[x.n % inf.pays.length], sum = function (y) { return PP.PURSE.reduce(function (a, f) { return a + (y[f] || 0); }, y.cards || 0); }, few = sum(inf.pays[0]);
+    var pay = inf.pays[x.n % inf.pays.length], alone = b.pw === 'wPlay' && !G.q && !G.pl[UI.view].hand.some(function (id) { return id !== x.id && rowsFor(id).indexOf(b.x[0] === '*' ? x.h : 'FGW'.indexOf(b.x[0])) >= 0; }), sum = function (y) { return PP.PURSE.reduce(function (a, f) { return a + (y[f] || 0); }, y.cards || 0); }, few = sum(inf.pays[0]);
     var np = inf.pays.length, now = x.n % np, ways = inf.pays.map(function (y, j) { return j; }).filter(function (j) { return j !== now && (x.all || sum(inf.pays[j]) === few || inf.pays[j].cards); }).sort(function (a, c) { return (a - now + np) % np - (c - now + np) % np; });
     if (ways.length > 4) ways = ways.slice(0, 4).sort(function (a, c) { return a - c; }); else ways.sort(function (a, c) { return a - c; });   // more than 4: the next 4, so touching one shows others
     var other = ways.map(function (j) { var y = inf.pays[j]; return aBtn('payset', foodIcons(y), 'sm pay', 'data-k="' + j + '" aria-label="Pay with ' + PP.PURSE.filter(function (f) { return y[f]; }).map(function (f) { return y[f] + ' ' + f; }).concat(y.cards ? [y.cards + ' hand cards'] : []).join(', ') + ' instead"'); }).join('');
     if (!x.all && inf.pays.some(function (y) { return sum(y) > few; })) other += aBtn('paymore', 'Pay with 2 for 1', 'sm');
-    return { t: 'Play ' + b.n + (inf.eggs && other ? '' : ' for ' + pl(b.p, 'point')) + (x.over != null ? '. ' + B[p.board[x.h][x.over].id].n + ' goes under it.' : inf.eggs ? '. Another egg? Touch that bird.' : other ? '. Or pay with:' : '. The lifted food pays.'),
+    return { t: 'Play ' + b.n + (inf.eggs && other ? '' : ' for ' + pl(b.p, 'point')) + (x.over != null ? '. ' + B[p.board[x.h][x.over].id].n + ' goes under it.' : inf.eggs ? '. Another egg? Touch that bird.' : other ? '. Or pay with:' : '. The lifted food pays.') + (alone ? ' No second bird can follow.' : ''),
       b: aBtn('go', 'Play it: ' + (foodIcons(pay) || 'free') + (inf.eggs ? ' + ' + inf.eggs + eggIcon() : ''), 'pri') + aBtn('cancel', 'Cancel') + other + aBtn('read', 'Read card', 'laptop') };
   }
   var sp = PP.validMoves(G, UI.view).filter(function (m) { return m.t === 'spare'; }).map(function (m) { return mvBtn(m, '<i class="tk">' + tokenSVG(UI.view) + '</i>' + (m.w ? 'New birds' : 'New dice'), 'sm'); }).join('');
-  if (!Q) return { t: 'Your turn: touch a row to use it, or a bird to play it.', b: aBtn('plan', 'A plan?') + sp };
+  if (!Q) return { t: 'Your turn: touch a row to use it, or a bird to play it.' + (isPhone() && p.hand.length > 2 ? ' ' + p.hand.length + ' birds: swipe.' : ''), b: aBtn('plan', 'A plan?') + sp };
   var q = qLine(Q, p); q.b += sp + undo; return q;
 }
 function qLine(Q, p) {
@@ -82,11 +82,11 @@ function qLine(Q, p) {
     case 'renew': return { t: 'Pay 1 food first for ' + (Q.d.h ? '3 new birds for sale?' : 'a new throw of all 5 dice?'), b: PP.PURSE.filter(function (f) { return p.food[f]; }).map(function (f) { return mvBtn({ t: 'renew', f: f }, foodIcon(f), 'sm pay'); }).join('') + skip };
     case 'bonus': return Q.d.kind === 'card' ? { t: 'Give a card for 1 more food?', b: aBtn('give', gate(Q), 'pri') + mvBtn({ t: 'bonus', yes: false }, 'No, thanks') } : Q.d.kind === 'food' ? { t: Q.d.also ? 'Give a food or a card for 1 more egg?' : 'Pay 1 food for 1 more egg?', b: PP.PURSE.filter(function (f) { return p.food[f]; }).map(function (f) { return mvBtn({ t: 'bonus', yes: true, f: f }, foodIcon(f), 'sm pay'); }).join('') + (Q.d.also ? aBtn('give', 'A card') : '') + mvBtn({ t: 'bonus', yes: false }, 'No, thanks') } :
       { t: 'Give 1 egg' + (Q.d.nec ? ' or 1 nectar' : '') + ' for 1 more card?', b: (PP.eggsOn(p) ? aBtn('give', gate(Q), 'pri') : '') + (Q.d.nec ? mvBtn({ t: 'bonus', yes: true, f: 'nectar' }, foodIcon('nectar'), 'sm pay') : '') + mvBtn({ t: 'bonus', yes: false }, 'No, thanks') };
-    case 'pwTuck': return { t: nm + 'tuck a hand card for 1 point?', b: aBtn('give', gate(Q), 'pri') + skip };
+    case 'pwTuck': return { t: nm + 'tuck a hand card for 1 point' + ({ tuckEgg: ' and 1 egg', tuckDraw: ' and 1 new card', tuckFood: ' and 1 food' }[Q.d.k] || '') + '?', b: aBtn('give', gate(Q), 'pri') + skip };
     case 'toss': return { t: 'Touch a hand card to put it away.', b: '' };
     case 'pwTrade': return { t: nm + (Q.d.k === 'eggFood' ? 'pay an egg for ' + Q.d.n + ' food?' : 'pay an egg for 2 cards?'), b: aBtn('give', gate(Q), 'pri') + skip };
     case 'pwMay': if (Q.d.good) return { t: nm + shortPower((Q.d.t && Q.d.t.as) || Q.d.id).txt.replace(/^when a rival [^,]*, /, ''), b: mvBtn({ t: 'use' }, 'Use it', 'pri') + (pk && pk.col === 'brown' ? mvBtn({ t: 'useall' }, 'Use all', 'sm') : '') + skip };
-      return { t: nm + (Q.d.k === 'payTuck' ? 'pay 1 ' + pk.x[0] + ' to tuck 2 cards, 2 points?' : Q.d.k === 'fewest' ? 'use it? A rival has as few birds there.' : Q.d.k === 'layAll' ? 'everyone lays 1 egg, you lay 2. Use it?' : 'everyone gets one too. Use it?'), b: mvBtn({ t: 'use' }, 'Use it', 'pri') + skip };
+      return { t: nm + (Q.d.k === 'payTuck' ? 'pay 1 ' + pk.x[0] + ' to tuck 2 cards, 2 points?' : Q.d.k === 'fewest' ? 'use it? A rival has as few birds there.' : Q.d.k === 'layAll' ? 'everyone lays 1 egg, you lay 2. Use it?' : (Q.d.k === 'allFood' ? 'everyone gets 1 ' + pk.x[0] + '. Use it?' : Q.d.k === 'allDraw' ? 'everyone draws 1 card. Use it?' : 'others gain too. Use it?')), b: mvBtn({ t: 'use' }, 'Use it', 'pri') + skip };
     case 'pwStore': return { t: nm + 'store the ' + Q.d.f + ' here, or keep it to spend?', b: mvBtn({ t: 'store' }, 'Store it: 1 point', 'pri') + mvBtn({ t: 'keepf' }, 'Keep ' + foodIcon(Q.d.f)) };
     case 'pwGive': return { t: nm + 'swap which food?', b: PP.PURSE.filter(function (f) { return p.food[f]; }).map(function (f) { return mvBtn({ t: 'give', f: f }, foodIcon(f), 'sm pay'); }).join('') + skip };
     case 'pwGain': return { t: nm + 'take which food?', b: Q.d.opts.map(function (f) { return mvBtn({ t: 'gain', f: f }, foodIcon(f) + '<em>' + cap1(f) + '</em>', 'sm pay'); }).join('') };
@@ -102,7 +102,8 @@ function qLine(Q, p) {
 // a question of a box power: what can be touched is lit, the rest are buttons
 function xLine(Q) {
   var b = B[Q.d.id], own = Q.d.t && Q.d.t.seat !== UI.view, on = {};
-  return { t: (b ? b.n + ': ' : '') + Q.d.txt, b: lineDice(function (d) { return Q.d.opts.some(function (o) { return o.d === d; }); }) + Q.d.opts.map(function (o, i) {
+  var w = b && /^(tuckSmall|trayHunt)$/.test(b.pw) && /^tuck which/.test(Q.d.txt) ? ' Wings under ' + b.x[0] + ' cm.' : '';
+  return { t: (b ? b.n + ': ' : '') + Q.d.txt + w, b: lineDice(function (d) { return Q.d.opts.some(function (o) { return o.d === d; }); }) + Q.d.opts.map(function (o, i) {
     var lab = o.no ? o.w : o.w ? o.w : o.f ? foodIcon(o.f) + '<em>' + cap1(o.f) + '</em>' : o.s != null ? (o.s === UI.view ? 'Me' : esc(G.pl[o.s].name)) : o.r != null ? cap1(HABN[o.r]) : '';
     if (!lab || on[lab]) return ''; on[lab] = 1; return mvBtn({ t: 'x', n: i }, lab, o.no ? '' : o.f ? 'sm pay' : 'pri'); }).join('') };
 }
@@ -125,6 +126,7 @@ function drawLine() {
 }
 
 // ---------------- what I may touch now is lit; the rest stays as it is
+function idleRow(h) { var p = G.pl[UI.view]; return h === 1 && !roomFor(p) && !p.board[1].some(function (s) { return !s.fill && PP.power(s.id).col === 'brown'; }); }   // the grassland with nothing to give
 function lightUp(s) {
   $$('#tb [data-legal]').forEach(function (e) { e.removeAttribute('data-legal'); }); $$('#tb .using').forEach(function (e) { e.classList.remove('using'); });
   if (!myTurn()) return;
@@ -134,7 +136,7 @@ function lightUp(s) {
   if (UI.gsDie != null) return;
   if (x && x.k === 'row' && !Q) { $('#mat .mr[data-h="' + x.h + '"]').classList.add('using'); return; }   // the answer stands in the line; the row can still be touched again
   if (x && x.k === 'card') { overFor(x.id).forEach(function (o) { may('#mat .pc[data-h="' + o.h + '"][data-c="' + o.c + '"]'); }); rowsFor(x.id).forEach(function (h) { var c = G.pl[UI.view].board[h].length; may('#mat .cell[data-h="' + h + '"][data-c="' + c + '"]>*'); }); return; }
-  if (!Q) { PP.validMoves(G, UI.view).forEach(function (m) { if (m.t === 'act') add('#mat .mhd[data-h="' + ACTS.indexOf(m.a) + '"]'); }); add('#hand .bird.can'); return; }
+  if (!Q) { PP.validMoves(G, UI.view).forEach(function (m) { if (m.t === 'act' && !idleRow(ACTS.indexOf(m.a))) add('#mat .mhd[data-h="' + ACTS.indexOf(m.a) + '"]'); }); add('#hand .bird.can'); return; }
   add('#pick:not(:has(.deck))>.bird,#pick>.bon'); if (gate(Q)) return;
   if (Q.h === 'hum' || Q.h === 'step') { lightHum(add); return; }
   if (Q.h === 'mark') { Q.d.opts.forEach(function (i) { add((isPhone() ? '#mapbig' : '#goals') + ' .ms[data-i="' + i + '"]'); }); return; }
@@ -156,7 +158,8 @@ function lightUp(s) {
 // ---------------- a plan for this turn, only when I ask: the computer's own choice, in words
 function planNow() {
   if (!myTurn()) return; var m = null, why = '';
-  try { m = PPAI.hint(G, UI.view); why = PPAI.why(G, UI.view, m); } catch (e) { }
+  var first = UI.mode === 'first' && !G.q && PP.validMoves(G, UI.view).filter(function (y) { return y.t === 'play' && y.over == null; }).sort(function (a, c) { return B[G.pl[UI.view].hand[c.i]].p - B[G.pl[UI.view].hand[a.i]].p; })[0];   // the lesson starts with playing a bird
+  try { m = first || PPAI.hint(G, UI.view); why = first ? 'It scores ' + pl(B[G.pl[UI.view].hand[m.i]].p, 'point') + ' and stays on your mat.' : PPAI.why(G, UI.view, m); } catch (e) { }
   if (!m) return;
   var t = m.t === 'act' ? 'Use the ' + HABN[ACTS.indexOf(m.a)] : m.t === 'play' ? 'Play ' + B[G.pl[UI.view].hand[m.i]].n + ' in the ' + HABN[m.h] : 'One way';
   var at = m.t === 'act' ? '#mat .mhd[data-h="' + ACTS.indexOf(m.a) + '"]' : m.t === 'play' ? '#hand .bird[data-id="' + G.pl[UI.view].hand[m.i] + '"]' : m.t === 'die' ? '#fdr' : m.t === 'tray' ? '#shop .bird[data-i="' + m.i + '"]' : m.t === 'egg' ? '#mat .pc[data-h="' + m.h + '"][data-c="' + m.c + '"]' : '#line';
