@@ -1,6 +1,6 @@
 /* The figures of the 3D room (?look=3d, with room3d.js). A monster is its own card picture: cut out along a ready-made outline (cut3d.webp, one small
    mask per picture), rounded like a cushion and stood on a stone base. Heroes are the game's own models (models/hero-*-lite.glb); a hero without a
-   model stands as a rounded portrait. Worn gear hangs on the hero as its card picture. A picture without an outline stands as a small arched panel. */
+   model stands as a rounded portrait. Worn gear hangs on the hero as its card picture. A picture with neither outline nor clear background stands as a small arched panel. */
 window.CAST3D=(function(){'use strict';
 const T=THREE,INK=0x1c0f0a,cuts=window.CUT3D||{cell:1,cols:1,keys:[]};
 const cache=new Map(),shared={};let sheet=null,sheetP=null;
@@ -8,13 +8,15 @@ const img=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=(
 const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const ready=()=>sheetP||(sheetP=img(cuts.src).then(i=>{sheet=i}));
 function tex(c){const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t}
-/* white = keep: the picture's own outline, or the arch of a doorway */
-function maskOf(key){const c=canvas(128,128),x=c.getContext('2d'),i=cuts.keys.indexOf(key),C=cuts.cell;
-  if(i>=0&&sheet){x.drawImage(sheet,i%cuts.cols*C,Math.floor(i/cuts.cols)*C,C,C,0,0,128,128);const d=x.getImageData(0,0,128,128),a=d.data;for(let k=0;k<a.length;k+=4){const v=a[k];a[k]=a[k+1]=a[k+2]=255;a[k+3]=Math.max(0,Math.min(255,(v-70)*2.1))}x.putImageData(d,0,0)}
-  else{x.fillStyle='#fff';x.beginPath();x.moveTo(12,124);x.lineTo(12,56);x.arc(64,56,52,Math.PI,0);x.lineTo(116,124);x.closePath();x.fill()}
+/* white = keep: the picture's own outline; a drawn figure without a background is its own outline (its pale rays and shadow go); else the arch of a doorway */
+function maskOf(key,im){const c=canvas(128,128),x=c.getContext('2d'),i=cuts.keys.indexOf(key),C=cuts.cell;c.cut=true;
+  if(i>=0&&sheet){x.drawImage(sheet,i%cuts.cols*C,Math.floor(i/cuts.cols)*C,C,C,0,0,128,128);const d=x.getImageData(0,0,128,128),a=d.data;for(let k=0;k<a.length;k+=4){const v=a[k];a[k]=a[k+1]=a[k+2]=255;a[k+3]=Math.max(0,Math.min(255,(v-70)*2.1))}x.putImageData(d,0,0);return c}
+  x.drawImage(im,0,0,128,128);const d=x.getImageData(0,0,128,128),a=d.data;
+  if(a[3]<40&&a[127*4+3]<40){for(let k=0;k<a.length;k+=4){a[k]=a[k+1]=a[k+2]=255;a[k+3]=Math.max(0,Math.min(255,(a[k+3]-170)*4))}x.putImageData(d,0,0)}
+  else{c.cut=false;x.clearRect(0,0,128,128);x.fillStyle='#fff';x.beginPath();x.moveTo(12,124);x.lineTo(12,56);x.arc(64,56,52,Math.PI,0);x.lineTo(116,124);x.closePath();x.fill()}
   return c}
 /* one picture -> a texture with a dark rim, and a cushion of triangles under it. size 1 = the picture's full height */
-function build(key,im){const S=256,m=maskOf(key),c=canvas(S,S),x=c.getContext('2d'),rim=canvas(S,S),q=rim.getContext('2d');
+function build(key,im){const S=256,m=maskOf(key,im),c=canvas(S,S),x=c.getContext('2d'),rim=canvas(S,S),q=rim.getContext('2d');
   x.drawImage(m,0,0,S,S);x.globalCompositeOperation='source-in';x.drawImage(im,0,0,S,S);
   for(let i=0;i<12;i++)q.drawImage(m,Math.cos(i*Math.PI/6)*3.2,Math.sin(i*Math.PI/6)*3.2,S,S);q.globalCompositeOperation='source-in';q.fillStyle='#1c0f0a';q.fillRect(0,0,S,S);q.globalCompositeOperation='source-over';q.drawImage(c,0,0);
   const N=40,sm=canvas(N+1,N+1),y=sm.getContext('2d',{willReadFrequently:true});y.drawImage(rim,0,0,N+1,N+1);const a=y.getImageData(0,0,N+1,N+1).data,W=N+1,D=new Float32Array(W*W),on=k=>a[k*4+3]>60;
@@ -24,7 +26,7 @@ function build(key,im){const S=256,m=maskOf(key),c=canvas(S,S),x=c.getContext('2
   for(let j=N;j>=0;j--)for(let i=N;i>=0;i--){const k=j*W+i;if(D[k]){near(k,i,j,1,0,1);near(k,i,j,0,1,1);near(k,i,j,1,1,1.4);near(k,i,j,-1,1,1.4)}}
   const H=new Float32Array(W*W);for(let k=0;k<H.length;k++){const t=Math.min(1,D[k]/7);H[k]=.13*Math.sqrt(1-(1-t)*(1-t))}
   for(let r=0;r<2;r++){const o=H.slice();for(let j=1;j<N;j++)for(let i=1;i<N;i++){const k=j*W+i;H[k]=(o[k]*2+o[k-1]+o[k+1]+o[k-W]+o[k+W])/6}}
-  const flat=cuts.keys.indexOf(key)<0?.35:1,P=[],U=[],C=[],I=[],mid=(x0+x1)/2/N;
+  const flat=m.cut?1:.35,P=[],U=[],C=[],I=[],mid=(x0+x1)/2/N;
   [1,-.7].forEach((s,b)=>{const at=P.length/3;for(let j=0;j<W;j++)for(let i=0;i<W;i++){const k=j*W+i;P.push(i/N-mid,(y1-j)/N,s*(H[k]*flat+.012));U.push(i/N,1-j/N);const v=b?.42:1;C.push(v,v,v)}
     for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*W+i;if(!(D[k]||D[k+1]||D[k+W]||D[k+W+1]))continue;const p=at+k;b?I.push(p,p+1,p+W,p+1,p+W+1,p+W):I.push(p,p+W,p+1,p+1,p+W,p+W+1)}});
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();
