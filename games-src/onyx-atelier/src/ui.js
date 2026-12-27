@@ -729,7 +729,7 @@ var UI = (function () {
     var g = G(); if (!g.over) return; render(); if (U.camp && window.OST) return OST.over(g); var me = g.over.winner === 0, P = g.pl[g.over.winner];
     if (me) SND.win();
     [].forEach.call(document.querySelectorAll('#app .glow'), function (e) { e.classList.remove('glow'); });   // game over: nothing left to tap behind the result
-    var d = sheet('<h2>' + (me && !hot() ? 'You win!' : who(g.over.winner) + ' wins') + '</h2><p style="text-align:center">' + who(g.over.winner) + ' reached ' + how(g.over.how, P) + '.</p>' + (function () {
+    var d = sheet('<h2>' + (me && !hot() ? 'You win!' : who(g.over.winner) + ' wins') + '</h2><p style="text-align:center" data-case="' + g.over.winner + '">' + who(g.over.winner) + ' reached ' + how(g.over.how, P) + '.</p>' + (function () {
       var row = function (k, f) { return '<tr><th>' + k + '</th><td>' + f(g.pl[0]) + '</td><td>' + f(g.pl[1]) + '</td></tr>'; };
       return '<table class="rtab"><tr><th></th><td>' + who(0) + '</td><td>' + who(1) + '</td></tr>' + row('Points', E.points) + row('Crowns', E.crowns) + row('Jewels', function (p) { return p.cards.length; }) + row('Patrons', function (p) { return p.roy.length; }) + (g.x2 ? row('Workshop', function (p) { return p.shop.length; }) : '') +
         row('Best colour', function (p) { var b = E.bestColour(p); return b.v > 0 ? b.v + ' ' + NAME[b.c] : '0'; }) + '</table>';

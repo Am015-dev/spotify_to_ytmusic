@@ -152,6 +152,7 @@
     while (walk < sp.length && st && st.done && st.done[walk]) walk++; // consecutive stops walked
     drawWay(g, wide, walk, opt.sew == null ? null : opt.sew);
     drawStops(g, wide, st, sp, walk);
+    if (JYMAP.done && opt.live && opt.sew == null && !cache.things.length) JYMAP.done(canvas, wide, st, s * dpr, cache.way);   // ?look=3d (map3d.js)
     return { width: w, height: H };
   }
 
