@@ -19,77 +19,77 @@
      "published": 50,
      "ours": 50,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Monster cards and figures, 10 kinds",
      "published": 30,
      "ours": 30,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Villains",
      "published": 7,
      "ours": 7,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Encounters: attacks",
      "published": 14,
      "ours": 14,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Encounters: events",
      "published": 18,
      "ours": 18,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Encounters: curses",
      "published": 8,
      "ours": 8,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Encounters: environments",
      "published": 6,
      "ours": 6,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Encounters: hazards",
      "published": 3,
      "ours": 3,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Encounters: traps",
      "published": 4,
      "ours": 4,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Adventure encounters",
      "published": 4,
      "ours": 4,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Treasure cards, 29 kinds",
      "published": 33,
      "ours": 33,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Chamber cards",
@@ -213,7 +213,7 @@
      "published": 33,
      "ours": 33,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Gold on each token",
@@ -575,63 +575,63 @@
      "published": 30,
      "ours": 30,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Encounters: events",
      "published": 30,
      "ours": 30,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Encounters: attacks",
      "published": 15,
      "ours": 15,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Encounters: environments",
      "published": 8,
      "ours": 8,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Encounters: traps",
      "published": 7,
      "ours": 7,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Treasures: things",
      "published": 20,
      "ours": 20,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Treasures: luck, works at once",
      "published": 20,
      "ours": 20,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Treasures: blessings",
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Treasures of the adventures",
      "published": 10,
      "ours": 10,
      "state": "in",
-     "source": "LIST",
+     "source": "PHOTO",
      "note": "No adventure of the book, the web, the demo or the contest asks for the holy sign and the holy book: only on the boxes page",
      "test": "web-test.js: sword, hymn book, doorplate"
     },
@@ -640,7 +640,7 @@
      "published": 8,
      "ours": 8,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO"
     },
     {
      "what": "Heroes, two levels each",
@@ -656,7 +656,7 @@
      "published": 50,
      "ours": 50,
      "state": "in",
-     "source": "LIST",
+     "source": "PHOTO",
      "test": "heroes-test.js: one position for every power",
      "note": "w-crowd follows the maker's answer in the rule book; on which space of its tile the crowd stands is ours"
     },
@@ -1276,6 +1276,76 @@
      "state": "in",
      "test": "heroes-test.js: ferryman, midwife, poacher, sweep, clockmaker",
      "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "Box C",
+   "items": [
+    {
+     "what": "The whole box: heroes, monsters, villains, tiles, cards and adventures",
+     "published": 13,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "adventures counted; see content/todo.md and BOXES.md; not started"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "name": "Box D",
+   "items": [
+    {
+     "what": "The whole box: heroes, monsters, villains, tiles, cards and adventures",
+     "published": 13,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "adventures counted; see content/todo.md and BOXES.md; not started"
+    }
+   ]
+  },
+  {
+   "id": "x4",
+   "name": "Box E",
+   "items": [
+    {
+     "what": "The whole box: heroes, monsters, villains, tiles, cards and adventures",
+     "published": 13,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "adventures counted; see content/todo.md and BOXES.md; not started"
+    }
+   ]
+  },
+  {
+   "id": "x5",
+   "name": "Box F",
+   "items": [
+    {
+     "what": "The whole box: heroes, monsters, villains, tiles, cards and adventures",
+     "published": 13,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "adventures counted; see content/todo.md and BOXES.md; not started"
+    }
+   ]
+  },
+  {
+   "id": "x6",
+   "name": "Expansion G (needs a full box)",
+   "items": [
+    {
+     "what": "The whole box: heroes, monsters, villains, tiles, cards and adventures",
+     "published": 9,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "adventures counted; see content/todo.md and BOXES.md; not started"
     }
    ]
   }
