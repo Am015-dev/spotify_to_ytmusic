@@ -2,12 +2,12 @@
 // Drawing only. The page keeps its own layout, taps, texts and names; this file reads where every wire, lamp and mat stands in the page and
 // puts a real one exactly there: the level z = 0 of the machine is the page itself, one unit is one pixel, and the eye looks from the player's side.
 // standing loop = a wire that is still in; two sprung ends and a slate plate = cut; bright slot = I may point at it, gold = it answers the choice that is open.
-(function () { 'use strict';
+(function () { 'use strict'; if (window.GXL3 && !GXL3.may()) return;
 var T = window.THREE, B3 = window.BOMB3D = { on: false, dead: false, calls: 0, tris: 0, frames: 0 };
 if (!T) return;
 var tb = document.getElementById('tb'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 var R, cv, cam, scene, root, sun, W = 0, H = 0, D = 0, EX = 0, EY = 0, crew3, mine3, body, charge, rope, lamps, bits, tongs, flash, bombM, sty, mo, ro;
-var wires = {}, ring = null, game = '', dirty = 0, raf = 0, sigBody = '', sigRope = '', left = null, burnA = 0, burnB = 0, burnT = -1e9, doneT = null, shakeT = -1e9, shx = 0, sparksL = [], last = 0, aimed = null, own = [];
+var wires = {}, ring = null, game = '', dirty = 0, raf = 0, sigBody = '', sigRope = '', left = null, burnA = 0, burnB = 0, burnT = -1e9, doneT = null, shakeT = -1e9, shx = 0, sparksL = [], last = 0, aimed = null, own = [], moving = false;
 var INK = 0x15121f, COL = { back: 0xe58a34, b: 0x3d8df5, y: 0xffc61a, r: 0xe5382a, e: 0x9a5bd6 };
 var now = function () { return performance.now(); }, clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 var back = function (t) { t = clamp(t, 0, 1) - 1; return 1 + 2.4 * t * t * t + 1.4 * t * t; }, soft = function (t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); };
@@ -61,9 +61,9 @@ function readPage() { var o = tb.getBoundingClientRect(), t = now(), g = G ? G.s
   tb.querySelectorAll('#crew .tile,#mine .tile').forEach(function (e) { var r = e.getBoundingClientRect(), u = e.dataset.u, L = e.classList, has = function (k) { return L.contains(k); }, w = wires[u], first = !w; if (!r.width) return; if (first) w = wires[u] = {};
     seen[u] = 1; w.x = r.left - ox + r.width / 2; w.y = r.top - o.top + r.height / 2; w.w = r.width; w.h = r.height; w.mine = has('mine'); var cut = has('cut');
     if (cut && !w.cut) { w.cutT = first || fresh || calm || !ANIM ? null : t; w.was = w.cutT == null ? null : { known: w.known, c: w.c }; } w.known = has('known'); w.e = e; if (w.cutT != null && t - w.cutT < 130) L.add('b3cut'); if (!cut) w.cutT = null; w.cut = cut; w.c = has('r') ? 'r' : has('y') ? 'y' : has('e') ? 'e' : w.known ? 'b' : 'back'; w.small = !!e.querySelector('small');
-    var cmp = !!e.closest('.cmp'), glow = has('glow'); w.sel = has('sel') || has('aim'); w.lit = cut || cmp || !glow ? 0 : pick ? 2 : w.mine && has('g-val') ? 0 : 1; if (has('g-solo') && !pick && !tb.classList.contains('learn')) w.lit = 0;
+    var cmp = !!e.closest('.cmp'), glow = has('glow'); w.sel = has('sel') || has('aim'); w.lit = cut || cmp || !glow || w.mine && !has('fgring') && tb.querySelector('#mine .fgring') ? 0 : pick ? 2 : w.mine && has('g-val') ? 0 : 1; if (has('g-solo') && !pick && !tb.classList.contains('learn')) w.lit = 0;
     w.free = !cut && has('g-solo') && !pick && tb.classList.contains('learn'); w.dull = !cut && pick && !glow && !w.sel;
-    w.ring = has('hring') ? 0x9fe0ff : has('npick') ? 0xfff3c4 : has('chg') ? e.style.getPropertyValue('--cg') || 0xffd34d : has('just') ? 0xffd34d : has('g-solo') && tb.classList.contains('learn') ? 0x56c46c : 0;
+    w.ring = has('fgring') ? 0xffd34d : has('fgbad') ? 0xff4a3a : has('hring') ? 0x9fe0ff : has('npick') ? 0xfff3c4 : has('chg') ? e.style.getPropertyValue('--cg') || 0xffd34d : has('just') ? 0xffd34d : has('g-solo') && tb.classList.contains('learn') ? 0x56c46c : 0;
     if (w.cutT === t) { snip(w, t); spray(w.x, w.y, 9, 0xffe066, 130); } else if (w.sel && !w.mine && !cut) aimed = w; });
   for (var u in wires) if (!seen[u]) delete wires[u];
   buildBody(o, ox); readCharge(o, ox, t); readRope(o, ox, t); readLamps(o, ox); }
@@ -144,7 +144,7 @@ function turn() { if (!shown()) { end(); return; } var t = now(), dt = clamp((t 
   if (drawTongs(t)) more = true; if (drawSparks(dt)) more = true; if (drawFuse(t)) more = true;
   // a wrong cut shudders the machine and what is written on it, never the eye
   var k = Math.max(0, t - shakeT) / 550, s = k < 1 ? Math.sin(k * 40) * 4 * (1 - k) * (1 - k) : 0; if (k < 1) more = true; if (s !== shx) { shx = s; root.position.x = s; tb.style.setProperty('--shx', s.toFixed(2) + 'px'); }
-  if (more) R.shadowMap.needsUpdate = true; if (B3.hold) B3.want = 1; else B3.draw(); if ((more || dirty) && !raf) raf = requestAnimationFrame(tick); }
+  moving = more; if (more) R.shadowMap.needsUpdate = true; if (B3.hold) B3.want = 1; else { B3.draw(); if (window.GXL3) GXL3.frame(); } if ((more || dirty) && !raf) raf = requestAnimationFrame(tick); }
 B3.draw = function () { if (!R) return; R.render(scene, cam); B3.calls = R.info.render.calls; B3.tris = R.info.render.triangles; B3.frames++; };   // a film with a stepped clock holds the drawing and asks for single pictures
 function size() { W = tb.clientWidth; H = tb.clientHeight; D = Math.max(2.4 * H, 1.7 * W); EX = W / 2; EY = -H / 2 - .46 * D; sigBody = sigRope = ''; ring = null; R.setPixelRatio(clamp(devicePixelRatio || 1, 1.5, 2)); R.setSize(W, H, false);
   var n = D * .5, f = D * 1.4, k = n / D; cam.position.set(EX, EY, D); cam.near = n; cam.far = f; cam.projectionMatrix.makePerspective((0 - EX) * k, (W - EX) * k, (0 - EY) * k, (-H - EY) * k, n, f); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); cam.updateMatrixWorld();
@@ -172,7 +172,7 @@ function begin() { if (B3.on || B3.dead || !shown()) return;
   M4 = new T.Matrix4(); Q = new T.Quaternion(); V3 = new T.Vector3(); S3 = new T.Vector3(); C1 = new T.Color(); E3 = new T.Euler(); crewClip = [new T.Plane(), new T.Plane()];
   ramp = new T.DataTexture(new Uint8Array([120, 120, 120, 255, 190, 190, 190, 255, 255, 255, 255, 255]), 3, 1); ramp.minFilter = ramp.magFilter = T.NearestFilter; ramp.needsUpdate = true;
   R.outputColorSpace = T.SRGBColorSpace; R.setClearColor(0, 0); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.localClippingEnabled = true;
-  var mine = cv; cv.addEventListener('webglcontextlost', function () { if (B3.on && cv === mine) { B3.dead = true; end(); } });
+  var mine = cv; cv.addEventListener('webglcontextlost', function () { if (B3.on && cv === mine) { if (window.GXL3) GXL3.lost(); B3.dead = true; end(); } });
   scene = new T.Scene(); cam = new T.PerspectiveCamera(); cam.matrixAutoUpdate = true; root = new T.Group(); scene.add(root); scene.add(new T.HemisphereLight(0xffffff, 0xb9b4d8, 1.5)); sun = new T.DirectionalLight(0xfff4de, 2.3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0012; sun.shadow.normalBias = 1.2; sun.shadow.radius = 3; scene.add(sun, sun.target);
   crew3 = new Bank(crewClip); mine3 = new Bank(); body = new T.Group(); charge = new T.Group(); rope = new T.Group(); lamps = new T.Group(); lamps.n = null;
   var glow = new Uint8Array(64 * 64 * 4); for (var i = 0; i < 4096; i++) { var d = Math.hypot(i % 64 - 31.5, (i >> 6) - 31.5) / 32, a = Math.pow(clamp(1 - d, 0, 1), 1.6) * 210; glow.set([255, 255, 255, a], i * 4); } B3.glow = new T.DataTexture(glow, 64, 64); B3.glow.magFilter = T.LinearFilter; B3.glow.needsUpdate = true;
@@ -188,5 +188,6 @@ var o1 = renderTable; renderTable = function () { var r = o1.apply(this, argumen
 var o2 = sparks; sparks = function (el, n, c) { if (!B3.on) return o2.apply(this, arguments); if (!el || el.classList.contains('spark')) return; var r = el.getBoundingClientRect(), b = tb.getBoundingClientRect(); if (r.width) spray(r.left - b.left + r.width / 2, r.top - b.top + r.height / 2, n, new T.Color(c || '#ffc928').getHex(), 130); };
 var o3 = sprite3; sprite3 = function (n, k) { if (B3.on && k !== 'bb') return; return o3.apply(this, arguments); };
 var o4 = showStart; showStart = function () { var r = o4.apply(this, arguments); if (B3.on && !shown()) end(); return r; };
+if (window.GXL3) GXL3.run(function () { B3.dead = true; end(); }, function () { return moving; });   // too slow for good: today's table, once nothing moves
 if (G && UI.started && UI.V) begin();
 })();

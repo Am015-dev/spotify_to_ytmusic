@@ -264,3 +264,15 @@ html.bf:not(.bf-wide) #bfdial{bottom:calc(14px + var(--sab,0px))}html.bf:not(.bf
 #bfside.three.strip h3{display:block;flex:1 0 100%;font-size:14px;line-height:1.15}.tag.s2,html.bf #tags .tag.s2,html.ph #tags .tag.s2{border-top-color:#35b866}#tags .tag.s2{border-bottom-color:#35b866}
 .dlg.msn .mcard .row{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;margin-top:6px}.dlg.msn .mcard .row .btn{flex:1 1 140px;margin:0}.dlg.msn .mcard .row small{display:block}
 #bftop:has(.e2),html.ph #bftop:has(.e2){grid-template-columns:repeat(3,1fr)}#bftop:has(.e2) .mat{gap:3px;padding:0 3px}#bftop:has(.e2) .mat .ico,#bftop:has(.e2) .mat b{display:none}#bftop:has(.e2) .tok{width:16px;height:16px;margin-left:1px}html.ph #bftop:has(.e2) .mat,html.ph #bftop:has(.e2) .mat *{font-size:14px!important}#bftop:has(.e2) em{margin-right:1px}#bftop .mat.e2{border-top-color:#35b866;background:#0e2b1a}#bftop .e2 em{color:#8fe6ae}
+
+/* newcomer play 2: pictures carry a word; a critical card waits to be read; names wrap */
+#bfside .scard .pr::after{content:attr(data-w);margin-left:3px;font:600 11px/1 "Exo 2",sans-serif;color:#dfe3f2}
+#bfside .scard b,.pp-h b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+#bftop .mat b::after,#bftop .mat i[data-v]::after{display:block;font:600 9px/1 "Exo 2",sans-serif;font-style:normal;letter-spacing:0;opacity:.85}
+html.ph #bftop .mat{gap:3px;padding-left:4px;padding-right:4px;min-width:0}html.ph #bftop .mat em{margin-right:0}
+#bftop .mat b::after{content:"ships"}#bftop .mat i[data-v="hull"]::after{content:"hull"}#bftop .mat i[data-v="shield"]::after{content:"shield"}
+#bftop .mat b,#bftop .mat i[data-v]{text-align:center;line-height:1}
+#phctl .gx-ibtn{flex-direction:column;gap:1px;min-width:62px!important;width:auto!important;padding:0 2px!important}#phctl small{font-size:14px;line-height:1}
+.na-crit{position:fixed;z-index:120;left:50%;top:34%;transform:translate(-50%,-50%);width:min(340px,92vw);display:grid;gap:8px;text-align:center;padding:16px;border-radius:16px;border:2px solid #ffc86b;background:#140a12f2;color:#fff;font:600 16px/1.35 "Exo 2",sans-serif}
+.na-crit b{color:#ffc86b;font-size:20px}
+#bftop .mat b,#bftop .mat i[data-v]{display:inline-block;vertical-align:middle}

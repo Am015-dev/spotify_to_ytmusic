@@ -1,6 +1,6 @@
 // ui3: title, starting games, learn mode tips, result, menu (rules, card reference, log, settings, credits), save, boot.
 var LS = { get: function (k) { try { return localStorage.getItem('vt_' + k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem('vt_' + k, v); } catch (e) { } } };
-function save() { if (!G || GXS.on) return; LS.set('save', JSON.stringify({ G: G, mode: UI.mode, lvl: UI.lvl, learn: UI.learn })); }
+function save() { if (!G || GXS.on) return; if (G.first) { FG.save(); return; } LS.set('save', JSON.stringify({ G: G, mode: UI.mode, lvl: UI.lvl, learn: UI.learn })); }
 function startGame(mode, o) {
   o = o || {};
   var lvl = o.lvl || UI.lvl; UI.mode = mode; if (!o.learn && o.seed == null) UI.lvl = lvl;   // a lesson's easy rival is not your level
@@ -9,7 +9,7 @@ function startGame(mode, o) {
   if (!o.learn && o.seed == null) { delete opt.lvl; delete opt.camp; delete opt.third; delete opt.lone; Object.assign(opt, loneOpt(o.np)); if (opt.lone) { delete opt.team; delete opt.venus; } }
   if (o.opt) opt = o.opt;
   var np = opt.lone ? (opt.lone === 'solo' ? 1 : 2) : opt.team ? (o.np === 6 ? 6 : 4) : Math.max(2, Math.min(5, o.np || 2)), names = (mode === 'hot' && np > 1 ? ['Red', 'Green', 'Blue', 'Yellow', 'Black', 'Violet'] : np === 2 && !opt.lone ? ['You', 'Rival'] : ['You', 'Livia', 'Marco', 'Selva', 'Titus', 'Nerea']).slice(0, np);
-  G = VT.newGame(Object.assign(opt, { np: np, map: o.map, seed: o.seed, names: names, ai: names.map(function (n, i) { return mode === 'hot' || !i ? null : lvl; }), first: o.first != null ? o.first : !o.learn && o.seed == null ? Math.floor(Math.random() * np) : 0 }));
+  G = o.G || VT.newGame(Object.assign(opt, { np: np, map: o.map, seed: o.seed, names: names, ai: names.map(function (n, i) { return mode === 'hot' || !i ? null : lvl; }), first: o.first != null ? o.first : !o.learn && o.seed == null ? Math.floor(Math.random() * np) : 0 }));
   UI.sel = null; UI.selCol = null; UI.selProv = null; UI.busy = false; UI.skipR = false; UI._tapw = false; UI.cap = ''; UI._aiCard = null; UI._warn = ''; UI._warned = null; UI._ended = null; UI.lessonDone = false; _wait = null; $('#banner').classList.remove('on'); hideNote(); UI.tipsSeen = {}; UI.undo = []; UI.lastRecap = null; UI.recaps = [];
   $('#start').hidden = true; $('#result').hidden = true; $('#drawer').hidden = true; closeSheet();
   buildMap(); setView({ x: 0, y: 0, w: VTART.W }); homeView(); render(); save();
@@ -32,8 +32,8 @@ function showTitle() {
   var map = mapNow(), ways = waysNow(), nx = optsOn().filter(function (o) { return o.box || o.alt; }).length, art = mosaic(map), left = D.STACKS({ np: UI.np, venus: UI.opt.venus && !UI.opt.team, team: UI.opt.team, lone: soloNow() || UI.opt.third ? { mode: UI.opt.third ? 'third' : UI.np === 1 ? 'solo' : 'coop', fst: 0 } : null }).reduce(function (a, d) { return a + d.length; }, 0);
   s.innerHTML = '<div class="panel"><div class="title-art" style="background-image:url(' + (art || '') + ')"><h1>Via Tessera</h1></div><h2 class="tname">Via Tessera</h2>' +
     '<p>Most points wins. Build houses and buy cards to score.</p><div class="tgrid">' +
+    '<button type="button" class="btn' + (has || FG.done() ? ' alt' : '') + '" id="tlearn">' + FG.titleText() + '</button>' +
     (has ? '<button type="button" class="btn" id="tcont">Continue game</button>' : '') +
-    '<button type="button" class="btn' + (has ? ' alt' : '') + '" id="tlearn">Learn to play</button>' +
     '<button type="button" class="btn alt" id="tvs">' + (soloNow() ? UI.np === 1 ? 'Play against Nemo' : 'You and a partner' : 'Play vs computer') + '<small>' + (nx ? 'with extras' : 'base box only') + '</small></button>' +
     '<div class="seg pick" role="group" aria-label="Players">' + seatChoices().map(function (n) { return '<button type="button" data-np="' + n + '" aria-pressed="' + (n === UI.np) + '">' + n + '</button>'; }).join('') + '<span>' + (UI.np === 1 ? 'player' : 'players') + '</span></div>' +
     (ways.length > 1 ? '<div class="seg ways" role="group" aria-label="Way to play">' + ways.map(function (w) { return '<button type="button" data-way="' + w + '" aria-pressed="' + (w === UI.way) + '">' + WAYS[w].n + '</button>'; }).join('') + '</div>' : '') +
@@ -49,18 +49,23 @@ function showTitle() {
   $('#tbox').onclick = showBoxes;
   $('#tlvl').onclick = function () { var L = ['easy', 'normal', 'hard']; UI.lvl = L[(L.indexOf(UI.lvl) + 1) % 3]; LS.set('lvl', UI.lvl); showTitle(); };
   var c = $('#tcont'); if (c) c.onclick = function () { var o = JSON.parse(LS.get('save')); G = o.G; VT.useMap(G.map); UI.recaps = []; UI.mode = o.mode; UI.lvl = o.lvl; UI.learn = o.learn; UI.tipsSeen = {}; s.hidden = true; buildMap(); setView({ x: 0, y: 0, w: VTART.W }); homeView(); render(); if (!isHuman(VT.sideToAct(G))) setTimeout(runAI, 600); };
-  $('#tlearn').onclick = function () { GXST.picker(); };
+  $('#tlearn').onclick = FG.go;
   $('#tvs').onclick = function () { UI.fast = false; startGame('vs', { lvl: UI.lvl, np: UI.np, map: drawMap() }); };
   if ($('#thot')) $('#thot').onclick = function () { UI.fast = false; startGame('hot', { np: UI.np, map: drawMap() }); };
   $('#trules').onclick = function () { showRules(); };
 }
 
 // ---------- result ----------
+// cards x value; the Owl's makers are worth different amounts, so equal ones are grouped
+function timesTxt(b) {
+  if (!b.vals) return b.n + '×' + b.each;
+  return b.vals.filter(function (v, i) { return b.vals.indexOf(v) === i; }).map(function (v) { return b.vals.filter(function (x) { return x === v; }).length + '×' + v; }).join(' + ');
+}
 function showResult() {
   if (!G) return;
   var sc = G.pl.map(function (p, i) { return VT.score(G, i); }), w = VT.winner(G), r = $('#result');
-  var rows = gods().map(function (gd) { return '<tr><td><span class="gi">' + icon(gd.icon) + gd.n + '</span></td>' + sc.map(function (s) { var b = s.by[gd.id]; return '<td>' + (b.n ? b.pts + ' <span class="small">(' + b.n + (b.each != null ? '×' + b.each : '') + ')</span>' : '–') + '</td>'; }).join('') + '</tr>'; }).join('');
-  rows += '<tr><td><span class="gi">' + icon('laurel') + 'Laurel</span></td>' + sc.map(function (s) { return '<td>' + (s.by.laurel ? s.by.laurel.pts : '–') + '</td>'; }).join('') + '</tr>';
+  var rows = gods().map(function (gd) { return '<tr><td><span class="gi">' + icon(gd.icon) + gd.n + '</span>' + FG.why(gd.id) + '</td>' + sc.map(function (s) { var b = s.by[gd.id]; return '<td>' + (b.n ? b.pts + ' <span class="small">(' + timesTxt(b) + ')</span>' : '–') + '</td>'; }).join('') + '</tr>'; }).join('');
+  rows += '<tr><td><span class="gi">' + icon('laurel') + 'Laurel</span>' + FG.why('laurel') + '</td>' + sc.map(function (s) { return '<td>' + (s.by.laurel ? s.by.laurel.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (sc.some(function (s) { return s.by.bid; })) rows += '<tr><td><span class="gi">' + icon('scroll') + 'Bid for a tile</span></td>' + sc.map(function (s) { return '<td>' + (s.by.bid ? s.by.bid.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (D.M.SQ) rows += '<tr><td><span class="gi">' + icon('laurel') + 'Incense and gold</span></td>' + sc.map(function (s) { return '<td>' + (s.by.square ? s.by.square.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (G.forum && !G.forum.closed) rows += '<tr><td><span class="gi">' + icon('laurel') + 'Triumph tile</span></td>' + sc.map(function (s) { return '<td>' + (s.by.triumph ? s.by.triumph.pts : '–') + '</td>'; }).join('') + '</tr>';
@@ -75,11 +80,12 @@ function showResult() {
     (G.why && G.ender >= 0 ? '<p>' + esc(G.pl[G.ender].name + ' ' + G.why) + ', so the game ended.</p>' : '') +
     '<p class="small">' + (le && le.p ? le.p : sc.filter(function (s) { return s.total === sc[w].total; }).length > 1 ? 'Tie: the ' + (G.mk ? 'Fish Master' : 'Grand Governor') + ' tile decides.' : 'Each patron scores once per card showing it.') + '</p>' +
     '<button type="button" class="btn" id="ragain">Play again</button><button type="button" class="btn alt" id="rmap">See the map</button><button type="button" class="btn alt" id="rhome">Title</button></div>';
+  r.classList.remove('firstres'); if (G.first) FG.result(r);
   r.hidden = false; sfx(youWin ? 'win' : 'card');
   $('#ragain').onclick = function () { startGame(UI.mode, { lvl: UI.lvl, np: G.np, map: UI.map === 'any' ? drawMap() : G.map }); };
   $('#rmap').onclick = function () { r.hidden = true; };
   $('#rhome').onclick = function () { r.hidden = true; showTitle(); };
-  LS.set('save', '');
+  if (!G.first) LS.set('save', '');
 }
 
 // ---------- menu and drawers ----------
@@ -94,7 +100,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if
 function showMenu(set) {   // two pages: the short menu, and behind it the switches
   if (set !== true) {
     drawer('Menu', '');
-    $('#drawer .panel').appendChild(GXM.menuList([['How to play', showRules], ['What happened', showLog], ['Score so far', showScoreNow], ['New game', function () { $('#drawer').hidden = true; showTitle(); }]], function () { showMenu(true); }, function () { $('#drawer').hidden = true; }));
+    $('#drawer .panel').appendChild(GXM.menuList([['How to play', showRules], ['Practise one rule', function () { $('#drawer').hidden = true; GXST.picker(); }], ['What happened', showLog], ['Score so far', showScoreNow], ['New game', function () { $('#drawer').hidden = true; showTitle(); }]], function () { showMenu(true); }, function () { $('#drawer').hidden = true; }));
     return;
   }
   drawer('Settings', '<button type="button" class="btn alt" id="mback">Back to the menu</button><div class="seg"><button type="button" id="mh" aria-pressed="' + UI.hints + '">Hints ' + (UI.hints ? 'on' : 'off') + '</button><button type="button" id="ms" aria-pressed="' + !UI.mute + '">Sound ' + (UI.mute ? 'off' : 'on') + '</button></div>' +
@@ -110,7 +116,7 @@ function scoreTable() {
   var me0 = seatOf(), all = G.pl.map(function (p, i) { return sources(i); });
   return '<p class="lead">Every card you own scores for the patron on it. Value × your cards = points.</p><table class="sc-table srcs"><thead><tr><th>Patron</th>' + headHTML() + '</tr></thead>' +
     all[me0].map(function (o, k) {
-      return '<tbody><tr><td><span class="gi">' + icon(o.icon) + '<b>' + o.n + '</b></span></td>' + all.map(function (a) { var x = a[k]; return '<td><b>' + x.pts + '</b>' + (x.cards ? '<br><span class="small">' + (x.val != null ? x.val + '×' + x.cards : word(x.cards, 'card', 'cards')) + '</span>' : '') + '</td>'; }).join('') + '</tr>' +
+      return '<tbody><tr><td><span class="gi">' + icon(o.icon) + '<b>' + o.n + '</b></span></td>' + all.map(function (a) { var x = a[k]; return '<td><b>' + x.pts + '</b>' + (x.cards ? '<br><span class="small">' + (x.val != null ? x.cards + '×' + x.val : word(x.cards, 'card', 'cards')) + '</span>' : '') + '</td>'; }).join('') + '</tr>' +
         '<tr class="nx"><td colspan="' + (seats() + 1) + '">' + (teamed() && gods()[k].id === 'rose' ? D.ROSE_TEAM : gods()[k].rule) + '.<br>' + (addTxt(o) ? '<b>Next: ' + o.step + ' ' + addTxt(o) + '.</b> ' : o.step === 'Complete' ? '<b>Complete.</b> ' : '') + esc(o.cost) + '.' + (o.card != null ? ' One more ' + o.n + ' card: <b>+' + o.card + '</b>.' : '') + '</td></tr></tbody>';
     }).join('') +
     '<tbody><tr class="tot"><td>Total</td>' + G.pl.map(function (p, i) { return '<td>' + VT.score(G, i).total + '</td>'; }).join('') + '</tr></tbody></table>' +

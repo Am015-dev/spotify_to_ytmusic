@@ -804,7 +804,7 @@ html body .gxst-btn{border:2px solid #cdb389;background:#fff}html body .gxst-btn
   #central .pocket{flex:1 1 0;height:auto;width:100%;min-height:0;padding:1px}
   .handrow{flex-direction:column;height:100%;min-height:0;gap:5px;justify-content:center;align-items:stretch}.handrow .sp{display:none}
   #central .htok,#central .htok:disabled{width:auto!important;height:auto;flex:0 1 66px;min-height:44px}
-  #tray #line{text-align:center}#tray #trow:has(#tside .primary) #line,#tray:has(#endB.last) #line{padding-left:44px}.handrow:has(#endB.last){justify-content:flex-end}#central #endB{order:2;white-space:normal;height:64px;flex:0 0 auto}#central #undoB{order:1;height:48px;flex:0 0 auto}#central #endB:not(.last){display:none}
+  #tray #line{text-align:center}#tray #trow:has(#tside .primary) #line,#tray:has(#endB.last) #line{padding-left:44px}.handrow{justify-content:flex-end}.handrow:has(#endB.last) .void{display:none}#central #endB{order:1;white-space:normal;height:64px;flex:0 0 auto}#central #undoB{order:2;height:48px;flex:0 0 auto}#central #endB:not(.last){display:none}
   #strip{margin-top:4px;border-radius:14px 14px 0 0}#strip .shead{order:2}
   #strip .srow{flex-wrap:wrap;align-content:flex-start}#central .htok svg{height:42px}#central .htok:not(.homeb) span{margin-top:-2px}#strip .acard{height:calc(50% - 4px);max-height:112px;flex:1 1 calc(50% - 30px);max-width:calc(50% - 4px)}#strip .srow:has(.spg) .acard{max-width:calc(50% - 30px)}
   #board.foeon #foe{grid-area:strip;margin-top:4px}
@@ -818,7 +818,7 @@ html body .gxst-btn{border:2px solid #cdb389;background:#fff}html body .gxst-btn
   #board #strip .sg-ref .srow{width:100%;gap:6px}#board #strip .sg-ref h3{margin:4px 0}#board #strip .sg-mine h3{align-self:center}
   #board #strip :is(.sg-row,.sg-mine) .acard:not(.tile){width:100%;max-width:none;flex:0 0 auto;height:93px;padding:4px 8px;grid-template-columns:minmax(0,1fr) 80px;grid-template-rows:minmax(0,1fr) auto}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .ahead{grid-area:1/1;flex-direction:row;align-items:center}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .pat{grid-area:1/2;width:80px;height:60px}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .track{grid-area:2/1}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .rdy{grid-area:2/2;justify-self:end}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .track.ek,#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .track.sp{grid-area:2/1/3/3}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .ahead svg{width:28px;height:28px}#board #strip .sg-ref .acard{width:auto;flex:1 1 0;min-width:0;max-width:132px;height:146px}
   #central{justify-content:center}#central .pocket{flex:0 1 78px}
-  #tside{order:-1}.handrow:has(#endB.last) .sp{display:none}.handrow:has(#endB.last){justify-content:center}
+  #tside{order:-1}
 }
 /* very large screens: cards and texts a third larger */
 @media (min-width:1900px) and (min-height:1000px){#board{--rw:290px}#strip .sg-mine,#strip .sg-row,#tally,#foe .fo h3{zoom:1.3}#tray #line,#line b{font-size:22px}}
@@ -874,3 +874,9 @@ html body .gxst-btn{border:2px solid #cdb389;background:#fff}html body .gxst-btn
 .fhand:empty{display:none}
 @media (min-width:1100px) and (min-height:521px){#foe.n1 .fo{position:relative}#foe.n1 .fhand{position:absolute;left:8px;top:32px;flex-direction:column;height:auto;z-index:2}}
 #spd .acard .ahead .nm{max-height:none;overflow:visible}
+/* a used place in the tray stays empty; a lone red's 0; the reason under a 0; the numbers of a card are points */
+.htok.void{background:none!important;border:2px dashed rgba(90,55,28,.45)!important;box-shadow:none!important;box-sizing:border-box;cursor:default}
+#map .gain.nil rect{fill:#fffaf0;stroke:#a03a2a}#map .gain.nil text{fill:#a03a2a}
+.sct th small{display:block;font-size:14px;font-weight:600}
+#strip .track.pts{position:relative}#strip .track.pts::before{content:'points';position:absolute;left:0;bottom:100%;font-size:12px;line-height:12px;font-weight:600;color:var(--soft)}
+@media (max-width:759px){#strip .track.pts::before{content:none}#strip .track.pts:not(:has(.slot:nth-child(5)))::after{content:'pts';align-self:center;margin-left:2px;font-size:12px;font-weight:600;color:var(--soft)}}   /* no room above the numbers under a name of two lines */

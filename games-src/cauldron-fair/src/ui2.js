@@ -17,7 +17,7 @@ const QINFO = {
   haggle: ['Haggler\'s Hour', () => 'Swap one chip for a higher one'],
   crow: ['Wren Feather: pick one', () => 'Place one as your next chip'],
   peek: ['Peek and Pick', () => 'Place one chip, or none'],
-  y1: ['Send a white back', () => 'Put the white chip back in the bag?'],
+  y1: ['Sunroot: send a white back', () => 'Put the white chip back in the bag?'],
   restart: ['Do-Over', () => 'Start the day again? Once only'],
   side: ['Scarlet Cap beside the pot', () => 'Add it, keep it, or return it'],
   gift: ['Spilled Brew', () => 'Take any 2-chip'],
@@ -131,6 +131,12 @@ function renderStage() {
   const bi = $('#bagi'); if (bi) bi.innerHTML = ico('bag', 34) + '<b style="color:#f8eed8;font-size:15px;text-shadow:0 1px 2px #000">' + bagN(p) + '</b>';
   const cb = $('#cbad'); if (cb) { cb.hidden = !p.boom; cb.className = 'cbad' + (p.prot ? ' prot' : ''); cb.textContent = p.prot ? 'Exploded, but safe!' : 'Exploded!'; }
   if (typeof pxDirty === 'function') pxDirty();
+  renderPotKey();
+}
+// the two numbers of a space, named beside the pot
+function renderPotKey() {
+  const c = $('#caul'); if (!c || $('#potkey')) return;
+  c.appendChild(h('div#potkey', h('span', h('span', { html: ico('coin', 18) }), 'coins'), h('span', h('span', { html: ico('vp', 18) }), 'points')));
 }
 // ---------- dock ----------
 function renderRisk() {

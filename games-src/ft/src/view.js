@@ -16,7 +16,7 @@ const FACE=['farid','hadiya','layla','marwan','nimr','qadira','qays','sabah','ta
 const face=p=>{const n=String(p.nm).toLowerCase();return `<img class="face" src="media/${p.nm==='You'||(p.human&&!FACE.includes(n))?'camp-you':FACE.includes(n)?'camp-'+n:'token-camel-'+p.i}.webp" alt="">`};
 // ---------- who looks at the table ----------
 const online=()=>typeof NET!=='undefined'&&NET.on;
-const me=()=>{if(!G||UI.replaying)return null;const s=sideToAct();if(online()&&s!==NET.mySeat)return null;return s>=0&&P(s).human?P(s):null};
+const me=()=>{if(!G||UI.replaying||(G.first&&G.first.card))return null;const s=sideToAct();if(online()&&s!==NET.mySeat)return null;return s>=0&&P(s).human?P(s):null};
 const human=()=>!!(G&&G.pl.some(p=>p.human));
 function viewP(){if(!G)return null;if(online())return P(NET.mySeat)||G.pl[0];return me()||G.pl.find(p=>p.human)||G.pl[0]}
 function shownTotal(p){const s=scoreOf(p);return online()&&!G.over&&p.i!==NET.mySeat?s.total-s.items:s.total}   // online a rival's items are face down
@@ -38,9 +38,12 @@ function people(m,hand){const n={};for(const c of m)n[c]=(n[c]||0)+1;const tot=m
 const sortP=a=>a.slice().sort((x,y)=>TRIBES.indexOf(x)-TRIBES.indexOf(y));
 function tileIn(t,L){const own=owner(t),mv=G.move,hand=mv&&mv.at===t.i?mv.hand:[];const s=SIGNS[t.k];
   const built=pic('token-palace').repeat(t.pal>2?1:t.pal)+(t.pal>2?`<b>${t.pal}</b>`:'')+pic('token-palm').repeat(t.palm>2?1:t.palm)+(t.palm>2?`<b>${t.palm}</b>`:'');
+  // the way on the screen from the tile the move starts on to this one: only direct neighbours get an arrow
+  let arr='';if(mv&&mv.at!=null&&mv.at!==t.i&&me()&&L.lit.has(t.i)&&(L.sel==null||L.sel===t.i)){const o=slots(),C=cols(),pos=i=>[o.indexOf(i)%C,Math.floor(o.indexOf(i)/C)];const [fx,fy]=pos(mv.at),[tx,ty]=pos(t.i),dx=tx-fx,dy=ty-fy;
+    const d=Math.abs(dx)+Math.abs(dy)!==1?'':dx===1?'r':dx===-1?'l':dy===1?'d':'u';if(d)arr=`<svg class="arr arr-${d}" viewBox="0 0 128 128" aria-hidden="true"><path d="M64 10L116 70H84V116H44V70H12Z"/></svg>`}
   return `<img class="land" src="media/tile-${t.k}.webp" alt="">${t.wish?`<span class="does wish">${wishIcon(t.wish)}<b>${WISHES[t.wish].g}</b></span>`:s?`<span class="does">${s()}</span>`:''}${t.block?'':`<b class="val">${t.v}</b>`}
    <span class="ppl" data-n="${Math.min(7,t.m.length+hand.length)}">${people(sortP(t.m),sortP(hand))}</span>
-   ${own!=null?`<img class="own" src="media/token-${t.tent!=null?'tent':'camel'}-${own}.webp" alt="">`:''}${built?`<span class="built">${built}</span>`:''}`}
+   ${own!=null&&t.tent==null&&!t.m.length&&!hand.length?`<i class="own cam" aria-hidden="true"><i></i></i>`:own!=null?`<img class="own" src="media/token-${t.tent!=null?'tent':'camel'}-${own}.webp" alt="">`:''}${built?`<span class="built">${built}</span>`:''}${arr}`}
 function tileSay(t){const o=owner(t),n=handCounts(t.m);return `${TILEDEF[t.k].n}, ${t.v} points. ${Object.keys(n).map(c=>nPeople(n[c],c)).join(', ')||'Nobody here'}.${o!=null?' Held by '+P(o).nm+'.':''}${t.wish?` Wish card ${WISHES[t.wish].n}: ${WISHES[t.wish].x} ${WISHES[t.wish].g} coins.`:''}`}
 function cols(){const a=Math.max(G.W,G.H),b=Math.min(G.W,G.H);return UI.mode==='ph'?b:a}
 // the engine's grid is W wide; a tall screen shows it turned, neighbours stay neighbours
@@ -57,7 +60,7 @@ function renderGrid(L){const g=$('#grid'),order=slots();g.style.setProperty('--C
   for(const e of g.children)e.classList.remove('wr','wb');for(const k in G.walls){let [a,b]=k.split('_').map(Number);const turn=cols()!==G.W;const e=g.querySelector(`[data-tile="${a}"]`);if(e)e.classList.add((b-a===1)!==turn?'wr':'wb')}
   drawStay()}
 // who stays on the touched tile, or whom my Shadows take there: the people themselves, above it, so its own people stay in sight
-const stayBtns=i=>sortP(dropsOn(i)).map(c=>`<button type="button" class="hp" data-drop="${c}" aria-label="${MNAME[c]} stays">${pawn(c)}</button>`).join('');
+const stayBtns=i=>sortP(dropsOn(i)).map(c=>`<button type="button" class="hp${firstDrop(i)===c?' on':''}" data-drop="${c}" aria-label="${MNAME[c]} stays">${pawn(c)}</button>`).join('');
 function drawStay(){const s=$('#stay'),i=G.move?UI.dropAt:UI.shot?UI.shot[0].kill.tile:null,e=i!=null&&$(`#grid [data-tile="${i}"]`);s.hidden=!e;if(!e)return;s.innerHTML=!G.move?shotBtns():stayBtns(i);
   const w=s.offsetWidth,h=s.offsetHeight,g=$('#grid');s.style.left=Math.max(0,Math.min(g.offsetWidth-w,e.offsetLeft+e.offsetWidth/2-w/2))+'px';s.style.top=(e.offsetTop>=h&&Math.floor([...g.children].indexOf(e)/cols())!==cutRow()?e.offsetTop-h+4:e.offsetTop+e.offsetHeight-4)+'px'}
 // ---------- the bid path ----------
@@ -114,7 +117,7 @@ function edgesHtml(L){const b=track().filter(x=>x.b);
 function put(s,h){const e=$(s);if(e&&e._h!==h){e.innerHTML=h;e._h=h}}
 function render(){if(G&&!UI.modal)document.documentElement.setAttribute('data-gx-wide','off');else document.documentElement.removeAttribute('data-gx-wide');   // the table fills a wide screen by itself
   if(!G){document.body.classList.add('nogame');renderModal();return}document.body.classList.remove('nogame');layout();const L=lights(),mp=viewP();
-  put('#round',`Round ${G.round}${JR.on&&JR.st&&JR.st.tw.limit?' of '+JR.st.tw.limit:''}${G.endTrig&&!G.over?' <b>last round</b>':''}`);put('#goal',JR.on&&JR.st?`<b>${jName(JR.st)}</b> ${esc(jGoalShort(JR.st))}`:'');
+  put('#round',`Round ${G.round}${JR.on&&JR.st&&JR.st.tw.limit?' of '+JR.st.tw.limit:''}${G.endTrig&&!G.over?' <b>last round</b>':''}`);put('#goal',JR.on&&JR.st?`<b>${jName(JR.st)}</b> ${esc(jGoalShort(JR.st))}`:firstOn()?stageBar():'');document.body.dataset.first=firstOn()?G.first.stage:'';
   $('#foes').dataset.n=G.pl.length-1;put('#foes',G.pl.filter(p=>p!==mp).map(p=>matHtml(p,L)).join(''));put('#mine',matHtml(mp,L,UI.mode==='pc'));
   put('#bids',bidsHtml(L));put('#market',marketHtml(L));put('#djinns',djinnsHtml(L));put('#piles',pilesHtml());put('#edges',edgesHtml(L));renderGrid(L);if(window.BOARD3)BOARD3.sync(L);renderTray(L);
   document.body.dataset.sheet=UI.mode==='pc'?'':UI.sheet||'';document.body.classList.toggle('jr',JR.on);document.body.dataset.frame=JR.on?jS().skin:'';renderModal();animate();UI.last=capture();overCheck();autoStep()}

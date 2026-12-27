@@ -36,6 +36,7 @@ function bfLineText0(){if(!G)return '';if(G.winner)return '';const p=cur();if(UI
   if(UI.intro||UI.choice)return '';
   if(!humanTurn()){if(NET.on&&G.pl[G.active].human)return `${mname(p)}’s turn`;return `${mname(p)}’s turn`}
   if(G.phase==='roll'){const nk=G.dice.filter(d=>!d.k).length;
+    if(!G.bug&&p.vp>=winAt(p))return `${winAt(p)} stars reached: SMASH, then End turn to win`;
     if(G.rolls<=0||!nk)return G.rolls>0?'You keep all your dice: tap SMASH':'No rolls left: tap SMASH';
     if(!G.dice.some(d=>d.k))return 'Tap dice to keep, then roll the rest';
     return `Keep more, roll the other ${nk}, or SMASH`}
@@ -46,10 +47,10 @@ function bfLineText0(){if(!G)return '';if(G.winner)return '';const p=cur();if(UI
   return ''}
 function noBuyLine(p){const c=G.market.map(id=>costOf(p,id));if(!c.length)return 'No cards for sale: End turn';const m=Math.min(...c);
   return p.en<m?`Cards cost ${m}⚡, you have ${p.en}⚡: End turn`:(whyNot(p,G.market[c.indexOf(m)])||'Nothing to buy: End turn')}
-function bfLine(){const el=$bf('bline');if(!el)return;bfRecapWatch();const fl=!!(BF.flash&&BF.flash.until>bfNow());let t=fl?BF.flash.t:bfLineText();
+function bfLine(){const el=$bf('bline');if(!el)return;bfRecapWatch();if((!G||G.winner||UI.info)&&$bf('brival'))$bf('brival').remove();const fl=!!(BF.flash&&BF.flash.until>bfNow());let t=fl?BF.flash.t:bfLineText();
   const rv=!!(t&&G&&!G.winner&&!humanTurn()&&!NET.on&&!UI.choice&&!UI.intro&&!bfOut());
   if(!fl&&G&&humanTurn()&&G.phase==='roll'&&BF.spin&&bfNow()<BF.spin.end&&!UI.choice&&!UI.intro)t='Rolling the dice…';
-  const rc=BF.recap&&t&&!G.tut&&(rv||(humanTurn()&&G.phase==='roll'&&G.rolls>=rerollsOf(cur())))?BF.recap:'';
+  const rc=BF.recap&&!$bf('brival')&&t&&!G.tut&&(rv||(humanTurn()&&G.phase==='roll'&&G.rolls>=rerollsOf(cur())))?BF.recap:'';
   if(el.textContent!==t)el.textContent=t;bfSub(rc,rv&&!BF.fast,el);el.classList.toggle('hid',!t);el.classList.toggle('flash',!!(BF.flash&&BF.flash.until>bfNow()))}
 function bfFlash(t,ms){if(!document.documentElement.classList.contains('pp-hints')||(G&&G.tut))return;ms=Math.max(ms||0,4000+String(t).split(/\s+/).length*100);BF.flash={t,until:bfNow()+ms};bfLine();clearTimeout(BF.flashT);BF.flashT=setTimeout(bfLine,ms+20)}
 // ---- what the dice would do, shown on the board ----
@@ -125,7 +126,17 @@ function bfRecapWatch(){if(!G||G.winner||G.tut||NET.on){BF.rsA=-1;BF.recap='';re
     const dv=q.vp-o.vp,de=q.en-o.en,dh=q.hp-o.hp[q.i];const g=[];if(dv>0)g.push(`+${dv}★`);if(de>0)g.push(`+${de}⚡`);if(dh>0)g.push(`+${dh}♥`);
     const hit=G.pl.filter(r=>r.i!==q.i&&o.hp[r.i]>r.hp).map(r=>[r.i===me?'you':mname(r),o.hp[r.i]-Math.max(0,r.hp)]);
     BF.recap=bfShort(mname(q),[g.join(' '),G.city===q.i&&o.city!==q.i?'took Downtown':''].filter(Boolean).join(' · '),hit,BF.bought||[])}
-  BF.bought=[];BF.rsA=a;const q=G.pl[a];BF.rs=q?{a,vp:q.vp,en:q.en,hp:G.pl.map(r=>r.hp),city:G.city}:null}
+  if(o&&G.pl[o.a]&&!G.pl[o.a].human)bfRivalNote(G.pl[o.a],o);
+  BF.bought=[];BF.rsA=a;const q=G.pl[a];BF.rs=q?{a,vp:q.vp,en:q.en,hp:G.pl.map(r=>r.hp),city:G.city,cards:q.cards.slice()}:null}
+// one line per thing a rival gained or bought; stays until it is tapped
+function bfRivalNote(q,o){const L=[],many=(n,w)=>`${n} ${w}${n===1||w==='energy'?'':'s'}`,d=(now,was,w)=>{if(now!==was)L.push(`${now>was?'+':'−'}${many(Math.abs(now-was),w)}`)};
+  d(q.hp,o.hp[q.i],'heart');d(q.vp,o.vp,'star');d(q.en,o.en,'energy');
+  q.cards.filter(c=>!(o.cards||[]).includes(c)).forEach(c=>L.push(`got ${CARDS[base(c)].n}`));
+  if(G.city===q.i&&o.city!==q.i)L.push('took Downtown');
+  if(!L.length)return;let el=$bf('brival');
+  if(!el){el=document.createElement('button');el.type='button';el.id='brival';el.onclick=()=>el.remove();document.body.appendChild(el)}
+  el.insertAdjacentHTML('beforeend',L.map(t=>`<span><b>${esc(mname(q))}</b> ${esc(t)}</span>`).join(''));
+  if(!el.querySelector('small'))el.insertAdjacentHTML('afterbegin','<small>Tap to close</small>')}
 // the recap and the skip hint sit in their own small lines just under the board line (each one short)
 function bfSub(rc,sk,ln){let w=document.getElementById('bsub');if(!w){w=document.createElement('div');w.id='bsub';w.setAttribute('aria-live','polite');w.innerHTML='<div id="brecap"></div><div id="bskip">⏩ Tap to skip</div>';document.body.appendChild(w)}
   const r=w.firstChild,k=w.lastChild,on=!!(rc||sk)&&!!ln.textContent&&getComputedStyle(ln).display!=='none';if(r.textContent!==rc)r.textContent=rc;r.hidden=!rc||!!UI.wait;k.hidden=!sk||!!UI.wait;w.hidden=!on||!!UI.wait;

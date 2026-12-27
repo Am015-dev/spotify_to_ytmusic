@@ -2,7 +2,7 @@
 function word(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
 function acts(list) {
   list = withTiles(list);   // forum tiles that can be used now (forum.js)
-  $('#acts').innerHTML = list.map(function (a, i) { return '<button type="button" class="btn' + (a.alt ? ' alt' : '') + (a.glow ? ' glow' : '') + '" data-act="' + i + '"' + (a.dis ? ' disabled' : '') + '>' + esc(a.t) + '</button>'; }).join('');
+  $('#acts').innerHTML = list.map(function (a, i) { return '<button type="button" class="btn' + (a.alt ? ' alt' : '') + (a.glow ? ' glow' : '') + (a.cls ? ' ' + a.cls : '') + '" data-act="' + i + '"' + (a.dis ? ' disabled' : '') + '>' + esc(a.t) + '</button>'; }).join('');
   UI._acts = list;
 }
 // t: the order (a verb and the thing). more: a second, quieter line: what a card does, why, what the rival did
@@ -25,7 +25,7 @@ function renderPrompt() {
   if (vetoPrompt(pi, me) || seawayPrompt(pi, me) || fishPrompt(pi, me) || partnerPrompt(pi, me) || forumPrompt(pi, me)) return;   // the Herald's tile, or tiles after the card (forum.js)
   if (G.drop && G.drop.length) { say(me + 'Storehouse full: pick goods'); acts([]); openTake(); return; }
   if (!pd) {
-    if (UI.sel == null) { say((me || 'Your turn: ') + 'pick a card'); var why = teamHint(pi) || !me && !window.GXST_LESSON() && G.pl[pi].houses.length === 0 && !UI.lastRecap ? 'Most points wins. Your cards already score ' + VT.score(G, pi).total + '.' : !me && UI.lastRecap; if (why) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(why) + '</small>'); acts([]); showChips(); }
+    if (UI.sel == null) { say(G.ender >= 0 && G.ender !== pi ? (me || '') + 'Last turn: pick a card' : (me || 'Your turn: ') + 'pick a card'); var why = teamHint(pi) || !me && !window.GXST_LESSON() && G.pl[pi].houses.length === 0 && !UI.lastRecap ? 'Most points wins. Your cards already score ' + VT.score(G, pi).total + '.' : !me && UI.lastRecap; if (why) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(why) + '</small>'); acts([]); showChips(); }
     else { var c = D.CARDS[p.hand[UI.sel]]; say('Play ' + c.n + ', or pick another', false, cardWhat(c) + '. Scores for ' + godName(c.god)); acts([{ t: 'Play ' + c.n, glow: true, f: function () { playSel(); } }]); if (c.act === 'dipl' && !VT.copyMoves(G, pi).length) $('#prompt').insertAdjacentHTML('beforeend', '<small>Warning: there is nothing to copy now</small>'); var an = answerText(c); if (an) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(an) + '</small>'); }
     return;
   }
@@ -43,11 +43,11 @@ function renderPrompt() {
     acts([{ t: 'Done', alt: n > 0, glow: n === 0, f: function () { move({ t: 'done' }); } }]);
   } else if (h === 'pref') {
     var tx = taxSum();
-    if (UI.selProv) { say('Produce in ' + D.PROVS.filter(function (x) { return x.id === UI.selProv; })[0].n + '?', false, prodPreview(UI.selProv) + '. Or tap another'); acts([{ t: 'Produce', glow: true, f: function () { var x = UI.selProv, ms = VT.validMoves(G).filter(function (m) { return m.t === 'prov' && m.p === x; }); if (ms.length > 1) { chooseMove('Your bonus good', ms); return; } UI.selProv = null; move({ t: 'prov', p: x }); } }, { t: 'Taxes +' + tx, alt: true, f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }]); }
-    else { say('Tap a glowing region to produce', false, 'Your houses there pay you.' + (wideTable() ? '' : ' Drag for more')); acts([{ t: 'Taxes +' + tx, alt: true, f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }].concat(VT.maySpy(G, pi) && VT.copyMoves(G, pi).length ? [{ t: 'Copy a card', alt: true, f: openCopy }] : [])); }
-  } else if (h === 'merc') { say(pd.six ? 'Trade 6 single goods' : 'Trade up to ' + VT.tradeKinds(G, pi) + ' kinds of goods'); acts([{ t: 'Trade', glow: true, f: openTrade }]); var ls = window.GXST && GXST.active();   // the first lesson ends on the card itself: no sheet flashing under its success card
+    if (UI.selProv) { say('Produce in ' + D.PROVS.filter(function (x) { return x.id === UI.selProv; })[0].n + '?', false, prodPreview(UI.selProv) + '. Or tap another'); acts([{ t: 'Produce', glow: true, f: function () { var x = UI.selProv, ms = VT.validMoves(G).filter(function (m) { return m.t === 'prov' && m.p === x; }); if (ms.length > 1) { chooseMove('Your bonus good', ms); return; } UI.selProv = null; move({ t: 'prov', p: x }); } }, { t: 'Taxes +' + tx, alt: true, cls: 'tax', f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }]); }
+    else { say('Tap a glowing region to produce', false, 'Your houses there pay you.' + (wideTable() ? '' : ' Drag for more')); acts((VT.maySpy(G, pi) && VT.copyMoves(G, pi).length ? [{ t: 'Copy a card', alt: true, f: openCopy }] : []).concat([{ t: 'Produce', dis: true }, { t: 'Taxes +' + tx, alt: true, cls: 'tax', f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }])); }
+  } else if (h === 'merc') { say(pd.six ? 'Trade 6 single goods' : 'Trade up to ' + VT.tradeKinds(G, pi) + ' kinds of goods'); acts([{ t: 'Trade', glow: true, cls: 'opens', f: openTrade }]); var ls = window.GXST && GXST.active();   // the first lesson ends on the card itself: no sheet flashing under its success card
     if (!UI.sheet && !(ls && ls.id === 'play') && UI._auto !== 'm' + G.turn + !!pd.fish) { UI._auto = 'm' + G.turn + !!pd.fish; openTrade(); } }
-  else if (h === 'buy') { say('Buy ' + (pd.consul ? '1 card, no extra' : 'up to ' + word(pd.left, 'card', 'cards'))); acts([{ t: 'Market', glow: true, f: function () { openMarket(true); } }, { t: 'Done', alt: true, f: function () { closeSheet(); move({ t: 'done' }); } }]); if (!UI.sheet && UI._auto !== 'b' + G.turn + !!pd.fish) { UI._auto = 'b' + G.turn + !!pd.fish; openMarket(true); } }
+  else if (h === 'buy') { say('Buy ' + (pd.consul ? '1 card, no extra' : 'up to ' + word(pd.left, 'card', 'cards'))); acts([{ t: 'Market', glow: true, cls: 'opens', f: function () { openMarket(true); } }, { t: 'Done', alt: true, f: function () { closeSheet(); move({ t: 'done' }); } }]); if (!UI.sheet && UI._auto !== 'b' + G.turn + !!pd.fish) { UI._auto = 'b' + G.turn + !!pd.fish; openMarket(true); } }
   else if (h === 'colo') {
     var coins = D.COLONIST_COINS + VT.onBoard(p), can = VT.validMoves(G).some(function (m) { return m.t === 'place'; });
     say(pd.placed ? (can ? 'Place more, or finish' : 'All placed: tap Done') : (can ? 'Tap a city for a cart or ship' : 'Take the coins'));
@@ -196,6 +196,9 @@ function changes(before, pi, costs) {
     var df = a.fish - b.fish; if (df > 0 || (df < 0 && costs)) t.push((df > 0 ? '+' : '−') + Math.abs(df) + ' fish');
     var dc = a.coins - b.coins; if (dc > 0 || (dc < 0 && costs)) t.push((dc > 0 ? '+' : '−') + word(Math.abs(dc), 'coin', 'coins'));
     if (a.score !== b.score && i === pi) t.push((a.score > b.score ? '+' : '−') + word(Math.abs(a.score - b.score), 'point', 'points'));
+    if (a.laurel && !b.laurel) t.push('takes the Laurel +' + D.LAUREL_VP);
+    var lost = b.hearth ? b.hearth.n * (b.worth - a.worth) : 0;   // Hearth counts goods and coins: what the cards held before are worth less now
+    if (lost > 0) t.push('Hearth −' + lost + (i === pi && isHuman(i) ? ' (you spent ' : ' (spent ') + (VT.goodsOf(G.pl[i]).some(function (g) { return a.goods[g] < b.goods[g]; }) ? 'goods)' : 'coins)'));
     if (t.length) out.push((i === pi ? '' : G.pl[i].name + ' ') + t.join(', '));
   });
   return out.join('. ');
@@ -235,7 +238,7 @@ function showMove(m, pi, before, src) {
   if (n) sfx('coin');
 }
 // ---------- moves ----------
-function snap() { return G.pl.map(function (p, i) { return { coins: p.coins, goods: Object.assign({}, p.goods), fish: p.fish || 0, score: VT.score(G, i).total, houses: p.houses.length, hand: p.hand.length }; }); }
+function snap() { return G.pl.map(function (p, i) { return { coins: p.coins, goods: Object.assign({}, p.goods), fish: p.fish || 0, score: VT.score(G, i).total, laurel: p.laurel, hearth: VT.score(G, i).by.hearth, worth: VT.patronValues(G, i).hearth, houses: p.houses.length, hand: p.hand.length }; }); }
 function move(m) {
   if (!G || G.phase !== 'play') return;
   var before = snap(), pi = VT.sideToAct(G), wasPend = G.pend && G.pend.h, pre = isHuman(pi) ? JSON.stringify(G) : null, say1 = '', src = null;
@@ -317,10 +320,10 @@ function runAI() {
     if (!G || G !== game || G.phase !== 'play') { if (G === game) { end(); render(); if (G.phase === 'end') setTimeout(showResult, UI.fast ? 50 : 1800); } return; }   // a rival's silent "done" can end the game too
     var p2 = VT.sideToAct(G);
     if (isHuman(p2) && grp) { tell(p2, step); return; }
-    if (isHuman(p2)) { end(); lists.forEach(function (l, i) { if (l.length) recap(i, start, l); }); UI.lastRecap = UI.recaps[(p2 + G.np - 1) % G.np] || UI.lastRecap; if (lone()) nemoSays(); render(); tableSays(); if (UI._warn) banner(UI._warn); UI._warn = ''; return; }
+    if (isHuman(p2)) { end(); lists.forEach(function (l, i) { if (l.length) recap(i, start, l); }); UI.lastRecap = UI.recaps[(p2 + G.np - 1) % G.np] || UI.lastRecap; if (lone()) nemoSays(); render(); tableSays(); if (UI._warn) banner(UI._warn); UI._warn = ''; FG.turn(); return; }
     list = lists[p2];
     if (grp && grp.pi !== p2) { tell(p2, step); return; }   // the next rival begins only after this one is read
-    var m = VAI.choose(G, G.pl[p2].ai || UI.lvl), t = phrase(m, p2), pts = ptsOf(m, p2);
+    var m = G.first ? VTFIRST.rival(G) : VAI.choose(G, G.pl[p2].ai || UI.lvl), t = phrase(m, p2), pts = ptsOf(m, p2);
     if (m.t === 'play') { UI._aiCard = G.pl[p2].hand[m.i]; renderRival(); }
     if (!t) { VT.performMove(G, m); render(); save(); wait(20, step); return; }   // "done" steps: nothing changes on the table
     if (grp && grp.k !== 'play' && grp.k !== m.t) { tell(p2, step, true); return; }   // the choice is made again after the tap
@@ -332,7 +335,7 @@ function runAI() {
       VT.performMove(G, m);
       if (m.t === 'play') list.push(D.CARDS[UI._aiCard].n); else if (m.t === 'build') list.push('house in ' + VT.CITY[m.c].n); else if (m.t === 'buy') list.push('bought ' + D.CARDS[G.pl[p2].hand[G.pl[p2].hand.length - 1]].n); else if (m.t === 'tile' || m.t === 'grab') list.push(m.t === 'tile' ? 'used ' + D.TILES[m.id].n : 'took a forum tile'); else if (m.t === 'prov') list.push(D.PROVS.filter(function (x) { return x.id === m.p; })[0].n + ' produced');
       if (!grp || grp.k === 'play') grp = { k: m.t, pi: p2, before: before, ms: [], pts: [], line: t };
-      if (m.t === 'play') grp.line = t + '. ' + cardWhat(D.CARDS[UI._aiCard]).replace('a rival’s', G.np > 2 ? 'another player’s' : 'your');
+      if (m.t === 'play') grp.line = t + '. ' + cardWhat(D.CARDS[UI._aiCard]).replace(/\bYour\b/g, 'Their').replace(/\byour\b/g, 'their').replace('a rival’s', G.np > 2 ? 'another player’s' : 'your');
       if (m.t === 'buy') grp.cards = (grp.cards || []).concat(D.CARDS[G.pl[p2].hand[G.pl[p2].hand.length - 1]].n);
       grp.ms.push(m); grp.pts = grp.pts.concat(m.t === 'mv' ? pts.slice(1) : pts);
       render(); mark(pts); showMove(m, p2, before, src); bumpScores(before); warnMarket(); save();
@@ -355,7 +358,7 @@ function openSheet(title, html, closable) {
 function liftProw() {
   var pr = document.querySelector('.prow'), s = $('#sheet'); if (!pr) return; pr.style.transform = '';
   if (innerWidth < 900 || innerHeight < 521 || s.hidden) return;
-  var d = pr.getBoundingClientRect().bottom - (innerHeight - s.offsetHeight - 10); if (d > 0) pr.style.transform = 'translateY(-' + d.toFixed(0) + 'px)';
+  var d = pr.getBoundingClientRect().bottom - (innerHeight - s.offsetHeight - 22); if (d > 0) pr.style.transform = 'translateY(-' + d.toFixed(0) + 'px)';
 }
 function closeSheet() { var s = $('#sheet'); if (!s.hidden) { s.hidden = true; liftProw(); } UI.sheet = null; UI.mktSel = null; }
 function priceHTML(slot, consul) {
@@ -397,7 +400,7 @@ function needText(pi, s, consul) {
 }
 // one line after the rival's turn: what they did and what it scored
 function recap(pi, start, list) {
-  var now = VT.score(G, pi).total, d = now - start[pi].score, txt = G.pl[pi].name + ': ' + (list.length ? list.join(', ') : 'passed') + (d ? ' (' + (d > 0 ? '+' : '−') + word(Math.abs(d), 'point', 'points') + ')' : '');
+  var now = VT.score(G, pi).total, d = now - start[pi].score, txt = G.pl[pi].name + ': ' + (list.length ? list.join(', ') : 'passed') + (G.pl[pi].laurel && !start[pi].laurel ? ', takes the Laurel +' + D.LAUREL_VP : '') + (d ? ' (' + (d > 0 ? '+' : '−') + word(Math.abs(d), 'point', 'points') + ')' : '');
   UI.recaps = UI.recaps || []; UI.recaps[pi] = txt;
 }
 function openTrade() {
@@ -491,7 +494,7 @@ function hintTarget() {
 window.GXST_LESSON = function () { var s = window.GXST && GXST.active(); return s && GXST.state().phase === 'play' ? s : null; };
 function lessonStep() { var s = GXST_LESSON(); return s && s.step && G && !UI.busy ? s.step() : null; }
 function placeFinger() {
-  var st = lessonStep(), t = GXST_LESSON() ? st && document.querySelector(st[0]) : UI.hints && UI.learn ? hintTarget() : null, ck = st ? st.join() : UI._hk;
+  var st = lessonStep(), t = GXST_LESSON() ? st && document.querySelector(st[0]) : G && G.first ? FG.target() : UI.hints && UI.learn ? hintTarget() : null, ck = st ? st.join() : UI._hk;
   // a hinted map target outside the view: bring it in once (never fights the player's own panning)
   if (t && t.closest && t.closest('#map') && UI._centered !== ck) {
     UI._centered = ck; var r = t.getBoundingClientRect(), b = $('#board').getBoundingClientRect();

@@ -169,6 +169,4 @@ function renderCouncils(){const el=$('#cstrip');if(!el)return;const V=UI.V;if(!V
   const n=DD.COUNCILS.reduce((a,c)=>a+V.council[c].length,0);const all='<button class="cs-c cs-f" data-a="road4" aria-label="Councils and Favour"><b>Councils</b><span>'+(n?n+(n>1?' cards':' card'):'empty')+'</span></button>';
   let tac='';if(me>=0){const P=V.pl[me];const left=P.tac.filter(t=>!t.ex&&!t.burn).length;tac='<button class="cs-c cs-t" data-a="rival" data-s="'+me+'" aria-label="Your Tactics"><b>Tactics</b><span>'+left+' left</span></button>'}
   const h=(taught('council')?all:'')+(taught('tactic')?tac:'');if(el._h!==h){el._h=h;el.innerHTML=h}}
-// ?look=3d: the kingdom as a landscape (kingdom3d.js, a trial, off by default). One extra file, fetched only then; no WebGL, no file: this map stays
-(function(){if(new URLSearchParams(location.search).get('look')!=='3d')return;try{const g=document.createElement('canvas').getContext('webgl2');if(!g)return;const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(e){return}
-  addEventListener('load',()=>{const s=document.createElement('script');s.src='models/kingdom3d.js?v=@K3@';s.async=true;document.head.appendChild(s)})})();
+

@@ -98,6 +98,13 @@ var WHR = (function () {
     }
     return out;
   }
+  function discounts(c, p) {   // the lasting reasons this animal is cheaper for this zoo (mirrors WH.animalCost)
+    var N = (window.WH_NAMES || {}).icons || {}, has = function (n) { return p.spons.some(function (s) { return CARD[s].n === n; }); }, out = [];
+    p.partners.forEach(function (z) { if (c.cont.indexOf(z) >= 0) out.push('partner zoo ' + (N[z] || z)); });
+    if (has(229) && c.size <= 2) out.push(nm('s229'));
+    if (has(230) && c.size >= 4) out.push(nm('s230'));
+    return out.join(', ');
+  }
   function card(id, o) {
     o = o || {};
     var c = CARD[id] || {}, type = c.type || (/^a/.test(id) ? 'animal' : /^s/.test(id) ? 'sponsor' : /^p/.test(id) ? 'project' : 'other');
@@ -107,6 +114,7 @@ var WHR = (function () {
     var cost = type === 'animal' ? (o.seat != null && WH.animalCost ? safe(function () { return WH.animalCost(o.G, o.seat, c); }, c.cost) : c.cost) : type === 'sponsor' ? c.lvl : null;
     if (cost != null) { var cc = el('span', 'wh-cost' + (type === 'sponsor' ? ' wh-lvl' : ''), String(cost)); cc.title = type === 'sponsor' ? 'Sponsor level ' + cost : 'Costs ' + cost + ' money'; top.appendChild(cc); }
     e.appendChild(top);
+    if (o.big && type === 'animal' && o.G && cost < c.cost) e.appendChild(el('div', 'wh-need wh-pline', 'Price ' + c.cost + ' - ' + (c.cost - cost) + ': ' + (discounts(c, o.G.pl[o.seat]) || 'your discount')));
     var art = el('div', 'wh-cart'), u = WHART.card(id);
     if (u) { var im = el('img'); im.src = u; im.alt = ''; im.loading = 'lazy'; im.draggable = false; art.appendChild(im); }
     e.appendChild(art);
@@ -132,7 +140,7 @@ var WHR = (function () {
     if (o.big && type === 'project') projLines(c).forEach(function (t) { e.appendChild(el('div', 'wh-need wh-pline', t)); });
     if (o.big && o.G && (type === 'animal' || type === 'sponsor')) {
       if (type === 'animal') e.appendChild(el('div', 'wh-need wh-pline', 'Adds to your zoo: ' + (c.cat || []).concat(c.cont || []).map(iconName).join(', ')));
-      needList(c, id, o.G, o.seat).forEach(function (q) { var x = el('div', 'wh-need' + (q[1] ? ' wh-met' : ' wh-nono')); x.appendChild(q[2]); x.appendChild(document.createTextNode(q[0] + (q[1] ? ': met' : ': not yet'))); e.appendChild(x); });
+      if (o.needs !== false) needList(c, id, o.G, o.seat).forEach(function (q) { var x = el('div', 'wh-need' + (q[1] ? ' wh-met' : ' wh-nono')); x.appendChild(q[2]); x.appendChild(document.createTextNode(q[0] + (q[1] ? ': met' : ': not yet'))); e.appendChild(x); });
     }
     if (!o.mini && !o.dock && c.text) {   /* phone dock cards: no rules text (the i button reads it big) */
  var tb = el('div', 'wh-ctext wh-len-' + (c.text.length > 150 ? 'xl' : c.text.length > 95 ? 'l' : c.text.length > 50 ? 'm' : 's'), c.text); e.appendChild(tb); if (!o.big) fitText(e, tb, id); }
@@ -539,7 +547,7 @@ var WHR = (function () {
       case 'upgrade': return 'Upgrade ' + actName(mv.a);
       case 'choose': return chooseName(mv.o);
       case 'tile': return 'Bonus tile: ' + chooseName(mv.o);
-      case 'left': { var lp = G.pl[WH.toMove(G)], lc = lp && lp.left[mv.i]; return 'Take marker ' + (mv.i + 1) + (lc ? ': ' + chooseName(lc) + '' : ''); }
+      case 'left': { var lp = G.pl[WH.toMove(G)], lc = lp && lp.left[mv.i]; return lc ? chooseName(lc) : 'Bonus ' + (mv.i + 1); }
       case 'animRep': return mv.yes ? 'Yes, gain reputation' : 'No';
       case 'extra': return 'Extra ' + actName(mv.a) + ' action' + plusX(mv);
       case 'slot': return (G.pend[G.pend.length - 1].cost ? 'Pay ' + G.pend[G.pend.length - 1].cost + ' money: ' : '') + 'Move ' + actName(mv.a) + ' to slot ' + mv.to;

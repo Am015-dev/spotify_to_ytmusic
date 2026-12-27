@@ -517,3 +517,23 @@ body:has(#patsheet) .gxh-finger{display:none!important}
 html.ph.ph-p body:has(.bextra .btn.sec) .gx-dock{max-height:calc(var(--dockh) + 56px);min-height:calc(var(--dockh) + 56px)}
 html.ph #toast{top:auto;bottom:calc(var(--dockh) + 8px)}
 @media (min-width:1024px){html:not(.ph) .rtg i{font-size:22px}html:not(.ph) .rtg i svg{width:18px;height:18px}html:not(.ph) .rboard .rhelp{font-size:19px}.shopfoot:has(.btn.confirm[data-a=rubygo]){justify-content:center}html body .shopfoot .btn.go.confirm[data-a=rubygo]{flex:0 0 360px}}
+
+/* newcomer test 2: named flask, coin / star key, safe choice, buy first, lesson card before the shop */
+.meter .flb{width:auto;min-width:44px;border-radius:22px;padding:0 10px;gap:5px}
+.meter .flb .flbl{font-size:13px;font-weight:800;line-height:1.1;color:#fff6df;max-width:11em;text-align:left}
+@media (max-width:1023px){.meter .flb .flbl{max-width:7.5em}}
+#potkey{position:absolute;right:8px;bottom:6px;z-index:4;display:flex;flex-direction:column;gap:2px;pointer-events:none;background:rgba(30,18,10,.82);color:#fff6df;border-radius:10px;padding:4px 9px;font-size:13px;font-weight:800}
+#potkey>span{display:flex;align-items:center;gap:5px}#potkey svg{width:18px;height:18px;display:block}
+@media (min-width:1024px){#potkey{font-size:16px;right:calc(50% - 390px);bottom:24px}}
+html body #acts .btn.stopb.gold{background:linear-gradient(180deg,#ffd45a,#f0a81e);border-color:#7a4a06;color:#3a2206;box-shadow:0 0 0 3px #ffe680,0 4px 10px rgba(0,0,0,.4)}
+html body #acts .brow:has(.stopb.gold) .bagb{filter:saturate(.35) brightness(.85);box-shadow:none}
+html body .shopfoot:has(.sbuy.big) .sbuy.big{flex:1 1 auto!important}
+html body .shopfoot:has(.sbuy.big) .shopbag{flex:0 1 150px!important}
+html body .shopfoot:has(.sbuy.big) .btn.go.confirm{flex:0 0 130px!important;filter:grayscale(.55) brightness(.9)}
+body:has(.gxst-card.gxst-win:not(.gxst-min)) #rs{visibility:hidden}
+.rtg{min-width:34px;min-height:34px}
+.rbt.rflask i{font-size:18px!important}
+html:not(.ph) #caul{padding:54px 0}
+/* choice sheets sit low: only as tall as their words and buttons, the pot stays in view */
+@media (min-width:1200px){html body:not(.x) #qbox:not([hidden]){min-height:0}}
+html.ph.ph-p body #qbox:not([hidden]){min-height:0}

@@ -16,7 +16,7 @@ var CAMPX = (function () {
     politics: { n: 'Nations', t: 'Send envoys to bring a nation to war, one nation at a time.' },
     muster: { n: 'Mustering', t: 'Raise new troops at home.' },
     sieges: { n: 'Sieges', t: 'Strongholds hold out. Attack again to break them.' },
-    hunt: { n: 'The hunt', t: 'Night Court dice in the watch box can find the Relic.' },
+    hunt: { n: 'The Watch', t: 'Night Court dice in the watch box can find the Relic.' },
     lamps: { n: 'Lamps', t: 'A lamp turns one die to any face, once a turn.' },
     heroes: { n: 'Heroes on the map', t: 'Companions can leave the Relic to lead armies.' },
     minions: { n: 'Night Court strategoi', t: 'The Night Court can send its dread strategoi to war.' },
@@ -34,7 +34,7 @@ var CAMPX = (function () {
     var by = ' by the end of turn ' + lim + '.', until = ' until the end of turn ' + lim + '.';
     switch (g.k) {
       case 'road': return g.n <= 0 ? 'Bring the Relic onto the Furnace Road' + by : 'Climb the Furnace Road to step ' + g.n + by;
-      case 'taint': return g.own ? 'Corrupt the Relic by ' + g.n + ' with your own hunts' + by + ' Only hunts with your dice in the Watch and riders you sent to where the Relic was last seen count.' : 'Push the Relic\'s corruption to ' + g.n + by;
+      case 'taint': return g.own ? 'Corrupt the Relic by ' + g.n + ' with your own Watch finds' + by + ' Only finds with your dice in the Watch and riders you sent to where the Relic was last seen count.' : 'Push the Relic\'s corruption to ' + g.n + by;
       case 'vp': return 'Win ' + g.n + ' points of enemy cities and strongholds' + by;
       case 'take': return (g.n && g.n < g.rids.length ? 'Take ' + g.n + ' of ' + list(g.rids) : 'Take ' + list(g.rids)) + by;
       case 'clear': return 'Destroy the army at ' + rn(g.rid) + (g.occ ? ' and stand there' : '') + by;
@@ -42,7 +42,7 @@ var CAMPX = (function () {
         if (g.env) return 'Bring ' + nn.join(', then ') + ' to war with ' + g.env + ' envoy steps of your own' + by;   // envoy rule: in that order
         return 'Bring ' + list(nn) + ' to war' + by;
       case 'walk': return 'Walk the Relic ' + g.n + ' steps' + (g.t ? ' with corruption at most ' + g.t : '') + by;
-      case 'kill': return 'Strike down ' + g.n + ' companion' + (g.n > 1 ? 's' : '') + (g.own ? ' with your own hunts' : '') + by + (g.own ? ' Only hunts with your dice in the Watch and riders you sent to where the Relic was last seen count.' : '');
+      case 'kill': return 'Strike down ' + g.n + ' companion' + (g.n > 1 ? 's' : '') + (g.own ? ' with your own Watch finds' : '') + by + (g.own ? ' Only finds with your dice in the Watch and riders you sent to where the Relic was last seen count.' : '');
       case 'catch': return 'End ' + g.n + ' turns with a Rider on the Relic\'s region' + by;
       case 'hold': return 'Hold ' + list(g.rids) + (g.gar ? ' and keep ' + g.gar + ' soldier' + (g.gar > 1 ? 's' : '') + (g.rids.length > 1 ? ' in each' : ' there') : '') + until;
       case 'safe': return 'Keep the corruption below ' + g.n + (g.w ? ' and walk the Relic ' + g.w + ' steps' : '') + until;
@@ -179,7 +179,7 @@ var CAMPX = (function () {
     ['clean', 'Flawless act', 'Win every chapter of an act without a loss.'], ['three', 'Full marks', 'Get 3 stars on a chapter.'],
     ['hoard', 'Star hoard', 'Collect 60 stars.'], ['road', 'On the road', 'Win with the Relic on the Furnace Road.'], ['kiln', 'Unmade', 'Unmake the Relic in the Furnace.'],
     ['pure', 'Clean hands', 'Win an Empire chapter with no corruption.'], ['walls', 'Walls breached', 'Take a stronghold.'], ['swift', 'Swift', 'Win with 4 turns to spare.'],
-    ['fellows', 'All together', 'Win an Empire chapter with all seven companions.'], ['hunter', 'Hunter', 'Push the corruption to 8 or more as the Night Court.'],
+    ['fellows', 'All together', 'Win an Empire chapter with all seven companions.'], ['hunter', 'Watcher', 'Push the corruption to 8 or more as the Night Court.'],
     ['veteran', 'Outfitted', 'Buy your first upgrade.'], ['decider', 'Hard choices', 'Make every campaign choice.'], ['renown', 'Legend', 'Earn 600 renown.']
   ];
   // awards earned by a finished game (pure: returns the new ids)
@@ -372,17 +372,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
   if (window.MV && MV.apply) { var apply0 = MV.apply, mq = 0; MV.apply = function () { var r = apply0.apply(this, arguments); if (!mq) mq = requestAnimationFrame(function () { mq = 0; try { drawMarks(); } catch (e) { } }); return r; }; }
   // ---- Help's first page in a chapter: 'This chapter' (goal, how, how to lose) before the full-game rules
   var HOW = {
-    walk: 'Use an Envoy die to walk the Relic one step at a time. Walk when the hunt is weak; hide it again after it is found.',
+    walk: 'Use an Envoy die to walk the Relic one step at a time. Walk when the Watch is weak; hide it again after it is found.',
     road: 'Walk the Relic to Mavropyle or Phasma Pass, then climb the Furnace Road one step per Envoy die.',
-    taint: 'Send dice to the hunt. Every time the hunt finds the Relic, its corruption goes up.',
+    taint: 'Send dice to the Watch. Every time it finds the Relic, its corruption goes up.',
     vp: 'March armies into the Empire\'s cities (1 point) and strongholds (2 points) and win the battles there.',
     take: 'Gather a strong army next to the place, then attack with a March or Legion die until it falls.',
     clear: 'Attack that army with bigger armies until none of it is left.',
     war: 'Use Levy dice on those nations until they reach At War.',
-    kill: 'Chase the Relic. Each time the hunt finds it, a companion may fall.',
-    own: 'Use a Character die to send riders where the Relic was last seen (next to it counts; on the Furnace Road, its gate), and keep at least one of your dice in the Watch. Only those hunts count, at most 2 each.',
+    kill: 'Chase the Relic. Each time the Watch finds it, a companion may fall.',
+    own: 'Use a Character die to send riders where the Relic was last seen (next to it counts; on the Furnace Road, its gate), and keep at least one of your dice in the Watch. Only those finds count, at most 2 each.',
     hold: 'Keep an army in each of those places and strike enemy armies that march next to them.',
-    safe: 'Walk the Relic only when the hunt is weak. Banking the steps in an Empire city heals 1 corruption.'
+    safe: 'Walk the Relic only when the Watch is weak. Banking the steps in an Empire city heals 1 corruption.'
   };
   function chapterHelp(g) {
     var s = g.scn, k = s.goal.k, lim = s.lim, lose = k === 'hold' ? 'You lose at once if the rival takes one of those places.' : k === 'safe' ? 'You lose at once if the corruption reaches ' + s.goal.n + '.' :
@@ -393,7 +393,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
     if (s.arc && s.arc.fronts && s.arc.fronts.length) ex += '\nFronts: ' + s.arc.fronts.map(function (f) { return f.n + ' (Empire holds it: ' + ARC.FRONT[f.k].D + '; Night Court holds it: ' + ARC.FRONT[f.k].G + ')'; }).join('; ') + '. The war table offers to strike, seize or reinforce them.';
     if (s.arc && s.arc.ev) ex += '\nTurn ' + s.arc.ev.t + ': an event card asks you to choose. Each choice changes the rest of the chapter.';
     if (s.side === 'D') ex += '\nPower at a price: at corruption 2 or more you may burn the trail once a turn (the Watch rolls 1 die fewer, corruption +1).';
-    return 'Goal: ' + s.goal.text + '\nHow: ' + (s.goal.own ? HOW.own : HOW[k] || '') + '\nHow to lose: ' + lose + ex + '\nDanger: the hunt adds corruption each time it finds the Relic. At 12 the Relic is lost.';
+    return 'Goal: ' + s.goal.text + '\nHow: ' + (s.goal.own ? HOW.own : HOW[k] || '') + '\nHow to lose: ' + lose + ex + '\nDanger: the Watch adds corruption each time it finds the Relic. At 12 the Relic is lost.';
   }
   window.GWCHAPTER = function () { return window.G && G.scn && UI.mode === 'camp' ? chapterHelp(G).split('\n') : null; };   // the book's first pages
   // ---- end screen: the win's peak. Unlocks stand open as 2-3 big icons that pop in, a companion speaks one line, a light burst behind

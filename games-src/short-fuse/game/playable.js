@@ -8,7 +8,7 @@ const plEsc=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const signs=()=>!!G&&(hasRule(G.mission,'speech')||{}).what==='numbers';
 // "Amber" (the viewer) becomes "you"/"your": the log is written for everyone, the caption for the person holding the phone
 function plain(t){const me=plSeat();t=String(t||'');
-  t=t.replace(/All four (\S+)s are cut: validation token \S+ goes on the track\./,'All four $1s are done.').replace(/solo-cuts 2 × (\S+)\./,'cuts both $1s alone.').replace(/solo-cuts 4 × (\S+)\./,'cuts all four $1s alone.')
+  t=t.replace(/All four (\S+)s are cut: validation token \S+ goes on the track\./,'All $1s are done.').replace(/solo-cuts 2 × (\S+)\./,'cuts both $1s alone.').replace(/solo-cuts 4 × (\S+)\./,'cuts all four $1s alone.')
     .replace(/(\d+) wires of (\w+)\b/g,"$1 of $2's wires").replace(/a wire of (\w+)\b/g,"one of $1's wires").replace(/says "([^"]+)"/,(signs()?'signs':'says')+' $1');
   if(me<0)return t;const n=plEsc(nm(me));
   return t.replace(new RegExp("one of "+n+"'s wires",'g'),'one of your wires').replace(new RegExp("of "+n+"'s wires",'g'),'of your wires')
@@ -62,7 +62,7 @@ function plPop(big,cls){const c=document.getElementById('strip');if(!c)return;le
   if(V.q&&V.q.who===me&&V.q.kind==='infoStd')return 'Tap one of your own wires to show it to the crew.';
   if(V.legal&&s===me&&!(V.q&&V.q.who===me)){const sel=UI.sel;
     if(sel&&sel.mode==='dual'&&!sel.tool&&!sel.two){if(sel.tg.length&&sel.v==null)return 'Now tap the number you think it has.';if(sel.v!=null&&!sel.tg.length)return 'Now tap the crew wire that matches.'}
-    if(!sel&&t==='Tap a glowing wire')return plSweep()?'Your turn. '+plSweep():V.legal.solo.length?'Guess a crew wire, or cut your green ones.':'Your turn: tap a crew wire you can guess.';
+    if(!sel&&t==='Tap a glowing wire')return plSweep()?'Your turn. '+plSweep():V.legal.solo.length?'Guess a crew wire, or cut a number only you still hold.':'Your turn: tap a crew wire you can guess.';
     if(!sel&&t==='Tap your glowing wires')return 'You hold them all: tap to cut.'}
   if(V.q&&V.q.who===me&&V.q.kind==='tickBox'&&G.ms.sheet&&G.ms.sheet.k==='dialGrid')return 'Tick a pair. Full: red burns a step, green gives one back.';
   if(V.legal&&s===me&&!UI.sel&&V.legal.other.some(m=>m.a==='cup'))return 'Tap a crew wire, or the cup to pass.';

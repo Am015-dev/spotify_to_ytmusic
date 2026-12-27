@@ -230,7 +230,7 @@ function enterRoad(G) {
 function specialTile(k) { var s = HUNT_SPECIAL[k]; return { sp: k, v: s.v, r: s.r || 0, stop: s.stop || 0 }; }
 function addSpecial(G, k) { if (G.F.road >= 0) G.pool.push(specialTile(k)); else G.specIn.push(k); log(G, HUNT_SPECIAL[k].side, 'Watch tile added: ' + HUNT_SPECIAL[k].n, 'hunt'); }
 function drawTile(G) {
-  if (!G.pool.length) { var back = G.drawn.filter(function (t) { return !t.sp; }); G.drawn = G.drawn.filter(function (t) { return t.sp; }); G.pool = back; log(G, null, 'The hunt pool is refilled', 'hunt'); }
+  if (!G.pool.length) { var back = G.drawn.filter(function (t) { return !t.sp; }); G.drawn = G.drawn.filter(function (t) { return t.sp; }); G.pool = back; log(G, null, 'The bag of watch tiles is refilled', 'hunt'); }
   if (!G.pool.length) return { v: 0, r: 0 };
   var i = Math.floor(rngNext(G) * G.pool.length), t = G.pool.splice(i, 1)[0]; G.drawn.push(t); G.stats.tiles++; return t;
 }
