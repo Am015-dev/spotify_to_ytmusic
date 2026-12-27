@@ -121,7 +121,7 @@ function render() {
   if (!G) return;
   layTable();
   var s = S(), me = UI.view; syncDice(s.feeder);
-  $('#rnd').textContent = 'Round ' + Math.min(s.round + 1, G.rounds) + ' of ' + G.rounds + (UI.counting ? ' is over' : ': ') + (UI.counting ? '' : s.phase === 'over' ? 'the end' : UI.rvOn && !myTurn() ? G.pl[UI.rv].name + ' plays' : 'your turn');
+  $('#rnd').textContent = UI.mode === 'first' ? FG.bar() : 'Round ' + Math.min(s.round + 1, G.rounds) + ' of ' + G.rounds + (UI.counting ? ' is over' : ': ') + (UI.counting ? '' : s.phase === 'over' ? 'the end' : UI.rvOn && !myTurn() ? G.pl[UI.rv].name + ' plays' : 'your turn');
   drawFeeder(s); drawShop(s); drawGarden(s); drawRivals(s); drawGoals(s); drawPad(s); drawMine(s, me); drawMat(s, me); drawHand(s, me); drawLine(); mapSheet(); humSheet(); drawTabs(s); lightUp(s);
   try { coachLook(); } catch (e) { }
 }

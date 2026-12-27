@@ -19,7 +19,7 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL', m); };
     const twin = () => p.evaluate(() => { const e = document.querySelector('#coach .twin'); if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; });
     const over = (a, c) => a && c && a.l < c.r && a.r > c.l && a.t < c.b && a.b > c.t;
     // panels: the guide must never sit on Rules, Menu or Log, and the close button must take the tap
-    await p.evaluate(() => OTUT.next()); await p.waitForTimeout(300);   // lesson 2 (board lesson, guide up)
+    await p.evaluate(() => { OTUT.next(); OTUT.next(); }); await p.waitForTimeout(300);   // past the stage card, then lesson 2 (board lesson, guide up)
     for (const btn of ['#menubtn', '#logbtn', '[data-a="rules"]']) {   // in a lesson Rules is inside Menu
       if (btn[0] === '[') await p.click('#menubtn'); await p.click(btn); await p.waitForTimeout(250);
       if (btn[0] === '[') { if (!(await geo('#gxr .gxr-x'))) bad(sz + ' rules book did not open'); else await p.click('#gxr .gxr-x'); await p.waitForTimeout(250); continue; }
@@ -36,6 +36,7 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL', m); };
     for (let k = 0; k < 400; k++) {
       const st = await p.evaluate(() => ({ step: OTUT.stepNo(), n: OTUT.steps.length, key: (OTUT.steps[OTUT.stepNo()] || {}).key, info: !!(OTUT.steps[OTUT.stepNo()] || {}).next && !(OTUT.steps[OTUT.stepNo()] || {}).practice, tut: !!OA_TEST.U.tut, over: !!(OA_TEST.U.G && OA_TEST.U.G.over), turn: OA_TEST.U.G.turn, gn: OA_TEST.U.G.n, busy: OA_TEST.U.busy, t: OTUT.target() }));
       if (!st.tut) break;
+      if (await geo('#stcard [data-st=go]')) { await p.click('#stcard [data-st=go]'); await p.waitForTimeout(200); continue; }
       if (st.step !== last) { last = st.step; tries = 0; done.push(st.key); }
       if (st.gn !== lastN) { lastN = st.gn; tries = 0; }
       if (++tries > 60) { bad(sz + ' stuck on lesson ' + (st.step + 1) + ' ' + st.key); break; }

@@ -1,0 +1,23 @@
+/* the first game in four stages (stages.js) */
+#barstat .fgst{background:#7b1f2e;color:#fff6df;border:1px solid #f2b83a;border-radius:9px;font:800 16px/1.15 var(--font,inherit);padding:3px 10px;min-height:34px;white-space:nowrap;cursor:pointer}
+#barstat .fgd{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}#barstat .fgd>*{display:inline-flex;align-items:center;gap:2px}
+html.ph:has(body[data-fg]) #barstat{flex-direction:column;align-items:flex-start;gap:1px;flex-shrink:0;overflow:visible}
+html.ph #barstat .fgst{font-size:14px;padding:2px 7px;min-height:24px;position:relative}html.ph #barstat .fgst::after{content:"";position:absolute;inset:-4px 0 -6px}
+html.ph #barstat .fgd{font-size:14px;line-height:1;padding-left:4px}
+html.ph:has(body[data-fg]) .gx-bar [data-gx=scored]{display:none}   /* on a phone the scores are in the Menu; the stage needs the room */
+#goalcard.fgc .gc{max-width:420px;max-height:calc(100dvh - 32px);overflow:auto}#goalcard.fgc.end .gc{border-color:#3f7d3a}
+#goalcard.fgc li,#goalcard.fgc p{line-height:1.35}#goalcard.fgc p{margin:0 0 12px;padding:0 8px}
+.fgpic{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin:0 0 12px}.fgpic>b{font-size:24px;margin:0 4px}
+#goalcard .fggoal{background:#f6dc8f;border-radius:10px;padding:10px 12px!important}#goalcard .fgauto{color:#5b3a24}.fgbig{font-size:20px;font-weight:900}
+#goalcard .gcok+.gcok{margin-top:8px}#goalcard .gcok.alt{background:transparent;color:#5b1722;border:2px solid #7b1f2e;font-size:16px}
+.fgpoint{outline:4px solid #ffd23a!important;outline-offset:3px;border-radius:14px}.fglit{outline:3px solid #ffd23a;outline-offset:3px;border-radius:10px}
+.bextra .btn.fgundo{flex:0 0 auto!important;min-width:132px;margin:0 auto;justify-content:center;text-align:center}.fgundo:disabled{opacity:.55}#rs .dord+.fgundo{display:block;margin:0 auto 8px;min-height:44px}
+body[data-fg] #acts .stopb.off{pointer-events:none}
+body:is([data-fg="1"],[data-fg="2"]) :is(#acts .flb,#barstat .fgr,#rs .rbar):not(.fgpoint){opacity:.75}
+.fgtab{width:100%;margin-top:4px}.fgtab td:first-child,.fgtab th:first-child{text-align:left}.fgtab td small{display:block;font-size:14px;font-weight:500;line-height:1.25}
+.fgfull{margin-top:12px;padding:10px 12px;border-radius:10px;background:#f6dc8f;color:#2b1a12}.fgfull p{margin:2px 0 0}
+.rtg.fgpoint{border-radius:50%}
+body[data-fg] .stg-tally .dtable .ds{flex:1 0 auto;max-height:none}   /* a long pot makes its row taller, it never runs over the next box */
+html.ph body[data-fg] .ddie small{white-space:normal;max-width:68px;text-align:center}
+.fgkept{margin:0;font-weight:700;text-align:center}
+@media (max-width:1023px) and (orientation:portrait){html body[data-fg] .mkt .smid .sinfo{height:106px}}   /* a chip's whole text, never cut */

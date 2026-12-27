@@ -1,0 +1,149 @@
+{
+ "slug": "whisperwood",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2018,
+   "switch": "always",
+   "items": [
+    {
+     "what": "What Play starts: plain wood, 3 keepers, new puzzle, 108 hexes",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Map tiles of 18 hexes",
+     "published": 6,
+     "ours": 6,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "Same number and size; the layouts are our own design, not the printed ones"
+    },
+    {
+     "what": "Kinds of land",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Kinds of beast ground",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Landmarks (2 kinds, 4 colours)",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Marker colours",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Kinds of clue, plain game",
+     "published": 23,
+     "ours": 23,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Kinds of clue, advanced game, with coal and negatives",
+     "published": 48,
+     "ours": 48,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Set-up cards (fixed puzzles)",
+     "published": 54,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "puzzle.js makes endless puzzles instead; 2,000 tested: one lair, no useless clue"
+    },
+    {
+     "what": "Pawn",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "comes with the table in step 2"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Opening: two refusals each",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: opening"
+    },
+    {
+     "rule": "Ask: yes or no marker",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: ask, answer yes"
+    },
+    {
+     "rule": "Price after a no",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: ask, answer no"
+    },
+    {
+     "rule": "Refused hex is closed",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: a refused hex is closed"
+    },
+    {
+     "rule": "Search and win",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: search at the lair wins"
+    },
+    {
+     "rule": "Search ends at the first no",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: search stops at the first no"
+    },
+    {
+     "rule": "Search over an own yes marker",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: search where a yes of mine lies"
+    },
+    {
+     "rule": "Hint for a stuck table",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: hint"
+    },
+    {
+     "rule": "Two players with two clues each",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: two people"
+    },
+    {
+     "rule": "Repairing a wrong marker",
+     "state": "ours",
+     "source": "BOOK",
+     "test": "rules-test.js: -",
+     "note": "not needed: the engine refuses false markers"
+    }
+   ]
+  }
+ ]
+}

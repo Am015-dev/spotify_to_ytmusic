@@ -265,9 +265,9 @@
     var main = h('div', 'tmain'), row = h('div', 'trow'), big = function (id, t, say, fn) { var b = on(h('button', 'btn primary', null, [h('b', '', t), h('small', '', say)]), fn); b.id = id; main.appendChild(b); };
     var small = function (id, t, fn) { var b = on(h('button', 'btn alt', t), fn); b.id = id; row.appendChild(b); }, play = function () { UI.sub = 'quick'; render(); };   // Play is the full climb on the real rules
     if (sv) big('contT', 'Continue', 'Your climb waits on the table', function () { if (E.load()) { UI.mode = 'game'; render(); resume(); } });
-    else if (first) big('firstT', 'First game', 'A real climb on Easy. Learn while you play', firstGame);
+    else if (first) big('firstT', 'First game: learn in 4 stages', 'A real climb on Easy', firstGame);
     if (sv || first) small('playT', extOn().length ? 'Play, ' + extOn().length + ' extras on' : 'Play', play); else big('playT', 'Play', 'Choose heroes, start a climb. ' + (extOn().length ? extOn().length + ' extras on' : 'Base box only'), play);
-    if (sv || !first) small('firstT', 'First game', firstGame);
+    if (sv || !first) small('firstT', 'First game: learn in 4 stages', firstGame);
     small('story', 'Story', function () { try { GXC.open(); } catch (e) { play(); } }); small('howT', 'How to play', function () { GXR.open(); }); small('settingsT', 'Settings', function () { GX.show('setd'); }); var bx = h('button', 'btn alt', 'Boxes and cards'); bx.id = 'boxesT'; bx.setAttribute('data-a', 'boxes'); row.appendChild(bx); row.appendChild(muteBtn());
     main.appendChild(row); s.appendChild(main); tscr.appendChild(s);
   }

@@ -34,9 +34,9 @@ html.fg:not(.ph) #phchip .fgt{font-size:15px}
 html.fg .p2cap [data-a="trademode"]{display:none}
 html.fg.ph #prompt .acts.main:has([data-mv*='"loot"']) [data-a="trademode"]{display:none}
 /* title on the phone: a button keeps both of its lines */
-html.sk.ph .dlg.dk2>.btn{flex:none;padding:4px 16px}
+html.sk.ph .dlg.dk2>.btn{flex:none;padding:10px 16px}   /* 9 px of painted frame above and below */
 /* the line itself says that this fight wins the game: no banner over the score. Asking for help: only what belongs to it */
 html.fg .winwarn.me{display:none}
 html.fg #prompt .fbtns:has(.askf) :is(.helpb,.runb){display:none}
-html.sk.ph .dlg.dk2:has(.fgles){max-height:calc(50vh + 52px)!important}
+html.sk.ph .dlg.dk2:has(.fgles){max-height:calc(50vh + 108px)!important}
 html .dlg.dk2>.btn.fgles{min-height:44px}

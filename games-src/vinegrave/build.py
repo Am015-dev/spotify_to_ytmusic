@@ -5,7 +5,7 @@ D = os.path.dirname(os.path.abspath(__file__)); SP = os.path.abspath(os.path.joi
 S = os.path.join(D, 'src')
 rd = lambda p: open(p, encoding='utf-8').read()
 parts = sorted((f for f in os.listdir(S) if re.match(r'ui\d+\.js$', f)), key=lambda f: int(re.findall(r'\d+', f)[0]))
-parts[-1:-1] = ['boxes-s5.js', 'boxes-duo.js', 'boxes-scholar.js', 'boxes-x7.js', 'boxes-x5.js', 'boxes-x8.js', 'boxes.js', 'boxpage.js', 'first.js']   # the pieces of the added boxes; the last ui file starts the page, so it stays last
+parts[-1:-1] = ['boxes-s5.js', 'boxes-duo.js', 'boxes-scholar.js', 'boxes-x7.js', 'boxes-x5.js', 'boxes-x8.js', 'boxes.js', 'boxpage.js', 'first.js', 'first-stages.js']   # the pieces of the added boxes; the last ui file starts the page, so it stays last
 open(os.path.join(D, 'ui.js'), 'w', encoding='utf-8').write(''.join(rd(os.path.join(S, f)) for f in parts))
 mus = sorted(os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(REPO, 'games', 'vinegrave', 'music', '*.mp3')))
 pre = 'window.VG_MUSIC=' + json.dumps(mus) + ';\n'
