@@ -1,0 +1,26 @@
+{
+ "box": "x3",
+ "scope": "solo rival only",
+ "codes": "as AUTO_CARDS in src/engine.js; one string per round 1-4",
+ "source": "card pictures in the publisher's solo rule book for this box (file WS_Asia_AutomaRules_r3, read 27 Dec from a shop's copy)",
+ "printed": {"rival action cards": 10, "duet rival card": 1, "rival-only bonus cards": 2},
+ "cards": [
+  {"key": "duet", "kind": "rival action", "copies": 1, "r": ["D+", "E2-", "P-", "P+"], "rm": null, "note": "added to the deck only with the duet map"},
+  {"key": "a-seen-1", "kind": "rival action", "copies": 1, "r": ["E1+", "F:brfxgsK", "E3-", "D-"], "note": "same as our base AUTO_CARDS[9]"},
+  {"key": "a-seen-2", "kind": "rival action", "copies": 1, "r": ["F:xgsrfbK", "E2+", "D", "E3-"], "note": "same as our base AUTO_CARDS[8]"},
+  {"key": "a-seen-3", "kind": "rival action", "copies": 1, "r": ["P", "E2-", "D-", "F:rfbxgsK"], "note": "same as our base AUTO_CARDS[3]"}
+ ],
+ "duetMapCard": {
+  "use": "When the rival draws cards or plays a bird it places one duet token. The round row of its action card gives the action; the other three rows (top to bottom) give, by their right-hand mark, the start corner of the map search, the space type and the habitat. Marks: cube (+), crossed cube (-), pink (K) or empty. Type and habitat are read for draw-cards only; after a bird it looks for a space that helps the round's map goal.",
+  "rows": "round N uses row N for the action",
+  "round1": {"corner": {"+": "top left", "K": "top right", "empty": "bottom left", "-": "bottom right"}, "type": {"+": "food", "-": "nest", "K or empty": "other"}, "habitat": {"+": "forest", "-": "grassland", "K or empty": "wetland"}},
+  "round2": {"corner": {"empty": "top left", "+": "top right", "-": "bottom left", "K": "bottom right"}, "type": {"+": "other", "-": "food", "K or empty": "nest"}, "habitat": {"+": "wetland", "-": "forest", "K or empty": "grassland"}},
+  "round3": {"corner": {"-": "top left", "empty": "top right", "K": "bottom left", "+": "bottom right"}, "type": {"+": "nest", "-": "food", "K or empty": "other"}, "habitat": {"+": "grassland", "-": "wetland", "K or empty": "forest"}},
+  "round4": "? (that half of the card is in no picture)",
+  "limits": "1 token per turn, 15 per game; no space bonus for the rival; it places none if nothing fits"
+ },
+ "unknown": [
+  "the other 7 of the 10 rival action cards of this box, and all 'leaves after round' marks (one public review calls the ten 'mostly identical' to the base ten, so they may differ)",
+  "round 4 of the duet map card"
+ ]
+}
