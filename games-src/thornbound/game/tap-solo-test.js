@@ -15,6 +15,7 @@ async function run(b,W,H){const tag=W+'x'+H,ph=W<900,say=m=>{bad++;console.log('
     const s=await p.evaluate(()=>{if(G.over)return {over:1};const vis=e=>{if(!e)return null;const r=e.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return null;const x=r.left+r.width/2,y=r.top+r.height/2,h=document.elementFromPoint(x,y);return h&&(e.contains(h)||h.contains(e)||h.closest('[data-reg]'))?[x,y]:null},q=l=>{for(const c of l.split('||'))for(const e of document.querySelectorAll(c)){const v=vis(e);if(v)return v}return null};
       const sig=[UI.nMoves,G.logN,UI.hand,G.round,UI.card&&UI.card.kind,UI.card&&UI.card.items&&UI.card.items[0]&&UI.card.items[0].text,(UI.evq||[]).length,G.q&&JSON.stringify(G.q.chosen||0),document.querySelector('#ppop')&&!document.querySelector('#ppop').hidden].join('|');
       const got=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='Got it'&&vis(e));if(got)return {to:vis(got),k:'window',sig};
+      if(UI.card&&/Tap to go on/.test(UI._clashLine||'')){const g=vis(document.querySelector('#tbturn'));if(g)return {to:g,k:'go on',sig}}
       if(UI.card)return {wait:UI.card.kind,sig};const k=G.q&&viewSeatForQ()!=null&&G.q.kind;if(!k)return {wait:'rival',sig};
       const f=document.querySelector('#finger'),pl=(!f||f.hidden)?null:fingerPlan();if(pl)return {from:pl.from&&[pl.from.x,pl.from.y],to:[pl.to.x,pl.to.y],k,sig};
       const pp=document.querySelector('#ppop'),px=pp&&!pp.hidden&&!pp.querySelector('[data-a=mv]')&&[...pp.querySelectorAll('button')].find(e=>/close/i.test(e.getAttribute('aria-label')||''));if(px&&vis(px))return {to:vis(px),k:'reading window',sig};   // a card opened by a stray tap: a player closes it
@@ -23,7 +24,8 @@ async function run(b,W,H){const tag=W+'x'+H,ph=W<900,say=m=>{bad++;console.log('
     if(!s.to){await sleep(60);continue}if(!kinds[s.k])kinds[s.k]=0;kinds[s.k]++;
     if(process.env.SHOTS&&/^sol/.test(s.k)&&kinds[s.k]===1)await p.screenshot({path:process.env.SHOTS+tag+'-'+s.k+'.png'});
     if(s.from){await p.touchscreen.tap(...s.from);await sleep(120)}await p.touchscreen.tap(...s.to);taps++;await sleep(150)}
-  await sleep(2500);const e=await p.evaluate(()=>({over:!!G.over,round:G.round,t:(document.querySelector('.cd-over')||document.body).innerText.replace(/\n+/g,' / ').slice(0,260)}));
+  for(let i=0;i<60;i++){const w=await p.evaluate(()=>({end:!!document.querySelector('.cd-over'),tap:/Tap to go on/.test(UI._clashLine||''),card:UI.card&&UI.card.kind,q:(UI.evq||[]).length}));if(w.end)break;if(w.tap)await p.locator('#tbturn').tap().catch(()=>{});if(i===59)console.log('at the end',JSON.stringify(w));await sleep(500)}
+  await sleep(500);const e=await p.evaluate(()=>({over:!!G.over,round:G.round,t:(document.querySelector('.cd-over')||document.body).innerText.replace(/\n+/g,' / ').slice(0,260)}));
   if(!e.over)say('the game did not end (round '+e.round+')');else if(NP==='1'&&!/You beat the Bramble|The Bramble grows over the throne/i.test(e.t))say('no solo end screen: '+e.t);
   if(PARTS&&(await p.evaluate(()=>Object.keys(G.x||{}).concat(G.map?'night':[]).join())).length<3)say('no expansion in this game');
   console.log(tag+' '+PARTS+' '+taps+' touches in '+Math.round((Date.now()-t0)/1000)+' s '+JSON.stringify(kinds)+' | '+e.t.slice(0,150));await ctx.close()}
