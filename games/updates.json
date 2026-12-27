@@ -1,6 +1,26 @@
 [
  {
   "date": "2026-12-27",
+  "game": "shipwreck-isle",
+  "title": "48 of 52 stories",
+  "items": [
+   "The fever island of the Survey Ship is in, with the printed rules",
+   "Seven journey stops that hardly anybody could win have new goals",
+   "Islands 3 and 4 wait: how much wins them is not known yet",
+   "Five linked islands, one after the other, as printed",
+   "New: sail and repair the ship on island 3, win over the tribes on island 4",
+   "Islands 1, 2 and 5 follow the printed goals and set-up",
+   "39 of the 52 logbook stories can be played, sorted by difficulty",
+   "The danger mark now also counts when you build or gather",
+   "The boxes page names the stories still missing",
+   "Nine more logbook stories, among them the monkey king, the walking dead and a TV island",
+   "On seven sheets a mark meant throw again, not danger: corrected",
+   "Special jobs can be done several times a day, as printed"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "rampart-and-vine",
   "title": "Eight more parts",
   "items": [
@@ -216,23 +236,6 @@
    "The nine missing cards of the second book of fortune are in: 20 of 20",
    "The second side of the rack can be chosen, with points to buy in the shop",
    "One green book corrected"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "shipwreck-isle",
-  "title": "28 more stories",
-  "items": [
-   "The fever island of the Survey Ship is in, with the printed rules",
-   "Seven journey stops that hardly anybody could win have new goals",
-   "Islands 3 and 4 wait: how much wins them is not known yet",
-   "Five linked islands, one after the other, as printed",
-   "New: sail and repair the ship on island 3, win over the tribes on island 4",
-   "Islands 1, 2 and 5 follow the printed goals and set-up",
-   "39 of the 52 logbook stories can be played, sorted by difficulty",
-   "The danger mark now also counts when you build or gather",
-   "The boxes page names the stories still missing"
   ],
   "check": ""
  },
