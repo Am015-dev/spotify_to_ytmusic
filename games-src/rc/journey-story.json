@@ -109,7 +109,7 @@
    "close": "chief(oh): My fort! You are hardly standing, and you burned my villages! | chief!jump",
    "lost": "chief: That was a small army. | chief!laugh"},
   "c8": {"foe": "soldier", "bg": "storm", "cast": "carpenter@18 explorer@46 soldier@78", "pre": "r4",
-   "before": ["soldier: I take the watch tonight. The whole of it. | soldier!nod", "explorer: A big fire, so that she knows we are coming. | explorer!point", "carpenter: Fire, and eight wood. The storm takes whatever has no roof."],
+   "before": ["soldier: I take the watch tonight. The whole of it. | soldier!nod", "explorer: A big fire, so that she knows we are coming. | explorer!point", "carpenter: Fire, and six wood. The storm takes whatever has no roof."],
    "won": ["soldier: I stayed awake! And look, she answers with a lamp! | soldier!cheer", "explorer(oh): She asks: is... everybody... alive? That is the first thing she asks."],
    "close": "soldier: It burned! Just long enough! And she answers with a lamp! | soldier!cheer",
    "lost": "soldier(sad): The fire went out. I did not. I saw every minute of it."},

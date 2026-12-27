@@ -306,14 +306,14 @@
     "value": {
      "build": "shelter",
      "roof": 2,
-     "byDay": 5
+     "byDay": 6
     },
-    "text": "Build the Shelter and a roof of 2 before day 5 ends."
+    "text": "Build the Shelter and a roof of 2 before day 6 ends."
    },
    "hints": true,
    "stars": [
     {
-     "text": "Shelter and roof by day 5",
+     "text": "Shelter and roof by day 6",
      "test": {
       "k": "won"
      }
@@ -466,7 +466,7 @@
    },
    "help": {
     "easy": {
-     "items": 4,
+     "items": 6,
      "dog": true,
      "diff": "easy",
      "start": {
@@ -772,7 +772,7 @@
    },
    "help": {
     "easy": {
-     "items": 4,
+     "items": 6,
      "dog": true,
      "diff": "easy",
      "start": {
@@ -786,7 +786,7 @@
      }
     },
     "medium": {
-     "items": 4,
+     "items": 6,
      "dog": true,
      "diff": "easy",
      "chars": [
@@ -796,7 +796,7 @@
      ]
     },
     "hard": {
-     "items": 2,
+     "items": 6,
      "dog": false,
      "diff": "standard",
      "start": {
@@ -1003,7 +1003,7 @@
     "hard": {
      "items": 2,
      "dog": true,
-     "diff": "standard",
+     "diff": "hard",
      "start": {
       "shelter": 1,
       "roof": 1,
@@ -1012,7 +1012,8 @@
       "built": [
        "rope"
       ]
-     }
+     },
+     "friday": false
     }
    },
    "twist": null,
@@ -1100,7 +1101,8 @@
     "hard": {
      "items": 2,
      "dog": false,
-     "diff": "hard"
+     "diff": "hard",
+     "friday": false
     }
    },
    "twist": null,
@@ -1220,9 +1222,9 @@
     "type": "custom",
     "value": {
      "burnt": 2,
-     "byDay": 7
+     "byDay": 8
     },
-    "text": "Burn 2 raider villages before day 7 ends."
+    "text": "Burn 2 raider villages before day 8 ends."
    },
    "hints": false,
    "stars": [
@@ -1309,15 +1311,15 @@
     "type": "custom",
     "value": {
      "fire": true,
-     "pile": 8,
+     "pile": 6,
      "byDay": 8
     },
-    "text": "Have a fire and 8 wood on the pile before day 8 ends."
+    "text": "Have a fire and 6 wood on the pile before day 8 ends."
    },
    "hints": false,
    "stars": [
     {
-     "text": "Fire and 8 wood",
+     "text": "Fire and 6 wood",
      "test": {
       "k": "won"
      }
@@ -1428,9 +1430,9 @@
      "build": "shelter",
      "roof": 1,
      "tools": 1,
-     "byDay": 7
+     "byDay": 8
     },
-    "text": "Have a shelter, a roof and 1 tool before day 7 ends."
+    "text": "Have a shelter, a roof and 1 tool before day 8 ends."
    },
    "hints": false,
    "stars": [
@@ -1586,8 +1588,8 @@
    },
    "help": {
     "easy": {
-     "items": 4,
-     "dog": true,
+     "items": 0,
+     "dog": false,
      "diff": "easy",
      "start": {
       "shelter": 1,
@@ -1606,14 +1608,14 @@
      }
     },
     "medium": {
-     "items": 3,
-     "dog": true,
+     "items": 0,
+     "dog": false,
      "diff": "easy"
     },
     "hard": {
-     "items": 2,
-     "dog": true,
-     "diff": "standard",
+     "items": 0,
+     "dog": false,
+     "diff": "hard",
      "start": {
       "shelter": 1,
       "roof": 2,
@@ -1626,7 +1628,13 @@
        "knife",
        "jraft"
       ]
-     }
+     },
+     "friday": false,
+     "chars": [
+      "carpenter",
+      "cook",
+      "soldier"
+     ]
     }
    },
    "twist": null,
