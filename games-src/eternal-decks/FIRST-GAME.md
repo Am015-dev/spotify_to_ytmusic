@@ -15,16 +15,20 @@ Sheet, always in this order: picture, name, curse in words, power, its 8 cards, 
 ## What the table says by itself, in every mode (src/clear.js; facts only, the bulb is the only advice)
 - Beside a glowing space: what my card leaves there ("next: 4 to 9, not red", "next: only a Prism fits", "blocks the row without 2 Prisms": one consequence, never two). A last space says what it does ("wakes one").
 - In the next free space of a row, always: the numbers that still fit, or "only" and a Prism.
-- Between board and hand the chain: Fill a row > Sleeper wakes: +8 cards > Gem on 1 to 3 (then 4 to 6, then all 9 awake) > Star: always a way that is still open; "curse stops" when a Gem now wins no Star. A touch on any star lists the ways, done and open. The lit step and the line come from the same decision (`say`), so they never disagree.
+- Between board and hand the chain: Fill a row > Sleeper wakes: +8 cards > Gem on 1 to 3 (then 4 to 6, then all 9 awake) > Star: the open Star with the fewest steps left (`road`: a Gem, the Any row "3 of 4", the crowns, 1·5·9, all nine awake); "curse stops" when a Gem now wins no Star. A touch on any star lists the ways, done and open. The lit step and the line come from the same decision (`say`), so they never disagree.
 - The line: at most 12 words, a verb first; danger (short of cards, River without a Prism) comes before every lesson. After a move: what it changed.
 - Cards left (hand and deck) for everyone, red from 3 down. Recipes I can pay have a blue frame. A curse asleep is grey, awake it is red and the hand cards it stops say "not on rows".
-- No line names one row unless the bulb was pressed: that would be advice. A teammate short of cards: the line says it and a button beside it gives a card. Each waking choice shows its picture and what its curse will stop.
+- The bulb plays like a teammate in my place (`hint` = `teamMove`, no hidden cards) and gives one reason (advice.js). A teammate's stone lies on the row of the move it would make now (`stone`).
+- A teammate without a card: the warning stays while a card is picked, and "Give" is the first button.
+- A power card: its use stands first, "Drop in River" after it.
+- When the game is over the line keeps a "Result" button back to the end window.
+- No line names one row for my cards unless the bulb was pressed: that would be advice. A teammate short of cards: the line says it and a button beside it gives a card. Each waking choice shows its picture and what its curse will stop.
 - After a loss: one sentence about this very table that would have helped (`helped`).
 
 ## A teammate's turn (4.5)
 One tap per move. Name tag on the played card, white ring, the card travels, one line says it ("Wren plays blue 4 on the Up row").
 If it causes more (a Sleeper wakes, a Gem, a Star) that follows inside the same move at 1.5 s or more each. The last picture rests until a tap.
-After 3 rounds, once: "Let the others play on by themselves?" Menu > Teammates holds the choice. With 3-4 players: "Skip to my turn".
+After 3 rounds, once, between a teammate's move and mine: "Teammates’ moves: wait for my tap?" Menu > Teammates holds the choice. With 3-4 players: "Skip to my turn".
 
 ## The first game: the full Beginner game for two, explained in four stages (changed 22 Dec: playbook 2.3)
 The whole real table lies there from the first second: Wren and Wren's cards, all three rows with their nine Sleepers, the waking line, River, Prisms, Crown stand,

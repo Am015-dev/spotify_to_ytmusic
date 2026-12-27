@@ -1,6 +1,18 @@
 [
  {
   "date": "2026-12-27",
+  "game": "ochre-horizon",
+  "title": "Every card compared",
+  "items": [
+   "Two spaces of the North Sea map were swapped; now they are as printed",
+   "All other maps and the outpost tiles were compared: no difference",
+   "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
+   "Both goals we were not sure about are right as they were"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "shipwreck-isle",
   "title": "Scouting no longer freezes the day",
   "items": [
@@ -411,18 +423,6 @@
    "A salt token now takes the place of the printed goods: grain, tools, wine and brick",
    "The other side of the card display for partners is in, with a switch of its own",
    "On a big screen the market cards no longer cover each other"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "ochre-horizon",
-  "title": "Every card compared",
-  "items": [
-   "Two spaces of the North Sea map were swapped; now they are as printed",
-   "All other maps and the outpost tiles were compared: no difference",
-   "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
-   "Both goals we were not sure about are right as they were"
   ],
   "check": ""
  },
