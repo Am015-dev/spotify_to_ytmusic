@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "wildmark",
+  "title": "Three more far waymarks",
+  "items": [
+   "Tiles with two lands were drawn mirrored; now you see exactly what is scored",
+   "The 45 tiles of the big box are the printed ones, and the missing elk card is in",
+   "Eight waymark cards of our own are out",
+   "In pairs for peak and river, Wide land for the meadow",
+   "One fox card corrected to the printed points"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "wickdeep",
   "title": "All floor plans compared",
   "items": [
@@ -309,17 +322,6 @@
   "items": [
    "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
    "Boxes and cards: see every card and piece, box by box"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wildmark",
-  "title": "Lands drawn on the right side",
-  "items": [
-   "Tiles with two lands were drawn mirrored; now you see exactly what is scored",
-   "The 45 tiles of the big box are the printed ones, and the missing elk card is in",
-   "Eight waymark cards of our own are out"
   ],
   "check": ""
  },

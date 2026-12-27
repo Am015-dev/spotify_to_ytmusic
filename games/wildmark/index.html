@@ -1895,7 +1895,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   GXS.add({
     id: 'wm-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4, when: function () { return booted() && typeof BXP !== 'undefined'; },
     setup: function () { UI.sv = 'title'; showTitle(); BXP.open(); return wait(300); },
-    checks: [{ kind: 'fn', name: 'only the far cards that are not on record are missing', fn: function () { var m = BXP.missing().join(', '); return m === 'Far Waymarks 6 of 15 cards and tiles' || m || 'no gaps named'; } },
+    checks: [{ kind: 'fn', name: 'only the far cards that are not on record are missing', fn: function () { var m = BXP.missing().join(', '); return m === 'Far Waymarks 9 of 15 cards and tiles' || m || 'no gaps named'; } },
       { kind: 'tap', sel: '.bplist [data-bpsw="x2"]', name: 'leave one box out', state: function () { return !!UI.setup.x.duo; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
       { kind: 'tap', sel: '[data-bpbox="base"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards h3').length; }, expect: function (a, b) { var n = BXP.total('base'); return n === 162 && !!document.querySelector('.bpg [data-bpcard="sc:15"]') || n + ' counted'; } },
       { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }]
@@ -5181,7 +5181,7 @@ if (typeof module !== 'undefined') module.exports = WM;
       P: { title: 'Open Sky', rule: 'Free spaces beside your hawks: 3, 6, 9, 12, 16, 20, 25, 30 score 2, 4, 7, 10, 14, 18, 22, 27.' }, T: { title: 'Two in Sight', rule: 'Hawks that see both an elk and a fox in a straight line: 1 to 7 score 3, 6, 9, 13, 17, 22, 27. Only a hawk blocks the view.' } },
     fox: { b: { title: 'Fox Pairs Seen', rule: 'Each fox: 3, 5, 7 for 1, 2, 3 kinds of animal pairs next to it (not foxes).' }, c: { title: 'Fox Favourite', rule: 'Each fox: 1 point per animal of the most common kind next to it (not foxes).' }, d: { title: 'Fox Dens', rule: 'Each pair of foxes: 5, 7, 9, 11 for 1-4 kinds of animal pairs around it (not foxes).' },
       E: { title: 'In the Crowd', rule: 'Each fox: 4 with animals on all six sides, 2 with four or five.' }, F: { title: 'Two Friends', rule: 'Each fox with exactly two kinds of animals beside it scores 4 (foxes count).' }, G: { title: 'Many Lands', rule: 'Each fox: 1 for each land that touches its tile.' },
-      P: { title: 'One, Two, Three', rule: 'Each fox: 1 for a single animal beside it, 2 for a pair, 2 for three of a kind (not foxes).' } }
+      P: { title: 'One, Two, Three', rule: 'Each fox: 1 for a single animal beside it, 2 for a pair, 2 for three of a kind (not foxes). Four or more of a kind score nothing.' } }
   };
   // one shared card for all five animals: every connected group scores by size (f = family, i = the step between family and the normal cards)
   W.SHARED = { f: { title: 'Family Card', rule: 'Each group of the same animal scores 2, 5 or 9 for 1, 2 or 3+.', pts: [0, 2, 5, 9] }, i: { title: 'Middle Card', rule: 'Each group of the same animal scores 5, 8 or 12 for 2, 3 or 4+.', pts: [0, 0, 5, 8, 12] } };
@@ -5278,7 +5278,7 @@ if (typeof module !== 'undefined') module.exports = WM;
       best.slice(0, 4).forEach(function (p) { lit.push(p[0], p[1]); });
       return T([0, 5, 12, 20, 29], best.length);
     },
-    foxP: function (env, lit) { var v = 0; cells(env, 'fox').forEach(function (c) { var o = {}, h = {}; around(env, [c]).forEach(function (y) { if (env[y].tok !== 'fox') o[env[y].tok] = (o[env[y].tok] || 0) + 1; }); for (var a in o) h[Math.min(3, o[a])] = 1; var p = (h[1] ? 1 : 0) + (h[2] ? 2 : 0) + (h[3] ? 2 : 0); if (p) { v += p; lit.push(c); } }); return v; }
+    foxP: function (env, lit) { var v = 0; cells(env, 'fox').forEach(function (c) { var o = {}, h = {}; around(env, [c]).forEach(function (y) { if (env[y].tok !== 'fox') o[env[y].tok] = (o[env[y].tok] || 0) + 1; }); for (var a in o) h[o[a]] = 1; var p = (h[1] ? 1 : 0) + (h[2] ? 2 : 0) + (h[3] ? 2 : 0); if (p) { v += p; lit.push(c); } }); return v; }
   };
   W.foxLands = function (env, c) { var o = {}; nb(c).forEach(function (y, d) { if (env[y]) o[W.edgeT(env[y], (d + 3) % 6)] = 1; }); return Object.keys(o).length; };
   var T = function (tab, i) { return tab[Math.max(0, Math.min(i, tab.length - 1))]; };
@@ -5471,7 +5471,8 @@ if (typeof module !== 'undefined') module.exports = WM;
   // the animals of cards A, B, C (one each) and D (two)
   var ANI = { peak: ['hawk', 'bear', 'elk', 'fox salmon'], forest: ['bear', 'elk', 'fox', 'salmon hawk'], meadow: ['elk', 'fox', 'salmon', 'bear hawk'], marsh: ['fox', 'salmon', 'hawk', 'bear elk'], river: ['salmon', 'hawk', 'bear', 'elk fox'] };
   W.WAYS = 'ABCDEFGHIJKL'.split('');
-  W.wayOffered = function (t, c) { return (c !== 'P2' && c !== 'P3') || t === 'forest'; };   // the printed text of P2 and P3 is on record for the forest only
+  var ON = { P2: ['peak', 'forest', 'river'], P3: ['forest', 'meadow'] };   // the lands whose printed P2 and P3 card has been seen
+  W.wayOffered = function (t, c) { return !ON[c] || ON[c].indexOf(t) >= 0; };
   W.WAY_PIECE = { peak: 'Lone rock', forest: 'Old giant', meadow: 'Golden tuft', marsh: 'Reed island', river: 'Great fall' };
   var pl = { bear: 'bears', elk: 'elk', salmon: 'salmon', hawk: 'hawks', fox: 'foxes' };
   W.wayInfo = function (t, c) {   // {title, rule} of a card
@@ -7003,7 +7004,7 @@ function rulePagesX(own) {
     x.cards && { id: 'x-cards', title: 'Extra: New animal cards', size: [56, 56], blocks: [['line', 'Three more cards for every animal join the draw.']].concat(WM.ANI.reduce(function (o, a) { return o.concat(['E', 'F', 'G'].map(function (c) { return card(a, c); })); }, []), [['note', 'For Two Friends the card says 4 points and the printed rules 3. We use the card.']]) },
     x.way && { id: 'x-way', title: 'Extra: Waymarks', size: [56, 56], blocks: [['heading', 'Before the first turn'], ['line', 'Each player adds one more keystone. The last player chooses first.'], ['line', 'For each land as many cards lie open as players. Alone it is two.'], ['heading', 'In your turn'], ['row', way('forest'), 'Set a waymark', 'Your new tile makes an area of <b>5 or more</b>: you may set that land\'s waymark on this tile and take one card.'],
       ['row', way('river'), 'One for each land', 'You can have five.'], ['line', 'That tile takes no animal and brings no acorn. The animal of this turn may go on another tile.'], ['heading', 'At the end'], ['line', 'The cards score. Two of them make your land bigger, also for the [[bonus|bonus]].'], ['note', 'Eight of the 60 cards could not be seen anywhere. Their animals follow the pattern of the others.']] },
-    x.way && { id: 'x-waycards', title: 'The waymark cards', size: [40, 40], blocks: [['line', 'Every land has these twelve. Here are the ones for forest.']].concat(WM.WAYS.map(function (c) { var i = WM.wayInfo('forest', c); return ['row', way('forest'), i.title, i.rule]; }), !x.far ? [] : [['heading', 'Far Waymarks'], ['line', 'This extra adds three more for forest and one for peak, marsh and river. These are the forest ones:']].concat(['P1', 'P2', 'P3'].map(function (c) { var i = WM.wayInfo('forest', c); return ['row', way('forest'), i.title, i.rule]; }), ['peak', 'marsh', 'river'].map(function (t) { var i = WM.wayInfo(t, 'P1'); return ['row', way(t), i.title, i.rule]; }), [['note', 'Not in the game yet: In pairs and Wide land for peak, meadow, marsh and river, and one meadow card.']])) },
+    x.way && { id: 'x-waycards', title: 'The waymark cards', size: [40, 40], blocks: [['line', 'Every land has these twelve. Here are the ones for forest.']].concat(WM.WAYS.map(function (c) { var i = WM.wayInfo('forest', c); return ['row', way('forest'), i.title, i.rule]; }), !x.far ? [] : [['heading', 'Far Waymarks'], ['line', 'This extra adds three more for forest, two for peak and river, and one for meadow and marsh. These are the forest ones:']].concat(['P1', 'P2', 'P3'].map(function (c) { var i = WM.wayInfo('forest', c); return ['row', way('forest'), i.title, i.rule]; }), ['peak', 'marsh', 'river'].map(function (t) { var i = WM.wayInfo(t, 'P1'); return ['row', way(t), i.title, i.rule]; }), [['note', 'Peak and river also have In pairs, meadow has Wide land. Not in the game yet: In pairs for meadow and marsh, Wide land for peak, marsh and river, and one more meadow card.']])) },
     x.quick && { id: 'x-quick', title: 'Extra: Quick rules', blocks: [['step', 'You start with <b>five open pairs</b> of your own, one with each animal.'], ['step', 'The game has 15 turns.'], ['step', 'After each of your turns you may lay <b>one</b> of these pairs. Not after your last turn.'], ['step', 'An acorn swaps two animals of your own row.']] }].filter(Boolean);
 }
 document.addEventListener('click', function (e) {
@@ -8210,7 +8211,7 @@ const BXP = (() => {
     box('x1', 'Rare Visitors', 'One more card for every animal.', ['promo'], 5, { p: 'The printed rule sheet is not public; the rules book has our own page. These cards join only a drawn set of cards.' }),
     box('x2', 'Two Strangers', 'One more card for bear and hawk.', ['duo'], 2, { p: 'The box also has a rule card; its text is in the rules book. These cards join only a drawn set of cards.' }),
     box('x3', 'Waymarks', '45 more tiles, waymarks, harder cards and far scenarios.', ['tiles', 'cards', 'way'], 165, { off: ['far'], p: 'The 20 far scenarios and 20 goals follow the rule book.' }),
-    box('x4', 'Far Waymarks', 'More waymark cards. Needs Waymarks.', ['far'], 15, { print: 'Not in the game yet: the cards In pairs and Wide land for peak, meadow, marsh and river (8 cards), and one meadow card. Their printed text is not on record.' })];
+    box('x4', 'Far Waymarks', 'More waymark cards. Needs Waymarks.', ['far'], 15, { print: 'Not in the game yet: In pairs for meadow and marsh, Wide land for peak, marsh and river, and one more meadow card (6 cards). Their printed text is not on record.' })];
   const cfg = () => { const c = UI.setup || (UI.setup = Object.assign({ opp: 1, ai: 'gentle', humans: 1, cards: 'mix', scen: scenNext(), lim: 0, x: {} }, UI.prefs.setup || {})); xStart(c); c.x = c.x || {}; return c; };
   const title = () => !$('#start').hidden;
   return GXBOX({ boxes: B, card, open: '[data-bx-open]', tilesL: 'Tiles', get: k => !!cfg().x[k], put: (k, v) => { const x = cfg().x; x[k] = v ? 1 : 0; if (k === 'far' && v) x.way = x.tiles = 1; if (k === 'tiles' && !v) x.way = 0; },
@@ -8264,7 +8265,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'e7e566ede465542e288a78215f1906f3', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'a661928a8f7aa4aa5dc6b0004b15886c', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
