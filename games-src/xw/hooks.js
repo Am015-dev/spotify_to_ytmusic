@@ -3,8 +3,14 @@ const HK={};
 // the width of the mat follows the battle; huge ships move after everybody else (the rest of an epic battle is in huge.js)
 // a mission may bring its own table, size [feet along the player edges, feet between them]: the longer side always lies from left to right
 const FEET={3:MAT,4:1219,5:1524,6:2*MAT},bigShips=()=>!!G&&(G.epic||!!(MX()&&MX().huge)),msTurn=()=>{const M=MX();return !!(M&&M.size&&M.size[1]>3)};
-function syncMat(){const M=MX();MATX=G&&G.epic?2*MAT:M&&M.size?FEET[Math.max(...M.size)]:MAT;if(bigShips())for(const s of G.ships)if(s.huge&&!s.aft&&!s.body)showBody(s)}
+function syncMat(){const M=MX();MATX=G&&G.epic?2*MAT:M&&M.tables?2*MAT+SEAMW:M&&M.size?FEET[Math.max(...M.size)]:MAT;SEAM=M&&M.tables?[MAT,MAT+SEAMW]:null;if(bigShips())for(const s of G.ships)if(s.huge&&!s.aft&&!s.body)showBody(s)}
 const hugeLast=l=>bigShips()?l.filter(s=>!s.huge).concat(l.filter(s=>s.huge&&!s.aft)):l;
+// ---- the sides of a battle: two, or three in a mission that asks for it (MSN[k].facs has three entries). G.ord = the order of play of three sides
+const SIDES=()=>G.fac.map((f,k)=>k),iRank=s=>G.ord?G.ord.indexOf(s.side):s.side===G.init?0:1;
+// "the opponent" of a side when a rule needs one player: with three sides the next one in the order of play that still flies
+function rivalOf(k){if(G.fac.length<3)return 1-k;const i=G.ord.indexOf(k),l=[1,2].map(n=>G.ord[(i+n)%3]);return l.find(o=>G.ships.some(s=>s.side===o&&s.alive))??l[0]}
+// the faction of a pilot, and of a ship: a mission with mix:1 puts ships of several factions under one command
+const facP=p=>{const P=PILOTS[p],f=P.fac!=null?P.fac:SHIPS[P.ship].fac;return f!=null?f:P.ship==='lancer'?0:1},facOf=s=>MX()&&MX().mix?facP(s.pilot):G.fac[s.side];
 function on(name,fn){(HK[name]=HK[name]||[]).push(fn)}
 function hkSum(name,...a){let t=0;for(const f of HK[name]||[])t+=f(...a)||0;return t}
 function hkAny(name,...a){for(const f of HK[name]||[])if(f(...a))return true;return false}

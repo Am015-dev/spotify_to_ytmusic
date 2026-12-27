@@ -12,7 +12,7 @@ function drawGhost() { try { markLanding(); } catch (e) { }
   if (FAB) FAB.ghost(g); q.appendChild(g); sewBtn();
   // W470: legal squares glow (every square some legal spot of this turn of the patch would cover)
   var bd = G.board[viewSeat()], lg = {}; for (var yy = 0; yy + b[1] <= 9; yy++) for (var xx = 0; xx + b[0] <= 9; xx++) if (swFits(bd, c, xx, yy)) c.forEach(function (q2) { lg[(yy + q2[1]) * 9 + xx + q2[0]] = 1; });
-  Array.prototype.forEach.call(q.querySelectorAll('.qc'), function (e, i) { e.classList.toggle('lg', !!lg[i]); });
+  Array.prototype.forEach.call(q.querySelectorAll('.qc'), function (e, i) { e.classList.toggle('lg', !!lg[i]); }); if (window.QUILT3D) QUILT3D.touch();
 }
 function sewBtn() { // Sew it on stands at the patch, only while it fits there: under it, or above it near the lower edge
   var q = $('#quilt'), old = $('[data-a=sew]'), c = curCells(); if (old) old.remove(); if (!q || !c || G.over || G.pend || !ghostOk()) return; var b = bbox(c), cs = UI.cs, e = h('button.btn.go', { type: 'button', 'data-a': 'sew' }, 'Sew it on'); q.appendChild(e);
@@ -35,7 +35,7 @@ function rotate() { if (!t2Allow('rot') || !tutAct({ what: 'rot' })) return; xfo
 function onGhost(ev) { var c = cellAt(ev), cc = curCells(); return !!c && !!cc && cc.some(function (q) { return q[0] + UI.gx === c[0] && q[1] + UI.gy === c[1]; }); }
 function flip() { if (!t2Allow('flip') || !tutAct({ what: 'flip' })) return; xform(function (q) { return [-q[0], q[1]]; }); snapNear(true); drawGhost(); renderDockLight(); }
 function placeLine(ok) { return ok ? 'It fits here. Sew it on, or try another place' : 'No room here: drag, rotate or flip it'; }
-function renderDockLight() { var ok = ghostOk(), pr = $('#prompt'); sewBtn(); if (UI.sel >= 0 && pr && !UI.coach && !UI.hints && !T2) pr.textContent = placeLine(ok); }
+function renderDockLight() { var ok = ghostOk(), pr = $('#prompt'); sewBtn(); if (UI.sel >= 0 && pr && !UI.coach && !UI.hints && !T2) pr.textContent = placeLine(ok); if (window.QUILT3D) QUILT3D.touch(); }
 function showSpot() { var p = curPatch(); if (!p || T2) return; var b = bestPlacement(p.id, viewSeat()); UI.o = b[0]; UI.gx = b[1]; UI.gy = b[2]; sfx('pick'); render(); }   // hint, on request only
 function snapNear(soft) { // a near miss slides one square into place; the patch never turns or travels by itself
   var s = viewSeat(), p = curPatch(); if (!p) return false; if (soft && T2) return ghostOk(); /* tutorial: the player drags it in */ if (ghostOk()) return true; var best = null, bd = 1e9;
@@ -44,7 +44,7 @@ function snapNear(soft) { // a near miss slides one square into place; the patch
   if (best && bd <= 1) { UI.o = best[0]; UI.gx = best[1]; UI.gy = best[2]; return true; } return false;
 }
 // pointer: press/drag anywhere on the quilt moves the patch; lift snaps it to the nearest square that fits
-function cellAt(ev) { var q = $('#quilt'); if (!q) return null; var r = q.getBoundingClientRect(), cs = UI.cs, x = ev.clientX - r.left - q.clientLeft, y = ev.clientY - r.top - q.clientTop; return [Math.floor(x / cs), Math.floor(y / cs)]; }
+function cellAt(ev) { var q = $('#quilt'); if (!q) return null; if (window.QUILT3D && QUILT3D.on) return QUILT3D.cellAt(ev); var r = q.getBoundingClientRect(), cs = UI.cs, x = ev.clientX - r.left - q.clientLeft, y = ev.clientY - r.top - q.clientTop; return [Math.floor(x / cs), Math.floor(y / cs)]; }
 var DR = { on: false, moved: false };
 function bindQuilt() {
   var bd = $('#bd'); if (bd._b) return; bd._b = 1;

@@ -1901,10 +1901,10 @@
     {
      "what": "Solo rival cards",
      "published": 10,
-     "ours": 0,
+     "ours": 4,
      "state": "part",
      "source": "BOOK",
-     "note": "the rival plays with its base cards here; the 10 cards of this box could not be read",
+     "note": "4 of the 10 were seen: equal to our base cards. The other 6 are only inferred to be equal. The rival plays with the base cards",
      "pic": {
       "kind": "none"
      }
@@ -1912,10 +1912,10 @@
     {
      "what": "Solo-only pair-mode card",
      "published": 1,
-     "ours": 0,
-     "state": "part",
-     "source": "BOOK",
-     "note": "the token search order follows the book, the drawn habitat and kind are thrown by the page (B144)",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "in the deck on the pair map, all four rounds as printed (tests/solo-printed.js)",
      "pic": {
       "kind": "none"
      }
@@ -1946,8 +1946,8 @@
      "published": 2,
      "ours": 0,
      "state": "ours",
-     "source": "BOOK",
-     "note": "kept by the page",
+     "source": "PHOTO",
+     "note": "kept by the page; the map card chooses corner, kind and habitat as printed in all four rounds (tests/solo-printed.js)",
      "pic": {
       "kind": "none"
      }
@@ -2422,7 +2422,7 @@
      "ours": 5,
      "state": "in",
      "source": "PHOTO",
-     "note": "the fifth tile (odd and even printed points) read in a workshop mod on 27 Dec; not used against the solo rival, his count is not known",
+     "note": "the fifth tile (odd and even printed points) read in a workshop mod on 27 Dec; against the solo rival the goals of this box come only in rounds 1 and 3, its counts for rounds 2 and 4 are not known",
      "pic": {
       "kind": "none"
      }
@@ -2442,9 +2442,9 @@
      "what": "Solo hummingbird cards",
      "published": 12,
      "ours": 12,
-     "state": "ours",
-     "source": "LIST",
-     "note": "12 cards of our own that do the same work: the printed ones could not be read (B176)",
+     "state": "in",
+     "source": "PHOTO",
+     "note": "all 12 as printed, by level and round (tests/solo-printed.js)",
      "pic": {
       "kind": "none"
      }
@@ -2485,9 +2485,9 @@
      "what": "Solo scoring cards",
      "published": 2,
      "ours": 0,
-     "state": "ours",
-     "source": "LIST",
-     "note": "kept by the page",
+     "state": "part",
+     "source": "PHOTO",
+     "note": "counts of rounds 1 and 3 as printed (tests/solo-printed.js); rounds 2 and 4 are not known, so these goals are not drawn there in solo",
      "pic": {
       "kind": "none"
      }
