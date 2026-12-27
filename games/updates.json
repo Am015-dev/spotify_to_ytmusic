@@ -1,6 +1,18 @@
 [
  {
   "date": "2026-12-27",
+  "game": "vale-of-banners",
+  "title": "Learn it in four stages",
+  "items": [
+   "All estates, road spaces, solo estates and steward cards are the printed ones now",
+   "Nothing made up is left, and no box is missing",
+   "The first game now teaches the rules in four visible stages, on the real board.",
+   "Each stage has one goal and ends with what you scored and why."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "sunglaze",
   "title": "A 3D table on the laptop",
   "items": [
@@ -435,16 +447,6 @@
    "A battle with three sides and the trade route campaign are in.",
    "The ship cards no longer cover the Fly button on the phone.",
    "Every campaign starts, and the board no longer turns black."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "vale-of-banners",
-  "title": "Every box as printed",
-  "items": [
-   "All estates, road spaces, solo estates and steward cards are the printed ones now",
-   "Nothing made up is left, and no box is missing"
   ],
   "check": ""
  },
