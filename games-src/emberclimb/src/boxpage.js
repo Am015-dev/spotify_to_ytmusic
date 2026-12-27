@@ -37,11 +37,6 @@
         { k: 'hr', l: 'Starting relics', extra: 1, note: 'Printed on the four hero boards, not on cards.', ids: rel(function (r) { return r.rar === 's'; }) });
     };
     var foil = function () { return Object.keys(XT.FOIL).map(function (id) { return 'F:' + id; }); };
-    var newGroups = function () {
-      return XT.HEROES.map(function (k) { return { k: k, l: HEROES[k], ids: deck(k, 'x2', 0) }; }).concat(
-        { k: 'bo', l: 'Bosses', ids: flat([1, 2, 3, 4].map(function (a) { return XT.BOSS[a].map(function (id) { return 'B:' + id + ':0'; }); })) },
-        { k: 'hr', l: 'Starting relics', extra: 1, note: 'One for each new hero.', ids: XT.HEROES.map(function (k) { return 'r:' + D.H[k].relic; }) });
-    };
     // the words of a foe: its moves in order, then what is special about it
     function moves(id, def, i0) {
       var say = function (st) { return intentParts({ id: id, i: 0, st: {}, intent: Object.assign({ tg: 0 }, st, { die: 0 }) }).map(function (p) { return p.t; }).join(', ') + (st.g ? ' (only once)' : ''); };
@@ -89,10 +84,9 @@
         p: 'Not in the game yet: the special die (what it does could not be found). Also left out: the 10 printed blank cards, spares a screen does not need.' },
       { b: 'x1l', n: 'Crowdfunding extras: shiny pieces', d: 'Look only: foil cards, metal coins, clear keys, mats.', k: ['x1l'], book: 28, groups: function () { return [{ k: 'fo', l: 'Foil cards', note: 'Which cards shine is not public: ours are the first seven rares of each hero.', ids: foil() }]; },
         p: 'Also in this box: three clear keys, the merchant mat, four hero mats, the deck mat and merchant bag, and metal coins (how many is not public).' },
-      { b: 'x2', n: 'The second box: fallen bosses', d: '4 more heroes, new bosses and one more climb.', k: ['x2'], book: 0, groups: newGroups,
-        p: 'What these cards do is not public, so all of them are our own. New relics, potions, events, blessings, encounters, elites and maps are not public and are missing. The 92 clear tokens of the deluxe box are look only and not built.' }
+      { b: 'x2', n: 'The second box: fallen bosses', d: 'Not in the game yet.', k: null, book: 0, say: 'Not in the game yet', inL: 'not in yet', inT: 'its printed cards are not known', groups: function () { return []; },
+        p: 'Not in the game yet: its 4 heroes, its bosses and its climb.' }
     ];
-    B[3].say = newGroups().reduce(function (n, g) { return n + (g.extra ? 0 : g.ids.length); }, 0) + ' cards of our own, printed number not public';
     var get = function (k) { return !!ext()[k]; };
     var box = GXBOX({ boxes: B, card: card, what: 'cards', get: get, put: function (k, v) { var o = {}; o[k] = v ? 1 : 0; store('ec-extras1', Object.assign(ext(), o)); }, save: function () { },
       title: function () { return UI.mode === 'title' || !G(); }, render: function () { render(); }, play: function () { UI.sub = 'quick'; render(); } });

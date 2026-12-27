@@ -135,7 +135,7 @@
    "intro": [
     {
      "who": "guide",
-     "text": "Garrick takes the Mire Road. Beat the Iron Warden at the end of a short climb."
+     "text": "Garrick takes the Mire Road. Beat the Ashen Wraith at the end of a short climb."
     },
     {
      "who": "guide",
@@ -145,15 +145,15 @@
    "outro": [
     {
      "who": "guide",
-     "text": "The warden falls. Take a moment, then climb again."
+     "text": "The wraith falls. Take a moment, then climb again."
     }
    ],
    "hints": true,
    "opponent": {
-    "name": "Iron Warden",
+    "name": "Ashen Wraith",
     "emoji": "",
     "cast": "guide",
-    "personality": "A guardian of the tower.",
+    "personality": "A spirit that burns what you hold.",
     "aiLevel": "easy",
     "aiStyle": "intents"
    },
@@ -162,15 +162,15 @@
      "w"
     ],
     "floors": 2,
-    "boss": "warden-captain",
+    "boss": "ashen-wraith",
     "relic": "iron-bangle",
-    "hpPct": 100
+    "hpPct": 40
    },
    "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Reach the top and defeat the Iron Warden with Garrick."
+    "text": "Reach the top and defeat the Ashen Wraith with Garrick."
    },
    "stars": [
     {

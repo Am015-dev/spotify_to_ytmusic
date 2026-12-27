@@ -9,7 +9,7 @@ const SIZES = (process.argv[2] || '402x874,1366x768').split(',').map(s => s.spli
 const PROOF = path.join(__dirname, '..', 'proof'); fs.mkdirSync(PROOF, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms)); const probs = [];
 const SOLVE = { strike: ['w-strike', 'w-strike', 'w-strike'], block: ['w-defend', 'END'], intent: ['w-defend', 'w-defend', 'w-defend', 'END'], vuln: ['w-hammer', 'w-strike'],
-  weak: ['w-roar', 'END'], poison: ['POT', 'END'], strength: ['w-kindle', 'w-strike', 'w-strike'], sweep: ['w-cleave'], camp: ['REST'], game: ['PLAY'] };
+  weak: ['w-roar', 'END'], poison: ['s-toxic-vial', 's-toxic-vial', 's-toxic-vial', 'END'], strength: ['w-kindle', 'w-strike', 'w-strike'], sweep: ['w-cleave'], camp: ['REST'], game: ['PLAY'] };
 async function run(b, W, H) {
   const tag = W + 'x' + H, phone = W < 600, note = m => probs.push(tag + ': ' + m), shots = [];
   const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, isMobile: phone, hasTouch: true });

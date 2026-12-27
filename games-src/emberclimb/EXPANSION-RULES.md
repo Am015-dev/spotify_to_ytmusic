@@ -9,8 +9,8 @@ When the real texts are published, `src/extras.js` is the one file to change.
 |---|---|---|
 | `x1` The claw pack | on | 8 claw cards (die: not in the game) |
 | `x1l` Shiny pieces | on | look only: 28 foil cards, 3 clear keys, mats, bag, metal coins |
-| `x2` Fallen bosses | on | 4 more heroes to choose from |
-| `x2b` The Giver's climb | offered beside the other climbs, never forced | new bosses, another goal |
+| `x2` Fallen bosses | not offered | printed cards not known; only tests run it (XT.test) |
+| `x2b` The Giver's climb | not offered | as above |
 
 First game, lessons and the story: base box only. A climb without extras is move for move the climb of the base box (test X1).
 
@@ -46,7 +46,7 @@ First game, lessons and the story: base box only. A climb without extras is move
 Not built, not public: new relics, potions, events, encounters and maps of the box (no number, no text).
 
 ## Together
-x1 and x2 touch nothing in common: the claw pack only changes the Automaton's deck. All mixes of the switches are allowed.
+x1 and x2 touch nothing in common: the claw pack only changes the Automaton's deck. x2 is not offered in play.
 
 ## Journey (not changed; where an extra could come in later)
 The claw pack at the first stop with the Automaton; a fallen boss as a guest hero after the player has beaten that boss; the Giver's climb after the last stop.

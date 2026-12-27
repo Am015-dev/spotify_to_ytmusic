@@ -1,7 +1,7 @@
   // Part of engine.js (same closure, put in by build.py at /*PART:engine-setup.js*/): a new climb, the reward piles, the act maps.
   // ---------- setup
   function newGame(opt) {
-    opt = opt || {}; var xt = opt.extras && Object.keys(opt.extras).some(function (k) { return opt.extras[k]; }) ? Object.assign({}, opt.extras) : null, ks = (opt.heroes || []).filter(function (k) { return D.H[k] && (!D.H[k].box || (xt && xt[D.H[k].box])); }).slice(0, 4); if (!ks.length) ks = ['w']; var one = ks.length === 1;
+    opt = opt || {}; var ex = Object.assign({}, opt.extras); if (!XT.test) delete ex.x2; var xt = Object.keys(ex).some(function (k) { return ex[k]; }) ? ex : null, ks = (opt.heroes || []).filter(function (k) { return D.H[k] && (!D.H[k].box || (xt && xt[D.H[k].box])); }).slice(0, 4); if (!ks.length) ks = ['w']; var one = ks.length === 1;
     G = { v: 3, seed: opt.seed == null ? (Math.random() * 1e9) | 0 : opt.seed, uid: 0, q: [], msg: '', hs: [], gold: one ? 2 : 0, relics: [], pots: [], scr: 'map', b: null, rw: null, shop: null, evn: null, rest: null, td: [], at: -1, map: [], floor: 0, fights: 0, keys: {}, ch: {} }; if (xt) G.xt = xt;
     G.rs = G.seed | 0; G.asc = Math.max(0, Math.min(13, opt.asc | 0)); G.pslots = (G.asc >= 4 ? 2 : 3) * ks.length;
     G.rk = []; G.bk = []; G.pk = []; G.cd = []; G.ed = {}; G.enc = {}; G.rd = {}; G.rr = {};

@@ -194,10 +194,11 @@
   f('gift-giver', 4, 'The Giver', 60, [A({ g: 1, weak: 1, vuln: 1, add: ['dazed', 2] }), A({ atk: 5 }), A({ atk: 2, hits: 3 }), { str: 1 }], { heal0: { hp: 50, late: 1, say: 'wants its gifts back' }, pat2: [A({ atk: 5, add: BU }), A({ atk: 3, hits: 3 }), { str: 2, heal: 5 }], A: [{ min: 11, hp: 66, h0: 56 }] }, 'huge gentle face behind a curtain of ribbons');
 
   EC.XT = {
+    test: 0,   // x2 (the second box) is not offered: its printed cards are not known. Only the tests set this, to keep its old rules checked; a saved x2 climb still opens
     DIE: [0, 1, 1, 2, 2, 3], GEARS: 8, FLAMES: 6, BURST: 4, FOIL: FOIL, HEROES: ['o', 'g', 'f', 'h'],
     BOSS: { 1: ['shade-blade', 'shade-knife'], 2: ['shade-cog', 'shade-still'], 3: ['gift-herald', 'bell-keeper'], 4: ['gift-giver'] },
     // the switches of the set-up, in order: id, name, one line
-    LIST: [['x1', 'The claw pack', '8 claw cards for the Automaton. Each claw you play hits harder.'], ['x2', 'Fallen bosses', '4 more heroes: Ooze King, Sentinel, Wraith and Gunner.'], ['x1l', 'Shiny pieces', 'Look only: foil cards, metal coins, clear keys, mats.']],
+    LIST: [['x1', 'The claw pack', '8 claw cards for the Automaton. Each claw you play hits harder.'], ['x1l', 'Shiny pieces', 'Look only: foil cards, metal coins, clear keys, mats.']],
     // figures on the table that stand in until media/exp-<box>-<name>.webp is there
     FIG: { o: 'mire-behemoth', g: 'brass-titan', f: 'ashen-wraith', h: 'road-thief', 'shade-blade': 'w', 'shade-knife': 's', 'shade-cog': 'a', 'shade-still': 'm', 'gift-herald': 'soul-keeper', 'bell-keeper': 'tomb-king', 'gift-giver': 'feather-god',
       'relic-mud-crown': 'relic-gold-tooth', 'relic-winding-key': 'relic-dark-key', 'relic-pale-wick': 'relic-candle-stub', 'relic-bent-sight': 'relic-gold-lens', gear: 'relic-clockwork-sky', flame: 'fire' }

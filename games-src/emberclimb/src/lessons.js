@@ -37,14 +37,14 @@
   function stage(sp) {
     try { var sk = document.querySelector('[data-gxt-skip]'); if (sk) sk.click(); GX.close(); if (window.GXC) GXC.close(); } catch (e) { }
     window.EC_NOSAVE = 1; UI.camp = null; UI.ov = null; UI.sel = -1; calm(); try { UI.coach.on = false; UI.coach.q = []; UI.say(''); } catch (e) { }
-    E.newGame({ heroes: ['w'], seed: sp.seed || 7, floors: 6, hpPct: 100 }); noDie();
+    var hk = sp.hero || 'w'; E.newGame({ heroes: [hk], seed: sp.seed || 7, floors: 6, hpPct: 100 }); noDie();
     E.performMove({ t: 'go', n: 0 });
     var g = G(), e0 = (E.debug.foes(['ooze-drop']), g.b.en[0]), mk = E.mk, h = g.hs[0];
     g.b.en = (sp.foes || []).map(function (f, i) {
       var e = JSON.parse(JSON.stringify(e0)); e.id = f.id || 'ooze-drop'; e.hp = e.mhp = f.hp; e.blk = f.blk || 0; e.st = {}; e.i = 0; e.dead = 0; e.row = 0;
       e.intent = { atk: f.atk == null ? 1 : f.atk, tg: 0 }; return e; });
     h.hand = sp.hand.map(function (id) { return mk(id.replace('+', ''), /\+$/.test(id)); }); h.en = 3; h.blk = 0; h.hp = h.mhp;
-    h.draw = ['w-strike', 'w-defend', 'w-strike', 'w-defend', 'w-strike', 'w-defend'].map(function (id) { return mk(id); }); h.disc = [];
+    h.draw = ['strike', 'defend', 'strike', 'defend', 'strike', 'defend'].map(function (id) { return mk(hk + '-' + id); }); h.disc = [];
     g.pots = (sp.pots || []).slice(); L.n = 0; L.on = true; L.hp0 = h.hp; UI.mode = 'game'; UI.render();
   }
   var one = function (hp, atk, blk) { return [{ id: 'ooze-drop', hp: hp, atk: atk, blk: blk }]; };
@@ -87,12 +87,12 @@
       fail: function () { return round2() && lost() > 0 ? 'It hit for ' + lost() + '. Weak makes a foe hit 1 less: Intimidating Roar gives it Weak 2.' : false; },
       hints: ['Nothing here blocks. What else can blunt an attack?', { say: 'Play Intimidating Roar (cost 1), then End turn.', target: thenEnd(1, cardEl('w-roar')) }],
       debrief: 'Weak took 1 off a bite of 1. Roar is exhausted: gone for this fight.' },
-    { id: 'poison', title: 'Poison', rule: 'Poison hurts at the end of your turn, ignores Block and never wears off.', par: 1,
-      goal: 'Drink the Venom Vial, then End turn.',
-      setup: function () { stage({ foes: one(3, 1, 10), hand: ['w-strike', 'w-strike', 'w-defend', 'w-strike', 'w-defend'], pots: ['venom-vial'] }); },
+    { id: 'poison', title: 'Poison', rule: 'Poison hurts at the end of your turn, ignores Block and never wears off.', par: 3,
+      goal: 'Play 3 Toxic Vials, then End turn.',
+      setup: function () { stage({ hero: 's', foes: one(3, 1, 10), hand: ['s-toxic-vial', 's-toxic-vial', 's-toxic-vial', 's-strike', 's-defend'] }); },
       success: function () { return !alive().length; },
-      fail: function () { return alive().length && ended() ? 'It lives: 10 Block shrugs off Strikes. Poison ignores Block: drink the Venom Vial, then End turn.' : false; },
-      hints: ['Its Block is huge. Is there something Block cannot stop?', { say: 'Drink the Venom Vial (potion bar), then End turn.', target: thenEnd(1, function () { return $('.pots .pot.full'); }) }],
+      fail: function () { return alive().length && ended() ? 'It lives: 10 Block shrugs off Strikes. Poison ignores Block: play all 3 Toxic Vials, then End turn.' : false; },
+      hints: ['Its Block is huge. Is there something Block cannot stop?', { say: 'Play the 3 Toxic Vials (cost 1 each), then End turn.', target: thenEnd(3, cardEl('s-toxic-vial')) }],
       debrief: 'Poison 3 ignores Block: 3 HP gone at turn end.' },
     { id: 'strength', title: 'Strength', rule: 'Strength adds damage to every hit, and a Power card lasts the whole fight.', par: 3,
       goal: 'Play Kindle+, then 2 Cinder Strikes: beat the Ooze Drop.',

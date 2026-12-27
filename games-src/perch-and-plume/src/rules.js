@@ -102,6 +102,7 @@ const PAGES=[
   ['line','95 birds, 5 bonus cards, 8 round goals, new dice and new mats.'],
   ['row',rbFood('nectar'),'Nectar','Pays for any 1 food. You start with 1. All you still have is lost when a round ends.'],
   ['row',rbCube,'Spent nectar','Lies by the row it paid in. At the end, for each row: most spent 5 points, second 2.'],
+  ['line','Solo: the Flock starts with 3, 4 or 5 spent nectar in each row (easy, normal, hard). When a round ends, two of its cards are turned: a goal cube adds 1 to the row beside it, a crossed cube takes 1 away.'],
   ['row',()=>kindIcon('yellow'),'Yellow: at the end of the game','Works once, after round 4.'],
   ['line','Birds that cannot fly have no wings to measure: they fit where a power asks for any wing size.']]},
  {id:'x2mats',on:()=>boxOn('x2')||boxOn('mats'),title:'The new mats',blocks:[

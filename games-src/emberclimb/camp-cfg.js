@@ -1,7 +1,7 @@
 // Story chapter run options (shared by the game and the balance check): node camp-cfg.js [runs=100]
 const CH = [
   {"heroes": ["w"], "floors": 1, "boss": "gnawer", "hpPct": 100},
-  {"heroes": ["w"], "floors": 2, "boss": "warden-captain", "relic": "iron-bangle", "hpPct": 100},
+  {"heroes": ["w"], "floors": 2, "boss": "ashen-wraith", "relic": "iron-bangle", "hpPct": 40},
   {"heroes": ["s"], "floors": 3, "boss": "mire-behemoth", "relic": "bag-of-marbles", "hpPct": 50, "gentle": 1},
   {"heroes": ["a"], "floors": 4, "boss": "skyclaw", "relic": "candle-stub", "startAct": 2, "hpPct": 53},
   {"heroes": ["m"], "floors": 5, "boss": "sleeper-statue", "relic": "lantern", "hpPct": 86, "startAct": 2},

@@ -169,9 +169,9 @@
      "what": "Solo rival action cards (plus 1 expert card)",
      "published": 11,
      "ours": 11,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "11 cards like the published ones in kind and number; which action stands in which round is ours, the faces are not public as text"
+     "state": "in",
+     "source": "photo",
+     "note": "every round section of the 11 cards as the printed cards show it (logic-test.js PHOTO)"
     },
     {
      "what": "Solo rival summary and goal-count cards",
@@ -847,7 +847,7 @@
      "ours": 2,
      "state": "part",
      "source": "BOOK",
-     "note": "the 2 solo-only bonus cards are in (B38); the 2 action cards of this box could not be read",
+     "note": "the 2 solo-only bonus cards are in (B38); not in the game yet: the 2 action cards of this box, not found",
      "pic": {
       "kind": "none"
      }
@@ -856,9 +856,9 @@
      "what": "Solo goal-count cards",
      "published": 2,
      "ours": 2,
-     "state": "part",
-     "source": "BOOK",
-     "note": "the counts of round 1 are the published ones (B39); the later rounds follow the same steps as the base table, not read",
+     "state": "in",
+     "source": "photo",
+     "note": "all four rounds as printed (logic-test.js PHOTO)",
      "pic": {
       "kind": "none"
      }
@@ -1310,10 +1310,10 @@
     {
      "what": "Solo rival cards",
      "published": 7,
-     "ours": 1,
+     "ours": 5,
      "state": "part",
      "source": "LIST",
-     "note": "the extra action card is in (B84); how much nectar the rival spends each turn is our own rule; the other cards were not readable",
+     "note": "the extra action card is in (B84) and the goal counts of all rounds (logic-test.js PHOTO); the two nectar cards are in as printed (tests/box-rules.js B84, B84a, B84b); of the 7: action card, 2 nectar, 2 goal-count; not built: 2 helper cards",
      "pic": {
       "kind": "none"
      }

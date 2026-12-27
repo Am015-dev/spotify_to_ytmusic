@@ -1407,13 +1407,13 @@
    "id": "x2",
    "name": "The bosses' climb",
    "year": 2027,
-   "switch": "on by default (4 more heroes); the Giver's climb is offered beside the other climbs, never forced",
+   "switch": "not offered (no switch, off): its printed cards are not known; old saved climbs still open",
    "items": [
     {
      "what": "New playable heroes (ooze king, clockwork sentinel, flame wraith, exiled gunner)",
      "published": 4,
-     "ours": 4,
-     "state": "ours",
+     "ours": 0,
+     "state": "not public",
      "source": "LIST",
      "note": "all four can be played; HP, starting relics and rules are ours, not public; press reports of the campaign",
      "test": "extras-test.js X10 to X19",
@@ -1425,8 +1425,8 @@
     {
      "what": "New hero miniatures",
      "published": 4,
-     "ours": 4,
-     "state": "ours",
+     "ours": 0,
+     "state": "not public",
      "source": "LIST",
      "note": "until painted figures come, the figure of the matching boss in its own tint; press reports of the campaign",
      "pic": {
@@ -1437,8 +1437,8 @@
     {
      "what": "New hero boards",
      "published": 4,
-     "ours": 4,
-     "state": "ours",
+     "ours": 0,
+     "state": "not public",
      "source": "LIST",
      "note": "each hero has its place on the table and its tile in the set-up; the printed boards are not public; press reports of the campaign",
      "pic": {
@@ -1448,8 +1448,8 @@
     {
      "what": "New hero cards (starter, common, uncommon, rare, upgrades)",
      "published": null,
-     "ours": 196,
-     "state": "ours",
+     "ours": 0,
+     "state": "not public",
      "source": "LIST",
      "note": "49 per hero: 10 starters, 10 commons twice, 12 uncommons, 7 rares (132 different), and 2 Gilded Tokens each; number and functions ours; not public: searched press articles, publisher news page, campaign pages (403), store pages, web search",
      "test": "extras-test.js X11; force-test.js",
@@ -1461,8 +1461,8 @@
     {
      "what": "New bosses",
      "published": null,
-     "ours": 7,
-     "state": "ours",
+     "ours": 0,
+     "state": "not public",
      "source": "LIST",
      "note": "2 per act and the last one with two lives; number, HP and moves ours; not public: searched press articles, publisher news page, campaign pages (403), store pages, web search",
      "test": "extras-test.js X20 to X23; force-test.js",
@@ -1482,8 +1482,8 @@
     {
      "what": "New token kind of the clockwork sentinel",
      "published": null,
-     "ours": 8,
-     "state": "ours",
+     "ours": 0,
+     "state": "not public",
      "source": "LIST",
      "note": "Gears, 8 at most, kept for the fight; number and use not public",
      "test": "extras-test.js X14",
@@ -1495,8 +1495,8 @@
     {
      "what": "New token kind of the flame wraith",
      "published": null,
-     "ours": 6,
-     "state": "ours",
+     "ours": 0,
+     "state": "not public",
      "source": "LIST",
      "note": "Flames, the sixth bursts for 4 on a row; number and use not public",
      "test": "extras-test.js X15",
@@ -1509,7 +1509,7 @@
      "what": "Acrylic tokens (deluxe edition)",
      "published": 92,
      "ours": 0,
-     "state": "ours",
+     "state": "not public",
      "source": "LIST",
      "note": "not built: look only, and every token here is already a thing of the tavern; trade press report; look only",
      "pic": {

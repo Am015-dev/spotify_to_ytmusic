@@ -764,17 +764,17 @@
   // round's section counts. One card leaves the deck after each of rounds 1-3. Codes: P play a bird (tray birds that fit its bonus
   // card, keep the best face up; none fit = top deck card face down), D draw (discard the whole tray, top deck card face down),
   // F gain food (key order: first face found in the feeder, remove every die with it), E<n> lay n eggs, + / - a goal cube on or off,
-  // K activate all your pink powers. Face-down birds score 3/4/5 points (easy/normal/hard).
+  // K activate all your pink powers. Face-down birds score 3/4/5 points (easy/normal/hard). Every section as the printed cards show it (photo).
   var AUTO_CARDS = [
-    { rm: 1, r: ['P', 'E1', 'D', 'F:bfrgsx'] }, { rm: 2, r: ['E1', 'P', 'E1', 'D'] }, { rm: 3, r: ['F:rgfsbx', 'D', 'P', 'E1'] },
-    { r: ['D', 'F:sxgbrf', 'E1K', 'P'] }, { r: ['E1K', 'E1', 'P', 'F:fbrxgs'] }, { r: ['F:gxsfbr', 'E1', 'F:bsrgfx', 'E1'] },
-    { r: ['E1', 'E1', 'E1', 'P'] }, { r: ['E1', 'F:xrbgsf', 'D', 'E2K'] }, { r: ['F:sgfrbx', 'PK', 'E1', 'F:rxbsgf'] }, { r: ['F:fsbgrx', 'E1', 'F:gbxsrf', 'D'] }];
-  var AUTO_XP = { r: ['E1+', 'D+', 'F:rbgfsx+', 'P+'] };
+    { rm: 1, r: ['F:rfbxgs+'] }, { rm: 2, r: ['E1-', 'D+'] }, { rm: 3, r: ['D+', 'E2-', 'P+'] },
+    { r: ['P', 'E2-', 'D-', 'F:rfbxgsK'] }, { r: ['E1', 'P+', 'P+', 'E3+'] }, { r: ['F:rfbxgsK', 'P', 'E2+', 'D+'] }, { r: ['P', 'D', 'F:frbxgsK', 'E3+'] },
+    { r: ['D-', 'F:xgsrfbK', 'F:bfrxgsK', 'P'] }, { r: ['F:xgsrfbK', 'E2+', 'D', 'E3-'] }, { r: ['E1+', 'F:brfxgsK', 'E3-', 'D-'] }];
+  var AUTO_XP = { r: ['P+', 'P+', 'P+', 'P+'] };
   var AUTO_DOWN = { easy: 3, normal: 4, hard: 5 };
   var AUTO_BASE = { birds: [0, 1, 2, 3], nestEgg: [0, 1, 2, 3], eggsIn: [1, 3, 5, 7], eggsNest: [1, 3, 5, 7], sets: [-1, 0, 1, 2], total: [2, 5, 8, 11] };   // its count by round, as published; so only the expert card still adds a goal cube
   var FKEY = { g: 'grub', s: 'seed', f: 'fish', b: 'berry', r: 'rodent', x: 'gs' };
-  var AUTO_BASEX = { 'one-row': [1, 2, 3, 4], columns: [-1, 0, 1, 2], tucked: [-1, 0, 1, 2], whites: [-1, 0, 1, 2], 'over-4': [-1, 0, 1, 2], supply: [2, 2, 2, 2], inhand: [2, 2, 2, 2], 'no-egg': [1, 2, 3, 4], browns: [0, 1, 2, 3], 'food-cost': [3, 7, 11, 15],
-    'nest-room': [6, 12, 18, 24], 'all-values': [2, 3, 4, 5], grubs: [1, 3, 5, 7], 'berry-seed': [1, 2, 4, 5], 'rodent-fish': [0, 1, 2, 3], 'beak-left': [0, 1, 2, 3], 'beak-right': [0, 1, 2, 3], 'cubes-play': [1, 1, 1, 1], 'small-worth': [0, 1, 2, 3], 'no-goal': [0, 0, 0, 0] };   // x1: round 1 as published, x2: rounds 1 and 3; the other rounds follow the same steps
+  var AUTO_BASEX = { 'one-row': [1, 1, 2, 3], columns: [-1, -1, 0, 1], tucked: [-1, -1, 1, 2], whites: [-1, 0, 1, 1], 'over-4': [-1, 0, 1, 2], supply: [2, 1, 3, 3], inhand: [2, 2, 3, 3], 'no-egg': [1, 3, 5, 6], browns: [0, 2, 4, 5], 'food-cost': [3, 8, 14, 20],
+    'nest-room': [6, 12, 18, 24], 'all-values': [2, 3, 4, 5], grubs: [1, 3, 5, 5], 'berry-seed': [1, 2, 4, 6], 'rodent-fish': [0, 1, 2, 3], 'beak-left': [0, 2, 2, 3], 'beak-right': [0, 2, 2, 3], 'cubes-play': [1, 1, 1, 0], 'small-worth': [0, 2, 2, 3], 'no-goal': [0, 0, 0, 0] };   // x1 (first ten) and x2 (grubs on) goal-count cards, rounds 1-4 (photo)
   var AUTO_X2 = { r: ['P-', 'F:bsrfxg+', 'D+', 'P-'] };   // box x2: one more action card, as published
   var AUTO_ONLY = [{ n: 'Middle shelf', lo: 3, hi: 4, keep: 2 }, { n: 'Top shelf', lo: 5, hi: 7, keep: 1 }, { n: 'Low branches', lo: 2, hi: 3, up: 1, keep: 2, low: 1 }, { n: 'High branches', lo: 4, hi: 6, up: 1, keep: 1, low: 1 }, { n: 'Hummingbird friends', keep: 1, hb: 1 }];   // box x1: what the rival looks for instead of a bonus card
   var AUTO_BONUS_OK = ['ws', 'eats', 'only', 'power', 'nest', 'wild', 'eatsOnly', 'word'];   // bonus tests about the bird card itself (egg ones are skipped)
@@ -830,8 +830,9 @@
     fx(G, { k: 'auto', seat: seat, a: { P: 'play', D: 'draw', F: 'food', E: 'eggs' }[act], txt: txt });
     G.q = null; run(G);
   }
-  function autoNectar(G, none) {   // box x2: the rival's spent nectar goes up and down at the end of a round (two throws of ours for its two cards)
-    G.pl.forEach(function (p) { if (!p.auto || !p.auto.nec) return; var n = p.auto.nec; if (none) n.forEach(function (x, i) { n[i]++; }); for (var k = 0; k < 2; k++) { var h = Math.floor(rnd(G) * 4), up = rnd(G) < .6; if (h < 3) n[h] = Math.max(0, n[h] + (up ? 1 : -1)); } });
+  function autoNectar(G, none) {   // box x2, printed (photo): two action cards beside the rows at round end; section 1-3 = forest, grassland, wetland; cube +1, crossed -1
+    G.pl.forEach(function (p) { if (!p.auto || !p.auto.nec) return; var a = p.auto, n = a.nec; if (none) n.forEach(function (x, i) { n[i]++; });
+      for (var k = 0; k < 2; k++) { if (!a.deck.length) a.deck = shuffle(G, a.all.slice()); var r = autoCard(a.deck.shift()).r; for (var h = 0; h < 3; h++) { var s = r[h] || ''; if (s.indexOf('+') >= 0) n[h]++; else if (s.indexOf('-') >= 0 && n[h] > 0) n[h]--; } } });
   }
   function autoGoal(G, seat, gid, r) {
     var a = G.pl[seat].auto, t = GOL[gid].test.t, base = (AUTO_BASEX[gid] || AUTO_BASE[t] || [0, 0, 0, 0])[Math.min(r, 3)], n = base + a.marks;
