@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-27",
+  "game": "vinegrave",
+  "title": "New box: Later cards",
+  "items": [
+   "The solo story now deals the 47 printed cards; our own 23 are out",
+   "Four single cards are in, with a switch of their own",
+   "The big temple tile now costs what the printed one does",
+   "All other boxes were compared with the printed cards: no wrong effect found",
+   "Two card texts and the round calendar read better now",
+   "Thirty artifacts, twenty items and three ruins, all with the printed effects",
+   "Switch it on under Boxes and cards",
+   "It mixes with every other box"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "final-approach",
   "title": "Every card compared",
   "items": [
@@ -36,19 +52,6 @@
    "All other maps and the outpost tiles were compared: no difference",
    "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
    "Both goals we were not sure about are right as they were"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "vinegrave",
-  "title": "Every box compared",
-  "items": [
-   "The solo story now deals the 47 printed cards; our own 23 are out",
-   "Four single cards are in, with a switch of their own",
-   "The big temple tile now costs what the printed one does",
-   "All other boxes were compared with the printed cards: no wrong effect found",
-   "Two card texts and the round calendar read better now"
   ],
   "check": ""
  },
