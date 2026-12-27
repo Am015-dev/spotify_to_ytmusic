@@ -46,12 +46,13 @@ var TBSTORY={
     occupier:'Pick a weak card to give up.\nIt lies under your new road card.',
     applause:'Pick your turn slot.',
     discardPick:'Tap a card to discard.',
+    tie:'Tap a card to break the tie, or Pass.\nBoth sides are level.',
     menu:'Use a power now, or go on.',
     menuSpring:()=>'Send Supporters to a region, or go on.\nEach adds +1, then is lost. '+tbThreat(),
     menuDay:()=>'Use a power, or count the Clash.\n'+TBSTORY.ask.dayScore(),
     dayScore:()=>{const P=preview(),m=vs();if(!P||P.tot[m]==null)return '';const mate=(P.pairs||[]).find(p=>p.includes(m))||[m],o=Math.max(0,...Object.keys(P.tot).filter(s=>!mate.includes(+s)).map(s=>P.tot[s])),w=tbBest(m,P.r);
-      return (mate.length>1?'With your ally: ':'')+(P.tot[m]>o?'You lead '+P.tot[m]+' to '+o:P.tot[m]===o?'It is level at '+o:'You are behind '+P.tot[m]+' to '+o)+'. A win pays +'+w+'.'},
-    menuAutumn:()=>taught('lore')||taught('govern')?'Tap a lit card, or end the round.\nIt can still earn Lore or votes.':visibleActs(TB.moves(G,vs())).some(m=>m.t==='act')?'Use a power, or end the round.':'Nothing to do yet.\nEnd the round.',
+      return (mate.length>1?'With your ally: ':'')+(P.tot[m]>o?'You lead '+P.tot[m]+' to '+o:P.tot[m]===o?'It is level at '+o:'You are behind '+P.tot[m]+' to '+o)+'. '+(tbChange(P,m)||'A win pays +'+w+'.')},
+    menuAutumn:()=>taught('lore')||taught('govern')?'Tap a lit card, or end the round.\nJourney: Lore to buy cards. Council: a bonus.':visibleActs(TB.moves(G,vs())).some(m=>m.t==='act')?'Use a power, or end the round.':'Nothing to do yet.\nEnd the round.',
     menuAutumnCard:'Choose what this card does.'},
   // Kingdom Cards: what each one does, in one short line (the full text is one tap away)
   kc:{1:'Lore from played cards',2:'In a Council: +1',3:'Followers: 1-2 votes',4:'Saves hand size, once',5:'+5 to your bids',6:'Burn a Tactic: 3 Lore',7:'A free card of yours',8:'1-Lore cards: +1 Lore',9:'+3 to steal a card',10:'Votes from one region',11:'Claims there pay you +1',12:'Pathfinders pay +1',13:'No Lore: +1 Influence',14:'Take a used card',15:'Favour without disc',16:'Votes for hand size +1',17:'Hand size +1',18:'Council cards return',19:'New hands for anyone',20:'Take a laid card back',21:'Send equal cards home',22:'Move your Supporters',23:'Peek, then swap yours',24:'Push out Council cards',25:'Swap for a lost card',26:'Trade for 2 road cards',27:'You set the turn order',28:'Borrow a rival\u2019s Favour',29:'Copy any lost card',30:'Move any Heralds, once',31:'Lost cards come back',32:'Take a played card',33:'Removed cards return',34:'See 2 more cards',35:'Heirs remove cards',36:'A Follower comes back',37:'Engines stay on map',38:'Big card wins a place',39:'Your Heir can move',40:'Swap in a laid card',41:'Your Heir stays on',42:'2 Supporters return',43:'Halve rivals once',44:'Leave a lost Clash',45:'Add a hidden card',46:'+5 in one Clash, once',47:'One region: no powers',48:'A Tactic works again',49:'Rival cards lose powers',50:'One card removes all',51:'Survive one Clash'},
@@ -60,6 +61,11 @@ var TBSTORY={
 
 // Influence seat s gets for claiming location l now: the place, +1 for his own Herald there, +1 from every rival Herald on it
 function tbPays(s,l){const h=G.pl[s].herald===l;return DD.LOCS[LK(l)][2]+(h?1+G.pl.filter(p=>p.seat!==s&&p.herald===l&&p.inf>0).length:0)}
+// what makes a total differ from the cards on the table, in a few words
+function tbChange(P,m){const who=s=>s===m?'your ':sideName(s)+'\u2019s ';const d=P.dead.slice().sort((a,b)=>(((b.id/100)|0)===m)-(((a.id/100)|0)===m))[0];
+  if(d){const n=who((d.id/100)|0)+TB.cardName(G,d.id);return n.charAt(0).toUpperCase()+n.slice(1)+' falls at Night: not counted.'}
+  const x=[];for(const s in P.brk)for(const b of P.brk[s])if(b.k)x.push(who(+s)+(b.k==='sup'?b.l:b.l.replace(/:.*| \(.*/g,''))+(b.k==='half'?'':' +'+b.n));
+  return x.length?'Counted: '+x.slice(0,2).join(', ')+'.':''}
 function tbBest(s,r){return Math.max(tbPays(s,2*r),tbPays(s,2*r+1))}
 // what the strongest rival is after: his Herald is public, and a win there pays him; a very short phone has no room for it
 function tbThreat(){if(innerHeight<620)return '';const me=vs(),R=G.pl.filter(p=>p.seat!==me&&p.herald>=0&&!G.reg[p.herald>>1].done).sort((a,b)=>tbPays(b.seat,b.herald)-tbPays(a.seat,a.herald))[0];if(!R)return '';
