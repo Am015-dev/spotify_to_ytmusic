@@ -6,7 +6,8 @@
   function spent(h, r) { h.rel.splice(h.rel.indexOf(r), 1); G.relics.splice(G.relics.indexOf(r), 1); G.rk.unshift(r); delete G.ch[r]; }   // a used-up relic goes under the deck
   function addCard(h, id, u) { var t = D.CARDS[id].type, gone = []; h.rel.forEach(function (r) { var d = D.RELICS[r]; if (d.egg === t && !u && canUp({ id: id })) { var l = G.ch[r] == null ? d.n : G.ch[r]; if (l > 0) { G.ch[r] = l - 1; u = 1; if (l === 1) gone.push(r); } } }); gone.forEach(function (r) { spent(h, r); }); var c = mk(id, u); h.deck.push(c); return c; }
   function addCurse(h) { if (own(h, 'good-knot')) return null; var id = G.cd.pop(); if (!id) return null; h.deck.push(mk(id)); return id; }
-  function dropCard(h, i) { var c = h.deck.splice(i, 1)[0], d = D.CARDS[c.id]; if (d.once && d.once.hp) { h.hp = Math.max(0, h.hp + d.once.hp); if (!h.hp) { G.lastHit = 'self'; killHero(h); } } if (d.rar === 'k') G.cd.unshift(c.id); return c; }
+  function pay(h, n) { if (h.dead) return; h.hp = Math.max(0, h.hp - n); if (!h.hp) { G.lastHit = 'self'; killHero(h); } }   // HP paid outside a fight; a fallen hero pays no more
+  function dropCard(h, i) { var c = h.deck.splice(i, 1)[0], d = D.CARDS[c.id]; if (d.once && d.once.hp) pay(h, -d.once.hp); if (d.rar === 'k') G.cd.unshift(c.id); return c; }
   function canUp(c) { var d = D.CARDS[c.id]; return !c.u && d.up && Object.keys(d.up).length > 0; }
   function canRem(c) { return D.CARDS[c.id].rar !== 'a'; }
   function winBattle() {
@@ -37,7 +38,7 @@
   function grant(hi, d) {
     var h = G.hs[hi], say = [], nm = function (id) { return D.CARDS[id].name; }, td = function (o) { G.td.push(Object.assign({ h: hi }, o)); }, i, x, k = h.k; if (h.dead) return '';
     if (d.gold) { x = d.gold > 0 && noGold(h) ? 0 : Math.max(-G.gold, d.gold); G.gold += x; say.push((x >= 0 ? '+' : '') + x + ' gold.'); } if (d.allgold) { say.push('-' + G.gold + ' gold.'); G.gold = 0; }
-    if (d.full) { x = healH(h, 99) || 0; say.push('+' + x + ' HP.'); } if (d.heal) { x = healH(h, d.heal) || 0; say.push('+' + x + ' HP.'); } if (d.hp) { x = -d.hp + (d.hpp ? (G.evn.ch || []).filter(function (c) { return c === 0; }).length - 1 : 0); h.hp -= x; say.push('-' + x + ' HP.'); if (h.hp <= 0) { h.hp = 0; G.lastHit = 'self'; killHero(h); if (h.dead) return say.join(' '); } }
+    if (d.full) { x = healH(h, 99) || 0; say.push('+' + x + ' HP.'); } if (d.heal) { x = healH(h, d.heal) || 0; say.push('+' + x + ' HP.'); } if (d.hp) { x = -d.hp + (d.hpp ? (G.evn.ch || []).filter(function (c) { return c === 0; }).length - 1 : 0); say.push('-' + x + ' HP.'); pay(h, x); if (h.dead) return say.join(' '); }
     if (d.giverelic) { x = myRel(h); d = Object.assign({}, d, { lose: x[ri(x.length)] }); }
     if (d.lose) { x = d.lose; if (D.RELICS[x]) { h.rel.splice(h.rel.indexOf(x), 1); G.relics.splice(G.relics.indexOf(x), 1); G.rk.unshift(x); if (G.evn) G.evn.sold = D.RELICS[x].p; } else { G.pots.splice(G.pots.indexOf(x), 1); potBack(x); } say.push('Gave ' + (D.RELICS[x] || D.POTIONS[x]).name + '.'); }
     if (d.price && !noGold(h)) { G.gold += G.evn.sold || 0; say.push('+' + (G.evn.sold || 0) + ' gold.'); }
@@ -59,7 +60,7 @@
     if (G.td[0].k === 'deck' && !G.td[0].ids) { pickDeck(G.td[0], mv.i); openTd(); if (!G.td.length && G.evn) evNext(); return; }
     var t = G.td.shift(), h = G.hs[t.h], nm = function (id) { return D.CARDS[id].name; }, s = '', note = function (x) { if (G.evn) (G.evn.out = G.evn.out || []).push(x); };
     if (t.ids) { if (mv.i >= 0) { addCard(h, t.ids[mv.i], t.up); s = 'Gained ' + nm(t.ids[mv.i]) + '.'; if (G.evn) (G.evn.got = G.evn.got || []).push(t.ids[mv.i]); } putBack(h.k, t.ids.filter(function (x, i) { return i !== mv.i; })); }
-    else if (mv.i >= 0) { var c = h.deck[mv.i]; if (t.k === 'upg') { c.u = 1; s = 'Upgraded ' + nm(c.id) + '.'; } else if (t.k === 'rem') { dropCard(h, mv.i); s = 'Removed ' + nm(c.id) + '.'; if (t.bon) { var bd = D.CARDS[c.id], bh = bd.rar === 'u' ? healH(h, 3) : bd.rar === 'r' ? healH(h, 99) : 0; if (bh) s += ' +' + bh + ' HP.'; if (bd.type === 'C') { h.hp--; s += ' -1 HP.'; if (h.hp <= 0) { G.lastHit = 'self'; killHero(h); if (h.dead) return; } } } }
+    else if (mv.i >= 0) { var c = h.deck[mv.i]; if (t.k === 'upg') { c.u = 1; s = 'Upgraded ' + nm(c.id) + '.'; } else if (t.k === 'rem') { dropCard(h, mv.i); s = 'Removed ' + nm(c.id) + '.'; if (t.bon) { var bd = D.CARDS[c.id], bh = bd.rar === 'u' ? healH(h, 3) : bd.rar === 'r' ? healH(h, 99) : 0; if (bh) s += ' +' + bh + ' HP.'; if (bd.type === 'C') { pay(h, 1); s += ' -1 HP.'; } if (h.dead) return; } }
       else if (t.k === 'give') { if (t.got == null) G.td.unshift({ k: 'give', h: t.to, to: t.h, got: c.uid }); else { var q = G.hs[t.to], gi = q.deck.map(function (y) { return y.uid; }).indexOf(t.got), gc = q.deck[gi]; q.deck[gi] = c; h.deck[mv.i] = gc; s = 'Swapped ' + nm(gc.id) + ' and ' + nm(c.id) + '.'; } } else { h.deck.splice(mv.i, 1); var id = reveal(h.k, 1)[0]; if (id) { addCard(h, id); s = 'Transformed ' + nm(c.id) + ' into ' + nm(id) + '.'; if (G.evn) (G.evn.got = G.evn.got || []).push(id); } } }
     if (s) note(s); openTd(); if (!G.td.length && G.evn) evNext();
   }

@@ -1,4 +1,4 @@
-// Emberclimb events: 41 different cards, 51 in the three decks as in the box (act 1 / 2 / 3: 12 / 14 / 12, plus 6 / 5 / 2 from ascension 3; one needs the colourless cards).
+// Emberclimb events: 41 different cards, 52 in the three decks as in the box (act 1 / 2 / 3: 12 / 14 / 12, plus 6 / 5 / 3 from ascension 3; one needs the colourless cards).
 // Effects and numbers are the published ones, names, sentences and pictures ours. Every hero chooses one option, except party cards (one choice for all). pub as in cards.js.
 // option: do = what happens, pre = the same before a roll, roll = six results of the die, need + cost = what it takes (gold | relic | pot | ur | mask), ask = the player picks what to
 //   give, after = the player gives a relic afterwards, two = a second, different option may follow, others / oc = one option per other hero / other class, rr = the relic drawn blind.
@@ -65,7 +65,7 @@
     2: ['talking-skull', 'old-friend', 'wind-wheel', 'tooth-puller', 'cursed-chest', 'sphere-room', 'silent-forge', 'note-in-wall', 'back-alley-gambler', 'herb-witch', 'hungry-shade', 'ash-choir', 'grave-goods', 'beggar'],
     '2a': ['sudden-fight', 'sudden-fight', 'wandering-tinker', 'white-tomb', 'blood-price-door'],
     3: ['bone-fire', 'wind-wheel', 'last-shrine', 'falling', 'note-in-wall', 'mask-trader', 'masked-gang', 'stone-face', 'mind-garden', 'winding-halls', 'secret-door', 'sensory-stone'],
-    '3a': ['wandering-tinker', 'sudden-fight']
+    '3a': ['wandering-tinker', 'sudden-fight', 'sudden-fight']
   };
   EC.EVENTSET = E;
 })();
