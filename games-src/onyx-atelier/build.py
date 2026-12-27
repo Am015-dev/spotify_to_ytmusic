@@ -19,7 +19,7 @@ for f, p in SRC.items():
     src = ''.join('window.%s = %s;' % (k, json.dumps(json.load(open(os.path.join(D, j), encoding='utf-8')), separators=(',', ':'), ensure_ascii=False)) for k, j in (('CAMPAIGN', 'campaign.json'), ('JSTORY', 'journey-story.json'))) if p is None else rd(p)
     body = body.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
 # ?look=3d: three + the two 3D files go into games/onyx-atelier/models/look3d.js, fetched only on demand (src/look3d.js)
-look = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + '\n;\n' + rd(os.path.join(S, 'tray3d.js')) + '\n;\n' + rd(os.path.join(S, 'case3d.js'))
+look = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + '\n;\n' + rd(os.path.join(S, 'tray3d.js')) + '\n;\n' + rd(os.path.join(S, 'case3d.js')) + '\n;\n' + rd(os.path.join(S, 'map3d.js'))
 M = os.path.join(SP, '..', 'games', 'onyx-atelier', 'models'); os.makedirs(M, exist_ok=True); open(os.path.join(M, 'look3d.js'), 'w', encoding='utf-8').write(look)
 body = body.replace('@V@', hashlib.md5(look.encode()).hexdigest()[:8])
 for _f in (os.path.join(S, 'dev.js'), os.path.join(os.path.join(SP, 'shell'), 'gx-devreport.js')):   # dev bug notes: inert unless ?dev=1
