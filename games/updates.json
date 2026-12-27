@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "stitchwise",
+  "title": "Complete",
+  "items": [
+   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
+   "Boxes and cards: see every piece, box by box",
+   "Card 12 was right all along, so nothing is missing any more"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "sands-of-qamar",
   "title": "One djinn corrected",
   "items": [
@@ -382,16 +393,6 @@
   "items": [
    "The gift wonder now costs what the printed card says",
    "Every other card was compared: all the same"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "stitchwise",
-  "title": "The paper rival plays the printed cards",
-  "items": [
-   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
-   "Boxes and cards: see every piece, box by box"
   ],
   "check": ""
  },
