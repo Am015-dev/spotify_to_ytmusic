@@ -33,7 +33,7 @@
   }
   function encDeck(a) { var o = []; D.ENC[a].concat(D.ENC[a + 'a']).forEach(function (c, i) { if (i < D.ENC[a].length ? !(c.x && G.asc >= 7) : G.asc >= 7) o.push(i); }); return shuffle(o); }
   function evDeck(a) { return shuffle(D.EVDECK[a].concat(G.asc >= 3 ? D.EVDECK[a + 'a'] : []).filter(function (k) { return !noCl(D.EVENTS[k.replace('!', '')]); })); }
-  function resetCombat() { G.hs.forEach(function (h) { h.draw = []; h.hand = []; h.disc = []; h.exh = []; h.en = 0; h.blk = 0; h.st = {}; h.sT = 0; h.orbs = []; h.stance = 'n'; h.pw = {}; h.mir = 0; h.shiv = 0; h.cub = 0; h.npw = 0; h.done = 0; h.tn = tn0(); h.fl = {}; h.used = {}; if (G.xt) { h.gear = 0; h.flm = 0; } }); }
+  function resetCombat() { G.hs.forEach(function (h) { h.draw = []; h.hand = []; h.disc = []; h.exh = []; h.en = 0; h.blk = 0; h.st = {}; h.sT = 0; h.orbs = []; h.stance = 'n'; h.pw = {}; h.mir = 0; h.shiv = 0; h.cub = 0; if (h.claws) delete h.claws; h.npw = 0; h.done = 0; h.tn = tn0(); h.fl = {}; h.used = {}; if (G.xt) { h.gear = 0; h.flm = 0; } }); }
   function tn0() { return { cards: 0, atk: 0, disc: 0, sw: 0 }; }
   // the act board: fixed rooms, shuffled tokens on the dark and light spaces. The finale needs the green key: one dark fight token is a burning elite until it is won
   function actMap(a) {

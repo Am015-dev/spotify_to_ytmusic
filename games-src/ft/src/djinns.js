@@ -1,4 +1,4 @@
-// ---------- djinns: 22 base + 3 promos + 2 Crafters + 1 Cutpurse + 2 Wonder Cities. Our own names. Points, costs and powers are the published ones; pub:0 = the points printed on the card are in no public source. ----------
+// ---------- djinns: 22 base + 3 promos + 2 Crafters + 1 Cutpurse + 2 Wonder Cities. Our own names. Points, costs and powers are the published ones. ----------
 const DJN={wazira:3,hikma:4,nakhla:5,majlis:5,jawhar:3,sana:2};
 // cost: null (always on) | 'EF' (1 Sage or 1 Mystic) | 'EEF' (1 Sage + 1 Sage-or-Mystic) | 'F' (1 Mystic) | 'F+' (1+ Mystics, bidding)
 const DJINNS=[
@@ -26,7 +26,7 @@ const DJINNS=[
  {k:'fath',s:'Claim a tile where only people stand.',u:'claim tile',n:'Fath',vp:4,cost:'EEF',x:'Place a camel on a tile that holds only people.'},
  // promos
  {k:'amir',s:'1 coin when you take Advisors, 2 when a rival does.',n:'Amir',vp:6,cost:null,set:'promos',x:'Each time Advisors are taken: 1 coin to you if yours, 2 if a rival\'s.'},
- {k:'majlis',pub:0,s:'Each of your djinns, this one too, is worth 5 more points.',n:'Majlis',vp:0,cost:null,set:'promos',x:`At the end, every djinn you own, this one too, earns ${DJN.majlis} extra points.`,},
+ {k:'majlis',s:'Each of your djinns, this one too, is worth 5 more points.',n:'Majlis',vp:5,cost:null,set:'promos',x:`At the end, every djinn you own, this one too, earns ${DJN.majlis} extra points.`,},
  {k:'dukkan',s:'Take a good whenever a rival ends on a market tile.',n:'Dukkan',vp:0,cost:null,set:'promos',x:'When a rival finishes on a Bazaar you take a good.'},
  // Crafters expansion
  {k:'jawhar',s:'Each precious item is worth 3 more points.',n:'Jawhar',vp:6,cost:null,set:'artisans',x:`Each precious item you hold earns ${DJN.jawhar} extra points.`,},

@@ -1,4 +1,4 @@
-// Emberclimb extras, data. x1 = crowdfunding extras, x2 = the bosses' climb. Rules, sources and what is ours: EXPANSION-RULES.md. Card texts, faces and numbers here are OURS (pub 0): none are public.
+// Emberclimb extras, data. x1 = crowdfunding extras, x2 = the bosses' climb. Rules, sources and what is ours: EXPANSION-RULES.md. Words and pictures are ours (pub 0). The claw pack's effect was read from a photo; the other numbers here are ours.
 // Everything carries `box`, so the base box never deals it. Which boxes a climb uses: G.xt (engine-extras.js).
 (function () {
   var D = EC.D, hero, box, pics, np;
@@ -9,8 +9,10 @@
   function relic(id, name, t, fx, art) { D.RELICS[id] = Object.assign({ name: name, rar: 's', p: 0, t: t, art: art, pub: 0, box: 'x2' }, fx); }
   var rep = function (id, n) { var a = []; while (n--) a.push(id); return a; }, die = ['cdie'], top = function (o) { return ['if', 'top0', o]; };
 
-  // ---------- x1: the claw pack, 9 cards, and its die
+  // ---------- x1: the claw pack: 8 equal claws take the place of the 2 base claws. Effect from a photo (content/differences.md)
   box = 'x1'; hero = 'a'; np = 0; pics = { A: ['a-strike', 'a-beam-cell', 'a-cool-circuit', 'a-static-jolt', 'a-compile-strike'] };
+  c('claw-tally', 'Tally Claw', 'A', 'c', 0, [['redcube'], ['dmg', { n: 0, k: 'claws' }]], { o: [['redcube'], ['dmg', { n: 1, k: 'claws' }]] }, 'iron claw scratching tally marks', '', { n: 8 });
+  // the nine cards and the die we made up before: out of D.ORDER so no new climb deals them, kept so an old save opens
   c('claw-snap', 'Snapping Claw', 'A', 'c', 0, [['dmg', 1], top([['draw', 1]])], { o: [['dmg', 2], top([['draw', 1]])] }, 'iron claw snapping shut on a gear');
   c('claw-rake', 'Raking Claw', 'A', 'c', 0, [['row', { n: 1, k: 'top0', m: 1 }]], { o: [['row', { n: 1, k: 'top0', m: 2 }]] }, 'three claw marks across a wall');
   c('claw-guard', 'Guarding Claw', 'A', 'c', 0, [['dmg', 1], top([['blk', 1]])], { o: [['dmg', 1], top([['blk', 2]])] }, 'claw held up as a shield');
@@ -20,7 +22,8 @@
   c('claw-crank', 'Cranked Claw', 'A', 'c', 0, [['dmg', 1], top([['nrg', 1]])], { o: [['dmg', 2], top([['nrg', 1]])] }, 'claw with a hand crank');
   c('claw-dice', 'Lucky Claw', 'A', 'c', 0, [die], { o: [['dmg', 1], die] }, 'claw holding a bone die');
   c('claw-gamble', 'Greedy Claw', 'A', 'c', 0, [die, top([die])], { o: [die, die] }, 'claw reaching for two dice');
-  // the claw die (1 in the box); 28 foil cards, look only: the first 7 rares of each hero of the base box
+  D.ORDER.splice(D.ORDER.length - 9, 9);
+  // 28 foil cards, look only: the first 7 rares of each hero of the base box
   var FOIL = {}; 'wsam'.split('').forEach(function (k) { D.ORDER.filter(function (id) { return D.CARDS[id].hero === k && D.CARDS[id].rar === 'r'; }).slice(0, 7).forEach(function (id) { FOIL[id] = 1; }); });
 
   // ---------- x2: four bosses as heroes. 51 cards each: 10 starters, 10 x 2 commons, 12 uncommons, 7 rares, 2 Gilded Tokens
@@ -194,7 +197,7 @@
     DIE: [0, 1, 1, 2, 2, 3], GEARS: 8, FLAMES: 6, BURST: 4, FOIL: FOIL, HEROES: ['o', 'g', 'f', 'h'],
     BOSS: { 1: ['shade-blade', 'shade-knife'], 2: ['shade-cog', 'shade-still'], 3: ['gift-herald', 'bell-keeper'], 4: ['gift-giver'] },
     // the switches of the set-up, in order: id, name, one line
-    LIST: [['x1', 'The claw pack', '9 new claw cards for the Automaton, and the claw die.'], ['x2', 'Fallen bosses', '4 more heroes: Ooze King, Sentinel, Wraith and Gunner.'], ['x1l', 'Shiny pieces', 'Look only: foil cards, metal coins, clear keys, mats.']],
+    LIST: [['x1', 'The claw pack', '8 claw cards for the Automaton. Each claw you play hits harder.'], ['x2', 'Fallen bosses', '4 more heroes: Ooze King, Sentinel, Wraith and Gunner.'], ['x1l', 'Shiny pieces', 'Look only: foil cards, metal coins, clear keys, mats.']],
     // figures on the table that stand in until media/exp-<box>-<name>.webp is there
     FIG: { o: 'mire-behemoth', g: 'brass-titan', f: 'ashen-wraith', h: 'road-thief', 'shade-blade': 'w', 'shade-knife': 's', 'shade-cog': 'a', 'shade-still': 'm', 'gift-herald': 'soul-keeper', 'bell-keeper': 'tomb-king', 'gift-giver': 'feather-god',
       'relic-mud-crown': 'relic-gold-tooth', 'relic-winding-key': 'relic-dark-key', 'relic-pale-wick': 'relic-candle-stub', 'relic-bent-sight': 'relic-gold-lens', gear: 'relic-clockwork-sky', flame: 'fire' }

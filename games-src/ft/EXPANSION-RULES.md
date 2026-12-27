@@ -91,8 +91,8 @@ The third card's year is not confirmed. A promo goods-card set only replaces the
 | Crafters: own 3 precious items, any mix (shown, kept) | 15 |
 | reveal when your Shadows remove: yellow, white, green (3 cards) | 5 |
 | the same, red | 10 |
-| the same, blue | not public (ours 5) |
-| the same, Crafter (Crafters card) | not public (ours 5) |
+| the same, blue | 5 |
+| the same, Crafter (Crafters card) | 5 |
 
 - **Djinns:** push djinn, 5 points: 1 gold when you push a rival's marker, 2 when a rival pushes yours; works with every player count. Wish djinn, 6 points: 1 gold per wish card you take, 2 per card a rival takes.
 

@@ -7,7 +7,7 @@ When the real texts are published, `src/extras.js` is the one file to change.
 ## Switches (Play, then Extras; each on or off; a change counts from the next climb)
 | Switch | Default | What it adds |
 |---|---|---|
-| `x1` The claw pack | on | 9 claw cards and the claw die |
+| `x1` The claw pack | on | 8 claw cards (die: not in the game) |
 | `x1l` Shiny pieces | on | look only: 28 foil cards, 3 clear keys, mats, bag, metal coins |
 | `x2` Fallen bosses | on | 4 more heroes to choose from |
 | `x2b` The Giver's climb | offered beside the other climbs, never forced | new bosses, another goal |
@@ -17,9 +17,9 @@ First game, lessons and the story: base box only. A climb without extras is move
 ## x1: crowdfunding extras (2024)
 | Base rule | With the box | Kind | Source |
 |---|---|---|---|
-| The Automaton's reward deck holds 2 copies of its 0-cost claw | the 9 different claw cards take their place (deck 60 to 67) | replaces | count LIST, the swap is one fan guide, functions ours |
-| Only the round die is rolled | a claw card with the die rolls the claw die: 0, 1, 1, 2, 2 or 3 extra damage. It is not the round die: relics do not see it, nothing changes it | adds | ours |
-| No Automaton in the party | the pack stays in the box, the claw die too | exception | ours |
+| The Automaton's reward deck holds 2 copies of its 0-cost claw | 8 equal pack claws take their place (deck 60 to 66) | replaces | photo |
+| A claw hits for a fixed number | a pack claw gives a red cube, then hits for the red cubes gained this fight (upgraded one more) | changes | photo |
+| No Automaton in the party | the pack stays in the box | exception | ours |
 | A card added by an event from the Automaton's deck | may be a claw card | combination | follows from the deck |
 
 9 or 8 cards: two listings disagree, we have 9. 28 or 32 foils: we have 28 (the first 7 rare cards of each of the four heroes, our choice).

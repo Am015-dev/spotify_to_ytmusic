@@ -146,7 +146,7 @@
         case 'blk': SFX('block'); numAt(f.w, f.n, 'blk', 'Block'); break;
         case 'heal': SFX('heal'); numAt(f.w, f.n, 'heal', 'HP'); break;
         case 'burst': SFX('buff'); embers(24); popAt(f.w, 'Burst!', 'buf'); break; case 'cdie': SFX('buff'); popAt(f.w, 'Claw die ' + f.n, 'buf'); break;
-        case 'buff': SFX('buff'); popAt(f.w, f.x === 'gear' ? '+' + f.n + ' Gear' + (f.n > 1 ? 's' : '') : f.x === 'flame' ? 'Flame' : f.x === 'str' ? '+' + f.n * D.SCALE + ' Strength' : f.x === 'spikes' ? 'Spikes ' + f.n : f.x === 'nrg' ? '+' + f.n + ' Energy' : f.x === 'mir' ? '+' + f.n + ' Miracle' : f.x === 'shiv' ? '+' + f.n + ' Shiv' : f.x === 'buffer' ? 'Ignored' : 'Power!', 'buf'); break;
+        case 'buff': SFX('buff'); popAt(f.w, f.x === 'gear' ? '+' + f.n + ' Gear' + (f.n > 1 ? 's' : '') : f.x === 'flame' ? 'Flame' : f.x === 'claws' ? '+1 red cube' : f.x === 'str' ? '+' + f.n * D.SCALE + ' Strength' : f.x === 'spikes' ? 'Spikes ' + f.n : f.x === 'nrg' ? '+' + f.n + ' Energy' : f.x === 'mir' ? '+' + f.n + ' Miracle' : f.x === 'shiv' ? '+' + f.n + ' Shiv' : f.x === 'buffer' ? 'Ignored' : 'Power!', 'buf'); break;
         case 'splitsoon': case 'split': SFX('crit'); break;
         case 'debuff': popAt(f.w, (f.x === 'poison' ? 'Poison' : f.x === 'vuln' ? 'Vulnerable' : 'Weak') + (f.n ? ' ' + (f.x === 'poison' ? f.n * D.SCALE : f.n) : ''), 'deb'); break;
         case 'die': if (window.ANIM && f.w === 'p') { var d = dieEl(f.n, 'big'); document.body.appendChild(d); tumble(d, f.n); setTimeout(function () { d.remove(); }, wt(2000)); } break;   // a card's roll; the enemy die of the round lies in the tray

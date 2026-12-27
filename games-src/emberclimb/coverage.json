@@ -1285,25 +1285,24 @@
    "items": [
     {
      "what": "Extra copies/variants of one 0-cost automaton attack (pack)",
-     "published": 9,
-     "ours": 9,
-     "state": "ours",
-     "source": "LIST",
-     "note": "9 different 0-cost claw cards of our own: names, functions and upgrades ours, the printed texts are not public; from a search summary of a fan database listing (the page itself refused the request); other sellers say 8",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "photo",
+     "note": "8 equal cards: gain a red cube, then hit for the red cubes gained this fight (upgraded one more); words and name ours. A listing says 9 pieces, a photo and other sellers show 8",
      "test": "extras-test.js X2, X5",
      "pic": {
       "kind": "card",
-      "count": 9
+      "count": 8
      }
     },
     {
      "what": "Special die for that pack",
      "published": 1,
-     "ours": 1,
-     "state": "ours",
+     "ours": 0,
+     "state": "not public",
      "source": "LIST",
-     "note": "the claw die, faces 0 1 1 2 2 3 are ours; from a search summary of a fan database listing (the page itself refused the request); its faces are not public",
-     "test": "extras-test.js X3, X4",
+     "note": "not in the game: what the die is for and its faces were not found (the pack cards count red cubes and do not name a die)",
      "pic": {
       "kind": "none"
      }
@@ -1387,21 +1386,11 @@
    "rules": [
     {
      "rule": "Base: the automaton reward deck holds its printed copies of that 0-cost attack",
-     "change": "the pack's cards are used in their place or beside them; how, and what each does, is not public (searched: web search, publisher rule book; crowdfunding and fan database pages refused)",
+     "change": "the 8 pack cards take the place of the 2 base copies (deck 60 to 66)",
      "kind": "replaces",
-     "state": "ours",
-     "test": "extras-test.js X2, X6",
-     "source": "FORUM",
-     "note": "ours: the 9 cards take the place of the 2 base copies (deck 60 to 67). one fan guide swaps out the 2 base copies for 2 to 4 pack copies; not an official rule"
-    },
-    {
-     "rule": "Only the die of the round is rolled",
-     "change": "a claw card with the die rolls the claw die; no relic or potion sees it or changes it",
-     "kind": "adds",
-     "state": "ours",
-     "test": "extras-test.js X3",
-     "source": "LIST",
-     "note": "the die is listed, its use is not public"
+     "state": "in",
+     "test": "extras-test.js X2, X5",
+     "source": "photo"
     },
     {
      "rule": "A party without the Automaton",
