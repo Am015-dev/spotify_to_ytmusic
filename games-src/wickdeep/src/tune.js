@@ -41,4 +41,8 @@
     33: { x: [0, 0, 0] },
     34: { x: [1, 0, 0] }
   };
+
+  // The printed floor plans of the road (src/maps-a.js, -b, -c: one object WDMAPS by adventure id). They replace our own plan of that adventure, legend and all.
+  if (typeof module !== 'undefined' && typeof require === 'function') ['a', 'b', 'c'].forEach(function (n) { try { require('./maps-' + n + '.js'); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; } });
+  var M = g.WDMAPS || {}; Object.keys(M).forEach(function (id) { var s = D.SCEN[id]; if (s) Object.assign(s, { legend: {}, printed: 1 }, M[id]); });
 })(typeof window !== 'undefined' ? window : globalThis);

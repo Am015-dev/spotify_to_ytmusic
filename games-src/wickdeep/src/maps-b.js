@@ -1,0 +1,42 @@
+// Floor plans of road adventures 10 to 17, read from the printed boards (source: photo). Merged by src/tune.js.
+// The boards are turned a quarter so that their columns are our rows: up on the board is right here, down is left. n = normal / elite / none for 2, 3, 4 heroes; rm = room number the rules ask about.
+// zones, pairs, cross: see walls.js. A rule, goal or note given here replaces the one of pub.js; it is the printed one.
+(function (g) {
+  'use strict';
+  function M(m, a, b, c, rm) { return { m: m, n: [a, b, c], rm: rm }; }
+  function G(tag, rm) { return { obj: { n: 'Glass table', tag: tag, hp: function (L, C) { return Math.ceil((2 + L) * C / 2); } }, rm: rm }; }
+  function T(n, tag, b, rm) { return { obj: { n: n, tag: tag, hp: function (L, C) { return (b + L) * C; } }, rm: rm }; }
+  Object.assign(g.WDMAPS = g.WDMAPS || {}, {
+    310: { foes: {}, note: 'Traps in the first room hurt everybody beside them too. At the end of each round the poison in the second drifts one space left and comes in again on the right. The traps in the third follow you.',
+      rules: [{ on: 'end', every: 1, if: function (Q) { return Q.open(2); }, do: function (Q) { Q.trapsDown('A'); } }, { on: 'end', every: 1, if: function (Q) { return Q.open(3); }, do: function (Q) { Q.trapsSeek('B'); } }],
+      legend: { a: M('ooze', 'n', 'n', 'e', 1), b: M('ooze', '-', 'n', 'n', 1), c: M('ooze', '-', 'e', 'e', 1), d: M('ooze', 'n', 'n', 'n', 1), e: M('ooze', 'e', 'e', 'e', 1), f: { t: 'trap', tc: 'poi', mark: 'A' }, g: M('ogre', '-', 'n', 'n', 2), h: M('ogre', 'n', 'n', 'e', 2), i: M('ogre', 'e', 'e', 'e', 2), j: M('ogre', '-', '-', 'n', 2), k: M('thrall', 'n', '-', 'n', 3), l: { t: 'trap', mark: 'B' }, m: M('thrall', '-', 'n', 'n', 3), n: M('ooze', 'e', 'e', 'e', 3), p: { tr: 8 }, q: M('ooze', 'n', 'e', 'e', 3) },
+      map: ['  SSSSS', ' ....^.', '  a^o.b', ' c..^d.', '  ^e..a', '  D', '  ...', '  .ff', '  ...', '  gh.', '  f.f', '  ...', '  .ij', '  ff.', '   D', '......', ' ..ko.', 'l.mm.l', ' o....', 'n.llpq'] },
+    311: { foes: {}, leave: 0, goal: { t: 'pub', text: 'End a turn on the lever, then every hero out by an EXIT' }, note: 'If any hero drops out, you lose. Once the lever is down, the water pushes everybody in the middle room one space left when a round ends. A hero who steps on an EXIT is out and safe.',
+      rules: [{ say: 'The gate screams open. The water comes.', if: function (Q) { return Q.pulled('sluice'); }, do: function (Q) { Q.each('spider 1n / 1n / 1e', 'B'); Q.each('spider 1n / 1e / 1e', 'C'); } },
+        { on: 'end', every: 1, if: function (Q) { return Q.fired(0); }, do: function (Q) { Q.current(2); } }],
+      win: function (Q) { return Q.away(); },
+      legend: { a: M('spider', 'n', 'n', 'e', 1), b: M('spider', 'n', 'e', 'e', 1), c: M('spider', '-', 'n', 'n', 1), d: M('spider', 'e', 'e', 'e', 1), e: { m: 'ooze', n: ['n', 'n', 'e'], rm: 1, t: 'diff' }, f: M('spider', '-', '-', 'n', 2), g: { mark: 'C' }, h: { mark: 'B' }, i: { m: 'spider', n: ['n', 'e', 'e'], rm: 2, t: 'diff' }, j: { m: 'ooze', n: ['-', 'n', 'n'], rm: 2, t: 'diff' }, k: { m: 'ooze', n: ['e', 'n', 'e'], rm: 2, t: 'diff' }, l: { m: 'spider', n: ['n', 'n', 'e'], rm: 2, t: 'diff' }, m: M('rat', 'e', 'e', 'e', 2), n: M('spider', '-', 'n', 'n', 2), p: M('rat', 'n', 'e', 'e', 3), q: M('rat', '-', '-', 'n', 3), r: M('rat', '-', 'n', 'e', 3), s: M('rat', 'n', 'n', 'e', 3), t: M('rat', '-', 'n', 'n', 3), u: M('rat', 'e', 'e', 'e', 3), v: { ob: 'lever', id: 'sluice', stand: 1, t: 'f' } },
+      map: ['SSS', 'SSS', ':::', 'abo', 'cdc', ':e:', '...', 'D', '..f..gh.X', ':::i:j:X', '::::::k:X', 'l::::j:X', '.omn.gh.X', '  D', '  .p', ' ..q', '  r..', '  stu', '   u^^', '   ^v'] },
+    312: { foes: {}, thorns: { a1: 1, a2: 1, b1: 1, b2: 1, c1: 1, c2: 1 }, note: 'Every pillar hurts whoever strikes it, from near or far.', legend: { a: T('Pillar', 'a1', 1, 1), b: M('wight', 'n', 'n', 'n', 2), c: M('monk', 'n', 'n', 'e', 2), d: T('Great pillar', 'c1', 3, 2), e: { mark: 'A' }, f: M('wight', '-', '-', 'n', 2), g: T('Pillar', 'a2', 1, 1), h: M('monk', 'n', 'e', 'e', 2), i: M('wight', '-', 'n', 'n', 2), j: T('Pillar', 'b1', 1, 1), k: T('Great pillar', 'c2', 3, 2), l: { mark: 'B' }, m: T('Pillar', 'b2', 1, 1) },
+      map: ['     ....', '     .a..', ' .:b.....', 'c.:.L....', ' d.:.e..S', 'c.f: .g.S', '     ....', 'h.i: .j.S', ' k.:.l..S', 'h.:.L....', ' .:b.....', '     .m..', '     ....'],
+      zones: ['     1111', '     1111', ' 22221111', '2222 1111', ' 22221111', '2222 1111', '     1111', '2222 1111', ' 22221111', '2222 1111', ' 22221111', '     1111', '     1111'] },
+    313: { foes: {}, lose: null, note: 'The slime in the basin makes a bat every other round, as long as it lives.',
+      rules: [{ on: 'start', every: 1, if: function (Q) { return Q.alive('A') && Q.age(3) % 2 === 1; }, do: function (Q) { Q.place('bat 1n / 1e / 1e', '@A'); } }],
+      legend: { a: M('ooze', 'n', 'e', 'e', 1), b: M('bat', 'e', 'e', 'e', 1), c: M('bat', '-', '-', 'e', 1), d: { t: 'pit' }, e: M('ooze', 'n', 'n', 'e', 1), f: M('bat', '-', 'e', 'e', 1), g: M('acolyte', 'n', 'n', 'e', 2), h: M('acolyte', '-', 'n', 'n', 2), i: M('ooze', '-', '-', 'n', 3), j: M('acolyte', 'e', 'e', 'e', 2), k: M('ooze', 'n', 'n', 'e', 3), l: M('acolyte', 'n', 'n', 'e', 3), m: { m: 'ooze', n: ['e', 'e', 'e'], rm: 3, t: 'diff', mark: 'A' }, n: M('acolyte', 'n', 'e', 'e', 3), p: M('bat', 'n', 'n', 'e', 2), q: M('bat', 'e', 'e', 'e', 2), r: M('bat', '-', 'n', 'e', 2), s: M('ooze', '-', 'n', 'n', 3), t: { tr: 5 }, u: M('bat', 'n', 'e', 'e', 2) },
+      map: ['a.bc.SS', '.ddddd', '.dddddd', '.ddddd', 'e.fb.SS', 'D', '...', '..', 'g.h .io', 'hj .kl:', '..o...m:', '..D..n:', 'pqr.s.o', 'tu'],
+      zones: ['1111111', '111111', '1111111', '111111', '1111111', ' ', '222', '22', '222 333', '22 3333', '22233333', '22 3333', '2223333', '22'] },
+    314: { foes: {}, lose: null, note: 'From round 2, a spider beside an acolyte turns into elite bats.',
+      legend: { a: M('spider', 'n', 'e', 'e', 1), b: M('acolyte', '-', 'n', 'e', 1), c: M('spider', '-', '-', 'e', 1), d: M('acolyte', 'e', 'e', 'e', 1), e: M('spider', 'e', 'e', 'e', 1), f: M('spider', '-', 'e', 'e', 2), g: M('spider', 'n', 'n', 'e', 2), h: M('acolyte', 'e', 'n', 'e', 2), i: M('spider', 'n', 'e', 'e', 2), j: { tr: 15 }, k: M('spider', '-', '-', 'e', 2), l: M('acolyte', 'n', 'e', 'e', 2), m: M('spider', 'e', 'e', 'e', 2) },
+      map: ['   a..S', ' b.a.SS', ' cd...S', ' e.', ' D', 'f....f', ' ......', '.o..o.', ' g.h.i.', '..oo..', ' ..j...', 'ko..ok', ' .l.l$.', 'm$...m'] },
+    315: { foes: {}, legend: { a: G('C', 1), b: M('acolyte', 'n', 'e', 'e', 1), c: M('acolyte', 'n', 'n', 'e', 2), d: M('acolyte', 'n', 'e', 'e', 2), e: G('A', 3), f: G('A', 2), g: G('B', 3), h: G('B', 2), i: G('C', 3), j: M('acolyte', 'n', 'n', 'e', 3), k: M('acolyte', 'n', 'e', 'e', 3) },
+      map: ['   SSSS', '   ...', '   ..a.', '   .b.', '    DD', '  .....', '   ....', '  c...d', 'e.L..f.L.g', '..:::::..', '   ..h.', '  :::::', 'i.L..f.L.e', '.j..c..k.'],
+      zones: ['   1111', '   111', '   1111', '   111', '      ', '  22222', '   2222', '  22222', '33 2222 33', '332222233', '   2222', '  22222', '33 2222 33', '332222233'],
+      pairs: ['2,5 2,4', '8,9 9,8', '8,5 8,4', '8,0 9,0', '10,5 10,4', '12,9 13,8', '12,5 12,4', '12,0 13,0'] },
+    316: { foes: {}, legend: { a: { mark: 'C' }, b: { mark: 'B' }, c: { mark: 'A' }, d: { mark: 'E' } },
+      map: ['.abc..', '...oo.', '.oo...', 'b...SS', 'cd...S', 'b...SS', '.oo...', '...oo.', '.abc..'] },
+    317: { foes: {}, toll: 0, cross: { from: 'A', to: 'B', cost: 4 }, note: 'The hole in the wall (GAP) costs 4 moves and leads one way. Nobody can shoot through it. Once the last door is open, a ghoul comes every round.',
+      legend: { a: M('ghoul', 'n', 'n', 'e', 1), b: M('ghoul', 'n', 'e', 'e', 1), c: M('ghoul', 'e', 'e', 'e', 1), d: { tr: 3 }, e: M('ghoul', '-', 'n', 'e', 1), f: { boss: 'unlit', rm: 3 }, g: M('ghoul', '-', '-', 'n', 2), h: M('bat', 'n', 'e', 'e', 2), i: M('ghoul', '-', 'n', 'n', 2), j: M('bat', 'n', 'n', 'e', 2), k: M('ghoul', 'e', 'e', 'e', 2), l: { mark: 'C' } },
+      map: ['SSSSS', '....', '....a', 'bco.', 'AA.eo', '', 'd...o..', '.f....', 'o......', '     D', 'BBg:::o', '..hooo', 'iojk..l'],
+      zones: ['11111', '1111', '11111', '1111', '11111', '', '3333333', '333333', '3333333', '      ', '2222222', '222222', '2222222'] }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -1178,7 +1178,7 @@ html.desk #order{display:flex!important}
 #board #order .ord.maybe canvas{border-style:dashed}
 #board #order.many .ord{width:38px}#board #order.many .ord canvas{width:34px;height:34px}
 html.desk #board #order{position:absolute;top:10px;left:50%;right:auto;transform:translateX(-50%);max-width:96%;gap:14px;z-index:6}
-html.desk #board #order .ord{width:92px}html.desk #board #order .ord canvas{width:58px;height:58px;border-width:4px}
+html.desk #board #order .ord{width:max-content;min-width:92px}html.desk #board #order .ord canvas{width:58px;height:58px;border-width:4px}
 html.desk #board #order .ord b{font-size:17px;line-height:22px;padding:0 8px;margin-top:-12px}
 html.desk #board #order .ord span{display:block;font:700 16px/18px var(--tx);color:#ffe9b8;text-align:center;text-shadow:0 1px 2px #000,0 0 5px #000;white-space:nowrap}
 #order .ord:focus-visible{outline:3px solid #fff;outline-offset:2px}

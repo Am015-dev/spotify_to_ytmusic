@@ -3,7 +3,7 @@
   'use strict';
   var D = g.WDD, E = g.WD, W = g.WDR;
   function foes(G, f) { var l = G.figs.filter(function (o) { return o.team !== f.team && o.pos && (o.kind !== 'obj' || f.team === 'h'); }); return f.team === 'h' ? W.pub.wise(G, l) : l; }
-  function nearestFoeDist(G, f, k) { var best = 99; foes(G, f).forEach(function (o) { var d = E.dist(k || f.pos, o.pos); if (d < best) best = d; }); return best; }
+  function nearestFoeDist(G, f, k) { var best = 99; foes(G, f).forEach(function (o) { var d = E.dist(k || f.pos, o.pos, G); if (d < best) best = d; }); return best; }
   // goal hexes the party should head for when no monster is in sight
   function goalHexes(G) {
     var gl = W.pub.aim(G), out = [], shut = {}; Object.keys(G.hex).forEach(function (k) { var o = G.hex[k].ob; if (o && o.t === 'gate' && !o.open && E.seen(G, k)) shut[o.id] = 1; });
@@ -13,16 +13,18 @@
       if (h.plate && bars) out.push(k);
       if ((gl.t === 'escape' || gl.t === 'reach') && h.ex) out.push(k);
       if (gl.t === 'loot' && h.tr) out.push(k);
-      if (h.ob && W.usable(G, k) && ((gl.t === 'light' && h.ob.t === 'candle') || (gl.t === 'free' && h.ob.t === 'cage') || (h.ob.t === 'lever' && shut[h.ob.link]) || (gl.t === 'look' && h.ob.t === 'crate') || (gl.t === 'pull' && h.ob.id))) out.push(k);
+      if (h.ob && W.usable(G, k) && ((gl.t === 'light' && h.ob.t === 'candle') || (gl.t === 'free' && h.ob.t === 'cage') || (h.ob.t === 'lever' && shut[h.ob.link]) || (gl.t === 'pull' && h.ob.id))) out.push(k);
+      if (gl.t === 'look' && h.lot || gl.t === 'pull' && h.ob && h.ob.stand && !h.ob.cool) out.push(k);
       if (gl.t === 'protect' && G.figs.some(function (f) { return f.ally && f.pos === k; })) out.push(k);
       if (h.t === 'door' && !h.open && !h.lock) out.push(k);
     });
     return out;
   }
+  function spots(l) { return l.map(function (o) { return o.pos; }).concat(l.filter(function (o) { return o.pos2; }).map(function (o) { return o.pos2; })); }   // every space they stand on
   // walking distance from a set of hexes (walls and pillars respected, doors passable)
   function field(G, targets) {
     var F = {}, q = targets.slice(); targets.forEach(function (k) { F[k] = 0; });
-    for (var i = 0; i < q.length; i++) { var k = q[i]; E.nb(k).forEach(function (n) { var h = G.hex[n]; if (!h || F[n] != null || !E.stand(h) || !E.seen(G, n)) return; F[n] = F[k] + 1; q.push(n); }); }
+    for (var i = 0; i < q.length; i++) { var k = q[i]; W.steps(G, k, 1).forEach(function (n) { var h = G.hex[n]; if (!h || F[n] != null || !E.stand(h) || !E.seen(G, n)) return; F[n] = F[k] + 1; q.push(n); }); }
     return F;
   }
   // what one lasting use is worth, per kind (craft.js): v = its number
@@ -83,7 +85,7 @@
       var o = G.hex[k].ob, v = 0, d = E.nb(f.pos).indexOf(k), nr = function (n) { return fs.filter(function (m) { return E.dist(m.pos, k) <= n; }).length; };
       if (o.t === 'candle') { v = gl.t === 'light' ? 9 : 3; if (gl.t === 'light') { var dark = Object.keys(G.hex).filter(function (x) { var c = G.hex[x].ob; return c && c.t === 'candle' && !(c.lit > 0); }).length; v = dark ? 9 : 0; } }
       else if (o.t === 'cage') v = 8;
-      else if (o.t === 'crate') v = fs.length > 2 ? 0 : 8; else if (o.id === 'sluice') v = fs.length > 1 ? 0 : 9;
+      else if (o.id === 'sluice') v = fs.length > 1 ? 0 : 9;
       else if (o.t === 'lever') { var sh = Object.keys(G.hex).some(function (x) { var c = G.hex[x].ob; return c && c.t === 'gate' && c.id === o.link && !c.open; }); v = (o.link && sh ? 6 : 0) + (o.water && G.water > 0 ? 4 : 0); }
       else if (o.t === 'barrel') { var p = W.rollPath(G, f.pos, k), t = p.hit && E.fig(G, p.hit); v = t && t.team === 'm' ? 5 : 0; }
       else if (o.t === 'shelf') { var b = E.figAt(G, E.nb(k)[d]); v = b && b.team === 'm' ? 5 : 0; }
@@ -141,14 +143,14 @@
       case 'move': {
         var act = G.act.q.slice(G.act.i + 1), atk = act.filter(function (a) { return a.t === 'atk'; })[0];
         var range = atk ? (atk.r || 1) : 1, fs = foes(G, f), gl = goalHexes(G);
-        var bestK = null, bs = -1e9, FF = field(G, fs.map(function (o) { return o.pos; })), GF = field(G, gl);
+        var bestK = null, bs = -1e9, FF = field(G, spots(fs)), GF = field(G, gl);
         A.hexes.forEach(function (k) {
           var s = 0, d = FF[k] != null ? FF[k] : 99;
-          if (atk && fs.some(function (o) { return E.dist(k, o.pos) <= range && E.los(G, k, o.pos); })) s += 100 - (range > 1 && d === 1 ? 30 : 0);
+          if (atk && fs.some(function (o) { return E.dist(k, W.at(G, k, o), G) <= range && E.los(G, k, W.at(G, k, o)); })) s += 100 - (range > 1 && d === 1 ? 30 : 0);
           var sc = { goal: W.pub.aim(G) }, wk = /light|free/.test(sc.goal.t) || /look|pull/.test(sc.goal.t) && fs.length < 3;
           if (wk) { var g2 = GF[k] != null ? GF[k] : 99; if (g2 < 99) s -= g2 * 6; if (g2 <= 1) s += 60; }
           if (sc.goal.t === 'escape' || sc.goal.t === 'reach') { var gd = GF[k] != null ? GF[k] : 99; if (gd < 99) s -= gd * 6; if (G.hex[k].ex) s += 60; }
-          if (sc.goal.t === 'loot' && G.hex[k].tr) s += 80;
+          if (sc.goal.t === 'loot' && G.hex[k].tr || sc.goal.t === 'look' && G.hex[k].lot) s += 80;
           if (sc.goal.t === 'escort' && G.hex[k].ex) s -= 40;   // keep the exits free for the ally
           if (sc.goal.t === 'survive' && fs.length && d < 99) s += Math.min(d, 5) * 5 - (atk && d <= range ? 0 : 0); else if (fs.length && d < 99) s -= d * 3; else { var gdd = GF[k] != null ? GF[k] : 99; s -= gdd * 4; }
           if (G.hex[k].coin) s += 2; if (f.clap && f.clap.at === k) s += 12;
@@ -227,5 +229,5 @@
     if (m.t === 'tgt' && A.h === 'target') { var f = E.fig(G, A.id); return { t: 'tgt', id: A.ids.slice().sort(function (a, b) { return E.dist(f.pos, E.fig(G, a).pos) - E.dist(f.pos, E.fig(G, b).pos); })[0] }; }
     return m;
   }
-  g.WDAI = { choose: choose, plan: plan, halfValue: halfValue, pairValue: pairValue, foes: foes, field: field, goalHexes: goalHexes };
+  g.WDAI = { choose: choose, plan: plan, halfValue: halfValue, pairValue: pairValue, foes: foes, field: field, spots: spots, goalHexes: goalHexes };
 })(typeof window !== 'undefined' ? window : globalThis);

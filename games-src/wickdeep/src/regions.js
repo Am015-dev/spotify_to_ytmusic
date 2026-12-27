@@ -47,7 +47,7 @@
   W.off = function (L, flags) { return !!((L.if && !flags[L.if]) || (L.ifnot && flags[L.ifnot])); };
   var BLOCK = { candle: 1, lever: 1, gate: 1, barrel: 1, shelf: 1, bell: 1, cage: 1, altar: 1, crate: 1 };
   W.hex = function (h, L) {
-    if (L.ob) { var o = h.ob = { t: L.ob }; ['lit', 'link', 'id', 'water', 'flip', 'at', 'm'].forEach(function (p) { if (L[p] != null) o[p] = L[p]; }); if (o.t === 'candle') o.lit = o.lit || 0; if (BLOCK[o.t]) h.t = 'o'; }
+    if (L.ob) { var o = h.ob = { t: L.ob }; ['lit', 'link', 'id', 'water', 'flip', 'at', 'm', 'stand'].forEach(function (p) { if (L[p] != null) o[p] = L[p]; }); if (o.t === 'candle') o.lit = o.lit || 0; if (BLOCK[o.t]) h.t = 'o'; }
     if (L.tr) h.tr = 1;
     ['lo', 'cur', 'hi', 'web', 'mark'].forEach(function (p) { if (L[p] != null) h[p] = L[p]; });
   };
@@ -92,7 +92,7 @@
   W.wake = function (G, f) { if (!f.asleep) return; delete f.asleep; ev(G, { e: 'wake', id: f.id }); };
   W.placed = function (G, f, L) { if (L && L.prey) f.prey = 1; if (L && L.born) f.born = L.born; if (reg(G) === 'market' && f.kind === 'mon' && !f.prey) f.asleep = 1; };
   W.push = function (G) { return reg(G) === 'salt' ? 1 : 0; };
-  W.pit = function (G, k, f) { var h = G.hex[k]; return !!h && h.t === 'pit' && E.seen(G, k) && !light(f, G); };
+  W.pit = function (G, k, f) { var h = G.hex[k]; return !!h && h.t === 'pit' && !h.out && E.seen(G, k) && !light(f, G); };
   // into a hole: a normal foe is gone; the rest take 4 and climb back out
   W.fall = function (G, f, k, src) {
     init(); ev(G, { e: 'fall', id: f.id, k: k, gone: !isTough(f) });

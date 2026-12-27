@@ -34,7 +34,7 @@
   function ahead(G) {
     var s = D.SCEN[G.sc], P = G.pr; if (!P || !s.rules || s.id === 320) return { hp: 0, n: 0 };   // 320: nobody has to open the wrong crates
     var key = [G.sc, G.np, G.L, Object.keys(P.f)].join(), o = AHEAD[key]; if (o) return o; o = AHEAD[key] = { hp: 0, n: 0, sh: 0 };
-    var add = function (t) { W.pub.foes(t, G.np).forEach(function (x) { var st = D.monStats(x.m, G.L, x.e); o.hp += st.hp * (1 + 0.3 * (st.shd || 0)); o.n++; o.sh = Math.max(o.sh, st.shd || 0); }); }, q = new Proxy({}, { get: function (_, k) { return k === 'place' ? add : k === 'C' ? G.np : k === 'L' ? G.L : function () { return 0; }; } });
+    var add = function (t) { W.pub.foes(t, G.np).forEach(function (x) { var st = D.monStats(x.m, G.L, x.e); o.hp += st.hp * (1 + 0.3 * (st.shd || 0)); o.n++; o.sh = Math.max(o.sh, st.shd || 0); }); }, q = new Proxy({}, { get: function (_, k) { return k === 'place' ? add : k === 'each' ? function (t, m) { Object.keys(G.hex).forEach(function (x) { if (G.hex[x].mark === m) add(t); }); } : k === 'C' ? G.np : k === 'L' ? G.L : function () { return 0; }; } });
     s.rules.forEach(function (r, i) { if (!r.every && P.f[i] == null) r.do(q); }); return o;
   }
   // what a foe does on average next round to somebody d hexes away: its whole deck, card by card
@@ -76,7 +76,7 @@
     var need = Math.max(3, left / Math.max(1, live.length) / T.rate + 1.5 * Object.keys(G.hex).filter(function (k) { return G.hex[k].t === 'door' && !G.hex[k].open; }).length + 1);
     var last = /311|313|318|325/.test(s.id) ? 5 : 1, all = last > 1 ? 1.4 : 1;   // where nobody may drop out, everybody is worth more
     E.heroes(G).forEach(function (h) {
-      if (h.exh) { v -= T.out * last; return; }
+      if (h.away) { v += 300; return; } if (h.exh) { v -= T.out * last; return; }
       var t = turns(h.hand.length, h.disc.length), low = Math.min(h.hp, 5);
       v += T.turn * Math.min(t, need) + T.spare * Math.max(0, t - need) + all * (T.hp * h.hp + T.low * low) + T.pers * h.pers.length;
       if (A0.sh > 1) v += T.save * h.hand.concat(h.disc).filter(big).length;   // a shelled foe is still to come: keep them for it
@@ -90,7 +90,7 @@
     var A = AI.foes(G, live[0] || { team: 'h' }), run = /escape|reach|loot|look|pull|light|free/.test(aim.t), goal = AI.goalHexes(G);
     if (run && goal.length) { var GF = AI.field(G, goal); live.forEach(function (h) { if (h.pos) v -= (aim.t === 'escape' ? 7 : 3) * near(G, GF, h.pos); }); }
     if (!(run && aim.t === 'escape')) {
-      if (A.length) { var F = AI.field(G, A.map(function (o) { return o.pos; })); live.forEach(function (h) { if (h.pos) v -= T.dist * Math.max(0, near(G, F, h.pos) - (h.cls === 'warden' || h.cls === 'ratter' ? 1 : 2)); }); }
+      if (A.length) { var F = AI.field(G, AI.spots(A)); live.forEach(function (h) { if (h.pos) v -= T.dist * Math.max(0, near(G, F, h.pos) - (h.cls === 'warden' || h.cls === 'ratter' ? 1 : 2)); }); }
       else if (!run && goal.length) { var DF = AI.field(G, goal); live.forEach(function (h) { if (h.pos) v -= T.door * Math.min(14, near(G, DF, h.pos)) + T.dist * 6; }); }   // never worse than with the last foe still standing: a cleared room is a gain
     }
     live.forEach(function (h) { v += 0.4 * h.coins; });
@@ -103,14 +103,14 @@
   function top(l, n, f) { return l.map(function (x) { return [f(x), x]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, n).map(function (x) { return x[1]; }); }
   function text(m) { var c = D.CARD[m.c]; return m.basic ? (m.h === 'top' ? 'a2' : 'm2') : m.h === 'top' ? c.top : c.bot; }
   function hexes(G, f, A, n) {   // where a move may end: the quick player's spot, the best spots to strike from, the safest of them
-    var q = AI.choose(G), l = q.t === 'hex' ? [q.k] : [], foes = AI.foes(G, f), F = AI.field(G, foes.map(function (o) { return o.pos; })), all = G.figs.filter(function (o) { return o.team === 'm' && o.kind !== 'obj' && o.pos; });
+    var q = AI.choose(G), l = q.t === 'hex' ? [q.k] : [], foes = AI.foes(G, f), F = AI.field(G, AI.spots(foes)), all = G.figs.filter(function (o) { return o.team === 'm' && o.kind !== 'obj' && o.pos; });
     var gl = AI.goalHexes(G), GF = gl.length ? AI.field(G, gl) : {}, reach = [];
     f.hand.forEach(function (c) { if (f.sel && f.sel.indexOf(c) >= 0) reach.push(D.CARD[c]); });
     var rs = {}; rs[1] = 1; reach.forEach(function (c) { E.parse(c.top + ',' + c.bot).forEach(function (a) { if (a.t === 'atk' || a.t === 'aff' || a.t === 'force') rs[a.r || a.reach || 1] = 1; }); }); rs = Object.keys(rs).map(Number);
     var info = A.hexes.map(function (k) {
       var h = G.hex[k], bad = (h.t === 'trap' ? 20 : 0) + (h.t === 'haz' ? 6 : 0), risk = 0, d = 99;
-      all.forEach(function (o) { var x = E.dist(k, o.pos); if (x < d) d = x; risk += x <= 1 ? 1 : x <= 3 ? 0.6 : x <= 5 ? 0.25 : 0; });
-      return { k: k, bad: bad, risk: risk, d: d, hit: rs.map(function (r) { return foes.filter(function (o) { return E.rdist(G, k, o.pos) <= r && E.los(G, k, o.pos); }).length; }), f: F[k] == null ? 30 : F[k], g: GF[k] == null ? 30 : GF[k], c: h.coin || 0 };
+      all.forEach(function (o) { var x = E.dist(k, o.pos, G); if (x < d) d = x; risk += x <= 1 ? 1 : x <= 3 ? 0.6 : x <= 5 ? 0.25 : 0; });
+      return { k: k, bad: bad, risk: risk, d: d, hit: rs.map(function (r) { return foes.filter(function (o) { var p = W.at(G, k, o); return E.rdist(G, k, p) <= r && E.los(G, k, p); }).length; }), f: F[k] == null ? 30 : F[k], g: GF[k] == null ? 30 : GF[k], c: h.coin || 0 };
     });
     var add = function (list) { list.forEach(function (x) { if (l.indexOf(x.k) < 0) l.push(x.k); }); };
     rs.forEach(function (r, i) { add(top(info.filter(function (x) { return x.hit[i]; }), r > 1 ? 2 : 1 + (n > 4), function (x) { return Math.min(2, x.hit[i]) * 1.2 - x.risk - x.bad + 0.3 * x.c - (r > 1 && x.d <= 1 ? 1.5 : 0); })); });

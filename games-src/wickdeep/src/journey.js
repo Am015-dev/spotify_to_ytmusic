@@ -151,7 +151,6 @@
       b.setAttribute('aria-label', s.n + (st === 'done' ? ', won' : st === 'open' ? ', open' : ', closed. ' + W.opensBy(s))); b.innerHTML = '<span class="pcoin" style="background-image:url(' + WD_MAP[img] + ')"></span><span class="no" hidden>' + s.id + '</span><span class="pname">' + esc(s.n) + '</span>';
       b.addEventListener('click', function () { card(s, box); }); box.appendChild(b);
     });
-    if (window.WDDELVE && book() !== 'road') { var dp = w ? [1040, 940] : [68, S[1] - BAND + 300], wl = el('button', 'node pin open delve'); wl.type = 'button'; wl.style.left = dp[0] / S[0] * 100 + '%'; wl.style.top = dp[1] / S[1] * 100 + '%'; wl.setAttribute('aria-label', 'The Old Well: a new dungeon every time'); wl.innerHTML = '<span class="wellp"><svg viewBox="-50 -78 100 100">' + E(0, 8, 42, 13, 'rgba(8,8,16,.4)') + P([-34, 4, -34, -20, 34, -20, 34, 4], '#8b909a') + L('M-20 -20v24M0 -20v24M20 -20v24M-34 -8h68', '#5a606c', 2) + E(0, -20, 34, 11, '#a7acb6', 2.4) + E(0, -20, 25, 7, '#0c0e18', 2) + L('M-30 -22v-36M30 -22v-36', '#7a5636', 5) + P([-40, -54, 0, -76, 40, -54], '#5c3440') + L('M0 -58v30', '#d8c79c', 2.2) + '</svg></span><span class="pname">The Old Well</span>'; wl.addEventListener('click', function () { WDDELVE.open(box); }); box.appendChild(wl); }
     return box;
   }
   function card(s, box) {
