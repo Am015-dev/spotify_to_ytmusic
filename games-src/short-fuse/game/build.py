@@ -40,9 +40,9 @@ for f in ORDER:
     else:src=rd(SRC.get(f,os.path.join(D,f)))
     src=src.replace('</script','<\\/script')
     body=body.replace(tag,'<script>\n'+src+'\n</script>')
-# ?look=3d: one lazy file, the bomb in 3D (three.js is in the page already); the page asks for it only then. It is written to games/short-fuse/models/, which goes out with the page
+# 3D is the normal look: one lazy file, the bomb in 3D (three.js is in the page already), fetched through GXL3 (shell/gx-look3d.js + look3d.js). It is written to games/short-fuse/models/, which goes out with the page
 b3=rd(os.path.join(D,'bomb3d.js'));M3=os.path.join(SP,'..','games','short-fuse','models');os.makedirs(M3,exist_ok=True);open(os.path.join(M3,'bomb3d.js'),'w',encoding='utf-8').write(b3)
-body=body.replace('</body>','<script>\n'+rd(os.path.join(D,'look3d.js')).replace('@V@',__import__('hashlib').md5(b3.encode('utf-8')).hexdigest()[:8])+'\n</script>\n</body>',1)
+body=body.replace('</body>','<script>\n'+rd(os.path.join(SP,'shell','gx-look3d.js'))+'\n'+rd(os.path.join(D,'look3d.js')).replace('@V@',__import__('hashlib').md5(b3.encode('utf-8')).hexdigest()[:8])+'\n</script>\n</body>',1)
 body=body.replace('</body>','<script>\n'+rd(os.path.join(D,'dev.js'))+'\n</script>\n<script>\n'+rd(os.path.join(SP,'shell','gx-devreport.js'))+'\n</script>\n</body>',1)   # dev bug notes: inert unless ?dev=1
 out=h+body
 out=out.replace('__GX_BUILD_MD5__',__import__('hashlib').md5(out.encode('utf-8')).hexdigest())

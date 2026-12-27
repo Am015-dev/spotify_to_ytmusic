@@ -76,7 +76,7 @@
     var ask = b.ph === 'p' && b.pk && b.pk.k === 'hero' && !UI.rolling && E.okPick(i); if (ask) { p.classList.add('glow'); p.setAttribute('data-ch', i); }   // "who gets it?": the figure itself is the answer
     on(p, function () { if (UI.busy) return; if (ask) return chDo(i); if (b.ph === 'p' && !me && !b.pk && !b.dw && E.performMove({ t: 'swap', h: i })) { UI.sel = -1; render(); return; } tellHero(i); });
     p.appendChild(h('div', 'tvfig', null, [h('i', 'tvring'), A('hero-' + hh.k, '', { noph: 1 })])); p.appendChild(toks(hh, 1, FC && FC.tot[i])); p.appendChild(slab(nm + (hh.done && b.ph === 'p' ? ' ✓' : ''), hh, 1));
-    if (FC && !hh.dead && (FC.tot[i] || incoming(g, i))) p.appendChild(h('span', 'linc' + (FC.tot[i] ? ' cut' : ''), FC.tot[i] >= hh.hp ? 'would fall' : FC.tot[i] ? '-' + FC.tot[i] + ' HP' : 'safe'));   // what the end of this turn costs, all foes together
+    if (FC && !hh.dead && (FC.tot[i] || incoming(g, i))) p.appendChild(h('span', 'linc' + (FC.tot[i] ? ' cut' : ''), FC.tot[i] >= hh.hp ? 'would fall' : FC.tot[i] ? '-' + FC.tot[i] + ' HP' + (FC.self[i] ? ' (' + FC.self[i] + ' at turn end)' : '') : 'safe'));   // what the end of this turn costs, all foes together
     if (PV && (PV.blk[i] > 0 || PV.heal[i] > 0)) p.appendChild(h('div', 'w4hb', PV.blk[i] > 0 ? '+' + PV.blk[i] + ' block' : '+' + PV.heal[i] + ' HP')); return p;
   }
   function foeCell(g, b, e, i, tgt, PV, cur, FC) {
@@ -118,7 +118,7 @@
     if (UI.sel >= 0 && my && !b.pk && !b.dw && g.hs[b.cur] && g.hs[b.cur].hand[UI.sel]) { var kwb = kwBox([g.hs[b.cur].hand[UI.sel]]); if (kwb) st.appendChild(h('div', 'kwf', null, [kwb])); }
     var tgt = my && !b.dw && (b.pk ? b.pk.k === 'foe' : (UI.sel === 's' || UI.sel >= 0) && needTarget()), PV = previewSel(g, b), FC = my && !UI.rolling ? E.previewEnd() : null, many = b.en.length > 3, fk = g.act + ':' + g.floor + ':' + g.at;
     if (!UI.fs || UI.fs.key !== fk) UI.fs = { key: fk, kind: b.kind, hp0: g.hs.reduce(function (a, x) { return a + x.hp; }, 0), mhp: g.hs.reduce(function (a, x) { return a + x.mhp; }, 0), waste: 0, turns: 1, over: 0 }; UI.fs.turns = Math.max(UI.fs.turns, b.turn || 1);
-    var foes = []; b.en.forEach(function (e, i) { if (!(e.dead && (e.splitDone || many))) foes.push([e, foeCell(g, b, e, i, tgt, PV, cur, FC)]); });
+    var foes = []; b.en.forEach(function (e, i) { if (!(e.dead && (!UI.busy || e.splitDone || many))) foes.push([e, foeCell(g, b, e, i, tgt, PV, cur, FC)]); });
     var rows = h('div', 'rows'), solo = g.hs.length === 1, top = solo ? [] : foes.filter(function (q) { return D.ENEMIES[q[0].id].boss; }), nr = 0;
     var add = function (hc, list, cls) { nr++; rows.appendChild(h('div', 'row f' + list.length + (cls || ''), null, [hc, h('div', 'foes', null, list.map(function (q) { return q[1]; }).concat(list.length ? [] : [h('span', 'clear', 'Row clear')]))])); };
     if (top.length) { nr++; rows.appendChild(h('div', 'row top', null, [h('div', 'foes', null, top.map(function (q) { return q[1]; }))])); }
@@ -183,7 +183,7 @@
   }
   // catch up: at the start of act 2 or later a new hero may join
   function joinBar(tools, g) {
-    var bar = h('div', 'seg tvjoin'); bar.id = 'join'; bar.appendChild(h('b', '', 'Add a hero:'));
+    var bar = h('div', 'seg tvjoin'); bar.id = 'join'; bar.appendChild(h('b', '', 'Add a hero? A partner with their own cards; foes grow too.'));
     heroList(g.xt).forEach(function (k) { if (g.hs.some(function (x) { return x.k === k; })) return; var b = on(h('button', 'on', D.H[k].name.split(' ')[0]), function () { E.performMove({ t: 'join', k: k }); render(); }); b.setAttribute('data-join', k); bar.appendChild(b); }); tools.appendChild(bar);
   }
   function mapScr() {
@@ -195,18 +195,22 @@
     var put = function (e, p) { e.style.left = p.x + 'px'; e.style.top = p.y + 'px'; return e; };
     g.map.forEach(function (n) {
       var p = pos(n), ok = rc.indexOf(n.id) >= 0, hid = n.hid && !n.vis, b = put(h('button', 'node t-' + (hid ? 'v' : n.t) + (ok ? ' glow' : '') + (n.vis ? ' vis' : '') + (g.at === n.id ? ' here' : ''), null, [ok ? h('i', 'tvring') : null, pic('st-' + (hid ? 'v' : n.t)), hid ? h('b', 'tvhid', '?') : nodeIc(n.t)]), p); b.setAttribute('aria-label', (hid ? 'Face down token' : NODEL[n.t]) + ', floor ' + n.f); if (n.burn) { b.classList.add('burn'); b.appendChild(h('span', 'w4ntag hot key', 'Green key')); }
-      if (ok) { if (n.c > 2.2) b.classList.add('lft'); b.appendChild(h('span', 'w485nl', hid ? 'Face down' : NODEL[n.t])); if (!hid && NODEHINT[n.t]) b.appendChild(h('span', 'w4ntag', NODEHINT[n.t]()));
+      if (ok) { if (n.c > 2.2 || rc.some(function (q) { var d = g.map[q].c - n.c; return d > 0 && d < 1.6; })) b.classList.add('lft'); b.appendChild(h('span', 'w485nl', hid ? 'Face down' : NODEL[n.t])); if (!hid && NODEHINT[n.t]) b.appendChild(h('span', 'w4ntag', NODEHINT[n.t]()));
         on(b, function () { var go = function () { E.performMove({ t: 'go', n: n.id }); UI.sel = -1; render(); if (G().scr === 'battle') beginBattleUI(); }, enter = function () { if (n.t === 'b' && UI.camp && UI.bossLine && !(window.GXT && GXT.active())) UI.bossLine('pre').then(go); else go(); };
           if (UI.walk) return; if (!moOk()) return enter(); UI.walk = 1; b.classList.add('goal'); m.querySelectorAll('.pawn').forEach(function (q) { put(q, p); }); note('Walking to: ' + (hid ? 'a face down token' : NODEL[n.t]) + '.', 1000); setTimeout(function () { UI.walk = 0; enter(); }, 1000); });
       } else b.disabled = true; inn.appendChild(b);
     });
-    var at = g.at >= 0 && g.map[g.at] ? pos(g.map[g.at]) : { x: w / 2, y: hh * .99 }, nh = g.hs.length; g.hs.forEach(function (x, i) { var pw = put(h('div', 'pawn', null, [A('hero-' + x.k, '', { noph: 1 })]), at); pw.style.setProperty('--i', nh === 1 ? .8 : i - (nh - 1) / 2 + (i >= nh / 2 ? .35 : -.35)); pw.setAttribute('aria-hidden', 'true'); inn.appendChild(pw); });
-    // the line stands just below the ringed rooms, on the way we came, so the eye does not leave the place where we choose
-    (function () { var ln = m.querySelector('.w7now'), G0 = rc.map(function (id) { return pos(g.map[id]); }); if (!ln || !G0.length) return; var ox = hide.offsetLeft - (W ? hide.offsetWidth / 2 : 0) + inn.offsetLeft, oy = hide.offsetTop + inn.offsetTop, low = Math.max.apply(0, G0.map(function (q) { return q.y; })), y = Math.max(low, g.at >= 0 ? pos(g.map[g.at]).y : 0) + S * (g.at >= 0 ? 1.02 : .95) + oy, x = ox + G0.reduce(function (a, q) { return a + q.x; }, 0) / G0.length; ln.style.bottom = 'auto'; ln.style.top = Math.min(y, m.clientHeight - (W ? 66 : 108)) + 'px'; ln.classList.add('by'); var half = W ? 260 : 150; ln.style.left = Math.max(half + 4, Math.min(m.clientWidth - half - 4, x)) + 'px'; })();
+    var at = g.at >= 0 && g.map[g.at] ? pos(g.map[g.at]) : { x: w / 2, y: hh * .99 }, nh = g.hs.length; g.hs.forEach(function (x, i) { var pw = put(h('div', 'pawn', null, [A('hero-' + x.k, '', { noph: 1 })]), at); pw.style.setProperty('--i', nh === 1 ? -.8 : i - (nh - 1) / 2 + (i >= nh / 2 ? .35 : -.35)); pw.setAttribute('aria-hidden', 'true'); inn.appendChild(pw); });
     m.appendChild(h('div', 'tvleg', null, 'mersvt'.split('').map(function (k) { return h('span', 't-' + k, null, [h('i', '', null, [pic('st-' + k), nodeIc(k)]), h('b', '', NODEL[k])]); })));
     var tools = h('div', 'tvtools'); inn.appendChild(tools); if (g.hs.length > 1) rowSwitch(m, g, tools);
-    if (E.canJoin()) { joinBar(tools, g); if (!W) m.appendChild(tools); }
+    var beat = g.act > 1 && g.at < 0 && UI.fs && UI.fs.kind === 'b' && !UI.camp;
+    if (E.canJoin() && !beat) { joinBar(tools, g); if (!W) m.appendChild(tools); }
     if (g.mods && g.mods.length) { var md = h('button', 'btn alt tvmodb', 'Climb rules'); md.id = 'mods'; on(md, function () { UI.explain(g.mods.map(function (id) { var q = E.MODS.filter(function (x) { return x.id === id; })[0]; return { k: 'str', s: 'intent-debuff', say: q.name + ': ' + q.t }; })); }); tools.appendChild(md); }
+    if (beat) {
+      var ov = h('div', 'ov beat'), over = function () { UI.fs.kind = ''; }; ov.setAttribute('role', 'dialog'); ov.appendChild(h('h2', '', 'You beat the climb!')); ov.appendChild(h('div', 'sub', 'The boss is down. Act ' + g.act + ' waits above, if you want more. Your climb is saved.'));
+      var on1 = h('button', 'btn', 'Go on to Act ' + g.act), stop = h('button', 'btn alt', 'Stop here'); on1.id = 'beat-go'; stop.id = 'beat-stop';
+      on(on1, function () { over(); render(); }); on(stop, function () { over(); E.save(); UI.mode = 'title'; UI.sub = ''; render(); }); ov.appendChild(on1); ov.appendChild(stop); m.appendChild(ov);
+    }
     if (!W) m.classList.add('ph'); m.appendChild(h('div', 'tvhs', null, g.hs.map(function (x, i) { var s = slab(D.H[x.k].name.split(' ')[0], x, 1); return s; })));
     var QI = (window.EC_STORY || {}).quick; if (QI && UI.hints && !UI.camp && g.at < 0 && !(window.GXT && GXT.active()) && UI.qIntro !== g.seed && UI.say) { UI.qIntro = g.seed; setTimeout(function () { UI.say(QI.intro[Math.abs(g.seed | 0) % QI.intro.length], 4200); }, 200); }
   }

@@ -18,9 +18,9 @@ SRC={'gx-scenario.js':'../shell/gx-scenario.js','gx-rules.js':'../shell/gx-rules
 def src(f):
     if f=='campaign-data.js': return 'window.CAMPAIGN=%s;window.JSTORY=%s;'%tuple(json.dumps(json.load(open(x)),ensure_ascii=False,separators=(',',':')) for x in ('campaign.json','journey-story.json'))
     if f=='audio-data.js': return audio_js()
-    if f=='look3d.js': return open(f).read().replace('@V@',__import__('hashlib').md5(L3.encode()).hexdigest()[:8])
+    if f=='look3d.js': return open('../shell/gx-look3d.js').read()+'\n'+open(f).read().replace('@V@',__import__('hashlib').md5(L3.encode()).hexdigest()[:8])
     return (art_have()+exp_have() if f=='extras.js' else '')+open(SRC.get(f,f)).read()
-# ?look=3d: three.js and the two 3D files as one lazy file in games/shipwreck-isle/models/, fetched only on demand (look3d.js)
+# 3D is the normal look on the laptop: three.js and the two 3D files as one lazy file in games/shipwreck-isle/models/, fetched through GXL3 (shell/gx-look3d.js + look3d.js)
 L3=re.sub(r'^console\.warn\([^)]*\),','!',open('../node_modules/three/build/three.min.js').read(),count=1).strip()+'\n;\n'+open('land3d.js').read()+'\n;\n'+open('isle3d.js').read()
 open('../../games/shipwreck-isle/models/isle3d.js','w').write(L3)
 b=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>\n'+src(m.group(1))+'\n</script>',b)

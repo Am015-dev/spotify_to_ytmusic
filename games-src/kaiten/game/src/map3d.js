@@ -1,7 +1,7 @@
 /* The journey map as a model (?look=3d): the drawn place of place.js, raised and lit. Every house, tree and hill keeps its own drawing and its place; it only gets
    a body, a light side and a shadow. Drawn ONCE for every opening of the map and laid under the stops, signs and figures, which stay as they are.
    No WebGL or any fault: the drawn map stays. */
-(function () { 'use strict';
+(function () { 'use strict'; if (window.GXL3 && !GXL3.may()) return;
   // two pictures in (the colours; how high everything stands, white = high), one out: the same place as a model, lit from the top left, with shadows that fall
   var LIT = ['precision highp float; varying vec2 vUv; uniform sampler2D pic; uniform sampler2D hgt; uniform vec2 px; uniform float high; uniform float gloss; uniform float cut;',
     'float H(vec2 p){ float a=texture2D(hgt,p).r, b=textureLod(hgt,p,2.2).r, c=textureLod(hgt,p,3.6).r; a*=smoothstep(cut,cut*1.6+.001,a); return a*clamp(.25+.45*b/max(a,.02)+.4*c/max(a,.02),0.,1.); }',   // full in the middle, rounded towards every edge

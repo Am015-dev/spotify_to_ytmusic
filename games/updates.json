@@ -1,6 +1,61 @@
 [
  {
   "date": "2026-12-27",
+  "game": "wildhaven",
+  "title": "Clear reasons, every time",
+  "items": [
+   "The 8 redrawn park maps are in",
+   "Every animal, sponsor, project and final card was compared with the printed one",
+   "The Sea Wing waits until all its cards are found",
+   "Five new zoo maps, as printed",
+   "The Sea Wing box is complete: switch it on under Boxes and cards",
+   "Several cards corrected to the printed ones",
+   "The lessons speak at every step and point at the right thing.",
+   "Every choice can be reached on the phone, and you see the map before you start.",
+   "First game starts at once with the basic map, the base box and Easy.",
+   "The level choice is in view on the phone, and passed markers show both numbers.",
+   "An action you cannot play says why, and a card shows its real price.",
+   "The two markers now visibly meet at the end."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "crown-city-smash",
+  "title": "Buy is always in reach",
+  "items": [
+   "New: the mask box with its 18 challenge cards, as printed",
+   "New: 14 origin cards and four later single cards",
+   "The question about stealing a roll is easier to read",
+   "Eight new monsters, each with its own eight powers as printed",
+   "Two older powers corrected, and every new card has a picture",
+   "Last time: the mask box with 18 challenge cards",
+   "Ten secret powers of the five gift monsters corrected",
+   "Some react only to hearts lost to claws, some now wait for their condition",
+   "The help now tells you when a card wins the game.",
+   "Choices show their full text, and name tags say what each number means.",
+   "The city is a 3D model now, with your monster in the middle. Weak devices keep the drawn city.",
+   "The curse no longer covers the card you are buying."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "gloamwar",
+  "title": "Every war reaches its end",
+  "items": [
+   "All 34 pieces of the governors box and all 62 of the peoples box are in",
+   "More than 20 cards and warlords corrected",
+   "Towers and catapults wait until every printed piece is found",
+   "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
+   "Switch it on or off under Boxes and cards",
+   "The victory screen always comes, also after the last step into the Furnace.",
+   "Every battle shows its result, and card texts and the lamp fit on the phone."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "via-tessera",
   "title": "Clearer turns",
   "items": [
@@ -27,25 +82,6 @@
    "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
    "Both goals we were not sure about are right as they were",
    "The planet grows as a 3D landscape. Weak devices keep the drawn one."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "crown-city-smash",
-  "title": "The city in 3D",
-  "items": [
-   "New: the mask box with its 18 challenge cards, as printed",
-   "New: 14 origin cards and four later single cards",
-   "The question about stealing a roll is easier to read",
-   "Eight new monsters, each with its own eight powers as printed",
-   "Two older powers corrected, and every new card has a picture",
-   "Last time: the mask box with 18 challenge cards",
-   "Ten secret powers of the five gift monsters corrected",
-   "Some react only to hearts lost to claws, some now wait for their condition",
-   "The help now tells you when a card wins the game.",
-   "Choices show their full text, and name tags say what each number means.",
-   "The city is a 3D model now, with your monster in the middle. Weak devices keep the drawn city."
   ],
   "check": ""
  },
@@ -123,24 +159,6 @@
    "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
    "The plans of all 25 adventures match the printed book",
    "The boxes page says which two extra adventures are not public"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wildhaven",
-  "title": "A First game button",
-  "items": [
-   "The 8 redrawn park maps are in",
-   "Every animal, sponsor, project and final card was compared with the printed one",
-   "The Sea Wing waits until all its cards are found",
-   "Five new zoo maps, as printed",
-   "The Sea Wing box is complete: switch it on under Boxes and cards",
-   "Several cards corrected to the printed ones",
-   "The lessons speak at every step and point at the right thing.",
-   "Every choice can be reached on the phone, and you see the map before you start.",
-   "First game starts at once with the basic map, the base box and Easy.",
-   "The level choice is in view on the phone, and passed markers show both numbers."
   ],
   "check": ""
  },
@@ -483,19 +501,6 @@
   "items": [
    "Green and yellow start with the printed step and prices",
    "At most four growth points a chapter, and rare cards in the River score"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "gloamwar",
-  "title": "The masked rider",
-  "items": [
-   "All 34 pieces of the governors box and all 62 of the peoples box are in",
-   "More than 20 cards and warlords corrected",
-   "Towers and catapults wait until every printed piece is found",
-   "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
-   "Switch it on or off under Boxes and cards"
   ],
   "check": ""
  },
