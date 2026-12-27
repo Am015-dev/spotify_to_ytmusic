@@ -1,6 +1,26 @@
 [
  {
   "date": "2026-12-27",
+  "game": "wildhaven",
+  "title": "Clear reasons, every time",
+  "items": [
+   "The 8 redrawn park maps are in",
+   "Every animal, sponsor, project and final card was compared with the printed one",
+   "The Sea Wing waits until all its cards are found",
+   "Five new zoo maps, as printed",
+   "The Sea Wing box is complete: switch it on under Boxes and cards",
+   "Several cards corrected to the printed ones",
+   "The lessons speak at every step and point at the right thing.",
+   "Every choice can be reached on the phone, and you see the map before you start.",
+   "First game starts at once with the basic map, the base box and Easy.",
+   "The level choice is in view on the phone, and passed markers show both numbers.",
+   "An action you cannot play says why, and a card shows its real price.",
+   "The two markers now visibly meet at the end."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "vale-of-banners",
   "title": "Learn it in four stages",
   "items": [
@@ -47,26 +67,6 @@
    "Majlis counts only your other djinns",
    "While you walk, arrows point to the tiles you may step on next.",
    "A tile you hold shows a large camel in your colour."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wildhaven",
-  "title": "Clear reasons, every time",
-  "items": [
-   "The 8 redrawn park maps are in",
-   "Every animal, sponsor, project and final card was compared with the printed one",
-   "The Sea Wing waits until all its cards are found",
-   "Five new zoo maps, as printed",
-   "The Sea Wing box is complete: switch it on under Boxes and cards",
-   "Several cards corrected to the printed ones",
-   "The lessons speak at every step and point at the right thing.",
-   "Every choice can be reached on the phone, and you see the map before you start.",
-   "First game starts at once with the basic map, the base box and Easy.",
-   "The level choice is in view on the phone, and passed markers show both numbers.",
-   "An action you cannot play says why, and a card shows its real price.",
-   "The two markers now visibly meet at the end."
   ],
   "check": ""
  },
