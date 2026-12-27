@@ -174,3 +174,18 @@ html.desk .gx-dock.sel #tray .fan{padding-top:22px!important}
   html:not(.desk) #tray.hand3 .planrow:has(.htabs .itm:nth-child(2)) .slot.on .sc b{font-size:19px;margin:0}
 }
 html.desk .amdrow:has(.amd:nth-of-type(4)){gap:1px;flex:none}html.desk .amdrow:has(.amd:nth-of-type(4)) .amd{padding:0 4px}html.desk .amdrow:has(.amd:nth-of-type(4)) .amb,html.desk .amdrow:has(.amd:nth-of-type(4)) .amf{height:30px}html.desk .amdrow:has(.amd:nth-of-type(4)) .amf b{font-size:14px}html.desk .amdrow:has(.amd:nth-of-type(4)) .amf small{display:none}
+
+/* a note stands in place of the instruction, solid */
+#toast.strip{background:#100c12;transition:none}
+body:has(#toast.strip.on) #nstrip{visibility:hidden}
+/* the luck card lies over a hero's words */
+#board>#modc{z-index:31}
+@media (max-width:700px){
+  #board>#hintbtn{bottom:calc(var(--nsh,44px) + 6px)}
+  #board:has(#wdsay:not([hidden]))>#hintbtn{bottom:140px}
+  /* the foe panel: the hand's whole height, a solid ground, a lit foot while there is more to scroll to */
+  .gx-dock.askd #tray:has(>.inspd){flex:1 1 auto!important;align-items:flex-start;-webkit-mask-image:none;mask-image:none;border-radius:8px;
+    background:linear-gradient(rgba(23,18,27,0),#17121b 70%) bottom/100% 28px no-repeat local,linear-gradient(rgba(232,163,60,0),rgba(232,163,60,.7)) bottom/100% 14px no-repeat scroll,#17121b}
+  .gx-dock.askd #tray>.inspd{overflow:visible;padding:0 8px 8px}
+}
+html.desk #tray>.inspd{background:#17121b;border-radius:8px;padding:8px 10px}

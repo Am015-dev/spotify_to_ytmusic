@@ -383,3 +383,11 @@ body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; to
 @media (min-width: 600px) and (min-height: 521px) { #drawer .tabrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 10px; } #drawer .tabrow .mc { width: calc(var(--cw) + 22px); } #drawer .tabrow .mc .cd { height: min(var(--ch), 142px); } }
 @media (min-width: 1500px) and (min-height: 800px) { #drawer .tabrow .mc .cd .art { width: 44px; height: 44px; } }
 .fnote em { font-style: normal; font-weight: 700; opacity: .7; } .fnote b { font-size: 14px; margin-left: -4px; }
+
+/* a pile of equal cards; Taxes keeps its place at the right end; a sheet has one button and stands clear of the edge */
+.cd .xn { position: absolute; right: 2px; bottom: 2px; padding: 0 4px; border-radius: 7px; background: var(--grout); color: var(--cream); font-size: 15px; line-height: 19px; }
+.prow:has(.tax) { justify-content: space-between; } .prow:has(.tax) #prompt, body:not(.rivalturn) .prow:has(.tax) #prompt { flex: 1 1 0; min-width: 0; max-width: none; }
+.prow:has(.tax) #acts { margin-left: auto; }
+body:has(#sheet:not([hidden])) #acts .btn.opens { display: none; }
+@media (min-width: 900px) and (min-height: 521px) { .sheet { bottom: 12px; } }
+body.many #result .sc-table td .small { display: block; }   /* several columns: the sum under the points */
