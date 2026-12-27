@@ -11,7 +11,14 @@ const CHIP={K:'PERMANENT',D:'ONE-SHOT',C:'SAVE FOR LATER',U:'COSTUME'};
 function chipOf(C){return `<span class="chip c${C.t}">${CHIP[C.t]||'CARD'}</span>`}
 function whyNot(p,id){const b=base(id);if(curseOn('k_library')&&scarab()!==p.i)return 'Only the Brass Beetle holder can buy';if(b==='m_free'&&p.mb>0)return 'Only with no  left';if(b==='m_mirac'&&p.hp>3)return 'Only at 3 ♥ or less';if(b==='m_treas'&&!G.disc.some(x=>CARDS[base(x)].t==='C'))return 'Needs a SAVE FOR LATER card in the discard pile';const c=costOf(p,id);return p.en<c?`Need ${c} ⚡`:''}
 function buyLabel(p,k){return canBuy(p,k)?'Buy':whyNot(p,G.market[k])}
-function suggestCard(p){let best=-1,bv=-0.5;G.market.forEach((id,k)=>{if(!canBuy(p,k))return;const v=cardValue(p,id);if(v>bv){bv=v;best=k}});return best}
+/* a card that wins the game if p buys it now (stars are counted at the end of the turn, the last one standing at once); only said when nothing a rival holds could stop it */
+const WINSTARS={kiosk:1,train:2,tower:3,skydive:2,refinery:2,needle:4,reactor:2,gf_park:4,or_super:5,or_ice:1,jetsq:5,militia:2},WINHITS={flame:[2],refinery:[3],carpet:[3,3],jetsq:[0,4],militia:[0,2]};
+function winCard(p){if(G.phase!=='buy'||G.winner)return -1;const saves=t=>/lose|knocked out|hearts/i.test(t);
+  return G.market.findIndex((id,k)=>{if(!canBuy(p,k))return false;const b=base(id);if(CARDS[b].t!=='D')return false;const h=WINHITS[b]||[],self=b==='carpet'?3:h[1]||0;
+    if(p.hp-self<=(p.tok.poison||0))return false;const riv=others(p);
+    if(h[0]&&riv.every(q=>q.hp<=h[0]&&!q.cards.some(c=>saves(CARDS[base(c)].x))&&![...(q.evo||[]),...(q.hand||[])].some(e=>saves(evoText(e)))))return true;
+    return !!WINSTARS[b]&&p.vp+WINSTARS[b]+has(p,'news')>=winAt(p)})}
+function suggestCard(p){const w=winCard(p);if(w>=0)return w;let best=-1,bv=-0.5;G.market.forEach((id,k)=>{if(!canBuy(p,k))return;const v=cardValue(p,id);if(v>bv){bv=v;best=k}});return best}
 function renderPanel(){
   const pt=document.getElementById('ptop'),pa=document.getElementById('pacts'),pm=document.getElementById('pmsg');const di=document.getElementById('dice'),ro=document.getElementById('rolls'),pv=document.getElementById('preview');
   storyScan();checkTips();
@@ -239,7 +246,7 @@ if(typeof window!=='undefined'&&!/jsdom/i.test(navigator.userAgent||''))newbieLv
 function suggestMask(p){const key=G.rollId+':'+G.rolls+':'+G.dice.map(d=>d.f).join('');if(UI.sugKey===key)return UI.sugMask;const saved=G.dice.map(d=>d.k);aiMarkHard0(p);const m=G.dice.map(d=>d.k);G.dice.forEach((d,k)=>d.k=saved[k]);UI.sugKey=key;UI.sugMask=m;return m}
 // a pair of numbers scores nothing: say so while there is still a reroll to chase the third
 function pairNote(dice){if(G.rolls<=0)return '';const c=countsOf(dice.filter(d=>!d.t));const pr=['1','2','3'].filter(f=>c[f]===2);if(!pr.length||['1','2','3'].some(f=>c[f]>=3))return '';return ` <span class="pairnote">A pair scores nothing. You need three of a kind.</span>`}
-function exIcons(p){let s='';if(p.tok&&p.tok.poison)s+=' '+p.tok.poison;if(p.tok&&p.tok.shrink)s+=' '+p.tok.shrink;if(p.tok&&p.tok.mad)s+=' madness '+p.tok.mad;if(exOn('mask')&&p.mk!==1)s+=p.mk?' masks '+p.mk:' no mask';if(exOn('curse')&&scarab()===p.i)s+=' ';if(exOn('cult')&&p.cult)s+=' cultists '+p.cult;if(exOn('wick'))s+=' '+p.wk;if(exOn('tower')){const t=G.tower.filter(o=>o===p.i).length;if(t)s+=' '+t}if(p.tok&&p.tok.berserk)s+=' ';return s}
+function exIcons(p){let s='';if(p.tok&&p.tok.poison)s+=' poison '+p.tok.poison;if(p.tok&&p.tok.shrink)s+=' shrink '+p.tok.shrink;if(p.tok&&p.tok.mad)s+=' madness '+p.tok.mad;if(exOn('mask')&&p.mk!==1)s+=p.mk?' masks '+p.mk:' no mask';if(exOn('curse')&&scarab()===p.i)s+=' scarab';if(exOn('cult')&&p.cult)s+=' cultists '+p.cult;if(exOn('wick'))s+=' menace '+p.wk;if(exOn('tower')){const t=G.tower.filter(o=>o===p.i).length;if(t)s+=' tower '+t}if(p.tok&&p.tok.berserk)s+=' berserk';return s}
 try{const sp=localStorage.getItem('ccs_speed');if(sp!==null)setSpeed(+sp)}catch(e){}
 function seatInfo(k){if(!G||UI.info)return;renderScore();GX.show('dr-mons');const el=document.getElementById('mon-'+k);if(el){el.scrollIntoView({block:'nearest'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
 // ---------- board-first shell: popups for everything that is not "what to do now" ----------
