@@ -657,6 +657,14 @@
           "state": "not public",
           "source": "FORUM",
           "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Missions of the box",
+          "published": 2,
+          "ours": 2,
+          "state": "in",
+          "source": "MOD",
+          "note": "box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js"
         }
       ],
       "rules": [
@@ -851,6 +859,14 @@
           "state": "not public",
           "source": "FORUM",
           "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Missions of the box",
+          "published": 1,
+          "ours": 1,
+          "state": "in",
+          "source": "MOD",
+          "note": "box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js"
         }
       ],
       "rules": [
@@ -937,6 +953,14 @@
           "state": "not public",
           "source": "FORUM",
           "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Missions of the box",
+          "published": 1,
+          "ours": 1,
+          "state": "in",
+          "source": "MOD",
+          "note": "box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js"
         }
       ],
       "rules": [
@@ -1064,7 +1088,15 @@
           "ours": 0,
           "state": "missing",
           "source": "MOD",
-          "note": "read the object list only; not built (content/todo.md)"
+          "note": "sheets read (content/missions.json); not built (content/todo.md)"
+        },
+        {
+          "what": "Single mission of the box",
+          "published": 1,
+          "ours": 0,
+          "state": "missing",
+          "source": "MOD",
+          "note": "needs huge ships on a wider table; content/todo.md"
         }
       ],
       "rules": [
@@ -1293,7 +1325,7 @@
           "ours": 0,
           "state": "missing",
           "source": "MOD",
-          "note": "read the object list only; not built (content/todo.md)"
+          "note": "sheets read (content/missions.json); not built (content/todo.md)"
         }
       ],
       "rules": [
@@ -1545,6 +1577,14 @@
           "state": "not public",
           "source": "FORUM",
           "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Missions of the box",
+          "published": 1,
+          "ours": 1,
+          "state": "in",
+          "source": "MOD",
+          "note": "box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js"
         }
       ],
       "rules": [
@@ -1658,6 +1698,14 @@
           "state": "not public",
           "source": "FORUM",
           "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Missions of the box",
+          "published": 2,
+          "ours": 2,
+          "state": "in",
+          "source": "MOD",
+          "note": "box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js"
         }
       ],
       "rules": [
@@ -1841,6 +1889,14 @@
           "state": "not public",
           "source": "FORUM",
           "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Mission for three players",
+          "published": 1,
+          "ours": 0,
+          "state": "missing",
+          "source": "MOD",
+          "note": "needs exactly three sides; content/todo.md"
         }
       ],
       "rules": [
@@ -1977,7 +2033,15 @@
           "ours": 0,
           "state": "missing",
           "source": "MOD",
-          "note": "read the object list only; not built (content/todo.md)"
+          "note": "sheets read (content/missions.json); not built (content/todo.md)"
+        },
+        {
+          "what": "Single mission of the box",
+          "published": 1,
+          "ours": 0,
+          "state": "missing",
+          "source": "MOD",
+          "note": "needs huge ships on a wider table; content/todo.md"
         }
       ],
       "rules": [
@@ -2132,6 +2196,14 @@
           "state": "not public",
           "source": "FORUM",
           "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Missions of the box",
+          "published": 1,
+          "ours": 1,
+          "state": "in",
+          "source": "MOD",
+          "note": "box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js"
         }
       ],
       "rules": [
@@ -2265,6 +2337,14 @@
           "state": "not public",
           "source": "FORUM",
           "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Missions of the box",
+          "published": 3,
+          "ours": 3,
+          "state": "in",
+          "source": "MOD",
+          "note": "box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js"
         }
       ],
       "rules": [
@@ -2496,6 +2576,14 @@
           "state": "not public",
           "source": "FORUM",
           "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Missions of the box",
+          "published": 2,
+          "ours": 2,
+          "state": "in",
+          "source": "MOD",
+          "note": "box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js"
         }
       ],
       "rules": [
@@ -2649,7 +2737,7 @@
           "ours": 0,
           "state": "missing",
           "source": "MOD",
-          "note": "read the object list only; not built (content/todo.md)"
+          "note": "sheets read (content/missions.json); not built (content/todo.md)"
         }
       ],
       "rules": [
@@ -2727,6 +2815,14 @@
           "state": "not public",
           "source": "FORUM",
           "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Missions of the box",
+          "published": 1,
+          "ours": 1,
+          "state": "in",
+          "source": "MOD",
+          "note": "box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js"
         }
       ],
       "rules": [
@@ -2883,6 +2979,14 @@
           "state": "not public",
           "source": "FORUM",
           "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Missions of the box",
+          "published": 1,
+          "ours": 1,
+          "state": "in",
+          "source": "MOD",
+          "note": "box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js"
         }
       ],
       "rules": [
@@ -2996,6 +3100,14 @@
           "state": "not public",
           "source": "FORUM",
           "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Missions of the box",
+          "published": 1,
+          "ours": 1,
+          "state": "in",
+          "source": "MOD",
+          "note": "box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js"
         }
       ],
       "rules": [
@@ -3153,6 +3265,14 @@
           "state": "not public",
           "source": "FORUM",
           "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Missions of the box",
+          "published": 1,
+          "ours": 1,
+          "state": "in",
+          "source": "MOD",
+          "note": "box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js"
         }
       ],
       "rules": [
@@ -3320,7 +3440,7 @@
           "ours": 0,
           "state": "missing",
           "source": "MOD",
-          "note": "read the object list only; not built (content/todo.md)"
+          "note": "sheets read (content/missions.json); not built (content/todo.md)"
         }
       ],
       "rules": [
@@ -3466,6 +3586,14 @@
           "state": "not public",
           "source": "FORUM",
           "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Missions of the box",
+          "published": 1,
+          "ours": 1,
+          "state": "in",
+          "source": "MOD",
+          "note": "box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js"
         }
       ],
       "rules": [

@@ -218,7 +218,7 @@ html.ph.ph-p:not(.ph-big) #tags .tag{padding:2px 5px}html.ph.ph-p:not(.ph-big) #
 .rollrow input{width:min(46vw,260px);height:44px;accent-color:#ffc23d}
 .rollrow b{min-width:7.2em}
 #bfhint .bad{color:#ff8a96}
-#bfms{position:absolute;left:50%;top:48px;transform:translateX(-50%);max-width:94vw;padding:4px 12px;border-radius:0 0 12px 12px;background:#10131f;color:#ffe2a6;font:700 16px/1.35 "Exo 2",sans-serif;white-space:nowrap;pointer-events:none;z-index:4}#bfms[hidden]{display:none}html.bf-wide #bfms{top:0;font-size:18px;padding:6px 18px}
+#bfms{position:absolute;left:50%;top:48px;transform:translateX(-50%);max-width:94vw;padding:4px 12px;border-radius:0 0 12px 12px;background:#10131f;color:#ffe2a6;font:700 16px/1.35 "Exo 2",sans-serif;white-space:normal;text-align:center;width:max-content;box-sizing:border-box;pointer-events:none;z-index:4}#bfms[hidden]{display:none}html.bf-wide #bfms{top:0;font-size:18px;padding:6px 18px}
 #bfsvg .bfsat{fill:rgba(0,144,200,.2);stroke:#006fa0;stroke-width:3}
 .dlg.start .fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
 .dlg.start .fleet .btn{min-height:64px;margin:0;font-size:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6px 4px}
@@ -255,3 +255,7 @@ html.bf-wide #bfbtns{flex-wrap:wrap}
 /* phone: the dial's line stands over the middle of its moves, as near to Set as to them */
 html.bf:not(.bf-wide) #bfdial .dwd{text-align:center}
 html.bf:not(.bf-wide) #bfdial{bottom:calc(14px + var(--sab,0px))}html.bf:not(.bf-wide) #bfdial .dface{row-gap:3px}
+
+/* the printed missions: groups per box in the picker, and the word on the name plate of a ship that carries a token */
+.dlg.msn .msbox{margin:18px 0 2px;padding:6px 0 0;border-top:2px solid rgba(255,200,107,.6)}.dlg.msn .mcard small{grid-column:1;font-size:14px;opacity:.85}.dlg.msn .mcard.lock h3{opacity:.8}.dlg.msn .msoff{font-size:15px;opacity:.85;grid-column:1/-1}.dlg.msn .mcard.lock .btn{grid-row:1/span 2}
+#tags .tag .tgm{display:block;font-style:normal;font-weight:700;color:#ffd98a}.dlg.msn .mcard small{margin-left:10px}
