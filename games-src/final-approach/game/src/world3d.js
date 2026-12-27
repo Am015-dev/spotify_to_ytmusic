@@ -1,0 +1,124 @@
+/* ?look=3d: the land outside the cockpit windows (cockpit3d.js flies through it; both travel with three.js in models/cockpit3d.js).
+   The runway threshold is the origin, the runway runs away along -z, the plane comes from +z. y is up. No lamps: light and shade are baked into the colours.
+   Ground is painted back to front in ONE mesh without depth, houses, trees and hills are a second one; lamps, clouds and air streaks are one mesh each. */
+window.FA_LAND = (function () { 'use strict';
+  const RW = 210, RL = 1700, SUN = [-.45, .5, -.74];
+  const SKY = {   // top, middle, horizon, sun, ink of the shade, how much the shade takes from the land, lamps
+    dawn: ['#5b7fc0', '#e9a7b4', '#ffd9a6', '#fff3cf', '#5a6aa8', .10, 1], dusk: ['#33457f', '#d9785f', '#ffc27a', '#ffe9b8', '#4a3f7a', .26, 1],
+    night: ['#0a1530', '#1d3561', '#4b6497', '#dfe8ff', '#0b1630', .62, 1.5], day: ['#3d8ccb', '#98cde8', '#e9f3ee', '#fffbe6', '#3f5f8a', 0, .7] };
+  const LAND = { snow: ['#eef2f8', '#dfe6f2', '#f7efe9', '#cfd9ea'], green: ['#8db36a', '#a3bf6d', '#c9bd72', '#7aa065'], sand: ['#efdcae', '#a9c07a', '#c8c98a', '#8fb274'], rock: ['#a7ad84', '#93a077', '#b8ab86', '#86936f'] };
+  const lin = {}, C = new THREE.Color(), hexOf = c => '#' + C.set(c).getHexString();
+  const mixc = (a, b, t) => { const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), f = s => Math.round((x >> s & 255) * (1 - t) + (y >> s & 255) * t); return '#' + (1 << 24 | f(16) << 16 | f(8) << 8 | f(0)).toString(16).slice(1); };
+  const dice = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  // a growing pile of triangles; mid = a point inside the body (the face is lit), none = flat paint
+  function Bulk(sun, shade) {
+    const o = this, p = [], c = []; o.p = p;
+    const rgb = h => lin[h] || (C.set(h), lin[h] = [C.r, C.g, C.b]);
+    o.tri = (a, b, d, f, mid) => {
+      if (mid) { const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]]; let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n) || 1; if (n[0] * (a[0] - mid[0]) + n[1] * (a[1] - mid[1]) + n[2] * (a[2] - mid[2]) < 0) { l = -l; const t = b; b = d; d = t; }
+        const s = Math.round((n[0] * SUN[0] + n[1] * SUN[1] + n[2] * SUN[2]) / l * 8) / 8; f = s > 0 ? mixc(f, sun, .3 * s) : mixc(f, shade, .12 - .5 * s); }
+      const k = rgb(f); for (const q of [a, b, d]) { p.push(q[0], q[1], q[2]); c.push(k[0], k[1], k[2]); } };
+    o.quad = (a, b, d, e, f, mid) => { o.tri(a, b, d, f, mid); o.tri(a, d, e, f, mid); };
+    o.box = (x0, x1, y0, y1, z0, z1, f, top) => { const m = [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2]; o.quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], f, m); o.quad([x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], f, m); o.quad([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], f, m); o.quad([x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0], f, m); o.quad([x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1], top || f, m); };
+    o.roof = (x0, x1, y, h, z0, z1, f) => { const m = [(x0 + x1) / 2, y, (z0 + z1) / 2], cx = m[0]; o.quad([x0, y, z0], [x0, y, z1], [cx, y + h, z1], [cx, y + h, z0], f, m); o.quad([x1, y, z0], [x1, y, z1], [cx, y + h, z1], [cx, y + h, z0], f, m); o.tri([x0, y, z1], [x1, y, z1], [cx, y + h, z1], mixc(f, '#ffffff', .3), m); };
+    o.cone = (x, y, z, r, h, n, f, r1) => { for (let i = 0; i < n; i++) { const a = i / n * 6.2832 + x, b = (i + 1) / n * 6.2832 + x, A = [x + Math.cos(a) * r, y, z + Math.sin(a) * r], B = [x + Math.cos(b) * r, y, z + Math.sin(b) * r], m = [x, y + h * .3, z]; if (r1) o.quad(A, B, [x + Math.cos(b) * r1, y + h, z + Math.sin(b) * r1], [x + Math.cos(a) * r1, y + h, z + Math.sin(a) * r1], f, m); else o.tri(A, B, [x, y + h, z], f, m); } };
+    o.blob = (x, z, a, b, f, n) => { n = n || 7; for (let i = 0; i < n; i++) { const t = i / n * 6.2832, u = (i + 1) / n * 6.2832; o.tri([x, 0, z], [x + Math.cos(t) * a, 0, z + Math.sin(t) * b], [x + Math.cos(u) * a, 0, z + Math.sin(u) * b], f); } };
+    o.rect = (x0, x1, z0, z1, f) => o.quad([x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1], f);
+    o.band = (P, w, f) => { for (let i = 1; i < P.length; i++) { const W = j => { const a = P[Math.max(0, j - 1)], b = P[Math.min(P.length - 1, j + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, h = (P[j][2] || w) / 2 + (P[j][2] ? w : 0); return [-(b[1] - a[1]) / l * h, (b[0] - a[0]) / l * h]; }, u = W(i - 1), v = W(i), a = P[i - 1], b = P[i]; o.quad([a[0] - u[0], 0, a[1] - u[1]], [b[0] - v[0], 0, b[1] - v[1]], [b[0] + v[0], 0, b[1] + v[1]], [a[0] + u[0], 0, a[1] + u[1]], f); } };
+    o.geo = () => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return g; };
+  }
+
+  // our own airliner, nose towards -z, about 60 long and 60 wide. Wheels and flaps are separate for the outside view
+  function jet(col, sun, shade) {
+    const o = new Bulk(sun, shade), W = '#f7f4ec', R = [[-30, .5, -.8], [-28, 2, -.4], [-24, 3.1, 0], [-18, 3.6, 0], [12, 3.6, 0], [22, 2.6, .8], [31, .7, 2]], n = 10;
+    for (let i = 1; i < R.length; i++) for (let j = 0; j < n; j++) { const P = (r, k) => { const a = (k + .5) / n * 6.2832; return [Math.cos(a) * r[1], Math.sin(a) * r[1] + r[2], r[0]]; }, mid = Math.sin((j + 1) / n * 6.2832); o.quad(P(R[i - 1], j), P(R[i], j), P(R[i], j + 1), P(R[i - 1], j + 1), mid < -.35 ? col : i === 2 && mid > .4 ? '#23364a' : W, [0, (R[i][2] + R[i - 1][2]) / 2, (R[i][0] + R[i - 1][0]) / 2]); }
+    const slab = (a, b, c, d, th, f) => { const up = q => [q[0], q[1] + th, q[2]], m = [(a[0] + c[0]) / 2, (a[1] + c[1] + th) / 2, (a[2] + c[2]) / 2]; o.quad(up(a), up(b), up(c), up(d), f, m); o.quad(a, b, c, d, f, m); [[a, b], [b, c], [c, d], [d, a]].forEach(e => o.quad(e[0], e[1], up(e[1]), up(e[0]), f, m)); };
+    for (const s of [-1, 1]) {
+      slab([s * 3, -1.8, -9], [s * 30, 1.2, 7], [s * 30, 1.2, 10], [s * 3, -1.8, 5], .9, '#d9dee4'); slab([s * 28.6, 1.6, 7], [s * 30.4, 5, 9], [s * 30.4, 5, 11], [s * 28.6, 1.6, 10], .5, col);
+      slab([s * 1.5, 2.4, 22], [s * 11, 3.4, 28], [s * 11, 3.4, 31], [s * 1.5, 2.4, 29], .6, '#d9dee4');
+      for (let j = 0; j < 8; j++) { const P = (r, z, k) => [s * 11 + Math.cos(k / 8 * 6.2832) * r, -4 + Math.sin(k / 8 * 6.2832) * r, z], m = [s * 11, -4, -5]; o.quad(P(2.3, -9, j), P(2.3, -9, j + 1), P(1.9, 1, j + 1), P(1.9, 1, j), j > 3 ? col : W, m); o.tri([s * 11, -4, 1], P(1.9, 1, j), P(1.9, 1, j + 1), '#33404e', m); o.tri([s * 11, -4, -9], P(2.3, -9, j), P(2.3, -9, j + 1), '#33404e', m); }
+    }
+    const F = [[0, 3, 17], [0, 14, 27], [0, 14, 31], [0, 3, 29]]; for (const s of [-1, 1]) { const q = F.map(e => [s * .5, e[1], e[2]]); o.quad(q[0], q[1], q[2], q[3], col, [-s * 3, 8, 25]); } o.quad([-.5, 3, 17], [.5, 3, 17], [.5, 14, 27], [-.5, 14, 27], col, [0, 6, 28]); o.quad([-.5, 14, 31], [.5, 14, 31], [.5, 3, 29], [-.5, 3, 29], col, [0, 8, 22]);
+    return o.geo();
+  }
+
+  // ---------- soft pictures drawn once ----------
+  const canvasTex = (w, h, f) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; f(cv.getContext('2d'), w, h); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+  function skyTex(th, wx) {   // 1024 x 512: the lower edge is the horizon
+    return canvasTex(1024, 512, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h), r = dice(5), dull = /snow|fog|haze|rain|storm/.test(wx) ? .2 : 0, m = x => mixc(x, th[2], dull); g.addColorStop(0, m(th[0])); g.addColorStop(.55, m(mixc(th[0], th[1], .55))); g.addColorStop(.8, m(th[1])); g.addColorStop(1, th[2]); c.fillStyle = g; c.fillRect(0, 0, w, h);
+      const sx = w * .36, sy = h * .9, night = th === SKY.night, s = c.createRadialGradient(sx, sy, 4, sx, sy, night ? 60 : 210); s.addColorStop(0, th[3]); s.addColorStop(.08, th[3] + 'dd'); s.addColorStop(.3, th[2] + '88'); s.addColorStop(1, th[2] + '00'); c.fillStyle = s; c.fillRect(0, 0, w, h);
+      if (night) for (let i = 0; i < 260; i++) { c.fillStyle = 'rgba(235,242,255,' + (.2 + r() * .7) + ')'; const q = r() < .1 ? 1.8 : 1; c.fillRect(r() * w, r() * h * .85, q, q); }
+      for (let i = 0; i < 26; i++) { const y = h * (.45 + .5 * r()), x = r() * w, L = 60 + r() * 190, k = 3 + r() * 7; c.fillStyle = (r() < .5 ? th[3] : mixc(th[1], th[4], .35)) + (night ? '18' : '3a'); c.beginPath(); c.ellipse(x, y, L, k, 0, 0, 7); c.ellipse(x + L * .3, y - k * .8, L * .5, k, 0, 0, 7); c.fill(); } }); }
+  const puffTex = () => canvasTex(128, 128, c => { const g = c.createRadialGradient(64, 64, 6, 64, 64, 62); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.45, 'rgba(255,255,255,.72)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128); });
+
+  // ---------- one airport ----------
+  function make(ap, ice) {
+    const th = SKY[ap.tod] || SKY.dawn, night = ap.tod === 'night', snow = ap.wx === 'snow' || ap.ter === 'ice', r = dice([...ap.code].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7)), g = new THREE.Group(), trash = [];
+    const pal = snow ? LAND.snow : ap.code === 'PLR' ? LAND.sand : ap.ter === 'mountain' ? LAND.rock : LAND.green, t = c => hexOf(mixc(mixc(c, th[4], night && snow ? .46 : th[5]), th[2], night ? 0 : .08)), haze = mixc(th[2], th[1], .45);
+    const flat = new Bulk(th[3], th[4]), solid = new Bulk(th[3], mixc(th[4], '#10183a', night ? .5 : .1)), lamp = { p: [], c: [], s: [] }, water = t(snow ? '#6f97c4' : ap.code === 'PLR' ? '#3fb6b8' : '#4f8fb0'), foam = t(snow ? '#f8fbff' : '#dfe9d8');
+    const glow = (x, y, z, col, s) => { C.set(col); lamp.p.push(x, y, z); lamp.c.push(C.r, C.g, C.b); lamp.s.push(s); };
+    flat.rect(-40000, 40000, -60000, 14000, t(pal[0]));
+    // where the water is, so that nothing else stands in it
+    let wet = () => false; const curve = f => { const P = []; for (let z = 9000; z >= -9000; z -= 300) P.push([f(z), z]); return P; }, juts = ap.ter === 'water' && ap.code !== 'PAD';
+    for (let x = -3600; x < 3600; x += 450) for (let z = -5200; z < 7600; z += 380) { const a = x + r() * 60, b = z + r() * 50, w = 380 + r() * 60, d = 310 + r() * 60; if (r() < .8) flat.quad([a, 0, b], [a + w, 0, b + r() * 40], [a + w - r() * 40, 0, b + d], [a + r() * 40, 0, b + d], t(mixc(pal[r() * 4 | 0], pal[0], r() * .5))); }
+    if (juts) { const coast = z => 900 + Math.sin(z / 900) * 260; wet = (x, z) => z < 250 ? Math.abs(x) > 230 && (x > -900 || z < -900) : x > coast(z) - 60;
+      for (let z = 9000; z > 300; z -= 300) { flat.quad([coast(z) - 46, 0, z], [40000, 0, z], [40000, 0, z - 300], [coast(z - 300) - 46, 0, z - 300], foam); flat.quad([coast(z), 0, z], [40000, 0, z], [40000, 0, z - 300], [coast(z - 300), 0, z - 300], water); }
+      flat.rect(-40000, 40000, -60000, -800, water); flat.rect(210, 40000, -900, 330, foam); flat.rect(240, 40000, -900, 300, water); flat.rect(-250, 250, -RL - 260, 400, foam); flat.rect(-230, 230, -RL - 240, 400, t(pal[1])); }
+    else { const lake = ap.code === 'ORR', f = lake ? z => 1050 + Math.sin(z / 1700) * 240 : ap.code === 'PAD' ? z => 760 + Math.sin((z - 600) / 1500) * 520 - Math.max(0, z - 1500) * .62 : z => -900 + Math.sin(z / 1300) * 380 + Math.max(0, z - 900) * .4, w = lake ? 760 : ap.ter === 'mountain' ? 110 : 420;
+      wet = (x, z) => Math.abs(x - f(z)) < w * .62 + 50; flat.band(curve(f), w + 80, foam); flat.band(curve(f), w, water); flat.band(curve(z => f(z) - w * .16), w * .4, mixc(water, th[3], .16)); for (let i = 0; i < 46; i++) { const z = 7000 - r() * 11000; flat.blob(f(z) + (r() - .5) * w * .8, z, 10 + r() * 34, 5 + r() * 10, snow ? foam : mixc(water, th[3], .3), 6); } }
+    if (snow && !juts) for (const s of [-1, 1]) flat.band(curve(z => s * 1500 + Math.sin(z / 700 + s) * 200), 26, t('#b9c4d8'));
+    const road = t(snow ? '#a8b1c4' : '#8f8b84'); flat.band([[-3600, 1900], [-900, 1750], [420, 1880], [1400, 1700]], 22, road); flat.band([[-1500, 5200], [-820, 1750], [-560, -300], [-520, -2600]], 20, road); flat.band([[-3600, 3900], [-400, 4050], [2600, 3850]], 18, road);
+    const clear = (x, z, m) => !wet(x, z) && !(Math.abs(x) < 260 && z < 1150 && z > -RL - 400) && !(x < -90 && x > -620 && z < 260 && z > -1500);
+    const shadow = (x, z, a, b) => flat.blob(x + a * .5, z + b * .5, a, b, t(mixc(pal[0], th[4], .38)), 6);
+    // trees in woods, houses in the town and along the roads
+    for (let k = 0; k < 60; k++) { const cx = (r() - .5) * 6400, cz = 6400 - r() * 11000; for (let i = 0; i < 13; i++) { const x = cx + (r() - .5) * 420, z = cz + (r() - .5) * 300; if (!clear(x, z)) continue; const h = 30 + r() * 26, dk = t(snow ? ['#5f8a7d', '#4f7a72'][i % 2] : ['#4f8a4c', '#66994c'][i % 2]); shadow(x, z, h * .5, h * .3); solid.cone(x, 0, z, h * .36, h, 5, dk); if (snow) solid.cone(x, h * .52, z, h * .2, h * .5, 5, t('#f4f8ff')); } }
+    const warm = '#ffd58a', house = (x, z, s) => { if (!clear(x, z)) return; const w = 15 * s, d = 20 * s, h = 13 * s; shadow(x, z, w * 1.1, d); solid.box(x - w, x + w, 0, h, z - d, z + d, t(['#e8cfae', '#d98f6d', '#f0e2c4', '#c9a48a'][r() * 4 | 0])); solid.roof(x - w - 3, x + w + 3, h, 12 * s, z - d - 2, z + d + 2, t(snow ? '#fbfdff' : ['#b9553f', '#a8483a', '#7c4b45'][r() * 3 | 0])); if (r() < .75) glow(x, h * .5, z + d + 3, warm, 9); };
+    const block = (x, z, h) => { if (!clear(x, z)) return; const w = 24 + r() * 16; shadow(x, z, w * 1.4, w); solid.box(x - w, x + w, 0, h, z - w, z + w, t(['#a8b4c4', '#c3b6ae', '#8fa3b8', '#d3c6b4'][r() * 4 | 0]), t(snow ? '#f4f8ff' : '#d5d5cf')); for (let i = 0; i < h / 16; i++) for (const s of [-.5, 0, .5]) if (r() < (night ? .7 : .3)) glow(x + s * w * 1.2, 9 + i * 16, z + w + 2, warm, 6); };
+    const big = ap.ter === 'city'; for (let i = 0; i < 130; i++) { const a = r() * 6.28, q = Math.sqrt(r()); house(-1350 + Math.cos(a) * q * 620, 900 + Math.sin(a) * q * 1100, 1.1 + r() * .5); } for (let i = 0; i < 50; i++) house((r() - .5) * 5600, 6200 - r() * 7000, 1.3);
+    for (let i = 0; i < (big ? 90 : 12); i++) block((r() < .5 ? -1 : 1) * (big ? 500 + r() * 2300 : 1500 + r() * 300) , big ? 4200 - r() * 6400 : 700 - r() * 600, big ? 40 + r() * r() * 190 : 40 + r() * 50);
+    if (ap.code === 'CSM' || ap.code === 'PAD') for (let i = 0; i < (ap.code === 'CSM' ? 16 : 1); i++) { const x = i ? -700 - r() * 1500 : -1180, z = i ? 2600 - r() * 3600 : 980; if (clear(x, z)) { solid.box(x - 13, x + 13, 0, 74, z - 13, z + 13, t('#e8d9bd')); solid.cone(x, 74, z, 19, 62, 6, t('#4f7f86')); } }
+    if (ap.code === 'TWS') for (const s of [-1, 1]) { solid.box(s * 720 - 42, s * 720 + 42, 0, 430, -500, -416, t('#7fa9c4')); solid.cone(s * 720, 430, -458, 30, 120, 6, t('#cfe3ee')); for (let i = 0; i < 24; i++) glow(s * 720 + (r() - .5) * 70, 20 + i * 17, -412, '#bfe4ff', 9); }
+    // hills all round the horizon; a bowl or a valley comes close
+    const hill = (x, z, R, H) => { const n = 9, k = Array.from({ length: n }, () => .75 + r() * .5), top = [x, H, z], m = [x, -H, z], base = t(snow ? '#9fb0cf' : ap.ter === 'mountain' ? '#7d8a72' : '#7f9a78'), cap = t('#f6f8fd'); for (let i = 0; i < n; i++) { const P = (j, f) => { const a = j % n / n * 6.2832; return [x + Math.cos(a) * R * k[j % n] * f, H * (1 - f) * (f < 1 ? k[j % n] : 1), z + Math.sin(a) * R * k[j % n] * f]; }; solid.quad(P(i, 1), P(i + 1, 1), P(i + 1, .4), P(i, .4), base, m); solid.tri(P(i, .4), P(i + 1, .4), top, H > 380 || snow ? cap : base, m); } };
+    const steep = ap.ter === 'mountain'; for (let i = 0; i < 26; i++) hill(-9000 + i * 720 + r() * 300, -7600 - r() * 1800, 900 + r() * 700, 260 + r() * (steep ? 1100 : 420)); for (const s of [-1, 1]) for (let i = 0; i < 9; i++) hill(s * (steep ? 2100 + r() * 700 : 3900 + r() * 900), 5600 - i * 1350, 700 + r() * 500, (steep ? 560 : 160) + r() * (steep ? 520 : 240)); if (ap.code === 'SBB') hill(2700, -6800, 2300, 1500);
+
+    // ---------- the airport ----------
+    const asphalt = t(ice ? '#bcd6ea' : '#454c5c'), white = t('#fffaf0'), apron = t(snow ? '#b7c0cf' : '#9a9c9c');
+    flat.rect(-RW * .5 - 40, RW * .5 + 40, -RL - 90, 60, t(mixc(pal[1], '#8fa0a8', .3))); flat.rect(-560, -190, -1350, 120, apron); flat.rect(-190, -RW / 2, -190, -130, asphalt); flat.rect(-190, -RW / 2, -1180, -1120, asphalt); flat.rect(-170, -130, -1300, 40, asphalt);
+    flat.rect(-RW / 2 - 6, RW / 2 + 6, -RL - 6, 6, white); flat.rect(-RW / 2, RW / 2, -RL, 0, asphalt); for (let i = 0; i < 30; i++) flat.rect(-26 + r() * 40, -18 + r() * 46, -180 - r() * 300, -230 - r() * 330, mixc(asphalt, '#20242e', .16));
+    for (let i = 0; i < 8; i++) for (const e of [[-16, -86], [-RL + 86, -RL + 16]]) { const x = (i - 3.5) * 23 + (i < 4 ? -6 : 6); flat.rect(x - 7, x + 7, e[0], e[1], white); } for (const s of [-1, 1]) { flat.rect(s * 26 - 7, s * 26 + 7, -260, -350, white); flat.rect(s * 26 - 4, s * 26 + 4, -430, -500, white); } for (let z = -130; z > -RL + 120; z -= 76) flat.rect(-4, 4, z, z - 40, white);
+    solid.box(-560, -430, 0, 36, -1000, -120, t('#dfe6ea'), t(snow ? '#fbfdff' : '#b9c4c8')); solid.box(-429, -426, 8, 28, -980, -140, t('#5f8fa8')); solid.box(-470, -444, 0, 118, -96, -70, t('#e6dccb')); solid.box(-484, -430, 118, 142, -110, -56, t('#4b7f96'), t('#f4f1e8')); glow(-457, 150, -83, '#ff6b55', 16);
+    for (let i = 0; i < 3; i++) { const z = -1090 - i * 130; solid.box(-560, -450, 0, 34, z - 52, z + 52, t(['#c98a58', '#7fa0b4', '#c98a58'][i])); solid.roof(-564, -446, 34, 24, z - 54, z + 54, t(snow ? '#fbfdff' : '#8a949c')); } for (let z = -960; z < -140; z += 60) glow(-424, 20, z, warm, 10);
+    const plane = jet('#2f8f8a', th[3], th[4]).attributes; for (let i = 0; i < 4; i++) { const P = plane.position.array, K = plane.color.array, z0 = -220 - i * 210; for (let q = 0; q < P.length; q += 9) { const v = j => [-370 - P[q + j * 3 + 2] * 1, P[q + j * 3 + 1] + 8, z0 + P[q + j * 3]]; solid.tri(v(0), v(1), v(2), t('#' + C.setRGB(K[q], K[q + 1], K[q + 2]).getHexString())); } shadow(-376, z0, 34, 28); }
+    solid.box(118, 121, 0, 26, -150, -147, white); solid.quad([121, 25, -148], [150, 23, -148], [150, 18, -148], [121, 16, -148], t('#ff7a3d'));
+    for (let z = 130; z < 1300; z += 70) flat.rect(-150 - (z % 140 ? 12 : 0), 150 + (z % 140 ? 0 : 14), z, z + 32, t(mixc(pal[0], pal[3], .45)));   // swept strips before the threshold: they show how fast it goes
+    // lamps: approach rows, threshold, edges, the four descent lamps beside the runway
+    for (let z = 90; z <= 900; z += 90) for (let i = -2; i <= 2; i++) glow(i * 13, 3, z, '#fff6d8', 26); for (let i = -4; i <= 4; i++) { glow(i * 24, 3, 450, '#fff6d8', 24); glow(i * RW / 8, 3, 8, '#5dffa0', 20); glow(i * RW / 8, 3, -RL - 8, '#ff5a48', 16); }
+    for (let z = -60; z > -RL; z -= 85) for (const s of [-1, 1]) glow(s * (RW / 2 + 8), 3, z, z < -RL + 400 ? '#ffb63a' : '#fff0b8', 26); for (let i = 0; i < 4; i++) glow(-RW / 2 - 34 - i * 13, 4, -240, i < 2 ? '#ffffff' : '#ff4a3c', 26);
+
+    const keep = o => { trash.push(o); return o; }, add = (geo, mat, order) => { const m = new THREE.Mesh(keep(geo), keep(mat)); m.frustumCulled = false; m.renderOrder = order; g.add(m); return m; };
+    const sky = add(new THREE.PlaneGeometry(44000, 22000).translate(0, 11000 - 260, -13500), new THREE.MeshBasicMaterial({ map: keep(skyTex(th, ap.wx)), fog: false, depthTest: false, depthWrite: false }), 0);
+    add(flat.geo(), new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, depthTest: false, depthWrite: false }), 1);
+    // the icy runway: each quarter turns from ice to asphalt when its column of brakes is done
+    const icy = ice ? [0, 1, 2, 3].map(i => { const b = new Bulk(th[3], th[4]); b.rect(-RW / 2, RW / 2, -RL * i / 4, -RL * (i + 1) / 4, t('#59606e')); for (let z = -RL * i / 4 - 60; z > -RL * (i + 1) / 4 + 40; z -= 76) b.rect(-4, 4, z, z - 40, white); return add(b.geo(), new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, depthTest: false, depthWrite: false }), 2); }) : [];
+    add(solid.geo(), new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }), 3);
+    const pt = keep(new THREE.BufferGeometry()); pt.setAttribute('position', new THREE.Float32BufferAttribute(lamp.p, 3)); pt.setAttribute('color', new THREE.Float32BufferAttribute(lamp.c, 3)); pt.setAttribute('sz', new THREE.Float32BufferAttribute(lamp.s, 1));
+    const lm = keep(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { f: { value: 300 }, pr: { value: 2 }, a: { value: th[6] } }, vertexShader: 'attribute float sz;attribute vec3 color;varying vec3 vc;varying float va;uniform float f,pr;void main(){vec4 m=modelViewMatrix*vec4(position,1.);float d=-m.z,s=sz*f/d;vc=color;va=clamp(s/1.4,.12,1.)*smoothstep(16000.,5000.,d);gl_PointSize=clamp(s,1.7,9.)*pr*1.5;gl_Position=projectionMatrix*m;}', fragmentShader: 'varying vec3 vc;varying float va;uniform float a;void main(){float r=length(gl_PointCoord-.5)*2.;float k=smoothstep(1.,0.,r);gl_FragColor=vec4(mix(vc,vec3(1.),smoothstep(.4,0.,r)*.7),min(1.,(k*k*.75+smoothstep(.42,.2,r))*va*a));\n#include <colorspace_fragment>\n}' }));
+    const lamps = new THREE.Points(pt, lm); lamps.frustumCulled = false; lamps.renderOrder = 4; g.add(lamps);
+
+    // clouds: soft puffs facing the plane, beside its way, never across the runway; a puff right before the glass melts away
+    const cp = [], cu = [], cc = [], top = new THREE.Color(mixc('#ffffff', th[2], night ? .1 : .25)), low = new THREE.Color(mixc(th[1], th[4], .14)); if (night) { top.multiplyScalar(.28); low.multiplyScalar(.6); }
+    const many = /clear/.test(ap.wx) ? 24 : 40; for (let i = 0; i < many; i++) { const s = i % 2 ? 1 : -1, z = 4600 - i / many * 10500, x = s * (520 + r() * 2300), y = 300 + r() * 420, k = .7 + r() * .9; for (let j = 0; j < 7; j++) { const px = x + (j - 3) * 74 * k, q = (150 - Math.abs(j - 3) * 26) * k, py = y + (r() - .3) * 36 * k, pz = z + j * 6; [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]].forEach(v => { cp.push(px + v[0] * q, py + v[1] * q * .62, pz); cu.push(v[0] * .5 + .5, v[1] * .5 + .5); const w = v[1] > 0 ? top : low; cc.push(w.r, w.g, w.b); }); } }
+    const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(cp, 3)); cg.setAttribute('uv', new THREE.Float32BufferAttribute(cu, 2)); cg.setAttribute('color', new THREE.Float32BufferAttribute(cc, 3));
+    const puff = keep(puffTex()), clouds = add(cg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { m: { value: puff }, a: { value: /fog|haze|snow/.test(ap.wx) ? .8 : .72 } }, vertexShader: 'attribute vec3 color;varying vec3 vc;varying vec2 vu;varying float va;void main(){vec4 m=modelViewMatrix*vec4(position,1.);vc=color;vu=uv;va=smoothstep(120.,900.,-m.z)*smoothstep(12500.,6000.,-m.z);gl_Position=projectionMatrix*m;}', fragmentShader: 'uniform sampler2D m;uniform float a;varying vec3 vc;varying vec2 vu;varying float va;void main(){gl_FragColor=vec4(vc,texture2D(m,vu).a*va*a);\n#include <colorspace_fragment>\n}' }), 5);
+
+    // the air that rushes by: short lines round the plane, longer and faster with the engines; snow and rain are the same lines, more of them
+    const N = ap.wx === 'snow' ? 260 : /rain|storm/.test(ap.wx) ? 240 : 90, ap0 = [], ae = []; for (let i = 0; i < N; i++) { const a = r() * 6.2832, q = 26 + r() * 150, z = r(); for (const e of [0, 1]) { ap0.push(Math.cos(a) * q, Math.sin(a) * q * .8, z); ae.push(e); } }
+    const ag = new THREE.BufferGeometry(); ag.setAttribute('position', new THREE.Float32BufferAttribute(ap0, 3)); ag.setAttribute('e', new THREE.Float32BufferAttribute(ae, 1));
+    const am = keep(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { run: { value: 0 }, len: { value: 20 }, col: { value: new THREE.Color(night ? '#b8c8ec' : '#ffffff') }, a: { value: ap.wx === 'snow' ? .75 : .4 } }, vertexShader: 'attribute float e;uniform float run,len;varying float va;void main(){float z=mod(position.z*900.+run,900.)-900.;va=smoothstep(-900.,-480.,z)*smoothstep(-20.,-130.,z)*(1.-e*.8);gl_Position=projectionMatrix*modelViewMatrix*vec4(position.xy,z-e*len,1.);}', fragmentShader: 'uniform vec3 col;uniform float a;varying float va;void main(){gl_FragColor=vec4(col,va*a);\n#include <colorspace_fragment>\n}' }));
+    const air = new THREE.LineSegments(keep(ag), am); air.frustumCulled = false; air.renderOrder = 8; g.add(air);
+    return { g, th, sky, air, clouds, icy, lm: lm.uniforms, am: am.uniforms, puff, fog: new THREE.Fog(new THREE.Color(haze), ap.wx === 'fog' ? 1500 : 3000, ap.wx === 'fog' ? 10500 : 14500), free() { trash.forEach(o => o.dispose()); } };
+  }
+  return { make, jet, Bulk, mixc, canvasTex, RW, RL };
+})();

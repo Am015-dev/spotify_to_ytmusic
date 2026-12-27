@@ -1,0 +1,24 @@
+// wins per island of the computer player with its full look-ahead. node ai-bench.js <island[,island]|base|log|dark|survey|isles|all> [games 30] [castaways 2]
+// env AI=<file>: another ai.js (the old one, to compare); EXTRA=<files,...> loaded after it; JS=<code> run before each game; WORKERS=4; OUT=<file.json>: every game; V=1: how each game ended; SEED=500
+const fs=require('fs'),vm=require('vm'),cp=require('child_process'),path=require('path');
+const files=eval(fs.readFileSync(__dirname+'/exp.js','utf8').match(/const files=(\[.*?\]);/)[1]).filter(f=>f!=='ai.js');
+const src=files.map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).concat([process.env.AI||path.join(__dirname,'ai.js'),...(process.env.EXTRA||'').split(',').filter(Boolean)].map(f=>fs.readFileSync(f,'utf8'))).join('\n');
+const script=new vm.Script(src);
+function make(seed){const errs=[];let r=seed*7919+13;const M=Object.create(Math);for(const k of Object.getOwnPropertyNames(Math))M[k]=Math[k];M.random=()=>{r=(r*1664525+1013904223)>>>0;return r/4294967296};
+  const c={console:{log:console.log,error:(...a)=>errs.push(a.join(' ').slice(0,200))},Math:M,JSON,Date,setTimeout:()=>0,clearTimeout(){},localStorage:{getItem(){return null},setItem(){},removeItem(){}},refresh(){},performance:{now:()=>Number(process.hrtime.bigint())/1e6}};vm.createContext(c);script.runInContext(c);c.errs=errs;return c}
+// one whole game; wounds by cause are read from the log
+const PLAY=`(()=>{let s=0,inv=new Set(),ms=0,days=0,mx=0;while(!G.over&&s++<1500){for(const x of checkInvariants())inv.add(x);if(G.q){answer(aiChoose(G.q.title,G.q.opts,G.chars[G.q.who],G.q));continue}
+ if(planOpen()){const t=performance.now();aiPlanBest();const d=performance.now()-t;ms+=d;days++;mx=Math.max(mx,d);if(!planOpen())continue;const e=startActions();if(e){inv.add('plan: '+e);clearPlan();for(const c of living())for(const p of allPawns().filter(p=>p.c===c.i))if(place(p.id,'rest',null))place(p.id,'camp',null);const e2=startActions();if(e2){inv.add('stuck: '+e2);break}}}else if(G.stk.length)run();else{inv.add('stopped in '+G.phase);break}}
+ const wc={};for(const l of G.log){const m=/takes? (\\d+) wounds? \\(([^)]*)\\)/.exec(l.t);if(m){const k=m[2].replace(/tile \\d+/,'');wc[k]=(wc[k]||0)+(+m[1])}}
+ return {win:!!(G.over&&G.over.win),why:G.over?G.over.why:'no end',r:G.round,of:G.rounds,inv:[...inv],ms:ms/Math.max(1,days),mx,wc,goal:SC().goal?String(SC().goal()).replace(/<[^>]*>/g,''):''}})()`;
+function one(k,seed,np){const c=make(seed);try{const box=vm.runInContext(`SCENARIOS['${k}'].box||''`,c);vm.runInContext(`UI.pause=true;UI.sim=0;setSeed(${seed});newGame({scen:'${k}',chars:['carpenter','cook','explorer','soldier'].slice(0,${np}),mode:'ai',x:${box==='dark'?'{dark:1}':'null'}});${process.env.JS||''}`,c);const r=vm.runInContext(PLAY,c);r.inv.push(...new Set(c.errs));return Object.assign({k,seed},JSON.parse(JSON.stringify(r)))}catch(e){return {k,seed,win:false,why:'THROWS',r:0,inv:['THROWS '+(e.stack||e).split('\n').slice(0,5).join(' | ').slice(0,500)],ms:0,mx:0,wc:{},goal:''}}}
+module.exports={make,one,PLAY};
+if(require.main===module){
+ if(process.argv[2]==='--worker'){process.on('message',t=>process.send(one(...t)))}
+ else{const [keys='base',n='30',np='2']=process.argv.slice(2);const box=vm.runInContext('Object.keys(SCENARIOS).map(k=>[k,SCENARIOS[k].box||"base"])',make(1));const L=keys.split(',').flatMap(x=>x==='all'?box.map(b=>b[0]):box.some(b=>b[1]===x)?box.filter(b=>b[1]===x).map(b=>b[0]):[x]);
+  const jobs=[];for(const k of L)for(let g=0;g<+n;g++)jobs.push([k,(+process.env.SEED||500)+g*17,+np]);const out=[],t0=Date.now();let live=0;
+  const done=()=>{for(const k of L){const R=out.filter(r=>r.k===k),w=R.filter(r=>r.win).length,sum={};R.forEach(r=>{for(const q in r.wc)sum[q]=(sum[q]||0)+r.wc[q]});const avg=f=>(R.reduce((s,r)=>s+f(r),0)/R.length);
+     console.log(`${k.padEnd(12)} ${String(w).padStart(3)}/${R.length}  day ${avg(r=>r.r).toFixed(1)} of ${R[0].of}  ${avg(r=>r.ms).toFixed(0)} ms a day, most ${Math.max(...R.map(r=>r.mx)).toFixed(0)}`+(process.env.WC?'  '+Object.entries(sum).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([q,v])=>q+' '+(v/R.length).toFixed(1)).join(', '):''));
+     if(process.env.V)R.forEach(r=>console.log('    d'+r.r+' '+(r.win?'WIN ':'')+r.why+' | '+r.goal));const bad=new Set(R.flatMap(r=>r.inv));if(bad.size)console.log('    BAD',[...bad].slice(0,3))}
+    console.log(`total ${out.filter(r=>r.win).length}/${out.length}, islands won at least once ${new Set(out.filter(r=>r.win).map(r=>r.k)).size}/${L.length}, ${((Date.now()-t0)/1000).toFixed(0)} s`);if(process.env.OUT)fs.writeFileSync(process.env.OUT,JSON.stringify(out))};
+  for(let i=0;i<(+process.env.WORKERS||4);i++){const w=cp.fork(__filename,['--worker'],{execArgv:['--max-old-space-size=1500']});live++;const next=()=>{const j=jobs.shift();if(j)w.send(j);else{w.disconnect();if(!--live)done()}};w.on('message',r=>{out.push(r);next()});next()}}}

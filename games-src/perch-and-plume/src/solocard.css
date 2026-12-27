@@ -1,0 +1,15 @@
+/* the solo rival's action card (solocard.js) */
+#flockcard{width:min(360px,92vw);max-width:none;padding:12px 14px;font-size:var(--t2);text-align:left;animation:scin .22s ease-out}
+@keyframes scin{from{opacity:0}}
+.scard h3{margin:0 0 8px;font:400 var(--t3)/1.15 'Lilita One',var(--body)}.scard ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.scard li{display:flex;align-items:center;gap:8px;min-height:36px;padding:2px 8px;border:2px solid transparent;border-radius:9px;color:var(--soft);font-weight:600}.scard li b{font-weight:600}
+.scard li.now{background:var(--yel);border-color:var(--line);color:var(--ink)}.scard li.now b{font-weight:800}
+.scard li i,.scard li em{font-style:normal}.scard li>i{width:1ch}.scard li>em{margin-left:auto;font-size:var(--t1)}
+.sci{flex:none;width:28px;height:28px;display:grid;place-items:center}.scard .sci svg,.scard .sci .fi,.scard .sci .egi{width:28px;height:28px}
+.scq{margin-left:auto;display:flex;align-items:center;gap:4px}.scq .qube{width:24px;height:24px}.scq.minus .qube{opacity:.45}
+.scard p{margin:8px 0 0;font-weight:600;line-height:1.3}
+@media (min-width:900px){#flockcard{width:460px;padding:16px 20px}}
+@media (prefers-reduced-motion:reduce){#flockcard{animation:none}}
+/* laptop: the pair map had no height at all in the goal board; now it lies left of the four goals and the board is taller (after table.css, which stays as it is) */
+@media (min-width:1000px){.pair #goals{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:6px 12px;margin-bottom:-90px;z-index:1}.pair #pad,.pair.hb #garden{margin-top:90px}
+.pair #goals .pmap{height:100%;width:auto}.pair #goals .pg{align-content:center;gap:6px}.pair #goals .gr{min-height:38px}.pair #goals .kept{grid-column:1/-1}.pair #goals .mw{font-size:14px}}
