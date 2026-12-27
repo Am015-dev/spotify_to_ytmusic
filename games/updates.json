@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "sands-of-qamar",
+  "title": "Arrows show your way",
+  "items": [
+   "The promo djinn of the extras is worth 5 points",
+   "The gold on both wish cards was compared: as printed",
+   "Majlis counts only your other djinns",
+   "While you walk, arrows point to the tiles you may step on next.",
+   "A tile you hold shows a large camel in your colour."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "wildhaven",
   "title": "Clear reasons, every time",
   "items": [
@@ -442,17 +455,6 @@
    "Send goods to each other with the message birds",
    "Three rule mistakes in the solo story corrected",
    "In the second story for two, using a meeting your partner kept no longer stops the game."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "sands-of-qamar",
-  "title": "One djinn corrected",
-  "items": [
-   "The promo djinn of the extras is worth 5 points",
-   "The gold on both wish cards was compared: as printed",
-   "Majlis counts only your other djinns"
   ],
   "check": ""
  },
