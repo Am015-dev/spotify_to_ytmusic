@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "stitchwise",
+  "title": "All in fabric",
+  "items": [
+   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
+   "Boxes and cards: see every piece, box by box",
+   "Card 12 was right all along, so nothing is missing any more",
+   "The game now always looks like sewn cloth",
+   "The choice between two looks is gone"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "lantern-dive",
   "title": "Choose where the drone sits",
   "items": [
@@ -420,19 +433,6 @@
    "Eight waymark cards of our own are out",
    "In pairs for peak and river, Wide land for the meadow",
    "One fox card corrected to the printed points"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "stitchwise",
-  "title": "All in fabric",
-  "items": [
-   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
-   "Boxes and cards: see every piece, box by box",
-   "Card 12 was right all along, so nothing is missing any more",
-   "The game now always looks like sewn cloth",
-   "The choice between two looks is gone"
   ],
   "check": ""
  },
