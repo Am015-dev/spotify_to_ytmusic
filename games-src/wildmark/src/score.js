@@ -187,6 +187,7 @@ function pvNegWhy(parts) { var w = null; (parts || []).forEach(function (x) { if
 // ---- A7: the one-card Goal before turn 1 of a Play or Story game (never in Learn to play)
 function goalShow(again) {   // again = opened from the Goals button during a scenario
   if (!G || !again && (UI.mode === 'coach' || G.seats[0].done > 0 || UI.fast) || /[?&](scn|fast)=/.test(location.search)) return;   // scenario and fast test states start straight on the board
+  if (fg() && !again) return fgOpen(fg(), 'new');
   var e = $('#goal'); if (!e) { e = document.createElement('div'); e.id = 'goal'; $('#board').appendChild(e); }
   var riv = G.np > 1 ? G.seats.filter(function (s, i) { return i !== 0; }).map(function (s) { return s.name; }).join(' and ') : '';
   var aim = UI.mode === 'camp' && UI.camp ? UI.camp.goal.text + (UI.camp.twist && UI.camp.twist.text ? ' ' + UI.camp.twist.text : '') : riv ? 'Have more points than ' + riv + ' after ' + G.turns + ' turns.' : 'Score as many points as you can in ' + G.turns + ' turns.';
@@ -202,7 +203,7 @@ function goalShow(again) {   // again = opened from the Goals button during a sc
   e.hidden = false; document.documentElement.classList.add('wm-goal'); try { GXH.phase(null); } catch (x) { }   // the first tip waits until this card is closed
   var tt = $('#toast'); if (tt) tt.classList.remove('on');
 }
-document.addEventListener('pointerdown', function (ev) { var e = $('#goal'); if (!e || e.hidden) return; document.documentElement.classList.remove('wm-goal'); if (ev.target.closest && ev.target.closest('.gcard') && ev.target.id !== 'goalGo') return; e.hidden = true; if (G) setTimeout(render, 0); if (ev.target.id === 'goalGo') goalShow.eat = Date.now() + 700; }, true);
+document.addEventListener('pointerdown', function (ev) { var e = $('#goal'); if (!e || e.hidden) return; var F = fg(); if (F && F.card) { if (ev.target.id !== 'goalGo') return; F.card = ''; save(); document.documentElement.classList.remove('wm-fgcard'); } document.documentElement.classList.remove('wm-goal'); if (ev.target.closest && ev.target.closest('.gcard') && ev.target.id !== 'goalGo') return; e.hidden = true; if (G) setTimeout(render, 0); if (ev.target.id === 'goalGo') goalShow.eat = Date.now() + 700; }, true);
 document.addEventListener('click', function (ev) { if (goalShow.eat && Date.now() < goalShow.eat) { goalShow.eat = 0; ev.stopImmediatePropagation(); ev.preventDefault(); } }, true);   // Start closes the card and does nothing else (no tap on the tile under it)   // never blocks: any tap outside the card (or Start) closes it and still acts
 function hintsFlip() { UI.prefs.hints = hintsOn() ? 0 : 1; savePrefs(); sfx('tap'); if (G) render(); else hintsSync(); }
 
