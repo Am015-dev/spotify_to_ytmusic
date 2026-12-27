@@ -12,6 +12,7 @@
   function guideOn() { var m = guideMode(); if (m === 'on') return true; return !!NX.hint && NX.hint === JSON.stringify(G && G.ask) + '|' + (G && G.round) || !!lesson(); }   // an old hint is over at once: the button is back for the next question
   window.WDGuide = { mode: guideMode, set: function (m) { try { localStorage.setItem(GKEY, m); } catch (e) { } nxUpdate(); }, on: guideOn, hint: function () { NX.hint = JSON.stringify(G.ask) + '|' + G.round; nxUpdate(); } };
   var RKEY = 'wickdeep-rooms-v1';
+  window.WD_STAGES = ['', 'Move and attack', 'Act first', 'Two heroes'];
   // ---------- the first game: three small fights (D.ROOMS in scen.js), free choice, no ring unless 8 s pass without a tap ----------
   var RNOW = 'wickdeep-room-v1';   // the room to go on with after closing the page
   function startRoom(n) {
@@ -42,15 +43,15 @@
     var n = UI.room, won = G.done.won, foes = {}, lost = 0, tray = $('tray');
     G.figs.forEach(function (f) { if (f.kind === 'hero') lost += f.max - Math.max(0, f.hp); });
     var txt = won ? 'You did it in ' + G.round + (G.round === 1 ? ' round' : ' rounds') + (lost ? ' and lost ' + lost + ' HP.' : ' without a scratch.') : 'The foes were stronger this time.';
-    setPrompt('', [{ t: !won ? 'Try again' : n < 3 ? 'Next room' : 'Start the full game', cls: 'go', id: 'roomnext', fn: function () { lockTill = Date.now() + 700; if (!won) startRoom(n); else if (n < 3) startRoom(n + 1); else finishRooms(); } }]);
-    tray.innerHTML = '<div class="roomend"><h3>' + (won ? 'Room clear!' : 'Knocked out') + '</h3><p>' + esc(txt) + '</p><p><b>' + esc(won ? (D.ROOMS[n + 1] && D.ROOMS[n + 1].party.indexOf('warden') >= 0 && C.newVersions(D.stageHand('warden', D.ROOMS[n].stage), D.stageHand('warden', D.ROOMS[n + 1].stage)) + ' ' || '') + D.ROOMS[n].next : 'Tip: a card with Shield softens every hit that round.') + '</b></p></div>'; tray.className = '';
+    setPrompt('', [{ t: !won ? 'Try again' : n < 3 ? 'Next stage' : 'Start the full game', cls: 'go', id: 'roomnext', fn: function () { lockTill = Date.now() + 700; if (!won) startRoom(n); else if (n < 3) startRoom(n + 1); else finishRooms(); } }]);
+    tray.innerHTML = '<div class="roomend"><h3>' + (won ? 'Stage ' + n + ' of 3 done' : 'Knocked out') + '</h3><p>' + esc(txt) + '</p><p><b>' + esc(won ? (D.ROOMS[n + 1] && D.ROOMS[n + 1].party.indexOf('warden') >= 0 && C.newVersions(D.stageHand('warden', D.ROOMS[n].stage), D.stageHand('warden', D.ROOMS[n + 1].stage)) + ' ' || '') + D.ROOMS[n].next : 'Tip: a card with Shield softens every hit that round.') + '</b></p>' + (won && n < 3 ? '<p>Stage ' + (n + 1) + ' of 3, ' + esc(WD_STAGES[n + 1]) + ', comes now.</p>' : '') + '</div>'; tray.className = '';
   }
   var _rd0 = renderDock; renderDock = function () { _rd0(); if (UI.room && G && G.done && !UI.busy) roomEnd(); };
   var _sr = showResult; showResult = function () { if (!UI.room) return _sr(); if (G && G.done && !UI.busy) renderDock(); };
   var skipB = document.createElement('button'); skipB.id = 'roomskip'; skipB.type = 'button'; skipB.className = 'btn'; skipB.textContent = 'I know this'; skipB.hidden = true;
-  skipB.addEventListener('click', function () { lockTill = Date.now() + 700; finishRooms(); }); document.querySelector('.gx-bar').insertBefore(skipB, document.querySelector('.gx-bar .gx-sp').nextSibling);
+  skipB.addEventListener('click', function () { lockTill = Date.now() + 700; if (UI.room && UI.room < 3) startRoom(UI.room + 1); else finishRooms(); }); document.querySelector('.gx-bar').insertBefore(skipB, document.querySelector('.gx-bar .gx-sp').nextSibling);
   startTutorial = function () { startRoom(1); };
-  var _eb = enterBoard; enterBoard = function () { UI.rest = UI.foe = null; UI.foeT = null; UI.open = {}; var mc = $('modc'); if (mc) { mc.hidden = true; mc.innerHTML = ''; } _eb(); };
+  var _eb = enterBoard; enterBoard = function () { UI.rest = UI.foe = null; UI.foeT = null; UI.open = {}; var mc = $('modc'); if (mc) { mc.hidden = true; mc.innerHTML = ''; } _eb(); if (window.WDSTAGES) WDSTAGES.enter(); };
   var _sc = showCamp; showCamp = function () { UI.room = 0; _sc(); };
   var _ss = startScenario; startScenario = function (id, o) { UI.room = 0; _ss(id, o); };
   var _gl = goalLine; goalLine = function () {
@@ -117,7 +118,7 @@
     var hb = $('hintbtn'); if (hb && UI.room && innerWidth < 700 && G.ask && G.ask.h !== 'sel') hb.remove(); else if (hb && innerWidth < 700 && hb.parentNode !== $('board')) $('board').appendChild(hb);   // phone: Hint lives in the board corner (a prompt-row button squeezed the played cards under the hero bar)
     nxUpdate();
   };
-  var _rb = renderBar; renderBar = function () { _rb(); $('roundc').textContent = G.round ? 'Round ' + G.round : 'Setup'; var on = E.EL.some(function (e) { return G.el[e] > 0; }); $('els').hidden = !on; skipB.hidden = !UI.room || !!G.done; if (on && !NX.said.el && !UI.room) { NX.said.el = 1; toast('An element is charged (glowing icon at the top): some cards can use it for a bonus.'); } };
+  var _rb = renderBar; renderBar = function () { _rb(); $('roundc').textContent = UI.room ? 'Stage ' + UI.room + ' of 3: ' + WD_STAGES[UI.room] : G.round ? 'Round ' + G.round : 'Setup'; var on = E.EL.some(function (e) { return G.el[e] > 0; }); $('els').hidden = !on; skipB.hidden = !UI.room || !!G.done; if (on && !NX.said.el && !UI.room) { NX.said.el = 1; toast('An element is charged (glowing icon at the top): some cards can use it for a bonus.'); } };
 
   // ---------- the next action ----------
   function heroForSel() { var hs = E.liveHeroes(G), i = UI.tab < hs.length ? UI.tab : 0; if (hs[i] && G.sel[hs[i].id]) { var nx = hs.findIndex(function (h) { return !G.sel[h.id]; }); if (nx >= 0) i = nx; } return hs[i]; }
