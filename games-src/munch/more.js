@@ -52,9 +52,9 @@ const upSign=m=>Math.sign(monEnh(m).reduce((a,id)=>a+(cd(id).up?0:cd(id).b||0),0
 const enhB=(m,c)=>c.up?upSign(m)*c.b:c.b||0;
 const plusOf=e=>e&&e.cheat!=null&&cd(e.cheat).plus||0;
 // ---- Centaurs: any number of steeds. Who is none any more keeps the best one ----
-function roomSteed(p,why,main){if(!isRace(p,'centaur'))return dropSteed(p,why,main);if(main&&p.tame!=null){const id=p.tame;p.tame=null;kidsGo(p,id);discard(id);lg(p.i,`${p.nm} sets ${cname(id)} free.`)}}
-function herd(p){if(isRace(p,'centaur'))return;const l=p.eq.filter(e=>cd(e.id).steed&&e.cheat==null).map(e=>({id:e.id,b:cd(e.id).b||0})).concat(p.tame!=null?[{id:p.tame,b:cd(p.tame).tr}]:[]).sort((a,b)=>b.b-a.b);
-  for(const x of l.slice(1))if(x.id===p.tame){p.tame=null;kidsGo(p,x.id);discard(x.id);lg(p.i,`${p.nm} loses ${cname(x.id)} (only one steed each).`)}else loseCard(p,x.id,'only one steed each')}
+function roomSteed(p,why,main){if(steedIds(p).length>=saddleMany(p))return dropSteed(p,why,main);if(main&&p.tame!=null){const id=p.tame;p.tame=null;kidsGo(p,id);discard(id);lg(p.i,`${p.nm} sets ${cname(id)} free.`)}}
+function herd(p){const many=saddleMany(p);const l=p.eq.filter(e=>cd(e.id).steed&&e.cheat==null).map(e=>({id:e.id,b:cd(e.id).b||0})).concat(p.tame!=null?[{id:p.tame,b:cd(p.tame).tr}]:[]).sort((a,b)=>b.b-a.b);
+  for(const x of l.slice(many))if(x.id===p.tame){p.tame=null;kidsGo(p,x.id);discard(x.id);lg(p.i,`${p.nm} loses ${cname(x.id)} (only one steed each).`)}else loseCard(p,x.id,'only one steed each')}
 // Scalefolk: caught while running, an item stays behind like a tail, once a fight
 function tailAsk(p,r){const cb=G.cb,k='tail'+p.i;if(!isRace(p,'scale')||p.race.some(id=>cd(id).noold)||newScale(p)||cb.used[k])return false;const pool=itemPool(p,'any');if(!pool.length)return false;cb.used[k]=1;choose(p.i,'tail',pool.concat('No'),{k:'tail',run:cb.runs.indexOf(r)},'Caught! Leave an item and get away?');return true}
 Object.assign(CONT,{

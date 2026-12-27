@@ -17,8 +17,8 @@ s('moonsilver','p-onehorn','One-Horn Princess',3,700,'A steed. No curse another 
 s('express','p-rollers','Rollerblade Racehorse',2,500,'A steed. Running: roll twice, keep the better. Only the monster’s own modifiers count.',{});
 // ---- hirelings (3) ----
 h('mirrors','p-crystal','Crystal Ball Temp','Hireling, no bonus. See the next door first; you may throw it and one card of yours away.',{b:0});
-h('lizards','p-valet','Cold-Blooded Valet','Hireling, +2. Holds one item only Scalefolk may use; it works for you.',{b:2,carry:'scale',hr:'scale',only:1});
-h('porter','p-helper','Hoofed Helper','Hireling, +1. Holds one item only Centaurs may use, and may wear one steed upgrade.',{b:1,carry:'centaur',hr:'centaur',only:1});
+h('lizards','p-valet','Cold-Blooded Valet','Hireling, +2. Holds one item only Scalefolk may use; it works for you.',{b:2,carry:'scale',hr:'scale',only1:1});
+h('porter','p-helper','Hoofed Helper','Hireling, +1. Holds one item only Centaurs may use, and may wear one steed upgrade.',{b:1,carry:'centaur',hr:'centaur',only1:1});
 // ---- monster boosts (5) ----
 e('frosty','p-chill','Totally Chill',-5,-1,'-5 to a monster. 1 treasure less (never below 1). Running from it: +1.',{runm:1});
 e('nerd','p-fussy','Fussy Perfectionist',5,1,'+5 to a monster, 1 more treasure. With Scrub-a-Holic on the same monster: +15 together.');
@@ -212,10 +212,10 @@ const hgHour=()=>G.hour!=null?G.hour:new Date().getHours();
 });
 P1.rolled.run=(run=>r=>{const cb=G.cb,q=cb.runs[r.run],p=P(r.p),m=runMon(q);let v=G.lastRoll&&G.lastRoll.who===r.p&&G.lastRoll.what==='run'?G.lastRoll.v:q.r;
   if(p.eq.some(e=>cd(e.id).k==='xg-p-rollers')){const w=d6();lg(p.i,`Rollerblades: a second roll, ${w}.`);v=Math.max(v,w);q.mod=(mdef(m).runm||0)+(m.enh||[]).reduce((a,id)=>a+(cd(id).runm||0),0)}
-  q.r=v;q.ok=v+q.mod>=R.RUN;
+  q.r=v;q.ok=!q.nope&&v+q.mod>=R.RUN;
   if(p.hgF){p.hgF=0;q.ok=false;lg(p.i,'Still shaken by the delivery: this roll fails.')}
   if(v===1){const g=hgGear(p,'coal');if(g){const s=g.to;if(p.eq.some(e=>e.id===s))loseCard(p,s,'it catches fire');else if(p.hire===s)dropHire(p,'it catches fire');revalidate(p)}}
-  run(r)})(P1.rolled.run);}
+  run(r,v)})(P1.rolled.run);}
 // Catch of the Hex: after the cancelled curse, any curse of the discards
 function hgCatch(p){const l=G.dd.filter(id=>cd(id).t==='curse');if(l.length)choose(p.i,'p1',l,{k:'p1',f:'hgtake',p:p.i},'Take which curse from the discards?')}
 Object.assign(P1.cont,{
