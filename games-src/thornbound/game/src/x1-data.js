@@ -47,11 +47,11 @@ H(19,'Lost Whistle','reveal','When turned up: all Supporters in this Region go t
 H(20,'Two-faced Coin','day','Day: swap this card with a card in your hand.')],
 KC:[
 K(52,'The Lost Crown','relics','board','At the end of the game, before the final count: gain 3 Influence. Tied for the most Influence? You win.'),
-K(53,'Parting Gift','relics','none','Bold: burn your bid. Your Hand Size grows by 2. Then discard this.'),
-K(54,'Gold Caravan','relics','loc','Bold: discard your bid; put this on a Location. Claim its Location Reward: gain 2 Influence, then it moves on. A rival who claims it gains 1.'),
+K(53,'Parting Gift','relics','none','When you take it: burn your bid. Your Hand Size grows by 2. Then discard this.'),
+K(54,'Gold Caravan','relics','loc','When you take it: discard your bid; put this on a Location. Claim its Location Reward: gain 2 Influence, then it moves on. A rival who claims it gains 1.'),
 K(55,'Dark Bargain','relics','board','Winter: burn all your cards in the Lost Pile and gain 2 Lore. No card burned? Discard this.'),
-K(56,'Sun Cellar','relics','none','Bold: burn your bid. Gain 7 Influence minus the Round number. Then discard this.'),
-K(57,'Cloud Garden','secrets','supply','Bold: discard your bid; put this in your Supply. It holds any number of Kingdom Cards, each occupied by Strength 10. A card that would occupy there is discarded.'),
+K(56,'Sun Cellar','relics','none','When you take it: burn your bid. Gain 7 Influence minus the Round number. Then discard this.'),
+K(57,'Cloud Garden','secrets','supply','When you take it: discard your bid; put this in your Supply. It holds any number of Kingdom Cards, each occupied by Strength 10. A card that would occupy there is discarded.'),
 K(58,'Too Much of Everything','secrets','board','Spring: this Round there are no Herald Rewards, and every other Influence gain is doubled. Then discard this.'),
 K(59,'Upside-down Court','secrets','board','Spring: move any cards, markers and tokens from Councils to other Councils.'),
 K(60,'Tether Stone','secrets','board','Your Lore may buy cards from rivals\' Sites of Power. They are your Allies for the rest of the game.'),
@@ -59,7 +59,7 @@ K(61,'The Still','secrets','board','Autumn: take any card of the Lost Pile into 
 K(62,'The Long Worm','oaths','board','Each Round your Herald gives +5 Strength in the first Clash of its Region. Winter: burn all your Supporters on the Map.'),
 K(63,'Thirsty Box','oaths','board','When one or more cards are Eliminated in a Clash: gain 1 Influence and 1 Lore.'),
 K(64,'True Arrows','oaths','board','Spring: this Round Invulnerable, printed or gained, counts for nobody.'),
-K(65,'Black Noon','oaths','region','Bold: discard your bid; put this on a Region. Its Location Rewards are blank until the end of Summer. Autumn: claim one of them. Winter: discard this.'),
+K(65,'Black Noon','oaths','region','When you take it: discard your bid; put this on a Region. Its Location Rewards are blank until the end of Summer. Autumn: claim one of them. Winter: discard this.'),
 K(66,'Velvet Room','oaths','board','Autumn: give a rival 1 Influence and 1 Lore. Take one of their used Tactics, ready, with its markers. It is yours.')],
 DEALS:[-6,-3,0,3,6]   // Influence at the end for 0, 1, 2, 3, 4 or more deal cards
 };

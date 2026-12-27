@@ -421,6 +421,8 @@ function nightMarks(all){const E={};const mark=(t,src,why,with_)=>{(E[t]=E[t]||[
     if(e.fx.has('cellar'))for(const t of all)if(opp(id,t)&&['heir','captain'].includes(eff(t).ar))mark(t,id,'cellar');
     if(holds(sd,35)&&e.ar==='heir'){const f=all.find(t=>opp(id,t)&&eff(t).fol);if(f!=null)mark(id,id,'knives',f)}}
   return E}
+// the first expansion takes marks away (allies, Wax Seal) and adds allied Strength together (x1-table.js)
+const marksNow=all=>G.x&&TB.x?TB.x.liveMarks(nightMarks(all)):nightMarks(all),allySum=(tot,parts)=>G.x&&TB.x?TB.x.allyTotals(tot,parts):[];
 function elimWhy(id,marks){const sd=own(id),who=nm(sd)+'\'s '+cname(id)+' ('+strOf(id)+')';
   const ext=marks.filter(x=>x.src!==id),self=marks.find(x=>x.src===id);
   if(ext.length){const srcs=[...new Set(ext.map(x=>x.src))];const kinds=[...new Set(ext.map(x=>x.why))];
@@ -433,9 +435,7 @@ function elimWhy(id,marks){const sd=own(id),who=nm(sd)+'\'s '+cname(id)+' ('+str
     if(self.why==='knives')return {t:who+' is eliminated by its own Night Blades. An opposing Follower ('+w+') joined the Heir\'s Clash.',why:'Night Blades',by:[id]}}
   return {t:who+' is eliminated',why:'eliminated',by:[]}}
 AG.clashNight=()=>{const c=G.clash,R=G.reg[c.r];G.step='night';const all=[];for(const s of c.parts)for(const id of (c.cards[s]||[]))all.push(id);
-  const E=nightMarks(all);
-  if(G.x&&G.x.al)for(const id in E){E[id]=E[id].filter(x=>!allied(own(x.src),own(+id)));if(!E[id].length)delete E[id]}   // allies
-  if(G.x&&G.x.ch)for(const id in E){E[id]=E[id].filter(x=>x.why!=='deadly'||!TB.x.charmBlocks(own(x.src)));if(!E[id].length)delete E[id]}   // Wax Seal: no rival Command, Deadly included
+  const E=marksNow(all);
   const dead=[],kills={};
   for(const id of all){if(!E[id])continue;if(eff(id).tr.has('inv')){stat('invulnerable');const W=elimWhy(id,E[id]);lg(nm(own(id))+'\'s '+cname(id)+' is Invulnerable: '+W.t.replace(/ eliminates .*$/,'').replace(/ (eliminates itself|is eliminated).*$/,'')+' cannot remove it.',own(id),'',{k:'inv',ids:[id],by:W.by,why:W.why,r:c.r});continue}
     dead.push(id);for(const x of E[id])if(x.src!==id)kills[x.src]=(kills[x.src]||0)+1}
@@ -445,7 +445,7 @@ AG.clashNight=()=>{const c=G.clash,R=G.reg[c.r];G.step='night';const all=[];for(
   if(!dead.length){now('clashTally');return}
   const trig=[];
   for(const id of dead){const res=eff(id).tr.has('res'),sd=own(id);if(res)stat('resilient');const W=elimWhy(id,E[id]);detach(id);
-    if(res)G.pl[sd].disc.push(id);else G.lost.push(id);stat('elim');lg(W.t+(res?'. Resilient: it goes to the Discard Pile, not the Lost Pile.':'. It goes to the Lost Pile.'),sd,'warn',{k:'elim',ids:[id],by:W.by,why:W.why,to:res?'disc':'lost',r:c.r});
+    if(res)G.pl[sd].disc.push(id);else G.lost.push(id);stat('elim');lg(W.t.replace(/\.$/,'')+(res?'. Resilient: it goes to the Discard Pile, not the Lost Pile.':'. It goes to the Lost Pile.'),sd,'warn',{k:'elim',ids:[id],by:W.by,why:W.why,to:res?'disc':'lost',r:c.r});
     if(eff0(id,'heir')&&holds(sd,41)){const j=slotOf(sd,41);if(j>=0){toHand(sd,id);dropKC(sd,j,'hand','kdisc');stat('kc41');lg('War Banner returns the Heir to hand and is discarded.',sd,'',{k:'save',ids:[id],why:'War Banner'})}}
     else if(holds(sd,33))trig.push({t:'helm',id,seat:sd})}
   const hotIron={};for(const sc in kills){const sd=own(+sc);if(G.rm.lanes.includes(sd)&&!hotIron[sd])hotIron[sd]=+sc}
@@ -473,7 +473,7 @@ function clashStrength(seat,brk){const c=G.clash;let t=0;const B=brk||[];for(con
 AG.clashTally=()=>{if(G.sim)TB.solo.afterNight();const c=G.clash,R=G.reg[c.r];G.step='tally';const tot={},brk={};for(const s of c.parts){brk[s]=[];tot[s]=clashStrength(s,brk[s])}c.tot=tot;c.brk=brk;
   lg('Strength in '+regionName(c.r)+': '+c.parts.map(s=>nm(s)+' '+tot[s]).join(', ')+'.',-1,'',{k:'tally',r:c.r,tot:Object.assign({},tot),brk:JSON.parse(JSON.stringify(brk))});
   const watcher=c.parts.some(s=>(c.cards[s]||[]).some(id=>eff(id).fx.has('watcher')));
-  if(G.x&&G.x.al&&G.x.al.some(p=>p.every(s=>c.parts.includes(s)))){const ot=Object.assign({},tot);for(const [a,b] of G.x.al)if(c.parts.includes(a)&&c.parts.includes(b)){tot[a]=tot[b]=ot[a]+ot[b];lg(nm(a)+' and '+nm(b)+' are allied: '+tot[a]+' together.')}}
+  for(const [a,b] of allySum(tot,c.parts))lg(nm(a)+' and '+nm(b)+' are allied: '+tot[a]+' together.');
   let w;if(watcher){const pos_=c.parts.filter(s=>tot[s]>0);if(pos_.length){const b=Math.min(...pos_.map(s=>tot[s]));w=pos_.filter(s=>tot[s]===b);lg('A Vow of Smallness is Active. The lowest Strength above 0 wins this Clash.')}else{w=c.parts.slice()}}
   else{const b=Math.max(...c.parts.map(s=>tot[s]));w=c.parts.filter(s=>tot[s]===b)}
   if(G.sim&&w.length===1&&TB.solo.tied18(w[0]))w=c.parts.slice();
@@ -938,12 +938,14 @@ TB.xdef=(Gx,id)=>{G=Gx;return xdef(id)};
 TB.cardInfo=function(Gx,id){G=Gx;if(id<0)return {hidden:true,owner:-id-1};const e=eff(id),d=cdef(id);return {id,name:cname(id),owner:own(id),kind:d.kind,strength:e.s,archetype:e.ar,traits:[...e.tr],commands:Object.keys(e.cm),cmp:JSON.parse(JSON.stringify(e.cm)),fx:[...e.fx],votes:e.v,lore:e.l,cost:d.lc,text:d.txt,tokens:(Gx.cmod[id]&&Gx.cmod[id].tok)||0}};
 // what the Night step and the tally would give if nothing else happened (pure: works on a copy; a stripped view is enough because Clash cards are face up)
 TB.clashPreview=function(Gx){if(!Gx||!Gx.clash)return null;const keep=G;const S=clone(Gx);G=S;try{const c=S.clash;const all=[];for(const s of c.parts)for(const id of (c.cards[s]||[]))if(id>=0)all.push(id);
-    const dead=[],saved=[];if(!c.skip){const E=nightMarks(all);for(const id of all){if(!E[id])continue;const W=elimWhy(id,E[id]);if(eff(id).tr.has('inv'))saved.push({id,t:W.t,by:W.by});else dead.push({id,t:W.t,why:W.why,by:W.by,res:eff(id).tr.has('res')})}}
+    const dead=[],saved=[];if(!c.skip){const E=marksNow(all);for(const id of all){if(!E[id])continue;const W=elimWhy(id,E[id]);if(eff(id).tr.has('inv'))saved.push({id,t:W.t,by:W.by});else dead.push({id,t:W.t,why:W.why,by:W.by,res:eff(id).tr.has('res')})}}
     for(const d of dead)for(const s in c.cards)removeFrom(c.cards[s],d.id);
     const tot={},brk={};for(const s of c.parts){brk[s]=[];tot[s]=clashStrength(s,brk[s])}
+    const pairs=allySum(tot,c.parts);
     const watcher=c.parts.some(s=>(c.cards[s]||[]).some(id=>id>=0&&eff(id).fx.has('watcher')));let win;
     if(watcher){const p=c.parts.filter(s=>tot[s]>0);const b=p.length?Math.min(...p.map(s=>tot[s])):0;win=p.length?p.filter(s=>tot[s]===b):c.parts.slice()}else{const b=Math.max(...c.parts.map(s=>tot[s]));win=c.parts.filter(s=>tot[s]===b)}
-    return {r:c.r,dead,saved,tot,brk,win,watcher,hidden:(S.reg[c.r].down||[]).filter(id=>id<0).length,skip:!!c.skip}}
+    const ally=win.length===2&&allied(win[0],win[1])?win.slice():null;
+    return {r:c.r,dead,saved,tot,brk,win,ally,pairs,watcher,hidden:(S.reg[c.r].down||[]).filter(id=>id<0).length,skip:!!c.skip}}
   finally{G=keep}};
 TB.kingdomInfo=n=>{const k=KCD(n);return {n,name:k.nm,suit:k.suit,text:k.txt,place:k.place}};
 TB.votes=(Gx,seat,c)=>{G=Gx;return cvotes(seat,c)};

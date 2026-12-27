@@ -35,10 +35,14 @@ function phMini(card,rot,A){const ps=TWKit.rotate(BASE_PATHS[CUR_TYPE[card]],rot
     s+=`<polygon points="${tx.toFixed(1)},${ty.toFixed(1)} ${(bx+nx).toFixed(1)},${(by+ny).toFixed(1)} ${(bx-nx).toFixed(1)},${(by-ny).toFixed(1)}" fill="${col}" stroke="#14232b" stroke-width="2"/>`;
     const e=PH_P[en];s+=`<circle cx="${6+e[0]*88}" cy="${6+e[1]*88}" r="6.5" fill="#fff" stroke="#14232b" stroke-width="3"/>`}
   return s+'</svg>'}
-function phWhy(A){if(!A)return '';if(A.coll)return 'collision';if(A.st==='edge')return 'off the edge';if(A.st==='mon')return 'hits a monster';if(A.st==='gate')return 'Rift Gate';if(A.st==='ok')return (A.n||1)+(A.n>1?' currents':' current')+(A.mons&&A.mons.length?' · monster near':'');return ''}
+function phWhy(A){if(!A)return '';if(A.coll)return 'collision';if(A.st==='edge')return 'off the edge';if(A.st==='mon')return 'hits a leviathan';if(A.st==='gate')return 'Rift Gate';if(A.st==='ok')return (A.n||1)+(A.n>1?' tiles':' tile')+(A.mons&&A.mons.length?' · monster near':'');return ''}
+// no tile in hand, turned any way, gets this junk through: "Turn the tile" would send the player round for ever
+function phAllSink(K,d,s){const pl=(UI.moves||[]).filter(m=>m.a==='place'&&m.s===s),cur=K.hands[d].map((c,t)=>t).filter(t=>isCur(K.hands[d][t]));
+  return pl.length>0&&cur.every(t=>[0,1,2,3].every(r=>{const A=analyse(K,d,{a:'place',t,r,s});return !A||A.bad}))}
+const PH_ALL_SINK='Every tile sinks you. Pick one.';
 // why a tile cannot go down this way (R34: a tap on an X tile gave no sign): a short line in the strip
-function phCantMsg(m,seat){try{if(!m||m.a!=='place')return '';const A=analyse(knowledge(seat),seat,m);if(!A||!A.bad)return '';
-  return "Can't: "+(A.coll?'another junk is in the way':A.st==='mon'?'a leviathan is ahead':A.st==='edge'?'its line runs off the chart':'that way sinks you')+'. Turn the tile.'}catch(e){return ''}}
+function phCantMsg(m,seat){try{if(!m||m.a!=='place')return '';const K=knowledge(seat),A=analyse(K,seat,m);if(!A||!A.bad)return '';if(phAllSink(K,seat,m.s))return PH_ALL_SINK;
+  return "Can't: "+(A.coll?'another junk is in the way':A.st==='mon'?'a leviathan is ahead':A.st==='edge'?'its wake runs off the chart':'that way sinks you')+'. Turn the tile.'}catch(e){return ''}}
 function phCardNote(){if(!PH.on||!UI.sel||UI.busy)return;const d=sideToAct();PH.toast=phCantMsg({a:'place',t:UI.sel.t,r:UI.sel.r,s:UI.sel.s},d)}
 // ---------- what the player may do right now ----------
 function phPlaceCtx(){if(!G||!UI.started||G.over||UI.busy)return null;const d=sideToAct();if(d<0||!G.seats[d].human||mustPass(d))return null;if(NET.on&&d!==NET.mySeat)return null;if(G.q||G.phase!=='play'||G.step!=='act')return null;
@@ -73,8 +77,8 @@ function phStripHTML(){if(!G||!UI.started)return '';for(const e of document.quer
   const who=hotSeat()?name+': ':'';
   if(G.q)return out(trayHTML(PH.toast?esc(PH.toast):who+'Answer the card.',{who:d}));
   if(G.phase==='setup'){if(PH.pop==='start')return out(trayHTML(PH.toast?esc(PH.toast):'Your junk waits on its mark.',{who:d,log:false}),(slot&&!wide()?'':phIdleHand())+'<div class="ps-ctl solo"></div>');
-    const ask=PH.toast?esc(PH.toast):fg||who+'<b>Tap a square on the edge</b> to start there.';if(!lessonOn())PH.sea=ask;
-    return out(trayHTML(PH.sea?'':ask,{who:d,log:false}),phIdleHand()+'<div class="ps-ctl solo"></div>')}
+    const ask=PH.toast?esc(PH.toast):fg||who+'<b>Tap a square on the edge</b> to start there.';
+    return out(trayHTML(ask,{who:d,log:false}),phIdleHand()+'<div class="ps-ctl solo"></div>')}
   const c=phPlaceCtx();if(!c)return out(trayHTML('The sea moves.'));
   const {d:dd,K,hand,sel,pl}=c,can=pl.length>0&&!!sel;let tiles='';
   hand.forEach((card,t)=>{const on=can&&sel.t===t;
@@ -95,8 +99,7 @@ const lessonOn=()=>{try{return !!(typeof GXST!=='undefined'&&GXST.active())}catc
 // the other captains' mats across the table: who they are, afloat or sunk, and their tiles face down
 function matsHTML(){const me=youSeat();return `<div class="ps-rivals">${G.order.filter(i=>i!==me||hotSeat()).map(i=>{const S=G.ships[i],n=(G.hands[i]||[]).length,up=afloat(i),now=(UI.busy&&UI.curTurn===i&&G.phase!=='setup')||(!UI.busy&&sideToAct()===i),f=faceOf(nm(i)),pic=f||junkURL(colIx(i),{uid:'mt'+i});
     return `<button type="button" class="mat${up?'':' sunk'}${now?' now':''}" data-gx="crewd"><img class="face${f?'':' boat'}" alt="" src="${pic}"><span class="who">${dot(i)}<b>${esc(nm(i))}</b>${G.team&&me>=0?`<em>${G.team[i]===G.team[me]?'Your partner':'Rival'}</em>`:''}</span>${up?`<span class="backs" aria-label="${n} tiles">${Array(n).fill(cardBack()).join('')}</span>`:'<span class="gone">Sunk</span>'}</button>`}).join('')}</div>`}
-function phStrip(){const el=$('#ps');if(!el)return;{const b=$('#bulbbtn');if(b&&G){b.hidden=hardGame()||lessonOn();b.disabled=!hintOn()}}PH.sea='';const h=phStripHTML()+(G&&UI.started&&(G.variant==='solo'||G.variant==='easysolo')&&!G.over?phGoal():'');if(h!==PH.strip){PH.strip=h;el.innerHTML=h}
-  let e=$('#sealine');if(!e){if(!PH.sea)return;e=document.createElement('div');e.id='sealine';$('#board').appendChild(e)}e.hidden=!PH.sea;if(PH.sea&&e.innerHTML!==PH.sea)e.innerHTML=PH.sea}   // choosing a start: the order stands on the chart, among the squares it speaks of
+function phStrip(){const el=$('#ps');if(!el)return;{const b=$('#bulbbtn');if(b&&G){b.hidden=hardGame()||lessonOn();b.disabled=!hintOn()}}const h=phStripHTML()+(G&&UI.started&&(G.variant==='solo'||G.variant==='easysolo')&&!G.over?phGoal():'');if(h!==PH.strip){PH.strip=h;el.innerHTML=h}}
 // "safe now, but...": a leviathan whose own arrows can bring it onto the square in front of where you stop, or onto your tile, on its next wake roll
 function phRisk(K,A){if(!A||A.bad||!A.end)return null;const sq=[A.end];if(A.on)sq.push(A.on);const out=[];let safe=1;for(const id of A.mons||[]){const m=K.mons.find(x=>x.id===id&&x.k==='L');const f=m?monHits(m,sq):[];if(f.length){out.push({id,f});safe*=1-f.length/6}}
   if(!out.length)return null;out.pct=Math.round(16/36*(1-safe)*100);return out.pct>=14?out:null}
@@ -110,14 +113,14 @@ function hintText(){const d=hlpSeat();if(d==null)return '';const K=knowledge(d);
     for(const m of K.mons){const f=monHits(m,[[p.x,p.y]]);if(f.length)return hintLev(f,m.id)}
     return (p.x%(BW-1)===0&&p.y%(BW-1)===0)?'A corner: two edges are close, so many tiles sink you.':'No leviathan can reach this square on the next roll.'}
   const s=UI.sel;if(!s||!isCur(K.hands[d][s.t]))return 'Pick up a tile first, then ask.';
-  const m={a:'place',t:s.t,r:s.r,s:s.s},x=dangers(K,d,m)[0];if(!x)return G.opts.noMon?'No danger here: your next tiles still have room.':'No danger in reach. A new leviathan can still rise anywhere.';
+  const m={a:'place',t:s.t,r:s.r,s:s.s};if(phAllSink(K,d,s.s))return PH_ALL_SINK;const x=dangers(K,d,m)[0];if(!x)return G.opts.noMon?'No danger here: your next tiles still have room.':'No danger in reach. A new leviathan can still rise anywhere.';
   return x.k==='mon'?hintLev(x.f,x.id):x.k==='trap'?'From there both your other tiles sink you. You need a lucky draw.':x.k==='wave'?'You stop in the row of the Rogue Wave: you may have to roll or capsize.':
     x.k==='rival'?`${nm(x.i)} waits on that square too. Their next tile moves you as well.`:phCantMsg(m,d)||'This way sinks you. Turn the tile.'}
 document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#bulbbtn'))||!hintOn())return;sfx('click');PH.toast=hintText();phStrip()});
 // the line under the tiles: what this tile does, as a fact
-function phTileNote(K,d,sel){const A=analyse(K,d,{a:'place',t:sel.t,r:sel.r,s:sel.s});if(A.bad)return '<b class="warn-l">This way sinks you.</b> Turn the tile.';
+function phTileNote(K,d,sel){const A=analyse(K,d,{a:'place',t:sel.t,r:sel.r,s:sel.s});if(A.bad)return phAllSink(K,d,sel.s)?'<b class="warn-l">Every tile sinks you.</b> Pick one.':'<b class="warn-l">This way sinks you.</b> Turn the tile.';
   if(lessonOn()||UI.tut)return 'Drag a tile onto your junk, or tap Place.';
-  const hit=A.others.filter(x=>x.coll||x.st==='edge'||x.st==='mon').map(x=>esc(nm(x.i)));if(hit.length)return `<b>This sinks ${hit.join(' and ')}!</b>`;
+  const hit=A.others.filter(x=>x.coll||x.st==='edge'||x.st==='mon').map(x=>esc(nm(x.i)));if(hit.length)return `<b>This sinks ${hit.join(' and ').replace(/\bYou\b/g,'you')}!</b>`;
   if(lsGet('tw_laid',0)<2)return 'Tap a tile to turn it, then Place.';
   return A.st==='gate'?'You sail into the Rift Gate. It throws you far away.':`You sail ${A.n} tile${A.n>1?'s':''} and stop at the gold dot.`}
 // each tile keeps its own turn (Turn used to turn all three previews at once)
@@ -127,7 +130,7 @@ function phSelTile(t){if(!UI.sel)return;UI.rots=UI.rots||[];UI.rots[UI.sel.t]=UI
 function phWhose(i){const me=youSeat();return (i===me&&me>=0&&!hotSeat()?'<b>Your turn</b>'+'':'<b>'+esc(nm(i))+"'s turn</b>")}
 // what to do with the tiles: pick, turn, place; and when every tile sinks this way round, say that turning can fix it
 // the goal in one sentence + 3 bullets (Learn to play first screen, Goal card, title)
-const TW_GOAL=['Last junk afloat wins the lantern.','Lay a tile, sail its line.','Edge or leviathan sinks you.','Two junks forced onto one spot both sink.'];
+const TW_GOAL=['Last junk afloat wins the lantern.','Lay a tile, sail its wake.','Edge or leviathan sinks you.','Two junks forced onto one spot both sink.'];
 function goalCardHTML(){return `<div class="gxt-endc twgoal"><div class="gxt-et">${TW_GOAL[0]}</div><ul>${TW_GOAL.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul><div class="gxt-eb"><button type="button" class="gxt-b pri" data-goalok>Got it</button></div></div>`}
 function openGoal(){const o=document.getElementById('twgoal');if(o){o.remove();return}const d=document.createElement('div');d.id='twgoal';d.className='gxt-end';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Goal');d.innerHTML=goalCardHTML();document.body.appendChild(d);
   const close=()=>{d.remove();document.removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
@@ -146,12 +149,12 @@ function phTilesHTML(c){const {d,K,hand,sel,pl}=c;if(!pl.length||!sel)return '';
       tiles+=`<button class="ph-t${on?' sel':''}" data-ph="pcard" data-t="${t}" data-owner="${d}" data-up="1" aria-label="Tile ${t+1}: ${A.bad?'sinks':'safe'}, ${phWhy(A)}">${phMini(card,rr,A)}<span class="bd ${A.bad?'sink':phRisk(K,A)?'risk':'safe'}">${A.bad?'SINKS':phRisk(K,A)?'RISKY':'SAFE'}</span><small>${esc(phWhy(A))}</small></button>`}
     else tiles+=`<button class="ph-t sp${on?' sel':''}" data-ph="pcard" data-t="${t}" data-owner="${d}" data-up="1" aria-label="${isGate(card)?'Rift Gate':'Deck Cannon'}">${isGate(card)?gateArt():cannonArt()}<span class="bd">${isGate(card)?'GATE':'CANNON'}</span></button>`});
   const cur=isCur(hand[sel.t]);const err=cur?legal(m,d):'';
-  return `<div class="ph-head"><b>${multi?esc(nm(d))+': lay':'Lay'} a current</b><button class="ph-x" data-ph="pclose" aria-label="Close">&times;</button></div>
+  return `<div class="ph-head"><b>${multi?esc(nm(d))+': lay':'Lay'} a tile</b><button class="ph-x" data-ph="pclose" aria-label="Close">&times;</button></div>
   <div class="ph-tiles" style="touch-action:pan-y">${tiles}</div>
   <div class="ph-ctl"><button class="pb" data-a="rot" data-d="-1" aria-label="Turn left" title="Turn left (Q)">${PH_ICO.rl}</button><span class="ph-rot" style="touch-action:pan-y">turned ${(sel.r||0)*90}&deg; <small>(swipe or tap)</small></span><button class="pb" data-a="rot" data-d="1" aria-label="Turn right" title="Turn right (R)">${PH_ICO.rr}</button>
   ${cur?`<button class="pb pri" data-a="place"${err?' disabled':''}>Place</button>`:(()=>{const g=(UI.moves||[]).find(x=>x.a==='gate'&&x.t===sel.t&&x.s===sel.s);return g?`<button class="pb pri" data-a="gate" data-t="${g.t}" data-s="${g.s}">Play Gate</button>`:''})()}</div>
   ${phTargets(c)}
-  <p class="ph-out">${cur&&selA?outcomeHTML(K,d,m,selA):'This tile cannot be laid on a current.'}${err&&selA&&selA.bad?' <span class="warn-l">Not allowed: another tile is safer.</span>':''}</p>
+  <p class="ph-out">${cur&&selA?outcomeHTML(K,d,m,selA):'This tile cannot be laid here.'}${err&&selA&&selA.bad?' <span class="warn-l">Not allowed: another tile is safer.</span>':''}</p>
   <div class="ps-x">${phExtras(c)}</div>`}
 const phFace=['north','north-east','east','south-east','south','south-west','west','north-west'];
 function phMonInfo(m){const L=LEV[m.id];const d=sideToAct(),vs=viewSeat();const S=vs>=0?G.ships[vs]:null;
@@ -159,13 +162,13 @@ function phMonInfo(m){const L=LEV[m.id];const d=sideToAct(),vs=viewSeat();const 
   let thr='';if(S&&S.alive&&S.x!=null){const f=monHits(m,[[S.x,S.y]]);thr=f.length?`<p class="warn-l">Faces ${f.join(', ')} move it onto the square in front of your junk.</p>`:`<p class="tiny">It cannot reach the square in front of your junk this turn.</p>`}
   return {t:levName(m.id),at:[m.x,m.y],h:`<div class="ph-info"><img alt="" src="${TWKit.leviathanURL(levArrows(m.id),{id:m.id,rot:m.r,uid:'pi',size:104})}"><div><p>Wakes when the gold and blue dice total 6, 7 or 8. Then it rolls the white die:</p></div></div><ul class="ph-faces">${faces}</ul>${thr}`}}
 function phInfoData(pd){if(!G||!pd)return null;
-  if(pd.k==='ship'){const S=G.ships[pd.i];if(!S)return null;const p=shipPos(S);const me=viewSeat()===pd.i;const sq=S.x!=null?`front square: column ${S.x+1}, row ${S.y+1}`:S.alive?'on a tile':'sunk';
-    return {t:(me?'You: ':'')+nm(pd.i)+"'s junk",at:p?[p.c,p.r]:null,h:`<p>${dot(pd.i)} <b>${esc(nm(pd.i))}</b> ${G.seats[pd.i].human?'(human)':'(computer, '+esc(G.seats[pd.i].lv)+')'}${G.team?' team '+'AB'[G.team[pd.i]]:''}.</p><p>${S.alive?'Afloat; '+sq+'.':'Sunk.'} Holds ${G.hands[pd.i].length} tile${G.hands[pd.i].length===1?'':'s'}${S.alive&&S.x!=null?'. Its wake follows the tile laid in front of it, and it sinks if it sails off the edge, into a leviathan, or onto another junk\'s wake.':'.'}</p>`}}
+  if(pd.k==='ship'){const S=G.ships[pd.i];if(!S)return null;const p=shipPos(S);const me=viewSeat()===pd.i;const sq=S.x!=null?`front square: ${squareName(S.x,S.y)}`:S.alive?'on a tile':'sunk';
+    return {t:me?'Your junk':nm(pd.i)+"'s junk",at:p?[p.c,p.r]:null,h:`<p>${dot(pd.i)} <b>${esc(nm(pd.i))}</b> ${G.seats[pd.i].human?'(human)':'(computer, '+esc(G.seats[pd.i].lv)+')'}${G.team?' team '+'AB'[G.team[pd.i]]:''}.</p><p>${S.alive?'Afloat; '+sq+'.':'Sunk.'} Holds ${G.hands[pd.i].length} tile${G.hands[pd.i].length===1?'':'s'}${S.alive&&S.x!=null?'. Its wake follows the tile laid in front of it, and it sinks if it sails off the edge, into a leviathan, or onto another junk\'s wake.':'.'}</p>`}}
   const m=G.mons.find(x=>x.x===pd.x&&x.y===pd.y);
   if(pd.k==='mon'){if(!m||m.k!=='L')return null;return phMonInfo(m)}
   if(pd.k==='mael'){if(!m||m.k!=='M')return null;return {t:'Maelstrom',at:[m.x,m.y],h:`<p><b>A whirlpool.</b> On a calm wake roll it moves: 1 east, 2 south, 3 west, 4 north, 5 or 6 stays. It destroys the tile and junk it enters.</p>`}}
   if(pd.k==='gate'){if(!G.gates.some(g=>g.x===pd.x&&g.y===pd.y))return null;return {t:'Rift Gate',at:[pd.x,pd.y],h:`<p><b>A rift in the sea.</b> It stays on its square. Whatever touches it is thrown to a rolled square.</p>`}}
-  if(pd.k==='wave'){const w=G.wave;if(!w)return null;return {t:'Rogue Wave',at:[w.x,w.y],h:`<p><b>A rogue wave</b> sweeping ${(w.r&1)?'column '+(w.x+1):'row '+(w.y+1)}, heading ${DNAME[w.r]}, strength ${waveStr()}. Any junk in that band rolls a die and capsizes if it does not reach ${waveStr()}.</p>`}}
+  if(pd.k==='wave'){const w=G.wave;if(!w)return null;return {t:'Rogue Wave',at:[w.x,w.y],h:`<p><b>A rogue wave</b> sweeping ${bandName(w)}, heading ${DNAME[w.r]}, strength ${waveStr()}. Any junk in that band rolls a die and capsizes if it does not reach ${waveStr()}.</p>`}}
   return null}
 function phInfoHTML(){const I=phInfoData(PH.pd);if(!I)return null;return `<div class="ph-head"><b>${esc(I.t)}</b><button class="ph-x" data-ph="pclose" aria-label="Close">&times;</button></div><div class="ph-body">${I.h}</div>`}
 function phStartHTML(){const d=sideToAct(),pd=PH.pd;let info=[];try{info=startInfo(d).filter(o=>o.m.x===pd.x&&o.m.y===pd.y)}catch(e){}if(!info.length)return null;
@@ -229,7 +232,7 @@ function phAfter(){if(!PH.on)return;try{phCards();phPopup();phStrip();phZoom()}c
    const L=G.mons.filter(m=>m.k==='L').length,toRise=G.mdeck.filter(x=>x<10).length,es=timedGoal(),so=G.variant==='solo'&&!es;
    const T=UI.busy&&UI.curTurnN!=null?UI.curTurnN:G.turn;
    if(UI.fg){el.innerHTML=`<span class="chip"><b>Stage ${UI.fg.stage} of 4</b></span>`+race;return}
-   el.innerHTML=`<span class="chip" aria-label="Turn ${T}${es?' of '+G.opts.goal:''}, ${G.deck.length} tiles left, ${L} monsters on the board${so?', '+toRise+' still to rise':''}"><span class="c2"><b>Turn ${T}${es?'/'+G.opts.goal:''}</b><small>${G.deck.length} tiles${so?' &middot; '+toRise+' to rise':''}</small></span></span>`+race};
+   el.innerHTML=`<span class="chip" aria-label="Turn ${T}${es?' of '+G.opts.goal:''}, ${G.deck.length} tiles left, ${L} leviathans on the board${so?', '+toRise+' still to rise':''}"><span class="c2"><b>Turn ${T}${es?'/'+G.opts.goal:''}</b><small>${G.deck.length} tiles${so?' &middot; '+toRise+' to rise':''}</small></span></span>`+race};
  const _act=act;act=function(m,s){if(G&&G.seats[s]&&G.seats[s].human&&m&&m.a==='place'&&lsGet('tw_laid',0)<2)lsSet('tw_laid',lsGet('tw_laid',0)+1);const p=PH.pop,pd=PH.pd;PH.pop=null;PH.pd=null;PH.toast='';const r=_act.apply(this,arguments);if(r===false&&PH.on&&G&&!G.over){PH.pop=p;PH.pd=pd;if(G.seats[s]&&G.seats[s].human)PH.toast=phCantMsg(m,s);phAfter()}return r};
  const _onPick=onPick;PH.orig=_onPick;onPick=function(p){if(Date.now()-(PH.closeT||0)<450)return;if(!PH.on)return _onPick(p);phPick(p)}}
 function phPick(p){if(!G||!UI.started)return;if(PH.cur&&PH.cur.block&&PH.cur.kind!=='coach'&&PH.cur.kind!=='mph'&&PH.cur.kind!=='sunk'&&PH.cur.kind!=='q')return;

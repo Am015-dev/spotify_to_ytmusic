@@ -128,7 +128,7 @@ body.three #map{display:none}
 .tag b{display:block;font:1rem/1 Bangers,Impact,sans-serif;letter-spacing:.05em}
 .tag b i{font:italic 14px Nunito,sans-serif;background:#1a1320;color:#ffd23f;padding:0 .25rem;border-radius:4px;margin-left:.15rem}
 .tag span{display:flex;gap:.25rem;justify-content:center;font-weight:900}
-.tag em{font-style:normal}.tag .h{color:#e63946}.tag .v{color:#c98500}.tag .e{color:#1f9d5c}.tag .m{color:#b0306f}
+.tag em{font-style:normal}.tag em.m::before{content:'brains ';font-size:.85em}.tag .h{color:#e63946}.tag .v{color:#c98500}.tag .e{color:#1f9d5c}.tag .m{color:#b0306f}
 .tag.on{background:var(--yellow);transform-origin:bottom center;box-shadow:0 0 0 3px #fff,4px 4px 0 #1a1320}
 .tag.ko{opacity:.55;filter:grayscale(1)}
 .tag.city{border-color:#e63946;border-top-color:var(--mc)}
@@ -2528,7 +2528,7 @@ html.fg #bline,html.fg #bpc,html.fg #bpcln,html.fg #bsub,html.fg #docktitle,html
   border-radius:12px;background:#fff8e6;color:#1f1730;border:2px solid #1f1730;box-shadow:0 3px 10px rgba(31,23,48,.35);font:700 16px/1.3 Nunito,sans-serif;text-align:center;text-wrap:balance;pointer-events:none}
 html:not(.ph) #fgline{top:72px;font-size:22px;padding:12px 26px;max-width:900px}
 #fgline[hidden],#fgend[hidden]{display:none}
-.fgring{outline:4px solid #ffd23f!important;outline-offset:3px;box-shadow:0 0 0 8px rgba(31,23,48,.75)!important}
+.winring,.fgring{outline:4px solid #ffd23f!important;outline-offset:3px;box-shadow:0 0 0 8px rgba(31,23,48,.75)!important}
 #fgend{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:16px 8px;box-sizing:border-box}
 #fgend .fgcard{box-sizing:border-box;width:min(560px,100%);padding:20px 22px;border-radius:18px;background:#fff8e6;color:#1f1730;border:3px solid #1f1730;box-shadow:0 10px 30px rgba(10,4,24,.55);font:600 17px/1.45 Nunito,sans-serif}
 #fgend h2{margin:0 0 8px;font-size:26px;line-height:1.15;color:#1f1730;text-shadow:none;-webkit-text-stroke:0}
@@ -6313,7 +6313,7 @@ const evoName=e=>EVO[e]?EVO[e].n:'?';
 const evoText=e=>EVO[e]?EVO[e].x:'';
 const plu=(n,w)=>n+' '+w+(n===1?'':'s');
 const evoGist=e=>(typeof EVOG!=='undefined'&&EVOG[e])||'';
-function evoWhy(e){const w=EVO[e]&&EVO[e].w;return w==='perm'?'it works by itself every turn, with no timing to learn.':w==='now'?'an instant boost you can play on any of your turns.':w==='react'?'you get a pop-up at the moment it can save you.':w==='city'?'strong once you hold Downtown.':w==='kw'?'a one-time power used at its keyword moment (you get a pop-up).':'a strong one-time play at the right moment.'}
+function evoWhy(e){const w=EVO[e]&&EVO[e].w;return w==='perm'?'tap Play evolution once, then it works by itself.':w==='now'?'an instant boost you can play on any of your turns.':w==='react'?'you get a pop-up at the moment it can save you.':w==='city'?'strong once you hold Downtown.':w==='kw'?'a one-time power used at its keyword moment (you get a pop-up).':'a strong one-time play at the right moment.'}
 const exOn=k=>!!(G&&G.ex&&G.ex[k]);
 /* what the city pays: stars, or with the printed two-monster variant 1 energy for each */
 const payIn=()=>exOn('duo')?'+1⚡':'+1★',payStay=()=>exOn('duo')?'+1⚡':'+2★';
@@ -6389,12 +6389,14 @@ function askDie(i,title,text,filter,aiPick,cb,canSkip){
 function askFace(i,title,text,faces,aiPick,cb){ask(i,title,text,(faces||FACES).map(f=>({k:f,l:fname(f)})),aiPick,cb,{dice:true})}
 
 /* ---------- setup ---------- */
+/* later monsters borrow an earlier one's figure: seat those last, so two rivals never look alike */
+function lookFirst(L){const seen=new Set(),a=[],b=[];L.forEach(m=>{const k=MONS[m].art??m;(seen.has(k)?b:a).push(m);seen.add(k)});return a.concat(b)}
 function newGame(mode,n,mon){
   n=n||UI.n||DEFN;mon=(mon===undefined?UI.mon:mon);const xp=UI.xp||DEFX,evoOn=UI.evo;
   const pool=monPool(xp,DEFEX||UI.ex);
   if(mon!==undefined&&mon!==null&&!pool.includes(mon))mon=pool[rnd(pool.length)];
   const oth=shuffle(pool.filter(m=>m!==mon));
-  const mons=mode==='solo'?[mon,...oth]:shuffle(pool.slice());
+  const mons=lookFirst(mode==='solo'?[mon,...oth]:shuffle(pool.slice()));
   const lvl=UI.lvl||DEFLV;const pl=[];for(let i=0;i<n;i++)pl.push({i,m:mons[i],hp:10,vp:0,en:0,mb:xp==='base'?0:1,cards:[],evo:[],hand:[],edeck:[],edisc:[],alive:true,human:mode==='hot',tok:{},lvl:LVMIX?LVMIX[i%LVMIX.length]:lvl,cult:0,wk:0,dmod:0});
   if(mode==='solo'){const seat=rnd(n);const hm=pl[0].m;pl[0].m=pl[seat].m;pl[seat].m=hm;pl[seat].human=true}
   if(mode==='net'){const used=new Set();const desc=NET.seats.slice(0,n).map(h=>{let m=h.mon;if(!(Number.isInteger(m)&&pool.includes(m))||used.has(m))m=null;if(m!==null)used.add(m);return Object.assign({},h,{m})});
@@ -6695,8 +6697,8 @@ function clawStep(p,R,done){const c=R.c,inT=R.inT;let claws=c.C*(G.tf.tiger?2:1)
   snd('smash');
   hitAll(items,res=>{
     const lostBy={};res.forEach(r=>{if(r.it.kind==='claw'){lostBy[r.q.i]=(lostBy[r.q.i]||0)+r.lost}});
-    R.out.push(`smashes ${tg.map(q=>mname(q)+' −'+(lostBy[q.i]||0)).join(', ')||'nobody'}`);
-    lg(p.i,`${mname(p)} smashes ${res.map(r=>mname(r.q)+' (−'+r.lost+(r.it.fire?' fire':'')+')').join(', ')}.`);
+    R.out.push(`smashes ${tg.filter(q=>lostBy[q.i]).map(q=>mname(q)+' −'+lostBy[q.i]).join(', ')||'nobody'}`);
+    lg(p.i,`${mname(p)} smashes ${res.filter(r=>r.lost).map(r=>mname(r.q)+' (−'+r.lost+(r.it.fire?' fire':'')+')').join(', ')||'nobody'}.`);
     tg.forEach(q=>{const l=lostBy[q.i]||0;if(l>0)R.hurt.push(q);if(inCity(q.i))R.hitList.push({j:q.i,lost:l})});
     const woundAny=Object.keys(G.tf.wound[p.i]||{}).length>0;
     if(woundAny&&hasE(p,46)&&!G.tf.alphaMale){G.tf.alphaMale=true;gainVP(p,hasE(p,46));cov('evo:46')}
@@ -8031,7 +8033,8 @@ function chDraw(){if(!G.chDeck.length){G.chDeck=shuffle(G.chDisc);G.chDisc=[]}re
 const CHTXT={e:n=>'+'+n+' ⚡',h:n=>'+'+n+' ♥',v:n=>'+'+n+' ★',foe:n=>`the rival loses ${n} ♥`,hurt:n=>`a monster you pick in the challenge loses ${n} ♥`,claim:()=>'you take the mask, if one is lost',steal:()=>'you take the reward of the monster you help',
   dbl:()=>"twice what your helper's card gives it",copy:()=>"what the rival's card gives",free:()=>'a card for sale, free',mask:()=>'a mask from the monster with the most'};
 const gainText=r=>Object.entries(r).map(([k,n])=>CHTXT[k](n)).join(' and ')||'no extra reward';
-const chText=p=>{const c=CHAL[p.ch];return `Your card: ${c.n}, strength ${c.s}. If you win: ${gainText(c.r)}.`};
+const CHRULE='A challenge: the higher card wins, the winner takes a mask worth 2 ★.';
+const chText=p=>{const c=CHAL[p.ch];return `${CHRULE} Your card: ${c.n}, strength ${c.s}. If you win: ${gainText(c.r)}.`};
 /* pay reward r to w. ctx: the rival, the helper of w's side, everybody involved, and whether the rival showed its card */
 function chPay(w,r,ctx,done){if(!w.alive){done();return}if(r.v)gainVP(w,r.v);if(r.h)heal(w,r.h);if(r.e)gainE(w,r.e);const {foe,ally}=ctx;
   const hit=(q,n)=>hitAll([{q,a:n,src:w,kind:'fx'}],()=>{deaths();done()});
@@ -8045,12 +8048,12 @@ function chPay(w,r,ctx,done){if(!w.alive){done();return}if(r.v)gainVP(w,r.v);if(
   done()}
 function challengeStep(p,R,done){if(!exOn('mask')||R.inT||!p.alive||p.hp<=0){done();return}
   const L=R.stay.filter(q=>q.hp>0&&inCity(q.i));if(!L.length||G.bayOn&&!(L.length===2&&G.city>=0&&G.bay>=0)){done();return}
-  ask(p.i,'Challenge a monster?',`${L.map(mname).join(' and ')} stayed in the city. ${chText(p)} The winner takes a mask (2 ★).`,[...L.map(q=>({k:String(q.i),l:'Challenge '+mname(q)})),{k:'n',l:'No'}],()=>CHAL[p.ch].s>=4?String(L.slice().sort((a,b)=>b.vp-a.vp)[0].i):'n',k=>{if(k==='n'){done();return}
+  ask(p.i,'Challenge a monster?',`${L.map(mname).join(' and ')} stayed in the city. ${chText(p)}`,[...L.map(q=>({k:String(q.i),l:'Challenge '+mname(q)})),{k:'n',l:'No'}],()=>CHAL[p.ch].s>=4?String(L.slice().sort((a,b)=>b.vp-a.vp)[0].i):'n',k=>{if(k==='n'){done();return}
     const q=P(+k),ally={};cov('challenge');lg(p.i,`${mname(p)} challenges ${mname(q)}!`);
     /* the caller may ask for help; the others say if they would; the caller picks one */
     const help=(c,foe,next)=>{const T=others(p).filter(x=>x!==q&&!Object.values(ally).includes(x));if(!T.length){next();return}
       ask(c.i,'Call for help?',`One other monster may add its card to yours. ${chText(c)}`,[{k:'y',l:'Call for help'},{k:'n',l:'Fight alone'}],()=>CHAL[c.ch].s<=4?'y':'n',a=>{if(a==='n'){next();return}const V=[];
-        seq(T,(x,nx)=>{const h=CHAL[x.ch];ask(x.i,`Help ${mname(c)}?`,`${mname(c)} fights ${mname(foe)}. Your card adds ${h.b}. If ${mname(c)} wins: ${gainText(h.a)}.`,[{k:'y',l:'Help'},{k:'n',l:'Stay out'}],()=>c.vp<=foe.vp?'y':'n',b=>{if(b==='y')V.push(x);nx()})},
+        seq(T,(x,nx)=>{const h=CHAL[x.ch];ask(x.i,`Help ${mname(c)}?`,`${CHRULE} ${mname(c)} fights ${mname(foe)}. Your card adds ${h.b}. If ${mname(c)} wins: ${gainText(h.a)}.`,[{k:'y',l:'Help'},{k:'n',l:'Stay out'}],()=>c.vp<=foe.vp?'y':'n',b=>{if(b==='y')V.push(x);nx()})},
           ()=>{if(!V.length){next();return}ask(c.i,'Who helps you?','Pick one.',V.map(x=>({k:String(x.i),l:mname(x)})),()=>String(V[0].i),b=>{ally[c.i]=P(+b);cov('challenge:ally');lg(+b,`${mname(P(+b))} helps ${mname(c)}.`);next()})})})};
     const show=(c,foe,cb)=>ask(c.i,'Show your card?',`${chText(c)} If both cards are shown, the loser gives up a mask. If you hide yours, you lose no mask.`,[{k:'y',l:'Show it'},{k:'n',l:'Keep it hidden'}],()=>CHAL[c.ch].s+(ally[c.i]?2:0)>=3?'y':'n',a=>cb(a==='y'));
     const tot=c=>CHAL[c.ch].s+(ally[c.i]?CHAL[ally[c.i].ch].b:0);
@@ -9206,6 +9209,20 @@ function makePortraits(){if(!V3.on||V3.portraitsDone)return;V3.portraitsDone=tru
 
 </script>
 <script>
+/* ?look=3d: the comic city (trial, off by default). This little piece is all that every player loads: it fetches models/arena3d.js
+   (arena3d.js, written there by build.py) only when the address asks for it, once today's arena stands. No WebGL or no file: today's arena stays. */
+(function(){
+  if(new URLSearchParams(location.search).get('look')!=='3d')return;
+  /* the old city's own models and photographs are not needed: their downloads wait, and go on only if the new city does not come (late) */
+  const load=GXGLB.load,held=[];GXGLB.load=u=>new Promise((ok,no)=>held.push(()=>load.call(GXGLB,u).then(ok,no)));V3.portraitsDone=true;
+  const late=()=>{GXGLB.load=load;held.splice(0).forEach(f=>f());V3.portraitsDone=false;makePortraits()};
+  const t=setInterval(()=>{if(document.body.classList.contains('flat3'))clearInterval(t);if(!V3.on)return;clearInterval(t);
+    const s=document.createElement('script');s.src='models/arena3d.js';s.async=true;s.onerror=late;document.head.appendChild(s)},40);
+  window.LOOK3D={late};
+})();
+
+</script>
+<script>
 /* gameaudio.js - shared sample playback for the single-file board games.
  * Plain script (no modules). Defines window.GA. Every public call is wrapped so it never throws;
  * without Web Audio (jsdom, very old browsers) it stays silent and GA.has() returns false,
@@ -9916,7 +9933,7 @@ function mbHold(q){if(!(UI.firstGame&&G.mode==='solo'&&!UI.hadTurn))return false
 // ---------- the opening story card ----------
 // a box that is on says what it adds, not only its name
 const extraLi=()=>{const L=EXPS.filter(e=>e.k!=='curse'&&(e.k==='evo'?G.evoOn:exOn(e.k)));if(!L.length)return '';const t=e=>`<b>${esc(e.n)}:</b> ${esc(e.d)}`;
-  return L.length<2?`<li class="cu">${t(L[0])}</li>`:`<li class="cu"><details><summary>With ${L.length} extras: what they add</summary>${L.map(e=>`<p>${t(e)}</p>`).join('')}</details></li>`};
+  return L.length<2?`<li class="cu">${t(L[0])}</li>`:`<li class="cu"><details><summary>What your extras add</summary>${L.map(e=>`<p>${t(e)}</p>`).join('')}</details></li>`};
 const curseLi=()=>extraLi()+(exOn('curse')&&G.curse?`<li class="cu"><b>Curse in play, for everybody:</b> ${esc(CURSES[G.curse].x)} The extra Omen Die can change it, hurt you or help you.</li>`:'');
 function introHTML(){const me=meSeat(),q=me>=0?G.pl[me]:null;const names=G.pl.map(x=>mname(x));
   const cast=names.slice(0,-1).join(', ')+' and '+names[names.length-1];
@@ -9924,7 +9941,7 @@ function introHTML(){const me=meSeat(),q=me>=0?G.pl[me]:null;const names=G.pl.ma
    ${q?`<p class="you" style="--mc:${MONS[q.m].c}">${monFace(q.m)}<span>You are <b>${esc(UP(mname(q)))}</b></span></p>`:G.mode==='hot'?'<p>Pass the screen to whoever’s turn it is.</p>':'<p>Sit back and watch the computer play.</p>'}
    <div class="goal nocut"><p class="aim">Get <b>${GOAL()} ★</b> first, or be the last monster standing.</p>
    <ul class="how"><li>Three of a kind scores stars: three 3s = 3 ★.</li><li>Downtown pays: ${payIn()} going in, ${payStay()} each turn.</li><li>Claws knock hearts off rivals. 0 ♥ is out.</li>${curseLi()}</ul></div>
-   <div class="acts"><button class="btn primary" data-a="story">▶ Let's smash${G.evoOn&&q?'<small>First you pick a secret power</small>':''}</button>${typeof tutOffer==='function'&&tutOffer()?tutMini():''}</div></div>`}
+   <div class="acts"><button class="btn primary" data-a="story">▶ Let's smash${G.evoOn&&q?`<small>First you pick ${exOn('cost')?'a costume, then ':''}a secret power</small>`:''}</button>${typeof tutOffer==='function'&&tutOffer()?tutMini():''}</div></div>`}
 
 // ---------- tips: the help kit (hlp.js) shows each first-time bubble; the old four-tip tour is retired ----------
 function startTour(){if(window.GXH)GXH.reset();render()}
@@ -10184,7 +10201,14 @@ const CHIP={K:'PERMANENT',D:'ONE-SHOT',C:'SAVE FOR LATER',U:'COSTUME'};
 function chipOf(C){return `<span class="chip c${C.t}">${CHIP[C.t]||'CARD'}</span>`}
 function whyNot(p,id){const b=base(id);if(curseOn('k_library')&&scarab()!==p.i)return 'Only the Brass Beetle holder can buy';if(b==='m_free'&&p.mb>0)return 'Only with no  left';if(b==='m_mirac'&&p.hp>3)return 'Only at 3 ♥ or less';if(b==='m_treas'&&!G.disc.some(x=>CARDS[base(x)].t==='C'))return 'Needs a SAVE FOR LATER card in the discard pile';const c=costOf(p,id);return p.en<c?`Need ${c} ⚡`:''}
 function buyLabel(p,k){return canBuy(p,k)?'Buy':whyNot(p,G.market[k])}
-function suggestCard(p){let best=-1,bv=-0.5;G.market.forEach((id,k)=>{if(!canBuy(p,k))return;const v=cardValue(p,id);if(v>bv){bv=v;best=k}});return best}
+/* a card that wins the game if p buys it now (stars are counted at the end of the turn, the last one standing at once); only said when nothing a rival holds could stop it */
+const WINSTARS={kiosk:1,train:2,tower:3,skydive:2,refinery:2,needle:4,reactor:2,gf_park:4,or_super:5,or_ice:1,jetsq:5,militia:2},WINHITS={flame:[2],refinery:[3],carpet:[3,3],jetsq:[0,4],militia:[0,2]};
+function winCard(p){if(G.phase!=='buy'||G.winner)return -1;const saves=t=>/lose|knocked out|hearts/i.test(t);
+  return G.market.findIndex((id,k)=>{if(!canBuy(p,k))return false;const b=base(id);if(CARDS[b].t!=='D')return false;const h=WINHITS[b]||[],self=b==='carpet'?3:h[1]||0;
+    if(p.hp-self<=(p.tok.poison||0))return false;const riv=others(p);
+    if(h[0]&&riv.every(q=>q.hp<=h[0]&&!q.cards.some(c=>saves(CARDS[base(c)].x))&&![...(q.evo||[]),...(q.hand||[])].some(e=>saves(evoText(e)))))return true;
+    return !!WINSTARS[b]&&p.vp+WINSTARS[b]+has(p,'news')>=winAt(p)})}
+function suggestCard(p){const w=winCard(p);if(w>=0)return w;let best=-1,bv=-0.5;G.market.forEach((id,k)=>{if(!canBuy(p,k))return;const v=cardValue(p,id);if(v>bv){bv=v;best=k}});return best}
 function renderPanel(){
   const pt=document.getElementById('ptop'),pa=document.getElementById('pacts'),pm=document.getElementById('pmsg');const di=document.getElementById('dice'),ro=document.getElementById('rolls'),pv=document.getElementById('preview');
   storyScan();checkTips();
@@ -10412,7 +10436,7 @@ if(typeof window!=='undefined'&&!/jsdom/i.test(navigator.userAgent||''))newbieLv
 function suggestMask(p){const key=G.rollId+':'+G.rolls+':'+G.dice.map(d=>d.f).join('');if(UI.sugKey===key)return UI.sugMask;const saved=G.dice.map(d=>d.k);aiMarkHard0(p);const m=G.dice.map(d=>d.k);G.dice.forEach((d,k)=>d.k=saved[k]);UI.sugKey=key;UI.sugMask=m;return m}
 // a pair of numbers scores nothing: say so while there is still a reroll to chase the third
 function pairNote(dice){if(G.rolls<=0)return '';const c=countsOf(dice.filter(d=>!d.t));const pr=['1','2','3'].filter(f=>c[f]===2);if(!pr.length||['1','2','3'].some(f=>c[f]>=3))return '';return ` <span class="pairnote">A pair scores nothing. You need three of a kind.</span>`}
-function exIcons(p){let s='';if(p.tok&&p.tok.poison)s+=' '+p.tok.poison;if(p.tok&&p.tok.shrink)s+=' '+p.tok.shrink;if(p.tok&&p.tok.mad)s+=' madness '+p.tok.mad;if(exOn('mask')&&p.mk!==1)s+=p.mk?' masks '+p.mk:' no mask';if(exOn('curse')&&scarab()===p.i)s+=' ';if(exOn('cult')&&p.cult)s+=' cultists '+p.cult;if(exOn('wick'))s+=' '+p.wk;if(exOn('tower')){const t=G.tower.filter(o=>o===p.i).length;if(t)s+=' '+t}if(p.tok&&p.tok.berserk)s+=' ';return s}
+function exIcons(p){let s='';if(p.tok&&p.tok.poison)s+=' poison '+p.tok.poison;if(p.tok&&p.tok.shrink)s+=' shrink '+p.tok.shrink;if(p.tok&&p.tok.mad)s+=' madness '+p.tok.mad;if(exOn('mask')&&p.mk!==1)s+=p.mk?' masks '+p.mk:' no mask';if(exOn('curse')&&scarab()===p.i)s+=' scarab';if(exOn('cult')&&p.cult)s+=' cultists '+p.cult;if(exOn('wick'))s+=' menace '+p.wk;if(exOn('tower')){const t=G.tower.filter(o=>o===p.i).length;if(t)s+=' tower '+t}if(p.tok&&p.tok.berserk)s+=' berserk';return s}
 try{const sp=localStorage.getItem('ccs_speed');if(sp!==null)setSpeed(+sp)}catch(e){}
 function seatInfo(k){if(!G||UI.info)return;renderScore();GX.show('dr-mons');const el=document.getElementById('mon-'+k);if(el){el.scrollIntoView({block:'nearest'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
 // ---------- board-first shell: popups for everything that is not "what to do now" ----------
@@ -10612,6 +10636,7 @@ function bfLineText0(){if(!G)return '';if(G.winner)return '';const p=cur();if(UI
     if(G.rolls<=0||!nk)return G.rolls>0?'You keep all your dice: tap SMASH':'No rolls left: tap SMASH';
     if(!G.dice.some(d=>d.k))return 'Tap dice to keep, then roll the rest';
     return `Keep more, roll the other ${nk}, or SMASH`}
+  if(G.phase==='buy'&&winCard(p)>=0)return 'This card wins now: '+CARDS[base(G.market[winCard(p)])].n;
   if(G.phase==='buy'&&!G.bug&&p.vp>=GOAL())return GOAL()+'★ reached: End turn to win';
   if(G.phase==='buy'){if(BF.sel>=0&&G.market[BF.sel]!==undefined&&!canBuy(p,BF.sel))return whyNot(p,G.market[BF.sel])||'Can’t buy this one';
     const fk=typeof OB!=='undefined'&&OB.pinK>=0?OB.pinK:-1;return fk>=0&&canBuy(p,fk)?'Tap Buy, or Not now':G.market.some((_,k)=>canBuy(p,k))?'Tap a card to read, or End turn':noBuyLine(p)}
@@ -10739,7 +10764,7 @@ function bfFinger(){const f=$bf('bfinger');if(!f)return;let el=null;
   return `<div class="intro bfintro"><p class="you" style="--mc:${MONS[q.m].c}">${monFace(q.m)}<span>You are <b>${esc(UP(mname(q)))}</b></span>${typeof tutOffer==='function'&&tutOffer()?tutMini():''}</p>
    <div class="goal nocut"><p class="aim">Get <b>${GOAL()} ★</b> first, or be the last monster standing.</p>
    <ul class="how"><li>Three of a kind scores stars: three 3s = 3 ★.</li><li>Downtown pays: ${payIn()} going in, ${payStay()} each turn.</li><li>Claws knock hearts off rivals. 0 ♥ is out.</li>${curseLi()}</ul></div>
-   <div class="acts"><button class="btn primary" data-a="story">▶ Let's smash${G.evoOn?'<small>First you pick a secret power</small>':''}</button></div></div>`}}
+   <div class="acts"><button class="btn primary" data-a="story">▶ Let's smash${G.evoOn?`<small>First you pick ${exOn('cost')?'a costume, then ':''}a secret power</small>`:''}</button></div></div>`}}
 // ---- render hook ----
 // the score strip: in the top bar in portrait; landscape keeps its bar buttons and the chips stay in the rail
 function bfPlaceChips(){const bar=document.querySelector('header.gx-bar'),ch=$bf('pchips'),dk=document.querySelector('.gx-dock');if(!bar||!ch||!dk)return;
@@ -10787,7 +10812,7 @@ function bfRace(){const dk=document.querySelector('.gx-dock');if(!dk)return;let 
    document.querySelectorAll('#pchips .pchip').forEach(c=>{const k=+c.dataset.pm,s=BF.snap[k];if(!s)return;[['h','♥'],['v','★'],['e','⚡']].forEach(([f,sym])=>{if(BF.rel[k+f])return;const em=c.querySelector('em.'+f);if(em)em.textContent=sym+s[f]})})};
  // the tray labels: big words, pips for the rolls left
  const _pa=phActs;phActs=function(){_pa.apply(this,arguments);const pa=$bf('pacts');if(!pa||!G||!humanTurn())return;
-   const r=pa.querySelector('[data-act="reroll"]');if(r&&G.phase==='roll'){const nk=G.dice.filter(d=>!d.k).length;r.innerHTML=`<span class="bl"> Roll</span><small class="pips">${Array.from({length:Math.max(G.rolls,rerollsOf(cur()))},(_,k)=>`<i class="${k<G.rolls?'':'used'}"></i>`).join('')}</small>`;r.setAttribute('aria-label',`Roll the ${nk} unkept dice, ${G.rolls} rolls left`)}
+   const r=pa.querySelector('[data-act="reroll"]');if(r&&G.phase==='roll'){const nk=G.dice.filter(d=>!d.k).length;r.innerHTML=`<span class="bl"> Roll</span><small>${G.rolls} left</small>`;r.setAttribute('aria-label',`Roll the ${nk} unkept dice, ${G.rolls} rolls left`)}
    const d=pa.querySelector('[data-act="resolve"]');if(d)d.innerHTML='<span class="bl">✔ Done</span><small>use these dice</small>';
    const e=pa.querySelector('[data-act="end"]');if(e&&G.phase==='buy'){const win=!G.bug&&cur().vp>=GOAL();e.innerHTML=`<span class="bl">✔ ${G.bug?'Finish turn':'Done'}</span><small>${win?'end your turn to win':'end your turn'}</small>`}
    const s=pa.querySelector('[data-act="sweep"]');if(s&&G.phase==='buy'){s.innerHTML='<span class="bl">♻</span><small>new · 2⚡</small>';s.setAttribute('aria-label','Throw these 3 cards away and deal 3 new ones, 2 energy')}};
@@ -10969,7 +10994,7 @@ function cut(text,n){const toks=text.trim().split(/\s+/);let out=[],c=0;for(cons
 function clamp(){if(!R.classList.contains('ph'))return;
   const roots=document.querySelectorAll('.gx-dock,#bfx,#btip,#bmarks,#moment,#advice,#choice,#coach,#news,#banner,#preview,.tip,#pmsg');
   for(const root of roots){for(const e of root.querySelectorAll('*')){
-    if(e.dataset&&e.dataset.tl&&e.textContent===e.dataset.tl)continue;if(e.matches(SKIP)||e.closest('svg,canvas,.die,.nocut'))continue;
+    if(e.dataset&&e.dataset.tl&&e.textContent===e.dataset.tl)continue;if(e.matches(SKIP)||e.closest('svg,canvas,.die,.nocut,[data-opt]'))continue;
     if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;
     if(e.querySelector(SKIP.replace('svg,','')))continue;
     const full=(e.innerText||e.textContent||'').trim();if(words(full).length<=MAXW)continue;
@@ -12231,7 +12256,7 @@ function storyOpen(){if(typeof GXC==='undefined')return;
     if (was === 'roll' && ph === 'buy') resolvedPop();
     if (!mine() && G.active !== meSeat()) T.first = T.first && T.first.tid === G.tid ? T.first : null;
   }
-  const friendly = t => t.replace(/(\d+)★ from (\d+)×(\d)/g, (m, n, c, f) => `+${n}★ for ${c === '3' ? 'three' : c === '4' ? 'four' : c} ${f}s`).replace(/^(\d+)⚡$/, '+$1⚡ energy').replace(/^(\d+)★$/, '+$1★');
+  const friendly = t => t.replace(/(\d+)★ from (\d+)×(\d)/g, (m, n, c, f) => `+${n}★ for ${{ 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight' }[c] || c} ${f}s`).replace(/^(\d+)⚡$/, '+$1⚡ energy').replace(/^(\d+)★$/, '+$1★');
   function resolvedPop() {
     const p = cur(), me = meSeat(); const ev = G.log.find(l => l.s === me && /resolves/.test(l.t)); if (!ev) return;
     const body = String(ev.t).replace(/^.*?resolves[^:]*:\s*/, '').replace(/\.$/, '');
@@ -12413,7 +12438,7 @@ const FG = (function () {
     if (a || ds.opt !== undefined) { if (f.now) { f.told[f.now] = 1; f.now = null } note = '' }
     if (mine() && (a === 'resolve' && G.phase === 'roll' || a === 'buy')) snap = JSON.stringify(G);
     if (a === 'resolve' && mine() && G.phase === 'roll') { const s = scoreDice(cur(), G.dice), left = G.rolls;
-      if (left && !s.vp && !s.en && !s.hl && !(s.dmg && s.targets.length)) note = `Those dice gave nothing. You had ${many(left, 'roll')} left.` }
+      if (left && !s.vp && !s.en && !s.hl && !(s.dmg && (s.targets.length || G.city < 0))) note = `Those dice gave nothing. You had ${many(left, 'roll')} left.` }
     if (a === 'sweep' || a === 'end' || a === 'reroll') snap = null;
     wake(); return true }
   const canUndo = () => !!snap && mine() && G.phase === 'buy';
@@ -12428,6 +12453,7 @@ const FG = (function () {
     sweep: ['Nothing you like? 2 energy deals three new cards.', () => '#pacts [data-act="sweep"]'] };
   const dieSel = fn => G.dice.map((d, k) => fn(d, k) ? `#dice .die[data-die="${k}"]` : '').filter(Boolean).join(',');
   function due() { const f = F(), p = cur(), roll = G.phase === 'roll' && G.dice.length, buy = G.phase === 'buy', want = k => !f.told[k];
+    if (f.stage === 1 && buy && want('city') && inCity(p.i)) return 'city';   // said on the turn it happens
     if (f.nowTurn === f.turn && f.turn > 1) return null;   // one new rule per turn at most (the first turn has two: stars, then Downtown)
     if (f.stage > 1 && buy && want('cards') && G.market.some((_, k) => canBuy(p, k))) return 'cards';
     if (f.stage === 1) return roll && want('three') ? 'three' : buy && want('city') && inCity(p.i) ? 'city' : null;
@@ -12447,6 +12473,7 @@ const FG = (function () {
   function line() { const f = F(); if (G.winner || f.hold || UI.choice) return ['', ''];
     if (!mine()) { const t = UI.wait ? UI.wline : bfLineText(); return [typeof ppLine === 'function' ? ppLine(t) : t, ''] }
     if (BF.spin && bfNow() < BF.spin.end) return ['Rolling the dice…', ''];
+    const w = winCard(cur()); if (w >= 0) return [`This card wins now: ${CARDS[base(G.market[w])].n}.`, `#pshop [data-shop="${w}"]`];
     if (note && G.phase === 'buy') return [note, ''];
     if (!f.now) { const k = due(); if (k) { f.now = k; f.nowTurn = f.turn } }
     if (f.now) { const r = RULE[f.now]; return [typeof r[0] === 'function' ? r[0]() : r[0], r[1]()] }
@@ -12477,7 +12504,10 @@ const FG = (function () {
     if (canUndo() && pa) { if (!u) { u = document.createElement('button'); u.id = 'fgundo'; u.type = 'button'; u.className = 'btn'; u.dataset.fg = 'undo'; u.innerHTML = '<span class="bl">Undo</span>' } if (u.parentNode !== pa) pa.appendChild(u) } else if (u) u.remove() }
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-fg]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const k = b.dataset.fg;
     if (k === 'next') next(false); else if (k === 'skip') next(true); else if (k === 'undo') undo(); else if (k === 'leave') { G = null; UI.info = true; render() } }, true);
-  setInterval(() => { if (on() && !UI.info) paint() }, 400);   // the dice finish rolling without a render
+  setInterval(() => { if (on() && !UI.info) paint(); frameWin() }, 400);   // the dice finish rolling without a render
+  function frameWin() { const w = typeof G !== 'undefined' && G && !UI.info && !UI.choice && humanTurn() && G.phase === 'buy' ? winCard(cur()) : -1;
+    document.querySelectorAll('.winring').forEach(e => e.classList.remove('winring'));
+    if (w >= 0) document.querySelectorAll(`[data-shop="${w}"]`).forEach(e => e.classList.add('winring')) }
 
   return { go, on, saved, undo, seat, hold, dice, star, act, save: save_, paint, state: () => on() ? Object.assign({ line: $('fgline') && $('fgline').textContent }, F()) : null };
 })();

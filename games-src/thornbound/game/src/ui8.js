@@ -37,7 +37,8 @@ function auditLine(s){const me=vs();return (s===me?'You play':sideName(s)+' play
 function bidNote(){const me=vs();if(me<0||!G||!G.bidRev||!G.bstr)return null;const b=G.pl[me].bid;if(b==null||b<0)return null;const pr=cinfo(b).strength,v=G.bstr[me];return v==null||v<0||v===pr?null:{pr,v,why:v>pr?'Towers':'Audit'}}
 // cards turned up for a Clash: one caption with every side's card and its number
 function flipItem(l0){const L=G.log.filter(e=>e.i>l0&&/ reveals .*\(\d+\)/.test(e.t)&&!/reveals their hand/.test(e.t));if(!L.length||!G.clash)return null;const me=vs(),nums=e=>(e.t.match(/\((\d+)\)/g)||[]).map(x=>+x.slice(1,-1)),vals={};for(const e of L)vals[e.s]=nums(e);
-  return {t:'news',at:L[0].i,s:null,lab:'Flip',flip:1,vals,text:(L.length<3?REG[G.clash.r].replace(/^The /,'')+': ':'')+L.sort((a,b)=>(b.s===me)-(a.s===me)).map(e=>(e.s===me?(L.length<3?'you ':'You '):sideName(e.s)+' ')+nums(e).join('+')).join(', ')+'.',k:'flip',big:false,keep:true,mine:true,m:{k:'flip',r:G.clash.r}}}
+  const r=G.clash.r,sup=s=>G.pl[s].supp.r[r]*(G.rm.masonry.includes(s)?2:1),sum=e=>nums(e).reduce((a,b)=>a+b,0)+sup(e.s),how=e=>sup(e.s)?' ('+nums(e).join('+')+' and '+sup(e.s)+' from Supporters)':nums(e).length>1?' ('+nums(e).join('+')+')':'';
+  return {t:'news',at:L[0].i,s:null,lab:'Flip',flip:1,vals,text:REG[r].replace(/^The /,'')+': '+L.sort((a,b)=>(b.s===me)-(a.s===me)).map(e=>(e.s===me?'you ':sideName(e.s)+' ')+sum(e)+(L.length<3?how(e):'')).join(', ')+'.',k:'flip',big:false,keep:true,mine:true,m:{k:'flip',r:G.clash.r}}}
 function newsItem(e,human,me){const t=e.t,m=e.m||{};
   if(/^(Strength in |Clash [IV]+: |The Thornbound Throne begins|Round \d+ of \d+ begins)/.test(t)||/ reveals /.test(t)||/ bids .*\(Strength/.test(t)||/ wins the Clash in |^Tie in /.test(t))return null;   // the flip and the Clash itself tell these
   if(m.k==='rm'&&m.why==='Winter'||m.k==='supp')return null;            // listed on the end-of-round card
@@ -111,15 +112,15 @@ function sideName(s){return shortName(s).replace(' (you)','')}
 function youFirst(parts){const me=vs();return parts.slice().sort((a,b)=>(b===me)-(a===me))}
 function scoreLine(P){if(!P)return '';return youFirst(Object.keys(P.tot).map(Number)).map(s=>esc(s===vs()?'You':sideName(s))+' <b>'+P.tot[s]+'</b>').join(' · ')}
 function previewHTML(P,title){if(!P)return '';const me=vs();let h='<div class="pv" aria-label="Clash preview">'+(title===''?'':'<p class="pv-t">'+esc(title||('Clash in '+REG[P.r]))+(P.skip?' (no Day or Night steps here)':'')+'</p>');
-  h+='<div class="pv-g'+(Object.keys(P.tot).length>2?' stack':'')+'">'+youFirst(Object.keys(P.tot).map(Number)).map(s=>'<div class="pv-s'+(P.win.length===1&&P.win[0]===s?' win':'')+'" style="--fc:'+fcol(s)+'"><b>'+esc(s===me?'You':sideName(s))+'</b><ul>'+(P.brk[s]||[]).map(x=>'<li><span>'+gloss(x.l)+'</span><i>'+(x.n<0?'−'+(-x.n):(x.n>0?'+':'')+x.n)+'</i></li>').join('')+
+  h+='<div class="pv-g'+(Object.keys(P.tot).length>2?' stack':'')+'">'+youFirst(Object.keys(P.tot).map(Number)).map(s=>'<div class="pv-s'+((P.win.length===1||P.ally)&&P.win.includes(s)?' win':'')+'" style="--fc:'+fcol(s)+'"><b>'+esc(s===me?'You':sideName(s))+'</b><ul>'+(P.brk[s]||[]).map(x=>'<li><span>'+gloss(x.l)+'</span><i>'+(x.n<0?'−'+(-x.n):(x.n>0?'+':'')+x.n)+'</i></li>').join('')+
     P.dead.filter(d=>ownerOf(d.id)===s).map(d=>'<li class="dead"><span>'+esc(TB.cardName(G,d.id))+'</span><small class="dn">dies at Night</small><i>'+TB.cardInfo(G,d.id).strength+'</i></li>').join('')+'</ul><p class="pv-tot">= '+P.tot[s]+'</p></div>').join('')+'</div>';
   for(const d of P.dead)h+='<p class="pv-n warn">'+ico('eye')+'<span>At Night: '+gloss(plain(d.t))+'.</span></p>';
   for(const d of P.saved)h+='<p class="pv-n">'+ico('eye')+'<span>'+gloss(plain(TB.cardName(G,d.id)+' is Invulnerable: it survives the Night'))+'.</span></p>';
   if(P.hidden)h+='<p class="pv-n">'+P.hidden+' face-down card'+(P.hidden>1?'s':'')+' added by Ambush will be revealed before the Night.</p>';
   if(P.watcher)h+='<p class="pv-n">'+gloss('A Vow of Smallness is in this Clash. The lowest Strength above 0 wins.')+'</p>';
-  const w=P.win;h+='<p class="pv-r">'+(w.length>1?'As it stands: a tie.':w[0]===me?'As it stands: <b>you win</b> this Clash.':'As it stands: <b>'+esc(sideName(w[0]))+'</b> wins this Clash.')+(G.q&&G.q.t==='menu'?' Rivals may still act.':'')+'</p>';
+  const w=P.win;h+='<p class="pv-r">'+(P.ally?'As it stands: <b>'+esc(P.ally.map(s=>s===me?'you':sideName(s)).join(' and '))+'</b> win together with '+P.tot[w[0]]+'.':w.length>1?'As it stands: a tie.':w[0]===me?'As it stands: <b>you win</b> this Clash.':'As it stands: <b>'+esc(sideName(w[0]))+'</b> wins this Clash.')+(G.q&&G.q.t==='menu'?' Rivals may still act.':'')+'</p>';
   return h+'</div>'}
-function outcome(P,me){if(!P)return 0;return P.win.length===1?(P.win[0]===me?2:0):(P.win.includes(me)?1:0)}
+function outcome(P,me){if(!P)return 0;if(P.ally&&P.ally.includes(me))return 2;return P.win.length===1?(P.win[0]===me?2:0):(P.win.includes(me)?1:0)}
 // try one Day move on a copy of my own view: the resulting preview (sub-questions are tried option by option, one level deep)
 function simDay(m){const me=vs();const tryOne=(V,mv)=>{const r=TB.apply(V,Object.assign({},mv,{seat:me}));if(!r.ok)return null;return V};
   let V=JSON.parse(JSON.stringify(UI.V));if(!tryOne(V,m))return null;
@@ -205,5 +206,7 @@ function firstCard(){const c=UI.cfg;if(!c||!c.first||c.known||!G||G.over||NET.on
   const me=vs(),a=G.pl[me].inf,o=G.pl[1-me].inf,rv=sideName(1-me),w=a>=o?me:1-me,y=firstWhy(w).replace(/^its Herald$/,w===me?'your Herald':'its Herald'),hi=Math.max(a,o),lo=Math.min(a,o);
   const head=n===1?'Have the most Influence after '+G.rounds+' rounds.':a===o?'It is level at '+a+'.':(w===me?'You lead ':rv+' leads ')+hi+' to '+lo+(y?', most of it from '+y:'')+'.';
   const li=n===1?['You lead the Reedfolk. '+rv+' plays against you.','Win a Clash in a region: its place pays you Influence.','One thing more comes with every round. Play, on the title, has all of it at once.']:x?['New: '+x[1]+'. '+x[3],n===4?'This is the full game now.':'Round '+n+' of '+G.rounds+'. You choose freely.']:['Round '+n+' of '+G.rounds+(n>=G.rounds?', the last one.':'.'),'You choose freely.'];
+  if(n===1)li.push('Sent Supporters do not come back. Votes count in Councils, later. The Order Track is the turn order.');
+  else{const sp=G.pl[me].supp;if(sp.l&&!sp.b)li.push('All your Supporters are lost, so that step is skipped now.')}
   tbCard(head,li,n===1?'Play':'Go on',n<4?'I know this: play with everything':'',()=>{c.known=1;saveGame();renderAll()})}
 function firstDone(){try{localStorage.setItem('tb_first','done')}catch(e){}}

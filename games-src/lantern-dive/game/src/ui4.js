@@ -49,8 +49,13 @@ function jobView(i) {
   const more = d.k === 'pred' && t.pn >= 0 ? h('p', 'Prediction: ' + (d.open || G.phase === 'over' || ctlSeat(t.owner) === viewSeat() ? (t.pn === -2 ? 'secret' : t.pn) : 'secret')) : null;
   return h('div.dbox.jview', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Job card' },
     h('small', who + (st > 0 ? ' \u00b7 done' : st < 0 ? ' \u00b7 failed' : '') + ' \u00b7 difficulty ' + jobDiff(i)),
-    h('h3', jobText(i)), talkRow(i), h('p.ex', h('b', 'Example: '), exampleFor(d)), h('p.sm', hintFor(d)), more, why ? h('p.why', why) : null,
+    h('h3', jobText(i)), talkRow(i), h('p.ex', h('b', 'Example: '), exampleFor(d)), h('p.sm', hintFor(d)), more, why ? h('p.why', why) : null, clashLine(open && can, i),
     h('div.cbtns', can ? h('button.btn.go', { 'data-a': 'takejob', 'data-i': i, type: 'button' }, 'Take this job') : null, h('button.btn' + (can ? '.alt' : '.go'), { 'data-a': 'jobback', type: 'button' }, 'Back')));
+}
+// the warning on a job that cannot sit beside another one (src/jobclash.js)
+function clashLine(on, i) {
+  const k = on && LD.jobClash(G, actorSeat(), i);
+  return !k ? null : h('p.why.clash', k === 'held' ? 'Warning: nobody can win no tricks and also win one. Taking this loses the dive.' : k === 'strand' ? (LD.needsTrick(G.tasks[i].id) ? 'Warning: this leaves \u201cWin no tricks\u201d to a diver who needs a trick. The dive would be lost.' : 'Warning: you would have to take a second job that needs a trick. The dive would be lost.') : 'Careful: if the choosing comes back to you, you may have to take a job that needs a trick. Then the dive is lost.');
 }
 // open briefing: say that you would like this job, or ask a partner to take it (talk about jobs only, it binds nobody)
 function talkRow(i) {

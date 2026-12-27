@@ -9,9 +9,18 @@ function ord(n) { return n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && 
 function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 function nameOf(i) { var c = G.cars[i]; return c.human && !G.hot ? 'You' : c.name.split(' ')[0]; }
 
-/* ?look=3d: the race from behind my car (road3d.js), one extra file, fetched only then. No WebGL, no file: the flat table stays */
+/* the race from behind my car (road3d.js) is the normal look: one extra file, fetched after the title stands. The flat table stays for a browser without WebGL, a missing or late file,
+   a machine that is too slow for it (remembered for a week), and ?look=flat. ?look=3d = 3D however slow it is (tests) */
+var LOOK3 = { force: /[?&]look=3d/.test(location.search), state: 'idle', wait: [] };
+if (/[?&]look=flat/.test(location.search) || !LOOK3.force && Date.now() - (+lsGet('rr_flat3') || 0) < 6048e5) LOOK3.state = 'flat';
 function on3() { return !!(window.ROAD3D && ROAD3D.on); }
-function load3() { var s = document.createElement('script'); s.src = 'models/race3d.js'; s.onload = function () { if (G && $('#title').hidden) buildMap(); }; document.head.appendChild(s); }
+function load3() {
+  if (LOOK3.state !== 'idle') return; LOOK3.state = 'loading'; var s = document.createElement('script'), done = function (st) { if (LOOK3.state !== 'loading') return; LOOK3.state = st; if (st === 'ready' && G) buildMap(); LOOK3.wait.splice(0).forEach(function (f) { f(); }); };
+  s.src = 'models/race3d.js'; s.onload = function () { if (LOOK3.state === 'flat') ROAD3D.hold = true; done('ready'); }; s.onerror = function () { done('flat'); }; setTimeout(function () { done('flat'); }, LOOK3.force ? 60000 : 6000); document.head.appendChild(s);
+}
+function wait3(f) {   /* a race begins when the road is there or will not come: true = f is called then */
+  if (noAnim() || LOOK3.state === 'ready' || LOOK3.state === 'flat') return false; LOOK3.wait.push(f); load3(); if (LOOK3.wait.length === 1) sheet('<h2>To the start</h2><p>The road is being laid out.</p>', true); else LOOK3.wait.shift(); return true;
+}
 
 /* ---------- cards: one look everywhere (hand, dashboard, piles, in the air) ---------- */
 function cardKind(x) { var u = upgId(x); return x === 'L' ? 's4' : u ? UPG[u].spon ? 'U spon' : (UPG[u].start ? 's' + UPG[u].sp : 'U') : x === 'H' ? 'H' : x === 'X' ? 'X' : 's' + x; }
@@ -80,7 +89,7 @@ function drawHand(o) {   /* o: {sel: indexes lying in front of me (choosing) or 
 }
 function say(t, cls) {   /* the first sentence is the order (or the news), what follows stands small under it */
   var m = $('#msg'), k = /^(.+?[.!?]) (.+)$/.exec(t || ''); if (m.textContent !== t) m.innerHTML = k ? '<span>' + esc(k[1]) + ' <small>' + esc(k[2]) + '</small></span>' : esc(t); m.className = cls || ''; signsClear(); }
-function signsClear() {   /* a corner sign whose number lies behind the message or the dashboard is not drawn half: the note on the road says the limit */
+function signsClear() { if (on3()) return;   /* a corner sign whose number lies behind the message or the dashboard is not drawn half: the note on the road says the limit */
   var m = $('#msg').getBoundingClientRect(), low = $('#mapw').getBoundingClientRect().bottom; document.querySelectorAll('#mSigns .sign[data-idx]').forEach(function (e) { var r = e.querySelector('.sh text').getBoundingClientRect(); e.style.visibility = r.bottom > low || m.width && r.right > m.left && r.left < m.right && r.bottom > m.top && r.top < m.bottom ? 'hidden' : ''; });
 }
 
@@ -147,7 +156,7 @@ function buildMap() {
 function laneFor(i, s) { var me = G.cars[i]; if (me.legend && me.pos === s && (me.side || me.across)) return laneOf(me); var N = T(G).N, used = {}; UI.vis.forEach(function (v, k) { if (k !== i && !v.gone && Math.round(v.dest != null ? v.dest : v.p) % N === s % N) used[v.dest != null ? v.destLane : v.lane] = 1; }); return used[0] ? 1 : 0; }
 function carXY(i) { var v = UI.vis[i], a = sp(v.p, 0), b = sp(v.p, 1), l = v.lane || 0; return { x: a.x + (b.x - a.x) * l, y: a.y + (b.y - a.y) * l, a: a.a }; }
 function placeCar(i, driving) {   /* driving: live.js draws the car, its tap area follows at the end */
-  var e = $('#car' + i), v = UI.vis[i]; if (!e) return; if (v.gone) { e.style.display = 'none'; return stillLive(); } e.style.display = ''; if (overview()) spread(); else v.ox = v.oy = 0;
+  var e = $('#car' + i), v = UI.vis[i]; if (!e) return; if (v.gone) { e.style.display = 'none'; return stillLive(); } e.style.display = ''; if (on3()) { v.ox = v.oy = 0; return driving ? CALM && drawLive(0) : stillLive(); } if (overview()) spread(); else v.ox = v.oy = 0;
   if (driving) { if (CALM) drawLive(0); return; } var q = carXY(i), k = carK(); e.setAttribute('cx', (q.x + (v.ox || 0)).toFixed(1)); e.setAttribute('cy', (q.y + (v.oy || 0) - 8).toFixed(1)); e.setAttribute('rx', 48 * k); e.setAttribute('ry', 32 * k); stillLive();
 }
 function carK() { return MAP.cam ? Math.max(1.02, 38 / (96 * MAP.cam.s)) : 1.02; }

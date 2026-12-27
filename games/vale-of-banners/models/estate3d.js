@@ -127,7 +127,7 @@ var VBM3 = (function () {
   return {
     Heap: Heap,
     key: function (t) { return t.t + (t.k || '') + (t.n || ''); },
-    tile: function (o, t) { if (t.t === 'pas') herd(o, t.k, t.n); else if (t.t === 'know') lore(o, t.k); else (MK[t.t === 'bld' ? t.k : t.t] || MK.wild)(o); },
+    tile: function (o, t) { if (t.t === 'pas') return herd(o, t.k, t.n); if (t.t === 'know') return lore(o, t.k); var q = new Heap(); (MK[t.t === 'bld' ? t.k : t.t] || MK.wild)(q); o.put(q, 0, 0, t.t === 'castle' ? .06 : .03, 0, t.t === 'castle' ? .74 : t.t === 'ship' ? .92 : .84); },   /* low enough to leave the row behind in sight */
     tag: function (t) { return t.t === 'know' ? TAG[t.k] || '' : ''; },
     /* an empty space shows in low marks what will stand there; the number lies in the middle and stays free */
     mark: function (o, col, x, y, z, tint) {
@@ -153,15 +153,15 @@ var EST3 = (function () {
   var blend = function (a, b, k) { return '#' + new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString(); };
   var hash = function (i) { var s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 
-  /* ---------- the view: a mild perspective, as steep as the window allows (steeper = every space larger to touch), the whole estate always in it ---------- */
+  /* ---------- the view: a mild perspective, as steep as gives the highest rows (every space as easy to touch as can be), the whole estate always in it ---------- */
   function spot(c) { return [R3 * (c.q + c.r / 2 - (c.cx || 0)), 1.5 * c.r]; }
   function look(e, D, x, y, z) { var s = Math.sin(e), c = Math.cos(e), py = y - D * s, pz = z - D * c, d = -s * py - c * pz; return [x / d, (c * py - s * pz) / d, d]; }
   function fitTo(mp, W, H) {
     var k0 = mp.no + '/' + mp.box + '/' + W + '/' + H; if (X.fitKey === k0) return X.fit; X.fitKey = k0; X.key = '';
-    var P = []; mp.CELLS.forEach(function (c) { var q = spot(c); [-1, 1].forEach(function (s) { P.push([q[0] + s * .95, 0, q[1] - .5], [q[0] + s * .95, 0, q[1] + .5]); }); P.push([q[0], 0, q[1] + 1.12], [q[0], c.col === 'castle' ? 1.72 : 1.1, q[1] - .1]); });
-    var D = 30, best = null; for (var deg = 55; deg >= 46; deg--) {
+    var P = []; mp.CELLS.forEach(function (c) { var q = spot(c); [-1, 1].forEach(function (s) { P.push([q[0] + s * .95, 0, q[1] - .5], [q[0] + s * .95, 0, q[1] + .5]); }); P.push([q[0], 0, q[1] + 1.12], [q[0], c.col === 'castle' ? 1.2 : .8, q[1] - .1]); });
+    var D = 30, best = null; for (var deg = 62; deg >= 46; deg--) {
       var e = deg * PI / 180, b = [9, -9, 9, -9]; P.forEach(function (p) { var v = look(e, D, p[0], p[1], p[2]); b[0] = Math.min(b[0], v[0]); b[1] = Math.max(b[1], v[0]); b[2] = Math.min(b[2], v[1]); b[3] = Math.max(b[3], v[1]); });
-      var side = 7, up = 6, low = 12, kw = (W - 2 * side) / (b[1] - b[0]), kh = (H - up - low) / (b[3] - b[2]), k = Math.min(kw, kh); if (!best || k > best.k + .01) best = { e: e, D: D, k: k, cx: W / 2 - k * (b[0] + b[1]) / 2, cy: up + (H - up - low) / 2 + k * (b[2] + b[3]) / 2, W: W, H: H }; if (kw <= kh) break;
+      var side = 7, up = 5, low = 9, kw = (W - 2 * side) / (b[1] - b[0]), kh = (H - up - low) / (b[3] - b[2]), k = Math.min(kw, kh); if (!best || k * Math.sin(e) > best.k * Math.sin(best.e) + .01) best = { e: e, D: D, k: k, cx: W / 2 - k * (b[0] + b[1]) / 2, cy: up + (H - up - low) / 2 + k * (b[2] + b[3]) / 2, W: W, H: H };
     }
     var a = pix(best, 0, 0, 0), h = pix(best, 1, 0, 0), v = pix(best, 0, 0, 1); best.s = h[0] - a[0]; best.flat = (v[1] - a[1]) / best.s; return X.fit = best;
   }
@@ -233,15 +233,35 @@ var EST3 = (function () {
   }
   function free() {
     if (!X.r) return; cancelAnimationFrame(X.raf); X.raf = 0; X.scene.traverse(function (m) { if (m.geometry) m.geometry.dispose(); }); Object.keys(X.geos).forEach(function (k) { X.geos[k].dispose(); }); X.mat.dispose(); X.sun.shadow.dispose && X.sun.shadow.dispose(); X.r.dispose(); if (!X.dead) X.r.forceContextLoss(); X.cv.remove();
-    X.r = X.cv = X.scene = X.land = X.shore = null; X.cells = {}; X.geos = {}; X.anims = []; X.wait = {}; X.size = X.key = X.fitKey = X.whoKey = ''; X.flags = {}; var es = document.getElementById('es'); if (es) es.classList.remove('est3');
+    X.r = X.cv = X.scene = X.land = X.shore = null; X.cells = {}; X.geos = {}; X.small = null; X.anims = []; X.wait = {}; X.size = X.key = X.fitKey = X.whoKey = ''; X.flags = {}; var es = document.getElementById('es'); if (es) es.classList.remove('est3');
   }
 
   function draw() {
     var f = X.fit, z = 1, x = 0, y = 0, el = document.getElementById('esin'), t = el && getComputedStyle(el).transform; if (t && t !== 'none') { var q = new DOMMatrix(t); z = q.a; x = q.e; y = q.f; }
-    X.seen = el ? el.style.transform + t : ''; X.r.shadowMap.needsUpdate = X.dirty; X.dirty = false; var c = X.cam, W = f.W, H = f.H; c.fov = 2 * Math.atan(H / 2 / f.k) * 180 / PI; c.aspect = W / H; c.position.set(0, f.D * Math.sin(f.e), f.D * Math.cos(f.e)); c.lookAt(0, 0, 0); c.setViewOffset(W * z, H * z, (W / 2 - f.cx) * z - x, (H / 2 - f.cy) * z - y, W, H); X.r.render(X.scene, c);
+    X.seen = el ? el.style.transform + t : ''; X.r.shadowMap.needsUpdate = X.dirty; X.dirty = false; shoot(f, z, x, y);
+  }
+  function shoot(f, z, x, y) {
+    var c = X.cam, W = f.W, H = f.H; c.fov = 2 * Math.atan(H / 2 / f.k) * 180 / PI; c.aspect = W / H; c.position.set(0, f.D * Math.sin(f.e), f.D * Math.cos(f.e)); c.lookAt(0, 0, 0); c.setViewOffset(W * z, H * z, (W / 2 - f.cx) * z - x, (H / 2 - f.cy) * z - y, W, H); X.r.render(X.scene, c);
   }
 
+  /* ---------- a small picture of any estate in the same 3D: the rival's beside my table, mine in the result window ---------- */
+  function small(p, mp, W, H, who) {
+    if (!X.r) return null; var key = JSON.stringify([mp.no, mp.box, W, H, who, p.estate]), S = X.small || (X.small = {}), got = S[key]; if (got) return got; if (Object.keys(S).length > 5) X.small = S = {};
+    var was = [X.fit, X.fitKey, X.key], f = fitTo(mp, W, H), hid = X.scene.children.filter(function (m) { return m.isMesh && m.visible; }), n = X.scene.children.length, pr = 2, own;
+    X.fit = was[0]; X.fitKey = was[1]; X.key = was[2]; hid.forEach(function (m) { m.visible = false; });
+    var st = { p: p, mp: mp, who: who, glow: {}, hand: false, full: mp.REGIONS.map(function (r) { return r.cells.every(function (c) { return p.estate[c]; }); }) }; mesh(shore(f, mp), true); mesh(landOf(st), true); st.full.forEach(function (v, r) { if (v) flagOf(st, r); }); own = X.scene.children.slice(n);
+    mp.CELLS.forEach(function (c) { var t = p.estate[c.i], q = spot(c), wet; if (!t) return; wet = c.col === 'ship' && t.t === 'ship'; mesh(shape(t), true).position.set(q[0], wet ? WET : TOP, q[1]); });
+    X.r.setPixelRatio(pr); X.r.setSize(W, H); X.r.shadowMap.needsUpdate = true; shoot(f, 1, 0, 0); var cv = document.createElement('canvas'); cv.className = 'mini3'; cv.width = X.cv.width; cv.height = X.cv.height; cv.style.cssText = 'width:' + W + 'px;height:' + H + 'px'; cv.getContext('2d').drawImage(X.cv, 0, 0);
+    X.scene.children.slice(n).forEach(function (m) { X.scene.remove(m); }); own.forEach(function (m) { m.geometry.dispose(); }); hid.forEach(function (m) { m.visible = true; });
+    if (X.size) { var z = X.size.split('/'); X.r.setPixelRatio(+z[2]); X.r.setSize(+z[0], +z[1]); } X.dirty = true; if (X.st) draw();
+    return S[key] = { s: f.s, cv: cv, at: function (c) { var q = spot(c), v = pix(f, q[0], c.col === 'ship' ? WET : 0, q[1]); return { x: v[0], y: v[1], i: c.i }; },
+      put: function (es) { es.classList.add('est3'); es.style.setProperty('--hex', Math.round(f.s * R3) + 'px'); es.style.setProperty('--k3', f.flat.toFixed(3)); es.insertBefore(cv, es.firstChild); signs(es, mp, p); } };
+  }
+  function shape(t) { var k = VBM3.key(t), o; if (!X.geos[k]) { o = new HP(); VBM3.tile(o, t); X.geos[k] = o.geo(); } return X.geos[k]; }
+  function signs(es, mp, p) { mp.CELLS.forEach(function (c) { var t = p.estate[c.i], g = t && VBM3.tag(t); if (g) es.querySelector('[data-ci="' + c.i + '"]').appendChild(h('span.ltag', { text: g })); }); }   /* the number of a lore rule, as on its picture */
+
   return {
+    small: small, finished: function (W) { var p = G && G.P[0], m, q; if (!X.r || p.stew || !this.ok(p)) return null; m = VB.mapOf(p); q = small(p, m, W, Math.round(W * .7), 0); return q && h('div.fin3', {}, [q.cv]); },
     ok: function (p) { var m = VB.mapOf(p); return !X.dead && !p.stew && !m.river && !m.links; },   /* the river land of the solo game keeps its flat drawing */
     fit: function (mp, W, H) { return fitTo(mp, W, H); },
     at: function (c) { var q = spot(c), v = pix(X.fit, q[0], c.col === 'ship' ? WET : 0, q[1]); return { x: v[0], y: v[1], i: c.i }; },
@@ -254,12 +274,12 @@ var EST3 = (function () {
       /* the things: one mesh a tile, the same shape is shared */
       mp.CELLS.forEach(function (c) {
         var t = p.estate[c.i], m = X.cells[c.i], k = t && VBM3.key(t); if (m && (!t || m.userData.k !== k)) { drop(c.i); m = null; } if (!t || m) return;
-        if (!X.geos[k]) { var o = new HP(); VBM3.tile(o, t); X.geos[k] = o.geo(); } var q = spot(c), wet = c.col === 'ship' && t.t === 'ship'; m = X.cells[c.i] = mesh(X.geos[k], true); m.userData = { k: k, y: wet ? WET : TOP }; m.position.set(q[0], m.userData.y, q[1]); m.rotation.y = wet ? (hash(c.i) - .5) * .5 : 0;
+        var q = spot(c), wet = c.col === 'ship' && t.t === 'ship'; m = X.cells[c.i] = mesh(shape(t), true); m.userData = { k: k, y: wet ? WET : TOP }; m.position.set(q[0], m.userData.y, q[1]); m.rotation.y = wet ? (hash(c.i) - .5) * .5 : 0;
         if (!fresh && UI.busy && !UI.fast) { m.visible = false; X.wait[c.i] = 1; }
       });
       mp.CELLS.forEach(function (c) { var m = X.cells[c.i]; if (m && !X.wait[c.i] && !m.visible) { m.visible = true; X.dirty = true; } });
       var held = {}; Object.keys(X.wait).forEach(function (c) { held[mp.CELLS[c].reg] = 1; }); st.full = st.full.map(function (v, r) { return v && !held[r]; }); paint();
-      mp.CELLS.forEach(function (c) { var t = p.estate[c.i], g = t && VBM3.tag(t); if (g) document.getElementById('ec-' + c.i).appendChild(h('span.ltag', { text: g })); });   /* the number of a lore rule, as on its picture */
+      signs(es, mp, p);
       wake();
     },
     land: function (ev) { var m = X.st && X.r && ev.p === X.st.who && X.cells[ev.cell]; if (!m) return; delete X.wait[ev.cell]; X.st.full[X.st.mp.CELLS[ev.cell].reg] = false; paint(); rise(m); },

@@ -42,7 +42,7 @@ function plShown(w,k){if(k.t==='y'||k.v==='Y')return 'a yellow wire: only a yell
   const left=i>0&&(i===n-1||k.v<=max+1-k.v);return `${plA(k.v)}: wires ${left?'left':'right'} of it are ${k.v} or ${left?'lower':'higher'}.`}
 function plResult(log,newTok,kind){if(G&&G.over)TBL.sayT=0;if(!G||UI.tut||G.over||(typeof NET!=='undefined'&&NET.on&&!UI.V))return;
   const L=log.filter(l=>l.c!=='turn'&&!/fuse is lit|^Job /.test(l.t)).map(l=>l.t);if(!L.length)return;let t='';
-  const op=L.map(x=>/^(\w+) places an opening token\.$/.exec(x)).find(Boolean);
+  const op=L.map(x=>/^(\w+) places? an opening token\.$/.exec(x)).find(Boolean);
   if(op){const w=newTok.map(u=>{for(const s of G.st)for(const x of s.w)if(x.u===u)return x}).find(Boolean);const k=w&&w.tok[w.tok.length-1];const you=plain(op[1])==='you';
     t=k&&(k.t==='n'||k.t==='y')?`${you?'You show':op[1]+' shows'} ${plShown(w,k)}`:plain(op[0])}
   else t=plWords(L);
@@ -61,9 +61,11 @@ function plPop(big,cls){const c=document.getElementById('strip');if(!c)return;le
 (function(){const o=sayText;sayText=function(V){const t=o(V);if(!G||G.over||UI.brief||!V||V.seat<0)return t;const me=V.seat,s=decider();if(UI.tut)return t;
   if(V.q&&V.q.who===me&&V.q.kind==='infoStd')return 'Tap one of your own wires to show it to the crew.';
   if(V.legal&&s===me&&!(V.q&&V.q.who===me)){const sel=UI.sel;
-    if(sel&&sel.mode==='dual'&&!sel.tool&&!sel.two){if(sel.tg.length&&sel.v==null)return signs()?'Now tap your number to sign it.':'Now tap your number to say it.';if(sel.v!=null&&!sel.tg.length)return 'Now tap the crew wire that matches.'}
-    if(!sel&&t==='Tap a glowing wire')return plSweep()?'Your turn. '+plSweep():'Your turn: tap a crew wire you can guess.';
+    if(sel&&sel.mode==='dual'&&!sel.tool&&!sel.two){if(sel.tg.length&&sel.v==null)return 'Now tap the number you think it has.';if(sel.v!=null&&!sel.tg.length)return 'Now tap the crew wire that matches.'}
+    if(!sel&&t==='Tap a glowing wire')return plSweep()?'Your turn. '+plSweep():V.legal.solo.length?'Guess a crew wire, or cut your green ones.':'Your turn: tap a crew wire you can guess.';
     if(!sel&&t==='Tap your glowing wires')return 'You hold them all: tap to cut.'}
+  if(V.q&&V.q.who===me&&V.q.kind==='tickBox'&&G.ms.sheet&&G.ms.sheet.k==='dialGrid')return 'Tick a pair. Full: red burns a step, green gives one back.';
+  if(V.legal&&s===me&&!UI.sel&&V.legal.other.some(m=>m.a==='cup'))return 'Tap a crew wire, or the cup to pass.';
   if(s>=0&&s!==me&&!isHuman(s)&&!G.q)return nm(s)+' is thinking… tap to skip';return t}})();
 // a tap on the table ends the step on show (a caption, a crewmate's thinking or pointing) and starts the next one
 document.addEventListener('pointerdown',e=>{if(!G||!UI.started||G.over||UI.brief||UI.tut||!e.target.closest||!e.target.closest('#tb')||CL.noting||e.target.closest('.plate,.eqk,.jc,.chip,#npad,#over,#cover'))return;

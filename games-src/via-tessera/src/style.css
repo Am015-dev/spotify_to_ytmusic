@@ -382,3 +382,4 @@ body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; to
 /* the same in the Market tab: whole cards, two rows, no overlap */
 @media (min-width: 600px) and (min-height: 521px) { #drawer .tabrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 10px; } #drawer .tabrow .mc { width: calc(var(--cw) + 22px); } #drawer .tabrow .mc .cd { height: min(var(--ch), 142px); } }
 @media (min-width: 1500px) and (min-height: 800px) { #drawer .tabrow .mc .cd .art { width: 44px; height: 44px; } }
+.fnote em { font-style: normal; font-weight: 700; opacity: .7; } .fnote b { font-size: 14px; margin-left: -4px; }
