@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-27",
+  "game": "nebula-aces",
+  "title": "Trader cruiser",
+  "items": [
+   "The damage decks of the huge ships hold the printed cards, with the printed number of copies",
+   "About ten upgrade cards now take the slots and do what the printed cards say",
+   "The trader cruiser is out until its damage cards are found",
+   "The trader cruiser flies, with 19 cards and its own damage deck",
+   "Titles of big ships change how much energy they hold",
+   "The opening card is readable, also with many ships"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "hollowbough",
   "title": "The spider in every box",
   "items": [
@@ -174,17 +188,6 @@
    "All 34 pieces of the governors box and all 62 of the peoples box are in",
    "More than 20 cards and warlords corrected",
    "Towers and catapults wait until every printed piece is found"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "nebula-aces",
-  "title": "Huge ships as printed",
-  "items": [
-   "The damage decks of the huge ships hold the printed cards, with the printed number of copies",
-   "About ten upgrade cards now take the slots and do what the printed cards say",
-   "The trader cruiser is out until its damage cards are found"
   ],
   "check": ""
  },
