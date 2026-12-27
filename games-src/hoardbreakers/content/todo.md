@@ -5,9 +5,14 @@ Looked at 27 Dec: our two box files, BOXES.md (full research with sources) and a
 | box | pieces | new rules it needs |
 |---|---|---|
 | E (13) | 5 heroes, 46 monster cards, 8 villains, 40 tiles, 42 encounters, 46 treasures, 54 power cards, trap and spell cards | campaign, trap cards, spells, chests, events |
-| F (13) | 5 heroes, 49 monster cards, 8 villains, 40 tiles, 34 encounters, 38 treasures, 65 power cards, 10 runes | campaign, levels 3 and 4, runes, weakened |
 | G, expansion (9) | 0 heroes, 55 monster cards, 2 villains, 23 tiles, 38 encounters, 40 adventure cards | needs a full box; village, traps, spells |
 | new print of B (2027) | new pictures, same play | none |
+
+Box F is in (switch `peak`, off by default; facts in box-f.json): 294 cards and tiles, 13 adventures, the campaign with levels 2 and 3. Open:
+- Level 4 of the heroes: which armour, hit points and surge value it adds (a photo of the printed level 4 marker would do).
+- The number of the Scorpion's sting on a hit (1 here, as its miss) and the errata list named in differences.md.
+- The base size of the villains (1 space here).
+- The bots alone with level 1 hardly win adventures 3, 5, 6, 8, 9, 11, 12 and 13; in the campaign, with levels and tokens, all but 13 were won. The Scorpion (5) is the wall: 7 % of the tries. The rules of adventure 5 have NOT been checked move by move yet; the printed numbers stay until then.
 
 Box D is in (switch `quarrels`, off by default; facts in box-d.json): everything printed, 263 cards and tiles, the town, 13 adventures, the campaign. Open: which villains besides the dragon have a large base (no source shows it, 1 space here).
 
