@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "doorkick-dungeon",
+  "title": "First expansion complete",
+  "items": [
+   "Six more boxes: steeds, wild things, centaurs, tooth and fossil, and two boxes of dungeons",
+   "You choose the boxes and can look at every card",
+   "Our own made-up cards and dungeons are out",
+   "All 108 printed cards of the first expansion are in; the other four in the box are blank",
+   "Every count was checked against the published card lists again"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "nebula-aces",
   "title": "Trader cruiser",
   "items": [
@@ -333,17 +346,6 @@
   "items": [
    "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
    "Boxes and cards: see every piece, box by box"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "doorkick-dungeon",
-  "title": "All nine boxes, as printed",
-  "items": [
-   "Six more boxes: steeds, wild things, centaurs, tooth and fossil, and two boxes of dungeons",
-   "You choose the boxes and can look at every card",
-   "Our own made-up cards and dungeons are out"
   ],
   "check": ""
  },
