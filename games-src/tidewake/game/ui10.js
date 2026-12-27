@@ -48,7 +48,7 @@ function tutSteps(){const ph=!!PH.on;const S=[
   {id:'calm',say:'Cobalt laid a tile. Now you rolled a 3: calm, nothing moved.',target:()=>tmon(7),tap:1,run:1,ready:()=>tmine(4)},
   {id:'draw',say:'After each turn you draw back up to three tiles.',target:()=>ttile(2),tap:1,ready:()=>tmine(4),enter:()=>tsel(0,0)},
   {id:'chain',say:'This tile meets Cobalt\'s tile. Tap Place: you sail through both.',target:tplace,until:()=>G.turn>4,ready:()=>tmine(4)&&UI.sel&&UI.sel.t===0&&UI.sel.r===0},
-  {id:'push',say:'Lay a tile at any junk\'s line end, and it sails too.',target:()=>tship(TS.co),tap:1,ready:()=>tcalm()&&G.turn===5&&G.cur===TS.co},
+  {id:'push',say:'Lay a tile at any junk\'s wake end, and it sails too.',target:()=>tship(TS.co),tap:1,ready:()=>tcalm()&&G.turn===5&&G.cur===TS.co},
   {id:'collide',say:'Two junks on one line, same way, both sink.',target:()=>tship(TS.co),tap:1,ready:()=>tcalm()&&G.turn===5&&G.cur===TS.co},
   {id:'place3',say:'This tile is safe: the green tick. Tap Place.',target:tplace,until:()=>G.turn>6,run:1,ready:()=>tmine(6),enter:()=>tsel(0,0)},
   {id:'blocked',say:'Danger! If it swims in front of your bow, you sink.',target:()=>tmon(4),tap:1,run:1,ready:()=>tmine(8)},

@@ -181,7 +181,7 @@ const PAGES=[
   ['row',X('market'),'Visit it','Take all Influence on its card. Then take one road card.'],
   ['row',road(1),'It works for you','The card lies on the Market. It needs no card under it. Nobody can steal it.'],
   ['line','The Market has two spaces for all players. Both full? Your card replaces one of them.'],
-  ['line','A card with a <b>Bold</b> text works at once. It needs no bid card.'],
+  ['line','A card that says <b>When you take it</b> works at once. It needs no bid card.'],
   ['line','Winter: 1 Influence more on its card, 2 if nobody came. And 1 on the place it leaves: whoever claims that place takes it.']],size:[60,86]},
  {id:'ferry',on:()=>on('ferry'),title:'The Sky Ferry',blocks:[
   ['row',X('ferry'),'Visit it','Take 1 Influence or 1 Lore. Then choose one of its crew: the card goes to your hand.'],

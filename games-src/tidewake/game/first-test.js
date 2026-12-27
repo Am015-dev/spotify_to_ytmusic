@@ -23,6 +23,7 @@ async function run(b, url, W, H) {
     if (x.setup) { await p.evaluate(() => { const o = startInfo(0).filter(o => G.mons.every(m => Math.abs(m.x - o.m.x) + Math.abs(m.y - o.m.y) > 2))[0] || startInfo(0)[0]; phOpen('start', { x: o.m.x, y: o.m.y }); }); await tap('[data-a=startmark]'); continue; }
     const out = await p.evaluate(() => [...document.querySelectorAll('#ps .pt,#ps .pb')].filter(e => { const r = e.getBoundingClientRect(); return r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight; }).length); ok(T + 'tiles and buttons on the screen, stage ' + x.s, !out, out + ' outside');
     if (hinted < 6) { hinted++; await tap('#bulbbtn'); const y = await st(); ok(T + 'the Hint speaks', y.cap === await p.evaluate(() => hintText()), y.cap); ok(T + 'the Hint changes nothing', y.sel === x.sel && y.logN === x.logN); ok(T + 'the Hint names no better tile', !/safest|best|tile \d/i.test(y.cap), y.cap); }
+    if (/Turn the tile first/.test(x.cap)) { await tap('#ps [data-a=rot]'); continue; }
     const m = await p.evaluate(() => { const m = aiMove(0, 'hard'); if (m.a === 'place') { UI.sel = { t: m.t, r: m.r, s: m.s }; render(); } return m.a; });
     const was = await p.evaluate(() => JSON.stringify([G.bd, G.ships, G.hands, G.mons]));
     await tap(m === 'place' ? '#ps [data-a=place]' : '#ps [data-a=' + m + ']');

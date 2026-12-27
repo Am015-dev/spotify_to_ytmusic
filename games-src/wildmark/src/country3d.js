@@ -46,14 +46,21 @@ var COUNTRY3 = (function () {
   }
   function ripple2(o, x, z, y, d) { ripple(o, x, z, y + .3, .1 + (d % 3) * .16, 11); }
 
+  function rim(o, x, z, r, y, w, f, parts) {   // a hexagon round (x, z); parts = pieces of each side, from 0 to 1
+    for (var i = 0; i < 6; i++) { var a = (i - .5) * A60, b = a + A60, A = [x + Math.cos(a) * r, z - Math.sin(a) * r], B = [x + Math.cos(b) * r, z - Math.sin(b) * r]; (parts || [[-.03, 1.03]]).forEach(function (t) { o.strip([A[0] + (B[0] - A[0]) * t[0], A[1] + (B[1] - A[1]) * t[0]], [A[0] + (B[0] - A[0]) * t[1], A[1] + (B[1] - A[1]) * t[1]], y, w, f); }); }
+  }
+
   // env = cells as in G, hot = the cell on its own piles, faded(c) = lay this tile back
   function land3(env, hot, faded) {
-    var P = { still: new Pile(), tall: new Pile(), hot: new Pile(), hotTall: new Pile() }, R = SZ, hp = hot && pix(hot); if (hp) [P.hot, P.hotTall].forEach(function (o) { o.ox = hp[0]; o.oz = hp[1]; });
+    var P = { still: new Pile(), tall: new Pile(), lines: new Pile(), hot: new Pile(), hotTall: new Pile(), hotLines: new Pile() }, R = SZ, hp = hot && pix(hot); if (hp) [P.hot, P.hotTall, P.hotLines].forEach(function (o) { o.ox = hp[0]; o.oz = hp[1]; });
     Object.keys(env).forEach(function (c) {
       var x = env[c], p = pix(c), cx = p[0], cz = p[1], nb = WM.nb(c), g = c === hot ? P.hot : P.still, T = nb.map(function (n, d) { return WM.edgeT(x, d); }), q = WM.pk(c), fade = faded(c) ? .5 : 0, seed = q[0] * 13 + q[1] * 29;
       var K = [0, 1, 2, 3, 4, 5].map(function (d) { var a = (d - .5) * A60; return [cx + Math.cos(a) * R, cz - Math.sin(a) * R]; });   // K[d], K[d + 1] = the two corners of side d
-      var rays = K.map(function (k, d) { var t0 = T[(d + 5) % 6], t1 = T[d], L = [[cx, cz]], n = t0 === t1 ? 1 : 6; for (var i = 1; i < n; i++) { var u = i / n, w = Math.sin(u * Math.PI * 2 + seed) * 2.2 * Math.sin(u * Math.PI), dx = (k[0] - cx) / R, dz = (k[1] - cz) / R; L.push([cx + dx * R * u - dz * w, cz + dz * R * u + dx * w]); } L.push(k); return L; });   // where two lands meet inside a tile the border winds
+      var rays = K.map(function (k, d) { var t0 = T[(d + 5) % 6], t1 = T[d], L = [[cx, cz]], n = t0 === t1 ? 1 : 6; for (var i = 1; i < n; i++) { var u = i / n, w = Math.sin(u * Math.PI * 2 + seed) * 1.4 * Math.sin(u * Math.PI), dx = (k[0] - cx) / R, dz = (k[1] - cz) / R; L.push([cx + dx * R * u - dz * w, cz + dz * R * u + dx * w]); } L.push(k); return L; });   // where two lands meet inside a tile the border winds
       g.wash = fade;
+      var ln = c === hot ? P.hotLines : P.lines; ln.wash = fade;   // read at a glance, over trees and hills, under the animals: a white line where two lands meet inside a tile, a full gold rim on a keystone
+      rays.forEach(function (L, d) { if (T[(d + 5) % 6] !== T[d]) [[4.2, '#4a5a44', 4], [2.4, '#fbfcf4', 4.1]].forEach(function (q) { for (var i = 1; i < L.length; i++) ln.strip(L[i - 1], L[i], q[2], q[0], q[1]); }); });
+      if (x.key) [[37, 5.6, '#7d5410', 4.2], [37, 3.8, '#f2b130', 4.3]].forEach(function (q) { rim(ln, cx, cz, q[0], q[3], q[1], q[2]); });
       T.forEach(function (t, d) {
         var y = LEVEL[t], a = rays[d], b = rays[(d + 1) % 6], m = [cx + Math.cos(d * A60) * 20, cz - Math.sin(d * A60) * 20], ring = a.concat(b.slice(1).reverse()), n = env[nb[d]], tn = n ? WM.edgeT(n, (d + 3) % 6) : null, col = GROUND[t];
         ring.forEach(function (v, i) { var w = ring[(i + 1) % ring.length]; g.tri([m[0], y, m[1]], [v[0], y, v[1]], [w[0], y, w[1]], col); });
@@ -65,5 +72,5 @@ var COUNTRY3 = (function () {
     });
     return P;
   }
-  return { land: land3, Pile: Pile, LEVEL: LEVEL, blend: blend };
+  return { land: land3, Pile: Pile, LEVEL: LEVEL, rim: rim, blend: blend };
 })();

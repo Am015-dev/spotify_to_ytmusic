@@ -157,7 +157,7 @@ function coachFor(s,mv,rm){UI._coachShown=null;if(!isGuided()||!G.q||UI.cfg.tuto
     if(q.t==='menu'&&menuPhase(q)==='Day')return {title:STEPN(6,'The Clash in '+(G.clash?REG[G.clash.r]:'a region')),pulse:1,noRec:1,text:'The cards are face up: the box shows each side\'s Strength. Later you can use Day powers here. For now, tap Done and the Clash is fought.'};
     if(k==='location')return {title:'You won: claim a location',pulse:1,noRec:1,text:'Pick one of the region\'s two locations.'+(rm?' '+whyFor(s,rm):'')};
     if(k==='tie')return {title:'A tie!',pulse:1,text:'Both sides have the same total. Each of you may add one more hidden card, or pass. If nobody adds one, nobody wins here.'};
-    if(BONUSK.includes(k))return {title:'Location bonus: '+(QNAME[k]||'a bonus'),pulse:1,noRec:1,text:({castle:'The Bell Tower lets you put a card into a Council. Councils come in round 3: skip it for now.',wilderness:'Standing Stones lets you send a card on a Journey for Lore. Lore comes in round 2: skip it for now.',harvest:'The Market Cross gives you the Kingdom\'s Favour. It is a power for later, and it wins ties. Claim it.',shrine:'Wishing Well lets you put cards at the bottom of your deck. Choose none for now.',ossuary:'You drew cards back from your Discard Pile. You may also discard some: choose none for now.'})[k]}}
+    if(BONUSK.includes(k))return {title:'Location bonus: '+(QNAME[k]||'a bonus'),pulse:1,noRec:1,text:({castle:'The Bell Tower lets you put a card into a Council. Councils come in round 3: skip it for now.',wilderness:'Standing Stones lets you send a card on a Journey for Lore. Lore comes in round 2: skip it for now.',harvest:'The Market Cross gives you the Kingdom\'s Favour. It is a power for later, and it wins ties. Claim it.',shrine:'Wishing Well lets you put cards at the bottom of your deck. Choose none for now.',ossuary:'The Ash Heap may bring used cards back. Now you may throw hand cards away: choose none for now.'})[k]}}
   if(q.t==='menu'){const L=visibleActs(mv).filter(m=>m.t==='act');for(const K of ['cmd','lore','tactic','favour','govern','council','kc']){if(UI.coachDone['new_'+K])continue;if(L.some(m=>actKind(m.a)===K)){UI._coachShown='new_'+K;return {title:'New: '+NEWK[K][0],text:NEWK[K][1]}}}}
   if(k==='siteBuy'&&!UI.coachDone.new_site){UI._coachShown='new_site';return {title:'New: spend Lore',text:'Lore buys your Site of Power cards. A card with a Strength goes to your hand. An HQ card is a permanent power in front of you. Keep the Lore if nothing fits yet.'}}
   return null}
@@ -168,6 +168,11 @@ function coachEvent(ev){return '';if(!isGuided())return '';UI.coachDone=UI.coach
   return ''}
 // guided: a "New: ..." line counts as read once you act on that screen
 (function(){const o=humanMove;humanMove=function(k){if(G)UI.nowMark=G.logN;const sh=UI._coachShown;const r=o(k);if(r&&sh&&UI.coachDone)UI.coachDone[sh]=1;return r}})();
+// end screen: one thing to do better, read from my own score: where the winner earned most that I did not
+function overTip(){const me=vs();if(!G.infl||!G.over||me<0||G.over.winner===me)return '';const mine=G.infl[me]||{},his=G.infl[G.over.winner]||{};
+  const gap=Object.keys(his).map(k=>[k,his[k]-(mine[k]||0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1])[0];if(!gap)return '';
+  const how=gap[0]==='Herald Reward'?'put your Herald where your strongest cards fight':LOCN.includes(gap[0])?'win the region with '+gap[0]:'watch for '+gap[0];
+  return '<p class="sub ovtip"><b>Next time:</b> '+esc(how)+'. It gave the winner '+gap[1]+' more Influence than you.</p>'}
 // end screen: where the Influence came from (from the engine's own counters; a client without them shows nothing)
 function overBreakdown(){if(!G.infl)return '';const rows=youFirst(G.pl.map(p=>p.seat)).map(s=>{const L=G.infl[s]||{};const parts=Object.keys(L).map(k=>[k,L[k]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
   return '<li style="--fc:'+fcol(s)+'"><b>'+esc(s===vs()?'You':sideName(s))+'</b><span>'+(parts.length?parts.map(x=>gloss(x[0])+' '+(x[1]>0?'+':'−')+Math.abs(x[1])).join(', '):'nothing')+'</span><em>= '+G.pl[s].inf+'</em></li>'}).join('');
@@ -270,7 +275,7 @@ function soloSurprise(){const N=[];for(let i=1;i<=30;i++)N.push(i);for(let i=N.l
 // 2 or 3 players: the Bramble may sit down too, as one more rival or as the enemy of all (kept on this device)
 // ---- the first expansion: one switch for each part, all on from the first visit; the choice is kept on this device (tb_x2; the old tb_x1 had them off)
 const XDONE=['night','strange','ferry','beasts','market','light','table'];
-function xWant(){try{const v=localStorage.getItem('tb_x2');return v==null?XDONE.slice():v.split(',').filter(p=>XDONE.includes(p))}catch(e){return XDONE.slice()}}
+function xWant(){try{const v=localStorage.getItem('tb_x2');return v==null?(newcomer()?[]:XDONE.slice()):v.split(',').filter(p=>XDONE.includes(p))}catch(e){return XDONE.slice()}}
 function xSet(L){try{localStorage.setItem('tb_x2',L.join())}catch(e){}}
 const xCan=p=>p!=='table'||sv.np>2&&joinMode()==='off';   // the Long Table needs 3 or 4 players and no Bramble; its switch keeps what the player chose
 function xOn(){return xWant().filter(xCan)}

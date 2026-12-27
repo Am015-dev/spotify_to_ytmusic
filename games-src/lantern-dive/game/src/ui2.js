@@ -43,7 +43,7 @@ function jobChip(i, o) {
   const lab = { 'aria-label': jobShort(i) + (st > 0 ? ', done' : st < 0 ? ', failed' : ', open'), 'data-job': i };
   const b = o.opp ? h('span' + cls, lab) : h('button' + cls, Object.assign({ type: 'button', 'data-a': 'job', 'data-i': i }, lab));
   const sm = h('span.sm'); if (st > 0) sm.innerHTML = TICK_SVG; else if (st < 0) sm.innerHTML = CROSS_SVG; else sm.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4" fill="#fff" stroke="none"/></svg>';
-  b.append(sm, h('span.t', d.s));
+  b.append(sm, h('span.t', jobShort(i)));
   if (o.me) { const df = h('span.df'); for (let k = 0; k < jobDiff(i); k++) df.append(h('i')); b.append(df); }
   if (st !== 0) {   // a stamp lands on the token the first time it shows
     UI.stampSeen = UI.stampSeen || {}; const k = G.seed + ':' + G.att + ':' + i + ':' + st, nw = !UI.stampSeen[k]; UI.stampSeen[k] = 1;
@@ -223,6 +223,7 @@ function renderLead(lead, pile, v) {
   if (G.tricks.length && !UI.fz && !UI.now) pile.append(h('button.pbtn', { type: 'button', 'data-a': 'last', 'aria-label': 'Last trick' }, h('span', { html: KIT.iconSVG('book', 20) }), h('span', 'Last')));
 }
 // ---- my seat and my jobs ----
+const noTokens = () => G.comm === 'narc' && !G.pool;   // deep narcosis: the shared tokens are gone, so there is no Signal button
 function renderMine(v) {
   const box = $('#mine'); box.innerHTML = ''; if (!G) return;
   const s = v >= 0 ? v : 0, p = G.players[s], act = UI.now ? UI.now.s : (G.phase === 'play' && G.trick ? G.trick.turn : actorSeat()), cm = s === G.cap, mk = seatMarks();
@@ -231,8 +232,8 @@ function renderMine(v) {
   me.append(av, h('span.nm', v >= 0 && (UI.mode !== 'hot' && !NET.on) ? 'You' : p.name), pileEl(tricksWon()[s]));
   if (LD.reminder(G, s)) me.append(remEl(14));
   box.append(me);
-  if (!p.helper && G.comm !== 'narc') box.append(h('span.sigst' + (p.pingUsed || G.comm === 'none' ? '.used' : ''), { title: 'Your signal token' }, h('span.tok', { html: KIT.pingSVG({ size: 22, spent: false }) }), h('span.sgt', isPh() ? (G.comm === 'none' ? 'None' : p.pingUsed ? 'Used' : 'Ready') : (G.comm === 'none' ? 'No signals' : p.pingUsed ? 'Signal used' : 'Signal ready'))));
-  if (G.comm === 'narc') box.append(h('span.pbtn.pool', { html: KIT.pingSVG({ size: 22 }) + '<b>' + G.pool + '</b>' }));
+  if (!p.helper && G.comm !== 'narc') box.append(h('span.sigst' + (p.pingUsed || G.comm === 'none' ? '.used' : ''), { title: 'Your signal token' }, h('span.tok', { html: KIT.pingSVG({ size: 22, spent: false }) }), h('span.sgt', isPh() ? (G.comm === 'none' ? 'None' : p.pingUsed ? 'Used' : 'Signal') : (G.comm === 'none' ? 'No signals' : p.pingUsed ? 'Signal used' : 'Signal ready'))));
+  if (G.comm === 'narc') box.append(h('span.pbtn.pool', { html: KIT.pingSVG({ size: 22 }) + '<b>' + (G.pool || 'none left') + '</b>', title: 'Shared signal tokens' }));
   const mj = h('div.mjobs'); const js = jobs(s);
   js.forEach(i => mj.append(jobChip(i, { me: true })));
   if (G.two && G.cap === s) { const hj = jobs(G.helper); hj.forEach(i => { const c = jobChip(i, { me: true }); c.prepend(h('span.dnl', { html: KIT.droneSVG({ size: 16 }) })); mj.append(c); }); }
@@ -325,7 +326,7 @@ function actModel(v) {
   const les = window.GXST && GXST.state ? GXST.state() : null, lesOn = !!(les && les.open && les.id);
   if (lesOn && (les.phase === 'win' || les.phase === 'fail')) { M.p = les.phase === 'win' ? 'Lesson won!' : 'Not quite. Try again.'; return M; }
   if (lesOn && ph === 'over') return M;   // the lesson card is about to say how it went; no stale 'Dive complete!' above it
-  if (ph === 'over') { M.p = G.result && G.result.ok ? 'Dive complete!' : 'The dive failed.'; if (UI.mode !== 'tutorial' && !lesOn) btn('Result', 'result'); return M; }
+  if (ph === 'over' && !UI.now) { M.p = G.result && G.result.ok ? 'Dive complete!' : 'The dive failed.'; if (UI.mode !== 'tutorial' && !lesOn) btn('Result', 'result'); return M; }
   if (hotSeat() && UI.holder < 0 && ph !== 'distress') { M.p = 'Pass the device on.'; return M; }
   if (UI.now) { M.p = (UI.now.s === v && !hotSeat() ? 'You play ' : pname(UI.now.s) + ' plays ') + cname(UI.now.c) + '.'; if (UI.now.s !== v) skipBtn(btn); return M; }   // the card that is on its way or has just landed
   switch (ph) {
@@ -344,6 +345,9 @@ function actModel(v) {
       else if (A.mode === 'hardfirst') M.p = 'Take the hardest job first.';
       else if (A.mode === 'split') M.p = 'Share the jobs fairly.';
       else M.p = G.players[act] && G.players[act].helper ? 'Tap a job for the drone.' : mv.some(m => m.t === 'pass') ? 'Tap a job to read it, or pass.' : 'Tap a job to read it.';
+      const takes = mv.filter(m => m.t === 'take'), stuck = !mv.some(m => m.t === 'pass' || m.t === 'done') && takes.length;
+      if (stuck && takes.every(m => LD.jobClash(G, act, m.i) === 'held')) { M.p = 'Only clashing jobs are left: this dive is lost.'; M.warn = 1; }
+      else if (stuck && A.mode === 'draft' && A.pass && !G.players[act].helper) M.p = A.K0 === 1 ? 'Everyone else passed, this one is yours.' : takes.length === 1 ? 'The others passed: this one is yours.' : 'The others passed: you must take one.';
       if (mv.some(m => m.t === 'pass')) btn('Pass', 'pass', { cls: 'alt' });
       if (mv.some(m => m.t === 'done')) btn('Done', 'done', { cls: 'go' });
       return M;
@@ -351,7 +355,7 @@ function actModel(v) {
     case 'distress': {
       if (!must) { M.p = who === 'You' ? 'Use the flare?' : who + ' decides on the flare…'; return M; }
       M.cls = 'mine'; const lit = G.distress;
-      M.p = lit ? 'Pass cards again?' : campOn() ? 'Pass a card each? It counts one try.' : 'Pass a card each? It costs an attempt.';
+      M.p = lit ? 'Pass cards again?' : campOn() ? 'Bad hand? All pass one card. Uses a try.' : 'Bad hand? All pass one card (+1 attempt).';
       btn(lit ? 'No passing' : 'No flare', 'dist', { on: false, cls: 'alt' });
       const two = G.hn === 2; if (two) btn(lit ? 'Pass a card' : 'Light it', 'dist', { on: true, dir: 1, cls: 'alt' });
       else { btn('Pass left', 'dist', { on: true, dir: 1, cls: 'alt' }); btn('Pass right', 'dist', { on: true, dir: -1, cls: 'alt' }); }
@@ -370,7 +374,7 @@ function actModel(v) {
       if (!must) { M.p = who + ' may signal…'; return M; }
       if (UI.pingSel) return sigActs(M, v);
       M.cls = 'mine'; const pm = mv.filter(m => m.t === 'ping');
-      M.p = pm.length ? 'Signal a card, or skip.' : 'Nothing to signal.';
+      M.p = pm.length ? 'Signal a card, or skip.' : noTokens() ? 'No signal tokens left.' : 'Nothing to signal.';
       if (pm.length) btn('Signal', 'signal', { cls: 'alt' });
       btn('No signal', 'nosig', { cls: pm.length ? 'alt' : 'go' });
       return M;
@@ -382,7 +386,7 @@ function actModel(v) {
       const sig = canSigNow(v) && T.plays.length === 0 && UI.mode !== 'tutorial';   // the first dive does not teach your own signal
       if (myTurn) {
         M.cls = 'mine';
-        M.p = helper ? 'Tap a drone card.' : (T.plays.length ? 'Your turn: play a card.' : 'You lead: play a card.');
+        M.p = helper ? 'Tap a drone card.' : (T.plays.length ? 'Your turn: play a card.' : noTokens() ? 'You lead. No signal tokens left.' : 'You lead: play a card.');
         { const k = G.seed + ':' + G.logN + ':' + G.att + ':' + G.tricks.length + ':' + T.plays.length + ':' + v; if (UI.abk !== k) { UI.abk = k; let r = null; try { r = LD.AI.allBreak(G, v); } catch (e) { } UI.ab = r; }
           if (UI.ab) { M.p = 'Play a card: each one breaks a ' + (UI.ab.job >= 0 ? 'job.' : 'rule.'); M.warn = 1; } }
         if (sig && !helper) { if (!UI.ab) M.p = 'Play a card, or signal first.'; btn('Signal', 'signal', { cls: 'alt' }); }
