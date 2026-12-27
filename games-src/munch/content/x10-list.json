@@ -1,0 +1,985 @@
+{
+ "box": "x10",
+ "printed": 112,
+ "listed": 63,
+ "note": "Partial list. Names are ours; letter = first letter of the printed English name (helps match, not shown in game). read: full = card face read, partial = some values hidden, name = only the name is known. '?' = unread.",
+ "cards": [
+  {
+   "n": 1,
+   "name": "Long-Fanged Prowler",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "lvl": 7,
+   "tr": 2,
+   "lv": 1,
+   "text": "+5 against halflings.",
+   "bad": "Lose 2 levels.",
+   "letter": "S",
+   "read": "full",
+   "seen": [
+    "publisher box back / sample picture",
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 2,
+   "name": "Foul-Mouthed Raider",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "lvl": 8,
+   "tr": "?",
+   "lv": "?",
+   "text": "Fire and flame attacks count double in this fight.",
+   "bad": "?",
+   "letter": "E",
+   "read": "partial",
+   "seen": [
+    "publisher box back / sample picture"
+   ]
+  },
+  {
+   "n": 3,
+   "name": "Poisoner With A Ring",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "lvl": 4,
+   "tr": 2,
+   "lv": 1,
+   "text": "You cannot use her ring (a treasure here) against her. Potions played on her side count triple.",
+   "bad": "Lose your headgear.",
+   "letter": "L",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)",
+    "photo in a German review (ringbote)",
+    "German box back (gamers-hq shop picture)"
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Steppe Conqueror",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "lvl": 16,
+   "tr": 4,
+   "lv": 2,
+   "text": "Does not chase low levels (limit unread). -5 against thieves.",
+   "bad": "Partly read: discard all treasure cards from your hand.",
+   "letter": "G",
+   "read": "partial",
+   "seen": [
+    "photo in a German review (ringbote)",
+    "German box back (gamers-hq shop picture)"
+   ]
+  },
+  {
+   "n": 5,
+   "name": "Oversized Champion",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "lvl": 9,
+   "tr": 3,
+   "lv": 1,
+   "text": "+5 against dwarves.",
+   "bad": "Discard 3 cards.",
+   "letter": "G",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)",
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 6,
+   "name": "Barn-Burner Cow",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "lvl": 4,
+   "tr": 2,
+   "lv": 1,
+   "text": "Counts as level 20 worth 2 levels and 5 treasures under a joke condition (German print: a named city; Russian print: a named person in the group). Fire and flame attacks do not work.",
+   "bad": "Lose a level.",
+   "letter": "M",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)",
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 7,
+   "name": "Bedridden Queen of the Nile",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "lvl": 17,
+   "tr": 4,
+   "lv": 2,
+   "text": "Does not chase level 3 or lower. +4 against male characters.",
+   "bad": "Next time you help someone in a fight you have -5.",
+   "letter": "C",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)",
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 8,
+   "name": "Princess Numbgums",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "lvl": 12,
+   "tr": "?",
+   "lv": "?",
+   "text": "+4 against warriors.",
+   "bad": "?",
+   "letter": "P",
+   "read": "partial",
+   "seen": [
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 9,
+   "name": "Ill-Prepared King",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "lvl": 10,
+   "tr": 3,
+   "lv": 1,
+   "text": "-4 against dwarves. If you lose the fight you get +2 to run away.",
+   "bad": "If he still catches you, you die.",
+   "letter": "E",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 10,
+   "name": "Backwards-Sliding Dancers",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "lvl": 18,
+   "tr": 5,
+   "lv": 2,
+   "text": "-5 against clerics.",
+   "bad": "You join the dance. You die.",
+   "undead": true,
+   "letter": "T",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 11,
+   "name": "Couch Analyst",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "lvl": 3,
+   "tr": 1,
+   "lv": 1,
+   "text": "+4 against thieves.",
+   "bad": "Brainwashed: lose your headgear.",
+   "letter": "S",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 12,
+   "name": "Black-Shirt Horde",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "lvl": 2,
+   "tr": 1,
+   "lv": 1,
+   "text": "May be added to any fight without a wandering-monster card.",
+   "bad": "Discard 2 cards from hand or 1 card in play.",
+   "letter": "G",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 13,
+   "name": "Wrapped Royal",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "lvl": 11,
+   "tr": 3,
+   "lv": 1,
+   "text": "Fire and flame attacks count double against it.",
+   "bad": "Give each other player 1 card of your choice, from your hand or from play.",
+   "undead": true,
+   "letter": "P",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 14,
+   "name": "Giant Pet Bird",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "lvl": 19,
+   "tr": 5,
+   "lv": 2,
+   "text": "-5 against wizards. Does not chase level 4 or lower.",
+   "bad": "You die.",
+   "letter": "P",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 15,
+   "name": "Blender Mishap",
+   "kind": "curse",
+   "deck": "door",
+   "cp": 1,
+   "text": "Lose a level.",
+   "letter": "B",
+   "read": "full",
+   "seen": [
+    "publisher box back / sample picture",
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)",
+    "German box back (gamers-hq shop picture)"
+   ]
+  },
+  {
+   "n": 16,
+   "name": "Never Born",
+   "kind": "curse",
+   "deck": "door",
+   "cp": 1,
+   "text": "Text unread; the bottom line starts like \"lose ...\".",
+   "letter": "Y",
+   "read": "partial",
+   "seen": [
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 17,
+   "name": "Rewritten Gender",
+   "kind": "curse",
+   "deck": "door",
+   "cp": 1,
+   "text": "Change sex; -5 in your next fight. After that no further penalty; the change stays.",
+   "letter": "R",
+   "read": "partial",
+   "seen": [
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 18,
+   "name": "Camera Swarm",
+   "kind": "curse",
+   "deck": "door",
+   "cp": 1,
+   "text": "Show your hand and play with it face up until you win a fight, alone or as helper.",
+   "copies_note": "a shop reports 2 identical copies in the Russian box",
+   "letter": "P",
+   "read": "full",
+   "seen": [
+    "photo in a German review (ringbote)",
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 19,
+   "name": "Sideways Stroll",
+   "kind": "curse",
+   "deck": "door",
+   "cp": 1,
+   "text": "-1 on your next run-away roll.",
+   "letter": "W",
+   "read": "full",
+   "seen": [
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 20,
+   "name": "Tear In Yesterday",
+   "kind": "special",
+   "deck": "door",
+   "cp": 1,
+   "text": "Play any time except in a fight. Each player takes 1 item in play from the neighbour on the left into their hand.",
+   "letter": "R",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 21,
+   "name": "Trendy Beast",
+   "kind": "monster-boost",
+   "deck": "door",
+   "cp": 1,
+   "b": 5,
+   "tr": -1,
+   "text": "Play into any fight: +5 to the monster. If it is beaten it gives 1 treasure fewer (at least 1).",
+   "letter": "H",
+   "read": "full",
+   "seen": [
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 22,
+   "name": "Before Writing",
+   "kind": "monster-boost",
+   "deck": "door",
+   "cp": 1,
+   "b": 5,
+   "tr": 1,
+   "text": "Play into any fight: +5 to the monster. If it is beaten it gives 1 extra treasure.",
+   "letter": "F",
+   "read": "full",
+   "seen": [
+    "photo in a German review (ringbote)",
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 23,
+   "name": "Spear-and-Shield Club",
+   "kind": "class",
+   "deck": "door",
+   "cp": 2,
+   "base": true,
+   "base_id": "warrior",
+   "cp_note": "copies = different pictures seen; true count may be higher",
+   "letter": "W",
+   "read": "full",
+   "seen": [
+    "photo in a German review (ringbote)",
+    "publisher box back / sample picture"
+   ]
+  },
+  {
+   "n": 24,
+   "name": "Pointy Hat Society",
+   "kind": "class",
+   "deck": "door",
+   "cp": 2,
+   "base": true,
+   "base_id": "wizard",
+   "cp_note": "copies = different pictures seen; true count may be higher",
+   "letter": "W",
+   "read": "full",
+   "seen": [
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 25,
+   "name": "Holy Rollers",
+   "kind": "class",
+   "deck": "door",
+   "cp": 2,
+   "base": true,
+   "base_id": "cleric",
+   "cp_note": "copies = different pictures seen; true count may be higher",
+   "letter": "C",
+   "read": "full",
+   "seen": [
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 26,
+   "name": "Sticky Fingers",
+   "kind": "class",
+   "deck": "door",
+   "cp": 2,
+   "base": true,
+   "base_id": "thief",
+   "cp_note": "copies = different pictures seen; true count may be higher",
+   "letter": "T",
+   "read": "full",
+   "seen": [
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 27,
+   "name": "Leafy Know-It-Alls",
+   "kind": "race",
+   "deck": "door",
+   "cp": 2,
+   "base": true,
+   "base_id": "elf",
+   "cp_note": "copies = different pictures seen; true count may be higher",
+   "letter": "E",
+   "read": "full",
+   "seen": [
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 28,
+   "name": "Short And Stout",
+   "kind": "race",
+   "deck": "door",
+   "cp": 2,
+   "base": true,
+   "base_id": "dwarf",
+   "cp_note": "copies = different pictures seen; true count may be higher",
+   "letter": "D",
+   "read": "full",
+   "seen": [
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 29,
+   "name": "Second Breakfasters",
+   "kind": "race",
+   "deck": "door",
+   "cp": 2,
+   "base": true,
+   "base_id": "halfling",
+   "cp_note": "copies = different pictures seen; true count may be higher",
+   "letter": "H",
+   "read": "full",
+   "seen": [
+    "photo in a German review (ringbote)",
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 30,
+   "name": "Family Mix",
+   "kind": "special",
+   "deck": "door",
+   "cp": 1,
+   "base": true,
+   "base_id": "halfbreed",
+   "cp_note": "copies = different pictures seen; true count may be higher",
+   "letter": "H",
+   "read": "full",
+   "seen": [
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 31,
+   "name": "Borrowed Presidential Chompers",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "b": 3,
+   "g": 500,
+   "text": "+3 bonus. Warriors only.",
+   "letter": "G",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)",
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 32,
+   "name": "Glow-Plug Armor",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "b": 3,
+   "g": 600,
+   "text": "+3 bonus.",
+   "slot": "armor",
+   "big": true,
+   "letter": "S",
+   "read": "full",
+   "seen": [
+    "publisher box back / sample picture",
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 33,
+   "name": "Sparking Coil Stick",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "b": 4,
+   "g": "?",
+   "text": "+4 bonus. Wizards only. Counts as a fire or flame attack.",
+   "letter": "T",
+   "read": "partial",
+   "seen": [
+    "publisher box back / sample picture"
+   ]
+  },
+  {
+   "n": 34,
+   "name": "Maybe-Hat",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "b": 3,
+   "g": 300,
+   "text": "Roll a die as each fight starts: even +3, odd +0. While it gives +0 you cannot lose it.",
+   "slot": "head",
+   "letter": "S",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)",
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 35,
+   "name": "Sea King's Fork",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "b": 3,
+   "g": 600,
+   "text": "+3 bonus.",
+   "hands": 1,
+   "letter": "N",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 36,
+   "name": "Spiral Skewer",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "b": 3,
+   "g": 400,
+   "text": "+3 bonus.",
+   "hands": 1,
+   "big": true,
+   "letter": "A",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 37,
+   "name": "Camouflage Cassock",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "b": 3,
+   "g": 400,
+   "text": "+3 bonus. Clerics only.",
+   "slot": "armor",
+   "letter": "A",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 38,
+   "name": "Wrecking-Ball Lid",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "b": 4,
+   "g": 400,
+   "text": "+4 bonus. Dwarves only.",
+   "slot": "head",
+   "letter": "D",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 39,
+   "name": "Skull Signet",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "b": 3,
+   "g": 500,
+   "text": "+3 bonus. Women only.",
+   "letter": "L",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 40,
+   "name": "Grumpy Sneakers",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "b": 2,
+   "g": 400,
+   "text": "+2 bonus.",
+   "slot": "foot",
+   "letter": "C",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 41,
+   "name": "Aquarium Stilts",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "b": 3,
+   "g": 500,
+   "text": "+3 bonus.",
+   "slot": "foot",
+   "letter": "P",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 42,
+   "name": "Short Man's Bicorne",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "b": 3,
+   "g": "?",
+   "text": "+3 bonus.",
+   "slot": "head",
+   "letter": "N",
+   "read": "partial",
+   "seen": [
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 43,
+   "name": "Salty Old Scrolls",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "b": 2,
+   "g": "?",
+   "text": "+2 bonus, plus more against undead (German small print, read as +2).",
+   "hands": 1,
+   "letter": "D",
+   "read": "partial",
+   "seen": [
+    "German box back (gamers-hq shop picture)"
+   ]
+  },
+  {
+   "n": 44,
+   "name": "Borrowed Extra Arms",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "b": "?",
+   "g": "?",
+   "text": "Gives 2 extra hands (occupies -2 hands).",
+   "hands": -2,
+   "letter": "T",
+   "read": "partial",
+   "seen": [
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 45,
+   "name": "Wobbly Wheel Drafts",
+   "kind": "oneshot",
+   "deck": "treasure",
+   "cp": 1,
+   "b": "?",
+   "g": 100,
+   "text": "Play in any fight: bonus to either side. Single use. Bonus: German print +2, Russian print +3 (sources disagree).",
+   "letter": "E",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)",
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 46,
+   "name": "Alchemy Pebble",
+   "kind": "oneshot",
+   "deck": "treasure",
+   "cp": 1,
+   "b": 2,
+   "g": "?",
+   "text": "Play in any fight: +2 to either side. Counts as a fire or flame attack. Single use.",
+   "letter": "P",
+   "read": "full",
+   "seen": [
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 47,
+   "name": "Ear-Splitting War Cry",
+   "kind": "oneshot",
+   "deck": "treasure",
+   "cp": 1,
+   "b": 3,
+   "g": "?",
+   "text": "Play in any fight: shout the card name and throw it down: +3 to either side.",
+   "letter": "T",
+   "read": "partial",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 48,
+   "name": "Befriend The Wolf",
+   "kind": "level",
+   "deck": "treasure",
+   "cp": 1,
+   "lv": 1,
+   "text": "Go up one level.",
+   "letter": "D",
+   "read": "full",
+   "seen": [
+    "publisher box back / sample picture",
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 49,
+   "name": "First Brew",
+   "kind": "level",
+   "deck": "treasure",
+   "cp": 1,
+   "lv": 1,
+   "text": "Go up one level.",
+   "letter": "I",
+   "read": "full",
+   "seen": [
+    "publisher box back / sample picture"
+   ]
+  },
+  {
+   "n": 50,
+   "name": "Tallest Hill Trip",
+   "kind": "level",
+   "deck": "treasure",
+   "cp": 1,
+   "lv": 1,
+   "text": "Go up one level.",
+   "letter": "C",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 51,
+   "name": "Squeaky Gas",
+   "kind": "level",
+   "deck": "treasure",
+   "cp": 1,
+   "lv": 1,
+   "text": "Go up one level. To play it you must talk as if you had breathed the gas.",
+   "letter": "D",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)",
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 52,
+   "name": "Crumbly Circle Math",
+   "kind": "level",
+   "deck": "treasure",
+   "cp": 1,
+   "lv": 1,
+   "text": "Go up one level.",
+   "letter": "F",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)",
+    "photo in a German review (ringbote)"
+   ]
+  },
+  {
+   "n": 53,
+   "name": "Spark The Flame",
+   "kind": "level",
+   "deck": "treasure",
+   "cp": 1,
+   "lv": 1,
+   "text": "Go up one level. Your next fight counts as a fire or flame attack; keep the card in front of you until then.",
+   "letter": "I",
+   "read": "full",
+   "seen": [
+    "shop photos of the Russian edition cards (hobbygames .by/.kz, znaemigraem, spgames)"
+   ]
+  },
+  {
+   "n": 54,
+   "name": "Blue-Painted Band",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "text": "?",
+   "lvl": "?",
+   "letter": "P",
+   "read": "name",
+   "seen": [
+    "German box text"
+   ]
+  },
+  {
+   "n": 55,
+   "name": "Saddle Raiders",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "text": "?",
+   "lvl": "?",
+   "letter": "H",
+   "read": "name",
+   "seen": [
+    "box texts (English, German)"
+   ]
+  },
+  {
+   "n": 56,
+   "name": "Window Smashers",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "text": "?",
+   "lvl": "?",
+   "letter": "V",
+   "read": "name",
+   "seen": [
+    "box texts (English, German)"
+   ]
+  },
+  {
+   "n": 57,
+   "name": "Feathered House Cat",
+   "kind": "monster",
+   "deck": "door",
+   "cp": 1,
+   "text": "?",
+   "lvl": "?",
+   "letter": "H",
+   "read": "name",
+   "seen": [
+    "German box text"
+   ]
+  },
+  {
+   "n": 58,
+   "name": "Old Scythe Timer",
+   "kind": "monster?",
+   "deck": "door",
+   "cp": 1,
+   "text": "?",
+   "letter": "F",
+   "read": "name",
+   "seen": [
+    "German review text"
+   ]
+  },
+  {
+   "n": 59,
+   "name": "Thunder Lizard",
+   "kind": "monster?",
+   "deck": "door",
+   "cp": 1,
+   "text": "?",
+   "letter": "B",
+   "read": "name",
+   "seen": [
+    "German review text"
+   ]
+  },
+  {
+   "n": 60,
+   "name": "Head Chopper",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "text": "?",
+   "hands": 2,
+   "letter": "G",
+   "read": "name",
+   "seen": [
+    "German review text"
+   ]
+  },
+  {
+   "n": 61,
+   "name": "Drum-Fed Noisemaker",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "text": "?",
+   "letter": "T",
+   "read": "name",
+   "seen": [
+    "German review text"
+   ]
+  },
+  {
+   "n": 62,
+   "name": "Winged Messenger Flip-Flops",
+   "kind": "item",
+   "deck": "treasure",
+   "cp": 1,
+   "text": "?",
+   "slot": "foot",
+   "letter": "S",
+   "read": "name",
+   "seen": [
+    "German box text, Russian box text"
+   ]
+  },
+  {
+   "n": 63,
+   "name": "Priceless Old Pot",
+   "kind": "item?",
+   "deck": "treasure",
+   "cp": 1,
+   "text": "?",
+   "letter": "M",
+   "read": "name",
+   "seen": [
+    "publisher box text"
+   ]
+  }
+ ]
+}
