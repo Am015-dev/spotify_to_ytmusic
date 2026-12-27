@@ -1,8 +1,8 @@
 {
  "box": "x8",
- "note": "a later card expansion not listed in the coverage table yet (30 artifacts, 20 items, 2 level 2 ruin tiles found in the mods)",
- "printed": 52,
- "in_source": 52,
+ "note": "a later card expansion, not in the game: 30 artifacts, 20 items, 2 deep ruin tiles and 1 ruin tile that replaces a base one. Every effect is clear now; building it is open.",
+ "printed": 53,
+ "in_source": 53,
  "cards": [
   {
    "key": "pale-lizard",
@@ -157,7 +157,7 @@
    "travel": {
     "plane": 1
    },
-   "text": "Draw 1 card from the bottom of your deck (the icon: card and bottom of deck). Its price may be paid in any mix of coins and compasses.",
+   "text": "Draw the bottom card of your deck. Its price may be paid in any mix of coins and compasses.",
    "source": "photo",
    "pay": "any mix of compasses and coins"
   },
@@ -340,8 +340,8 @@
    "travel": {
     "plane": 1
    },
-   "text": "Gain 3 coins. This round you may buy a plane travel sign for 1 coin.",
-   "source": "photo"
+   "text": "Gain 3 coins. For the rest of the round you may buy a plane travel sign for 1 coin, as often as you like.",
+   "source": "photo, rule sheet"
   },
   {
    "key": "barter-figure",
@@ -713,22 +713,36 @@
    "name": "White Terraces",
    "kind": "level 2 ruin tile",
    "copies": 1,
-   "text": "Gain 1 coin, 1 arrowhead, and the idol-into-slot icon (read as: you may put one of your idols into a slot now) ?",
-   "source": "photo"
+   "text": "Gain 1 coin, 1 arrowhead, and you may take one idol back out of one of your idol slots: the idol and the slot can be used again.",
+   "source": "rule sheet"
   },
   {
    "key": "red-colossi",
    "name": "Red Colossi",
    "kind": "level 2 ruin tile",
    "copies": 1,
-   "text": "Gain 1 jewel and the idol-into-slot icon ?",
-   "source": "photo"
+   "text": "Gain 1 jewel, and you may take one idol back out of one of your idol slots: the idol and the slot can be used again.",
+   "source": "rule sheet"
+  },
+  {
+   "key": "plane-wreck-new",
+   "name": "Hollow Tree, newer side",
+   "kind": "level 1 ruin tile, replaces the base one of the crashed plane",
+   "copies": 1,
+   "text": "Gain 1 coin and 2 compasses OR take an item from the row for nothing.",
+   "source": "rule sheet, photo"
   }
  ],
- "unknown": [
-  "rules sheet of this box (how it is mixed in; whether it has more pieces than the 52 seen)",
-  "exact meaning of the slot-an-idol icon on the two ruin tiles",
-  "the gilded wing: exact meaning of the plane-for-a-coin line",
-  "the pale altar draw icon: top or bottom draw"
+ "unknown": [],
+ "rules": [
+  "The pieces are mixed into the base decks and ruin stacks; they work with every other box.",
+  "When the Dread cards run out, a card that gives one to the hand gives a Dread tile instead; a Dread tile counts as a Dread card in the play area.",
+  "The captain's hidden Dread counts as a Dread card for these effects.",
+  "The tie-winning item works if you own it at the end, played or not.",
+  "Effects \"for the rest of the round\" can be used more than once.",
+  "Cards paid in any mix of coins and compasses are artifacts: effects that only take items cannot get them.",
+  "Cards worth negative points: their exile effect also triggers when another card removes them after use.",
+  "The idol-slot item may also use a leader's own slot gifts.",
+  "The swap of two ruin tiles moves only the tiles; guardians, explorers and tokens stay where they were."
  ]
 }

@@ -1,0 +1,52 @@
+{
+ "box": "x5",
+ "note": "second story, version for two players together. Facts only, not built.",
+ "source": "rule book",
+ "common": [
+  "Two players work together as two leaders of one expedition, each with their own board and deck; each chooses a leader, which may change between chapters.",
+  "Every chapter is set up for one player more than are playing (the rival is the third): temple tile stacks hold 3.",
+  "Each player has a carrier pigeon: a free action sends the partner 1 resource token; receiving is free too, also during the partner's turn. A used pigeon comes back at the end of the round.",
+  "A kept encounter card can be used by either player. An earned reward card may go to either player, whoever's turn it is. A plot point card may start with either player.",
+  "Chapter score: add both scores, divide by two, subtract the rival's score (solo rules). Points from rewards are added after that. An accepted loss scores -10. Campaign score: the sum, rounded up.",
+  "The two may play on different difficulty; the harder rules bind only that player, with exceptions per chapter."
+ ],
+ "chapters": {
+  "1": [
+   "the plane is repaired with 7 repair tokens",
+   "a second guardian (eagle) lies beside the owl guardian",
+   "each player starts with a pack animal item on top of the deck",
+   "both guardians must be beaten; each player must research one of the required tiles for the climbing reward"
+  ],
+  "2": [
+   "2 random helpers instead of 1, and 2 pieces where the solo game takes 3",
+   "one player starts with the owl guardian, the other with the eagle",
+   "the icon ruins of the leader box are needed, else 3 random base ruins",
+   "two 2-point temple tiles under each of three rows",
+   "2 discovered ruins move the fog tile, as a free action with a cost the partner may help pay; 2 tokens are removed per step"
+  ],
+  "3": [
+   "two artifacts lie beside the row at a lower price",
+   "in the hard mode both topmost ruins get added guardians",
+   "when the rival digs, both supply convoys move one space; one action moves only one convoy figure back; either convoy in the temple loses"
+  ],
+  "4": [
+   "2 random helpers with an explorer each form the lost professor's party",
+   "once one player has found the professor, either may move that figure",
+   "to win, both magnifiers and both professor figures reach the temple",
+   "the rescue reward needs both figures rescued in time"
+  ],
+  "5": [
+   "two convoy figures; a convoy in the temple loses",
+   "the reward needs both convoy figures and both magnifiers on the hidden space",
+   "both players must reach the temple and play all 5 rounds"
+  ],
+  "6": [
+   "the notebook reward needs both notebooks in the row of the enemy figure",
+   "in the easy mode each player starts with a vehicle item"
+  ]
+ },
+ "unknown": [
+  "cost icons of pigeon and fog do not come through as text",
+  "rules given only in icons or boxes without the words two-player may be missed: check the chapter pages before building"
+ ]
+}

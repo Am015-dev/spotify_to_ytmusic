@@ -309,7 +309,7 @@
       if (o.use) return 'use the ' + (o.use === 's' ? 'silver' : 'gold') + ' skill of ' + (o.nt ? 'another' : 'a') + ' waiting helper' + (o.und ? ', who then goes under his stack' : '');
       if (o.ex) return 'this card leaves the game';
       if (o.two) return 'pick two: ' + o.two.map(opText).join(' / ');
-      if (o.or) return o.or.map(function (x) { var e = x.length && x[x.length - 1].end; return e ? 'pass for this round and ' + opText(x.slice(0, -1)) : x.length ? opText(x) : 'nothing'; }).join(' OR ');
+      if (o.or) return o.or.map(function (x) { var e = x.length && x[x.length - 1].end; return e && x.length > 1 ? 'pass for this round and ' + opText(x.slice(0, -1)) : x.length ? (o.or.length < 2 ? 'you may ' : '') + opText(x) : 'nothing'; }).join(' OR ');
       return '';
     }).join(', then ');
   }

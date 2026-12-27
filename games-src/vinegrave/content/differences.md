@@ -7,7 +7,7 @@
 - scholar.js CARDS[12], CARDS[14] (chapters 2 and 4): ours a two-way gift at rows 2 and 6, one gift in the temple (drawn 1 of 2). Printed: 1 of 4 per row (2, 6, 8), and the card is an OPTION that replaces something: 2 coins of a climb row / the Dread of a row / the research bonus tile. Plus one special card at the rescue space (chapter 4 has a second special card).
 - scholar.js CARDS[13]: ours 3 two-way cards; printed 8 single-effect cards (3 drawn) + 1 closing card.
 - scholar.js CARDS, chapter 1: printed cards are "one side or the other" gifts and actions; none of ours matches.
-- data-x*/engine: a later card expansion (30 artifacts, 20 items, 2 level 2 ruins) is not in the game and not in the coverage table (content/x8.json).
+- data-x*/engine: a later card expansion (30 artifacts, 20 items, 2 level 2 ruins, 1 replacement ruin) is not in the game (content/x8.json, every effect clear).
 - coverage x2 / x6: the four extra cards are public (content/x2.json, x6.json), not built.
 - coverage.json x1 "not public" and boxpage.js x1 text ("printed story cards are not public") are now wrong.
 
@@ -16,5 +16,11 @@
 - Research boards, all 8 base/x4/x5 overlays or sides: step prices, magnifier and notebook points, arrival points, temple tile base prices.
 - x4 / x5 item and artifact cost, points and travel signs (counts per combination; one mod data entry disagreed with its own card picture, the picture agrees with ours).
 
+## Second pass (27 Dec): pieces compared one by one with photos and rule sheets, effects included
+- Compared, no difference: base 40 items, 35 artifacts, 15 guardians, 12 helpers (both sides), 16 ruins; x4 18 items, 12 artifacts, 5 guardians, 4 helpers, 4 idols, 8 ruins, 23 of 24 leader cards, 6 leader boards; x5 21 items, 13 artifacts, 3 guardians, 4 helpers, 8 idols, 5 ruins, 8 leader cards, 2 leader boards; x7 4 guardians, 8 helpers, 10 idols, 4 ruins; x7 night and day crew tile schedules (rule sheet).
+- Fixed, card text only: "pass for this round and ." on the round calendar; a single choice that may be skipped now says "you may".
+- Base ruin with "2 compasses or a free item": a newer side (1 coin more) belongs to the later expansion x8; ours is the base side, correct.
+- x7 solo, arrow on the back of the two crew temple tiles: one source (tile backs in one mod); read as pictured it is what we have (night left, day right). The same mod disagrees with our printed-tile reading on many base crew tiles, so this is weak. Tiles kept: without them the computer player wins far more alone (day 36 of 40, with it 0 of 40).
+
 ## Not compared
-- x4 and x5 card effects (read from pictures before), x4/x5/x7 guardians, helpers, idols, ruins; x7 board and pieces; bonus tile positions and step connections on the boards.
+- x4 parcel card (its picture was not found), x5 monkey helper and the two simple starts, x5 encounters, x7 day tiles, altars and board, bonus tile positions and step connections on the boards.

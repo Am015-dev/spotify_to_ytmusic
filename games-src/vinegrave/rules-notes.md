@@ -99,4 +99,4 @@ A rival's shown wish ("wants to go here") comes true in the same round in 57 % o
 ## Box x7 (night and day temples), 23 Dec 2026
 - Source: the rule book, and rewards, prices and points read from public pictures of the two boards and all pieces. Tests: `node x7-test.js` (N = night, D = day, S = alone).
 - Read from the picture, the book does not say it in words: a bridge that touches two stones serves both; normal tablets are paid before dark ones; an idol lying face down in a passage gives no gift.
-- Ours, no public source: the arrow on the back of the two extra crew tiles (night left, day right); a crew that stands at the top of the day climb takes a temple tile worth 5.
+- One source only (tile backs in a table-top mod, which disagrees with the printed tiles for some others): the arrow on the back of the two extra crew tiles (night left, day right). Ours, no public source: a crew that stands at the top of the day climb takes a temple tile worth 5.
