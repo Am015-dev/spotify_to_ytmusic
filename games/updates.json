@@ -1,6 +1,27 @@
 [
  {
   "date": "2026-12-26",
+  "game": "doorkick-dungeon",
+  "title": "Stacked Decks, as printed",
+  "items": [
+   "Choose the base box and expansions on the start screen",
+   "See every card, box by box",
+   "Every box counted: no card missing",
+   "Every card of the first expansion now does what the printed one does",
+   "The cards page says which cards are printed ones and which are ours",
+   "Every card of the second expansion now does what the printed one does",
+   "New: a cat that makes you roll again, a backpack that eats your cards, a couch that makes you a Wizard",
+   "The Weighted Die now works on every roll of your own",
+   "No card we made up is in the game any more",
+   "The first two expansions are in, as printed; the others come back one by one, built from the printed cards",
+   "The box with three races, three jobs and boosts on boosts is back: all 112 printed cards",
+   "The next boxes are being built from the printed cards",
+   "An item you may no longer use comes off at once"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
   "game": "wildhaven",
   "title": "Only printed boxes",
   "items": [
@@ -39,24 +60,6 @@
    "On the phone no place or card text is cut off any more",
    "Everything we made up ourselves is out of the game",
    "The River Deep and The Jubilee are in; the other boxes are being built from the printed pieces"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-26",
-  "game": "doorkick-dungeon",
-  "title": "Only printed cards",
-  "items": [
-   "Choose the base box and expansions on the start screen",
-   "See every card, box by box",
-   "Every box counted: no card missing",
-   "Every card of the first expansion now does what the printed one does",
-   "The cards page says which cards are printed ones and which are ours",
-   "Every card of the second expansion now does what the printed one does",
-   "New: a cat that makes you roll again, a backpack that eats your cards, a couch that makes you a Wizard",
-   "The Weighted Die now works on every roll of your own",
-   "No card we made up is in the game any more",
-   "The first two expansions are in, as printed; the others come back one by one, built from the printed cards"
   ],
   "check": ""
  },
