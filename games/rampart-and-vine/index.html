@@ -1161,6 +1161,8 @@ html body #sheet.co{height:auto;padding:0!important}
 @media(max-width:560px){.cobar{gap:7px;padding:4px 8px 5px}.cobar .con small{display:none}}
 @media(min-width:1024px){.cobar{font-size:16px;padding:7px 20px 8px;gap:18px}.cobar .colv{font-size:18px}.cobar .con b{font-size:21px}.cobar .con small{font-size:16px}}
 .mat dl[hidden]{display:none!important}
+/* toll houses */
+.npc.tollh{width:40px;height:40px}.tollp{position:relative;display:inline-block;width:100%;height:100%;min-width:26px}.tollp svg{width:100%;height:100%;display:block}.tollp em{position:absolute;right:-4px;top:-4px;min-width:15px;height:15px;line-height:15px;border-radius:8px;background:#3a1a10;color:#fff3dc;font:800 12px/15px inherit;font-style:normal;text-align:center}
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
 #gxr#gxr.gxr{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;margin:0;padding:0;background:rgba(8,10,18,.62);font:400 var(--t)/1.5 "Atkinson Hyperlegible","Exo 2",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--gxr-ink);color-scheme:light;letter-spacing:0;text-align:left;text-transform:none;text-shadow:none;zoom:1;-webkit-user-select:text;user-select:text;cursor:auto;pointer-events:auto;font-variant-numeric:lining-nums}
@@ -2387,7 +2389,7 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
     id: 'rv-boxes', name: 'Boxes and cards', ask: 'Is every box listed with its count?', seed: 12, group: 'UI', when: function () { return typeof BXP !== 'undefined' && typeof showStart === 'function'; },
     setup: function () { showStart(); document.querySelector('#modal [data-a="boxes"]').click(); },
     checks: [
-      { kind: 'fn', name: 'only the known gaps', fn: function () { var m = BXP.missing(), want = ['Base box 112 of 117', 'Taverns and basilicas 32 of 33', 'Merchants and masons 56 of 57', 'Watch keeps and hostages 48 of 49', 'Shrines, sieges and blank tiles 9 of 12', 'Gliders 9 of 10', 'Royal messengers 14 of 15', 'River crossings by ferry 16 of 17', 'Buried silver-and-gold 25 of 26', 'The two spellcasters 10 of 11', 'Toll thieves 14 of 15'];
+      { kind: 'fn', name: 'only the known gaps', fn: function () { var m = BXP.missing(), want = ['Base box 112 of 117', 'Taverns and basilicas 32 of 33', 'Merchants and masons 56 of 57', 'Watch keeps and hostages 48 of 49', 'Shrines, sieges and blank tiles 10 of 12', 'Gliders 9 of 10', 'Royal messengers 14 of 15', 'River crossings by ferry 16 of 17', 'Buried silver-and-gold 25 of 26', 'The two spellcasters 10 of 11', 'Toll thieves 14 of 15'];
         var got = m.map(function (s) { return s.replace(/ tiles and pieces$/, ''); }); return got.join('; ') === want.join('; ') || got.join('; '); } },
       { kind: 'fn', name: 'a switch moves', fn: function () { BXP.open('x7'); var a = BXP.on('x7'); document.querySelector('#gxBoxes [data-bpsw="x7"]').click(); var b = BXP.on('x7'); document.querySelector('#gxBoxes [data-bpsw="x7"]').click(); return (a !== b && BXP.on('x7') === a) || 'switch stuck'; } },
       { kind: 'fn', name: 'the base box shows its real number', fn: function () { document.querySelector('#gxBoxes [data-bpbox="base"]').click(); var t = document.querySelector('#gxBoxes .bph').textContent; return /112 of 117/.test(t) || t; } },
@@ -5158,10 +5160,10 @@ TT.push({"id":"WY_t03","set":"wy","n":"Two towns (banner)","c":1,"e":["C","C","F
 {"id":"CP_12","set":"cp","n":"The capital, south wall","c":0,"e":["C","C","F","C"],"C":[{"e":[0,1,3]}],"R":[],"V":[],"F":[{"h":[4,5],"ac":[0]}],"cap":1},
 {"id":"CP_22","set":"cp","n":"The capital, south gate","c":0,"e":["C","C","R","C"],"C":[{"e":[0,1,3]}],"R":[{"e":[2]}],"V":[],"F":[{"h":[4],"ac":[0]},{"h":[5],"ac":[0]}],"cap":1},
 {"id":"CP_32","set":"cp","n":"The capital, southeast corner by a town","c":0,"e":["C","C","F","C"],"C":[{"e":[0,3]},{"e":[1]}],"R":[],"V":[],"F":[{"h":[4,5],"ac":[0,1]}],"cap":1},
-{"id":"WB_00","set":"wb","n":"Wheel meadow, northwest","c":0,"e":["F","C","C","F"],"C":[{"e":[1,2]}],"R":[],"V":[],"F":[{"h":[6,7,0,1],"ac":[]}],"whb":1,"own":1},
-{"id":"WB_10","set":"wb","n":"Wheel meadow, a road from the north","c":0,"e":["R","C","C","C"],"C":[{"e":[1,2,3]}],"R":[{"e":[0]}],"V":[],"F":[{"h":[0],"ac":[]},{"h":[1],"ac":[]}],"whb":1,"own":1},
-{"id":"WB_20","set":"wb","n":"Wheel meadow, north","c":0,"e":["F","C","C","C"],"C":[{"e":[1,2,3]}],"R":[],"V":[],"F":[{"h":[0,1],"ac":[]}],"whb":1,"own":1},
-{"id":"WB_30","set":"wb","n":"Wheel meadow, a town in the northeast","c":0,"e":["F","C","C","C"],"C":[{"e":[2,3]},{"e":[1]}],"R":[],"V":[],"F":[{"h":[0,1],"ac":[1]}],"whb":1,"own":1},
+{"id":"WB_00","set":"wb","n":"Wheel meadow, a town in the north","c":0,"e":["C","C","C","F"],"C":[{"e":[1,2]},{"e":[0]}],"R":[],"V":[],"F":[{"h":[6,7],"ac":[1]}],"whb":1,"own":1},
+{"id":"WB_10","set":"wb","n":"Wheel meadow, north","c":0,"e":["F","C","C","C"],"C":[{"e":[1,2,3]}],"R":[],"V":[],"F":[{"h":[0,1],"ac":[]}],"whb":1,"own":1},
+{"id":"WB_20","set":"wb","n":"Wheel meadow, a road from the north","c":0,"e":["R","C","C","C"],"C":[{"e":[1,2,3]}],"R":[{"e":[0]}],"V":[],"F":[{"h":[0],"ac":[]},{"h":[1],"ac":[]}],"whb":1,"own":1},
+{"id":"WB_30","set":"wb","n":"Wheel meadow, northeast","c":0,"e":["F","F","C","C"],"C":[{"e":[2,3]}],"R":[],"V":[],"F":[{"h":[0,1,2,3],"ac":[]}],"whb":1,"own":1},
 {"id":"WB_01","set":"wb","n":"Wheel meadow, a road from the west","c":0,"e":["C","C","C","R"],"C":[{"e":[0,1,2]}],"R":[{"e":[3]}],"V":[],"F":[{"h":[6],"ac":[]},{"h":[7],"ac":[]}],"whb":1,"own":1},
 {"id":"WB_11","set":"wb","n":"The wheel","c":0,"e":["C","C","C","C"],"C":[{"e":[0,1,2,3]}],"R":[],"V":[],"F":[],"whb":1,"own":1},
 {"id":"WB_21","set":"wb","n":"The wheel, second quarter","c":0,"e":["C","C","C","C"],"C":[{"e":[0,1,2,3]}],"R":[],"V":[],"F":[],"whb":1,"own":1},
@@ -5169,18 +5171,18 @@ TT.push({"id":"WY_t03","set":"wy","n":"Two towns (banner)","c":1,"e":["C","C","F
 {"id":"WB_02","set":"wb","n":"Wheel meadow, west","c":0,"e":["C","C","C","F"],"C":[{"e":[0,1,2]}],"R":[],"V":[],"F":[{"h":[6,7],"ac":[]}],"whb":1,"own":1},
 {"id":"WB_12","set":"wb","n":"The wheel, third quarter","c":0,"e":["C","C","C","C"],"C":[{"e":[0,1,2,3]}],"R":[],"V":[],"F":[],"whb":1,"own":1},
 {"id":"WB_22","set":"wb","n":"The wheel, fourth quarter","c":0,"e":["C","C","C","C"],"C":[{"e":[0,1,2,3]}],"R":[],"V":[],"F":[],"whb":1,"own":1},
-{"id":"WB_32","set":"wb","n":"Wheel meadow, a road from the east","c":0,"e":["C","R","C","C"],"C":[{"e":[0,2,3]}],"R":[{"e":[1]}],"V":[],"F":[{"h":[2],"ac":[]},{"h":[3],"ac":[]}],"whb":1,"own":1},
-{"id":"WB_03","set":"wb","n":"Wheel meadow, a town in the southwest","c":0,"e":["C","C","C","F"],"C":[{"e":[0,1]},{"e":[2]}],"R":[],"V":[],"F":[{"h":[6,7],"ac":[1]}],"whb":1,"own":1},
+{"id":"WB_32","set":"wb","n":"Wheel meadow, a town in the east","c":0,"e":["C","C","C","C"],"C":[{"e":[0,2,3]},{"e":[1]}],"R":[],"V":[],"F":[{"h":[],"ac":[1]}],"whb":1,"own":1},
+{"id":"WB_03","set":"wb","n":"Wheel meadow, a corner town in the southwest","c":0,"e":["C","C","C","C"],"C":[{"e":[0,1]},{"e":[2,3]}],"R":[],"V":[],"F":[{"h":[],"ac":[1]}],"whb":1,"own":1},
 {"id":"WB_13","set":"wb","n":"Wheel meadow, south","c":0,"e":["C","C","F","C"],"C":[{"e":[0,1,3]}],"R":[],"V":[],"F":[{"h":[4,5],"ac":[]}],"whb":1,"own":1},
-{"id":"WB_23","set":"wb","n":"Wheel meadow, a road from the south","c":0,"e":["C","C","R","C"],"C":[{"e":[0,1,3]}],"R":[{"e":[2]}],"V":[],"F":[{"h":[4],"ac":[]},{"h":[5],"ac":[]}],"whb":1,"own":1},
-{"id":"WB_33","set":"wb","n":"Wheel meadow, southeast","c":0,"e":["C","F","F","C"],"C":[{"e":[0,3]}],"R":[],"V":[],"F":[{"h":[2,3,4,5],"ac":[]}],"whb":1,"own":1},
+{"id":"WB_23","set":"wb","n":"Wheel meadow, south","c":0,"e":["C","C","F","C"],"C":[{"e":[0,1,3]}],"R":[],"V":[],"F":[{"h":[4,5],"ac":[]}],"whb":1,"own":1},
+{"id":"WB_33","set":"wb","n":"Wheel meadow, a road from the south","c":0,"e":["C","F","R","C"],"C":[{"e":[0,3]}],"R":[{"e":[2]}],"V":[],"F":[{"h":[2,3,4],"ac":[]},{"h":[5],"ac":[]}],"whb":1,"own":1},
 {"id":"WF_Cc","set":"wf","n":"Corner town, wheel mark 1","c":2,"e":["C","C","F","F"],"C":[{"e":[0,1]}],"R":[],"V":[],"F":[{"h":[4,5,6,7],"ac":[0]}],"whl":1},
-{"id":"WF_Rr1","set":"wf","n":"Bend in the road, wheel mark 1","c":2,"e":["F","F","R","R"],"C":[],"R":[{"e":[2,3]}],"V":[],"F":[{"h":[0,1,2,3,4,7],"ac":[]},{"h":[5,6],"ac":[]}],"whl":1},
-{"id":"WF_Rr2","set":"wf","n":"Bend in the road, wheel mark 2","c":3,"e":["F","F","R","R"],"C":[],"R":[{"e":[2,3]}],"V":[],"F":[{"h":[0,1,2,3,4,7],"ac":[]},{"h":[5,6],"ac":[]}],"whl":2},
-{"id":"WF_Rr3","set":"wf","n":"Bend in the road, wheel mark 3","c":2,"e":["F","F","R","R"],"C":[],"R":[{"e":[2,3]}],"V":[],"F":[{"h":[0,1,2,3,4,7],"ac":[]},{"h":[5,6],"ac":[]}],"whl":3},
+{"id":"WF_Rr1","set":"wf","n":"Bend in the road, wheel mark 1","c":4,"e":["F","F","R","R"],"C":[],"R":[{"e":[2,3]}],"V":[],"F":[{"h":[0,1,2,3,4,7],"ac":[]},{"h":[5,6],"ac":[]}],"whl":1},
+{"id":"WF_Rr2","set":"wf","n":"Bend in the road, wheel mark 2","c":2,"e":["F","F","R","R"],"C":[],"R":[{"e":[2,3]}],"V":[],"F":[{"h":[0,1,2,3,4,7],"ac":[]},{"h":[5,6],"ac":[]}],"whl":2},
+{"id":"WF_Rr3","set":"wf","n":"Bend in the road, wheel mark 3","c":1,"e":["F","F","R","R"],"C":[],"R":[{"e":[2,3]}],"V":[],"F":[{"h":[0,1,2,3,4,7],"ac":[]},{"h":[5,6],"ac":[]}],"whl":3},
 {"id":"WF_RFr1","set":"wf","n":"Straight road, wheel mark 1","c":3,"e":["F","R","F","R"],"C":[],"R":[{"e":[1,3]}],"V":[],"F":[{"h":[0,1,2,7],"ac":[]},{"h":[3,4,5,6],"ac":[]}],"whl":1},
-{"id":"WF_RFr2","set":"wf","n":"Straight road, wheel mark 2","c":2,"e":["F","R","F","R"],"C":[],"R":[{"e":[1,3]}],"V":[],"F":[{"h":[0,1,2,7],"ac":[]},{"h":[3,4,5,6],"ac":[]}],"whl":2},
-{"id":"WF_RFr3","set":"wf","n":"Straight road, wheel mark 3","c":3,"e":["F","R","F","R"],"C":[],"R":[{"e":[1,3]}],"V":[],"F":[{"h":[0,1,2,7],"ac":[]},{"h":[3,4,5,6],"ac":[]}],"whl":3},
+{"id":"WF_RFr2","set":"wf","n":"Straight road, wheel mark 2","c":3,"e":["F","R","F","R"],"C":[],"R":[{"e":[1,3]}],"V":[],"F":[{"h":[0,1,2,7],"ac":[]},{"h":[3,4,5,6],"ac":[]}],"whl":2},
+{"id":"WF_RFr3","set":"wf","n":"Straight road, wheel mark 3","c":2,"e":["F","R","F","R"],"C":[],"R":[{"e":[1,3]}],"V":[],"F":[{"h":[0,1,2,7],"ac":[]},{"h":[3,4,5,6],"ac":[]}],"whl":3},
 {"id":"WF_RRRR","set":"wf","n":"Four roads meet, wheel mark 1","c":1,"e":["R","R","R","R"],"C":[],"R":[{"e":[0]},{"e":[1]},{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[0,7],"ac":[]},{"h":[1,2],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}],"whl":1},
 {"id":"WF_RrRr","set":"wf","n":"Two bends, wheel mark 1","c":1,"e":["R","R","R","R"],"C":[],"R":[{"e":[0,3]},{"e":[1,2]}],"V":[],"F":[{"h":[0,7],"ac":[]},{"h":[1,2,5,6],"ac":[]},{"h":[3,4],"ac":[]}],"whl":1},
 {"id":"SL_C4","set":"sl","n":"Town all round, a fair inside","c":1,"e":["C","C","C","C"],"C":[{"e":[0,1,2,3]}],"R":[],"V":[],"F":[],"fair":1},
@@ -5197,7 +5199,7 @@ TT.push({"id":"WY_t03","set":"wy","n":"Two towns (banner)","c":1,"e":["C","C","F
 {"id":"SL_RrR","set":"sl","n":"A bend in the northeast, a road to the fair","c":1,"e":["R","R","F","R"],"C":[],"R":[{"e":[0,1]},{"e":[3]}],"V":[],"F":[{"h":[0,3,4,5,6,7],"ac":[]},{"h":[1,2],"ac":[]}],"fair":1},
 {"id":"DA_C4","set":"da","n":"Town all round, a festival hall","c":1,"e":["C","C","C","C"],"C":[{"e":[0,1,2,3]}],"R":[],"V":[],"F":[],"hall":1},
 {"id":"DA_RRRR","set":"da","n":"Round church, four roads end at it","c":1,"e":["R","R","R","R"],"C":[],"R":[{"e":[0]},{"e":[1]},{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[0,7],"ac":[]},{"h":[1,2],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}],"mon":1,"lily":1},
-{"id":"DA_RR","set":"da","n":"Church with golden domes, two roads end at it","c":1,"e":["F","R","R","F"],"C":[],"R":[{"e":[1]},{"e":[2]}],"V":[],"F":[{"h":[3,4],"ac":[]},{"h":[5,6,7,0,1,2],"ac":[]}],"mon":1,"lily":1},
+{"id":"DA_RR","set":"da","n":"Church with golden domes at a bending road","c":1,"e":["F","R","R","F"],"C":[],"R":[{"e":[1,2]}],"V":[],"F":[{"h":[3,4],"ac":[]},{"h":[5,6,7,0,1,2],"ac":[]}],"mon":1,"lily":1},
 {"id":"BE_t01","set":"be","n":"Town edge under a bending road, betting tent","c":1,"e":["R","R","C","F"],"C":[{"e":[2]}],"R":[{"e":[0,1]}],"V":[],"F":[{"h":[1,2],"ac":[]},{"h":[3,6,7,0],"ac":[0]}],"bet":1},
 {"id":"BE_t02","set":"be","n":"Corner town, a road that ends here, betting tent","c":1,"e":["R","C","C","F"],"C":[{"e":[1,2]}],"R":[{"e":[0]}],"V":[],"F":[{"h":[1],"ac":[0]},{"h":[6,7,0],"ac":[0]}],"bet":1},
 {"id":"BE_t03","set":"be","n":"Corner town, a bending road, betting tent","c":1,"e":["C","R","R","C"],"C":[{"e":[0,3]}],"R":[{"e":[1,2]}],"V":[],"F":[{"h":[3,4],"ac":[]},{"h":[2,5],"ac":[0]}],"bet":1},
@@ -5217,14 +5219,14 @@ TT.push({"id":"WY_t03","set":"wy","n":"Two towns (banner)","c":1,"e":["C","C","F
 {"id":"R3_t07","set":"r3","n":"A priory where four roads end","c":1,"e":["R","R","R","R"],"C":[],"R":[{"e":[0]},{"e":[1]},{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[0,7],"ac":[]},{"h":[1,2],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}],"mon":1},
 {"id":"R3_t08","set":"r3","n":"Town band with a gate road","c":1,"e":["C","F","C","R"],"C":[{"e":[0,2]}],"R":[{"e":[3]}],"V":[],"F":[{"h":[2,3],"ac":[0]},{"h":[6],"ac":[0]},{"h":[7],"ac":[0]}]},
 {"id":"R3_t09","set":"r3","n":"Town edge, a gate road and a bend","c":1,"e":["C","R","R","R"],"C":[{"e":[0]}],"R":[{"e":[1]},{"e":[2,3]}],"V":[],"F":[{"h":[2],"ac":[0]},{"h":[3,4,7],"ac":[0]},{"h":[5,6],"ac":[]}]},
-{"id":"FM_00","set":"fm","n":"The market city, northwest corner","c":0,"e":["F","C","C","F"],"C":[{"e":[1,2]}],"R":[],"V":[],"F":[{"h":[6,7,0,1],"ac":[0]}],"cap":1,"own":1},
-{"id":"FM_10","set":"fm","n":"The market city, north gate","c":0,"e":["R","C","C","C"],"C":[{"e":[1,2,3]}],"R":[{"e":[0]}],"V":[],"F":[{"h":[0],"ac":[0]},{"h":[1],"ac":[0]}],"cap":1,"own":1},
-{"id":"FM_20","set":"fm","n":"The market city, north wall","c":0,"e":["F","C","C","C"],"C":[{"e":[1,2,3]}],"R":[],"V":[],"F":[{"h":[0,1],"ac":[0]}],"cap":1,"own":1},
-{"id":"FM_30","set":"fm","n":"The market city, east gate","c":0,"e":["F","R","C","C"],"C":[{"e":[2,3]}],"R":[{"e":[1]}],"V":[],"F":[{"h":[0,1,2],"ac":[0]},{"h":[3],"ac":[0]}],"cap":1,"own":1},
-{"id":"FM_01","set":"fm","n":"The market city, west gate","c":0,"e":["C","C","F","R"],"C":[{"e":[0,1]}],"R":[{"e":[3]}],"V":[],"F":[{"h":[4,5,6],"ac":[0]},{"h":[7],"ac":[0]}],"cap":1,"own":1},
-{"id":"FM_11","set":"fm","n":"The market city, south wall","c":0,"e":["C","C","F","C"],"C":[{"e":[0,1,3]}],"R":[],"V":[],"F":[{"h":[4,5],"ac":[0]}],"cap":1,"own":1},
-{"id":"FM_21","set":"fm","n":"The market city, south gate","c":0,"e":["C","C","R","C"],"C":[{"e":[0,1,3]}],"R":[{"e":[2]}],"V":[],"F":[{"h":[4],"ac":[0]},{"h":[5],"ac":[0]}],"cap":1,"own":1},
-{"id":"FM_31","set":"fm","n":"The market city, southeast corner","c":0,"e":["C","F","F","C"],"C":[{"e":[0,3]}],"R":[],"V":[],"F":[{"h":[2,3,4,5],"ac":[0]}],"cap":1,"own":1},
+{"id":"FM_wd","set":"fm","n":"The market city, the wagon makers","c":0,"e":["C","C","F","R"],"C":[{"e":[0,1]}],"R":[{"e":[3]}],"V":[],"F":[{"h":[4,5,6],"ac":[0]},{"h":[7],"ac":[0]}],"cap":1,"own":1},
+{"id":"FM_wa","set":"fm","n":"A road to the wagon makers","c":0,"e":["C","R","F","R"],"C":[{"e":[0]}],"R":[{"e":[1,3]}],"V":[],"F":[{"h":[3,4,5,6],"ac":[]},{"h":[2,7],"ac":[0]}],"own":1},
+{"id":"FM_md","set":"fm","n":"The market city, the mint","c":0,"e":["C","C","F","R"],"C":[{"e":[0,1]}],"R":[{"e":[3]}],"V":[],"F":[{"h":[4,5,6],"ac":[0]},{"h":[7],"ac":[0]}],"cap":1,"own":1},
+{"id":"FM_ma","set":"fm","n":"A road to the mint","c":0,"e":["F","R","F","R"],"C":[],"R":[{"e":[1,3]}],"V":[],"F":[{"h":[3,4,5,6],"ac":[]},{"h":[0,1,2,7],"ac":[]}],"own":1},
+{"id":"FM_bd","set":"fm","n":"The market city, the book binders","c":0,"e":["C","C","F","R"],"C":[{"e":[0,1]}],"R":[{"e":[3]}],"V":[],"F":[{"h":[4,5,6],"ac":[0]},{"h":[7],"ac":[0]}],"cap":1,"own":1},
+{"id":"FM_ba","set":"fm","n":"A road to the book binders","c":0,"e":["C","R","F","R"],"C":[{"e":[0]}],"R":[{"e":[1,3]}],"V":[],"F":[{"h":[3,4,5,6],"ac":[]},{"h":[2,7],"ac":[0]}],"own":1},
+{"id":"FM_td","set":"fm","n":"The market city, the tanners","c":0,"e":["C","C","F","R"],"C":[{"e":[0,1]}],"R":[{"e":[3]}],"V":[],"F":[{"h":[4,5,6],"ac":[0]},{"h":[7],"ac":[0]}],"cap":1,"own":1},
+{"id":"FM_ta","set":"fm","n":"A road to the tanners","c":0,"e":["F","R","F","R"],"C":[],"R":[{"e":[1,3]}],"V":[],"F":[{"h":[3,4,5,6],"ac":[]},{"h":[0,1,2,7],"ac":[]}],"own":1},
 {"id":"SP_t07","set":"sp","n":"A straight road, bazaar, tavern","c":1,"e":["R","F","R","F"],"C":[],"R":[{"e":[0,2],"inn":1}],"V":[],"F":[{"h":[0,5,6,7],"ac":[]},{"h":[1,2,3,4],"ac":[]}],"baz":1},
 {"id":"HI_t02","set":"hi","n":"Town edge, a bending road, hill","c":1,"e":["C","F","R","R"],"C":[{"e":[0]}],"R":[{"e":[2,3]}],"V":[],"F":[{"h":[2,3,4,7],"ac":[0]},{"h":[5,6],"ac":[]}],"hill":1},
 {"id":"CI_t15","set":"ci","n":"Two roads, acrobats","c":1,"e":["R","F","R","F"],"C":[],"R":[{"e":[0]},{"e":[2]}],"V":[],"F":[{"h":[1,2,3,4],"ac":[]},{"h":[0,5,6,7],"ac":[]}],"acr":1},
@@ -5396,6 +5398,83 @@ const MAPS=[MAPA,MAPB,MAPC,MAPD,MAPE,MAPF,MAPG,MAPH,MAPI,MAPJ];   // ex.map: 1 t
 const MKV=[1,1,1,1,1,1,2,2,2,2];
 // a tile lying face down (the game together against the fog, levels 5 and 6): it only counts round a graveyard
 const COT=[{"id":"CO_X","set":"cox","n":"Face-down tile","c":0,"e":["X","X","X","X"],"C":[],"R":[],"V":[],"F":[],"back":1}];
+// the big map: sheet seven (west) and sheet six (east) side by side. The half squares on both edges make one more column of twelve squares; four start villages, 30 outlined squares, 30 villages
+const MAPU=(()=>{const mv=q=>q.map(l=>[l[0],l[1]+18,...l.slice(2)]),sh=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>{const [x,y]=k.split(',').map(Number);return [(x+18)+','+y,v]}));
+  return {mk:'peek',nm:'Coast to Coast',st:4,both:1,out:{...MAPG.out,...sh(MAPF.out)},grid:MAPG.grid.map((r,y)=>r.padEnd(17,'.')+'o'+MAPF.grid[y]),town:MAPG.town.concat(mv(MAPF.town)),link:MAPG.link.concat(mv(MAPF.link)),ferry:[]}})();MAPS.push(MAPU);
+// small promo boxes: fa ten yearly fair tiles, px the arcade, cz the sixth shrine, tl the toll houses; WL: the 53 tiles without a mark of the wheel box, which take the place of the base tiles. engine.js puts them behind all other tiles, so no saved tile number moves.
+// yr: the year of a fair tile; arc: the arcade; trv: the sides whose road passes a group of travellers
+const PRT=[
+{"id":"FA_14","set":"fa","n":"Town on three sides, a road to the hall","c":1,"e":["C","C","R","C"],"C":[{"e":[0,1,3]}],"R":[{"e":[2]}],"V":[],"F":[{"h":[4],"ac":[0]},{"h":[5],"ac":[0]}],"yr":14},
+{"id":"FA_15","set":"fa","n":"Four roads end at the tables","c":1,"e":["R","R","R","R"],"C":[],"R":[{"e":[0]},{"e":[1]},{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[0,7],"ac":[]},{"h":[1,2],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}],"yr":15},
+{"id":"FA_16","set":"fa","n":"Town all round, a duel","c":1,"e":["C","C","C","C"],"C":[{"e":[0,1,2,3]}],"R":[],"V":[],"F":[],"yr":16},
+{"id":"FA_17","set":"fa","n":"Town edge, the carts arrive","c":1,"e":["C","F","F","F"],"C":[{"e":[0]}],"R":[],"V":[],"F":[{"h":[2,3,4,5,6,7],"ac":[0]}],"yr":17},
+{"id":"FA_18","set":"fa","n":"A road with four arms round a statue","c":1,"e":["R","R","R","R"],"C":[],"R":[{"e":[0,1,2,3]}],"V":[],"F":[{"h":[0,7],"ac":[]},{"h":[1,2],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}],"yr":18},
+{"id":"FA_19","set":"fa","n":"Town on three sides, a crowded bridge","c":1,"e":["C","C","F","C"],"C":[{"e":[0,1,3]}],"R":[],"V":[],"F":[{"h":[4,5],"ac":[0]}],"yr":19},
+{"id":"FA_20","set":"fa","n":"The town crosses the road","c":1,"e":["C","R","R","R"],"C":[{"e":[0]}],"R":[{"e":[1,3]},{"e":[2]}],"V":[],"F":[{"h":[2],"ac":[0]},{"h":[3,4],"ac":[0]},{"h":[5,6],"ac":[0]},{"h":[7],"ac":[0]}],"yr":20},
+{"id":"FA_21","set":"fa","n":"Town on three sides, a hall of flags","c":1,"e":["C","C","R","C"],"C":[{"e":[0,1,3]}],"R":[{"e":[2]}],"V":[],"F":[{"h":[4],"ac":[0]},{"h":[5],"ac":[0]}],"yr":21},
+{"id":"FA_22","set":"fa","n":"A tavern by the lake","c":1,"e":["F","F","R","R"],"C":[],"R":[{"e":[2,3],"inn":1}],"V":[],"F":[{"h":[0,1,2,3,4,7],"ac":[]},{"h":[5,6],"ac":[]}],"yr":22},
+{"id":"FA_23","set":"fa","n":"Corner town, a road past a farm","c":1,"e":["C","F","R","C"],"C":[{"e":[0,3]}],"R":[{"e":[2]}],"V":[],"F":[{"h":[2,3,4],"ac":[0]},{"h":[5],"ac":[0]}],"yr":23},
+{"id":"PX_C4","set":"px","n":"Town all round, the arcade","c":1,"e":["C","C","C","C"],"C":[{"e":[0,1,2,3],"p":1}],"R":[],"V":[],"F":[],"arc":1},
+{"id":"CZ_SRCR","set":"cz","n":"Shrine between two roads and a town","c":1,"e":["C","R","F","R"],"C":[{"e":[0]}],"R":[{"e":[1]},{"e":[3]}],"V":[],"F":[{"h":[2,7],"ac":[0]},{"h":[3,4,5,6],"ac":[]}],"mon":1,"shr":1},
+{"id":"TL_t01","set":"tl","n":"A road past a town, travellers","c":1,"e":["R","F","R","C"],"C":[{"e":[3]}],"R":[{"e":[0,2]}],"V":[],"F":[{"h":[0,5],"ac":[0]},{"h":[1,2,3,4],"ac":[]}],"trv":[0,2]},
+{"id":"TL_t02","set":"tl","n":"Two towns, two roads, travellers","c":1,"e":["C","C","R","R"],"C":[{"e":[0]},{"e":[1]}],"R":[{"e":[3]},{"e":[2]}],"V":[],"F":[{"h":[7],"ac":[0]},{"h":[5,6],"ac":[0,1]},{"h":[4],"ac":[1]}],"trv":[2]},
+{"id":"TL_t03","set":"tl","n":"A bending road, travellers","c":1,"e":["F","F","R","R"],"C":[],"R":[{"e":[2,3]}],"V":[],"F":[{"h":[0,1,2,3,4,7],"ac":[]},{"h":[5,6],"ac":[]}],"trv":[2,3]},
+{"id":"TL_t04","set":"tl","n":"A straight road, travellers","c":1,"e":["R","F","R","F"],"C":[],"R":[{"e":[0,2]}],"V":[],"F":[{"h":[1,2,3,4],"ac":[]},{"h":[0,5,6,7],"ac":[]}],"trv":[0,2]},
+{"id":"TL_t05","set":"tl","n":"A road to a town, travellers","c":1,"e":["C","F","R","F"],"C":[{"e":[0]}],"R":[{"e":[2]}],"V":[],"F":[{"h":[2,3,4],"ac":[0]},{"h":[5,6,7],"ac":[0]}],"trv":[2]},
+{"id":"TL_t06","set":"tl","n":"Corner town, a bending road, travellers","c":1,"e":["C","R","R","C"],"C":[{"e":[0,3]}],"R":[{"e":[1,2]}],"V":[],"F":[{"h":[2,5],"ac":[0]},{"h":[3,4],"ac":[]}],"trv":[1,2]},
+{"id":"TL_t07","set":"tl","n":"A village at three roads, travellers","c":1,"e":["F","R","R","R"],"C":[],"R":[{"e":[1]},{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[0,1,2,7],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}],"trv":[1]},
+{"id":"TL_t08","set":"tl","n":"A village at two roads, travellers","c":1,"e":["F","R","F","R"],"C":[],"R":[{"e":[1]},{"e":[3]}],"V":[],"F":[{"h":[0,1,2,7],"ac":[]},{"h":[3,4,5,6],"ac":[]}],"trv":[1]},
+{"id":"TL_t09","set":"tl","n":"A village at three roads","c":1,"e":["F","R","R","R"],"C":[],"R":[{"e":[1]},{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[0,1,2,7],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}]},
+{"id":"TL_t10","set":"tl","n":"A village at two roads on a corner","c":1,"e":["F","F","R","R"],"C":[],"R":[{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[0,1,2,3,4,7],"ac":[]},{"h":[5,6],"ac":[]}]},
+{"id":"WL_t10","set":"wf","n":"Two towns","c":2,"e":["F","C","F","C"],"C":[{"e":[1]},{"e":[3]}],"R":[],"V":[],"F":[{"h":[0,1,4,5],"ac":[0,1]}]},
+{"id":"WL_t11","set":"wf","n":"A road passes","c":1,"e":["F","R","R","F"],"C":[],"R":[{"e":[1,2]}],"V":[],"F":[{"h":[0,1,2,5,6,7],"ac":[]},{"h":[3,4],"ac":[]}]},
+{"id":"WL_t12","set":"wf","n":"Town edge, a road ends","c":1,"e":["C","R","F","F"],"C":[{"e":[0]}],"R":[{"e":[1]}],"V":[],"F":[{"h":[3,4,5,6,7],"ac":[0]},{"h":[2],"ac":[0]}]},
+{"id":"WL_t13","set":"wf","n":"Town on two sides, a banner","c":2,"e":["C","F","F","C"],"C":[{"e":[0,3],"p":1}],"R":[],"V":[],"F":[{"h":[2,3,4,5],"ac":[0]}]},
+{"id":"WL_t14","set":"wf","n":"Town edge, a road passes","c":2,"e":["R","C","R","F"],"C":[{"e":[1]}],"R":[{"e":[0,2]}],"V":[],"F":[{"h":[1,4],"ac":[0]},{"h":[0,5,6,7],"ac":[]}]},
+{"id":"WL_t15","set":"wf","n":"Town edge, a road passes, one ends","c":1,"e":["C","R","R","R"],"C":[{"e":[0]}],"R":[{"e":[1,2]},{"e":[3]}],"V":[],"F":[{"h":[2,5,6],"ac":[0]},{"h":[3,4],"ac":[]},{"h":[7],"ac":[0]}]},
+{"id":"WL_t16","set":"wf","n":"Town on three sides","c":2,"e":["C","C","F","C"],"C":[{"e":[0,1,3]}],"R":[],"V":[],"F":[{"h":[4,5],"ac":[0]}]},
+{"id":"WL_t17","set":"wf","n":"Town on three sides, a banner","c":1,"e":["C","C","F","C"],"C":[{"e":[0,1,3],"p":1}],"R":[],"V":[],"F":[{"h":[4,5],"ac":[0]}]},
+{"id":"WL_t18","set":"wf","n":"Three roads end","c":4,"e":["F","R","R","R"],"C":[],"R":[{"e":[1]},{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[0,1,2,7],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}]},
+{"id":"WL_t19","set":"wf","n":"Town on two sides, a road passes, a banner","c":2,"e":["C","R","R","C"],"C":[{"e":[0,3],"p":1}],"R":[{"e":[1,2]}],"V":[],"F":[{"h":[2,5],"ac":[0]},{"h":[3,4],"ac":[]}]},
+{"id":"WL_t20","set":"wf","n":"Town edge","c":4,"e":["C","F","F","F"],"C":[{"e":[0]}],"R":[],"V":[],"F":[{"h":[2,3,4,5,6,7],"ac":[0]}]},
+{"id":"WL_t21","set":"wf","n":"Town edge, three roads end","c":2,"e":["R","C","R","R"],"C":[{"e":[1]}],"R":[{"e":[0]},{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[0,7],"ac":[]},{"h":[1,4],"ac":[0]},{"h":[5,6],"ac":[]}]},
+{"id":"WL_t22","set":"wf","n":"Town on two sides, a road passes","c":2,"e":["C","R","R","C"],"C":[{"e":[0,3]}],"R":[{"e":[1,2]}],"V":[],"F":[{"h":[2,5],"ac":[0]},{"h":[3,4],"ac":[]}]},
+{"id":"WL_t23","set":"wf","n":"Wheel priory, two roads end","c":1,"e":["F","R","F","R"],"C":[],"R":[{"e":[1]},{"e":[3]}],"V":[],"F":[{"h":[0,1,2,7],"ac":[]},{"h":[3,4,5,6],"ac":[]}],"mon":1},
+{"id":"WL_t24","set":"wf","n":"Two towns","c":2,"e":["F","C","C","F"],"C":[{"e":[1]},{"e":[2]}],"R":[],"V":[],"F":[{"h":[0,1,6,7],"ac":[0,1]}]},
+{"id":"WL_t25","set":"wf","n":"Town on three sides, a road ends, a banner","c":2,"e":["C","C","R","C"],"C":[{"e":[0,1,3],"p":1}],"R":[{"e":[2]}],"V":[],"F":[{"h":[4],"ac":[0]},{"h":[5],"ac":[0]}]},
+{"id":"WL_t26","set":"wf","n":"Town edge, a road passes","c":2,"e":["R","C","F","R"],"C":[{"e":[1]}],"R":[{"e":[0,3]}],"V":[],"F":[{"h":[1,4,5,6],"ac":[0]},{"h":[0,7],"ac":[]}]},
+{"id":"WL_t27","set":"wf","n":"Town edge, a road passes","c":2,"e":["C","R","F","R"],"C":[{"e":[0]}],"R":[{"e":[1,3]}],"V":[],"F":[{"h":[2,7],"ac":[0]},{"h":[3,4,5,6],"ac":[]}]},
+{"id":"WL_t28","set":"wf","n":"Town edge, a road ends","c":1,"e":["R","F","C","F"],"C":[{"e":[2]}],"R":[{"e":[0]}],"V":[],"F":[{"h":[0,6,7],"ac":[0]},{"h":[1,2,3],"ac":[0]}]},
+{"id":"WL_t29","set":"wf","n":"Wheel priory","c":4,"e":["F","F","F","F"],"C":[],"R":[],"V":[],"F":[{"h":[0,1,2,3,4,5,6,7],"ac":[]}],"mon":1},
+{"id":"WL_t30","set":"wf","n":"Town on three sides, a road ends","c":1,"e":["C","C","R","C"],"C":[{"e":[0,1,3]}],"R":[{"e":[2]}],"V":[],"F":[{"h":[4],"ac":[0]},{"h":[5],"ac":[0]}]},
+{"id":"WL_t31","set":"wf","n":"Town on two sides, a banner","c":2,"e":["F","C","F","C"],"C":[{"e":[1,3],"p":1}],"R":[],"V":[],"F":[{"h":[0,1],"ac":[0]},{"h":[4,5],"ac":[0]}]},
+{"id":"WL_t32","set":"wf","n":"Wheel priory, a road ends","c":2,"e":["F","F","R","F"],"C":[],"R":[{"e":[2]}],"V":[],"F":[{"h":[0,1,2,3,4,5,6,7],"ac":[]}],"mon":1},
+{"id":"WL_t33","set":"wf","n":"Town edge, a road passes","c":2,"e":["C","R","R","F"],"C":[{"e":[0]}],"R":[{"e":[1,2]}],"V":[],"F":[{"h":[2,5,6,7],"ac":[0]},{"h":[3,4],"ac":[]}]},
+{"id":"WL_t34","set":"wf","n":"Town on two sides, a road ends","c":1,"e":["F","C","C","R"],"C":[{"e":[1,2]}],"R":[{"e":[3]}],"V":[],"F":[{"h":[0,1,7],"ac":[0]},{"h":[6],"ac":[0]}]},
+{"id":"WL_t35","set":"wf","n":"Town on two sides","c":1,"e":["F","C","F","C"],"C":[{"e":[1,3]}],"R":[],"V":[],"F":[{"h":[0,1],"ac":[0]},{"h":[4,5],"ac":[0]}]},
+{"id":"WL_t36","set":"wf","n":"Three towns","c":1,"e":["C","C","F","C"],"C":[{"e":[0]},{"e":[1]},{"e":[3]}],"R":[],"V":[],"F":[{"h":[4,5],"ac":[0,1,2]}]},
+{"id":"WL_t37","set":"wf","n":"Town edge, a road ends","c":1,"e":["R","C","F","F"],"C":[{"e":[1]}],"R":[{"e":[0]}],"V":[],"F":[{"h":[0,4,5,6,7],"ac":[0]},{"h":[1],"ac":[0]}]},
+{"id":"WL_t38","set":"wf","n":"Town all round, a banner","c":1,"e":["C","C","C","C"],"C":[{"e":[0,1,2,3],"p":1}],"R":[],"V":[],"F":[]},
+{"id":"WL_t39","set":"wf","n":"Town on two sides, a road ends","c":1,"e":["R","C","C","F"],"C":[{"e":[1,2]}],"R":[{"e":[0]}],"V":[],"F":[{"h":[0,6,7],"ac":[0]},{"h":[1],"ac":[0]}]}];
+// small pictures printed on the tiles (switches tl and fm only): f a farm building, r a road rogue, g a herb garden; the digits are the road sides it stands at, behind the point one half edge of the field round it.
+// The copies of a tile differ: one entry for each copy, parted by |.
+const ILLS={BA_L:'f|f||',BA_LR:'|r2',BA_RCr_start:'f13.3',BA_RCr:'f13.3||',BA_CcG:'g',
+BA_CcpG:'g',BA_CcRr:'||r12',BA_CcRrp:'f12.3|f12.3',BA_CccG:'g',BA_CRr:'r12|f12.3|f12.3',
+BA_RrC:'f23.5|f23.5|r23',BA_C:'|||f',BA_CG:'g',BA_CFCG:'g',BA_CCG:'g',
+BA_Rr:'f23.0|f23.0|f23.0||||r23|r23',BA_RrG:'g23',BA_RFr:'f13.7|f13.7||||r13|r13',BA_RFrG:'g13',RI_1_IFI:'f.7|',
+RI_1_RrII:'r01',RI_1_II:'f.7',RI_1_IIG:'g',IC_CCCCG:'g',IC_CFR:'r2',
+IC_CcR:'f1.3',IC_RRR_i:'f23.5',IC_RFr_iG:'g13',IC_Rr_i:'r23',IC_RrRr:'f0123.1',
+TB_CcRR_wG:'g12',TB_CcR_cG:'g1',TB_CR:'f1.3',TB_RCc_g:'r2',TB_RRC:'f3.2',
+TB_RRrr:'r0123',KR_CRRr:'f123.2',WY_Rr_w:'r23|r23',WY_RRR_g:'f3.0',WY_RrRr_g:'r0123',
+TW_RrC:'r23',TW_CRr:'r13',TW_RrRr:'f0123.1',AB_CR:'f3.2',AB_CRr:'r23',
+AB_RRR:'f123.7',SH_F:'f',SH_R:'r2',SP_F_b:'f',SP_RFR_b:'r2',
+FL_R6:'f02.1',GO_RrRr:'f0123.1',GO_RRx:'r0123',MG_CRRr:'f123.3',RB_Rr:'|r23',
+C2_CR_f:'f2',HI_RxR_h:'r2',HI_CcSp_v:'f',HI_t06:'f',CI_t04:'r2',
+CI_t13:'f23.5',CI_R:'f2',CI_RR:'g2',CI_RRR:'f1.0',CI_aF:'g',
+CI_aRFR:'r1',CI_t15:'f0.1',TR_t03:'r2',TR_t04:'f0.1',RI_t08:'g2',
+RI_t09:'f02.0',RI_t10:'f23.0',RI_t12:'f0123.1',SI_t01:'f12.3',SI_t07:'r02',
+SI_t08:'g0123',SI_t09:'f13.3',SI_t11:'f23.5',FA_23:'f2.2',FM_wa:'f13.4',
+FM_ma:'f13.4'};
 
 </script>
 <script>
@@ -5464,7 +5543,9 @@ function halfSVG(t){const d=TT[t],g=buildGeo(t),id='hfc'+(halfSVG.n=(halfSVG.n||
   d.C.forEach((c,i)=>{if(c.p){const [x,y]=g.spots[i];s+=`<g transform="rotate(${-90*TXR} ${x+17} ${y-11})"><path d="M${x+11} ${y-17}h13v9l-6.5 5l-6.5-5z" fill="#23509f" stroke="#ffd76a" stroke-width="1.8"/><path d="M${x+17.5} ${y-15}v8M${x+14} ${y-12}h7" stroke="#ffd76a" stroke-width="1.7"/></g>`}});
   for(const M of g.marks)s+=`<g transform="rotate(${-90*TXR} ${M.x} ${M.y})">${markSVG(M.k,M.x,M.y,M.v)}</g>`;
   return s+'</g><path d="M100 0L0 100" stroke="#4a3218" stroke-width="1.6"/>'}
+function Qd0(a,c,b){return quad(a,c,b,14)}
 const GEO_FIX={
+  TL_t02:{pts:{0:Qd0([0,50],[46,50],[42,20]),1:Qd0([50,100],[50,56],[80,46])}},TL_t07:{hub:true},TL_t08:{hub:true},TL_t09:{hub:true},TL_t10:{hub:true},
   IC_CRCR:{hub:true,hedges:[[[50,22],[50,78]]]},
   IC_Cx:{hedges:[[[64,18],[100,100]]]},
   TB_CcRRx_c:{hedges:[[[47,47],[100,100]]]},
@@ -5550,7 +5631,7 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];if(d.half||d.pair)ret
   const segs=tileSegs(t),fix=GEO_FIX[d.id]||{};
   const nC=d.C.length,nR=d.R.length,nF=d.F.length;const ctx={capD:nC>1?24:26,c3D:30,bandT:32,bandB:68,cornerC:45};if(fix.bandB)ctx.bandB=fix.bandB;if(fix.bandT)ctx.bandT=fix.bandT;
   const g={towns:[],roads:[],rivers:[],ponds:[],islets:[],hubs:[],ring:ringOf(d),fair:fairOf(d),hedges:(fix.hedges||[]).map(h=>h.map(p=>p.slice())),mon:null,inns:[],spots:[],deco:{}};
-  if(d.bet)g.bet={x:BET_AT[d.id][0],y:BET_AT[d.id][1]};if(d.hall)g.hall={x:50,y:50};
+  if(d.bet)g.bet={x:BET_AT[d.id][0],y:BET_AT[d.id][1]};if(d.hall||d.arc||d.yr&&d.C.length&&d.C[0].e.length>2)g.hall={x:50,y:50};
   d.C.forEach((c,i)=>{const cc=Object.assign({},ctx);if(fix.cornerC)cc.cornerC=fix.cornerC[i]!=null?fix.cornerC[i]:ctx.cornerC;
          if(fix.shape&&fix.shape[i]){g.towns.push({seg:i,poly:fix.shape[i].poly,walls:fix.shape[i].walls});return}
      if(fix.poly&&fix.poly[i]){const walls=fix.poly[i];g.towns.push({seg:i,poly:walls.flat(),walls});return}
@@ -5710,7 +5791,8 @@ function tileSVG(t,opt){opt=opt||{};if(TT[t].stub)return stubSVG(TT[t]);if(TT[t]
   if(d.set==='r2'&&d.spring)for(const [rx,ry] of [[50,35],[50,65]])s+=`<ellipse cx="${rx}" cy="${ry}" rx="4" ry="3" fill="#9c9486" stroke="#43200f" stroke-width=".9"/>`;// the spring lies between two rocks
   if(g.fog)s+=`<path d="${polyD(g.fog)}" fill="#cfd2cd" opacity=".93"/>`+fogWisps(t,g);
   if(g.fair&&g.fair.kind==='band')s+=groundSVG(g.fair);// the yellow band lies under the town walls
-  for(const T of (d.over!=null?g.towns.slice().reverse():g.towns)){s+=`<path d="${polyD(T.poly)}" fill="${d.C[T.seg].cat?TX('town-basilica','#ead7b5'):TX('town',PAL.town)}"/><path d="${polyD(T.poly)}" fill="#f3d9a6" opacity=".42"/>`;s+=townRoofs(t,g,d,T,T.seg);for(const w of T.walls)s+=`<path d="${lineD(w)}" stroke="${TX('wall',PAL.townEdge)}" stroke-width="${TEXSET.wall?5:3.2}" fill="none"/>`}
+  for(const T of (d.over!=null?g.towns.slice().reverse():g.towns)){if((d.whb||d.cap)&&!T.seg&&!opt.town)continue;   // the wheel, the capital or the market city lies here, drawn by itself
+    s+=`<path d="${polyD(T.poly)}" fill="${d.C[T.seg].cat?TX('town-basilica','#ead7b5'):TX('town',PAL.town)}"/><path d="${polyD(T.poly)}" fill="#f3d9a6" opacity=".42"/>`;s+=townRoofs(t,g,d,T,T.seg);for(const w of T.walls)s+=`<path d="${lineD(w)}" stroke="${TX('wall',PAL.townEdge)}" stroke-width="${TEXSET.wall?5:3.2}" fill="none"/>`}
   for(const h of g.hedges)s+=`<path d="${lineD(h)}" stroke="${TX('hedge',PAL.hedge)}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   if(g.ring)s+=ringSVG(g.ring);
   if(g.fair){if(g.fair.kind==='disc')s+=groundSVG(g.fair);s+=tentSVG(g.fair.x,g.fair.y)}
@@ -5727,7 +5809,7 @@ function tileSVG(t,opt){opt=opt||{};if(TT[t].stub)return stubSVG(TT[t]);if(TT[t]
   else if(g.mon&&(d.id==='DA_RRRR'||d.id==='DA_RR'))s+=churchSVG(g.mon,d.id);
   else if(g.mon&&g.abbey)s+=abbeySVG(g.mon.x,g.mon.y);
   else if(g.mon)s+=`<circle cx="${g.mon.x}" cy="${g.mon.y}" r="${g.mon.r*1.75}" fill="${TX('mon','#d8e3a8')}" stroke="#8d7a55" stroke-width="2.4"/>${roof(g.mon.x,g.mon.y,38,14,90,['#6f86a6','#4d6484'])}${roof(g.mon.x,g.mon.y-3,32,12,0,['#6f86a6','#4d6484'])}<rect x="${g.mon.x-7}" y="${g.mon.y-10}" width="14" height="14" fill="#f6ecd4" stroke="#43200f" stroke-width="1"/><path d="M${g.mon.x} ${g.mon.y-8}v10M${g.mon.x-4} ${g.mon.y-5}h8" stroke="#8e3a1c" stroke-width="2.4"/>`;
-  if(g.hall)s+=hallSVG();if(g.bet)s+=betSVG(g.bet.x,g.bet.y);if(d.lily||d.hall)s+=lilySVG(87,13);
+  if(d.hall)s+=hallSVG();if(d.arc)s+=arcadeSVG();if(g.bet)s+=betSVG(g.bet.x,g.bet.y);if(d.lily||d.hall)s+=lilySVG(87,13);
   for(const I of g.inns)s+=`<ellipse cx="${I.x}" cy="${I.y}" rx="7" ry="5" fill="${PAL.river}"/>${roof(I.x+6,I.y-6,12,8,0,ROOFS[2])}`;
   d.C.forEach((c,i)=>{const sp=g.spots[i];if(c.cat)s+=`<path d="M${sp[0]-6} ${sp[1]+6}V${sp[1]-3}L${sp[0]} ${sp[1]-11}L${sp[0]+6} ${sp[1]-3}V${sp[1]+6}Z" fill="#f4ecdc" stroke="#6b4b2a"/>`;
      if(c.p){const bn=`<path d="M${sp[0]+7} ${sp[1]-17}h13v9l-6.5 5l-6.5-5z" fill="#23509f" stroke="#ffd76a" stroke-width="1.8"/><path d="M${sp[0]+13.5} ${sp[1]-15}v8M${sp[0]+10} ${sp[1]-12}h7" stroke="#ffd76a" stroke-width="1.7"/>`;s+=bn;for(let q=1;q<c.p;q++)s+=`<g transform="translate(${-14*q} 0)">${bn}</g>`}
@@ -5737,9 +5819,38 @@ function tileSVG(t,opt){opt=opt||{};if(TT[t].stub)return stubSVG(TT[t]);if(TT[t]
   if(g.bridge)s+=bridgeSVG(g.bridge.a);
   if(d.id==='GO_RRx')s+=stoneBridge();
   if(['R2_CIRI','R2_RIrI'].includes(d.id))s+=bridgeSpan(36,64);// short bridge where the road crosses the river (drawn on top of it)
+  if(d.yr)s+=fairSVG(d);
+  if(d.trv)s+=pictSVG(t,'t',besideRoad(t,d.trv[0]));
+  if(opt.ill)for(const m of illMarks(opt.ill))if(m.k!=='g'||!d.gar)s+=pictSVG(t,m.k,m.s.length?besideRoad(t,m.s[0],m.h):inField(t,m.h));
   for(const M of g.marks)s+=`<g transform="rotate(${-90*TXR} ${M.x} ${M.y})">${markSVG(M.k,M.x,M.y,M.v)}</g>`;   // upright, however the tile is turned
   if(opt.spots)g.spots.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#000" stroke-width="1"/><text x="${p[0]}" y="${p[1]+2}" font-size="5" text-anchor="middle">${i}</text>`});
   return s}
+// ---------- small pictures beside the roads: travellers (t, toll houses) and what ILLS lists: farm building (f), road rogue (r), herb garden (g) ----------
+const PSPOT={};
+// a free place 12 to 19 units from the road that leaves side s, near that side; h: in the field of this half edge
+function besideRoad(t,s,h){const id=t+'|'+s+'|'+h;if(PSPOT[id])return PSPOT[id];const g=buildGeo(t),d=TT[t],R=g.roads[d.R.findIndex(r=>r.e.includes(s))],P=R?R.draw||R.pts:[MID[s],[50,50]],c=h==null?-1:g.fieldComp[tileSegs(t).filter(q=>q.ty==='F').findIndex(q=>q.h.includes(h))],N=GRID;let best=[50,50],bv=-1e9;
+  for(let j=9;j<N-6;j++)for(let i=7;i<N-7;i++){const q=j*N+i;if(g.lab[q]!==-1||c>=0&&g.comp[q]!==c)continue;const x=(i+.5)*2,y=(j+.5)*2;let e=99;for(const p of P)e=Math.min(e,Math.hypot(p[0]-x,p[1]-y));
+    let far=30;for(const p of g.spots.concat(g.marks.map(m=>[m.x,m.y]),g.gar?[g.gar]:[]))far=Math.min(far,Math.hypot(p[0]-x,p[1]-y));
+    const v=roomAt(k=>g.lab[k]===-1,x,y,8)*8-Math.abs(e-14)*3-Math.max(0,20-far)*4-Math.hypot(MID[s][0]-x,MID[s][1]-y)*.15;if(v>bv){bv=v;best=[x,y]}}
+  return PSPOT[id]=best}
+function inField(t,h){const id=t+'||'+h;if(PSPOT[id])return PSPOT[id];const g=buildGeo(t),i=h==null?0:tileSegs(t).filter(q=>q.ty==='F').findIndex(q=>q.h.includes(h)),c=g.fieldComp[i];return PSPOT[id]=markSpot(g,q=>g.comp[q]===c,9,g.marks.map(m=>[m.x,m.y]).concat(g.gar?[g.gar]:[]))}
+function pictSVG(t,k,p){const [x,y]=p,O='#43200f',man=(a,b,c)=>`<path d="M${a-2.6} ${b+5}L${a-1.5} ${b-1}h3L${a+2.6} ${b+5}Z" fill="${c}" stroke="${O}" stroke-width=".6"/><circle cx="${a}" cy="${b-3}" r="2" fill="#f0c79c" stroke="${O}" stroke-width=".6"/>`;let s='';
+  if(k==='t')s=`<ellipse cx="${x}" cy="${y+4}" rx="11" ry="4.6" fill="#ead9b4" stroke="${PAL.roadEdge}" stroke-width=".8"/><path d="M${x+8} ${y+5}V${y-12}" stroke="${O}" stroke-width="3.4"/><path d="M${x+8} ${y+5}V${y-12}" stroke="#fff3e2" stroke-width="2.2"/><path d="M${x+8} ${y+5}V${y-12}" stroke="#c8372d" stroke-width="2.2" stroke-dasharray="2.6 2.6"/>`+man(x-6,y,'#c8372d')+man(x-1,y-1.5,'#2d62b8')+man(x+3.6,y+.5,'#5f7a34');
+  if(k==='f')s=`<ellipse cx="${x+1.5}" cy="${y+5}" rx="10" ry="3" fill="#22150a" opacity=".3"/><rect x="${x-7}" y="${y-2}" width="14" height="7" fill="#e9d3a0" stroke="${O}" stroke-width=".8"/><path d="M${x-9} ${y-1}L${x-5} ${y-8}H${x+5}L${x+9} ${y-1}Z" fill="#d9a441" stroke="${O}" stroke-width=".8"/><rect x="${x-1.6}" y="${y+.6}" width="3.2" height="4.4" fill="#6b4a2a"/><path d="M${x-11} ${y+6}h22M${x-10} ${y+4}v3.4M${x+10} ${y+4}v3.4" stroke="#8a5a33" stroke-width="1"/>`;
+  if(k==='r')s=man(x,y,'#3f5f22')+`<path d="M${x-2.4} ${y-4.4}L${x} ${y-8}L${x+2.8} ${y-4.4}Z" fill="#2f4a1c" stroke="${O}" stroke-width=".5"/><path d="M${x+4.4} ${y-6}Q${x+8.4} ${y-.5} ${x+4.4} ${y+5}" fill="none" stroke="#6b3f1e" stroke-width="1.3"/><path d="M${x+4.4} ${y-6}V${y+5}" stroke="#f4ecdc" stroke-width=".5"/>`;
+  if(k==='g')s=`<rect x="${x-7}" y="${y-5.5}" width="14" height="11" rx="2" fill="#6e9a3c" stroke="#3f5f22" stroke-width="1.4"/><circle cx="${x-3}" cy="${y-2}" r="1.8" fill="#d9476a"/><circle cx="${x+3}" cy="${y-2}" r="1.8" fill="#f0c23c"/><circle cx="${x}" cy="${y+2.4}" r="1.8" fill="#8d62c9"/>`;
+  return `<g transform="rotate(${-90*TXR} ${x} ${y})">${s}</g>`}
+// the arcade: a long open hall on pillars in the middle of the town
+function arcadeSVG(){const O='#43200f';let s='<ellipse cx="52" cy="63" rx="26" ry="5" fill="#22150a" opacity=".3"/><rect x="28" y="48" width="44" height="13" fill="#6b5a48"/>';for(let x=29;x<=71;x+=8.4)s+=`<rect x="${x-1.6}" y="47" width="3.2" height="15" fill="#f0e6cf" stroke="${O}" stroke-width=".7"/>`;
+  return `<g transform="rotate(${-90*TXR} 50 50)">${s}<path d="M24 48L32 36H68L76 48Z" fill="#a4482a" stroke="${O}" stroke-width="1.2"/><path d="M32 36L28 48M41 36L39 48M50 36V48M59 36L61 48M68 36L72 48" stroke="#7a3218" stroke-width=".9"/></g>`}
+// the yearly fair tiles: market stalls, and a pennon with the year
+const FAIRAT={14:[[36,44],[52,32],[68,46],[50,56]],15:[[30,30],[70,30],[30,70],[70,70]],16:[[34,34],[66,34],[34,66],[66,66]],17:[[30,64],[52,74],[72,60]],18:[[28,28],[72,74]],19:[[38,52],[62,52]],20:[[72,72]],21:[[36,36],[60,32],[70,52],[44,54]],22:[[66,26]],23:[[26,26],[40,20]]};
+function fairSVG(d){const O='#43200f',col=['#c8372d','#2d62b8','#e2ae22','#3b8a45'];let s='';
+  if(d.yr===20)s+=bridgeSpan(24,76)+`<rect x="40" y="70" width="20" height="9" fill="#a8a39a" stroke="${O}" stroke-width="1"/><circle cx="41" cy="74" r="5" fill="#5b7ea6" stroke="${O}" stroke-width="1"/><circle cx="59" cy="74" r="5" fill="#5b7ea6" stroke="${O}" stroke-width="1"/>`;
+  if(d.yr===18)s+=`<circle cx="50" cy="50" r="15" fill="#8fae4a" stroke="${PAL.roadEdge}" stroke-width="${TEXSET.road?13:10}"/><circle cx="50" cy="50" r="15" fill="none" stroke="${TX('road',PAL.road)}" stroke-width="${TEXSET.road?9.5:7}"/><rect x="45" y="50" width="10" height="5" fill="#a8a39a" stroke="${O}" stroke-width=".8"/><path d="M47 50V43L50 39L53 43V50Z" fill="#c9c1b0" stroke="${O}" stroke-width=".8"/>`;
+  if(d.yr===16)s+=`<ellipse cx="50" cy="50" rx="17" ry="13" fill="#8fae4a" stroke="#6b4a2a" stroke-width="1.6" stroke-dasharray="3 2"/>`;
+  FAIRAT[d.yr].forEach(([x,y],i)=>{s+=`<g transform="rotate(${-90*TXR} ${x} ${y})"><ellipse cx="${x+1}" cy="${y+6}" rx="8" ry="2.4" fill="#22150a" opacity=".3"/><rect x="${x-6}" y="${y-1}" width="12" height="7" fill="#f4efe2" stroke="${O}" stroke-width=".8"/><path d="M${x-8} ${y}L${x-6} ${y-6}H${x+6}L${x+8} ${y}Z" fill="${col[(i+d.yr)%4]}" stroke="${O}" stroke-width=".8"/><path d="M${x-2} ${y-6}L${x-2.6} ${y}M${x+2} ${y-6}L${x+2.6} ${y}" stroke="#fff8e0" stroke-width="1.4"/></g>`});
+  return s+`<g transform="rotate(${-90*TXR} 13 15)"><path d="M4 5H22V21L13 26L4 21Z" fill="#fbf1d6" stroke="#b8861a" stroke-width="1.6"/><text x="13" y="19" text-anchor="middle" font-size="11" font-weight="800" fill="#3a1a10" font-family="inherit">${d.yr}</text></g>`}
 // the circus: a sandy ring with a low red and white fence (cir), or a smaller sandy place with two light spots (acr); the roads end at its rim
 // the sign: a straw-yellow patch with the outline of a shield (s), a pitchfork (f) or a club (c)
 function signSVG(x,y,s){const sym=s==='s'?'M-5-6H5V1Q5 6 0 8Q-5 6-5 1Z':s==='f'?'M-4-8Q-4-2 0-2Q4-2 4-8M0-8V8':s==='a'?'M-7 0A7 7 0 1 0 7 0A7 7 0 1 0-7 0M-3 0A3 3 0 1 0 3 0A3 3 0 1 0-3 0':'M0 8V-2';const club=s==='c'?'<ellipse cx="0" cy="-5" rx="3.6" ry="5.5"/>':'';
@@ -6060,10 +6171,11 @@ const key=(x,y)=>x+','+y;const unkey=k=>k.split(',').map(Number);
 TT.push({id:'ABX',set:'abx',n:'Abbey',c:0,e:['A','A','A','A'],C:[],R:[],V:[],F:[],mon:1});const ABX=TT.length-1;
 // bridged kinds: a tile with fields on both sides of one axis may get a bridge road there (the bridge box, switch ex.sp). Not in any bag (c:0).
 const BR0=TT.length,BRV={};
-for(let t=0;t<BR0;t++){const d=TT[t];if(d.V.length||d.id==='ABX')continue;
+function brAdd(from,to){for(let t=from;t<to;t++){const d=TT[t];if(d.V.length||d.id==='ABX')continue;
   for(let a=0;a<2;a++){if(d.e[a]!=='F'||d.e[a+2]!=='F')continue;const e=d.e.slice();e[a]='R';e[a+2]='R';
     BRV[t+'~'+a]=TT.length;TT.push({...d,id:d.id+'~'+a,set:'brv',c:0,start:0,e,br:[a,a+2],base0:t});
-    if(d.gar){BRV[t+'~'+a+'n']=TT.length;TT.push({...d,gar:0,id:d.id+'~'+a+'n',set:'brv',c:0,start:0,e,br:[a,a+2],base0:t})}}}   // n: no abbots in the game, so the garden is only a picture and must not take a segment number
+    if(d.gar){BRV[t+'~'+a+'n']=TT.length;TT.push({...d,gar:0,id:d.id+'~'+a+'n',set:'brv',c:0,start:0,e,br:[a,a+2],base0:t})}}}}
+brAdd(0,BR0);   // n: no abbots in the game, so the garden is only a picture and must not take a segment number
 const brKind=(t,a)=>BRV[t+'~'+a+(TT[t].gar&&!G.ex.abb?'n':'')];
 // ---------- half tiles (switch hf): triangles, half a square cut along a diagonal. As stored: the short legs are the north and west sides, the long side runs
 // from the north-east to the south-west corner. e 'X' = no land on that side. dg 1: the town or road also reaches the long side; dh: the field's halves of the
@@ -6102,6 +6214,8 @@ const HF0=TT.length,HALF2={};
       ...(A.mon||B.mon?{mon:1}:{}),...(A.hill||B.hill?{hill:1}:{}),...(A.vin||B.vin?{vin:1}:{})})}}
 // the fog and ghosts box (switch gh): its tiles come last (data: exp-data.js)
 if(typeof GHT!=='undefined')TT.push(...GHT,...MPT,...COT,...MPT2);
+// the small promo boxes come last of all, with their own bridged kinds behind them
+if(typeof PRT!=='undefined'){const n=TT.length;TT.push(...PRT);brAdd(n,TT.length)}
 // the country map (switch mp): tiles lie only on the printed squares. A printed town joins the map when a tile touches it; what reaches the border without a link is finished there
 // the sheet in play: ex.map, 1 to 10 (a game saved before there was a picker has mb or mc)
 const mapOf=ex=>MAPS[(ex.map||(ex.mc?3:ex.mb?2:1))-1],mapNow=()=>G?mapOf(G.ex):MAPA;
@@ -6117,7 +6231,7 @@ function mapOpen(k){const d=TT[G.tiles[k].t];if(d.mpc)return townOn(k);if(!d.fy)
 function ferryLine(k){const o=seaEnd(k);if(!G.tiles[o])return;const r=merge(G.tiles[o].s0,G.tiles[k].s0),far=TT[G.tiles[k].t].fy===2?k:o;G.fd[r].tiles=G.fd[r].tiles.filter(q=>q!==far)}
 // the sheet: its towns and links, then the start tile and two tiles from the bag on the three start villages
 function mapLay(start){const at=id=>TT.findIndex(d=>d.id===id);const M=mapNow();for(const [q,x,y] of M.town)place(at(q),0,x,y);for(const [q,x,y,r] of M.link)place(at(q),r,x,y);
-  const sp=[];M.grid.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='s')sp.push([x,y])}));shuffle(sp);sp.length=Math.min(sp.length,G.mk?M.st||2:3);const ts=[start];   // with markers most sheets start on two villages
+  const sp=[];M.grid.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='s')sp.push([x,y])}));shuffle(sp);sp.length=Math.min(sp.length,M.both?4:G.mk?M.st||2:3);const ts=[start];   // with markers most sheets start on two villages
   while(ts.length<sp.length){const i=G.stack.findIndex(t=>['base','ic','tb'].includes(TT[t].set));if(i<0)break;ts.push(G.stack.splice(i,1)[0])}
   ts.forEach((t,i)=>place(t,0,...sp[i]));if(G.mk)mkLay();for(const r in G.fd)if(G.fd[r].oe&&!G.fd[r].oe.length)G.fd[r].done=1}   // a start tile may close a road or town at the border: it is finished, nobody scores
 // how many squares lie round (and with) a square: 9, fewer at the border of the country map
@@ -6222,17 +6336,17 @@ const SETN={
   fm:'Market city',
   da:'City festival',
   be:'Wagers',
+  fa:'Fair tiles',px:'The arcade',cz:'Sixth shrine',tl:'Toll houses',
   hf:'Half tiles',
   gh:'Fog and ghosts',
   mp:'Country map',mk:'Map markers',co:'everybody together against the fog',
   };
-// the wheel of luck (switch wf): the inner four board tiles the hog never enters; the base tiles that the wheel's tiles replace in the bag
+// the wheel of luck (switch wf): the inner four board tiles the hog never enters; the box has 72 land tiles of its own, they take the place of the base tiles
 const WHEEL_INNER=['WB_11','WB_21','WB_12','WB_22'];
-const WHEEL_REP={BA_Cc_1:2,BA_Rr:8,BA_RFr:7,BA_RFrG:1,BA_RRRR:1};
 // the field segments round the wheel: each list is one field (tile id and one of its half edges)
-const WHEEL_FIELDS=[[['WB_10',1],['WB_20',0],['WB_30',0],['WB_31',2],['WB_32',2]],[['WB_32',3],['WB_33',2],['WB_23',4]],[['WB_23',5],['WB_13',4],['WB_03',6],['WB_02',6],['WB_01',6]],[['WB_01',7],['WB_00',6],['WB_10',0]]];
+const WHEEL_FIELDS=[[['WB_01',7],['WB_00',6],['WB_10',0],['WB_20',0]],[['WB_20',1],['WB_30',0],['WB_31',2],['WB_32'],['WB_33',2]],[['WB_33',5],['WB_23',4],['WB_13',4],['WB_03'],['WB_02',6],['WB_01',6]]];   // no half edge: the only field of that tile, a strip along the wheel
 const WHEEL_NAMES=['luck','tax','famine','storm','inquisition','plague'];
-const WHEEL_SPACES=[1,2,1,2,1,2];   // crown spaces of each sector (assumed: the spec gives only the one- and two-space cases)
+const WHEEL_SPACES=[1,2,1,2,1,2];   // crown spaces of each sector, as on the printed wheel
 const CROWNK=['f','big','shw','ph','may'];
 const GOODS=['wine','grain','cloth'];
 // what lies in the supply of each box (the Boxes and cards page counts from here): followers a colour, the little buildings, gold bars, fleas, ferries, cards of each gift, the circus animals, the royal messages
@@ -6242,7 +6356,7 @@ const GIFTK=['synod','sweep','lie','cash','two'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
 // ---------- setup ----------
 function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.random()*2**31);const ex=Object.assign({river:false,ic:false,tb:false,abb:false},o.ex&&o.ex.co?{gh:true,co:+o.ex.co}:o.ex||{});   // co: the level of the game together against the fog; it is played with its own tiles alone
-  if(ex.r3)ex.river=true;if(ex.mb||ex.mc){ex.mp=true;ex.map=ex.mc?3:2;delete ex.mb;delete ex.mc}if(ex.river||ex.r2||ex.sc||ex.wr||ex.cp||ex.wf||ex.fm)ex.gh=ex.mp=false;if(ex.gh)ex.mp=false;if(!ex.mp){ex.mk=false;delete ex.map}else if(!MAPS[ex.map-1])ex.map=1;   // the third river (switch r3) adds its tiles to the river; its spring takes the place of the other one
+  if(ex.r3)ex.river=true;if(ex.mb||ex.mc){ex.mp=true;ex.map=ex.mc?3:2;delete ex.mb;delete ex.mc}if(ex.river||ex.r2||ex.sc||ex.wr||ex.cp||ex.wf||ex.fm)ex.gh=ex.mp=false;if(ex.gh)ex.mp=false;if(!ex.mp){ex.mk=false;delete ex.map;delete ex.vil}else if(!MAPS[ex.map-1])ex.map=1;   // the third river (switch r3) adds its tiles to the river; its spring takes the place of the other one
   let np=o.np||(o.seats?o.seats.length:2);if(np>5&&!ex.ic)np=5;const hands=np;if(ex.co&&np<3)np=4;   // together: two people play two colours each, one plays four
   G={v:1,rng:seed,seed,np,ex,rules:o.rules||{},turn:0,pl:[],log:[],logN:0,over:null,winner:null,winText:'',tiles:{},order:[],frontier:{},sk:[],sl:[],par:[],fd:{},figs:[],
     stack:[],rstack:[],lake:null,disc:[],rv:null,cur:null,step:null,total:0,halfway:false,stats:{placed:0,discards:0,bonus:0,scored:{}},story:[]};
@@ -6282,6 +6396,8 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.mk){G.mk={on:{},asked:0};for(const p of G.pl){p.mks=[];p.isl=0}}   // map markers (switch mk): see engine-exp3.js
   if(ex.gh)G.gh={res:G.pl.map(()=>STOCK.gh[2])};
   if(ex.hf){const h=shuffle(halfPool(ex));for(const p of G.pl)p.hv=h.splice(0,3)}
+  if(ex.px)G.arc={by:null,mode:null,el:{}};   // the arcade (switch px): see engine-exp3.js
+  if(ex.tl)G.toll={at:G.pl.map(()=>null),rate:G.pl.map(()=>1)};   // the toll houses (switch tl)
   if(G.rules&&G.rules.nochamp)for(const p of G.pl)p.sup.big=0;
   if(G.rules&&G.rules.nomason)for(const p of G.pl){p.sup.bld=0;p.sup.pig=0}
    G.figTotal=G.pl.map(p=>Object.assign({},p.sup));
@@ -6304,14 +6420,16 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   const wfOn=!!ex.wf&&!ex.river&&!r2&&!ex.sc&&!ex.wr&&!ex.cp;
   const main=[];let start=-1,spring=-1,lake=-1;const river=[];
   // with an abbey set on, the base priories are not in the bag (the abbey tiles replace them)
-  TT.forEach((d,t)=>{if((d.set==='base'&&!((ex.mo||ex.m2)&&d.mon))||(d.set!=='river'&&d.set!=='r2'&&d.set!=='r3'&&d.set!=='wf'&&ex[d.set])||(d.set==='r3'&&ex.r3&&!d.V.length)){for(let c=0;c<d.c-(wfOn&&d.set==='base'?WHEEL_REP[d.id]||0:0);c++){if((cpOn||fmOn||ex.gh)&&d.start)break;if(d.start&&!ex.river&&!wrStart&&!r2&&!wfOn&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
-    if(wfOn&&d.set==='wf')for(let c=0;c<d.c;c++)main.push(t);
+  TT.forEach((d,t)=>{if((d.set==='base'&&!wfOn&&!((ex.mo||ex.m2)&&d.mon))||(d.set!=='river'&&d.set!=='r2'&&d.set!=='r3'&&d.set!=='wf'&&ex[d.set])||(d.set==='r3'&&ex.r3&&!d.V.length)){for(let c=0;c<d.c;c++){if((cpOn||fmOn||ex.gh)&&d.start)break;if(d.start&&!ex.river&&!wrStart&&!r2&&!wfOn&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
+    if(wfOn&&d.set==='wf'&&!((ex.mo||ex.m2)&&d.mon))for(let c=0;c<d.c;c++)main.push(t);
     if((d.set==='river'&&ex.river)||(d.set==='r3'&&ex.r3&&d.V.length)){if(d.spring){if(!r2)spring=t}else if(d.lake){if(!r2)lake=t}else for(let c=0;c<d.c;c++)river.push(t)}
     if(d.set==='r2'&&r2){if(d.spring)r2s=t;else if(d.fork)r2f=t;else if(d.vol)r2v=t;else for(let c=0;c<d.c;c++)r2Mid.push(t)}});
   // the river pile with the second river: the fork first, R2_v last, the rest shuffled (with the river of set 'river' too: all middle tiles of both sets)
   const rp=r2?[r2f].concat(shuffle(r2Mid.concat(river)),[r2v]):null;
   if(ex.co){const own=main.filter(t=>TT[t].set==='gh'&&!(ex.co===1&&TT[t].mon));main.length=0;main.push(...own)}   // level 1 leaves out the graveyards and old castles
+  if(ex.mp&&mapOf(ex).both&&main.length<220)main.push(...main,start);   // the big map needs twice as many tiles (220 to 240)
   if(ex.ri)riDrop(main);G.stack=shuffle(main);G.total=main.length+(r2?rp.length+1:ex.river?river.length+2:scOn?3:cpOn?12:wfOn?16:fmOn?8:ex.gh?4:ex.mp?1+mapOf(ex).town.length+mapOf(ex).link.length:1);
+  if(ex.tl||fmOn)illInit();   // the small pictures printed on the tiles
   if(ex.pl){G.stack=fevBag(main,rp?rp.length:ex.river?river.length+1:0);G.fv={src:{},off:[],flea:{},left:STOCK.fleas}}   // the fever (switch pl): see the fever block (the river and the lake are drawn first)
   if(o.stack){G.stack=o.stack.slice();G.total=o.stack.length+1}   // the staged tutorial: a fixed tile order
   if(G.rules&&G.rules.tiles!=null&&G.total>G.rules.tiles){const k=G.total-G.rules.tiles;G.stack.splice(G.stack.length-k,k);G.total=G.rules.tiles}   // house rule: a shorter bag, cut from the end
@@ -6344,7 +6462,7 @@ function merge(a,b){const ra=find(a),rb=find(b);if(ra===rb)return ra;const A=G.f
   else if(A.ty==='R'){A.oe=[...new Set(A.oe.concat(B.oe))];A.inn=A.inn||B.inn;if(B.pen)A.pen=(A.pen||0)+B.pen}
   else if(A.ty==='F')A.ct=A.ct.concat(B.ct);
   delete G.fd[rb];G.par[rb]=ra;return ra}
-function place(t,r,x,y){const k=key(x,y),s0=G.sk.length;G.tiles[k]={t,r,s0,n:G.order.length};G.order.push(k);delete G.frontier[k];
+function place(t,r,x,y){const k=key(x,y),s0=G.sk.length;G.tiles[k]={t,r,s0,n:G.order.length};if(G.ill)illLay(k,t);G.order.push(k);delete G.frontier[k];
   const n0=segsOf(t).length;for(let i=0;i<Math.max(n0,TT[t].half||TT[t].pair?HSEGS:0);i++){G.sk.push(k);G.sl.push(i);G.par.push(s0+i)}
   addSegs(t,r,s0,0,x,y);
   // with the bridges on, one more number follows the tile's own segments: a bridge road put here later takes it (no feature yet)
@@ -6457,6 +6575,7 @@ function doPlace(m){const c=G.cur,p=P(c.p),t=c.t;const wasRv=isRiver(t)&&G.rv&&!
   // a bazaar tile drawn from the stack starts an auction once the turns are over (see turnsOver)
   if(TT[t].baz&&!c.auct)G.bazDue={p:c.p};
   if(G.mk)mkTake(c);
+  if(G.ex.vil)vilCover(c);
   // mason: does this tile extend the road/town that holds my mason?
   if(G.ex.tb&&(!c.bonus||c.msgT)){const b=G.figs.find(f=>f.p===c.p&&f.k==='bld');if(b){const T=G.tiles[c.k];const br=find(b.s);if(TSEG[T.t].some((s,i)=>i>=(c.hb||0)&&(s.ty==='C'||s.ty==='R')&&find(T.s0+i)===br)){c.bonusEarned=true;lg(`${p.nm}’s mason earns an extra turn after this one.`,'good')}}}
   // the circus box: a circus tile laid after the first one is scored at the end of the turn (see endTurn); the first one puts the tent down
@@ -6472,7 +6591,7 @@ function roseLaid(t,r,x,y,p){if(TT[t].rose===5){G.rose={k:5,r,x,y};return}
   const o=P(p);pay(p,3,'extra','rose');lg(`${o.nm} lays “${TT[t].n}” in its own quarter of the wind rose: 3 points.`,'good');fx('score',{r:-1,pts:3,win:[p],by:p,fs:[],extra:'rose',k:key(x,y)})}
 // the questions before the figure step, asked one after the other (flags c.goldDone; the mage and robber switches do not exist here).
 // With no switch on it is the figure step alone: G.step='fig', or finishTurn when no figure can be placed.
-function preFig(){const c=G.cur;if(G.co){coPlaced();return}if(G.mk&&mkPre())return;
+function preFig(){const c=G.cur;if(G.co){coPlaced();return}if(G.mk&&mkPre())return;if(G.arc&&arcAsk(c))return;
   if(G.ex.gi&&c.k&&c.giftDone==null){c.giftDone=1;giftCheck(c)}
   if(G.ex.tr&&c.k&&G.tiles[c.k])trInit(c.k);
   if(ghAsk())return;
@@ -6638,7 +6757,14 @@ function finalScores(){// returns {per player breakdown} without changing G
   for(const r in G.fd){const F=G.fd[r];const root=+r;if(F.done)continue;const fs=figsIn(root);if(!fs.length)continue;const win=majority(fs);if(!win.length)continue;
          if(F.ty==='F'){const {n,q}=fieldCount(F);if(!n)continue;const ptsBy={},hb=G.ex.lb?houseSum(F.tiles):0,hd=G.ex.r2&&herdOn(F,root)?n:0;for(const w of win){const pig=fs.some(f=>f.p===w&&f.k==='pig');ptsBy[w]=n*(pig?4:3)+q+hb+hd;add[w].field+=ptsBy[w]}det.push({ty:'F',r:root,n,win,ptsBy});continue}
     if(G.gh&&ghPlace(F)==='yard')continue;   // a graveyard pays nothing at the end
-    let pts=featPoints(F,false);const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';if(G.mag&&(F.ty==='C'||F.ty==='R')&&magOn(root).length)pts=magPts(pts,F,magOn(root));if(G.ex.lb&&pts>0)pts+=houseSum(houseKeys(F));for(const w of win)add[w][cat]+=pts;det.push({ty:F.ty,r:root,pts,win})}
+    let pts=featPoints(F,false);const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';if(G.mag&&(F.ty==='C'||F.ty==='R')&&magOn(root).length)pts=magPts(pts,F,magOn(root));if(G.ex.lb&&pts>0)pts+=houseSum(houseKeys(F));
+    // the arcade: a seat with the right counts its open towns as finished
+    if(G.arc&&F.ty==='C'&&win.some(w=>G.arc.el[w])){const ptsBy={},full=featPoints(F,true)+(G.ex.lb?houseSum(houseKeys(F)):0);for(const w of win)add[w][cat]+=ptsBy[w]=G.arc.el[w]?full:pts;det.push({ty:F.ty,r:root,pts:Math.max(...Object.values(ptsBy)),win,ptsBy});continue}
+    for(const w of win)add[w][cat]+=pts;det.push({ty:F.ty,r:root,pts,win})}
+  // city festival: the hall and the lily churches bring their 3 at the end too
+  if(G.ex.da)for(const q of festEnd()){for(const w of q.win)add[w].extra+=3;det.push(q)}
+  // the toll houses at open roads: 1 for each picture and each group of travellers
+  if(G.toll)for(const q of tollEnd()){add[q.win[0]].extra+=q.pts;det.push(q)}
   if(G.ex.tb)for(const g of GOODS){const top=Math.max(...G.pl.map(p=>p.goods[g]));if(top>0)for(const p of G.pl)if(p.goods[g]===top)add[p.i].goods+=10}
   // every granary scores 4 per finished town of its field for its owner (all granaries of one field each score)
   for(const g of G.figs){if(g.k!=='brn')continue;const r=find(g.s),F=G.fd[r];const {n,q}=fieldCount(F);if(!n)continue;const pts=4*n+q;add[g.p].field+=pts;det.push({ty:'B',r,n,pts,win:[g.p]})}
@@ -6655,8 +6781,8 @@ function finalScores(){// returns {per player breakdown} without changing G
   if(G.ex.tr)for(const p of G.pl){const n=p.frt.reduce((a,b)=>a+b,0);if(n){add[p.i].extra+=n;det.push({ty:'FR',r:-1,pts:n,win:[p.i],k:'fruit'})}}
   // the bars the seats hold pay (switch go); the bars left on the map are lost
   if(G.ex.go)for(const p of G.pl){const pts=goldPts(p.bars);if(pts){add[p.i].extra=(add[p.i].extra||0)+pts;det.push({ty:'G$',r:-1,pts,win:[p.i],k:'gold'})}}
-  // the market city's tanner: a seat with a follower in the tanner quarter scores 2 for each finished town beside each field it has the majority of (final scoring only)
-  if(G.mkt)for(const r in G.fd){const F=G.fd[r];if(F.done||F.ty!=='F')continue;const win=majority(figsIn(+r));for(const w of win)if(G.mkt.q.tanner.some(f=>f.p===w)){const pts=2*fieldCities(F).size;if(pts){add[w].extra+=pts;det.push({ty:'MK',r:+r,pts,win:[w],k:'tanner'})}}}
+  // the market city's tanner: a seat with a follower in the tanner quarter scores 2 for each farm building in each field it has the majority of (final scoring only)
+  if(G.mkt)for(const r in G.fd){const F=G.fd[r];if(F.done||F.ty!=='F')continue;const win=majority(figsIn(+r));for(const w of win)if(G.mkt.q.tanner.some(f=>f.p===w)){const pts=2*illFarms(F,+r);if(pts){add[w].extra+=pts;det.push({ty:'MK',r:+r,pts,win:[w],k:'tanner'})}}}
   // every gift card still held pays 2 points (switch gi)
   if(G.ex.gi)for(const p of G.pl){const n=p.gf.length;if(n){add[p.i].extra+=2*n;det.push({ty:'GF',r:-1,pts:2*n,win:[p.i],k:'gift'})}}
   // fog and ghosts: each ghost beside a follower costs its owner 1, but no total falls below 0
@@ -6691,7 +6817,7 @@ function endGame(){G.step=null;
   const robD=[];if(G.ex.rb){const owed=G.pl.filter(p=>p.rob!==null);for(const p of owed)p.rob=null;   // all cleared first: no robber is moved or paid twice
     for(const p of owed){pay(p.i,3,'extra','rob');lg(`${p.nm}’s robber stands on the board. ${p.nm} scores 3.`,'good');robD.push({ty:'R$',r:-1,pts:3,win:[p.i],k:'robber'})}}
   const {add,det}=finalScores();det.push(...robD);
-  for(const d of det){if(d.ty==='S'||d.ty==='K'||d.ty==='H'||d.ty==='A'||d.ty==='G$'||d.ty==='R$'||d.ty==='FR'||d.ty==='GF'||d.ty==='MK'||d.ty==='GO')continue;if(d.ty==='B'){G.stats.scored['granary']=(G.stats.scored['granary']||0)+1;continue}if(d.ty==='F'){if(!d.n)continue;G.stats.scored['field']=(G.stats.scored['field']||0)+1;if(G.figs.some(f=>f.k==='pig'&&find(f.s)===d.r&&d.win.includes(f.p)))G.stats.scored['field+hog']=(G.stats.scored['field+hog']||0)+1}
+  for(const d of det){if(d.ty==='S'||d.ty==='K'||d.ty==='H'||d.ty==='A'||d.ty==='G$'||d.ty==='R$'||d.ty==='FR'||d.ty==='GF'||d.ty==='MK'||d.ty==='GO'||d.ty==='TL'||d.ty==='DA')continue;if(d.ty==='B'){G.stats.scored['granary']=(G.stats.scored['granary']||0)+1;continue}if(d.ty==='F'){if(!d.n)continue;G.stats.scored['field']=(G.stats.scored['field']||0)+1;if(G.figs.some(f=>f.k==='pig'&&find(f.s)===d.r&&d.win.includes(f.p)))G.stats.scored['field+hog']=(G.stats.scored['field+hog']||0)+1}
     else{const F=G.fd[d.r];const k='end-'+(d.ty==='C'?'town':d.ty==='R'?'road':'priory');G.stats.scored[k]=(G.stats.scored[k]||0)+1;if(F.cat||F.inn)G.stats.scored[k+'-zero']=(G.stats.scored[k+'-zero']||0)+1}}
   if(G.ex.tb&&G.pl.some(p=>GOODS.some(g=>p.goods[g])))G.stats.scored['goods-majority']=1;
   for(const p of G.pl){const a=add[p.i];p.end=a;for(const k in a){p.score+=a[k];if(G.ex.ms)mkMove(p.i,a[k])}}
@@ -6725,7 +6851,7 @@ function probe(t,r,x,y){const k=key(x,y),J=G.tiles[k],segs=segsOf(t),n=segs.leng
   const mons=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const N=G.tiles[key(x+dx,y+dy)];if(!N||!ring(N.t)||abbotAt(key(x+dx,y+dy)))continue;const mi=TSEG[N.t].findIndex(s=>s.ty==='M'||s.ty==='G');const rt=find(N.s0+mi);if(!G.fd[rt].done&&!J&&nbrCount(x+dx,y+dy)===nbrFull(x+dx,y+dy)-1)mons.push(rt)}
   return {groups:out,segGroup,mons}}
 // ---------- the move list ----------
-function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];if(G.step==='rob')return G.rq[0];if(G.step==='wplag')return G.wq[0];if(G.step==='bet')return G.cur.betQ[0];if(G.step==='fairk')return G.fair.by;if(G.step==='throw'||G.step==='swapw'||G.step==='toss')return G.fair.q[0];if(G.step==='grab')return (G.fair.q[0]+1)%G.pl.length;if(G.step==='capout')return G.cur.coq[0].p;if(G.step==='capend')return G.cap.eq[0];if(G.step==='mkt')return G.cur.mq[0].p;if(G.step==='norse')return G.mk.nq[0].p;return G.cur.p}
+function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='arcr')return G.arc.sw.p2;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];if(G.step==='rob')return G.rq[0];if(G.step==='wplag')return G.wq[0];if(G.step==='bet')return G.cur.betQ[0];if(G.step==='fairk')return G.fair.by;if(G.step==='throw'||G.step==='swapw'||G.step==='toss')return G.fair.q[0];if(G.step==='grab')return (G.fair.q[0]+1)%G.pl.length;if(G.step==='capout')return G.cur.coq[0].p;if(G.step==='capend')return G.cap.eq[0];if(G.step==='mkt')return G.cur.mq[0].p;if(G.step==='norse')return G.mk.nq[0].p;return G.cur.p}
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s!==sideToAct()||s<0)return[];
   if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));
     o.push(...bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).map(q=>({act:'place',x:q.x,y:q.y,r:q.r,b:q.b})));
@@ -6859,7 +6985,7 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
 // figures of player pi that are on a tower top or held as prisoners (they are not on the map)
 function heldOff(pi,k){let n=0;if(G.mkt)for(const q of MKTQ)for(const f of G.mkt.q[q])if(f.p===pi&&f.k===k)n++;if(G.whl)for(const c of G.whl.cr)for(const q of c)if(q.p===pi&&q.k===k)n++;if(G.cur&&G.cur.carts)for(const q of G.cur.carts)if(q.p===pi&&q.k===k)n++;if(G.cap)for(const q of CPQ)for(const f of G.cap.q[q])if(f.p===pi&&f.k===k)n++;if(k==='f'&&G.mk)n+=P(pi).isl;if(k==='f'&&G.co)n+=Object.values(G.co.bur).filter(q=>q===pi).length;if(k==='f')for(const q in G.acr||{})n+=G.acr[q].filter(s=>s===pi).length;for(const K of G.keeps||[])if(K.k&&K.p===pi&&K.k===k)n++;if(!G.tow)return n;for(const q in G.tow){const f=G.tow[q].f;if(f&&f.p===pi&&f.k===k)n++}for(const r of G.pl)for(const q of r.pris||[])if(q.p===pi&&q.k===k)n++;return n}
 // steps that come before the scoring of the turn: a road or town closed by the new tile is still unscored in them
-const OPENSTEP=['fig','wyrm','cap','flock','gold','land','mage','rob','ferry','fmove','fruit','flea','capout','mkt','ghost','mkup','wine','treat','peek','flip','trade','cobury','coyard','cocut','comark','cohound','codog','codead'];
+const OPENSTEP=['fig','wyrm','cap','flock','gold','land','mage','rob','ferry','fmove','fruit','flea','capout','mkt','ghost','mkup','wine','treat','peek','flip','trade','arc','arcr','cobury','coyard','cocut','comark','cohound','codog','codead'];
 function checkInvariants(){const v=[];if(!G)return v;if(G.fv)fevInv(v);
   // every tile counted exactly once
   const HOLD={place:1,gcash:1,gtwo:2,gsyn:1,gswp:1,glie:1,wplag:1};const inHand=G.cur&&!(G.cur.half&&G.step==='place')?HOLD[G.step]||0:0;const n=G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+G.order.length+G.disc.length+inHand+bazHeld().length+(G.under?G.under.length:0)+(G.mk?mkOut(v):0);if(n!==G.total)v.push(`tiles ${n} != ${G.total}`);
@@ -7008,9 +7134,10 @@ function figMoves(pi){if(G.co)return coFigMoves(pi);const c=G.cur,p=P(pi),T=G.ti
   // the festival (switch fe): every own figure on the map but a granary may be sent home; that is the figure of the turn (see doBack)
   if(TT[T.t].fes)for(const f of G.figs)if(f.p===pi&&f.k!=='brn')o.push({act:'back',s:f.s,k:f.k});
   if(G.ex.ri)riMoves(pi,T,o);
+  if(G.toll&&!c.figPlaced)for(const k of G.order)if(!G.toll.at.includes(k)&&crossing(G.tiles[k].t))o.push({act:'toll',k});
   return o}
 // a besieged town may be left when a priory, shrine or abbey stands on one of the eight squares round one of its siege tiles
-function escOpen(r){const F=G.fd[r];for(const k of F.tiles){const T=G.tiles[k];if(!TT[T.t].siege)continue;const [x,y]=unkey(k);
+function escOpen(r){const F=G.fd[r];for(const k of F.tiles){const T=G.tiles[k];if(!TT[T.t].siege&&!G.ex.cz)continue;const [x,y]=unkey(k);   // switch cz: any tile of the besieged town will do
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const N=G.tiles[key(x+dx,y+dy)];if(N&&hasM(N.t))return true}}
   return false}
 // the escape: the follower goes home without points; the step stays 'fig' (no figure of the turn)
@@ -7395,7 +7522,7 @@ function buildKeep(r,p){const c=G.cur,F=G.fd[r],o=P(p);o.kee--;
   lg(`${o.nm} turns the small town into a keep.`,'good');fx('keep',{p,ks})}
 // merchants: whoever closes a town takes its goods
 function takeGoods(F,who){if(F.ty==='C'&&G.ex.tb){const got=GOODS.filter(g=>F.gd[g]);if(got.length){const p=P(who);for(const g of GOODS)p.goods[g]+=F.gd[g];lg(`${p.nm} finished it and takes ${got.map(g=>F.gd[g]+' '+g).join(', ')}.`,'good');fx('goods',who)}}}
-function endTurn(){const c=G.cur;if(G.bets&&betTurn())return;if(G.ex.sl&&c.k&&TT[G.tiles[c.k].t].fair&&!c.fairD){c.fairD=1;fairStart(c.k,c.p);return}G.step=null;if(G.tea)teaAfter(c);
+function endTurn(){const c=G.cur;if(G.bets&&betTurn())return;if(G.ex.sl&&c.k&&TT[G.tiles[c.k].t].fair&&!c.fairD){c.fairD=1;fairStart(c.k,c.p);return}G.step=null;if(G.toll)tollTurn(c);if(G.tea)teaAfter(c);
   if(G.ex.go)goldShare(c);
   // the circus: the tent's value is shown and scored, then the tent moves to the circus tile just laid (after the features, keeps and carts)
   if(c.circ!=null){const k=c.circ;c.circ=null;scoreCircus();moveTent(k)}
@@ -7701,10 +7828,13 @@ function completeNow(r){const F=G.fd[r];lookDo(F,r);F.done=1;const fs=figsIn(r),
   if(G.mag&&(F.ty==='C'||F.ty==='R')&&magOn(r).length){const on=magOn(r);if(win.length)pts=magPts(pts,F,on);lg(`The ${on.map(w=>MAGN[w]).join(' and ')} leaves the ${FEAT[F.ty]}.`);magLeave(r)}
   // little buildings: the buildings on the feature's tiles add to a feature that pays (see houseKeys)
   if(G.ex.lb&&pts>0&&win.length)pts+=houseSum(houseKeys(F));
+  if(G.ex.vil===3&&F.ty==='R'&&win.length){const v=vilRoad(F);if(v){pts+=2*v;lg(`${v} open village${v>1?'s':''} beside the road: +${2*v}.`,'good')}}
   const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]=(G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]||0)+1;
   const what=F.ty==='C'?`town of ${units(F).length} tile${units(F).length>1?'s':''}${F.pen?` and ${F.pen} banner${F.pen>1?'s':''}`:''}${F.cat?' with a basilica':''}`:F.ty==='R'?`road of ${units(F).length} tile${units(F).length>1?'s':''}${F.inn?' with a tavern':''}`:G.gh&&ghPlace(F)?{yard:'graveyard',crag:'old castle'}[ghPlace(F)]:FEAT[F.ty];
   for(const w of win)pay(w,ghCut(w,pts,fs),cat,'complete');
   if(G.gh&&ghPlace(F)==='yard')for(const w of win)ghGuard(w);
+  if(G.toll&&F.ty==='R')tollPay(F,r,c);
+  if(G.arc&&F.ty==='C')arcTown(F,fs);
   if(G.tea&&win.length)teaPay(pts,r,c);   // before any new teacher (teaAfter, at the end of the turn)
   // the gold switch: a town, road or priory with a winner shares the bars on its tiles (its 3x3 for a priory); see goldShare
   if(G.ex.go&&win.length&&(F.ty==='C'||F.ty==='R'||F.ty==='M'||F.ty==='G'))(c.gl=c.gl||[]).push({ks:F.ty==='C'||F.ty==='R'?F.tiles.slice():ciNine(key(F.x,F.y)),win:win.slice()});
@@ -7970,7 +8100,7 @@ function doCapstay(){if(G.step==='capout'){const p=G.cur.coq[0].p;G.cur.coq.shif
 // The field segments round it are joined by hand (WHEEL_FIELDS). G.whl.at is the sector of the hog; the sectors run clockwise from 0 (luck).
 function wheelLay(){for(let x=0;x<4;x++)for(let y=0;y<4;y++)place(TT.findIndex(t=>t.id==='WB_'+x+y),0,x,y);
   const C=G.tiles[key(1,1)],r=find(C.s0+TSEG[C.t].findIndex(s=>s.ty==='C'));G.fd[r].done=1;G.fd[r].whb=1;
-  for(const L of WHEEL_FIELDS){const [a,...rest]=L.map(([id,h])=>{const N=G.tiles[key(+id[3],+id[4])];return N.s0+HALFSEG[N.t][h]});for(const b of rest)merge(a,b)}}
+  for(const L of WHEEL_FIELDS){const [a,...rest]=L.map(([id,h])=>{const N=G.tiles[key(+id[3],+id[4])];return N.s0+(h==null?TSEG[N.t].findIndex(s=>s.ty==='F'):HALFSEG[N.t][h])});for(const b of rest)merge(a,b)}}
 // the points of seat s when the hog stops on sector at (the active seat p): luck 3, tax, famine, storm, inquisition; plague is for part 2
 function wheelPts(s,at,p){
   if(at===0)return s===p?3:0;
@@ -8066,26 +8196,25 @@ function fairEnd(){const F=G.fair,R=F.res;let win=[];
   fx('fairend',{k:F.k,win});G.fair=null;G.step=null;endTurn()}
 
 // ---------- the market city (switch fm) ----------
-// the eight tiles FM_xy lie at x 0..3, y 0..1; their closed town is one town done at once (no points, a finished town for the fields; see cpLay).
-// The fields round it are joined by hand (FM_FIELDS). G.mkt.q[quarter] lists the figures {p,k} there (not on the map); they stay to the end.
+// four double tiles, each a town square (d) and the road that leads to it (a), lie like the sails of a mill round one point: the town in the middle is closed and done at once (no points,
+// a finished town for the fields). The field behind each road joins the field before the next one by hand (fmLay). G.mkt.q[quarter] lists the figures {p,k} there (not on the map); they stay to the end.
 // Four roads leave the city (MKT_ROADS). A finished road linked to one of them (mktLinked) is offered to each seat that would score it (mktDue):
 // the seat may send one of its followers to a quarter it has none in, and then gets nothing for that road.
 const MKTQ=['wagon','mint','binder','tanner'];
-const MKT_ROADS=['1,0','3,0','2,1','0,1'];
-const FM_FIELDS=[[['1,0',1],['2,0',0],['3,0',0]],[['3,0',3],['3,1',2],['2,1',4]],[['2,1',5],['1,1',4],['0,1',4]],[['0,1',7],['0,0',6],['1,0',0]]];
-function fmLay(){for(let x=0;x<4;x++)for(let y=0;y<2;y++)place(TT.findIndex(t=>t.id==='FM_'+x+y),0,x,y);
+const MKT_SQ={t:['1,2','0,2',0],w:['1,1','1,0',1],m:['2,1','3,1',2],b:['2,2','2,3',3]};   // quarter: its town square, its road square, the turn
+const MKT_ROADS=Object.values(MKT_SQ).map(q=>q[0]);
+function fmLay(){for(const q in MKT_SQ){const [d,a,r]=MKT_SQ[q],at=(id,k)=>place(TT.findIndex(t=>t.id===id),r,...unkey(k));at('FM_'+q+'d',d);at('FM_'+q+'a',a)}
   const fld=(k,h)=>{const N=G.tiles[k];return N.s0+HALFSEG[N.t][h]};
-  for(const L of FM_FIELDS){const [a,...rest]=L.map(([k,h])=>fld(k,h));for(const b of rest)merge(a,b)}
+  MKT_ROADS.forEach((k,i)=>merge(fld(k,7),fld(MKT_ROADS[(i+1)%4],4)));
   const C=G.tiles[key(1,1)],r=find(C.s0+TSEG[C.t].findIndex(s=>s.ty==='C'));G.fd[r].done=1}
 // the roots of the four roads that leave the city
 function mktRoadRoots(){return MKT_ROADS.map(k=>{const T=G.tiles[k];return find(T.s0+segsOf(T.t).findIndex(s=>s.ty==='R'))})}
-// a road is linked if it is one of the four, or reaches one of them: from a road to every other road on a tile where the roads meet (3 or more road ends, or a hub)
+// a road is linked if it is one of the four, or reaches one of them over crossroads (see crossing)
 function mktLinked(root){const F=G.fd[root];if(!F||F.ty!=='R')return false;const goal=new Set(mktRoadRoots());
   const seen=new Set([root]),todo=[root];
   while(todo.length){const r=todo.pop();if(goal.has(r))return true;
     for(const k of G.fd[r].tiles){const T=G.tiles[k],S=segsOf(T.t);
-      const ends=S.filter(s=>s.ty==='R'&&s.e.length===1).length;
-      if(!(ends>=3||buildGeo(T.t).hubs.length>0))continue;
+      if(!crossing(T.t))continue;
       S.forEach((s,j)=>{if(s.ty!=='R')return;const q=find(T.s0+j);if(!seen.has(q)){seen.add(q);todo.push(q)}})}}
   return false}
 // after the capital's questions, before the scoring: each seat that will score a linked road (the majority) is asked, in turn order from the mover
@@ -8098,7 +8227,7 @@ function mktDue(c){if(!G.mkt||c.mkDone)return false;c.mkDone=1;
   if(!c.mq.length){c.mq=null;return false}
   G.step='mkt';lg('The market city: the seats that score a road it leads to may send a follower to a quarter.','big');return true}
 // the winners of road r for completeNow: the majority taken before any send, without the seats that sent
-function mktWin(r,w){const c=G.cur;if(!c||!c.mkW||!c.mkW[r])return w;return c.mkW[r].filter(p=>!c.mkS.some(q=>q.r===r&&q.p===p))}
+function mktWin(r,w){const c=G.cur;if(!c||!c.mkW||!c.mkW[r])return w;return c.mkW[r].filter(p=>!c.mkS.some(q=>q.r===r&&q.p===p)||figsIn(r).some(f=>f.p===p&&isFol(f.k)))}   // another follower of the seat still on the road scores it
 // step mkt: the seat asked (mq[0]) sends one of its followers on the road to a quarter it has none in, or says mktno
 function mktMoves(){const e=G.cur.mq[0],o=[];const ks=[...new Set(figsIn(e.r).filter(f=>f.p===e.p&&isFol(f.k)).map(f=>f.k))];
   for(const q of MKTQ)if(!G.mkt.q[q].some(f=>f.p===e.p))for(const k of ks)o.push({act:'mkt',q,k});
@@ -8106,7 +8235,7 @@ function mktMoves(){const e=G.cur.mq[0],o=[];const ks=[...new Set(figsIn(e.r).fi
 function mktNext(){const c=G.cur;c.mq.shift();if(c.mq.length)return;c.mq=null;G.step=null;scoreDone()}
 function doMkt(m){const c=G.cur,e=c.mq[0],p=e.p;const i=G.figs.findIndex(f=>f.p===p&&f.k===m.k&&isFol(f.k)&&find(f.s)===e.r);const f=G.figs[i];
   sprGone(f);G.figs.splice(i,1);G.mkt.q[m.q].push({p,k:m.k});c.mkS.push({r:e.r,p});
-  lg(`${P(p).nm}’s ${FIGN[m.k]} goes to the ${m.q} of the market city; ${P(p).nm} scores nothing for the road.`,'good');fx('mkt',{p,q:m.q,k:m.k});mktNext()}
+  lg(`${P(p).nm}’s ${FIGN[m.k]} goes to the ${m.q} of the market city${figsIn(e.r).some(q=>q.p===p&&isFol(q.k))?'. The other one scores the road':`; ${P(p).nm} scores nothing for the road`}.`,'good');fx('mkt',{p,q:m.q,k:m.k});mktNext()}
 function doMktno(){const p=G.cur.mq[0].p;lg(`${P(p).nm} scores the road.`);mktNext()}
 // the quarters' points, when a road, town or priory is finished (not in the final scoring): wagon, mint, binder
 function mktPaid(F,r,pts,win,fs){if(!G.mkt)return;const has=(q,p)=>G.mkt.q[q].some(f=>f.p===p);
@@ -8140,9 +8269,9 @@ function ghGuard(w){if(!(G.gh.res[w]>0))return;G.gh.res[w]--;P(w).sup.grd++;G.fi
 <script>
 // ---------- Rampart & Vine engine, the added boxes, part three (loaded after engine-exp2.js): the map markers (switch mk) and the game together against the fog (switch co) ----------
 // x3Moves and doX3 serve every step of this file
-function x3Moves(s){if(G.step==='mkup')return mkupMoves(s).concat([{act:'mkup',no:1}]);if(G.step==='wine')return wineMoves(s).concat([{act:'wine',no:1}]);if(G.step==='isle')return [{act:'isle',go:1},{act:'isle',go:0}];
+function x3Moves(s){if(G.step==='arc')return arcMoves(s);if(G.step==='arcr')return arcrMoves(s);if(G.step==='mkup')return mkupMoves(s).concat([{act:'mkup',no:1}]);if(G.step==='wine')return wineMoves(s).concat([{act:'wine',no:1}]);if(G.step==='isle')return [{act:'isle',go:1},{act:'isle',go:0}];
   if(G.step==='isl')return islMoves(s).concat([{act:'isl',no:1}]);if(G.step==='treat')return treatMoves();if(G.step==='peek')return peekMoves();if(G.step==='flip')return flipMoves();if(G.step==='norse')return norseMoves().concat([{act:'norse',no:1}]);if(G.step==='trade')return tradeMoves(s).concat([{act:'trade',no:1}]);return G.co?coMoves():[]}
-function doX3(m){if(m.act==='mkup')doMkup(m);else if(m.act==='wine')doWine(m);else if(m.act==='isle')doIsle(m);else if(m.act==='isl')doIsl(m);else if(m.act==='treat')doTreat(m);else if(m.act==='peek')doPeek(m);else if(m.act==='flip'){doFlipTo(m.r);preFig()}else if(m.act==='norse')doNorse(m);else if(m.act==='trade')doTrade(m);else if(G.co)coDo(m)}
+function doX3(m){if(m.act==='arc'){doArc(m);return}if(m.act==='arcr'){doArcr(m);return}if(m.act==='toll'){doToll(m);return}if(m.act==='mkup')doMkup(m);else if(m.act==='wine')doWine(m);else if(m.act==='isle')doIsle(m);else if(m.act==='isl')doIsl(m);else if(m.act==='treat')doTreat(m);else if(m.act==='peek')doPeek(m);else if(m.act==='flip'){doFlipTo(m.r);preFig()}else if(m.act==='norse')doNorse(m);else if(m.act==='trade')doTrade(m);else if(G.co)coDo(m)}
 // ---------- map markers (switch mk) ----------
 // Thirty round markers, ten each in three colours (MKV: six worth 1, four worth 2). G.mk.on maps a square to its marker [colour,value]; p.mks holds the ones a seat has taken.
 // The first sheet: they lie face down anywhere, and 4 points of them make a follower count as two (f.up) until he comes home.
@@ -8238,7 +8367,7 @@ const canTrade=()=>mkRule()==='cart'&&!G.cur.mkD&&!G.cur.figPlaced&&tradeMoves(G
 function tradeAsk(){if(!canTrade())return false;G.cur.mkD=1;G.step='trade';return true}
 function doTrade(m){const c=G.cur,p=P(c.p);if(!m.no){for(const i of cartFit(c.p,m.k).slice(0,m.n)){const [a,v]=cartSpace(m.k,i);G.mk.sq[m.k][i]=p.mks.splice(p.mks.findIndex(q=>q[0]===a&&q[1]===v),1)[0]}mkPay(c.p,CARTPT[m.n],m.k,'cart',`trades ${mkSay(m.n,'marker')}: ${mkSay(CARTPT[m.n])}.`)}finishTurn()}
 // ---------- the computer ----------
-function aiX3(s,lv){const mm=G.mk&&aiMk(s,lv);if(mm)return mm;
+function aiX3(s,lv){if(G.step==='arc'||G.step==='arcr')return aiArc(s,lv);const mm=G.mk&&aiMk(s,lv);if(mm)return mm;
   if(G.step==='isle')return {act:'isle',go:(tilesLeft()<G.np*3?P(s).sup.f>1:P(s).sup.f>4&&P(s).isl<(lv==='easy'?1:3))?1:0};
   if(G.step==='wine'){const ms=wineMoves(s);return ms.find(m=>m.w===9)||ms.sort((a,b)=>P(s).mks.filter(q=>q[0]===b.c).length-P(s).mks.filter(q=>q[0]===a.c).length)[0]}
   if(G.step==='mkup'){let best=null,bv=lv==='easy'?1:tilesLeft()<G.np*3?.1:.9;
@@ -8397,6 +8526,63 @@ function coPlan(s,lv){const t=G.cur.t,d=TT[t],left=coLeft(),gw=COK.g0+COK.g1/(1+
 // which of the own colours goes down: the one with most followers left; in level 6 first a colour whose marker is behind
 const coCol=own=>own.slice().sort((a,b)=>(G.co.m?(a<3?G.co.m[a]:99)-(b<3?G.co.m[b]:99):0)||P(b).sup.f-P(a).sup.f)[0];
 function coBestFig(s){let best={act:'skip'},bv=.4;for(const m of coFigMoves(s)){if(m.act==='skip'||m.c!=null&&m.c!==coCol(coOwn(s).filter(c=>P(c).sup.f>0)))continue;const e=descOf(find(G.tiles[G.cur.k].s0+m.l)),v=coPot(e);if(v>bv){bv=v;best=m}}return best}
+
+// ---------- small pictures on the tiles (switches tl and fm): farm buildings, road rogues, herb gardens (ILLS) ----------
+// the copies of a tile carry different pictures: G.ill[id] holds what is still to come, G.im[key] what lies on a square
+function illInit(){G.ill={};G.im={};for(const id in ILLS){const t=TT.findIndex(d=>d.id===id),d=TT[t];if(d.c&&!(['base','river'].includes(d.set)||G.ex[d.set]))continue;const l=ILLS[id].split('|');G.ill[id]=l.length>1?shuffle(l.concat(G.ex.mp?l:[])):l}}
+const illId=t=>TT[TT[t].base0!=null?TT[t].base0:t].id;
+function illLay(k,t){const l=G.ill[illId(t)];if(!l)return;const v=l.length>1?l.shift():l[0];if(v)G.im[k]=v}
+const illMarks=v=>(v||'').split('+').filter(Boolean).map(q=>{const [a,h]=q.split('.');return {k:a[0],s:[...a.slice(1)].map(Number),h:h==null?null:+h}});
+// the farm buildings in the field r; a building without a named field belongs to the only field of its tile
+function illFarms(F,r){let n=0;for(const k of F.tiles){const T=G.tiles[k];for(const q of illMarks(G.im&&G.im[k])){if(q.k!=='f')continue;
+  const s=q.h!=null?HALFSEG[T.t][q.h]:TSEG[T.t].findIndex(z=>z.ty==='F');if(s>=0&&find(T.s0+s)===r)n++}}return n}
+// a crossroads: two or more roads end at a place on the tile that is no town, priory, tower, lake, tunnel or field sign
+const CROSS={};
+function crossing(t){if(CROSS[t]!=null)return CROSS[t];const d=TT[t];return CROSS[t]=!d.mon&&!d.lake&&d.base==null&&d.tun==null&&!d.school&&!d.sign&&!d.pair&&!d.half&&!d.stub&&!d.mpc&&(n=>n>2||n>1&&(d.id==='FE_CRCR'||buildGeo(t).hubs.length>0))(d.R.filter(q=>q.e.length===1).length)}
+// ---------- toll houses (switch tl) ----------
+// Instead of a follower a seat puts or moves its toll house to a free crossroads. When a road at it is finished: (pictures at the road + 3 for each group of travellers) times the rate, 1 or 2.
+// A house that counted travellers turns to its other rate at the end of the turn. At the end of the game open roads pay 1 for each picture and group, without the rate.
+function doToll(m){const c=G.cur,p=P(c.p),old=G.toll.at[c.p];G.toll.at[c.p]=m.k;c.figPlaced={k:'toll',toll:m.k};lg(`${p.nm} ${old?'moves the':'puts a'} toll house to “${TT[G.tiles[m.k].t].n}”.`,'good');fx('toll',{p:c.p,k:m.k});finishTurn()}
+function tollRoad(r){const z={n:0,t:0};for(const k of G.fd[r].tiles){const T=G.tiles[k],on=l=>l.some(s=>{const i=SIDESEG[T.t][s];return i>=0&&TSEG[T.t][i].ty==='R'&&find(T.s0+i)===r});
+  if(TT[T.t].trv&&on(TT[T.t].trv))z.t++;for(const q of illMarks(G.im[k]))if(on(q.s))z.n++}return z}
+const tollEnds=k=>{const T=G.tiles[k];return [...new Set(TSEG[T.t].map((s,i)=>s.ty==='R'&&s.e.length===1?find(T.s0+i):-1).filter(r=>r>=0))]};
+function tollPay(F,r,c){let z=null;G.toll.at.forEach((k,p)=>{if(!k||!tollEnds(k).includes(r))return;z=z||tollRoad(r);const rate=G.toll.rate[p],pts=(z.n+3*z.t)*rate;if(!pts)return;
+  pay(p,pts,'extra','toll');lg(`${P(p).nm}’s toll house takes ${pts}: ${z.n} picture${z.n===1?'':'s'}, ${z.t} group${z.t===1?'':'s'} of travellers, rate ${rate}.`,'good');fx('score',{r:-1,pts,win:[p],by:c.p,fs:[],extra:'toll',k});if(z.t&&!(c.tlf=c.tlf||[]).includes(p))c.tlf.push(p)})}
+function tollTurn(c){for(const p of c.tlf||[]){G.toll.rate[p]=3-G.toll.rate[p];lg(`${P(p).nm}’s toll house turns to rate ${G.toll.rate[p]}.`)}c.tlf=null}
+function tollEnd(){const o=[];G.toll.at.forEach((k,p)=>{if(k)for(const r of tollEnds(k)){if(G.fd[r].done)continue;const z=tollRoad(r),pts=z.n+z.t;if(pts)o.push({ty:'TL',r:-1,pts,win:[p],k:'toll',at:k})}});return o}
+// what a toll house at k may still bring: half of what lies at its roads now, and a little for each open road
+function tollVal(k){const o=Math.min(1,tilesLeft()/(G.np*6));return tollEnds(k).reduce((a,r)=>{if(G.fd[r].done)return a;const z=tollRoad(r);return a+(z.n+3*z.t)*.8+1.1*o},0)}
+// ---------- the city festival at the end of the game (switch da) ----------
+function festEnd(){const o=[];for(const k of G.order){const T=G.tiles[k],d=TT[T.t];if(d.hall){const r=find(T.s0);if(!G.fd[r].done){const win=majority(figsIn(r));if(win.length)o.push({ty:'DA',r,pts:3,win,k:'hall'})}}
+  if(d.lily){const r=find(T.s0+TSEG[T.t].findIndex(s=>s.ty==='M'));if(G.fd[r].done)continue;const near=ciNine(k),n={};for(const f of G.figs)if(isFol(f.k)&&near.includes(G.sk[f.s]))n[f.p]=(n[f.p]||0)+1;
+    const top=Math.max(0,...Object.values(n));if(top)o.push({ty:'DA',r,pts:3,win:Object.keys(n).map(Number).filter(p=>n[p]===top),k:'lily'})}}return o}
+// ---------- the arcade (switch px) ----------
+// Whoever lays the tile picks one of two uses. swap: one own follower on the map changes places with a rival's; the rival may refuse by giving one follower of his out of the game.
+// bonus: when the arcade's town is finished, every seat with a follower in it counts its open towns as finished at the end of the game (G.arc.el).
+const arcFols=()=>{const seen=new Set();return G.figs.filter(f=>{const id=f.s+f.k+f.p;if(!isFol(f.k)||f.ab||seen.has(id))return false;seen.add(id);return true})};
+const arcFits=(k,r)=>{const ty=G.fd[r].ty;return k==='may'?ty==='C':k==='abb'?ty==='G'||ty==='M':k==='car'?ty!=='F'&&ty!=='G':ty!=='G'};
+function arcMoves(s){const L=arcFols(),o=[{act:'arc',do:'bonus'},{act:'arc',do:'no'}];for(const a of L)if(a.p===s)for(const b of L){if(b.p===s)continue;const ra=find(a.s),rb=find(b.s);if(ra!==rb&&arcFits(a.k,rb)&&arcFits(b.k,ra))o.push({act:'arc',do:'swap',s:a.s,k:a.k,s2:b.s,k2:b.k,p2:b.p})}return o}
+function arcAsk(c){if(c.arcD||!c.k||!TT[G.tiles[c.k].t].arc)return false;c.arcD=1;G.arc.by=c.p;G.step='arc';lg(`${P(c.p).nm} lays the arcade and picks one of its two uses.`,'big');return true}
+function doArc(m){const c=G.cur;if(m.do!=='swap'){G.arc.mode=m.do;lg(m.do==='bonus'?`${P(c.p).nm} picks the town bonus: who has a follower in the arcade’s town when it is finished counts open towns as finished at the end.`:`${P(c.p).nm} does not use the arcade.`,'good');preFig();return}
+  G.arc.mode='swap';G.arc.sw={s:m.s,k:m.k,p:c.p,s2:m.s2,k2:m.k2,p2:m.p2};G.step='arcr';lg(`${P(c.p).nm} wants to swap a ${FIGN[m.k]} with a ${FIGN[m.k2]} of ${P(m.p2).nm}.`,'big')}
+function arcrMoves(s){const o=[{act:'arcr',yes:1}];for(const k in P(s).sup)if(isFol(k)&&P(s).sup[k]>0)o.push({act:'arcr',k,sup:1});for(const f of arcFols())if(f.p===s)o.push({act:'arcr',k:f.k,s:f.s});return o}
+function doArcr(m){const W=G.arc.sw,p=P(W.p2),fig=(s,k,q)=>G.figs.find(f=>f.s===s&&f.k===k&&f.p===q);G.arc.sw=null;
+  if(m.yes){const a=fig(W.s,W.k,W.p),b=fig(W.s2,W.k2,W.p2),id=f=>f.s+f.k+f.p,sp=G.spr&&[a,b].find(f=>id(f)===G.spr.id);[a.s,b.s]=[b.s,a.s];if(sp)G.spr.id=id(sp);dropMasons([find(W.s),find(W.s2)]);
+    lg(`${P(W.p).nm} and ${p.nm} swap the places of two followers.`,'good')}
+  else{if(m.sup)p.sup[m.k]--;else{const f=fig(m.s,m.k,W.p2),r=find(f.s);sprGone(f);G.figs.splice(G.figs.indexOf(f),1);dropMasons([r])}G.figTotal[W.p2][m.k]--;lg(`${p.nm} refuses the swap and gives a ${FIGN[m.k]} out of the game.`,'bad')}
+  fx('arc',{p:W.p,q:W.p2,yes:m.yes||0});preFig()}
+function arcTown(F,fs){if(!G.arc||G.arc.mode!=='bonus'||!F.tiles.some(k=>TT[G.tiles[k].t].arc))return;for(const f of fs)if(isFol(f.k))G.arc.el[f.p]=1;const l=Object.keys(G.arc.el);if(l.length)lg(`The arcade’s town is finished: ${l.map(p=>P(+p).nm).join(', ')} count${l.length>1?'':'s'} open towns as finished at the end.`,'good')}
+function aiArc(s,lv){const val=(sw,p)=>{const L=sw?[[sw.s,sw.k,sw.p],[sw.s2,sw.k2,sw.p2]].map(([a,k,q])=>G.figs.find(f=>f.s===a&&f.k===k&&f.p===q)):[],t=()=>[...new Set([sw.s,sw.s2].map(find))].reduce((a,r)=>{const d=descRoot(r,lv),h=shares(figsIn(r));return a+(h[p]?worth(d,lv)*(d.p!=null?d.p:1)/Object.keys(h).length:0)},0);
+    const a=t();[L[0].s,L[1].s]=[L[1].s,L[0].s];const b=t();[L[0].s,L[1].s]=[L[1].s,L[0].s];return b-a};
+  if(G.step==='arcr'){const l=val(G.arc.sw,s);return l<-7&&P(s).sup.f>1&&lv!=='easy'?{act:'arcr',k:'f',sup:1}:{act:'arcr',yes:1}}
+  let best={act:'arc',do:'bonus'},bv=lv==='easy'?99:3.5;for(const m of arcMoves(s).slice(2)){const v=val({...m,p:s},s);if(v>bv){bv=v;best=m}}return best}
+// ---------- the printed village rules of the country maps (ex.vil: 1, 2 or 3) ----------
+// 1: a tile laid on a village brings one more tile at once, once a turn. 2: it costs 2 points. 3: a finished road pays 2 more for each open village beside it.
+const vilAt=k=>{const [x,y]=unkey(k),c=(mapNow().grid[y]||'')[x];return c==='t'||c==='s'};
+function vilCover(c){if(!vilAt(c.k))return;if(G.ex.vil===2)mkPay(c.p,-2,c.k,'vil','covers a village: 2 points lost.','bad');
+  else if(G.ex.vil===1&&!c.bonus&&!c.vil){c.vil=1;c.bonusEarned=true;lg(`${P(c.p).nm} covers a village and lays one more tile after this one.`,'good')}}
+function vilRoad(F){const o=new Set();for(const k of F.tiles)if(onMap(...unkey(k)))for(const q of side4(k))if(!G.tiles[q]&&vilAt(q))o.add(q);return o.size}
+const vilGain=k=>!G.ex.vil||!vilAt(k)?0:G.ex.vil===1?G.cur.bonus?0:4:G.ex.vil===2?-2:-.4;
 
 </script>
 <script>
@@ -8588,7 +8774,7 @@ function aiPlan(s,lvIn){const lv=lvIn||lvOf(s),t0=G.cur.t;const places=legalPlac
     let wb=0;if(G.wyr&&TT[t].lady!=null){const g=pr.groups[pr.segGroup[TT[t].lady]];if(g){const sh=shares(g.figs);if(!sh[s]&&Object.keys(sh).length)wb+=.6*worth(descGroup(g,pr,lv,virt),lv)}}
     if(G.kr)for(const g of pr.groups){if(!g.done)continue;if((g.ty==='C'&&g.tiles>G.kr.cs)||(g.ty==='R'&&g.tiles>G.kr.os))wb+=Math.min(6,1+tilesLeft()/10)}
                        const rb=roseGain(q,t),gb=goldGain(pr,virt,s,lv);
-                       const tot=pv.v+bonus+wb+bfv+vb+cr+rb+gb+ghGain(q,t,s)+mkGain(q,lv)+wineGain(q,s,lv)-(q.br?3:0);const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
+                       const tot=pv.v+bonus+wb+bfv+vb+cr+rb+gb+ghGain(q,t,s)+mkGain(q,lv)+vilGain(key(q.x,q.y))+wineGain(q,s,lv)-(q.br?3:0);const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
   if(lv==='hard'&&all.length>1&&tilesLeft()>1)best=lookAhead(s,all)||best;
   if(lv==='easy'&&all.length){// mostly random, nudged toward points
     // a beatable first rival: mostly a random spot, one claim now and then, never a farmer; bridge spots only when no other spot exists
@@ -8651,7 +8837,7 @@ function backBest(s,lv){if(lv==='easy'||!G.ex.fe||tilesLeft()<=0)return null;con
   if(bw<1.5&&tilesLeft()>4*G.np)v+=1.5-bw;
   return v>0?{m:best,v}:null}
 // figure acts the code below knows (by name, or handled elsewhere: esc by escMove, bridge by the place step); any other act is judged by simBest
-const KNOWN_ACTS=['fig','skip','abb','barn','bridge','esc','back','lady','gate','spr','acro','pyr','tower','top'];
+const KNOWN_ACTS=['fig','skip','abb','barn','bridge','esc','back','lady','gate','spr','acro','pyr','tower','top','toll'];
 // the worth of the position G for seat s: each seat's score, plus for every open feature with a figure of p whose shares include p its worth (normal level) times the chance (1 for priories and fields), plus 0.5 per follower in supply (at most 4); s minus the best rival
 function posVal(s){const V={};for(const q of G.pl)V[q.i]=q.score;
   if(G.ex.go)for(const q of G.pl)V[q.i]+=goldPts(q.bars);
@@ -8682,6 +8868,7 @@ function extraFig(s,lv){const cache={};let best=null;
     else if(m.act==='spr'&&m.ac!=null){v=1}   // the sprite to a stack: worth 1
     else if(m.act==='spr'){const sv=q=>{const d=descRoot(find(q.s),lv);return 1.2*Math.min(4,tilesLeft()/G.np)*.7+3*((d.ty==='M'||d.ty==='F')?.5:d.p)};v=sv(m);
       const cur=G.spr&&G.spr.id&&G.figs.find(q=>q.p===s&&q.s+q.k+q.p===G.spr.id);if(cur)v-=sv(cur)}   // already with me: only the gain counts
+    else if(m.act==='toll'){const at=G.toll.at[s];v=tollVal(m.k)-(at?tollVal(at)+.6:0)-(lv==='easy'?1.2:.4)}
     else if(m.act==='back'){const b=backBest(s,lv);if(!b||b.m.s!==m.s||b.m.k!==m.k)continue;v=b.v}
     else if(m.act==='acro'){v=acroVal(m.k,s,lv);if(v<=0)continue}
     else if(m.act==='pyr'){v=pyrVal(m.k,s);if(v<=3)continue}
@@ -8730,7 +8917,7 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;if(G.co)return ai
   if(G.step==='cap')return aiCap(s);
   if(G.step==='fig'){const ok=AIPLAN&&AIPLAN.turn===G.turn&&AIPLAN.p===s&&!(G.ex.ph&&G.cur.ph)&&isLegal(AIPLAN.plan.fig,s);
     if(G.ex.sg||G.ex.sk){const es=escMove(s,lvOf(s));if(es)return es}   // the escape comes before the figure; the step stays 'fig'
-    if(G.wyr||G.tow||G.ex.ab||G.ex.hi||G.ex.ci||G.ex.fe||G.ex.ph||figMoves(s).some(m=>!KNOWN_ACTS.includes(m.act))){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;
+    if(G.wyr||G.tow||G.toll||G.ex.ab||G.ex.hi||G.ex.ci||G.ex.fe||G.ex.ph||figMoves(s).some(m=>!KNOWN_ACTS.includes(m.act))){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;
       // easy: an acrobat or pyramid only when no other figure is chosen, one time in three
       const ciE=e&&(e.m.act==='acro'||e.m.act==='pyr'||(e.m.act==='gate'&&e.m.ac!=null));
       if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||(ciE?!(ok&&AIPLAN.plan.figOpt)&&rnd(3)===0:rnd(3)===0)))return e.m}
@@ -8771,7 +8958,7 @@ function bestFigNow(s,lvIn){const lv=lvIn||lvOf(s);const T=G.tiles[G.cur.k];let 
   // first step: the shadow only when no other follower is in supply (see phFirstOk)
   for(const m of figMoves(s)){if(m.act!=='fig'||(m.k==='ph'&&!(G.ex.ph&&!ph2&&phFirstOk(s))))continue;const r=find(T.s0+m.l);const v=figValue(m.k==='ph'?'f':m.k,descRoot(r,lv),figsIn(r),s,lv);if(v>bv){bv=v;best=m}}
   if(ph2){for(const m of figMoves(s)){if(m.act!=='fig'||m.k!=='ph')continue;const r=find(T.s0+m.l);const v=figValue('ph',descRoot(r,lv),figsIn(r),s,lv);if(v>.8&&v>bv&&(lv!=='easy'||rnd(2)===0)){bv=v;best=m}}}
-  if(G.wyr||G.tow||G.ex.ab||G.ex.fe){const e=extraFig(s,lv);if(e&&e.v>Math.max(bv,.8)&&(lv!=='easy'||rnd(3)===0))best=e.m}
+  if(G.wyr||G.tow||G.toll||G.ex.ab||G.ex.fe){const e=extraFig(s,lv);if(e&&e.v>Math.max(bv,.8)&&(lv!=='easy'||rnd(3)===0))best=e.m}
   return best.act==='skip'?abbotHome(s)||best:best}
 // ---------- the abbey box: the abbey, the cart (the granary is in extraFig) ----------
 // gain of laying the abbey into hole (x,y) for seat s: a road or town it closes (its last open edge) pays me or costs me when a rival leads alone; a priory it surrounds frees its monk; my own monk may stand on the abbey
@@ -9574,8 +9761,8 @@ function showScore(d,next,final){const cells=featCells(d.r,d.k),w=d.win.length?d
 // ---------- the end count: unfinished roads, towns and priories, then farmers, then goods ----------
 function finalSteps(){const L=[];if(G.co)return L;
   for(const d of finalScores().det){let by1=null,pts=d.pts;
-    if(d.ty==='F'){by1=d.ptsBy;pts=by1[d.win[0]]}
-    const cap=d.ty==='S'?`${who(d.win[0])} +3: the sprite`:d.ty==='H'?`${who(d.win[0])} +${d.pts}: the showmaster`:d.ty==='A'?`${who(d.win[0])} +${d.pts}: the acrobats`:d.ty==='G$'?`${who(d.win[0])} +${d.pts}: gold bars`:d.ty==='FR'?`${who(d.win[0])} +${d.pts}: fruit`:d.ty==='MK'?`${who(d.win[0])} +${d.pts}: the tanners`:d.ty==='GO'?`${who(d.win[0])} −${-d.pts}: ghosts`:d.ty==='GF'?`${who(d.win[0])} +${d.pts}: gifts`:d.ty==='K'?`${who(d.win[0])} +${d.pts}: ${d.k==='outlaw'?'the outlaw':d.k==='rob'?'the robber':'the crown'}`:d.ty==='B'?`${who(d.win[0])} +${d.pts}: granary`:undefined;
+    if(d.ty==='F'||d.ptsBy){by1=d.ptsBy;pts=by1[d.win[0]]}
+    const cap=d.ty==='S'?`${who(d.win[0])} +3: the sprite`:d.ty==='H'?`${who(d.win[0])} +${d.pts}: the showmaster`:d.ty==='A'?`${who(d.win[0])} +${d.pts}: the acrobats`:d.ty==='G$'?`${who(d.win[0])} +${d.pts}: gold bars`:d.ty==='FR'?`${who(d.win[0])} +${d.pts}: fruit`:d.ty==='MK'?`${who(d.win[0])} +${d.pts}: the tanners`:d.ty==='GO'?`${who(d.win[0])} −${-d.pts}: ghosts`:d.ty==='TL'?`${who(d.win[0])} +${d.pts}: toll house`:d.ty==='DA'?`${d.win.map(who).join(' and ')} +3: ${d.k==='hall'?'the hall':'the church'}`:d.ty==='GF'?`${who(d.win[0])} +${d.pts}: gifts`:d.ty==='K'?`${who(d.win[0])} +${d.pts}: ${d.k==='outlaw'?'the outlaw':d.k==='rob'?'the robber':'the crown'}`:d.ty==='B'?`${who(d.win[0])} +${d.pts}: granary`:undefined;
     if(pts)L.push(n=>showScore({r:d.r,pts,by1,win:d.win,n:d.n,cap},n,true))}
   for(const p of G.pl)if(p.end.goods)L.push(n=>showScore({r:-1,pts:p.end.goods,win:[p.i],cap:`${who(p.i)} +${p.end.goods}: most goods`},n,true));
   return L}
@@ -9641,12 +9828,18 @@ const XPBOX=[
   {k:'be',pic:'chip',n:'Wagers',t:'10 tiles. Bet on the size of a road or town.',l:'Wagers'},
   {k:'hf',pic:'half',n:'Half tiles',t:'Three triangles each. Lay one instead of drawing.',l:'Half tiles'},
   {k:'gh',pic:'ghost',n:'Fog and ghosts',t:'60 tiles and a start of its own. Fog sends ghosts to followers; guards fear nothing.',l:'Fog and ghosts'},
-  {k:'mp',pic:'sheet',n:'Country map',t:'Ten sheets to choose from: squares, printed towns and links over the border.',l:'Country map'},
+  {k:'mp',pic:'sheet',n:'Country map',t:'Eleven maps to choose from: squares, printed towns and links over the border.',l:'Country map'},
   {k:'mk',pic:'mapchip',n:'Map markers',t:'30 markers for a country map. Points at once, and a rule of its own on each map.',l:'Map markers'},
-  {k:'wf',pic:'wheel',n:'Wheel of luck',t:'A big wheel starts the map. 19 tiles make the hog walk.',l:'Wheel'},
+  {k:'wf',pic:'wheel',n:'Wheel of luck',t:'A big wheel starts the map. 72 tiles of its own, 19 make the hog walk.',l:'Wheel'},
   {k:'cp',pic:'overseer',n:'The walled capital',t:'A city of 12 tiles starts the map. Helpers wait inside.',l:'Capital'},
-  {k:'fm',pic:'market',n:'The market city',t:'A city of 8 tiles starts the map. Its roads lead to four trades.',l:'Market city'},
-  ].filter(q=>!['wf','cp','fm','da'].includes(q.k));   // not in the game yet: the printed content is not complete (see boxpage.js)
+  {k:'fm',pic:'market',n:'The market city',t:'Four double tiles start the map. Their roads lead to four trades.',l:'Market city'},
+  {k:'tl',pic:'toll',n:'Toll houses',t:'10 tiles. A house at a crossroads takes toll from finished roads.',l:'Toll houses'},
+  {k:'fa',pic:'stall',n:'Fair tiles',t:'10 tiles, one a year. No rules of their own.',l:'Fair tiles'},
+  {k:'px',pic:'arcade',n:'The arcade',t:'1 tile. Swap two followers, or a town bonus at the end.',l:'Arcade'},
+  {k:'cz',pic:'shrine',n:'Sixth shrine',t:'1 tile for shrines and sieges. Followers slip out more easily.',l:'Sixth shrine'},
+  ];
+// the printed village rules, for the picker on the Extras page
+const VILS=[['Villages plain','Villages are normal squares.'],['One more tile','A tile laid on a village brings one more tile at once, once a turn.'],['2 points','A tile laid on a village costs 2 points.'],['Village roads','A finished road pays 2 more for each open village beside it.']];
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster',ph:'shadow',grd:'guard'};
 AIDELAY=Math.max(AIDELAY,950);   // rival steps are shown one at a time with a caption; tap the board to speed up
 Object.assign(UI,{rot:0,deg:0,turn:-1,stepKey:'',user:false,hint:null,aiT:0,tl:{},mp:{},fxSeen:0,view:{s:.4,x:0,y:0},camp:null,first:false,moved:false,
@@ -9763,8 +9956,10 @@ function whyNot(cx,cy){if(!G||!myTurn('place'))return;const b=boardEl().getBound
   if(TT[t].half&&!why)why='A short side must touch the land. The long side only fits another half tile.';
   if(!why)return;sfx('bad');UI.why=why+(UI.legal.some(g=>g.x===x&&g.y===y)?' Turn your tile.':'');renderStatus();clearTimeout(UI.whyT);UI.whyT=setTimeout(()=>{UI.why='';renderStatus()},3200)}
 // ---------- drawing a tile (rotated by its placement) ----------
-const tileInner=(t,r)=>{TXR=r|0;const o=`<g transform="rotate(${r*90} 50 50)">${tileSVG(t)}</g>`;TXR=0;return o};
-function tileSvg(t,r){return `<svg viewBox="0 0 100 100" aria-hidden="true">${tileInner(t,r)}</svg>`}
+// ill: the small pictures of this copy (see ILLS); illNow: those of the tile in hand
+const tileInner=(t,r,ill)=>{TXR=r|0;const o=`<g transform="rotate(${r*90} 50 50)">${tileSVG(t,ill?{ill}:null)}</g>`;TXR=0;return o};
+function tileSvg(t,r,ill){return `<svg viewBox="0 0 100 100" aria-hidden="true">${tileInner(t,r,ill)}</svg>`}
+const illNow=t=>G&&G.ill&&(G.ill[illId(t)]||[''])[0]||'',illOn=k=>G.im&&G.im[k]||'';
 // ---------- world: tiles, glowing placement spots ----------
 // the tiles that were laid: without the towns and links printed on a country map
 function laidKeys(){return G.ex&&G.ex.mp?G.order.filter(k=>!mapFixed(k)):G.order}
@@ -9777,13 +9972,13 @@ function renderTiles(){const w=$('#world');
   for(const k in UI.tl)if(!G.tiles[k]){UI.tl[k].remove();delete UI.tl[k]}
   const lastK=G.step==='fig'&&G.cur?G.cur.k:G.order[G.order.length-1];
   for(const k of G.order){const T=G.tiles[k];let e=UI.tl[k];const [x,y]=unkey(k);
-    if(!e){e=document.createElement('div');e.className='tl';e.style.left=x*100+'px';e.style.top=y*100+'px';e.innerHTML=tileSvg(T.t,T.r);e._t=T.t;e.classList.toggle('hf',!!(TT[T.t].half||TT[T.t].stub));if(G.order.length>1&&G.cur)e.style.setProperty('--pc',PCOL[G.cur.p]);if(UI.seenInit&&!UI.flown)e.classList.add('drop');w.appendChild(e);UI.tl[k]=e}
-    else if(e._t!==T.t){e.innerHTML=tileSvg(T.t,T.r);e._t=T.t;e.classList.toggle('hf',!!(TT[T.t].half||TT[T.t].stub))}   // the kind changed (a bridge went on): draw the picture anew
+    if(!e){e=document.createElement('div');e.className='tl';e.style.left=x*100+'px';e.style.top=y*100+'px';e.innerHTML=tileSvg(T.t,T.r,illOn(k));e._t=T.t;e.classList.toggle('hf',!!(TT[T.t].half||TT[T.t].stub));if(G.order.length>1&&G.cur)e.style.setProperty('--pc',PCOL[G.cur.p]);if(UI.seenInit&&!UI.flown)e.classList.add('drop');w.appendChild(e);UI.tl[k]=e}
+    else if(e._t!==T.t){e.innerHTML=tileSvg(T.t,T.r,illOn(k));e._t=T.t;e.classList.toggle('hf',!!(TT[T.t].half||TT[T.t].stub))}   // the kind changed (a bridge went on): draw the picture anew
     e.classList.toggle('last',k===lastK&&G.order.length>1)}
   UI.seenInit=true}
 function renderGlows(){const w=$('#world');for(const e of w.querySelectorAll('.glow'))e.remove();
   document.getElementById('gp').innerHTML='';
-  if(!myTurn('place'))return;const t=G.cur.t;document.getElementById('gp').innerHTML=tileInner(t,UI.rot);
+  if(!myTurn('place'))return;const t=G.cur.t;document.getElementById('gp').innerHTML=tileInner(t,UI.rot,illNow(t));
   for(const g of UI.legal){if(g.r!==UI.rot)continue;    const b=document.createElement('button');b.className='glow'+(g.b?' gbr':'');b.style.left=g.x*100+'px';b.style.top=g.y*100+'px';b.setAttribute('aria-label',`Place tile here: column ${g.x}, row ${g.y}`);
      b.dataset.x=g.x;b.dataset.y=g.y;b.innerHTML='<svg viewBox="0 0 100 100"><use href="#gp"/></svg>'+(g.b?'<span class="gbrp" aria-hidden="true">'+xpSvg('bridge')+'</span>':'');
     if(UI.hint&&UI.hint.x===g.x&&UI.hint.y===g.y&&UI.hint.r===UI.rot)b.classList.add('hintspot');if(UI.sel&&UI.sel.x===g.x&&UI.sel.y===g.y)b.classList.add('sel');
@@ -9845,9 +10040,9 @@ function renderMeeples(){const live={},seen={};
   placeOverlay()}
 function renderFigSpots(){for(const e of [...$('#ov').children])if(e.classList.contains('fglow'))e.remove();
   for(const e of document.querySelectorAll('.tl.lift,.mp.under')){e.classList.remove('lift','under');e.style.scale=''}
-  UI.figs=[];keepSpots();signSpots();giftSpots();mageSpots();msgSpots();goldSpots();landSpots();feverSpots();fleeSpots();wplagSpots();ghostSpots();xp3Spots();swapSpots();betSpots();capSpotsIn();if(!myTurn('fig')){if(G&&myTurn('cap'))capSpots();if(G&&myTurn('pre'))preSpots();if(G&&myTurn('cart'))cartSpots();return}const p=sideToAct(),T=G.tiles[G.cur.k],FM0=figMoves(p),prM=!!UI.prot&&FM0.some(m=>m.pr||m.act==='prot'),FM=FM0.filter(m=>m.act!=='prot'&&(m.act!=='fig'||!!m.pr===prM)),all=FM.filter(m=>m.act==='fig'),ex=FM.filter(m=>m.act==='gate'||m.act==='lady'||m.act==='spr'||m.act==='tower'||m.act==='top');
-  {const keep=FM.some(m=>(m.act==='fig'||m.act==='gate')&&m.k===UI.figK)||(UI.figK==='brn'&&FM.some(m=>m.act==='barn'))||(UI.figK==='bridge'&&FM.some(m=>m.act==='bridge'))||(['lady','spr','tower','top'].includes(UI.figK)&&ex.some(m=>m.act===UI.figK))||(UI.figK==='acro'&&FM.some(m=>m.act==='acro'))||(UI.figK==='pyr'&&FM.some(m=>m.act==='pyr'))||(UI.figK==='esc'&&FM.some(m=>m.act==='esc'))||(UI.figK==='back'&&FM.some(m=>m.act==='back'));
-    if(!keep){const g=FM.find(m=>m.act==='gate');UI.figK=all.length?all[0].k:g?g.k:ex.some(m=>m.act==='lady')?'lady':ex.some(m=>m.act==='spr')?'spr':ex.some(m=>m.act==='tower')?'tower':ex.some(m=>m.act==='top')?'top':'f'}}
+  UI.figs=[];keepSpots();signSpots();giftSpots();mageSpots();msgSpots();goldSpots();landSpots();feverSpots();fleeSpots();wplagSpots();ghostSpots();xp3Spots();swapSpots();betSpots();capSpotsIn();if(!myTurn('fig')){if(G&&myTurn('cap'))capSpots();if(G&&myTurn('pre'))preSpots();if(G&&myTurn('cart'))cartSpots();return}const p=sideToAct(),T=G.tiles[G.cur.k],FM0=figMoves(p),prM=!!UI.prot&&FM0.some(m=>m.pr||m.act==='prot'),FM=FM0.filter(m=>m.act!=='prot'&&(m.act!=='fig'||!!m.pr===prM)),all=FM.filter(m=>m.act==='fig'),ex=FM.filter(m=>m.act==='gate'||m.act==='lady'||m.act==='spr'||m.act==='tower'||m.act==='top'||m.act==='toll');
+  {const keep=FM.some(m=>(m.act==='fig'||m.act==='gate')&&m.k===UI.figK)||(UI.figK==='brn'&&FM.some(m=>m.act==='barn'))||(UI.figK==='bridge'&&FM.some(m=>m.act==='bridge'))||(['lady','spr','tower','top','toll'].includes(UI.figK)&&ex.some(m=>m.act===UI.figK))||(UI.figK==='acro'&&FM.some(m=>m.act==='acro'))||(UI.figK==='pyr'&&FM.some(m=>m.act==='pyr'))||(UI.figK==='esc'&&FM.some(m=>m.act==='esc'))||(UI.figK==='back'&&FM.some(m=>m.act==='back'));
+    if(!keep){const g=FM.find(m=>m.act==='gate');UI.figK=all.length?all[0].k:g?g.k:ex.some(m=>m.act==='lady')?'lady':ex.some(m=>m.act==='spr')?'spr':ex.some(m=>m.act==='tower')?'tower':ex.some(m=>m.act==='top')?'top':ex.some(m=>m.act==='toll')?'toll':'f'}}
   const moves=UI.crown?[]:all.filter(m=>m.k===UI.figK&&!m.ab),abMoves=UI.crown?[]:all.filter(m=>m.k===UI.figK&&m.ab);   // abbot moves (ab:1) show as a pair beside the monk move, see below
   const byL={},byA={};for(const m of moves)(byL[m.l]=byL[m.l]||[]).push(m);for(const m of abMoves)(byA[m.l]=byA[m.l]||[]).push(m);
   const [tx,ty]=unkey(G.cur.k),cx=tx*100+50,cy=ty*100+50,up=innerWidth>=1024&&!UI.prot&&!UI.tun&&!UI.crown?Math.max(1,170/(UI.view.s*100)):1;   // laptop, late game: the new tile is held up larger, so I see which road is which; the map keeps its size
@@ -9930,7 +10125,7 @@ function handInner(){const h=$('#hand');
   if(G.over||!G.cur){h.innerHTML=`<div id="hinfo"><span class="big">Valley complete</span></div>`;return}
   const mine=myTurn(),c=PCOL[G.cur.p];
   if(G.step==='place'){const t=G.cur.t;
-    if(!UI.handKey||UI.handKey!==G.turn){UI.handKey=G.turn;UI.deg=UI.rot*90;h.innerHTML=`<button id="htile" style="--c:${c}" aria-label="Turn the tile"><div class="spin">${tileSvg(t,0)}</div></button><button id="hturn" type="button" aria-label="Turn the tile"><i class="tarr"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.6v4.2h-4.2"/></svg></i><span>Turn</span></button>`;$('#hturn').addEventListener('click',rotate);$('#htile').classList.add('nospin');$('#htile').addEventListener('click',()=>{if(UI.dragJust&&Date.now()-UI.dragJust<450)return;if(myTurn('place'))rotate()});hookDrag($('#htile'));setTimeout(()=>$('#htile')&&$('#htile').classList.remove('nospin'),30)}
+    if(!UI.handKey||UI.handKey!==G.turn){UI.handKey=G.turn;UI.deg=UI.rot*90;h.innerHTML=`<button id="htile" style="--c:${c}" aria-label="Turn the tile"><div class="spin">${tileSvg(t,0,illNow(t))}</div></button><button id="hturn" type="button" aria-label="Turn the tile"><i class="tarr"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.6v4.2h-4.2"/></svg></i><span>Turn</span></button>`;$('#hturn').addEventListener('click',rotate);$('#htile').classList.add('nospin');$('#htile').addEventListener('click',()=>{if(UI.dragJust&&Date.now()-UI.dragJust<450)return;if(myTurn('place'))rotate()});hookDrag($('#htile'));setTimeout(()=>$('#htile')&&$('#htile').classList.remove('nospin'),30)}
     const b=$('#htile');b.disabled=!myTurn('place');b.classList.toggle('mine',myTurn('place'));b.classList.toggle('hf',!!TT[t].half);b.style.setProperty('--c',c);$('#hturn').hidden=!(myTurn('place')&&UI.rots.length>1);
     b.querySelector('.spin').style.transform=`rotate(${UI.deg}deg)`;giftTray(h);fleeTray(h);halfBack(h);let hp=$('#hplace');const want=!!(UI.sel&&myTurn('place'));h.classList.toggle('hassel',want);
     if(want&&!hp){hp=document.createElement('button');hp.id='hplace';hp.type='button';hp.textContent='Place here';hp.addEventListener('click',()=>{if(UI.sel)placeAt(UI.sel.x,UI.sel.y)});h.appendChild(hp)}else if(!want&&hp)hp.remove();
@@ -9951,7 +10146,7 @@ function handInner(){const h=$('#hand');
   else if(G.step==='swapw'&&G.fair){UI.handKey=null;if(myTurn('swapw'))swapHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='baz'||G.step==='rob'||G.step==='msg'||G.step==='msg1'||G.step==='wplag'||G.step==='ghost'||G.step==='bet'||G.step==='betw'||G.step==='mkt'||G.step==='capout'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='fig'){UI.handKey=null;
-    if(myTurn()){const ab=abbotOut(G.cur.p),s=P(G.cur.p).sup,FM=figMoves(G.cur.p),can=new Set(FM.filter(m=>m.act==='fig'||m.act==='gate').map(m=>m.k));h.innerHTML=`<div class="supply" aria-label="Your followers left">${[['meeple',s.f],['champ',s.big],['mason',s.bld],['hog',s.pig],['abbot',s.abb],['reeve',s.may],['cart',s.car],['shepherd',s.shp],['showmaster',s.shw],['shadow',s.ph],['guard',s.grd]].filter(q=>q[1]).map(q=>{const k=Object.keys(FIGICON).find(x=>FIGICON[x]===q[0]);return `<button type="button" data-k="${k}" aria-pressed="${k===UI.figK}" aria-label="${FIGN[k]}, ${q[1]} left"${can.has(k)?'':' disabled'}>${fi(q[0],G.cur.p)}<b>${q[1]}</b></button>`}).join('')||'<em>None left</em>'}${FM.some(m=>m.act==='lady')?`<button type="button" data-k="lady" aria-label="Send a knight home" aria-pressed="${UI.figK==='lady'}">${xpSvg('lady')}</button>`:''}${FM.some(m=>m.act==='spr')?`<button type="button" data-k="spr" aria-label="Call the sprite" aria-pressed="${UI.figK==='spr'}">${xpSvg('sprite')}</button>`:''}${FM.some(m=>m.act==='tower')?`<button type="button" data-k="tower" aria-label="Build a tower floor" aria-pressed="${UI.figK==='tower'}">${xpSvg('tower')}<b>${P(G.cur.p).fl}</b></button>`:''}${FM.some(m=>m.act==='top')?`<button type="button" data-k="top" aria-label="Put a follower on a tower" aria-pressed="${UI.figK==='top'}">${fi('meeple',G.cur.p)}<span style="display:inline-block;width:22px;height:22px">${xpSvg('tower')}</span></button>`:''}${FM.some(m=>m.act==='barn')?`<button type="button" data-k="brn" aria-label="Granary" aria-pressed="${UI.figK==='brn'}">${xpPiece('brn',G.cur.p)}</button>`:''}${G.whl&&FM.some(m=>m.act==='crown')?`<button type="button" data-k="crown" aria-label="Wheel" aria-pressed="${!!UI.crown}" class="wheelb">${xpSvg('wheel')}</button>`:''}${FM.some(m=>m.act==='bridge')?`<button type="button" data-k="bridge" aria-label="Bridge, ${P(G.cur.p).brg} left" aria-pressed="${UI.figK==='bridge'}">${xpSvg('bridge')}<b>${P(G.cur.p).brg}</b></button>`:''}${FM.some(m=>m.act==='tun')?`<button type="button" data-k="tun" class="tunb" aria-label="Tunnel, ${P(G.cur.p).tun} tokens left" aria-pressed="${!!UI.tun}">${xpSvg('tunnel')}<b>${P(G.cur.p).tun}</b><span>Tunnel</span></button>`:''}${FM.some(m=>m.pr||m.act==='prot')?`<button type="button" data-k="prot" class="protb" aria-label="Protect a follower" aria-pressed="${!!UI.prot}">${xpSvg('fork')}<b>Protect</b></button>`:''}${G.ex.fl&&FM.some(m=>m.act==='fly')?`<button type="button" data-k="fly" aria-label="Send a glider off" aria-pressed="false">${xpSvg('glider')}</button>`:''}${FM.some(m=>m.act==='esc')?`<button type="button" data-k="esc" aria-label="Slip a follower out of the town" aria-pressed="${UI.figK==='esc'}">${xpSvg('esc')}</button>`:''}${FM.some(m=>m.act==='back')?`<button type="button" data-k="back" aria-label="Take a figure home" aria-pressed="${UI.figK==='back'}">${xpSvg('firework')}</button>`:''}${FM.some(m=>m.act==='acro')?`<button type="button" data-k="acro" aria-label="Acrobat" aria-pressed="${UI.figK==='acro'}">${xpSvg('acro')}</button>`:''}${FM.some(m=>m.act==='pyr')?`<button type="button" data-k="pyr" aria-label="Score a full stack" aria-pressed="${UI.figK==='pyr'}">${xpSvg('acro')}<b>15</b></button>`:''}${FM.filter(m=>m.act==='house').map(m=>`<button type="button" data-k="house-${m.b}" aria-label="Put up a ${HOUSE_KIND[m.b][1].toLowerCase()}">${xpSvg(HOUSE_KIND[m.b][0])}<b>${P(G.cur.p).bld[m.b]}</b></button>`).join('')}</div>${ab!=null?`<button id="habb"><b>Abbot home</b><span>+${nbrCount(G.fd[ab].x,G.fd[ab].y)}</span></button>`:''}<button id="hskip">Skip</button>`;if(ab!=null)$('#habb').addEventListener('click',onAbbot);$('#hskip').addEventListener('click',()=>onSkip());for(const b of h.querySelectorAll('.supply button'))b.addEventListener('click',()=>holdFig(b.dataset.k));trimTray(h)}
+    if(myTurn()){const ab=abbotOut(G.cur.p),s=P(G.cur.p).sup,FM=figMoves(G.cur.p),can=new Set(FM.filter(m=>m.act==='fig'||m.act==='gate').map(m=>m.k));h.innerHTML=`<div class="supply" aria-label="Your followers left">${[['meeple',s.f],['champ',s.big],['mason',s.bld],['hog',s.pig],['abbot',s.abb],['reeve',s.may],['cart',s.car],['shepherd',s.shp],['showmaster',s.shw],['shadow',s.ph],['guard',s.grd]].filter(q=>q[1]).map(q=>{const k=Object.keys(FIGICON).find(x=>FIGICON[x]===q[0]);return `<button type="button" data-k="${k}" aria-pressed="${k===UI.figK}" aria-label="${FIGN[k]}, ${q[1]} left"${can.has(k)?'':' disabled'}>${fi(q[0],G.cur.p)}<b>${q[1]}</b></button>`}).join('')||'<em>None left</em>'}${FM.some(m=>m.act==='lady')?`<button type="button" data-k="lady" aria-label="Send a knight home" aria-pressed="${UI.figK==='lady'}">${xpSvg('lady')}</button>`:''}${FM.some(m=>m.act==='spr')?`<button type="button" data-k="spr" aria-label="Call the sprite" aria-pressed="${UI.figK==='spr'}">${xpSvg('sprite')}</button>`:''}${FM.some(m=>m.act==='tower')?`<button type="button" data-k="tower" aria-label="Build a tower floor" aria-pressed="${UI.figK==='tower'}">${xpSvg('tower')}<b>${P(G.cur.p).fl}</b></button>`:''}${FM.some(m=>m.act==='top')?`<button type="button" data-k="top" aria-label="Put a follower on a tower" aria-pressed="${UI.figK==='top'}">${fi('meeple',G.cur.p)}<span style="display:inline-block;width:22px;height:22px">${xpSvg('tower')}</span></button>`:''}${FM.some(m=>m.act==='toll')?`<button type="button" data-k="toll" class="tollb" aria-label="${G.toll.at[G.cur.p]?'Move your toll house':'Put your toll house'}" aria-pressed="${UI.figK==='toll'}">${tollPic(G.cur.p)}</button>`:''}${FM.some(m=>m.act==='barn')?`<button type="button" data-k="brn" aria-label="Granary" aria-pressed="${UI.figK==='brn'}">${xpPiece('brn',G.cur.p)}</button>`:''}${G.whl&&FM.some(m=>m.act==='crown')?`<button type="button" data-k="crown" aria-label="Wheel" aria-pressed="${!!UI.crown}" class="wheelb">${xpSvg('wheel')}</button>`:''}${FM.some(m=>m.act==='bridge')?`<button type="button" data-k="bridge" aria-label="Bridge, ${P(G.cur.p).brg} left" aria-pressed="${UI.figK==='bridge'}">${xpSvg('bridge')}<b>${P(G.cur.p).brg}</b></button>`:''}${FM.some(m=>m.act==='tun')?`<button type="button" data-k="tun" class="tunb" aria-label="Tunnel, ${P(G.cur.p).tun} tokens left" aria-pressed="${!!UI.tun}">${xpSvg('tunnel')}<b>${P(G.cur.p).tun}</b><span>Tunnel</span></button>`:''}${FM.some(m=>m.pr||m.act==='prot')?`<button type="button" data-k="prot" class="protb" aria-label="Protect a follower" aria-pressed="${!!UI.prot}">${xpSvg('fork')}<b>Protect</b></button>`:''}${G.ex.fl&&FM.some(m=>m.act==='fly')?`<button type="button" data-k="fly" aria-label="Send a glider off" aria-pressed="false">${xpSvg('glider')}</button>`:''}${FM.some(m=>m.act==='esc')?`<button type="button" data-k="esc" aria-label="Slip a follower out of the town" aria-pressed="${UI.figK==='esc'}">${xpSvg('esc')}</button>`:''}${FM.some(m=>m.act==='back')?`<button type="button" data-k="back" aria-label="Take a figure home" aria-pressed="${UI.figK==='back'}">${xpSvg('firework')}</button>`:''}${FM.some(m=>m.act==='acro')?`<button type="button" data-k="acro" aria-label="Acrobat" aria-pressed="${UI.figK==='acro'}">${xpSvg('acro')}</button>`:''}${FM.some(m=>m.act==='pyr')?`<button type="button" data-k="pyr" aria-label="Score a full stack" aria-pressed="${UI.figK==='pyr'}">${xpSvg('acro')}<b>15</b></button>`:''}${FM.filter(m=>m.act==='house').map(m=>`<button type="button" data-k="house-${m.b}" aria-label="Put up a ${HOUSE_KIND[m.b][1].toLowerCase()}">${xpSvg(HOUSE_KIND[m.b][0])}<b>${P(G.cur.p).bld[m.b]}</b></button>`).join('')}</div>${ab!=null?`<button id="habb"><b>Abbot home</b><span>+${nbrCount(G.fd[ab].x,G.fd[ab].y)}</span></button>`:''}<button id="hskip">Skip</button>`;if(ab!=null)$('#habb').addEventListener('click',onAbbot);$('#hskip').addEventListener('click',()=>onSkip());for(const b of h.querySelectorAll('.supply button'))b.addEventListener('click',()=>holdFig(b.dataset.k));trimTray(h)}
     else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='cap'){UI.handKey=null;
     if(myTurn()){h.innerHTML='<button id="hskip">Take nobody</button>';$('#hskip').addEventListener('click',()=>performMove({act:'nocap'},sideToAct()))}
@@ -9966,13 +10161,13 @@ function handInner(){const h=$('#hand');
     else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}}
 // many extras: more than six pieces in the tray, then those that cannot be used now are left out
 function trimTray(h){const B=[...h.querySelectorAll('.supply button')];if(B.length>6)for(const b of B)if(b.disabled&&b.getAttribute('aria-pressed')!=='true')b.remove();h.classList.toggle('many',h.querySelectorAll('.supply button').length>6)}
-function holdFig(k){if(k==='crown'){crownTap();return}if(k==='prot'){protTap();return}if(k==='tun'){tunTap();return}if(k==='fly'){flyTap();return}if(UI.figK===k||!myTurn('fig'))return;if(k.startsWith('house-')){if(!UI.moved)performMove({act:'house',b:k.slice(6)},sideToAct());return}UI.figK=k;UI.gateR=null;if(G.wyr||G.tow)xpCam();sfx('click');renderFigSpots();renderHand();renderStatus();updateGhost()}   // tray: choose which piece to place
+function holdFig(k){if(k==='crown'){crownTap();return}if(k==='prot'){protTap();return}if(k==='tun'){tunTap();return}if(k==='fly'){flyTap();return}if(UI.figK===k||!myTurn('fig'))return;if(k.startsWith('house-')){if(!UI.moved)performMove({act:'house',b:k.slice(6)},sideToAct());return}UI.figK=k;UI.gateR=null;if(G.wyr||G.tow)xpCam();if(k==='toll')tollCam();sfx('click');renderFigSpots();renderHand();renderStatus();updateGhost()}   // tray: choose which piece to place
 // ---------- drag the real tile from the tray onto a glowing square (a tap still turns it) ----------
 function glowAt(x,y){for(const g of document.querySelectorAll('#world .glow')){if(g.style.visibility==='hidden')continue;const r=g.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)return g}return null}
 function hookDrag(b){if(!b||b._dg)return;b._dg=1;
   b.addEventListener('pointerdown',e=>{if(!myTurn('place')||UI.drag)return;UI.drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,on:false};try{b.setPointerCapture(e.pointerId)}catch(x){}});
   b.addEventListener('pointermove',e=>{const d=UI.drag;if(!d||d.id!==e.pointerId)return;
-    if(!d.on){if(Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<10)return;d.on=true;const gh=document.createElement('div');gh.id='dragtile';gh.style.setProperty('--c',PCOL[G.cur.p]);gh.innerHTML=tileSvg(G.cur.t,UI.rot);document.body.appendChild(gh);d.gh=gh;b.classList.add('lifted');sfx('click')}
+    if(!d.on){if(Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<10)return;d.on=true;const gh=document.createElement('div');gh.id='dragtile';gh.style.setProperty('--c',PCOL[G.cur.p]);gh.innerHTML=tileSvg(G.cur.t,UI.rot,illNow(G.cur.t));document.body.appendChild(gh);d.gh=gh;b.classList.add('lifted');sfx('click')}
     const sz=Math.max(60,Math.min(120,UI.view.s*100));d.gh.style.width=d.gh.style.height=sz+'px';d.gh.style.transform=`translate(${e.clientX-sz/2}px,${e.clientY-sz/2}px)`;
     const g=glowAt(e.clientX,e.clientY);if(g!==d.over){if(d.over)d.over.classList.remove('dragover');if(g){g.classList.add('dragover');buzz(6)}d.over=g}});
   const end=e=>{const d=UI.drag;if(!d||d.id!==e.pointerId)return;UI.drag=null;b.classList.remove('lifted');if(!d.on)return;UI.dragJust=Date.now();if(d.gh)d.gh.remove();if(d.over)d.over.classList.remove('dragover');
@@ -10030,6 +10225,7 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else if(me&&G.step==='fig'&&UI.figK==='spr')t='Tap a follower for the sprite.';
     else if(me&&G.step==='fig'&&UI.figK==='tower')t='Tap a base or tower to build on.';
     else if(me&&G.step==='fig'&&UI.figK==='top')t='Tap a tower. It closes.';
+    else if(me&&G.step==='fig'&&UI.figK==='toll')t='Tap a crossroads for your toll house.';
     else if(me&&G.step==='fig'&&G.ex.ph&&G.cur.ph)t='Add your shadow helper, or Skip.';
     else if(me&&G.step==='fig'&&UI.figK==='acro')t='Tap an acrobat tile.';
     else if(me&&G.step==='fig'&&UI.figK==='esc')t='Tap a follower to slip out of the town.';
@@ -10058,7 +10254,7 @@ function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G
     const cnt=r=>UI.legal.filter(g=>g.r===r).length;let best=UI.rots[0];for(const r of UI.rots)if(cnt(r)>cnt(best))best=r;UI.rot=best;
     if(hintOn()){try{const plan=aiPlan(G.cur.p,'normal');UI.hint={x:plan.place.x,y:plan.place.y,r:plan.place.r};UI.rot=plan.place.r;UI.hintFig=null}catch(e){UI.hint=null}}
     UI.deg=UI.rot*90;UI.user=false;UI.sel=null;UI.camDue=()=>camAim()}
-  else if(myTurn('fig')){UI.legal=[];UI.hintFig=hintOn()?bestFigNow(G.cur.p,'normal'):null;UI.figK='f';if(!UI.user)UI.camDue=figMoves(G.cur.p).some(m=>m.act==='gate')?()=>xpCam():figMoves(G.cur.p).some(m=>m.act==='esc'||m.act==='back')?()=>festCam():()=>zoomTile(G.cur.k,true)}
+  else if(myTurn('fig')){UI.legal=[];UI.hintFig=hintOn()?bestFigNow(G.cur.p,'normal'):null;UI.figK='f';if(!UI.user)UI.camDue=figMoves(G.cur.p).some(m=>m.act==='gate')?()=>xpCam():figMoves(G.cur.p).some(m=>m.act==='esc'||m.act==='back')?()=>festCam():!figMoves(G.cur.p).some(m=>m.act==='fig')&&figMoves(G.cur.p).some(m=>m.act==='toll')?()=>tollCam():()=>zoomTile(G.cur.k,true)}
   else if(myTurn('pre')){UI.legal=[];UI.camDue=()=>preCam()}
   else if(myTurn('cart')){UI.legal=[];UI.camDue=()=>cartCam()}
   else if(myTurn('keep')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>keepCam()}
@@ -10074,7 +10270,7 @@ function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G
   else if(myTurn('wyrm')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>{const [x,y]=unkey(G.wyr.at);if(PHONE())tweenView(frameCells([[x-1,y-1],[x+1,y+1]],GLOWMIN(),CAMMAX()),420);else camSpot(x,y)}}
   else{UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null}}
 // ---------- the main render ----------
-function render(){if(!G)return;syncTurn();slingSync();renderTop();renderTiles();renderGlows();renderMeeples();renderNeutrals();renderMapChips();renderCo();renderFigSpots();wyrmSpots();renderHand();ferryRing();renderStatus();bazPanel();robPanel();fairPanel();betPanel();capoutPanel();marketPanel();fruitPanel();giftPanel();msgPanel();renderSheet();if(UI.camDue){const f=UI.camDue;UI.camDue=null;f()}updateGhost();placeOverlay();ensureGlowVisible();setTimeout(ensureGlowVisible,500);hlpAfter()}
+function render(){if(!G)return;syncTurn();slingSync();renderTop();renderTiles();renderGlows();renderMeeples();renderNeutrals();renderMapChips();renderTolls();renderCo();renderFigSpots();wyrmSpots();renderHand();ferryRing();renderStatus();bazPanel();robPanel();fairPanel();betPanel();capoutPanel();marketPanel();fruitPanel();giftPanel();msgPanel();renderSheet();if(UI.camDue){const f=UI.camDue;UI.camDue=null;f()}updateGhost();placeOverlay();ensureGlowVisible();setTimeout(ensureGlowVisible,500);hlpAfter()}
 function save(){if(UI.tut||UI.coach||UI.lesson)return;try{if(G&&!G.over&&G.pl.some(p=>p.human)&&!UI.camp)localStorage.setItem(SAVE,JSON.stringify(G));else localStorage.removeItem(SAVE)}catch(e){}}
 function refresh(){if(UI.sim||!G)return;const mv=UI.mv,ev=UI.fx.slice(UI.fxSeen),keep=UI.step;UI.mv=null;const fl=UI.flown;stopShow();UI.flown=fl;UI.step=keep;const L=showOn()?showSteps(ev,mv):[];
   if(!L.length){settle();return}
@@ -10155,12 +10351,12 @@ function savedGame(){try{const g=JSON.parse(localStorage.getItem(SAVE));return g
 // the extras: every offered box is on from the first visit; a box not offered yet (h) stays off. The abbot belongs to today's base box.
 const XTRA=Object.fromEntries([['river','River'],['ic','Taverns'],['tb','Merchants'],...XPBOX.filter(q=>!q.r).map(q=>[q.k,q.l])]),XNOTYET=['ms'],XSTART=['sc','wr','cp','wf','fm','gh','mp'],XDONE=Object.keys(XTRA).filter(k=>k!=='mk'&&!XNOTYET.includes(k)&&!XSTART.includes(k)&&!XPBOX.some(q=>q.k===k&&q.h));   // XNOTYET: coverage.json still has open rows
 // boxes with a start of their own (XSTART) forbid the rivers and each other: the rivers are on by default; switching one on switches the others off
-function startPick(o,k){if(o[k]&&XTRA[k])o.co=0;if(k==='mk'&&o.mk&&!o.mp){o.mp=true;startPick(o,'mp')}
+function startPick(o,k){if(o[k]&&XTRA[k])o.co=0;if(k==='mk'&&o.mk&&!o.mp){o.mp=true;startPick(o,'mp')}if(k==='cz'&&o.cz)o.sh=o.sg=true;   // the sixth shrine belongs to these two
   if(o[k]&&XSTART.includes(k))for(const q of ['river','r2','r3',...XSTART])if(q!==k)o[q]=false;if(k==='river'&&!o.river)o.r3=false;if(k==='r3'&&o.r3)o.river=true;if(o[k]&&(k==='river'||k==='r2'||k==='r3'))for(const q of XSTART)o[q]=false}
 const xOn=o=>Object.keys(XTRA).filter(k=>o[k]);
 const xLine=o=>{if(o.co)return `Together against the fog, level ${o.co}`;const n=xOn(o).length;return n?`With ${n} extra${n>1?'s':''}`+(n>8?'. Tap one below to switch it off.':': '+xOn(o).map(k=>k==='mp'?'the map '+MAPS[o.map-1].nm:XTRA[k]).join(', ')):'Base box only'};
 function setExtras(all){const o=UI.setup;o.co=0;for(const k in XTRA)o[k]=all&&XDONE.includes(k);setupSave()}
-function setupClamp(){const o=UI.setup;if(!MAPS[o.map-1])o.map=1;const co=o.co,cap=o.ic&&!co?6:5;if(o.r3)o.river=true;if(o.river||o.r2)startPick(o,o.river?'river':'r2');else{const k=XSTART.find(q=>o[q]);if(k)startPick(o,k)}if(!o.mp)o.mk=false;o.co=co;o.people=Math.max(1,Math.min(cap,o.people));o.rivals=Math.max(o.people>1||o.co?0:1,Math.min(cap-o.people,o.rivals))}
+function setupClamp(){const o=UI.setup;if(!MAPS[o.map-1])o.map=1;if(!VILS[o.vil])o.vil=0;const co=o.co,cap=o.ic&&!co?6:5;if(o.r3)o.river=true;if(o.river||o.r2)startPick(o,o.river?'river':'r2');else{const k=XSTART.find(q=>o[q]);if(k)startPick(o,k)}if(!o.mp)o.mk=false;o.co=co;o.people=Math.max(1,Math.min(cap,o.people));o.rivals=Math.max(o.people>1||o.co?0:1,Math.min(cap-o.people,o.rivals))}
 function showStart(){setupClamp();closeMenu();UI.endShown=false;const o=UI.setup,sv=savedGame();
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const tg=(k,t)=>`<button class="opt" data-t="${k}" aria-pressed="${!!o[k]}">${t}</button>`;
@@ -10197,7 +10393,7 @@ function showGoal(){const o=$('#goal');if(o)o.remove();return;if(UI.coach||UI.tu
   d.innerHTML='<h2>How you win</h2><p class="gwin">Have the most points when the last tile is laid.</p><ul><li>Put a follower on a road, town or priory.</li><li>Finish it, and you score. Towns pay double.</li><li>Farmers in fields score at the very end.</li></ul><button type="button" id="goalok">Got it, start</button>';
   $('#app').appendChild(d);$('#goalok').addEventListener('click',()=>d.remove())}
 function setupOpts(){setupClamp();   // co: together against the fog, its own tiles only
-  const s=UI.setup,np=s.people+s.rivals,seats=[];for(let i=0;i<np;i++)seats.push(i<s.people?'human':'ai');return {np,seats,lv:seats.map(()=>s.co?'hard':s.lv),draw:true,ex:s.co?{co:s.co}:Object.assign({river:s.river,ic:s.ic,tb:s.tb,abb:s.abb},Object.fromEntries(XPBOX.filter(q=>!q.r).map(q=>[q.k,!!s[q.k]])),s.mp?{map:s.map}:{}),...(XPBOX.some(q=>q.r&&s[q.k])?{rules:Object.fromEntries(XPBOX.filter(q=>q.r&&s[q.k]).map(q=>[q.k,true]))}:{})}}
+  const s=UI.setup,np=s.people+s.rivals,seats=[];for(let i=0;i<np;i++)seats.push(i<s.people?'human':'ai');return {np,seats,lv:seats.map(()=>s.co?'hard':s.lv),draw:true,ex:s.co?{co:s.co}:Object.assign({river:s.river,ic:s.ic,tb:s.tb,abb:s.abb},Object.fromEntries(XPBOX.filter(q=>!q.r).map(q=>[q.k,!!s[q.k]])),s.mp?{map:s.map,...(s.vil?{vil:s.vil}:{})}:{}),...(XPBOX.some(q=>q.r&&s[q.k])?{rules:Object.fromEntries(XPBOX.filter(q=>q.r&&s[q.k]).map(q=>[q.k,true]))}:{})}}
 function resetUI(){stopShow();UI.mv=null;{const pi=$('#pinfo');if(pi)pi.remove()}UI.recap="";UI.rv=null;UI.rvLine="";UI.capQ=[];UI.cap=null;UI.capCur=0;clearTimeout(UI.capT);UI.fx.length=0;UI.fxSeen=0;UI.turn=-1;UI.stepKey='';UI.endShown=false;UI.handKey=null;UI.aiT&&clearTimeout(UI.aiT);UI.aiT=0;for(const k in UI.tl)UI.tl[k].remove();UI.tl={};for(const k in UI.mp)UI.mp[k].remove();UI.mp={};$('#ov').innerHTML='';UI.seenInit=false;UI.legal=[];UI.hint=null;UI.hintFig=null;closeMenu()}
 function loadSaved(){const g=savedGame();if(!g)return;resetUI();G=fixSave(g);UI.camp=null;UI.fxSeen=0;UI.fx.length=0;$('#modal').innerHTML='';UI.lastOpts=setupOpts();render();refit(false);if(G.step!=='place'&&G.step!=='fig'){UI.stepKey='';render()}schedAI()}
 // ---------- gestures: drag to move, pinch / wheel to zoom, tap during a computer turn to speed it up ----------
@@ -10465,6 +10661,9 @@ function xpSvg(n){
   };
   // the city festival: a white-grey hall with a blue lily; the wager chip: cream cloth, two red stripes, a 4
   S.hall='<rect x="12" y="30" width="40" height="22" fill="#b9b6b2" stroke="#3a1a10" stroke-width="2"/><path d="M8 31 L32 12 L56 31 Z" fill="#9a9793" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><rect x="27" y="40" width="10" height="12" fill="#6f6b68"/><path d="M32 22 Q27 17 32 13 Q37 17 32 22 Z" fill="#2d62b8" stroke="#1d3f7a" stroke-width="1"/>';
+  S.toll='<path d="M14 34 L30 20 L46 34 V52 H14 Z" fill="#f0e6cf" stroke="#3a1a10" stroke-width="2"/><path d="M9 36 L30 15 L51 36 Z" fill="var(--c,#a4482a)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><rect x="25" y="38" width="10" height="14" fill="#6b4a2a"/><path d="M44 50 V40" stroke="#3a1a10" stroke-width="4"/><path d="M40 42 L62 32" stroke="#3a1a10" stroke-width="6"/><path d="M40 42 L62 32" stroke="#fff3e2" stroke-width="4"/><path d="M40 42 L62 32" stroke="#c8372d" stroke-width="4" stroke-dasharray="4 4"/>';
+  S.stall='<rect x="14" y="30" width="36" height="22" fill="#f4efe2" stroke="#3a1a10" stroke-width="2"/><path d="M8 32 L14 16 H50 L56 32 Z" fill="#c8372d" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><path d="M25 17 L22 31 M39 17 L42 31" stroke="#fff8e0" stroke-width="5"/><rect x="18" y="40" width="28" height="5" fill="#a06a3a"/>';
+  S.arcade='<rect x="12" y="32" width="40" height="20" fill="#6b5a48"/><path d="M14 32 V52 M26 32 V52 M38 32 V52 M50 32 V52" stroke="#3a1a10" stroke-width="6"/><path d="M14 32 V52 M26 32 V52 M38 32 V52 M50 32 V52" stroke="#f0e6cf" stroke-width="3.4"/><path d="M6 33 L16 16 H48 L58 33 Z" fill="#a4482a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>';
   S.chip='<rect x="10" y="16" width="44" height="32" rx="6" fill="#f6ead2" stroke="#3a1a10" stroke-width="2.2"/><rect x="10" y="24" width="44" height="4" fill="#c8372d"/><rect x="10" y="36" width="44" height="4" fill="#c8372d"/><text x="32" y="34" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#3a1a10">4</text>';
   const body=(n==='circus'?S.tent:S[n])||'';
   return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(n==='crown'||n==='outlaw'||n==='gate'?'':sh)+body+'</svg>';
@@ -11065,12 +11264,13 @@ function xpMoves(p){
   if(UI.figK==='spr')return all.filter(m=>m.act==='spr');
   if(UI.figK==='tower')return all.filter(m=>m.act==='tower');
   if(UI.figK==='top')return all.filter(m=>m.act==='top');
+  if(UI.figK==='toll')return tollShown(all);
   return all.filter(m=>m.act==='gate'&&m.k===UI.figK);
 }
 
 // buttons for the expansion moves
 function xpSpots(p){
-  if(!G||(!G.wyr&&!G.tow&&!(G.ex&&G.ex.ci))||!UI.figK)return;
+  if(!G||(!G.wyr&&!G.tow&&!G.toll&&!(G.ex&&G.ex.ci))||!UI.figK)return;
   for(const e of [...$('#ov').children])if(e.classList.contains('fglow')&&e.classList.contains('xp'))e.remove();
   UI.figs=UI.figs||[];
   const moves0=xpMoves(p),moves=moves0.filter(m=>m.ac==null),cur=G.cur.k,[cx,cy]=unkey(cur);
@@ -11097,6 +11297,8 @@ function xpSpots(p){
       const b=towBase(m.q);if(!b)continue;
       mk(m,b[0],b[1],xpSvg('tower'),'Floor '+(G.tow[m.q].h+1),'Build a floor here',()=>onExtra(m));
     }
+  }else if(UI.figK==='toll'){
+    for(const m of moves){const [x,y]=unkey(m.k);mk(m,x*100+50,y*100+50,tollPic(p),'Toll here','Put the toll house on this crossroads',()=>onExtra(m))}
   }else if(UI.figK==='top'){
     // one button per tower: a follower (k 'f') when there is one, else the big figure
     const byQ={};
@@ -11229,7 +11431,7 @@ function xpAI(m,s,end){
     stake:`${who(s)} takes a follower home.`,
     house:`${who(s)} puts up a house.`,
     gold:`${who(s)} lays a gold bar.`,
-    fly:`${who(s)} takes off with a glider.`,
+    fly:`${who(s)} takes off with a glider.`,toll:`${who(s)} ${G&&G.toll&&G.toll.at[s]?'moves the':'puts a'} toll house.`,arc:m.do==='swap'?`${who(s)} wants to swap two followers.`:m.do==='bonus'?`${who(s)} picks the town bonus.`:`${who(s)} leaves the arcade.`,arcr:m.yes?`${who(s)} agrees to the swap.`:`${who(s)} refuses. A follower leaves the game.`,
     land:`${who(s)} lands.`,
     rob:`${who(s)} ${m.v!=null?'sends out the robber.':'keeps the robber.'}`,
     gift:`${who(s)} opens a gift.`,gcash:`${who(s)} opens a gift.`,gsyn:`${who(s)} opens a gift.`,gswp:`${who(s)} opens a gift.`,glie:`${who(s)} opens a gift.`,gtwo:`${who(s)} opens a gift.`
@@ -11244,6 +11446,7 @@ function xpAI(m,s,end){
   else if(m.act==='barn'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100,m.y*100);placeOverlay()}
   else if(m.act==='abbey'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100+50,m.y*100+50);placeOverlay()}
   else if(m.act==='cart'&&m.s>=0&&G){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,wx,wy);placeOverlay()}
+  else if(m.act==='toll'&&G){const [ax,ay]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,ax*100+50,ay*100+50);placeOverlay()}
   else if(['tower','top','captop'].includes(m.act)&&G){
     const b=towBase(m.q);
     if(b){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,b[0],b[1]);placeOverlay()}
@@ -11294,7 +11497,7 @@ function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const peopleVals=[[1,'1 person'],[2,'2 people'],[3,'3 people'],[4,'4 people'],[5,'5 people'],...(o.ic?[[6,'6 people']]:[])];
   const rivalVals=[...(o.people>1?[[0,'No rivals']]:[]),[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals'],[4,'4 rivals'],[5,'5 rivals']].map(v=>o.co?[v[0],v[0]?v[0]+(v[0]>1?' helpers':' helper'):'No helpers']:v).filter(v=>v[0]<=cap-o.people);if(o.co&&o.people<2)rivalVals.unshift([0,'Alone']);
-  const rows=[{k:'river',pic:'meeple',n:'River',t:'12 tiles. A river starts the valley.'},{k:'ic',pic:'meeple',n:'Taverns and basilicas',t:'18 tiles. Taverns, basilicas and a champion.'},{k:'tb',pic:'meeple',n:'Merchants and masons',t:'24 tiles. Goods, a mason and a hog.'},...XPBOX.filter(b=>!b.h)].map(b=>{const on=!!o[b.k];return `<button type="button" class="xprow" data-x="${b.k}" aria-pressed="${on}"><span class="xppic">${b.pic==='meeple'?pcHtml('meeple',0):xpSvg(b.pic)}</span><span class="xptx"><b>${esc(b.n)}</b><span>${XNOTYET.includes(b.k)?'Not finished yet. ':''}${esc(b.t)}${XSTART.includes(b.k)?' Has its own start: the river stays home.':''}</span></span><span class="xpmark">${on?'On':'Off'}</span></button>${b.k==='mp'&&on?`<div class="opts mapick" role="group" aria-label="Which map">${chips('map',MAPS.map((m,i)=>[i+1,m.nm]))}</div><p class="sub">${esc(MAPSAY(MAPS[o.map-1]))}</p>`:''}`}).join('');
+  const rows=[{k:'river',pic:'meeple',n:'River',t:'12 tiles. A river starts the valley.'},{k:'ic',pic:'meeple',n:'Taverns and basilicas',t:'18 tiles. Taverns, basilicas and a champion.'},{k:'tb',pic:'meeple',n:'Merchants and masons',t:'24 tiles. Goods, a mason and a hog.'},...XPBOX.filter(b=>!b.h)].map(b=>{const on=!!o[b.k];return `<button type="button" class="xprow" data-x="${b.k}" aria-pressed="${on}"><span class="xppic">${b.pic==='meeple'?pcHtml('meeple',0):xpSvg(b.pic)}</span><span class="xptx"><b>${esc(b.n)}</b><span>${XNOTYET.includes(b.k)?'Not finished yet. ':''}${esc(b.t)}${XSTART.includes(b.k)?' Has its own start: the river stays home.':''}</span></span><span class="xpmark">${on?'On':'Off'}</span></button>${b.k==='mp'&&on?`<div class="opts mapick" role="group" aria-label="Which map">${chips('map',MAPS.map((m,i)=>[i+1,m.nm]))}</div><p class="sub">${esc(MAPSAY(MAPS[o.map-1]))}</p><div class="opts" role="group" aria-label="Village rule">${chips('vil',VILS.map((v,i)=>[i,v[0]]))}</div><p class="sub">${VILS[o.vil||0][1]}</p>`:''}`}).join('');
   $('#modal').innerHTML=`<div class="scrim"><div class="card drawer xpcard" role="dialog" aria-label="More players and boxes"><h1>Extras</h1>
     <p class="sub xpl xline">${xLine(o)}</p><div class="opts"><button type="button" class="opt" data-xs="0" aria-pressed="${!xOn(o).length}">Base box only</button><button type="button" class="opt" data-xs="1" aria-pressed="${XDONE.every(k=>o[k])}">All extras</button></div>
     <p class="sub xpl">People at this screen</p><div class="opts">${chips('people',peopleVals)}</div>
@@ -11780,26 +11983,15 @@ function betShow(x){
   placeOverlay();
   setTimeout(()=>{lay.remove();pops.forEach(el=>el.remove())},1600)}
 
-// ---------- the market city (switch fm): a walled town of 4 by 2 tiles, four trade quarters, their figures, and the panel of step 'mkt' ----------
-const MKTMID={wagon:[118,68],mint:[282,68],binder:[118,134],tanner:[282,134]};   // the middle of each quarter (world units)
+// ---------- the market city (switch fm): a walled town in the middle of four double tiles, four trade quarters, their figures, and the panel of step 'mkt' ----------
+const MKTMID={wagon:[156,156],mint:[244,156],binder:[244,244],tanner:[156,244]};   // the middle of each quarter (world units): the four town squares round the point 200,200
 const MKTNM={wagon:'Wagons',mint:'Mint',binder:'Books',tanner:'Tannery'};
-const MKTNMY={wagon:50,mint:50,binder:118,tanner:118};   // the name baseline, above the building
-const MKTBOFF={wagon:4,mint:4,binder:6,tanner:6};        // the building's offset from the middle (y)
-const MKTBOX={wagon:[40,40,154,54,'#d9a53a'],mint:[206,40,154,54,'#7f9fc2'],binder:[40,106,154,54,'#6a9a3a'],tanner:[206,106,154,54,'#c0392b']};   // quarter tints
-const MKTTXT={wagon:'Wagons: 1 more for each road tile',mint:'Mint: 3 for each banner',binder:'Books: 4 for each finished priory',tanner:'Tannery: at the end 2 for each town by your fields'};
-const MKTPOLY=[[60,34],[340,34],[366,60],[366,140],[340,166],[60,166],[34,140],[34,60]];   // the town with cut corners
-const MKTTOW=[[47,47],[353,47],[353,153],[47,153],[200,34],[200,166],[34,100],[366,100]];
-const mktIn=(x,y)=>{let c=false;for(let i=0,j=MKTPOLY.length-1;i<MKTPOLY.length;j=i++){const [xi,yi]=MKTPOLY[i],[xj,yj]=MKTPOLY[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
-// the house spots along the outer wall of a quarter: tested against the town, the streets, the name, the building and the figure row
-function mktHouses(q){const [mx,my]=MKTMID[q],[x0,y0,w,h]=MKTBOX[q],by=my+MKTBOFF[q],ny=MKTNMY[q],out=[];
-  const rows=y0<100?[48]:[152];
-  for(const gy of rows)for(let gx=x0+14;gx<=x0+w-14;gx+=26){
-    if(Math.abs(gx-200)<14||Math.abs(gy-100)<14)continue;
-    if(!mktIn(gx-8,gy-8)||!mktIn(gx+8,gy-8)||!mktIn(gx-8,gy+8)||!mktIn(gx+8,gy+8))continue;
-    const hb=[gx-6,gy-4,gx+6,gy+4];
-    if(capOver(hb,[mx-30,ny-11,mx+30,ny+3])||capOver(hb,[mx-26,by-14,mx+26,by+14])||capOver(hb,[mx+24,by-14,mx+24+104,by+14]))continue;
-    out.push([gx,gy])}
-  return out}
+const MKTNMY={wagon:133,mint:133,binder:221,tanner:221};   // the name baseline, above the building
+const MKTBOFF={wagon:-1,mint:2,binder:-1,tanner:0};        // the building's offset from the middle (y)
+const MKTBOX={wagon:[108,108,88,88,'#d9a53a'],mint:[204,108,88,88,'#7f9fc2'],binder:[204,204,88,88,'#6a9a3a'],tanner:[108,204,88,88,'#c0392b']};   // quarter tints
+const MKTTXT={wagon:'Wagons: 1 more for each road tile',mint:'Mint: 3 for each banner',binder:'Books: 4 for each finished priory',tanner:'Tannery: at the end 2 for each farm in your fields'};
+const MKTPOLY=[[138,108],[262,108],[292,138],[292,262],[262,292],[138,292],[108,262],[108,138]];   // the town with cut corners
+const MKTTOW=[[123,123],[277,123],[277,277],[123,277],[200,108],[200,292],[108,200],[292,200]];
 // the buildings, painted from above, centred on (0,0): a barn with a wheel, a stone house with a coin sign, a house with a book sign, a shed with hides and a vat
 const MKTBLD={
   wagon:SHD(-23,-6,46,16)+`<rect x="-23" y="-6" width="46" height="16" fill="#b8502f" stroke="${BS}" stroke-width="1.2"/>`+
@@ -11820,7 +12012,7 @@ const MKTBLD={
     [-15,-4,7].map(x=>`<rect x="${x}" y="-14" width="6" height="7" fill="#d9b98a" stroke="#6b4a2a" stroke-width=".8"/>`).join('')+
     `<ellipse cx="28" cy="6" rx="8" ry="6" fill="#6b4a2a" stroke="${BS}" stroke-width="1"/><ellipse cx="28" cy="4" rx="6" ry="3" fill="#7a9a4a"/>`
 };
-// the market city: one svg over world x 34..366, y 34..166 (the four quarters, the wall, the streets and the square), the figures as overlays
+// the market city: one svg over world x and y 102..298 (the four quarters, the wall, the streets and the square), the figures as overlays
 function renderMarket(){
   if(!G||!G.mkt)return;
   const SV='http://www.w3.org/2000/svg',Q=G.mkt.q||{};
@@ -11830,22 +12022,21 @@ function renderMarket(){
   g+=`<path d="${poly}" fill="${TX('town',PAL.town)}"/><path d="${poly}" fill="#f3d9a6" opacity=".42"/>`;
   for(const q in MKTBOX){const [x,y,w,h,c]=MKTBOX[q];g+=`<rect x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" fill="${c}" opacity=".16" clip-path="url(#mktclip)"/>`}
   // one street along the middle, one across, meeting in the small square with the fountain
-  g+=`<path d="M200 34 V166 M34 100 H366" stroke="${PAL.roadEdge}" stroke-width="13.5" fill="none"/><path d="M200 34 V166 M34 100 H366" stroke="${TX('road',PAL.road)}" stroke-width="10" fill="none"/>`;
-  g+=`<circle cx="200" cy="100" r="14" fill="${TX('road',PAL.road)}" stroke="${PAL.roadEdge}" stroke-width="1.5"/><circle cx="200" cy="100" r="6" fill="#8fc3d8" stroke="#5a7a8a" stroke-width="1.5"/><circle cx="200" cy="100" r="2" fill="#dff4ff"/>`;
+  g+=`<path d="M200 108 V292 M108 200 H292" stroke="${PAL.roadEdge}" stroke-width="13.5" fill="none"/><path d="M200 108 V292 M108 200 H292" stroke="${TX('road',PAL.road)}" stroke-width="10" fill="none"/>`;
+  g+=`<circle cx="200" cy="200" r="12" fill="${TX('road',PAL.road)}" stroke="${PAL.roadEdge}" stroke-width="1.5"/><circle cx="200" cy="200" r="6" fill="#8fc3d8" stroke="#5a7a8a" stroke-width="1.5"/><circle cx="200" cy="200" r="2" fill="#dff4ff"/>`;
   // the wall with its towers
   g+=`<path d="${poly}" fill="none" stroke="${BS}" stroke-width="11.4" stroke-linejoin="round"/><path d="${poly}" fill="none" stroke="${TX('wall','#8a7f70')}" stroke-width="9" stroke-linejoin="round"/>`;
   for(const [x,y] of MKTTOW)g+=`<circle cx="${x}" cy="${y}" r="7" fill="#a8a39a" stroke="${BS}" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="4.5" fill="#b9502c" stroke="${BS}" stroke-width=".9"/>`;
   for(const q in MKTMID){const [mx,my]=MKTMID[q],by=my+MKTBOFF[q];
-    mktHouses(q).forEach(([hx,hy],i)=>{g+=roof(hx,hy,11,8,(hx+hy)%2?0:90,ROOFS[i%3])});
-    g+=`<text x="${mx}" y="${MKTNMY[q]}" text-anchor="middle" font-size="11" font-weight="700" fill="${BS}" stroke="#fbf1d6" stroke-width="3" paint-order="stroke">${MKTNM[q]}</text>`;
-    g+=`<g transform="translate(${mx} ${by})">${MKTBLD[q]}</g>`;
-    const L=Q[q]||[];if(L.length>4)g+=`<text x="${mx+26+4*26+4}" y="${by+4}" text-anchor="start" font-size="11" font-weight="700" fill="${BS}" stroke="#fbf1d6" stroke-width="3" paint-order="stroke">+${L.length-4}</text>`}
-  const s=document.createElementNS(SV,'svg');s.setAttribute('viewBox','34 34 332 132');s.setAttribute('class','mkt-svg');
-  s.style.cssText='position:absolute;left:34px;top:34px;width:332px;height:132px;pointer-events:none;z-index:2';
+    g+=`<text x="${mx}" y="${MKTNMY[q]}" text-anchor="middle" font-size="13" font-weight="700" fill="${BS}" stroke="#fbf1d6" stroke-width="3" paint-order="stroke">${MKTNM[q]}</text>`;
+    g+=`<g transform="translate(${mx+(q==='wagon'?6:0)} ${by}) scale(.92)">${MKTBLD[q]}</g>`;
+    const L=Q[q]||[];if(L.length>4)g+=`<text x="${mx+40}" y="${my+12}" text-anchor="end" font-size="11" font-weight="700" fill="${BS}" stroke="#fbf1d6" stroke-width="3" paint-order="stroke">+${L.length-4}</text>`}
+  const s=document.createElementNS(SV,'svg');s.setAttribute('viewBox','102 102 196 196');s.setAttribute('class','mkt-svg');
+  s.style.cssText='position:absolute;left:102px;top:102px;width:196px;height:196px;pointer-events:none;z-index:2';
   s.innerHTML=g;$('#world').appendChild(s);
-  // the figures of each quarter: the first four, in a row to the right of the building
-  for(const q in MKTMID){const [mx,my]=MKTMID[q],by=my+MKTBOFF[q],L=Q[q]||[];
-    L.slice(0,4).forEach((f,i)=>{const el=document.createElement('div');el.className='cap-fig mkt-fig';el.style.cssText='width:26px;height:26px;pointer-events:none';el.innerHTML=pcHtml(FIGICON[f.k]||'meeple',f.p);addOv(el,mx+26+i*26,by-13)})}
+  // the figures of each quarter: the first four, in a row under the building
+  for(const q in MKTMID){const [mx,my]=MKTMID[q],L=Q[q]||[];
+    L.slice(0,4).forEach((f,i)=>{const el=document.createElement('div');el.className='cap-fig mkt-fig';el.style.cssText='width:26px;height:26px;pointer-events:none';el.innerHTML=pcHtml(FIGICON[f.k]||'meeple',f.p);addOv(el,mx-30+i*20,my+27)})}
   placeOverlay()}
 // the camera for step 'mkt': the tiles of the road that may be scored or sent from
 function mktStepCam(){
@@ -11908,7 +12099,7 @@ const MAPSAY=M=>`${M.grid.join('').replace(/[.~H]/g,'').length} squares, ${M.tow
 </script>
 <script>
 // page code of the map markers (switch mk) and of the game together against the fog (switch co); the rules are in engine-exp3.js
-const XP3=['mkup','isle','wine','isl','treat','peek','flip','norse','trade','cobury','coyard','cocut','comark','cohound','codog','codead'];
+const XP3=['mkup','isle','wine','isl','treat','peek','flip','norse','trade','cobury','coyard','cocut','comark','cohound','codog','codead','arc','arcr'];
 const xp3Step=()=>!!G&&XP3.includes(G.step);
 const MKCOL=['#7c3f86','#2f8fcb','#e08a1e'];
 const mkChip=(c,v)=>xpSvg('mapchip').replace('<svg ',`<svg style="--k:${c==null?'#9a958c':MKCOL[c]}" `).replace('</svg>',v?`<text x="32" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#fff3dc" font-family="inherit">${v}</text></svg>`:'</svg>');
@@ -11966,10 +12157,13 @@ function xp3Say(){const a=G.cur.ask||{};return {
   comark:['Whose marker?',`Pick who moves ${a.pts} on.`,'Picks a marker.'],
   cohound:['The hound is here','Pick a follower for it. Ghosts beside him will flee.','Calls the hound.'],
   codog:['The hound',(a.used||[]).length?'One more tile: tap its ghosts.':'Tap ghosts on two tiles, up to 3 each.','Sends the hound.'],
+  arc:UI.arcS==null?['The arcade','Pick one use. Swap: tap your follower first.','Picks a use of the arcade.']:['Swap with whom?','Tap a rival’s follower. He may refuse.','Picks a use of the arcade.'],
+  arcr:['Swap?',G.step==='arcr'?`${who(G.arc.sw.p)} wants your ${FIGN[G.arc.sw.k2]}’s place. To refuse, give one follower out of the game.`:'','Thinks about the swap.'],
   codead:['Haunted graveyard','A hidden tile goes beside it. Pick a square.','Lays a hidden tile.']}[G.step]}
 const xp3Go=m=>{if(UI.moved||!myTurn())return;buzz(10);performMove(m,sideToAct());markSeen()};
-function xp3Spots(){for(const e of document.querySelectorAll('.trsq'))e.remove();if(!xp3Step()||!myTurn())return;const s=sideToAct();
+function xp3Spots(){for(const e of document.querySelectorAll('.trsq,.arc-ring'))e.remove();if(!xp3Step()||!myTurn())return;const s=sideToAct();
   if(G.step==='treat'){for(const m of validMoves(s)){const [x,y]=unkey(m.k),b=document.createElement('button');b.type='button';b.className='trsq';b.style.left=x*100+'px';b.style.top=y*100+'px';b.setAttribute('aria-label','Lay the treat here');b.onclick=()=>xp3Go(m);$('#world').appendChild(b)}return}
+  if(G.step==='arc'||G.step==='arcr'){arcSpots(s);return}
   const tr=G.step==='trade',lim=UI.trN||4;
   for(const m of validMoves(s)){if(G.step==='flip'||tr&&!m.no&&m.n!==Math.min(lim,cartFit(s,m.k).length))continue;
     if(m.k!=null&&['peek','trade'].includes(G.step)){const [x,y]=unkey(m.k),L=tr?'+'+CARTPT[m.n]:'Look';
@@ -11982,6 +12176,7 @@ function xp3Spots(){for(const e of document.querySelectorAll('.trsq'))e.remove()
 function xp3Hand(h){h.innerHTML='';const s=sideToAct(),a=G.cur.ask||{};
   if(G.step==='trade'){const mx=Math.max(...tradeMoves(s).map(m=>m.n));for(let n=1;mx>1&&n<=mx;n++){const b=document.createElement('button');b.type='button';b.className='opt xp3b';b.textContent=n;b.setAttribute('aria-label',`Trade at most ${n}`);b.setAttribute('aria-pressed',String(Math.min(UI.trN||4,mx)===n));b.onclick=()=>{UI.trN=n;render()};h.appendChild(b)}}
   if(G.step==='trade'){const e=document.createElement('span');e.className='mkhand';e.innerHTML=P(s).mks.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(q=>mkChip(...q)).join('');e.setAttribute('aria-label','Your markers: '+P(s).mks.map(q=>MKC[q[0]]+' '+q[1]).join(', '));e.setAttribute('role','img');h.appendChild(e)}
+  if(G.step==='arc'||G.step==='arcr'){arcHand(h,s);return}
   const B={
     isl:G.step!=='isl'?[]:validMoves(s).map(m=>m.no?['Draw a tile',m]:['',m,mapNow().isles[m.i>>1][0],tileSvg(G.mk.st[m.i][0],0)]),flip:G.step!=='flip'?[]:validMoves(s).map(m=>['',m,mapNow().out[m.k],tileSvg(G.mk.cov[m.k],m.r)]),
     norse:G.step!=='norse'?[]:validMoves(s).map(m=>[m.no?'Keep them':`${MKC[m.c][0].toUpperCase()+MKC[m.c].slice(1)}: +${G.mk.nq[0].n}`,m,m.no?null:m.c]),trade:[['No trade',{act:'trade',no:1}]],
@@ -11989,7 +12184,7 @@ function xp3Hand(h){h.innerHTML='';const s=sideToAct(),a=G.cur.ask||{};
     cocut:[[`Take ${a.pts*(a.cols||[]).length} points`,{act:'cocut',pts:1}]],codog:[['Enough',{act:'codog',no:1}]],comark:G.step!=='comark'?[]:[0,1,2].map(i=>[`${who(i)}: ${G.co&&G.co.m?G.co.m[i]:0}`,{act:'comark',i},i])}[G.step]||[];
   if(!B.length){h.innerHTML='<div class="slot" aria-hidden="true"></div>';return}
   B.forEach(([t,m,c,pic],i)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(i&&c==null?' alt':'')+' xp3b';b.textContent=t;if(c!=null)b.style.setProperty('--c',G.co?PCOL[c]:MKCOL[c]);if(pic){b.innerHTML=pic;b.classList.add('til');b.setAttribute('aria-label',m.act==='flip'?'Lay it this way':`Take this tile for a ${MKC[c]} marker`)}b.onclick=()=>performMove(m,s);h.appendChild(b)})}
-function xp3Cam(){if(!xp3Step()||!myTurn())return;const ks=[...new Set(validMoves(sideToAct()).map(m=>m.s!=null?G.sk[m.s]:m.k).filter(Boolean))].map(unkey);if(ks.length)tweenView(frameCells(ks,GLOWMIN(),CAMMAX()),400)}
+function xp3Cam(){if(!xp3Step()||!myTurn())return;if(G.step==='arcr'){const W=G.arc.sw;tweenView(frameCells([W.s,W.s2].map(s=>unkey(G.sk[s])),GLOWMIN(),CAMMAX()),400);return}const ks=[...new Set(validMoves(sideToAct()).map(m=>m.s!=null?G.sk[m.s]:m.k).filter(Boolean))].map(unkey);if(ks.length)tweenView(frameCells(ks,GLOWMIN(),CAMMAX()),400)}
 // the end of a level: won or lost together
 function coResult(){const C=G.co,won=G.over.win.length>0,T=coLv().t,next=won&&C.lv<6;
   $('#modal').innerHTML=`<div class="scrim"><div class="card" role="dialog" aria-label="Result"><h2>${won?`Level ${C.lv} won!`:'The fog wins'}</h2><p class="sub">${won?(C.lv<6?'The valley can see again. The next level is harder.':'All six levels are done. The fog is gone for good.'):G.over.why==='ghosts'?'No ghosts were left to put down.':'The tiles ran out too early.'}</p>
@@ -11997,6 +12192,25 @@ function coResult(){const C=G.co,won=G.over.win.length>0,T=coLv().t,next=won&&C.
     <div class="resbtns">${next?`<button class="btn big" data-a="next">Level ${C.lv+1}</button>`:''}<button class="btn ${next?'alt':'big'}" data-a="again">Play again</button><button class="btn alt" data-a="menu">Menu</button></div></div></div>`;
   const q=a=>$(`#modal [data-a=${a}]`),go=l=>{if(UI.setup.co){UI.setup.co=l;setupSave()}beginGame({...UI.lastOpts,ex:{co:l}})};
   if(next)q('next').onclick=()=>go(C.lv+1);q('again').onclick=()=>go(C.lv);q('menu').onclick=()=>showStart()}
+
+// ---------- toll houses (switch tl) ----------
+const tollPic=p=>`<span class="tollp" style="--c:${PCOL[p]}">${xpSvg('toll')}<em>${G.toll.rate[p]}</em></span>`;
+// the houses on the map: the colour of the seat, the rate on a plate
+function renderTolls(){const L=[];if(G.toll)G.toll.at.forEach((k,p)=>{if(!k)return;const [x,y]=unkey(k);L.push([p+k+G.toll.rate[p],x*100+50,y*100+50,tollPic(p),`${seatName(P(p))}: toll house, rate ${G.toll.rate[p]}`])});npcLayer('tollh',L)}
+// at most nine crossroads: those that promise most
+const tollShown=all=>all.filter(m=>m.act==='toll').map(m=>[tollVal(m.k),m]).sort((a,b)=>b[0]-a[0]).slice(0,9).map(q=>q[1]);
+function tollCam(){if(myTurn('fig'))tweenView(frameCells(tollShown(figMoves(sideToAct())).map(m=>unkey(m.k)).concat([unkey(G.cur.k)]),GLOWMIN(),CAMMAX()),400)}
+// ---------- the arcade (switch px): first an own follower, then the rival's; UI.arcS holds the first ----------
+function arcSpots(s){const v=validMoves(s),near=l=>{const [x,y]=unkey(G.cur.k),d=q=>{const [a,b]=unkey(G.sk[q]);return Math.abs(a-x)+Math.abs(b-y)};return l.sort((a,b)=>d(a.s)-d(b.s)).slice(0,9)};let l=[];
+  if(G.step==='arcr')l=near(v.filter(m=>m.s!=null).map(m=>({s:m.s,k:m.k,p:s,L:'Gives up',f:()=>xp3Go(m)})));
+  else{const sw=v.filter(m=>m.do==='swap');if(UI.arcS&&!sw.some(m=>m.s+m.k===UI.arcS))UI.arcS=null;const seen={};
+    l=near(UI.arcS==null?sw.filter(m=>!seen[m.s+m.k]&&(seen[m.s+m.k]=1)).map(m=>({s:m.s,k:m.k,p:s,L:'Swap him',f:()=>{UI.arcS=m.s+m.k;render()}})):sw.filter(m=>m.s+m.k===UI.arcS).map(m=>({s:m.s2,k:m.k2,p:m.p2,L:'With him',f:()=>{UI.arcS=null;xp3Go(m)}})))}
+  if(G.step==='arcr'){const W=G.arc.sw;for(const [q,p] of [[W.s,W.p],[W.s2,W.p2]]){const e=document.createElement('div');e.className='spotring arc-ring';e.style.pointerEvents='none';e.style.setProperty('--c',PCOL[p]);addOv(e,...spotWorld(G.sk[q],G.sl[q]))}}   // the two followers that would swap
+  for(const q of l){const [x,y]=spotWorld(G.sk[q.s],G.sl[q.s]);xpGlowBtn({},q.p,x,y,pcHtml(FIGICON[q.k]||'meeple',q.p),q.L,`${q.L}: ${seatName(P(q.p))}’s ${FIGN[q.k]}`,q.f)}placeOverlay()}
+function arcHand(h,s){const b=(t,f,alt)=>{const e=document.createElement('button');e.type='button';e.className='btn'+(alt?' alt':'')+' xp3b';e.textContent=t;e.onclick=f;h.appendChild(e)};
+  if(G.step==='arcr'){b('Agree',()=>performMove({act:'arcr',yes:1},s));const m=validMoves(s).find(m=>m.sup);if(m)b(`Refuse, lose a ${FIGN[m.k]}`,()=>performMove(m,s),1);return}
+  if(UI.arcS!=null){b('Back',()=>{UI.arcS=null;render()},1);return}
+  b('Town bonus',()=>performMove({act:'arc',do:'bonus'},s));b('No use',()=>performMove({act:'arc',do:'no'},s),1)}
 
 </script>
 <script>
@@ -12765,6 +12979,7 @@ const PAGES=[
          ['line','A priory beside a siege tile, corners too, lets one follower a turn slip out of the town.'],
          ['row',()=>xpSvg('shrine'),'Shrine','Works like a priory. No tile may put two shrines beside one priory, or two priories beside one shrine.'],
          ['line','Followers on a shrine and a priory side by side race. The first finished scores 9, the other gets nothing.'],
+         ['line','With the sixth shrine box the priory may stand beside any tile of the besieged town.'],
          ['row',()=>xpSvg('firework'),'Festival','After a firework tile, place a follower as usual, or take any one figure of yours home.']]},
          {id:'small2',title:'Signs, shadow, houses',blocks:[
           ['row',()=>xpSvg('meeple'),'Field signs','On a sign tile, all players add a follower beside one of their own, or all take one home.'],
@@ -12845,7 +13060,7 @@ const PAGES=[
                ['line','Before you lay a tile, one follower beside the fever may flee along its road, town or field.'],
                 ['line','When regions meet, only the newest outbreak stays alive. When the 18 fleas are used up, the oldest outbreak ends.']]},
                 {id:'wheel',title:'Wheel of luck',blocks:[
-                ['line','A tile with a wheel mark moves the hog 1, 2 or 3 sectors. The sector where it stops counts at once.'],
+                ['line','The box has 72 tiles of its own in place of the base tiles. One with a wheel mark moves the hog 1, 2 or 3 sectors. The sector where it stops counts at once.'],
                 ['line','Luck: 3 points for you. Tax: each follower in a town brings 1 for each of your followers and each banner there. Famine: each farmer brings 1 for each finished town of its field.'],
                 ['line','Storm: 1 for each follower at home. Inquisition: 2 for each monk. Plague: everybody takes one follower home.'],
                 ['line','Instead of a follower on the tile you may put one on a crown space. When the hog stops there it brings 3, or 6 when it is alone in a sector with two spaces.']]},
@@ -12856,8 +13071,18 @@ const PAGES=[
                  ['line','Swap: your follower may take the place of the nearest rival.'],
                  ['line','Catch: throw to the next player. A catch brings them 5, a miss brings you 5. Too short brings them 5.']]},
  {id:'festival',title:'City festival',blocks:[
-  ['line','A finished town with the hall gives 3 more.'],
-  ['line','A finished church with the lily gives 3 more to the player with most followers on its nine tiles. Ties all get them.']]},
+  ['line','The town with the hall gives 3 more to whoever scores it. Ties all get them.'],
+  ['line','The two churches with the lily score like a priory. The player with most followers on the church and the eight tiles round it gets 3 more. Ties all get them.'],
+  ['line','Unfinished at the end of the game, they give the same 3.']]},
+ {id:'toll',title:'Toll houses',blocks:[
+  ['row',()=>xpSvg('toll'),'Toll house','Instead of placing a follower, put your toll house on a free crossroads or village where two or more roads end. Later you may move it the same way.'],
+  ['line','When a road that ends there is finished, by anybody, you take toll: 1 for each farm, garden or rogue beside the road and 3 for each group of travellers, times the number on your house, 1 or 2.'],
+  ['line','After a toll with travellers the house turns to its other number at the end of the turn.'],
+  ['line','At the end of the game an open road there pays 1 for each picture and each group.']]},
+ {id:'arcade',title:'The arcade',blocks:[
+  ['row',()=>xpSvg('arcade'),'The arcade','Whoever lays it picks one of two uses at once.'],
+  ['line','Swap: one of your followers on the map changes places with a rival’s. The rival may refuse, but then gives one follower out of the game.'],
+  ['line','Town bonus: when the arcade’s town is finished, everybody with a follower in it counts open towns as finished at the end of the game.']]},
  {id:'wagers',title:'Wagers',blocks:[
   ['line','After a tile with a betting table everybody may lay one chip face down.'],
   ['line','When its road or town is finished, count the tiles. A chip with that number brings that many points. The single 4 brings 8.'],
@@ -12879,13 +13104,18 @@ const PAGES=[
   ['line','A follower on a graveyard comes home when eight tiles surround it and brings one more guard.'],
   ['line','An old castle, once surrounded, pays 2 for each of the nine tiles with fog. At the end of the game it pays 1, and 1 for each foggy tile round it.']]},
  {id:'sheet',title:'The country maps',blocks:[
-  ['line','Choose one of ten sheets on the Extras page. Tiles lie only on its squares. The start tile and one or two tiles from the bag lie on villages with a red edge. Everybody has nine followers.'],
+  ['line','Choose a map on the Extras page. Coast to Coast is two sheets in one: 346 squares, four start villages, every tile twice in the bag. Tiles lie only on its squares. The start tile and one or two tiles from the bag lie on villages with a red edge. Everybody has nine followers.'],
   ['line','A tile touches a laid tile as always. A printed town counts as laid once a tile touches it: then everybody may build on beside it.'],
   ['line','Where a road or a town is printed over the border, your tile must match it. It counts as one more tile.'],
   ['line','Where nothing is printed, any side fits. A road or town that reaches the border, waves or a sight is finished there.'],
   ['line','Each banner pays 2, on roads too, and 1 at the end of the game.'],
   ['line','A priory at the border needs only the squares there are, and pays 1 for each.'],
   ['line','A ferry line joins two squares over the sea. Once a road reaches one end, everybody may go on at the other. The line counts as one more tile of the road, and its banners pay.']]},
+ {id:'villages',title:'Village rules',blocks:[
+  ['line','On a country map you may play with one of three rules for the villages, the squares with a small house.'],
+  ['line','One more tile: whoever lays a tile on a village lays one more at once, once a turn.'],
+  ['line','2 points: a tile on a village costs 2 points.'],
+  ['line','Village roads: a finished road pays 2 more for each open village that touches one of its tiles side by side.']]},
  {id:'chips',title:'Map markers, maps 1 to 3',blocks:[
   ['line','Lay a tile on a marker: take it and score its 1 or 2 points at once.'],
   ['line','Seven Towns (and High Island): 4 points of markers make one of your followers on the map count as two until he comes home. Once in a turn, after the follower.'],
@@ -12893,7 +13123,7 @@ const PAGES=[
   ['line','Two Lands: once a round, after your turn, you may send a follower to the isle and take one more turn.'],
   ['line','Three markers of one value, or of three colours, are spent at once: all your followers on the isle come back.'],
   ['line','Markers left at the end pay nothing.']]},
- {id:'chips2',title:'Map markers, maps 4 to 10',blocks:[
+ {id:'chips2',title:'Map markers, maps 4 to 11',blocks:[
   ['line','Low Coast: before you draw, pay a marker of an island\u2019s colour and take the open tile of one of its two stacks instead. The game ends with the bag.'],
   ['line','Sunny Cape: a marker you take goes out again, face up, on a free square in the rows of its colour. Whoever covers it scores double, and it is gone. A square with banners pays 2 for each at once.'],
   ['line','Eastern Plains and Western Range: a marker lets you look at one hidden tile on a square of its colour. Then it is out of the game.'],
@@ -12922,9 +13152,9 @@ const PAGES=[
   ['line','Nobody leaves the quarter where the overseer stands.'],
   ['line','At the end the market sends farmers to the fields.']]},
  {id:'market',title:'The market city',blocks:[
-  ['line','Four roads leave the city. When a road that leads there is finished you may give up its points and send one follower from it to a trade.'],
+  ['line','Four roads leave the city. When a road that leads there is finished, over crossroads too, whoever scores it may send one follower from it to a trade. Without another follower on the road you give up its points.'],
   ['line','Wagons: 1 more for each tile of every road you finish. Mint: 3 for each banner of a finished town you stand in.'],
-  ['line','Books: 4 for each finished priory, also of others. Tannery: at the end 2 for each finished town beside your fields.'],
+  ['line','Books: 4 for each finished priory, also of others. Tannery: at the end 2 for each farm building in your fields.'],
   ['line','The follower stays there to the end. One of yours in each trade.']]},
 
 
@@ -12947,9 +13177,9 @@ const PAGES=[
 window.RV_PAGES=PAGES.map(p=>({id:p.id,blocks:p.blocks}));   // the Boxes and cards page shows the same rule text
 // a page of an added box shows only when its box is in play (on the start screen: when it is switched on)
 const PAGE_ON={river:'river r2 r3',taverns:'ic',merchants:'tb',crown:'kr',wyrm:'wy',lady:'wy',towers:'tw',prisoners:'tw',abbey:'ab',cart:'ab',granary:'ab',bridge:'sp',keep:'sp',bazaar:'sp',shepherd:'hi',hills:'hi',circus:'ci',acrobats:'ci',showmaster:'ci',
-  small1:'sg sk sh fe',small2:'cs c2 ph lb',small3:'go fl',small4:'mg wr',small5:'rb',small6:'sc',small7:'fr',small8:'ms',small9:'tr',small10:'ri',small11:'si',small12:'tu',small13:'lo',small14:'mo m2',small15:'gi',small16:'pl',wheel:'wf',fair:'sl',festival:'da',wagers:'be',capital:'cp',market:'fm',half:'hf',fog:'gh',sheet:'mp',chips:'mk',chips2:'mk',together:'co',together2:'co'};
+  small1:'sg sk sh cz fe',toll:'tl',arcade:'px',villages:'mp',small2:'cs c2 ph lb',small3:'go fl',small4:'mg wr',small5:'rb',small6:'sc',small7:'fr',small8:'ms',small9:'tr',small10:'ri',small11:'si',small12:'tu',small13:'lo',small14:'mo m2',small15:'gi',small16:'pl',wheel:'wf',fair:'sl',festival:'da',wagers:'be',capital:'cp',market:'fm',half:'hf',fog:'gh',sheet:'mp',chips:'mk',chips2:'mk',together:'co',together2:'co'};
 // pages that share several small boxes: [switches, name, number of blocks]; only the parts in play are shown
-const PAGE_PARTS={small1:[['sg sk','sieges',2],['sh','shrines',2],['fe','festival',1]],small2:[['cs c2','field signs',1],['c2','',1],['ph','shadow helper',1],['lb','little buildings',1]],small4:[['mg','mage and witch',2],['wr','wind roses',3]],small3:[['go','gold',3],['fl','gliders',2]]};
+const PAGE_PARTS={small1:[['sg sk','sieges',2],['sh cz','shrines',2],['cz','',1],['fe','festival',1]],small2:[['cs c2','field signs',1],['c2','',1],['ph','shadow helper',1],['lb','little buildings',1]],small4:[['mg','mage and witch',2],['wr','wind roses',3]],small3:[['go','gold',3],['fl','gliders',2]]};
 for(const p of PAGES){const ks=PAGE_ON[p.id],parts=PAGE_PARTS[p.id],all=p.blocks;if(ks)p.on=()=>{const e=G&&G.ex&&!G.over&&G.order.length?G.ex:UI.setup||{},has=q=>q.split(' ').some(k=>e[k]);
   if(parts){const on=parts.filter(q=>has(q[0])),t=on.map(q=>q[1]).filter(Boolean).join(', ');let i=0;p.blocks=[];for(const q of parts){if(has(q[0]))p.blocks.push(...all.slice(i,i+q[2]));i+=q[2]}if(t)p.title=t[0].toUpperCase()+t.slice(1)}
   return has(ks)}}
@@ -13037,6 +13267,12 @@ const BXP = (() => {
     if (d.half) { const L = { C: 'town', R: 'road', F: 'field' }; x.length = 0; x.push(`North: ${L[d.e[0]]}. West: ${L[d.e[3]]}. Long side: ${L[d.hd]}.`); if (d.C.some(c => c.p)) x.push('With a banner.'); if (d.mon) x.push('A priory stands here.'); if (d.hx) x.push(d.hx === 'hi' ? 'Dealt only with the hills box.' : 'Dealt only with field signs.');
       if (d.hill) x.push('A hill: one unseen tile goes under it.'); if (d.vin) x.push('A vineyard: 3 more for a finished priory beside it.'); if (d.shp) x.push('Three sheep: 3 more when the flock is driven home.'); if (d.sign) x.push('A sign: you name town, road or field.'); }
     if (d.gar) x.push('A herb garden.');
+    if (d.trv) x.push('A group of travellers beside the road.');
+    if (d.whl) x.push(`Wheel mark ${d.whl}.`);
+    if (d.hall) x.push('The festival hall.');
+    if (d.lily) x.push('One of the two churches with the lily.');
+    if (d.arc) x.push('The arcade.');
+    if (d.yr) x.push(`Fair of 20${d.yr}. No rule of its own.`);
     if (!x.length) x.push(d.F.length ? 'Open field.' : 'A start board or special square.');
     const y = [];
     if (y0.length) y.push(...y0); else if (d.mon) y.push(...rules('priory', 0, 1));
@@ -13046,12 +13282,12 @@ const BXP = (() => {
     if (!y.length) y.push(...rules('farm', 0, 1));
     if (d.set === 'wy') { if (d.vol) y.push(...rules('wyrm', 0, 1)); if (d.wyr) y.push(...rules('wyrm', 1)); if (d.lady != null) y.push(...rules('lady', 0, 1)); if (d.gate) y.push(...rules('lady', 1, 2)); }
     else y.push(...(RULE[d.set] ? RULE[d.set]() : []));
-    return { n: d.n, ty: d.set === 'mp' ? 'Printed on the sheet' : d.half ? 'Half tile' : d.c ? 'Land tile' : 'Start board square', pic: tileSvg(i, 0), x: x.join(' '), y };
+    return { n: d.n, ty: d.set === 'mp' ? 'Printed on the sheet' : d.half ? 'Half tile' : d.c ? 'Land tile' : 'Start board square', pic: d.set === 'cp' ? `<svg viewBox="0 0 100 100" aria-hidden="true">${tileSVG(i, { town: 1 })}</svg>` : tileSvg(i, 0), x: x.join(' '), y };
   }
   const card = id => id[0] === 't' ? tileCard(+id.slice(2)) : TOK[id]();
   Object.assign(RULE, {
     river: () => R(['river', 0, 5]), r2: () => R(['river', 4]), ic: () => R(['taverns']), tb: () => R(['merchants']), kr: () => R(['crown']), tw: () => R(['towers']), ab: () => R(['abbey', 1]), sp: () => R(['bridge'], ['keep'], ['bazaar']),
-    hi: () => R(['shepherd'], ['hills']), ci: () => R(['circus'], ['acrobats']), sg: () => R(['small1', 0, 2]), sk: () => R(['small1', 0, 2]), sh: () => R(['small1', 2, 4]), fe: () => R(['small1', 4]), cs: () => R(['small2', 0, 1]), c2: () => R(['small2', 0, 2]),
+    hi: () => R(['shepherd'], ['hills']), ci: () => R(['circus'], ['acrobats']), sg: () => R(['small1', 0, 2]), sk: () => R(['small1', 0, 2]), sh: () => R(['small1', 2, 4]), fe: () => R(['small1', 5]), cz: () => R(['small1', 2, 5]), tl: () => R(['toll']), px: () => R(['arcade']), fa: () => [], cs: () => R(['small2', 0, 1]), c2: () => R(['small2', 0, 2]),
     go: () => R(['small3', 0, 3]), fl: () => R(['small3', 3]), mg: () => R(['small4', 0, 2]), wr: () => R(['small4', 2]), rb: () => R(['small5']), sc: () => R(['small6']), fr: () => R(['small7']), tr: () => R(['small9']), ri: () => R(['small10']), si: () => R(['small11']), tu: () => R(['small12']),
     lo: () => R(['small13']), mo: () => R(['small14']), m2: () => R(['small14']), pl: () => R(['small16']), wf: () => R(['wheel']), sl: () => R(['fair']), da: () => R(['festival']), be: () => R(['wagers']), hf: () => R(['half', 1, 4]), gh: () => R(['fog', 1, 3]), mp: () => R(['sheet', 1, 5]), cp: () => R(['capital']), fm: () => R(['market']) });
   const SHORT = { base: 'Land, roads, towns, priories and followers.', x1: '12 river tiles start the valley.', x2: 'Taverns, basilicas and a sixth colour.', x3: 'Goods, mason and hog.' };
@@ -13066,7 +13302,7 @@ const BXP = (() => {
     ['x3', 'Merchants and masons', 'tb', 57, () => { const gd = []; GOODS.forEach(k => { let n = 0; SETS.tb.forEach(i => TT[i].C.forEach(c => { if (c.g === k) n += TT[i].c; })); gd.push(...tok('g:' + k, n, cap(k) + ' token', 'Goods token', () => ico(k), () => R(['merchants', 0, 1]))); });
       return [tiles(['tb']), g('g', 'Goods tokens', gd), g('m', 'Masons', figs('mason', 0, 6, 1, () => R(['merchants', 1, 2]))), g('h', 'Hogs', figs('hog', 0, 6, 1, () => R(['merchants', 2, 3])))]; }, { p: 'Missing: the cloth draw bag. The computer stack does its job.' }],
     ['x4', 'Crown and outlaw', 'kr', 7, () => [tiles(['kr']), g('o', 'Markers', [...tok('o:crown', 1, 'Crown', 'Marker', 'crown', () => R(['crown', 0, 1])), ...tok('o:outlaw', 1, 'Outlaw', 'Marker', 'outlaw', () => R(['crown', 1]))])]],
-    ['x5', 'The walled capital', 0, 13, () => [], { say: 'Not in the game yet', p: 'The printed city squares are on record, but the walled board they make is not built.' }],
+    ['x5', 'The walled capital', 'cp', 13, () => [tiles(['cp'], 'They lie together as the start of the map.'), g('o', 'Figures', tok('o:overseer', 1, 'Overseer', 'Figure', 'overseer', () => R(['capital'])))]],
     ['x6', 'Besieged towns', 'sg', 4, () => [tiles(['sg'])]],
     ['x7', 'The wyrm and the lady', 'wy', 32, () => [tiles(['wy']), g('o', 'Figures', [...tok('o:wyrm', 1, 'Wyrm', 'Figure', 'wyrm', () => R(['wyrm'])), ...tok('o:sprite', 1, 'Sprite', 'Figure', 'sprite', () => R(['lady', 2, 3]))])]],
     ['x8', 'River (second set)', 'r2', 12, () => [tiles(['r2'])]],
@@ -13075,24 +13311,24 @@ const BXP = (() => {
     ['x11', 'Abbeys and reeves', 'ab', 36, () => [tiles(['ab']), g('b', 'Abbey tiles', [].concat(...PNAMES.map((c, i) => tok('b:' + i, 1, c + ' abbey', 'Abbey tile', () => tileSvg(ABX, 0), () => R(['abbey', 1, 3]))))),
       g('r', 'Reeves', figs('reeve', 0, 6, 1, () => R(['abbey', 3]))), g('c', 'Carts', figs('cart', 0, 6, 1, () => R(['cart']))), g('y', 'Granaries', figs('granary', 0, 6, 1, () => R(['granary'])))]],
     ['x12', 'Shrines and heretics', 'sh', 5, () => [tiles(['sh'])]],
-    ['x13', 'Shrines, sieges and blank tiles', 0, 12, () => [tiles(['sh', 'sg'], 'The same shrine and siege tiles as their own boxes, drawn again by another publisher.')], { inL: 'repeats', inT: 'play them with Shrines and Besieged towns', p: 'Missing: one crossroads tile of the shrine part (the same as a base tile) and 2 blank tiles.' }],
+    ['x13', 'Shrines, sieges and blank tiles', 'cz', 12, () => [tiles(['cz', 'sh', 'sg'], 'Nine of the ten are the tiles of Shrines and Besieged towns, drawn again by another publisher: this switch turns both on and adds the tenth.')], { p: 'Missing: 2 blank tiles to draw on. They have no use on a screen.' }],
     ['x14', 'The fair and the sling', 'sl', 38, () => [tiles(['sl']), g('o', 'Throwing tokens', [].concat(...Object.keys(FAIR_KIND_TXT).map(k => [].concat(...PNAMES.map((c, i) => tok(`k:${k}:${i}`, 1, `${c} token: ${FAIR_KIND_TXT[k].split(':')[0].toLowerCase()}`, 'Throwing token', () => `<span style="color:${PCOL[i]}">${ico('meeple')}</span>`, FAIR_KIND_TXT[k])))))),
       g('s', 'Sling and board', [...tok('o:sling', 1, 'Sling', 'Piece', 'sling', () => R(['fair'])), ...tok('o:mboard', 1, 'Measuring board', 'Board', 'tent', () => R(['fair', 1, 2]))])]],
-    ['x15', 'Wheel of luck', 0, 74, () => [], { say: 'Not in the game yet', p: 'The wheel tiles are on record, the printed wheel board is not.' }],
+    ['x15', 'Wheel of luck', 'wf', 74, () => [tiles(['wf']), g('o', 'Wheel and hog', [...tok('o:wheel', 1, 'The wheel', 'Start board, 4 by 4 squares', 'wheel', () => R(['wheel'])), ...tok('o:whog', 1, 'The hog', 'Marker', 'wheel', () => R(['wheel', 0, 1]))])], { p: 'A game of its own in print: its 72 tiles take the place of the base tiles.' }],
     ['x16', 'Underpasses', 'tu', 16, () => [tiles(['tu']), g('o', 'Tokens', [].concat(...PNAMES.map((c, i) => tok('u:' + i, 2, c + ' underpass token', 'Token', () => `<span style="color:${PCOL[i]}">${xpSvg('tunnel')}</span>`, () => R(['small12'])))))]],
     ['x17', 'Spans, keeps and market auctions', 'sp', 36, () => [tiles(['sp']), g('k', 'Keeps', tok('o:keep', 2 * PNAMES.length, 'Keep', 'Piece', 'keep', () => R(['keep']))), g('b', 'Bridges', tok('o:bridge', 2 * PNAMES.length, 'Bridge', 'Piece', 'bridge', () => R(['bridge'])))]],
     ['x18', 'Field signs (first set)', 'cs', 6, () => [tiles(['cs'])]],
     ['x19', 'The fever', 'pl', 30, () => [tiles(['pl']), g('o', 'Outbreak markers', tok('o:rat', SETS.pl.reduce((a, i) => a + TT[i].c, 0), 'Outbreak marker', 'Token', 'rat', () => R(['small16']))), g('f', 'Flea markers', tok('o:flea', STOCK.fleas, 'Flea marker', 'Token', 'flea', () => R(['small16'])))]],
-    ['x20', 'The arcade', 0, 1, () => [], { say: 'Not in the game yet', p: 'One tile with a swap move that is not built.' }],
+    ['x20', 'The arcade', 'px', 1, () => [tiles(['px'])]],
     ['x21', 'Jubilee festival', 'fe', 10, () => [tiles(['fe'])]],
     ['x22', 'The shadow helper', 'ph', 6, () => [g('f', 'Shadow figures', figs('shadow', 0, 6, 1, () => R(['small2', 2, 3])))]],
     ['x23', 'The schoolhouse', 'sc', 3, () => [tiles(['sc']), g('o', 'Figures', tok('o:teacher', 1, 'Teacher', 'Figure', 'teacher', () => R(['small6'])))]],
-    ['x24', 'Gliders', 'fl', 10, () => [tiles(['fl']), g('o', 'Die', tok('o:die', 1, 'Flight die: 1, 1, 2, 2, 3, 3', 'Die', 'glider', () => R(['small3', 3])))], { p: 'Missing: one extra field sign tile. No public picture of it.' }],
-    ['x25', 'Royal messengers', 'ms', 15, () => [g('t', 'Message tiles', [].concat(...STOCK.msgs.map(k => tok('n:' + k, 1, 'Message: ' + MSG_SHORT[k], 'Message tile', 'letter', MSG_SAY[k])))), g('f', 'Messenger figures', [].concat(...PNAMES.map((c, i) => tok('e:' + i, 1, c + ' messenger', 'Second score marker', () => pcHtml('meeple', i), () => R(['small8'])))))], { p: 'Not finished yet. Missing: one extra field sign tile. No public picture of it.' }],
-    ['x26', 'River crossings by ferry', 'fr', 17, () => [tiles(['fr']), g('o', 'Ferries', tok('o:ferry', STOCK.ferries, 'Ferry', 'Piece', 'ferry', () => R(['small7'])))], { p: 'Missing: one extra field sign tile. No public picture of it.' }],
-    ['x27', 'Buried silver-and-gold', 'go', 26, () => [tiles(['go']), g('o', 'Gold bars', tok('o:gold', STOCK.gold, 'Gold bar', 'Piece', 'gold', () => R(['small3', 0, 3]))), g('v', 'Value table', tok('o:value', 1, 'Value table', 'Tile', 'gold', () => R(['small3', 2, 3])))], { p: 'Missing: one extra field sign tile. No public picture of it.' }],
-    ['x28', 'The two spellcasters', 'mg', 11, () => [tiles(['mg']), g('o', 'Figures', [].concat(...Object.keys(MAGN).map(k => tok('o:' + k, 1, cap(MAGN[k]), 'Figure', MAGN[k], () => R(['small4', 0, 2])))))], { p: 'Missing: one extra field sign tile. No public picture of it.' }],
-    ['x29', 'Toll thieves', 'rb', 15, () => [tiles(['rb']), g('f', 'Robbers', [].concat(...PNAMES.map((c, i) => tok('r:' + i, 1, c + ' robber', 'Figure', () => `<span style="color:${PCOL[i]}">${xpSvg('robber')}</span>`, () => R(['small5'])))))], { p: 'Missing: one extra field sign tile. No public picture of it.' }],
+    ['x24', 'Gliders', 'fl', 10, () => [tiles(['fl']), g('o', 'Die', tok('o:die', 1, 'Flight die: 1, 1, 2, 2, 3, 3', 'Die', 'glider', () => R(['small3', 3])))], { p: 'The field sign tile that lay in this small box is one of the six of More field signs, which is a box of its own here.' }],
+    ['x25', 'Royal messengers', 'ms', 15, () => [g('t', 'Message tiles', [].concat(...STOCK.msgs.map(k => tok('n:' + k, 1, 'Message: ' + MSG_SHORT[k], 'Message tile', 'letter', MSG_SAY[k])))), g('f', 'Messenger figures', [].concat(...PNAMES.map((c, i) => tok('e:' + i, 1, c + ' messenger', 'Second score marker', () => pcHtml('meeple', i), () => R(['small8'])))))], { p: 'Not finished yet: the game picks which of your two score markers moves. The field sign tile that lay in this small box is one of the six of More field signs, which is a box of its own here.' }],
+    ['x26', 'River crossings by ferry', 'fr', 17, () => [tiles(['fr']), g('o', 'Ferries', tok('o:ferry', STOCK.ferries, 'Ferry', 'Piece', 'ferry', () => R(['small7'])))], { p: 'The field sign tile that lay in this small box is one of the six of More field signs, which is a box of its own here.' }],
+    ['x27', 'Buried silver-and-gold', 'go', 26, () => [tiles(['go']), g('o', 'Gold bars', tok('o:gold', STOCK.gold, 'Gold bar', 'Piece', 'gold', () => R(['small3', 0, 3]))), g('v', 'Value table', tok('o:value', 1, 'Value table', 'Tile', 'gold', () => R(['small3', 2, 3])))], { p: 'The field sign tile that lay in this small box is one of the six of More field signs, which is a box of its own here.' }],
+    ['x28', 'The two spellcasters', 'mg', 11, () => [tiles(['mg']), g('o', 'Figures', [].concat(...Object.keys(MAGN).map(k => tok('o:' + k, 1, cap(MAGN[k]), 'Figure', MAGN[k], () => R(['small4', 0, 2])))))], { p: 'The field sign tile that lay in this small box is one of the six of More field signs, which is a box of its own here.' }],
+    ['x29', 'Toll thieves', 'rb', 15, () => [tiles(['rb']), g('f', 'Robbers', [].concat(...PNAMES.map((c, i) => tok('r:' + i, 1, c + ' robber', 'Figure', () => `<span style="color:${PCOL[i]}">${xpSvg('robber')}</span>`, () => R(['small5'])))))], { p: 'The field sign tile that lay in this small box is one of the six of More field signs, which is a box of its own here.' }],
     ['x30', 'Field signs (second set)', 'c2', 6, () => [tiles(['c2'])]],
     ['x31', 'Compass roses', 'wr', 6, () => [tiles(['wr'])]],
     ['x32', 'Little buildings', 'lb', 18, () => [g('o', 'Buildings', [].concat(...[['h', 'House', 'house'], ['t', 'Tower', 'minitower'], ['s', 'Shed', 'shed']].map(([k, n, p]) => tok('l:' + k, STOCK.houses / 3, n, 'Building token', p, () => R(['small2', 3])))))]],
@@ -13102,17 +13338,17 @@ const BXP = (() => {
     ['x35', 'Famous monasteries (first set)', 'mo', 6, () => [tiles(['mo'])]],
     ['x36', 'Famous monasteries (second set)', 'm2', 6, () => [tiles(['m2'])]],
     ['x37', 'Half tiles', 'hf', 24, () => [tiles(['hf'])]],
-    ['x38', 'City festival promo', 0, 3, () => [], { say: 'Not in the game yet', p: 'The only tile pictures found are of a different set, the yearly fair tiles. Not settled yet.' }],
-    ['x39', 'Fair promo tile', 0, 1, () => [], { say: 'Not in the game yet', p: 'A single tile that we do not have.' }],
+    ['x38', 'City festival promo', 'da', 3, () => [tiles(['da'])]],
+    ['x39', 'Fair tiles, one a year', 'fa', 10, () => [tiles(['fa'])]],
     ['x40', 'Lookout towers', 'lo', 12, () => [tiles(['lo'])]],
     ['x41', 'The big tent', 'ci', 43, () => { const n = {}; STOCK.animals.forEach(v => n[v] = (n[v] || 0) + 1);
       return [tiles(['ci']), g('a', 'Animal tokens', [].concat(...Object.keys(n).map(v => tok('a:' + v, n[v], 'Animal worth ' + v, 'Animal token', 'circus', () => R(['circus']))))), g('o', 'Tent', tok('o:tent', 1, 'Tent', 'Piece', 'tent', () => R(['circus']))), g('f', 'Showmasters', figs('showmaster', 0, 6, 1, () => R(['showmaster'])))]; }],
-    ['x42', 'Fair-city markets', 0, 8, () => [], { say: 'Not in the game yet', p: 'The double tiles are on record, how they lie together at the start is not.' }],
+    ['x42', 'Fair-city markets', 'fm', 4, () => [g('t', 'Double tiles', ['w', 'm', 'b', 't'].map((q, i) => tok('o:mk' + q, 1, 'Double tile: ' + ['wagon makers', 'mint', 'book binders', 'tanners'][i], 'Double tile, start of the map', () => `<svg viewBox="0 0 200 100" aria-hidden="true">${['a', 'd'].map((z, x) => `<g transform="translate(${x * 100} 0)">${tileSVG(TT.findIndex(d => d.id === 'FM_' + q + z), { town: 1, ill: ILLS['FM_' + q + z] })}</g>`).join('')}<g transform="translate(168 30) scale(.8)">${MKTBLD[['wagon', 'mint', 'binder', 'tanner'][i]]}</g></svg>`, () => [['Trade', Object.values(MKTTXT)[i]]].concat(R(['market'])))).flat())]],
     ['x43', 'Orchards', 'tr', 30, () => [tiles(['tr']), g('o', 'Fruit tokens', [].concat(...[1, 2, 3, 4, 5, 6].map(f => [].concat(...STOCK.fruit.map(v => tok(`q:${f}:${v}`, 1, `${['Blue','Orange','Red','Black','Green','Yellow'][f-1]} fruit, worth ${v}`, 'Fruit token', 'fruit' + f, () => R(['small9'])))))))]],
-    ['x44', 'Toll houses', 0, 16, () => [], { say: 'Not in the game yet', p: '10 tiles and 6 toll houses. Their rules need a way of play that is not built.' }],
-    ['x45', 'Country maps', 'mp', 265, () => MAPS.map((M, i) => { const n = q => 't:' + TT.findIndex(d => d.id === q), y = q => (TT.find(d => d.id === q[0]).fy || 0), sq = M.grid.join('');
+    ['x44', 'Toll houses', 'tl', 16, () => [tiles(['tl']), g('o', 'Toll houses', [].concat(...PNAMES.map((c, i) => tok('o:tl' + i, 1, c + ' toll house, 1 and 2', 'Piece', () => `<span style="--c:${PCOL[i]}">${xpSvg('toll')}</span>`, () => R(['toll'])))))]],
+    ['x45', 'Country maps', 'mp', 265, () => MAPS.slice(0, 10).map((M, i) => { const n = q => 't:' + TT.findIndex(d => d.id === q), y = q => (TT.find(d => d.id === q[0]).fy || 0), sq = M.grid.join('');
       return g('m' + (i + 1), M.nm, tok('o:sheet' + i, 1, `Map ${i + 1}: ${M.nm}`, 'Map sheet', () => mapSheet(M), () => [['Map', MAPSAY(M)]].concat(R(['sheet']))).concat(M.town.map(([q]) => n(q)), M.link.filter(q => !y(q)).map(([q]) => n(q)),
-        M.link.filter(q => y(q) % 2).map(([q]) => n(q)), tok('o:sight', (sq.match(/H/g) || []).length, 'Sight', 'Printed on the sheet', () => xpSvg('sheet'), () => R(['chips2', 4, 6])), tok('o:cart', (sq.match(/k/g) || []).length, 'Cart square', 'Printed on the sheet', () => xpSvg('mapchip'), () => R(['chips2', 6, 9])))); }), { p: 'Ten sheets, one switch: choose the map on the Extras page. The big map made of maps 6 and 7 together is not in the game yet.' }],
+        M.link.filter(q => y(q) % 2).map(([q]) => n(q)), tok('o:sight', (sq.match(/H/g) || []).length, 'Sight', 'Printed on the sheet', () => xpSvg('sheet'), () => R(['chips2', 4, 6])), tok('o:cart', (sq.match(/k/g) || []).length, 'Cart square', 'Printed on the sheet', () => xpSvg('mapchip'), () => R(['chips2', 6, 9])))); }), { p: 'Ten sheets, one switch: choose the map and one of the three village rules on the Extras page. The eleventh map there, Coast to Coast, is maps 7 and 6 side by side.' }],
     ['x45c', 'Map markers', 'mk', 30, () => [g('c', 'Markers', [].concat(...[0, 1, 2].map(c => [].concat(...[1, 2].map(v => tok(`mk:${c}:${v}`, MKV.filter(q => q === v).length, `${cap(MKC[c])} marker worth ${v}`, 'Marker', () => mkChip(c, v), () => R(['chips'])))))))], { p: 'They need a country map and play differently on each. The rule of each map is in How to play.' }],
     ['x46', 'Peasant risings', 'ri', 12, () => [tiles(['ri'])]],
     ['x47', 'Gift cards', 'gi', 25, () => [g('c', 'Cards', [].concat(...GIFTK.map(k => tok('w:' + k, STOCK.gifts, GIFT_NAME[k], 'Gift card', 'giftbox', GIFT_TXT[k]))))]],
@@ -13174,7 +13410,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '67354baaa09651fe147be1c0c3cf2607', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '91c861665a832c7fa35e9d8ac6e574bd', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
