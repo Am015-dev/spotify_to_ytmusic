@@ -41,7 +41,7 @@ var OTUT = (function () {
     return false;   // already owned or kept by someone: leave it
   }
   function place(G, id) { var l = E.card(id).lvl - 1; var at = G.pyr[l].length - 1; if (G.pyr[l][at] === id) return true; if (!pluck(G, id)) return false; var old = G.pyr[l][at]; G.pyr[l][at] = id; if (old !== null && old !== undefined) G.decks[l].push(old); return true; }
-  function own(G, ids) { ids.forEach(function (id) { var P = G.pl[0]; if (P.cards.indexOf(id) < 0 && pluck(G, id)) P.cards.push(id); }); }
+  function own(G, ids) { var n = 0; ids.forEach(function (id) { var P = G.pl[0]; if (P.cards.indexOf(id) < 0 && pluck(G, id)) { P.cards.push(id); if (E.card(id).cr) n++; } }); return n; }
   function isMain(m) { return /^(take|buy|reserve)$/.test(m.t); }
   var NM = { w: 'Diamond', u: 'Sapphire', g: 'Emerald', r: 'Ruby', k: 'Onyx', p: 'pearl', o: 'gold' };
   function cardSel(id) { return '#pyr .card[data-id="' + id + '"]'; }
@@ -83,7 +83,7 @@ var OTUT = (function () {
       stage: function (G) { trim(G); if (place(G, 13)) { topUp(G, { r: 2, k: 2 }); putCell(G, 7, 'w'); } }, on: function (m) { return m.t === 'buy'; } },
     { key: 'patron', no: 7, m: ['Buy the ringed jewel with a crown', '3 crowns bring a patron'], title: 'Crowns bring patrons', say: X.crowns, why: 'A patron is free points, and some add a power.', card: 11,
       checks: ['Buy the ringed jewel: it has a crown', 'Choose any patron'],
-      stage: function (G) { trim(G); if (place(G, 11)) { own(G, [3, 9]); topUp(G, { u: 3 }); G.pl[0].rq1 = 0; } }, on: function (m) { return m.t === 'buy'; } },
+      stage: function (G) { trim(G); if (place(G, 11)) { var n = own(G, [3, 9]); topUp(G, { u: 3 }); if (n) T.gift = (T.gift ? T.gift + ' and ' : 'Lesson gift: ') + n + ' jewel' + (n > 1 ? 's' : '') + ' with crowns'; G.pl[0].rq1 = 0; } }, on: function (m) { return m.t === 'buy'; } },
     { key: 'win', no: 8, m: ['Three counters, three ways to win', ''], title: 'Three ways to win', say: function () { var P = U.G.pl[0], bc = E.bestColour(P);
       return X.win + ' You have ' + E.points(P) + ' of 20 points, ' + E.crowns(P) + ' of 10 crowns, ' + bc.v + ' of 10 in ' + NM[bc.c] + '.'; },
       why: 'Watch all three: the fastest road changes every game.', at: '#me .race', checks: ['Read your three counters'], next: 'Next', on: isMain },
@@ -132,7 +132,7 @@ var OTUT = (function () {
     if ($('#sheet [data-buy]:not([disabled])')) return '#sheet [data-buy]';
     if (s.cells) { var nx = s.cells.filter(function (x) { return U.sel.indexOf(x) < 0; }); if (U.sel.length >= 3 || !nx.length) return '#takebtn'; return '.cell[data-cell="' + nx[0] + '"]'; }
     if (s.gold) { if (U.mode === 'res') return '#pyr .card.glow'; var gi = g.board.indexOf('o'); return gi >= 0 ? '.cell[data-cell="' + gi + '"]' : null; }
-    if (s.key === 'fav') { if (U.mode === 'fav') return '#board .cell.glow'; if (s.ticks[0] && !g.refilled && g.bag.length) return '#refillbtn'; return g.pl[0].fav ? '#sfav [data-fav]' : s.ticks[0] ? hintSel(hint()) : null; }   // last check: ring a real move
+    if (s.key === 'fav') { if (U.mode === 'fav') return '#board .cell.glow'; if (s.ticks[0]) { var m = hint(); if (!m || m.t === 'refill') m = E.validMoves(g).filter(function (x) { return x.t === 'take'; })[0]; return hintSel(m); } return g.pl[0].fav ? '#sfav [data-fav]' : null; }
     if (s.card !== undefined) return $(cardSel(s.card)) ? cardSel(s.card) : null;
     return s.at || null;
   }
@@ -277,10 +277,11 @@ var OTUT = (function () {
   function start() {
     T = { mapOn: false,
       // the first take must bring what the ring lacks: anything else is said aloud and not taken, so it can be done again
-      allow: function (m) {
+      allow: function (m, asking) {
         var s = STEPS[step]; if (!s || s.key !== 'take' || !isMain(m)) return true;
         var need = lacking(), got = m.t === 'take' ? m.cells.map(function (c) { return U.G.board[c]; }) : [], miss = need.filter(function (c) { return got.indexOf(c) < 0; });
         if (!miss.length) return true;
+        if (asking) return false;
         T.warn = 'Not yet: you need ' + miss.map(function (c) { return NM[c]; }).join(' and '); U.sel = []; U.mode = null; U.resGold = null; setTimeout(function () { UI.render(); }, 0); return false;
       },
       onMove: function (m, ev) {

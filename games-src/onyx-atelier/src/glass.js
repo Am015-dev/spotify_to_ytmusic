@@ -14,8 +14,8 @@ var OG = {
     dye: ['When you buy', 'Spend up to 2 glass. Each takes 2 {a} off the cost.'], mix: ['When you buy', 'Spend up to 2 glass. Each takes 1 gem of any colour off the cost.'],
     deep: ['When you buy', 'Spend 2 glass. They take 3 gems of one colour off the cost.'], milk: ['When you buy', 'Spend 1 glass. It takes 1 pearl off the cost.'],
     court: ['End of your turn', 'Spend 1 glass, and 1 more for each patron you have. Take a patron.'], night: ['End of your turn', 'Spend 1 glass and 1 Favour. Take another turn.'],
-    hook: ['End of your turn', 'Spend 1 glass and 1 Favour. Take 1 token from your rival, never gold.'], crate: ['Always', 'Your glass does not count for the 10 tokens.'],
-    seal: ['With a Favour', 'Your first Favour each turn takes 2 tokens.'], tiara: ['At once', 'Gives you 2 crowns.'], 'case': ['When you keep', 'Keep up to 5 jewels. One gold keeps up to 2 at a time.'],
+    hook: ['End of your turn', 'Spend 1 glass and 1 Favour. Take 1 token from your rival.'], crate: ['Always', 'Your glass does not count for the 10 tokens.'],
+    seal: ['With a Favour', 'A Favour you spend brings 2 tokens.'], tiara: ['At once', 'Gives you 2 crowns.'], 'case': ['When you keep', 'Keep up to 5 jewels. One gold keeps up to 2 at a time.'],
     lens: ['With Polish', 'Polish takes 2 gems of its colour, or any 1 token but gold.'], spy: ['End of your turn', 'Spend 2 glass. Look at the top 3 jewels of a deck and keep 1. No gold.']
   },
   ROYALS: [
