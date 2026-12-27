@@ -8,7 +8,7 @@
 'use strict';
 const HB = g.HB = g.HB || {};
 const DATA = HB.DATA || (typeof require === 'function' ? require('./data.js') : null);
-if (!HB.EXTRA && typeof require === 'function') ['water', 'ridge', 'fair', 'rails', 'fog', 'packs', 'promos', 'ridgex', 'waterx', 'jubilee', 'river', 'railway', 'trail', 'mist', 'smalls'].forEach(b => require('./data-' + b + '.js'));   // same order as in build.py: it fixes the card ids
+if (!HB.EXTRA && typeof require === 'function') ['water', 'ridge', 'fair', 'rails', 'fog', 'packs', 'promos', 'ridgex', 'waterx', 'jubilee', 'river', 'railway', 'trail', 'mist', 'smalls', 'renown', 'morepow', 'trailx'].forEach(b => require('./data-' + b + '.js'));   // same order as in build.py: it fixes the card ids
 const RES = ['twig', 'resin', 'pebble', 'berry'];
 const HAND = 8, CITY = 15;
 let G = null;
@@ -19,13 +19,19 @@ const PLAIN = CARDS.length; (HB.EXTRA || []).forEach(x => x.cards.forEach(c => {
 CARDS.forEach((c, i) => { CIDX[c.key] = i; for (let k = 0; k < c.copies; k++) { CARD_OF.push(i); CBOX.push(c.box || ''); } });
 const NALL = CARD_OF.length, NCARDS = CBOX.filter(b => !b).length; // every card there is; 128 = the plain deck
 // add-on boxes: BOX[name] = { setup, moves, act, prepare, score, grimPrep, check, strip }; G.x exists only when a box is switched on
-HB.TRIG = {}; HB.DEST = {}; HB.PAY = {}; HB.PAYL = {}; HB.SEVT = {};   // add-on cards: triggers, red-card effects, ways to pay, event tests
-const BOX = {}, inPlay = (g, id) => !CBOX[id] || !!(g.x && g.x[CBOX[id]]);
+HB.TRIG = {}; HB.DEST = {}; HB.PAY = {}; HB.PAYL = {}; HB.SEVT = {}; HB.CUT = {};   // add-on cards: triggers, red-card effects, ways to pay, event tests
+const BOX = {}, inPlay = (g, id) => {
+  if (!CBOX[id]) return !(g.x && g.x.allots && CARDS[CARD_OF[id]].key === 'bramble_allotment');   // the 8 plain allotments make room for the 8 new ones
+  if (!g.x || g.x[CBOX[id]]) return !!g.x;
+  const c = CARDS[CARD_OF[id]]; return CBOX[id] === 'mist' && !!g.x[c.leg ? 'renownx' : c.farm ? 'allots' : 'founder'];   // the parts of the mist box have switches of their own
+};
 const inBox = e => !e.x || !!(G.x && G.x[e.x]);   // an entry of a shared list (forest, events, ledges ...) that only its add-on box brings
 function boxes(fn, ...a) { if (G.x) for (const b in G.x) if (BOX[b] && BOX[b][fn]) BOX[b][fn](...a); }
 const def = id => CARDS[CARD_OF[id]];
-const isA = (id, k) => { const c = CARDS[CARD_OF[id]]; return c.key === k || c.as === k; };   // a legend or a new allotment counts as the card it grows from
+const isA = (id, k) => { const c = CARDS[CARD_OF[id]]; return !!k && (c.key === k || c.as === k); };   // a legend or a new allotment counts as the card it grows from
 const key = id => CARDS[CARD_OF[id]].key;
+HB.LEGBOX = ['mist', 'renownx', 'renown'];   // the boxes with legends; the first one that is on deals and keeps them all
+const stuck = e => !!def(e.id).fixed || e.on != null;   // can never leave its city: a legend, or a building sharing the space of one (on = that legend)
 const cn = id => CARDS[CARD_OF[id]].name;
 const FIDX = {}; DATA.forest.forEach((f, i) => FIDX[f.key] = i);
 const SIDX = {}; DATA.specialEvents.forEach((e, i) => SIDX[e.key] = i);
@@ -67,15 +73,15 @@ function deckTake() {
   if (!G.deck.length && G.discard.length) { G.deck = G.discard; G.discard = []; shuffle(G.deck); lg('The discard pile is shuffled into a new deck.'); }
   return G.deck.length ? G.deck.pop() : -1;
 }
-const JB = () => G.x && G.x.jubilee && BOX.jubilee, hl = s => (JB() ? BOX.jubilee.hand(s) : HAND) + (G.x && G.x.river && P(s).city.some(e => key(e.id) === 'river_bridge') ? G.x.river.pl[s].pearl : 0) + handPlus(s);   // the river bridge and the Toll Arch raise the hand limit
+const JB = () => G && G.x && G.x.jubilee && BOX.jubilee, hl = s => (JB() ? BOX.jubilee.hand(s) : HAND) + (G.x && G.x.river && P(s).city.some(e => key(e.id) === 'river_bridge') ? G.x.river.pl[s].pearl : 0) + handPlus(s);   // the river bridge and the Toll Arch raise the hand limit
 const handPlus = s => { let n = 0; for (const e of P(s).city) if (key(e.id) === 'toll_arch') n += e.tok; return n; };
-function draw(seat, n, force, inner) { const p = P(seat); let k = 0; if (!force && !inner && JB() && BOX.jubilee.draws(seat, n)) return 0; while (k < n && (force || p.hand.length < hl(seat))) { const c = deckTake(); if (c < 0) break; p.hand.push(c); k++; } if (k && !force && !inner && JB()) BOX.jubilee.drawn(seat); if (k && !force && G.x && G.x.mist) BOX.mist.drawn(seat, p.hand.slice(-k)); return k; }
+function draw(seat, n, force, inner) { const p = P(seat); let k = 0; if (!force && !inner && JB() && BOX.jubilee.draws(seat, n)) return 0; while (k < n && (force || p.hand.length < hl(seat))) { const c = deckTake(); if (c < 0) break; p.hand.push(c); k++; } if (k && !force && !inner && JB()) BOX.jubilee.drawn(seat); if (k && !force && G.x && (G.x.mist || G.x.founder)) BOX.mist.drawn(seat, p.hand.slice(-k)); return k; }
 function refill() { for (let i = 0; i < G.meadow.length; i++) if (G.meadow[i] < 0) { const c = deckTake(); if (c >= 0) G.meadow[i] = c; } }
 const blockedSlot = i => !!(G.grim && G.grim.mb.indexOf(i) >= 0);
 function meadowCards() { const o = []; for (let i = 0; i < G.meadow.length; i++) if (G.meadow[i] >= 0 && !blockedSlot(i)) o.push(G.meadow[i]); return o; }
 function gain(seat, o) { const p = P(seat); for (const r of RES) if (o[r]) p.res[r] += o[r]; }
 function payRes(seat, o) { const p = P(seat); for (const r of RES) if (o[r]) { p.res[r] -= o[r]; if (p.res[r] < 0) throw new Error('negative resource ' + r); } }
-function afford(res, cost, any, sb) { let s = 0; for (const r of RES) { const d = (cost[r] || 0) - res[r]; if (d > 0) s += d; } if (sb) s -= Math.min(sb.once ? 1 : 99, Math.floor(Math.max(0, res[sb.r] - (cost[sb.r] || 0)) / sb.k)); return s <= (any || 0); }
+function afford(res, cost, any, sb) { let s = 0; for (const r of RES) { const d = (cost[r] || 0) - res[r]; if (d > 0) s += d; } if (sb) s -= Math.min(99, Math.floor(Math.max(0, res[sb.r] - (cost[sb.r] || 0)) / sb.k)); return s <= (any || 0); }
 const subsOf = (seat, c) => G.x && G.x.jubilee ? BOX.jubilee.subs(seat, c) : null;
 const plain = (cost) => { const o = {}; for (const r of RES) if (cost[r]) o[r] = cost[r]; return o; };
 
@@ -90,6 +96,8 @@ function cityCount(p, excl) {
     if (excl && excl.has(e.id)) continue;
     if (key(e.id) === 'footsore_drifter' || key(e.id) === 'river_runner' || key(e.id) === 'river_corsair') continue;
     const c = def(e.id); if (c.extraSpace) n--; if (c.noSpace) continue;
+    if (e.on != null) { if (c.leg) n--; continue; } if (e.share != null && p.city.some(x => x.id === e.share && x.on != null)) continue;   // shares the space of the legend it stands on
+    if (JB() && BOX.jubilee.freePlot && BOX.jubilee.freePlot(p.seat, e.id)) continue;
     if (c.stack && p.city.find(x => key(x.id) === key(e.id) && !(excl && excl.has(x.id))) !== e) continue;   // all of them share one space
     if (e.share != null && c.shareWith && !(excl && excl.has(e.share))) continue;   // shares its partner's space
     if (def(e.id).nospace || def(e.id).leg || (e.pair != null && def(e.pair).leg)) continue;   // no room needed; a legend brings its own
@@ -108,7 +116,7 @@ function placeInCity(seat, id) {
     const o = p.city.find(x => isA(x.id, pk) && x.pair == null);
     if (o) { e.pair = o.id; o.pair = id; }
   }
-  const sh = p.city.find(x => x.share == null && (def(id).shareWith === key(x.id) || def(x.id).shareWith === k));
+  const sh = p.city.find(x => x.share == null && (isA(x.id, def(id).shareWith) || isA(id, def(x.id).shareWith)));
   if (sh) { e.share = sh.id; sh.share = id; }
   if (k === 'hoard_cellar') e.stock = newRes();
   if (k === 'dewdrop_belfry') e.tok = 3;
@@ -205,14 +213,18 @@ function sevScore(seat, ev) {
   if (s.per_resource_on_event) { const m = s.per_resource_on_event; let n = 0; for (const r of RES) n += (m[r] || 0) * ev.stock[r]; return n; }
   return 0;
 }
+// five printed ways to make the solo rival harder, on their own or together
+HB.HARDER = { cranky: ['Cranky', 'When he rolls an 8 you lose a random hand card.'], glitzy: ['Glitzy', 'His purple cards score 5, not 3.'], hasty: ['Hasty', 'At each Prepare he takes the first open special event.'], lucky: ['Lucky', 'When he rolls the same number again he takes 1 point token.'], squatty: ['Squatty', 'He scores 2 for each empty space in your city.'] };
+const harder = k => !!(G.grim && G.grim.v && G.grim.v.includes(k));
 function grimScore() {
-  const gr = G.grim; let n = 0, cards = 0, purple = 0;
-  for (const id of gr.city) { const c = def(id); cards++; n += c.color === 'purple' ? 3 : 2; if (c.color === 'purple') purple++; }
+  const gr = G.grim, glitz = harder('glitzy') ? 5 : 3; let n = 0, cards = 0, purple = 0;
+  for (const id of gr.city) { const c = def(id); cards++; n += c.color === 'purple' ? glitz : 2; if (c.color === 'purple') purple++; }
   let basic = 0; for (const e of G.bev) if (e.o === 'G') basic += DATA.basicEvents[e.k].pts / 3;   // 3 each; the five-colour one gives him 4
   const per = gr.calm ? 0 : gr.diff === 1 ? 3 : 6; let sp = 0;   // calm: a stop of the journey where open special goals count for nobody
-  for (const e of G.sev) if (e.o < 0 || e.o == null) sp++;
+  for (const e of G.sev) if (e.o < 0 || e.o == null || e.o === 'G') sp++;
   const jr = gr.ji >= 0 ? DATA.journey[gr.ji].points : 0;
-  return { total: n + 3 * basic + per * sp + jr + gr.pts, cards, cardPts: n, basic: 3 * basic, special: per * sp, journey: jr, tokens: gr.pts };
+  const gaps = harder('squatty') ? 2 * Math.max(0, CITY - cityCount(P(0))) : 0;
+  const r = { total: n + 3 * basic + per * sp + jr + gr.pts + gaps, cards, cardPts: n, basic: 3 * basic, special: per * sp, journey: jr, tokens: gr.pts }; if (gaps) r.gaps = gaps; return r;
 }
 function grimClaimBasic() {
   const gr = G.grim;
@@ -231,7 +243,7 @@ function newGame(o) {
   let pl = o.players && o.players.length ? o.players : [{ name: 'You', ai: null }];
   let solo = o.solo || null;
   if (!solo && pl.length === 1) solo = { difficulty: 1 };
-  if (solo) { pl = [pl[0]]; if (typeof solo.difficulty === 'string') solo.difficulty = Math.max(1, DATA.soloLevels.indexOf(solo.difficulty) + 1) || +solo.difficulty || 1; solo = { difficulty: Math.max(1, Math.min(3, solo.difficulty | 0 || 1)) }; }
+  if (solo) { pl = [pl[0]]; if (typeof solo.difficulty === 'string') solo.difficulty = Math.max(1, DATA.soloLevels.indexOf(solo.difficulty) + 1) || +solo.difficulty || 1; solo = { difficulty: Math.max(1, Math.min(3, solo.difficulty | 0 || 1)), harder: (solo.harder || []).filter(k => HB.HARDER[k]) }; }
   else if (pl.length > 4 || pl.length < 2) throw new Error('2-4 players (or solo)');
   const np = pl.length;
   G = {
@@ -239,7 +251,7 @@ function newGame(o) {
     players: [], deck: [], discard: [], meadow: [], limbo: [], lpriv: -1, forest: [], bev: [], sev: [], grim: null,
     cur: 0, first: 0, turn: 1, phase: 'play', ag: [], agI: 0, q: null, log: [], logN: 0, used: {}, over: null, nolog: false,
   };
-  const on = o.boxes ? Object.keys(BOX).filter(b => o.boxes[b] && (!(HB.NEEDS && HB.NEEDS[b]) || o.boxes[HB.NEEDS[b]])) : []; on.sort((a, b) => (b === 'mist') - (a === 'mist'));   // the mist box sets its cards aside before any box draws
+  const on = o.boxes ? Object.keys(BOX).filter(b => o.boxes[b] && (!(HB.NEEDS && HB.NEEDS[b]) || o.boxes[HB.NEEDS[b]])) : []; on.sort((a, b) => HB.LEGBOX.includes(b) - HB.LEGBOX.includes(a));   // legends and mist cards are set aside before any box draws
   if (on.length) { G.x = {}; for (const b of on) G.x[b] = {}; }
   const ids = []; for (let i = 0; i < NALL; i++) if (inPlay(G, i)) ids.push(i);
   G.deck = shuffle(ids);
@@ -253,7 +265,7 @@ function newGame(o) {
   DATA.basicEvents.forEach((e, i) => { if (inBox(e)) G.bev.push({ k: i, o: -1 }); });
   const si = []; for (let i = 0; i < DATA.specialEvents.length; i++) if (inBox(DATA.specialEvents[i])) si.push(i);
   shuffle(si); for (const i of si.slice(0, 4)) G.sev.push({ k: i, o: -1, tuck: [], hid: false, stock: newRes() });
-  if (solo) G.grim = { diff: solo.difficulty, city: [], pts: 0, mb: [], fi: 0, bi: 4, ji: -1 };
+  if (solo) G.grim = { diff: solo.difficulty, city: [], pts: 0, mb: [], fi: 0, bi: 4, ji: -1 }; if (solo && solo.harder.length) G.grim.v = solo.harder;
   lg(solo ? 'A solo game against ' + DATA.soloName + ' (' + DATA.soloLevels[solo.difficulty - 1] + ') begins.' : 'A game for ' + np + ' begins. ' + pn(0) + (pn(0) === 'You' ? ' go first.' : ' goes first.'));
   boxes('setup'); if (G.x) flow();
   const r = G; G = null; return r;
@@ -348,7 +360,7 @@ function destOK(seat, owner, e) {
     case 'thistle_regent': return queenCands(seat).length > 0;
     case 'mossgrave_glade': case 'candlewick_shrine': case 'spyglass_perch': return true;
     case 'quietstone_cloister': return resTotal(p) >= 2 && resRecips(seat).length > 0;
-    case 'lorewood_college': return p.city.some(x => x.id !== e.id && !def(x.id).leg);
+    case 'lorewood_college': return p.city.some(x => x.id !== e.id && !stuck(x));
     case 'hoard_cellar': return !!e.stock && rsum(e.stock) > 0;
   }
   return !!(HB.DEST && HB.DEST[k] && HB.DEST[k].ok(seat, owner, e));
@@ -390,16 +402,16 @@ function foolTargets(seat) { const t = []; for (let o = 0; o < G.np; o++) if (o 
 function placeable(seat, id, excl) {
   const p = P(seat), k = key(id), c = def(id);
   if (c.unique && p.city.some(e => key(e.id) === k && !(excl && excl.has(e.id)))) return false;
-  if (!c.leg && p.city.some(e => def(e.id).leg && def(e.id).as === k && !(excl && excl.has(e.id)))) return false;
-  if (c.leg || c.nospace) return true;
+  if (!c.leg && p.city.some(e => def(e.id).leg && def(e.id).as === (c.as || k) && !(excl && excl.has(e.id)))) return false;
+  if (c.leg || c.nospace || (JB() && BOX.jubilee.freePlot && BOX.jubilee.freePlot(seat, id))) return true;
   if (c.stack && p.city.some(e => key(e.id) === k && !(excl && excl.has(e.id)))) return true;
   if (k === 'mudpie_jester') return G.grim ? true : foolTargets(seat).length > 0;
-  if (k === 'toppled_hall') return p.city.some(e => def(e.id).kind === 'construction' && !def(e.id).fixed && !(excl && excl.has(e.id)) && cityCount(p, new Set([...(excl || []), e.id])) < CITY);   // razing it must free a space
+  if (k === 'toppled_hall') return p.city.some(e => def(e.id).kind === 'construction' && !stuck(e) && !(excl && excl.has(e.id)) && cityCount(p, new Set([...(excl || []), e.id])) < CITY);   // razing it must free a space
   if (k === 'footsore_drifter') return true;
   if (k === 'goodman_vole' || k === 'goodwife_vole') { const pk = k === 'goodman_vole' ? 'goodwife_vole' : 'goodman_vole'; if (p.city.some(e => isA(e.id, pk) && e.pair == null && !(excl && excl.has(e.id)))) return true; }
   if (k === 'river_runner') return p.city.some(e => def(e.id).kind === 'construction' && !(excl && excl.has(e.id)) && !p.city.some(y => y.under === e.id));
   if (k === 'river_corsair') return true;
-  if (c.noSpace || p.city.some(e => e.share == null && !(excl && excl.has(e.id)) && (c.shareWith === key(e.id) || def(e.id).shareWith === k))) return true;
+  if (c.noSpace || p.city.some(e => e.share == null && !(excl && excl.has(e.id)) && (isA(e.id, c.shareWith) || isA(id, def(e.id).shareWith)))) return true;
   return cityCount(p, excl) < CITY;
 }
 function judgeSwaps(res, cost) {
@@ -431,7 +443,7 @@ function howOptions(seat, id, from) {
   if (plainOK) for (const v of occTargets(p, id)) out.push({ how: 'occupy', via: v });
   if (!free0) {
     if (c.kind === 'critter' && cost.berry > 0) { const ih = p.city.find(e => key(e.id) === 'hostler_hedgehog'); if (ih && afford(p.res, Object.assign(plain(cost), { berry: Math.max(0, cost.berry - 3) }), 0) && placeable(seat, id, new Set([ih.id]))) out.push({ how: 'hostler_hedgehog', via: ih.id }); }
-    if (c.kind === 'construction') { const cr = p.city.find(e => key(e.id) === 'pulley_lift'); if (cr && afford(p.res, cost, 3, sb) && placeable(seat, id, new Set([cr.id]))) out.push({ how: 'pulley_lift', via: cr.id }); }
+    if (c.kind === 'construction') { const cr = p.city.find(e => key(e.id) === 'pulley_lift' && !stuck(e)); if (cr && afford(p.res, cost, 3, sb) && placeable(seat, id, new Set([cr.id]))) out.push({ how: 'pulley_lift', via: cr.id }); }
     if (afford(p.res, cost, 3, sb) && dungeonPrisoners(seat, id).length) out.push({ how: 'thornhold_cells' });
     if (plainOK && hasKey(p, 'gavel_marten') && judgeSwaps(p.res, cost).length) out.push({ how: 'gavel_marten' });
   }
@@ -684,9 +696,9 @@ H.waive = d => {
 };
 H.payRem = d => {
   const p = P(d.seat), rem = plain(d.rem || {}), sb = subsOf(d.seat, def(d.id));
-  if (sb && !d.paid && !(sb.once && d.subbed)) {
+  if (sb && !d.paid) {
     const opts = [];
-    for (const r of RES) if (r !== sb.r && rem[r] > 0 && p.res[sb.r] >= (rem[sb.r] || 0) + sb.k) { const r2 = Object.assign({}, rem); r2[r]--; r2[sb.r] = (r2[sb.r] || 0) + sb.k; if (afford(p.res, r2, 0, sb.once ? null : sb)) opts.push({ label: 'Pay ' + sb.k + ' ' + rn(sb.r, sb.k) + ' instead of 1 ' + rn(r, 1), res: r, h: 'payRem', d: Object.assign({}, d, { rem: r2, subbed: 1 }) }); }
+    for (const r of RES) if (r !== sb.r && rem[r] > 0 && p.res[sb.r] >= (rem[sb.r] || 0) + sb.k) { const r2 = Object.assign({}, rem); r2[r]--; r2[sb.r] = (r2[sb.r] || 0) + sb.k; if (afford(p.res, r2, 0, sb)) opts.push({ label: 'Pay ' + sb.k + ' ' + rn(sb.r, sb.k) + ' instead of 1 ' + rn(r, 1), res: r, h: 'payRem', d: Object.assign({}, d, { rem: r2 }) }); }
     if (opts.length && afford(p.res, rem, 0)) opts.unshift({ label: 'Pay ' + rtxt(rem), h: 'payRem', d: Object.assign({}, d, { rem, paid: true }) });
     if (opts.length) { use('how:power'); ask(d.seat, 'swap', 'Pay for ' + cn(d.id) + ' (' + rtxt(rem) + ')', opts); return; }
   }
@@ -719,7 +731,7 @@ H.place = d => {
     return;
   }
   if (k === 'toppled_hall') {
-    const tg = p.city.filter(e => def(e.id).kind === 'construction' && !def(e.id).fixed && cityCount(p, new Set([e.id])) < CITY);
+    const tg = p.city.filter(e => def(e.id).kind === 'construction' && !stuck(e) && cityCount(p, new Set([e.id])) < CITY);
     G.limbo.push(id);
     ask(s, 'toppled_hall', 'Choose a construction to raze', tg.map(e => ({ label: 'Raze ' + cn(e.id) + ' (regain ' + rtxt(def(e.id).cost) + ')', card: e.id, h: 'ruinsDo', d: { seat: s, id, target: e.id } })));
     return;
@@ -831,7 +843,7 @@ H.molePick = d => {
   const opts = [], seen = {};
   const scan = (co) => {
     for (const e of cityEntries(co)) {
-      const c = def(e.id); if (c.color !== 'green' || c.leg || c.key === 'hoard_cellar' || !PROD[c.key]) continue;
+      const c = def(e.id); if (c.color !== 'green' || c.leg || ['hoard_cellar', 'toll_arch', 'sm_rowdy'].includes(c.key) || !PROD[c.key]) continue;   // printed: never the cellar, the arch or the schemer
       const tag = 'm' + co + ':' + e.id; if (d.ch.indexOf(tag) >= 0) continue;
       const sig = co + c.key + (e.pair != null ? 'p' : ''); if (seen[sig]) continue; seen[sig] = 1;
       opts.push({ label: 'Copy ' + c.name + " in " + pn(co) + "'s city: " + c.text, card: e.id, h: 'moleGo', d: { seat: d.seat, co, id: e.id, ch: d.ch } });
@@ -936,7 +948,7 @@ H.undGo = d => { G.meadow[G.meadow.indexOf(d.id)] = -1; G.discard.push(d.id); no
 function destFx(s, l) {
   const e = l.o === 'G' ? { id: l.c, stock: null, tok: 0 } : ent(P(l.o), l.c);
   const k = key(l.c); use('visit:' + k);
-  if (l.o !== s && !l.free) { const toll = def(l.c).toll || 1; if (l.o === 'G') G.grim.pts += toll; else P(l.o).pts += toll; lg(pn(s) + ' pays ' + pn(l.o) + ' 1 point token to visit.'); }
+  if (l.o !== s && !l.free) { const toll = def(l.c).toll || 1; if (l.o === 'G') G.grim.pts += toll; else P(l.o).pts += toll; lg(pn(s) + ' pays ' + pn(l.o) + ' ' + toll + ' point token' + (toll > 1 ? 's' : '') + ' to visit.'); }
   if (HB.DEST[k] && HB.DEST[k].fx) return HB.DEST[k].fx(s, l, e);
   switch (k) {
     case 'lantern_rest': now('innPick', { seat: s }); break;
@@ -960,7 +972,7 @@ function destFx(s, l) {
     }
     case 'lorewood_college': {
       const p = P(s);
-      ask(s, 'lorewood_college', 'Choose a card to disband', p.city.filter(x => x.id !== l.c && !def(x.id).fixed).map(x => ({ label: 'Disband ' + cn(x.id) + ' (regain ' + rtxt(def(x.id).cost) + ')', card: x.id, h: 'uniGo', d: { seat: s, id: x.id, uni: l.c } })));
+      ask(s, 'lorewood_college', 'Choose a card to disband', p.city.filter(x => x.id !== l.c && !stuck(x)).map(x => ({ label: 'Disband ' + cn(x.id) + ' (regain ' + rtxt(def(x.id).cost) + ')', card: x.id, h: 'uniGo', d: { seat: s, id: x.id, uni: l.c } })));
       break;
     }
     default: if (HB.DEST && HB.DEST[k]) HB.DEST[k].go(s, e); break;
@@ -1090,7 +1102,7 @@ H.gradDo = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); G
 H.cityDisc = d => {
   const p = P(d.seat);
   if (d.left <= 0 || !p.city.length) return;
-  ask(d.seat, 'cityDisc', 'Discard ' + d.left + ' more card(s) from your city', p.city.filter(e => !def(e.id).fixed).map(e => ({ label: 'Discard ' + cn(e.id), card: e.id, h: 'cityDiscDo', d: { seat: d.seat, id: e.id, left: d.left } })));
+  ask(d.seat, 'cityDisc', 'Discard ' + d.left + ' more card(s) from your city', p.city.filter(e => !stuck(e)).map(e => ({ label: 'Discard ' + cn(e.id), card: e.id, h: 'cityDiscDo', d: { seat: d.seat, id: e.id, left: d.left } })));
 };
 H.cityDiscDo = d => { const e = removeFromCity(d.seat, d.id); G.discard.push(e.id); now('cityDisc', { seat: d.seat, left: d.left - 1 }); };
 
@@ -1121,6 +1133,8 @@ H.prepRecall = d => {
 H.grimPlay = d => {
   const gr = G.grim, slot = rnd(8), id = G.meadow[slot];
   use('solo:roll');
+  if (harder('lucky')) { if (gr.last === slot) { gr.pts++; use('solo:lucky'); lg(DATA.soloName + ' rolls ' + (slot + 1) + ' again and takes 1 point token.'); } gr.last = slot; }
+  if (slot === 7 && harder('cranky') && P(0).hand.length) { const c = P(0).hand.splice(rnd(P(0).hand.length), 1)[0]; G.discard.push(c); use('solo:cranky'); lg(DATA.soloName + ' rolls an 8: you lose ' + cn(c) + '.'); }
   if (id < 0) { lg(DATA.soloName + ' rolls ' + (slot + 1) + ' but finds no card.'); return; }
   const k = key(id);
   if (k === 'mudpie_jester') {
@@ -1133,6 +1147,7 @@ H.grimPlay = d => {
 H.grimPrep = d => {
   const gr = G.grim, s = d.season;
   grimClaimBasic();
+  if (harder('hasty')) { const e = G.sev.find(x => x.o === -1); if (e) { e.o = 'G'; use('solo:hasty'); lg(DATA.soloName + ' takes ' + DATA.specialEvents[e.k].name + '.'); } }
   for (const x of (s === 1 ? [0] : s === 2 ? [1] : [2, 3])) if (gr.mb.indexOf(x) < 0) gr.mb.push(x);
   if (s < 3) { gr.fi = (gr.fi + 1) % G.forest.length; gr.bi = s === 1 ? 6 : 3; }
   else {
@@ -1167,7 +1182,6 @@ function cardCount(g) {
   for (const e of g.sev) n += e.tuck.length;
   if (g.x && g.x.trail) n += BOX.trail.held(g).length;
   if (g.grim) n += g.grim.city.length;
-  if (g.x && g.x.mist) n += g.x.mist.spare.concat(...g.x.mist.held).length;
   if (g.x) withG(g, () => boxes('cards', () => n++));
   return n;
 }
@@ -1182,7 +1196,7 @@ function checkInvariants(g) {
     for (const e of p.city) { add(e.id, 'city' + s); e.pris.forEach(id => add(id, 'pris' + s)); }
     for (const r of RES) if (p.res[r] < 0) err.push('negative ' + r + ' seat ' + s);
     if (!(g.x && g.x.trail && p.hand.length <= HAND + g.x.trail.pl[s].over) && p.hand.length > (g.x && g.x.jubilee ? withG(g, () => hl(s)) : HAND + (g.x && g.x.railway ? 8 : 0)) && !(g.x && g.x.river)) err.push('hand over limit seat ' + s);
-    if (cityCount(p) > CITY) err.push('city over limit seat ' + s + ' (' + cityCount(p) + ')');
+    { const n = withG(g, () => cityCount(p)); if (n > CITY) err.push('city over limit seat ' + s + ' (' + n + ')'); }
     if (p.dep.length > p.workers) err.push('more deployed workers than owned seat ' + s);
     const maxW = 2 + [0, 1, 2, 4][p.season] - (((g.x && g.x.jubilee) || g.noSpring) && p.season ? 1 : 0);
     if (p.workers + p.lost !== maxW && !(g.grim && g.grim.diff === 3 && p.workers + p.lost === maxW)) err.push('worker count off seat ' + s + ': ' + p.workers + '+' + p.lost + ' vs ' + maxW);
@@ -1193,7 +1207,6 @@ function checkInvariants(g) {
   if (g.x && g.x.trail) BOX.trail.held(g).forEach(id => add(id, 'trail'));
   g.sev.forEach(e => { e.tuck.forEach(id => add(id, 'tuck')); for (const r of RES) if (e.stock[r] < 0) err.push('negative stock'); });
   if (g.grim) g.grim.city.forEach(id => add(id, 'grim'));
-  if (g.x && g.x.mist) g.x.mist.spare.concat(...g.x.mist.held).forEach(id => add(id, 'mist'));
   if (g.x) withG(g, () => boxes('cards', add));
   let want = 0; for (let i = 0; i < NALL; i++) if (inPlay(g, i)) want++;
   if (seen.size !== want) err.push('card count ' + seen.size + ' != ' + want);
@@ -1212,7 +1225,7 @@ Object.assign(HB, {
   cardOf: id => def(id), cardKey: key, cardName: cn, NCARDS, NALL, inPlay, BOX, HAND, CITY, RES, SEASONS,
   cityCount: (g, seat) => withG(g, () => cityCount(P(seat))),
   // internals the AI and tests use
-  _: { foolTargets, giveCard, cardRecips, rn, inBox, destOK, withG, locOpts, howOptions, placeable, occTargets, rnd, shuffle, lg, now, flow, ask, H, PROD, SIMPLE, ONPLAY, later, use, gain, payRes, meadowCards, pn, cityCount, startPlay, placeInCity, evOK, destOK, availW, deckTake, draw, refill, cityEntries, grimScore, scoreOf, resRecips, cardRecips, pickRecip, giveCard, plain, lim: s => hl(s), destFx, sevScore, FOREST, EVFX, ent, def, key, cn, rsum, afford, dungeonPrisoners, judgeSwaps, queenCands, innCands, boxPay, activateProduction, removeFromCity, getG: () => G },
+  _: { stuck, foolTargets, giveCard, cardRecips, rn, inBox, destOK, withG, locOpts, howOptions, placeable, occTargets, rnd, shuffle, lg, now, flow, ask, H, PROD, SIMPLE, ONPLAY, later, use, gain, payRes, meadowCards, pn, cityCount, startPlay, placeInCity, evOK, destOK, availW, deckTake, draw, refill, cityEntries, grimScore, scoreOf, resRecips, cardRecips, pickRecip, giveCard, plain, lim: s => hl(s), destFx, sevScore, FOREST, EVFX, ent, def, key, cn, rsum, afford, dungeonPrisoners, judgeSwaps, queenCands, innCands, boxPay, activateProduction, removeFromCity, getG: () => G },
 });
 if (typeof module === 'object' && module.exports) module.exports = HB;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

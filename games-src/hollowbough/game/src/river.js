@@ -162,12 +162,12 @@ H.rvDial = d => {
 H.rvDialGo = d => { X.now('prodRun', { seat: d.seat, id: d.id }); X.now('rvDial', { seat: d.seat, left: d.left - 1, done: d.done.concat([d.id]) }); };
 const TAN = k => X.ONPLAY[k] || k === 'toppled_hall' || k === 'mudpie_jester' || k === 'river_runner';
 H.rvNeedle = d => {
-  const s = d.seat, o = city(s, (c, e) => c.color === 'tan' && TAN(c.key) && !d.done.includes(e.id)); if (d.left <= 0 || !o.length) return;
+  const s = d.seat, o = city(s, (c, e) => c.color === 'tan' && TAN(c.key) && c.key !== 'rn_well' && !d.done.includes(e.id)); if (d.left <= 0 || !o.length) return;
   X.ask(s, 'rvneedle', 'Use which tan card again?', o.map(e => ({ label: X.cn(e.id), card: e.id, h: 'rvNeedleGo', d: Object.assign({}, d, { id: e.id }) })).concat([{ label: 'Stop', h: 'noop' }]));
 };
 H.rvNeedleGo = d => {
   const s = d.seat, k = K(d.id); X.now('rvNeedle', { seat: s, left: d.left - 1, done: d.done.concat([d.id]) });
-  if (k === 'toppled_hall') { const o = city(s, (c, e) => c.kind === 'construction' && e.id !== d.id); if (o.length) X.ask(s, 'toppled_hall', 'Choose a building to raze', o.map(e => ({ label: 'Raze ' + X.cn(e.id), card: e.id, h: 'rvRaze', d: { seat: s, target: e.id } }))); }
+  if (k === 'toppled_hall') { const o = city(s, (c, e) => c.kind === 'construction' && e.id !== d.id && !X.stuck(e)); if (o.length) X.ask(s, 'toppled_hall', 'Choose a building to raze', o.map(e => ({ label: 'Raze ' + X.cn(e.id), card: e.id, h: 'rvRaze', d: { seat: s, target: e.id } }))); }
   else if (k === 'mudpie_jester') { const o = X.foolTargets(s); if (o.length) X.ask(s, 'recipient', 'Move the jester to whose city?', o.map(t => ({ label: 'Choose ' + X.pn(t), h: 'rvJester', d: { seat: s, id: d.id, to: t } }))); }
   else if (k === 'river_runner') X.now('rvUnder', { seat: s, id: d.id });
   else X.ONPLAY[k](s, d.id);
@@ -195,7 +195,7 @@ H.rvCorsair = d => {
 H.rvSwap = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); gs().discard.push(d.id); X.now('rvCorsair', { seat: d.seat, n: d.n + 1 }); };
 // the sloop sails to a rival city with the worker on it
 HB.DEST = Object.assign(HB.DEST || {}, { river_sloop: {
-  ok: (s, o) => o === s && sloopTo(s).length > 0,
+  ok: (s, o, e) => o === s && !X.stuck(e) && sloopTo(s).length > 0,
   go: (s, e) => { const o = sloopTo(s); if (o.length === 1) X.now('rvSail', { seat: s, id: e.id, to: o[0] }); else X.ask(s, 'recipient', 'Sail to whose city?', o.map(t => ({ label: 'Choose ' + X.pn(t), h: 'rvSail', d: { seat: s, id: e.id, to: t } }))); }
 } });
 function sloopTo(s) { const o = []; for (let i = 0; i < gs().np; i++) if (i !== s && X.cityCount(P(i)) < HB.CITY) o.push(i); if (gs().grim) o.push('G'); return o; }
@@ -224,7 +224,7 @@ H.rvEddyGo = d => { const G = gs(); G.meadow[G.meadow.indexOf(d.id)] = -1; G.dis
 
 // ---- special events
 Object.assign(X.EVFX, {
-  river_e1: (s, ev, i) => { const o = city(s, c => c.key === 'river_ferrymole' || c.key === 'kindling_raft'); X.ask(s, 'rvtuck', 'Tuck one of the two?', o.map(e => ({ label: 'Tuck ' + X.cn(e.id) + (K(e.id) === 'kindling_raft' ? ' for any 2 goods' : ' for 2 point tokens'), card: e.id, h: 'rvTuck', d: { seat: s, i, id: e.id } })).concat([{ label: 'Keep both', h: 'noop' }])); },
+  river_e1: (s, ev, i) => { const o = city(s, (c, e) => (c.key === 'river_ferrymole' || c.key === 'kindling_raft') && !X.stuck(e)); if (!o.length) return; X.ask(s, 'rvtuck', 'Tuck one of the two?', o.map(e => ({ label: 'Tuck ' + X.cn(e.id) + (K(e.id) === 'kindling_raft' ? ' for any 2 goods' : ' for 2 point tokens'), card: e.id, h: 'rvTuck', d: { seat: s, i, id: e.id } })).concat([{ label: 'Keep both', h: 'noop' }])); },
   river_e2: (s, ev, i) => { const c = gs().deck.find(id => K(id) === 'goodwife_vole' && X.placeable(s, id, null)); if (c != null) X.ask(s, 'rvmatch', 'A free goodwife, or 5 points?', [{ label: 'Keep the 5 points', h: 'noop' }, { label: 'Search the deck and play her free', h: 'rvMatch', d: { seat: s, id: c } }]); },
   river_e3: s => { const n = Math.min(6, city(s, c => c.key === 'hoard_cellar').reduce((a, e) => a + X.rsum(e.stock || {}), 0)); P(s).pts += n; say(s, 'takes ' + n + ' point tokens.'); },
   river_e4: (s, ev, i) => X.now('rvGuests', { seat: s, i, left: 3 }),

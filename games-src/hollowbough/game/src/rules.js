@@ -99,7 +99,8 @@ const PAGES = () => [
     ['line', 'You play Old Grimbeard, the bear. You win with more points than he has. A tie is a loss.'],
     ['line', 'He picks places and cards by dice: after each card you play, he takes one from the meadow. His workers block places and cards.'],
     ['table', [['His points', ''], ['Each card (purple)', '2 (3)'], ['Each basic event', '3'], ['Each special event you miss', '3 or 6'], ['His Long Road worker', '3 to 5']]],
-    ['line', 'Pick <b>Grumpy</b>, <b>Gruff</b> or <b>Ghastly</b>. On Ghastly you lose one worker in Autumn.']] },
+    ['line', 'Pick <b>Grumpy</b>, <b>Gruff</b> or <b>Ghastly</b>. On Ghastly you lose one worker in Autumn.'],
+    ['heading', 'And harder'], ['line', 'Under More you can also turn on any of these:']].concat(Object.values(HB.HARDER).map(v => ['line', '<b>' + v[0] + '</b>: ' + v[1]])) },
   { id: 'tips', title: 'Tips', blocks: [
     ['row', cardPic('bramble_allotment'), 'Build production early', 'It pays every Spring and Autumn.'],
     ['row', I('card'), 'Keep cheap cards in hand', 'Watch the meadow too.'],
@@ -167,8 +168,19 @@ const PAGES = () => [
     ['step', '<b>Finish a plan</b>, instead of a worker or a card, while what it asks for is true. You pay nothing and keep everything.'],
     ['line', 'Its points are yours, and you get its gift at once.'],
     ['note', 'A plan you never finish scores nothing. Solo: the bear gets 3 points for each one you leave.']] },
+  { id: 'legends', title: 'Legends', on: () => boxShown('renown') || boxShown('renownx'), blocks: [
+    ['line', 'Everybody gets 1 legend building and 1 legend critter. They lie beside your hand and do not count as hand cards.'],
+    ['step', '<b>Play a legend</b> as your turn. Do you have the card it grows from in your city? Give that card up and pay nothing. If not, pay the price.'],
+    ['line', 'A worker or an occupied token on that card moves to the legend. You may not play that card again in this game.'],
+    ['line', 'A legend counts as the card it grows from. It brings its own space, so it fits into a full city. It never leaves, and nothing copies it.'],
+    ['note', 'Solo: for each legend you play the bear gets 3 points and plays 2 cards.']].concat(['renown', 'renownx'].filter(boxShown).flatMap(b => HB[b.toUpperCase()].cards.map(c => ['row', cardPic(c.key), c.name, c.text]))), size: CARD },
+  { id: 'parts', title: 'Allotments, founder cards, powers and finds', on: () => ['allots', 'founder', 'morepow', 'trailx'].some(boxShown), blocks: [].concat(
+    boxShown('allots') ? [['heading', HB.ALLOTS.name], ['line', 'The 8 new allotments take the place of the 8 plain ones. When one works you pick 1 of its 2 gifts.']].concat(HB.ALLOTS.cards.map(c => ['row', cardPic(c.key), c.name, c.text])) : [],
+    boxShown('founder') ? [['heading', HB.FOUNDER.name], ['line', 'Five strong single cards join the deck.']].concat(HB.FOUNDER.cards.map(c => ['row', cardPic(c.key), c.name, c.text])) : [],
+    boxShown('morepow') ? [['heading', HB.MOREPOW.name], ['line', 'They are dealt with the powers of The Jubilee: you see 2 and keep 1.']].concat(HB.MOREPOW.powers.map(p => ['line', '<b>' + p.name + '</b>: ' + p.text])) : [],
+    boxShown('trailx') ? [['heading', HB.TRAILX.name], ['line', 'They join the finds of The Mountain Trail.']].concat(HB.TRAILX.finds.map(f => ['line', '<b>' + f.name + '</b> (' + HB.TRAIL.areas[f.area] + '): ' + f.text])) : []), size: CARD },
   { id: 'about', title: 'About this version', blocks: [
-    ['line', 'This is the base game with solo play. The extra boxes are our own design and can be mixed as you like. The title says which ones are on.'],
+    ['line', 'This is the base game with solo play. The extra boxes hold the printed cards and tiles in our own words. The title says which ones are on.'],
     ['line', 'Names, pictures, texts and the story are ours.'],
     ['heading', 'Changes in this version'],
     ['line', 'Resources never run out. Mossgrave Glade and Quietstone Cloister take a second worker with their critter.'],

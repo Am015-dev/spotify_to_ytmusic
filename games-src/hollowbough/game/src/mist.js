@@ -1,10 +1,10 @@
 // Box "Deep in the Mist": rules. State: G.x.mist = { held:[[legend ids] per seat], spare:[ids out of the game], occ:{id:true}, chip:turn }.
 (function (g) {
 'use strict';
-const HB = g.HB || require('./engine.js'), Q = HB.MIST, X = HB._, H = X.H, D = HB.DATA, { gs, P } = HB.BOXKIT, S = () => gs().x.mist;
+const HB = g.HB || require('./engine.js'), Q = HB.MIST, X = HB._, H = X.H, D = HB.DATA, { gs, P } = HB.BOXKIT, host = x => HB.LEGBOX.find(b => x[b]), S = () => gs().x[host(gs().x)];
 const RES = HB.RES, def = HB.cardOf, cn = id => def(id).name, key = id => def(id).key;
 const city = co => co === 'G' ? gs().grim.city.map(id => ({ id })) : P(co).city;
-const isFarm = e => key(e.id) === 'bramble_allotment' || !!def(e.id).farm, farms = co => city(co).filter(isFarm).length;
+const isFarm = e => key(e.id) === 'bramble_allotment' || def(e.id).as === 'bramble_allotment', farms = co => city(co).filter(isFarm).length;
 const rivals = s => gs().players.map((p, i) => i).filter(i => i !== s).concat(gs().grim ? ['G'] : []);
 const own = (s, k) => P(s).city.find(e => key(e.id) === k);
 const greens = (s, ch) => P(s).city.filter(e => def(e.id).color === 'green' && !def(e.id).leg && X.PROD[key(e.id)] && !ch.includes('s' + e.id));
@@ -17,7 +17,7 @@ either('mist_farm_coppice', 'Gain 2 twigs', s => ({ h: 'boxGet', d: { seat: s, g
 either('mist_farm_sheaf', 'Take 1 point token', s => ({ h: 'mistPts', d: { seat: s, n: 1 } }));
 either('mist_farm_rain', 'Run a green card', (s, co, eid, ch) => greens(s, ch.concat(['s' + eid])).length ? { h: 'mistRun', d: { seat: s, left: 1, ch: ch.concat(['s' + eid]) } } : null);
 // copied from a rival's city there is nothing of yours to clear away
-either('mist_farm_fallow', 'Clear it: 1 twig, 1 resin, 1 card', (s, co, eid) => co === s && P(s).city.some(e => e.id === eid) ? { h: 'mistFallow', d: { seat: s, id: eid } } : null);
+either('mist_farm_fallow', 'Clear it: 1 twig, 1 resin, 1 card', (s, co, eid) => co === s && P(s).city.some(e => e.id === eid && !X.stuck(e)) ? { h: 'mistFallow', d: { seat: s, id: eid } } : null);
 X.PROD.mist_farm_sill = X.PROD.mist_farm_sprout = s => X.gain(s, { berry: 1 }); X.SIMPLE.mist_farm_sill = X.SIMPLE.mist_farm_sprout = 1;
 H.mistPts = d => { P(d.seat).pts += d.n; };
 H.mistFallow = d => { const e = X.removeFromCity(d.seat, d.id); gs().discard.push(e.id); X.gain(d.seat, { twig: 1, resin: 1 }); X.now('draw', { seat: d.seat, n: 1 }); };
@@ -58,13 +58,13 @@ H.mistPass = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1);
 // ---------- places of your own ----------
 const workers = () => { const o = []; gs().players.forEach((p, i) => p.dep.forEach((l, j) => o.push({ o: i, j, l }))); const gr = gs().grim; if (gr) { if (gr.bi >= 0) o.push({ o: 'G', j: 0, l: { k: 'basic', i: gr.bi } }); if (gr.fi >= 0) o.push({ o: 'G', j: 1, l: { k: 'forest', i: gr.fi } }); } return o; };
 const place = l => l.k === 'basic' ? D.basic[l.i].name : l.k === 'forest' ? D.forest[gs().forest[l.i]].name : l.k === 'haven' ? D.haven.name : cn(l.c);
-const NOCOPY = ['mossgrave_glade', 'candlewick_shrine', 'quietstone_cloister', 'mist_camp'];
+const NOCOPY = ['mossgrave_glade', 'candlewick_shrine', 'quietstone_cloister', 'mist_camp', 'river_sloop', 'understudy_jay'];   // the last two are ours: a card that copies must not copy another one without end
 function campList(s) {
   const seen = {}, o = [], p = P(s);
   for (const w of workers()) {
     const l = w.l; if (w.o === s || !['basic', 'forest', 'haven', 'dest'].includes(l.k)) continue;
     if (l.k === 'dest') {
-      if (l.c < 0) continue; const k = key(l.c); if (def(l.c).box || NOCOPY.includes(k)) continue;   // red cards of other add-on boxes can copy each other without end: plain deck only
+      if (l.c < 0) continue; const k = key(l.c); if (def(l.c).leg || NOCOPY.includes(k) || (HB.DEST[k] && !HB.DEST[k].ok(s, l.o, { id: l.c }))) continue;
       if (k === 'lantern_rest' && !X.innCands(s).length) continue; if (k === 'thistle_regent' && !X.queenCands(s).length) continue; if (k === 'dovecote_depot' && p.hand.length < 2) continue; if (k === 'lorewood_college' && !p.city.some(e => !def(e.id).leg)) continue;
     }
     const tag = place(l); if (!seen[tag]) o.push(seen[tag] = l);
@@ -94,24 +94,31 @@ Object.assign(HB.PAY, {
   strongbox: d => { const t = boxTok(d.seat), c = def(d.id).cost, o = []; for (let n = 1; n <= t; n++) if (X.afford(P(d.seat).res, c, 2 * n)) { o.push({ label: 'Spend ' + n + ' point token' + (n > 1 ? 's' : '') + ': ' + 2 * n + ' goods off', h: 'mistBox', d: Object.assign({}, d, { n }) }); if (2 * n >= X.rsum(c)) break; } X.ask(d.seat, 'mistbox', 'Spend how many tokens of the strongbox?', o); },
 });
 H.mistBox = d => { own(d.seat, 'mist_strongbox').tok -= d.n; X.now('waive', Object.assign({}, d, { rem: Object.assign({}, def(d.id).cost), n: 2 * d.n })); };
-// the ways a legend of mine may come out: pay it, or give up the card in its banner
+// the ways a legend of mine may come out: give up the card in its banner, or, without such a card, pay it
+HB.LEGOK = {};   // what a legend needs besides room
+const isBase = (e, c) => (key(e.id) === c.as || def(e.id).as === c.as) && !X.stuck(e);
+const fits = (s, id, via) => X.placeable(s, id, via == null ? null : new Set([via])) && (!HB.LEGOK[key(id)] || HB.LEGOK[key(id)](s, via)) && (via != null || !P(s).city.some(e => isBase(e, def(id))));
+HB.LEG = { fits, host, held: s => { const b = host(gs().x || {}); return b ? gs().x[b].held[s] : []; } };
 function legendMoves(s, out) {
   const p = P(s);
   for (const id of S().held[s]) {
     const c = def(id), add = (how, via, text) => { const m = { type: 'play', card: id, from: 'legend', how }; if (via != null) m.via = via; m.label = 'Play ' + c.name + ' ' + text; out.push(m); };
-    if (X.placeable(s, id, null) && X.afford(p.res, c.cost, 0)) add('pay', null, '(pay its price)');
-    for (const e of p.city) if (key(e.id) === c.as && X.placeable(s, id, new Set([e.id]))) add('legend', e.id, 'free (give up ' + cn(e.id) + ')');
+    if (fits(s, id) && X.afford(p.res, c.cost, 0)) add('pay', null, '(pay its price)');
+    for (const e of p.city) if (isBase(e, c) && fits(s, id, e.id)) add('legend', e.id, 'free (give up ' + cn(e.id) + ')');
   }
 }
 function boxMoves(s, out) {
   const t = boxTok(s); if (!t) return;
   const src = P(s).hand.map(id => [id, 'hand']).concat(X.meadowCards().map(id => [id, 'meadow']), S().held[s].map(id => [id, 'legend']));
-  for (const [id, from] of src) { const c = def(id); if (X.rsum(c.cost) && X.placeable(s, id, null) && X.afford(P(s).res, c.cost, 2 * t)) out.push({ type: 'play', card: id, from, how: 'strongbox', label: 'Play ' + c.name + ' with the strongbox' }); }
+  for (const [id, from] of src) { const c = def(id); if (X.rsum(c.cost) && (from === 'legend' ? fits(s, id) : X.placeable(s, id, null)) && X.afford(P(s).res, c.cost, 2 * t) && X.boxPay(s, id, from, 'strongbox')) out.push({ type: 'play', card: id, from, how: 'strongbox', label: 'Play ' + c.name + ' with the strongbox' }); }
 }
 
+const crowned = (s, o) => { const e = own(s, 'mist_crowned'), b = e ? Math.max(0, ...rivals(s).map(r => city(r).filter(x => def(x.id).color === 'purple').length)) : 0; if (b) { o.bonus += b; o.det.push({ card: e.id, bonus: b }); } };
+// two parts of the box with switches of their own: the 8 new allotments and the 5 founder cards. Which cards are in play: inPlay in engine.js
+HB.BOX.allots = {}; HB.BOX.founder = { score: (s, o) => { if (!gs().x.mist) crowned(s, o); } };
 HB.BOX.mist = {
   setup() {
-    const G = gs(), ids = []; for (let i = 0; i < HB.NALL; i++) if (def(i).box === 'mist' ? def(i).leg : key(i) === 'bramble_allotment') ids.push(i);
+    const G = gs(), ids = []; for (let i = 0; i < HB.NALL; i++) if (HB.inPlay(G, i) && (def(i).leg || (G.x.mist && key(i) === 'bramble_allotment'))) ids.push(i);
     const out = new Set(ids); G.deck = G.deck.filter(i => !out.has(i));
     G.meadow = G.meadow.map(i => out.has(i) ? G.deck.pop() : i); for (const p of G.players) p.hand = p.hand.map(i => out.has(i) ? G.deck.pop() : i);
     const L = X.shuffle(ids.filter(i => def(i).leg)), deal = k => L.splice(L.findIndex(i => def(i).kind === k), 1)[0];
@@ -128,21 +135,24 @@ HB.BOX.mist = {
   },
   drawn(s, ids) { if (own(s, 'mist_guide')) X.now('mistDrawn', { seat: s, ids }); },
   score(s, o) {
+    if (gs().x.mist) crowned(s, o);
     for (const e of P(s).city) {
       const k = key(e.id); let b = 0;
-      if (k === 'mist_crowned') b = Math.max(0, ...rivals(s).map(r => city(r).filter(x => def(x.id).color === 'purple').length));
       if (k === 'mist_bastion') b = 2 * P(s).city.filter(x => def(x.id).kind === 'construction' && !def(x.id).unique).length;
       if (k === 'mist_matron') b = e.pair != null && farms(s) > 0 ? 5 : 0;
       if (b) { o.bonus += b; o.det.push({ card: e.id, bonus: b }); }
     }
   },
-  strip(v, seat) { v.x.mist.held = v.x.mist.held.map((h, i) => i === seat ? h : []); },
+  // the rivals' legends go back among the ones nobody was dealt: a seat cannot tell them apart
+  strip(v, seat) { const w = v.x[host(v.x)]; w.held.forEach((h, i) => { if (i !== seat) w.spare.push(...h.splice(0)); }); w.spare.sort((a, b) => a - b); },
+  cards(f) { S().spare.concat(...S().held).forEach(id => f(id, 'legends')); },
   view(s) {
     const h = S().held[s];
     return { tab: 'Legends', title: 'Your legends', count: h.length, head: ['Kept aside: no hand space needed'], note: null,
-      groups: [{ h: 'Pay one, or give up the card it grows from', rows: h.map(id => { const c = def(id), base = HB.DATA.cards.find(x => x.key === c.as).name; return { tg: 'p:legend:' + id, pic: c.pic, name: c.name, text: c.text, tag: costText(c.cost) + ', or give up ' + base + '. ' + c.pts + ' points', why: 'You need ' + costText(c.cost) + ', or ' + base + ' in your city.' }; }) }] };
+      groups: [{ h: 'Give up the card it grows from, or pay', rows: h.map(id => { const c = def(id), base = HB.DATA.cards.find(x => x.key === c.as).name; return { tg: 'p:legend:' + id, pic: c.pic, name: c.name, text: c.text, tag: costText(c.cost) + ', or give up ' + base + '. ' + c.pts + ' points', why: 'You need ' + costText(c.cost) + ', or ' + base + ' in your city.' }; }) }] };
   },
 };
+HB.CUT.strongbox = s => 2 * boxTok(s);
 const costText = c => RES.filter(r => c[r]).map(r => c[r] + ' ' + X.rn(r, c[r])).join(', ');
 const v = (k, f) => { HB.BOXV[k] = f; };
 for (const c of Q.cards) if (c.farm) v(c.key, rem => 1.2 * rem);

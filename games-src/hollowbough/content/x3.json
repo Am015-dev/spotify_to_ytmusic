@@ -1,167 +1,223 @@
 {
  "box": "x3",
- "status": "not built: the price in goods of all 10 is not public (the replace-a-card route is)",
+ "status": "built",
  "cards": [
   {
+   "key": "rn_heron",
    "name": "Gale Heron",
    "kind": "critter",
    "colour": "tan",
-   "unique": true,
-   "cost": "Or discard Parcel Dove from your city and play it free (no more Parcel Dove for you). Price in goods: not public.",
+   "unique": false,
+   "cost": {
+    "berry": 4
+   },
+   "banner": "Parcel Dove",
    "points": 4,
    "copies": 1,
-   "effect": "When played, also play 1 card worth up to 3 points free (from hand or meadow).",
+   "effect": "When played, you may also play 1 card worth up to 3 points free (from hand or meadow).",
    "source": [
-    "publisher card list (public card data)",
-    "fan score app"
+    "photo",
+    "rule book card index"
    ],
-   "public": "partly",
-   "note": "hand or meadow comes from the publisher question sheet and fan pages"
+   "public": "yes",
+   "in": true
   },
   {
+   "key": "rn_sage",
    "name": "Sage Tawny",
    "kind": "critter",
    "colour": "blue",
    "unique": true,
-   "cost": "Or discard Chronicle Owl from your city and play it free (no more Chronicle Owl for you). Price in goods: not public.",
+   "cost": {
+    "berry": 4
+   },
+   "banner": "Chronicle Owl",
    "points": 4,
    "copies": 1,
    "effect": "Draw 2 cards after you play a critter; take 1 good of any kind after you play a building.",
    "source": [
-    "publisher card list (public card data)",
-    "fan score app"
+    "photo",
+    "rule book card index"
    ],
-   "public": "partly"
+   "public": "yes",
+   "in": true
   },
   {
+   "key": "rn_queen",
    "name": "Queen Marigold",
    "kind": "critter",
    "colour": "red",
    "unique": true,
-   "cost": "Or discard Thistle Regent from your city and play it free (no more Thistle Regent for you). Price in goods: not public.",
+   "cost": {
+    "berry": 6
+   },
+   "banner": "Thistle Regent",
    "points": 5,
    "copies": 1,
    "effect": "Put a worker here to take an event without its requirements (resource costs still paid). No second worker goes on the event.",
    "source": [
-    "publisher card list (public card data)",
-    "fan score app",
-    "publisher question sheet"
+    "photo",
+    "rule book card index"
    ],
-   "public": "partly"
+   "public": "yes",
+   "in": true
   },
   {
+   "key": "rn_quill",
    "name": "Old Quill",
    "kind": "critter",
    "colour": "green",
-   "unique": true,
-   "cost": "Or discard Slate Schoolmarm from your city and play it free (no more Slate Schoolmarm for you). Price in goods: not public.",
+   "unique": false,
+   "cost": {
+    "berry": 4
+   },
+   "banner": "Slate Schoolmarm",
    "points": 4,
    "copies": 1,
    "effect": "When played and at production, discard any number of cards, then draw up to the hand limit.",
    "source": [
-    "publisher card list (public card data)",
-    "fan score app"
+    "photo",
+    "rule book card index"
    ],
-   "public": "partly"
+   "public": "yes",
+   "in": true
   },
   {
+   "key": "rn_king",
    "name": "King Alder",
    "kind": "critter",
    "colour": "purple",
    "unique": true,
-   "cost": "Or discard Bramble Sovereign from your city and play it free (no more Bramble Sovereign for you). Price in goods: not public.",
+   "cost": {
+    "berry": 7
+   },
+   "banner": "Bramble Sovereign",
    "points": 5,
    "copies": 1,
    "effect": "At game end 2 points per basic event and 3 per special event you achieved.",
    "source": [
-    "publisher card list (public card data)",
-    "fan score app"
+    "photo",
+    "rule book card index"
    ],
-   "public": "partly"
+   "public": "yes",
+   "in": true
   },
   {
+   "key": "rn_arch",
    "name": "Arch of Clouds",
    "kind": "building",
    "colour": "blue",
    "unique": true,
-   "cost": "Or discard Pulley Lift from your city and play it free (no more Pulley Lift for you). Price in goods: not public.",
+   "cost": {
+    "pebble": 2
+   },
+   "banner": "Pulley Lift",
    "points": 0,
    "copies": 1,
    "effect": "Once, a building you play may cost 3 goods less and sit on this card: one space for both, this card is also worth that building's printed points, neither can ever leave your city. Not combinable with another discount.",
    "source": [
-    "publisher card list (public card data)",
-    "fan score app",
-    "publisher question sheet"
+    "photo",
+    "rule book card index"
    ],
-   "public": "partly"
+   "public": "yes",
+   "in": true
   },
   {
+   "key": "rn_plot",
    "name": "Grand Allotment",
    "kind": "building",
    "colour": "green",
-   "unique": true,
-   "cost": "Or discard Bramble Allotment from your city and play it free (no more Bramble Allotment for you). Price in goods: not public.",
+   "unique": false,
+   "cost": {
+    "twig": 2,
+    "resin": 2,
+    "pebble": 1
+   },
+   "banner": "Bramble Allotment",
    "points": 4,
    "copies": 1,
    "effect": "When played and at production, take any 2 goods.",
    "source": [
-    "publisher card list (public card data)",
-    "fan score app",
-    "publisher question sheet"
+    "photo",
+    "rule book card index"
    ],
-   "public": "partly"
+   "public": "yes",
+   "in": true
   },
   {
+   "key": "rn_hall",
    "name": "Songbird Hall",
    "kind": "building",
    "colour": "purple",
    "unique": true,
-   "cost": "Or discard Glowworm Playhouse from your city and play it free (no more Glowworm Playhouse for you). Price in goods: not public.",
+   "cost": {
+    "twig": 3,
+    "resin": 2,
+    "pebble": 2
+   },
+   "banner": "Glowworm Playhouse",
    "points": 4,
    "copies": 1,
    "effect": "At game end 2 points for each unique critter in your city.",
    "source": [
-    "publisher card list (public card data)",
-    "fan score app"
+    "photo",
+    "rule book card index"
    ],
-   "public": "partly"
+   "public": "yes",
+   "in": true
   },
   {
+   "key": "rn_well",
    "name": "Silver Well",
    "kind": "building",
    "colour": "tan",
-   "unique": true,
-   "cost": "Or discard Toppled Hall from your city and play it free (no more Toppled Hall for you). Price in goods: not public.",
+   "unique": false,
+   "cost": {
+    "pebble": 1
+   },
+   "banner": "Toppled Hall",
    "points": 2,
    "copies": 1,
    "effect": "Played only under a building of yours: get that building's cost in goods and draw 2. One space for both; the building can never leave your city.",
    "source": [
-    "publisher card list (public card data)",
-    "fan score app",
-    "publisher question sheet"
+    "photo",
+    "rule book card index"
    ],
-   "public": "partly"
+   "public": "yes",
+   "in": true
   },
   {
+   "key": "rn_tavern",
    "name": "Acorn Tavern",
    "kind": "building",
    "colour": "red",
-   "unique": true,
-   "cost": "Or discard Lantern Rest from your city and play it free (no more Lantern Rest for you). Price in goods: not public.",
+   "unique": false,
+   "cost": {
+    "twig": 3,
+    "resin": 3
+   },
+   "banner": "Lantern Rest",
    "points": 4,
    "copies": 1,
    "effect": "Worker place, open to rivals: play a critter or building for 4 goods less (no goods back, no other discount). A visiting rival gives you 2 point tokens.",
    "source": [
-    "publisher card list (public card data)",
-    "fan score app"
+    "photo",
+    "rule book card index"
    ],
-   "public": "partly",
-   "note": "the 2 tokens for a visit: fan listing"
+   "public": "yes",
+   "in": true
   }
  ],
- "open": [
-  "price in goods of each",
-  "colour and points have one source (score app)",
-  "all renowned cards: one extra city space each, can never be discarded"
+ "open": [],
+ "our_box": "renown",
+ "note": "Prices, points and effects read from photos of the printed cards; the rules from the rule book and its card index. A renowned card counts as the card in its banner for every purpose, so it is unique or common like that card.",
+ "rules": [
+  "deal each player 1 building and 1 critter; the rest go back unseen",
+  "not part of the hand, no hand limit",
+  "with the banner card in the city: discard it, the renowned card is free, its worker or token moves along; otherwise pay",
+  "afterwards no more copies of the banner card in that city",
+  "brings 1 city space, can be played into a full city, never leaves",
+  "no other card copies it or plays it free",
+  "solo rival: 3 point tokens and 2 cards instead of 1"
  ]
 }

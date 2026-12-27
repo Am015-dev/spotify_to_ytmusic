@@ -26,11 +26,11 @@ test('getting ready: chart a map, then keep a find; the solo bear takes the othe
 test('the table and the game data agree: 33 find cards, 12 weather cards, same names, kinds, points and copies', () => {
   const t = table.cards, fin = t.filter(c => c.group === 'find' && c.public !== 'no'), wx = t.filter(c => c.kind === 'weather');
   eq([wx.length, fin.length, t.filter(c => c.in === false).length], [12, 33, 0]);
-  eq(fin.map(c => [c.name, c.kind, c.points]).sort(), R.finds.map(c => [c.name, c.kind, c.pts || 0]).sort());
+  eq(fin.map(c => [c.name, c.kind, c.points]).sort(), R.finds.filter(c => !c.x).map(c => [c.name, c.kind, c.pts || 0]).sort()); for (const c of fin) eq(R.areas[R.finds.find(f => f.name === c.name).area], c.area, c.name);
   eq(wx.map(c => c.name), R.weather.flatMap(l => l.slice(0, 3).map(c => c.name)));
-  eq(R.finds.filter(c => c.kind === 'beast').length, 5); eq([0, 1, 2].map(a => R.finds.filter(c => c.area === a).length), [11, 10, 12]);
+  eq(R.finds.filter(c => !c.x && c.kind === 'beast').length, 5); eq([0, 1, 2].map(a => R.finds.filter(c => !c.x && c.area === a).length), [11, 11, 11]);
 });
-test('setup: a weather card per season, three find piles, nobody has anything; the eagle stays out of a solo game', () => { const G = HB.newGame({ players: [{}, {}, {}], seed: 3, boxes: { trail: true } }); eq([W(G).wx.length, W(G).deck.map(d => d.length), W(G).pl.length], [4, [11, 10, 12], 3]); eq(W(mk(1)).deck[1].includes(FI('great_eagle')), false); eq(HB.cardCount(G), HB.cardCount(HB.newGame({ players: [{}, {}], seed: 1 }))); });
+test('setup: a weather card per season, three find piles, nobody has anything; the eagle stays out of a solo game', () => { const G = HB.newGame({ players: [{}, {}, {}], seed: 3, boxes: { trail: true } }); eq([W(G).wx.length, W(G).deck.map(d => d.length), W(G).pl.length], [4, [11, 11, 11], 3]); eq(W(mk(1)).deck[1].includes(FI('great_eagle')), false); eq(HB.cardCount(G), HB.cardCount(HB.newGame({ players: [{}, {}], seed: 1 }))); });
 
 // ---- weather
 const forest = (G, key) => { const i = HB.DATA.forest.findIndex(f => f.key === key); G.forest[0] = i; };

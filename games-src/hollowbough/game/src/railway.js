@@ -69,7 +69,7 @@ const gval = (s, i) => i < 0 ? 0 : R.guests[i].pts * Math.pow(near(s, R.guests[i
 
 // ---------- goods from effects ----------
 const goods = (s, n) => X.now('gainAny', { seat: s, n });
-const prodCards = (s, skipIds) => P(s).city.filter(e => CARD(e.id).color === 'green' && X.PROD[key(e.id)] && !skipIds.includes(e.id));
+const prodCards = (s, skipIds) => P(s).city.filter(e => CARD(e.id).color === 'green' && !CARD(e.id).leg && X.PROD[key(e.id)] && !skipIds.includes(e.id));
 H.rlRun = d => {   // make up to d.left different green cards produce
   if (d.left <= 0) return; const c = prodCards(d.seat, d.done); if (!c.length) return;
   ask(d.seat, 'rlrun', 'Pick a green card to produce (' + d.left + ' to go)', c.map(e => ({ label: 'Run ' + cn(e.id), card: e.id, h: 'rlRunGo', d: { seat: d.seat, left: d.left, done: d.done, id: e.id, v: worth(e.id) } })).concat(d.may ? [skip('No more', 0.01)] : []));
@@ -123,7 +123,7 @@ X.ONPLAY.shift_vole = (s, id) => X.now('rlRun', { seat: s, left: 2, done: [id], 
 // copying a tan card: run its when-played effect as your own. 'seen' stops two booths copying each other for ever
 const COPYBAN = ['mudpie_jester', 'toppled_hall', 'side_annex'];
 X.ONPLAY.likeness_booth = (s, id) => {
-  const o = [], seen = new Set(), add = i => { const c = CARD(i); if (i !== id && c.color === 'tan' && X.ONPLAY[c.key] && !COPYBAN.includes(c.key) && c.key !== 'likeness_booth' && !seen.has(c.key)) { seen.add(c.key); o.push({ label: 'Copy ' + c.name, card: i, h: 'rlCopyTan', d: { seat: s, self: id, id: i, v: 1.5 } }); } };
+  const o = [], seen = new Set(), add = i => { const c = CARD(i); if (i !== id && !c.leg && c.color === 'tan' && X.ONPLAY[c.key] && !COPYBAN.includes(c.key) && c.key !== 'likeness_booth' && !seen.has(c.key)) { seen.add(c.key); o.push({ label: 'Copy ' + c.name, card: i, h: 'rlCopyTan', d: { seat: s, self: id, id: i, v: 1.5 } }); } };
   let mirrored = false;
   for (const r of rivals(s)) for (const e of X.cityEntries(r)) { if (key(e.id) === 'likeness_booth') mirrored = true; add(e.id); }
   if (mirrored) for (const e of P(s).city) add(e.id);
@@ -138,11 +138,13 @@ H.rlBuy = d => { const G = gs(), p = P(d.seat); for (const i of X.meadowCards().
 
 // ---------- red cards ----------
 const canRun = s => prodCards(s, []).length > 0;
-const openCards = (s, from) => { const p = P(s), o = []; const list = from === 'station' ? stCards() : p.hand; for (const id of list) if (X.placeable(s, id, null) && X.afford(p.res, CARD(id).cost, 3) && X.boxPay(s, id, from, 'cut3')) o.push(id); return o; };
+const openCards = (s, from) => { const p = P(s), o = []; const list = from === 'station' ? stCards() : p.hand; for (const id of list) if (X.placeable(s, id, null) && X.afford(p.res, CARD(id).cost, 3) && X.boxPay(s, id, from, 'cut3')) o.push(id);
+  if (from === 'hand') for (const id of HB.LEG.held(s)) if (HB.LEG.fits(s, id) && X.afford(p.res, CARD(id).cost, 3) && X.boxPay(s, id, 'legend', 'cut3')) o.push(id);   // the yard may also play a legend
+  return o; };
 const redBan = ['mossgrave_glade', 'candlewick_shrine', 'quietstone_cloister'];
 function jayTargets(s, selfId) {
   const o = [], seen = new Set(); let twin = false;
-  const add = (seat, e) => { const c = CARD(e.id); if (!(c.color === 'red') || e.id === selfId || redBan.includes(c.key) || c.key === 'understudy_jay' || seen.has(c.key)) return; const ok = HB.DEST[c.key] ? HB.DEST[c.key].ok(s, seat, e) : c.key === 'hoard_cellar' ? !!e.stock && rs(e.stock) > 0 : c.key === 'lantern_rest' ? X.innCands(s).length > 0 : c.key === 'dovecote_depot' ? P(s).hand.length >= 2 : c.key === 'thistle_regent' ? X.queenCands(s).length > 0 : c.key === 'lorewood_college' ? P(s).city.length > 1 : true; if (ok) { seen.add(c.key); o.push(e.id); } };
+  const add = (seat, e) => { const c = CARD(e.id); if (!(c.color === 'red') || c.leg || e.id === selfId || redBan.includes(c.key) || c.key === 'understudy_jay' || seen.has(c.key)) return; const ok = HB.DEST[c.key] ? HB.DEST[c.key].ok(s, seat, e) : c.key === 'hoard_cellar' ? !!e.stock && rs(e.stock) > 0 : c.key === 'lantern_rest' ? X.innCands(s).length > 0 : c.key === 'dovecote_depot' ? P(s).hand.length >= 2 : c.key === 'thistle_regent' ? X.queenCands(s).length > 0 : c.key === 'lorewood_college' ? P(s).city.length > 1 : true; if (ok) { seen.add(c.key); o.push(e.id); } };
   for (const r of rivals(s)) for (const e of X.cityEntries(r)) { if (key(e.id) === 'understudy_jay') twin = true; add(r, e); }
   if (twin) for (const e of P(s).city) add(s, e);
   return o;
@@ -156,7 +158,7 @@ Object.assign(HB.DEST, {
 // the card stays where it is: its effect reads it in its owner's city, and no toll is paid
 H.rlJay = d => { X.use('fx:jay:' + key(d.id)); const o = gs().players.findIndex(p => p.city.some(e => e.id === d.id)); X.destFx(d.seat, { k: 'dest', o: o < 0 ? 'G' : o, c: d.id, free: true }); };
 H.rlWork = d => ask(d.seat, 'rlwork', 'Play which card for 3 fewer goods?', openCards(d.seat, d.from).map(id => ({ label: 'Play ' + cn(id), card: id, h: 'rlWorkGo', d: { seat: d.seat, id, from: d.from, v: 1 + CARD(id).pts + rs(CARD(id).cost) * 0.2 } })));
-H.rlWorkGo = d => X.startPlay(d.seat, d.id, d.from, 'cut3');
+H.rlWorkGo = d => X.startPlay(d.seat, d.id, CARD(d.id).leg ? 'legend' : d.from, 'cut3');
 
 // ---------- forest, events ----------
 Object.assign(X.FOREST, {
@@ -213,7 +215,7 @@ H.rlBee = d => {
 };
 H.rlBeeGo = d => { out1(P(d.seat).hand, d.id); gs().discard.push(d.id); X.use('rl:bee'); X.now('rlRun', { seat: d.seat, left: 1, done: [] }); };
 H.rlSnail = d => {
-  const w = me(d.seat), e = P(d.from).city.find(x => x.id === d.id); if (!w.snail.length || !e || !X.PROD[key(d.id)]) return;
+  const w = me(d.seat), e = P(d.from).city.find(x => x.id === d.id); if (!w.snail.length || !e || CARD(d.id).leg || !X.PROD[key(d.id)]) return;
   ask(d.seat, 'rlsnail', 'Give ' + P(d.from).name + ' a gift and use ' + cn(d.id) + ' yourself?', [{ label: 'Yes: use ' + cn(d.id), h: 'rlSnailGo', d: { seat: d.seat, from: d.from, id: d.id, v: 0.6 } }, skip('No', 0.3)]);
 };
 H.rlSnailGo = d => { const k = key(d.id); X.giveCard(d.from, me(d.seat).snail.pop()); X.use('rl:snail'); if (k === 'tinder_chipmunk') X.PROD[k](d.seat, d.seat, -1, ['m' + d.from + ':' + d.id]); else if (k === 'hoard_cellar') return; else X.PROD[k](d.seat, d.from, d.id, ['m' + d.from + ':' + d.id]); };
@@ -226,7 +228,7 @@ function catLocs(s, out) {
   D.basic.forEach((b, i) => { if (taken('basic', i)) add({ k: 'basic', i, label: b.name + ' (shared) - ' + b.text }); });
   G.forest.forEach((fi, i) => { if (taken('forest', i)) add({ k: 'forest', i, label: D.forest[fi].name + ' (shared) - ' + D.forest[fi].text }); });
   for (let o = 0; o < G.np; o++) for (const e of P(o).city) {
-    const c = CARD(e.id); if (c.color !== 'red' || c.key === 'candlewick_shrine' || !G.players.some(q => q.dep.some(pl => pl.k === 'dest' && pl.c === e.id))) continue;
+    const c = CARD(e.id); if (c.color !== 'red' || (o !== s && c.leg) || c.key === 'candlewick_shrine' || !G.players.some(q => q.dep.some(pl => pl.k === 'dest' && pl.c === e.id))) continue;
     const ok = HB.DEST[c.key] ? HB.DEST[c.key].ok(s, o, e) : c.key === 'lantern_rest' ? X.innCands(s).length > 0 : c.key === 'dovecote_depot' ? p.hand.length >= 2 : c.key === 'thistle_regent' ? X.queenCands(s).length > 0 : c.key === 'quietstone_cloister' ? rs(p.res) >= 2 : c.key === 'lorewood_college' ? p.city.some(x => x.id !== e.id) : true;
     if (ok) add({ k: 'dest', o, c: e.id, label: c.name + ' (shared) - ' + c.text, free: o !== s && !(c.open || c.key === 'lantern_rest' || c.key === 'dovecote_depot') });
   }
@@ -251,7 +253,7 @@ HB.BOX.railway = {
     if (!jub) G.players.forEach((p, i) => X.lg(p.name + ' has the power ' + R.powers.find(a => a.key === q.pl[i].pow).name + '.'));
   },
   sources(a) { const w = me(a.seat); for (const id of stCards()) a.srcs.push([id, 'station']); if (w.res >= 0) a.srcs.push([w.res, 'reserve']); for (const id of w.attic) a.srcs.push([id, 'attic']); },
-  take(d) { const w = me(d.seat); if (d.from === 'station') { const at = S().st.indexOf(d.id); if (S().car) atEnd('rlCar', { seat: d.seat, i: at }); S().st[at] = -1; const G = gs(); if (G.grim) G.grim.pts++; } else if (d.from === 'reserve') { w.res = -1; const G = gs(); if (G.grim) X.later('rlGrimRes', {}); } else out1(w.attic, d.id); },
+  take(d) { const w = me(d.seat); if (d.from === 'station') { const at = S().st.indexOf(d.id); if (S().car) atEnd('rlCar', { seat: d.seat, i: at }); S().st[at] = -1; const G = gs(); if (G.grim) G.grim.pts++; } else if (d.from === 'reserve') { w.res = -1; const G = gs(); if (G.grim) X.later('rlGrimRes', {}); } else if (d.from === 'attic') out1(w.attic, d.id); },
   afterTake() { refill(); },
   how(a) {
     const { seat, id, from, out } = a, w = me(seat), c = CARD(id), p = P(seat);

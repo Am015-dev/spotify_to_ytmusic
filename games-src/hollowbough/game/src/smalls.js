@@ -62,7 +62,7 @@ HB.BOX.schemers = {
     for (const e of mine(s, 'sm_ruler')) bonus(o, e, Math.max(0, ...rivals(s).concat(gs().grim ? ['G'] : []).map(r => gs().bev.concat(gs().sev).filter(x => x.o === r).length)));
   },
 };
-const loot = s => { const out = []; for (const o of rivals(s)) for (const e of P(o).city) { const c = CARD(e.id); if (c.color === 'green' && !c.leg && e.pair == null && key(e.id) !== 'sm_rowdy' && X.placeable(s, e.id, null)) out.push({ o, id: e.id }); } return out; };
+const loot = s => { const out = []; for (const o of rivals(s)) for (const e of P(o).city) { const c = CARD(e.id); if (c.color === 'green' && !X.stuck(e) && e.pair == null && key(e.id) !== 'sm_rowdy' && X.placeable(s, e.id, null)) out.push({ o, id: e.id }); } return out; };
 X.PROD.sm_rowdy = (s, co, eid) => { const e = entry(co, eid); if (!e) return; if (e.moved) X.now('smDrop', { seat: co, n: 2 }); else if (!e.tried) { e.tried = 1; X.now('smRowdy', { seat: s, id: eid }); } };
 H.smRowdy = d => { const l = loot(d.seat); if (l.length) ask(d.seat, 'smloot', 'Take which green card?', l.map(x => ({ label: cn(x.id) + ' of ' + P(x.o).name, card: x.id, h: 'smSteal', d: { seat: d.seat, o: x.o, card: x.id, id: d.id, v: worth(x.id) } }))); };
 H.smSteal = d => {
@@ -76,7 +76,7 @@ H.smDrop = d => { const p = P(d.seat); if (d.n <= 0 || !p.hand.length) return; a
 H.smDropOne = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); gs().discard.push(d.id); X.now('smDrop', { seat: d.seat, n: d.n - 1 }); };
 X.ONPLAY.sm_robber = s => { const l = rivals(s).filter(o => !P(o).passed); if (l.length) ask(s, 'smswap', 'Swap hands with whom?', l.map(o => ({ label: P(o).name + ' (' + P(o).hand.length + ' cards)', h: 'smTrim', d: { seat: s, o, v: P(o).hand.length - P(s).hand.length } }))); };
 // a hand bigger than your limit is first cut down by its owner
-H.smTrim = d => { const n = P(d.o).hand.length - X.lim(d.seat); X.now('smSwap', d); if (n > 0) X.now('smDrop', { seat: d.o, n }); };
+H.smTrim = d => { for (const [a, b] of [[d.o, d.seat], [d.seat, d.o]]) { const n = P(a).hand.length - X.lim(b); if (n > 0) X.now('smDrop', { seat: a, n }); } X.now('smSwap', d); };
 H.smSwap = d => { const a = P(d.seat), b = P(d.o), h = a.hand; a.hand = b.hand; b.hand = h; X.use('sm:swap'); X.lg(a.name + ' swaps hands with ' + b.name + '.'); };
 
 const QV = (W, s, o) => o.d && o.d.v != null ? o.d.v : 0;

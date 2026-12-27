@@ -184,7 +184,7 @@ function quickQ(W, seat) {
       let worst = -1, wv = 1e9; for (let i = 0; i < o.length; i++) if (o[i].card !== undefined) { const v = hv(o[i].card); if (v < wv) { wv = v; worst = i; } }
       if (doneI < 0) return worst;
       const th = o[0].d && o[0].d.then ? o[0].d.then.h : '';
-      const ben = th === 'thPts' ? 1.0 : th === 'thDraw' ? 1.3 : th === 'thAny' ? 0.5 * (o[0].d.then.d.per) : 0;
+      const ben = th === 'thPts' ? 1.0 : th === 'thDraw' ? 1.3 : th === 'rnFill' || th === 'mxLoft' ? 1.0 : th === 'thAny' ? 0.5 * (o[0].d.then.d.per) : 0;
       return wv < ben && worst >= 0 ? worst : doneI;
     }
     case 'give': { // monk/cloister/market/post office: give away cheap things

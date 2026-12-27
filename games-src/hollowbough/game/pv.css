@@ -620,7 +620,7 @@ html.ph:has(#bd.ord) #rline .bxnew button{padding:0 4px;margin:0}
 #bd.pv.tall.ord .mc .pvc-pts{top:1px;right:1px;height:20px;padding:0 5px}#bd.pv.tall.ord .mc .pvc-pts :is(b,.pvc-w){font-size:14px!important}
 #bd.pv.tall.ord .pv-deck{position:static;grid-column:1/-1;width:auto;height:auto;min-height:0;text-align:center;font-size:14px;padding:0}
 #acts .btn.pass.glow{box-shadow:0 0 0 3px #ffd24a,0 0 12px 3px rgba(255,190,40,.8)!important;opacity:1}
-#bd.pv.tall.ord .pv-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(44px,1fr);gap:4px}
+#bd.pv.tall.ord .pv-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(44px,1fr);gap:2px 4px;padding-bottom:0!important}   /* the city fills from the bottom: its first row must not be cut off */
 html.ph:has(#bd.ord) #rline .bxnew{display:inline}html.ph:has(#bd.ord) #rline{max-height:51px;overflow:hidden}   /* the bar never grows, so the board keeps its size */
 #bd.pv.tall.ord .pv-deck{height:18px;border:0;background:none;box-shadow:none;align-items:center}#bd.pv.tall.ord .pv-deck b{margin:0;line-height:17px}
 html #bd.pv.tall.ord :is(.hc,.mc).glow .pvc{box-shadow:0 0 0 3px #ffd24a,0 0 10px 3px rgba(255,200,60,.9)!important}

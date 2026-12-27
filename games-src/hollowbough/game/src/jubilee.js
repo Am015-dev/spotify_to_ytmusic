@@ -47,7 +47,7 @@ function slyOpts(s, here) {
   const out = [], seen = {};
   gs().players.forEach((q, o) => { if (o !== s) q.dep.forEach((d, j) => {
     if (d.perm || !['basic', 'forest', 'haven', 'market', 'dest'].includes(d.k) || (d.k === 'dest' && !(d.c >= 0))) return; const tag = d.k + (d.i != null ? d.i : d.c != null ? d.c : ''); if (seen[tag] || (d.k === 'forest' && d.i === here.i)) return; seen[tag] = 1;
-    if (d.k === 'dest') { const e = d.o === 'G' ? { id: d.c } : X.ent(P(d.o), d.c); if (!e) return; const t = q.dep.splice(j, 1)[0], ok = X.destOK(s, d.o, e); q.dep.splice(j, 0, t); if (!ok) return; }
+    if (d.k === 'dest') { if (d.c >= 0 && X.def(d.c).leg) return; const e = d.o === 'G' ? { id: d.c } : X.ent(P(d.o), d.c); if (!e) return; const t = q.dep.splice(j, 1)[0], ok = X.destOK(s, d.o, e); q.dep.splice(j, 0, t); if (!ok) return; }
     if (d.k === 'haven' && P(s).hand.length < 2) return; if (d.k === 'market' && !marketOpts(s).length) return;
     out.push(d); }); });
   return out;
@@ -93,11 +93,11 @@ function ribbon(o) { const who = gs().players.map((_, i) => i).concat(gs().grim 
 
 HB.BOX.jubilee = {
   did: 'uses the market',
-  hand: s => HB.HAND + ({ crest: 2, night: 1, murmur: 3 }[pow(s)] || 0),
+  hand: s => HB.HAND + ({ crest: 2, night: 1, murmur: 3, wings: 4 }[pow(s)] || 0),
   // what 1 good of a building's price may be paid with: k of res r
-  subs: (s, c) => c.kind !== 'construction' ? null : ({ prickle: { r: 'berry', k: 2, once: true }, bushy: { r: 'twig', k: 2, once: true }, slider: { r: 'resin', k: 1 } })[pow(s)] || null,
+  subs: (s, c) => c.kind !== 'construction' ? null : ({ prickle: { r: 'berry', k: 2 }, bushy: { r: 'twig', k: 2 }, slider: { r: 'resin', k: 1 } })[pow(s)] || null,
   setup() {
-    const n = gs().np, rat = gs().grim ? J.powers.findIndex(p => p.key === 'whisker') : -1, t = X.shuffle(J.powers.map((_, i) => i).filter(i => i !== rat));
+    const n = gs().np, rat = gs().grim ? J.powers.findIndex(p => p.key === 'whisker') : -1, t = X.shuffle(J.powers.map((_, i) => i).filter(i => i !== rat && (!J.powers[i].x || gs().x[J.powers[i].x])));
     Object.assign(S(), { rib: X.rnd(J.ribbons.length), side: J.tokens.map(() => 0), mark: -1, wild: D.basic.map(() => false), pile: X.shuffle(D.forest.map((f, i) => i).filter(i => X.inBox(D.forest[i]) && !gs().forest.includes(i))),
       pl: gs().players.map((_, i) => ({ offer: [t[2 * i], t[2 * i + 1]], power: null, pts: 0, wild: 0, stash: null, spent: -1, own: [] })) });
     gs().players.forEach((_, i) => X.later('jPower', { seat: i }));
@@ -128,6 +128,7 @@ HB.BOX.jubilee = {
   drawn(s) { if (pow(s) === 'crest') X.now('jCrest', { seat: s }); },
   draws(s, n) { if (pow(s) !== 'murmur' || n <= 0 || !X.meadowCards().length) return false; X.now('jMurmur', { seat: s, n }); return true; },
   placed(d) {
+    if (d.loc.big) return;   // a great beast gets nothing from the powers
     const s = d.seat, p = P(s), l = d.loc, k = pow(s), basic = l.k === 'basic', forest = l.k === 'forest' || l.k === 'lizard', got = RES.filter(r => d.pre && p.res[r] > d.pre[r]);
     if (k === 'night') { X.now('jNight', { seat: s }); X.now('jNight2', { seat: s }); }
     if (k === 'newt' && basic && S().wild[l.i]) { S().wild[l.i] = false; note(s, 'takes the token there.'); askGain(s, RES, 'Pool Newt: the token is any 1 good'); }
@@ -136,7 +137,7 @@ HB.BOX.jubilee = {
     if (k === 'crumb' && (basic || forest) && lacking(s).length) askGain(s, lacking(s), 'Crumb Finder: a good you have none of', true);
     if (k === 'digger') { const o = got.filter(r => r !== 'pebble'); if (o.length) X.ask(s, 'dig', 'Deep Digger: trade 1 good for 1 pebble?', o.map(r => ({ label: 'Trade 1 ' + one(r) + ' for 1 pebble', res: r, h: 'jDig', d: { seat: s, r } })).concat([{ label: 'Keep what you got', h: 'noop' }])); }
   },
-  prePlay(d) { if (pow(d.seat) === 'hopper' && X.def(d.id).color === 'green') X.now('jHopper', { seat: d.seat, id: d.id }); },
+  prePlay(d) { if (pow(d.seat) === 'hopper' && X.def(d.id).color === 'green' && !X.def(d.id).leg) X.now('jHopper', { seat: d.seat, id: d.id }); },
   starts(d) { if (d.id !== S().mark) return; const s = S().pl.findIndex((_, i) => pow(i) === 'whisker'); if (s < 0) return; S().mark = -1; note(s, 'the marked card was played.'); if (lacking(s).length) askGain(s, lacking(s), 'Sharp Whiskers: a good you have none of'); X.later('jMark', { seat: s }); },
   played(d) { if (pow(d.seat) === 'shell') X.now('jShell', { seat: d.seat }); },
   prepare(s) { if (pow(s) === 'basker') X.later('jBask', { seat: s }); },
@@ -158,7 +159,7 @@ HB.BOX.jubilee = {
 H.jOwn = d => fdo(d.seat, d.fi);
 const keep = (V, s, id) => 0.35 * X.def(id).pts + 0.4;
 Object.assign(HB.BOXQ, {
-  power: (W, s, o) => X.withG(W, () => ({ murmur: 5, bill: 5, night: 4, bushy: 4, crumb: 4, prickle: 3, crest: 3, digger: 3, slider: 3, newt: 3, hopper: 2, shell: 3, sly: 2, basker: 3, whisker: 2 })[J.powers[o.d.k].key]),
+  power: (W, s, o) => X.withG(W, () => ({ murmur: 5, bill: 5, night: 4, bushy: 4, crumb: 4, prickle: 3, crest: 3, digger: 3, slider: 3, newt: 3, hopper: 2, shell: 3, sly: 2, basker: 3, whisker: 2, wings: 5, plough: 4, weaver: 4, planner: 3 })[J.powers[o.d.k].key]),
   stall: (W, s, o) => X.withG(W, () => S().side[o.d.i] ? 10 - J.tokens[o.d.i].cards : 2 + J.tokens[o.d.i].cards),
   fork: (W, s, o) => o.d.o.resin ? 2 : 1,
   night: (W, s, o) => o.card === undefined ? 1 : X.withG(W, () => 0.8 - keep(W, s, o.card)),

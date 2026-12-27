@@ -2028,7 +2028,7 @@
     },
     {
      "what": "Cost and points of the three cards",
-     "published": null,
+     "published": 1,
      "ours": 1,
      "state": "in",
      "source": "BOOK",
@@ -2111,7 +2111,7 @@
     },
     {
      "what": "Copies, cost, colour and points of each",
-     "published": null,
+     "published": 1,
      "ours": 1,
      "state": "in",
      "source": "BOOK",
@@ -2123,7 +2123,7 @@
     },
     {
      "what": "X2 card 1: green: draw 1 per green card in your city, or gain 1 good per pair of green cards (not counting itself)",
-     "published": null,
+     "published": 1,
      "ours": 1,
      "state": "in",
      "source": "BOOK",
@@ -2135,7 +2135,7 @@
     },
     {
      "what": "X2 card 2: each event you achieve puts 1 point token on it; with 3 or more at game end gain 3 more",
-     "published": null,
+     "published": 1,
      "ours": 1,
      "state": "in",
      "source": "BOOK",
@@ -2147,7 +2147,7 @@
     },
     {
      "what": "X2 card 3: on play choose a printed option; the second: pay 1 twig per card revealed, as often as you like; revealed base points 6 or more gives 6 point tokens; discard them",
-     "published": null,
+     "published": 1,
      "ours": 1,
      "state": "in",
      "source": "BOOK",
@@ -2159,7 +2159,7 @@
     },
     {
      "what": "X2 card 4: all champions in your city share one space; each is worth 2 extra per other champion (three total 18)",
-     "published": null,
+     "published": 1,
      "ours": 1,
      "state": "in",
      "source": "BOOK",
@@ -2171,7 +2171,7 @@
     },
     {
      "what": "X2 card 5: worker spot: name a non-green colour, draw 4, any match gives 3 point tokens; keep the cards",
-     "published": null,
+     "published": 1,
      "ours": 1,
      "state": "in",
      "source": "BOOK",
@@ -2183,7 +2183,7 @@
     },
     {
      "what": "X2 card 6: green: may give 2 cards to an opponent for 3 point tokens",
-     "published": null,
+     "published": 1,
      "ours": 1,
      "state": "in",
      "source": "BOOK",
@@ -2229,139 +2229,151 @@
    "id": "x3",
    "name": "Renowned cards, first set",
    "year": 2019,
-   "switch": "on by default (Master Plans, our own design in its place)",
+   "switch": "own switch \"Legends of the Wood\", off by default",
    "items": [
     {
      "what": "Renowned cards (5 critters, 5 buildings)",
      "published": 10,
-     "ours": 0,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js",
+     "ours": 10,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "renown-test.js"
     },
     {
      "what": "X3 card 1: on play: play 1 card from hand or Meadow worth up to 3 pts free",
      "published": 1,
-     "ours": 0,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "renown-test.js"
     },
     {
      "what": "X3 card 2: draw 2 after you play a critter; 1 good after you play a building",
      "published": 1,
-     "ours": 0,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "renown-test.js"
     },
     {
      "what": "X3 card 3: worker spot: achieve an event without its requirements; no second worker on the event",
      "published": 1,
-     "ours": 0,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "renown-test.js"
     },
     {
      "what": "X3 card 4: green: discard any hand cards, then draw to your hand limit",
      "published": 1,
-     "ours": 0,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "renown-test.js"
     },
     {
      "what": "X3 card 5: end: 2 pts per basic event and 3 per special event you achieved",
      "published": 1,
-     "ours": 0,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "renown-test.js"
     },
     {
      "what": "X3 card 6: a building may be played over it for 3 less; it then also counts that building's printed points; the card on top can never be discarded",
      "published": 1,
-     "ours": 0,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "renown-test.js"
     },
     {
      "what": "X3 card 7: green: gain 2 goods of any kind",
      "published": 1,
-     "ours": 0,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "renown-test.js"
     },
     {
      "what": "X3 card 8: end: 2 pts per unique critter in your city",
      "published": 1,
-     "ours": 0,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "renown-test.js"
     },
     {
      "what": "X3 card 9: played under one of your buildings: gain that building's cost and draw 2; the building on top can never be discarded",
      "published": 1,
-     "ours": 0,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "renown-test.js"
     },
     {
      "what": "X3 card 10: worker spot open to all: play a card for 4 fewer goods; visitor gives you 2 point tokens",
      "published": 1,
-     "ours": 0,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "renown-test.js"
     },
     {
      "what": "Cost, points and named home card of each",
-     "published": null,
-     "ours": 0,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "renown-test.js"
     },
     {
      "what": "Ours: plans, 2 for each player",
@@ -2370,7 +2382,7 @@
      "state": "ours",
      "source": "OWN",
      "own": true,
-     "note": "our own piece",
+     "note": "our own extra (Master Plans), not on offer",
      "pic": {
       "kind": "tile"
      }
@@ -2381,71 +2393,71 @@
      "rule": "No such cards",
      "change": "setup: split into buildings and critters, deal each player 1 of each face down; rest to the box unseen; they are not in your hand and ignore the hand limit",
      "kind": "adds",
-     "state": "ours",
-     "test": "",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js"
+     "state": "in",
+     "test": "renown-test.js",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js"
     },
     {
      "rule": "Pay the printed cost to play",
      "change": "or discard the named card from your city and play it free; from then on no more copies of the named card for you",
      "kind": "adds",
-     "state": "ours",
-     "test": "",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js"
+     "state": "in",
+     "test": "renown-test.js",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js"
     },
     {
      "rule": "A card leaves its worker/occupied token",
      "change": "when upgrading, the token or worker moves onto the renowned card (worker blocks, no activation)",
      "kind": "exception",
-     "state": "ours",
-     "test": "",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js"
+     "state": "in",
+     "test": "renown-test.js",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js"
     },
     {
      "rule": "Card identity",
      "change": "counts as the named card for events and free plays; the great tree cannot give a free renowned critter",
      "kind": "exception",
-     "state": "ours",
-     "test": "",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js"
+     "state": "in",
+     "test": "renown-test.js",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js"
     },
     {
      "rule": "City holds 15",
      "change": "each renowned card opens one extra space but still uses a space",
      "kind": "adds",
-     "state": "ours",
-     "test": "",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js"
+     "state": "in",
+     "test": "renown-test.js",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js"
     },
     {
      "rule": "Cards can be discarded or removed",
      "change": "renowned cards can never leave your city",
      "kind": "exception",
-     "state": "ours",
-     "test": "",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js"
+     "state": "in",
+     "test": "renown-test.js",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js"
     },
     {
      "rule": "Solo rival plays 1 card after yours",
      "change": "when you play a renowned card give him 3 point tokens and he plays 2 cards",
      "kind": "replaces",
-     "state": "ours",
-     "test": "",
-     "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the replace-a-card route are: content/x3.json). Master Plans is our own box, tested in packs-test.js"
+     "state": "in",
+     "test": "renown-test.js",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x3.json, tested in renown-test.js"
     },
     {
      "rule": "Ours: everybody gets 2 secret plans",
      "state": "ours",
      "source": "OWN",
      "own": true,
-     "note": "our own rule",
+     "note": "our own extra (Master Plans), not on offer",
      "test": "packs-test.js: each pack has its own switch; a rival never sees my plans"
     },
     {
@@ -2453,7 +2465,7 @@
      "state": "ours",
      "source": "OWN",
      "own": true,
-     "note": "our own rule",
+     "note": "our own extra (Master Plans), not on offer",
      "test": "packs-test.js: plan"
     },
     {
@@ -2461,7 +2473,7 @@
      "state": "ours",
      "source": "OWN",
      "own": true,
-     "note": "our own rule",
+     "note": "our own extra (Master Plans), not on offer",
      "test": "packs-test.js: Early Roof"
     },
     {
@@ -2469,7 +2481,7 @@
      "state": "ours",
      "source": "OWN",
      "own": true,
-     "note": "our own rule",
+     "note": "our own extra (Master Plans), not on offer",
      "test": "packs-test.js: a rival never sees my plans"
     },
     {
@@ -2477,7 +2489,7 @@
      "state": "ours",
      "source": "OWN",
      "own": true,
-     "note": "our own rule",
+     "note": "our own extra (Master Plans), not on offer",
      "test": "packs-test.js: solo"
     },
     {
@@ -2485,7 +2497,7 @@
      "state": "ours",
      "source": "OWN",
      "own": true,
-     "note": "our own rule",
+     "note": "our own extra (Master Plans), not on offer",
      "test": "packs-test.js: 6 computer games with everything on"
     }
    ],
@@ -2509,9 +2521,9 @@
      "what": "New worker sets",
      "published": 4,
      "ours": 0,
-     "state": "missing",
+     "state": "ours",
      "source": "BOOK",
-     "note": "extra worker pieces only, no rule: the game draws its own workers"
+     "note": "table piece without a rule: the game draws its own workers"
     },
     {
      "what": "River board",
@@ -3128,9 +3140,10 @@
      "rule": "Solo optional",
      "change": "purple cards 5 pts to him; he scores 2 per empty space in your city; he takes the leftmost special event at each Prepare",
      "kind": "adds",
-     "state": "missing",
+     "state": "in",
      "source": "BOOK",
-     "note": "the optional harder solo rules are not built"
+     "note": "on the title under More, each with its own button",
+     "test": "renown-test.js: solo made harder"
     },
     {
      "rule": "Other boxes",
@@ -3926,10 +3939,10 @@
      "rule": "Solo optional variants",
      "change": "purple 5 pts to him; 2 pts per empty space in your city; takes leftmost special event each Prepare; same die roll twice gives him 1 token; a roll of 8 makes you discard 1 random card",
      "kind": "adds",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "renown-test.js: solo made harder",
      "source": "BOOK",
-     "note": "not in: the 5 optional solo variants are not built"
+     "note": "on the title under More, each with its own button"
     },
     {
      "rule": "Great beasts of the mountain box",
@@ -4017,9 +4030,9 @@
      "what": "Mountain board",
      "published": 1,
      "ours": 0,
-     "state": "missing",
+     "state": "ours",
      "source": "BOOK",
-     "note": "table piece: the game draws its own workers and needs none of these",
+     "note": "table piece without a rule: the game draws its own board and workers",
      "pic": {
       "kind": "none"
      }
@@ -4086,9 +4099,9 @@
      "what": "Traveller rabbits",
      "published": 15,
      "ours": 0,
-     "state": "missing",
+     "state": "ours",
      "source": "BOOK",
-     "note": "table piece: the game draws its own workers and needs none of these",
+     "note": "table piece without a rule: the game draws its own board and workers",
      "pic": {
       "kind": "none"
      }
@@ -4097,9 +4110,9 @@
      "what": "3-point tokens",
      "published": 12,
      "ours": 0,
-     "state": "missing",
+     "state": "ours",
      "source": "BOOK",
-     "note": "table piece: the game draws its own workers and needs none of these",
+     "note": "table piece without a rule: the game draws its own board and workers",
      "pic": {
       "kind": "none"
      }
@@ -4108,9 +4121,9 @@
      "what": "Fox workers",
      "published": 6,
      "ours": 0,
-     "state": "missing",
+     "state": "ours",
      "source": "BOOK",
-     "note": "table piece: the game draws its own workers and needs none of these",
+     "note": "table piece without a rule: the game draws its own board and workers",
      "pic": {
       "kind": "none"
      }
@@ -4119,9 +4132,9 @@
      "what": "Frog ambassador",
      "published": 1,
      "ours": 0,
-     "state": "missing",
+     "state": "ours",
      "source": "BOOK",
-     "note": "table piece: the game draws its own workers and needs none of these",
+     "note": "table piece without a rule: the game draws its own board and workers",
      "pic": {
       "kind": "none"
      }
@@ -4130,9 +4143,9 @@
      "what": "Saddles (1 spare)",
      "published": 6,
      "ours": 0,
-     "state": "missing",
+     "state": "ours",
      "source": "BOOK",
-     "note": "table piece: the game draws its own workers and needs none of these",
+     "note": "table piece without a rule: the game draws its own board and workers",
      "pic": {
       "kind": "none"
      }
@@ -4719,10 +4732,10 @@
      "rule": "(no base rule)",
      "change": "chart: take 1 map of your area to the right end of your expedition (home tile first; 3 maps in all)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "trail-test.js: maps",
      "source": "BOOK",
-     "note": "map tiles not public"
+     "note": "test: trail-test.js"
     },
     {
      "rule": "(no base rule)",
@@ -4746,10 +4759,10 @@
      "rule": "(no base rule)",
      "change": "travel: move to the next area, reveal its weather and maps if hidden; at autumn move onto your expedition and use autumn weather",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "trail-test.js: weather and maps of each season",
      "source": "BOOK",
-     "note": "map tiles not public"
+     "note": "test: trail-test.js"
     },
     {
      "rule": "Same rules all game",
@@ -4809,10 +4822,10 @@
      "rule": "Other boxes",
      "change": "book advises no other expansion material",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "extras: one big box at a time",
      "source": "BOOK",
-     "note": "advice only: mixing is not blocked"
+     "note": "advice of the book: river, station and mountain never go together (one at a time)"
     },
     {
      "rule": "Ours: set-up: 2 ledges on each of 4 steps, 4 open skies, players + 2 songs",
@@ -4893,37 +4906,39 @@
    "id": "x8",
    "name": "Mountain box extras",
    "year": 2020,
-   "switch": "off by default (nothing printed is in; Ridge Companions is our own extra)",
+   "switch": "own switch \"More Finds\" (with The Mountain Trail), off by default",
    "items": [
     {
      "what": "Find cards",
      "published": 9,
-     "ours": 0,
-     "state": "missing",
+     "ours": 9,
+     "state": "in",
      "source": "LIST",
-     "note": "not built: not public, or only partly known from a list (content/x8.json)",
+     "note": "printed, in our words: content/x8.json, tested in trailx-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "trailx-test.js"
     },
     {
      "what": "Great beast figures",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
+     "ours": 3,
+     "state": "in",
      "source": "LIST",
-     "note": "not built: not public, or only partly known from a list (content/x8.json)",
+     "note": "printed, in our words: content/x8.json, tested in trailx-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "trailx-test.js"
     },
     {
      "what": "Worker sets (lizard, owl, mole; 6 each)",
      "published": 18,
      "ours": 0,
-     "state": "missing",
+     "state": "ours",
      "source": "LIST",
-     "note": "not built: not public, or only partly known from a list (content/x8.json)",
+     "note": "table piece without a rule: the game draws its own workers",
      "pic": {
       "kind": "none"
      }
@@ -4932,9 +4947,9 @@
      "what": "Saddles",
      "published": 4,
      "ours": 0,
-     "state": "missing",
+     "state": "ours",
      "source": "LIST",
-     "note": "not built: not public, or only partly known from a list (content/x8.json)",
+     "note": "table piece without a rule: the game draws its own workers",
      "pic": {
       "kind": "none"
      }
@@ -4942,24 +4957,26 @@
     {
      "what": "X8 card 1: draws from the discard pile; put onto the discard pile to draw 3; while there may take rivals' discards up to the hand limit",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST",
-     "note": "not built: not public, or only partly known from a list (content/x8.json)",
+     "note": "printed, in our words: content/x8.json, tested in trailx-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "trailx-test.js"
     },
     {
      "what": "The other 2 great beasts and all 9 find cards",
-     "published": null,
-     "ours": 0,
-     "state": "missing",
+     "published": 11,
+     "ours": 11,
+     "state": "in",
      "source": "LIST",
-     "note": "not built: not public, or only partly known from a list (content/x8.json)",
+     "note": "printed, in our words: content/x8.json, tested in trailx-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "trailx-test.js"
     },
     {
      "what": "Ours: great beasts",
@@ -5003,10 +5020,10 @@
      "rule": "Needs the mountain box",
      "change": "more find cards and beasts join its piles",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "trailx-test.js",
      "source": "LIST",
-     "note": "not built: not public, or only partly known from a list (content/x8.json)"
+     "note": "printed, in our words: content/x8.json, tested in trailx-test.js"
     },
     {
      "rule": "Ours: needs The Bell Ridge: without it the box is not in the game",
@@ -6445,7 +6462,7 @@
    "id": "x10",
    "name": "The misty wood box",
    "year": 2022,
-   "switch": "off by default (Deep in the Mist: the printed cards). The Quiet Fog, our own box, is now in \"Our own extras\".",
+   "switch": "five switches, off by default: More Legends, Allotments of the Year, Tansy the Founder, Four More Powers (with The Jubilee); the spider rival is not built",
    "items": [
     {
      "what": "Founder cards",
@@ -6483,13 +6500,14 @@
     {
      "what": "Player power cards",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "not built: player powers still to do",
+     "ours": 4,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x10.json, tested in morepow-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "morepow-test.js"
     },
     {
      "what": "Critter figures (4 new kinds)",
@@ -6497,7 +6515,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6506,9 +6524,9 @@
      "what": "Activity cards of the spider queen",
      "published": 20,
      "ours": 0,
-     "state": "not public",
+     "state": "missing",
      "source": "BOOK",
-     "note": "the icon actions of the 20 cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6519,7 +6537,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6530,7 +6548,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6541,7 +6559,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6552,7 +6570,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6563,7 +6581,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6574,7 +6592,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6585,7 +6603,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6596,7 +6614,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6607,7 +6625,7 @@
      "ours": 0,
      "state": "missing",
      "source": "LIST",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6618,7 +6636,7 @@
      "ours": 0,
      "state": "missing",
      "source": "LIST",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6638,9 +6656,9 @@
      "what": "Actions printed on each of the 20 activity cards",
      "published": 20,
      "ours": 0,
-     "state": "not public",
+     "state": "missing",
      "source": "BOOK",
-     "note": "the icon actions of the 20 cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6824,46 +6842,50 @@
     {
      "what": "Butterfly power: hand limit +4; start with 12 cards (11 with 5-6); first player",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "not built: player powers still to do",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x10.json, tested in morepow-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "morepow-test.js"
     },
     {
      "what": "Pig power: all allotment cards in a face-up stack of yours; at start and after each Prepare play the top free (no turn); anyone may buy the top one; rival buy gives you 2 tokens; your allotments take no space",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "not built: player powers still to do",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x10.json, tested in morepow-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "morepow-test.js"
     },
     {
      "what": "Spider power: a marker on any basic, forest, haven, journey, market, station or hill spot; each visit gives you 1 good you lack + 1 card, then move it; you are last player; not against the spider queen",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "not built: player powers still to do",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x10.json, tested in morepow-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "morepow-test.js"
     },
     {
      "what": "Stoat power: after a card: discard 2 for 1 berry, twig or resin, or 3 for 1 pebble",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "not built: player powers still to do",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x10.json, tested in morepow-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "morepow-test.js"
     },
     {
      "what": "X10 temper card 1: no drawing or playing Meadow cards next to her; she gains level tokens when she plays one next to her",
@@ -6871,7 +6893,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6882,7 +6904,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6893,7 +6915,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6904,7 +6926,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6915,7 +6937,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6926,7 +6948,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6937,7 +6959,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6948,7 +6970,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6959,7 +6981,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6970,7 +6992,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6981,7 +7003,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -6992,7 +7014,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7003,7 +7025,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7014,7 +7036,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7025,7 +7047,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7036,7 +7058,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7047,7 +7069,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7058,7 +7080,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7069,7 +7091,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7080,7 +7102,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7091,7 +7113,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7102,7 +7124,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7113,7 +7135,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7124,7 +7146,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7135,7 +7157,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7146,7 +7168,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7157,7 +7179,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7168,7 +7190,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7179,7 +7201,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7190,7 +7212,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7201,7 +7223,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7212,7 +7234,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7223,7 +7245,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7234,7 +7256,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7245,7 +7267,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7256,7 +7278,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7267,7 +7289,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7278,7 +7300,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7289,7 +7311,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7300,7 +7322,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7311,7 +7333,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7322,7 +7344,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7333,7 +7355,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7344,7 +7366,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7355,7 +7377,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7366,7 +7388,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7377,7 +7399,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7388,7 +7410,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7399,7 +7421,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7410,7 +7432,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7421,7 +7443,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7432,7 +7454,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7443,7 +7465,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7454,7 +7476,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: belongs to the spider rival, whose 20 action cards are not public",
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
      "pic": {
       "kind": "none"
      }
@@ -7540,10 +7562,10 @@
      "rule": "Spring Prepare gives +1 worker",
      "change": "with player powers none; remove one base special event (the book names the games event; ours: the two-of-each-colour one)",
      "kind": "removes",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "jubilee-test.js: off / on: no spring worker",
      "source": "BOOK",
-     "note": "player powers not built"
+     "note": "no spring worker with powers. The later complete rule book does not take out an event, so none is taken out"
     },
     {
      "rule": "Solo opponent or 2 players",
@@ -7552,7 +7574,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "(no base rule)",
@@ -7561,7 +7583,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "(no base rule)",
@@ -7570,7 +7592,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "Seat order",
@@ -7579,7 +7601,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "Opponent rules",
@@ -7588,7 +7610,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "Giving to an opponent",
@@ -7597,16 +7619,16 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "Turn",
      "change": "her turn: flip an activity card, take the season action left of the slash, else the right one, else as much of the default as she can",
      "kind": "adds",
-     "state": "not public",
+     "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "(no base rule)",
@@ -7615,7 +7637,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "(no base rule)",
@@ -7624,7 +7646,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "(no base rule)",
@@ -7633,7 +7655,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "(no base rule)",
@@ -7642,7 +7664,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "(no base rule)",
@@ -7651,7 +7673,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "(no base rule)",
@@ -7660,7 +7682,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "Game ends when all pass",
@@ -7669,7 +7691,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "Win by more points; tie break by events",
@@ -7678,7 +7700,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "Scoring",
@@ -7687,7 +7709,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "Modules",
@@ -7696,7 +7718,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "Plots",
@@ -7705,7 +7727,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "Solo rival (old schemer)",
@@ -7714,7 +7736,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "spider rival not built: her action cards are not public"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "With river box",
@@ -7723,7 +7745,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "mixing with other boxes follows the spider rival rules, not built"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "With mountain box",
@@ -7732,7 +7754,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "mixing with other boxes follows the spider rival rules, not built"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "With jubilee box",
@@ -7741,7 +7763,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "mixing with other boxes follows the spider rival rules, not built"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "With railway box",
@@ -7750,7 +7772,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "mixing with other boxes follows the spider rival rules, not built"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "With the river, mountain, renowned, fairground, schemer cards",
@@ -7759,7 +7781,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "mixing with other boxes follows the spider rival rules, not built"
+     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
     },
     {
      "rule": "Ours: set-up: fog on 2 places, 4 open wonders",

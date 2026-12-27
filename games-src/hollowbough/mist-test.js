@@ -1,5 +1,5 @@
 // Box "Deep in the Mist" (printed cards of the misty wood box): table, data and count, then one test per card.   node mist-test.js
-const { T, HB, X, eq, test, game, own, hold, play, produce, games, end } = require('./box-tlib.js'), Q = HB.MIST, TAB = require('./content/x10.json').cards.filter(c => c.in);
+const { T, HB, X, eq, test, game, own, hold, play, produce, games, end } = require('./box-tlib.js'), Q = HB.MIST, TAB = require('./content/x10.json').cards.filter(c => c.in && c.kind !== 'player power');
 const ID = k => { for (let i = 0; i < HB.NALL; i++) if (HB.cardKey(i) === k) return i; throw new Error(k); };
 const mk = np => { const G = game('mist', np); G.players.forEach(p => { p.res = { twig: 0, resin: 0, pebble: 0, berry: 0 }; }); G.meadow = G.meadow.map(i => { G.discard.push(i); return -1; }); return G; };
 const P = (G, s) => G.players[s || 0], R = (G, s) => { const r = P(G, s).res; return [r.twig, r.resin, r.pebble, r.berry]; };

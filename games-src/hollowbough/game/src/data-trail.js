@@ -52,7 +52,7 @@
       f('walkers_town', 2, 'score', 'Walkers\' Town', '6 points at the end, less 1 for each tan card.', 'station_mossy_halt', { pts: 6 }),
       f('elders_town', 2, 'score', 'Elders\' Town', '6 points at the end, less 1 for each blue card.', 'station_reading_room', { pts: 6 }),
       f('wayhouse_town', 2, 'score', 'Wayhouse Town', '6 points at the end, less 1 for each red card.', 'station_market_loop', { pts: 6 }),
-      f('whole_path', 2, 'score', 'Whole-Way Trail', '4 points at the end if you paid for every stop of your closing journey.', 'ledge_slate_step', { pts: 4 }),
+      f('whole_path', 1, 'score', 'Whole-Way Trail', '4 points at the end if you paid for every stop of your closing journey.', 'ledge_slate_step', { pts: 4 }),
       f('gorge_gate', 2, 'stage', 'Gorge Gate', 'The first stop of your closing journey: pay 6 goods of any kind for 7 points.', 'ledge_goat_gate', { pts: 7, cost: { any: 6 } }),
       f('far_water', 2, 'stage', 'Far Water', 'The last stop of your closing journey: discard 6 cards for 7 points.', 'ledge_spring_basin', { pts: 7, cost: { cards: 6 } })
     ]

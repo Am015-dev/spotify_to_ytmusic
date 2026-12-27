@@ -27,7 +27,7 @@ function renderRival(seat) {
   if (!p.city.length) b.appendChild(h('p.sm', 'Empty so far.'));
 }
 function rowCard(id, e) {
-  const c = cdef(id); const bits = []; if (e) { if (e.occ) bits.push('occupied'); if (e.tok) bits.push(e.tok + ' tokens'); if (e.w) bits.push(e.w + ' workers'); if (e.pris && e.pris.length) bits.push(e.pris.length + ' prisoners'); }
+  const c = cdef(id); const bits = []; if (e) { if (e.occ) bits.push('occupied'); if (e.tok) bits.push(e.tok + ' tokens'); if (e.w) bits.push(e.w + ' workers'); if (e.on != null) bits.push('shares the space of ' + cname(e.on)); if (e.pris && e.pris.length) bits.push(e.pris.length + ' prisoners'); }
   return h('div.rc', cardEl(id, 54, { entry: e }), h('div', h('b', c.name), h('div.sm', TYPEN[c.type] + ' · ' + c.pts + ' pt' + (bits.length ? ' · ' + bits.join(', ') : '')), ...textLines(c.text).map(t => h('div.sm', t))));
 }
 function renderDrawers() {
@@ -38,14 +38,16 @@ function renderDrawers() {
 // ---- start screen
 // The boxes a player can switch on: only printed content, and only a box whose printed rules all work. Everything else in HB.EXTRA stays in the engine
 // so that an old save still opens and plays on; a saved choice of such a box is dropped here. Chosen on the title, remembered on this device (key hb_boxes2)
-const OFFER = ['river', 'railway', 'trail', 'jubilee', 'cubs', 'news', 'schemers'], BOXPICK = ['river', 'jubilee', 'cubs', 'news', 'schemers'];
+const OFFER = ['river', 'railway', 'trail', 'jubilee', 'cubs', 'news', 'schemers', 'renown', 'renownx', 'allots', 'founder', 'morepow', 'trailx'], BOXPICK = ['river', 'jubilee', 'cubs', 'news', 'schemers'];
 // as before: of these three big boxes, one at a time
 const CLASH = ['river', 'railway', 'trail'];
-function oneBig(o, keep) { const w = o[keep] && CLASH.includes(keep) ? keep : CLASH.find(c => o[c]); CLASH.forEach(c => { if (c !== w && o[c]) o[c] = false; }); return o; }
+function oneBig(o, keep) { if (keep === 'morepow' && o.morepow) o.jubilee = true; if (keep === 'trailx' && o.trailx) { o.trail = true; keep = 'trail'; } const w = o[keep] && CLASH.includes(keep) ? keep : CLASH.find(c => o[c]); CLASH.forEach(c => { if (c !== w && o[c]) o[c] = false; }); for (const [a, b] of [['morepow', 'jubilee'], ['trailx', 'trail']]) if (o[a] && !o[b]) o[a] = false; return o; }   // these two need their big box
 const BOXNAME = Object.fromEntries(HB.EXTRA.map(e => [e.box, HB[e.box.toUpperCase()].name]));
 const BOXADDS = { river: 'The river box: frog, pearls, keepsakes, great works, 20 cards.', jubilee: 'Market, ribbon prize, a power for you, more places and events.',
   railway: 'Station cards with wagon rewards, guests, tickets. Not with the river or the mountain box.', trail: 'Weather, finds, maps and a closing journey. Not with the river or the station box.',
-  cubs: 'Little cubs and their school, 6 cards.', news: 'A morning sheet, a fair and a ball ground, 15 cards.', schemers: 'Three schemers who bother your rivals.' };
+  cubs: 'Little cubs and their school, 6 cards.', news: 'A morning sheet, a fair and a ball ground, 15 cards.', schemers: 'Three schemers who bother your rivals.',
+  renown: 'A legend building and a legend critter for everybody, 10 cards.', renownx: 'Ten other legends, alone or mixed with the first ten.',
+  allots: 'Eight new allotments in place of the plain ones.', founder: 'Five strong cards about the founder of the wood.', morepow: 'More to choose from. Turns The Jubilee on.', trailx: 'Nine more finds, three of them great beasts. Turns The Mountain Trail on.' };
 const offered = o => Object.fromEntries(OFFER.map(k => [k, !!(o && o[k])]));
 const boxSet = l => oneBig(offered(Object.fromEntries(l.map(k => [k, true]))));
 function boxesOn() { try { const b = JSON.parse(localStorage.getItem('hb_boxes2')); if (b) return oneBig(offered(b)); }   // a saved choice stays as it is
@@ -55,7 +57,7 @@ function boxShown(b) { return G && UI.started ? !!(G.x && G.x[b]) : !!boxesOn()[
 function boxLine() { const on = OFFER.filter(b => boxesOn()[b]).map(b => BOXNAME[b]); return on.length ? 'With ' + on.length + (on.length === 1 ? ' extra: ' : ' extras: ') + on.join(', ') : 'Base box only'; }
 function boxWhy() { return 'One of river, station and mountain at a time. Fewer boxes make a shorter game.'; }
 // the first time something of a box can be used: one line under the prompt, once on this device, one per turn; its rules are one tap away
-const BOXNEW = { railway: 'New: Yard. Station cards, guests and tickets.', trail: 'New: Trail. Your finds and the weather.', river: 'New: River. Send your frog for pearls.', plans: 'New: two secret Plans. Meet them for points.', ridge: 'New: Ridge. Pay goods, climb, score.', water: 'New: Stream. Sail to landings for rewards.', fair: 'New: Fair. Enter spare cards for points.', jubilee: 'New: Jubilee. A market, a ribbon and your power.', rails: 'New: Train. Deliver parcels for points.', fog: 'New: Fog. Catch wisps, buy wonders.' };
+const BOXNEW = { renown: 'New: Legends. Two strong cards of your own.', renownx: 'New: Legends. Two strong cards of your own.', railway: 'New: Yard. Station cards, guests and tickets.', trail: 'New: Trail. Your finds and the weather.', river: 'New: River. Send your frog for pearls.', plans: 'New: two secret Plans. Meet them for points.', ridge: 'New: Ridge. Pay goods, climb, score.', water: 'New: Stream. Sail to landings for rewards.', fair: 'New: Fair. Enter spare cards for points.', jubilee: 'New: Jubilee. A market, a ribbon and your power.', rails: 'New: Train. Deliver parcels for points.', fog: 'New: Fog. Catch wisps, buy wonders.' };
 function boxNew() {
   if (!G || !G.x || UI.cards.length || G.q || UI.hold || !UI.cfg || !UI.cfg.boxes || /[?&]scn=/.test(location.search)) return null;
   const s = HB.actor(G), at = G.turn + ':' + s; if (s < 0 || G.players[s].ai) return null; if (UI.boxNote && UI.boxNote.at === at) return UI.boxNote;
@@ -87,6 +89,8 @@ function renderStart() {
     h('details.more', { open: UI.moreOpen ? true : null }, h('summary', 'More'),
       first ? null : learn('Learn to play', 'A whole game, explained as you play'),
       more('Solo', 'solo', 'You and Old Grimbeard, with a die'), seg('Old Grimbeard is', 'solo', [1, 2, 3, 'run'], v => v === 'run' ? 'All three in a row' : D.soloLevels[v - 1]),
+      h('div.seg', h('span.lbl', 'And harder'), Object.keys(HB.HARDER).map(k => { const on = (o.solov || '').split(',').includes(k); return h('button.chipb' + (on ? '.on' : ''), { 'data-a': 'solov', 'data-v': k, type: 'button', 'aria-pressed': on ? 'true' : 'false', title: HB.HARDER[k][1] }, HB.HARDER[k][0]); })),
+      o.solov ? h('p.sm', o.solov.split(',').map(k => HB.HARDER[k][0] + ': ' + HB.HARDER[k][1]).join(' ')) : null,
       more('Pass and play', 'hot', 'Friends on one screen'), more('Watch', 'ai', 'The computers play each other'), netBlock()));
   s.appendChild(h('div.skylogo', { 'aria-hidden': 'true' }, 'Hollowbough', h('small', 'Build a woodland city. Outlast the winter.')));
   s.appendChild(card);
@@ -129,6 +133,7 @@ document.addEventListener('click', ev => {
     case 'learn': tutStart(); break;
     case 'guided': if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break;
     case 'opt': { const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); UI.opt = UI.opt || Object.assign({}, DEF); UI.opt[d.k] = isNaN(+d.v) ? d.v : +d.v; renderStart(); break; }
+    case 'solov': { UI.moreOpen = true; UI.opt = UI.opt || Object.assign({}, DEF); const l = (UI.opt.solov || '').split(',').filter(Boolean), i = l.indexOf(d.v); if (i < 0) l.push(d.v); else l.splice(i, 1); UI.opt.solov = l.join(','); renderStart(); break; }
     case 'wsw': UI.wPan = d.v; snd('click', { vol: .4 }); render(); break;
     case 'boxes': case 'box': { UI.boxOpen = true; const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); const b = a === 'box' ? boxesOn() : boxSet(d.v === 'all' ? OFFER : []); if (a === 'box') { b[d.v] = !b[d.v]; oneBig(b, d.v); } try { localStorage.setItem('hb_boxes2', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
     case 'rules': GX.show('rulesd'); break;

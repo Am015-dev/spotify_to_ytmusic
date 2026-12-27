@@ -5,7 +5,7 @@
 const HB = g.HB || require('./engine.js'), R = HB.TRAIL, X = HB._, H = X.H, RES = HB.RES, lim = s => X.lim(s), { gs, P, has } = HB.BOXKIT;
 const G = () => gs(), S = () => G().x && G().x.trail, me = s => S().pl[s], F = R.finds, FI = k => F.findIndex(c => c.key === k);
 const mine = (s, key) => me(s).got.find(e => F[e.k].key === key);
-const wx = s => { const season = P(s).season; return R.weather[season][S().wx[season]].key; };
+const wx = s => { const season = P(s).season; return HB.TRAILX && HB.TRAILX.ignores && HB.TRAILX.ignores(s, season) ? '' : R.weather[season][S().wx[season]].key; };
 const one = (s, k) => X.rn(k, 1);
 const pn = s => P(s).name;
 const kindOf = id => HB.cardOf(id).kind, colorOf = id => HB.cardOf(id).color;
@@ -21,19 +21,20 @@ function surcharge(s, id, from) {
   if (w === 'swollen' && (from === 'meadow' || from === 'storm')) o.any++;
   return o;
 }
-function fits(res, id, how) {
+function fits(res, id, how, s) {
   const c = HB.cardOf(id).cost, less = n => Object.assign({}, c, { berry: Math.max(0, (c.berry || 0) - n) });
   if (how === 'hostler_hedgehog') return X.afford(res, less(3), 0);
   if (how === 'guide') return X.afford(res, less(2), 0);
   if (how === 'gavel_marten') return X.judgeSwaps(res, c).length > 0;
+  if (HB.CUT[how]) return X.afford(res, c, HB.CUT[how](s));
   return X.afford(res, c, how === 'pulley_lift' || how === 'thornhold_cells' || how === 'lantern_rest' || how === 'cut3' ? 3 : how === 'bazaar' || how === 'digger' ? 1 : 0);
 }
 function canPay(s, id, from, how) {
   if (wx(s) === 'whirl' && (from === 'meadow' || from === 'storm')) return false;
-  if (how === 'occupy' || how === 'free') return true;
+  if (how === 'occupy' || how === 'free' || how === 'gold' || how === 'legend') return true;
   const e = surcharge(s, id, from), res = Object.assign({}, P(s).res);
   res.berry -= e.berry; if (res.berry < 0) return false;
-  return e.any ? RES.some(r => res[r] > 0 && fits(Object.assign({}, res, { [r]: res[r] - 1 }), id, how)) : fits(res, id, how);
+  return e.any ? RES.some(r => res[r] > 0 && fits(Object.assign({}, res, { [r]: res[r] - 1 }), id, how, s)) : fits(res, id, how, s);
 }
 
 // ---------- great beasts and places on find cards ----------
@@ -64,10 +65,11 @@ function allLocs(s) {
   return l;
 }
 function beastLocs(s, b) {
-  if (b === 'goat_king') return P(s).city.filter(e => colorOf(e.id) === 'purple').map(e => ({ label: 'Onto ' + HB.cardName(e.id) + ' (' + HB.cardOf(e.id).pts + ' goods)', card: e.id, d: { seat: s, b, card: e.id } }));
-  if (b === 'great_eagle') return [{ label: 'Onto the deck: draw 3 cards', d: { seat: s, b, deck: 1 } }];
+  const own = b === 'goat_king' ? P(s).city.filter(e => colorOf(e.id) === 'purple').map(e => ({ label: 'Onto ' + HB.cardName(e.id) + ' (' + HB.cardOf(e.id).pts + ' goods)', card: e.id, d: { seat: s, b, card: e.id } }))
+    : b === 'great_eagle' ? [{ label: 'Onto the deck: draw 3 cards', d: { seat: s, b, deck: 1 } }]
+    : b === 'furrow_boar' ? HB.TRAILX.boar(s) : b === 'proud_peacock' ? HB.TRAILX.peacock(s) : b === 'red_vulture' && G().discard.length ? [{ label: 'Onto the discard pile: draw 3 cards from it', d: { seat: s, b, disc: 1 } }] : [];   // and every great beast may go where any worker goes
   const l = b === 'shadow_lynx' ? allLocs(s) : X.locOpts(s);
-  return l.filter(x => !(x.k === 'forest' && wx(s) === 'glaze')).map(x => { const loc = Object.assign({}, x); delete loc.label; return { label: x.label, d: { seat: s, b, loc } }; });
+  return own.concat(l.filter(x => !(x.k === 'forest' && wx(s) === 'glaze')).map(x => { const loc = Object.assign({}, x); delete loc.label; return { label: x.label, d: { seat: s, b, loc } }; }));
 }
 
 // ---------- the closing journey ----------
@@ -99,13 +101,14 @@ function plays(s) {
   return out;
 }
 
+const inFinds = i => (!F[i].x || !!G().x[F[i].x]) && !(G().solo && ['great_eagle', 'red_vulture'].includes(F[i].key));   // the finds of this game
 HB.BOX.trail = {
   did: 'explores the trail',
   handExtra: (g0, s) => g0.x.trail.pl[s].over,
   held: g0 => { const t = g0.x.trail, a = t.hold.slice(); for (const w of t.pl) for (const e of w.got) a.push(...e.tuck, ...e.on); return a; },
   canPay,
   setup() {
-    const np = G().np, deck = [0, 1, 2].map(a => X.shuffle(F.map((c, i) => i).filter(i => F[i].area === a && !(G().solo && F[i].key === 'great_eagle'))));
+    const np = G().np, deck = [0, 1, 2].map(a => X.shuffle(F.map((c, i) => i).filter(i => F[i].area === a && inFinds(i))));
     Object.assign(S(), { wx: [X.rnd(3), X.rnd(3), X.rnd(3), X.rnd(3)], deck, row: [], hold: [], pl: Array.from({ length: np }, () => ({ got: [], berry: 0, over: 0, maps: [], done: 0 })) });
     const m = X.shuffle(R.maps.map((_, i) => i)), k = G().solo ? 2 : np + 1; S().maps = [m.splice(0, k), m.splice(0, k), m.splice(0, k)];
   },
@@ -155,6 +158,7 @@ HB.BOX.trail = {
       let n = 0;
       switch (c.key) {
         case 'whole_path': n = done && done === trip.length ? 4 : 0; break;
+        case 'bell_town': n = HB.TRAILX.bell(s); break;
         case 'violet_path': n = col('purple') >= 3 ? 4 : 0; break;
         case 'leaf_path': n = col('green') >= 4 ? 4 : 0; break;
         case 'walkers_path': n = col('tan') >= 3 ? 4 : 0; break;
@@ -173,12 +177,12 @@ HB.BOX.trail = {
   },
   // gains of berries, seen after every step (Basket Gatherer)
   step() {
-    const t = S(); if (!t.pl) return;
+    const t = S(); if (!t.pl) return; if (G().x.trailx) HB.TRAILX.step();
     t.pl.forEach((w, s) => { const b = P(s).res.berry, d = b - w.berry; w.berry = b; if (d > 0 && G().cur === s && mine(s, 'berry_gatherer')) { X.use('trail:fx:berry_gatherer'); X.draw(s, d); } });
   },
   check(err) {
     const t = S(), n = t.deck.reduce((a, d) => a + d.length, 0) + t.row.length + t.pl.reduce((a, w) => a + w.got.length, 0);
-    if (n !== F.length - (G().solo ? 1 : 0) - (t.maps ? 0 : 3)) err.push('find cards lost or doubled: ' + n);
+    if (n !== F.filter((c, i) => inFinds(i)).length - (t.maps ? 0 : 3)) err.push('find cards lost or doubled: ' + n);
   },
   value(V, s) {
     return X.withG(V, () => { const left = 3 - P(s).season; return me(s).got.reduce((v, e) => { const c = F[e.k]; return v + (c.kind === 'open' || c.kind === 'mine' ? 0.9 * left : c.kind === 'beast' ? 1.1 * left : c.kind === 'gear' ? 0.6 * left + 0.5 * e.tuck.length : 0); }, 0); });
@@ -189,7 +193,7 @@ HB.BOX.trail = {
     const groups = [];
     const own = w.got.map(e => { const c = F[e.k], ids = e.tuck.concat(e.on), spot = c.kind === 'open' || c.kind === 'mine' || c.key === 'grey_hideaway', who = takenBy(s, c.key);
       return row(c, Object.assign({ tag: c.kind === 'beast' ? (idle(s, c.key) ? 'With you' : 'Out') : ids.length ? (e.tuck.length ? 'Under it: ' : 'On it: ') + ids.map(HB.cardName).join(', ') : c.kind === 'score' ? 'Counts at the end' : '' }, spot ? { tg: 'tspot:' + s + ':' + c.key, pawns: who, why: closed(s, s, c) } : c.kind === 'beast' ? { tg: 'tbeast:' + c.key, why: idle(s, c.key) ? 'No free worker.' : 'It is out already.' } : {})); });
-    groups.push({ h: 'Your finds (' + own.length + ' of 3)', cols: 2, rows: own });
+    groups.push({ h: 'Your finds: ' + own.length, cols: 2, rows: own });
     const open = []; S().pl.forEach((x, o) => { if (o !== s) x.got.forEach(e => { const c = F[e.k]; if (c.kind === 'open') open.push(row(c, { tg: 'tspot:' + o + ':' + c.key, tag: 'Of ' + pn(o), pawns: takenBy(o, c.key), why: closed(s, o, c) })); }); });
     groups.push({ h: 'Open to you', cols: 2, rows: open });
     if (S().maps) {
@@ -200,7 +204,7 @@ HB.BOX.trail = {
     groups.push({ h: 'Cards you may play from the trail', cols: 2, rows: ids.map(id => ({ tg: 'tplay:' + id, name: HB.cardName(id), text: HB.cardOf(id).text, why: 'You cannot pay for it now.' })) });
     groups.push({ h: 'Weather seen', cols: 2, rows: R.weather.map((list, i) => { const known = G().players.some(p => p.season >= i), c = list[S().wx[i]]; return { name: HB.SEASONS[i] + (known ? ': ' + c.name : ''), text: known ? c.text : 'Not turned up yet.', on: i === season }; }) });
     if (G().q && G().q.kind === 'tfind' && G().q.who === s) groups.unshift({ h: 'Found on the way: keep 1', rows: S().row.map((k, i) => row(F[k], { tag: i ? 'Costs ' + i + (i > 1 ? ' cards or goods' : ' card or good') : 'Free' })) });
-    return { tab: 'Trail', title: 'Trail: weather and finds', count: own.length, head: [season < 3 ? 'You are on the ' + R.areas[season] : 'You are off the trail'], note: { h: 'Your weather: ' + sky.name, t: sky.text }, groups };
+    return { tab: 'Trail', title: 'Trail: weather and finds', count: own.length, head: [season < 3 ? 'You are on the ' + R.areas[season] : 'You are off the trail'], note: { h: 'Your weather: ' + sky.name, t: wx(s) ? sky.text : 'Your Snow Walker keeps it away from you.' }, groups };
   },
 };
 
@@ -236,12 +240,12 @@ H.mtDrop = d => {
 H.mtDropOne = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.card), 1); G().discard.push(d.card); me(d.seat).over = Math.min(me(d.seat).over, Math.max(0, p.hand.length - lim(d.seat))); };
 wrap('onPlay', (d, old) => { if (wx(d.seat) === 'dry' && colorOf(d.id) === 'green') { X.use('trail:wx:dry'); return; } old(d); });
 wrap('pay', (d, old) => {
-  const free = d.how === 'occupy' || d.how === 'free';
+  const free = d.how === 'occupy' || d.how === 'free' || d.how === 'gold' || d.how === 'legend';
   if (!free && !d.taxed) {
     const e = surcharge(d.seat, d.id, d.from), p = P(d.seat);
     if (e.berry) { p.res.berry -= e.berry; X.use('trail:wx:' + wx(d.seat)); X.lg(pn(d.seat) + ' pays 1 more berry for the weather.'); }
     if (e.any) {
-      let ok = RES.filter(r => p.res[r] > 0 && fits(Object.assign({}, p.res, { [r]: p.res[r] - 1 }), d.id, d.how));
+      let ok = RES.filter(r => p.res[r] > 0 && fits(Object.assign({}, p.res, { [r]: p.res[r] - 1 }), d.id, d.how, d.seat));
       if (!ok.length) ok = RES.filter(r => p.res[r] > 0);
       if (ok.length) { X.use('trail:wx:' + wx(d.seat)); const opts = ok.map(r => ({ label: 'Pay 1 more ' + one(d.seat, r), res: r, h: 'mtTax', d: Object.assign({}, d, { r, taxed: 1 }) })); if (opts.length === 1) H.mtTax(opts[0].d); else X.ask(d.seat, 'ttax', 'The weather: pay 1 more good', opts); return; }
     }
@@ -294,6 +298,7 @@ H.mtUnit = d => { const p = P(d.seat); if (d.r) p.res[d.r]--; else { p.hand.spli
 H.mtGot = d => {
   const s = d.seat, t = S(), k = t.row.pop(), c = F[k], e = { k, tuck: [], on: [] }; me(s).got.push(e); me(s).berry = P(s).res.berry;
   X.use('trail:find:' + c.key); X.lg(pn(s) + ' finds ' + c.name + '.');
+  if (c.x) HB.TRAILX.onGot(s, c.key);
   if (c.key === 'storm_tower') for (let i = 0; i < 3; i++) { const id = X.deckTake(); if (id >= 0) e.on.push(id); }
   if (c.key === 'relic_digger' || c.key === 'cardinal_guide') X.now('mtTuck', { seat: s, key: c.key, left: 3 });
   if (c.key === 'critter_tracker' || c.key === 'builders_song') {
@@ -327,6 +332,7 @@ H.mtSpot = d => {
     case 'old_orchard': X.gain(s, { berry: 5 }); break;
     case 'cloud_summit': X.now('mtColor', { seat: s, c: 0 }); break;
     case 'deep_diggings': X.now('mtDig', { seat: s }); break;
+    case 'tinkers_loft': HB.TRAILX.onLoft(s); break;
     case 'fallen_spire': X.now('mtGoods', { seat: s, n: 3 }); break;
   }
 };
@@ -368,7 +374,8 @@ H.mtHide = d => {
 H.mtBeast = d => {
   const s = d.seat, p = P(s), c = F[FI(d.b)];
   X.use('trail:beast:' + d.b); X.lg(pn(s) + ' sends the ' + c.name + '.');
-  if (d.card != null) { p.dep.push({ k: 'tcard', c: d.card, big: d.b }); X.now('gainAny', { seat: s, n: HB.cardOf(d.card).pts }); return; }
+  if (d.disc) { p.dep.push({ k: 'tdisc', big: d.b }); HB.TRAILX.onVulture(d); return; }
+  if (d.card != null) { p.dep.push({ k: 'tcard', c: d.card, big: d.b }); if (d.b === 'furrow_boar') return HB.TRAILX.onBoar(d); X.now('gainAny', { seat: s, n: HB.cardOf(d.card).pts }); return; }
   if (d.deck) { p.dep.push({ k: 'tdeck', big: d.b }); X.now('draw', { seat: s, n: 3 }); return; }
   const pl = Object.assign({}, d.loc, { big: d.b });
   if (pl.k === 'journey' || (pl.k === 'dest' && /^(mossgrave_glade|quietstone_cloister)$/.test(HB.cardKey(pl.c)))) pl.perm = true;

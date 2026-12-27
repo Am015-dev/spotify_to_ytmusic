@@ -152,11 +152,11 @@
     id: 'hb-boxes', name: 'Boxes and cards', ask: 'Every box counted, every card shown?', seed: 5, when: booted,
     setup: function () { try { GX.close(); } catch (e) { } try { localStorage.removeItem('hb_boxes2'); } catch (e) { } UI.started = false; showStart(); document.querySelector('#start [data-bx-open]').click(); return new Promise(function (r) { setTimeout(r, 400); }); },
     checks: [
-      { kind: 'fn', name: '8 boxes, none short, one not-in list without a switch', fn: function () { var n = document.querySelectorAll('#gxBoxes .bpr').length, m = BXP.missing(), sw = [].map.call(document.querySelectorAll('#gxBoxes .bps'), function (e) { return e.dataset.bpsw; }).join(); return (n === 9 && !m.length && sw === 'river,jubilee,railway,trail,cubs,news,schemers') || n + ' rows; ' + sw + '; ' + m.join(', '); } },
-      { kind: 'fn', name: 'real counts per box', fn: function () { var got = ['base', 'river', 'jubilee', 'railway', 'trail', 'cubs', 'news', 'schemers', 'none'].map(BXP.total).join(); return got === '92,46,40,80,69,2,6,3,0' || got; } },
-      { kind: 'fn', name: 'a saved choice of a box that is gone is dropped', fn: function () { localStorage.setItem('hb_boxes2', '{"ridge":true,"fair":true,"river":true}'); var k = JSON.stringify(boxesOn()); document.querySelector('#gxBoxes [data-bpall="on"]').click(); return (k === '{"river":true,"railway":false,"trail":false,"jubilee":false,"cubs":false,"news":false,"schemers":false}' && boxesOn().jubilee) || k; } },
+      { kind: 'fn', name: '14 boxes, none short, one not-in list without a switch', fn: function () { var n = document.querySelectorAll('#gxBoxes .bpr').length, m = BXP.missing(), sw = [].map.call(document.querySelectorAll('#gxBoxes .bps'), function (e) { return e.dataset.bpsw; }).join(); return (n === 15 && !m.length && sw === 'river,jubilee,railway,trail,cubs,news,schemers,renown,renownx,allots,founder,morepow,trailx') || n + ' rows; ' + sw + '; ' + m.join(', '); } },
+      { kind: 'fn', name: 'real counts per box', fn: function () { var got = ['base', 'river', 'jubilee', 'railway', 'trail', 'cubs', 'news', 'schemers', 'renown', 'renownx', 'allots', 'founder', 'morepow', 'trailx', 'none'].map(BXP.total).join(); return got === '92,46,40,80,69,2,6,3,10,10,8,5,4,9,0' || got; } },
+      { kind: 'fn', name: 'a saved choice of a box that is gone is dropped', fn: function () { localStorage.setItem('hb_boxes2', '{"ridge":true,"fair":true,"river":true}'); var k = JSON.stringify(boxesOn()); document.querySelector('#gxBoxes [data-bpall="on"]').click(); return (k === '{"river":true,"railway":false,"trail":false,"jubilee":false,"cubs":false,"news":false,"schemers":false,"renown":false,"renownx":false,"allots":false,"founder":false,"morepow":false,"trailx":false}' && boxesOn().jubilee) || k; } },
       { kind: 'fn', name: 'a box shows all its cards with pictures', fn: function () { document.querySelector('#gxBoxes [data-bpbox="base"]').click(); var c = document.querySelectorAll('#gxBoxes .bpc'), bare = [].filter.call(c, function (e) { return !e.querySelector('.bpp img, .bpp svg, .bpp .ic'); }).length; return (c.length === 92 && !bare) || c.length + ' cards, ' + bare + ' without picture'; } },
-      { kind: 'fn', name: 'every card of every box opens', fn: function () { var bad = []; ['river', 'jubilee', 'railway', 'trail', 'cubs', 'news', 'schemers'].forEach(function (b) { document.querySelector('#gxBoxes [data-bpbox="' + b + '"]').click(); if (document.querySelectorAll('#gxBoxes .bpc').length !== BXP.total(b)) bad.push(b); [].forEach.call(document.querySelectorAll('#gxBoxes .bpc'), function (e) { if (/undefined|null|NaN/.test(e.textContent + e.innerHTML.replace(/data:[^"]*/g, ''))) bad.push(b + ':' + e.dataset.bpcard); }); }); document.querySelector('#gxBoxes [data-bpbox="base"]').click(); document.querySelector('#gxBoxes .bpc').click(); return (!bad.length && !!document.querySelector('#gxBoxes .bpbig')) || bad.slice(0, 4).join(' '); } }
+      { kind: 'fn', name: 'every card of every box opens', fn: function () { var bad = []; ['river', 'jubilee', 'railway', 'trail', 'cubs', 'news', 'schemers', 'renown', 'renownx', 'allots', 'founder', 'morepow', 'trailx'].forEach(function (b) { document.querySelector('#gxBoxes [data-bpbox="' + b + '"]').click(); if (document.querySelectorAll('#gxBoxes .bpc').length !== BXP.total(b)) bad.push(b); [].forEach.call(document.querySelectorAll('#gxBoxes .bpc'), function (e) { if (/undefined|null|NaN/.test(e.textContent + e.innerHTML.replace(/data:[^"]*/g, ''))) bad.push(b + ':' + e.dataset.bpcard); }); }); document.querySelector('#gxBoxes [data-bpbox="base"]').click(); document.querySelector('#gxBoxes .bpc').click(); return (!bad.length && !!document.querySelector('#gxBoxes .bpbig')) || bad.slice(0, 4).join(' '); } }
     ]
   });
   GXS.add({
@@ -180,6 +180,24 @@
     },
     checks: [
       { kind: 'fn', name: 'two legends, at least one glowing', fn: function () { var a = document.querySelectorAll('.b-mist .wland'), g = document.querySelectorAll('.b-mist .wland.glow'); return (a.length === 2 && g.length > 0) || a.length + ' rows, ' + g.length + ' glowing'; } }
+    ]
+  });
+  // Legends of the Wood: the same panel for the first set, both switches on, one tab only
+  GXS.add({
+    id: 'hb-legends', name: 'Legends: both sets', ask: 'Are my two legends readable, and is one of them glowing?', seed: 5, when: booted,
+    setup: function () {
+      return table(5).then(function () {
+        UI.opt.boxes = { renown: true, renownx: true }; newGame('vs'); UI.fingerSeen = true;
+        return GXS.wait(function () { return UI.started && HB.actor(G) === 0 && !UI.animBusy && !UI.cards.length && !!(G.x && G.x.renown) && !G.q; }, 15000);
+      }).then(function () {
+        var x = G.x.renownx, id = function (k) { for (var i = 0; i < HB.NALL; i++) if (HB.cardKey(i) === k) return i; }, want = [id('rn_tavern'), id('rn_queen')];
+        x.spare = x.spare.concat(x.held[0]); x.held = x.held.map(function (h, s) { return s ? h.map(function (i) { return want.indexOf(i) < 0 ? i : x.spare.find(function (j) { return want.indexOf(j) < 0 && HB.cardOf(j).kind === HB.cardOf(i).kind && x.held.every(function (l) { return l.indexOf(j) < 0; }); }); }) : want; });
+        x.spare = []; for (var i = 0; i < HB.NALL; i++) if (HB.cardOf(i).leg && !x.held.some(function (h) { return h.indexOf(i) >= 0; })) x.spare.push(i);
+        G.players[0].res = { twig: 4, resin: 4, pebble: 4, berry: 5 }; UI.mmc = null; UI.wPan = 'renownx'; UI.pvForce = 'renownx'; render(); return new Promise(function (r) { setTimeout(r, 900); });
+      });
+    },
+    checks: [
+      { kind: 'fn', name: 'two legends, one glowing, one tab', fn: function () { var a = document.querySelectorAll('.b-renownx .wland'), g = document.querySelectorAll('.b-renownx .wland.glow'), t = boxTabs().filter(function (b) { return b[1] === 'Legends'; }).length; return (a.length === 2 && g.length === 1 && t === 1 && !HB.checkInvariants(G).length) || a.length + ' rows, ' + g.length + ' glowing, ' + t + ' tabs ' + HB.checkInvariants(G).join(); } }
     ]
   });
   GXS.add({

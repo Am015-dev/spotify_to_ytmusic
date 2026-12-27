@@ -317,7 +317,7 @@
    "public": "yes",
    "in": true,
    "points": 0,
-   "effect": "A basic or forest visit that gave no berry gives 1. For a building, 2 berries may stand for 1 good, once per building.",
+   "effect": "A basic or forest visit that gave no berry gives 1. For a building, every 2 berries may stand for 1 good.",
    "source": "photo"
   },
   {
@@ -397,7 +397,7 @@
    "public": "yes",
    "in": true,
    "points": 0,
-   "effect": "A worker that brings a twig brings 1 more. For a building, 2 twigs may stand for 1 good, once per building.",
+   "effect": "A worker that brings a twig brings 1 more. For a building, every 2 twigs may stand for 1 good.",
    "source": "photo"
   },
   {

@@ -768,11 +768,11 @@ function mapSwitch(bd, pPl, okw, mm) {
   if (!boxTabs().some(t => t[0] === UI.wPan)) UI.wPan = 'map';
   const b = (k, t, dot) => { const on = UI.wPan === k; return h('button.wsw' + (on ? '.on' : dot ? '.hot' : ''), { type: 'button', 'aria-pressed': on ? 'true' : 'false', 'data-a': 'wsw', 'data-v': k }, t); };
   bd.classList.toggle('wshow', UI.wPan !== 'map');
-  pPl.parentNode.insertBefore(h('div.wsws', b('map', 'Map', okw.size > 0), boxTabs().map(([k, t, , box]) => b(k, t, mm.some(m => m.box === box)))), pPl);
+  pPl.parentNode.insertBefore(h('div.wsws', b('map', 'Map', okw.size > 0), boxTabs().map(([k, t, , box]) => b(k, t, mm.some(m => m.box === box || (m.from === 'legend' && t === 'Legends'))))), pPl);
 }
 // the add-on boxes in play: [panel, word on its button, the number on it, box]
 const boxView = (b, s) => HB._.withG(G, () => HB.BOX[b].view(s));
-function boxTabs() { return G && G.x ? Object.keys(G.x).filter(b => b === 'water' || HB.BOX[b].view).map(b => { if (b === 'water') return ['stream', 'Stream', G.x.water.pl[focusSeat()].lan, b]; const w = boxView(b, focusSeat()); return [b, w.tab, w.count, b]; }) : []; }
+function boxTabs() { return G && G.x ? Object.keys(G.x).filter(b => b === 'water' || (HB.BOX[b].view && boxView(b, focusSeat()))).map(b => { if (b === 'water') return ['stream', 'Stream', G.x.water.pl[focusSeat()].lan, b]; const w = boxView(b, focusSeat()); return [b, w.tab, w.count, b]; }) : []; }
 // one panel for every other box: its rules file says what lies there (HB.BOX[b].view), this draws it
 function boxPanel(p, b, o) {
   const w = boxView(b, o.fs), moves = new Set(o.mm.map(tgOf)), box = h('div.wbox.pv-scrolly.b-' + b); p.appendChild(box); UI.boxWhy = UI.boxWhy || {};
@@ -965,6 +965,7 @@ function pvRender() {
     const b = h('button.sc', { 'data-zoom': 'card:' + it.id, 'data-id': it.id, type: 'button', 'aria-label': cname(it.id) }, pvMini(it.id, it));
     cityCard(b, { id: it.id }); grid.appendChild(low(b));
   }
+  if (strip && tall && nSl <= 15) requestAnimationFrame(() => { grid.scrollTop = grid.scrollHeight; });   // a low screen: start at the rows in use
   if (vis.length) {
     const vr = h('div.pv-visit', h('span.pv-sub', 'Visit a rival’s place:')); city.appendChild(vr);
     vis.forEach(x => { const b = h('button.sc.pv-vc', { 'data-zoom': 'card:' + x.id, 'data-id': x.id, type: 'button', 'aria-label': 'Visit ' + cname(x.id) }, pvMini(x.id), h('span.vb', pawn(x.o, 18))); cityCard(b, x); vr.appendChild(b); });

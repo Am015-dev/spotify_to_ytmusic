@@ -40,7 +40,7 @@
     { key: 'newt', name: 'Pool Newt', text: 'A wild token lies on each basic place. Visit the place and take its token too: 1 good of any kind, at once.' },
     { key: 'crest', name: 'Red Crest', text: 'You may hold 2 more cards. After you draw, you may draw 1 more.' },
     { key: 'sly', name: 'Sly Tail', text: 'At a forest place you may instead use any place, not a lasting one, where a rival worker stands.' },
-    { key: 'prickle', name: 'Prickleback', text: 'A basic or forest visit that gave no berry gives 1. For a building, 2 berries may stand for 1 good, once per building.' },
+    { key: 'prickle', name: 'Prickleback', text: 'A basic or forest visit that gave no berry gives 1. For a building, every 2 berries may stand for 1 good.' },
     { key: 'basker', name: 'Sun Basker', text: 'Unused forest places form your own pile. Each season draw 3 and keep 1 that only you may visit.' },
     { key: 'crumb', name: 'Crumb Finder', text: 'After a basic or forest visit, gain 1 good you have none of.' },
     { key: 'digger', name: 'Deep Digger', text: 'When a worker brings you goods, you may trade 1 of them for 1 pebble.' },
@@ -48,7 +48,7 @@
     { key: 'night', name: 'Night Eyes', text: 'You may hold 1 more card. After you place a worker: you may discard 1 card, and you may draw 1. Give the drawn card away to draw 2.' },
     { key: 'bill', name: 'Flat Bill', text: 'Five point tokens start on this card. Once a turn, spend 1 for any 1 good and 1 card from the deck or meadow. Unspent ones score.' },
     { key: 'whisker', name: 'Sharp Whiskers', text: 'Mark a meadow card. When anyone plays it, gain 1 good you have none of, then mark another. Not in a solo game.' },
-    { key: 'bushy', name: 'Bushy Tail', text: 'A worker that brings a twig brings 1 more. For a building, 2 twigs may stand for 1 good, once per building.' },
+    { key: 'bushy', name: 'Bushy Tail', text: 'A worker that brings a twig brings 1 more. For a building, every 2 twigs may stand for 1 good.' },
     { key: 'murmur', name: 'Murmur', text: 'You may hold 3 more cards. Draw each card from the deck or the meadow; the meadow refills afterwards.' },
     { key: 'hopper', name: 'Pond Hopper', text: 'When you play a green card, you may first discard 1 card to use it twice.' },
     { key: 'shell', name: 'Slow Shell', text: 'After you play a card, put 1 good on this power, or take back the one there with 1 more of it. What stays counts as yours at the end.' }

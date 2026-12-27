@@ -413,77 +413,88 @@
    "in": true
   },
   {
-   "name": "Power: wide wings",
+   "name": "Wide Wings",
    "kind": "player power",
    "copies": 1,
-   "effect": "Hand limit +4; start with 12 cards (11 with 5 or 6 players); first player.",
+   "effect": "You may hold 4 more cards. You start with 12 cards and go first.",
    "source": [
+    "photo",
     "rule book"
    ],
    "public": "yes",
-   "in": false
+   "in": true,
+   "key": "wings"
   },
   {
-   "name": "Power: allotment stack",
+   "name": "Master Plough",
    "kind": "player power",
    "copies": 1,
-   "effect": "All allotments face up in your stack; play the top one free at the start and after each season turn; anyone may buy it (you take 2 tokens when a rival does); they need no room.",
+   "effect": "All allotments lie in an open pile. At the start and in each new season you may play the top one free. Anyone may buy it. You take 2 point tokens when a rival plays an allotment. Yours need no space.",
    "source": [
+    "photo",
     "rule book"
    ],
    "public": "yes",
-   "in": false
+   "in": true,
+   "key": "plough"
   },
   {
-   "name": "Power: marker on a place",
+   "name": "Web Weaver",
    "kind": "player power",
    "copies": 1,
-   "effect": "A marker on a place: whoever visits gains a good they lack and 1 card, then you move it; you play last.",
+   "effect": "Lay a web on a place of the board. When anyone visits it, gain 1 good you have none of and draw 1 card, then move the web. You go last.",
    "source": [
+    "photo",
     "rule book"
    ],
    "public": "yes",
-   "in": false
+   "in": true,
+   "key": "weaver"
   },
   {
-   "name": "Power: trade-in",
+   "name": "Quick Planner",
    "kind": "player power",
    "copies": 1,
-   "effect": "After playing a card: discard 2 cards for a twig, resin or berry, or 3 for a pebble.",
+   "effect": "After you play a card, you may discard 2 cards for 1 berry, twig or resin, or 3 cards for 1 pebble.",
    "source": [
+    "photo",
     "rule book"
    ],
    "public": "yes",
-   "in": false
+   "in": true,
+   "key": "planner"
   },
   {
    "name": "Spider rival: action cards",
    "kind": "solo rival",
    "copies": 20,
-   "effect": "Icon actions of the 20 cards are not public, so this rival cannot be built.",
+   "effect": "Pictures of all 20 cards and their explanation in the rule book are readable; not built yet.",
    "source": [
+    "photo",
     "rule book"
    ],
-   "public": "no",
+   "public": "yes",
    "in": false
   },
   {
    "name": "Spider rival: scoring cards",
    "kind": "solo rival",
    "copies": 5,
-   "effect": "Level bonuses known; needs the action cards.",
+   "effect": "Level bonuses known; not built yet.",
    "source": [
+    "photo",
     "rule book"
    ],
-   "public": "partly",
+   "public": "yes",
    "in": false
   },
   {
    "name": "Spider rival: moods",
    "kind": "solo rival",
    "copies": 8,
-   "effect": "Meadow effects beside the rival; needs the action cards.",
+   "effect": "Meadow effects beside the rival; not built yet.",
    "source": [
+    "photo",
     "rule book"
    ],
    "public": "yes",
@@ -493,8 +504,9 @@
    "name": "Spider rival: long plans",
    "kind": "solo rival",
    "copies": 13,
-   "effect": "Needs the action cards.",
+   "effect": "Not built yet.",
    "source": [
+    "photo",
     "rule book"
    ],
    "public": "yes",
@@ -504,8 +516,9 @@
    "name": "Spider rival: plots",
    "kind": "solo rival",
    "copies": 33,
-   "effect": "Needs the action cards.",
+   "effect": "Not built yet.",
    "source": [
+    "photo",
     "rule book"
    ],
    "public": "yes",
