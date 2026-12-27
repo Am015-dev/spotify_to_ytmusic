@@ -14,7 +14,7 @@ const A = Object.fromEntries(process.argv.slice(2).map(x => x.split('='))), SZ =
   let turns = 0, stuck = 0, kinds = {}, S = null, seen = {};
   for (let i = 0; i < 1500; i++) {
     const s = await p.evaluate(() => ({ over: G.over, mine: myTurn(), offer: !!E.seat().offer, key: JSON.stringify([G.cur, G.turn, G.seats[0]]) })); if (s.over) break;
-    if (!s.mine) { if (await p.$('#goOn')) await tap('#goOn'); else await tick(p, 500); continue; }
+    if (!s.mine) { if (await p.$('#goOn')) await tap('#goOn').catch(() => { }); else await tick(p, 500); continue; }
     if (s.key === S && ++stuck > 6) { errs.push('stuck: ' + await p.evaluate(() => document.getElementById('line').innerText)); break; } if (s.key !== S) stuck = 0; S = s.key;
     const m = await p.evaluate(() => { const q = AI.plan('normal').find(m => E.legal(m)); return q && Object.assign({ cid: q.t === 'cube' && q.ci !== 'S' ? G.seats[0].cards[q.ci].id : 0 }, q); }); if (m.t === 'swap') m.t = 'end';
     const once = async n => { if (!seen[n]) { seen[n] = 1; await shot(n); } };

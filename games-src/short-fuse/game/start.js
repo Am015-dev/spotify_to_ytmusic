@@ -4,7 +4,8 @@ function defaultSetup(){const s=lsGet('sf_setup',null);const d={job:1,np:3,seats
 function fixSetup(s){s=s||UI.setup;if(!MISSIONS[s.job]||!jobList().includes(s.job))s.job=1;const M=MISSIONS[s.job];if(!M.pl.includes(s.np))s.np=M.pl.find(x=>x>=s.np)||M.pl[M.pl.length-1];const ok=allowedChars(s.job,s.np);s.chars=s.chars||[];for(let i=0;i<5;i++)if(s.chars[i]&&!ok.includes(s.chars[i]))s.chars[i]='';return s}
 function preset(v){const s=UI.setup;if(v==='solo')s.seats=['human','ai','ai','ai','ai'];if(v==='hot')s.seats=['human','human','human','human','human'];if(v==='watch')s.seats=['ai','ai','ai','ai','ai'];s.picked=v;renderStart()}
 function seatMode(s){const k=s.seats.slice(0,s.np).filter(x=>x==='human').length;return k===0?'watch':k===1?'solo':'hot'}
-function showStart(){if(isClient()){hideStart();return}clearTimeout(UI.aiT);UI.aiT=null;toldStop();UI.setup=UI.setup||defaultSetup();sndLoop('hum',true);musicSlot('tavern');$('#start').hidden=false;wideOff(false);renderStart();try{titleArt()}catch(e){}sndLoop('clock_loop',false)}
+function endLesson(){if(window.GXST)try{GXST.close()}catch(e){}}   // a lesson and its card never outlive the way to the title or into a real game
+function showStart(){if(isClient()){hideStart();return}endLesson();$('#jobchip').hidden=true;clearTimeout(UI.aiT);UI.aiT=null;toldStop();UI.setup=UI.setup||defaultSetup();sndLoop('hum',true);musicSlot('tavern');$('#start').hidden=false;wideOff(false);renderStart();try{titleArt()}catch(e){}sndLoop('clock_loop',false)}
 // the table sizes itself on a big screen (tbl.js layoutTable); only the title uses the shared scale-up (gx-wide.js)
 function wideOff(on){const R=document.documentElement;if((R.getAttribute('data-gx-wide')==='off')===on)return;if(on)R.setAttribute('data-gx-wide','off');else R.removeAttribute('data-gx-wide');if(window.GXW)try{GXW.eval()}catch(e){}}
 function hideStart(){$('#start').hidden=true;wideOff(true);sndLoop('hum',false);if(G&&UI.started&&!G.over&&SND.slot==='tavern')musicStart()}
@@ -33,7 +34,7 @@ document.addEventListener('toggle',e=>{if(e.target&&e.target.classList&&e.target
 function flashBtn(a,v){const e=document.querySelector('#start [data-a="'+a+'"][data-v="'+v+'"]');if(e){e.classList.add('tap');setTimeout(()=>e.classList.remove('tap'),260)}}
 function savedGame(){try{const s=JSON.parse(localStorage.getItem(SAVE)||'null');return s&&s.G&&!s.G.over&&!(s.G.ms.sheet&&s.G.ms.sheet.v!==2)?s:null}catch(e){return null}}
 function realtimeJob(n){const M=MISSIONS[n];return !!(M.audio||hasRule(n,'timer'))}
-function startJob(s){if(isClient())return;
+function startJob(s){if(isClient())return;endLesson();
   lsSet('sf_played',1);s=Object.assign({},s);s.names=(s.names||DEFNAMES).slice();let plan=null;
   if(isHost()){plan=netPlan(s);if(plan.err){NET.err=plan.err;UI.netOpen=true;netRender();return}NET.err='';s.np=plan.np;s.seats=plan.seats;s.names=plan.names;fixSetup(s)}
   if(!plan&&!s.camp)lsSet('sf_setup',{job:s.job,np:s.np,seats:s.seats,lv:s.lv,chars:s.chars,names:s.names,years:s.years});UI.lastSetup=s.camp?UI.lastSetup:s;
@@ -50,7 +51,7 @@ function startJob(s){if(isClient())return;
   if(humans().length===1&&!NET.on)UI.holder=humans()[0];
   if(window.GXW)try{GXW.eval()}catch(e){}   // wide screens: size the table now, not a second into the game
   UI.prev=snap();try{if(window.PerfHUD)PerfHUD.hitch()}catch(e){}musicStart();refresh()}
-function resumeSaved(){const s=savedGame();if(!s)return;lsSet('sf_played',1);kitReset();G=s.G;UI.holder=s.ui.holder;UI.rt=!!s.ui.rt;UI.brief=null;UI.started=true;UI.prev=snap();UI.sel=null;UI.campDone=0;UI.campShown=0;UI.camp=null;UI.ghost={info:0,turn:0};hideStart();musicStart();refresh()}
+function resumeSaved(){const s=savedGame();if(!s)return;endLesson();lsSet('sf_played',1);kitReset();G=s.G;UI.holder=s.ui.holder;UI.rt=!!s.ui.rt;UI.brief=null;UI.started=true;UI.prev=snap();UI.sel=null;UI.campDone=0;UI.campShown=0;UI.camp=null;UI.ghost={info:0,turn:0};hideStart();musicStart();refresh()}
 function renderIdle(){const say=document.getElementById('say');if(say)say.textContent='Waiting for the host';for(const id of ['crew','mine','gear','tray','fuse','track','cutc','clk']){const e=document.getElementById(id);if(e){e._s=null;e.innerHTML=''}}const ov=document.getElementById('over');if(ov)ov.hidden=true}
 // ---------- story chapters (the shared campaign kit) ----------
 function campMetrics(G){const st=G.stats||{};return {won:!!(G.over&&G.over.win),misses:st.miss||0,left:G.dial!=null?G.dial:0,turns:G.turn,solos:st.solo||0,eqUsed:st.eqUse||0}}

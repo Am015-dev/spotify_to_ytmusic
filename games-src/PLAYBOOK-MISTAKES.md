@@ -475,3 +475,7 @@ Copy from
 ## 27 Dec: 217 finished sessions left open, publishing one by one
 - Seen: finished cloud sessions stayed open for days, 8 workers ran instead of 50, and all games were published one after another on the coordinator's 4-core machine (load 15).
 - Rule: in the same turn that a session reports, take its result, archive it, and start the next open task. Publishing, tests and pictures run on workers' machines (`scripts/publish-cloud.sh`, two games each); the coordinator's machine only coordinates.
+
+## 27 Dec: a staged first game nobody can see (Vale of Banners)
+- Seen: the code had three stages, but they were whole seasons, named nowhere; the player got the full table and one sentence. The owner: "no tutorial with a staged game to learn the game".
+- Rule: a stage counts only if the player sees it: "Stage 1 of 4" with its goal, the first move of each new rule pointed at, a closing card with numbers. About 2 minutes a stage. A comment in the code is no proof: start the game and look at the first minute.

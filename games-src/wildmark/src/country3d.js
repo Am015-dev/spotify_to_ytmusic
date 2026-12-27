@@ -1,4 +1,4 @@
-/* ?look=3d, part 1: the country itself. land3(env, hot) turns a valley into triangles: ground with banks and tile edges, and what stands on it.
+/* The 3D look, part 1: the country itself. land3(env, hot) turns a valley into triangles: ground with banks and tile edges, and what stands on it.
    Where two edges match, the land grows over the seam (one mountain, one wood, one stream); where they do not, it stays back from the edge.
    hot = the cell being placed: its own piles, so it can turn and settle. Units are those of the flat map (SZ = 40). Reads WM, never writes. */
 var COUNTRY3 = (function () {
@@ -40,8 +40,8 @@ var COUNTRY3 = (function () {
     var put = function (f, r, a) { p = at(r, a); f.apply(null, [o, p[0], p[1], y].concat([].slice.call(arguments, 3))); };
     if (t === 'peak') { if (join) { if (mine) put(mountain, 34.6, 0, 16, 37, s); put(mountain, 27, h(1) < .5 ? .62 : -.62, 7, 13, s + 1); } else { put(mountain, 25, -.05, 9, 22, s); put(mountain, 28, .66, 5, 9, s + 1); } }
     if (t === 'forest') { [[31, -.72], [24, -.45], [30, -.2], [25, .15], [31, .35], [27, .7]].forEach(function (q, i) { put(pine, q[0] - (join ? 0 : 3) + h(i) * 2, q[1] + (h(i, 1) - .5) * .16, .8 + h(i, 2) * .4, s + i); }); if (join && mine) [-.6, -.12, .4].forEach(function (a, i) { put(pine, 34.6, a, 1.1 + h(i, 5) * .35, s + 9 + i); }); }
-    if (t === 'meadow') { for (i = 0; i < 6; i++) put(corn, 23 + (i % 2) * (join ? 8 : 6), -.62 + Math.floor(i / 2) * .62 + (h(i) - .5) * .1, s + i); put(flower, 24, -.32, s); put(flower, 29, .3, s + 2); if (join && mine) put(bale, 34.6, h(3) - .5, h(4) * 3); }
-    if (t === 'marsh') { if (join) { if (mine) put(pool, 34.6, 0, 8.5); } else put(pool, 26, .1, 5); [[25, -.6], [30, .62], [e - 4, -.3]].forEach(function (q, i) { put(reed, q[0], q[1], s + i); }); }
+    if (t === 'meadow') { for (i = 0; i < 4; i++) put(corn, 23 + (i % 2) * (join ? 8 : 6), -.5 + Math.floor(i / 2) + (h(i) - .5) * .1, s + i); put(flower, 27, 0, s); if (join && mine) put(bale, 34.6, h(3) - .5, h(4) * 3); }
+    if (t === 'marsh') { if (join) { if (mine) put(pool, 34.6, 0, 8.5); } else put(pool, 26, .1, 5); [[25, -.6], [30, .62]].forEach(function (q, i) { put(reed, q[0], q[1], s + i); }); }
     if (t === 'river') { put(ripple2, 22, -.3, d); put(ripple2, 28, .3, d); if (join) { if (mine) put(ripple2, 34.6, 0, d); } else { put(stone, 30, -.55, 2.6, s); put(stone, 31, .4, 1.8, s + 1); } }
   }
   function ripple2(o, x, z, y, d) { ripple(o, x, z, y + .3, .1 + (d % 3) * .16, 11); }

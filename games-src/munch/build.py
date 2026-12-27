@@ -21,6 +21,7 @@ for f in ['gx-scenario.js','scn.js','trystero.min.js','netroom.js','shell.js','g
     tag=f'<script src="{f}"></script>'
     assert tag in b,f
     src=('window.CAMPAIGN='+open('campaign.json').read().strip()+';') if f=='campaign-data.js' else ('window.JSTORY='+json.dumps(json.load(open('journey-story.json')),ensure_ascii=False,separators=(',',':'))+';') if f=='journey-words.js' else art_js() if f=='art-data.js' else open(SRC.get(f,f)).read()
+    if f=='look3d.js': src=open('../shell/gx-look3d.js',encoding='utf-8').read()+'\n'+src   # the shared decision first, then this game's start
     b=b.replace(tag,'<script>\n'+src+'\n</script>')
 h=h.replace('</head>','<style>\n'+open('../shell/gx-campaign.css').read()+'\n'+open('../shell/gx-journey.css').read()+'\n'+open('../shell/gx-story.css').read()+'\n'+open('../shell/gx-help.css').read()+'\n'+open('../shell/gx-scenario-tutor.css').read()+'\n'+open('../shell/gx-skin.css').read()+'\n'+open('skin.css').read()+'\n'+open('rd.css').read()+'\n'+open('story.css').read()+'\n'+open('journey.css').read()+'\n'+open('x.css').read()+'\n'+open('boxes.css').read()+'\n'+open('../shell/gx-rules.css').read()+'\n</style>\n</head>',1)  # the shared story-campaign screens
 # ?look=3d: one lazy file (three + the model loader + the outlines of the card pictures + the room), fetched by look3d.js only when the address asks for it

@@ -1,8 +1,6 @@
-/* ?look=3d: the bomb as a real machine on the table (trial, off by default). This little piece is all that every player loads:
-   it fetches models/bomb3d.js (built from bomb3d.js) only when the address asks for it; three.js is already in the page.
-   No WebGL, or the file does not come: today's table stays as it is. */
+/* 3D is the normal look: the bomb as a machine on the table. The shared decision and all ways out stand in shell/gx-look3d.js; DEFAULT_3D = false makes it a trial behind ?look=3d again.
+   This little piece is all that every player loads: models/bomb3d.js (three.js is in the page already) is fetched through GXL3. */
 (function () { 'use strict';
-  if (new URLSearchParams(location.search).get('look') !== '3d' || !window.THREE) return;
-  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
-  var s = document.createElement('script'); s.src = 'models/bomb3d.js?v=@V@'; s.async = true; document.head.appendChild(s);
+  var DEFAULT_3D = true;
+  GXL3.start({ id: 'short-fuse', on: DEFAULT_3D, src: 'models/bomb3d.js?v=@V@' });
 })();

@@ -341,7 +341,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
     switch (g.k) {
       case 'walk': return Math.min(g.n, CAMPX.walked(G)) + '/' + g.n + ' steps' + (g.t ? ' · corruption ' + G.F.taint + '/' + g.t : '');
       case 'road': return G.F.road < 0 ? 'reach the road' : 'road ' + G.F.road + '/' + g.n;
-      case 'taint': return (g.own ? 'your hunts ' : 'corruption ') + CAMPX.tv(G, g) + '/' + g.n;
+      case 'taint': return (g.own ? 'your Watch finds ' : 'corruption ') + CAMPX.tv(G, g) + '/' + g.n;
       case 'war': var ns = g.nats || [g.nat]; if (ns.length === 1) return NATIONS[ns[0]].short + (G.pol[ns[0]].s === 0 ? ' at war' : ' ' + G.pol[ns[0]].s + ' to war') + (g.env ? ' · envoys ' + Math.min(g.env, G.scn.env || 0) + '/' + g.env : ''); return ns.filter(function (n) { return G.pol[n].s === 0; }).length + '/' + ns.length + ' nations at war' + (g.env ? ' · envoys ' + Math.min(g.env, G.scn.env || 0) + '/' + g.env : '');
       case 'hold': return 'hold ' + g.rids.filter(function (r) { return controller(G, r) === s; }).length + '/' + g.rids.length + ' to turn ' + G.scn.lim + (g.gar ? ', ' + g.gar + ' soldiers each' : '');
       case 'take': return 'taken ' + g.rids.filter(function (r) { return controller(G, r) === s; }).length + '/' + (g.n || g.rids.length);
