@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "nebula-aces",
+  "title": "Huge ships as printed",
+  "items": [
+   "The damage decks of the huge ships hold the printed cards, with the printed number of copies",
+   "About ten upgrade cards now take the slots and do what the printed cards say",
+   "The trader cruiser is out until its damage cards are found"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "perch-and-plume",
   "title": "The solo rival plays the printed cards",
   "items": [
