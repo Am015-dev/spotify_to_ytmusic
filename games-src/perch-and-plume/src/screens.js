@@ -11,10 +11,14 @@ var DEFBOX = { x1: 1, x2: 1, x3: 1, x5: 1, x6: 1 };   // every finished box star
 var CFG = { v: 2, box: null, n: 2, kinds: ['human', 'ai', 'ai', 'ai', 'ai'], lvl: 'easy', side: 'green', first: 'random' };
 try { var c0 = JSON.parse(localStorage.getItem('pp-cfg') || 'null'); if (c0 && c0.n) CFG = c0; } catch (e) { }
 if (CFG.v !== 2 || !CFG.box) { CFG.box = Object.assign({}, DEFBOX); CFG.v = 2; }
+// the player's own saved box choice. From the end of the first game the setup starts on the base box only: SAVED keeps the choice meanwhile and is what gets written
+var SAVED = null;
+function cfgSave() { try { localStorage.setItem('pp-cfg', JSON.stringify(SAVED ? Object.assign({}, CFG, { box: SAVED }) : CFG)); } catch (e) { } }
+function cfgRestore() { if (SAVED) { CFG.box = SAVED; SAVED = null; cfgSave(); } }
 function firstTime() { try { return !localStorage.getItem('pp-played'); } catch (e) { return true; } }
-function tutBtn(first) { return '<button type="button" class="btn' + (first ? ' big primary' : '') + '" data-t="first">First game<span>Learn while you play one whole game</span></button>'; }
+function tutBtn(first) { return '<button type="button" class="btn' + (first ? ' big primary' : '') + '" data-t="first">First game: learn in 4 stages<span>One whole game against Pip</span></button>'; }
 function showTitle() { 
-  stopTimers(); UI.camp = null;
+  stopTimers(); UI.camp = null; FG.close(); cfgRestore();
   try { GX.close(); } catch (e) { }
   var el = $('#title'), sv = loadSave(), first = firstTime(), tut = tutBtn(first);
   el.innerHTML = artHTML('bg-title', 'bgart', '') + '<div class="ttl">Perch &amp; Plume</div><div class="sub">A naturalist\'s year of birds</div>' +
@@ -29,10 +33,11 @@ function showTitle() {
   musicSync();
 }
 function openStory() { if (window.GXC && window.CAMPAIGN) { $('#title').hidden = true; GXC.open(); } else toast('Story is not available.'); }
-function showConfig() { 
+function showConfig(fromEnd) { 
   var el = $('#setup');
+  if (fromEnd && !SAVED) { SAVED = Object.assign({}, CFG.box); CFG.box = {}; }   // the first game's end: base box only, the saved choice waits
   function draw() {
-    try { localStorage.setItem('pp-cfg', JSON.stringify(CFG)); } catch (e) { }
+    cfgSave();
     if (!CFG.box.x3) CFG.n = Math.min(CFG.n, 5);
     var on = boxNames(CFG.box), all = BOXES.every(function (x) { return CFG.box[x[0]]; });
     var h = '<h2>Play: the full game</h2><div class="cfg"><p class="xline"><b>' + (on.length ? 'With ' + on.length + (on.length > 1 ? ' extra boxes: ' : ' extra box: ') + esc(on.join(', ')) + '.' : 'The base box only.') + '</b>' + (CFG.n > 5 && CFG.box.x6 ? ' Six or seven play without the hummingbirds.' : '') + '</p><div class="seg"><button type="button" class="btn' + (on.length ? '' : ' on') + '" data-all="0">Base box only</button><button type="button" class="btn' + (all ? ' on' : '') + '" data-all="1">All extras</button></div><div class="lab">Players</div><div class="seg">' + [1, 2, 3, 4, 5].concat(CFG.box.x3 ? [6, 7] : []).map(function (n) { return '<button type="button" class="btn' + (CFG.n === n ? ' on' : '') + '" data-n="' + n + '">' + n + '</button>'; }).join('') + '</div>';
@@ -55,7 +60,7 @@ function showConfig() {
     $$('[data-side]', el).forEach(function (b) { b.onclick = function () { CFG.side = b.dataset.side; draw(); }; });
     $$('[data-first]', el).forEach(function (b) { b.onclick = function () { CFG.first = b.dataset.first; draw(); }; });
     $$('[data-box]', el).forEach(function (b) { b.onclick = function () { CFG.box[b.dataset.box] = CFG.box[b.dataset.box] ? 0 : 1; if (CFG.box.x2) CFG.box.mats = 0; var at = el.scrollTop; draw(); el.scrollTop = at; }; });
-    $('[data-back]', el).onclick = function () { el.hidden = true; showTitle(); };
+    $('[data-back]', el).onclick = function () { el.hidden = true; showTitle(); };   // showTitle gives back the saved box choice
     $('[data-go]', el).onclick = quickStart;
   }
   $('#title').hidden = true; el.hidden = false; draw();
@@ -67,11 +72,12 @@ function restartGame() {
   startGame({ seats: G.pl.map(function (p) { return { name: p.name, kind: p.kind, lvl: p.lvl, face: p.face }; }), mode: UI.mode, goalSide: G.goalSide, box: G.box });
 }
 function quickStart() {
-  var seats = [{ name: 'You', kind: 'human', face: 'you' }];
+  var seats = [{ name: 'You', kind: 'human', face: 'you' }], box = CFG.box;
+  cfgRestore();   // the game takes the base box only; the saved choice is written back, not this one
   if (CFG.n === 1) seats.push({ name: 'Rival Flock', kind: 'automa', lvl: CFG.lvl, face: 'corvin' });
   for (var i = 1; i < CFG.n; i++) seats.push({ name: NAMES[i - 1], kind: CFG.kinds[i] === 'human' ? 'human' : 'ai', lvl: CFG.lvl, face: FACES[i - 1] });
   if (seats.filter(function (s) { return s.kind === 'human'; }).length > 1) seats[0].name = 'Player 1';
-  startGame({ seats: seats, mode: seats.some(function (s, k) { return k && s.kind === 'human'; }) ? 'hot' : CFG.n === 1 ? 'solo' : 'vs', goalSide: CFG.side === 'blue' ? 'blue' : 'green', first: CFG.first === 'you' || CFG.n === 1 ? 0 : 'random', box: CFG.box });
+  startGame({ seats: seats, mode: seats.some(function (s, k) { return k && s.kind === 'human'; }) ? 'hot' : CFG.n === 1 ? 'solo' : 'vs', goalSide: CFG.side === 'blue' ? 'blue' : 'green', first: CFG.first === 'you' || CFG.n === 1 ? 0 : 'random', box: box });
 }
 // ---------------- the starting hand: keep 5 in total (birds + food), pick 1 of 2 bonus cards
 function showKeep(s) { 

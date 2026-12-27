@@ -226,7 +226,7 @@ function askOpt() { try { return localStorage.getItem('pp-askopt') !== '0'; } ca
 function setAsk(v) { try { localStorage.setItem('pp-askopt', v ? '1' : '0'); } catch (e) { } }
 function pump() {
   clearTimeout(UI.pumpT);
-  if (!G || UI.busy) return;
+  if (!G || UI.busy || FG.due()) return;
   if (G.phase === 'over') { gameOver(); return; }
   var s = PP.sideToAct(G);
   if (G.phase === 'setup') { if (isHuman(s)) { if (humans().length > 1 && s !== UI.view) { askPass(s, function () { showKeep(s); }); return; } UI.view = s; showKeep(s); return; } apply(PPAI.setup(G, s), s); return; }
