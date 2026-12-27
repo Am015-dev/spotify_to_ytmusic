@@ -222,6 +222,9 @@ function xpSvg(n){
   S.stall='<rect x="14" y="30" width="36" height="22" fill="#f4efe2" stroke="#3a1a10" stroke-width="2"/><path d="M8 32 L14 16 H50 L56 32 Z" fill="#c8372d" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><path d="M25 17 L22 31 M39 17 L42 31" stroke="#fff8e0" stroke-width="5"/><rect x="18" y="40" width="28" height="5" fill="#a06a3a"/>';
   S.arcade='<rect x="12" y="32" width="40" height="20" fill="#6b5a48"/><path d="M14 32 V52 M26 32 V52 M38 32 V52 M50 32 V52" stroke="#3a1a10" stroke-width="6"/><path d="M14 32 V52 M26 32 V52 M38 32 V52 M50 32 V52" stroke="#f0e6cf" stroke-width="3.4"/><path d="M6 33 L16 16 H48 L58 33 Z" fill="#a4482a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>';
   S.chip='<rect x="10" y="16" width="44" height="32" rx="6" fill="#f6ead2" stroke="#3a1a10" stroke-width="2.2"/><rect x="10" y="24" width="44" height="4" fill="#c8372d"/><rect x="10" y="36" width="44" height="4" fill="#c8372d"/><text x="32" y="34" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#3a1a10">4</text>';
+  // a plain follower (the field signs, the rules, the farmer): the body takes the player colour from --c, red when none is set
+  S.meeple='<path d="M16 58 V40 Q16 30 26 28 L38 28 Q48 30 48 40 V58 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+    '<circle cx="32" cy="20" r="7" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.8"/>';
   const body=(n==='circus'?S.tent:S[n])||'';
   return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(n==='crown'||n==='outlaw'||n==='gate'?'':sh)+body+'</svg>';
 }
@@ -563,7 +566,7 @@ function signSpots(){
   if(!G||!G.sq||G.sq.add==null||!myTurn('sign'))return;
   const s=sideToAct();
   for(const m of validMoves(s)){
-    if(m.act==='sadd'){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,s,wx,wy,xpSvg('meeple'),'Add one','Add a follower beside one of yours here',()=>signAns(m))}
+    if(m.act==='sadd'){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,s,wx,wy,pcHtml('meeple',s),'Add one','Add a follower beside one of yours here',()=>signAns(m))}
     else if(m.act==='stake'){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,s,wx,wy,xpSvg('firework'),'Take home','Take this follower home',()=>signAns(m))}
   }
   placeOverlay()}

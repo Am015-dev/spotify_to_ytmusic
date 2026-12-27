@@ -162,7 +162,7 @@ function wplagSpots(){
   const s=sideToAct(),ms=validMoves(s).filter(m=>m.act==='wplag'&&m.s!=null&&G.sk[m.s]!=null)
     .map(m=>{const [x,y]=unkey(G.sk[m.s]);return {m,d:Math.hypot(x-1.5,y-1.5)}}).sort((a,b)=>a.d-b.d).slice(0,9);
   for(const {m} of ms){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
-    xpGlowBtn(m,s,wx,wy,xpSvg('meeple'),'Home','Take this follower home',()=>performMove(m,s))}
+    xpGlowBtn(m,s,wx,wy,pcHtml('meeple',s),'Home','Take this follower home',()=>performMove(m,s))}
   placeOverlay()}
 function plagueCam(){if(!myTurn('wplag'))return;const s=sideToAct();tweenView(frameCells(validMoves(s).map(m=>unkey(G.sk[m.s])),GLOWMIN(),CAMMAX()),400)}
 // step 'swapw' (switch sl): a glow on each own follower that may take the rival's place; label 'This one'
