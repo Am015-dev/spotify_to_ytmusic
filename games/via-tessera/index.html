@@ -392,6 +392,7 @@ body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; to
 /* the same in the Market tab: whole cards, two rows, no overlap */
 @media (min-width: 600px) and (min-height: 521px) { #drawer .tabrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 10px; } #drawer .tabrow .mc { width: calc(var(--cw) + 22px); } #drawer .tabrow .mc .cd { height: min(var(--ch), 142px); } }
 @media (min-width: 1500px) and (min-height: 800px) { #drawer .tabrow .mc .cd .art { width: 44px; height: 44px; } }
+.fnote em { font-style: normal; font-weight: 700; opacity: .7; } .fnote b { font-size: 14px; margin-left: -4px; }
 
 /* gx-scenario-tutor.css: scenario lesson card, picker, result card, hint ring (shell/gx-scenario-tutor.js, docs GXST.md).
    Never dims, never blocks taps outside the card. Override with --gxst-* variables. */
@@ -1423,8 +1424,10 @@ add('bazaar', 0, 'merc', 'Bazaar', '6 single goods', 'Trade 6 single goods of an
 add('recall', 0, '', 'Recall', '1 card back', 'Take 1 played card back into your hand', 2);
 VTD.TILES = T;
 // a game without salt: the same tiles, "salt" reads "any good" and "salt city" reads "any city"
-VTD.tileText = function (id, salt) { var t = T[id].what; return salt ? t : t.replace('2 salt', '2 other goods').replace('1 salt', '1 good of your choice').replace('a salt city', 'any city'); };
-VTD.tileK = function (id, salt) { var t = T[id].k; return salt ? t : t.replace('2 salt', '2 any').replace('→ salt', '→ any').replace('1 salt', '1 any good').replace('Salt city', 'Any city'); };
+// with the fish market a region has fish and no marker: these three say what they do there
+var FISH = { clerk: ['Sell fish', 'Sell the fish of the region at once'], tax: ['Fish + coins', 'Producing also pays 1 coin per fish of the region'], quarter: ['Region fish', 'Take the fish of a region that has some'] };
+VTD.tileText = function (id, salt, mk) { if (mk && FISH[id]) return FISH[id][1]; var t = T[id].what; return salt ? t : t.replace('2 salt', '2 other goods').replace('1 salt', '1 good of your choice').replace('a salt city', 'any city'); };
+VTD.tileK = function (id, salt, mk) { if (mk && FISH[id]) return FISH[id][0]; var t = T[id].k; return salt ? t : t.replace('2 salt', '2 any').replace('→ salt', '→ any').replace('1 salt', '1 any good').replace('Salt city', 'Any city'); };
 })(typeof window !== 'undefined' ? window : global);
 
 </script>
@@ -2609,7 +2612,7 @@ if (typeof module !== 'undefined') module.exports = L;
   }
   function triggerEnd(G, pi, why) {
     if (G.ender >= 0) return;
-    G.ender = pi; G.pl[pi].laurel = true; G.left = (G.team ? G.np / 2 : G.np) - (G.pl[pi].bot ? 0 : 1);   // every other player (or team) gets one more turn
+    G.ender = pi; G.why = why; G.pl[pi].laurel = true; G.left = (G.team ? G.np / 2 : G.np) - (G.pl[pi].bot ? 0 : 1);   // every other player (or team) gets one more turn
     lg(G, G.pl[pi].name + ' ' + why + ' and takes the laurel (+' + D.LAUREL_VP + ').');
   }
   function endTurn(G) {
@@ -3761,7 +3764,7 @@ function renderPrompt() {
   if (G.drop && G.drop.length) { say(me + 'Storehouse full: pick goods'); acts([]); openTake(); return; }
   if (!pd) {
     if (UI.sel == null) { say((me || 'Your turn: ') + 'pick a card'); var why = teamHint(pi) || !me && !window.GXST_LESSON() && G.pl[pi].houses.length === 0 && !UI.lastRecap ? 'Most points wins. Your cards already score ' + VT.score(G, pi).total + '.' : !me && UI.lastRecap; if (why) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(why) + '</small>'); acts([]); showChips(); }
-    else { var c = D.CARDS[p.hand[UI.sel]]; say('Play ' + c.n + ', or pick another', false, cardWhat(c) + '. Scores for ' + godName(c.god)); acts([{ t: 'Play ' + c.n, glow: true, f: function () { playSel(); } }]); var an = answerText(c); if (an) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(an) + '</small>'); }
+    else { var c = D.CARDS[p.hand[UI.sel]]; say('Play ' + c.n + ', or pick another', false, cardWhat(c) + '. Scores for ' + godName(c.god)); acts([{ t: 'Play ' + c.n, glow: true, f: function () { playSel(); } }]); if (c.act === 'dipl' && !VT.copyMoves(G, pi).length) $('#prompt').insertAdjacentHTML('beforeend', '<small>Warning: there is nothing to copy now</small>'); var an = answerText(c); if (an) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(an) + '</small>'); }
     return;
   }
   var h = pd.h;
@@ -3820,13 +3823,21 @@ function buildWhy(pi) {
   if (p.goods.brick < 1 && near.every(function (c) { return G.city[c].g !== 'brick'; })) return 'Need 1 brick to build';
   return 'Need more goods or coins';
 }
-// what ruling a region would give, before you commit
+// what ruling a region would give, before you commit: only what fits in each storehouse
 function prodPreview(pid) {
-  var pi = VT.sideToAct(G), gains = G.pl.map(function () { return 0; }), st = G.prov[pid];
+  var pi = VT.sideToAct(G), gains = G.pl.map(function () { return 0; }), st = G.prov[pid], flood = D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0, fish = 0, short = [];
   D.CITIES.forEach(function (c) { if (c.p === pid) G.city[c.id].h.forEach(function (o) { gains[o]++; }); });
-  if (G.mk) { var fl = D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0; return 'You +' + fishN(st.f + (G.pm === pi ? 1 : 0)) + (gains[pi] + fl ? ', +' + word(gains[pi] + fl, 'good', 'goods') : '') + G.pl.map(function (q, o) { return o === pi || !gains[o] ? '' : ', ' + q.name + ' +' + gains[o]; }).join(''); }
-  gains[pi] += (st.ash ? 0 : G.pm === pi ? 2 : 1) + (D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0);
-  return 'You +' + gains[pi] + G.pl.map(function (q, o) { return o === pi || (G.np > 2 && !gains[o]) ? '' : ', ' + q.name + ' +' + gains[o]; }).join('') + ' goods';
+  if (G.mk) { var me = G.pl[pi], want = st.f + (G.pm === pi ? 1 : 0); fish = Math.max(0, Math.min(want, 2 * VT.room(me) + (me.fish || 0) % 2)); if (fish < want) short.push(pi); gains[pi] += flood; }
+  else gains[pi] += (st.ash ? 0 : G.pm === pi ? 2 : 1) + flood;
+  var fit = gains.map(function (n, o) {
+    var p = G.pl[o]; if (p.bot) return n;
+    var room = VT.room(p) - (o === pi && G.mk ? Math.ceil(((p.fish || 0) + fish) / 2) - Math.ceil((p.fish || 0) / 2) : 0), k = Math.max(0, Math.min(n, room));
+    if (k < n && short.indexOf(o) < 0) short.push(o); return k;
+  });
+  var full = short.map(function (o) { return o === pi ? 'your storehouse is full' : G.pl[o].name + '’s storehouse is full'; }).join(', ');
+  var rest = G.pl.map(function (q, o) { return o === pi || (!gains[o] && (G.np > 2 || G.mk)) ? '' : ', ' + q.name + ' +' + fit[o]; }).join('');
+  var mine = G.mk ? 'You +' + fishN(fish) + (gains[pi] ? ', +' + word(fit[pi], 'good', 'goods') : '') + rest : 'You +' + fit[pi] + rest + ' goods';
+  return mine + (full ? ' (' + full + ')' : '');
 }
 
 // ---------- taps ----------
@@ -3847,7 +3858,7 @@ function onMapTap(e) {
   }
   if (pd && pd.h === 'arch-build' && city) { var cid = city.getAttribute('data-c'); if (VT.canBuild(G, pi, cid)) move({ t: 'build', c: cid }); else bump(city); return; }
   if (pd && pd.h === 'start' && city) { var cs = city.getAttribute('data-c'); if (VT.canStart(G, cs)) move({ t: 'begin', c: cs }); else bump(city); return; }
-  if (pd && pd.h === 'pref' && prov) { var p = prov.getAttribute('data-p'); if (G.prov[p].up) { UI.selProv = UI.selProv === p ? null : p; render(); } else bump(prov); return; }
+  if (pd && pd.h === 'pref' && prov) { var p = prov.getAttribute('data-p'); var ok = UI.selProv === p && UI._acts && UI._acts[0]; if (ok && ok.t === 'Produce') ok.f(); else if (G.prov[p].up) { UI.selProv = p; render(); } else bump(prov); return; }
   if (pd && pd.h === 'colo' && city) { var c2 = city.getAttribute('data-c'); var kinds = ['L', 'S'].filter(function (k) { return VT.canPlaceCol(G, pi, c2, k); }); if (!kinds.length) { bump(city); return; } if (kinds.length === 1) move({ t: 'place', c: c2, k: kinds[0] }); else openPlace(c2); return; }
   if (pd && pd.h === 'crew' && city) { if (!crewTap(pi, city.getAttribute('data-c'))) bump(city); return; }
   if (pd && pd.h === 'trib' && (D.M.SAIL || D.M.SEAS) && city) { var hc = city.getAttribute('data-c'), hm = VT.validMoves(G).filter(function (m) { return m.t === 'place' && m.c === hc; }); if (hm.length > 1) openPlace(hc); else if (hm.length) move(hm[0]); else bump(city); return; }
@@ -3885,7 +3896,7 @@ function gn(g, n) { return g === 'tool' && Math.abs(n) === 1 ? 'tool' : D.GOOD_N
 function lineName(rid) { var r = VT.ROUTE[rid]; return VT.CITY[r.a].n + '–' + VT.CITY[r.b].n; }
 // one plain sentence for a move (call it before the move is made)
 function phrase(m, pi) {
-  var p = G.pl[pi], you = p.name === 'You', who = p.name + ' ', v = function (s) { return who + (you ? s : /(s|x|ch|sh|y)$/.test(s) && s !== 'buy' && s !== 'play' ? s.replace(/y$/, 'i') + 'es' : s + 's'); };
+  var p = G.pl[pi], you = p.name === 'You', who = p.name + ' ', v = function (s) { return who + (you ? s : /(s|x|ch|sh|[^aeiou]y)$/.test(s) ? s.replace(/y$/, 'i') + 'es' : s + 's'); };
   if (m.t === 'play') return v('play') + ' ' + D.CARDS[p.hand[m.i]].n;
   if (D.M.SEAS && (m.t === 'mv' || m.t === 'prize')) return openPhrase(m, v);
   if (m.t === 'mv') return v('move') + ' a ' + (p.cols[m.k].t === 'L' ? 'cart' : 'ship') + ' to the ' + lineName(m.r) + (VT.ROUTE[m.r].t === 'land' ? ' road' : ' sea lane');
@@ -3987,6 +3998,7 @@ function move(m) {
   else if (UI.mode === 'hot' && VT.sideToAct(G) !== pi) banner(G.pl[VT.sideToAct(G)].name + '’s turn');
 }
 function warnMarket() {
+  if (G.ender >= 0 && G.why && G.phase === 'play' && UI._ended !== G.why) { UI._ended = G.why; UI._warned = 0; UI._warn = G.pl[G.ender].name + ' ' + G.why + ': last turn'; return; }
   var left = G.deck.length + G.disp.filter(function (x) { return x != null; }).length;
   if (left <= 2 && left !== UI._warned && G.phase === 'play') { UI._warned = left; UI._warn = left ? 'Only ' + word(left, 'market card', 'market cards') + ' left before the end' : 'The market is empty: last turn'; }
 }
@@ -4018,6 +4030,15 @@ document.addEventListener('pointerdown', function (e) {
   if (e.target.closest('#board,#dock')) hurry();
 });
 function caption(t) { UI.cap = t; say(t, true); }
+// one sentence for what a rival did with one kind of action since the last tap
+function groupLine(g) {
+  var n = g.ms.length, who = G.pl[g.pi].name;
+  if (g.k === 'mv' && n > 1) return who + ' moves carts and ships ' + n + ' times';
+  else if (g.k === 'build' && n > 1) return who + ' builds in ' + g.ms.map(function (m) { return VT.CITY[m.c].n; }).join(', ');
+  else if (g.k === 'stall' && n > 1) return who + ' pays at the ' + g.ms.map(function (m) { return D.STALLS[m.s].n.toLowerCase(); }).join(' and ') + ' stalls';
+  else if (g.k === 'buy' && n > 1) return who + ' buys ' + g.cards.join(' and ');
+  return g.line;
+}
 function runAI() {
   if (window.GXR && GXR.isOpen()) { setTimeout(runAI, 400); return; }
   if (!G || G.phase !== 'play') return;
@@ -4027,10 +4048,7 @@ function runAI() {
   var end = function () { UI.busy = false; UI.cap = ''; UI._aiCard = null; UI.skipR = false; UI._tapw = false; mark(); };
   // one line for the whole group, every stop ringed, then the tap
   var tell = function (p2, f, on) {
-    var g = grp, n = g.ms.length, res = changes(g.before, g.pi, g.k !== 'mv'), line = g.line;
-    if (g.k === 'mv' && n > 1) line = G.pl[g.pi].name + ' moves carts and ships ' + n + ' times';
-    else if (g.k === 'build' && n > 1) line = G.pl[g.pi].name + ' builds in ' + g.ms.map(function (m) { return VT.CITY[m.c].n; }).join(', ');
-    else if (g.k === 'buy' && n > 1) line = G.pl[g.pi].name + ' buys ' + g.cards.join(' and ');
+    var g = grp, n = g.ms.length, res = changes(g.before, g.pi, g.k !== 'mv'), line = groupLine(g);
     grp = null; UI.cap = line + (res ? ': ' + res : ''); render(); mark(g.pts); afterRead(f, on);
   };
   var step = function () {
@@ -4321,13 +4339,14 @@ var LS = { get: function (k) { try { return localStorage.getItem('vt_' + k); } c
 function save() { if (!G || GXS.on) return; LS.set('save', JSON.stringify({ G: G, mode: UI.mode, lvl: UI.lvl, learn: UI.learn })); }
 function startGame(mode, o) {
   o = o || {};
-  UI.mode = mode; UI.lvl = o.lvl || UI.lvl; UI.learn = !!o.learn; UI.hints = o.learn ? true : UI.hints;
+  var lvl = o.lvl || UI.lvl; UI.mode = mode; if (!o.learn && o.seed == null) UI.lvl = lvl;   // a lesson's easy rival is not your level
+  UI.learn = !!o.learn; UI.hints = o.learn ? true : UI.hints;
   var opt = {}; if (!o.learn && o.seed == null) for (var ok in UI.opt) if (UI.opt[ok]) opt[ok] = true;   // lessons and tests always play the plain base game
   if (!o.learn && o.seed == null) { delete opt.lvl; delete opt.camp; delete opt.third; delete opt.lone; Object.assign(opt, loneOpt(o.np)); if (opt.lone) { delete opt.team; delete opt.venus; } }
   if (o.opt) opt = o.opt;
   var np = opt.lone ? (opt.lone === 'solo' ? 1 : 2) : opt.team ? (o.np === 6 ? 6 : 4) : Math.max(2, Math.min(5, o.np || 2)), names = (mode === 'hot' && np > 1 ? ['Red', 'Green', 'Blue', 'Yellow', 'Black', 'Violet'] : np === 2 && !opt.lone ? ['You', 'Rival'] : ['You', 'Livia', 'Marco', 'Selva', 'Titus', 'Nerea']).slice(0, np);
-  G = VT.newGame(Object.assign(opt, { np: np, map: o.map, seed: o.seed, names: names, ai: names.map(function (n, i) { return mode === 'hot' || !i ? null : UI.lvl; }), first: o.first != null ? o.first : !o.learn && o.seed == null ? Math.floor(Math.random() * np) : 0 }));
-  UI.sel = null; UI.selCol = null; UI.selProv = null; UI.busy = false; UI.skipR = false; UI._tapw = false; UI.cap = ''; UI._aiCard = null; UI._warn = ''; UI._warned = null; _wait = null; $('#banner').classList.remove('on'); hideNote(); UI.tipsSeen = {}; UI.undo = []; UI.lastRecap = null; UI.recaps = [];
+  G = VT.newGame(Object.assign(opt, { np: np, map: o.map, seed: o.seed, names: names, ai: names.map(function (n, i) { return mode === 'hot' || !i ? null : lvl; }), first: o.first != null ? o.first : !o.learn && o.seed == null ? Math.floor(Math.random() * np) : 0 }));
+  UI.sel = null; UI.selCol = null; UI.selProv = null; UI.busy = false; UI.skipR = false; UI._tapw = false; UI.cap = ''; UI._aiCard = null; UI._warn = ''; UI._warned = null; UI._ended = null; UI.lessonDone = false; _wait = null; $('#banner').classList.remove('on'); hideNote(); UI.tipsSeen = {}; UI.undo = []; UI.lastRecap = null; UI.recaps = [];
   $('#start').hidden = true; $('#result').hidden = true; $('#drawer').hidden = true; closeSheet();
   buildMap(); setView({ x: 0, y: 0, w: VTART.W }); homeView(); render(); save();
   if (UI.learn) { tip('Goal: most points at the end', '#race'); setTimeout(function () { if (G && G.turn < 3) banner('Tap a score to see the points', '#race'); }, 5200); }
@@ -4337,7 +4356,10 @@ function startGame(mode, o) {
 var TIPS = { 'arch-move': 'Steps = your carts and ships on the map', 'arch-build': 'Build next to your carts and ships', pref: 'Every house in the region makes one good', merc: 'Sell spare goods, buy what you need', buy: 'Each card adds points at the end', colo: 'More carts and ships, more steps', trib: 'Your played cards come back to hand', dipl: 'Use a rival’s last card as yours', forum: 'More cards taken back open more tiles' };
 function tip(t, a) { if (!UI.learn) return; banner(t, a || '#acts .btn'); }
 var _rp = renderPrompt;
-renderPrompt = function () { _rp(); firstNote(); if (UI.learn && G && G.pend && isHuman(VT.sideToAct(G)) && !UI.busy && TIPS[G.pend.h] && !UI.tipsSeen[G.pend.h]) { UI.tipsSeen[G.pend.h] = 1; UI.tipFor = { h: G.pend.h, t: TIPS[G.pend.h] }; setTimeout(function () { if (typeof placeFinger === 'function') placeFinger(); }, 40); } };
+renderPrompt = function () { _rp(); if (UI.lessonDone) { say('Lesson done. Ready for a real game?'); acts([{ t: 'Play a real game', glow: true, f: realGame }]); return; } firstNote(); if (UI.learn && G && G.pend && isHuman(VT.sideToAct(G)) && !UI.busy && TIPS[G.pend.h] && !UI.tipsSeen[G.pend.h]) { UI.tipsSeen[G.pend.h] = 1; UI.tipFor = { h: G.pend.h, t: TIPS[G.pend.h] }; setTimeout(function () { if (typeof placeFinger === 'function') placeFinger(); }, 40); } };
+
+// 2: after a lesson the table offers the way out
+function realGame() { if (window.GXST) GXST.close(); UI.lessonDone = false; UI.fast = false; startGame('vs', { lvl: UI.lvl, np: UI.np, map: drawMap() }); }
 
 // ---------- title ----------
 function showTitle() {
@@ -4348,7 +4370,7 @@ function showTitle() {
     '<p>Most points wins. Build houses and buy cards to score.</p><div class="tgrid">' +
     (has ? '<button type="button" class="btn" id="tcont">Continue game</button>' : '') +
     '<button type="button" class="btn' + (has ? ' alt' : '') + '" id="tlearn">Learn to play</button>' +
-    '<button type="button" class="btn alt" id="tvs">' + (soloNow() ? UI.np === 1 ? 'Play against Nemo' : 'You and a partner' : 'Play vs computer') + '<small>' + (nx ? 'with ' + word(nx, 'extra', 'extras') : 'base box only') + '</small></button>' +
+    '<button type="button" class="btn alt" id="tvs">' + (soloNow() ? UI.np === 1 ? 'Play against Nemo' : 'You and a partner' : 'Play vs computer') + '<small>' + (nx ? 'with extras' : 'base box only') + '</small></button>' +
     '<div class="seg pick" role="group" aria-label="Players">' + seatChoices().map(function (n) { return '<button type="button" data-np="' + n + '" aria-pressed="' + (n === UI.np) + '">' + n + '</button>'; }).join('') + '<span>' + (UI.np === 1 ? 'player' : 'players') + '</span></div>' +
     (ways.length > 1 ? '<div class="seg ways" role="group" aria-label="Way to play">' + ways.map(function (w) { return '<button type="button" data-way="' + w + '" aria-pressed="' + (w === UI.way) + '">' + WAYS[w].n + '</button>'; }).join('') + '</div>' : '') +
     '<p class="small tinfo">' + (UI.map === 'any' ? 'A surprise map' : D.mapName(map) + ', ' + D.MAPS[map].PROVS.length + ' regions') + '. ' + left + ' market cards. ' + boxLine() + ' ' + loneLine() + '</p>' +
@@ -4386,6 +4408,7 @@ function showResult() {
   var youWin = le && le.h ? w < G.np : UI.mode !== 'hot' && (w === 0 || mateOf(w) === 0);
   r.innerHTML = '<div class="panel"><h2>' + (le && le.h ? le.h : winnerLine(w) ? esc(winnerLine(w)) : UI.mode === 'hot' ? esc(G.pl[w].name) + ' wins!' : youWin ? 'You win!' : G.np > 2 ? esc(G.pl[w].name) + ' wins' : 'The rival wins') + '</h2>' +
     '<table class="sc-table"><thead><tr><th>Patron</th>' + G.pl.map(function (p) { return '<th>' + esc(p.name) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table>' +
+    (G.why && G.ender >= 0 ? '<p>' + esc(G.pl[G.ender].name + ' ' + G.why) + ', so the game ended.</p>' : '') +
     '<p class="small">' + (le && le.p ? le.p : sc.filter(function (s) { return s.total === sc[w].total; }).length > 1 ? 'Tie: the ' + (G.mk ? 'Fish Master' : 'Grand Governor') + ' tile decides.' : 'Each patron scores once per card showing it.') + '</p>' +
     '<button type="button" class="btn" id="ragain">Play again</button><button type="button" class="btn alt" id="rmap">See the map</button><button type="button" class="btn alt" id="rhome">Title</button></div>';
   r.hidden = false; sfx(youWin ? 'win' : 'card');
@@ -4441,7 +4464,7 @@ function showRules() { $('#drawer').hidden = true; hideNote(); GXR.open(); }   /
 function actRule(k) {
   return { arch: 'move your carts and ships as many steps as you have on the map, then build houses.',
     pref: 'pick a region with its good showing: every house there makes 1 good, you also get its bonus good, then flip it. Or collect the coins on all flipped markers and flip them back.',
-    merc: 'take 3 coins (5 on bought Traders), then buy and sell up to 2 kinds of goods at the roof prices.',
+    merc: 'take 3 coins (5 on bought Traders), then buy and sell up to 2 kinds of goods at the prices shown in the trade window.',
     sen: 'buy up to 2 cards from the market.', cons: 'buy 1 card, paying only its printed goods.',
     dipl: 'do the action of the card on top of a rival’s played pile.',
     colo: 'put new carts or ships in Caput or a city with your house (1 grain + 1 tool each), or take 5 coins + 1 per cart and ship on the map.',
@@ -4455,7 +4478,7 @@ function showCards() {
   list.push([D.SCHOLAR, 'Partners box: start, every player']);
   D.STACKS({ np: 5, venus: true }).forEach(function (st) { st.forEach(function (id) { if (D.CARDS[id].acts) list.push([id, 'Partners box: market ' + ['I', 'II', 'III', 'IV'][D.CARDS[id].deck - 1]]); }); });
   [[D.DUO, 'start, every player'], [D.COURIER, 'start, every player'], [D.STACKS({ np: 5, team: true })[1].filter(function (id) { return D.CARDS[id].act === 'procon'; })[0], 'market II to V, for the Censors']].forEach(function (x) { list.push([x[0], 'Teams: ' + x[1]]); });
-  list.forEach(function (x) { var c = D.CARDS[x[0]]; var cost = Object.keys(c.cost).map(function (g) { return c.cost[g] + ' ' + D.GOOD_NAME[g]; }).join(' + ') || 'none';
+  list.forEach(function (x) { var c = D.CARDS[x[0]]; var cost = Object.keys(c.cost).map(function (g) { return c.cost[g] + ' ' + gn(g, c.cost[g]); }).join(' + ') || 'none';
     h += '<div class="ref">' + cardHTML(x[0], '', 'tabindex="-1" disabled') + '<div class="t"><b>' + esc(c.n) + ' · ' + godName(c.god) + '</b>' + esc(cardWhat(c)) + '<br><span class="small">' + x[1] + ' · cost: ' + cost + '</span></div></div>'; });
   drawer('Every card', h);
 }
@@ -4883,7 +4906,7 @@ function showChips() {
 </script>
 <script>
 // boxes: "Maps and options", the page behind the title button: which boxes, which map, which other rules, and the ways to play beside the number of players.
-// Every finished box is on from the first visit; the choice is remembered (key opt2). A new option = one line in OPTS (its key goes straight into VT.newGame).
+// The first visit is the base box; "All extras" turns every finished box on; the choice is remembered (key opt2). A new option = one line in OPTS (its key goes straight into VT.newGame).
 // box: 1 = on by default and counted as an extra; alt = the other form of a box that is on; the rest are other rules of the base box
 var OPTS = [
   { k: 'salt', box: 1, n: 'Salt', t: 'Salt cities. Salt stands for any other good.' },
@@ -4903,7 +4926,8 @@ function waysNow() { return Object.keys(WAYS).filter(function (w) { return WAYS[
 var NEMO_OFF = { fish: 'Off here: Nemo gets much stronger with it. ', salt: 'Off here: Nemo gets stronger with it. ' };
 function nemoWay(w) { return !!(WAYS[w] && (WAYS[w].o === 'lone' || WAYS[w].o === 'third')); }
 function optKey() { return nemoWay(UI.way) ? 'optnemo' : 'opt2'; }
-function loadSet() { UI.opt = {}; allBoxes(); if (nemoWay(UI.way)) for (var k in NEMO_OFF) UI.opt[k] = 0; try { Object.assign(UI.opt, JSON.parse(LS.get(optKey()))); } catch (e) { } }
+function loadSet() { UI.opt = {}; OPTS.forEach(function (o) { UI.opt[o.k] = 0; });   // a newcomer starts with the base box
+  if (nemoWay(UI.way)) for (var k in NEMO_OFF) UI.opt[k] = 0; try { Object.assign(UI.opt, JSON.parse(LS.get(optKey()))); } catch (e) { } }
 function setWay(w) {   // the way decides about Nemo and teams
   var l = waysNow(), was = UI.way; UI.way = l.indexOf(w) >= 0 ? w : l[0]; if (!was || nemoWay(was) !== nemoWay(UI.way)) loadSet(); ['lone', 'third', 'team'].forEach(function (k) { UI.opt[k] = WAYS[UI.way].o === k ? 1 : 0; }); UI.opt.camp = UI.way === 'camp' ? 1 : 0;
 }
@@ -5161,12 +5185,12 @@ function fishPrompt(pi, me) {
 function openFish() {
   var pi = humanSeat(), p = G.pl[pi], ms = stallsNow(pi), mk = G.mk, B = D.FMARKET[mk.b], N = B.length, at = mk.pos[pi], on = G.ft && G.ft.pi === pi, hill = mk.b === 'hill';
   var place = function (i) {
-    var here = G.pl.map(function (q, s) { return mk.pos[s] === i ? pIcon('house', s) : ''; }).join(''), can = ms.filter(function (m) { return m.i === i; }), skip = at == null || (hill && on) ? 0 : ((i - at + N) % N || N) - 1;
+    var here = G.pl.map(function (q, s) { return mk.pos[s] === i ? pIcon('house', s) + (s === pi ? '<b>you</b>' : '') : ''; }).join(''), can = ms.filter(function (m) { return m.i === i; }), skip = at == null || (hill && on) ? 0 : ((i - at + N) % N || N) - 1;
     return '<div class="fplace' + (can.length ? ' can' : '') + '" style="' + (hill ? 'order:' + (N - i) : '--r:' + (i < 5 ? i + 1 : 10 - i) + ';--c:' + (i < 5 ? 1 : 2) + ';--wr:' + (i < 5 ? 2 : 1) + ';--wc:' + (i < 5 ? i + 1 : 10 - i)) + '">' +
       B[i].map(function (s) { var st = D.STALLS[s], ok = can.some(function (m) { return m.s === s; }); return '<button type="button" class="stall' + (ok ? ' glow' : '') + '" data-st="' + i + ':' + s + '"' + (ok ? '' : ' aria-disabled="true"') + '><span class="fc">' + icon('fish').repeat(st.f) + '</span><b>' + st.n + '</b><span>' + (st.g && st.g.length === 1 ? gIcon(st.g[0]) : '') + st.w + '</span></button>'; }).join('') +
-      '<span class="fnote">' + here + (mk.coins[i] ? '<i>' + COIN + '+' + mk.coins[i] + '</i>' : '') + (can.length && skip ? '<i class="sk">skip ' + skip + ': ' + word(skip, 'coin', 'coins') + '</i>' : '') + '</span></div>';
+      '<span class="fnote"><em>' + (i + 1) + '</em>' + here + (mk.coins[i] ? '<i>' + COIN + '+' + mk.coins[i] + '</i>' : '') + (can.length && skip ? '<i class="sk">skip ' + skip + ': ' + word(skip, 'coin', 'coins') + '</i>' : '') + '</span></div>';
   };
-  openSheet('Fish market', '<p class="lead">You have ' + fishN(p.fish) + ' and ' + word(p.coins, 'coin', 'coins') + '. ' + (hill ? 'One step up per turn, use one or both stalls' : 'Walk on as far as you like. Each place you skip costs 1 coin') + '</p><div class="fring ' + mk.b + '">' + B.map(function (x, i) { return place(i); }).join('') + '</div>');
+  openSheet('Fish market', '<p class="lead">You have ' + fishN(p.fish) + ' and ' + word(p.coins, 'coin', 'coins') + '. ' + (hill ? 'One step up per turn, from 1 to ' + N + ' and round again. Use one or both stalls' : 'Walk on in number order, ' + N + ' leads back to 1. Each place you skip costs 1 coin') + '</p><div class="fring ' + mk.b + '">' + B.map(function (x, i) { return place(i); }).join('') + '</div>');
   $('#sheet').querySelectorAll('[data-st]').forEach(function (b) { b.onclick = function () {
     var k = b.getAttribute('data-st').split(':'), l = ms.filter(function (m) { return m.i === +k[0] && m.s === k[1]; }), st = D.STALLS[k[1]];
     if (!l.length) { banner(st.n + ': ' + (st.t || st.w) + ' for ' + fishN(st.f) + '. ' + (ms.length ? 'You cannot use it now' : 'Only before you play a card'), b); return; }
@@ -5195,7 +5219,7 @@ function fishTaxes() {
 function tileHTML(id, cls, extra) {
   if (!id) return '<span class="ft gone">taken</span>';   // teams: the row closes after both partners
   var t = D.TILES[id], ic = t.role && D.ACTS[t.role] ? D.ACTS[t.role].icon : t.role === 'end' ? 'laurel' : 'scroll', s = !!G.salt;
-  return '<button type="button" class="ft ' + (t.blue ? 'blue ' : 'green ') + (cls || '') + '" data-ft="' + id + '" ' + (extra || '') + ' aria-label="' + esc(t.n + ': ' + D.tileText(id, s)) + '"><b>' + esc(t.n) + '</b>' + icon(ic) + '<span>' + esc(D.tileK(id, s)) + '</span></button>';
+  return '<button type="button" class="ft ' + (t.blue ? 'blue ' : 'green ') + (cls || '') + '" data-ft="' + id + '" ' + (extra || '') + ' aria-label="' + esc(t.n + ': ' + D.tileText(id, s, !!G.mk)) + '"><b>' + esc(t.n) + '</b>' + icon(ic) + '<span>' + esc(D.tileK(id, s, !!G.mk)) + '</span></button>';
 }
 function tileWhen(t) { return t.role === 'end' ? 'Counts at the end' : t.role ? 'With: ' + D.ACTS[t.role].n : 'Any time in your turn'; }
 function ownTilesHTML(p) { return p.tiles ? '<h3 class="ph">Forum tiles</h3>' + (p.tiles.length ? '<div class="fts">' + p.tiles.map(function (id) { return tileHTML(id); }).join('') + '</div>' : '<p class="small">None right now.</p>') : ''; }
@@ -5211,10 +5235,10 @@ function renderForum() {
 }
 function openForum() {
   var pi = humanSeat(), p = G.pl[pi], ms = usable(pi), can = function (id) { return ms.some(function (m) { return m.id === id; }); };
-  drawer('Forum', '<h3 class="ph">Your tiles' + (ms.some(function (m) { return m.t === 'tile'; }) ? ': tap Use' : '') + '</h3>' + (p.tiles.length ? p.tiles.map(function (id) { var t = D.TILES[id]; return '<div class="frow">' + tileHTML(id) + '<div class="t"><b>' + esc(t.n) + '</b>' + esc(D.tileText(id, !!G.salt)) + '.<br><span class="small">' + tileWhen(t) + (t.blue ? '. Stays with you' : t.role === 'end' ? '' : '. Used once') + '</span></div>' + (can(id) ? '<button type="button" class="btn" data-use="' + id + '">Use</button>' : '') + '</div>'; }).join('') : '<p class="small">None.' + (G.forum.closed ? '' : ' A Herald that takes 4 cards or more back brings one.') + '</p>') +
+  drawer('Forum', '<h3 class="ph">Your tiles' + (ms.some(function (m) { return m.t === 'tile'; }) ? ': tap Use' : '') + '</h3>' + (p.tiles.length ? p.tiles.map(function (id) { var t = D.TILES[id]; return '<div class="frow">' + tileHTML(id) + '<div class="t"><b>' + esc(t.n) + '</b>' + esc(D.tileText(id, !!G.salt, !!G.mk)) + '.<br><span class="small">' + tileWhen(t) + (t.blue ? '. Stays with you' : t.role === 'end' ? '' : '. Used once') + '</span></div>' + (can(id) ? '<button type="button" class="btn" data-use="' + id + '">Use</button>' : '') + '</div>'; }).join('') : '<p class="small">None.' + (G.forum.closed ? '' : ' A Herald that takes 4 cards or more back brings one.') + '</p>') +
     (G.forum.closed ? '' : '<h3 class="ph">Open for the next Herald</h3><div class="fts">' + G.forum.open.map(function (id, i) { return '<div class="fo">' + tileHTML(id) + '<span class="small">' + D.FORUM_NEED[i] + '+ cards back</span></div>'; }).join('') + '</div>') + (canSalt(pi) ? '<button type="button" class="btn alt" id="fsalt">Turn 1 salt into a good</button>' : ''));
   $('#drawer').querySelectorAll('[data-use]').forEach(function (b) { b.onclick = function () { $('#drawer').hidden = true; startTile(b.getAttribute('data-use')); }; });
-  $('#drawer').querySelectorAll('[data-ft]').forEach(function (b) { b.onclick = function () { banner(D.TILES[b.getAttribute('data-ft')].n + ': ' + D.tileText(b.getAttribute('data-ft'), !!G.salt), b); }; });
+  $('#drawer').querySelectorAll('[data-ft]').forEach(function (b) { b.onclick = function () { banner(D.TILES[b.getAttribute('data-ft')].n + ': ' + D.tileText(b.getAttribute('data-ft'), !!G.salt, !!G.mk), b); }; });
   if ($('#fsalt')) $('#fsalt').onclick = function () { $('#drawer').hidden = true; openSalt(); };
 }
 function withTiles(list) {
@@ -5238,15 +5262,15 @@ function forumPrompt(pi, me) {
 function aucPrompt(pi, me) {
   var a = G.auc, free = a.k == null, last = a.tiles.length === 2;
   if (free) { say(me + (last ? 'Take one of the last two tiles' : 'Pick a tile and open the bidding')); acts([{ t: 'Choose', glow: true, f: openAuc }]); if (!UI.sheet) openAuc(); return; }
-  closeSheet(); var id = a.tiles[a.k]; say(me + 'Bid for ' + D.TILES[id].n + ', or pass', false, G.pl[a.by].name + ' bids ' + a.high + '. ' + D.tileText(id, !!G.salt));
+  closeSheet(); var id = a.tiles[a.k]; say(me + 'Bid for ' + D.TILES[id].n + ', or pass', false, G.pl[a.by].name + ' bids ' + a.high + '. ' + D.tileText(id, !!G.salt, !!G.mk));
   acts([{ t: 'Bid ' + (a.high + 1), glow: true, f: function () { move({ t: 'bid', b: a.high + 1 }); } }, { t: 'Bid ' + (a.high + 2), alt: true, f: function () { move({ t: 'bid', b: a.high + 2 }); } }, { t: 'Pass', alt: true, f: function () { move({ t: 'pass' }); } }]);
 }
 function openAuc() {
-  openSheet(G.auc.tiles.length === 2 ? 'Take a tile' : 'Tile auction', '<p class="lead">' + (G.auc.tiles.length === 2 ? 'It costs nothing' : 'You open with 0 points. Others may go higher') + '</p><div class="fts">' + G.auc.tiles.map(function (id, i) { return '<div class="fo">' + tileHTML(id, 'glow', 'data-au="' + i + '"') + '<span class="small">' + esc(D.tileText(id, !!G.salt)) + '</span></div>'; }).join('') + '</div>', false);
+  openSheet(G.auc.tiles.length === 2 ? 'Take a tile' : 'Tile auction', '<p class="lead">' + (G.auc.tiles.length === 2 ? 'It costs nothing' : 'You open with 0 points. Others may go higher') + '</p><div class="fts">' + G.auc.tiles.map(function (id, i) { return '<div class="fo">' + tileHTML(id, 'glow', 'data-au="' + i + '"') + '<span class="small">' + esc(D.tileText(id, !!G.salt, !!G.mk)) + '</span></div>'; }).join('') + '</div>', false);
   $('#sheet').querySelectorAll('[data-au]').forEach(function (b) { b.onclick = function () { closeSheet(); move({ t: 'offer', k: +b.getAttribute('data-au'), b: 0 }); }; });
 }
 function openGrab() {
-  openSheet('Take one tile', '<p class="lead">More cards taken back open more tiles</p><div class="fts">' + G.forum.open.map(function (id, i) { var on = id && i < G.pend.max; return '<div class="fo' + (on ? '' : ' no') + '">' + tileHTML(id, on ? 'glow' : '', 'data-gr="' + i + '"' + (on ? '' : ' aria-disabled="true"')) + '<span class="small">' + (on ? esc(D.tileText(id, !!G.salt)) : id ? D.FORUM_NEED[i] + ' cards needed' : '') + '</span></div>'; }).join('') + '</div>');
+  openSheet('Take one tile', '<p class="lead">More cards taken back open more tiles</p><div class="fts">' + G.forum.open.map(function (id, i) { var on = id && i < G.pend.max; return '<div class="fo' + (on ? '' : ' no') + '">' + tileHTML(id, on ? 'glow' : '', 'data-gr="' + i + '"' + (on ? '' : ' aria-disabled="true"')) + '<span class="small">' + (on ? esc(D.tileText(id, !!G.salt, !!G.mk)) : id ? D.FORUM_NEED[i] + ' cards needed' : '') + '</span></div>'; }).join('') + '</div>');
   $('#sheet').querySelectorAll('[data-gr]').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-gr'); if (i >= G.pend.max || !G.forum.open[i]) { banner('Needs ' + D.FORUM_NEED[i] + ' cards taken back', b); return; } closeSheet(); move({ t: 'grab', s: i }); }; });
 }
 // a list of moves, one button each
@@ -5428,7 +5452,7 @@ const BXP = (() => {
   };
 
   // ---- one piece ----
-  const cost = c => Object.keys(c.cost).map(g => c.cost[g] + ' ' + D.GOOD_NAME[g]).join(' and ');
+  const cost = c => Object.keys(c.cost).map(g => c.cost[g] + ' ' + gn(g, c.cost[g])).join(' and ');
   const rule = c => c.acts ? c.acts.map(a => [D.ACTS[a].n, actRule(a) || D.ACTS[a].what]) : actRule(c.act) && !c.pm ? [['Rule', actRule(c.act)]] : [];
   const DIE = { card: ['Card die', 'Which market card Nemo takes.'], crew: ['Crew die', 'What new piece Nemo gets.'], trade: ['Trader die', 'The good Nemo builds by.'], buy: ['Patron die', 'The good Nemo builds by.'] };
   const FACE = { L: 'cart', S: 'ship', best: 'his best', 1: '1' };
@@ -6113,7 +6137,7 @@ const BXP = (() => {
       var t = document.querySelector(st[0]); if (!t || t.contains(e.target) || e.target.contains(t)) return;
       setTimeout(function () { banner(s.no + ' ' + st[1], t); }, 0);
     }, true);
-    addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if (t === 'win' || t === 'fail') { closeSheet(); hideNote(); showFinger(null); if (t === 'win') { say(''); acts([]); } } });
+    addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if (t === 'win' || t === 'fail') { closeSheet(); hideNote(); showFinger(null); if (t === 'win') { VTUI.UI.lessonDone = true; renderPrompt(); } } });
     // ?lesson=<id>: start that lesson directly (after the page has loaded, so the title screen does not cover it)
     var m = /[?&]lesson=([^&#]+)/.exec(location.search);
     if (m) {
@@ -6260,10 +6284,10 @@ var PAGES = function () { return [
   ['table', [['Slot', 'Extra'], ['1', 'Nothing'], ['2, 3', '1 good you choose'], ['4, 5', '1 cloth'], ['6', '1 good you choose and 1 cloth'], ['7', '2 cloth']]]] },
  { id: 'copy', title: 'Envoy and Herald', size: [84, 112], blocks: [
   ['row', face('dipl'), 'Envoy', 'Do what the top card of a rival\'s pile does. Not if the pile is empty or shows an Envoy.'],
-  ['row', face('trib'), 'Herald', 'Take your whole pile back, Herald too: 1 coin per card over 3. Then you may buy 1 cart or ship (1 grain and 1 tools) for Caput.'],
+  ['row', face('trib'), 'Herald', 'Take your whole pile back, Herald too: 1 coin per card over 3. Then you may buy 1 cart or ship (1 grain and 1 tool) for Caput.'],
   ['line', 'Gaps in the market close, and it refills after your turn.']] },
  { id: 'bought', title: 'Settler and Makers', size: [84, 112], blocks: [
-  ['row', face('colo'), 'Settler', 'New carts or ships, 1 grain and 1 tools each, in Caput or a city with your house. 6 in all. Or take 5 coins plus 1 per cart and ship on the map.'],
+  ['row', face('colo'), 'Settler', 'New carts or ships, 1 grain and 1 tool each, in Caput or a city with your house. 6 in all. Or take 5 coins plus 1 per cart and ship on the map.'],
   ['row', face('spec'), 'Makers', 'Potter, Reaper, Tinker, Presser or Dyer: each of your houses in cities of that good makes 1. Only for you.'],
   ['note', 'Both are bought from the market.']] },
  { id: 'goods', title: 'Goods and storehouse', blocks: [
@@ -6291,7 +6315,7 @@ var PAGES = function () { return [
  { id: 'setup', title: 'Setting up', blocks: [
   ['row', rIcon('house'), '15 houses', 'And 7 cards each.'],
   ['row', rIcon('cart'), 'Carts and ships', '1 cart and 1 ship in Caput, 2 of each in the storehouse.'],
-  ['row', good('food'), 'Goods', '2 grain, 1 brick, 1 tools, 1 wine, 1 cloth.'],
+  ['row', good('food'), 'Goods', '2 grain, 1 brick, 1 tool, 1 wine, 1 cloth.'],
   ['row', rIcon('coins'), 'Coins', 'The start player has 5, the next 6, and so on up to 9.'],
   ['line', 'Every region gets a marker showing its most valuable good. 7 market cards lie face up.']] },
  { id: 'maps', title: 'Players and maps', blocks: [
@@ -6300,7 +6324,7 @@ var PAGES = function () { return [
   ['line', 'Each rival can be the computer, or share one device.']] },
  { id: 'salt', on: any('salt'), title: 'Box: Salt', blocks: [
   ['row', good('salt'), 'Salt', 'Stands for any other good, at any time in your turn. Never bought or sold.'],
-  ['row', rIcon('house'), 'Salt cities', 'One for every city letter. A house costs 1 tools, 1 wine and 5 coins, times the houses there after yours.'],
+  ['row', rIcon('house'), 'Salt cities', 'One for every city letter. A house costs 1 tool, 1 wine and 5 coins, times the houses there after yours.'],
   ['row', god('eagle'), 'Points', 'Salt cities count for Eagle and Sickle, not for Wing. Every Maker card counts them as its own good.'],
   ['line', 'At the end each salt counts 7 coins for Hearth, as it could become cloth.']] },
  { id: 'forum', on: any('forum'), title: 'Box: Forum tiles', blocks: [
@@ -6406,6 +6430,16 @@ var PAGES = function () { return [
   ['note', 'Icons by Delapouite, Lorc and Sbed from game-icons.net, CC BY 3.0. Fonts: Cinzel and Alegreya Sans, SIL Open Font License.']] }]; };
 GXR.init({ key: 'via-tessera', title: 'How to play', pages: PAGES,
   colors: { paper: '#f7f0e1', ink: '#2a1c12', soft: '#594332', line: '#ddceae', head: '#4a3020', headInk: '#fff8ec', go: '#f0c04e', goInk: '#2a1c12', tile: '#ebdfc8' } });
+})();
+
+</script>
+<script>
+/* ?look=3d: the map in relief (trial, off by default). This little piece is all that every player loads: it fetches models/map3d.js
+   (three + relief3d.js + map3d.js, joined by build.py) only when the address asks for it. No WebGL, or the file does not come: today's map stays. */
+(function () { 'use strict';
+  if (new URLSearchParams(location.search).get('look') !== '3d') return;
+  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
+  var s = document.createElement('script'); s.src = 'models/map3d.js?v=660567bd'; s.async = true; document.head.appendChild(s);
 })();
 
 </script>

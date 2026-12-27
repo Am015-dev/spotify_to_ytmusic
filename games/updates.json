@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-27",
+  "game": "via-tessera",
+  "title": "Promises that hold",
+  "items": [
+   "The rival in the solo game now uses the printed die and cards",
+   "Its levels are Standard, Veteran and Expert; our own levels are out",
+   "Partners get the printed team cards",
+   "A salt token now takes the place of the printed goods: grain, tools, wine and brick",
+   "The other side of the card display for partners is in, with a switch of its own",
+   "On a big screen the market cards no longer cover each other",
+   "Produce tells you exactly which goods you will get.",
+   "After the last lesson you go straight to a real game."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "cauldron-fair",
   "title": "All fortune cards are in",
   "items": [
@@ -456,20 +472,6 @@
    "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
    "The plans of all 25 adventures match the printed book",
    "The boxes page says which two extra adventures are not public"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "via-tessera",
-  "title": "Salt as printed, market cards in full",
-  "items": [
-   "The rival in the solo game now uses the printed die and cards",
-   "Its levels are Standard, Veteran and Expert; our own levels are out",
-   "Partners get the printed team cards",
-   "A salt token now takes the place of the printed goods: grain, tools, wine and brick",
-   "The other side of the card display for partners is in, with a switch of its own",
-   "On a big screen the market cards no longer cover each other"
   ],
   "check": ""
  },
