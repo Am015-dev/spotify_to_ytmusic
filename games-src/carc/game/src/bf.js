@@ -47,10 +47,8 @@ const XPBOX=[
   {k:'be',pic:'chip',n:'Wagers',t:'10 tiles. Bet on the size of a road or town.',l:'Wagers'},
   {k:'hf',pic:'half',n:'Half tiles',t:'Three triangles each. Lay one instead of drawing.',l:'Half tiles'},
   {k:'gh',pic:'ghost',n:'Fog and ghosts',t:'60 tiles and a start of its own. Fog sends ghosts to followers; guards fear nothing.',l:'Fog and ghosts'},
-  {k:'mp',pic:'sheet',n:'Country map',t:'A sheet of 157 squares with seven printed towns and links over the border.',l:'Country map'},
-  {k:'mb',pic:'sheet',n:'Second country map',t:'A sheet of 138 squares: two lands, ten printed towns and two ferry lines.',l:'Second country map'},
-  {k:'mc',pic:'sheet',n:'Third country map',t:'A sheet of 156 squares with eight printed towns and 18 links over the border.',l:'Third country map'},
-  {k:'mk',pic:'mapchip',n:'Map markers',t:'30 markers for a country map. Points at once, then a stronger follower, an extra turn or wine to sell.',l:'Map markers'},
+  {k:'mp',pic:'sheet',n:'Country map',t:'Ten sheets to choose from: squares, printed towns and links over the border.',l:'Country map'},
+  {k:'mk',pic:'mapchip',n:'Map markers',t:'30 markers for a country map. Points at once, and a rule of its own on each map.',l:'Map markers'},
   {k:'wf',pic:'wheel',n:'Wheel of luck',t:'A big wheel starts the map. 19 tiles make the hog walk.',l:'Wheel'},
   {k:'cp',pic:'overseer',n:'The walled capital',t:'A city of 12 tiles starts the map. Helpers wait inside.',l:'Capital'},
   {k:'fm',pic:'market',n:'The market city',t:'A city of 8 tiles starts the map. Its roads lead to four trades.',l:'Market city'},
@@ -58,7 +56,7 @@ const XPBOX=[
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster',ph:'shadow',grd:'guard'};
 AIDELAY=Math.max(AIDELAY,950);   // rival steps are shown one at a time with a caption; tap the board to speed up
 Object.assign(UI,{rot:0,deg:0,turn:-1,stepKey:'',user:false,hint:null,aiT:0,tl:{},mp:{},fxSeen:0,view:{s:.4,x:0,y:0},camp:null,first:false,moved:false,
-  legal:[],rots:[],figs:[],ov:[],setup:{people:1,rivals:1,lv:'easy',river:true,ic:true,tb:true,abb:true},tween:0,overT:0,lastKey:null,humanTurns:0});
+  legal:[],rots:[],figs:[],ov:[],setup:{people:1,rivals:1,lv:'easy',river:true,ic:true,tb:true,abb:true,map:1},tween:0,overT:0,lastKey:null,humanTurns:0});
 try{UI.first=localStorage.getItem('rv_seen')!=='1';UI.speed=localStorage.getItem('rv_fast')==='1'?3:1}catch(e){}
 const human=()=>G&&G.pl.some(p=>p.human);
 // Addendum 7: PLAY is clean; HINTS (top-bar toggle, off by default) turns on previews, badges, ratings and the bulb; the coached game always teaches
@@ -81,6 +79,7 @@ function scoreCap(d,final){const F=G.fd[d.r];const ty=F?FEATW[F.ty]:'feature',n=
   const ws=d.win&&d.win.length?d.win:[d.by||0],nm=ws.length>2?ws.length+' players':ws.length===2?(ws.some(i=>P(i).human)?'You both':'Both'):who(ws[0]);   // a shared score stays short
   if(d.extra==='sprite')return `${nm} +${d.pts}: the sprite`;
   if(d.extra==='wine')return `${nm} +${d.pts}: a wine`;
+  {const x={mkisle:'the island',cart:'the cart square',treat:'a treat',flip:'the hidden tile',sight:'the road'}[d.extra];if(x)return `${nm} ${d.pts<0?'−'+-d.pts:'+'+d.pts}: ${x}`}
   if(d.extra==='mk')return `${nm} +${d.pts}: a marker`;
   if(d.extra==='rob')return `${nm} +${d.pts}: the robber`;
   if(d.extra==='fruit'||d.extra==='sell')return `${nm} +${d.pts}: fruit`;
@@ -444,7 +443,7 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else if(me&&G.step==='fig'&&UI.figK==='pyr')t='Tap a full stack to score it.';
     else if(me&&G.step==='cap'){tn='The tower';t='Tap a follower to take, or nobody.'}
     else if(me&&G.step==='fig'&&figMoves(G.cur.p).some(m=>m.act==='gate'&&m.k===UI.figK))t='Add it here, or anywhere through the gate.';
-    else if(me)t=!UI.figs.length?'Call your abbot home, or Skip.':UI.figK==='abb'?'Add your abbot, or Skip.':`Add a ${FIGN[UI.figK]||'follower'}, or Skip.`;
+    else if(me)t=!UI.figs.length?'Call your abbot home, or Skip.':UI.figK==='abb'?'Add your abbot, or Skip.':`Add a ${FIGN[UI.figK]||'follower'}, or Skip${canTrade()?' to trade markers':''}.`;
     else t=c||shortName(p.i)+' is choosing.'}
   say(t,tn,'')}
 // ---------- turn bookkeeping ----------
@@ -560,14 +559,14 @@ function showResult(){if(G.co){coResult();return}const win=G.over.win,me=G.pl.fi
 // ---------- start screen, menu, rules ----------
 function savedGame(){try{const g=JSON.parse(localStorage.getItem(SAVE));return g&&g.v===1&&!g.over?g:null}catch(e){return null}}
 // the extras: every offered box is on from the first visit; a box not offered yet (h) stays off. The abbot belongs to today's base box.
-const XTRA=Object.fromEntries([['river','River'],['ic','Taverns'],['tb','Merchants'],...XPBOX.filter(q=>!q.r).map(q=>[q.k,q.l])]),XNOTYET=['ms'],XSTART=['sc','wr','cp','wf','fm','gh','mp','mb','mc'],XDONE=Object.keys(XTRA).filter(k=>k!=='mk'&&!XNOTYET.includes(k)&&!XSTART.includes(k)&&!XPBOX.some(q=>q.k===k&&q.h));   // XNOTYET: coverage.json still has open rows
+const XTRA=Object.fromEntries([['river','River'],['ic','Taverns'],['tb','Merchants'],...XPBOX.filter(q=>!q.r).map(q=>[q.k,q.l])]),XNOTYET=['ms'],XSTART=['sc','wr','cp','wf','fm','gh','mp'],XDONE=Object.keys(XTRA).filter(k=>k!=='mk'&&!XNOTYET.includes(k)&&!XSTART.includes(k)&&!XPBOX.some(q=>q.k===k&&q.h));   // XNOTYET: coverage.json still has open rows
 // boxes with a start of their own (XSTART) forbid the rivers and each other: the rivers are on by default; switching one on switches the others off
-function startPick(o,k){if(o[k]&&XTRA[k])o.co=0;if(k==='mk'&&o.mk&&!o.mp&&!o.mb&&!o.mc){o.mp=true;startPick(o,'mp')}
+function startPick(o,k){if(o[k]&&XTRA[k])o.co=0;if(k==='mk'&&o.mk&&!o.mp){o.mp=true;startPick(o,'mp')}
   if(o[k]&&XSTART.includes(k))for(const q of ['river','r2','r3',...XSTART])if(q!==k)o[q]=false;if(k==='river'&&!o.river)o.r3=false;if(k==='r3'&&o.r3)o.river=true;if(o[k]&&(k==='river'||k==='r2'||k==='r3'))for(const q of XSTART)o[q]=false}
 const xOn=o=>Object.keys(XTRA).filter(k=>o[k]);
-const xLine=o=>{if(o.co)return `Together against the fog, level ${o.co}`;const n=xOn(o).length;return n?`With ${n} extra${n>1?'s':''}`+(n>8?'. Tap one below to switch it off.':': '+xOn(o).map(k=>XTRA[k]).join(', ')):'Base box only'};
+const xLine=o=>{if(o.co)return `Together against the fog, level ${o.co}`;const n=xOn(o).length;return n?`With ${n} extra${n>1?'s':''}`+(n>8?'. Tap one below to switch it off.':': '+xOn(o).map(k=>k==='mp'?'the map '+MAPS[o.map-1].nm:XTRA[k]).join(', ')):'Base box only'};
 function setExtras(all){const o=UI.setup;o.co=0;for(const k in XTRA)o[k]=all&&XDONE.includes(k);setupSave()}
-function setupClamp(){const o=UI.setup,co=o.co,cap=o.ic&&!co?6:5;if(o.r3)o.river=true;if(o.river||o.r2)startPick(o,o.river?'river':'r2');else{const k=XSTART.find(q=>o[q]);if(k)startPick(o,k)}if(!o.mp&&!o.mb&&!o.mc)o.mk=false;o.co=co;o.people=Math.max(1,Math.min(cap,o.people));o.rivals=Math.max(o.people>1||o.co?0:1,Math.min(cap-o.people,o.rivals))}
+function setupClamp(){const o=UI.setup;if(!MAPS[o.map-1])o.map=1;const co=o.co,cap=o.ic&&!co?6:5;if(o.r3)o.river=true;if(o.river||o.r2)startPick(o,o.river?'river':'r2');else{const k=XSTART.find(q=>o[q]);if(k)startPick(o,k)}if(!o.mp)o.mk=false;o.co=co;o.people=Math.max(1,Math.min(cap,o.people));o.rivals=Math.max(o.people>1||o.co?0:1,Math.min(cap-o.people,o.rivals))}
 function showStart(){setupClamp();closeMenu();UI.endShown=false;const o=UI.setup,sv=savedGame();
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const tg=(k,t)=>`<button class="opt" data-t="${k}" aria-pressed="${!!o[k]}">${t}</button>`;
@@ -604,7 +603,7 @@ function showGoal(){const o=$('#goal');if(o)o.remove();return;if(UI.coach||UI.tu
   d.innerHTML='<h2>How you win</h2><p class="gwin">Have the most points when the last tile is laid.</p><ul><li>Put a follower on a road, town or priory.</li><li>Finish it, and you score. Towns pay double.</li><li>Farmers in fields score at the very end.</li></ul><button type="button" id="goalok">Got it, start</button>';
   $('#app').appendChild(d);$('#goalok').addEventListener('click',()=>d.remove())}
 function setupOpts(){setupClamp();   // co: together against the fog, its own tiles only
-  const s=UI.setup,np=s.people+s.rivals,seats=[];for(let i=0;i<np;i++)seats.push(i<s.people?'human':'ai');return {np,seats,lv:seats.map(()=>s.co?'hard':s.lv),draw:true,ex:s.co?{co:s.co}:Object.assign({river:s.river,ic:s.ic,tb:s.tb,abb:s.abb},Object.fromEntries(XPBOX.filter(q=>!q.r).map(q=>[q.k,!!s[q.k]]))),...(XPBOX.some(q=>q.r&&s[q.k])?{rules:Object.fromEntries(XPBOX.filter(q=>q.r&&s[q.k]).map(q=>[q.k,true]))}:{})}}
+  const s=UI.setup,np=s.people+s.rivals,seats=[];for(let i=0;i<np;i++)seats.push(i<s.people?'human':'ai');return {np,seats,lv:seats.map(()=>s.co?'hard':s.lv),draw:true,ex:s.co?{co:s.co}:Object.assign({river:s.river,ic:s.ic,tb:s.tb,abb:s.abb},Object.fromEntries(XPBOX.filter(q=>!q.r).map(q=>[q.k,!!s[q.k]])),s.mp?{map:s.map}:{}),...(XPBOX.some(q=>q.r&&s[q.k])?{rules:Object.fromEntries(XPBOX.filter(q=>q.r&&s[q.k]).map(q=>[q.k,true]))}:{})}}
 function resetUI(){stopShow();UI.mv=null;{const pi=$('#pinfo');if(pi)pi.remove()}UI.recap="";UI.rv=null;UI.rvLine="";UI.capQ=[];UI.cap=null;UI.capCur=0;clearTimeout(UI.capT);UI.fx.length=0;UI.fxSeen=0;UI.turn=-1;UI.stepKey='';UI.endShown=false;UI.handKey=null;UI.aiT&&clearTimeout(UI.aiT);UI.aiT=0;for(const k in UI.tl)UI.tl[k].remove();UI.tl={};for(const k in UI.mp)UI.mp[k].remove();UI.mp={};$('#ov').innerHTML='';UI.seenInit=false;UI.legal=[];UI.hint=null;UI.hintFig=null;closeMenu()}
 function loadSaved(){const g=savedGame();if(!g)return;resetUI();G=fixSave(g);UI.camp=null;UI.fxSeen=0;UI.fx.length=0;$('#modal').innerHTML='';UI.lastOpts=setupOpts();render();refit(false);if(G.step!=='place'&&G.step!=='fig'){UI.stepKey='';render()}schedAI()}
 // ---------- gestures: drag to move, pinch / wheel to zoom, tap during a computer turn to speed it up ----------
@@ -647,5 +646,5 @@ function boot(){UI.reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion
   showStart()}
 for(const q of XPBOX)UI.setup[q.k]=XDONE.includes(q.k);
 // new key, so everybody starts with the extras on once; an old memory keeps everything but the extras
-try{let sv=JSON.parse(localStorage.getItem('rv_setup2')||'null'),skip=[];if(!sv){sv=JSON.parse(localStorage.getItem('rv_setup')||'null');skip=Object.keys(XTRA).concat('abb')}if(sv&&typeof sv==='object')for(const k in UI.setup)if(!skip.includes(k)&&k in sv&&typeof sv[k]===typeof UI.setup[k])UI.setup[k]=sv[k]}catch(e){}
+try{let sv=JSON.parse(localStorage.getItem('rv_setup2')||'null'),skip=[];if(!sv){sv=JSON.parse(localStorage.getItem('rv_setup')||'null');skip=Object.keys(XTRA).concat('abb')}if(sv&&typeof sv==='object')for(const k in UI.setup)if(!skip.includes(k)&&k in sv&&typeof sv[k]===typeof UI.setup[k])UI.setup[k]=sv[k];if(sv&&!skip.length&&(sv.mb||sv.mc)){UI.setup.mp=true;UI.setup.map=sv.mc?3:2}}catch(e){}
 boot();

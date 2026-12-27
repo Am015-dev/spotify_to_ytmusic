@@ -280,24 +280,32 @@ const PAGES=[
   ['line','Each ghost costs 2 points when its follower scores, and 1 at the end of the game. Nobody falls below 0.'],
   ['line','A follower on a graveyard comes home when eight tiles surround it and brings one more guard.'],
   ['line','An old castle, once surrounded, pays 2 for each of the nine tiles with fog. At the end of the game it pays 1, and 1 for each foggy tile round it.']]},
- {id:'sheet',title:'The country map',blocks:[
-  ['line','Tiles lie only on the squares of the sheet. The start tile and two tiles from the bag lie on the three villages with a red edge. Everybody has nine followers.'],
+ {id:'sheet',title:'The country maps',blocks:[
+  ['line','Choose one of ten sheets on the Extras page. Tiles lie only on its squares. The start tile and one or two tiles from the bag lie on villages with a red edge. Everybody has nine followers.'],
   ['line','A tile touches a laid tile as always. A printed town counts as laid once a tile touches it: then everybody may build on beside it.'],
   ['line','Where a road or a town is printed over the border, your tile must match it. It counts as one more tile.'],
-  ['line','Where nothing is printed, any side fits. A road or town that reaches the border is finished there.'],
+  ['line','Where nothing is printed, any side fits. A road or town that reaches the border, waves or a sight is finished there.'],
   ['line','Each banner pays 2, on roads too, and 1 at the end of the game.'],
-  ['line','A priory at the border needs only the squares there are, and pays 1 for each.']]},
- {id:'sheet2',title:'The second country map',blocks:[
-  ['line','It follows the rules of the first sheet: tiles only on squares, printed towns, links over the border, banners that pay 2.'],
-  ['line','A ferry line joins two squares over the sea. Once a road reaches one end, everybody may go on at the other.'],
-  ['line','The line counts as one more tile of the road, and its two banners pay.']]},
- {id:'chips',title:'Map markers',blocks:[
+  ['line','A priory at the border needs only the squares there are, and pays 1 for each.'],
+  ['line','A ferry line joins two squares over the sea. Once a road reaches one end, everybody may go on at the other. The line counts as one more tile of the road, and its banners pay.']]},
+ {id:'chips',title:'Map markers, maps 1 to 3',blocks:[
   ['line','Lay a tile on a marker: take it and score its 1 or 2 points at once.'],
-  ['line','First sheet: 4 points of markers make one of your followers on the map count as two until he comes home. Once in a turn, after the follower.'],
-  ['line','Third sheet: 2 points of one colour are a wine. Sell one a turn: 9 for the colour of the village your tile covers, or 5 for any colour when your tile meets a road or town printed over the border.'],
-  ['line','Second sheet: once a round, after your turn, you may send a follower to the isle and take one more turn.'],
+  ['line','Seven Towns (and High Island): 4 points of markers make one of your followers on the map count as two until he comes home. Once in a turn, after the follower.'],
+  ['line','Wine Country: 2 points of one colour are a wine. Sell one a turn: 9 for the colour of the village your tile covers, or 5 for any colour when your tile meets a road or town printed over the border.'],
+  ['line','Two Lands: once a round, after your turn, you may send a follower to the isle and take one more turn.'],
   ['line','Three markers of one value, or of three colours, are spent at once: all your followers on the isle come back.'],
   ['line','Markers left at the end pay nothing.']]},
+ {id:'chips2',title:'Map markers, maps 4 to 10',blocks:[
+  ['line','Low Coast: before you draw, pay a marker of an island\u2019s colour and take the open tile of one of its two stacks instead. The game ends with the bag.'],
+  ['line','Sunny Cape: a marker you take goes out again, face up, on a free square in the rows of its colour. Whoever covers it scores double, and it is gone. A square with banners pays 2 for each at once.'],
+  ['line','Eastern Plains and Western Range: a marker lets you look at one hidden tile on a square of its colour. Then it is out of the game.'],
+  ['line','A tile laid beside a hidden tile turns it over. If it fits there, it is laid: 2 points. If not, it is out of the game: 2 points lost. Your follower goes only on the tile you laid first.'],
+  ['line','Northern Fjords: a tile beside a printed town takes the two markers there. A finished road pays 1 more for each tile and each marker colour you spend.'],
+  ['line','A road that reaches a sight has the colour of that sight for free. At the end of the game nothing of this counts.'],
+  ['line','Ox-Cart Steppe: a tile beside a cart square draws 2 secret markers if a road leads to it, else 1.'],
+  ['line','In a turn without a follower you may trade: put 1 to 4 markers on matching spaces of one cart square for 1, 3, 6 or 10 points.'],
+  ['line','Build on a cart square and score the numbers of the markers lying there.'],
+  ['line','High Island plays the rule of Seven Towns. Its island squares with banners pay 2 for each banner at once.']]},
  {id:'together',title:'Together against the fog',blocks:[
   ['line','You all win or lose together. Reach the points of the level before the tiles or the ghosts run out.'],
   ['line','Lay a tile. As many ghosts come as it shows, one fewer when it continues a fog bank. When every foggy side of a bank meets fog, all its ghosts leave.'],
@@ -341,7 +349,7 @@ const PAGES=[
 window.RV_PAGES=PAGES.map(p=>({id:p.id,blocks:p.blocks}));   // the Boxes and cards page shows the same rule text
 // a page of an added box shows only when its box is in play (on the start screen: when it is switched on)
 const PAGE_ON={river:'river r2 r3',taverns:'ic',merchants:'tb',crown:'kr',wyrm:'wy',lady:'wy',towers:'tw',prisoners:'tw',abbey:'ab',cart:'ab',granary:'ab',bridge:'sp',keep:'sp',bazaar:'sp',shepherd:'hi',hills:'hi',circus:'ci',acrobats:'ci',showmaster:'ci',
-  small1:'sg sk sh fe',small2:'cs c2 ph lb',small3:'go fl',small4:'mg wr',small5:'rb',small6:'sc',small7:'fr',small8:'ms',small9:'tr',small10:'ri',small11:'si',small12:'tu',small13:'lo',small14:'mo m2',small15:'gi',small16:'pl',wheel:'wf',fair:'sl',festival:'da',wagers:'be',capital:'cp',market:'fm',half:'hf',fog:'gh',sheet:'mp mb mc',sheet2:'mb',chips:'mk',together:'co',together2:'co'};
+  small1:'sg sk sh fe',small2:'cs c2 ph lb',small3:'go fl',small4:'mg wr',small5:'rb',small6:'sc',small7:'fr',small8:'ms',small9:'tr',small10:'ri',small11:'si',small12:'tu',small13:'lo',small14:'mo m2',small15:'gi',small16:'pl',wheel:'wf',fair:'sl',festival:'da',wagers:'be',capital:'cp',market:'fm',half:'hf',fog:'gh',sheet:'mp',chips:'mk',chips2:'mk',together:'co',together2:'co'};
 // pages that share several small boxes: [switches, name, number of blocks]; only the parts in play are shown
 const PAGE_PARTS={small1:[['sg sk','sieges',2],['sh','shrines',2],['fe','festival',1]],small2:[['cs c2','field signs',1],['c2','',1],['ph','shadow helper',1],['lb','little buildings',1]],small4:[['mg','mage and witch',2],['wr','wind roses',3]],small3:[['go','gold',3],['fl','gliders',2]]};
 for(const p of PAGES){const ks=PAGE_ON[p.id],parts=PAGE_PARTS[p.id],all=p.blocks;if(ks)p.on=()=>{const e=G&&G.ex&&!G.over&&G.order.length?G.ex:UI.setup||{},has=q=>q.split(' ').some(k=>e[k]);

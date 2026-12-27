@@ -422,7 +422,7 @@ Pieces: Land tiles: 10; Toll tokens: 6.
 - [adds, LIST, not public] Road: a toll token goes on, or moves to, a crossing instead of a follower; it multiplies by 1 or 2 and turns over after each use. What it counts are small pictures beside the road and travellers on the new tiles; neither the pictures nor the full text are public, so it is not built
 
 ## x45: Country maps (2019)
-Pieces: Map sheets (sold singly, ten found): three are in (switches mp, mb, mc); Map markers: 30 (switch mk). Test map-test.js, facts content/x45.json.
+Pieces: Map sheets (sold singly, ten found): all ten are in (switch mp, picker ex.map 1 to 10); Map markers: 30 (switch mk). Test map-test.js, facts content/x45.json.
 
 - [replaces, BOOK] Map is open: Tiles only on printed squares; the start tile and two random tiles on the three start villages; not with the rivers or another box with a start of its own
 - [replaces, BOOK] 7 followers: 9 per player
@@ -430,7 +430,8 @@ Pieces: Map sheets (sold singly, ten found): three are in (switches mp, mb, mc);
 - [exception, BOOK] A banner pays 2 on roads too, 1 at the end. A priory at the border needs and pays only the squares there are
 - [adds, BOOK] Ferry line (second sheet): joins two squares over the sea, one tile of the road, its banners pay
 - [adds, BOOK] Markers: 1 or 2 points at once. First sheet: 4 points make a follower count as two. Second: a follower on the isle for one more turn a round, three of one value or of three colours bring all back. Third: 2 of one colour are a wine, one sold a turn, 9 in its village, 5 at a border link
-- Not built: the optional village rules, seven more sheets
+- [adds, BOOK] Markers, sheets four to ten: content/x45.json has each rule. Four: open tiles on islands for a marker. Five: a marker goes out again and pays double. Six and seven: hidden tiles, 2 points or 2 lost. Eight: colours and sights for finished roads. Nine: as the first. Ten: secret markers traded on cart squares
+- Not built: the optional village rules, sheets six and seven as one big map
 
 ## x46: Peasant risings (2020)
 Pieces: Land tiles: 12; of these: town sign: 5; of these: road sign: 4; of these: monastery sign: 3.

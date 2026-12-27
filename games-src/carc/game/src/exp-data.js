@@ -426,7 +426,7 @@ const MPT=[
 {"id":"MP_r","set":"mp","n":"Road over the border","c":0,"e":["R","X","X","X"],"C":[],"R":[{"e":[0],"p":1}],"V":[],"F":[],"stub":1},
 {"id":"MP_s","set":"mp","n":"Road over the border, two banners","c":0,"e":["R","X","X","X"],"C":[],"R":[{"e":[0],"p":2}],"V":[],"F":[],"stub":1},
 {"id":"MP_t","set":"mp","n":"Town over the border","c":0,"e":["C","X","X","X"],"C":[{"e":[0],"p":1}],"R":[],"V":[],"F":[],"stub":1},
-// the second sheet (switch mb)
+// the second sheet
 {"id":"MP_h","set":"mp","n":"Printed double town, west half","c":0,"e":["F","C","C","F"],"C":[{"e":[1,2],"p":2}],"R":[],"V":[],"F":[{"h":[0,1,6,7],"ac":[0]}],"mpc":1},
 {"id":"MP_i","set":"mp","n":"Printed double town, east half","c":0,"e":["C","F","F","C"],"C":[{"e":[0,3]}],"R":[],"V":[],"F":[{"h":[2,3,4,5],"ac":[0]}],"mpc":1},
 {"id":"MP_j","set":"mp","n":"Printed town, three sides","c":0,"e":["C","F","C","C"],"C":[{"e":[0,2,3],"p":2}],"R":[],"V":[],"F":[{"h":[2,3],"ac":[0]}],"mpc":1},
@@ -434,7 +434,7 @@ const MPT=[
 // fy: one end of a ferry line. The two ends are one road; the line counts as one tile, so only the end fy 1 is counted (see ferryLine)
 {"id":"MP_v","set":"mp","n":"Ferry line, two banners","c":0,"e":["R","X","X","X"],"C":[],"R":[{"e":[0],"p":2}],"V":[],"F":[],"stub":1,"fy":1},
 {"id":"MP_w","set":"mp","n":"Ferry line, far end","c":0,"e":["R","X","X","X"],"C":[],"R":[{"e":[0]}],"V":[],"F":[],"stub":1,"fy":2},
-// the third sheet (switch mc)
+// the third sheet
 {"id":"MP_l","set":"mp","n":"Printed double town, north half with four banners","c":0,"e":["C","C","C","C"],"C":[{"e":[0,1,2,3],"p":4}],"R":[],"V":[],"F":[],"mpc":1},
 {"id":"MP_m","set":"mp","n":"Printed double town, south half","c":0,"e":["C","C","F","F"],"C":[{"e":[0,1]}],"R":[],"V":[],"F":[{"h":[4,5,6,7],"ac":[0]}],"mpc":1},
 {"id":"MP_n","set":"mp","n":"Printed town, three sides","c":0,"e":["C","C","F","C"],"C":[{"e":[0,1,3],"p":2}],"R":[],"V":[],"F":[{"h":[4,5],"ac":[0]}],"mpc":1},
@@ -454,6 +454,59 @@ const MAPC={grid:[".....oC.....","....oooo....",".o.toooooo..",".ooooCotoooo","o
   town:[["MP_c",6,0],["MP_l",5,3],["MP_m",5,4],["MP_a",1,7],["MP_c",8,10],["MP_g",4,14],["MP_n",9,14],["MP_o",6,15]],
   link:[["MP_r",5,-1,2],["MP_s",1,1,2],["MP_r",9,1,2],["MP_r",12,3,3],["MP_r",-1,4,1],["MP_t",-1,5,1],["MP_t",12,5,3],["MP_r",-1,6,1],["MP_r",12,7,3],["MP_r",0,9,1],["MP_t",12,9,3],["MP_r",0,11,1],["MP_t",12,12,3],["MP_t",0,14,1],["MP_s",11,15,0],["MP_t",2,16,0],["MP_r",3,16,0],["MP_r",7,16,3]],
   wine:{"3,2":1,"7,3":1,"9,4":2,"11,4":0,"1,5":2,"3,5":0,"5,6":1,"9,7":0,"3,8":0,"7,9":2,"4,10":1,"2,11":2,"9,11":0,"7,14":2,"11,14":1}};
+// more printed pieces, one kind for each combination that a sheet needs; they stand behind all other tiles (saved games keep their numbers)
+const MPT2=[];
+function mpKind(id,o){if(!MPT2.some(d=>d.id===id))MPT2.push({id,set:'mp',c:0,V:[],F:[],C:[],R:[],...o});return id}
+// a printed town: its town sides (letters), its banners, and a side with a road out of the town
+function mpTown(sd,p,rd){const e=[...'NESW'].map(q=>sd.includes(q)?'C':q===rd?'R':'F'),F=[],st=2*e.indexOf('C');let cur=null;
+  for(let j=0;j<8;j++){const h=(st+j)%8,s=h>>1;if(e[s]==='C'){cur=null;continue}if(!cur||e[s]==='R'&&h%2)F.push(cur={h:[],ac:[0]});cur.h.push(h)}
+  return mpKind('MT_'+sd+p+(rd||''),{n:'Printed town, '+['','one side','two sides','three sides','four sides'][sd.length]+(rd?' and a road':''),e,C:[{e:[0,1,2,3].filter(i=>e[i]==='C'),...(p?{p}:{})}],R:rd?[{e:[e.indexOf('R')]}]:[],F,mpc:1})}
+const mpLink=(k,p)=>k+p==='r1'?'MP_r':k+p==='r2'?'MP_s':k+p==='t1'?'MP_t':mpKind('MT_'+k+p,{n:(k==='r'?'Road':'Town')+' over the border'+(p?`, ${p} banners`:', no banner'),e:[k==='r'?'R':'C','X','X','X'],[k==='r'?'R':'C']:[{e:[0],...(p?{p}:{})}],stub:1});
+// a ferry line has two ends (fy 1 with the banners, fy 2); where only one square lies between, it is one piece with two ends (fy 3)
+const mpFerry=p=>p===2?'MP_v':mpKind('MT_v'+p,{n:'Ferry line'+(p?', one banner':''),e:['R','X','X','X'],R:[{e:[0],...(p?{p}:{})}],stub:1,fy:1}),mpLine=()=>mpKind('MT_x',{n:'Short ferry line',e:['R','X','R','X'],R:[{e:[0,2]}],stub:1,fy:3});
+function mpMap(o,T,L,Y){const at=q=>{const [x,y]=q.slice(0,-1).split(',').map(Number),s='NESW'.indexOf(q.slice(-1));return [x+[0,1,0,-1][s],y+[-1,0,1,0][s],(s+2)%4]},ls=t=>t?t.split('|').map(q=>q.split(' ')):[];
+  o.town=ls(T).map(([a,q])=>{const m=a.match(/^([A-Z]+)(\d)(\w?)$/),[x,y]=q.split(',').map(Number);return [mpTown(m[1],+m[2],m[3]),x,y]});o.link=ls(L).map(([a,q])=>[mpLink(a[0],+a[1]),...at(q)]);o.ferry=[];
+  for(const [p,a,b] of ls(Y)){const A=at(a),B=at(b);if(A[0]===B[0]&&A[1]===B[1])o.link.push([mpLine(),...A]);else{o.link.push([mpFerry(+p),...A],['MP_w',...B]);o.ferry.push([A[0]+','+A[1],B[0]+','+B[1]])}}
+  return o}
+// sheets four to ten. T: printed towns (sides, banners, a road out of the town, square). L: links (r road or t town, banners, square and side). Y: ferry lines (banners, square and side twice)
+// ~ waves and H a sight carry no tile; k is a cart square. mk: the marker rule of the sheet (engine-exp3.js)
+// islands: isles is [colour, column, row of its two stacks]
+const MAPD=mpMap({"mk":"isles","nm":"Low Coast","isles":[[2,1.43,2.3,3.42],[1,1.14,5.38,6.47],[0,0.75,8.77,9.87]],grid:[".......ooooo",".......otoCo","....o..ooooo","....oo~ooooo","....ooo~oso.","....ot~ooooo","....ooCooooo","....oooootoo","....Cootooo.","...oCoooooo.","...ooooosoo.","..ooooooooo.","..oooCoooot.",".ooooooooooo","otoCooCootoo","oooooooooooo","oooooosooooo","......oooooC"]},
+  "SW2 10,1|ESW3 6,6|ES0 4,8|NES3 4,9|NE2 5,12|SW0 3,14|NEW2 6,14|NW2 11,17",
+  "r1 8,0N|r1 7,1W|r1 11,1E|r1 4,2N|r1 4,3W|t1 11,3E|t1 11,5E|r1 4,6W|r1 11,7E|r1 3,9W|r1 10,9E|r1 2,11W|t1 10,11E|r1 11,13E|r1 0,14W|t1 11,15E|t1 1,16S|r1 3,16S|r1 7,17S|t1 9,17S",
+  "2 7,2W 5,3N");
+// treats: isq the squares with banners; bands the rows of each colour
+const MAPE=mpMap({"mk":"treat","nm":"Sunny Cape","st":3,"isq":{"16,6":2,"17,6":2,"15,7":2},"bands":{"2":[0,3],"1":[4,7],"0":[8,11]},grid:[".toooooooCoo......",".oooosooooosoooooo",".ooooooooooooooooo",".CotooooooooCoooC.",".ooootooooooooo...",".toooooCCooooo....","oooooootoooooC..oo","Cooooooooooooo.o..","oosooooooooooo....",".oooootooooso.....",".otoCooooooo......","....oootoot......."]},
+  "ES2 9,0|NES2 1,3|NW2 12,3|NW2S 16,3|NE0 7,5|NEW3 8,5|NW2 13,6|NE2 0,7|NE2 4,10",
+  "r1 2,0N|t1 5,0N|r1 7,0N|t1 11,0N|r1 1,1W|t1 17,1N|r1 1,5W|r1 1,10W|t1 6,11S|r1 10,11S",
+  "1 13,7E 16,6W|1 13,8E 15,7S|0 16,3S 17,6N");
+// hidden tiles: out the outlined squares of each colour
+const MAPF=mpMap({"mk":"peek","nm":"Eastern Plains","out":{"0,0":0,"3,2":0,"7,3":0,"2,7":0,"11,6":0,"6,1":1,"13,1":1,"6,5":1,"0,8":1,"2,10":1,"0,3":2,"4,4":2,"9,5":2,"4,8":2,"13,8":2},grid:["ooooo............","oCooo.oo.....oooo","ooooo.oot.ootoooC","ootooCooooosooCoo","ooooooooCotoooC..","oootooooooooCoo..","otooooootooooo...","oooootooooCoto...","ooooooototoooo...","ooototooooso.....","oooooootooo......","CootoooooCo......"]},
+  "NES2 1,1|NW2 16,2|SW2 5,3|NE2 14,3|NSW2 8,4|SW2 14,4|NW2 12,5|NW2 10,7|NE2 0,11|NEW2 9,11",
+  "r1 1,0N|t1 3,0N|r2 4,1E|r2 7,1N|t1 14,1N|t1 11,2N|r2 13,7E|t1 2,11S|r1 5,11S|t1 7,11S",
+  "");
+// hidden tiles
+const MAPG=mpMap({"mk":"peek","nm":"Western Range","out":{"11,1":0,"7,3":0,"16,3":0,"15,7":0,"9,9":0,"8,0":1,"4,1":1,"14,1":1,"1,4":1,"14,11":1,"4,4":2,"10,3":2,"14,5":2,"8,7":2,"13,9":2},grid:["Cootooooooooooooo","ooooooototooooooo","tosootoooooootooo","oootooooooooooooo","oooooooootooooooo","oooootoCooooCoooo","Coosootoootoooooo",".otooCooooooooooo",".ooooooooootootoo","...CoooCooooooooC",".......ooootooooo","............ooooC"]},
+  "ES2 0,0|EW2 7,5|NEW2 12,5|NE2 0,6|NES2 5,7|NE2 3,9|NE2W 7,9|NW2 16,9|EW2N 16,11",
+  "r1 2,0N|t1 4,0N|r2 7,0N|t2 9,0N|r2 12,0N|t2 14,0N|r1 0,2W|t1 0,4W|r2 1,8W|t1 5,9S|t1 8,10S|r1 10,10S|t1 13,11S",
+  "");
+// sights: sight the colour of each H square, sea the ferry to a sight, cities where two markers lie
+const MAPH=mpMap({"mk":"norse","nm":"Northern Fjords","sight":{"6,1":0,"6,7":0,"3,11":0,"3,2":1,"11,3":1,"11,13":1,"1,15":1,"6,4":2,"10,6":2,"6,15":2},"sea":{"7,14":2},"cities":["9,4","9,8","4,9","7,9","6,14","3,17","12,0","-1,1","0,2","3,4","2,6","12,11","-1,12","2,14","9,14"],grid:["oooo....oooo","ooooo~Hoosoo",".ooH~ooooooo",".oo~oooooooH","....ooHooCoo","....oooooooo","oo~oooooooHo",".o~oooHooooo","...ooooo~Coo","..ooCooC~ooo","ooooooo.oooo","oooHoo~oosoo","oooooo~ooooo","oooosooooooH","oo~oooC.....",".HooooH.....",".ooooo......",".ooC........"]},
+  "EW0 9,4|NES0 9,8|NW0 4,9|NW0 7,9|NW1 6,14|NW1 3,17",
+  "t0 11,0E|r0 0,1W|t1 1,2W|t0 4,4W|t1 1,6E|t0 11,11E|t0 0,12W|t1 2,13S|t1 9,13S|r0 7,13S",
+  "0 3,0E 8,0W|0 1,3S 0,6N|0 1,7S 2,9N|0 6,10E 8,10W|0 0,14S 1,16W");
+// the marker rule of the first sheet
+const MAPI=mpMap({"mk":"up","nm":"High Island","isq":{"2,0":2,"2,1":2,"4,0":1,"10,15":2},grid:["..o.o..oooto","..o...oCoCoo","o....ooooooC","....oCoooooo","o..otooooooo","o.ooCooosoo.","..otootoooC.",".oooooooooo.",".otooooooot.",".ootooooooo.",".ooooosooo..",".oCooooooo..","..oooooot...","...otooo....","...Coooo....","......to..o.","......oo...."]},
+  "ES1 7,1|NSW2 9,1|SW1 11,2|ES1 5,3|ESW2 4,5|SW1 10,6|NS2 2,11|NE2 3,14",
+  "r1 11,1E|r1 0,2N|t1 11,4E|r1 2,5W|r1 10,9E|r1 1,11W|t1 9,11E|r2 7,16S",
+  "0 2,0E 4,0W|1 4,0E 10,0N|0 0,2S 0,4N|0 0,5S 1,9W|0 7,14E 10,15N");
+// carts: the four spaces of each cart square, colour and value
+const MAPJ=mpMap({"mk":"cart","nm":"Ox-Cart Steppe","carts":{"3,1":"a1a1p2p1","10,1":"s1p1a2s1","6,4":"s1p1p2a2","9,4":"p1s2p2a2","13,4":"p1p1s2s1","16,4":"p1a1s2p1","1,6":"s1p1s2a1","4,6":"p1a1a2s2","9,7":"a1p1a2s2","14,7":"a1s1p2a1","12,8":"a1s1s2p2","12,10":"s1s1a2a1"},grid:[".ooo....oooo......",".ookoooootko......",".ootooooCoosto....",".ooosotoCoooooCo..","oCooookookootkooko","ooootooootooooooot","okookoCosooooCooCo","ooot..oookototkoo.",".......ootookoot..",".......oCotooo....","......ooo..ok.....","......oo...Cooo..."]},
+  "ES0 8,2|NEW3 8,3|SW2 14,3|NES2 1,4|SW2 6,6|NW2 13,6|SW2 16,6|NW2 8,9|NE2 11,11",
+  "r1 2,0N|t1 10,0N|r2 11,0E|r1 1,1W|t1 5,1N|r1 6,1N|t1 15,3N|r2 17,4N|t1 1,7S|r1 3,7S|r2 7,11S",
+  "2 14,8S 14,11N");
+Object.assign(MAPA,{nm:'Seven Towns',mk:'up'});Object.assign(MAPB,{nm:'Two Lands',mk:'isle',st:3});Object.assign(MAPC,{nm:'Wine Country',mk:'wine'});
+const MAPS=[MAPA,MAPB,MAPC,MAPD,MAPE,MAPF,MAPG,MAPH,MAPI,MAPJ];   // ex.map: 1 to 10
 // the 30 map markers (switch mk): of the ten of each colour six are worth 1 and four are worth 2
 const MKV=[1,1,1,1,1,1,2,2,2,2];
 // a tile lying face down (the game together against the fog, levels 5 and 6): it only counts round a graveyard

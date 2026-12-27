@@ -3982,26 +3982,67 @@
      "source": "photo"
     },
     {
-     "what": "Second map sheet (138 squares, 10 printed towns, 18 border links, 2 ferry lines), switch mb",
+     "what": "Second map sheet (138 squares, 10 printed towns, 18 border links, 2 ferry lines)",
      "published": 1,
      "ours": 1,
      "state": "in",
      "source": "photo"
     },
     {
-     "what": "Third map sheet (156 squares, 8 printed towns, 18 border links, 15 wine villages), switch mc",
+     "what": "Third map sheet (156 squares, 8 printed towns, 18 border links, 15 wine villages)",
      "published": 1,
      "ours": 1,
      "state": "in",
      "source": "photo"
     },
     {
-     "what": "Other map sheets (sold singly)",
-     "published": 7,
-     "ours": 0,
-     "state": "missing",
-     "source": "photo",
-     "note": "clean pictures are in the publisher's shop, not yet copied; marker rules of the five later ones not found"
+     "what": "Fourth map sheet (146 squares, 8 printed towns, 20 border links, 1 ferry line, 3 islands of tile stacks)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "photo"
+    },
+    {
+     "what": "Fifth map sheet (163 squares, 9 printed towns, 10 border links, 3 ferry lines, markers laid out again)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "photo"
+    },
+    {
+     "what": "Sixth map sheet (154 squares, 10 printed towns, 10 border links, 0 ferry lines, 15 outlined squares)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "photo"
+    },
+    {
+     "what": "Seventh map sheet (180 squares, 9 printed towns, 13 border links, 0 ferry lines, 15 outlined squares)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "photo"
+    },
+    {
+     "what": "Eighth map sheet (148 squares, 6 printed towns, 10 border links, 5 ferry lines, 10 sights)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "photo"
+    },
+    {
+     "what": "Ninth map sheet (129 squares, 8 printed towns, 8 border links, 5 ferry lines, marker rule of the first)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "photo"
+    },
+    {
+     "what": "Tenth map sheet (142 squares, 9 printed towns, 11 border links, 1 ferry line, 12 cart squares)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "photo"
     },
     {
      "what": "Map markers (six 1s and four 2s in each of three colours), switch mk",
@@ -4014,7 +4055,7 @@
    "rules": [
     {
      "rule": "Map is open",
-     "change": "Tiles only on printed squares; the start tile and two random tiles on the three start villages",
+     "change": "Tiles only on printed squares; the start tile and one or two random tiles on two or three start villages",
      "kind": "replaces",
      "state": "in",
      "test": "map-test.js",
@@ -4079,11 +4120,60 @@
     },
     {
      "rule": "Markers",
-     "change": "1 or 2 points at once; first sheet: 4 points make a follower count as two; second: the isle and one more turn; third: wine for 5 or 9",
+     "change": "1 or 2 points at once; first and ninth sheet: 4 points make a follower count as two; second: the isle and one more turn; third: wine for 5 or 9",
      "kind": "adds",
      "state": "in",
      "test": "map-test.js",
      "source": "BOOK"
+    },
+    {
+     "rule": "Markers, fourth sheet",
+     "change": "Pay a marker of an island colour for the open tile of one of its two stacks of five",
+     "kind": "adds",
+     "state": "in",
+     "test": "map-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Markers, fifth sheet",
+     "change": "A taken marker goes out again face up in the rows of its colour and pays double; banner squares pay 2 a banner",
+     "kind": "adds",
+     "state": "in",
+     "test": "map-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Markers, sixth and seventh sheet",
+     "change": "15 markers let you look at 15 hidden tiles; a hidden tile is turned over when a tile is laid beside it: 2 points if it fits, 2 lost if not",
+     "kind": "adds",
+     "state": "in",
+     "test": "map-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Markers, eighth sheet",
+     "change": "Two at each of 15 places; each colour spent on a finished road pays 1 more a tile, a sight gives its colour for free",
+     "kind": "adds",
+     "state": "in",
+     "test": "map-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Markers, tenth sheet",
+     "change": "Drawn beside cart squares, traded there for 1, 3, 6 or 10 in a turn without a follower, their numbers pay whoever builds there",
+     "kind": "adds",
+     "state": "in",
+     "test": "map-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sixth and seventh sheet as one map",
+     "change": "Both sheets side by side with 220 to 240 tiles",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "note": "each sheet is playable alone"
     }
    ]
   },

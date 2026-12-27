@@ -205,10 +205,22 @@ All 24 half tiles are in, compared side by side by half-test.js. The start hand 
 ## x50 (gh) 60/60
 All 60 tiles and the large start tile are in, compared by ghost-test.js. Corrected from the publisher's rule sheet: 2 points a ghost (not 1), 2 points a foggy tile for a surrounded castle (not 1), 2 guards each at the start (not 1). Fog sides of tiles 13, 29, 51, 55 and 60 measured again from the photo.
 
-## x45 country maps: three sheets (mp, mb, mc) and the 30 markers (mk)
+## x45 country maps: ten sheets (switch mp, the sheet is ex.map 1 to 10) and the 30 markers (mk)
 First 157 squares, 7 printed towns, 14 links; second 138, 10 towns, 18 links, 2 ferry lines; third 156, 8 towns, 18 links, 15 wine villages: all as printed, compared by map-test.js. The markers: 3 colours of 10, six 1s and four 2s each (photo of all six kinds, copies counted in the mod). Corrected: the third printed town of the second sheet has 2 banners (noted as 3), the sheet has 138 squares (noted as 136).
 Markers work as printed for each sheet: first, 4 points make a follower count as two; second, the isle and one more turn; third, wine for 5 or 9.
-Missing: seven more sheets. Clean pictures of all are in the publisher's shop; the marker rules of the islands and treats sheets are in the rule book, those of the five later sheets are not found.
+Sheets four to ten: read from the clean pictures in the publisher's shop, drawn back over the pictures square by square and compared by map-test.js; marker rules from the publisher's rule sheets.
+
+| our map | ours | printed |
+|---|---|---|
+| 4 Low Coast | 146 squares, 8 towns, 20 links, 1 ferry lines | the same |
+| 5 Sunny Cape | 163 squares, 9 towns, 10 links, 3 ferry lines | the same |
+| 6 Eastern Plains | 154 squares, 10 towns, 10 links, 0 ferry lines | the same |
+| 7 Western Range | 180 squares, 9 towns, 13 links, 0 ferry lines | the same |
+| 8 Northern Fjords | 148 squares, 6 towns, 10 links, 5 ferry lines | the same |
+| 9 High Island | 129 squares, 8 towns, 8 links, 5 ferry lines | the same |
+| 10 Ox-Cart Steppe | 142 squares, 9 towns, 11 links, 1 ferry lines | the same |
+
+Not in: sheets six and seven laid side by side as one map (220-240 tiles). Not explained by any rule sheet: the banners on five island squares of the ninth sheet; they pay 2 each at once, as on the fifth. The small islands of sheets five and nine lie off the grid in print and stand on the nearest squares here. Hidden tiles and start tiles are plain tiles of the first boxes (base, taverns, merchants).
 Ours: the optional village rules (pick one of three) are not offered. When one new marker completes both kinds of set on the second sheet, three of one value are spent.
 
 ## x50 (co) the game together against the fog

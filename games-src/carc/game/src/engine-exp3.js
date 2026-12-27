@@ -1,7 +1,8 @@
 // ---------- Rampart & Vine engine, the added boxes, part three (loaded after engine-exp2.js): the map markers (switch mk) and the game together against the fog (switch co) ----------
 // x3Moves and doX3 serve every step of this file
-function x3Moves(s){if(G.step==='mkup')return mkupMoves(s).concat([{act:'mkup',no:1}]);if(G.step==='wine')return wineMoves(s).concat([{act:'wine',no:1}]);if(G.step==='isle')return [{act:'isle',go:1},{act:'isle',go:0}];return G.co?coMoves():[]}
-function doX3(m){if(m.act==='mkup')doMkup(m);else if(m.act==='wine')doWine(m);else if(m.act==='isle')doIsle(m);else if(G.co)coDo(m)}
+function x3Moves(s){if(G.step==='mkup')return mkupMoves(s).concat([{act:'mkup',no:1}]);if(G.step==='wine')return wineMoves(s).concat([{act:'wine',no:1}]);if(G.step==='isle')return [{act:'isle',go:1},{act:'isle',go:0}];
+  if(G.step==='isl')return islMoves(s).concat([{act:'isl',no:1}]);if(G.step==='treat')return treatMoves();if(G.step==='peek')return peekMoves();if(G.step==='flip')return flipMoves();if(G.step==='norse')return norseMoves().concat([{act:'norse',no:1}]);if(G.step==='trade')return tradeMoves(s).concat([{act:'trade',no:1}]);return G.co?coMoves():[]}
+function doX3(m){if(m.act==='mkup')doMkup(m);else if(m.act==='wine')doWine(m);else if(m.act==='isle')doIsle(m);else if(m.act==='isl')doIsl(m);else if(m.act==='treat')doTreat(m);else if(m.act==='peek')doPeek(m);else if(m.act==='flip'){doFlipTo(m.r);preFig()}else if(m.act==='norse')doNorse(m);else if(m.act==='trade')doTrade(m);else if(G.co)coDo(m)}
 // ---------- map markers (switch mk) ----------
 // Thirty round markers, ten each in three colours (MKV: six worth 1, four worth 2). G.mk.on maps a square to its marker [colour,value]; p.mks holds the ones a seat has taken.
 // The first sheet: they lie face down anywhere, and 4 points of them make a follower count as two (f.up) until he comes home.
@@ -9,21 +10,21 @@ function doX3(m){if(m.act==='mkup')doMkup(m);else if(m.act==='wine')doWine(m);el
 // three markers of one value or of three colours are spent at once and bring all of a seat's followers back.
 const MKC=['plum','sky','amber'];
 function mkLay(){const M=mapNow();if(M.spot){MAPB.spot.forEach((sq,c)=>{const v=shuffle(MKV.slice());sq.forEach((k,i)=>{if(!G.tiles[k])G.mk.on[k]=[c,v[i]]})});return}
-  const bag=shuffle([0,1,2].flatMap(c=>MKV.map(v=>[c,v]))),free=new Set();
-  M.grid.forEach((row,y)=>[...row].forEach((c,x)=>{const k=key(x,y);if(c!=='o'||G.tiles[k])return;
+  const bag=shuffle([0,1,2].flatMap(c=>MKV.map(v=>[c,v]))),free=new Set();if(mkSet(M,bag))return;
+  M.grid.forEach((row,y)=>[...row].forEach((c,x)=>{const k=key(x,y);if(c!=='o'||G.tiles[k]||(M.isq||{})[k])return;
     for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(N&&!TT[N.t].stub&&(!TT[N.t].mpc||edgeT(N.t,N.r,OPP(s))==='C'))return}free.add(k)}));
   // evenly: each marker takes, of six free squares, the one farthest from the markers that lie already; never side by side
   while(bag.length&&free.size){const f=[...free];let best=null,bd=-1;for(let i=0;i<6;i++){const k=f[rnd(f.length)],[x,y]=unkey(k),d=Math.min(99,...Object.keys(G.mk.on).map(q=>{const [a,b]=unkey(q);return (a-x)**2+(b-y)**2}));if(d>bd){bd=d;best=k}}
     G.mk.on[best]=bag.pop();free.delete(best);const [x,y]=unkey(best);for(let s=0;s<4;s++)free.delete(key(x+DX[s],y+DY[s]))}}
 const mkSum=p=>P(p).mks.reduce((a,q)=>a+q[1],0);
-function mkTake(c){const q=G.mk.on[c.k];if(!q)return;const p=P(c.p);delete G.mk.on[c.k];p.mks.push(q);
+function mkTake(c){if(mkTake2(c))return;const q=G.mk.on[c.k];if(!q)return;const p=P(c.p);delete G.mk.on[c.k];p.mks.push(q);
   pay(c.p,q[1],'extra','mk');lg(`${p.nm} takes ${q[0]===2?'an':'a'} ${MKC[q[0]]} marker: ${q[1]} point${q[1]>1?'s':''}.`,'good');fx('score',{r:-1,pts:q[1],win:[c.p],by:c.p,fs:[],extra:'mk',k:c.k});
   if(!mapNow().isle)return;
   const L=p.mks,eq=[1,2].map(v=>L.filter(z=>z[1]===v)).find(a=>a.length>2),all=[0,1,2].map(i=>L.find(z=>z[0]===i)),set=eq?eq.slice(0,3):all.every(Boolean)?all:null;   // shortcut: when both kinds of set are there, three of one value go
   if(!set)return;p.mks=L.filter(z=>!set.includes(z));const n=p.isl;p.isl=0;p.sup.f+=n;lg(`${p.nm} spends a set of three markers. ${n?`${n} follower${n>1?'s come':' comes'} back from the isle.`:'Nobody waits on the isle.'}`,n?'good':'');fx('isle',{p:c.p,n})}
 // the first sheet, after the figure step: 4 points of markers for one follower on the map
 function mkupMoves(s){const o=[],seen=new Set();for(const f of G.figs){if(f.p!==s||f.up||!isFol(f.k)||f.k==='big'||f.k==='may'||G.fd[find(f.s)].done)continue;const id=f.s+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'mkup',s:f.s,k:f.k})}}return o}
-function mkupAsk(){const c=G.cur;if(!G.mk||mapNow().isle||mapNow().wine||c.mkD||mkSum(c.p)<4||!mkupMoves(c.p).length)return false;c.mkD=1;G.step='mkup';return true}
+function mkupAsk(){const c=G.cur;if(mkRule()!=='up'||c.mkD||mkSum(c.p)<4||!mkupMoves(c.p).length)return false;c.mkD=1;G.step='mkup';return true}
 function doMkup(m){const c=G.cur,p=P(c.p);if(!m.no){const f=G.figs.find(q=>q.p===c.p&&q.s===m.s&&q.k===m.k&&!q.up);
     p.mks.sort((a,b)=>b[1]-a[1]);let need=4;p.mks=p.mks.filter(q=>{if(q[1]>need)return true;need-=q[1];return false});   // twos first: that always makes exactly 4
     f.up=1;lg(`${p.nm}’s ${FIGN[f.k]} on the ${FEAT[G.fd[find(f.s)].ty]} counts as two from now on.`,'good');fx('fig',G.sk[f.s])}
@@ -39,8 +40,65 @@ function doWine(m){const c=G.cur,p=P(c.p);if(!m.no){const L=p.mks,two=L.findInde
 // the second sheet, after the turn: a follower goes to the isle for one more turn
 function isleAsk(){const c=G.cur;if(!G.mk||!mapNow().isle||G.mk.asked||!c||!c.k||!(P(c.p).sup.f>0)||!tilesLeft())return false;G.mk.asked=1;G.step='isle';return true}
 function doIsle(m){const p=G.cur.p;if(!m.go){G.step=null;turnsOver();return}P(p).sup.f--;P(p).isl++;G.stats.bonus++;lg(`${P(p).nm} sends a follower to the isle and takes another turn.`,'good');startTurn(p,true)}
+// ---------- the marker rules of sheets four to ten (mkRule: isles, treat, peek, norse, cart; the ninth plays the rule of the first) ----------
+const mkRule=()=>G.mk?mapNow().mk:'',mkSay=(n,w)=>`${n} ${w||'point'}${n===1?'':'s'}`;
+const side4=k=>{const [x,y]=unkey(k);return [0,1,2,3].map(s=>key(x+DX[s],y+DY[s]))};
+// an extra gain (or loss) at a square, with its line in the diary
+function mkPay(p,pts,k,ex,say,cls){pay(p,pts,'extra',ex);lg(`${P(p).nm} ${say}`,cls||'good');fx('score',{r:-1,pts,win:[p],by:G.cur.p,fs:[],extra:ex,k})}
+// tiles that lie on the map or beside it and are not in the bag: plain ones of the first boxes
+function mkDraw(n){const o=[];for(let i=G.stack.length-1;i>=0&&o.length<n;i--)if(['base','ic','tb'].includes(TT[G.stack[i]].set))o.push(G.stack.splice(i,1)[0]);return o}
+function mkSet(M,bag){const K=G.mk;
+  if(M.mk==='peek'){const sq=[];M.grid.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='t')sq.push(key(x,y))}));sq.forEach(k=>K.on[k]=bag.pop());K.cov={};const t=mkDraw(Object.keys(M.out).length);for(const k in M.out)if(t.length)K.cov[k]=t.pop();for(const p of G.pl)p.seen=[];return true}
+  if(M.mk==='norse'){K.city={};K.nq=[];for(const k of M.cities)K.city[k]=[bag.pop(),bag.pop()];return true}
+  if(M.mk==='cart'){K.bag=bag;K.sq={};for(const k in M.carts)K.sq[k]=[null,null,null,null];return true}
+  if(M.mk==='isles'){K.st=[0,1,2,3,4,5].map(()=>G.stack.splice(0,5));bag.length=20}
+  return false}
+// the tiles that lie on islands or hidden on the map; v: problems found (the marks of the carts are thirty, always)
+function mkOut(v){const K=G.mk;if(K.bag){const n=K.bag.length+G.pl.reduce((a,p)=>a+p.mks.length,0)+Object.values(K.sq).flat().filter(Boolean).length;if(n!==30)v.push('markers '+n)}
+  return (K.st||[]).flat().length+Object.keys(K.cov||{}).length+(K.nx!=null?1:0)}
+// islands: before the draw, a marker of an island's colour buys the open tile of one of its two stacks (only a tile that fits)
+function islMoves(p){const o=[];(G.mk.st||[]).forEach((st,i)=>{if(!st.length||!P(p).mks.some(q=>q[0]===mapNow().isles[i>>1][0]))return;const t=st[0];if(!(G.wyr&&TT[t].wyr&&G.wyr.at==null)&&legalPlacements(t).length)o.push({act:'isl',i})});return o}
+function islAsk(p,bonus){const K=G.mk;if(mkRule()!=='isles')return false;if(K.no){K.no=0;return false}if(!tilesLeft()||!islMoves(p).length)return false;
+  G.cur={p,t:null,bonus:!!bonus,k:null,bonusEarned:false,figPlaced:null,scored:[]};G.step='isl';return true}
+function doIsl(m){const K=G.mk,c=G.cur,p=P(c.p);K.no=1;if(m.i!=null){const col=mapNow().isles[m.i>>1][0],L=p.mks;L.splice(L.findIndex(q=>q[0]===col),1);K.nx=K.st[m.i].shift();K.hid=m.i;lg(`${p.nm} pays a ${MKC[col]} marker for a tile from the ${MKC[col]} island.`,'good')}drawTurn(c.p,c.bonus)}
+// what a laid tile takes on these sheets, before the follower
+function mkTake2(c){const K=G.mk,M=mapNow(),R=M.mk,p=P(c.p),b=(M.isq||{})[c.k],T=G.tiles[c.k];
+  if(b)mkPay(c.p,2*b,c.k,'mkisle',`reaches an island with ${mkSay(b,'banner')}: ${2*b} points.`);
+  if(R==='norse'){side4(c.k).forEach((k,s)=>{const q=K.city[k];if(!q||TT[G.tiles[k].t].stub&&G.tiles[k].r!==OPP(s))return;delete K.city[k];p.mks.push(...q);const n=q[0][1]+q[1][1];mkPay(c.p,n,c.k,'mk',`takes the two markers of a town: ${n} points.`)});return true}
+  if(R==='cart'){const lie=(K.sq[c.k]||[]).filter(Boolean);delete K.sq[c.k];if(lie.length){const n=lie.reduce((a,q)=>a+q[1],0);K.bag=shuffle(K.bag.concat(lie));mkPay(c.p,n,c.k,'cart',`builds on the cart square: ${mkSay(n)}.`)}
+    side4(c.k).forEach((k,s)=>{if(!K.sq[k])return;const g=K.bag.splice(0,edgeT(T.t,T.r,s)==='R'?2:1);if(!g.length)return;p.mks.push(...g);lg(`${p.nm} draws ${mkSay(g.length,'marker')} at the cart square.`,'good')});return true}
+  const q=K.on[c.k];if(R==='peek'){if(q){delete K.on[c.k];mkPay(c.p,q[1],c.k,'mk',`takes ${q[0]===2?'an':'a'} ${MKC[q[0]]} marker: ${mkSay(q[1])}.`);c.pk=q[0]}c.fq=side4(c.k).filter(k=>K.cov[k]!=null);return true}
+  if(R==='treat'){if(!q)return true;delete K.on[c.k];if(q[2])mkPay(c.p,2*q[1],c.k,'treat',`finds a treat: ${2*q[1]} points.`);else{mkPay(c.p,q[1],c.k,'mk',`takes ${q[0]===2?'an':'a'} ${MKC[q[0]]} marker: ${mkSay(q[1])}.`);c.tr=[q[0],q[1]]}return true}
+  return false}
+// the questions between the tile and the follower: where the treat goes, which hidden tile to look at, how a turned-over tile is laid
+function mkPre(){const c=G.cur;if(c.tr){if(treatMoves().length){G.step='treat';return true}c.tr=null}
+  if(c.pk!=null){if(peekMoves().length){G.step='peek';return true}c.pk=null}
+  while(c.fq&&c.fq.length){const n=flipMoves();if(n.length>1){G.step='flip';return true}doFlipTo(n[0]?n[0].r:null)}return false}
+function treatMoves(){const M=mapNow(),[a,b]=M.bands[G.cur.tr[0]],o=[];for(let y=a;y<=b;y++)for(let x=0;x<M.grid[y].length;x++){const k=key(x,y);if(onMap(x,y)&&!G.tiles[k]&&!G.mk.on[k])o.push({act:'treat',k})}return o}
+function doTreat(m){const c=G.cur;G.mk.on[m.k]=[...c.tr,1];lg(`${P(c.p).nm} lays the ${MKC[c.tr[0]]} marker out again, face up: worth ${2*c.tr[1]}.`);c.tr=null;preFig()}
+const peekMoves=()=>Object.keys(G.mk.cov).filter(k=>mapNow().out[k]===G.cur.pk).map(k=>({act:'peek',k}));
+function doPeek(m){const c=G.cur,p=P(c.p);if(!p.seen.includes(m.k))p.seen.push(m.k);c.pk=null;lg(`${p.nm} looks at a hidden tile.`);preFig()}
+function flipMoves(){const k=G.cur.fq[0],K=G.mk,t=K.cov[k],[x,y]=unkey(k);delete K.cov[k];const seen=new Set(),look=r=>TSEG[t].map(s=>s.ty+(s.e||[]).map(e=>(e+r)%4).sort()).sort().join('|'),o=symRots(t).filter(r=>canPlace(t,r,x,y)&&!seen.has(look(r))&&seen.add(look(r))).map(r=>({act:'flip',k,r}));K.cov[k]=t;return o}
+function doFlipTo(r){const c=G.cur,k=c.fq.shift(),K=G.mk,t=K.cov[k],[x,y]=unkey(k);delete K.cov[k];for(const p of G.pl)p.seen=p.seen.filter(q=>q!==k);
+  if(r==null){G.disc.push(t);mkPay(c.p,-2,k,'flip',`turns over “${TT[t].n}”. It does not fit: 2 points lost.`,'bad')}
+  else{place(t,r,x,y);(c.fl=c.fl||[]).push(k);if(G.ex.tr)trInit(k);mkPay(c.p,2,k,'flip',`turns over “${TT[t].n}”. It fits: 2 points.`);fx('place',k)}}
+// sights: a finished road pays 1 more a tile for each colour; the colour of a sight it reaches is free, others cost a marker (G.mk.nq: who still may pay, after the scoring)
+function sightCols(r){const M=mapNow(),o=new Set();for(const k of G.fd[r].tiles){if(M.sea[k]!=null)o.add(M.sea[k]);const T=G.tiles[k],nk=side4(k);TSEG[T.t].forEach((s,i)=>{if(s.ty==='R'&&s.e&&find(T.s0+i)===find(r))for(const e of s.e){const c=M.sight[nk[(e+T.r)%4]];if(c!=null)o.add(c)}})}return o}
+function norseRoad(F,r,win){if(mkRule()!=='norse'||!win.length)return;const n=units(F).length,no=[...sightCols(r)];
+  if(no.length)for(const w of win){pay(w,n*no.length,'road','sight');lg(`The road reaches ${no.length>1?'sights of '+no.length+' colours':'a sight'}: ${P(w).nm} scores ${n*no.length} more.`,'good');fx('score',{r,pts:n*no.length,win:[w],by:G.cur.p,fs:[],extra:'sight'})}
+  for(const w of win)G.mk.nq.push({p:w,n,no:no.slice(),r})}
+function norseMoves(){const e=G.mk.nq[0];return [0,1,2].filter(c=>!e.no.includes(c)&&P(e.p).mks.some(q=>q[0]===c)).map(c=>({act:'norse',c}))}
+function norseAsk(){const K=G.mk;if(mkRule()!=='norse')return false;while(K.nq.length){if(norseMoves().length){G.step='norse';return true}K.nq.shift()}return false}
+function doNorse(m){const e=G.mk.nq[0],L=P(e.p).mks;if(m.no)G.mk.nq.shift();else{L.splice(L.findIndex(q=>q[0]===m.c),1);e.no.push(m.c);pay(e.p,e.n,'road','sight');lg(`${P(e.p).nm} spends a ${MKC[m.c]} marker: the road pays ${e.n} more.`,'good');fx('score',{r:e.r,pts:e.n,win:[e.p],by:G.cur.p,fs:[],extra:'sight'})}afterKeeps()}
+// carts: in a turn without a follower, 1 to 4 markers on matching spaces of one cart square (the lower numbers first)
+const CARTPT=[0,1,3,6,10],cartSpace=(k,i)=>{const s=mapNow().carts[k];return ['psa'.indexOf(s[2*i]),+s[2*i+1]]};
+function cartFit(s,k){const L=P(s).mks.slice(),o=[];for(const i of [0,1,2,3].sort((a,b)=>cartSpace(k,a)[1]-cartSpace(k,b)[1])){if(G.mk.sq[k][i])continue;const [c,v]=cartSpace(k,i),j=L.findIndex(q=>q[0]===c&&q[1]===v);if(j>=0){L.splice(j,1);o.push(i)}}return o}
+const tradeMoves=s=>Object.keys(G.mk.sq).flatMap(k=>cartFit(s,k).map((_,i)=>({act:'trade',k,n:i+1})));
+const canTrade=()=>mkRule()==='cart'&&!G.cur.mkD&&!G.cur.figPlaced&&tradeMoves(G.cur.p).length>0;
+function tradeAsk(){if(!canTrade())return false;G.cur.mkD=1;G.step='trade';return true}
+function doTrade(m){const c=G.cur,p=P(c.p);if(!m.no){for(const i of cartFit(c.p,m.k).slice(0,m.n)){const [a,v]=cartSpace(m.k,i);G.mk.sq[m.k][i]=p.mks.splice(p.mks.findIndex(q=>q[0]===a&&q[1]===v),1)[0]}mkPay(c.p,CARTPT[m.n],m.k,'cart',`trades ${mkSay(m.n,'marker')}: ${mkSay(CARTPT[m.n])}.`)}finishTurn()}
 // ---------- the computer ----------
-function aiX3(s,lv){
+function aiX3(s,lv){const mm=G.mk&&aiMk(s,lv);if(mm)return mm;
   if(G.step==='isle')return {act:'isle',go:(tilesLeft()<G.np*3?P(s).sup.f>1:P(s).sup.f>4&&P(s).isl<(lv==='easy'?1:3))?1:0};
   if(G.step==='wine'){const ms=wineMoves(s);return ms.find(m=>m.w===9)||ms.sort((a,b)=>P(s).mks.filter(q=>q[0]===b.c).length-P(s).mks.filter(q=>q[0]===a.c).length)[0]}
   if(G.step==='mkup'){let best=null,bv=lv==='easy'?1:tilesLeft()<G.np*3?.1:.9;
@@ -48,8 +106,21 @@ function aiX3(s,lv){
       const a=val();f.up=1;const b=val();delete f.up;if(b-a>bv){bv=b-a;best=m}}
     return best||{act:'mkup',no:1}}
   return null}
-// what a marker on the square is worth to the seat that lays a tile there (its value is hidden: 1.4 on average)
-const mkGain=(q,lv)=>G.mk&&G.mk.on[key(q.x,q.y)]&&lv!=='easy'?2.2:0;
+function aiMk(s,lv){const c=G.cur,few=tilesLeft()<G.np*3,easy=lv==='easy';
+  if(G.step==='isl'){let best=null,bv=few?2.5:6.5;if(!(easy&&rnd(3)))for(const m of islMoves(s)){c.t=G.mk.st[m.i][0];const v=aiPlan(s,easy?'easy':'normal').v;if(v>bv){bv=v;best=m}}c.t=null;return best||{act:'isl',no:1}}
+  if(G.step==='treat'){const L=G.order.filter(k=>!mapFixed(k)).map(unkey),far=m=>{const [x,y]=unkey(m.k);return Math.min(...L.map(([a,b])=>Math.abs(a-x)+Math.abs(b-y)))};return shuffle(treatMoves()).slice(0,8).sort((a,b)=>far(b)-far(a))[0]}   // away from the laid tiles: the others move first
+  if(G.step==='peek'){const L=peekMoves(),n=L.filter(m=>!P(s).seen.includes(m.k));return (n.length?n:L)[rnd((n.length?n:L).length)]}
+  if(G.step==='flip'){const k=c.fq[0],t=G.mk.cov[k],[x,y]=unkey(k);return flipMoves().map(m=>[placeValue(probe(t,m.r,x,y),s,lv,{x,y,t,r:m.r}).v,m]).sort((a,b)=>b[0]-a[0])[0][1]}
+  if(G.step==='norse')return G.mk.nq[0].n>(few||easy?1:2)?norseMoves()[0]:{act:'norse',no:1};
+  if(G.step==='trade'){const b=tradeMoves(s).sort((a,b)=>b.n-a.n)[0];return b.n>1||few||P(s).mks.length>6?b:{act:'trade',no:1}}
+  if(G.step==='fig'&&!easy&&canTrade()&&tradeMoves(s).some(m=>m.n>2))return {act:'skip'};
+  return null}
+// what a tile on this square brings through the markers of the sheet
+function mkGain(q,lv){if(!G.mk||lv==='easy')return 0;const K=G.mk,R=mkRule(),k=key(q.x,q.y),on=K.on[k],s=G.cur.p;let v=on?on[2]?2*on[1]:2.2:0;v+=2*((mapNow().isq||{})[k]||0);
+  if(R==='norse')side4(k).forEach((n,i)=>{if(K.city[n]&&(!TT[G.tiles[n].t].stub||G.tiles[n].r===OPP(i)))v+=3.4});
+  if(R==='cart'){v+=(K.sq[k]||[]).reduce((a,z)=>a+(z?z[1]:0),0);side4(k).forEach((n,i)=>{if(K.sq[n])v+=edgeT(q.tt,q.r,i)==='R'?2.4:1.2})}
+  if(R==='peek')side4(k).forEach((n,i)=>{const t=K.cov[n];if(t==null)return;v+=!P(s).seen.includes(n)?.2:TT[t].e.includes(edgeT(q.tt,q.r,i))?1.6:-2});
+  return v}
 // the third sheet: a square where a wine in hand can be sold
 function wineGain(q,s,lv){if(!G.mk||!mapNow().wine||lv==='easy')return 0;const has=c=>P(s).mks.filter(z=>z[0]===c).reduce((a,z)=>a+z[1],0)>1,v=mapNow().wine[key(q.x,q.y)];if(v!=null&&has(v))return 9;
   return [0,1,2].some(has)&&[0,1,2,3].some(i=>{const N=G.tiles[key(q.x+DX[i],q.y+DY[i])];return N&&TT[N.t].stub&&edgeT(N.t,N.r,OPP(i))!=='X'})?4.5:0}
@@ -136,7 +207,7 @@ function coDo(m){const c=G.cur,a=c.ask,fig=()=>G.figs.find(f=>f.s===m.s&&f.p===m
   else if(m.act==='comark'){G.co.m[m.i]+=a.pts;lg(`${a.pts} for ${P(m.i).nm}’s marker.`)}
   else if(m.act==='cohound'){const f=fig();f.hd=a.n;coSay(`The hound runs to a follower of ${P(f.p).nm}.`,'good','Hound '+a.n);const k=coMid(f);if(near(k,1).some(q=>G.co.on[q])){coAsk('codog',{k,used:[]});return}}
   else if(m.act==='codog'){if(!m.no){const n=coCut(m.k,3);a.used.push(m.k);coSay(`The hound chases ${n} ghost${n>1?'s':''} away.`,'good','The hound');if(a.used.length<2&&coMoves().length>1){coAsk('codog',a);return}}}
-  else if(m.act==='codead'){G.stack.pop();G.co.pile--;place(TT.length-1,0,...unkey(m.k));coSay('A tile lies face down at the graveyard. Nothing beside it can be finished.','bad','Haunted graveyard');c.q.unshift(['bury'])}
+  else if(m.act==='codead'){G.stack.pop();G.co.pile--;place(TT.findIndex(d=>d.back),0,...unkey(m.k));coSay('A tile lies face down at the graveyard. Nothing beside it can be finished.','bad','Haunted graveyard');c.q.unshift(['bury'])}
   coRun()}
 // ---------- the computer, together against the fog ----------
 // COK: the weights of the plan, tuned on whole games (together-test.js)

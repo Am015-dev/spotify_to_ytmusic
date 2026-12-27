@@ -256,7 +256,7 @@ function crownCheck(F,p){const K=G.kr;if(!K)return;
     if(first||ch){lg(`${P(p).nm} takes the crown: a town of ${units(F).length} tiles.`,'good');fx('crown',{p,k:'crown'})}}
   if(F.ty==='R'&&units(F).length>K.os){const first=K.outlaw==null;const ch=K.outlaw!==p;K.outlaw=p;K.os=units(F).length;
     if(first||ch){lg(`${P(p).nm} takes the outlaw: a road of ${units(F).length} tiles.`,'good');fx('crown',{p,k:'outlaw'})}}}
-function finishTurn(){if(G.co){G.cur.q.push(['score']);coRun();return}if(secondFig())return;if(mkupAsk()||wineAsk())return;if(fleaDue())return;if(ferryDue())return;if(moveDue())return;if(fruitDue())return;const c=G.cur;if(G.ex.ph)c.ph=1;   // a shadow that comes home later this turn (the wyrm) is not asked for again
+function finishTurn(){if(G.co){G.cur.q.push(['score']);coRun();return}if(secondFig())return;if(mkupAsk()||wineAsk()||tradeAsk())return;if(fleaDue())return;if(ferryDue())return;if(moveDue())return;if(fruitDue())return;const c=G.cur;if(G.ex.ph)c.ph=1;   // a shadow that comes home later this turn (the wyrm) is not asked for again
  
   if(G.wyr&&c.k&&TT[G.tiles[c.k].t].wyr&&G.wyr.at!=null&&!c.walked){c.walked=1;G.wyr.mv={seen:[G.wyr.at],left:6,p:c.p};if(wyrmDirs().length){G.step='wyrm';lg('The wyrm is loose. Six steps.','big');return}G.wyr.mv=null}
   // the hills box: the shepherd's flock. Once a turn, after the figure step: a seat whose shepherd (put down before this turn) stands in a field the new tile touches is asked to draw again or drive home
@@ -370,7 +370,7 @@ function phMoves(pi,T,o){const c=G.cur,p=P(pi),nf=G.rules&&G.rules.nofield;if(p.
   if(!TT[T.t].vol)segsOf(T.t).forEach((s,i)=>{if(i<(c.hb||0)||s.ty==='G'||(nf&&s.ty==='F'))return;if(!figsIn(find(T.s0+i)).some(f=>f.k!=='shp'))o.push({act:'fig',k:'ph',l:i})});
   if(!c.gated&&TT[T.t].gate){for(const q of G.order){if(q===c.k||(G.wyr&&q===G.wyr.at)||TT[G.tiles[q].t].cap)continue;const N=G.tiles[q];
     segsOf(N.t).forEach((s,i)=>{const sg=N.s0+i,r=find(sg),F=G.fd[r];if(F.done||s.ty==='G'||(nf&&s.ty==='F'))return;if(figsIn(r).some(f=>f.k!=='shp'))return;o.push({act:'gate',k:'ph',s:sg})})}}}
-function afterKeeps(){const c=G.cur;
+function afterKeeps(){if(norseAsk())return;const c=G.cur;
   payKeeps();
   // the royal messages (switch ms): after all scoring of the turn (keeps and gold), before the signs and the carts
   if(G.ex.ms){if(G.ex.go)goldShare(c);if(msgNext())return}
@@ -565,6 +565,7 @@ function links(root){const F=G.fd[root];if(!F||F.ty==='F')return [];const out=[]
       if((road(A)&&plain(B))||(road(B)&&plain(A)))ok=true;
       if(!ok&&((road(A)&&B.ty==='C')||(road(B)&&A.ty==='C'))&&noHub&&!hasPlain){// the road's last point and the nearest town outline
         const R=(road(A)?A:B)===A?i:j;const rd=G1.roads.find(q=>q.seg===R);
+        if(!rd||!rd.pts.length){if(S.filter(q=>q.ty==='C').length===1){add(T,j)}return}   // a tile whose road is drawn as part of another piece (fog, half pairs): one town on it is the one it meets
         const p=rd.pts[rd.pts.length-1],other=road(A)?j:i;let best=-1,bd=1e9;
         for(const t2 of G1.towns)for(const q of t2.poly){const dd=Math.hypot(q[0]-p[0],q[1]-p[1]);if(dd<bd){bd=dd;best=t2.seg}}
         if(best===other)ok=true}
