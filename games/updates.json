@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "via-tessera",
+  "title": "The lone rival as printed",
+  "items": [
+   "The rival in the solo game now uses the printed die and cards",
+   "Its levels are Standard, Veteran and Expert; our own levels are out",
+   "Partners get the printed team cards"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "shipwreck-isle",
   "title": "A new island, and a journey you can win",
   "items": [
