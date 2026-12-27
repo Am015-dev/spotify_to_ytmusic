@@ -1,9 +1,7 @@
-/* ?look=3d: the war on a relief map (trial, off by default). This little piece is all that every player loads: it fetches models/war3d.js
-   (three + relief3d.js + war3d.js, joined by build.py) only when the address asks for it. PC.bare = the painted board leaves out what will stand on it.
-   No WebGL, no file, lost context: PC.no3d() gives back today's board. */
+/* 3D is the normal look on the laptop only: the war map as a relief and my battles. DEFAULT_3D: 'laptop', true = phone too, false = only behind ?look=3d.
+   The shared decision and all ways out stand in shell/gx-look3d.js. This little piece is all that every player loads: models/war3d.js
+   (three + relief3d.js + fight3d.js + war3d.js, joined by build.py) is fetched through GXL3. Today's board lies underneath all the time, so going back needs nothing. */
 (function () { 'use strict';
-  if (!window.PC || !PC.on || new URLSearchParams(location.search).get('look') !== '3d') return;
-  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
-  PC.bare = 1; PC.no3d = function () { if (!PC.bare) return; PC.bare = 0; Object.keys(PC.boards || {}).forEach(function (k) { delete PC.boards[k]; }); if (window.G && document.getElementById('land')) { MV.draw(); render(); } };
-  var s = document.createElement('script'); s.src = 'models/war3d.js?v=@V@'; s.async = true; s.onerror = PC.no3d; document.head.appendChild(s);
+  var DEFAULT_3D = 'laptop';
+  if (window.PC && PC.on) GXL3.start({ id: 'gloamwar', on: DEFAULT_3D, src: 'models/war3d.js?v=@V@' });
 })();

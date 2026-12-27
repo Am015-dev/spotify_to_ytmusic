@@ -22,3 +22,11 @@ Finished example: Vale of Banners (`vale-of-banners/src/stages.js`, `first.js`, 
 
 ## Hand in
 `<game>/proof/staged-first-game/REPORT.md` (max 12 lines: stages, what the helper understood in their words, what is still weak) and one picture strip per size with all stages, JPG under 300 KB. Commit explicit paths, merge, push. Do not publish. Report in 5 lines and stop.
+
+## Short version for games marked B in the audit (sonnet, two games per worker, about 30 minutes each)
+These games already have one real first game with good hints. Keep it: same moves, same hints. Add only what is missing for A:
+- the bar line "Stage N of M: <name>" that is always seen, the title button "First game: learn in M stages";
+- one opening card per stage (what is new, my goal, at most 25 words) and one closing card (what happened, with my numbers; the next stage);
+- the things the audit row names as "not explained", each said once when it first matters, at most 12 words, the thing itself lit;
+- "I know this", and closing and coming back at the same stage, if the game does not have them.
+Proof: the scripted taps on both sizes, and one helper that plays from pictures only. Same hand-in files, per game.
