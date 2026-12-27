@@ -170,9 +170,9 @@ function tutStart(o) { // replaces the coached half-game: a guided first game, t
   t2Clear(); $('#start').hidden = true; $('#rs').hidden = true;
   newGame('tutorial', { seed: 4242, ring: TUT_RING, first: 0, lvl: 'easy', name: 'Marden', save: false });
   UI.prologue = !!(o && o.prologue); T2 = { steps: t2Steps(), i: 0, pressed: false, seen: [] }; window.GXT2 = T2; UI.tutAi = false; t2Setup();
-  t2Enter(); clearInterval(UI.t2iv); UI.t2iv = setInterval(t2Tick, 120);
+  t2Enter(); clearInterval(UI.t2iv); UI.t2iv = setInterval(t2Tick, 120); OSTAGE.begin();
 }
-function t2Enter() { var st = t2Step(); T2.pressed = false; if (st.enter) st.enter(); if (T2.seen.indexOf(st.rule) < 0) T2.seen.push(st.rule); render(); t2Show(); }
+function t2Enter() { var st = t2Step(); T2.pressed = false; if (st.enter) st.enter(); if (T2.seen.indexOf(st.rule) < 0) T2.seen.push(st.rule); render(); t2Show(); if (T2.i) OSTAGE.enter(); }
 function t2Next() { var st = t2Step(); if (!st || !st.btn || T2.pressed) return; T2.pressed = true; var b = $('#tutb .t2b'); if (b) b.disabled = true; if (st.onBtn) st.onBtn(); }
 function t2Tick() {
   if (!T2) { clearInterval(UI.t2iv); return; } var st = t2Step(); if (!st || !G) return;
@@ -189,16 +189,17 @@ function t2Show() {
   var t = t2Target(); $$('.t2-hl').forEach(function (e) { if (e !== t) e.classList.remove('t2-hl'); }); if (t && !UI.busy && !(st.btn && T2.pressed)) t.classList.add('t2-hl');
   var all = st.id === 'leather2' && T2.hl ? [T2.hl] : (T2.h1 || []).concat(T2.h2 || [], T2.hl ? [T2.hl] : []); /* R7: only the 1x1 gap glows while the free patch waits */ $$('#quilt .qc').forEach(function (e, i) { e.classList.toggle('t2gap', viewSeat() === 0 && G.board[0][i] === -1 && all.some(function (q) { return q[1] * 9 + q[0] === i; })); });
   var pr = $('#prompt'); if (pr) pr.classList.add('t2hide');
+  OSTAGE.show(b);
 }
-function t2Clear() { clearInterval(UI.t2iv); T2 = null; window.GXT2 = null; document.documentElement.classList.remove('swtut'); var b = $('#tutb'); if (b) b.remove(); var f = $('#tutfin'); if (f) f.remove(); $$('.t2-hl').forEach(function (e) { e.classList.remove('t2-hl'); }); var pr = $('#prompt'); if (pr) pr.classList.remove('t2hide'); }
+function t2Clear() { OSTAGE.end(); clearInterval(UI.t2iv); T2 = null; window.GXT2 = null; document.documentElement.classList.remove('swtut'); var b = $('#tutb'); if (b) b.remove(); var f = $('#tutfin'); if (f) f.remove(); $$('.t2-hl').forEach(function (e) { e.classList.remove('t2-hl'); }); var pr = $('#prompt'); if (pr) pr.classList.remove('t2hide'); }
 function t2Final() { // end scoring, walked through with the real numbers
   if ($('#tutfin')) return; UI.finished = G; var A = swScore(G, 0), B = swScore(G, 1), line = function (nm, c) { return '<p><b>' + nm + ':</b> ' + c.btn + (c.btn === 1 ? ' button' : ' buttons') + (c.bonus ? ' + 7 bonus' : '') + ' − ' + c.empty + ' empty × 2 = <b>' + sgn(c.total) + '</b></p>'; };
-  T2.seen.indexOf('end') < 0 && T2.seen.push('end');
+  T2.seen.indexOf('end') < 0 && T2.seen.push('end'); OSTAGE.finish(); OSTAGE.end();
   var ov = h('div#tutfin.ov'), c = h('div.card', { 'data-rule': 'end', 'data-step': 'score' });
-  c.appendChild(h('div.t2n', TUT_RULES + '/' + TUT_RULES)); c.appendChild(h('h2', 'Score: buttons + 7 bonus − 2 per empty square.'));
+  c.appendChild(h('div.t2n', TUT_RULES + '/' + TUT_RULES)); c.appendChild(h('h2', 'Stage 4 of 4 done')); c.appendChild(h('p', 'Score: buttons + 7 bonus − 2 per empty square.'));
   c.appendChild(h('div.t2sc', { html: line('You', A) + line('Marden', B) }));
   c.appendChild(h('p.t2sub', 'Most points wins. You know every rule now.'));
-  c.appendChild(h('button.btn.go.t2-hl', { type: 'button', 'data-a': 't2real' }, 'Play a real game'));
+  c.appendChild(h('button.btn.go.t2-hl', { type: 'button', 'data-a': 't2real' }, 'Play the full game'));
   ov.appendChild(c); document.body.appendChild(ov); var b = $('#tutb'); if (b) b.remove();
 }
 function t2Real() {
