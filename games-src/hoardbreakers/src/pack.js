@@ -50,5 +50,6 @@ const shield=(hp,max,c)=>draw(['shield',hp,max,c].join('-'),260,300,{},()=>{cons
 const bowl=()=>draw('bowl',220,150,{},()=>E(114,126,100,20,'rgba(10,6,26,.55)')+B([[8,54],[20,104],[62,136],[158,136],[200,104],[212,54]],'#8f5230')+E(110,54,102,36,'#c98a52')+E(110,58,86,27,'#3a1f2c')+E(110,68,70,16,'#5f3428')+[[34,84],[66,102],[110,109],[154,102],[186,84]].map((q,i)=>G(q[0],q[1],(i-2)*-12,i%2?P([[0,-9],[8,0],[0,9],[-8,0]],GOLD):L('M-9 7L0 -8L9 7M-4 2H4','#f0cf96',3.4))).join('')+L([[26,42],[60,28],[104,23]],'#f4c088',4));
 /* one line of rope with a nail, for the trophies */
 const nail=()=>draw('nail',40,40,{},()=>E(20,20,11,11,STEEL)+E(17,16,3.4,3.4,'#ffffff'));
+Object.assign(HBART.pen,{BODY,FRAME});   /* the third box adds its heroes: hollow-crew.js */
 Object.assign(HB2,{key:wkey,pockets,big,fig,wears,pack,lips,shield,bowl,nail});
 })(window);

@@ -164,6 +164,11 @@ Data `src/dusk.js`, rules `src/duskrules.js`, tests `dusk-test.js`, what is in a
 Slowed = `h.web`, held = `h.held`, both until the end of the hero phase. Luck works at once, a blessing (`G.bless`) until the end of the next hero phase. White arrows move `G.sun`.
 Ours, because it is not public: walls and arrow of each tile (22 black, 18 white), what five of the ten coffins show (nothing). One hides him, one a stake, three a treasure. Where the players may choose a tile (the monster of the fountain, a guest at an edge) the game takes the one farthest from all heroes. The same for a new hidden group in stop 9, and the group that creeps is the farthest from the way in. Three of Patch's six things calm him (not public). Stop 7: the first hero is chosen, not thrown for; Easy gives 2 surges there.
 
+## The Hollow Range, the third box (published goals, set-up, special rules, numbers; names, pictures, words ours)
+Data `src/hollow.js`, `src/hollow-heroes.js`; rules `src/hollowrules.js` (places, monsters, allies, encounters, treasures), `src/hollowheroes.js` (stances, powers); table `src/hollow-table.js`; tests `hollow-test.js`; facts `content/c.json`. Rows with `box: 'c'` never enter the other decks. Switch `hollow`, off by default.
+Edge pieces close an open edge; a crack joins two of them. A stance lasts until the next one or until the hero falls. An ally acts by its own orders after its owner. Several villains act one after the other. A mark takes 4 armour off (four marks). Tight tile: 4 less armour for all on it; dry cave: no encounter; water and depth carry only large figures.
+Bots with strong hands, 40 games each, won: Long Way Up 19, Cold Throne 20, Dim One 17, Who Drew the Sign 21, Four Cracks 1, Bodo in the Crystal 1, Walls 21, How Deep 26, Two Bowls 1. No game broke. The three low ones are printed that hard, or our brain does not see far enough: open.
+
 ## Ours (not the published rule, or not public)
 1. Tile layouts, names and the share of black arrows (10 of 22).
 2. The thirteen places beside the road, their numbers per level and number of heroes, and villains' hit points in them (chosen by simulation).

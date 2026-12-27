@@ -221,3 +221,7 @@ body:has(.spot) .mark{pointer-events:none}.spot{position:absolute;width:400px;he
 .wide .line{gap:calc(12*var(--u))}.wide .who{width:calc(176*var(--u))}
 .pawn.cloud{width:170px;height:170px}.pawn.clean{width:110px;height:110px;z-index:41}
 .tall .rug.many{overflow:visible;justify-content:center!important;padding:0}.tall .rug.many .pc{width:18.4vw;margin:0 -1.2vw;font-size:13.5px}.wide .rug.many{overflow:visible;justify-content:center!important;padding:0}.wide .rug.many .pc{width:calc(142*var(--u));margin:0 calc(-13*var(--u))}
+
+/* the third box: pieces at the edge of a tile, cracks, holes, a fire, the purple mark, a stance */
+.pawn.edgep{width:160px;height:160px;z-index:60}.pawn.edgep.rift{z-index:62}.pawn.holep{width:88px;height:88px;z-index:40}.pawn.holep img{filter:none}.pawn.campf{width:120px;height:120px;z-index:42}.pawn.crown{width:120px;height:120px;z-index:96}.pawn.glowm{width:58px;height:58px;z-index:400}.card.stand .fr{box-shadow:0 0 0 4px #ffd35a,0 0 22px rgba(255,211,90,.6)}
+.tall .line.crowd{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:17.6%;justify-content:start;overflow-x:auto;overflow-y:hidden;top:52px;padding:6px 10px 6px;scrollbar-width:none;overscroll-behavior-x:contain}.tall .crowd .who{width:auto}.tall .crowd::-webkit-scrollbar{display:none}.wide .line.crowd{gap:0}.wide .crowd .who{width:calc(111*var(--u))}.wide .crowd .who img{width:150%;margin:0 -25%}

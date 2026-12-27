@@ -9,8 +9,8 @@ function part(G, k, n) { (G.apart = G.apart || {})[k] = n; while (n--) G.mon.spl
 function sv(h) { return D.HEROES[h.id].sv + h.lvl - 1; }
 function open(h) { return E.deck(h).filter(function (c) { return !h.used[c]; }); }
 // who goes in: never fewer than the adventure asks for, and the one it is about comes along
-E.party = function (adv, L) { var A = D.ADV[adv] || {}, i, add = function (id) { L.push({ id: id, ctl: 'ai', deck: D.HEROES[id].strong.slice() }); }; L = L.slice(); if (A.who && !L.some(function (h) { return h.id === A.who; })) { if (L.length > 4) { for (i = L.length - 1; i > 0 && L[i].ctl === 'me'; i--); L.splice(i, 1); } add(A.who); }
-  D.CREW.b.forEach(function (id) { if (L.length < (A.min || 1) && !L.some(function (h) { return h.id === id; })) add(id); }); return L; };
+E.party = function (adv, L) { var A = D.ADV[adv] || {}, i; if (A.not) L = L.filter(function (h) { return h.id !== A.not; }).slice(0, A.max || 5); var add = function (id) { L.push({ id: id, ctl: 'ai', deck: D.HEROES[id].strong.slice() }); }; L = L.slice(); if (A.who && !L.some(function (h) { return h.id === A.who; })) { if (L.length > 4) { for (i = L.length - 1; i > 0 && L[i].ctl === 'me'; i--); L.splice(i, 1); } add(A.who); }
+  D.CREW[A.box === 'c' ? 'c' : 'b'].forEach(function (id) { if (id !== A.not && L.length < (A.min || 1) && !L.some(function (h) { return h.id === id; })) add(id); }); return L; };
 over('start', function (b, G) { var c = G.c, L, T; b(G); if (c.undying) part(G, c.undying, 3); if (c.wake) part(G, 'gargoyle', 3); if (c.shades) part(G, 'wraith', 1);
   if (c.curse) { G.marked = G.heroes.filter(function (h) { return h.id === D.ADV[G.adv].who; })[0].i; L = [c.tile, c.tile2]; T = G.stack.filter(function (id) { return L.indexOf(id) < 0; }); G.stack = T.slice(0, 8).concat(I.shuffle(G, T.slice(8, 13).concat(L)), T.slice(13)); }   // den and chapel together among tiles 9 to 15
   if (c.win === 'cure') { T = G.stack.splice(-7); G.path = T.slice(0, 4).concat(I.shuffle(G, T.slice(4).concat('q01'))); G.tiles[NOOK] = E.make('q10', 15, 0, 0); G.stat.tiles++; G.encD.splice(G.encD.indexOf('qgrave'), 1); G.alarm = {}; G.todo.push({ k: 'qsick', h: 0 }); } });

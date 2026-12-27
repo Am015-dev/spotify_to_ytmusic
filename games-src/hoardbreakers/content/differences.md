@@ -1,4 +1,4 @@
-# Ours against the printed piece (adventure books of both boxes, all 15 villain cards, photos)
+# Ours against the printed piece (adventure books of boxes A to C, all 15 villain cards, photos)
 
 Fixed, box A:
 | key | was | printed |
@@ -44,4 +44,14 @@ Built 27 Dec (three small adventure books read as text): the 6 extra adventures 
 
 Checked, as printed: box A adventure 12's unknown lord is drawn from all seven villain tokens, the dragon among them, and the book's victory is destroying the dragon; `c-bless` and `c-shield` take who is within 1 (self too) when played; `w-cloud` hurts monsters only.
 
-Round 9 (27 Dec): monster, treasure and encounter cards, tiles and power cards were compared by photo earlier (notes in a.json, b.json). Conditions (poisoned, dazed, immobilized, slowed; effect and when they end) match our rule notes; the two mods read hold the tokens but no rule book, so this is not a check against print. Boxes C to G are not built: content/todo.md.
+Round 9 (27 Dec): monster, treasure and encounter cards, tiles and power cards were compared by photo earlier (notes in a.json, b.json). Conditions (poisoned, dazed, immobilized, slowed; effect and when they end) match our rule notes; the two mods read hold the tokens but no rule book, so this is not a check against print. Boxes D to G are not built: content/todo.md.
+
+Built 27 Dec, box C (all cards, tiles, heroes, villains and allies read from photos, both books read; content/c.json). Where the print is silent, or we simplify:
+- Marks of 4 less armour add up on one figure; there are four of them, so never more than four.
+- Half spider: size of its base unknown, stands on 1 space.
+- Spaces that are partly wall on four tiles are wall.
+- The 3 x 3 figure stays within one tile; its middle space is floor, the rest may lean over walls (as printed).
+- Monsters an adventure sets out are not touched by "draw two, keep one" and "at another open edge".
+- A free step at the time of exploring is taken at the end of the hero's own move.
+- Small choices the game makes itself: which space an ally comes to, which used-up thing comes back first.
+- Box C has no extra guest cards. Adventures 5, 6, 9, 11 and four allies are out: content/todo.md.

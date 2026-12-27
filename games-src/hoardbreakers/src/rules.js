@@ -120,7 +120,7 @@ row(rbHero('hunter'), 'Runa', '15, 8, 6, surge 4. Opens any open edge of her til
 row(rbHero('sweep'), 'Pim', '14, 8, 6, surge 4. +5 against traps.'),
 row(rbHero('clock'), 'Ulrich', '14, 6, 6, surge 3. Others on his tile have +1 on the die when they strike.')] },
 { id: 'team', title: 'Who goes in', blocks: [
-['line', '<b>One to five heroes</b> go in, from either box or from both.'],
+['line', '<b>One to five heroes</b> go in, from any box, mixed as you like.'],
 row(rbCard('power', 'c-word'), 'Cards', 'One of your own that is always there, one that helps, two for every turn, one for once. Runa has no card of her own: she takes four.'),
 row(rbCard('power', 'c-column'), 'Level 2', '+1 armour, +2 hit points, +1 surge value and one more card for once. A 20 does 1 more.')] },
 { id: 'road', title: 'The mountain', blocks: [
@@ -142,6 +142,21 @@ row(rbItem('qmedal'), 'Things', 'You keep them, as in the mountain.'),
 row(rbItem('qbread'), 'Luck', 'Works at once, then it is gone.'),
 row(rbItem('qcourage'), 'Blessing', 'Helps all heroes until the end of your next move.'),
 row(rbTile('q02'), 'The sun', 'In some places every white arrow brings sunset one step closer. The place card tells what comes then.')] },
+{ id: 'hollow', title: 'The Hollow Range', blocks: [
+['line', 'The third box. Switch it on under <b>Boxes and cards</b>. It has its own decks and tiles.'],
+row(rbCard('power', 'm-shield'), 'Stance', 'Your marker lies on one such card at a time. It never turns over. One change in a move.'),
+row(rbTile('h03'), 'Tight tile', 'All who stand there, heroes and monsters, have 4 less armour.'),
+row(rbTile('h05'), 'The dry cave', 'Nobody on it turns over encounters.'),
+row(rbTile('h10'), 'Red crack', 'Nothing by itself. Some encounters work round it.')] },
+{ id: 'edges', title: 'Closed edges, cracks, allies', blocks: [
+row(function () { return rbDraw().img('Qhwallp', function () { return HB2.thingOf('hwallp'); }); }, 'Closed for good', 'No tile is laid at such an edge any more.'),
+row(function () { return rbDraw().img('Qhriftp', function () { return HB2.thingOf('hriftp'); }); }, 'A crack', 'Monsters come out. Stand at that edge and close it by 1, instead of a walk. It takes as many as there are heroes.'),
+row(function () { return rbDraw().img('allycat', function () { return HBART.villager('cat', 'stand'); }); }, 'Ally', 'Acts by its card, before your monsters. Monsters take it for a hero. At 0 it is gone.')] },
+{ id: 'hcrew', title: 'Eight from the Range', blocks: [
+row(rbHero('grinder'), 'Lisk, Hedda', 'Lisk has one more blow in every move. Hedda walks 2 spaces after the new tile.'),
+row(rbHero('smith'), 'Bodo, Grete', 'Bodo does 1 more with 4 hit points or less. Grete may lose 1 at the end, and one next to her does too.'),
+row(rbHero('juggler'), 'Piet, Valentin', 'Piet draws two monsters and keeps one. Valentin starts with one more treasure.'),
+row(rbHero('nightman'), 'Casimir, Urs', 'Casimir may put his monster at any open edge. Whom Urs hits stumbles 1 space.')] },
 { id: 'ours', title: 'What is ours', blocks: [
 ['line', 'Names, pictures, tile drawings and stories are ours.'],
 ['line', 'The road, its chambers and villains, the 53 encounters, 33 treasures and 99 hero cards do what those of the real game do.']] },

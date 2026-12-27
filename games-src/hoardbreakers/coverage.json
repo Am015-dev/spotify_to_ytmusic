@@ -1281,15 +1281,238 @@
   },
   {
    "id": "x2",
-   "name": "Box C",
+   "name": "The Hollow Range (box C)",
+   "year": 2011,
+   "switch": "SET.hollow, off by default; its own nine stops on the map",
+   "rules": [
+    {
+     "rule": "One deck of monsters, encounters, treasures and tiles",
+     "change": "This place has its own decks; the first two boxes are played exactly as before",
+     "kind": "replaces",
+     "state": "in",
+     "test": "hollow-test.js: 30 monster cards",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "All cards from the start",
+     "change": "Stops 1 to 4 use the first hundred cards only",
+     "kind": "exception",
+     "state": "in",
+     "test": "hollow-test.js: first hundred cards only in 1 to 4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An edge without a tile is open",
+     "change": "An edge piece closes it; four of the 22 are cracks between two edges",
+     "kind": "adds",
+     "state": "in",
+     "test": "hollow-test.js: four cracks: built, close one",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A power card works once or every turn",
+     "change": "A stance lasts until another one is taken or the hero falls",
+     "kind": "adds",
+     "state": "in",
+     "test": "hollow-test.js: m-shield +2, m-hurry +2, one stance at a time",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Only heroes and monsters stand on the board",
+     "change": "Allies: a figure with armour, hit points and orders of its own, acting after its owner",
+     "kind": "adds",
+     "state": "in",
+     "test": "hollow-test.js: allies",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One villain",
+     "change": "Two or more at once, each acting in turn",
+     "kind": "adds",
+     "state": "in",
+     "test": "hollow-test.js: four cracks: built, close one, she comes after two",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Every space of a tile is the same",
+     "change": "Tight tiles: 4 less armour. Dry cave: no encounter. Water and depth: only a large figure",
+     "kind": "adds",
+     "state": "in",
+     "test": "hollow-test.js: tight tiles: 4 less armour; the dry cave",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Armour is printed",
+     "change": "A mark takes 4 armour off; four marks in all",
+     "kind": "adds",
+     "state": "in",
+     "test": "hollow-test.js: g-mark, v-mark",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "A figure has one space",
+     "change": "2 x 2 and 3 x 3 figures",
+     "kind": "adds",
+     "state": "in",
+     "test": "hollow-test.js: Old Furnace: 3 x 3",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "A drawn monster comes",
+     "change": "Two cards: nobody comes, or two come",
+     "kind": "exception",
+     "state": "in",
+     "test": "hollow-test.js: Only a Stone brings nobody",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "A monster stays with who drew it",
+     "change": "Clerk and troll go on to the right after acting",
+     "kind": "exception",
+     "state": "in",
+     "test": "hollow-test.js: half spider, troll",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Goal of the stop",
+     "change": "Nine goals and set-ups of the book",
+     "kind": "adds",
+     "state": "in",
+     "test": "hollow-test.js: the goal tile brings what the book says; walls; bowls; how deep",
+     "source": "BOOK"
+    }
+   ],
    "items": [
     {
-     "what": "The whole box: heroes, monsters, villains, tiles, cards and adventures",
+     "what": "Heroes, two levels each",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "hollow-test.js: heroes, both levels"
+    },
+    {
+     "what": "Power cards, ten a hero",
+     "published": 80,
+     "ours": 80,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "hollow-test.js: 80 powers"
+    },
+    {
+     "what": "Monster cards",
+     "published": 30,
+     "ours": 30,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "11 kinds and two event cards of 2 each. The base size of the Eight-Legged Clerk was not found: played on 1 space",
+     "test": "hollow-test.js: 30 monster cards"
+    },
+    {
+     "what": "Villains",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "hollow-test.js: 7 villains"
+    },
+    {
+     "what": "Encounters: events",
+     "published": 19,
+     "ours": 19,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "hollow-test.js: 42 encounters"
+    },
+    {
+     "what": "Encounters: attacks",
+     "published": 9,
+     "ours": 9,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "hollow-test.js: 42 encounters"
+    },
+    {
+     "what": "Encounters: curses",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "hollow-test.js: 42 encounters"
+    },
+    {
+     "what": "Encounters: traps",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "hollow-test.js: 42 encounters"
+    },
+    {
+     "what": "Treasure cards",
+     "published": 36,
+     "ours": 36,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "hollow-test.js: 36 treasures"
+    },
+    {
+     "what": "Tiles of the stack",
+     "published": 32,
+     "ours": 32,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "The partly walled spaces of four tiles are read as wall",
+     "test": "hollow-test.js: 32 tiles as printed"
+    },
+    {
+     "what": "Large tiles",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "hollow-test.js: the goal tile"
+    },
+    {
+     "what": "Way in",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Edge pieces, four of them cracks",
+     "published": 22,
+     "ours": 22,
+     "state": "in",
+     "source": "BOOK",
+     "test": "hollow-test.js: four cracks"
+    },
+    {
+     "what": "Marks",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK",
+     "test": "hollow-test.js: g-mark"
+    },
+    {
+     "what": "Allies",
+     "published": 7,
+     "ours": 3,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "The other four are called by no hero, card or adventure that is in the game",
+     "test": "hollow-test.js: allies"
+    },
+    {
+     "what": "Adventures",
      "published": 13,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST",
-     "note": "adventures counted; see content/todo.md and BOXES.md; not started"
+     "ours": 9,
+     "state": "part",
+     "source": "BOOK",
+     "note": "5, 6, 9 and 11 are played against each other (one hidden enemy, two teams twice, everyone alone): off, named on the boxes page",
+     "test": "hollow-test.js: nine adventures of thirteen"
     }
    ]
   },
