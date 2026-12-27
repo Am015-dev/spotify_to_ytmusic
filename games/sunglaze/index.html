@@ -7135,6 +7135,13 @@ const SGBX=(()=>{
 
 </script>
 <script>
+/* ?look=3d: the table as a sunlit tile workshop (off by default). This small piece is all that every player loads: it fetches
+   models/workshop3d.js (kit3d.js + workshop3d.js, joined by build.py) only when the address asks for it. No WebGL or no file: today's table stays. */
+(function(){if(typeof THREE==='undefined'||!BF.on||new URLSearchParams(location.search).get('look')!=='3d')return;
+  const s=document.createElement('script');s.src='models/workshop3d.js?v=025bb3cd';s.async=true;document.head.appendChild(s)})();
+
+</script>
+<script>
 /* Sunglaze game state for the dev bug notes (shell/gx-devreport.js). Dev builds only (?dev=1); returns at once otherwise. */
 (function () {
   var q = new URLSearchParams(location.search);
@@ -7172,7 +7179,7 @@ const SGBX=(()=>{
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '9f57dc1f2fa6352150aa1bf10fad08bc', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'b75c9094cc5613eefac83cff357fe9d5', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

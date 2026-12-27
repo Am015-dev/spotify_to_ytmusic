@@ -1,6 +1,6 @@
 // Scenario check protocol, shared by the Playwright Test spec (scenarios.spec.js) and scenario-mutate.js. Runs ONE scenario on an open page:
 // the scenario's own checks (visible / text / eq / tap / hold / play, shell/gx-scenario.js), the universal invariants, "every glowing target answers a tap".
-// Env: SCN_NOINV=1 (own checks only). Replaces the old scenario-test.js CLI (job pool, arg parsing, reporting): Playwright Test does that now.
+// Env: SCN_NOINV=1 (own checks only), SCN_QUERY='&look=3d' (more parameters for every page). Replaces the old scenario-test.js CLI (job pool, arg parsing, reporting): Playwright Test does that now.
 const { chromium } = require('playwright');
 const gx = require('./gx-serve.js');
 const SIZES = [
@@ -23,7 +23,7 @@ function watchErrors(page, origin) {
 async function checkScenario(page, base, slug, id, phone, mut) {
   const fails = [], errs = watchErrors(page, new URL(base).origin);
   const tapAt = (x, y) => phone ? page.touchscreen.tap(x, y) : page.mouse.click(x, y);
-  await page.goto(`${base}/${slug}/?scn=${encodeURIComponent(id)}`, { waitUntil: 'load', timeout: 45000 }).catch(e => errs.push('load: ' + e.message.slice(0, 80)));
+  await page.goto(`${base}/${slug}/?scn=${encodeURIComponent(id)}${process.env.SCN_QUERY || ''}`, { waitUntil: 'load', timeout: 45000 }).catch(e => errs.push('load: ' + e.message.slice(0, 80)));
   await page.waitForFunction(() => window.GXSCN && window.GXSCN.ready, null, { timeout: 30000 }).catch(() => fails.push('scenario never became ready'));
   const info = await page.evaluate(() => window.GXSCN).catch(() => null);
   if (info && info.error) fails.push(info.error);

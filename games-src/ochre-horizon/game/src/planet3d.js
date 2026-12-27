@@ -1,11 +1,11 @@
-/* The planet as a relief in 3D (?look=3d, loaded by look3d.js). Drawing only: it reads OH.G and the spaces mapSVG() has just drawn, never a rule.
+/* The planet as a relief in 3D (the normal look, loaded by look3d.js). Drawing only: it reads OH.G and the spaces mapSVG() has just drawn, never a rule.
    What the player looks at: which space is free, what lies on it, what lies round it, how far the planet has come. So:
    - every space stays exactly where the flat map has it: base point = (u, v) of the svg, seen straight on. Only what STANDS on the ground leans up the
      screen (vector lean3), so hills, woods and towers show their side while taps, signs and tracks keep their place. No camera to steer, nothing turns.
    - flat and on top, from the svg: outlines, bonus signs, owner cubes, tracks, numbers. Hidden from it: the painted disc and the painted tiles.
    - the state of the planet is told by the land itself: caps shrink with warmth, moss comes with oxygen, basins fill, the sky goes from rust to blue.
    Woods, towers, water: tiles3d.js. Units: 1 = one unit of the svg; x right, y up, z to the viewer. */
-(function () { 'use strict';
+(function () { 'use strict'; if (window.GXL3 && !GXL3.may()) return;
 var T = THREE, RIM = 92.6, FLAT = .5, NG3 = 172, $3 = function (s) { return document.querySelector(s); };
 var calm = matchMedia('(prefers-reduced-motion:reduce)').matches, clamp3 = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, ss3 = function (a, b, v) { v = clamp3((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 var P3 = window.OH3 = { on: false, T: T, clamp: clamp3, ss: ss3, calm: calm, k: 1, st: {}, sync: sync3, stop: stop3, info: function () { return { calls: P3.calls, tris: P3.tris, ratio: P3.r && P3.r.getPixelRatio(), ms: Math.round(P3.ms * 10) / 10 }; } };
@@ -163,7 +163,7 @@ function tick3(t) {
   if (document.hidden) return; if (!busy3 && t - last3 < 45) { raf3 = requestAnimationFrame(tick3); return; } last3 = t;
   for (k in P3.goal) { var d = P3.goal[k] - U3[k].value; if (d) { U3[k].value = Math.abs(d) < .002 ? P3.goal[k] : U3[k].value + d * Math.min(1, dt * 2.2); move = true; } }
   if (move) P3.tint(); if (P3.grow(dt)) { soil3(); r3.shadowMap.needsUpdate = true; move = true; }
-  U3.time.value += dt; draw3(); if (move) busy3 = 4; else if (busy3) busy3--;
+  U3.time.value += dt; draw3(); if (window.GXL3) GXL3.frame(); if (move) busy3 = 4; else if (busy3) busy3--;
   if (t - chk3 > 700) { chk3 = t; var b = pl.getBoundingClientRect(), e = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); seen3 = !!e && pl.contains(e); }
   if (dt > .055 && busy3 && dt < .1) { if (++slow3 === 40 && r3.getPixelRatio() > 1.5) { r3.setPixelRatio(1.5); size3(); } } else if (slow3) slow3--;
   if (busy3 || !calm && seen3 && P3.seas) raf3 = requestAnimationFrame(tick3); else if (!calm && P3.seas) setTimeout(function () { if (!raf3 && P3.on) { last3 = performance.now(); raf3 = requestAnimationFrame(tick3); } }, 800);   // covered by a window: look again later
@@ -180,10 +180,10 @@ var ro3 = new ResizeObserver(size3);
 function vis3() { if (!document.hidden) P3.wake(); }
 function stop3(gone) {   // back to today's planet, everything given back
   if (!P3.on) return; P3.on = false; cancelAnimationFrame(raf3); raf3 = 0; ro3.disconnect(); document.removeEventListener('visibilitychange', vis3); document.body.classList.remove('l3'); pl.removeEventListener('pointermove', hover3); pl.removeEventListener('pointerleave', hover3);
-  sc3.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); if (o.dispose) o.dispose(); }); if (skin3) skin3.dispose(); r3.dispose(); if (gone !== 'lost') r3.forceContextLoss(); cv.remove(); air.remove(); css3.remove(); [].forEach.call(document.querySelectorAll('.shot3'), function (e) { e.remove(); }); if (UI.on) render(); else if (!UI.win && gone !== 'leave') title();
+  sc3.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); if (o.dispose) o.dispose(); }); if (skin3) skin3.dispose(); r3.dispose(); if (gone !== 'lost') r3.forceContextLoss(); cv.remove(); air.remove(); css3.remove(); [].forEach.call(document.querySelectorAll('.shot3'), function (e) { e.remove(); }); if (UI.on) render(); else if (!UI.win && gone !== 'leave' && $3('#title.on')) title();
 }
 P3.start = function () {   // called by tiles3d.js, the last piece of the file
-  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop3('lost'); }); addEventListener('pagehide', function (e) { if (!e.persisted) stop3('leave'); }); document.addEventListener('visibilitychange', vis3);
-  P3.want = {}; r3.setPixelRatio(Math.min(2, Math.max(1, devicePixelRatio || 1))); buildLand(); document.body.classList.add('l3'); P3.on = true; ro3.observe(pl); size3(); if (UI.on) render(); else if (!UI.win) title();
+  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (window.GXL3) GXL3.lost(); stop3('lost'); }); addEventListener('pagehide', function (e) { if (!e.persisted) stop3('leave'); }); document.addEventListener('visibilitychange', vis3);
+  P3.want = {}; r3.setPixelRatio(Math.min(2, Math.max(1, devicePixelRatio || 1))); buildLand(); document.body.classList.add('l3'); P3.on = true; if (window.GXL3) GXL3.run(function () { stop3('slow'); }, function () { return !!(UI.busy || busy3 > 0); }); ro3.observe(pl); size3(); if (UI.on) render(); else if (!UI.win && $3('#title.on')) title();   // not over the journey, which may be open by now
 };
 })();

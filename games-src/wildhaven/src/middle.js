@@ -117,7 +117,7 @@ var WHM = (function () {
       r.appendChild(el('b', 'whm-lname', s === me ? 'You' : who(G, s).split(' ').pop()));
       var cs = el('div', 'wht-stcells'); cs.setAttribute('data-rk', 'race-' + s); cs.style.setProperty('--n', end + 1);
       for (var i = 0; i <= end; i++) cs.appendChild(el('i', 'wht-stc' + (i <= ap && ap ? ' whm-ga' : '') + (i >= at && at < end ? ' whm-gc' : '') + (i % 10 === 0 && i ? ' whm-ten' : '')));
-      [['appeal', Math.min(end, ap), p.appeal], ['cons', at, p.cons]].forEach(function (k) { var m = el('b', 'wht-stmk wht-mk' + s + ' whm-mk-' + k[0], String(k[2])); m.style.setProperty('--i', k[1]); m.setAttribute('data-k', 'mk-' + k[0] + '-' + s); cs.appendChild(m); });
+      [['appeal', Math.min(end, ap), p.appeal], ['cons', at, p.cons]].forEach(function (k) { var m = el('b', 'wht-stmk wht-mk' + s + ' whm-mk-' + k[0], String(k[2])); m.style.setProperty('--i', k[1]); if (k[0] === 'cons') { m.style.setProperty('--a', Math.min(end, ap)); if (at < ap) m.classList.add('whm-passed'); } m.setAttribute('data-k', 'mk-' + k[0] + '-' + s); cs.appendChild(m); });
       r.appendChild(cs); r.appendChild(el('span', 'whm-gap', vp < 0 ? -vp + ' to go' : vp ? vp + ' past' : 'met')); b.appendChild(r);
     });
     return b;

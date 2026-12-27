@@ -19,7 +19,7 @@ module.exports = defineConfig({
   timeout: 90000, expect: { timeout: 5000 },
   // visual.spec.js baselines: games-src/.baselines/<slug>/<step>-<project>.png (git-ignored; orphan branch ui-baselines via scripts/baselines.sh); a missing one fails, only --update-snapshots records
   snapshotPathTemplate: path.join(__dirname, '.baselines', '{arg}-{projectName}{ext}'), updateSnapshots: 'none',
-  use: { serviceWorkers: 'block', launchOptions: { args: ['--no-sandbox', '--force-color-profile=srgb'], executablePath: PW_EXE } },
+  use: { serviceWorkers: 'block', launchOptions: { args: ['--no-sandbox', '--force-color-profile=srgb'].concat(process.env.SCN_QUERY ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : []), executablePath: PW_EXE } },
   projects: [
     { name: 'phone', use: phone(390, 763) },
     { name: 'phone-s', use: phone(375, 553) },

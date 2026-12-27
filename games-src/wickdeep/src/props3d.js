@@ -72,7 +72,9 @@ var MODEL = {
   ward: function (k) { k.C(.26, .22, .08, 0, 0, 0, '#3a2c22', 9).C(.06, .05, .66, 0, .08, 0, '#5a4634', 6).S(.27, 0, .96, 0, '#ffd46a', 1.05).B(.44, .08, .3, 0, 1.22, 0, '#3a2c22').F(0, .98, .2, .7); },
   boulder: function (k) { k.S(.46, 0, .36, 0, '#8d8579', .85, 7).S(.24, .34, .18, .26, '#a39b8d', .8, 6).S(.2, -.38, .15, .2, '#7a7368', .8, 6); },
   chest: function (k) { k.B(.86, .36, .54, 0, 0, 0, '#8a5630').C(.27, .27, .86, 0, -.07, 0, '#a5683a', 10, [0, 0, PI / 2]).B(.1, .4, .6, -.26, 0, 0, brass).B(.1, .4, .6, .26, 0, 0, brass).B(.18, .2, .08, 0, .26, .28, '#ffd98a'); },
-  coins: function (k, s) { [[-.16, .1, 4], [.2, .14, 3], [.02, -.2, 5], [.02, .34, 1]].slice(0, 2 + Math.min(2, s || 1)).forEach(function (p, i) { for (var j = 0; j < p[2]; j++) k.C(.17, .17, .055, p[0] + (j * 7 % 3 - 1) * .015, j * .062, p[1], j % 2 ? '#e8b93a' : '#ffd763', 9); }); }
+  trestle: function (k) { [-.4, .4].forEach(function (z) { k.L([-.55, 0, z], [0, 1.3, z], .13, '#a07a4c').L([.55, 0, z], [0, 1.3, z], .13, '#a07a4c').L([-.3, .55, z], [.3, .55, z], .09, '#8a6238'); }); k.L([0, 1.28, -.6], [0, 1.28, .6], .13, '#b98a56'); },
+  /* one coin lies there for one coin, two for two; from five on it is a heap and the number says how many */
+  coins: function (k, s) { var n = Math.min(5, s || 1), w = n === 1 ? .32 : .23; [[0, 0], [.34, .1], [-.3, .16], [.02, -.32], [.04, .4]].slice(0, n).forEach(function (p, i) { var x = n === 1 ? 0 : p[0], z = n === 1 ? 0 : p[1]; k.C(w, w, .08, x, i % 2 * .02, z, '#ffcf4a', 14).C(w * .66, w * .66, .012, x, .08 + i % 2 * .02, z, '#d99a1e', 12); }); }
 };
 /* one thing onto the heap; o: s state, c wall colour */
 function thing3(k, t, o) { (MODEL[t] || MODEL.boulder)(k, o && o.s, o && o.c || '#7a4a34'); return k; }

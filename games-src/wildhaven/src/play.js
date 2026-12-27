@@ -772,6 +772,7 @@ var WHP = (function () {
   function showEnd() {
     if (!G || !G.over) return;
     if ($('#wh-break')) { endAfter = true; return; }   // the last break's ceremony first, then the result
+    if (!opts.lesson && !opts.noSave) try { localStorage.setItem('wh-finished', '1'); } catch (e) { }
     if (WHP.onEnd) { var f = WHP.onEnd; return f(G); }
     var sc = WH.score(G), w = el('div', 'wh-result'), won = G.solo ? G.winner === 0 : (G.winner === H || (Array.isArray(G.winner) && G.winner.indexOf(H) >= 0));
     w.appendChild(el('h3', 'wh-rtitle', G.solo ? (won ? 'You won the solo game' : 'Not yet: the zoo needs a score of 0') : won ? 'You win' : seatName(Array.isArray(G.winner) ? G.winner[0] : G.winner) + ' wins'));
@@ -830,13 +831,15 @@ var WHP = (function () {
       : (riv ? riv + '\'s zoo came further this time. Warden Ada: "We plan better and go again."' : 'Warden Ada: "More animals, sooner. We go again."')));
     if (rt0) rt0.remove(); cd.appendChild(w);
     ov.appendChild(cd); document.body.appendChild(ov); if (window.WH3 && WH3.end) WH3.end(ov, G, H);   // ?look=3d: my finished zoo beside the score
-    again.onclick = function () { ov.remove(); if (!ch) return newGame(opts); if (ch.level) quick.lvl = ch.level; playWin(ch.game < 3 ? { game: ch.game + 1, total: sum, maps: ch.maps, box: WH.leftover(G) } : null); };
+    again.onclick = function () { ov.remove(); if (!ch) return newGame(Object.assign({}, opts, { coach: 0 })); if (ch.level) quick.lvl = ch.level; playWin(ch.game < 3 ? { game: ch.game + 1, total: sum, maps: ch.maps, box: WH.leftover(G) } : null); };
     tt.onclick = function () { ov.remove(); title(); };
   }
 
   // ------------------------------------------------------------------ title, games, save
   function save() { if (opts.noSave || !G) return; try { localStorage.setItem('wh-save', WH.serialize(G)); } catch (e) { } }
   function hasSave() { try { var s = localStorage.getItem('wh-save'); return !!s && !WH.deserialize(s).over; } catch (e) { return false; } }   // a finished game is nothing to continue
+  function finished() { try { var s = localStorage.getItem('wh-save'); return !!localStorage.getItem('wh-finished') || !!(s && WH.deserialize(s).over); } catch (e) { return false; } }
+  function firstGame() { newGame({ sets: {}, rivals: 1, level: 'easy', first: 0, map: 'A', maps: dealMaps('A', 1, {}), coach: 1 }); }   // a newcomer's start: nothing to choose, the line under the table names the next move
   var quick = { n: 1, lvl: 'normal', len: 0, how: null, map: null, deal: null };   // real rules by default: the game ends when the tracks meet (REAL-GAME-DIFF.md); the 18-round house rule is no longer offered
   // the boxes a player can switch on: printed content only. Every one is on from the first visit; what the player switches off is remembered (new key: an old "off" was only the old default)
   var EXTRA = [['guests', 'Guests'], ['maps', 'New maps'], ['redrawn', 'Redrawn maps'], ['pack', 'Five plots'], ['wing', 'Sea Wing']];
@@ -870,7 +873,14 @@ var WHP = (function () {
       ct.onclick = function () { sfx('select'); go(); load(WH.deserialize(localStorage.getItem('wh-save')), {}); };
       big.appendChild(ct);
     }
-    var st = el('button', 'wh-primary wh-big' + (cont ? ' wh-big2' : ' wh-pulse'), 'Play'); st.id = 'wh-start'; st.type = 'button'; if (!cont) st.setAttribute('data-gx-primary', '');
+    var fresh = !finished();   // never finished a game: "First game" leads, Play waits below it
+    if (fresh) {
+      var fg = el('button', 'wh-primary wh-big' + (cont ? ' wh-big2' : ' wh-pulse'), 'First game'); fg.id = 'wh-first'; fg.type = 'button'; if (!cont) fg.setAttribute('data-gx-primary', '');
+      fg.appendChild(el('small', 'wh-withx', 'Easy, basic map'));
+      fg.onclick = function () { sfx('select'); go(); firstGame(); };
+      big.appendChild(fg);
+    }
+    var st = el('button', 'wh-primary wh-big' + (cont || fresh ? ' wh-big2' : ' wh-pulse'), 'Play'); st.id = 'wh-start'; st.type = 'button'; if (!cont && !fresh) st.setAttribute('data-gx-primary', '');
     if (cont) st.textContent = 'Play a new game';
     st.appendChild(el('small', 'wh-withx', extraWord(quick.sets)));
     st.onclick = function () { sfx('select'); playWin(); };
@@ -938,7 +948,7 @@ var WHP = (function () {
     };
     mw.appendChild(seg('Zoo map', [['first', 'Basic'], ['deal', 'Deal two'], ['row', 'Shared row'], ['pick', 'All']], quick.how, function (v) { quick.how = v; cards(); }));
     mw.appendChild(note); mw.appendChild(box); cards();
-    if (innerWidth < 720) op.insertBefore(mw, xa); else w.appendChild(mw);   // phone: the map choice stands before the extra boxes, above Start
+    if (innerWidth < 720) [mw, xl, xa].forEach(function (e) { op.insertBefore(e, xb); }); else w.appendChild(mw);   // phone: rivals, level and map above Start; the extra boxes after them
     op.appendChild(el('p', 'wh-solo', 'The game ends when somebody\'s appeal and conservation markers meet.'));
     var qb = el('button', 'wh-primary', ch ? 'Start game ' + ch.game + ' of 3' : 'Start game'); qb.id = 'wh-qstart'; qb.type = 'button';
     qb.onclick = function () { var cg = quick.n || !(ch || quick.three) ? null : { game: ch ? ch.game : 1, total: ch ? ch.total : 0, maps: (ch ? ch.maps : []).concat(quick.how === 'deal' ? quick.deal : [quick.map]), box: ch ? ch.box : null, sets: quick.sets }; try { GX.close(); } catch (e) { } T.hidden = true; document.body.classList.remove('wh-titleon'); quick.deal = null; quick.how = quick.how === 'first' ? 'deal' : quick.how; try { localStorage.setItem('wh-played', '1'); } catch (e) { } if (row) { row.maps[0] = quick.map; var rest = row.left.filter(function (m) { return m !== quick.map; }); row.after.forEach(function (s) { row.maps[s] = rest.splice(Math.floor(Math.random() * rest.length), 1)[0]; }); }
@@ -972,7 +982,7 @@ var WHP = (function () {
     for (var i = 1; i < n; i++) seats.push({ ai: o.level || 'easy', name: RIVALS[i - 1] });
     var go = { players: n, seats: seats, seed: o.seed || (Date.now() % 100000) + 1, map: o.map || 'A' }; if (o.first != null) go.first = o.first === 'random' ? Math.floor(Math.random() * n) : o.first; if (o.maps) go.maps = o.maps; if (o.meet) go.meet = o.meet; if (o.roundLim) go.roundLim = o.roundLim;
     if (n === 1) go.solo = o.level || 'easy'; if (o.friendly) go.friendly = true; if (o.sets) go.sets = o.sets; if (o.chal && o.chal.box) go.box = o.chal.box;
-    var g = WH.newGame(go); if (o.chal) g.chal = { game: o.chal.game, total: o.chal.total, maps: o.chal.maps, level: o.level, sets: o.chal.sets };
+    var g = WH.newGame(go); if (o.coach) g.coach = 1; if (o.chal) g.chal = { game: o.chal.game, total: o.chal.total, maps: o.chal.maps, level: o.level, sets: o.chal.sets };
     load(g, o);
   }
   function load(g, o) {

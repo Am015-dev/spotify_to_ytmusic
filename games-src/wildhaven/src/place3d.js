@@ -1,7 +1,7 @@
-/* Wildhaven in 3D, part 3: placing a building (?look=3d). The piece itself lies on the map: slide it with the finger or the mouse, it settles where it
+/* Wildhaven in 3D, part 3: placing a building (the normal look). The piece itself lies on the map: slide it with the finger or the mouse, it settles where it
    fits and turns by itself if only another side fits; "Turn it" swings it round the space you touched; green outline = yes, red outline and
    one reason = no. Every place it offers is one of the engine's own legal moves; Build here is the table's own button, laid beside the piece. */
-(function (W3) { 'use strict';
+(function (W3) { 'use strict'; if (window.GXL3 && !GXL3.may()) return;
   var cx = null, moves = [], shape = null, type = '', grab = null, hover = null, swallow = 0, noT = 0, face = 0, stay = null, D = window.WH_DATA;
   var DIR = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]], id3 = function (cs) { return cs.slice().sort().join('|'); };
   function axial(k) { var a = k.split(',').map(Number); return [a[1], a[0] - ((a[1] + (a[1] & 1)) >> 1)]; }
