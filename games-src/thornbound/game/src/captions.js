@@ -16,5 +16,5 @@ function capWhole(it){try{const x=plain(String(it&&it.text||'')),m=it&&it.m||{};
 // the reason a card left a Clash, said before the result
 function elimWhyLine(ev){try{const e=(ev.elims||[]).find(x=>x.k==='elim');if(!e)return '';const id=e.ids[0],s=(id/100)|0,who=(s===vs()?'Your ':sideName(s)+'\u2019s ')+TB.cardName(G,id),more=ev.elims.filter(x=>x.k==='elim').length-1,tail=more>0?' (+'+more+' more)':'';
   const by=e.by&&e.by[0]!=null&&e.by[0]!==id?TB.cardName(G,e.by[0]):'';
-  const why={Deadly:(by||'A Deadly card')+' is Deadly',drawback:'a rival card set it off','Blast Charge':'Blast Charge hits it','Night Blades':'its own Night Blades'}[e.why]||'it was eliminated';
+  const why={Deadly:(by||'A Deadly card')+' is Deadly',drawback:'a rival '+(/Heir joins/.test(e.t||'')?'Heir':'Follower')+' is there','Blast Charge':'Blast Charge hits it','Night Blades':'its own Night Blades'}[e.why]||'it was eliminated';
   return who+' leaves: '+why+tail+'.'}catch(x){return ''}}
