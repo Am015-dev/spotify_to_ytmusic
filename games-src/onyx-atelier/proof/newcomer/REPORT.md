@@ -1,4 +1,4 @@
-# Newcomer test, 27 Dec (Learn to play on phone 402x724 and laptop 2048x1085; one game each with the Glassworks, phone easy, laptop normal; one laptop game with ?look=3d; no code changed)
+# Newcomer test, 27 Dec (Learn to play up to the free practice (step 10) on phone 402x724 and laptop 2048x1085; one game each with the Glassworks, phone easy, laptop normal; one laptop game with ?look=3d; no code changed)
 1. LESSON POINTS AT A BAD MOVE. Learn to play, step 6, phone: spend the Favour. The line says "Now take gems or buy", but the ring sits on "Refill tray: Rival gets a Favour". Expected: ring on gems. Picture 1 left.
 2. JEWELS FROM NOWHERE. Step 8: I suddenly own 2 more jewels and 2 crowns; the line only says "Lesson gift: 3 Sapphire". Expected: "Lesson gift: 3 Sapphire and 2 jewels with crowns". Picture 1 right.
 3. GLASS I DO NOT HAVE. Own the Mixed dye, hold 0 glass, open a jewel: "tap to spend glass" is offered, the button lights up as chosen, and the price does not change. No reason is given. Expected: button off, "You have no glass" (`usable()` in ui.js never looks at my glass). Picture 2.
