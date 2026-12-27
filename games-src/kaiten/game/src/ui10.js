@@ -66,7 +66,11 @@ function hlpInit() {
   GXH.init({ game: 'kaiten-kitchen', defaultOn: false, steps: HLP_STEPS, rules: HLP_RULES, avoid: '#belt .hc[data-up="1"],#tbl .grp.usable,#rs .btn,#acts .btn,#labacts .lbtn' });
   GXH.bulb({ el: '#bulbbtn', suggest: hlpSuggest, rulesFor: () => hlpPhase() || 'pick' });
 }
-function hlpAfter() { hlpInit(); if (typeof GXH !== 'undefined') GXH.phase(hlpPhase()); }
+function hlpAfter() {
+  hlpInit(); if (typeof GXH === 'undefined') return;
+  const ph = hlpPhase(), c = !ph && GXH.state().cur; if (c && c.kind === 'bulb' && c.phase === 'pick' && canPick()) return;   // the hint stays until a tap
+  GXH.phase(ph);
+}
 hlpInit(); setInterval(() => { try { hlpAfter(); } catch (e) { } }, 450);
 { const _ng = newGame; newGame = function (mode) { if (mode === 'guided' && typeof GXH !== 'undefined') { hlpInit(); GXH.reset(); GXH.setEnabled(true); } return _ng.apply(this, arguments); }; }
 // ---- game feel (8 Nov): the Goal card, readable messages, a vibrate tick ----

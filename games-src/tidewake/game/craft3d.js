@@ -37,8 +37,8 @@ var CRAFT3 = (function () { 'use strict';
     g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(idx); g.computeVertexNormals(); c.add(g, blend(wood[0], '#ffe9bd', .42), null, 0);
     [-1, 1].forEach(function (s) { var L = []; for (i = 0; i <= 10; i++) { t = i / 10; L.push([X(t), top(t), s * W(t)]); } c.add(pipe(L, .016, .016, 16), sail, null, .008); });
     c.add(new T.BoxGeometry(.13, .09, .19), wood[1], at(-.31, .2, 0, 1), .012); c.add(new T.BoxGeometry(.17, .025, .24), sail, at(-.31, .255, 0, 1), .01);   /* the stern house, its roof in the captain's colour */
-    c.add(new T.ConeGeometry(.085, .15, 3), sail, at(.55, .02, 0, 1, 1, .5, 0, 0, -Math.PI / 2), .018);   /* the pointer in front of the bow, as on the chart */
     return c.geo(); }
+  function bowOf(sail) { return new Clay().add(new T.ConeGeometry(.1, .17, 3), sail, at(.56, .03, 0, 1, 1, .5, 0, 0, -Math.PI / 2), .02).geo(); }   /* the pointer in front of the junk, as on the chart: it alone turns with the course */
   function rigOf() {   /* a sheet for the upper part of the drawing: x -.46 .. .46, y .1 (deck) .. -.5 (mast top) */
     var g = new T.PlaneGeometry(.92, .62, 10, 6), P = g.attributes.position, U = g.attributes.uv; for (var i = 0; i < P.count; i++) { var x = P.getX(i), y = P.getY(i) + .19; U.setXY(i, x / .92 + .5, (y + .42) / .92); P.setXYZ(i, x, y + .12, .07 * Math.cos((x - .02) * 4.2) * Math.sin(Math.max(0, y + .12) * 4.6)); }
     return g; }
@@ -75,5 +75,5 @@ var CRAFT3 = (function () { 'use strict';
       else [-.3, -.2, -.1, 0, .1, .2, .3].forEach(function (x, i) { c.add(new T.ConeGeometry(.06, i % 2 ? .15 : .24, 4), p, h(at(x * .86, .34 - x * x * 2.1, 0, 1, 1, .45, 0, 0, -x * 3)), .012); });
     }
     return beasts[id] = c.geo(); }
-  return { rgb: rgb, blend: blend, Clay: Clay, at: at, ball: ball, pipe: pipe, toon: toon, hull: hullOf, rig: rigOf, rigTex: rigTex, picture: picture, beast: beastGeo, ink: INK3D, free: function () { for (var k in beasts) beasts[k].dispose(); beasts = {}; } };
+  return { rgb: rgb, blend: blend, Clay: Clay, at: at, ball: ball, pipe: pipe, toon: toon, hull: hullOf, bow: bowOf, rig: rigOf, rigTex: rigTex, picture: picture, beast: beastGeo, ink: INK3D, free: function () { for (var k in beasts) beasts[k].dispose(); beasts = {}; } };
 })();

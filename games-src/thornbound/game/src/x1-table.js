@@ -63,7 +63,7 @@ function tradables(seat,own){const I=TB.internal,G=I.G,X=G.x,P=G.pl[seat],L=[];
   P.mk.forEach((n,l)=>{if(n>0)L.push({v:'v'+l,label:'1 Veil marker at '+I.locName(l)})});
   if(G.fav.h===seat)L.push({v:'f',label:'the Kingdom\'s Favour'});
   for(const n of ((X.ch&&X.ch.own&&X.ch.own[seat])||[]))L.push(own?{v:'x'+n,label:'Charm '+TB.X1.CHARMS[n-1].nm}:{v:'y1',label:'1 charm'});
-  X.dc[seat].forEach((c,j)=>{if(c.m===-1)L.push({v:'d'+j,label:'a deal card'})});
+  X.dc[seat].forEach((c,j)=>{if(c.m===-1)L.push({v:'d'+j,label:'a deal card (Influence at the end)'})});
   return L.filter((x,i)=>L.findIndex(y=>y.v===x.v)===i);
 }
 
@@ -236,7 +236,15 @@ function init(){const I=TB.internal;
   };
 }
 
-Object.assign(TB.x=TB.x||{},{tableSetup,tableRound,tradables,give,allied,dealScore,tableAI,tableSel,broken,promised,passCard:pass});
+// Night marks that do not count: allies never remove each other's cards; Wax Seal stops rival Commands, Deadly included
+function liveMarks(E){const I=TB.internal,X=I.G.x;
+  if(X.al)for(const id in E){E[id]=E[id].filter(x=>!allied(I.own(x.src),I.own(+id)));if(!E[id].length)delete E[id]}
+  if(X.ch)for(const id in E){E[id]=E[id].filter(x=>x.why!=='deadly'||!TB.x.charmBlocks(I.own(x.src)));if(!E[id].length)delete E[id]}
+  return E}
+// allies in one Clash add their Strength: both of each pair get the sum; returns the pairs
+function allyTotals(tot,parts){const pairs=(TB.internal.G.x.al||[]).filter(p=>parts.includes(p[0])&&parts.includes(p[1])),ot=Object.assign({},tot);for(const [a,b] of pairs)tot[a]=tot[b]=ot[a]+ot[b];return pairs}
+
+Object.assign(TB.x=TB.x||{},{liveMarks,allyTotals,tableSetup,tableRound,tradables,give,allied,dealScore,tableAI,tableSel,broken,promised,passCard:pass});
 if(TB.internal)init();
 if(typeof module!=="undefined")module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);

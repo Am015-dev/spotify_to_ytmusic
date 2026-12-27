@@ -141,11 +141,11 @@ DIR.say1 = function (e, side) {   // one log line as a present-tense sentence (<
     case 'heal': return 'The relic rests: corruption goes down';
     case 'card': return DIR.w10(who + (me ? ' play ' : ' plays ') + tail(/plays (.+)$/), who + (me ? ' play a card' : ' plays a card'));
     case 'pol': if (/steps toward war/.test(x) && s) return DIR.w10(who + (me ? ' bring ' : ' brings ') + tail(/^(.+) steps toward war/) + ' nearer war', 'A nation steps toward war'); if (/wakes/.test(x)) return DIR.w10(tail(/^(.+?) wakes/) + ' wakes for war', 'A nation wakes for war'); return DIR.w10(who + (me ? ' call ' : ' calls ') + tail(/stir (.+)$/) + ' nearer war', who + (me ? ' call' : ' calls') + ' a nation nearer war');
-    case 'war': return DIR.w10(who + (me ? ' bring ' : ' brings ') + tail(/^(.+) goes to war/) + ' to war', 'A nation goes to war!');
+    case 'war': var n0 = tail(/^(.+) goes to war/), by = side || s; if (by !== s) return DIR.w10((by === T2.me() ? 'Your attack' : T2.rival() + '\'s attack') + ' brings ' + n0 + ' to war', 'The attack brings a nation to war'); return DIR.w10(who + (me ? ' bring ' : ' brings ') + n0 + ' to war', 'A nation goes to war!');   // the log names the nation's side; who moved is `side`
     case 'recruit': return (me ? 'You raise troops' : who + ' raises troops') + (tail(/ at (.+)$/) ? ' at ' + tail(/ at (.+)$/) : '');
     case 'hit': return DIR.w10(tail(/^(.+) takes/) + ' is hit', 'A town is hit');
-    case 'death': return DIR.w10(tail(/^(.+) falls/) + ' falls', 'A hero falls');
-    case 'hero': case 'minion': return DIR.w10(tail(/^(.+?) (?:rises|enters)/) + ' joins at ' + tail(/at (.+)$/), 'A new hero joins the war');
+    case 'death': return / falls/.test(x) ? DIR.w10(tail(/^(.+?) falls/) + ' falls', 'A hero falls') : DIR.w10(x.split(': ')[0]);
+    case 'hero': case 'minion': var j0 = x.match(/^(.+?) (?:rises|enters the war) at (.+)$/); return j0 ? DIR.w10(j0[1] + ' joins at ' + j0[2], 'A new hero joins the war') : DIR.w10(x.split(': ')[0], 'A new hero joins the war');   // a hidden people, a keeper or the mask: the log line has no place
     case 'charmove': return DIR.w10(tail(/^(.+) goes to/) + ' goes to ' + tail(/goes to (.+)$/), 'A hero moves');
     case 'retreat': return 'The defenders fall back to ' + tail(/retreat to (.+)$/);
     case 'siege': return 'The defenders fall back behind the walls';
@@ -162,12 +162,16 @@ DIR.why = function (c, evs, side) {   // which numbers change and what the rival
   var m = side === me ? null : DIR.on2(c, function () { return PACE.mean({ side: side, evs: evs }); }); if (m && m.why) out.push(m.why);
   return out.join(' ');
 };
+DIR.fate = function (ents, k) {   // a hero fell or the relic was seen: which tile did it, and is the relic seen now
+  var out = [], t = ents.filter(function (e) { return e.k === 'tile'; }).pop(); if (!t) for (var i = G.log.length - 1; i >= 0 && G.log[i].t === G.turn && !/^(card|company|battle|move)$/.test(G.log[i].k); i--) if (G.log[i].k === 'tile') { t = G.log[i]; break; }
+  if (t && /^Watch tile/.test(t.x)) out.push(t.x.replace(/ \(.*\)$/, '').replace(' + reveal', '') + '.'); if (k !== 'reveal' && ents.some(function (e) { return e.k === 'reveal'; })) out.push('The relic is seen now.'); return out.join(' ');
+};
 DIR.preview = function (m, side) {
   var c; try { c = aiClone(G); var s0 = AI.s; performMove(c, m); AI.s = s0; } catch (e) { return null; }
   var ents = c.log || [], evs = c.ev || [], rids = [], add = function (r) { if (r && REG[r] && rids.indexOf(r) < 0) rids.push(r); };
   var best = null, bp = 0; ents.forEach(function (e) { var p = DIR.PRI[e.k] || 0, s = p ? DIR.say1(e, side) : ''; if (s && p > bp) { bp = p; best = { e: e, s: s }; } });
   var mv = T2.movesOf(ents); mv.forEach(function (x) { add(x.from); add(x.to); });
-  if (best) DIR.ridsIn(best.e.x).forEach(add);
+  if (best) DIR.ridsIn(best.e.x).forEach(add); evs.forEach(function (e) { if (e.k === 'people' && best && /^(hero|minion)$/.test(best.e.k)) add(e.to); });
   evs.forEach(function (e) { if ((e.k === 'capture' || e.k === 'hit') && e.rid) add(e.rid); if (e.k === 'battle') { add(e.from); add(e.to); } });
   var round = evs.filter(function (e) { return e.k === 'round' && e.B; })[0], hunt = evs.filter(function (e) { return e.k === 'hunt' && e.rolls && e.rolls.length; })[0];
   if (G.F && c.F && (c.F.loc !== G.F.loc || hunt || (best && (best.e.k === 'company' || best.e.k === 'reveal' || best.e.k === 'taint')))) { add(G.F.road < 0 ? G.F.loc : null); add(c.F.road < 0 ? c.F.loc : null); }
@@ -175,8 +179,8 @@ DIR.preview = function (m, side) {
   if (best && (best.e.k === 'war' || best.e.k === 'pol')) Object.keys(NATIONS).forEach(function (n) { if (best.e.x.indexOf(NATIONS[n].n) >= 0) { try { add(T2.capOf(n)); } catch (e) { } } });
   var win = ents.filter(function (e) { return e.k === 'win'; })[0];
   if (win || c.win) { (G.scn && G.scn.goal && (G.scn.goal.rids || [G.scn.goal.rid]) || []).forEach(add); best = { e: win || { k: 'win', x: '' }, s: DIR.w10(String((win && win.x) || '').replace(/\.$/, ''), (c.win && c.win.side === T2.me() ? 'You win this chapter!' : T2.rival() + ' wins this chapter')) }; bp = 9; }
-  var cap = best ? DIR.w10(best.s) : '';
-  return { ents: ents, evs: evs, rids: rids.slice(0, 4), cap: cap, note: DIR.why(c, evs, side), pri: bp, round: round, hunt: hunt, moves: mv, battle: evs.some(function (e) { return e.k === 'battle'; }), c: c };
+  var cap = best ? DIR.w10(best.s) : '', loud = !!best && /^(death|reveal)$/.test(best.e.k);
+  return { ents: ents, evs: evs, rids: rids.slice(0, 4), cap: cap, note: ((loud ? DIR.fate(ents, best.e.k) + ' ' : '') + DIR.why(c, evs, side)).trim(), loud: loud, pri: bp, round: round, hunt: hunt, moves: mv, battle: evs.some(function (e) { return e.k === 'battle'; }), c: c };
 };
 // ---------------------------------------------------------------- the shot queue
 DIR.push = function (s) { s.id = (DIR.sid = (DIR.sid || 0) + 1); DIR.q.push(s); if (!DIR.cur) DIR.next(); };
@@ -190,7 +194,7 @@ DIR.next = function () {
     cam = DIR.frame(rids); if ((!cam || !cam.ok) && s.to && rids.length > 1) { cut = true; cam = DIR.frame([s.to]); }   // too far apart: frame the target, the origin is a ghost trail
   }
   s.log = DIR.L({ ev: 'shot', id: s.id, kind: s.kind, side: s.side, cap: s.cap, words: s.cap ? s.cap.split(' ').length : 0, rids: rids, stretch: DIR.stretch, cut: cut });
-  if (!s.replay && !s.roll && s.side !== T2.me()) DIR.turnShots.push({ rids: rids, cap: s.cap, moves: s.moves || [], kind: s.kind });
+  if (!s.replay && !s.roll && (s.side !== T2.me() || s.loud && s.auto)) DIR.turnShots.push({ rids: rids, cap: s.cap, moves: s.moves || [], kind: s.kind });
   var go = function () { DIR.wait(s.glided ? 250 : 120, function () { DIR.act(s, rids, cut); }); };
   if (cam) { s.glided = true; DIR.glide(cam, 420, 'shot', go); } else go();
 };
@@ -286,11 +290,11 @@ DIR.stage = function (m, byAI, auto) {
   if (!(p.moves.length || p.battle)) carry = null;
   var rids = (carry || []).concat(p.rids).filter(function (r, i, a) { return REG[r] && a.indexOf(r) === i; }).slice(0, 4);
   var dur = p.moves.length ? 1050 : p.hunt ? 800 : p.battle ? 550 : rids.length ? 450 : 250;
-  if (!byAI && !p.hunt && !p.battle && !p.evs.some(function (e) { return e.k === 'capture' || e.k === 'war'; })) {   // my own plain move: shown where I made it, unless it lands off the view
+  if (!byAI && !(auto && p.loud) && !p.hunt && !p.battle && !p.evs.some(function (e) { return e.k === 'capture' || e.k === 'war'; })) {   // my own plain move: shown where I made it, unless it lands off the view
     var V = DIR.view(); if (rids.every(function (r) { return DIR.where(r, V) !== 'off'; })) { DIR.mine = { cap: p.cap, note: p.note, rids: rids }; return false; }
   }
   var to = p.moves.length ? p.moves[p.moves.length - 1].to : (m && (m.to || m.rid)) || rids[rids.length - 1];
-  DIR.push({ kind: p.hunt ? 'watch' : p.battle ? 'attack' : p.moves.length ? 'march' : 'event', side: side, cap: p.cap, rids: rids, m: m, byAI: byAI, auto: auto, dur: dur, note: side === 'D' && T2.me() === 'D' && p.hunt ? '' : p.note, card: p.card, die: p.die, moves: p.moves, to: to });
+  DIR.push({ kind: p.hunt ? 'watch' : p.battle ? 'attack' : p.moves.length ? 'march' : 'event', side: side, cap: p.cap, rids: rids, m: m, byAI: byAI, auto: auto, dur: dur, note: side === 'D' && T2.me() === 'D' && p.hunt ? '' : p.note, card: p.card, die: p.die, moves: p.moves, to: to, loud: p.loud });
   return true;
 };
 // battle beats: attacker dice, defender dice, hits (the engine has not moved yet: the round is read from the copy)

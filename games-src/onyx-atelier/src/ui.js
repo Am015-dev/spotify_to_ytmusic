@@ -117,7 +117,7 @@ var UI = (function () {
   function stack(P, c) {
     var l = P.cards.filter(function (id) { var k = E.colourOf(P, id); return c === 'o' ? !k : k === c; }); if (!l.length) return '';
     var sum = l.reduce(function (n, id) { return n + E.card(id).pts; }, 0);
-    return '<span class="stk' + (l.length > 2 ? ' m3' : '') + (l.length > 4 ? ' m5' : '') + '" data-sum="' + (sum || '') + '" aria-label="' + plural(l.length, 'jewel') + ' bought, ' + plural(sum, 'point') + '">' + l.map(function (id) { var k = E.card(id); return '<i class="' + (c === 'o' ? '' : 'b-' + c) + '">' + (k.pts || '') + '</i>'; }).join('') + '</span>';
+    return '<span class="stk' + (l.length > 2 ? ' m3' : '') + (l.length > 3 ? ' m4' : '') + '" data-sum="' + (sum || '') + '" aria-label="' + plural(l.length, 'jewel') + ' bought, ' + plural(sum, 'point') + '">' + l.map(function (id) { var k = E.card(id); return '<i class="' + (c === 'o' ? '' : 'b-' + c) + '">' + (k.pts || '') + '</i>'; }).join('') + '</span>';
   }
   // what a sign means, written on the first jewel carrying it that I can buy; it goes with my turn
   var SIGN = { again: 'Extra turn', token: 'Extra gem', priv: 'Favour', steal: 'Steal a gem' };
@@ -209,9 +209,9 @@ var UI = (function () {
       else if (q) { s = q.h === 'wild' ? 'Tap a colour to match' : q.h === 'tok' ? 'Take one more ' + NAME[q.c] : q.h === 'steal' ? "Tap a rival's gem to take" : q.h === 'royal' ? 'Choose a patron' : 'Tap your gems to return ' + q.n; t = (q.h === 'disc' || q.h === 'steal' ? '' : t) || (q.h === 'disc' ? 'You may hold ' + lim().hand + ' at most' : q.h === 'steal' ? 'It goes to your gems' : ''); }
       else if (U.mode === 'fav') { s = 'Favour: tap any gem'; t = 'It is yours, and you still get your turn'; }
       else if (U.mode === 'res') { s = 'Gold: tap a jewel to keep'; t = 'You take the Gold now and pay for the jewel later'; }
-      else if (U.sel.length) { s = U.sel.length < 3 ? 'Add a ringed gem, or Take' : 'Tap Take'; t = U.why || U.sel.some(function (c) { return g.board[c] === 'v'; }) && news('glass', 'Glass buys workshop cards. Taking 3 gives your rival a Favour.') || t || lastLine() || gems(U.sel.map(function (c) { return g.board[c]; })); }
+      else if (U.sel.length) { s = U.sel.length < 3 && g.board.some(function (x, i) { return U.sel.indexOf(i) < 0 && cellGlow(i); }) ? 'Add a ringed gem, or Take' : 'Tap Take'; t = U.why || U.sel.some(function (c) { return g.board[c] === 'v'; }) && news('glass', 'Glass buys workshop cards. Taking 3 gives your rival a Favour.') || t || lastLine() || gems(U.sel.map(function (c) { return g.board[c]; })); }
       else if (onlyRefill()) s = 'No moves: refill the tray';
-      else { s = 'Your turn: take up to 3 in a line, or buy'; t = (g.x2 && g.pl[0].t.v ? news('shop', $('#dock').offsetParent ? 'Your glass buys workshop cards: open the Jewel market.' : 'Your glass buys workshop cards. Tap one to read it.') : '') || t || lastLine() || 'Up to 3 gems in a line'; }
+      else { s = 'Your turn: take up to 3 in a line, or buy'; t = (g.x2 && g.pl[0].t.v ? news('shop', $('#dock').offsetParent ? 'Your glass buys workshop cards: open the Jewel market.' : 'Your glass buys workshop cards. Tap one to read it.') : g.x2 ? news('glass', 'New: glass on the tray buys the workshop cards in the market.') : '') || t || lastLine() || 'Up to 3 gems in a line'; }
       t = t || lastLine();
     }
     if (U.guide && U.tut && !U.say && !g.over && g.turn === 0 && !U.busy && !g.pend && !U.mode && !U.sel.length) { s = U.guide.say; t = U.guide.sub; }
@@ -250,7 +250,7 @@ var UI = (function () {
     else { w.style.top = Math.round(a.bottom + 4) + 'px'; w.style.left = ''; w.style.width = ''; }
     var room = innerHeight - parseFloat(w.style.top) - 4; if (w.offsetHeight > room) w.style.scale = Math.max(.7, room / w.offsetHeight).toFixed(3);
   }
-  function winSync() { var g = G(), c = $('#app').classList, ph = !c.contains('wide') && !c.contains('tbl'); c.toggle('drawer', ph); if (!ph) { winSet(g && mustPick() ? 'mkt' : null); return overTray(); } overTray(); winSet(ph && g && !g.over ? winNeed() || (g.turn === 0 && !U.busy ? WIN.man : null) : null); }
+  function winSync() { var g = G(), c = $('#app').classList, ph = !c.contains('wide') && !c.contains('tbl'); c.toggle('drawer', ph); if (!ph) { winSet(g && mustPick() && !c.contains('wide') ? 'mkt' : null); return overTray(); } overTray(); winSet(ph && g && !g.over ? winNeed() || (g.turn === 0 && !U.busy ? WIN.man : null) : null); }
   function winTap(w) { if (WIN.open === w) { WIN.man = null; if (winNeed() === 'mkt' && U.mode === 'res') { U.mode = null; U.resGold = null; } } else WIN.man = w; LS('oa_win', WIN.man || null); render(); }
   function layout() {
     layoutGrid(); fitStatus(); if (WIN.open) overTray();
@@ -454,6 +454,8 @@ var UI = (function () {
   function bigCard(id) { return '<div class="' + cardCls(id) + '" style="--cw:100%;--ch:100%">' + cardHtml(id) + '</div>'; }
   function dealt(l, i) { var c = document.querySelector('.card[data-l="' + l + '"][data-i="' + i + '"]'), a = rectOf(document.querySelector('.card.back[data-deck="' + l + '"]')), b = rectOf(c); if (c && a && a.width && b && c.animate && !calm()) c.animate([{ transform: 'translateX(' + (a.left - b.left) + 'px)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.3,.6,.3,1)' }); }
   function after() {
+    // one colour to match is no choice: match it, do not ask
+    var w = U.G && !U.G.over && U.G.pend && U.G.pend.h === 'wild' && human() && E.validMoves(U.G); if (w && w.length === 1) return act(w[0]);
     var g = G();
     if (g.over) { save(true); setTimeout(result, 900); return; }
     if (g.turn === 1) { if (hot()) passOn(); else aiTurn(); return; }
@@ -508,7 +510,7 @@ var UI = (function () {
     if (g.pend && g.pend.roy !== undefined && m.t !== 'done') return 'From ' + PAT[g.pend.roy].n;
     if (m.t === 'royal') return 'A patron visits: ' + (p ? 'the rival' : 'you') + ' reached ' + (g.pl[p].roy.length ? 6 : 3) + ' crowns';
     if (m.t === 'fav') return 'The scroll goes back to the pile';
-    if (m.t === 'take') { var n = E.held(g.pl[p]) + m.cells.length; return p ? 'The rival now holds ' + n : 'You now hold ' + n + '. Then ' + who(1) + ' plays'; }
+    if (m.t === 'take') { var n = E.held(g.pl[p]) + m.cells.length; return p ? 'The rival now holds ' + n : 'You now hold ' + n + '. ' + (n > lim().hand ? 'Return ' + (n - lim().hand) + ' first' : 'Then ' + who(1) + ' plays'); }
     return '';
   }
   // why he takes these gems: the market jewel they bring closest (never one he keeps: that may be secret)
@@ -612,7 +614,7 @@ var UI = (function () {
     var gold = U.resGold !== null ? U.resGold : g.board.indexOf('o');
     var resM = !shop && src.res === undefined && gold >= 0 ? { t: 'reserve', gold: gold, l: src.l, i: src.i } : null;
     var able = function () { if (Object.keys(use).length) buyM.use = use; else delete buyM.use; return human() && !g.pend && legalMove(buyM); }, canBuy = able(), canRes = human() && !g.pend && resM && legalMove(resM);
-    if (U.tut && U.tut.allow) { if (canBuy && !U.tut.allow(buyM)) canBuy = false; if (canRes && !U.tut.allow(resM)) canRes = false; }
+    if (U.tut && U.tut.allow) { if (canBuy && !U.tut.allow(buyM, true)) canBuy = false; if (canRes && !U.tut.allow(resM, true)) canRes = false; }
     var h = shop ? '<div class="zoom"><div class="card work">' + workHtml(id) + '</div><div class="info"><h3>' + c.n + '</h3><p><b>' + workWords(id)[0] + '.</b> ' + workWords(id)[1] + '</p>' : '<div class="zoom"><div class="' + cardCls(id) + '">' + cardHtml(id) + '</div><div class="info"><h3>' + (c.b && c.b !== 'x' ? NAME[c.b] + ' ' : '') + TIER[c.lvl - 1] + '</h3>';
     if (!shop) { if (c.b === 'x') h += '<p>Joins one of your colours and makes it 1 cheaper.</p>'; else if (c.b) h += '<p>Every jewel you buy later costs ' + c.n + ' ' + NAME[c.b] + ' less.</p>'; else h += '<p>No colour. Worth points only.</p>'; }
     if (c.pts || c.cr) h += '<p>' + [c.pts ? plural(c.pts, 'point') : '', c.cr ? plural(c.cr, 'crown') : ''].filter(Boolean).join(' · ') + '</p>';
@@ -639,7 +641,8 @@ var UI = (function () {
     }
     function paintUse() {
       var u = d.querySelector('#uses'), l = usable(); U.use = use; if (!u) return; pr = E.price(P, id, null, use, shop); swap = {}; paint();
-      u.innerHTML = l.length ? '<p>Your workshop: tap to spend glass.</p><div class="gsr">' + l.map(function (x) { var n = count(x[0], x[1]); return '<button class="btn usb' + (n ? ' on' : '') + '" data-use="' + x[0] + ':' + x[1] + '" aria-pressed="' + !!n + '" aria-label="' + E.SHOP[x[0]].n + ': ' + x[3] + ' glass for ' + x[2] + ' ' + NAME[x[1]] + (n ? ', ' + n + ' times' : '') + '">' + (x[3] * Math.max(1, n)) + OART.gm('v') + '<span>\u2212' + (x[2] * Math.max(1, n)) + '</span>' + OART.gm(x[1]) + '</button>'; }).join('') + '</div>' : '';
+      var have = P.t.v || 0, off = function (x) { return !count(x[0], x[1]) && have < x[3] && !(P.t.o > 0 && x[2] > x[3]); };
+      u.innerHTML = l.length ? '<p>' + (l.every(off) ? (have ? 'Not enough glass for your workshop.' : 'You have no glass.') : 'Your workshop: tap to spend glass.') + '</p><div class="gsr">' + l.map(function (x) { var n = count(x[0], x[1]); return '<button class="btn usb' + (n ? ' on' : '') + '"' + (off(x) ? ' disabled' : '') + ' data-use="' + x[0] + ':' + x[1] + '" aria-pressed="' + !!n + '" aria-label="' + E.SHOP[x[0]].n + ': ' + x[3] + ' glass for ' + x[2] + ' ' + NAME[x[1]] + (n ? ', ' + n + ' times' : '') + '">' + (x[3] * Math.max(1, n)) + OART.gm('v') + '<span>\u2212' + (x[2] * Math.max(1, n)) + '</span>' + OART.gm(x[1]) + '</button>'; }).join('') + '</div>' : '';
       [].forEach.call(u.querySelectorAll('[data-use]'), function (e) { e.onclick = function () { var a = e.dataset.use.split(':'); tapUse(+a[0], a[1]); paintUse(); }; });
     }
     // spare gold: tap a gem of the payment to keep it and pay a gold for it, tap again to take that back
@@ -647,7 +650,7 @@ var UI = (function () {
     function paint() {
       var q = Object.keys(swap).length ? E.goldPay(P, pr, swap) : pr, left = P.t.o - q.gold, all = [];
       if (Object.keys(swap).length) buyM.gold = swap; else delete buyM.gold;
-      var may = able(); if (U.tut && U.tut.allow && may && !U.tut.allow(buyM)) may = false; b.disabled = !may;
+      var may = able(); if (U.tut && U.tut.allow && may && !U.tut.allow(buyM, true)) may = false; b.disabled = !may;
       d.querySelector('#paybox').innerHTML = pr.ok ? 'You pay ' + chips(q.pay, q.gold) + (q.gold ? '<small class="gfor">Gold stands in for the gem you ' + (Object.keys(swap).length ? 'keep' : 'lack') + '.</small>' : '') : 'You are short ' + plural(pr.short, 'token') + ' (gold counts as any).';
       if (!may || U.tut || !(P.t.o > pr.gold && Object.keys(pr.pay).length)) { sw.innerHTML = ''; return; }
       Object.keys(pr.pay).forEach(function (k) { for (var n = 0; n < pr.pay[k]; n++) { var on = n < (swap[k] || 0); all.push('<button class="gsw' + (on ? ' on' : '') + '" data-k="' + k + '" data-on="' + (on ? 1 : 0) + '"' + (on || left > 0 ? '' : ' disabled') + ' aria-pressed="' + on + '" aria-label="' + NAME[k] + (on ? ': paid with gold' : ': pay with gold instead') + '">' + OART.gm(on ? 'o' : k) + '</button>'); } });

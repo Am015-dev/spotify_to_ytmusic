@@ -14,26 +14,26 @@ const on=(...k)=>()=>k.some(xplays),when=(k,...b)=>xplays(k)?b:[],both=()=>[['wa
 const PAGES=()=>{const W=both(),names=W.map(x=>`the [[${x[0]==='wave'?'wave':'mael'}|${x[1]}]]`).join(' and '),plain=W.map(x=>x[1]).join(' and '),C=xplays('cannon'),R=xplays('rift');return [
  {id:'win',title:'How you win',blocks:[
   ['line','Be the <b>last junk afloat</b>. The last one wins the lantern.'],
-  ['row',J(1),'Your junk','You never steer it. You lay current tiles, and the wake lines carry it.'],
+  ['row',J(1),'Your junk','You never steer it. You lay tiles, and their wakes carry it.'],
   ['row',HP.edge,'The edge','Sail off the chart and you sink.'],
   ['row',HP.crash,'Other junks','Two junks ending on one wake can sink each other.'],
   ['row',lev(4),'Leviathans','They wander the chart and sink junks.'],
   ['line','If the last junks sink together, they share the win.']]},
  {id:'turn',title:'Your turn in steps',blocks:[
   ['step','<b>Roll</b> the gold and blue dice. A total of 6, 7 or 8 [[roll|wakes the leviathans]].'],
-  ['step','<b>Place</b> one [[place|current]] on the square in front of your junk.'],
-  ['step','<b>Sail.</b> Your junk follows the wake line to its open end.'],
+  ['step','<b>Place</b> one [[place|tile]] on the square in front of your junk.'],
+  ['step','<b>Sail.</b> Your junk follows the wake to its open end.'],
   ['step','<b>Draw</b> back up to three tiles. The next captain plays.'],
   ['note','Before the first turn, every captain picks a gold start mark on the edge.']]},
- {id:'place',title:'Laying a current',blocks:[
-  ['row',tile(0),'A current','Four wake lines on one tile. Your junk rides the line it enters.'],
+ {id:'place',title:'Laying a tile',blocks:[
+  ['row',tile(0),'A tile','Four wakes on one tile. Your junk rides the wake it enters.'],
   ['row',HP.rot,'Turn it','Any of four ways. A laid tile stays where it is.'],
   ['row',HP.tile,'Place it','Only on the square in front of your junk.'],
   ['line','You may not lay a tile that sinks you, loops forever, or puts two junks on one wake going the same way. If every tile does, you must take one.']]},
  {id:'sail',title:'Sailing',blocks:[
   ['row',HP.line,'Follow the wake','Your junk rides every tile already laid, up to an open end.'],
   ['row',HP.junk,'Other junks move too','If your tile extends their wake, they sail it in the same turn.'],
-  ['row',J(0),'Passing is safe','Two junks may cross the same tile on different lines.'],
+  ['row',J(0),'Passing is safe','Two junks may cross the same tile on different wakes.'],
   ['row',HP.swap,'Elimination bonus','If your tile sinks someone, you may swap tiles from your hand for theirs. The rest go to the bottom of the pile.'],
   ['note','In teams you get no bonus for sinking a teammate.']]},
  {id:'sink',title:'What sinks a junk',blocks:[
@@ -50,41 +50,41 @@ const PAGES=()=>{const W=both(),names=W.map(x=>`the [[${x[0]==='wave'?'wave':'ma
  {id:'levs',title:'How leviathans move',blocks:[
   ['row',die(2,'r'),'1 to 5','Swim one square north, east, south or west, or make a quarter turn.'],
   ['row',die(6,'r'),'6','It stays, and a new leviathan rises.'],
-  ['row',lev(9),'Onto a current','The tile goes to the bottom of the pile. Junks on it sink.'],
+  ['row',lev(9),'Onto a tile','The tile goes to the bottom of the pile. Junks on it sink.'],
   ['row',HP.crash,'Onto a leviathan','The one standing still is destroyed.'],
   ['row',HP.edge,'Off the chart','It is gone for good.'],
   ['note','Tap a leviathan on the chart to read its arrows.']]},
  {id:'example',title:'One turn',blocks:[
   ['example',example,'You roll gold 3 and blue 4. That is 7, so the leviathans move first. You still float.'],
-  ['step','You lay a current at your bow.'],
+  ['step','You lay a tile at your bow.'],
   ['step','Your junk sails in from the left and crosses it.'],
-  ['step','It rides on over the current there, and turns south.'],
+  ['step','It rides on over the tile there, and turns south.'],
   ['step','The square below is empty. You stop and draw one tile.']]},
  {id:'setup',title:'Setting up',blocks:[
-  ['row',HP.tile,'Three tiles each','From a pile of 56 currents.'],
+  ['row',HP.tile,'Three tiles each','From a pile of 56 tiles.'],
   ['table',[['Captains','Leviathans'],['2 to 4','6'],['5 or 6','5'],['7 or 8','4']]],
   ['row',HP.dice,'Where they rise','Gold die is the column, blue die the row, counted from the bottom. 1 to 6 mean the 2nd, 3rd, 4th, 4th, 5th and 6th. The outer ring is never rolled. A taken square is rolled again.'],
   ['row',HP.mark,'Start marks','All junks take a mark before the first tile. A new game starts with the first captain.'],
   ['line','If a leviathan blocks your start, you may move to another mark on that edge.']],size:[64,64]},
  {id:'interrupt',on:on('cannon','rift'),title:[C&&'Deck Cannon',R&&'Rift Gate'].filter(Boolean).join(' and '),blocks:[
   ...when('cannon',['row',cannonArt,'Deck Cannon (5)','Fire it when a leviathan is about to sink you, even out of turn. Or, instead of a tile, shoot one beside your junk\'s tile or its front square.'],
-  ['line','It goes to the bottom of its pile. You may show a new cannon and draw again. Hold two at most.']),
-  ...when('rift',['row',gateArt,'Rift Gate (1)','Play it instead of a current, or to escape a sinking.']),
+  ['line','The cannon leaves the game. The leviathan goes to the bottom of its pile. You may redraw a new cannon. Hold two.']),
+  ...when('rift',['row',gateArt,'Rift Gate (1)','Play it instead of a tile, or to escape a sinking.']),
   ['note','Out of turn you have a short timer. Then the computer picks its best advice.']]},
  {id:'gate',on:on('rift'),title:'Through the Rift Gate',blocks:[
   ['row',gateArt,'It stays','On its square for the whole game.'],
   ['row',HP.dice,'Thrown','Junks and leviathans that touch it go to a square rolled on the dice.'],
-  ['row',HP.line,'Ride on','On a current, choose a wake and a direction. On an empty square, lay a current from your hand first.'],
+  ['row',HP.line,'Ride on','On a tile, choose a wake and a direction. On an empty square, lay a tile from your hand first.'],
   ['line','Junks move one at a time, the captain on turn last. Rescued out of turn, your gate lies at your bow. No room there? Beside your junk.']]},
  {id:'wave',on:on('wave'),title:'Rogue Wave',blocks:[
   ['row',()=>expArt('wave'),'A wave across the chart','It sweeps the whole row or column across its heading.'],
-  ['row',die(4,'r'),'Roll to stay afloat','A junk in its line, by sailing or because the wave moved, rolls one die. It must reach the strength, or it capsizes.'],
+  ['row',die(4,'r'),'Roll to stay afloat','A junk in its path, by sailing or because the wave moved, rolls one die. It must reach the strength, or it capsizes.'],
   ['table',[['The wave','Strength'],['New','2'],['After one or two moves','3'],['Later','4']]],
   ['line','It moves one square each round, spares the tiles, and is gone when it leaves the chart.']]},
  {id:'mael',on:on('maelstrom'),title:'Maelstrom',blocks:[
   ['row',()=>expArt('mael'),'A whirlpool','It moves only on calm rolls, when the leviathans stay still.'],
   ['table',[['Die','It goes'],['1 to 4','The way of that arrow on its tile'],['5 or 6','Nowhere']]],
-  ['line','It destroys whatever it enters, leviathans and junks too. A current it destroys leaves the game. Off the chart, it is gone.']]},
+  ['line','It destroys whatever it enters, leviathans and junks too. A tile it destroys leaves the game. Off the chart, it is gone.']]},
  {id:'modes',title:'Other ways to play',blocks:[
   ['row',J(2),'Teams','4, 6 or 8 captains in two teams, every other seat. You may lay a tile for a teammate. The last team afloat wins.'],
   ['row',J(3),'Solo','Six leviathans. Outlast all ten. The top bar shows how many are still to rise.'],
@@ -95,9 +95,9 @@ const PAGES=()=>{const W=both(),names=W.map(x=>`the [[${x[0]==='wave'?'wave':'ma
   ['table',[['To do this','Use'],['Choose a tile','Tap it, or 1 2 3'],['Turn it','Turn buttons, R or Q'],['Lay it','Place, or Enter'],['Start','Tap a gold mark'],['Close a popup','Esc']]],
   ['line','<b>Hint</b> explains a danger. It never picks your tile.']]},
  {id:'about',title:'About this version',blocks:[
-  ['line','The base box is in: the chart and its numbers, the currents and how many of each, the ten leviathan tiles. Names, pictures and texts are ours.'],
-  ['line','Two of the 56 currents could not be read. We take them to be two copies of the one pattern not seen.'],
-  ['line','Not in the game yet: the Deepwater Perils box. See Boxes and cards.']]},
+  ['line','The base box is in: the chart and its numbers, the tiles and how many of each, the ten leviathan tiles. Names, pictures and texts are ours.'],
+  ['line','Two of the 56 tiles could not be read. We take them to be two copies of the one pattern not seen.'],
+  ['line',PERILS?'The Deepwater Perils pieces are in too. See Boxes and cards.':'Not in the game yet: the Deepwater Perils box. See Boxes and cards.']]},
  {id:'guess',title:'Our own choices',blocks:[
   ['line','Where the published rules did not say, we chose.'],
   ['line','Head on wakes sink both junks.'],

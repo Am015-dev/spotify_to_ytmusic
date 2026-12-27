@@ -8,7 +8,7 @@ async function run(b, url, W, H) {
   await p.goto(url); await p.waitForFunction(() => document.querySelector('#start [data-a=first]'));
   const step = m => process.env.V && console.log(tag, m); const quick = () => p.evaluate(() => { AIDELAY = 1; hold = anim = tallyPop = () => Promise.resolve(); });
   const tap = async s => { const e = p.locator(s).locator('visible=true').first(); await e.tap({ timeout: 5000 }); };
-  const mine = () => p.waitForFunction(() => canPick() && !document.documentElement.classList.contains('kkmoving') || document.querySelector('.fgend'), null, { timeout: 15000 });
+  const mine = () => p.waitForFunction(() => canPick() && !document.documentElement.classList.contains('kkmoving') || document.querySelector('.fgend, [data-a=fgres]'), null, { timeout: 15000 });
   await tap('[data-a=first]'); await quick(); const lines = new Set(); let choices = 0;
   const check = async () => { const s = await p.evaluate(() => { const e = document.querySelector('#prompt'), r = e.getBoundingClientRect(), k = document.querySelector('#prompt .kt'); return { t: e.innerText.trim(), cut: k ? k.scrollHeight - k.clientHeight : 0, in: r.left >= 0 && r.right <= innerWidth, out: [...document.querySelectorAll('#belt .hc')].filter(x => { const q = x.getBoundingClientRect(); return q.left < -2 || q.right > innerWidth + 2 || q.bottom > innerHeight + 2; }).length }; });
     lines.add(s.t); ok(s.t && s.t.split(/\s+/).length <= 12, 'line: "' + s.t + '"'); ok(s.cut <= 1 && s.in, 'line cut off: ' + s.t); ok(!s.out, s.out + ' dishes off screen'); };
@@ -21,7 +21,7 @@ async function run(b, url, W, H) {
   const was = await p.evaluate(() => [G.round, G.turn, G.players[0].table.length, FG.line].join()); await p.reload(); await p.waitForFunction(() => document.querySelector('#start [data-a=first]'));
   ok(/stage 1 of 4/.test(await p.innerText('#start [data-a=first]')), 'title does not offer to go on'); await tap('[data-a=first]'); await quick(); await mine();
   ok(await p.evaluate(() => [G.round, G.turn, G.players[0].table.length, FG.line].join()) === was, 'reload lost the table');
-  const stage = async () => { for (let i = 0; i < 12; i++) { await mine(); if (await p.locator('.fgend').count()) return; await check(); await pick(0); await p.waitForTimeout(60); } };
+  const stage = async () => { for (let i = 0; i < 12; i++) { await mine(); if (await p.locator('[data-a=fgres]').count()) { ok(!await p.locator('.fgend').count(), 'the stage window opened over the table'); await tap('[data-a=fgres]'); } if (await p.locator('.fgend').count()) return; await check(); await pick(0); await p.waitForTimeout(60); } };
   await stage(); ok(await p.locator('.fgend').count(), 'no end of stage 1'); ok(/You|Odile|level/.test(await p.innerText('.fgv')), 'no verdict'); await tap('[data-a=fgnext]'); await mine(); ok(await p.evaluate(() => FG.stage === 2 && G.round === 2 && G.turn === 1), 'stage 2 did not start');
   await stage(); await tap('[data-a=fgskip]'); await p.waitForTimeout(200); ok(/Stage 3/i.test(await p.innerText('.fgend')), 'skip did not play stage 3 out'); ok(!await p.evaluate(() => KK.FIRST && G.phase !== 'over'), 'stage 3 not over');
   await tap('[data-a=fgnext]'); await mine(); ok(await p.evaluate(() => FG.stage === 4 && G.np === 3 && !G.deals && G.hand === 9), 'stage 4 is not the full game'); await check(); await pick(1); await mine(); await check();

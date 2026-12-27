@@ -156,7 +156,7 @@ O3.wake = wake;
 function stamps() { var s = new T.Scene(), c = new T.PerspectiveCamera(12, 1, 1, 30), out = document.createElement('canvas'), x = out.getContext('2d'), rules = []; out.width = out.height = 144; sunFor(s, 1); c.position.set(0, 4.3, 1.1); c.up.set(0, 0, -1); c.lookAt(0, 0, 0);
   O3.KINDS.forEach(function (k) { var m = crowd(k, 1); m.castShadow = false; m.put(mx.identity(), 1, 0); m.done(); s.add(m); shoot(s, c, 144, 144, x); s.remove(m); m.geometry.dispose(); m.dispose();
     rules.push(':is(.l3 .ps .cols,.l3 .fly,.l3 #ask,.l3 .cell .gh,.l3 .pcols) .gm:has(use[href="#gm-' + k + '"]){background:url(' + out.toDataURL() + ') center/112% no-repeat}'); });
-  rules.push(':is(.l3 .ps .cols,.l3 .fly,.l3 #ask,.l3 .cell .gh,.l3 .pcols) .gm:not(img)>use{display:none}.l3 .fly .card .gm{background:none!important}.l3 .fly .card .gm>use{display:inline!important}.l3 .fly>.gm{filter:drop-shadow(0 6px 5px rgba(20,10,0,.45))}'); css.textContent += '\n' + rules.join('\n'); }
+  rules.push(':is(.l3 .ps .cols,.l3 .fly,.l3 #ask,.l3 .cell .gh,.l3 .pcols) .gm:not(img)>use:is(' + O3.KINDS.map(function (k) { return '[href="#gm-' + k + '"]'; }).join() + '){display:none}.l3 .fly .card .gm{background:none!important}.l3 .fly .card .gm>use{display:inline!important}.l3 .fly>.gm{filter:drop-shadow(0 6px 5px rgba(20,10,0,.45))}'); css.textContent += '\n' + rules.join('\n'); }
 
 // ---------- on and off
 var eyes;

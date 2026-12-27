@@ -358,7 +358,7 @@ function renderEstate(box, seat, s) {
   var es = box || $('#es'), who = seat == null ? shownSeat() : seat, p = G.P[who], mp = VB.mapOf(p), S = s || L.s, W = box ? S * mp.w * 1.732 + 4 : L.ew, HH = box ? S * (mp.h * 1.5 + .5) + 4 : L.eh, mine = !box && who === UI.view;
   es.innerHTML = ''; if (p.stew) { es.appendChild(stewEl(p, !!box)); if (box) es.style.cssText = 'background:none;width:auto;height:auto'; return; } if (box) { es.style.width = W + 'px'; es.style.height = HH + 'px'; es.style.setProperty('--hex', Math.floor(S * 1.732 + 1) + 'px'); es.style.setProperty('--sc', VB.SEATCOL[who]); }
   var host = es; if (!box) { host = h('div', { id: 'esin', style: 'width:' + W + 'px;height:' + HH + 'px' }); es.appendChild(host); camClamp(); camApply(host); }
-  var E3 = !box && window.EST3 && EST3.ok(p) ? EST3.fit(mp, W, HH) : null, XY = function (c) { return E3 ? EST3.at(c) : cellXY(c, S, W, HH); }; if (E3) S = E3.s; if (!box) es.classList.toggle('est3', !!E3);   /* ?look=3d (estate3d.js): the same spaces, lying in the 3D land */
+  var E3 = window.EST3 && EST3.ok(p) ? box ? EST3.small(p, mp, W, HH, who) : EST3.fit(mp, W, HH) : null, XY = function (c) { return E3 ? (box ? E3 : EST3).at(c) : cellXY(c, S, W, HH); }; if (E3) S = E3.s; if (!box) es.classList.toggle('est3', !!E3);   /* ?look=3d (estate3d.js): the same spaces, lying in the 3D land */
   var his = box && UI.last && UI.last.cells[seat] || [], glow = {}, xid = box && box.getAttribute('data-x');
   if (mine) litBy('place').forEach(function (m) { glow[m.cell] = 1; });
   VB.mapOf(p).CELLS.forEach(function (c) {
@@ -375,11 +375,11 @@ function renderEstate(box, seat, s) {
   if (mine) VB.fields(G, who).forEach(function (f) {   /* a tag on every field I can build in: how far it is and what closing it brings now */
     if (!f.reach) return;
     var at = f.left.map(function (c) { return XY(mp.CELLS[c]); }).sort(function (a, b) { return b.y - a.y || a.x - b.x; })[0];
-    var tg = host.appendChild(h('span.ftag' + (f.left.length === 1 ? '.one' : ''), { style: 'left:' + at.x + 'px;top:' + (at.y + S * (E3 ? E3.flat * .68 : .66)) + 'px', title: f.left.length + ' missing. Closed now: ' + f.now + ' points' + (f.next ? ', next season ' + f.next : '') }, [f.size > 1 ? h('i', { text: f.have + '/' + f.size }) : null, h('b', { text: '+' + f.now })]));
-    if (E3) { $('#ec-' + at.i).classList.add('tagged'); if (mp.CELLS[at.i].nb.some(function (n) { return mp.CELLS[n].r > mp.CELLS[at.i].r && !p.estate[n] && mp.CELLS[n].nb.some(function (k) { return p.estate[k]; }); })) tg.classList.add('tight'); }   /* the rows lie closer together: the short tag leaves the number below it free */
+    var tg = host.appendChild(h('span.ftag' + (f.left.length === 1 ? '.one' : ''), { style: 'left:' + at.x + 'px;top:' + (at.y + S * (E3 ? E3.flat * .42 : .66)) + 'px', title: f.left.length + ' missing. Closed now: ' + f.now + ' points' + (f.next ? ', next season ' + f.next : '') }, [f.size > 1 ? h('i', { text: f.have + '/' + f.size }) : null, h('b', { text: '+' + f.now })]));
+    if (E3) { $('#ec-' + at.i).classList.add('tagged'); return; }   /* in 3D the tag lies inside its own space, so it hides nothing and keeps its count */
     tags.forEach(function (o) { if (Math.abs(o.y - at.y) < 20 && Math.abs(o.x - at.x) < (S > 40 ? 92 : 72)) { o.e.classList.add('tight'); tg.classList.add('tight'); } }); tags.push({ x: at.x, y: at.y, e: tg });   /* two tags side by side on small spaces: only the points, so none hides the other */
   });
-  if (E3) EST3.show(es, p, mp, W, HH, who, glow);
+  if (E3) if (box) E3.put(es); else EST3.show(es, p, mp, W, HH, who, glow);
 }
 /* ---- my edge of the table: dice, line, storage, crates, silver, workers, one or two buttons ---- */
 function dieEl(p, i, seat, mine) {
@@ -794,7 +794,7 @@ function gameOver() { try { if (UI.first) FG.clear(); else if (UI.mode === 'quic
 function showResult() {
   var rs = $('#rs'); toastOff(); rs.innerHTML = ''; var c = h('div.card', { role: 'dialog', 'aria-label': 'Result' });
   var w = G.winner, you = G.seats.filter(function (s) { return s.human; }).length === 1, won = G.teams ? w % 2 === 0 : w === 0; c.classList.add(won || !you ? 'rwin' : 'rlose'); setTimeout(function () { sfx(won ? 'big' : 'bad'); }, 150);
-  var ra = won && you ? 'ui-result-win' : 'ui-result-lose'; if (ART.img[ra]) c.appendChild(h('div.rart', { 'data-art': ra }));
+  var ra = won && you ? 'ui-result-win' : 'ui-result-lose'; var fin = window.EST3 && EST3.finished(Math.min(400, innerWidth - 110)); if (fin) c.appendChild(fin); else if (ART.img[ra]) c.appendChild(h('div.rart', { 'data-art': ra }));
   c.appendChild(h('h2', { text: G.solo ? (won ? 'Every space built. You win.' : 'So close: ' + G.soloFilled + ' of ' + VB.mapOf(G.P[0]).CELLS.length + ' spaces') : G.teams ? (won ? 'Your team wins, ' + G.teamVP[0] + ' to ' + G.teamVP[1] : G.seats[1].name + ' and ' + G.seats[3].name + ' win, ' + G.teamVP[1] + ' to ' + G.teamVP[0]) : you ? (w === 0 ? 'You win!' : G.seats[w].name + ' wins this time') : G.seats[w].name + ' wins' }));
   var tb = h('table.rsrc'), SR = G.rank.map(function (s) { return srcOf(s); }), vp = G.teams ? G.teamVP : G.P.map(function (x) { return x.vp; });
   var flag = 'token-banner-' + (w < 0 ? 0 : w), hero = h('div.hero', {}, [ART.img[flag] ? h('div.emb.flag', { 'data-art': flag }) : h('div.emb', { text: (G.solo || w < 0 ? 'Y' : G.teams ? (won ? 'Y' : G.seats[1].name) : G.seats[w].name).charAt(0).toUpperCase() }),

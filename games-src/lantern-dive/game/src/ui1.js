@@ -57,7 +57,8 @@ const ntrOf = () => G ? G.ntr : 10;
 const isOver = () => G && G.phase === 'over';
 function jobs(s) { const o = []; G.tasks.forEach((t, i) => { if (t.owner === s) o.push(i); }); return o; }
 const jobDef = i => TASKS[G.tasks[i].id];
-const jobShort = i => TASKS[G.tasks[i].id].s;
+// the trick-total jobs name the one number that counts at this table
+const jobShort = i => { const d = TASKS[G.tasks[i].id]; return d.th ? 'Win a trick ' + (d.p === 'sumgt' ? 'over ' : 'under ') + d.th[G.np - 3] : d.s; };
 const jobText = i => TASKS[G.tasks[i].id].t.replace(/(\d+) \(3 divers\), (\d+) \(4\) or (\d+) \(5\)/, (m, a, b, c) => [a, b, c][G.np - 3]);
 const jobDiff = i => TASKS[G.tasks[i].id].d[G.np - 3];
 function jobSt(i) { if (!G) return 0; if (UI.holdJobs && UI.holdJobs.has(i)) return 0; if (G.phase === 'over' && G.result) return G.result.tasks[i]; return LD.jobStatus(G, i); }

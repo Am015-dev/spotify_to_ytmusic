@@ -1360,6 +1360,13 @@ body:has(#patsheet) .gxh-finger{display:none!important}
 /* rack, second side: the button that turns leftover coins into points */
 .shopfoot .btn.svp{flex:0 0 auto;min-height:56px;min-width:0;padding-inline:8px;margin:0;font-size:15px}
 .shopfoot .btn.svp[aria-pressed=true]{outline:3px solid #f2b83a}
+/* newcomer fixes, 27 Dec */
+#fortchip.purple,#fortchip.purple b,#fortchip.purple .fk,#fort.purple .fk{background:#4b2a78!important}
+.fsw{display:block;width:56px;height:40px;border-radius:12px;border:2px solid #fff6df;margin:auto}.fsw.purple{background:#4b2a78}.fsw.blue{background:#1d3f66}
+#goalcard .dcf{display:flex;background:#1d3f66;color:#fff;border-radius:12px;padding:8px 10px;margin:6px 0 12px;text-align:left}#goalcard .dcf.purple{background:#4b2a78}#goalcard .dcf p{margin:2px 0}
+html.ph.ph-p body:has(.bextra .btn.sec) .gx-dock{max-height:calc(var(--dockh) + 56px);min-height:calc(var(--dockh) + 56px)}
+html.ph #toast{top:auto;bottom:calc(var(--dockh) + 8px)}
+@media (min-width:1024px){html:not(.ph) .rtg i{font-size:22px}html:not(.ph) .rtg i svg{width:18px;height:18px}html:not(.ph) .rboard .rhelp{font-size:19px}.shopfoot:has(.btn.confirm[data-a=rubygo]){justify-content:center}html body .shopfoot .btn.go.confirm[data-a=rubygo]{flex:0 0 360px}}
 
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
@@ -7742,9 +7749,9 @@ var BOOKS = {
     4: { price: [8, 12, 18], eff: 'y4', title: 'Sunroot stretch', text: 'Your 1st yellow moves 1 extra space. Your 2nd moves 2 extra. Your 3rd moves 3 extra. Later ones get nothing.' }
   },
   P: {
-    1: { price: [9], eff: 'p1', title: 'Gentle sigh', text: 'After the brew, count purple chips. One: 1 VP. Two: 1 VP and a ruby. Three or more: 2 VP and a droplet step. You may take less.' },
-    2: { price: [12], eff: 'p2', title: 'Trade wind', text: 'After the brew, you may hand in purple chips. One: a black 1, 1 VP and a ruby. Two: a green 1, a blue 2, 3 VP, a droplet step. Three: a yellow 4, 6 VP, a ruby, two droplet steps. You may hand in fewer. The two-chip reward works once.' },
-    3: { price: [10], eff: 'p3', title: 'Deep sigh', text: 'After the brew, each purple scores by the number printed on its space. 0-9: 0 VP. 10-19: 1. 20-29: 2. 30 and up: 3.' },
+    1: { price: [9], eff: 'p1', title: 'Gentle sigh', text: 'After the brew, count purple chips. One: 1 point. Two: 1 point and a ruby. Three or more: 2 points and a droplet step. You may take less.' },
+    2: { price: [12], eff: 'p2', title: 'Trade wind', text: 'After the brew, you may hand in purple chips. One: a black 1, 1 point and a ruby. Two: a green 1, a blue 2, 3 points, a droplet step. Three: a yellow 4, 6 points, a ruby, two droplet steps. You may hand in fewer. The two-chip reward works once.' },
+    3: { price: [10], eff: 'p3', title: 'Deep sigh', text: 'After the brew, each purple scores by the number printed on its space. 0-9: 0 points. 10-19: 1. 20-29: 2. 30 and up: 3.' },
     4: { price: [11], eff: 'p4', title: 'Upgrade sigh', text: 'After the brew, upgrade one chip of the same colour. One purple: a 1-chip becomes a 2-chip. Two: a 2-chip becomes a 4-chip. Three or more: a 1-chip becomes a 4-chip. The new chip goes into your bag.' }
   }
 };
@@ -7759,7 +7766,7 @@ var FORTUNE = [
   { id: 'thick', kind: 'blue', name: 'Thick Skin', text: 'The limit is 9 today instead of 7.' },
   { id: 'marrowfair', kind: 'blue', name: 'Marrow Fair', text: 'Today every orange chip moves 1 extra space.' },
   { id: 'peek', kind: 'blue', name: 'Peek and Pick', text: 'Stop safely? Draw up to 5 chips and place one of them.' },
-  { id: 'glint', kind: 'blue', name: 'Ruby Glint', text: 'Scoring space shows a ruby? Score 2 VP, even after exploding.' },
+  { id: 'glint', kind: 'blue', name: 'Ruby Glint', text: 'Scoring space shows a ruby? Score 2 points, even after exploding.' },
   { id: 'spring', kind: 'blue', name: 'Spring Water', text: 'At the end of the day every flask refills free.' },
   { id: 'froth', kind: 'blue', name: 'Frothing Pot', text: 'Today you may put your first white chip back in the bag.' },
   { id: 'spark', kind: 'blue', name: 'Red Spark', text: 'If your scoring space shows a ruby, take 1 extra ruby.' },
@@ -7772,7 +7779,7 @@ var FORTUNE = [
   { id: 'swarm', kind: 'purple', name: 'Rat Swarm', text: 'Count your rat tails again. Move your rat stone that much further.' },
   { id: 'dip', kind: 'purple', name: 'Lucky Dip', text: 'Everyone draws 5 chips. The lowest total takes a blue 2. The rest take a ruby. Chips go back.' },
   { id: 'bribe', kind: 'purple', name: 'Rat Bribe', text: 'Move your rat stone back 1 to 3 spaces. Take that many rubies.' },
-  { id: 'bounty', kind: 'purple', name: 'Rat Bounty', text: 'Take any 4-chip. Or score 1 VP per rat tail behind the leader.' },
+  { id: 'bounty', kind: 'purple', name: 'Rat Bounty', text: 'Take any 4-chip. Or score 1 point per rat tail behind the leader.' },
   { id: 'fork', kind: 'purple', name: 'Fork in the Road', text: 'Move your droplet 2 spaces, or take a purple chip.' },
   { id: 'dice', kind: 'purple', name: 'Fairground Dice', text: 'Everyone rolls the bonus die once and takes the result.' },
   { id: 'haggle', kind: 'purple', name: 'Haggler\'s Hour', text: 'Draw 4 chips. You may upgrade one to the next size. If none can, take a green 1. Chips go back.' }
@@ -7810,7 +7817,7 @@ var X2 = {
          2: { name: 'Aunt Twofold', text: 'At the shop: your coins count double.' },
          3: { name: 'Aunt Again', text: 'After shopping: take one of the chips you bought once more, free.' },
          4: { name: 'Aunt Glitter', text: 'At the shop: 2 more coins for every ruby you own. You keep the rubies.' } },
-    g: { 1: { name: 'Aunt Motley', text: 'Points for colours in your pot, white not counted. Up to 4 colours: 3. Then 4, 7, 10, 14.' },
+    g: { 1: { name: 'Aunt Motley', text: 'Points for colours in your pot, white not counted. 4 colours or fewer: 3. 5 colours 4, 6 colours 7, 7 colours 10, 8 colours 14.' },
          2: { name: 'Aunt Pocket', text: 'Look into your bag: 2 points for each coloured chip of 2 or more, each purple and each Moonbell left.' },
          3: { name: 'Aunt Garnet', text: 'On a ruby space: take as many rubies as the space gives points.' },
          4: { name: 'Aunt Thrift', text: 'This evening a droplet step or a full flask costs only 1 ruby.' } }
@@ -8247,7 +8254,9 @@ function restart(G, p) {
 }
 
 // ---------- moves ----------
-const L = (o, label) => { o.label = label; return o; };
+const CHIPCOL = { Fizzpod: 'white', Marrow: 'orange', Mossback: 'green', 'Wren Feather': 'blue', 'Scarlet Cap': 'red', Sunroot: 'yellow', 'Dusk Sigh': 'purple', 'Cinder Moth': 'black', Moonbell: 'teal' };
+const withColours = t => t.replace(/\b(Fizzpod|Marrow|Mossback|Wren Feather|Scarlet Cap|Sunroot|Dusk Sigh|Cinder Moth|Moonbell)s?\b(?! \()/g, (m, n) => m + ' (' + CHIPCOL[n] + ')');
+const L = (o, label) => { o.label = withColours(label === 'Keep the penny' ? label + ' (' + D.X2.penny + ' points at the end)' : label); return o; };
 function buyList(G, p, coins) {
   const items = [];
   for (const c of shopColors(G)) {
@@ -8724,8 +8733,8 @@ function tuneOn(G, p) {
     placeChip(G, p, c, 'tune'); if (p.side.length > n && !p.q) ask(G, p, 'side', { id: c.i });
   }
 }
-const glassText = x => ({ rat: 'rat stone 1 further tomorrow', ruby: 'a ruby', ruby3: '3 rubies', O1: 'a Marrow 1', R1: 'a Scarlet Cap 1', flask: 'a full flask', drop2: '2 droplet steps', die2: 'roll the die twice', die4: 'roll the die 4 times', up2: 'a 1 becomes a 2', up4: 'a 1 becomes a 4', vp1: '1 point', vp2: '2 points' })[x];
-function glassLine(id, n) { const g = PAT[id].glass[n].split(' ').filter(Boolean), t = g.map(x => x[0] === 'n' ? (id === 'tooth' ? x.slice(1) + ' coins for a chip' : x.slice(1) + (x === 'n1' ? ' chip' : ' chips')) : glassText(x)); return t.join(' and ') || 'no prize'; }
+const glassText = x => ({ rat: 'start 1 space further tomorrow (rat stone)', ruby: 'a ruby', ruby3: '3 rubies', O1: 'a Marrow 1', R1: 'a Scarlet Cap 1', flask: 'a full flask', drop2: '2 droplet steps', die2: 'roll the die twice', die4: 'roll the die 4 times', up2: 'a 1 becomes a 2', up4: 'a 1 becomes a 4', vp1: '1 point', vp2: '2 points' })[x];
+function glassLine(id, n) { const g = PAT[id].glass[n].split(' ').filter(Boolean), t = g.map(x => x[0] === 'n' ? (id === 'tooth' ? x.slice(1) + ' coins for a chip' : id === 'tune' ? 'draw ' + x.slice(1) + ' more chip' + (x === 'n1' ? '' : 's') + ', no explosion' : id === 'jitters' ? 'tomorrow, ' + x.slice(1) + ' chip' + (x === 'n1' ? '' : 's') + ' laid out first' : x.slice(1) + (x === 'n1' ? ' chip' : ' chips')) : glassText(x)); return t.join(' and ') || 'no prize'; }
 function stillMoves(G, p, q, out) {
   const d = q.d;
   switch (q.h) {
@@ -10299,7 +10308,7 @@ const ico = (n, s, a) => KIT.icon(n, s || 18, a);
 const nameList = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 const plural = (n, w, p) => n + ' ' + (n === 1 ? w : (p || w + 's'));
 const cname = key => D.COLORS[key[0]].name;
-const keyName = key => D.COLORS[key[0]].name + ' ' + key.slice(1);
+const keyName = key => D.COLORS[key[0]].name + ' (' + ({ W: 'white', O: 'orange', G: 'green', B: 'blue', R: 'red', Y: 'yellow', P: 'purple', K: 'black', T: 'teal' })[key[0]] + ') ' + key.slice(1);
 // ---- game helpers
 const humans = () => G ? G.players.map((p, i) => p.ai ? -1 : i).filter(i => i >= 0) : [];
 const hotSeat = () => !!G && !(typeof NET !== 'undefined' && NET.on) && humans().length > 1;
@@ -10381,7 +10390,7 @@ function toast(t, force) { const e = $('#toast'); if (!e || (typeof tutOn === 'f
 const QINFO = {
   pick: ['Pedlar\'s Pick', () => 'Take a chip or 3 rubies'],
   swap: ['Swap Stall', () => 'Trade 1 ruby for a chip'],
-  clear: ['Clear the Pods', () => 'Score 4, or drop a white 1'],
+  clear: ['Clear the Pods', () => 'Score 4, or remove a white 1'],
   bribe: ['Rat Bribe', (p, d) => 'Move the rat back: 1 ruby a space'],
   bounty: ['Rat Bounty', p => p.ratTails > 0 ? 'Take a 4-chip or points' : 'Take a 4-chip. No rat tails, no points.'],
   fork: ['Fork in the Road', () => CF.bookOut(G, 'P') && G.supply.P1 > 0 ? 'Take droplet +2, or a Dusk Sigh' : G.supply.P1 > 0 ? 'Take droplet +2. Dusk Sighs arrive day 3.' : 'Take droplet +2. No Dusk Sighs left.'],
@@ -10437,7 +10446,7 @@ function promptInfo() {
   if (G.phase === 'brew') {
     if (p.st === 'draw' && p.lock) return { text: wn.length ? 'Decided. Waiting for others...' : 'Revealing...' };
     if (p.st === 'draw') return { text: (G.round === LASTD() ? 'Last day: Draw or Stop, secretly.' : p.pot.length ? 'Draw another, or stop.' : 'Tap Draw for your first chip.'), mine: true };
-    return { text: (p.boom ? 'Your cauldron exploded. ' : 'You stopped. ') + (wn.length ? 'Waiting for others...' : 'Everyone is done.') };
+    return { text: (p.boom ? (bangDue() ? '' : 'Your cauldron exploded. ') : 'You stopped. ') + (wn.length ? 'Waiting for others...' : 'Everyone is done.') };
   }
   if (G.phase === 'prep') return { text: wn.length ? 'Waiting for others...' : 'The day begins.' };
   if (G.phase === 'eval') return { text: p.q ? QINFO[p.q.h][1](p, p.q.d) : (wn.length ? 'Waiting for others...' : 'Counting the day.'), mine: !!p.q };
@@ -10496,7 +10505,8 @@ function tubesEl(p, lit) {
 }
 function renderTubes() {
   let e = $('#tubes'); const on = G.opts && (G.opts.tubes || G.opts.rack); if (!on) { if (e) e.remove(); return; }
-  if (!e) { e = h('div#tubes'); $('#me').after(e); } const p = G.players[focusSeat()]; e.innerHTML = ''; e.appendChild(tubesEl(p, p.q && /^tube/.test(p.q.h) ? p.q.d.max : 0));
+  if (!e) { e = h('div#tubes'); $('#me').after(e); }
+  if (G.opts.rack && !UI.prefs.rackSeen && !UI.sim && viewSeat() >= 0 && G.phase === 'brew' && !G.players[viewSeat()].q && !UI.rsOpen && !$('#goalcard') && !$('#auntsheet')) { UI.prefs.rackSeen = true; savePrefs(); say('The numbers on top: your rack. It turns chips into points at the end. Tap it.'); } const p = G.players[focusSeat()]; e.innerHTML = ''; e.appendChild(tubesEl(p, p.q && /^tube/.test(p.q.h) ? p.q.d.max : 0));
 }
 function renderStage() {
   renderTubes(); renderStill(); renderAunts();
@@ -10614,7 +10624,7 @@ function cfgOf(o) {
 }
 // players: seat 0 = you (or the first person), the others follow
 function newGame(mode, o) {
-  if (mode !== 'guided' && mode !== 'tutorial' && !UI.prefs.played) { UI.prefs.played = true; try { savePrefs(); } catch (e) { } }
+  if (mode !== 'guided' && mode !== 'tutorial' && !UI.prefs.played) { const f = optObj(); UI.prefs.aunts2 = f.aunts; UI.prefs.still2 = f.still; UI.prefs.rack1 = f.rack; UI.prefs.played = true; try { savePrefs(); } catch (e) { } }
   o = o || {}; const c = cfgOf(o); if (mode === 'guided' || mode === 'tutorial' || o.camp) c.aunts = c.still = c.rack = 0; if (c.sets === 'own') c.sets = ownSets(c); clearTimeout(UI.tm0); Object.keys(UI.tm).forEach(k => clearTimeout(UI.tm[k])); UI.tm = {}; UI.seq++;
   let np = Math.max(2, Math.min(c.aunts && !o.camp ? 5 : 4, c.np || 3)); const me = c.me != null ? c.me : 0;
   let chars = [me]; for (const s of c.seats) { if (chars.length >= np) break; if (chars.indexOf(s) < 0) chars.push(s); } for (let k = 0; chars.length < np; k++) if (chars.indexOf(k) < 0) chars.push(k);
@@ -10852,7 +10862,9 @@ function showFinal() {
     const row = h('tr' + (G.winners.indexOf(p.seat) >= 0 ? '.w' : ''), h('td', p.seat === viewSeat() ? 'You' : p.name)); gains.forEach(x => row.appendChild(h('td', x))); row.append(h('td', p.vp - sum), h('td', h('b', p.vp))); t.appendChild(row);
   }
   body.appendChild(h('div', { style: 'overflow-x:auto' }, t));
-  body.appendChild(h('p.sm', 'D1 to D' + LASTD() + ' are the points each day brought (fortune cards included). Extra: leftover rubies, 2 rubies for 1 point at the end' + (G.opts.aunts ? ', 2 for each penny you kept' : '') + (G.opts.rack && !G.opts.rackShop ? ', and the rack: all chip numbers divided by your glass' : '') + '. Tie: the cauldron that went furthest on the last day wins.'));
+  // where each "Extra" came from, one line a cauldron (a column for each would not fit a phone)
+  for (const p of order) { const x = [['rack', p.rackVp], ['leftover rubies', p.endVp], ['pennies', p.penVp]].filter(e => e[1]).map(e => e[0] + ' ' + e[1]); if (x.length) body.appendChild(h('p.sm', (p.seat === viewSeat() ? 'Your' : p.name + '\u2019s') + ' extra: ' + x.join(', ') + '.')); }
+  body.appendChild(h('p.sm', 'D1 to D' + LASTD() + ' are the points each day brought (fortune cards included). Extra: leftover rubies, 2 rubies for 1 point' + (G.opts.aunts ? ', 2 for each penny you kept' : '') + (G.opts.rack && !G.opts.rackShop ? ', and the rack: all chip numbers divided by your glass' : '') + '. Tie: the cauldron that went furthest on the last day wins.'));
   const cfg = UI.cfg || {};
   const online = typeof NET !== 'undefined' && NET.on;
   box.appendChild(body);
@@ -10947,8 +10959,10 @@ function renderPrefs() {
 function menuNote(t) { UI.menuNote = t; const n = $('#menunote'); if (n) n.textContent = t; say(t); }   // the toast sits behind an open window, so Save / Load answer inside it
 // ---------- start screens: painted title -> setup (character cards) / online ----------
 const SETCHOICES = [[1, 'Beginner set', 'Easiest to learn. Best for a first game.'], [2, 'Set 2', 'Safe harbour, side pockets, double steps.'], [3, 'Set 3', 'Lucky sevens, pod pushers, roomier pots.'], [4, 'Set 4', 'Ruby treasure, upgrades, stretching roots.'], ['random', 'Random mix', 'Every colour gets a random set 1 to 4.']];
+// a box never chosen: off for a newcomer (nothing explained yet), on for somebody who has played
+function boxPref(v) { return v === 0 || (v == null && !UI.prefs.played) ? 0 : 1; }
 // the table's options. Every finished box starts on for everybody once (prefs aunts2, still2, rack1; the old keys are ignored); a later "off" is kept.
-function optObj() { const o = UI.opt = UI.opt || Object.assign({}, DEF, { aunts: UI.prefs.aunts2 === 0 ? 0 : 1, still: UI.prefs.still2 === 0 ? 0 : 1, rack: UI.prefs.rack1 === 0 ? 0 : UI.prefs.rack1 === 2 ? 2 : 1 }, { seats: DEF.seats.slice(), lvBy: Object.assign({}, DEF.lvBy) }); o.np = o.seats.length + 1; return o; }
+function optObj() { const o = UI.opt = UI.opt || Object.assign({}, DEF, { aunts: boxPref(UI.prefs.aunts2), still: boxPref(UI.prefs.still2), rack: UI.prefs.rack1 === 2 ? 2 : boxPref(UI.prefs.rack1) }, { seats: DEF.seats.slice(), lvBy: Object.assign({}, DEF.lvBy) }); o.np = o.seats.length + 1; return o; }
 const extrasOn = o => [o.aunts ? 'Hedge Aunts' : null, o.still ? 'Night Distillers' : null, o.rack ? (+o.rack === 2 ? 'Exchange Rack (buying side)' : 'Exchange Rack') : null].filter(Boolean);
 const extrasLine = o => { const on = extrasOn(o); return on.length ? 'With ' + plural(on.length, 'extra') + ': ' + nameList(on) : 'Base box only'; };
 // 'base': the base box only. 'all': every box on
@@ -11213,7 +11227,7 @@ function bfPull(m, v) {
 function bfEndPull() { BF.pulling = false; BF.fast = false; document.documentElement.classList.remove('pulling'); $$('.bagb').forEach(b => b.classList.remove('pull')); }
 // the chip pops out of the bag, hangs for a beat, then the painted layer flies it onto the spiral
 function bfReveal(chip) {
-  if (!bfAnim()) return 0; const bag = document.querySelector('#acts .bagb'); if (!bag) return 0;
+  if (!bfAnim()) return 0; if (window.POT3D && POT3D.on) return POT3D.reveal(); const bag = document.querySelector('#acts .bagb'); if (!bag) return 0;
   const r = bag.getBoundingClientRect(); if (r.width < 4) return 0;
   const key = chip.c + chip.v, sz = Math.round(Math.min(84, Math.max(56, r.height * .8)));
   const x0 = r.left + r.width / 2, y0 = r.top + r.height * .35, x1 = x0, dk = $('#dock'), y1 = Math.max(70, (dk ? dk.getBoundingClientRect().top : r.top) - sz * .6);   // over the pot's edge, never over the line that names it
@@ -11293,7 +11307,7 @@ function bfHeat() {
 // ---------- the explosion ----------
 function bfBoom(e) {
   if (!bfAnim()) return; const mine = isMine(e.seat), f = focusSeat(); if (e.seat !== f && !mine) return;
-  const big = mine, T = big ? 460 : 220, TOT = big ? 1600 : 1000;           // a tension beat on the deciding draw, then the bang, then the result
+  const big = mine, L3 = window.POT3D && POT3D.on ? POT3D.hold : 0, T = L3 + (big ? 460 : 220), TOT = L3 * 2 + (big ? 1600 : 1000);           // a tension beat on the deciding draw, then the bang, then the result
   BF.fxUntil = Date.now() + TOT + 40; clearTimeout(BF.repT);
   const o = h('div.boomfx' + (e.prot ? '.prot' : '') + (big ? '' : '.small'), { 'aria-hidden': 'true' }, h('div.btense'), h('div.bflash'), h('div.bword', e.prot ? 'BOOM… safe!' : 'BOOM!'), h('div.bsub', 'Whites ' + CF.whiteSum(G.players[e.seat]) + ', the limit is ' + CF.limitOf(G, G.players[e.seat])));
   o.style.setProperty('--T', T + 'ms'); o.style.setProperty('--S', big ? 1 : .6);
@@ -11518,7 +11532,8 @@ function pxAhead(cur) {
 // ---- layout read ----
 let pxQueued = false;
 // first paint: draw the pot synchronously once (a busy or software-rendered pc can starve rAF for seconds, leaving an empty fairground)
-function pxDirty() { if (PX.on && !PX.painted) { try { pxSync(); if (PX.boardSp && PX.boardSp.visible) { PX.app.renderer.render(PX.app.stage); PX.painted = true; PX.dirty = false; } } catch (e) { } }
+function pxDirty() { if (window.POT3D && POT3D.sync()) return;   // ?look=3d: the 3D pot shows it instead (pot3d.js)
+  if (PX.on && !PX.painted) { try { pxSync(); if (PX.boardSp && PX.boardSp.visible) { PX.app.renderer.render(PX.app.stage); PX.painted = true; PX.dirty = false; } } catch (e) { } }
   if (!PX.on || pxQueued) return; pxQueued = true; requestAnimationFrame(() => { pxQueued = false; try { pxSync(); } catch (e) { console.error(e); } }); }
 function pxResize(force) {
   if (!PX.app) return; const bd = $('#bd'); const w = Math.max(16, bd.clientWidth), h = Math.max(16, bd.clientHeight);
@@ -11589,6 +11604,7 @@ function pxMakeChip(c) {
 const pxEase = t => 1 - Math.pow(1 - t, 3);
 // ---- events from the engine (playEvents) ----
 function pxEvent(e) {
+  if (window.POT3D && POT3D.on) { POT3D.event(e); return; }
   if (!PX.on || !G) return; const f = focusSeat(); if (e.seat !== f) { return; }
   const q = PXQ[PX.q];
   if (e.t === 'place' || e.t === 'side') { if (e.t === 'place' && !PX.flyIds[e.chip.i]) PX.flyIds[e.chip.i] = 1;   /* keep the delay bfEvent set: first the chip comes out of the bag, then it flies */ }
@@ -11650,7 +11666,7 @@ function pxAmbient(dt) {
   for (const b of PX.amb) { b.__ph += dt * b.__sp * hot; if (b.__ph > 1) { b.__ph = 0; b.__a = Math.random() * 6.28; b.__r = Math.sqrt(Math.random()) * .8; } const u = b.__ph, rr = b.__r * KIT.GEO.R * PX.k; b.x = PX.cx + Math.cos(b.__a) * rr; b.y = PX.cy + Math.sin(b.__a) * rr - u * PX.k * .4; const s = Math.sin(Math.PI * u); b.scale.set(PX.k * (.12 + (.26 + .22 * HT) * s) / 96); b.alpha = (.55 + .3 * HT) * s; b.tint = PX.boomNow ? 0xffc89a : HT > .7 ? 0xffd2b0 : 0xffffff; }
 }
 function pxFrame(ts) {
-  if (!PX.on) return;
+  if (!PX.on || window.POT3D && POT3D.on) return;
   const now = performance.now(), dt = Math.min(.05, Math.max(0, (now - (PX.last || now)) / 1000)); PX.last = now; PX.t += dt;
   const q = PXQ[PX.q], snap = !ANIM || pxRM() || UI.sim;
   pxStepTweens(now); pxStepParts(dt); pxAmbient(dt);
@@ -11782,7 +11798,7 @@ const FORT_SHORT = {
   thick: 'White limit is 9 today.', marrowfair: 'Orange chips move one extra today.', peek: 'Stop safely: draw 5, place one.', glint: 'Ruby space scores 2 points, even boomed.',
   spring: 'Flasks refill free tonight.', froth: 'First white chip may go back.', spark: 'Ruby space gives one extra ruby.', pick: 'Black chip, any 2-chip, or 3 rubies.',
   slide: 'Droplet moves one space.', swap: 'Trade 1 ruby for a 1-chip.', alms: 'Fewest rubies take 1 ruby.', underdog: 'Fewest points take a green 1.',
-  clear: 'Score 4 points, or drop a white 1.', swarm: 'Rat stone moves by your rat tails.', dip: 'Draw 5: lowest gets blue 2.', bribe: 'Rat back 1 to 3 spaces for rubies.',
+  clear: 'Score 4 points, or remove a white 1.', swarm: 'Rat stone moves by your rat tails.', dip: 'Draw 5: lowest gets blue 2.', bribe: 'Rat back 1 to 3 spaces for rubies.',
   bounty: 'Take a 4-chip, or points per tail.', fork: 'Droplet +2, or take a purple chip.', dice: 'Everyone rolls the bonus die once.', haggle: 'Draw 4: swap one for a bigger chip.',
   whiteluck: 'Last chip white: its number in points.', softland: 'Explode today: 2 more essence.', bettertrade: 'After stopping: swap one 2 or 4.', pennyback: 'One spent penny comes back tonight.',
   givetake: 'Pay rubies for a chip, or take 2.', fullbasket: '8 rat tails, 4 die rolls or 3 steps.', smallgift: '2 rat tails or more: roll the die.', strongdrop: 'Droplet back for a 2-chip or 4-chip.'
@@ -11814,16 +11830,16 @@ function lpShow(el) {
 }
 // a tap on the board: what is under the finger, in a few words -> true when it said something
 function potTap(ev) {
-  const cw = $('#cwrap'), p = G.players[focusSeat()]; if (!cw || !p) return false; const r = cw.getBoundingClientRect(), k = Math.min(r.width, r.height) / (2 * KIT.GEO.R);
+  const cw = $('#cwrap'), p = G.players[focusSeat()]; if (!cw || !p) return false; const at3 = window.POT3D && POT3D.on ? POT3D.at(ev) : null, r = cw.getBoundingClientRect(), k = at3 ? at3.k : Math.min(r.width, r.height) / (2 * KIT.GEO.R);
   const x = (ev.clientX - r.left - r.width / 2) / k, y = (ev.clientY - r.top - r.height / 2) / k; let i = -1, best = .62;
-  KIT.GEO.pts.forEach((q, n) => { const d = Math.hypot(q.x - x, q.y - y); if (d < best) { best = d; i = n; } }); if (i < 0) return false;
+  if (at3) i = at3.i; else KIT.GEO.pts.forEach((q, n) => { const d = Math.hypot(q.x - x, q.y - y); if (d < best) { best = d; i = n; } }); if (i < 0) return false;
   const c = p.pot.find(z => z.pos === i), q = KIT.GEO.pts[i]; let icon = '', title, text;
   if (c) { icon = chipHTML(c.c + c.v, 44); title = keyName(c.c + c.v); text = c.c === 'W' ? 'White chip: adds ' + c.v + ' to the limit of ' + CF.limitOf(G, p) + '.' : chipShort(c.c + c.v); }
   else if (i === p.droplet) { icon = ico('drop', 36); title = 'Droplet'; text = 'Every brew starts here. Rubies push it on.'; }
   else if (i === p.rat && p.rat > p.droplet) { icon = ico('rat', 36); title = 'Rat stone'; text = 'A head start for being behind on points.'; }
   else { title = 'Space ' + D.COINS[i]; text = 'Stop here: ' + plural(D.COINS[i], 'coin') + ', ' + plural(D.VP[i], 'point') + (D.RUBY[i] ? ' and a ruby' : '') + '.'; }
   lpHide(); const b = h('div#lpb', { role: 'status' }, icon ? h('span.lpi', { html: icon }) : null, h('div.lpt', h('b', title), h('div', text))); document.body.appendChild(b);
-  const px = r.left + r.width / 2 + q.x * k, py = r.top + r.height / 2 + q.y * k, bw = b.offsetWidth, bh = b.offsetHeight;
+  const px = at3 ? at3.x : r.left + r.width / 2 + q.x * k, py = at3 ? at3.y : r.top + r.height / 2 + q.y * k, bw = b.offsetWidth, bh = b.offsetHeight;
   b.style.left = Math.max(8, Math.min(innerWidth - bw - 8, px - bw / 2)) + 'px'; b.style.top = (py - k - bh > 60 ? py - k * .8 - bh : py + k * .8) + 'px'; LP.src = cw; snd('click'); return true;
 }
 (function () {
@@ -12110,7 +12126,7 @@ function rubyBoard(p) {   // the ruby-only screen: a zoomed cauldron, the drople
     pot.appendChild(h('button.rtg.tglow' + (here ? '.here' : '') + (key === UI.rubyBest ? '.sug' : ''), { 'data-a': 'rubysel', 'data-k': key, type: 'button', 'aria-pressed': here ? 'true' : 'false', 'aria-label': k ? 'Start ' + k + ' further on' : 'Keep the droplet here', style: 'left:' + ((q.x - vx) / sz * 100).toFixed(2) + '%;top:' + ((q.y - vy) / sz * 100).toFixed(2) + '%;width:' + (1.15 / sz * 100).toFixed(2) + '%;height:' + (1.15 / sz * 100).toFixed(2) + '%' },
       here ? null : h('span.rgh', { html: ico('drop', 26) }), k ? h('i', { html: ico('ruby', 12) }, k * CF.rubyCost(p)) : null));
   }
-  wrap.appendChild(pot); wrap.appendChild(h('div.rhelp', 'Tap a glowing drop, the flask, or start.'));   // under the pot: near the drops, the flask and the button
+  wrap.appendChild(pot); wrap.appendChild(h('div.rhelp', 'A drop moves your start further, every day from now. Tap one, the flask, or start.'));   // under the pot: near the drops, the flask and the button
   const fk = S.flaskKey();
   wrap.appendChild(h('div.rside', h('button.rbt.rflask.big' + (S.sel.flask ? '.on' : '') + (fk ? '.tglow' : '') + (fk && fk === UI.rubyBest ? '.sug' : ''), { 'data-a': 'rubysel', 'data-k': fk || '', type: 'button', disabled: fk ? null : true, 'aria-label': p.flask ? 'Flask is full' : 'Refill the flask for ' + plural(CF.rubyCost(p), 'ruby', 'rubies') }, h('span', { html: ico('flask', 54, p.flask || S.sel.flask) }), p.flask ? null : h('i', '−' + D.rubySpend), h('em.rlb', p.flask ? 'Flask full' : S.sel.flask ? 'Refilled' : 'Refill flask')),
     h('span.rdp', { html: ico('drop', 22) }, h('b', p.droplet + S.sel.drop), h('em.rlb', 'Start space'))));
@@ -12157,7 +12173,7 @@ const HLP_RULES = [
   { phase: 'last', title: 'Stir!', text: 'On the last day everyone picks Draw or Stop in secret. Then all show.', pic: () => hpics([['ico', 'bag', 'Draw'], ['ico', 'check', 'Stop']]) },
   { phase: 'last', title: 'Final count', text: 'No shop today. Every 5 coins or 2 rubies make 1 point.', pic: () => hpics([['ico', 'coin', '5'], ['ico', 'ruby', '2'], '>', ['ico', 'vp', '1']]) },
   { phase: 'last', title: 'Who wins', text: 'Most points wins. A tie goes to the pot that reached furthest today.', pic: () => hpics([['ico', 'vp'], '>', ['ico', 'check', 'Winner']]) },
-  { phase: 'card', title: 'Fortune cards', text: 'Each day starts with a card. Purple is instant. Blue lasts all day.', pic: () => hpics([['ico', 'ruby', 'Purple: now'], ['ico', 'drop', 'Blue: all day']]) },
+  { phase: 'card', title: 'Fortune cards', text: 'Each day starts with a card. Purple is instant. Blue lasts all day.', pic: () => '<div class="gxh-pics"><figure><i class="fsw purple"></i><figcaption>Purple: now</figcaption></figure><figure><i class="fsw blue"></i><figcaption>Blue: all day</figcaption></figure></div>' },
   { phase: 'card', title: 'Choose a reward', text: 'Read the options and tap one.', pic: () => hpics([['chip', 'B2'], ['ico', 'ruby', '3']]) },
   { phase: 'card', title: 'The rat stone', text: 'From day 2, trailing players start further on. Tap the rat to use less.', pic: () => hpics([['ico', 'rat', 'Head start']]) },
   { phase: 'chip', title: 'Chip powers', text: 'Some chips have a power when they land. Blue and yellow may ask you to choose.', pic: () => hpics([['chip', 'B1'], ['chip', 'Y1']]) },
@@ -12682,6 +12698,7 @@ const boxNames = o => (o.aunts ? ' · Hedge Aunts' : '') + (o.still ? ' · Night
 // ===================== part 13: the turn layer: a banner for whose turn it is, one always-visible instruction line, the rivals' draws one chip at a time,
 // the story voice in the tutorial bubbles and a loss outro for Story chapters. It only READS the game (G, UI) and never sends a move. =====================
 const RF = { n: -1, log: 0, cur: null };
+const bangDue = () => !!window.POT3D && Date.now() < (window.POT3D.bangAt || 0);   // 3D look: nothing says "exploded" before the bang is on the screen
 const msgOK = () => { try { return typeof GXH !== 'undefined' && GXH.enabled() && !(typeof COACH !== 'undefined' && COACH.on) && UI.mode !== 'tutorial'; } catch (e) { return false; } };   // W471: extra messages only with Hints on, never over the coach bubble
 // what just happened, who did it and the result, in words. It is shown in the instruction bar until the next step replaces it.
 function rfCaption(e) {
@@ -12705,6 +12722,7 @@ function rfScan() {
 // ---- the instruction line
 function instrInfo() {
   if (!G || !UI.started || G.phase === 'over' || UI.rsOpen || UI.sim || tutOn() || (UI.start && !$('#start').hidden)) return null;
+  if (bangDue()) return { who: 'UH OH', text: 'The pot is rumbling\u2026' };
   const v = viewSeat(); if (v < 0 || hotSeat() || UI.pass != null) return null;
   const cur = RF.cur && RF.cur.round === G.round ? RF.cur : null, say = c => ({ who: c.seat === v ? 'YOU' : G.players[c.seat].name.toUpperCase(), text: c.text, rival: c.seat === v ? 0 : 1 });
   if (cur && Date.now() < BF.fxUntil) return say(cur);                      // the result of the last step stays up while the board holds
@@ -12770,9 +12788,9 @@ function goalCard(force) {
   let e = $('#goalcard'); if (e) e.remove(); if (!G) return;
   if (!force && (/[?&]scn=/.test(location.search) || (typeof GXS !== 'undefined' && GXS.running && GXS.running()))) return;   // scenario runs drive the board directly
 
-  const n = LASTD();
+  const n = LASTD(), c = G.round === 1 ? fcardOf(G.fcard) : null, today = c ? '<div class="dcf ' + c.kind + '"><div><b>Today\'s card: ' + c.name + '</b><p>' + fortShort(c) + '</p><small>' + (c.kind === 'blue' ? 'Lasts all day' : 'Happens now') + '</small></div></div>' : '';
   e = h('div#goalcard', { role: 'dialog', 'aria-label': 'The goal' });
-  e.innerHTML = '<div class="gc"><h3>Have the most points after ' + n + ' days.</h3><ul><li>Chips from your bag move along your pot.</li><li>Stop before the whites pass 7, or it explodes.</li><li>Your last space pays coins and points.</li></ul><button type="button" class="gcok">Got it, let\u2019s brew</button></div>';
+  e.innerHTML = '<div class="gc"><h3>Have the most points after ' + n + ' days.</h3><ul><li>Chips from your bag move along your pot.</li><li>Stop before the whites pass 7, or it explodes.</li><li>Your last space pays coins and points.</li></ul>' + today + '<button type="button" class="gcok">Got it, let\u2019s brew</button></div>';
   e.addEventListener('click', () => { e.remove(); schedule(); });
   document.body.appendChild(e);
 }
@@ -13599,6 +13617,16 @@ GXR.init({key:'cauldron-fair',title:'How to play',pages:PAGES,drawer:'rulesd',on
   colors:{paper:'#fff8e6',ink:'#3a2616',soft:'#634a35',line:'#e3d2ac',head:'#4a2a22',headInk:'#fff8e6',go:'#f2c230',goInk:'#3a2616'}});
 })();
 
+</script>
+<script>
+/* ?look=3d: my cauldron as a real pot at the fair (trial, off by default). This little piece is all that every player loads: it fetches
+   models/pot3d.js (three + fair3d.js + chips3d.js + pot3d.js, joined by build.py) only when the address asks for it.
+   No WebGL, or the file does not come: today's painted cauldron stays as it is. */
+(function () { 'use strict';
+  if (new URLSearchParams(location.search).get('look') !== '3d') return;
+  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
+  var s = document.createElement('script'); s.src = 'models/pot3d.js?v=23253769'; s.async = true; document.head.appendChild(s);
+})();
 </script>
 <script>window.GXLAB_CSS="/* GX LAB (test mode only; every rule is under #gxlab-* / .gxl-*, so the page is untouched when test mode is off) */\n#gxlab-bar{position:fixed;z-index:2147483640;top:max(2px,var(--sat,env(safe-area-inset-top,0px)));left:2px;display:flex;gap:3px;align-items:center;max-width:calc(100vw - 4px);font:700 12px/1 system-ui,-apple-system,sans-serif}\n#gxlab-bar.r{left:auto;right:2px;flex-direction:row-reverse}\n#gxlab-bar button,.gxl-panel button{font:700 12px/1 system-ui,-apple-system,sans-serif;color:#f4ead8;background:rgba(36,24,16,.86);border:1px solid #f0c05a;border-radius:9px;padding:0 8px;min-height:28px;cursor:pointer;touch-action:manipulation;white-space:nowrap}\n#gxlab-bar button.on{background:#f0c05a;color:#2a1b10}\n#gxlab-bar .gxl-r button{min-width:30px;padding:0 4px}\n#gxlab-bar .gxl-r button[aria-pressed=true]{background:#2f7d4f;border-color:#2f7d4f}\n#gxlab-bar .gxl-r button[data-s=bad][aria-pressed=true]{background:#b3382c;border-color:#b3382c}\n#gxlab-bar .gxl-r{display:flex;gap:3px}\n.gxl-panel{position:fixed;z-index:2147483600;left:0;right:0;bottom:0;height:min(78vh,640px);display:flex;flex-direction:column;box-sizing:border-box;background:#241810;color:#f4ead8;border:1.5px solid #f0c05a;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.55);font:500 14px/1.35 system-ui,-apple-system,sans-serif;padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))}\n.gxl-panel[hidden]{display:none}\n@media (min-width:700px){.gxl-panel{left:auto;top:0;width:380px;height:auto;border-radius:0;border-width:0 0 0 1.5px}}\n.gxl-h{display:flex;gap:6px;align-items:center;padding:8px 8px 6px 12px;border-bottom:1px solid #4a3326;flex:none}\n.gxl-h h2{margin:0;flex:1;min-width:0;font:800 15px/1.2 system-ui,sans-serif;color:#f0c05a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.gxl-panel button{min-height:40px}\n.gxl-tools{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px 0;flex:none}\n.gxl-tools button{flex:1 1 auto}\n.gxl-body{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 10px 14px;flex:1;min-height:0}\n.gxl-g{font:800 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#bca78c;margin:12px 0 4px}\n.gxl-row,.gxl-item{border:1px solid #4a3326;border-radius:11px;padding:8px 10px;margin:5px 0;background:rgba(255,255,255,.03)}\n.gxl-row{display:flex;gap:8px;align-items:center}\n.gxl-row .gxl-t{flex:1;min-width:0}\n.gxl-row b,.gxl-item .gxl-p{display:block;font:700 14px/1.25 system-ui,sans-serif;overflow-wrap:anywhere}\n.gxl-row small,.gxl-ask{display:block;color:#9fd6ff;font:600 12px/1.3 system-ui,sans-serif;overflow-wrap:anywhere}\n.gxl-go{border-color:#f0c05a!important;background:rgba(240,192,90,.14)!important;color:#f0c05a!important;font-weight:800!important;min-width:58px}\n.gxl-go.here{background:#f0c05a!important;color:#2a1b10!important}\n.gxl-chip{min-width:44px;font-size:18px!important;padding:0!important;border-color:#4a3326!important;background:transparent!important}\n.gxl-rate{display:flex;gap:6px;margin-top:6px}\n.gxl-rate button{flex:1;padding:0 4px}\n.gxl-rate button[aria-pressed=true][data-s=ok]{background:#2f7d4f;border-color:#2f7d4f}\n.gxl-rate button[aria-pressed=true][data-s=bad]{background:#b3382c;border-color:#b3382c}\n.gxl-rate button[aria-pressed=true][data-s=skip]{background:#6b5a48;border-color:#6b5a48}\n.gxl-item .gxl-top{display:flex;gap:8px;align-items:center;margin-top:5px}\n.gxl-item .gxl-top .gxl-ask{flex:1}\n.gxl-note{display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:40px;padding:0 10px;border-radius:10px;border:1.5px solid #b3382c;background:#150d08;color:#f4ead8;font:500 16px system-ui,sans-serif}\n.gxl-ed{font:800 12px/1.2 system-ui,sans-serif;color:#bca78c;margin:10px 0 2px}\n.gxl-ed b{color:#f4ead8}\n.gxl-toast{position:fixed;z-index:2147483100;left:50%;bottom:90px;transform:translateX(-50%);background:#2f7d4f;color:#fff;font:700 13px system-ui,sans-serif;padding:8px 14px;border-radius:10px;pointer-events:none}\n.gxl-fb{position:fixed;z-index:2147483200;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;background:#241810;color:#f4ead8;border:1.5px solid #f0c05a;border-radius:12px;padding:10px;display:grid;gap:8px}\n.gxl-fb textarea{width:100%;min-height:110px;box-sizing:border-box;background:#150d08;color:#f4ead8;border:1px solid #4a3326;border-radius:8px;font:12px system-ui}\n.gxl-fb button{min-height:40px;border-radius:10px;border:1.5px solid #f0c05a;background:transparent;color:#f4ead8;font:700 13px system-ui}\n";</script>
 <script>

@@ -131,13 +131,13 @@ function showRound(sc, ge) {
     if (!done || tok !== UI.seq || !UI.rsOpen) return;
     UI.rsInfo.done = true; F.msg = null; 
     if (last) {
-      if (fgOn() && FG.stage < 4) { fgWindow(); return; }
+      if (fgOn() && FG.stage < 4) { fgStageEnd(); return; }
       F.crown = true; markWinners();
       if (campOn()) { renderDock(); await tw(1500); if (tok === UI.seq && UI.rsOpen) afterRound(ge); }
       else showFinal();
       return;
     }
-    if (fgOn() && FG.stage < 4) { fgWindow(); return; }
+    if (fgOn() && FG.stage < 4) { fgStageEnd(); return; }
     say('Round ' + sc.round + ' scored|' + (F.lead ? F.lead + ' ' : '') + 'Tap Next round.');
     rsBar([{ label: 'Next round', a: 'rsnext', cls: 'go' }]);
     try { document.querySelector('#rs [data-a=rsnext]').focus({ preventScroll: true }); } catch (e) { }

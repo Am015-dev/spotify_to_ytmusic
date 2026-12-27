@@ -36,7 +36,7 @@ const IN_PAGE = `(() => {
     const t = document.elementFromPoint(x, y); return t && (t === e || e.contains(t)) ? { x, y } : null; };
   const label = e => (e.innerText || e.getAttribute('aria-label') || '').trim().replace(/\\s+/g, ' ');
   const btns = () => [...document.querySelectorAll('button,[role=button],a[href],[data-a],.btn')].filter(e => !e.disabled);
-  window.__find = res => { for (const s of res) { const re = new RegExp(s, 'i'); for (const e of btns()) { const t = label(e); if (t.length < 160 && !/^(rules|how to|journey|boxes|settings|practi)|\\bonline\\b/i.test(t) && re.test(t)) { const p = vis(e); if (p) return { x: p.x, y: p.y, t, now: performance.now() }; } } } return null; };
+  window.__find = res => { if (document.readyState === 'loading') return null; for (const s of res) { const re = new RegExp(s, 'i'); for (const e of btns()) { const t = label(e); if (t.length < 160 && !/^(rules|how to|journey|boxes|settings|practi|next \\+)|\\bonline\\b/i.test(t) && re.test(t)) { const p = vis(e); if (p) return { x: p.x, y: p.y, t, now: performance.now() }; } } } return null; };
   window.__targets = () => [...document.querySelectorAll('.bf-tgt,.glow,[data-legal],.legal,.playable,.can,.valid,.selectable,.canplay,.hl')].filter(e => vis(e)).length;
   window.__watch = () => { window.__mut = 0; const o = new MutationObserver(() => { window.__mut = performance.now(); o.disconnect(); }); o.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true }); };
 })();`;
@@ -121,26 +121,27 @@ async function play(base, slug) {
   delete r.first.atTitle;
   let seed = 7; const rnd = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
   const collect = async () => {   // long tasks: within 400 ms of a tap = answering the player; the rest = rival turns and animation
-    const d = await ev(page, () => { const x = { lt: __lt.splice(0), taps: __taps.slice(-60) }; return x; }); if (!d) return;
+    const d = await ev(page, () => { const b = (window.__bot || []).splice(0), x = { lt: __lt.splice(0).filter(([t, d]) => !b.some(([a, z]) => t < z && t + d > a)), taps: __taps.slice(-60) }; return x; }); if (!d) return;
     for (const [t, dur] of d.lt) (d.taps.some(p => t + dur > p && t < p + 400) ? r.own : r.rival).push(Math.round(dur));
   };
   await collect(); r.own = []; r.rival = [];
   const t0 = Date.now(); let same = 0, prev = '', next = 60000;
   while (Date.now() - t0 < MIN * 60000) {
     await ev(page, MK);
-    const s = await ev(page, () => ({ a: window.__mk.actionable(), text: (document.body.innerText || '').slice(0, 3000) }));
+    // the bot's own scan is timed, so that its long tasks are not counted as the game's
+    const s = await ev(page, () => { const t = performance.now(), r = { a: window.__mk.actionable(), text: (document.body.innerText || '').slice(0, 3000) }; (window.__bot = window.__bot || []).push([t, performance.now()]); return r; });
     if (!s) { await sleep(1000); continue; }
     same = s.text === prev ? same + 1 : 0; prev = s.text;
     let c = s.a.filter(x => !x.deny);
     if (same > 25 || /game over|final scores?|you (won|lost)\b|wins the game|play again/i.test(s.text) && same > 3) {   // finished or stuck: start over
-      r.restarts++; same = 0; await page.reload({ timeout: 90000 }).catch(() => {}); await toFirstMove(o); continue;
+      r.restarts++; same = 0; await page.reload({ timeout: 90000 }).catch(() => {}); await toFirstMove(o); await ev(page, () => { __lt.splice(0); }); continue;
     }
     const good = c.filter(x => x.legal || x.start || x.closer);
     const pool = good.length && rnd() < 0.8 ? good : c;
     const p = pool.length ? pool[Math.floor(rnd() * pool.length)] : await ev(page, k => window.__mk.canvasPt(k), rnd());
     if (p) { await tap(page, p); r.taps++; }
     await sleep(900); await collect();
-    if (!page.url().includes('/' + slug + '/')) { await page.goto(base + '/' + slug + '/').catch(() => {}); await toFirstMove(o); }
+    if (!page.url().includes('/' + slug + '/')) { await page.goto(base + '/' + slug + '/').catch(() => {}); await toFirstMove(o); await ev(page, () => { __lt.splice(0); }); }
     if (Date.now() - t0 > next) { next += 60000; r.samples.push(await memory(o)); }
   }
   await collect(); r.samples.push(await memory(o)); r.errors = o.errs.slice(0, 20);

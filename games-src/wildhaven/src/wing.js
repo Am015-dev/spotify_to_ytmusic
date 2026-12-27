@@ -36,7 +36,7 @@ var WH_WING = (function () {
     if (cat.indexOf('sea') === 0) a.tide = 1;   // the wave mark
     for (var q in o || {}) a[q] = o[q];
     var t = function (x) { return SAY[x.k](x.v == null ? 1 : x.v); };
-    a.text = a.ab.map(t).concat(a.reef ? ['Reef: ' + t(a.reef)] : []).join(' ');
+    a.says = a.ab.map(t); a.text = a.says.concat(a.reef ? ['Reef: ' + t(a.reef)] : []).join(' ');
     art[no] = o && o.pic || PICS[(no - 529) % PICS.length];
     animals.push(a);
   }
@@ -117,7 +117,7 @@ var WH_WING = (function () {
   L('assoc', 1, 'Long Distance', 'Any partner', 'Any + school', 'A partner zoo may come from the supply, not only the board. Side II: a university too.');
   L('assoc', 2, 'Extra Hands', 'Hire a helper', 'Helper: -2', 'Side I: instead of a project you may wake a new helper. Side II: one more helper on a task makes it 2 cheaper.');
   L('assoc', 3, 'Spare Time', 'Spare: X', 'Cheap donation', 'Side I: strength left over gives 1 X-token. Side II: a donation costs 1 less per X-token you hold.');
-  sponsors.push(S(269, 'Paddock Stretcher', 5, {}, ['aus'], 0, 'Each Australia icon you add: you may make a standard enclosure 1 space larger. If an animal lives in it, take 2 appeal. End: 1 appeal per tucked card, at most 5.', ['PASSIVE', 'ENDGAME']));
+  sponsors.push(S(269, 'Paddock Stretcher', 5, {}, ['aus'], 0, 'Each Oceania icon you add: you may make a standard enclosure 1 space larger. If an animal lives in it, take 2 appeal. End: 1 appeal per tucked card, at most 5.', ['PASSIVE', 'ENDGAME']));
   sponsors.push(S(280, 'Grand Makeover', 3, {}, [], 0, 'No more map bonuses. Now: move up to 3 buildings, then you may build a pavilion and a kiosk. End: 5 appeal if your map is full.', ['IMMEDIATE', 'ENDGAME']));
   B(271, 'Bone Diggings', 5, {}, ['sci'], {}, 'Build it in your zoo (5 spaces). Placement bonuses it covers count twice. End: 1 conservation if every placement bonus of the map is covered.', ['ENDGAME'], [[0, 0], [1, -1], [2, -1], [3, -2], [0, 1]]);
   B(274, 'Zoo Mascot', 3, {}, [], { ap: 1 }, 'Build it in your zoo (1 space). Each break: 1 appeal. End, counted last: 2 appeal for each zoo with more appeal than yours.', ['INCOME', 'ENDGAME'], [[0, 0]]);

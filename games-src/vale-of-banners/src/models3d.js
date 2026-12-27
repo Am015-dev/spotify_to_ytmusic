@@ -119,7 +119,7 @@ var VBM3 = (function () {
   return {
     Heap: Heap,
     key: function (t) { return t.t + (t.k || '') + (t.n || ''); },
-    tile: function (o, t) { if (t.t === 'pas') herd(o, t.k, t.n); else if (t.t === 'know') lore(o, t.k); else (MK[t.t === 'bld' ? t.k : t.t] || MK.wild)(o); },
+    tile: function (o, t) { if (t.t === 'pas') return herd(o, t.k, t.n); if (t.t === 'know') return lore(o, t.k); var q = new Heap(); (MK[t.t === 'bld' ? t.k : t.t] || MK.wild)(q); o.put(q, 0, 0, t.t === 'castle' ? .06 : .03, 0, t.t === 'castle' ? .74 : t.t === 'ship' ? .92 : .84); },   /* low enough to leave the row behind in sight */
     tag: function (t) { return t.t === 'know' ? TAG[t.k] || '' : ''; },
     /* an empty space shows in low marks what will stand there; the number lies in the middle and stays free */
     mark: function (o, col, x, y, z, tint) {

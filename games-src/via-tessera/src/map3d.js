@@ -1,14 +1,14 @@
 /* map3d: puts the relief of relief3d.js under the map (?look=3d, loaded by look3d.js). It only looks: the rules, the taps, names, numbers and
    prices stay the ones of today's map. Every sign and every place to tap is moved to where the camera sees its spot, always upright and full size. */
 (function () { 'use strict';
-var T = THREE, Q = RELIEF, S = null, dead = false, LAND = Q.LAND, TILT = .56, SI = Math.sin(TILT), CO = Math.cos(TILT), WAVE = matchMedia('(prefers-reduced-motion: reduce)');
+var T = THREE, Q = RELIEF, S = null, dead = false, LAND = Q.LAND, TILT = .55, SI = Math.sin(TILT), CO = Math.cos(TILT), WAVE = matchMedia('(prefers-reduced-motion: reduce)');
 var GOLD = '#ffc21f', base = {}, clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, now = function () { return performance.now(); };
 var strip = function (p) { return p.y > 458 && (D.M.TRACK || D.M.SEAS && p.x < 466); };
 
 // ---------- the camera: the same view as the flat map (UI.view), seen from the south ----------
 function aim() {
   var v = UI.view, bb = boardBox(); if (!v || !S) return;
-  if (S.W !== bb.w || S.H !== bb.h) { S.W = bb.w; S.H = bb.h; S.r.setPixelRatio(clamp(devicePixelRatio || 1, 1.5, 2)); S.r.setSize(bb.w, bb.h, false); S.f = 3 * bb.h; fit(); }
+  if (S.W !== bb.w || S.H !== bb.h) { S.W = bb.w; S.H = bb.h; S.r.setPixelRatio(clamp(devicePixelRatio || 1, 1.5, 2)); S.r.setSize(bb.w, bb.h, false); S.f = 4.4 * bb.h; fit(); }
   var far = clamp((v.w - 520) / (containW() - 520), 0, 1);   // the whole table in view: a little closer, so that the tilted map fills the board
   S.k = v.w / bb.w; S.m = wideTable() ? 1 + (S.fm - 1) * far : 1; S.cx = v.x + v.w / 2; S.cy = v.y + v.h / 2 + (wideTable() ? S.fo * far : 0); S.ux = S.cx; S.uy = v.y + v.h / 2; S.d = S.f * S.k / S.m; if (!wideTable()) for (var n = 0; n < 3; n++) { var top = see(S.cx, 0, 9).y - v.y - 2; if (top > 0) S.cy += top / CO; }   // a phone: no empty table above the map
   var c = S.cam; c.fov = 2 * Math.atan(bb.h / 2 / S.f) * 180 / Math.PI; c.aspect = bb.w / bb.h; c.near = Math.max(10, S.d - 900); c.far = S.d + 900; c.position.set(S.cx, S.d * CO, S.cy + S.d * SI); c.lookAt(S.cx, 0, S.cy); c.updateProjectionMatrix(); S.dirty = true;
@@ -55,15 +55,15 @@ function names() {
   var box = [], add1 = function (p, w, h, f) { var b = boxAt(p.x, p.y, w * m, h * m); b.f = f || 2; box.push(b); };
   var best = function (at, w, h, l, own, town, land) { var r = null; l.forEach(function (o) { var b = boxAt(at.x + o[0] * m, at.y + o[1] * m, w * m, h * m), s = (o[2] || 0) * m * m; box.forEach(function (q) { s += hitArea(b, q) * q.f; }); if (b[1] < see(490, 0, 9).y + 8 * m) s += 1e5; if (b[0] < see(0, own.y, 0).x + 8 || b[2] > see(980, own.y, 0).x - 8) s += 3e3; if (land && !D.M.legend) { var nr = null; D.CITIES.forEach(function (c) { if (!c.p) return; var p = place(c.x, c.y), d = Math.hypot(p.x - at.x - o[0] * m, p.y - at.y - o[1] * m); if (!nr || d < nr.d) nr = { d: d, p: c.p }; }); if (nr.p !== land) s += 900; } if (town) D.CITIES.forEach(function (c) { if (c === own || c.water || strip(c)) return; var p = place(c.x, c.y); if (Math.hypot((p.x - at.x - o[0] * m) / 1.6, p.y - at.y - o[1] * m) < Math.hypot(o[0] / 1.6, o[1]) * m + 6) s += 1500; }); if (!r || s < r.s) r = { s: s, o: o, b: b }; }); r.b.f = 9; box.push(r.b); return r.o; };
   D.CITIES.forEach(function (c) {
-    var at = place(c.x, c.y), i; if (strip(c) || c.harbour) return; if (isCap(c)) { add1({ x: at.x, y: at.y - 6 * m }, 64, 66); for (i = 0; i < seats(); i++) ['L', 'S'].forEach(function (t) { var q = capSpot(i, t); add1(place(c.x + q.x, c.y + q.y), 36, 32); }); return; }
-    if (c.water) { add1(at, 100, 60); return; } add1({ x: at.x, y: at.y + 1 * m }, 44, 42, 4); if (G.city[c.id]) for (i = 0; i < seats(); i++) { var q = plot(i), p = see(c.x + q.x, c.y + q.y, LAND + 12); add1(p, q.s * .72, q.s * .74, 5); }
+    var at = place(c.x, c.y), i; if (strip(c) || c.harbour) return; if (isCap(c)) { add1({ x: at.x, y: at.y - 6 * m }, 64, 66); for (i = 0; i < seats(); i++) ['L', 'S'].forEach(function (t) { var q = capSpot(i, t); add1(place(c.x + q.x, c.y + q.y), 46, 40, 7); }); return; }
+    if (c.water) { add1(at, 100, 60); return; } add1({ x: at.x, y: at.y + 1 * m }, 54, 48, 9); if (G.city[c.id]) for (i = 0; i < seats(); i++) { var q = plot(i), p = see(c.x + q.x, c.y + q.y, LAND + 12); add1(p, q.s * .72, q.s * .74, 5); }
   });
-  D.ROUTES.forEach(function (r) { var g = GEO[r.id]; if (!g) return; var p = place(g.mx, g.my); if (r.t === 'sea') add1({ x: p.x, y: p.y - 9 * m }, 38, 52, 2); else add1(p, 38, 34); });
-  D.PROVS.forEach(function (pv) { var l = []; if (D.M.legend) l = [[0, 0]]; else for (var a = 0; a < 10; a++) [0, -12, 12, -24, 24, -34, 34].forEach(function (y) { [0, -1, 1].forEach(function (x) { l.push([x * a * 13, y, Math.abs(x * a * 13) * 5 + Math.abs(y) * 7]); }); }); S.sign[pv.id] = best(place(PPOS[pv.id].x, PPOS[pv.id].y), plaqueW(pv) + 6, 36, l, PPOS[pv.id], 0, pv.id); });
+  D.ROUTES.forEach(function (r) { var g = GEO[r.id]; if (!g) return; var p = place(g.mx, g.my); if (r.t === 'sea') add1({ x: p.x, y: p.y - 7 * m }, 42, 46, 8); else { add1(p, 38, 34, 2); Q.trail(g, 16).forEach(function (t) { add1(place(t.x, t.y), 12, 12, 1.2); }); } });
+  D.PROVS.forEach(function (pv) { var l = []; if (D.M.legend) l = [[0, 0]]; else for (var a = 0; a < 16; a++) [0, -8, 8, -16, 16, -24, 24, -34, 34, 44, 54, 66].forEach(function (y) { [0, -1, 1].forEach(function (x) { l.push([x * a * 9, y, Math.abs(x * a * 9) * 5 + Math.abs(y) * 7]); }); }); S.sign[pv.id] = best(place(PPOS[pv.id].x, PPOS[pv.id].y), plaqueW(pv) + 14, 40, l, PPOS[pv.id], 0, pv.id); });
   D.CITIES.forEach(function (c) { if (!c.water) return; var l = []; [0, -14, 14, -28, 28].forEach(function (y) { [0, -20, 20, -42, 42].forEach(function (x) { l.push([x, y, Math.abs(x) * 9 + Math.abs(y) * 12]); }); }); S.sea[c.id] = best(place(LPOS[c.id].x, LPOS[c.id].y, 1), c.n.length * 9, 19, l, LPOS[c.id]); });
   L.lbl.querySelectorAll('.lab').forEach(function (t, i) {
-    var c = D.CITIES[i], cap = isCap(c); if (!t.textContent || c.water || strip(c)) return; var w = t.getComputedTextLength() + 4, r = cap ? 37 : 26, d = cap ? 40 : 32;
-    S.name[c.id] = best(place(c.x, c.y), w, 19, [[0, d], [w / 4, d + 1, 60], [-w / 4, d + 1, 60], [w / 2, d - 2, 120], [-w / 2, d - 2, 120], [r + w / 2, 6, 130], [-r - w / 2, 6, 130], [0, -d - 6, 260], [r + w / 2 - 4, -14, 170], [-r - w / 2 + 4, -14, 170], [0, d + 14, 240], [w / 2 + 14, d + 2, 200], [-w / 2 - 14, d + 2, 200], [r + w / 2, 20, 160], [-r - w / 2, 20, 160], [w / 2, -d - 4, 260], [-w / 2, -d - 4, 260]], c, 1);
+    var c = D.CITIES[i], cap = isCap(c); if (!t.textContent || c.water || strip(c)) return; var w = t.getComputedTextLength() + 4, r = cap ? 39 : 31, d = cap ? 42 : 35;
+    S.name[c.id] = best(place(c.x, c.y), w, 19, [[0, d], [w / 4, d + 1, 60], [-w / 4, d + 1, 60], [w / 2, d - 2, 150], [-w / 2, d - 2, 150], [r + w / 2, 6, 190], [-r - w / 2, 6, 190], [0, -d - 6, 300], [r + w / 2 - 4, -14, 260], [-r - w / 2 + 4, -14, 260], [0, d + 8, 90], [w / 2 + 14, d + 2, 200], [-w / 2 - 14, d + 2, 200], [r + w / 2, 20, 160], [-r - w / 2, 20, 160], [w / 2, -d - 4, 260], [-w / 2, -d - 4, 260]], c, 1);
   });
   UI.view = was; aim();
 }
@@ -110,12 +110,21 @@ function land(im) {
   // the sea gets deeper away from the shore, and every stone a lit and a shaded edge
   var NX = Q.NX, NY = Q.NY, dist = new Float32Array(NX * NY).fill(99); for (var pass = 0; pass < 2; pass++) for (j = 0; j < NY; j++) for (i = 0; i < NX; i++) { var a = pass ? NX - 1 - i : i, b = pass ? NY - 1 - j : j, o = b * NX + a, s = pass ? 1 : -1; if (!gr.sea[o]) { dist[o] = 0; continue; } if (a + s >= 0 && a + s < NX) dist[o] = Math.min(dist[o], dist[o + s] + 1); if (b + s >= 0 && b + s < NY) dist[o] = Math.min(dist[o], dist[o + s * NX] + 1); }
   for (j = 2; j < NY - 2; j++) for (i = 2; i < NX - 2; i++) { var n = j * NX + i, q = Q.rnd(i, j, 9), X = i * 12, Y = j * 12; if (gr.sea[n]) { x.fillStyle = 'rgba(32,98,138,' + (clamp((dist[n] - 1) / 9, 0, 1) * .5 + q * .07).toFixed(3) + ')'; x.fillRect(X, Y, 12, 12); } else { x.fillStyle = q < .5 ? 'rgba(255,250,235,' + (.16 * (1 - q * 2)).toFixed(3) + ')' : 'rgba(96,62,28,' + (.13 * (q * 2 - 1)).toFixed(3) + ')'; x.fillRect(X, Y, 12, 12); } x.fillStyle = 'rgba(255,255,255,.2)'; x.fillRect(X, Y, 12, 1); x.fillRect(X, Y, 1, 12); x.fillStyle = 'rgba(50,34,18,.17)'; x.fillRect(X, Y + 11, 12, 1); x.fillRect(X + 11, Y, 1, 12); }
+  regions3(gr, x, W);
   if (S.tex) S.tex.dispose(); var tx = S.tex = new T.CanvasTexture(cv); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = Math.min(8, S.r.capabilities.getMaxAnisotropy()); tx.generateMipmaps = true;
   if (S.glowT) S.glowT.dispose(); S.cells = new Uint8Array(NX * NY * 4); S.glowT = new T.DataTexture(S.cells, NX, NY); S.glowT.magFilter = S.glowT.minFilter = T.NearestFilter; S.glowT.needsUpdate = true;
   S.near = new Float32Array(NX * NY); for (j = 0; j < NY; j++) for (i = 0; i < NX; i++) { var e = 999; if (gr.reg[j * NX + i] >= 0) D.CITIES.forEach(function (c) { if (c.p) e = Math.min(e, Math.hypot(c.x - i * 6, c.y - j * 6)); }); S.near[j * NX + i] = e; }
   S.time = { value: 0 };
-  add('landM', gr.geo(), ground3(tx, false), true); var sea = new T.PlaneGeometry(980, 600).rotateX(-Math.PI / 2).translate(490, 0, 300); add('seaM', sea, ground3(tx, true)); add('sceneM', Q.scenery(D, GEO, gr, function (c) { return G.city[c] && G.city[c].g; }), null, true);
+  add('landM', gr.geo(), ground3(tx, false), true); var sea = new T.PlaneGeometry(980, 600).rotateX(-Math.PI / 2).translate(490, 0, 300); add('seaM', sea, ground3(tx, true)); add('sceneM', Q.scenery(D, GEO, gr), null, true);
   S.r.shadowMap.needsUpdate = true;
+}
+// one region, one colour: every stone leans to the full colour of its region, and where two regions meet each side has a double row of dark stones in its own colour
+function regions3(gr, x, W) {
+  var NX = Q.NX, NY = Q.NY, px = x.getImageData(0, 0, W, NY * 12).data, sum = {}, i, j, o, r;
+  for (j = 2; j < NY - 2; j++) for (i = 2; i < NX - 2; i++) { r = gr.reg[j * NX + i]; if (r < 0) continue; o = ((j * 12 + 6) * W + i * 12 + 6) * 4; var s = sum[r] || (sum[r] = [0, 0, 0, 0]); s[0] += px[o]; s[1] += px[o + 1]; s[2] += px[o + 2]; s[3]++; }
+  var ink = {}; for (r in sum) { var q = sum[r], c = [q[0] / q[3], q[1] / q[3], q[2] / q[3]], g = (c[0] + c[1] + c[2]) / 3, f = function (k, d) { return c.map(function (v) { return Math.round(clamp((g + (v - g) * k) * d, 0, 255)); }).join(); }; ink[r] = ['rgba(' + f(2.3, .97) + ',.55)', 'rgba(' + f(3, .6) + ',.86)', 'rgba(' + f(2.7, .8) + ',.7)']; }
+  var reg = function (a, b) { return a < 0 || b < 0 || a >= NX || b >= NY ? -1 : gr.reg[b * NX + a]; };
+  for (j = 2; j < NY - 2; j++) for (i = 2; i < NX - 2; i++) { r = reg(i, j); if (r < 0) continue; var n = 2; for (var d = 2; d > 0; d--) if ([[d, 0], [-d, 0], [0, d], [0, -d]].some(function (e) { var t = reg(i + e[0], j + e[1]); return t >= 0 && t !== r; })) n = d - 1; x.fillStyle = ink[r][n === 0 ? 1 : n === 1 ? 2 : 0]; x.fillRect(i * 12 + 1, j * 12 + 1, 10, 10); if (n < 2) x.fillRect(i * 12, j * 12, 12, 12); }
 }
 // the mosaic under the light: regions glow or lie in the shade (one byte a stone), the sea twinkles stone by stone
 function ground3(tx, sea) {
@@ -201,7 +210,7 @@ function pieces() {
   D.CITIES.forEach(function (c) { var st = G.city[c.id]; if (!st || !st.h || strip(c)) return; st.h.forEach(function (pi) { var q = plot(pi), b = S.born[c.id + pi], u = b > 1 ? clamp((t - b) / 700, 0, 1) : 1; if (u < 1) busy = true; put1('house', pi, c.x + q.x, c.y + q.y, LAND + (1 - u) * (1 - u) * 60, 0, q.s / 41); }); });
   L.cols.querySelectorAll('.col').forEach(function (g) {
     if (!g._p) return; var pi = g._pi, col = G.pl[pi].cols[g._k], a = S.go[g.getAttribute('data-key')], p = a ? a.at : g._p; if (strip(p)) return;
-    var kind = col.t === 'L' ? 'cart' : 'ship', yaw = a ? a.yaw : 0, s = col.at.c && many() || col.at.s ? .85 : col.at.c ? kind === 'ship' ? .85 : 1.05 : kind === 'ship' ? 1.1 : 1.22; if (!a && col.at.r != null && GEO[col.at.r].A) { var e = GEO[col.at.r]; yaw = lean(e.B.x - e.A.x, e.B.y - e.A.y, false, .3); if (S.face && S.face[g.getAttribute('data-key')]) yaw = Math.PI - lean(e.A.x - e.B.x, e.B.y - e.A.y, false, .3); }
+    var kind = col.t === 'L' ? 'cart' : 'ship', yaw = a ? a.yaw : 0, s = col.at.c && many() || col.at.s ? .85 : col.at.c ? kind === 'ship' ? 1.02 : 1.05 : kind === 'ship' ? 1.1 : 1.22; if (!a && col.at.r != null && GEO[col.at.r].A) { var e = GEO[col.at.r]; yaw = lean(e.B.x - e.A.x, e.B.y - e.A.y, false, .3); if (S.face && S.face[g.getAttribute('data-key')]) yaw = Math.PI - lean(e.A.x - e.B.x, e.B.y - e.A.y, false, .3); }
     put1(kind, pi, p.x, p.y, ground(p.x, p.y) + (kind === 'cart' ? 1.8 : 1.2) + (a ? a.hop : 0), yaw, s);
   });
   var M = new T.Matrix4(), E = new T.Quaternion(), Y = new T.Vector3(0, 1, 0), k;
@@ -226,9 +235,18 @@ function end() {
 }
 function flat() { if (!G) return; base.buildMap(); if (UI.view) base.setView(UI.view); }   // today's map again
 
+function titleArt() { var t = document.querySelector('#start .title-art'); if (t && mapNow() === 'small') { var im = new Image(); im.onload = function () { t.style.backgroundImage = 'url(' + im.src + ')'; t.style.backgroundPosition = '50% 40%'; }; im.src = 'models/title3d.webp'; } }   // the finished 3D map as a picture (tools/title3d.js), only for the map it shows
+
 // ---------- hooks: the flat map does its work first, then the relief follows ----------
 function after(name, f) { base[name] = window[name]; window[name] = function () { var r = base[name].apply(this, arguments); f.apply(this, arguments); return r; }; }
-after('renderMap', refresh); after('mark', rings); after('fitLabels', signs); after('showTitle', function () { if (S) { end(); flat(); } });
+after('renderMap', refresh); after('mark', rings); after('fitLabels', signs); after('showTitle', function () { if (S) { end(); flat(); } titleArt(); });
+// ---------- the end: the winner's houses come down on their towns once more, one region after the other lights up, then the sheet with the points
+var endT = 0;
+after('showResult', function () {
+  if (!S || !S.gr) return; var r = $('#result'), w = VT.winner(G), n = now(), seen = {}, k = 0; clearTimeout(endT); r.classList.add('v3end'); if (still() || WAVE.matches) return;
+  D.CITIES.forEach(function (c) { if (c.p && G.city[c.id] && G.city[c.id].h.indexOf(w) >= 0) { if (!seen[c.p]) S.pulse[c.p] = n + 300 + k++ * 260; seen[c.p] = 1; S.born[c.id + w] = n + 300 + (k - 1) * 260; } }); S.busy = true;
+  if (wideTable()) return; r.classList.add('v3scene'); r.setAttribute('data-win', r.querySelector('h2').textContent); var on = function () { clearTimeout(endT); r.classList.remove('v3scene'); r.removeEventListener('click', on, true); }; r.addEventListener('click', on, true); endT = setTimeout(on, 1500 + k * 260);
+});
 after('setView', function () { if (S) { aim(); signs(); } });
 base.buildMap = window.buildMap; window.buildMap = function () { if (S) { S.gr = null; S.go = {}; S.id = ''; } base.buildMap(); begin(); };   // another map: nothing of the old one is asked any more
 base.scr = window.scr; window.scr = function (p) { if (!S || !S.flat) return base.scr(p); return base.scr(place(p.x, p.y)); };
@@ -236,7 +254,8 @@ base.showMove = window.showMove; window.showMove = function (m, pi, before, src)
 addEventListener('pagehide', end); addEventListener('pageshow', function (e) { if (e.persisted && G && $('#start').hidden) { buildMap(); render(); } });
 document.head.appendChild(document.createElement('style')).textContent = '#map3{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.v3 #map{position:relative;overflow:visible}.v3 #map>image,.v3 .ly-routes,.v3 .ly-provs>.volc{opacity:0}' +
   '.v3 .city:not(.f3) .disc,.v3 .city:not(.f3)>circle:not(.ring):not(.hit):not([stroke="#e2b44f"]),.v3 .city:not(.f3)>use,.v3 .city:not(.f3)>rect:not(.ring),.v3 .city:not(.f3)>path,.v3 .city:not(.f3)>.ring,.v3 .ly-cols .halo,.v3 .city:not(.f3) .house>use,.v3 .city:not(.f3) .house>ellipse{opacity:0}.v3 .city:not(.f3)>g:not(.pc):not(.cost){translate:0 4px}' +
+  '#result.v3end{background:linear-gradient(rgba(27,18,10,.18),rgba(27,18,10,.42));transition:background .4s}#result.v3end .panel{transition:transform .45s cubic-bezier(.2,.8,.2,1)}#result.v3scene{background:none}#result.v3scene .panel{transform:translateY(120vh)}#result.v3scene::before{content:attr(data-win);position:absolute;top:47%;left:50%;transform:translateX(-50%);padding:10px 22px;border-radius:12px;border:3px solid #e2b44f;background:#fbf5e6;color:#8f3516;font:700 26px var(--serif);white-space:nowrap;box-shadow:0 8px 24px rgba(27,18,10,.45)}@media(min-width:900px){#result.v3end{justify-content:flex-end;background:none;padding-right:16px}#result.v3end .panel{width:min(392px,100%)}}' +
   '.v3 #lbl .lab{stroke-width:5.5px;stroke:#fffaee}.v3 .prov .mk{filter:drop-shadow(0 2px 1.5px rgba(40,25,10,.45))}.v3 .col:not([data-flat]) .pc>use,.v3 .col:not([data-flat]) .pc>ellipse{opacity:0}.v3 .slot{stroke-width:3}.v3 .col[data-t="S"]:not([data-flat]) .pc>path{translate:-14px -13px}';
 window.LAND3D = { stats: function () { if (!S) return { on: false }; S.r.info.autoReset = false; S.r.info.reset(); S.r.shadowMap.needsUpdate = true; S.r.render(S.scene, S.cam); var i = S.r.info; i.autoReset = true; return { map: D.map, calls: i.render.calls, tris: i.render.triangles, ms: +(S.ms / Math.max(1, S.frames)).toFixed(1), px: S.r.getPixelRatio() }; }, state: function () { return S; }, draw: function () { if (S && S.landM) S.r.render(S.scene, S.cam); }, end: end, begin: begin };
-if (G && $('#start').hidden) { buildMap(); if (UI.view) setView(UI.view); render(); }
+if (G && $('#start').hidden) { buildMap(); if (UI.view) setView(UI.view); render(); } else if (!$('#start').hidden) showTitle();
 })();
