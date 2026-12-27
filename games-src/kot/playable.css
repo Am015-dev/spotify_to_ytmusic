@@ -193,3 +193,5 @@ html.ph-p #ob #obcard .obbig>:not(.obbtns){grid-column:1}
 html.ph-p #ob #obcard .obbig .obbtns{grid-column:2;grid-row:1/6;flex-direction:column;margin:0;align-self:center}
 html.ph-p #ob #obcard .obbig .obbtns .btn{min-width:96px}
 html.ph-p #ob #obcard .obbig .cost{display:none}
+#pppreview.on{min-height:54px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;column-gap:4px}
+.die.kept[data-lab]:not([data-lab="KEEP"])>.kp,.die.kept[data-lab^="ENERGY"]::before{content:'KEEP';width:auto;height:auto;padding:0 5px;border-radius:7px;font:900 10px/16px Nunito,sans-serif;right:-8px;top:-10px}
