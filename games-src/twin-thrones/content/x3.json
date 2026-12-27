@@ -1,0 +1,338 @@
+{
+ "box": "x3",
+ "printed": {
+  "gods": 15,
+  "gate card": 1,
+  "shrines": 5,
+  "wonders": 2,
+  "progress tokens": 3
+ },
+ "in_source": {
+  "gods": 15,
+  "shrines": 5,
+  "wonders": 2,
+  "progress tokens": 3
+ },
+ "cards": [
+  {
+   "key": "d-archivist",
+   "name": "The Archivist",
+   "kind": "god",
+   "copies": 1,
+   "arch": 1,
+   "fam": "learn",
+   "text": "Take one of the two bonus tokens lying on it",
+   "source": "photo"
+  },
+  {
+   "key": "d-star",
+   "name": "The Star Lady",
+   "kind": "god",
+   "copies": 1,
+   "sci": "law",
+   "fam": "learn",
+   "text": "A science symbol, the same as Code of Law",
+   "source": "photo"
+  },
+  {
+   "key": "d-copyist",
+   "name": "The Copyist",
+   "kind": "god",
+   "copies": 1,
+   "ask": [
+    "copy"
+   ],
+   "fam": "learn",
+   "text": "Copy the symbol of one rival green card",
+   "source": "photo"
+  },
+  {
+   "key": "d-hoard",
+   "name": "The Hoard Keeper",
+   "kind": "god",
+   "copies": 1,
+   "hoard": 7,
+   "fam": "trade",
+   "text": "7 safe coins. Each one left is 1 point",
+   "source": "photo"
+  },
+  {
+   "key": "d-taker",
+   "name": "The Taker",
+   "kind": "god",
+   "copies": 1,
+   "ask": [
+    "take"
+   ],
+   "fam": "trade",
+   "text": "Take a rival brown or grey card",
+   "source": "photo"
+  },
+  {
+   "key": "d-gold",
+   "name": "The Gold Giver",
+   "kind": "god",
+   "copies": 1,
+   "coin": 12,
+   "fam": "trade",
+   "text": "12 coins",
+   "source": "photo"
+  },
+  {
+   "key": "d-fair",
+   "name": "The Fair One",
+   "kind": "god",
+   "copies": 1,
+   "vp": 9,
+   "fam": "civic",
+   "text": "9 points",
+   "source": "photo"
+  },
+  {
+   "key": "d-finder",
+   "name": "The Finder",
+   "kind": "god",
+   "copies": 1,
+   "revive": 1,
+   "fam": "civic",
+   "text": "Build a thrown-away card free",
+   "source": "photo"
+  },
+  {
+   "key": "d-sweeper",
+   "name": "The Sweeper",
+   "kind": "god",
+   "copies": 1,
+   "ask": [
+    "sweep"
+   ],
+   "fam": "civic",
+   "text": "Throw away any card of the pyramid",
+   "source": "photo"
+  },
+  {
+   "key": "d-unmaker",
+   "name": "The Unmaker",
+   "kind": "god",
+   "copies": 1,
+   "ask": [
+    "unmake"
+   ],
+   "fam": "works",
+   "text": "Undo a built wonder, yours or the rival's",
+   "source": "photo"
+  },
+  {
+   "key": "d-mender",
+   "name": "The Mender",
+   "kind": "god",
+   "copies": 1,
+   "ask": [
+    "mend"
+   ],
+   "fam": "works",
+   "text": "Raise one of your wonders free with a thrown-away card",
+   "source": "photo"
+  },
+  {
+   "key": "d-claimant",
+   "name": "The Claimant",
+   "kind": "god",
+   "copies": 1,
+   "ask": [
+    "claim"
+   ],
+   "fam": "works",
+   "text": "Take an unbuilt rival wonder",
+   "source": "photo"
+  },
+  {
+   "key": "d-spear",
+   "name": "The Spear",
+   "kind": "god",
+   "copies": 1,
+   "shields": 2,
+   "fam": "war",
+   "text": "2 shields",
+   "source": "photo"
+  },
+  {
+   "key": "d-sentinel",
+   "name": "The Sentinel",
+   "kind": "god",
+   "copies": 1,
+   "ask": [
+    "guard"
+   ],
+   "fam": "war",
+   "text": "Put a barrier on the war track: it stops the pawn once",
+   "source": "photo"
+  },
+  {
+   "key": "d-sapper",
+   "name": "The Sapper",
+   "kind": "god",
+   "copies": 1,
+   "ask": [
+    "lootout",
+    "lootuse"
+   ],
+   "fam": "war",
+   "text": "Remove one war marker, then use another",
+   "source": "photo"
+  },
+  {
+   "key": "d-door",
+   "name": "The Open Door",
+   "kind": "gate card",
+   "copies": 1,
+   "door": 1,
+   "ask": [
+    "door"
+   ],
+   "text": "Costs double. See the top god of each family and call one free",
+   "source": "photo"
+  },
+  {
+   "key": "s-learn",
+   "name": "Shrine of Lamps",
+   "kind": "shrine card",
+   "copies": 1,
+   "age": 3,
+   "col": "purple",
+   "shrine": "learn",
+   "cost": {
+    "wood": 3,
+    "glass": 1,
+    "papyrus": 1
+   },
+   "text": "worth 5, 12 or 21 points for 1, 2 or 3 shrines",
+   "source": "photo"
+  },
+  {
+   "key": "s-trade",
+   "name": "Shrine of Scales",
+   "kind": "shrine card",
+   "copies": 1,
+   "age": 3,
+   "col": "purple",
+   "shrine": "trade",
+   "cost": {
+    "wood": 1,
+    "stone": 1,
+    "glass": 1,
+    "papyrus": 2
+   },
+   "text": "worth 5, 12 or 21 points for 1, 2 or 3 shrines",
+   "source": "photo"
+  },
+  {
+   "key": "s-civic",
+   "name": "Shrine of Voices",
+   "kind": "shrine card",
+   "copies": 1,
+   "age": 3,
+   "col": "purple",
+   "shrine": "civic",
+   "cost": {
+    "stone": 3,
+    "glass": 1,
+    "papyrus": 1
+   },
+   "text": "worth 5, 12 or 21 points for 1, 2 or 3 shrines",
+   "source": "photo"
+  },
+  {
+   "key": "s-works",
+   "name": "Shrine of Hammers",
+   "kind": "shrine card",
+   "copies": 1,
+   "age": 3,
+   "col": "purple",
+   "shrine": "works",
+   "cost": {
+    "clay": 3,
+    "glass": 1,
+    "papyrus": 1
+   },
+   "text": "worth 5, 12 or 21 points for 1, 2 or 3 shrines",
+   "source": "photo"
+  },
+  {
+   "key": "s-war",
+   "name": "Shrine of Spears",
+   "kind": "shrine card",
+   "copies": 1,
+   "age": 3,
+   "col": "purple",
+   "shrine": "war",
+   "cost": {
+    "clay": 1,
+    "stone": 1,
+    "glass": 2,
+    "papyrus": 1
+   },
+   "text": "worth 5, 12 or 21 points for 1, 2 or 3 shrines",
+   "source": "photo"
+  },
+  {
+   "key": "w-refuge",
+   "name": "Hill Refuge",
+   "kind": "wonder",
+   "copies": 1,
+   "again": 1,
+   "godcut": 2,
+   "cost": {
+    "stone": 2,
+    "glass": 1,
+    "papyrus": 1
+   },
+   "text": "Gods cost you 2 coins less, play again",
+   "source": "photo"
+  },
+  {
+   "key": "w-playhouse",
+   "name": "Sacred Playhouse",
+   "kind": "wonder",
+   "copies": 1,
+   "vp": 2,
+   "ask": [
+    "family"
+   ],
+   "cost": {
+    "wood": 2,
+    "glass": 1,
+    "papyrus": 2
+   },
+   "text": "2 points, see one god family and call one free",
+   "source": "photo"
+  },
+  {
+   "key": "t-rite",
+   "name": "Inner Rite",
+   "kind": "progress token",
+   "copies": 1,
+   "text": "2 points per family mark and gift you hold at the end",
+   "source": "photo"
+  },
+  {
+   "key": "t-siege",
+   "name": "Siege Craft",
+   "kind": "progress token",
+   "copies": 1,
+   "text": "The rival loses 1 coin per step you push the pawn",
+   "source": "photo"
+  },
+  {
+   "key": "t-shortcut",
+   "name": "Shortcut Craft",
+   "kind": "progress token",
+   "copies": 1,
+   "text": "Cards with a free link cost you 1 coin",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "the gate card and the god-family tokens: not re-read"
+ ]
+}

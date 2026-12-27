@@ -1,0 +1,1516 @@
+{
+ "box": "base",
+ "printed": {
+  "age I": 23,
+  "age II": 23,
+  "age III": 20,
+  "guilds": 7,
+  "wonders": 12,
+  "progress tokens": 10
+ },
+ "in_source": {
+  "age I": 23,
+  "age II": 23,
+  "age III": 20,
+  "guilds": 7,
+  "wonders": 12,
+  "progress tokens": 10
+ },
+ "cards": [
+  {
+   "key": "a1-timber-stand",
+   "name": "Timber Stand",
+   "kind": "age 1 brown",
+   "copies": 1,
+   "age": 1,
+   "col": "brown",
+   "cost": {},
+   "prod": {
+    "wood": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-hewing-camp",
+   "name": "Hewing Camp",
+   "kind": "age 1 brown",
+   "copies": 1,
+   "age": 1,
+   "col": "brown",
+   "cost": {
+    "coin": 1
+   },
+   "prod": {
+    "wood": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-mud-basin",
+   "name": "Mud Basin",
+   "kind": "age 1 brown",
+   "copies": 1,
+   "age": 1,
+   "col": "brown",
+   "cost": {},
+   "prod": {
+    "clay": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-brick-cut",
+   "name": "Brick Cut",
+   "kind": "age 1 brown",
+   "copies": 1,
+   "age": 1,
+   "col": "brown",
+   "cost": {
+    "coin": 1
+   },
+   "prod": {
+    "clay": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-rock-face",
+   "name": "Rock Face",
+   "kind": "age 1 brown",
+   "copies": 1,
+   "age": 1,
+   "col": "brown",
+   "cost": {},
+   "prod": {
+    "stone": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-gravel-pit",
+   "name": "Gravel Pit",
+   "kind": "age 1 brown",
+   "copies": 1,
+   "age": 1,
+   "col": "brown",
+   "cost": {
+    "coin": 1
+   },
+   "prod": {
+    "stone": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-glass-kiln",
+   "name": "Glass Kiln",
+   "kind": "age 1 grey",
+   "copies": 1,
+   "age": 1,
+   "col": "grey",
+   "cost": {
+    "coin": 1
+   },
+   "prod": {
+    "glass": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-reed-press",
+   "name": "Reed Press",
+   "kind": "age 1 grey",
+   "copies": 1,
+   "age": 1,
+   "col": "grey",
+   "cost": {
+    "coin": 1
+   },
+   "prod": {
+    "papyrus": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-open-stage",
+   "name": "Open Stage",
+   "kind": "age 1 blue",
+   "copies": 1,
+   "age": 1,
+   "col": "blue",
+   "cost": {},
+   "vp": 3,
+   "gives": "mask",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-shrine",
+   "name": "Wayside Shrine",
+   "kind": "age 1 blue",
+   "copies": 1,
+   "age": 1,
+   "col": "blue",
+   "cost": {},
+   "vp": 3,
+   "gives": "moon",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-bathhouse",
+   "name": "Bathhouse",
+   "kind": "age 1 blue",
+   "copies": 1,
+   "age": 1,
+   "col": "blue",
+   "cost": {
+    "stone": 1
+   },
+   "vp": 3,
+   "gives": "drop",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-herb-garden",
+   "name": "Herb Garden",
+   "kind": "age 1 green",
+   "copies": 1,
+   "age": 1,
+   "col": "green",
+   "cost": {
+    "glass": 1
+   },
+   "sci": "wheel",
+   "vp": 1,
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-weights-hall",
+   "name": "Weights Hall",
+   "kind": "age 1 green",
+   "copies": 1,
+   "age": 1,
+   "col": "green",
+   "cost": {
+    "papyrus": 1
+   },
+   "sci": "scale",
+   "vp": 1,
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-scribe-room",
+   "name": "Scribe Room",
+   "kind": "age 1 green",
+   "copies": 1,
+   "age": 1,
+   "col": "green",
+   "cost": {
+    "coin": 2
+   },
+   "sci": "quill",
+   "gives": "book",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-remedy-shop",
+   "name": "Remedy Shop",
+   "kind": "age 1 green",
+   "copies": 1,
+   "age": 1,
+   "col": "green",
+   "cost": {
+    "coin": 2
+   },
+   "sci": "mortar",
+   "gives": "gear",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-roadside-inn",
+   "name": "Roadside Inn",
+   "kind": "age 1 yellow",
+   "copies": 1,
+   "age": 1,
+   "col": "yellow",
+   "cost": {},
+   "coin": 4,
+   "gives": "jug",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-timber-depot",
+   "name": "Timber Depot",
+   "kind": "age 1 yellow",
+   "copies": 1,
+   "age": 1,
+   "col": "yellow",
+   "cost": {
+    "coin": 3
+   },
+   "price": [
+    "wood"
+   ],
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-clay-depot",
+   "name": "Clay Depot",
+   "kind": "age 1 yellow",
+   "copies": 1,
+   "age": 1,
+   "col": "yellow",
+   "cost": {
+    "coin": 3
+   },
+   "price": [
+    "clay"
+   ],
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-stone-depot",
+   "name": "Stone Depot",
+   "kind": "age 1 yellow",
+   "copies": 1,
+   "age": 1,
+   "col": "yellow",
+   "cost": {
+    "coin": 3
+   },
+   "price": [
+    "stone"
+   ],
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-pony-pen",
+   "name": "Pony Pen",
+   "kind": "age 1 red",
+   "copies": 1,
+   "age": 1,
+   "col": "red",
+   "cost": {
+    "wood": 1
+   },
+   "shields": 1,
+   "gives": "horse",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-barrack-yard",
+   "name": "Barrack Yard",
+   "kind": "age 1 red",
+   "copies": 1,
+   "age": 1,
+   "col": "red",
+   "cost": {
+    "clay": 1
+   },
+   "shields": 1,
+   "gives": "sword",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-stake-fence",
+   "name": "Stake Fence",
+   "kind": "age 1 red",
+   "copies": 1,
+   "age": 1,
+   "col": "red",
+   "cost": {
+    "coin": 2
+   },
+   "shields": 1,
+   "gives": "tower",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a1-lookout",
+   "name": "Lookout",
+   "kind": "age 1 red",
+   "copies": 1,
+   "age": 1,
+   "col": "red",
+   "cost": {},
+   "shields": 1,
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-sawpit",
+   "name": "Sawpit",
+   "kind": "age 2 brown",
+   "copies": 1,
+   "age": 2,
+   "col": "brown",
+   "cost": {
+    "coin": 2
+   },
+   "prod": {
+    "wood": 2
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-kiln-yard",
+   "name": "Kiln Yard",
+   "kind": "age 2 brown",
+   "copies": 1,
+   "age": 2,
+   "col": "brown",
+   "cost": {
+    "coin": 2
+   },
+   "prod": {
+    "clay": 2
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-deep-quarry",
+   "name": "Deep Quarry",
+   "kind": "age 2 brown",
+   "copies": 1,
+   "age": 2,
+   "col": "brown",
+   "cost": {
+    "coin": 2
+   },
+   "prod": {
+    "stone": 2
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-glassblower",
+   "name": "Glassblower",
+   "kind": "age 2 grey",
+   "copies": 1,
+   "age": 2,
+   "col": "grey",
+   "cost": {},
+   "prod": {
+    "glass": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-drying-rack",
+   "name": "Drying Rack",
+   "kind": "age 2 grey",
+   "copies": 1,
+   "age": 2,
+   "col": "grey",
+   "cost": {},
+   "prod": {
+    "papyrus": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-judges-hall",
+   "name": "Judges' Hall",
+   "kind": "age 2 blue",
+   "copies": 1,
+   "age": 2,
+   "col": "blue",
+   "cost": {
+    "wood": 2,
+    "glass": 1
+   },
+   "vp": 5,
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-hero-monument",
+   "name": "Hero Monument",
+   "kind": "age 2 blue",
+   "copies": 1,
+   "age": 2,
+   "col": "blue",
+   "cost": {
+    "clay": 2
+   },
+   "vp": 4,
+   "from": "mask",
+   "gives": "column",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-sun-temple",
+   "name": "Sun Temple",
+   "kind": "age 2 blue",
+   "copies": 1,
+   "age": 2,
+   "col": "blue",
+   "cost": {
+    "papyrus": 1,
+    "wood": 1
+   },
+   "vp": 4,
+   "from": "moon",
+   "gives": "sun",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-water-arch",
+   "name": "Water Arch",
+   "kind": "age 2 blue",
+   "copies": 1,
+   "age": 2,
+   "col": "blue",
+   "cost": {
+    "stone": 3
+   },
+   "vp": 5,
+   "from": "drop",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-podium",
+   "name": "Speaker's Podium",
+   "kind": "age 2 blue",
+   "copies": 1,
+   "age": 2,
+   "col": "blue",
+   "cost": {
+    "stone": 1,
+    "wood": 1
+   },
+   "vp": 4,
+   "gives": "podium",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-star-gazers",
+   "name": "Star Gazers",
+   "kind": "age 3 green",
+   "copies": 1,
+   "age": 3,
+   "col": "green",
+   "cost": {
+    "wood": 2,
+    "glass": 1,
+    "papyrus": 1
+   },
+   "sci": "sundial",
+   "vp": 3,
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-chart-room",
+   "name": "Chart Room",
+   "kind": "age 3 green",
+   "copies": 1,
+   "age": 3,
+   "col": "green",
+   "cost": {
+    "stone": 1,
+    "papyrus": 2
+   },
+   "sci": "globe",
+   "vp": 2,
+   "from": "lamp",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-herbarium",
+   "name": "Herbarium",
+   "kind": "age 2 green",
+   "copies": 1,
+   "age": 2,
+   "col": "green",
+   "cost": {
+    "wood": 1,
+    "papyrus": 2
+   },
+   "sci": "wheel",
+   "vp": 1,
+   "gives": "harp",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-measure-hall",
+   "name": "Measure Hall",
+   "kind": "age 2 green",
+   "copies": 1,
+   "age": 2,
+   "col": "green",
+   "cost": {
+    "wood": 1,
+    "glass": 2
+   },
+   "sci": "scale",
+   "vp": 1,
+   "gives": "lamp",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-open-bazaar",
+   "name": "Open Bazaar",
+   "kind": "age 2 yellow",
+   "copies": 1,
+   "age": 2,
+   "col": "yellow",
+   "cost": {
+    "coin": 3,
+    "clay": 1
+   },
+   "choice": [
+    "glass",
+    "papyrus"
+   ],
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-caravan-post",
+   "name": "Caravan Post",
+   "kind": "age 2 yellow",
+   "copies": 1,
+   "age": 2,
+   "col": "yellow",
+   "cost": {
+    "coin": 2,
+    "glass": 1,
+    "papyrus": 1
+   },
+   "choice": [
+    "wood",
+    "clay",
+    "stone"
+   ],
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-customs-quay",
+   "name": "Customs Quay",
+   "kind": "age 2 yellow",
+   "copies": 1,
+   "age": 2,
+   "col": "yellow",
+   "cost": {
+    "coin": 4
+   },
+   "price": [
+    "glass",
+    "papyrus"
+   ],
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-brewhouse",
+   "name": "Brewhouse",
+   "kind": "age 2 yellow",
+   "copies": 1,
+   "age": 2,
+   "col": "yellow",
+   "cost": {},
+   "coin": 6,
+   "gives": "barrel",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-horse-yard",
+   "name": "Horse Yard",
+   "kind": "age 2 red",
+   "copies": 1,
+   "age": 2,
+   "col": "red",
+   "cost": {
+    "clay": 1,
+    "wood": 1
+   },
+   "shields": 1,
+   "from": "horse",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-barracks",
+   "name": "Great Barracks",
+   "kind": "age 2 red",
+   "copies": 1,
+   "age": 2,
+   "col": "red",
+   "cost": {
+    "coin": 3
+   },
+   "shields": 1,
+   "from": "sword",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-archery-range",
+   "name": "Archery Range",
+   "kind": "age 2 red",
+   "copies": 1,
+   "age": 2,
+   "col": "red",
+   "cost": {
+    "stone": 1,
+    "wood": 1,
+    "papyrus": 1
+   },
+   "shields": 2,
+   "gives": "target",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-parade-ground",
+   "name": "Parade Ground",
+   "kind": "age 2 red",
+   "copies": 1,
+   "age": 2,
+   "col": "red",
+   "cost": {
+    "clay": 2,
+    "glass": 1
+   },
+   "shields": 2,
+   "gives": "helmet",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a2-city-wall",
+   "name": "City Wall",
+   "kind": "age 2 red",
+   "copies": 1,
+   "age": 2,
+   "col": "red",
+   "cost": {
+    "stone": 2
+   },
+   "shields": 2,
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-pantheon",
+   "name": "Hall of Many Gods",
+   "kind": "age 3 blue",
+   "copies": 1,
+   "age": 3,
+   "col": "blue",
+   "cost": {
+    "clay": 1,
+    "wood": 1,
+    "papyrus": 2
+   },
+   "vp": 6,
+   "from": "sun",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-gardens",
+   "name": "Terrace Gardens",
+   "kind": "age 3 blue",
+   "copies": 1,
+   "age": 3,
+   "col": "blue",
+   "cost": {
+    "clay": 2,
+    "wood": 2
+   },
+   "vp": 6,
+   "from": "column",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-town-hall",
+   "name": "Council Hall",
+   "kind": "age 3 blue",
+   "copies": 1,
+   "age": 3,
+   "col": "blue",
+   "cost": {
+    "stone": 3,
+    "wood": 2
+   },
+   "vp": 7,
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-palace",
+   "name": "Throne Palace",
+   "kind": "age 3 blue",
+   "copies": 1,
+   "age": 3,
+   "col": "blue",
+   "cost": {
+    "clay": 1,
+    "stone": 1,
+    "wood": 1,
+    "glass": 2
+   },
+   "vp": 7,
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-obelisk",
+   "name": "Sky Obelisk",
+   "kind": "age 3 blue",
+   "copies": 1,
+   "age": 3,
+   "col": "blue",
+   "cost": {
+    "stone": 2,
+    "glass": 1
+   },
+   "vp": 5,
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-fountain",
+   "name": "Grand Fountain",
+   "kind": "age 3 blue",
+   "copies": 1,
+   "age": 3,
+   "col": "blue",
+   "cost": {
+    "clay": 2,
+    "stone": 1,
+    "papyrus": 1
+   },
+   "vp": 5,
+   "from": "podium",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-planetarium",
+   "name": "Planetarium",
+   "kind": "age 3 green",
+   "copies": 1,
+   "age": 3,
+   "col": "green",
+   "cost": {
+    "stone": 1,
+    "wood": 1,
+    "glass": 2
+   },
+   "sci": "sundial",
+   "vp": 3,
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-globe-hall",
+   "name": "Globe Hall",
+   "kind": "age 3 green",
+   "copies": 1,
+   "age": 3,
+   "col": "green",
+   "cost": {
+    "clay": 1,
+    "glass": 1,
+    "papyrus": 1
+   },
+   "sci": "globe",
+   "vp": 2,
+   "from": "harp",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-scholar-court",
+   "name": "Scholars' Court",
+   "kind": "age 2 green",
+   "copies": 1,
+   "age": 2,
+   "col": "green",
+   "cost": {
+    "stone": 1,
+    "wood": 1,
+    "glass": 1
+   },
+   "sci": "quill",
+   "vp": 2,
+   "from": "book",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-apothecary-guild",
+   "name": "Healers' House",
+   "kind": "age 2 green",
+   "copies": 1,
+   "age": 2,
+   "col": "green",
+   "cost": {
+    "clay": 2,
+    "stone": 1
+   },
+   "sci": "mortar",
+   "vp": 2,
+   "from": "gear",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-trade-chamber",
+   "name": "Trade Chamber",
+   "kind": "age 3 yellow",
+   "copies": 1,
+   "age": 3,
+   "col": "yellow",
+   "cost": {
+    "papyrus": 2
+   },
+   "perCol": {
+    "cols": [
+     "grey"
+    ],
+    "coin": 3
+   },
+   "vp": 3,
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-beacon-quay",
+   "name": "Beacon Quay",
+   "kind": "age 3 yellow",
+   "copies": 1,
+   "age": 3,
+   "col": "yellow",
+   "cost": {
+    "clay": 2,
+    "glass": 1
+   },
+   "perCol": {
+    "cols": [
+     "yellow"
+    ],
+    "coin": 1
+   },
+   "vp": 3,
+   "from": "jug",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-sand-arena",
+   "name": "Sand Arena",
+   "kind": "age 3 yellow",
+   "copies": 1,
+   "age": 3,
+   "col": "yellow",
+   "cost": {
+    "clay": 1,
+    "stone": 1,
+    "wood": 1
+   },
+   "perWonder": 2,
+   "vp": 3,
+   "from": "barrel",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-grand-port",
+   "name": "Grand Port",
+   "kind": "age 3 yellow",
+   "copies": 1,
+   "age": 3,
+   "col": "yellow",
+   "cost": {
+    "glass": 1,
+    "papyrus": 1,
+    "wood": 1
+   },
+   "perCol": {
+    "cols": [
+     "brown"
+    ],
+    "coin": 2
+   },
+   "vp": 3,
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-armory",
+   "name": "Armory",
+   "kind": "age 3 yellow",
+   "copies": 1,
+   "age": 3,
+   "col": "yellow",
+   "cost": {
+    "stone": 2,
+    "glass": 1
+   },
+   "perCol": {
+    "cols": [
+     "red"
+    ],
+    "coin": 1
+   },
+   "vp": 3,
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-bastion",
+   "name": "Bastion",
+   "kind": "age 3 red",
+   "copies": 1,
+   "age": 3,
+   "col": "red",
+   "cost": {
+    "stone": 2,
+    "clay": 1,
+    "papyrus": 1
+   },
+   "shields": 2,
+   "from": "tower",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-siege-yard",
+   "name": "Siege Yard",
+   "kind": "age 3 red",
+   "copies": 1,
+   "age": 3,
+   "col": "red",
+   "cost": {
+    "wood": 3,
+    "glass": 1
+   },
+   "shields": 2,
+   "from": "target",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-arsenal",
+   "name": "Arsenal",
+   "kind": "age 3 red",
+   "copies": 1,
+   "age": 3,
+   "col": "red",
+   "cost": {
+    "clay": 3,
+    "wood": 2
+   },
+   "shields": 3,
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-war-pavilion",
+   "name": "War Pavilion",
+   "kind": "age 3 red",
+   "copies": 1,
+   "age": 3,
+   "col": "red",
+   "cost": {
+    "coin": 8
+   },
+   "shields": 3,
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "a3-high-fort",
+   "name": "High Fort",
+   "kind": "age 3 red",
+   "copies": 1,
+   "age": 3,
+   "col": "red",
+   "cost": {
+    "clay": 2,
+    "stone": 2
+   },
+   "shields": 2,
+   "from": "helmet",
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "g-merchants",
+   "name": "Merchants' League",
+   "kind": "guild",
+   "copies": 1,
+   "age": 3,
+   "col": "purple",
+   "cost": {
+    "clay": 1,
+    "wood": 1,
+    "glass": 1,
+    "papyrus": 1
+   },
+   "guild": {
+    "cols": [
+     "yellow"
+    ],
+    "vp": 1,
+    "coin": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "g-shipowners",
+   "name": "Shipowners' Union",
+   "kind": "guild",
+   "copies": 1,
+   "age": 3,
+   "col": "purple",
+   "cost": {
+    "clay": 1,
+    "stone": 1,
+    "glass": 1,
+    "papyrus": 1
+   },
+   "guild": {
+    "cols": [
+     "brown",
+     "grey"
+    ],
+    "vp": 1,
+    "coin": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "g-builders",
+   "name": "Builders' Lodge",
+   "kind": "guild",
+   "copies": 1,
+   "age": 3,
+   "col": "purple",
+   "cost": {
+    "stone": 2,
+    "clay": 1,
+    "glass": 1,
+    "wood": 1
+   },
+   "guild": {
+    "cols": [
+     "wonder"
+    ],
+    "vp": 2,
+    "coin": 0
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "g-magistrates",
+   "name": "Magistrates' Bench",
+   "kind": "guild",
+   "copies": 1,
+   "age": 3,
+   "col": "purple",
+   "cost": {
+    "wood": 2,
+    "clay": 1,
+    "papyrus": 1
+   },
+   "guild": {
+    "cols": [
+     "blue"
+    ],
+    "vp": 1,
+    "coin": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "g-scientists",
+   "name": "Scholars' Circle",
+   "kind": "guild",
+   "copies": 1,
+   "age": 3,
+   "col": "purple",
+   "cost": {
+    "clay": 2,
+    "wood": 2
+   },
+   "guild": {
+    "cols": [
+     "green"
+    ],
+    "vp": 1,
+    "coin": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "g-tacticians",
+   "name": "Tacticians' Order",
+   "kind": "guild",
+   "copies": 1,
+   "age": 3,
+   "col": "purple",
+   "cost": {
+    "stone": 2,
+    "clay": 1,
+    "papyrus": 1
+   },
+   "guild": {
+    "cols": [
+     "red"
+    ],
+    "vp": 1,
+    "coin": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "g-moneylenders",
+   "name": "Moneylenders' Hall",
+   "kind": "guild",
+   "copies": 1,
+   "age": 3,
+   "col": "purple",
+   "cost": {
+    "wood": 2,
+    "stone": 2
+   },
+   "guild": {
+    "cols": [
+     "coins"
+    ],
+    "vp": 0,
+    "coin": 0,
+    "per3": 1
+   },
+   "text": "cost, resources, points, symbol, chain and coin effect as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "w-bronze-titan",
+   "name": "Bronze Titan",
+   "kind": "wonder",
+   "copies": 1,
+   "cost": {
+    "clay": 3,
+    "glass": 1
+   },
+   "vp": 3,
+   "shields": 2,
+   "text": "3 points, 2 shields",
+   "source": "photo"
+  },
+  {
+   "key": "w-sky-tomb",
+   "name": "Sky Tomb",
+   "kind": "wonder",
+   "copies": 1,
+   "cost": {
+    "stone": 3,
+    "papyrus": 1
+   },
+   "vp": 9,
+   "text": "9 points",
+   "source": "photo"
+  },
+  {
+   "key": "w-moon-grove",
+   "name": "Moon Grove",
+   "kind": "wonder",
+   "copies": 1,
+   "cost": {
+    "wood": 1,
+    "stone": 1,
+    "glass": 1,
+    "papyrus": 1
+   },
+   "coin": 12,
+   "again": 1,
+   "text": "12 coins, play again",
+   "source": "photo"
+  },
+  {
+   "key": "w-terraced-orchard",
+   "name": "Terraced Orchard",
+   "kind": "wonder",
+   "copies": 1,
+   "cost": {
+    "wood": 2,
+    "glass": 1,
+    "papyrus": 1
+   },
+   "vp": 3,
+   "coin": 6,
+   "again": 1,
+   "text": "3 points, 6 coins, play again",
+   "source": "photo"
+  },
+  {
+   "key": "w-archive-of-dust",
+   "name": "Archive of Dust",
+   "kind": "wonder",
+   "copies": 1,
+   "cost": {
+    "wood": 3,
+    "glass": 1,
+    "papyrus": 1
+   },
+   "vp": 4,
+   "library": 1,
+   "text": "4 points, pick a progress token from 3",
+   "source": "photo"
+  },
+  {
+   "key": "w-marble-barrow",
+   "name": "Marble Barrow",
+   "kind": "wonder",
+   "copies": 1,
+   "cost": {
+    "clay": 2,
+    "glass": 2,
+    "papyrus": 1
+   },
+   "vp": 2,
+   "revive": 1,
+   "text": "2 points, rebuild a discarded card free",
+   "source": "photo"
+  },
+  {
+   "key": "w-stone-riddle",
+   "name": "Stone Riddle",
+   "kind": "wonder",
+   "copies": 1,
+   "cost": {
+    "stone": 1,
+    "clay": 1,
+    "glass": 2
+   },
+   "vp": 6,
+   "again": 1,
+   "text": "6 points, play again",
+   "source": "photo"
+  },
+  {
+   "key": "w-beacon-isle",
+   "name": "Beacon Isle",
+   "kind": "wonder",
+   "copies": 1,
+   "cost": {
+    "papyrus": 2,
+    "stone": 1,
+    "wood": 1
+   },
+   "vp": 4,
+   "choice": [
+    "wood",
+    "clay",
+    "stone"
+   ],
+   "text": "4 points, 1 raw material of your choice each turn",
+   "source": "photo"
+  },
+  {
+   "key": "w-grand-arena",
+   "name": "Grand Arena",
+   "kind": "wonder",
+   "copies": 1,
+   "cost": {
+    "stone": 2,
+    "wood": 1,
+    "glass": 1
+   },
+   "vp": 3,
+   "shields": 1,
+   "destroy": "grey",
+   "text": "3 points, 1 shield, discard a rival grey card",
+   "source": "photo"
+  },
+  {
+   "key": "w-thunder-idol",
+   "name": "Thunder Idol",
+   "kind": "wonder",
+   "copies": 1,
+   "cost": {
+    "wood": 1,
+    "clay": 1,
+    "stone": 1,
+    "papyrus": 2
+   },
+   "vp": 3,
+   "shields": 1,
+   "destroy": "brown",
+   "text": "3 points, 1 shield, discard a rival brown card",
+   "source": "photo"
+  },
+  {
+   "key": "w-merchant-road",
+   "name": "Merchant Road",
+   "kind": "wonder",
+   "copies": 1,
+   "cost": {
+    "stone": 2,
+    "clay": 2,
+    "papyrus": 1
+   },
+   "vp": 3,
+   "coin": 3,
+   "steal": 3,
+   "again": 1,
+   "text": "3 points, +3 coins, rival loses 3, play again",
+   "source": "photo"
+  },
+  {
+   "key": "w-sunken-harbor",
+   "name": "Sunken Harbor",
+   "kind": "wonder",
+   "copies": 1,
+   "cost": {
+    "wood": 2,
+    "stone": 1,
+    "clay": 1
+   },
+   "vp": 2,
+   "again": 1,
+   "choice": [
+    "glass",
+    "papyrus"
+   ],
+   "text": "2 points, play again, 1 glass or papyrus each turn",
+   "source": "photo"
+  },
+  {
+   "key": "t-agriculture",
+   "name": "Fertile Fields",
+   "kind": "progress token",
+   "copies": 1,
+   "vp": 4,
+   "coin": 6,
+   "text": "6 coins now, 4 points",
+   "source": "photo"
+  },
+  {
+   "key": "t-architecture",
+   "name": "Master Builders",
+   "kind": "progress token",
+   "copies": 1,
+   "text": "Wonders cost 2 fewer resources",
+   "source": "photo"
+  },
+  {
+   "key": "t-economy",
+   "name": "Open Trade",
+   "kind": "progress token",
+   "copies": 1,
+   "text": "Rival's trade payments go to you",
+   "source": "photo"
+  },
+  {
+   "key": "t-law",
+   "name": "Code of Law",
+   "kind": "progress token",
+   "copies": 1,
+   "sci": "law",
+   "text": "Counts as a science symbol",
+   "source": "photo"
+  },
+  {
+   "key": "t-masonry",
+   "name": "Fine Masonry",
+   "kind": "progress token",
+   "copies": 1,
+   "text": "Blue cards cost 2 fewer resources",
+   "source": "photo"
+  },
+  {
+   "key": "t-mathematics",
+   "name": "Number Lore",
+   "kind": "progress token",
+   "copies": 1,
+   "text": "3 points per progress token, at game end",
+   "source": "photo"
+  },
+  {
+   "key": "t-philosophy",
+   "name": "Deep Thought",
+   "kind": "progress token",
+   "copies": 1,
+   "vp": 7,
+   "text": "7 points",
+   "source": "photo"
+  },
+  {
+   "key": "t-strategy",
+   "name": "War Doctrine",
+   "kind": "progress token",
+   "copies": 1,
+   "text": "New red cards give +1 shield",
+   "source": "photo"
+  },
+  {
+   "key": "t-theology",
+   "name": "Sacred Rites",
+   "kind": "progress token",
+   "copies": 1,
+   "text": "Your wonders all let you play again",
+   "source": "photo"
+  },
+  {
+   "key": "t-urbanism",
+   "name": "City Planning",
+   "kind": "progress token",
+   "copies": 1,
+   "coin": 6,
+   "text": "6 coins now, +4 coins whenever you build by chain",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "coin pieces and war tokens: not re-read"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "box": "x1",
+ "printed": {
+  "wonders": 1
+ },
+ "in_source": {
+  "wonders": 1
+ },
+ "cards": [
+  {
+   "key": "w-worldfair",
+   "name": "World Fair",
+   "kind": "wonder",
+   "copies": 1,
+   "vp": 2,
+   "ask": [
+    "back"
+   ],
+   "cost": {
+    "wood": 1,
+    "clay": 2,
+    "glass": 1,
+    "papyrus": 1
+   },
+   "text": "2 points, build a card of the far row free",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}

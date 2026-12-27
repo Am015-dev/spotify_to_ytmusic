@@ -1,0 +1,263 @@
+{
+ "box": "x5",
+ "printed": {
+  "leader cards": 5,
+  "decision cards": 12,
+  "rule sheet pages": 4
+ },
+ "in_source": {
+  "leader cards": 5,
+  "decision cards": 12,
+  "rule sheet pages": 4
+ },
+ "cards": [
+  {
+   "key": "l-marshal",
+   "name": "The Marshal",
+   "kind": "leader",
+   "copies": 1,
+   "col": "purple",
+   "signs": [],
+   "tokens": [
+    "t-strategy"
+   ],
+   "text": "starting tokens, preferred colour and repeat signs as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "l-lawgiver",
+   "name": "The Lawgiver",
+   "kind": "leader",
+   "copies": 1,
+   "col": "yellow",
+   "signs": [
+    "ring"
+   ],
+   "tokens": [
+    "t-economy"
+   ],
+   "late": 5,
+   "text": "starting tokens, preferred colour and repeat signs as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "l-river",
+   "name": "The River Queen",
+   "kind": "leader",
+   "copies": 1,
+   "col": "blue",
+   "signs": [
+    "peak"
+   ],
+   "tokens": [
+    "t-philosophy",
+    "t-agriculture"
+   ],
+   "text": "starting tokens, preferred colour and repeat signs as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "l-sage",
+   "name": "The Sage",
+   "kind": "leader",
+   "copies": 1,
+   "col": "grey",
+   "signs": [
+    "ring"
+   ],
+   "tokens": [
+    "t-law",
+    "t-mathematics"
+   ],
+   "text": "starting tokens, preferred colour and repeat signs as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "l-caravan",
+   "name": "The Caravan Queen",
+   "kind": "leader",
+   "copies": 1,
+   "col": "brown",
+   "signs": [
+    "ring",
+    "peak"
+   ],
+   "tokens": [
+    "t-economy"
+   ],
+   "text": "starting tokens, preferred colour and repeat signs as in the fields",
+   "source": "photo"
+  },
+  {
+   "key": "decision:1",
+   "kind": "decision card",
+   "copies": 1,
+   "from": "right",
+   "colours": [
+    "green",
+    "red",
+    "own"
+   ],
+   "sign": "",
+   "text": "look from that side and take the first free card of the colours in this order, else the first free card; a matching sign gives another turn",
+   "source": "photo"
+  },
+  {
+   "key": "decision:2",
+   "kind": "decision card",
+   "copies": 1,
+   "from": "right",
+   "colours": [
+    "green",
+    "red",
+    "own"
+   ],
+   "sign": "",
+   "text": "look from that side and take the first free card of the colours in this order, else the first free card; a matching sign gives another turn",
+   "source": "photo"
+  },
+  {
+   "key": "decision:3",
+   "kind": "decision card",
+   "copies": 1,
+   "from": "right",
+   "colours": [
+    "green",
+    "red",
+    "own"
+   ],
+   "sign": "",
+   "text": "look from that side and take the first free card of the colours in this order, else the first free card; a matching sign gives another turn",
+   "source": "photo"
+  },
+  {
+   "key": "decision:4",
+   "kind": "decision card",
+   "copies": 1,
+   "from": "right",
+   "colours": [
+    "red",
+    "green",
+    "own"
+   ],
+   "sign": "",
+   "text": "look from that side and take the first free card of the colours in this order, else the first free card; a matching sign gives another turn",
+   "source": "photo"
+  },
+  {
+   "key": "decision:5",
+   "kind": "decision card",
+   "copies": 1,
+   "from": "right",
+   "colours": [
+    "red",
+    "green",
+    "own"
+   ],
+   "sign": "",
+   "text": "look from that side and take the first free card of the colours in this order, else the first free card; a matching sign gives another turn",
+   "source": "photo"
+  },
+  {
+   "key": "decision:6",
+   "kind": "decision card",
+   "copies": 1,
+   "from": "right",
+   "colours": [
+    "own",
+    "red",
+    "green"
+   ],
+   "sign": "peak",
+   "text": "look from that side and take the first free card of the colours in this order, else the first free card; a matching sign gives another turn",
+   "source": "photo"
+  },
+  {
+   "key": "decision:7",
+   "kind": "decision card",
+   "copies": 1,
+   "from": "left",
+   "colours": [
+    "green",
+    "red",
+    "own"
+   ],
+   "sign": "",
+   "text": "look from that side and take the first free card of the colours in this order, else the first free card; a matching sign gives another turn",
+   "source": "photo"
+  },
+  {
+   "key": "decision:8",
+   "kind": "decision card",
+   "copies": 1,
+   "from": "left",
+   "colours": [
+    "red",
+    "green",
+    "own"
+   ],
+   "sign": "",
+   "text": "look from that side and take the first free card of the colours in this order, else the first free card; a matching sign gives another turn",
+   "source": "photo"
+  },
+  {
+   "key": "decision:9",
+   "kind": "decision card",
+   "copies": 1,
+   "from": "left",
+   "colours": [
+    "red",
+    "green",
+    "own"
+   ],
+   "sign": "",
+   "text": "look from that side and take the first free card of the colours in this order, else the first free card; a matching sign gives another turn",
+   "source": "photo"
+  },
+  {
+   "key": "decision:10",
+   "kind": "decision card",
+   "copies": 1,
+   "from": "left",
+   "colours": [
+    "red",
+    "green",
+    "own"
+   ],
+   "sign": "",
+   "text": "look from that side and take the first free card of the colours in this order, else the first free card; a matching sign gives another turn",
+   "source": "photo"
+  },
+  {
+   "key": "decision:11",
+   "kind": "decision card",
+   "copies": 1,
+   "from": "left",
+   "colours": [
+    "green",
+    "red",
+    "own"
+   ],
+   "sign": "",
+   "text": "look from that side and take the first free card of the colours in this order, else the first free card; a matching sign gives another turn",
+   "source": "photo"
+  },
+  {
+   "key": "decision:12",
+   "kind": "decision card",
+   "copies": 1,
+   "from": "left",
+   "colours": [
+    "own",
+    "green",
+    "red"
+   ],
+   "sign": "ring",
+   "text": "look from that side and take the first free card of the colours in this order, else the first free card; a matching sign gives another turn",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "whether the coins printed on a starting token are paid: the sheet says the leader starts with no coins, then gets the tokens, and does not say more"
+ ]
+}

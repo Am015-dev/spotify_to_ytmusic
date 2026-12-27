@@ -1,0 +1,623 @@
+{
+ "box": "x6",
+ "printed": {
+  "speaker cards": 7,
+  "plotter cards": 6,
+  "plot cards": 16,
+  "edicts": 16,
+  "wonders": 2,
+  "progress tokens": 2
+ },
+ "in_source": {
+  "speaker cards": 7,
+  "plotter cards": 6,
+  "plot cards": 16,
+  "edicts": 16,
+  "wonders": 2,
+  "progress tokens": 2
+ },
+ "cards": [
+  {
+   "key": "c-left1",
+   "name": "Speaker",
+   "kind": "speaker",
+   "copies": 1,
+   "col": "senate",
+   "sec": 0,
+   "cost": {},
+   "text": "cost varies with the influence already there, shown as a question mark",
+   "source": "photo"
+  },
+  {
+   "key": "c-left2",
+   "name": "Speaker",
+   "kind": "speaker",
+   "copies": 1,
+   "col": "senate",
+   "sec": 0,
+   "cost": {},
+   "text": "cost varies with the influence already there, shown as a question mark",
+   "source": "photo"
+  },
+  {
+   "key": "c-middle1",
+   "name": "Speaker",
+   "kind": "speaker",
+   "copies": 1,
+   "col": "senate",
+   "sec": 1,
+   "cost": {},
+   "text": "cost varies with the influence already there, shown as a question mark",
+   "source": "photo"
+  },
+  {
+   "key": "c-middle2",
+   "name": "Speaker",
+   "kind": "speaker",
+   "copies": 1,
+   "col": "senate",
+   "sec": 1,
+   "cost": {},
+   "text": "cost varies with the influence already there, shown as a question mark",
+   "source": "photo"
+  },
+  {
+   "key": "c-middle3",
+   "name": "Speaker",
+   "kind": "speaker",
+   "copies": 1,
+   "col": "senate",
+   "sec": 1,
+   "cost": {},
+   "text": "cost varies with the influence already there, shown as a question mark",
+   "source": "photo"
+  },
+  {
+   "key": "c-right1",
+   "name": "Speaker",
+   "kind": "speaker",
+   "copies": 1,
+   "col": "senate",
+   "sec": 2,
+   "cost": {},
+   "text": "cost varies with the influence already there, shown as a question mark",
+   "source": "photo"
+  },
+  {
+   "key": "c-right2",
+   "name": "Speaker",
+   "kind": "speaker",
+   "copies": 1,
+   "col": "senate",
+   "sec": 2,
+   "cost": {},
+   "text": "cost varies with the influence already there, shown as a question mark",
+   "source": "photo"
+  },
+  {
+   "key": "c-plot1",
+   "name": "Plotter",
+   "kind": "plotter",
+   "copies": 1,
+   "col": "senate",
+   "plot": 1,
+   "cost": {},
+   "text": "cost varies with the influence already there, shown as a question mark",
+   "source": "photo"
+  },
+  {
+   "key": "c-plot2",
+   "name": "Plotter",
+   "kind": "plotter",
+   "copies": 1,
+   "col": "senate",
+   "plot": 1,
+   "cost": {},
+   "text": "cost varies with the influence already there, shown as a question mark",
+   "source": "photo"
+  },
+  {
+   "key": "c-plot3",
+   "name": "Plotter",
+   "kind": "plotter",
+   "copies": 1,
+   "col": "senate",
+   "plot": 1,
+   "cost": {},
+   "text": "cost varies with the influence already there, shown as a question mark",
+   "source": "photo"
+  },
+  {
+   "key": "c-plot4",
+   "name": "Plotter",
+   "kind": "plotter",
+   "copies": 1,
+   "col": "senate",
+   "plot": 1,
+   "cost": {},
+   "text": "cost varies with the influence already there, shown as a question mark",
+   "source": "photo"
+  },
+  {
+   "key": "c-plot5",
+   "name": "Plotter",
+   "kind": "plotter",
+   "copies": 1,
+   "col": "senate",
+   "plot": 1,
+   "cost": {},
+   "text": "cost varies with the influence already there, shown as a question mark",
+   "source": "photo"
+  },
+  {
+   "key": "c-plot6",
+   "name": "Plotter",
+   "kind": "plotter",
+   "copies": 1,
+   "col": "senate",
+   "plot": 1,
+   "cost": {},
+   "text": "cost varies with the influence already there, shown as a question mark",
+   "source": "photo"
+  },
+  {
+   "key": "p-claim",
+   "name": "Forged Deed",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "claim",
+    "hallmove"
+   ],
+   "text": "Take an unbuilt rival wonder. Move 1 piece",
+   "source": "photo"
+  },
+  {
+   "key": "p-squeeze",
+   "name": "Squeeze",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "squeeze",
+    "hallmove"
+   ],
+   "text": "Take half the rival's coins, rounded up. Move 1 piece",
+   "source": "photo"
+  },
+  {
+   "key": "p-civic",
+   "name": "Seized Hall",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "burnblue",
+    "hallmove"
+   ],
+   "text": "Throw away a rival blue card. Move 1 piece",
+   "source": "photo"
+  },
+  {
+   "key": "p-market",
+   "name": "Shut Market",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "burnyellow",
+    "hallmove"
+   ],
+   "text": "Throw away a rival yellow card. Move 1 piece",
+   "source": "photo"
+  },
+  {
+   "key": "p-silence",
+   "name": "Silence",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "lock"
+   ],
+   "text": "Lock away any bonus token for the whole game: on the table, the rival's or boxed",
+   "source": "photo"
+  },
+  {
+   "key": "p-rising",
+   "name": "Sudden Rising",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "shield2"
+   ],
+   "text": "2 shields",
+   "source": "photo"
+  },
+  {
+   "key": "p-back",
+   "name": "Back Door",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "back"
+   ],
+   "text": "Build a card of the far row free, even if covered",
+   "source": "photo"
+  },
+  {
+   "key": "p-raid",
+   "name": "Raid the Box",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "raid"
+   ],
+   "text": "Build one of the cards left out so far free",
+   "source": "photo"
+  },
+  {
+   "key": "p-manoeuvre",
+   "name": "Manoeuvre",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "hallput",
+    "hallout",
+    "hallmove"
+   ],
+   "text": "Place 1 piece, remove 1 rival piece, move 1 piece",
+   "source": "photo"
+  },
+  {
+   "key": "p-spies",
+   "name": "Spies",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "spies"
+   ],
+   "text": "Take one of all the boxed bonus tokens",
+   "source": "photo"
+  },
+  {
+   "key": "p-upheaval",
+   "name": "Upheaval",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "uproar",
+    "uproar2",
+    "hallmove"
+   ],
+   "text": "Throw away 1 or 2 free cards of the pyramid. Move 1 piece",
+   "source": "photo"
+  },
+  {
+   "key": "p-skim",
+   "name": "Skimmed Dues",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "skim"
+   ],
+   "text": "Gain a coin per piece you have in the halls. The rival loses one per piece of his",
+   "source": "photo"
+  },
+  {
+   "key": "p-foreclose",
+   "name": "Foreclosure Notice",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "take"
+   ],
+   "text": "Take a rival brown or grey card",
+   "source": "photo"
+  },
+  {
+   "key": "p-swap",
+   "name": "Forced Swap",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "swap",
+    "hallmove"
+   ],
+   "text": "Take a rival blue or green card and give one of the same colour. Move 1 piece",
+   "source": "photo"
+  },
+  {
+   "key": "p-inside",
+   "name": "Inside Hand",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "edict",
+    "hallmove"
+   ],
+   "text": "Move an edict under the edict of another hall. Move 1 piece",
+   "source": "photo"
+  },
+  {
+   "key": "p-wreck",
+   "name": "Wrecking Crew",
+   "kind": "plot",
+   "copies": 1,
+   "go": [
+    "wreck"
+   ],
+   "text": "A built rival wonder leaves the game",
+   "source": "photo"
+  },
+  {
+   "key": "e-pay-blue",
+   "name": "Whenever anyone builds a blue card, you gain coins equal to the age",
+   "kind": "edict",
+   "copies": 1,
+   "pay": "blue",
+   "ic": [
+    "col-blue",
+    "coin"
+   ],
+   "text": "Whenever anyone builds a blue card, you gain coins equal to the age",
+   "source": "photo"
+  },
+  {
+   "key": "e-pay-green",
+   "name": "Whenever anyone builds a green card, you gain coins equal to the age",
+   "kind": "edict",
+   "copies": 1,
+   "pay": "green",
+   "ic": [
+    "col-green",
+    "coin"
+   ],
+   "text": "Whenever anyone builds a green card, you gain coins equal to the age",
+   "source": "photo"
+  },
+  {
+   "key": "e-pay-yellow",
+   "name": "Whenever anyone builds a yellow card, you gain coins equal to the age",
+   "kind": "edict",
+   "copies": 1,
+   "pay": "yellow",
+   "ic": [
+    "col-yellow",
+    "coin"
+   ],
+   "text": "Whenever anyone builds a yellow card, you gain coins equal to the age",
+   "source": "photo"
+  },
+  {
+   "key": "e-pay-red",
+   "name": "Whenever anyone builds a red card, you gain coins equal to the age",
+   "kind": "edict",
+   "copies": 1,
+   "pay": "red",
+   "ic": [
+    "col-red",
+    "coin"
+   ],
+   "text": "Whenever anyone builds a red card, you gain coins equal to the age",
+   "source": "photo"
+  },
+  {
+   "key": "e-cut-yellow",
+   "name": "Your yellow cards cost one symbol less: one resource, or all the coins",
+   "kind": "edict",
+   "copies": 1,
+   "cut": "yellow",
+   "ic": [
+    "col-yellow",
+    "cut"
+   ],
+   "text": "Your yellow cards cost one symbol less: one resource, or all the coins",
+   "source": "photo"
+  },
+  {
+   "key": "e-cut-red",
+   "name": "Your red cards cost one symbol less: one resource, or all the coins",
+   "kind": "edict",
+   "copies": 1,
+   "cut": "red",
+   "ic": [
+    "col-red",
+    "cut"
+   ],
+   "text": "Your red cards cost one symbol less: one resource, or all the coins",
+   "source": "photo"
+  },
+  {
+   "key": "e-cut-green",
+   "name": "Your green cards cost one symbol less: one resource, or all the coins",
+   "kind": "edict",
+   "copies": 1,
+   "cut": "green",
+   "ic": [
+    "col-green",
+    "cut"
+   ],
+   "text": "Your green cards cost one symbol less: one resource, or all the coins",
+   "source": "photo"
+  },
+  {
+   "key": "e-cut-wonder",
+   "name": "Your wonders cost 1 resource less",
+   "kind": "edict",
+   "copies": 1,
+   "cut": "wonder",
+   "ic": [
+    "col-wonder",
+    "cut"
+   ],
+   "text": "Your wonders cost 1 resource less",
+   "source": "photo"
+  },
+  {
+   "key": "e-war",
+   "name": "1 shield while you hold the hall",
+   "kind": "edict",
+   "copies": 1,
+   "war": 1,
+   "ic": [
+    "icon-shield"
+   ],
+   "text": "1 shield while you hold the hall",
+   "source": "photo"
+  },
+  {
+   "key": "e-raw",
+   "name": "You buy wood, clay and stone 1 coin cheaper, never below 1",
+   "kind": "edict",
+   "copies": 1,
+   "cheap": [
+    "wood",
+    "clay",
+    "stone"
+   ],
+   "ic": [
+    "res-stone",
+    "cut"
+   ],
+   "text": "You buy wood, clay and stone 1 coin cheaper, never below 1",
+   "source": "photo"
+  },
+  {
+   "key": "e-made",
+   "name": "You buy glass and papyrus 1 coin cheaper, never below 1",
+   "kind": "edict",
+   "copies": 1,
+   "cheap": [
+    "glass",
+    "papyrus"
+   ],
+   "ic": [
+    "res-glass",
+    "cut"
+   ],
+   "text": "You buy glass and papyrus 1 coin cheaper, never below 1",
+   "source": "photo"
+  },
+  {
+   "key": "e-voice",
+   "name": "Your speakers count 2 more blue cards",
+   "kind": "edict",
+   "copies": 1,
+   "voice": 2,
+   "ic": [
+    "col-blue",
+    "more"
+   ],
+   "text": "Your speakers count 2 more blue cards",
+   "source": "photo"
+  },
+  {
+   "key": "e-sell",
+   "name": "Selling a card pays you 2 more coins",
+   "kind": "edict",
+   "copies": 1,
+   "sell": 2,
+   "ic": [
+    "coin",
+    "more"
+   ],
+   "text": "Selling a card pays you 2 more coins",
+   "source": "photo"
+  },
+  {
+   "key": "e-pay-wonder",
+   "name": "Whenever anyone raises a wonder, you gain coins equal to the age",
+   "kind": "edict",
+   "copies": 1,
+   "pay": "wonder",
+   "ic": [
+    "col-wonder",
+    "coin"
+   ],
+   "text": "Whenever anyone raises a wonder, you gain coins equal to the age",
+   "source": "photo"
+  },
+  {
+   "key": "e-links",
+   "name": "The rival's chain marks work for you too",
+   "kind": "edict",
+   "copies": 1,
+   "links": 1,
+   "ic": [
+    "link"
+   ],
+   "text": "The rival's chain marks work for you too",
+   "source": "photo"
+  },
+  {
+   "key": "e-haste",
+   "name": "Recruiting a plotter gives you another turn",
+   "kind": "edict",
+   "copies": 1,
+   "haste": 1,
+   "ic": [
+    "c-plot",
+    "again"
+   ],
+   "text": "Recruiting a plotter gives you another turn",
+   "source": "photo"
+  },
+  {
+   "key": "w-plothouse",
+   "name": "Plot House",
+   "kind": "wonder",
+   "copies": 1,
+   "coin": 6,
+   "again": 1,
+   "ask": [
+    "plotnow"
+   ],
+   "pick": "draw",
+   "cost": {
+    "wood": 1,
+    "clay": 1,
+    "stone": 1,
+    "glass": 1,
+    "papyrus": 1
+   },
+   "text": "When chosen: draw a plot. Built: use an unprepared plot, 6 coins, play again",
+   "source": "photo"
+  },
+  {
+   "key": "w-council",
+   "name": "Council Isle",
+   "kind": "wonder",
+   "copies": 1,
+   "vp": 3,
+   "ask": [
+    "hallput",
+    "hallmove"
+   ],
+   "pick": "hallput",
+   "cost": {
+    "wood": 1,
+    "clay": 1,
+    "stone": 1,
+    "glass": 2
+   },
+   "text": "When chosen: place 1 piece. Built: 3 points, place 1 piece, move 1",
+   "source": "photo"
+  },
+  {
+   "key": "t-purse",
+   "name": "Open Purse",
+   "kind": "progress token",
+   "copies": 1,
+   "text": "Speakers and plotters cost you nothing",
+   "source": "photo"
+  },
+  {
+   "key": "t-net",
+   "name": "Wide Net",
+   "kind": "progress token",
+   "copies": 1,
+   "text": "When a plotter draws two plots, keep both",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "board and loot tokens with hall actions: not re-read"
+ ]
+}

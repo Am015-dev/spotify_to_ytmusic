@@ -226,7 +226,6 @@ Rule changes:
 - Base box: first game split and all rules read again in the published book.
 
 ## Where the books are silent: what we chose
-- x1 build cost: not public. Ours is that of Marble Barrow (clay 2, glass 2, papyrus 1), the nearest wonder.
 - x3, treasury and Hoard Keeper: own coins are spent first, then the safe ones.
 - x3, several empty places when Age II begins (only after an early Playhouse): the door takes the first one from the left.
 - x6, rebuilding a thrown-away speaker or plotter: allowed, and it acts.

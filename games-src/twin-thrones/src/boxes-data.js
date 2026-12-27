@@ -96,8 +96,8 @@
   D.DECISIONS = [['right', 'green', 'red', 'own'], ['right', 'green', 'red', 'own'], ['right', 'green', 'red', 'own'], ['right', 'red', 'green', 'own'], ['right', 'red', 'green', 'own'], ['right', 'own', 'red', 'green', 'peak'],
     ['left', 'green', 'red', 'own'], ['left', 'red', 'green', 'own'], ['left', 'red', 'green', 'own'], ['left', 'red', 'green', 'own'], ['left', 'green', 'red', 'own'], ['left', 'own', 'green', 'red', 'ring']].map(function (q) { return { from: q[0], cols: q.slice(1, 4), sign: q[4] || '' }; });
 
-  // ---- the single cards. The build cost of the World Fair is not public: ours is that of Marble Barrow, the wonder nearest to it (2 points and a free card)
-  W('x1', 'w-worldfair', 'World Fair', 'C2 G2 P1', { vp: 2, ask: ['back'] }, '2 points, build a card of the far row free');
+  // ---- the single cards
+  W('x1', 'w-worldfair', 'World Fair', 'W1 C2 G1 P1', { vp: 2, ask: ['back'] }, '2 points, build a card of the far row free');
   W('x2', 'w-torch', 'Harbour Torch', 'W1 C1 S1 G1 P1', { vp: 5, ask: ['lots'] }, '5 points. Of the 3 cards left out, you build 1, the rival 1');
   plot('echo', 'The Echo', ['echo'], 'Do again what any used plot did, yours or the rival\'s', 'x7');
   // the same two wonders with another picture: they take the place of the first ones

@@ -1,0 +1,31 @@
+{
+ "box": "x2",
+ "printed": {
+  "wonders": 1
+ },
+ "in_source": {
+  "wonders": 1
+ },
+ "cards": [
+  {
+   "key": "w-torch",
+   "name": "Harbour Torch",
+   "kind": "wonder",
+   "copies": 1,
+   "vp": 5,
+   "ask": [
+    "lots"
+   ],
+   "cost": {
+    "wood": 1,
+    "clay": 1,
+    "stone": 1,
+    "glass": 1,
+    "papyrus": 1
+   },
+   "text": "5 points. Of the 3 cards left out, you build 1, the rival 1",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}

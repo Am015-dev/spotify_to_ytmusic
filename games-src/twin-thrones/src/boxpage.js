@@ -47,7 +47,7 @@ var TT_BOXPAGE = (function () {
     sw('x3', TT.BOXES.x3.nm, TT.BOXES.x3.sum, 26, { p: 'Also: the board of six god places, 10 family marks, 3 gift markers, the copy mark, the barrier, card backs, score pad, rule book and help card.' }),
     sw('x6', TT.BOXES.x6.nm, TT.BOXES.x6.sum, 49, { off: ['x7'], p: 'Also: the board of six halls, 12 influence pieces for each player, 4 new war markers that move pieces, card backs, score pad, rule book and help card.' }),
     box('x5', TT.BOXES.x5.nm, TT.BOXES.x5.sum, null, 17, { what: 'cards', inL: 'play alone', inT: 'start it with Play alone on the title', p: 'Also: one leaflet.' }),
-    sw('x1', TT.BOXES.x1.nm, TT.BOXES.x1.sum, 1, { what: 'card', p: 'The printed build cost of this wonder is not public. Ours is the cost of the nearest wonder, Marble Barrow.' }),
+    sw('x1', TT.BOXES.x1.nm, TT.BOXES.x1.sum, 1, { what: 'card', p: 'One more wonder card for the draft.' }),
     sw('x2', TT.BOXES.x2.nm, TT.BOXES.x2.sum, 1, { what: 'card' }),
     sw('x4', TT.BOXES.x4.nm, TT.BOXES.x4.sum, 2, { what: 'cards', p: 'Each takes the place of the wonder it copies; only the picture differs.' }),
     sw('x7', TT.BOXES.x7.nm, TT.BOXES.x7.sum, 1, { what: 'card' })];
