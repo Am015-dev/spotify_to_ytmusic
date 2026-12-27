@@ -6,10 +6,11 @@
   "book-text": "official rule book (publisher download, 20 pages), read in full 27 Dec",
   "book-picture": "card faces printed in that rule book (small, read at its resolution)",
   "article-photo": "public article photos, read 23 Dec (rc/EXPANSION-RULES.md); numbers not re-checked",
-  "workshop": "mod 1943530372 (French edition of the box, found 27 Dec under the base game's name): all card faces, rule book (20 p.), campaign booklet (7 p.) and expedition diary (15 p.) as scans"
+  "workshop": "mod 1943530372 (French edition): card faces and backs, tiles, tokens, die textures, both single-island sheets, English rule book (20 p.), French campaign booklet (7 p.), French expedition diary (15 p.), all read 27 Dec",
+  "diary": "whispering-diary.json: every numbered paragraph"
  },
- "buildable": false,
- "why_not": "cards are read; still to transcribe from the same mod's scans: campaign booklet (five island sheets), expedition diary (paragraph effects, numbers up to 410), tiles and tokens pictures; the two single-island sheets and the back sides of the castaway cards are not yet located",
+ "buildable": true,
+ "why_not": "",
  "groups": {
   "castaway_cards": {
    "name": "Castaway cards",
@@ -20,7 +21,7 @@
      "key": "psychologist",
      "copies": 1,
      "status": "full",
-     "source": "card scan (play side), mod 1943530372",
+     "source": "card scan, both sides, mod 1943530372",
      "play": [
       {
        "cost": "2 D + 1 st",
@@ -33,15 +34,16 @@
      ],
      "helper": {
       "sanity_cost": 1,
-      "sanity_spaces": 3
+      "sanity_spaces": 3,
+      "then": "breakdown sign"
      },
-     "helper_effect": "1 sanity back for anybody"
+     "helper_effect": "lose 1 S: heal 1 S of any character"
     },
     {
      "key": "doctor",
      "copies": 1,
      "status": "full",
-     "source": "card scan (play side), mod 1943530372",
+     "source": "card scan, both sides, mod 1943530372",
      "play": [
       {
        "cost": "2 D",
@@ -54,15 +56,16 @@
      ],
      "helper": {
       "sanity_cost": 1,
-      "sanity_spaces": 3
+      "sanity_spaces": 3,
+      "then": "breakdown sign"
      },
-     "helper_effect": "heal 1 life of anybody"
+     "helper_effect": "lose 1 S: heal 1 W of any character"
     },
     {
      "key": "heiress",
      "copies": 1,
      "status": "full",
-     "source": "card scan (play side), mod 1943530372",
+     "source": "card scan, both sides, mod 1943530372",
      "play": [
       {
        "cost": "2 D",
@@ -75,15 +78,16 @@
      ],
      "helper": {
       "sanity_cost": 1,
-      "sanity_spaces": 3
+      "sanity_spaces": 3,
+      "then": "breakdown sign"
      },
-     "helper_effect": "+1 use on an equipment card, never above its start (also refills an emptied one)"
+     "helper_effect": "lose 1 S: +1 use on any equipment card, never above its maximum"
     },
     {
      "key": "reporter",
      "copies": 1,
      "status": "full",
-     "source": "card scan (play side), mod 1943530372",
+     "source": "card scan, both sides, mod 1943530372",
      "play": [
       {
        "cost": "2 D",
@@ -96,15 +100,16 @@
      ],
      "helper": {
       "sanity_cost": 1,
-      "sanity_spaces": 3
+      "sanity_spaces": 3,
+      "then": "breakdown sign"
      },
-     "helper_effect": "1 reroll of any job die"
+     "helper_effect": "lose 1 S: reroll any action die"
     },
     {
      "key": "writer",
      "copies": 1,
      "status": "full",
-     "source": "card scan (play side), mod 1943530372",
+     "source": "card scan, both sides, mod 1943530372",
      "play": [
       {
        "cost": "2 D",
@@ -117,15 +122,16 @@
      ],
      "helper": {
       "sanity_cost": 1,
-      "sanity_spaces": 3
+      "sanity_spaces": 3,
+      "then": "breakdown sign"
      },
-     "helper_effect": "put the top beast card into the hunting pile unseen. play side '?'"
+     "helper_effect": "lose 1 S: shuffle the top card of the beast pile into the hunting pile unseen"
     },
     {
      "key": "officer",
      "copies": 1,
      "status": "full",
-     "source": "card scan (play side), mod 1943530372",
+     "source": "card scan, both sides, mod 1943530372",
      "play": [
       {
        "cost": "2 D",
@@ -138,15 +144,16 @@
      ],
      "helper": {
       "sanity_cost": 1,
-      "sanity_spaces": 3
+      "sanity_spaces": 3,
+      "then": "breakdown sign"
      },
-     "helper_effect": "one extra one-use pawn (kind '?'). play: 2 det weapon +1; second skill '?'"
+     "helper_effect": "lose 1 S: take 1 one-use explore pawn"
     },
     {
      "key": "thug",
      "copies": 1,
      "status": "full",
-     "source": "card scan (play side), mod 1943530372",
+     "source": "card scan, both sides, mod 1943530372",
      "play": [
       {
        "cost": "2 D",
@@ -159,15 +166,16 @@
      ],
      "helper": {
       "sanity_cost": 1,
-      "sanity_spaces": 3
+      "sanity_spaces": 3,
+      "then": "breakdown sign"
      },
-     "helper_effect": "weapon +3 for one fight of anybody"
+     "helper_effect": "lose 1 S: any player gets wp +3 for this action"
     },
     {
      "key": "priest",
      "copies": 1,
      "status": "full",
-     "source": "card scan (play side), mod 1943530372",
+     "source": "card scan, both sides, mod 1943530372",
      "play": [
       {
        "cost": "1 D",
@@ -180,15 +188,16 @@
      ],
      "helper": {
       "sanity_cost": 1,
-      "sanity_spaces": 3
+      "sanity_spaces": 3,
+      "then": "breakdown sign"
      },
-     "helper_effect": "discard any number of food and take as much lasting food"
+     "helper_effect": "lose 1 S: discard any number of food and take as much bread"
     },
     {
      "key": "antiquary",
      "copies": 1,
      "status": "full",
-     "source": "card scan (play side), mod 1943530372",
+     "source": "card scan, both sides, mod 1943530372",
      "play": [
       {
        "cost": "2 D",
@@ -201,12 +210,13 @@
      ],
      "helper": {
       "sanity_cost": 1,
-      "sanity_spaces": 3
+      "sanity_spaces": 3,
+      "then": "breakdown sign"
      },
-     "helper_effect": "draw 2 ideas, put 1 on the board, the other back"
+     "helper_effect": "lose 1 S: draw 2 invention cards, put 1 on the board, the other back into the invention pile"
     }
    ],
-   "note": "helper sides are not in the mod (only play faces): helper text kept from the earlier sources"
+   "note": "helper sides are the backs of the 9 character cards in the mod, all read 27 Dec"
   },
   "surprise_cards": {
    "name": "New adventure cards",
@@ -723,7 +733,7 @@
      "sign": "mE",
      "now": "halve mw (down)",
      "cost": "2 pawns",
-     "reward": "palisade-like sign +1 (the gold round sign, as printed)",
+     "reward": "palisade +1",
      "threat": "first player gets del"
     },
     {
@@ -921,10 +931,10 @@
     {
      "key": "portal",
      "sign": "book",
-     "now": "the character with fewest healthy wound boxes gets del; if possible move camp to a hills-mountain sign land (sign as printed)",
+     "now": "the character with fewest healthy wound boxes gets del; if possible move camp to a mountains land",
      "cost": "1 pawn",
      "reward": "draw 2 land tiles, shuffle one back, the other on top",
-     "threat": "if possible cover that terrain sign on a land"
+     "threat": "if possible cover the mountains sign of any one land"
     },
     {
      "key": "moon_eye",
@@ -1051,7 +1061,7 @@
      "sign": "qB",
      "now": "first player rolls brown, grey, green, only wounds",
      "cost": "2 pawns + 1 wood",
-     "reward": "gold round sign +1 (as printed)",
+     "reward": "palisade +1",
      "threat": "every player rolls brown, grey, green, only wounds"
     },
     {
@@ -1328,7 +1338,7 @@
      "threat": "qB, qG, qE on their spaces"
     },
     {
-     "key": "mind_breaker",
+     "key": "hollow_voice",
      "island": "4",
      "sign": "book",
      "now": "roll grey die: sanity face = every helper loses 1 S; other = one helper loses 2 S",
@@ -1747,17 +1757,20 @@
   "local_guide": {
    "name": "Local guide card (2 sides: 2 and 3 players)",
    "printed": 1,
-   "read_full": 0,
-   "read_partial": 1,
+   "read_full": 1,
+   "read_partial": 0,
    "unread": 0,
    "cards": [
     {
      "key": "guide",
      "copies": 1,
-     "source": "book-picture",
-     "status": "partial",
+     "status": "full",
+     "source": "card scan, both sides",
      "life": 3,
-     "effect": "side for 3: 2 det reroll any job die; 3 life; a ? costs him 1 life, a lost sanity is 1 life; no shelter, food or weather for him. A sanity side on his wound die counts as a wound. Other side ? (more pawns: 2 against 1)"
+     "skill": "discard 2 D: reroll any action die",
+     "rules": "a ? on a die = 1 W; a sanity face = 1 W; needs no shelter or food; rain and snow do not touch him",
+     "side_2_players": "2 action pawns",
+     "side_3_players": "1 action pawn"
     }
    ]
   },
@@ -1859,13 +1872,287 @@
    ]
   },
   "new_tiles": {
-   "name": "New double-sided tiles (temple / city)",
+   "name": "New double-sided tiles (temple III face / city V face)",
    "printed": 10,
-   "read_full": 0,
-   "read_partial": 0,
-   "unread": 10,
-   "cards": [],
-   "note": "sources, symbols and numbers ?; city tile 24 is the goal of scenario 4"
+   "read_full": 10,
+   "source": "tile scans, mod 1943530372",
+   "note": "10 temple faces and 10 city faces; which two share one cardboard is not shown (the two sets are never used together)",
+   "temple_faces": [
+    {
+     "n": 12,
+     "land": "mountains",
+     "sources": [
+      "fish",
+      "beast"
+     ],
+     "signs": []
+    },
+    {
+     "n": 13,
+     "land": "dark: discard 1 torch",
+     "sources": [
+      "fish",
+      "stone"
+     ],
+     "signs": [
+      "totem",
+      "mystery card"
+     ]
+    },
+    {
+     "n": 14,
+     "land": "thorns: wp -1",
+     "sources": [
+      "parrot",
+      "wood"
+     ],
+     "signs": [
+      "1 finds",
+      "mystery card"
+     ]
+    },
+    {
+     "n": 15,
+     "land": "dark: discard 1 torch",
+     "sources": [
+      "fish",
+      "beast"
+     ],
+     "signs": [
+      "1 finds",
+      "mystery card"
+     ]
+    },
+    {
+     "n": 16,
+     "land": "thorns: wp -1",
+     "sources": [
+      "parrot",
+      "wood"
+     ],
+     "signs": [
+      "totem",
+      "1 finds"
+     ]
+    },
+    {
+     "n": 17,
+     "land": "dark: discard 1 torch",
+     "sources": [
+      "parrot",
+      "beast"
+     ],
+     "signs": [
+      "totem",
+      "mystery card"
+     ]
+    },
+    {
+     "n": 18,
+     "land": "dark: discard 1 torch",
+     "sources": [
+      "stone",
+      "beast"
+     ],
+     "signs": [
+      "1 finds",
+      "cultist"
+     ]
+    },
+    {
+     "n": 19,
+     "land": "silence: discard 1 D",
+     "sources": [
+      "parrot",
+      "stone"
+     ],
+     "signs": [
+      "2 finds"
+     ]
+    },
+    {
+     "n": 20,
+     "land": "silence: discard 1 D",
+     "sources": [
+      "wood",
+      "beast"
+     ],
+     "signs": [
+      "totem",
+      "cultist"
+     ]
+    },
+    {
+     "n": 24,
+     "land": "none (waterfall, city gate)",
+     "sources": [],
+     "signs": []
+    }
+   ],
+   "city_faces": [
+    {
+     "n": 21,
+     "land": "mountains",
+     "sources": [
+      "wood",
+      "stone"
+     ],
+     "signs": [
+      "totem"
+     ],
+     "lair_symbols": [
+      "spiral",
+      "wedge",
+      "cross"
+     ]
+    },
+    {
+     "n": 22,
+     "land": "mountains",
+     "sources": [
+      "parrot",
+      "beast"
+     ],
+     "signs": [
+      "2 finds"
+     ],
+     "lair_symbols": [
+      "bracket",
+      "cross",
+      "hourglass"
+     ]
+    },
+    {
+     "n": 23,
+     "land": "mountains",
+     "sources": [
+      "parrot",
+      "beast"
+     ],
+     "signs": [
+      "2 finds"
+     ],
+     "lair_symbols": [
+      "hourglass",
+      "wedge",
+      "bracket"
+     ]
+    },
+    {
+     "n": 24,
+     "land": "river",
+     "sources": [
+      "fish",
+      "wood"
+     ],
+     "signs": [],
+     "lair_symbols": [
+      "bracket",
+      "spiral",
+      "cross"
+     ]
+    },
+    {
+     "n": 25,
+     "land": "river",
+     "sources": [
+      "paint",
+      "wood"
+     ],
+     "signs": [
+      "totem"
+     ],
+     "lair_symbols": [
+      "spiral",
+      "wedge",
+      "bracket"
+     ]
+    },
+    {
+     "n": 26,
+     "land": "mountains",
+     "sources": [
+      "wood",
+      "stone"
+     ],
+     "signs": [
+      "1 finds",
+      "natural shelter"
+     ],
+     "lair_symbols": [
+      "hourglass",
+      "wedge",
+      "cross"
+     ]
+    },
+    {
+     "n": 27,
+     "land": "dark: discard 1 torch",
+     "sources": [
+      "wood",
+      "beast"
+     ],
+     "signs": [
+      "1 finds",
+      "cultist"
+     ],
+     "lair_symbols": [
+      "wedge",
+      "hourglass",
+      "spiral"
+     ]
+    },
+    {
+     "n": 28,
+     "land": "dark: discard 1 torch",
+     "sources": [
+      "parrot",
+      "stone"
+     ],
+     "signs": [
+      "totem"
+     ],
+     "lair_symbols": [
+      "hourglass",
+      "spiral",
+      "cross"
+     ]
+    },
+    {
+     "n": 29,
+     "land": "river",
+     "sources": [
+      "wood",
+      "fish"
+     ],
+     "signs": [
+      "1 finds",
+      "cultist"
+     ],
+     "lair_symbols": [
+      "cross",
+      "bracket",
+      "wedge"
+     ]
+    },
+    {
+     "n": 30,
+     "land": "dark: discard 1 torch",
+     "sources": [
+      "paint",
+      "beast"
+     ],
+     "signs": [
+      "1 finds",
+      "cultist"
+     ],
+     "lair_symbols": [
+      "bracket",
+      "spiral",
+      "hourglass"
+     ]
+    }
+   ]
   },
   "clue_cards": {
    "name": "Campaign clue cards",
@@ -1916,8 +2203,8 @@
   {
    "key": "discovery_token",
    "copies": 4,
-   "source": "book-picture",
-   "effect": "new finds; seen: nest with eggs (discard at end of the job phase for 1 food); others ?"
+   "source": "campaign booklet and scenario sheets",
+   "effect": "4 finds tokens with painted red marks; each scenario sheet names them (see scenarios[].finds); in horror mode on base scenarios they are mixed with the base finds"
   },
   {
    "key": "extra_stone",
@@ -1972,6 +2259,12 @@
    "copies": 4,
    "source": "book-text",
    "effect": "on a castaway, at most 1; makes card effects harsher"
+  },
+  {
+   "key": "trace",
+   "copies": "blue markers",
+   "source": "campaign booklet",
+   "effect": "island 2 track space: earned by diary paragraphs and finds, spent on the two track actions"
   }
  ],
  "components": {
@@ -1999,98 +2292,325 @@
   ],
   "green": [
    "lose 1 sanity",
-   "lose 1 sanity"
+   "? second: the rule book picture shows 2, the mod die texture only 1"
   ],
   "red_animal": [
-   "magic beast of strength 3"
+   "mystical beast 3 (added at the end of island 3)"
   ],
-  "note": "one sticker per empty side; colours read from the component picture"
+  "note": "die textures of mod 1943530372 read 27 Dec; 5 stickers printed"
  },
  "scenarios": [
   {
    "key": "c1_landfall",
-   "goal": "explore 3 different village (totem) lands and do the village job on them in ascending number order",
+   "source": "campaign booklet, mod 1943530372",
+   "goal": "explore the three village (totem) lands marked 1, 2, 3 in that order; win at the end of the round of the third",
    "days": 6,
-   "special": [
-    "no morning card in round 1; the wreck card lies on the right threat space",
-    "a build job on the ship land unpacks equipment cards; usable while the camp is next to the ship, for good once the cart is built",
-    "find: nest with eggs"
+   "weather": {
+    "4": "red beast die",
+    "5": "red beast die",
+    "6": "red beast die"
+   },
+   "setup": [
+    "equipment pile beside the board",
+    "a random face-down land tile up-left of tile 8 is the ship",
+    "wreck card 'arrival' on the right threat space",
+    "no event phase in round 1"
    ],
-   "status": "partial",
-   "source": "book-text",
-   "more": "full sheet in the campaign booklet PDF of mod 1943530372, not yet transcribed"
+   "totems": "on revealing a totem land read diary 1X (X = tile number), then mark the first three such lands 1, 2, 3",
+   "jobs": [
+    "explore on land 1/2/3 in order; success: read diary 6X (X = token)",
+    "unpack cargo (special build on the ship tile; works as usual from the next land, costs more pawns farther): take 1 equipment card onto an invention space, cube on its highest use"
+   ],
+   "inventions": [
+    {
+     "name": "cart",
+     "cost": "2 wood",
+     "effect": "equipment usable wherever the camp is"
+    }
+   ],
+   "rules": [
+    "until the cart is built equipment works only with the camp on tile 8; moving away keeps the cards but blocks them",
+    "cart built: keep all equipment for the campaign; not built at the end: discard all equipment"
+   ],
+   "book_sign": "read the diary paragraph with the number of the tile the camp is on (1-11)",
+   "finds": {
+    "cross medallion": "a player or helper heals 1 S",
+    "nest and eggs": "take 1 food (at once, end of the job phase)",
+    "strange spear": "mw +1",
+    "machete": "1 one-use explore pawn"
+   },
+   "status": "full"
   },
   {
    "key": "c2_temple_search",
-   "goal": "build 5 torches and hold them, and lay the lands so that mountains - mountains - hills - plains touch in that chain",
-   "days": "?",
-   "special": [
-    "ends at the end of the round both are met",
-    "torch can be built any number of times"
+   "source": "campaign booklet, mod 1943530372",
+   "goal": "hold 5 torches and have totem lands mountains - mountains - hills - plains adjacent in that chain (found in any order); win at the end of that round; read 28",
+   "days": 6,
+   "weather": {},
+   "setup": [
+    "5 cultist cards into the beast pile",
+    "remove tile 8",
+    "tile 1 on the start space, no finds or beast for it",
+    "1 beast card into the hunting pile",
+    "1 blue marker on the track space",
+    "stone amulet, white paint and spiral spear inventions on the board"
    ],
-   "status": "partial",
-   "source": "book-text",
-   "more": "full sheet in the campaign booklet PDF of mod 1943530372, not yet transcribed"
+   "totems": "on revealing a totem land read diary 2X (X = tile number)",
+   "jobs": [
+    "follow the tracks: 1 pawn + 1 track marker: discard 1 land tile of your choice from the pile, reshuffle",
+    "scout: 2 pawns + 1 track marker: look at the top 2 land tiles, return them in any order, one may go under the pile"
+   ],
+   "inventions": [
+    {
+     "name": "torch",
+     "cost": "1 wood + 1 hide",
+     "effect": "may be built any number of times"
+    }
+   ],
+   "rules": [
+    "a revealed beast sign draws 2 beast cards into the hunting pile instead of 1"
+   ],
+   "book_sign": "first player loses 1 S",
+   "finds": {
+    "dead goat": "take 1 hide",
+    "mysterious stone": "take 1 st",
+    "animal cries": "1 track marker",
+    "saint medallion": "heal 1 S"
+   },
+   "status": "full"
   },
   {
    "key": "c3_temple_grounds",
-   "goal": "find 3 map pieces (clue cards) hidden in temple piles",
-   "days": "?",
-   "special": [
-    "new temple tiles come from under the top cover tile",
-    "darkness: a temple land cost sign affects only jobs done on that land, not camp jobs",
-    "job: examine the ruins"
+   "source": "campaign booklet, mod 1943530372",
+   "goal": "get the 3 map-piece clue cards from the temple piles; win at the end of that round; read 38",
+   "days": 6,
+   "weather": {},
+   "setup": [
+    "temple tiles replace island tiles (booklet prints '12 to 23'; only 12-20 exist as temple faces)",
+    "tile 12 on the start space, no beast card",
+    "other temple tiles face down, covered by any island tile",
+    "3 cultists into the beast pile",
+    "3 temple piles of 7 mystery cards: 2 clues, 2 curses, 1 mystical beast, 2 of any kind; marked 1, 2, 3"
    ],
-   "status": "partial",
-   "source": "book-text",
-   "more": "full sheet in the campaign booklet PDF of mod 1943530372, not yet transcribed"
+   "totems": "on revealing a totem temple tile read diary 3X (X = tile number), then mark the first three with 1, 2, 3; each leads to that temple pile",
+   "jobs": [
+    "examine the ruins (gather action on land 1/2/3): draw up to 3 cards of that temple pile one at a time, stopping whenever you like"
+   ],
+   "inventions": [
+    {
+     "name": "torch",
+     "cost": "1 wood + 1 hide",
+     "effect": "may be built any number of times"
+    }
+   ],
+   "rules": [
+    "cost sign replaces terrain: jobs on that tile (not exploring it, not camp jobs) first pay: dark 1 torch or no job; silence 1 D else 1 S; thorns wp -1 else 1 W",
+    "exploring a tile with the mystery sign: draw and resolve 1 mystery card; with the cultist sign: 1 cultist into the hunting pile",
+    "keep the secret-instruction clue cards for island 4"
+   ],
+   "book_sign": "shuffle 1 mystery card into each temple pile",
+   "finds": {
+    "ammunition belt": "+2 uses on any equipment with a gun or ammunition",
+    "canned meat": "take 2 food",
+    "bayonet": "wp +1",
+    "old amulet": "take 1 st"
+   },
+   "status": "full"
   },
   {
    "key": "c4_city_gates",
-   "goal": "successful explore on tile 24 and build at least 4 different special items",
-   "days": "6 (all rounds are played out)",
-   "special": [
-    "special items are locked until diary paragraphs open them",
-    "secret instructions built earlier count"
+   "source": "campaign booklet, mod 1943530372",
+   "goal": "succeed an explore on tile 24 and build at least 4 different special inventions (sheet or secret instructions); all 6 rounds are played; read 48",
+   "days": 6,
+   "weather": {
+    "4": "red beast die",
+    "5": "red beast die",
+    "6": "red beast die"
+   },
+   "setup": [
+    "kept secret instructions on invention spaces",
+    "black marker on each of the sheet's 5 inventions (locked)",
+    "3 cultists into the beast pile, then 2 beast cards into the hunting pile",
+    "remove tiles 1 and 8",
+    "tile 3 on the start space, no finds or beast",
+    "tile 24 face down on the far side as pictured"
    ],
-   "status": "partial",
-   "source": "book-text",
-   "more": "full sheet in the campaign booklet PDF of mod 1943530372, not yet transcribed"
+   "totems": "on revealing a totem land read diary 4X (X = tile number)",
+   "inventions": [
+    {
+     "name": "snail balm",
+     "cost": "river sign + 1 food",
+     "effect": "discard 1 condition card"
+    },
+    {
+     "name": "traps",
+     "cost": "hills sign",
+     "effect": "take the snare or the basket invention, item side up"
+    },
+    {
+     "name": "healing water",
+     "cost": "river sign",
+     "effect": "heal 1 S"
+    },
+    {
+     "name": "seal of protection",
+     "cost": "mountains sign + paint",
+     "effect": "white marker on any spell card; one marked spell may be used without shuffling it into the events"
+    },
+    {
+     "name": "smoke",
+     "cost": "plains sign + 1 hide",
+     "effect": "discard del"
+    }
+   ],
+   "rules": [
+    "a locked invention (black marker) cannot be built; diary paragraphs unlock",
+    "each build adds a white marker (copies owned); may be built several times"
+   ],
+   "book_sign": "every player with del takes 1 W",
+   "finds": {
+    "fresh fruit": "heal 1 S",
+    "bucket": "take 1 paint",
+    "chest": "draw 1 mystery, treasure only",
+    "diary": "remove 1 black marker from a special invention"
+   },
+   "status": "full"
   },
   {
    "key": "c5_ritual",
-   "goal": "find the lair and build the sacred circle there (diary paragraph 58 is the finale)",
-   "days": "?",
-   "special": [
-    "jobs: search for the lair (explore on city tiles), talk with natives (reveal lair cards)",
-    "danger tokens on the hunt space all add to the next fight of their kind"
+   "source": "campaign booklet, mod 1943530372",
+   "goal": "build the sacred circle on the lair, survive the round, then read 58",
+   "days": 6,
+   "weather": {
+    "1": "rain die (icy wind)",
+    "2": "rain die (icy wind)",
+    "3": "rain die (icy wind)",
+    "4": "rain die (icy wind)",
+    "5": "rain die (icy wind)",
+    "6": "rain die (icy wind)"
+   },
+   "setup": [
+    "city tiles 21-30 replace island tiles; 24, 21, 25 and 28 placed as pictured, camp on 24; the rest face down under any island tile",
+    "5 cultists into the beast pile",
+    "5 lair cards: 3 face down beside the board, 2 as a pile",
+    "tokens 1, 2, 3 at random on the totem city tiles (21, 25, 28)"
    ],
-   "status": "partial",
-   "source": "book-text",
-   "more": "full sheet in the campaign booklet PDF of mod 1943530372, not yet transcribed"
+   "rain_die": {
+    "one cloud": "first player loses 1 S",
+    "two clouds": "first player draws a condition card",
+    "snow": "every player with del loses 1 S"
+   },
+   "jobs": [
+    "search for the lair (explore on any city tile): success: reveal the 3 lair cards; all 3 symbols on the tile: lair found (blue marker); else 1 mystical danger token on the hunt space per missing symbol, matching cards stay face up, others shuffled back, refill to 3",
+    "talk with natives (explore on a totem city tile): success: read diary 5X (X = token)"
+   ],
+   "inventions": [
+    {
+     "name": "sacred circle",
+     "cost": "the lair + 4 wood + 4 st",
+     "effect": "read 58 after the night phase"
+    }
+   ],
+   "rules": [
+    "any number of danger tokens may lie on the hunt space; a fight takes all of its kind, then they are removed",
+    "exploring a tile with the cultist sign: 1 cultist into the hunting pile"
+   ],
+   "book_sign": "1 cultist card face down on the night space; the first player fights it in the night (tokens apply)",
+   "finds": {
+    "bag of stones": "take 2 st",
+    "ritual dagger": "mw +2",
+    "herbs": "heal 1 W",
+    "amulet": "take 3 D"
+   },
+   "status": "full"
   },
   {
    "key": "s12_convicts",
-   "goal": "hold a token on every convict space after the night of day 11",
+   "source": "scenario sheet, mod 1943530372",
+   "goal": "find 5 convicts (capture or kill) and survive 11 days",
    "days": 11,
-   "special": [
-    "torches item: ignore one card when resolving a number token on a totem + tent land",
-    "a starved convict: blue marker becomes black",
-    "tile 2 takes two number tokens"
+   "weather": {
+    "5": "rain die (die sits on the border of boxes 5 and 6: ?)",
+    "7": "red beast die",
+    "8": "rain die",
+    "9": "red beast die",
+    "10": "rain + snow die",
+    "11": "snow die"
+   },
+   "setup": [
+    "black marker on weapon level 1",
+    "3 starting items instead of 2",
+    "convict cards shuffled face down"
    ],
-   "status": "partial",
-   "source": "book-text"
+   "totems": "mark each revealed totem or shelter land with numbers in order; a shelter land resolves at once; a totem land needs a successful explore there (numbers 1,2,4,5,6), then black marker on the token; number 3 resolves at once either way; tile 2 takes two numbers (choose which is totem, which shelter)",
+   "number_effects": {
+    "1,2": "draw 1 trap, 1 creature, 1 treasure from the mystery pile; draw 1 convict",
+    "3": "moral-",
+    "4,5,6": "draw 1 trap, 1 creature, 1 treasure; draw 2 convicts; two to fight: strongest + half the weaker (round down)"
+   },
+   "rules": [
+    "each round one player guards: 1 pawn on the guard space; their second pawn may only build, rest or tidy the camp",
+    "after fighting a convict capture (blue marker) or kill (discard 1 D, wp -1, moral-, black marker), filling spaces in order",
+    "night: feed captives 1 food (1-3 held) or 2 food (4-5); an unfed captive dies: -1 D, wp -1, moral- each"
+   ],
+   "inventions": [
+    {
+     "name": "cage",
+     "cost": "rope + 2 wood",
+     "effect": "no guard needed"
+    },
+    {
+     "name": "torches",
+     "cost": "1 wood + 1 hide, needs fire",
+     "effect": "when resolving a totem/shelter number, ignore 1 trap or 1 creature drawn (decide after drawing)"
+    }
+   ],
+   "book_sign": "first player discards 1 D",
+   "finds": {
+    "old notebook": "ignore one trap card",
+    "rations": "take 2 bread",
+    "antique dagger": "wp +2",
+    "nourishing fruit": "take 1 food and heal 2 W"
+   },
+   "status": "full"
   },
   {
    "key": "s13_lairs",
+   "source": "scenario sheet, mod 1943530372",
    "goal": "destroy 5 lairs (horror mode only)",
-   "days": "10 (from the sheet picture)",
-   "special": [
-    "jobs: defeat the cultists (explore on a numbered land), destroy lair (explore on the lair space: resolve 1 magic beast)",
-    "item: witches' hammer: ignore one die symbol on each magic beast card, a different one each time"
+   "days": 10,
+   "weather": {},
+   "setup": [
+    "horror mode setup",
+    "black and green marker on weapon level 1",
+    "del on every player's board"
    ],
-   "status": "partial",
-   "source": "book-text"
+   "totems": "each revealed totem land gets the next number token",
+   "jobs": [
+    "defeat the cultists (explore on a numbered land): success: draw 1 cultist and fight it, then move the token to the lair space",
+    "destroy the lair (explore action, any number of tokens on the lair space): success: draw 1 mystery, mystical beast only, then remove that token",
+    "not both on the same token in one round"
+   ],
+   "inventions": [
+    {
+     "name": "witches' hammer",
+     "cost": "1 st + 1 wood",
+     "effect": "on a mystical-beast card: name a die symbol first; ignore it and reroll until another symbol"
+    },
+    {
+     "name": "shadow veil",
+     "cost": "plains sign + 1 st",
+     "effect": "discard del from any player; may be built several times"
+    }
+   ],
+   "book_sign": "lose 1 S for each number token on the board or lair space, split among players and helpers",
+   "finds": {
+    "alchemical brew": "wp +1 and mw +1",
+    "bat": "ignore one red die effect",
+    "bestiary": "discard 1 del",
+    "satchel": "take 2 bread"
+   },
+   "status": "full"
   }
  ],
  "rules": [
@@ -2121,11 +2641,13 @@
   "Easier: more helpers, dog, guide, more starting items, fewer cultists, red sticker side empty, a horror wreck card on the right threat space and no round-1 event. Harder: fewer items, no helpers, guide on the 3-player side, more cultists."
  ],
  "unknown": [
-  "castaway helper sides for those kept '?' before (mod holds only play faces)",
-  "island sheets and diary paragraphs: in the mod, not transcribed",
-  "sheets of the 2 single islands (not seen in the mod yet)",
-  "temple / city tile and discovery token pictures: in the mod, not transcribed",
-  "signs named 'as printed' in horror_mornings (gold round sign, terrain signs)"
+  "second green die sticker (rule book picture 2, mod die 1)",
+  "rule book counts 10 cultist and 9 convict cards; the mod has 11 and 8 (one convict may be missing)",
+  "sheet 12: the first rain die belongs to day 5 or 6",
+  "island 4 end bands print 18 in both the top and middle band",
+  "island 3 booklet prints temple tiles '12 to 23'",
+  "horror mode on base scenarios: the sheets naming the 4 new finds are the box's own; what they do elsewhere is not stated in the rule book",
+  "the sealed surveyor's notebook (story + save sheet) opened after island 1 is not in the mod"
  ],
  "legend": {
   "S": "lose 1 sanity (broken-head sign); +S heal it",
@@ -2148,12 +2670,37 @@
   "mB/mG/mE": "madness token on those spaces",
   "brk": "breakdown token",
   "moral+/-": "morale arrow",
-  "food": "non-perishable food sign as printed (banana/coconut); bread = the other food",
+  "food": "non-perishable food (banana/coconut sign)",
   "wood": "wood",
   "item": "starting equipment card",
   "inv": "invention card",
   "ev": "shuffle this card into the event pile",
   "again": "shuffle back into the pile",
-  "pawn": "action pawn; 1x = one use"
+  "pawn": "action pawn; 1x = one use",
+  "trace": "island 2 track marker (footprint)",
+  "mdanger": "mystical danger token",
+  "bread": "perishable food",
+  "creature/trap": "mystery sign: snake-like swirl = creature, jaws = trap",
+  "curse": "mystery sign: skull hand",
+  "spell": "mystery sign: scroll"
+ },
+ "base_island_tiles_in_mod": {
+  "note": "the mod's tiles 1-11 are the base game's; totem signs on 2,4,5,6,7,10, natural shelter on 2 and 11",
+  "count": 11
+ },
+ "campaign_between_islands": [
+  "hunting pile with beasts and cultists: separate them",
+  "morale to 0",
+  "remove all tokens and markers from tiles, action spaces and piles",
+  "shuffle all land tiles together",
+  "all special finds tokens back to the supply",
+  "event and adventure cards left: adventure cards back to their piles",
+  "kept: available resources, players' tokens and cards, wound and sanity markers (helpers too), invention-space cards with their markers, weapon and mystical weapon, shelter, roof, palisade"
+ ],
+ "die_faces_diary_25": {
+  "broken palisade": 29,
+  "beast": 30,
+  "crossed boat": 31,
+  "blank": "roll again"
  }
 }

@@ -1,0 +1,820 @@
+{
+ "box": "x2",
+ "what": "expedition diary of the five-island campaign, every numbered paragraph retold in our words; effects and numbers as printed",
+ "source": "workshop mod 1943530372 (French), 15-page diary scan, read 27 Dec",
+ "paragraphs_printed": 73,
+ "numbering": "the diary uses only these numbers (not every number up to 410 exists)",
+ "codes": "see legend in whispering-dark.json; 'you' = the character who triggered the paragraph; trace = island 2 track marker; del = delusion token",
+ "pointed_to_by": {
+  "island1 camp tile": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "island1 village tiles 2,4,5,6,7,10": [
+   12,
+   14,
+   15,
+   16,
+   17,
+   110
+  ],
+  "island1 numbered villages": [
+   61,
+   62,
+   63
+  ],
+  "island2 totem tiles": [
+   22,
+   24,
+   25,
+   26,
+   27,
+   210
+  ],
+  "island3 totem tiles 13,16,17,20": [
+   313,
+   316,
+   317,
+   320
+  ],
+  "island4 totem tiles 2,4,5,6,7,10": [
+   42,
+   44,
+   45,
+   46,
+   47,
+   410
+  ],
+  "island5 totem number 1,2,3": [
+   51,
+   52,
+   53
+  ],
+  "island ends": [
+   28,
+   38,
+   48,
+   58
+  ]
+ },
+ "parts": [
+  {
+   "part": 1,
+   "paragraphs": [
+    {
+     "n": 1,
+     "island": 1,
+     "text": "A fog-bound empty glade with predator tracks and no living thing. By morning everyone wants to go.",
+     "effect": "moral- twice"
+    },
+    {
+     "n": 2,
+     "island": 1,
+     "text": "A night in cliff tunnels ends in a heavy dream and one name stuck in the head.",
+     "effect": "first player loses 2 S; if possible every player discards 1 D"
+    },
+    {
+     "n": 3,
+     "island": 1,
+     "text": "A good river camp until a shoal of dead, rotten fish floats by. The water was already drunk.",
+     "effect": "every player loses 1 S and takes 1 W; move the camp this round or every player takes 2 W (white marker on the night space as reminder)"
+    },
+    {
+     "n": 4,
+     "island": 1,
+     "text": "A morning swim in the falls turns into a torrent of blood that is gone a moment later; something small watches.",
+     "effect": "first player loses 1 S and gets del; any 1 helper loses 1 S"
+    },
+    {
+     "n": 5,
+     "island": 1,
+     "text": "A small figure with a torch screams and jumps from the cliff above the falls; the party packs up in the morning.",
+     "effect": "every player rolls the green die, only sanity faces count; for each sanity face rolled, any helper also loses 1 S"
+    },
+    {
+     "n": 6,
+     "island": 1,
+     "text": "A closed-in thicket, a choking night and a stranger by the fire who bolts.",
+     "effect": "first player loses 1 S and gets del; any 1 helper loses 1 S"
+    },
+    {
+     "n": 7,
+     "island": 1,
+     "text": "A cold wind off the hills mutters like a strange language all night.",
+     "effect": "every player and every helper loses 1 S"
+    },
+    {
+     "n": 8,
+     "island": 1,
+     "text": "The others seem to be chanting knee-deep in the water, then turn out to be asleep in camp.",
+     "effect": "every player discards all D; first player loses 1 S and gets del"
+    },
+    {
+     "n": 9,
+     "island": 1,
+     "text": "At night a dark human shape drops out of a palm tree, stares and flies off.",
+     "effect": "first player loses 1 S, then draws a condition card"
+    },
+    {
+     "n": 10,
+     "island": 1,
+     "text": "A cry for help from the river, but nobody is missing.",
+     "effect": "first player loses 1 S; any 1 helper loses 2 S"
+    },
+    {
+     "n": 11,
+     "island": 1,
+     "text": "Fog and a wall of mountains that seems to watch the camp.",
+     "effect": "first player loses 1 S, gets del, then draws a condition card"
+    },
+    {
+     "n": 12,
+     "island": 1,
+     "text": "A cave village on a cliff, joined by ladders and painted with white signs; nobody home.",
+     "choices": [
+      {
+       "label": "search the village",
+       "goto": 18
+      },
+      {
+       "label": "leave the place (nothing happens)"
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "island": 1,
+     "text": "Waiting in hiding you doze off and wake with a stranger touching your forehead.",
+     "effect": "get del"
+    },
+    {
+     "n": 14,
+     "island": 1,
+     "text": "Huts by the falls and a wooden frame with a painted rope running down into the water.",
+     "choices": [
+      {
+       "label": "follow the rope",
+       "goto": 19
+      },
+      {
+       "label": "leave the place (nothing happens)"
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "island": 1,
+     "text": "Huts on a steep slope inside a ring of painted posts hung with cords and feathers.",
+     "choices": [
+      {
+       "label": "wait for the villagers",
+       "goto": 13
+      },
+      {
+       "label": "leave the place (nothing happens)"
+      }
+     ]
+    },
+    {
+     "n": 16,
+     "island": 1,
+     "text": "A silent jungle village with a graveyard behind it.",
+     "choices": [
+      {
+       "label": "visit the graveyard",
+       "goto": 20
+      },
+      {
+       "label": "leave the place (nothing happens)"
+      }
+     ]
+    },
+    {
+     "n": 17,
+     "island": 1,
+     "text": "Some twenty huts in a valley, a small figure, a white mark on every door.",
+     "choices": [
+      {
+       "label": "go in",
+       "goto": 21
+      },
+      {
+       "label": "leave the place (nothing happens)"
+      }
+     ]
+    },
+    {
+     "n": 18,
+     "island": 1,
+     "text": "Fresh white paint by a cave; you get back to camp very late.",
+     "effect": "if possible every player discards 1 D; take 1 paint"
+    },
+    {
+     "n": 19,
+     "island": 1,
+     "text": "A bound, weighted body with black eyes under the water.",
+     "effect": "lose 1 S"
+    },
+    {
+     "n": 20,
+     "island": 1,
+     "text": "Ten fresh graves covered in white flowers.",
+     "effect": "if possible discard 1 D; put a mystical danger token on the explored tile"
+    },
+    {
+     "n": 21,
+     "island": 1,
+     "text": "A child-like shadow in a hut, a sudden gust, marks that glow and a scream from the ground.",
+     "effect": "lose 1 S"
+    },
+    {
+     "n": 22,
+     "island": 2,
+     "text": "Climbing for a view, you are dived at by birds with black fluid in their eyes.",
+     "effect": "trace +1 (blue marker on the track space)",
+     "choices": [
+      {
+       "label": "keep exploring",
+       "goto": 34
+      },
+      {
+       "label": "leave"
+      }
+     ]
+    },
+    {
+     "n": 23,
+     "island": 1,
+     "text": "Three more bound bodies in the reeds, with traces of white paint.",
+     "effect": "moral-"
+    },
+    {
+     "n": 24,
+     "island": 2,
+     "text": "A woman's shape stands behind a small waterfall in hills that match the old map.",
+     "effect": "trace +1",
+     "choices": [
+      {
+       "label": "go behind the falls",
+       "goto": 33
+      },
+      {
+       "label": "leave"
+      }
+     ]
+    },
+    {
+     "n": 25,
+     "island": 2,
+     "text": "Lost for hours in fog below the hills.",
+     "effect": "roll the red (beast) die: broken-palisade face 29, beast face 30, crossed-boat face 31, blank face roll again",
+     "choices": [
+      {
+       "label": "broken-palisade face",
+       "goto": 29
+      },
+      {
+       "label": "beast face",
+       "goto": 30
+      },
+      {
+       "label": "crossed-boat face",
+       "goto": 31
+      }
+     ]
+    },
+    {
+     "n": 26,
+     "island": 2,
+     "text": "The meadow from the notes, and a circle drawn on the ground that you step into.",
+     "effect": "trace +1; if possible discard 1 am, else draw 1 mystery (only curse or trap)"
+    },
+    {
+     "n": 27,
+     "island": 2,
+     "text": "Painted stone walls, and a feeling of being followed.",
+     "effect": "trace +1",
+     "choices": [
+      {
+       "label": "study the paintings",
+       "goto": 32
+      },
+      {
+       "label": "leave: put a madness token on the build space (brown) and on the gather space (grey)"
+      }
+     ]
+    },
+    {
+     "n": 28,
+     "island": 2,
+     "text": "The party reaches the temple and camps at its steps; a great eye in the carvings opens and closes.",
+     "effect": {
+      "end_of_island": 2,
+      "count": "total of the sanity sign over all players and helpers",
+      "bands": [
+       {
+        "from": 26,
+        "gets": "heal 8 points, any mix of S and W, among any characters and helpers; take 1 torch"
+       },
+       {
+        "from": 22,
+        "to": 25,
+        "gets": "heal 10 points, any mix of S and W, among any characters and helpers; take 3 D into the available space"
+       },
+       {
+        "to": 21,
+        "gets": "heal 12 points, any mix of S and W, among any characters and helpers; take 1 am"
+       }
+      ]
+     }
+    },
+    {
+     "n": 29,
+     "island": 2,
+     "text": "Red points glow in the fog and brighten as your fear grows, until you come out on the summit.",
+     "effect": "trace +1",
+     "choices": [
+      {
+       "label": "throw an amulet",
+       "pay": "1 am"
+      },
+      {
+       "label": "take it",
+       "pay": "2 S"
+      }
+     ]
+    },
+    {
+     "n": 30,
+     "island": 2,
+     "text": "A misshapen clawed thing steps out of the fog; you throw a log and run.",
+     "effect": "trace +1; put a mystical danger token on island tile 5"
+    },
+    {
+     "n": 31,
+     "island": 2,
+     "text": "Sweet-smelling mushrooms growing on a corpse.",
+     "effect": "trace +1; if possible discard 2 D, else moral-"
+    },
+    {
+     "n": 32,
+     "island": 2,
+     "text": "A painting of white figures round a dark shape; something jumps you and you fling paint at it.",
+     "effect": "take 1 paint; draw 1 mystery (only creature or mystical beast)"
+    },
+    {
+     "n": 33,
+     "island": 2,
+     "text": "Fat striped fish crowd round your legs and the woman is gone.",
+     "effect": "get del",
+     "choices": [
+      {
+       "label": "catch fish: take 2 food and lose 1 S"
+      },
+      {
+       "label": "leave"
+      }
+     ]
+    },
+    {
+     "n": 34,
+     "island": 2,
+     "text": "On the plateau an old shaman works the birds like puppets, then vanishes.",
+     "effect": "roll the brown, grey and green wound dice and apply them; take 1 one-use explore pawn"
+    },
+    {
+     "n": 38,
+     "island": 3,
+     "text": "The map pieces join into a winding route to the lost city; the party leaves the temple uneasy.",
+     "effect": {
+      "end_of_island": 3,
+      "first": "stick the 'mystical beast 3' sticker on a blank face of the red die",
+      "count": "total of the sanity sign over all players and helpers",
+      "bands": [
+       {
+        "from": 22,
+        "gets": "heal 8 points, any mix of S and W, among any characters and helpers; take 1 hide and 1 st"
+       },
+       {
+        "from": 18,
+        "to": 21,
+        "gets": "heal 10 points, any mix of S and W, among any characters and helpers; take 1 starting item"
+       },
+       {
+        "to": 17,
+        "gets": "heal 12 points, any mix of S and W, among any characters and helpers; take 1 paint"
+       }
+      ]
+     }
+    },
+    {
+     "n": 42,
+     "island": 4,
+     "text": "Warriors build a hanging ward of rattles, flutes and white stones.",
+     "effect": "remove 1 black marker from any special invention on the sheet; moral+"
+    },
+    {
+     "n": 44,
+     "island": 4,
+     "text": "An elder blesses young warriors at the falls and hands out white stone amulets.",
+     "effect": "remove 1 black marker from any special invention on the sheet; take 1 st"
+    },
+    {
+     "n": 45,
+     "island": 4,
+     "text": "Painted carvings on a rock seat show that priests have warded this peak.",
+     "effect": "remove 1 black marker from any special invention on the sheet; any 1 player may heal 1 S"
+    },
+    {
+     "n": 46,
+     "island": 4,
+     "text": "A known song leads to a hidden warrior store of wood, torches, water, paint and amulets.",
+     "effect": "remove 1 black marker from any special invention on the sheet; any 1 player may heal 1 W"
+    },
+    {
+     "n": 47,
+     "island": 4,
+     "text": "A young warrior, badly hurt, is fighting ten possessed villagers; you charge in.",
+     "effect": "wp -1; any 1 player takes 1 W; take the warrior helper card, cube on its start square (joins the group)"
+    },
+    {
+     "n": 48,
+     "island": 4,
+     "text": "Painted and armed, the party crosses the falls into the golden, darkening city.",
+     "effect": {
+      "end_of_island": 4,
+      "count": "total of the sanity sign over all players and helpers",
+      "bands": [
+       {
+        "from": 18,
+        "gets": "heal 8 points, any mix of S and W, among any characters and helpers; start the next island with morale at 1"
+       },
+       {
+        "from": 14,
+        "to": 18,
+        "gets": "heal 10 points, any mix of S and W, among any characters and helpers; take 1 starting item"
+       },
+       {
+        "to": 13,
+        "gets": "heal 12 points, any mix of S and W, among any characters and helpers; wp +1"
+       }
+      ],
+      "note": "? printed bands overlap at 18"
+     }
+    },
+    {
+     "n": 51,
+     "island": 5,
+     "text": "Through a storm you reach praying warriors and their priest, who at first will not talk.",
+     "effect": "if possible discard 1 am and read 55; otherwise in any later round spend 2 pawns and 1 am to read 55",
+     "choices": [
+      {
+       "label": "give an amulet now",
+       "pay": "1 am",
+       "goto": 55
+      },
+      {
+       "label": "in a later round",
+       "pay": "2 pawns + 1 am",
+       "goto": 55
+      }
+     ]
+    },
+    {
+     "n": 52,
+     "island": 5,
+     "text": "Ten cultists drive the warriors back; their priest fights alone.",
+     "choices": [
+      {
+       "label": "slip away",
+       "pay": "1 S",
+       "goto": 57
+      },
+      {
+       "label": "help the priest",
+       "pay": "mw -1 and wp -2",
+       "goto": 56
+      }
+     ]
+    },
+    {
+     "n": 53,
+     "island": 5,
+     "text": "A calm warrior camp expects you; their priest shows the way.",
+     "effect": "reveal 1 lair card; take 3 D"
+    },
+    {
+     "n": 54,
+     "island": 5,
+     "text": "Figures rush you in the storm; they are allies and you run after them.",
+     "effect": "reveal 1 lair card; wp +2 and mw +1"
+    },
+    {
+     "n": 55,
+     "island": 5,
+     "text": "The priest draws the way to the enemy's lair on the ground.",
+     "effect": "reveal 1 lair card; take 2 D"
+    },
+    {
+     "n": 56,
+     "island": 5,
+     "text": "You kill one attacker, the rest flee, and you help the priest up.",
+     "effect": "take the tribal priest helper card, cube on its start square (joins the group); put number token 4 on any tile without a number token; you may explore that tile and then read 54",
+     "choices": [
+      {
+       "label": "explore the tile with token 4",
+       "goto": 54
+      }
+     ]
+    },
+    {
+     "n": 57,
+     "island": 5,
+     "text": "The priest is speared while you hide in the bushes.",
+     "effect": "take 3 D; put number token 4 on any tile without a number token; you may explore that tile and then read 54",
+     "choices": [
+      {
+       "label": "explore the tile with token 4",
+       "goto": 54
+      }
+     ]
+    },
+    {
+     "n": 58,
+     "island": 5,
+     "text": "The warding circle closes round the black pit; the thing inside and its servants attack.",
+     "effect": {
+      "fight": {
+       "name": "the thing in the pit and its servants",
+       "mystical_strength": 8,
+       "mw_loss": 2,
+       "if_delusion": "mystical-beast sign (draw 1 mystery, mystical beast)"
+      },
+      "share": "sanity losses may be split among players and helpers"
+     },
+     "choices": [
+      {
+       "label": "the group survives",
+       "goto": 60
+      },
+      {
+       "label": "the group does not survive",
+       "goto": 59
+      }
+     ]
+    },
+    {
+     "n": 59,
+     "island": 5,
+     "text": "The party is overrun and only the diarist escapes into the dark.",
+     "effect": "campaign lost"
+    },
+    {
+     "n": 60,
+     "island": 5,
+     "text": "The last red eye is shot out, the servants die and the sun returns.",
+     "effect": "campaign won"
+    },
+    {
+     "n": 61,
+     "island": 1,
+     "text": "A recently emptied village; white pigment in crates under a bed.",
+     "effect": "take 1 paint"
+    },
+    {
+     "n": 62,
+     "island": 1,
+     "text": "A painted warrior steps out of a door, speaks and runs off; a forgotten bag holds bright stones.",
+     "effect": "take 1 st"
+    },
+    {
+     "n": 63,
+     "island": 1,
+     "text": "A wrecked village; in a cage lies the body of the man you came to find.",
+     "effect": "goal of island 1 met; after the night phase read 64 (white marker on the night space)"
+    },
+    {
+     "n": 64,
+     "island": 1,
+     "text": "The burial, and the dead man's notebook in his jacket.",
+     "effect": {
+      "end_of_island": 1,
+      "first": "open the sealed envelope and read the surveyor's notebook",
+      "count": "total of the sanity sign over all players and helpers",
+      "bands": [
+       {
+        "from": 30,
+        "gets": "heal 8 points, any mix of S and W, among any characters and helpers; every player takes 1 D"
+       },
+       {
+        "from": 26,
+        "to": 29,
+        "gets": "heal 10 points, any mix of S and W, among any characters and helpers; start the next island with morale at 1"
+       },
+       {
+        "to": 25,
+        "gets": "heal 12 points, any mix of S and W, among any characters and helpers; mw +1"
+       }
+      ]
+     }
+    },
+    {
+     "n": 110,
+     "island": 1,
+     "text": "Huts along a widening river and a body floating past.",
+     "choices": [
+      {
+       "label": "examine the body",
+       "goto": 23
+      },
+      {
+       "label": "leave"
+      }
+     ]
+    },
+    {
+     "n": 210,
+     "island": 2,
+     "text": "A slow river: not the way to the temple.",
+     "effect": "trace +1; take 1 D"
+    },
+    {
+     "n": 313,
+     "island": 3,
+     "text": "Spiral stairs under a column; a hunched shape waits past the torchlight.",
+     "choices": [
+      {
+       "label": "hunt it",
+       "pay": "1 am",
+       "goto": 323
+      },
+      {
+       "label": "fight it",
+       "pay": "mw -1",
+       "goto": 324
+      },
+      {
+       "label": "hide",
+       "goto": 325
+      }
+     ]
+    },
+    {
+     "n": 316,
+     "island": 3,
+     "text": "A thin painted priest sings behind a curtain of brush.",
+     "choices": [
+      {
+       "label": "approach and talk",
+       "pay": "1 food",
+       "goto": 326
+      },
+      {
+       "label": "fight",
+       "pay": "mw -1",
+       "goto": 327
+      },
+      {
+       "label": "hide",
+       "goto": 328
+      }
+     ]
+    },
+    {
+     "n": 317,
+     "island": 3,
+     "text": "In an overgrown ruin a painted warrior with a stone blade faces you.",
+     "choices": [
+      {
+       "label": "throw an amulet and run",
+       "pay": "1 am",
+       "goto": 329
+      },
+      {
+       "label": "fight",
+       "pay": "mw -1",
+       "goto": 330
+      },
+      {
+       "label": "flee",
+       "goto": 331
+      }
+     ]
+    },
+    {
+     "n": 320,
+     "island": 3,
+     "text": "In a great hall a statue falls onto a bloody altar.",
+     "choices": [
+      {
+       "label": "go to the altar",
+       "goto": 321
+      },
+      {
+       "label": "keep away from it",
+       "goto": 322
+      }
+     ]
+    },
+    {
+     "n": 321,
+     "island": 3,
+     "text": "A big cat springs from the back of the hall.",
+     "effect": {
+      "fight": {
+       "name": "beast",
+       "strength": 5,
+       "wp_loss": 2,
+       "food": 2,
+       "hide": 1
+      },
+      "if_delusion": "shuffle a cultist card into the hunting pile"
+     }
+    },
+    {
+     "n": 322,
+     "island": 3,
+     "text": "The statue's pieces soak up the blood and unseen hunters watch.",
+     "effect": "if you have del lose 2 S"
+    },
+    {
+     "n": 323,
+     "island": 3,
+     "text": "You face the shape with the amulet raised until it is gone.",
+     "effect": "get del; once, while searching the ruins, you may ignore the first mystical beast; put a white marker on that temple pile"
+    },
+    {
+     "n": 324,
+     "island": 3,
+     "text": "You charge with torch and spear; a flash, and you wake alone.",
+     "effect": "discard del; take 1 W; take 2 D; moral+"
+    },
+    {
+     "n": 325,
+     "island": 3,
+     "text": "You back up the stairs as a whisper follows.",
+     "effect": "if you have del put the breakdown token on the night space"
+    },
+    {
+     "n": 326,
+     "island": 3,
+     "text": "Offering water and fruit, you are allowed one white stone.",
+     "effect": "take 1 st and 1 D"
+    },
+    {
+     "n": 327,
+     "island": 3,
+     "text": "Your spear ends the rite; you take the pelt and stones while the sky darkens.",
+     "effect": "take 1 hide; get del"
+    },
+    {
+     "n": 328,
+     "island": 3,
+     "text": "You leave the rite alone and it feels right.",
+     "effect": "discard del from any 1 player"
+    },
+    {
+     "n": 329,
+     "island": 3,
+     "text": "The thrown amulet flares, turns black and buys your escape.",
+     "effect": "take 3 D"
+    },
+    {
+     "n": 330,
+     "island": 3,
+     "text": "You stand and fight the painted warrior.",
+     "effect": {
+      "fight": {
+       "name": "cultist",
+       "mystical_strength": 3,
+       "mw_loss": 1,
+       "if_delusion": "lose 2 S",
+       "reward": "1 finds token"
+      }
+     }
+    },
+    {
+     "n": 331,
+     "island": 3,
+     "text": "He catches you from behind.",
+     "effect": "take 3 W"
+    },
+    {
+     "n": 410,
+     "island": 4,
+     "text": "Ten small boats: the islanders draw a route and set off to war.",
+     "effect": "remove 1 black marker from any special invention on the sheet; mw +1"
+    }
+   ]
+  }
+ ]
+}
