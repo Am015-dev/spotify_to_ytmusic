@@ -8,6 +8,7 @@ var OPTS = [
   { k: 'fish', box: 1, n: 'Fish market', t: 'Regions give fish. Pay fish at the harbour stalls before your card.' },
   { k: 'venus', box: 1, n: 'Partner cards', t: 'The Scholar, two-in-one cards and the seventh patron.' },
   { k: 'hill', alt: 1, n: 'Hillside market', t: 'The other side of the fish market board. Only one side can be used.' },
+  { k: 'wine', alt: 1, n: 'Wine display', t: 'The other side of the card display: slots 4 to 7 also ask for wine.' },
   { k: 'auction', alt: 1, n: 'Tile auction', t: 'Bid points for your first forum tile, instead of getting one.' },
   { k: 'early', n: 'Early scoring', t: 'Your first Herald counts your points. Best gets 2 coins, second 1.' },
   { k: 'rich', n: 'Coins instead of goods', t: 'Start with an empty storehouse and 25 coins or more.' }];

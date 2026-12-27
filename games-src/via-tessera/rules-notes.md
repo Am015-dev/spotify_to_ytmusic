@@ -98,7 +98,7 @@ and a horizontally scrolling hand.
 ## Boxes built (each a switch, all off by default)
 Tests: `rules-test-x.js` (one per rule and per tile, then computer games). Whole games by real taps: `tools/tap-game.js`. Computer games on all cores: `tools/gauntlet.js`.
 - **Salt** (2015): sixth good, wildcard. Two readings of the book: salt may become cloth and then be sold, and it counts 7 coins for Hearth at the end (it can be turned into cloth at any time). A region marker is never salt (there is no such marker).
-  Older maps: the salt city takes the place of one random token of its letter.
+  The salt city takes the place of one fixed token of its letter: grain (A), tools (B), wine (C), brick (D); read from the pieces in two table-top mods. Without salt an extra city of a salt map gets that token.
 - **Forum tiles** (2015, 27 tiles: 13 blue, 14 green) and **eight more** (2016: 6 blue, 2 green). Data and texts: `src/tiles.js`. Set-up: 4 open, 1 blue tile each. Many tiles may be used in a turn, also after the card ("End turn" waits only
   if there is one to use), never between two houses. Good Neighbour: a rival's piece counts as beside mine when our two lines share a town.
 - **Tile auction**: points bid are taken off at once and shown in the final table.
@@ -106,7 +106,7 @@ Tests: `rules-test-x.js` (one per rule and per tile, then computer games). Whole
 - Simulation, 22 Dec: random play against Normal with salt, both tile boxes and the Strait map: 0 of 40. Rounds / points for two players: salt 30 / 119, forum 28 / 116 (plain 30 / 118). With all switches off five test games are move for move the same as before.
 - **Partners** (2018): solo cards (`venus`) and team play (`team`, 4 or 6 seats) are two switches; data in `src/cards-x.js`. The list of the 30 team market cards is not public; the printed totals leave one reading (42 sale cards = 30 + 4 + 8,
   60 starting cards = 6 x (8 + 7 - 5)): Censors become Wardens, the two-in-one cards are worth 1, not 2. Readings of the book: an Envoy that copies a Scholar repeats the card played before the Envoy; a Courier may answer a Courier.
-  Not in: the reverse of the card display with other extra costs (printed costs not public).
+  The reverse of the card display (wine) is the switch "Wine display".
 - **Archipelago, Two Seas** (one cart crossing, a double sea lane), **Two Seas east side** (22 cities, for 2 and 3) and **Copper Island** maps.
 - Team turns wait in `G.tt.q` (who does what next), `G.act` is the seat that acts now, `G.cur` stays with the seat whose turn it is.
 
@@ -120,7 +120,7 @@ Networks, letters and regions were read line by line from the publisher's flat b
 - **Volcano:** guessed, not in the book: of the 9 neutral tiles 3 pay 5 coins, 3 pay 4 coins, 3 pay coins and a brick; an ash marker still pays 3 coins on its coin side.
 - **Open Sea** (`src/opensea.js`): 10 seas, 12 borders, 12 prize spaces and the board's own extra costs were read from the publisher's board picture. The small side exists only as a small picture: its 23 cities and regions are read,
   the letters of the regions are **our reading** (they add up to 8 B, 10 C, 5 D). Ships move before carts take prizes; the prize with 3 extra steps comes before all others. A region whose only city makes salt has a brick marker (not in the book).
-  Nemo does not play here: no book says how. The extra costs of this board may be the ones on the reverse of the card display in the Partners box; nobody has published that side.
+  Nemo does not play here: no book says how. The extra costs of this board may be the ones on the reverse of the card display in the Partners box; the side read since (wine) differs from ours in slots 1, 6 and 7, open.
 
 ### Nemo, the lone rival (src/lone.js)
 Read from both rule books: his cards with their patrons, every answer, the levels, the order he builds in, the variants. Market deck I of the solo game is card for card our deck I.

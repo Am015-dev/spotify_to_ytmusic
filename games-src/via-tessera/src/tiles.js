@@ -4,7 +4,7 @@
 var VTD = root.VTD;
 VTD.GOOD_NAME.salt = 'salt'; VTD.PRICE.salt = 7;   // salt has no price of its own: it may become cloth at any time, so it is worth 7 at the end
 VTD.CITY_COIN.salt = 5;
-VTD.SALT_SWAP = { A: 'tool', B: 'wine', C: 'cloth', D: 'brick' };   // salt cities in a game without salt
+VTD.SALT_SWAP = { A: 'food', B: 'tool', C: 'wine', D: 'brick' };   // the token of each letter that the salt token stands for: in play without salt, out with it
 VTD.FORUM_NEED = [4, 6, 8, 10];   // cards a Herald takes back for place 1, 2, 3, 4
 var T = {}, add = function (id, blue, role, n, k, what, box) { T[id] = { id: id, blue: !!blue, role: role, n: n, k: k, what: what, box: box || 1 }; };
 add('store', 1, '', 'Storekeeper', '+4 spaces', '4 more storehouse spaces, and 1 brick now');

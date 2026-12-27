@@ -1,0 +1,273 @@
+{
+ "box": "x1",
+ "source": "photo",
+ "cards": "none printed in this box",
+ "maps": {
+  "rivers": {
+   "cities": {
+    "basilara": {
+     "letter": null,
+     "region": null,
+     "land": "brisara fortvii fortx salodara turikana vesontara",
+     "sea": "brisara konstara"
+    },
+    "kolonara": {
+     "letter": null,
+     "region": null,
+     "land": "bonnara forti novesia trajecta",
+     "sea": "bonnara novesia"
+    },
+    "forti": {
+     "letter": null,
+     "region": null,
+     "land": "alisona fortii kolonara",
+     "sea": ""
+    },
+    "fortii": {
+     "letter": null,
+     "region": null,
+     "land": "bonnara forti konflura mogontara nidara",
+     "sea": ""
+    },
+    "fortiii": {
+     "letter": null,
+     "region": null,
+     "land": "kondara konflura mogontara noviomara trevera",
+     "sea": ""
+    },
+    "fortiv": {
+     "letter": null,
+     "region": null,
+     "land": "divodura ikoriga trajecta trevera",
+     "sea": ""
+    },
+    "fortv": {
+     "letter": null,
+     "region": null,
+     "land": "argentora flaviara grinara noviomara segodara",
+     "sea": ""
+    },
+    "fortvi": {
+     "letter": null,
+     "region": null,
+     "land": "brigantara flaviara grinara kambodora konstara vindela",
+     "sea": ""
+    },
+    "fortvii": {
+     "letter": null,
+     "region": null,
+     "land": "argentora basilara brisara flaviara konstara",
+     "sea": ""
+    },
+    "fortviii": {
+     "letter": null,
+     "region": null,
+     "land": "brigantara fortix kambodora partana",
+     "sea": ""
+    },
+    "fortix": {
+     "letter": null,
+     "region": null,
+     "land": "brigantara fortviii konstara turikana",
+     "sea": ""
+    },
+    "fortx": {
+     "letter": null,
+     "region": null,
+     "land": "argentora basilara brisara kondara tullora vesontara",
+     "sea": ""
+    },
+    "alisona": {
+     "letter": "A",
+     "region": "bruktera",
+     "land": "forti novesia trajana",
+     "sea": "trajana"
+    },
+    "trajana": {
+     "letter": "A",
+     "region": "bruktera",
+     "land": "alisona novesia noviora",
+     "sea": "alisona novesia noviora"
+    },
+    "novesia": {
+     "letter": "A",
+     "region": "ubiora",
+     "land": "alisona kolonara trajana villara",
+     "sea": "kolonara trajana"
+    },
+    "bonnara": {
+     "letter": "A",
+     "region": "ubiora",
+     "land": "fortii ikoriga kolonara konflura",
+     "sea": "kolonara konflura"
+    },
+    "noviora": {
+     "letter": "A",
+     "region": "batavona",
+     "land": "trajana villara",
+     "sea": "trajana villara"
+    },
+    "villara": {
+     "letter": "A",
+     "region": "batavona",
+     "land": "novesia noviora trajecta",
+     "sea": "noviora trajecta"
+    },
+    "trajecta": {
+     "letter": "A",
+     "region": "batavona",
+     "land": "fortiv ikoriga kolonara villara",
+     "sea": "villara"
+    },
+    "nidara": {
+     "letter": "B",
+     "region": "frankara",
+     "land": "fortii mogontara segodara",
+     "sea": "mogontara"
+    },
+    "mogontara": {
+     "letter": "B",
+     "region": "frankara",
+     "land": "fortii fortiii nidara noviomara segodara",
+     "sea": "konflura nidara noviomara"
+    },
+    "konflura": {
+     "letter": "B",
+     "region": "frankara",
+     "land": "bonnara fortii fortiii ikoriga",
+     "sea": "bonnara mogontara trevera"
+    },
+    "ikoriga": {
+     "letter": "B",
+     "region": "belgara",
+     "land": "bonnara fortiv konflura trajecta trevera",
+     "sea": ""
+    },
+    "trevera": {
+     "letter": "B",
+     "region": "belgara",
+     "land": "divodura fortiii fortiv ikoriga kondara",
+     "sea": "divodura kondara konflura"
+    },
+    "divodura": {
+     "letter": "B",
+     "region": "belgara",
+     "land": "fortiv kondara trevera tullora",
+     "sea": "trevera tullora"
+    },
+    "segodara": {
+     "letter": "B",
+     "region": "nemetra",
+     "land": "fortv grinara mogontara nidara noviomara",
+     "sea": "grinara noviomara"
+    },
+    "noviomara": {
+     "letter": "B",
+     "region": "nemetra",
+     "land": "argentora fortiii fortv kondara mogontara segodara",
+     "sea": "argentora mogontara segodara"
+    },
+    "grinara": {
+     "letter": "C",
+     "region": "dekumara",
+     "land": "birikana fortv fortvi segodara vindela",
+     "sea": "flaviara segodara"
+    },
+    "flaviara": {
+     "letter": "C",
+     "region": "dekumara",
+     "land": "fortv fortvi fortvii",
+     "sea": "grinara"
+    },
+    "konstara": {
+     "letter": "C",
+     "region": "dekumara",
+     "land": "fortix fortvi fortvii turikana",
+     "sea": "basilara brigantara"
+    },
+    "argentora": {
+     "letter": "C",
+     "region": "alamana",
+     "land": "brisara fortv fortvii fortx kondara noviomara",
+     "sea": "brisara noviomara"
+    },
+    "brisara": {
+     "letter": "C",
+     "region": "alamana",
+     "land": "argentora basilara fortvii fortx",
+     "sea": "argentora basilara"
+    },
+    "birikana": {
+     "letter": "C",
+     "region": "raetara",
+     "land": "grinara vindela",
+     "sea": ""
+    },
+    "vindela": {
+     "letter": "C",
+     "region": "raetara",
+     "land": "birikana fortvi grinara kambodora partana",
+     "sea": ""
+    },
+    "kondara": {
+     "letter": "C",
+     "region": "gallona",
+     "land": "argentora divodura fortiii fortx noviomara trevera tullora",
+     "sea": "trevera"
+    },
+    "tullora": {
+     "letter": "C",
+     "region": "gallona",
+     "land": "divodura fortx kondara",
+     "sea": "divodura"
+    },
+    "vesontara": {
+     "letter": "C",
+     "region": "gallona",
+     "land": "basilara fortx salodara",
+     "sea": ""
+    },
+    "turikana": {
+     "letter": "D",
+     "region": "helvera",
+     "land": "basilara fortix konstara salodara",
+     "sea": ""
+    },
+    "salodara": {
+     "letter": "D",
+     "region": "helvera",
+     "land": "basilara turikana vesontara",
+     "sea": ""
+    },
+    "partana": {
+     "letter": "D",
+     "region": "alpora",
+     "land": "fortviii kambodora vindela",
+     "sea": ""
+    },
+    "kambodora": {
+     "letter": "D",
+     "region": "alpora",
+     "land": "fortvi fortviii partana vindela",
+     "sea": ""
+    },
+    "brigantara": {
+     "letter": "D",
+     "region": "alpora",
+     "land": "fortix fortvi fortviii",
+     "sea": "konstara"
+    }
+   },
+   "start": {
+    "L": [
+     "basilara",
+     "kolonara"
+    ],
+    "S": [
+     "kolonara",
+     "basilara"
+    ]
+   }
+  }
+ }
+}

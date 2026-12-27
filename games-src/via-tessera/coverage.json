@@ -605,7 +605,7 @@
     },
     {
      "rule": "One token of its letter per city",
-     "change": "1 salt city token joins every letter in play; on older maps it takes the place of 1 token of its letter",
+     "change": "1 salt city token joins every letter in play; on older maps it takes the place of the grain (A), tools (B), wine (C) or brick (D) token",
      "kind": "adds",
      "state": "in",
      "test": "rules-test-x.js: salt tokens: one salt city per letter on every map",
@@ -1067,10 +1067,9 @@
     {
      "what": "Card display with other extra costs",
      "published": 1,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "the printed costs are in no rule book, sheet or review found (publisher pages, rule books in two languages, two reviews, two searches)",
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
      "pic": {
       "kind": "none"
      }

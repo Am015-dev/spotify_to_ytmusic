@@ -1,0 +1,159 @@
+{
+ "box": "x7",
+ "source": "photo",
+ "cards": "none printed in this box",
+ "maps": {
+  "three": {
+   "cities": {
+    "west": {
+     "letter": null,
+     "region": null,
+     "land": "",
+     "sea": ""
+    },
+    "east": {
+     "letter": null,
+     "region": null,
+     "land": "",
+     "sea": ""
+    },
+    "portomara": {
+     "letter": "A",
+     "region": "nordara",
+     "land": "ebusina kubara nigrana",
+     "sea": "andraka kubara solleria"
+    },
+    "nigrana": {
+     "letter": "A",
+     "region": "nordara",
+     "land": "ebusina portomara",
+     "sea": ""
+    },
+    "kubara": {
+     "letter": "A",
+     "region": "ebusara",
+     "land": "ebusina portomara",
+     "sea": "ebusina frumenta portomara"
+    },
+    "ebusina": {
+     "letter": "A",
+     "region": "ebusara",
+     "land": "kubara nigrana portomara",
+     "sea": "andraka frumenta kubara palmara"
+    },
+    "frumenta": {
+     "letter": "A",
+     "region": "ebusara",
+     "land": "",
+     "sea": "ebusina kubara sankara"
+    },
+    "andraka": {
+     "letter": "A",
+     "region": "andrana",
+     "land": "palmara solleria",
+     "sea": "ebusina palmara portomara solleria"
+    },
+    "palmara": {
+     "letter": "A",
+     "region": "andrana",
+     "land": "andraka lukosa rapida selvona",
+     "sea": "andraka ebusina rapida"
+    },
+    "solleria": {
+     "letter": "C",
+     "region": "selvara",
+     "land": "andraka bokkora selvona",
+     "sea": "andraka fornika pollena portomara"
+    },
+    "selvona": {
+     "letter": "C",
+     "region": "selvara",
+     "land": "lukosa palmara pollena solleria",
+     "sea": ""
+    },
+    "bokkora": {
+     "letter": "C",
+     "region": "pollenara",
+     "land": "pollena solleria",
+     "sea": ""
+    },
+    "pollena": {
+     "letter": "C",
+     "region": "pollenara",
+     "land": "artana bokkora selvona",
+     "sea": "jamnona servara solleria"
+    },
+    "artana": {
+     "letter": "C",
+     "region": "pollenara",
+     "land": "lukosa pollena servara",
+     "sea": ""
+    },
+    "lukosa": {
+     "letter": "C",
+     "region": "lukara",
+     "land": "artana fenalia palmara rapida selvona",
+     "sea": ""
+    },
+    "rapida": {
+     "letter": "C",
+     "region": "lukara",
+     "land": "lukosa palmara sankara",
+     "sea": "palmara sankara"
+    },
+    "fenalia": {
+     "letter": "C",
+     "region": "fenara",
+     "land": "lukosa sankara servara",
+     "sea": ""
+    },
+    "servara": {
+     "letter": "C",
+     "region": "fenara",
+     "land": "artana fenalia sankara",
+     "sea": "pollena sankara turrisa"
+    },
+    "sankara": {
+     "letter": "C",
+     "region": "fenara",
+     "land": "fenalia rapida servara",
+     "sea": "frumenta magona rapida servara"
+    },
+    "jamnona": {
+     "letter": "D",
+     "region": "jamnara",
+     "land": "fornika turrisa",
+     "sea": "fornika pollena turrisa"
+    },
+    "fornika": {
+     "letter": "D",
+     "region": "jamnara",
+     "land": "argenta jamnona turrisa",
+     "sea": "jamnona magona solleria"
+    },
+    "turrisa": {
+     "letter": "D",
+     "region": "jamnara",
+     "land": "argenta fornika jamnona",
+     "sea": "jamnona magona servara"
+    },
+    "argenta": {
+     "letter": "D",
+     "region": "magonara",
+     "land": "fornika magona turrisa",
+     "sea": ""
+    },
+    "magona": {
+     "letter": "D",
+     "region": "magonara",
+     "land": "argenta",
+     "sea": "fornika sankara turrisa"
+    }
+   },
+   "start": {
+    "L": [],
+    "S": []
+   }
+  }
+ }
+}

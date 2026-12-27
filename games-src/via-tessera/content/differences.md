@@ -10,10 +10,23 @@
 - dice confirmed equal: crew die, card die (same faces), buy die
 
 ## Partners (x6)
-- card display reverse with other extra costs: still in none of the 4 mods searched
+- card display reverse: found in the Partners mod and built (switch "Wine display")
 
-## Not checked (no difference claimed)
-- base, maps x1-x5, x7, x9, x10: coverage rows already "in"; base card goods costs agree with the rival-box cards for decks I-III
+## Salt, forum, Partners (second pass)
+- salt token takes the place of: ours tools (A), wine (B), cloth (C), brick (D); printed grain, tools, wine, brick: corrected
+- card display, other side (nothing, any, any, wine, cloth, any + wine, wine + cloth): ours missing: built, off by default (one mod)
+
+## Confirmed equal (photo)
+- starting hand, market decks I to V; maps small, large, rivers, strait, coast, coasts, narrow, river, bull, three, isles, seas, copper (letters, regions, roads, sea lanes, start)
+- city tokens, region markers, 27 forum tiles and their places 4/6/8/10, hillside fish market
+- solo deck III: only used with the rival as third player; its 6 cards have the cost and patron of base deck III, which the game deals there
+- boxes x1 to x5 and x7 print no cards
+- market deck I Envoy costs tools in two card scans; one later scan shows grain: tools kept
+
+## Not compared (no picture found in the mods searched)
+- maps misty, quarters, volcano, oursea, narrowsea; coast side of the fish market; the eight tiles of x4; fish markers
+- volcano tiles and markers, ship track, bonus spaces for carts
+- Open Sea extra costs differ from the card display's other side; which is right for that board: ?
 
 ## Ours that a player can start and that is not printed content
 - rival levels "First steps" (40 points), "Strong veteran" (2 houses), "Strong expert" (track 8): printed cards show three levels only (a rule book may add more: ?)

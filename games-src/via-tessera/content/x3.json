@@ -1,0 +1,299 @@
+{
+ "box": "x3",
+ "source": "photo",
+ "cards": "none printed in this box",
+ "maps": {
+  "coasts": {
+   "cities": {
+    "lutera": {
+     "letter": null,
+     "region": null,
+     "land": "alesona avarika juliona kondora remora",
+     "sea": "juliona"
+    },
+    "glevora": {
+     "letter": "A",
+     "region": "albora",
+     "land": "brannora iskana lundara",
+     "sea": "gesora iskana"
+    },
+    "iskana": {
+     "letter": "A",
+     "region": "albora",
+     "land": "glevora",
+     "sea": "bonoria gesora glevora juliona"
+    },
+    "brannora": {
+     "letter": "A",
+     "region": "albina",
+     "land": "glevora lundara",
+     "sea": "bonoria lundara"
+    },
+    "lundara": {
+     "letter": "A",
+     "region": "albina",
+     "land": "bonoria brannora glevora",
+     "sea": "bonoria brannora"
+    },
+    "bonoria": {
+     "letter": "A",
+     "region": "belgona",
+     "land": "juliona lundara remora",
+     "sea": "brannora iskana juliona lundara"
+    },
+    "remora": {
+     "letter": "A",
+     "region": "belgona",
+     "land": "bonoria lutera treverna",
+     "sea": ""
+    },
+    "treverna": {
+     "letter": "A",
+     "region": "belgona",
+     "land": "alesona remora turikora",
+     "sea": ""
+    },
+    "juliona": {
+     "letter": "C",
+     "region": "lugdara",
+     "land": "bonoria kondora lutera",
+     "sea": "bonoria gesora iskana lutera"
+    },
+    "alesona": {
+     "letter": "C",
+     "region": "lugdara",
+     "land": "avarika aventia lugduna lutera treverna",
+     "sea": ""
+    },
+    "lugduna": {
+     "letter": "C",
+     "region": "lugdara",
+     "land": "alesona avarika aventia gergora massilora verkella",
+     "sea": ""
+    },
+    "gesora": {
+     "letter": "C",
+     "region": "armora",
+     "land": "kondora",
+     "sea": "flavora glevora iskana juliona namneta"
+    },
+    "kondora": {
+     "letter": "C",
+     "region": "armora",
+     "land": "gesora juliona lutera namneta",
+     "sea": ""
+    },
+    "namneta": {
+     "letter": "C",
+     "region": "armora",
+     "land": "avarika burdiga kondora",
+     "sea": "burdiga flavora gesora"
+    },
+    "avarika": {
+     "letter": "B",
+     "region": "akitana",
+     "land": "alesona burdiga gergora lugduna lutera namneta",
+     "sea": ""
+    },
+    "burdiga": {
+     "letter": "B",
+     "region": "akitana",
+     "land": "avarika gergora namneta tolosina",
+     "sea": "flavora namneta"
+    },
+    "gergora": {
+     "letter": "B",
+     "region": "akitana",
+     "land": "avarika burdiga lugduna narbora tolosina",
+     "sea": ""
+    },
+    "tolosina": {
+     "letter": "B",
+     "region": "narbonara",
+     "land": "burdiga gergora narbora pompora",
+     "sea": ""
+    },
+    "narbora": {
+     "letter": "B",
+     "region": "narbonara",
+     "land": "gergora massilora pompora tolosina",
+     "sea": ""
+    },
+    "massilora": {
+     "letter": "B",
+     "region": "narbonara",
+     "land": "genovara lugduna narbora",
+     "sea": ""
+    },
+    "flavora": {
+     "letter": "B",
+     "region": "hispana",
+     "land": "pompora",
+     "sea": "burdiga gesora namneta"
+    },
+    "pompora": {
+     "letter": "B",
+     "region": "hispana",
+     "land": "flavora narbora tolosina",
+     "sea": ""
+    },
+    "aventia": {
+     "letter": "C",
+     "region": "helvona",
+     "land": "alesona lugduna turikora",
+     "sea": ""
+    },
+    "turikora": {
+     "letter": "C",
+     "region": "helvona",
+     "land": "aventia treverna verkella",
+     "sea": ""
+    },
+    "verkella": {
+     "letter": "C",
+     "region": "italara",
+     "land": "genovara lugduna turikora",
+     "sea": ""
+    },
+    "genovara": {
+     "letter": "C",
+     "region": "italara",
+     "land": "massilora verkella",
+     "sea": ""
+    }
+   },
+   "start": "lutera"
+  },
+  "narrow": {
+   "cities": {
+    "alerona": {
+     "letter": null,
+     "region": null,
+     "land": "mariona montanora opinora presida",
+     "sea": "favonia mariona"
+    },
+    "vikora": {
+     "letter": "A",
+     "region": "kapora",
+     "land": "mantina",
+     "sea": "kanela kastellora mantina mariona"
+    },
+    "mantina": {
+     "letter": "A",
+     "region": "kapora",
+     "land": "kanela mariona vikora",
+     "sea": "mariona vikora"
+    },
+    "kanela": {
+     "letter": "A",
+     "region": "kapora",
+     "land": "kastellora mantina mariona",
+     "sea": "kastellora vikora"
+    },
+    "kastellora": {
+     "letter": "A",
+     "region": "kastara",
+     "land": "kanela palanora talkina",
+     "sea": "kanela saonara vikora"
+    },
+    "palanora": {
+     "letter": "A",
+     "region": "kastara",
+     "land": "alovia kastellora",
+     "sea": ""
+    },
+    "talkina": {
+     "letter": "A",
+     "region": "talkara",
+     "land": "alovia kastellora mariona montanora opinora",
+     "sea": ""
+    },
+    "montanora": {
+     "letter": "A",
+     "region": "talkara",
+     "land": "adiakia alerona saonara talkina vikusa",
+     "sea": ""
+    },
+    "mariona": {
+     "letter": "D",
+     "region": "marianna",
+     "land": "alerona kanela mantina opinora talkina",
+     "sea": "alerona mantina vikora"
+    },
+    "opinora": {
+     "letter": "D",
+     "region": "marianna",
+     "land": "alerona mariona talkina",
+     "sea": ""
+    },
+    "presida": {
+     "letter": "D",
+     "region": "orientia",
+     "land": "alerona favonia vikusa",
+     "sea": ""
+    },
+    "vikusa": {
+     "letter": "D",
+     "region": "orientia",
+     "land": "favonia montanora paukia presida",
+     "sea": ""
+    },
+    "favonia": {
+     "letter": "D",
+     "region": "orientia",
+     "land": "matisora pallia presida vikusa",
+     "sea": "alerona pallia"
+    },
+    "alovia": {
+     "letter": "B",
+     "region": "alovara",
+     "land": "palanora saonara talkina",
+     "sea": ""
+    },
+    "saonara": {
+     "letter": "B",
+     "region": "alovara",
+     "land": "adiakia alovia montanora",
+     "sea": "adiakia kastellora paukia"
+    },
+    "adiakia": {
+     "letter": "B",
+     "region": "alovara",
+     "land": "montanora paukia saonara",
+     "sea": "paukia saonara"
+    },
+    "paukia": {
+     "letter": "B",
+     "region": "paukara",
+     "land": "adiakia matisora vikusa",
+     "sea": "adiakia pallia saonara titiana"
+    },
+    "matisora": {
+     "letter": "B",
+     "region": "paukara",
+     "land": "albianora favonia paukia titiana",
+     "sea": ""
+    },
+    "titiana": {
+     "letter": "B",
+     "region": "paukara",
+     "land": "albianora matisora",
+     "sea": "pallia paukia"
+    },
+    "albianora": {
+     "letter": "B",
+     "region": "pallara",
+     "land": "matisora pallia titiana",
+     "sea": ""
+    },
+    "pallia": {
+     "letter": "B",
+     "region": "pallara",
+     "land": "albianora favonia",
+     "sea": "favonia paukia titiana"
+    }
+   },
+   "start": "alerona"
+  }
+ }
+}

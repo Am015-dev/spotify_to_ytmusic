@@ -1,0 +1,572 @@
+{
+ "box": "x6",
+ "source": "photo",
+ "card_display_other_side": [
+  {},
+  {
+   "any": 1
+  },
+  {
+   "any": 1
+  },
+  {
+   "wine": 1
+  },
+  {
+   "cloth": 1
+  },
+  {
+   "any": 1,
+   "wine": 1
+  },
+  {
+   "wine": 1,
+   "cloth": 1
+  }
+ ],
+ "maps": {
+  "isles": {
+   "cities": {
+    "atenar": {
+     "letter": null,
+     "region": null,
+     "land": "kalkara korinna tebana",
+     "sea": "hermia karista korinna melora"
+    },
+    "nikora": {
+     "letter": "A",
+     "region": "epiria",
+     "land": "metrona termona",
+     "sea": "kefala"
+    },
+    "kefala": {
+     "letter": "A",
+     "region": "epiria",
+     "land": "",
+     "sea": "nikora patrona zakara"
+    },
+    "zakara": {
+     "letter": "A",
+     "region": "epiria",
+     "land": "",
+     "sea": "kefala metona olympa patrona"
+    },
+    "metrona": {
+     "letter": "A",
+     "region": "tessara",
+     "land": "demetra nikora termona",
+     "sea": ""
+    },
+    "demetra": {
+     "letter": "A",
+     "region": "tessara",
+     "land": "delfora metrona oreala",
+     "sea": "oreala"
+    },
+    "termona": {
+     "letter": "A",
+     "region": "lokria",
+     "land": "delfora metrona nikora patrona",
+     "sea": ""
+    },
+    "delfora": {
+     "letter": "A",
+     "region": "lokria",
+     "land": "demetra tebana termona",
+     "sea": "korinna patrona"
+    },
+    "patrona": {
+     "letter": "C",
+     "region": "akaia",
+     "land": "korinna megara olympa termona",
+     "sea": "delfora kefala zakara"
+    },
+    "olympa": {
+     "letter": "C",
+     "region": "akaia",
+     "land": "megara patrona",
+     "sea": "metona zakara"
+    },
+    "megara": {
+     "letter": "C",
+     "region": "akaia",
+     "land": "argona metona olympa patrona spartona",
+     "sea": ""
+    },
+    "tebana": {
+     "letter": "C",
+     "region": "attara",
+     "land": "atenar delfora kalkara korinna",
+     "sea": ""
+    },
+    "korinna": {
+     "letter": "C",
+     "region": "attara",
+     "land": "argona atenar patrona tebana",
+     "sea": "atenar delfora"
+    },
+    "oreala": {
+     "letter": "B",
+     "region": "evora",
+     "land": "demetra kalkara",
+     "sea": "demetra kalkara skyra"
+    },
+    "kalkara": {
+     "letter": "B",
+     "region": "evora",
+     "land": "atenar karista oreala tebana",
+     "sea": "karista oreala"
+    },
+    "karista": {
+     "letter": "B",
+     "region": "evora",
+     "land": "kalkara",
+     "sea": "atenar kalkara melora naxara psyra skyra"
+    },
+    "argona": {
+     "letter": "C",
+     "region": "argora",
+     "land": "hermia korinna megara spartona",
+     "sea": "hermia"
+    },
+    "hermia": {
+     "letter": "C",
+     "region": "argora",
+     "land": "argona",
+     "sea": "argona atenar kytera melora"
+    },
+    "metona": {
+     "letter": "C",
+     "region": "lakona",
+     "land": "megara spartona",
+     "sea": "kytera olympa zakara"
+    },
+    "spartona": {
+     "letter": "C",
+     "region": "lakona",
+     "land": "argona megara metona",
+     "sea": ""
+    },
+    "kytera": {
+     "letter": "C",
+     "region": "lakona",
+     "land": "",
+     "sea": "hermia melora metona"
+    },
+    "skyra": {
+     "letter": "B",
+     "region": "sporada",
+     "land": "",
+     "sea": "karista oreala psyra"
+    },
+    "psyra": {
+     "letter": "B",
+     "region": "sporada",
+     "land": "",
+     "sea": "karista naxara skyra"
+    },
+    "naxara": {
+     "letter": "B",
+     "region": "kyklada",
+     "land": "",
+     "sea": "karista melora psyra terana"
+    },
+    "melora": {
+     "letter": "B",
+     "region": "kyklada",
+     "land": "",
+     "sea": "atenar hermia karista kytera naxara terana"
+    },
+    "terana": {
+     "letter": "B",
+     "region": "kyklada",
+     "land": "",
+     "sea": "melora naxara"
+    }
+   },
+   "start": "atenar"
+  },
+  "seas": {
+   "cities": {
+    "atena": {
+     "letter": null,
+     "region": null,
+     "land": "delfia patraia spartana",
+     "sea": "efesia heraklea spartana tessalia"
+    },
+    "tervena": {
+     "letter": "B",
+     "region": "kampania",
+     "land": "kanusa neapola",
+     "sea": ""
+    },
+    "kanusa": {
+     "letter": "B",
+     "region": "kampania",
+     "land": "brundara neapola tervena",
+     "sea": "brundara skodra"
+    },
+    "neapola": {
+     "letter": "B",
+     "region": "kampania",
+     "land": "heraka kanusa krotona tervena",
+     "sea": "messena messena"
+    },
+    "brundara": {
+     "letter": "B",
+     "region": "kalabra",
+     "land": "apolona heraka kanusa",
+     "sea": "apolona heraka kanusa"
+    },
+    "heraka": {
+     "letter": "B",
+     "region": "kalabra",
+     "land": "brundara krotona neapola",
+     "sea": "brundara krotona"
+    },
+    "krotona": {
+     "letter": "B",
+     "region": "sikelia",
+     "land": "heraka messena neapola",
+     "sea": "ambraka apolona heraka leprona messena"
+    },
+    "messena": {
+     "letter": "B",
+     "region": "sikelia",
+     "land": "krotona sirakusa",
+     "sea": "krotona neapola neapola sirakusa"
+    },
+    "sirakusa": {
+     "letter": "B",
+     "region": "sikelia",
+     "land": "messena",
+     "sea": "leprona messena"
+    },
+    "skodra": {
+     "letter": "A",
+     "region": "dardania",
+     "land": "apolona skupia",
+     "sea": "apolona kanusa"
+    },
+    "skupia": {
+     "letter": "A",
+     "region": "dardania",
+     "land": "filipona skodra tessalia",
+     "sea": ""
+    },
+    "filipona": {
+     "letter": "A",
+     "region": "dardania",
+     "land": "abderis hadriana skupia",
+     "sea": ""
+    },
+    "apolona": {
+     "letter": "A",
+     "region": "epirana",
+     "land": "ambraka brundara skodra tessalia",
+     "sea": "ambraka brundara krotona skodra"
+    },
+    "ambraka": {
+     "letter": "A",
+     "region": "epirana",
+     "land": "apolona larisa patraia",
+     "sea": "apolona krotona patraia"
+    },
+    "tessalia": {
+     "letter": "A",
+     "region": "makedona",
+     "land": "abderis apolona larisa skupia",
+     "sea": "abderis atena pergama"
+    },
+    "larisa": {
+     "letter": "A",
+     "region": "makedona",
+     "land": "ambraka delfia tessalia",
+     "sea": ""
+    },
+    "patraia": {
+     "letter": "D",
+     "region": "akarna",
+     "land": "ambraka atena delfia leprona",
+     "sea": "ambraka delfia leprona"
+    },
+    "delfia": {
+     "letter": "D",
+     "region": "akarna",
+     "land": "atena larisa patraia",
+     "sea": "patraia"
+    },
+    "leprona": {
+     "letter": "D",
+     "region": "lakonia",
+     "land": "patraia spartana",
+     "sea": "heraklea krotona patraia sirakusa spartana"
+    },
+    "spartana": {
+     "letter": "D",
+     "region": "lakonia",
+     "land": "atena leprona",
+     "sea": "atena heraklea leprona"
+    },
+    "heraklea": {
+     "letter": "D",
+     "region": "lakonia",
+     "land": "",
+     "sea": "atena leprona patarra rodona spartana"
+    },
+    "abderis": {
+     "letter": "C",
+     "region": "trakia",
+     "land": "dardana filipona hadriana tessalia",
+     "sea": "dardana tessalia"
+    },
+    "hadriana": {
+     "letter": "C",
+     "region": "trakia",
+     "land": "abderis bizara dardana filipona",
+     "sea": ""
+    },
+    "bizara": {
+     "letter": "C",
+     "region": "trakia",
+     "land": "hadrana hadriana",
+     "sea": "dardana"
+    },
+    "dardana": {
+     "letter": "C",
+     "region": "ionara",
+     "land": "abderis hadrana hadriana pergama",
+     "sea": "abderis bizara pergama"
+    },
+    "pergama": {
+     "letter": "C",
+     "region": "ionara",
+     "land": "dardana efesia hadrana",
+     "sea": "dardana efesia tessalia"
+    },
+    "efesia": {
+     "letter": "C",
+     "region": "ionara",
+     "land": "kolossa pergama",
+     "sea": "atena pergama rodona"
+    },
+    "hadrana": {
+     "letter": "C",
+     "region": "asiana",
+     "land": "bizara dardana kolossa pergama",
+     "sea": ""
+    },
+    "kolossa": {
+     "letter": "C",
+     "region": "asiana",
+     "land": "efesia hadrana patarra",
+     "sea": ""
+    },
+    "rodona": {
+     "letter": "C",
+     "region": "rodia",
+     "land": "",
+     "sea": "efesia heraklea patarra"
+    },
+    "patarra": {
+     "letter": "C",
+     "region": "rodia",
+     "land": "kolossa",
+     "sea": "heraklea rodona"
+    }
+   },
+   "start": "atena"
+  },
+  "copper": {
+   "cities": {
+    "antiora": {
+     "letter": null,
+     "region": null,
+     "land": "alexa apamora kalkidora kyrra laodika",
+     "sea": "alexa karpasa laodika mallora"
+    },
+    "korakesa": {
+     "letter": "D",
+     "region": "pamfila",
+     "land": "anemora germana",
+     "sea": "anemora pafona"
+    },
+    "germana": {
+     "letter": "D",
+     "region": "pamfila",
+     "land": "anemora korakesa seluka tyanora",
+     "sea": ""
+    },
+    "anemora": {
+     "letter": "D",
+     "region": "pamfila",
+     "land": "germana korakesa seluka",
+     "sea": "kerynia korakesa seluka solora"
+    },
+    "tyanora": {
+     "letter": "D",
+     "region": "kilikia",
+     "land": "anazara germaka germana tarsona",
+     "sea": ""
+    },
+    "seluka": {
+     "letter": "D",
+     "region": "kilikia",
+     "land": "anemora germana tarsona",
+     "sea": "anemora karpasa mallora tarsona"
+    },
+    "tarsona": {
+     "letter": "B",
+     "region": "tarsia",
+     "land": "anazara mallora seluka tyanora",
+     "sea": "mallora seluka"
+    },
+    "mallora": {
+     "letter": "B",
+     "region": "tarsia",
+     "land": "anazara tarsona",
+     "sea": "alexa antiora seluka tarsona"
+    },
+    "anazara": {
+     "letter": "B",
+     "region": "tarsia",
+     "land": "alexa germaka kyrra mallora tarsona tyanora",
+     "sea": ""
+    },
+    "germaka": {
+     "letter": "B",
+     "region": "komagena",
+     "land": "anazara kyrra samosa tyanora zeugara",
+     "sea": ""
+    },
+    "samosa": {
+     "letter": "B",
+     "region": "komagena",
+     "land": "germaka hierona zeugara",
+     "sea": ""
+    },
+    "zeugara": {
+     "letter": "B",
+     "region": "komagena",
+     "land": "germaka hierona samosa",
+     "sea": ""
+    },
+    "kyrra": {
+     "letter": "B",
+     "region": "kyrresta",
+     "land": "alexa anazara antiora germaka hierona",
+     "sea": ""
+    },
+    "alexa": {
+     "letter": "B",
+     "region": "kyrresta",
+     "land": "anazara antiora kyrra",
+     "sea": "antiora mallora"
+    },
+    "hierona": {
+     "letter": "C",
+     "region": "kalkidia",
+     "land": "kalkidora kyrra resafa samosa zeugara",
+     "sea": ""
+    },
+    "kalkidora": {
+     "letter": "C",
+     "region": "kalkidia",
+     "land": "antiora apamora hierona seriana",
+     "sea": ""
+    },
+    "laodika": {
+     "letter": "C",
+     "region": "orontia",
+     "land": "antiora apamora",
+     "sea": "antiora aradona salamina tripola"
+    },
+    "apamora": {
+     "letter": "C",
+     "region": "orontia",
+     "land": "antiora aradona hemesa kalkidora laodika seriana",
+     "sea": ""
+    },
+    "aradona": {
+     "letter": "C",
+     "region": "fenikia",
+     "land": "apamora tripola",
+     "sea": "laodika tripola"
+    },
+    "tripola": {
+     "letter": "C",
+     "region": "fenikia",
+     "land": "aradona hemesa",
+     "sea": "aradona kitia laodika"
+    },
+    "hemesa": {
+     "letter": "C",
+     "region": "fenikia",
+     "land": "apamora palmira seriana tripola",
+     "sea": ""
+    },
+    "seriana": {
+     "letter": "C",
+     "region": "palmyria",
+     "land": "apamora hemesa kalkidora palmira resafa",
+     "sea": ""
+    },
+    "resafa": {
+     "letter": "C",
+     "region": "palmyria",
+     "land": "hierona palmira seriana",
+     "sea": ""
+    },
+    "palmira": {
+     "letter": "C",
+     "region": "palmyria",
+     "land": "hemesa resafa seriana",
+     "sea": ""
+    },
+    "solora": {
+     "letter": "A",
+     "region": "pafia",
+     "land": "",
+     "sea": "anemora kerynia pafona"
+    },
+    "pafona": {
+     "letter": "A",
+     "region": "pafia",
+     "land": "",
+     "sea": "amatusa kitia korakesa solora"
+    },
+    "kerynia": {
+     "letter": "A",
+     "region": "keryna",
+     "land": "",
+     "sea": "anemora karpasa solora"
+    },
+    "karpasa": {
+     "letter": "A",
+     "region": "keryna",
+     "land": "",
+     "sea": "antiora kerynia salamina seluka"
+    },
+    "salamina": {
+     "letter": "A",
+     "region": "keryna",
+     "land": "",
+     "sea": "karpasa kitia laodika"
+    },
+    "amatusa": {
+     "letter": "A",
+     "region": "kitiona",
+     "land": "",
+     "sea": "kitia pafona"
+    },
+    "kitia": {
+     "letter": "A",
+     "region": "kitiona",
+     "land": "",
+     "sea": "amatusa pafona salamina tripola"
+    }
+   },
+   "start": "antiora"
+  }
+ }
+}

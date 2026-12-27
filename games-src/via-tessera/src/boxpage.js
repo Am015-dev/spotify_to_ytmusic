@@ -45,6 +45,7 @@ const BXP = (() => {
     x4: () => [{ k: 'fb', l: 'Forum tiles, blue', ids: tiles(2, true) }, { k: 'fg', l: 'Forum tiles, green', ids: tiles(2, false) }],
     x5: () => [maps('river', 'bull')],
     x6: () => [{ k: 'sc', l: 'Scholar, one per player', ids: seq(seats).map(() => 'c:' + D.SCHOLAR) },
+      { k: 'cd', l: 'Card display, the other side', ids: ['cd:wine'] },
       { k: 'two', l: 'Two-in-one market cards', ids: T('c', flat(D.STACKS({ np: seats, venus: true })).filter(id => D.CARDS[id].acts)) },
       { k: 'th', l: 'Team starting cards, six seats', ids: T('c', hands(team(), 6)) },
       { k: 'tm', l: 'Team market cards', ids: T('c', flat(D.STACKS(team()))) }, maps('isles', 'seas', 'copper')],
@@ -84,6 +85,7 @@ const BXP = (() => {
     if (t === 'f') { const f = D.TILES[k]; return { n: f.n, ty: 'Forum tile, ' + (f.blue ? 'blue: stays all game' : 'green: used once'), face: tile(k), x: D.tileText(k, true), y: [['When', tileWhen(f)]] }; }
     if (t === 'mk') return { n: k === 'coast' ? 'Harbour market' : 'Hillside market', ty: 'Fish market board', face: `<span class="bxst">${D.FMARKET[k].map(s => '<i>' + s.map(x => esc(D.STALLS[x].n)).join(', ') + '</i>').join('')}</span>`, x: k === 'coast' ? 'Ten stalls, one at each step of the way.' : 'Five steps with two stalls each.' };
     if (t === 'st') { const s = D.STALLS[k]; return { n: s.n, ty: 'Market stall, ' + s.f + ' fish', face: `<span class="stall"><span class="fc">${icon('fish').repeat(s.f)}</span><b>${esc(s.n)}</b><span>${esc(s.w)}</span></span>`, x: s.t || s.w }; }
+    if (t === 'cd') { const sur = D.WINE_SURCHARGE.map(x => Object.keys(x).map(g => x[g] + ' ' + (g === 'any' ? 'good of your choice' : D.GOOD_NAME[g])).join(' and ') || 'nothing'); return { n: 'Wine display', ty: 'Card display, the other side', face: gIcon('wine', 'bxg'), x: 'Turned over, the display asks for other extra costs. Choose it under Maps and options.', y: [['Extra cost, slot 1 to 7', sur.join('; ') + '.']] }; }
     if (t === 'v') return { n: 'Veto', ty: 'Card for two players and Nemo', face: chip('Veto', 'masks'), x: 'Once a game each player may make Nemo roll a die again.' };
     if (t === 'die') { const f = L.DICE[k].map(v => FACE[v] || D.GOOD_NAME[v] || v); return { n: DIE[k][0], ty: 'Die with six faces', face: `<span class="bxdie">${f.map(v => '<i>' + v + '</i>').join('')}</span>`, x: DIE[k][1], y: [['Faces', f.join(', ')]], foot: ['Three faces are seen in the published pictures, the other three are our best guess.'] }; }
     if (t === 'vr' || t === 'vn') {
@@ -100,7 +102,7 @@ const BXP = (() => {
     box('x3', 'Two western maps', 'Twin Coasts and Narrow Island.', 2),
     box('x4', 'Eight more forum tiles', 'Mixed into the forum.', 8, { k: ['forum8'] }),
     box('x5', 'River and bull maps', 'Great River and Bull Island.', 2),
-    box('x6', 'Partners', 'The Scholar, team cards, a seventh patron and three maps.', 79, { k: ['venus'], inT: 'teams: choose In teams on the title at 4 or 6 players', p: 'Also a sixth player colour. Missing: the card display with other extra costs (1 card). Its costs are not public.' }),
+    box('x6', 'Partners', 'The Scholar, team cards, a seventh patron and three maps.', 79, { k: ['venus'], inT: 'teams: choose In teams on the title at 4 or 6 players', p: 'Also a sixth player colour. The wine side of the card display is chosen under Maps and options.' }),
     box('x7', 'Fish market', 'Fish instead of region markers.', 4, { k: ['fish'], p: '35 fish markers: the game counts fish as a number. The hillside side of the board is chosen under Maps and options.' }),
     box('x8', 'Nemo, the lone rival', 'Alone, with a partner, or as a third player.', 76, { inL: 'on the title', inT: 'choose it on the title at 1 or 2 players' }),
     box('x9', 'City and volcano maps', 'Seven Quarters and the Volcano.', 23, { p: 'The 25 new region markers and the 6 special and no-building markers have no face here: the game keeps them as numbers on each region (1 coin more, stages of the volcano).' }),
