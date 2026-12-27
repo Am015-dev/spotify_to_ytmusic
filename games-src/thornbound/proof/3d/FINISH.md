@@ -6,4 +6,4 @@
 - **At rest: 0 draws** in bid, Herald, Clash and claim steps (counted for 2 s, 3.5 s after the last change). A change of season moves for about 4 s.
 - **Ways out:** `node scripts/look3d-ways.js thornbound`: all 12 cases pass, among them the phone (3D file never asked for) and a slow machine (goes flat, same game goes on).
 - **Tests:** scenarios flat (phone, pc) and in 3D (pc): the only failures are ones the code before this change has too (menu, tb-boxes, tb-pc-hand, tb-board, tb-rivals, tb-art). In 3D a real click on a dark place does nothing, on a lit place it claims.
-- **Not done:** no real graphics chip or weak laptop tried, no whole game played again. The faults of `proof/newcomer/REPORT.md` were not part of this task.
+- **Not done:** no real graphics chip or weak laptop tried, no whole game played again. `proof/newcomer/REPORT-2.md` arrived while this was being made: its 8 faults are still open.
