@@ -138,7 +138,10 @@ function aiStep() { // the rival's turn, one visible step at a time (caption, fl
 }
 document.addEventListener('pointerdown', function () { if (G && !G.over && !isHuman(swWho(G))) UI.fast = true; }, true);
 // ---------- start / finish
-function newGame(mode, o) { if (mode !== 'tutorial' && T2) t2Clear(); try { ['result-win', 'result-lose'].forEach(function (k) { if (artHas(k)) artImg(k); }); } catch (e) { }
+// the two result pictures are painted ahead, but not while the game is starting (1.5 s on a slow phone): one at a time, a few seconds later.
+// Every cloth texture seeds itself, so the order they are painted in does not change them.
+function warmResults() { ['result-win', 'result-lose'].forEach(function (k, i) { setTimeout(function () { try { if (artHas(k)) artImg(k); } catch (e) { } }, 6000 + i * 3000); }); }
+function newGame(mode, o) { if (mode !== 'tutorial' && T2) t2Clear(); warmResults();
   o = o || {}; endRest(); UI.rvTaps = 0; UI.rvCells = null; UI.seq++; clearTimeout(UI.tm.ai); UI.mode = mode === 'story' || mode === 'tutorial' ? 'vs' : mode; UI.tutorial = mode === 'tutorial'; UI.camp = (mode === 'story' && o.camp) || null; UI.sel = -1; UI.busy = 0; UI.newCells = {}; UI.lastWho = -1; UI.rate = ''; UI.again = ''; UI.news = ''; UI.peek = -1; UI.cap = ''; UI.fast = false; UI.coach = null; if (window.GXCOACH && !o.coach) GXCOACH.running = false; var QS = ((window.CAMPAIGN || {}).story || {}).quick; UI.flavor = mode === 'vs' && !o.camp && !o.coach && QS && QS.intro ? QS.intro[o.lvl || UI.lvl] || '' : ''; UI.lvl = o.lvl || UI.lvl;
   var seed = o.seed != null ? o.seed : (Math.random() * 1e9) | 0; rngUI = swRng(seed + 17); UI.seed = seed;
   var xo = XT.opts(mode, o);
