@@ -39,7 +39,7 @@ const HLP_RULES = [
   { phase: 'last', title: 'Stir!', text: 'On the last day everyone picks Draw or Stop in secret. Then all show.', pic: () => hpics([['ico', 'bag', 'Draw'], ['ico', 'check', 'Stop']]) },
   { phase: 'last', title: 'Final count', text: 'No shop today. Every 5 coins or 2 rubies make 1 point.', pic: () => hpics([['ico', 'coin', '5'], ['ico', 'ruby', '2'], '>', ['ico', 'vp', '1']]) },
   { phase: 'last', title: 'Who wins', text: 'Most points wins. A tie goes to the pot that reached furthest today.', pic: () => hpics([['ico', 'vp'], '>', ['ico', 'check', 'Winner']]) },
-  { phase: 'card', title: 'Fortune cards', text: 'Each day starts with a card. Purple is instant. Blue lasts all day.', pic: () => hpics([['ico', 'ruby', 'Purple: now'], ['ico', 'drop', 'Blue: all day']]) },
+  { phase: 'card', title: 'Fortune cards', text: 'Each day starts with a card. Purple is instant. Blue lasts all day.', pic: () => '<div class="gxh-pics"><figure><i class="fsw purple"></i><figcaption>Purple: now</figcaption></figure><figure><i class="fsw blue"></i><figcaption>Blue: all day</figcaption></figure></div>' },
   { phase: 'card', title: 'Choose a reward', text: 'Read the options and tap one.', pic: () => hpics([['chip', 'B2'], ['ico', 'ruby', '3']]) },
   { phase: 'card', title: 'The rat stone', text: 'From day 2, trailing players start further on. Tap the rat to use less.', pic: () => hpics([['ico', 'rat', 'Head start']]) },
   { phase: 'chip', title: 'Chip powers', text: 'Some chips have a power when they land. Blue and yellow may ask you to choose.', pic: () => hpics([['chip', 'B1'], ['chip', 'Y1']]) },
