@@ -1,0 +1,32 @@
+{
+ "searched": "27 Dec, pages in other languages, fan and online versions (letter J)",
+ "answered": [],
+ "deedDie": {
+  "faces": { "sword": "?", "horn": "?", "helm": "?", "shield": "?" },
+  "resultKinds": {
+   "value": ["losses to the besieger", "fewer losses for the defender", "a hard, all-or-nothing try", "a sacrifice"],
+   "note": "kinds named by two pre-release previews (one French, one English); neither says which sign gives which result",
+   "source": "pre-release previews"
+  }
+ },
+ "deedCard": {
+  "who": "leaders or characters in the stronghold: one, several or all",
+  "dice": "as many as their leadership, 3 at most, added to the defender's combat roll, never re-rolled",
+  "lasts": "to the end of the battle",
+  "disagreement": "one French preview says the figures put on the card are sacrificed; the guides read before say survivors return after the battle",
+  "source": "pre-release previews"
+ },
+ "tokens": {
+  "copies": 2,
+  "empireSideName": "a token of the fellowship: a new resource of the Empire",
+  "flip": "after the Empire uses it, it turns to the Court's side (a seeing-stone token), which the Court can then use",
+  "empireSideEffect": "?",
+  "source": "pre-release previews"
+ },
+ "catapultAlone": {
+  "roll": "one catapult removed; as many combat dice as despair tokens; walls do not count; no battle card; the defender does not roll",
+  "hitsOn": "?",
+  "source": "pre-release previews"
+ },
+ "otherLanguages": "no translated rule book, fan translation, review with play, or online version with this box found; one national edition is announced for the first quarter of 2027"
+}
