@@ -1,11 +1,12 @@
-/* The sea round the card table (?look=3d). It only looks: it reads G and UI and never touches a rule, a tap or a card. The cards, the hand, the jobs and
+/* The sea round the card table. It only looks: it reads G and UI and never touches a rule, a tap or a card. The cards, the hand, the jobs and
    every word stay the flat table of today; this picture lies under them where the wooden table was. What it tells: how deep this dive is (water, light and
    things of the five depths of the map), whose turn it is (the lamp light lies on that place, bubbles rise from that diver), what the crew has found
    (each finished trick: a small find for the crate, each finished job: gold at the lamp's foot). window.SEA3D.info() for tests. */
-window.SEA3D = (function () { 'use strict';
+window.SEA3D = (function () { 'use strict'; if (window.GXL3 && !GXL3.may()) return null;
   var T = THREE, S = SEATH, luck = SEATH.rnd(77), V = T.Vector3, K = { calls: 0, tris: 0 }, dead = false;
   var R, scene, cam, cv, W, H, U, geoKey = '', on = false, last = 0, drawn = 0, dirty = true, wait = 0, gone = 0, zone = 0, deep = 0;
-  var lamp, near, turn, halo, tHalo, uT = { value: 0 }, uC = { value: 0 }, swim = [], finds = [], bub, bubN = 0, rings = [], tune = [], pings = 0, C0 = new V(), dist = 10, lastBub = 0, still, tex = {}, slotAt = [], posL, posC;
+  var lamp, near, turn, halo, tHalo, uT = { value: 0 }, uC = { value: 0 }, swim = [], finds = [], bub, bubN = 0, rings = [], tune = [], pings = 0, C0 = new V(), dist = 10, lastBub = 0, still, tex = {}, slotAt = [], posL, posC, touched = performance.now(), pace = 1;   // pace: the idle life of the water, 1 after a touch, 0 (nothing is drawn) once nobody has touched for 20 seconds
+  ['pointerdown', 'keydown'].forEach(function (k) { addEventListener(k, function () { touched = performance.now(); }, true); });
   var PIT = .87, FOV = 36, uM = { value: new T.Vector4(0, 0, 4, 3) }, uD = { value: new T.Color() }, uK = { value: 0 }, uH = { value: 0 };   // uH: the ground under the hand is dark up to here, so the cards stand out; uM: middle and half size of the lit slab, uD: the dark water, uK: how dark it gets away from the lamp
   var calm = function () { try { return matchMedia('(prefers-reduced-motion: reduce)').matches || !ANIM; } catch (e) { return false; } };
   // per depth: water far away, light of the water, light from above, sand, stone, how strong the shafts are
@@ -22,12 +23,12 @@ window.SEA3D = (function () { 'use strict';
   }
   function mat(o) { var m = new T.MeshLambertMaterial(Object.assign({ vertexColors: true, side: T.DoubleSide, flatShading: true }, o)); m.onBeforeCompile = function (s) { s.uniforms.uT = uT; s.uniforms.uC = uC; s.uniforms.uM = uM; s.uniforms.uD = uD; s.uniforms.uK = uK; s.uniforms.uH = uH;
       s.vertexShader = 'attribute float sw;uniform float uT;varying vec3 vWp;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvec4 w0=modelMatrix*vec4(transformed,1.);transformed.x+=sw*(sin(uT*.7+w0.x*.6+w0.y*.8)*.34);transformed.z+=sw*cos(uT*.55+w0.x)*.16;vWp=(modelMatrix*vec4(transformed,1.)).xyz;');
-      s.fragmentShader = 'uniform float uT,uC,uK,uH;uniform vec4 uM;uniform vec3 uD;varying vec3 vWp;\n' + s.fragmentShader.replace('#include <opaque_fragment>', 'vec2 q=vWp.xz*1.15+vec2(vWp.y*.5);float a1=sin(q.x*2.1+uT*.5+1.7*sin(q.y*1.3+uT*.31)),a2=sin(q.y*2.4-uT*.43+1.6*sin(q.x*1.6-uT*.27));float ca=pow(1.-abs(a1+a2)*.5,6.);outgoingLight+=diffuseColor.rgb*vec3(.75,1.,.95)*ca*uC*4.;float far1=length(max(abs(vWp.xz-uM.xy)-uM.zw,0.));outgoingLight=mix(outgoingLight,uD,uK*(1.-exp(-far1*far1*.16)));outgoingLight=mix(outgoingLight,uD*.55,.72*smoothstep(uH,uH*.62,gl_FragCoord.y));\n#include <opaque_fragment>'); }; tune.push(m); return m; }
+      s.fragmentShader = 'uniform float uT,uC,uK,uH;uniform vec4 uM;uniform vec3 uD;varying vec3 vWp;\n' + s.fragmentShader.replace('#include <opaque_fragment>', 'vec2 q=vWp.xz*1.15+vec2(vWp.y*.5);float a1=sin(q.x*2.1+uT*.5+1.7*sin(q.y*1.3+uT*.31)),a2=sin(q.y*2.4-uT*.43+1.6*sin(q.x*1.6-uT*.27));float ca=pow(1.-abs(a1+a2)*.5,6.);outgoingLight+=diffuseColor.rgb*vec3(.75,1.,.95)*ca*uC*4.;float far1=length(max(abs(vWp.xz-uM.xy)-uM.zw,0.));outgoingLight=mix(outgoingLight,uD,uK*(1.-exp(-far1*far1*.16)));outgoingLight=mix(outgoingLight,uD*.55,.72*smoothstep(uH*1.02,uH*.84,gl_FragCoord.y));\n#include <opaque_fragment>'); }; tune.push(m); return m; }
   function paint(w, h, f) { var c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; }
   function boot3() {
     cv = document.createElement('canvas'); cv.id = 'sea3'; cv.setAttribute('aria-hidden', 'true'); var bd = document.querySelector('#bd'), tb = document.querySelector('#tbl'); bd.insertBefore(cv, tb.nextSibling);
     R = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'low-power' }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.12;
-    var mine = cv; cv.addEventListener('webglcontextlost', function (e) { if (mine !== cv) return; e.preventDefault(); dead = true; close(true); });   // our own release on leaving comes here too: that one does not count
+    var mine = cv; cv.addEventListener('webglcontextlost', function (e) { if (mine !== cv) return; e.preventDefault(); if (window.GXL3) GXL3.lost(); dead = true; close(true); });   // our own release on leaving comes here too: that one does not count
     tex.dot = paint(64, 64, function (x, w) { var g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,255,255,.42)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); });
     tex.ring = paint(128, 128, function (x) { x.strokeStyle = '#fff'; x.lineWidth = 7; x.beginPath(); x.arc(64, 64, 54, 0, 7); x.stroke(); });
     tex.bub = paint(48, 48, function (x) { x.strokeStyle = 'rgba(232,251,246,.95)'; x.lineWidth = 3; x.beginPath(); x.arc(24, 24, 18, 0, 7); x.stroke(); x.fillStyle = 'rgba(255,255,255,.85)'; x.beginPath(); x.arc(17, 17, 4, 0, 7); x.fill(); });
@@ -98,7 +99,7 @@ window.SEA3D = (function () { 'use strict';
     if (!big) [[W * .31, H * .1, .5], [W * .69, H * .1, .5], [16, H * .84, .42], [W - 14, H * .8, .45]].forEach(function (a, i) { var p = ground(a[0], a[1], -.6); plant(KIND[i * 2 % KIND.length], p.x, p.z, a[2] * (KIND[i * 2 % KIND.length][0] === 'kelp' ? .5 : 1)); });
     while (nk < want && tries++ < 900) { var kd = KIND[nk % KIND.length], left = r() < .5 ? -1 : 1, bx = tries % 3 ? left * (side + r() * r() * (big ? 6 : 3)) : (r() - .5) * 2 * (hw + 3), bz = tries % 3 ? zt - 1 + r() * (zb - zt + (big ? 3 : 1)) : zt - .9 - r() * r() * 7, s = .75 + r() * .75; if (hides(bx, bz, (big ? .6 : .32) * s, { kelp: 3.6, column: 2.4, crag: 2.6, coral: 1.5, pipes: 1.3, glow: 1.4 }[kd[0]] * s || .8 * s) || !free(bx, bz, .55 * s)) continue; nk++;
       if (bz > zb - .6) s *= .6; plant(kd, bx, bz, s); }
-    L = L.concat(S.pebbles(z.stone, r, big ? 70 : 44, function (r) { var x = (r() - .5) * 2 * (hw + (big ? 5 : 1.6)), zz = zt - 2 + r() * (zb - zt + 4); if (Math.abs(x) < hw + .12 && zz > zt - .15 && zz < zb + .15) return null; return [x, floorY(x, zz), zz]; }));
+    L = L.concat(S.pebbles(z.stone, r, big ? 70 : 44, function (r) { var x = (r() - .5) * 2 * (hw + (big ? 5 : 1.6)), zz = zt - 2 + r() * (zb - zt + 4); if (Math.abs(x) < hw + .12 && zz > zt - .15 && zz < zb + .15 || hides(x, zz, .22, .3)) return null; return [x, floorY(x, zz), zz]; }));
     // a few of them have grown on the rim of the slab itself
     add(S.join(L), mat(), true); if (G2.length) add(S.join(G2), new T.MeshBasicMaterial({ vertexColors: true, color: '#a8c4cc' }));
 
@@ -145,28 +146,31 @@ window.SEA3D = (function () { 'use strict';
     try {
       if (!on) boot3(); var bd = cv.parentNode, t = document.querySelector('#table'), M = geo.mat, key = [bd.clientWidth, bd.clientHeight, t.offsetLeft, t.offsetTop, M.x, M.y, M.w, M.h, geo.cw, G.np, depthOf(), ratio()].map(function (v) { return Math.round(v * 100); }).join();
       if (key !== geoKey) { if (geoKey && now < wait) return; geoKey = key; wait = now + 160; build(geo); dirty = true; }
-      var dt = Math.min(.08, gap / 1000); last = now; var hz1 = document.querySelector('#handz'); uH.value = (H - hz1.offsetTop) * R.getPixelRatio(); news(); live(now, dt);
-      if (still && !dirty && !finds.some(function (f) { return f.t < 1.2; })) return; dirty = false;
-      R.render(scene, cam); K.calls = R.info.render.calls; K.tris = R.info.render.triangles; K.frames = (K.frames || 0) + 1;
+      var dt = Math.min(.25, gap / 1000); last = now; var hz1 = document.querySelector('#handz'); var h1 = (H - hz1.offsetTop) * R.getPixelRatio(); if (h1 !== uH.value) { uH.value = h1; dirty = true; } news(); var alive = live(now, dt);
+      if (!alive && !dirty) return; dirty = false;
+      R.render(scene, cam); K.calls = R.info.render.calls; K.tris = R.info.render.triangles; K.frames = (K.frames || 0) + 1; if (window.GXL3) GXL3.frame();
       if (!drawn) { drawn = 1; document.documentElement.classList.add('sea3'); } flat(false);
     } catch (e) { console.warn('3D sea off:', e); K.err = String(e && e.stack || e); dead = true; close(true); }
   }
   function flat(show) { try { if (PX.L.felt && PX.L.felt.visible !== show) { PX.L.felt.visible = show; pxDirty(); } } catch (e) { } }   // the painted mat of the flat table
-  function live(now, dt) {
-    uT.value = still ? 0 : uT.value + dt; var s = uT.value, i;
+  function live(now, dt) {   // true: something moves, so a picture is needed
+    pace = Math.max(0, Math.min(1, (19500 - now + touched) / 1500));
+    uT.value = still ? 0 : uT.value + dt * pace; var s = uT.value, i;
     if (!still) aim(Math.sin(s * .21) * .014, Math.sin(s * .17 + 1) * .008);   // the slow lift of the water; the slab is the middle, so the cards keep their place on it
     // whose turn: the light lies on that place; a won trick: on the winner
     var act = UI.fz ? (UI.fz.win ? UI.fz.winner : -1) : G.phase === 'play' && G.trick && !UI.now ? G.trick.turn : -1, from = Math.max(0, viewSeat()), p = act >= 0 ? slotAt[(act - from + G.np) % G.np] : null, e = still ? 1 : 1 - Math.exp(-dt * 6), was = turn.intensity;
-    if (p) { turn.position.x += (p.x - turn.position.x) * e; turn.position.z += (p.z + .1 - turn.position.z) * e; } turn.intensity += ((p ? 2.5 : 0) - turn.intensity) * e; tHalo.position.set(turn.position.x, .05, turn.position.z); tHalo.material.opacity = turn.intensity / 2.5 * .34; if (Math.abs(was - turn.intensity) > .01) dirty = true; var ts = act + ':' + (UI.fz ? 1 : 0); if (ts !== K.act) { K.act = ts; dirty = true; }
-    if (still) return; near.intensity = 5 * posL.k * (1 + .05 * Math.sin(s * 5.1) + .04 * Math.sin(s * 7.7)); halo.material.opacity = .4 + .03 * Math.sin(s * 5.1);
-    if (p && now - lastBub > 1500) { lastBub = now; var q = seatSpot(act); if (q && !UI.fz) blow(q, 3, .5); }
+    if (p) { turn.position.x += (p.x - turn.position.x) * e; turn.position.z += (p.z + .1 - turn.position.z) * e; } turn.intensity += ((p ? 2.5 : 0) - turn.intensity) * e; tHalo.position.set(turn.position.x, .05, turn.position.z); tHalo.material.opacity = turn.intensity / 2.5 * .34; if (Math.abs(was - turn.intensity) > .01 || p && Math.abs(p.x - turn.position.x) + Math.abs(p.z + .1 - turn.position.z) > .02) dirty = true; var ts = act + ':' + (UI.fz ? 1 : 0); if (ts !== K.act) { K.act = ts; dirty = true; }
+    if (still) return finds.some(function (f) { return f.t < 1.2; }); near.intensity = 5 * posL.k * (1 + .05 * Math.sin(s * 5.1) + .04 * Math.sin(s * 7.7)); halo.material.opacity = .4 + .03 * Math.sin(s * 5.1);
+    if (p && pace && now - lastBub > 1500) { lastBub = now; var q = seatSpot(act); if (q && !UI.fz) blow(q, 3, .5); }
     swim.forEach(function (a) { var o = a.o; if (a.k === 'shaft') o.material.opacity = o.userData.o * (.72 + .28 * Math.sin(s * .5 + o.userData.p)); else if (a.k === 'snow') { o.position.set(Math.sin(s * .13) * .4, Math.sin(s * .09) * .3, Math.cos(s * .11) * .3); } else if (a.k === 'fish') { var w = a.x * 2, u = (((a.p + s * a.v) % w) + w) % w - a.x; o.position.set(u, a.y + Math.sin(s * .8 + a.p) * .14, a.z); o.rotation.y = (a.v > 0 ? 0 : Math.PI) + Math.sin(s * 5 + a.p) * .16; } else if (a.k === 'jelly') { var b = Math.sin(s * 1.3 + a.p); o.position.set(a.x + Math.sin(s * .2 + a.p) * .3, a.y + Math.sin(s * .33 + a.p) * .35, a.z); o.scale.set(1 + b * .09, 1 - b * .08, 1 + b * .09); } });
     finds.forEach(function (f) { if (f.t >= 1.2) return; f.t += dt; var u; var bigS = f.job ? 1.7 : 2.1; if (!f.go) { u = Math.min(1, f.t / .55); f.o.scale.setScalar(bigS * (.4 + .6 * u)); f.o.position.set(f.a.x, f.a.y + Math.sin(u * Math.PI * .5) * .1 - (1 - u) * .4, f.a.z); f.o.rotation.y = u * 1.2; if (f.t > 1.1) f.t = 1.1; } else { u = Math.min(1, f.t / .7); var w = u * u * (3 - 2 * u); f.o.position.lerpVectors(f.a, f.h, w); f.o.scale.setScalar(bigS + (1 - bigS) * w); f.o.position.y += Math.sin(w * Math.PI) * .9; f.o.rotation.y = 1.2 * (1 - w); if (u >= 1) f.t = 9; } });
     var B = bub.geometry.attributes.position; for (i = 0; i < bub.b.length; i++) { var b = bub.b[i]; b.t += dt; if (b.t > 0 && b.t < 2.4) B.setXYZ(i, b.x + Math.sin(b.t * 4 + i) * .07, b.y + b.t * b.v * 1.3, b.z); else B.setY(i, -99); } B.needsUpdate = true;
     rings = rings.filter(function (g) { g.t += dt; var u = g.t / 1.1; if (u >= 1) { scene.remove(g.o); g.o.geometry.dispose(); g.o.material.dispose(); return false; } g.o.scale.setScalar(.4 + u * 3); g.o.material.opacity = .8 * (1 - u); return true; });
+    return pace > 0 || rings.length > 0 || bub.b.some(function (b) { return b.t < 2.4; }) || finds.some(function (f) { return f.go ? f.t < 1.2 : f.t < 1.1; });
   }
   /* the table is left (or the picture is lost): everything goes back, today's table is there */
   function close(lost) { document.documentElement.classList.remove('sea3'); flat(true); wipe(); Object.keys(tex).forEach(function (k) { tex[k].dispose(); }); tex = {}; if (R) { R.dispose(); if (!lost) R.forceContextLoss(); } if (cv) cv.remove(); R = cv = null; on = false; geoKey = ''; drawn = 0; dirty = true; gone = 0; }
   requestAnimationFrame(tick);
+  if (window.GXL3) GXL3.run(function () { dead = true; close(); }, function () { return !!(UI.busy || UI.fz || rings.length); });
   return { finds: function () { return finds.map(function (f) { return [f.job, f.i, f.go, +f.t.toFixed(2)].concat(f.o.position.toArray().map(function (v) { return +v.toFixed(2); })); }); }, info: function () { return Object.assign({ on: on, finds: finds.length, gold: finds.filter(function (f) { return f.job; }).length, ratio: R && R.getPixelRatio(), mem: R && R.info.memory }, K); }, lose: function () { R && R.forceContextLoss(); } };
 })();
