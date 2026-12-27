@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "gloamwar",
+  "title": "Cards and warlords as printed",
+  "items": [
+   "All 34 pieces of the governors box and all 62 of the peoples box are in",
+   "More than 20 cards and warlords corrected",
+   "Towers and catapults wait until every printed piece is found"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "wickdeep",
   "title": "The printed road maps",
   "items": [
