@@ -192,7 +192,7 @@
     { id: 'rivalss', on: on(4), title: 'Rivals: sponsor cards', blocks: [
       ['table', [['Card', 'What it does']].concat(SPONSOR.filter(function (q) { return q[4] === 4; }).map(function (q) { return [q[1], UPG[q[0]].txt]; }))],
       ['line', 'Seven of each. They join the sponsor cards of every season driven with this box.'],
-      ['note', 'The numbers of the rival cards and all rules are the published ones. Half of the rows and most pairs on the trick cards are ours: their list is not public.']] },
+      ['note', 'The numbers on the rival cards, the pairs on the trick cards and all rules are the published ones.']] },
     { id: 'about', title: 'About this version', blocks: [
       ['line', 'All names, drawings and words are ours. So are the three short circuits.'],
       ['line', 'The four full circuits, garage cards, weather, road signs, rival cards and events follow the published numbers.'],

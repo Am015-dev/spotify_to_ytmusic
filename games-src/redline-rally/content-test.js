@@ -18,6 +18,14 @@ circ.forEach(c => {
   T(id + ' letters', Object.entries(got).sort(), Object.entries(c.letters).sort());
 });
 X.EVENTS.forEach(e => e.press.forEach(k => { const p = X.TRACKDEFS[e.track].post; T(e.id + ' press corner has a letter', !p || !!p[k], true); }));
+/* board marks (content/boards.json): start line, flood, tunnel, gravel, arrows. The arrows of moor are on no board photo. */
+require('./content/boards.json').cards.forEach(c => {
+  const id = c.key.slice(6), d = X.TRACKDEFS[id], sorted = o => Object.entries(o || {}).sort();
+  T(id + ' start line', X.TK[id].list[0].idx, c.spaces_start_line_to_first_corner);
+  if (c.flooded) T(id + ' flood', d.flood, c.flooded); if (c.tunnel) T(id + ' tunnel', d.tunnel, c.tunnel);
+  if (c.gravel) T(id + ' gravel', [d.gravel.both, d.gravel.out], [c.gravel.both, c.gravel.out]);
+  if (id !== 'moor') T(id + ' arrows', sorted(d.aggr), sorted(c.arrows));
+});
 /* 40 whole races with automated rivals on the five circuits whose letters changed, hint driver in car 0 */
 let races = 0;
 for (let k = 0; k < 40; k++) {

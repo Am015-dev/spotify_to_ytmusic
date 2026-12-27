@@ -1077,17 +1077,17 @@
      "what": "Automated rival cards (three packs, 12 colours, with stars)",
      "published": 36,
      "ours": 36,
-     "state": "ours",
+     "state": "in",
      "source": "BOOK, PHOTO",
-     "note": "numbers 9 to 20 once for every colour, corner numbers and stars as on nine photographed cards; six of the twelve rows are read, how the other six fall together is ours. The list is not public (EXPANSION-RULES.md)"
+     "note": "36 card photos; rows and stars in content/x4.json, the same in the game"
     },
     {
      "what": "Ability cards",
      "published": 36,
      "ours": 36,
-     "state": "ours",
+     "state": "in",
      "source": "BOOK, PHOTO",
-     "note": "all abilities of the book; six pairs seen in photos are in; the shares of the other 30 cards are ours. The list is not public"
+     "note": "18 pairs, two cards of each, from the card sheets (content/x4.json)"
     },
     {
      "what": "Sponsor cards",
@@ -1101,9 +1101,9 @@
      "what": "Rival marker cards",
      "published": 12,
      "ours": 12,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "the names of the two arch-rivals stand in the race info and on their page, instead of a card"
+     "state": "in",
+     "source": "BOOK, PHOTO",
+     "note": "they carry no numbers: the names stand in the race info and on the rival's page"
     }
    ],
    "rules": [
@@ -1177,7 +1177,7 @@
      "ours": 0,
      "state": "not public",
      "source": "LIST",
-     "note": "none found on the publisher's pages, in shops, reviews or two searches"
+     "note": "none found on the publisher's pages, in shops, reviews, two searches, or in the object lists of nine tabletop simulator mods (27 Dec; fan-made circuits only)"
     }
    ],
    "rules": []
