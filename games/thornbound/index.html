@@ -5019,8 +5019,8 @@ SUIT_OF_REGION:['secrets','oaths','relics'],
 WILL:[{r:[1,2,0],a:'R',st:1},{r:[2,0,1],a:'R',st:1},{r:[0,2,1],a:'R',st:1},{r:[0,1,2],a:'R',st:0},{r:[1,0,2],a:'R',st:0},{r:[2,1,0],a:'R',st:0},
  {r:[1,2,0],a:'L',st:0},{r:[2,0,1],a:'L',st:0},{r:[0,2,1],a:'L',st:0},{r:[0,1,2],a:'L',st:1},{r:[1,0,2],a:'L',st:1},{r:[2,1,0],a:'L',st:1}],
 // Root cards: r = the Regions in order, all = 1: all Supporters to the first Region, 0: spread; back = the Region named on the back
-ROOT:[{r:[0,1,2],all:1,back:0},{r:[0,2,1],all:1,back:0},{r:[1,0,2],all:1,back:1},{r:[1,2,0],all:1,back:1},{r:[2,0,1],all:1,back:2},{r:[2,1,0],all:1,back:2},
- {r:[0,1,2],all:0,back:0},{r:[0,2,1],all:0,back:1},{r:[1,0,2],all:0,back:2},{r:[1,2,0],all:0,back:1},{r:[2,0,1],all:0,back:2},{r:[2,1,0],all:0,back:0}],
+ROOT:[{r:[0,1,2],all:1,back:0},{r:[0,2,1],all:1,back:2},{r:[1,0,2],all:1,back:0},{r:[1,2,0],all:1,back:1},{r:[2,0,1],all:1,back:2},{r:[2,1,0],all:1,back:1},
+ {r:[0,1,2],all:0,back:0},{r:[0,2,1],all:0,back:0},{r:[1,0,2],all:0,back:1},{r:[1,2,0],all:0,back:1},{r:[2,0,1],all:0,back:2},{r:[2,1,0],all:0,back:2}],
 LOC:[[1,'Clears your strongest Council and puts 2 tokens there.'],[1,'2 Lore.'],[1,'The Favour. Has it already: 1 more Influence.'],[2,''],[1,'You discard two cards from your hand or Deck top.'],[1,'All its Blooms go back on top of its Deck.']],
 FAVOUR:{nm:'More Thorns',txt:'Start of the Year: the Bramble reveals one more Thorn.'},
 THORNS:[
@@ -13749,7 +13749,7 @@ const PAGES=[
  {id:'about',title:'About this version',blocks:[
   ['line','Every place, Council, faction card and Kingdom Card has the published function and numbers.'],
   ['line','The names, sentences and pictures are our own.'],
-  ['line','Our own reading, where nothing is public: a starting hand of 6 and what the trait icons mean. The Bramble\'s wish and root cards are spread evenly.'],
+  ['line','Our own reading, where nothing is public: a starting hand of 6 and what the trait icons mean.'],
   ['note','Credits for fonts, art and music are in the Menu.']]}];
 GXR.init({key:'thornbound',title:'How to play',pages:PAGES,opens:'[data-a="rules"]',drawer:'rulesd',onClose:()=>pump(),
   colors:{paper:'#fbf4df',ink:'#231a10',soft:'#55412a',line:'#d8c596',head:'#5a1626',headInk:'#fff3c4',go:'#e8c867',goInk:'#231a10',tile:'#eadcb4'}});
@@ -13820,8 +13820,8 @@ const BXP = (() => {
       { k: 'loc', l: 'Locations', ids: T('l', idx(DD.LOCS)) }, { k: 'co', l: 'Councils', ids: T('c', DD.COUNCILS) },
       { k: 'sc', l: 'Solo: its cards', ids: T('s', S.CARDS.map(c => c.id)) }, { k: 'se', l: 'Solo: bid tokens', ids: T('e', S.SEEDS) }, { k: 'th', l: 'Solo: threat cards', ids: T('t', S.THORNS.map(t => t.n)) },
       { k: 'gr', l: 'Solo: difficulty sides', ids: [].concat(...S.GRAFTS.map(g => ['g:' + g.n + 'a', 'g:' + g.n + 'b'])) },
-      { k: 'wi', l: 'Solo: wish cards', note: 'The printed faces are only partly public. Every known fact is kept; the rest is our own even spread.', ids: T('w', idx(S.WILL)) },
-      { k: 'ro', l: 'Solo: plan cards', note: 'The printed faces are only partly public. Every known fact is kept; the rest is our own even spread.', ids: T('r', idx(S.ROOT)) },
+      { k: 'wi', l: 'Solo: wish cards', ids: T('w', idx(S.WILL)) },
+      { k: 'ro', l: 'Solo: plan cards', ids: T('r', idx(S.ROOT)) },
       { k: 'op', l: 'Solo: ready-made opponents', ids: T('p', S.PRESETS.filter(p => p.id !== 'plain').map(p => p.id)) }).flat(),
     x1: () => [{ k: 'crew', l: 'Crew of the Sky Ferry', ids: T('x', idx(X.CREW)) }, { k: 'beast', l: 'Great creatures', ids: T('y', Object.keys(X.BEASTS)) },
       { k: 'skc', l: 'Strange Kingdom Cards', ids: T('k', X.KC.map(k => k.n)) }, { k: 'charm', l: 'Boon tokens (charms)', ids: T('h', X.CHARMS.map(c => c.n)) },
@@ -13921,7 +13921,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'e495ce74e14a933c5cd4a3ef7036018a', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '8975a13a49606c1c2b2b8fadf791b608', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
