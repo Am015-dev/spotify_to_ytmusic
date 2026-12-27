@@ -138,8 +138,8 @@ const PAGES=[
   ['line','The big card beside the door is a rule for everybody.'],
   ['line','A portal behind a door works at once, then you draw another door. A portal in your hand: once on your turn, outside a fight.'],
   ['line','Some portals open a second dungeon beside the first. All open ones count. Where two say different things, the newer one wins.'],
-  w(x('e'),'line','The Red Door lets only you in. The others follow at the start of their own turn. Until then each place has its own rules, with no help and no trade between them.'),
-  w(x('h'),'line','Deeper Cellars adds 20 dungeons and 8 kinds of portal. With both cellars on there are 40 dungeons in one pile.'),
+  w(x('e'),'line','Squeeze Through Crack lets only you in. The others follow at the start of their own turn. Until then each place has its own rules, with no help and no trade between them.'),
+  w(x('h'),'line','Deeper Cellars adds 20 dungeons and 8 more kinds of portal. With both cellars on there are 40 dungeons in one pile.'),
   ['line','Four cards from your hand also open a new dungeon. You may leave an old one behind.']]},
  {id:'stacked',on:x('f'),title:'Stacked Decks',blocks:[
   ['line','Your deck holds a third of its doors, or half when another expansion is on. Which ones changes every game.'],

@@ -5,7 +5,7 @@ const BX=(function(){
   const KIND=[['all','All'],['monster','Monsters'],['curse','Curses'],['who','Races and classes'],['gear','Gear'],['shot','One-shots'],['more','Other cards'],['dun','Dungeons']];
   const kindOf=c=>c.t==='monster'?'monster':c.t==='curse'?'curse':c.t==='race'||c.t==='class'?'who':c.t==='item'?'gear':c.t==='oneshot'||c.t==='level'?'shot':'more';
   const cards=k=>CARDS.filter(c=>k==='base'?!c.x3:c.x3===k&&!c.own),copies=c=>c.cp||1;
-  const duns=k=>k==='base'?[]:DUNS.filter(d=>(d.box||'e')===k&&d.only!=='short');
+  const duns=k=>k==='base'?[]:DUNS.filter(d=>(d.box||'e')===k&&!d.own&&d.only!=='short');
   const again=k=>{const m={};(XCOPY[k]||[]).forEach(q=>{const n=Array.isArray(q)?q[0]:q;m[n]=(m[n]||0)+1});return Object.entries(m)};
   const total=k=>cards(k).reduce((s,c)=>s+copies(c),0)+(XCOPY[k]||[]).length+duns(k).length;
   const BOOK={base:168,a:112,b:112,c:112,d:112,e:36,f:112,g:112,h:36,i:112};   // the number of cards in the published box; the page counts ours against it

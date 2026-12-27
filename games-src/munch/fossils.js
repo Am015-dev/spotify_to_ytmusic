@@ -165,7 +165,7 @@ Object.assign(P1,{
     return ringRun(p,r)},
   // what may be played: the Docent, the Tail Swinger, the hat, the cute steed, the roar, the rps card
   sift(p,out){const cb=G.cb,s=p.i,fs=cb?fighters(cb):[],cute=o=>o!==p&&p.lvl>o.lvl&&has1(o,'cute'),against=fs.some(f=>f.i===s)?false:fs.some(cute),jaw=fs.some(f=>f.i!==s&&has1(f,'jaw'));
-    out=out.filter(m=>{const c=cd(m.card),shot=c.t==='oneshot'||c.t==='special'&&c.sp==='p1'&&m.tgt!=null;
+    out=out.filter(m=>{if(m.card==null)return true;const c=cd(m.card),shot=c.t==='oneshot'||c.t==='special'&&c.sp==='p1'&&m.tgt!=null;
       if(c.sp==='rps'&&m.tgt!==s)return false;
       if((c.t==='curse'||c.t==='level'&&c.sp==='kind'||c.sp==='steal'||c.sp==='poach')&&m.tgt!==s&&P(m.tgt)&&cute(P(m.tgt)))return false;
       if(!cb)return true;

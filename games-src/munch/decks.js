@@ -58,7 +58,7 @@ const api={
       const got=[];for(let k=0,j=G.active;k<n;k++){const t=drawOne('treasure');if(t==null)break;while(P(j).gone||P(j).dead)j=(j+1)%G.pl.length;got.push(`${P(j).nm}: ${cname(t)}`);gain(P(j),t);j=(j+1)%G.pl.length}
       if(got.length)lg(-1,`Treasure dealt face up. ${got.join(', ')}.`);cb.loot=false;endCombat();return}
     case 'diaper':if(tgt==='me'){p.jr=id;lg(s,`${p.nm} plays ${c.n}: the epic powers of a Human.`)}else{(p.rank=p.rank||[]).push({id,to:tgt});lg(s,`${p.nm} plays ${c.n} on ${cname(tgt)}: epic powers at any level.`)}revalidate(p);return;
-    case 'retro':{const t=cd(tgt).t,to=t==='race'?'cls':'race',z=p[to],cap=capOf(to==='cls'?p.sup:p.half);p.hand.splice(p.hand.indexOf(tgt),1);inPlay(tgt);if(z.length>=cap)discard(z.shift());z.push(tgt);(p.rank=p.rank||[]).push({id,to:tgt});lg(s,`${p.nm} plays ${cname(tgt)} as a ${to==='cls'?'class':'race'}.`);revalidate(p);return}}},
+    case 'retro':{const t=cd(tgt).t,to=t==='race'?'cls':'race',z=p[to],cap=capOf(to==='cls'?p.sup:p.half,to==='cls'?'class':'race',p);p.hand.splice(p.hand.indexOf(tgt),1);inPlay(tgt);if(z.length>=cap)discard(z.shift());z.push(tgt);(p.rank=p.rank||[]).push({id,to:tgt});lg(s,`${p.nm} plays ${cname(tgt)} as a ${to==='cls'?'class':'race'}.`);revalidate(p);return}}},
   cont:{
     dig(c,v){const p=P(c.p),j=G.dd.lastIndexOf(v);if(j<0)return;G.dd.splice(j,1);p.hand.push(v);lg(p.i,`${p.nm} takes ${cname(v)} from the discards.`)},
     gene(c,v){const p=P(c.p),j=G.dd.lastIndexOf(v);if(j<0)return;G.dd.splice(j,1);p.hand.push(v);playCard(p,v);if(G.cb)reopen()},
@@ -153,7 +153,7 @@ function checkInvariants(){if(!G)return[];const v=[];const seen={};const note=(i
   G.door.forEach(i=>note(i,'door'));G.tr.forEach(i=>note(i,'tr'));G.dd.forEach(i=>note(i,'dd'));G.td.forEach(i=>note(i,'td'));
   for(const p of G.pl){p.hand.forEach(i=>note(i,'hand'+p.i));p.eq.forEach(e=>{note(e.id,'eq'+p.i);if(e.cheat!=null)note(e.cheat,'cheat'+p.i)});p.race.forEach(i=>note(i,'race'+p.i));p.cls.forEach(i=>note(i,'cls'+p.i));p.curse.forEach(i=>note(i,'curse'+p.i));
     for(const z of ['half','sup','hire','hire2','hcheat','tame','pet','jr'])if(p[z]!=null)note(p[z],z+p.i);moreCheck(p,v,note);
-    if(p.lvl<1||p.lvl>R.WIN)v.push(`${p.nm} level ${p.lvl}`);if(p.race.length>capOf(p.half))v.push(`${p.nm} has too many races`);if(p.cls.length>capOf(p.sup))v.push(`${p.nm} has too many classes`);
+    if(p.lvl<1||p.lvl>R.WIN)v.push(`${p.nm} level ${p.lvl}`);if(p.race.length>capOf(p.half,'race',p))v.push(`${p.nm} has too many races`);if(p.cls.length>capOf(p.sup,'class',p))v.push(`${p.nm} has too many classes`);
     const on=p.eq.filter(e=>e.on&&own(e)&&e.to==null).map(e=>cd(e.id));for(const e of p.eq)if(isB(cd(e.id))&&!p.eq.some(x=>x.id===e.to)&&!(e.to!=null&&(p.tame===e.to||p.hire===e.to)))v.push(`${p.nm}: ${cname(e.id)} is fixed to nothing`);for(const s of SLOTS)if(!(s==='steed'&&saddleMany(p)>1)&&on.filter(c=>c.slot===s&&!c.over2).length>(s==='foot'&&P1.twoFeet(p)?2:1))v.push(`${p.nm} wears two ${s}`);if(on.reduce((a,c)=>a+handsOf(p,c),0)>handCap(p))v.push(`${p.nm} uses more than two hands`);
     if(bigCount(p)>bigCap(p))v.push(`${p.nm} carries too many Big items`);for(const e of p.eq)if(e.on&&!reqOK(p,cd(e.id),e))v.push(`${p.nm} wears ${cd(e.id).n} illegally`)}
   if(G.cb){for(const m of G.cb.mons){note(m.id,'combat');m.enh.forEach(i=>note(i,'enh'))}G.cb.os.forEach(o=>note(o.id,'os'));G.cb.killed.forEach(k=>{note(k.id,'killed');k.enh.forEach(i=>note(i,'kenh'))})}

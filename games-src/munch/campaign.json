@@ -1488,7 +1488,7 @@
     "ex": {
      "e": true
     },
-    "dun": "brass",
+    "dun": "ehovertip",
     "treat": 3
    },
    "twist": null,
@@ -1543,7 +1543,7 @@
    "boss": false,
    "stop": {
     "line": "Everybody on this landing is undead. They would like to sleep.",
-    "new": "You start in the Hall of Bones: every monster is undead and may join a fight.",
+    "new": "You start in the Bones Everywhere Basement: the undead are 5 stronger, and a card makes any monster undead.",
     "after": "Item 900: forgive somebody. Morwen starts with someone easy."
    },
    "opponent": {
@@ -1572,7 +1572,7 @@
      "b": true,
      "e": true
     },
-    "dun": "bones",
+    "dun": "ehbones",
     "treat": 3
    },
    "twist": null,
@@ -1627,7 +1627,7 @@
    "boss": false,
    "stop": {
     "line": "The whole house stands on the stairs. They heard that someone will say sorry.",
-    "new": "You start on the Crowded Stairs: monsters are 3 stronger and pay 1 treasure more.",
+    "new": "You start in the Cavern of Crashers: everybody may add a monster to any fight.",
     "after": "Nobody has ever said sorry here before. They clapped."
    },
    "opponent": {
@@ -1657,7 +1657,7 @@
      "c": true,
      "e": true
     },
-    "dun": "stairs",
+    "dun": "ehcrash",
     "treat": 3
    },
    "twist": null,
@@ -1712,7 +1712,7 @@
    "boss": false,
    "stop": {
     "line": "One door before the last. Pip has nobody to betray and does not know what to do.",
-    "new": "You start in the Spring Wall Room: nobody can help in a fight.",
+    "new": "You start in Grind Or Nothing: only beating monsters brings levels.",
     "after": "Pip lost honestly. It felt like a cold spoon in the trousers."
    },
    "opponent": {
@@ -1741,7 +1741,7 @@
      "d": true,
      "e": true
     },
-    "dun": "spring",
+    "dun": "ehgrind",
     "treat": 3
    },
    "twist": null,
@@ -1830,7 +1830,7 @@
      "d": true,
      "e": true
     },
-    "dun": "beetle",
+    "dun": "ehgluey",
     "treat": 3,
     "sty": "warden"
    },

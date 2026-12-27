@@ -160,7 +160,7 @@ function saddleTick(){const gone=id=>G.td.includes(id)||G.dd.includes(id),pull=i
   for(const k in G.lives||{}){const id=+k,o=P(G.lives[k]);if(!gone(id))continue;delete G.lives[k];if(o.dead||thrown)continue;pull(id);o.hand.push(id);lg(o.i,`${cname(id)} has lives left: back to ${o.nm}'s hand.`)}}
 {const {slips,enter,plays,play,ai,aiMove,run,cats,ringRun,worn2,bigE}=P1,amulet=P1.rolled.amulet;
 // the die the Gamer took, and the roll that must fail
-const set=(r,v,fail)=>{let ok=r.good.includes(v);if(r.what==='run'){const q=G.cb.runs[r.run];q.r=v;if(fail)q.nope=1;q.ok=ok=!fail&&v+q.mod>=R.RUN}G.lastRoll=Object.assign({},G.lastRoll,{v,ok,id:G.lastRoll.id+1})};
+const set=(r,v,fail)=>{let ok=r.good.includes(v);if(r.what==='run'){const q=G.cb.runs[r.run];q.r=v;if(fail)q.nope=1;q.ok=ok=!fail&&P1.ok(v,q.mod)}G.lastRoll=Object.assign({},G.lastRoll,{v,ok,id:G.lastRoll.id+1})};
 Object.assign(P1,{
   slips(){if(!G.q&&!G.ops.length&&!G.then&&!G.winner)saddleTick();slips()},
   worn2:(p,s)=>worn2(p,s)||s==='amulet'&&worn2(p,'camel'),

@@ -212,7 +212,7 @@ const hgHour=()=>G.hour!=null?G.hour:new Date().getHours();
 });
 P1.rolled.run=(run=>r=>{const cb=G.cb,q=cb.runs[r.run],p=P(r.p),m=runMon(q);let v=G.lastRoll&&G.lastRoll.who===r.p&&G.lastRoll.what==='run'?G.lastRoll.v:q.r;
   if(p.eq.some(e=>cd(e.id).k==='xg-p-rollers')){const w=d6();lg(p.i,`Rollerblades: a second roll, ${w}.`);v=Math.max(v,w);q.mod=(mdef(m).runm||0)+(m.enh||[]).reduce((a,id)=>a+(cd(id).runm||0),0)}
-  q.r=v;q.ok=!q.nope&&v+q.mod>=R.RUN;
+  q.r=v;q.ok=!q.nope&&P1.ok(v,q.mod);
   if(p.hgF){p.hgF=0;q.ok=false;lg(p.i,'Still shaken by the delivery: this roll fails.')}
   if(v===1){const g=hgGear(p,'coal');if(g){const s=g.to;if(p.eq.some(e=>e.id===s))loseCard(p,s,'it catches fire');else if(p.hire===s)dropHire(p,'it catches fire');revalidate(p)}}
   run(r,v)})(P1.rolled.run);}
