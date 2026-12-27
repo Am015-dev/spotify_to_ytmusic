@@ -689,7 +689,7 @@ html.bf #tags .tag .tgl{display:none}
 #bf[hidden]{display:none}
 #bfsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #bfl{position:absolute;inset:0}
-#bfl>*{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform}
+#bfl>*{position:absolute;left:0;top:0;pointer-events:auto}
 /* ghost paths */
 .bfp{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
 .bfp.g{stroke:#0a7a3c}.bfp.w{stroke:#24324f}.bfp.r{stroke:#c3142a}
@@ -1883,6 +1883,11 @@ html.bf:not(.bf-wide) #bfdial{bottom:calc(14px + var(--sab,0px))}html.bf:not(.bf
 /* the printed missions: groups per box in the picker, and the word on the name plate of a ship that carries a token */
 .dlg.msn .msbox{margin:18px 0 2px;padding:6px 0 0;border-top:2px solid rgba(255,200,107,.6)}.dlg.msn .mcard small{grid-column:1;font-size:14px;opacity:.85}.dlg.msn .mcard.lock h3{opacity:.8}.dlg.msn .msoff{font-size:15px;opacity:.85;grid-column:1/-1}.dlg.msn .mcard.lock .btn{grid-row:1/span 2}
 #tags .tag .tgm{display:block;font-style:normal;font-weight:700;color:#ffd98a}.dlg.msn .mcard small{margin-left:10px}
+/* a battle with three sides: the second enemy is green, both enemies share the right column */
+#bfhint b.e2,.bfd-r .who .e2,#bfside .e2 h3{color:#8fe6ae}html #bfside section.e2{border-top-color:#35b866}html #bfside.strip section.e2{border-top-color:#35b866}#bfside.three:not(.strip) section.e{bottom:50%}#bfside.three:not(.strip) section.e2{top:50%;bottom:0;background:#0e1d15}#bfside.three h3{font-size:19px}
+#bfside.three.strip h3{display:block;flex:1 0 100%;font-size:14px;line-height:1.15}.tag.s2,html.bf #tags .tag.s2,html.ph #tags .tag.s2{border-top-color:#35b866}#tags .tag.s2{border-bottom-color:#35b866}
+.dlg.msn .mcard .row{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;margin-top:6px}.dlg.msn .mcard .row .btn{flex:1 1 140px;margin:0}.dlg.msn .mcard .row small{display:block}
+#bftop:has(.e2),html.ph #bftop:has(.e2){grid-template-columns:repeat(3,1fr)}#bftop:has(.e2) .mat{gap:3px;padding:0 3px}#bftop:has(.e2) .mat .ico,#bftop:has(.e2) .mat b{display:none}#bftop:has(.e2) .tok{width:16px;height:16px;margin-left:1px}html.ph #bftop:has(.e2) .mat,html.ph #bftop:has(.e2) .mat *{font-size:14px!important}#bftop:has(.e2) em{margin-right:1px}#bftop .mat.e2{border-top-color:#35b866;background:#0e2b1a}#bftop .e2 em{color:#8fe6ae}
 
 
 /* ---- Boxes and cards (gx-boxes.js; the game sets the --bx colours): the boxes left, their cards right; on the phone one after the other ---- */
@@ -3361,6 +3366,8 @@ let MATX=MAT;// the width of the mat: 1829 mm in an epic battle (two mats side b
 const HGAP=80.5,hugeLen=m=>m.s?30+m.s*35:0;function hugeAt(p0,m,u){const L=hugeLen(m),c=sub(p0,mul(fwd(p0.h),HGAP/2)),t=m.d?m.s*Math.PI/12*(m.d<0?1:-1):0,h=p0.h+(L?t*u/L:0);let x=c.x,y=c.y;for(let i=0;i<8;i++){const a=p0.h+(L?t*u/L:0)*(i+.5)/8;x+=Math.cos(a)*u/8;y+=Math.sin(a)*u/8}return {x:x+Math.cos(h)*HGAP/2,y:y+Math.sin(h)*HGAP/2,h}}
 // template centreline geometry (see rules-notes [G1]-[G4]); the research sheet may refine these
 var GEO={straight:40, bankR:[0,80,130,180], turnR:[0,35,62.5,90], bankA:Math.PI/4, turnA:Math.PI/2, small:40, large:80};
+// two separate tables on one mat (a mission with tables:2): SEAM = the strip between them, [from, to] in x. Nothing may stand on it and nothing reaches across
+let SEAM=null;const SEAMW=260,tableOf=p=>SEAM&&p.x>(SEAM[0]+SEAM[1])/2?1:0,sameTable=(a,b)=>!SEAM||tableOf(a)===tableOf(b);
 const V=(x,y)=>({x,y}),add=(a,b)=>V(a.x+b.x,a.y+b.y),sub=(a,b)=>V(a.x-b.x,a.y-b.y),mul=(a,k)=>V(a.x*k,a.y*k),dot=(a,b)=>a.x*b.x+a.y*b.y,len=a=>Math.hypot(a.x,a.y);
 const fwd=h=>V(Math.cos(h),Math.sin(h)),leftOf=h=>V(-Math.sin(h),Math.cos(h));
 const normA=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a};
@@ -3410,14 +3417,15 @@ function inArc(att,pt,arc,Ba){if(arc==='T')return true;if(arc==='W')return inArc
   if(arc==='H')return x>=-1e-6;// the whole front half: front arc plus both side arcs
   return arc==='A'&&(-x)>=h-1e-6&&Math.abs(y)<=h-ins+(-x-h)*t+1e-6}
 // closest distance from attacker base to the part of the defender base inside the arc; returns {d, p (on defender), q (on attacker)} or null
-function arcReach(att,Ba,def,Bd,arc){const PA=corners(att,Ba),pts=perimeter(corners(def,Bd),3).concat([V(def.x,def.y)]);let best=null;
+function arcReach(att,Ba,def,Bd,arc){if(!sameTable(att,def))return null;const PA=corners(att,Ba),pts=perimeter(corners(def,Bd),3).concat([V(def.x,def.y)]);let best=null;
   for(const p of pts){if(!inArc(att,p,arc,Ba))continue;let d=1e9,q=null;for(let i=0;i<4;i++){const a=PA[i],b=PA[(i+1)%4],ab=sub(b,a),t=Math.max(0,Math.min(1,dot(sub(p,a),ab)/dot(ab,ab))),c=add(a,mul(ab,t)),dd=len(sub(p,c));if(dd<d){d=dd;q=c}}
     if(!best||d<best.d)best={d,p,q}}
   // an arc that only catches the defender between two sample points: also test the arc edge rays
   return best}
-function baseDist(a,Ba,b,Bb){const A=corners(a,Ba),Bq=corners(b,Bb);if(polyOverlap(A,Bq))return 0;let d=1e9;for(const p of A)d=Math.min(d,polyPointDist(p,Bq));for(const p of Bq)d=Math.min(d,polyPointDist(p,A));return d}
+function baseDist(a,Ba,b,Bb){if(!sameTable(a,b))return 1e6;const A=corners(a,Ba),Bq=corners(b,Bb);if(polyOverlap(A,Bq))return 0;let d=1e9;for(const p of A)d=Math.min(d,polyPointDist(p,Bq));for(const p of Bq)d=Math.min(d,polyPointDist(p,A));return d}
 const rangeOf=d=>d<=RANGE?1:d<=2*RANGE?2:d<=3*RANGE?3:Math.ceil(d/RANGE);
-function offBoard(p,B){return corners(p,B).some(c=>c.x<0||c.y<0||c.x>MATX||c.y>MAT)}
+const offPt=c=>c.x<0||c.y<0||c.x>MATX||c.y>MAT||!!SEAM&&c.x>SEAM[0]&&c.x<SEAM[1];
+function offBoard(p,B){return corners(p,B).some(offPt)}
 // ---- obstacles: convex-ish rock polygons ----
 const rockName=o=>o.wreck?'wreck':o.deb?'debris cloud':'asteroid',aRock=o=>o.wreck?'the wreck':o.deb?'a debris cloud':'an asteroid';
 function rockPoly(o){if(o.wreck)return wreckPoly(o);const out=[];for(let i=0;i<o.n;i++){const a=o.rot+i/o.n*2*Math.PI;out.push(V(o.x+Math.cos(a)*o.r*o.k[i],o.y+Math.sin(a)*o.r*o.k[i]))}return out}
@@ -3521,8 +3529,14 @@ const HK={};
 // the width of the mat follows the battle; huge ships move after everybody else (the rest of an epic battle is in huge.js)
 // a mission may bring its own table, size [feet along the player edges, feet between them]: the longer side always lies from left to right
 const FEET={3:MAT,4:1219,5:1524,6:2*MAT},bigShips=()=>!!G&&(G.epic||!!(MX()&&MX().huge)),msTurn=()=>{const M=MX();return !!(M&&M.size&&M.size[1]>3)};
-function syncMat(){const M=MX();MATX=G&&G.epic?2*MAT:M&&M.size?FEET[Math.max(...M.size)]:MAT;if(bigShips())for(const s of G.ships)if(s.huge&&!s.aft&&!s.body)showBody(s)}
+function syncMat(){const M=MX();MATX=G&&G.epic?2*MAT:M&&M.tables?2*MAT+SEAMW:M&&M.size?FEET[Math.max(...M.size)]:MAT;SEAM=M&&M.tables?[MAT,MAT+SEAMW]:null;if(bigShips())for(const s of G.ships)if(s.huge&&!s.aft&&!s.body)showBody(s)}
 const hugeLast=l=>bigShips()?l.filter(s=>!s.huge).concat(l.filter(s=>s.huge&&!s.aft)):l;
+// ---- the sides of a battle: two, or three in a mission that asks for it (MSN[k].facs has three entries). G.ord = the order of play of three sides
+const SIDES=()=>G.fac.map((f,k)=>k),iRank=s=>G.ord?G.ord.indexOf(s.side):s.side===G.init?0:1;
+// "the opponent" of a side when a rule needs one player: with three sides the next one in the order of play that still flies
+function rivalOf(k){if(G.fac.length<3)return 1-k;const i=G.ord.indexOf(k),l=[1,2].map(n=>G.ord[(i+n)%3]);return l.find(o=>G.ships.some(s=>s.side===o&&s.alive))??l[0]}
+// the faction of a pilot, and of a ship: a mission with mix:1 puts ships of several factions under one command
+const facP=p=>{const P=PILOTS[p],f=P.fac!=null?P.fac:SHIPS[P.ship].fac;return f!=null?f:P.ship==='lancer'?0:1},facOf=s=>MX()&&MX().mix?facP(s.pilot):G.fac[s.side];
 function on(name,fn){(HK[name]=HK[name]||[]).push(fn)}
 function hkSum(name,...a){let t=0;for(const f of HK[name]||[])t+=f(...a)||0;return t}
 function hkAny(name,...a){for(const f of HK[name]||[])if(f(...a))return true;return false}
@@ -3684,7 +3698,7 @@ upgradesFor=function(pk,ex){const P=PILOTS[pk],T=SHIPS[P.ship],fac=P.fac!=null?P
 const up=(s,id)=>s.ups.some(u=>u.id===id&&!u.gone&&!u.cov)||hkAny('lent',s,id);
 const upT=(s,id)=>up(s,id)&&!(UPGRADES[id].slot==='T'&&crit(s,'wounded'));// talents are ignored by a wounded pilot
 const within=(a,b,r)=>baseDist(a,B(a),b,B(b))<=r*RANGE;
-function friendsOf(s){return alive().filter(o=>o.side===s.side&&o!==s)}
+function friendsOf(s){return alive().filter(o=>o.side===s.side&&o!==s&&sameTable(o,s))}
 const lockOn=(s,o)=>s.tl===o.id||s.tl2===o.id,lockBy=(s,o)=>lockOn(s,o)?s:hkFold('lender',null,s,o);// whose lock s may spend on o: its own, or one a friend lends
 function dropLock(s,o){if(s.tl===o.id){s.tl=s.tl2;s.tl2=null}else if(s.tl2===o.id)s.tl2=null}
 function exPS(s){return (upT(s,'u_oldinst')?2:0)+hkSum('ps',s)}
@@ -4869,7 +4883,7 @@ on('amodDone',(s,d,A,k)=>{if(hasCond(s,'faith')&&A['sp'+s.id]&&cnt(A.dice,'hit')
 on('atkDice',(s,d)=>{const c=hasCond(s,'pinned');return c&&c.by!==d.id?-1:0});
 on('afterAttack',(s,d,A,k)=>{const c=hasCond(s,'pinned');if(c&&c.by===d.id)dropCond(s,'pinned');if(pilotHas(s,'brock')&&d.alive&&s.alive)giveCond(d,'pinned',s.id);k()});
 on('endCombat',s=>{const c=hasCond(s,'pinned'),b=c&&ship(c.by);if(b&&!b.fired&&!b.token)dropCond(s,'pinned')});
-on('deployed',(s,k)=>{if(!upT(s,'u_score'))return k();const go=o=>{giveCond(o,'debt',s.id);k()},l=enemiesOf(s).filter(o=>!o.token);if(isHuman(s.side))return askShip(s.side,'score','Old Score','Which enemy owes you?',l.map(o=>o.id),null,go);go(l.sort((a,b)=>b.cost-a.cost)[0])});
+on('deployed',(s,k)=>{if(!upT(s,'u_score'))return k();const go=o=>{giveCond(o,'debt',s.id);k()},l=enemiesOf(s).filter(o=>!o.token);if(!l.length)return k();if(isHuman(s.side))return askShip(s.side,'score','Old Score','Which enemy owes you?',l.map(o=>o.id),null,go);go(l.sort((a,b)=>b.cost-a.cost)[0])});
 const owes=(s,d)=>upT(s,'u_score')&&(c=>c&&c.by===s.id)(hasCond(d,'debt'))||(c=>c&&c.by===d.id)(hasCond(s,'debt'));
 // ---- the command action, and what crews do with their action ----
 // asked while another ship's command is being weighed it says nobody: two shuttles would ask each other for ever
@@ -5059,7 +5073,7 @@ on('defRolled',(s,d,A,k)=>{if(A.rolled==null)A.rolled=A.defN;k()});
 on('suffered',(d,i,src,k)=>{if(!d.alive||i.sh+i.cards<1||G.atk&&G.atk.d===d.id)return k();const j=enemiesOf(d).find(o=>pilotHas(o,'ferrol')&&!once(o,'ferrol'));if(!j)return k();G.bonus={id:j.id,any:1,target:d.id};const w=weaponsFor(j).length;G.bonus=null;if(!w)return k();may(j,'ferrol',j.name,`${d.name} is hurt. Attack it now?`,'Attack','No',true,()=>{setOnce(j,'ferrol');bonusAttack(j,{any:1,target:d.id},did=>{if(did)mark('ferrol');k()})},k)});
 on('reveal',(s,R,k)=>{const m=R.m;if(!pilotHas(s,'ecke')||s.stress||!'TBL'.includes(m.t))return k();const x=Object.assign({},m,{t:'H',c:'r',hard:1,along:bankT(m)?'B':'T'}),b=B(s),go=()=>{R.m=x;mark('ecke')};
   if(isHuman(s.side))return ask(s.side,'ecke',s.name,`Fly ${mText(m)} as a red half roll?`,[{k:'n',l:'Keep it',p:finalPose(s,b,m),b},{k:'y',l:'Half roll (red)',p:finalPose(s,b,x),b}],a=>{if(a==='y')go();k()});if(aiBetter(s,x,m))go();k()});
-on('deployed',(s,k)=>{if(PILOTS[s.pilot].ab!=='mimic')return k();const es=enemiesOf(s).filter(e=>!e.token),worth=e=>PILOTS[e.pilot].ab?1:0;const go=(e,what)=>{if(what==='ps'){giveCond(e,'copyps',s.id);s.ps=e.ps}else{giveCond(e,'copyab',s.id);s.ab=PILOTS[e.pilot].ab}mark('mimic');lg(s.side,`${sname(s)} copies the ${what==='ps'?'skill':'ability'} of ${sname(e)}.`);k()};
+on('deployed',(s,k)=>{if(PILOTS[s.pilot].ab!=='mimic')return k();const es=enemiesOf(s).filter(e=>!e.token);if(!es.length)return k();const worth=e=>PILOTS[e.pilot].ab?1:0;const go=(e,what)=>{if(what==='ps'){giveCond(e,'copyps',s.id);s.ps=e.ps}else{giveCond(e,'copyab',s.id);s.ab=PILOTS[e.pilot].ab}mark('mimic');lg(s.side,`${sname(s)} copies the ${what==='ps'?'skill':'ability'} of ${sname(e)}.`);k()};
   if(isHuman(s.side))return ask(s.side,'mimic',s.name,'Whose skill or ability do you copy?',es.flatMap(e=>[{k:e.id+'|ps',l:`${e.name}: skill ${e.ps}`}].concat(PILOTS[e.pilot].ab&&PILOTS[e.pilot].ab!=='mimic'?[{k:e.id+'|ab',l:`${e.name}: ${PILOTS[e.pilot].t}`}]:[])),a=>go(ship(a.split('|')[0]),a.split('|')[1]));
   const e=es.sort((a,b)=>b.ps-a.ps)[0];go(e,'ps')});
 // ---- cards ----
@@ -5578,13 +5592,13 @@ on('crit',(d,x,k)=>{if(!d.huge||hullDmg(d)>=d.hull)return k();const K=DAMAGE[x.c
   if(K==='hspine'){COVER(x);const f=foreOf(d);return dealOne(f,false,null,true,{},()=>dealOne(f,false,null,true,{},()=>{destroyCheck(f,null);k()}))}
   if(K==='hgrid'){tank(d).en=0;d.ups.forEach(u=>{if(u.en)u.en=0});return down()}
   if(K==='hclamp'){const c=G.ships.find(o=>o.docked===d.id);if(!c){COVER(x);return dealDamage(d,1,0,null,k)}COVER(x);return dealOne(c,false,null,true,{},()=>{c.clampR=G.round;hugeLaunch(d,c);k()})}
-  if(K==='hpod'){const l=friendsOf(d).filter(o=>!o.huge),en=()=>{const m=friendsOf(d).filter(o=>!o.huge);if(!m.length)return down();const e=1-d.side,go=o=>{if(o)addStress(o);flushStress(down)};if(isHuman(e))return askShip(e,'hpod2','Bridge in Panic','Give 1 stress token to which enemy?',m.map(o=>o.id),'Nobody',go);go(m.sort((a,b)=>primary(b)-primary(a))[0])};if(!l.length)return down();const go=o=>{addStress(o);flushStress(en)};if(isHuman(d.side))return askShip(d.side,'hpod','Bridge in Panic','Which of your ships takes 1 stress token?',l.map(o=>o.id),null,go);return go(l.sort((a,b)=>a.stress-b.stress)[0])}
+  if(K==='hpod'){const l=friendsOf(d).filter(o=>!o.huge),en=()=>{const m=friendsOf(d).filter(o=>!o.huge);if(!m.length)return down();const e=rivalOf(d.side),go=o=>{if(o)addStress(o);flushStress(down)};if(isHuman(e))return askShip(e,'hpod2','Bridge in Panic','Give 1 stress token to which enemy?',m.map(o=>o.id),'Nobody',go);go(m.sort((a,b)=>primary(b)-primary(a))[0])};if(!l.length)return down();const go=o=>{addStress(o);flushStress(en)};if(isHuman(d.side))return askShip(d.side,'hpod','Bridge in Panic','Which of your ships takes 1 stress token?',l.map(o=>o.id),null,go);return go(l.sort((a,b)=>a.stress-b.stress)[0])}
   k()});
 on('actList',(l,s)=>s.huge?l.filter(a=>!(a.a==='CO'&&hx(s,'hcomms'))&&!(a.a==='TL'&&hx(s,'hscope'))&&(!s.crip)):l);on('locks',(l,s)=>s.huge&&hx(s,'hscope')?[]:l);
 USES.push((s,o,t)=>{for(const x of sects(s))for(const c of x.dmg)if(c.up&&DAMAGE[c.c].k==='hopen'&&t.en)o.push({l:`Free the thrusters (1 energy, needs a hit or crit)`,ai:t.en>2,go:n=>{t.en--;const f=ATK_FACES[rnd(8)];if(f==='hit'||f==='crit')c.up=false;lg(s.side,`${sname(x)} works on the thrusters: ${f}.`);n()}})});
 function dropBox(d){const o=Object.assign(rockShape(),{r:16,deb:1,box:1}),p=add(d,mul(leftOf(d.h),70));if(p.x>20&&p.y>20&&p.x<MATX-20&&p.y<MAT-20){Object.assign(o,{x:p.x,y:p.y});G.rocks.push(o);mark('container')}}
 // ---- a section at 0 hull is crippled: it no longer fights and cannot be targeted. The ship is lost when both are ----
-on('save',d=>{if(!d.huge||d.body)return false;const m=mateOf(d);if(m&&!m.body&&m.alive&&!m.crip&&!d.crip){d.crip=1;d.ruin=d.dmg.length;d.dmg=[];d.hull=1;d.sh=0;d.reinf=0;d.ups.forEach(u=>{u.gone=true});if(G.ms)d.spared=true;/* what is left of the same damage is not carried over; epic battles still do that, see content/todo.md */mark('crippled');for(const o of G.ships){if(o.tl===d.id){o.tl=o.tl2||null;o.tl2=null}else if(o.tl2===d.id)o.tl2=null}lg(d.side,`${sname(d)} is crippled. The rest of the ship fights on.`);fx('blast',{x:d.x,y:d.y});return true}return false});
+on('save',d=>{if(!d.huge||d.body)return false;const m=mateOf(d);if(m&&!m.body&&m.alive&&!m.crip&&!d.crip){d.crip=1;d.ruin=d.dmg.length;d.dmg=[];d.hull=1;d.sh=0;d.reinf=0;d.ups.forEach(u=>{u.gone=true});d.spared=true;/* what is left of the same damage is not carried over */mark('crippled');for(const o of G.ships){if(o.tl===d.id){o.tl=o.tl2||null;o.tl2=null}else if(o.tl2===d.id)o.tl2=null}lg(d.side,`${sname(d)} is crippled. The rest of the ship fights on.`);fx('blast',{x:d.x,y:d.y});return true}return false});
 on('destroyed',d=>{if(!d.huge||d.body)return;const m=mateOf(d);if(m&&m.alive)hugeGone(m)});
 function hugeGone(m){m.alive=false;for(const o of G.ships){if(o.tl===m.id)o.tl=null;if(o.tl2===m.id)o.tl2=null}fx('boom',{id:m.id})}
 function hugeLost(s,t){for(const x of sects(s)){if(G.ms&&G.ms.cp)hkAny('save',x);x.crip=1}destroy(s,t)}
@@ -5604,7 +5618,12 @@ function hugePlan(s,calm){const D=dialOf(s),E=enemiesOf(s).filter(e=>!e.body),c=
 // ---- 300 points: the huge ship first, then a wing of fighters. At most 8 small ships of a type, 4 large ones, 5 epic points ----
 const hugeOf=(f,ex)=>Object.keys(PILOTS).filter(k=>{const T=SHIPS[PILOTS[k].ship];return T.huge&&!T.aft&&!PILOTS[k].hid&&T.fac===f&&ex&&ex[PILOTS[k].ex]});
 const epicOn=()=>UI.fac.every(f=>hugeOf(f,UI.ex).length>0);// both sides need a huge ship
-function hugeCards(p,ex,left,r,used,fix){const e={p,u:[]},P=PILOTS[p],slots=P.u.filter(s=>s==='Ti'||s==='Mo').concat(P.u.filter(s=>s!=='Ti'&&s!=='Mo'));for(const u of fix||[]){e.u.push(u);slots.splice(slots.indexOf(UPGRADES[u].slot),1)}let cost=P.pts;for(let i=0;i<slots.length;i++){const sl=slots[i],l=Object.keys(UPGRADES).filter(k=>{const U=UPGRADES[k],T=SHIPS[P.ship];return slotFits(sl,U)&&!U.back&&(!U.ex||ex[U.ex])&&(!U.ship||U.ship===P.ship)&&(!U.ships||U.ships.includes(P.ship))&&(U.fac==null||U.fac===T.fac)&&(U.huge||sl==='Hw'&&U.wpn||U.slot==='C'&&!U.small&&!U.large&&!U.maxHull&&!U.needSlots&&HUGECREW.has(k))&&!e.u.includes(k)&&!(U.uniq&&used.has(uname(U)))&&cost+U.pts<=left&&(!U.minPs||P.ps>=U.minPs)&&(!U.rm1||slots.lastIndexOf(U.rm1)>i)});
+// may this card go into this slot of a huge ship?
+function hugeFits(p,sl,k,ex){const U=UPGRADES[k],P=PILOTS[p],T=SHIPS[P.ship];return slotFits(sl,U)&&!U.back&&(!U.ex||ex[U.ex])&&(!U.ship||U.ship===P.ship)&&(!U.ships||U.ships.includes(P.ship))&&(U.fac==null||U.fac===T.fac)&&(U.huge||sl==='Hw'&&U.wpn||U.slot==='C'&&!U.small&&!U.large&&!U.maxHull&&!U.needSlots&&HUGECREW.has(k))}
+// the cards for up to n points that still fit beside the ones it has
+function hugeOpts(p,us,n,ex){const slots=PILOTS[p].u.slice(),cut=i=>{if(i>=0)slots.splice(i,1)};for(const u of us){const U=UPGRADES[u];cut(slots.findIndex(sl=>slotFits(sl,U)));if(U.rm1)cut(slots.lastIndexOf(U.rm1));if(U.turn)slots.forEach((x,j)=>{if(x===U.turn[0])slots[j]=U.turn[1]});slots.push(...addedSlots(U))}
+  return Object.keys(UPGRADES).filter(k=>{const U=UPGRADES[k];return !us.includes(k)&&U.pts<=n&&(!U.minPs||PILOTS[p].ps>=U.minPs)&&(!U.rm1||slots.includes(U.rm1))&&slots.some(sl=>hugeFits(p,sl,k,ex))})}
+function hugeCards(p,ex,left,r,used,fix){const e={p,u:[]},P=PILOTS[p],slots=P.u.filter(s=>s==='Ti'||s==='Mo').concat(P.u.filter(s=>s!=='Ti'&&s!=='Mo'));for(const u of fix||[]){e.u.push(u);slots.splice(slots.indexOf(UPGRADES[u].slot),1)}let cost=P.pts;for(let i=0;i<slots.length;i++){const sl=slots[i],l=Object.keys(UPGRADES).filter(k=>{const U=UPGRADES[k];return hugeFits(p,sl,k,ex)&&!e.u.includes(k)&&!(U.uniq&&used.has(uname(U)))&&cost+U.pts<=left&&(!U.minPs||P.ps>=U.minPs)&&(!U.rm1||slots.lastIndexOf(U.rm1)>i)});
     if(l.length&&(sl==='Hp'||sl==='Hw'||r(4))){const guns=l.filter(k=>UPGRADES[k].wpn),pool=sl[0]==='H'&&guns.length?guns:l,k=pool[r(pool.length)];e.u.push(k);cost+=UPGRADES[k].pts;if(UPGRADES[k].uniq)used.add(uname(UPGRADES[k]));if(UPGRADES[k].rm1)slots.splice(slots.lastIndexOf(UPGRADES[k].rm1),1);if(UPGRADES[k].turn)slots.forEach((x,j)=>{if(x===UPGRADES[k].turn[0])slots[j]=UPGRADES[k].turn[1]});slots.push(...addedSlots(UPGRADES[k]))}}return {e,cost}}
 const HUGECREW=new Set();// ordinary crew cards that do something on a huge ship
 function epicSquad(f,ex,r){const out=[],used=new Set(),l=hugeOf(f,ex);let left=300;if(l.length){const p=l[r(l.length)],T=SHIPS[PILOTS[p].ship],a=hugeCards(p,ex,left-(T.two?60:0),r,used);out.push(a.e);left-=a.cost;if(T.two){const q=Object.keys(PILOTS).find(k=>PILOTS[k].ship===T.two),b=hugeCards(q,ex,left,r,used);out.push(b.e);left-=b.cost}}
@@ -5805,10 +5824,10 @@ const pilots=k=>alive().filter(s=>s.side===k&&!s.token);
 const seatsOf=k=>(G.seats&&G.seats[k])||1;
 const planSeat=k=>typeof netOwn==='function'&&netOwn()!=null?netOwn():Math.min(...pilots(k).filter(s=>s.dial==null).map(s=>s.own||0));
 const planShips=k=>{const n=planSeat(k);return pilots(k).filter(s=>s.dial==null&&(s.own||0)===n)};
-const enemiesOf=s=>G.ships.filter(o=>o.alive&&!o.thing&&o.side!==s.side);
+const enemiesOf=s=>G.ships.filter(o=>o.alive&&!o.thing&&o.side!==s.side&&sameTable(o,s));
 const B=s=>s.bs||(s.base==='L'?GEO.large:GEO.small);
 const sname=s=>s.name;
-const sideName=k=>FACTIONS[G.fac[k]].n;
+const sideName=k=>G.nm&&G.nm[k]||FACTIONS[G.fac[k]].n;// G.nm: a mission may name a side that is not one faction
 const isHuman=k=>G.players[k].human;
 const hasUp=(s,id)=>s.ups.some(u=>u.id===id&&!u.gone);
 const crit=(s,k)=>s.dmg.some(x=>x.up&&DAMAGE[x.c].k===k);
@@ -5851,15 +5870,15 @@ function newGame(opts){if(typeof opts==='string'){const m=opts;opts={players:m==
   for(const k in KONT)delete KONT[k];CST.length=0;
   G={v:2,seed,rng:seed>>>0,round:0,turn:0,phase:'setup',step:0,log:[],ships:[],rocks:[],deck:[],disc:[],winner:null,winText:'',
     fac:opts.fac||[0,1],players:(opts.players||[{human:true,lvl:'normal'},{human:false,lvl:'normal'}]).map(p=>Object.assign({human:false,lvl:'normal'},p)),
-    ex:opts.ex||DEFEX||{},mission:opts.mission||'dogfight',init:0,bombs:[],nb:0,q:null,order:[],oi:0,cur:null,touch:[],moves:[],pts:[0,0],stats:{},pendS:[],inCombat:false,bonus:null,again:false,close:!!opts.close};
-  if(LVMIX)G.players.forEach((p,k)=>{p.lvl=LVMIX[k%LVMIX.length];p.human=false});
+    ex:opts.ex||DEFEX||{},mission:opts.mission||'dogfight',init:0,bombs:[],nb:0,q:null,order:[],oi:0,cur:null,touch:[],moves:[],pts:(opts.fac||[0,1]).map(()=>0),stats:{},pendS:[],inCombat:false,bonus:null,again:false,close:!!opts.close};
+  while(G.players.length<G.fac.length)G.players.push({human:false,lvl:'normal'});if(LVMIX)G.players.forEach((p,k)=>{p.lvl=LVMIX[k%LVMIX.length];p.human=false});
   if(G.mission!=='dogfight'){msInit(G.mission,opts.big);if(opts.cp)G.ms.cp=opts.cp}
   G.deck=shuffle(buildDamageDeck());
   const z=opts.sizeK&&SIZES.find(z=>z.k===opts.sizeK);G.epic=!!opts.epic||opts.sizeK==='epic';syncMat();const squads=opts.squads||(G.ms?msSquads(G.mission):z?[z.squad(G.fac[0],G.ex),z.squad(G.fac[1],G.ex)]:[defaultSquad(G.fac[0]),defaultSquad(G.fac[1])]);
   squads.forEach((sq,k)=>{G.pts[k]=squadCost(sq);sq.forEach((e,i)=>{addShip(k,e);if(opts.seats)G.ships[G.ships.length-1].own=i%opts.seats[k]})});
   hkEach('squads');deploySpots();
   UI.choice=null;UI.busy=false;UI.info=false;UI.sel=null;UI.fx=[];UI.banner='';
-  lg(-1,`${sideName(0)} (${G.pts[0]} pts) vs ${sideName(1)} (${G.pts[1]} pts).`);
+  lg(-1,`${SIDES().map(k=>`${sideName(k)} (${G.pts[k]} pts)`).join(' vs ')}.`);
   G.seats=opts.seats||null;
   if(G.ms){G.init=MX()?mxInit():opts.squads&&G.pts[0]!==G.pts[1]?(G.pts[0]<G.pts[1]?0:1):G.ms.A;lg(-1,`Mission: ${msInfo(G.ms.k).n}. ${sideName(G.init)} has initiative.`);return msSetup(()=>seqEach(alive(),(s,nx)=>hkSeq('deployed',nx,s),()=>startRound()))}
   G.choose=!!opts.choose;// a game set up at the table: the people also choose who has initiative and which edge is theirs (lessons, the first game and the story skip both)
@@ -5913,13 +5932,13 @@ function startRound(){if(G.winner)return;G.round++;G.turn=G.round;G.phase='plan'
     Object.assign(s.flags,{noAtk:false,juke:false,dead:false,bonus:0,rest:s.flags.restNext,restNext:false,late:false,echo:false,skipAct:false,adren:false,second:false,redline:false,redlining:false,gunned:false,gunnerFocus:false,captive:false,psT:null,peek:null,guard:false,bombed:false,ferro:false,ram:false,quick:false,flares:false,numb:false,cover:0,qdA:false,qdD:false,beta:false,brake:false,disarm:false,dust:false,miro:false,sweep:false,deb:0,debS:0})}
   msStep('plan','plan',()=>seqEach(alive(),(s,nx)=>hkSeq('startPlan',nx,s),startPlan))}
 function startPlan(){G.phase='plan';lg(-1,`Round ${G.round}: set your maneuver dials.`);
-  for(const k of [0,1])if(!isHuman(k)&&!(typeof NET!=='undefined'&&NET.on&&NET.role==='client'))aiPlan(k);
-  if([0,1].every(planDone)){refresh();beginActivationLater();return}
+  for(const k of SIDES())if(!isHuman(k)&&!(typeof NET!=='undefined'&&NET.on&&NET.role==='client'))aiPlan(k);
+  if(SIDES().every(planDone)){refresh();beginActivationLater();return}
   refresh()}
-function beginActivationLater(){if(!ANIM)beginActivation();else setTimeout(()=>{if(G&&G.phase==='plan'&&[0,1].every(planDone))beginActivation()},AIDELAY)}
+function beginActivationLater(){if(!ANIM)beginActivation();else setTimeout(()=>{if(G&&G.phase==='plan'&&SIDES().every(planDone))beginActivation()},AIDELAY)}
 function planDone(k){return alive().filter(s=>s.side===k).every(s=>s.dial!=null)}
-function setDial(s,mi){s.dial=mi;if([0,1].every(planDone))beginActivation();else refresh()}
-function psOrder(asc){const I=s=>s.side===G.init?0:1;return alive().filter(s=>!s.token&&!(asc&&s.auto)).sort((a,b)=>asc?(psOf(a)-psOf(b))||(I(a)-I(b)):(psOf(b)-psOf(a))||(I(a)-I(b)))}// [R3]
+function setDial(s,mi){s.dial=mi;if(SIDES().every(planDone))beginActivation();else refresh()}
+function psOrder(asc){const I=iRank;return alive().filter(s=>!s.token&&!(asc&&s.auto)).sort((a,b)=>asc?(psOf(a)-psOf(b))||(I(a)-I(b)):(psOf(b)-psOf(a))||(I(a)-I(b)))}// [R3]
 function beginActivation(){G.phase='activate';G.step=2;G.order=hugeLast(psOrder(true)).map(s=>s.id);G.oi=0;lg(-1,'All dials set. Ships move from lowest pilot skill up.');
   seqEach(alive(),(s,nx)=>hkSeq('startActivation',nx,s),()=>seqEach(alive().filter(s=>hasUp(s,'u_spot')),(s,nx)=>exIntel(s,nx),()=>seqEach(psOrder(true).filter(s=>s.cloak),exDecloak,()=>{G.phase='activate';msActivationOr(nextActivation)})))}// Spotter: start of the Activation phase [#14]
 function nextActivation(){if(G.winner)return;if(G.oi<G.order.length&&hkAny('arrive',ship(G.order[G.oi])))return;
@@ -5938,7 +5957,7 @@ function revealAndMove(s){
 // [R4] a stressed ship that reveals a red maneuver flies a non-red one chosen by its opponent (asked when the opponent is human)
 function stressCheck(s,m,k){if(!(s.stress>0&&exColor(s,m).c==='r')||hkAny('redStress',s))return k(m);
   const wh=dialOf(s).map((x,i)=>({x,i,e:exColor(s,x)})).filter(o=>o.e.c!=='r'&&dialOK(s,o.x));if(!wh.length)return k(m);
-  const opp=1-s.side;const fin=o=>{mark('forced');lg(s.side,`${sname(s)} is stressed and can't fly the red ${mText(m)}; ${sideName(opp)} picks ${mText(o.x)} instead.`);k(o.x)};
+  const opp=rivalOf(s.side);const fin=o=>{mark('forced');lg(s.side,`${sname(s)} is stressed and can't fly the red ${mText(m)}; ${sideName(opp)} picks ${mText(o.x)} instead.`);k(o.x)};
   if(isHuman(opp))return ask(opp,'forced',`${s.name} is stressed`,`${s.name} revealed a red ${mText(m)} while stressed. Choose any non-red maneuver on its dial for it to fly instead.`,
     wh.map(o=>({k:''+o.i,l:mText(o.x)+(o.e.c==='g'?' (green)':''),p:finalPose(s,B(s),o.x),b:B(s)})),a=>fin(wh.find(o=>''+o.i===a)));
   fin(aiPickForcedWhite(s,wh))}
@@ -6206,7 +6225,7 @@ function dealDamage(d,hits,crits,src,k,o){o=o||{};if(d.fix)return mxHurt(d,hits,
 function dealCardDirect(d,src,k){if(d.fix)return mxHurt(d,0,1,src,k);if(d.body)return hugePass(d,src,{},(b,k2)=>dealCardDirect(b,src,k2),k);if(!d.alive)return k&&k();dealOne(d,!d.token,src,!!k,{},()=>{fx('hull',{id:d.id,n:1});destroyCheck(d,src);if(k)G.bombT?hkSeq('bombCard',k,d):k()})}
 // drawn cards wait in G.limbo while a question about them is open, so the deck count stays whole
 const hold=c=>{(G.limbo=G.limbo||[]).push(c);return c},unhold=c=>{const i=(G.limbo||[]).indexOf(c);if(i>=0)G.limbo.splice(i,1);return c};
-function dealOne(d,faceup,src,inter,o,k){if(!d.token&&d.dmg.some(x=>x.up&&DAMAGE[x.c].k==='faceup'&&x.r<G.round))faceup=true;const human=side=>inter&&isHuman(side);
+function dealOne(d,faceup,src,inter,o,k){if(d.body)return hugePass(d,src,o,(b,k2)=>dealOne(b,faceup,src,inter,o,()=>{destroyCheck(b,src);k2()}),k);/* the rear target of a one-card huge ship has no cards of its own */if(!d.token&&d.dmg.some(x=>x.up&&DAMAGE[x.c].k==='faceup'&&x.r<G.round))faceup=true;const human=side=>inter&&isHuman(side);
   const place=c=>{
     const keep=()=>{unhold(c);if(!faceup){d.dmg.push({c,up:false});return k()}const D=DAMAGE[c];
       if(pilotHas(d,'grawl')){mark('grawl');lg(d.side,`${sname(d)} shrugs it off: ${D.n} goes facedown.`);d.dmg.push({c,up:false});return k()}
@@ -6260,9 +6279,9 @@ function checkWin(){if(G.winner)return true;if(G.ms)return msCheck();const a=[0,
 // Base game: no round limit, fight until one side has no ships. Optional (off by default) tournament-style clock: when time is
 // called the round in progress is finished, then more points destroyed wins and equal points is a draw [#35, rules-notes T1].
 // ex.roundCap is the same scoring at a set round (campaign chapters only).
-function missionCheck(){const clock=G.ex.clockMin&&G.t0&&G.phase==='end'&&Date.now()-G.t0>=G.ex.clockMin*60000;if(clock||G.round>=(G.ex.roundCap||ROUND_CAP)){const sc=[0,1].map(k=>G.ships.filter(s=>s.side!==k&&!s.alive&&!s.docked).reduce((a,s)=>a+s.cost,0));
-    const w=sc[0]===sc[1]?-1:sc[0]>sc[1]?0:1;
-    G.winner=w<0?'draw':'P'+(w+1);G.winText=w<0?`Time: a draw on points destroyed (${sc[0]} each).`:`Time: ${sideName(w)} wins on points destroyed (${sc[w]} to ${sc[1-w]}).`;G.phase='over';G.step=5;lg(-1,G.winText);return true}return false}
+function missionCheck(){const clock=G.ex.clockMin&&G.t0&&G.phase==='end'&&Date.now()-G.t0>=G.ex.clockMin*60000;if(clock||G.round>=(G.ex.roundCap||ROUND_CAP)){const sc=SIDES().map(k=>G.fac.length>2?G.ships.filter(s=>s.side===k&&s.alive).reduce((a,s)=>a+s.cost,0):G.ships.filter(s=>s.side!==k&&!s.alive&&!s.docked).reduce((a,s)=>a+s.cost,0));
+    const mx=Math.max(...sc),w=sc.filter(x=>x===mx).length>1?-1:sc.indexOf(mx);
+    G.winner=w<0?'draw':'P'+(w+1);G.winText=w<0?`Time: a draw on points destroyed (${sc[0]} each).`:`Time: ${sideName(w)} ${G.fac.length>2?`has the most points left (${sc[w]}).`:`wins on points destroyed (${sc[w]} to ${sc[1-w]}).`}`;G.phase='over';G.step=5;lg(-1,G.winText);return true}return false}
 // the End phase; Corinne Hale may attack once more at its start
 function endPhase(){if(G.combatEnd!==G.round){G.combatEnd=G.round;exEndCombat()}G.phase='end';if(exLateAttack())return;G.step=4;G.inCombat=false;for(const s of alive())if(s.flags.doomed&&hullDmg(s)>=s.hull)destroy(s,`${sname(s)} finally breaks apart.`);if(checkWin()){refresh();return}
   msStep('endStart','end',endPhase2)}
@@ -6280,7 +6299,7 @@ function validMoves(side){if(!G||G.winner)return [];const out=[];
   if(G.phase==='target'){for(const w of weaponsFor(s))for(const t of w.targets)out.push({act:'fire',w:w.k,t:t.id});for(const t of feedTargets(s))out.push({act:'fire',w:'feedback',t});if(G.ms)for(const t of scanTargets(s))out.push({act:'fire',w:'scan',t});out.push({act:'fire',w:'skip'})}
   if(G.phase==='amod'){atkMods().forEach(m=>out.push({act:'amod',k:m.k}));out.push({act:'amod',k:'done'})}
   return out}
-function sideToAct(){if(!G||G.winner)return -1;if(G.phase==='plan'){const k=[0,1].find(k=>!planDone(k));return k==null?-1:k}if(G.phase==='ask')return G.q?G.q.side:-1;if(G.phase==='dmod'||G.phase==='damod')return ship(G.atk.d).side;const s=G.cur&&ship(G.cur);return s&&['action','target','amod'].includes(G.phase)?s.side:-1}
+function sideToAct(){if(!G||G.winner)return -1;if(G.phase==='plan'){const k=SIDES().find(k=>!planDone(k));return k==null?-1:k}if(G.phase==='ask')return G.q?G.q.side:-1;if(G.phase==='dmod'||G.phase==='damod')return ship(G.atk.d).side;const s=G.cur&&ship(G.cur);return s&&['action','target','amod'].includes(G.phase)?s.side:-1}
 function performMove(mv,side){if(side==null)side=sideToAct();if(!G)return {success:false,error:'no game: call newGame() first'};
   if(G.winner)return {success:false,error:'the game is over'};
   if(mv&&mv.act==='place'){const why=G.phase!=='ask'||!G.q||G.q.side!==side?'Nothing to place':placeWhy(G.q,mv.x,mv.y,mv.h);if(why)return {success:false,error:why};resolveAsk({x:mv.x,y:mv.y,h:normA(mv.h)});return {success:true,state:render_game_to_text(side)}}
@@ -6301,7 +6320,7 @@ function render_game_to_text(side){if(!G)return '{}';if(side==null)side=0;const 
   atk:v.atk&&{a:v.atk.a,d:v.atk.d,dice:v.atk.dice,def:v.atk.def},valid:validMoves(side).length})}
 // rules that must always hold (called by the test scripts every tick)
 function checkInvariants(){if(!G)return [];const bad=[];
-  for(const s of G.ships){if(s.sh<0||s.sh>s.shMax)bad.push(`${s.id} shields ${s.sh}`);if(s.stress<0||s.focus<0||s.evade<0)bad.push(`${s.id} negative tokens`);
+  for(const s of G.ships){if(s.sh<0||s.sh>s.shMax+(s.over||0))bad.push(`${s.id} shields ${s.sh}`);if(s.stress<0||s.focus<0||s.evade<0)bad.push(`${s.id} negative tokens`);
     if(s.alive&&!s.flags.doomed&&hullDmg(s)>=s.hull)bad.push(`${s.id} alive with ${hullDmg(s)} damage`);if(s.alive&&offBoard(s,B(s)))bad.push(`${s.id} alive off the board`);
     if(s.tl&&s.tl===s.tl2&&PILOTS[s.pilot].ab!=='sten')bad.push(`${s.id} holds two locks on one ship`);if(new Set(s.doneR||[]).size!==(s.doneR||[]).length)bad.push(`${s.id} repeated an action this round: ${s.doneR}`)}
   const al=alive().filter(s=>!s.flags.unplaced);for(let i=0;i<al.length;i++)for(let j=i+1;j<al.length;j++)if(polyOverlap(corners(al[i],B(al[i])),corners(al[j],B(al[j]))))bad.push(`${al[i].id} overlaps ${al[j].id}`);
@@ -6342,14 +6361,14 @@ function scorePose(s,p,m,enemyPoses,friends,lv){let sc=0;const b=B(s);
   for(const [e,poses] of enemyPoses){let o=0,d=0;for(const ep of poses){o+=threatTo(s,p,e,ep)*(1+1.4/Math.max(1,remaining(e)));d+=threatTo(e,ep,s,p);near=Math.min(near,len(sub(ep,p)))}off+=o/poses.length;def+=d/poses.length}
   // reward shots, fear return fire less than we value our own; flanking (a shot with no return fire) is the ideal
   sc+=off*AIW.off-def*(AIW.def*(lv.fear||1)+(remaining(s)<=2?.8:0))*(1-AIW.tough*Math.min(1,remaining(s)/6));if(off>.3&&def<.15)sc+=1.2;
-  if(near>330)sc-=(near-330)/60;if(lv.chase)sc-=Math.min(near,600)*lv.chase;// first-game rival: always closes on you, so the fight never drifts apart
+  if(near>330&&(near<1e8||!(MX()&&MX().alone)))sc-=(near-330)/60;if(lv.chase)sc-=Math.min(near,600)*lv.chase;// first-game rival: always closes on you, so the fight never drifts apart
   if(G.ms)sc+=msGoal(s,p,m);if(lv.noise)sc+=(rnd(1000)/1000-.5)*lv.noise*2;return sc}
 // a computer ship may start turned up to 45 degrees: it takes the facing with the fewest opening moves into a rock
 function aiTurnStart(s){const h0=s.h,hits=h=>{const at=Object.assign({},s,{h});return dialOf(s).filter(m=>{const p=finalPose(at,B(s),m);return offBoard(p,B(s))||G.rocks.some(o=>{const R=rockPoly(o);return polyOverlap(corners(p,B(s)),R)||tplPoints(at,B(s),m,6).some(q=>polyPointDist(q,R)<=TPL_W/2)})}).length};
   let best=h0,bv=hits(h0);for(const d of [15,-15,30,-30,45,-45]){const h=h0+d*Math.PI/180;const P=corners({x:s.x,y:s.y,h},B(s)),y0=s.side===0?RANGE:MAT-RANGE;if(!G.close&&P.some(c=>s.side===0?c.y>y0||c.y<0:c.y<y0||c.y>MAT))continue;if(G.ships.some(o=>o!==s&&polyOverlap(P,corners(o,B(o)))))continue;const v=hits(h)+Math.abs(d)/60;if(v<bv-1){bv=v;best=h}}s.h=normA(best)}
-function aiPlan(k){const psOf=s=>hasUp(s,'u_lull')?0:globalPS(s);const lv=Object.assign({fear:STYLE[G.players[k].style]},LV[G.players[k].lvl]||LV.normal);for(const s of alive())if(s.side===k&&s.huge&&!s.aft&&!(G.ms&&s.body)/* epic battles still plan the stern, too, which sets the bow back to its first maneuver: see content/todo.md */)hugePlan(s);const mine=alive().filter(s=>s.side===k&&!s.token&&!s.huge).sort((a,b)=>psOf(a)-psOf(b));if(!mine.length)return;
-  const enemyPoses=enemiesOf(mine[0]||{side:k}).map(e=>[e,enemyGuess(e,lv.samples)]);const friends=[];
-  for(const s of mine){const at0=hkFold('planFrom',s,s),opts=dialOf(s).map((m,i)=>({m,i,p:finalPose(at0,B(s),m)})).filter(o=>dialOK(s,o.m));let best=null,bv=-1e9;
+function aiPlan(k){const psOf=s=>hasUp(s,'u_lull')?0:globalPS(s);const lv=Object.assign({fear:STYLE[G.players[k].style]},LV[G.players[k].lvl]||LV.normal);for(const s of alive())if(s.side===k&&s.huge&&!s.aft&&!s.body)hugePlan(s);const mine=alive().filter(s=>s.side===k&&!s.token&&!s.huge).sort((a,b)=>psOf(a)-psOf(b));if(!mine.length)return;
+  const enemyAll=(SEAM?G.ships.filter(o=>o.alive&&!o.thing&&o.side!==k):enemiesOf(mine[0])).map(e=>[e,enemyGuess(e,lv.samples)]);const friends=[];
+  for(const s of mine){const enemyPoses=SEAM?enemyAll.filter(([e])=>sameTable(e,s)):enemyAll,at0=hkFold('planFrom',s,s),opts=dialOf(s).map((m,i)=>({m,i,p:finalPose(at0,B(s),m)})).filter(o=>dialOK(s,o.m));let best=null,bv=-1e9;
     // wingmen that move after this ship are still at their start positions when it arrives
     const avoid=friends.concat(mine.filter(f=>f!==s&&f.dial==null&&psOf(f)>=psOf(s)).map(f=>({s:f,p:{x:f.x,y:f.y,h:f.h},now:true})));
     for(const o of opts){let v=scorePose(s,o.p,exColor(s,o.m),enemyPoses,avoid,lv);
@@ -6442,7 +6461,7 @@ function aiDmod(){const A=G.atk,d=ship(A.d);const mods=defMods();const r=preview
   const incoming=r.hits+r.crits;
   if(mods.find(m=>m.k==='focus')&&(d.fired||incoming>=1))return 'focus';if(mods.find(m=>m.k==='evade'))return 'evade';return 'done'}
 function aiStep(){if(!G||G.winner||UI.paused)return;if(typeof NET!=='undefined'&&NET.on&&NET.role==='client')return;const k=sideToAct();if(k<0||isHuman(k))return;
-  if(G.phase==='plan'){aiPlan(k);if([0,1].every(planDone))beginActivation();else refresh();return}
+  if(G.phase==='plan'){aiPlan(k);if(SIDES().every(planDone))beginActivation();else refresh();return}
   const s=ship(G.cur);
   if(G.phase==='action'){const [a,arg]=aiAction(s);if(!doAction(s,a,arg))doAction(s,'skip')}
   else if(G.phase==='target'){const [w,t]=aiTarget(s);declare(s,w,t)}
@@ -6474,8 +6493,8 @@ const disabledNow=s=>msIs('drive')&&G.ms.dis===s.id&&G.round<5;
 const msDialOK=(s,m)=>MX()?!MX().dialOK||MX().dialOK(s,m):!disabledNow(s)||m.s<=2;// a disabled ship may only be given speed 1 and 2 maneuvers
 
 // ---- setup ----
-function msInit(k,big){G.toks=[];if(MSN[k]){const D=G.fac[0]===MSN[k].facs[0]?0:1;G.ms={k,big:!!big,D,A:1-D,lost:0};G.sats=[];return}const D=G.fac[0]===0?0:1;G.ms={k,big:!!big,D,A:1-D,lost:0};G.sats=[]}
-function msSquads(k){if(MSN[k]){const q=MSN[k].squads();return G.ms.D===0?q:[q[1],q[0]]}const sq=MISSIONS[k].sq,c=l=>l.map(e=>({p:e.p,u:e.u.slice()}));return G.fac.map(f=>c(f===0?sq.f0:sq.f1))}
+function msInit(k,big){G.toks=[];if(MSN[k]){const F=MSN[k].facs,[D,A,T]=F.length>2?F.map(f=>G.fac.indexOf(f)):G.fac[0]===F[0]?[0,1]:[1,0];G.ms={k,big:!!big,D,A,lost:0};if(T!=null)G.ms.T=T;G.sats=[];return}const D=G.fac[0]===0?0:1;G.ms={k,big:!!big,D,A:1-D,lost:0};G.sats=[]}
+function msSquads(k){if(MSN[k]){const q=MSN[k].squads();return G.fac.map((f,k)=>q[roleOf(k)])}const sq=MISSIONS[k].sq,c=l=>l.map(e=>({p:e.p,u:e.u.slice()}));return G.fac.map(f=>c(f===0?sq.f0:sq.f1))}
 function msSetup(done){const M=MX();if(M){for(const s of G.ships)if((!s.token||s.body)&&!s.docked){s.flags.unplaced=true;s.x=s.y=-400}return M.setup(()=>{if(M.marksUp)M.marksUp();M.ready?M.ready(done):done()})}const {k,big,D,A}=G.ms;
   if(k==='escort'){addShip(D,{p:'envoy',u:[]});const e=envoy();if(big)e.sh=e.shMax=6;Object.assign(e,{x:MAT/2,y:DEPLOY_Y(e),h:faceIn(D)});}
   for(const s of G.ships)if(!s.token)s.flags.unplaced=true;
@@ -6586,7 +6605,7 @@ const msTargetWorth=(s,d)=>!G.ms?1:MX()?MX().worth?MX().worth(s,d):1:d.token||G.
 // Either role may be the player: mz / mp turn a zone or a pose of the map to the side of the mat where that role really sits. G.ms.D = the side of role 0, G.ms.A = of role 1.
 // Steps a mission may fill, all (k)=>k(): plan (start of a round), act (dials set), actEnd, cbt (start of combat), cbtEnd, endStart, endEnd (new ships).
 const msInfo=k=>MISSIONS[k]||MSN[k];
-const F0=()=>G.ms.D,F1=()=>G.ms.A,roleOf=side=>side===G.ms.D?0:1,sideOf=r=>r?G.ms.A:G.ms.D,msTop=()=>G.ms.D===1;
+const F0=()=>G.ms.D,F1=()=>G.ms.A,F2=()=>G.ms.T,roleOf=side=>side===G.ms.D?0:side===G.ms.T?2:1,sideOf=r=>r===2?G.ms.T:r?G.ms.A:G.ms.D,msTop=()=>G.ms.D===1;
 // a table deeper than wide lies turned by a quarter: role 0 then sits at the left end (or the right one). MW, MD = width and depth of the map
 const MW=()=>msTurn()?MAT:MATX,MD=()=>msTurn()?MATX:MAT;
 const mz=z=>msTurn()?msTop()?[MATX-z[3],z[0],MATX-z[1],z[2]]:[z[1],MAT-z[2],z[3],MAT-z[0]]:msTop()?[MATX-z[2],MAT-z[3],MATX-z[0],MAT-z[1]]:z;
@@ -6619,7 +6638,7 @@ function thingGone(d,src){d.alive=false;for(const o of G.ships){if(o.tl===d.id){
 const satRock=(p,th)=>({x:p.x,y:p.y,r:SAT_R,n:12,rot:0,k:Array(12).fill(1),sat:1,th});
 // ---- the steps ----
 function mSeq(l,f,k){let i=0;const nx=()=>{if(G.winner){refresh();return}if(i>=l.length)return k();f(l[i++],nx)};nx()}
-function mxInit(){const i=MX().init;return typeof i==='function'?i():i==='low'?(G.pts[0]===G.pts[1]?F1():G.pts[0]<G.pts[1]?0:1):sideOf(i)}
+function mxInit(){const M=MX(),i=M.init;if(M.order){G.ord=M.order.map(sideOf);return G.ord[0]}return typeof i==='function'?i():i==='low'?(G.pts[0]===G.pts[1]?F1():G.pts[0]<G.pts[1]?0:1):sideOf(i)}
 const mWin=(r,text)=>msWin(sideOf(r),text);
 function mDraw(text){G.winner='draw';G.winText='Draw: '+text;G.phase='over';G.step=5;lg(-1,G.winText);return true}
 // ships of a role still in the fight: on the mat, waiting beside it, docked, or about to fire a last time
@@ -6639,7 +6658,7 @@ let KPUT=null;
 const inward=(p,side)=>{const c=[[MATX/2-p.x,0],[0,MAT/2-p.y]].sort((a,b)=>Math.abs(b[0]+b[1])-Math.abs(a[0]+a[1]))[0];return p.y<RANGE||p.y>MAT-RANGE?p.y<MAT/2?Math.PI/2:-Math.PI/2:p.x<RANGE?0:p.x>MATX-RANGE?Math.PI:faceIn(side)};
 function mPut(side,S,put,none){const kind=S.kind,rock=S.rock,b=kind==='ship'||kind==='huge'?B(S.s):kind==='rock'?rock.r*2:S.tok.sq||(S.tok.r||SAT_R)*2;
   const shape=p=>kind==='huge'?hugePoly(p):kind==='rock'?rockPoly(Object.assign({},rock,{x:p.x,y:p.y,rot:p.h})):kind==='ship'?corners(p,b):tokPoly(Object.assign({},S.tok,p));
-  const why=p=>{const P=shape(p);if(P.some(c=>c.x<-1e-6||c.y<-1e-6||c.x>MATX+1e-6||c.y>MAT+1e-6))return 'Off the mat';const at=kind==='huge'&&!S.whole?[P,corners(p,80),corners(sternOf(p),80)]:[P];if(S.zones&&!at.some(Q=>inZones(Q,S.zones)))return 'Drag it back into the lit zone';
+  const why=p=>{const P=shape(p);if(P.some(c=>c.x<-1e-6||c.y<-1e-6||c.x>MATX+1e-6||c.y>MAT+1e-6||SEAM&&c.x>SEAM[0]+1e-6&&c.x<SEAM[1]-1e-6))return SEAM?'Off the table':'Off the mat';const at=kind==='huge'&&!S.whole?[P,corners(p,80),corners(sternOf(p),80)]:[P];if(S.zones&&!at.some(Q=>inZones(Q,S.zones)))return 'Drag it back into the lit zone';
     if(kind==='ship'||kind==='huge'){if(alive().some(o=>o!==S.s&&o.id!==S.s.mate&&!o.flags.unplaced&&polyOverlap(P,corners(o,B(o)))))return 'On top of another ship';const on=!S.onRock&&G.rocks.find(o=>polyOverlap(P,rockPoly(o)));if(on)return 'On top of '+aRock(on)}
     return S.why?S.why(p,P)||'':''};
   const cand=[],Z=S.zones||[[0,0,MATX,MAT]],hsOf=p=>S.hs?S.hs(p):kind==='ship'?[inward(p,side)]:[kind==='rock'?rock.rot:0];
@@ -6663,7 +6682,7 @@ function mShips(l,S,k){let n=0;mSeq(l.slice().sort((a,b)=>psOf(a)-psOf(b)),(s,nx
 const newcomers=side=>G.ships.filter(s=>s.side===side&&!s.token&&!s.docked&&!s.aft);
 // n obstacles; by(i) = the role that places number i; test(shape, gaps, obstacle) = '' or a reason; o.deb(i) = a debris cloud
 function mRocks(n,by,test,k,o){o=o||{};mSeq([...Array(n).keys()],(i,nx)=>{const r=rockShape(),side=sideOf(by(i));r.rid=G.rocks.length+1;if(o.deb&&o.deb(i))r.deb=1;
-    mPut(side,{kind:'rock',rock:r,key:'rock',what:rockName(r),title:`Place ${rockName(r)} ${i+1} of ${n}`,text:o.text||'Anywhere the rules allow: a red outline shows a spot that is not allowed.',why:(p,P)=>test(P,edgeGap(P),r),ai:o.ai,noise:90},p=>{if(p){Object.assign(r,{x:p.x,y:p.y,rot:p.h});G.rocks.push(r)}nx()})},k)}
+    mPut(side,{kind:'rock',rock:r,key:'rock',what:rockName(r),title:`Place ${rockName(r)} ${i+1} of ${n}`,text:o.text||'Anywhere the rules allow: a red outline shows a spot that is not allowed.',why:(p,P)=>test(P,edgeGap(P),r),ai:o.ai,noise:90,zones:o.zones},p=>{if(p){Object.assign(r,{x:p.x,y:p.y,rot:p.h});G.rocks.push(r)}nx()})},k)}
 // the obstacle a token lies on (t.on), and its shape; when the obstacle is gone, the token itself
 const rockOf=t=>G.rocks.find(o=>o.rid===t.on),seatOf=t=>rockOf(t)?rockPoly(rockOf(t)):tokPoly(t);
 const rockGapOK=(P,g)=>G.rocks.every(q=>polyGap(P,rockPoly(q))>g);
@@ -6688,7 +6707,7 @@ function mArrive(l,S,k){mSeq(l,(s,nx)=>{Object.assign(s,{alive:true,docked:null,
 function mLeave(s){s.deadHull=hullDmg(s);s.alive=false;s.fled=true;for(const o of G.ships){if(o.tl===s.id){o.tl=o.tl2;o.tl2=null}else if(o.tl2===s.id)o.tl2=null}}
 const EDGE={0:0,1:1,L:'l',R:'r'};const edgeMap=()=>msTurn()?msTop()?{L:1,R:0,0:'l',1:'r'}:{L:0,R:1,0:'r',1:'l'}:msTop()?{0:1,1:0,L:'r',R:'l'}:EDGE,edgeName=(p,b)=>edgeMap()[edgeOut(p,b)];
 // whose edge is each side of the mat (bottom, top, left, right): 1 + the side, 0 = nobody's. A mission with other edges than one each says so: edges:[of role 0, of role 1]
-const matEdges=()=>{const E=MX().edges||[[0],[1]],m=edgeMap();return ['0','1','L','R'].map(k=>{const r=E.findIndex(l=>l.includes(m[k]));return r<0?0:sideOf(r)+1})};
+const matEdges=()=>{if(MX().rims)return MX().rims();const E=MX().edges||[[0],[1]],m=edgeMap();return ['0','1','L','R'].map(k=>{const r=E.findIndex(l=>l.includes(m[k]));return r<0?0:sideOf(r)+1})};
 // ---- actions of a mission: MACT(key, label, text, {when: which mission, list(s): null or [{k,l,p}], ai(s,list): index or null, go(s,choice,k), stress: also while stressed, nofree}) ----
 const MACTS=[];function MACT(a,l,d,o){MACTS.push(Object.assign({a,l,d},o));ACTS[a]=(s,i,rec,k)=>{const L=o.list(s);if(!L)return false;const c=L.length?L[i||0]:null;rec();mark(a);o.go(s,c,k);return true}}
 on('actList',(l,s)=>{if(!MX()||s.token||(s.flags.redlining))return l;for(const o of MACTS){if(o.when!==G.ms.k||(s.doneR||[]).includes(o.a)||s.stress&&!o.stress&&!exCanActStressed(s))continue;const L=o.list(s);if(!L)continue;const e={a:o.a,l:o.l,d:o.d};if(o.nofree)e.nofree=1;if(L.length)e.opts=L;if(!isHuman(s.side))e.ai=o.ai?o.ai(s,L):true;l.push(e)}return l});
@@ -6740,7 +6759,7 @@ MACT('M_steal','Steal','Roll 3 attack and 3 defence dice: more crits than dodges
 MSN.m5={box:'w2',n:'Price on the Head',d:'Hunters surprise a squadron. Only one ship is worth the money.',facs:[0,1],init:'low',win:['Destroy every hunter.','Destroy the marked ship.'],
   how:['The marked ship cost double and carries up to 2 talents.','The squadron starts in the middle, stressed, facing its own edge.','Killing the others earns the hunters nothing.'],
   squads(){let best=null,bv=0;const ex=mEx(),pool=factionPilots(0,ex).filter(k=>PILOTS[k].uniq&&PILOTS[k].pts<=50),T=upgradesFor('kael',ex).filter(u=>UPGRADES[u].slot==='T');
-    for(let i=0;i<40&&bv<147;i++){const p=pool[rnd(pool.length)],P=PILOTS[p],t=shuffle(T.filter(u=>!UPGRADES[u].only||UPGRADES[u].only(P))).slice(0,2),lead={p,u:t},own=2*P.pts+Math.max(0,t.reduce((a,u)=>a+UPGRADES[u].pts,0)-10),rest=mSq(0,150-own,{ok:Q=>uname(Q)!==uname(P),upOk:U=>!U.uniq}),c=own+squadCost(rest);if(c<=150&&c>bv){bv=c;best=[Object.assign(lead,{tag:'mark'})].concat(rest);G.ms.sum=c}}
+    for(let i=0;i<40&&bv<147;i++){const p=pool[rnd(pool.length)],P=PILOTS[p],t=shuffle(T.filter(u=>!UPGRADES[u].only||UPGRADES[u].only(P,SHIPS[P.ship]))).slice(0,2),lead={p,u:t},own=2*P.pts+Math.max(0,t.reduce((a,u)=>a+UPGRADES[u].pts,0)-10),rest=mSq(0,150-own,{ok:Q=>uname(Q)!==uname(P),upOk:U=>!U.uniq}),c=own+squadCost(rest);if(c<=150&&c>bv){bv=c;best=[Object.assign(lead,{tag:'mark'})].concat(rest);G.ms.sum=c}}
     return [best,mSq(1,90)]},
   setup(k){const f=()=>[faceIn(F1())];mShips(newcomers(F0()),{zones:[[0,3*RANGE+.01,MATX,MAT-3*RANGE-.01]],lockH:1,hs:f,text:'Anywhere beyond range 3 of both player edges, facing your own edge.'},()=>{for(const s of newcomers(F0()))s.stress=1;G.ms.dis=null;mShips(newcomers(F1()),{zones:[band(1,3)],ai:p=>-Math.abs(p.x-this.mark().x)/5-Math.abs(mp(p).y-790)/20},k)})},
   init:()=>(G.ms.sum||150)<G.pts[F1()]?F0():F1(),
@@ -7568,6 +7587,234 @@ USES.push((s,o,t)=>{if(msIs('g3b')&&s===BC()&&t.en>=4)for(const x of afoot())if(
 
 </script>
 <script>
+// ---------- the printed mission with exactly three sides (box x10, m12): everybody against everybody, one champion each (facts: content/missions.json; the parts of every mission: mission-kit.js) ----------
+// roles 0, 1, 2 = facs[0..2]; order = the order of play. The mat is turned so that side 0 always has its own edge at the bottom
+const turnQ=(p,q)=>{q=((q%4)+4)%4;let {x,y}=p;for(let i=0;i<q;i++)[x,y]=[MAT-y,x];return {x,y,h:normA((p.h||0)+q*Math.PI/2)}};// q quarter turns to the left round the middle of the mat
+const HOMEQ=[2,3,1],qOf=r=>HOMEQ[r]-HOMEQ[roleOf(0)];// on the sheet: role 0 at the top edge, role 1 at the left one, role 2 at the right one
+const fromHome=(r,p)=>turnQ(p,qOf(r));// a pose seen from the edge of role r, laid on the mat
+// the setup areas: range 1 deep and range 3 long, in the middle of the top edge, at the lower end of the left and of the right one
+const HOMEX=[[MAT/2-150,MAT/2+150],[MAT-300,MAT],[0,300]],homeZ=r=>{const [a,b]=HOMEX[r],P=[fromHome(r,{x:a,y:0}),fromHome(r,{x:b,y:RANGE})];return [Math.min(P[0].x,P[1].x),Math.min(P[0].y,P[1].y),Math.max(P[0].x,P[1].x),Math.max(P[0].y,P[1].y)]};
+const zonePoly=z=>[V(z[0],z[1]),V(z[2],z[1]),V(z[2],z[3]),V(z[0],z[3])];
+// is there still room for n more round pieces (radius r) more than gap apart from everything in the list? ok(p) = may one stand here? A search that gives up after a while and then says yes
+const gridOf=([x0,y0,x1,y1])=>Array.from({length:100},(_,i)=>({x:x0+(x1-x0)*(i%10)/9,y:y0+(y1-y0)*(i/10|0)/9}));
+function roomFor(n,r,gap,ok,box,grid){if(n<1)return true;const C=(grid||gridOf(box)).filter(ok);let tried=0;
+  const go=(L,n)=>{if(!n)return true;if(L.length<n)return false;for(let i=0;i<L.length;i++){if(tried++>1500)return true;if(go(L.slice(i+1).filter(q=>near(q,L[i])>2*r+gap),n-1))return true}return false};return go(C,n)}
+// asteroids: what the ones already lying there leave free is worked out once for each of them
+let RROOM={};const rockRoom=(n,P,gap,box,ok)=>{if(n<1)return true;const k=[G.seed,G.rocks.length,gap,box].join();if(RROOM.k!==k||RROOM.g!==G)RROOM={k,g:G,l:gridOf(box).filter(p=>(!ok||ok(p))&&G.rocks.every(o=>polyPointDist(p,rockPoly(o))>40+gap))};let cx=0,cy=0,far=0;for(const p of P){cx+=p.x/P.length;cy+=p.y/P.length}for(const p of P)far=Math.max(far,Math.hypot(p.x-cx,p.y-cy));
+  return roomFor(n,40,gap,p=>{const d=Math.hypot(p.x-cx,p.y-cy);return d>40+gap+far||d>40+gap&&polyPointDist(p,P)>40+gap},box,RROOM.l)};
+
+// when a start zone is full, the ship starts at the nearest free spot beside it
+function squeeze(s,z,k){const b=B(s)+2,c={x:(z[0]+z[2])/2,y:(z[1]+z[3])/2},h=inward(c,s.side);let best=null,bd=1e9;for(let x=b/2+2;x<MATX-b/2-2;x+=8)for(let y=b/2+2;y<MAT-b/2-2;y+=8){const p={x,y,h},d=near(p,c);if(d>=bd||offBoard(p,b))continue;const P=corners(p,b);if(alive().some(o=>o!==s&&!o.flags.unplaced&&polyOverlap(P,corners(o,B(o))))||G.rocks.some(o=>polyOverlap(P,rockPoly(o))))continue;bd=d;best=p}
+  if(best){Object.assign(s,best);lg(s.side,`${sname(s)} starts beside its zone: there is no room inside.`)}k()}
+// like mShips, with that way out
+function mShipsIn(l,S,z,k){let n=0;mSeq(l.slice().sort((a,b)=>psOf(a)-psOf(b)),(s,nx)=>{const X=Object.assign({},S,S.per?S.per(s,n++):{}),w=X.why;X.why=(p,P)=>offBoard(p,B(s))?'Off the mat':w?w(p,P):'';mShip(s,X,p=>p?nx():squeeze(s,z,nx))},k)}
+const ORDERS=[['Weave','+1 agility until the end of the round'],['First shot','counts as pilot skill 12 in combat'],['Steady hands','every maneuver is green this round']];
+const given=(s,o)=>msIs('m12')&&(G.ms.give||[]).some(g=>g.id===s.id&&g.o===o&&(o===2||g.up));
+MSN.m12={box:'x10',with:['w1','w2'],big:1,bigL:['One champion each','100 points each'],n:'Three Hunters',d:'Three hunters want the same prize. Everybody fights everybody, one is left.',facs:[0,1,2],order:[1,0,2],stars:['Jax Harrow','Bram Voss','Beta Reaver'],
+  win:['Be the last side flying.','Be the last side flying.','Be the last side flying.'],
+  how:['Two rivals, and they fight each other, too.','A side that loses its champion is out: its other ships are lost with it.','Every round you may give your champion, or a friend at range 1-3 of it, one of 3 secret orders. Each order works once.'],
+  squads(){if(!G.ms.big)return [SQ('jax+u_brakk+u_slip+t_lucky'),SQ('bram+u_beam+u_seismic+m_stealth+u_will'),SQ('reavb+u_ionlance+u_mangle+u_corr+u_hotshot+u_seismic+t_link')];const a=mSq(0,100,{max:7}),ban=l=>l.flatMap(e=>[PILOTS[e.p]].concat(e.u.map(u=>UPGRADES[u]))).filter(X=>X.uniq).map(uname),no=l=>({max:7,ok:P=>!P.uniq||!l.includes(uname(P)),upOk:U=>!U.uniq||!l.includes(uname(U))}),b=mSq(1,100,no(ban(a)));return [a,b,mSq(2,100,no(ban(a).concat(ban(b))))]},
+  rims(){const E=[0,0,0,0],at=['0','R','1','L'],ix={0:0,1:1,L:2,R:3};for(const r of [0,1,2])E[ix[at[((qOf(r)%4)+4)%4]]]=sideOf(r)+1;return E},// whose edge is the bottom, the top, the left and the right one
+  setup(k){const M=G.ms,by=i=>this.order[i%3],Z=[0,1,2].map(homeZ);M.left=[[0,1,2],[0,1,2],[0,1,2]];M.out=[];M.fell={};M.give=[];
+    const free=p=>Z.every(z=>polyPointDist(p,zonePoly(z))>40);
+    mRocks(6,by,(P,E)=>Z.some(z=>polyOverlap(P,zonePoly(z)))?'Not inside a start zone':!rockGapOK(P,2*RANGE)?'Too close to another asteroid':!rockRoom(5-G.rocks.length,P,2*RANGE,[40,40,MAT-40,MAT-40],free)?'No room would be left for the others':'',()=>
+      mSeq(this.order,(r,nx)=>mShipsIn(newcomers(sideOf(r)),{zones:[Z[r]],hs:()=>[fromHome(r,{x:0,y:0,h:Math.PI/2}).h],text:'In your start zone, facing any way.',per:()=>({ai:G.ms.big?p=>-near(p,{x:Z[r][0],y:Z[r][1]})/3:p=>-near(p,{x:(Z[r][0]+Z[r][2])/2,y:(Z[r][1]+Z[r][3])/2})/9})},Z[r],nx),()=>
+        mSeq(this.order,(r,nx)=>{const l=newcomers(sideOf(r));mWhich(sideOf(r),'lead','Who is your champion?','If this ship is lost, all your ships are lost.',l.length>1?l:[],null,strong,s=>{(M.lead=M.lead||{})[r]=(s||l[0]).id;nx()})},k)),{text:'Outside the three start zones and beyond range 2 of the other asteroids.'})},
+  lead:r=>ship((G.ms.lead||{})[r]),isLead:s=>Object.values(G.ms.lead||{}).includes(s.id),
+  // start of a round: each side may lay one unused order face down
+  plan(k){const M=G.ms;M.give=[];mSeq(this.order.filter(r=>!M.out.includes(r)),(r,nx)=>{const side=sideOf(r),c=this.lead(r),L=M.left[r];if(!c.alive||!L.length)return nx();const who=fleet(r).filter(s=>within(s,c,3)),lay=(o,s)=>{M.give.push({r,id:s.id,o});L.splice(L.indexOf(o),1);mark('order'+o);lg(side,`${sideName(side)} lays a secret order on ${sname(s)}.`);nx()};
+      mAsk(side,'order','Give a secret order?',`It works this round and once only. Rivals see it when the ships move.`,L.map(o=>({k:''+o,l:ORDERS[o][0]+': '+ORDERS[o][1]})).concat([{k:'-',l:'No order this round',pri:1}]),()=>this.pickOrder(r,c),a=>{if(a==='-')return nx();if(who.length<2)return lay(+a,c);mWhich(side,'orderto','Which ship gets the order?','Your champion, or a friend at range 1-3 of it.',who,null,l=>c,s=>lay(+a,s))})},()=>{G.phase='plan';k()})},
+  pickOrder(r,c){const L=G.ms.left[r],E=enemiesOf(c),d=Math.min(...E.map(e=>near(e,c))),has=o=>L.includes(o);if(d>520)return '-';if(c.stress&&has(2))return '2';const hot=E.filter(e=>threatTo(e,soon(e),c,soon(c))>0).length;
+    if(has(0)&&(hot>1||hot&&remaining(c)<6))return '0';if(has(1)&&d<330&&E.some(e=>psOf(e)>=psOf(c)))return '1';return has(0)&&hot&&rnd(2)?'0':'-'},
+  act(k){for(const g of G.ms.give){const s=ship(g.id);if(!s.alive)continue;g.up=1;if(g.o===1)s.flags.psT=12;mark('reveal');lg(s.side,`${sname(s)} has the order ${ORDERS[g.o][0]}: ${ORDERS[g.o][1]}.`)}k()},
+  endEnd(k){G.ms.give=[];k()},
+  lost(s){const M=G.ms;for(const r of [0,1,2])if(this.lead(r)===s&&!M.fell[r])M.fell[r]={ps:G.inCombat&&G.cur?psOf(ship(G.cur)):null}},
+  // out only after every attack of the same pilot skill
+  shooting:f=>!!f&&f.ps!=null&&G.inCombat&&G.oi<G.order.length&&psOf(ship(G.order[G.oi]))===f.ps,
+  check(){const M=G.ms;for(const r of [0,1,2])if(!M.out.includes(r)&&!inPlay(this.lead(r))&&!this.shooting(M.fell[r])){M.out.push(r);const l=crew(r).filter(s=>s.alive);lg(sideOf(r),`${sayWho(r)} lost its champion and is out.`);for(const s of l)if(s.alive)destroy(s,`${sname(s)} gives up the hunt.`);if(G.winner)return true}
+    const L=[0,1,2].filter(r=>!M.out.includes(r));return L.length>1?false:L.length?mWin(L[0],'every rival is gone.'):mDraw('the last champions fell together.')},
+  line(r){const L=[0,1,2].filter(x=>x!==r&&!G.ms.out.includes(x));return G.ms.out.includes(r)?'Your champion is lost: you are out. The others fight on.':!L.length?'':`Destroy ${L.map(x=>`${this.lead(x)?shortName(this.lead(x)):'a champion'} (${sayWho(x)})`).join(' and ')}.`},
+  marks(s){const g=G.ms.give.find(g=>g.id===s.id),r=roleOf(s.side);return [this.isLead(s)&&crew(r).length>1?'Champion':'',g?g.up||isHuman(s.side)?ORDERS[g.o][0]:'Secret order':''].filter(Boolean).join(', ')},
+  goal(s,p){const t=[0,1,2].map(r=>this.lead(r)).filter(t=>t.side!==s.side&&t.alive).sort((a,b)=>remaining(a)*30+near(a,s)-remaining(b)*30-near(b,s))[0];return mHunt(s,p,t,.8)},
+  worth(s,d){return this.isLead(d)?1.4:1}};
+on('agi',s=>given(s,0)?1:0);on('color',(c,s)=>given(s,2)?'g':c);
+
+</script>
+<script>
+// ---------- the campaign of the trade route (box x20): five battles around one cruiser that picks its friends (facts: content/missions.json c1 to c3; rosters and progress sheet: campaigns.js) ----------
+// role 0 = the outlaws with the cruiser, role 1 = the opponent. One command may fly ships of several factions (mix:1): friends are the ships of the same command
+const TR=()=>bigs(0,'trader')[0],offP=P=>P.some(offPt),aliveTR=()=>!!TR()&&TR().alive;
+const allyShips=()=>smalls(0).filter(s=>facOf(s)!==2),ownShips=()=>smalls(0).filter(s=>facOf(s)===2);
+// the cruiser's own cards are printed on its sheet, n points more for a battle outside the campaign
+const cruiser=n=>bigFit('trader1',['u_heavyt'],n).e,GNAT=()=>({p:'gnatling',u:['t_heavy','u_arc','m_ionflow']}),noDup=l=>{const ban=l.flatMap(e=>[PILOTS[e.p]].concat(e.u.map(u=>UPGRADES[u]))).filter(X=>X.uniq).map(uname);return {ok:P=>!P.uniq||!ban.includes(uname(P)),upOk:U=>!U.uniq||!ban.includes(uname(U))}};
+const xSquad=(f,n,o,l)=>mSq(f,n,Object.assign({},noDup(l||[]),o));
+// who won before: from the campaign, else a die
+function prevWon(k){const M=G.ms;if(M.cp&&M.cp.prev!=null)M.prev=M.cp.prev;else{const f=rollN(ATK_FACES,1)[0];M.prev=f==='hit'||f==='crit'?0:1;lg(-1,`Who won the battle before? The die shows ${f}: ${sideName(sideOf(M.prev))}.`)}k()}
+// energy on the ship card only; the cards start empty, no sheet of this campaign fills them
+const onlyShip=(s,n)=>{for(const x of sects(s))for(const u of x.ups)if(UPGRADES[u.id].en)u.en=0;tank(s).en=Math.min(n==null?99:n,cap(s))};
+// a ship from the reserve joins: S = where, none = the button to do without
+function mCall(side,e,S,none,put){addShip(side,{p:e.p,u:(e.u||[]).slice(),tag:e.id||e.tag});const s=G.ships[G.ships.length-1];if(e.id)s.tag=e.id;mShip(s,Object.assign({key:'reinforce'},S),p=>{if(!p){G.ships.splice(G.ships.indexOf(s),1);return put(null)}mark('reinforce');lg(side,`${sname(s)} joins the fight.`);hkSeq('deployed',()=>put(s),s)},none)}
+const eName=e=>`${PILOTS[e.p].n}, ${pilotCost(e)} points`,eBest=l=>l.slice().sort((a,b)=>pilotCost(b)-pilotCost(a))[0];
+const CMS=o=>Object.assign({box:'x20',needs:['x10'],with:['x10','w1','w2'],camp:'C',huge:1,mix:1,alone:1,init:0,ready(k){cpDamage(TR(),k)},hugeGoal:(s,p)=>bigSafe(s,p,4),worth:(s,d)=>d.huge?1.6:1},o);
+// dice of a try that is no attack: a attack dice against d defence dice, nothing is modified. True = at least 1 hit or crit is left
+function mTry(s,word,a,d){const A=rollN(ATK_FACES,a),D=rollN(DEF_FACES,d),ok=cnt(A,'hit')+cnt(A,'crit')>cnt(D,'evade');mark(ok?'tryok':'tryno');lg(s.side,`${sname(s)} ${word}: ${diceText(A)} against ${diceText(D)}. ${ok?'It works!':'It fails.'}`);return ok}
+
+// c1: three squadrons on the mat, the outlaws pick their friends in round 1
+const discWhy=c=>(p,P)=>{const at=cornerP(c);return P.some(q=>near(q,at)>3*RANGE)?'Not within range 3 of the corner':''},inDisc=(c,o)=>Object.assign({zones:[cornerZ(c,3)],why:discWhy(c),text:'Within range 3 of the lit corner.',hs:()=>[Math.atan2(MAT/2-cornerP(c).y,MATX/2-cornerP(c).x)],ai:p=>-Math.abs(near(p,cornerP(c))-190)/8},o);
+const FN=f=>FACTIONS[f].n;
+MSN.c1=CMS({edges:[[],[]],n:'Sale Gone Bad',d:'A secret sale, a buyer and a patrol. The outlaws must pick a side at once.',facs:[2,1],roles:['Outlaws with the cruiser','Both squadrons, then one of them'],start:r=>r?'Your two squadrons start in opposite corners.':'You start in the bottom left corner.',
+  win:['After round 8 the cruiser and 1 small or large ship still fly.','Destroy the cruiser, or all its small and large friends.'],
+  how:['Round 1: the outlaws pick the Compact or the Armada as friends and fly their ships, too.','After round 1 up to 60 points of new enemies come from the corner behind.','The cruiser and 1 friend must last 8 rounds.'],
+  squads(){return this.draw({})},draw(){const a=xSquad(1,60,{max:5}),b=xSquad(0,60,{max:5},a),c=xSquad(1,60,{max:5},a.concat(b)),d=xSquad(0,60,{max:5},a.concat(b,c));if(G.ms)G.ms.res=[[],c.concat(d)];return [[{p:'trader1',u:['u_heavyt'],fix:1},GNAT()],a.concat(b)]},
+  setup(k){const M=G.ms;if(M.cp)M.res=M.cp.res;G.nm={[F1()]:'Compact and Armada'};const box=[3*RANGE+40,3*RANGE+40,MATX-3*RANGE-40,MAT-3*RANGE-40],cs=[0,1,2,3].map(i=>({x:box[i%2*2],y:box[i>1?3:1]}));
+    mSteps([nx=>mRocks(4,()=>0,(P,E)=>E.min<=3*RANGE?'Too close to an edge':!rockGapOK(P,RANGE)?'Too close to another asteroid':!rockRoom(3-G.rocks.length,P,RANGE,box)?'No room would be left for the others':'',nx,{ai:p=>-Math.min(...cs.map(c=>near(p,c)))/2,zones:[[3*RANGE,3*RANGE,MATX-3*RANGE,MAT-3*RANGE]],text:'In the middle: beyond range 3 of every edge and range 1 of the others.'}),
+      nx=>mShip(TR(),inDisc('bl',{whole:1,ai:p=>-near(p,cornerP('bl'))/9}),()=>nx()),
+      nx=>mShipsIn(smalls(0),inDisc('bl'),cornerZ('bl',3),nx),
+      nx=>mShipsIn(smalls(1).filter(s=>facOf(s)===1),inDisc('tl'),cornerZ('tl',3),nx),
+      nx=>mShipsIn(smalls(1).filter(s=>facOf(s)===0),inDisc('br'),cornerZ('br',3),nx),
+      nx=>{onlyShip(TR(),4);nx()}],k)},
+  plan(k){const M=G.ms;if(G.round!==1||M.ally!=null)return k();const L=f=>smalls(1).filter(s=>facOf(s)===f),v=f=>L(f).reduce((a,s)=>a+s.cost,0)+rnd(12);
+    mAsk(F0(),'ally','Who are your friends?','You fly their ships from now on. The others are your enemies.',[0,1].map(f=>({k:''+f,l:`Help the ${FN(f)}`,p:mid1(L(f)),b:60})),()=>v(0)>v(1)?'0':'1',a=>{const f=+a,l=L(f);M.ally=f;for(const s of l){s.side=F0();s.own=0;G.pts[F0()]+=s.cost;G.pts[F1()]-=s.cost}G.fac[F1()]=1-f;G.nm=null;M.rk=(M.rk||0)+1;/* new colours on the mat */mark('ally'+f);lg(F0(),`${sideName(F0())} joins forces with the ${FN(f)}. Enemies: the ${FN(1-f)}.`);
+      const turn=s=>{s.h=normA(s.h+Math.PI);s.turnd=!s.turnd;mark('turn')};
+      if(!isHuman(F0())){for(const s of l){const E=enemiesOf(s).sort((a,b)=>near(a,s)-near(b,s))[0];if(E&&dot(sub(E,s),fwd(s.h))<0)turn(s)}return k()}
+      const again=()=>ask(F0(),'turn','Turn your new friends round?','Tap a ship to turn it by 180 degrees.',l.map(s=>({k:s.id,l:(s.turnd?'Turn back ':'Turn ')+shortName(s),p:{x:s.x,y:s.y,h:s.h},b:B(s)})).concat([{k:'-',l:'Ready',pri:1}]),a=>{if(a==='-')return k();turn(ship(a));again()});again()})},
+  endEnd(k){const M=G.ms;if(G.round>=8){mWin(0,'the cruiser lasted 8 rounds.');return k()}if(G.round!==1)return k();const l=M.res[1].filter(e=>facP(e.p)===1-M.ally);let sum=0;
+    mSeq(l,(e,nx)=>{if(sum+pilotCost(e)>60)return nx();mCall(F1(),e,inDisc('tr',{ai:p=>-near(p,mid(TR()))/9}),'Leave it in the reserve',s=>{if(s)sum+=s.cost;G.phase='end';nx()})},k)},
+  check(){if(!inPlay(TR()))return mWin(1,'the cruiser is lost.');return smalls(0).some(inPlay)?false:mWin(1,'the cruiser has no friends left.')},
+  line(r){const n=smalls(0).filter(inPlay).length;return G.ms.ally==null?(r?'The outlaws choose who they help.':'Choose who you help.'):r?`Destroy the cruiser or its last ${pl(n,'friend')}. Round ${G.round} of 8.`:`Keep the cruiser and 1 friend alive: round ${G.round} of 8. Enemies: ${FN(1-G.ms.ally)}.`},
+  marks:s=>'',hugeGoal:(s,p)=>bigSafe(s,p,8-G.round),
+  goal(s,p){if(!TR().alive)return 0;return s.side===F1()?hitBig(s,p,TR(),.9):mGuard(s,p,TR(),340)}});
+const mid1=l=>l.length?{x:l.reduce((a,s)=>a+s.x,0)/l.length,y:l.reduce((a,s)=>a+s.y,0)/l.length,h:0}:{x:MATX/2,y:MAT/2,h:0};
+
+// c2a: five data tokens on the enemy ships; three over the far edge decide
+const touchSpots=(c,b,r)=>{const o=[];for(let i=0;i<4;i++)for(const t of [-.5,0,.5]){const f=c.h+i*Math.PI/2;o.push(Object.assign(add(add(c,mul(fwd(f),b/2+r+1)),mul(leftOf(f),b*t)),{h:0}))}return o};
+const gapH=(s,P)=>s.huge?bigGap(foreOf(s),P):polyGap(corners(s,B(s)),P);
+const looseIntel=()=>toksOf('intel');
+MSN.c2a=CMS({size:[3,6],n:'Data Raid',d:'A fleet carries five data tokens. The outlaws and their new friends want three of them.',facs:[2,1],roles:['Raiders with the cruiser','The fleet with the data'],start:()=>'You start at the left end.',
+  win:['Bring 3 data tokens over the enemy edge.','Bring 3 data tokens over the outlaws\' edge, or destroy all of them.'],
+  how:['Raiders at range 1 of a data carrier may steal instead of shooting. The cruiser does it at range 1-3.','A lost carrier drops its data. Any ship at range 1 may pick 1 up: an action.','Raiders kept back join after combat, at range 1 of any edge.'],
+  squads(){return this.draw({})},draw(){const c=cruiser(10);return [[c].concat(xSquad(2,100,{min:3,max:8},[c])),mSq(1,150,{min:5,max:10})]},
+  setup(k){const M=G.ms;M.away=[0,0];M.drops=[];const S=smalls(1);for(const s of G.ships)s.intel=0;
+    mSteps([prevWon,nx=>mRocks(9,()=>0,usual(1,1),nx,{deb:i=>i>5,ai:p=>-Math.abs(toEdge(0,p)-MD()/2-60)/6}),
+      nx=>mShipsIn(S,{zones:[band(1,3)],hs:()=>[ahead(1)],text:'Within range 3 of your edge.',per:(s,n)=>({ai:p=>spreadX(n)(p)-Math.abs(toEdge(1,p)-230)/20})},band(1,3),nx),
+      nx=>{let i=0;const more=()=>{const l=S.filter(s=>s.intel<(s.base==='L'?2:1));if(i>=5||!l.length)return nx();i++;mWhich(F1(),'intel',`Who carries data token ${i} of 5?`,'A small ship takes 1, a large ship up to 2.',l,null,l=>l.slice().sort((a,b)=>remaining(b)+b.agi*2-remaining(a)-a.agi*2)[0],s=>{s.intel++;more()})};more()},
+      nx=>{const max=M.prev===0?2:1,held=[];const more=()=>{const l=smalls(0).filter(s=>!held.includes(s));if(held.length>=max||l.length<2)return nx();const take=s=>{if(!s)return nx();held.push(s);holdBack(s);s.flags.unplaced=false;more()};if(!isHuman(F0()))return take(l.slice().sort((a,b)=>a.cost-b.cost)[0]);askNames(F0(),'hold',`Keep a ship back? ${held.length} of ${max}`,'It may join after any combat, at range 1 of any edge.',l,'No, all fly now',take)};more()},
+      nx=>mShip(TR(),{whole:1,zones:[band(0,6)],hs:()=>[ahead(0),ahead(0)+.35,ahead(0)-.35],text:'Within 2 rulers (range 6) of your edge.',ai:p=>-Math.abs(toEdge(0,p)-430)/9-Math.abs(um(p).x-MW()/2)/12},()=>nx()),
+      nx=>mShipsIn(smalls(0).filter(s=>s.alive),{zones:[band(0,6)],hs:()=>[ahead(0)],text:'Within 2 rulers (range 6) of your edge.',per:(s,n)=>({ai:p=>spreadX(n+1)(p)-Math.abs(toEdge(0,p)-560)/7})},band(0,6),nx),
+      nx=>{onlyShip(TR());nx()}],k)},
+  held:()=>G.ships.filter(s=>s.side===F0()&&s.docked==='wait'),
+  // held ships, and data that fell while a person had no time to lay it down
+  settle(k){const M=G.ms,l=M.drops;M.drops=[];mSeq(l,(d,nx)=>{const t=tokById(d.t);if(!t||!isHuman(d.side))return nx();G.toks=G.toks.filter(x=>x!==t);const base=corners(d.at,d.b),pt=()=>G.toks.push(t);
+      mPut(d.side,{kind:'tok',tok:t,key:'token',what:'data token',lockH:1,hs:()=>[0],title:'Lay down the data',text:d.touch?'It must touch the base of the lost ship.':'Within range 1 of where the ship left.',zones:[[d.at.x-170,d.at.y-170,d.at.x+170,d.at.y+170]],spots:null,also:[{x:t.x,y:t.y,h:0}].concat(touchSpots(d.at,d.b,t.r)),noise:0,ai:p=>-near(p,t),why:(p,P)=>{const g=polyGap(P,base);return d.touch?g>8?'It must touch the lost ship':polyPointDist(p,base)<t.r-6?'On top of the lost ship':'':g>RANGE?'Too far from where the ship left':''}},p=>{if(p){t.x=p.x;t.y=p.y}pt();nx()})},k)},
+  drop(s){const n=s.intel,b=B(s),off=offBoard(s,b),side=off?s.side:s.side===F0()?F1():F0();s.intel=0;const at={x:s.x,y:s.y,h:s.h},C=off?Array.from({length:60},(_,i)=>({x:s.x+Math.cos(i*Math.PI/6)*(20+i*1.6),y:s.y+Math.sin(i*Math.PI/6)*(20+i*1.6),h:0})).filter(p=>polyGap(circle(p,SAT_R),corners(at,b))<=RANGE):touchSpots(at,b,SAT_R);
+    const ok=C.filter(p=>!offP(circle(p,SAT_R))),L=o=>Math.min(999,...alive().filter(x=>(x.side===side)===o&&x!==s).map(x=>near(x,p0))),v=p=>{p0=p;return L(false)-L(true)};let p0=null;ok.sort((a,c)=>v(c)-v(a));
+    for(let i=0;i<n;i++){const p=ok[i%Math.max(1,ok.length)]||{x:Math.max(SAT_R,Math.min(MATX-SAT_R,s.x)),y:Math.max(SAT_R,Math.min(MAT-SAT_R,s.y))},t=addTok({k:'intel',r:SAT_R,x:p.x,y:p.y});G.ms.drops.push({t:t.id,side,at,b,touch:!off})}mark('drop');lg(side,`${pl(n,'data token')} of ${sname(s)} ${n>1?'lie':'lies'} on the mat.`)},
+  lost(s){if(s.intel)this.drop(s)},
+  cbt(k){this.settle(k)},endStart(k){this.settle(k)},
+  cbtEnd(k){this.settle(()=>{const l=this.held();if(!l.length)return k();const E=fleet(1).filter(s=>s.intel).concat(fleet(1)),zones=[band(0,1),band(1,1),sideBand('l',1),sideBand('r',1)],go=s=>{if(!s)return k();Object.assign(s,{alive:true,docked:null,dial:0,x:-400,y:-400,intel:0});mShip(s,{key:'reinforce',zones,text:'Anywhere within range 1 of an edge.',ai:p=>E.length?-Math.abs(near(p,E[0])-150)/9:0},p=>{if(p){mark('ambush');lg(s.side,`Ambush! ${sname(s)} joins the fight.`)}else holdBack(s);G.phase='combat';k()},isHuman(s.side)?'Not this round':null)};
+      if(isHuman(F0())){if(l.length>1)return askShipName(F0(),l,go);return go(l[0])}const near1=E.some(e=>{const g=edgeGap(corners(e,B(e)));return g.min<2*RANGE});go(near1||G.round>=3?l[0]:null)})},
+  range:s=>s.huge?3*RANGE:RANGE,
+  instead(s){if(s.side!==F0())return [];return enemiesOf(s).filter(e=>e.intel>0&&gapH(s,corners(e,B(e)))<=this.range(s)).sort((a,b)=>a.agi-b.agi).map(e=>e.id)},
+  // the better of the printed primary value and the value of a ready secondary weapon
+  force:s=>Math.max(s.atk||0,...s.ups.filter(u=>!u.gone&&!u.cov&&UPGRADES[u.id].wpn).map(u=>UPGRADES[u.id].wpn.atk||0)),
+  word:'Steal',wordFor:'data',wordHint:'Steal data, or shoot',
+  doInstead(s,id,k){const d=ship(id);if(mTry(s,`reaches for the data of ${sname(d)}`,this.force(s),d.agi)){d.intel--;s.intel=(s.intel||0)+1;fx('token',{id:s.id,k2:'focus'})}k()},
+  fleeOK:(s,e)=>s.intel>0&&e===(s.side===F0()?1:0),exit(s,p,q){return s.type==='trader'&&s.intel>0&&outEdge(p,q)===1},
+  flee(s){const r=roleOf(s.side),M=G.ms;M.away[r]+=s.intel;lg(s.side,`${sname(s)} carries ${pl(s.intel,'data token')} away: ${M.away[r]} of 3.`);s.intel=0;checkWin()},
+  check(){const M=G.ms;if(M.away[0]>=3)return mWin(0,'three data tokens are theirs.');if(M.away[1]>=3)return mWin(1,'the data is safe.');return crew(0).length?false:mWin(1,'every raider is destroyed.')},
+  line(r){const M=G.ms,n=fleet(r).reduce((a,s)=>a+(s.intel||0),0);return r?`Fly the data over the outlaws' edge: ${M.away[1]} of 3 away, ${n} aboard. Or destroy every raider.`:`Steal data and fly it over the enemy edge: ${M.away[0]} of 3 away, ${n} aboard.`},
+  marks:s=>s.intel?`Data ${s.intel}`:'',
+  goal(s,p,m){const r=roleOf(s.side),t=1-r,run=q=>msFleeOK(s,q)?34:-Math.max(0,toEdge(t,q))/15,M=G.ms,all=M.away[r]+fleet(r).reduce((a,x)=>a+(x.intel||0),0);if(s.intel&&(r||all>=3||remaining(s)<3||toEdge(t,s)<500||!enemiesOf(s).some(e=>e.intel)))return mLook(s,p,m,run)-(mWayOut(s,p,m,2)||toEdge(t,p)<220?0:20)+mDodge(s,p,r?.35:.25);
+    const L=looseIntel(),mates=fleet(r).filter(x=>!x.huge&&!x.intel),T=L.slice().sort((a,b)=>near(a,s)-near(b,s))[0];if(T&&mates.slice().sort((a,b)=>near(a,T)-near(b,T)).indexOf(s)<2)return mLook(s,p,m,q=>{const g=polyGap(corners(q,B(s)),tokPoly(T));return g<=RANGE?13:-(g-RANGE)/11});
+    const C=enemiesOf(s).filter(e=>e.intel).sort((a,b)=>near(a,s)-near(b,s)+(r?0:(toEdge(0,a)-toEdge(0,b))*.5))[0];if(!C)return enemiesOf(s).length?0:-Math.abs(toEdge(1,p)-300)/40;if(r)return mHunt(s,p,C,1.6);const e=soon(C);return mHunt(s,p,C,1.7)+(baseDist(p,B(s),e,B(C))<=RANGE?4:0)},
+  hugeGoal(s,p){if(s.intel)return runTo(s,p,1);const C=fleet(1).filter(e=>e.intel).sort((a,b)=>near(a,s)-near(b,s))[0];return bigSafe(s,p,4)-(C?Math.max(0,near(p,soon(C))-260)/40:0)},
+  worth:(s,d)=>d.intel?1.8+d.intel*.3:d.huge?1.3:1});
+MACT('M_salvage','Take the data','Pick up 1 data token at range 1.',{when:'c2a',list(s){const l=looseIntel().filter(t=>gapH(s,tokPoly(t))<=RANGE);return l.length?l.map((t,i)=>({k:t.id,l:'Take the data'+(l.length>1?' '+(i+1):''),p:t,b:40})):null},ai:()=>0,
+  go(s,c,k){dropTok(tokById(c.k));s.intel=(s.intel||0)+1;lg(s.side,`${sname(s)} picks up a data token.`);k()}});
+const askShipName=(side,l,fn)=>ask(side,'which','Which ship joins?','It was kept back.',l.map(s=>({k:s.id,l:s.name})).concat([{k:'-',l:'Nobody this round'}]),a=>fn(a==='-'?null:ship(a)));
+
+// c2b: two tables at once. Table A is the left one on the map, table B the right one
+const tabZ=n=>mz(n?[MAT+SEAMW,0,MATX,MAT]:[0,0,MAT,MAT]),onTab=(s,n)=>inZone([V(s.x,s.y)],tabZ(n)),jmp=n=>toksOf('jump').find(t=>t.n==='AB'[n]);
+const tokBox=(t,r)=>{const z=around(t,r+SAT_R+85),o=tabZ(onTab(t,1)?1:0);return [Math.max(z[0],o[0]),Math.max(z[1],o[1]),Math.min(z[2],o[2]),Math.min(z[3],o[3])]};
+// a ship leaves one point and comes out at the other; its locks and all locks on it are gone
+function mJump(s,t,k){const old={x:s.x,y:s.y,h:s.h};s.x=s.y=-400;mShip(s,{key:'reinforce',zones:[tokBox(t,RANGE)],text:`Within range 1 of jump point ${t.n}.`,why:(p,P)=>near1(P,t)?'':'Too far from the jump point',ai:p=>-(enemiesOf(Object.assign({},s,p)).reduce((a,e)=>a+threatTo(e,e,s,p),0))*9-Math.max(0,120-Math.min(...[0,1].map(i=>{const z=tabZ(onTab(t,1)?1:0);return Math.min(p.x-z[0],z[2]-p.x,p.y-z[1],z[3]-p.y)})))/3},p=>{
+  if(!p)Object.assign(s,old);else{s.tl=s.tl2=null;for(const o of G.ships){if(o.tl===s.id){o.tl=o.tl2;o.tl2=null}else if(o.tl2===s.id)o.tl2=null}mark('jump');lg(s.side,`${sname(s)} jumps to table ${t.n}.`)}G.phase='combat';k(!!p)},'Stay here')}
+MSN.c2b=CMS({edges:[[],[]],tables:2,n:'Prisoner Run',d:'Two battles at once: a prison convoy on one table, the way out on the other.',facs:[2,0],init:1,roles:['Guard the prison convoy','Free the prisoners'],start:r=>`You fly on both tables. Table A is the ${msTop()?'right':'left'} one.`,
+  win:['Destroy ships with 3 prisoners in all, or clear table A of enemies.','Bring 3 prisoners to table A.'],
+  how:['Two tables: only the jump points A and B connect them, at the start of combat.','Rescuers at range 1 of the cruiser may free a prisoner instead of shooting. Its shields help it.','3 prisoners on table A at the end of a round win. If no rescuer is left there, all is lost.'],
+  squads(){return this.draw({})},draw(){const c=cruiser(10),a=xSquad(1,30,{max:2},[c]),n=100-squadCost(a);return [[c].concat(a,xSquad(2,n,{min:2,max:6},[c].concat(a))),mSq(0,150,{min:4,max:9})]},
+  setup(k){const M=G.ms;M.freed=0;M.dead3=0;for(const s of G.ships)s.pris=0;const E=smalls(1),own=ownShips(),ally=allyShips(),raid=[],esc=[],conv=[],rear=[],bt=n=>{const z=tabZ(n);return [z[0]+40,z[1]+40,z[2]-40,z[3]-40]};
+    const rocks=n=>nx=>{let q=0;const have=G.rocks.length;mRocks(6,()=>1,(P,E)=>!rockGapOK(P,2*RANGE)?'Too close to another obstacle':!rockRoom(5-(G.rocks.length-have),P,2*RANGE,bt(n))?'No room would be left for the others':'',nx,{deb:i=>i>2,zones:[tabZ(n)],text:`On table ${'AB'[n]}, beyond range 2 of the other obstacles.`})};
+    const point=n=>nx=>mPut(F1(),{kind:'tok',tok:{k:'jump',r:SAT_R,n:'AB'[n]},key:'token',what:'jump point '+'AB'[n],zones:[tabZ(n)],title:`Place jump point ${'AB'[n]}`,text:`Anywhere on table ${'AB'[n]}, not touching an obstacle.`,why:(p,P)=>!rockGapOK(P,0)?'It touches an obstacle':'',ai:p=>{const z=tabZ(n);return -near(p,{x:(z[0]+z[2])/2,y:(z[1]+z[3])/2})/(n?5:4)}},p=>{const z=tabZ(n);p=p||{x:(z[0]+z[2])/2,y:(z[1]+z[3])/2};addTok({k:'jump',r:SAT_R,n:'AB'[n],x:p.x,y:p.y});nx()});
+    const all=(l,t,S,nx)=>mShipsIn(l,Object.assign({zones:[tabZ(t)],hs:p=>{const z=tabZ(t),c={x:(z[0]+z[2])/2,y:(z[1]+z[3])/2};return [Math.atan2(c.y-p.y,c.x-p.x)]}},S),tabZ(t),nx),farOf=r=>(p,P)=>fleet(r).some(o=>!o.flags.unplaced&&gapH(o,P)<=3*RANGE)?'Too close to an enemy':'';
+    mSteps([prevWon,rocks(0),rocks(1),point(0),point(1),
+      // the rescuers divide: at least 2 on table A
+      nx=>{if(!isHuman(F1())){const l=E.slice().sort((a,b)=>a.cost-b.cost);let c=0;for(const s of l)if(esc.length<2||c+s.cost<=60&&l.length-esc.length>2){esc.push(s);c+=s.cost}raid.push(...E.filter(s=>!esc.includes(s)));return nx()}
+        const more=()=>{const l=E.filter(s=>!esc.includes(s));if(l.length<2){raid.push(...l);return nx()}/* somebody has to raid, else the battle is lost at once */askNames(F1(),'split',`Who holds table A? ${esc.length} so far`,'They wait at the way out: at least 2 ships. All others raid the convoy on table B.',l,esc.length>1?'Done, the others raid':null,s=>{if(!s){raid.push(...l);return nx()}esc.push(s);more()},true)};more()},
+      // the convoy: the cruiser, up to 1 own ship, every friend that came through the first battle. At least 1 ship stays behind
+      nx=>{conv.push(...ally);const done=s=>{if(s)conv.push(s);rear.push(...own.filter(o=>o!==s));if(!rear.length)rear.push(conv.pop());nx()};if(own.length<2)return done(null);if(!isHuman(F0()))return done(own.slice().sort((a,b)=>b.cost-a.cost)[0]);askNames(F0(),'split','Which ship flies with the cruiser?','Only 1 of your own ships. The others guard table A.',own,'Nobody',done)},
+      nx=>mShip(TR(),{zones:[tokBox(jmp(1),3*RANGE)],hs:()=>[0,1,2,3,4,5].map(i=>i*Math.PI/3),text:'At range 1-3 of jump point B, on table B.',why:(p,P)=>offP(P)?'Off the table':polyGap(P,tokPoly(jmp(1)))>3*RANGE?'Too far from jump point B':'',whole:1,ai:p=>(bigStay(TR(),p,5)?20:0)-Math.abs(near(p,jmp(1))-170)/12},()=>nx()),
+      nx=>all(conv,1,{text:'At range 1-3 of jump point B, on table B.',why:(p,P)=>polyGap(P,tokPoly(jmp(1)))>3*RANGE?'Too far from jump point B':'',ai:p=>-near(p,mid(TR()))/9},nx),
+      nx=>{TR().pris=5;onlyShip(TR());if(M.prev===0){TR().sh+=3;TR().over=mateOf(TR()).over=3;showBody(TR());lg(F0(),'The cruiser starts with 3 more shields.')}nx()},
+      nx=>all(esc,0,{text:'At range 1-3 of jump point A, on table A.',why:(p,P)=>polyGap(P,tokPoly(jmp(0)))>3*RANGE?'Too far from jump point A':'',ai:p=>-near(p,jmp(0))/9},nx),
+      nx=>all(raid,1,{text:'On table B, beyond range 3 of every enemy.',why:farOf(0),ai:p=>-near(p,mid(TR()))/9},nx),
+      nx=>all(rear,0,{text:'On table A, beyond range 3 of every enemy.',why:farOf(1),ai:p=>-near(p,jmp(0))/9},nx)],k)},
+  aboard:s=>s.pris||0,carried(){return fleet(1).reduce((a,s)=>a+(s.pris||0),0)},
+  // start of combat: the rescuers have initiative, so they jump first
+  cbt(k){const M=G.ms,out=fleet(1).filter(s=>onTab(s,1)&&near1(corners(s,B(s)),jmp(1)));
+    mSeq(out,(s,nx)=>mAskJump(s,0,()=>s.pris>0||!TR().alive||this.carried()>=3||!TR().pris,nx),()=>{const A=jmp(0),blocked=()=>fleet(1).some(s=>onTab(s,0)&&polyGap(corners(s,B(s)),tokPoly(A))<=2*RANGE),l=fleet(0).filter(s=>!s.huge&&onTab(s,0)&&near1(corners(s,B(s)),A));
+      mSeq(l,(s,nx)=>blocked()?nx():mAskJump(s,1,()=>fleet(0).filter(x=>onTab(x,0)).length>1&&fleet(1).filter(x=>onTab(x,1)).length>fleet(0).filter(x=>!x.huge&&onTab(x,1)).length,nx),k)})},
+  instead(s){const t=TR();return s.side===F1()&&!s.huge&&t.alive&&t.pris>0&&sameTable(s,t)&&gapH(t,corners(s,B(s)))<=RANGE?[t.id]:[]},
+  word:'Free',wordFor:'a prisoner',wordHint:'Free a prisoner, or shoot',
+  doInstead(s,id,k){const t=TR();if(mTry(s,'tries to free a prisoner',s.base==='L'?3:2,t.sh)){t.pris--;s.pris=(s.pris||0)+1;fx('token',{id:s.id,k2:'focus'});lg(s.side,`Prisoners free: ${this.carried()}. Still on the cruiser: ${t.pris}.`)}k()},
+  lost(s){const M=G.ms;if(s===TR()){M.cr=offBoard(s,80)||offBoard(sternOf(s),80)?'off':'gone';M.with=s.pris;s.pris=0}else if(s.side===F1()&&s.pris){M.dead3+=s.pris;lg(F0(),`${pl(s.pris,'prisoner')} lost with ${sname(s)}: ${M.dead3} of 3.`);s.pris=0}},
+  check(){const M=G.ms;if(M.cr==='off')return mWin(1,'the cruiser fled.');if(M.cr&&M.with>=3)return mWin(0,'the cruiser went down with the prisoners.');if(M.dead3>=3)return mWin(0,'the freed prisoners are lost again.');if(!crew(1).length)return mWin(0,'no rescuer is left.');
+    // the sheet names no winner when three prisoners are out of reach (ours): the cruiser is gone, or nobody is left on its table, and there is no way back to it
+    const A=fleet(1).filter(s=>onTab(s,0)).reduce((a,s)=>a+(s.pris||0),0);return M.cr&&this.carried()<3||A<3&&!smalls(1).some(s=>inPlay(s)&&onTab(s,1))?mWin(0,'three prisoners can no longer be freed.'):false},
+  endStart(k){const A=fleet(1).filter(s=>onTab(s,0));if(A.reduce((a,s)=>a+(s.pris||0),0)>=3)mWin(1,'three prisoners are safe on table A.');else if(!A.length)mWin(0,'no rescuer is left on table A.');k()},
+  line(r){const M=G.ms,A=fleet(1).filter(s=>onTab(s,0)),n=A.reduce((a,s)=>a+(s.pris||0),0);return r?`Free prisoners at the cruiser, bring 3 to table A: ${n} there, ${this.carried()-n} on the way, ${TR().pris} aboard.`:`Destroy ships with 3 prisoners (${M.dead3} so far), or the last ${pl(A.length,'enemy').replace('enemys','enemies')} on table A.`},
+  marks:s=>s.pris?pl(s.pris,'prisoner'):'',
+  goal(s,p,m){const M=G.ms,t=TR();if(s.side===F1()){if(!onTab(s,1))return s.pris?mDodge(s,p,.6):0;const need=t.alive&&t.pris>0&&this.carried()<3;if(s.pris&&(s.pris>1||!need||remaining(s)<4)||!need){const j=jmp(1);return mLook(s,p,m,q=>{const g=polyGap(corners(q,B(s)),tokPoly(j));return g<=RANGE?16:-(g-RANGE)/10})}
+      const f=foreOf(t),q=hugeAt(f,{s:1,t:'S',d:0,hg:1},65);return mLook(s,p,m,z=>{const g=bigGap(t,corners(z,B(s)),q);return g<=RANGE?(g>4?14:6):-(g-RANGE)/12})}
+    const C=enemiesOf(s).filter(e=>e.pris).sort((a,b)=>near(a,s)-near(b,s))[0];if(C)return mHunt(s,p,C,1.7);return onTab(s,1)?mGuard(s,p,t,300):0},
+  hugeGoal:(s,p)=>bigSafe(s,p,5),
+  // shields first: every one of them is a defence die for the prison
+  rather:s=>TR().sh>2&&weaponsFor(s).some(w=>w.targets.some(t=>foreOf(ship(t.id))===TR())),worth(s,d){const t=TR();return d.huge?t.sh?2:t.pris>2?remaining(t)<5?.05:.4:1.2:d.pris?1.8+d.pris*.4:1}});
+const askNames=(side,key,title,text,l,none,fn,pri)=>ask(side,key,title,text,l.map(s=>({k:s.id,l:s.name})).concat(none?[Object.assign({k:'-',l:none},pri?{pri:1}:{})]:[]),a=>fn(a==='-'?null:ship(a)));
+function mAskJump(s,n,ai,k){const t=jmp(n);if(!isHuman(s.side))return ai()?mJump(s,t,()=>k()):k();ask(s.side,'jump',`${s.name}: jump to table ${t.n}?`,'It loses every target lock and comes out at range 1 of the jump point.',[{k:'y',l:'Jump to table '+t.n},{k:'n',l:'Stay here'}],a=>a==='y'?mJump(s,t,()=>k()):(G.phase='combat',k()))}
+
+// c3: the last battle, both sides call ships from their reserve
+MSN.c3=CMS({size:[6,3],n:'Last Stand',d:'Everything the outlaws have left against everybody who is after them.',facs:[2,1],pick1:[1,0],roles:['Outlaws with the cruiser','Hunt them down'],
+  win:['Destroy every enemy ship.','Destroy every enemy ship.'],
+  how:['After every round each side may bring 1 ship from its reserve to its jump point, 3 in all.','An enemy at range 1-2 of the jump point blocks it.','The cruiser at range 1-3 of a jump point may move it by range 1: an action.'],
+  squads(){return this.draw({})},draw(){const f=G.fac&&G.ms?G.fac[F1()]:1,c=cruiser(20),a=xSquad(1-f,50,{max:3},[c]),n=150-squadCost(a),b=xSquad(2,n,{min:2,max:8},[c].concat(a)),e=mSq(f,200,{min:4,max:12});if(G.ms)G.ms.res=[xSquad(2,50,{max:4},[c].concat(a,b)),xSquad(f,50,{max:4},e)];return [[c].concat(a,b),e]},
+  setup(k){const M=G.ms;if(M.cp)M.res=M.cp.res;M.used=[0,0];const own=(P,E)=>E.own<=2*RANGE?'Too close to a player edge':'';let first=null;const kinds=[0,1].map(()=>[0,0,0,1,1,1]);
+    const rock=(i,nx)=>{const pair=i>>1,r=pair%2,side=sideOf(r),two=i%2,o=rockShape(),deb=kinds[r].splice(two?kinds[r].length-1:0,1)[0];if(deb)o.deb=1;o.rid=G.rocks.length+1;const old=G.rocks.filter(q=>!two||q!==first),bx=[90,2*RANGE+90,MATX-90,MAT-2*RANGE-90];
+      mPut(side,{kind:'rock',rock:o,key:'rock',what:rockName(o),title:`Place ${rockName(o)} ${i+1} of 12`,text:two?'Within range 1 of the one before it, beyond range 2 of all others.':'Beyond range 2 of both player edges and of all other obstacles.',noise:90,zones:[mz([0,2*RANGE,MW(),MD()-2*RANGE])],spots:null,
+        also:two?Array.from({length:24},(_,j)=>({x:first.x+Math.cos(j*Math.PI/12)*(first.r+o.r+12),y:first.y+Math.sin(j*Math.PI/12)*(first.r+o.r+12),h:o.rot})):null,
+        why:(p,P)=>own(P,edgeGap(P))||(old.some(q=>polyGap(P,rockPoly(q))<=2*RANGE)?'Too close to another pair':'')||(two?polyGap(P,rockPoly(first))>RANGE?'Must be within range 1 of the one before':polyOverlap(P,rockPoly(first))?'On top of the one before':'':!roomFor(5-pair,85,2*RANGE,q=>polyPointDist(q,P)>85+2*RANGE+80&&old.every(x=>polyPointDist(q,rockPoly(x))>85+2*RANGE),bx)?'No room would be left for the others':''),
+        ai:p=>two?-near(p,first)/3:0},p=>{if(p){Object.assign(o,{x:p.x,y:p.y,rot:p.h});G.rocks.push(o);if(!two)first=o}else if(!two)first=null;if(!two&&!first)return rockSkip(nx);nx()})};let skip=0;const rockSkip=nx=>{skip=1;nx()};
+    const point=n=>nx=>mPut(sideOf(n),{kind:'tok',tok:{k:'jump',r:SAT_R,n:'AB'[n]},key:'token',what:'jump point',title:`Place jump point ${'AB'[n]}`,text:`Beyond range 3 of your edge${n?' and of jump point A':''}.`,lockH:1,hs:()=>[0],
+      why:(p,P)=>edgeGap(P)[n]<=3*RANGE?'Too close to your edge':n&&jmp(0)&&polyGap(P,tokPoly(jmp(0)))<=3*RANGE?'Too close to jump point A':'',ai:p=>-Math.abs(toEdge(n,p)-470)/6-Math.min(...[um(p).x,MW()-um(p).x].map(x=>Math.abs(x-300)))/12},p=>{p=p||mp({x:n?MW()-60:60,y:MD()/2});addTok({k:'jump',r:SAT_R,n:'AB'[n],x:p.x,y:p.y,trk:0,own:n});nx()});
+    mSteps([prevWon,nx=>mSeq([...Array(12).keys()],(i,n2)=>{if(skip){skip=0;if(i%2)return n2()}rock(i,n2)},nx),point(0),point(1),
+      nx=>mSeq(smalls(0).concat(smalls(1)).sort((a,b)=>psOf(a)-psOf(b)||iRank(a)-iRank(b)),(s,n2)=>{const r=roleOf(s.side),i=smalls(r).indexOf(s);mShip(s,{zones:[band(r,2)],hs:()=>[ahead(r)],text:'Within range 2 of your edge.',ai:p=>spreadX(i+(r?0:1))(p)},p=>p?n2():squeeze(s,band(r,2),n2))},nx),
+      nx=>mShip(TR(),{whole:1,zones:[band(0,3)],hs:()=>[ahead(0),ahead(0)+.5,ahead(0)-.5,ahead(0)+Math.PI/2,ahead(0)-Math.PI/2],text:'Within range 3 of your edge.',ai:p=>-Math.abs(um(p).x-MW()/2)/12-um(p).y/30+(Math.abs(normA(p.h-ahead(0)))<.6?6:0)},()=>nx()),
+      // the loser of the battle before strikes one ship from the reserve
+      nx=>{const r=1-M.prev,l=M.res[r].filter(e=>!e.basic);if(!l.length)return nx();const out=e=>{M.res[r]=M.res[r].filter(x=>x!==e);mark('strike');lg(sideOf(r),`${sideName(sideOf(r))} lost before: ${PILOTS[e.p].n} leaves the reserve.`);nx()};
+        if(!isHuman(sideOf(r)))return out(l.slice().sort((a,b)=>pilotCost(a)-pilotCost(b))[0]);ask(sideOf(r),'strike','You lost before: strike 1 ship','It leaves your reserve.',l.map((e,i)=>({k:''+i,l:eName(e)})),a=>out(l[+a]))}],k)},
+  open(r){const t=jmp(r);return calls(r)<3&&!fleet(1-r).some(s=>gapH(s,tokPoly(t))<=2*RANGE)&&G.ms.res[r].length>0},
+  endEnd(k){if(checkWin())return k();mSeq([0,1],(r,nx)=>{if(!this.open(r))return nx();const M=G.ms,side=sideOf(r),t=jmp(r),L=M.res[r],call=e=>{if(!e){G.phase='end';return nx()}mCall(side,e,{zones:[around(t,RANGE+SAT_R+85)],text:`Within range 1 of jump point ${t.n}.`,why:(p,P)=>near1(P,t)?'':'Too far from the jump point',hs:()=>[ahead(r)]},'No ship this round',s=>{if(s){t.trk=(t.trk||0)+1;if(!e.basic)M.res[r]=L.filter(x=>x!==e);lg(side,`Jump point ${t.n} was used ${t.trk} of 3 times.`)}G.phase='end';nx()})};
+      if(!isHuman(side))return call(eBest(L));ask(side,'backup','Call a ship from the reserve?',`${3-(t.trk||0)} calls left. It comes out at jump point ${t.n}.`,L.map((e,i)=>({k:''+i,l:eName(e)})).concat([{k:'-',l:'Nobody this round'}]),a=>call(a==='-'?null:L[+a]))},k)},
+  check(){const a=crew(0).length,b=crew(1).length;return a&&b?false:a?mWin(0,'every enemy ship is destroyed.'):b?mWin(1,'every enemy ship is destroyed.'):mDraw('nobody is left.')},
+  line(r){return `Destroy every enemy ship: ${crew(1-r).filter(s=>!s.aft).length} left. Jump point ${'AB'[r]}: ${calls(r)} of 3 calls${this.open(r)?'':calls(r)>2?'':G.ms.res[r].length?', blocked by an enemy':', reserve empty'}.`},
+  marks:s=>'',goal:(s,p)=>s.side===F1()&&TR().alive?hitBig(s,p,TR(),.4):0,hugeGoal:(s,p)=>bigSafe(s,p,3)});
+const calls=r=>(jmp(r)||{}).trk||0;
+MACT('M_reroute','Move a jump point','A jump point at range 1-3 moves by up to range 1.',{when:'c3',list(s){if(s.type!=='trader')return null;const l=toksOf('jump').filter(t=>gapH(s,tokPoly(t))<=3*RANGE);return l.length?l.map(t=>({k:t.id,l:'Move jump point '+t.n,p:t,b:40})):null},
+  ai(s,l){const i=l.findIndex(o=>{const t=tokById(o.k);return t.n==='A'&&calls(0)<3&&G.ms.res[0].length&&!MSN.c3.open(0)});return i<0?null:i},
+  go(s,c,k){const t=tokById(c.k),P0=tokPoly(t),foe=t.n==='A'?1:0;mPut(s.side,{kind:'tok',tok:t,key:'token',what:'jump point '+t.n,title:`Move jump point ${t.n}`,text:'Within range 1 of where it lies.',lockH:1,hs:()=>[0],zones:[around(t,RANGE+3*SAT_R)],also:[{x:t.x,y:t.y,h:0}],noise:0,why:(p,P)=>polyGap(P,P0)>RANGE?'Too far':'',ai:p=>Math.min(400,...fleet(foe).map(o=>near(o,p)))},p=>{if(p){t.x=p.x;t.y=p.y;mark('reroute');lg(s.side,`${sname(s)} moves jump point ${t.n}.`)}G.phase='activate';k()})}});
+
+</script>
+<script>
 // ---------- the printed campaigns of the big boxes: progress sheet, rosters, what a mission leaves behind and which one comes next (facts: content/missions.json "campaigns"). No page here: campaign-view.js ----------
 // CAMPS[key]={box, n, d, sheet(st): rows of the progress sheet, next(st): mission key or null, why(st): why this one, won(st): role that took the campaign or null,
 //   start(st), squads(st,k): [role 0, role 1], cp(st,k): what the mission must know, after(st,k,w): fills st.todo, ask(st,job): a question, ans(st,job,a) }
@@ -7577,7 +7824,7 @@ const CAMPS={};let CST0={};
 function cpDraw(k,fn){const old=G;G={rng:(old?old.rng^0x5bd1e995:freshSeed())>>>0,ms:{k,D:0,A:1},ex:Object.assign({},CST0.ex),fac:MSN[k].facs.slice(),ships:[],toks:[],pts:[0,0],players:[{},{}],log:[]};try{return fn()}finally{if(old)old.rng=G.rng;G=old}}
 const uniqs=l=>l.flatMap(e=>[PILOTS[e.p]].concat(e.u.map(u=>UPGRADES[u]))).filter(X=>X.uniq);
 // the open slots of a ship with these cards: does one more fit?
-function cardFits(p,us,x,ex){if(us.includes(x)||!upgradesFor(p,ex).concat(Object.keys(UPGRADES).filter(k=>us.some(u=>addedSlots(UPGRADES[u]).some(sl=>slotFits(sl,UPGRADES[k]))))).includes(x))return false;const U=UPGRADES[x];if(U.minPs&&PILOTS[p].ps<U.minPs||U.ship&&U.ship!==PILOTS[p].ship||U.only&&!U.only(PILOTS[p])||U.takes||U.rm||U.must)return false;
+function cardFits(p,us,x,ex){if(us.includes(x)||!upgradesFor(p,ex).concat(Object.keys(UPGRADES).filter(k=>us.some(u=>addedSlots(UPGRADES[u]).some(sl=>slotFits(sl,UPGRADES[k]))))).includes(x))return false;const U=UPGRADES[x];if(U.minPs&&PILOTS[p].ps<U.minPs||U.ship&&U.ship!==PILOTS[p].ship||U.only&&!U.only(PILOTS[p],SHIPS[PILOTS[p].ship])||U.takes||U.rm||U.must)return false;
   const open=PILOTS[p].u.concat(us.flatMap(u=>addedSlots(UPGRADES[u])));for(const u of us){const i=open.findIndex(sl=>slotFits(sl,UPGRADES[u]));if(i>=0)open.splice(i,1)}return open.some(sl=>slotFits(sl,U))}
 const cheapOf=p=>cheapest(PILOTS[p].ship)||p,cName=e=>PILOTS[e.p].n,ofLog=(st,k)=>st.log.find(l=>l.k===k);
 function campNew(k,side){const st={k,side,log:[],todo:[]};CST0=st;st.ex=Object.assign({},typeof UI!=='undefined'&&UI.ex||{},{[CAMPS[k].box]:1},...(MSN[CAMPS[k].keys[0]].with||[]).map(b=>({[b]:1})));CAMPS[k].start(st);campRun(st);return st}
@@ -7664,6 +7911,45 @@ CAMPS.G=treeCamp({box:'x15',n:'The Brood Hunt',d:'One champion against one carri
   ans(st,j,a){if(j.t==='lead')st.lead=cpDraw('g1',()=>leadFit(a,st.ex));else st.title=a},after(){},
   limits:st=>({camp:1,lead:st.lead,title:st.title}),cp:st=>({k:'G',prev:st.log.length?st.log[st.log.length-1].w:null}),
   why(st){const l=st.log[st.log.length-1];if(!l)return `${st.lead?PILOTS[st.lead.p].n:'The champion'} takes a listening array apart.`;if(l.k==='g1')return l.w===1?'The champion was hit and starts with a damage card, but turns the tables.':'The carrier was hurt and starts 2 shields down. Now the champion wants to take it.';return l.w===0?'The carrier is taken: now it must reach safety.':l.w===1?'The carrier shook them off and follows them home. It starts with 3 energy.':'The carrier was destroyed, a new one follows them home, 1 shield down.'}});
+
+// ---- the trade route: rosters with an active part and a reserve. st.f2 = the outlaws, st.o[faction] = the two rosters of the opponent; the outlaws take one of them over in the first battle ----
+// e = {id, p, u}. st.sel[role] = what moves from the reserve to the active part for the next battle (basic:1 = the plain ship that is always there)
+const CLIM={c1:[60,120],c2a:[100,150],c2b:[100,150],c3:[150,200]},CBASIC=[{p:'bandit',u:[]},{p:'drill',u:[]},{p:'gnatling',u:['t_lightg']}],sumOf=l=>l.reduce((a,e)=>a+pilotCost(e),0);
+CAMPS.C={box:'x20',n:'The Long Way Home',d:'One cruiser, two offers, three battles. Who the outlaws help in the first one decides where the second is fought.',keys:['c1','c2a','c2b','c3'],roles:['Lead the outlaws','Hunt the outlaws'],who:['Rim Outlaws','Compact and Armada'],
+  start(st){st.gone=[];st.n=0;st.cru={u:['u_heavyt'],left:0,dmg:[]};st.sel=[[],[]];st.ally=st.opp=null;this.roll(st,0);this.roll(st,1)},
+  own:(st,l)=>l.map(e=>({id:'r'+st.n++,p:e.p,u:e.u})),
+  // n points of ships for a faction, no name twice in the rosters of one player and nobody who was shot down
+  buy(st,f,n,have){return cpDraw('c1',()=>{const o=noDup(have),ok=o.ok;return this.own(st,mSq(f,n,{max:5,ok:P=>ok(P)&&!(P.uniq&&st.gone.includes(uname(P))),upOk:o.upOk}))})},
+  roll(st,r){if(r===0){const act=this.own(st,[GNAT()]);st.f2={act,res:this.buy(st,2,60,act)};return}st.o={};let have=[];for(const f of [1,0]){const act=this.buy(st,f,60,have);have=have.concat(act);const res=this.buy(st,f,60,have);have=have.concat(res);st.o[f]={act,res}}},
+  ros:(st,r)=>r===0?st.f2:st.opp!=null?st.o[st.opp]:{act:st.o[1].act.concat(st.o[0].act),res:st.o[1].res.concat(st.o[0].res)},
+  facs:(st,k)=>k==='c3'?[2,st.opp]:MSN[k].facs.slice(),
+  next:st=>['c1',st.ally===0?'c2a':'c2b','c3'][st.log.length]||null,won:st=>st.log.length>2?st.log[2].w:null,
+  why(st){const l=st.log[st.log.length-1];if(!l)return 'The outlaws sell weapons to the Compact when an Armada patrol turns up.';return l.k==='c1'?st.ally?'The outlaws helped the Armada: now they guard its prisoners.':'The outlaws helped the Compact: together they steal the data of the Armada.':'Both sides call everything they have left. Whoever wins this battle wins the campaign.'},
+  sheet(st){const rows=st.log.map(l=>({k:l.k,n:MSN[l.k].n,w:l.w})),k=this.next(st);if(k)rows.push({k,n:MSN[k].n,now:1});if(rows.length<2)rows.push({n:'Battle 2',x:'Depends on who the outlaws help'});if(rows.length<3)rows.push({n:MSN.c3.n,x:'The winner takes the campaign'});return rows},
+  basicOf:(st,r)=>CBASIC[r===0?2:st.opp],
+  squad(st,r){return this.ros(st,r).act.concat(st.sel[r])},
+  check(st,r){if(r==null)r=st.side;const k=this.next(st),l=this.squad(st,r),sum=sumOf(l),max=CLIM[k][r],min=k==='c2a'&&r?5:k==='c2b'&&r?2:1;return {sum,max,why:sum>max?`${sum-max} points too many`:l.length<min?`At least ${min} ship${min>1?'s':''}`:''}},
+  toggle(st,id){const r=st.side,S=st.sel[r],i=S.findIndex(e=>e.id===id);if(i>=0)S.splice(i,1);else if(id==='basic')S.push(Object.assign({id:'b'+st.n++,basic:1},this.basicOf(st,r)));else{const e=this.ros(st,r).res.find(e=>e.id===id);if(e)S.push(e)}},
+  // as much as fits: the dearest ships first, plain ones fill the rest
+  pick(st){const k=this.next(st);if(!k)return;st.sel=[[],[]];if(k==='c1')return;for(const r of [0,1]){const R=this.ros(st,r),max=CLIM[k][r],S=st.sel[r];let sum=sumOf(R.act);const need=k==='c2a'&&r?Math.max(0,5-R.act.length):0;
+      for(const e of R.res.slice().sort((a,b)=>pilotCost(b)-pilotCost(a)))if(sum+pilotCost(e)+Math.max(0,need-S.length-1)*12<=max){S.push(e);sum+=pilotCost(e)}while(sum+12<=max&&R.act.length+S.length<12){S.push(Object.assign({id:'b'+st.n++,basic:1},this.basicOf(st,r)));sum+=12}}},
+  redraw:st=>!st.log.length||st.side===1&&!!(st.fresh||[]).length,
+  draw(st,r){if(!st.log.length)this.roll(st,r);else{const R=this.ros(st,1);R.res=R.res.filter(e=>!st.fresh.includes(e.id));this.grow(st)}this.pick(st)},
+  grow(st){const R=st.o[st.opp],l=this.buy(st,st.opp,60,R.act.concat(R.res));R.res=R.res.concat(l);st.fresh=l.map(e=>e.id)},
+  squads(st,k){const f=e=>({p:e.p,u:e.u.slice(),tag:e.id});return [[{p:'trader1',u:st.cru.u.slice()}].concat(this.squad(st,0).map(f)),this.squad(st,1).map(f)]},
+  cp(st,k){const rest=r=>{const R=this.ros(st,r),l=R.res.filter(e=>!st.sel[r].includes(e)).map(e=>Object.assign({},e));if(k==='c3')l.push(Object.assign({basic:1},this.basicOf(st,r)));if(k==='c1'&&r)for(const f of [1,0])for(let n=(60-sumOf(st.o[f].res))/12|0;n>0;n--)l.push(Object.assign({basic:1,id:'b'+st.n++},CBASIC[f]));return l};
+    return {k:'C',prev:st.log.length?st.log[st.log.length-1].w:null,dmg:st.cru.dmg.slice(),res:[rest(0),rest(1)]}},
+  after(st,k,w,g){const at=id=>g.ships.find(s=>s.tag===id),left=s=>!!s&&(s.alive||s.docked||s.fled||(g.ms.dead||[]).some(x=>x.id===s.id&&x.off)),came=e=>!at(e.id)||left(at(e.id));// a ship that left the mat is not destroyed
+    const lose=l=>{for(const e of l)if(!came(e)&&PILOTS[e.p].uniq)st.gone.push(uname(PILOTS[e.p]));return l.filter(came)};
+    for(const r of [0,1]){if(r&&st.opp==null)continue;const R=this.ros(st,r),ids=st.sel[r].map(e=>e.id);R.res=R.res.filter(e=>!ids.includes(e.id));R.act=lose(R.act.concat(st.sel[r]))}
+    if(k==='c1'){st.ally=g.ms.ally;st.opp=1-st.ally;const A=st.o[st.ally],O=st.o[st.opp],joined=O.res.filter(e=>at(e.id)).concat(g.ships.filter(s=>/^b/.test(s.tag||'')&&s.side===g.ms.A).map(s=>({id:s.tag,p:s.pilot,u:s.ups.map(u=>u.id),basic:1})));
+      st.f2.act=st.f2.act.concat(lose(A.act));st.f2.res=st.f2.res.concat(A.res);O.act=lose(O.act.concat(joined));O.res=O.res.filter(e=>!joined.includes(e));delete st.o[st.ally]}
+    st.sel=[[],[]];st.fresh=[];if(st.log.length>2){st.todo=[];return}
+    const t=g.ships.find(s=>s.type==='trader'),off=(g.ms.dead||[]).some(x=>x.id===t.id&&x.off);st.cards=t.alive||t.fled||off?[]:[...new Set(leftDmg(g,'trader').map(x=>x.c))];st.cru.left+=10;st.todo=[{t:'dmg'},{t:'fit'},{t:'grow'}]},
+  ask(st,j){if(j.t==='dmg')return st.cards.length?{who:1,title:'Which damage stays?',text:'The cruiser was destroyed. It is patched up, but starts every later battle with this card.',opts:st.cards.map(c=>({k:c,l:`${DAMAGE[c].n}: ${DAMAGE[c].t}`})),ai:l=>l.slice().sort((a,b)=>(DAMAGE[b.k].k==='direct')-(DAMAGE[a.k].k==='direct'))[0].k}:null;
+    if(j.t==='fit'){const l=hugeOpts('trader1',st.cru.u,st.cru.left,st.ex).filter(u=>!(UPGRADES[u].uniq&&uniqs(st.f2.act.concat(st.f2.res)).some(X=>uname(X)===uname(UPGRADES[u]))));return l.length?{who:0,title:'A new card for the cruiser?',text:`${st.cru.left} points to spend. What you do not spend is kept for later.`,opts:l.map(u=>({k:u,l:`${UPGRADES[u].n} (${UPGRADES[u].pts})`,t:UPGRADES[u].t})).concat([{k:'-',l:'Keep the points'}]),ai:l=>l.slice().sort((a,b)=>(UPGRADES[b.k]||{pts:-1}).pts-(UPGRADES[a.k]||{pts:-1}).pts)[0].k}:null}return null},
+  run(st,j){if(j.t!=='grow')return false;this.grow(st);return true},
+  ans(st,j,a){if(j.t==='dmg')st.cru.dmg.push(a);else if(j.t==='fit'&&a!=='-'){st.cru.u.push(a);st.cru.left-=UPGRADES[a].pts;st.todo.unshift({t:'fit'})}}};
 
 </script>
 <script>
@@ -7838,18 +8124,18 @@ function makeEnv(){const r=V3.r;const es=new THREE.Scene();
 const PQV='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 // ---- the play mat: a calm light star mat with a thin grid and the two deployment lines, on a plain dark table ----
 function playMat(){const g=new THREE.Group();const M=91.4,X=MATX/10;V3.matW=MATX;// an epic battle is played on a mat twice as wide
-  const plate=new THREE.Mesh(new THREE.BoxGeometry(X+1.2,.6,M+1.2),new THREE.MeshStandardMaterial({color:0x93a6c4,roughness:1,metalness:0,envMapIntensity:0}));
-  plate.position.set(X/2,-.32,M/2);V3.plate=plate;plate.renderOrder=-3;plate.receiveShadow=true;g.add(plate);
-  const grid=V3.gridMat=new THREE.ShaderMaterial({uniforms:{c0:{value:new THREE.Color(0x1457d9)},c1:{value:new THREE.Color(0xd3182c)},ed:{value:new THREE.Vector4(1,2,0,0)},W:{value:X}},transparent:true,depthWrite:false,
+  const pm=new THREE.MeshStandardMaterial({color:0x93a6c4,roughness:1,metalness:0,envMapIntensity:0}),parts=SEAM?[[0,M],[SEAM[1]/10,X]]:[[0,X]];// two separate tables: two mats
+  for(const [l,r] of parts){const plate=new THREE.Mesh(new THREE.BoxGeometry(r-l+1.2,.6,M+1.2),pm);plate.position.set((l+r)/2,-.32,M/2);V3.plate=plate;plate.renderOrder=-3;plate.receiveShadow=true;g.add(plate)}
+  const grid=V3.gridMat=new THREE.ShaderMaterial({uniforms:{c0:{value:new THREE.Color(0x1457d9)},c1:{value:new THREE.Color(0xd3182c)},c2:{value:new THREE.Color(0x16904a)},ed:{value:new THREE.Vector4(1,2,0,0)},W:{value:X},sm:{value:new THREE.Vector2(SEAM?SEAM[0]/10:-1,SEAM?SEAM[1]/10:-1)}},transparent:true,depthWrite:false,
     vertexShader:'varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`uniform vec3 c0,c1;uniform vec4 ed;uniform float W;varying vec2 vP;
+    fragmentShader:`uniform vec3 c0,c1,c2;uniform vec4 ed;uniform float W;uniform vec2 sm;varying vec2 vP;
       float line(float v,float w){float d=abs(fract(v)-.5);float fw=fwidth(v);return smoothstep(.5-w-fw,.5-w+fw*.2,d);}
-      void main(){vec2 p=vP;float M=91.4;
+      void main(){vec2 p=vP;float M=91.4;if(p.x>sm.x&&p.x<sm.y)discard;
         float h=fract(sin(dot(floor(p*.9),vec2(39.3,11.7)))*24634.63);float star=step(.93,h)*(1.-smoothstep(.05,.13+.1*fract(h*77.),length(fract(p*.9)-.5)));
         float g=max(line(p.x/10.+.5,.01),line(p.y/10.+.5,.01));
         vec4 c=vec4(1.,1.,1.,max(g*.3,star*.55));
         vec4 a=smoothstep(.35,.1,abs(vec4(p.y,M-p.y,p.x,W-p.x)-10.))*step(.5,ed);
-        for(int i=0;i<4;i++)c=mix(c,vec4(ed[i]<1.5?c0:c1,.8),a[i]);
+        for(int i=0;i<4;i++)c=mix(c,vec4(ed[i]<1.5?c0:ed[i]<2.5?c1:c2,.8),a[i]);
         gl_FragColor=c;
         #include <colorspace_fragment>
       }`});
@@ -7858,10 +8144,10 @@ function playMat(){const g=new THREE.Group();const M=91.4,X=MATX/10;V3.matW=MATX
   // PlaneGeometry is centred: shift its positions so vP runs 0..M along x and 0..M from the far edge (board y = MAT - z)
   gp.geometry.translate(X/2,M/2,0);gp.position.set(0,.03,M);gp.renderOrder=-1;g.add(gp);
   const fm=new THREE.MeshStandardMaterial({color:0x34415c,roughness:.9,metalness:0,envMapIntensity:0});
-  for(const [x,z,w,d] of [[X/2,-1.1,X+3.4,1.6],[X/2,M+1.1,X+3.4,1.6],[-1.1,M/2,1.6,M+3.4],[X+1.1,M/2,1.6,M+3.4]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,.9,d),fm);b.position.set(x,.05,z);g.add(b)}
+  for(const [x,z,w,d] of parts.flatMap(([l,r])=>[[(l+r)/2,-1.1,r-l+3.4,1.6],[(l+r)/2,M+1.1,r-l+3.4,1.6],[l-1.1,M/2,1.6,M+3.4],[r+1.1,M/2,1.6,M+3.4]])){const b=new THREE.Mesh(new THREE.BoxGeometry(w,.9,d),fm);b.position.set(x,.05,z);g.add(b)}
   return g}
 function matFit(){if(!V3.mat||V3.matW===MATX)return;V3.scene.remove(V3.mat);V3.mat.traverse(o=>{if(o.geometry)o.geometry.dispose()});V3.scene.add(V3.mat=playMat());const c=MATX/20,k=V3.key;if(k){k.target.position.x=c;k.position.x=c-55.7;const d=MATX>MAT?100:58;Object.assign(k.shadow.camera,{left:-d,right:d});k.shadow.camera.updateProjectionMatrix()}V3.fitDist=0;fitCam(V3.view)}
-function setMatColors(){if(!V3.gridMat||!G||!G.fac)return;const c=k=>new THREE.Color(sideCol3(k).trim);V3.gridMat.uniforms.c0.value=c(0);V3.gridMat.uniforms.c1.value=c(1);const e=G.ms&&MX()?matEdges():[1,2,0,0];V3.gridMat.uniforms.ed.value.set(e[0],e[1],e[2],e[3])}
+function setMatColors(){if(!V3.gridMat||!G||!G.fac)return;const c=k=>new THREE.Color(sideCol3(k).trim);V3.gridMat.uniforms.c0.value=c(0);V3.gridMat.uniforms.c1.value=c(1);if(G.fac.length>2)V3.gridMat.uniforms.c2.value=c(2);const e=G.ms&&MX()?matEdges():[1,2,0,0];V3.gridMat.uniforms.ed.value.set(e[0],e[1],e[2],e[3])}
 // world position of a board point (mm): board y maps to -z so the board's "up" is away from the first player
 const W=(x,y,hgt)=>new THREE.Vector3(S3(x),hgt||0,S3(MAT-y));
 // ---- hull paint: panel lines, rivets, weathering; shared tileable colour / roughness / normal maps (tinted per material colour) ----
@@ -7882,8 +8168,9 @@ function hullMaps(){if(V3.hm)return V3.hm;const S=512,H=new Float32Array(S*S),A=
 // faction material sets (cached): painted hull, secondary panels, faction trim paint, gunmetal, glass canopy, engine glow
 const FACCOL=[{hull:0xe6dccb,hull2:0x9c9486,trim:0xe8732a,eng:0xffa24f,glass:0x428cb3,base:'#f08a3a'},{hull:0x565e6e,hull2:0x2e3440,trim:0xc2203a,eng:0xff4f6a,glass:0x8c363b,base:'#e0304a'},{hull:0x8a7a52,hull2:0x4c4432,trim:0x3fc28a,eng:0x7dffb0,glass:0x3b8866,base:'#39c27f'}];
 // on the table a side has ONE colour whatever its faction: you blue, the rival red (FACCOL stays for the card portraits)
-const SIDECOL=[{hull:0x3f7bf0,hull2:0xb9d0fb,trim:0x1457d9,eng:0x3f8cff,glass:0x12305e,base:'#1457d9'},{hull:0xe8433a,hull2:0xfbbdb6,trim:0xd3182c,eng:0xff4a3a,glass:0x5e1218,base:'#d3182c'}];
-const sideIx=k=>{const m=typeof soloSide==='function'?soloSide():-1;return (m>=0?k===m:!k)?0:1};
+const SIDECOL=[{hull:0x3f7bf0,hull2:0xb9d0fb,trim:0x1457d9,eng:0x3f8cff,glass:0x12305e,base:'#1457d9'},{hull:0xe8433a,hull2:0xfbbdb6,trim:0xd3182c,eng:0xff4a3a,glass:0x5e1218,base:'#d3182c'},{hull:0x35b866,hull2:0xbdf0cf,trim:0x16904a,eng:0x4dff9a,glass:0x0d4022,base:'#16904a'}];
+// 0 = you (blue), 1 = the enemy (red), 2 = the second enemy of a battle with three sides (green)
+const sideIx=k=>{let m=typeof soloSide==='function'?soloSide():-1;if(m<0)m=0;return k===m?0:G&&G.fac&&G.fac.length>2&&k!==[0,1,2].find(x=>x!==m)?2:1};
 const sideCol3=k=>SIDECOL[sideIx(k)];
 // the owner's hull models are dark: same model and texture detail, repainted in the side's colour
 function sidePaint(mdl,c){V3.sp=V3.sp||{};mdl.traverse(o=>{if(!o.isMesh||!o.material||!o.material.isMeshStandardMaterial)return;const k=o.material.uuid+c.base;if(!V3.sp[k]){const m=V3.sp[k]=o.material.clone();m.metalness=Math.min(m.metalness,.15);m.roughness=Math.max(m.roughness,.6);m.metalnessMap=null;
@@ -8235,7 +8522,7 @@ function myPlanShip(s){return G.phase==='plan'&&isHuman(s.side)&&s.side===planSi
 function tags3D(){const box=document.getElementById('tags');if(!box)return;for(const s of G.ships){let el=V3.labels[s.id];if(!el){el=V3.labels[s.id]=document.createElement('div');el.className='tag';box.appendChild(el)}
     if(!s.alive){el.style.display='none';continue}const hp=s.hull-hullDmg(s);
     if(V3.ships[s.id])cloakLook(V3.ships[s.id],s.cloak);
-    el.classList.toggle('s0',!sideIx(s.side));el.classList.toggle('s1',!!sideIx(s.side));el.title=s.name;const nm0=typeof shortName==='function'?shortName(s):s.name,ph0=document.documentElement.classList.contains('ph-p')&&!document.documentElement.classList.contains('ph-big');el.innerHTML=`<b>${esc(ph0&&!/#/.test(nm0)?String(nm0).split(' ')[0]:nm0)}</b><span><em class="ps">${psOf(s)}</em> <em class="h" title="hull left">${tok('hull')}${hp}</em>${s.shMax?` <em class="sh" title="shields left">${tok('shield')}${s.sh}</em>`:''}${s.stress?` <em class="st">${tok('stress')}${s.stress>1?s.stress:''}</em>`:''}${s.focus?` <em class="f">${tok('focus')}${s.focus>1?s.focus:''}</em>`:''}${s.evade?` <em class="e">${tok('evade')}${s.evade>1?s.evade:''}</em>`:''}${G.ships.some(o=>o.alive&&(o.tl===s.id||o.tl2===s.id))?` <em class="l">${tok('lock')}</em>`:''}${s.ion?' <em class="io">ion</em>':''}${s.cloak?' <em class="io">cloaked</em>':''}${G.phase==='plan'&&s.dial!=null?' <em class="dl">▣</em>':''}</span>`;
+    el.classList.toggle('s0',!sideIx(s.side));el.classList.toggle('s1',sideIx(s.side)===1);el.classList.toggle('s2',sideIx(s.side)===2);el.title=s.name;const nm0=typeof shortName==='function'?shortName(s):s.name,ph0=document.documentElement.classList.contains('ph-p')&&!document.documentElement.classList.contains('ph-big');el.innerHTML=`<b>${esc(ph0&&!/#/.test(nm0)?String(nm0).split(' ')[0]:nm0)}</b><span><em class="ps">${psOf(s)}</em> <em class="h" title="hull left">${tok('hull')}${hp}</em>${s.shMax?` <em class="sh" title="shields left">${tok('shield')}${s.sh}</em>`:''}${s.stress?` <em class="st">${tok('stress')}${s.stress>1?s.stress:''}</em>`:''}${s.focus?` <em class="f">${tok('focus')}${s.focus>1?s.focus:''}</em>`:''}${s.evade?` <em class="e">${tok('evade')}${s.evade>1?s.evade:''}</em>`:''}${G.ships.some(o=>o.alive&&(o.tl===s.id||o.tl2===s.id))?` <em class="l">${tok('lock')}</em>`:''}${s.ion?' <em class="io">ion</em>':''}${s.cloak?' <em class="io">cloaked</em>':''}${G.phase==='plan'&&s.dial!=null?' <em class="dl">▣</em>':''}</span>`;
     el.classList.toggle('on',G.cur===s.id&&G.phase!=='plan');el.classList.toggle('sel',UI.sel===s.id);
     const tg=G.phase==='target'&&G.cur&&typeof humanTurn==='function'&&humanTurn()&&weaponsFor(ship(G.cur)).some(w=>w.targets.some(t=>t.id===s.id));el.classList.toggle('tgt',!!tg);}}
 // ---- camera: drag to orbit, right-drag or two fingers to pan, wheel/pinch to zoom ----
@@ -8334,7 +8621,7 @@ function makePortraits(){if(!V3.on||V3.portraitsDone)return;V3.portraitsDone=tru
   const next=()=>{const it=todo.shift();if(!it){if(typeof renderRoster==='function')try{renderRoster()}catch(e){}return}const [t,col]=it;const T=SHIPS[t];try{const m=(MODELS[T.model]||MODELS.lance)(FACCOL[col]);const bb=new THREE.Box3().setFromObject(m);const sz=bb.getSize(new THREE.Vector3()).length();m.scale.setScalar(5.2/sz);const ct=new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());m.position.sub(ct);m.rotation.y=.35;
       V3.art[t+':'+col]=portrait(m,scam,160)}catch(e){}setTimeout(next,16)};
   if(!V3.soft||V3.pinned)setTimeout(next,200)}
-function shipArt(s){const k=s&&V3.art?V3.art[s.type+':'+FACTIONS[G.fac[s.side]].col]:null;return k||null}
+function shipArt(s){const k=s&&V3.art?V3.art[s.type+':'+FACTIONS[facOf(s)].col]:null;return k||null}
 // ---- animation loop ----
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const _v=new THREE.Vector3();
@@ -9718,7 +10005,7 @@ function campaign(){try{return JSON.parse(localStorage.getItem('na_camp')||'null
 function saveCampaign(c){try{localStorage.setItem('na_camp',JSON.stringify(c))}catch(e){}}
 // the side the single human plays (solo mode), else -1
 function soloSide(){if(!G)return -1;if(typeof NET!=='undefined'&&NET.on)return NET.mySide;// online: this page's own side (-1 when watching)
-  const h=[0,1].filter(k=>G.players[k].human);return h.length===1?h[0]:-1}
+  const h=SIDES().filter(k=>G.players[k].human);return h.length===1?h[0]:-1}
 function briefingHTML(){const me=soloSide()>=0?soloSide():0,fo=1-me;const mine=G.ships.filter(s=>s.side===me),foe=G.ships.filter(s=>s.side===fo);const so=G.sortie!=null?SORTIES[G.sortie]:null;
   const lead=mine.slice().sort((a,b)=>b.ps-a.ps)[0],boss=foe.slice().sort((a,b)=>(PILOTS[b.pilot].uniq?1:0)-(PILOTS[a.pilot].uniq?1:0)||b.ps-a.ps)[0];
   const F=k=>FACTIONS[G.fac[k]].n;
@@ -9803,7 +10090,7 @@ function recOpt(q){if(q.free&&(G.ms||q.key==='reinforce'))return {o:recMs(q),why
 // Auto-place answers every remaining setup question of the human side at once, with the recommended spot
 function autoPlaceAll(){if(typeof isClient==='function'&&isClient()){if(humanTurn())netSend({act:'autoplace'});return}while(humanTurn()&&autoSetup(sideToAct()));render()}
 // ... for one side, up to a real choice (who has initiative, which edge); gameAct goes on after it
-function autoSetup(side,own){(G.auto=G.auto||[]).push(side);let n=0;while(G&&G.round<1&&!G.winner&&G.phase==='ask'&&G.q&&G.q.side===side&&(own==null||actOwn(side)===own)&&['rock','deploy','sat','disabled'].includes(G.q.key)&&n<40){const kid=G.q.kid;if(!performMove({act:'ask',k:recOpt(G.q).o.k},side).success||G.q&&G.q.kid===kid)break;n++}return n}
+function autoSetup(side,own){(G.auto=G.auto||[]).push(side);let n=0;while(G&&G.round<1&&!G.winner&&G.phase==='ask'&&G.q&&G.q.side===side&&(own==null||actOwn(side)===own)&&['rock','deploy','sat','disabled','token'].includes(G.q.key)&&n<60){const kid=G.q.kid;if(!performMove({act:'ask',k:recOpt(G.q).o.k},side).success||G.q&&G.q.kid===kid)break;n++}return n}
 // ---- suggestion with its reason and its cost ----
 function sugInfo(s,i){const m0=dialOf(s)[i],m=exColor(s,m0),b=B(s),p=finalPose(s,b,m0);const en=enemiesOf(s);
   const mine=en.map(e=>{const r=arcReach(p,b,e,B(e),s.arc);return r&&rangeOf(r.d)<=3?{e,rg:rangeOf(r.d)}:null}).filter(Boolean).sort((x,y)=>x.rg-y.rg);
@@ -9948,7 +10235,7 @@ function queueData(){if(!G||G.round===0||G.winner||sumPending())return null;cons
 function tieText(list){const ps=list.filter(Boolean).map(psOf);const tie=ps.some((v,i)=>ps.indexOf(v)!==i);return tie?` (a tie goes to the side with initiative: ${esc(sideName(G.init))})`:''}
 function renderQueue(){const el=$('queue');if(!el)return;const q=queueData();if(!q){el.innerHTML='';return}
   el.innerHTML=`<div class="qrow" role="list" aria-label="${q.title}"><span class="ql"><span class="qt">${q.title} </span><em>(${q.rule})</em>:</span>${q.ids.map((id,i)=>{const s=ship(id);if(!s)return '';const t=q.tag(s,i);
-    return `<button class="qc f${FACTIONS[G.fac[s.side]].col} ${id===q.cur?'cur':''} ${q.done&&q.done(i)?'done':''} ${s.alive?'':'dead'} ${mine(s)?'me':''}" data-sel="${id}" role="listitem" title="${nm(s)}: pilot skill ${psOf(s)}"><b>${esc(shortName(s))}${mine(s)&&soloSide()>=0?'<span class="qy"> (you)</span>':''}</b><i><span class="qs">skill </span>${psOf(s)}${t?`<span class="qx"> · ${t}</span>`:''}${/✓/.test(t)?'<span class="qd"> ✓</span>':''}</i></button>`}).join('<span class="qa" aria-hidden="true">›</span>')}</div><p class="qwhy">${q.why}</p>`;
+    return `<button class="qc f${FACTIONS[facOf(s)].col} ${id===q.cur?'cur':''} ${q.done&&q.done(i)?'done':''} ${s.alive?'':'dead'} ${mine(s)?'me':''}" data-sel="${id}" role="listitem" title="${nm(s)}: pilot skill ${psOf(s)}"><b>${esc(shortName(s))}${mine(s)&&soloSide()>=0?'<span class="qy"> (you)</span>':''}</b><i><span class="qs">skill </span>${psOf(s)}${t?`<span class="qx"> · ${t}</span>`:''}${/✓/.test(t)?'<span class="qd"> ✓</span>':''}</i></button>`}).join('<span class="qa" aria-hidden="true">›</span>')}</div><p class="qwhy">${q.why}</p>`;
 }
 // ---- notices: lost actions, no shot, rocks, forced moves (from the battle log; the log itself is unchanged) ----
 function addNote(n){flowSync();const R=G.round;const L=(UI.notes[R]=UI.notes[R]||[]);if(L.some(x=>x.id===n.id&&x.kind===n.kind))return null;n.r=R;n.t0=Date.now();L.push(n);
@@ -10203,9 +10490,9 @@ function msBar(ov,k){let e=document.getElementById('bfms');if(!e){if(!ov)return;
 const msAim=side=>msInfo(G.ms.k).win[MX()?roleOf(side):G.fac[side]===0?0:1];
 function startMission(k,o){o=o||{};try{boot3D()}catch(e){}if(typeof NET!=='undefined'&&NET.on)netLeave(true);const L=Object.assign({side:0,big:false},UI.ms,o);
   Object.assign(UI,{msn:false,info:false,stats:false,rules:false,draft:{},pass:null,sel:null,sugCache:null,autoSetup:false,advOpen:false,camp:null,mode:'solo',pl:null});
-  const X=MSN[k],F=X?X.facs:[0,1],fac=L.side===0?F.slice():[F[1],F[0]];newGame({mission:k,big:L.big&&(!X||!!X.big),fac,players:[{human:true},{human:false,lvl:UI.lvl}],ex:o.ex||Object.assign({},UI.ex),cp:o.cp,squads:o.squads||(L.big&&!X?fac.map(f=>randomSquad(f,100,UI.ex)):undefined),seed:freshSeed()});resetGuide();camView('tilt');render()}
+  const X=MSN[k],F=X?X.facs:[0,1],F1=o.facs||F,fac=F1.length>2?[F1[L.role||0]].concat(X.order.filter(r=>r!==(L.role||0)).map(r=>F1[r])):L.side===0?F1.slice():[o.fac1!=null?o.fac1:F1[1],F1[0]];newGame({mission:k,big:L.big&&(!X||!!X.big),fac,players:fac.map((f,i)=>i?{human:false,lvl:UI.lvl}:{human:true}),ex:o.ex||Object.assign({},UI.ex),cp:o.cp,squads:o.squads||(L.big&&!X?fac.map(f=>randomSquad(f,100,UI.ex)):undefined),seed:freshSeed()});resetGuide();camView('tilt');render()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ms]');if(!b)return;const a=b.dataset.ms,L=UI.ms=UI.ms||{side:0,big:false};sfx('click');
-  if(a==='open')UI.msn=true;else if(a==='x')UI.msn=false;else if(a==='side0'||a==='side1')L.side=+a[4];else if(a==='big'||a==='small')L.big=a==='big';else if(MISSIONS[a]||MSN[a]&&msReady(a)){startMission(a);return}render()});
+  if(a==='open')UI.msn=true;else if(a==='x')UI.msn=false;else if(a==='side0'||a==='side1')L.side=+a[4];else if(a==='big'||a==='small')L.big=a==='big';else if(MISSIONS[a]||MSN[a]&&msReady(a)){const o={};if(b.dataset.role)o.role=+b.dataset.role;if(b.dataset.fac1)o.fac1=+b.dataset.fac1;startMission(a,o);return}render()});
 // ---- what you fly in Play: one tap on the title. The ready squadrons, every ship class, or your own ----
 function fleetCount(all){const X=all?UI.ex:{},P=Object.keys(PILOTS).filter(k=>!PILOTS[k].tk&&(!PILOTS[k].ex||X[PILOTS[k].ex]));return {ships:new Set(P.map(k=>PILOTS[k].ship)).size,pilots:P.length,ups:Object.keys(UPGRADES).filter(u=>!UPGRADES[u].ex||X[UPGRADES[u].ex]).length}}
 const FLEETS=[['ready','Ready squadrons','100 points a side'],['all','Random ships'],['custom','Build my squadron','100 points']];
@@ -10229,7 +10516,7 @@ function newShip(){if(!G||G.phase!=='plan'||/[?&]scn=/.test(location.search)||!(
 function readyRow(){const l=EXPS.filter(e=>UI.ex[e.k]&&READYX[e.k]&&READYX[e.k].slice(0,2).concat(UI.ex.x10?[READYX[e.k][2]]:[]).every(q=>sqIn(q,UI.ex)));if(UI.size!=='ready'||!l.length)return '';const now=UI.ex[UI.ex.ready]&&UI.ex.ready||'';return `<h3>Ready squadrons from</h3><div class="row">${[{k:'',n:'A new mix'}].concat(l).map(e=>`<button class="btn ${now===e.k?'on':''}" data-ready="${e.k}" aria-pressed="${now===e.k}">${esc(e.n)}</button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ready]');if(!b)return;sfx('click');if(b.dataset.ready)UI.ex.ready=b.dataset.ready;else delete UI.ex.ready;saveSetup();render()});
 // ---- team play on one screen: whose ships are these? ----
-const sharedScreen=()=>!!G&&!(typeof NET!=='undefined'&&NET.on)&&(bothHuman()||[0,1].some(k=>isHuman(k)&&seatsOf(k)>1));
+const sharedScreen=()=>!!G&&!(typeof NET!=='undefined'&&NET.on)&&(bothHuman()||SIDES().some(k=>isHuman(k)&&seatsOf(k)>1));
 const passKey=()=>planSide()+':'+(planSide()>=0?planSeat(planSide()):0);
 const needPass=()=>!!G&&G.phase==='plan'&&UI.pass!=null&&planSide()>=0&&UI.pass!==passKey()&&sharedScreen();
 function playerName(side,own){let n=own||0;for(let k=0;k<side;k++)if(isHuman(k))n+=seatsOf(k);return 'Player '+(n+1)}
@@ -10243,8 +10530,8 @@ function teamTag(side,s){if(!G||seatsOf(side)<2)return '';s=s||actShip(side);if(
 <script>
 // ---------- the printed missions on screen: their tokens on the mat, the picker grouped by box, the briefing (interface only; rules in mission-kit.js, mission-raids.js, mission-hunts.js) ----------
 // ---- tokens. A token on an asteroid floats above it as a sign; the others lie flat or stand as small models ----
-const TOKC={crate:0xffb400,sat:0x0090c8,dish:0x0090c8,pod:0xff8a3c,stash:0xffc23d,sab:0x9aa4c0,jump:0x8a5cff,exit:0x3ddc84,relay:0xffc23d,rbomb:0xff5030,target:0xff5030,hide:0xffc23d,mine:0xff5030,scope:0xff8a3c,laser:0xff3a4a,ionb:0x3fa9ff,charge:0xffc23d,sleep:0x9aa4c0,signal:0xffc23d};
-const GLY={charge:'?',sleep:'z',signal:'?',stash:'?',sab:'?',relay:'R',hide:'!',exit:'⇱',target:'◎',jump:'✦'};
+const TOKC={crate:0xffb400,sat:0x0090c8,dish:0x0090c8,pod:0xff8a3c,stash:0xffc23d,sab:0x9aa4c0,jump:0x8a5cff,exit:0x3ddc84,relay:0xffc23d,rbomb:0xff5030,target:0xff5030,hide:0xffc23d,mine:0xff5030,scope:0xff8a3c,laser:0xff3a4a,ionb:0x3fa9ff,charge:0xffc23d,sleep:0x9aa4c0,signal:0xffc23d,intel:0x3fd0ff};
+const GLY={intel:'D',charge:'?',sleep:'z',signal:'?',stash:'?',sab:'?',relay:'R',hide:'!',exit:'⇱',target:'◎',jump:'✦'};
 function signSprite(text,col,big){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:canvasTex(128,128,x=>{x.fillStyle='#10131f';x.beginPath();x.arc(64,64,60,0,7);x.fill();x.strokeStyle='#'+col.toString(16).padStart(6,'0');x.lineWidth=11;x.stroke();x.fillStyle='#fff';x.font=`800 ${text.length>1?52:76}px "Exo 2",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(text,64,69)}),depthTest:false,toneMapped:false}));m.renderOrder=6;m.scale.setScalar(big||3.4);return m}
 function coinMesh(t,col,text){const g=new THREE.Group(),r=S3(t.r||SAT_R),d=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.3,32),new THREE.MeshStandardMaterial({color:0x1b2030,roughness:.5,metalness:.4}));d.position.y=.15;g.add(d);const o=new THREE.Mesh(new THREE.TorusGeometry(r*.92,.14,8,36),new THREE.MeshBasicMaterial({color:col}));o.rotation.x=-Math.PI/2;o.position.y=.32;g.add(o);if(text){const s=signSprite(text,col,r*1.7);s.position.y=1.2;g.add(s)}return g}
 function tokMesh(t){const col=TOKC[t.k]||0xffffff,own=t.own!=null?(isHuman(sideOf(t.own))?0x1fa2ff:0xe0304a):null;const M=(c,m,e)=>new THREE.MeshStandardMaterial({color:c,roughness:.45,metalness:m==null?.5:m,emissive:e||0,emissiveIntensity:e?.6:0});
@@ -10256,7 +10543,7 @@ function tokMesh(t){const col=TOKC[t.k]||0xffffff,own=t.own!=null?(isHuman(sideO
   if(t.k==='mine'){const g=mineMesh();if(t.fx==null)return g;const s=signSprite(MINES[t.fx][0],own||col,3.2);s.position.y=5;g.add(s);const o=new THREE.Mesh(new THREE.TorusGeometry(S3(SAT_R)*1.25,.2,8,40),new THREE.MeshBasicMaterial({color:own||col}));o.rotation.x=-Math.PI/2;o.position.y=.3;g.add(o);return g}
   if(t.k==='laser'||t.k==='ionb'){const g=coinMesh({r:20},col,t.k==='laser'?'✸':'ϟ'),a=80.9*Math.PI/180,w=new THREE.Mesh(new THREE.CircleGeometry(S3(2*RANGE+20),40,-a/2,a),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.22,depthWrite:false}));w.rotation.x=-Math.PI/2;w.position.y=.12;g.add(w);return g}
   if(t.k==='derelict')return coinMesh({r:20},0x9aa4c0,'✕');
-  return coinMesh(t,t.on?0x3ddc84:col,t.k==='target'?'ABC'[t.sym]:(t.k==='jump'||t.k==='scope')&&t.n?''+t.n:GLY[t.k]||'')}
+  return coinMesh(t,t.on?0x3ddc84:t.k==='jump'&&own||col,t.k==='target'?'ABC'[t.sym]:(t.k==='jump'||t.k==='scope')&&t.n?''+t.n:GLY[t.k]||'')}
 function mineMesh(){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:0x3c424e,roughness:.4,metalness:.85,emissive:0x300800,emissiveIntensity:.6}),b=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,1),m);b.position.y=1.3;g.add(b);for(let i=0;i<8;i++){const d=new THREE.Vector3().setFromSphericalCoords(1,Math.acos(1-2*(i+.5)/8),i*2.4),s=new THREE.Mesh(new THREE.CylinderGeometry(.09,.16,.8,6),m);s.position.copy(d.clone().multiplyScalar(1.3)).add(new THREE.Vector3(0,1.3,0));s.lookAt(new THREE.Vector3(0,1.3,0).add(d.multiplyScalar(4)));s.rotateX(Math.PI/2);g.add(s)}const l=glow(0xff5030,3.6,.8);l.position.y=2.6;g.add(l);const o=new THREE.Mesh(new THREE.TorusGeometry(S3(SAT_R),.1,8,40),new THREE.MeshBasicMaterial({color:0xff5030}));o.rotation.x=-Math.PI/2;o.position.y=.2;g.add(o);return g}
 function plantMesh(){const g=new THREE.Group(),M=(c,e)=>new THREE.MeshStandardMaterial({color:c,roughness:.4,metalness:.5,emissive:e||0,emissiveIntensity:e?.9:0});const b=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.6,1,8),M(0xaab2c4));b.position.y=3;g.add(b);const d=new THREE.Mesh(new THREE.SphereGeometry(.95,20,10,0,Math.PI*2,0,Math.PI/2),M(0x59627a,0x104060));d.position.y=3.5;g.add(d);const m=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1.8,6),M(0xdfe4f0));m.position.y=5;g.add(m);return g}
 function fuelMesh(){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:0xd8a13a,roughness:.4,metalness:.6}),d=new THREE.MeshStandardMaterial({color:0x4a4f5e,roughness:.5,metalness:.7});for(const x of [-.95,.95]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.85,.85,3.4,20),m);c.rotation.z=Math.PI/2;c.position.set(0,1.1,x);g.add(c);for(const y of [-1.2,1.2]){const r=new THREE.Mesh(new THREE.TorusGeometry(.88,.1,8,24),d);r.rotation.y=Math.PI/2;r.position.set(y,1.1,x);g.add(r)}}const b=new THREE.Mesh(new THREE.BoxGeometry(4,.3,3.9),d);b.position.y=.2;g.add(b);g.traverse(o=>{if(o.isMesh)o.castShadow=true});return g}
@@ -10267,6 +10554,8 @@ MODELS.t_sentry=sentryMesh;MODELS.t_none=()=>new THREE.Group();MODELS.t_fuel=fue
 {const _m=shipMesh;shipMesh=function(s){const g=_m(s);if(!SHIPS[s.type].tok)return g;const U=g.userData;for(const o of g.children)if(o!==U.mdl&&o!==U.pick&&o!==U.shield&&o!==U.rim)o.visible=false;const c=new THREE.Group();while(U.mdl.children.length)c.add(U.mdl.children[0]);c.position.y=-3.6;U.mdl.add(c);U.mdl.scale.setScalar(1);U.half=1e3;Object.defineProperty(U,'free',{get:()=>1e9,set(){}});return g}}
 {const _s=sync3D;sync3D=function(){const r=_s.apply(this,arguments);if(!V3.on||!G)return r;V3.toks=V3.toks||{};const want={};for(const t of G.toks||[])want[[G.seed,t.id,t.k,t.up,t.agent,t.n,t.wait,t.sym,t.on,t.own].join()]=t;
   for(const k in V3.toks)if(!want[k]){V3.root.remove(V3.toks[k]);delete V3.toks[k]}for(const k in want){const t=want[k];let m=V3.toks[k];if(!m){m=V3.toks[k]=tokMesh(t);V3.root.add(m)}m.position.copy(W(t.x,t.y));m.rotation.y=t.h||0}
+  // two tables: a big letter lies on each mat
+  const tk=SEAM?G.seed+':'+msTop():'';if(V3.tabK!==tk){V3.tabK=tk;for(const m of V3.tabM||[])V3.root.remove(m);V3.tabM=SEAM?[0,1].map(n=>{const z=tabZ(n),m=new THREE.Mesh(new THREE.PlaneGeometry(26,7.2),new THREE.MeshBasicMaterial({map:canvasTex(512,142,x=>{x.fillStyle='#0c1020';x.font='800 112px "Exo 2",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('TABLE '+'AB'[n],256,76)}),transparent:true,opacity:.42,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.copy(W((z[0]+z[2])/2,MAT-58,.08));V3.root.add(m);return m}):[]}
   return r}}
 // name plates: a token shows its hits only, a disabled ship its passengers
 {const _t=tags3D;tags3D=function(){_t.apply(this,arguments);if(!G||!G.ms)return;for(const [id,t] of msMarks()){const el=V3.labels[id];if(el&&el.firstChild&&!ship(id).fix)el.insertAdjacentHTML('beforeend',`<i class="tgm">${esc(t)}</i>`)}for(const s of G.ships)if(s.fix&&s.alive){const el=V3.labels[s.id];if(el)el.innerHTML=s.hull>50?`<b>${s.pax} aboard</b>`:`<span><em class="h">${tok('hull')}${s.hull-s.hurt}</em>${s.open?` <em class="io">${esc(FUN[s.fun][1].split(' ').slice(0,3).join(' '))}</em>`:''}</span>`}}}
@@ -10274,16 +10563,15 @@ const shownShips=k=>G.ships.filter(s=>s.side===k&&!s.fix);
 // ---- the picker: one group per box, only boxes that are switched on can be flown ----
 // a mission is offered when its box is on, and every other box it needs
 const msReady=k=>!!UI.ex[MSN[k].box]&&(MSN[k].needs||[]).every(b=>UI.ex[b]);
-const MSOFF=[['x10','Three Hunters','needs exactly three sides: not in the game yet'],['x20','The campaign of the trade route (4 missions)','needs three sides and two tables at once: not in the game yet']];
 const boxName=k=>k==='base'?'Base box':(EXPS.find(e=>e.k===k)||{n:k}).n;
-function missionsHTML(){const L=UI.ms=UI.ms||{side:0,big:false},keys=Object.keys(MSN),order=[...new Set(EXPS.map(e=>e.k))].filter(b=>keys.some(k=>MSN[k].box===b)||MSOFF.some(o=>o[0]===b));
-  const facN=k=>FACTIONS[(MSN[k]?MSN[k].facs:[0,1])[L.side]].n,card=(k,M)=>`<section class="mcard"><h3>${esc(M.n)}</h3><p>${esc(M.d)}</p><p><b>You win:</b> ${esc(M.win[L.side])}</p><small>You fly for the ${esc(facN(k))}</small>${MSN[k]&&!msReady(k)?`<button class="btn" data-msbox="${MSN[k].needs.find(b=>!UI.ex[b])}">Switch on<small>${esc(boxName(MSN[k].needs.find(b=>!UI.ex[b])))}</small></button>`:`<button class="btn primary" data-ms="${k}">Fly it</button>`}</section>`;
-  const on=order.filter(b=>UI.ex[b]),off=order.filter(b=>!UI.ex[b]);const names=b=>keys.filter(k=>MSN[k].box===b).map(k=>MSN[k].n),miss=b=>MSOFF.filter(o=>o[0]===b).map(o=>`<p class="msoff"><b>Not in the game yet:</b> ${esc(o[1])}. ${esc(o[2].replace(/: not in the game yet/,'').replace(/^./,c=>c.toUpperCase()))}.</p>`).join('');
+function missionsHTML(){const L=UI.ms=UI.ms||{side:0,big:false},keys=Object.keys(MSN),order=[...new Set(EXPS.map(e=>e.k))].filter(b=>keys.some(k=>MSN[k].box===b));
+  const facN=k=>FACTIONS[(MSN[k]?MSN[k].facs:[0,1])[L.side]].n,card=(k,M)=>`<section class="mcard"><h3>${esc(M.n)}</h3><p>${esc(M.d)}</p><p><b>You win:</b> ${esc(M.win[L.side])}</p><small>${M.roles&&M.roles[L.side]?`Your part: ${esc(M.roles[L.side])}`:M.facs&&M.facs.length>2?'Three sides. Which one is yours?':`You fly for the ${esc(facN(k))}`}</small>${MSN[k]&&!msReady(k)?`<button class="btn" data-msbox="${MSN[k].needs.find(b=>!UI.ex[b])}">Switch on<small>${esc(boxName(MSN[k].needs.find(b=>!UI.ex[b])))}</small></button>`:M.facs&&M.facs.length>2?`<div class="row">${M.facs.map((f,r)=>`<button class="btn primary" data-ms="${k}" data-role="${r}">${esc(FACTIONS[f].n)}<small>${esc(L.big?'100 points':M.stars[r])}</small></button>`).join('')}</div>`:M.pick1&&L.side===1?`<div class="row">${M.pick1.map(f=>`<button class="btn primary" data-ms="${k}" data-fac1="${f}">Fly it<small>for the ${esc(FACTIONS[f].n)}</small></button>`).join('')}</div>`:`<button class="btn primary" data-ms="${k}">Fly it</button>`}</section>`;
+  const on=order.filter(b=>UI.ex[b]),off=order.filter(b=>!UI.ex[b]);const names=b=>keys.filter(k=>MSN[k].box===b).map(k=>MSN[k].n);
   return `<div class="dlg msn" role="dialog" aria-modal="true" aria-label="Missions"><h2>Missions</h2><p class="lead">Battles with their own way to win. Every box brings its own.</p>
   <div class="row seg"><button class="btn ${L.side===0?'on':''}" data-ms="side0">First side<small>mostly the ${esc(FACTIONS[0].n)}</small></button><button class="btn ${L.side===1?'on':''}" data-ms="side1">Second side<small>mostly the ${esc(FACTIONS[1].n)}</small></button><button class="btn ${L.big?'':'on'}" data-ms="small">Printed squadrons<small>as on the sheet</small></button><button class="btn ${L.big?'on':''}" data-ms="big">100 points a side<small>where the sheet allows it</small></button></div>
   <h3 class="msbox">Base box</h3>${Object.keys(MISSIONS).map(k=>card(k,MISSIONS[k])).join('')}
-  ${on.map(b=>`<h3 class="msbox">${esc(boxName(b))}</h3>${campCard(b)}${keys.filter(k=>MSN[k].box===b).map(k=>card(k,MSN[k])).join('')}${miss(b)}`).join('')}
-  ${off.length?`<h3 class="msbox">With more boxes</h3><p>Switch a box on to fly its missions.</p>${off.map(b=>`<section class="mcard lock"><h3>${esc(boxName(b))}</h3>${names(b).length?`<p>${esc(names(b).join(', '))}</p>`:''}${miss(b)}${names(b).length?`<button class="btn" data-msbox="${b}">Switch on</button>`:''}</section>`).join('')}`:''}
+  ${on.map(b=>`<h3 class="msbox">${esc(boxName(b))}</h3>${campCard(b)}${keys.filter(k=>MSN[k].box===b).map(k=>card(k,MSN[k])).join('')}`).join('')}
+  ${off.length?`<h3 class="msbox">With more boxes</h3><p>Switch a box on to fly its missions.</p>${off.map(b=>`<section class="mcard lock"><h3>${esc(boxName(b))}</h3>${names(b).length?`<p>${esc(names(b).join(', '))}</p>`:''}${names(b).length?`<button class="btn" data-msbox="${b}">Switch on</button>`:''}</section>`).join('')}`:''}
   <div class="acts"><button class="btn" data-ms="x">Back</button></div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-msbox]');if(!b)return;sfx('click');UI.ex[b.dataset.msbox]=true;saveSetup();const d=document.querySelector('.dlg.msn'),y=d?d.scrollTop:0;render();const n=document.querySelector('.dlg.msn');if(n)n.scrollTop=y});
 // the briefing: the rules of this mission in three lines
@@ -10369,7 +10657,7 @@ const BXP=(function(){
   const also=(b,t)=>{boxes.find(x=>x.b===b).p=t};
   also('x5','One huge wreck that drifts among the rocks instead of 3 asteroids. A mission and a campaign of 3 missions: tap Missions on the title.');
   also('x6','A campaign of 6 missions with branches: tap Missions on the title.');also('x11','A mission and a campaign of 5 missions with branches: tap Missions on the title.');also('x15','A campaign of 4 missions with branches: tap Missions on the title.');
-  also('x20','Not in the game yet: the campaign of this box (4 missions). It needs three sides and two tables at once.');also('x10','Not in the game yet: the mission for exactly three players.');
+  also('x20','A campaign of 3 battles with one cruiser, rosters and a reserve: tap Missions on the title.');also('x10','A mission for exactly three sides: tap Missions on the title.');
   return GXBOX({boxes,tilesL:'New ships',card,get:k=>!!UI.ex[k],put:(k,v)=>{UI.ex[k]=v},save:()=>saveSetup(),render:()=>render(),title:()=>!!UI.info,
     play:()=>{const p=document.querySelector('.launchbar [data-start]:not([data-first])');if(p)p.click()}});
 })();
@@ -10455,8 +10743,8 @@ function poseReport(s,m){const p=finalPose(s,B(s),m);const b=B(s);const bits=[];
 // the goal and the race, always on top of the dock: who has how many ships and how much hull + shields left
 function raceHTML(){if(!G||G.round<1||G.winner)return '';const me=soloSide();const k0=me>=0?me:0;
   const side=k=>{const a=G.ships.filter(s=>s.side===k&&s.alive);const h=a.reduce((x,s)=>x+Math.max(0,s.hull-hullDmg(s)),0),sh=a.reduce((x,s)=>x+s.sh,0);
-    return `<b>${me>=0?(k===me?'You':'Enemy'):esc(sideName(k))}</b> ${ICO['🛩']}${a.length} <span class="h">${tok('hull')}${h}</span>${sh?` <span class="sh">${tok('shield')}${sh}</span>`:''}`};
-  return `<p class="race" title="Destroy every enemy ship. Ships, hull and shields left (shields go first)" data-full="Destroy every enemy ship. The numbers are ships, hull and shields left (shields go first).">${side(k0)} · ${side(1-k0)}</p>`}
+    return `<b>${me>=0?(k===me?'You':G.fac.length>2?esc(sideName(k)):'Enemy'):esc(sideName(k))}</b> ${ICO['🛩']}${a.length} <span class="h">${tok('hull')}${h}</span>${sh?` <span class="sh">${tok('shield')}${sh}</span>`:''}`};
+  return `<p class="race" title="Destroy every enemy ship. Ships, hull and shields left (shields go first)" data-full="Destroy every enemy ship. The numbers are ships, hull and shields left (shields go first).">${[k0].concat(SIDES().filter(k=>k!==k0)).map(side).join(' · ')}</p>`}
 function renderPrompt(){const el=$('prompt');if(!el)return;if(!G){el.innerHTML='';return}
   if(G.winner){el.innerHTML=`<h2>${esc(winLine())}</h2><div class="acts"><button class="btn primary" data-a="stats">Debrief</button>${nextSortieBtn()}${campBtn()}<button class="btn" data-a="new">New battle</button></div>`;return}
   if(sumPending()){el.innerHTML=raceHTML()+summaryHTML();return}
@@ -10524,12 +10812,12 @@ function iconize(root){(root||document).querySelectorAll('.gx-bar .btn,.gx-dock-
 if(typeof MutationObserver!=='undefined'){const mo=new MutationObserver(()=>{mo.disconnect();try{iconize()}catch(e){}watchIcons()});const watchIcons=()=>document.querySelectorAll('.gx-bar,.gx-dock-head,#shipcard,#coach,.viewbar,.gx-reopen').forEach(n=>mo.observe(n,{childList:true,subtree:true,characterData:true}));
   document.addEventListener('DOMContentLoaded',()=>{iconize();watchIcons()});if(document.readyState!=='loading'){iconize();watchIcons()}}
 // ---- roster: ship cards ----
-function renderRoster(){const el=$('roster');if(!el||!G)return;const me=soloSide();el.innerHTML=[0,1].map(k=>`<div class="fac f${FACTIONS[G.fac[k]].col}"><h3>${me<0?'':k===me?'Your ships · ':'Enemy · '}${esc(sideName(k))}${G.init===k?' <i title="initiative: wins pilot-skill ties">★ initiative</i>':''}</h3><p class="small muted">${esc(FACTION_BIO[G.fac[k]]||'')}</p>`+
+function renderRoster(){const el=$('roster');if(!el||!G)return;const me=soloSide();el.innerHTML=SIDES().map(k=>`<div class="fac f${FACTIONS[G.fac[k]].col}"><h3>${me<0?'':k===me?'Your ships · ':'Enemy · '}${esc(sideName(k))}${G.init===k?' <i title="initiative: wins pilot-skill ties">★ initiative</i>':''}</h3><p class="small muted">${esc(FACTION_BIO[G.fac[k]]||'')}</p>`+
   shownShips(k).map(s=>{const T=SHIPS[s.type];const hp=s.hull-hullDmg(s);const ps=psOf(s),at=primary(s),ag=agility(s);const cur=(v,b)=>v!==b?` class="chg" title="base ${b}"`:'';
     const tok=shipTokens(s);
-    const art=(typeof paintedShip==='function'&&paintedShip(s))||(typeof shipArt==='function'&&shipArt(s));const fc=FACTIONS[G.fac[s.side]].col;
+    const art=(typeof paintedShip==='function'&&paintedShip(s))||(typeof shipArt==='function'&&shipArt(s));const fc=FACTIONS[facOf(s)].col;
     return `<div class="card pcard fc${fc} ${s.alive?'':'dead'} ${G.cur===s.id?'on':''}" data-sel="${s.id}"><div class="pc-title"><span class="pc-ps" title="pilot skill">${psOf(s)}</span><b>${esc(s.name)}</b>${PILOTS[s.pilot].uniq?'<span class="pc-uq" title="unique pilot">◆</span>':''}</div>
-    <div class="pc-art">${art?`<img src="${art}" alt="" loading="lazy">`:SHIP_SIL}</div><div class="pc-type">${esc(T.n)} <span>· ${esc(FACTIONS[G.fac[s.side]].n)}</span></div>
+    <div class="pc-art">${art?`<img src="${art}" alt="" loading="lazy">`:SHIP_SIL}</div><div class="pc-type">${esc(T.n)} <span>· ${esc(FACTIONS[facOf(s)].n)}</span></div>
     <div class="stats">${statSpans(s)}</div><div class="pc-text">
     <p class="bio small muted">${esc(pilotBio(s))}</p>${PILOTS[s.pilot].t?`<p class="ab">${esc(PILOTS[s.pilot].t)}</p>`:''}${s.ups.length?`<p class="ups">${s.ups.map(u=>`<span class="${u.gone?'gone':''}" title="${esc(UPGRADES[u.id].t)}">${esc(UPGRADES[u.id].n)}</span>`).join('')}</p>`:''}
     ${s.dmg.filter(x=>x.up).map(x=>`<p class="crit" title="${esc(DAMAGE[x.c].t)}">✸ ${esc(DAMAGE[x.c].n)}: ${esc(critPlain(x.c,s))}</p>`).join('')}${s.alive&&s.dmg.some(x=>!x.up)?`<p class="small muted"><i class="na-back" aria-hidden="true"></i>${s.dmg.filter(x=>!x.up).length} hull damage</p>`:''}${s.alive&&tok?`<p class="small">${tok}</p>`:''}</div></div>`}).join('')+'</div>').join('')}
@@ -10544,7 +10832,7 @@ function focusShips(){if(!G||G.winner)return [];const A=G.atk;if(A&&['amod','dmo
   if(G.phase==='plan'){const ps=planSide();const s=ps>=0&&UI.sel&&ship(UI.sel);return s?[s]:[]}const c=G.cur&&ship(G.cur);if(c)return [c];const s=UI.sel&&ship(UI.sel);return s?[s]:[]}
 function renderShipCard(){const el=$('shipcard');if(!el)return;const ss=focusShips();if(!ss.length){el.innerHTML='';return}
   const one=s=>{const tok=s.alive?shipTokens(s):s.docked==='wait'?'not here yet':s.docked?'docked':'destroyed';const crit=s.dmg.filter(x=>x.up).map(x=>`<span class="crit" title="${esc(DAMAGE[x.c].t)}">✸ ${esc(DAMAGE[x.c].n)}</span>`).join(' ');
-    return `<b class="nm" style="color:var(--c${FACTIONS[G.fac[s.side]].col})" title="${esc(PILOTS[s.pilot].t||'')}">${esc(s.name)}</b> <span class="muted small tp">${esc(SHIPS[s.type].n)}</span><div class="row2"><span class="stats">${statSpans(s,G.round>2||ss.length===2)}</span></div>${tok||crit?`<div class="small">${[tok,crit].filter(Boolean).join(' · ')}</div>`:''}`};
+    return `<b class="nm" style="color:var(--c${FACTIONS[facOf(s)].col})" title="${esc(PILOTS[s.pilot].t||'')}">${esc(s.name)}</b> <span class="muted small tp">${esc(SHIPS[s.type].n)}</span><div class="row2"><span class="stats">${statSpans(s,G.round>2||ss.length===2)}</span></div>${tok||crit?`<div class="small">${[tok,crit].filter(Boolean).join(' · ')}</div>`:''}`};
   el.innerHTML=ss.length===2?`<div class="shipc two" aria-label="Attacker and defender"><div>${one(ss[0])}</div><div>${one(ss[1])}</div></div>`:`<div class="shipc" aria-label="Selected ship"><button class="btn ghost more" data-gx="d-squads" title="All ship cards">🛩 All</button>${one(ss[0])}</div>`}
 // log lines read as short sentences (owner: max ~12 words): "X fires at Y (range 2): 1 hit" -> "X fires at Y. Range 2: 1 hit"
 const logT=t=>String(t).replace(/ \(range (\d)([^)]*)\): /,'. Range $1$2: ').replace(/; /g,'. ');
@@ -10573,7 +10861,7 @@ function nextSortieBtn(){if(!G||G.sortie==null||soloSide()!==0)return '';const w
   if(won&&i>=SORTIES.length)return '';return `<button class="btn" data-a="sortie" data-k="${i}">${won?'Next sortie ▶':'Fly it again ↻'}<small>${won?esc(SORTIES[i].title):esc(SORTIES[G.sortie].title)}</small></button>`}
 function debriefHTML(){finishAtk();const me=soloSide();const so=G.sortie!=null?SORTIES[G.sortie]:null;const won=me>=0&&G.winner==='P'+(me+1);const lost=me>=0&&G.winner&&G.winner!=='draw'&&!won;
   const head=me<0?esc(G.winText):won?(so?so.win:'Victory.'):lost?(so?so.lose:'Defeat.'):'A draw.';const lines=[];
-  const sides=me<0?[0,1]:[me];for(const k of sides)for(const s of G.ships.filter(x=>x.side===k)){const t=UI.taken[s.id]||0;const ks=UI.kills.filter(x=>x.by===s.id).map(x=>`downed ${esc(ship(x.v).name)} in round ${x.r} with a range-${x.rg} run`);
+  const sides=me<0?SIDES():[me];for(const k of sides)for(const s of G.ships.filter(x=>x.side===k)){const t=UI.taken[s.id]||0;const ks=UI.kills.filter(x=>x.by===s.id).map(x=>`downed ${esc(ship(x.v).name)} in round ${x.r} with a range-${x.rg} run`);
     const by=UI.kills.find(x=>x.v===s.id);lines.push(`<b>${esc(s.name)}</b> took ${t} hit${t===1?'':'s'}${ks.length?' and '+ks.join(' and '):''}${s.alive?`, and came home with ${s.hull-hullDmg(s)}/${s.hull} hull.`:by?`, then was shot down by ${esc(ship(by.by).name)} in round ${by.r}.`:lostHow(s)}`)}
   const foeLost=G.ships.filter(s=>me>=0&&s.side!==me&&!s.alive&&!UI.kills.some(x=>x.v===s.id));foeLost.forEach(s=>lines.push(`${esc(s.name)}${lostHow(s).replace(/^, (then )?/,' ')}`));
   const hook=so?(won?so.hook:'Regroup and fly this sortie again.'):'Next sortie: pick a bigger battle size, or switch sides.';
@@ -10822,7 +11110,7 @@ function atkPopHTML(d){const s=ship(G.cur);const rows=[];for(const w of weaponsF
 // pilot portraits (owner art, media/camp-*.webp) on the ship card
 const PORTRAIT={kael:'kael',knife:'knife',hex:'hex',drill:'drill',slate:'drill',onyx:'hammer',nightjar:'wailer',ember:'sorin',cadet:'kira',brink:'quill'};
 function porHTML(s){const k=PORTRAIT[s.pilot];return k?`<img class="pp-por" src="media/camp-${k}.webp" alt="" width="44" height="44">`:''}
-function infoPopHTML(s){const T=SHIPS[s.type],P=PILOTS[s.pilot];const hp=s.hull-hullDmg(s);const col=FACTIONS[G.fac[s.side]].col;const tks=s.alive?shipTokens(s):s.docked==='wait'?'not here yet':s.docked?'docked':'destroyed';
+function infoPopHTML(s){const T=SHIPS[s.type],P=PILOTS[s.pilot];const hp=s.hull-hullDmg(s);const col=FACTIONS[facOf(s)].col;const tks=s.alive?shipTokens(s):s.docked==='wait'?'not here yet':s.docked?'docked':'destroyed';
   const crits=s.dmg.filter(x=>x.up).map(x=>`<li><b>${esc(DAMAGE[x.c].n)}</b>: ${esc(critPlain(x.c,s))}</li>`).join('');
   let extra='';if(G.phase==='target'&&humanTurn()&&G.cur&&s.side!==ship(G.cur).side&&!validTarget(s))extra=`<p class="warn small">Can't shoot it: ${esc(whyNot(ship(G.cur),s))}.</p>`;
   return `<div class="pp-h">${porHTML(s)}<b style="color:var(--c${col})">${nm(s)}</b><span class="pp-n">${esc(T.n)}</span><button class="gx-x" data-ph="x" aria-label="Close">×</button></div>
@@ -12174,14 +12462,15 @@ function ctx(){if(!G)return 'none';if(G.winner&&!BF.wave)return 'over';
 // BF.wave is the step on screen (null = nothing is playing). A tap moves on to the next step.
 const Q=[];let stepT=0,stepN=0,then={};
 const ms1=n=>AIDELAY<200?Math.min(n,AIDELAY*3+60):Math.round(n*(UI.speed==='slow'?1.4:UI.speed==='fast'?.6:1));
-const nmS=s=>`<b class="${mineS(s)?'y':'e'}">${esc(shortName(s))}</b>`;
+const nmS=s=>`<b class="${mineS(s)?'y':sideIx(s.side)===2?'e e2':'e'}">${esc(shortName(s))}</b>`;
 const flyW=m=>m.s===0?'holds still':m.t==='S'?`flies straight ${m.s}`:m.t==='K'?`flips around, speed ${m.s}`:m.t==='V'?`backs up ${m.s}${m.d?` to its ${m.d<0?'left':'right'}`:''}`:m.t==='H'?`turns ${m.s} and rolls round to its ${m.d<0?'left':'right'}`:m.t==='L'?`loops back over its ${m.d<0?'left':'right'}, speed ${m.s}`:`${m.t==='B'?'banks':'turns'} ${m.s} to its ${m.d<0?'left':'right'}`;   // as seen from the pilot's own seat
 // a name can be shared by two pilots: prefer the ones the log line was about (ids)
 const byN=(n,side,ids)=>{const L=G.ships.filter(s=>s.name===n),M=side==null?L:L.filter(s=>s.side===side),P=M.length?M:L;return P.find(s=>(ids||[]).includes(s.id))||P[0]};
+const foeN=(n,side,ids)=>{const L=G.ships.filter(s=>s.name===n),M=L.filter(s=>s.side!==side),P=M.length?M:L;return P.find(s=>(ids||[]).includes(s.id))||P[0]};
 // the first stress a player ever sees is explained, and stays 5 s
 function firstStress(){try{if(localStorage.getItem('na_stress'))return false;localStorage.setItem('na_stress','1');return true}catch(e){return false}}
 // the battle log line as a caption of at most 8 words; null = nothing to show
-function caption(side,t,ids){const bn=(n,k)=>byN(n,k,ids);let m;const S=n=>{const s=bn(n,side);return s?nmS(s):esc(n)},O=n=>{const s=bn(n,1-side)||bn(n);return s?nmS(s):esc(n)};const id=n=>(bn(n,side)||{}).id,oid=n=>(bn(n,1-side)||bn(n)||{}).id;
+function caption(side,t,ids){const bn=(n,k)=>byN(n,k,ids);let m;const S=n=>{const s=bn(n,side);return s?nmS(s):esc(n)},O=n=>{const s=foeN(n,side,ids);return s?nmS(s):esc(n)};const id=n=>(bn(n,side)||{}).id,oid=n=>(foeN(n,side,ids)||{}).id;
   const faces=x=>x.replace(/(\d+) (hit|crit|evade|focus)\b/g,(q,n,f)=>n+' '+(f==='evade'?'dodge':f==='focus'?'eye':f)+(n==='1'?'':'s')).replace(/,? ?\d+ blank/,'').replace(/^, /,'')||'all blank';
   if(/^(Round|End of round|All dials|Asteroids|Timed)/.test(t))return null;
   if(/^Combat: /.test(t))return {h:'Combat: the best pilot shoots first'};
@@ -12197,7 +12486,7 @@ function caption(side,t,ids){const bn=(n,k)=>byN(n,k,ids);let m;const S=n=>{cons
   if(m=t.match(/^(.+) flies into a debris cloud/))return {h:`${S(m[1])} hits debris: 1 stress`,a:id(m[1])};
   if(m=t.match(/^(.+) flies off the battlefield/))return {h:`${S(m[1])} flew off the mat: lost`,a:id(m[1])};
   if(m=t.match(/^(.+) is destroyed!/))return {h:`${S(m[1])} is destroyed!`,a:id(m[1])};
-  if(m=t.match(/^(.+) fires .*at (.+?) \(range/)){const s=bn(m[1],side),d=bn(m[2],1-side);return {h:`${S(m[1])} shoots at ${O(m[2])}`,a:s&&s.id,d:d&&d.id,shot:1,ms:1900}}
+  if(m=t.match(/^(.+) fires .*at (.+?) \(range/)){const s=bn(m[1],side),d=foeN(m[2],side,ids);return {h:`${S(m[1])} shoots at ${O(m[2])}`,a:s&&s.id,d:d&&d.id,shot:1,ms:1900}}
   if(m=t.match(/^(.+) rolls \d+ defense dic?e: (.+)\.$/)||t.match(/^(.+) rolls \d+ defense die: (.+)\.$/))return {h:`${S(m[1])} dodges: ${faces(m[2])}`,a:null,d:id(m[1]),shot:1,ms:1900};
   if(m=t.match(/^(.+) jinks: /))return {h:`${S(m[1])} turns 1 eye into a dodge`,a:id(m[1]),shot:1};
   if(m=t.match(/^(.+) spends focus: (.+)\.$/))return {h:`${S(m[1])} uses ${tok('focus')} focus: ${faces(m[2].replace(/,? ?\d+ focus/,''))}`,a:id(m[1]),shot:1};
@@ -12249,7 +12538,7 @@ const gate=(k,run)=>{if(BF.wave&&BF.wave.g===G){const g=G;then[k]=()=>{if(G===g)
 const resWords=R=>{const a=ship(R.a),d=ship(R.d);return R.dead?`${nmS(d)} is destroyed!`:R.dmg?`${nmS(a)} hits ${nmS(d)}: ${R.dmg} damage`:`${nmS(d)} takes no damage`};
 // ---- one-line text, banners, pops ----
 const SHOOT=die('hit','atk');
-function setHint(t,side){if(!hint)return;if(hint.innerHTML!==t)hint.innerHTML=t;hint.className=side||''}
+function setHint(t,side){if(!hint)return;if(hint.innerHTML!==t)hint.innerHTML=t;hint.className=side||'';stripFit()}
 // owner rule (8 Nov): a message stays at least 4 s plus 1 s per 10 words; one at a time; a newer one waits its turn (latest 2 kept)
 function readMs(h){const w=String(h).replace(/<[^>]+>/g,' ').trim().split(/\s+/).filter(Boolean).length;return 4000+w*100}
 function banner(h,ms){if(!ban)return;const now=performance.now();if(!ban.hidden&&BF.banUntil&&now<BF.banUntil&&ms<1e9&&BF.banMs<1e9){BF.banQ=(BF.banQ||[]).concat([[h,ms]]).slice(-2);return}
@@ -12288,7 +12577,9 @@ function mvLabel(m){if(!m)return '';if(m.s===0)return '■';if(m.t==='V'&&!m.d)r
 // ---- render: rebuild the overlay when the situation changes ----
 function legend(h){const el=document.createElement('div');el.className='bfleg';el.innerHTML=h;ov.appendChild(el);BF.leg=el}
 function clear(){if(BF.dial&&!(G&&G.phase==='plan'&&BF.sel))BF.dial.hidden=true;if(BF.leg){BF.leg.remove();BF.leg=null}BF.items=BF.items.filter(it=>{if(it.tmp)return true;it.el.remove();return false});svg.innerHTML='';BF.paths=[];BF.mark={};BF.shot=null;BF.fing=null;if(fing)fing.hidden=true;setBtns('')}
-function setBtns(h){if(btns&&btns._h!==h){btns._h=h;btns.innerHTML=h}}
+function setBtns(h){if(btns&&btns._h!==h){btns._h=h;btns.innerHTML=h;stripFit()}}
+// the phone's pilot strip never grows under the buttons: its height is the tray minus the bar, measured once the bar has its new buttons
+function stripFit(){const e=$('bfside');if(!e||e.hidden||!e.classList.contains('strip')||!btns||!bar)return;e.style.maxHeight=(tray()-barH()-8)+'px'}
 function item(html,cls,o){const el=document.createElement(o&&o.tag||'button');if(el.tagName==='BUTTON')el.type='button';el.className=cls;el.innerHTML=html;for(const k in (o&&o.data)||{})el.dataset[k]=o.data[k];if(o&&o.label)el.setAttribute('aria-label',o.label);el.style.visibility='hidden';lay.appendChild(el);const it=Object.assign({el},o||{});BF.items.push(it);return it}
 function pathW(pts,cls,h){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class',cls);svg.appendChild(p);BF.paths.push({el:p,pts,h:h||.4});return p}
 // ghost of the ship where a maneuver ends: the base outline plus a nose wedge that shows the FINAL facing (a K-turn's nose points back)
@@ -12327,19 +12618,19 @@ function trails(k){if(BF.hg!==G)forget();for(const c of BF.chg){if(BF.wave&&BF.w
 const WIDE=()=>innerWidth>=1200&&innerWidth>innerHeight*1.4;
 function sideMats(k){let e=$('bfside');const wide=WIDE();R.classList.toggle('bf-wide',wide);const on=wide||!!G&&(k==='target'||k==='fly'||k==='watch'||k==='sub'||k==='plan'&&!BF.sel)&&!PHN.pop;   // on a phone the pilot cards lie in the tray whenever the dial, the dice or the actions do not need it
   if(!on){if(e)e.hidden=true;return}
-  if(!e){e=document.createElement('div');e.id='bfside';ov.appendChild(e);e.addEventListener('click',x=>{const c=x.target.closest('[data-card-ship]');if(c&&!(typeof tutOn==='function'&&tutOn()))PHN.openPop('info',c.dataset.cardShip)})}e.hidden=false;e.className=wide?'':'strip';if(!wide)e.style.maxHeight=(tray()-barH()-8)+'px',e.style.setProperty('--y',shownShips(me()).length),e.style.setProperty('--e',shownShips(1-me()).length);
+  if(!e){e=document.createElement('div');e.id='bfside';ov.appendChild(e);e.addEventListener('click',x=>{const c=x.target.closest('[data-card-ship]');if(c&&!(typeof tutOn==='function'&&tutOn()))PHN.openPop('info',c.dataset.cardShip)})}e.hidden=false;e.className=(wide?'':'strip')+(G.fac.length>2?' three':'');if(!wide)stripFit(),e.style.setProperty('--y',shownShips(me()).length),e.style.setProperty('--e',Math.max(...SIDES().filter(k=>k!==me()).map(k=>shownShips(k).length)));
   const k0=me(),card=s=>{const art=typeof paintedShip==='function'&&paintedShip(s)||typeof shipArt==='function'&&shipArt(s),hp=Math.max(0,s.hull-hullDmg(s)),tk=[s.stress?tok('stress')+s.stress:'',s.focus?tok('focus')+s.focus:'',s.evade?tok('evade')+s.evade:'',s.cloak?'cloaked':'',...TOKWORD(s).map(t=>`<small>${esc(t.split(':')[0])}</small>`),s.tl&&ship(s.tl)?tok('lock')+esc(shortName(ship(s.tl))):''].filter(Boolean).join(' ');
     return `<button type="button" class="scard${s.alive||s.docked?'':' dead'}${G.cur===s.id&&G.phase!=='plan'?' on':''}" data-card-ship="${s.id}" aria-label="${esc(s.name)}: open the ship card"><b>${esc(shortName(s))}</b>${wide&&art?`<img src="${art}" alt="">`:''}<span>${s.alive?`${tok('hull')}${hp}/${s.hull}${s.shMax?` ${tok('shield')}${s.sh}/${s.shMax}`:''}`:s.docked==='wait'?'not here yet':s.docked?'docked':'destroyed'}</span><span>${die('hit','atk')}${primary(s)} ${die('evade','def')}${agility(s)} <small>skill ${psOf(s)}</small></span>${tk?`<span>${tk}</span>`:''}</button>`};
-  const h=[k0,1-k0].map((k,i)=>`<section class="${i?'e':'y'}"><h3>${i?'Rival':mineS({side:k0})?'You':'Side 1'}</h3>${shownShips(k).map(card).join('')}</section>`).join('');if(e._h!==h){e._h=h;e.innerHTML=h}}
+  const three=G.fac.length>2,h=[k0].concat(SIDES().filter(k=>k!==k0)).map((k,i)=>`<section class="${i?'e':'y'}${sideIx(k)===2?' e2':''}"><h3>${i?three?esc('Enemy: '+sideName(k)):'Rival':mineS({side:k0})?three?esc('You: '+sideName(k)):'You':'Side 1'}</h3>${shownShips(k).map(card).join('')}</section>`).join('');if(e._h!==h){e._h=h;e.innerHTML=h}}
 function topLine(k){sideMats(k);if(!G||G.round<1){top.innerHTML='';top._h='';msBar(ov,'');return}const k0=me();
   const n=side=>alive().filter(s=>s.side===side&&!s.fix).length,sum=(side,f)=>alive().filter(s=>s.side===side&&!s.fix).reduce((a,s)=>a+f(s),0);
   const mat=(side,c,l)=>`<span class="mat ${c}"><em>${l}</em>${ICO['🛩']}<b title="ships left">${n(side)}</b>${tok('hull')}<i data-v="hull">${sum(side,s=>Math.max(0,s.hull-hullDmg(s)))}</i>${tok('shield')}<i data-v="shield">${sum(side,s=>s.sh)}</i></span>`;
-  const h=mat(k0,'y',mineS({side:k0})?'You':'Side 1')+mat(1-k0,'e','Rival');msBar(ov,k);if(top._h!==h){top._h=h;top.innerHTML=h}}
+  const h=mat(k0,'y',mineS({side:k0})?'You':'Side 1')+(G.fac.length>2?SIDES().filter(k=>k!==k0).map(k=>mat(k,sideIx(k)===2?'e e2':'e',sideName(k).split(' ').pop())).join(''):mat(1-k0,'e','Rival'));msBar(ov,k);if(top._h!==h){top._h=h;top.innerHTML=h}}
 // ---- the guided first game: a ghost finger shows the one thing to tap ----
 const GOLD='#ffb400';
 function finger(el){BF.fing=(guided()||(typeof TUT!=='undefined'&&TUT.coach&&typeof tutStaged==='function'&&tutStaged()))&&el?el:null}
 // ---- screens ----
-function briefUI(){const k0=me();const foe=G.ships.filter(s=>s.side!==k0&&!s.token).length;setHint('');banner(`<div data-keep><b class="na-gt">${G.ms?esc(msAim(k0)):`Destroy ${foe===1?'the enemy ship':'every enemy ship'} to win.`}</b>${msHow()||'<ul class="na-goal"><li>Pick a secret move for each ship.</li><li>Fly, then shoot enemies in front of you.</li><li>Hits break shields first, then the hull.</li></ul>'}<span>You start ${msIs('drive')&&G.ms.D===k0?'in the middle':'at the bottom'}.</span></div>`,1e9);
+function briefUI(){const k0=me();const foe=G.ships.filter(s=>s.side!==k0&&!s.token).length;setHint('');banner(`<div data-keep><b class="na-gt">${G.ms?esc(msAim(k0)):`Destroy ${foe===1?'the enemy ship':'every enemy ship'} to win.`}</b>${msHow()||'<ul class="na-goal"><li>Pick a secret move for each ship.</li><li>Fly, then shoot enemies in front of you.</li><li>Hits break shields first, then the hull.</li></ul>'}<span>${MX()&&MX().start?esc(MX().start(roleOf(k0))):`You start ${msIs('drive')&&G.ms.D===k0?'in the middle':'at the bottom'}.`}</span></div>`,1e9);
   setBtns(`<button class="btn" data-bf="briefset" aria-label="Place the asteroids and your ship yourself">Set up myself</button><button class="btn primary big" data-bf="brief">Start ▶</button>`);finger(btns.querySelector('.primary'))}
 const ground=(cx,cy)=>{const r=V3.r.domElement.getBoundingClientRect(),g=rayGround(cx-r.left,cy-r.top);return g?{x:g.x*10,y:MAT-g.z*10}:null};
 const kit={item,pathW:(pts,c)=>{pathW(pts,c);return BF.paths[BF.paths.length-1]},setHint,setBtns,ground};
@@ -12394,9 +12685,9 @@ function targetUI(s){if(!s)return;BF.mark[s.id]=GOLD;try{rangeBands(s)}catch(e){
   const best=opts.slice().sort((a,b)=>b.e-a.e)[0];const per={};
   for(const o of opts){const j=per[o.d.id]=(per[o.d.id]||0)+1;
     const it=item(`<span>Shoot</span><i>${o.n}${die('hit','atk')}<small>vs</small>${o.m}${die('evade','def')}</i>${o.w.k!=='P'?`<em>${esc(o.w.n.split(' ')[0])}</em>`:''}`,'bftgt'+(o===best?' rec':''),{ship:o.d.id,dy:-1.35-1.05*(j-1),data:{bfw:o.w.k,bft:o.d.id},label:`Shoot ${o.d.name}: ${o.n} attack dice against ${o.m} defence`});if(o===best)finger(it.el)}
-  const sc=G.ms?scanTargets(s):[];for(const id of sc){const t=msSpot(id),w=MX()?MX().word||'Mark':'Scan',it=item(`<span>${w}</span><i><small>${t.sym!=null?'target '+SYM[t.sym]:'satellite'}</small></i>`,'bftgt rec',{x:t.x,y:t.y,data:{bfw:'scan',bft:id},label:w+' it instead of shooting'});finger(it.el)}
+  const sc=G.ms?scanTargets(s):[];for(const id of sc){const t=msSpot(id),w=MX()?MX().word||'Mark':'Scan',it=item(`<span>${w}</span><i><small>${t.sym!=null?'target '+SYM[t.sym]:MX()&&MX().wordFor||'satellite'}</small></i>`,'bftgt rec',{x:t.x,y:t.y,data:{bfw:'scan',bft:id},label:w+' it instead of shooting'});finger(it.el)}
   const fd=feedTargets(s);for(const id of fd){const j=per[id]=(per[id]||0)+1;item('<span>Feedback</span><i><small>1 damage each</small></i>','bftgt',{ship:id,dy:-1.35-1.05*(j-1),data:{bfw:'feedback',bft:id},label:`Feedback Rig: ${ship(id).name} and this ship suffer 1 damage each`})}
-  setHint(esc(teamTag(s.side,s))+(!opts.length&&fd.length?'Burn it with the rig, or hold':sc.length?(MX()?`${MX().word||'Mark'} it, or shoot`:'Scan the satellite, or shoot'):opts.length?`${esc(shortName(s))}: tap a glowing enemy to shoot`:'No enemy in your arc'));
+  setHint(esc(teamTag(s.side,s))+(!opts.length&&fd.length?'Burn it with the rig, or hold':sc.length?(MX()?MX().wordHint||`${MX().word||'Mark'} it, or shoot`:'Scan the satellite, or shoot'):opts.length?`${esc(shortName(s))}: tap a glowing enemy to shoot`:'No enemy in your arc'));
   setBtns(`<button class="btn" data-act="fire" data-w="skip">Hold fire</button>`)}
 // the dice tray: a die tumbles only when it is rolled (or rerolled), then rests; the sum under it appears once the dice are still
 const DW={hit:'hit',crit:'crit',focus:'eye',evade:'dodge'};
@@ -12458,7 +12749,7 @@ function askUI(){const q=G.q;setHint(esc(teamTag(q.side)+q.title));let any=false
   if(WIDE()&&!rr){askHint(q);setBtns(q.opts.map((o,i)=>`<button class="btn${(q.opts.some(x=>x.pri)?o.pri:i===0)?' primary':''}" data-bfq="${esc(o.k)}">${esc(o.l)}</button>`).join(''));return}
   setBtns(rr?rr.html:'');if(rr)rr.on()}
 function watchUI(s){if(performance.now()-(BF.flyUntil||0)<1500&&hint.innerHTML&&!UI.paused){setBtns('');return}/* the last caption stays up in the short gap before the next step */
-  let t='';if(G.phase==='plan')t=[0,1].every(planDone)?'All moves are locked in':'Waiting for the other player';else if(s&&!mineS(s))t=`${nmS(s)} ${G.step===3?'picks a target':'picks an action'}`;
+  let t='';if(G.phase==='plan')t=SIDES().every(planDone)?'All moves are locked in':'Waiting for the other player';else if(s&&!mineS(s))t=`${nmS(s)}${G.fac.length>2?` (${esc(sideName(s.side))})`:''} ${G.step===3?'picks a target':'picks an action'}`;
   setHint(t);setBtns(UI.paused?`<button class="btn primary" data-a="pause">▶ Resume</button>`:'')}
 // ---- taps ----
 function onClick(e){if(e.target.closest('#bfdice')&&!e.target.closest('[data-bfq]')){if(G&&G.phase==='ask'&&G.q&&G.q.key==='dice'){const dd=[...dice.querySelectorAll('[data-bfq].pick')];const hit=dd.find(x=>{const r=x.getBoundingClientRect();return e.clientX>=r.left-10&&e.clientX<=r.right+10&&e.clientY>=r.top-10&&e.clientY<=r.bottom+10});if(hit){e.preventDefault();hit.click()}return}if(typeof tutOn==='function'&&tutOn()&&!tutGate({what:'dicebox'}))return;const b=btns.querySelector('.btn.primary')||btns.querySelector('.btn');if(b&&!b.disabled){e.preventDefault();b.click();return}if(UI.hold){if(BF.holdT){clearTimeout(BF.holdT);BF.holdT=0}releaseHold();BF.skip();return}if(BF.skip())return}const t=e.target.closest('[data-bf],[data-bfm],[data-bfship],[data-bfa],[data-bfarg],[data-bfw],[data-bfq]');if(!t||t.disabled)return;const ds=t.dataset;if(typeof tutOn==='function'&&tutOn()){const ta=ds.bf?{what:ds.bf}:ds.bfship!=null?{what:'ship',id:ds.bfship}:ds.bfm!=null?{what:'dial',i:+ds.bfm}:ds.bfa!=null?{what:'action',a:ds.bfa}:ds.bfarg!=null?{what:'arg',v:ds.bfarg}:ds.bfw!=null?{what:'fire',w:ds.bfw,t:ds.bft}:{what:'ask',k:ds.bfq};if(!tutGate(ta)){e.preventDefault();e.stopPropagation();return}}if(typeof tutAllow==='function'&&!tutAllow(ds)){e.preventDefault();e.stopPropagation();try{GX.buzz(30)}catch(_){}if(BF.fing)BF.fing.classList.add('na-nudge');return}if(typeof tutStaged==='function'&&tutStaged()&&typeof NCH!=='undefined'&&NCH.cur)try{coachHide()}catch(_){}e.preventDefault();e.stopPropagation();BF.taps++;sfx('click');
@@ -12555,19 +12846,24 @@ const cpSquad=l=>`<ul class="cplist">${l.filter(e=>!SHIPS[PILOTS[e.p].ship].aft|
 function cpFleet(C,st){const c=C.check(st);return `<h3>Your squadron: ${c.sum} of ${c.max} points</h3><p class="small">Tap a ship to send it or leave it at home. Spare cards cost their points and come back after the battle.</p><p class="cpox"><b>${esc(PILOTS[st.ox.p].n)}</b>${cpUps(st.ox.u)}${st.dmg.length?`<br>Old damage: ${st.dmg.map(x=>esc(DAMAGE[x].n)).join(', ')}`:''}</p>
   <div class="cpfleet">${st.fleet.map(e=>{const on=st.sel.ids.includes(e.id),mine=st.sel.res[e.id]||[],l=on?st.res.filter(u=>mine.includes(u)||C.canTake(st,e,u)):[];return `<div class="cpship${on?' on':''}"><button class="btn" type="button" aria-pressed="${on}" data-cp="ship" data-v="${e.id}">${on?'✓ ':''}${esc(PILOTS[e.p].n)}<small>${esc(SHIPS[PILOTS[e.p].ship].n)}, ${C.rowCost(st,e)} points${e.u.length||e.free.length?cpUps(e.u.concat(e.free)):''}</small></button>${l.map(u=>`<button class="cpchip${mine.includes(u)?' on':''}" type="button" aria-pressed="${mine.includes(u)}" data-cp="card" data-v="${e.id}|${u}" title="${esc(UPGRADES[u].t)}">${mine.includes(u)?'✓ ':'+ '}${esc(UPGRADES[u].n)} ${UPGRADES[u].pts}</button>`).join('')}</div>`}).join('')}</div>
   <p class="small">Spare cards: ${st.res.map(u=>`${esc(UPGRADES[u].n)} (${UPGRADES[u].pts})`).join(', ')||'none left'}.</p>`}
+// rosters with an active part and a reserve (campaigns with CAMPS[k].ros): what flies, and what may join it
+function cpRoster(C,st){const r=st.side,R=C.ros(st,r),c=C.check(st),S=st.sel[r],k=C.next(st),row=(e,on,lock)=>`<div class="cpship${on?' on':''}"><button class="btn" type="button" ${lock?'disabled':`aria-pressed="${on}" data-cp="ship" data-v="${e.id}"`}>${on?'✓ ':''}${esc(PILOTS[e.p].n)}<small>${esc(SHIPS[PILOTS[e.p].ship].n)}, ${pilotCost(e)} points${cpUps(e.u)}</small></button></div>`,cr=`<p class="cpox"><b>${esc(PILOTS.trader1.n)}</b>${cpUps(st.cru.u)}${st.cru.left?`, ${st.cru.left} points saved`:''}${st.cru.dmg.length?`<br>Old damage: ${st.cru.dmg.map(x=>esc(DAMAGE[x].n)).join(', ')}`:''}</p>`;
+  if(k==='c1'){const L=l=>`<div class="cpfleet">${l.map(e=>row(e,false,true)).join('')}</div>`;return r===0?`<h3>Your squadron</h3>${cr}${L(st.f2.act)}<h3>Your reserve</h3><p class="small">It joins from the second battle on.</p>${L(st.f2.res)}`:[1,0].map(f=>`<h3>${esc(FACTIONS[f].n)}: flies</h3>${L(st.o[f].act)}<h3>${esc(FACTIONS[f].n)}: reserve</h3>${L(st.o[f].res)}`).join('')+'<p class="small">The outlaws take over one of the two rosters in round 1. You keep the other one.</p>'}
+  const b=C.basicOf(st,r);return `<h3>Active: ${c.sum} of ${c.max} points</h3>${r===0?cr:''}<p class="small">Survivors always fly. Tap a ship of the reserve to send it, too: it stays active then.</p><div class="cpfleet">${R.act.map(e=>row(e,false,true)).join('')}${S.map(e=>row(e,true)).join('')}</div>
+  <h3>Reserve</h3><div class="cpfleet">${R.res.filter(e=>!S.includes(e)&&!S.some(x=>x.id===e.id)).map(e=>row(e,false)).join('')}<div class="cpship"><button class="btn" type="button" data-cp="ship" data-v="basic">+ ${esc(PILOTS[b.p].n)}<small>${pilotCost(b)} points${cpUps(b.u)}, as many as you like</small></button></div></div>${k==='c3'?'<p class="small">What stays here can be called in during the battle, up to 3 ships.</p>':''}`}
 function campPageHTML(){const k=UI.cpg,C=CAMPS[k],st=cpStore.get(k),head=`<h2>${esc(C.n)}</h2><p class="lead">${esc(C.d)}</p>`,wrap=(h,b)=>`<div class="dlg msn cpg" role="dialog" aria-modal="true" aria-label="${esc(C.n)}">${head}${h}<div class="acts">${b||''}<button class="btn" data-cp="close">All missions</button></div></div>`;
-  if(!st)return wrap(`<h3 class="msbox">Which side do you take?</h3><div class="row seg">${[0,1].map(r=>`<button class="btn" data-cp="new" data-v="${r}">${esc(C.roles[r])}<small>${esc(FACTIONS[MSN[C.keys[0]].facs[r]].n)}</small></button>`).join('')}</div><h3 class="msbox">The missions</h3><ol class="cppath txt">${C.keys.map(m=>`<li><b>${esc(MSN[m].n)}</b><span>${esc(MSN[m].d)}</span></li>`).join('')}</ol>`);
+  if(!st)return wrap(`<h3 class="msbox">Which side do you take?</h3><div class="row seg">${[0,1].map(r=>`<button class="btn" data-cp="new" data-v="${r}">${esc(C.roles[r])}<small>${esc(C.who?C.who[r]:FACTIONS[MSN[C.keys[0]].facs[r]].n)}</small></button>`).join('')}</div><h3 class="msbox">The missions</h3><ol class="cppath txt">${C.keys.map(m=>`<li><b>${esc(MSN[m].n)}</b><span>${esc(MSN[m].d)}</span></li>`).join('')}</ol>`);
   const w=C.won(st),q=campAsk(st),nx=C.next(st);
   let h=`<h3 class="msbox">Progress</h3><ol class="cppath">${C.sheet(st).map(r=>`<li class="${r.w!=null?r.w===st.side?'won':r.w==='draw'?'':'lost':r.now?'now':'far'}"><b>${esc(r.n)}</b><span>${r.w!=null?cpWord(st,r.w)+(r.x?': '+esc(r.x):''):r.now?(w!=null?'':'Next'):esc(r.x||'Later')}</span></li>`).join('')}</ol>`;
   if(q){const pg=UI.cpp||0,l=q.opts,big=l.length>12,show=big?l.slice(pg*10,pg*10+10).concat(l.slice(-1).filter(o=>o.k==='-'&&pg*10+10<l.length)):l;
     return wrap(h+`<h3 class="msbox">${esc(q.title)}</h3>${q.text?`<p>${esc(q.text)}</p>`:''}<div class="cpq">${show.map(o=>`<button class="btn" data-cp="ans" data-v="${esc(o.k)}">${esc(o.l)}${o.t?`<small>${esc(o.t)}</small>`:''}</button>`).join('')}</div>${big?`<p><button class="btn" data-cp="page" data-v="${(pg+1)*10<l.length?pg+1:0}">${(pg+1)*10<l.length?'More choices':'Back to the first ones'}</button></p>`:''}`)}
   if(w!=null)return wrap(h+`<p class="cpend"><b>${w==='draw'?'The campaign ends without a winner.':w===st.side?'You won the campaign!':'The rival won the campaign.'}</b></p>`,'<button class="btn primary" data-cp="again">Play it again</button>');
-  const M=MSN[nx],c=C.check&&st.side===0?C.check(st):null;
-  h+=`<p class="cpwhy">${esc(C.why(st))}</p><h3 class="msbox">Next: ${esc(M.n)}</h3><p>${esc(M.d)}</p><p><b>You win:</b> ${esc(M.win[st.side])}</p>${c?cpFleet(C,st):`<h3>Your squadron</h3>${cpSquad(C.squads(st,nx)[st.side])}`}${st.peek===nx&&st.side===0?`<h3>What waits for you</h3><p class="small">You won the last battle: this is their squadron.</p>${cpSquad(C.squads(st,nx)[1])}`:''}`;
+  const M=MSN[nx],c=C.check&&(st.side===0||C.ros)?C.check(st):null;
+  h+=`<p class="cpwhy">${esc(C.why(st))}</p><h3 class="msbox">Next: ${esc(M.n)}</h3><p>${esc(M.d)}</p><p><b>You win:</b> ${esc(M.win[st.side])}</p>${C.ros?cpRoster(C,st):c?cpFleet(C,st):`<h3>Your squadron</h3>${cpSquad(C.squads(st,nx)[st.side])}`}${st.peek===nx&&st.side===0?`<h3>What waits for you</h3><p class="small">You won the last battle: this is their squadron.</p>${cpSquad(C.squads(st,nx)[1])}`:''}`;
   const redo=C.redraw?C.redraw(st):!st.log.length;
   return wrap(h+(c&&c.why?`<p class="cpbad">${esc(c.why)}</p>`:''),`<button class="btn primary" data-cp="fly" ${c&&c.why?'disabled':''}>Fly it</button>${redo?`<button class="btn" data-cp="draw">${C.redraw?'Draw another squadron':'Draw another fleet'}</button>`:''}<button class="btn" data-cp="reset">${UI.cprs?'Really start over?':'Start over'}</button>`)}
 {const _m=missionsHTML;missionsHTML=function(){return UI.cpg?campPageHTML():_m()}}
-function campFly(st){const C=CAMPS[st.k],k=C.next(st),sq=C.squads(st,k);CST0=st;startMission(k,{side:st.side,big:false,squads:st.side===0?sq:[sq[1],sq[0]],cp:C.cp(st,k),ex:Object.assign({},UI.ex,st.ex)})}
+function campFly(st){const C=CAMPS[st.k],k=C.next(st),sq=C.squads(st,k);CST0=st;startMission(k,{side:st.side,big:false,squads:st.side===0?sq:[sq[1],sq[0]],cp:C.cp(st,k),facs:C.facs&&C.facs(st,k),ex:Object.assign({},UI.ex,st.ex)})}
 function campBack(k){UI.cpg=k;UI.cpp=0;UI.cprs=0;UI.msn=true;UI.info=true;UI.stats=false;render();const d=document.querySelector('.dlg.cpg');if(d)d.scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cp]');if(!b||b.disabled)return;const a=b.dataset.cp,v=b.dataset.v,k=b.dataset.k||UI.cpg,C=CAMPS[k],st=k&&cpStore.get(k);sfx('click');const y=(document.querySelector('.dlg.msn')||{}).scrollTop||0;let keep=['ship','card'].includes(a);
   if(a!=='reset')UI.cprs=0;
