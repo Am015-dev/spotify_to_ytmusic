@@ -81,7 +81,7 @@ SCEN.survey5={
  gathered(pos,s,r){if(tileAt(pos).totem)offer5(r,s,G.fut)},
  spare:p=>!!(natC()&&p.c===natC().i&&(natPawns()>0||!p.id.endsWith('_0'))),
  points:()=>worth5(),goal(){return `Knowledge ${worth5()}`},
- words(){const s=G.sc;return `Knowledge ${worth5()}. Plants ${s.plants} (${['not fed','fed','fed twice'][s.fed]}), animals ${s.beasts} (${['sick','healed','sound'][s.healed]}), fossils ${s.fossils}, whole sets ${sets5(s)} of ${s.sets}, pairs ${pairs5(s)}. Herbs ${s.herb}. Spare pawns of the Naturalist: ${s.tok}.`},
+ words(){const s=G.sc;return `Live through day 8 and save knowledge: ${worth5()} now. Plants ${s.plants} (${['not fed','fed','fed twice'][s.fed]}), animals ${s.beasts} (${['sick','healed','sound'][s.healed]}), fossils ${s.fossils}, whole sets ${sets5(s)} of ${s.sets}, pairs ${pairs5(s)}. Herbs ${s.herb}. Spare pawns of the Naturalist: ${s.tok}.`},
  soon(){const r=G.round;return r<4&&!G.sc.fed?'From day 4 a plant dies each evening, from day 5 an animal too, until the Naturalist has fed and healed them.':`${9-r===1?'The last day':9-r+' days left'}. Stay alive; every point of knowledge counts.`},
  places:()=>['s_feed','s_heal','s_dig5','s_restore','s_comb',tired().length?'s_mend':null].filter(Boolean),pics:{s_feed:'media/icon-act-gather.webp',s_heal:'art/inv-medicine.webp',s_dig5:'media/icon-act-gather.webp',s_restore:CHESTS,s_comb:'media/hex-beach.webp',s_mend:'media/icon-act-gather.webp'},small:{s_feed:'Feed plants',s_heal:'Heal animals',s_dig5:'Fossils',s_restore:'Mend sets',s_comb:'Beach cards',s_mend:'Recover'},
  afterActions(){const n=Math.max(0,natPawns()-1);if(n){G.sc.tok-=n;lg(`${n} spare pawn${n>1?'s':''} of the Naturalist used up.`)}push({f:'fn',k:'die5'},{f:'fn',k:'fade5'});mendNight()},
