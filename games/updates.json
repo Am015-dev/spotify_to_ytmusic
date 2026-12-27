@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "tidewake",
+  "title": "Deepwater Perils are back",
+  "items": [
+   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
+   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found",
+   "The gate, the wave, the whirlpool and the five cannons work as printed",
+   "Each has its own switch, under Play or Boxes and cards",
+   "Three lessons show how they work"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "via-tessera",
   "title": "Salt as printed, market cards in full",
   "items": [
@@ -145,16 +158,6 @@
   "items": [
    "The promo djinn of the extras is worth 5 points",
    "The gold on both wish cards was compared: as printed"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "tidewake",
-  "title": "Board and sea monsters as printed",
-  "items": [
-   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
-   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found"
   ],
   "check": ""
  },
