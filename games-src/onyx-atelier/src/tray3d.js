@@ -1,10 +1,10 @@
-/* The gem tray in 3D (?look=3d, loaded by look3d.js): cut stones with light in them in a wooden tray lined with suede.
+/* The gem tray in 3D (3D look, loaded by look3d.js): cut stones with light in them in a wooden tray lined with suede.
    It only looks: every stone, ring and dimmed gem is read from the buttons ui.js puts into #board, and those buttons stay on top, unseen, so every
    tap goes the way it always went. One WebGL drawing board (O3.R) serves the tray, the case (case3d.js) and the small pictures of the stones.
    One cell = 1; x right, z towards the player, y up. The camera never moves. */
-(function () { 'use strict';
+(function () { 'use strict'; if (!GXL3.may()) return;
 var T = THREE, $ = function (s) { return document.querySelector(s); }, D2R = Math.PI / 180;
-var TILT = 24 * D2R, FOV = 9, STRETCH = 1 / Math.cos(TILT), SEAT = .13, UP = .3, BIG = 1.13, FRAME = .18, HALF = 2.56, LIGHT = new T.Vector3(-.52, .8, -.42).normalize();
+var TILT = 24 * D2R, FOV = 9, STRETCH = 1 / Math.cos(TILT), SEAT = .13, UP = .2, SWAY = 4, BIG = 1.13, FRAME = .18, HALF = 2.56, LIGHT = new T.Vector3(-.52, .8, -.42).normalize();
 var quiet = matchMedia('(prefers-reduced-motion:reduce)').matches, ratio = Math.max(1.5, Math.min(2, window.devicePixelRatio || 1));
 var O3 = window.O3 = { T: T, quiet: quiet, ratio: ratio, LIGHT: LIGHT, on: false };
 
@@ -52,11 +52,13 @@ var ROOM = [
   ' c+=vec3(3.3,3.15,2.9)*smoothstep(.84,.9,dot(d,vec3(-.545,.71,-.445))); c+=vec3(1.5,1.6,1.8)*smoothstep(.93,.96,dot(d,vec3(.64,.66,.39)));',
   ' c+=vec3(3.6)*smoothstep(.978,.988,dot(d,vec3(.36,.9,-.24))); c+=vec3(2.6,2.3,1.8)*smoothstep(.97,.985,dot(d,vec3(-.2,.77,.6)));',
   ' c*=1.-.55*smoothstep(.02,.2,u)*(1.-smoothstep(.2,.52,u)); return c; }'].join('\n');
+// a stone that may not join: mixed with the suede as the eye sees it, not as light adds up, so diamond and pearl fade as far as ruby and onyx
+var ASLEEP = 'vec3 asleep(vec3 c,float awake){ return pow(mix(vec3(.62,.54,.42),pow(clamp(c,0.,1.),vec3(1./2.2)),.3+.7*awake),vec3(2.2)); }';
 function stoneSkin(k) { var L = planesOf(k), o = LOOK[k], arr = L.slice(); while (arr.length < 48) arr.push(new T.Vector4(0, 1, 0, 9));
   var m = new T.ShaderMaterial({ uniforms: { P: { value: arr }, body: { value: new T.Color(o.body) }, soak: { value: new T.Vector3().fromArray(o.soak) }, ior: { value: o.ior }, mixb: { value: o.mix } }, defines: { COUNT: L.length },
     vertexShader: ['attribute vec4 state; varying vec3 vp; varying vec3 ve; flat varying vec3 vn; flat varying vec4 vs; flat varying mat3 vm;',
       'void main(){ mat4 M=modelMatrix*instanceMatrix; vp=position; ve=(inverse(M)*vec4(cameraPosition,1.)).xyz; vn=normal; vs=state; vm=mat3(M); gl_Position=projectionMatrix*viewMatrix*M*vec4(position,1.); }'].join('\n'),
-    fragmentShader: ['uniform vec4 P[48]; uniform vec3 body; uniform vec3 soak; uniform float ior; uniform float mixb; varying vec3 vp; varying vec3 ve; flat varying vec3 vn; flat varying vec4 vs; flat varying mat3 vm;', ROOM,
+    fragmentShader: ['uniform vec4 P[48]; uniform vec3 body; uniform vec3 soak; uniform float ior; uniform float mixb; varying vec3 vp; varying vec3 ve; flat varying vec3 vn; flat varying vec4 vs; flat varying mat3 vm;', ROOM, ASLEEP,
       'vec3 turn(vec3 d){ return normalize(vm*d); }',
       'void main(){ vec3 d=normalize(vp-ve), n=normalize(vn); float f0=pow((ior-1.)/(ior+1.),2.), c=clamp(-dot(d,n),0.,1.), F=f0+(1.-f0)*pow(1.-c,5.);',
       ' vec3 shine=room(turn(reflect(d,n))), sum=vec3(0.); float left=1., way=0.; vec3 p=vp, r=refract(d,n,1./ior);',
@@ -64,17 +66,17 @@ function stoneSkin(k) { var L = planesOf(k), o = LOOK[k], arr = L.slice(); while
       '  t=max(t,0.); p+=r*t; way+=t; vec3 o=refract(r,-m,ior); vec3 dim=exp(-soak*way); if(dot(o,o)>.01){ float e=.12; sum+=left*(1.-e)*room(turn(o))*dim; left*=e; } r=reflect(r,m); if(b==3) sum+=left*room(turn(r))*dim*.8; }',
       ' float edge=9.; for(int i=0;i<COUNT;i++){ float k=dot(P[i].xyz,n); if(k<.9995) edge=min(edge,(P[i].w-dot(P[i].xyz,vp))/sqrt(max(1e-4,1.-k*k))); }   // where two facets meet the stone catches a thin line of light: the shape reads without the colour\n',
       ' vec3 w=turn(n); float lit=.52+.62*max(0.,dot(w,normalize(vec3(-.52,.8,-.42)))); vec3 flatc=body*lit; vec3 col=mix(sum*.95,flatc,mixb)+shine*F;',
-      ' if(mixb>.99){ float up=dot(w,normalize(vec3(-.52,.8,-.42))); col=mix(vec3(.003,.003,.006),vec3(.03,.032,.046),smoothstep(-.1,1.,up)*smoothstep(.999,.9,w.y))+max(shine-.7,0.)*F*1.1; } col=mix(col,vec3(1.),smoothstep(.013,.004,edge)*(mixb>.99?.16:.34)); col=mix(vec3(.36,.29,.2),col,.42+.58*vs.x); col*=1.+vs.y*.22;',
-      ' col=col/(1.+max(0.,max(col.r,max(col.g,col.b))-.85)*.55); gl_FragColor=vec4(col,1.);', '#include <colorspace_fragment>', '}'].join('\n') });
+      ' if(mixb>.99){ float up=dot(w,normalize(vec3(-.52,.8,-.42))); col=mix(vec3(.003,.003,.006),vec3(.03,.032,.046),smoothstep(-.1,1.,up)*smoothstep(.999,.9,w.y))+max(shine-.7,0.)*F*1.1; } col=mix(col,vec3(1.),smoothstep(.013,.004,edge)*(mixb>.99?.16:.34)); col*=1.+vs.y*.22;',
+      ' col=col/(1.+max(0.,max(col.r,max(col.g,col.b))-.85)*.55); col=asleep(col,vs.x); gl_FragColor=vec4(col,1.);', '#include <colorspace_fragment>', '}'].join('\n') });
   return { mat: m, geo: meshOf(L) }; }
 /* room for n pieces of one kind; set() gives place, size and state (x: 1 awake .. 0 asleep, y: chosen) */
 var cuts = {};
 function crowd(k, n) { var c = cuts[k] = cuts[k] || (LOOK[k] ? stoneSkin(k) : k === 'p' ? { geo: new T.SphereGeometry(.31, 32, 20), mat: pearlSkin() } : { geo: coinShape(), mat: coinSkin() }), g = c.geo.clone(), m = new T.InstancedMesh(g, c.mat, n);
   g.setAttribute('state', new T.InstancedBufferAttribute(new Float32Array(n * 4), 4)); m.castShadow = true; m.frustumCulled = false; m.count = 0;
   m.put = function (mx, a, b) { var i = m.count++; m.setMatrixAt(i, mx); g.attributes.state.setXYZW(i, a, b, 0, 0); }; m.done = function () { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; g.attributes.state.needsUpdate = true; }; return m; }
-function dimmed(m) { m.onBeforeCompile = function (s) { s.vertexShader = 'attribute vec4 state; varying vec4 vs;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvs=state;'); s.fragmentShader = 'varying vec4 vs;\n' + s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight=mix(vec3(.36,.29,.2),outgoingLight,.52+.48*vs.x);\n#include <opaque_fragment>'); }; return m; }
+function dimmed(m) { m.onBeforeCompile = function (s) { s.vertexShader = 'attribute vec4 state; varying vec4 vs;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvs=state;'); s.fragmentShader = 'varying vec4 vs;\n' + ASLEEP + '\n' + s.fragmentShader.replace('#include <opaque_fragment>', 'if(vs.x<.999) outgoingLight=asleep(outgoingLight,vs.x);\n#include <opaque_fragment>'); }; return m; }
 function pearlSkin() { return dimmed(new T.MeshPhysicalMaterial({ color: 0xffece6, roughness: .24, metalness: 0, envMap: O3.env, envMapIntensity: .75, sheen: 1, sheenColor: new T.Color(0xffb7c4), sheenRoughness: .35, clearcoat: .8, clearcoatRoughness: .12 })); }
-function coinSkin() { return dimmed(new T.MeshStandardMaterial({ color: 0xffc640, metalness: .85, roughness: .34, envMap: O3.env, envMapIntensity: 1.35, emissive: 0x6a4200, emissiveIntensity: .7 })); }
+function coinSkin() { return dimmed(new T.MeshStandardMaterial({ color: 0xffcc40, metalness: .6, roughness: .34, envMap: O3.env, envMapIntensity: 1.35, emissive: 0x6a5200, emissiveIntensity: .7 })); }
 /* gold: a thick milled coin with a raised rim and the star of the drawing */
 function coinShape() { var P = [], N = [], i, add = function (g, y) { g = g.index ? g.toNonIndexed() : g; if (y) g.translate(0, y, 0); P.push.apply(P, g.attributes.position.array); N.push.apply(N, g.attributes.normal.array); };
   var s = new T.Shape(); for (i = 0; i < 72; i++) { var a = i * Math.PI / 36, r = i % 2 ? .355 : .335; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } s.closePath(); var h = new T.Path(); h.absarc(0, 0, .27, 0, Math.PI * 2, true); s.holes.push(h);
@@ -109,7 +111,7 @@ function buildTray() {
   var a = HALF, b = HALF + FRAME, r = new T.Shape(); r.moveTo(-a, a); r.lineTo(a, a); r.lineTo(b - .03, b); r.lineTo(-b + .03, b); r.closePath(); var rail = new T.ExtrudeGeometry(r, { depth: .42, bevelEnabled: true, bevelSize: .035, bevelThickness: .05, bevelSegments: 3 }); rail.rotateX(-Math.PI / 2); rail.translate(0, -.26, 0);
   m = new T.InstancedMesh(rail, new T.MeshStandardMaterial({ map: woodTex([.4, 1.6]), roughness: .42, metalness: 0, envMap: O3.env, envMapIntensity: .55 }), 4); for (i = 0; i < 4; i++) m.setMatrixAt(i, mx.makeRotationY(i * Math.PI / 2)); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; root.add(m);
   // what may be taken: brass rings round the wells, and rails of brass along the line
-  rings = new T.InstancedMesh(new T.TorusGeometry(.462, .034, 10, 48).rotateX(Math.PI / 2), new T.MeshBasicMaterial({ color: 0xffffff }), 25); rails = new T.InstancedMesh(new T.BoxGeometry(1, .03, 1), new T.MeshBasicMaterial({ color: 0xffffff }), 24); discs = new T.InstancedMesh(new T.CircleGeometry(.462, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xffffff }), 25);   // a light disc: what the rival took, and the place of a stone I lifted
+  rings = new T.InstancedMesh(new T.TorusGeometry(.462, .034, 10, 48).rotateX(Math.PI / 2), new T.MeshBasicMaterial({ color: 0xffffff }), 25); rails = new T.InstancedMesh(new T.BoxGeometry(1, .03, 1), new T.MeshBasicMaterial({ color: 0xffffff }), 24); discs = new T.InstancedMesh(new T.CircleGeometry(.462, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xffffff }), 25);   // a light disc: what the rival took, and the plate that comes up with a stone I lift, so its ring is always whole
   [rings, rails, discs].forEach(function (q) { q.frustumCulled = false; q.count = 0; q.setColorAt(0, col); root.add(q); });
   // the coloured light a stone throws on the suede
   var gl = paintTex(64, 64, function (x) { var g = x.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.45, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); });
@@ -124,19 +126,19 @@ function readCells() { var b = $('#board'), pick = b.classList.contains('picking
 function near(a, b) { return Math.max(Math.abs(a % 5 - b % 5), Math.abs((a / 5 | 0) - (b / 5 | 0))) === 1; }
 function layRail(a, b, w, c, y) { var x0 = a % 5 - 2, z0 = (a / 5 | 0) - 2, dx = b % 5 - 2 - x0, dz = (b / 5 | 0) - 2 - z0, L = Math.hypot(dx, dz), i = rails.count++; qt.setFromEuler(eu.set(0, -Math.atan2(dz, dx), 0)); rails.setMatrixAt(i, mx.compose(ps.set(x0 + dx / 2, y, z0 + dz / 2), qt, sc.set(L - .1, 1, w))); rails.setColorAt(i, col.set(c)); }
 function drawTray(t) {
-  var dt = Math.min(.05, (t - last) / 1000 || .016), S = readCells(), busy = false, chosen = [], i; last = t; if (S.length !== 25) return false; var ease = quiet ? 1 : 1 - Math.exp(-dt * 13);
+  var dt = Math.min(.05, (t - last) / 1000 || .016), S = readCells(), busy = false, chosen = [], i, was = last || t; last = t; if (S.length !== 25) return false; var ease = quiet ? 1 : 1 - Math.exp(-dt * 13);
   O3.KINDS.forEach(function (k) { stones[k].count = 0; }); rings.count = rails.count = pools.count = discs.count = 0;
   S.forEach(function (s, i) { var q = now3[i], x = i % 5 - 2, z = (i / 5 | 0) - 2, ty = s.sel ? UP : s.hint ? .2 : 0, ta = s.dim ? 0 : 1; if (s.sel) chosen.push(i);
     if (s.k !== q.k) { q.k = s.k; q.r = 0; if (s.k) { q.y = quiet || OA_TEST.U.G.n === 0 ? 0 : .5; q.s = quiet ? 1 : .8; q.a = ta; } }
     q.y += (ty - q.y) * ease; q.a += (ta - q.a) * ease; q.s += (1 - q.s) * ease; if (Math.abs(ty - q.y) > .004 || Math.abs(ta - q.a) > .01 || q.s < .995) busy = true; else { q.y = ty; q.a = ta; q.s = 1; }
-    if (s.sel && !quiet) { q.r += dt; busy = true; } else if (q.r) { q.r = q.r < .02 ? 0 : q.r * (1 - ease); busy = busy || q.r > 0; }
-    if (s.sel || s.can || s.rv || s.hint) { var n = rings.count++; rings.setMatrixAt(n, mx.compose(ps.set(x, .025, z), qt.identity(), s.rv || s.sel ? sc.set(1.03, 1.5, 1.03) : sc.set(1, 1, 1))); rings.setColorAt(n, col.set(s.rv ? 0xa83a10 : s.sel ? 0x2f7fe0 : 0xffd23f)); }
-    if (s.rv || s.sel) { n = discs.count++; discs.setMatrixAt(n, mx.makeTranslation(x, .012, z)); discs.setColorAt(n, col.set(s.sel ? 0xfff6e4 : 0xf9dcc8)); }
-    if (!q.k) return; var f = 1 + q.y * .12, sway = Math.min(1, q.r * 2) * (q.r ? 1 : 0); qt.setFromEuler(eu.set(Math.sin(q.r * 1.7) * .15 * sway, Math.sin(q.r * 1.1) * .22 * sway, Math.cos(q.r * 1.4) * .13 * sway));
+    if (s.sel && !quiet) { if (q.r < SWAY) { q.r = Math.min(SWAY, q.r + Math.max(dt, Math.min(.4, (t - was) / 1000))); busy = true; } } else if (q.r) { q.r = q.r < .02 ? 0 : q.r * (1 - ease); busy = busy || q.r > 0; }
+    if (s.sel || s.can || s.rv || s.hint) { var n = rings.count++; rings.setMatrixAt(n, mx.compose(ps.set(x, s.sel ? q.y + .08 : .025, z), qt.identity(), s.sel ? sc.set(1.07, 1.5, 1.07) : s.rv ? sc.set(1.03, 1.5, 1.03) : sc.set(1, 1, 1))); rings.setColorAt(n, col.set(s.rv ? 0xa83a10 : s.sel ? 0x2f7fe0 : 0xffd23f)); }
+    if (s.rv || s.sel) { n = discs.count++; discs.setMatrixAt(n, mx.makeTranslation(x, s.sel ? q.y + .06 : .012, z)); discs.setColorAt(n, col.set(s.sel ? 0xfff6e4 : 0xf9dcc8)); }
+    if (!q.k) return; var f = 1 + q.y * .12, sway = Math.min(1, q.r * 2) * Math.min(1, (SWAY - q.r) / 1.5); qt.setFromEuler(eu.set(Math.sin(q.r * 1.7) * .15 * sway, Math.sin(q.r * 1.1) * .22 * sway, Math.cos(q.r * 1.4) * .13 * sway));
     stones[q.k].put(mx.compose(ps.set(x, (q.k === 'o' ? .06 : q.k === 'p' ? .12 : SEAT) + q.y, z), qt, sc.setScalar(q.s * f * BIG)), q.a, q.y / UP);
     if (q.k !== 'k') { n = pools.count++; pools.setMatrixAt(n, mx.compose(ps.set(x + .13 + q.y * .5, .02, z + .13 + q.y * .42), qt.identity(), sc.setScalar(1.02 + q.y * .5))); pools.setColorAt(n, col.set(POOL[q.k]).multiplyScalar((.2 - q.y * .1) * (.15 + .85 * q.a))); } });
   // the line: solid between the chosen, thin towards what may join
-  if (chosen.length && S[chosen[0]].k !== 'o') { for (i = 0; i + 1 < chosen.length; i++) if (near(chosen[i], chosen[i + 1])) layRail(chosen[i], chosen[i + 1], .15, 0x4f9bf0, .045); S.forEach(function (s, j) { if (s.can) chosen.forEach(function (c) { if (near(c, j)) layRail(c, j, .085, 0xffd23f, .03); }); }); }
+  if (chosen.length && S[chosen[0]].k !== 'o') { for (i = 0; i + 1 < chosen.length; i++) if (near(chosen[i], chosen[i + 1])) layRail(chosen[i], chosen[i + 1], .15, 0x4f9bf0, .045 + UP / 2); S.forEach(function (s, j) { if (s.can) chosen.forEach(function (c) { if (near(c, j)) layRail(c, j, .085, 0xffd23f, .03); }); }); }
   O3.KINDS.forEach(function (k) { stones[k].done(); }); [rings, rails, pools, discs].forEach(function (m) { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
   shoot(scene, cam, W3, H3, ctx); O3.trayInfo = [O3.R.info.render.calls, O3.R.info.render.triangles]; return busy; }
 
@@ -149,8 +151,8 @@ function sizeTray() { var b = $('#boardwrap').getBoundingClientRect(), c = parse
   var dist = h / unit / 2 / Math.tan(FOV / 2 * D2R); cam.aspect = w / h; cam.position.set(0, dist * Math.cos(TILT), dist * Math.sin(TILT)); cam.up.set(0, 0, -1); cam.lookAt(0, 0, 0); cam.near = dist - 5; cam.far = dist + 5; cam.zoom = 1; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   // the buttons go where their stones are seen
   var out = []; for (var i = 0; i < 25; i++) { ps.set(i % 5 - 2, .08, ((i / 5 | 0) - 2) * STRETCH).project(cam); out.push('.l3 #board .cell:nth-child(' + (i + 1) + '){transform:translate(' + (ps.x * w / 2 - (i % 5 - 2) * c).toFixed(1) + 'px,' + (-ps.y * h / 2 - ((i / 5 | 0) - 2) * c).toFixed(1) + 'px)}'); } moved.textContent = out.join('\n'); return true; }
-function tick(t) { raf = 0; if (!O3.on) return; var a, b; try { if (O3.R.getContext().isContextLost()) return leave(); a = sizeTray() && drawTray(t); b = O3.drawCase ? O3.drawCase(t) : false; } catch (e) { return leave(); }   // whatever goes wrong in the drawing: today's table comes back
-  if (a || b) wake(); else last = 0; }
+function tick(t) { raf = 0; if (!O3.on) return; var a, b; try { if (O3.R.getContext().isContextLost()) return lost(); a = sizeTray() && drawTray(t); b = O3.drawCase ? O3.drawCase(t) : false; } catch (e) { return lost(); }   // whatever goes wrong in the drawing: today's table comes back
+  GXL3.frame(); moving = a || b; if (moving) wake(); else last = 0; }
 function wake() { if (!raf && O3.on) raf = requestAnimationFrame(tick); }
 O3.wake = wake;
 
@@ -161,18 +163,19 @@ function stamps() { var s = new T.Scene(), c = new T.PerspectiveCamera(12, 1, 1,
   rules.push(':is(.l3 .ps .cols,.l3 .fly,.l3 #ask,.l3 .cell .gh,.l3 .pcols) .gm:not(img)>use:is(' + O3.KINDS.map(function (k) { return '[href="#gm-' + k + '"]'; }).join() + '){display:none}.l3 .fly .card .gm{background:none!important}.l3 .fly .card .gm>use{display:inline!important}.l3 .fly>.gm{filter:drop-shadow(0 6px 5px rgba(20,10,0,.45))}'); css.textContent += '\n' + rules.join('\n'); }
 
 // ---------- on and off
-var eyes;
+var eyes, moving = false;
+function lost() { if (O3.R) GXL3.lost(); leave(); }
 function leave() { if (!O3.R) return; O3.on = false; cancelAnimationFrame(raf); if (eyes) eyes.disconnect(); removeEventListener('resize', wake); document.documentElement.classList.remove('l3'); if (O3.endCase) O3.endCase(); [canvas, css, moved].forEach(function (e) { e.remove(); });
   (O3.scenes || []).concat(scene).forEach(function (s) { s.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) { for (var k in o.material) if (o.material[k] && o.material[k].isTexture) o.material[k].dispose(); o.material.dispose(); } if (o.isInstancedMesh) o.dispose(); if (o.shadow) o.shadow.dispose(); }); });
   var R = O3.R; O3.R = null; if (O3.env) O3.env.dispose(); R.dispose(); R.forceContextLoss(); }
 function start() { var R;
-  try { R = O3.R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return; }
+  try { R = O3.R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { GXL3.lost(); return; }
   R.setPixelRatio(1); R.setSize(64, 64, false); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.setClearColor(0, 0); R.info.autoReset = false; R.toneMapping = T.NoToneMapping;
   canvas = document.createElement('canvas'); canvas.id = 'c3'; canvas.setAttribute('aria-hidden', 'true'); ctx = canvas.getContext('2d');
   O3.env = lampRoom(); document.head.append(css, moved); buildTray(); stamps(); $('#boardwrap').insertBefore(canvas, $('#board'));
-  R.domElement.addEventListener('webglcontextlost', leave); addEventListener('pagehide', leave); addEventListener('resize', wake);
+  R.domElement.addEventListener('webglcontextlost', lost); addEventListener('pagehide', leave); addEventListener('resize', wake);
   O3.on = true; document.documentElement.classList.add('l3'); if (O3.startCase) O3.startCase();
   eyes = new MutationObserver(wake); eyes.observe($('#board'), { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] }); eyes.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
   if (OA_TEST.U.G) OA_TEST.render(); wake(); window.ONYX3D = { info: function () { return { tray: O3.trayInfo, case: O3.caseInfo, ratio: ratio }; }, leave: leave }; }
-O3.start = start;
+O3.start = start; GXL3.run(leave, function () { return moving || !!OA_TEST.U.busy; });
 })();

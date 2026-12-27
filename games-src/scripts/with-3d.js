@@ -6,7 +6,8 @@ const M = require('module'), res = M._resolveFilename, OURS = require.resolve('p
 const SLUG = { 'kot2.html': 'crown-city-smash' }, TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', webp: 'image/webp', json: 'application/json' }, launch = PW.chromium.launch.bind(PW.chromium); let base = null, pages = 0, stood = 0;
 const server = () => base || (base = new Promise(ok => { const s = http.createServer((q, r) => { const [, slug, ...rest] = decodeURIComponent(q.url.split('?')[0]).split('/'), f = path.join(GAMES, slug, path.normalize('/' + rest.join('/')));
   fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream' }); r.end(e ? '' : d); }); }); s.listen(0, '127.0.0.1', () => { s.unref(); ok('http://127.0.0.1:' + s.address().port); }); }));
-const lazy = n => fs.readdirSync(GAMES).map(d => path.join(GAMES, d, 'models', n)).find(f => fs.existsSync(f));   // tests that answer every address themselves do not know the 3D file
+const HERE = path.relative(path.join(__dirname, '..'), process.argv[1] || '').split(path.sep)[0];   // several games call their file look3d.js: the game of the test comes first
+const lazy = n => [HERE, ...fs.readdirSync(GAMES)].map(d => path.join(GAMES, d, 'models', n)).find(f => fs.existsSync(f));   // tests that answer every address themselves do not know the 3D file
 const html = {};   // slug -> the built page the test asked for
 async function fit(page) {
   if (page.__3d) return; page.__3d = true; pages++; let seen = false; await page.exposeFunction('__saw3d', () => { if (!seen) { seen = true; stood++; } }).catch(() => { });

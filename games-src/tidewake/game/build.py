@@ -137,10 +137,10 @@ for f in ORDER:
     if f=='fx.js' and os.environ.get('TW_FX_ON')=='1':src=src.replace("on: q === '1'","on: q !== '0'")   # gate/test builds only: effects on without ?fx=1
     src=src.replace('</script','<\\/script')
     body=body.replace(tag,'<script>\n'+src+'\n</script>')
-# ?look=3d: one lazy file, the pieces and the sea (three.js is in the page already). Written to games/tidewake/models/, which goes out with the page; its address carries its hash
+# 3D is the normal look, fetched through GXL3: the shared decision (shell/gx-look3d.js) and look3d.js in one script; the lazy file (the pieces and the sea, three.js is in the page already) is written to games/tidewake/models/, which goes out with the page; its address carries its hash
 sea=rd(os.path.join(D,'craft3d.js'))+'\n;\n'+rd(os.path.join(D,'sea3d.js'))
 M3=os.path.join(SP,'..','games','tidewake','models');os.makedirs(M3,exist_ok=True);open(os.path.join(M3,'sea3d.js'),'w',encoding='utf-8').write(sea)
-body=body.replace('</body>','<script>\n'+rd(os.path.join(D,'look3d.js')).replace('@V@',__import__('hashlib').md5(sea.encode('utf-8')).hexdigest()[:8])+'\n</script>\n</body>',1)
+body=body.replace('</body>','<script>\n'+rd(os.path.join(SP,'shell','gx-look3d.js'))+'\n'+rd(os.path.join(D,'look3d.js')).replace('@V@',__import__('hashlib').md5(sea.encode('utf-8')).hexdigest()[:8])+'\n</script>\n</body>',1)
 body=body.replace('</body>','<script>\n'+rd(os.path.join(D,'src','dev.js'))+'\n</script>\n<script>\n'+rd(os.path.join(SP,'shell','gx-devreport.js'))+'\n</script>\n</body>',1)   # dev bug notes: inert unless ?dev=1
 out=h+body
 out=out.replace('__GX_BUILD_MD5__',__import__('hashlib').md5(out.encode('utf-8')).hexdigest())
