@@ -25,7 +25,7 @@ Set-up: one more card per animal in the draw. Card letter P.
 - Salmon: a run of 3+ scores for each group of the same other animal beside it: 1 / 2 / 3+ of them = 1 / 3 / 5. Only the animals that touch the run count (the picture greys the others).
 - Hawk: count the free spaces (no tile) beside your hawks, each once: 3+ 6+ 9+ 12+ 16+ 20+ 25+ 30+ = 2 4 7 10 14 18 22 27.
 - Fox: each fox scores a single, a pair and a triple of the same animal beside it, foxes not counted: 1, 2, 2 (so printed; players ask whether the last 2 is a misprint).
-- Bear: groups of equal size; a group of 1 scores 2. The rest of the table is hidden in every public picture. Elk: pairs that point the same way; 1 pair = 5. Rest hidden. NOT PUBLIC: not built.
+- Bear: groups of equal size; a group of 1 scores 2. The rest of the table is hidden in every public picture. Elk: pairs that point the same way, 5 12 20 29 (content/x1.json).
 ## x2 Two Strangers: a sixth card for bear and hawk (adds)
 Bear: a bear beside at least one salmon and no other bear. Hawk: straight sight to both an elk and a fox. No public source gives the points. NOT PUBLIC: not built.
 
@@ -62,12 +62,11 @@ Which animals: peak hawk, bear, elk (all seen). Forest bear, elk, fox (seen). Me
 box, each animal once in B and once in C; that leaves one way only: meadow B fox, marsh C hawk, river B hawk, C bear. D was seen for peak only (the two kinds that are left);
 the other four D cards follow it. So 8 of the 60 cards are worked out, not seen.
 ### The 45 tiles
-Seen: 5 of the keystones with three lands, about ten others in part. No public list exists. The counts allow one plain set: 20 tiles split 4 to 2 (every ordered pair of lands), 10 with three lands (every trio),
-10 keystones with three lands (every trio), 5 with one land. We use that; the animals we could not read are ours, always animals that live in one of the tile's lands.
+All 45 as printed, listed in content/x3.json: 20 split 4 to 2, 5 with three lands, 5 with one land and three animals (no acorn), 15 keystones (five land trios twice, both ways round, and 5 with one land).
 
 ## x4 Far Waymarks: 3 more waymark cards per land (adds; needs x3)
 P1: marsh 4 points; peak 1 per waymark you have, this one too; forest 3 acorns at once; river 1 per 2 acorns at the end; meadow NOT PUBLIC (half hidden).
-P2: 1 per two of the same animal on that land. P3: largest group 5, 6-7, 8-9, 10-11, 12+ = 1 2 3 4 5. P2 and P3 were only seen for forest; the shop picture shows three cards per land.
+P2: 1 per two of the same animal on that land. P3: largest group 5, 6-7, 8-9, 10-11, 12+ = 1 2 3 4 5. Both are on record for forest only: the other eight are not offered and are named on the boxes page.
 
 ## Together
 All boxes mix freely; x4 needs x3's waymarks. A rule limit and a scenario are never played together. Limit 7 (no starting tiles) with waymarks: the extra keystone still comes. Limit 5 stays at three pairs.

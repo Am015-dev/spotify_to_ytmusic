@@ -15,7 +15,7 @@ D.POW = {
   rush: { nm: 'Rush In', use: 'will', rg: 'adj', atk: 8, dmg: 1, run: 1, txt: 'Move up to your speed, then hit. You may still move as well.' },
   grit: { nm: 'Last Laugh', use: 'day', rg: 'adj', atk: 7, dmg: 2, heal: 2, keep: 1, txt: 'If it hits, you heal 2. If it misses, you keep the card.' },
   again: { nm: 'Try Again', use: 'help', when: 'miss', keep: 1, txt: 'When any hero misses: roll again. Misses again, card stays.' },
-  lunch: { nm: 'Second Lunch', use: 'help', when: 'hero', move: 1, self: 4, txt: 'Instead of a move: heal 4.' },
+  lunch: { nm: 'Second Lunch', use: 'help', day: 1, when: 'hero', move: 1, self: 4, txt: 'Instead of a move: heal 4.' },
   glow: { nm: 'Candle Flame', use: 'will', rg: 1, atk: 6, dmg: 1, tileHeal: 1, txt: 'Reaches 1 tile. If it hits, a hero on your tile heals 1.' },
   ward: { nm: 'Warding Blow', use: 'will', rg: 'adj', atk: 6, dmg: 1, ward: 2, txt: 'Hit or miss: a hero on your tile gets +2 armour until you do this again.' },
   thunder: { nm: 'Bell Stroke', use: 'day', rg: 'adj', atk: 6, dmg: 3, miss: 1, hand: 1, txt: 'A miss does 1. Then a monster on your tile goes over to the hero on your right.' },
@@ -127,37 +127,37 @@ D.MON = {
 D.CLOSER = 'Else: 1 tile closer';
 // the five looks of Madame Blink: up to = the highest die that picks it
 D.RAYS = [{ to: 4, b: [8, 1, 0, '', '', 'drop'], t: 'the hungry look: +8, 1 damage, and a treasure is gone' }, { to: 8, b: [8, 2, 1], t: 'the burning look: +8, 2 damage, miss 1' }, { to: 12, b: [8, 1, 0, 'daze'], t: 'the sleepy look: +8, 1 damage, dazed' }, { to: 16, b: [8, 1, 0, 'poison'], t: 'the green look: +8, 1 damage, poison' }, { to: 20, b: [8, 1, 0, '', '', 'push'], t: 'the hard look: +8, 1 damage, pushed 1 tile away' }];
-// ---- tiles, drawn with the arrow side at the bottom (S is always open). a: b = black arrow (an encounter comes with it)
+// ---- tiles as on the printed ones (photo), drawn with the arrow side at the bottom. a: b = black arrow (an encounter comes with it). door: the side with the open door. bar: a door across the middle
 var T = function (id, ex, a, mark, walls, pillars, nm, o) { return Object.assign({ id: id, exits: ex, arrow: a === 'b' ? 'black' : a === 'w' ? 'white' : '', mark: mark, walls: walls || [], pillars: pillars || [], name: nm || '', dir: 'S', markKind: +id.slice(1) % 2 ? 'bones' : 'mushroom' }, o); };
 // t01 to t20 plain, t21 and t22 long halls (one more tile is laid behind them), t23 to t40 special: two gates with five rooms each, three ways in, two ways out, the vault.
-// door: 1 = a door can stand on it. Counts as published; layouts, names and the share of black arrows are ours
+// Counts, walls, arrows, monster marks and doors as printed (content/a.json); the names are ours
 D.TILES = [
-  T('t01', 'NESW', 'w', [1, 1], [], [[2, 2]], 'Crossroads'), T('t02', 'NS', 'w', [2, 1], [[0, 0], [0, 3]], [], 'Narrow way', { door: 1 }), T('t03', 'ESW', 'b', [2, 1], [], [], 'Long gallery'),
-  T('t04', 'NES', 'w', [1, 2], [[0, 0]], [], 'Mushroom bend'), T('t05', 'NSW', 'b', [2, 1], [[3, 3]], [], 'Dripping cave'), T('t06', 'ES', 'w', [1, 1], [[0, 0], [3, 3]], [], 'Tight corner', { door: 1 }),
-  T('t07', 'SW', 'b', [2, 1], [[3, 0]], [], 'Old camp'), T('t08', 'NESW', 'b', [2, 2], [[1, 1]], [], 'Broken pillar'), T('t09', 'NS', 'b', [1, 1], [], [[3, 2]], 'Cart track', { door: 1 }),
-  T('t10', 'NES', 'b', [2, 2], [[3, 0]], [], 'Warm stones'), T('t11', 'NSW', 'w', [1, 1], [], [], 'Quiet hall', { door: 1 }), T('t12', 'NESW', 'w', [2, 1], [[0, 0], [3, 3]], [], 'Four winds'),
-  T('t13', 'ESW', 'w', [1, 2], [], [[1, 0]], 'Salt vein'), T('t14', 'NES', 'w', [2, 1], [], [], 'Rope bridge', { door: 1 }), T('t15', 'NSW', 'b', [1, 2], [[0, 3]], [], 'Ember crack'),
-  T('t16', 'NES', 'w', [1, 1], [[3, 3]], [], 'Old stove', { door: 1 }), T('t17', 'NSW', 'b', [2, 2], [[0, 0]], [], 'Bone heap'), T('t18', 'NESW', 'w', [2, 1], [], [[1, 2]], 'Dry well'),
-  T('t19', 'ES', 'b', [2, 2], [[0, 0]], [], 'Hidden steps', { door: 1 }), T('t20', 'NSW', 'w', [1, 2], [[3, 0], [3, 3]], [], 'Soft sand'),
-  T('t21', 'NS', 'w', [1, 1], [[0, 1]], [], 'Long hall', { long: 1 }), T('t22', 'NS', 'b', [2, 2], [[3, 1]], [], 'Long drop', { long: 1 }),
-  T('t23', 'NESW', 'w', [1, 1], [], [[0, 0], [3, 0]], 'Iron gate', { kind: 'gate', set: 'iron' }), T('t24', 'S', '', [1, 1], [[0, 0]], [], 'Guard room', { kind: 'room', set: 'iron' }), T('t25', 'ES', '', [1, 1], [[0, 0]], [], 'Armoury', { kind: 'room', set: 'iron' }),
-  T('t26', 'SW', '', [2, 1], [[3, 0]], [], 'Drill hall', { kind: 'room', set: 'iron' }), T('t27', 'NS', '', [2, 2], [], [[0, 1]], 'Mess hall', { kind: 'room', set: 'iron' }), T('t28', 'NESW', '', [1, 1], [], [], 'Iron throne hall', { kind: 'room', set: 'iron', large: 1 }),
-  T('t29', 'NESW', 'w', [2, 1], [], [[0, 0], [3, 0]], 'Bone gate', { kind: 'gate', set: 'bone' }), T('t30', 'S', '', [1, 1], [[3, 0]], [], 'Old shrine', { kind: 'room', set: 'bone' }), T('t31', 'ES', '', [1, 1], [[0, 0]], [], 'Ash pit', { kind: 'room', set: 'bone' }),
-  T('t32', 'SW', '', [2, 1], [[3, 0]], [], 'Cold kitchen', { kind: 'room', set: 'bone' }), T('t33', 'NS', '', [1, 2], [], [[3, 1]], 'Cracked vault', { kind: 'room', set: 'bone' }), T('t34', 'NESW', '', [1, 1], [], [], 'Dragon hall', { kind: 'room', set: 'bone', large: 1 }),
-  T('t35', 'NESW', '', [2, 0], [], [], 'Old battlefield', { kind: 'start', room: 'start', feat: [['stairs', 3, 1]] }), T('t36', 'NESW', '', [2, 0], [], [], 'Iron stair', { kind: 'start', room: 'start', feat: [['stairs', 3, 1]] }), T('t37', 'NESW', '', [2, 0], [], [], 'Bone stair', { kind: 'start', room: 'start', feat: [['stairs', 3, 1]] }),
-  T('t38', 'S', 'w', [2, 2], [[0, 0]], [], 'Tunnel out', { kind: 'exit', feat: [['stairs', 2, 0]] }), T('t39', 'S', 'w', [1, 2], [[3, 0]], [], 'Long ladder', { kind: 'exit', feat: [['ladder', 1, 0]] }), T('t40', 'ESW', 'w', [1, 1], [], [], 'Deep vault', { kind: 'vault', feat: [['gold', 2, 0]] })
+  T('t01', 'NESW', 'b', [1,1], [[3,0],[3,3]], [], 'Crossroads', { door: 'E' }), T('t02', 'NS', 'b', [2,1], [[0,0],[3,0],[0,1],[3,1],[0,2],[3,2],[0,3],[3,3]], [], 'Narrow way', { door: 'N' }), T('t03', 'ESW', 'w', [1,2], [[0,0],[1,0],[2,0],[3,0],[0,3],[3,3]], [], 'Long gallery'),
+  T('t04', 'NES', 'b', [1,0], [[0,0],[0,1],[0,2],[0,3]], [], 'Mushroom bend'), T('t05', 'NSW', 'b', [2,1], [[3,0],[3,1],[3,2],[3,3]], [], 'Dripping cave'), T('t06', 'ES', 'w', [2,2], [[0,0],[1,0],[2,0],[3,0],[0,1],[0,2],[0,3],[3,3]], [], 'Tight corner'),
+  T('t07', 'SW', 'w', [1,1], [[0,0],[1,0],[2,0],[3,0],[3,1],[3,2],[0,3],[3,3]], [], 'Old camp'), T('t08', 'NESW', 'b', [2,1], [[0,0],[3,0],[0,3],[3,3]], [], 'Broken pillar'), T('t09', 'NS', 'w', [1,2], [[0,0],[3,0],[0,1],[3,1],[0,2],[3,2],[0,3],[3,3]], [], 'Cart track'),
+  T('t10', 'NES', 'w', [1,2], [[0,0],[3,0],[0,1],[0,2],[0,3],[3,3]], [], 'Warm stones', { door: 'E' }), T('t11', 'NSW', 'w', [2,1], [[0,0],[3,0],[3,1],[3,2],[3,3]], [], 'Quiet hall', { door: 'N' }), T('t12', 'NESW', 'b', [2,2], [[0,0],[0,3]], [], 'Four winds', { door: 'W' }),
+  T('t13', 'ESW', 'b', [0,2], [[0,0],[1,0],[2,0],[3,0]], [], 'Salt vein'), T('t14', 'NES', 'b', [2,2], [[0,0],[3,0],[0,1],[0,2],[0,3]], [], 'Rope bridge', { door: 'N' }), T('t15', 'NSW', 'b', [2,1], [[0,0],[3,0],[3,1],[3,2],[0,3],[3,3]], [], 'Ember crack', { door: 'W' }),
+  T('t16', 'NS', 'w', [2,2], [[0,0],[3,0],[0,1],[3,1],[0,2],[3,2],[0,3],[3,3]], [], 'Old stove'), T('t17', 'SW', 'b', [1,2], [[0,0],[1,0],[2,0],[3,0],[3,1],[3,2],[3,3]], [], 'Bone heap'), T('t18', 'ESW', 'b', [2,1], [[0,0],[1,0],[2,0],[3,0]], [], 'Dry well'),
+  T('t19', 'ES', 'b', [3,2], [[0,0],[1,0],[2,0],[3,0],[0,1],[0,2],[0,3]], [], 'Hidden steps'), T('t20', 'NS', 'w', [1,1], [[0,0],[3,0],[0,1],[3,1],[0,2],[3,2],[0,3],[3,3]], [], 'Soft sand'), T('t21', 'NS', 'w', [2,1], [[0,0],[3,0],[0,1],[3,1],[0,2],[3,2],[0,3],[3,3]], [], 'Long hall', { long: 1 }),
+  T('t22', 'NS', 'b', [1,0], [[0,0],[3,0],[0,1],[3,1],[0,2],[3,2],[0,3],[3,3]], [], 'Long drop', { long: 1 }), T('t23', 'NESW', 'b', [1,2], [[0,3],[3,3]], [], 'Iron gate', { kind: 'gate', set: 'iron' }), T('t24', 'ESW', 'w', [1,2], [[0,0],[1,0],[2,0],[3,0]], [], 'Guard room', { kind: 'room', set: 'iron' }),
+  T('t25', 'ESW', 'w', [3,2], [[0,0],[1,0],[2,0],[3,0]], [], 'Armoury', { kind: 'room', set: 'iron' }), T('t26', 'ESW', 'w', [0,1], [[0,0],[1,0],[2,0],[3,0]], [], 'Drill hall', { kind: 'room', set: 'iron' }), T('t27', 'ESW', 'w', [0,1], [[0,0],[1,0],[2,0],[3,0]], [], 'Mess hall', { kind: 'room', set: 'iron' }),
+  T('t28', 'ESW', 'w', [2,1], [[0,0],[1,0],[2,0],[3,0]], [], 'Iron throne hall', { kind: 'room', set: 'iron', large: 1 }), T('t29', 'NESW', '', [2,2], [[0,3],[3,3]], [], 'Bone gate', { kind: 'gate', set: 'bone' }), T('t30', 'ESW', 'w', [3,2], [[0,0],[1,0],[2,0],[3,0]], [], 'Old shrine', { kind: 'room', set: 'bone' }),
+  T('t31', 'ESW', 'w', [3,2], [[0,0],[1,0],[2,0],[3,0]], [], 'Ash pit', { kind: 'room', set: 'bone' }), T('t32', 'ESW', 'w', [2,1], [[0,0],[1,0],[2,0],[3,0]], [], 'Cold kitchen', { kind: 'room', set: 'bone' }), T('t33', 'ESW', 'w', [2,2], [[0,0],[1,0],[2,0],[3,0]], [], 'Cracked vault', { kind: 'room', set: 'bone' }),
+  T('t34', 'ESW', 'w', [0,1], [[0,0],[1,0],[2,0],[3,0]], [], 'Dragon hall', { kind: 'room', set: 'bone', large: 1 }), T('t35', 'NEW', 'b', [3,0], [[0,3],[1,3],[2,3],[3,3]], [], 'Old battlefield', { kind: 'start', room: 'start', feat: [['stairs', 3, 1]] }), T('t36', 'NEW', 'b', [0,0], [[0,3],[1,3],[2,3],[3,3]], [], 'Iron stair', { kind: 'start', room: 'start', feat: [['stairs', 3, 1]] }),
+  T('t37', 'NEW', 'b', [3,1], [[0,3],[1,3],[2,3],[3,3]], [], 'Bone stair', { kind: 'start', room: 'start', feat: [['stairs', 3, 1]] }), T('t38', 'S', 'b', [1,3], [[0,0],[1,0],[2,0],[3,0],[0,1],[3,1],[0,2],[3,2],[0,3],[3,3]], [], 'Tunnel out', { kind: 'exit', feat: [['stairs', 1, 1]], stairs: [[1, 1], [2, 1], [1, 2], [2, 2]] }), T('t39', 'S', 'w', [2,3], [[0,0],[1,0],[2,0],[3,0],[0,1],[3,1],[0,2],[3,2],[0,3],[3,3]], [], 'Long ladder', { kind: 'exit', bar: 1, feat: [['ladder', 2, 1]] }),
+  T('t40', 'S', 'w', [2,3], [[0,0],[1,0],[2,0],[3,0],[0,1],[3,1],[0,2],[3,2],[0,3],[3,3]], [], 'Deep vault', { kind: 'vault', bar: 1, feat: [['gold', 1, 1]] })
 ];
-// ---- villagers. For monsters they count as heroes. After every hero's move a die (up to `to`) says who of them does something. The numbers of the last one are not public: ours
+// ---- villagers. For monsters they count as heroes. After every hero's move a die (up to `to`) says who of them does something. Numbers and orders as printed (photo); all count as heroes for monsters
 D.VILL = [
-  { id: 'bram', nm: 'Bram', to: 5, ac: 15, hp: 2, txt: 'Comes to the hero. Next to a monster he punches: +2, 1 damage.' }, { id: 'tilda', nm: 'Tilda', to: 8, ac: 13, hp: 2, txt: 'Runs for the next open edge and opens a tile there, with a monster on it.' },
-  { id: 'osk', nm: 'Osk', to: 12, ac: 14, hp: 1, txt: 'Comes to the hero. Is he there already, he walks on towards the way out.' }, { id: 'marta', nm: 'Marta', to: 16, ac: 15, hp: 2, txt: 'Goes at the nearest monster with a ladle: +2, 1 damage. None there: she comes to the hero.' },
-  { id: 'wim', nm: 'Wim', to: 20, ac: 14, hp: 2, own: 1, txt: 'Freezes while a monster is within 1 tile. Else he comes to the hero.' }];
-// ---- 33 treasure tokens: gold, and five that say "a treasure". The values are published, how many of each is ours
-D.TOKENS = []; [[100, 8], [200, 8], [300, 6], [400, 4], [500, 2], [0, 5]].forEach(function (q) { for (var i = 0; i < q[1]; i++) D.TOKENS.push(q[0]); });
+  { id: 'bram', nm: 'Bram', to: 5, ac: 15, hp: 2, txt: 'A hero within 1 tile: he steps next to the hero. Else next to a monster he punches: +2, 1 damage. Else 1 tile towards a hero.' }, { id: 'tilda', nm: 'Tilda', to: 8, ac: 13, hp: 2, txt: 'A hero within 1 tile: she steps next to the hero. Else at an open edge she opens a tile from the bottom, with a monster. Else 1 tile towards one.' },
+  { id: 'osk', nm: 'Osk', to: 12, ac: 14, hp: 1, txt: 'A hero within 1 tile: he steps next to the hero. Else 1 tile towards the way in or out.' }, { id: 'marta', nm: 'Marta', to: 16, ac: 15, hp: 2, txt: 'A monster within 1 tile: she steps next to it and hits it with a ladle: +2, 1 damage. Else 1 tile towards a hero.' },
+  { id: 'wim', nm: 'Wim', to: 20, ac: 12, hp: 1, txt: 'Freezes while a monster is within 1 tile. Else 1 tile towards a hero.' }];
+// ---- 33 treasure tokens: gold, and five that say "a treasure"; how many of each as printed (photo)
+D.TOKENS = []; [[100, 9], [200, 11], [300, 5], [400, 2], [500, 1], [0, 5]].forEach(function (q) { for (var i = 0; i < q[1]; i++) D.TOKENS.push(q[0]); });
 D.TILE = {}; D.TILES.forEach(function (t) { D.TILE[t.id] = t; });
-D.TILE['start-a'] = { id: 'start-a', exits: 'NESW', arrow: '', mark: [1, 1], walls: [], pillars: [], name: 'Way in', room: 'start', dir: 'S', feat: [['stairs', 3, 1]] };
-D.TILE['start-b'] = { id: 'start-b', exits: 'NESW', arrow: '', mark: [2, 1], walls: [], pillars: [], name: 'Way in', room: 'start', dir: 'S', feat: [['stairs', 0, 1]] };
-D.TILE.bell = { id: 'bell', exits: 'ESW', arrow: 'white', mark: [2, 1], walls: [], pillars: [[0, 0], [3, 0]], name: 'Bell cave', room: 'hoard', dir: 'S', feat: [['gold', 2, 0]] };
+D.TILE['start-a'] = { id: 'start-a', exits: 'NEW', arrow: '', mark: [1, 1], walls: [[0, 3], [1, 3], [2, 3], [3, 3]], pillars: [], name: 'Way in', room: 'start', dir: 'S', feat: [['stairs', 3, 1]], stairs: [[3, 1], [3, 2]] };
+D.TILE['start-b'] = { id: 'start-b', exits: 'NEW', arrow: '', mark: [2, 1], walls: [[0, 3], [1, 3], [2, 3], [3, 3]], pillars: [], name: 'Way in', room: 'start', dir: 'S', feat: [['stairs', 0, 1]], stairs: [[0, 1], [0, 2]] };
+D.TILE.bell = Object.assign({}, D.TILE.t25, { id: 'bell', name: 'Bell cave', room: 'hoard', kind: undefined, set: undefined, feat: [['gold', 2, 1]] });   // the first game's last cave: a printed room tile
 // ---- encounters. k: attack | event | curse | env | hazard | trap. who: me | tile | near (within 1) | all. b as above, 5th = condition on a miss
 var C = function (id, k, nm, txt, o) { o = o || {}; o.id = id; o.k = k; o.nm = nm; o.txt = txt; return o; };
 D.ENC = [
@@ -179,9 +179,9 @@ D.ENC = [
   C('fester', 'event', 'Bad Blood', 'Every poisoned hero loses 1. Then draw another card.', { fx: 'fester', more: 1 }),
   C('leap', 'event', 'Leap', 'A monster on your tile does 2 damage to you. None there: one comes to the nearest open edge.', { fx: 'leap' }),
   C('heat', 'event', 'Unbearable Heat', 'Every hero loses 1.', { fx: 'heat' }),
-  C('stray', 'event', 'Footsteps', 'A monster comes to the nearest open edge.', { fx: 'stray' }),
+  C('stray', 'event', 'Footsteps', 'A new monster comes on any tile with an open edge. You choose the tile.', { fx: 'stray' }),
   C('swap', 'event', 'Where Was I?', 'Every hero passes one monster card on. Then draw another card.', { fx: 'swap', more: 1 }),
-  C('hurry', 'event', 'They Hurry', 'The nearest monster not on a hero\'s tile comes 1 tile closer. Then draw another card.', { fx: 'hurry', more: 1 }),
+  C('hurry', 'event', 'They Hurry', 'You choose a monster that is not on a hero\'s tile: it comes 1 tile closer. Then draw another card.', { fx: 'hurry', more: 1 }),
   C('mend', 'event', 'Second Breath', 'A wounded monster heals 1.', { fx: 'mend' }),
   C('thief', 'event', 'Quick Fingers', 'You lose a treasure.', { fx: 'thief' }),
   C('lost', 'event', 'All Tunnels Look Alike', 'The bottom tile of the stack goes on top.', { fx: 'lost' }),
@@ -189,7 +189,7 @@ D.ENC = [
   C('call-tusk', 'event', 'War Drums', 'Five monster cards: the tusked among them come next.', { fx: 'call', fam: 'tusk' }),
   C('call-scale', 'event', 'Scales on Stone', 'Five monster cards: the scaled among them come next.', { fx: 'call', fam: 'scale' }),
   C('call-odd', 'event', 'It Smells Wrong Here', 'Five monster cards: the odd ones among them come next.', { fx: 'call', fam: 'odd' }),
-  C('scream', 'event', 'A Cry for Help', 'The monster nearest to you opens a new tile. A monster stands on it.', { fx: 'scream' }),
+  C('scream', 'event', 'A Cry for Help', 'You choose a monster: a new tile opens at the edge nearest to it, with a monster on it.', { fx: 'scream' }),
   C('seen', 'event', 'Seen!', 'A new tile opens at the edge nearest to you. A guard stands on it if one is near.', { fx: 'seen' }),
   C('pack', 'event', 'Somebody\'s Pack', 'It lies on a tile without a hero. Who ends a move there finds a treasure. Then draw another card.', { fx: 'pack', more: 1 }),
   C('lair', 'event', 'Somebody Lives Here', 'The bottom tile opens at the edge nearest to you. A monster stands on it, and a treasure lies there.', { fx: 'lair' }),
@@ -206,7 +206,7 @@ D.ENC = [
   C('ring', 'env', 'Surrounded', 'A hero with no monster card after exploring draws one. It comes to the nearest open edge.', {}),
   C('glowwall', 'env', 'Glowing Walls', 'End your move next to a wall: lose 1.', {}),
   C('oiled', 'env', 'Oiled Springs', '-4 when you try to stop a trap.', {}),
-  C('poor', 'env', 'Slim Pickings', 'Whoever finds a treasure draws two and keeps the cheaper one.', {}),
+  C('poor', 'env', 'Slim Pickings', 'Whoever takes a treasure token draws two and keeps the cheaper one; a treasure card among them is thrown away.', {}),
   C('cavein', 'hazard', 'Cave-In', 'All on your tile: +9, 2 damage, miss 1.', { b: [9, 2, 1], once: 1 }),
   C('vapour', 'hazard', 'Green Vapour', 'Lies on your tile. Whoever walks in or starts there is poisoned.', { lies: 1 }),
   C('pit', 'hazard', 'Deep Pit', 'All on your tile: +10, 2 damage, and down into the pit. Start of a turn: 10 or more gets you out, else no move.', { b: [10, 2, 0, 'pit'], lies: 1 }),
@@ -227,7 +227,7 @@ D.EXTRA = { nm: 'The Attic Box', txt: '36 cards of our own: 6 encounters, 5 trea
 // things that lie on a tile, one a tile, shown like a trap. work = what a hero can do there instead of a blow (doors: see the engine)
 D.THINGS = [C('packed', 'thing', 'Somebody\'s Pack', 'End your move here: a treasure is in it.'), C('carpet', 'thing', 'Grandmother\'s Carpet', 'Instead of a walk, its owner lets it fly 1 tile, with everybody on it.'), C('door', 'thing', 'Shut Door', 'Stand next to it and try it. It may be open, locked, or worse.')];
 D.E = {}; D.ENC.concat(D.EXTRA.enc, D.THINGS).forEach(function (c) { D.E[c.id] = c; });
-D.DOORS = ['open', 'open', 'open', 'trap', 'trap', 'lock', 'lock', 'lock'];   // 8 as published, the mix is ours
+D.DOORS = ['open', 'open', 'open', 'open', 'trap', 'trap', 'lock', 'lock'];   // the printed eight: 4 open, 2 trapped, 2 locked (photo)
 // ---- chamber cards, turned over when a gate is found. foe: a villain, add: figures that stand there, each: monsters every hero draws. win: the foe, or all that stand there
 var R = function (id, nm, txt, o) { return Object.assign({ id: id, nm: nm, txt: txt, add: [], each: 1, win: o.foe ? 'foe' : 'all' }, o); };
 D.ROOMS = [   // the 14 published cards. fam: a monster of no such family goes away and one more is drawn; rich: the same for a monster worth 1. gate: the villain stands on the gate tile. goal = the line at the top left
@@ -237,7 +237,7 @@ D.ROOMS = [   // the 14 published cards. fam: a monster of no such family goes a
   R('elite', 'The Old Guard', 'Only the strong ones serve here. Beat all who stand here.', { g: 'Beat the Old Guard, all of them.', rich: 1 }),
   R('horde', 'No End of Them', 'Every hero draws two monsters. Beat all who stand here.', { g: 'Beat all who stand in the chamber.', each: 2 }),
   R('altar', 'The Black Altar', 'It must break: armour 12, 5 hit points. Any blow counts.', { g: 'Break the Black Altar.', obj: 'altar', win: 'thing' }),
-  R('ritual', 'Five Candles', 'Beat all here and break the gate before the fifth candle is out. Gate: armour 12, 5 hit points.', { g: 'Beat all here and break the gate, before the candles are out.', obj: 'redgate', win: 'all+thing', time: 5 }),
+  R('ritual', 'Five Candles', 'Break the gate before the fifth candle is out. Gate: armour 12, 5 hit points.', { g: 'Break the gate before the candles are out.', obj: 'redgate', win: 'thing', time: 5 }),
   R('den-chief', 'Skrit\'s Den', 'Chief Skrit hides behind his scaly guards. Beat him.', { g: 'Beat Chief Skrit.', foe: 'chief', fam: ['scale'] }),
   R('den-caller', 'The Windy Hall', 'Kite Harrow flies a kite indoors. Beat him.', { g: 'Beat Kite Harrow.', foe: 'caller', fam: ['beast', 'tusk'] }),
   R('captives', 'Five from Emberhold', 'Beat all who stand here. One of the villagers must live.', { g: 'Beat all here. One villager must live.', foe: 'captain', gate: 1, folk: 1, win: 'all' }),
@@ -262,7 +262,7 @@ D.ITEMS = [
   I('swift', 'Quick Broth', 'Once: move up to your speed for free.', { when: 'hero', fx: 'run' }), I('ringstar', 'Ring of Sparks', 'Once: +8, 1 damage within 2 tiles. You may still attack.', { when: 'hero', fx: 'bolt', flip: 1, atkp: { rg: 2, atk: 8, dmg: 1, free: 1 } }),
   I('staff', 'Storm Staff', '+2 on the die against monsters within 1 tile.', { atk: 2, far: 1 }), I('book', 'Book of Deeds', 'Once: go up to level 2.', { when: 'hero', fx: 'level' }),
   I('edge', 'Whisper Blade', '+2 on the die next to you. 18 or more on the die does 1 more.', { atk: 2, crit: 18 }), I('fang', 'Fang Pick', '+1 on the die next to you. 19 or more does 1 more.', { atk: 1, crit: 19 }),
-  I('picks', 'Lock Picks', '+4 when you try to stop a trap or open a lock.', { trap: 4 }),
+  I('picks', 'Lock Picks', '+4 when you try to stop a trap.', { trap: 4 }),
   I('discus', 'Round Thrower', '+2 armour. Every turn: throw it, +6, 1 damage within 2 tiles. You may still attack.', { ac: 2, when: 'hero', fx: 'bolt', turn: 1, atkp: { rg: 2, atk: 6, dmg: 1, free: 1 } }),
   I('frogs', 'Wand of Frogs', 'Instead of a blow, once: a monster within 2 tiles turns into another one. Not villains.', { when: 'hero', fx: 'frogs', flip: 1 }), I('tacks', 'Box of Tacks', 'Once: lay three tacks on your tile. A monster that stops on one loses 1.', { when: 'hero', fx: 'tacks' }),
   I('carpet', 'Grandmother\'s Carpet', 'Lay it on any tile. Instead of a walk it flies 1 tile, with everybody on it.', { when: 'hero', fx: 'carpet', stay: 1 }), I('letter', 'Letter on Strings', 'Once: a monster of your turn does not act. You move it within 1 tile, and it strikes another one next to it, +9, 1 damage.', { when: 'acts', atkp: { rg: 1, atk: 9, dmg: 1, flat: 1 } }),
@@ -277,11 +277,10 @@ D.EXTRA.items = [
   I('horn', 'Old Horn', 'Once: every hero on your tile heals 1.', { when: 'hero', fx: 'horn' })
 ];
 // price in gold: which find is the poorer one, and what a market will ask
-D.GOLD = { sword1: 1000, sword2: 1500, amulet: 1000, banner: 2000, boots: 1000, tacks: 1000, bracers: 1000, fang: 1500, hammer: 1500, gloves: 2000, charm: 600, pearl: 2000, salve: 600, salts: 300, tonic: 1000, swift: 300, ringstar: 2000, buckler: 1000, staff: 1500, picks: 600, discus: 2000, book: 1500, edge: 2000, frogs: 1500, bow: 2000, hood: 600, carpet: 1000, letter: 2000, boo: 1500, flask: 1000, cloak: 600, rug: 1000, helm: 1000, horn: 600 };
+D.GOLD = { sword1: 1000, sword2: 1500, amulet: 1000, banner: 2000, boots: 1000, tacks: 1000, bracers: 1000, fang: 1500, hammer: 1500, gloves: 2000, charm: 600, pearl: 2000, salve: 600, salts: 300, tonic: 1000, swift: 300, ringstar: 2000, buckler: 1000, staff: 1500, picks: 600, discus: 2000, book: 1500, edge: 2000, frogs: 1500, bow: 2000, hood: 600, carpet: 1000, letter: 1000, boo: 1500, flask: 1000, cloak: 600, rug: 1000, helm: 1000, horn: 600 };
 D.ITEM = {}; D.ITEMS.concat(D.EXTRA.items).forEach(function (c) { D.ITEM[c.id] = c; c.gp = D.GOLD[c.id]; });
 // ---- levels: surges are the published dial, everything else that differs stands in the adventure (tune)
-// Easy is a stated help in the published places: the book only gives a third surge. help = what we add there
-D.LEVELS = { easy: { nm: 'Easy', surges: 3, help: { surges: 0, lvl: 2, buy: 4, txt: 'Easy: 3 surges, all start at level 2, and 4 experience buy off an encounter.' } }, normal: { nm: 'Normal', surges: 2 }, hard: { nm: 'Hard', surges: 1 } };
+D.LEVELS = { easy: { nm: 'Easy', surges: 3 }, normal: { nm: 'Normal', surges: 2 }, hard: { nm: 'Hard', surges: 1 } };
 // ---- the four encounters that only their adventure brings. sure = cannot be bought off (as published)
 D.ENCA = [
   C('song', 'event', 'They Sing Louder', 'The gate opens wider: it must be closed once more, but never more than four times.', { fx: 'song', sure: 1 }), C('flare', 'event', 'The Gate Flares', 'Every hero within 1 tile of the gate loses 1. Gate not found yet: a monster comes to the nearest open edge.', { fx: 'flare', sure: 1 }),
@@ -301,8 +300,7 @@ D.ENCA.concat(D.ENCP).forEach(function (c) { D.E[c.id] = c; });
 // win: beat (the foe) | hunt (n monsters) | bring (n loads to the stairs) | gather (n loads in hand) | out (all on the way out, with n loads) | work (n times) | last (n rounds)
 // size = tiles, the way in included; tile = the special one, at = where it lies in the stack (first, last); strew = the numbers of the laid tiles on which the thing lies
 D.ADV = {
-  bell: { no: 1, nm: 'The Stolen Bell', where: 'The upper mine', goal: 'Find the bell. Beat Chief Skrit.', rule: ['He guards what he stole', 'Skrit stands where the bell lies, and slips away after every stab.'], size: 13, tile: 'bell', win: 'beat', foe: 'chief',
-    tune: { easy: { at: [4, 6], hp: [3, 3, 6, 9, 11] }, normal: { at: [5, 7], hp: [3, 4, 6, 9, 11] }, hard: { at: [6, 8], hp: [3, 3, 6, 9, 11] } },
+  bell: { no: 1, nm: 'The Stolen Bell', where: 'The upper mine', goal: 'Find the bell. Beat Chief Skrit.', rule: ['He guards what he stole', 'Skrit stands where the bell lies, and slips away after every stab.'], size: 13, tile: 'bell', at: [7, 7], win: 'beat', foe: 'chief',
     before: ['The bell of Emberhold warned of the dragon.', 'Last night Chief Skrit stole it.'], after: 'The bell hangs again, and Skrit swears that somebody paid him.', lost: 'Below, somebody rings the bell and laughs.',
     ask: { q: 'What happens to Skrit?', a: [{ id: 'skrit-free', t: 'Let him run' }, { id: 'skrit-jail', t: 'Lock him up' }] } },
   tails: { no: 2, nm: 'A Price on Tails', where: 'The mine road', goal: 'Beat {n} monsters.', rule: ['They hunt in pairs', 'On a tile with a black arrow stand two monsters.'], size: 16, pairs: 1, win: 'hunt',
@@ -372,7 +370,7 @@ D.ROADS = {
     before: ['Tam\'s father left his satchel in the deep vault, with the only map of the mountain.', 'Bring it back.'], after: 'The map shows two gates. Behind both of them he wrote: do not.', lost: 'The bells are still ringing down there.' },
   first: { no: 4, pub: 4, nm: 'Behind the First Gate', where: 'The Iron Gate', goal: 'Find the Iron Gate. Its chamber tells you the rest.', rule: ['Nobody knows', 'One of 14 chamber cards is turned over at the gate. It says who lives there and how you win.'], tile: 't23', at: [9, 12], win: 'room',
     before: ['The first gate on the map is made of iron.', 'Nobody in Emberhold knows who lives behind it.'], after: 'Now you know, and you hear somebody move behind the wall.', lost: 'The gate falls shut behind you.' },
-  shut: { no: 5, pub: 5, nm: 'Shut Doors', where: 'The field of shut doors', goal: 'Find the Bone Gate, open its door, beat all behind it.', rule: ['Doors', 'Stand beside a door and try it: open, trapped or locked. The Bone Gate has one too. What lives there wakes when it opens.'], start: 't35', laid: [['1,0', 't06', 1], ['-1,0', 't09', 3]], doors: 1, tile: 't29', at: [9, 12], sealed: 1, rooms: { bone: 'den-eye' }, win: 'room',
+  shut: { no: 5, pub: 5, nm: 'Shut Doors', where: 'The field of shut doors', goal: 'Find the Bone Gate, open its door, beat all behind it.', rule: ['Doors', 'Stand beside a door and try it: open, trapped or locked. The Bone Gate has one too. What lives there wakes when it opens.'], start: 't35', laid: [['1,0', 't10', 1], ['-1,0', 't11', 3]], doors: 1, tile: 't29', at: [9, 12], sealed: 1, rooms: { bone: 'den-eye' }, win: 'room',
     before: ['An old battle was fought here, and somebody shut all the doors after it.', 'Something looks out through the keyholes.'], after: 'She saw everything that went on in the mountain, and she kept a list: three names.', lost: 'All the doors are shut again, and you are on the wrong side.' },
   clans: { no: 6, pub: 6, nm: 'Three Masters', where: 'Three halls', goal: 'Three games: beat Morrow, Skrit and Harrow.', rule: ['A long way', 'Three games in a row, in any order. Beaten monsters leave tokens. Between the games the market is open. One loss ends it.'], camp: { rooms: ['den-captain', 'den-chief', 'den-caller'] }, gates: ['t23', 't29'], at: [9, 12], win: 'room',
     before: ['Three masters share the mountain: Morrow, Skrit and Kite Harrow.', 'Go from hall to hall, before they hear of each other.'], after: 'Three halls stand empty, and only the Old Guard still has its orders.', lost: 'The other two have heard of it.' },
@@ -405,9 +403,9 @@ D.ROADS.out.says = { teller: 'miner', in: ['hero', 'Do not look at it. Run.'], m
 D.ROADS.wake.says = { teller: 'odile', in: ['hero', 'It is awake. It has always been awake.'], mid: ['hero', 'The stones are hot. We are close.'], foe: ['dragon', 'You have come to bring it back. How kind.'] };
 D.ROADS.whole.says = { teller: 'miner', in: ['miner', 'I will draw it while you walk.'], mid: ['hero', 'This one is not on the old map either.'] };
 Object.keys(D.ROADS).forEach(function (k) { D.ADV[k] = D.ROADS[k]; });
-D.ROAD = Object.keys(D.ROADS); D.SIDE = Object.keys(D.ADV).filter(function (k) { return !D.ADV[k].pub; }).sort(function (a, b) { return D.ADV[a].no - D.ADV[b].no; }); D.STOPS = D.ROAD.concat(D.SIDE);   // the road (published) and the side paths (ours)
+D.ROAD = Object.keys(D.ROADS); D.SIDE = Object.keys(D.ADV).filter(function (k) { return !D.ADV[k].pub; }).sort(function (a, b) { return D.ADV[a].no - D.ADV[b].no; }); D.STOPS = D.ROAD;   // the map: the published adventures only. SIDE = our own old ones: no longer offered, only the first game (bell) is still played
 // ---- the six boon cards, each once a game. map: the first tile lies there already, with no monster and no encounter. deep, scale, tusk: one drawn monster of that family goes away. shop: five things for sale
-D.BOON = { map1: { nm: 'Tam\'s Map', txt: 'Before the first move the top tile is laid, with no monster and no encounter.' }, map2: { nm: 'Chalk on the Wall', txt: 'Before the first move the top tile is laid, with no monster and no encounter.' }, deep: { nm: 'Morrow\'s Seal', txt: 'Once a game: a monster of the deep folk that comes to you goes away again.' }, scale: { nm: 'Skrit\'s Word', txt: 'Once a game: a scaled monster that comes to you goes away again.' }, tusk: { nm: 'Harrow\'s Whistle', txt: 'Once a game: a tusked monster that comes to you goes away again.' }, shop: { nm: 'Odile\'s Friends', txt: 'At the market five things are for sale, not three.' } };
+D.BOON = { map1: { nm: 'Tam\'s Map', txt: 'Before the first move the top tile is laid, with no monster and no encounter.' }, map2: { nm: 'Chalk on the Wall', txt: 'Before the first move the top tile is laid, with no monster and no encounter.' }, deep: { nm: 'Morrow\'s Seal', txt: 'Once a game: a monster of the deep folk that comes to you goes away again.' }, scale: { nm: 'Skrit\'s Word', txt: 'Once a game: a scaled monster that comes to you goes away again.' }, tusk: { nm: 'Harrow\'s Whistle', txt: 'Once a game: a tusked monster or a beast that comes to you goes away again.' }, shop: { nm: 'Odile\'s Friends', txt: 'At the market five things are for sale, not three.' } };
 D.BOONS = Object.keys(D.BOON);
 // ---- what a choice brings later: adv = where it comes back, add = added to the numbers there. They are ours; the six published boon cards stand in D.BOON
 D.GIFTS = {

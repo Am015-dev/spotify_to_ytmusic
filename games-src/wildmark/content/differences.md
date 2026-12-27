@@ -2,6 +2,8 @@
 
 Same: 85 base tiles, scoring cards A-G, P (except elk) and T, all 60 waymark cards (the 8 worked-out ones are right), triads of the big box, forest P2/P3, marsh P1.
 
+Status 27 Dec: the first five points below are done (content-test.js). The five base triads were compared with photos of the pieces: equal.
+
 ## Differences
 - elk P: ours missing; printed: same-direction pairs 1/2/3/4 = 5/12/20/29 (x1.json).
 - x3 tiles, 14 of 45 equal; 31 of ours do not exist, 26 printed ones are missing. Replace W.TILES2 with the codes in x3.json.

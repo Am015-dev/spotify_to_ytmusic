@@ -2,17 +2,22 @@
    computer's choice. Rules and sources: EXPANSIONS.md. State: G.way = {cards: {land: [letters]}, left: {land: pieces}, same}, seat.way = {land: letter}, cell.way = land. */
 (function () {
   var W = window.WM, L = { M: 'peak', F: 'forest', P: 'meadow', W: 'marsh', R: 'river' }, N = { b: 'bear', e: 'elk', s: 'salmon', h: 'hawk', f: 'fox' }, nb = W.nb, TN = W.TER_NAME;
-  function tile(code) {   // MP4bs = four edges peak, two meadow; MPWbfs = three lands; a star = keystone
+  // The printed 45: MP4bs = four edges peak, two meadow; MPWbsf = three lands, two edges each, named clockwise; PPsef = one land, three animals; a star = keystone
+  function tile(code) {
     var m = /^([MFPWR]+)(4?)([beshf]+)(\*?)$/.exec(code), o = { t: m[1].split('').map(function (c) { return L[c]; }).filter(function (x, i, a) { return a.indexOf(x) === i; }), a: m[3].split('').map(function (c) { return N[c]; }) };
+    if (o.t.length === 3) o.t = [o.t[0], o.t[2], o.t[1]];   // edge numbers of the engine run the other way round
     if (m[2]) o.n = 4; if (m[4]) o.key = true; return o;
   }
-  W.TILES2 = ('WP4sf WF4fb FW4bh PR4sf RW4sf MP4bs FR4es RP4hs MF4eb FM4he MR4bh RM4eb MW4eh WM4fh FP4fe PF4eb PM4he PW4fs WR4hs RF4bf ' +
-    'FWReh MWPbfs MFPebf MFWbhf MFRehb MPRehs MWRbhs FPWefs PRFefb PWRhsf ' +
-    'MRFb* MPFe* MWRh* FPWf* PWRs* MWFb* PRFe* MPRh* MPWf* FWRs* MMh* FFf* PPe* WWs* RRb*').split(' ').map(function (c, i) { return Object.assign({ id: 85 + i }, tile(c)); });
+  W.TILES2 = ('WP4sf PR4sb PW4eh FR4es RW4sf MF4eb MW4bf FM4fh MP4bs FP4fh FW4bh WF4ef WR4bf WM4es RM4bh PF4eb RP4hs PM4sh MR4ef RF4eh ' +   // 4 + 2
+    'PRMbfh PRFseh WFMbes WPMbsf WRFefh ' +   // three lands
+    'PPsef RRbhs WWfhs FFbef MMbeh ' +   // one land, three animals
+    'PRWs* RFMb* PFMe* MFRb* MFPe* FWPf* WRPs* MRWh* PWFf* WRMh* ' +   // keystones, three lands
+    'MMb* PPf* RRs* FFe* WWh*').split(' ').map(function (c, i) { return Object.assign({ id: 85 + i }, tile(c)); });   // keystones, one land
   W.STARTERS2 = [['RRb*', 'MWfbh', 'PFes'], ['WWs*', 'MPsbf', 'RFeh'], ['MMh*', 'PRfbh', 'WFes'], ['PPe*', 'MFheb', 'RWfs'], ['FFf*', 'PWshf', 'MRbe']].map(function (s) { return s.map(function (c, i) { var t = tile(c); if (i === 1) t.r = 1; return t; }); });
   // the animals of cards A, B, C (one each) and D (two)
   var ANI = { peak: ['hawk', 'bear', 'elk', 'fox salmon'], forest: ['bear', 'elk', 'fox', 'salmon hawk'], meadow: ['elk', 'fox', 'salmon', 'bear hawk'], marsh: ['fox', 'salmon', 'hawk', 'bear elk'], river: ['salmon', 'hawk', 'bear', 'elk fox'] };
   W.WAYS = 'ABCDEFGHIJKL'.split('');
+  W.wayOffered = function (t, c) { return (c !== 'P2' && c !== 'P3') || t === 'forest'; };   // the printed text of P2 and P3 is on record for the forest only
   W.WAY_PIECE = { peak: 'Lone rock', forest: 'Old giant', meadow: 'Golden tuft', marsh: 'Reed island', river: 'Great fall' };
   var pl = { bear: 'bears', elk: 'elk', salmon: 'salmon', hawk: 'hawks', fox: 'foxes' };
   W.wayInfo = function (t, c) {   // {title, rule} of a card
@@ -47,7 +52,7 @@
   W.waySetup = function (G, o) {
     var np = G.np, way = G.way = { cards: {}, left: {} }, sc = o.scen && W.SCEN[o.scen - 1].way;
     W.TER.forEach(function (t, i) {
-      var deck = W.WAYS.concat(G.x.far ? t === 'meadow' ? ['P2', 'P3'] : ['P1', 'P2', 'P3'] : []);
+      var deck = W.WAYS.concat(G.x.far ? (t === 'meadow' ? ['P2', 'P3'] : ['P1', 'P2', 'P3']).filter(function (c) { return W.wayOffered(t, c); }) : []);
       for (var j = deck.length - 1; j > 0; j--) { var r = Math.floor(W.rnd(G) * (j + 1)), x = deck[j]; deck[j] = deck[r]; deck[r] = x; }
       way.cards[t] = sc ? sc[i].split('/') : deck.slice(0, G.solo ? 2 : np); way.left[t] = np;
     });

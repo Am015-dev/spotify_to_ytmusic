@@ -1,7 +1,7 @@
 // The companion that thinks ahead, and what the players may choose: never sees a deck, always a legal move with a line to say, the table stays as it was. node look-test.js
 const E = require('./src/engine.js'), D = require('./src/data.js'), A = require('./src/ai.js'), H = require('./src/look.js'); let ok = 0, bad = 0;
 const t = (nm, f) => { try { f(); ok++; } catch (e) { bad++; console.log('FAIL', nm, '-', e.message); } }, eq = (a, b, m) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error((m || '') + ' got ' + JSON.stringify(a) + ' want ' + JSON.stringify(b)); };
-const game = (adv, s, n = 2) => E.newGame({ seed: s, adv, heroes: Object.keys(D.HEROES).slice(0, n).map(id => ({ id, deck: D.HEROES[id].strong })) });
+const game = (adv, s, n = 2) => { const G = E.newGame({ seed: s, adv, heroes: Object.keys(D.HEROES).slice(0, n).map(id => ({ id, deck: D.HEROES[id].strong })) }); ['0,0', '1,0'].forEach(k => { if (G.tiles[k]) { G.tiles[k].walls = []; G.tiles[k].ex = 'NESW'; } }); return G; };
 const go = (G, n) => { let i = 0; while (!G.over && i++ < n) E.apply(G, A.think(G).m); while (!G.over && (G.phase !== 'hero' || G.pend)) E.apply(G, A.think(G).m); return G; };
 t('every strong hand is a legal one', () => Object.keys(D.HEROES).forEach(k => eq(E.deckOk(k, D.HEROES[k].strong), true, k)));
 t('hide: the same cards and tiles, another order; what lies open is untouched', () => { const G = go(game('first', 3), 30), C = H.hide(G, 5); ['mon', 'encD', 'tr', 'stack', 'roomD'].forEach(k => eq(C[k].slice().sort(), G[k].slice().sort(), k)); eq(C.encD.join() === G.encD.join(), false); ['heroes', 'mons', 'tiles', 'xp', 'surges'].forEach(k => eq(C[k], G[k], k)); });

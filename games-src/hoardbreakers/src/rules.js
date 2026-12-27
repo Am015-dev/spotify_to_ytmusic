@@ -16,7 +16,7 @@ var PAGES = [
 ['row', rbItem('helm'), 'Win', 'Meet the goal of the adventure. It hangs at the top left.'],
 ['row', rbHero('fighter'), 'Lose', 'A hero starts a turn at 0 hit points and no healing surge is left.'],
 ['line', 'Some adventures add their own way to lose.'],
-['note', 'Normal starts with 2 surges, Hard with 1, Easy with 3. On the road all start at level 2 on Easy, and 4 experience buy off an encounter.']] },
+['note', 'Normal starts with 2 surges, Hard with 1, Easy with 3.']] },
 { id: 'turn', title: 'Your turn in steps', blocks: [
 ['step', '<b>My move.</b> Walk and strike, strike and walk, or walk twice.'],
 ['step', '<b>[[dark|The dark]].</b> At an open edge, lay a new tile with a monster.'],
@@ -114,9 +114,8 @@ row(rbHero('paladin'), 'Isaude', '17, 8, 6, surge 4. A surge on her tile gives 1
 row(rbHero('rogue'), 'Fitch', '14, 8, 6, surge 4. A 20 on his tile turns Fury up again.'),
 row(rbHero('wizard'), 'Sefa', '14, 6, 6, surge 3. Opens doors from anywhere on the tile.')] },
 { id: 'road', title: 'The mountain', blocks: [
-['line', 'The road has <b>13 adventures</b>. Beside it lie 13 more places, marked extra.'],
+['line', 'The road has <b>13 adventures</b>. They open along it one after the other.'],
 ['line', 'Each card tells its goal and its own rule before you go.'],
-['line', 'Your choices in the stories change later adventures.'],
 row(rbMon('dragon'), 'The Red One', 'The dragon waits near the end of the road.')] },
 { id: 'long', title: 'Long adventures', blocks: [
 ['line', '<b>Three Masters:</b> three games in a row, in any order. One loss ends it.'],
@@ -135,12 +134,10 @@ row(rbItem('qcourage'), 'Blessing', 'Helps all heroes until the end of your next
 row(rbTile('q02'), 'The sun', 'In some places every white arrow brings sunset one step closer. The place card tells what comes then.')] },
 { id: 'ours', title: 'What is ours', blocks: [
 ['line', 'Names, pictures, tile drawings and stories are ours.'],
-['line', 'The road, its chambers and villains, the 53 encounters, 33 treasures and 50 hero cards do what those of the real game do.'],
-['line', 'The extra places and three of their villains are our own.'],
-['line', 'The Attic Box holds 36 more cards of our own. It is shut until you open it where you choose your hero.']] },
+['line', 'The road, its chambers and villains, the 53 encounters, 33 treasures and 50 hero cards do what those of the real game do.']] },
 { id: 'about', title: 'About this version', blocks: [
-['line', 'Not public, so chosen by us: which tiles have a black arrow, the mix of doors and tokens, and the numbers of villager Wim.'],
-['line', 'Card texts and prices come from a public fan list, not from printed cards.'],
+['line', 'Tiles, doors, tokens and villagers are the printed ones.'],
+['line', 'Cards do what the printed cards do, in our own words. Market prices come from a public fan list.'],
 ['line', 'A tile that would close the last way on is put under a later one, so no game gets stuck.'],
 ['line', 'In the Long Night, the encounter comes every second turn.']] }
 ];

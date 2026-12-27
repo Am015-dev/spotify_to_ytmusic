@@ -136,10 +136,11 @@
     {
      "what": "Tiles with walls, ways out and arrows as printed",
      "published": 22,
-     "ours": 0,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "No public list or picture of each tile. Our layouts: 10 black, 12 white arrows. A fan count says 14 black of 24, special tiles included. Photo wanted: all tiles, face up"
+     "ours": 22,
+     "state": "in",
+     "source": "LIST",
+     "note": "As printed, from pictures: walls, arrows, marks, doors (content/a.json)",
+     "test": "box-test.js: the tiles as printed"
     },
     {
      "what": "Gates",
@@ -201,10 +202,11 @@
     {
      "what": "Which doors are open, trapped, locked",
      "published": 8,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "Searched rule book, fan index, photos. Ours 3, 2, 3. Photo wanted: the eight door tokens, face up"
+     "ours": 8,
+     "state": "in",
+     "source": "LIST",
+     "note": "4 open, 2 trapped, 2 locked",
+     "test": "box-test.js: the tiles as printed"
     },
     {
      "what": "Treasure tokens",
@@ -216,10 +218,11 @@
     {
      "what": "Gold on each token",
      "published": 28,
-     "ours": 0,
-     "state": "not public",
+     "ours": 28,
+     "state": "in",
      "source": "LIST",
-     "note": "Searched: component list, card index, shop pictures. Known: 100 to 500, five say treasure card. The split is ours. Photo wanted: all gold tokens, face up"
+     "note": "100x9, 200x11, 300x5, 400x2, 500x1",
+     "test": "box-test.js: the tiles as printed"
     },
     {
      "what": "Candles (time tokens)",
@@ -252,10 +255,10 @@
     {
      "what": "Numbers of the fifth villager",
      "published": 1,
-     "ours": 0,
-     "state": "not public",
+     "ours": 1,
+     "state": "in",
      "source": "LIST",
-     "note": "Searched: card index, rule book, answers of the publisher. He has no numbers there; ours in D.VILL. Photo wanted: his card"
+     "test": "box-test.js: the tiles as printed"
     },
     {
      "what": "Promo monster",
@@ -284,9 +287,8 @@
     {
      "rule": "Harder with one surge, easier with three; nothing else changes",
      "state": "in",
-     "test": "road-test.js: levels change only the surges; box-test.js: Easy is a stated help",
-     "source": "BOOK",
-     "note": "Easy adds a stated help of ours on top (4th surge, level 2, an encounter costs 3), said on the set-up screen; Normal and Hard are as printed"
+     "test": "road-test.js: levels change only the surges; box-test.js: a level changes the surges and nothing else",
+     "source": "BOOK"
     },
     {
      "rule": "A hero phase: move and attack, attack and move, or two moves",
@@ -630,7 +632,7 @@
      "ours": 6,
      "state": "part",
      "source": "LIST",
-     "note": "In: lamp, silver knife, stake, amulet, torch, shackles. Missing: holy sign, book, sun sword (only the extra adventures use them) and one card whose text is not public. Photo wanted: the ten adventure treasures"
+     "note": "Not in: holy sign, holy book, sun sword, holy picture (their effects are known, content/b.json); only the extra adventures use the first three"
     },
     {
      "what": "Villains",
@@ -664,10 +666,11 @@
     {
      "what": "Walls and arrow of each tile",
      "published": 40,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "Searched rule book, adventure book, card index, photos. Layouts are ours: 22 black, 18 white arrows. Photo wanted: all 40 tiles, face up"
+     "ours": 40,
+     "state": "in",
+     "source": "LIST",
+     "note": "As printed, from pictures (content/b.json)",
+     "test": "box-test.js: the tiles as printed"
     },
     {
      "what": "Adventures of the box",
@@ -759,10 +762,11 @@
     {
      "what": "What the other five coffins show",
      "published": 5,
-     "ours": 0,
-     "state": "not public",
-     "source": "FORUM",
-     "note": "Searched: adventure book, rule book, card index, forum, shop pictures. Ours: they are empty. Photo wanted: the fronts of the ten coffin tokens"
+     "ours": 5,
+     "state": "in",
+     "source": "LIST",
+     "note": "Two treasures, three traps, a monster, the bottle, one empty: with the villain and the stake ten",
+     "test": "dusk-test.js: Last night"
     },
     {
      "what": "Time tokens",
@@ -798,9 +802,9 @@
      "what": "How many reactions are calm",
      "published": 1,
      "ours": 0,
-     "state": "not public",
+     "state": "missing",
      "source": "BOOK",
-     "note": "At least three are needed. Ours: 3 of 6. Searched: adventure book, card index, forum. Photo wanted: the fronts of the six reaction tokens"
+     "note": "Not found. The adventure that uses them is not offered"
     }
    ],
    "rules": [

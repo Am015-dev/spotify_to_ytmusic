@@ -4,7 +4,7 @@
 var N = typeof require !== 'undefined' && typeof module !== 'undefined', D = N ? require('./data.js') : root.HBD, E = N ? require('./engine.js') : root.HBE, F = {};
 function top(a, L) { L.slice().reverse().forEach(function (k) { a.splice(a.indexOf(k), 1); a.push(k); }); }   // the first of L is drawn first
 F.newGame = function (seed) { var G = E.newGame({ seed: seed || 1 + Date.now() % 1e9, lvl: 'easy', first: 1, heroes: [{ id: 'fighter', ctl: 'me' }, { id: 'cleric', ctl: 'ai' }], tut: { stage: 1, said: {} }, set: function (G, put) {
-    put.mon('viper', 6, 1, 0); G.heroes[0].x = 1; G.heroes[0].y = 2; G.heroes[1].x = 3; G.heroes[1].y = 3;
+    put.mon('viper', 6, 1, 0); G.heroes[0].x = 1; G.heroes[0].y = 2; G.heroes[1].x = 3; G.heroes[1].y = 2;
     top(G.mon, ['cultist', 'archer', 'newt', 'brute', 'viper', 'digger']); top(G.encD, ['bolt', 'hurry', 'dream', 'heat', 'arrow']); top(G.tr, ['salve', 'sword1', 'amulet', 'charm']);
     var rest = G.stack.filter(function (t) { return ['bell', 't11', 't14', 't03', 't01', 't13', 't09'].indexOf(t) < 0; }); G.stack = ['t11', 't14', 't03', 't01', 't13', 't09', 'bell'].concat(rest); } }); return G; };
 // called when a hero's turn begins or a monster falls; answers with the line that ends the stage, or null

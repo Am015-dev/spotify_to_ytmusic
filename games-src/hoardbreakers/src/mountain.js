@@ -1,4 +1,4 @@
-/* The mountain, cut open like a cake: thirteen places on one road and thirteen beside it (PLACES = where the signs hang); one place alone; what a choice will do. */
+/* The mountain, cut open like a cake: thirteen places on one road (PLACES = where the signs hang); one place alone; what a choice will do. */
 (function(root){'use strict';
 const {A,B,E,FE,FOLK,G,GOLD,H,INK,L,P,Q,R,STEEL,T,TORN,W,WOOD,bat,bellP,c,cloud,coin,dark,def,draw,eyesDark,flame,folk,glow,hero,lite,monster,p,potion,put,rng,sack,sleeper,spark,star5,up,villain}=HBART.pen;
 const vilAt=(id,x,y,s,o)=>put(villain(id,'stand',o),x,y,s);
@@ -31,10 +31,10 @@ const SC={
   night:()=>B([[-190,16],[-150,-14],[-60,-22],[60,-20],[150,-14],[192,16],[100,34],[-100,34]],'#dfe8fa')+pine(-172,-8,.9,1)+house(-120,-10,1,'#a8432f')+house(-52,-22,.86,'#5a6aa8',1)+tower(14,-10,1)+house(86,-16,1.02,'#4c8a6a')+pine(146,-16,1.2,1)+B([[-60,24],[-20,0],[30,0],[66,24]],'#b8a08a')+[...Array(17)].map((_,i)=>i>6&&i<10?'':P([[-176+i*22-9,26],[-176+i*22-9,-10],[-176+i*22,-24],[-176+i*22+9,-10],[-176+i*22+9,26]],i%2?'#8a5a38':'#a3683c')).join('')+L('M-184 8H-24M42 8H186','#6a3f28',6)+G(-24,12,0,Q.torch(1))+G(44,12,0,Q.torch(1))+put(folk('odile'),12,28,.36),
   dragon:()=>cavern('#7a3f4a','#8a5a50',23,`<circle cx="0" cy="-60" r="210" fill="${glow('#ff9d3c',86)}"/>`+G(6,-4,0,sleeper(),.5)+[[-150,18,.8],[146,16,.9]].map((q,i)=>G(q[0],q[1],0,Q.gold(q[2],20+i))).join('')+G(-104,30,0,Q.chest(.9,1))+G(66,32,0,Q.crown(.7))+G(24,32,0,Q.goblet(.7))+G(156,-24,0,Q.brazier(.9)))
 };
-/* where the places lie: thirteen on the road (ROAD), and beside each of them the start of a side path (SIDE, three quarters as large) */
-const ROAD='alone dozen satchel first shut clans guard five crown candles out wake whole'.split(' '),SIDE='bell tails miners toll kettle larder smoke king vault lamp gate night dragon'.split(' ');
-const AT=(()=>{const w={},t={},m=[[126,455],[592,455],[1082,455],[1590,455],[1890,650],[1262,650],[446,650],[158,840],[950,840],[1580,840],[1890,1015],[1262,1015],[446,1015,1.06]],d=[[356,455],[826,455],[1336,455],[1840,455],[1574,650],[950,650],[158,650],[446,840],[1262,840],[1890,840],[1574,1015],[950,1015],[158,1015]];
-  ROAD.forEach((k,i)=>{w[k]=m[i];t[k]=i<12?[i%2?288:114,430+i*212]:[116,430+i*212,1.02]});SIDE.forEach((k,i)=>{w[k]=[d[i][0],d[i][1],.76];t[k]=[i%2?92:308,430+i*212,.76]});return {wide:[2048,1085,.58,w],tall:[402,3070,.55,t]}})();
+/* where the places lie: thirteen on the road */
+const ROAD='alone dozen satchel first shut clans guard five crown candles out wake whole'.split(' ');
+const AT=(()=>{const w={},t={},m=[[126,455],[592,455],[1082,455],[1590,455],[1890,650],[1262,650],[446,650],[158,840],[950,840],[1580,840],[1890,1015],[1262,1015],[446,1015,1.06]];
+  ROAD.forEach((k,i)=>{w[k]=m[i];t[k]=i<12?[i%2?288:114,430+i*212]:[116,430+i*212,1.02]});return {wide:[2048,1085,.58,w],tall:[402,3070,.55,t]}})();
 const PLACES=(w,h)=>AT[h>w?'tall':'wide'];
 /* points at even steps along a soft line: [x,y,direction in degrees] */
 const along=(q,step)=>{const o=[],at=i=>q[Math.max(0,Math.min(q.length-1,i))];let z=0,last=null;for(let i=0;i<q.length-1;i++){const [a,b,e,g]=[at(i-1),at(i),at(i+1),at(i+2)];for(let j=0;j<60;j++){const t=j/60,u=1-t,f=[0,1].map(d=>u*u*u*b[d]+3*u*u*t*(b[d]+(e[d]-a[d])/6)+3*u*t*t*(e[d]-(g[d]-b[d])/6)+t*t*t*e[d]);if(last)z+=Math.hypot(f[0]-last[0],f[1]-last[1]);if(!last||z>=step){const w=o.length?o[o.length-1]:b;o.push([f[0],f[1],Math.atan2(f[1]-w[1],f[0]-w[0])*57.3]);z=0}last=f}}if(o[1])o[0][2]=o[1][2];return o};
@@ -54,14 +54,14 @@ const map=(w,h)=>{const K=h>w?'tall':'wide',[W0,H0,k0,pt]=AT[K],tall=K==='tall';
   for(let i=0;i<(tall?70:80);i++){const x=r()*W0,y=(tall?300:420)+r()*H0;s+=P([[x-9*k,y],[x-3*k,y-9*k],[x+9*k,y-5*k],[x+8*k,y+6*k],[x-4*k,y+8*k]],['#6a5e9c','#5a4e8c'][i%2])}
   /* water that finds its way down, on the wide map */
   const wt=[[712,300],[700,420],[708,520],[698,640],[706,760],[694,860],[704,960],[700,1100]];if(!tall)s+=[[c.deep,46],[c.sea,35],[c.teal,23]].map(z=>T(wt,z[1],z[1],z[0])).join('')+along(wt,92).map((a,i)=>G(a[0]+(i%2?1:-1)*4,a[1],a[2],p([[-8,-1.6],[7,-2.4],[9,1.4],[-7,2]],c.mint,up(.8)),1.1)).join('');
-  /* the road: planks from sign to sign; the side paths: only stones */
+  /* the road: planks from sign to sign */
   const q=pt,way=D0=>T(D0=along(D0,tall?9:16),tall?13:27,tall?13:27,c.bark)+D0.map((a,i)=>G(a[0],a[1],a[2]+((i*37)%9-4),p([[-3.4,-12.6],[3.6,-12.2],[3.8,12.4],[-3.6,12.8]],[c.kraft,c.sand,c.wood][(i*5)%3],up(1.4)),tall?.5:1.05)).join(''),Y=tall?6:12;
   const bend=(a,b)=>{const [x,y]=q[a],[u,v]=q[b],e=x>1024;return [[x,y+Y]].concat(tall?[[x+(u-x)*.2,y+64],[(x+u)/2,(y+v)/2+18],[u-(u-x)*.1,v-126]]:y===v?[[(x+u)/2,y+26]]:e?[[2020,y+30],[2034,(y+v)/2],[2010,v-40]]:[[24,y+30],[14,(y+v)/2],[40,v-40]],[[u,v+Y]])};
-  s+=SIDE.map((k,i)=>{const a=q[ROAD[i]],z=q[k];return along([[a[0],a[1]+Y],[(a[0]+z[0])/2,a[1]+(tall?24:36)],[z[0],z[1]+Y]],tall?11:21).map((o,j)=>G(o[0],o[1],j*47%40,p([[-6,-3],[-1,-6],[6,-3],[5,4],[-4,5]],[c.pale,c.grey,c.slate][j%3],up(1.4)),tall?.62:1.2)).join('')}).join('')+ROAD.slice(1).map((k,i)=>way(bend(ROAD[i],k))).join('');
+  s+=ROAD.slice(1).map((k,i)=>way(bend(ROAD[i],k))).join('');
   /* what grows, glitters and lies buried between the places */
   const free=(x,y)=>Object.keys(q).every(id=>{const p=q[id],z=(p[2]||1)*k;return Math.abs(x-p[0])>200*z||y<p[1]-240*z||y>p[1]+(tall?70:86)});
   const bur=[()=>Q.crystal(.9),()=>Q.crystal(.8,'#b79be8'),()=>Q.bones(1),()=>Q.shrooms(.9,'#8f74e0'),()=>Q.mush(1),()=>Q.egg(.7,'#4a8fb0'),()=>Q.skull(.9),()=>Q.shrooms(.8,'#d8569a'),()=>Q.rubble(1),()=>Q.gold(.6,3),()=>Q.stal(.8)];let n=0;const sp=[];for(let i=0;i<2600&&n<(tall?44:40);i++){const x=r()*W0,y=(tall?330:440)+r()*(H0-(tall?340:450));if(!free(x,y)||sp.some(o=>Math.hypot(o[0]-x,o[1]-y)<(tall?34:76)))continue;sp.push([x,y]);s+=G(x,y,0,p([[-38,3],[-22,-5],[4,-3],[24,-6],[40,4],[26,13],[-4,10],[-26,14]],n%2?c.plum:c.deep,TORN+up(2)),k)+G(x,y,0,bur[n++%bur.length](),k*(tall?.9:1))}
-  ROAD.concat(SIDE).forEach(k0=>{const p=q[k0],open=/tails|night/.test(k0);s+=G(p[0],p[1],0,open?cavern('#3a4a86','#dfe8fa',24,G(0,0,0,SC[k0](),.84)):SC[k0](),k*(p[2]||1))});
+  ROAD.forEach(k0=>{const p=q[k0],open=/tails|night/.test(k0);s+=G(p[0],p[1],0,open?cavern('#3a4a86','#dfe8fa',24,G(0,0,0,SC[k0](),.84)):SC[k0](),k*(p[2]||1))});
   s+=bat(W0*.34,tall?70:120,tall?.4:.8)+bat(W0*.42,tall?96:70,tall?.3:.6)+(tall?'':bat(W0*.9,250,.5));
   s+=(tall?[]:[[540,318],[470,330],[1190,214],[1590,196],[1690,196],[1930,262]]).map((p,i)=>pine(p[0],p[1],.8+i%3*.25,1)).join('');
   return s})};

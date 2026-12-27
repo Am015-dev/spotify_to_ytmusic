@@ -20,7 +20,7 @@ const BXP = (() => {
     x3: () => { const t = tiles(W.TILES2), n = nums(); return [G_('key', 'Keystone tiles', t.keys), G_('two', 'Other tiles', t.rest), G_('st', 'Starting triads', T('st', W.STARTERS2.map((s, i) => i + W.STARTERS.length))),
       G_('ac', 'Animal cards E, F, G', cards(['E', 'F', 'G']).filter(id => !/:a$/.test(id))), G_('w', 'Waymark cards', ways(W.WAYS, W.TER)), G_('sc', 'Far scenarios', scens(true)), G_('g', 'Goals with waymarks', T('g2', W.GOALS2.map(g => g.id))),
       G_('tk', 'Animals, acorns and pieces', toks(n.ani3).concat(rep('nut', n.acorn3), [].concat(...W.TER.map(l => rep('wp:' + l, 6)))), { extra: 1, note: n.ani3 + ' more of each animal, ' + n.acorn3 + ' more acorns and six waymark pieces for each land.' })]; },
-    x4: () => [G_('w', 'Far waymark cards', ways(['P1', 'P2', 'P3'], W.TER))]
+    x4: () => [G_('w', 'Far waymark cards', ways(['P1', 'P2', 'P3'], W.TER).filter(id => W.wayOffered(id.split(':')[1], id.split(':')[2])))]
   };
   const own = s => s.replace(/(id="|url\(#)(pt-|tc)/g, '$1bx$2');
   const svg = (box, inner) => own('<svg viewBox="' + box + '" aria-hidden="true">' + terrainDefs() + inner + '</svg>');
@@ -51,10 +51,10 @@ const BXP = (() => {
   }
   const box = (b, n, d, k, book, o) => Object.assign({ b, n, d, k, book, what: 'cards and tiles', groups: () => GR[b]().filter(g => g.ids.length) }, o || {});
   const B = [box('base', 'Base box', 'Land tiles, animals, scoring cards, scenarios and goals.', null, 162),
-    box('x1', 'Rare Visitors', 'One more card for four animals.', ['promo'], 5, { print: 'Missing: 1 card, the elk card. Its points are not public.', p: 'The printed rule sheet is not public either; the rules book has our own page. These cards join only a drawn set of cards.' }),
+    box('x1', 'Rare Visitors', 'One more card for every animal.', ['promo'], 5, { p: 'The printed rule sheet is not public; the rules book has our own page. These cards join only a drawn set of cards.' }),
     box('x2', 'Two Strangers', 'One more card for bear and hawk.', ['duo'], 2, { p: 'The box also has a rule card; its text is in the rules book. These cards join only a drawn set of cards.' }),
-    box('x3', 'Waymarks', '45 more tiles, waymarks, harder cards and far scenarios.', ['tiles', 'cards', 'way'], 165, { off: ['far'], p: 'No list of the 45 tiles is public: about 30 of the animals on them are our choice. 8 of the 60 waymark cards could not be seen, so their animals follow the pattern of the others.' }),
-    box('x4', 'Far Waymarks', 'Up to three more waymark cards for each land. Needs Waymarks.', ['far'], 15, { print: 'Missing: 1 card, one meadow card. It is not public.', p: 'The eight cards P2 and P3 for peak, meadow, marsh and river work like the forest cards: their printed text could not be seen.' })];
+    box('x3', 'Waymarks', '45 more tiles, waymarks, harder cards and far scenarios.', ['tiles', 'cards', 'way'], 165, { off: ['far'], p: 'The 20 far scenarios and 20 goals follow the rule book.' }),
+    box('x4', 'Far Waymarks', 'More waymark cards. Needs Waymarks.', ['far'], 15, { print: 'Not in the game yet: the cards In pairs and Wide land for peak, meadow, marsh and river (8 cards), and one meadow card. Their printed text is not on record.' })];
   const cfg = () => { const c = UI.setup || (UI.setup = Object.assign({ opp: 1, ai: 'gentle', humans: 1, cards: 'mix', scen: scenNext(), lim: 0, x: {} }, UI.prefs.setup || {})); xStart(c); c.x = c.x || {}; return c; };
   const title = () => !$('#start').hidden;
   return GXBOX({ boxes: B, card, open: '[data-bx-open]', tilesL: 'Tiles', get: k => !!cfg().x[k], put: (k, v) => { const x = cfg().x; x[k] = v ? 1 : 0; if (k === 'far' && v) x.way = x.tiles = 1; if (k === 'tiles' && !v) x.way = 0; },

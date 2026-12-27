@@ -7,7 +7,7 @@
     bear: { b: { title: 'Bear Trios', rule: 'Each group of exactly 3 bears scores 10.' }, c: { title: 'Mixed Dens', rule: 'Groups of 1, 2 or 3 bears score 2, 5, 8; +3 for one of each size.' }, d: { title: 'Big Dens', rule: 'Groups of 2, 3 or 4 bears score 5, 8, 13.' },
       E: { title: 'Edge Bears', rule: 'Each bear with no bear beside it and a free space beside it scores 3.' }, F: { title: 'Bear Court', rule: 'Each group of 3 or more bears that touches all four other animals scores 12.' }, G: { title: 'Forest Dens', rule: 'Pairs of bears, one of them on forest. 1 to 4 pairs score 5, 12, 20, 29.' },
       P: { title: 'Same Size', rule: 'Groups of 1, 2, 3 or 4 bears score 2, 5, 9, 13 each. Only your best group size counts.' }, T: { title: 'Lone Fisher', rule: 'Bears beside a salmon and beside no other bear: 1 to 7 score 3, 6, 9, 13, 17, 22, 27.' } },
-    elk: { b: { title: 'Elk Herds', rule: 'Shapes of 1, 2, 3 (triangle) or 4 (diamond) elk score 2, 5, 9, 13.' }, c: { title: 'Elk Meadow', rule: 'Any connected group of elk scores by size: 2, 4, 7, 10, 14, 18, 23, 28.' }, d: { title: 'Elk Rings', rule: 'Elk side by side around one space score by number: 2, 5, 8, 12, 16, 21.' },
+    elk: { P: { title: 'Matched Pairs', rule: 'Pairs of elk that all lie the same way (you get the best of the three directions). 1, 2, 3, 4 pairs score 5, 12, 20, 29.' }, b: { title: 'Elk Herds', rule: 'Shapes of 1, 2, 3 (triangle) or 4 (diamond) elk score 2, 5, 9, 13.' }, c: { title: 'Elk Meadow', rule: 'Any connected group of elk scores by size: 2, 4, 7, 10, 14, 18, 23, 28.' }, d: { title: 'Elk Rings', rule: 'Elk side by side around one space score by number: 2, 5, 8, 12, 16, 21.' },
       E: { title: 'Half Rings', rule: 'Groups of exactly 3 elk in a half ring. 1, 2, 3 groups score 10, 21, 33.' }, F: { title: 'Quiet Threes', rule: 'Each triangle of 3 elk scores 13, less 1 for each animal beside it.' }, G: { title: 'Meadow Herds', rule: 'Shapes of 1, 2, 3 (triangle) or 4 (diamond) elk with one on meadow score 3, 6, 10, 14.' } },
     salmon: { b: { title: 'Short Runs', rule: 'Salmon runs (each touching at most 2 salmon) of 1-5+: 2, 4, 9, 11, 17.' }, c: { title: 'Long Runs', rule: 'Only runs of 3, 4 or 5+ salmon score: 10, 12, 15.' }, d: { title: 'Busy Rivers', rule: 'Each run of 3 or more salmon scores 1 per salmon plus 1 per other animal touching it.' },
       E: { title: 'Zigzag Runs', rule: 'Runs in a zigzag of 1 to 6 salmon score 2, 5, 9, 13, 17, 21.' }, F: { title: 'Bear Runs', rule: 'Runs of 1 to 7 score 1, 3, 7, 10, 13, 17, 22, plus 1 for each bear beside the run.' }, G: { title: 'Home Water', rule: 'Runs of 1 to 5 score 2, 4, 7, 10, 14, plus 1 for each salmon on river.' },
@@ -104,6 +104,16 @@
     foxE: function (env, lit) { var v = 0; cells(env, 'fox').forEach(function (c) { var n = around(env, [c]).length, p = n === 6 ? 4 : n >= 4 ? 2 : 0; if (p) { v += p; lit.push(c); } }); return v; },
     foxF: function (env, lit) { var v = 0; cells(env, 'fox').forEach(function (c) { var o = {}; around(env, [c]).forEach(function (y) { o[env[y].tok] = 1; }); if (Object.keys(o).length === 2) { v += 4; lit.push(c); } }); return v; },
     foxG: function (env, lit) { var v = 0; cells(env, 'fox').forEach(function (c) { var n = W.foxLands(env, c); if (n) { v += n; lit.push(c); } }); return v; },
+    elkP: function (env, lit) {   // disjoint neighbouring pairs, all along one of the three directions; the best direction
+      var best = [];
+      [0, 1, 2].forEach(function (d) {
+        var used = {}, got = [];
+        cells(env, 'elk').forEach(function (c) { if (tokAt(env, nb(c)[d + 3], 'elk')) return; for (var x = c; tokAt(env, x, 'elk'); x = nb(x)[d]) { var y = nb(x)[d]; if (!used[x] && tokAt(env, y, 'elk')) { used[x] = used[y] = 1; got.push([x, y]); } } });
+        if (got.length > best.length) best = got;
+      });
+      best.slice(0, 4).forEach(function (p) { lit.push(p[0], p[1]); });
+      return T([0, 5, 12, 20, 29], best.length);
+    },
     foxP: function (env, lit) { var v = 0; cells(env, 'fox').forEach(function (c) { var o = {}, h = {}; around(env, [c]).forEach(function (y) { if (env[y].tok !== 'fox') o[env[y].tok] = (o[env[y].tok] || 0) + 1; }); for (var a in o) h[Math.min(3, o[a])] = 1; var p = (h[1] ? 1 : 0) + (h[2] ? 2 : 0) + (h[3] ? 2 : 0); if (p) { v += p; lit.push(c); } }); return v; }
   };
   W.foxLands = function (env, c) { var o = {}; nb(c).forEach(function (y, d) { if (env[y]) o[W.edgeT(env[y], (d + 3) % 6)] = 1; }); return Object.keys(o).length; };

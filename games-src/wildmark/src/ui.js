@@ -46,14 +46,15 @@ function poly(x, y, s, js) { return js.map(function (j) { var p = corner(x, y, s
 function tileSvg(tile, x, y, s, rot, opt) {
   opt = opt || {}; var out = '', r = rot || 0, six = [0, 1, 2, 3, 4, 5];
   out += '<polygon class="tsh" points="' + poly(x + s * 0.05, y + s * 0.2, s, six) + '" fill="#3a2a14" opacity=".25"/><polygon class="tsd" points="' + poly(x, y + s * 0.13, s, six) + '" fill="#9a7448" stroke="#5e4527" stroke-width="' + (s * 0.035).toFixed(1) + '"/>';
-  var N = tile.t.length, parts = N === 1 ? [[0, 6, tile.t[0]]] : N === 3 ? tile.t.map(function (t, i) { return [r + 2 * i, r + 2 * i + 2, t]; }) : [[r, r + (tile.n || 3), tile.t[0]], [r + (tile.n || 3), r + 6, tile.t[1]]], half = N === 2 && !tile.n;   // [first corner, last corner, land]
-  parts.forEach(function (p) { var js = []; for (var j = p[0]; j <= p[1]; j++) js.push(j); out += '<polygon points="' + poly(x, y, s, N === 1 ? six : js) + (N === 1 || half ? '' : ' ' + x.toFixed(1) + ',' + y.toFixed(1)) + '" fill="url(#pt-' + p[2] + ')"/>'; });
+  var N = tile.t.length, parts = N === 1 ? [[0, 6, tile.t[0]]] : N === 3 ? tile.t.map(function (t, i) { return [r + 2 * i, r + 2 * i + 2, t]; }) : [[r, r + (tile.n || 3), tile.t[0]], [r + (tile.n || 3), r + 6, tile.t[1]]], half = N === 2 && !tile.n;   // [first side, one past the last, land], sides numbered as in the engine
+  var cj = function (e) { return 1 - e; };   // corner() runs clockwise, the engine's sides run the other way
+  parts.forEach(function (p) { var js = []; for (var j = p[0]; j <= p[1]; j++) js.push(cj(j)); out += '<polygon points="' + poly(x, y, s, N === 1 ? six : js) + (N === 1 || half ? '' : ' ' + x.toFixed(1) + ',' + y.toFixed(1)) + '" fill="url(#pt-' + p[2] + ')"/>'; });
   // READ pass (W601): every terrain gets a flat edge band in its legend colour, so where one habitat ends and the next starts is clear at a glance
   (function () {
     var bw = s * 0.12, ap = s * 0.866, rc = (ap - bw / 2) / 0.866;
-    parts.forEach(function (hv) { var js = [], j; for (j = hv[0]; j <= hv[1]; j++) js.push(j); if (hv[1] - hv[0] === 6) js.push(hv[0]);
+    parts.forEach(function (hv) { var js = [], j; for (j = hv[0]; j <= hv[1]; j++) js.push(cj(j)); if (hv[1] - hv[0] === 6) js.push(hv[0]);
       out += '<polyline class="tband" points="' + poly(x, y, rc, js) + '" fill="none" stroke="' + terCol(hv[2]) + '" stroke-width="' + bw.toFixed(1) + '" stroke-linejoin="miter" stroke-linecap="butt"/>'; });
-    if (N > 1) (half ? [[r, r + 3]] : parts.map(function (p) { return [p[0], null]; })).forEach(function (q) { var a0 = corner(x, y, s, ((q[0] % 6) + 6) % 6), a1 = q[1] == null ? [x, y] : corner(x, y, s, ((q[1] % 6) + 6) % 6); out += '<line class="tdiv" x1="' + a0[0].toFixed(1) + '" y1="' + a0[1].toFixed(1) + '" x2="' + a1[0].toFixed(1) + '" y2="' + a1[1].toFixed(1) + '" stroke="#f7f8f3" stroke-width="' + Math.max(2, s * 0.05).toFixed(1) + '" stroke-linecap="round"/>'; });
+    if (N > 1) (half ? [[r, r + 3]] : parts.map(function (p) { return [p[0], null]; })).forEach(function (q) { var a0 = corner(x, y, s, ((cj(q[0]) % 6) + 6) % 6), a1 = q[1] == null ? [x, y] : corner(x, y, s, ((cj(q[1]) % 6) + 6) % 6); out += '<line class="tdiv" x1="' + a0[0].toFixed(1) + '" y1="' + a0[1].toFixed(1) + '" x2="' + a1[0].toFixed(1) + '" y2="' + a1[1].toFixed(1) + '" stroke="#f7f8f3" stroke-width="' + Math.max(2, s * 0.05).toFixed(1) + '" stroke-linecap="round"/>'; });
   })();
   out += '<polygon points="' + poly(x, y, s, [0, 1, 2, 3, 4, 5]) + '" fill="none" stroke="' + (tile.key ? '#e6a52e' : '#2f4638') + '" stroke-width="' + (tile.key ? s * 0.09 : s * 0.03) + '"/>';
   var zr = opt.map && UI.pan && UI.pan.z || 0;   // map only: keep portraits readable at phone zoom (36 px placed, 24 px slots), inside the hex
@@ -449,7 +450,7 @@ var PATX = {
   foxb: '0,0x 1,0b -1,0b 0,-1e 0,1e 1,-1. -1,1.', foxc: '0,0x 1,0s 0,-1s -1,1s 1,-1. -1,0. 0,1.', foxd: '0,0x 1,0x 0,1b 1,-1b -1,0e 2,0e 0,-1. 1,1.',
   bearE: '0,0b 1,0. 1,-1. 0,-1. -1,0. -1,1. 0,1.', bearF: '0,0b 1,0b -1,1b 2,-1x 0,-1s 1,1e 0,1h', bearG: '0,0b 1,0b 1,-1. 0,1. -1,1. 2,-1.', bearP: '-1,0b -1,1b 1,-1b 1,0b 0,0. 0,1. 0,-1.', bearT: '0,0b 1,0s 1,-1. 0,-1. -1,0. -1,1. 0,1.',
   elkE: '0,0e 1,0e 1,1e 0,1. 1,-1. -1,1.', elkF: '0,0e 1,0e 0,1e 2,0s 1,1s -1,1.', elkG: '0,0e 1,0e 1,-1e 0,1e -1,1. 2,-1.',
-  salmonE: '-1,1s 0,1s 1,0s 2,0s 0,0. 1,1.', salmonF: '-1,0s 0,0s 1,0s 0,1b 2,-1b 1,-1.', salmonG: '-1,0s 0,0s 1,-1s 0,1. 0,-1. 1,0.', salmonP: '-1,0s 0,0s 1,0s 0,-1b 1,-1b -2,1e -1,1e 0,1e',
+  salmonE: '-1,1s 0,1s 1,0s 2,0s 0,0. 1,1.', salmonF: '-1,0s 0,0s 1,0s 0,1b 2,-1b 1,-1.', salmonG: '-1,0s 0,0s 1,-1s 0,1. 0,-1. 1,0.', elkP: '-1,0e 0,0e -1,1e 0,1e 1,-1. 2,-1.', salmonP: '-1,0s 0,0s 1,0s 0,-1b 1,-1b -2,1e -1,1e 0,1e',
   hawkE: '-1,0h 1,0h 0,0. 0,1. 1,-1.', hawkF: '-1,0h 1,0x 0,0. 0,1. 1,-1.', hawkG: '-1,0h 0,0. 1,0. 2,0h 0,1. 1,-1.', hawkP: '0,0h 1,0. 1,-1. 0,-1. -1,0. -1,1. 0,1.', hawkT: '-2,0e -1,0. 0,0h 0,-1. 1,-1. 1,-2. 2,-2x 1,0.',
   foxE: '0,0x 1,0b 0,1s 1,-1h 0,-1h -1,0e -1,1s', foxF: '0,0x 1,0b 1,-1b 0,-1b -1,1x 0,1x -1,0.', foxG: '0,0x 1,0. 1,-1. 0,-1. -1,0. -1,1. 0,1.', foxP: '0,0x 1,0b 0,1e -1,1e 1,-1s 0,-1s -1,0s', x: '0,0. 1,0. 0,1. 1,-1.',
   f: '0,0? 1,0? 0,1? 1,-1. -1,1. 1,1.', i: '0,0? 1,0? 0,1? 1,-1? -1,1. 2,-1.'

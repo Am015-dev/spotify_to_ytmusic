@@ -26,7 +26,8 @@
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK, PHOTO",
+     "checked": "27 Dec: the five compared with photos of the pieces, lands, sides and animals equal"
     },
     {
      "what": "Animals: 20 each of bear, elk, salmon, hawk, fox",
@@ -404,23 +405,15 @@
    "id": "x1",
    "name": "Rare Visitors (small card pack)",
    "year": 2021,
-   "switch": "on by default (the elk card is not public: left out and named on its rule page)",
+   "switch": "on by default",
    "items": [
     {
-     "what": "Card P: bear, salmon, hawk, fox",
-     "published": 4,
-     "ours": 4,
+     "what": "Card P: bear, elk, salmon, hawk, fox",
+     "published": 5,
+     "ours": 5,
      "state": "in",
      "source": "PHOTO",
-     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
-    },
-    {
-     "what": "Card P: elk",
-     "published": 1,
-     "ours": 0,
-     "state": "not public",
-     "source": "PHOTO",
-     "note": "pairs by direction, 1 pair = 5; the other numbers and shapes are hidden in every picture; searched 23 Dec: 8 shops, publisher, two catalogues, reviews"
+     "checked": "27 Dec: compared with the printed pieces (content/), content-test.js"
     },
     {
      "what": "Rule sheet",
@@ -434,7 +427,7 @@
    "rules": [
     {
      "rule": "One of four cards is drawn per animal",
-     "change": "one more card for bear, salmon, hawk and fox joins the draw",
+     "change": "one more card for every animal joins the draw",
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: x1 draw",
@@ -476,6 +469,14 @@
      "source": "PHOTO, FORUM",
      "note": "players ask whether the last number is a misprint; the printed one counts here",
      "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
+    },
+    {
+     "rule": "Elk score in lines",
+     "change": "neighbouring pairs all along one direction: 5 12 20 29",
+     "kind": "replaces",
+     "state": "in",
+     "test": "content-test.js: elk P",
+     "source": "PHOTO"
     }
    ]
   },
@@ -541,10 +542,10 @@
      "what": "Tiles",
      "published": 45,
      "ours": 45,
-     "state": "not public",
-     "source": "BOOK, PHOTO",
-     "note": "no list of the 45 tiles is public. Number, keystones and splits are as published and all 45 are in the game; about 30 of the animals on them are ours",
-     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
+     "state": "in",
+     "source": "PHOTO",
+     "note": "all 45 as printed (content/x3.json)",
+     "checked": "27 Dec: compared with the printed pieces (content/), content-test.js"
     },
     {
      "what": "of these keystones",
@@ -912,7 +913,7 @@
    "id": "x4",
    "name": "Far Waymarks (small card pack)",
    "year": 2024,
-   "switch": "on by default, needs Waymarks (the meadow card is not public: left out and named on its rule page)",
+   "switch": "on by default, needs Waymarks (9 cards are not in the game yet and are named on the boxes page)",
    "items": [
     {
      "what": "Waymark cards P1: peak, forest, marsh, river",
@@ -939,10 +940,10 @@
     {
      "what": "Waymark cards P2, P3: the other four lands",
      "published": 8,
-     "ours": 8,
+     "ours": 0,
      "state": "not public",
      "source": "PHOTO",
-     "note": "in the game with the function of the forest cards for their own land; the texts of these eight are in no picture"
+     "note": "not in the game yet, named on the boxes page: the texts of these eight are not on record"
     }
    ],
    "rules": [
