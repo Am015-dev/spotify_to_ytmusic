@@ -1,6 +1,21 @@
 [
  {
   "date": "2026-12-27",
+  "game": "sands-of-qamar",
+  "title": "Learn it in four stages",
+  "items": [
+   "The promo djinn of the extras is worth 5 points",
+   "The gold on both wish cards was compared: as printed",
+   "Majlis counts only your other djinns",
+   "While you walk, arrows point to the tiles you may step on next.",
+   "A tile you hold shows a large camel in your colour.",
+   "The first game now teaches the rules in four visible stages of one real game.",
+   "The result explains your points row by row."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "via-tessera",
   "title": "Learn it in four stages",
   "items": [
@@ -90,19 +105,6 @@
    "The line about a long rival turn fits on a phone",
    "The table is now in 3D, on the phone and the laptop.",
    "Stones that cannot join your pick fade clearly; those that can keep a gold ring."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "sands-of-qamar",
-  "title": "Arrows show your way",
-  "items": [
-   "The promo djinn of the extras is worth 5 points",
-   "The gold on both wish cards was compared: as printed",
-   "Majlis counts only your other djinns",
-   "While you walk, arrows point to the tiles you may step on next.",
-   "A tile you hold shows a large camel in your colour."
   ],
   "check": ""
  },
