@@ -324,7 +324,7 @@ html body .hb.hG{background:var(--G)}html body .hb.hW{background:var(--W)}
 .bird .bk-nm{font-size:var(--t2);font-weight:850;line-height:1.1}.bird .bk-f{gap:3px 7px}.bird .bk-cost .fi,.bird .bk-cost .fi svg{width:24px;height:24px}
 .bird .bk-pw{padding:3px 6px;font-size:16px;line-height:1.15}.bird .kl{display:none}.bird .bk-pw .ks{display:inline}
 .bird .ms{display:inline-flex;align-items:center;gap:2px;align-self:flex-start;border-radius:8px;background:var(--tomp);color:#8f2114;font-weight:800;padding:0 6px;line-height:1.3}.bird .ms .fi,.bird .ms .fi svg{width:20px;height:20px}
-.ci.lack{outline:3px solid var(--tom);outline-offset:0;border-radius:9px;background:var(--tomp)}
+.ci.lack{outline:2px dashed var(--soft);outline-offset:0;border-radius:9px;opacity:.6}
 .bird.star .bk-nm::after{content:"★";margin-left:6px;color:#b86f00}
 .bird.none{background:rgba(43,33,53,.07);border-style:dashed;border-color:rgba(43,33,53,.3);box-shadow:none}
 @container (max-height:235px){.bird .bk-pw .ks,.bird .ms{display:none}}
@@ -412,7 +412,7 @@ html body #tb .btn{white-space:nowrap;padding:7px 14px;min-height:44px;display:i
 .fly{position:fixed;z-index:60;pointer-events:none;will-change:transform}.fly>.fi,.fly>.fi svg,.fly>.egi,.fly>.egi svg,.fly>.qube{width:100%;height:100%;display:block}.fly.card1>*{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box}.fly.card1>.art{border:var(--b);border-radius:10px;object-fit:cover}
 .fly.held{animation:held .3s ease-out}@keyframes held{0%{transform:scale(.4)}}
 .pwb{position:fixed;z-index:62;pointer-events:none;max-width:min(340px,92vw);background:var(--paper);border:var(--b);border-radius:12px;padding:5px 12px;font-size:var(--t2);font-weight:700;line-height:1.2;box-shadow:0 5px 14px rgba(43,33,53,.3)}.pwb.me{background:#fff0b8}.pwb.pts{background:var(--yel);font-weight:900}.pwb .fi{display:inline-block;vertical-align:-5px;width:24px;height:24px}.pwb .fi svg{width:100%;height:100%}
-.nopefx{position:fixed;z-index:70;pointer-events:none;max-width:min(320px,94vw);background:var(--paper);border:var(--b);border-radius:12px;padding:4px 12px;font-size:var(--t2);font-weight:800;box-shadow:0 5px 14px rgba(43,33,53,.3)}
+.nopefx{position:fixed;z-index:70;pointer-events:none;max-width:min(320px,94vw);background:var(--paper);color:var(--ink);border:var(--b);border-radius:12px;padding:4px 12px;font-size:var(--t2);font-weight:800;white-space:normal;transform:none;box-shadow:0 5px 14px rgba(43,33,53,.3)}
 .drag{position:fixed;z-index:65;pointer-events:none;opacity:.95;transform:rotate(-3deg);box-shadow:0 14px 26px rgba(43,33,53,.35)}.drag:not(.bird){box-shadow:none}.drag .qube{width:100%;height:100%}
 .tip{position:fixed;z-index:50;max-width:min(300px,86vw);background:#dff1ff;border:var(--b);border-radius:14px;padding:8px 14px;font-size:var(--t2);font-weight:750;line-height:1.2;box-shadow:0 6px 16px rgba(43,33,53,.28);pointer-events:none}
 .tip>i{position:absolute;width:16px;height:16px;background:#dff1ff;border:solid var(--line);border-width:0 2.5px 2.5px 0}.tip.up>i{bottom:-10px;transform:rotate(45deg)}.tip.down>i{top:-10px;transform:rotate(225deg)}.tip.left>i{right:-10px;transform:rotate(-45deg)}.tip.right>i{left:-10px;transform:rotate(135deg)}
@@ -435,7 +435,7 @@ html body #tb .btn{white-space:nowrap;padding:7px 14px;min-height:44px;display:i
 @media (max-width:999px){
 #tb{grid-template-columns:minmax(0,1fr);grid-template-rows:34px 120px minmax(0,1fr) 38px 214px;gap:5px;padding:4px 6px 6px;background:var(--desk)}
 #rnd{display:block;font-size:15px;font-weight:850;white-space:nowrap;padding-left:4px}body:has(#title:not([hidden])) #rnd{display:none}
-#tabs{grid-area:1/1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}#tabs button{background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:0;font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden}#tabs button[aria-pressed=true]{background:var(--yel)}#tabs b{font-weight:900}
+#tabs{grid-area:1/1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:4px}#tabs button{background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:0;font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden}#tabs button[aria-pressed=true]{background:var(--yel)}#tabs b{font-weight:900}
 #fdr,#shop,#rvl,#aims{grid-area:2/1;margin:0;width:auto;justify-self:stretch}.zone{visibility:hidden}
 body[data-tab=fdr] #fdr,body[data-tab=shop] #shop,body[data-tab=rvl] #rvl,body[data-tab=goals] #goals,body[data-tab=pad] #pad{visibility:visible}
 #aims{display:grid;visibility:hidden}#aims>*{grid-area:1/1}
@@ -454,7 +454,7 @@ body[data-tab=fdr] #fdr,body[data-tab=shop] #shop,body[data-tab=rvl] #rvl,body[d
 .foods{flex:1 1 0;min-height:0;height:38px;padding:3px;gap:3px;border-width:2px;border-radius:12px;grid-auto-rows:auto;grid-template-columns:repeat(5,minmax(0,1fr))}.fp{display:flex;justify-content:center;gap:1px;padding:0;min-height:0;font-size:15px;border-radius:7px}.fp i{margin-right:0}.fp i+i{display:none}.fp i:last-of-type{margin-right:0}.fp i .fi,.fp i .fi svg{width:22px;height:22px}.fp i.up{transform:translateY(-7px) scale(1.15)}.fp em{display:none}
 #mat{padding:3px 4px 4px;gap:3px;border-width:2px;border-radius:12px}.mh,.mr{grid-template-columns:69px repeat(5,minmax(0,1fr)) 30px;gap:3px}.mh{flex-basis:20px}.mhl{font-size:14px;letter-spacing:-.4px}.mhl b{display:none}.mhl::before{content:"Play";font-weight:850}.mhl .us{left:30px}.mhl .us .qube{width:16px;height:16px;margin-right:-10px}.pr{font-size:14px;min-height:18px;gap:2px}.pr .egi{width:12px;height:15px}.pr b+.egi+em{display:none}
 .mr{padding:3px;border-radius:9px}.mhd{font-size:14px;border-width:2px;border-radius:9px;letter-spacing:-.5px;gap:0}.mhd>svg,.mhd>.fi,.mhd>.fi svg,.mhd>.egi{width:22px;height:24px}.us .qube{width:17px;height:17px;margin:0 -4px}.mhd .us{min-height:15px}
-.sp{border-width:2px;border-radius:8px;gap:0}.sp.first{border-width:2px}.gn{gap:2px;flex-wrap:wrap;justify-content:center;font-size:14px}.gn b{font-size:18px}.gn>svg,.gn>.fi,.gn>.fi svg,.gn>.egi{width:18px;height:20px}.gn em{flex-basis:100%;text-align:center;line-height:1}.gt{font-size:14px;line-height:1}.gt em{display:none}.gt{display:flex;align-items:center;gap:1px}.gt i{display:block}.gt .cardback{width:10px;height:14px}.gt .fi,.gt .fi svg{width:14px;height:14px}.gt .egi{width:11px;height:14px}.gt b::before{content:"→"}.cell.last .gn em,.cell.last .gn>svg,.cell.last .gn>span,.cell.last .gt i{display:none}.cell.last .gt b::before{content:none}
+.sp{border-width:2px;border-radius:8px;gap:0}.sp.first{border-width:2px}.gn{gap:2px;flex-wrap:wrap;justify-content:center;font-size:14px}.gn b{font-size:18px}.gn>svg,.gn>.fi,.gn>.fi svg,.gn>.egi{width:18px;height:20px}.gn em{flex-basis:100%;text-align:center;line-height:1}.gt{font-size:14px;line-height:1}.gt em{display:none}.gt{display:flex;align-items:center;gap:1px}.gt i{display:block}.gt .cardback{width:10px;height:14px}.gt .fi,.gt .fi svg{width:14px;height:14px}.gt .egi{width:11px;height:14px;flex:0 0 11px;display:block}.gt .egi svg{width:100%;height:100%}.gt b::before{content:"→"}.cell.last .gn em,.cell.last .gn>svg,.cell.last .gn>span,.cell.last .gt i{display:none}.cell.last .gt b::before{content:none}
 .qstand,.pale{width:26px;height:26px}.sp .qstand,.sp .pale{right:-3px;top:-4px}
 .pc{border-width:2px;border-radius:8px}.pp{min-width:21px;height:21px;border-width:2px;line-height:17px;font-size:14px;left:1px;top:1px}.pk{width:17px;height:17px;right:1px;top:1px;border-width:1.5px}.pk svg{width:11px;height:11px}.pn{display:none}.pf{justify-content:center;min-height:17px;padding:0 1px 1px}.pe i{width:10px;height:13px;margin-left:-1.5px}.pe{justify-content:center}.pm{right:1px;bottom:1px;gap:1px;flex-direction:column}.pm i{font-size:14px;line-height:1;border-width:1.5px;padding:0 3px 0 1px}.pm .fi,.pm .fi svg{width:13px;height:13px}.pm .cardback{width:9px;height:12px}.od{width:26px;height:26px;font-size:16px}
 #line{flex:0 0 76px;box-sizing:border-box;min-height:0;overflow:hidden;flex-direction:column;align-items:stretch;justify-content:center;gap:2px;padding:2px 6px;border-width:2px}.lt{flex:0 1 auto;font-size:15px;text-align:left;line-height:1.05}.lb{gap:5px}.lb:empty{display:none}html body #line .btn{min-height:36px;height:36px;padding:0 11px;font-size:15px;border-width:2px;border-radius:11px;flex:0 0 auto}html body #line .btn.laptop{display:none}.btn .fi,.btn .fi svg{width:22px;height:22px}
@@ -493,7 +493,7 @@ body[data-tab=fdr] #fdr,body[data-tab=shop] #shop,body[data-tab=rvl] #rvl,body[d
 #mapbig{position:absolute;left:0;right:0;bottom:0;top:-44px;z-index:7;background:var(--desk);display:flex;flex-direction:column;gap:4px;padding:4px 6px 6px}#mapbig[hidden]{display:none}#mapbig .pmap{flex:1 1 0;width:auto;aspect-ratio:auto}.mt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 34px;font-size:15px}html body #mapbig .btn{min-height:32px;height:32px;padding:0 12px;font-size:15px}
 #mapbig .ms{width:auto;height:15.6%}#mapbig .ms .mw{font-size:14px}
 .rh.many{gap:3px}.rh.many .rp{padding:0 4px 0 0;gap:3px}.rh.many .rp .pbird{width:27px;height:27px}.rh.many .rs{gap:8px}#pad table.many th,#pad table.many td{padding:0 2px;font-size:16px}#pad table.many th{letter-spacing:-.6px}
-@media (max-width:999px){.pair #goals{display:grid;grid-template-columns:136px minmax(0,1fr);gap:6px;align-items:center}.pair #goals .pmap{aspect-ratio:auto;height:100%}.pair #goals .ms{border-width:1px;pointer-events:none}.pair #goals .ms .mb{display:none}.pair #goals .ms .mw{font-size:0}.pair #goals .pmap{cursor:pointer}.pair #goals .pg{gap:2px}.pair #goals .gr{min-height:21px;padding:0 5px;grid-template-columns:19px minmax(0,1fr) auto}.pair #goals .gr .gp{font-size:14px;gap:4px}.pair #goals .gr .gp small{display:none}.pair #goals .gtx b{font-size:14px;white-space:nowrap;overflow:hidden;display:block;letter-spacing:-.3px}.kept{font-size:14px;color:var(--ink);display:none}.pair .gr .pt .qube{width:14px;height:14px}}
+@media (max-width:999px){.pair #goals{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px;align-items:center}.pair #goals .pmap{aspect-ratio:auto;height:100%}.pair #goals .ms{border-width:1px;pointer-events:none}.pair #goals .ms .mb{display:none}.pair #goals .ms .mw{font-size:0}.pair #goals .pmap{cursor:pointer}.pair #goals .pg{gap:2px}.pair #goals .gr{min-height:21px;padding:0 5px;grid-template-columns:19px minmax(0,1fr) auto}.pair #goals .gr .gp{font-size:14px;gap:4px}.pair #goals .gr .gp small{font-size:14px;margin-right:2px}.pair #goals .gtx b{font-size:14px;white-space:nowrap;overflow:hidden;display:block;letter-spacing:-.7px}.kept{font-size:14px;color:var(--ink);display:none}.pair .gr .pt .qube{width:14px;height:14px}}
 .mapsm{height:100%;display:flex}.mapsm .pmap{flex:1 1 0}
 i.tk{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin-right:3px}i.tk svg{width:100%;height:100%}.pair #goals{flex:1.5 1 0}
 @media (max-width:999px){.pair #goals{flex:1 1 0}}
@@ -553,19 +553,24 @@ body[data-tab=garden] #garden{visibility:visible}.hb #mat .mr{position:relative}
 html body #setup .kb .bc.big{width:auto;min-width:0;height:min(31vh,340px);display:flex;flex-direction:column}html body #setup .kb .bc.big .bk-pic{flex:1 1 0;width:100%;min-height:60px;height:auto}html body #setup .kb .bc.big .bk-body{flex:0 0 auto;padding:4px 8px 8px}
 .kf .fbtn{width:58px;height:58px;display:flex;align-items:center;justify-content:center;cursor:pointer}.kf .fbtn .fi,.kf .fbtn .fi svg{width:40px;height:40px}
 @media (max-width:999px){#setup:has(.kp){padding:8px 6px!important;gap:6px}#setup:has(.kp) h2{margin:0;font-size:22px}#setup:has(.kp) .goalline{margin:0;font-size:14px;line-height:1.15;padding:5px 8px}.kp{gap:7px}.kc{order:-1;gap:5px;font-size:14px}html body .kc .bonc{font-size:14px;line-height:1.1;padding:4px 7px;cursor:default;border-width:2px;box-shadow:none}html body .kc .bonc b{font-size:14px}
-#setup .kb .nst{display:none}#setup .kb .bk-f{flex-wrap:nowrap!important;gap:3px!important}#setup .kb .hbs{gap:2px;letter-spacing:-.6px}#setup .kb .hbs>*{padding:0 3px!important;font-size:14px!important}.kb{grid-template-columns:1fr 1fr;grid-auto-rows:min(99px,13.7vh);gap:6px}html body #setup .kb .bc.big{height:100%;min-height:0;flex-direction:row;border-width:2px;border-radius:10px}html body #setup .kb .bc.big .bk-pic{flex:0 0 44px;width:44px;min-height:0}html body #setup .kb .bc.big .bk-body{flex:1 1 0;min-width:0;padding:2px 4px;gap:1px;overflow:hidden;border-top:0}
+#setup .kb .nst{display:flex;top:auto;bottom:22px;left:0;right:auto;padding:0 2px}#setup .kb .nst svg{width:17px;height:17px}#setup .kb .bk-f{flex-wrap:nowrap!important;gap:3px!important}#setup .kb .hbs{gap:2px;letter-spacing:-.6px}#setup .kb .hbs>*{padding:0 3px!important;font-size:14px!important}.kb{grid-template-columns:1fr 1fr;grid-auto-rows:min(99px,13.7vh);gap:6px}html body #setup .kb .bc.big{height:100%;min-height:0;flex-direction:row;border-width:2px;border-radius:10px}html body #setup .kb .bc.big .bk-pic{flex:0 0 44px;width:44px;min-height:0}html body #setup .kb .bc.big .bk-body{flex:1 1 0;min-width:0;padding:2px 4px;gap:1px;overflow:hidden;border-top:0}
 #setup .kb .bk-nm{font-size:14px!important;line-height:1.05;letter-spacing:-.3px}#setup .kb .bk-pw{font-size:14px!important;line-height:1.02!important;padding:0!important;background:none!important;letter-spacing:-.3px;-webkit-line-clamp:3!important}#setup .kb .bk-pw>svg{display:none}#setup .kb :is(.hbs,.nst){font-size:14px;padding:0 3px}#setup .kb .bk-cost .fi,#setup .kb .bk-cost .fi svg{width:17px!important;height:17px!important}
 html body #setup .kb .bc.big.on .bk-pic::after{left:0;right:0;bottom:0;border-radius:0;border-width:2px 0 0;padding:0;font-size:14px;text-align:center}
 .kf{grid-column:auto;flex-wrap:wrap;gap:4px;align-content:center;background:var(--paper);border:2px solid var(--line);border-radius:10px}.kf .fbtn{width:44px;height:44px;border-width:2px!important;border-radius:10px!important}.kf .fbtn .fi,.kf .fbtn .fi svg{width:30px;height:30px}
 .kpl{padding:5px 6px;gap:5px;border-width:2px}.kpl p{font-size:15px}html body .kpl .btn{min-height:44px;padding:4px 14px;font-size:15px}html body .kpl .btn.big{min-height:44px;padding:4px 26px}}
 @media (max-width:999px) and (orientation:landscape){.kb{grid-template-columns:repeat(3,1fr);grid-auto-rows:88px}#setup:has(.kp) .goalline{display:none}.kc p{display:none}}
 @media (max-width:999px){#setup .kb .bk-pw .kl{display:none}}@media (max-width:999px) and (orientation:landscape){.kc .bonc{max-height:52px;overflow:hidden}}
+/* phone upright, starting hand: one bird per row so every power reads in full; habitat is a colour chip with its first letter */
+@media (max-width:999px) and (orientation:portrait){.kb{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:5px}html body #setup .kb .bc.big{height:auto;min-height:66px}html body #setup .kb .bc.big .bk-pic{flex:0 0 100px;width:100px}html body #setup .kb .bk-pic>.art{object-fit:contain}
+html body #setup .kb .bc.big .bk-body{display:block;overflow:visible;padding:2px 6px 3px}#setup .kb .bk-nm{display:inline!important;margin-right:6px!important}#setup .kb .bk-f{display:inline-flex!important;vertical-align:top}#setup .kb .bk-pw{display:block;margin-top:2px;-webkit-line-clamp:none!important;line-height:1.08!important;overflow:visible}
+#setup .kb .hb{font-size:0!important;min-width:18px;text-align:center}#setup .kb .hb::after{font-size:14px}#setup .kb .hF::after{content:"F"}#setup .kb .hG::after{content:"G"}#setup .kb .hW::after{content:"W"}#setup .kb .hA::after{content:"Any"}
+#setup .kb .nst{bottom:1px;left:auto;right:1px}html body #setup .kb .bc.big.on .bk-pic::after{left:1px;right:auto;bottom:1px;border-width:2px;border-radius:8px;padding:0 4px}.kf{flex-wrap:nowrap;padding:2px}.kpl{position:sticky;bottom:0;z-index:6}#setup .kb .bk-pw{padding-bottom:2px!important}}
 @media (min-width:1000px){.gt{display:flex;align-items:center;gap:2px}.gt em{display:none}.gt i{display:flex;align-items:center}.gt .fi,.gt .fi svg,.gt .egi{width:19px;height:20px}.gt.gre b{font-size:16px}}
 @media (min-width:1751px){.fp i .fi,.fp i .fi svg{width:46px;height:46px}.fp{font-size:26px}}
 @media (min-width:1000px){.pf{position:relative}.pe{position:absolute;left:3px;bottom:100%;padding:1px 5px 1px 6px;background:var(--paper);border:solid var(--line);border-width:2px 2px 0 0;border-radius:0 9px 0 0}.pe:empty{display:none}.pn{letter-spacing:-.3px}.pn.long{letter-spacing:-.9px}}
 @media (min-width:1000px) and (max-width:1500px){.pn{letter-spacing:-.8px}.pn.long{letter-spacing:-1.7px}}
 @media (min-width:1000px) and (max-width:1500px){.hb .mh,.hb .mr{grid-template-columns:84px 42px repeat(5,minmax(0,1fr)) 54px;gap:5px}.cell.last .gn em{display:none}.pf{padding:1px 3px 2px}.pn.long{letter-spacing:-1.9px}}
-@media (min-width:1000px){.gt.gre i{display:none!important}}@media (min-width:1000px) and (max-width:1500px){#tb,.hb #tb{grid-template-columns:minmax(180px,13%) minmax(170px,12.5%) minmax(0,1fr) minmax(300px,28.5%)}}
+@media (min-width:1000px){.gt.gre i{display:flex!important}}@media (min-width:1000px) and (max-width:1500px){#tb,.hb #tb{grid-template-columns:minmax(180px,13%) minmax(170px,12.5%) minmax(0,1fr) minmax(300px,28.5%)}}
 @media (max-width:999px){#hand.ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;overflow:hidden;padding:2px}#hand.ch .bird{width:auto;min-width:0}#hand.ch .bk-pic{flex:0 0 30px!important}#hand.ch .bk-pic>.art,#hand.ch :is(.nst,.bk-pw,.hbs){display:none!important}#hand.ch .bird .bk-body{padding:1px 3px}}
 @media (max-width:999px){#hand.ch .bk-f{display:none!important}#hand.ch .bird .bk-body{justify-content:center}}
 @media (min-width:1501px) and (max-width:1960px){#tb,.hb #tb{grid-template-columns:minmax(196px,13.5%) minmax(190px,11.5%) minmax(0,1fr) minmax(300px,29.5%)}}
@@ -579,6 +584,12 @@ html body #setup .kb .bc.big.on .bk-pic::after{left:0;right:0;bottom:0;border-ra
 .kb{grid-template-columns:repeat(3,minmax(0,1fr))}html body #setup .kb .bc.big{flex-direction:row;height:clamp(150px,21vh,235px);min-height:0}html body #setup .kb .bc.big .bk-pic{flex:0 0 37%;width:37%;min-height:0}html body #setup .kb .bc.big .bk-body{flex:1 1 0;min-width:0;width:auto;border-top:0;padding:8px 8px 6px;overflow:hidden}
 .kf{grid-area:2/2;grid-column:2;flex-wrap:wrap;align-content:center;background:var(--paper);border:var(--b);border-radius:16px;padding:6px}.kf .fbtn{width:clamp(56px,7.4vh,78px);height:clamp(56px,7.4vh,78px)}.kf .fbtn .fi,.kf .fbtn .fi svg{width:clamp(38px,5vh,54px);height:clamp(38px,5vh,54px)}.kc{width:min(760px,100%)}}
 html body .kpl .btn.big[disabled]{background:#e6dcc6;color:#6d5b3c;border-style:dashed;box-shadow:none;cursor:default}
+.mkey{font-size:14px;line-height:1.15;text-align:center;color:var(--ink)}@media (min-width:1000px){.mkey{font-size:16px}}
+html body #result>*{flex-shrink:0}html body #result details.det{margin-bottom:14px}
+@media (max-width:999px){html body #result .hport{width:64px;height:64px}}
+html body #result .tmenu{background:var(--desk)}
+html body #setup .tmenu:last-child{flex-direction:row;background:var(--desk)}html body #setup .tmenu:last-child .btn{flex:1 1 0;width:auto}html body #setup .tmenu:last-child .btn.big{flex:1.6 1 0}
+@media (max-width:999px) and (orientation:portrait){#pad table{line-height:.93}#pad td{border-top-width:1px;line-height:.93}#pad .pt0 td{border-top-width:1.5px}}
 /* journey.css: the stage in the comic look (shell/gx-story.css), and the portrait by hearsay */
 .pp-story{--gxs-room:#2b2135;--gxs-cloth:#e9604c;--gxs-cloth2:#d24b3a;--gxs-paper:#fffdf6;--gxs-ink:#2b2135;--gxs-go:#ffcf3f;--gxs-go-ink:#2b2135;--gxs-mark:#e9604c;--gxs-mark-off:#e6dcc6;--gxs-font:var(--body);--gxs-round:18px}
 .pp-story .gxs-stage,.pp-story .gxs-label,.pp-story .gxs-go,.pp-story .gxs-skip{border:2.5px solid #2b2135}
@@ -594,6 +605,21 @@ html body .kpl .btn.big[disabled]{background:#e6dcc6;color:#6d5b3c;border-style:
 @media (max-width:600px){.pp-smudge{flex-direction:column;align-items:stretch;gap:10px}.pp-smudge img{width:46%;margin:0 auto}.pp-smudge ol{gap:3px;font-size:15px}}
 .gxj-svg .gxj-num.d{font-size:18px}
 @media (max-width:600px){.gxj-who.res{flex-wrap:wrap}}
+/* the solo rival's action card (solocard.js) */
+#flockcard{width:min(360px,92vw);max-width:none;padding:12px 14px;font-size:var(--t2);text-align:left;animation:scin .22s ease-out}
+@keyframes scin{from{opacity:0}}
+.scard h3{margin:0 0 8px;font:400 var(--t3)/1.15 'Lilita One',var(--body)}.scard ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.scard li{display:flex;align-items:center;gap:8px;min-height:36px;padding:2px 8px;border:2px solid transparent;border-radius:9px;color:var(--soft);font-weight:600}.scard li b{font-weight:600}
+.scard li.now{background:var(--yel);border-color:var(--line);color:var(--ink)}.scard li.now b{font-weight:800}
+.scard li i,.scard li em{font-style:normal}.scard li>i{width:1ch}.scard li>em{margin-left:auto;font-size:var(--t1)}
+.sci{flex:none;width:28px;height:28px;display:grid;place-items:center}.scard .sci svg,.scard .sci .fi,.scard .sci .egi{width:28px;height:28px}
+.scq{margin-left:auto;display:flex;align-items:center;gap:4px}.scq .qube{width:24px;height:24px}.scq.minus .qube{opacity:.45}
+.scard p{margin:8px 0 0;font-weight:600;line-height:1.3}
+@media (min-width:900px){#flockcard{width:460px;padding:16px 20px}}
+@media (prefers-reduced-motion:reduce){#flockcard{animation:none}}
+/* laptop: the pair map had no height at all in the goal board; now it lies left of the four goals and the board is taller (after table.css, which stays as it is) */
+@media (min-width:1000px){.pair #goals{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:6px 12px;margin-bottom:-90px;z-index:1}.pair #pad,.pair.hb #garden{margin-top:90px}
+.pair #goals .pmap{height:100%;width:auto}.pair #goals .pg{align-content:center;gap:6px}.pair #goals .gr{min-height:38px}.pair #goals .kept{grid-column:1/-1}.pair #goals .mw{font-size:14px}}
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
 #gxr#gxr.gxr{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;margin:0;padding:0;background:rgba(8,10,18,.62);font:400 var(--t)/1.5 "Atkinson Hyperlegible","Exo 2",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--gxr-ink);color-scheme:light;letter-spacing:0;text-align:left;text-transform:none;text-shadow:none;zoom:1;-webkit-user-select:text;user-select:text;cursor:auto;pointer-events:auto;font-variant-numeric:lining-nums}
@@ -4179,7 +4205,7 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
    Everything kept between steps is in C.v (plain data, saved with the game). */
 (function (root) {
   'use strict';
-  var FW = { grub: 'grub', seed: 'seed', fish: 'fish', berry: 'berry', rodent: 'rodent', nectar: 'nectar', '*': 'food' }, HW = { F: 'forest', G: 'grassland', W: 'wetland' }, NW = { bowl: 'bowl', cavity: 'hole', ground: 'ground', platform: 'platform', star: 'any-type' };
+  var FW = { grub: 'grub', seed: 'seed', fish: 'fish', berry: 'berry', rodent: 'rodent', nectar: 'nectar', '*': 'food' }, HW = { F: 'forest', G: 'grassland', W: 'wetland' }, NW = { bowl: 'bowl', cavity: 'cavity', ground: 'ground', platform: 'platform', star: 'any-type' };
   var or = function (l) { return l.length > 1 ? l.slice(0, -1).join(', ') + ' or ' + l[l.length - 1] : l[0]; }, fw = function (l) { return or(l.map(function (f) { return FW[f]; })); }, cardsW = function (n) { return +n === 1 ? '1 card' : n + ' cards'; }, eggsW = function (n) { return +n === 1 ? '1 egg' : n + ' eggs'; };
   var NO = { no: 1, w: 'No, thanks' }, ENOUGH = { no: 1, w: 'That is all' };
   var K = {};
@@ -4508,7 +4534,7 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
   kind('drawIf', 'brown', .9, function (x) { return 'everyone draws 1. The others keep it only if it ' + (x[0] === 'hab' ? 'lives in the ' + HW[x[1]] : 'eats ' + fw(x.slice(1))) + '.'; }, [function (C) { var x = C.x; C.deck(1); C.others().forEach(function (s) { var id = C.topOf(s); if (!id) return; if (x[0] === 'hab' ? C.B[id].h.indexOf(x[1]) >= 0 : x.slice(1).some(function (f) { return C.needs(C.B[id], f); })) C.G.pl[s].hand.push(id); else C.toss(id, s); }); C.say('draws 1'); }], { aut: 2 });
   kind('wAllCards', 'white', 1.6, function (x) { return x[0] === '2' ? 'every player draws 2 deck cards. You draw 1 more.' : 'every player draws 1 deck card and gains 1 grub. You draw 1 more.'; }, [function (C) { C.all().forEach(function (s) { C.deck(+C.x[0], s); if (C.x[1]) C.food(C.x[1], 1, s); }); if (C.x[1]) C.deck(1); else C.draw(1); C.say('everyone draws ' + C.x[0]); }], { aut: 4 });
   kind('cardGift', 'brown', 1, function (x) { return 'give 1 hand card to a rival to ' + (x[0] === 'draw' ? 'draw 2 cards.' : 'lay 2 eggs here.'); }, [function (C) { C.ask('give away which card?', C.hand().concat([NO]), 'give'); }, function (C) { if (C.v.a.no) return 'stop'; C.v.id = C.v.a.id; C.v.a = null; }].concat(rival(), [function (C) { if (C.v.o >= 0) C.take(C.v.id, C.v.o); else C.discard(C.v.id); if (C.x[0] === 'draw') { C.draw(2); C.say('draws 2'); } else C.say('+' + C.lay(C.me(), 2) + ' eggs'); }]), { cost: 1, aut: 2, can: function (C) { return C.p.hand.length > 0 && (C.x[0] === 'draw' || room(C)); } });
-  kind('trayDrop', 'brown', .7, function (x) { return 'put away birds for sale. ' + (x[0] === 'hunt' ? 'A hunter' : 'One for the ' + HW[x[0]]) + '? Lay 1 egg here.'; }, [function (C) {
+  kind('trayDrop', 'brown', .7, function (x) { return 'put away birds for sale. ' + (x[0] === 'hunt' ? 'A hunter (it catches prey)' : 'One for the ' + HW[x[0]]) + '? Lay 1 egg here.'; }, [function (C) {
     var v = C.v; if (v.a && !v.a.no) { var id = v.a.id; v.hit = v.hit || (C.x[0] === 'hunt' ? C.isHunter(C.B[id]) : C.B[id].h.indexOf(C.x[0]) >= 0); v.n = (v.n || 0) + 1; C.discard(id); } var stop = v.a && v.a.no; v.a = null; var l = C.tray();
     if (!stop && l.length) { C.ask('put away which bird for sale?', l.concat([v.n ? ENOUGH : NO]), 'drop'); return 'again'; } if (!v.n) return 'stop'; C.fillTray(); C.say(v.hit ? '+' + C.lay(C.me(), 1) + ' egg' : 'new birds for sale'); }]);
   kind('trayMid', 'brown', .9, 'take the middle bird for sale.', [function (C) { var id = C.G.tray[1]; C.take(id); C.say('takes ' + C.name(id)); }], { can: function (C) { return !!C.G.tray[1]; } });
@@ -4554,7 +4580,7 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
   kind('tIn', 'teal', 3, function (x) { return 'attract up to ' + x[0] + ' hummingbirds.'; }, [function (C) { for (var i = 0; i < +C.x[0]; i++) C.hum('in', { opt: 1 }); C.say('calls hummingbirds'); }], { hb: 1, can: function (C) { return C.homes(-1) > 0; } });
   kind('tOut', 'teal', 4, function (x) { return 'return up to ' + x[0] + ' hummingbirds.'; }, [function (C) { for (var i = 0; i < +C.x[0]; i++) C.hum('out', { opt: 1 }); C.say('sends hummingbirds off'); }], { hb: 1, can: function (C) { return C.minis() > 0; } });
   kind('hOutRow', 'brown', 2.2, function (x) { return 'return the hummingbird of your ' + HW[x[0]] + ', if there is one.'; }, [function (C) { C.hum('out', { opt: 1, rows: [row0(C)] }); C.say('sends it off'); }], { hb: 1, can: function (C) { return !!C.small(row0(C)); } });
-  kind('hGroup', 'brown', 1.6, function (x) { return 'attract or return 1 ' + or(x.map(function (g) { return HUMW[g]; })) + ' hummingbird.'; }, [function (C) { C.hum('any', { opt: 1, groups: C.x }); C.say('looks for one'); }], { hb: 1 });
+  kind('hGroup', 'brown', 1.6, function (x) { return 'attract or return 1 ' + or(x.map(function (g) { return HUMW[g]; })) + ' hummingbird.'; }, [function (C) { C.hum('any', { opt: 1, groups: C.x }); C.say('looks for a hummingbird'); }], { hb: 1 });
   kind('tuckHum', 'brown', 2.4, function (x) { return 'tuck 1 hand card here to ' + { 'in': 'attract 1 hummingbird.', out: 'return 1 hummingbird.', row: 'return the hummingbird of this row.' }[x[0]]; }, tuckHand(1).concat([function (C) { var w = C.x[0]; C.hum(w === 'in' ? 'in' : 'out', { opt: 1, rows: w === 'row' ? [C.h] : null }); C.say('tucked 1'); }]), { hb: 1, flock: 1, can: function (C) { return C.p.hand.length > 0; } });
   kind('payHum', 'brown', 1.6, function (x) { return 'pay 1 ' + FW[x[0]] + ' to attract or return 1 hummingbird.'; }, [function (C) { C.spend(C.x[0]); C.hum('any', {}); C.say('pays 1 ' + C.x[0]); }], { hb: 1, cost: 1, can: function (C) { return C.mine(C.x[0]).length > 0; } });
   kind('allHum', 'brown', 1.6, function (x) { return 'every player may ' + (x[0] === 'out' ? 'return' : 'attract or return') + ' 1 hummingbird. You say who starts.'; }, starts(function (C, s) { C.hum(C.x[0], { opt: 1 }, s); }), { hb: 1, shared: 1, aut: 2 });
@@ -4641,7 +4667,7 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
   Object.keys(AUT).forEach(function (k) { if (K[k]) K[k].aut = AUT[k]; });
 
   // box x2 with the solo rival: the tokens it gets from a brown power, by what it would gain (food 1, die 1, nectar 2, card 2, egg 3); food you give it: 2, nectar 3
-  function hoard(k, x, v) {
+  function tokens(k, x, v) {
     var got = function (f) { return f === 'nectar' ? 2 : 1; }, gave = function (f) { return f === 'nectar' ? 3 : 2; }, a = v.a || {};
     var card = ['allDraw', 'drawTwo', 'bothDraw', 'drawGive', 'cardGift', 'drawIf', 'allDrawSwap'], egg = ['bothEgg', 'giftEgg', 'tuckEggs', 'layAll', 'allEggs', 'layTwoAll'], die = ['share', 'steal', 'tuckShare', 'resetShareDie', 'eachRoll', 'giftFew'];
     if (card.indexOf(k) >= 0) return 2;
@@ -4662,9 +4688,9 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
   }
 
   // what a power of mine sends to the solo rival: with box x2 the values above replace the flat count of box x3
-  function gift(box, n, k, col, x, v) { return box.x2 ? (col === 'brown' ? hoard(k, x || [], v || {}) : 0) : box.x3 ? n : 0; }
+  function gift(box, n, k, col, x, v) { return box.x2 ? (col === 'brown' ? tokens(k, x || [], v || {}) : 0) : box.x3 ? n : 0; }
 
-  var PPX = { gift: gift, hoard: hoard, K: K, FW: FW, HW: HW, NW: NW, AUT: AUT, H: { kind: kind, or: or, fw: fw, eggsW: eggsW, FW: FW, HW: HW, NW: NW, SIDE: SIDE, NO: NO, ENOUGH: ENOUGH, inRow: inRow, row0: row0, cellO: cellO, eggy: eggy, room: room, feed: feed, reset: reset, rival: rival, pay: pay, tuckHand: tuckHand, tuckEach: tuckEach, deal: deal, fromDeck: fromDeck, bonus: bonus, trayFirst: trayFirst, fromTray: fromTray, layEach: layEach, newTuck: newTuck } };   // H = the step pieces, for engine-regional.js
+  var PPX = { gift: gift, hoard: tokens, K: K, FW: FW, HW: HW, NW: NW, AUT: AUT, H: { kind: kind, or: or, fw: fw, eggsW: eggsW, FW: FW, HW: HW, NW: NW, SIDE: SIDE, NO: NO, ENOUGH: ENOUGH, inRow: inRow, row0: row0, cellO: cellO, eggy: eggy, room: room, feed: feed, reset: reset, rival: rival, pay: pay, tuckHand: tuckHand, tuckEach: tuckEach, deal: deal, fromDeck: fromDeck, bonus: bonus, trayFirst: trayFirst, fromTray: fromTray, layEach: layEach, newTuck: newTuck } };   // H = the step pieces, for engine-regional.js
   root.PPX = PPX;
   if (typeof module !== 'undefined') { module.exports = PPX; require('./engine-regional.js'); }
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -4842,6 +4868,55 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
 
 </script>
 <script>
+// What the solo rival does with the add-on boxes, as printed: its token on the pair map (box x3), its cards for the garden and its goal counts (box x6).
+// Facts: content/x3-solo.json; tests/solo-printed.js compares every number here with that file.
+(function (root) {
+  'use strict';
+  var PAIR = { r: ['D+', 'E2-', 'P-', 'P+'] };   // the action card that joins its deck on the pair map
+  // the map card, one line per round. c = the start corner, t = food, nest or other, h = the habitat; by the marks + - K, 0 = no mark
+  var MAPCARD = [
+    { c: { '+': 'top left', K: 'top right', 0: 'bottom left', '-': 'bottom right' }, t: { '+': 'food', '-': 'nest', K: 'other', 0: 'other' }, h: { '+': 'F', '-': 'G', K: 'W', 0: 'W' } },
+    { c: { 0: 'top left', '+': 'top right', '-': 'bottom left', K: 'bottom right' }, t: { '+': 'other', '-': 'food', K: 'nest', 0: 'nest' }, h: { '+': 'W', '-': 'F', K: 'G', 0: 'G' } },
+    { c: { '-': 'top left', 0: 'top right', K: 'bottom left', '+': 'bottom right' }, t: { '+': 'nest', '-': 'food', K: 'other', 0: 'other' }, h: { '+': 'G', '-': 'W', K: 'F', 0: 'F' } },
+    { c: { K: 'top left', '-': 'top right', '+': 'bottom left', 0: 'bottom right' }, t: { '+': 'nest', '-': 'other', K: 'food', 0: 'food' }, h: { '+': 'G', '-': 'F', K: 'W', 0: 'W' } }];
+  // the garden cards: [from, to] for each round, 1 = the space on the left, 0 = rain
+  var GARDEN = { h01: [[5, 2]], h02: [[5, 4], [4, 3]], h03: [[1, 2], [1, 3], [1, 5]], h04: [[3, 1], 0, [4, 5], [2, 4]], h05: [0, [2, 5], 0, [5, 2]], h06: [[4, 3], [2, 1], [5, 1], 0], h07: [[4, 2], 0, [1, 4], [4, 1]],
+    h08: [0, [2, 3], [5, 3], [3, 5]], h09: [[3, 4], [3, 2], [2, 1], [5, 1]], h10: [0, 0, 0, 0], 'h09-easy': [0, 0, 0, 0], 'h10-hard': [[3, 5], [2, 4], [4, 2], [1, 3]] };
+  // its count for the goals of box x6; null = not known, such a goal is never drawn for that round
+  var GOALS = { 'odd-points': [1, null, 4, null], 'even-points': [1, null, 4, null], 't-bee': [1, null, 4, null], 't-mango': [1, null, 4, null], 't-emerald': [1, null, 4, null], 't-topaz': [1, null, 4, null], 't-brilliant': [1, null, 4, null],
+    't-points': [-1, null, 11, null], 'all-values': [1, null, 3, null], 'nest-room': [8, null, 20, null] };
+  function goalOk(gid, r) { return !GOALS[gid] || GOALS[gid][r] != null; }
+  function mark(s) { return /\+/.test(s) ? '+' : /-/.test(s) ? '-' : /K/.test(s) ? 'K' : 0; }   // a section the card does not have shows no mark
+  function look(r, round, act) {   // the marks of the three other rounds, from the top: corner, then kind and habitat (after a draw only)
+    var m = [0, 1, 2, 3].filter(function (k) { return k !== round; }).map(function (k) { return mark(r[k] || ''); }), c = MAPCARD[round], o = { corner: c.c[m[0]] };
+    if (act === 'D') { o.type = c.t[m[1]]; o.hab = c.h[m[2]]; } return o;
+  }
+  function scan(corner) { var o = [], up = /bottom/.test(corner), left = /right/.test(corner); for (var y = 0; y < 6; y++) for (var x = 0; x < 6; x++) o.push((up ? 5 - y : y) * 6 + (left ? 5 - x : x)); return o; }
+  function kindOf(k) { return /^(grub|seed|fish|berry|rodent)$/.test(k) ? 'food' : /^(bowl|cavity|ground|platform)$/.test(k) ? 'nest' : 'other'; }
+  function token(G, seat, r, act, H) {   // where its token goes: {corner, type, hab, i}, i = -1 when nothing fits
+    var o = look(r, G.round, act), m = G.pair.m, free = scan(o.corner).filter(function (j) { return m[j] == null; }), k = H.goal, fits;
+    if (act === 'D') fits = function (j) { return H.PMAP[j][0] === o.hab && kindOf(H.PMAP[j][1]) === o.type; };
+    else { var now = H.mapCount(G, seat, k); fits = function (j) { m[j] = seat; var v = H.mapCount(G, seat, k); m[j] = null; return k === 'fewBonus' ? v === now : v > now; }; }
+    free = H.mapMine(G, seat).length < 15 ? free.filter(fits) : []; o.i = free.length ? free[0] : -1; return o;
+  }
+  function garden(lvl, round) {   // the 10 cards of this level that are still in its deck
+    return ['h01', 'h02', 'h03'].slice(round).concat(['h04', 'h05', 'h06', 'h07', 'h08', lvl === 'easy' ? 'h09-easy' : 'h09', lvl === 'hard' ? 'h10-hard' : 'h10']);
+  }
+  function hum(G, p, H) {   // after each of its turns one garden card: a bird moves and its token goes up, once more on a marked step; a full track passes to the next
+    var a = p.auto; if (!a.hd || !a.hd.length) a.hd = H.shuffle(G, garden(p.lvl, G.round));   // also for a game saved before these cards
+    var l = GARDEN[a.hd.shift()][G.round] || null, gar = G.hb.gar, id = l && gar[l[0] - 1].pop(); if (!id) return { line: l };
+    gar[l[1] - 1].push(id); if (!gar[l[0] - 1].length) H.fillGarden(G);
+    var i = H.GROUPS.indexOf(H.B[id].g), pos = p.trk.pos, more = true, last = i;
+    while (more && pos.some(function (n) { return n < 8; })) { while (pos[i] >= 8) i = (i + 1) % 5; pos[i]++; last = i; more = H.TRKS[p.trk.side][i].indexOf(pos[i]) >= 0; }
+    return { line: l, id: id, g: H.GROUPS[last], to: pos[last] };
+  }
+  var S = { PAIR: PAIR, GARDEN: GARDEN, GOALS: GOALS, goalOk: goalOk, look: look, scan: scan, token: token, garden: garden, hum: hum };
+  root.PPSOLO = S;
+  if (typeof module !== 'undefined') module.exports = S;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 /* Perch & Plume rules engine. One JSON-safe state G; moves are plain objects. Works in the page and in node.
    Flow: setup (keep birds/food, pick a bonus card) -> 4 rounds (8/7/6/5 action cubes each) -> each turn ONE action:
    play a bird | gain food (forest) | lay eggs (grassland) | draw cards (wetland). A row action grows with the birds in that row,
@@ -4850,7 +4925,7 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
 (function (root) {
   'use strict';
   var DATA = root.PP_DATA || (typeof require !== 'undefined' ? require('./data.js') : null);
-  var DATAX = root.PP_DATAX || (typeof require !== 'undefined' ? require('./data-x.js') : {}), PPX = root.PPX || (typeof require !== 'undefined' ? require('./engine-x.js') : { K: {} }), XK = PPX.K;   // the add-on boxes: cards, and what their powers do
+  var DATAX = root.PP_DATAX || (typeof require !== 'undefined' ? require('./data-x.js') : {}), PPX = root.PPX || (typeof require !== 'undefined' ? require('./engine-x.js') : { K: {} }), SOLO = root.PPSOLO || require('./engine-solo.js'), XK = PPX.K;   // the add-on boxes: cards, and what their powers do
   var FOODS = ['grub', 'seed', 'fish', 'berry', 'rodent'];
   var PURSE = FOODS.concat(['nectar']);   // nectar is only in play with box x2
   var FACES = ['grub', 'seed', 'fish', 'berry', 'rodent', 'gs'];   // gs = grub or seed (the player chooses)
@@ -4907,11 +4982,12 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
       if (G.box.short) G.cubes = G.cubes.map(function (n) { return n - 1; });
       if (G.box.x3) G.bdeck = G.bdeck.filter(function (b) { var t = BON[b].test; return !(t.t === 'word' && t.w.indexOf('Dawn') >= 0); });   // the sky-names card stays in the box
       if (G.box.pair && opts.seats.length === 2) { G.pair = { m: PMAP.map(function () { return null; }), sp: [0, 0], at: [0, 0] }; tiles = DATAX.x3.pair.tiles; } else delete G.box.pair;
-      if (opts.seats.some(function (o) { return o.kind === 'automa'; })) tiles = tiles.filter(function (y) { return !/m-edge|odd-/.test(y); });   // count unknown
+      if (opts.seats.some(function (o) { return o.kind === 'automa'; })) tiles = tiles.filter(function (y) { return !/m-edge/.test(y); });   // count unknown
     }
     shuffle(G, G.deck); shuffle(G, G.bdeck);
     if (opts.seats.length > 5) { G.grp = [null, { deck: G.deck.splice(0, Math.floor(G.deck.length / 2)), disc: [], tray: [null, null, null], feeder: [] }]; G.gi = 0; G.k = 0; G.hold = []; G.mate = null; }
-    G.goals = shuffle(G, tiles).slice(0, G.rounds).map(function (t) { return t[Math.floor(rnd(G) * 2)]; });   // 4 tiles, each on a random side
+    var pile = shuffle(G, tiles).slice(), solo = opts.seats.some(function (o) { return o.kind === 'automa'; }); G.goals = [];   // 4 tiles, each on a random side; solo passes by a side the rival has no count for in that round
+    while (G.goals.length < G.rounds && pile.length) { var sd = Math.floor(rnd(G) * 2), ti = solo ? pile.findIndex(function (t) { return SOLO.goalOk(t[sd], G.goals.length); }) : 0; G.goals.push(pile.splice(Math.max(ti, 0), 1)[0][sd]); }
     if (opts.goals) G.goals = opts.goals;
     opts.seats.forEach(function (s, i) {
       var p = { name: s.name, kind: s.kind || 'ai', lvl: s.lvl || 'normal', hand: [], food: food0(G), bonus: [], board: [[], [], []], pink: false, cubes: 0, ready: false, offer: null, cardsUsed: 0 };
@@ -5080,7 +5156,6 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
   function goalCount(G, seat, gid) {
     var p = G.pl[seat], t = GOL[gid].test;
     if (t.t === 'm') return Math.max(0, mapCount(G, seat, t.k) + (p.auto ? (t.k === 'fewBonus' ? -1 : 1) * p.auto.marks : 0));
-    if (p.auto && /^trk/.test(t.t)) return p.trk ? (t.t === 'trk' ? p.trk.pos[GROUPS.indexOf(t.g)] : Math.max(0, trkPts(p))) + p.auto.marks : 0;
     if (p.auto) return autoGoal(G, seat, gid, G.round);
     var bs = birds(p).concat(minis(p));   // hummingbirds are birds: worth 0, no nest
     var many = function (f) { return bs.reduce(function (a, x) { return a + (f(x) ? (XK[x.b.pw] && XK[x.b.pw].twice ? 2 : 1) : 0); }, 0); };   // some count double
@@ -5619,21 +5694,21 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
   var AUTO_BASE = { birds: [0, 1, 2, 3], nestEgg: [0, 1, 2, 3], eggsIn: [1, 3, 5, 7], eggsNest: [1, 3, 5, 7], sets: [-1, 0, 1, 2], total: [2, 5, 8, 11] };   // its count by round, as published; so only the expert card still adds a goal cube
   var FKEY = { g: 'grub', s: 'seed', f: 'fish', b: 'berry', r: 'rodent', x: 'gs' };
   var AUTO_BASEX = { 'one-row': [1, 1, 2, 3], columns: [-1, -1, 0, 1], tucked: [-1, -1, 1, 2], whites: [-1, 0, 1, 1], 'over-4': [-1, 0, 1, 2], supply: [2, 1, 3, 3], inhand: [2, 2, 3, 3], 'no-egg': [1, 3, 5, 6], browns: [0, 2, 4, 5], 'food-cost': [3, 8, 14, 20],
-    'nest-room': [6, 12, 18, 24], 'all-values': [2, 3, 4, 5], grubs: [1, 3, 5, 5], 'berry-seed': [1, 2, 4, 6], 'rodent-fish': [0, 1, 2, 3], 'beak-left': [0, 2, 2, 3], 'beak-right': [0, 2, 2, 3], 'cubes-play': [1, 1, 1, 0], 'small-worth': [0, 2, 2, 3], 'no-goal': [0, 0, 0, 0] };   // x1 (first ten) and x2 (grubs on) goal-count cards, rounds 1-4 (photo)
+    grubs: [1, 3, 5, 5], 'berry-seed': [1, 2, 4, 6], 'rodent-fish': [0, 1, 2, 3], 'beak-left': [0, 2, 2, 3], 'beak-right': [0, 2, 2, 3], 'cubes-play': [1, 1, 1, 0], 'small-worth': [0, 2, 2, 3], 'no-goal': [0, 0, 0, 0] };   // x1 (first ten) and x2 (grubs on) goal-count cards, rounds 1-4 (photo)
   var AUTO_X2 = { r: ['P-', 'F:bsrfxg+', 'D+', 'P-'] };   // box x2: one more action card, as published
   var AUTO_ONLY = [{ n: 'Middle shelf', lo: 3, hi: 4, keep: 2 }, { n: 'Top shelf', lo: 5, hi: 7, keep: 1 }, { n: 'Low branches', lo: 2, hi: 3, up: 1, keep: 2, low: 1 }, { n: 'High branches', lo: 4, hi: 6, up: 1, keep: 1, low: 1 }, { n: 'Hummingbird friends', keep: 1, hb: 1 }];   // box x1: what the rival looks for instead of a bonus card
   var AUTO_BONUS_OK = ['ws', 'eats', 'only', 'power', 'nest', 'wild', 'eatsOnly', 'word'];   // bonus tests about the bird card itself (egg ones are skipped)
   function autoSetup(G, p, lvl) {
-    p.auto = { deck: [], all: AUTO_CARDS.map(function (c, i) { return i; }).concat(lvl === 'hard' ? ['xp'] : []).concat(G.box && G.box.x2 ? ['x2'] : []), birds: [], down: [], eggs: 0, tuck: 0, marks: 0, gpts: 0, bonus: null, last: null };
+    p.auto = { deck: [], all: AUTO_CARDS.map(function (c, i) { return i; }).concat(lvl === 'hard' ? ['xp'] : []).concat(G.box && G.box.x2 ? ['x2'] : [], G.pair ? ['pair'] : []), birds: [], down: [], eggs: 0, tuck: 0, marks: 0, gpts: 0, bonus: null, last: null };
     var k = G.bdeck.findIndex(function (id) { return AUTO_BONUS_OK.indexOf(BON[id].test.t) >= 0; });
     if (G.box && (G.box.x1 || G.box.x3 || G.hb)) { var from = (G.box.x1 ? [0, 1] : []).concat(G.box.x3 ? [2, 3] : [], G.hb ? [4] : []); p.auto.only = from[Math.floor(rnd(G) * from.length)]; } else if (k >= 0) p.auto.bonus = G.bdeck.splice(k, 1)[0];
     shuffle(G, G.bdeck);
   }
-  function autoCard(k) { return k === 'xp' ? AUTO_XP : k === 'x2' ? AUTO_X2 : AUTO_CARDS[k]; }
+  function autoCard(k) { return k === 'xp' ? AUTO_XP : k === 'x2' ? AUTO_X2 : k === 'pair' ? SOLO.PAIR : AUTO_CARDS[k]; }
   function autoDeal(G, p) {
     var a = p.auto;
     if (G.round > 0) a.all = a.all.filter(function (k) { return !AUTO_CARDS[k] || AUTO_CARDS[k].rm !== G.round; });   // the card marked for the round just played leaves
-    a.deck = shuffle(G, a.all.slice()); a.marks = 0;
+    a.deck = shuffle(G, a.all.slice()); a.marks = 0; if (G.hb) a.hd = shuffle(G, SOLO.garden(p.lvl, G.round));
   }
   function autoFits(G, p, id) {
     if (p.auto.only != null) { var o = AUTO_ONLY[p.auto.only]; if (o.hb) return !!(XK[B[id].pw] && XK[B[id].pw].hb) || / Hummingbird$/.test(B[id].n); var u = o.up ? { easy: 0, normal: 1, hard: 2 }[p.lvl] || 0 : 0; return B[id].p >= o.lo + u && B[id].p <= o.hi + u; }
@@ -5668,11 +5743,13 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
     if (sec.indexOf('+') >= 0) { a.marks++; parts.push('adds a goal cube'); }
     if (sec.indexOf('-') >= 0) { if (a.marks > 0) { a.marks--; parts.push('removes a goal cube'); } }
     if (sec.indexOf('K') >= 0) { parts.push('wakes your pink powers'); queuePinks(G, seat, 'all'); }
-    if (G.pair && (act === 'P' || act === 'D')) autoMark(G, seat, act);
-    if (G.hb) { var hw = autoHum(G, seat); if (hw) parts.push(hw); }
+    var show = G.pair || G.hb ? { card: k == null ? ['E1'] : autoCard(k).r, round: G.round, map: null, hum: null } : null;   // the card for the page to show
+    if (G.hb) { var hu = show.hum = SOLO.hum(G, p, { B: B, GROUPS: GROUPS, TRKS: TRKS, fillGarden: fillGarden, shuffle: shuffle }); if (hu.id) parts.push('moves ' + B[hu.id].n); else if (!hu.line) parts.push('it rains in the garden'); }
+    if (G.pair && (act === 'P' || act === 'D')) show.map = SOLO.token(G, seat, show.card, act, { PMAP: PMAP, mapCount: mapCount, mapMine: mapMine, goal: GOL[G.goals[G.round]].test.k });
     var txt = parts.join(', ') || 'rests';
     log(G, p.name + ' ' + txt + '.');
-    fx(G, { k: 'auto', seat: seat, a: { P: 'play', D: 'draw', F: 'food', E: 'eggs' }[act], txt: txt });
+    var e1 = { k: 'auto', seat: seat, a: { P: 'play', D: 'draw', F: 'food', E: 'eggs' }[act], txt: txt }; if (show) e1.solo = a.show = show; fx(G, e1);
+    if (show && show.map && show.map.i >= 0) { G.pair.m[show.map.i] = seat; fx(G, { k: 'mark', seat: seat, i: show.map.i }); }
     G.q = null; run(G);
   }
   function autoNectar(G, none) {   // box x2, printed (photo): two action cards beside the rows at round end; section 1-3 = forest, grassland, wetland; cube +1, crossed -1
@@ -5680,7 +5757,7 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
       for (var k = 0; k < 2; k++) { if (!a.deck.length) a.deck = shuffle(G, a.all.slice()); var r = autoCard(a.deck.shift()).r; for (var h = 0; h < 3; h++) { var s = r[h] || ''; if (s.indexOf('+') >= 0) n[h]++; else if (s.indexOf('-') >= 0 && n[h] > 0) n[h]--; } } });
   }
   function autoGoal(G, seat, gid, r) {
-    var a = G.pl[seat].auto, t = GOL[gid].test.t, base = (AUTO_BASEX[gid] || AUTO_BASE[t] || [0, 0, 0, 0])[Math.min(r, 3)], n = base + a.marks;
+    var a = G.pl[seat].auto, t = GOL[gid].test.t, base = (SOLO.GOALS[gid] || AUTO_BASEX[gid] || AUTO_BASE[t] || [0, 0, 0, 0])[Math.min(r, 3)], n = base + a.marks;
     return t === 'none' ? 0 : t === 'birds' || t === 'oneRow' ? Math.min(n, 5) : Math.max(0, n);
   }
 
@@ -5992,10 +6069,6 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
     p.trk.pos[i]++; log(G, nameOf(G, seat) + ': the ' + g + ' token goes up to ' + TRKPTS[p.trk.pos[i]] + '.'); fx(G, { k: 'step', seat: seat, g: g, n: p.trk.pos[i] });
     if (TRKS[p.trk.side][i].indexOf(p.trk.pos[i]) >= 0) G.work.unshift({ k: 'hum', seat: seat, h: null, mode: 'any' });
   }
-  function autoHum(G, seat) {   // the solo rival: in one of four sections it rains; else a bird moves in the garden and its token goes up, once more on a marked step
-    var p = G.pl[seat]; if (rnd(G) < .25) return 'It rains in the garden'; var a = Math.floor(rnd(G) * 5), b = (a + 1 + Math.floor(rnd(G) * 4)) % 5, id = G.hb.gar[a].pop(); if (!id) return ''; G.hb.gar[b].push(id); if (!G.hb.gar[a].length) fillGarden(G);
-    var i = GROUPS.indexOf(B[id].g), more = 1, k = 0; while (more && k++ < 40) { if (p.trk.pos[i] >= 8) { if (p.trk.pos.every(function (n) { return n >= 8; })) break; i = (i + 1) % 5; continue; } p.trk.pos[i]++; more = TRKS[p.trk.side][i].indexOf(p.trk.pos[i]) >= 0; } return 'moves ' + B[id].n;
-  }
 
   // ---------------- box x3, two players: the pair map. 6 rows of 6 spaces, every second row half a space to the right.
   // a space = [habitat, what the bird must have, bonus]: a nest, a food that was paid, wings from 50 cm (big) or under (small), the side the beak points to
@@ -6031,13 +6104,6 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
     if (k === 'nest') return n(function (s) { return ['bowl', 'cavity', 'ground', 'platform'].indexOf(s[1]) >= 0; }); if (k === 'food') return n(function (s) { return FOODS.indexOf(s[1]) >= 0; }); if (k === 'fewBonus') return n(function (s) { return !!s[2]; });
     if (k === 'pairs') { var c = {}; l.forEach(function (i) { c[PMAP[i][1]] = (c[PMAP[i][1]] || 0) + 1; }); return Object.keys(c).reduce(function (a, x) { return a + 2 * Math.floor(c[x] / 2); }, 0); }
     return l.length;
-  }
-  function autoMark(G, seat, act) {   // the solo rival's token: after a bird the first space that helps its goal, after cards one of a drawn habitat and kind
-    if (mapMine(G, seat).length >= 15) return; var k = GOL[G.goals[G.round]].test.k, up = Math.floor(rnd(G) * 2), right = Math.floor(rnd(G) * 2), way = [], free, i;
-    for (var y = 0; y < 6; y++) for (var x = 0; x < 6; x++) way.push((up ? 5 - y : y) * 6 + (right ? 5 - x : x)); free = way.filter(function (j) { return G.pair.m[j] == null; }); if (!free.length) return;
-    if (act === 'P') { var now = mapCount(G, seat, k), few = k === 'fewBonus'; i = free.filter(function (j) { G.pair.m[j] = seat; var v = mapCount(G, seat, k); G.pair.m[j] = null; return few ? v === now : v > now; })[0]; if (i == null) i = free[0]; }
-    else { var hb = HK[Math.floor(rnd(G) * 3)], kd = Math.floor(rnd(G) * 3); i = free.filter(function (j) { var s = PMAP[j]; return s[0] === hb && (FOODS.indexOf(s[1]) >= 0 ? 1 : s[1].length > 2 && s[1] !== 'big' && s[1] !== 'small' ? 0 : 2) === kd; })[0]; if (i == null) return; }
-    G.pair.m[i] = seat; fx(G, { k: 'mark', seat: seat, i: i });
   }
 
   // ---------------- checks and text
@@ -7100,7 +7166,7 @@ function bigCardHTML(id, attrs, extra, cls) {
 function tintOf(b) { return '--hab:linear-gradient(90deg,' + b.h.split('').map(function (x, i, a) { return 'var(--' + x + ') ' + Math.round(i * 100 / a.length) + '% ' + Math.round((i + 1) * 100 / a.length) + '%'; }).join(',') + ')'; }
 function showCard(id, st, extra) {
   var b = B[id], el = $('#pop');
-  var facts = '<div class="facts"><span>' + nestIcon(b.nest) + esc(cap1(NESTN[b.nest])) + (b.e ? ', holds ' + b.e + (b.e === 1 ? ' egg' : ' eggs') : '') + '</span>' + (st ? '<span>' + eggIcon('', eggCol(id)) + (st.eggs || 0) + ' laid</span>' + (st.cache ? '<span>' + foodIcon('any') + st.cache + ' stored food</span>' : '') + (st.tuck ? '<span><i class="cardback"></i>' + st.tuck + ' tucked</span>' : '') : '') + '</div>';
+  var facts = '<div class="facts"><span>' + (b.ws ? 'Wings ' + b.ws + ' cm' : 'Cannot fly') + '</span><span>' + nestIcon(b.nest) + esc(cap1(NESTN[b.nest])) + (b.e ? ', holds ' + b.e + (b.e === 1 ? ' egg' : ' eggs') : '') + '</span>' + (st ? '<span>' + eggIcon('', eggCol(id)) + (st.eggs || 0) + ' laid</span>' + (st.cache ? '<span>' + foodIcon('any') + st.cache + ' stored food</span>' : '') + (st.tuck ? '<span><i class="cardback"></i>' + st.tuck + ' tucked</span>' : '') : '') + '</div>';
   el.innerHTML = '<div class="card" role="dialog" aria-label="' + esc(b.n) + '">' + bigCardHTML(id, '', facts, 'insp') + '<div class="acts">' + (extra || '') + '<button type="button" class="btn pri" data-a="popx">Close</button></div></div>';
   el.hidden = false; UI.popT = Date.now();
 }
@@ -7432,7 +7498,7 @@ var PP_STAGE = (function () {
 <script>
 // ===================== words.js: what a bird, a bonus card or a goal says, in short plain sentences =====================
 var FOODW = { seed: 'seed', fish: 'fish', berry: 'berry', grub: 'grub', rodent: 'rodent', nectar: 'nectar', any: 'any food' };
-var NESTW = { cup: 'cup', bowl: 'bowl', cavity: 'hole', ground: 'ground', platform: 'platform', star: 'any', wild: 'any', none: 'no' };
+var NESTW = { cup: 'cup', bowl: 'bowl', cavity: 'cavity', ground: 'ground', platform: 'platform', star: 'any', wild: 'any', none: 'no' };
 // the power as one short sentence: "When played: draw 1 card."
 function shortPower(id) {
   var pw = PP.power(id), k = pw.k, x = pw.x || [];
@@ -7469,7 +7535,9 @@ function bonusLine(p, id) {
   return sc.n + (nx ? ' of ' + nx[0] : '') + ' counted \u00b7 ' + sc.pts + ' pts now' + (nx ? ', ' + nx[1] + ' pts at ' + nx[0] : ', top tier');
 }
 function bonusAdv(p, bid) { var out = null; p.bonus.forEach(function (id) { if (!out && PP.bonusHit(id, B[bid], null)) out = PP.BON[id].n; }); return out; }
-function bonusTiers(bc) { return typeof bc.sc === 'string' ? bc.sc + ' point' + (bc.sc === '1' ? '' : 's') + ' each' : bc.sc.map(function (t) { return t[0] + '+: ' + t[1] + ' pts'; }).join(', '); }
+// the star tells nothing when every bird in sight would carry it
+function starOn(p, id) { return bonusAdv(p, id) && !p.hand.concat(G.tray.filter(Boolean)).every(function (x) { return bonusAdv(p, x); }); }
+function bonusTiers(bc) { return bc.test && bc.test.t === 'nestCols' ? '' : typeof bc.sc === 'string' ? bc.sc + ' point' + (bc.sc === '1' ? '' : 's') + ' each' : bc.sc.map(function (t) { return t[0] + '+: ' + t[1] + ' pts'; }).join(', '); }
 
 </script>
 <script>
@@ -7482,7 +7550,7 @@ var BXP = (function () {
   function groups(k) {
     var D = data(k), g = ['F', 'G', 'W'].map(function (h) { return { k: h, l: HABW[h] + ' birds', ids: ids('b', D.birds.filter(function (b) { return b.h === h; })) }; });
     g.push({ k: 'more', l: 'Birds of more habitats', ids: ids('b', D.birds.filter(function (b) { return b.h.length > 1; })) }, { k: 'hum', l: 'Hummingbirds', ids: ids('b', D.minis || []) },
-      { k: 'bon', l: 'Bonus cards', ids: ids('n', D.bonus), note: k === 'x3' ? 'The printed box also has 3 cards of the base box again.' : '' }, { k: 'goal', l: 'Round goals', ids: ids('g', D.goals), note: k === 'x6' ? GOALNOTE + ' The tile with odd and even points stays in the box against the solo rival: what he counts on it is not known.' : GOALNOTE },
+      { k: 'bon', l: 'Bonus cards', ids: ids('n', D.bonus), note: k === 'x3' ? 'The printed box also has 3 cards of the base box again.' : '' }, { k: 'goal', l: 'Round goals', ids: ids('g', D.goals), note: k === 'x6' ? GOALNOTE + ' Against the solo rival these goals come only in rounds 1 and 3: what it counts in rounds 2 and 4 is not known.' : GOALNOTE },
       { k: 'pair', l: 'Goals of the pair map', ids: ids('g', D.pair ? D.pair.goals : []) });
     return g;
   }
@@ -7494,7 +7562,7 @@ var BXP = (function () {
     var p = shortPower(k), w = p.when ? [[p.when, cap1(p.txt)]] : [];
     return { n: b.n, ty: b.p + (b.p === 1 ? ' point' : ' points') + ', ' + NESTN[b.nest] + (b.e ? ', holds ' + b.e + (b.e === 1 ? ' egg' : ' eggs') : ''), face: '<span class="bk-pic">' + artHTML('bird-' + k) + badges(b) + '</span>', html: '<span class="bk-f">' + factsHTML(b) + '</span>', x: w.length ? '' : p.txt, y: w, foot: ['Costs ' + costWords(b) + '.', b.ws ? 'Wings: ' + b.ws + ' cm.' : 'Cannot fly.'] };
   }
-  var P = { x1: 'New egg colours.', x2: 'Nectar, new dice and new mats.', x3: 'The map for two players and what 6 or 7 players need. Eleven cards of the solo rival are missing: their text is not public.', x6: 'The garden, the track boards and more nectar.' };
+  var P = { x1: 'New egg colours.', x2: 'Nectar, new dice and new mats.', x3: 'The map for two players and what 6 or 7 players need. The solo rival plays the map by its printed cards. Of its ten action cards we saw four: the same as in the base box. We think the other six are the same too, but could not check. So it plays with the base cards.', x6: 'The garden, the track boards and more nectar.' };
   function box(k, n, d) { return { b: k, n: n, d: d, k: k === 'base' ? null : [k], book: BOOK[k], what: k === 'x5' ? 'cards' : 'cards and goals', p: P[k], groups: function () { return groups(k); } }; }
   return GXBOX({ boxes: [box('base', 'Base box', '180 birds, 26 bonus cards and 16 round goals.')].concat([['x1', 'Old World birds', '81 birds. Some work when a round ends.'], ['x2', 'Southern Isles', '95 birds, nectar, new dice and mats.'], ['x3', 'Eastern birds', '90 birds. Also for 6 or 7 players.'], ['x5', 'Regional birds', '150 birds from six parts of the world.'], ['x6', 'Hummingbird Garden', '111 birds, 40 hummingbirds and five tracks.']].map(function (x) { return box(x[0], x[1], x[2]); })), card: card,
     get: function (k) { return !!CFG.box[k]; }, put: function (k, v) { CFG.box[k] = v ? 1 : 0; if (k === 'x2' && v) CFG.box.mats = 0; if (k === 'x3' && !v) CFG.box.pair = 0; },
@@ -7635,7 +7703,7 @@ function drawFeeder(s) {
 function drawShop(s) { setH($('#shop'), shopHTML(s)); }
 function shopHTML(s) {
   var me = G.pl[UI.view];
-  return s.tray.map(function (id, i) { return id ? birdHTML(id, 'data-a="tray" data-i="' + i + '"', bonusAdv(me, id) ? 'star' : '') : '<div class="bird none" data-i="' + i + '"></div>'; }).join('') +
+  return s.tray.map(function (id, i) { return id ? birdHTML(id, 'data-a="tray" data-i="' + i + '"', starOn(me, id) ? 'star' : '') : '<div class="bird none" data-i="' + i + '"></div>'; }).join('') +
     '<button type="button" class="deck" data-a="deck" aria-label="Deck, ' + s.deckN + ' birds">' + artHTML('card-back') + '<span><b>Deck</b> ' + s.deckN + '</span></button>';
 }
 function foodPieces(food) { return PP.PURSE.filter(function (f) { return food[f]; }).map(function (f) { return '<span class="fq" data-f="' + f + '">' + foodIcon(f) + '<b>' + food[f] + '</b></span>'; }).join(''); }
@@ -7664,14 +7732,14 @@ function drawGoals(s) {
     G.goals.map(function (gid, r) {
       var res = s.gres[r], now = r === s.round && s.phase !== 'over', cnt = res ? res.cnt : s.pl.map(function (p) { return p.gc[r]; }), pts = (G.grp ? PP.BIGPTS : PP.GOALPTS)[Math.min(r, 3)];
       var place = function (k) { return G.pl.map(function (p, i) { return i; }).filter(function (i) { return cnt[i] > 0 && cnt.filter(function (x, j) { return x > cnt[i] && (!G.grp || cnt.indexOf(x) === j); }).length === k; }); };
-      return '<div class="gr' + (now ? ' now' : '') + (res ? ' done' : '') + '" data-r="' + r + '" data-gx="goalsd" role="button" tabindex="0"><i>' + (r + 1) + '</i><div class="gtx"><b>' + esc(PP.GOL[gid].n) + '</b><span>' + (PP.GOL[gid].test.t === 'none' ? 'no points, 1 more turn in later rounds' : blue ? 'each 1 point, up to 5' : 'most: ' + pts[0] + ' points, second: ' + pts[1]) + '</span></div>' +
+      return '<div class="gr' + (now ? ' now' : '') + (res ? ' done' : '') + '" data-r="' + r + '" data-gx="goalsd" role="button" tabindex="0"><i>' + (r + 1) + '</i><div class="gtx"><b>' + esc(PP.GOL[gid].n) + '</b><span>' + (PP.GOL[gid].test.t === 'none' ? 'no points, 1 more turn in later rounds' : blue ? 'each 1 point, up to 5' : 'most: ' + pts[0] + ' pts, 2nd: ' + pts[1] + ', tie: shared') + '</span></div>' +
         '<div class="gp">' + (blue ? G.pl.map(function (p, i) { return '<span class="pl"><small>' + esc(whoIs(i)) + '</small><b>' + Math.min(5, cnt[i]) + '</b></span>'; }).join('') : (N > 2 ? [0, 1, 2] : [0, 1]).map(function (k) {
           return '<span class="pl p' + k + '"><small>' + th[k] + '</small><small class="wp">+' + pts[k] + '</small><span class="pt">' + (N > 4 && !res ? crowd(place(k), cnt) : '') + place(k).filter(function () { return N < 5 || res; }).map(function (i) { return res ? cube(i) : '<u class="' + (i === UI.view ? 'me' : '') + '">' + esc(whoIs(i)) + ' ' + cnt[i] + '</u>'; }).join('') + '</span></span>'; }).join('')) + '</div></div>';
     }).join(''));
 }
 // the score pad: the six sources of points, one column for each player
 var SRC6 = [['birds', 'Birds', 'the number on each bird'], ['eggs', 'Eggs', '1 point each'], ['goals', 'Round goals', 'counted after each round'], ['bonus', 'Bonus card', 'counts at the end'], ['cache', 'Stored food', '1 point each'], ['tuck', 'Tucked cards', '1 point each']];
-function srcs() { return SRC6.concat(G && G.box && G.box.x2 ? [['nectar', 'Spent nectar', 'most in a row 5, second 2']] : [], G && G.pair ? [['map', 'Map group', '1 point for each token of the largest group']] : [], G && G.hb ? [['track', 'Hummingbirds', 'where the five tokens stand']] : []); }
+function srcs() { return SRC6.concat(G && G.box && G.box.x2 ? [['nectar', 'Spent nectar', 'most in a row 5, second 2']] : [], G && G.pair ? [['map', 'Map group', '1 point for each token of the largest group']] : [], G && G.hb ? [['track', 'Hummingbirds, from \u221215', 'where the five tokens stand']] : []); }
 function firstToken() { return '<span class="fst" title="Starts this round" aria-label="starts this round">' + cSVG(CK.p('M8 34 Q4 16 20 5 Q36 16 32 34Z', '#ffd34d') + CK.l('M20 14 V28 M15 18 L20 13', 3.6), 0) + '</span>'; }   // the first player's token: it goes to the left after each round
 function drawPad(s) {
   var me = UI.view, o = [me].concat(rivals()), SRC6 = srcs();
@@ -7721,7 +7789,7 @@ function drawHand(s, me) {
   el.style.setProperty('--n', Math.max(ids.length, 1));
   setH(el, hide ? '' : ids.length ? ids.map(function (id) {
     var sel = UI.sel && UI.sel.id === id, can = mine && (!Q || Q.h === 'play2') && (!UI.sel || sel) && canPlay(id);   // something chosen: the other cards rest
-    return birdHTML(id, 'data-a="hand" data-id="' + id + '"', (sel ? 'sel ' : '') + (can ? 'can ' : '') + (tuck || xh.indexOf(id) >= 0 ? 'can ' : '') + (bonusAdv(G.pl[me], id) ? 'star' : ''), missHTML(p, id), missOf(p, id));
+    return birdHTML(id, 'data-a="hand" data-id="' + id + '"', (sel ? 'sel ' : '') + (can ? 'can ' : '') + (tuck || xh.indexOf(id) >= 0 ? 'can ' : '') + (starOn(G.pl[me], id) ? 'star' : ''), missHTML(p, id), missOf(p, id));
   }).join('') : '<span class="empty">No birds in hand. The wetland row draws new ones.</span>');
   el.scrollLeft = at;
 }
@@ -7758,7 +7826,8 @@ var MAPC = { F: '#bfe0b0', G: '#ffe09a', W: '#b9e2f5' };
 function tokenSVG(seat) { var c = CUBEC[seat % CUBEC.length]; return cSVG(CK.c(20, 20, 17, c[0], ' stroke-width="3.4"') + CK.p('M9 24 Q12 12 21 12 L31 17 L23 20 Q22 28 9 24Z', c[1], ' stroke-width="2.2"') + CK.c(21.500, 16.500, 1.5, '#2b2135', ' stroke="none"')); }   // a disc with a small bird on it
 function headSVG(d) { return cSVG('<g transform="' + (d === 'R' ? 'translate(40 0) scale(-1 1)' : '') + '">' + CK.p('M14 36 Q15 28 12 24 L2 20 L12 15 Q15 5 25 6 Q36 8 35 22 Q34 29 36 36Z', '#fff3d6') + CK.c(20, 15, 2.6, '#2b2135', ' stroke="none"') + '</g>'); }
 function markHTML(k) { return k === 'big' || k === 'small' ? '<b class="mw">' + (k === 'big' ? '50+' : '<50') + '</b>' : k === 'L' || k === 'R' ? headSVG(k) : PP.FOODS.indexOf(k) >= 0 ? foodIcon(k) : nestPic(k, 0); }
-var MARKW = { bowl: 'bowl nest', cavity: 'hole nest', ground: 'ground nest', platform: 'platform nest', big: 'wings from 50 cm', small: 'wings under 50 cm', L: 'looks left', R: 'looks right' }, GIFTW = { die: ', gives a food', egg: ', gives an egg', card: ', gives a card' };
+var MARKW = { bowl: 'bowl nest', cavity: 'cavity nest', ground: 'ground nest', platform: 'platform nest', big: 'wings from 50 cm', small: 'wings under 50 cm', L: 'looks left', R: 'looks right' }, GIFTW = { die: ', gives a food', egg: ', gives an egg', card: ', gives a card' };
+var MAPKEY = '<div class="mkey">50+ or &lt;50: wings in cm. Bird head: looks left or right.</div>';
 function mapHTML(s, opts) {
   var bg = '', ln = '', at = function (i) { var y = Math.floor(i / 6); return [(i % 6) * 10 + 5 + (y % 2) * 5, y * 10 + 5]; }, mine = PP.mapGroup({ pair: { m: s.map } }, UI.view);
   PP.PMAP.forEach(function (p, i) { var a = at(i); bg += '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="7.4" fill="' + MAPC[p[0]] + '"/>'; PP.mapNear(i).forEach(function (j) { if (j > i) { var b = at(j); ln += 'M' + a + ' L' + b + ' '; } }); });
@@ -7772,15 +7841,15 @@ function nestLike(k) { return k in { bowl: 1, cavity: 1, ground: 1, platform: 1 
 function markOpts() { return myTurn() && G.q && G.q.h === 'mark' ? G.q.d.opts : null; }
 // the goal board of the pair map: the map, then one line for each round
 function drawPairGoals(s) {
-  setH($('#goals'), '<div class="gh"><b>Round ' + Math.min(s.round + 1, G.rounds) + ' of ' + G.rounds + '</b><span>The map</span></div>' + (isPhone() ? '<div class="mapsm" data-a="mark" data-i="0" role="button" tabindex="0" aria-label="Show the map">' + mapHTML(s) + '</div>' : mapHTML(s, markOpts())) + '<div class="pg">' + G.goals.map(function (gid, r) {
+  setH($('#goals'), '<div class="gh"><b>Round ' + Math.min(s.round + 1, G.rounds) + ' of ' + G.rounds + '</b><span>Only the leader scores</span></div>' + (isPhone() ? '<div class="mapsm" data-a="mark" data-i="0" role="button" tabindex="0" aria-label="Show the map">' + mapHTML(s) + '</div>' : mapHTML(s, markOpts())) + '<div class="pg">' + (isPhone() ? '<div class="mkey">Only the leader scores.</div>' : '') + G.goals.map(function (gid, r) {
     var res = s.gres[r], now = r === s.round && s.phase !== 'over', cnt = res ? res.cnt : s.pl.map(function (p) { return p.gc[r]; }), o = [UI.view, 1 - UI.view];
-    return '<div class="gr' + (now ? ' now' : '') + (res ? ' done' : '') + '" data-r="' + r + '" data-gx="goalsd" role="button" tabindex="0"><i>' + (r + 1) + '</i><div class="gtx"><b>' + esc(PP.GOL[gid].n) + '</b></div><div class="gp">' + (res ? o.map(function (i) { return res.pts[i] ? '<span class="pt">' + cube(i) + '<b>+' + res.pts[i] + '</b></span>' : ''; }).join('') : '<small>' + (r + 2) + ' points</small><u>' + o.map(function (i) { return cnt[i]; }).join(' : ') + '</u>') + '</div></div>'; }).join('') +
-    '<div class="kept">' + [UI.view, 1 - UI.view].map(function (i) { return '<span>' + esc(whoIs(i)) + ': largest group <b>' + (s.pl[i].score.map || 0) + '</b>' + (s.kept[i] ? ', kept ' + new Array(s.kept[i] + 1).join('<i class="tk">' + tokenSVG(i) + '</i>') : '') + '</span>'; }).join('') + '</div></div>');
+    return '<div class="gr' + (now ? ' now' : '') + (res ? ' done' : '') + '" data-r="' + r + '" data-gx="goalsd" role="button" tabindex="0"><i>' + (r + 1) + '</i><div class="gtx"><b>' + esc(PP.GOL[gid].n) + '</b></div><div class="gp">' + (res ? o.map(function (i) { return res.pts[i] ? '<span class="pt">' + cube(i) + '<b>+' + res.pts[i] + '</b></span>' : ''; }).join('') : '<small>+' + (r + 2) + '</small><u>' + o.map(function (i) { return cnt[i]; }).join(':') + '</u>') + '</div></div>'; }).join('') +
+    (isPhone() ? '' : MAPKEY) + '<div class="kept">' + [UI.view, 1 - UI.view].map(function (i) { return '<span>' + esc(whoIs(i)) + ': largest group <b>' + (s.pl[i].score.map || 0) + '</b>' + (s.kept[i] ? ', kept ' + new Array(s.kept[i] + 1).join('<i class="tk">' + tokenSVG(i) + '</i>') : '') + '</span>'; }).join('') + '</div></div>');
 }
 // the phone: the map comes up over my cards while a token is put down, or when I touch the small one
 function mapSheet() {
   var o = markOpts(), el = $('#mapbig'), on = G && G.pair && isPhone() && (o || UI.mapUp) && G.phase === 'play'; el.hidden = !on; if (!on) { UI.mapUp = false; return; }
-  setH(el, '<div class="mt"><b>' + (o ? markLine() : 'The map: ' + pl(PP.mapGroup(G, UI.view).length, 'token') + ' in your largest group') + '</b>' + (o ? mvBtn({ t: 'mark', i: -1 }, 'Keep it', 'sm') : aBtn('mapup', 'Close', 'sm')) + '</div>' + mapHTML(S(), o));
+  setH(el, '<div class="mt"><b>' + (o ? markLine() : 'The map: ' + pl(PP.mapGroup(G, UI.view).length, 'token') + ' in your largest group') + '</b>' + (o ? mvBtn({ t: 'mark', i: -1 }, 'Keep it', 'sm') : aBtn('mapup', 'Close', 'sm')) + '</div>' + mapHTML(S(), o) + MAPKEY);
 }
 function markLine() { return (G.q.d.n > 1 ? 'Two tokens: put one' : 'Put your token') + ' on a lit space.'; }
 
@@ -7840,6 +7909,26 @@ function humSheet() { var el = $('#humbig'), on = !!(G && G.hb && humQ() && humR
 
 </script>
 <script>
+// ===================== solocard.js: the solo rival's action card with the pair map or the garden (engine-solo.js): large over the table while it plays, small in its window. =====================
+// o = {card: the sections, round, map, hum} of the engine's step 'auto'
+function soloCardHTML(o, head) {
+  var W = { P: ['play', 'Plays a bird'], D: ['cards', 'Draws a card'], F: ['food', 'Takes dice'], E: ['eggs', ''] }, m = o.map, u = o.hum, l = [];
+  var rows = o.card.map(function (s, r) {
+    var k = s[0], n = +s[1], t = k === 'E' ? 'Lays ' + n + (n > 1 ? ' eggs' : ' egg') : W[k][1], x = /\+/.test(s) ? 'plus' : /-/.test(s) ? 'minus' : '';
+    return '<li class="' + (r === o.round ? 'now' : '') + '"><i>' + (r + 1) + '</i><span class="sci">' + actIcon(W[k][0]) + '</span><b>' + t + '</b>' + (x ? '<span class="scq ' + x + '">' + cube(1) + '<em>' + (x === 'plus' ? '+1' : '−1') + '</em></span>' : /K/.test(s) ? '<em>wakes your pink birds</em>' : '') + '</li>'; }).join('');
+  if (m) l.push('<b>Map:</b> from the ' + m.corner + (m.hab ? ', ' + (m.type === 'food' ? 'a food' : m.type === 'nest' ? 'a nest' : 'wings or a look') + ' in the ' + HABN['FGW'.indexOf(m.hab)] : ', for its goal') + (m.i < 0 ? '. Nothing fits: no token.' : '. Token down.'));
+  if (u) l.push('<b>Garden:</b> ' + (!u.line ? 'rain, nothing moves.' : u.id ? esc(B[u.id].n) + ' goes from space ' + u.line[0] + ' to ' + u.line[1] + '.' + (u.to == null ? '' : ' The ' + u.g + ' token is at ' + String(PP.TRKPTS[u.to]).replace('-', '−') + '.') : 'space ' + u.line[0] + ' is empty.'));
+  return '<div class="scard"><h3>' + head + '</h3><ol>' + rows + '</ol>' + l.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '</div>';
+}
+function showSoloCard(o) {
+  if (UI.fast) return;
+  var d = document.createElement('div'); d.id = 'flockcard'; d.className = 'pwb'; d.setAttribute('data-volatile', ''); d.innerHTML = soloCardHTML(o, 'The Flock turns this card'); document.body.appendChild(d);
+  var r = $('#rvl').getBoundingClientRect(), ph = isPhone();   // beside the rival's place (phone: under it), so that the line with what it did stays in sight
+  d.style.left = Math.max(6, ph ? (innerWidth - d.offsetWidth) / 2 : r.left - d.offsetWidth - 10) + 'px'; d.style.top = Math.max(6, Math.min(innerHeight - d.offsetHeight - 6, ph ? r.bottom + 8 : r.top)) + 'px';   // .pwb: cleared with the other bubbles
+}
+
+</script>
+<script>
 // ===================== turn.js: my turn by touching the things: what I hold (UI.sel), what it would do (preview), the one line over my hand,
 // what is lit, taps and drags. UI.sel = {k:'row', h} | {k:'card', id, h?, n: payment, eggs: [[h,c]..]} =====================
 function handIx(id) { return G.pl[UI.view].hand.indexOf(id); }
@@ -7891,7 +7980,7 @@ function lineNow() {   // {t: text, b: buttons}
     var n = PP.rowYield(p, x.h, G), brown = p.board[x.h].filter(function (s) { return !s.fill && PP.power(s.id).col === 'brown'; }).length, room = roomFor(p), t;
     t = x.h === 0 ? 'Take ' + n.n + ' food' : x.h === 1 ? (room ? 'Lay ' + pl(Math.min(n.n, room), 'egg') + ' on your birds' : 'No nest has room for an egg: pick another row') : 'Take ' + pl(n.n, 'bird card');
     if (brown) t += brown === 1 ? ', then 1 bird uses its power' : ', then ' + brown + ' birds use their power';
-    return { t: t + '.', b: aBtn('go', 'Use the ' + HABN[x.h], 'pri') + aBtn('cancel', 'Cancel') };
+    var idle = x.h === 1 && !room && !brown; return { t: t + '.', b: aBtn('go', idle ? 'Use it anyway' : 'Use the ' + HABN[x.h], idle ? '' : 'pri') + aBtn('cancel', 'Cancel') };
   }
   if (x && x.k === 'card') {
     var b = B[x.id], inf = playOf(x), rs = rowsFor(x.id);
@@ -7899,16 +7988,16 @@ function lineNow() {   // {t: text, b: buttons}
     if (!rs.length && !ov.length) return { t: whyCant(x.id), b: aBtn('read', 'Read card') + aBtn('cancel', 'Back') };
     if (!inf) return { t: 'Where shall ' + b.n + ' live?', b: rs.map(function (h) { var c = PP.slotCost(p.board[h].length); return aBtn('put', cap1(HABN[h]) + (c ? ' ' + c + eggIcon() : ''), 'pri', 'data-h="' + h + '"'); }).join('') +
       ov.map(function (o) { return aBtn('put', 'On ' + esc(B[p.board[o.h][o.c].id].n.split(' ').pop()), '', 'data-h="' + o.h + '" data-c="' + o.c + '" data-over="1"'); }).join('') + aBtn('cancel', 'Cancel') + aBtn('read', 'Read card') };
-    var pay = inf.pays[x.n % inf.pays.length], sum = function (y) { return PP.PURSE.reduce(function (a, f) { return a + (y[f] || 0); }, y.cards || 0); }, few = sum(inf.pays[0]);
+    var pay = inf.pays[x.n % inf.pays.length], alone = b.pw === 'wPlay' && !G.q && !G.pl[UI.view].hand.some(function (id) { return id !== x.id && rowsFor(id).indexOf(b.x[0] === '*' ? x.h : 'FGW'.indexOf(b.x[0])) >= 0; }), sum = function (y) { return PP.PURSE.reduce(function (a, f) { return a + (y[f] || 0); }, y.cards || 0); }, few = sum(inf.pays[0]);
     var np = inf.pays.length, now = x.n % np, ways = inf.pays.map(function (y, j) { return j; }).filter(function (j) { return j !== now && (x.all || sum(inf.pays[j]) === few || inf.pays[j].cards); }).sort(function (a, c) { return (a - now + np) % np - (c - now + np) % np; });
     if (ways.length > 4) ways = ways.slice(0, 4).sort(function (a, c) { return a - c; }); else ways.sort(function (a, c) { return a - c; });   // more than 4: the next 4, so touching one shows others
     var other = ways.map(function (j) { var y = inf.pays[j]; return aBtn('payset', foodIcons(y), 'sm pay', 'data-k="' + j + '" aria-label="Pay with ' + PP.PURSE.filter(function (f) { return y[f]; }).map(function (f) { return y[f] + ' ' + f; }).concat(y.cards ? [y.cards + ' hand cards'] : []).join(', ') + ' instead"'); }).join('');
     if (!x.all && inf.pays.some(function (y) { return sum(y) > few; })) other += aBtn('paymore', 'Pay with 2 for 1', 'sm');
-    return { t: 'Play ' + b.n + (inf.eggs && other ? '' : ' for ' + pl(b.p, 'point')) + (x.over != null ? '. ' + B[p.board[x.h][x.over].id].n + ' goes under it.' : inf.eggs ? '. Another egg? Touch that bird.' : other ? '. Or pay with:' : '. The lifted food pays.'),
+    return { t: 'Play ' + b.n + (inf.eggs && other ? '' : ' for ' + pl(b.p, 'point')) + (x.over != null ? '. ' + B[p.board[x.h][x.over].id].n + ' goes under it.' : inf.eggs ? '. Another egg? Touch that bird.' : other ? '. Or pay with:' : '. The lifted food pays.') + (alone ? ' No second bird can follow.' : ''),
       b: aBtn('go', 'Play it: ' + (foodIcons(pay) || 'free') + (inf.eggs ? ' + ' + inf.eggs + eggIcon() : ''), 'pri') + aBtn('cancel', 'Cancel') + other + aBtn('read', 'Read card', 'laptop') };
   }
   var sp = PP.validMoves(G, UI.view).filter(function (m) { return m.t === 'spare'; }).map(function (m) { return mvBtn(m, '<i class="tk">' + tokenSVG(UI.view) + '</i>' + (m.w ? 'New birds' : 'New dice'), 'sm'); }).join('');
-  if (!Q) return { t: 'Your turn: touch a row to use it, or a bird to play it.', b: aBtn('plan', 'A plan?') + sp };
+  if (!Q) return { t: 'Your turn: touch a row to use it, or a bird to play it.' + (isPhone() && p.hand.length > 2 ? ' ' + p.hand.length + ' birds: swipe.' : ''), b: aBtn('plan', 'A plan?') + sp };
   var q = qLine(Q, p); q.b += sp + undo; return q;
 }
 function qLine(Q, p) {
@@ -7924,11 +8013,11 @@ function qLine(Q, p) {
     case 'renew': return { t: 'Pay 1 food first for ' + (Q.d.h ? '3 new birds for sale?' : 'a new throw of all 5 dice?'), b: PP.PURSE.filter(function (f) { return p.food[f]; }).map(function (f) { return mvBtn({ t: 'renew', f: f }, foodIcon(f), 'sm pay'); }).join('') + skip };
     case 'bonus': return Q.d.kind === 'card' ? { t: 'Give a card for 1 more food?', b: aBtn('give', gate(Q), 'pri') + mvBtn({ t: 'bonus', yes: false }, 'No, thanks') } : Q.d.kind === 'food' ? { t: Q.d.also ? 'Give a food or a card for 1 more egg?' : 'Pay 1 food for 1 more egg?', b: PP.PURSE.filter(function (f) { return p.food[f]; }).map(function (f) { return mvBtn({ t: 'bonus', yes: true, f: f }, foodIcon(f), 'sm pay'); }).join('') + (Q.d.also ? aBtn('give', 'A card') : '') + mvBtn({ t: 'bonus', yes: false }, 'No, thanks') } :
       { t: 'Give 1 egg' + (Q.d.nec ? ' or 1 nectar' : '') + ' for 1 more card?', b: (PP.eggsOn(p) ? aBtn('give', gate(Q), 'pri') : '') + (Q.d.nec ? mvBtn({ t: 'bonus', yes: true, f: 'nectar' }, foodIcon('nectar'), 'sm pay') : '') + mvBtn({ t: 'bonus', yes: false }, 'No, thanks') };
-    case 'pwTuck': return { t: nm + 'tuck a hand card for 1 point?', b: aBtn('give', gate(Q), 'pri') + skip };
+    case 'pwTuck': return { t: nm + 'tuck a hand card for 1 point' + ({ tuckEgg: ' and 1 egg', tuckDraw: ' and 1 new card', tuckFood: ' and 1 food' }[Q.d.k] || '') + '?', b: aBtn('give', gate(Q), 'pri') + skip };
     case 'toss': return { t: 'Touch a hand card to put it away.', b: '' };
     case 'pwTrade': return { t: nm + (Q.d.k === 'eggFood' ? 'pay an egg for ' + Q.d.n + ' food?' : 'pay an egg for 2 cards?'), b: aBtn('give', gate(Q), 'pri') + skip };
     case 'pwMay': if (Q.d.good) return { t: nm + shortPower((Q.d.t && Q.d.t.as) || Q.d.id).txt.replace(/^when a rival [^,]*, /, ''), b: mvBtn({ t: 'use' }, 'Use it', 'pri') + (pk && pk.col === 'brown' ? mvBtn({ t: 'useall' }, 'Use all', 'sm') : '') + skip };
-      return { t: nm + (Q.d.k === 'payTuck' ? 'pay 1 ' + pk.x[0] + ' to tuck 2 cards, 2 points?' : Q.d.k === 'fewest' ? 'use it? A rival has as few birds there.' : Q.d.k === 'layAll' ? 'everyone lays 1 egg, you lay 2. Use it?' : 'everyone gets one too. Use it?'), b: mvBtn({ t: 'use' }, 'Use it', 'pri') + skip };
+      return { t: nm + (Q.d.k === 'payTuck' ? 'pay 1 ' + pk.x[0] + ' to tuck 2 cards, 2 points?' : Q.d.k === 'fewest' ? 'use it? A rival has as few birds there.' : Q.d.k === 'layAll' ? 'everyone lays 1 egg, you lay 2. Use it?' : (Q.d.k === 'allFood' ? 'everyone gets 1 ' + pk.x[0] + '. Use it?' : Q.d.k === 'allDraw' ? 'everyone draws 1 card. Use it?' : 'others gain too. Use it?')), b: mvBtn({ t: 'use' }, 'Use it', 'pri') + skip };
     case 'pwStore': return { t: nm + 'store the ' + Q.d.f + ' here, or keep it to spend?', b: mvBtn({ t: 'store' }, 'Store it: 1 point', 'pri') + mvBtn({ t: 'keepf' }, 'Keep ' + foodIcon(Q.d.f)) };
     case 'pwGive': return { t: nm + 'swap which food?', b: PP.PURSE.filter(function (f) { return p.food[f]; }).map(function (f) { return mvBtn({ t: 'give', f: f }, foodIcon(f), 'sm pay'); }).join('') + skip };
     case 'pwGain': return { t: nm + 'take which food?', b: Q.d.opts.map(function (f) { return mvBtn({ t: 'gain', f: f }, foodIcon(f) + '<em>' + cap1(f) + '</em>', 'sm pay'); }).join('') };
@@ -7944,7 +8033,8 @@ function qLine(Q, p) {
 // a question of a box power: what can be touched is lit, the rest are buttons
 function xLine(Q) {
   var b = B[Q.d.id], own = Q.d.t && Q.d.t.seat !== UI.view, on = {};
-  return { t: (b ? b.n + ': ' : '') + Q.d.txt, b: lineDice(function (d) { return Q.d.opts.some(function (o) { return o.d === d; }); }) + Q.d.opts.map(function (o, i) {
+  var w = b && /^(tuckSmall|trayHunt)$/.test(b.pw) && /^tuck which/.test(Q.d.txt) ? ' Wings under ' + b.x[0] + ' cm.' : '';
+  return { t: (b ? b.n + ': ' : '') + Q.d.txt + w, b: lineDice(function (d) { return Q.d.opts.some(function (o) { return o.d === d; }); }) + Q.d.opts.map(function (o, i) {
     var lab = o.no ? o.w : o.w ? o.w : o.f ? foodIcon(o.f) + '<em>' + cap1(o.f) + '</em>' : o.s != null ? (o.s === UI.view ? 'Me' : esc(G.pl[o.s].name)) : o.r != null ? cap1(HABN[o.r]) : '';
     if (!lab || on[lab]) return ''; on[lab] = 1; return mvBtn({ t: 'x', n: i }, lab, o.no ? '' : o.f ? 'sm pay' : 'pri'); }).join('') };
 }
@@ -7967,6 +8057,7 @@ function drawLine() {
 }
 
 // ---------------- what I may touch now is lit; the rest stays as it is
+function idleRow(h) { var p = G.pl[UI.view]; return h === 1 && !roomFor(p) && !p.board[1].some(function (s) { return !s.fill && PP.power(s.id).col === 'brown'; }); }   // the grassland with nothing to give
 function lightUp(s) {
   $$('#tb [data-legal]').forEach(function (e) { e.removeAttribute('data-legal'); }); $$('#tb .using').forEach(function (e) { e.classList.remove('using'); });
   if (!myTurn()) return;
@@ -7976,7 +8067,7 @@ function lightUp(s) {
   if (UI.gsDie != null) return;
   if (x && x.k === 'row' && !Q) { $('#mat .mr[data-h="' + x.h + '"]').classList.add('using'); return; }   // the answer stands in the line; the row can still be touched again
   if (x && x.k === 'card') { overFor(x.id).forEach(function (o) { may('#mat .pc[data-h="' + o.h + '"][data-c="' + o.c + '"]'); }); rowsFor(x.id).forEach(function (h) { var c = G.pl[UI.view].board[h].length; may('#mat .cell[data-h="' + h + '"][data-c="' + c + '"]>*'); }); return; }
-  if (!Q) { PP.validMoves(G, UI.view).forEach(function (m) { if (m.t === 'act') add('#mat .mhd[data-h="' + ACTS.indexOf(m.a) + '"]'); }); add('#hand .bird.can'); return; }
+  if (!Q) { PP.validMoves(G, UI.view).forEach(function (m) { if (m.t === 'act' && !idleRow(ACTS.indexOf(m.a))) add('#mat .mhd[data-h="' + ACTS.indexOf(m.a) + '"]'); }); add('#hand .bird.can'); return; }
   add('#pick:not(:has(.deck))>.bird,#pick>.bon'); if (gate(Q)) return;
   if (Q.h === 'hum' || Q.h === 'step') { lightHum(add); return; }
   if (Q.h === 'mark') { Q.d.opts.forEach(function (i) { add((isPhone() ? '#mapbig' : '#goals') + ' .ms[data-i="' + i + '"]'); }); return; }
@@ -7998,7 +8089,8 @@ function lightUp(s) {
 // ---------------- a plan for this turn, only when I ask: the computer's own choice, in words
 function planNow() {
   if (!myTurn()) return; var m = null, why = '';
-  try { m = PPAI.hint(G, UI.view); why = PPAI.why(G, UI.view, m); } catch (e) { }
+  var first = UI.mode === 'first' && !G.q && PP.validMoves(G, UI.view).filter(function (y) { return y.t === 'play' && y.over == null; }).sort(function (a, c) { return B[G.pl[UI.view].hand[c.i]].p - B[G.pl[UI.view].hand[a.i]].p; })[0];   // the lesson starts with playing a bird
+  try { m = first || PPAI.hint(G, UI.view); why = first ? 'It scores ' + pl(B[G.pl[UI.view].hand[m.i]].p, 'point') + ' and stays on your mat.' : PPAI.why(G, UI.view, m); } catch (e) { }
   if (!m) return;
   var t = m.t === 'act' ? 'Use the ' + HABN[ACTS.indexOf(m.a)] : m.t === 'play' ? 'Play ' + B[G.pl[UI.view].hand[m.i]].n + ' in the ' + HABN[m.h] : 'One way';
   var at = m.t === 'act' ? '#mat .mhd[data-h="' + ACTS.indexOf(m.a) + '"]' : m.t === 'play' ? '#hand .bird[data-id="' + G.pl[UI.view].hand[m.i] + '"]' : m.t === 'die' ? '#fdr' : m.t === 'tray' ? '#shop .bird[data-i="' + m.i + '"]' : m.t === 'egg' ? '#mat .pc[data-h="' + m.h + '"][data-c="' + m.c + '"]' : '#line';
@@ -8201,7 +8293,7 @@ function flyAll(list, ms) {
     if (m.to.k === 'hand' && !m.to.id && m.to.seat === UI.view) bx = Math.min(innerWidth - w / 2, x.b.x + x.b.w + w / 2);   // it comes to lie after the last card
     d.className = 'fly' + (m.card ? ' card1' : ''); d.innerHTML = m.html; d.setAttribute('data-volatile', ''); d.setAttribute('aria-hidden', 'true');
     d.style.cssText = 'left:' + (ax - w / 2) + 'px;top:' + (ay - h / 2) + 'px;width:' + w + 'px;height:' + h + 'px'; document.body.appendChild(d); els.push(d);
-    if (m.hide !== false && x.a.el && /^(die|tray|hand)$/.test(m.from.k)) x.a.el.classList.add('gone');
+    if (m.hide !== false && x.a.el && !x.a.el.closest('#tabs') && /^(die|tray|hand)$/.test(m.from.k)) x.a.el.classList.add('gone');
     var dx = bx - ax, dy = by - ay, lift = Math.min(70, 20 + Math.hypot(dx, dy) * .12);
     d.animate([{ transform: 'translate(0,0) scale(' + (m.start || 1) + ')' }, { transform: 'translate(' + dx * .5 + 'px,' + (dy * .5 - lift) + 'px) scale(' + (1 + k) * .54 + ')', offset: .5 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')' }], { duration: Math.max(60, T - 40 * Math.min(i, 5)), delay: Math.min(60, T / 10) * Math.min(i, 5), easing: 'cubic-bezier(.35,.1,.25,1)', fill: 'both' });
   });
@@ -8237,7 +8329,7 @@ function movesOf(A, Z, e) {
 function placeOf(n) { for (var i = 0, k = -1; i < 5; i++) if (UI.dice[i] && ++k === n) return i; return 0; }
 // ---------------- the cube
 function cubeFrom(seat) { var c = UI.cube; return c && c.seat === seat && c.c >= 0 ? { k: 'cell', seat: seat, h: c.h, c: Math.min(c.c, seat === UI.view ? 5 : 4) } : { k: 'heap', seat: seat }; }
-function cubeFly(seat, to, ms) { $$('.qstand').forEach(function (x) { if (UI.cube && UI.cube.seat === seat) x.classList.add('gone'); }); return flyAll([{ from: cubeFrom(seat), to: to, html: cube(seat), w: isPhone() ? 26 : 44 }], ms || 480); }
+function cubeFly(seat, to, ms) { if (window.PP3 && PP3.hop && PP3.hop(seat, to, ms || 480)) return wait(aMs(ms || 480)); $$('.qstand').forEach(function (x) { if (UI.cube && UI.cube.seat === seat) x.classList.add('gone'); }); return flyAll([{ from: cubeFrom(seat), to: to, html: cube(seat), w: isPhone() ? 26 : 44 }], ms || 480); }
 function cubeTo(seat, h, c) {   // it steps left over the birds
   if (UI.cube && UI.cube.seat === seat && UI.cube.h === h && UI.cube.c === c) return Promise.resolve();
   return cubeFly(seat, { k: 'cell', seat: seat, h: h, c: c }, 420).then(function () { UI.cube = { seat: seat, h: h, c: c }; render(); });
@@ -8278,13 +8370,13 @@ function step(e, A) {
     case 'pw': {
       return (e.seat === UI.actor && !e.pink && !e.white && UI.cube ? cubeTo(e.seat, e.moved ? UI.cube.h : e.h, e.moved ? UI.cube.c : e.c) : Promise.resolve()).then(function () {
         var el = slotEl(e.seat, e.h, e.c), t = powerSay(e); sfx(e.pink ? 'pink' : 'chirp'); if (el) el.classList.add('firing');
-        bubble(el, '<b>' + esc(B[e.id].n) + '</b> ' + t, me ? 'me' : ''); say(e.seat, B[e.id].n + (e.pink ? ' reacts: ' : ': ') + (e.txt || '').replace('cached', 'stored') + '.');
+        bubble(el, '<b>' + esc(B[e.id].n) + '</b> ' + t, me ? 'me' : ''); say(e.seat, B[e.id].n + (e.pink ? ' reacts: ' : ': ') + (e.txt || '').replace('cached', 'stored').replace(/!$/, '') + (/!$/.test(e.txt || '') ? '!' : '.'));
         return rest(350).then(function () { return fly(); }).then(function () { var f = slotEl(e.seat, e.h, e.c); if (f) { f.classList.add('firing'); stepFace(e, f); } return rest(me ? 800 : 1000); });
       });
     }
     case 'play': {
       sfx('play'); var pts = pl(B[e.id].p, 'point'); UI.cube = null;
-      say(e.seat, n + (me ? ' play ' : ' plays ') + B[e.id].n + ': ' + pts + '.');
+      var paid = e.paid ? ', ' + pl(e.paid, 'egg') + ' paid' : ''; say(e.seat, n + (me ? ' play ' : ' plays ') + B[e.id].n + ': ' + pts + paid + '.');
       var held = !me && !isPhone() ? holdUp(e.id) : null;
       return Promise.resolve(held).then(function () { return flyAll(movesOf(A, Z, e).concat(A.pl[e.seat].spent[3] !== Z.pl[e.seat].spent[3] ? [{ from: { k: 'heap', seat: e.seat }, to: { k: 'phead', seat: e.seat }, html: cube(e.seat), w: isPhone() ? 26 : 44 }] : []), 700); })
         .then(function () { show(Z); var f = slotEl(e.seat, e.h, e.c); if (f) { f.classList.add('landed'); stepFace(e, f); } bubble(f, '+' + pts, 'pts'); bump(me ? '#mine .me0 em' : '#rvl .rp.on em'); return rest(me ? 800 : 1100); });
@@ -8311,7 +8403,8 @@ function step(e, A) {
     case 'left': say(e.seat, B[e.id].n + ' moves away.'); return flyAll(e.to >= 0 ? [{ from: { k: 'cell', seat: e.seat, h: e.h, c: e.c }, to: { k: 'cell', seat: e.to, h: e.th, c: Math.max(0, Z.pl[e.to].board[e.th].length - 1) }, html: birdHTML(e.id, ''), card: 1, w: 120, h: 150 }] : [], 760).then(function () { show(Z); return rest(700); });
     case 'goal': return goalStep(e, A);
     case 'round': return roundStep(e, A);
-    case 'auto': say(e.seat, cap1(e.txt) + '.'); show(Z); return rest(1700);
+    case 'auto': say(e.seat, cap1(e.txt) + '.'); show(Z); if (!e.solo) return rest(1700);
+      showSoloCard(e.solo); return rest(2600).then(function () { $$('#flockcard').forEach(dropEl); });
   }
   show(Z); return null;
 }
@@ -8324,7 +8417,7 @@ function holdUp(id) {   // the rival holds the bird up over the rival's own mat,
 function goalStep(e, A) {
   var res = e.res, cnt = res.cnt.map(function (v, i) { return whoIs(i) + ' ' + v; }).join(', '); UI.need = 'goals'; UI.counting = true; sfx('goal'); render();
   var row = $('#goals .gr[data-r="' + e.r + '"]'); if (row) row.classList.add('count');
-  var none = PP.GOL[res.gid].test.t === 'none'; UI.capB = ''; UI.cap = 'Round ' + (e.r + 1) + ' is over. ' + (none ? 'No goal: the cubes come home.' : PP.GOL[res.gid].n + ': ' + cnt + '.'); if (G.pair && isPhone()) UI.mapUp = false; drawLine();
+  var none = PP.GOL[res.gid].test.t === 'none'; UI.capB = ''; UI.cap = 'Round ' + (e.r + 1) + ' is over. ' + (none ? 'No goal: the cubes come home.' : PP.GOL[res.gid].n + ': ' + cnt + '.' + (!G.pair && res.pts.some(function (v, i) { return v > 0 && res.cnt.filter(function (c) { return c === res.cnt[i]; }).length > 1; }) ? ' Tie: points shared.' : '')); if (G.pair && isPhone()) UI.mapUp = false; drawLine();
   return wait(aMs(2200)).then(function () {
     return flyAll(res.pts.map(function (v, i) { return i; }).filter(function (i) { return res.pts[i] > 0 && G.goalSide !== 'blue'; }).map(function (i) { return { from: { k: 'phead', seat: i }, to: { k: 'place', r: e.r }, html: cube(i), w: 40 }; }), 700);
   }).then(function () {
@@ -8483,7 +8576,7 @@ function tell(id, el, text) {
   if (!tip(el, text, id)) return false; T[id] = 1; UI.tipsT = (UI.tipsT || 0) + 1; save(); return true;
 }
 // ---------------- the first game begins: the aim, and the six sources of points on the things they come from
-var FIRST = { seed: 41 };   // three birds for three places, two of them playable at once; the first goal is birds in the forest
+var FIRST = { seed: 41 };   // three birds for three places, two of them playable at once
 function tutStart() {
   try { if (window.GXC) GXC.close(); } catch (e) { }
   try { localStorage.setItem('pp-played', '1'); } catch (e) { }
@@ -8497,11 +8590,11 @@ function aimShow() {
 function aimTags() {
   $$('.aimtag').forEach(dropEl); if (UI.cap == null || !$('[data-a="aimgo"]')) return;
   var ph = isPhone(), at = [['Birds: the yellow number', $('#hand .bird .vpb'), 1], ['Eggs in nests: 1 each', ph ? cellEl(1, 2) : $('#ebox'), 2], ['Stored food: 1 each', cellEl(0, 2), 5], ['Tucked cards: 1 each', cellEl(2, 2), 6]];
-  if (!ph) at.push(['Round goals', $('#goals .gr'), 3], ['Your bonus card', $('#mine .bon'), 4]);
+  at.push(['Round goals', ph ? $('#tabs [data-t="goals"]') : $('#goals .gr'), 3], ['Your bonus card', $(ph ? '#pad .bon' : '#mine .bon'), 4]);
   at.forEach(function (x) {
     if (!seen(x[1])) return; var d = document.createElement('div'); d.className = 'aimtag'; d.innerHTML = '<i>' + x[2] + '</i>' + esc(x[0]); document.body.appendChild(d);
     var r = x[1].getBoundingClientRect(), w = d.offsetWidth, h = d.offsetHeight, small = r.width < 60;
-    d.style.left = Math.max(6, Math.min(innerWidth - w - 6, small ? r.left - 6 : r.left + r.width / 2 - w / 2)) + 'px'; d.style.top = (small ? r.top - 4 : r.top + r.height / 2 - h / 2) + 'px';
+    d.style.left = Math.max(6, Math.min(innerWidth - w - 6, small ? r.left - 6 : r.left + r.width / 2 - w / 2)) + 'px'; d.style.top = (ph && x[2] === 3 ? r.top + r.height / 2 - h / 2 : ph && x[2] === 4 ? r.bottom - 6 : x[2] === 3 || x[2] === 4 || !ph && x[2] === 2 ? r.top - h - 2 : small ? r.top - 4 : r.top + r.height / 2 - h / 2) + 'px';   // the goals and the bonus card stay readable under their tags
   });
 }
 document.addEventListener('click', function (e) {
@@ -8524,8 +8617,9 @@ var BOXTIPS = [
   ['trk', function () { return G.hb && G.pl[UI.view].trk.pos.some(Boolean); }, '#mytrk .trk', 'A returned bird lifts its token. Lifted high, it scores up to 10.'],
   ['over', function () { return G.pl[UI.view].hand.some(function (id) { return overFor(id).length; }); }, '#hand .bird.can', 'Some birds may be laid on top of one of yours.']];
 function boxTip() {
-  if (!G || !G.box || UI.fast || !myTurn() || G.q || panelUp() || $('.tip')) return; var K = 'pp-boxtips', T = {}; try { T = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) { }
-  BOXTIPS.some(function (x) { if (T[x[0]] || !x[1]() || !tip($(x[2]), x[3], x[0])) return false; T[x[0]] = 1; try { localStorage.setItem(K, JSON.stringify(T)); } catch (e) { } return true; });
+  var hum = !!(G && G.q && (G.q.h === 'hum' || G.q.h === 'step'));   // the hummingbirds can be asked on turn 1: their note comes with the question
+  if (!G || !G.box || UI.fast || !myTurn() || G.q && !hum || panelUp() || $('.tip')) return; var K = 'pp-boxtips', T = {}; try { T = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) { }
+  BOXTIPS.some(function (x) { if (T[x[0]] || hum && x[0] !== 'garden' || !x[1]() || !tip($(x[2]), x[3], x[0])) return false; T[x[0]] = 1; try { localStorage.setItem(K, JSON.stringify(T)); } catch (e) { } return true; });
 }
 function coachTurn() {   // my turn begins
   boxTip(); if (!coachOn()) return; UI.tipsT = 0; clearTimeout(UI.idleT);
@@ -8541,6 +8635,7 @@ function coachTurn() {   // my turn begins
   UI.idleT = setTimeout(function () { if (coachOn() && myTurn() && !UI.sel && !G.q && !panelUp()) tell('plan', $('[data-a="plan"]'), 'Not sure? Ask for one good plan.'); }, 9000);
 }
 function coachLook() {   // something is chosen or asked
+  if (G && G.q && (G.q.h === 'hum' || G.q.h === 'step')) boxTip();
   if (!coachOn() || !myTurn() || panelUp()) return; var x = UI.sel, Q = G.q, p = G.pl[UI.view];
   if (x && x.k === 'row' && !Q) tell('space', $('#mat .mr[data-h="' + x.h + '"] .sp.first'), 'The first free space says what you get. Nothing is done yet.');
   else if (x && x.k === 'card' && playOf(x)) tell('pay', $('#foods'), 'The lifted food pays for the bird.');
@@ -8604,7 +8699,7 @@ function showConfig() {
       (CFG.box.x6 ? [['calm', 'Without the hummingbirds', 'Only the birds of Hummingbird Garden.'], ['short', 'A shorter game', '1 turn less in every round.']].map(function (x) { return '<button type="button" class="btn boxb' + (CFG.box[x[0]] ? ' on' : '') + '" data-box="' + x[0] + '" aria-pressed="' + !!CFG.box[x[0]] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></button>'; }).join('') : '') + '</div></div>';
     h += '<div class="tmenu"><button type="button" class="btn big primary" data-go="1">Start the year</button><button type="button" class="btn" data-back="1">Back</button></div>';
     el.innerHTML = h;
-    $$('[data-all]', el).forEach(function (b) { b.onclick = function () { CFG.box = +b.dataset.all ? Object.assign({}, DEFBOX) : {}; draw(); }; });
+    $$('[data-all]', el).forEach(function (b) { b.onclick = function () { CFG.box = +b.dataset.all ? Object.assign({ pair: 1 }, DEFBOX) : {}; draw(); }; });
     $$('[data-n]', el).forEach(function (b) { b.onclick = function () { CFG.n = +b.dataset.n; draw(); }; });
     $$('[data-k]', el).forEach(function (b) { b.onclick = function () { var x = b.dataset.k.split(':'); CFG.kinds[+x[0]] = x[1]; draw(); }; });
     $$('[data-l]', el).forEach(function (b) { b.onclick = function () { CFG.lvl = b.dataset.l; draw(); }; });
@@ -8636,11 +8731,11 @@ function showKeep(s) {
   var K = UI.keep;
   function draw() {
     var n = K.birds.length + K.food.length, ph = isPhone();   // phone: one screen without scrolling; the other bonus card comes with a button beside the line
-    var h = '<h2>' + (humans().length > 1 ? esc(p.name) + ': your' : 'Your') + ' starting hand</h2>' + (UI.camp && UI.camp.goal ? '<p class="goalline"><b>Chapter goal:</b> ' + esc(UI.camp.goal.text) + '</p>' : '') + (UI.camp && UI.camp.goal ? '' : '<p class="goalline"><b>Goal:</b> most points after ' + G.rounds + ' rounds. Birds, eggs, round goals and your bonus card score.' + (G.hb ? ' Your five hummingbird tokens start at \u22123 each, so you begin at \u221215.' : '') + '</p>') +
+    var h = '<h2>' + (humans().length > 1 ? esc(p.name) + ': your' : 'Your') + ' starting hand</h2>' + (UI.camp && UI.camp.goal ? '<p class="goalline"><b>Chapter goal:</b> ' + esc(UI.camp.goal.text) + '</p>' : '') + (UI.camp && UI.camp.goal ? '' : '<p class="goalline"><b>Goal:</b> most points' + (ph && G.hb ? '. Hummingbirds start you at \u221215.' : ' after ' + G.rounds + ' rounds.') + (ph ? '' : ' Birds, eggs, round goals and your bonus card score.' + (G.hb ? ' Your five hummingbird tokens start at \u22123 each, so you begin at \u221215.' : '')) + '</p>') +
       '<div class="kp"><div class="kb">' + off.birds.map(function (id, i) { return bigCardHTML(id, 'data-kb="' + i + '" role="button" tabindex="0"').replace('class="bc ', 'class="bc ' + (K.birds.indexOf(i) >= 0 ? 'on ' : 'off ')); }).join('') +
       '<div class="kf">' + PP.FOODS.map(function (f) { return '<button type="button" class="fbtn ' + (K.food.indexOf(f) >= 0 ? 'on' : 'off') + '" data-kf="' + f + '" aria-label="keep ' + f + '">' + foodIcon(f) + '</button>'; }).join('') + '</div></div>' +
-      '<div class="kpl"><p class="ask">' + (n === 5 ? 'Keep these 5 things, or touch birds and food to change them.' : 'Touch birds and food until you keep 5 things. Now: ' + n + '.') + '</p><div><button type="button" class="btn big primary" id="keepgo"' + (n === 5 ? '' : ' disabled') + '>Keep these</button>' + (ph ? '<button type="button" class="btn" data-bt="1">Other bonus card</button>' : '') + '</div></div>' +
-      '<div class="kc"><p>Your secret bonus card, scored at the end. Keep one:</p>' + off.bonus.map(function (id, i) { var bc = PP.BON[id], e = ph ? 'div' : 'button'; return '<' + e + ' class="bonc' + (K.bonus === i ? ' on' : '') + '" data-bb="' + i + '"><b>' + esc(bc.n) + '</b>' + esc(bc.txt) + '<br>' + bonusTiers(bc) + '</' + e + '>'; }).join('') + '</div></div>';
+      '<div class="kpl"><p class="ask">' + (ph ? 'Touch birds and food to keep 5. Now: ' + n + '.' : n === 5 ? 'Keep these 5 things, or touch birds and food to change them.' : 'Touch birds and food until you keep 5 things. Now: ' + n + '.') + '</p><div><button type="button" class="btn big primary" id="keepgo"' + (n === 5 ? '' : ' disabled') + '>Keep these</button>' + (ph ? '<button type="button" class="btn" data-bt="1">Other bonus card</button>' : '') + '</div></div>' +
+      '<div class="kc"><p>' + (ph ? 'Secret bonus card, keep one:' : 'Your secret bonus card, scored at the end. Keep one:') + '</p>' + off.bonus.map(function (id, i) { var bc = PP.BON[id], e = ph ? 'div' : 'button'; return '<' + e + ' class="bonc' + (K.bonus === i ? ' on' : '') + '" data-bb="' + i + '"><b>' + esc(bc.n) + '</b>' + esc(bc.txt) + '<br>' + bonusTiers(bc) + '</' + e + '>'; }).join('') + '</div></div>';
     el.innerHTML = h; el.hidden = false;
     $$('[data-kb]', el).forEach(function (b) { b.onclick = function () { var i = +b.dataset.kb, k = K.birds.indexOf(i); if (k >= 0) K.birds.splice(k, 1); else { K.birds.push(i); if (K.birds.length + K.food.length > 5 && K.food.length) K.food.pop(); } draw(); }; });
     $$('[data-kf]', el).forEach(function (b) { b.onclick = function () { var f = b.dataset.kf, k = K.food.indexOf(f); if (k >= 0) K.food.splice(k, 1); else { K.food.push(f); if (K.birds.length + K.food.length > 5 && K.birds.length) K.birds.pop(); } draw(); }; });
@@ -8704,7 +8799,7 @@ function goalsBody() {
 function logBody() { var d = document.createElement('div'); d.className = 'dr'; d.innerHTML = G ? G.log.slice(-60).reverse().map(function (l) { return '<div class="logl">' + esc(l.replace(/^You (\w+?)(es|s)\b/, function (_, v, e) { return 'You ' + (v === 'ha' ? 'have' : /(ss|sh|ch)$/.test(v) || e === 's' ? v : v + 'e'); })) + '</div>'; }).join('') : '<p>No game yet.</p>'; return d; }
 function oppBody(s) {
   var d = document.createElement('div'), p = G.pl[s], sc = PP.scoreOf(G, s); d.className = 'dr';
-  if (p.auto) { d.innerHTML = '<p>The Rival Flock has ' + p.auto.birds.length + ' face-up birds, ' + p.auto.down.length + ' hidden birds and ' + p.auto.eggs + ' eggs. Goal cubes this round: ' + p.auto.marks + '.' + (p.auto.only != null ? ' It looks for birds worth ' + PP.autoOnly[p.auto.only].lo + ' to ' + PP.autoOnly[p.auto.only].hi + ' points.' : '') + (p.auto.bonus ? ' Its bonus card: ' + esc(PP.BON[p.auto.bonus].n) + ' (it picks tray birds by it).' : '') + '</p><p>Score so far: <b>' + sc.total + '</b></p>'; return d; }
+  if (p.auto) { d.innerHTML = '<p>The Rival Flock has ' + p.auto.birds.length + ' face-up birds, ' + p.auto.down.length + ' hidden birds and ' + p.auto.eggs + ' eggs. Goal cubes this round: ' + p.auto.marks + '.' + (p.auto.only != null && PP.autoOnly[p.auto.only].hb ? ' It looks for birds that work with hummingbirds.' : p.auto.only != null ? ' It looks for birds worth ' + PP.autoOnly[p.auto.only].lo + ' to ' + PP.autoOnly[p.auto.only].hi + ' points.' : '') + (p.auto.bonus ? ' Its bonus card: ' + esc(PP.BON[p.auto.bonus].n) + ' (it picks tray birds by it).' : '') + '</p><p>Score so far: <b>' + sc.total + '</b></p>' + (p.auto.show ? soloCardHTML(p.auto.show, 'Its last card') : ''); return d; }
   d.innerHTML = '<p><b>' + sc.total + ' points</b> so far. ' + p.hand.length + ' cards in hand, ' + pl(p.cubes, 'turn') + ' left.</p><p class="opf">' + (foodPieces(p.food) || 'No food') + '</p>' +
     [0, 1, 2].map(function (h) { return '<div class="or" data-h="' + h + '"><b>' + cap1(HABN[h]) + '</b><div>' + (p.board[h].map(function (st, c) { return lodger(st, 'data-a="oppb" data-s="' + s + '" data-h="' + h + '" data-c="' + c + '"'); }).join('') || '<small>no birds yet</small>') + '</div></div>'; }).join('');
   return d;
@@ -9094,6 +9189,8 @@ const PAGES=[
   ['row',()=>groupIcon('mango'),'Return one','Its group goes 1 step up on your board. Lay it on another hummingbird and you may move that one’s group instead.'],
   ['row',rbCube,'The five tokens','Each starts at −3 and can climb to 10 points. A marked step gives one more hummingbird action. A full group passes its step to any other.'],
   ['line','When a turn ends the garden is filled up. When a round ends all five are new.'],
+  ['line','Solo: after each Flock turn one of its ten garden cards moves a hummingbird, and that group’s token goes up. Or it rains and nothing moves.'],
+  ['line','Solo: the goals of this box come only in rounds 1 and 3. What the Flock counts in rounds 2 and 4 is not known.'],
   ['line','Hummingbirds count as birds for goals and bonus cards that look at beaks. A place without one never counts as the next free space.'],
   ['line','You can play with the birds alone, or one turn shorter each round. With 6 or 7 players the hummingbirds stay in the box.']]},
  {id:'pair',on:on('pair'),title:'The pair map (2 players)',blocks:[
@@ -9102,7 +9199,8 @@ const PAGES=[
   ['row',rbCube,'Gifts','9 spaces give a food, an egg or a card.'],
   ['line','No space, or none you like? Keep the token. Later it buys new dice or new birds, once.'],
   ['line','Goals count tokens: only the leader scores, 2, 3, 4 and 5 points. The other one starts the next round.'],
-  ['line','At the end: 1 point for each token in your largest group.']]},
+  ['line','At the end: 1 point for each token in your largest group.'],
+  ['line','Solo: the Flock puts a token down after a bird or a draw. The marks of the other rounds on its card say in which corner it starts to look and, after a draw, for what. Nothing fits: no token.']]},
  {id:'big',on:on('big'),title:'The big table (6 or 7 players)',blocks:[
   ['line','Two groups, each with its own birds for sale, deck and feeder. You see the ones of your group.'],
   ['line','Two players are at work at a time, one of each side. A power that gives something to the other one works when that turn is over.'],
@@ -9115,6 +9213,16 @@ const PAGES=[
   ['line','Food, egg and cube icons: game-icons.net by Lorc and Delapouite, CC BY 3.0.']]}];
 GXR.init({key:'perch-and-plume',title:'How to play',pages:PAGES,drawer:'rulesd',
   colors:{paper:'#fffdf6',ink:'#2b2135',soft:'#5b4f66',line:'#e6dcc4',head:'#2b2135',headInk:'#fffdf6',go:'#ffcf3f',goInk:'#2b2135'}});
+})();
+
+</script>
+<script>
+/* ?look=3d: my reserve as three terraces of one landscape, the feeder as a little tower (trial, off by default). This piece is all that every player loads:
+   it fetches models/look3d.js (three + sprite3d.js + reserve3d.js, joined by build.py) only when the address asks for it. No WebGL or no file: today's table stays. */
+(function () { 'use strict';
+  if (new URLSearchParams(location.search).get('look') !== '3d') return;
+  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
+  var s = document.createElement('script'); s.src = 'models/look3d.js?v=a01c472a'; s.async = true; document.head.appendChild(s);
 })();
 
 </script>
