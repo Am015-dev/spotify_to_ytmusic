@@ -1,6 +1,24 @@
 [
  {
   "date": "2026-12-27",
+  "game": "via-tessera",
+  "title": "Clearer turns",
+  "items": [
+   "The rival in the solo game now uses the printed die and cards",
+   "Its levels are Standard, Veteran and Expert; our own levels are out",
+   "Partners get the printed team cards",
+   "A salt token now takes the place of the printed goods: grain, tools, wine and brick",
+   "The other side of the card display for partners is in, with a switch of its own",
+   "On a big screen the market cards no longer cover each other",
+   "Produce tells you exactly which goods you will get.",
+   "After the last lesson you go straight to a real game.",
+   "The rival's cards say whose cities pay, and your last turn is announced.",
+   "Equal cards lie in one pile, and the score table shows how each point is counted."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "ochre-horizon",
   "title": "The planet in 3D",
   "items": [
@@ -196,22 +214,6 @@
    "All ten circuits are now real landscapes: mountains, harbour, desert, dunes, vineyards and more.",
    "Tunnels, a bridge, rain, and a finish with a cheering crowd.",
    "Weak devices keep the drawn table."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "via-tessera",
-  "title": "Promises that hold",
-  "items": [
-   "The rival in the solo game now uses the printed die and cards",
-   "Its levels are Standard, Veteran and Expert; our own levels are out",
-   "Partners get the printed team cards",
-   "A salt token now takes the place of the printed goods: grain, tools, wine and brick",
-   "The other side of the card display for partners is in, with a switch of its own",
-   "On a big screen the market cards no longer cover each other",
-   "Produce tells you exactly which goods you will get.",
-   "After the last lesson you go straight to a real game."
   ],
   "check": ""
  },
