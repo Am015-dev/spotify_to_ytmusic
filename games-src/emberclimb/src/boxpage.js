@@ -78,7 +78,7 @@
       return { n: d.name + (second ? ', second life' : ''), ty: (t === 'f' ? 'Foe' : d.boss ? 'Boss' : d.elite ? 'Elite' : 'Foe') + ', ' + (d.act > 3 ? 'last act' : 'act ' + d.act) + (v ? ', from ascension ' + v : ''), pic: pic('enemy-' + k), x: hpOf(def) + '. Moves: ' + moves(k, def) + '.', y: abil({ id: k, i: 0, st: {} }).map(function (a) { return ['Also', a]; }) };
     }
     var B = [
-      { b: 'base', n: 'The base game', d: 'The four heroes, their cards, the foes of the three acts, relics, potions and events.', book: 799, groups: base,
+      { b: 'base', n: 'The base game', d: 'The four heroes, their cards, the foes of the three acts, relics, potions and events.', book: 800, groups: base,
         p: 'Also in the printed box: two act boards with four maps, 15 map tokens and the burning elite token, four hero boards and figures, the merchant board, the foe health board, the die, the boot marker and the ascension card. All are in the game. Block, Strength, Weak, Vulnerable, Poison, Shiv, Miracle, gold and key tokens are there; how the 113 printed tokens split over these kinds is not public. The 50 plastic cubes and the 489 sleeves and dividers are not built: the screen keeps count and order itself.' },
       { b: 'x1', n: 'Crowdfunding extras: the claw pack', d: '8 claw cards for the Automaton.', k: ['x1'], book: 18, groups: function () { return [{ k: 'cl', l: 'Claw cards', note: 'What they do is the printed rule (from a photo); name and words are ours.', ids: copies(cards(function (c) { return c.box === 'x1'; })) }]; },
         p: 'Not in the game yet: the special die (what it does could not be found). Also left out: the 10 printed blank cards, spares a screen does not need.' },
