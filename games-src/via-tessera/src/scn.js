@@ -33,7 +33,7 @@
     mut: [{ name: 'cannot buy', js: 'VT.canBuyCard = function(){ return false; }' }] });
   GXS.add({ id: 'vt-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 9, when: function () { return booted() && typeof BXP !== 'undefined'; },
     setup: function () { showTitle(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
-    checks: [{ kind: 'fn', name: 'only the card display is missing', fn: function () { var m = BXP.missing().join(', '); return m === 'Partners 78 of 79 cards, tiles and maps' || m || 'no gap named'; } },
+    checks: [{ kind: 'fn', name: 'nothing is missing', fn: function () { var m = BXP.missing().join(', '); return m === '' || m; } },
       { kind: 'fn', name: 'every map holds the printed numbers', fn: function () { return BXP.mapGaps().join(', ') || true; } },
       { kind: 'tap', sel: '.bplist [data-bpsw="x4"]', name: 'switch one box', state: function () { return !!VTUI.UI.opt.forum8; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
       { kind: 'tap', sel: '[data-bpbox="x4"]', name: 'see its tiles', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 8 || b + ' tiles shown'; } },

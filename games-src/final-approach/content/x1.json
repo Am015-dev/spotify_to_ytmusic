@@ -121,8 +121,7 @@
      1
     ]
    },
-   "source": "print sheet",
-   "note": "no picture of this side"
+   "source": "photo"
   },
   {
    "track": "nun-b",
@@ -143,8 +142,7 @@
      0
     ]
    },
-   "source": "print sheet",
-   "note": "no picture of this side"
+   "source": "photo"
   },
   {
    "track": "azu-y",
@@ -283,5 +281,160 @@
    },
    "source": "photo"
   }
- ]
+ ],
+ "flights": [
+  {
+   "key": "x1gy",
+   "level": "yellow",
+   "modules": [
+    "ice"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x1gb",
+   "level": "black",
+   "modules": [
+    "kero",
+    "ice"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x1ay",
+   "level": "yellow",
+   "modules": [
+    "leak"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x1ab",
+   "level": "black",
+   "modules": [
+    "real",
+    "leak"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x1my",
+   "level": "yellow",
+   "modules": [
+    "wind",
+    "intern"
+   ],
+   "abilities": 0,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x1mr",
+   "level": "red",
+   "modules": [
+    "kero",
+    "wind",
+    "intern"
+   ],
+   "abilities": 0,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x1nr",
+   "level": "red",
+   "modules": [
+    "head",
+    "ice"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x1nb",
+   "level": "black",
+   "modules": [
+    "head",
+    "ice",
+    "kero",
+    "intern"
+   ],
+   "abilities": 0,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x1zy",
+   "level": "yellow",
+   "modules": [
+    "glide",
+    "ice"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x1zb",
+   "level": "black",
+   "modules": [
+    "glide",
+    "ice"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x1bg",
+   "level": "green",
+   "modules": [
+    "leak"
+   ],
+   "abilities": 0,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x1br",
+   "level": "red",
+   "modules": [
+    "kero"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x1dy",
+   "level": "yellow",
+   "modules": [
+    "wind"
+   ],
+   "abilities": 0,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x1dr",
+   "level": "red",
+   "modules": [
+    "wind"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "start": 5000,
+   "source": "photo"
+  }
+ ],
+ "flight_note": "Publisher print-and-play sheet: module signs in each strip head. The engines-out rule of the Azure flights stands on the flight card, not on the strip."
 }

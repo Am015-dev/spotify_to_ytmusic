@@ -1,0 +1,61 @@
+{
+ "note": "Revisit flights: strips of the base box. Effects in our own words.",
+ "flights": [
+  {
+   "key": "x2p",
+   "level": "red",
+   "modules": [
+    "ice",
+    "intern"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "altitude": "rb",
+   "strip": "pad-g",
+   "source": "photo"
+  },
+  {
+   "key": "x2f",
+   "level": "red",
+   "modules": [],
+   "abilities": 1,
+   "copies": 1,
+   "altitude": "rb",
+   "strip": "fox-g",
+   "start": 5000,
+   "add": [
+    1
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "x2c",
+   "level": "red",
+   "modules": [
+    "kero",
+    "wind"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "altitude": "rb",
+   "strip": "cas-g",
+   "add": [
+    1,
+    2
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "x2g",
+   "level": "black",
+   "modules": [
+    "kero"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "altitude": "rb",
+   "strip": "gcx-g",
+   "source": "photo"
+  }
+ ]
+}

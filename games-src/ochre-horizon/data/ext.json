@@ -293,8 +293,15 @@
     "tags": [
      "earth"
     ],
-    "mc": 48,
+    "mc": 45,
     "flavor": "A good name is worth more than ore.",
+    "start": [
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 3
+     }
+    ],
     "first": [
      {
       "op": "freeprize"
@@ -313,7 +320,7 @@
      }
     ],
     "pic": "room|statue@0,1.2|flags@0,1,20",
-    "text": "Your first action: fund a prize for free. Each time you play a card worth 0 or more printed points: gain 3 credits."
+    "text": "Start: gain 3 credits. Your first action: fund a prize for free. Each time you play a card worth 0 or more printed points: gain 3 credits."
    }
   ],
   "openers": [

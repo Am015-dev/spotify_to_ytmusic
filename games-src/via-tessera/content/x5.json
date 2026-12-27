@@ -1,0 +1,293 @@
+{
+ "box": "x5",
+ "source": "photo",
+ "cards": "none printed in this box",
+ "maps": {
+  "river": {
+   "cities": {
+    "memfara": {
+     "letter": null,
+     "region": null,
+     "land": "alexara klysara oxyrina parvola tamiata",
+     "sea": "alexara oxyrina tamiata"
+    },
+    "incense": {
+     "letter": null,
+     "region": null,
+     "land": "",
+     "sea": "berenika leukoma myosa"
+    },
+    "gold": {
+     "letter": null,
+     "region": null,
+     "land": "",
+     "sea": "meroa"
+    },
+    "alexara": {
+     "letter": "D",
+     "region": "deltara",
+     "land": "memfara parvola",
+     "sea": "gazera memfara tamiata"
+    },
+    "tamiata": {
+     "letter": "D",
+     "region": "deltara",
+     "land": "gazera memfara",
+     "sea": "alexara gazera memfara"
+    },
+    "parvola": {
+     "letter": "D",
+     "region": "oasira",
+     "land": "alexara memfara oxyrina trimita",
+     "sea": ""
+    },
+    "trimita": {
+     "letter": "D",
+     "region": "oasira",
+     "land": "hibisa parvola",
+     "sea": ""
+    },
+    "hibisa": {
+     "letter": "D",
+     "region": "oasira",
+     "land": "lyopola syenara thebara trimita",
+     "sea": ""
+    },
+    "gazera": {
+     "letter": "A",
+     "region": "judara",
+     "land": "klysara petraia salemna tamiata",
+     "sea": "alexara tamiata"
+    },
+    "salemna": {
+     "letter": "A",
+     "region": "judara",
+     "land": "gazera petraia",
+     "sea": ""
+    },
+    "klysara": {
+     "letter": "A",
+     "region": "sinara",
+     "land": "ailana gazera memfara raitana",
+     "sea": "raitana"
+    },
+    "raitana": {
+     "letter": "A",
+     "region": "sinara",
+     "land": "ailana klysara",
+     "sea": "klysara leukoma myosa"
+    },
+    "petraia": {
+     "letter": "A",
+     "region": "arabora",
+     "land": "ailana gazera leukoma salemna",
+     "sea": ""
+    },
+    "ailana": {
+     "letter": "A",
+     "region": "arabora",
+     "land": "klysara leukoma petraia raitana",
+     "sea": "leukoma"
+    },
+    "leukoma": {
+     "letter": "A",
+     "region": "arabora",
+     "land": "ailana petraia",
+     "sea": "ailana incense myosa raitana"
+    },
+    "oxyrina": {
+     "letter": "C",
+     "region": "arkadora",
+     "land": "lyopola memfara parvola",
+     "sea": "lyopola memfara"
+    },
+    "lyopola": {
+     "letter": "C",
+     "region": "arkadora",
+     "land": "hibisa myosa oxyrina thebara",
+     "sea": "oxyrina thebara"
+    },
+    "thebara": {
+     "letter": "C",
+     "region": "tebaida",
+     "land": "berenika hibisa lyopola myosa",
+     "sea": "lyopola syenara"
+    },
+    "syenara": {
+     "letter": "C",
+     "region": "tebaida",
+     "land": "abusima berenika hibisa",
+     "sea": "abusima thebara"
+    },
+    "myosa": {
+     "letter": "C",
+     "region": "litora",
+     "land": "berenika lyopola thebara",
+     "sea": "berenika incense leukoma raitana"
+    },
+    "berenika": {
+     "letter": "C",
+     "region": "litora",
+     "land": "myosa syenara thebara",
+     "sea": "incense myosa"
+    },
+    "abusima": {
+     "letter": "C",
+     "region": "nubara",
+     "land": "kermana syenara",
+     "sea": "kermana syenara"
+    },
+    "kermana": {
+     "letter": "C",
+     "region": "nubara",
+     "land": "abusima napatra",
+     "sea": "abusima napatra"
+    },
+    "napatra": {
+     "letter": "C",
+     "region": "kushara",
+     "land": "kermana meroa",
+     "sea": "kermana meroa"
+    },
+    "meroa": {
+     "letter": "C",
+     "region": "kushara",
+     "land": "napatra",
+     "sea": "gold napatra"
+    }
+   },
+   "start": "memfara"
+  },
+  "bull": {
+   "cities": {
+    "knossara": {
+     "letter": null,
+     "region": null,
+     "land": "eleuterna gortyna kersona lyktara",
+     "sea": "kersona kydona olusa retymna"
+    },
+    "falasa": {
+     "letter": "A",
+     "region": "falara",
+     "land": "polyra",
+     "sea": "bienna kydona"
+    },
+    "polyra": {
+     "letter": "A",
+     "region": "falara",
+     "land": "bienna falasa kydona",
+     "sea": ""
+    },
+    "kydona": {
+     "letter": "A",
+     "region": "falara",
+     "land": "elyrosa lappana polyra",
+     "sea": "falasa knossara retymna"
+    },
+    "elyrosa": {
+     "letter": "A",
+     "region": "elyra",
+     "land": "bienna kydona lappana",
+     "sea": ""
+    },
+    "bienna": {
+     "letter": "A",
+     "region": "elyra",
+     "land": "elyrosa polyra",
+     "sea": "falasa gavdosa tarraka"
+    },
+    "tarraka": {
+     "letter": "A",
+     "region": "elyra",
+     "land": "",
+     "sea": "bienna gavdosa psykia"
+    },
+    "lappana": {
+     "letter": "B",
+     "region": "lappara",
+     "land": "elyrosa kydona psykia retymna",
+     "sea": ""
+    },
+    "retymna": {
+     "letter": "B",
+     "region": "lappara",
+     "land": "eleuterna lappana",
+     "sea": "knossara kydona"
+    },
+    "eleuterna": {
+     "letter": "B",
+     "region": "idara",
+     "land": "gortyna knossara psykia retymna",
+     "sea": ""
+    },
+    "psykia": {
+     "letter": "B",
+     "region": "idara",
+     "land": "eleuterna lappana matalona",
+     "sea": "matalona tarraka"
+    },
+    "gortyna": {
+     "letter": "B",
+     "region": "gortyra",
+     "land": "eleuterna inatosa knossara matalona",
+     "sea": ""
+    },
+    "matalona": {
+     "letter": "B",
+     "region": "gortyra",
+     "land": "gortyna psykia",
+     "sea": "gavdosa inatosa psykia"
+    },
+    "inatosa": {
+     "letter": "B",
+     "region": "inatra",
+     "land": "gortyna hierapa lyktara",
+     "sea": "hierapa matalona"
+    },
+    "hierapa": {
+     "letter": "B",
+     "region": "inatra",
+     "land": "inatosa lyktara olusa praisara",
+     "sea": "inatosa itanosa"
+    },
+    "kersona": {
+     "letter": "D",
+     "region": "lasitara",
+     "land": "knossara olusa",
+     "sea": "knossara olusa"
+    },
+    "lyktara": {
+     "letter": "D",
+     "region": "lasitara",
+     "land": "hierapa inatosa knossara olusa",
+     "sea": ""
+    },
+    "olusa": {
+     "letter": "D",
+     "region": "lasitara",
+     "land": "hierapa kersona lyktara",
+     "sea": "itanosa kersona knossara"
+    },
+    "praisara": {
+     "letter": "D",
+     "region": "itanara",
+     "land": "hierapa itanosa",
+     "sea": ""
+    },
+    "itanosa": {
+     "letter": "D",
+     "region": "itanara",
+     "land": "praisara",
+     "sea": "hierapa olusa"
+    },
+    "gavdosa": {
+     "letter": "A",
+     "region": "gavdara",
+     "land": "",
+     "sea": "bienna matalona tarraka"
+    }
+   },
+   "start": "knossara"
+  }
+ }
+}

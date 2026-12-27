@@ -1,0 +1,745 @@
+{
+ "box": "base",
+ "source": "photo (card faces and boards in table-top mods)",
+ "starting_hand": [
+  {
+   "act": "trib",
+   "patron": "shield",
+   "cost": {},
+   "deck": 0,
+   "copies": 1
+  },
+  {
+   "act": "arch",
+   "patron": "eagle",
+   "cost": {},
+   "deck": 0,
+   "copies": 1
+  },
+  {
+   "act": "pref",
+   "patron": "sickle",
+   "cost": {},
+   "deck": 0,
+   "copies": 2
+  },
+  {
+   "act": "merc",
+   "patron": "wing",
+   "cost": {},
+   "deck": 0,
+   "coins": 3,
+   "copies": 1
+  },
+  {
+   "act": "dipl",
+   "patron": "eagle",
+   "cost": {},
+   "deck": 0,
+   "copies": 1
+  },
+  {
+   "act": "sen",
+   "patron": "hearth",
+   "cost": {},
+   "deck": 0,
+   "copies": 1
+  }
+ ],
+ "market": {
+  "I": [
+   {
+    "act": "arch",
+    "patron": "eagle",
+    "cost": {
+     "tool": 1
+    },
+    "deck": 1,
+    "copies": 1
+   },
+   {
+    "act": "pref",
+    "patron": "sickle",
+    "cost": {
+     "wine": 1
+    },
+    "deck": 1,
+    "copies": 1
+   },
+   {
+    "act": "merc",
+    "patron": "wing",
+    "cost": {
+     "wine": 1
+    },
+    "deck": 1,
+    "coins": 5,
+    "copies": 1
+   },
+   {
+    "act": "colo",
+    "patron": "shield",
+    "cost": {
+     "food": 1
+    },
+    "deck": 1,
+    "copies": 1
+   },
+   {
+    "act": "dipl",
+    "patron": "sickle",
+    "cost": {
+     "tool": 1
+    },
+    "deck": 1,
+    "copies": 1
+   },
+   {
+    "act": "spec",
+    "patron": "owl",
+    "cost": {
+     "food": 1
+    },
+    "deck": 1,
+    "good": "brick",
+    "copies": 1
+   },
+   {
+    "act": "spec",
+    "patron": "owl",
+    "cost": {
+     "food": 1,
+     "brick": 1
+    },
+    "deck": 1,
+    "good": "food",
+    "copies": 1
+   },
+   {
+    "act": "spec",
+    "patron": "owl",
+    "cost": {
+     "tool": 1,
+     "brick": 1
+    },
+    "deck": 1,
+    "good": "tool",
+    "copies": 1
+   }
+  ],
+  "II": [
+   {
+    "act": "arch",
+    "patron": "eagle",
+    "cost": {
+     "tool": 1
+    },
+    "deck": 2,
+    "copies": 1
+   },
+   {
+    "act": "pref",
+    "patron": "sickle",
+    "cost": {
+     "wine": 1
+    },
+    "deck": 2,
+    "copies": 1
+   },
+   {
+    "act": "merc",
+    "patron": "wing",
+    "cost": {
+     "wine": 1
+    },
+    "deck": 2,
+    "coins": 5,
+    "copies": 1
+   },
+   {
+    "act": "colo",
+    "patron": "shield",
+    "cost": {
+     "food": 1
+    },
+    "deck": 2,
+    "copies": 1
+   },
+   {
+    "act": "cons",
+    "patron": "eagle",
+    "cost": {
+     "cloth": 1
+    },
+    "deck": 2,
+    "copies": 1
+   },
+   {
+    "act": "spec",
+    "patron": "owl",
+    "cost": {
+     "wine": 1,
+     "brick": 1
+    },
+    "deck": 2,
+    "good": "wine",
+    "copies": 1
+   },
+   {
+    "act": "spec",
+    "patron": "owl",
+    "cost": {
+     "cloth": 1,
+     "brick": 1
+    },
+    "deck": 2,
+    "good": "cloth",
+    "copies": 1
+   }
+  ],
+  "III": [
+   {
+    "act": "arch",
+    "patron": "eagle",
+    "cost": {
+     "tool": 1
+    },
+    "deck": 3,
+    "copies": 1
+   },
+   {
+    "act": "pref",
+    "patron": "sickle",
+    "cost": {
+     "wine": 1
+    },
+    "deck": 3,
+    "copies": 1
+   },
+   {
+    "act": "merc",
+    "patron": "wing",
+    "cost": {
+     "wine": 1
+    },
+    "deck": 3,
+    "coins": 5,
+    "copies": 1
+   },
+   {
+    "act": "colo",
+    "patron": "shield",
+    "cost": {
+     "food": 1
+    },
+    "deck": 3,
+    "copies": 1
+   },
+   {
+    "act": "dipl",
+    "patron": "sickle",
+    "cost": {
+     "food": 1
+    },
+    "deck": 3,
+    "copies": 1
+   },
+   {
+    "act": "cons",
+    "patron": "eagle",
+    "cost": {
+     "cloth": 1
+    },
+    "deck": 3,
+    "copies": 1
+   }
+  ],
+  "IV": [
+   {
+    "act": "arch",
+    "patron": "eagle",
+    "cost": {
+     "tool": 1
+    },
+    "deck": 4,
+    "copies": 1
+   },
+   {
+    "act": "pref",
+    "patron": "sickle",
+    "cost": {
+     "wine": 1
+    },
+    "deck": 4,
+    "copies": 1
+   },
+   {
+    "act": "colo",
+    "patron": "shield",
+    "cost": {
+     "food": 1
+    },
+    "deck": 4,
+    "copies": 1
+   },
+   {
+    "act": "dipl",
+    "patron": "wing",
+    "cost": {
+     "tool": 1
+    },
+    "deck": 4,
+    "copies": 1
+   },
+   {
+    "act": "cons",
+    "patron": "eagle",
+    "cost": {
+     "cloth": 1
+    },
+    "deck": 4,
+    "copies": 1
+   }
+  ],
+  "V": [
+   {
+    "act": "pref",
+    "patron": "sickle",
+    "cost": {
+     "wine": 1
+    },
+    "deck": 5,
+    "copies": 1
+   },
+   {
+    "act": "merc",
+    "patron": "wing",
+    "cost": {
+     "wine": 1
+    },
+    "deck": 5,
+    "coins": 5,
+    "copies": 1
+   },
+   {
+    "act": "dipl",
+    "patron": "shield",
+    "cost": {
+     "food": 1
+    },
+    "deck": 5,
+    "copies": 1
+   },
+   {
+    "act": "cons",
+    "patron": "eagle",
+    "cost": {
+     "cloth": 1
+    },
+    "deck": 5,
+    "copies": 1
+   }
+  ]
+ },
+ "city_tokens": {
+  "A": [
+   "brick",
+   "brick",
+   "food",
+   "food",
+   "tool",
+   "wine",
+   "cloth"
+  ],
+  "B": [
+   "brick",
+   "brick",
+   "food",
+   "food",
+   "tool",
+   "tool",
+   "wine",
+   "cloth"
+  ],
+  "C": [
+   "brick",
+   "brick",
+   "brick",
+   "food",
+   "food",
+   "tool",
+   "tool",
+   "wine",
+   "wine",
+   "cloth"
+  ],
+  "D": [
+   "brick",
+   "food",
+   "tool",
+   "wine",
+   "cloth"
+  ]
+ },
+ "region_markers": {
+  "brick": 3,
+  "food": 6,
+  "tool": 6,
+  "wine": 5,
+  "cloth": 4
+ },
+ "maps": {
+  "small": {
+   "cities": {
+    "caput": {
+     "letter": null,
+     "region": null,
+     "land": "casina cosara spolara",
+     "sea": "cosara napora olbara panorra"
+    },
+    "verana": {
+     "letter": "A",
+     "region": "verenza",
+     "land": "akeila patava",
+     "sea": ""
+    },
+    "akeila": {
+     "letter": "A",
+     "region": "verenza",
+     "land": "patava ravella verana",
+     "sea": "ankora ravella"
+    },
+    "patava": {
+     "letter": "A",
+     "region": "verenza",
+     "land": "akeila bonora comara ravella verana",
+     "sea": ""
+    },
+    "comara": {
+     "letter": "A",
+     "region": "montara",
+     "land": "bonora genara patava segura",
+     "sea": ""
+    },
+    "segura": {
+     "letter": "A",
+     "region": "montara",
+     "land": "comara genara nicora",
+     "sea": ""
+    },
+    "genara": {
+     "letter": "A",
+     "region": "ligara",
+     "land": "comara florana nicora segura",
+     "sea": "alerra cosara nicora"
+    },
+    "nicora": {
+     "letter": "A",
+     "region": "ligara",
+     "land": "genara segura",
+     "sea": "alerra genara"
+    },
+    "bonora": {
+     "letter": "B",
+     "region": "emmora",
+     "land": "comara florana patava ravella",
+     "sea": ""
+    },
+    "ravella": {
+     "letter": "B",
+     "region": "emmora",
+     "land": "akeila ankora bonora florana patava",
+     "sea": "akeila ankora"
+    },
+    "florana": {
+     "letter": "B",
+     "region": "toscara",
+     "land": "bonora cosara genara ravella spolara",
+     "sea": ""
+    },
+    "cosara": {
+     "letter": "B",
+     "region": "toscara",
+     "land": "caput florana",
+     "sea": "alerra caput genara"
+    },
+    "alerra": {
+     "letter": "B",
+     "region": "corvina",
+     "land": "",
+     "sea": "cosara genara nicora olbara"
+    },
+    "olbara": {
+     "letter": "B",
+     "region": "corvina",
+     "land": "",
+     "sea": "alerra caput panorra"
+    },
+    "ankora": {
+     "letter": "C",
+     "region": "umbrola",
+     "land": "hadrana ravella spolara",
+     "sea": "akeila hadrana ravella"
+    },
+    "spolara": {
+     "letter": "C",
+     "region": "umbrola",
+     "land": "ankora caput casina florana hadrana",
+     "sea": ""
+    },
+    "hadrana": {
+     "letter": "C",
+     "region": "umbrola",
+     "land": "ankora casina lucena spolara",
+     "sea": "ankora brundia"
+    },
+    "casina": {
+     "letter": "B",
+     "region": "campara",
+     "land": "caput hadrana lucena napora spolara",
+     "sea": ""
+    },
+    "napora": {
+     "letter": "B",
+     "region": "campara",
+     "land": "casina potena",
+     "sea": "caput messara panorra"
+    },
+    "lucena": {
+     "letter": "C",
+     "region": "apulara",
+     "land": "brundia casina hadrana potena",
+     "sea": ""
+    },
+    "brundia": {
+     "letter": "C",
+     "region": "apulara",
+     "land": "lucena potena",
+     "sea": "crotora hadrana"
+    },
+    "potena": {
+     "letter": "C",
+     "region": "lucara",
+     "land": "brundia crotora lucena napora",
+     "sea": ""
+    },
+    "crotora": {
+     "letter": "C",
+     "region": "lucara",
+     "land": "messara potena",
+     "sea": "brundia messara siracca"
+    },
+    "messara": {
+     "letter": "C",
+     "region": "sikela",
+     "land": "crotora panorra siracca",
+     "sea": "crotora napora panorra siracca"
+    },
+    "panorra": {
+     "letter": "C",
+     "region": "sikela",
+     "land": "messara siracca",
+     "sea": "caput messara napora olbara"
+    },
+    "siracca": {
+     "letter": "C",
+     "region": "sikela",
+     "land": "messara panorra",
+     "sea": "crotora messara"
+    }
+   },
+   "start": "caput"
+  },
+  "large": {
+   "cities": {
+    "caput": {
+     "letter": null,
+     "region": null,
+     "land": "alpina aquila trinacra",
+     "sea": "byrsa saltara trinacra"
+    },
+    "iscadun": {
+     "letter": "A",
+     "region": "caledra",
+     "land": "thamesa",
+     "sea": "brigo garumna thamesa"
+    },
+    "thamesa": {
+     "letter": "A",
+     "region": "caledra",
+     "land": "iscadun sequana",
+     "sea": "iscadun rhenum"
+    },
+    "sequana": {
+     "letter": "B",
+     "region": "aurenia",
+     "land": "garumna rhenum saltara thamesa",
+     "sea": ""
+    },
+    "garumna": {
+     "letter": "B",
+     "region": "aurenia",
+     "land": "brigo saltara sequana",
+     "sea": "brigo iscadun"
+    },
+    "saltara": {
+     "letter": "B",
+     "region": "aurenia",
+     "land": "alpina garumna sequana turia",
+     "sea": "byrsa caput turia"
+    },
+    "brigo": {
+     "letter": "B",
+     "region": "iberra",
+     "land": "garumna tagora turia",
+     "sea": "garumna iscadun tagora"
+    },
+    "tagora": {
+     "letter": "B",
+     "region": "iberra",
+     "land": "brigo rusica turia",
+     "sea": "brigo rusica"
+    },
+    "turia": {
+     "letter": "B",
+     "region": "iberra",
+     "land": "brigo rusica saltara tagora",
+     "sea": "byrsa rusica saltara"
+    },
+    "rhenum": {
+     "letter": "A",
+     "region": "silvana",
+     "land": "alpina danuvia sequana",
+     "sea": "thamesa"
+    },
+    "danuvia": {
+     "letter": "A",
+     "region": "silvana",
+     "land": "aquila rhenum savana",
+     "sea": ""
+    },
+    "alpina": {
+     "letter": "D",
+     "region": "latria",
+     "land": "aquila caput rhenum saltara",
+     "sea": ""
+    },
+    "aquila": {
+     "letter": "D",
+     "region": "latria",
+     "land": "alpina caput danuvia savana",
+     "sea": "illyra"
+    },
+    "trinacra": {
+     "letter": "D",
+     "region": "latria",
+     "land": "caput",
+     "sea": "byrsa caput glaucis illyra leptara silphia"
+    },
+    "byrsa": {
+     "letter": "B",
+     "region": "numara",
+     "land": "leptara rusica",
+     "sea": "caput leptara rusica saltara trinacra turia"
+    },
+    "rusica": {
+     "letter": "B",
+     "region": "numara",
+     "land": "byrsa tagora turia",
+     "sea": "byrsa tagora turia"
+    },
+    "somesa": {
+     "letter": "A",
+     "region": "carpia",
+     "land": "pontica savana",
+     "sea": ""
+    },
+    "savana": {
+     "letter": "A",
+     "region": "carpia",
+     "land": "aquila danuvia illyra pontica somesa",
+     "sea": ""
+    },
+    "pontica": {
+     "letter": "A",
+     "region": "carpia",
+     "land": "bosphora savana somesa",
+     "sea": "bosphora halysa"
+    },
+    "illyra": {
+     "letter": "D",
+     "region": "thessia",
+     "land": "bosphora glaucis savana",
+     "sea": "aquila trinacra"
+    },
+    "glaucis": {
+     "letter": "D",
+     "region": "thessia",
+     "land": "illyra",
+     "sea": "bosphora pamphyla pharia silphia trinacra"
+    },
+    "leptara": {
+     "letter": "C",
+     "region": "syrtica",
+     "land": "byrsa silphia",
+     "sea": "byrsa silphia trinacra"
+    },
+    "silphia": {
+     "letter": "C",
+     "region": "syrtica",
+     "land": "leptara nilopolis pharia",
+     "sea": "glaucis leptara pharia trinacra"
+    },
+    "halysa": {
+     "letter": "C",
+     "region": "anatra",
+     "land": "bosphora orontes",
+     "sea": "bosphora pontica"
+    },
+    "pamphyla": {
+     "letter": "C",
+     "region": "anatra",
+     "land": "bosphora orontes",
+     "sea": "glaucis orontes pharia"
+    },
+    "bosphora": {
+     "letter": "C",
+     "region": "anatra",
+     "land": "halysa illyra pamphyla pontica",
+     "sea": "glaucis halysa pontica"
+    },
+    "orontes": {
+     "letter": "C",
+     "region": "levantia",
+     "land": "halysa murex pamphyla",
+     "sea": "murex pamphyla"
+    },
+    "murex": {
+     "letter": "C",
+     "region": "levantia",
+     "land": "orontes pharia rosaria",
+     "sea": "orontes pharia"
+    },
+    "pharia": {
+     "letter": "C",
+     "region": "nilora",
+     "land": "murex nilopolis silphia",
+     "sea": "glaucis murex pamphyla silphia"
+    },
+    "nilopolis": {
+     "letter": "C",
+     "region": "nilora",
+     "land": "pharia rosaria silphia",
+     "sea": ""
+    },
+    "rosaria": {
+     "letter": "C",
+     "region": "nilora",
+     "land": "murex nilopolis",
+     "sea": ""
+    }
+   },
+   "start": "caput"
+  }
+ }
+}

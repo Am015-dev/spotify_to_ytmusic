@@ -346,7 +346,7 @@ function closeSheet() { var s = $('#sheet'); if (!s.hidden) { s.hidden = true; l
 function priceHTML(slot, consul) {
   var c = D.CARDS[G.disp[slot]], h = '';
   for (var g in c.cost) for (var i = 0; i < c.cost[g]; i++) h += gIcon(g);
-  if (!consul) { var s = D.SURCHARGE[slot]; if (G.pend && isHuman(VT.sideToAct(G)) && VT.has(G.pl[VT.sideToAct(G)], 'broker')) s = { any: (s.any || 0) + (s.cloth || 0) }; if (s.any) for (var j = 0; j < s.any; j++) h += '<span class="g any sur" title="any good">?</span>'; if (s.cloth) for (var k = 0; k < s.cloth; k++) h += gIcon('cloth', 'sur'); }
+  if (!consul) { var s = VT.surcharge(slot, G); if (G.pend && isHuman(VT.sideToAct(G)) && VT.has(G.pl[VT.sideToAct(G)], 'broker')) s = { any: (s.any || 0) + (s.cloth || 0), wine: s.wine }; if (s.any) for (var j = 0; j < s.any; j++) h += '<span class="g any sur" title="any good">?</span>'; for (var sg in s) if (sg !== 'any') for (var k = 0; k < s[sg]; k++) h += gIcon(sg, 'sur'); }
   return h || '<span class="small">free</span>';
 }
 function openMarket(buying) {

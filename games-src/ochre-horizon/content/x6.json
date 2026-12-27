@@ -1,66 +1,59 @@
-{
- "box": "x6",
- "printed": "16 cards",
- "in_source": "16 faces; 8 sampled",
- "cards": [
-  {
-   "key": "t02",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  },
-  {
-   "key": "t04",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  },
-  {
-   "key": "t05",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  },
-  {
-   "key": "t06",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  },
-  {
-   "key": "t09",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  },
-  {
-   "key": "t12",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  },
-  {
-   "key": "t15",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  },
-  {
-   "key": "t16",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  }
- ],
- "unknown": [
-  "8 other cards, 5 companies and 36 events not compared with pictures"
- ]
-}
+{"box":"x6","printed":"16 cards, 5 corps, 36 events","in_source":"mods, card faces","unknown":["8 other cards, 5 companies and 36 events not compared with pictures"],"cards":[
+{"key":"t01","kind":"auto","copies":1,"cost":2,"req":{"party":"F"},"vp":-1,"play":[{"op":"rres","r":"plant","n":2},{"op":"prod","r":"heat","n":2}],"text":"You may remove up to 2 plants from a player. +2 heat production. Costs you 1 point at the end.","source":"photo"},
+{"key":"t02","kind":"event","copies":1,"cost":0,"req":{"chair":1},"play":[{"op":"oust"}],"text":"Send a delegate home who does not lead a party.","source":"photo"},
+{"key":"t03","kind":"auto","copies":1,"cost":20,"tags":["building","city"],"req":{"party":"U"},"play":[{"op":"prod","r":"energy","n":-1},{"op":"prod","r":"mc","n":3},{"op":"tile","t":"city"},{"op":"delegate","n":2,"same":1}],"text":"-1 energy production. +3 credit production. Place a city. Add 2 delegates of yours to one party.","source":"photo"},
+{"key":"t04","kind":"auto","copies":1,"cost":7,"tags":["jovian"],"req":{"party":"K"},"vp":1,"play":[{"op":"gainper","r":"mc","n":1,"per":"tagAll:jovian"}],"text":"Gain 1 credit per jovian tag in all play. Worth 1 point.","source":"photo"},
+{"key":"t05","kind":"active","copies":1,"cost":5,"tags":["science"],"req":{"party":"R"},"effect":[{"e":"influence","n":1}],"text":"+1 influence in the council.","source":"photo"},
+{"key":"t06","kind":"active","copies":1,"cost":3,"tags":["microbe","science"],"req":{"party":"G"},"effect":[{"e":"onTag","tag":["plant","microbe","animal"],"do":[{"op":"gain","r":"mc","n":2}],"self":true}],"text":"Each time you play a plant, microbe or animal tag, this card too: gain 2 credits.","source":"photo"},
+{"key":"t07","kind":"active","copies":1,"cost":7,"tags":["building"],"req":{"party":"S"},"play":[{"op":"prod","r":"mc","n":2}],"action":[{"cost":[{"op":"lose","r":"mc","n":3}],"do":[{"op":"delegate","n":1}]}],"text":"+2 credit production. Action: pay 3 credits to add a delegate of yours to a party.","source":"photo"},
+{"key":"t08","kind":"auto","copies":1,"cost":8,"tags":["building"],"req":{"party":"S"},"vp":1,"play":[{"op":"prodper","r":"mc","n":1,"per":"tag:building","div":3}],"text":"+1 credit production per 3 building tags you have. Worth 1 point.","source":"photo"},
+{"key":"t09","kind":"auto","copies":1,"cost":7,"tags":["earth"],"req":{"party":"U"},"play":[{"op":"tr","n":1},{"op":"gainper","r":"mc","n":1,"per":"tag:earth"}],"text":"+1 rating. Gain 1 credit per earth tag you have.","source":"photo"},
+{"key":"t10","kind":"event","copies":1,"cost":8,"req":{"chair":1},"vp":2,"text":"Worth 2 points.","source":"photo"},
+{"key":"t11","kind":"event","copies":1,"cost":2,"play":[{"op":"swapdel"}],"text":"Put a delegate of yours in the place of a neutral one who does not lead.","source":"photo"},
+{"key":"t12","kind":"event","copies":1,"cost":3,"tags":["earth"],"req":{"party":"K"},"play":[{"op":"gainper","r":"mc","n":1,"per":"bare"}],"text":"Gain 1 credit per empty space beside your tiles.","source":"photo"},
+{"key":"t13","kind":"auto","copies":1,"cost":5,"tags":["building"],"req":{"party":"F"},"play":[{"op":"prod","r":"heat","n":2}],"text":"+2 heat production.","source":"photo"},
+{"key":"t14","kind":"auto","copies":1,"cost":3,"tags":["science"],"req":{"party":"R"},"play":[{"op":"draw","n":2}],"text":"Draw 2 cards.","source":"photo"},
+{"key":"t15","kind":"auto","copies":1,"cost":15,"tags":["animal","plant","building"],"req":{"party":"G"},"play":[{"op":"tile","t":"greenery"}],"text":"Place a greenery.","source":"photo"},
+{"key":"t16","kind":"event","copies":1,"cost":5,"req":{"coup":1},"play":[{"op":"chair"},{"op":"tr","n":1}],"text":"Your delegate becomes chairman. +1 rating.","source":"photo"},
+{"key":"tf1","kind":"company","copies":1,"mc":54,"tags":["building"],"effect":[{"e":"onTile","t":"ocean","do":[{"op":"prod","r":"mc","n":1}],"any":true},{"e":"seaBonus","n":3}],"text":"Each time anyone places an ocean: +1 credit production. A tile beside the sea gives you 3 credits per ocean instead of 2.","source":"photo"},
+{"key":"tf2","kind":"company","copies":1,"mc":53,"vp":{"per":"res"},"res":"cube","start":[{"op":"tr","n":-2}],"effect":[{"e":"calm","n":6}],"text":"Start: -2 rating. At each harvest, if your rating did not rise this generation: add 1 cube here and gain 6 credits. 1 point per cube here.","source":"photo"},
+{"key":"tf3","kind":"company","copies":1,"mc":14,"tags":["science","earth"],"start":[{"op":"tr","n":-1}],"effect":[{"e":"cardPrice","n":1}],"text":"Start: -1 rating. Each card you buy costs you 1 instead of 3, the first ones too.","source":"photo"},
+{"key":"tf4","kind":"company","copies":1,"mc":40,"tags":["building"],"start":[{"op":"prod","r":"steel","n":1},{"op":"prod","r":"ti","n":1}],"action":[{"cost":[],"do":[{"op":"sellprod","n":4}]}],"text":"Start: +1 steel production. +1 titanium production. Action: give up 1 production of any kind for 4 of that kind.","source":"photo"},
+{"key":"tf5","kind":"company","copies":1,"mc":36,"tags":["wild"],"action":[{"cost":[],"do":[{"op":"gainper","r":"mc","n":2,"per":"parties"}]}],"text":"Action: gain 2 credits per party in which you have a delegate.","source":"photo"},
+{"key":"v01","kind":"event card","copies":1,"up":"S","now":"G","text":"The first player places an ocean: no bonus, no rating. +1 plant and +1 steel for each influence.","source":"photo"},
+{"key":"v02","kind":"event card","copies":1,"up":"K","now":"U","text":"+1 titanium for each jovian tag (at most 5) and each influence.","source":"photo"},
+{"key":"v03","kind":"event card","copies":1,"up":"U","now":"G","text":"+2 credits for each event you played (at most 5) and each influence.","source":"photo"},
+{"key":"v04","kind":"event card","copies":1,"up":"U","now":"K","text":"+1 floater on each of your cards that takes them. +1 floater on one card for each influence.","source":"photo"},
+{"key":"v05","kind":"event card","copies":1,"up":"F","now":"G","text":"Lose 2 floaters from a card, or 10 credits. Draw a card for each influence.","source":"photo"},
+{"key":"v06","kind":"event card","copies":1,"up":"R","now":"R","text":"+10 credits if you have 9 or more different tags. Influence counts as tags.","source":"photo"},
+{"key":"v07","kind":"event card","copies":1,"up":"K","now":"U","text":"The first player takes an ocean off the map. 1 cube of your choice for each influence.","source":"photo"},
+{"key":"v08","kind":"event card","copies":1,"up":"G","now":"K","text":"Lose all plants except 3, and 1 more for each influence.","source":"photo"},
+{"key":"v09","kind":"event card","copies":1,"up":"G","now":"S","text":"Count influence, building tags and cities. Most: +2 rating. Second: +1. Alone: 10 give 2, 5 give 1.","source":"photo"},
+{"key":"v10","kind":"event card","copies":1,"up":"F","now":"U","text":"+2 credits for each full 5 rating over 15 (at most 5) and each influence.","source":"photo"},
+{"key":"v11","kind":"event card","copies":1,"up":"F","now":"G","text":"Lose all heat. Lose 2 credits for each building tag (at most 5), less 1 for each influence.","source":"photo"},
+{"key":"v12","kind":"event card","copies":1,"up":"K","now":"U","text":"+2 credits for each earth tag (at most 5) and each influence.","source":"photo"},
+{"key":"v13","kind":"event card","copies":1,"up":"R","now":"F","text":"+1 energy production for every 2 power tags. Influence counts as power tags.","source":"photo"},
+{"key":"v14","kind":"event card","copies":1,"up":"U","now":"U","text":"+2 credits for each space tag (at most 5) and each influence.","source":"photo"},
+{"key":"v15","kind":"event card","copies":1,"up":"R","now":"U","text":"+1 credit production for each outpost of yours. +1 titanium for each influence.","source":"photo"},
+{"key":"v16","kind":"event card","copies":1,"up":"S","now":"R","text":"Lose 3 credits for each outpost of yours (at most 5), less 1 for each influence.","source":"photo"},
+{"key":"v17","kind":"event card","copies":1,"up":"S","now":"G","text":"Lose 1 titanium for each jovian tag (at most 5), less 1 for each influence.","source":"photo"},
+{"key":"v18","kind":"event card","copies":1,"up":"F","now":"G","text":"Lose 4 credits for each tile of yours beside an ocean (at most 5), less 1 for each influence.","source":"photo"},
+{"key":"v19","kind":"event card","copies":1,"up":"G","now":"S","text":"Lose 3 credits for each building tag (at most 5), less 1 for each influence.","source":"photo"},
+{"key":"v20","kind":"event card","copies":1,"up":"F","now":"K","text":"Drop 2 cards from your hand. +2 credits for each influence.","source":"photo"},
+{"key":"v21","kind":"event card","copies":1,"up":"R","now":"S","text":"+1 steel for each steel production (at most 5) and each influence.","source":"photo"},
+{"key":"v22","kind":"event card","copies":1,"up":"F","now":"K","text":"Lose 3 credits for each full 5 rating over 10 (at most 5). +1 credit production for each influence.","source":"photo"},
+{"key":"v23","kind":"event card","copies":1,"up":"U","now":"S","text":"Count earth tags and influence. Most: -2 rating. Second: -1. Alone: 4 or more cost 2.","source":"photo"},
+{"key":"v24","kind":"event card","copies":1,"up":"S","now":"K","text":"Lose 4 credits for each city of yours (at most 5), less 1 for each influence.","source":"photo"},
+{"key":"v25","kind":"event card","copies":1,"up":"U","now":"K","text":"-1 steel and -1 energy production. +1 steel for each influence.","source":"photo"},
+{"key":"v26","kind":"event card","copies":1,"up":"K","now":"R","text":"+1 credit for each card in your hand and each influence.","source":"photo"},
+{"key":"v27","kind":"event card","copies":1,"up":"F","now":"F","text":"The temperature falls 2 steps. Draw a card for each influence.","source":"photo"},
+{"key":"v28","kind":"event card","copies":1,"up":"U","now":"F","text":"Lose 3 credits for each space tag (at most 5), less 1 for each influence.","source":"photo"},
+{"key":"v29","kind":"event card","copies":1,"up":"R","now":"S","text":"Lose 3 credits for each lasting card of yours (at most 5), less 1 for each influence.","source":"photo"},
+{"key":"v30","kind":"event card","copies":1,"up":"G","now":"R","text":"+2 credits for each science tag (at most 5) and each influence.","source":"photo"},
+{"key":"v31","kind":"event card","copies":1,"up":"R","now":"G","text":"+1 on each of your cards that holds something. Draw a card for each influence.","source":"photo"},
+{"key":"v32","kind":"event card","copies":1,"up":"K","now":"S","text":"+2 credits for each city of yours (at most 5) and each influence.","source":"photo"},
+{"key":"v33","kind":"event card","copies":1,"up":"S","now":"R","text":"+1 plant for each plant production (at most 5) and each influence.","source":"photo"},
+{"key":"v34","kind":"event card","copies":1,"up":"S","now":"U","text":"+2 credits for each Zohra tag (at most 5) and each influence.","source":"photo"},
+{"key":"v35","kind":"event card","copies":1,"up":"R","now":"F","text":"The temperature rises 2 steps, for nobody. +1 heat production for each influence.","source":"photo"},
+{"key":"v36","kind":"event card","copies":1,"up":"S","now":"F","text":"-4 rating. Each influence saves 1.","source":"photo"}
+]}

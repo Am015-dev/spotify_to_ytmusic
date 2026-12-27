@@ -126,7 +126,7 @@ row(rbTile('q08'), 'Own decks', '30 monsters, 60 encounters, 45 treasures and 40
 row(rbMon('spider'), 'Slowed', 'Speed 2 until the end of your move.'),
 row(rbMon('ghoul'), 'Held', 'You cannot walk until the end of your move. Cards can still move you.'),
 ['line', 'No poison, no dazed heroes, no curses, doors or long halls to find.'],
-['note', 'Doctor Thimble: buying off an encounter costs 1 there.']] },
+['note', 'Doctor Thimble: buying off an encounter also costs the active hero 1 hit point.']] },
 { id: 'luck', title: 'Luck and sunset', blocks: [
 row(rbItem('qmedal'), 'Things', 'You keep them, as in the mountain.'),
 row(rbItem('qbread'), 'Luck', 'Works at once, then it is gone.'),

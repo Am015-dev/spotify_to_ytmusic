@@ -109,10 +109,10 @@ FA.DATA = {
   },
   abilities: {
     "antic": {"name":"Second Look","text":"Each round the first player may reroll one die. Do it before placing."},
-    "adapt": {"name":"Flip Side","text":"Once per game, flip one unplaced die to its opposite face."},
+    "adapt": {"name":"Flip Side","text":"Once per game for each of you: turn one unplaced die to its opposite face."},
     "mastery": {"name":"Twin Thrust","text":"Equal engine dice earn a reroll token, if one is left."},
     "control": {"name":"Steady Hands","text":"Equal axis dice earn a coffee token, if one is left."},
-    "sync": {"name":"Cross-Check","text":"Once a round, after a gear die and a flap die, roll the traffic die. The co-pilot places it as an extra die."},
+    "sync": {"name":"Cross-Check","text":"Once a round, after a gear die and a flap die, roll the traffic die. The co-pilot places it on any free space, either colour, as an extra die."},
     "together": {"name":"Hand-Over","text":"Once a round, each of you puts a die here. Swap the values, then take them back."}
   },
   crew: [

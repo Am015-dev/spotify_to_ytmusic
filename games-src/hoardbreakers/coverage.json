@@ -629,10 +629,10 @@
     {
      "what": "Treasures of the adventures",
      "published": 10,
-     "ours": 6,
+     "ours": 7,
      "state": "part",
      "source": "LIST",
-     "note": "Not in: holy sign, holy book, sun sword, holy picture (their effects are known, content/b.json); only the extra adventures use the first three"
+     "note": "Not in: holy sign, holy book, sun sword (content/b.json); only the extra adventures use them"
     },
     {
      "what": "Villains",
@@ -647,7 +647,7 @@
      "ours": 0,
      "state": "missing",
      "source": "LIST",
-     "note": "The five heroes of the first box play here until then"
+     "note": "All printed facts read (content/b.json), not built. The heroes of the first box play here"
     },
     {
      "what": "Power cards, ten a hero",
@@ -801,10 +801,10 @@
     {
      "what": "How many reactions are calm",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "Not found. The adventure that uses them is not offered"
+     "note": "3 calm, 3 rage (the six tokens in three mods)"
     }
    ],
    "rules": [
@@ -930,8 +930,8 @@
     },
     {
      "rule": "Stop 3: an encounter is bought off for 5",
-     "change": "It costs 1",
-     "kind": "replaces",
+     "change": "The same, and the active hero loses 1 hit point",
+     "kind": "adds",
      "state": "in",
      "test": "dusk-test.js: Doctor Thimble: an encounter",
      "source": "BOOK"

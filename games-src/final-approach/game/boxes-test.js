@@ -90,6 +90,26 @@ for (const id of ['base', 'x1', 'x3']) for (const s of C(id).strips) t('strip ' 
 });
 t('content: a table for every strip a flight uses', () => { for (const [id, list] of [['base', D.scenarios], ['x1', box('x1').scenarios], ['x2', box('x2').scenarios], ['x3', box('x3').scenarios]]) { const have = C(id === 'x2' ? 'base' : id).strips.map(s => s.track); eq(list.map(s => s.trk).filter(k => !have.includes(k)), [], id); } });
 t('x3: altitude tracks A to D as printed', () => { for (const [k, v] of Object.entries(C('x3').altitude)) eq(D.alt[k].map(r => r[0] + (r[3] ? ' ' + r[3] : '') + (r[2] ? ' reroll' : '')).join('; '), v.rows, k); });
+t('content: every flight card as printed (colour, modules, ability cards, altitude side, late start, extra planes, strip)', () => {
+  for (const [id, list] of [['base', D.scenarios], ['x1', box('x1').scenarios], ['x2', box('x2').scenarios], ['x3', box('x3').scenarios]]) {
+    eq(C(id).flights.map(f => f.key), list.map(s => s.id), id);
+    for (const f of C(id).flights) { const s = FA.scen(f.key), m = a => a.slice().sort();
+      eq([s.col, m(s.mods), s.ab, s.alt, s.start || 0, s.add || []], [f.level, m(f.modules), f.abilities, f.altitude || (/green|yellow/.test(f.level) ? 'gy' : 'rb'), f.start || 0, f.add || []], f.key); if (f.strip) eq(s.trk, f.strip, f.key); }
+  }
+});
+t('content: ability cards, control panel and module boards as printed', () => {
+  const c = C('base'), P = c.panel, B = c.boards;
+  eq(c.abilities.map(a => a.key), Object.keys(D.abilities));
+  eq([D.gear, D.flaps, D.brakes], [P.spaces.gear, P.spaces.flaps, P.spaces.brakes]);
+  const G = T.game('g1', 1); eq(G.keys.filter(k => /^ra/.test(k)).map(k => FA.SLOT[k].s), [0, 1, 1]); eq(G.keys.filter(k => /^co/.test(k)).map(k => FA.SLOT[k].s), [null, null, null]);
+  eq([D.coffeeMax, G.pl.aeroB, G.pl.aeroO], [P.spaces.coffee_tokens, P.speed_gauge.blue_marker_starts_after, P.speed_gauge.orange_marker_starts_after]);
+  eq(D.windMod.map((v, i) => D.windMod[(D.windStart + i) % 20]), B.wind_dial); eq([D.keroStart, -D.keroSkip, D.iceBrakes], [B.fuel.start, B.fuel.unused_round, B.ice_brakes.columns]);
+  eq([0, 1, 2, 3].map(i => FA.SLOT['it' + i].s + ' ' + FA.SLOT['ib' + i].s), ['0 null', '0 null', '0 null', '0 null']);
+  for (const k of ['gy', 'rb']) eq(D.alt[k].map((r, i) => (eq(r[1], i % 2, 'who is first'), r[0] + (r[2] ? ' reroll' : ''))).join('; '), B.standard_altitude[k], k);
+  eq(C('x3').alarms.map(a => [a.system, a.die, a.colour]), FA.ALARMS.map(a => [a.sys, a.v, a.s === null ? 'either' : a.s ? 'orange' : 'blue'])); eq(FA.supply(T.game('x3nr', 1)), C('x3').penguins);
+});
+t('flip side: once per game for each seat; the card says so', () => { const G = T.round('g6', 5, [1, 2, 3, 4], [1, 2, 3, 4], { abil: ['adapt'] }); for (const s of [0, 1]) { G.turn = s; ok(FA.performMove(G, { t: 'adapt', d: 0 }, s).ok); eq(G.dice[s][0].v, 6); ok(!FA.validMoves(G, s).some(m => m.t === 'adapt')); } ok(/each of you/.test(D.abilities.adapt.text)); });
+t('cross-check die: the co-pilot may place it on a space of either colour', () => { const G = T.round('g6', 5, [1, 3, 3, 3], [1, 3, 3, 3], { abil: ['sync'] }); T.put(G, 0, 1, 'lg0'); T.put(G, 1, 1, 'fl0'); eq(G.pend.h, 'sync'); ok(FA.validMoves(G, 1).some(m => /^(ax0|en0|br0|lg1|ra0)$/.test(m.to))); ok(/either colour/.test(D.abilities.sync.text)); });
 const computer = ids => ids.forEach(id => { for (let i = 0; i < 20; i++) { const G = FA.newGame({ scenario: id, seed: 500 + i, abil: ['sync', 'adapt'].slice(0, FA.scen(id).ab), ai: ['easy', 'normal'] }); let n = 0; while (!G.result && n++ < 900) { const s = FA.pending(G)[0]; const r = FA.performMove(G, FA.AI.move(G, s, G.ai[s], {}), s); if (!r.ok) throw new Error(id + ' ' + r.error); T.inv(G); } ok(G.result, id + ' no end'); } });
 for (const c of ['green', 'yellow', 'red', 'black']) t('x3 ' + c + ': 20 computer flights each end without an error', () => { require('./src/ai.js'); computer(box('x3').scenarios.filter(s => s.col === c).map(s => s.id)); });
 t('x1 Amberley, black (strip corrected): 20 computer flights end without an error', () => { require('./src/ai.js'); computer(['x1ab']); });

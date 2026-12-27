@@ -18,6 +18,8 @@ VTD.START_GOODS = { food: 2, brick: 1, tool: 1, wine: 1, cloth: 1 };
 VTD.START_COLS = [{ t: 'L', board: 1 }, { t: 'S', board: 1 }, { t: 'L' }, { t: 'L' }, { t: 'S' }, { t: 'S' }];
 // market slot surcharge: slot 1 free, 2-3 one good of your choice, 4-5 one cloth, 6 any + cloth, 7 two cloth
 VTD.SURCHARGE = [{}, { any: 1 }, { any: 1 }, { cloth: 1 }, { cloth: 1 }, { any: 1, cloth: 1 }, { cloth: 2 }];
+// the other side of the card display (Partners box, a switch): wine where the first side asks for more cloth
+VTD.WINE_SURCHARGE = [{}, { any: 1 }, { any: 1 }, { wine: 1 }, { cloth: 1 }, { any: 1, wine: 1 }, { wine: 1, cloth: 1 }];
 // patrons (scoring symbols on the cards)
 VTD.GODS = [
   { id: 'hearth', n: 'Hearth', icon: 'hearth', rule: '1 point per 10 coins of wealth (goods count at price)' },

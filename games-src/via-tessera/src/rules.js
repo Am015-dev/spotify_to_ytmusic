@@ -15,7 +15,7 @@ var example = function () {
 // pages follow the mix: in a game what lies on the table, on the title what is chosen. Maps are a choice, so the title shows them all
 var inGame = function () { return !!G && $('#start').hidden; };
 var plays = function (k) {
-  if (inGame()) return !!{ salt: G.salt, forum: G.forum && !G.forum.closed, forum8: G.forum && G.forum.n !== 27, auction: G.auc || G.pl.some(function (p) { return p.bid != null; }), venus: G.venus, fish: G.mk && G.mk.b === 'coast', hill: G.mk && G.mk.b === 'hill', team: G.team && !G.lone, lone: G.lone, early: G.early, rich: G.rich }[k];
+  if (inGame()) return !!{ salt: G.salt, forum: G.forum && !G.forum.closed, forum8: G.forum && G.forum.n !== 27, auction: G.auc || G.pl.some(function (p) { return p.bid != null; }), venus: G.venus, fish: G.mk && G.mk.b === 'coast', hill: G.mk && G.mk.b === 'hill', team: G.team && !G.lone, lone: G.lone, early: G.early, rich: G.rich, wine: G.wine }[k];
   return k === 'team' ? !!UI.opt.team : k === 'lone' ? !!(UI.opt.lone || UI.opt.third) : optsOn().some(function (o) { return o.k === k; });
 };
 var any = function () { var a = arguments; return function () { return [].some.call(a, plays); }; }, maps = function () { var a = [].slice.call(arguments); return function () { return !inGame() || a.indexOf(G.map) >= 0; }; }, when = function (k, b) { return plays(k) ? [b] : []; };
@@ -110,6 +110,9 @@ var PAGES = function () { return [
   ['row', function () { return card(kind('dual')); }, 'Two in one', 'Magistrate, Contractor and Purveyor: choose one of the two roles.'],
   ['row', god('rose'), 'Rose', 'The seventh patron: 2 points per region with 2 or more of your houses, up to 14.'],
   ['line', 'The Potter lies in deck II. Four cards of decks I to IV give way to the new ones.']] },
+ { id: 'winedisplay', on: any('wine'), title: 'Box: Partners, wine display', blocks: [
+  ['line', 'The other side of the card display. Extra cost of slots 1 to 7:'],
+  ['line', 'nothing, any good, any good, wine, cloth, any good and wine, wine and cloth.']] },
  { id: 'teams', on: any('team'), title: 'Box: Partners, teams', blocks: [
   ['step', '4 or 6 players in teams of two. Partners sit opposite and add up their points.'],
   ['step', 'One plays a card. Then the partner does the <b>same action</b>, without a card.'],
@@ -150,7 +153,7 @@ var PAGES = function () { return [
   ['table', [['Map', 'Players', 'Regions', 'Cities'], ['Strait', '2 to 5', '10', '28'], ['Western Coast', '2 to 5', '9', '23'], ['Archipelago', '2 to 6', '10', '25'], ['Two Seas', '2 to 6', '12', '30'], ['Two Seas, east side', '2, 3', '9', '22'], ['Copper Island', '2 to 6', '12', '30'], ['Misty Isle', '2 to 4', '10', '23'], ['River Forts', '2 to 5', '12', '30'], ['Twin Coasts', '2 to 5', '10', '25'], ['Narrow Island', '2 to 5', '8', '20'], ['Great River', '2 to 5', '10', '22'], ['Bull Island', '2 to 5', '9', '20'], ['Three Islands', '2 to 5', '9', '22'], ['Seven Quarters', '2 to 5', '7', '25'], ['Volcano', '2 to 5', '9', '23']]],
   ['line', 'Pick a map under <b>Maps and options</b>. The start town of the map takes the place of Caput.'],
   ['line', '<b>Two Seas:</b> carts may cross the strait from Brundara to Apolona for 1 step, but never stop on it.'],
-  ].concat(plays('salt') ? [] : [['line', 'On the Strait and Western Coast maps some cities always make the same good: tools (A), wine (B), cloth (C) or brick (D).']]) },
+  ].concat(plays('salt') ? [] : [['line', 'On the Strait and Western Coast maps some cities always make the same good: grain (A), tools (B), wine (C) or brick (D).']]) },
  { id: 'north', on: maps('misty', 'rivers'), title: 'Maps: Misty Isle, River Forts', blocks: [
   ['line', '<b>Misty Isle:</b> your cart starts in Londana, your ship in Itiona. New carts and ships start there too.'],
   ['line', '<b>River Forts:</b> ships use the rivers. Any number of ships may share a river line.'],

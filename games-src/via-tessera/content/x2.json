@@ -1,0 +1,537 @@
+{
+ "box": "x2",
+ "source": "photo (forum overview sheet, forum board, city tiles, both maps)",
+ "forum_tiles": [
+  {
+   "key": "store",
+   "colour": "blue",
+   "with": null,
+   "effect": "4 more storehouse spaces, and 1 brick now",
+   "copies": 1
+  },
+  {
+   "key": "guest",
+   "colour": "blue",
+   "with": "arch",
+   "effect": "Build 1 house a turn next to a rival’s piece beside yours",
+   "copies": 1
+  },
+  {
+   "key": "path",
+   "colour": "blue",
+   "with": "arch",
+   "effect": "1 more step for your Builder",
+   "copies": 1
+  },
+  {
+   "key": "guild",
+   "colour": "blue",
+   "with": "arch",
+   "effect": "Every house costs 1 coin less",
+   "copies": 1
+  },
+  {
+   "key": "crier",
+   "colour": "blue",
+   "with": "dipl",
+   "effect": "Your Envoy may copy a card in the market",
+   "copies": 1
+  },
+  {
+   "key": "kiln",
+   "colour": "blue",
+   "with": "merc",
+   "effect": "When you buy bricks, the first is free",
+   "copies": 1
+  },
+  {
+   "key": "haggle",
+   "colour": "blue",
+   "with": "merc",
+   "effect": "1 more coin for every good you sell",
+   "copies": 1
+  },
+  {
+   "key": "whole",
+   "colour": "blue",
+   "with": "merc",
+   "effect": "Trade 3 kinds of goods, not 2",
+   "copies": 1
+  },
+  {
+   "key": "clerk",
+   "colour": "blue",
+   "with": "pref",
+   "effect": "Sell 1 bonus good at once",
+   "copies": 1
+  },
+  {
+   "key": "tax",
+   "colour": "blue",
+   "with": "pref",
+   "effect": "Making goods also pays the coins of that marker",
+   "copies": 1
+  },
+  {
+   "key": "spy",
+   "colour": "blue",
+   "with": "pref",
+   "effect": "A Governor may act as an Envoy",
+   "copies": 1
+  },
+  {
+   "key": "broker",
+   "colour": "blue",
+   "with": "sen",
+   "effect": "Pay extra cloth in the market with any good",
+   "copies": 1
+  },
+  {
+   "key": "taster",
+   "colour": "blue",
+   "with": "trib",
+   "effect": "With a Herald, swap 1 good for 1 salt",
+   "copies": 1
+  },
+  {
+   "key": "caravan",
+   "colour": "green",
+   "with": null,
+   "effect": "Swap 2 goods for 2 salt",
+   "copies": 1
+  },
+  {
+   "key": "smiths",
+   "colour": "green",
+   "with": null,
+   "effect": "1 tool for every 3 regions with your house",
+   "copies": 1
+  },
+  {
+   "key": "guide",
+   "colour": "green",
+   "with": null,
+   "effect": "Move your carts and ships as with a Builder",
+   "copies": 1
+  },
+  {
+   "key": "farm",
+   "colour": "green",
+   "with": null,
+   "effect": "Take 1 brick and 1 grain",
+   "copies": 1
+  },
+  {
+   "key": "loan",
+   "colour": "green",
+   "with": "arch",
+   "effect": "Build 1 house without paying coins",
+   "copies": 1
+  },
+  {
+   "key": "gift",
+   "colour": "green",
+   "with": "arch",
+   "effect": "Build houses this turn without bricks",
+   "copies": 1
+  },
+  {
+   "key": "miner",
+   "colour": "green",
+   "with": "arch",
+   "effect": "Build 1 house in a salt city for 1 tool",
+   "copies": 1
+  },
+  {
+   "key": "found",
+   "colour": "green",
+   "with": null,
+   "effect": "A free house in any brick city, no piece needed",
+   "copies": 1
+  },
+  {
+   "key": "toll",
+   "colour": "green",
+   "with": null,
+   "effect": "2 coins for every region with your house",
+   "copies": 1
+  },
+  {
+   "key": "recruit",
+   "colour": "green",
+   "with": null,
+   "effect": "Place 1 cart or ship for 5 coins",
+   "copies": 1
+  },
+  {
+   "key": "grain",
+   "colour": "green",
+   "with": null,
+   "effect": "Buy up to 5 grain for 2 coins each",
+   "copies": 1
+  },
+  {
+   "key": "sack",
+   "colour": "green",
+   "with": null,
+   "effect": "Take 1 salt",
+   "copies": 1
+  },
+  {
+   "key": "quarter",
+   "colour": "green",
+   "with": null,
+   "effect": "Take the bonus good of a region that still shows it",
+   "copies": 1
+  },
+  {
+   "key": "triumph",
+   "colour": "green",
+   "with": "end",
+   "effect": "5 points at the end of the game",
+   "copies": 1
+  }
+ ],
+ "cards_taken_back_for_place": [
+  4,
+  6,
+  8,
+  10
+ ],
+ "salt_takes_the_place_of": {
+  "A": "food",
+  "B": "tool",
+  "C": "wine",
+  "D": "brick"
+ },
+ "maps": {
+  "strait": {
+   "cities": {
+    "portara": {
+     "letter": null,
+     "region": null,
+     "land": "amastra ankyra apella appara fillipa iliona",
+     "sea": "amastra apella iliona"
+    },
+    "kerrona": {
+     "letter": "A",
+     "region": "skarnia",
+     "land": "",
+     "sea": "amastra pantara tomara"
+    },
+    "pantara": {
+     "letter": "A",
+     "region": "skarnia",
+     "land": "",
+     "sea": "kerrona sinora"
+    },
+    "tomara": {
+     "letter": "B",
+     "region": "thresia",
+     "land": "apella",
+     "sea": "amastra apella kerrona"
+    },
+    "apella": {
+     "letter": "B",
+     "region": "thresia",
+     "land": "fillipa portara tomara",
+     "sea": "portara tomara"
+    },
+    "fillipa": {
+     "letter": "B",
+     "region": "thresia",
+     "land": "apella iliona portara stovia tessala",
+     "sea": ""
+    },
+    "stovia": {
+     "letter": "B",
+     "region": "makera",
+     "land": "fillipa tessala",
+     "sea": ""
+    },
+    "tessala": {
+     "letter": "B",
+     "region": "makera",
+     "land": "delvia fillipa stovia",
+     "sea": "atenna iliona"
+    },
+    "delvia": {
+     "letter": "B",
+     "region": "achira",
+     "land": "atenna spareta tessala",
+     "sea": ""
+    },
+    "atenna": {
+     "letter": "B",
+     "region": "achira",
+     "land": "delvia spareta",
+     "sea": "gorena iliona milena spareta tessala"
+    },
+    "spareta": {
+     "letter": "B",
+     "region": "achira",
+     "land": "atenna delvia",
+     "sea": "atenna kyrene"
+    },
+    "gorena": {
+     "letter": "B",
+     "region": "achira",
+     "land": "",
+     "sea": "alesra atenna kyrene milena"
+    },
+    "iliona": {
+     "letter": "A",
+     "region": "ashara",
+     "land": "fillipa milena portara",
+     "sea": "atenna milena portara tessala"
+    },
+    "appara": {
+     "letter": "A",
+     "region": "ashara",
+     "land": "ankyra attara milena portara",
+     "sea": ""
+    },
+    "milena": {
+     "letter": "A",
+     "region": "ashara",
+     "land": "appara attara iliona",
+     "sea": "atenna attara gorena iliona"
+    },
+    "amastra": {
+     "letter": "A",
+     "region": "pontara",
+     "land": "ankyra portara sinora",
+     "sea": "kerrona portara sinora tomara"
+    },
+    "sinora": {
+     "letter": "A",
+     "region": "pontara",
+     "land": "amastra kesara",
+     "sea": "amastra pantara"
+    },
+    "ankyra": {
+     "letter": "A",
+     "region": "pontara",
+     "land": "amastra appara kesara portara selura",
+     "sea": ""
+    },
+    "kesara": {
+     "letter": "C",
+     "region": "kappada",
+     "land": "ankyra antara sinora",
+     "sea": ""
+    },
+    "attara": {
+     "letter": "C",
+     "region": "kappada",
+     "land": "appara milena selura",
+     "sea": "alesra gazara milena salamo selura"
+    },
+    "selura": {
+     "letter": "C",
+     "region": "kappada",
+     "land": "ankyra antara attara",
+     "sea": "antara attara"
+    },
+    "antara": {
+     "letter": "C",
+     "region": "fenira",
+     "land": "kesara selura tyrena",
+     "sea": "salamo selura"
+    },
+    "salamo": {
+     "letter": "C",
+     "region": "fenira",
+     "land": "",
+     "sea": "antara attara tyrena"
+    },
+    "tyrena": {
+     "letter": "C",
+     "region": "fenira",
+     "land": "antara gazara petrona",
+     "sea": "gazara salamo"
+    },
+    "kyrene": {
+     "letter": "C",
+     "region": "lyvara",
+     "land": "zygara",
+     "sea": "gorena spareta zygara"
+    },
+    "zygara": {
+     "letter": "C",
+     "region": "lyvara",
+     "land": "alesra kyrene",
+     "sea": "alesra kyrene"
+    },
+    "alesra": {
+     "letter": "C",
+     "region": "egiora",
+     "land": "gazara petrona zygara",
+     "sea": "attara gazara gorena zygara"
+    },
+    "gazara": {
+     "letter": "C",
+     "region": "egiora",
+     "land": "alesra petrona tyrena",
+     "sea": "alesra attara tyrena"
+    },
+    "petrona": {
+     "letter": "C",
+     "region": "egiora",
+     "land": "alesra gazara tyrena",
+     "sea": ""
+    }
+   },
+   "start": "portara"
+  },
+  "coast": {
+   "cities": {
+    "saguna": {
+     "letter": null,
+     "region": null,
+     "land": "kordova novara pompala tarrega toletra",
+     "sea": "kesaria novara tarrega"
+    },
+    "brigara": {
+     "letter": "B",
+     "region": "gallesia",
+     "land": "brakara pompala salmanta",
+     "sea": "olisara"
+    },
+    "brakara": {
+     "letter": "B",
+     "region": "gallesia",
+     "land": "brigara olisara salmanta",
+     "sea": ""
+    },
+    "salmanta": {
+     "letter": "A",
+     "region": "kantabra",
+     "land": "brakara brigara pompala toletra",
+     "sea": ""
+    },
+    "pompala": {
+     "letter": "A",
+     "region": "kantabra",
+     "land": "brigara saguna salmanta tarrega toletra tolosia",
+     "sea": ""
+    },
+    "olisara": {
+     "letter": "B",
+     "region": "lusira",
+     "land": "brakara ossona toletra",
+     "sea": "brigara ossona tingara"
+    },
+    "ossona": {
+     "letter": "B",
+     "region": "lusira",
+     "land": "kordova olisara tingara",
+     "sea": "olisara tingara"
+    },
+    "kordova": {
+     "letter": "B",
+     "region": "betira",
+     "land": "novara ossona saguna tingara toletra",
+     "sea": ""
+    },
+    "tingara": {
+     "letter": "B",
+     "region": "betira",
+     "land": "kesaria kordova novara ossona",
+     "sea": "kesaria novara olisara ossona"
+    },
+    "toletra": {
+     "letter": "A",
+     "region": "tarrona",
+     "land": "kordova olisara pompala saguna salmanta",
+     "sea": ""
+    },
+    "novara": {
+     "letter": "A",
+     "region": "tarrona",
+     "land": "kordova saguna tingara",
+     "sea": "kesaria saguna tingara"
+    },
+    "tarrega": {
+     "letter": "A",
+     "region": "tarrona",
+     "land": "narbona pompala saguna",
+     "sea": "aleris kartara narbona saguna"
+    },
+    "tolosia": {
+     "letter": "A",
+     "region": "gallora",
+     "land": "genova narbona pompala",
+     "sea": ""
+    },
+    "narbona": {
+     "letter": "A",
+     "region": "gallora",
+     "land": "massila tarrega tolosia",
+     "sea": "genova massila tarrega"
+    },
+    "massila": {
+     "letter": "A",
+     "region": "gallora",
+     "land": "genova narbona",
+     "sea": "genova narbona"
+    },
+    "genova": {
+     "letter": "D",
+     "region": "etalia",
+     "land": "cesana massila ostara tolosia",
+     "sea": "aleris massila narbona"
+    },
+    "cesana": {
+     "letter": "D",
+     "region": "etalia",
+     "land": "genova ostara",
+     "sea": ""
+    },
+    "ostara": {
+     "letter": "D",
+     "region": "etalia",
+     "land": "cesana genova",
+     "sea": "aleris panara"
+    },
+    "aleris": {
+     "letter": "D",
+     "region": "tyrrena",
+     "land": "",
+     "sea": "genova karala ostara tarrega"
+    },
+    "karala": {
+     "letter": "D",
+     "region": "tyrrena",
+     "land": "",
+     "sea": "aleris kartara panara"
+    },
+    "panara": {
+     "letter": "D",
+     "region": "tyrrena",
+     "land": "",
+     "sea": "karala kartara ostara"
+    },
+    "kesaria": {
+     "letter": "B",
+     "region": "afrina",
+     "land": "tamuga tingara",
+     "sea": "kartara novara saguna tingara"
+    },
+    "tamuga": {
+     "letter": "B",
+     "region": "afrina",
+     "land": "kartara kesaria",
+     "sea": ""
+    },
+    "kartara": {
+     "letter": "B",
+     "region": "afrina",
+     "land": "tamuga",
+     "sea": "karala kesaria panara tarrega"
+    }
+   },
+   "start": "saguna"
+  }
+ }
+}

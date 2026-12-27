@@ -324,5 +324,378 @@
    },
    "source": "photo"
   }
- ]
+ ],
+ "flights": [
+  {
+   "key": "g1",
+   "level": "green",
+   "modules": [],
+   "abilities": 0,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "g2",
+   "level": "green",
+   "modules": [],
+   "abilities": 0,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "g3",
+   "level": "green",
+   "modules": [],
+   "abilities": 0,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "g4",
+   "level": "green",
+   "modules": [
+    "kero"
+   ],
+   "abilities": 0,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "g5",
+   "level": "green",
+   "modules": [
+    "intern"
+   ],
+   "abilities": 0,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "g6",
+   "level": "green",
+   "modules": [
+    "kero"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "y1",
+   "level": "yellow",
+   "modules": [
+    "intern"
+   ],
+   "abilities": 0,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "y2",
+   "level": "yellow",
+   "modules": [
+    "kero"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "y3",
+   "level": "yellow",
+   "modules": [
+    "wind"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "y4",
+   "level": "yellow",
+   "modules": [
+    "ice"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "y5",
+   "level": "yellow",
+   "modules": [
+    "leak"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "y6",
+   "level": "yellow",
+   "modules": [
+    "kero"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "y7",
+   "level": "yellow",
+   "modules": [
+    "leak"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "r1",
+   "level": "red",
+   "modules": [
+    "kero",
+    "real"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "r2",
+   "level": "red",
+   "modules": [
+    "kero",
+    "intern"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "r3",
+   "level": "red",
+   "modules": [
+    "wind",
+    "leak"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "r4",
+   "level": "red",
+   "modules": [
+    "leak",
+    "ice"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "r5",
+   "level": "red",
+   "modules": [
+    "kero",
+    "wind"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "b1",
+   "level": "black",
+   "modules": [
+    "wind",
+    "ice"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "b2",
+   "level": "black",
+   "modules": [
+    "kero",
+    "real"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "b3",
+   "level": "black",
+   "modules": [
+    "kero",
+    "real"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  }
+ ],
+ "abilities": [
+  {
+   "key": "antic",
+   "copies": 1,
+   "when": "every round, before the first player places their first die",
+   "effect": "the first player may reroll one of their dice",
+   "source": "photo"
+  },
+  {
+   "key": "adapt",
+   "copies": 1,
+   "when": "once per game for EACH player, on an unplaced die",
+   "effect": "turn it to the opposite face",
+   "source": "photo"
+  },
+  {
+   "key": "mastery",
+   "copies": 1,
+   "when": "the two engine dice are equal",
+   "effect": "gain a reroll token if one is left",
+   "source": "photo"
+  },
+  {
+   "key": "control",
+   "copies": 1,
+   "when": "the two axis dice are equal",
+   "effect": "gain a coffee token",
+   "source": "photo"
+  },
+  {
+   "key": "sync",
+   "copies": 1,
+   "when": "once a round, when at least one landing gear die and one flaps die are down",
+   "effect": "roll the traffic die; the co-pilot places it on any free panel space, colour ignored, as an extra die",
+   "source": "photo"
+  },
+  {
+   "key": "together",
+   "copies": 1,
+   "when": "once a round, at any time",
+   "effect": "one player puts a die on the card, the other must add one if able; swap the values, take them back",
+   "source": "photo"
+  }
+ ],
+ "panel": {
+  "source": "photo",
+  "spaces": {
+   "axis": "1 blue, 1 orange (must be filled)",
+   "engines": "1 blue, 1 orange (must be filled)",
+   "radio": "1 blue, 2 orange",
+   "gear": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "flaps": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "brakes": [
+    2,
+    4,
+    6
+   ],
+   "coffee": "3, either colour",
+   "coffee_tokens": 3
+  },
+  "speed_gauge": {
+   "numbers": "2 to 12",
+   "blue_marker_starts_after": 4,
+   "orange_marker_starts_after": 8
+  },
+  "brake_gauge": {
+   "numbers": "2 to 6",
+   "marker_starts_before": 2
+  },
+  "axis": "2 steps to each side; the third step is a spin"
+ },
+ "boards": {
+  "source": "photo",
+  "wind_dial": [
+   3,
+   3,
+   2,
+   2,
+   1,
+   0,
+   -1,
+   -2,
+   -2,
+   -3,
+   -3,
+   -3,
+   -2,
+   -2,
+   -1,
+   0,
+   1,
+   2,
+   2,
+   3
+  ],
+  "wind_dial_note": "clockwise from the start mark; head wind: ring turned upside down, so it starts opposite, at -3",
+  "fuel": {
+   "start": 20,
+   "lowest": 0,
+   "unused_round": -6,
+   "spaces": 1
+  },
+  "ice_brakes": {
+   "columns": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "top": "pilot",
+   "bottom": "either"
+  },
+  "trainee": {
+   "tokens": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "spaces": "1 blue, 1 orange"
+  },
+  "standard_altitude": {
+   "gy": "6000 reroll; 5000; 4000; 3000; 2000 reroll; 1000; 0",
+   "rb": "6000 reroll; 5000; 4000; 3000; 2000; 1000; 0",
+   "first": "blue at 6000, then alternating"
+  }
+ }
 }

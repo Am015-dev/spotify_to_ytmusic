@@ -35,6 +35,7 @@
     // early = each player's points are noted at their first Herald and paid once in coins (the points never count for the score)
     if (o.rich) G.rich = true;
     if (o.salt) G.salt = true;
+    if (o.wine) G.wine = true;   // the other side of the card display; a map with its own display wins
     if (o.fish || o.hill) G.mk = { b: o.hill ? 'hill' : 'coast', pos: [], coins: D.FMARKET[o.hill ? 'hill' : 'coast'].map(function () { return 0; }) };   // the fish market
     if (o.lone) { var li = D.LONE.level(o.lvl), lv = D.LONE.LEVELS[li]; G.lone = { mode: o.lone, lvl: li, start: o.start != null ? o.start : lv.start, fst: (o.first || 0) % (o.lone === 'solo' ? 1 : 2) }; }
     if (o.lone) { if (o.lone === 'coop') G.team = true; } else if (o.team) G.team = true; else if (o.venus) G.venus = true;   // the Partners box: solo cards or team play
@@ -54,9 +55,9 @@
     var byLetter = {};
     D.CITIES.forEach(function (c) { if (c.L) (byLetter[c.L] = byLetter[c.L] || []).push(c.id); });
     for (var L in byLetter) {
-      // one salt token per letter: an extra city on the maps made for it, else it takes the place of a token. Without salt those cities make another good
+      // one salt token per letter: an extra city on the maps made for it, else it takes the place of that letter's swap token. Without salt the extra city gets that token
       var base = D.TOKENS[L].slice(), extra = byLetter[L].length > base.length;
-      if (G.salt && !extra) base.splice(Math.floor(rnd(G) * base.length), 1);
+      if (G.salt && !extra) base.splice(base.indexOf(D.SALT_SWAP[L]), 1);
       if (G.salt) base.push('salt'); else if (extra) base.push(D.SALT_SWAP[L]);
       var toks = shuffle(G, base);
       byLetter[L].forEach(function (id, k) { G.city[id] = { g: toks[k], h: [] }; });
@@ -331,9 +332,10 @@
   VT.incoming = function (G, pi) { return G.inc && G.inc[pi] || null; };
 
   // ---- card prices ----
-  VT.surcharge = function (slot) { return (D.M.SURCH || D.SURCHARGE)[slot] || {}; };
+  function surAll(G) { return D.M.SURCH || (G && G.wine ? D.WINE_SURCHARGE : D.SURCHARGE); }
+  VT.surcharge = function (slot, G) { return surAll(G)[slot] || {}; };
   VT.cardCost = function (G, slot, consul, pi) {
-    var id = G.disp[slot], SUR = D.M.SURCH || D.SURCHARGE; if (id == null) return null;
+    var id = G.disp[slot], SUR = surAll(G); if (id == null) return null;
     var cost = { coins: 0, goods: emptyGoods(), any: 0 };
     var cg = D.CARDS[id].cost; for (var g in cg) cost.goods[g] += cg[g];
     if (!consul) { var sc = SUR[slot] || {}; var broker = pi != null && has(G.pl[pi], 'broker'); for (var k in sc) { if (k === 'any' || broker) cost.any += sc[k]; else cost.goods[k] += sc[k]; } }

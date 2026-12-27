@@ -444,5 +444,277 @@
    "rows": "6000 reroll; 5000 t; 4000 t; 3000 tv; 2000 tv; 1000; 0 v",
    "source": "photo"
   }
- }
+ },
+ "flights": [
+  {
+   "key": "x3fg",
+   "level": "green",
+   "modules": [
+    "kero"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "altitude": "B",
+   "source": "photo"
+  },
+  {
+   "key": "x3cg",
+   "level": "green",
+   "modules": [
+    "alarm"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x3jg",
+   "level": "green",
+   "modules": [],
+   "abilities": 1,
+   "copies": 1,
+   "altitude": "A",
+   "source": "photo"
+  },
+  {
+   "key": "x3dy",
+   "level": "yellow",
+   "modules": [],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x3zy",
+   "level": "yellow",
+   "modules": [
+    "glide",
+    "ice"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x3wy",
+   "level": "yellow",
+   "modules": [
+    "belly",
+    "alarm",
+    "kero"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x3oy",
+   "level": "yellow",
+   "modules": [
+    "intern"
+   ],
+   "abilities": 0,
+   "copies": 1,
+   "altitude": "B",
+   "start": 5000,
+   "source": "photo"
+  },
+  {
+   "key": "x3ay",
+   "level": "yellow",
+   "modules": [
+    "leak"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "altitude": "A",
+   "source": "photo"
+  },
+  {
+   "key": "x3sy",
+   "level": "yellow",
+   "modules": [
+    "intern"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "start": 5000,
+   "source": "photo"
+  },
+  {
+   "key": "x3or",
+   "level": "red",
+   "modules": [
+    "kero",
+    "intern"
+   ],
+   "abilities": 0,
+   "copies": 1,
+   "altitude": "D",
+   "start": 5000,
+   "source": "photo"
+  },
+  {
+   "key": "x3cr",
+   "level": "red",
+   "modules": [
+    "alarm"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "altitude": "C",
+   "source": "photo"
+  },
+  {
+   "key": "x3wr",
+   "level": "red",
+   "modules": [
+    "belly",
+    "alarm",
+    "kero",
+    "wind"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x3ar",
+   "level": "red",
+   "modules": [
+    "leak",
+    "real"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "altitude": "C",
+   "source": "photo"
+  },
+  {
+   "key": "x3nr",
+   "level": "red",
+   "modules": [
+    "head",
+    "ice"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x3jr",
+   "level": "red",
+   "modules": [
+    "wind"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "altitude": "C",
+   "source": "photo"
+  },
+  {
+   "key": "x3fb",
+   "level": "black",
+   "modules": [
+    "alarm",
+    "wind",
+    "intern"
+   ],
+   "abilities": 0,
+   "copies": 1,
+   "altitude": "D",
+   "source": "photo"
+  },
+  {
+   "key": "x3sb",
+   "level": "black",
+   "modules": [
+    "kero",
+    "real"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "start": 5000,
+   "source": "photo"
+  },
+  {
+   "key": "x3zb",
+   "level": "black",
+   "modules": [
+    "glide",
+    "ice"
+   ],
+   "abilities": 1,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x3db",
+   "level": "black",
+   "modules": [
+    "alarm"
+   ],
+   "abilities": 2,
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "key": "x3nb",
+   "level": "black",
+   "modules": [
+    "kero",
+    "head",
+    "ice",
+    "intern"
+   ],
+   "abilities": 0,
+   "copies": 1,
+   "source": "photo"
+  }
+ ],
+ "alarms": [
+  {
+   "system": "conc",
+   "die": 1,
+   "colour": "either",
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "system": "brakes",
+   "die": 2,
+   "colour": "orange",
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "system": "gear",
+   "die": 3,
+   "colour": "orange",
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "system": "flaps",
+   "die": 4,
+   "colour": "blue",
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "system": "radio0",
+   "die": 5,
+   "colour": "orange",
+   "copies": 1,
+   "source": "photo"
+  },
+  {
+   "system": "radio1",
+   "die": 6,
+   "colour": "blue",
+   "copies": 1,
+   "source": "photo"
+  }
+ ],
+ "penguins": 6
 }

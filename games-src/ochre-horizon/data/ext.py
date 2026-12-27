@@ -35,7 +35,7 @@ co('hf1','Gantry and Daughters','b',44,'We build it, then we ask what it is.',st
 co('hf2','Longline Relay','se',38,'We heard that. We hear everything.',start=[P('ti',1),DRAW(1)],effect=[ONTAG('earth',DRAW(1))],pic='space|sat@10,.9,30|globe@-32,.8,20')
 co('hf3','Patchwork Union','',47,'Mend the weakest seam first.',action=[ACT([L('mc',4)],O_('lowprod',n=1))],pic='day|net@0,1|people@0,.7')
 co('hf4','Juniper Fund','e',37,'Small seeds, long patience.',first=[O_('openers',n=3)],effect=[DISC(2,'science')],pic='green|sprout@-14,1.3|coins@26,.9')
-co('hf5','Goodname House','e',48,'A good name is worth more than ore.',first=[O_('freeprize')],effect=[EFF('onVP',do=[G('mc',3)])],pic='room|statue@0,1.2|flags@0,1,20')
+co('hf5','Goodname House','e',45,'A good name is worth more than ore.',start=[G('mc',3)],first=[O_('freeprize')],effect=[EFF('onVP',do=[G('mc',3)])],pic='room|statue@0,1.2|flags@0,1,20')
 op_('o01','Rich Uncle on the Line','e',[P('mc',4),G('mc',3)],pic='room|phone@-12,1.2|coins@28,1')
 op_('o02','Glass Walls Everywhere','p',[P('plant',2),P('mc',-1)],pic='green|greenhouse@0,1.2|')
 op_('o03','First Pipe to the Shore','w',[OC(),P('energy',2),L('mc',3)],pic='sea|pump@0,1.2|')
