@@ -93,13 +93,13 @@
 
   // ---------------------------------------------------------------- layout (logical px)
   function layout(port, W, H) {
-    var L = { port: port, W: W, H: H }, three = [0, 1, 2];
+    var L = { port: port, W: W, H: H }, three = [0, 1, 2], up = U.b3 ? port ? 16 : 30 : 0;   // up: ?look=3d (book3d.js) gives the standing Sleepers more height
     if (port) {
       var ex = Math.max(0, H - 720), a = Math.round(ex * 0.08), g = Math.round(ex * 0.1), y = 44;   // taller phones: bigger cards, wider gaps
       L.btn = [[4, 2], [46, 2], [W - 44, 2]]; L.goal = { x: 92, y: 2, w: 258, h: 40 };
       L.seat = { x: 4, y: y + g / 2, w: 346, h: 45, gap: 4, col: false }; L.fav = { x: 360, y: y + g / 2, s: 29 };
       y += 49 + g; L.board = { x: 2, y: y, w: 396 }; y += 9;
-      L.wake = { x: 11, y: y, sw: 32, sh: 48, step: 34, gap: 24 }; y += 54;
+      L.wake = { x: 11, y: y - up / 2, sw: 32, sh: 48 + up * 1.4, step: 34, gap: 24 }; y += 54 + up;
       L.ch = 56 + a; L.cw = 44; L.cx = 58; L.cstep = 47.6; L.plaq = { x: 9, w: 45 };
       L.rows = three.map(function (r) { return { y: y + r * (L.ch + 4), h: L.ch }; }); y += 3 * (L.ch + 4) + 2;
       L.ph = 52 + a; L.river = { y: y, h: L.ph }; L.rstep = 43; L.rw = 40; L.piles = { x: 277, step: 39, w: 34, h: 36 + a };
@@ -112,11 +112,11 @@
     } else {
       L.btn = [[12, 4], [60, 4], [W - 52, 4]]; L.goal = { x: 430, y: 4, w: 420, h: 40 };
       L.seat = { x: 12, y: 50, w: 264, h: 514, gap: 14, col: true };
-      L.board = { x: 288, y: 50, w: 704, h: 425 };
-      L.wake = { x: 304, y: 64, sw: 50, sh: 64, step: 56, gap: 44 };
+      L.board = { x: 288, y: 50, w: 704, h: 425 + up };
+      L.wake = { x: 304, y: 64 - up * .3, sw: 50, sh: 64 + up * 1.25, step: 56, gap: 44 };
       L.ch = 78; L.cw = 74; L.cx = 390; L.cstep = 85; L.plaq = { x: 304, w: 76 };
-      L.rows = three.map(function (r) { return { y: 135 + r * 82, h: 78 }; });
-      L.ph = 80; L.river = { y: 383, h: 80 }; L.rstep = 78; L.rw = 72; L.piles = { x: 790, step: 65, w: 56, h: 62 };
+      L.rows = three.map(function (r) { return { y: 135 + up + r * 82, h: 78 }; });
+      L.ph = 80; L.river = { y: 383 + up, h: 80 }; L.rstep = 78; L.rw = 72; L.piles = { x: 790, step: 65, w: 56, h: 62 };
       L.chain = { x: 288, y: 644, w: 704, h: 28 };
       L.ghead = { x: 1008, y: 58, w: 252, h: 30 }; L.gems = { x: 1013, y: 90, w: 118, h: 45, step: 124, perRow: 2, rowStep: 51, fx: 1013, fy: 63 }; L.tray = { x: 1000, y: 50, w: 268, h: 336 };
       L.fav = { x: 1108, y: 303, s: 52 };
@@ -265,7 +265,7 @@
   function tagHTML(x, y, w) { return '<span class="who" style="left:' + (x + w / 2 - 40) + 'px;top:' + (y - 15) + 'px;background:' + COL[(U.view || U.G).seats[U.tagBy].color] + '">' + NAMES[U.tagBy] + '</span>'; }
   function lay(G) {   // wide table: the Gem box stands at the height of the hand; in the later chapters their own panel has that place
     if (L.port) return; var d = G.stage ? 0 : 230; L.tray.y = 50 + d; L.ghead.y = 58 + d; L.gems.y = 90 + d; L.gems.fy = 63 + d; L.fav.y = 303 + d;
-    var two = U.pend && (U.pend.k === 'wake' || U.pend.k === 'gemTo') ? 24 : 0; L.line.h = 38 + two; L.hand.y = 525 + two; L.deck.y = 526 + two; L.stones.y = 555 + two; L.chain.y = 644 + two;   // three long answers: the question stands above them, in the middle
+    var two = U.pend && (U.pend.k === 'wake' || U.pend.k === 'gemTo') ? 24 : 0; L.line.h = 38 + two; if (U.b3) { L.line.y = 516; two += 33; } L.hand.y = 525 + two; L.deck.y = 526 + two; L.stones.y = 555 + two; L.chain.y = Math.min(690, 644 + two);   // three long answers: the question stands above them, in the middle
   }
   function render() {
     if (!U.view) U.me = U.G.solo && !U.G.over ? U.G.cur : U.G.solo ? U.me : 0;

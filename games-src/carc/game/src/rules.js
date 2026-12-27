@@ -314,7 +314,7 @@ const PAGES=[
  {id:'chips2',title:'Map markers, maps 4 to 11',blocks:[
   ['line','Low Coast: before you draw, pay a marker of an island\u2019s colour and take the open tile of one of its two stacks instead. The game ends with the bag.'],
   ['line','Sunny Cape: a marker you take goes out again, face up, on a free square in the rows of its colour. Whoever covers it scores double, and it is gone. A square with banners pays 2 for each at once.'],
-  ['line','Eastern Plains and Western Range: a marker lets you look at one hidden tile on a square of its colour. Then it is out of the game.'],
+  ['line','Eastern Plains, Western Range and Coast to Coast (both joined): a marker lets you look at one hidden tile on a square of its colour. Then it is out of the game.'],
   ['line','A tile laid beside a hidden tile turns it over. If it fits there, it is laid: 2 points. If not, it is out of the game: 2 points lost. Your follower goes only on the tile you laid first.'],
   ['line','Northern Fjords: a tile beside a printed town takes the two markers there. A finished road pays 1 more for each tile and each marker colour you spend.'],
   ['line','A road that reaches a sight has the colour of that sight for free. At the end of the game nothing of this counts.'],
@@ -370,6 +370,7 @@ const PAGE_ON={river:'river r2 r3',taverns:'ic',merchants:'tb',crown:'kr',wyrm:'
 const PAGE_PARTS={small1:[['sg sk','sieges',2],['sh cz','shrines',2],['cz','',1],['fe','festival',1]],small2:[['cs c2','field signs',1],['c2','',1],['ph','shadow helper',1],['lb','little buildings',1]],small4:[['mg','mage and witch',2],['wr','wind roses',3]],small3:[['go','gold',3],['fl','gliders',2]]};
 for(const p of PAGES){const ks=PAGE_ON[p.id],parts=PAGE_PARTS[p.id],all=p.blocks;if(ks)p.on=()=>{const e=G&&G.ex&&!G.over&&G.order.length?G.ex:UI.setup||{},has=q=>q.split(' ').some(k=>e[k]);
   if(parts){const on=parts.filter(q=>has(q[0])),t=on.map(q=>q[1]).filter(Boolean).join(', ');let i=0;p.blocks=[];for(const q of parts){if(has(q[0]))p.blocks.push(...all.slice(i,i+q[2]));i+=q[2]}if(t)p.title=t[0].toUpperCase()+t.slice(1)}
+  if(p.id==='villages')p.blocks=(e.mp?[['line','<b>This game: '+VILS[e.vil||0][0]+'.</b>']]:[]).concat(all);   // which of the three rules is on
   return has(ks)}}
 GXR.init({key:'rampart-and-vine',title:'How to play',pages:PAGES,onClose:()=>schedAI(),
   colors:{paper:'#fbf3e0',ink:'#2d2016',soft:'#554332',line:'#e0cda6',head:'#6b1c2c',headInk:'#fdf1d8',go:'#a94a29',goInk:'#ffffff',tile:'#e7dcbb'}});

@@ -393,3 +393,15 @@ html.rd.rd:not(.ph) .mine .gear:has(.gchip:nth-of-type(4)) .gchip .xr{display:no
 html body .gx-bar h1 span{font-family:inherit!important}
 /* a rival's blue shield says what it is, where the seat has room */
 .strw{display:none}html.rd.ph-p .opps:is(.n1,.n2) .opp.seat .strw,html.rd.ph-p #phopps:not(:has(.opp:nth-child(3))) .opp.seat .strw{display:inline-block!important;font:600 14px/24px var(--hand);color:#f6e7c4;margin-left:4px;vertical-align:top}
+
+/* four or more monsters: on a phone two rows of small name-and-level cards, on a wide screen smaller cards, so nothing overlaps or leaves the table */
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4)){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important;grid-column:1/-1!important;width:100%!important;margin:0!important}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4))>.mon{width:auto!important;min-width:0;transform:none!important;margin:0!important}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4)) .card{display:flex!important;flex-direction:column;align-items:center;gap:2px;width:100%!important;height:96px!important;min-height:0!important;max-height:96px!important;overflow:hidden;margin:0!important;padding:4px 2px!important;transform:none!important}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4)) .card>:not(.cn):not(.aw){display:none!important}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4)) .card>.aw{display:block!important;position:relative;width:100%;flex:1;min-height:40px}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4)) .card .aw>:not(.tag){display:none!important}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4)) .card .tag{display:grid!important;place-items:center;position:absolute!important;left:50%!important;top:0!important;right:auto!important;transform:translateX(-50%)}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4)) .card .cn{font-size:13px!important}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4))>.mon>:not(.card){display:none}
+html:not(.ph) .arena .row.mons:has(>.mon:nth-child(5)){zoom:.72}

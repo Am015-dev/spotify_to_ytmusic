@@ -133,6 +133,12 @@
       debrief: 'Level 10 from a monster kill: you won the dungeon.' }
   ];
   lessons.forEach(function (s) { s.moves = function () { return L.n; }; });
+  // where a lesson's goal differs from the usual advice, the line and the glow follow the goal
+  var FOCUS = {
+    sell: { at: 'main', say: 'Tap Sell, pick items worth 1,000 gold', no: function () { return true; } },
+    charity: { at: 'post', say: 'Tap End turn and keep both level cards', no: function (id) { return /^l[12]$/.test(G.C[id]); } },
+    warrior: { at: 'combat', say: 'Tap Fight: a Warrior wins ties', no: function () { return true; } } };
+  window.DKLS = function () { return L.on && G && G.les ? FOCUS[GXST.state().id] : null; };
   // ---- hooks while a lesson runs: scripted rivals and dice, nothing saved over the player's real game
   function hook() {
     var of = refresh; refresh = function () {
@@ -157,7 +163,7 @@
       if (e.detail.type === 'close' && L.on) { L.on = 0; window.TUTG = false; UI.pause = false; clearTimeout(window.aiTimer); window.aiTimer = null; if (G && G.les) { G = null; UI.info = true; BF.pick = null; BF.ask = null; try { GXH.hide(); } catch (x) { } render(); } }
     });
     // the title screen and the menu list Lessons (ui.js asks tutBtn for a button); the top-bar button sits under the title card on a phone
-    window.tutBtn = function (cls) { return G && G.mode === 'net' && !G.winner ? '' : '<button class="' + cls + '" type="button" data-lessons="1">Lessons</button>'; };
+    window.tutBtn = function (cls) { return G && G.mode === 'net' && !G.winner ? '' : '<button class="' + cls + '" type="button" data-lessons="1">Lessons<small class="qsum">New here? Start with these</small></button>'; };
     document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-lessons]'); if (b) { e.stopPropagation(); try { GX.close(); } catch (x) { } GXST.picker(); } }, true);
     window.DKL = { L: L, stage: stage, give: give, inst: inst };
     if (!G) render();   // the title was drawn before tutBtn existed
@@ -170,13 +176,13 @@
     var slot = function () {
       var st = GXST.state(), bar = document.querySelector('.gx-bar'), mine = document.querySelector('.tbl .mine'), opps = q1('.tbl .opps', '#phopps')();
       if (!document.documentElement.classList.contains('ph') || st.phase === 'picker' || !bar || !mine) return null;
-      var rival = opps && (st.id === 'curse' || G && G.phase === 'charity' || !!opps.querySelector('[data-bfz]')), top = (rival ? opps : bar).getBoundingClientRect().bottom + 2;
-      var score = rival ? null : q1('.arena .sline')();   // in a fight the score must stay in view: the card goes over the header and stops above it
+      var skip = q1('#phchip.p2skip')(), rival = opps && (st.id === 'curse' || G && G.phase === 'charity' || !!opps.querySelector('[data-bfz]')), top = (rival ? opps : bar).getBoundingClientRect().bottom + 2;
+      var score = rival || skip ? null : q1('.arena .sline')();   // in a fight the score must stay in view: the card goes over the header and stops above it
       return { left: 6, top: score ? 4 : top, right: innerWidth - 6, bottom: score ? score.getBoundingClientRect().top - 2 : mine.getBoundingClientRect().top - 2 };
     };
     GXST.init({ game: 'doorkick-dungeon', scenarios: lessons, phoneSlot: slot, noBtn: true,   // the title and the menu list Lessons (tutBtn): no extra button that lands off screen
      
-      keepClear: ['.gx-bar', '.hand', '.mine .top', '.mine .gear', '#prompt', '.fbtns', '.opps', '#phopps'],
+      keepClear: ['.gx-bar', '.pile', '.trk', '.hand', '.mine .top', '.mine .gear', '#prompt', '.fbtns', '.opps', '#phopps'],
       settled: function () { return !!G && G.les && !BF.kicking && !document.getElementById('bfrev') && !UI.busy && UI.pass == null && (!!G.winner || sideToAct() === 0 || G.active !== 0); } });
   };
   setTimeout(go, 300);
