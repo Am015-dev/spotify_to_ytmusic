@@ -217,13 +217,18 @@
       case 25: return q.gone('pillar') < 12 ? of('Pillars', q.gone('pillar'), 12) : 'Get out';
     } return 'Foes left ' + q.foes();
   };
+  // does the boss alone decide this place? Asked of the goal itself: all foes still there, the boss beaten. Then the rest is only in the way
+  var ALONE = {}; R.alone = function (G) {
+    var s = sc(G); if (!on(G) || !s.boss || s.drink || !s.win) return false; if (ALONE[s.id] != null) return ALONE[s.id];
+    var q = new Proxy({}, { get: function (_, k) { return k === 'killed' ? function (t) { return t === s.boss ? 1 : 0; } : k === 'foes' ? function () { return 9; } : function () { return 0; }; } }); return (ALONE[s.id] = !!s.win(q));
+  };
   // whom the helper should fight: in some places hitting the wrong one helps nobody
   R.wise = function (G, list) {
     if (!on(G)) return list; var s = sc(G), me = s.arena && G.act && E.fig(G, G.act.id); if (s.arena) list = list.filter(function (o) { return (o.tag === 'fan') === !!(me && me.cls !== 'ringer'); }); var only = function (f) { var l = list.filter(f); return l.length ? l : list; };
     if (s.drink && list.some(function (o) { return o.kind === 'boss'; })) return only(function (o) { return o.kind === 'boss'; });
     if (s.ward) { var shut = keys(G, function (h) { return h.t === 'door' && !h.open; }).length; return shut || list.some(function (o) { return !s.ward[o.type]; }) ? list.filter(function (o) { return !s.ward[o.type]; }) : list; }   // nothing hurts him yet: leave him, open the next door
     if (s.hard) { var P = things(G, 'pillar'), back = Math.max.apply(null, [0].concat([1, 2, 3, 4].filter(function (n) { return Q(G).left('pillar') && (!Q(G).open(n) || P.some(function (o) { return rooms(G, n).indexOf(o.rm) >= 0; })); }))); return list.filter(function (o) { return !s.hard[o.type] && (o.kind !== 'obj' || rooms(G, back).indexOf(o.rm) >= 0); }); }
-    if (s.id === 317 || s.id === 306 || s.id === 312 || s.id === 319) {   // only the boss or the things count: the rest only when it stands in the way. None in sight: on to the next door
+    if (R.alone(G) || s.id === 306 || s.id === 312 || s.id === 319) {   // only the boss or the things count: the rest only when it stands in the way. None in sight: on to the next door
       var l = list.filter(function (o) { return o.kind === 'boss' || o.kind === 'obj' || E.liveHeroes(G).some(function (h) { return h.pos && E.dist(h.pos, o.pos) <= 2; }); });
       return l.length || keys(G, function (h, k) { return h.t === 'door' && !h.open && !h.lock && E.seen(G, k); }).length ? l : list;
     }
