@@ -41,3 +41,45 @@ done-when: a Playwright script of yours (Chromium with --use-gl=swiftshader or -
 dont: Edit other games, engine.js, puzzle.js, ai.js or content. No downloads. No model names or AI attribution.
 difficulty: hard
 kind: change
+
+## 4 The playable table
+files: games-src/whisperwood/src/, games-src/whisperwood/build.py, games-src/scripts/build-all.py, games-src/scripts/modmap.py, games-src/.gitignore
+do: Read whisperwood/DESIGN.md (binding, all of it), rules-notes.md, engine.js, ai.js, src/signs.js, src/flat.js and the header of src/wood3d.js. As patterns read via-tessera/build.py, via-tessera/src/look3d.js and body.html, shell/gx-look3d.js. The engine, rivals and puzzles are ready: do not write rules again.
+- build.py like via-tessera's: one page whisperwood.html with content/tiles.json as `const WW_TILES`, puzzle.js, engine.js, ai.js, the src files, gx-look3d.js before look3d.js, the shared short menu GXM.menuList, fonts from shell/fonts inlined, x.js, and games/whisperwood/models/wood3d.js = three + wood3d.js (skipped with a clear message while wood3d.js is missing). Register the slug in build-all.py (GAMES, and SWEEPS with rules-test.js) and modmap.py. Generated files are git-ignored as for the other games.
+- board.js: the view and the overlay of DESIGN.md. 108 SVG polygons `.hx[data-h]` get their corners from LOOK.project(), are at once the tap targets, the light, the selection, the pencil marks and the rings; aria-label from hexText. Pinch, wheel, drag and a "whole wood" button; the view never moves by itself except the one lift under the phone drawer. Starts with WWFlat; when GXL3 says ready it swaps to WWWood with the same marks, and back to WWFlat when 3D is lost or slow (GXL3.run, ?look=flat, ?look=3d).
+- notes.js, table.js, body.html, head.html, style.css: the page and the turn exactly as in DESIGN.md: hex card with the ask, search and pencil buttons and the cost, opening and price cubes, two-keeper choices (pick, yes elsewhere), rivals' turns one event at a time, the search round lantern by lantern with tones (small WebAudio, off when muted), rivals' talk, the list, undo, the end with the opened clues and the proof in steps, save after every step.
+- A bare title for now: Play and More (keepers, wood, level, puzzle number); step 5 makes it whole. Faces: src/faces.js holds small webp portraits (160 px, base64) made from colour paintings in free-library: perch-and-plume portrait-tobias, portrait-corvin, portrait-ottilie, wildmark portrait-ranger; pick a crop that shows the face.
+- Mark for the laws tool: data-law="line" on the what-to-do line, data-law="lit" on hexes that can be touched now and are shown lit, data-law="go" on confirm and ask buttons.
+- Text 16 px, nothing under 14 px on the phone; buttons at least 44 px; contrast 4.5:1; paper, oak and linen materials instead of white boxes; nothing cut off at 402x670.
+done-when: `python3 games-src/scripts/build-all.py whisperwood --no-check` builds it, and your Playwright script plays whole games through real taps with ?look=flat at 402x724 (touch), 402x670 and 1366x768 without a page error. Look at your screenshots at all four DESIGN.md sizes and repair what is ugly, cut off or empty.
+needs: 2
+dont: Change engine.js, puzzle.js, content or other games. No best move, no list of possible hexes, no automatic crossing out. No model names or AI attribution.
+difficulty: hard
+kind: change
+
+## 5 Title, menu, rules, sound
+files: games-src/whisperwood/src/, games-src/whisperwood/build.py, games-src/THIRD-PARTY.md
+do: Read whisperwood/DESIGN.md (Play starts, Words, the file table) and rules-notes.md. Patterns: via-tessera/src/rules.js with shell/gx-rules.js and gx-rules.css, via-tessera/src/ui3.js showMenu for the short menu, shell/GX-KIT.md chapters 1 and 12.
+- title.js: the title is a place: the wood itself behind it (the current look showing today's wood), the name Whisperwood, one line "One creature, one hiding place. Every keeper knows one clue.", then Continue (only with a saved game), Play (the lit button), Today's wood with its date, More (keepers, plain or deep wood, level, puzzle number with a clear message when it is not valid). Same at phone and laptop, nothing scrolls at 402x670.
+- Menu with at most six entries (Continue, How to play, What happened, Hint for a stuck table, Settings, New game, Leave to the title may share an entry), Settings on its own page: sound, speed (calm, fast, wait for my tap), 3D on or off, colour help (letters on every mark), credits. "Hint for a stuck table" is the printed rule: engine askHint, once a game, says which kind of clue nobody holds.
+- Share the puzzle number: copies "Whisperwood 3P-48213" with the link ?wood=, with navigator.share on the phone when it is there.
+- rules.js: pages for gx-rules.js, each at most 90 words, with pictures from WWSigns: The aim, Your clue, A turn: ask, A turn: search, After a no, Reading the marks, All kinds of clue, Two keepers, Deep wood, Good thinking (how to use the notebook, no secrets of this puzzle), About. Everything as in rules-notes.md.
+- Sound: soft WebAudio only (wood knock, warm tones, a quiet dusk wind and a far owl in the menu setting "Wood sounds", off by default). Starts at the first touch.
+- THIRD-PARTY.md: an entry for whisperwood: portraits (their source lines from the _CREDITS.md files), fonts, three.js; the same in Settings, Credits.
+done-when: `python3 games-src/scripts/build-all.py whisperwood --no-check` builds it, and your Playwright script opens every button of title, menu, settings and rules at 402x670 and 1366x768 without a page error, reloads in the middle of a game and goes on at the same state, and `?wood=3P-48213` gives the same wood twice. Look at the screenshots and repair.
+needs: 4
+dont: Write a tutorial or journey (next step). No other games. No model names or AI attribution.
+difficulty: medium
+kind: change
+
+## 6 Proof by taps and the laws
+files: games-src/whisperwood/play-test.js, games-src/scripts/laws-map.json, games-src/scripts/look3d-ways.js, games-src/whisperwood/laws.json
+do: Read the header of games-src/scripts/measure-laws.js, one entry of laws-map.json and one of look3d-ways.js, and whisperwood/src/table.js.
+- play-test.js: serves the built page and plays whole games to their end only by real taps and clicks on what the page shows (never through the engine): one on the phone 402x724 with touch and ?look=3d, one on the laptop 2048x1085 at pixel ratio 1.25 with ?look=3d, one at 1366x768 with ?look=flat. Software WebGL flags as in look3d-ways.js. It fails on a page error, a dead lit hex, a turn without a line, or marks in the page that differ from the engine. With --shots DIR it saves JPG pictures of ten moments per size: title, opening, my turn, hex touched, notebook in use, rival asks, price, search round, list line touched, end with the proof.
+- laws-map.json: the entry for whisperwood with its sim part (3 keepers, plain wood, seat 0 against two rivals of the level; hint = the pick of WWAi.choose at normal is fine as the stand-in, say so in play). look3d-ways.js: its entry.
+- Then run `node games-src/scripts/measure-laws.js whisperwood` and keep the laws.json it writes; repair nothing in the game yourself, list what is red under risks.
+done-when: `node games-src/whisperwood/play-test.js` passes and games-src/whisperwood/laws.json exists.
+needs: 5
+dont: Change the measuring tools. No invented numbers. No model names or AI attribution.
+difficulty: medium
+kind: change
