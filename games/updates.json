@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "meadowfold",
+  "title": "Four cards corrected",
+  "items": [
+   "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
+   "Boxes and cards: see every card and piece, box by box"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "ochre-horizon",
   "title": "One map corrected",
   "items": [
