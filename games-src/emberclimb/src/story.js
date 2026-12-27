@@ -80,7 +80,7 @@ window.EC_STORY = {
       die: 'One die for all. It picks moves and wakes relics.',
       junk: 'Junk cards only fill your hand.',
       piles: 'Pile empty: your used cards are shuffled back in.',
-      potion: 'Potions are free and work once. Keep some for bosses.',
+      potion: 'Tap a potion to use it. Free, works once.',
       reward: 'One new card, or none. A small deck draws better.',
       gold: 'Gold buys cards and relics at the pedlar.',
       relic: 'A relic helps for the whole climb. Tap to read.',

@@ -81,7 +81,7 @@ function act(m,seat){if(!G||G.over)return {success:false,error:'no game'};if(sea
   const err=legal(m,seat);if(err){toast(err);sfx('buzzer');return {success:false,error:err}}
   if(isClient()){if(seat!==NET.mySeat||(NET.pend===G.logN&&Date.now()-NET.pendT<2500))return {success:false,error:'wait'};NET.pend=G.logN;NET.pendT=Date.now();UI.sel=null;sfx('click');netSend(m);refresh();return {success:true,sent:1}}
   UI.sel=null;UI.offSeat=null;UI.lastActor=seat;if(modeOf()==='solo'){UI.aiNotBefore=Date.now()+1700/UI.speed}sfx('click');return applyMove(m,seat)}
-function applyMove(m,seat){const r=performMove(m,seat);if(!r.success){console.error('move rejected: '+r.error+' '+JSON.stringify(m));refresh()}return r}
+function applyMove(m,seat){const fg=UI.first?FG.before(m,seat):null;const r=performMove(m,seat);if(fg&&r.success!==false)FG.played(fg,m,seat);if(!r.success){console.error('move rejected: '+r.error+' '+JSON.stringify(m));refresh()}return r}
 // ---------- snapshots: what changed since the last refresh (drives sounds, effects and the result banner) ----------
 function snap(){const cut=new Set(),tok={};for(const s of G.st)for(const x of s.w){if(x.cut)cut.add(x.u);tok[x.u]=x.tok.length}let side=0;for(const s of G.st)side+=s.side.length;
   return {g:G.seed+':'+G.mission,logN:G.logN,dial:G.dial,cut,tok,side,valid:G.valid.length,over:!!G.over,rf:G.ms.rf?G.ms.rf.at:null,turn:G.turn}}
@@ -126,23 +126,23 @@ function refresh(){if(!G||!UI.started)return;try{if(window.PerfHUD)PerfHUD.wake(
   renderTable(V);renderOpenDrawer();audioMood(V);
   const need=humanNeeded();
   if(need&&need!==UI.lastNeed){UI.lastNeed=need;if(ANIM)sfx('turn')}if(!need)UI.lastNeed=null;
-  schedule();netAfter();try{hlpAfter()}catch(e){console.error(e)}}
+  schedule();netAfter();try{hlpAfter()}catch(e){console.error(e)}if(UI.first)FG.step()}
 function humanNeeded(){if(!G||G.over)return null;const p=passTo();if(p>=0)return 'pass'+p;const v=viewer();if(v<0)return null;const s=decider();if(s===v)return 'me'+G.turn+':'+(G.q?G.q.kind:G.step);return null}
-function saveNow(){if(NET.on)return;try{if(G&&!G.over&&humans().length)localStorage.setItem(SAVE,JSON.stringify({G,ui:{holder:UI.holder,rt:UI.rt,camp:UI.camp?UI.camp.id:null}}));else if(G&&G.over)localStorage.removeItem(SAVE)}catch(e){}}
+function saveNow(){if(NET.on)return;if(UI.first){FG.store();return}try{if(G&&!G.over&&humans().length)localStorage.setItem(SAVE,JSON.stringify({G,ui:{holder:UI.holder,rt:UI.rt,camp:UI.camp?UI.camp.id:null}}));else if(G&&G.over)localStorage.removeItem(SAVE)}catch(e){}}
 // ---------- the computer crew ----------
 function aiHeld(){return !!(G&&!G.over&&UI.brief)}
 // one step of the computer crew is waiting to happen; aiNow() (a tap on the table) ends that wait, never more than one step
 function aiLater(f,ms){UI.aiFn=f;UI.aiT=setTimeout(()=>{UI.aiT=null;UI.aiFn=null;f()},ms)}
 function aiNow(){const f=UI.aiFn;if(!UI.aiT||!f)return false;clearTimeout(UI.aiT);UI.aiT=null;UI.aiFn=null;UI.aiNotBefore=0;TBL.sayT=0;f();return true}
-function schedule(){if(isClient()||UI.aiT||!G||G.over||UI.pause||!UI.started||aiHeld()||window.GXR&&GXR.isOpen())return;
+function schedule(){if(UI.first&&FG.card||isClient()||UI.aiT||!G||G.over||UI.pause||!UI.started||aiHeld()||window.GXR&&GXR.isOpen())return;
   if(UI.sel&&UI.sel.off)return;                 // a human is choosing an any-time card: wait
   const s=decider();const open=G.step==='claim'||G.step==='snip';
-  if(s>=0&&isHuman(s)&&!open){if(UI.offChecked!==G.logN){UI.offChecked=G.logN;const st=aiStep();if(st&&!isHuman(st.seat))UI.aiT=setTimeout(()=>{UI.aiT=null;if(G&&!G.over&&!UI.pause&&!legal(st.m,st.seat))applyMove(st.m,st.seat)},ANIM?AIDELAY/UI.speed:0)}return}
+  if(s>=0&&isHuman(s)&&!open){if(UI.offChecked!==G.logN){UI.offChecked=G.logN;const st=UI.first?FG.crew(aiStep()):aiStep();if(st&&!isHuman(st.seat))UI.aiT=setTimeout(()=>{UI.aiT=null;if(G&&!G.over&&!UI.pause&&!legal(st.m,st.seat))applyMove(st.m,st.seat)},ANIM?AIDELAY/UI.speed:0)}return}
   if(passTo()>=0&&!open)return;
   let d=ANIM?AIDELAY/UI.speed:0;if(open&&humans().length&&ANIM)d=Math.max(d,2200/UI.speed);if(ANIM&&UI.aiNotBefore)d+=Math.max(0,UI.aiNotBefore-Date.now());
   if(!ANIM&&open&&humans().length)d=AIDELAY;
   aiLater(()=>{if(!G||G.over||UI.pause)return;if(UI.sel&&UI.sel.off){schedule();return}
-    let st=null;try{st=aiStep()}catch(e){console.error(e);return}if(!st)return;if(isHuman(st.seat))return;
+    let st=null;try{st=UI.first?FG.crew(aiStep()):aiStep()}catch(e){console.error(e);return}if(!st)return;if(isHuman(st.seat))return;
     const go=()=>{UI.aiT=null;if(!G||G.over||UI.pause)return;if(legal(st.m,st.seat)){refresh();return}applyMove(st.m,st.seat)};
     const say=ANIM&&st.m.a!=='q'?announce(st.m,st.seat):0;if(say)aiLater(go,say);else go()},d)}
 // a narrator line of a timed job: nobody plays while it is told
@@ -165,7 +165,7 @@ function uOf(id){const m=/u(\d+)$/.exec(String(id));return m?+m[1]:null}
 // what the crew changed stays ringed in the actor's colour until my own next move
 function crewMarks(log,us){const l=log.find(x=>x.c!=='turn'&&x.c!=='big');const a=l&&G.seats.find(q=>q.nm===l.t.split(/[ ':]/)[0]);if(!a)return;
   if(!TBL.chg||a.i===viewer())TBL.chg=new Map();if(a.i!==viewer())us.forEach(u=>TBL.chg.set(u,SEATC[posOf(a.i)%5]))}
-function kitReset(){toldStop();TBL.chg=TBL.hot=null;TBL.sayT=0;UI.gameN=(UI.gameN||0)+1;UI.fuseG=null;UI.fuseMax=0;UI.sel=null}
+function kitReset(){if(UI.first)FG.leave();toldStop();TBL.chg=TBL.hot=null;TBL.sayT=0;UI.gameN=(UI.gameN||0)+1;UI.fuseG=null;UI.fuseMax=0;UI.sel=null}
 function shortEq(id){return ({eq1:'Tag two different neighbours',eq2:'Trade a wire face down',eq3:'Probe three wires',eq4:'Show one of your values',eq5:'Probe a whole stand',eq6:'Fuse back one step',eq7:'Wake spent tools',eq8:'Everyone says yes or no',eq9:'Your miss burns nothing',eq10:'Say two values',eq11:'Skip, pick who is next',eq12:'Tag two equal neighbours',eqY:'Two more gear cards',eq22:'Mark a lone value',eq33:'Used gear works again',eq99:'Solo-cut two',eq1010:'Cut a random number',eq1111:'Pull a crewmate wire'})[id]||''}
 function missionCards(V){const n=G.mission,M=MISSIONS[n],ms=V.ms;const o={mission:{number:n,name:M.nm,text:M.text,difficulty:Math.min(5,1+Math.floor((n-1)/13))},numbers:[],constraints:[],challenges:[]};
   if(ms.gate){o.numbers=ms.gate.vals.map((v,i)=>({value:v,done:i<ms.gate.at}));o.sequence={side:ms.gate.req===4?'B':'A',at:ms.gate.at}}
@@ -304,7 +304,7 @@ function renderRef(){const E=refEntries();let h='',sec='';for(const e of E){if(e
 function saveSettings(){lsSet('sf_set',{speed:UI.speed,why:UI.why})}
 function loadSettings(){const s=lsGet('sf_set',{});if(s.speed)UI.speed=s.speed;UI.why=s.why!==false}
 function renderSettings(){const sp=[[.5,'Slow'],[1,'Normal'],[2,'Fast'],[5,'Very fast']];
-  GX.short('setd',$('#setbody'),()=>[['Rules',()=>GX.show('rulesd')],['Log',()=>GX.show('logd')],['Lessons','lessons'],['Boxes and cards','boxes']].concat(isClient()?[]:[['New game','newgame']]),()=>{$('#setbody').innerHTML=`<div class="setgrid">
+  GX.short('setd',$('#setbody'),()=>[['Rules',()=>GX.show('rulesd')],['Log',()=>GX.show('logd')],['Practise one rule','lessons'],['Boxes and cards','boxes']].concat(isClient()?[]:[['New game','newgame']]),()=>{$('#setbody').innerHTML=`<div class="setgrid">
   <div><div class="lbl">Sound</div><div class="row"><button class="btn${SND.on?' on':''}" data-a="snd" id="sndbtn">${ico('snd')}Sound ${SND.on?'on':'off'}</button><button class="btn${SND.music?' on':''}" data-a="mus" id="musbtn">${ico('music')}Music ${SND.music?'on':'off'}</button><button class="btn small" data-gx="musicd">${ico('music')}Pick songs</button></div></div>
   <div><div class="lbl">Pictures</div><div class="row"><button class="btn small${LOWGFX?' on':''}" data-a="gfx" id="gfxbtn">Low graphics ${LOWGFX?'on':'off'}</button></div></div>
   <div><div class="lbl">Computer crew speed</div><div class="row">${sp.map(([v,l])=>`<button class="btn small${UI.speed===v?' on':''}" data-a="speed" data-v="${v}">${l}</button>`).join('')}</div></div>
@@ -314,5 +314,5 @@ function renderSettings(){const sp=[[.5,'Slow'],[1,'Normal'],[2,'Fast'],[5,'Very
 // ---------- campaign progress ----------
 function jobProg(){if(!UI.prog)UI.prog=lsGet('sf_camp',{v:1,jobs:{}});return UI.prog}
 function unlocked(n){const c=jobProg();return n===1||!!(c.jobs[n-1]&&c.jobs[n-1].w)||!!(c.jobs[n]&&c.jobs[n].p)}
-function recordResult(){if(!humans().length)return;const c=jobProg();const n=G.mission;const j=c.jobs[n]=c.jobs[n]||{p:0,w:0,best:null};j.p++;
+function recordResult(){if(!humans().length||UI.first)return;const c=jobProg();const n=G.mission;const j=c.jobs[n]=c.jobs[n]||{p:0,w:0,best:null};j.p++;
   if(G.over.win){j.w++;const r={left:G.dial,turns:G.turn,np:G.np};if(!j.best||(r.left!=null&&(j.best.left==null||r.left>j.best.left))||(r.left===j.best.left&&r.turns<j.best.turns))j.best=r}lsSet('sf_camp',c)}

@@ -41,7 +41,7 @@ var FG = (function () {
   function due() {
     var f = UI.first, t = f.told, p = me(), top = pend(), hd = typeof UI.die === 'number' ? UI.die : null, idle = !inHand(), s = st(), free = [0, 1].filter(function (i) { return !p.used[i]; });
     var say = function (k, x, el, lit) { return { k: k, t: x, el: el, lit: lit }; }, once = function (k, x, el, lit) { return t[k] ? null : say(k, x, el, lit); }, with_ = function (v) { return free.filter(function (i) { return p.dice[i] === v; })[0]; };
-    if (s > F.LAST) return idle && G.phase === G.nPhases - 1 && G.round === nRounds() - 1 && free.length === 2 ? once('last', 'Last round: tiles left in storage give nothing.', '#store') : null;
+    if (s > F.LAST) return idle && G.phase === G.nPhases - 1 && G.round === nRounds() - 1 && free.length === 2 ? once('last', 'Last round: stored tiles give nothing.', '#store') : null;
     if (top && top.t === 'castle') return once('free', 'Free action: any number. Touch anything lit.', '#die-x');
     if (top && top.t === 'ship') return once('load', 'Your ' + cw('ship') + ' loads all crates of one lit stall.', null);
     if (top) return null; var eff = hd != null ? effDie(hd) : 0, i, c, a;
@@ -49,7 +49,7 @@ var FG = (function () {
       c = F.key(); var k = G.depots[1].findIndex(function (x) { return x && x.k === 'inn'; }), inn = VB.BLD.inn.name; a = with_(1); i = with_(c.num);
       if (!free.length) return say(null, p.regDone[c.reg] ? (f.n.region || 0) + ' points: ' + ((f.n.region || 0) - VB.PHASE_BONUS[G.phase]) + ' for size, ' + VB.PHASE_BONUS[G.phase] + ' for ' + VB.PHASES[G.phase] + '. End turn.' : 'Both dice are used. End your turn.', '#endB');
       if (p.estate[c.i]) return null;
-      if (F.stored(p, 'bld')) { if (i == null) return null; if (idle) return say(null, 'Tap your ' + c.num + ': it builds on a space numbered ' + c.num + '.', '#die-' + i, '#ec-' + c.i); return UI.sel != null || eff === c.num ? say(null, 'Touch the lit ' + c.num + ': this closes the field.', '#ec-' + c.i) : null; }
+      if (F.stored(p, 'bld')) { if (i == null) return null; if (idle) return say(null, 'Tap your ' + c.num + ': it builds on a space numbered ' + c.num + '.', '#die-' + i, '#ec-' + c.i); return UI.sel != null || eff === c.num ? say(null, 'Touch the ringed ' + c.num + ': this closes the field.', '#ec-' + c.i) : null; }
       if (k < 0 || a == null || i == null) return null;
       return idle ? say(null, 'Tap your 1: it takes a tile from stall 1.', '#die-' + a, '#ec-' + c.i) : eff === 1 ? say(null, 'Take the lit ' + inn + ': it fits your field.', '#mt-1-' + k) : null;
     }
@@ -63,7 +63,7 @@ var FG = (function () {
       }
       if (UI.sel != null && hd == null) return null;
       var best = null; (hd != null ? [hd] : free).forEach(function (q) { sp.forEach(function (x) { var d = VB.dist(hd != null ? eff : p.dice[q], x.num); if (!best || d < best.d) best = { d: d, q: q, c: x }; }); }); if (!best || best.d > workersLeft()) return null;
-      if (idle) return say(null, 'The ' + kw + ' space needs a ' + best.c.num + '. Tap your ' + p.dice[best.q] + '.', '#die-' + best.q, '#ec-' + best.c.i);
+      if (idle) return say(null, best.d ? 'The ' + kw + ' needs a ' + best.c.num + ': a worker turns your ' + p.dice[best.q] + '. Tap it.' : 'The ' + kw + ' space needs a ' + best.c.num + '. Tap your ' + best.c.num + '.', '#die-' + best.q, '#ec-' + best.c.i);
       if (hd == null) return null; if (!best.d) return say(null, 'Build on the lit ' + best.c.num + ': a free action follows.', '#ec-' + best.c.i);
       var plus = VB.dist(eff % 6 + 1, best.c.num) < best.d; return say(null, 'Touch ' + (plus ? '+' : '\u2212') + ': a worker turns your ' + eff + ' into a ' + (plus ? eff % 6 + 1 : (eff + 4) % 6 + 1) + '.', '#' + (plus ? 'up-' : 'dn-') + hd);
     }
@@ -97,7 +97,7 @@ var FG = (function () {
   function goalText(s) { return s === 4 ? 'Beat ' + G.seats[1].name : GOAL[s]; }
   function chips(box) {
     box.appendChild(h('span.gchip.rule', { id: 'stageC', text: 'Stage ' + st() + ' of ' + F.STAGES + ': ' + NAME[st()] }));
-    var ok = goalMet(); box.appendChild(h('span.gchip.main' + (ok ? '.ok' : ''), { id: 'goalC', title: 'Your goal', text: (ok ? '\u2713 ' : '\u25C6 ') + goalText(st()) }));
+    var s = st(), ok = s < 4 && goalMet(), more = s === 1 ? 2 - UI.first.turns : 0; box.appendChild(h('span.gchip.main' + (ok ? '.ok' : ''), { id: 'goalC', title: 'Your goal', text: ok ? '\u2713 ' + (more > 0 && VB.actor(G) === 0 ? 'You choose: ' + pl(more, 'turn') : goalText(s)) : '\u25C6 ' + goalText(s) }));
   }
   function side() {
     if (!explains()) return null; var w = h('div.stagel', { id: 'stageL' }, [h('h3', { text: 'Learn in four stages' })]), ol = h('ol', {});
@@ -109,7 +109,7 @@ var FG = (function () {
   function NEWS(s) {
     var c = cw('castle'), b = cw('ship'), p2 = VB.PHASE_BONUS;
     return s === 1 ? ['Your two dice are your two actions.', 'A die takes a tile from the stall of its number, or builds a tile on a space of its number beside your land.', 'A full field gives points. Most points win.'] :
-      s === 2 ? ['Build a ' + c + ' and you get a free action at once, with any number.', 'A worker turns a die one up or one down.', 'A die that fits nothing hires ' + VB.hire(G.P[0]) + ' workers.'] :
+      s === 2 ? ['Build a ' + c + ' and you get a free action at once, with any number.', 'A worker turns a die one up or one down. 6 and 1 are neighbours.', 'A die that fits nothing hires ' + VB.hire(G.P[0]) + ' workers.'] :
       s === 3 ? ['A die sells all crates of its number: ' + Math.max(2, G.n) + ' points each, and 1 silver.', VB.blackCost(G.P[0]) + ' silver buys one tile a turn in the back lane. No die needed.', 'A ' + b + ' loads all crates of a stall. Animals of one kind in one meadow score together again.'] :
       [(G.phase ? VB.PHASES[0] + ' is over: closing' : 'After ' + VB.PHASES[0] + ' closing') + ' a field pays ' + p2[1] + ' extra, not ' + p2[0] + '. Early pays more.', 'Larger fields give more: 1, 3, 6, 10 points for 1, 2, 3, 4 spaces. First to fill all spaces of one colour: +' + VB.COLOUR_BONUS[2][0] + '.', 'At the end: 1 point for each silver, each crate and every two workers. Tiles in storage give nothing.'];
   }

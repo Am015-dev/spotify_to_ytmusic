@@ -21,7 +21,7 @@ const SOLVE = {
   bend: { wrong: ['#die-1', '#mt-3-0'], right: ['#die-0', '#up-0', '#mt-1-0'] },
   lane: { wrong: ['#die-0', '#r-workers'], right: ['#r-silver', '#bl-0'] },
   hall: { wrong: ['#die-0', '#r-workers', '#die-1', '#r-workers'], right: ['#die-0', '#ec-11', '#ec-24'] },
-  barge: { wrong: ['#die-0', '#r-workers', '#die-1', '#r-workers'], right: ['#die-0', '#ec-17', AT(3), '#gs-3'] },
+  barge: { wrong: ['#die-0', '#r-workers', '#die-1', '#r-workers'], right: ['#die-0', '#ec-17', { stall: 3, pc: '#gs-3' }] },
   game: { wrong: ['game:dumb'], right: ['game:ai'] }
 };
 async function run(b, W, H) {
@@ -49,7 +49,7 @@ async function run(b, W, H) {
   const live = id => p.waitForFunction(id => { const s = GXST.state(); return s.id === id && s.phase === 'play' && s.live; }, id, { timeout: 20000 });
   const phase = (want, ms) => p.waitForFunction(w => GXST.state().phase === w, want, { timeout: ms || 12000 }).then(async ok => { await tick(p, 1500); return ok; }, () => false);   // the card re-places itself within 250 ms of a change: let it settle like a human would
   const step = async s => {
-    if (typeof s === 'object') { if (phone && !(await p.$('.stall.open[data-stall="' + s.stall + '"]'))) await tapSel('.stall[data-stall="' + s.stall + '"]'); return; }
+    if (typeof s === 'object') { if (phone && !(await p.$('.stall.open[data-stall="' + s.stall + '"]'))) await tapSel('.stall[data-stall="' + s.stall + '"]'); else if (!phone && s.pc) await tapSel(s.pc); return; }
     if (s.startsWith('game:')) {
       for (let n = 0; n < 60; n++) {
         if (!(await myTurn())) break;
@@ -106,7 +106,7 @@ async function run(b, W, H) {
   await p.mouse.move(hd[0], hd[1]); await p.mouse.down(); await p.mouse.move(hd[0] + 4, hd[1] + 30, { steps: 4 }); await p.mouse.move(hd[0] + 8, hd[1] + 60, { steps: 4 }); await p.mouse.up(); await tick(p, 300);
   if (!(await p.evaluate(() => { try { return JSON.parse(localStorage.getItem('gxst-vale-of-banners')).pos; } catch (e) { return null; } }))) note('drag position not saved');
   await tick(p, 1500); await tapSel('.gxst-hd .gxst-ib[aria-label="Close"]'); if ((await st()).open || await p.$('.gxst-card')) note('close left the card');
-if (await p.$('.gxst-q')) note('Lessons belong in the menu, not the bar'); await tapSel('.gx-bar [data-gx="setd"]'); await new Promise(r => setTimeout(r, 200)); await p.click('.gx-drawer.on button:has-text("Lessons")'); await tick(p, 1500);
+if (await p.$('.gxst-q')) note('Lessons belong in the menu, not the bar'); await tapSel('.gx-bar [data-gx="setd"]'); await new Promise(r => setTimeout(r, 200)); await p.click('.gx-drawer.on button:has-text("Practise one rule")'); await tick(p, 1500);
   s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker');
   const ev = await p.evaluate(() => __ev.join(',')); ['start', 'fail', 'retry', 'hint', 'win', 'close', 'picker'].forEach(t => { if (ev.indexOf(t + ':') < 0) note('no ' + t + ' event'); });
   const cols = phone ? 5 : 3, cw = phone ? 250 : 455, ch = Math.round(cw * H / W);

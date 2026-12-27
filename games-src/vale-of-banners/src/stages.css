@@ -8,3 +8,4 @@
 :is(body[data-first="1"] :is(#r-silver,#lane,#goods,#r-workers,.stgoods,#mk .tilebtn[data-t="castle"]),body:is([data-first="1"],[data-first="2"]) :is(#r-silver,#lane,#goods,.stgoods,#mk .tilebtn:is([data-t="ship"],[data-t="pas"],[data-t="know"]))):not(:has(.glow),.glow,.vblit,.vbpoint){opacity:.72}
 body:is([data-first="1"],[data-first="2"]) #r-silver.call{animation:none}
 #rs .firstacts{position:sticky;bottom:-16px;margin:10px -18px -16px!important;padding:10px 18px 14px;background:var(--parch);box-shadow:0 -6px 12px rgba(42,32,20,.12)}#rs .firstacts #fullB{flex:1 1 100%}
+.cell.vbpoint{animation:none;border-radius:50%}   /* a space keeps its place: the bounce would move it */
