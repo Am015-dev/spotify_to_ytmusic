@@ -210,7 +210,7 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
       var hosts = st.querySelectorAll('.pod'); for (i = 0; i < hosts.length; i++) {
         var ks = K3.pods[i]; if (!ks) continue; var ds = hosts[i].querySelectorAll('.sdish'), host = hosts[i].querySelector('.shost'), cov = !!hosts[i].querySelector('.kk-cloche'), done = hosts[i].classList.contains('done');
         if (done && !K3.up[i]) K3.up[i] = now; var lv = K3.up[i] ? pxRM() ? 1 : Math.min(1, (now - K3.up[i]) / 520) : 0, away = host.style.visibility === 'hidden';
-        for (var c = 0; c < ds.length; c++) { var b = ds[c].getBoundingClientRect(); if (!b.width) continue; var bx = b.left - B.left, by = b.top - B.top; if (!away) dish(ks[c], bx, by, b.width, H.stage); if (cov && lv < 1) lid(bx + b.width * .06, by + b.width * .12, b.width * .88, H.stage, lv * (1.6 - lv) * .95, lv < .6 ? 1 : 1 - (lv - .6) / .4); }
+        for (var c = 0; c < ds.length; c++) { var b = ds[c].getBoundingClientRect(); if (!b.width) continue; var bx = b.left - B.left, by = b.top - B.top; if (cov && !K3.up[i]) dish('soy', bx, by, b.width, H.stage, { bare: 1 }); else if (!away) dish(ks[c], bx, by, b.width, H.stage); if (cov && lv < 1) lid(bx + b.width * .06, by + b.width * .12, b.width * .88, H.stage, lv * (1.6 - lv) * .95, lv < .6 ? 1 : 1 - (lv - .6) / .4); }
         var cur = hosts[i].classList.contains('cur'); if (cur) K3.now = ks;
       }
       var fl = document.querySelector('.flyc.serve'); if (fl && K3.now) for (i = 0; i < fl.children.length; i++) { var q = fl.children[i].getBoundingClientRect(); dish(K3.now[i], q.left - B.left, q.top - B.top, q.width, H.stage + 24); }
@@ -270,7 +270,7 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
     + 'html.k3d .seat,html.k3d .seat.me,html.k3d .seat.me.choose{background:transparent!important;box-shadow:none!important;border-color:transparent!important}'
     + 'html.k3d #stage{background:none!important;height:var(--k3w)!important}html.k3d #stage .sdish>*,html.k3d #stage .kk-cloche,html.k3d .flyc.serve>*,html.k3d #dragc>*{visibility:hidden!important}'
     + 'html.k3d .slot .sbox:not(.two)>*{visibility:hidden}html.k3d .grp.shelf{background:none!important}html.k3d:not(.ph) .seat.me:not(.wrap) .ctr{flex-wrap:nowrap}html.k3d #belt:not(.two) .hc .gn{top:-30px}html.k3d #belt:not(.two) .hc .hl{top:76%!important}html.k3d.ph #belt.few{align-items:center!important;align-content:center!important}html.k3d.ph #toast{top:52px!important;bottom:auto!important}'
-    + 'html.k3ride .hc .hl,html.k3ride .hc .gn,html.k3ride .hc .rc{opacity:0}html.k3ride #belt{pointer-events:none}html.k3d #rs:not(.kkfin) .rsbox.bar{transform:translateY(var(--k3n,0px))}html.k3d #bd:has(#stage) #belt .hc{visibility:hidden}'
+    + 'html.k3ride .hc .hl,html.k3ride .hc .gn,html.k3ride .hc .rc{opacity:0;transition:none!important}html.k3ride #belt{pointer-events:none}html.k3d #rs:not(.kkfin) .rsbox.bar{transform:translateY(var(--k3n,0px))}html.k3d #bd:has(#stage) #belt .hc{visibility:hidden}'
     + 'html.k3d .slot .st{background:#fff8e6;color:#1f5a28;border-radius:7px;padding:0 5px}';
   document.head.appendChild(css);
   addEventListener('pagehide', function () { if (BELT3D.on) shut(); });
