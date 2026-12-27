@@ -1834,7 +1834,7 @@ const THIEVES={
   artisan:{n:'Purple Cutpurse',x:'Each rival gives up an item they choose; you take one of them.'}};
 
 const THIEFVP=6;   // a cutpurse you have not used, at the end
-// wish cards of the Wonder Cities. g = gold; ev = met by an action, all others by what you hold; art = only with the Crafters; pub:0 = its gold is in no public picture, ours follows the other Shadow wishes
+// wish cards of the Wonder Cities. g = gold; ev = met by an action, all others by what you hold; art = only with the Crafters
 const WISHES={
   wheat:{n:'Bread for the Court',g:10,res:'wheat',x:'Hold 2 Wheat. You keep the cards.'},
   fish:{n:'A Feast of Fish',g:10,res:'fish',x:'Hold 2 Fish. You keep the cards.'},
@@ -1856,14 +1856,14 @@ const WISHES={
   kelder:{n:'A Page Torn Out',g:5,ev:'kill:elder',x:'Remove a Sage with your Shadows.'},
   kmerchant:{n:'A Debt Collected',g:5,ev:'kill:merchant',x:'Remove a Trader with your Shadows.'},
   kassassin:{n:'Shadow Against Shadow',g:10,ev:'kill:assassin',x:'Remove a Shadow with your Shadows.'},
-  kbuilder:{n:'The Unfinished Wall',g:5,pub:0,ev:'kill:builder',x:'Remove a Mason with your Shadows.'},
-  kartisan:{n:'The Broken Mould',g:5,pub:0,art:1,ev:'kill:artisan',x:'Remove a Crafter with your Shadows.'}};
+  kbuilder:{n:'The Unfinished Wall',g:5,ev:'kill:builder',x:'Remove a Mason with your Shadows.'},
+  kartisan:{n:'The Broken Mould',g:5,art:1,ev:'kill:artisan',x:'Remove a Crafter with your Shadows.'}};
 
 const CITYVP=c=>5*c*c;   // for ALL cities held; the 5 on the tile is already in it
 
 </script>
 <script>
-// ---------- djinns: 22 base + 3 promos + 2 Crafters + 1 Cutpurse + 2 Wonder Cities. Our own names. Points, costs and powers are the published ones; pub:0 = the points printed on the card are in no public source. ----------
+// ---------- djinns: 22 base + 3 promos + 2 Crafters + 1 Cutpurse + 2 Wonder Cities. Our own names. Points, costs and powers are the published ones. ----------
 const DJN={wazira:3,hikma:4,nakhla:5,majlis:5,jawhar:3,sana:2};
 // cost: null (always on) | 'EF' (1 Sage or 1 Mystic) | 'EEF' (1 Sage + 1 Sage-or-Mystic) | 'F' (1 Mystic) | 'F+' (1+ Mystics, bidding)
 const DJINNS=[
@@ -1891,7 +1891,7 @@ const DJINNS=[
  {k:'fath',s:'Claim a tile where only people stand.',u:'claim tile',n:'Fath',vp:4,cost:'EEF',x:'Place a camel on a tile that holds only people.'},
  // promos
  {k:'amir',s:'1 coin when you take Advisors, 2 when a rival does.',n:'Amir',vp:6,cost:null,set:'promos',x:'Each time Advisors are taken: 1 coin to you if yours, 2 if a rival\'s.'},
- {k:'majlis',pub:0,s:'Each of your djinns, this one too, is worth 5 more points.',n:'Majlis',vp:0,cost:null,set:'promos',x:`At the end, every djinn you own, this one too, earns ${DJN.majlis} extra points.`,},
+ {k:'majlis',s:'Each of your djinns, this one too, is worth 5 more points.',n:'Majlis',vp:5,cost:null,set:'promos',x:`At the end, every djinn you own, this one too, earns ${DJN.majlis} extra points.`,},
  {k:'dukkan',s:'Take a good whenever a rival ends on a market tile.',n:'Dukkan',vp:0,cost:null,set:'promos',x:'When a rival finishes on a Bazaar you take a good.'},
  // Crafters expansion
  {k:'jawhar',s:'Each precious item is worth 3 more points.',n:'Jawhar',vp:6,cost:null,set:'artisans',x:`Each precious item you hold earns ${DJN.jawhar} extra points.`,},
@@ -4297,7 +4297,6 @@ const PAGES=()=>{const x=mixEx(),A=x.artisans,S=x.sultan,T=x.thieves,big=A||S,si
  {id:'about',title:'About this version',blocks:[
   ['line','The rules and numbers follow the published game. Names, card text and pictures are our own.'],
   ['line',`Changes: coins${S?' and wish cards in the hand':''} are open for all to see.`],
-  (x.promos||S)&&['line',`Not printed anywhere public, so ours: ${[x.promos&&'the card points of Majlis (0)',S&&`the coins for removing a Mason${A?' or a Crafter':''} (5)`].filter(Boolean).join(' and ')}.`],
   ['line','Tip: touch anything on the table to read what it is.'],
   ['note','Art and music by Am015-dev. All sounds were trimmed, loudness-normalised and converted to MP3 for this game.']]}].filter(Boolean).map(p=>Object.assign(p,{blocks:p.blocks.filter(Boolean)}))};
 GXR.init({key:'soq',title:'Rules',pages:PAGES,drawer:'rulesd',onClose:()=>{if(G){schedule();autoStep()}},
@@ -4397,10 +4396,10 @@ const BXP = (() => {
     if (t === 'p') { const n = k === 'base' ? MEEPLE_COUNT[c] : k === 'sultan' ? 3 : 15; return { n: MPLUR[c], ty: `${k === 'sultan' ? 'Extra people' : 'Tribe'}, ${n1(n)}`, copies: n, face: pawn(c), x: MHELP[c] }; }   // 3 and 15: engine.js newGame
     if (t === 'o') { const o = OTHER[k]; return { n: o[0], ty: o[2] > 1 ? `${o[1]}, ${n1(o[2])}` : o[1], copies: o[2], face: o[3](), x: o[4] }; }
     if (t === 'g') { const n = RESOURCE_COUNT[k]; return { n: RNAME[k], ty: `Goods card, ${n1(n)}`, copies: n, pic: pic('good-' + k), x: k === 'fakir' ? 'Never scores and is never sold. Each one spent adds a Mason or a Shadow step, or replaces a Sage.' : 'Sets of different goods score 1, 3, 7, 13, 21, 30, 40, 50, 60 points for 1 to 9 kinds. You may sell sets at the end of your turn for that many coins.' }; }
-    if (t === 'd') { const d = DJ[k]; return { n: d.n, ty: `Djinn, ${d.vp} points`, copies: 1, pic: pic('djinn-' + k), x: d.x, y: [['Use', d.cost ? COST[d.cost] : 'Always works.']], foot: d.pub === 0 ? ['The points on the printed card are in no public source, so ours has 0.'] : [] }; }
+    if (t === 'd') { const d = DJ[k]; return { n: d.n, ty: `Djinn, ${d.vp} points`, copies: 1, pic: pic('djinn-' + k), x: d.x, y: [['Use', d.cost ? COST[d.cost] : 'Always works.']], foot: [] }; }
     if (t === 'i') { const I = ITEMS[k]; return { n: I.n, ty: `${I.kind === 'magic' ? 'Magic item, used once' : 'Precious item'}, ${n1(I.cp)}`, copies: I.cp, pic: pic('item-' + k), x: I.x }; }
     if (t === 'c') return { n: THIEVES[k].n, ty: `Cutpurse, ${THIEFVP} points if never sent`, copies: 1, pic: pic('thief-' + k), x: THIEVES[k].x, y: [['Hire', 'At a Shrine instead of a djinn, for the same price. From your next turn, send it after its colour did its work.']], foot: k === 'artisan' ? ['Plays only with The Crafters.'] : [] };
-    const W = WISHES[k]; return { n: W.n, ty: `Wish card, ${W.g} coins`, copies: 1, face: `<div class="wcard"><div class="wi">${wishIcons(k)}</div></div>`, x: W.x, foot: [W.art && 'Plays only with The Crafters.', W.pub === 0 && `The coins of this card are in no public picture, so ours pays ${W.g}.`].filter(Boolean) };
+    const W = WISHES[k]; return { n: W.n, ty: `Wish card, ${W.g} coins`, copies: 1, face: `<div class="wcard"><div class="wi">${wishIcons(k)}</div></div>`, x: W.x, foot: [W.art && 'Plays only with The Crafters.'].filter(Boolean) };
   }
   const pieces = b => sum(GR[b]().map(g => sum(g.ids.map(i => card(i).copies))));
   const box = (b, n, d, k, book, p) => ({ b, n, d, k, book, p, what: 'different pieces', groups: GR[b], get print() { return `Playing pieces in this box: ${pieces(b)}, all in the game.`; } });
@@ -4455,7 +4454,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '849f2b7fdcc07640836c63fcfe4aecbb', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '59aead74adb2d4e1ab96c7bab6b56b44', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
