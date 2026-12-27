@@ -495,7 +495,7 @@ function renderActs(mm, qm, qShown) {
       a.classList.add('tall', 'wrap'); grow(hh);
     }
     chips.forEach(c => a.appendChild(c));
-    if (chips.some(c => c.classList.contains('jpow')) || (isPh() && chips.length > 3 && !hasCard && qShown.size)) { growUp(a, od, col, box); return; }
+    if (chips.some(c => c.classList.contains('jpow') || c.classList.contains('teff')) || (isPh() && chips.length > 3 && !hasCard && qShown.size)) { growUp(a, od, col, box); return; }
     if (od && !a.classList.contains('wrap') && a.scrollWidth > a.clientWidth + 1) { a.classList.add('tall', 'wrap'); grow(Math.max(box.h, a.scrollHeight + 6)); }   // long answers go below each other, never off the side
     if (a.classList.contains('wrap') && (!hasCard || big) && a.scrollHeight > a.clientHeight + 1) grow(a.scrollHeight + 6);   // G8: grow to fit every choice
     if (UI.sel) a.appendChild(h('button.tchip.tx', { 'data-a': 'selx', type: 'button', 'aria-label': 'Cancel' }, '×'));
@@ -506,8 +506,8 @@ function renderActs(mm, qm, qShown) {
   if (GX.undo.can() && !(NET.on)) a.appendChild(h('button.btn.alt.undo', { 'data-a': 'undo', type: 'button', 'aria-label': 'Undo my last step' }, '↶'));
   if (mine) {
     if (prep) { const e = h('button.btn.prep.glow', { type: 'button', 'aria-label': 'Prepare for ' + SEASN[p.season + 1] }, seasonIcon(p.season + 1, 26), h('span', 'Prepare')); UI.tgEls.prep = e; e.setAttribute('data-a', 't'); e.setAttribute('data-t', 'prep'); a.appendChild(e); }
-    else if (p.season < 3 && !G.q) { const n = availW(p); a.appendChild(h('button.btn.prep.dis', { type: 'button', 'aria-disabled': 'true', 'data-a': 'noprep', 'aria-label': 'Prepare after your last worker' }, seasonIcon(p.season + 1, 26), h('span.prepw', n > 0 ? [h('b', 'Prepare'), h('small', n + ' worker' + (n > 1 ? 's' : '') + ' left')] : 'Prepare'))); }   // says why it is off
-    if (pass) { const armed = UI.passArm && Date.now() - UI.passArm < 2600, early = p.season < 3, last = mm.length === 1; const e = h('button.btn.pass' + (armed ? '.armed' : '') + (early ? '.early' : '') + (last ? '.glow' : ''), { type: 'button', 'aria-label': 'Pass: you are done for the whole game' }, armed ? (early ? 'Stop for the whole game?' : 'Sure?') : 'Pass'); UI.tgEls.pass = e; e.setAttribute('data-a', 't'); e.setAttribute('data-t', 'pass'); a.appendChild(e); }
+    else if (p.season < 3 && !G.q) { const n = availW(p); a.appendChild(h('button.btn.prep.dis', { type: 'button', 'aria-disabled': 'true', 'data-a': 'noprep', 'aria-label': 'Prepare after your last worker' }, seasonIcon(p.season + 1, 26), h('span.prepw', n > 0 ? [h('b', 'Prepare'), h('small', G.fg && p.season === 2 ? 'full game only' : n + ' worker' + (n > 1 ? 's' : '') + ' left')] : 'Prepare'))); }   // says why it is off
+    if (pass) { const armed = UI.passArm && Date.now() - UI.passArm < 2600, early = p.season < (G.fg ? 2 : 3), last = mm.length === 1; const e = h('button.btn.pass' + (armed ? '.armed' : '') + (early ? '.early' : '') + (last ? '.glow' : ''), { type: 'button', 'aria-label': 'Pass: you are done for the whole game' }, armed ? (early ? 'Stop for the whole game?' : 'Sure?') : 'Pass'); UI.tgEls.pass = e; e.setAttribute('data-a', 't'); e.setAttribute('data-t', 'pass'); a.appendChild(e); }
   }
 }
 function renderPrompt() {

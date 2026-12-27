@@ -399,7 +399,7 @@ function renderDock() {
   /* dice: a castle or another chain link lies as a gold die beside them */
   var dr = $('#dicerow'); dr.innerHTML = ''; dr.classList.toggle('linked', !!(mt && top)); p.dice.forEach(function (v, i) { dr.appendChild(dieEl(p, i, s, !theirs)); });
   if (mt && top && top.t !== 'discard' && !G.wait) dr.appendChild(h('div.die.free' + (top.t === 'white' ? '.whit' : ''), { id: 'die-x', 'aria-label': 'Free action' }, [h('span.dv', { text: top.t === 'castle' ? '?' : top.t === 'white' ? G.white : '+' })]));
-  if (!theirs && UI.chain > 1) dr.appendChild(h('span.chainn', { id: 'chainN' }, [h('b', { text: UI.chain }), document.createTextNode('in a row')]));
+  if (!theirs && UI.chain > 1 && !FG.explains()) dr.appendChild(h('span.chainn', { id: 'chainN' }, [h('b', { text: UI.chain }), document.createTextNode('in a row')]));
   /* storage */
   var st = $('#store'); st.innerHTML = '';
   var order = [], own, sh; if (G.t9) { own = []; sh = []; p.store.forEach(function (t, i) { (t.sh ? sh : own).push(i); }); while (own.length < 2) own.push(-1); while (sh.length < 2) sh.push(-2); order = own.concat(sh); } else for (var i = 0; i < Math.max(Math.min(VB.cap(p), 3), p.store.length); i++) order.push(i);
@@ -447,6 +447,7 @@ function promptText() {   /* the one line: at most 12 words. What the thing in m
   }
   if (p.used[0] && p.used[1]) return canBuy() ? 'Both dice used. Silver can still buy, or end your turn.' : 'Both dice used. End your turn.';
   if (UI.last && !p.used[0] && !p.used[1]) { var ln = UI.last.line, go = ' Touch a die.'; if ((ln + go).split(' ').length > 12) ln = ln.replace(/: \+\d+ points?\./, '.'); return (ln + go).split(' ').length > 12 ? ln.replace(/, [^,]*\.$/, '.') + go : ln + go; }
+  if (FG.explains()) return 'Touch a die: everything it can do lights up. You choose.';
   return stakeLine();
 }
 function stakeLine() {   /* one true sentence, kept while I think, another kind the next time */
@@ -538,6 +539,7 @@ function needNote(v, kind) {   /* why not now (3.1b) */
 function touch() { UI.touched = 1; UI.look = null; }
 function inHand() { return UI.die != null || UI.sel != null || !!pend(); }
 function tapStall(d) {   /* phone: a stall opens large, so its tiles can be read and touched; again = closed */
+  var load = litBy('ship', function (m) { return m.v === d; })[0]; if (load && myTurn()) { touch(); return doMove(load); }   /* a barge asks for the stall itself */
   var mt = myTurn(); if (mt && UI.die === null && d === 's' && canBuy() && !pend()) return tapSilver();
   UI.look = UI.look === d ? null : d; render();
 }

@@ -895,4 +895,15 @@ html body #zoom .lift{overflow:auto}html body #zoom .zb3{display:grid;grid-templ
 .gx-app.ttsheet #dock{max-height:calc(100dvh - 54px)!important}
 }
 @media (max-width:999px){#seep .card.face .nm,#seep .card.face .nm.t3{font-size:11px;line-height:13px;letter-spacing:-.05em;padding:0}}/* See Age I: small cards, whole names */
+/* laptop wonder panels: the name has its own row and the panel grows with its text */
+@media (min-width:1000px){
+#bd:not(.drafting)>.strip .wrow .wt{display:block;height:auto;min-height:96px;padding:3px 4px 3px 62px}
+#bd:not(.drafting)>.strip .wrow .wt.built{padding-bottom:14px}
+#bd:not(.drafting)>.strip .wt .wn{position:static;margin:0 0 2px -58px;font-size:16px;line-height:17px}
+#bd:not(.drafting)>.strip .wt .wx{position:static;font-size:16px;line-height:17px}
+#bd:not(.drafting)>.strip .wt .art{inset:22px auto 2px 2px;width:56px}
+/* a long column: each value sits on the edge that stays in sight */
+#bd:not(.drafting)>.strip .ccol:has(>.cc:nth-child(5))>.cc:not(:last-child)>.card.mini .ef{top:0;bottom:auto}
+#bd:not(.drafting)>#instr{height:auto;min-height:52px}#bd:not(.drafting)>#instr .tx{font-size:17px;line-height:1.15}}
+#cityref .card.face[data-col=undefined] .nm,#cityref .card.face[data-col=wonder] .nm{background:var(--c-wonder);color:#231a05;text-shadow:none}   /* a raised wonder: dark name on gold */
 </style></head>
