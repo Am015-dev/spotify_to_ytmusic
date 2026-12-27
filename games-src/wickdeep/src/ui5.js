@@ -139,7 +139,7 @@
   function foeSeen() { return G.figs.some(function (m) { return m.team === 'm' && m.hp > 0 && m.pos && E.seen(G, m.pos); }); }
   function next() {
     // overlays first
-    if (!$('start').hidden) return { el: q('#playbtn0'), say: '' };
+    if (!$('start').hidden) return { el: q('#start .menu .go') || q('#playbtn0'), say: '' };
     if (!$('rs').hidden) return { el: q('#rsnext'), say: '' };
     if (!$('camp').hidden && q('#camp .lvlup .cd')) return { el: q('#camp .lvlup .cd'), say: 'Level up: tap a new card for your hand.' };   // a pending level-up blocks the next scenario: point at it, not at Map
     if (!$('camp').hidden) { var ce = q('#enterbtn') || q('#camp .node.open.cur') || q('#camp .node.open') || [].slice.call(document.querySelectorAll('#camp button')).filter(function (b) { return /^(Map|Back|Continue)$/.test(b.textContent.trim()); })[0], cq = ce && ce.getBoundingClientRect(), mu = q('#camp .mapup'); if (mu && cq && cq.height && (cq.bottom < 0 || cq.top > innerHeight)) return { el: mu, say: '' }; return { el: ce, say: cq && cq.height && (cq.bottom < 0 || cq.top > innerHeight) ? 'Scroll ' + (cq.bottom < 0 ? 'up' : 'down') + ': the glowing ' + (ce.classList.contains('node') ? 'scenario on the map is next.' : 'button goes on.') : '' }; }
