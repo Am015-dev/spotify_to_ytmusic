@@ -49,7 +49,7 @@ for(const set of ['ab','sp']){
   if(set==='sp')check(nb===8,`sp bazaar copies ${nb}, want 8`);
 }
 // hashes of the tiles that must not change (values taken from the code before the edit)
-const WANT={base:'55376d067e1ae638b43ff094eb5fd63f',river:'645237979b6c4abc8df32caafdc0a09c',ic:'1132322e76f9b9aa2170601e93ef171f',tb:'27ac17d11e656072365b346c5d48ea67',wy:'f225c9bd3bad2ad6cabce31b281fd34f',kr:'96c010d240b469c527e7e73cffede156',tw:'3a2c6b6effb1e0702696440ea5570979'};
+const WANT={base:'55376d067e1ae638b43ff094eb5fd63f',river:'645237979b6c4abc8df32caafdc0a09c',ic:'1132322e76f9b9aa2170601e93ef171f',tb:'27ac17d11e656072365b346c5d48ea67',wy:'0567bb529232cc0d87caa69b6ab307cf',kr:'96c010d240b469c527e7e73cffede156',tw:'3a2c6b6effb1e0702696440ea5570979'};
 for(const set of Object.keys(WANT)){
   const parts=[];X.TT.forEach((d,t)=>{if(d.set===set)parts.push(JSON.stringify(X.buildGeo(t).spots)+X.tileSVG(t))});
   const h=crypto.createHash('md5').update(parts.join('\n')).digest('hex');
@@ -118,7 +118,7 @@ function cell(x,y){return Math.min(49,Math.max(0,Math.floor(y*50/100)))*50+Math.
 // the flag pictures (set da, be): the betting table lies on field with its disc clear of roads and towns; follower spots, trees and
 // houses keep 15 from it; the hall tile has its hall, a town all round and the follower spot at [22,78]; the lily is on the flag tiles
 {const old=[];X.TT.forEach((d,t)=>{if(d.set==='da'||d.set==='be'||d.set==='fm'||d.set==='r3')return;old.push(JSON.stringify(X.buildGeo(t).spots)+X.tileSVG(t))});
-  const h=crypto.createHash('md5').update(old.join('\n')).digest('hex');check(h==='9d009134297a74f4cdb7eb73bedf7795',`non-flag tiles changed: md5 ${h}`);}
+  const h=crypto.createHash('md5').update(old.join('\n')).digest('hex');check(h==='e4b31e7d78ee37ee24da80075913d191',`non-flag tiles changed: md5 ${h}`);}
 X.TT.forEach((d,t)=>{if(d.set!=='be')return;
   const g=X.buildGeo(t),svg=X.tileSVG(t);const b=g.bet;
   check(!!b&&svg.includes('class="bet"'),`${d.id} has no betting table`);if(!b)return;
@@ -127,7 +127,7 @@ X.TT.forEach((d,t)=>{if(d.set!=='be')return;
   g.spots.forEach((p,i)=>check(dist(p,[b.x,b.y])>=15,`${d.id} follower spot ${i} only ${dist(p,[b.x,b.y]).toFixed(1)} from the betting table`));
   if(d.bet&&!BET_OK(d.id))check(false,`${d.id} betting table not set`);
 });
-function BET_OK(id){return ['BE_CcR','BE_CcRp','BE_CR','BE_RFR','BE_RR','BE_C','BE_CC','BE_RRR','BE_CCC','BE_CRF'].includes(id)}
+function BET_OK(id){return /^BE_t(0[1-9]|10)$/.test(id)}
 {const h=X.TT.findIndex(d=>d.hall);check(h>=0,'no hall tile');if(h>=0){const g=X.buildGeo(h),svg=X.tileSVG(h);
   check(svg.includes('class="hall"'),'hall drawing missing');check(svg.includes('class="lily"'),'hall tile lily missing');
   check(g.spots[0][0]===22&&g.spots[0][1]===78,`hall follower spot at ${g.spots[0]}, want 22,78`);

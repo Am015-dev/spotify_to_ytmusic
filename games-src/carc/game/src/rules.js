@@ -184,10 +184,10 @@ const PAGES=[
            ['line','When that rival scores, you get half of it, rounded up, and your robber comes home. The rival loses nothing.'],
             ['line','Stolen points cannot be stolen again. A robber still out at the end pays 3.']]},
            {id:'small6',title:'Schoolhouse',blocks:[
-            ['row',()=>xpSvg('teacher'),'Schoolhouse','The two school tiles lie beside the start tile. Five roads leave the school.'],
+            ['row',()=>xpSvg('teacher'),'Schoolhouse','The two school tiles lie beside the start tile. Six roads leave the school.'],
             ['line','Finish one of them and take the teacher.'],
             ['line','The next feature that pays anybody pays you the same points. Then the teacher goes back to school.'],
-            ['line','When all five roads are finished, the teacher stays at school. Not with the river or the wind roses.']]},
+            ['line','When all six roads are finished, the teacher stays at school. Not with the river or the wind roses.']]},
            {id:'small7',title:'Ferries',blocks:[
             ['row',()=>xpSvg('ferry'),'Ferries','Roads end at the lake. After laying a lake tile, lay a ferry: it joins two of the roads.'],
             ['line','Make a road with a ferry longer, and you may turn the first ferry on it.'],
@@ -214,7 +214,7 @@ const PAGES=[
            ['row',()=>xpSvg('glider'),'Gliders','Instead of placing a follower, send it off the glider tile. A die says 1 to 3 tiles along the arrow.'],
             ['line','It lands on an open road, town or priory there, even beside others. No place? It comes back.']]},
             {id:'small11',title:'Way markers',blocks:[
-             ['row',()=>xpSvg('signpost'),'Way markers','Each marker shows two of three ways: left, ahead, right.'],
+             ['row',()=>xpSvg('signpost'),'Way markers','Each tile has two arrows at its road ends: left (blue), ahead (black), right (red).'],
              ['line','When your road is finished, look where it goes on the tile after a marker. If that is a way the sign shows, the sign counts.'],
              ['line','Signs of one kind pay 1 each, of two kinds 2 each, of all three kinds 3 each.'],
              ['line','The road must not end on that next tile. An open road pays 1 per sign at the end.']]},
@@ -288,7 +288,7 @@ const PAGES=[
   {id:'about',title:'About this version',blocks:[
    ['line','The base game and more than forty added boxes are in, big and small. This book shows only the boxes that are switched on.'],
    ['line','Left out: half tiles, country maps, toll houses, the fog game and a few single tiles. Their rules or pictures are not public, or they need another board.'],
-   ['line','Tile faces that nobody has published are our own: the third river, the edges of the start boards, seven betting tiles.'],
+   ['line','Tile faces that nobody has published are our own: the edges of the start boards.'],
    ['line','In the royal messages the game moves the marker for you.'],
   ['line','Names, pictures, story and chapter twists are ours.'],
   ['line','The garden\'s place on its tile is our choice.'],

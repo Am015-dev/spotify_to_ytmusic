@@ -2,7 +2,7 @@
 // ---------- Rampart & Vine engine: G is plain JSON; every change goes through validMoves/performMove ----------
 // Feature graph: every town/road/field/priory piece of every placed tile is a "segment"; segments are merged with
 // union-find across matching tile edges (towns/roads by edge, fields by half-edge). Each root keeps the feature summary.
-var ANIM=1,AIDELAY=650,DEFSEED=null;const SAVE='rv_save1';
+var ANIM=1,AIDELAY=650,DEFSEED=null;const SAVE='rv_save2';
 let G=null;const UI={pause:false,speed:1,fx:[],sim:0};
 function rnd(n){let t=(G.rng+=0x6D2B79F5);t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return Math.floor(((t^t>>>14)>>>0)/4294967296*n)}
 function setSeed(s){DEFSEED=s>>>0;if(G)G.rng=s>>>0}
@@ -175,9 +175,9 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   const wfOn=!!ex.wf&&!ex.river&&!r2&&!ex.sc&&!ex.wr&&!ex.cp;
   const main=[];let start=-1,spring=-1,lake=-1;const river=[];
   // with an abbey set on, the base priories are not in the bag (the abbey tiles replace them)
-  TT.forEach((d,t)=>{if((d.set==='base'&&!((ex.mo||ex.m2)&&d.mon))||(d.set!=='river'&&d.set!=='r2'&&d.set!=='r3'&&d.set!=='wf'&&ex[d.set])){for(let c=0;c<d.c-(wfOn&&d.set==='base'?WHEEL_REP[d.id]||0:0);c++){if((cpOn||fmOn)&&d.start)break;if(d.start&&!ex.river&&!wrStart&&!r2&&!wfOn&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
+  TT.forEach((d,t)=>{if((d.set==='base'&&!((ex.mo||ex.m2)&&d.mon))||(d.set!=='river'&&d.set!=='r2'&&d.set!=='r3'&&d.set!=='wf'&&ex[d.set])||(d.set==='r3'&&ex.r3&&!d.V.length)){for(let c=0;c<d.c-(wfOn&&d.set==='base'?WHEEL_REP[d.id]||0:0);c++){if((cpOn||fmOn)&&d.start)break;if(d.start&&!ex.river&&!wrStart&&!r2&&!wfOn&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
     if(wfOn&&d.set==='wf')for(let c=0;c<d.c;c++)main.push(t);
-    if((d.set==='river'&&ex.river)||(d.set==='r3'&&ex.r3)){if(d.spring){if(!r2)spring=t}else if(d.lake){if(!r2)lake=t}else for(let c=0;c<d.c;c++)river.push(t)}
+    if((d.set==='river'&&ex.river)||(d.set==='r3'&&ex.r3&&d.V.length)){if(d.spring){if(!r2)spring=t}else if(d.lake){if(!r2)lake=t}else for(let c=0;c<d.c;c++)river.push(t)}
     if(d.set==='r2'&&r2){if(d.spring)r2s=t;else if(d.fork)r2f=t;else if(d.vol)r2v=t;else for(let c=0;c<d.c;c++)r2Mid.push(t)}});
   // the river pile with the second river: the fork first, R2_v last, the rest shuffled (with the river of set 'river' too: all middle tiles of both sets)
   const rp=r2?[r2f].concat(shuffle(r2Mid.concat(river)),[r2v]):null;
@@ -420,16 +420,16 @@ function onHill(f){const T=G.tiles[G.sk[f.s]];return !!(T&&TT[T.t].hill)}
 function hillBreak(fs,w){if(w.length<2)return w;const on=w.filter(p=>fs.some(f=>f.p===p&&isFol(f.k)&&onHill(f)));return on.length?on:w}
 // the hills box: the vineyards among the 8 tiles round a tile
 function vinAround(x,y){let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const N=G.tiles[key(x+dx,y+dy)];if(N&&TT[N.t].vin)n++}return n}
-// the way markers (switch ex.si): a tile with flag way 1 = left and ahead, 2 = left and right, 3 = ahead and right. Its road is read in both directions it leaves the tile.
-const WAYK={1:['L','A'],2:['L','R'],3:['A','R']};
+// the way markers (switch ex.si): d.way lists a tile's printed arrows as pairs side+kind (L left, A ahead, R right), e.g. '1L2A'. Each arrow is read
+// for the road that leaves the tile through that side.
 // the direction a traveller takes when he leaves tile (x,y) through side s and goes on along the road of the neighbour: 'A' ahead, 'L' left, 'R' right; null when the road ends or stops there
 function wayDir(x,y,s){const N=G.tiles[key(x+DX[s],y+DY[s])];if(!N)return null;const j=SIDESEG[N.t][(OPP(s)-N.r+4)%4];if(j<0||TSEG[N.t][j].ty!=='R')return null;
   const o=segWorld(N.t,N.r,j);if(o.length!==2)return null;const e=o.find(q=>q!==OPP(s));return e===s?'A':e===(s+3)%4?'L':e===(s+1)%4?'R':null}
 // the correct signs of road F (its tiles with flag way) and the number of different kinds among them; each sign counts once
 function waySigns(F){const z={n:0,k:0};if(!G.ex.si||!Array.isArray(F.tiles))return z;const kinds=new Set();
-  for(const k of F.tiles){const T=G.tiles[k];if(!T||!TT[T.t].way)continue;const [x,y]=unkey(k);const dirs=[];
-    TSEG[T.t].forEach((sg,i)=>{if(sg.ty!=='R'||G.fd[find(T.s0+i)]!==F)return;for(const s of segWorld(T.t,T.r,i))dirs.push(wayDir(x,y,s))});
-    for(const K of WAYK[TT[T.t].way])if(dirs.includes(K)){z.n++;kinds.add(K)}}
+  for(const k of F.tiles){const T=G.tiles[k];if(!T||!TT[T.t].way)continue;const [x,y]=unkey(k),W=TT[T.t].way;
+    TSEG[T.t].forEach((sg,i)=>{if(sg.ty!=='R'||G.fd[find(T.s0+i)]!==F)return;const E=segWorld(T.t,T.r,i);
+      for(let q=0;q<W.length;q+=2){const s=(+W[q]+T.r)%4;if(E.includes(s)&&wayDir(x,y,s)===W[q+1]){z.n++;kinds.add(W[q+1])}}})}
   z.k=kinds.size;return z}
 function featPoints(F,complete){if(F.ty==='C'){const n=F.tiles.length;
   if(F.sg){if(!complete)return 0;return F.cat?2*(n+F.pen):n+F.pen}   // a besieged town: 1 per tile and banner (2 with a basilica); nothing unfinished
