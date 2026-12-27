@@ -62,11 +62,12 @@
       } else if (G.box.x6) G.hb = { deck: DATAX.x6.minis.map(function (b) { return b.id; }), disc: [], gar: [[], [], [], [], []], back: [] };
       if (G.box.short) G.cubes = G.cubes.map(function (n) { return n - 1; });
       if (G.box.x3) G.bdeck = G.bdeck.filter(function (b) { var t = BON[b].test; return !(t.t === 'word' && t.w.indexOf('Dawn') >= 0); });   // the card for names from the sky stays in the box when these birds are in
-      if (G.box.pair && opts.seats.length === 2) { G.pair = { m: PMAP.map(function () { return null; }), sp: [0, 0], at: [0, 0] }; tiles = DATAX.x3.pair.tiles.filter(function (y) { return !opts.seats.some(function (o) { return o.kind === 'automa'; }) || y.indexOf('m-edge') < 0; }); } else delete G.box.pair;
+      if (G.box.pair && opts.seats.length === 2) { G.pair = { m: PMAP.map(function () { return null; }), sp: [0, 0], at: [0, 0] }; tiles = DATAX.x3.pair.tiles; } else delete G.box.pair;
+      if (opts.seats.some(function (o) { return o.kind === 'automa'; })) tiles = tiles.filter(function (y) { return !/m-edge|odd-/.test(y); });   // count unknown
     }
     shuffle(G, G.deck); shuffle(G, G.bdeck);
     if (opts.seats.length > 5) { G.grp = [null, { deck: G.deck.splice(0, Math.floor(G.deck.length / 2)), disc: [], tray: [null, null, null], feeder: [] }]; G.gi = 0; G.k = 0; G.hold = []; G.mate = null; }
-    G.goals = shuffle(G, tiles).slice(0, G.rounds).map(function (t) { return t[Math.floor(rnd(G) * 2)]; });   // 8 double-sided tiles: 4 of them, each on a random side
+    G.goals = shuffle(G, tiles).slice(0, G.rounds).map(function (t) { return t[Math.floor(rnd(G) * 2)]; });   // 4 tiles, each on a random side
     if (opts.goals) G.goals = opts.goals;
     opts.seats.forEach(function (s, i) {
       var p = { name: s.name, kind: s.kind || 'ai', lvl: s.lvl || 'normal', hand: [], food: food0(G), bonus: [], board: [[], [], []], pink: false, cubes: 0, ready: false, offer: null, cardsUsed: 0 };
@@ -237,8 +238,8 @@
     if (t.t === 'm') return Math.max(0, mapCount(G, seat, t.k) + (p.auto ? (t.k === 'fewBonus' ? -1 : 1) * p.auto.marks : 0));
     if (p.auto && /^trk/.test(t.t)) return p.trk ? (t.t === 'trk' ? p.trk.pos[GROUPS.indexOf(t.g)] : Math.max(0, trkPts(p))) + p.auto.marks : 0;
     if (p.auto) return autoGoal(G, seat, gid, G.round);
-    var bs = birds(p).concat(minis(p));   // the hummingbirds are birds too: worth 0, no nest, no eggs
-    var many = function (f) { return bs.reduce(function (a, x) { return a + (f(x) ? (XK[x.b.pw] && XK[x.b.pw].twice ? 2 : 1) : 0); }, 0); };   // some birds of box x1 count double
+    var bs = birds(p).concat(minis(p));   // hummingbirds are birds: worth 0, no nest
+    var many = function (f) { return bs.reduce(function (a, x) { return a + (f(x) ? (XK[x.b.pw] && XK[x.b.pw].twice ? 2 : 1) : 0); }, 0); };   // some count double
     if (t.t === 'birds') return many(function (x) { return x.h === t.h; });
     if (t.t === 'eggsIn') return p.board[t.h].reduce(function (a, s) { return a + s.eggs; }, 0);
     if (t.t === 'nestEgg') return many(function (x) { return nestIs(x.b, t.n) && x.s.eggs > 0; });
@@ -247,7 +248,7 @@
     if (t.t === 'total') return many(function () { return true; });
     if (t.t === 'supply') return foodN(p);
     if (t.t === 'inhand') return p.hand.length;
-    if (t.t === 'worth') return many(function (x) { return t.gt != null ? x.b.p > t.gt : x.b.p <= t.le; });
+    if (t.t === 'worth') return many(function (x) { return t.par != null ? x.b.p % 2 === t.par : t.gt != null ? x.b.p > t.gt : x.b.p <= t.le; });
     if (t.t === 'noEgg') return many(function (x) { return !x.s.eggs; });
     if (t.t === 'oneRow') return Math.max.apply(null, [0, 1, 2].map(function (h) { return many(function (x) { return x.h === h; }); }));
     if (t.t === 'columns') return Math.min(p.board[0].length, p.board[1].length, p.board[2].length) + (minis(p).length === 3 ? 1 : 0);

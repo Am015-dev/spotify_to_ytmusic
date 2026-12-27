@@ -2419,10 +2419,10 @@
     {
      "what": "Goal tiles, two-sided",
      "published": 5,
-     "ours": 4,
-     "state": "part",
-     "source": "LIST",
-     "note": "8 of the 10 goals are in; what stands on the fifth tile could not be read in a public source",
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "the fifth tile (odd and even printed points) read in a workshop mod on 27 Dec; not used against the solo rival, his count is not known",
      "pic": {
       "kind": "none"
      }

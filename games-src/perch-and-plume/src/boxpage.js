@@ -7,7 +7,7 @@ var BXP = (function () {
   function groups(k) {
     var D = data(k), g = ['F', 'G', 'W'].map(function (h) { return { k: h, l: HABW[h] + ' birds', ids: ids('b', D.birds.filter(function (b) { return b.h === h; })) }; });
     g.push({ k: 'more', l: 'Birds of more habitats', ids: ids('b', D.birds.filter(function (b) { return b.h.length > 1; })) }, { k: 'hum', l: 'Hummingbirds', ids: ids('b', D.minis || []) },
-      { k: 'bon', l: 'Bonus cards', ids: ids('n', D.bonus), note: k === 'x3' ? 'The printed box also has 3 cards of the base box again.' : '' }, { k: 'goal', l: 'Round goals', ids: ids('g', D.goals), note: k === 'x6' ? 'One more tile with 2 goals is in the printed box. What stands on it is not public, so it is missing here.' : GOALNOTE },
+      { k: 'bon', l: 'Bonus cards', ids: ids('n', D.bonus), note: k === 'x3' ? 'The printed box also has 3 cards of the base box again.' : '' }, { k: 'goal', l: 'Round goals', ids: ids('g', D.goals), note: k === 'x6' ? GOALNOTE + ' The tile with odd and even points stays in the box against the solo rival: what he counts on it is not known.' : GOALNOTE },
       { k: 'pair', l: 'Goals of the pair map', ids: ids('g', D.pair ? D.pair.goals : []) });
     return g;
   }

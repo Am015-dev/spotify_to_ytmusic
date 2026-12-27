@@ -1,0 +1,14 @@
+{
+ "box": "x6",
+ "printed": {"goal tiles, two-sided": 5},
+ "in_source": {"goal tiles, two-sided": "10 side pictures (mod 3145601033, Korean edition, hummingbird-box marks)"},
+ "cards": [
+  {"key": "odd-points", "kind": "goal side", "copies": 1, "count": "my birds whose printed points are odd (1, 3, 5, 7, 9)", "source": "photo, mod 3145601033"},
+  {"key": "even-points", "kind": "goal side", "copies": 1, "count": "my birds whose printed points are even (0, 2, 4, 6, 8)", "source": "photo, mod 3145601033"}
+ ],
+ "notes": [
+  "The ten sides are: our eight (t-bee, t-mango, t-emerald, t-topaz, t-brilliant, t-points, nest-room, all-values) and these two. So the two form the fifth tile; the mod's pictures share one back, so the pairing is by elimination.",
+  "nest-room side as printed: on the blue side of the goal board divide the total by 5 (ours does this)."
+ ],
+ "unknown": ["solo rival goal counts per round for odd-points and even-points (no source)"]
+}
