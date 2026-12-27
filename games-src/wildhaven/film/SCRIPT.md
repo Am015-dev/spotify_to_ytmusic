@@ -4,6 +4,9 @@ For somebody who has never seen the game. Mute, phone and laptop from the same s
 Record again: `node games-src/wildhaven/film/make-film.js [film1|film2] [phone|laptop] [--look=3d] [--stills] [--out=dir]` (the words live in `scenes.js`; keep both the same).
 Without `--look=3d` the films show the drawn map. The game shown is real: base box, Basic map, Easy, seed 365, you start (the sponsor's building: seed 386). The game's own hint line is hidden while filming.
 
+## Deal of film 1
+`WH.newGame({ players: 2, seed: 365, map: 'A', first: 0 })`, you against Juniper (easy). The 8 cards: s213 Asia Scout, s235 Hoof Patronage, a456 Rock Macaque, a495 Quill Hunter, s209 Tech Academy, a472 Boulder Monitor, s226 Overseas Institute, a418 Pine Lynx. Kept (what Suggest marks): s213, s235, a495, a472. Actions 1 to 5: Animals, Sponsors, Cards, Association, Build. Secret goals: f009, f002.
+
 ## Film 1 "Your first turns" (at most 120 s)
 | # | Captions (in brackets: rings and labels) | True because (src/engine.js) |
 |--:|---|---|

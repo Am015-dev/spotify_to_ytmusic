@@ -24,7 +24,7 @@
 const TUT_GAME='nebula-aces';
 const TUT={on:false,dice:[],seed:20261008};
 const tutOn=()=>typeof GXT!=='undefined'&&GXT.active()&&TUT.on&&!!G&&!!G.tut;
-const tutBtn=cls=>typeof GXT==='undefined'?'':GXT.menuHTML({game:TUT_GAME,first:tutFirst(),cls:cls,launch:tutStart});
+const tutBtn=cls=>typeof GXT==='undefined'?'':GXT.menuHTML({game:TUT_GAME,first:false,cls:cls,launch:tutStart});
 const tutFirst=()=>{try{return !localStorage.getItem('na_played')}catch(e){return true}};
 // ---------------------------------------------------------------- the staged battle: fixed squads, positions, rock, dice and enemy maneuvers
 const TUT_SQ=[[{p:'kael',u:['u_plasma']}],[{p:'slate',u:[]}]];

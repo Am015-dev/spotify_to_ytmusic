@@ -13,7 +13,7 @@
     var tw = document.querySelector('.toast');   // a toast still being read is never removed: the bubble waits (R1: relic toast cut after 250 ms)
     if ((old && Date.now() < (+old.getAttribute('data-until') || 0)) || (tw && Date.now() < (+tw.getAttribute('data-until') || 0))) return null;
     if (old) old.remove(); if (tw) tw.remove();
-    var c = (ST.cast || {})[who || 'guide'] || { name: 'Warden Ashgrove', emoji: '', color: '#a8431f' }, d = document.createElement('div'); d.className = 'ec-say'; d.setAttribute('role', 'status'); if (gs) d.setAttribute('data-scr', gs.scr || '');
+    var c = (ST.cast || {})[who || 'guide'] || { name: 'Ashgrove, your guide', emoji: '', color: '#a8431f' }, d = document.createElement('div'); d.className = 'ec-say'; d.setAttribute('role', 'status'); if (gs) d.setAttribute('data-scr', gs.scr || '');
     var pic = window.EC_A ? EC_A('cast-' + (who || 'guide'), c.emoji || '', { kind: 'portrait', ph: c.color || '#a8431f' }) : document.createElement('div'); d.appendChild(pic);
     var t = document.createElement('div'), b = document.createElement('b'), sp = document.createElement('span'); b.textContent = c.name; sp.textContent = text; t.appendChild(b); t.appendChild(sp); d.appendChild(t);
     d.addEventListener('click', function (e) { e.stopPropagation(); d.remove(); });
@@ -31,7 +31,7 @@
   // in a fight the bubble takes the freest place near its thing: figures, plans, energy and End turn stay in sight
   function clearOf(d, el) {
     var vw = document.documentElement.clientWidth, w = d.offsetWidth, hh = d.offsetHeight, a = el.getBoundingClientRect(), best = null;
-    var R = [].map.call(document.querySelectorAll('.lh .tvfig, .lh .tvslab, .en .tvfig, .en .tvslab, .intent, .energy, #end, .hand .card, .w7now'), function (n) { var r = n.getBoundingClientRect(), mine = n === el || el.contains(n) || n.contains(el); return { l: r.left, t: r.top, r: r.right, b: r.bottom, k: mine ? 4 : n.classList.contains('intent') ? 5 : n.id === 'end' || n.classList.contains('energy') ? 3 : 1 }; });
+    var R = [].map.call(document.querySelectorAll('.lh .tvfig, .lh .tvslab, .en .tvfig, .en .tvslab, .intent, .energy, #end, .hand .card, .w7now'), function (n) { var r = n.getBoundingClientRect(), mine = n === el || el.contains(n) || n.contains(el); return { l: r.left, t: r.top, r: r.right, b: r.bottom, k: mine ? 4 : n.classList.contains('intent') ? 5 : n.id === 'end' || n.classList.contains('energy') ? 3 : n.classList.contains('card') ? 5 : 1 }; });
     for (var y = 42; y <= innerHeight - hh - 4; y += 6) [6, (vw - w) / 2, vw - w - 6, a.left + a.width / 2 - w / 2, a.left - w - 8, a.right + 8].forEach(function (x) {
       x = Math.max(6, Math.min(vw - w - 6, x)); var cost = R.reduce(function (s, r) { return s + r.k * Math.max(0, Math.min(x + w, r.r) - Math.max(x, r.l)) * Math.max(0, Math.min(y + hh, r.b) - Math.max(y, r.t)); }, 0) * 100 + Math.hypot(x + w / 2 - a.left - a.width / 2, y + hh / 2 - a.top - a.height / 2); if (!best || cost < best.c) best = { c: cost, x: x, y: y }; });
     if (best) { d.style.transform = 'none'; d.style.left = Math.round(best.x) + 'px'; d.style.top = Math.round(best.y) + 'px'; d.style.bottom = 'auto'; }
@@ -54,7 +54,7 @@
     var G = g(), b = G.b, h = G.hs[0]; if (!C.seen.aim && G.seen) G.seen.forEach(function (k) { C.seen[k] = 1; });
     if (G.scr === 'event' && G.evn.start) return !G.td.length && (rule('aim') || rule('bless'));
     if (G.scr === 'map') return rule('map') || (G.relics.length > 2 && rule('relic')) || (G.gold > 4 && rule('gold'));
-    if (/^(reward|rest|shop|event)$/.test(G.scr)) return rule(G.scr); if (G.scr !== 'battle' || !b || b.ph !== 'p' || UI.busy) return;
+    if (/^(reward|shop)$/.test(G.scr)) return; if (/^(rest|event)$/.test(G.scr)) return rule(G.scr); if (G.scr !== 'battle' || !b || b.ph !== 'p' || UI.busy) return;
     var al = b.en.filter(function (e) { return !e.dead; }), up = h.hand.some(function (c) { return E.canPlay(h, c) && (E.cost(h, c) <= h.en || E.eff(c).cost === 'X'); });
     return rule('intent') || rule('energy') || (UI.sel < 0 && rule('attack')) || (al.some(function (e) { return e.intent && e.intent.atk; }) && rule('block')) || (!up && rule('endturn')) || (b.kind === 'b' && rule('boss')) || (b.kind === 'e' && rule('elite')) || rule('vuln') || rule('weak') || rule('poison') || rule('strength') || (al.length > 1 && rule('target')) || (h.hp * 3 < h.mhp && rule('lose')) || (b.turn > 1 && (rule('potion') || rule('power') || rule('exhaust') || rule('junk') || rule('die') || (h.draw.length > C.lastDraw && rule('piles')))) || (b.en.some(function (e) { return e.spawn; }) && rule('split')) || (C.lastDraw = h.draw.length, false);
   }

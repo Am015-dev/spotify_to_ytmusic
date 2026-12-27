@@ -1,7 +1,7 @@
 /* quilt3d.js: the table of ?look=3d (joined into models/quilt3d.js by build.py). It only draws: it reads G, UI and where the page has put its
    things, and lays cloth there. The page keeps every text, number and button, and every tap goes the way it always went. One still camera stands
    in front of my quilt; 1 unit = 1 css pixel there. Pictures are made only while something moves. Materials: cloth3d.js. */
-(function () { 'use strict';
+(function () { 'use strict'; if (window.GXL3 && !GXL3.may()) return;
 var T = THREE, K = CLOTH, Q = Q3K, col3 = Q.col3, mat3 = Q.mat3, SK = FAB.skin, RT = document.documentElement, board = $('#board');
 var ELEV = 33 * Math.PI / 180, SE = Math.sin(ELEV), CE = Math.cos(ELEV), LIFT = .3, SEAT = [K.C.teal, '#a8452f'], calm = function () { return !amt(1); };
 var R = null, scene, cam, sun, cv, W = 0, H = 0, D = 3000, CX = 0, CY = 0, pr = 1, mats, geos, raf = 0, last = 0, slow = 0;
@@ -197,7 +197,8 @@ function moveLoose(o, dt) {
   var vx = dt > 1e5 ? 0 : (p.x - x) / Math.max(8, dt) / UI.cs * 6, vz = dt > 1e5 ? 0 : (p.z - z) / Math.max(8, dt) / UI.cs * 6; if (o.card && dist < 1) vx = vz = 0; o.sway[0] = ease(o.sway[0], Math.max(-.16, Math.min(.16, vx)), dt, 90); o.sway[1] = ease(o.sway[1], Math.max(-.16, Math.min(.16, vz)), dt, 90);
   fly = dist > .4 || Math.abs(p.y - t.y) > .4 || Math.abs(p.sx - t.sx) > .15 || Math.abs(o.rot) + Math.abs(o.flip) > .008 || Math.abs(o.sway[0]) + Math.abs(o.sway[1]) > .004 || Math.abs(o.curl - t.curl) > .006;
   if (!fly) { p.x = t.x; p.y = t.y; p.z = t.z; p.sx = t.sx; p.sz = t.sz; o.rot = o.flip = 0; o.sway = [0, 0]; o.curl = t.curl; }
-  o.g.position.set(p.x, p.y + Math.abs(Math.sin(o.flip)) * o.w / 2 * p.sx, p.z); o.g.scale.set(p.sx, p.sx, p.sz); o.turn.rotation.set(0, o.rot, o.flip); bendLoose(o); o.still = !fly; if (o.to && (!fly || o.to.t > 620 || dist < 1.2 && o.to.t > 200 && Math.abs(p.y - t.y) < 2)) { o.done = 1; } return fly || o.to;
+  if (!o.to) o.hand = !o.card; var c = camAt(), f = o.hand ? (p.y - c[1]) / (s.hq - c[1]) : 1;   // in my hand: nearer to the eye on the same line of sight, so it is seen exactly over the squares it will take
+  o.g.position.set(p.x * f, p.y + Math.abs(Math.sin(o.flip)) * o.w / 2 * p.sx, c[2] + (p.z - c[2]) * f); o.g.scale.set(p.sx * f, p.sx * f, p.sz * f); o.turn.rotation.set(0, o.rot, o.flip); bendLoose(o); o.still = !fly; if (o.to && (!fly || o.to.t > 620 || dist < 1.2 && o.to.t > 200 && Math.abs(p.y - t.y) < 2)) { o.done = 1; } return fly || o.to;
 }
 function frame3(now) {
   raf = 0; if (!Q3.on) return; var dt = calm() ? 1e6 : Math.min(60, Math.max(1, now - last)), busy = 0, land1 = 0; if (now - last < 200) slow = slow * .9 + (now - last) * .1; last = now;
@@ -205,7 +206,7 @@ function frame3(now) {
   if (land1) { var me = viewSeat(); lay3($('#board #quilt'), $('#board .oppq[data-seat="' + (1 - me) + '"]'), me, 1 - me); tintQuilt(slots.me, slots.me.lg ? JSON.parse(slots.me.lg) : {}); busy = 1; }
   needle.visible = false; ['me', 'opp'].forEach(function (n) { var s = slots[n]; if (!s || !s.sew || !s.path) return; if (dt > 1e5 || !s.path.length) return sewUp(s); s.sew.t += dt; var N = s.path.length, f = s.sew.t / Math.min(900, 260 + N * 11); if (f >= 1) return sewUp(s); busy = 1; var i = Math.min(N - 1, Math.floor(f * N)), a = s.path[i], u = f * N - i; s.st.count = s.sewFrom + i; needle.visible = true; if (needle.parent !== s.g) s.g.add(needle); needle.position.set(a[0] + Math.cos(a[3]) * .3, a[1] + .06 + .1 * Math.sin(u * Math.PI), a[2] - Math.sin(a[3]) * .3); needle.rotation.set(0, a[3], -.24 + .3 * Math.sin(u * Math.PI), 'YXZ'); });
   tokensAt(); if (UI.walks && Object.keys(UI.walks).length || $$('#board #track .tk').some(function (e) { return e.getAnimations && e.getAnimations().some(function (a) { return a.transitionProperty; }); })) busy = 1;
-  var r = busy && slow > 30 && pr > 1.5 ? 1.5 : pr; if (R.getPixelRatio() !== r) R.setPixelRatio(r); solid3(); R.shadowMap.needsUpdate = true; R.render(scene, cam);  if (busy) wake(); else slow = 0;
+  var r = busy && slow > 30 && pr > 1.5 ? 1.5 : pr; if (R.getPixelRatio() !== r) R.setPixelRatio(r); solid3(); R.shadowMap.needsUpdate = true; R.render(scene, cam); if (window.GXL3) GXL3.frame(); if (busy) wake(); else slow = 0;
 }
 // the prize: when the fair is over both finished quilts lie on the result card, each one photographed once from the same table
 function photo3(s, px) {
@@ -221,9 +222,10 @@ function prize3() {
 function wake() { if (!raf && Q3.on) raf = requestAnimationFrame(frame3); }
 
 // ---------- on and off
+function gone3() { Q3.lost = 1; if (window.GXL3) GXL3.lost(); }
 function start3() {
-  if (R || Q3.lost) return; cv = document.createElement('canvas'); cv.id = 'c3q'; cv.setAttribute('aria-hidden', 'true'); try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'low-power' }); } catch (e) { R = null; Q3.lost = 1; return; } board.insertBefore(cv, board.firstChild);
-  R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.setClearColor('#b3c3b1'); cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (cv !== this || !Q3.on) return; Q3.lost = 1; stop3(); if (G) render(); });
+  if (R || Q3.lost) return; cv = document.createElement('canvas'); cv.id = 'c3q'; cv.setAttribute('aria-hidden', 'true'); try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'low-power' }); } catch (e) { R = null; gone3(); return; } cv.removeAttribute('data-engine'); board.insertBefore(cv, board.firstChild);
+  R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.setClearColor('#b3c3b1'); cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (cv !== this || !Q3.on) return; gone3(); stop3(); if (G) render(); });
   scene = new T.Scene(); cam = new T.PerspectiveCamera(30, 1, 1, 1e4); sun = new T.SpotLight('#fff5e4', 3.0, 0, .3, .1, 0); sun.castShadow = true; var ms = innerWidth >= 900 ? 4096 : 2048; sun.shadow.mapSize.set(ms, ms); sun.shadow.radius = 2.2; scene.add(sun, sun.target, new T.HemisphereLight('#f2f4ff', '#d8c6a6', 1.62));
   var std = function (o) { return new T.MeshStandardMaterial(o); }; mats = { cord: new T.MeshBasicMaterial(), thread: std({ roughness: .55 }), glaze: std({ roughness: .3, vertexColors: true }), thing: std({ roughness: .5, vertexColors: true }), chalk: new T.MeshBasicMaterial({ depthTest: false, depthWrite: false, transparent: true }), linen: std({ map: Q.tex3(Q.tile3({ c: '#b3c3b1', m: 'linen' }, 92), 1, 1), roughness: 1 }), label: std({ map: Q.tex3(Q.tile3({ c: '#fbf3e0', m: 'cotton' }, 128), 1, 1), roughness: 1, vertexColors: true, side: T.DoubleSide }) };
   geos = { stitch: Q.stitchGeo3(), button: Q.buttonGeo3(), spool: Q.spoolGeo3('#23706b'), cushion: Q.cushionGeo3('#b8402f'), needle: Q.needleGeo3() }; Object.keys(geos).forEach(function (k) { geos[k].keep = 1; });
@@ -232,10 +234,11 @@ function start3() {
 function stop3() { // leaving the table: everything goes back
   if (!R) return; Q3.on = false; RT.classList.remove('q3'); cancelAnimationFrame(raf); raf = 0; [needle, chalk].forEach(drop3); Object.keys(loose).forEach(goneLoose); scene.children.slice().forEach(drop3); Object.keys(geos).forEach(function (k) { geos[k].dispose(); }); Object.keys(mats).forEach(function (k) { if (mats[k].map) mats[k].map.dispose(); mats[k].dispose(); }); if (sun.map) sun.map.dispose(); sun.dispose(); R.dispose(); if (!Q3.lost) R.forceContextLoss(); cv.remove(); $$('#board #quilt,#board .oppq').forEach(function (e) { e.style.transform = ''; }); R = scene = chalk = null; slots = {}; tape = {}; labels = {}; table = {}; tok = []; old = null; held = -1;
 }
-function guard3(f) { return function () { try { return f.apply(null, arguments); } catch (e) { console.error(e); Q3.lost = 1; stop3(); if (G) render(); } }; }   // a fault in the picture never stops the game
+function guard3(f) { return function () { try { return f.apply(null, arguments); } catch (e) { console.error(e); gone3(); stop3(); if (G) render(); } }; }   // a fault in the picture never stops the game
 new MutationObserver(guard3(prize3)).observe($('#rs'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
 Q3.sync = guard3(function () { if (!G || !UI.started || !$('#start').hidden) return; start3(); sync(); }); Q3.touch = guard3(touch3); frame3 = guard3(frame3); Q3.off = stop3; Q3.stats = function () { return R ? { calls: R.info.render.calls, tris: R.info.render.triangles, ratio: R.getPixelRatio() } : {}; };
 Q3.cellAt = function (ev) { var s = slots.me, r = board.getBoundingClientRect(), p = toTable(ev.clientX - r.left, ev.clientY - r.top, s.hq); finger = [(p[0] - s.x0) / s.sx, (p[2] - s.z0) / s.sz]; return [Math.floor(finger[0]), Math.floor(finger[1])]; };
 new MutationObserver(function () { if (!$('#start').hidden) stop3(); }).observe($('#start'), { attributes: true, attributeFilter: ['hidden'] }); addEventListener('pagehide', stop3); addEventListener('pageshow', function (e) { if (e.persisted) Q3.sync(); });
+if (window.GXL3) GXL3.run(function () { Q3.lost = 1; stop3(); if (G && UI.started) render(); }, function () { return !!(UI.busy || DR.on && DR.moved || Object.keys(loose).some(function (p) { return loose[p].to; })); });
 if (G && UI.started) render();
 })();

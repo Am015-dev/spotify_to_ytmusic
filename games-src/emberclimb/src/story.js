@@ -2,7 +2,7 @@
 // Original names only. Tutorial entries: say = story reason + what to do (max 2 short lines), react = what the guide says after it is done.
 window.EC_STORY = {
   cast: {
-    guide: { name: 'Warden Ashgrove', role: 'last keeper of the Cinder Tower', emoji: '', color: '#c8472b' },
+    guide: { name: 'Ashgrove, your guide', role: 'last keeper of the Cinder Tower', emoji: '', color: '#c8472b' },
     rival: { name: 'The Gatekeeper', role: 'iron lord who wants the tower sealed', emoji: '', color: '#7a6a5a' }
   },
   // the tutorial is the prologue: Garrick's first climb, the night the Gatekeeper starts to close the summit gate
@@ -20,7 +20,7 @@ window.EC_STORY = {
       attack: { say: 'Crack its hide open with Anvil Blow:\nit hits and leaves the beast Vulnerable.', react: 'Hear that crack? Vulnerable. Your next hit lands double.' },
       block: { say: 'That bite is coming. Raise Plate Guard:\nBlock soaks damage until your next turn.', react: 'Shield up. Let it come.' },
       end: { say: 'Your embers are spent. End your turn\nand let the beast make its move.', react: 'Now we watch. Never look away from an enemy turn.' },
-      enemyturn: { say: 'It bit, and your Block ate the damage.\nBlock fades when your next turn starts.', react: 'Not a scratch. That is how a warden fights.' },
+      enemyturn: { say: 'It bit, and your Block ate the damage.\nBlock fades when your next turn starts.', react: 'Not a scratch. That is how it is done.' },
       piles: { say: 'Draw: cards still waiting. Used: cards you played.\nWhen Draw runs dry, Used is shuffled back in.', react: 'Your deck is a wheel. It always comes round.' },
       finish: { say: 'It is Vulnerable and wobbling.\nFinish it with Cinder Strike.', react: 'Down it goes! The first ember of your climb is lit.' },
       reward: { say: 'Every win teaches you something new.\nAdd this card to your deck.', react: 'A sharper deck climbs higher.' },
@@ -96,7 +96,7 @@ window.EC_STORY = {
       orbs: 'Orbs work at the end of each turn. Tap one.',
       stance: 'Wrath hits 1 harder, costs 1 HP. Leaving Calm gives energy.'
     },
-    good: { kill: 'Clean kill!', double: 'Double damage on a Vulnerable foe. Nicely done.', blocked: 'Fully blocked. That is how a warden fights.' },
+    good: { kill: 'Clean kill!', double: 'Double damage on a Vulnerable foe. Nicely done.', blocked: 'Fully blocked. That is how it is done.' },
     poor: { hurt: 'Ouch. A Block card would have soaked some of that.', spikes: 'Spikes bit you. On its Spikes turn, block instead.', leftover: 'You ended with energy left. Spend it all next time.' }
   },
   // Story mode scenes per chapter (id from campaign.json): intro (2-3 lines), win and loss outros, boss lines before and after
