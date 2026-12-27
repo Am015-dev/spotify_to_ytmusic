@@ -2452,34 +2452,97 @@
    "id": "x8",
    "name": "A later card expansion",
    "year": null,
-   "switch": "not built",
+   "switch": "off by default: Later cards, on the page Boxes and cards and with the other extras; not in the stories",
    "items": [
     {
      "what": "Artifacts",
      "published": 30,
-     "ours": 0,
-     "state": "missing",
+     "ours": 30,
+     "state": "in",
      "source": "PHOTO",
-     "note": "facts in content/x8.json; named on the page under Not in the game yet"
+     "note": "x8-test.js against content/x8.json"
     },
     {
      "what": "Items",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
+     "ours": 20,
+     "state": "in",
      "source": "PHOTO",
-     "note": "facts in content/x8.json; named on the page under Not in the game yet"
+     "note": "x8-test.js against content/x8.json"
     },
     {
      "what": "Deep ruin tiles",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "PHOTO",
-     "note": "facts in content/x8.json; named on the page under Not in the game yet"
+     "note": "x8-test.js against content/x8.json"
+    },
+    {
+     "what": "Ruin tile that replaces a base one",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "x8-test.js; takes the place of the Hollow Tree when the box is on"
     }
    ],
-   "rules": []
+   "rules": [
+    {
+     "rule": "Decks and ruin stacks",
+     "change": "all pieces are mixed into the base decks and stacks, beside every other box",
+     "kind": "adds",
+     "state": "in",
+     "test": "x8-test.js",
+     "source": "PHOTO",
+     "note": "before the leaders take their cards"
+    },
+    {
+     "rule": "Dread cards run out",
+     "change": "a card that gives one to the hand gives a fear tile; a tile counts as a Dread card in the play area",
+     "kind": "changes",
+     "state": "in",
+     "test": "x8-test.js",
+     "source": "PHOTO",
+     "note": "the captain's hidden Dread counts too"
+    },
+    {
+     "rule": "Ties",
+     "change": "the owner of one item wins a tie, played or not",
+     "kind": "changes",
+     "state": "in",
+     "test": "x8-test.js",
+     "source": "PHOTO",
+     "note": "Tea Service"
+    },
+    {
+     "rule": "One main action a turn",
+     "change": "three artifacts give one more",
+     "kind": "changes",
+     "state": "in",
+     "test": "x8-test.js",
+     "source": "PHOTO",
+     "note": "the turn ends after the second one, or with a pass"
+    },
+    {
+     "rule": "Price of an artifact",
+     "change": "three may be paid in any mix of coins and compasses",
+     "kind": "changes",
+     "state": "in",
+     "test": "x8-test.js",
+     "source": "PHOTO",
+     "note": "the player chooses the mix"
+    },
+    {
+     "rule": "A card that is exiled",
+     "change": "three cards bring Dread when they leave the game, also right after their use",
+     "kind": "adds",
+     "state": "in",
+     "test": "x8-test.js",
+     "source": "PHOTO",
+     "note": "not when they are dropped from the stall, where nobody owns them"
+    }
+   ]
   }
  ]
 }

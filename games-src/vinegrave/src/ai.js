@@ -39,6 +39,7 @@
     var size = p.deck.length + p.play.length + p.hand.length, draws = left * 5 / Math.max(5, size), cv = 0; [p.deck, p.play].forEach(function (L) { L.forEach(function (id) { cv += w.CV[id]; }); });
     p.hand.forEach(function (id) { cv += w.CV[id]; if (on) v += (id === 'dread' ? (p.ex ? 0.55 : 0.05) : w.hand * Math.max(w.CV[id], p.ex ? 0.95 : 0.3)); }); v += cv * draws * w.card;
     if (p.lead) v += leadVal(G, s, p, w, on, left); if (p.z && (on || left)) { (p.z.enc || []).forEach(function (e) { v += 0.75 * Math.max(0.4, opVal(V.ENC[e].r, w)); }); if (p.z.coins) v += 0.4 * p.z.coins.length; if (p.z.load) for (var lk in p.z.load) for (var l2 in p.z.load[lk] || {}) v += 0.75 * w[l2] * p.z.load[lk][l2]; v += 0.5 * (p.z.slate || 0) + 1.3 * (p.z.flint || 0) + (p.z.plus ? 1.1 : 0); }
+    if (on && p.z) { if (p.z.extra && G.turn === s) v += 2 * p.z.extra; if (p.z.wing) v += p.ex * 0.4; if (p.z.kit) v += 0.4 * p.z.kit * w.tablet; }   // box x8: main actions still to come, the cheap Plane, the casting kit
     if (on) { v += p.ex * w.ex * (p.hand.length ? 1 : 0.35); v += p.trav.length * (p.ex ? 0.75 : 0.1); }
     p.helpers.forEach(function (h) { var hv = w.HV[h.id + (h.gold ? 'g' : 's')]; v += hv * w.help * (left * 0.92 + (on && !h.used ? 0.85 : 0)); });
     p.guards.forEach(function (g) { if (!g.used && (left || on)) v += w.boon * (0.4 + 0.12 * left); });
@@ -70,6 +71,7 @@
     ms.forEach(function (m) { if (m.v && m.v.z && G.q.h === 'exile') { var id = m.v.z === 'tile' ? 'tile' : m.v.z + G.p[s][m.v.z][m.v.i]; if (seen[id]) return; seen[id] = 1; } if (best && fuel <= 0) return; fuel--; var H = VG.sim(G); VG.apply(H, m); settle(H, s, w); var v = value(H, s, w); if (v > bv) { bv = v; best = m; } }); return best;
   }
   function keepOf(p, w, left) { return left ? p.hand.map(function (id, i) { return i; }).filter(function (i) { return w.CV[p.hand[i]] > 2.1; }) : []; }
+  function more8(p) { return p.z && p.z.on || 0; }
   // all chains of up to `depth` free actions and one main action; returns [{m: first move, v, seq}] best first. budget caps the looks
   function think(G, s, w, depth, budget) {
     var out = [], left = { n: budget || 160 }, tried = {};
@@ -80,6 +82,7 @@
         if (m.t === 'pass') { m = { t: 'pass', keep: keepOf(p, w, H.rounds - H.round) }; if (seq.length && d < depth) { /* free actions before passing */ } }
         var N = VG.sim(H); left.n--; if (!VG.apply(N, m).ok) return; settle(N, s, w); var q = seq.concat(m);
         if (m.free && N.phase === 'play' && N.round === H.round && !N.p[s].passed) { frees.push({ N: N, q: q, v: value(N, s, w) }); return; }
+        if (N.phase === 'play' && N.round === H.round && N.turn === s && more8(N.p[s]) > more8(p)) frees.push({ N: N, q: q, v: value(N, s, w) });   // a main action that leaves one more: look on
         out.push({ m: q[0], v: value(N, s, w), seq: q });
       });
       if (d > 0) { frees.sort(function (a, b) { return b.v - a.v; }); frees.slice(0, seq.length ? 3 : 6).forEach(function (o) { var k = JSON.stringify(o.N.p[s].res) + o.N.p[s].hand.slice().sort().join() + o.N.p[s].trav.join() + +!!o.N.p[s].wild + o.N.p[s].helpers.map(function (h) { return +h.used; }).join('') + o.N.p[s].idols.map(function (h) { return +h.used; }).join('') + (p.lead ? [o.N.p[s].bird, o.N.p[s].pile, JSON.stringify(o.N.p[s].box || o.N.p[s].snack || 0)].join('/') : ''); if (tried[k] || left.n <= 0) return; tried[k] = 1; go(o.N, o.q, d - 1); }); }

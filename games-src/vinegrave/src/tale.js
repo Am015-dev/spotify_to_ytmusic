@@ -2,7 +2,7 @@
    Off by default. A chapter = newGame({story: {ch, lvl:'easy'|'normal'|'hard', pen, items, arts, help, plot, full, enc6}, leaders:[id]}); its state lives in G.z.st and is only ever replaced, never changed (the look-ahead shares it).
    V.story.make(E) = the hooks the engine calls; V.story.fresh / options / marks / close = the campaign between the chapters (one JSON-safe object). */
 (function (root) {
-  var V = (typeof module !== 'undefined' && module.exports) ? require('./data-x7.js') : root.VD, B = V.BOARDS, g = V.kit.g;
+  var V = (typeof module !== 'undefined' && module.exports) ? require('./data-x8.js') : root.VD, B = V.BOARDS, g = V.kit.g;
   // ---- the climbs. A chapter lays its own gifts over some steps; fewer extras, other points. far = the far shore's climb with its rescue step
   var lay = function (b, over, more) { return Object.assign({ pool: [] }, { TRACK: b.TRACK.map(function (r, i) { return over[i] ? Object.assign({}, r, over[i]) : r; }) }, more); }, enc = function (k) { return [{ enc: k }]; };
   V.CLIMBS.st1 = lay(B[1], {}, { id: 'st1', st: 1, name: 'The heron\'s cliff' });

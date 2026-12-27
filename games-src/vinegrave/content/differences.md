@@ -7,7 +7,7 @@
 - scholar.js CARDS[12], CARDS[14] (chapters 2 and 4): ours a two-way gift at rows 2 and 6, one gift in the temple (drawn 1 of 2). Printed: 1 of 4 per row (2, 6, 8), and the card is an OPTION that replaces something: 2 coins of a climb row / the Dread of a row / the research bonus tile. Plus one special card at the rescue space (chapter 4 has a second special card).
 - scholar.js CARDS[13]: ours 3 two-way cards; printed 8 single-effect cards (3 drawn) + 1 closing card.
 - scholar.js CARDS, chapter 1: printed cards are "one side or the other" gifts and actions; none of ours matches.
-- data-x*/engine: a later card expansion (30 artifacts, 20 items, 2 level 2 ruins, 1 replacement ruin) is not in the game (content/x8.json, every effect clear).
+- data-x*/engine: a later card expansion (30 artifacts, 20 items, 2 level 2 ruins, 1 replacement ruin) is in the game now, off by default (content/x8.json, x8-test.js).
 - coverage x2 / x6: the four extra cards are public (content/x2.json, x6.json), not built.
 - coverage.json x1 "not public" and boxpage.js x1 text ("printed story cards are not public") are now wrong.
 

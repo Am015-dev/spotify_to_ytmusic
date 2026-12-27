@@ -8,7 +8,7 @@ const example=()=>{const box=(pic,w,name)=>`<span style="display:flex;flex-direc
 // what lies on the table: the running game, or the choice on the title. A page or a line about a box that is off is not shown
 const on=k=>{const st=document.getElementById('start'),run=typeof G!=='undefined'&&G&&st&&st.hidden,b=BOXES(),any=(...L)=>L.some(on);
   if(k==='climb4')return any('mimic','ember');if(k==='climb5')return any('cascade','root');if(k==='climb7')return any('night','day');if(k==='second')return any('x5','lead5','climb5');
-  if(run){const x=G.x||{},lead=L=>G.p.some(p=>p.lead&&L.includes(p.lead));return k==='lead'?lead(V.LEADS):k==='lead5'?lead(V.LEADS5):k==='goals'?!!G.goals:k==='fierce'?!!(G.rival&&G.rival.fierce):k==='tale'||k==='saga1'?!!VG.ST.on(G)&&(VG.ST.on(G).ch>10)===(k==='saga1'):['x4','x5','x7','red','swap'].includes(k)?!!x[k]||(k==='x5'&&!!VG.ST.on(G)&&VG.ST.on(G).ch<11):G.track===k}
+  if(run){const x=G.x||{},lead=L=>G.p.some(p=>p.lead&&L.includes(p.lead));return k==='lead'?lead(V.LEADS):k==='lead5'?lead(V.LEADS5):k==='goals'?!!G.goals:k==='fierce'?!!(G.rival&&G.rival.fierce):k==='tale'||k==='saga1'?!!VG.ST.on(G)&&(VG.ST.on(G).ch>10)===(k==='saga1'):['x4','x5','x7','x8','red','swap'].includes(k)?!!x[k]||(k==='x5'&&!!VG.ST.on(G)&&VG.ST.on(G).ch<11):G.track===k}
   if(k==='swap')k='lead';
   if(k==='saga1')return alone()&&s1On();return k==='goals'||k==='fierce'||k==='tale'?alone():V.CLIMBS[k]?b.track===k||b.track==='any':!!b[k]};
 window.tableHas=on;const pair=(a,b,both)=>on(a)&&on(b)?both:V.CLIMBS[on(a)?a:b].name;const lines=L=>L.filter(Boolean);
@@ -98,13 +98,14 @@ const PAGES=[
   ['line','Each round 2, 3 or 4 of five goals lie open. If the crew is first, it takes 2 points. If you are first, nobody does.'],
   ['heading','Fierce crew'],
   ['line','Levels 6 to 10 bring fierce tiles. They buy two cards, climb twice in round 5, and make each idol worth 1 more. A fierce hunt also moves a notebook, never above the magnifier.']]},
- {id:'boxes',title:'More for the table',on:()=>['x4','x5','x7','lead','lead5','red','climb4','climb5','climb7'].some(on),get blocks(){return lines([
+ {id:'boxes',title:'More for the table',on:()=>['x4','x5','x7','x8','lead','lead5','red','climb4','climb5','climb7'].some(on),get blocks(){return lines([
   ['line','Pick them on the title: <b>Rivals and island</b>, then <b>More for the table</b>. Your first game is without them, and any mix works.'],
   on('x4')&&['row',card('balloon'),'New finds','18 items, 11 artifacts, 5 guardians, 8 ruins, 4 idols and 3 helpers join the stacks.'],
   on('lead')&&['row',()=>PIC.leader('hawker'),'[[leaders|Leaders]]','Own cards, own shrines, one special power.'],
   on('climb4')&&['row',()=>PIC.temple(),'[[temples|'+pair('mimic','ember','Two climbs')+']]','Laid over either shore.'],
   on('red')&&['row',card('almanac'),'Red moon','Each round, two items and two artifacts beside the moon leave the stall, not one of each.'],
   on('x7')&&['row',()=>PIC.lantern('#2bb3a6'),'New pieces','Guardians, ruins, helpers and idols of the night and day box.'],
+  on('x8')&&['row',card('two-face'),'[[later|Later cards]]','20 items, 30 artifacts and 2 deep ruins join the stacks.'],
   on('climb7')&&['row',()=>PIC.lantern('#2bb3a6'),'[[temples3|'+pair('night','day','Night and day temples')+']]','An island of its own.'],
   on('second')&&['line','More in [[second|the second story box]].']])}},
  {id:'leaders',on:()=>on('lead'),title:'Leaders',blocks:[
@@ -156,7 +157,13 @@ const PAGES=[
   on('night')&&['line','Dark tablets pay like tablets. With one of them and a marker higher up you use an <b>altar</b>: lay an artifact there or use the one that lies there. The most tablets on an altar win its points, but each one costs points at the end.'],
   on('day')&&['heading','Day'],
   on('day')&&['line','Buy day tiles where your markers stand; two make one more shrine. A <b>way into the rock</b> keeps your magnifier for good, and a lantern climbs from the bottom.']])}},
- {id:'signs2',on:()=>on('x4')||on('x5')||on('x7')||on('lead')||on('lead5'),title:'Signs of the new finds',blocks:[
+ {id:'later',on:()=>on('x8'),title:'Later cards',blocks:[
+  ['row',card('river-fins'),'+1 action','After it you take one more main action this turn.'],
+  ['row',card('grief-coins'),'Per Dread','Cards in hand and play area count, at most 3. No Dread cards left: you take a fear tile. It counts too.'],
+  ['row',card('dark-goblet'),'Dark things','They cost points, and bring Dread when they are dropped for good.'],
+  ['row',card('altar-jewel'),'Offering rings','Pay in any mix of coins and compasses.'],
+  ['line','"This round" works as often as you like. The <b>Tea Service</b> wins a tie for its owner, played or not.']]},
+ {id:'signs2',on:()=>on('x4')||on('x5')||on('x7')||on('x8')||on('lead')||on('lead5'),title:'Signs of the new finds',blocks:[
   ['table',[['Words','Meaning'],['Stall −1','One card of the stall leaves the game.'],['Ready','A used guardian gift works once more.'],['Gift off','Turn down an unused gift as a price.'],['Look 4','Drop up to two of your next four cards, or keep one.'],['See 2','On a discovery this turn, draw two and keep one.'],['0+, 1+, 3+','What you have reached: pick one of those.']]],
   ['line','A gift that says \"instead\" may be used either way.']]},
  {id:'about',title:'About this version',blocks:[

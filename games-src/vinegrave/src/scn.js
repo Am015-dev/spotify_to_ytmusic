@@ -35,5 +35,6 @@
     checks: [{ kind: 'fn', name: 'every box holds the published cards', fn: function () { return BXP.missing().join(', ') || true; } },
       { kind: 'tap', sel: '.bplist [data-bpsw="x4"]', name: 'leave one expansion out', state: function () { return !!BOXES().x4; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
       { kind: 'tap', sel: '[data-bpbox="x4"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b >= 81 || b + ' cards shown'; } },
+      { kind: 'fn', name: 'the later cards wait for a player to turn them on', fn: function () { return (allBox().x8 === false && BXP.total('x8') === 53) || 'x8 ' + allBox().x8 + ', ' + BXP.total('x8') + ' pieces'; } },
       { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }] });
 })();

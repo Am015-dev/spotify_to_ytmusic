@@ -1,6 +1,6 @@
 {
  "box": "x8",
- "note": "a later card expansion, not in the game: 30 artifacts, 20 items, 2 deep ruin tiles and 1 ruin tile that replaces a base one. Every effect is clear now; building it is open.",
+ "note": "a later card expansion: 30 artifacts, 20 items, 2 deep ruin tiles and 1 ruin tile that replaces a base one. Built in src/data-x8.js and src/cards-x8.js, compared by x8-test.js.",
  "printed": 53,
  "in_source": 53,
  "cards": [
