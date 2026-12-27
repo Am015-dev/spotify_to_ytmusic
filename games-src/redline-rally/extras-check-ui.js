@@ -25,4 +25,4 @@ async function run(b, url, w, h) {
   await p.evaluate(() => localStorage.setItem('rr_set4', JSON.stringify({ exp: [1, 3], xv: 1 }))); await load(false); ok('saved boxes from before get it once', await on() === '1,3,4', await on()); await p.evaluate(() => localStorage.setItem('rr_set4', JSON.stringify({ exp: [], xv: 1 }))); await load(false); ok('who plays the base box only keeps that', await on() === '', await on());
   await c.close();
 }
-(async () => { const url = await gx.url('redline-rally', { file: __dirname + '/redline-rally.html' }), b = await chromium.launch(); await Promise.all([run(b, url, 402, 724), run(b, url, 2048, 1085)]); await b.close(); console.log((bad ? 'FAIL ' + bad + ' of ' : 'PASS ') + n + ' checks in the page'); process.exit(bad ? 1 : 0); })();
+(async () => { const url = await gx.url('redline-rally', { file: __dirname + '/redline-rally.html', query: '?look=flat' }), b = await require('./look-test.js').launch(chromium); await Promise.all([run(b, url, 402, 724), run(b, url, 2048, 1085)]); await b.close(); console.log((bad ? 'FAIL ' + bad + ' of ' : 'PASS ') + n + ' checks in the page'); process.exit(bad ? 1 : 0); })();

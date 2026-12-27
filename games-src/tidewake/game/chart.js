@@ -84,7 +84,7 @@ R.build=function(){const host=K.fallback;if(!host)return;const c=style();host.in
   for(const [u,i] of [[-2,'1'],[-1,'2'],[0,'3·4'],[1,'5'],[2,'6']]){h+=`<g font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size="${i.length>1?.24:.3}" text-anchor="middle"><circle cx="${u}" cy="${-G-.31}" r=".18" fill="#f3c957" stroke="${c.ink}" stroke-width=".025"/><text x="${u}" y="${-G-.21}" fill="${INK}">${i}</text><circle cx="${-G-.31}" cy="${-u}" r=".18" fill="#2f66bd" stroke="${c.ink}" stroke-width=".025"/><text x="${-G-.31}" y="${.1-u}" fill="#fff">${i}</text></g>`}
   let sm='';for(let i=0;i<N;i++)for(const k of [1/3,2/3]){const u=i+k-G;sm+=`M${f(u-.07)} ${-G-.13}h.14l-.07 .13zM${f(u-.07)} ${G+.13}h.14l-.07-.13zM${-G-.13} ${f(u-.07)}v.14l.13-.07zM${G+.13} ${f(u-.07)}v.14l-.13-.07z`}h+=`<path d="${sm}" fill="#fff" stroke="${c.ink}" stroke-width=".025" stroke-linejoin="round"/>`;
   add(svg,h);
-  for(const k of ['gLine','gTiles','gLegal','gSpecial','gLev','gGhost','gHover','gShips','gRoute','gDice','gFx'])R[k]=add(svg,'',k==='gLine'||k==='gGhost'||k==='gRoute'||k==='gHover'||k==='gFx'?{'pointer-events':'none'}:{});
+  for(const k of ['gLine','gTiles','gLegal','gSpecial','gLev','gWave','gGhost','gHover','gShips','gRoute','gDice','gFx'])R[k]=add(svg,'',k==='gLine'||k==='gGhost'||k==='gRoute'||k==='gHover'||k==='gFx'?{'pointer-events':'none'}:{});
   svg.insertBefore(R.gLegal,R.gGhost);
   let hit='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)hit+=`<rect x="${x-G}" y="${y-G}" width="1" height="1" fill="transparent" class="tw2-sq" data-c="${x}" data-r="${y}"/>`;add(svg,hit);
   svg.addEventListener('click',ev=>{if(K.onClick)K.onClick(R.pick(ev.clientX,ev.clientY),ev)});
@@ -115,12 +115,14 @@ R.mael=function(c,r,on){if(!R.svg)return;const id='m'+c+','+r,old=R.gSpecial.que
 const maelNums=(c,r)=>{const g=G_(),m=g&&(g.arr&&g.arr.k==='M'&&g.arr.x===c&&g.arr.y===r?g.arr:g.mons.find(q=>q.k==='M')),rot=m?m.r:0;
   return [1,2,3,4].map(n=>{const d=DIR[(n-1+rot)%4],x=d[0]*.33,y=d[1]*.33;return `<circle cx="${x}" cy="${y}" r=".13" fill="#ffc53d" stroke="${INK}" stroke-width=".03"/><text x="${x}" y="${y+.075}" text-anchor="middle" font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size=".22" fill="${INK}">${n}</text>`}).join('')};
 const need=()=>{try{return G_()&&G_().wave?waveStr():2}catch(e){return 2}},G_=()=>window.TW_G&&window.TW_G();
-R.waveTile=function(c,r,on){if(!R.svg)return;const id='w'+c+','+r,old=R.gSpecial.querySelector(`[data-id="${id}"]`);if(old)old.remove();if(!on)return;const g=G_(),rot=g&&g.wave?g.wave.r:0;
+R.waveTile=function(c,r,on){if(!R.svg)return;const id='w'+c+','+r,old=R.gWave.querySelector(`[data-id="${id}"]`);if(old)old.remove();if(!on)return;const g=G_(),rot=g&&g.wave?g.wave.r:0;
   // a cresting wave, an arrow the way it rolls, and the number a junk in its line must reach on one die
-  add(R.gSpecial,(painted('tile-rogue',.96)||`<path d="M-.46 .36C-.36-.12 -.1-.42 .16-.34C.36-.28 .4-.04 .22 .04C.24-.1 .1-.14 .04-.02C-.04 .16 .16 .3 .46 .36Z" fill="#2f7fc4" stroke="${INK}" stroke-width=".035" stroke-linejoin="round"/><path d="M-.3 .24C-.22-.04 -.06-.22 .12-.24" fill="none" stroke="#fff" stroke-width=".055" stroke-linecap="round"/>`)+`<path transform="rotate(${rot*90}) translate(0 -.56)" d="M0-.12L.15 .06H-.15Z" fill="#ffc53d" stroke="${INK}" stroke-width=".03" stroke-linejoin="round"/>`,{'data-id':id,'pointer-events':'none',transform:`translate(${c-G+.5} ${r-G+.5})`})};
+  add(R.gWave,'<g class="wv">'+(painted('tile-rogue',.96)||`<path d="M-.46 .36C-.36-.12 -.1-.42 .16-.34C.36-.28 .4-.04 .22 .04C.24-.1 .1-.14 .04-.02C-.04 .16 .16 .3 .46 .36Z" fill="#2f7fc4" stroke="${INK}" stroke-width=".035" stroke-linejoin="round"/><path d="M-.3 .24C-.22-.04 -.06-.22 .12-.24" fill="none" stroke="#fff" stroke-width=".055" stroke-linecap="round"/>`)+`<path transform="rotate(${rot*90}) translate(0 -.56)" d="M0-.12L.15 .06H-.15Z" fill="#ffc53d" stroke="${INK}" stroke-width=".03" stroke-linejoin="round"/></g><g class="wsign" transform="translate(0 .36)"><rect x="-.36" y="-.13" width=".72" height=".26" rx=".1" fill="#2f66bd" stroke="${INK}" stroke-width=".03"/><text y=".08" text-anchor="middle" font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size=".23" fill="#fff">roll ${need()}+</text></g>`,{'data-id':id,'data-wave':c+','+r,'pointer-events':'none',transform:`translate(${c-G+.5} ${r-G+.5})`})};
+// a leviathan on the wave's square: the wave moves to the lower left corner, its sign stays readable beside it
+function waveShare(){if(R.gWave)for(const w of R.gWave.children){const on=!!S.levs[w.getAttribute('data-wave')],a=w.querySelector('.wv'),b=w.querySelector('.wsign'),t=on?'translate(-.24 .2) scale(.58)':'translate(0 0)';if(a.getAttribute('transform')!==t){a.setAttribute('transform',t);b.setAttribute('transform',on?'translate(.1 .39)':'translate(0 .36)')}}}
 const markerArt=window.markerArt=n=>(painted('marker-rogue',.56)||`<rect x="-.25" y="-.2" width=".5" height=".4" rx=".1" fill="#2f7fc4" stroke="${INK}" stroke-width=".03"/>`)+`<text y=".1" text-anchor="middle" font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size=".3" fill="#fff" stroke="${INK}" stroke-width=".06" paint-order="stroke">${n}+</text>`;
-R.marker=function(edge,index,on){if(!R.svg)return;const old=R.gSpecial.querySelector('[data-id="rogue"]');if(old)old.remove();if(!on)return;const u=index-4,p={top:[u,-G-.3],bottom:[u,G+.3],left:[-G-.3,u],right:[G+.3,u]}[edge];
-  add(R.gSpecial,markerArt(need()),{'data-id':'rogue','pointer-events':'none',transform:`translate(${p[0]} ${p[1]})`})};
+// the strength stands on the wave itself (R.waveTile): nothing on the rim, where it hid the board's numbers and words
+R.marker=function(){};
 R.line=function(){if(!R.svg)return;const l=S.line,h=l&&l.row!=null;R.gLine.innerHTML=l?`<rect x="${h?-G:l.col-G}" y="${h?l.row-G:-G}" width="${h?7:1}" height="${h?1:7}" fill="#2f7fc4" fill-opacity=".34"/>`:''};
 R.ghost=function(){if(!R.svg)return;const g=S.ghost;let h=g?`<g opacity=".86">${tileArt(g.paths,1,g.c-G,g.r-G,{edge:g.valid?'#ffc53d':'#c8371f'})}</g>`:'';
   // the way my junk would sail, over the junks (my junk stands on its first bend), with a clear end: a gold buoy, or a cross where it would sink
@@ -129,7 +131,7 @@ R.ghost=function(){if(!R.svg)return;const g=S.ghost;let h=g?`<g opacity=".86">${
   R.gRoute.innerHTML=h;if(typeof startGhost==='function')startGhost()};
 // a junk rests just ahead of its mark, on the water its next tile will cover, so the tile it came over stays in full view
 const AHEAD=.24;
-R.update=function(dt,t){if(!R.svg)return;const calm=typeof calmMotion==='function'&&calmMotion();
+R.update=function(dt,t){if(!R.svg)return;waveShare();const calm=typeof calmMotion==='function'&&calmMotion();
   // two junks waiting on one square stand apart, so neither hides the other
   const at=[];for(const id in S.ships){const s=S.ships[id];if(s.node&&s.alive&&!s.moving)at.push(s);s.dx=s.dy=0}
   for(let i=0;i<at.length;i++)for(let j=i+1;j<at.length;j++){const a=at[i],b=at[j],ax=a.x+Math.cos(a.h)*AHEAD,ay=a.z+Math.sin(a.h)*AHEAD,x=b.x+Math.cos(b.h)*AHEAD-ax,y=b.z+Math.sin(b.h)*AHEAD-ay,d=Math.hypot(x,y);if(d<.6){const k=(.6-d)/2,u=d>.02?x/d:1,v=d>.02?y/d:0;a.dx-=u*k;a.dy-=v*k;b.dx+=u*k;b.dy+=v*k}}

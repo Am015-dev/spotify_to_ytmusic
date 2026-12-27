@@ -60,9 +60,9 @@ var BOOKS = {
     4: { price: [8, 12, 18], eff: 'y4', title: 'Sunroot stretch', text: 'Your 1st yellow moves 1 extra space. Your 2nd moves 2 extra. Your 3rd moves 3 extra. Later ones get nothing.' }
   },
   P: {
-    1: { price: [9], eff: 'p1', title: 'Gentle sigh', text: 'After the brew, count purple chips. One: 1 VP. Two: 1 VP and a ruby. Three or more: 2 VP and a droplet step. You may take less.' },
-    2: { price: [12], eff: 'p2', title: 'Trade wind', text: 'After the brew, you may hand in purple chips. One: a black 1, 1 VP and a ruby. Two: a green 1, a blue 2, 3 VP, a droplet step. Three: a yellow 4, 6 VP, a ruby, two droplet steps. You may hand in fewer. The two-chip reward works once.' },
-    3: { price: [10], eff: 'p3', title: 'Deep sigh', text: 'After the brew, each purple scores by the number printed on its space. 0-9: 0 VP. 10-19: 1. 20-29: 2. 30 and up: 3.' },
+    1: { price: [9], eff: 'p1', title: 'Gentle sigh', text: 'After the brew, count purple chips. One: 1 point. Two: 1 point and a ruby. Three or more: 2 points and a droplet step. You may take less.' },
+    2: { price: [12], eff: 'p2', title: 'Trade wind', text: 'After the brew, you may hand in purple chips. One: a black 1, 1 point and a ruby. Two: a green 1, a blue 2, 3 points, a droplet step. Three: a yellow 4, 6 points, a ruby, two droplet steps. You may hand in fewer. The two-chip reward works once.' },
+    3: { price: [10], eff: 'p3', title: 'Deep sigh', text: 'After the brew, each purple scores by the number printed on its space. 0-9: 0 points. 10-19: 1. 20-29: 2. 30 and up: 3.' },
     4: { price: [11], eff: 'p4', title: 'Upgrade sigh', text: 'After the brew, upgrade one chip of the same colour. One purple: a 1-chip becomes a 2-chip. Two: a 2-chip becomes a 4-chip. Three or more: a 1-chip becomes a 4-chip. The new chip goes into your bag.' }
   }
 };
@@ -77,7 +77,7 @@ var FORTUNE = [
   { id: 'thick', kind: 'blue', name: 'Thick Skin', text: 'The limit is 9 today instead of 7.' },
   { id: 'marrowfair', kind: 'blue', name: 'Marrow Fair', text: 'Today every orange chip moves 1 extra space.' },
   { id: 'peek', kind: 'blue', name: 'Peek and Pick', text: 'Stop safely? Draw up to 5 chips and place one of them.' },
-  { id: 'glint', kind: 'blue', name: 'Ruby Glint', text: 'Scoring space shows a ruby? Score 2 VP, even after exploding.' },
+  { id: 'glint', kind: 'blue', name: 'Ruby Glint', text: 'Scoring space shows a ruby? Score 2 points, even after exploding.' },
   { id: 'spring', kind: 'blue', name: 'Spring Water', text: 'At the end of the day every flask refills free.' },
   { id: 'froth', kind: 'blue', name: 'Frothing Pot', text: 'Today you may put your first white chip back in the bag.' },
   { id: 'spark', kind: 'blue', name: 'Red Spark', text: 'If your scoring space shows a ruby, take 1 extra ruby.' },
@@ -90,7 +90,7 @@ var FORTUNE = [
   { id: 'swarm', kind: 'purple', name: 'Rat Swarm', text: 'Count your rat tails again. Move your rat stone that much further.' },
   { id: 'dip', kind: 'purple', name: 'Lucky Dip', text: 'Everyone draws 5 chips. The lowest total takes a blue 2. The rest take a ruby. Chips go back.' },
   { id: 'bribe', kind: 'purple', name: 'Rat Bribe', text: 'Move your rat stone back 1 to 3 spaces. Take that many rubies.' },
-  { id: 'bounty', kind: 'purple', name: 'Rat Bounty', text: 'Take any 4-chip. Or score 1 VP per rat tail behind the leader.' },
+  { id: 'bounty', kind: 'purple', name: 'Rat Bounty', text: 'Take any 4-chip. Or score 1 point per rat tail behind the leader.' },
   { id: 'fork', kind: 'purple', name: 'Fork in the Road', text: 'Move your droplet 2 spaces, or take a purple chip.' },
   { id: 'dice', kind: 'purple', name: 'Fairground Dice', text: 'Everyone rolls the bonus die once and takes the result.' },
   { id: 'haggle', kind: 'purple', name: 'Haggler\'s Hour', text: 'Draw 4 chips. You may upgrade one to the next size. If none can, take a green 1. Chips go back.' }
@@ -128,7 +128,7 @@ var X2 = {
          2: { name: 'Aunt Twofold', text: 'At the shop: your coins count double.' },
          3: { name: 'Aunt Again', text: 'After shopping: take one of the chips you bought once more, free.' },
          4: { name: 'Aunt Glitter', text: 'At the shop: 2 more coins for every ruby you own. You keep the rubies.' } },
-    g: { 1: { name: 'Aunt Motley', text: 'Points for colours in your pot, white not counted. Up to 4 colours: 3. Then 4, 7, 10, 14.' },
+    g: { 1: { name: 'Aunt Motley', text: 'Points for colours in your pot, white not counted. 4 colours or fewer: 3. 5 colours 4, 6 colours 7, 7 colours 10, 8 colours 14.' },
          2: { name: 'Aunt Pocket', text: 'Look into your bag: 2 points for each coloured chip of 2 or more, each purple and each Moonbell left.' },
          3: { name: 'Aunt Garnet', text: 'On a ruby space: take as many rubies as the space gives points.' },
          4: { name: 'Aunt Thrift', text: 'This evening a droplet step or a full flask costs only 1 ruby.' } }

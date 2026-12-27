@@ -75,9 +75,9 @@ function tutSteps() {
   const mat = tq('#tpad'), lead = n => () => G.phase === 'play' && G.tricks.length === n && tutMy(), go = { type: 'tap', match: a => a.what === 'goon' }, on = 'Tap the cards to go on.';
   const pick = (a, b) => m => m.t === 'play' && (m.c === tcard(a) || m.c === tcard(b));
   return [
-    Object.assign(tutTap('lead', 'Your job: win the Coral 3. Lead your highest Coral, the 9.', tutHand('C9'), pick('C9', 'C9'), lead(0)), { title: 'The crew wins together', also: tq('#mine .mjobs .jc'), wrong: 'Not that one. Tap Coral 9.' }),
-    { id: 'win1', title: 'Coral 3 is yours', say: 'Everyone must follow Coral. Your 9 is highest, so you take all.', target: mat, also: tq('#mine .mjobs .jc'), ready: () => tutTrick(0), wait: go, wrong: on },
-    Object.assign(tutLook('readping', 'Dag\'s one signal: Tide 4 is Dag\'s only Tide. Tap it.', tutBox('#opp .seat[data-seat="1"]'), () => lead(1)() && G.pings.length > 0), { title: 'A signal', wrong: 'Tap Dag.' }),
+    Object.assign(tutTap('lead', 'Job: win Coral 3. Lead (play first) your Coral 9.', tutHand('C9'), pick('C9', 'C9'), lead(0)), { title: 'The crew wins together', also: tq('#mine .mjobs .jc'), wrong: 'Not that one. Tap Coral 9.' }),
+    { id: 'win1', title: 'Coral 3 is yours', say: 'All must follow Coral. Your 9 wins the trick: all three.', target: mat, also: tq('#mine .mjobs .jc'), ready: () => tutTrick(0), wait: go, wrong: on },
+    Object.assign(tutLook('readping', 'Dag shows Tide 4, Dag\'s only Tide. Tap Dag\'s picture.', tutBox('#opp .seat[data-seat="1"]'), () => lead(1)() && G.pings.length > 0), { title: 'A signal', wrong: 'Tap Dag.' }),
     Object.assign(tutTap('nowin', 'Dag must win that Tide 4. Lead your Tide 2 or 9?', tutHand('T2'), pick('T2', 'T9'), lead(1)), { title: 'Your choice', also: tutHand('T9'), wrong: 'Tap Tide 2 or Tide 9.' }),
     { id: 'theirs', title: () => tutLost() ? 'Too high' : 'Dag\'s job is done', say: () => tutLost() ? 'Your 9 won Dag\'s card: dive lost. Tap to take it back.' : 'Your 2 was lower, so Dag wins it. Well played.', target: mat, ready: () => tutTrick(1), wait: go, wrong: on },
     Object.assign(tutTap('trump', 'Sumi\'s Kelp 8 must win. Play your Sunstar 9 or Lantern 1?', tutHand('S9'), pick('S9', 'L1'), lead(2)), { title: 'You have no Kelp', also: tutHand('L1'), wrong: 'Tap Sunstar 9 or Lantern 1.' }),
@@ -89,7 +89,7 @@ function tutStart() {
   if (typeof GXT === 'undefined') return;
   GXT.start({
     game: TUT_GAME, steps: tutSteps(), story: !!(window.CAMPAIGN && typeof GXC !== 'undefined'),
-    endTitle: 'Dive won! You know the rules', endText: 'Now a whole dive on your own. Hints help if you are stuck.',
+    endTitle: 'Dive won! Know the rules of a real dive', endText: 'New there: a fourth diver. You take a job or pass. The flare lets all pass one card (+1 attempt). You may signal one card once.',
     endButtons: [{ id: 'play', label: 'Play a real game' }, { id: 'story', label: 'Journey' }],
     setup: () => { try { GX.close(); } catch (e) { } try { GXC.close(); } catch (e) { } closePop(true); newGame('tutorial'); clearTimeout(UI.tm);
       [0, 1, 2].forEach(i => LD.apply(G, G.as.actor, { t: 'take', i })); if (G.phase === 'distress') LD.apply(G, G.cap, { t: 'dist', on: false });   // the jobs lie at their owners: the first tap is a card
@@ -117,8 +117,8 @@ const RULE_STEPS = [
   { id: 'handover', when: () => G.phase === 'assign' && G.as.mode === 'cmd', say: 'Captain keeps every job, or hands them all to a volunteer.', target: '#pool' },
   { id: 'volunteer', when: () => G.phase === 'assign' && (G.as.mode === 'vol' || G.as.mode === 'split'), say: 'Volunteers take every job. Say yes or no when asked.', target: '#pool' },
   // no 'predict' step: the number picker's own line says the rule ("Win exactly how many tricks?"); an OK-only card taught nothing (UI-BAR 11)
-  { id: 'murky', when: () => G.phase === 'play' && G.comm === 'murky', say: 'Murky water: a signal shows the card, but no token.', target: '#hand' },
-  { id: 'narc', when: () => G.phase === 'play' && G.comm === 'narc', say: 'Deep narcosis: shared tokens. Anyone may grab one between tricks.', target: '#hand' },
+  { id: 'murky', when: () => G.phase === 'play' && G.comm === 'murky', say: 'Murky water: no token, so nobody learns highest, lowest or only.', target: '#hand' },
+  { id: 'narc', when: () => G.phase === 'play' && G.comm === 'narc', say: 'Deep narcosis: few shared tokens, first come. None left, no signal.', target: '#hand' },
   { id: 'clock', when: () => G.phase === 'play' && !!G.clock, say: 'The clock is running. Finish every job before time runs out.', target: '#clk' },
   { id: 'drone', when: () => !!G.two && G.phase !== 'over', say: 'The drone is a third hand. The Captain plays its top cards.', target: '.seat.drone' }
 ];
