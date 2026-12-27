@@ -1,4 +1,4 @@
-/* What stands on the 3D island (?look=3d): places, thickets, plants, explorers, magnifier, notebook, temple. Built from small round and square
+/* What stands on the 3D island (?look=3d): places, thickets, plants, explorers, temple. Built from small round and square
    parts after the drawings of pics.js: same colours, same brown ink line. Measures are those of the drawings: x from the middle (60 = 0), y up from
    the ground (76 = 0), z towards the eye. A place without a model of its own (the added boxes) and every guardian and idol is its own drawing,
    raised like a relief (relief()). Used by island3d.js only. */
@@ -76,11 +76,9 @@ window.VG3P = (() => { 'use strict';
   const hidden = (lvl, n) => pile(p => { const deep = lvl === 2; ground(p, deep ? dgreen : mgreen); THICK[n % 9](p); if (deep) p.cyl(0, 0, 0, 20, 26, 44, '#6f7f8c', 6).cyl(0, 44, 0, 9, 20, 9, '#6f7f8c', 6); else p.box(0, 0, 0, 42, 38, 15, stone).cyl(0, 27, 0, 21, 21, 15, stone, 16, [Math.PI / 2, 0, 0]);
     const z = deep ? 22 : 9.5, c = deep ? '#ffe07a' : cream; p.tube([[-9, 36, z], [-6, 43, z], [2, 45, z], [9, 40, z], [7, 32, z], [1, 27, z], [0, 21, z]], 3.4, c, 14).ball(0, 13, z, 3.8, 3.8, 0, c, 8); });
   const cover = deep => pile(p => { const c = deep ? [dgreen, '#2f6a3d', mgreen] : [mgreen, green, '#4a8f45']; for (let i = 0; i < 9; i++) { const a = .15 + i * .355; p.leaf(Math.cos(a) * 21, 0, 8 + Math.sin(a) * 12, a, 26, 15, 22, c[i % 3]); } });
-  // ---------------------------------------------------------------- explorers and what climbs
+  // ---------------------------------------------------------------- explorers and the temple
   const DARK = { '#2bb3a6': '#1c7f76', '#e9a22a': '#b1741a', '#d6493b': '#9c2f24', '#9a6ad6': '#6b459c', '#9a9486': '#6c675c' };
   const pawn = f => pile(p => { const d = DARK[f] || INK; p.turned([[0, 0], [27, 0], [27, 5], [17, 42], [10, 58], [0, 60]], f, 0, 0, 0, 16).ring(0, 4, 0, 26, 2.6, d, [Math.PI / 2, 0, 0]); p.ball(0, 70, 0, 15, 15, 0, sand, 14).ball(-6, 70, 14, 2.4, 3, 1.6, INK, 6).ball(6, 70, 14, 2.4, 3, 1.6, INK, 6); p.cyl(0, 77, -1, 28, 29, 4, d, 18).turned([[17, 0], [16.5, 11], [10, 19], [0, 21]], f, 0, 81, -1, 14); });
-  const glass = f => pile(p => { const r = [0, 0, .7854]; p.ring(0, 58, 0, 27, 7.5, f).cyl(0, 56, 0, 25, 25, 4, '#c4e7f1', 18, [Math.PI / 2, 0, 0]).box(-9, 64, 3, 12, 4, 1, '#fff', r).cyl(0, -8, 0, 6.5, 7.5, 34, dwood, 9); });
-  const note = f => pile(p => { p.box(0, 0, 0, 60, 80, 9, f).box(2, 3, 0, 58, 74, 12, cream).box(0, 0, 6, 60, 80, 7, f).box(4, 46, 9.5, 38, 22, 2, cream); [0, 1, 2, 3].forEach(i => p.box(-30, 11 + i * 17, 5, 13, 5, 17, INK)); });
   const temple = far => pile(p => { const R = far ? '#4f8f9a' : red; [[156, 24, 72], [120, 24, 58], [84, 22, 44]].forEach((a, i) => p.box(0, i * 24, -i * 3, a[0], a[1] + (i > 1 ? 2 : 0), a[2], i % 2 ? '#d9d3c2' : stone)); for (let i = 0; i < 12; i++) p.box(0, 0, 40 - i * 2.4, 27 - i * .5, 5.9 * (i + 1), 5, i % 2 ? '#f4ead2' : '#e4d8ba');
     p.box(0, 70, -8, 56, 28, 34, '#d9d3c2'); door(p, 0, 70, 9.6, 20, 24); door(p, 0, 70, 11, 13, 19, '#ffd98a'); p.cyl(0, 98, -8, 6, 50, 20, R, 4, [0, Math.PI / 4, 0]).ball(0, 120, -8, 6, 6, 0, gold, 9); });
   // ---------------------------------------------------------------- a drawing raised like a relief: thick, round in the middle, lit like everything else
@@ -95,5 +93,5 @@ window.VG3P = (() => { 'use strict';
       const f = (a, n, z) => g.setAttribute(n, new T.Float32BufferAttribute(a, z)); g.setIndex(I); f(P, 'position', 3); f(Q, 'normal', 3); f(C, 'color', 3); f(U, 'uv', 2); g.scale(S, S, S); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; done(g, t);
     }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="${Z}" height="${Math.round(Z * h / w)}" `));
   }
-  return { S, INK, Pile, pile, PLACE, hidden, cover, pawn, glass, note, temple, relief, plants: { palm: p => palm(p, 0, 0, 1), tree: p => tree(p, 0, 0, 1, '#ffffff'), pine: p => pine(p, 0, 0, 1), fern: p => fern(p, 0, 0, 1), rock: p => rock(p, 0, 0, 1) } };
+  return { S, INK, Pile, pile, PLACE, hidden, cover, pawn, temple, relief, plants: { palm: p => palm(p, 0, 0, 1), tree: p => tree(p, 0, 0, 1, '#ffffff'), pine: p => pine(p, 0, 0, 1), fern: p => fern(p, 0, 0, 1), rock: p => rock(p, 0, 0, 1) } };
 })();

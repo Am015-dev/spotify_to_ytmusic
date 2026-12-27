@@ -503,6 +503,24 @@ body.evening .hex.no .hx.fog{filter:opacity(.8) brightness(.86) saturate(.8)}bod
 @media (max-width:760px){#tray.dk .face{gap:3px}#tray.dk .face .rx{width:15px;height:15px}#tray.dk .face .dt{margin-left:2px}#stores.many .store span{display:none}#stores.many .store{grid-template-columns:auto;padding:0 4px;min-width:33px}#stores.many .store .rx{width:19px;height:19px}}
 .hx.shipw{background-image:url(media/back-lifeboat.webp);background-size:cover}
 @media (max-width:760px){.hex:has(.shipw) .lab{display:none}.hex:has(.shipw) .srcs{translate:0 -60%}.hex:has(.shipw){z-index:2}}@media (min-width:761px){#say .story{margin-bottom:6px;padding-bottom:0;line-height:1.24;font-size:1em}#say:has(.story) .opt{padding-block:6px}}
+/* every camp tile stays readable: see fitTiles (table.js) */
+.pl>b,.pl>em,.pl>small{flex:0 0 auto}.pl>.pic{flex:1 1 0;min-height:0}
+.pl.t1>.pic{display:none}.pl.t2>em{display:none}.pl.t3{padding-inline:2px}.pl.t3>b,.pl.t3>small{font-size:12px;line-height:1.02;min-height:0}
+.lvl{white-space:nowrap}
+#say.play .bt{position:sticky;bottom:-2px;background:var(--paper);padding-top:4px;z-index:2}
+#say .vit{font-size:14px;font-weight:700;clear:both}
+/* pawns lie on top of a tile: the name stands under them */
+@media (min-width:761px){.cell.has .pl{justify-content:flex-end}.cell.has .pl>.pic,.cell.has .pl>em{display:none}}
+@media (max-width:760px){.who:not(.fr):not(.hp){min-width:max-content}.face small{white-space:nowrap}.sb.so>b::after,.sb.go2>b::after{content:' \25B8'}}
+@media (min-width:761px){#say.play.evc{align-self:end;height:max-content;max-height:34vh;z-index:32}}
+/* the name of a taken job stands clear under its pawns */
+.cell.has .pl{justify-content:flex-end;padding-bottom:2px}.cell.has .pl>b{margin-top:auto}.cell.has .pl>.pic,.cell.has .pl>em{display:none}.cell.has .pl>small{margin-top:0}
+.cell.has>.st{top:-6px}.cell.has>.st .pw{--pw:clamp(22px,2vw,40px)}
+.cell.has .pl>b,.cell.has .pl>small{align-self:center;text-align:center}
+.rx.totm,.rx.slowm{display:inline-grid;place-items:center;background:none;width:22px;height:22px}.rx.slowm{font-style:normal;font-weight:700;font-size:13px;border:2px solid var(--bad);border-radius:50%;color:var(--bad)}
+.src.dmk{position:relative}.slowm.on{position:absolute;right:-6px;top:-6px;width:20px;height:20px;display:grid;place-items:center;background:var(--paper);border:2px solid var(--bad);border-radius:50%;color:var(--bad);font-size:12px;line-height:1}
+/* totem and danger marks stand on their own line under the sources */
+.srcs:has(.dmk){position:relative}.srcs .src.dmk{position:absolute;left:50%;top:calc(100% + 2px);translate:-50% 0;min-height:0;padding:2px 6px;flex-direction:row;gap:4px;width:max-content;height:auto;border-radius:10px;z-index:2}.srcs .src.dmk+.src.dmk{top:calc(100% + 32px)}
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
 #gxr#gxr.gxr{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;margin:0;padding:0;background:rgba(8,10,18,.62);font:400 var(--t)/1.5 "Atkinson Hyperlegible","Exo 2",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--gxr-ink);color-scheme:light;letter-spacing:0;text-align:left;text-transform:none;text-shadow:none;zoom:1;-webkit-user-select:text;user-select:text;cursor:auto;pointer-events:auto;font-variant-numeric:lining-nums}
@@ -3016,7 +3034,7 @@ function opText(op){const [k,a,b,c]=op;const pl=(n,s)=>`${n} ${s}${n===1?'':'s'}
   case 'exhaustHere':return 'that spot is used up';case 'exhaustHereAny':return 'one spot on that place is ruined';case 'coverTerrHere':return 'that place is spoiled for now';case 'exhaustCampFood':return 'the food at our camp is ruined';
   case 'gatherExtra':return 'we gather 1 more';case 'extraBuild':return 'we build one more thing right now, and throw the dice for it';case 'costTok':return `${a==='pal'?'the palisade':'the '+a} costs 1 more wood from now on`;
   case 'nightOut':return 'whoever does it sleeps away from camp';case 'keep':return `we keep this card to use (${ITEMLIKE[a]&&ITEMLIKE[a].uses>1?ITEMLIKE[a].uses+' times':'once'})`;case 'keepPawn':return `we get an extra pawn for ${a==='any'?'any job':'jobs: '+VERB[a]}${b&&b<99?' ('+b+' use)':''}`;
-  case 'coverArrows':return `we cover ${a} morale marks: they do nothing any more`;case 'peekTiles':return 'we see the next 3 places we could find';case 'campTok':return `our camp gives 1 more ${a}`;
+  case 'coverArrows':return `we cover ${a} morale marks: they do nothing any more`;case 'peekTiles':return 'we see the next 3 places we could find';case 'campTok':return a==='wood'||!XTEXT.campTok?`our camp gives 1 more ${a}`:XTEXT.campTok(op);
   case 'charReroll':return 'the next good throw of whoever does it must be thrown again';case 'charRerollOff':return 'nobody has to throw again any more';case 'charRerollNext':return 'tomorrow whoever does it must throw a good die again';
   case 'strangeDisease':return 'a fever: tonight 2 wounds for each castaway, shared out as we like';case 'loseDrawnTreasures':return 'treasures found on this job are lost';case 'reshuffleSelf':return 'this card goes back into the pile';
   case 'pileWood':return `${a} wood goes straight onto the signal pile`;case 'unfog':return `fog lifts from ${a} places`;
@@ -3028,7 +3046,7 @@ function opsText(list){if(!list||!list.length)return '';const t=list.map(opText)
 function reqText(r){if(!r)return '';const one=o=>[...(o.items||[]).map(x=>(INVENTIONS[x]||{}).n||x),o.weapon?`weapon ${o.weapon}`:'',...Object.entries(o.res||{}).map(([k,n])=>`${n} ${RNAME[k]}`)].filter(Boolean).join(' + ');return r.alt?r.alt.map(one).join(' or '):one(r)}
 // full text of any card, for the card list and tooltips
 function cardText(c){const o=[];
-  if(c.th){o.push(`<b>Event:</b> ${opsText(c.ev)||'no immediate effect.'}`);const th=c.th;o.push(`<b>Threat action — ${th.n}</b> (${th.pw==='1-2'?'1 or 2 pawns':th.pw+' pawn'+(th.pw>1?'s':'')}${th.req&&reqText(th.req)?', needs '+reqText(th.req):''}): ${th.rw1?`1 pawn: ${opsText(th.rw1)} 2 pawns: ${opsText(th.rw2)}`:opsText(th.rw)||'discard the card.'}`);o.push(`<b>If ignored:</b> ${opsText(c.te)||'nothing happens.'}`);return o.join('<br>')}
+  if(c.th){if(c.mad)o.push(`<b>Madness mark:</b> Whoever ${VERB[c.icon]}s next loses 1 mind.`);o.push(`<b>Event:</b> ${opsText(c.ev)||'no immediate effect.'}`);const th=c.th;o.push(`<b>Threat action — ${th.n}</b> (${th.pw==='1-2'?'1 or 2 pawns':th.pw+' pawn'+(th.pw>1?'s':'')}${th.req&&reqText(th.req)?', needs '+reqText(th.req):''}): ${th.rw1?`1 pawn: ${opsText(th.rw1)} 2 pawns: ${opsText(th.rw2)}`:opsText(th.rw)||'discard the card.'}`);o.push(`<b>If ignored:</b> ${opsText(c.te)||'nothing happens.'}`);return o.join('<br>')}
   if(c.deck){if(c.decide)o.push(`<b>Choose:</b> ${opsText(c.decide[0])||'leave it'} <i>or</i> ${opsText(c.decide[1])||'keep it'} and shuffle the card into the event deck.`);else o.push(opsText(c.ops)||'No effect now.');if(c.shuffle&&!c.decide)o.push('Shuffle this card into the event deck.');if(c.ev)o.push(`<b>Later, as an event — ${c.ev.n}:</b> ${opsText(c.ev.ops)}`);return o.join('<br>')}
   if(c.hadv)return opsText(c.ops);
   if(c.type){o.push(opsText(c.ops)||KEEPX[c.k]||'No effect.');if(c.keep)o.push('Keep this card.');if(c.stop)o.push('Stop drawing mystery cards.');if(c.shuffle)o.push('Shuffle it into the event deck.');if(c.ev)o.push(`<b>Later, as an event — ${c.ev.n}:</b> ${opsText(c.ev.ops)}`);return o.join('<br>')}
@@ -3147,7 +3165,7 @@ function aids(kind,c){const o=[],it=k=>G.items.find(i=>i.k===k&&i.uses>0&&!i.fut
   return o}
 FN.aid=fr=>{const miss=fr.n-have(fr.kind,fr.c);if(miss<=0||G.over||fr.kind==='det'&&P(fr.c).dead)return;const o=aids(fr.kind,fr.c);if(!o.length)return;
   const w={det:`${fr.kind==='det'?P(fr.c).nm:''} must give ${fr.n} determination and has ${have('det',fr.c||0)}`,food:`We must give ${fr.n} food and have ${have('food')}`,pal:'The palisade must take a hit, and there is none left',weapon:'The weapon must drop, and it is already too low'}[fr.kind];
-  ask(fr.kind==='det'?fr.c:'team',`${w}. Use something?`,o.map(x=>Object.assign(x,{frames:x.frames.concat(fr)})).concat([{l:`No, take the ${miss>1?miss+' wounds':'wound'}`,frames:[]}]),{kind:'aid',force:1})};
+  ask(fr.kind==='det'?fr.c:'team',`${w}. Use something?`,o.map(x=>Object.assign(x,{frames:x.frames.concat(fr)})).concat([{l:`No, lose ${miss} life`,frames:[]}]),{kind:'aid',force:1})};
 FN.aidItem=fr=>{const i=G.items.find(x=>x.k===fr.it);i.uses--;lg(`Used: ${ITEMS[fr.it].n}.`,'step');if(fr.it==='pipe')gainDet(P(fr.c),2);else if(fr.it==='bottle')weapon(1);else gain('pfood',1,{});G.items=G.items.filter(x=>x.uses>0)};
 FN.aidDisc=fr=>{useDisc(G.own.findIndex(x=>x.k===fr.d&&!x.fut))};
 FN.aidBroth=fr=>{const c=P(fr.c);c.det-=3;c.used.broth=1;gain('food',1,{})};
@@ -3270,7 +3288,7 @@ function doOp(op,ctx){const [k,a,b,c2]=op;const who=w=>whoList(w,ctx);
   case 'coverArrows':for(let i=0;i<a;i++)push({f:'fn',k:'coverArrow',left:a-i});break;
   case 'orderTiles':push({f:'fn',k:'orderTiles',left:G.tileDeck.slice(0,3),at:0});break;
   case 'peekTiles':lg(`You scout the next island tiles: ${G.tileDeck.slice(0,3).map(n=>'#'+n+' '+tileOf(n).terr).join(', ')}.`);G.peek=G.tileDeck.slice(0,3);break;
-  case 'campTok':G.map[G.camp.pos].tok['c_'+a]=1;lg(`The camp tile now makes 1 more ${a}.`,'good');break;
+  case 'campTok':if(G.dark&&a!=='wood'){XOP.campTok(op,ctx);break}G.map[G.camp.pos].tok['c_'+a]=1;lg(`The camp tile now makes 1 more ${a}.`,'good');break;
   case 'charReroll':if(ctx.actor!=null&&ctx.actor>=0)P(ctx.actor).rr=1;break;
   case 'charRerollOff':for(const c of G.chars)c.rr=0;break;
   case 'charRerollNext':if(ctx.actor!=null&&ctx.actor>=0)P(ctx.actor).rrNext=1;break;
@@ -7332,7 +7350,10 @@ function dawnShared(g){const st=(v,...a)=>a.map(x=>v>=x?1:0),lf=[],dt=[];for(con
   Math.min(nw,3)/2,Math.min(nf,3)/2,nf?1:0,land/6,ex/3,free/2,slow/2,fog/4,...['hills','plains','river','mountains','beach'].map(t=>terr.has(t)?1:0),
   Math.max(-3,Math.min(9,th[0]||0))/4,Math.max(-3,Math.min(9,th[1]||0))/4,bw/3,g.hunt.length?1:0,g.items.reduce((s,i)=>s+i.uses,0)/3,it('rum')/2,g.own.length/3,Math.min(6,Object.keys(g.kept).length)/2,g.xp.length/2,['build','gather','explore'].filter(t=>g.tok[t].time).length,['build','gather','explore'].filter(t=>g.tok[t].adv||g.tok[t].reroll).length,
   g.night.food||0,g.chars.filter(c=>c.npc&&!c.dead).reduce((s,c)=>s+(CHARS[c.k].die-c.w),0)/5,Object.keys(g.cost).reduce((s,k)=>s+g.cost[k],0)/2,
-  ...DAWNINV.map(k=>b[k]?1:0)]}
+  ...DAWNINV.map(k=>b[k]?1:0),...goalPace(left)]}
+// how much of the goal is done and how much is left for each day that is left, read from the island's own goal line ("3/5", "Fire ✗")
+function goalPace(left){let L=[],m;try{const t=String(SC().goal()).replace(/<[^>]*>/g,''),re=/(-?\d+)\/(\d+)|[✓✗]/g;while(m=re.exec(t))if(m[2]){if(+m[2]>0)L.push([Math.max(0,+m[1]),+m[2]])}else L.push([m[0]==='✓'?1:0,1])}catch(e){}
+ if(!L.length)return [0,0,0,0,0,0,0,1];const f=L.map(([a,b])=>Math.min(1,a/b)),D=f.reduce((s,x)=>s+x,0)/L.length,R=L.reduce((s,[a,b])=>s+Math.max(0,b-a),0),w=Math.min(...f);return [D,w,Math.min(3,(1-D)/left*2),Math.min(3,(1-w)/left*2),Math.min(4,R/left/2),R?0:1,left<2&&R?1:0,0]}
 const DAWNINV=['bricks','dam','fire','knife','map','medicine','pot','rope','shovel','basket','bed','belts','bow','cellar','corral','diary','drums','furnace','lantern','moat','pit','raft','sack','shield','wall','snare','fireplace','shortcut','spear'];
 // this island's own facts by name: progress towards the goal, its numbers and lists, its tools and stores
 function dawnOwn(g){const o={},S=SCENARIOS[g.scen],num=v=>typeof v==='number'?v:v===true?1:Array.isArray(v)?v.length:v&&typeof v==='object'?Object.keys(v).length:0;for(const k in g.sc)o[k]=num(g.sc[k]);
@@ -7342,8 +7363,8 @@ function dawnOwn(g){const o={},S=SCENARIOS[g.scen],num=v=>typeof v==='number'?v:
  let v=0;try{v=SCEN[g.scen].score?SCEN[g.scen].score(g):goalOf(g)}catch(e){}o.score=Math.max(-999,Math.min(999,+v||0));return o}
 var AIV=null;   // {net: {w1,b1,w2}, own: {island: {names, mean, spread, w, wt, ws, b}}}
 function winLogit(g){const I=AIV&&AIV.own[g.story||g.scen];if(!I||g.cmp&&g.cmp.goal&&g.cmp.goal.type==='custom')return null;const x=dawnShared(g),o=dawnOwn(g),N=AIV.net,t=(g.rounds-g.round+1)/6;let s=I.b;
- for(let h=0;h<N.b1.length;h++){let a=N.b1[h];const w=N.w1[h];for(let i=0;i<x.length;i++)a+=w[i]*x[i];if(a>0)s+=a*N.w2[h]}
- for(let i=0;i<x.length;i++)s+=I.ws[i]*x[i];for(let i=0;i<I.names.length;i++){const z=Math.max(-3,Math.min(4,((o[I.names[i]]||0)-I.mean[i])/I.spread[i]));s+=z*(I.w[i]+I.wt[i]*t)}return s}
+ for(let h=0;h<N.b1.length;h++){let a=N.b1[h];const w=N.w1[h];for(let i=0;i<w.length;i++)a+=w[i]*x[i];if(a>0)s+=a*N.w2[h]}
+ for(let i=0;i<I.ws.length;i++)s+=I.ws[i]*x[i];for(let i=0;i<I.names.length;i++){const z=Math.max(-3,Math.min(4,((o[I.names[i]]||0)-I.mean[i])/I.spread[i]));s+=z*(I.w[i]+I.wt[i]*t)}return s}
 // what a dawn is worth to the search: 1000 x the chance to win; islands without learned facts use the old points
 function dawnWorth(g){if(g.over)return AIV&&AIV.own[g.story||g.scen]&&!(g.cmp&&g.cmp.goal&&g.cmp.goal.type==='custom')?(g.over.win?1000:0):stateScore(g);const l=winLogit(g);return l==null?stateScore(g):1000/(1+Math.exp(-l))}
 // play the copy in G on to the next dawn (the hidden order is unknown: every face-down pile is shuffled first) and say what that dawn is worth
@@ -7357,16 +7378,15 @@ function bareG(){const l=G.log;G.log=[];const j=JSON.stringify(G);G.log=l;return
 function aiPlanBest(forChars){if(UI.sim||AIPLANS<=1)return aiPlan(forChars);forChars=forChars||living().map(c=>c.i);const G0=G,base=bareG(),fxn=UI.fx.length,t0=performance.now(),late=p=>AIMS&&performance.now()-t0>AIMS*p,seed=k=>(G0.seed*31+G0.round*977+k*7919)>>>0,seen=new Set(),L=[],any=n=>Math.floor(Math.random()*n);let best=null;UI.sim=1;
   const more=(e,n)=>{while(e.n<n){e.t+=simOnce(e.js,seed(e.n));e.n++}e.v=e.t/e.n;return e},rank=()=>L.sort((a,b)=>b.v-a.v),
    add=()=>{if(planProblems().length)return null;const key=JSON.stringify(G.plan.acts.map(a=>[a.type,a.tgt,a.pw.length,a.pay]))+G.res.wood+G.items.length+G.own.length+G.chars.map(c=>c.det);if(seen.has(key))return null;seen.add(key);const e={js:JSON.stringify(G),t:0,n:0,v:0};L.push(e);return more(e,2)},ours=id=>{const p=pawnInfo(id);return !!p&&(p.c==null||forChars.includes(p.c))},
-   go=(noise,style,bold,wild)=>{AIW.noise=noise;AISTYLE=style;AIBOLD=bold;AIWILD=wild;try{aiPlan(forChars)}finally{AIW.noise=0;AISTYLE=null;AIBOLD=1;AIWILD=0;AITABOO=[]}};
-  try{for(let i=0;i<AIPLANS&&!(L.length>3&&late(.45));i++){G=JSON.parse(base);go(i?1:0,i||null,[1,.08,.35][i%3],i%2?.35:0);if(!G.over)add()}
+   go=(noise,style,bold,wild)=>{AIW.noise=noise;AISTYLE=style;AIBOLD=bold;AIWILD=wild;try{aiPlan(forChars);return !G.over&&!G.q&&add()}catch(e){return null}finally{AIW.noise=0;AISTYLE=null;AIBOLD=1;AIWILD=0;AITABOO=[]}};   // a find used now can undo a job that is already planned: such a try is dropped
+  try{for(let i=0;i<AIPLANS&&!(L.length>3&&late(.45));i++){G=JSON.parse(base);go(i?1:0,i||null,[1,.08,.35][i%3],i%2?.35:0)}
     rank();for(const e of L.slice(0,8))more(e,AISIMS);rank();
     for(let i=0;i<AITUNE&&L.length&&!late(.8);i++){G=JSON.parse(L[i%Math.min(4,L.length)].js);const mine=G.plan.acts.filter(a=>a.pw.some(ours));if(!mine.length)break;
       for(let j=i%3===2?2:1;j>0&&mine.length;j--){const a=mine.splice(any(mine.length),1)[0];AITABOO.push(a.type+JSON.stringify(a.tgt));for(const id of a.pw.slice())if(ours(id))unplace(id)}
-      go(1.2,1+any(7),[1,.08,.35][any(3)],0);const e=add();if(!e)continue;if(e.v>=L[Math.min(5,L.length-1)].v*.7)more(e,AISIMS);rank()}
+      const e=go(1.2,1+any(7),[1,.08,.35][any(3)],0);if(!e)continue;if(e.v>=L[Math.min(5,L.length-1)].v*.7)more(e,AISIMS);rank()}
     for(const [k,n] of [[8,2],[4,4],[2,8]]){for(const e of L.slice(0,k))if(!late(1))more(e,AISIMS*n);const T=L.splice(0,k).sort((a,b)=>b.v-a.v);L.unshift(...T)}
     best=L[0]}
   finally{UI.sim=0;AITABOO=[];UI.fx.length=Math.min(UI.fx.length,fxn);G=G0}
-  UI.worth=best?best.v:null;   // what the search expects of this day (ai-learn.js)
   if(best){G=JSON.parse(best.js);G.log=G.log.concat(G0.log)}else{G=JSON.parse(JSON.stringify(G0));aiPlan(forChars)}}
 // a question to a computer castaway: play every answer on to the next dawn a few times; null = no opinion (then the rules of thumb of aiChoose)
 var AIASK=6,AIASKMS=220;   // AIASKMS: most time for all the questions of a day
@@ -7705,6 +7725,7 @@ const whyText=w=>w.map(([l,n])=>`${n>0?'+':'−'}${Math.abs(n)} ${l}`).join(', '
 function dayChanges(i){const {r,A,B}=daySumData(i);const ch=[];if(!A||!B)return ch;
     const nm={food:'Food',pfood:'Dry food',wood:'Wood',fur:'Fur'};for(const k of ['food','pfood','wood','fur']){const a=A.res[k]+(A.fut&&A.fut[k]||0),z=B.res[k];{const w=resWhy(i,k);if(a!==z||w.length)ch.push({t:`${nm[k]}: ${a} → ${z}${w.length?` (${whyText(w)})`:''}`,c:z>a?'good':z<a?'bad':''})}}
     const why=dayWhy(r);B.chars.forEach((c,j)=>{const o=A.chars[j];if(!o||c.npc&&G.scen!=='stranded')return;const la=lifeOf(A,o),lz=lifeOf(B,c);const w=why.hurt[c.nm]?` (${why.hurt[c.nm].join(', ')})`:'';if(c.dead&&!o.dead)ch.push({t:`${c.nm} died${w}`,c:'bad'});else if(la!==lz)ch.push({t:`${c.nm}: ${la} → ${lz} life${lz<la?w:''}`,c:lz>la?'good':'bad'})});
+    if(B.dark){const why=mindWhy(l=>l.r===r).by;B.chars.forEach((c,j)=>{const o=A.chars[j];if(!o||c.npc||o.s===c.s)return;const w=why[c.nm]?` (${Object.keys(why[c.nm]).map(plain).join(', ')})`:'';ch.push({t:`${c.nm}: ${MINDMAX-o.s} → ${MINDMAX-c.s} mind${c.s>o.s?w:''}`,c:c.s>o.s?'bad':'good'})})}
     if(A.fri&&B.fri&&A.fri.w!==B.fri.w)ch.push({t:`${handN()}: ${FRIDAY.die-A.fri.w} → ${Math.max(0,FRIDAY.die-B.fri.w)} life`,c:B.fri.w>A.fri.w?'bad':'good'});
     if(A.morale!==B.morale)ch.push({t:`Morale: ${A.morale} → ${B.morale}`,c:B.morale>A.morale?'good':'bad'});
     const sa=withState(A,()=>hasShelter()),sz=withState(B,()=>hasShelter());if(sa!==sz)ch.push({t:sz?'Shelter built':'Shelter lost',c:sz?'good':'bad'});
@@ -7722,6 +7743,8 @@ function dayWhy(r){const hurt={};const cnt={};
     m=/^ (.+?) dies \((.+)\)/.exec(l.t);if(m){const k=m[1]+'|'+m[2];cnt[k]=(cnt[k]||0)+1;continue}}
   for(const k in cnt){const [nm,w]=k.split('|');(hurt[nm]=hurt[nm]||[]).push(`${w}${cnt[k]>1?' ×'+cnt[k]:''}`)}
   return {hurt,food}}
+// who lost mind and why, read from the log: {by:{name:{why:n}},all:{why:n}}
+function mindWhy(keep){const by={},all={};for(const l of G.log){const m=keep(l)&&/^(.+?) loses (\d+) mind(?: \((.+)\))?\./.exec(l.t);if(!m)continue;const w=m[3]||'a card',o=by[m[1]]=by[m[1]]||{};o[w]=(o[w]||0)+(+m[2]);all[w]=(all[w]||0)+(+m[2])}return {by,all}}
 // ---------- the ending, by its cause ----------
 const DEATH_LINE={hunger:'wasted away from hunger','sleeping in the open':'caught a deadly chill sleeping in the open','soaked and cold':'never got dry again','the cold':'froze in the night','low morale':'lost the will to go on','not enough determination':'lost the will to go on','a mishap':'was hurt once too often at work','no palisade left':'was crushed when the storm tore through the camp','hungry animals':'was mauled by hungry animals','fever':'burned up with fever'};
 function endLine(){const fs=(FL().scen||{})[G.scen]||{};if(!G.over)return '';if(G.over.win)return fs.win||'';const w=G.over.why;
@@ -8037,7 +8060,7 @@ function cardTold(k,late){const c=CARD[k];
   const real=o=>(o||[]).flatMap(x=>x[0]==='ifItem'?real(has(x[1])?x[2]:x[3]):x[0]==='ifWeapon'?real(G.weapon>=x[1]?x[2]:x[3]):x[0]==='spw'?(G.chars.some(p=>!p.dead&&p.sp&&p.sp[x[1]])&&real(x[2]).length?[[x[0],x[1],real(x[2])]]:[]):[x]);
   const say=o=>real(o).filter(x=>!(x[0]==='book'&&!bookText())).map(x=>plain(opText(x)).replace(/for that person/,'for whoever does it').replace(/: whoever has that injury/,''));
   const now=say(late?c.ev.ops:c.ev);
-  if(!late){if(c.icon==='book'&&bookText())now.push(bookText());else if(['build','gather','explore'].includes(c.icon))now.push(tokText(c.icon,'adv'))}
+  if(!late){if(c.icon==='book'&&bookText())now.push(bookText());else if(['build','gather','explore'].includes(c.icon))now.push(c.mad?`whoever ${VERB[c.icon]}s next loses 1 mind`:tokText(c.icon,'adv'))}
   const n={};for(const x of now)if(x)n[x]=(n[x]||0)+1;
   const t={name:late?c.ev.n:c.n,now:sent(Object.entries(n).map(([x,m])=>m>1?x+' (twice)':x).join('; ')||(late?'nothing happens':'nothing happens yet'))};
   if(late||!c.th){t.can='Nothing to do: it happens once.';t.leave='';return t}
@@ -8977,8 +9000,8 @@ function dayLine(i){const {A,B}=daySumData(i);if(!A||!B)return {t:'The day is ov
   const sh=withState(A,hasShelter),s2=withState(B,hasShelter);if(!sh&&s2)g.push('a shelter');if(B.camp.roof>A.camp.roof)g.push('a better roof');if(B.camp.pal>A.camp.pal)g.push('a stronger palisade');if(B.weapon>A.weapon)g.push('a better weapon');
   for(const k in B.inv.built)if(!A.inv.built[k])g.push(k==='fire'?'fire':invReq(k).n.toLowerCase());if(B.sc.pile>A.sc.pile)g.push(`${B.sc.pile-A.sc.pile} wood on the signal pile`);
   const wd=B.res.wood-A.res.wood;if(wd>0)g.push(wd+' wood');if(B.res.pfood>A.res.pfood)g.push((B.res.pfood-A.res.pfood)+' dry food');if(B.res.fur>A.res.fur)g.push((B.res.fur-A.res.fur)+' fur');
-  B.chars.forEach((x,j)=>{const o=A.chars[j];if(o&&x.w>o.w)c.push(`${x.nm} ${x.w-o.w} life`)});if(B.morale<A.morale)c.push('some morale');
-  return {t:`It brought ${g.length?g.join(', '):'nothing new'}.`,s:c.length?`It cost ${c.join(', ')}.`:'It cost nobody any life.',bad:!g.length}}
+  B.chars.forEach((x,j)=>{const o=A.chars[j];if(o&&x.w>o.w)c.push(`${x.nm} ${x.w-o.w} life`);if(o&&B.dark&&x.s>o.s)c.push(`${x.nm} ${x.s-o.s} mind`)});if(B.morale<A.morale)c.push('some morale');
+  return {t:`It brought ${g.length?g.join(', '):'nothing new'}.`,s:c.length?`It cost ${c.join(', ')}.`:B.dark?'It cost nobody any life or mind.':'It cost nobody any life.',bad:!g.length}}
 async function dayEnd(i,b){show(beatState(i));T.skip=false;const w=dayLine(i);say({h:`Day ${b.data.round} is over`,t:w.t,s:w.s,btn:`Go on to day ${b.data.round+1}`,more:dayChanges(i)});sfx('round');
   if(!ANIM)return;if(allAI())return rest(1800);await new Promise(r=>{T.wake=null;T.next=r});T.next=null;sfx('click')}
 // ---------- pieces that move: pawns walk, dice tumble and rest, goods fly to the camp ----------
@@ -9054,11 +9077,11 @@ function campCell(id){const j=jobOf(id);let nm=SMALL[id],sub='',st='can',lvl='';
   else if(id==='pile'){const w=pileWhy(1);sub=G.sc.pile+` of ${pileAll()} wood`;st=w?'no':'can'}
   else if(id==='goal'){sub=phone()?'tap to read':goalWords();st='info'}
   else if(id==='work'){const n=workIds().filter(k=>!jobWords('build',{k}).why).length;sub=n?pl(n,'tool')+' possible':'nothing possible now';st=n?'can':'no'}
-  else{const w=jobWords(j.type,j.tgt);st=w.why?'no':'can';lvl={b_roof:G.camp.roof||'',b_pal:G.camp.pal||'',b_weapon:G.dark&&G.mw?`${G.weapon}, magic ${G.mw}`:G.weapon||''}[id]||SC().lvl&&SC().lvl(id)||'';
+  else{const w=jobWords(j.type,j.tgt);st=w.why?'no':'can';lvl={b_roof:G.camp.roof||'',b_pal:G.camp.pal||'',b_weapon:G.dark&&G.mw?[G.weapon,'magic '+G.mw]:G.weapon||''}[id]||SC().lvl&&SC().lvl(id)||'';
     if(id==='b_shelter'&&hasShelter()||j.type==='build'&&!w.act&&INVENTIONS.fire&&has(j.tgt.k)){st='done';sub=id==='b_shelter'?'it stands':'ready'}
     else sub=w.act?riskOf(j.type,j.tgt,w.act.pw.length,w.act).short+(w.cost&&!phone()?', '+w.cost:''):w.why?short(w.why):w.cost||(phone()&&({hunt:'food, a fight',camp:'morale +1',rest:living().some(c=>c.w)?'1 life back':'nobody is hurt',s_ada:'bring her here'})[id])||(w.roll?'no cost':pl(w.need,'pawn')+', no dice')}
   const h=st!=='done'&&st!=='none'?holdSays(id):null;if(h){st+=h.ok?' lit':' dim';sub=h.ok&&phone()&&/^(camp|rest)$/.test(id)?sub:h.ok?(phone()||!h.c?'':h.c+', ')+h.t+(h.n&&!phone()?', '+h.n.replace(' pawns',''):''):short(h.t)||sub}
-  return place1(id,`<span class="pic ${/^art|camp-|back-/.test(PIC[id]||'')?'card':''}">${PIC[id]?`<img src="${PIC[id]}" alt="" draggable="false">`:goalPic()}</span><b>${esc(nm)}${lvl!==''?` <i class="lvl">${lvl}</i>`:''}</b>${st!=='none'&&id!=='goal'?`<em>${esc(giveShort(id,j))}</em>`:''}<small>${esc(sub)}</small>`,st)}
+  return place1(id,`<span class="pic ${/^art|camp-|back-/.test(PIC[id]||'')?'card':''}">${PIC[id]?`<img src="${PIC[id]}" alt="" draggable="false">`:goalPic()}</span><b>${esc(nm)}${[].concat(lvl).map(v=>v!==''?` <i class="lvl">${v}</i>`:'').join('')}</b>${st!=='none'&&id!=='goal'?`<em>${esc(giveShort(id,j))}</em>`:''}<small>${esc(sub)}</small>`,st)}
 const goalPic=()=>`<img src="${goalPic1()}" alt="" draggable="false">`;
 function standing(id){const g=ghosts(id),a=pawnsAt(id);const can=planning(),few=a.length&&can&&tooFew(),short=pid=>{const k=G.plan.acts.find(q=>q.pw.includes(pid));return !!k&&k.pw.length<actNeed(k).need};return `<div class="st">${a.map(x=>{const p=pawnInfo(x);return p?(can&&mine(p)?pawnBtn(p,'on'+(few&&short(p.id)?' glow':'')):`<span class="pw on">${pawnSvg(p)}</span>`):''}).join('')}${Array.from({length:Math.max(0,g-a.length)},()=>'<span class="pw gh">'+pawnSvg({x:1})+'</span>').join('')}</div>`}
 // first game only: on day 1, with no pawn placed or held, the aim is lit; the days explain fewer places, and the rest are a little quieter (still tappable)
@@ -9091,7 +9114,8 @@ function hexHtml(m){const g=G.map[m.id],B=isleBox();if(g.down==='sea'||SC().hide
   if(g.fort&&t)lab=lab.replace(TERRW[t.terr],'The fort');if(g.fog||g.cov==='veil')cls+=' haze';if(g.ash||t&&vilAt(m.id)&&vilAt(m.id).burnt)cls+=' ash';if(g.fort&&t)cls='fort';const gh=ghosts(id)+ghosts('c'+m.id);
   return `<div class="hex ${t&&!lab?'nol ':''}${st} ${camp?'home':''} ${gh?'idea':''} ${UI.open===id||UI.open==='c'+m.id?'open':''} ${T.ring===id||T.ring==='c'+m.id?'ring':''}" style="left:${x};top:${y}"><button class="hb${inner?' top':''}" data-id="${id}" aria-label="${t?TERRW[t.terr]:'Unknown jungle'}"><i class="hx ${cls}"></i>${/^<span class="lab/.test(lab)?lab:''}</button>${qnum(m.id)>=0?`<b class="qn" aria-hidden="true">${qnum(m.id)+1}</b>`:''}${/^<span class="lab/.test(lab)?'':lab}${inner?`<div class="srcs n${(inner.match(/data-r=/g)||[]).length}">${inner}</div>`:''}${t?T.at&&T.at.id==='x'+m.id?standing('x'+m.id):standing('c'+m.id):standing(id)}</div>`}
 function renderIsle(){const el=$('#isle');if(!el)return;if(SC().isle){el.className='';el.innerHTML=SC().isle();return}const B=isleBox();el.className=SCENARIOS[G.scen].box==='survey'||G.dark?'tight':'';el.innerHTML=`<div class="sea" style="width:calc(var(--R)*${B.w} + 8px);height:calc(var(--R)*${B.h} + 8px)">${MAP.map(hexHtml).join('')}${SC().draw?SC().draw(B):''}</div>`}
-function fit(){const el=$('#isle');if(!el||!el.clientWidth)return;const ph=phone(),h=el.clientHeight-8,w=el.clientWidth-8,B=isleBox();let R=Math.floor(Math.min(h/B.h,w/B.w)*10)/10;if(!ph)R=Math.min(R,Math.max(84,innerWidth*.041));const v=Math.max(30,R)+'px';if(document.documentElement.style.getPropertyValue('--R')!==v)document.documentElement.style.setProperty('--R',v)}
+function fitTiles(){for(const e of document.querySelectorAll('#camp .pl')){e.classList.remove('t1','t2','t3');for(const c of ['t1','t2','t3']){const k=[...e.children].filter(k=>k.offsetHeight);if(!e.clientHeight||k.reduce((h,k)=>h+(k.tagName==='SPAN'?Math.min(k.offsetHeight,c==='t1'?14:0):k.offsetHeight),0)<=e.clientHeight-4)break;e.classList.add(c)}}}
+function fit(){fitTiles();const el=$('#isle');if(!el||!el.clientWidth)return;const ph=phone(),h=el.clientHeight-8,w=el.clientWidth-8,B=isleBox();let R=Math.floor(Math.min(h/B.h,w/B.w)*10)/10;if(!ph)R=Math.min(R,Math.max(84,innerWidth*.041));const v=Math.max(30,R)+'px';if(document.documentElement.style.getPropertyValue('--R')!==v)document.documentElement.style.setProperty('--R',v)}
 // ---------- the story of the day ----------
 function renderStoryBar(){const el=$('#story');if(!el)return;const play=T.busy&&T.part&&T.cur!=null&&(G.phase!=='plan'||T.part!=='day'||T.at),rest0=play&&T.part!=='day',TN=rest0?{items:[{st:'ok',t:T.part==='night'?'We eat and sleep. Below stands what the night costs.':'A new day. Below stands what it brings.'}],life:0}:tonight(),it=TN.items;const shown=phone()?it.slice(0,1):it.slice(0,4),more=it.slice(shown.length).filter(x=>x.st!=='ok').length;
   const head=rest0?T.part==='night'?'Night':'Morning':play?'Today':TN.life?`Tonight, with this plan: ${TN.life} life lost${TN.more?' or more':''}`:it.some(x=>x.st!=='ok')?'Tonight, with this plan: not safe yet':'Tonight, with this plan: safe';
@@ -9104,7 +9128,7 @@ function renderTray(){const el=$('#tray');if(!el)return;const on=placedIds(),bus
   const cs=G.chars.map(c=>{const C=CHARS[c.k],left=c.dead?0:C.die-c.w,ps=all.filter(p=>p.c===c.i);
     return `<div class="who ${left<=3?'weak':''}" style="--pc:${pcol(c)}"><button class="face" data-who="${c.i}" aria-label="${esc(c.nm)}: ${left} of ${C.die} life. Skills"><img src="${facePic(c.k)}" alt="" draggable="false"><span><b>${esc(c.nm)}</b><small><i class="rx" data-r="life"></i>${left}<span class="dt"><i class="rx" data-r="det"></i>${c.det}</span>${G.dark&&!c.npc?dMindHtml(c):''}</small></span></button><div class="pws">${ps.map(slot).join('')}${c.out?'<small>away tonight</small>':!busy&&c.pawnMinus?'<small>1 pawn today</small>':''}</div></div>`}).join('');
   const fr=all.filter(p=>p.f===1),xs=all.filter(p=>p.x),hx=xs.map(p=>`<span class="hw">${slot(p)}<small>${esc(p.n.split(' ')[0])}</small></span>`).join('');
-  const f=G.fri?`<div class="who fr" style="--pc:${PC.friday}"><button class="face" data-who="fri" aria-label="${G.dark?'The guide':'Friday'}"><img src="${G.dark?facePic('d_guide'):'media/camp-friday.webp'}" alt="" draggable="false"><span><b>${G.dark?'Guide':'Friday'}</b><small><i class="rx" data-r="life"></i>${G.fri.dead?0:FRIDAY.die-G.fri.w}</small></span></button><div class="pws">${fr.map(slot).join('')}${hx}</div></div>`:'';
+  const f=G.fri?`<div class="who fr" style="--pc:${PC.friday}"><button class="face" data-who="fri" aria-label="${G.dark?'The guide':'Friday'}"><img src="${G.dark?facePic('d_guide'):'media/camp-friday.webp'}" alt="" draggable="false"><span><b>${G.dark?'Guide':'Friday'}</b><small><i class="rx" data-r="life"></i>${G.fri.dead?G.dark?'dead':0:FRIDAY.die-G.fri.w}</small></span></button><div class="pws">${fr.map(slot).join('')}${hx}</div></div>`:'';
   const cw=G.crew&&XCREW[G.crew.k].die?`<div class="who fr cw" style="--pc:${PC.crew}"><button class="face" data-who="crew" aria-label="${esc(crewN())}"><img src="${facePic(G.crew.k)}" alt="" draggable="false"><span><b>${esc(crewN())}</b><small><i class="rx" data-r="life"></i>${G.crew.dead?0:XCREW[G.crew.k].die-1-G.crew.w}</small></span></button><div class="pws">${all.filter(p=>p.f===2).map(slot).join('')}</div></div>`:'';
   const x=!G.fri&&xs.length?`<div class="who hp"><div class="pws">${hx}</div></div>`:'';
   const nb=G.items.length+G.own.length+Object.keys(G.kept).length+Object.keys(G.inv.built).length+(G.dark?dBagN():0);
@@ -9145,7 +9169,7 @@ const tooFew=()=>!UI.hold&&!UI.idea&&!netOn()&&placedIds().size>0&&!freeCount()&
 function guide(){const f=freeCount(),n=placedIds().size;if(UI.hold)return `${pawnLabel(pawnInfo(UI.hold)||{n:'Pawn'})} ${canGo(UI.hold)?'in hand: tap a lit place.':'has no job now: put it back.'}`;if(UI.idea)return 'Put the pawns like this, or close the plan.';if(netOn()&&!f)return netLine();
   if(!n)return 'Take a pawn for the first job.';if(f)return `Take the next pawn: ${f} still free.`;return planProblems().length?'Too few pawns on a job: take one back.':'All have a job: start the day.'}
 function renderNow(){const el=$('#now');if(el)el.textContent=planning()&&!T.ask?guide():''}
-function newsHtml(){if(G.round<2||placedIds().size)return '';const lw=G.log.find(l=>l.r===G.round&&/\(low morale\)/.test(l.t)),low=lw?`<p class="why">Low morale this morning: ${esc(plain(lw.t).replace(/: low morale/,''))} Tidy the camp to raise it.</p>`:'';const k=G.ev.threat[1];if(!k||G.lastEvent!==k)return low;const c=CARD[k];return low+`<p class="news"><b>This morning’s card: ${esc(c.n)}.</b> ${esc(cardTold(k).now)}</p>`}
+function newsHtml(){if(G.round<2&&!G.dark||placedIds().size)return '';const lw=G.log.find(l=>l.r===G.round&&/\(low morale\)/.test(l.t)),low=lw?`<p class="why">Low morale this morning: ${esc(plain(lw.t).replace(/: low morale/,''))} Tidy the camp to raise it.</p>`:'';const k=G.ev.threat[1];if(!k||G.lastEvent!==k)return low;const c=CARD[k];return low+`<p class="news"><b>This morning’s card: ${esc(c.n)}.</b> ${esc(cardTold(k).now)}</p>`}
 // the first time a piece from an extra matters, one line says what it is, once (law 2); it stays for that day
 const XNEWS=[['beach',()=>G.beach&&LAND8()!=null,'New: once a day we can search the beach.'],['trail',()=>X('trail')&&G.scen==='volcano'&&G.round<=3,'New: climb the volcano on days 1 to 3.'],
  ['marks',()=>MTOK.some(k=>['build','gather','explore'].some(a=>G.tok[a]&&G.tok[a][k])||G.map.some(m=>m.tok&&m.tok[k])),'New: a mystery mark hides a surprise on that job.'],
@@ -9155,8 +9179,9 @@ function xNews(){if(!G.x&&!G.dark||G.lesson||SC().atSea||placedIds().size)return
   if(!n){let told=[];try{told=JSON.parse(localStorage.getItem('swi_told')||'[]')}catch(e){}const f=XNEWS.find(([k,on])=>!told.includes(k)&&on());if(!f)return '';n=f[0];G.xnews={r:G.round,k:n};try{localStorage.setItem('swi_told',JSON.stringify(told.concat(n)))}catch(e){}}
   return `<p class="news">${XNEWS.find(x=>x[0]===n)[2]}</p>`}
 function sayHtml(){const d=T.say;
-  if(T.ask&&G.q)return askHtml();
-  if(T.busy&&d)return `${d.pic?`<img class="sp" src="${d.pic}" alt="">`:''}<div class="sx ${d.c||''}"><h3>${esc(d.h||'')}</h3>${d.t?`<p>${esc(d.t)}</p>`:''}${d.s?`<p class="${/^It cost n/.test(d.s)?'':'s2'}">${esc(d.s)}</p>`:''}${d.s3?`<p class="s2">${esc(d.s3)}</p>`:''}</div>${d.btn?`<div class="bt"><button class="b1" data-a="nextday">${esc(d.btn)}</button>${d.more&&d.more.length?`<button class="b2" data-a="more">${UI.more?'Less':'Every change'}</button>`:''}</div>${d.more&&d.more.length&&UI.more?`<ul class="chg">${d.more.map(x=>`<li class="${x.c}">${esc(plain(x.t).replace(/→/g,'to'))}</li>`).join('')}</ul>`:''}`:T.wait?'<div class="bt"><button class="b2" data-a="tapon">Go on</button></div>':`<button class="skip" data-a="skip">Skip</button>`}`;
+  const who=phone()&&G.dark&&(T.ask&&G.q||T.busy&&d&&d.ev)?`<p class="vit">${G.chars.filter(c=>!c.npc).map(c=>`${esc(c.nm)}: ${c.dead?0:CHARS[c.k].die-c.w} life, ${c.gone?0:mindN(c)} mind`).join(' · ')}</p>`:'';
+  if(T.ask&&G.q)return who+askHtml();
+  if(T.busy&&d)return who+`${d.pic?`<img class="sp" src="${d.pic}" alt="">`:''}<div class="sx ${d.c||''}"><h3>${esc(d.h||'')}</h3>${d.t?`<p>${esc(d.t)}</p>`:''}${d.s?`<p class="${/^It cost n/.test(d.s)?'':'s2'}">${esc(d.s)}</p>`:''}${d.s3?`<p class="s2">${esc(d.s3)}</p>`:''}</div>${d.btn?`<div class="bt"><button class="b1" data-a="nextday">${esc(d.btn)}</button>${d.more&&d.more.length?`<button class="b2" data-a="more">${UI.more?'Less':'Every change'}</button>`:''}</div>${d.more&&d.more.length&&UI.more?`<ul class="chg">${d.more.map(x=>`<li class="${x.c}">${esc(plain(x.t).replace(/→/g,'to'))}</li>`).join('')}</ul>`:''}`:T.wait?'<div class="bt"><button class="b2" data-a="tapon">Go on</button></div>':`<button class="skip" data-a="skip">Skip</button>`}`;
   if(G.over)return `<h3>${G.over.win?'Rescued':'Lost on the island'}</h3><p>${esc(plain(G.over.why))}</p><div class="bt"><button class="b1" data-a="new">New game</button></div>`;
   if(!planning())return `<h3>${allAI()?'The computer plays':'One moment'}</h3><p>${netOn()&&planOpen()?esc(netLine()):''}</p>`;
   if(UI.open){const c=placeCard(UI.open);if(c)return phone()&&!freeN()&&!UI.hold?c+startBtn():c}
@@ -9364,7 +9389,8 @@ Object.assign(TERRW,{dark:'Dark chamber',thorns:'Thorns',silence:'Silent hall',g
 Object.assign(SMALL,{s_scout:'Scout and hunt',s_firstaid:'First aid'});Object.assign(PIC,{s_scout:'media/icon-act-hunt.webp',s_firstaid:'media/icon-act-rest.webp'});
 const DCOSTW={dark:'Too dark: this job burns 1 torch.',silence:'Silence: this job costs 1 determination, or 1 mind.',thorns:'Thorns: this job costs 1 weapon, or 1 life.'};
 const DTW={mdang:'A magic danger: with magic weapon 0, every job here costs 1 mind.',myst:'Something waits here: 1 mystery card for the first who comes.',stone:'The stone here gives 1 more each time.',wxstorm:'Whoever comes here brings a storm for tonight.',wxrain:'Whoever comes here brings rain for tonight.',wxsnow:'Whoever comes here brings snow for tonight.'};
-const dLandSay=p=>{const m=G.map[p],o=Object.keys(DTW).filter(k=>m.tok[k]).map(k=>DTW[k]);return o.length?' '+o.join(' '):''};
+const dTotem=p=>{const t=tileAt(p);return !!(t&&t.totem)};
+const dLandSay=p=>{const m=G.map[p],o=(dTotem(p)?['A totem stands on this land.']:[]).concat(m.tok.time?['Work takes 1 more pawn here.']:[],Object.keys(DTW).filter(k=>m.tok[k]).map(k=>DTW[k]));return o.length?' '+o.join(' '):''};
 function dSay(type,tgt){const o=[],t=dtype({type,tgt}),p=actPos({type,tgt}),T=t&&G.tok[t],cp=costJob({type,tgt}),c=cp!=null&&costAt(cp);if(T&&T.mad)o.push('A madness mark lies here: whoever leads this job loses 1 mind.');if(p!=null&&G.map[p])for(const k in DTW)if(G.map[p].tok[k])o.push(DTW[k]);if(c)o.push(DCOSTW[c]);
  if(type==='hunt'&&G.hunt.some(k=>BEAST[k]&&BEAST[k].cult))o.push(`A cultist may hide there: only magic weapon helps against one (ours is ${G.mw}).`);if(type==='gather'){const s=srcs(tgt.pos).find(x=>x.i===tgt.i);if(s&&trapShut(s.s))o.push('The first time we throw the red die: food means we have learned it, teeth cost 1 life, the palisade side costs 1 weapon.')}return o}
 const dGives=(type,tgt)=>{if(type!=='gather')return null;const s=srcs(tgt.pos).find(x=>x.i===tgt.i);if(!s)return null;return trapShut(s.s)?`We try to learn how to catch ${srcW[s.s]}. If it works: 1 food, and from then on we can always gather them.`:RAW[s.s]?`Gives ${gatherYield(tgt.pos,tgt.i)||1} ${RNAME[s.s]} this evening.`:null};
@@ -9378,11 +9404,12 @@ XNEWS.push(...[['d_start',()=>true,'New: we also have mind. At 0 a castaway goes
 // ----- what stands on the table -----
 const dStores=()=>DTOK.map(k=>[k,cap(k==='paint'?'paint':RNAME[k].replace('stone ',''))]).filter(([k])=>k==='stone'||G.res[k]||G.fut[k]);
 const DMK={mdang:['mdang','Danger'],myst:['myst','Strange'],stone:['stone','+1'],wxstorm:['wind','Storm'],wxrain:['wind','Rain'],wxsnow:['wind','Snow']};
-const dMarksOn=id=>{const l=Object.keys(DMK).filter(k=>G.map[id].tok[k]);return l.length?`<span class="src fix dmk"><i class="rx" data-r="${DMK[l[0]][0]}"></i><small>${DMK[l[0]][1]}${l.length>1?' +'+(l.length-1):''}</small></span>`:''};
+const TOTEM='<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M2 3l10 4 10-4-3 7h-4v12H9V10H5z" fill="#4f9a94" stroke="#231d1c" stroke-width="1.5"/><path d="M9.5 12h2v2h-2zM12.5 12h2v2h-2zM10 17h4v2h-4z" fill="#231d1c"/></svg>';
+const dMarksOn=id=>{const l=Object.keys(DMK).filter(k=>G.map[id].tok[k]).map(k=>DMK[k]),T=dTotem(id),S=G.map[id].tok.time;return (T||S?`<span class="src fix dmk">${T?`<i class="rx totm">${TOTEM}</i>${S?'<b class="slowm on">+1</b>':''}`:'<i class="rx slowm">+1</i>'}<small>${[T?'Totem':'',S?'Slow':''].filter(Boolean).join(', ')}</small></span>`:'')+(l.length?`<span class="src fix dmk"><i class="rx" data-r="${l[0][0]}"></i><small>${l[0][1]}${l.length>1?' +'+(l.length-1):''}</small></span>`:'')};
 const dCampIds=()=>['s_scout',...(G.gear&&G.gear.some(g=>g.k==='firstaid')?['s_firstaid']:[])];
 const dMindHtml=c=>`<span class="dt"><i class="rx" data-r="${c.del?'eye':'mind'}"></i>${c.gone?0:mindN(c)}</span>`;
 const dWho=c=>`<p class="big">${mindN(c)} of ${MINDMAX} mind left.</p><div class="life mind" aria-hidden="true">${Array.from({length:MINDMAX},(_,k)=>`<i class="${k<c.s?'hurt':''} ${k===3?'ar':''}"></i>`).join('')}</div><p class="dim">At the marked point a breakdown comes tonight. At 0 the castaway goes mad.</p>${c.del?'<p class="why">Has a delusion mark: some cards hurt more.</p>':''}${c.cond?`<p class="why">${esc(DCOND[c.cond].n)}: ${esc(DCOND[c.cond].x)}</p>`:''}`;
-const dGuideSheet=()=>['Our guide',`<div class="scard"><img src="${facePic('d_guide')}" alt=""><div><p class="big">The guide knows the island and helps.</p><p>${G.fri.dead?'He is dead.':`${FRIDAY.die-G.fri.w} of ${FRIDAY.die} life. He needs no food and no shelter.`}</p><p>He has ${pl(dGuide(),'pawn')} today. When he would die, he drags himself home, a breakdown comes, and for two days he can do less.</p></div></div>`];
+const dGuideSheet=()=>['Our guide',`<div class="scard"><img src="${facePic('d_guide')}" alt=""><div><p class="big">The guide knows the island and helps.</p><p>${G.fri.dead?'He is dead.':`${FRIDAY.die-G.fri.w} of ${FRIDAY.die} life. He needs no food and no shelter.`}</p><p>He has ${pl(dGuide(),'pawn')} today. ${G.np===1?'When he would die, he drags himself home, a breakdown comes, and for two days he can do less.':'With two or more castaways, death is final for him.'}</p></div></div>`];
 // helpers, spells and equipment in "Our things": what can be used now stands first
 function dBag(row,can,L){const use=(a,k,w,t)=>w?`<p class="why">${esc(cap(w).replace(/this round/,'today'))}.</p>`:`<div class="bt"><button class="b2" data-${a}="${k}">${t}</button></div>`;for(const h of G.npc){const w=helpWhy(h.k);(w?L:can).push(row(`${helpN(h.k)} (${h.away?'gone':`${HMIND-h.s} of ${HMIND} mind`})`,DHELP[h.k],use('helper',h.k,w,'Ask for help (costs 1 mind)'),facePic(h.k)))}
  for(const g of G.gear||[]){const D=DGEAR[g.k],w=gearWhy(g.k);(w?L:can).push(row(D.n+(D.uses?` (${g.u} of ${D.uses} uses)`:''),D.x,use('gear',g.k,w,'Use it')))}if(G.trap)L.push(row('What we can catch',`Fish: ${G.trap.fish?'yes':'not yet'}. Birds: ${G.trap.parrot?'yes':'not yet'}.`));for(const k of G.secret||[])L.push(row('Secret plan: '+ZPLAN[k].n,ZPLAN[k].x));if(G.sc&&G.sc.lairs)L.push(row('Signs of the lair',G.sc.lairs.map(l=>l.up?l.k:'unknown').join(', ')))}
@@ -9652,7 +9679,8 @@ function workIds(){const all=G.inv.board.concat(Object.keys(INVENTIONS).filter(k
 const invPic=k=>artOk('inv-'+k)?ART_DIR+'inv-'+k+'.webp':expPic('x1-tool-'+k,'media/icon-act-build.webp');
 for(const k of ['survey3','survey4','survey5'])GOALP[k]=expPic('x1-'+k,GOALP[k]);
 const SHEETS={
-  menu:()=>['Menu',`<div class="menu"><button data-a="shutsheet">Continue</button><button data-open="rules">Rules</button><button data-a="boxes">Boxes and cards</button><button data-a="lesson">First game (tips for three days)</button><button data-open="settings">Settings</button><button data-a="new">New game</button><button data-a="leave">Leave</button></div>`],
+  sure:()=>['Start the first game?',`<div class="menu"><p>The game you are playing now will be lost.</p><button data-a="shutsheet">Keep playing</button><button data-a="lessonyes">Start the first game</button></div>`],
+  menu:()=>['Menu',`<div class="menu"><button data-a="shutsheet">Continue</button><button data-open="log">What happened</button><button data-open="rules">Rules</button><button data-a="boxes">Boxes and cards</button><button data-a="lesson">First game (tips for three days)</button><button data-open="settings">Settings</button><button data-a="new">New game</button><button data-a="leave">Leave</button></div>`],
   log:()=>['What happened so far',`<ol class="log">${G.log.filter(MEANINGFUL).slice(0,200).map(l=>`<li class="${l.c}"><b>Day ${l.r}</b> ${esc(plain(l.t))}</li>`).join('')}</ol>`],
   cards:()=>['All cards',cardsHtml()],
   settings:()=>['Settings',`<div class="set"><h3>How fast the day plays</h3><div class="seg">${[['calm','Calm'],['fast','Fast'],['tap','Wait for my tap']].map(([k,n])=>`<button class="sg ${UI.pace===k?'on':''}" data-pace="${k}" aria-pressed="${UI.pace===k}">${n}</button>`).join('')}</div><h3>Sound</h3><div class="seg"><button class="sg ${SND.on?'on':''}" data-a="snd" aria-pressed="${SND.on}">Sound ${SND.on?'on':'off'}</button><button class="sg ${SND.music?'on':''}" data-a="mus" aria-pressed="${SND.music}">Music ${SND.music?'on':'off'}</button><button class="sg" data-open="music">Choose songs</button></div></div>`],
@@ -9691,8 +9719,8 @@ function setX(k){if(k==='base'||k==='def')UI.setup.x=k==='base'?{}:XDEF();const 
 const facesRow=cs=>{const l=cs.filter(k=>FACED.includes(k));return l.length?`<div class="qrow"><h3>Portraits: tap to turn the sheet over</h3><div class="faces">${l.map(k=>`<button data-face2="${k}" aria-label="${esc(CHARS[k].n)}: show the other portrait"><img src="${facePic(k)}" alt=""><b>${esc(CHARS[k].n)}</b><small>Other portrait</small></button>`).join('')}</div></div>`:''};
 const firstDone=()=>{try{return localStorage.getItem('swi_first')==='1'}catch(e){return true}};
 // every story by level; inside a level the islands of the boxes first, then the other sheets of the same islands, then the new stories
-function talesHtml(o){const lv=UI.lv||taleOf(o.scen)[0],G3=[['Islands',k=>sheetOf(k).box!=='log'],['The same islands, played differently',k=>!!sheetOf(k).base],['New stories',k=>sheetOf(k).box==='log'&&!sheetOf(k).base]];
-  return `<div class="qrow"><h3>Which story</h3><div class="seg">${LEVELS.map(([v,t])=>`<button class="sg ${lv===v?'on':''}" data-lv="${v}" aria-pressed="${lv===v}">${t}</button>`).join('')}</div>${G3.map(([t,f])=>{const l=SCEN_ORDER.filter(k=>taleOf(k)[0]===lv&&f(k));return l.length?`<h4 class="tgh">${t}</h4><div class="tales">${l.map(k=>{const S=sheetOf(k),[,g,s]=taleOf(k);return `<button class="${o.scen===k?'on':''}" data-scen="${k}" aria-pressed="${o.scen===k}"><img src="${GOALP[k]}" alt=""><span><b>${esc(S.n)}</b><small>${S.rounds} days. ${esc(g)}</small><small class="twist">${esc(s)}</small></span></button>`}).join('')}</div>`:''}).join('')}`}
+function talesHtml(o){const lv=UI.lv||taleOf(o.scen)[0],G3=[...(lv===5?[['The Survey Ship: five islands in a row',k=>/^(survey|voyage)/.test(k)],['The Whispering Dark: five islands in a row',k=>/^dark/.test(k)]]:[['Islands',k=>sheetOf(k).box!=='log']]),['The same islands, played differently',k=>!!sheetOf(k).base],['New stories',k=>sheetOf(k).box==='log'&&!sheetOf(k).base]];
+  return `<div class="qrow"><h3>Which story</h3><div class="seg">${LEVELS.map(([v,t])=>`<button class="sg ${lv===v?'on':''}" data-lv="${v}" aria-pressed="${lv===v}">${t}</button>`).join('')}</div>${G3.map(([t,f])=>{const l=SCEN_ORDER.filter(k=>taleOf(k)[0]===lv&&f(k));return l.length?`<h4 class="tgh">${t}</h4><div class="tales">${l.map(k=>{const S=sheetOf(k),[,g,s]=taleOf(k);return `<button class="${o.scen===k?'on':''}" data-scen="${k}" aria-pressed="${o.scen===k}"><img src="${GOALP[k]}" alt=""><span><b>${esc(S.n)}</b><small>${darkLock(k)?'🔒 Win the island before it first. ':''}${S.rounds} days. ${esc(g)}</small><small class="twist">${esc(s)}</small></span></button>`}).join('')}</div>`:''}).join('')}`}
 function startHtml(){const o=UI.setup;let saved=null;try{saved=localStorage.getItem(SAVE)}catch(e){}const nf=!firstDone();
   const seg=(l,it)=>`<div class="qrow"><h3>${l}</h3><div class="seg">${it.map(([a,v,t,on])=>`<button class="sg ${on?'on':''}" data-${a}="${v}" aria-pressed="${!!on}">${esc(t)}</button>`).join('')}</div></div>`;
   const sw=(l,all,it)=>`<div class="qrow"><h3>${l}</h3><div class="seg">${all.map(([v,t,on])=>`<button class="sg ${on?'on':''}" data-x="${v}" aria-pressed="${!!on}">${esc(t)}</button>`).join('')}</div><div class="sws">${it.map(([v,t,on,x])=>`<button class="sw ${on?'on':''}" data-x="${v}" aria-pressed="${!!on}"><b>${esc(t)}</b><small>${esc(x)}</small><i>${on?'On':'Off'}</i></button>`).join('')}</div></div>`,xs=b=>xOf(b).map(k=>[k,XPARTS[k].n,!!(o.x||{})[k],XPARTS[k].x]);
@@ -9706,12 +9734,12 @@ function startHtml(){const o=UI.setup;let saved=null;try{saved=localStorage.getI
 // the weather of the scenario sheet in one sentence
 function wxLine(){const tb=wxTab(),by={};for(const [d,n] of [['rain','rain'],['snow','snow'],['animals','hungry animals']]){const r=Object.keys(tb).map(Number).filter(r=>r<=lastDay()&&tb[r].includes(d)).sort((a,b)=>a-b)[0];if(r)(by[r]=by[r]||[]).push(n)}
   const l=Object.keys(by).map(r=>`${by[r].join(' and ')} from day ${r}`);return l.length?cap(l.join(', '))+'.':'No storms are due: rain comes only from cards.'}
-function introHtml(){return `<div class="box title"><img class="tp2" src="${goalPic1()}" alt=""><h2>${esc(UI.cmpDef?UI.cmpDef.title:SCENARIOS[G.scen].n)}</h2><p class="lede">${esc(G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'?plain(G.cmp.goal.text):goalLine())}</p><p>${esc(wxLine())} ${G.dark?dGoal():'If one of us dies, all lose.'} Tap Goal on the table to read this again.</p>${G.modeK&&G.modeK!=='standard'?`<p class="dim"><b>${esc(MODES[G.modeK].n)}.</b> ${esc(MODES[G.modeK].x)}</p>`:''}${G.dark?`<p><b>With the Whispering Dark.</b> Each of us also has ${MINDMAX} mind, and dark things take it. ${G.npc.length?pl(G.npc.length,'helper')+` ${G.npc.length>1?'stand':'stands'} by, in Our things.`:'No helper stands by.'}</p>`:''}${G.x?`<p class="dim"><b>With ${esc(xName(G.x))}</b>${xOn(G.x).length>1&&xOn(G.x).length<5?': '+esc(xOn(G.x).map(k=>XPARTS[k].n.toLowerCase()).join(', ')):''}.</p>`:''}${G.x&&(G.x.traits||G.x.secrets)?`<p>${esc(G.chars.filter(c=>c.tr).map(c=>`${c.nm}: ${XTRAITS[c.tr].n}.`).join(' '))}${G.x.secrets?' Tap a castaway to read the secret.':''}</p>`:''}<button class="b1" data-a="begin" autofocus>Begin day ${G.round}</button></div>`}
+function introHtml(){return `<div class="box title"><img class="tp2" src="${goalPic1()}" alt=""><h2>${esc(UI.cmpDef?UI.cmpDef.title:SCENARIOS[G.scen].n)}</h2><p class="lede">${esc(G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'?plain(G.cmp.goal.text):goalLine())}</p><p>${esc(wxLine())} ${G.dark?dGoal():'If one of us dies, all lose.'} Tap Goal on the table to read this again.</p>${G.scen==='cooks'?`<p><b>The eight recipes.</b> ${esc(SCENARIOS.cooks.more)}</p>`:''}${G.dark&&G.chars.every(c=>c.del)?'<p>Each of us starts with a delusion mark, the red eye: some cards hurt its owner more.</p>':''}${G.modeK&&G.modeK!=='standard'?`<p class="dim"><b>${esc(MODES[G.modeK].n)}.</b> ${esc(MODES[G.modeK].x)}</p>`:''}${G.dark?`<p><b>With the Whispering Dark.</b> Each of us also has ${MINDMAX} mind, and dark things take it. ${G.npc.length?pl(G.npc.length,'helper')+` ${G.npc.length>1?'stand':'stands'} by, in Our things.`:'No helper stands by.'}</p>`:''}${G.x?`<p class="dim"><b>With ${esc(xName(G.x))}</b>${xOn(G.x).length>1&&xOn(G.x).length<5?': '+esc(xOn(G.x).map(k=>XPARTS[k].n.toLowerCase()).join(', ')):''}.</p>`:''}${G.x&&(G.x.traits||G.x.secrets)?`<p>${esc(G.chars.filter(c=>c.tr).map(c=>`${c.nm}: ${XTRAITS[c.tr].n}.`).join(' '))}${G.x.secrets?' Tap a castaway to read the secret.':''}</p>`:''}<button class="b1" data-a="begin" autofocus>Begin day ${G.round}</button></div>`}
 // the letters of the old captain we have found: each one makes the next trip dearer. The great treasure ends the search
 function lettersHad(){try{return JSON.parse(localStorage.getItem('swi_letters')||'[]').filter(n=>LETTERS[n])}catch(e){return []}}
 function lettersSave(){if(G.scen!=='captain'||!G.over.win||!G.sc.letter)return;try{localStorage.setItem('swi_letters',JSON.stringify(G.sc.letter===9?[]:[...new Set(G.sc.had.concat(G.sc.letter))]))}catch(e){}}
-function overHtml(){lettersSave();carrySave();const w=G.over.win,st=G.stats,lc=w?null:lossCauses(),top=lc?lc.by.filter(([k])=>k!=='?').slice(0,3):[];const tip=!w&&goalTip()||top.map(([k])=>LOSS_TIP[k]).filter(Boolean)[0];
-  return `<div class="box title"><img class="tp2 wide" src="media/end-${w?'win':'lose'}.webp" alt=""><h2>${w?G.dark&&G.dark.camp?G.dark.camp<5?'We go on':'It is over':'Rescued':'Lost on the island'}</h2><p class="lede">${esc(lc&&lc.dies&&lc.dies.why&&/died\.$/.test(G.over.why)?`${lc.dies.who} died: ${plain(lc.dies.why)}.`:plain(G.over.why))}</p>${w?!vpRows().length?'':`<p><b>${vpRows().reduce((n,r)=>n+r[1],0)} points.</b> ${esc(vpRows().filter(r=>r[1]).map(r=>`${r[0]} ${r[1]}`).join(', '))}.</p>`:`<p>${esc(goalWords())}</p>`}${top.length?`<p>Life lost to: ${esc(top.map(([k,n])=>`${plain(k)} ${n}`).join(', '))}.${lc.worst?` Worst day: day ${lc.worst[0]}, ${lc.worst[1]} life.`:''}</p>`:''}${tip?`<p><b>Next time:</b> ${esc(tip)}</p>`:''}<p class="dim">${pl(G.round,'day')}, ${pl(Math.max(0,st.explored-1),'new place')} found, ${pl(st.built,'tool')} made.</p>${netOn()?`<button class="b1" data-a="new">${isHost()?'New game':'Leave the room'}</button>`:`${w&&nextOf(G.scen)&&!UI.cmpDef?`<button class="b1" data-a="goon">Go on to the ${NTH[+/\d/.exec(nextOf(G.scen))[0]-1]} island</button>`:''}<button class="${w&&nextOf(G.scen)?'b2':'b1'}" data-a="${w?'new':'retry'}">${w?'New game':'Try the same island again'}</button>${w?'':'<button class="b2" data-a="new">New game</button>'}`}<button class="b2" data-a="overok">Look at the island</button></div>`}
+function overHtml(){lettersSave();carrySave();const w=G.over.win,st=G.stats,lc=w?null:lossCauses(),top=lc?lc.by.filter(([k])=>k!=='?').slice(0,3):[];const mad=!w&&G.dark&&/mad|mind/.test(G.over.why),mind=!w&&G.dark?Object.entries(mindWhy(()=>true).all).sort((a,b)=>b[1]-a[1]).slice(0,3):[];const tip=mad?'Watch the mind numbers: calm a castaway with a helper or a find in Our things, keep white paint, and do not send a weak mind to a job with a madness mark.':!w&&goalTip()||top.map(([k])=>LOSS_TIP[k]).filter(Boolean)[0];
+  return `<div class="box title"><img class="tp2 wide" src="media/${w?G.dark&&G.dark.camp&&G.dark.camp<5?'camp-log':'end-win':'end-lose'}.webp" alt=""><h2>${w?G.dark&&G.dark.camp?G.dark.camp<5?'We go on':'It is over':'Rescued':'Lost on the island'}</h2><p class="lede">${esc(lc&&lc.dies&&lc.dies.why&&/died\.$/.test(G.over.why)?`${lc.dies.who} died: ${plain(lc.dies.why)}.`:plain(G.over.why))}</p>${w&&G.dark&&G.dark.camp&&G.dark.camp<5?`<p>We take our stores, weapons and tools to the next island.${G.dark.camp===1&&!G.inv.built.cart&&G.gear.length?' Without a cart, our equipment stays behind.':''}</p>`:''}${w?!vpRows().length?'':`<p><b>${vpRows().reduce((n,r)=>n+r[1],0)} points.</b> ${esc(vpRows().filter(r=>r[1]).map(r=>`${r[0]} ${r[1]}`).join(', '))}.</p>`:`<p>${esc(goalWords())}</p>`}${top.length?`<p>Life lost to: ${esc(top.map(([k,n])=>`${plain(k)} ${n}`).join(', '))}.${lc.worst?` Worst day: day ${lc.worst[0]}, ${lc.worst[1]} life.`:''}</p>`:''}${mind.length?`<p>Mind lost to: ${esc(mind.map(([k,n])=>`${plain(k)} ${n}`).join(', '))}.</p>`:''}${tip?`<p><b>Next time:</b> ${esc(tip)}</p>`:''}<p class="dim">${pl(G.round,'day')}, ${pl(Math.max(0,st.explored-1),'new place')} found, ${pl(st.built,'tool')} made.</p>${netOn()?`<button class="b1" data-a="new">${isHost()?'New game':'Leave the room'}</button>`:`${w&&nextOf(G.scen)&&!UI.cmpDef?`<button class="b1" data-a="goon">Go on to the ${NTH[+/\d/.exec(nextOf(G.scen))[0]-1]} island</button>`:''}<button class="${w&&nextOf(G.scen)?'b2':'b1'}" data-a="${w?'new':'retry'}">${w?'New game':'Try the same island again'}</button>${w?'':'<button class="b2" data-a="new">New game</button>'}`}<button class="b2" data-a="overok">Look at the island</button></div>`}
 function renderModal(){const m=$('#modal');if(!m)return;let h='';
   if(NET.gone)h=goneHTML();else if(NET.on&&NET.inLobby&&UI.modal!=='start')h=lobbyHTML();else if(UI.modal==='start')h=startHtml();else if(UI.modal==='intro'&&G)h=introHtml();else if(G&&G.over&&!UI.overSeen&&!T.busy&&!storyActive())h=campOver()?'':overHtml();
   m.hidden=!h;$('#app').inert=!!h;document.body.classList.toggle('modal',!!h);document.body.classList.toggle('intro',!!h&&UI.modal==='intro');if(m.dataset.h!==h){m.innerHTML=h;m.dataset.h=h;const f=m.querySelector('[autofocus]');if(f)f.focus()}}
@@ -9724,7 +9752,7 @@ function tutDeal(){G.learn=1;G.res.food=Math.max(3,G.res.food);G.res.wood=Math.m
   G.ev.deck=['chillrain'].concat(shuffle(mild)).slice(0,G.ev.deck.length);const st=k=>BEAST[k]?BEAST[k].str:3;G.beast.sort((a,b)=>st(a)-st(b))}
 function clearTable(){UI.modal=null;UI.overSeen=false;UI.hold=UI.open=UI.idea=null;UI.hint=0;UI.fx.length=0;UI.cmpDone=false;UI.pg='isle';UI.ideaMemo=null;closeSheet();dayReset()}
 function beginGame(){const s=UI.setup;clearTable();const all=s.chars.every(k=>s.ai[k]);if(!UI.cmpDef)setMode(s);const m=UI.cmpDef?null:MODES[s.diff];
-  UI.recBusy=1;try{newGame({scen:s.scen,chars:s.chars.slice(),humans:s.chars.map(k=>!s.ai[k]),mode:all?'ai':'solo',friday:s.friday,dog:s.dog,items:s.items,wreck:!UI.cmpDef&&s.wreck,letters:lettersHad(),carry:!UI.cmpDef&&goesOn(s)?carry1(s.scen):null,x:UI.cmpDef?null:s.x,diff:s.diff,cmp:UI.cmpDef?{id:UI.cmpDef.id,goal:UI.cmpDef.goal,twist:UI.cmpDef.twist,start:UI.cmpDef.start,level:UI.cmpDef.level,easy:UI.cmpDef.easy}:null,noIntro:true});if(m)G.modeK=s.diff}finally{UI.recBusy=0}UI.beats.splice(0,UI.beats.length-1);   // day 1 begins at the plan: the picture told the story, nothing has happened yet
+  UI.recBusy=1;try{newGame({scen:s.scen,chars:s.chars.slice(),humans:s.chars.map(k=>!s.ai[k]),mode:all?'ai':'solo',friday:s.friday,dog:s.dog,items:s.items,wreck:!UI.cmpDef&&s.wreck,letters:lettersHad(),carry:!UI.cmpDef&&goesOn(s)?carry1(s.scen):null,x:UI.cmpDef?null:s.x,diff:s.diff,cmp:UI.cmpDef?{id:UI.cmpDef.id,goal:UI.cmpDef.goal,twist:UI.cmpDef.twist,start:UI.cmpDef.start,level:UI.cmpDef.level,easy:UI.cmpDef.easy}:null,noIntro:true});if(m)G.modeK=s.diff}finally{UI.recBusy=0}const ev=G.dark?UI.beats.findIndex(b=>b.kind==='event'):-1;UI.beats.splice(0,ev<0?UI.beats.length-1:ev);   // day 1 begins at the plan, except that a morning card of the horror mode is still to be shown
   UI.modal='intro';renderModal();refresh();page('isle')}
 // the first game: Marooned, Carpenter and Cook and Friday, the whole camp and island from the first second; day 1 explains the aim and the pawns, day 2 the rain, day 3 the shelter, then the tips stop
 function firstGame(){UI.cmpDef=null;clearTable();const keep=DEFSEED;DEFSEED=7;UI.recBusy=1;try{newGame({scen:'marooned',chars:['carpenter','cook'],humans:[true,true],mode:'solo',friday:true,dog:false,items:0,diff:'easy',noIntro:true});G.first3=1;G.lesson=1}finally{DEFSEED=keep;UI.recBusy=0}UI.beats.splice(0,UI.beats.length-1);
@@ -9764,7 +9792,7 @@ document.addEventListener('click',e=>{if(UI.noClick&&Date.now()-UI.noClick<250){
   case 'hint':UI.hint=G.round;paint();return;case 'pile':act({t:'pile',n:1});sfx('place');return;case 'unpile':act({t:'unpile'});return;case 'moveask':act({t:'moveask',v:b.checked?1:0});return;
   case 'menu':openSheet('menu');return;case 'shutsheet':closeSheet();return;
   case 'begin':UI.modal=null;renderModal();audioInit();sfx('round');paint();playDay();return;
-  case 'lesson':firstGame();return;case 'start':UI.cmpDef=null;beginGame();return;case 'continue':loadSaved();return;case 'story':campOpen();return;case 'opts':UI.opts=!UI.opts;renderModal();return;
+  case 'lesson':if(G&&!G.over&&UI.modal!=='start'){openSheet('sure');return}firstGame();return;case 'lessonyes':closeSheet();firstGame();return;case 'start':UI.cmpDef=null;beginGame();return;case 'continue':loadSaved();return;case 'story':campOpen();return;case 'opts':UI.opts=!UI.opts;renderModal();return;
   case 'retry':retryGame();return;case 'new':case 'leave':openStart();return;case 'overok':UI.overSeen=true;renderModal();paint();return;
   case 'snd':toggleSound();drawSheet();return;case 'mus':toggleMusic();drawSheet();return}});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.cq!=null){UI.cq=t.value;const p=t.selectionStart;drawSheet();const i=$('#sheet [data-cq]');if(i){i.focus();i.setSelectionRange(p,p)}}});
@@ -9857,13 +9885,17 @@ const M=k=>'media/'+k+'.webp',res=k=>M('icon-res-'+k),act=k=>M('icon-act-'+k),A=
 const goal=k=>()=>GOALP[k],S=k=>sheetOf(k);
 const exNight=()=>`<div style="display:flex;justify-content:space-around;align-items:flex-start;padding:14px 8px;font-weight:700">${[['cloud','2 rain'],['snow','1 snow'],['paw','palisade −1']].map(([f,t])=>`<span style="display:grid;justify-items:center;gap:6px;width:112px;text-align:center"><span style="display:block;width:72px;height:72px">${DFACE(f).replace('<svg ','<svg style="width:72px;height:72px" ')}</span>${t}</span>`).join('')}<span style="display:grid;justify-items:center;gap:6px;width:112px;text-align:center"><img alt="" src="${res('roof')}" style="width:72px;height:72px;object-fit:contain">roof 1</span></div>`;
 const scen=(k,title,blocks,id)=>({id:id||k,title,blocks});
-// a page or a row of an added box is there only while that part is on (mixOn: ui.js)
-const x=(k,b)=>Object.assign(b,{x:k}),any=l=>()=>l.split(' ').some(mixOn);
+// a page or a row of an added box is there only while that part is on (mixOn: ui.js).
+// The horror mode is on in its own game when G.dark is set (its parts are not in G.x).
+const x=(k,b)=>Object.assign(b,{x:k}),nx=(k,b)=>Object.assign(b,{nx:k});
+const darkNow=()=>typeof G!=='undefined'&&G&&UI.modal!=='start'?!!G.dark:!!(UI.setup.x&&UI.setup.x.dark);
+const boxOn=k=>k==='dark'?darkNow():mixOn(k),any=l=>()=>l.split(' ').some(boxOn),showB=b=>(!b.x||boxOn(b.x))&&(!b.nx||!boxOn(b.nx));
 const PAGES=[
  {id:'win',title:'How you win',blocks:[
   ['line','You are castaways on a wild island. Everyone wins or loses together.'],
   ['example',goal('marooned'),'Finish the goal of the scenario before the last day ends.'],
-  ['line','Keep every castaway alive. If anyone dies, you all lose. Friday is the exception.'],
+  nx('dark',['line','Keep every castaway alive. If anyone dies, you all lose. Friday is the exception.']),
+  x('dark',['line','Keep every castaway alive and sound of mind. When one of us dies or goes mad, a helper goes on in that place. Without a helper all is lost.']),
   ['line','Each scenario has its own goal. See [[marooned|Marooned]], the first one.']]},
  {id:'day',title:'Your day',blocks:[
   ['step','<b>Morning.</b> A new [[cards|event card]] comes, [[morale|morale]] counts and the camp gives food and wood.'],
@@ -9989,7 +10021,7 @@ const PAGES=[
   ['line','Three cards of whoever went mad join the surprise piles.']]},
  {id:'dark2',title:'Dark: helpers and guide',on:any('dark'),blocks:[
   ['line','Two helpers stand by (four with help, none in the hard game). Each helps once a day under <b>Our things</b>, for 1 of its 3 mind. After that it goes mad.'],
-  ['row',()=>XFACE('d_guide'),'The guide','Takes the place of Friday: 2 pawns with one or two castaways, else 1. When he would die, a breakdown comes and for two days he can do less.']]},
+  ['row',()=>XFACE('d_guide'),'The guide','Takes the place of Friday: 2 pawns with one or two castaways, else 1. With one castaway, when he would die, a breakdown comes and for two days he can do less. With two or more, he is dead for good.']]},
  {id:'dark3',title:'Dark: magic and cultists',on:any('dark'),blocks:[
   ['line','<b>Cultists</b> hide among the animals. Most have magic strength: only our <b>magic weapon</b> counts, and what is missing costs mind, not life.'],
   ['line','The <b>Spiral Spear</b> (1 stone, mountains) gives magic weapon +1. The <b>Stone Amulet</b> costs 1 stone, <b>White Paint</b> needs a plain. We can make them again and again.'],
@@ -10170,7 +10202,7 @@ const PAGES=[
 {const out=[];for(const k of SCEN_ORDER){const s=S(k);if(s.box!=='log')continue;const t=taleOf(k),parts=[[]];let n=0;for(const x of `${s.x} ${s.more||''}`.match(/[^.!?]+[.!?]+(?:[”’)]+)?/g)){const w=x.trim().split(/\s+/).length;if(n+w>70){parts.push([]);n=0}parts[parts.length-1].push(x.trim());n+=w}
   parts.forEach((p,i)=>out.push({id:k+(i||''),title:s.n+(i?', more':''),blocks:(i?[]:[['example',goal(k),`Thick Logbook, ${s.rounds} days. ${t[1]}.`]]).concat(p.length>2?[['line',p.slice(0,Math.ceil(p.length/2)).join(' ')],['line',p.slice(Math.ceil(p.length/2)).join(' ')]]:[['line',p.join(' ')]])}))}
  PAGES.splice(PAGES.findIndex(p=>p.id==='mystery'),0,...out)}
-GXR.init({key:'shipwreck-isle',title:'Rules',pages:()=>PAGES.map(p=>Object.assign({},p,{blocks:p.blocks.filter(b=>!b.x||mixOn(b.x))})),opens:'[data-open="rules"]',onClose:()=>{if(typeof G!=='undefined'&&G)schedule()},
+GXR.init({key:'shipwreck-isle',title:'Rules',pages:()=>{const l=PAGES.map(p=>Object.assign({},p,{blocks:p.blocks.filter(showB)})),own=p=>darkNow()&&/^dark\d*$/.test(p.id);return l.filter(own).concat(l.filter(p=>!own(p)))},opens:'[data-open="rules"]',onClose:()=>{if(typeof G!=='undefined'&&G)schedule()},
   colors:{paper:'#fffaf0',ink:'#43342a',soft:'#6a5748',line:'#d9c6a5',head:'#43342a',headInk:'#fffaf0',go:'#a83c28',goInk:'#ffffff'}});
 })();
 
@@ -10327,7 +10359,7 @@ const BXP = (() => {
       G_('Also on these sheets', [].concat(...boxScen('survey').filter(k => SCEN_ORDER.includes(k)).map(sheetInv), [inv('mdiary')]), { extra: 1 })
     ],
     x2: () => [
-      G_('Castaways with a helper side', DOWN.map(two), { note: SIGN }), G_('Surprise cards', all(DADV, c => dk(c, 'Surprise card, ' + c.deck))),
+      G_('Castaways with a helper side', DOWN.map(two)), G_('Surprise cards', all(DADV, c => dk(c, 'Surprise card, ' + c.deck))),
       G_('Madness cards', all(DMAD, c => dk(c, `Madness card, ${c.deck}: only when the ${DCREW[c.own].n} is mad`))),
       G_('Morning cards of the horror mode', all(DMORN, c => dk(c, 'Horror morning card, ' + (c.icon === 'book' ? 'book sign' : c.icon + ' sign')))),
       G_('Morning cards of the linked islands', all(DCEV, c => dk(c, `Morning card of linked island ${c.isle}`))),
@@ -10335,7 +10367,7 @@ const BXP = (() => {
       G_('Cultists', all(DCULT, cultC)), G_('Conditions', Object.keys(DCOND).map(k => ['co:' + k, () => ({ n: DCOND[k].n, ty: 'Condition, at most one each', pic: rx('mind'), x: DCOND[k].x })])),
       G_('Equipment', Object.keys(DGEAR).flatMap(k => Array(DGEAR[k].cp).fill(['ge:' + k, () => ({ n: DGEAR[k].n, ty: 'Equipment' + (DGEAR[k].uses ? `, ${DGEAR[k].uses} use${DGEAR[k].uses > 1 ? 's' : ''}` : ''), pic: pic(icon(DGEAR[k].gun || k === 'ammo' || k === 'bush' ? 'res-weapon' : k === 'tins' || k === 'stove' ? 'res-pfood' : k === 'tent' ? 'res-shelter' : /kit/.test(k) ? 'act-build' : k === 'glasses' ? 'act-explore' : 'act-rest')), x: DGEAR[k].x })]))),
       G_('Wreckage cards', all(DWRECK, c => dk(c, 'Wreckage card', pic('media/back-lifeboat.webp')))), G_('Islanders', ['n_priest', 'n_spear'].map(helpC)),
-      G_('The guide', [helper('guide', 'The guide, two sides', `Takes the place of Friday. ${FRIDAY.die - 1} life, 2 pawns with one or two castaways, else 1. When he would die he comes back hurt: a breakdown comes, and for two days he can do less.`, facePic('d_guide'))]),
+      G_('The guide', [helper('guide', 'The guide, two sides', `Takes the place of Friday. ${FRIDAY.die - 1} life, 2 pawns with one or two castaways, else 1. With one castaway, when he would die he comes back hurt: a breakdown comes, and for two days he can do less. With two or more, he is dead for good.`, facePic('d_guide'))]),
       G_('New ideas', invs(I => I.kind === 'dark').map(k => inv(k))), G_('Lair cards', LAIRC.map(k => ['la:' + k, () => ({ n: 'Sign of the lair: ' + k, ty: 'Lair card', pic: rx('eye'), x: 'Three of the five signs lie hidden. The land in the city that has all three is the lair.' })])),
       G_('Prisoner cards', Object.keys(RUN12).map(k => ['pr:' + k, () => ({ n: RUN12[k].n, ty: RUN12[k].str ? 'Prisoner card' : 'Prisoner card, a trace', pic: RUN12[k].str ? die('paw') : pic(icon('act-explore')), x: (RUN12[k].str ? `Strength ${RUN12[k].str}.${RUN12[k].wl ? ` Weapon -${RUN12[k].wl}.` : ''} ` : '') + (RUN12[k].x || '') })])),
       G_('New lands, side with the temple', TEMPLE.concat(GATE).map(land)), G_('The other side of these lands: the city', CITY.map(land), { extra: 1 }),
@@ -10373,7 +10405,7 @@ const BXP = (() => {
   const B = [
     box('base', 'The base game', 'The island, its cards, animals, tools, castaways and six scenarios.', null, 371, { p: 'Missing, 1 piece: scenario sheet 7, which belongs to a film licence, so it is not built.' }),
     box('x1', 'The Survey Ship', 'Mornings, mystery marks, a ship’s crew and five linked islands.', xOf('ship'), 130, { off: xOf('crew'), p: 'Everything of this box is in the game. The switch turns on the pieces for every island; choose the crew under Change on the title screen, and the five islands in the list of islands.' }),
-    box('x2', 'The Whispering Dark', 'A horror mode: mind, cultists, helpers, two more islands and five linked ones.', xOf('dark'), 354, { p: 'Off until you switch it on; it replaces the other extras. Missing, 7 pieces: 1 madness card (exploring, of the Novelist), 1 morning card of the horror mode and 1 prisoner card, because our source does not show them; and 4 painted signs, because no card we have says what they do.' }),
+    box('x2', 'The Whispering Dark', 'A horror mode: mind, cultists, helpers, two more islands and five linked ones. Switching it on switches the other boxes off.', xOf('dark'), 354, { p: 'Off until you switch it on; it replaces the other extras. Missing, 7 pieces: 1 madness card (exploring, of the Novelist), 1 morning card of the horror mode and 1 prisoner card, because our source does not show them; and 4 painted signs, because no card we have says what they do.' }),
     box('x3', 'The Driftwood Box', 'More cards, two castaways, glass, a crew and five scenarios.', xOf(''), 139, { off: ['crew', 'hdog'], p: 'Missing, 9 pieces: the blank cards, 3 morning cards and 6 surprise cards with nothing printed on them. The box leaves them to your pen. Choose one crew member or the dog under Change on the title screen; its scenarios are in the list of islands.' }),
     box('x4', 'The Thick Logbook', 'Easier and harder sheets of our islands, and new stories.', null, 52, { what: 'stories', inL: 'in the list', inT: 'in the list of stories on the title', p: LOGGAP })];
   let moved = {};   // what one tap has switched: the Whispering Dark goes alone, so it wins only when it was the one tapped
@@ -10381,6 +10413,17 @@ const BXP = (() => {
   const save = () => { const m = Object.keys(moved), D = moved.dark; moved = {}; if (m.length === 1 && m[0] === 'dark') { UI.setup.x = D ? {} : { dark: 1 }; setX('dark'); return; } if (UI.setup.x.dark) { delete UI.setup.x.dark; if (SCENARIOS[UI.setup.scen].dark) UI.setup.scen = 'marooned'; } UI.setup.chars = UI.setup.chars.filter(c => playable(UI.setup).includes(c)); if (!UI.setup.chars.length) UI.setup.chars = ['carpenter', 'cook']; setMode(UI.setup); try { localStorage.setItem('swi_x2', JSON.stringify(UI.setup.x)); } catch (e) { } };
   const api = GXBOX({ boxes: B, card: id => R[id](), get: k => !!(UI.setup.x || {})[k], put, save, title: () => UI.modal === 'start', render: () => renderModal(), play: () => { const b = $('#modal [data-a="start"]'); if (b) b.click(); } });
   return api;
+})();
+
+</script>
+<script>
+/* ?look=3d: the island as a real little island in a moving sea (trial, off by default). This little piece is all that every player loads:
+   it fetches models/isle3d.js (three + land3d.js + isle3d.js, joined by build.py) only when the address asks for it.
+   No WebGL, or the file does not come: today's table stays as it is. */
+(function () { 'use strict';
+  if (new URLSearchParams(location.search).get('look') !== '3d') return;
+  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
+  var s = document.createElement('script'); s.src = 'models/isle3d.js?v=92efb36b'; s.async = true; document.head.appendChild(s);
 })();
 
 </script>
@@ -10451,7 +10494,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'c45b6a40853d62bdb37a03289c58641f', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'de06af76416dda0b3c46bc9a73edffa8', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

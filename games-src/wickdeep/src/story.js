@@ -6,7 +6,7 @@
   var D = g.WDD, S = {};
   // ---------- cast (art = painted portrait key in WD_DK) ----------
   S.CAST = {
-    wren: { n: 'Sister Wren', art: 'amazon', role: 'Makes the candles of Wickdeep. Short, practical, jokes when frightened.' },
+    wren: { n: 'Sister Wren', art: 'lantern', role: 'Makes the candles of Wickdeep. Short, practical, jokes when frightened.' },
     hobb: { n: 'Old Hobb', art: 'stubby', role: 'Salt smuggler. Wants out of the Abbey\'s debt before he dies.' },
     corvane: { n: 'Abbot Corvane', art: 'tentacles', role: 'Has rung the bell for a hundred years. Would like to stop.' },
     ansel: { n: 'Brother Ansel', art: 'wizard', role: 'A drowned monk who remembers his own name.' },

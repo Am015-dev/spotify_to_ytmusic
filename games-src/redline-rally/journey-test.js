@@ -31,7 +31,7 @@ async function journey(b, W, H) {
   p.on('pageerror', e => ok(false, 'page error ' + e.message));
   p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) ok(false, 'console error ' + m.text()); });
   const J = (f, a) => p.evaluate(f, a), tap = s => (touch ? p.tap(s) : p.click(s)), txt = s => p.textContent(s);
-  const url = 'http://127.0.0.1:' + srv.address().port + '/';
+  const url = 'http://127.0.0.1:' + srv.address().port + '/?look=flat';
   const title = async () => { await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('#storyB'); await tap('#storyB'); await p.waitForSelector('.gxj-call'); };
   const save = async (obj, extra) => { await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.evaluate(([k, v, e]) => { localStorage.setItem(k, JSON.stringify(v)); if (e) localStorage.setItem('rr_bench', JSON.stringify(e)); }, [KEY, obj, extra || null]); await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForSelector('#storyB'); await tap('#storyB'); await p.waitForSelector('.gxj-call'); };
   const waitRace = id => p.waitForFunction(id => typeof GXC !== 'undefined' && GXC.active() && typeof G !== 'undefined' && G && G.cmp && G.cmp.id === id && !G.over, id, { timeout: 25000 });
@@ -159,7 +159,7 @@ async function story(b, W, H) {
   p.on('pageerror', e => ok(false, 'page error ' + e.message));
   p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) ok(false, 'console error ' + m.text()); });
   const J = (f, a) => p.evaluate(f, a), tap = s => (touch ? p.tap(s) : p.click(s));
-  await p.goto('http://127.0.0.1:' + srv.address().port + '/', { waitUntil: 'domcontentloaded' });
+  await p.goto('http://127.0.0.1:' + srv.address().port + '/?look=flat', { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof GXStory !== 'undefined' && typeof JSTORY !== 'undefined');
   const stops = await J(() => Object.keys(JSTORY.stops));
   const runs = [];

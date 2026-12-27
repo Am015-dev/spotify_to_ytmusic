@@ -96,6 +96,10 @@ function renderTable() {
   UI.land = null; markCur();
   if (!tbl.__ap) { tbl.__ap = 1; try { KIT.applyTable($('#bd'), 'day'); } catch (e) { } }
 }
+function fitRecent(r) {
+  const b = r.closest('.gx-dock-body'); while (b && r.children.length && b.scrollHeight > b.clientHeight + 1) r.lastChild.remove();
+  if (r.children.length === 1) r.replaceChildren();
+}
 const shelfOn = n => !!n || !isPh() && !(fgOn() && FG.stage < 4);   // no custard spot before the first game reaches custard
 const spreadOf = g => g.dishes && g.dishes.length ? g.dishes : !isPh() && g.n > 1 && !g.on ? new Array(Math.min(g.n, 5)).fill(g.type) : null;
 const layersOf = g => { const d = spreadOf(g); return d ? d.length : Math.min(g.n, 3); };
@@ -312,6 +316,7 @@ function renderRecent() {
   if (r.dataset.sg === sg) return; r.dataset.sg = sg; r.replaceChildren();
   if (isPh() || !L.length) return;
   r.appendChild(h('div.rh', 'Last moves')); for (const e of L) r.appendChild(h('div.ri', e.t));
+  requestAnimationFrame(() => fitRecent(r));
 }
 // PC dock: the player aid that lies next to the board in a box game (phones: the Rules button)
 const AID = () => [['squid', NIG.egg > 1 ? 'Sun ' + NIG.egg + ', Sunset 2, Moon 3' : '1, 2 or 3 each', 'Nigiri', 1], ['tempura', 'two make 5', '', 1], ['sashimi', 'three make 10', '', 2], ['dumpling', '1, 3, 6, 10, 15', '', 2], ['roll2', 'most ' + D.makiFirst + ', second ' + D.makiSecond, '', 3], ['wasabi', 'next nigiri ×3', '', 3], ['chop', 'later: take two', '', 4], ['pudding', 'end: most +' + D.puddingMost + ', fewest −' + D.puddingFewest, '', 4]];   // last = the first-game stage that brings it

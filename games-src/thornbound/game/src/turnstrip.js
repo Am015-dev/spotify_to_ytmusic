@@ -90,7 +90,7 @@ const one=t=>{t=String(t||'').trim();const m=t.match(/^.+?[.!?](?=\s|$)/);t=m?m[
   if(t.length>66)t=t.replace(/\s*\([^()]*(\([^()]*\)[^()]*)*\)\.?$/,'.');   // a long line drops its closing bracket note (the Log keeps it)
   if(t.length>84){const i=t.lastIndexOf(': ');if(i>30)t=t.slice(0,i)+'.'}return t.replace(/ Flanks from .+ to /,' Flanks to ').replace(/place the Clash Markers: /,'set the Clash order: ').replace(/, then /g,', ').replace(/\bThe (North Reach|Crossroads|South Weald)\b/g,'$1')};window.tbOne=one;
 // a strip line is at most 8 words (owner rule): faction names go short, then the line is cut at its last clause or preposition (never an ellipsis); the Log keeps the full sentence
-const eight=(t,N)=>{N=N||8;t=String(t||'').trim();const wc=x=>x.replace(/[^a-zA-Z0-9'\u2019]+/g,' ').trim().split(' ').filter(Boolean).length;
+const eight=(t,N)=>{N=N||8;t=String(t||'').trim().replace(/ face-up next to /,' to ').replace(/ \(tokens?: \d+\)/,'');const wc=x=>x.replace(/[^a-zA-Z0-9'\u2019]+/g,' ').trim().split(' ').filter(Boolean).length;
   try{G.pl.forEach((p,s)=>{const f=DD.FNAME&&DD.FNAME[p.fac];if(f&&t.indexOf(f)>=0)t=t.split(f).join(sideName(s))})}catch(e){}
   if(wc(t)<=N)return t;t=t.replace(/ from the Great Road/,'').replace(/ the Tactic /,' Tactic ').replace(/\s*\([^()]*\)/g,'');if(wc(t)<=N)return t;
   const w=t.split(/\s+/);let k=w.length-1;while(k>3&&wc(w.slice(0,k).join(' '))>N)k--;
@@ -98,13 +98,13 @@ const eight=(t,N)=>{N=N||8;t=String(t||'').trim();const wc=x=>x.replace(/[^a-zA-
   while(k>3&&/^(this|the|a|an|your|their|its|to|of|in|on|at|with|from|and|or)$/i.test(w[k-1]))k--;
   return w.slice(0,k).join(' ').replace(/[,;:]$/,'')+'.'};window.tbEight=eight;
 // the chip already names the seat: the line starts with what happened
-const noName=(t,s)=>{if(s==null||s<0)return t;const f=DD.FNAME&&DD.FNAME[G.pl[s].fac];const n=[s===vs()?'You':sideName(s),f,shortName(s),G.pl[s].name].find(x=>x&&t.indexOf(x+' ')===0);if(!n)return t;t=t.slice(n.length+1);return /^[+\u2212]/.test(t)?t.replace(/^([+\u2212]\d+):/,'$1 Influence:'):t.charAt(0).toUpperCase()+t.slice(1)};   // a step is told in its first sentence (the log has the rest)
+const noName=(t,s)=>{if(s==null||s<0)return t;const f=DD.FNAME&&DD.FNAME[G.pl[s].fac];const n=[s===vs()?'You':sideName(s),f,shortName(s),G.pl[s].name].find(x=>x&&t.indexOf(x+' ')===0);if(!n||t.indexOf(n+' and ')===0)return t;t=t.slice(n.length+1);return /^[+\u2212]/.test(t)?t.replace(/^([+\u2212]\d+):/,'$1 Influence:'):t.charAt(0).toUpperCase()+t.slice(1)};   // a step is told in its first sentence (the log has the rest)
 const bidsLine=e=>{const me=vs(),b=e.bids.slice().sort((x,y)=>y.str-x.str||e.order.indexOf(x.seat)-e.order.indexOf(y.seat)),n=x=>x.seat===me?'you':sideName(x.seat),cap=t=>t.charAt(0).toUpperCase()+t.slice(1);if(!b.length)return 'Nobody bid.';
   const bn=bidNote();if(bn)return bn.why+': your '+bn.pr+' is '+bn.v+'. '+cap(n(b[0]))+' first.';
   return cap(n(b[0]))+(b[0].seat===me?' pick':' picks')+' first with '+b[0].str+'.'};
 function cardMsg(c){try{if(c.kind==='news'&&c.items&&c.items.length){if(c.items.every(infK)){const il=infLine(c.items);if(il)return {t:eight(noName(il,c.items[0].s)),s:c.items[0].s}}
-    const s0=c.items[0].s;const it=c.items.slice(0,1).map(x=>eight(noName(infK(x)?(infLine([x])||one(plain(x.text))):one(plain(x.text)),x.s))).join(' ');return {t:it,s:c.items[0].s}}
-  if(c.kind==='event'){const e=c.ev;if(e.t==='bids')return {t:c.done?bidsLine(e):'Bids flip. The highest bid picks first.',s:null};if(e.t==='clash')return {t:UI._clashLine||('Fight for '+REG[e.r].replace(/^The /,'')+'. Highest total wins.'),s:null};if(e.t==='summary')return {t:e.last?'The last round is over.':'Round '+e.round+' is over.',s:null}}}catch(x){}
+    const s0=c.items[0].s;const it=c.items.slice(0,1).map(x=>capWhole(x)||eight(noName(infK(x)?(infLine([x])||one(plain(x.text))):one(plain(x.text)),x.s))).join(' ');return {t:it,s:c.items[0].s}}
+  if(c.kind==='event'){const e=c.ev;if(e.t==='bids')return {t:c.done?bidsLine(e):'Bids flip. The highest bid picks first.',s:null};if(e.t==='clash')return {t:UI._clashLine||('Fight for '+REG[e.r].replace(/^The /,'')+'. Highest total wins.'),s:null};if(e.t==='summary')return {t:e.last?'The last round is over.':'Round '+e.round+' is over.'+(vs()>=0&&G.pl[vs()].supp.l?' Sent Supporters are lost.':''),s:null}}}catch(x){}
   return {t:'Tap anywhere to go on.',s:null}}
 // one line per game word, shown when the word is tapped (the first time it appears in a game)
 const JARGON={clash:['Clash','The fight in one region. Highest total Strength wins.'],herald:['Herald','Your envoy. Win its region to score its location, plus 1.'],

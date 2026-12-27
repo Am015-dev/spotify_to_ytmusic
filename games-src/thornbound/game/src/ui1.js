@@ -91,7 +91,7 @@ function cardLine(id){return cardLineI(cinfo(id))}
 const SAY_N={'Salt Chancellor':"Steal with it: the occupier counts 0.",'Reed Herald':"Steal with it: the occupier counts 0.",'Guild Firebrand':"Steal with it: the occupier counts 0.",'Synod Inquisitor':"Steal with it: the occupier counts 0.",'Shifting Bench':'In Autumn, it moves to another Council.','Salt Exchange':'Your cards without Votes count 1 Vote.','Ferry Network':'Your Traders can change region by day.','Stilt Village':'Your lost cards go to Discard instead.','Blast Charge':'At night, it removes rival Heirs and Captains.','Secret Foundry':'You can hold one more Kingdom Card.','Guild Ledger':'Each road card you take adds 1 Vote.','Keeper of Seals':'In Autumn, it seals a Council for 1 Vote.','Relic Theft':'By day, it burns a lost card for its powers.','Vow of Smallness':'Here the lowest total above 0 wins.','Hidden Cloister':'Spend a seal to give a card Ambush.'};
 const SAY_C={ambush:'By day, it adds a hidden card to this fight.',retreat:'By day, it takes your cards here back to hand.',ambret:'By day, add a hidden card or take yours back.',flank:'By day, it moves to a region still to fight.',deploy:'In Autumn, place it face-up beside a region.',deadly:'At night, it removes every rival card here.'};
 function cardSay(id){const i=cinfo(id);if(Object.prototype.hasOwnProperty.call(SAY_N,i.name))return SAY_N[i.name];
-  const c=(i.commands||[])[0];const P=(i.cmp||{})[c]||{};
+  const c=taught('cmd')?(i.commands||[])[0]:undefined;const P=(i.cmp||{})[c]||{};
   if(c==='rally'){if(P.self)return 'In Autumn, it comes back to your hand.';const N=P.x||1;return N===1?'In Autumn, take back one of your cards.':'In Autumn, take back up to '+N+' of your cards.'}
   if(c&&Object.prototype.hasOwnProperty.call(SAY_C,c))return SAY_C[c];
   if((i.traits||[]).includes('inv'))return 'Nothing can remove it. It fights with its Strength.';
@@ -125,7 +125,7 @@ function hookEngine(){const I=TB.internal;if(!I||!I.AG||I.__hooked)return;I.__ho
     EV.cur.cardsF={};for(const s in EV.cur.cards)EV.cur.cardsF[s]=EV.cur.cards[s].slice();
     const ci=G.clash.cards;for(const s in ci)EV.cur.cardsF[s]=ci[s].slice();
     EV.cur.str={};for(const s in EV.cur.cardsF)EV.cur.str[s]=EV.cur.cardsF[s].map(id=>cinfo(id).strength);
-    EV.cur.brk=c.brk?JSON.parse(JSON.stringify(c.brk)):null;EV.cur.elims=logSince(EV.cur.log0).filter(e=>e.m&&(e.m.k==='elim'||e.m.k==='inv')).map(e=>({t:e.t,k:e.m.k,ids:e.m.ids.slice(),by:(e.m.by||[]).slice()}));
+    EV.cur.brk=c.brk?JSON.parse(JSON.stringify(c.brk)):null;EV.cur.elims=logSince(EV.cur.log0).filter(e=>e.m&&(e.m.k==='elim'||e.m.k==='inv')).map(e=>({t:e.t,k:e.m.k,ids:e.m.ids.slice(),by:(e.m.by||[]).slice(),why:e.m.why}));
     EV.cur.dead={};for(const e of EV.cur.elims)if(e.k==='elim')for(const id of e.ids){const o=(id/100)|0;(EV.cur.dead[o]=EV.cur.dead[o]||[]).push(id)}
     flush()});  // the result card comes right after the tally, before the winner is asked to claim a location
   wrap('regionDone',()=>{flush()});

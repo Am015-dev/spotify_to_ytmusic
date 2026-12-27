@@ -352,3 +352,22 @@ html body.gwp #t2tray .t2d.gvd { box-shadow: 0 0 0 3px #7a4fb0, 0 3px 0 #4a2a78 
 /* the line keeps its place when no dice lie to its left */
 @media (orientation: landscape) and (min-height: 561px) { html body.gwp.dkfull #phSheet { grid-template-columns: minmax(200px, auto) minmax(0, 1fr) auto; } }
 @media (orientation: landscape) and (min-width: 1701px) { html body.gwp.dkfull #phSheet { grid-template-columns: minmax(276px, auto) minmax(0, 1fr) auto; } }
+/* ---- newcomer's faults (proof/newcomer): nothing cut off, nothing hidden */
+html body.gwp #t2tray .t2dice:has(.t2faces) .t2d[data-i]:not(.lampd) { display: none !important; }
+@media (orientation: portrait) {
+  body.dkfull:has(#t2tray .t2faces) #dkObj { display: none; }   /* the lamp is lifted: the die it turns on the first line, the faces whole on the next */
+  html body.gwp.dkfull #t2tray .t2dice:has(.t2faces) :is(.t2lamp, .t2d.lampd) { width: 40px !important; height: 40px !important; flex: 0 0 40px !important; margin: 0 !important; transform: none; } html body.gwp.dkfull #t2tray .t2dice:has(.t2faces) :is(.t2lamp, .t2d.lampd)::after { left: calc(100% + 6px); top: 50%; transform: translateY(-50%); font-size: 15px; content: attr(data-w); } html body.gwp.dkfull #t2tray .t2dice:has(.t2faces) .t2lamp { margin-right: 46px !important; } html body.gwp.dkfull #t2tray .t2dice:has(.t2faces) .t2lamp::after { content: 'Lamp'; }
+  html body.gwp.dkfull #t2tray .t2dice:has(.t2faces) .t2dd { display: contents; } html body.gwp.dkfull #t2tray .t2faces { flex: 1 1 100%; flex-wrap: wrap; gap: 6px; padding: 3px; background: none; } html body.gwp.dkfull #t2tray .t2faces .t2d { width: 45px !important; height: 45px !important; margin: 0 !important; } .t2faces .lf { min-width: 45px; } html body.gwp.dkfull #t2tray .t2faces .lf em { font-size: 13px; }
+  html body.gwp.dkfull #phSheet:has(.t2faces) .t2dice { gap: 6px 10px; } body.dkfull #phSheet:not([data-n="0"]):has(.t2faces) #twActs { grid-template-columns: repeat(3, 1fr); } body.dkfull #phSheet:has(.t2faces) #twActs .twr { padding: 2px 6px; } body.dkfull #phSheet:has(.t2faces) #twActs .twt b { font-size: 14px; line-height: 1.05; } body.dkfull #phSheet:has(.t2faces) #twActs .twt em { display: none; }
+  body.dkfull #phSheet:not([data-n="0"]):has(.t2faces) #dkAim { display: none !important; }
+  body.dkfull #phSheet.longy :is(#t2tray, #dkObj) { display: none !important; } body.dkfull #phSheet.longy #twActs { margin-top: auto; } body.dkfull:not(.dirshot) #phSheet[data-mode=pick] #dkAim { flex: 0 1 auto; min-height: 0; overflow-y: auto; font-size: 15px; line-height: 1.18; }   /* a long text takes the place of the dice and the boxes, the two answers stay whole */
+  #t2rim .tn i { display: inline; font-size: 13px; } html body.gwp #t2rim .t2tr .tn { white-space: nowrap; }
+  html body.gwp #t2tray .t2dice:has(.t2d[data-i]:nth-child(7)) .t2d[data-i]::after { font-size: 12px !important; }
+  #dkTroop .trf:has(b) b { font-size: 12px; letter-spacing: -.2px; }
+  html body.gwp #dkPlan:has(q) { pointer-events: none; }   /* his words may lie over the relic: a touch goes through them; his plan opens on his name */
+}
+@media (orientation: landscape) {
+  html body.dkfull #phSheet #twActs:has(.twr:nth-child(3)) { flex-wrap: nowrap; gap: 6px; } html body.dkfull #phSheet #twActs:has(.twr:nth-child(3)) .twr { flex: 0 1 auto; min-width: 0; padding-left: 9px; padding-right: 9px; }   /* three answers stay one row: a second row lay on the hint */
+  html body.dkfull #phSheet:has(.t2faces) #twActs .twt em { display: none; } html body.dkfull #phSheet:has(.t2faces) #twActs .twr { min-height: 44px; white-space: nowrap; }
+  html body.dkfull.trow #phSheet > #dkTroop:has(.trf b) { max-width: 100%; } #dkTroop .trf:has(b) { flex: 0 1 66px !important; } #dkTroop .trf:has(b) b { font-size: 13px; }   /* names of heroes stand apart */
+}

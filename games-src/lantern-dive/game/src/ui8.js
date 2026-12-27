@@ -161,9 +161,18 @@ function storyCheck() {
 // ---------- the boss bar on the table ----------
 // a dive without job cards: its one rule hangs over the table for the whole dive
 const ruleShort = m => m.gap ? 'Nobody may win two more ' + m.gap.v + 's than another diver.' : m.m12 ? 'Never lead a trick with Coral or a Lantern.' : m.m23 ? 'The winner of trick 1 must always have the most tricks.' : m.m27 ? 'The Sunstar 5 must be the very last card played.' : m.rule;
+// unknown waters: which colour card was drawn and what it does to signals
+const drawnLine = () => 'Drawn ' + cname(G.unk) + ': ' + ({ normal: 'normal signals', murky: 'murky water', narc: 'deep narcosis' }[G.comm]) + '.';
 const oneRule = () => LD.noJobs(G.mission) || !!(G.mission.plus && G.phase !== 'assign');   // the rule hangs over the table while it can be broken
+// unknown waters: the drawn card stays in the free part of the top bar (a plate over the table would hide the divers)
+function drawnChip() {
+  let c = $('#drawnchip'); if (G.unk < 0 || G.phase === 'over') { if (c) c.remove(); return; }
+  if (!c) { c = h('div#drawnchip', { role: 'note' }); (document.querySelector('.gx-bar') || document.body).append(c); }
+  c.textContent = drawnLine();
+}
 function rulePlate() {
   const fe = $('#table'); if (!fe) return; let rp = $('#ruleplate'); const on = oneRule() && G.phase !== 'over';
+  drawnChip();
   if (!on) { if (rp) rp.remove(); fe.classList.remove('ruleon'); return; }
   if (!rp) { rp = h('div#ruleplate', { role: 'note' }); fe.prepend(rp); } fe.classList.add('ruleon');
   rp.innerHTML = ''; rp.append(h('b', LD.noJobs(G.mission) ? 'No jobs, one rule: ' : 'The rule: '), ruleShort(G.mission));
