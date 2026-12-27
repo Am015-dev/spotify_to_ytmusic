@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "sunglaze",
+  "title": "Other tile looks",
+  "items": [
+   "Our own tools, secret orders and surprise rules are out",
+   "All boards and tiles were compared: every number is as printed",
+   "The market sells looks only; coins spent on tools are back",
+   "Blue and red tiles can wear a second pattern",
+   "It is only a look: switch it on under Boxes and cards"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "stitchwise",
   "title": "All in fabric",
   "items": [
@@ -433,19 +446,6 @@
    "Eight waymark cards of our own are out",
    "In pairs for peak and river, Wide land for the meadow",
    "One fox card corrected to the printed points"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "sunglaze",
-  "title": "Other tile looks",
-  "items": [
-   "Our own tools, secret orders and surprise rules are out",
-   "All boards and tiles were compared: every number is as printed",
-   "The market sells looks only; coins spent on tools are back",
-   "Blue and red tiles can wear a second pattern",
-   "It is only a look: switch it on under Boxes and cards"
   ],
   "check": ""
  },
