@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-27",
+  "game": "nebula-aces",
+  "title": "18 new missions",
+  "items": [
+   "The damage decks of the huge ships hold the printed cards, with the printed number of copies",
+   "About ten upgrade cards now take the slots and do what the printed cards say",
+   "The trader cruiser is out until its damage cards are found",
+   "The trader cruiser flies, with 19 cards and its own damage deck",
+   "Titles of big ships change how much energy they hold",
+   "The opening card is readable, also with many ships",
+   "Eighteen printed missions with their own way to win, sorted by box",
+   "52 cards now do what the printed card does",
+   "A question during an attack shows its whole sentence"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "emberclimb",
   "title": "Compared card by card",
   "items": [
@@ -308,20 +325,6 @@
    "Seven more maps, each with its own marker rule",
    "One switch, then choose your map",
    "Fixed: a crash with ghosts and carts, and the score hidden on the phone"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "nebula-aces",
-  "title": "Trader cruiser",
-  "items": [
-   "The damage decks of the huge ships hold the printed cards, with the printed number of copies",
-   "About ten upgrade cards now take the slots and do what the printed cards say",
-   "The trader cruiser is out until its damage cards are found",
-   "The trader cruiser flies, with 19 cards and its own damage deck",
-   "Titles of big ships change how much energy they hold",
-   "The opening card is readable, also with many ships"
   ],
   "check": ""
  },
