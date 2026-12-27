@@ -67,7 +67,7 @@ T2.addR = function (tg, rid, m, kind) { if (!rid || !REG[rid]) return; (tg.r[rid
 T2.all = function () { return !!(window.TN && TN.on()); };   // the full game: everything a die can do is lit at once (turn.js)
 T2.targets = function () {
   var tg = { r: {}, deck: {}, card: {}, nat: {}, watch: {}, btok: [], n: 0 }, me = T2.me();
-  if (!G || G.win) return tg;
+  if (!G || G.win && !SIMPLE.pending) return tg;
   var P = SIMPLE.pending;
   if (P === 'roll') { tg.cup = { roll: 1 }; return tg; }
   if (P === 'round') { tg.bdice = { cont: 1 }; return tg; }
@@ -334,10 +334,10 @@ T2.goalNum = function () {   // the chapter goal as a have/need count with its i
       case 'war': var ns = g.nats || [g.nat]; o.ico = 'bell'; o.w = 'At war'; o.need = ns.length; o.have = ns.filter(function (n) { return G.pol[n].s === 0; }).length; break;
       case 'walk': o.ico = 'boot'; o.w = 'Relic steps'; o.need = g.n; o.have = Math.min(g.n, window.CAMPX ? CAMPX.walked(G) : (G.scn.walk || 0) + (G.F.moved || 0)); break;
       case 'road': o.ico = 'fire'; o.w = 'Road steps'; o.need = g.n || ROAD_STEPS; o.have = Math.max(0, G.F.road); break;
-      case 'taint': o.ico = 'skull'; o.w = g.own ? 'Your hunts' : 'Corruption'; o.need = g.n; o.have = CAMPX.tv(G, g); break;
+      case 'taint': o.ico = 'skull'; o.w = g.own ? 'Your Watch finds' : 'Corruption'; o.need = g.n; o.have = CAMPX.tv(G, g); break;
       case 'safe': o.ico = 'shield'; o.w = 'Survive turns'; o.need = G.scn.lim || 0; o.have = Math.min(G.turn, o.need); break;
       case 'vp': o.ico = 'laurel'; o.w = 'Points'; o.need = g.n; o.have = vpOf(G, me); break;
-      case 'kill': o.ico = 'skull'; o.w = g.own ? 'Your hunts struck' : 'Struck down'; o.need = g.n; o.have = CAMPX.kv(G, g); break;
+      case 'kill': o.ico = 'skull'; o.w = g.own ? 'Your Watch struck' : 'Struck down'; o.need = g.n; o.have = CAMPX.kv(G, g); break;
       case 'catch': o.ico = 'skull'; o.w = 'Caught'; o.need = g.n; o.have = (G.scn && G.scn.cg) || 0; break;   // hunting chapters (challenge pass 2)
       case 'clear': o.ico = 'swords'; o.w = 'Army driven out'; o.need = 1; o.have = armyAt(G, g.rid, other(me)) ? 0 : 1; break;
     }
@@ -384,7 +384,7 @@ T2.statusZoom = function () {   // the ONE status window (Table view icon): ever
   var zr = document.getElementById('t2zrules'); if (zr) zr.onclick = function (e) { e.stopPropagation(); T2.zoomClose(); if (window.BOOK) BOOK.open(T2.PAGE[st[0]] || 'turn'); else T2.guideZoom(); };
 };
 // ---------------------------------------------------------------- the turn mat (#t2mat): the turn's 5 steps, a gold disc on the current one, the seat, the one line
-T2.STEPS = [['recover', 'raven', 'Cards', 'Dice back, draw cards'], ['embassy', 'lantern', 'Relic', 'Where the relic is'], ['hunt', 'eye', 'Hunt', 'Dice into the hunt box'], ['roll', 'die', 'Roll', 'Roll the dice'], ['act', 'hand', 'Actions', 'Use dice in turn'], ['victory', 'laurel', 'Victory', 'Check victory']];
+T2.STEPS = [['recover', 'raven', 'Cards', 'Dice back, draw cards'], ['embassy', 'lantern', 'Relic', 'Where the relic is'], ['hunt', 'eye', 'Watch', 'Dice into the Watch box'], ['roll', 'die', 'Roll', 'Roll the dice'], ['act', 'hand', 'Actions', 'Use dice in turn'], ['victory', 'laurel', 'Victory', 'Check victory']];
 T2.STEXT = { recover: 'your dice come back to the tray and each side draws a card.', embassy: 'the Empire walks the relic on its road, or rests it in a city.', hunt: 'the Night Court puts dice in the Watch box to find the relic.',
   roll: 'both sides roll all their remaining action dice.', act: 'take turns, one die each: walk the relic, march, raise troops, play cards.', victory: 'the victory markers move: did anyone reach the goal? Then a new turn.' };
 T2.RULE = { recover: 'Recover: dice back to the tray, draw cards', embassy: 'Embassy: walk the relic on, or rest it', hunt: 'Watch: dice in the Watch box find the relic',
@@ -439,7 +439,7 @@ T2.caption = function () {   // the one sentence: 4-10 words, names the current 
 };
 T2.line = function () {
   var tg = T2.tg || { r: {}, deck: {}, card: {}, nat: {}, watch: {}, btok: [] }, me = T2.me(), rv = T2.rival(), P = SIMPLE.pending;
-  if (G.win) return G.win.side === me ? 'You won this chapter: well played!' : rv + ' won this time: try again';
+  if (G.win && !P) return G.win.side === me ? 'You won this ' + (G.scn ? 'chapter' : 'war') + ': well played!' : rv + ' won this ' + (G.scn ? 'chapter' : 'war') + ': try again';
   if (P === 'roll') return 'Roll your dice: tap the tray';
   if (P === 'round') { var R0 = SIMPLE.roundNow && SIMPLE.roundNow(), L0 = R0 && R0.B; if (L0 && L0.takenA != null) { var ia = R0.as === me, ml = ia ? L0.takenA : L0.takenD, tl = ia ? L0.takenD : L0.takenA;   /* review 11: a battle always says how it went */
       return (tl > ml ? 'You won the round: ' : tl < ml ? 'You lost the round: ' : 'Even round: ') + 'they lost ' + (tl ? T2.num(tl) : 'none') + ', you ' + (ml ? T2.num(ml) : 'none'); } return 'Battle over: tap the battle dice'; }
@@ -471,7 +471,7 @@ T2.line = function () {
     return tg.die ? 'Tap a glowing place, or tap Done' : 'Tap a glowing place to finish the move';
   }
   if (G.phase === 'company') return tg.road ? 'Tap the road track to enter the Furnace Road' : Object.keys(tg.r).length ? 'Tap the relic to walk, or a city to rest' : 'Tap the relic to start this turn';
-  if (G.phase === 'hunt') return 'Tap a die to send it on the hunt';
+  if (G.phase === 'hunt') return 'Tap dice for the Watch';
   if (T2.lamp) return true ? 'Tap the face a die turns to' : '';
   var hg = G.scn && G.scn.goal && G.scn.goal.k === 'hold' ? G.scn.goal.rids || [] : [];
   if (T2.from && hg.indexOf(T2.from) >= 0 && REG[T2.from] && !REG[T2.from].set) return 'Careful: leaving this goal town can lose the chapter';   // review 11: warn before the hold is lost
@@ -600,7 +600,7 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
 T2.rivalHtml = function (big) {   // the rival's action dice (dark; spent ones tipped over) and the Watch box with the dice the Night Court put in it: read-only parts of the table
   var rs = T2.me() === 'D' ? 'G' : 'D', d = G.dice[rs] || [], u = G.used[rs] || [], left = d.filter(function (f, k) { return !u[k]; }).length, w = (G.hb && G.hb.g) || 0, h = '';
   if (d.length) h += '<span class="t2rv' + (big ? ' big' : '') + '" role="button" tabindex="0" onclick="event.stopPropagation();T2.seatZoom()" aria-label="' + T2.esc(T2.rival()) + ' dice: ' + left + ' of ' + d.length + ' left"><b class="t2rvl">' + T2.esc(T2.rival()) + '</b>' + d.map(function (f, k) { return T2.dieHtml(f, 'r' + (u[k] ? ' used' : ''), '', big ? 24 : 16); }).join('') + '</span>';
-  if (w) h += '<span class="t2wbx" role="button" tabindex="0" onclick="event.stopPropagation();if(window.BOOK)BOOK.open(\'watch\');else T2.seatZoom()" aria-label="Watch box: ' + w + ' dice hunt the relic">' + ico('eye', '#f6ead0', big ? 20 : 16) + '<b class="t2rvl">Watch</b>' + new Array(Math.min(w, 8) + 1).join('<i class="wd"></i>') + '</span>';
+  if (w) h += '<span class="t2wbx" role="button" tabindex="0" onclick="event.stopPropagation();if(window.BOOK)BOOK.open(\'watch\');else T2.seatZoom()" aria-label="Watch box: ' + w + ' dice look for the relic">' + ico('eye', '#f6ead0', big ? 20 : 16) + '<b class="t2rvl">Watch</b>' + new Array(Math.min(w, 8) + 1).join('<i class="wd"></i>') + '</span>';
   return h;
 };
 // ---------------------------------------------------------------- inspect cards for the tracks, the rival's seat, the turn guide (Rules icon)
