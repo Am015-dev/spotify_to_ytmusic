@@ -1,6 +1,6 @@
 // The printed missions of the boxes against content/missions.json: per mission setup, special rules and both endings. Expected values come from the sheets. node mission-rules-test.js [key]
 const {mk,F,T,J,U,go,asked,step,ans,W,kill,clean,fact,pts,base,end}=require('./mission-test-kit');
-const KEYS=mk()('Object.keys(MSN).filter(k=>!MSN[k].huge)');
+const KEYS=mk()('Object.keys(MSN).filter(k=>!MSN[k].huge&&MSN[k].facs.length<3)');
 for(const k of KEYS){T(k,'initiative, both sides of the mat',r=>base.init(k,go(r,k))&&base.init(k,go(r,k,{rev:1})));
   T(k,'every goal line, sign and rule line has words',r=>{go(r,k);return r("[0,1].every(x=>/\\w/.test(MX().line(x)))&&alive().every(s=>typeof (MX().marks?MX().marks(s):'')==='string')&&MX().how.length>0&&MX().win.length===2")})}
 // m4

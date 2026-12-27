@@ -18,6 +18,13 @@ T('VIEW of the Bramble is the same whatever is hidden',()=>{
     while(G.phase!=='over'){const st=TB.pending(G).seats[0];const m=TB.AI.choose(G,st,'normal');
       if(++n%5===0){const P=TB.poison(G,h,Math.random);const w=G.rng;P.rng=w;P.seed=G.seed;ok(JSON.stringify(TB.stripView(P,h).sim)===JSON.stringify(TB.stripView(G,h).sim),'view of the Bramble differs')}
       TB.apply(G,m)}}});
+T('PLAN the solo planner never uses a hidden card and wins some games',()=>{let w=0,asked=0;
+  for(let sd=1;sd<=8;sd++){const G=TB.newGame({players:[{faction:FAC[(sd-1)%4],name:'C'}],seed:sd}),h=1-G.sim.s;let n=0;
+    while(G.phase!=='over'){const s=TB.pending(G).seats[0],m=TB.AI.choose(G,s,'normal',{samples:4});
+      if(++n%6===0&&TB.moves(G,s).length>1){const P=TB.poison(G,h,Math.random);P.rng=G.rng;P.seed=G.seed;asked++;ok(TB.AI.choose(P,s,'normal',{samples:4}).k===m.k,'another answer when only hidden cards differ, seed '+sd+' '+G.q.kind)}
+      TB.apply(G,m)}
+    if(G.over.winner===h)w++}
+  console.log('PLAN won '+w+' of 8, asked twice '+asked+' times');ok(w>=2,'won only '+w)});
 T('LEVELS random moves never win, a strong player wins sometimes, the Practice Hedge is easier',()=>{
   const run=(N,lv,sim)=>{let w=0,lead=0;for(let sd=1;sd<=N;sd++){const G=TB.newGame({players:[{faction:FAC[sd%4],name:'C'}],seed:sd,sim:Object.assign({},sim)});let r=sd;
     while(G.phase!=='over'){const s=TB.pending(G).seats[0];let m;if(lv==='random'){const mv=TB.moves(G,s);r=(r*16807)%2147483647;m=mv[r%mv.length]}else m=TB.AI.choose(G,s,lv,{samples:2});TB.apply(G,m)}
