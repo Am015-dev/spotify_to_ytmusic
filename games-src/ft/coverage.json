@@ -475,7 +475,7 @@
      "test": "rules-ext-test.js P1, P2, X20"
     },
     {
-     "what": "Promo djinn B (ours Majlis): bonus per djinn you own, itself included (5)",
+     "what": "Promo djinn B (ours Majlis): bonus per other djinn you own (5)",
      "published": 1,
      "ours": 1,
      "state": "in",

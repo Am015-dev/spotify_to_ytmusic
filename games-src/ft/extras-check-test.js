@@ -40,7 +40,7 @@ function count(G, ex, np) {
 function points(G, p, ex) {   // added up again
   const D = k => p.dj.includes(k); let t = p.coins + p.vz * (D('wazira') ? 3 : 1) + p.el * (D('hikma') ? 4 : 2); G.pl.forEach(q => { if (q !== p && q.vz < p.vz) t += 10 });
   if (ex.artisans) { t += p.art * ((G.pl.some(q => q.art > p.art) ? 2 : 3) + (D('sana') ? 2 : 0)); p.items.forEach(k => { const v = { gem5: 5, gem7: 7, gem9: 9 }[k]; if (v) t += v + (D('jawhar') ? 3 : 0) }) }
-  p.dj.forEach(k => { t += k in DJP ? DJP[k] : X.DJ[k].vp }); if (D('majlis')) t += 5 * p.dj.length; t += 6 * p.thieves.length; let c = 0; const at = (r, q) => r >= 0 && q >= 0 && r < G.H && q < G.W ? G.board[r * G.W + q] : null;
+  p.dj.forEach(k => { t += k in DJP ? DJP[k] : X.DJ[k].vp }); if (D('majlis')) t += 5 * (p.dj.length - 1); t += 6 * p.thieves.length; let c = 0; const at = (r, q) => r >= 0 && q >= 0 && r < G.H && q < G.W ? G.board[r * G.W + q] : null;
   G.board.forEach(b => { if (b.camel !== p.i && b.tent !== p.i) return; let red = 0, lake = 0; for (let r = -1; r < 2; r++) for (let q = -1; q < 2; q++) { const z = at(Math.floor(b.i / G.W) + r, b.i % G.W + q); if (z && z.k === 'lake') lake = 1; if (z && ['oasis', 'small', 'large', 'exchange'].includes(z.k) || z && z.k === 'city' && !z.blue) red++ } if (b.k === 'city') c++; else t += b.v; t += (b.palm * (D('nakhla') ? 5 : 3) + b.pal * 5) * (lake ? 2 : 1); if (b.tent === p.i) t += red });
   t += [0, 5, 20, 45, 80, 125][c]; if (!D('zarifa')) { const h = cnt(p.res); for (;;) { const k = Object.keys(h).filter(x => h[x] > 0); if (!k.length) break; t += SETS[k.length]; k.forEach(x => h[x]--) } } else t += X.scoreOf(p).goods; return t }
 let games = 0, moves = 0;
