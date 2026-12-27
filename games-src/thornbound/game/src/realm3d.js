@@ -17,36 +17,45 @@ window.TB3ART = (function () { 'use strict';
   /* the herald of a house: its leader from the journey, in the house's colour */
   const person = f => { const w = WHO[f] || WHO.gilded, c = TBKit.FACTIONS[f]; return g(-60, -180, 1, TBFOLK.svg(w[0], '').split(w[1]).join(mix(c.main, c.light, .18)).split(w[2]).join(mix(c.main, c.dark, .45))); };
   const crown = p('M-30 0L-35 -30L-17 -14L0 -40L17 -14L35 -30L30 0Z', '#f0c860', 3) + p('M-31 0h62v8h-62z', '#d9a53a', 2.6) + e(0, -40, 5, 5, '#d8455a', 2) + e(-35, -30, 4, 4, '#d8455a', 2) + e(35, -30, 4, 4, '#d8455a', 2) + e(0, 4, 3, 3, '#d8455a', 0);
-  const flag = f => { const c = TBKit.FACTIONS[f]; return p('M-19 0H19V54L0 44L-19 54Z', c.main) + q('M8 1H18V52L8 47Z', c.dark, ' opacity=".45"') + l('M-19 6H19', c.accent, 3) + (f === 'choir' ? q('M5 10A14 14 0 1 0 12 34A12 12 0 0 1 5 10Z', c.glyph) + q('M11 17l2 5l5 2l-5 2l-2 5l-2 -5l-5 -2l5 -2z', c.glyph) : TBKit.emblemSVG(f, 32, c.glyph).replace('<svg ', '<svg x="-16" y="9" ')); };
   const back = (n, c, d, t) => { let s = '', r = 7 * n + 3; const R = () => (r = r * 16807 % 2147483647) / 2147483647; for (const j of [0, 1]) { const P = ['M-170 6']; for (let i = 0; i <= 6; i++) P.push(`L${-170 + i * 57 - 14} ${-(i % 2 ? t : t * .5) * (.65 + R() * .5) * (j ? .6 : 1)}`); s += p(P.join('') + 'L170 6Z', j ? d : c, 2.6); } return s; };
   /* name: [drawing, left, top, width, height, pixels per unit] */
   const LIST = { crown: [crown, -42, -48, 84, 60, 1.4], hillA: [back(1, '#8ea3a0', '#6c8582', 74), -184, -90, 368, 98, .8], hillB: [back(2, '#a3b0a6', '#7f958e', 60), -184, -90, 368, 98, .8] };
   [['oakA', 30, 72], ['oakB', 30, 72], ['firA', 25, 74], ['redA', 30, 72], ['redB', 30, 72], ['dkF', 25, 74], ['dkA', 30, 72], ['bush', 22, 28], ['bushR', 22, 28], ['stoneA', 18, 40], ['bare', 26, 78], ['reed', 18, 52]].forEach(a => { LIST[a[0]] = [use(a[0], 0, 0, 1), -a[1], -a[2], a[1] * 2, a[2] + 9, 1.5]; });
   Object.keys(LOC).forEach(k => { LIST['L' + k] = [LOC[k](), -76, -154, 152, 172, 1.7]; });
-  ['gilded', 'heath', 'lantern', 'choir', 'bramble'].forEach(f => { LIST['P' + f] = [person(f), -64, -200, 128, 206, 1.25]; LIST['F' + f] = [flag(f), -22, -3, 44, 60, 1.8]; });
-  LIST.throne = [K.throne([]), -140, -254, 280, 288, .9];
+  ['gilded', 'heath', 'lantern', 'choir', 'bramble'].forEach(f => { LIST['P' + f] = [person(f), -64, -200, 128, 206, 1.25]; });
+  Object.keys(XICON).forEach(k => { LIST['X' + k] = [g(0, -23, 1, XICON[k]), -30, -52, 60, 56, 3]; });   // the pieces of the extras (ui15.js)
+  LIST.glow = ['<radialGradient id="k3g"><stop offset="0" stop-color="#ffb347" stop-opacity=".9"/><stop offset=".45" stop-color="#d9761c" stop-opacity=".36"/><stop offset="1" stop-color="#7a3000" stop-opacity="0"/></radialGradient><circle cy="-50" r="50" fill="url(#k3g)"/>', -50, -100, 100, 100, 1];
   /* the land itself: painted flat in board units, x0 y0 to x1 y1; the page lays it on the hills */
   const BOX = [-160, 20, 1160, 960];
   const edge = (i, x) => Math.sin(x / 47 + i * 2.1) * 5 + Math.sin(x / 19 + i) * 2.4;   // how far the rim of terrace i swings, in board units
-  function land(cut) { const r = (n => () => (n = n * 16807 % 2147483647) / 2147483647)(29), C = [['#bcbf9f', '#a9ad8c', '#cfd0b4', '#8f8a86'], ['#e0c07c', '#cfa964', '#ecd49a', '#b3854a'], ['#a9bd76', '#8fa962', '#c2d08c', '#6f8f4c'], ['#7f7c60', '#6c6a53', '#96926f', '#55543f']]; let s = '';
+  function land(cut) { const r = (n => () => (n = n * 16807 % 2147483647) / 2147483647)(29), C = [['#56645c', '#49564f', '#687a6d', '#2f3a35'], ['#7d5e33', '#6a4d28', '#957341', '#432f18'], ['#48633a', '#3b5430', '#5b794a', '#243820'], ['#3a3226', '#30291f', '#463d2f', '#1c1710']]; let s = '';
     cut.forEach((b, i) => { const c = C[i], h = b[1] - b[0]; s += q(`M-160 ${b[0]}H1160V${b[1]}H-160z`, c[0]);
       for (let k = 0; k < 13; k++) s += e(-120 + r() * 1240, b[0] + r() * h, 60 + r() * 120, 9 + r() * 16, k % 2 ? c[1] : c[2], 0);
       for (let k = 0; k < 46; k++) { const x = -140 + r() * 1280, y = b[0] + 14 + r() * (h - 20); s += l(k % 3 ? `M${x} ${y}l3 -8M${x + 5} ${y}l0 -9M${x + 10} ${y}l-2 -7` : `M${x} ${y}q9 -5 18 0`, c[3], 2); }
-      if (i === 0) for (let k = 0; k < 34; k++) { const x = -140 + r() * 1280, y = b[0] + 60 + r() * (h - 80); s += e(x, y, 13 + r() * 12, 4 + r() * 3, k % 2 ? '#a58fae' : '#8e7a9c', 0) + e(x - 4, y - 2, 6, 2, '#c5b2cc', 0); }
-      if (i === 1) for (let k = 0; k < 5; k++) { const x = [-90, 300, 640, 960, 1060][k]; for (let j = 0; j < 5; j++) s += l(`M${x + j * 4} ${b[0] + 18 + j * 9}q50 -9 100 0`, '#b98a3e', 2.4); } });
+      if (i === 0) for (let k = 0; k < 34; k++) { const x = -140 + r() * 1280, y = b[0] + 60 + r() * (h - 80); s += e(x, y, 13 + r() * 12, 4 + r() * 3, k % 2 ? '#6b5672' : '#594a63', 0) + e(x - 4, y - 2, 6, 2, '#87708c', 0); }
+      if (i === 1) for (let k = 0; k < 5; k++) { const x = [-90, 300, 640, 960, 1060][k]; for (let j = 0; j < 5; j++) s += l(`M${x + j * 4} ${b[0] + 18 + j * 9}q50 -9 100 0`, '#5a401f', 2.4); } });
     /* the rim: a light band of turf and an ink line where the land breaks off */
     cut.slice(0, 3).forEach((b, i) => { const P = []; for (let x = -160; x <= 1160; x += 12) P.push(`${P.length ? 'L' : 'M'}${x} ${(b[1] + edge(i, x) - 3).toFixed(1)}`); const d = P.join(''); s += l(d, C[i][3], 13) + l(d, C[i][2], 9); });
     /* the great road, from the throne through all regions */
-    const road = (w, c) => `<path d="M170 900Q300 790 500 742Q700 700 660 640Q560 590 400 560Q300 520 420 440Q640 390 640 330Q600 260 470 210Q420 150 520 60" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; s += road(47, '#6b5232') + road(41, '#ead9a8') + road(24, '#f4e8c4');
+    const road = (w, c) => `<path d="M170 900Q300 790 500 742Q700 700 660 640Q560 590 400 560Q300 520 420 440Q640 390 640 330Q600 260 470 210Q420 150 520 60" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; s += road(45, '#2c1d10') + road(38, '#8f7a58') + road(22, '#a5906c');
     return s; }
   const DEFS = K.defs.replace(/fill="rgba\(35,(23,15|60,60),[.\d]+\)"/g, 'fill="none"');   // no painted shadows: the sun makes them
   const doc = (body, x, y, w, h, z) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${Math.round(w * z)}" height="${Math.round(h * z)}">${DEFS}${body}</svg>`); });
   /* the sheet: each drawing with a pale cut edge, as pieces of card have; returns { canvas, at: { name: { u0 v0 u1 v1 l r t b } } } */
   async function sheet(N) { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = N; const at = {}; let X = 6, Y = 6, H = 0; const names = Object.keys(LIST).sort((a, b) => LIST[b][4] * LIST[b][5] - LIST[a][4] * LIST[a][5]), z0 = N / 2048 * 1.34;
     for (const n of names) { const a = LIST[n], z = a[5] * z0, im = await doc(a[0], a[1], a[2], a[3], a[4], z), w = im.width, h = im.height; if (X + w + 8 > N) { X = 6; Y += H + 8; H = 0; }
-      const m = document.createElement('canvas'), k = m.getContext('2d'); m.width = w; m.height = h; k.drawImage(im, 0, 0); k.globalCompositeOperation = 'source-in'; k.fillStyle = '#f6ecd2'; k.fillRect(0, 0, w, h); const E = 2.2 * z; x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); if (/^[LPFtc]/.test(n)) for (let i = 0; i < 12; i++) x.drawImage(m, X + Math.cos(i * Math.PI / 6) * E, Y + Math.sin(i * Math.PI / 6) * E); x.drawImage(im, X, Y); x.restore();
+      const m = document.createElement('canvas'), k = m.getContext('2d'); m.width = w; m.height = h; k.drawImage(im, 0, 0); k.globalCompositeOperation = 'source-in'; k.fillStyle = '#1a0f08'; k.fillRect(0, 0, w, h); const E = 2.2 * z; x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); if (/^[LPXc]/.test(n)) for (let i = 0; i < 12; i++) x.drawImage(m, X + Math.cos(i * Math.PI / 6) * E, Y + Math.sin(i * Math.PI / 6) * E); x.drawImage(im, X, Y); x.restore();
       at[n] = { u0: X / N, u1: (X + w) / N, v0: 1 - (Y + h) / N, v1: 1 - Y / N, l: a[1], r: a[1] + a[3], t: -a[2], b: -a[2] - a[4] }; X += w + 8; H = Math.max(H, h); if (Y + H > N) console.warn('realm3d: the sheet is full at ' + n); }
     return { canvas: c, at }; }
   const cliff = () => { const r = (n => () => (n = n * 16807 % 2147483647) / 2147483647)(77); let s = q('M0 0H256V96H0z', '#8d7a5c'); for (let j = 0; j < 3; j++) for (let i = -1; i < 8; i++) { const x = i * 36 + (j % 2) * 18 + r() * 8, y = j * 32, w = 30 + r() * 10; s += p(`M${x} ${y + 3}L${x + w} ${y + 1 + r() * 4}L${x + w - 3} ${y + 29}L${x + 3} ${y + 30}Z`, ['#a08c69', '#94805f', '#ab9874', '#87745a'][r() * 4 | 0], 2); } return doc(s, 0, 0, 256, 96, 2); };
-  return { sheet, cliff, edge, land: (cut, z) => doc(land(cut), BOX[0], BOX[1], BOX[2] - BOX[0], BOX[3] - BOX[1], z), BOX };
+  /* the table's own paint over the drawing: the brushwork of its cloth on the land, its mossy stone on the cliffs, a pool of candle light round each place. A picture that does not come is left out */
+  const pic = u => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = 'media/' + u + '.webp'; });
+  const board = im => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); return [c, x]; };
+  async function ground(cut, z) { const [im, cloth, stone] = await Promise.all([doc(land(cut), BOX[0], BOX[1], BOX[2] - BOX[0], BOX[3] - BOX[1], z), pic('table-court'), pic('track')]), [c, x] = board(im), W = c.width, H = c.height;
+    if (stone) { x.globalCompositeOperation = 'soft-light'; x.globalAlpha = .55; x.fillStyle = x.createPattern(stone, 'repeat'); x.fillRect(0, 0, W, H); }
+    if (cloth) { x.globalCompositeOperation = 'overlay'; x.globalAlpha = .4; x.filter = 'grayscale(1) contrast(1.5) brightness(1.9)'; x.drawImage(cloth, 420, 150, 520, 420, 0, 0, W, H); x.filter = 'none'; }
+    x.globalCompositeOperation = 'screen'; x.globalAlpha = 1; LOCPOS.concat([[172, 880]]).forEach(([a, b], i) => { const X = (a - BOX[0]) * z, Y = (b + 58 - BOX[1]) * z, r = 175 * z; x.save(); x.translate(X, Y); x.scale(1, .5); const g = x.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(255,170,70,.42)'); g.addColorStop(.4, 'rgba(205,115,40,.2)'); g.addColorStop(1, 'rgba(120,50,10,0)'); x.fillStyle = g; x.fillRect(-r, -r, 2 * r, 2 * r); x.restore(); });
+    return c; }
+  async function wall() { const [im, stone] = await Promise.all([cliff(), pic('track')]), [c, x] = board(im); if (stone) { x.globalCompositeOperation = 'multiply'; x.globalAlpha = .75; x.filter = 'brightness(2.1)'; for (let i = 0; i < 2; i++) x.drawImage(stone, 0, 0, 256, 192, i * c.width / 2, 0, c.width / 2, c.height); } return c; }
+  return { sheet, cliff: wall, edge, land: ground, BOX };
 })();
