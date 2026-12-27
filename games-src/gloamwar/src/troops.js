@@ -13,7 +13,7 @@ TR.pp = function (o) { var u = null; o.f.forEach(function (f) { if (f.p) { u = u
 TR.many = function (a, cs) { return units(a) > 1 || leaders(a) + (cs || []).length > 0 && units(a) > 0; };
 TR.u = function (o) { var u = {}; o.f.forEach(function (f) { if (f.on && f.n) { (u[f.n] = u[f.n] || [0, 0, 0])[f.i]++; } }); return u; };
 TR.cs = function (o) { return o.f.filter(function (f) { return f.on && f.c; }).map(function (f) { return f.c; }); };
-TR.word = function (f) { return f.p ? PEOPLE[f.p].n : f.c ? CHARS[f.c].short : ['Skutatos', 'Cataphract', f.n === 'pt' ? 'Lamp Wraith' : 'Strategos'][f.i] + ', ' + NATIONS[f.n].short; };
+TR.word = function (f) { return f.p ? PEOPLE[f.p].n : f.c ? CHARS[f.c].short : ['Foot soldier', 'Rider', f.n === 'pt' ? 'Lamp Wraith' : 'Leader'][f.i] + ', ' + NATIONS[f.n].short; };
 TR.pic = function (f) {
   if (f.p) return '<svg viewBox="-24 -62 48 68" aria-hidden="true"><ellipse cy="1" rx="17" ry="5" fill="#7a4a1e"/>' + (window.PC && PC.leader ? '<use href="#fg-lead-' + f.p + '"/>' : icoPath(PEOPLE[f.p].icon, 0, -26, 40, '#7a1e1e')) + '</svg>';
   var side = f.c ? CHARS[f.c].side || 'D' : natSide(f.n), p = f.c ? { t: side === 'G' ? 'minion' : 'hero', c: side === 'G' ? '#8a1c1c' : '#e9e4d6' } : TB.pieces(side, (function () { var x = {}; x[f.n] = [f.i === 0 ? 1 : 0, f.i === 1 ? 1 : 0, f.i === 2 ? 1 : 0]; return x; })()).all[0];
@@ -36,9 +36,12 @@ TR.fit = function (o) {   // the first choice is one that may go: all of them, e
   for (i = 0; i < F.length; i++) if (F[i].n && F[i].i < 2) { F[i].on = 0; if (units(TR.u(o)) && ok()) return; } F.forEach(function (f) { f.on = 1; });
   for (i = 0; i < F.length; i++) { F[i].on = 0; if (units(TR.u(o)) && ok()) return; F[i].on = 1; }
 };
+TR.cnt = function (n, all, l) {   // the figures I see are the troops and their leaders: both are counted
+  return (n === all ? (n === 1 ? 'The one troop' : 'All ' + n + ' troops') : n + ' of ' + all + ' troops') + (l ? ' and ' + l + (l === 1 ? ' leader' : ' leaders') : '');
+};
 TR.chips = function () {
   var o = TR.march(); if (!o) return []; if (!o.fit) TR.fit(o); var u = TR.u(o), cs = TR.cs(o), n = units(u), all = units(G.A[o.from]), ok = o.ok(u, cs), rest = all - n;
-  return [{ id: 'trgo', t: n === all ? 'All ' + n + ' march' : n + ' of ' + all + ' march', s: ok ? rest ? rest + (rest === 1 ? ' stays' : ' stay') + ' in ' + rn(o.from) : rn(o.from) + (REG[o.from].set ? ' is left empty' : ' is free again') : TR.why(o, u, cs), gold: 1, go: function () { if (ok) o.go(u, cs); else T2.sfx('knock'); } },
+  return [{ id: 'trgo', t: TR.cnt(n, all, leaders(u) + cs.length) + ' march', s: ok ? rest ? rest + (rest === 1 ? ' stays' : ' stay') + ' in ' + rn(o.from) : rn(o.from) + (REG[o.from].set ? ' is left empty' : ' is free again') : TR.why(o, u, cs), gold: 1, go: function () { if (ok) o.go(u, cs); else T2.sfx('knock'); } },
     { id: 'trno', t: 'Another place', s: '', quiet: 1, go: function () { T2.split = null; TR.key = ''; T2.sfx('knock'); render(); } }];
 };
 // ---------------------------------------------------------------- heroes: who leaves the relic, who walks together

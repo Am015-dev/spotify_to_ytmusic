@@ -128,7 +128,7 @@ function actionDice(e) {
   if (!e.D) return 0; var me = UI.side, them = other(me), list = function (s) { return s === 'G' ? e.G.concat(Array(e.gz || 0).fill('Y')) : e.D; };
   var rows = [{ label: 'You', side: me, dice: list(me) }, { label: sideName(them), side: them, dice: list(them), note: them === 'G' && e.gz ? e.gz + ' eye' + (e.gz > 1 ? 's' : '') + ' join the Watch' : '' }];
   if (me === 'G' && e.gz) rows[0].note = e.gz + ' eye' + (e.gz > 1 ? 's' : '') + ' join the Watch';
-  var t = DICE.roll(rows, { kind: 'act', title: 'Turn ' + G.turn + ': the dice are cast', hold: 1100 });
+  var t = DICE.roll(rows, { kind: 'act', title: 'Round ' + G.turn + ': the dice are cast', hold: 1100 });
   if (human(me)) setTimeout(function () { DICE.explain(me, list(me)); }, t + 1300);
   return t;
 }
@@ -170,7 +170,7 @@ $('#vD').textContent = vpOf(G, 'D') + '/' + VPWIN.D; $('#vG').textContent = vpOf
   if (UI.sheet) refreshSheet();
   if (window.closeRCard && !UI.keepCard) closeRCard();
   if (window.COACH) { if (human(s) && !UI.hold) COACH.draw(); else COACH.hide(); }
-  if (UI.banT !== G.turn && G.turn > 0 && !G.win) { UI.banT = G.turn; banner('Turn ' + G.turn); }
+  if (UI.banT !== G.turn && G.turn > 0 && !G.win) { UI.banT = G.turn; banner('Round ' + G.turn); }
   markNext();
   if (window.ADV) setTimeout(ADV.turnNote, UI.fast ? 0 : 900);
   var ft = G.scn && G.scn.feat, has = function (f) { return !ft || ft.indexOf(f) >= 0; };   // campaign: parts not yet taught stay out of the dock
@@ -271,7 +271,7 @@ function phaseBanner() {
   var s = sideToAct(G), ph = G.pend ? (G.pend.h === 'battle' ? 'Battle' : 'Action') : { company: 'Relic', hunt: 'Watch', act: 'Action', over: 'Game over' }[G.phase] || 'Action';
   var who = G.win ? '' : human(s) ? 'Your turn' : sideName(s) + "'s turn", order = ['Relic', 'Watch', 'Action'], cur = ph === 'Battle' ? 2 : order.indexOf(ph);
   var me = UI.side, used = (G.used[me] || []).filter(Boolean).length, tot = (G.dice[me] || []).length;
-  $('#phT').textContent = 'Turn ' + G.turn + ' · ' + ph + ' phase' + (who ? ' · ' + who : '') + (ph === 'Action' && tot ? ' · ' + (tot - used) + ' dice left' : '');
+  $('#phT').textContent = 'Round ' + G.turn + ' · ' + ph + ' phase' + (who ? ' · ' + who : '') + (ph === 'Action' && tot ? ' · ' + (tot - used) + ' dice left' : '');
   if (G.scn && window.CAMP && CAMP.goal) $('#phT').textContent = CAMP.goal(G);   // campaign: the chapter goal and turn limit replace the phase line
   $('#phT').className = human(s) && !UI.hold ? 'mine' : '';
   $('#phS').innerHTML = order.map(function (o, i) { return '<i class="' + (i < cur ? 'done' : i === cur ? 'on' : '') + '" title="' + o + '"></i>'; }).join('');

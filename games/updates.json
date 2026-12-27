@@ -1,6 +1,49 @@
 [
  {
   "date": "2026-12-27",
+  "game": "rampart-and-vine",
+  "title": "Learn it in four stages",
+  "items": [
+   "436 tiles in 36 boxes were compared with the printed ones and corrected",
+   "Rising signs, way markers and the second river set are in as printed",
+   "Boxes with tiles we could not check are out; the boxes page names them",
+   "24 half tiles: lay one instead of drawing",
+   "Fog and ghosts: 60 tiles, guards and 15 ghosts, with its own start",
+   "A country map of 157 squares with printed towns",
+   "A game you win or lose together, in six levels, with two hounds",
+   "Two more country maps, with ferries and wine villages",
+   "The 30 markers of the maps",
+   "Seven more maps, each with its own marker rule",
+   "One switch, then choose your map",
+   "Fixed: a crash with ghosts and carts, and the score hidden on the phone",
+   "The walled capital, the wheel of luck, toll houses, the market city, the arcade, ten fair tiles and a sixth shrine",
+   "Two country maps can lie side by side as one big map",
+   "Three printed village rules to choose from",
+   "Tolls, village costs and the wheel are named correctly.",
+   "The big map starts larger and in the middle.",
+   "The first game now teaches roads, towns, priories and fields in one growing valley.",
+   "Towns, roads and followers now stand on the table in 3D."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "sunglaze",
+  "title": "Learn it in four stages",
+  "items": [
+   "Our own tools, secret orders and surprise rules are out",
+   "All boards and tiles were compared: every number is as printed",
+   "The market sells looks only; coins spent on tools are back",
+   "Blue and red tiles can wear a second pattern",
+   "It is only a look: switch it on under Boxes and cards",
+   "The table is now in 3D on the laptop. The phone keeps the flat table.",
+   "The first game now teaches the rules in four visible stages of one real game.",
+   "Every tile on the wall says how many points it scored and why."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "kaiten-kitchen",
   "title": "The belt in 3D",
   "items": [
@@ -106,20 +149,6 @@
    "Nothing made up is left, and no box is missing",
    "The first game now teaches the rules in four visible stages, on the real board.",
    "Each stage has one goal and ends with what you scored and why."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "sunglaze",
-  "title": "A 3D table on the laptop",
-  "items": [
-   "Our own tools, secret orders and surprise rules are out",
-   "All boards and tiles were compared: every number is as printed",
-   "The market sells looks only; coins spent on tools are back",
-   "Blue and red tiles can wear a second pattern",
-   "It is only a look: switch it on under Boxes and cards",
-   "The table is now in 3D on the laptop. The phone keeps the flat table."
   ],
   "check": ""
  },
@@ -411,31 +440,6 @@
    "Scouting the next lands works again when only one or two lands are left.",
    "Morning cards are shown before you start, and wrong card texts are corrected.",
    "Totem lands are marked, and lost mind is named at the end of the day."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "rampart-and-vine",
-  "title": "The new parts explain themselves",
-  "items": [
-   "436 tiles in 36 boxes were compared with the printed ones and corrected",
-   "Rising signs, way markers and the second river set are in as printed",
-   "Boxes with tiles we could not check are out; the boxes page names them",
-   "24 half tiles: lay one instead of drawing",
-   "Fog and ghosts: 60 tiles, guards and 15 ghosts, with its own start",
-   "A country map of 157 squares with printed towns",
-   "A game you win or lose together, in six levels, with two hounds",
-   "Two more country maps, with ferries and wine villages",
-   "The 30 markers of the maps",
-   "Seven more maps, each with its own marker rule",
-   "One switch, then choose your map",
-   "Fixed: a crash with ghosts and carts, and the score hidden on the phone",
-   "The walled capital, the wheel of luck, toll houses, the market city, the arcade, ten fair tiles and a sixth shrine",
-   "Two country maps can lie side by side as one big map",
-   "Three printed village rules to choose from",
-   "Tolls, village costs and the wheel are named correctly.",
-   "The big map starts larger and in the middle."
   ],
   "check": ""
  },
