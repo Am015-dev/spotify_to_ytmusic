@@ -54,6 +54,7 @@ function act(m, how) {   // a human move
   if (UI.mode === 'tut' && window.tutAllow && !tutAllow(m)) { SND.bad(); return false; }
   var before = JSON.stringify(G), me = E.seat(), mi = G.cur, b0 = E.score(me), fx = m.t === 'cube' ? cubeInfo(me, m) : null, col = m.t === 'place' ? G.turn.hand[m.h] : null, src = how === 'drop' ? null : sourceOf(m), toks = m.t === 'take' ? (G.central[m.i] || []).slice() : null;
   if (!E.apply(m)) { SND.bad(); return false; }
+  if (m.t === 'take') G.turn.slot = toks.map(function (c, i) { return i; }); else if (m.t === 'place' && G.turn.slot) G.turn.slot.splice(m.h, 1);   // each token keeps its place in the tray
   if (fx) UI.justCard = fx.id;
   if (m.t !== 'end') UI.undo.push(before); else UI.undo = [];
   UI.recap = null; UI.hintMove = null; UI.said = ''; UI.rivalMark = null; UI.foeOpen = false;
@@ -79,12 +80,12 @@ function act(m, how) {   // a human move
 }
 function undo() { if (!UI.undo.length || UI.busy) return; G = JSON.parse(UI.undo.pop()); UI.sel = G.turn.hand.length ? { kind: 'tok', h: 0 } : null; render(); }
 // The rival's turn on its own board, one event at a time: say it and point at the source, move the piece, let it rest. A tap hurries, Skip plays the rest quickly.
-// ONE stop at the end: what the rival did stays until Continue.
+// ONE rest at the end: what the rival did, with Continue for the quick ones.
 function beat(ms, fn) { clearTimeout(UI.aiT); var go1 = function () { if ((window.GXR && GXR.isOpen()) || (window.GX && GX.open)) { UI.next = go1; UI.aiT = setTimeout(go1, 200); return; } UI.next = null; fn(); };   // the rival waits while the rules are read
   UI.next = go1; UI.aiT = setTimeout(go1, UI.fast ? 0 : !ANIM ? 60 : UI.skip ? 450 : ms * Math.max(1, AIDELAY / 650)); }
 // the result rests, then the player decides when the next step starts
 function noWait() { return UI.fast || !ANIM || !!(window.GXST && GXST.active && GXST.active()); }   // a lesson judges the player's move: the rival does not hold it up
-function goOn() { var f = UI.go; UI.go = null; if (f) f(); }
+function goOn() { var f = UI.go; UI.go = null; clearTimeout(UI.aiT); if (f) f(); }
 function skipTurn() { UI.skip = true; if (UI.go) goOn(); else hurry(); }
 function hurry() { var f = UI.next; if (f) { clearTimeout(UI.aiT); UI.next = null; f(); } }
 function words(a) { var m = {}, o = []; a.forEach(function (x) { m[x] = (m[x] || 0) + 1; }); Object.keys(m).forEach(function (k) { o.push(m[k] > 1 ? m[k] + ' ' + PLURAL[k] : ONE[k]); }); return o.join(', '); }
@@ -121,14 +122,15 @@ function runAI() {
       beat(m.t === 'cube' ? 2400 : ex.length ? 2100 : 1500, stepAI);
     });
   })();
-  function endAI() {   // the result in words; it stays until Continue
+  function endAI() {   // the result in words, then my turn; the end of a part of the first game waits for Continue
     E.apply({ t: 'end' });
     var sc = E.score(s), d = sc.total - start.total, why = cats().map(function (c) { return [c[1].toLowerCase(), (sc[c[0]] || 0) - (start[c[0]] || 0)]; }).filter(function (q) { return q[1]; }).sort(function (a, b) { return Math.abs(b[1]) - Math.abs(a[1]); }).slice(0, 3).map(function (q) { return q[0] + ' ' + (q[1] > 0 ? '+' : '\u2212') + Math.abs(q[1]); }).join(', ');
     UI.recap = s.name + (d > 0 ? ' scored ' + d + ': ' + why + '.' : d < 0 ? ' lost ' + (-d) + ' points.' : ' scored no points.'); UI.look = null;
     save(); if (UI.fast || G.over) { UI.busy = false; UI.say = null; UI.actor = null; UI.tab = 'row'; return nextActor(); }
-    SND.card(); UI.say = { b: d > 0 ? s.name + ' scored ' + d + '. Tap Continue' : UI.recap + ' Tap Continue', s: got + (d > 0 ? why.charAt(0).toUpperCase() + why.slice(1) + '.' : 'New pieces have a blue ring.'), done: 1 }; if (window.FG) UI.say = FG.close(UI.say);
+    SND.card(); UI.say = { b: d > 0 ? s.name + ' scored ' + d : UI.recap, s: got + (d > 0 ? why.charAt(0).toUpperCase() + why.slice(1) + '.' : 'New pieces have a blue ring.'), done: 1 }; var said = UI.say, part; if (window.FG) UI.say = FG.close(said); part = UI.say !== said;
     UI.go = function () { UI.busy = false; UI.say = null; UI.actor = null; UI.tab = 'row'; UI.sp = 0; nextActor(); };
     clearTimeout(UI.aiT); render(); if (noWait()) UI.aiT = setTimeout(goOn, 600);
+    else if (!part) (function rest(ms) { UI.aiT = setTimeout(function () { if ((window.GXR && GXR.isOpen()) || (window.GX && GX.open) || document.hidden) rest(1000); else goOn(); }, ms); })(4500);   // long enough to read; the result stays in the line of my turn
   }
 }
 // ---------- pieces travel: from the pocket to the hand, from the hand to the hex ----------
@@ -268,7 +270,7 @@ function valleySVG(s, o) {
     if (plan[k]) h += '<polygon points="' + ART.hexPts(xy[0], xy[1], r - 4) + '" class="pring"/>';
     if (g === 2 && o.ghost) h += '<g class="ghost">' + ART.animal(o.ghost, xy[0], ART.topY(st, xy[1], r) - r * .05, r * .62, '#6b4e3a', f) + '</g>';
     h += '</g>';
-    if (g && gain[k]) { var cy = st.length ? xy[1] + r * .87 : xy[1] + r * .3 + 11; gh += '<g class="gain" transform="translate(' + xy[0] + ',' + cy + ') scale(' + (o.z || 1) + ') translate(' + -xy[0] + ',' + -cy + ')"><rect x="' + (xy[0] - 18) + '" y="' + (cy - 11) + '" width="36" height="22" rx="11"/><text x="' + xy[0] + '" y="' + (cy + 5.5) + '">' + (gain[k] > 0 ? '+' + gain[k] : '\u2212' + (-gain[k])) + '</text></g>'; }
+    if (g && gain[k]) { var cy = st.length ? xy[1] + r * .87 : xy[1] + r * .3 + 11; gh += '<g class="gain' + (gain[k] === '0' ? ' nil' : '') + '" transform="translate(' + xy[0] + ',' + cy + ') scale(' + (o.z || 1) + ') translate(' + -xy[0] + ',' + -cy + ')"><rect x="' + (xy[0] - 18) + '" y="' + (cy - 11) + '" width="36" height="22" rx="11"/><text x="' + xy[0] + '" y="' + (cy + 5.5) + '">' + (gain[k] > 0 ? '+' + gain[k] : gain[k] === '0' ? 0 : '\u2212' + (-gain[k])) + '</text></g>'; }
   });
   return { vb: (-pad) + ' ' + (-pad - top) + ' ' + W + ' ' + H, html: h + gh };
 }
@@ -290,6 +292,7 @@ function renderMap() {
   });
   var gv = Object.keys(gain).map(function (k) { return gain[k]; }), low = Math.min.apply(null, gv), all = Object.keys(gain).length;
   if (all > 3) Object.keys(gain).forEach(function (k) { if (gain[k] === low && low >= 0) delete gain[k]; });   // calm board: only the hexes that score more than the rest carry a number
+  if (mine && sel && sel.kind === 'tok' && G.turn.hand[sel.h] === 'build') Object.keys(glow).forEach(function (k) { if (!gain[k] && !refs[k] && !(s.board[k] || []).length) gain[k] = '0'; });   // a lone red pays nothing: its hex says so
   var wh = boardWH(40), box = $('#mapw').getBoundingClientRect(), sc = Math.min(box.width / (wh[0] + 24), box.height / (wh[1] + 50));   // small boards (short phones, 4 players): numbers keep 14 px
   var v = valleySVG(s, { z: sc > 0 ? Math.min(1.7, Math.max(1, 14.4 / 18 / sc)) : 1, glow: glow, ref: refs, gain: gain, ghost: ghost, hint: UI.busy ? null : UI.hintMove, plan: plan, flash: UI.flash, f: 'm' });
   svg.setAttribute('viewBox', v.vb); svg.innerHTML = v.html; UI.flash = null;
@@ -401,10 +404,10 @@ function endInfo() {   // the countdown line, or null while the end is far
   if (G.last) { var fin = E.seat(); return { last: true, k: 'Last round', t: 'Last round! ' + (fin.ai ? fin.name + ' plays its final turn.' : 'This is your final turn.') }; }
   var bi = -1, bt = 99, be = 0; G.seats.forEach(function (s, i) { var e = E.empties(s), t = e <= 2 ? 0 : Math.ceil((e - 2) / 3); if (t < bt) { bt = t; bi = i; be = e; } });
   var pt = Math.floor(E.bagCount() / (G.solo ? 9 : 3) / Math.max(1, G.np)) + 1;
-  if (pt < bt && pt <= 3) return { k: '~' + pt + ' turn' + (pt > 1 ? 's' : '') + ' left', t: 'Pouch almost empty: about ' + pt + ' turn' + (pt > 1 ? 's' : '') + ' left.' };
+  if (pt < bt && pt <= 3) return { k: pt > 1 ? pt + ' turns left' : 'Last turn', t: 'Pouch almost empty: ' + pt + ' turn' + (pt > 1 ? 's' : '') + ' left.' };
   if (bt > 3) return null;
   var who = G.seats[bi], nm = who.ai || humans() > 1 ? who.name + ' has' : 'you have';
-  return { k: bt <= 1 ? 'Last turn?' : '~' + bt + ' turns left', t: (bt <= 1 ? 'Could end next turn' : '~' + bt + ' turns left') + ': ' + nm + ' ' + be + ' empty hexes. End at 2.' };
+  return { k: be > 2 ? 'Ends in ' + (be - 2) + ' hex' + (be > 3 ? 'es' : '') : 'Last turn', t: nm.charAt(0).toUpperCase() + nm.slice(1) + ' ' + be + ' empty hexes. The game ends at 2.' };   // turns cannot be promised: stacking fills no hex
 }
 function cardSVG(id, left, big) {
   var c = E.card(id), pat = c.pat, rr = big ? 15 : 9.5, pts = [], q = 0, ar = 0;
@@ -422,12 +425,12 @@ function needStack(n) { if (n === 'trunk1') return ['trunk']; if (n === 'red1') 
 function trackHTML(id, left) {
   var c = E.card(id); if (c.echo) return '<div class="track ek">' + [0, 1].map(function (i) { var used = left != null && i < 2 - left; return '<span class="slot' + (used ? ' open' : '') + '">' + (used ? '\u2713' : '<i>\u25cf</i>') + '</span>'; }).join('') + '<b>2/5</b></div>';
   if (!c.pts) return '<div class="track sp">' + spiritText(c.sc) + '</div>';
-  var n = c.pts.length - (left == null ? c.pts.length : left), h = '<div class="track">';
+  var n = c.pts.length - (left == null ? c.pts.length : left), h = '<div class="track pts">';
   c.pts.forEach(function (v, i) { h += '<span class="slot' + (i < n ? ' open' : '') + (i === n - 1 ? ' now' : '') + '">' + (i < n ? v : '<i>' + v + '</i>') + '</span>'; });
   return h + '</div>';
 }
 function spiritText(k) { return { fieldsBig: 'Fields: 2 each, 10 if 3+', fieldsAll: 'Every field group: 5', trees23: 'Trees 2-3 high: +4 each', trees331: 'Trees: 3 / 3 / 1 by height', buildGroups: 'Building groups: +4 each', buildGroups2: 'Groups of 2+ buildings: +6', mount23: 'Peaks 2-3 high: +4 each', mount331: 'Peaks: 3 / 3 / 1 by height', waterGroups: 'Water groups of 2+: +7', waterEach: 'Every water token: +2', friends: 'Animals beside it: +2 each' }[k]; }
-function planBadge(pl) { if (!pl) return '<span class="rdy nob">No room</span>'; if (!pl.cost) return '<span class="rdy fitb">Fits<i> now</i></span>'; return '<span class="rdy farb">Needs ' + pl.cost + '<i> token' + (pl.cost > 1 ? 's' : '') + '</i></span>'; }
+function planBadge(pl) { if (!pl) return '<span class="rdy nob">No room</span>'; if (!pl.cost) return '<span class="rdy fitb">Fits<i> now</i></span>'; return '<span class="rdy farb">' + pl.cost + '<i> piece' + (pl.cost > 1 ? 's' : '') + '</i> to go</span>'; }
 function cardHTML(id, o) {
   o = o || {}; var c = E.card(id);
   return '<button type="button" class="acard' + (c.pts || c.echo ? '' : ' spirit') + (c.echo ? ' ekc' : id > 50 ? ' box3' : '') + (o.sel ? ' sel' : '') + (o.ready ? ' ready' : '') + (o.hint ? ' hint' : '') + (o.dim ? ' dim' : '') + (o.can || o.ready ? ' playable' : '') + '" ' + (o.attr || '') + ' aria-label="' + esc(c.name) + (c.echo ? ', echo card' : c.pts ? ', animal card' : ', spirit card') + (o.ready ? ', home ready' : '') + '">' +
@@ -443,12 +446,13 @@ function tileHTML(id, o) {
 function dotSVG(c) { return '<svg class="dot" viewBox="0 0 24 26" aria-hidden="true">' + ART.token(c, 12, 11, 10) + '</svg>'; }
 function undoBtn() { var can = UI.undo.length > 0 && !UI.busy; return '<button type="button" class="btn ghostb" id="undoB" aria-label="Undo last action" title="Undo last action"' + (can ? '' : ' disabled aria-disabled="true"') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h10a5 5 0 0 1 0 10h-3"/></svg><span>Undo</span></button>'; }
 function renderHand() {
-  var T = G.turn, mine = myTurn(), HM = UI.look || UI.hintMove, h = '<div class="handrow">';
+  var T = G.turn, mine = myTurn(), HM = UI.look || UI.hintMove, h = '', cell = [0, 1, 2].slice(0, mine ? 3 : 0).map(function () { return ''; }), slot = T.slot || [];
   T.hand.forEach(function (c, i) { var on = mine ? UI.sel && UI.sel.kind === 'tok' && UI.sel.h === i : HM && HM.t === 'place' && HM.h === i, hint = mine && HM && HM.t === 'place' && HM.h === i;
-    h += '<button type="button" class="htok' + (UI.fresh && moving() ? ' fresh' : '') + (on ? ' sel' : '') + (hint ? ' hint' : '') + '" data-t="' + i + '"' + (mine ? ' data-h="' + i + '"' : ' disabled') + ' aria-label="' + (mine ? 'Place ' : '') + ART.NAME[c] + ', token ' + (i + 1) + ' of ' + T.hand.length + '">' + tokSVG(c) + '<span>' + ART.NAME[c] + '</span></button>'; });
+    cell[mine && slot.length === T.hand.length ? slot[i] : i] = '<button type="button" class="htok' + (UI.fresh && moving() ? ' fresh' : '') + (on ? ' sel' : '') + (hint ? ' hint' : '') + '" data-t="' + i + '"' + (mine ? ' data-h="' + i + '"' : ' disabled') + ' aria-label="' + (mine ? 'Place ' : '') + ART.NAME[c] + ', token ' + (i + 1) + ' of ' + T.hand.length + '">' + tokSVG(c) + '<span>' + ART.NAME[c] + '</span></button>'; });
   UI.fresh = false;
   if (mine) { var me = E.seat(); E.moves().filter(function (m) { return m.t === 'cube'; }).map(function (m) { return m.ci; }).filter(function (ci, i, a) { return a.indexOf(ci) === i; }).forEach(function (ci) {   // an animal that can move in lies beside my tokens
-    var c = E.card(ci === 'S' ? me.spirit.id : me.cards[ci].id); h += '<button type="button" class="htok homeb' + (UI.sel && UI.sel.kind === 'card' && UI.sel.ci === ci ? ' sel' : '') + '" data-ci="' + ci + '" aria-label="Settle ' + esc(c.name) + '">' + '<svg viewBox="0 0 30 30" aria-hidden="true">' + ART.defs('h' + c.id) + ART.cube(c.echo ? 'echo' : c.an, 15, 16.5, 26, c.echo ? '#a5e3dc' : c.pts ? null : '#e6d3fb', 'h' + c.id) + '</svg><span>move in</span></button>'; }); }
+    var c = E.card(ci === 'S' ? me.spirit.id : me.cards[ci].id), at = cell.indexOf(''); cell[at < 0 ? cell.length : at] = '<button type="button" class="htok homeb' + (UI.sel && UI.sel.kind === 'card' && UI.sel.ci === ci ? ' sel' : '') + '" data-ci="' + ci + '" aria-label="Settle ' + esc(c.name) + '">' + '<svg viewBox="0 0 30 30" aria-hidden="true">' + ART.defs('h' + c.id) + ART.cube(c.echo ? 'echo' : c.an, 15, 16.5, 26, c.echo ? '#a5e3dc' : c.pts ? null : '#e6d3fb', 'h' + c.id) + '</svg><span>move in</span></button>'; }); }
+  h = '<div class="handrow">' + cell.map(function (x) { return x || '<i class="htok void" aria-hidden="true"></i>'; }).join('');
   if (mine) { var canEnd = E.legal({ t: 'end' }), wait = canEnd && UI.sel && UI.sel.kind === 'card'; h += '<span class="sp"></span>' + undoBtn() + '<button type="button" class="btn' + (wait ? ' pale' : ' primary') + (canEnd && !wait ? ' go' : '') + (T.hand.length ? '' : ' last') + '" id="endB"' + (canEnd ? '' : ' aria-disabled="true"') + '>End turn</button>'; }
   $('#central').innerHTML = h + '</div>';
 }
@@ -488,8 +492,13 @@ function renderDock() {
   renderStrip(rowH, mineH, 'Animals to invite' + (canTake ? ' <em>take 1</em>' : ''), mineL, refH, 'Refuges' + (canRef ? ' <em>take 1</em>' : ''));
   UI.justCard = null;
 }
-function tokenTip(c) { return G.side === 'C' && c === 'build' ? 'Alone it pays 0. On grey, trunk or red, 4 colours around: 8.' : G.side === 'D' && c === 'water' ? 'It wakes the dry hexes around it.' : G.side === 'D' && c === 'field' ? 'A group of 2 or more scores 6, not on dry land only.' : G.side === 'D' && c === 'leaf' ? 'Trees score 2, 4 or 9, but 0 on dry land.' : TOKEN_TIP[c]; }
-var TOKEN_TIP = { water: 'A longer river scores more.', mount: 'Stack up to 3, beside another mountain.', trunk: 'Leaves go on top of it later.', leaf: 'On trunks it makes a taller tree.', field: 'Each group of 2 or more scores 5.', build: 'Alone it pays 0. On grey, trunk or red, 3 colours around: 5.' };
+function tokenTip(c) { var h = c === 'leaf' || c === 'trunk' ? tallTip() : ''; return h ? h : G.side === 'C' && c === 'build' ? '0 until stacked. On grey, trunk or red, 4 colours around: 8.' : G.side === 'D' && c === 'water' ? 'It wakes the dry hexes around it.' : G.side === 'D' && c === 'field' ? 'A group of 2 or more scores 6, not on dry land only.' : G.side === 'D' && c === 'leaf' ? 'Trees score 2, 4 or 9, but 0 on dry land.' : TOKEN_TIP[c]; }
+function tallTip() {   // a card of mine wants a tree 2 high and one more piece could make mine too tall
+  var s = E.seat(), ids = s.cards.map(function (c) { return c.id; }).concat(s.spirit && !s.spirit.placed ? [s.spirit.id] : []);
+  var id = ids.filter(function (id) { return E.card(id).pat.some(function (p) { return p.n === 'tree2'; }); })[0];
+  return id && Object.keys(s.board).some(function (k) { return !s.cubes[k] && s.board[k].length && s.board[k].every(function (x) { return x === 'trunk'; }); }) ? E.card(id).name.replace(/^Spirit of the /, '') + ' needs a tree exactly 2 tall.' : '';
+}
+var TOKEN_TIP = { water: 'A longer river scores more.', mount: 'Stack up to 3, beside another mountain.', trunk: 'Leaves go on top of it later.', leaf: 'On trunks it makes a taller tree.', field: 'Each group of 2 or more scores 5.', build: '0 until stacked. On grey, trunk or red, 3 colours around: 5.' };
 // the first time (once per device) a new kind of piece from an extra can be taken: one short line, kept for that turn
 function newExtra() {
   if (!G) return '';
@@ -518,7 +527,7 @@ function renderLine() {   // one instruction (bold) and one short reason; during
     var gl = $$('#map .glow').length, pl = $$('#map .plan').length, sc = UI.sel.ci === 'S' ? s.spirit.id : s.cards[UI.sel.ci].id, nm = E.card(sc).echo ? 'echo' : E.card(sc).name.replace(/^Spirit of the /, '');
     b = gl ? 'Tap a yellow hex: the ' + nm + ' moves in' : pl ? 'Build the faded tokens first' : 'This habitat no longer fits'; t = gl ? (T.took >= 0 && !T.hand.length ? 'End turn leaves it out.' : 'It scores and stays there.') : pl ? 'Tap the card again to go on.' : 'Tap another card or a token.';
   }
-  else if (T.took < 0) { b = 'Tap a pocket: take 3 tokens'; var ei = endInfo(); t = UI.said || (window.FG && FG.text()) || nw || (!s.turns ? G.side === 'C' ? 'Buildings pay 8 with 4 colours around. Nothing fits in the city hole.' : G.side === 'D' ? 'Dry land pays only once water lies beside it.' : 'Most points win: landscapes and animals.' : ei ? ei.t : UI.recap || (E.active(s) >= 4 ? '' : !T.tookCard ? G.refuge && !T.tookRefuge ? 'You may also invite an animal and take a refuge.' : 'You may also invite one animal.' : '')); }
+  else if (T.took < 0) { b = UI.mode === 'first' && !s.turns ? 'Tap a group ' + (phone() && innerHeight > innerWidth ? 'on the right' : 'of 3 tokens below') : 'Tap a pocket: take 3 tokens'; var ei = endInfo(); t = UI.said || (window.FG && FG.text()) || nw || (!s.turns ? G.side === 'C' ? 'Buildings pay 8 with 4 colours around. Nothing fits in the city hole.' : G.side === 'D' ? 'Dry land pays only once water lies beside it.' : 'Most points win: landscapes and animals.' : ei ? ei.t : UI.recap || (E.active(s) >= 4 ? '' : !T.tookCard ? G.refuge && !T.tookRefuge ? 'You may also invite an animal and take a refuge.' : 'You may also invite one animal.' : '')); }
   else if (T.hand.length) { b = 'Place ' + A1[c] + ' on a yellow hex'; t = $$('#map .refg').length ? 'The hex with the blue ring builds your refuge.' : UI.said || tokenTip(c); }
   else { b = 'All placed. End your turn'; t = UI.said; }
   var ln = $('#line'); ln.classList.remove('long'); ln.innerHTML = '<b>' + esc(b) + '</b>' + (t ? ' <span>' + esc(t) + '</span>' : ''); var fits = function () { return ln.offsetHeight <= $('#trow').clientHeight - 4; }; if (!fits()) ln.classList.add('long'); if (!fits() && ln.lastElementChild.tagName === 'SPAN') ln.lastElementChild.remove();   // never a cut instruction $('#tray').classList.toggle('rv', !!((UI.busy || s.ai) && !G.over));
@@ -713,6 +722,8 @@ function hint(quiet) {   // quiet: the first game's nudge after a while, no mess
 function scoreRows(s) { var sc = E.score(s); return [['Trees', sc.trees], ['Mountains', sc.mounts], ['Fields', sc.fields], ['Buildings', sc.builds], [G.side !== 'B' ? 'River (' + sc.river + ')' : 'Islands (' + sc.islands + ')', sc.water], ['Animals', sc.animals], ['Spirit', sc.spirit]].concat(G.refuge ? [['Refuges', sc.refuge]] : [], E.on('echo') ? [['Echoes', sc.echo]] : [], [['Total', sc.total]]); }
 function scoresHTML() {
   var rows = scoreRows(G.seats[0]).map(function (r, j) { if (j === 6 && !G.spirits) return ''; return '<tr' + (r[0] === 'Total' ? ' class="tot"' : '') + '><th>' + r[0].replace(/ \(.*/, '') + '</th>' + G.seats.map(function (s) { return '<td>' + scoreRows(s)[j][1] + '</td>'; }).join('') + '</tr>'; }).join('');   // no Spirit row when spirits are off
+  var me = G.seats[firstHuman()], tall = Object.keys(me.board).some(function (k) { var st = me.board[k]; return st.length > 1 && st[st.length - 1] === 'build'; }), red = Object.keys(me.board).some(function (k) { return me.board[k].indexOf('build') >= 0; });
+  if (red && !E.score(me).builds) rows = rows.replace('<th>Buildings</th>', '<th>Buildings<small>' + (tall ? 'too few colours around' : 'never stacked, so 0') + '</small></th>');
   return '<table class="sct"><tr><th></th>' + G.seats.map(function (s) { return '<th>' + esc(s.name) + '</th>'; }).join('') + '</tr>' + rows + '</table><p class="small">' + (G.side !== 'B' ? 'River: longest line of water.' : 'Islands: land split by water.') + '</p>';
 }
 function whyWin() {   // one line: where the game was won or lost
@@ -734,7 +745,7 @@ function showResults() {
   SND.end();
   var p = $('#rs'); p.hidden = false;
   p.innerHTML = '<div class="rsc"><h2>' + esc(t) + '</h2>' + (G.solo ? '<p class="suns">' + '☀'.repeat(Math.min(10, R.suns.total)) + '</p><p class="small">' + R.scores[0].total + ' points: ' + R.suns.base + ' suns, +' + R.suns.bonus + ' bonus.</p>' : '') +
-    whyWin() + (ff ? '<p>That was a whole game. Now you can play a whole game.</p>' : '') + scoresHTML() + '<div class="bigacts"><button type="button" class="btn primary" id="againB">' + (ff ? 'Play the next game' : 'Play again') + '</button><button type="button" class="btn ghostb" id="lookB">See the valleys</button><button type="button" class="btn ghostb" id="titleB">Title</button></div></div>';
+    whyWin() + (ff ? '<p>Now try a full game with the extras.</p>' : '') + scoresHTML() + '<div class="bigacts"><button type="button" class="btn primary" id="againB">' + (ff ? 'Play the next game' : 'Play again') + '</button><button type="button" class="btn ghostb" id="lookB">See the valleys</button><button type="button" class="btn ghostb" id="titleB">Title</button></div></div>';
   $('#againB').onclick = function () { if (ff) startFromSetup(); else newGame(Object.assign({}, UI.cfg, { seed: null })); };
   $('#lookB').onclick = function () { p.hidden = true; render(); };
   $('#titleB').onclick = function () { showTitle(); };
