@@ -338,7 +338,7 @@ var WHP = (function () {
       else {
         dm.forEach(function (m) { P.hand[m.c] = function () { if (U.mv && same(U.mv, m)) { toast(WHR.describe(G, m)); act(m); } else setMv(m); }; });   // tap to pick, tap again to confirm (no extra button)
         if (U.mv && P.hand[U.mv.c]) { P.selCard = U.mv.c; P.sub2 = 'tap it again'; P.step = 2; }
-        P.prompt = k === 'cave' ? 'Store a card in the cave?' : k === 'sell' ? 'Sell cards for money?' : k === 'pouch' ? 'Tuck a card under this animal' : 'Pick a card to discard';
+        P.prompt = k === 'cave' ? 'Store a card in the cave?' : k === 'sell' ? 'Sell cards? 4 money a card' : k === 'pouch' ? 'Tuck a card under this animal' : 'Pick a card to discard';
         if (k === 'pouch') P.sub = 'Tucked cards are gone from your hand and score for this animal.';
       }
       P.dimOthers = true;
@@ -1069,10 +1069,15 @@ var WHP = (function () {
     if (sp.bld && !WH.legalPlacements(G, H, sp.id, { sponsor: sp.id }).length) return WHR.nm(id) + ' needs room for its building on your map.';
     return '';
   }
-  function noUse(k) {
-    if (k === 'animals') { var hs = G.pl[H].hand.filter(function (c) { return WH.CARD[c] && WH.CARD[c].type === 'animal'; }); if (!hs.length) return 'Animals: no animal card in your hand. Cards draws more.'; var w = hs.slice(0, 3).map(animalWhy).filter(Boolean).join(' '); if (w) return w; }
+  function noUse(k) {   // why an unlit action is unlit, in the honest order: its own strength, then a helper, then the best card
+    var p = G.pl[H], act = WHR.actName(k), need = k === 'assoc' || (k === 'animals' && !p.up.animals) ? 2 : 1;
+    if (WH.strength(G, H, k) + (p.x || 0) < need) return act + ' needs strength ' + need + ': it grows while you play other actions.';
+    if (k === 'assoc' && !p.wFree) return act + ': no helper is free. They come back at the break.';
+    if (k === 'animals') { var hs = p.hand.filter(function (c) { return WH.CARD[c] && WH.CARD[c].type === 'animal'; }); if (!hs.length) return 'Animals: no animal card in your hand. Cards draws more.';
+      var far = function (c) { var a = WH.CARD[c]; return WH.reqOk(G, H, a) ? (WH.homes(G, H, a).length ? 2 : 1) : 0; };
+      var w = animalWhy(hs.slice().sort(function (x, y) { return far(y) - far(x); })[0]); if (w) return w; }   // only the card that gets furthest
     var why = { animals: 'no animal fits an empty enclosure you can afford', build: 'no building fits or you lack money', sponsors: 'no sponsor fits', cards: 'nothing to draw', assoc: 'no task you can do at this strength' }[k] || 'nothing to do with it now';
-    return WHR.actName(k) + ': ' + why + '.';
+    return act + ': ' + why + '.';
   }
   function nudge() { sfx('error'); var g = $('#wh-go'); if (g) { g.classList.remove('wh-shake'); void g.offsetWidth; g.classList.add('wh-shake'); } }
   var hooks = { render: [], act: [] };

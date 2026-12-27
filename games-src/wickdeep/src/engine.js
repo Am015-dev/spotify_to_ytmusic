@@ -844,7 +844,7 @@
     var cap = me && ready(tgt, 'cap') >= 0, deck = a.deck ? deckOf(G, fig(G, a.deck)) : deckOf(G, att), dr = drawFor(G, deck, adv ? 1 : dis ? -1 : 0, base, cap), pick = dr.pick, m = dr.m, other = dr.other;
     var sh = Math.max(0, shieldOf(G, tgt) - (a.pierce || 0) + X.shield(G, att, tgt, s));
     var dmg = m.nul ? 0 : Math.max(0, m.v - sh);
-    ev(G, { e: 'atk', a: att.id, t: tgt.id, base: base, mod: pick.map(function (c) { return c.v; }), other: other ? other.map(function (c) { return c.v; }) : null, adv: adv, dis: dis, near: dis && a.r && dist(att.pos, W.at(G, att.pos, tgt), G) === 1 ? 1 : 0, dk: a.deck || null, sh: sh, dmg: dmg, nul: m.nul, x2: m.x2 });
+    ev(G, { e: 'atk', a: att.id, t: tgt.id, base: base, pv: a.v, mod: pick.map(function (c) { return c.v; }), other: other ? other.map(function (c) { return c.v; }) : null, adv: adv, dis: dis, near: dis && a.r && dist(att.pos, W.at(G, att.pos, tgt), G) === 1 ? 1 : 0, dk: a.deck || null, sh: sh, dmg: dmg, nul: m.nul, x2: m.x2 });
     if (hi) att.dealt += dmg;
     if (tgt.asleep) W.wake(G, tgt);
     W.struck(G, att); W.pub.struck(G, att, tgt);
