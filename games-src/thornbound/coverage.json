@@ -138,7 +138,8 @@
      "published": 20,
      "ours": 20,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO",
+     "note": "compared card by card with the printed faces (content/solo-forge.json)"
     },
     {
      "what": "Solo: bid tokens (2, 5, 6, 7, 8, 9, 10, 12)",
@@ -152,14 +153,16 @@
      "published": 24,
      "ours": 24,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO",
+     "note": "compared card by card with the printed faces (content/solo-forge.json)"
     },
     {
      "what": "Solo: sides of the 30 two-sided difficulty cards",
      "published": 60,
      "ours": 60,
      "state": "in",
-     "source": "LIST"
+     "source": "PHOTO",
+     "note": "compared card by card with the printed faces (content/solo-forge.json)"
     },
     {
      "what": "Solo: wish cards",
