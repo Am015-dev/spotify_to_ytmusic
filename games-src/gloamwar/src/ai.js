@@ -465,7 +465,7 @@ WAR.threats = function (G, s) {   // enemy armies that can strike a place of min
     else adj(r).forEach(function (x) { if (!canAttackFrom(G, o, x)) return; var p = armyAt(G, r, s) ? WAR.odds(G, o, x, r).p : 1; if (!b || p > b.p) b = { from: x, to: r, p: p }; }); if (b && b.p >= 0.15) { b.vp = VP[REG[r].set]; out.push(b); } });
   return out.sort(function (a, b) { return b.p * b.vp - a.p * a.vp; });
 };
-WAR.PLAN_TEXT = { hunt: 'Hunts the relic', au: 'Marches on the Golden City', va: 'Marches on the Thrakans', west: 'Marches on the west', north: 'Marches on the north', relic: 'Slips the relic to the Furnace', war: 'Strikes at your strongholds', mix: 'Walks and strikes' };
+WAR.PLAN_TEXT = { hunt: 'Sends the Watch after the relic', au: 'Marches on the Golden City', va: 'Marches on the Thrakans', west: 'Marches on the west', north: 'Marches on the north', relic: 'Slips the relic to the Furnace', war: 'Strikes at your strongholds', mix: 'Walks and strikes' };
 WAR.hint = function (G, ms) {   // asked for: what the strong player would do now, and where
   var s = sideToAct(G), x = WAR.rank(G, s, ms || validMoves(G))[0], n = function (r) { return REG[r].n; }; if (!x) return null; var m = x.m, b;
   switch (m.a) {

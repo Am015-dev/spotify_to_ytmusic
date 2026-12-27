@@ -740,7 +740,9 @@ var WHP = (function () {
     return out;
   }
   function zoom(id) {
-    var w = el('div', 'wh-zoom'); w.appendChild(WHR.card(id, { big: true, G: G, seat: H, noInfo: true }));
+    // the needs list only for a card still to be had: in my hand or on the display. A card already played (mine or a rival's) has none
+    var mine = !!(G && G.pl[H] && (G.pl[H].hand.indexOf(id) >= 0 || G.disp.indexOf(id) >= 0));
+    var w = el('div', 'wh-zoom'); w.appendChild(WHR.card(id, { big: true, G: G, seat: H, noInfo: true, needs: mine }));
     var ws = cardWords(id);
     if (ws.length) { var dl = el('dl', 'wh-zwords'); dl.appendChild(el('div', 'wh-zwh', 'Words on this card'));
       ws.forEach(function (x) { dl.appendChild(el('dt', '', x[0])); dl.appendChild(el('dd', '', x[1])); }); w.appendChild(dl); }

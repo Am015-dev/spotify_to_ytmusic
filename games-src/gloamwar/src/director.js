@@ -8,7 +8,7 @@
    ?dir=0 turns it off; ?dirclock=N runs every director wait N times faster (DIR.log keeps virtual ms). */
 var DIR = { log: [], q: [], cur: null, waiting: null, mine: null, cap: '', off: /[?&]dir=0/.test(location.search), stretch: 0, lastTurn: [], turnShots: [], carry: null };
 DIR.clock = +((location.search.match(/[?&]dirclock=([\d.]+)/) || [])[1]) || 1;
-DIR.on = function () { return !!(!DIR.off && window.T2 && T2.active() && !UI.fast && G && !G.win); };
+DIR.on = function () { return !!(!DIR.off && window.T2 && T2.active() && !UI.fast && G && (!G.win || SIMPLE.pending)); };   // a result still on the table is read first, also when it ended the game
 DIR.auto = function (s) {   // ms a rested move stays by itself, longer for longer words; 0 = until your tap (Speed: Your tap, and the first game's stages)
   var m = PACE.mode(); if (T2.bagHeld()) return m === 'fast' ? 4000 : 0; if (m === 'tap') return 0; if (T2.bs && s && (s.battle2 || s.kind === 'result')) return m === 'fast' ? 900 : s.battle2 ? 1500 : 1700; var n = String((s && s.cap) || '').length + String((s && s.note) || '').length + (s && s.card && CARD[s.card] ? CARD[s.card].text.length : 0);
   return (m === 'fast' ? 1500 : 1900) + n * (m === 'fast' ? 12 : 30) + (s && s.side === T2.me() && !s.roll ? 700 : 0);
@@ -140,7 +140,7 @@ DIR.say1 = function (e, side) {   // one log line as a present-tense sentence (<
     case 'taint': var t = x.match(/\+(\d+)/); return 'The relic gains ' + (t ? T2.num(t[1]) + ' ' : '') + 'corruption';
     case 'heal': return 'The relic rests: corruption goes down';
     case 'card': return DIR.w10(who + (me ? ' play ' : ' plays ') + tail(/plays (.+)$/), who + (me ? ' play a card' : ' plays a card'));
-    case 'pol': if (/steps toward war/.test(x) && s) return DIR.w10(who + (me ? ' bring ' : ' brings ') + tail(/^(.+) steps toward war/) + ' nearer war', 'A nation steps toward war'); if (/wakes/.test(x)) return DIR.w10(tail(/^(.+?) wakes/) + ' wakes for war', 'A nation wakes for war'); return DIR.w10(who + (me ? ' call ' : ' calls ') + tail(/stir (.+)$/) + ' nearer war', who + (me ? ' call' : ' calls') + ' a nation nearer war');
+    case 'pol': if (/steps toward war/.test(x) && s) return DIR.w10(who + (me ? ' bring ' : ' brings ') + tail(/^(.+) steps toward war/) + ' nearer war', 'A nation steps toward war'); if (/steps back from war/.test(x)) return DIR.w10(x, 'A nation steps back from war'); if (/wakes/.test(x)) return DIR.w10(tail(/^(.+?) wakes/) + ' wakes for war', 'A nation wakes for war'); return DIR.w10(who + (me ? ' call ' : ' calls ') + tail(/stir (.+)$/) + ' nearer war', who + (me ? ' call' : ' calls') + ' a nation nearer war');
     case 'war': var n0 = tail(/^(.+) goes to war/), by = side || s; if (by !== s) return DIR.w10((by === T2.me() ? 'Your attack' : T2.rival() + '\'s attack') + ' brings ' + n0 + ' to war', 'The attack brings a nation to war'); return DIR.w10(who + (me ? ' bring ' : ' brings ') + n0 + ' to war', 'A nation goes to war!');   // the log names the nation's side; who moved is `side`
     case 'recruit': return (me ? 'You raise troops' : who + ' raises troops') + (tail(/ at (.+)$/) ? ' at ' + tail(/ at (.+)$/) : '');
     case 'hit': return DIR.w10(tail(/^(.+) takes/) + ' is hit', 'A town is hit');
@@ -178,7 +178,7 @@ DIR.preview = function (m, side) {
   if (round) { add(round.to || (G.pend && G.pend.d && G.pend.d.to)); }
   if (best && (best.e.k === 'war' || best.e.k === 'pol')) Object.keys(NATIONS).forEach(function (n) { if (best.e.x.indexOf(NATIONS[n].n) >= 0) { try { add(T2.capOf(n)); } catch (e) { } } });
   var win = ents.filter(function (e) { return e.k === 'win'; })[0];
-  if (win || c.win) { (G.scn && G.scn.goal && (G.scn.goal.rids || [G.scn.goal.rid]) || []).forEach(add); best = { e: win || { k: 'win', x: '' }, s: DIR.w10(String((win && win.x) || '').replace(/\.$/, ''), (c.win && c.win.side === T2.me() ? 'You win this chapter!' : T2.rival() + ' wins this chapter')) }; bp = 9; }
+  if (win || c.win) { (G.scn && G.scn.goal && (G.scn.goal.rids || [G.scn.goal.rid]) || []).forEach(add); best = { e: win || { k: 'win', x: '' }, s: DIR.w10(String((win && win.x) || '').replace(/\.$/, ''), (c.win && c.win.side === T2.me() ? 'You win this ' : T2.rival() + ' wins this ') + (G.scn ? 'chapter' : 'war')) }; bp = 9; }
   var cap = best ? DIR.w10(best.s) : '', loud = !!best && /^(death|reveal)$/.test(best.e.k);
   return { ents: ents, evs: evs, rids: rids.slice(0, 4), cap: cap, note: ((loud ? DIR.fate(ents, best.e.k) + ' ' : '') + DIR.why(c, evs, side)).trim(), loud: loud, pri: bp, round: round, hunt: hunt, moves: mv, battle: evs.some(function (e) { return e.k === 'battle'; }), c: c };
 };
@@ -238,7 +238,7 @@ DIR.doMove = function (s) {
 };
 DIR.done = function (s) {
   if (DIR.cur !== s) return; s.log.end = DIR.vt(); DIR.cur = null;
-  if (SIMPLE.pending === 'hunt' || SIMPLE.pending === 'round' && s.kind === 'result' && !SIMPLE.mround) {   // your tap was the Continue
+  if (SIMPLE.pending === 'hunt' || SIMPLE.pending === 'round' && (s.kind === 'result' && !SIMPLE.mround || G.win && !DIR.q.length)) {   // your tap was the Continue; nothing else asks for it once the war is over
     try { SIMPLE.act('cont'); } catch (e) { } }
   DIR.next();
 };
@@ -266,7 +266,7 @@ DIR.stage = function (m, byAI, auto) {
   if (byAI) DIR.lastDie = p.die || null;
   var carry = DIR.carry; DIR.carry = null; var roll = p.evs.some(function (e) { return e.k === 'roll'; });
   if (roll) {   // the roll: my dice first, they stay; then the rival's dice and how many of them hunt the relic
-    DIR.doMove({ m: m, byAI: true, auto: auto }); var n = G.hb.g, foe = T2.me() === 'D' ? T2.rival() + ' rolled. ' + (n ? DIR.up(T2.num(n)) + (n === 1 ? ' die hunts' : ' dice hunt') : 'No dice hunt') + ' your relic' : T2.rival() + ' rolled its dice';
+    DIR.doMove({ m: m, byAI: true, auto: auto }); var n = G.hb.g, foe = T2.me() === 'D' ? T2.rival() + ' rolled. ' + (n ? DIR.up(T2.num(n)) + (n === 1 ? ' die looks' : ' dice look') : 'No dice look') + ' for your relic' : T2.rival() + ' rolled its dice';
     DIR.push({ kind: 'roll', roll: 1, side: T2.me(), cap: 'Your dice. They stay here until you use them', rids: [], dur: 1100 });
     DIR.push({ kind: 'roll', roll: 2, side: other(T2.me()), cap: foe, rids: [], dur: 1100 }); return true;
   }

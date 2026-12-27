@@ -1,4 +1,4 @@
-/* What stands on the 3D island (?look=3d): places, thickets, plants, explorers, temple. Built from small round and square
+/* What stands on the 3D island: places, thickets, plants, explorers, temple. Built from small round and square
    parts after the drawings of pics.js: same colours, same brown ink line. Measures are those of the drawings: x from the middle (60 = 0), y up from
    the ground (76 = 0), z towards the eye. A place without a model of its own (the added boxes) and every guardian and idol is its own drawing,
    raised like a relief (relief()). Used by island3d.js only. */
@@ -79,7 +79,7 @@ window.VG3P = (() => { 'use strict';
   // ---------------------------------------------------------------- explorers and the temple
   const DARK = { '#2bb3a6': '#1c7f76', '#e9a22a': '#b1741a', '#d6493b': '#9c2f24', '#9a6ad6': '#6b459c', '#9a9486': '#6c675c' };
   const pawn = f => pile(p => { const d = DARK[f] || INK; p.turned([[0, 0], [27, 0], [27, 5], [17, 42], [10, 58], [0, 60]], f, 0, 0, 0, 16).ring(0, 4, 0, 26, 2.6, d, [Math.PI / 2, 0, 0]); p.ball(0, 70, 0, 15, 15, 0, sand, 14).ball(-6, 70, 14, 2.4, 3, 1.6, INK, 6).ball(6, 70, 14, 2.4, 3, 1.6, INK, 6); p.cyl(0, 77, -1, 28, 29, 4, d, 18).turned([[17, 0], [16.5, 11], [10, 19], [0, 21]], f, 0, 81, -1, 14); });
-  const temple = far => pile(p => { const R = far ? '#4f8f9a' : red; [[156, 24, 72], [120, 24, 58], [84, 22, 44]].forEach((a, i) => p.box(0, i * 24, -i * 3, a[0], a[1] + (i > 1 ? 2 : 0), a[2], i % 2 ? '#d9d3c2' : stone)); for (let i = 0; i < 12; i++) p.box(0, 0, 40 - i * 2.4, 27 - i * .5, 5.9 * (i + 1), 5, i % 2 ? '#f4ead2' : '#e4d8ba');
+  const temple = far => pile(p => { const R = far ? '#4f8f9a' : red; [[156, 24, 72], [120, 24, 58], [84, 22, 44]].forEach((a, i) => p.box(0, i * 24, -i * 3, a[0], a[1] + (i > 1 ? 2 : 0), a[2], i % 2 ? '#d9d3c2' : stone)); for (let i = 0; i < 12; i++) p.box(0, 0, 40 - i * 2.4, 40 - i * .8, 5.9 * (i + 1), 5, i % 2 ? '#fff3cf' : '#a88d5c');
     p.box(0, 70, -8, 56, 28, 34, '#d9d3c2'); door(p, 0, 70, 9.6, 20, 24); door(p, 0, 70, 11, 13, 19, '#ffd98a'); p.cyl(0, 98, -8, 6, 50, 20, R, 4, [0, Math.PI / 4, 0]).ball(0, 120, -8, 6, 6, 0, gold, 9); });
   // ---------------------------------------------------------------- a drawing raised like a relief: thick, round in the middle, lit like everything else
   function relief(svg, w, h, high, done) {
