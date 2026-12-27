@@ -30,6 +30,7 @@ function newGame(mode, o) {
   G = HB.newGame({ players, solo, seed: UI.seed != null ? UI.seed : undefined, boxes: cfg.boxes, spider: cfg.spider });
   if (o.camp) campTwist(o.camp);
   if (mode === 'tutorial') tutStage(G);
+  if (mode === 'first') HB.FIRST.setup(G, PNAMES[1]);   // the first game in four stages (first.js, stages.js)
   UI.seed = null;
   rivalClear(); UI.snap = null; UI.pvBack = null; UI.pvTab = null; UI.skipRival = false; UI.mode = mode; UI.cfg = cfg; UI.cards = []; UI.after = []; UI.rec = null; UI.recKey = ''; UI.pop = null; UI.sel = null; UI.fingerSeen = false; UI.passArm = 0; UI.over = null; UI.overShown = false; UI.lastAi = ''; UI.started = true; UI.focus = 0;
   UI.holder = hotSeat() ? -1 : -1;
@@ -40,7 +41,7 @@ function newGame(mode, o) {
   closePop(); fxClear(); try { GX.close(); } catch (e) { }
   kitNewGame();
   render(); schedule();
-  if (mode !== 'tutorial' && mode !== 'ai' && mode !== 'net' && !/[?&]scn=/.test(location.search) && !UI.noGoal && !o.camp) goalCard();   // Play: a one-card Goal before turn 1
+  if (mode !== 'tutorial' && mode !== 'first' && mode !== 'ai' && mode !== 'net' && !/[?&]scn=/.test(location.search) && !UI.noGoal && !o.camp) goalCard();   // Play: a one-card Goal before turn 1
   return G;
 }
 function kitNewGame() { GX.undo.clear(); recapSeats(); UI.t0 = Date.now(); UI.resultDone = false; UI.earned = null; }
