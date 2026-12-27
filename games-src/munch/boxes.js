@@ -8,7 +8,7 @@ const BX=(function(){
   const duns=k=>k==='base'?[]:DUNS.filter(d=>(d.box||'e')===k&&!d.own&&d.only!=='short');
   const again=k=>{const m={};(XCOPY[k]||[]).forEach(q=>{const n=Array.isArray(q)?q[0]:q;m[n]=(m[n]||0)+1});return Object.entries(m)};
   const total=k=>cards(k).reduce((s,c)=>s+copies(c),0)+(XCOPY[k]||[]).length+duns(k).length;
-  const BOOK={base:168,a:112,b:112,c:112,d:112,e:36,f:112,g:112,h:36,i:112};   // the number of cards in the published box; the page counts ours against it
+  const BOOK={base:168,a:108,b:112,c:112,d:112,e:36,f:112,g:112,h:36,i:112};   // (the first box: 108 printed cards and 4 blanks) the number of cards in the published box; the page counts ours against it
   // as printed: kind, numbers and effect are the published ones (pub:2, and the copies of base cards). The rest of a box is our own design, and the page says so.
   const printed=k=>k==='base'?total(k):cards(k).filter(c=>c.pub===2).reduce((s,c)=>s+copies(c),0)+(XCOPY[k]||[]).length+duns(k).filter(d=>d.pub===2).length;
   const of=k=>{const p=printed(k),r=total(k)-p;return `${p} of ${BOOK[k]} cards as printed${r?`, ${r} of our own`:''}`};
