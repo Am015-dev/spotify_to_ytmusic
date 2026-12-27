@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "emberclimb",
+  "title": "Compared card by card",
+  "items": [
+   "The claw pack holds the eight printed claws: each one you play in a fight hits harder",
+   "Our own second box with four heroes is out, and the second chapter has a printed boss",
+   "The maps of acts 2 and 3 now have the printed rooms and paths",
+   "Foes, prices, events, two cards, a relic and a blessing corrected to the printed ones",
+   "On a phone the Join buttons no longer cover rooms"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "kaiten-kitchen",
   "title": "The bowl's printed colour",
   "items": [
@@ -376,16 +389,6 @@
    "All other maps and the outpost tiles were compared: no difference",
    "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
    "Both goals we were not sure about are right as they were"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "emberclimb",
-  "title": "Only printed cards",
-  "items": [
-   "The claw pack holds the eight printed claws: each one you play in a fight hits harder",
-   "Our own second box with four heroes is out, and the second chapter has a printed boss"
   ],
   "check": ""
  },

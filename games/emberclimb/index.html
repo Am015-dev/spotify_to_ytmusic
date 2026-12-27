@@ -757,7 +757,7 @@ body:not(.hints-on):not(.learn) :is(.w4pv,.w4hb,.w4ntag:not(.key),.toast){displa
 /* the map */
 #map .w7now{bottom:8px}
 #map>.ov{z-index:8}
-#map .tvtools{position:absolute;left:0;top:0;z-index:6;display:flex;flex-direction:column;gap:4px;align-items:flex-start}#map .tvtools .btn,#map .tvtools .seg button{min-width:0;min-height:44px;font-size:16px;padding:6px 14px 8px}#map .tvtools .tvjoin{flex-direction:column;align-items:flex-start}.node .tvhid{position:relative;font-size:22px;color:#fff}
+#map .tvtools{position:absolute;left:0;top:0;z-index:6;display:flex;flex-direction:column;gap:4px;align-items:flex-start}#map .tvtools .btn,#map .tvtools .seg button{min-width:0;min-height:44px;font-size:16px;padding:6px 14px 8px}#map .tvtools .tvjoin{flex-direction:column;align-items:flex-start}#map.ph .tvtools{right:0}#map.ph .tvtools .tvjoin{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px}.node .tvhid{position:relative;font-size:22px;color:#fff}
 html body .gxst-q{display:none!important}
 .hide{position:absolute;left:50%;top:14px;bottom:66px;aspect-ratio:1518/1188;transform:translateX(-50%)}.hide .skin{position:absolute;inset:0;object-fit:fill}.hide>.in{position:absolute;inset:6% 8% 5.5%}.hide>.in canvas{position:absolute;inset:0;width:100%;height:100%}
 .node{position:absolute;width:calc(var(--s)*1.18);height:var(--s);transform:translate(-50%,-50%)}.node>.tvp{position:absolute;inset:-8% -6%;width:112%;height:116%}.node .w485ni{position:absolute;left:24%;top:17%;width:46%;height:56%;color:#1c0f07}.node:is(.t-e,.t-b,.t-s) .w485ni{color:#fbeccb}.node.t-b{width:calc(var(--s)*1.6);height:calc(var(--s)*1.35)}.node.vis:not(.here){filter:brightness(.62) saturate(.5)}.node.glow{z-index:3}.node.glow>.tvp{animation:tvnod 1.5s ease-in-out infinite}.node .tvring{display:block;left:-34%;width:166%;bottom:-27%;height:140%}
@@ -4023,7 +4023,7 @@ function GXBOX(C){
     setup: function () { try { GX.close(); } catch (e) { } UI.mode = 'title'; UI.sub = ''; try { localStorage.removeItem('ec-extras1'); } catch (e) { } UI.render(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
     checks: [{ kind: 'fn', name: 'only the named gap is missing: the 10 blank cards', fn: function () { var m = BXP.missing().join(', '); return m === 'Crowdfunding extras: the claw pack 8 of 18 cards' || m; } },
       { kind: 'tap', sel: '.bplist [data-bpsw="x1"]', name: 'leave one expansion out', state: function () { return BXP.on('x1'); }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
-      { kind: 'tap', sel: '[data-bpbox="base"]', name: 'see the base box', state: function () { return (document.querySelector('.bph p') || {}).textContent || ''; }, expect: function (a, b) { return /^799 of 799 cards/.test(b) || b; } },
+      { kind: 'tap', sel: '[data-bpbox="base"]', name: 'see the base box', state: function () { return (document.querySelector('.bph p') || {}).textContent || ''; }, expect: function (a, b) { return /^800 of 800 cards/.test(b) || b; } },
       { kind: 'fn', name: 'every card has its picture', fn: function () { var bad = [].filter.call(document.querySelectorAll('.bpcards [data-bpcard]'), function (c) { return !c.querySelector('.bpp .card, .bpp img, .bpp .has, .bpp [data-lend]'); }).map(function (c) { return c.dataset.bpcard; }); return !bad.length || bad.slice(0, 12).join(' '); } },
       { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }] });
   // W420: boss intro overlay (video when listed in MEDIA_VIDEO, else the zooming still) with Skip
@@ -4322,7 +4322,7 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   c('conjure', 'Blade of Light', 'P', 'r', 'X', [['power', 'blade', { n: 1, k: 'x', m: 1 }]], { o: [['power', 'blade', { n: 2, k: 'x', m: 1 }]] }, 'sword made of sunlight in an open hand', '', { img: 'm-judgment' });
   // ---------- colourless (22): sold by the merchant and given by some events
   hero = 'n';
-  c('finesse', 'Finesse', 'S', 'u', 0, [['blk', 1], ['draw', 1]], { o: [['blk', 2], ['draw', 1]] }, 'light-footed step over a rope', 'x');
+  c('finesse', 'Finesse', 'S', 'u', 0, [['blk', 1], ['draw', 1]], { o: [['blk', 1], ['draw', 1]], f: '' }, 'light-footed step over a rope', 'x');
   c('good-instincts', 'Good Instincts', 'S', 'u', 0, [['blkany', 1]], { o: [['blkany', 2]] }, 'eyes opening wide in a dark corridor');
   c('flash', 'Flash of Steel', 'A', 'u', 0, [['dmg', 1], ['draw', 1]], { f: '' }, 'blade leaving its sheath in a blink', 'x', { img: 's-strike' });
   c('swift-strike', 'Swift Kick', 'A', 'u', 0, [['dmg', 1], ['swaprow']], { o: [['dmg', 2], ['swaprow']] }, 'boot in mid air', '', { img: 'm-wheel-kick' });
@@ -4457,7 +4457,7 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   r('clockwork-sky', 'Clockwork Sky', 'b', 0, 'Now: 4 card rewards.', { now: { card: 4 } }, 'model of planets on brass arms', 1, 'dawnstone');
   r('strange-box', 'Strange Box', 'b', 0, 'Now: transform 3 cards.', { now: { xform: 3 } }, 'small box with light in the gap', 1, 'pocket-satchel');
   r('gale-cloak', 'Gale Cloak', 'b', 0, 'Draw 1 more card each turn.', { dr: 1 }, 'wind-tossed travelling cloak with a brooch');
-  r('snake-eye', 'Snake Eye', 'b', 0, 'Die 1-2: draw 2. Die 3-4: 1 energy. Die 5: next card costs 2. Die 6: it costs 0.', { alt: [{ faces: [1, 2], do: [['draw', 2]] }, { faces: [3, 4], do: [['nrg', 1]] }, { faces: [5], do: [['nc', 2]] }, { faces: [6], do: [['next0']] }] }, 'yellow slit eye in amber', 'n', 'gold-tooth');
+  r('snake-eye', 'Snake Eye', 'b', 0, 'Die 1-2: draw 2. Die 3-4: 1 energy. Die 5-6: 1 Dazed on your draw pile.', { alt: [{ faces: [1, 2], do: [['draw', 2]] }, { faces: [3, 4], do: [['nrg', 1]] }, { faces: [5, 6], do: [['daze', 1]] }] }, 'yellow slit eye in amber', 1, 'gold-tooth');
   r('dry-cork', 'Dry Cork', 'b', 0, '1 more energy each turn. You gain no potions.', { en: 1, no: 'pot' }, 'cork on a chain', 1, 'candle-stub');
   r('doll-house', 'Doll House', 'b', 0, 'Now: a card, a potion, 3 gold and an upgrade.', { now: { card: 1, pot: 1, gold: 3, upg: 1 } }, 'tiny lit house on a palm', 1, 'lantern');
   r('pocket-satchel', 'Pocket Satchel', 'b', 0, 'After each fight: a potion.', { ec: { pot: 1 } }, 'small canvas satchel with brass buckles');
@@ -4493,13 +4493,13 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   function b(x, y, z) { B.push({ red: RED, o: [x, y, z], pub: 1 }); }
   var UPG = o('Upgrade a card', { upg: 1 }), REM = o('Remove a card', { rem: 1 }), XF = o('Transform a card', { xform: 1 }), G5 = o('5 gold', { gold: 5 }), P3 = o('3 potions', { pot: 3 }), RR = o('The top rare card', { rnd1r: 1 }), CA = o('A card', { card: 1 }), CL = o('A colourless card', { cless: 1 });
   b(UPG, REM, o('Lose 2 HP: 10 gold', { hp: -2, gold: 10 })); b(UPG, RR, o('10 gold and a Curse', { gold: 10, curse: 1 })); b(UPG, G5, o('A relic and a Curse', { relic: 1, curse: 1 })); b(UPG, P3, o('A Curse: a rare card', { curse: 1, rare: 1 })); b(P3, CA, o('Lose 3 gold: a relic', { gold: -3, relic: 1 }));
-  b(REM, XF, o('Lose 2 HP: a relic', { hp: -2, relic: 1 })); b(G5, RR, o('Lose 3 gold: a rare card', { gold: -3, rare: 1 })); b(UPG, P3, o('Lose 2 HP: upgrade 2 random cards', { hp: -2, rupg: 2 })); b(XF, G5, o('Lose 3 HP: remove 2 cards', { hp: -3, rem: 2 })); b(RR, CA, o('Lose 2 HP: remove 2 cards', { hp: -2, rem: 2 }));
+  b(REM, XF, o('Lose 2 HP: a relic', { hp: -2, relic: 1 })); b(G5, RR, o('Lose 3 gold: a rare card', { gold: -3, rare: 1 })); b(UPG, P3, o('Lose 2 HP: upgrade 2 random cards', { hp: -2, rupg: 2 })); b(XF, G5, o('Lose 3 gold: remove 2 cards', { gold: -3, rem: 2 })); b(RR, CA, o('Lose 2 HP: remove 2 cards', { hp: -2, rem: 2 }));
   b(RR, XF, o('A Curse: upgrade 2 random cards', { curse: 1, rupg: 2 })); b(REM, G5, o('Lose 3 gold: upgrade 2 random cards', { gold: -3, rupg: 2 })); b(REM, XF, o('Lose 3 HP: transform 2 cards', { hp: -3, xform: 2 })); b(REM, P3, o('5 gold, a card and a Curse', { gold: 5, card: 1, curse: 1 }));
   b(CL, XF, o('Lose 2 HP: 10 gold', { hp: -2, gold: 10 })); b(CL, REM, o('Lose 2 HP: a rare card', { hp: -2, rare: 1 })); b(CL, RR, o('Lose 3 gold: a relic', { gold: -3, relic: 1 })); b(CL, UPG, o('Lose 3 gold: remove 2 cards', { gold: -3, rem: 2 })); b(CL, P3, o('A Curse: transform 2 cards', { curse: 1, xform: 2 })); b(XF, G5, o('A Curse: 2 colourless cards', { curse: 1, cless: 2 }));
   EC.ITEMS = { RELICS: R, POTIONS: P, BLESS: B };
 })();
 
-// Emberclimb events: 41 different cards, 51 in the three decks as in the box (act 1 / 2 / 3: 12 / 14 / 12, plus 6 / 5 / 2 from ascension 3; one needs the colourless cards).
+// Emberclimb events: 41 different cards, 52 in the three decks as in the box (act 1 / 2 / 3: 12 / 14 / 12, plus 6 / 5 / 3 from ascension 3; one needs the colourless cards).
 // Effects and numbers are the published ones, names, sentences and pictures ours. Every hero chooses one option, except party cards (one choice for all). pub as in cards.js.
 // option: do = what happens, pre = the same before a roll, roll = six results of the die, need + cost = what it takes (gold | relic | pot | ur | mask), ask = the player picks what to
 //   give, after = the player gives a relic afterwards, two = a second, different option may follow, others / oc = one option per other hero / other class, rr = the relic drawn blind.
@@ -4529,12 +4529,12 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   // act 1, from ascension 3
   e(1, 'sudden-fight', 'Not Alone', 'Eyes in the dark. Too late to turn back.', 'pairs of glowing eyes in a black corridor', [o('Fight', { fight: 'm' })], { party: 1 });
   e(1, 'wandering-tinker', 'Wandering Tinker', 'A tinker opens the cart.', 'cheerful tinker with a cart of pots and gadgets', [o('Trade', { shop: 1 })], { party: 1 });
-  e(1, 'stranded-caravan', 'Stranded Caravan', 'A broken cart, a still guard. Something moves inside.', 'wrecked merchant cart in a forest road', [o('Search and roll: 1-2 an elite fight, 3-4 2 gold each, 5-6 a relic for one', {}, { roll: R({ fight: 'e' }, { gold: 2 }, { one: { relic: 1 } }) })], { party: 1 });
+  e(1, 'stranded-caravan', 'Stranded Caravan', 'A broken cart, a still guard. Something moves inside.', 'wrecked merchant cart in a forest road', [o('Search and roll: 1-2 an elite fight, 3-4 2 gold each, 5-6 a relic for one', {}, { roll: R({ fight: 'e' }, { gold: 2 }, { one: { relic: 1 } }) }), LEAVE], { party: 1 });
   e(1, 'whispering-well', 'Whispering Well', 'It wants a little blood.', 'old stone well with blue mist and a coin', [o('Lose 1 HP and roll: 1-2 again or leave, 3-4 2 gold, 5-6 a relic', {}, { pre: { hp: -1 }, roll: R({ more: 1 }, { gold: 2 }, { relic: 1 }) }), LEAVE]);
   e(1, 'hungry-floor', 'Hungry Floor', 'The mud wants something. It hides something too.', 'mud with teeth', [o('Reach in: 3 gold, lose 2 HP', { gold: 3, hp: -2 }), o('Reach deeper: a relic and a Curse', { relic: 1, curse: 1 }), o('Let it be: lose 1 gold', { gold: -1 })]);
   // act 2
-  e(2, 'talking-skull', 'Talking Skull', 'It knows what you want. It wants blood.', 'skull with candle eyes on a book pile', [o('Lose 1 HP: a potion', { hp: -1, pot: 1 }, { two: 1 }), o('Lose 1 HP: 3 gold', { hp: -1, gold: 3 }, { two: 1 }), o('Lose 1 HP: a card', { hp: -1, card: 1 }, { two: 1 })]);
-  e(2, 'old-friend', 'Old Friend', 'You have met before. He never forgets a gift.', 'one-eyed traveller with a sack', [pay(4, 'a relic', { relic: 1 }), o('Give a relic: get another', { relic: 1 }, { need: 'relic', ask: 'relic' }), o('Give an uncommon or rare card: a relic', { remu: 1, relic: 1 }, { need: 'ur' }), LEAVE], { img: 'event-wandering-tinker' });
+  e(2, 'talking-skull', 'Talking Skull', 'It knows what you want. It wants blood.', 'skull with candle eyes on a book pile', [o('Lose 1 HP: a potion', { hp: -1, pot: 1 }, { two: 1 }), o('Lose 1 HP: 2 gold', { hp: -1, gold: 2 }, { two: 1 }), o('Lose 2 HP: a card', { hp: -2, card: 1 }, { two: 1 })]);
+  e(2, 'old-friend', 'Old Friend', 'You have met before. He never forgets a gift.', 'one-eyed traveller with a sack', [pay(4, 'a relic', { relic: 1 }), o('Give a relic: get another', { relic: 1 }, { need: 'relic', ask: 'relic' }), o('Give an uncommon or rare card: a relic', { remu: 1, relic: 1 }, { need: 'ur' }), o('Leave: you have nothing to give', {}, { need: 'stuck' })], { img: 'event-wandering-tinker' });
   e(2, 'tooth-puller', 'Fine Tailor', 'He looks at your pack and sighs.', 'grinning man with pliers and a stool', [pay(2, 'upgrade a card', { upg: 1 }), pay(3, 'remove a card', { rem: 1 }), pay(5, 'remove one and upgrade one', { rem: 1, upg: 1 }), o('Punch him: lose 1 HP', { hp: -1 })]);
   e(2, 'cursed-chest', 'Dark Book', 'The pages turn by themselves.', 'iron-bound chest leaking purple smoke', [o('Take it: a rare card and a Curse', { rare: 1, curse: 1 }), o('Read: the top rare card, lose 2 HP', { rnd1r: 1, hp: -2 }), o('Skim: a card, lose 1 HP', { card: 1, hp: -1 })]);
   e(2, 'sphere-room', 'The Arena', 'The crowd is loud. The gate falls shut.', 'two round stone guards beside a chest', [o('Warm up: a fight', { fight: 'm' }), o('Main show: an elite fight', { fight: 'e' })], { party: 1 });
@@ -4543,7 +4543,7 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   e(2, 'back-alley-gambler', 'The Wager', 'Two knights circle. Pick your side.', 'hooded gambler at a barrel table with dice', [pay(2, 'roll 4-6: 6 gold', {}, { roll: BET }), o('Bet a relic: roll 4-6: 6 gold', {}, { need: 'relic', ask: 'relic', roll: BET }), o('Bet a potion: roll 4-6: 6 gold', {}, { need: 'pot', ask: 'pot', roll: BET }), LEAVE]);
   e(2, 'herb-witch', 'Herb Witch', 'She does not like people who only look.', 'smiling old woman stirring a bubbling green pot', [pay(1, 'a potion', { pot: 1 }), pay(2, '2 potions', { pot: 2 }), o('Leave: she kicks you, lose 1 HP', { hp: -1 })], { img: 'event-wandering-tinker' });
   e(2, 'hungry-shade', 'Hungry Shade', 'It collects things.', 'thin shade with many pockets', [o('Give a random relic: a rare card', { giverelic: 1, rare: 1 }, { need: 'relic' }), o('Give a potion: the top rare card', { rnd1r: 1 }, { need: 'pot', ask: 'pot' }), LEAVE]);
-  e(2, 'ash-choir', 'Ash Choir', 'They sing with your voice.', 'grey singers without faces', [o('Hum along: upgrade a card, lose 1 HP', { upg: 1, hp: -1 }), o('Sing: transform 2 cards, lose 2 HP', { xform: 2, hp: -2 })]);
+  e(2, 'ash-choir', 'Ash Choir', 'They sing with your voice.', 'grey singers without faces', [o('Hum along: upgrade a card, lose 1 HP', { upg: 1, hp: -1 }), o('Sing: transform 2 cards, lose 2 HP', { xform: 2, hp: -2 }), LEAVE]);
   e(2, 'grave-goods', 'Golden Altar', 'A little is fine. More is theft.', 'open graves with golden things', [o('Pray: 2 gold', { gold: 2 }), o('Rob it: 7 gold and a Curse', { gold: 7, curse: 1 })]);
   e(2, 'beggar', 'The Beggar', 'Two coins, stranger?', 'beggar in a doorway with a clever smile', [pay(2, 'remove a card', { rem: 1 }), LEAVE]);
   // act 2, from ascension 3
@@ -4553,7 +4553,7 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   e(3, 'last-shrine', 'Last Shrine', 'The wind has put out all but one candle.', 'windy shrine with one candle', [o('Pray: remove a card', { rem: 1 }), o('Cleanse: remove all your Curses', { decurse: 1 })], { img: 'event-ember-shrine' });
   e(3, 'falling', 'Falling', 'The floor is gone. One thing slips away.', 'climber falling past stairs with cards flying', [o('Let go: remove 1 of 3 random cards', { fall: 1 })]);
   e(3, 'mask-trader', 'Mask Trader', 'A man with too many faces.', 'smiling man holding a row of masks', [o('Take one, give one: gain a relic, then lose one', { relic: 1 }, { after: 'relic' }), o('Swap relics with', {}, { others: 1, need: 'relic' })]);
-  e(3, 'masked-gang', 'Masked Tomb', 'A red mask lies on the lid.', 'three bandits in red masks on a bridge', [o('Offer all your gold: a relic each', { allgold: 1, relic: 1 }), o('Wear the Red Scarf: 6 gold each', { gold: 6 }, { need: 'mask' })], { party: 1 });
+  e(3, 'masked-gang', 'Masked Tomb', 'A red mask lies on the lid.', 'three bandits in red masks on a bridge', [o('Offer all your gold: a relic each', { allgold: 1, relic: 1 }), o('Wear the Red Scarf: 6 gold each', { gold: 6 }, { need: 'mask' }), LEAVE], { party: 1 });
   e(3, 'stone-face', 'Stone Face', 'A giant stone mouth waits.', 'giant carved stone head with an open mouth', [o('Give a relic: gold for its price', { price: 1 }, { need: 'relic', ask: 'relic' }), o('Step in: heal fully, then lose 2 HP', { full: 1, hp: -2 })]);
   e(3, 'mind-garden', 'Mind Garden', 'Your own thoughts, in bloom.', 'huge flowers with faces in a dark cave', [o('We are rich: 5 gold each', { gold: 5 }), o('We are healthy: heal fully, a Curse each', { full: 1, curse: 1 }), o('We are awake: upgrade 2 cards, lose 3 HP each', { upg: 2, hp: -3 }), o('We are war: fight a boss of act 1 for a relic and a card', { fight: 'b1' })], { party: 1 });
   e(3, 'winding-halls', 'Winding Halls', 'The same door, again and again.', 'endless corridor bending back into itself', [o('Embrace it: 2 random cards', { rnd: 2 }), o('Press on: heal 3, gain a Curse', { heal: 3, curse: 1 }), o('Find the way back: lose 2 HP', { hp: -2 })]);
@@ -4566,7 +4566,7 @@ var EC = (typeof EC !== "undefined") ? EC : {};
     2: ['talking-skull', 'old-friend', 'wind-wheel', 'tooth-puller', 'cursed-chest', 'sphere-room', 'silent-forge', 'note-in-wall', 'back-alley-gambler', 'herb-witch', 'hungry-shade', 'ash-choir', 'grave-goods', 'beggar'],
     '2a': ['sudden-fight', 'sudden-fight', 'wandering-tinker', 'white-tomb', 'blood-price-door'],
     3: ['bone-fire', 'wind-wheel', 'last-shrine', 'falling', 'note-in-wall', 'mask-trader', 'masked-gang', 'stone-face', 'mind-garden', 'winding-halls', 'secret-door', 'sensory-stone'],
-    '3a': ['wandering-tinker', 'sudden-fight']
+    '3a': ['wandering-tinker', 'sudden-fight', 'sudden-fight']
   };
   EC.EVENTSET = E;
 })();
@@ -4589,7 +4589,7 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   // ---------- act 1
   f('hex-acolyte', 1, 'Hex Acolyte', 9, [{ atk: 1, str: 1 }], {}, 'cultist in a feathered hood chanting by a candle');
   var g3 = { atk: 3, blk: 1 }, g4 = { atk: 4 }, gb = { blk: 2, str: 1 }, gB = { blk: 3, str: 1 };
-  f('gnawer', 1, 'Gnawer', 10, die(g3, g4, gb), { vr: { f: { hp: 7, pat: die(gb, { atk: 2, blk: 1 }, { atk: 3 }) }, h: { hp: 7, pat: die({ atk: 2, blk: 1 }, gb, { atk: 3 }) }, t: { pat: die(gB, g3, g4) }, s0: { pat: die(g4, gB, g3) }, s1: { pat: die(g3, g4, gB) } }, sup: ['s0', 's1'] }, 'oversized scruffy rat showing yellow teeth');
+  f('gnawer', 1, 'Gnawer', 10, die(g3, g4, gb), { vr: { f: { hp: 8, pat: die(gb, { atk: 2, blk: 1 }, { atk: 3 }) }, h: { hp: 7, pat: die({ atk: 2, blk: 1 }, gb, { atk: 3 }) }, t: { pat: die(gB, g3, g4) }, s0: { pat: die(g4, gB, g3) }, s1: { pat: die(g3, g4, gB) } }, sup: ['s0', 's1'] }, 'oversized scruffy rat showing yellow teeth');
   f('rust-tick', 1, 'Rust Tick', 4, die({ str: 1 }, { atk: 2 }, { atk: 2 }), { curl: 2, vr: { f: { hp: 3, pat: die({ str: 1 }, { atk: 2 }, { atk: 1 }) }, s0: { hp: 3, pat: die({ atk: 2 }, { atk: 1 }, { str: 1 }) } }, sup: ['s0'] }, 'rust-coloured tick the size of a dog');
   f('moss-tick', 1, 'Moss Tick', 3, die({ atk: 1 }, { weak: 1 }, { atk: 2 }), { curl: 2, vr: V(3, [[{ atk: 1 }, { weak: 1 }, { atk: 2 }], [{ atk: 2 }, { atk: 1 }, { weak: 1 }]]), sup: ['s0', 's1'], img: 'rust-tick' }, 'moss-green tick the size of a dog');
   f('ooze-drop', 1, 'Ooze Drop', 3, [{ atk: 1 }], { img: 'bile-blob' }, 'small drop of yellow ooze with two eyes');
@@ -4597,7 +4597,7 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   f('spine-slug', 1, 'Spine Slug', 5, die(pv, pd, a2), { vr: V(5, [[pv, pd, a2], [pd, pv, a2], [pv, a2, pd], [a2, pd, pv]]), sup: ['s0', 's1', 's2', 's3'], img: 'mire-slug' }, 'slug covered in sharp grey spines');
   f('mire-slug', 1, 'Mire Slug', 5, die(a2, mw, md), { vr: V(5, [[a2, mw, md], [md, a2, mw], [mw, md, a2], [mw, a2, md]]), sup: ['s0', 's1', 's2', 's3'] }, 'fat grey-green slug with eyestalks on a swamp log');
   var bw = { atk: 1, weak: 2 }, bs = { atk: 3, add: SL(2) };
-  f('bile-blob', 1, 'Bile Blob', 8, [{ atk: 1, all: 1 }, { atk: 4, add: DZ }, { call: 'mire-slug' }], { A: [{ min: 7, hp: 9, pat: [{ atk: 2, all: 1 }, { atk: 4, add: D2 }, { call: 'mire-slug' }] }], vr: V(10, [[bw, g4, bs], [g4, bs, bw], [bs, bw, g4]]), sup: ['s0', 's0', 's1', 's2'] }, 'quivering yellow blob of acid with floating bones');
+  f('bile-blob', 1, 'Bile Blob', 8, [{ atk: 1, all: 1 }, { atk: 4, add: DZ }, { call: 'mire-slug' }], { A: [{ min: 7, hp: 9, pat: [{ atk: 2, all: 1 }, { atk: 4, add: D2 }, { call: 'mire-slug' }] }], vr: V(12, [[bw, g4, bs], [g4, bs, bw], [bs, bw, g4]]), sup: ['s0', 's0', 's1', 's2'] }, 'quivering yellow blob of acid with floating bones');
   var vw = { atk: 2, weak: 1 }, a3 = { atk: 3 }, iv = { atk: 2, vuln: 1, last: 1 }, L = function (s) { return Object.assign({}, s, { last: 1 }); };
   f('snare-vine', 1, 'Snare Vine', 10, die(vw, a3, md), { vr: V(10, [[vw, md, a3], [vw, a3, md], [md, vw, a3], [a3, vw, md]]), sup: ['s0', 's1', 's2', 's3'] }, 'thorny vine bundle with a grasping tendril');
   f('ash-imp', 1, 'Ash Imp', 10, die(md, iv, a3), { vr: V(10, [[L(md), iv, L(a3)], [L(a3), L(md), iv], [L(a3), iv, L(md)], [iv, L(a3), L(md)]]), sup: ['s0', 's1', 's2', 's3'] }, 'small black imp with ember eyes and bat wings');
@@ -4605,7 +4605,7 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   f('gape-grub-b', 1, 'Pale Grub', 5, die({ str: 2 }, a2, { atk: 1, all: 1, str: 1 }), { deathVuln: 1, img: 'gape-grub' }, 'smaller wide-mouthed pale grub');
   var LV = { steal: 2, leave: 1 };
   f('coin-snatcher', 1, 'Coin Snatcher', 9, [a2, g3, LV], { A: [{ min: 7, hp: 7 }], img: 'ash-imp' }, 'hooded thief hugging a coin sack');
-  f('mad-imp', 1, 'Mad Imp', 4, [{ atk: 1 }], { rage: 1, img: 'ash-imp' }, 'red imp shaking with anger');
+  f('mad-imp', 1, 'Mad Imp', 4, [{ atk: 1 }], { vr: { s: { hp: 5 } }, rage: 1, img: 'ash-imp' }, 'red imp shaking with anger');
   f('sly-imp', 1, 'Sly Imp', 2, [a2], { img: 'ash-imp' }, 'thin imp with a knife behind its back');
   f('fat-imp', 1, 'Fat Imp', 3, [{ atk: 1, all: 1 }], { img: 'ash-imp' }, 'round imp with a club');
   f('hat-imp', 1, 'Hat Imp', 4, [{ g: 1, idle: 1, say: 'mumbles' }, { atk: 3, all: 1 }], { img: 'ash-imp' }, 'imp with a tall wizard hat');
@@ -4626,7 +4626,7 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   var kb = { blkFor: ['bone-caller', 3] };
   f('grave-knight', 2, 'Grave Knight', 15, die(a3, kb), { fury: 'bone-caller', pat2: [a3], vr: { b: { pat: die(kb, a3) } } }, 'rusted skeleton knight with a cracked tower shield');
   var ca = { atk: 2, weak: 1 }, ch = { healAll: 3 }, cs = { strAll: 1, last: 1 };
-  f('bone-caller', 2, 'Bone Caller', 10, die(ch, ca, cs), { vr: V(10, [[ch, ca, cs], [ca, cs, ch]]), sup: ['s0', 's1'] }, 'hunched necromancer rattling a staff of bones');
+  f('bone-caller', 2, 'Bone Caller', 12, die(ch, ca, cs), { vr: V(12, [[ch, ca, cs], [ca, cs, ch]]), sup: ['s0', 's1'] }, 'hunched necromancer rattling a staff of bones');
   var bt = { atk: 1, hits: 2 }, s1 = { str: 1 };
   f('cellar-bat', 2, 'Cellar Bat', 5, die(bt, s1, a3), { fly: 1, vr: V(4, [[s1, bt, a3], [s1, a3, bt], [a3, bt, s1]]), sup: ['s0', 's1', 's2'], img: 'skyclaw' }, 'big bat with a torn ear');
   f('stone-orb', 2, 'Stone Orb', 5, [{ atk: 2, blk: 5 }, { atk: 5 }], { keepBlk: 1, b0: 10, img: 'sleeper-statue' }, 'round stone guard with a glowing slit');
@@ -4653,7 +4653,7 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   f('push-stone', 3, 'Push Stone', 7, die({ atk: 1, add: D2 }, a3), { vr: V(7, [[a3, { atk: 1, add: D2 }]]), sup: ['s0'], img: 'gate' }, 'floating blue stone with rings');
   var wd = { atk: 3, add: DZ, str: 1 }, w2 = { atk: 2, str: 2 };
   f('orb-walker', 3, 'Lamp Walker', 22, die(wd, w2), { vr: { b: { pat: die(w2, wd) } }, img: 'iron-warden' }, 'tall thin walker holding a lamp orb');
-  f('tower-root', 3, 'Tower Root', 17, [{ g: 1, idle: 1, say: 'digs in' }, { die: [{ atk: 2, then: { atk: 3, all: 1 } }, { atk: 4, then: { atk: 2, all: 1 } }] }], { img: 'snare-vine' }, 'pillar of roots with one eye');
+  f('tower-root', 3, 'Tower Root', 28, [{ g: 1, idle: 1, say: 'digs in' }, { die: [{ atk: 2, then: { atk: 3, all: 1 } }, { atk: 4, then: { atk: 2, all: 1 } }] }], { img: 'snare-vine' }, 'pillar of roots with one eye');
   f('fading-giant', 3, 'Fading Giant', 99, [{ g: 1, atk: 6 }, { g: 1, atk: 9 }, { g: 1, atk: 12 }, { atk: 15, boom: 1 }], { shift: 1, img: 'ashen-wraith' }, 'see-through giant falling to dust');
   f('flesh-knot', 3, 'Restless Knot', 17, die({ vuln: 1, all: 1, last: 1 }, { add: D2, all: 1 }, { atk: 3, hits: 2 }, { atk: 5, blk: 5 }, { atk: 7 }, { atk: 4, weak: 1 }), { react: 1, img: 'bile-blob' }, 'writhing knot of arms and eyes');
   f('great-maw', 3, 'Great Maw', 28, [{ g: 1, vuln: 1, all: 1, last: 1 }, { atk: 2, hits: 3 }, { str: 2 }, { atk: 6 }], { pub: 'h', A: [{ min: 7, pat: [{ g: 1, atk: 2, vuln: 1, all: 1, last: 1 }, n2, { str: 2 }, { atk: 8 }] }], img: 'gnawer' }, 'house-sized open mouth on small legs');
@@ -4725,11 +4725,11 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   // the act boards as printed, rows from the bottom up: type + the rooms of the next row it leads to. D / L = a dark / light space that gets a shuffled token.
   // Act 1 has two boards, one is drawn. The links are the board's; COLS only spreads the rooms of a row over the width (0 to 3).
   var MAPS = {
-    1: [['m012', 'v0 v1 v2', 'm01 m12 v3', 's0 L1 v2 m3', 'D0 m01 L12 L23', 'v0 D01 m12 D23', 't01 t1 t2 t2', 'm01 D12 D23', 'L0 v1 L23 L3', 'm0 L12 v2 D3', 'v0 D1 D2 v3', 'r r r r'],
-      ['m012', 'v0 v1 v2', 'v0 m12 m23', 'm01 L12 v2 v3', 'D0 m01 D1 L2', 'L01 L12 D2', 't0 t12 t23', 'm0 v01 D1 m2', 'D01 L12 D3', 'L0 m1 v2 L23', 'D0 s1 D2 v3', 'r r r r']],
-    2: [['m012', 'm0 v1 v2', 's01 L12 m23', 'D0 D01 m12 L23', 'L01 L1 D2 D23', 'D0 D12 L23 L3', 'v0 L01 v23 v3', 'D0 m1 v2 e3', 'r r r r']],
-    3: [['m012', 'v0 v12 m3', 'L0 L01 D2 v3', 'D01 v01 L2 L23', 'm01 L12 D23 D34', 'L0 D1 m12 L23 v3', 'D0 s1 D2 D3', 'r r r r']]
-  }, COLS = { 1: [1.5], 3: [0.5, 1.5, 2.5], 4: [0.2, 1.1, 2, 2.9], 5: [0, 0.75, 1.5, 2.25, 3] }, TOKENS = { D: ['m', 'm', 'm', 'e', 'e', 'e', 'v', 'v'], L: ['r', 'r', 'r', 's', 's', 't', 't'] };
+    1: [['m012', 'v0 v1 v2', 'm01 m12 v3', 's0 L1 v2 m3', 'D0 m01 L12 L23', 'v0 D0 m12 D3', 't01 t1 t2 t2', 'm01 D12 D23', 'L0 v1 L2 L3', 'm0 L12 v2 D3', 'v0 D1 D2 v3', 'r r r r'],
+      ['m012', 'v0 v1 v2', 'v0 m12 m23', 'm01 L12 v2 v3', 'D0 m1 D1 L2', 'L01 L12 D2', 't0 t12 t23', 'm0 v0 D1 m2', 'D01 L12 D3', 'L0 m1 v2 L23', 'D0 s1 D2 v3', 'r r r r']],
+    2: [['m012', 'm0 v1 v2', 's0 L12 m23', 'D01 D1 m12 L3', 'L01 L12 D3 D34', 'D0 D1 D12 L2 L3', 'v0 L01 v23 v3', 'D0 m1 v2 e3', 'r r r r']],
+    3: [['m012', 'v0 v12 m3', 'L0 L01 D2 v3', 'D01 v2 L2 L23', 'm01 L2 D23 D4', 'L0 D1 m1 L23 v3', 'D0 s1 D2 D3', 'r r r r']]
+  }, COLS = { 1: [1.5], 3: [0.5, 1.5, 2.5], 4: [0.2, 1.1, 2, 2.9], 5: [0, 0.75, 1.5, 2.25, 3] }, TOKENS = { D: ['m', 'm', 'm', 'e', 'e', 'e', 'v', 'v'], L: ['r', 'r', 'r', 's', 's', 'v', 'm'] };
   var C = EC.CARDSET, I = EC.ITEMS, F = EC.FOES;
   EC.D = { SCALE: SCALE, CAPS: CAPS, CARDS: C.CARDS, ORDER: C.ORDER, H: H, ENEMIES: F.ENEMIES, ENC: F.ENC, IMPS: F.IMPS, RELICS: I.RELICS, POTIONS: I.POTIONS, BLESS: I.BLESS, EVENTS: EC.EVENTSET, EVDECK: EC.EVENTDECK, NODES: NODES, MAPS: MAPS, COLS: COLS, TOKENS: TOKENS,
     GENTLE: { hp: 2, pots: 3, pot: 'healing-draught', rest: 6, foe: [90, 75, 65, 65] } };   // Easy, a named choice: double HP, 3 Healing Draughts, Rest heals 6, foes have 90 / 75 / 65 % of their HP in act 1 / 2 / 3.
@@ -5057,7 +5057,7 @@ var EC = (typeof EC !== "undefined") ? EC : {};
       case 'draw': return typeof n === 'number' ? ['Draw ' + n + '.'] : ['Draw 1 per ' + KT[n.k] + '.']; case 'drawto': return ['Draw until you hold ' + n + '.']; case 'drawany': return [G && G.hs.length > 1 ? 'Any hero draws ' + n + '.' : 'Draw ' + n + '.']; case 'drawif': return ['Draw 1.', 'If a Skill: ' + j(o[2])]; case 'redraw': return ['Discard your hand, draw as many.']; case 'nodraw': return ['No more draws this turn.'];
       case 'nrg': return ['Gain ' + n + ' energy.']; case 'nrgany': return [(G && G.hs.length > 1 ? 'Any hero gains ' : 'Gain ') + n + ' energy.']; case 'dblnrg': return ['Double your energy.']; case 'mir': return typeof n === 'number' ? ['Gain ' + n + ' Miracle' + (n > 1 ? 's' : '') + '.'] : ['Gain ' + n.n + ' Miracle, +1 per energy.']; case 'scry': return ['Scry ' + n + '.'];
       case 'heal': return ['Heal ' + n + '.']; case 'healany': return ['Any hero heals ' + n + '.']; case 'loss': return ['Lose ' + n + ' HP.']; case 'gold': return ['Gain ' + n + ' gold.']; case 'shiv': return ['Gain ' + n + ' Shiv' + (n > 1 ? 's' : '') + '.'];
-      case 'disc': return [(o[2] > 90 ? 'Discard any number' : 'Discard ' + o[2]) + '.'].concat(o[3] ? ['Each one: ' + j(o[3])] : []); case 'exh': return [(n ? 'Exhaust ' : 'You may Exhaust up to ') + o[2] + ' card' + (o[2] > 1 ? 's' : '') + '.'].concat(o[3] ? ['Each one: ' + j(o[3])] : []); case 'foe': return word(n, b); case 'ox': return ['Your next Attack: +1 per hit.']; case 'nc': return ['Your next card costs ' + n + '.'];
+      case 'disc': return [(o[2] > 90 ? 'Discard any number' : 'Discard ' + o[2]) + '.'].concat(o[3] ? ['Each one: ' + j(o[3])] : []); case 'exh': return [(n ? 'Exhaust ' + (n < o[2] ? n + ' or ' : '') : 'You may Exhaust up to ') + o[2] + ' card' + (o[2] > 1 ? 's' : '') + '.'].concat(o[3] ? ['Each one: ' + j(o[3])] : []); case 'foe': return word(n, b); case 'ox': return ['Your next Attack: +1 per hit.']; case 'nc': return ['Your next card costs ' + n + '.'];
       case 'cur': return [n ? 'Look at the top ' + (n === 'p' ? 'potion.' : 'relic.') : 'See the top potion or relic.']; case 'curbuy': var ci = n === 'p' ? D.POTIONS[o[2]] : D.RELICS[o[2]]; return ['Buy ' + ci.name + ' for ' + ci.p + ' gold: ' + ci.t]; case 'curno': return ['Leave it.'];
       case 'exhnon': return ['Exhaust all non-Attacks in hand.', 'Each one: ' + j(o[1])]; case 'exhhand': return ['Exhaust your hand.', 'Each card: ' + j(o[1])]; case 'exhdraw': return ['Exhaust your draw pile.']; case 'dischand': return ['Discard your hand.']; case 'top': return ['Put 1 card on your draw pile.'];
       case 'fetch': return [({ disc: 'Discard pile', exh: 'Exhaust pile', draw: 'Draw pile' })[n] + ': take ' + o[2] + '.'].concat(({ top: ['It goes on your draw pile.'], keep: ['Keep it this turn.'], free: ['It costs 0 this turn.'], play2: ['Play it twice for free.'] })[o[3]] || []);
@@ -5085,7 +5085,7 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   var RQ = { allatk: 'Only if you hold only Attacks.', onlyatk: 'Only if you hold no other Attack.', emptydraw: 'Only with an empty draw pile.', x1: 'Spend at least 1 energy.' };
   function lines(e, b) {
     var out = [], d = D.CARDS[e.id]; if (e.req) out.push(RQ[e.req]);
-    e.ops.forEach(function (o) { out = out.concat(word(o, e.type === 'A' ? b : 0)); });
+    e.ops.forEach(function (o, i) { var q = e.ops[i - 1], again = q && q[0] === 'disc' && q[3] && JSON.stringify(q[3][0]) === JSON.stringify(o); out = out.concat(again ? ['Plus one extra.'] : word(o, e.type === 'A' ? b : 0)); });
     if (d.t) out = out.concat(d.t); if (e.id === 'slimed' && G && G.b && G.hs.some(function (h) { return h.k === 'o'; })) out.push('Ooze King: free, ' + (1 + Math.max.apply(null, G.hs.map(function (h) { return h.k === 'o' && h.pw.acid || 0; }))) + ' damage.'); if (e.od) out.push('Discarded by a card: ' + e.od.map(function (o) { return word(o).join(' '); }).join(' ')); if (e.ox) out.push('Exhausted: ' + e.ox.map(function (o) { return word(o).join(' '); }).join(' ')); if (e.os) out.push('Scry would discard it? Deal ' + e.os + '.');
     if (e.cm) out.push(({ powers: 'Costs 1 less per Power in play.', lost: 'Costs ' + e.cm[1] + ' if you lost HP.', lostup: 'Costs ' + e.cm[1] + ' if you lost HP.' })[e.cm[0]]);
     if (e.fl.indexOf('p') >= 0) out.push('Goes back on your draw pile.'); if (e.fl.indexOf('t') >= 0) out.push('Retain.'); if (e.fl.indexOf('x') >= 0 && e.type !== 'P') out.push('Exhaust.'); if (e.fl.indexOf('u') >= 0) out.push('Unplayable.'); if (e.fl.indexOf('e') >= 0) out.push('Ethereal.');
@@ -5445,7 +5445,7 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   // ---------- battle flow
   // id, id@version, or id+ = the next card of that name in the Summons deck (null when none is left)
   function mkEnemy(id, row) {
-    var v = null, m, S = G.sup = G.sup || {}; if (id === 'imps') { S.imps = S.imps || shuffle(D.IMPS.slice()); id = S.imps.pop(); if (!id) return null; }
+    var v = null, m, S = G.sup = G.sup || {}; if (id === 'imps') { S.imps = S.imps || shuffle(D.IMPS.slice()); id = S.imps.pop(); if (!id) return null; if (id === 'mad-imp') v = 's'; }   // the summon card holds 5 HP, the encounter card 4
     m = id.split('@'); if (m[1]) { id = m[0]; v = m[1]; } else if (/\+$/.test(id)) { id = id.slice(0, -1); S[id] = S[id] || shuffle(D.ENEMIES[id].sup.slice()); v = S[id].pop(); if (!v) return null; }
     var d = D.ENEMIES[id], A = ascv(d) || {}, hp = v ? d.vr[v].hp || d.hp : A.hp || d.hp, k = G.hs.length; hp = typeof hp === 'number' ? hp * (d.pp ? k : 1) : hp[k - 1]; if (G.ehp !== 100) hp = Math.max(1, Math.round(hp * G.ehp / 100));
     var e = { id: id, hp: hp, mhp: hp, blk: d.b0 || 0, st: {}, i: -1, intent: null, dead: 0, spk: 0, row: row || 0, mode: 0 }; if (v) e.v = v; if (d.beat) e.beat = d.beat; return e;
@@ -5637,7 +5637,8 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   function spent(h, r) { h.rel.splice(h.rel.indexOf(r), 1); G.relics.splice(G.relics.indexOf(r), 1); G.rk.unshift(r); delete G.ch[r]; }   // a used-up relic goes under the deck
   function addCard(h, id, u) { var t = D.CARDS[id].type, gone = []; h.rel.forEach(function (r) { var d = D.RELICS[r]; if (d.egg === t && !u && canUp({ id: id })) { var l = G.ch[r] == null ? d.n : G.ch[r]; if (l > 0) { G.ch[r] = l - 1; u = 1; if (l === 1) gone.push(r); } } }); gone.forEach(function (r) { spent(h, r); }); var c = mk(id, u); h.deck.push(c); return c; }
   function addCurse(h) { if (own(h, 'good-knot')) return null; var id = G.cd.pop(); if (!id) return null; h.deck.push(mk(id)); return id; }
-  function dropCard(h, i) { var c = h.deck.splice(i, 1)[0], d = D.CARDS[c.id]; if (d.once && d.once.hp) { h.hp = Math.max(0, h.hp + d.once.hp); if (!h.hp) { G.lastHit = 'self'; killHero(h); } } if (d.rar === 'k') G.cd.unshift(c.id); return c; }
+  function pay(h, n) { if (h.dead) return; h.hp = Math.max(0, h.hp - n); if (!h.hp) { G.lastHit = 'self'; killHero(h); } }   // HP paid outside a fight; a fallen hero pays no more
+  function dropCard(h, i) { var c = h.deck.splice(i, 1)[0], d = D.CARDS[c.id]; if (d.once && d.once.hp) pay(h, -d.once.hp); if (d.rar === 'k') G.cd.unshift(c.id); return c; }
   function canUp(c) { var d = D.CARDS[c.id]; return !c.u && d.up && Object.keys(d.up).length > 0; }
   function canRem(c) { return D.CARDS[c.id].rar !== 'a'; }
   function winBattle() {
@@ -5668,7 +5669,7 @@ var EC = (typeof EC !== "undefined") ? EC : {};
   function grant(hi, d) {
     var h = G.hs[hi], say = [], nm = function (id) { return D.CARDS[id].name; }, td = function (o) { G.td.push(Object.assign({ h: hi }, o)); }, i, x, k = h.k; if (h.dead) return '';
     if (d.gold) { x = d.gold > 0 && noGold(h) ? 0 : Math.max(-G.gold, d.gold); G.gold += x; say.push((x >= 0 ? '+' : '') + x + ' gold.'); } if (d.allgold) { say.push('-' + G.gold + ' gold.'); G.gold = 0; }
-    if (d.full) { x = healH(h, 99) || 0; say.push('+' + x + ' HP.'); } if (d.heal) { x = healH(h, d.heal) || 0; say.push('+' + x + ' HP.'); } if (d.hp) { x = -d.hp + (d.hpp ? (G.evn.ch || []).filter(function (c) { return c === 0; }).length - 1 : 0); h.hp -= x; say.push('-' + x + ' HP.'); if (h.hp <= 0) { h.hp = 0; G.lastHit = 'self'; killHero(h); if (h.dead) return say.join(' '); } }
+    if (d.full) { x = healH(h, 99) || 0; say.push('+' + x + ' HP.'); } if (d.heal) { x = healH(h, d.heal) || 0; say.push('+' + x + ' HP.'); } if (d.hp) { x = -d.hp + (d.hpp ? (G.evn.ch || []).filter(function (c) { return c === 0; }).length - 1 : 0); say.push('-' + x + ' HP.'); pay(h, x); if (h.dead) return say.join(' '); }
     if (d.giverelic) { x = myRel(h); d = Object.assign({}, d, { lose: x[ri(x.length)] }); }
     if (d.lose) { x = d.lose; if (D.RELICS[x]) { h.rel.splice(h.rel.indexOf(x), 1); G.relics.splice(G.relics.indexOf(x), 1); G.rk.unshift(x); if (G.evn) G.evn.sold = D.RELICS[x].p; } else { G.pots.splice(G.pots.indexOf(x), 1); potBack(x); } say.push('Gave ' + (D.RELICS[x] || D.POTIONS[x]).name + '.'); }
     if (d.price && !noGold(h)) { G.gold += G.evn.sold || 0; say.push('+' + (G.evn.sold || 0) + ' gold.'); }
@@ -5690,7 +5691,7 @@ var EC = (typeof EC !== "undefined") ? EC : {};
     if (G.td[0].k === 'deck' && !G.td[0].ids) { pickDeck(G.td[0], mv.i); openTd(); if (!G.td.length && G.evn) evNext(); return; }
     var t = G.td.shift(), h = G.hs[t.h], nm = function (id) { return D.CARDS[id].name; }, s = '', note = function (x) { if (G.evn) (G.evn.out = G.evn.out || []).push(x); };
     if (t.ids) { if (mv.i >= 0) { addCard(h, t.ids[mv.i], t.up); s = 'Gained ' + nm(t.ids[mv.i]) + '.'; if (G.evn) (G.evn.got = G.evn.got || []).push(t.ids[mv.i]); } putBack(h.k, t.ids.filter(function (x, i) { return i !== mv.i; })); }
-    else if (mv.i >= 0) { var c = h.deck[mv.i]; if (t.k === 'upg') { c.u = 1; s = 'Upgraded ' + nm(c.id) + '.'; } else if (t.k === 'rem') { dropCard(h, mv.i); s = 'Removed ' + nm(c.id) + '.'; if (t.bon) { var bd = D.CARDS[c.id], bh = bd.rar === 'u' ? healH(h, 3) : bd.rar === 'r' ? healH(h, 99) : 0; if (bh) s += ' +' + bh + ' HP.'; if (bd.type === 'C') { h.hp--; s += ' -1 HP.'; if (h.hp <= 0) { G.lastHit = 'self'; killHero(h); if (h.dead) return; } } } }
+    else if (mv.i >= 0) { var c = h.deck[mv.i]; if (t.k === 'upg') { c.u = 1; s = 'Upgraded ' + nm(c.id) + '.'; } else if (t.k === 'rem') { dropCard(h, mv.i); s = 'Removed ' + nm(c.id) + '.'; if (t.bon) { var bd = D.CARDS[c.id], bh = bd.rar === 'u' ? healH(h, 3) : bd.rar === 'r' ? healH(h, 99) : 0; if (bh) s += ' +' + bh + ' HP.'; if (bd.type === 'C') { pay(h, 1); s += ' -1 HP.'; } if (h.dead) return; } }
       else if (t.k === 'give') { if (t.got == null) G.td.unshift({ k: 'give', h: t.to, to: t.h, got: c.uid }); else { var q = G.hs[t.to], gi = q.deck.map(function (y) { return y.uid; }).indexOf(t.got), gc = q.deck[gi]; q.deck[gi] = c; h.deck[mv.i] = gc; s = 'Swapped ' + nm(gc.id) + ' and ' + nm(c.id) + '.'; } } else { h.deck.splice(mv.i, 1); var id = reveal(h.k, 1)[0]; if (id) { addCard(h, id); s = 'Transformed ' + nm(c.id) + ' into ' + nm(id) + '.'; if (G.evn) (G.evn.got = G.evn.got || []).push(id); } } }
     if (s) note(s); openTd(); if (!G.td.length && G.evn) evNext();
   }
@@ -5715,12 +5716,12 @@ var EC = (typeof EC !== "undefined") ? EC : {};
       var add = function (x) { out.push(Object.assign({}, o, { b: i }, x || {})); };
       if (o.others) G.hs.forEach(function (x, j) { if (x !== h && !x.dead) add({ t: o.t + ' ' + D.H[x.k].name.split(' ')[0], to: j, 'do': o.need ? {} : { swapc: j }, ask: o.need ? 'relic' : 0 }); });
       else if (o.oc) Object.keys(D.H).forEach(function (k) { if (k !== h.k && !D.H[k].box) add({ t: o.t + ' ' + D.H[k].role.split(' ')[1], 'do': { ocard: k } }); });
-      else if (o.rr) { if (e.rr) add({ t: o.t + ' ' + D.RELICS[e.rr].name + ': another relic', 'do': { lose: e.rr, relic: 1 } }); } else add();
+      else if (o.rr) { if (e.rr) add({ t: o.t + ' ' + D.RELICS[e.rr].name + ': another relic', 'do': { lose: e.rr, relic: 1 } }); } else if (o.need !== 'stuck' || evOk(o)) add();
     }); return out;
   }
   function evOk(o) {
     var e = G.evn, h = G.hs[e.who], c = o.need; if (!e.start && !e.sub && D.EVENTS[e.id].uniq && e.ch && e.ch.indexOf(o.b) >= 0) return false; if (o.to != null && o.ask && !myRel(G.hs[o.to]).length) return false;
-    return !c || (c === 'gold' ? G.gold >= o.cost : c === 'relic' ? myRel(h).length > 0 : c === 'pot' ? G.pots.length > 0 : c === 'ur' ? h.deck.some(function (x) { return tdOk({ k: 'rem', ur: 1 }, x); }) : c === 'mask' ? has('red-scarf') : true);
+    return !c || (c === 'gold' ? G.gold >= o.cost : c === 'relic' ? myRel(h).length > 0 : c === 'pot' ? G.pots.length > 0 : c === 'ur' ? h.deck.some(function (x) { return tdOk({ k: 'rem', ur: 1 }, x); }) : c === 'mask' ? has('red-scarf') : c === 'stuck' ? !D.EVENTS[e.id].o.some(function (x) { return x.need !== 'stuck' && evOk(x); }) : true);
   }
   // o.ask / o.after: one button per thing that can be given; with one thing only it is given at once
   function gives(what, h, f) { var a = what === 'pot' ? G.pots.filter(function (x, i, b) { return b.indexOf(x) === i; }) : myRel(h); return a.map(function (id) { return Object.assign({ t: 'Give ' + (what === 'pot' ? D.POTIONS : D.RELICS)[id].name }, f(id)); }); }
@@ -6842,7 +6843,7 @@ window.EC_STORY = {
       return { n: d.name + (second ? ', second life' : ''), ty: (t === 'f' ? 'Foe' : d.boss ? 'Boss' : d.elite ? 'Elite' : 'Foe') + ', ' + (d.act > 3 ? 'last act' : 'act ' + d.act) + (v ? ', from ascension ' + v : ''), pic: pic('enemy-' + k), x: hpOf(def) + '. Moves: ' + moves(k, def) + '.', y: abil({ id: k, i: 0, st: {} }).map(function (a) { return ['Also', a]; }) };
     }
     var B = [
-      { b: 'base', n: 'The base game', d: 'The four heroes, their cards, the foes of the three acts, relics, potions and events.', book: 799, groups: base,
+      { b: 'base', n: 'The base game', d: 'The four heroes, their cards, the foes of the three acts, relics, potions and events.', book: 800, groups: base,
         p: 'Also in the printed box: two act boards with four maps, 15 map tokens and the burning elite token, four hero boards and figures, the merchant board, the foe health board, the die, the boot marker and the ascension card. All are in the game. Block, Strength, Weak, Vulnerable, Poison, Shiv, Miracle, gold and key tokens are there; how the 113 printed tokens split over these kinds is not public. The 50 plastic cubes and the 489 sleeves and dividers are not built: the screen keeps count and order itself.' },
       { b: 'x1', n: 'Crowdfunding extras: the claw pack', d: '8 claw cards for the Automaton.', k: ['x1'], book: 18, groups: function () { return [{ k: 'cl', l: 'Claw cards', note: 'What they do is the printed rule (from a photo); name and words are ours.', ids: copies(cards(function (c) { return c.box === 'x1'; })) }]; },
         p: 'Not in the game yet: the special die (what it does could not be found). Also left out: the 10 printed blank cards, spares a screen does not need.' },
