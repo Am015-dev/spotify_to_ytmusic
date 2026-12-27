@@ -125,10 +125,10 @@ function ehPool(){const cb=G.cb;if(!cb)return;const v=d6(),seen=[];for(let i=0;i
     if(fs.some(f=>f.ehkit!=null)&&['c','a','t'].every(l=>c.n.toLowerCase().includes(l)))x+=5*s;
     if(dn('ehnoodle',p)&&c.ehtent&&fs.some(f=>sex(f,'f')))x+=5*s;
     return mon(m,cb,c,enh)+(m.ehz||0)+x},
-  run(p,cb){let x=run(p,cb);if(!cb)return x;const r=(cb.runs||[]).find(r=>!r.done&&r.w===p.i),m=r&&runMon(r);
+  run(p,cb,mm){let x=run(p,cb,mm);if(!cb)return x;const r=(cb.runs||[]).find(r=>!r.done&&r.w===p.i),m=r&&runMon(r);
     if(m&&m.like!=null&&(G.ehfake||{})[m.id])x+=1;
     if(G.ehflip)x-=2*(dn('run',p)+(m?mdef(m).runm||0:0));return x},
-  enter(id,first){enter(id,first);const cb=G.cb;if(!first||!cb||!cb.mons.length)return;const p=P(cb.who);
+  enter(id,first){if(enter(id,first))return true;const cb=G.cb;if(!first||!cb||!cb.mons.length)return;const p=P(cb.who);
     if(dn('ehtwin',p)&&cb.how==='kick'&&cb.mons.some(m=>m.id===id)){cb.ehtwin=1;cb.mons.push({id:ehFake(G.C[id]),enh:[],by:-1,like:id,src:id});lg(p.i,`Double vision: a second ${cd(id).n} stands there. Levels count double.`)}
     if(dn('ehmonkey',p)){cb.mons.push({id:ehFake('eh-monkey'),enh:[],by:-1});lg(p.i,'A little monkey joins the fight (level 5).')}
     if(dn('ehadore',p)){const v=d6();cb.pb+=2*v*ehSign();G.lastRoll={v,mod:0,need:0,who:p.i,ok:true,id:(G.lastRoll?G.lastRoll.id:0)+1,what:'gamble'};lg(p.i,`${p.nm} is adored: rolls ${v}, +${2*v}.`)}
