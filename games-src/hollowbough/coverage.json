@@ -7676,10 +7676,10 @@
      "rule": "Solo opponent or 2 players",
      "change": "the same mode for 2 people against her (set up as for 3, her hand starts with 2, ties pick the target)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spidertwo-test.js",
      "source": "BOOK",
-     "note": "not built: solo first"
+     "note": "two people on one screen, or one and a computer player: each plays alone, as printed (no plans, no plots)"
     },
     {
      "rule": "(no base rule)",
@@ -7688,7 +7688,7 @@
      "state": "in",
      "test": "spider-test.js",
      "source": "BOOK",
-     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js; the part for 2 people is not built"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js, for 2 people in spidertwo-test.js"
     },
     {
      "rule": "(no base rule)",
@@ -7724,7 +7724,7 @@
      "state": "in",
      "test": "spider-test.js",
      "source": "BOOK",
-     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js; the part for 2 people is not built"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js, for 2 people in spidertwo-test.js"
     },
     {
      "rule": "Turn",

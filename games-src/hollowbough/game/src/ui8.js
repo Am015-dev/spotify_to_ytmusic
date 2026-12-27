@@ -85,7 +85,7 @@ function kitResult() {
   const hs = humans(); if (!hs.length) return; // watching computers: not your game
   const ov = G.over, me = NET.on ? NET.mySeat : hs.length === 1 ? hs[0] : -1;
   const seats = G.players.map((p, i) => ({ name: p.name, ai: p.ai || null, me: i === me }));
-  const winner = G.grim ? (ov.win ? 0 : -1) : ov.tie ? -1 : ov.winner;
+  const winner = G.grim ? (ov.win && !ov.tie ? ov.winner : -1) : ov.tie ? -1 : ov.winner;
   let extra = null;
   if (me >= 0) { const evs = G.bev.filter(e => e.o === me).length + G.sev.filter(e => e.o === me).length; extra = { city: HB.cityCount(G, me), events: evs }; }
   try {

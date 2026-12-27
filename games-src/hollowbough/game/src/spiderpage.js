@@ -2,20 +2,22 @@
 HB.onTable = () => UI.started ? G : null;   // so her name stands wherever the solo rival is named
 const spOn = () => !!(G && G.x && G.x.spider);
 const SPQ = HB.SPIDER, spStore = () => { try { return JSON.parse(localStorage.getItem('hb_spider') || '{}'); } catch (e) { return {}; } };
-// { lv, mood, plan, plots } from the three pickers; extra: '' | 'plots' | a plan
+// { lv, mood, plan, plots, who } from the pickers; extra: '' | 'plots' | a plan; who: '' alone | 'ai' with a computer player | 'hot' two people (plans and plots are for one person)
 function spiderOpt() {
-  const s = spStore(), lv = s.lv == null ? 1 : +s.lv, plan = SPQ.plans.find(p => p.key === s.extra && lv >= (p.min || 0));
-  return { lv, mood: s.mood || (plan && plan.mood ? 'vain' : ''), plan: plan ? plan.key : '', plots: s.extra === 'plots' };
+  const s = spStore(), lv = s.lv == null ? 1 : +s.lv, two = s.who === 'ai' || s.who === 'hot', plan = two ? null : SPQ.plans.find(p => p.key === s.extra && lv >= (p.min || 0));
+  return { lv, mood: s.mood || (plan && plan.mood ? 'vain' : ''), plan: plan ? plan.key : '', plots: !two && s.extra === 'plots', who: two ? s.who : '' };
 }
 function spiderBlock(more) {
   const o = spiderOpt(), pick = (l, k, v, list) => h('label.seg.sppick', h('span.lbl', l), h('select', { 'data-sp': k }, list.map(([a, b]) => h('option', { value: a, selected: String(a) === String(v) ? true : null }, b))));
   const mood = SPQ.moods.find(m => m.key === o.mood), plan = SPQ.plans.find(p => p.key === o.plan);
   const alone = o.mood || o.plan || o.plots, n = Object.keys(SPQ.with(o, boxesOn())).length;
-  return [more('The spider', 'spider', 'Solo against ' + SPQ.name + (n ? '. With ' + n + (n === 1 ? ' extra' : ' extras') : '. Base box only')),
-    alone ? h('p.sm', 'Moods and schemes go with the base box only.') : null,
+  return [more('The spider', 'spider', ({ ai: 'You, a computer player and ', hot: 'Two people on one screen and ' }[o.who] || 'Solo against ') + SPQ.name + (n ? '. With ' + n + (n === 1 ? ' extra' : ' extras') : '. Base box only')),
+    pick('Who plays', 'who', o.who, [['', 'Just you'], ['ai', 'You and the computer'], ['hot', 'Two people, one screen']]),
+    o.who ? h('p.sm', 'Each plays alone. The most points win, but only with more than ' + SPQ.short + ' has.') : null,
+    alone ? h('p.sm', o.who ? 'Moods go with the base box only.' : 'Moods and schemes go with the base box only.') : null,
     pick('She is', 'lv', o.lv, SPQ.levels.map((x, i) => [i, x.name])),
     pick('Her mood', 'mood', o.mood, [['', 'None']].concat(SPQ.moods.map(m => [m.key, m.name]))), mood ? h('p.sm', mood.text) : null,
-    pick('Her schemes', 'extra', o.plots ? 'plots' : o.plan, [['', 'None'], ['plots', 'A new plot each season']].concat(SPQ.plans.filter(p => o.lv >= (p.min || 0)).map(p => [p.key, 'Long plan: ' + p.name]))),
+    o.who ? null : pick('Her schemes', 'extra', o.plots ? 'plots' : o.plan, [['', 'None'], ['plots', 'A new plot each season']].concat(SPQ.plans.filter(p => o.lv >= (p.min || 0)).map(p => [p.key, 'Long plan: ' + p.name]))),
     o.plots ? h('p.sm', 'At each of her Prepares she turns over 1 of 33 plots.') : plan ? h('p.sm', plan.text) : null];
 }
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.sp; if (!k) return; const s = spStore(); s[k] = e.target.value; try { localStorage.setItem('hb_spider', JSON.stringify(s)); } catch (x) { } UI.moreOpen = true; renderStart(); });
@@ -31,4 +33,9 @@ function spMeadow(e, i) {
   if (!e.lastChild.textContent) { e.lastChild.remove(); e.classList.remove('spnear'); }
 }
 // ---- what she did stands in the quiet line until I act
-function spLine() { if (!spOn() || G.phase === 'over') return; const s = G.x.spider, l = s.did.length ? s.did : s.last; let t = SPQ.short + ': ' + l.map(x => x[0].toLowerCase() + x.slice(1)).join(', '); const mx = isPh() ? 78 : 150; if (t.length > mx) t = t.slice(0, Math.max(t.lastIndexOf(',', mx - 16), 20)) + ', and more'; UI.rline = l.length ? { g: G, a: 'G', m: {}, t: t + (s.done ? '. Her year is over.' : isPh() ? '.' : '. Your turn.') } : null; }
+// with a computer player its own line stands before hers
+function spLine() {
+  if (!spOn() || G.phase === 'over') return; if (UI.rline && UI.rline.g === G && UI.rline.a !== 'G') UI.spPal = { g: G, turn: G.turn, t: UI.rline.t };
+  const pal = UI.spPal && UI.spPal.g === G && UI.spPal.turn === G.turn ? UI.spPal.t.replace(/\.?$/, '. ') : '', a = G.players[HB.actor(G)], next = a.ai ? '.' : hotSeat() ? '. ' + a.name + '\'s turn.' : '. Your turn.';
+  const s = G.x.spider, l = s.did.length ? s.did : s.last; let t = SPQ.short + ': ' + l.map(x => x[0].toLowerCase() + x.slice(1)).join(', '); const mx = Math.max(48, (isPh() ? 78 : 150) - (isPh() ? pal.length / 2 : 0)); if (t.length > mx) t = t.slice(0, Math.max(t.lastIndexOf(',', mx - 16), 20)) + ', and more'; UI.rline = l.length ? { g: G, a: 'G', m: {}, t: pal + t + (s.done ? '. Her year is over.' : isPh() ? '.' : next) } : null;
+}

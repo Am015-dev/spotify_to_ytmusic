@@ -112,7 +112,7 @@ HB.BOX.trail = {
   setup() {
     const np = G().np, deck = [0, 1, 2].map(a => X.shuffle(F.map((c, i) => i).filter(i => F[i].area === a && inFinds(i))));
     Object.assign(S(), { wx: [X.rnd(3), X.rnd(3), X.rnd(3), X.rnd(3)], deck, row: [], hold: [], pl: Array.from({ length: np }, () => ({ got: [], berry: 0, over: 0, maps: [], done: 0 })) });
-    const m = X.shuffle(R.maps.map((_, i) => i)), k = G().x.spider ? 3 : G().solo ? 2 : np + 1; S().maps = [m.splice(0, k), m.splice(0, k), m.splice(0, k)];
+    const m = X.shuffle(R.maps.map((_, i) => i)), k = G().x.spider ? np + 2 : G().solo ? 2 : np + 1; S().maps = [m.splice(0, k), m.splice(0, k), m.splice(0, k)];
   },
   passed(d) { if (S().maps) X.now('mtJourney', { seat: d.seat }); },
   moves(s, out) {
@@ -390,7 +390,7 @@ wrap('draw', (d, old) => {
   if (P(d.seat).hand.length <= n) return;
   G().players.forEach((p, s) => { if (s === d.seat || !p.dep.some(x => x.k === 'tdeck')) return; X.draw(s, 2, true); me(s).over = Math.max(0, p.hand.length - lim(s)); X.use('trail:fx:great_eagle'); if (p.hand.length > lim(s)) X.now('mtShed', { seat: s }); });
 });
-H.mtEagle = () => { const p = P(0); if (p.passed || !p.dep.some(x => x.k === 'tdeck')) return; X.draw(0, 2, true); me(0).over = Math.max(0, p.hand.length - lim(0)); X.use('trail:fx:great_eagle'); if (p.hand.length > lim(0)) X.now('mtShed', { seat: 0 }); };   // the spider draws
+H.mtEagle = d => { const o = d.seat, p = P(o); if (p.passed || !p.dep.some(x => x.k === 'tdeck')) return; X.draw(o, 2, true); me(o).over = Math.max(0, p.hand.length - lim(o)); X.use('trail:fx:great_eagle'); if (p.hand.length > lim(o)) X.now('mtShed', { seat: o }); };   // the spider draws
 H.mtShed = d => { const p = P(d.seat); if (p.hand.length <= lim(d.seat)) { me(d.seat).over = 0; return; } X.ask(d.seat, 'tshed', 'Discard down to ' + lim(d.seat) + ' cards', p.hand.map(id => ({ label: 'Discard ' + HB.cardName(id), card: id, h: 'mtShedOne', d: { seat: d.seat, card: id } }))); };
 H.mtShedOne = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.card), 1); G().discard.push(d.card); X.now('mtShed', { seat: d.seat }); };
 

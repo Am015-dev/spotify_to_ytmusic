@@ -17,6 +17,7 @@
   },
   "die": 8,
   "starts": "she",
+  "two_people": "4 forest places, 5 cards each, order: she, first, second; each plays alone; a human wins only with more points than she has; moods allowed, plans and plots solo only; other boxes set up as for 3; the ribbon scored normally",
   "event_removed": "the one that needs 2 cards of each colour",
   "turn_deck": "winter: of the 5 worker cards draw 2, one leaves the game unseen, one goes on top; the other 7 shuffled below it: 8 cards. The cards of a later season are shuffled in at her Prepare. The 2 river cards only with that box."
  },
@@ -33,6 +34,9 @@
   "River: \"best fitting\" river card = the fewest cards missing for that place. A keepsake alone takes no worker.",
   "Her market move, clockwise: stalls to take from left to right, then stalls to trade from left to right. The other arrow: the same row backwards.",
   "Station: a number for the space she sits on gives her a deck card and nothing else. 12 with equal cards takes the upper one.",
+  "Two people: she turns to the one her arrow names (clockwise = first seat); has that one nothing she can use (open card, room for the jester or the sloop, a green card, a hand to swap), then to the other one, as the book says for open cards.",
+  "Two people: the third and fourth forest place are read as on the board: clockwise top left, top right, bottom right, bottom left.",
+  "Two people: the keepsake that copies another one is in the game, as with 3 players, and may copy hers.",
   "Rowdy schemer with no green card in my city: he stays in her city as a plain card. No swap of hands with a player who has passed.",
   "A marked card that leaves the meadow unplayed: Sharp Whiskers marks a new one."
  ],

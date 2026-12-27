@@ -12,6 +12,7 @@ function newGame(mode, o) {
   mode = mode || 'vs'; o = Object.assign({}, UI.opt || DEF, o || {});
   const cfg = { mode, np: o.np || 2, level: o.level || 'normal', solo: o.solo || 1, names: o.names };
   if (mode === 'solo' && o.spider) { cfg.spider = o.spider; o.solo = cfg.solo = 1; }   // the spider in place of the bear
+  if ((mode === 'vs' || mode === 'hot') && o.spider && !o.camp) { cfg.spider = o.spider; cfg.np = 2; }   // two players and the spider
   if (mode === 'solo' && o.solo === 'run') { cfg.run = o.run || 1; cfg.solo = cfg.run; }   // three years in a row, a harder rival each year; a lost year starts the run again
   if (mode === 'tutorial') { cfg.tutorial = true; cfg.coached = false; }   // Learn: the step-by-step coach (GXT), one exact target at a time
   else { try { localStorage.setItem('hb_played', '1'); } catch (e) { } }
@@ -48,10 +49,11 @@ const overOrder = ov => G.players.map((p, i) => i).sort((a, b) => (b === ov.winn
 // the result breakdown: one column per player, winner first, one row per way to score (zero rows left out)
 function overTable(ov) {
   const ord = overOrder(ov);
-  const t = h('table.vs.ovt'); t.appendChild(h('tr', h('th', ''), ord.map((s, k) => h('th' + (k === 0 ? '.win' : ''), pawn(s, 20), ' ' + G.players[s].name))));
-  [['Cards in city', 'cards'], ['Purple bonuses', 'bonus'], ['Point tokens', 'tokens'], ['Goals', 'events'], ['Journey', 'journey'], ['Extra boxes', 'boxes']].forEach(([k, f]) => { if (ord.some(s => ov.scores[s][f])) t.appendChild(h('tr', h('td', k), ord.map((s, i) => h('td' + (i === 0 ? '.win' : ''), ov.scores[s][f] || 0)))); });
-  t.appendChild(h('tr.tot', h('td', 'Total'), ord.map((s, i) => h('td' + (i === 0 ? '.win' : ''), h('b', ov.scores[s].total)))));
-  if (ov.tie) t.appendChild(h('tr', h('td', 'Goods left (tie-break)'), ord.map(s => h('td', ov.scores[s].left))));
+  let of = s => ov.scores[s]; if (G.grim) { const g = ov.grim, i = ord.findIndex(s => ov.scores[s].total <= g.total), x = { cards: g.cardPts, tokens: g.tokens, events: g.basic + g.special, journey: g.journey, boxes: g.more, total: g.total }; ord.splice(i < 0 ? ord.length : i, 0, 'G'); of = s => s === 'G' ? x : ov.scores[s]; }   // the spider has a column of her own
+  const t = h('table.vs.ovt'); t.appendChild(h('tr', h('th', ''), ord.map((s, k) => h('th' + (k === 0 ? '.win' : ''), pawn(s, 20), ' ' + (s === 'G' ? SPQ.short : G.players[s].name)))));
+  [['Cards in city', 'cards'], ['Purple bonuses', 'bonus'], ['Point tokens', 'tokens'], ['Goals', 'events'], ['Journey', 'journey'], ['Extra boxes', 'boxes']].forEach(([k, f]) => { if (ord.some(s => of(s)[f])) t.appendChild(h('tr', h('td', k), ord.map((s, i) => h('td' + (i === 0 ? '.win' : ''), of(s)[f] || 0)))); });
+  t.appendChild(h('tr.tot', h('td', 'Total'), ord.map((s, i) => h('td' + (i === 0 ? '.win' : ''), h('b', of(s).total)))));
+  if (ov.tie) t.appendChild(h('tr', h('td', 'Goods left (tie-break)'), ord.map(s => h('td', of(s).left || 0))));
   return t;
 }
 function render() {
@@ -83,7 +85,7 @@ function schedule() {
   clearTimeout(UI.tm); clearTimeout(UI.tr); UI.tm = 0;
   if (UI.hold && UI.hold.g !== G) rivalClear();
   if (!G || !UI.started || UI.hold || (window.GXR && GXR.isOpen()) || (UI.cards.length && !NET.on)) return;
-  if (G.phase === 'over') { if (!UI.overShown) { UI.overShown = true; queueOver(); const w = G.over; snd(G.grim ? (w.win ? 'fanfare' : 'lose') : 'fanfare', { duck: true }); sndMusic(); } return; }
+  if (G.phase === 'over') { if (!UI.overShown) { UI.overShown = true; queueOver(); const w = G.over; snd(G.grim ? (w.win && hbWon() ? 'fanfare' : 'lose') : 'fanfare', { duck: true }); sndMusic(); } return; }
   const a = HB.actor(G), p = G.players[a], hs = humans();
   if (!p.ai) UI.skipRival = false;
   if (p.ai) { if (!UI.aiRun0) UI.aiRun0 = Date.now(); if (!isClient()) UI.tm = setTimeout(aiStep, ANIM && !aiHurry() ? Math.round(AIDELAY * .4) : 30); return; }
@@ -222,7 +224,7 @@ function act(m) {
 function qAck(at) { try { const n = qLeft(G.q); if (at) fxFloat(at, null, n > 0 ? '\u2713 ' + n + ' left' : '\u2713'); bump('#prompt'); snd('click', { vol: .5 }); try { navigator.vibrate && navigator.vibrate(10); } catch (e) { } } catch (e) { } }
 // ---- end of game: one card per player, then the result
 function queueOver() {
-  const ov = G.over; if (!ov) return;
+  const ov = G.over; if (!ov) return; const bear = G.grim && G.np < 2;   // alone against a rival
   GX.undo.clear(); GX.recap.clear(); kitResult();
   const rows = (sc, name, s) => {
     const l = [['Printed card points', sc.cards], ['Point tokens', sc.tokens], ['Prosperity bonuses', sc.bonus], ['Events', sc.events], ['The Long Road', sc.journey]].concat(sc.boxes ? [['Extra boxes', sc.boxes]] : []);
@@ -233,15 +235,16 @@ function queueOver() {
     return t;
   };
   // one result card: who won, both totals side by side, then the breakdown in columns
-  if (!G.grim) UI.cards.push({ kind: 'over-score', title: (() => { const ord = overOrder(ov), w = ord[0], nm = G.players[w].name;
+  if (!bear) UI.cards.push({ kind: 'over-score', title: (() => { const ord = overOrder(ov), w = ord[0], nm = G.players[w].name;
+      if (ov.winner < 0) return D.soloName + ' wins with ' + ov.grim.total + ' points';
       if (ov.tie) return 'A tie at ' + ov.scores[w].total + ' points';
-      return nm + (nm === 'You' ? ' win, ' : ' wins, ') + (G.np === 2 ? ov.scores[w].total + ' to ' + ov.scores[ord[1]].total : 'with ' + ov.scores[w].total + ' points'); })(),
-    sub: !ov.tie && ov.scores.some((s, i) => i !== ov.winner && s.total === ov.scores[ov.winner].total) ? 'Level on points: more goals win, then goods left' : 'Final score', body: () => h('div', h('div.seasonrow', h('img.hero-tree', { src: 'models/ever-tree@512.webp', alt: '', draggable: 'false' })), overTable(ov)) });
-  if (G.grim) UI.cards.push({ kind: 'over-score', title: 'Final score: ' + D.soloName, sub: 'Your solo rival', body: () => { const g = ov.grim, t = h('div.score'); [['Cards', g.cardPts], ['Events', g.basic + g.special], ['The Long Road', g.journey], ['Point tokens', g.tokens]].concat(g.gaps ? [['Empty spaces in your city', g.gaps]] : [], g.more ? [['From the extra boxes', g.more]] : []).forEach(([k, v]) => t.appendChild(h('div.kv', h('span', k), h('b', v)))); t.appendChild(h('div.kv.tot', h('span', 'Total'), h('b', g.total))); return t; } });
+      return nm + (nm === 'You' ? ' win, ' : ' wins, ') + (G.np === 2 && !G.grim ? ov.scores[w].total + ' to ' + ov.scores[ord[1]].total : 'with ' + ov.scores[w].total + ' points'); })(),
+    sub: ov.winner < 0 ? 'You must have more points than she has' : !ov.tie && ov.scores.some((s, i) => i !== ov.winner && s.total === ov.scores[ov.winner].total) ? 'Level on points: more goals win, then goods left' : 'Final score', body: () => h('div', h('div.seasonrow', h('img.hero-tree', { src: 'models/ever-tree@512.webp', alt: '', draggable: 'false' })), overTable(ov)) });
+  if (bear) UI.cards.push({ kind: 'over-score', title: 'Final score: ' + D.soloName, sub: 'Your solo rival', body: () => { const g = ov.grim, t = h('div.score'); [['Cards', g.cardPts], ['Events', g.basic + g.special], ['The Long Road', g.journey], ['Point tokens', g.tokens]].concat(g.gaps ? [['Empty spaces in your city', g.gaps]] : [], g.more ? [['From the extra boxes', g.more]] : []).forEach(([k, v]) => t.appendChild(h('div.kv', h('span', k), h('b', v)))); t.appendChild(h('div.kv.tot', h('span', 'Total'), h('b', g.total))); return t; } });
   const order = G.players.map((p, i) => i).sort((a, b) => ov.scores[b].total - ov.scores[a].total);
   UI.cards.push({
-    kind: 'over', title: G.grim && campOn() && campWon() !== !!ov.win ? (ov.win ? 'Ahead, but not far enough' : 'Close enough: goal reached!') : G.grim ? (UI.cfg && UI.cfg.run ? 'Year ' + UI.cfg.run + ' of 3: ' : '') + (ov.win ? 'You beat ' + D.soloName + '!' : D.soloName + ' wins this time') : (ov.tie ? 'A tie at the top' : G.players[ov.winner].name + (G.players[ov.winner].name === 'You' ? ' win!' : ' wins!')), sub: (UI.cfg && UI.cfg.tutorial) || G.grim || ov.tie || campOn() ? 'The game is over' : (G.players[ov.winner].ai ? HBS.quick.lose : HBS.quick.win),
-    body: () => { const t = h('div.score'); if (!G.grim) t.appendChild(overTable(ov)); else order.forEach((s, k) => t.appendChild(h('div.kv' + (k === 0 && !G.grim ? '.tot' : ''), h('span', (k + 1) + '. ', pawn(s, 16), ' ' + G.players[s].name), h('b', ov.scores[s].total + ' pts')))); if (G.grim) t.appendChild(h('div.kv', h('span', D.soloName), h('b', ov.grim.total + ' pts'))); if (ov.tie) t.appendChild(h('p.sm', 'Still tied after events and leftover resources.')); if (UI.earned && UI.earned.length) t.insertBefore(h('p.achv', '★ New achievement' + (UI.earned.length > 1 ? 's' : '') + ': ' + UI.earned.join(', ')), t.firstChild); return t; },
+    kind: 'over', title: G.grim && campOn() && campWon() !== !!ov.win ? (ov.win ? 'Ahead, but not far enough' : 'Close enough: goal reached!') : ov.winner < 0 && !bear ? D.soloName + ' wins this time' : bear ? (UI.cfg && UI.cfg.run ? 'Year ' + UI.cfg.run + ' of 3: ' : '') + (ov.win ? 'You beat ' + D.soloName + '!' : D.soloName + ' wins this time') : (ov.tie ? 'A tie at the top' : G.players[ov.winner].name + (G.players[ov.winner].name === 'You' ? ' win!' : ' wins!')), sub: (UI.cfg && UI.cfg.tutorial) || G.grim || ov.tie || campOn() ? 'The game is over' : (G.players[ov.winner].ai ? HBS.quick.lose : HBS.quick.win),
+    body: () => { const t = h('div.score'); if (!bear) t.appendChild(overTable(ov)); else order.forEach((s, k) => t.appendChild(h('div.kv' + (k === 0 && !G.grim ? '.tot' : ''), h('span', (k + 1) + '. ', pawn(s, 16), ' ' + G.players[s].name), h('b', ov.scores[s].total + ' pts')))); if (bear) t.appendChild(h('div.kv', h('span', D.soloName), h('b', ov.grim.total + ' pts'))); if (ov.tie) t.appendChild(h('p.sm', 'Still tied after events and leftover resources.')); if (UI.earned && UI.earned.length) t.insertBefore(h('p.achv', '★ New achievement' + (UI.earned.length > 1 ? 's' : '') + ': ' + UI.earned.join(', ')), t.firstChild); return t; },
     buttons: NET.on ? netOverButtons() : campOn() ? [{ label: 'Go on', a: 'campfin' }, { label: 'Look at the board', a: 'cont', cls: 'alt' }] : [{ label: UI.cfg && UI.cfg.run ? (!ov.win ? 'Start again at year 1' : UI.cfg.run < 3 ? 'On to year ' + (UI.cfg.run + 1) : 'A new run') : 'Play again', a: 'again' }, { label: 'Look at the board', a: 'cont', cls: 'alt' }, { label: 'Main menu', a: 'menu', cls: 'alt' }]
   });
   if (!(UI.cfg && UI.cfg.tutorial)) clearSave(); render();

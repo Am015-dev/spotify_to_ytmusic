@@ -16,7 +16,7 @@
 | echo_mole | could copy the Schemer and the Toll Arch | never | changed |
 | railway: jay, booth, foreman, cat, snail | could use a renowned card | never; the workshop yard may play one | changed |
 | solo rival | 3 levels | also 5 optional ways to make him harder | built, on the title under More |
-| spider rival: 18 turn cards, 5 levels, 8 moods, 13 plans, 33 plots | not in the game | read from photos and the card list (content/x10-spider.json) | built: solo, own button under More; a game for 2 people against her waits |
+| spider rival: 18 turn cards, 5 levels, 8 moods, 13 plans, 33 plots | not in the game | read from photos and the card list (content/x10-spider.json) | built: own button under More, alone or for 2 (two people on one screen, or one and the computer; each plays alone, spidertwo-test.js) |
 | spider rival: 2 river turn cards, her frog, die of 12, all other boxes | base box only | a page of the rule book for each box (content/x10-spider.json, `with_other_boxes`) | built for every box on offer; moods, plans and plots stay with the base box, as printed |
 | river event e1 | both cards could be kept | one of the two must go under the event | changed |
 | river event e2 | 5 points for the event | 5 point tokens | changed (the Feast Mask counts tokens) |

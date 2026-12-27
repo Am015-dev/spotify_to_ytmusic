@@ -29,14 +29,14 @@ const END = {
   balance: s => Math.min(5, P(s).hand.length), amulet: () => 3, scope: s => 3 * S().gw.filter(o => o === s).length, dial: s => Math.floor(of(s, 'green') / 2), crown: s => of(s, 'purple')
 };
 const kk = k => R.keeps[k].key;
-const glassOpts = s => { const out = []; S().pl.forEach((p, i) => { if (i !== s) p.used.forEach(k => { if (kk(k) !== 'glass' && !out.includes(k)) out.push(k); }); }); return out; };
+const glassOpts = s => { const out = []; S().pl.forEach((p, i) => { if (i !== s) p.used.forEach(k => { if (kk(k) !== 'glass' && !out.includes(k)) out.push(k); }); }); if (SP() && gs().np > 1) SP().kept.forEach(k => { if (kk(k) !== 'glass' && !out.includes(k)) out.push(k); }); return out; };
 
 HB.BOX.river = {
   did: 'goes down to the river',
   setup() {
     const G = gs(), six = a => X.shuffle(a).slice(0, 2);
     const dests = X.shuffle(six([0, 1, 2, 3, 4, 5]).concat(six([6, 7, 8, 9, 10, 11])));
-    const keeps = X.shuffle(R.keeps.map((_, i) => i).filter(i => !(G.grim && R.keeps[i].nosolo)));
+    const keeps = X.shuffle(R.keeps.map((_, i) => i).filter(i => !(G.grim && G.np < 2 && R.keeps[i].nosolo)));
     Object.assign(S(), { spot: dests.map(k => ({ k, up: false })), gw: R.works.map(() => -1), rv: null, rp: 0, pl: G.players.map((_, i) => ({ pearl: 0, frog: null, keep: keeps.slice(2 * i, 2 * i + 2), used: [] })) });
     G.bev = [];   // the great works take the place of the basic events
     const E = D.specialEvents; if (!G.sev.some(e => E[e.k].x === 'river')) { const L = E.map((e, i) => i).filter(i => E[i].x === 'river'); G.sev[G.sev.length - 1].k = L[X.rnd(L.length)]; }

@@ -19,7 +19,7 @@ H.jOrder = () => {
   // Wide Wings goes first, else the Web Weaver last; the hands follow the new order (with both, the first seat decides)
   const first = wings >= 0 ? wings : web >= 0 ? (web + 1) % np : G.cur;
   G.cur = G.first = first;
-  G.players.forEach((p, i) => { const n = i === wings ? 12 : 5 + (i - first + np) % np; if (p.hand.length > n) G.deck.unshift(...p.hand.splice(n)); X.draw(i, n - p.hand.length, true); });
+  G.players.forEach((p, i) => { const n = i === wings ? 12 : G.x.spider ? 5 : 5 + (i - first + np) % np; if (p.hand.length > n) G.deck.unshift(...p.hand.splice(n)); X.draw(i, n - p.hand.length, true); });
   if (first) X.lg(P(first).name + ' goes first.');
   if (pig >= 0) X.later('jPlot', { seat: pig });
   if (web >= 0) X.later('jWeb', { seat: web });
