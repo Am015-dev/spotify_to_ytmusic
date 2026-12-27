@@ -247,8 +247,9 @@ var AIV=null;   // {net: {w1,b1,w2}, own: {island: {names, mean, spread, w, wt, 
 function winLogit(g){const I=AIV&&AIV.own[g.story||g.scen];if(!I||g.cmp&&g.cmp.goal&&g.cmp.goal.type==='custom')return null;const x=dawnShared(g),o=dawnOwn(g),N=AIV.net,t=(g.rounds-g.round+1)/6;let s=I.b;
  for(let h=0;h<N.b1.length;h++){let a=N.b1[h];const w=N.w1[h];for(let i=0;i<w.length;i++)a+=w[i]*x[i];if(a>0)s+=a*N.w2[h]}
  for(let i=0;i<I.ws.length;i++)s+=I.ws[i]*x[i];for(let i=0;i<I.names.length;i++){const z=Math.max(-3,Math.min(4,((o[I.names[i]]||0)-I.mean[i])/I.spread[i]));s+=z*(I.w[i]+I.wt[i]*t)}return s}
-// what a dawn is worth to the search: 1000 x the chance to win; islands without learned facts use the old points
-function dawnWorth(g){if(g.over)return AIV&&AIV.own[g.story||g.scen]&&!(g.cmp&&g.cmp.goal&&g.cmp.goal.type==='custom')?(g.over.win?1000:0):stateScore(g);const l=winLogit(g);return l==null?stateScore(g):1000/(1+Math.exp(-l))}
+// what a dawn is worth to the search: 1000 x the chance to win = the old points as a first guess, corrected by what was learned; islands without learned facts use the old points
+const dawnPts=g=>g.scen==='marooned'?dawnScore(g):stateScore(g)/100;
+function dawnWorth(g){const on=AIV&&AIV.own[g.story||g.scen]&&!(g.cmp&&g.cmp.goal&&g.cmp.goal.type==='custom');if(!on)return stateScore(g);if(g.over)return g.over.win?1000:0;return 1000/(1+Math.exp(-winLogit(g)-AIV.mix*dawnPts(g)))}
 // play the copy in G on to the next dawn (the hidden order is unknown: every face-down pile is shuffled first) and say what that dawn is worth
 function simOnce(json,seed,opt){const keep=G,hint=AIHINT;AIHINT=0;try{G=JSON.parse(json);G.rng=seed>>>0;for(const c of G.chars){c.human=false;if(c.hh!==undefined)c.hh=false}
   shuffle(G.ev.deck);shuffle(G.tileDeck);shuffle(G.mys.deck);shuffle(G.hunt);shuffle(G.beast);shuffle(G.discs);for(const d in G.adv)shuffle(G.adv[d]);if(G.dark){shuffle(G.cult);shuffle(G.cond)}
