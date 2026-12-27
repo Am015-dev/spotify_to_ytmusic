@@ -265,7 +265,7 @@ function aiMeddle(q,r,claws){const base0=evalDice(r,G.dice);let best=-1,bd=claws
   G.dice.forEach((d,k)=>{if(d.fz||d.t==='f')return;let tot=0;for(let f=0;f<6;f++){const d1=G.dice.map(x=>({f:x.f,t:x.t}));d1[k].f=FACES[f];tot+=evalDice(r,d1)}const drop=base0-tot/6+(claws&&(d.f==='C'||d.f==='C2')?1:0);if(drop>bd){bd=drop;best=k}});return best}
 function aiPuppet(q,r){const s=scoreDice(r,G.dice);return s.vp+r.vp>=winAt(r)||s.targets.includes(q)&&s.dmg>=3||s.val>=11}
 function aiStare(q,r){const s=scoreDice(r,G.dice);return s.targets.includes(q)&&(s.dmg>=3||s.dmg>=q.hp)}
-function aiHearts(p,left,opts){const ks=opts.map(o=>o.k);if(ks.includes('shrink')&&p.hp>=5)return 'shrink';if(ks.includes('poison'))return 'poison';if(ks.includes('mad')&&p.hp>=4)return 'mad';if(ks.includes('self')&&p.hp<maxhp(p))return 'self';
+function aiHearts(p,left,opts){const ks=opts.map(o=>o.k);if(ks.includes('shrink')&&p.hp>=5)return 'shrink';if(ks.includes('poison'))return 'poison';if(ks.includes('mad')&&p.hp>=4)return 'mad';if(ks.includes('self')&&p.hp<maxhp(p))return 'self';if(ks.includes('fuel')&&(p.tok.saw||0)<3)return 'fuel';
   const r=opts.find(o=>o.k[0]==='r'&&P(+o.k.slice(1)).en>=2);if(r)return r.k;return ks.includes('self')?'self':'done'}
 function aiGrabCity(q){return q.hp>=7}
 function aiHit(q,a,src,kind,o){const ks=o.map(x=>x.k);const lethal=a>=q.hp;{const b=boxAiHit(ks,q,a,lethal);if(b)return b}

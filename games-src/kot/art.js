@@ -14,7 +14,7 @@ function faceSVG(f){const s=`stroke="${INK}" stroke-width="5" stroke-linejoin="r
   return `<svg viewBox="0 0 60 60"><g fill="none" ${s} stroke-width="7"><path d="M14 10 C22 22 22 38 12 52"/><path d="M29 6 C37 20 37 38 28 54"/><path d="M44 10 C52 22 52 38 42 52"/></g><g fill="none" stroke="#e63946" stroke-width="2.5" stroke-linecap="round"><path d="M14 10 C22 22 22 38 12 52"/><path d="M29 6 C37 20 37 38 28 54"/><path d="M44 10 C52 22 52 38 42 52"/></g></svg>`}
 const shade=(d,o=.18)=>`<path d="${d}" fill="${INK}" opacity="${o}" stroke="none"/>`;
 const shine=(x,y,rx,ry,r=-25)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".45" transform="rotate(${r} ${x} ${y})" stroke="none"/>`;
-function monArt(m,dead,form){const C=dead?'#b9b0bd':MONS[m].c;const S=`stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+function monArt(m,dead,form){const C=dead?'#b9b0bd':MONS[m].c;if(MONS[m].art!==undefined)m=MONS[m].art;const S=`stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
   const eye=(x,y,r=8,look=1.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" ${S}/><circle cx="${x+look}" cy="${y+1}" r="${r*.48}" fill="${INK}"/><circle cx="${x+look+1.5}" cy="${y-1.5}" r="${r*.17}" fill="#fff"/>`;
   const X=dead?`<g ${S} stroke-width="7"><path d="M-30 -30 L30 30 M30 -30 L-30 30" stroke="#e63946"/></g>`:'';
   const ground=`<ellipse cx="0" cy="60" rx="46" ry="7" fill="${INK}" opacity=".22"/>`;
@@ -86,7 +86,9 @@ function brainIcon(x,y,s,fill){return `<g transform="translate(${x},${y}) scale(
 function burst(x,y,r,fill){let d='';for(let k=0;k<24;k++){const a=k*Math.PI/12,rr=k%2?r*.72:r;d+=(k?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)}return `<path d="${d}Z" fill="${fill}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
 // painted picture of a power card (games/crown-city-smash/media/pc-<id>.webp, listed in media.json "cards"); cards without a file keep the drawn icon
 const CPIC=new Set((window.CC_MEDIA&&window.CC_MEDIA.cards)||[]);
-function cardPic(id,cls){const b=typeof id==='number'?'evo'+id:base(id);return CPIC.has(String(b))?`<img class="cpic ${cls||''}" src="media/pc-${b}.webp" width="360" height="220" loading="lazy" decoding="async" alt="" draggable="false">`:typeof id==='number'?evoFace(id,cls):''}
+/* later cards without a painting of their own borrow the best fitting one */
+const PICAS={or_orb:'probe',or_ice:'kiosk',or_drain:'shrink',or_jag:'quills',or_scav:'refinery',or_two:'omni',or_super:'tower',or_aura:'flame',or_bio:'gourmand',or_gamma:'skydive',or_elec:'plated',or_hung:'spree',or_barr:'sirens',or_bull:'alpha',lt_guide:'train',lt_souv:'news',lt_swap:'barbed',lt_fish:'lurker','x:0':'thick','x:1':'pack','x:2':'sirens','x:3':'m_strange','x:4':'mimic','x:5':'rush','x:6':'needle','x:7':'tanks','x:8':'kidfan','x:9':'cyclone','x:10':'carpet','x:11':'jetsq','x:12':'regrow','x:13':'surge','x:14':'wings','x:15':'m_mirac','x:16':'m_whip','x:17':'street'};
+function cardPic(id,cls){const b=typeof id==='number'?'evo'+id:PICAS[id]||PICAS[base(id)]||base(id);return CPIC.has(String(b))?`<img class="cpic ${cls||''}" src="media/pc-${b}.webp" width="360" height="220" loading="lazy" decoding="async" alt="" draggable="false">`:typeof id==='number'?evoFace(id,cls):''}
 // small icon for a power card
 function cardIcon(id){const b=base(id),C=CARDS[b];const pic=cardPic(id);if(pic)return pic;const x=C.x;let k='dice';
   if(/Brainjack/.test(x))k='brain';else if(C.kws)k=C.kws[0];else if(/loses? \d+ hearts?|smash|damage/.test(x))k='claw';else if(/[Hh]eal/.test(x))k='heart';else if(/energy/.test(x)&&!/star/.test(x))k='bolt';else if(/star/.test(x))k='star';

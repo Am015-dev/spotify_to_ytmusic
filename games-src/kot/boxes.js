@@ -28,7 +28,7 @@ function cultGain(p,n){n=Math.max(0,Math.min(n,15-alive().reduce((a,q)=>a+q.cult
 function cultTo(p){const q=others(p).find(x=>hasE(x,123));if(q){q.cult++;cov('evo:123:take');lg(q.i,`${mname(q)} takes the cultist.`)}}
 
 /* ---- start of the turn ---- */
-function boxStart(p){const c=inCity(p.i);
+function boxStart(p){const c=inCity(p.i);if(G.evoOn)lateStart(p);
   if(has(p,'w_sonic')){gainVP(p,1);cov('wick:sonic')}if(c&&has(p,'w_defend')){others(p).forEach(q=>loseVP(q,1));cov('wick:defend')}
   if(!G.evoOn)return;
   if(!c&&hasE(p,122)){gainVP(p,1);cov('evo:122')}if(!c&&hasE(p,115)){gainE(p,1);cov('evo:115')}if(c&&hasE(p,133)){heal(p,1);cov('evo:133')}
@@ -66,7 +66,7 @@ function boxMeddle(q,r,Q){const hold=(e,when,text,rec,go)=>{if(inHand(q,e)>=0&&w
   if(inHand(q,91)>=0)Q.push(next=>{if(!q.alive||inHand(q,91)<0){next();return}askDie(q.i,evoName(91),`Play ${evoName(91)} and reroll one of ${mname(r)}'s dice?`,d=>d.t!=='f',()=>aiMeddle(q,r),k=>{if(k>=0){const d=G.dice[k];d.f=faceOf(d);q.hand.splice(q.hand.indexOf(91),1);q.edisc.push(91);cov('evo:91');lg(q.i,`${mname(q)} loosens a screw: ${mname(r)} rerolls a die: ${fname(d.f)}.`)}next()},true)})}
 
 /* ---- what the dice give ---- */
-function boxFaces(p,c,R){const out=R.out,four=FACES.some(f=>c[f]>=4);
+function boxFaces(p,c,R){const out=R.out,four=FACES.some(f=>c[f]>=4);if(G.evoOn)lateFaces(p,c,R);
   if(four&&has(p,'or_drain')){mostOf('vp',others(p)).forEach(q=>gainVP(p,loseVP(q,has(p,'or_drain'))));cov('card:or_drain');out.push('steals stars')}
   if(four&&has(p,'or_aura')){others(p).forEach(q=>hitSync(q,has(p,'or_aura'),p,'fx'));cov('card:or_aura');out.push('everyone is scorched')}
   if(!G.evoOn)return;
@@ -92,10 +92,10 @@ function boxFaces(p,c,R){const out=R.out,four=FACES.some(f=>c[f]>=4);
 /* claws added to the roll; n = claws on the dice */
 /* the snake pays the Tomb Warden, once a turn */
 function tombCheck(){const p=cur();if(!G.evoOn||G.tf.tomb||!G.dice.some(d=>d.f==='FS'))return;others(p).forEach(q=>{if(hasE(q,217)&&p.en>0){G.tf.tomb=true;loseE(p,1);gainE(q,1);cov('evo:217')}})}
-function boxClaws(p,n){let a=0;if(G.tf.sword){G.tf.sword=false;if(n>0){a++;gainE(p,n);cov('evo:97')}}if(n>0&&p.form==='a'&&hasE(p,158)){a++;cov('evo:158')}if(n>1&&has(p,'w_barb')){a+=has(p,'w_barb');cov('wick:barb')}
+function boxClaws(p,n){let a=G.tf.saw||0;G.tf.saw=0;if(hasE(p,187)&&p.tok.scythe){a+=p.tok.scythe;cov('evo:187')}if(G.tf.sword){G.tf.sword=false;if(n>0){a++;gainE(p,n);cov('evo:97')}}if(n>0&&p.form==='a'&&hasE(p,158)){a++;cov('evo:158')}if(n>1&&has(p,'w_barb')){a+=has(p,'w_barb');cov('wick:barb')}
   if(n>3&&hasE(p,177)){gainVP(p,1);cov('evo:177')}
   if(hasE(p,205)&&inCity(p.i)){a+=hasE(p,205);cov('evo:205')}return a}
-function boxWound(p,R,post){if(!G.evoOn)return;const W=R.hurt.filter(q=>q.alive);
+function boxWound(p,R,post){if(!G.evoOn)return;const W=R.hurt.filter(q=>q.alive);lateWound(p,R);
   if(hasE(p,225)&&R.c.C>=3)W.forEach(q=>{q.tok.pinch=1;cov('evo:225')});
   if(R.hurt.length>1&&hasE(p,104)){gainVP(p,1);cov('evo:104')}
   if(hasE(p,124))W.forEach(q=>{tokGive(q,'mad',1);cov('evo:124')});
@@ -114,16 +114,16 @@ const BOXRX={candy:(q,a,src)=>{q.hand.splice(q.hand.indexOf(188),1);src.hand.pus
   s95:q=>{playHand(q,95);G.tf.safe[q.i]=true;return 0},s174:q=>{playHand(q,174);G.tf.safe[q.i]=true;return 0},
   shell:q=>{playHand(q,154);G.tf.safe[q.i]=true;goBeast(q);goWild(q);return 1},
   dream:q=>{playHand(q,127);others(q).forEach(r=>hitSync(r,2,q,'fx'));return 0},
-  eld:(q,a)=>{const n=Math.min(a,q.en);q.en-=n;fx(q.i,'-'+n+'⚡','energy');cov('evo:128');return a-n},
+  eld:(q,a)=>{if(inHand(q,128)>=0&&!(G.tf.naga&&G.tf.naga[q.i]))playHand(q,128);(G.tf.naga=G.tf.naga||{})[q.i]=1;const n=Math.min(a,q.en);q.en-=n;q.tok.naga=1;q.hp=Math.min(12,q.hp+n);fx(q.i,'+'+n+'♥','heal');cov('evo:128');return a-n},
   elec:(q,a)=>{q.en--;fx(q.i,'sparks!','heal');cov('card:or_elec');return a-1},
   leap:(q,a)=>{q.en--;(G.tf.leap=G.tf.leap||{})[q.i]=1;fx(q.i,'leap!','heal');cov('card:gf_leap');return a-1}};
-function boxRx(q,a,src,kind,o){if(has(q,'or_elec')&&q.en>=1)o.push({k:'elec',l:'Spark Plates (pay 1 ⚡)',d:'Lose 1 heart less.'});if(has(q,'gf_leap')&&q.en>=1&&!(G.tf.leap&&G.tf.leap[q.i]))o.push({k:'leap',l:'Leap (pay 1 ⚡)',d:'Lose 1 heart less.'});if(!G.evoOn)return;
+function boxRx(q,a,src,kind,o){if(has(q,'or_elec')&&q.en>=1)o.push({k:'elec',l:'Spark Plates (pay 1 ⚡)',d:'Lose 1 heart less.'});if(has(q,'gf_leap')&&q.en>=1&&!(G.tf.leap&&G.tf.leap[q.i]))o.push({k:'leap',l:'Leap (pay 1 ⚡)',d:'Lose 1 heart less.'});if(!G.evoOn)return;lateRx(q,a,src,kind,o);
   if(kind==='claw'&&src&&src.i!==q.i&&inHand(q,188)>=0)o.push({k:'candy',l:`Play ${evoName(188)}`,d:'Lose no hearts from this hit; the attacker takes the card.'});
   if(src&&src.i!==q.i&&inHand(q,226)>=0)o.push({k:'s226',l:`Play ${evoName(226)}`,d:'Lose nothing from this hit and gain 1 heart.'});
   [95,174].forEach(e=>{if(inHand(q,e)>=0)o.push({k:'s'+e,l:`Play ${evoName(e)}`,d:'No hearts lost this turn.'})});
   if(inHand(q,154)>=0&&q.form==='b'&&a>1)o.push({k:'shell',l:`Play ${evoName(154)}`,d:'Lose only 1 heart this turn, then rampage on all fours.'});
   if(inHand(q,127)>=0&&inCity(q.i)&&(q.hp-a===1||q.hp-a===2))o.push({k:'dream',l:`Play ${evoName(127)}`,d:'Lose nothing. Everyone else loses 2 hearts.'});
-  if(hasE(q,128)&&q.en>=1)o.push({k:'eld',l:`Lose ${Math.min(a,q.en)} energy instead of hearts`,d:evoName(128)})}
+  if((inHand(q,128)>=0||G.tf.naga&&G.tf.naga[q.i])&&q.en>=1)o.push({k:'eld',l:`Pay ${Math.min(a,q.en)} energy: gain hearts instead`,d:evoName(128)})}
 function boxLost(q,src,lost,kind){if(has(q,'gf_mirror')&&kind!=='mir'){cov('card:gf_mirror');applyLoss(src,has(q,'gf_mirror'),q,'mir',null)}
   if(kind!=='claw')return;
   if(has(q,'lt_swap'))later(next=>{if(!q.alive||q.hp<2||!src.alive){next();return}ask(q.i,CARDS.lt_swap.n,`Lose 1 more heart to make ${mname(src)} lose 1 heart?`,[{k:'y',l:'Trade blows'},{k:'n',l:'No'}],()=>src.hp<=1||q.hp>=7?'y':'n',k=>{if(k==='y'){cov('card:lt_swap');q.hp--;fx(q.i,'-1♥','hurt');hitSync(src,1,q,'fx');flushHits(()=>{deaths();next()})}else next()})});
@@ -138,7 +138,7 @@ function boxBite(res){res.forEach(r=>{const s=r.it.src;if(s&&s!==r.q&&r.it.kind=
 /* City Tours: the monster that leaves picks who takes its place */
 function guideStep(q,p,next){const L=has(q,'lt_guide')&&q.alive?others(q).filter(x=>x!==p&&!inCity(x.i)):[];if(!L.length){next();return}
   ask(q.i,CARDS.lt_guide.n,'Who takes your place in the city?',[...L.map(x=>({k:String(x.i),l:`${mname(x)} (${x.hp} ♥)`})),{k:'n',l:'The attacker'}],()=>String(L.slice().sort((a,b)=>a.hp-b.hp)[0].i),k=>{if(k!=='n'){const x=P(+k);cov('card:lt_guide');if(G.city===-1)enterCity(x,'is shown');else if(G.bayOn&&G.bay===-1)enterBay(x)}next()})}
-function boxYield(q,p){if(has(q,'or_jag')){gainE(q,1);(G.tf.jag=G.tf.jag||[]).push(q.i)}if(has(q,'gf_swap'))(G.tf.swap=G.tf.swap||[]).push(q.i);if(hasE(p,175)){loseVP(q,1);cov('evo:175')}}
+function boxYield(q,p){if(G.evoOn)lateYield(q);if(has(q,'or_jag')){gainE(q,1);(G.tf.jag=G.tf.jag||[]).push(q.i)}if(has(q,'gf_swap'))(G.tf.swap=G.tf.swap||[]).push(q.i);if(hasE(p,175)){loseVP(q,1);cov('evo:175')}}
 function moveCard(a,b,id){const k=base(id);a.cards.splice(a.cards.indexOf(id),1);if(['smoke','cell'].includes(k)){b.tok[k]=a.tok[k]}if(k==='mimic'&&a.tok.mim)b.tok.mim=a.tok.mim;onLoseCard(a,id);b.cards.push(id)}
 function boxEnter(p){if(has(p,'w_defend')){others(p).forEach(q=>loseVP(q,1));cov('wick:defend')}
   const S=G.tf.swap||[];G.tf.swap=[];S.forEach(j=>later(next=>{const q=P(j),L=p.cards.filter(c=>CARDS[base(c)].t!=='W');if(!q.alive||!p.alive||!L.length||!rawCount(q,'gf_swap')){next();return}
@@ -196,7 +196,7 @@ function dropTiles(q){if(q.cards.some(c=>CARDS[base(c)].t==='W')){q.cards=q.card
 function dropToy(q){if(!q.tok.toy)return;G.limbo.splice(G.limbo.indexOf(q.tok.toy),1);G.disc.push(q.tok.toy);delete q.tok.toy}
 const killerOf=q=>{const k=G.tf.by?G.tf.by[q.i]:-1;return k>=0&&P(k).alive&&P(k).hp>0?P(k):null};
 /* cards that keep a monster in the game at 0 hearts; true = saved */
-function boxSave(q){if(G.evoOn){const s=[q,...others(q)].find(x=>x.alive&&inHand(x,214)>=0&&!x.tok.soulHold&&(x===q||x.hp>0));if(s){playHand(s,214);const d=loseVP(q,4);q.hp=Math.min(4,maxhp(q));gainVP(s,4);fx(q.i,'SAVED!','heal');lg(q.i,`${mname(s)} leads ${mname(q)} back: 4 hearts${d?`, ${d} stars fewer`:''}.`);return true}}
+function boxSave(q){if(lateSave(q))return true;if(G.evoOn){const s=[q,...others(q)].find(x=>x.alive&&inHand(x,214)>=0&&!x.tok.soulHold&&(x===q||x.hp>0));if(s){playHand(s,214);const d=loseVP(q,4);q.hp=Math.min(4,maxhp(q));gainVP(s,4);fx(q.i,'SAVED!','heal');lg(q.i,`${mname(s)} leads ${mname(q)} back: 4 hearts${d?`, ${d} stars fewer`:''}.`);return true}}
   if(has(q,'gf_undead')&&!q.und){q.und=1;q.vp=maskStars(q);leaveCity(q,'ko');q.hp=maxhp(q);cov('card:gf_undead');fx(q.i,'UNDEAD!','heal');lg(q.i,`${mname(q)} climbs out of its grave: ${q.hp} hearts, no stars, and heart dice do nothing for it any more.`);return true}
   if(G.evoOn&&q.hand.includes(201)){playHand(q,201);leaveCity(q,'ko');q.hp=Math.min(4,maxhp(q));fx(q.i,'RESCUED!','heal');return true}
   if(G.evoOn&&q.hand.includes(126)){playHand(q,126);q.hp=2;const n=others(q).reduce((a,r)=>{const c=r.cult;r.cult=0;return a+c},0);q.cult+=n;fx(q.i,'DREAMING','heal');lg(q.i,`${mname(q)} is not dead: 2 hearts${n?`, and it steals ${plu(n,'cultist')}`:''}.`);return true}
@@ -228,11 +228,12 @@ function toyPick(p,done){if(!G.market.length||p.tok.toy){done();return}ask(p.i,e
   c=>{G.market[G.market.indexOf(c)]=null;G.limbo=(G.limbo||[]).concat([c]);p.tok.toy=c;refill();lg(p.i,`${mname(p)} keeps ${CN(c)} for itself.`);done()})}
 
 /* ---- playing a secret power ---- */
-function boxUsable(p,e){const t=G.tf;switch(e){case 87:return !!(t.hpGot&&t.hpGot[p.i]);case 94:return !!(t.enGot&&t.enGot[p.i]);case 153:case 154:return p.form==='b';case 157:return p.form==='a'&&(t.lost[p.i]||0)>0;case 163:return G.market.length>0;case 227:return G.phase==='roll'&&p===cur()&&!G.dice.some(d=>d.f==='C'||d.f==='C2');case 166:return others(p).some(q=>q.vp>p.vp);case 198:return G.phase==='buy'&&t.boughtKeep===p.i;case 211:case 212:case 214:case 216:return false}}
+function boxUsable(p,e){const t=G.tf;switch(e){case 87:return !!(t.hpGot&&t.hpGot[p.i]);case 94:return !!(t.enGot&&t.enGot[p.i]);case 153:case 154:return p.form==='b';case 157:return p.form==='a'&&(t.lost[p.i]||0)>0;case 163:return G.market.length>0;case 241:case 245:case 254:case 262:case 268:return lateUsable(p,e);case 227:return G.phase==='roll'&&p===cur()&&!G.dice.some(d=>d.f==='C'||d.f==='C2');case 166:return others(p).some(q=>q.vp>p.vp);case 198:return G.phase==='buy'&&t.boughtKeep===p.i;case 211:case 212:case 214:case 216:return false}}
 /* returns true when it calls done itself */
 function boxPlay(p,e,done){const E=EVO[e],oth=others(p),F=E.fx;
   if(F){if(F.h)heal(p,F.h);if(F.e)gainE(p,F.e);if(F.v>0)gainVP(p,F.v);if(F.v<0)loseVP(p,-F.v);oth.forEach(q=>{if(F.oe)gainE(q,F.oe);if(F.ov)loseVP(q,-F.ov)});return false}
   if(E.plus){G.tf.plus=(G.tf.plus||0)+E.plus;return false}
+  if(e>230&&e<270)return latePlay(p,e,done);
   switch(e){
     case 81:G.tf.tide=true;break;
     case 183:hitAll(oth.filter(q=>q.vp>=12).map(q=>({q,a:2,src:p,kind:'fx'})),()=>{deaths();done()});return true;
@@ -290,7 +291,7 @@ function scavList(p){return has(p,'or_scav')?G.disc.filter(c=>CARDS[base(c)].t!=
 function scavBuy(p,id,done){const c=costOf(p,id);payCard(p,c,()=>{G.disc.splice(G.disc.indexOf(id),1);if(p.i===G.active)G.tf.bought=true;cov('card:or_scav');lg(p.i,`${mname(p)} buys “${CN(id)}” from the discard pile.`);
   acquire(p,id,true,()=>{if(CARDS[base(id)].t==='D'){const j=G.disc.indexOf(id);if(j>=0){G.disc.splice(j,1);G.deck.unshift(id)}}done()})})}
 function faceSwap(p,from,to){const d=G.dice.find(d=>d.f===from&&!d.fz&&!d.t);if(!d)return false;d.f=to;G.rollId++;return true}
-function boxActions(p,add,roll,buy){
+function boxActions(p,add,roll,buy){lateActions(p,add,roll);
   if(buy&&has(p,'or_scav'))add('scav','Buy from the discards',!scavList(p).length,CARDS.or_scav.n);
   if(roll&&has(p,'or_two')&&G.dice.some(d=>d.f==='2'&&!d.fz))add('two','Use a 2 as a 1',false,CARDS.or_two.n);
   if(roll&&has(p,'or_bio')&&G.dice.some(d=>d.f==='H'&&!d.fz))add('bio','Use a heart as energy',false,CARDS.or_bio.n);
@@ -303,7 +304,7 @@ function boxActions(p,add,roll,buy){
   if(roll&&p.form==='a')add('beast','Reroll one die',onceUsed('beast'),'on all fours, once a turn');
   if(buy&&p.form)add('form',p.form==='a'?'Stand upright':'Drop to all fours',onceUsed('form')||p.en<1||!!G.tf.bought,p.form==='a'?'1 ⚡: you can buy cards again':'1 ⚡: extra reroll, no buying');
   if(buy&&p.tok.toy){const c=costOf(p,p.tok.toy);add('toy','Buy '+CN(p.tok.toy),purse(p)<c||!buyOK(p,p.tok.toy),`kept for you, ${c} ⚡`)}}
-function boxAct(p,a,pickDie){const roll=G.phase==='roll',buy=G.phase==='buy';switch(a){
+function boxAct(p,a,pickDie){const roll=G.phase==='roll',buy=G.phase==='buy';if(lateAct(p,a))return true;switch(a){
   case 'boo':if(buy&&p.en>=1&&p.edisc.includes(191)){p.en--;p.edisc.splice(p.edisc.indexOf(191),1);p.hand.push(191);cov('evo:191:back');refresh()}return true;
   case 'soul':p.tok.soulHold=!p.tok.soulHold;refresh();return true;
   case 'walk':if(has(p,'gf_walk')&&p.en>=3){p.en-=3;gainVP(p,1);cov('card:gf_walk');lg(p.i,`${mname(p)} takes a moonlight stroll (+1 star).`);refresh()}return true;
@@ -321,7 +322,7 @@ function boxAct(p,a,pickDie){const roll=G.phase==='roll',buy=G.phase==='buy';swi
   return false}
 /* the form card: once per turn, before buying, 1 energy */
 function flipForm(p){if(G.phase!=='buy'||!p.form||onceUsed('form')||p.en<1||G.tf.bought)return false;p.en--;useOnce('form');if(p.form==='b')goBeast(p);else{p.form='b';cov('form:b');lg(p.i,`${mname(p)} stands upright again.`)}return true}
-function boxEnd(p){if(has(p,'gf_truck')&&Object.values(G.tf.wound[p.i]||{}).some(n=>n>=3)){gainVP(p,2*has(p,'gf_truck'));cov('card:gf_truck');lg(p.i,`${mname(p)} throws a truck (+2 stars).`)}
+function boxEnd(p){if(G.evoOn)lateEnd(p);if(has(p,'gf_truck')&&Object.values(G.tf.wound[p.i]||{}).some(n=>n>=3)){gainVP(p,2*has(p,'gf_truck'));cov('card:gf_truck');lg(p.i,`${mname(p)} throws a truck (+2 stars).`)}
   if(hasE(p,116)&&!inCity(p.i)){heal(p,1);cov('evo:116')}if(has(p,'w_dog')&&alive().every(q=>q.vp>=p.vp)){gainVP(p,1);cov('wick:dog')}}
 
 /* ---- computer players ---- */
@@ -333,7 +334,7 @@ function boxAiBuy(p){const S=scavList(p).filter(c=>cardValue(p,c)>0).sort((a,b)=
   if(p.form==='a'&&!onceUsed('form')&&!G.tf.bought&&p.en>=5){doAct(p,'form');return true}
   if(p.form==='b'&&!onceUsed('form')&&!G.tf.bought&&p.en>=1&&p.en<=2&&(hasE(p,158)||hasE(p,156))){doAct(p,'form');return true}
   return false}
-function boxAiTweak(p){const U=G.tf.uses,c=counts(),try1=(n,key)=>{const D=G.dice.map(d=>({f:d.f,t:d.t}));let ch=0;for(let j=0;j<n;j++){let b=-1,bv=-1e9;G.dice.forEach((d,k)=>{if(d.t||d.fz||D[k].f==='1')return;const E2=D.map((x,m)=>m===k?{f:'1'}:x),v=evalDice(p,E2);if(v>bv){bv=v;b=k}});if(b>=0){D[b].f='1';ch++}}
+function boxAiTweak(p){if(lateAiTweak(p))return true;const U=G.tf.uses,c=counts(),try1=(n,key)=>{const D=G.dice.map(d=>({f:d.f,t:d.t}));let ch=0;for(let j=0;j<n;j++){let b=-1,bv=-1e9;G.dice.forEach((d,k)=>{if(d.t||d.fz||D[k].f==='1')return;const E2=D.map((x,m)=>m===k?{f:'1'}:x),v=evalDice(p,E2);if(v>bv){bv=v;b=k}});if(b>=0){D[b].f='1';ch++}}
     if(ch&&evalDice(p,D)>evalDice(p,G.dice)+.4){D.forEach((d,k)=>G.dice[k].f=d.f);U[key]=1;return true}return false};
   for(const [card,from,to] of [['or_two','2','1'],['or_bio','H','E']]){if(!has(p,card))continue;const E2=G.dice.map(d=>({f:d.f,t:d.t})),k=G.dice.findIndex(d=>d.f===from&&!d.fz&&!d.t);if(k<0)continue;E2[k].f=to;
     if(evalDice(p,E2)>evalDice(p,G.dice)+.4){G.dice[k].f=to;G.rollId++;cov('card:'+card);return true}}
@@ -341,6 +342,6 @@ function boxAiTweak(p){const U=G.tf.uses,c=counts(),try1=(n,key)=>{const D=G.dic
   if(hasE(p,161)&&!U.tiny&&c['1']>=1&&try1(2,'tiny')){cov('evo:161');lg(p.i,`${mname(p)} wobbles and turns two dice into 1s.`);return true}
   if(p.form==='a'&&!U.beast){const k=G.dice.findIndex(d=>!noReroll(d)&&!d.t&&(['1','2','3'].includes(d.f)&&c[d.f]===1||d.f==='H'&&!canHealDice(p)));if(k>=0){G.dice[k].f=faceOf(G.dice[k]);G.rollId++;U.beast=1;cov('form:reroll');return true}}
   return false}
-function boxAiHit(ks,q,a,lethal){if(ks.includes('dream'))return 'dream';if(ks.includes('elec')&&(lethal||q.en>=3||a===1))return 'elec';if(ks.includes('s226')&&(lethal||a>=2))return 's226';if(ks.includes('s95')&&(lethal||a>=4))return 's95';if(ks.includes('s174')&&(lethal||a>=4))return 's174';if(ks.includes('candy')&&(lethal||a>=2))return 'candy';if(ks.includes('shell')&&(lethal||a>=3))return 'shell';
+function boxAiHit(ks,q,a,lethal){if(ks.includes('dream'))return 'dream';if(ks.includes('elec')&&(lethal||q.en>=3||a===1))return 'elec';if(ks.includes('s226')&&(lethal||a>=2))return 's226';if(ks.includes('s95')&&(lethal||a>=4))return 's95';if(ks.includes('s174')&&(lethal||a>=4))return 's174';if(ks.includes('s238')&&(lethal||a>=4))return 's238';if(ks.includes('hat')&&(lethal||q.en>=3||a===1))return 'hat';if(ks.includes('candy')&&(lethal||a>=2))return 'candy';if(ks.includes('shell')&&(lethal||a>=3))return 'shell';
   if(ks.includes('eld')&&(lethal||q.en>=a+3))return 'eld';if(ks.includes('leap')&&(lethal||q.en>=3||a===1))return 'leap';return null}
 function boxScore(p,c,inT){let vp=0,add=0;if(hasE(p,77)&&c.H>=3)vp+=c.H-2;if(hasE(p,75)&&FACES.every(f=>c[f]))vp+=4;if(hasE(p,171)&&c['1']>=3)vp+=1;if(c.C>1)add+=has(p,'w_barb');if(c.C>0&&p.form==='a')add+=hasE(p,158);if(c.C>0&&p.i===G.active&&G.tf&&G.tf.sword)add++;return {vp,add}}

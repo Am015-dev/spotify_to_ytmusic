@@ -1,0 +1,328 @@
+{
+ "box": "Four more monsters (switch m11)",
+ "cards": [
+  {
+   "id": 231,
+   "name": "Bug Parade",
+   "t": "T",
+   "w": "roll",
+   "copies": 1,
+   "effect": "Add a 3 to your roll.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 232,
+   "name": "Reaping Arms",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Add a 1 to your roll.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 233,
+   "name": "Leaf Coat",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "When you would lose hearts, roll a die for each one. Every heart rolled saves 2 of them.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 234,
+   "name": "Roach Plague",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Add a 2 to your roll.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 235,
+   "name": "Buzz Saw",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Put 3 energy on this card. Once per turn move 1 off it to add a claw. A heart die may put 1 energy back instead of healing you.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 236,
+   "name": "Hungry Season",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "At the start of your turn with fewer than 8 hearts, gain 1 energy; with fewer than 5, gain 2 instead.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 237,
+   "name": "Locust Cloud",
+   "t": "T",
+   "w": "roll",
+   "copies": 1,
+   "effect": "Roll 1 extra die this turn. While this card is discarded, three hearts bring it back to your hand.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 238,
+   "name": "Shell Guard",
+   "t": "T",
+   "w": "react",
+   "copies": 1,
+   "effect": "Play when you would lose hearts: you lose no hearts until the end of this turn.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 241,
+   "name": "Secret Code",
+   "t": "T",
+   "w": "roll",
+   "copies": 1,
+   "effect": "Play before your first reroll: this turn you may use a 1 as energy, and energy as a 1 or a claw.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 242,
+   "name": "Second Run",
+   "t": "T",
+   "w": "react",
+   "copies": 1,
+   "effect": "When you drop to 0 hearts: go back to 4 hearts, gain 2 energy and play on.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 243,
+   "name": "Sharper Picture",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Once per turn you may turn one 1 or 2 into energy.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 244,
+   "name": "Shell Bounce",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "If you roll at least two energy, add a claw.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 245,
+   "name": "Fast Finish",
+   "t": "T",
+   "w": "now",
+   "copies": 1,
+   "effect": "Play while outside the city: gain 2 stars, and the monsters in the city must yield.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 246,
+   "name": "Spoils",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "If your claws make two or more monsters lose hearts, gain 1 energy for each of them.",
+   "source": "photo",
+   "public": "yes",
+   "note": "energy read as coming from the bank, one for each wounded monster"
+  },
+  {
+   "id": 247,
+   "name": "Wall Smasher",
+   "t": "T",
+   "w": "now",
+   "copies": 1,
+   "effect": "Every monster outside the city, you too, loses 2 hearts.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 248,
+   "name": "Hard Hat",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "When another monster claws you, you may pay 1 energy to lose 1 heart less.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 251,
+   "name": "Gamma Cannon",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Each set of three of a face you roll: the monsters on your left and right lose 1 heart.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 252,
+   "name": "Red Curtain",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "When another monster yields the city, it loses 1 heart.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 253,
+   "name": "Stubborn Machine",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "When you drop to 0 hearts, roll 3 dice. With a heart among them you stay in, on 2 hearts.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 254,
+   "name": "Open Files",
+   "t": "P",
+   "w": "now",
+   "copies": 1,
+   "effect": "Use it when you like on your turn: discard it, and every other monster discards one secret power from its hand or table.",
+   "source": "photo",
+   "public": "yes",
+   "note": "printed: kept, the others show their hands on request; the showing is left out, the discard is in"
+  },
+  {
+   "id": 255,
+   "name": "Work Crews",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "If you roll three 1s, then at the end of your turn every other monster loses 1 heart for each star you gained this turn.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 256,
+   "name": "Fair Shares",
+   "t": "T",
+   "w": "now",
+   "copies": 1,
+   "effect": "Collect all energy from all monsters, then deal it out one at a time, clockwise from you.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 257,
+   "name": "Red Morning",
+   "t": "T",
+   "w": "now",
+   "copies": 1,
+   "effect": "Every other monster loses 2 hearts.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 258,
+   "name": "Star Rocket",
+   "t": "T",
+   "w": "roll",
+   "copies": 1,
+   "effect": "Each 2 you roll this turn also adds a claw.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 261,
+   "name": "Rocket Chorus",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "If you roll four of a kind, add 2 claws.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 262,
+   "name": "Street Concert",
+   "t": "T",
+   "w": "roll",
+   "copies": 1,
+   "effect": "Play while in the city: each heart you roll this turn gains 1 star.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 263,
+   "name": "Wobble Note",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Once per turn you may turn one claw into a 1 or a 2.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 264,
+   "name": "Elbow Jets",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "A monster you claw that does not yield the city loses 2 more hearts.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 265,
+   "name": "New Theme Song",
+   "t": "T",
+   "w": "roll",
+   "copies": 1,
+   "effect": "Play before resolving: pick up all your dice and roll them three times again.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 266,
+   "name": "Cyclone Wings",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "If you roll at least three hearts, every other monster loses 1 heart.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 267,
+   "name": "Fame Cannon",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "If you roll at least three claws, roll a die. 1: take a power card. 2: gain 1 star. 3: lose 1 heart. Claw: add a claw. Heart: draw a secret power. Energy: gain 2 energy.",
+   "source": "photo",
+   "public": "yes",
+   "note": "3 on the die: read as the owner losing 1 heart; the card does not say who"
+  },
+  {
+   "id": 268,
+   "name": "Clean Sweep",
+   "t": "T",
+   "w": "roll",
+   "copies": 1,
+   "effect": "Play when you roll two 1s, two 2s and two 3s: gain 5 stars.",
+   "source": "photo",
+   "public": "yes"
+  }
+ ]
+}

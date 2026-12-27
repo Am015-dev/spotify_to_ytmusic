@@ -26,14 +26,17 @@ const EXPS=[
  {k:'tour',n:'Later single cards',c:'4 cards',more:1,d:'Four more power cards, each given away on its own.'},
  {k:'mask',n:'Masks and challenges',c:'18 cards',more:1,d:'Everyone wears a mask. Challenge a monster that stays in the city and take its mask, worth 2 stars.'},
  {k:'m10',n:'Suplexor',c:'1 monster',more:1,d:'The four-armed star of the ring, with its own 8 secret powers.'},
+ {k:'m11',n:'Sicklehop and three more',c:'4 monsters',more:1,d:'Four later monsters, each with its own 8 secret powers.'},
  {k:'duo',n:'Duel city',c:'energy, no ★',two:true,d:'Only with two monsters: moving into the city gives 1 energy instead of 1 star, and starting your turn there gives 1 energy instead of 2 stars.'}];
 const BFACES=['C2','E2','O','C','C','E'];   /* rampage die: double claw, double energy, ouch (lose 1 heart), claw, claw, energy */
 const FFACES=['FE','FW','FS','FA'];        /* Omen Die: eye, water, snake, ankh */
 function faceOf(d){return d.t==='b'?BFACES[rnd(6)]:d.t==='f'?FFACES[rnd(4)]:FACES[rnd(6)]}
+/* which second side is printed on the back of which first side */
+const WPAIR={w_dev:'w_last',w_eter:'w_under',w_skul:'w_spit',w_tire:'w_barb',w_cyb:'w_flux',w_lair:'w_sonic',w_regen:'w_all',w_panic:'w_defend',w_anti:'w_final',w_sky:'w_burst'};
 function exSetup(done){
   G.tower=[-1,-1,-1];G.pl.forEach(p=>{p.cult=0;p.wk=0;p.stats={dmg:0,stars:0,cards:0,city:0,kos:0}});
   /* ten tiles with two sides each: first sides, second sides, or one side of each by chance; never turned over in the game */
-  const A=Object.keys(WTILES),B=Object.keys(WTILES2),T=exOn('wmix')?A.map((k,i)=>rnd(2)?B[i]:k):exOn('wick2')?B:A;G.wtiles={3:T.slice(0,4),6:T.slice(4,8),10:T.slice(8)};
+  const A=Object.keys(WTILES),B=Object.keys(WTILES2),T=exOn('wmix')?A.map(k=>rnd(2)?WPAIR[k]:k):exOn('wick2')?B:A;G.wtiles={3:T.slice(0,4),6:T.slice(4,8),10:T.slice(8)};
   if(exOn('curse')){G.curseDeck=shuffle(Object.keys(CURSES));G.curseDisc=[];G.curse=G.curseDeck.pop();G.scarab=G.pl.length-1;
     if(G.curse==='k_ra')G.pl.forEach(q=>{if(q.hp>8)q.hp=8});
     lg(-1,`Curse in play: ${CURSES[G.curse].n}: ${CURSES[G.curse].x} ${mname(P(G.scarab))} starts with the Brass Beetle.`)}

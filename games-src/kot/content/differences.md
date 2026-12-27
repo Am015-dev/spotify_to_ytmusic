@@ -13,7 +13,16 @@ Compared and equal: 66 base cards (64 different, two twice), 24 Brainjack cards,
 | or_* (14) | not in the game | 14 origin cards | added, switch Origin cards |
 | lt_* (4) | not in the game | 4 later single cards | added, switch Later single cards |
 
-Not compared with a picture in this round: the second sides of the Menace tiles, the secret powers of the other monsters (checked earlier against
-published texts and photos, see the other content files), Cult, Spire and Rampage pieces.
+## Second pass: photos of the rest
+Compared with card and tile pictures: 160 secret powers of the 20 monsters already in the game, the ten second sides of the Menace tiles,
+cultist, Spire (bottom and middle level) and Rampage pieces (die faces). Equal unless listed.
 
-Seen in a mod and not built: four more monsters with eight cards each.
+| our key | ours (before) | printed | now |
+|---|---|---|---|
+| 128 | permanent: max 12, pay 1 energy instead of 1 heart | one-shot, this turn: pay 1 energy to gain a heart instead of losing it, up to 12 | fixed |
+| 187 | energy on the card made each wound heavier | energy on the card adds claws | fixed |
+| mixed Menace sides | first and second sides paired by list order | pairs as printed on the back of each tile | fixed |
+
+## Four later monsters (content/x15.json)
+32 secret powers added (switch m11). Read but open: 267 does not say who loses the heart on a 3 (taken as the owner); 254 leaves out showing hands.
+Seen in the mod and not built: four more monsters with eight cards each (sheriff, sea captain, city robot, giant shark).
