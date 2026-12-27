@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-27",
+  "game": "emberclimb",
+  "title": "Clearer choices",
+  "items": [
+   "The claw pack holds the eight printed claws: each one you play in a fight hits harder",
+   "Our own second box with four heroes is out, and the second chapter has a printed boss",
+   "The maps of acts 2 and 3 now have the printed rooms and paths",
+   "Foes, prices, events, two cards, a relic and a blessing corrected to the printed ones",
+   "On a phone the Join buttons no longer cover rooms",
+   "Your HP now shows at the campfire, in events, in the shop and on the map.",
+   "On the laptop a card you cannot play says why.",
+   "A full belt can swap a potion."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "perch-and-plume",
   "title": "Clearer from the first turn",
   "items": [
@@ -297,19 +313,6 @@
    "Card 12 was right all along, so nothing is missing any more",
    "The game now always looks like sewn cloth",
    "The choice between two looks is gone"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "emberclimb",
-  "title": "Compared card by card",
-  "items": [
-   "The claw pack holds the eight printed claws: each one you play in a fight hits harder",
-   "Our own second box with four heroes is out, and the second chapter has a printed boss",
-   "The maps of acts 2 and 3 now have the printed rooms and paths",
-   "Foes, prices, events, two cards, a relic and a blessing corrected to the printed ones",
-   "On a phone the Join buttons no longer cover rooms"
   ],
   "check": ""
  },
