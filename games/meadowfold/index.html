@@ -1218,15 +1218,71 @@ html body .gxst-btn{border:2px solid #cdb389;background:#fff}html body .gxst-btn
   #strip .srow{flex-wrap:wrap;align-content:flex-start}#central .htok svg{height:42px}#central .htok:not(.homeb) span{margin-top:-2px}#strip .acard{height:calc(50% - 4px);max-height:112px;flex:1 1 calc(50% - 30px);max-width:calc(50% - 4px)}#strip .srow:has(.spg) .acard{max-width:calc(50% - 30px)}
   #board.foeon #foe{grid-area:strip;margin-top:4px}
 }
-@media (min-width:1700px) and (min-height:800px){
-  #board{grid-template-columns:minmax(0,440px) 184px var(--mw) 132px minmax(0,440px);grid-template-rows:56px var(--bh) calc(var(--tr) + var(--ch) + 20px);grid-template-areas:"top top top top top" "mine row map ref foe" "mine row tray ref foe";gap:0 12px;--rh:200px}
-  #board:not(.hasref){grid-template-columns:minmax(0,440px) 184px var(--mw) minmax(0,440px);grid-template-areas:"top top top top" "mine row map foe" "mine row tray foe"}
+/* every wide screen: the offered animals stand beside my valley, so the board gets the height; the tray is wide enough for 3 tokens + 3 animals + Undo + End in one row; refuges under the rival */
+@media (min-width:1100px) and (min-height:521px){
+  #board{--rh:200px;--rw:220px;--bh:min(calc(100dvh - 56px - var(--tr) - var(--ch) - 40px),880px);--mw:max(640px,calc(var(--bh)*var(--ar,.8)));grid-template-columns:var(--side) var(--rw) var(--mw) var(--side);grid-template-rows:56px var(--bh) calc(var(--tr) + var(--ch) + 20px);grid-template-areas:"top top top top" "mine row map foe" "mine row tray foe";gap:0 12px}
+  #board.hasref{grid-template-areas:"top top top top" "mine row map foe" "mine row tray ref"}
   #board #strip .sg-row,#board #strip .sg-ref{margin:0;justify-content:center}#board #strip .sg-row{grid-area:row}#board #strip .sg-ref{grid-area:ref}
-  #board #strip .sg-row .srow.srow,#board #strip .sg-ref .srow{flex-direction:column;flex:0 0 auto;width:100%!important;align-self:stretch;gap:8px}
-  #board #strip .sg-row .acard{width:100%;max-width:none;flex:0 0 93px;height:93px;padding:4px 8px;grid-template-columns:minmax(0,1fr) 94px;grid-template-rows:minmax(0,1fr) auto}#board #strip .sg-row .acard .ahead{grid-area:1/1}#board #strip .sg-row .acard .pat{grid-area:1/2;width:94px;height:60px}#board #strip .sg-row .acard .track{grid-area:2/1}#board #strip .sg-row .acard .rdy{grid-area:2/2}#board #strip .sg-row .acard .track.ek,#board #strip .sg-row .acard .track.sp{grid-area:2/1/3/3}#board #strip .sg-row .acard .ahead svg{width:28px;height:28px}#board #strip .sg-ref .acard{width:100%;flex:0 0 146px}#central{justify-content:center}#central .pocket{flex:0 1 78px}
+  #board #strip .sg-row .srow.srow,#board #strip .sg-mine .srow{display:flex;direction:ltr;flex-direction:column;flex:0 0 auto;width:100%!important;align-self:stretch;gap:8px}
+  #board #strip .sg-ref .srow{width:100%;gap:6px}#board #strip .sg-ref h3{margin:4px 0}#board #strip .sg-mine h3{align-self:center}
+  #board #strip :is(.sg-row,.sg-mine) .acard:not(.tile){width:100%;max-width:none;flex:0 0 auto;height:93px;padding:4px 8px;grid-template-columns:minmax(0,1fr) 80px;grid-template-rows:minmax(0,1fr) auto}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .ahead{grid-area:1/1;flex-direction:row;align-items:center}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .pat{grid-area:1/2;width:80px;height:60px}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .track{grid-area:2/1}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .rdy{grid-area:2/2;justify-self:end}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .track.ek,#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .track.sp{grid-area:2/1/3/3}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .ahead svg{width:28px;height:28px}#board #strip .sg-ref .acard{width:auto;flex:1 1 0;min-width:0;max-width:132px;height:146px}
+  #central{justify-content:center}#central .pocket{flex:0 1 78px}
   #tside{order:-1}.handrow:has(#endB.last) .sp{display:none}.handrow:has(#endB.last){justify-content:center}
 }
+/* very large screens: cards and texts a third larger */
+@media (min-width:1900px) and (min-height:1000px){#board{--rw:290px}#strip .sg-mine,#strip .sg-row,#tally,#foe .fo h3{zoom:1.3}#tray #line,#line b{font-size:22px}}
+/* phone: four or more things in the hand stand two by two, each with its label inside */
+@media (max-width:759px) and (orientation:portrait){
+  #board{grid-template-columns:minmax(0,1fr) 136px}#central{margin-right:4px!important;column-gap:4px}#central .htok span{letter-spacing:-.6px}#mapw{padding-left:2px}
+  .handrow:has(.htok:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(44px,62px);align-content:center;column-gap:4px}
+  .handrow:has(.htok:nth-child(4)) .htok{height:100%;min-height:0;overflow:hidden;padding:0}
+  #central .handrow:has(.htok:nth-child(4)) .htok svg{height:min(36px,calc(100% - 18px))}#central .handrow:has(.htok:nth-child(4)) .htok span{margin-top:0;line-height:16px}
+  .handrow:has(.htok:nth-child(4)) #undoB,.handrow:has(.htok:nth-child(4)) #endB{grid-column:1/-1;height:44px;min-height:44px}
+}
 @media (max-width:759px) and (max-height:600px) and (orientation:portrait){#strip .acard{height:100%}}
+/* ===== newcomer test 27 Dec ===== */
+.optgo .more{display:block;text-align:center;font-size:14px;font-weight:800;color:var(--go);margin:-4px 0 4px}.optgo .more[hidden]{display:none}
+/* laptop: the options stand in the middle of the screen, two columns, the whole list */
+@media (min-width:1100px) and (min-height:521px){
+  .opts[open] .setup{position:fixed;left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(720px,94vw);max-height:calc(100dvh - 24px);display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;gap:4px 10px}
+  .opts[open] .setup .seg button{min-height:40px}
+}
+@media (min-width:1600px) and (min-height:950px){.opts[open] .setup{max-height:calc((100dvh - 24px)/1.35)}}
+/* the rival's cards whole: the valley takes what it needs, the cards the rest */
+@media (min-width:1100px) and (min-height:521px){
+  #foe.n1 .fo{grid-template-rows:auto minmax(0,40%) minmax(0,1fr)}
+  #foe.n1 .fo .fside{height:auto;overflow:hidden}
+  #foe.n1 .fcards{flex:1 1 0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,170px);align-content:start}
+  #foe.n1 .fcards .acard{display:flex;flex-direction:column;justify-content:space-between;height:100%;overflow:hidden}
+  #foe.n1 .fcards .acard .pat{flex:1 1 0;min-height:0;height:auto}
+  #foe.n1 .fcards .acard .track{flex:0 0 auto;gap:2px}
+  #foe.n1 .fcards .acard .track.sp{font-size:14px;line-height:1.1;text-align:center}
+  #foe.n1 .fcards .slot,#foe.n1 .fcards .slot i{font-size:14px!important;min-width:16px;padding:0}
+  #foe.n1 .fcards .ahead{min-height:0}#foe.n1 .fcards .ahead .nm{font-size:15px!important;line-height:1.05}
+}
+@media (min-width:1900px) and (min-height:1000px){#foe.n1 .fcards .acard .track.sp{font-size:18px}#foe.n1 .fcards .slot,#foe.n1 .fcards .slot i{font-size:18px!important;min-width:26px}#foe.n1 .fcards .ahead .nm{font-size:20px!important}}
+/* laptop: the score table keeps its words, beside the name, once my cards take room */
+@media (min-width:1100px) and (min-height:1000px){#board:has(#strip .sg-mine .acard:nth-child(3)) #tally td span{display:inline;font-size:14px;margin-left:4px}}
+/* one column: the rival's cards keep their points */
+@media (max-width:1099px),(max-height:520px){
+  .fcards .acard .track,.fcards .acard:only-child .track{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;line-height:1.05}
+  .fcards .acard .pat{height:30px}.fcards .acard{gap:1px;padding:2px}
+  .fcards .slot,.fcards .slot i{min-width:15px!important;padding:0 1px;font-size:14px!important}
+  .fcards .acard .track.sp{font-size:12px}
+}
+@media (max-width:759px){
+  #toast{top:6px}
+  #spd{top:auto!important;height:auto!important;max-height:64dvh!important}
+}
+/* narrow phones: the rival's name stays whole */
+@media (max-width:389px){
+  #topbar{padding-left:4px;padding-right:4px}#barstat{gap:4px;flex-basis:calc(100vw - 206px)}
+  .pill,.pill.cur{border-left-width:4px;padding:0 2px;gap:2px}.pill span{font-size:15px}.pill .badge{font-size:17px}
+}
+/* an empty hand takes no room from the rival's cards; on the laptop his tokens lie over the valley's edge, so nothing changes size */
+.fhand:empty{display:none}
+@media (min-width:1100px) and (min-height:521px){#foe.n1 .fo{position:relative}#foe.n1 .fhand{position:absolute;left:8px;top:32px;flex-direction:column;height:auto;z-index:2}}
+#spd .acard .ahead .nm{max-height:none;overflow:visible}
 
 /* Meadowfold journey: map, stop card, goal strip, result, rewards, album. Same wood, card stock and red button as the table. */
 .edge{fill:var(--bedge,#4f6b2c)}.plate{fill:var(--bplate,#86ab54)}
@@ -3818,7 +3874,7 @@ function act(m, how) {   // a human move
 function undo() { if (!UI.undo.length || UI.busy) return; G = JSON.parse(UI.undo.pop()); UI.sel = G.turn.hand.length ? { kind: 'tok', h: 0 } : null; render(); }
 // The rival's turn on its own board, one event at a time: say it and point at the source, move the piece, let it rest. A tap hurries, Skip plays the rest quickly.
 // ONE stop at the end: what the rival did stays until Continue.
-function beat(ms, fn) { clearTimeout(UI.aiT); var go1 = function () { if (window.GXR && GXR.isOpen()) { UI.next = go1; UI.aiT = setTimeout(go1, 200); return; } UI.next = null; fn(); };   // the rival waits while the rules are read
+function beat(ms, fn) { clearTimeout(UI.aiT); var go1 = function () { if ((window.GXR && GXR.isOpen()) || (window.GX && GX.open)) { UI.next = go1; UI.aiT = setTimeout(go1, 200); return; } UI.next = null; fn(); };   // the rival waits while the rules are read
   UI.next = go1; UI.aiT = setTimeout(go1, UI.fast ? 0 : !ANIM ? 60 : UI.skip ? 450 : ms * Math.max(1, AIDELAY / 650)); }
 // the result rests, then the player decides when the next step starts
 function noWait() { return UI.fast || !ANIM || !!(window.GXST && GXST.active && GXST.active()); }   // a lesson judges the player's move: the rival does not hold it up
@@ -4226,8 +4282,8 @@ function renderDock() {
   renderStrip(rowH, mineH, 'Animals to invite' + (canTake ? ' <em>take 1</em>' : ''), mineL, refH, 'Refuges' + (canRef ? ' <em>take 1</em>' : ''));
   UI.justCard = null;
 }
-function tokenTip(c) { return G.side === 'C' && c === 'build' ? 'Also on grey, trunk or red. 4 colours around: 8.' : G.side === 'D' && c === 'water' ? 'It wakes the dry hexes around it.' : G.side === 'D' && c === 'field' ? 'A group of 2 or more scores 6, not on dry land only.' : G.side === 'D' && c === 'leaf' ? 'Trees score 2, 4 or 9, but 0 on dry land.' : TOKEN_TIP[c]; }
-var TOKEN_TIP = { water: 'A longer river scores more.', mount: 'Stack up to 3, beside another mountain.', trunk: 'Leaves go on top of it later.', leaf: 'On trunks it makes a taller tree.', field: 'Each group of 2 or more scores 5.', build: 'Also on grey, trunk or red. 3 colours around: 5.' };
+function tokenTip(c) { return G.side === 'C' && c === 'build' ? 'Alone it pays 0. On grey, trunk or red, 4 colours around: 8.' : G.side === 'D' && c === 'water' ? 'It wakes the dry hexes around it.' : G.side === 'D' && c === 'field' ? 'A group of 2 or more scores 6, not on dry land only.' : G.side === 'D' && c === 'leaf' ? 'Trees score 2, 4 or 9, but 0 on dry land.' : TOKEN_TIP[c]; }
+var TOKEN_TIP = { water: 'A longer river scores more.', mount: 'Stack up to 3, beside another mountain.', trunk: 'Leaves go on top of it later.', leaf: 'On trunks it makes a taller tree.', field: 'Each group of 2 or more scores 5.', build: 'Alone it pays 0. On grey, trunk or red, 3 colours around: 5.' };
 // the first time (once per device) a new kind of piece from an extra can be taken: one short line, kept for that turn
 function newExtra() {
   if (!G) return '';
@@ -4237,7 +4293,7 @@ function newExtra() {
   var k = G.refuge && !seen.refuge ? 'refuge' : !seen.echo && E.on('echo') && G.row.some(function (id) { return id && E.card(id).echo; }) ? 'echo' : '';
   if (!k) return '';
   seen[k] = 1; try { localStorage.setItem('mf_seen_extras', JSON.stringify(seen)); } catch (e) { }
-  UI.newX = { key: key, t: k === 'refuge' ? 'New: refuge tiles. Build one for more points.' : 'New: echo cards. 5 points beside an animal.' };
+  UI.newX = { key: key, t: k === 'refuge' ? 'New: refuge tiles. Build one for more points.' : 'New: echo cards. 5 points on an animal\'s hex.' };
   return UI.newX.t;
 }
 function renderLine() {   // one instruction (bold) and one short reason; during a rival's turn: what it does, then the result
@@ -4246,20 +4302,20 @@ function renderLine() {   // one instruction (bold) and one short reason; during
   else if (UI.say) { b = UI.say.b; t = UI.say.s; }
   else if (s.ai) b = s.name + '\'s turn';
   else if (UI.foeOpen) { var fs = G.seats[foeNow()]; b = 'Look at ' + fs.name + '\'s valley'; t = E.empties(fs) + ' empty hexes, ' + E.score(fs).total + ' points. Tap Back to go on.'; }
-  else if (s.offer) { b = 'Choose one spirit card to keep'; t = 'Give it a home and its bonus counts.'; }
+  else if (s.offer) { b = 'Keep one spirit card'; t = 'Build its home for the bonus.'; }
   else if (UI.sel && UI.sel.kind === 'row' && G.row[UI.sel.i]) {
     var rc = E.card(G.row[UI.sel.i]), rp = planFor(s, rc.id), no = noTake(s, rc.id); b = no || 'Tap Invite: ' + rc.name;
     t = (rp ? rp.cost ? 'Needs ' + planText(rp) + '.' : 'Its habitat is ready in your valley.' : 'No room for its habitat.');
   }
   else if (UI.sel && UI.sel.kind === 'ref') { var rt = E.tile(E.refTiles()[UI.sel.i]); b = E.legal({ t: 'refuge', i: UI.sel.i }) ? 'Tap Take for ' + rt.name : 'You cannot take a refuge now'; t = 'Build this stack once: 3 for each ' + twoCols(rt) + ' beside it.'; }
   else if (UI.sel && UI.sel.kind === 'card') {
-    var gl = $$('#map .glow').length, pl = $$('#map .plan').length, sc = UI.sel.ci === 'S' ? s.spirit.id : s.cards[UI.sel.ci].id, nm = E.card(sc).echo ? 'echo' : E.card(sc).name.split(' ').pop().toLowerCase();
-    b = gl ? 'The ' + nm + ' can move in: tap a yellow hex' : pl ? 'Build the faded tokens first' : 'This habitat no longer fits'; t = gl ? (T.took >= 0 && !T.hand.length ? 'It scores and stays. End turn leaves it out.' : 'It scores and stays there.') : pl ? 'Tap the card again to go on.' : 'Tap another card or a token.';
+    var gl = $$('#map .glow').length, pl = $$('#map .plan').length, sc = UI.sel.ci === 'S' ? s.spirit.id : s.cards[UI.sel.ci].id, nm = E.card(sc).echo ? 'echo' : E.card(sc).name.replace(/^Spirit of the /, '');
+    b = gl ? 'Tap a yellow hex: the ' + nm + ' moves in' : pl ? 'Build the faded tokens first' : 'This habitat no longer fits'; t = gl ? (T.took >= 0 && !T.hand.length ? 'End turn leaves it out.' : 'It scores and stays there.') : pl ? 'Tap the card again to go on.' : 'Tap another card or a token.';
   }
   else if (T.took < 0) { b = 'Tap a pocket: take 3 tokens'; var ei = endInfo(); t = UI.said || (window.FG && FG.text()) || nw || (!s.turns ? G.side === 'C' ? 'Buildings pay 8 with 4 colours around. Nothing fits in the city hole.' : G.side === 'D' ? 'Dry land pays only once water lies beside it.' : 'Most points win: landscapes and animals.' : ei ? ei.t : UI.recap || (E.active(s) >= 4 ? '' : !T.tookCard ? G.refuge && !T.tookRefuge ? 'You may also invite an animal and take a refuge.' : 'You may also invite one animal.' : '')); }
   else if (T.hand.length) { b = 'Place ' + A1[c] + ' on a yellow hex'; t = $$('#map .refg').length ? 'The hex with the blue ring builds your refuge.' : UI.said || tokenTip(c); }
   else { b = 'All placed. End your turn'; t = UI.said; }
-  var ln = $('#line'); ln.classList.remove('long'); ln.innerHTML = '<b>' + esc(b) + '</b>' + (t ? ' <span>' + esc(t) + '</span>' : ''); if (ln.offsetHeight > $('#trow').clientHeight - 6) ln.classList.add('long'); $('#tray').classList.toggle('rv', !!((UI.busy || s.ai) && !G.over));
+  var ln = $('#line'); ln.classList.remove('long'); ln.innerHTML = '<b>' + esc(b) + '</b>' + (t ? ' <span>' + esc(t) + '</span>' : ''); var fits = function () { return ln.offsetHeight <= $('#trow').clientHeight - 4; }; if (!fits()) ln.classList.add('long'); if (!fits() && ln.lastElementChild.tagName === 'SPAN') ln.lastElementChild.remove();   // never a cut instruction $('#tray').classList.toggle('rv', !!((UI.busy || s.ai) && !G.over));
 }
 function noTake(s, id) { var T = G.turn; return T.tookCard ? 'Only one new animal per turn' : T.swapped ? 'You swapped a card this turn' : E.active(s) >= 4 ? 'You hold 4 cards: finish one first' : !myTurn() ? 'Wait for your turn' : ''; }
 function hexScreen(k, sel) {
@@ -4423,7 +4479,7 @@ function bigRefuge(r) {   // my refuge up close: the stack from the ground up an
 function showSpiritPick() {
   var s = E.seat(); if (!s.offer) return;
   var b = document.createElement('div'); b.className = 'spick';
-  b.innerHTML = '<p>Keep one spirit. Settle it for its bonus.</p><div class="cards">' + s.offer.map(function (id, i) { return cardHTML(id, { attr: 'data-sp="' + i + '"' }); }).join('') + '</div>';
+  b.innerHTML = '<p>Keep one. Build its habitat first, then its bonus counts.</p><div class="cards">' + s.offer.map(function (id, i) { return cardHTML(id, { attr: 'data-sp="' + i + '"' }); }).join('') + '</div>';
   GX.drawer('spd', 'Choose your spirit', b, false); GX.show('spd');
   $$('[data-sp]', b).forEach(function (el) { el.onclick = function () { GX.close(); act({ t: 'spirit', i: +el.dataset.sp }); }; });
 }
@@ -4434,7 +4490,7 @@ function showPass() {
 }
 function hint(quiet) {   // quiet: the first game's nudge after a while, no message over the board
   if (!myTurn()) return; UI.foeOpen = false;
-  var plan = AI.plan('hard'), m = plan.find(function (x) { return x.t !== 'end' && x.t !== 'swap'; });
+  var plan = AI.plan('hard'), m = G.turn.hand.length && plan.find(function (x) { return x.t === 'place'; }) || plan.find(function (x) { return x.t !== 'end' && x.t !== 'swap'; });
   if (!m) { UI.hintMove = { t: 'end' }; toast('Nothing left to do: tap End turn.'); render(); return; }
   if (m.t === 'spirit') { showSpiritPick(); return; }
   UI.hintMove = m;
@@ -4472,7 +4528,7 @@ function showResults() {
   SND.end();
   var p = $('#rs'); p.hidden = false;
   p.innerHTML = '<div class="rsc"><h2>' + esc(t) + '</h2>' + (G.solo ? '<p class="suns">' + '☀'.repeat(Math.min(10, R.suns.total)) + '</p><p class="small">' + R.scores[0].total + ' points: ' + R.suns.base + ' suns, +' + R.suns.bonus + ' bonus.</p>' : '') +
-    whyWin() + (ff ? '<p>That was a whole game. Now you know every rule of the base box.</p>' : '') + scoresHTML() + '<div class="bigacts"><button type="button" class="btn primary" id="againB">' + (ff ? 'Play the next game' : 'Play again') + '</button><button type="button" class="btn ghostb" id="lookB">See the valleys</button><button type="button" class="btn ghostb" id="titleB">Title</button></div></div>';
+    whyWin() + (ff ? '<p>That was a whole game. Now you can play a whole game.</p>' : '') + scoresHTML() + '<div class="bigacts"><button type="button" class="btn primary" id="againB">' + (ff ? 'Play the next game' : 'Play again') + '</button><button type="button" class="btn ghostb" id="lookB">See the valleys</button><button type="button" class="btn ghostb" id="titleB">Title</button></div></div>';
   $('#againB').onclick = function () { if (ff) startFromSetup(); else newGame(Object.assign({}, UI.cfg, { seed: null })); };
   $('#lookB').onclick = function () { p.hidden = true; render(); };
   $('#titleB').onclick = function () { showTitle(); };
@@ -4501,8 +4557,11 @@ function showTitle() {
     '<label>Board side</label>' + seg('side', [['A', 'A: river'], ['B', 'B: islands'], ['C', 'C: city'], ['D', 'D: dry land'], ['S', 'Surprise me']], c.side) +
     '<label>Spirit cards: a bonus of your own</label>' + seg('spirits', [['false', 'Off'], ['true', 'On']], c.spirits) +
     '<h3 class="xh">Extra boxes</h3>' + BOXES.map(function (b) { return '<label>' + b.name + ': ' + b.adds + '</label>' + seg(b.k, b.opts, c[b.k] || b.opts[0][0]); }).join('') +
-    '<div class="optgo"><button type="button" class="btn primary big" id="goO">Play with these</button></div></div></details></div>';
+    '<div class="optgo"><span class="more" hidden>\u25bc More below</span><button type="button" class="btn primary big" id="goO">Play with these</button></div></div></details></div>';
   $$('[data-set]', st).forEach(function (b) { b.onclick = function () { var k = b.dataset.set, v = b.dataset.v, same = b.classList.contains('on'); c[k] = k === 'np' ? +v : k === 'spirits' ? v === 'true' : v; if (k === 'gift' && v) c.spirits = true; if (k === 'spirits' && !c.spirits) c.gift = ''; boxesSave(c); if (k === 'mode') c.np = v === 'hot' ? Math.max(2, c.np) : c.np; UI.optOpen = true; var at = $('.setup').scrollTop; showTitle(); $('.setup').scrollTop = at; if (same) bump('[data-set="' + k + '"][data-v="' + v + '"]'); }; });
+  var od = $('.opts'), su = $('.setup'), mo = $('.optgo .more'), more = function () { mo.hidden = su.scrollHeight - su.scrollTop - su.clientHeight < 8; };
+  su.onscroll = more; od.ontoggle = function () { UI.optOpen = od.open; more(); }; more();
+  st.onclick = function (e) { if (od.open && !e.target.closest('.setup, summary, button')) od.open = false; };   // a tap beside the options closes them
   $('#goB').onclick = $('#goO').onclick = function () { startFromSetup(); };
   var setAll = function (on) { BOXES.forEach(function (b) { c[b.k] = on ? '1' : ''; }); c.spirits = on; boxesSave(c); UI.optOpen = true; showTitle(); };
   $('#baseB').onclick = function () { setAll(false); };
@@ -4541,11 +4600,11 @@ function boot() {
   GX.init({ key: 'mf' });
   var sb = document.createElement('div'); sb.id = 'scoresb'; GX.drawer('scored', 'Scores', sb, true);
   var oc = GX.onClose; GX.onClose = function (id) { if (oc) oc(id); if (id === 'bigd' && G) render(); };
-  GX.onShow = function (id) { if (id === 'scored') $('#scoresb').innerHTML = G ? scoresHTML() : '<p>No game yet.</p>'; };
+  GX.onShow = function (id) { $$('.flyn').forEach(function (e) { e.remove(); }); if (id === 'scored') $('#scoresb').innerHTML = G ? scoresHTML() : '<p>No game yet.</p>'; };
   try {
     GX.settings({ id: 'setd', title: 'Menu',
       game: function (S) { var a = document.createElement('button'); a.type = 'button'; a.className = 'gx-sb'; a.textContent = 'Title screen'; a.onclick = function () { GX.close(); showTitle(); };
-        var rs = document.createElement('button'); rs.type = 'button'; rs.className = 'gx-sb'; rs.textContent = 'Restart'; rs.onclick = function () { GX.close(); if (UI.mode === 'first') { try { localStorage.removeItem('mf_save_f'); } catch (e) { } FG.start(); } else newGame(Object.assign({}, UI.cfg, { seed: null })); };
+        var rs = document.createElement('button'); rs.type = 'button'; rs.className = 'gx-sb'; rs.textContent = 'Restart'; rs.onclick = function () { if (G && !G.over && !rs.dataset.sure) { rs.dataset.sure = 1; rs.textContent = 'Tap again to restart'; setTimeout(function () { delete rs.dataset.sure; rs.textContent = 'Restart'; }, 4000); return; } delete rs.dataset.sure; rs.textContent = 'Restart'; GX.close(); if (UI.mode === 'first') { try { localStorage.removeItem('mf_save_f'); } catch (e) { } FG.start(); } else newGame(Object.assign({}, UI.cfg, { seed: null })); };
         S.appendChild(GX.row('This game', [rs, a])); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(!UI.prefs.mute, function (v) { UI.prefs.mute = !v; try { localStorage.setItem('mf_prefs', JSON.stringify(UI.prefs)); } catch (e) { } }))); },
       help: function (S) { var r = document.createElement('button'); r.type = 'button'; r.className = 'gx-sb'; r.textContent = 'Rules'; r.onclick = function () { GX.close(); GXR.open(); }; var tu = document.createElement('button'); tu.type = 'button'; tu.className = 'gx-sb'; tu.textContent = 'Practise one rule'; tu.onclick = function () { GX.close(); if (window.GXST) GXST.picker(); }; var bx = document.createElement('button'); bx.type = 'button'; bx.className = 'gx-sb'; bx.textContent = 'Boxes and cards'; bx.setAttribute('data-a', 'boxes'); S.appendChild(GX.row('Read', [r, tu, bx])); S.appendChild(GX.row('Second pictures', GX.onoff(!!UI.prefs.pics, function (v) { UI.prefs.pics = v; picPref(); try { localStorage.setItem('mf_prefs', JSON.stringify(UI.prefs)); } catch (e) { } if (G) render(); }, 'Second pictures'), 'Another rabbit and another owl on two cards')); },
@@ -6304,7 +6363,7 @@ colors: { paper: '#fffaf0', ink: '#33291c', soft: '#54452f', line: '#e2d1b6', he
 (function () { 'use strict';
   if (new URLSearchParams(location.search).get('look') !== '3d') return;
   try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
-  var s = document.createElement('script'); s.src = 'models/look3d.js?v=7855a330'; s.async = true; document.head.appendChild(s);
+  var s = document.createElement('script'); s.src = 'models/look3d.js?v=2a7ba788'; s.async = true; document.head.appendChild(s);
 })();
 
 </script>

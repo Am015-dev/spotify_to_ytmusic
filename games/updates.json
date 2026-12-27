@@ -1,6 +1,18 @@
 [
  {
   "date": "2026-12-27",
+  "game": "meadowfold",
+  "title": "A larger board and whole cards",
+  "items": [
+   "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
+   "Boxes and cards: see every card and piece, box by box",
+   "On the laptop the board is larger, and Undo and the rival's cards show in full.",
+   "On the phone everything in your hand is readable."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "wildhaven",
   "title": "Lessons that guide you",
   "items": [
@@ -280,16 +292,6 @@
    "Two ability cards explain better what they do",
    "On a big screen the phrases of your partner are no longer cut off",
    "A die that is put aside no longer starts a reroll"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "meadowfold",
-  "title": "Four cards corrected",
-  "items": [
-   "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
-   "Boxes and cards: see every card and piece, box by box"
   ],
   "check": ""
  },
