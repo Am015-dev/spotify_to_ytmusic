@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "lantern-dive",
+  "title": "Choose where the drone sits",
+  "items": [
+   "With two divers you now choose the seat of the drone, as in the printed rules",
+   "All 96 job cards and 32 dives were compared: no difference"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "thornbound",
   "title": "Solo cards compared",
   "items": [
@@ -477,16 +487,6 @@
    "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
    "The plans of all 25 adventures match the printed book",
    "The boxes page says which two extra adventures are not public"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "lantern-dive",
-  "title": "Choose where the drone sits",
-  "items": [
-   "With two divers you now choose the seat of the drone, as in the printed rules",
-   "All 96 job cards and 32 dives were compared: no difference"
   ],
   "check": ""
  },
