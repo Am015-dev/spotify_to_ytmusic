@@ -146,7 +146,7 @@ function ovRouteLabels(it,root){const sp=it.el&&it.el.lastChild,st=it.el2&&it.el
 function ovLoop(){try{if(!document.hidden&&OV.items.length)ovPos()}catch(e){}OV.raf=requestAnimationFrame(ovLoop)}
 document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('[data-mon]');const id=t&&t.dataset.mon!=null&&t.dataset.mon!==''?+t.dataset.mon:null;if(t&&t.classList.contains('otag'))return;if(id!==UI.hov){UI.hov=id;ovUpdate()}});
 // ---------- the Pieces drawer: what is on the board right now ----------
-function piecesNowHTML(){if(!G||!UI.started)return '<p class="tiny">Start a game to see where the expansion pieces are.</p>';const o=[];
+function piecesNowHTML(){if(PRINTED_ONLY)return '';if(!G||!UI.started)return '<p class="tiny">Start a game to see where the expansion pieces are.</p>';const o=[];
   for(const g of G.gates)o.push(`<li><b>Rift Gate</b> on column ${g.x+1}, row ${g.y+1}: junks and leviathans that touch it are thrown to a rolled square.</li>`);
   if(G.wave){const w=G.wave;o.push(`<li><b>Rogue Wave</b> sweeping ${(w.r&1)?'column '+(w.x+1):'row '+(w.y+1)}, heading ${DNAME[w.r]}, strength ${waveStr()}: any junk in that band rolls a die and must reach ${waveStr()} or capsize.</li>`)}
   for(const m of G.mons)if(m.k==='M')o.push(`<li><b>Maelstrom</b> on column ${m.x+1}, row ${m.y+1}: moves on calm rolls (1 east, 2 south, 3 west, 4 north) and destroys what it enters.</li>`);

@@ -23,7 +23,7 @@ function begin(stage){const riv=stage<3?[WICK]:[WICK,SABEL],s=defaultSetup();s.m
   UI.curTurn=0;kitSync();render();store();schedule()}
 // stage 2: three leviathans come up, never next to a junk. The race of stage 1 goes on when both junks are still afloat
 function rise(){G.opts.noMon=false;G.mgone=G.mgone.filter(x=>x>9);G.mdeck=[];const ids=[0,3,6,1,4,2,5,7,8,9],free=[];
-  for(let y=0;y<6;y++)for(let x=0;x<6;x++)if(!cellAt(G,x,y)&&G.ships.every(s=>s.x==null||Math.abs(s.x-x)+Math.abs(s.y-y)>2&&(!s.on||Math.abs(s.on[0]-x)+Math.abs(s.on[1]-y)>2)))free.push([x,y]);
+  for(let y=1;y<6;y++)for(let x=1;x<6;x++)if(!cellAt(G,x,y)&&G.ships.every(s=>s.x==null||Math.abs(s.x-x)+Math.abs(s.y-y)>2&&(!s.on||Math.abs(s.on[0]-x)+Math.abs(s.on[1]-y)>2)))free.push([x,y]);
   G.mons=[];for(const id of ids){const k=free.findIndex(q=>G.mons.every(m=>Math.abs(m.x-q[0])+Math.abs(m.y-q[1])>2));if(G.mons.length<3&&k>=0){const q=free[k];G.mons.push({id,k:'L',x:q[0],y:q[1],r:id%4})}else G.mdeck.push(id)}
   if(G.mons.length<3)G.refill=true}
 function go(){const s=saved();if(!s){begin(1);return}

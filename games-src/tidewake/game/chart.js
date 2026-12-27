@@ -49,8 +49,8 @@ window.levURL=(id,z)=>url(box(levArt(id),z||96));
 // the leviathan card in the rules and in the window you get when you tap one: its face, and round it what each die face makes it do
 TWKit.leviathanSVG=function(arrows,o){o=o||{};const id=o.id!=null?o.id:0,z=o.size||120;let h=`<rect width="100" height="100" rx="9" fill="${style().sea}" stroke="${INK}" stroke-width="2"/><g transform="translate(50 50) scale(50)">${levArt(id)}</g>`;
   for(const a of arrows||[]){const d=(a.dir+(o.rot||0)*2)%8,t=(d*45-90)*Math.PI/180,x=50+Math.cos(t)*(d&1?52:40),y=50+Math.sin(t)*(d&1?52:40);
-    h+=d&1?`<g transform="translate(${f(x)} ${f(y)})"><circle r="8.5" fill="#fff" stroke="${INK}" stroke-width="1.6"/><text y="4.200" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}" font-family="sans-serif">${a.n}</text></g>`
-      :`<g transform="translate(${f(x)} ${f(y)})"><path transform="rotate(${d*45})" d="M0-11L10 2V9H-10V2Z" fill="#fff" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><text y="6" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}" font-family="sans-serif">${a.n}</text></g>`}
+    h+=d&1?`<g transform="translate(${f(x)} ${f(y)})"><circle r="8.5" fill="${a.g?'#f3c957':'#9cc3ff'}" stroke="${INK}" stroke-width="1.6"/><text y="4.200" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}" font-family="sans-serif">${a.n}</text></g>`
+      :`<g transform="translate(${f(x)} ${f(y)})"><path transform="rotate(${d*45})" d="M0-11L10 2V9H-10V2Z" fill="${a.g?'#f3c957':'#9cc3ff'}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><text y="6" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}" font-family="sans-serif">${a.n}</text></g>`}
   return `<svg xmlns="${NS}" width="${z}" height="${z}" viewBox="0 0 100 100">${h}</svg>`};
 // ---------------------------------------------------------------- junks: one clean piece, the sail carries the captain's colour and shape
 const SH=['M10 4l6 11H4z','M10 5.2a4.8 4.8 0 1 0 .01 0z','M10 3.6l5.6 6.4L10 16.4 4.4 10z','M5.4 5.4h9.2v9.2H5.4z','M10 3.4l2 4.6 4.9.4-3.7 3.2 1.1 4.9-4.3-2.6-4.3 2.6 1.1-4.9L3.1 8.4 8 8z','M7 4.6h6l3.2 5.4-3.2 5.4H7L3.8 10z','M10 16L4.4 10a3.3 3.3 0 0 1 5.6-3.6A3.3 3.3 0 0 1 15.6 10z','M8 4h4v4h4v4h-4v4H8v-4H4V8h4z'],INKED=[0,1,0,0,0,1,1,1];
@@ -73,15 +73,15 @@ R.build=function(){const host=K.fallback;if(!host)return;const c=style();host.in
   let h=`<rect x="${-V}" y="${-V}" width="${2*V}" height="${2*V}" fill="${c.paper}"/>`;
   // the chart border: a ruled map scale, black and white by half squares
   const e=V-.05,q=.075;h+=`<rect x="${-e}" y="${-e}" width="${2*e}" height="${2*e}" fill="none" stroke="${c.band}" stroke-width=".02"/>`;for(let i=0;i<14;i++)if(i%2){const a=-G+i*.5;h+=`<path d="M${a} ${-e+q/2}h.5M${a} ${e-q/2}h.5M${-e+q/2} ${a}v.5M${e-q/2} ${a}v.5" stroke="${c.band}" stroke-width="${q}"/>`}
-  for(let y=0;y<N;y++)for(let x=0;x<N;x++)h+=`<rect x="${x-G}" y="${y-G}" width="1" height="1" fill="${x===6||y===6?c.shoal:(x+y)%2?c.sea2:c.sea}"/>`;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++)h+=`<rect x="${x-G}" y="${y-G}" width="1" height="1" fill="${x%6===0||y%6===0?c.shoal:(x+y)%2?c.sea2:c.sea}"/>`;
   h+=`<image href="media/compass-rose.webp" x="-2.65" y="-2.65" width="4.300" height="4.300" opacity=".13"/>`;
   let gl='';for(let i=1;i<N;i++)gl+=`M${i-G} ${-G}V${G}M${-G} ${i-G}H${G}`;h+=`<path d="${gl}" stroke="${c.grid}" stroke-width=".022" fill="none"/>`;
-  // row 7 and column 7 are the shoals: the dice only say 1 to 6, so no leviathan can rise there
-  h+=`<path d="M${G-1} ${-G}V${G-1}H${-G}" fill="none" stroke="${c.ink}" stroke-width=".035" stroke-dasharray=".12 .1"/><rect x="${-G}" y="${-G}" width="7" height="7" fill="none" stroke="${c.ink}" stroke-width=".05"/>`;
+  // the outer ring is the shoals: the printed numbers never name it, so no leviathan can rise there
+  h+=`<rect x="${1-G}" y="${1-G}" width="5" height="5" fill="none" stroke="${c.ink}" stroke-width=".035" stroke-dasharray=".12 .1"/><rect x="${-G}" y="${-G}" width="7" height="7" fill="none" stroke="${c.ink}" stroke-width=".05"/>`;
   const T=`font-family="'Alegreya Sans',sans-serif" font-size=".290" fill="${c.ink}"`;
-  h+=`<text x="0" y="${G+.37}" text-anchor="middle" ${T} data-shoal="1">Row 7 and column 7: no leviathan rises here</text>`;
+  h+=`<text x="0" y="${G+.37}" text-anchor="middle" ${T} data-shoal="1">Outer ring: no leviathan rises here</text>`;
   // gold die = column, blue die = row: the numbers wear the colours of the dice
-  for(let i=1;i<=6;i++){const u=i-4;h+=`<g font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size=".3" text-anchor="middle"><circle cx="${u}" cy="${-G-.31}" r=".18" fill="#f3c957" stroke="${c.ink}" stroke-width=".025"/><text x="${u}" y="${-G-.21}" fill="${INK}">${i}</text><circle cx="${-G-.31}" cy="${u}" r=".18" fill="#2f66bd" stroke="${c.ink}" stroke-width=".025"/><text x="${-G-.31}" y="${u+.1}" fill="#fff">${i}</text></g>`}
+  for(const [u,i] of [[-2,'1'],[-1,'2'],[0,'3·4'],[1,'5'],[2,'6']]){h+=`<g font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size="${i.length>1?.24:.3}" text-anchor="middle"><circle cx="${u}" cy="${-G-.31}" r=".18" fill="#f3c957" stroke="${c.ink}" stroke-width=".025"/><text x="${u}" y="${-G-.21}" fill="${INK}">${i}</text><circle cx="${-G-.31}" cy="${-u}" r=".18" fill="#2f66bd" stroke="${c.ink}" stroke-width=".025"/><text x="${-G-.31}" y="${.1-u}" fill="#fff">${i}</text></g>`}
   let sm='';for(let i=0;i<N;i++)for(const k of [1/3,2/3]){const u=i+k-G;sm+=`M${f(u-.07)} ${-G-.13}h.14l-.07 .13zM${f(u-.07)} ${G+.13}h.14l-.07-.13zM${-G-.13} ${f(u-.07)}v.14l.13-.07zM${G+.13} ${f(u-.07)}v.14l-.13-.07z`}h+=`<path d="${sm}" fill="#fff" stroke="${c.ink}" stroke-width=".025" stroke-linejoin="round"/>`;
   add(svg,h);
   for(const k of ['gLine','gTiles','gLegal','gSpecial','gLev','gGhost','gHover','gShips','gRoute','gDice','gFx'])R[k]=add(svg,'',k==='gLine'||k==='gGhost'||k==='gRoute'||k==='gHover'||k==='gFx'?{'pointer-events':'none'}:{});
@@ -96,8 +96,9 @@ R.legal=function(){if(!R.svg)return;R.gLegal.innerHTML=S.legal.map(s=>`<rect x="
 R.tileInner=(paths,c,r)=>tileArt(paths,1,c-G,r-G);
 R.tile=function(T,now){if(!R.svg)return;if(T.node)T.node.remove();T.node=add(R.gTiles,R.tileInner(T.paths,T.c,T.r),{'data-c':T.c,'data-r':T.r,'pointer-events':'none',class:'tw-fade'});if(now)return;T.node.style.opacity=.2;requestAnimationFrame(()=>{if(T.node)T.node.style.opacity=1})};
 const WHO={},_pl=TWKit.placeLeviathan;TWKit.placeLeviathan=function(c,r,o){WHO[c+','+r]=o&&o.arrows&&o.arrows.id||0;return _pl(c,r,o)};   // which leviathan stands on a square
+const levBadge=id=>{const l=LEV[id];return l?`<circle cx=".33" cy="-.33" r=".15" fill="${l.gold?'#f3c957':'#2f66bd'}" stroke="${INK}" stroke-width=".03"/><text x=".33" y="-.25" text-anchor="middle" font-family="sans-serif" font-size=".23" font-weight="700" fill="${l.gold?INK:'#fff'}">${l.order}</text>`:''};
 R.lev=function(L){if(!R.svg)return;if(L.node)L.node.remove();const id=WHO[L.c+','+L.r]||0;
-  L.node=add(R.gLev,`<g transform="translate(${L.c-G+.5} ${L.r-G+.5})"><g class="lv">${levArt(id)}</g></g>`,{'pointer-events':'none','data-lev':id})};
+  L.node=add(R.gLev,`<g transform="translate(${L.c-G+.5} ${L.r-G+.5})"><g class="lv">${levArt(id)}</g>${levBadge(id)}</g>`,{'pointer-events':'none','data-lev':id})};
 R.ship=function(s){if(!R.svg)return;if(s.node)s.node.remove();const me=mine(s);s.node=add(R.gShips,'',{'data-ship':s.id,'pointer-events':'none'});
   s.hull=add(s.node,`<path d="M.43-.1L.56 0L.43 .1Z" fill="${TWKit.SHIP_COLORS[s.color%8].sail}" stroke="${INK}" stroke-width=".028" stroke-linejoin="round"/>`);
   s.sail=add(s.node,junkArt(s.color,me?{me:1,wood:LOOK.wood,sail:LOOK.sail,uid:s.id}:{uid:s.id}));s.sailRot=s.sail};

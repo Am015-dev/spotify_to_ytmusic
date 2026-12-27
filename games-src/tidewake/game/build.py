@@ -73,6 +73,11 @@ KIT_PATCHES=[
 
  # 8. the painted board as a picture for the Boxes and cards page
  ("function boardTex() {","TWKit.paintBoard = paintBoard;\nfunction boardTex() {"),
+ # printed board numbers: die 1-6 names columns 2,3,4,4,5,6 and rows likewise from the bottom
+ ("for (var n = 1; n <= 6; n++) { var u = n - 3.5; medal(u, -G - .42, n); medal(u, G + .42, n); medal(-G - .42, u, n); medal(G + .42, u, n); }",
+  "[[-2, '1'], [-1, '2'], [0, '3·4'], [1, '5'], [2, '6']].forEach(function (q) { medal(q[0], -G - .42, q[1]); medal(q[0], G + .42, q[1]); medal(-G - .42, -q[0], q[1]); medal(G + .42, -q[0], q[1]); });"),
+ # blue or gold arrows, as printed on the leviathan tiles
+ ("x.fillStyle = C.gold; x.fill(); x.strokeStyle = C.ink; x.lineWidth = w * .008; x.stroke(); x.restore();", "x.fillStyle = a.g === 0 ? '#5b93e8' : C.gold; x.fill(); x.strokeStyle = C.ink; x.lineWidth = w * .008; x.stroke(); x.restore();"),
  # 7. GLB junk and leviathan (see the GLB block): loader + helpers
  ("var hullG = null;",GLB_BLOCK+"var hullG = null;"),
  ("g.traverse(function (o) { if (o.isMesh) { o.castShadow = q.shadows; } });\n  s.g = g;","if (GLBK.ok) glbDressShip(s, g, col);\n  g.traverse(function (o) { if (o.isMesh) { o.castShadow = q.shadows; } });\n  s.g = g;"),

@@ -1,0 +1,3 @@
+// The rule tests use these made-up leviathans and doubled currents and read a die as square 1-6, so they check the rules whatever is printed.
+// The printed tiles and board numbers have their own test: ../../printed-test.js
+module.exports=';SQ=[0,1,2,3,4,5];SQY=SQ;[0,1,3,5,6,8,10,11,13,15,16,18,20,21,23,25,26,28,30,31,33].forEach((t,i)=>CUR_TYPE[35+i]=t);'+[['NESWR',1],['ERWNS',-1],['SWREN',1],['RNESW',-1],['WSNRE',1],['ENRWS',-1],['SRNEW',1],['NWERS',-1],['RESNW',1],['WNSER',-1]].map(([a,rd],i)=>`LEV[${i}].arr=${JSON.stringify([...a])};LEV[${i}].rd=${rd};LEV[${i}].order=${[1,2,3,3,4,5,6,7,7,8][i]};LEV[${i}].gold=${[0,0,1,0,0,0,0,1,0,0][i]};`).join('');

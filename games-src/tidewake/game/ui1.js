@@ -56,7 +56,7 @@ function installRecorders(){
 // ---------- the kit mirror: what the kit is told to show, reconciled with G ----------
 function kitReset(){try{TWKit.clearBoard();TWKit.rogueMarker('top',1,false);if(KS.wave)TWKit.rogueWaveTile(KS.wave.x,KS.wave.y,false);TWKit.highlightLine(null);for(const k in KS.gates){const a=k.split(',');TWKit.riftGate(+a[0],+a[1],false)}}catch(e){console.error(e)}
   KS={tiles:{},mons:{},ships:{},gates:{},mael:{},wave:null,hold:{}}}
-const levArrows=id=>Object.assign(LEV[id].arr.map((a,i)=>({dir:a==='R'?1:DIRN[a]*2,n:i+1})),{id});
+const levArrows=id=>Object.assign(LEV[id].arr.map((a,i)=>({dir:a==='R'?1:DIRN[a]*2,n:i+1,g:LEV[id].gold})),{id});
 function shipPos(s){if(!s.alive)return null;if(s.x==null){if(s.on)return {c:s.on[0],r:s.on[1],port:0};if(s.tp)return {c:s.tp.x,r:s.tp.y,port:0};return null}
   if(s.on)return {c:s.on[0],r:s.on[1],port:MATE[s.e]};return {c:s.x,r:s.y,port:s.e}}
 function waveEdge(w){const r=w.r;return {edge:EDGES[r],index:(r&1)?w.y+1:w.x+1}}

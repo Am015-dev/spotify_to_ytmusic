@@ -119,6 +119,7 @@
       hints: ['Keep your junk away from the leviathans and the edge.', { say: 'Pick a tile that pushes Cobalt toward the edge or a leviathan.', target: function () { return T(0); } }],
       debrief: 'Last junk afloat: you won the lantern.' }
   ];
+  if (PRINTED_ONLY) lessons = lessons.filter(function (s) { return ['cannon', 'gate', 'wave'].indexOf(s.id) < 0; });   // pieces not in the game yet
   lessons.forEach(function (s) { s.moves = function () { return L.n; }; });
   // ---- hooks while a lesson runs: scripted dice, scripted rival, nothing saved over the player's real game
   function hook() {

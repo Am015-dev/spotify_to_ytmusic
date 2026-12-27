@@ -82,7 +82,7 @@ async function run(b, W, H) {
     if (!(await phase('fail', 20000))) { note(id + ': a wrong move did not fail ' + JSON.stringify(await p.evaluate(() => ({ q: !!G.q, busy: UI.busy, ag: G.ag.length, side: sideToAct(), alive: G.ships[0].alive, n: TWL.L.n, ph: GXST.state().phase })))); return false; }
     const s = await st(); if (!/\w{4}/.test(s.msg)) note(id + ': fail has no message'); return true;
   };
-  const ids = Object.keys(SOLVE).filter(k => !process.env.ONLY || process.env.ONLY.split(',').indexOf(k) >= 0);
+  const ids = Object.keys(SOLVE).filter(k => ['cannon', 'gate', 'wave'].indexOf(k) < 0).filter(k => !process.env.ONLY || process.env.ONLY.split(',').indexOf(k) >= 0);
   lap('ready'); // 1) picker
   let s = await st();
   const n = await p.evaluate(() => document.querySelectorAll('.gxst-pick').length);

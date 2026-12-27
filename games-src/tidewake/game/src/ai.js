@@ -25,7 +25,7 @@ function hypo(K,S,tile,rot){const sim=simPlace(K,S.x,S.y,tile,rot);const B=Objec
 function monRisk(B,front,on,L,handAfter){if(!L.rk)return 0;let pf=0,po=0;
   for(const m of B.mons){if(m.k==='L'){for(let die=1;die<=5;die++){const a=LEV[m.id].arr[die-1];if(a==='R')continue;const dd=DIR[(DIRN[a]+m.r)%4],tx=m.x+dd[0],ty=m.y+dd[1];
         if(front&&tx===front[0]&&ty===front[1])pf+=1/6;if(on&&tx===on[0]&&ty===on[1])po+=1/6}
-      pf+=1/216;po+=1/216}
+      const rise=q=>q?SQW[q[0]]*SQW[BW-1-q[1]]/216:0;pf+=rise(front);po+=rise(on)}   // its 6: a new one rises on that square
     else{for(let die=1;die<=4;die++){const dd=DIR[DIRN[MAEL_ARR[die-1]]],tx=m.x+dd[0],ty=m.y+dd[1];const w=20/36*0.6;
         if(front&&tx===front[0]&&ty===front[1])pf+=w/6;if(on&&tx===on[0]&&ty===on[1])po+=w/6}}}
   const alive=B.ships.filter(s=>s.alive).length;const per=Math.min(.95,(16/36)*(pf+po));let risk=1-Math.pow(1-per,Math.max(1,alive));
@@ -38,7 +38,7 @@ function mcRisk(B,front,on,hand,N){const key=front[0]+','+front[1]+'/'+(on?on[0]
     for(let e=0;e<events&&!died;e++){if(rng()>=16/36)continue;
       const order=mons.slice().sort((a,b)=>LEV[a.id].order-LEV[b.id].order||LEV[b.id].gold-LEV[a.id].gold);
       for(const m of order){if(!mons.includes(m))continue;const die=1+Math.floor(rng()*6);
-        if(die===6){if(B.mdeck.some(x=>x<10)){const x=Math.floor(rng()*6),y=Math.floor(rng()*6);if(on&&x===on[0]&&y===on[1])died=true;mons=mons.filter(o=>!(o.x===x&&o.y===y));mons.push({id:m.id,x,y,r:0,spawn:1,nm:1})}continue}
+        if(die===6){if(B.mdeck.some(x=>x<10)){const x=SQ[Math.floor(rng()*6)],y=SQY[Math.floor(rng()*6)];if(on&&x===on[0]&&y===on[1])died=true;mons=mons.filter(o=>!(o.x===x&&o.y===y));mons.push({id:m.id,x,y,r:0,spawn:1,nm:1})}continue}
         const a=LEV[m.id].arr[die-1];if(a==='R'){m.r=(m.r+LEV[m.id].rd+4)%4;continue}
         const dd=DIR[(DIRN[a]+m.r)%4],tx=m.x+dd[0],ty=m.y+dd[1];
         if(!inB(tx,ty)){mons=mons.filter(o=>o!==m);continue}
@@ -149,7 +149,7 @@ function sinkRisk(B,seat,ev,N){const S=B.ships[seat];if(!S||!S.alive)return 1;if
   if(ev==null){ev=B.ships.filter(s=>s.alive).length}
   const M0=B.mons.filter(m=>m.k==='L').map(m=>({id:m.id,x:m.x,y:m.y,r:m.r})),D0=(B.mdeck||[]).filter(x=>x<10);let dead=0;
   for(let n=0;n<N;n++){let mons=M0.map(m=>Object.assign({},m));const deck=D0.slice();let refill=!!B.refill,died=false;
-    const spawn=()=>{if(!deck.length)return;let x,y,k=0;do{x=Math.floor(rng()*6);y=Math.floor(rng()*6);k++}while(k<200&&(mons.some(o=>o.x===x&&o.y===y)||gates.some(g=>g.x===x&&g.y===y)));
+    const spawn=()=>{if(!deck.length)return;let x,y,k=0;do{x=SQ[Math.floor(rng()*6)];y=SQY[Math.floor(rng()*6)];k++}while(k<200&&(mons.some(o=>o.x===x&&o.y===y)||gates.some(g=>g.x===x&&g.y===y)));
       const id=deck.splice(Math.floor(rng()*deck.length),1)[0];if(on&&x===on[0]&&y===on[1])died=true;mons.push({id,x,y,r:Math.floor(rng()*4)})};
     for(let e=0;e<ev&&!died;e++){
       if(refill){refill=false;while(mons.length<3&&deck.length&&!died)spawn();continue}
@@ -160,7 +160,7 @@ function sinkRisk(B,seat,ev,N){const S=B.ships[seat];if(!S||!S.alive)return 1;if
         const a=LEV[m.id].arr[die-1];if(a==='R'){m.r=(m.r+LEV[m.id].rd+4)%4;continue}
         const dd=DIR[(DIRN[a]+m.r)%4];let tx=m.x+dd[0],ty=m.y+dd[1];
         if(!inB(tx,ty)){mons=mons.filter(o=>o!==m);continue}
-        if(gates.some(g=>g.x===tx&&g.y===ty)){let k=0;do{tx=Math.floor(rng()*6);ty=Math.floor(rng()*6);k++}while(k<200&&mons.some(o=>o.x===tx&&o.y===ty))}
+        if(gates.some(g=>g.x===tx&&g.y===ty)){let k=0;do{tx=SQ[Math.floor(rng()*6)];ty=SQY[Math.floor(rng()*6)];k++}while(k<200&&mons.some(o=>o.x===tx&&o.y===ty))}
         if(on&&tx===on[0]&&ty===on[1])died=true;
         mons=mons.filter(o=>o===m||!(o.x===tx&&o.y===ty));m.x=tx;m.y=ty}
       if(mons.length<3&&deck.length)refill=true}
