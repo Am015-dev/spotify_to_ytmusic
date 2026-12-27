@@ -86,6 +86,6 @@ const BXP = (() => {
   }
   const extra = (b, year) => ({ b, n: 'Extra adventure of ' + year, d: 'One more adventure on a map of the base box.', book: 1, say: 'missing: 0 of 1 adventure', inL: 'missing', inT: 'not in the game', groups: () => [], p: 'Its story, foes and rules are not public, so it is missing here.' });
   const boxes = [{ b: 'base', n: 'Base box', d: 'Four heroes, their cards, every foe, item, event and the 25 adventures.', book: 899, what: 'cards and pieces', groups: () => BASE().filter(g => g.ids.length),
-    p: 'Missing: the 12 printed reference and warning cards. The rules window and the locked cards do their work. The floor plans of the maps, the names and the story are our own.' }, extra('x1', 2021), extra('x2', 2023)];
+    p: 'Missing: the 12 printed reference and warning cards. The rules window and the locked cards do their work. All 144 ability cards are in: each hero has one card at level 5. The 25 floor plans are our own and are being redrawn from the printed ones. The names and the story are our own.' }, extra('x1', 2021), extra('x2', 2023)];
   return GXBOX({ boxes, card, get: () => false, put() {}, save() {}, title: () => !$('start').hidden, render() {}, play: () => { const b = $('#playbtn0'); if (b) b.click(); } });
 })();

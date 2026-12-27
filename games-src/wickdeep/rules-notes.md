@@ -90,7 +90,7 @@ Our own and staying so for now: all maps, adventures, events, story (next task: 
 Seven old foe kinds of our maps are played by the nearest published kind (`D.MON_AS`). Only the number of extra foes per adventure is tuned (src/tune.js).
 
 ### Missing or doubtful, not invented
-- One card per hero is absent from the public list (public numbers 29, 100, 171, 243: the second level-5 card). Our heroes have one level-5 card.
+- Each hero has one printed ability card at level 5 (two at each of levels 2-4 and 6-9). The number that looked missing in each series is the "do not open until level 5" stop card. 144 printed ability cards, 144 in the game.
 - The Ratcatcher card rc11 has number 0 in the public list; we keep 0.
 - Hit points of a foe that is raised from the dead: not stated; we give full hit points.
 - Range of the "heal 1, an ally" modifier card: not stated; we heal the most hurt friend anywhere.

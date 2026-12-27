@@ -1,7 +1,7 @@
 // Wickdeep hero cards: what each card DOES follows the published game (level, initiative, both halves, loss, elements, XP); every name is ours.
 // Checked against the public card data by test/published.js. Card language: engine.js parse + craft.js.
 // Levels: 'A' (first room), 'B' (swapped in for the second), '1' the full starting hand, 'X' the spares, 2..9 by level.
-// The second level 5 card of each hero is not in any public source: left out, listed in rules-notes.md.
+// Each hero has one card at level 5 (two at each of levels 2-4 and 6-9): none is missing.
 (function (g) {
   'use strict';
   var D = g.WDD;
@@ -82,7 +82,7 @@
     ['br29', 'Perfect Pitch', 9, 32, 'a4 r4 stn C:air:wnd;xp1', 'p:kh:3:4:0101, lost']
   ];
   D.HERO.ratter.cards = [
-    ['ra1', 'Cave-In', 'A', 88, 'a3 mud', 'm2, dig2'],
+    ['ra1', 'Cave-In', 'A', 88, 'a3 mud', 'm2, dig3'],
     ['ra2', 'Kick the Prop', 'A', 20, 'a3', 'm2, dig1, self:str ifd'],
     ['ra3', 'Trap Spring', 'A', 42, 'a3', 'd0 stn'],
     ['ra4', 'Firecracker', 'A', 19, 'a2 r4', 'm4'],

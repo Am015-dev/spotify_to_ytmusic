@@ -43,8 +43,8 @@
       '4 2 2 mud / 6 2 2 mud / 7 3 2 mud / 10 3 2 mud / 11 3 3 mud / 13 4 3 mud / 17 4 3 mud / 21 4 4 mud'],
     ooze: ['4 1 2 / 5 1 2 shd1 / 7 1 2 shd1 / 8 1 3 shd1 / 9 2 3 shd1 / 10 2 3 poi shd1 / 12 2 4 poi shd1 / 16 2 4 poi shd1',
       '8 1 2 / 9 1 2 shd1 / 11 1 3 shd1 / 11 2 3 poi shd1 / 13 2 4 poi shd1 / 15 3 4 poi shd1 / 16 3 4 poi shd2 / 18 3 5 poi shd2'],
-    ghoul: ['7 2 2 boom1 / 9 2 2 boom1 / 10 2 3 boom1 / 12 3 3 boom1 / 12 3 3 boom1 shd1 / 13 3 4 boom1 shd1 / 17 3 4 boom1 shd1 / 20 3 5 boom1 shd1',
-      '12 2 3 boom1 / 12 2 3 boom1 shd1 / 15 2 4 boom1 shd1 / 18 3 4 boom1 shd1 / 18 3 4 boom1 shd2 / 20 3 5 boom1 shd2 / 23 3 6 boom1 shd2 / 23 3 6 boom1 shd3'],
+    ghoul: ['7 2 2 boom1 / 9 2 2 boom2 / 10 2 3 boom2 / 12 3 3 boom3 / 12 3 3 boom3 shd1 / 13 3 4 boom3 shd1 / 17 3 4 boom3 shd1 / 20 3 5 boom4 shd1',
+      '12 2 3 boom1 / 12 2 3 boom3 shd1 / 15 2 4 boom3 shd1 / 18 3 4 boom4 shd1 / 18 3 4 boom4 shd2 / 20 3 5 boom5 shd2 / 23 3 6 boom5 shd2 / 23 3 6 boom5 shd3'],
     mother: ['4 1 1 boom1 / 4 1 2 boom1 / 5 2 2 boom1 / 6 2 3 boom2 / 8 2 3 boom2 / 10 3 3 boom2 / 12 3 3 boom3 / 12 3 4 boom3',
       '6 1 2 boom1 / 7 1 2 adv boom2 / 8 1 3 adv boom2 / 10 2 3 adv boom2 / 12 2 3 adv boom3 / 13 2 4 adv boom3 / 14 3 4 adv boom3 / 16 3 5 adv boom4'],
     thrall: ['7 3 2 mud / 8 3 3 mud / 11 3 3 mud / 12 3 4 mud / 15 4 4 mud / 16 4 5 mud / 20 4 5 mud / 22 4 6 mud',
@@ -52,7 +52,7 @@
     wight: ['5 1 3 / 7 1 3 / 9 1 3 / 10 1 4 / 11 2 4 / 13 2 4 / 14 2 4 poi / 16 2 5 poi',
       '10 1 3 / 11 1 4 / 14 1 4 / 14 2 5 / 16 2 5 poi / 18 2 6 poi / 23 2 6 poi / 29 2 6 poi'],
     monk: ['3 2 2 shd1 / 4 2 2 shd1 / 5 3 2 shd1 / 6 3 3 shd1 / 6 3 3 shd2 / 8 3 3 shd2 / 9 3 4 shd2 / 12 3 4 shd2',
-      '5 3 3 shd1 / 5 3 3 shd2 / 7 4 3 shd2 / 8 4 4 shd2 / 8 4 4 shd3 / 11 4 4 shd3 / 11 4 5 shd3 / 17 4 5 shd3'],
+      '5 3 3 shd1 / 5 3 3 shd2 / 7 4 3 shd2 / 8 4 4 shd2 / 8 4 4 shd3 / 11 4 4 shd3 / 13 4 5 shd3 / 17 4 5 shd3'],
     ogre: ['10 1 3 / 10 1 3 shd1 / 11 1 4 shd1 / 11 1 4 shd2 / 12 2 4 shd2 / 13 2 5 shd2 / 16 2 5 shd2 / 16 2 5 shd3',
       '10 2 4 shd1 / 11 2 4 shd2 / 13 2 5 shd2 / 14 2 5 shd3 / 16 2 6 shd3 / 18 3 6 shd3 / 20 3 7 shd3 / 21 3 7 shd4']
   };
@@ -92,13 +92,13 @@
       hp: [10, 11, 13, 14, 16, 18, 20, 21], mv: [2, 2, 2, 2, 2, 3, 3, 3], atk: [4, 4, 5, 5, 6, 6, 7, 7], shd: [1, 2, 2, 3, 3, 3, 3, 4] },
     engine: { n: 'Knell Engine', tile: 'dk:primordial', deck: 'boss', imm: ['dis', 'mud', 'stn'], tip: 'A bell machine. Never moves, and mends itself.',
       hp: [7, 10, 12, 15, 17, 20, 23, 28], mv: '-', atk: ['C-1', 'C', 'C', 'C+1', 'C+1', 'C+2', 'C+2', 'C+3'],
-      sp: [{ text: 'Mends itself', a: 'h*' }, { text: 'Mends every other foe', a: 'h2 all' }] },
+      sp: [{ text: 'Mends itself', a: 'h*' }, { text: 'Mends every other foe', a: 'h# all', n: [2, 2, 3, 3, 4, 4, 5, 5] }] },
     abbot: { n: 'Drowned Abbot', tile: 'dk:tentacles', deck: 'boss', imm: ['dis', 'imm', 'mud', 'stn'], tip: 'He leads the drowned choir. His dead do not stay down.',
       hp: [7, 10, 12, 15, 17, 20, 23, 28], mv: [3, 3, 4, 4, 5, 5, 5, 5], atk: ['C-1', 'C', 'C', 'C+1', 'C+1', 'C+2', 'C+3', 'C+4'], raise: 'acolyte',
       sp: [{ text: 'Leaps to the farthest dead brother and raises him, or to the farthest hero and strikes', a: 'leap' }, { text: 'Strikes, then every dead brother in the room gets up', a: 'm+0, a+0, raise' }] },
     unlit: { n: 'The Unlit', tile: 'dk:dread', deck: 'boss', imm: ['dis', 'imm', 'mud', 'stn', 'crs'], tip: 'The dark that ate the abbey.',
       hp: [10, 14, 17, 20, 24, 28, 32, 36], mv: [2, 2, 2, 2, 3, 3, 3, 3], atk: [3, 4, 4, 5, 5, 6, 7, 8],
-      sp: [{ text: 'Snuffs out: 2 damage to everybody within 2, and bats come', a: 'd2 all r2, sum:bat, sum2:bat' }, { text: 'Three blows, each jumping on to the next hero', a: 'a+0, a-1 r2 rico, a-2 r2 rico' }] }
+      sp: [{ text: 'Snuffs out: 2 damage to everybody within 2, and it calls Hush', a: 'd2 all r2, sum:hush, sum2:hush' }, { text: 'Three blows, each jumping on to the next hero', a: 'a+0, a-1 r2 rico, a-2 r2 rico' }] }
   };
   function at(x, L, C) { var v = Array.isArray(x) ? x[Math.max(0, Math.min(7, L))] : x; if (v === '-') return null; return typeof v === 'string' ? C + (+(v.slice(1) || 0)) : v; }
   D.bossHp = function (b, L, C) { return at(D.BOSS[b].hp, L) * C; };

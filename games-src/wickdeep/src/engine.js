@@ -1069,7 +1069,7 @@
   }
   function bossSpecial(G, m, n, Q) {
     var sp = D.BOSS[m.type].sp[n - 1]; ev(G, { e: 'special', id: m.id, n: n, text: sp.text }); if (G.mq) G.mq.asked = 1;   // a special runs through in one go
-    var acts = parse(sp.a.replace('h*', 'h' + Math.floor(G.np + G.L / 2)));   // it mends as much as there are heroes, plus half the level
+    var acts = parse(sp.a.replace('h*', 'h' + Math.floor(G.np + G.L / 2)).replace('h#', 'h' + (sp.n || [])[G.L]));   // h*: as much as there are heroes, plus half the level; h#: by level (sp.n)
     acts.forEach(function (a, i) { if (!fig(G, m.id)) return; monsterStep(G, m, clone(a), acts, { ai: i + 1, moved: Q && Q.moved }); });
   }
   // focus: the enemy the monster can attack with the least movement; ties -> closest -> lowest initiative

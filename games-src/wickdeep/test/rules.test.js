@@ -66,3 +66,16 @@ test('auto-play sim: seeded scenarios, greedy + random bots, no stuck/illegal st
   const wr = o.greedy.w / o.greedy.g;
   assert.ok(wr >= 0.3 && wr <= 0.8, 'greedy win rate ' + wr.toFixed(2));
 });
+
+test('printed pieces: ghoul death damage and elite monk hit points by level, Knell Engine heal by level, the Unlit calls Hush, ra1 range 3', () => {
+  const boom = e => [0, 1, 2, 3, 4, 5, 6, 7].map(L => D.monStats('ghoul', L, e).boom);
+  assert.deepStrictEqual(boom(false), [1, 2, 2, 3, 3, 3, 3, 4]);
+  assert.deepStrictEqual(boom(true), [1, 3, 3, 4, 4, 5, 5, 5]);
+  assert.strictEqual(D.monStats('monk', 6, true).hp, 13);
+  const G = mk(1), spots = freeNear(G, G.starts[0], 3), rat = mon(G, 'rat', spots[1], 1); rat.max = 20; G.L = 7;
+  const boss = { id: 'bz', kind: 'boss', team: 'm', type: 'engine', pos: spots[0], hp: 30, max: 30, cond: {}, rnd: {} }; G.figs.push(boss);
+  E.monsterStep(G, boss, { t: 'special', v: 2 }, [], { ai: 1 });
+  assert.strictEqual(rat.hp, 6);
+  assert.ok(D.BOSS.unlit.sp[0].a.includes('sum:hush, sum2:hush'));
+  assert.strictEqual(D.CARD.ra1.bot, 'm2, dig3');
+});

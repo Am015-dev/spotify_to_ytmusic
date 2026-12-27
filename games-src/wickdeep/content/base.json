@@ -1,0 +1,5436 @@
+{
+ "box": "base",
+ "printed": {
+  "hero ability cards": 144,
+  "ability cards at level 5, per hero": 1,
+  "ability cards at each level 2-4 and 6-9, per hero": 2,
+  "item cards": 52,
+  "secret goal cards": 32,
+  "hero modifier cards": 49,
+  "foe kinds": 13,
+  "bosses": 3,
+  "foe ability cards": 108,
+  "adventure maps": 25
+ },
+ "in_source": {
+  "hero ability cards": 144,
+  "item cards": 52,
+  "secret goal cards": 32,
+  "hero modifier cards": 49,
+  "foe value cards": 16,
+  "foe ability cards": 108,
+  "adventure maps": 25,
+  "note": "maps: one printed board picture per adventure and the printed adventure book, both in the workshop mods; not transcribed yet"
+ },
+ "cards": [
+  {
+   "key": "wa1",
+   "name": "Hooked Lantern",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "A",
+   "initiative": 63,
+   "top": "a3 r2",
+   "bottom": "a2",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "wa2",
+   "name": "Chain Haul",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "A",
+   "initiative": 87,
+   "top": "a2 r2 imm",
+   "bottom": "m4",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "wa3",
+   "name": "Lantern Swing",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "A",
+   "initiative": 38,
+   "top": "a2 all",
+   "bottom": "a2",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "wa4",
+   "name": "Tallow Bash",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "A",
+   "initiative": 14,
+   "top": "a3 imm",
+   "bottom": "m3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "wa5",
+   "name": "Lights Out",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "A",
+   "initiative": 90,
+   "top": "a3 mud",
+   "bottom": "m4",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "wa6",
+   "name": "Thorn Oath",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "A",
+   "initiative": 41,
+   "top": "d2 t2",
+   "bottom": "h2 r2",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "wb1",
+   "name": "Lights Out",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "B",
+   "initiative": 90,
+   "top": "a2 reach2 dis",
+   "bottom": "m6, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "wb2",
+   "name": "Hooked Lantern",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "B",
+   "initiative": 63,
+   "top": "a3 r2 pull1",
+   "bottom": "L1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww01",
+   "name": "Two Lanterns",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "1",
+   "initiative": 16,
+   "top": "a2 r2 t2 pull1",
+   "bottom": "j2, s1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww02",
+   "name": "Warm Tallow",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "1",
+   "initiative": 32,
+   "top": "h4 self, xp1",
+   "bottom": "m3, rnd:dis:1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww03",
+   "name": "Thorn Oath",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "1",
+   "initiative": 41,
+   "top": "p:spk:1:99, lost, xp2",
+   "bottom": "h2 r2, I:fire",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww04",
+   "name": "Hooked Lantern",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "1",
+   "initiative": 63,
+   "top": "a3 r2 pull1, I:fire",
+   "bottom": "d1 all, L1, I:fire",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww05",
+   "name": "Chain Haul",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "1",
+   "initiative": 87,
+   "top": "a3 r2 imm, I:light",
+   "bottom": "d1 all, L1, I:light",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww06",
+   "name": "Lantern Swing",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "1",
+   "initiative": 38,
+   "top": "a2 all C:light:+1, xp1",
+   "bottom": "a2 C:fire:wnd;xp1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww07",
+   "name": "Ring of Candles",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "1",
+   "initiative": 6,
+   "top": "p:en2:2:5:01001, I:fire, lost",
+   "bottom": "m4, s1 N:fire:xp1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww08",
+   "name": "Tallow Bash",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "1",
+   "initiative": 14,
+   "top": "a3 imm, s1 N:light:xp1",
+   "bottom": "m3, I:light",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww09",
+   "name": "Holdfast",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "1",
+   "initiative": 10,
+   "top": "a3 C:fire:aoe=pair C:light:+1;push1;xp1",
+   "bottom": "s3, I:fire, I:light, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww10",
+   "name": "Lights Out",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "1",
+   "initiative": 90,
+   "top": "a2 reach2 dis, I:ice, I:dark",
+   "bottom": "j6, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww11",
+   "name": "Morning Watch",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "X",
+   "initiative": 13,
+   "top": "s1, d0 imm all, I:light",
+   "bottom": "a2 C:light:+1;mud;xp1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww12",
+   "name": "Dance of Wicks",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "X",
+   "initiative": 29,
+   "top": "a1 r3 C:fire:+1;pull2;xp1, m2, a1 r3 C:light:+1;pull2;xp1",
+   "bottom": "j4 thru1 C:light:thru1;xp1, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww13",
+   "name": "Where It Hurts",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": "X",
+   "initiative": 40,
+   "top": "a4 W:neg:+3 C:fire:adv;xp1, xp1, lost",
+   "bottom": "m2, d0 pull2 r3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww14",
+   "name": "Reaping Lamp",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": 2,
+   "initiative": 52,
+   "top": "a4 r2, I:earth, I:light",
+   "bottom": "m5 grab, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww15",
+   "name": "Come Here, Dark",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": 2,
+   "initiative": 12,
+   "top": "s1, d0 pull1 r2, d1 all, I:fire",
+   "bottom": "m2 N:light:xp1, a1 wnd",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww16",
+   "name": "Burning Halo",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": 3,
+   "initiative": 23,
+   "top": "a3 aoe:fan C:light:+1;mud;xp1, xp1, lost",
+   "bottom": "h4 r1, I:light",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww17",
+   "name": "Choking Smoke",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": 3,
+   "initiative": 19,
+   "top": "a3 imm mark1 C:fire:mark1;xp1",
+   "bottom": "m4, d0 imm all",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww18",
+   "name": "Lantern Burst",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": 4,
+   "initiative": 79,
+   "top": "a4 r2 ring1, I:light",
+   "bottom": "m2, h2 r2",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww19",
+   "name": "Clear the Hall",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": 4,
+   "initiative": 31,
+   "top": "a1 all within2 C:fire:wnd;xp1",
+   "bottom": "m2, d0 dis, I:fire N:ice, I:light N:dark",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww20",
+   "name": "Soot Whirl",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": 5,
+   "initiative": 55,
+   "top": "tok:devil, lost, xp2",
+   "bottom": "m5",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww22",
+   "name": "Too Bright to Look",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": 6,
+   "initiative": 22,
+   "top": "p:end:1:4:0101, I:light, lost",
+   "bottom": "m2, d2 all",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww23",
+   "name": "Long Chain",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": 6,
+   "initiative": 91,
+   "top": "a5 r4 pull3, I:air",
+   "bottom": "a2, m2 N:light:xp1, a2",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww24",
+   "name": "All Together",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": 7,
+   "initiative": 28,
+   "top": "a3, give:3 r1 N:fire:xp1, give:3 r1 other N:light:xp1",
+   "bottom": "d1, m2, d1, m2, d1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww25",
+   "name": "Shoulder Charge",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": 7,
+   "initiative": 8,
+   "top": "a4 aoe:pair push1, I:fire, xp1",
+   "bottom": "m2, s3 C:light:+1;xp1, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww26",
+   "name": "Stained Glass",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": 8,
+   "initiative": 70,
+   "top": "a4 r3, I:any, I:any, I:any",
+   "bottom": "L2, I:any",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww27",
+   "name": "Unmoving",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": 8,
+   "initiative": 1,
+   "top": "rnd:xshd:3",
+   "bottom": "p:enh:3:5:01001, I:light, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww28",
+   "name": "Falling Star",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": 9,
+   "initiative": 3,
+   "top": "j3, a4 all stn, I:fire, xp1, lost",
+   "bottom": "j3, s2 C:air:+1;xp1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ww29",
+   "name": "Last Light",
+   "kind": "hero ability",
+   "hero": "warden",
+   "level": 9,
+   "initiative": 89,
+   "top": "a5 r2 C:fire:+1;+2r;ring1 C:light:+1;adv;mud",
+   "bottom": "m3 N:light:xp1, d3 all",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ba1",
+   "name": "Dull Clang",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "A",
+   "initiative": 35,
+   "top": "a3 r3",
+   "bottom": "d0 imm, m3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ba2",
+   "name": "Two Strokes",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "A",
+   "initiative": 64,
+   "top": "a2 r3 t2",
+   "bottom": "turn:atk:1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ba3",
+   "name": "Ringing Ears",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "A",
+   "initiative": 51,
+   "top": "a1 r3 t3 mud",
+   "bottom": "m2, d1 all",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ba4",
+   "name": "Deep Breath",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "A",
+   "initiative": 18,
+   "top": "h3 self",
+   "bottom": "m5",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ba5",
+   "name": "Toll",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "A",
+   "initiative": 24,
+   "top": "a3 r3",
+   "bottom": "m3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ba6",
+   "name": "Hand Bell",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "A",
+   "initiative": 25,
+   "top": "a3",
+   "bottom": "m4",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "bb1",
+   "name": "Toll",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "B",
+   "initiative": 24,
+   "top": "a3 r3",
+   "bottom": "m3, d0 push2",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "bb2",
+   "name": "Hand Bell",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "B",
+   "initiative": 25,
+   "top": "a3 aoe:pair",
+   "bottom": "m4, L1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br01",
+   "name": "The Clapper",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "1",
+   "initiative": 17,
+   "top": "p:fav:3:99, lost, xp2",
+   "bottom": "d0 wnd, j3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br02",
+   "name": "Bell Rope",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "1",
+   "initiative": 46,
+   "top": "a2 fetch",
+   "bottom": "m1, L1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br03",
+   "name": "Hand Bell",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "1",
+   "initiative": 25,
+   "top": "a3 aoe:pair, xp1",
+   "bottom": "a2, m2",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br04",
+   "name": "Toll",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "1",
+   "initiative": 24,
+   "top": "a3 r3",
+   "bottom": "m3, d0 push2",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br05",
+   "name": "Dull Clang",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "1",
+   "initiative": 35,
+   "top": "a3 r2 C:air:+1r;push2;xp1",
+   "bottom": "j3 by:imm, I:air, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br06",
+   "name": "Two Strokes",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "1",
+   "initiative": 64,
+   "top": "a3 r4 t2, I:air, xp2, lost",
+   "bottom": "rnd:dbl:1, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br07",
+   "name": "Ringing Ears",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "1",
+   "initiative": 51,
+   "top": "a1 r3 t3 mud",
+   "bottom": "m2, d1 all, m1, d2 all, m1, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br08",
+   "name": "Cracked Bell",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "1",
+   "initiative": 60,
+   "top": "a6 r3, xp2, lost",
+   "bottom": "m3, I:air",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br09",
+   "name": "Echo",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "1",
+   "initiative": 39,
+   "top": "a2 r4 W:clap:+2;xp1",
+   "bottom": "m2, d0 push2, m2 N:air",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br10",
+   "name": "Deep Breath",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "1",
+   "initiative": 18,
+   "top": "h6 self, I:air, xp2, lost",
+   "bottom": "m3 W:killed:+2;xp1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br11",
+   "name": "Bread and Bells",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "X",
+   "initiative": 30,
+   "top": "a2 r3, h2 friend atlast",
+   "bottom": "m3, h1 r1, I:earth",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br12",
+   "name": "Carried by the Wind",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "X",
+   "initiative": 21,
+   "top": "a2 r3 C:air:+1;+2r;xp1",
+   "bottom": "m4, I:air, p:mov:2:4:0101, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br13",
+   "name": "Sunday Coat",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": "X",
+   "initiative": 12,
+   "top": "m3, s2, I:dark, xp1, lost",
+   "bottom": "rnd:atk:1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br14",
+   "name": "Knell",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": 2,
+   "initiative": 31,
+   "top": "a3 r3 W:clap:+2;xp1",
+   "bottom": "a5 r3, I:air, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br15",
+   "name": "Off the Wall",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": 2,
+   "initiative": 56,
+   "top": "a2 r3, a2 r2 rico",
+   "bottom": "p:sp2:2:4:0101, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br16",
+   "name": "Right Through",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": 3,
+   "initiative": 58,
+   "top": "a6 r4 over, I:air, xp2, lost",
+   "bottom": "a1 r3 W:killed:+2;xp1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br17",
+   "name": "Filed Edges",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": 3,
+   "initiative": 44,
+   "top": "p:htw:1:5:00101, lost",
+   "bottom": "m4 C:air:+2",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br18",
+   "name": "Pull It Out",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": 4,
+   "initiative": 20,
+   "top": "L1, d2 wnd carrier",
+   "bottom": "h3 r2 W:killed:str;xp1, I:air",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br19",
+   "name": "Watch the Door",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": 4,
+   "initiative": 40,
+   "top": "a3 r4 C:air:+1;+1r;xp1",
+   "bottom": "p:ow:2:5:00101, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br20",
+   "name": "The Great Clapper",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": 5,
+   "initiative": 15,
+   "top": "p:fv2:3:99, lost, xp2",
+   "bottom": "a2 imm, m4, I:air",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br22",
+   "name": "Full Peal",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": 6,
+   "initiative": 54,
+   "top": "a3 r3, a3 r3, I:air, a3 r3, xp2, lost",
+   "bottom": "m3, d1 all, d0 push1 all",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br23",
+   "name": "Crack the Air",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": 6,
+   "initiative": 11,
+   "top": "a4 r3 push2 C:air:+1r;push2;xp1",
+   "bottom": "m3, L1 ifcl",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br24",
+   "name": "Toll for One",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": 7,
+   "initiative": 47,
+   "top": "p:cla:2:5:10101, lost",
+   "bottom": "m3, a2 r2 N:air:xp1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br25",
+   "name": "Death Knell",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": 7,
+   "initiative": 22,
+   "top": "a4 fetch W:clap:+2;xp1",
+   "bottom": "a5 r4 stn, I:air, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br26",
+   "name": "Splinters",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": 8,
+   "initiative": 37,
+   "top": "a2 r3 t2 wnd C:air:+1t;xp1",
+   "bottom": "p:kb:2:5:00101, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br27",
+   "name": "Choir Practice",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": 8,
+   "initiative": 75,
+   "top": "h3 self, h3 friend r1, I:air",
+   "bottom": "m3, turn:ally:2",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br28",
+   "name": "Final Stroke",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": 9,
+   "initiative": 79,
+   "top": "d12 small, I:dark, xp2, lost",
+   "bottom": "call ifkill, xp1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "br29",
+   "name": "Perfect Pitch",
+   "kind": "hero ability",
+   "hero": "ringer",
+   "level": 9,
+   "initiative": 32,
+   "top": "a4 r4 stn C:air:wnd;xp1",
+   "bottom": "p:kh:3:4:0101, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ra1",
+   "name": "Cave-In",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "A",
+   "initiative": 88,
+   "top": "a3 mud",
+   "bottom": "m2, dig3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js; bottom: move 2, then destroy one obstacle within range 3"
+  },
+  {
+   "key": "ra2",
+   "name": "Kick the Prop",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "A",
+   "initiative": 20,
+   "top": "a3",
+   "bottom": "m2, dig1, self:str ifd",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ra3",
+   "name": "Trap Spring",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "A",
+   "initiative": 42,
+   "top": "a3",
+   "bottom": "d0 stn",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ra4",
+   "name": "Firecracker",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "A",
+   "initiative": 19,
+   "top": "a2 r4",
+   "bottom": "m4",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ra5",
+   "name": "Powder Keg",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "A",
+   "initiative": 37,
+   "top": "a2 r2 t2",
+   "bottom": "m3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ra6",
+   "name": "Left and Right",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "A",
+   "initiative": 66,
+   "top": "a2, a1",
+   "bottom": "a1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rb1",
+   "name": "Powder Keg",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "B",
+   "initiative": 37,
+   "top": "a3 r2 aoe:burst, lost",
+   "bottom": "m3, d0 push1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rb2",
+   "name": "Left and Right",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "B",
+   "initiative": 66,
+   "top": "a2, a1 W:same:push2;mud",
+   "bottom": "a1, L1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc01",
+   "name": "Spit in the Palms",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "1",
+   "initiative": 77,
+   "top": "p:hit:2:2:01",
+   "bottom": "p:mvx:2:1:0",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc02",
+   "name": "Against the Bricks",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "1",
+   "initiative": 22,
+   "top": "a3 W:wall:+2;xp1",
+   "bottom": "m2, d2 wall",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc03",
+   "name": "Kick the Prop",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "1",
+   "initiative": 20,
+   "top": "a3 noheal, I:earth",
+   "bottom": "m2, dig1, xp1 ifd, self:str ifd",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc04",
+   "name": "Short Straw",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "1",
+   "initiative": 28,
+   "top": "dig1, xp2 ifd, d2 stn all at:dz ifd, lost",
+   "bottom": "m4 C:fire:+2",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc05",
+   "name": "Cave-In",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "1",
+   "initiative": 88,
+   "top": "a3 C:earth:+1;mud;xp1",
+   "bottom": "m3, dig3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc06",
+   "name": "Trap Spring",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "1",
+   "initiative": 42,
+   "top": "a2 push2 C:fire:+1;push1;xp1",
+   "bottom": "d0 stn C:earth:poi",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc07",
+   "name": "Firecracker",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "1",
+   "initiative": 19,
+   "top": "a2 r4, I:fire",
+   "bottom": "m3, d0 stn all r3 ifdoor, xp1 ifdoor, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc08",
+   "name": "Powder Keg",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "1",
+   "initiative": 37,
+   "top": "a3 r2 aoe:burst, I:fire, I:earth, xp1, lost",
+   "bottom": "m3, dig1, xp1 ifd, self:bls ifd",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc09",
+   "name": "Left and Right",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "1",
+   "initiative": 66,
+   "top": "a2, a1 W:same:push2;mud;xp1",
+   "bottom": "a1, L1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc10",
+   "name": "Dust and Bricks",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "X",
+   "initiative": 55,
+   "top": "d2 all both at:tok r3, I:earth, xp1",
+   "bottom": "m2, trap2 tok",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc11",
+   "name": "Good Boots",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "X",
+   "initiative": 0,
+   "top": "a3 W:obj:+3;xp1",
+   "bottom": "rnd:matk:1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc12",
+   "name": "Bag of Tricks",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": "X",
+   "initiative": 52,
+   "top": "trap3 mud r3, I:fire",
+   "bottom": "m4, a0 charge push2, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc13",
+   "name": "Rat Trap",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": 2,
+   "initiative": 33,
+   "top": "a2 stn",
+   "bottom": "m4 free",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc14",
+   "name": "Corner Them",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": 2,
+   "initiative": 74,
+   "top": "p:wal:2:4:0101, lost",
+   "bottom": "j3 smash C:earth:thru1;xp1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc15",
+   "name": "Tar Bottles",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": 3,
+   "initiative": 24,
+   "top": "a2 r4 t2, I:fire",
+   "bottom": "m2, dig1, xp1 ifd, d2 all at:dz ifd",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc16",
+   "name": "No Way Out",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": 3,
+   "initiative": 39,
+   "top": "a4 W:near:+1, xp2, lost",
+   "bottom": "m3, mtrap, I:earth",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc17",
+   "name": "Long Fuse",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": 4,
+   "initiative": 63,
+   "top": "dig4, a2 all at:dz ifd C:fire:+1;xp1",
+   "bottom": "trap3 r4 n3, xp2, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc18",
+   "name": "Lamp Oil",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": 4,
+   "initiative": 3,
+   "top": "a3 W:wall:+2;wnd;xp1, I:fire",
+   "bottom": "m5, a1 N:fire",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc19",
+   "name": "The Iron Barrel",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": 5,
+   "initiative": 80,
+   "top": "p:mch:5:99, h10 self, p:shd:1:99, xp2, lost",
+   "bottom": "m2, L1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc21",
+   "name": "Plaster Cloud",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": 6,
+   "initiative": 15,
+   "top": "a2 all push1 mud, I:earth",
+   "bottom": "m2, dig1, xp1 ifd, s2 ifd",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc22",
+   "name": "Gnaw",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": 6,
+   "initiative": 62,
+   "top": "a1, a1, a2 W:same2:nosh;poi;xp1",
+   "bottom": "m2, d0 crack small",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc23",
+   "name": "Handful of Bangers",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": 7,
+   "initiative": 16,
+   "top": "a2 r3 t4",
+   "bottom": "m2, d3 all obj r3, I:earth",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc24",
+   "name": "And Another Thing",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": 7,
+   "initiative": 64,
+   "top": "p:agn:3:3:111, lost",
+   "bottom": "m4, rnd:imm:1 C:earth:mud;xp1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc25",
+   "name": "Low Blow",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": 8,
+   "initiative": 26,
+   "top": "a5 C:earth:+1;push2;xp1 C:fire:+1;imm;xp1",
+   "bottom": "a3 stn",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc26",
+   "name": "The Whole Cellar",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": 8,
+   "initiative": 31,
+   "top": "a4 r2 aoe:big wreck, I:fire, I:earth, xp2, lost",
+   "bottom": "m3, d2 all wall",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc27",
+   "name": "Mind Your Heads",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": 9,
+   "initiative": 15,
+   "top": "dig1 obj, xp1 ifd, a4 all push2 at:dz ifd C:earth:+2;xp1, lost",
+   "bottom": "m2, dig1, xp1 ifd, d2 all at:room ifd",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "rc28",
+   "name": "Bring It Down",
+   "kind": "hero ability",
+   "hero": "ratter",
+   "level": 9,
+   "initiative": 34,
+   "top": "a2, a2, m2, a3 C:fire:+1;wnd",
+   "bottom": "p:any:1:99, xp2",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "la1",
+   "name": "Mend Wick",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "A",
+   "initiative": 43,
+   "top": "h3 r3",
+   "bottom": "m4",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "la2",
+   "name": "Snuffer",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "A",
+   "initiative": 49,
+   "top": "a3 r3",
+   "bottom": "force:2 r3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "la3",
+   "name": "Lamp Signal",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "A",
+   "initiative": 68,
+   "top": "give:4 r2",
+   "bottom": "m2, d0 str friend me r3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "la4",
+   "name": "False Light",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "A",
+   "initiative": 23,
+   "top": "force:3 r3",
+   "bottom": "m3, d0 mud r3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "la5",
+   "name": "Borrowed Flame",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "A",
+   "initiative": 89,
+   "top": "give:2 r3 w3",
+   "bottom": "h2 r3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "la6",
+   "name": "Will-o-Wisp",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "A",
+   "initiative": 67,
+   "top": "d0 stn r3",
+   "bottom": "give:3 r3 pay1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "lb1",
+   "name": "Will-o-Wisp",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "B",
+   "initiative": 67,
+   "top": "d0 dis r3, fmove:2 same",
+   "bottom": "give:6 r3 pay2, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "lb2",
+   "name": "Lamp Signal",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "B",
+   "initiative": 68,
+   "top": "give:4 r2",
+   "bottom": "L1, d0 str friend me r3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll01",
+   "name": "Follow the Lamp",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "1",
+   "initiative": 15,
+   "top": "d0 shd1 friend r3, gmove:2 same",
+   "bottom": "p:tcr:1:5:00101, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll02",
+   "name": "Edge of the Light",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "1",
+   "initiative": 72,
+   "top": "h2 r2 t2 clr",
+   "bottom": "fmove:1 r3 all",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll03",
+   "name": "Borrowed Flame",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "1",
+   "initiative": 89,
+   "top": "d0 poi r3, I:dark, give:3 r1 w4 onlast pay2",
+   "bottom": "h2 r3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll04",
+   "name": "Mend Wick",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "1",
+   "initiative": 43,
+   "top": "h5 r3 poi, I:dark",
+   "bottom": "m2, gmove:2 r3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll05",
+   "name": "Cold Wick",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "1",
+   "initiative": 58,
+   "top": "a3 poi C:ice:+1;mud;xp1",
+   "bottom": "d0 stn r3, self:crs U:dark",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll06",
+   "name": "Lamp Signal",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "1",
+   "initiative": 68,
+   "top": "give:3 r2, I:dark, xp1",
+   "bottom": "L1, d0 str friend me r3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll07",
+   "name": "Snuffer",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "1",
+   "initiative": 49,
+   "top": "a2 r3 C:dark:+1;crs;xp1",
+   "bottom": "force:3 r3 w3 mirror, I:ice, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll08",
+   "name": "Will-o-Wisp",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "1",
+   "initiative": 67,
+   "top": "d0 dis r3, fmove:1 same C:dark:+2;xp1",
+   "bottom": "give:5 r3 pay2 C:dark:+2;xp1, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll09",
+   "name": "Black Wick",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "1",
+   "initiative": 36,
+   "top": "a2 poi wnd crs stn, I:ice, I:dark, xp2, lost",
+   "bottom": "m3 C:dark:+2",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll10",
+   "name": "Hand on the Lamp",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "1",
+   "initiative": 83,
+   "top": "p:mst:1:99, xp2, lost",
+   "bottom": "d0 bls friend me r2, d0 poi r2, I:ice",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll11",
+   "name": "False Light",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "1",
+   "initiative": 23,
+   "top": "fmove:3 r4, force:3 r4 same, d0 stn same N:ice, xp2, lost",
+   "bottom": "m3, d0 crs r3 N:dark",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll12",
+   "name": "Moth Madness",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "X",
+   "initiative": 26,
+   "top": "force:2 r3 all, xp2, lost",
+   "bottom": "m4 C:dark:-1;xp1;go, a2 ifgo",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll13",
+   "name": "Winter Draught",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "X",
+   "initiative": 71,
+   "top": "d0 crs r3 t3 C:dark:+1r;+1t;xp1, xp1, lost",
+   "bottom": "m3 N:ice, d1 all friend, d0 bls all friend",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll14",
+   "name": "Last of the Heat",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": "X",
+   "initiative": 59,
+   "top": "d0 poi r3, I:dark, p:pal:1:3:001",
+   "bottom": "m2, h3 r2 all, I:ice, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll15",
+   "name": "One for the Other",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": 2,
+   "initiative": 21,
+   "top": "d0 poi friend me r2, d0 bls str friend other r3, I:dark",
+   "bottom": "j4 thrucrs, I:fire, I:ice, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll16",
+   "name": "Hard Frost",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": 2,
+   "initiative": 86,
+   "top": "give:4 r3 t2 C:ice:mud;xp1, xp1, lost",
+   "bottom": "m3, d0 mud r3, I:ice",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll17",
+   "name": "Tempt the Dark",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": 3,
+   "initiative": 13,
+   "top": "h6 r2, mbless, xp1",
+   "bottom": "turn:grant:1 C:ice:+1, rnd:bait:2",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll18",
+   "name": "Conductor of Flames",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": 3,
+   "initiative": 75,
+   "top": "p:tgv:2:5:00101, lost",
+   "bottom": "m4, self:crs U:dark, gmove:3 r3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll19",
+   "name": "Turn on Each Other",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": 4,
+   "initiative": 51,
+   "top": "force:3 r3 allt each1, xp2, lost",
+   "bottom": "h3 r3 str poi C:ice:bls",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll20",
+   "name": "Down the Stairs",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": 4,
+   "initiative": 38,
+   "top": "a4 r3 crs, I:dark",
+   "bottom": "m4, fmove:3 r1, d0 imm same, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll21",
+   "name": "The Black Lantern",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": 5,
+   "initiative": 90,
+   "top": "tok:ward, I:earth, xp2, lost",
+   "bottom": "give:3 r3 w3 any",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll23",
+   "name": "Whatever It Costs",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": 6,
+   "initiative": 44,
+   "top": "give:6 r2 w3 pay2, give:6 r2 w3 pay2 other, xp2, lost",
+   "bottom": "self:crs U:dark, d0 crs r4 t2",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll24",
+   "name": "Rekindle",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": 6,
+   "initiative": 81,
+   "top": "d0 full friend r3 mud, I:dark, xp2, lost",
+   "bottom": "p:psn:1:99, xp2, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll25",
+   "name": "Spit of Soot",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": 7,
+   "initiative": 29,
+   "top": "a5 r3 mud C:dark:wnd;xp1",
+   "bottom": "force:2 r3 w2 t3 wnd C:dark:+1w, xp2, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll26",
+   "name": "Feed the Flame",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": 7,
+   "initiative": 68,
+   "top": "give:5 r2 leech, xp2, lost",
+   "bottom": "m4, h2 r2 C:ice:+1;+1r",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll27",
+   "name": "Lullaby",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": 8,
+   "initiative": 11,
+   "top": "d0 stn crs r3 t2 lull, I:dark",
+   "bottom": "gmove:3 r2 all me C:dark:+1;xp1",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll28",
+   "name": "Shared Light",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": 8,
+   "initiative": 59,
+   "top": "p:lnk:1:3:101, lost",
+   "bottom": "m2, d0 bls all friend me r1, I:ice",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll29",
+   "name": "Look Here, All of You",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": 9,
+   "initiative": 19,
+   "top": "d0 poi r4, I:dark, force:2 r3 w3 all onlast, xp2, lost",
+   "bottom": "m2, d1 all both r3, d0 str all friend r3",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "ll30",
+   "name": "Last Candle",
+   "kind": "hero ability",
+   "hero": "lamp",
+   "level": 9,
+   "initiative": 66,
+   "top": "a2 r2 t3 poi wnd C:dark:crs;xp1",
+   "bottom": "give:8 r3 w3 gets:poi C:ice:stn;xp1, xp1, lost",
+   "copies": 1,
+   "source": "photo",
+   "text": "top and bottom in the card language of src/cards.js and src/craft.js"
+  },
+  {
+   "key": "i01",
+   "name": "Polished Lens",
+   "kind": "item",
+   "slot": "head",
+   "cost": 30,
+   "copies": 2,
+   "use": "spent",
+   "text": "Your whole attack draws two, best counts",
+   "source": "photo"
+  },
+  {
+   "key": "i02",
+   "name": "Bell-Iron Cap",
+   "kind": "item",
+   "slot": "head",
+   "cost": 20,
+   "copies": 2,
+   "use": "always",
+   "text": "A x2 card drawn against you counts as +0",
+   "source": "photo"
+  },
+  {
+   "key": "i03",
+   "name": "Deepmail",
+   "kind": "item",
+   "slot": "body",
+   "cost": 30,
+   "copies": 2,
+   "use": "spent",
+   "text": "Shield 1 this round",
+   "source": "photo"
+  },
+  {
+   "key": "i04",
+   "name": "Waxed Coat",
+   "kind": "item",
+   "slot": "body",
+   "cost": 25,
+   "copies": 2,
+   "use": "spent",
+   "text": "When attacked: they draw two, worse counts, and you have Shield 1",
+   "source": "photo"
+  },
+  {
+   "key": "i05",
+   "name": "Wading Boots",
+   "kind": "item",
+   "slot": "legs",
+   "cost": 15,
+   "copies": 2,
+   "use": "spent",
+   "text": "+1 on one move",
+   "source": "photo"
+  },
+  {
+   "key": "i06",
+   "name": "Frog Boots",
+   "kind": "item",
+   "slot": "legs",
+   "cost": 15,
+   "copies": 2,
+   "use": "spent",
+   "text": "Your whole move is a jump",
+   "source": "photo"
+  },
+  {
+   "key": "i07",
+   "name": "Small Buckler",
+   "kind": "item",
+   "slot": "hand",
+   "cost": 20,
+   "copies": 2,
+   "use": "spent",
+   "text": "When hurt by an attack: Shield 1 against it",
+   "source": "photo"
+  },
+  {
+   "key": "i08",
+   "name": "Stun Bell",
+   "kind": "item",
+   "slot": "hand",
+   "cost": 30,
+   "copies": 2,
+   "use": "lost",
+   "text": "A ranged attack also stuns one foe",
+   "source": "photo"
+  },
+  {
+   "key": "i09",
+   "name": "Rusty Shiv",
+   "kind": "item",
+   "slot": "hand",
+   "cost": 20,
+   "copies": 2,
+   "use": "spent",
+   "text": "A melee attack also poisons one foe",
+   "source": "photo"
+  },
+  {
+   "key": "i10",
+   "name": "Boat Hook",
+   "kind": "item",
+   "slot": "hand",
+   "cost": 20,
+   "copies": 2,
+   "use": "spent",
+   "text": "A melee attack on one foe reaches 2 hexes",
+   "source": "photo"
+  },
+  {
+   "key": "i11",
+   "name": "Hot Broth",
+   "kind": "item",
+   "slot": "small",
+   "cost": 10,
+   "copies": 2,
+   "use": "lost",
+   "text": "Heal yourself 3",
+   "source": "photo"
+  },
+  {
+   "key": "i12",
+   "name": "Smelling Salts",
+   "kind": "item",
+   "slot": "small",
+   "cost": 10,
+   "copies": 2,
+   "use": "lost",
+   "text": "Take one played card back into your hand",
+   "source": "photo"
+  },
+  {
+   "key": "i13",
+   "name": "Lamp Spirit",
+   "kind": "item",
+   "slot": "small",
+   "cost": 10,
+   "copies": 2,
+   "use": "lost",
+   "text": "+1 on your whole attack",
+   "source": "photo"
+  },
+  {
+   "key": "i14",
+   "name": "Jar of Weather",
+   "kind": "item",
+   "slot": "small",
+   "cost": 10,
+   "copies": 2,
+   "use": "lost",
+   "text": "Call any one element",
+   "source": "photo"
+  },
+  {
+   "key": "i15",
+   "name": "Saint’s Medal",
+   "kind": "item",
+   "slot": "head",
+   "cost": 20,
+   "copies": 1,
+   "use": "spent",
+   "text": "Heal yourself 1",
+   "source": "photo"
+  },
+  {
+   "key": "i16",
+   "name": "Weather Cloak",
+   "kind": "item",
+   "slot": "body",
+   "cost": 40,
+   "copies": 1,
+   "use": "spent",
+   "text": "Use up any element: +1 on your whole attack",
+   "source": "photo"
+  },
+  {
+   "key": "i17",
+   "name": "Old Slippers",
+   "kind": "item",
+   "slot": "legs",
+   "cost": 30,
+   "copies": 1,
+   "use": "always",
+   "text": "Your plain Move 2 is a Move 3",
+   "source": "photo"
+  },
+  {
+   "key": "i18",
+   "name": "Cellar Axe",
+   "kind": "item",
+   "slot": "hand",
+   "cost": 25,
+   "copies": 1,
+   "use": "lost",
+   "text": "A melee attack on one foe hits two hexes side by side",
+   "source": "photo"
+  },
+  {
+   "key": "i19",
+   "name": "Tallow Doll",
+   "kind": "item",
+   "slot": "hand",
+   "cost": 40,
+   "copies": 1,
+   "use": "spent",
+   "text": "A ranged attack also curses one foe",
+   "source": "photo"
+  },
+  {
+   "key": "i20",
+   "name": "Pepper Pot",
+   "kind": "item",
+   "slot": "small",
+   "cost": 20,
+   "copies": 2,
+   "use": "lost",
+   "text": "An attack also stuns one foe",
+   "source": "photo"
+  },
+  {
+   "key": "i21",
+   "name": "Lantern Hood",
+   "kind": "item",
+   "slot": "head",
+   "cost": 20,
+   "copies": 1,
+   "use": "spent",
+   "text": "+1 range on your whole ranged attack",
+   "source": "photo"
+  },
+  {
+   "key": "i22",
+   "name": "Thornleather",
+   "kind": "item",
+   "slot": "body",
+   "cost": 45,
+   "copies": 1,
+   "use": "spent",
+   "text": "When hurt by an attack: Shield 2 against it, and it hurts them for 2",
+   "source": "photo"
+  },
+  {
+   "key": "i23",
+   "name": "Spring Greaves",
+   "kind": "item",
+   "slot": "legs",
+   "cost": 30,
+   "copies": 1,
+   "use": "spent",
+   "text": "+2 on one move",
+   "source": "photo"
+  },
+  {
+   "key": "i24",
+   "name": "Bottle of Trouble",
+   "kind": "item",
+   "slot": "hand",
+   "cost": 40,
+   "copies": 1,
+   "use": "lost",
+   "text": "A ranged attack on one foe hits three hexes",
+   "source": "photo"
+  },
+  {
+   "key": "i25",
+   "name": "Rope and Hook",
+   "kind": "item",
+   "slot": "hand",
+   "cost": 30,
+   "copies": 1,
+   "use": "spent",
+   "text": "A ranged attack also pulls one foe 2",
+   "source": "photo"
+  },
+  {
+   "key": "i26",
+   "name": "Acorn on a String",
+   "kind": "item",
+   "slot": "small",
+   "cost": 30,
+   "copies": 2,
+   "use": "lost",
+   "text": "Bless yourself or a friend within 5",
+   "source": "photo"
+  },
+  {
+   "key": "i27",
+   "name": "Wrong-Way Compass",
+   "kind": "item",
+   "slot": "small",
+   "cost": 25,
+   "copies": 1,
+   "use": "lost",
+   "text": "Walk a foe within 3 up to 2 hexes",
+   "source": "photo"
+  },
+  {
+   "key": "i28",
+   "name": "Moth-Eaten Blanket",
+   "kind": "item",
+   "slot": "body",
+   "cost": 10,
+   "copies": 1,
+   "use": "always",
+   "text": "Foes choose their target as if your number were 99",
+   "source": "photo"
+  },
+  {
+   "key": "i29",
+   "name": "Cellar Door",
+   "kind": "item",
+   "slot": "hand",
+   "cost": 40,
+   "copies": 1,
+   "use": "spent",
+   "text": "When hurt by an attack: Shield 2 against it",
+   "source": "photo"
+  },
+  {
+   "key": "i30",
+   "name": "Second Hand",
+   "kind": "item",
+   "slot": "small",
+   "cost": 40,
+   "copies": 1,
+   "use": "lost",
+   "text": "End of your turn: play one more card from your hand, its bottom half",
+   "source": "photo"
+  },
+  {
+   "key": "i31",
+   "name": "Iron Thumb",
+   "kind": "item",
+   "slot": "small",
+   "cost": 40,
+   "copies": 1,
+   "use": "lost",
+   "text": "Get Strong",
+   "source": "photo"
+  },
+  {
+   "key": "i32",
+   "name": "Kind Locket",
+   "kind": "item",
+   "slot": "small",
+   "cost": 40,
+   "copies": 1,
+   "use": "lost",
+   "text": "Heal 3, you or a friend within 5",
+   "source": "photo"
+  },
+  {
+   "key": "i33",
+   "name": "Lucky Horseshoe",
+   "kind": "item",
+   "slot": "small",
+   "cost": 30,
+   "copies": 1,
+   "use": "lost",
+   "text": "When hurt by an attack: Shield 4 against it",
+   "source": "photo"
+  },
+  {
+   "key": "i34",
+   "name": "Barbed Hook",
+   "kind": "item",
+   "slot": "hand",
+   "cost": 40,
+   "copies": 1,
+   "use": "lost",
+   "text": "Your whole attack also wounds",
+   "source": "photo"
+  },
+  {
+   "key": "i35",
+   "name": "Foreman’s Coat",
+   "kind": "item",
+   "slot": "body",
+   "cost": 40,
+   "copies": 1,
+   "use": "spent",
+   "text": "A friend next to you attacks for 2",
+   "source": "photo"
+  },
+  {
+   "key": "i36",
+   "name": "Firecracker Heels",
+   "kind": "item",
+   "slot": "legs",
+   "cost": 30,
+   "copies": 1,
+   "use": "spent",
+   "text": "+1 on one move, and it is a jump",
+   "source": "photo"
+  },
+  {
+   "key": "b01",
+   "name": "Paid in Cards",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Lose a card to ignore 5 or more damage",
+   "source": "photo"
+  },
+  {
+   "key": "b02",
+   "name": "Back to the Wall",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "End each turn next to a wall or obstacle",
+   "source": "photo"
+  },
+  {
+   "key": "b03",
+   "name": "Light Purse",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Pick up fewer coins than every other hero",
+   "source": "photo"
+  },
+  {
+   "key": "b04",
+   "name": "Helping Hand",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Defeat a foe a friend attacked this round",
+   "source": "photo"
+  },
+  {
+   "key": "b05",
+   "name": "Never Give Ground",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Never leave a hex next to a foe",
+   "source": "photo"
+  },
+  {
+   "key": "b06",
+   "name": "Last Word",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Defeat the last foe to fall",
+   "source": "photo"
+  },
+  {
+   "key": "b07",
+   "name": "Thrifty",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Never lose a card to ignore damage",
+   "source": "photo"
+  },
+  {
+   "key": "b08",
+   "name": "Untouched",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Never drop below half your HP",
+   "source": "photo"
+  },
+  {
+   "key": "b09",
+   "name": "Heavy Purse",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Pick up more coins than every other hero",
+   "source": "photo"
+  },
+  {
+   "key": "b10",
+   "name": "Spotless",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "End at full HP",
+   "source": "photo"
+  },
+  {
+   "key": "b11",
+   "name": "Against the Odds",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Defeat a foe with an attack at disadvantage",
+   "source": "photo"
+  },
+  {
+   "key": "b12",
+   "name": "Burning Bright",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Use 2 lost actions before your first rest",
+   "source": "photo"
+  },
+  {
+   "key": "b13",
+   "name": "Rude Awakening",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Be hurt by an attack while you long rest",
+   "source": "photo"
+  },
+  {
+   "key": "b14",
+   "name": "By a Thread",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "End with 3 HP or fewer",
+   "source": "photo"
+  },
+  {
+   "key": "b15",
+   "name": "Quick Fingers",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Defeat a foe and take its coin, same turn",
+   "source": "photo"
+  },
+  {
+   "key": "b16",
+   "name": "First Blood",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Defeat the first foe to fall",
+   "source": "photo"
+  },
+  {
+   "key": "b17",
+   "name": "Merciful",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Defeat 3 foes or fewer",
+   "source": "photo"
+  },
+  {
+   "key": "b18",
+   "name": "In the Thick of It",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Loot a coin while next to 2 foes",
+   "source": "photo"
+  },
+  {
+   "key": "b19",
+   "name": "Everybody Hates Me",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Be attacked by 3 foes in one round",
+   "source": "photo"
+  },
+  {
+   "key": "b20",
+   "name": "Small Game",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Never defeat an elite or a boss",
+   "source": "photo"
+  },
+  {
+   "key": "b21",
+   "name": "Sober",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Never use a potion",
+   "source": "photo"
+  },
+  {
+   "key": "b22",
+   "name": "All at Once",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Use 2 lost actions in one turn",
+   "source": "photo"
+  },
+  {
+   "key": "b23",
+   "name": "Lone Wolf",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Never end your turn next to a friend",
+   "source": "photo"
+  },
+  {
+   "key": "b24",
+   "name": "Reaper",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Defeat 5 or more foes",
+   "source": "photo"
+  },
+  {
+   "key": "b25",
+   "name": "Restless",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Never take a long rest",
+   "source": "photo"
+  },
+  {
+   "key": "b26",
+   "name": "Side by Side",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "End each turn next to a friend",
+   "source": "photo"
+  },
+  {
+   "key": "b27",
+   "name": "Over Their Heads",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Next to one foe, defeat another farther off",
+   "source": "photo"
+  },
+  {
+   "key": "b28",
+   "name": "By the Book",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Never use a basic action",
+   "source": "photo"
+  },
+  {
+   "key": "b29",
+   "name": "Sleepless",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Never take a short rest",
+   "source": "photo"
+  },
+  {
+   "key": "b30",
+   "name": "First Through",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Open a door and end that turn inside",
+   "source": "photo"
+  },
+  {
+   "key": "b31",
+   "name": "Share the Pain",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Give a foe a bad condition while you have one",
+   "source": "photo"
+  },
+  {
+   "key": "b32",
+   "name": "First to Fall",
+   "kind": "secret goal",
+   "copies": 1,
+   "checks": 1,
+   "text": "Drop out before every other hero",
+   "source": "photo"
+  },
+  {
+   "key": "rat:normal",
+   "name": "Mire Rat",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 2,
+     "mv": 3,
+     "atk": 1
+    },
+    {
+     "hp": 3,
+     "mv": 3,
+     "atk": 1
+    },
+    {
+     "hp": 3,
+     "mv": 3,
+     "atk": 2
+    },
+    {
+     "hp": 5,
+     "mv": 3,
+     "atk": 2
+    },
+    {
+     "hp": 6,
+     "mv": 3,
+     "atk": 3
+    },
+    {
+     "hp": 8,
+     "mv": 3,
+     "atk": 3
+    },
+    {
+     "hp": 10,
+     "mv": 4,
+     "atk": 3
+    },
+    {
+     "hp": 13,
+     "mv": 4,
+     "atk": 3
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "rat:elite",
+   "name": "Mire Rat",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 4,
+     "mv": 3,
+     "atk": 2
+    },
+    {
+     "hp": 5,
+     "mv": 3,
+     "atk": 2
+    },
+    {
+     "hp": 5,
+     "mv": 4,
+     "atk": 3
+    },
+    {
+     "hp": 7,
+     "mv": 4,
+     "atk": 3
+    },
+    {
+     "hp": 8,
+     "mv": 4,
+     "atk": 4
+    },
+    {
+     "hp": 11,
+     "mv": 4,
+     "atk": 4
+    },
+    {
+     "hp": 13,
+     "mv": 5,
+     "atk": 4
+    },
+    {
+     "hp": 17,
+     "mv": 5,
+     "atk": 4
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "spider:normal",
+   "name": "Loom Spider",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 2,
+     "mv": 2,
+     "atk": 1,
+     "poi": 1
+    },
+    {
+     "hp": 3,
+     "mv": 2,
+     "atk": 1,
+     "poi": 1
+    },
+    {
+     "hp": 4,
+     "mv": 3,
+     "atk": 1,
+     "poi": 1
+    },
+    {
+     "hp": 4,
+     "mv": 3,
+     "atk": 2,
+     "poi": 1
+    },
+    {
+     "hp": 6,
+     "mv": 3,
+     "atk": 2,
+     "poi": 1
+    },
+    {
+     "hp": 7,
+     "mv": 3,
+     "atk": 3,
+     "poi": 1
+    },
+    {
+     "hp": 8,
+     "mv": 4,
+     "atk": 3,
+     "poi": 1
+    },
+    {
+     "hp": 10,
+     "mv": 4,
+     "atk": 3,
+     "poi": 1
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "spider:elite",
+   "name": "Loom Spider",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 3,
+     "mv": 2,
+     "atk": 2,
+     "poi": 1
+    },
+    {
+     "hp": 5,
+     "mv": 2,
+     "atk": 2,
+     "poi": 1
+    },
+    {
+     "hp": 7,
+     "mv": 3,
+     "atk": 2,
+     "poi": 1
+    },
+    {
+     "hp": 8,
+     "mv": 3,
+     "atk": 3,
+     "poi": 1
+    },
+    {
+     "hp": 11,
+     "mv": 3,
+     "atk": 3,
+     "poi": 1
+    },
+    {
+     "hp": 13,
+     "mv": 4,
+     "atk": 3,
+     "poi": 1
+    },
+    {
+     "hp": 14,
+     "mv": 4,
+     "atk": 4,
+     "poi": 1
+    },
+    {
+     "hp": 18,
+     "mv": 4,
+     "atk": 4,
+     "poi": 1
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "bandit:normal",
+   "name": "Saltknife",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 4,
+     "mv": 1,
+     "atk": 2
+    },
+    {
+     "hp": 5,
+     "mv": 1,
+     "atk": 2
+    },
+    {
+     "hp": 9,
+     "mv": 2,
+     "atk": 2
+    },
+    {
+     "hp": 11,
+     "mv": 3,
+     "atk": 2
+    },
+    {
+     "hp": 12,
+     "mv": 3,
+     "atk": 3
+    },
+    {
+     "hp": 15,
+     "mv": 3,
+     "atk": 3
+    },
+    {
+     "hp": 17,
+     "mv": 4,
+     "atk": 3
+    },
+    {
+     "hp": 19,
+     "mv": 4,
+     "atk": 4
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "bandit:elite",
+   "name": "Saltknife",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 8,
+     "mv": 1,
+     "atk": 2
+    },
+    {
+     "hp": 10,
+     "mv": 1,
+     "atk": 2
+    },
+    {
+     "hp": 14,
+     "mv": 3,
+     "atk": 3
+    },
+    {
+     "hp": 16,
+     "mv": 3,
+     "atk": 4
+    },
+    {
+     "hp": 19,
+     "mv": 4,
+     "atk": 4
+    },
+    {
+     "hp": 23,
+     "mv": 4,
+     "atk": 4
+    },
+    {
+     "hp": 27,
+     "mv": 4,
+     "atk": 5
+    },
+    {
+     "hp": 31,
+     "mv": 4,
+     "atk": 6
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "acolyte:normal",
+   "name": "Ash Acolyte",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 4,
+     "mv": 2,
+     "atk": 2
+    },
+    {
+     "hp": 6,
+     "mv": 2,
+     "atk": 2
+    },
+    {
+     "hp": 7,
+     "mv": 3,
+     "atk": 3
+    },
+    {
+     "hp": 8,
+     "mv": 3,
+     "atk": 3,
+     "wnd": 1
+    },
+    {
+     "hp": 10,
+     "mv": 3,
+     "atk": 3,
+     "wnd": 1
+    },
+    {
+     "hp": 12,
+     "mv": 4,
+     "atk": 3,
+     "wnd": 1
+    },
+    {
+     "hp": 14,
+     "mv": 4,
+     "atk": 4,
+     "wnd": 1
+    },
+    {
+     "hp": 16,
+     "mv": 4,
+     "atk": 5,
+     "wnd": 1
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "acolyte:elite",
+   "name": "Ash Acolyte",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 7,
+     "mv": 2,
+     "atk": 3
+    },
+    {
+     "hp": 8,
+     "mv": 2,
+     "atk": 3,
+     "wnd": 1
+    },
+    {
+     "hp": 11,
+     "mv": 3,
+     "atk": 3,
+     "wnd": 1
+    },
+    {
+     "hp": 13,
+     "mv": 3,
+     "atk": 4,
+     "wnd": 1
+    },
+    {
+     "hp": 17,
+     "mv": 3,
+     "atk": 4,
+     "wnd": 1
+    },
+    {
+     "hp": 18,
+     "mv": 4,
+     "atk": 5,
+     "wnd": 1
+    },
+    {
+     "hp": 22,
+     "mv": 4,
+     "atk": 6,
+     "wnd": 1
+    },
+    {
+     "hp": 26,
+     "mv": 4,
+     "atk": 7,
+     "wnd": 1
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "hush:normal",
+   "name": "Hush",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 3,
+     "mv": 1,
+     "atk": 1
+    },
+    {
+     "hp": 4,
+     "mv": 1,
+     "atk": 1,
+     "poi": 1
+    },
+    {
+     "hp": 5,
+     "mv": 1,
+     "atk": 1,
+     "poi": 1
+    },
+    {
+     "hp": 5,
+     "mv": 1,
+     "atk": 2,
+     "poi": 1
+    },
+    {
+     "hp": 7,
+     "mv": 1,
+     "atk": 2,
+     "poi": 1
+    },
+    {
+     "hp": 9,
+     "mv": 1,
+     "atk": 2,
+     "poi": 1
+    },
+    {
+     "hp": 10,
+     "mv": 1,
+     "atk": 3,
+     "poi": 1
+    },
+    {
+     "hp": 13,
+     "mv": 1,
+     "atk": 3,
+     "poi": 1
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "hush:elite",
+   "name": "Hush",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 4,
+     "mv": 1,
+     "atk": 2,
+     "poi": 1
+    },
+    {
+     "hp": 6,
+     "mv": 1,
+     "atk": 2,
+     "poi": 1
+    },
+    {
+     "hp": 8,
+     "mv": 1,
+     "atk": 2,
+     "poi": 1
+    },
+    {
+     "hp": 8,
+     "mv": 1,
+     "atk": 3,
+     "hard": 1,
+     "poi": 1
+    },
+    {
+     "hp": 11,
+     "mv": 1,
+     "atk": 3,
+     "hard": 1,
+     "poi": 1
+    },
+    {
+     "hp": 14,
+     "mv": 1,
+     "atk": 3,
+     "hard": 1,
+     "poi": 1
+    },
+    {
+     "hp": 15,
+     "mv": 1,
+     "atk": 4,
+     "hard": 1,
+     "poi": 1
+    },
+    {
+     "hp": 19,
+     "mv": 1,
+     "atk": 4,
+     "hard": 1,
+     "poi": 1
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "bat:normal",
+   "name": "Bell Bat",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 3,
+     "mv": 2,
+     "atk": 1
+    },
+    {
+     "hp": 4,
+     "mv": 2,
+     "atk": 1,
+     "mud": 1
+    },
+    {
+     "hp": 5,
+     "mv": 3,
+     "atk": 1,
+     "mud": 1
+    },
+    {
+     "hp": 5,
+     "mv": 3,
+     "atk": 2,
+     "mud": 1
+    },
+    {
+     "hp": 7,
+     "mv": 3,
+     "atk": 2,
+     "mud": 1
+    },
+    {
+     "hp": 8,
+     "mv": 4,
+     "atk": 2,
+     "mud": 1
+    },
+    {
+     "hp": 9,
+     "mv": 4,
+     "atk": 3,
+     "mud": 1
+    },
+    {
+     "hp": 12,
+     "mv": 4,
+     "atk": 3,
+     "mud": 1
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "bat:elite",
+   "name": "Bell Bat",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 4,
+     "mv": 2,
+     "atk": 2,
+     "mud": 1
+    },
+    {
+     "hp": 6,
+     "mv": 2,
+     "atk": 2,
+     "mud": 1
+    },
+    {
+     "hp": 7,
+     "mv": 3,
+     "atk": 2,
+     "mud": 1
+    },
+    {
+     "hp": 10,
+     "mv": 3,
+     "atk": 2,
+     "mud": 1
+    },
+    {
+     "hp": 11,
+     "mv": 3,
+     "atk": 3,
+     "mud": 1
+    },
+    {
+     "hp": 13,
+     "mv": 4,
+     "atk": 3,
+     "mud": 1
+    },
+    {
+     "hp": 17,
+     "mv": 4,
+     "atk": 3,
+     "mud": 1
+    },
+    {
+     "hp": 21,
+     "mv": 4,
+     "atk": 4,
+     "mud": 1
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "ooze:normal",
+   "name": "Ink Ooze",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 4,
+     "mv": 1,
+     "atk": 2
+    },
+    {
+     "hp": 5,
+     "mv": 1,
+     "atk": 2,
+     "shd": 1
+    },
+    {
+     "hp": 7,
+     "mv": 1,
+     "atk": 2,
+     "shd": 1
+    },
+    {
+     "hp": 8,
+     "mv": 1,
+     "atk": 3,
+     "shd": 1
+    },
+    {
+     "hp": 9,
+     "mv": 2,
+     "atk": 3,
+     "shd": 1
+    },
+    {
+     "hp": 10,
+     "mv": 2,
+     "atk": 3,
+     "poi": 1,
+     "shd": 1
+    },
+    {
+     "hp": 12,
+     "mv": 2,
+     "atk": 4,
+     "poi": 1,
+     "shd": 1
+    },
+    {
+     "hp": 16,
+     "mv": 2,
+     "atk": 4,
+     "poi": 1,
+     "shd": 1
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "ooze:elite",
+   "name": "Ink Ooze",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 8,
+     "mv": 1,
+     "atk": 2
+    },
+    {
+     "hp": 9,
+     "mv": 1,
+     "atk": 2,
+     "shd": 1
+    },
+    {
+     "hp": 11,
+     "mv": 1,
+     "atk": 3,
+     "shd": 1
+    },
+    {
+     "hp": 11,
+     "mv": 2,
+     "atk": 3,
+     "poi": 1,
+     "shd": 1
+    },
+    {
+     "hp": 13,
+     "mv": 2,
+     "atk": 4,
+     "poi": 1,
+     "shd": 1
+    },
+    {
+     "hp": 15,
+     "mv": 3,
+     "atk": 4,
+     "poi": 1,
+     "shd": 1
+    },
+    {
+     "hp": 16,
+     "mv": 3,
+     "atk": 4,
+     "poi": 1,
+     "shd": 2
+    },
+    {
+     "hp": 18,
+     "mv": 3,
+     "atk": 5,
+     "poi": 1,
+     "shd": 2
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "ghoul:normal",
+   "name": "Chain Ghoul",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 7,
+     "mv": 2,
+     "atk": 2,
+     "boom": 1
+    },
+    {
+     "hp": 9,
+     "mv": 2,
+     "atk": 2,
+     "boom": 2
+    },
+    {
+     "hp": 10,
+     "mv": 2,
+     "atk": 3,
+     "boom": 2
+    },
+    {
+     "hp": 12,
+     "mv": 3,
+     "atk": 3,
+     "boom": 3
+    },
+    {
+     "hp": 12,
+     "mv": 3,
+     "atk": 3,
+     "boom": 3,
+     "shd": 1
+    },
+    {
+     "hp": 13,
+     "mv": 3,
+     "atk": 4,
+     "boom": 3,
+     "shd": 1
+    },
+    {
+     "hp": 17,
+     "mv": 3,
+     "atk": 4,
+     "boom": 3,
+     "shd": 1
+    },
+    {
+     "hp": 20,
+     "mv": 3,
+     "atk": 5,
+     "boom": 4,
+     "shd": 1
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "ghoul:elite",
+   "name": "Chain Ghoul",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 12,
+     "mv": 2,
+     "atk": 3,
+     "boom": 1
+    },
+    {
+     "hp": 12,
+     "mv": 2,
+     "atk": 3,
+     "boom": 3,
+     "shd": 1
+    },
+    {
+     "hp": 15,
+     "mv": 2,
+     "atk": 4,
+     "boom": 3,
+     "shd": 1
+    },
+    {
+     "hp": 18,
+     "mv": 3,
+     "atk": 4,
+     "boom": 4,
+     "shd": 1
+    },
+    {
+     "hp": 18,
+     "mv": 3,
+     "atk": 4,
+     "boom": 4,
+     "shd": 2
+    },
+    {
+     "hp": 20,
+     "mv": 3,
+     "atk": 5,
+     "boom": 5,
+     "shd": 2
+    },
+    {
+     "hp": 23,
+     "mv": 3,
+     "atk": 6,
+     "boom": 5,
+     "shd": 2
+    },
+    {
+     "hp": 23,
+     "mv": 3,
+     "atk": 6,
+     "boom": 5,
+     "shd": 3
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "mother:normal",
+   "name": "Rat Mother",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 4,
+     "mv": 1,
+     "atk": 1,
+     "boom": 1
+    },
+    {
+     "hp": 4,
+     "mv": 1,
+     "atk": 2,
+     "boom": 1
+    },
+    {
+     "hp": 5,
+     "mv": 2,
+     "atk": 2,
+     "boom": 1
+    },
+    {
+     "hp": 6,
+     "mv": 2,
+     "atk": 3,
+     "boom": 2
+    },
+    {
+     "hp": 8,
+     "mv": 2,
+     "atk": 3,
+     "boom": 2
+    },
+    {
+     "hp": 10,
+     "mv": 3,
+     "atk": 3,
+     "boom": 2
+    },
+    {
+     "hp": 12,
+     "mv": 3,
+     "atk": 3,
+     "boom": 3
+    },
+    {
+     "hp": 12,
+     "mv": 3,
+     "atk": 4,
+     "boom": 3
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "mother:elite",
+   "name": "Rat Mother",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 6,
+     "mv": 1,
+     "atk": 2,
+     "boom": 1
+    },
+    {
+     "hp": 7,
+     "mv": 1,
+     "atk": 2,
+     "adv": 1,
+     "boom": 2
+    },
+    {
+     "hp": 8,
+     "mv": 1,
+     "atk": 3,
+     "adv": 1,
+     "boom": 2
+    },
+    {
+     "hp": 10,
+     "mv": 2,
+     "atk": 3,
+     "adv": 1,
+     "boom": 2
+    },
+    {
+     "hp": 12,
+     "mv": 2,
+     "atk": 3,
+     "adv": 1,
+     "boom": 3
+    },
+    {
+     "hp": 13,
+     "mv": 2,
+     "atk": 4,
+     "adv": 1,
+     "boom": 3
+    },
+    {
+     "hp": 14,
+     "mv": 3,
+     "atk": 4,
+     "adv": 1,
+     "boom": 3
+    },
+    {
+     "hp": 16,
+     "mv": 3,
+     "atk": 5,
+     "adv": 1,
+     "boom": 4
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "thrall:normal",
+   "name": "Tide Thrall",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 7,
+     "mv": 3,
+     "atk": 2,
+     "mud": 1
+    },
+    {
+     "hp": 8,
+     "mv": 3,
+     "atk": 3,
+     "mud": 1
+    },
+    {
+     "hp": 11,
+     "mv": 3,
+     "atk": 3,
+     "mud": 1
+    },
+    {
+     "hp": 12,
+     "mv": 3,
+     "atk": 4,
+     "mud": 1
+    },
+    {
+     "hp": 15,
+     "mv": 4,
+     "atk": 4,
+     "mud": 1
+    },
+    {
+     "hp": 16,
+     "mv": 4,
+     "atk": 5,
+     "mud": 1
+    },
+    {
+     "hp": 20,
+     "mv": 4,
+     "atk": 5,
+     "mud": 1
+    },
+    {
+     "hp": 22,
+     "mv": 4,
+     "atk": 6,
+     "mud": 1
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "thrall:elite",
+   "name": "Tide Thrall",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 10,
+     "mv": 4,
+     "atk": 3,
+     "mud": 1
+    },
+    {
+     "hp": 12,
+     "mv": 4,
+     "atk": 4,
+     "mud": 1
+    },
+    {
+     "hp": 14,
+     "mv": 4,
+     "atk": 5,
+     "mud": 1
+    },
+    {
+     "hp": 18,
+     "mv": 5,
+     "atk": 5,
+     "mud": 1
+    },
+    {
+     "hp": 21,
+     "mv": 5,
+     "atk": 6,
+     "mud": 1
+    },
+    {
+     "hp": 26,
+     "mv": 5,
+     "atk": 6,
+     "mud": 1
+    },
+    {
+     "hp": 30,
+     "mv": 5,
+     "atk": 7,
+     "mud": 1
+    },
+    {
+     "hp": 35,
+     "mv": 5,
+     "atk": 8,
+     "mud": 1
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "wight:normal",
+   "name": "Tallow Wight",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 5,
+     "mv": 1,
+     "atk": 3
+    },
+    {
+     "hp": 7,
+     "mv": 1,
+     "atk": 3
+    },
+    {
+     "hp": 9,
+     "mv": 1,
+     "atk": 3
+    },
+    {
+     "hp": 10,
+     "mv": 1,
+     "atk": 4
+    },
+    {
+     "hp": 11,
+     "mv": 2,
+     "atk": 4
+    },
+    {
+     "hp": 13,
+     "mv": 2,
+     "atk": 4
+    },
+    {
+     "hp": 14,
+     "mv": 2,
+     "atk": 4,
+     "poi": 1
+    },
+    {
+     "hp": 16,
+     "mv": 2,
+     "atk": 5,
+     "poi": 1
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "wight:elite",
+   "name": "Tallow Wight",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 10,
+     "mv": 1,
+     "atk": 3
+    },
+    {
+     "hp": 11,
+     "mv": 1,
+     "atk": 4
+    },
+    {
+     "hp": 14,
+     "mv": 1,
+     "atk": 4
+    },
+    {
+     "hp": 14,
+     "mv": 2,
+     "atk": 5
+    },
+    {
+     "hp": 16,
+     "mv": 2,
+     "atk": 5,
+     "poi": 1
+    },
+    {
+     "hp": 18,
+     "mv": 2,
+     "atk": 6,
+     "poi": 1
+    },
+    {
+     "hp": 23,
+     "mv": 2,
+     "atk": 6,
+     "poi": 1
+    },
+    {
+     "hp": 29,
+     "mv": 2,
+     "atk": 6,
+     "poi": 1
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "monk:normal",
+   "name": "Drowned Monk",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 3,
+     "mv": 2,
+     "atk": 2,
+     "shd": 1
+    },
+    {
+     "hp": 4,
+     "mv": 2,
+     "atk": 2,
+     "shd": 1
+    },
+    {
+     "hp": 5,
+     "mv": 3,
+     "atk": 2,
+     "shd": 1
+    },
+    {
+     "hp": 6,
+     "mv": 3,
+     "atk": 3,
+     "shd": 1
+    },
+    {
+     "hp": 6,
+     "mv": 3,
+     "atk": 3,
+     "shd": 2
+    },
+    {
+     "hp": 8,
+     "mv": 3,
+     "atk": 3,
+     "shd": 2
+    },
+    {
+     "hp": 9,
+     "mv": 3,
+     "atk": 4,
+     "shd": 2
+    },
+    {
+     "hp": 12,
+     "mv": 3,
+     "atk": 4,
+     "shd": 2
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "monk:elite",
+   "name": "Drowned Monk",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 5,
+     "mv": 3,
+     "atk": 3,
+     "shd": 1
+    },
+    {
+     "hp": 5,
+     "mv": 3,
+     "atk": 3,
+     "shd": 2
+    },
+    {
+     "hp": 7,
+     "mv": 4,
+     "atk": 3,
+     "shd": 2
+    },
+    {
+     "hp": 8,
+     "mv": 4,
+     "atk": 4,
+     "shd": 2
+    },
+    {
+     "hp": 8,
+     "mv": 4,
+     "atk": 4,
+     "shd": 3
+    },
+    {
+     "hp": 11,
+     "mv": 4,
+     "atk": 4,
+     "shd": 3
+    },
+    {
+     "hp": 13,
+     "mv": 4,
+     "atk": 5,
+     "shd": 3
+    },
+    {
+     "hp": 17,
+     "mv": 4,
+     "atk": 5,
+     "shd": 3
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "ogre:normal",
+   "name": "Quarry Ogre",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 10,
+     "mv": 1,
+     "atk": 3
+    },
+    {
+     "hp": 10,
+     "mv": 1,
+     "atk": 3,
+     "shd": 1
+    },
+    {
+     "hp": 11,
+     "mv": 1,
+     "atk": 4,
+     "shd": 1
+    },
+    {
+     "hp": 11,
+     "mv": 1,
+     "atk": 4,
+     "shd": 2
+    },
+    {
+     "hp": 12,
+     "mv": 2,
+     "atk": 4,
+     "shd": 2
+    },
+    {
+     "hp": 13,
+     "mv": 2,
+     "atk": 5,
+     "shd": 2
+    },
+    {
+     "hp": 16,
+     "mv": 2,
+     "atk": 5,
+     "shd": 2
+    },
+    {
+     "hp": 16,
+     "mv": 2,
+     "atk": 5,
+     "shd": 3
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "ogre:elite",
+   "name": "Quarry Ogre",
+   "kind": "foe values, levels 0 to 7",
+   "levels": [
+    {
+     "hp": 10,
+     "mv": 2,
+     "atk": 4,
+     "shd": 1
+    },
+    {
+     "hp": 11,
+     "mv": 2,
+     "atk": 4,
+     "shd": 2
+    },
+    {
+     "hp": 13,
+     "mv": 2,
+     "atk": 5,
+     "shd": 2
+    },
+    {
+     "hp": 14,
+     "mv": 2,
+     "atk": 5,
+     "shd": 3
+    },
+    {
+     "hp": 16,
+     "mv": 2,
+     "atk": 6,
+     "shd": 3
+    },
+    {
+     "hp": 18,
+     "mv": 3,
+     "atk": 6,
+     "shd": 3
+    },
+    {
+     "hp": 20,
+     "mv": 3,
+     "atk": 7,
+     "shd": 3
+    },
+    {
+     "hp": 21,
+     "mv": 3,
+     "atk": 7,
+     "shd": 4
+    }
+   ],
+   "copies": 1,
+   "source": "photo",
+   "text": "hp hit points, mv move, atk attack, shd shield, boom damage to all adjacent figures when it falls; poi/wnd/mud on every attack; adv attacks with advantage; hard attackers have disadvantage"
+  },
+  {
+   "key": "deck:rat:1",
+   "kind": "foe ability card",
+   "deck": "rat",
+   "initiative": 29,
+   "abilities": "m-1, a-1 r3",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:rat:2",
+   "kind": "foe ability card",
+   "deck": "rat",
+   "initiative": 40,
+   "abilities": "m+1, a-1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:rat:3",
+   "kind": "foe ability card",
+   "deck": "rat",
+   "initiative": 53,
+   "abilities": "m+0, a+0",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:rat:4",
+   "kind": "foe ability card",
+   "deck": "rat",
+   "initiative": 53,
+   "abilities": "m-2, a+0 r3 poi",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:rat:5",
+   "kind": "foe ability card",
+   "deck": "rat",
+   "initiative": 69,
+   "abilities": "m-1, a+1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:rat:6",
+   "kind": "foe ability card",
+   "deck": "rat",
+   "initiative": 92,
+   "abilities": "a+2 poi",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:rat:7",
+   "kind": "foe ability card",
+   "deck": "rat",
+   "initiative": 78,
+   "abilities": "a-1 r4 t2",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:rat:8",
+   "kind": "foe ability card",
+   "deck": "rat",
+   "initiative": 40,
+   "abilities": "j+1, L1",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:spider:1",
+   "kind": "foe ability card",
+   "deck": "spider",
+   "initiative": 33,
+   "abilities": "j+1, a+0 t2",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:spider:2",
+   "kind": "foe ability card",
+   "deck": "spider",
+   "initiative": 18,
+   "abilities": "j+1, a-1, rnd:dis:1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:spider:3",
+   "kind": "foe ability card",
+   "deck": "spider",
+   "initiative": 58,
+   "abilities": "m-1, a+1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:spider:4",
+   "kind": "foe ability card",
+   "deck": "spider",
+   "initiative": 43,
+   "abilities": "j+1, a-1 all",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:spider:5",
+   "kind": "foe ability card",
+   "deck": "spider",
+   "initiative": 32,
+   "abilities": "m+0, a+0 W:pal:+2",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:spider:6",
+   "kind": "foe ability card",
+   "deck": "spider",
+   "initiative": 32,
+   "abilities": "m+0, a+0 W:pal:+2",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:spider:7",
+   "kind": "foe ability card",
+   "deck": "spider",
+   "initiative": 11,
+   "abilities": "s1, a+0",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:spider:8",
+   "kind": "foe ability card",
+   "deck": "spider",
+   "initiative": 23,
+   "abilities": "m-1, a-1 imm, a-1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:bandit:1",
+   "kind": "foe ability card",
+   "deck": "bandit",
+   "initiative": 85,
+   "abilities": "d0 push1 all, a+1 r2",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:bandit:2",
+   "kind": "foe ability card",
+   "deck": "bandit",
+   "initiative": 36,
+   "abilities": "m+0, a-1 r4",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:bandit:3",
+   "kind": "foe ability card",
+   "deck": "bandit",
+   "initiative": 59,
+   "abilities": "a+0 r3 t2",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:bandit:4",
+   "kind": "foe ability card",
+   "deck": "bandit",
+   "initiative": 50,
+   "abilities": "m+0, a+0",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:bandit:5",
+   "kind": "foe ability card",
+   "deck": "bandit",
+   "initiative": 30,
+   "abilities": "m+1, h3",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:bandit:6",
+   "kind": "foe ability card",
+   "deck": "bandit",
+   "initiative": 70,
+   "abilities": "m+0, a-1 dis",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:bandit:7",
+   "kind": "foe ability card",
+   "deck": "bandit",
+   "initiative": 77,
+   "abilities": "m-1, a+0 r3 wnd",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:bandit:8",
+   "kind": "foe ability card",
+   "deck": "bandit",
+   "initiative": 20,
+   "abilities": "a+0 r4, trap3",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:acolyte:1",
+   "kind": "foe ability card",
+   "deck": "acolyte",
+   "initiative": 50,
+   "abilities": "m+0, a+0",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:acolyte:2",
+   "kind": "foe ability card",
+   "deck": "acolyte",
+   "initiative": 35,
+   "abilities": "m+1, a-1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:acolyte:3",
+   "kind": "foe ability card",
+   "deck": "acolyte",
+   "initiative": 65,
+   "abilities": "m-1, a+1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:acolyte:4",
+   "kind": "foe ability card",
+   "deck": "acolyte",
+   "initiative": 27,
+   "abilities": "m+0, a-1 r2 leech, I:dark",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:acolyte:5",
+   "kind": "foe ability card",
+   "deck": "acolyte",
+   "initiative": 46,
+   "abilities": "a-1 r2 t2 mud C:fire:+2r",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:acolyte:6",
+   "kind": "foe ability card",
+   "deck": "acolyte",
+   "initiative": 77,
+   "abilities": "m-1, a-1 aoe:pair poi C:air:+1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:acolyte:7",
+   "kind": "foe ability card",
+   "deck": "acolyte",
+   "initiative": 19,
+   "abilities": "j+1, a-1 crs, I:air",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:acolyte:8",
+   "kind": "foe ability card",
+   "deck": "acolyte",
+   "initiative": 82,
+   "abilities": "a+1 r3, I:fire",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:hush:1",
+   "kind": "foe ability card",
+   "deck": "hush and bat",
+   "initiative": 5,
+   "abilities": "s5, h1, I:any",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:hush:2",
+   "kind": "foe ability card",
+   "deck": "hush and bat",
+   "initiative": 37,
+   "abilities": "m+0, a+0 r3",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:hush:3",
+   "kind": "foe ability card",
+   "deck": "hush and bat",
+   "initiative": 37,
+   "abilities": "m+0, a+0 r3",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:hush:4",
+   "kind": "foe ability card",
+   "deck": "hush and bat",
+   "initiative": 42,
+   "abilities": "m+1, h2 r3",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:hush:5",
+   "kind": "foe ability card",
+   "deck": "hush and bat",
+   "initiative": 42,
+   "abilities": "m+0, a-1 r3 t2 poi",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:hush:6",
+   "kind": "foe ability card",
+   "deck": "hush and bat",
+   "initiative": 76,
+   "abilities": "m-1, a+1 r3",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:hush:7",
+   "kind": "foe ability card",
+   "deck": "hush and bat",
+   "initiative": 42,
+   "abilities": "m+0, a-1 r3 t2 crs",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:hush:8",
+   "kind": "foe ability card",
+   "deck": "hush and bat",
+   "initiative": 24,
+   "abilities": "d0 str all friend me r2, d0 mud all r2",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ooze:1",
+   "kind": "foe ability card",
+   "deck": "ooze",
+   "initiative": 36,
+   "abilities": "m+1, a-1 r3",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ooze:2",
+   "kind": "foe ability card",
+   "deck": "ooze",
+   "initiative": 57,
+   "abilities": "m+0, a+0 r2",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ooze:3",
+   "kind": "foe ability card",
+   "deck": "ooze",
+   "initiative": 57,
+   "abilities": "a+0 r2 t2 poi C:earth:+1t",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ooze:4",
+   "kind": "foe ability card",
+   "deck": "ooze",
+   "initiative": 66,
+   "abilities": "m-1, a+1 r3",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ooze:5",
+   "kind": "foe ability card",
+   "deck": "ooze",
+   "initiative": 66,
+   "abilities": "m+0, L1, h2 C:dark:+1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ooze:6",
+   "kind": "foe ability card",
+   "deck": "ooze",
+   "initiative": 85,
+   "abilities": "d0 push1 poi all, a+1 r2",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ooze:7",
+   "kind": "foe ability card",
+   "deck": "ooze",
+   "initiative": 85,
+   "abilities": "eye, h1, I:dark",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ooze:8",
+   "kind": "foe ability card",
+   "deck": "ooze",
+   "initiative": 85,
+   "abilities": "eye, h1, I:earth",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ghoul:1",
+   "kind": "foe ability card",
+   "deck": "ghoul and mother",
+   "initiative": 39,
+   "abilities": "m+0, a+0",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ghoul:2",
+   "kind": "foe ability card",
+   "deck": "ghoul and mother",
+   "initiative": 60,
+   "abilities": "m-1, a+1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ghoul:3",
+   "kind": "foe ability card",
+   "deck": "ghoul and mother",
+   "initiative": 52,
+   "abilities": "m+0, a+1, d1 self ifatk",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ghoul:4",
+   "kind": "foe ability card",
+   "deck": "ghoul and mother",
+   "initiative": 21,
+   "abilities": "m+1, a-1 W:pal:+1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ghoul:5",
+   "kind": "foe ability card",
+   "deck": "ghoul and mother",
+   "initiative": 21,
+   "abilities": "m+1, a-1 W:pal:+1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ghoul:6",
+   "kind": "foe ability card",
+   "deck": "ghoul and mother",
+   "initiative": 34,
+   "abilities": "m+0, a+0 mud",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ghoul:7",
+   "kind": "foe ability card",
+   "deck": "ghoul and mother",
+   "initiative": 9,
+   "abilities": "m+1, rnd:thorn:2",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ghoul:8",
+   "kind": "foe ability card",
+   "deck": "ghoul and mother",
+   "initiative": 74,
+   "abilities": "m+0, d1 self, a+1 all",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:thrall:1",
+   "kind": "foe ability card",
+   "deck": "thrall",
+   "initiative": 13,
+   "abilities": "m-1, a+0 aoe:pair, rnd:thorn:2 N:ice",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:thrall:2",
+   "kind": "foe ability card",
+   "deck": "thrall",
+   "initiative": 1,
+   "abilities": "m+1, a-1 r3 C:fire:wnd",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:thrall:3",
+   "kind": "foe ability card",
+   "deck": "thrall",
+   "initiative": 67,
+   "abilities": "m-2, a+1 push2 C:earth:aoe=pair",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:thrall:4",
+   "kind": "foe ability card",
+   "deck": "thrall",
+   "initiative": 20,
+   "abilities": "m+0, a-1 r2 aoe:tri, s2 N:air",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:thrall:5",
+   "kind": "foe ability card",
+   "deck": "thrall",
+   "initiative": 41,
+   "abilities": "m+0, a+0 adv, h4 N:light",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:thrall:6",
+   "kind": "foe ability card",
+   "deck": "thrall",
+   "initiative": 52,
+   "abilities": "m-1, a+1 C:dark:ring1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:thrall:7",
+   "kind": "foe ability card",
+   "deck": "thrall",
+   "initiative": 76,
+   "abilities": "m+0, a+0, I:fire, I:ice, I:air, I:earth, I:light, I:dark",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:thrall:8",
+   "kind": "foe ability card",
+   "deck": "thrall",
+   "initiative": 98,
+   "abilities": "m-1, a-1 C:any:dis",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:wight:1",
+   "kind": "foe ability card",
+   "deck": "wight",
+   "initiative": 21,
+   "abilities": "m+1, d0 mud imm C:earth:+2",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:wight:2",
+   "kind": "foe ability card",
+   "deck": "wight",
+   "initiative": 47,
+   "abilities": "m+1, a-1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:wight:3",
+   "kind": "foe ability card",
+   "deck": "wight",
+   "initiative": 68,
+   "abilities": "m+0, a+0",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:wight:4",
+   "kind": "foe ability card",
+   "deck": "wight",
+   "initiative": 68,
+   "abilities": "m+0, a+0",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:wight:5",
+   "kind": "foe ability card",
+   "deck": "wight",
+   "initiative": 81,
+   "abilities": "m-1, a+1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:wight:6",
+   "kind": "foe ability card",
+   "deck": "wight",
+   "initiative": 91,
+   "abilities": "m+2, d1 self ifmv",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:wight:7",
+   "kind": "foe ability card",
+   "deck": "wight",
+   "initiative": 71,
+   "abilities": "m+0, a+1, d0 poi all, I:earth",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:wight:8",
+   "kind": "foe ability card",
+   "deck": "wight",
+   "initiative": 32,
+   "abilities": "a+2 push1, d1 self ifatk",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:monk:1",
+   "kind": "foe ability card",
+   "deck": "monk",
+   "initiative": 22,
+   "abilities": "m-1, a-1 r4 mud",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:monk:2",
+   "kind": "foe ability card",
+   "deck": "monk",
+   "initiative": 33,
+   "abilities": "m+0, a-1 r2 all",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:monk:3",
+   "kind": "foe ability card",
+   "deck": "monk",
+   "initiative": 48,
+   "abilities": "m+0, a+0 r3",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:monk:4",
+   "kind": "foe ability card",
+   "deck": "monk",
+   "initiative": 48,
+   "abilities": "m+0, a+0 r3",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:monk:5",
+   "kind": "foe ability card",
+   "deck": "monk",
+   "initiative": 61,
+   "abilities": "a+0 r3 t2",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:monk:6",
+   "kind": "foe ability card",
+   "deck": "monk",
+   "initiative": 75,
+   "abilities": "m-1, a+1 r3, h1, I:ice",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:monk:7",
+   "kind": "foe ability card",
+   "deck": "monk",
+   "initiative": 55,
+   "abilities": "m+0, d0 crs all r3, I:ice",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:monk:8",
+   "kind": "foe ability card",
+   "deck": "monk",
+   "initiative": 67,
+   "abilities": "m-1, a+1 r3 C:ice:dis",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ogre:1",
+   "kind": "foe ability card",
+   "deck": "ogre",
+   "initiative": 10,
+   "abilities": "rnd:thorn:3",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ogre:2",
+   "kind": "foe ability card",
+   "deck": "ogre",
+   "initiative": 28,
+   "abilities": "m+1, a+0, d1 self ifmv",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ogre:3",
+   "kind": "foe ability card",
+   "deck": "ogre",
+   "initiative": 51,
+   "abilities": "m+1, a-1",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ogre:4",
+   "kind": "foe ability card",
+   "deck": "ogre",
+   "initiative": 64,
+   "abilities": "m+0, a+0",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ogre:5",
+   "kind": "foe ability card",
+   "deck": "ogre",
+   "initiative": 72,
+   "abilities": "a+1 r3, d2 self ifatk",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ogre:6",
+   "kind": "foe ability card",
+   "deck": "ogre",
+   "initiative": 90,
+   "abilities": "m-1, a+1",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ogre:7",
+   "kind": "foe ability card",
+   "deck": "ogre",
+   "initiative": 83,
+   "abilities": "m+0, a-1 all",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:ogre:8",
+   "kind": "foe ability card",
+   "deck": "ogre",
+   "initiative": 28,
+   "abilities": "m+1, a-2 r3 pull2 imm",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:boss:1",
+   "kind": "foe ability card",
+   "deck": "boss",
+   "initiative": 11,
+   "abilities": "sp2",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:boss:2",
+   "kind": "foe ability card",
+   "deck": "boss",
+   "initiative": 14,
+   "abilities": "sp2",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:boss:3",
+   "kind": "foe ability card",
+   "deck": "boss",
+   "initiative": 17,
+   "abilities": "sp2",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:boss:4",
+   "kind": "foe ability card",
+   "deck": "boss",
+   "initiative": 85,
+   "abilities": "sp1",
+   "shuffle": true,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:boss:5",
+   "kind": "foe ability card",
+   "deck": "boss",
+   "initiative": 79,
+   "abilities": "sp1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:boss:6",
+   "kind": "foe ability card",
+   "deck": "boss",
+   "initiative": 73,
+   "abilities": "sp1",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:boss:7",
+   "kind": "foe ability card",
+   "deck": "boss",
+   "initiative": 36,
+   "abilities": "m+0, a+0",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "deck:boss:8",
+   "kind": "foe ability card",
+   "deck": "boss",
+   "initiative": 54,
+   "abilities": "m-1, a-1 r3 t2",
+   "shuffle": false,
+   "copies": 1,
+   "source": "photo",
+   "text": "card language of src/foes.js"
+  },
+  {
+   "key": "perk:warden:Take out four +0",
+   "kind": "perk",
+   "hero": "warden",
+   "copies": 1,
+   "text": "Take out four +0",
+   "source": "photo"
+  },
+  {
+   "key": "perk:warden:Take out two -1",
+   "kind": "perk",
+   "hero": "warden",
+   "copies": 1,
+   "text": "Take out two -1",
+   "source": "photo"
+  },
+  {
+   "key": "perk:warden:Take out the -2 and a +1",
+   "kind": "perk",
+   "hero": "warden",
+   "copies": 1,
+   "text": "Take out the -2 and a +1",
+   "source": "photo"
+  },
+  {
+   "key": "perk:warden:Swap a -1 for a +1",
+   "kind": "perk",
+   "hero": "warden",
+   "copies": 2,
+   "text": "Swap a -1 for a +1",
+   "source": "photo"
+  },
+  {
+   "key": "perk:warden:Swap a +1 for a +2 that calls Fire",
+   "kind": "perk",
+   "hero": "warden",
+   "copies": 2,
+   "text": "Swap a +1 for a +2 that calls Fire",
+   "source": "photo"
+  },
+  {
+   "key": "perk:warden:Swap a +1 for a +2 that calls Light",
+   "kind": "perk",
+   "hero": "warden",
+   "copies": 2,
+   "text": "Swap a +1 for a +2 that calls Light",
+   "source": "photo"
+  },
+  {
+   "key": "perk:warden:Add a +1 that calls Fire and Light",
+   "kind": "perk",
+   "hero": "warden",
+   "copies": 2,
+   "text": "Add a +1 that calls Fire and Light",
+   "source": "photo"
+  },
+  {
+   "key": "perk:warden:Add a +1 that shields you for 1",
+   "kind": "perk",
+   "hero": "warden",
+   "copies": 2,
+   "text": "Add a +1 that shields you for 1",
+   "source": "photo"
+  },
+  {
+   "key": "perk:warden:Swap a +0 for a +1 that gives Stuck",
+   "kind": "perk",
+   "hero": "warden",
+   "copies": 1,
+   "text": "Swap a +0 for a +1 that gives Stuck",
+   "source": "photo"
+  },
+  {
+   "key": "perk:warden:Swap a +0 for a +1 that gives Wound",
+   "kind": "perk",
+   "hero": "warden",
+   "copies": 1,
+   "text": "Swap a +0 for a +1 that gives Wound",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ringer:Take out two -1",
+   "kind": "perk",
+   "hero": "ringer",
+   "copies": 2,
+   "text": "Take out two -1",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ringer:Swap a +0 for a +2 that gives Muddle",
+   "kind": "perk",
+   "hero": "ringer",
+   "copies": 1,
+   "text": "Swap a +0 for a +2 that gives Muddle",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ringer:Swap a +0 for a +1 that gives Poison",
+   "kind": "perk",
+   "hero": "ringer",
+   "copies": 1,
+   "text": "Swap a +0 for a +1 that gives Poison",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ringer:Swap a +0 for a +1 that gives Wound",
+   "kind": "perk",
+   "hero": "ringer",
+   "copies": 1,
+   "text": "Swap a +0 for a +1 that gives Wound",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ringer:Swap a +0 for a +1 that gives Stuck",
+   "kind": "perk",
+   "hero": "ringer",
+   "copies": 1,
+   "text": "Swap a +0 for a +1 that gives Stuck",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ringer:Swap a +0 for a +1 that pushes 2",
+   "kind": "perk",
+   "hero": "ringer",
+   "copies": 1,
+   "text": "Swap a +0 for a +1 that pushes 2",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ringer:Swap a +0 for a +0 that gives Stun",
+   "kind": "perk",
+   "hero": "ringer",
+   "copies": 1,
+   "text": "Swap a +0 for a +0 that gives Stun",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ringer:Swap a +1 for a +1 that gives Stun",
+   "kind": "perk",
+   "hero": "ringer",
+   "copies": 1,
+   "text": "Swap a +1 for a +1 that gives Stun",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ringer:Add a +2 that calls Wind",
+   "kind": "perk",
+   "hero": "ringer",
+   "copies": 3,
+   "text": "Add a +2 that calls Wind",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ringer:Swap a +1 for a +3",
+   "kind": "perk",
+   "hero": "ringer",
+   "copies": 3,
+   "text": "Swap a +1 for a +3",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ratter:Take out four +0",
+   "kind": "perk",
+   "hero": "ratter",
+   "copies": 1,
+   "text": "Take out four +0",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ratter:Take out two -1",
+   "kind": "perk",
+   "hero": "ratter",
+   "copies": 2,
+   "text": "Take out two -1",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ratter:Take out the -2 and a +1",
+   "kind": "perk",
+   "hero": "ratter",
+   "copies": 1,
+   "text": "Take out the -2 and a +1",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ratter:Swap a +0 for a +2 that gives Muddle",
+   "kind": "perk",
+   "hero": "ratter",
+   "copies": 2,
+   "text": "Swap a +0 for a +2 that gives Muddle",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ratter:Swap a -1 for a +0 that gives Poison",
+   "kind": "perk",
+   "hero": "ratter",
+   "copies": 1,
+   "text": "Swap a -1 for a +0 that gives Poison",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ratter:Add a +2",
+   "kind": "perk",
+   "hero": "ratter",
+   "copies": 2,
+   "text": "Add a +2",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ratter:Swap a +1 for a +2 that calls Earth",
+   "kind": "perk",
+   "hero": "ratter",
+   "copies": 2,
+   "text": "Swap a +1 for a +2 that calls Earth",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ratter:Swap a +1 for a +2 that calls Fire",
+   "kind": "perk",
+   "hero": "ratter",
+   "copies": 2,
+   "text": "Swap a +1 for a +2 that calls Fire",
+   "source": "photo"
+  },
+  {
+   "key": "perk:ratter:Add a +0 that hurts every foe next to you for 1",
+   "kind": "perk",
+   "hero": "ratter",
+   "copies": 2,
+   "text": "Add a +0 that hurts every foe next to you for 1",
+   "source": "photo"
+  },
+  {
+   "key": "perk:lamp:Take out two -1",
+   "kind": "perk",
+   "hero": "lamp",
+   "copies": 1,
+   "text": "Take out two -1",
+   "source": "photo"
+  },
+  {
+   "key": "perk:lamp:Take out the -2",
+   "kind": "perk",
+   "hero": "lamp",
+   "copies": 1,
+   "text": "Take out the -2",
+   "source": "photo"
+  },
+  {
+   "key": "perk:lamp:Swap a +0 for a +1 that calls Dark",
+   "kind": "perk",
+   "hero": "lamp",
+   "copies": 2,
+   "text": "Swap a +0 for a +1 that calls Dark",
+   "source": "photo"
+  },
+  {
+   "key": "perk:lamp:Swap a +0 for a +1 that calls Frost",
+   "kind": "perk",
+   "hero": "lamp",
+   "copies": 2,
+   "text": "Swap a +0 for a +1 that calls Frost",
+   "source": "photo"
+  },
+  {
+   "key": "perk:lamp:Swap a -1 for a +0 that heals a friend for 1",
+   "kind": "perk",
+   "hero": "lamp",
+   "copies": 2,
+   "text": "Swap a -1 for a +0 that heals a friend for 1",
+   "source": "photo"
+  },
+  {
+   "key": "perk:lamp:Add a +1 that heals a friend for 1",
+   "kind": "perk",
+   "hero": "lamp",
+   "copies": 3,
+   "text": "Add a +1 that heals a friend for 1",
+   "source": "photo"
+  },
+  {
+   "key": "perk:lamp:Add a +1 that gives Poison",
+   "kind": "perk",
+   "hero": "lamp",
+   "copies": 1,
+   "text": "Add a +1 that gives Poison",
+   "source": "photo"
+  },
+  {
+   "key": "perk:lamp:Add a +3",
+   "kind": "perk",
+   "hero": "lamp",
+   "copies": 1,
+   "text": "Add a +3",
+   "source": "photo"
+  },
+  {
+   "key": "perk:lamp:Add a +1 that gives Curse",
+   "kind": "perk",
+   "hero": "lamp",
+   "copies": 2,
+   "text": "Add a +1 that gives Curse",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "exact hex layout of adventures 1 to 25: readable in the mod pictures, not transcribed in this pass",
+  "standee counts and the 3 starter foe decks (12 cards): not re-read",
+  "hero modifier cards are listed through the perk entries"
+ ]
+}
