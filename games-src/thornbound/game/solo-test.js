@@ -944,7 +944,7 @@ test('Thorn 5 and 10 together give +8 Strength next to a Briar',()=>{
   eq(solo.strength(1),0,'none in Region 1');
 });
 
-// Whole games: one computer player (seat 0, level normal) against the Bramble (seat 1), factions in turn, seeds 1-40.
+// Whole games: one computer player (seat 0, level normal, one world a decision) against the Bramble (seat 1), factions in turn, seeds 1-40.
 test('WHOLE GAMES: 40 solo games finish in Round 5 with invariants clean after every move',()=>{
   const FACS=['nobility','clans','uprising','gathering'];
   const t0=Date.now();
@@ -959,7 +959,7 @@ test('WHOLE GAMES: 40 solo games finish in Round 5 with invariants clean after e
       const p=TB.pending(G);
       if(!p){problems.push('seed '+seed+': stalled in '+G.phase+' '+G.step);break}
       const s=p.seats[0];
-      const r=TB.apply(G,TB.AI.choose(G,s,'normal'));
+      const r=TB.apply(G,TB.AI.choose(G,s,'normal',{samples:1}));   // the planner of the hint, with the least thinking
       if(!r||!r.ok){problems.push('seed '+seed+': move refused: '+(r&&r.err));break}
       const inv=TB.invariants(G);
       if(inv.length){problems.push('seed '+seed+': invariant after move: '+inv.slice(0,2).join('; '));break}
