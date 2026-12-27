@@ -15,12 +15,12 @@ function fishPrompt(pi, me) {
 function openFish() {
   var pi = humanSeat(), p = G.pl[pi], ms = stallsNow(pi), mk = G.mk, B = D.FMARKET[mk.b], N = B.length, at = mk.pos[pi], on = G.ft && G.ft.pi === pi, hill = mk.b === 'hill';
   var place = function (i) {
-    var here = G.pl.map(function (q, s) { return mk.pos[s] === i ? pIcon('house', s) : ''; }).join(''), can = ms.filter(function (m) { return m.i === i; }), skip = at == null || (hill && on) ? 0 : ((i - at + N) % N || N) - 1;
+    var here = G.pl.map(function (q, s) { return mk.pos[s] === i ? pIcon('house', s) + (s === pi ? '<b>you</b>' : '') : ''; }).join(''), can = ms.filter(function (m) { return m.i === i; }), skip = at == null || (hill && on) ? 0 : ((i - at + N) % N || N) - 1;
     return '<div class="fplace' + (can.length ? ' can' : '') + '" style="' + (hill ? 'order:' + (N - i) : '--r:' + (i < 5 ? i + 1 : 10 - i) + ';--c:' + (i < 5 ? 1 : 2) + ';--wr:' + (i < 5 ? 2 : 1) + ';--wc:' + (i < 5 ? i + 1 : 10 - i)) + '">' +
       B[i].map(function (s) { var st = D.STALLS[s], ok = can.some(function (m) { return m.s === s; }); return '<button type="button" class="stall' + (ok ? ' glow' : '') + '" data-st="' + i + ':' + s + '"' + (ok ? '' : ' aria-disabled="true"') + '><span class="fc">' + icon('fish').repeat(st.f) + '</span><b>' + st.n + '</b><span>' + (st.g && st.g.length === 1 ? gIcon(st.g[0]) : '') + st.w + '</span></button>'; }).join('') +
-      '<span class="fnote">' + here + (mk.coins[i] ? '<i>' + COIN + '+' + mk.coins[i] + '</i>' : '') + (can.length && skip ? '<i class="sk">skip ' + skip + ': ' + word(skip, 'coin', 'coins') + '</i>' : '') + '</span></div>';
+      '<span class="fnote"><em>' + (i + 1) + '</em>' + here + (mk.coins[i] ? '<i>' + COIN + '+' + mk.coins[i] + '</i>' : '') + (can.length && skip ? '<i class="sk">skip ' + skip + ': ' + word(skip, 'coin', 'coins') + '</i>' : '') + '</span></div>';
   };
-  openSheet('Fish market', '<p class="lead">You have ' + fishN(p.fish) + ' and ' + word(p.coins, 'coin', 'coins') + '. ' + (hill ? 'One step up per turn, use one or both stalls' : 'Walk on as far as you like. Each place you skip costs 1 coin') + '</p><div class="fring ' + mk.b + '">' + B.map(function (x, i) { return place(i); }).join('') + '</div>');
+  openSheet('Fish market', '<p class="lead">You have ' + fishN(p.fish) + ' and ' + word(p.coins, 'coin', 'coins') + '. ' + (hill ? 'One step up per turn, from 1 to ' + N + ' and round again. Use one or both stalls' : 'Walk on in number order, ' + N + ' leads back to 1. Each place you skip costs 1 coin') + '</p><div class="fring ' + mk.b + '">' + B.map(function (x, i) { return place(i); }).join('') + '</div>');
   $('#sheet').querySelectorAll('[data-st]').forEach(function (b) { b.onclick = function () {
     var k = b.getAttribute('data-st').split(':'), l = ms.filter(function (m) { return m.i === +k[0] && m.s === k[1]; }), st = D.STALLS[k[1]];
     if (!l.length) { banner(st.n + ': ' + (st.t || st.w) + ' for ' + fishN(st.f) + '. ' + (ms.length ? 'You cannot use it now' : 'Only before you play a card'), b); return; }

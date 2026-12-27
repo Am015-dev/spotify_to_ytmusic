@@ -510,3 +510,10 @@ body:has(#patsheet) .gxh-finger{display:none!important}
 /* rack, second side: the button that turns leftover coins into points */
 .shopfoot .btn.svp{flex:0 0 auto;min-height:56px;min-width:0;padding-inline:8px;margin:0;font-size:15px}
 .shopfoot .btn.svp[aria-pressed=true]{outline:3px solid #f2b83a}
+/* newcomer fixes, 27 Dec */
+#fortchip.purple,#fortchip.purple b,#fortchip.purple .fk,#fort.purple .fk{background:#4b2a78!important}
+.fsw{display:block;width:56px;height:40px;border-radius:12px;border:2px solid #fff6df;margin:auto}.fsw.purple{background:#4b2a78}.fsw.blue{background:#1d3f66}
+#goalcard .dcf{display:flex;background:#1d3f66;color:#fff;border-radius:12px;padding:8px 10px;margin:6px 0 12px;text-align:left}#goalcard .dcf.purple{background:#4b2a78}#goalcard .dcf p{margin:2px 0}
+html.ph.ph-p body:has(.bextra .btn.sec) .gx-dock{max-height:calc(var(--dockh) + 56px);min-height:calc(var(--dockh) + 56px)}
+html.ph #toast{top:auto;bottom:calc(var(--dockh) + 8px)}
+@media (min-width:1024px){html:not(.ph) .rtg i{font-size:22px}html:not(.ph) .rtg i svg{width:18px;height:18px}html:not(.ph) .rboard .rhelp{font-size:19px}.shopfoot:has(.btn.confirm[data-a=rubygo]){justify-content:center}html body .shopfoot .btn.go.confirm[data-a=rubygo]{flex:0 0 360px}}

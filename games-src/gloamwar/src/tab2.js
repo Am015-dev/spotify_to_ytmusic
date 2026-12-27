@@ -466,7 +466,7 @@ T2.line = function () {
     if (h === 'amove' || h === 'lmove') return T2.from ? 'Tap a gold region to march there' : tg.die ? 'March another army, or tap Done' : 'Tap a glowing army to march it';
     if (h === 'recruit') return tg.die ? 'Raise more troops, or tap Done' : 'Tap a glowing city to raise troops';
     if (h === 'charmove' || h === 'sep' || h === 'place') return 'Tap a glowing region to move your hero';
-    if (tg.btok.length) return 'Tap Do it to use the card';
+    if (tg.btok.length) { var bw = tg.btok.map(function (o) { return o.w; }).join(' '); return /Do it/.test(bw) ? 'Tap Do it to use the card' : /Skutatos/.test(bw) && /Strategos/.test(bw) ? 'Choose: a skutatos fights, a strategos leads' : 'Choose one of the answers'; }
     if (T2.from) return 'Tap a glowing destination to move there';
     return tg.die ? 'Tap a glowing place, or tap Done' : 'Tap a glowing place to finish the move';
   }
@@ -575,7 +575,7 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
   }).join('') : '';
   if (roll) dh = dh + '<b class="t2rlab">Tap to roll</b>';   // G3: the roll tray shows pips and says what to do (was a blank slab)
   if (T2.lamp && actNow) {   // the faces the lamp can make: one tap turns the die
-    var li = T2.lampDie(); dh += '<span class="t2faces">' + validMoves(G).filter(function (m) { return m.t === 'lamp' && m.i === li && KUI.lampOK(m); }).map(function (m) { return '<span class="lf">' + T2.dieHtml(m.f, 'face tgt', 'data-lf="' + m.f + '" role="button" tabindex="0" aria-label="Turn a die into ' + DICE.word(m.f) + '"', 30) + '<em>' + DICE.word(m.f) + '</em></span>'; }).join('') + '</span>';
+    var li = T2.lampDie(); dh = dh.replace('" data-i="' + li + '"', ' lampd" data-i="' + li + '"'); dh += '<span class="t2faces">' + validMoves(G).filter(function (m) { return m.t === 'lamp' && m.i === li && KUI.lampOK(m); }).map(function (m) { return '<span class="lf">' + T2.dieHtml(m.f, 'face tgt', 'data-lf="' + m.f + '" role="button" tabindex="0" aria-label="Turn a die into ' + DICE.word(m.f) + '"', 30) + '<em>' + DICE.word(m.f) + '</em></span>'; }).join('') + '</span>';
   }
   var lamp = T2.has('lamps') && actNow && !G.lampUsed[me] && SIMPLE.lampsOn(true) ? '<span class="t2lamp can' + (T2.lamp ? ' up' : '') + (bestT === 'lamp' && !T2.lamp ? ' pulse' : '') + '" data-lamp="1" role="button" tabindex="0" aria-label="Lamp: turns a die into any face">' + ico('lantern', '#8a5a00', 26) + '</span>' : '';
   var doneOk = tg.die || (tg.seat && !nLegal) || (tg.dish && T2.sel >= 0), hunt = tg.cup && tg.cup.hunt;
@@ -739,7 +739,7 @@ T2.bagHtml = function () {
 };
 T2.huntTray = function (el, H) {   // the Watch rolls beside the relic: eyes that hit are lit, the corruption it costs below
   var hits = H.rolls.filter(function (v) { return v >= H.need; }).length, dmg = (SIMPLE.hunt && SIMPLE.hunt.dmg) || 0, key = 'h' + G.log.length + H.rolls.join('');
-  var row = '<b class="bwho">The Watch <em>' + H.need + (H.need < 6 ? ' or more finds it' : ' finds it') + '</em></b><span class="bdd">' + H.rolls.map(function (v, k) { return T2.pips(v, 'g' + (v >= H.need ? ' hit' : ' miss'), 'style="--k:' + k + '"'); }).join('');
+  var row = '<b class="bwho">The Watch <em>' + (H.need > 6 ? 'cannot find it' : H.need + (H.need < 6 ? ' or more finds it' : ' finds it')) + '</em></b><span class="bdd">' + H.rolls.map(function (v, k) { return T2.pips(v, 'g' + (v >= H.need ? ' hit' : ' miss'), 'style="--k:' + k + '"'); }).join('');
   row += '</span>'; var res = '<div class="bres"><span class="bloss d">' + (hits ? dmg > 0 ? 'Found: +' + dmg + ' corruption' : 'Found, but no corruption' : 'The relic stays hidden') + '</span></div>';
   var bag = SIMPLE.hunt && SIMPLE.hunt.t && T2.me() === 'D' && hits + (H.road ? 1 : 0) > 0; if (bag) { res = T2.bagHtml(); if (H.road) row = ''; }
   el.className = 'on hunt' + (bag ? ' hasbag' : '') + (T2.bkey !== key && T2.fx() ? ' fresh' : '');

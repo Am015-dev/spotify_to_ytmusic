@@ -79,8 +79,10 @@ function renderPrefs() {
 function menuNote(t) { UI.menuNote = t; const n = $('#menunote'); if (n) n.textContent = t; say(t); }   // the toast sits behind an open window, so Save / Load answer inside it
 // ---------- start screens: painted title -> setup (character cards) / online ----------
 const SETCHOICES = [[1, 'Beginner set', 'Easiest to learn. Best for a first game.'], [2, 'Set 2', 'Safe harbour, side pockets, double steps.'], [3, 'Set 3', 'Lucky sevens, pod pushers, roomier pots.'], [4, 'Set 4', 'Ruby treasure, upgrades, stretching roots.'], ['random', 'Random mix', 'Every colour gets a random set 1 to 4.']];
+// a box never chosen: off for a newcomer (nothing explained yet), on for somebody who has played
+function boxPref(v) { return v === 0 || (v == null && !UI.prefs.played) ? 0 : 1; }
 // the table's options. Every finished box starts on for everybody once (prefs aunts2, still2, rack1; the old keys are ignored); a later "off" is kept.
-function optObj() { const o = UI.opt = UI.opt || Object.assign({}, DEF, { aunts: UI.prefs.aunts2 === 0 ? 0 : 1, still: UI.prefs.still2 === 0 ? 0 : 1, rack: UI.prefs.rack1 === 0 ? 0 : UI.prefs.rack1 === 2 ? 2 : 1 }, { seats: DEF.seats.slice(), lvBy: Object.assign({}, DEF.lvBy) }); o.np = o.seats.length + 1; return o; }
+function optObj() { const o = UI.opt = UI.opt || Object.assign({}, DEF, { aunts: boxPref(UI.prefs.aunts2), still: boxPref(UI.prefs.still2), rack: UI.prefs.rack1 === 2 ? 2 : boxPref(UI.prefs.rack1) }, { seats: DEF.seats.slice(), lvBy: Object.assign({}, DEF.lvBy) }); o.np = o.seats.length + 1; return o; }
 const extrasOn = o => [o.aunts ? 'Hedge Aunts' : null, o.still ? 'Night Distillers' : null, o.rack ? (+o.rack === 2 ? 'Exchange Rack (buying side)' : 'Exchange Rack') : null].filter(Boolean);
 const extrasLine = o => { const on = extrasOn(o); return on.length ? 'With ' + plural(on.length, 'extra') + ': ' + nameList(on) : 'Base box only'; };
 // 'base': the base box only. 'all': every box on

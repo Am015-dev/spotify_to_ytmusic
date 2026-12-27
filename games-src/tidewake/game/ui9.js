@@ -35,11 +35,11 @@ function hlpPipExample(){try{const d=sideToAct();const info=startInfo(d);let bes
   for(const o of info){const p=hproj(o.w[0],o.w[1]);if(!p)continue;const dd=Math.abs(p.x-innerWidth/2)*.6+Math.abs(p.y-innerHeight*.55);if(dd<bd){bd=dd;best=p}}return best}catch(e){return null}}
 const HLP_STEPS={
  start:{target:hq('#ps .tray'),title:'Your start',text:'Every square on the edge has marks. Yours stays there until your first tile.',pic:()=>HP.mark()},
- lay:{target:hq('#ps .ps-tiles'),title:'Lay a tile',text:'Tap one, turn it, place it. Your junk sails its line.',pic:()=>HP.tile()},
+ lay:{target:hq('#ps .ps-tiles'),title:'Lay a tile',text:'Tap one, turn it, place it. Your junk sails its wake.',pic:()=>HP.tile()},
  nolay:{target:hq('#ps .ps-x .pb','#ps .ps-ctl .pb','#pin .row .btn','#main .row .btn'),title:'Nothing to lay',text:'No tile fits. Tap Pass, or use a Rift Gate or Deck Cannon if you have one.',pic:()=>HP.pass()},
  cannon:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'A Deck Cannon',text:'Keep it to shoot a leviathan later, or discard it and draw a different tile.',pic:()=>HP.cannon()},
  bonus:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'Sunken crews\' tiles',text:'Swap one of your tiles for a sunken crew\'s tile, or keep your hand.',pic:()=>HP.swap()},
- gate:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'Rift Gate landing',text:'Tap an option below to choose where the Rift Gate puts you.',pic:()=>HP.gate()}
+ gate:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'Rift Gate landing',text:'Pick a wake below: your junk sails it from where the Rift Gate puts you.',pic:()=>HP.gate()}
 };
 // ---------------------------------------------------------------- phases
 // who may decide on the board right now (a seat), or null when the sea is moving, a card is up, or it is not your turn
