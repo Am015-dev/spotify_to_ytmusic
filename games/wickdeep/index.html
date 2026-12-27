@@ -6440,7 +6440,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
       { on: 'end', every: 1, if: function (Q) { return Q.foes('acolyte') > 0; }, do: function (Q) { Q.swallow('acolyte', 'hush', 3, 'bat'); } }],
     win: function (Q) { return Q.open(3) && !Q.left() && Q.clear(); }, unlock: [316], reward: { gold: 10, shop: D.SHOP_AT[15].slice() } });
 
-  add(16, { n: 'Three Waves', act: 4, look: 'market', place: 'The old corn hall', kind: 'Hold against three waves', mins: 35, goal: { t: 'pub', text: 'Beat two waves, then hold the last for two rounds' }, note: 'The last wave is gone at daylight, two rounds after it came.',
+  add(16, { n: 'Three Waves', act: 4, look: 'market', place: 'The old corn hall', kind: 'Beat three waves', mins: 35, goal: { t: 'pub', text: 'Beat all three waves' }, note: 'The next wave comes in the round after the last foe of a wave has fallen.',
     intro: ['The corn hall has one door, and you are on the wrong side of it.', 'It is quiet. Then the walls begin to scratch.'],
     outro: ['Morning comes in through the holes they made. One tunnel goes further down than the rest.'],
     lines: { start: ['Warden: Backs together. Eat something. They are coming.', 'Ratter: One round to choose your ground. Use it.'] },
@@ -6448,8 +6448,8 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     map: ['....AB....', '...BACB...', '...ACEB...', '..^.^^.^..', '####^^####', '..........', '...o1..o..', '..S.SS.S..', ' ...SS... '],
     rules: [{ on: 'start', say: 'The first wave.', if: function (Q) { return Q.round >= 2; }, do: function (Q) { Q.place('mother 0 / 3n / 3e', 'A'); Q.place('mother 4n / 4e / 4n', 'B'); Q.place('mother 2e / 0 / 2e', 'C'); Q.place('mother 0 / 1n / 1e', 'E'); } },
       { on: 'start', say: 'The second wave. Something flutters inside them.', if: function (Q) { return Q.fired(0) && Q.round > 2 && !Q.foes(); }, do: function (Q) { Q.place('motherC1 0 / 3e / 3n', 'A'); Q.place('motherC1 4n / 0 / 4e', 'B'); Q.place('motherC1 0 / 2n / 0', 'C'); Q.place('motherC1 1e / 1n / 1n', 'E'); } },
-      { on: 'start', say: 'The last wave. Hold until daylight, two rounds.', if: function (Q) { return Q.fired(1) && !Q.foes() && !Q.now(1); }, do: function (Q) { Q.place('motherC2 0 / 3n / 3n', 'A'); Q.place('motherC2 4n / 4n / 4e', 'B'); Q.place('motherC2 2n / 2e / 2e', 'C'); Q.place('motherC2 1e / 1n / 1n', 'E'); } }],
-    win: function (Q) { return Q.since(2) > 1 || Q.fired(2) && !Q.foes(); }, unlock: [317], reward: { xp: 15, item: 'i29' } });
+      { on: 'start', say: 'The last wave. Whoever dies of their burst leaves an elite hush.', if: function (Q) { return Q.fired(1) && !Q.foes() && !Q.now(1); }, do: function (Q) { Q.place('motherC2 0 / 3n / 3n', 'A'); Q.place('motherC2 4n / 4n / 4e', 'B'); Q.place('motherC2 2n / 2e / 2e', 'C'); Q.place('motherC2 1e / 1n / 1n', 'E'); } }],
+    win: function (Q) { return Q.fired(2) && !Q.foes(); }, unlock: [317], reward: { xp: 15, item: 'i29' } });
 
   add(17, { n: 'The Unlit', act: 4, boss: 'unlit', look: 'void', place: 'The bottom of everything', kind: 'Boss', mins: 40, goal: { t: 'pub', text: 'Defeat the Unlit' }, note: 'The last door is a gap: it costs 4 moves to cross. Once it is open, a ghoul comes every round.', toll: 3,
     intro: ['The stair ends where the light does. Nobody built this part.', 'Seven missing people, a hundred lost monks, and one thing that ate them all.'],
@@ -6560,8 +6560,8 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   var HP = [[1, 2, 3, 3, 4, 5, 6, 9], [2, 4, 6, 7, 10, 12, 13, 17]];
   kin('spiderA', 'spider', 'Hardened Spider', 'A shell like iron while its master lives. Hitting it hurts you.', function (s, L, e) { s.hp = HP[e][L]; s.shd = L + 2; s.ret = L; return s; });
   kin('banditB', 'bandit', 'Saltknife Archer', 'Stands still and shoots far.', function (s) { s.mv = 0; return s; }); D.MON.banditB.deck = 'banditB';
-  kin('motherC1', 'mother', 'Rat Mother', 'Something flutters inside. A bat is left when it dies.', function (s) { delete s.boom; return s; }); D.MON.motherC1.leaves = ['bat', false];
-  kin('motherC2', 'mother', 'Rat Mother', 'Bursts when it falls, and an elite hush is left.', function (s) { return s; }); D.MON.motherC2.leaves = ['hush', true];
+  kin('motherC1', 'mother', 'Rat Mother', 'Something flutters inside. When it dies it leaves a bat of its own rank.', function (s) { delete s.boom; return s; }); D.MON.motherC1.leaves = 'bat';
+  kin('motherC2', 'mother', 'Rat Mother', 'Bursts when it falls. Whoever dies of the burst leaves an elite hush.', function (s) { return s; }); D.MON.motherC2.imps = 1;
 
   S.forEach(function (s) { s.legend = s.legend || {}; s.ev = []; D.SCEN[s.id] = s; });
   D.PUB_LIST = S;
@@ -7242,7 +7242,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     if (a.self) return [f];
     if (a.same) return [E.fig(G, c.who)].filter(function (o) { return o && o.pos && !o.exh; });
     return G.figs.filter(function (o) {
-      var fan = a.friend && a.t === 'heal' && o.tag === 'fan' && o.team === 'm'; if (!o.pos || o.exh || (o.kind === 'obj' && !a.obj && !fan)) return false;
+      var fan = a.friend && a.t === 'heal' && o.tag === 'fan' && o.team === 'm'; if (!o.pos || o.exh || (o.kind === 'obj' && !a.obj && !fan && !(o.ours && f.team === 'm'))) return false;
       if (a.obj && a.t === 'aff' && o.kind !== 'obj') return false;
       if (a.both ? o === f : a.friend ? !fan && (o.team !== f.team || (o === f && !a.me)) : o.team !== foe) return false;
       if (a.friend && o.kind === 'sum' && o.ally && !(a.t === 'heal')) return false;
@@ -7434,7 +7434,8 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     if (w && t.kind === 'boss' && (G.figs.some(function (f) { return f.type === w && f.pos; }) || keys(G, function (h) { return h.t === 'door' && !h.open; }).length)) { T.ev(G, { e: 'warded', id: t.id }); return 0; }
     if ((s.hard || {})[t.type] && !G.falls) return Math.min(n, t.hp - 1); return n;
   };
-  R.hurt = function (G, t, n, src) {   // somebody was hurt: the fans see it, the Engine drinks it
+  R.hurt = function (G, t, n, src, by) {   // somebody was hurt: the fans see it, the Engine drinks it. by = the id of who did it, when that one has left the board
+    by = by || src && src.id; if (on(G) && G.pr.burst && G.pr.burst[by] && t.hp <= n && t.kind !== 'obj') (G.pr.imps = G.pr.imps || []).push(t.pos);   // 16: dead of a burst, an elite hush comes where he stood
     var a = on(G) && sc(G).arena && src && src.team !== t.team && t.kind !== 'obj', b = a && nearFan(G, t.team === 'm' ? src.pos : t.pos); if (b && (t.cls === 'ringer' && src.team === 'm' || t.team === 'm' && src.kind === 'hero' && src.cls !== 'ringer')) turn(G, b, 'm');
     if (!on(G) || !sc(G).drink || t.kind === 'boss' || t.kind === 'obj') return;
     G.figs.forEach(function (b) { if (b.kind !== 'boss' || !b.pos) return; var h = Math.min(n, b.max - b.hp); if (h > 0) { b.hp += h; T.ev(G, { e: 'heal', id: b.id, n: h, drink: 1 }); } });
@@ -7445,7 +7446,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     if (!on(G)) return; var P = G.pr;
     if (t.kind === 'obj') { P.gone[t.tag] = (P.gone[t.tag] || 0) + 1; P.at[t.tag] = P.at.last = k; if (t.hides) G.hex[k].tr = t.hides; if (t.bang) beside(G, t).forEach(function (f) { if (f.pos) T.damage(G, f, t.bang, null); }); return; }
     if (t.kind !== 'mon' && t.kind !== 'boss') return; var b = base(t.type); P.killed[b] = (P.killed[b] || 0) + 1; P.at[t.type] = k;
-    var lv = (D.MON[t.type] || {}).leaves; if (lv) put(G, lv[0], lv[1], k);
+    var lv = (D.MON[t.type] || {}).leaves; if (lv) put(G, lv, t.elite, k); if ((D.MON[t.type] || {}).imps) (P.burst = P.burst || {})[t.id] = 1;
   };
   function beside(G, t) { return G.figs.filter(function (f) { return f !== t && f.pos && f.kind !== 'obj' && [t.pos, t.pos2].some(function (k) { return k && E.dist(f.pos, k, G) === 1; }); }); }   // figures next to a thing (things are no figures)
   // ---------- the ring (23): fans in a row between the fight and the stands. Red fans (team m) can be struck or healed, 2 x (heroes - 1) turns one; blue ones (team h) are left alone by everybody
@@ -7530,7 +7531,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
       current: function (n) { G.figs.filter(function (f) { return f.pos && f.kind !== 'obj' && !G.hex[f.pos].ex && (!n || inRoom(G, f, n)); }).sort(function (a, b) { return n ? rc(a.pos)[1] - rc(b.pos)[1] : -reading(a.pos, b.pos); }).forEach(function (f) { if (E.fig(G, f.id) && f.pos) step(G, f, 1); }); },
       hatch: function (a, by, into) { G.figs.filter(function (f) { return f.type === a && f.pos && G.figs.some(function (o) { return o.type === by && o.pos && E.dist(o.pos, f.pos, G) === 1; }); }).forEach(function (f) { var k = f.pos, n = f.elite ? 2 : 1; gone(G, f); for (var i = 0; i < n; i++) put(G, into, true, k); }); },
       swallow: function (by, a, r, into) { G.figs.filter(function (f) { return f.type === by && f.pos; }).forEach(function (o) { var p = G.figs.filter(function (f) { return f.type === a && f.pos && E.rdist(G, o.pos, f.pos) <= r; }).sort(function (x, y) { return E.dist(x.pos, o.pos) - E.dist(y.pos, o.pos); })[0]; if (!p) return; var k = p.pos; gone(G, p); put(G, into, true, k); T.addCond(G, o, 'stn'); }); },
-      become: function (a, b) { G.figs.filter(function (f) { return f.type === a; }).forEach(function (f) { var st = D.monStats(b, G.L, f.elite), lost = f.max - f.hp; f.type = b; f.max = st.hp; f.hp = Math.max(1, st.hp - lost); if (!G.md[b]) G.md[b] = E.clone(G.md[a]); }); delete G.md[a]; G.order.forEach(function (o) { if (o.mt === a) o.mt = b; }); G.place.forEach(function (p) { if (p.L.m === a) p.L.m = b; }); T.ev(G, { e: 'become', a: a, b: b }); },
+      become: function (a, b) { if (G.md[a] && !G.md[b]) G.md[b] = E.clone(G.md[a]); G.figs.filter(function (f) { return f.type === a; }).forEach(function (f) { var st = D.monStats(b, G.L, f.elite), lost = f.max - f.hp; f.type = b; f.max = st.hp; f.hp = Math.max(1, st.hp - lost); }); delete G.md[a]; G.order.forEach(function (o) { if (o.mt === a) o.mt = b; }); G.place.forEach(function (p) { if (p.L.m === a) p.L.m = b; }); T.ev(G, { e: 'become', a: a, b: b }); },
       collapse: function (n, dmg) {
         var ks = keys(G, function (h) { return rooms(G, n).indexOf(h.t === 'door' ? -1 : h.room) >= 0; }), hit = [], ds = keys(G, function (h) { return h.t === 'door' && h.rooms.some(function (r) { return rooms(G, n).indexOf(r) >= 0; }); }); ks = ks.concat(ds); ds.forEach(function (k) { var d = G.hex[k]; if (d.open) return; delete d.lock; d.open = true; T.ev(G, { e: 'door', k: k, self: 1 }); d.rooms.forEach(function (r) { T.reveal(G, r); }); }); G.falls = 1; G.dopen = null;
         G.figs.filter(function (f) { return f.pos && ks.indexOf(f.pos) >= 0; }).forEach(function (f) { if (f.kind === 'hero') hit.push(f); else if (f.kind !== 'obj') gone(G, f); });
@@ -7552,7 +7553,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
 
   // ---------- when the rules are read ----------
   R.run = function (G, when) {
-    if (!on(G) || G.done || !G.pr) return; var s = sc(G), q = Q(G), op = G.pr.op = G.pr.op || {};
+    if (!on(G) || G.done || !G.pr) return; (G.pr.imps || []).splice(0).forEach(function (k) { put(G, 'hush', true, k); }); var s = sc(G), q = Q(G), op = G.pr.op = G.pr.op || {};
     Object.keys(G.rm).forEach(function (n) { if (op[n] == null && q.open(+n)) op[n] = G.round; });
     (s.rules || []).forEach(function (r, i) {
       if ((r.on || 'now') !== when || G.pr.f[i] != null && (!r.every || G.pr.f[i] === G.round) || !r.if(q)) return;
@@ -7566,7 +7567,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   var flush = W.flush; W.flush = function (G) { flush(G); R.run(G, 'now'); };
   var lost = W.lost; W.lost = function (G, gl) { if (on(G) && sc(G).lose) { var why = sc(G).lose(Q(G)); if (why) { G.why = why; return true; } } return lost(G, gl); };
   // a rule that is due but not read yet comes before the goal: the blow that breaks the last stone also calls the last foes
-  function due(G, q) { return (sc(G).rules || []).some(function (r, i) { return (r.on || 'now') === 'now' && !r.every && G.pr.f[i] == null && r.if(q); }); }
+  function due(G, q) { return (G.pr.imps || []).length > 0 || (sc(G).rules || []).some(function (r, i) { return (r.on || 'now') === 'now' && !r.every && G.pr.f[i] == null && r.if(q); }); }
   var reached = W.reached; W.reached = function (G, gl) { if (gl.t !== 'pub') return reached(G, gl); var q = Q(G); return !!sc(G).win(q) && !due(G, q); };
   // the goal chip: a few words and a number
   R.prog = function (G) {
@@ -8724,7 +8725,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   }
   function findFocus0(G, m, spec, info) {
     var R = reach(G, m, null, { fly: info.fly }), best = null;
-    var foes = G.figs.filter(function (o) { return o.team !== m.team && o.pos && !o.exh && !o.cond.inv && o.kind !== 'obj'; });
+    var foes = G.figs.filter(function (o) { return o.team !== m.team && o.pos && !o.exh && !o.cond.inv && (o.ours || o.kind !== 'obj'); });
     foes.forEach(function (o) {
       var range = spec.r || 1, bc = null;
       attackHexes(G, m, o, range).forEach(function (k) { var x = R[k]; if (!x) return; var oc = figAt(G, k); if (oc && oc !== m) return; var c = x.c + x.pen * 1000; if (bc === null || c < bc) bc = c; });
@@ -8781,7 +8782,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
       return;
     }
     var range = spec.r || 1;
-    var cands = G.figs.filter(function (o) { return o.team !== m.team && o.pos && !o.exh && !o.cond.inv && o.kind !== 'obj' && rdist(G, m.pos, o.pos) <= range && los(G, m.pos, o.pos); });
+    var cands = G.figs.filter(function (o) { return o.team !== m.team && o.pos && !o.exh && !o.cond.inv && (o.ours || o.kind !== 'obj') && rdist(G, m.pos, o.pos) <= range && los(G, m.pos, o.pos); });
     if (!cands.length) return;
     if (focus && cands.indexOf(focus) < 0) return;   // no attack unless the focus can be attacked; extra targets only with it (truth AI-15)
     cands.sort(function (a, b) { return (a === focus ? -1 : 0) - (b === focus ? -1 : 0) || dist(a.pos, m.pos) - dist(b.pos, m.pos) || initOf(G, a) - initOf(G, b); });
@@ -9131,7 +9132,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     var A = G.ask; G.ask = null;
     var alive = true;
     if (A.ward && mv.t === 'take') { var wd = fig(G, A.ward); if (wd) alive = damage(G, wd, A.n, A.src ? fig(G, A.src) : null, true); }
-    else if (mv.t === 'take' && A.n > 0) { W.pub.hurt(G, f, A.n); if (f.lrest && A.src && (fig(G, A.src) || {}).team === 'm') up(f, 'woken'); f.hp -= A.n; f.taken = (f.taken || 0) + A.n; f.minhp = Math.min(f.minhp == null ? f.max : f.minhp, Math.max(0, f.hp)); ev(G, { e: 'dmg', id: f.id, n: A.n, hp: f.hp }); if (f.hp <= 0) { kill(G, f, A.src ? fig(G, A.src) : null); alive = false; } }
+    else if (mv.t === 'take' && A.n > 0) { W.pub.hurt(G, f, A.n, 0, A.src); if (f.lrest && A.src && (fig(G, A.src) || {}).team === 'm') up(f, 'woken'); f.hp -= A.n; f.taken = (f.taken || 0) + A.n; f.minhp = Math.min(f.minhp == null ? f.max : f.minhp, Math.max(0, f.hp)); ev(G, { e: 'dmg', id: f.id, n: A.n, hp: f.hp }); if (f.hp <= 0) { kill(G, f, A.src ? fig(G, A.src) : null); alive = false; } }
     else if (mv.t === 'block') { f.hand.splice(f.hand.indexOf(mv.c), 1); f.lost.push(mv.c); ev(G, { e: 'block', id: f.id, n: A.n, cards: [mv.c] }); }
     else if (mv.t === 'block2') { var two = mv.cs && mv.cs.length === 2 && mv.cs.every(function (c) { return f.disc.indexOf(c) >= 0; }) ? mv.cs.slice() : f.disc.slice(0, 2); f.disc = f.disc.filter(function (c) { return two.indexOf(c) < 0; }); f.lost = f.lost.concat(two); ev(G, { e: 'block', id: f.id, n: A.n, cards: two }); }
     if (A.after) { A.after.dmg = mv.t === 'take' ? A.n : 0; attackRest(G, A.after, alive); if (G.pend) { G.ask = G.pend; G.pend = null; return; } }
@@ -9206,6 +9207,15 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     return out;
   }
   function spots(l) { return l.map(function (o) { return o.pos; }).concat(l.filter(function (o) { return o.pos2; }).map(function (o) { return o.pos2; })); }   // every space they stand on
+  // nobody to fight in sight (R.wise: nobody worth it): the round is for walking
+  // is a friend who can still walk here more than two rounds behind this door?
+  function behind(G, f, k) { var F = field(G, [k]); return E.liveHeroes(G).some(function (o) { return o !== f && o.pos && F[o.pos] > 6; }); }
+  function calm(G) { return !foes(G, { team: 'h' }).length; }
+  // on an empty floor: what the hero walks to, in words ('' while there is somebody to fight)
+  function toward(G, f) {
+    if (!f || !f.pos || !calm(G)) return ''; var F = field(G, [f.pos]), k = goalHexes(G).filter(function (x) { return F[x] != null; }).sort(function (a, b) { return F[a] - F[b]; })[0], h = k && G.hex[k]; if (!h) return '';
+    return h.t === 'door' ? 'the door' : h.tr ? 'the chest' : h.ex ? 'the exit' : h.plate ? 'the floor plate' : h.lot ? 'the crate' : h.ob ? 'the ' + (D.OB_NAME[h.ob.t] || 'way on').toLowerCase() : '';
+  }
   // walking distance from a set of hexes (walls and pillars respected, doors passable)
   function field(G, targets) {
     var F = {}, q = targets.slice(); targets.forEach(function (k) { F[k] = 0; });
@@ -9223,10 +9233,11 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   }
   var CV = { stn: 2.6, dis: 2, imm: 1.3, mud: 1, poi: 1, wnd: 1.2, crs: 1.2, str: 1.6, bls: 1.4, inv: 1.5 };
   function condValue(l) { return (l || []).reduce(function (s, c) { return s + (CV[c] || 0.8); }, 0); }
-  function halfValue(G, f, text, isTop) {
-    var v = 0, acts = E.parse(text), near = nearestFoeDist(G, f), hurt = f.max - f.hp, mv = 0;
+  // worth: what the card is good for in a fight, wherever the hero stands now (which one to lose)
+  function halfValue(G, f, text, isTop, worth) {
+    var v = 0, acts = E.parse(text), near = nearestFoeDist(G, f), walk = near === 99 && !worth, hurt = f.max - f.hp, mv = 0;
     var dig = acts.some(function (a) { return a.t === 'dig'; }) && f.pos ? E.digHexes(G, f, acts.filter(function (a) { return a.t === 'dig'; })[0].v).length : 0;
-    acts.forEach(function (a) { if (a.t === 'move') mv = a.v; });
+    acts.forEach(function (a) { if (a.t === 'move') mv = a.v; }); if (worth) near = Math.min(near, 2);
     acts.forEach(function (a) {
       if (a.ifd && !dig || a.ifgo || a.ifkill && !(f.rnd.kill > 0) || a.ifdoor) return; if (a.need && !E.can(G, a.need.e)) return;
       var w = 0;
@@ -9243,13 +9254,13 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
         case 'mktrap': w = near <= (a.r || 1) + 2 ? 1.5 : 0.3; break; case 'mtrap': w = 0.3; break; case 'token': w = near <= 4 ? 4 : 2; break; case 'mbless': w = -1.5; break;
         case 'rnd': w = { dis: near <= 3 ? 1.6 : 0.3, atk: 1.2, matk: 1.2, dbl: 3, xshd: near <= 2 ? 3 : 0.5, imm: 1.2, bait: -2 }[a.k] || 0; break;
         case 'turn': w = a.k === 'grant' ? 1.5 : 1; break;
-        case 'move': w = a.v * (near > 1 ? 0.8 : 0.25) + (a.jump ? 0.5 : 0) + (a.by ? 1.5 : 0); break;
+        case 'move': w = a.v * (walk ? 2 : near > 1 ? 0.8 : 0.25) + (a.jump ? 0.5 : 0) + (a.by ? 1.5 : 0); break;
         case 'heal': w = Math.min(a.v, a.r ? Math.max(hurt, 2) : hurt) * (a.all ? 1.5 : 1.1) + condValue(a.cond) * 0.3; break;
         case 'shield': w = a.v * (near <= 4 ? 1.4 + (f.pers.some(function (p) { return p.k === 'spk'; }) ? 1 : 0) : 0.3); break;
         case 'retal': w = a.v * (near <= 3 ? 1.2 : 0.2); break;
-        case 'pers': w = lasting(G, f, a, near); break;
-        case 'summon': w = 5; break; case 'blessall': w = 2; break; case 'loot': w = 0.5; break; case 'xp': w = a.v * 0.25; break;
-        case 'lost': w = -(f.hand.length + f.disc.length > 6 ? 2.5 : 4); break;
+        case 'pers': w = lasting(G, f, a, near) * (walk ? 0.2 : 1); break;
+        case 'summon': w = walk ? 1 : 5; break; case 'blessall': w = 2; break; case 'loot': w = 0.5; break; case 'xp': w = a.v * 0.25; break;
+        case 'lost': w = walk ? -12 : -(f.hand.length + f.disc.length > 6 ? 2.5 : 4); break;
         case 'infuse': w = 0.4; break; case 'selfc': w = a.c === 'crs' ? -1 : 1.5; break; case 'recover': w = f.disc.length ? 2 : 0; break;
       }
       if (a.use && E.can(G, a.use.e)) w += 1.2; if (a.use2 && E.can(G, a.use2.e)) w += 1.2; v += w;
@@ -9302,8 +9313,9 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
         // one hero at a time
         var hid = mv[0].id, h = E.fig(G, hid), mine = mv.filter(function (m) { return m.id === hid; });
         var lr = mine.filter(function (m) { return m.t === 'lrest'; })[0];
+        if (calm(G)) { var must = mine.filter(function (m) { return m.t === 'srest'; })[0]; if (h.hand.length < 2 && (lr || must)) return must && (!lr || h.hp * 2 >= h.max) ? must : lr; lr = null; }   // cards are the clock: on an empty floor only an empty hand rests
         if (lr && (h.hand.length < 2 || (h.hand.length <= 3 && h.disc.length >= 3 && h.hp * 2 < h.max) || (h.hand.length <= 2 && h.disc.length >= 4))) return lr;
-        var sr = mine.filter(function (m) { return m.t === 'srest'; })[0]; if (sr && h.hand.length <= 2 && h.hand.length + h.disc.length >= 3) return sr;
+        var sr = mine.filter(function (m) { return m.t === 'srest'; })[0]; if (sr && !calm(G) && h.hand.length <= 2 && h.hand.length + h.disc.length >= 3) return sr;
         var best = null, bv = -1e9;
         mine.forEach(function (m) { if (m.t !== 'sel') return; var v = pairValue(G, h, m.cards[0], m.cards[1]); if (v > bv) { bv = v; best = m; } });
         return best || mine[0];
@@ -9338,6 +9350,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
           if (sc.goal.t === 'loot' && G.hex[k].tr || sc.goal.t === 'look' && G.hex[k].lot) s += 80;
           if (sc.goal.t === 'escort' && G.hex[k].ex) s -= 40;   // keep the exits free for the ally
           if (sc.goal.t === 'survive' && fs.length && d < 99) s += Math.min(d, 5) * 5 - (atk && d <= range ? 0 : 0); else if (fs.length && d < 99) s -= d * 3; else { var gdd = GF[k] != null ? GF[k] : 99; s -= gdd * 4; }
+          if (!fs.length && G.hex[k].t === 'door' && !G.hex[k].open && behind(G, f, k)) s -= 6;   // stand before the door until the last friend is close
           if (G.hex[k].coin) s += 2; if (f.clap && f.clap.at === k) s += 12;
           var hx = G.hex[k]; if (hx.web) s -= 9; if (G.devil && G.devil.k === k) s -= 12; if (W.wet(G, hx)) s -= 4; if (hx.cur != null) s -= 3; if (sc.goal.t !== 'light' && D.SCEN[G.sc].reg === 'wax' && W.lit(G, k)) s += 4; if (hx.ob && hx.ob.t === 'note' && !hx.ob.read) s += 1;
           if (G.hex[k].t === 'trap') s -= 25; if (G.hex[k].t === 'haz') s -= 8;
@@ -9385,7 +9398,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
       case 'heal': { var bh = null, br = 2; A.ids.forEach(function (id) { var o = E.fig(G, id), r = o.hp / o.max; if (r < br) { br = r; bh = id; } }); if (bh && br >= 1 && (A.a.cond || []).indexOf('poi') >= 0) return { t: 'skip' }; return { t: 'tgt', id: bh }; }
       case 'summon': { var bk = null, bd = 99; A.hexes.forEach(function (k) { var d = nearestFoeDist(G, f, k); if (d < bd) { bd = d; bk = k; } }); return { t: 'hex', k: bk || A.hexes[0] }; }
       case 'recover': return mv[0];
-      case 'lrest': { var low = null, lv = 1e9; f.disc.forEach(function (c) { var C = D.CARD[c], v = halfValue(G, f, C.top, 1) + halfValue(G, f, C.bot, 0); if (v < lv) { lv = v; low = c; } }); return { t: 'lose', c: low }; }
+      case 'lrest': { var low = null, lv = 1e9; f.disc.forEach(function (c) { var C = D.CARD[c], v = halfValue(G, f, C.top, 1, 1) + halfValue(G, f, C.bot, 0, 1); if (v < lv) { lv = v; low = c; } }); return { t: 'lose', c: low }; }
       case 'srest': return (A.must || f.hand.length <= 2) ? { t: 'srest' } : { t: 'nosrest' };
       case 'srest2': return { t: 'srest' };
       case 'push': { var pk = A.hexes.filter(function (k) { return G.hex[k].t === 'pit' && E.fig(G, A.t).team === 'm'; })[0] || A.hexes.filter(function (k) { return G.hex[k].t === 'trap' || G.hex[k].t === 'haz'; })[0]; return { t: 'hex', k: pk || A.hexes[0] }; }
@@ -9397,24 +9410,22 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
         if (arm && A.n >= 2) return arm;   // spent armour comes back on a long rest: use it on a real hit
         var left = f.hand.length + f.disc.length;
         if (left <= 2 || (A.n < f.hp && !(A.n >= 5 && left >= 8))) return { t: 'take' };
-        var b2s = mv.filter(function (m) { return m.t === 'block2'; }), val = function (c) { var C = D.CARD[c]; return halfValue(G, f, C.top, 1) + halfValue(G, f, C.bot, 0); };
+        var b2s = mv.filter(function (m) { return m.t === 'block2'; }), val = function (c) { var C = D.CARD[c]; return halfValue(G, f, C.top, 1, 1) + halfValue(G, f, C.bot, 0, 1); };
         var cheap2 = b2s.sort(function (x, y) { return val(x.cs[0]) + val(x.cs[1]) - val(y.cs[0]) - val(y.cs[1]); })[0];
         if (cheap2 && f.hand.length >= 3) return cheap2;
         var okc = mv.filter(function (m) { return m.t === 'block'; }).map(function (m) { return m.c; });
-        var cheap = null, cv = 1e9; okc.forEach(function (c) { var C = D.CARD[c], v = halfValue(G, f, C.top, 1) + halfValue(G, f, C.bot, 0); if (v < cv) { cv = v; cheap = c; } });
+        var cheap = null, cv = 1e9; okc.forEach(function (c) { var C = D.CARD[c], v = halfValue(G, f, C.top, 1, 1) + halfValue(G, f, C.bot, 0, 1); if (v < cv) { cv = v; cheap = c; } });
         return (okc.length >= 2 && cheap) ? { t: 'block', c: cheap } : (cheap2 || { t: 'take' });
       }
     }
     return mv[0];
   }
-  // the Hint button: a sound plan anybody could say at the table (the two earliest cards, the nearest foe), not the best move (that is plan.js, the test parties' player)
-  function plan(G) {
-    var m = choose(G), A = G.ask; if (!m) return m;
-    if (m.t === 'sel') { var I = function (x) { return x.cards.map(function (c) { return D.CARD[c].i; }).sort(function (a, b) { return a - b; }); }; return E.validMoves(G).filter(function (x) { return x.t === 'sel' && x.id === m.id; }).sort(function (a, b) { var p = I(a), q = I(b); return p[0] - q[0] || p[1] - q[1]; })[0]; }
-    if (m.t === 'tgt' && A.h === 'target') { var f = E.fig(G, A.id); return { t: 'tgt', id: A.ids.slice().sort(function (a, b) { return E.dist(f.pos, E.fig(G, a).pos) - E.dist(f.pos, E.fig(G, b).pos); })[0] }; }
-    return m;
+  // the Hint button: the planner's answer (plan.js), thought about for less than a second. id = the hero who picks cards
+  function plan(G, id) {
+    var m = g.WDPLAN && g.WDPLAN.choose(G, { ms: 700, id: id }) || choose(G), walk = function (c) { return E.parse(D.CARD[c].bot).reduce(function (n, a) { return n + (a.t === 'move' ? a.v : 0); }, 0); };
+    return m && m.t === 'sel' && calm(G) ? Object.assign({}, m, { cards: m.cards.slice().sort(function (a, b) { return walk(b) - walk(a); }) }) : m;   // on an empty floor the card that walks is named first
   }
-  g.WDAI = { choose: choose, plan: plan, halfValue: halfValue, pairValue: pairValue, foes: foes, field: field, spots: spots, goalHexes: goalHexes };
+  g.WDAI = { choose: choose, plan: plan, halfValue: halfValue, pairValue: pairValue, foes: foes, field: field, spots: spots, goalHexes: goalHexes, calm: calm, toward: toward, behind: behind };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -9448,14 +9459,17 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   // whom to beat first where the place itself sends more foes: 1 = as usual. A, B, C = things that send foes from 2, 3, 4 heroes on
   // '*' = every other foe: where only things or the boss count, the rest is only in the way
   var FIRST = { 306: { obj: 2.4, '*': 0.6 }, 312: { obj: 2.2, '*': 0.6 }, 319: { obj: 2.4, '*': 0.6 }, 309: { acolyte: 0.7, shut: 60 }, 313: { ooze: 1.7 }, 315: { obj: 1.4, A: 3, B: 3, C: 3, hush: 0.8, acolyte: 2.2 }, 317: { unlit: 1.7, ghoul: 0.5, bat: 0.6 }, 322: { matron: 1.8, spider: 0.7 } };
+  // a foe weighs the same behind the door as in front of us: opening a door or a chest shows work that was there all along, it never makes it more
+  function weight(G, type) { var F = FIRST[G.sc] || {}; return F[type] || F['*'] || 1; }
+  var HID = 4, FAR = 14;   // how near a hidden foe counts as; how far a walk still costs more with every step
   // turns a hero still has with h cards in hand and d played ones, one card lost per rest
   function turns(h, d) { var t = h >> 1, n = (h % 2) + (h >> 1) * 2 + d - 1; for (; n >= 2; n--) t += n >> 1; return t; }
   // the waves still to come, as the adventure page tells them: they are work ahead, so ending a wave never looks like a loss
   var AHEAD = {};
   function ahead(G) {
-    var s = D.SCEN[G.sc], P = G.pr; if (!P || !s.rules || s.id === 320) return { hp: 0, n: 0 };   // 320: nobody has to open the wrong crates
-    var key = [G.sc, G.np, G.L, Object.keys(P.f)].join(), o = AHEAD[key]; if (o) return o; o = AHEAD[key] = { hp: 0, n: 0, sh: 0 };
-    var add = function (t) { W.pub.foes(t, G.np).forEach(function (x) { var st = D.monStats(x.m, G.L, x.e); o.hp += st.hp * (1 + 0.3 * (st.shd || 0)); o.n++; o.sh = Math.max(o.sh, st.shd || 0); }); }, q = new Proxy({}, { get: function (_, k) { return k === 'place' ? add : k === 'each' ? function (t, m) { Object.keys(G.hex).forEach(function (x) { if (G.hex[x].mark === m) add(t); }); } : k === 'C' ? G.np : k === 'L' ? G.L : function () { return 0; }; } });
+    var s = D.SCEN[G.sc], P = G.pr; if (!P || !s.rules || s.id === 320) return { hp: 0, w: 0, n: 0, fear: 0 };   // 320: nobody has to open the wrong crates
+    var key = [G.sc, G.np, G.L, Object.keys(P.f)].join(), o = AHEAD[key]; if (o) return o; o = AHEAD[key] = { hp: 0, w: 0, n: 0, sh: 0, fear: 0 };
+    var add = function (t) { W.pub.foes(t, G.np).forEach(function (x) { var st = D.monStats(x.m, G.L, x.e); var h = st.hp * (1 + 0.3 * (st.shd || 0)); o.hp += h; o.w += h * weight(G, x.m); o.fear += threat(G, x.m, x.e, 0, HID); o.n++; o.sh = Math.max(o.sh, st.shd || 0); }); }, q = new Proxy({}, { get: function (_, k) { return k === 'place' ? add : k === 'each' ? function (t, m) { Object.keys(G.hex).forEach(function (x) { if (G.hex[x].mark === m) add(t); }); } : k === 'C' ? G.np : k === 'L' ? G.L : function () { return 0; }; } });
     s.rules.forEach(function (r, i) { if (!r.every && P.f[i] == null) r.do(q); }); return o;
   }
   // what a foe does on average next round to somebody d hexes away: its whole deck, card by card
@@ -9482,13 +9496,13 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     var crowd = foes.reduce(function (n, f) { return n + (f.elite ? 1.4 : 1); }, 0); v -= T.crowd * crowd * crowd / Math.max(1, live.length);   // one room after the other
     G.place.forEach(function (p) {
       if (G.rev[G.hex[p.k].room]) return;
-      if (p.L.m) { if ((s.hard || {})[p.L.m]) return; var st = D.monStats(p.L.m, G.L, p.elite), e2 = st.hp * (1 + 0.3 * (st.shd || 0)); if (!s.drink) { left += e2 * (first['*'] || 1); v -= (first[p.L.m] || first['*'] || 1) * T.foe * e2 + T.kill; } }
-      else if (p.L.boss) { var bh = D.bossHp(p.L.boss, G.L, G.np) * (1 + 0.3 * (D.bossStats(p.L.boss, G.L, G.np).shd || 0)); left += bh; v -= (s.drink ? 2.2 : 1) * T.foe * bh + T.kill; }
+      if (p.L.m) { if ((s.hard || {})[p.L.m]) return; var st = D.monStats(p.L.m, G.L, p.elite), e2 = st.hp * (1 + 0.3 * (st.shd || 0)); if (!s.drink) { left += e2 * (first['*'] || 1); v -= weight(G, p.L.m) * T.foe * e2 + T.kill; } }
+      else if (p.L.boss) { var bh = D.bossHp(p.L.boss, G.L, G.np) * (1 + 0.3 * (D.bossStats(p.L.boss, G.L, G.np).shd || 0)); left += bh; v -= (s.drink ? 2.2 : weight(G, p.L.boss)) * T.foe * bh + T.kill; }
       else if (p.L.obj) { var oh = p.L.obj.hp || 0; left += oh; v -= (first.obj || 1.4) * T.foe * oh; }
     });
-    var A0 = ahead(G); left += A0.hp; v -= T.foe * A0.hp + T.kill * A0.n;
+    var A0 = ahead(G); left += A0.hp; v -= T.foe * A0.w + T.kill * A0.n;
     if (s.drink && boss) v -= T.whole * Math.max(0, 4 * G.np - (boss.max - boss.hp));
-    var clear = T.door * 14 + T.dist * 6;   // what each hero gains when a room is won. Opening the next door shows a room still to win, so it costs nothing but the danger
+    var clear = T.door * FAR + T.dist * FAR;   // what each hero gains when a room is won. Opening the next door shows a room still to win, so it costs nothing but the danger
     var rooms = {}; G.figs.forEach(function (f) { if (f.team !== 'm' || !f.pos || (s.hard || {})[f.type]) return; var n = f.born || f.rm != null && Object.keys(G.rm || {}).filter(function (x) { return G.rm[x].indexOf(f.rm) >= 0; })[0]; if (n) rooms[n] = 1; }); v -= clear * live.length * Object.keys(rooms).length;
     v -= ((first.shut || T.shut) + clear * live.length) * Object.keys(G.hex).filter(function (k) { return G.hex[k].t === 'door' && !G.hex[k].open; }).length;   // standing before a door wins nothing
     if (s.hard) { var QQ = W.pub.Q(G); [1, 2, 3].forEach(function (n) { if (QQ.fired(n - 1) && [2, 3, 4].some(function (m) { return m > n && !QQ.fired(m - 1); })) v -= 800; }); }   // a front room down while there is work behind it: the way is cut
@@ -9506,18 +9520,20 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     });
     var on = live.filter(function (h) { return h.pos && !h.cond.inv; }), fear = 0;
     G.figs.forEach(function (f) { if (f.team !== 'm' || f.kind === 'obj' || !f.pos || f.cond.stn || f.cond.dis) return; var d = 99; on.forEach(function (h) { d = Math.min(d, E.rdist(G, f.pos, h.pos)); }); if (d < 20) fear += threat(G, f.type, f.elite, f.kind === 'boss', f.cond.imm ? d + 3 : d); });
-    G.place.forEach(function (p) { if (p.L.m && !G.rev[G.hex[p.k].room] && !(s.hard || {})[p.L.m]) fear += 0.8 * threat(G, p.L.m, p.elite, 0, 4); }); v -= T.fear * fear;
+    G.place.forEach(function (p) { var m = p.L.m || p.L.boss; if (m && !G.rev[G.hex[p.k].room] && !(s.hard || {})[m]) fear += threat(G, m, p.elite, !!p.L.boss, HID); }); v -= T.fear * (fear + A0.fear);
     // where to: foes in sight, else the goal and the doors
-    var A = AI.foes(G, live[0] || { team: 'h' }), run = /escape|reach|loot|look|pull|light|free/.test(aim.t), goal = AI.goalHexes(G);
-    if (run && goal.length) { var GF = AI.field(G, goal); live.forEach(function (h) { if (h.pos) v -= (aim.t === 'escape' ? 7 : 3) * near(G, GF, h.pos); }); }
-    if (!(run && aim.t === 'escape')) {
-      if (A.length) { var F = AI.field(G, AI.spots(A)); live.forEach(function (h) { if (h.pos) v -= T.dist * Math.max(0, near(G, F, h.pos) - (h.cls === 'warden' || h.cls === 'ratter' ? 1 : 2)); }); }
-      else if (!run && goal.length) { var DF = AI.field(G, goal); live.forEach(function (h) { if (h.pos) v -= T.door * Math.min(14, near(G, DF, h.pos)) + T.dist * 6; }); }   // never worse than with the last foe still standing: a cleared room is a gain
+    var A = AI.foes(G, live[0] || { team: 'h' }), run = /escape|reach|loot|look|pull|light|free/.test(aim.t), goal = AI.goalHexes(G), flee = aim.t === 'escape';
+    if (/311|318|325/.test(s.id) && !flee) v -= 7 * 30 * live.length; if (P && /loot|pull/.test(aim.t)) v += 3 * 30 * live.length * (P.chests.length + P.pulled.length);   // the next chest is far when one is done: that walk was ahead anyway
+    if (run && goal.length) { var GF = AI.field(G, goal); live.forEach(function (h) { if (h.pos) v -= (flee ? 7 : 3) * Math.min(30, near(G, GF, h.pos)); }); }
+    if (!flee) {
+      if (A.length) { var F = AI.field(G, AI.spots(A)), ds = live.filter(function (h) { return h.pos; }).map(function (h) { return near(G, F, h.pos); }); if (!run && Math.min.apply(null, ds) <= 4) v -= T.split * ds.filter(function (d) { return d > 6; }).length;   // nobody meets a new room alone: a friend two rounds behind is missing in this fight
+        live.forEach(function (h) { if (h.pos) v -= T.dist * Math.min(FAR, Math.max(0, near(G, F, h.pos) - (h.cls === 'warden' || h.cls === 'ratter' ? 1 : 2))); }); }
+      else if (!run && goal.length) { var DF = AI.field(G, goal); live.forEach(function (h) { if (h.pos) v -= T.door * Math.min(FAR, near(G, DF, h.pos)) + T.dist * FAR; }); }   // never worse than with the last foe still standing: a cleared room is a gain
     }
     live.forEach(function (h) { v += 0.4 * h.coins; });
     return v;
   }
-  PL.W = { foe: 2, kill: 9, rate: 3, turn: 5, hp: 0.8, low: 1.2, out: 60, dist: 1.1, door: 2.2, pers: 3, shut: 25, rest: 5, crowd: 2.5, whole: 3, fear: 1, save: 6, spare: 1.5 };
+  PL.W = { foe: 2, kill: 9, rate: 3, turn: 5, hp: 0.8, low: 1.2, out: 60, dist: 1.1, door: 2.2, pers: 3, shut: 25, rest: 5, crowd: 2.5, whole: 3, fear: 1, split: 30, save: 6, spare: 1.5 };
 
   // ---------- one hero's turn: every sensible way to play it ----------
   function mine(G, id) { return !G.done && G.phase === 'turns' && G.cur === id && G.ask && G.ask.id === id && G.ask.h !== 'block' && G.ask.h !== 'guard'; }
@@ -9584,7 +9600,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     var A = G.ask, f = E.fig(G, A.id), mv = E.validMoves(G), q = AI.choose(G); if (q.t === 'item' || A.ward) return q;
     var T = PL.W, h = f.hand.length, d = f.disc.length, val = function (hp, a, b) { return hp <= 0 ? -T.out : T.turn * Math.min(12, turns(a, b)) + 0.5 * T.turn * Math.max(0, turns(a, b) - 12) + T.hp * hp + T.low * Math.min(5, hp); };
     var one = mv.filter(function (m) { return m.t === 'block'; }), two = mv.filter(function (m) { return m.t === 'block2'; }), used = f.sel && G.phase === 'turns' && f.hand.indexOf(f.sel[0]) >= 0 ? 2 : 0;
-    var worst = function (c) { var C = D.CARD[c]; return AI.halfValue(G, f, C.top, 1) + AI.halfValue(G, f, C.bot, 0); }, o = [[val(f.hp - A.n, h, d) - drunk(G, A.n), { t: 'take' }]];
+    var worst = function (c) { var C = D.CARD[c]; return AI.halfValue(G, f, C.top, 1, 1) + AI.halfValue(G, f, C.bot, 0, 1); }, o = [[val(f.hp - A.n, h, d) - drunk(G, A.n), { t: 'take' }]];
     if (one.length) o.push([val(f.hp, h - 1, d), top(one, 1, function (m) { return -worst(m.c); })[0]]);
     if (two.length) o.push([val(f.hp, h, d - 2), top(two, 1, function (m) { return -worst(m.cs[0]) - worst(m.cs[1]); })[0]]);
     return top(o, 1, function (x) { return x[0]; })[0][1];
@@ -9595,13 +9611,20 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   var WIDE = { first: 8, second: 4, hex: 6, tgt: 3, cap: 500, fin: 8, luck: 2 }, SLIM = { first: 4, second: 2, hex: 3, tgt: 2, cap: 45 };
   function turn(G, o) {
     var id = G.ask.id, w = Object.assign({}, WIDE, o.wide), stop = o.ms ? now() + o.ms : 0, r0 = G.round, seed = o.seed || G.rs >>> 1, base = peek(G, seed, 1);
-    var ls = lines(base, id, w, stop && now() + o.ms * 0.6).slice(0, w.fin); if (!ls.length) return null; if (ls.length === 1) return ls[0];
+    var ls = lines(base, id, w, stop && now() + o.ms * 0.6), ok = gets(G, id), on = ok ? ls.filter(function (l) { return ok(l.G); }) : ls; ls = (on.length ? on : ls).slice(0, w.fin); if (!ls.length) return null; if (ls.length === 1) return ls[0];
     ls.forEach(function (l, i) {
       l.s = value(finish(copy(l.G), r0)); l.n = 1; if (stop && now() > stop) return;
       for (var k = 1; k <= w.luck; k++) { var c = peek(G, seed + k * 7717, 0), ok = 1; for (var j = 0; j < l.line.length && ok; j++) { if (!mine(c, id)) break; try { step(c, legal(c, l.line[j]) || AI.choose(c)); } catch (x) { ok = 0; } } var z = 0; while (mine(c, id) && z++ < 12) step(c, AI.choose(c)); l.s += value(finish(c, r0)); l.n++; }
     });
     ls.forEach(function (l) { l.s = l.s / (l.n || 1); }); ls = ls.filter(function (l) { return l.n; }); ls.sort(function (a, b) { return b.s - a.s; }); return ls[0];
   }
+  // on an empty floor a turn must lead somewhere: something opened, or nearer to the next door, chest, lever or exit. Only standing before a door for a friend who is still behind is allowed
+  function gets(G, id) {
+    if (!AI.calm(G)) return null; var P = G.pr || {}, n = function (S) { var p = S.pr || {}; return (p.chests || []).length + (p.looked || []).length + (p.pulled || []).length + Object.keys(S.hex).filter(function (k) { var h = S.hex[k]; return h.t === 'door' && h.open || h.ob && h.ob.lit > 0; }).length; }, F = AI.field(G, AI.goalHexes(G)), was = n(G), f = E.fig(G, id), d0 = near(G, F, f.pos);
+    if (F[f.pos] == null) return null; var wait = d0 <= 1 && Object.keys(F).some(function (k) { return !F[k] && G.hex[k].t === 'door' && E.dist(k, f.pos) <= 1 && AI.behind(G, f, k); });
+    return function (S) { var o = E.fig(S, id); return S.done ? S.done.won : wait || !AI.calm(S) || n(S) > was || !d0 && G.hex[f.pos].t !== 'door' || o && o.away || o && o.pos && near(G, F, o.pos) < d0; };
+  }
+
   function legal(G, m) { if (!G.ask) return null; var s = JSON.stringify(m); return E.validMoves(G).filter(function (x) { return JSON.stringify(x) === s; })[0] || null; }
   // cards for one hero: candidate pairs, and resting, each played through a round with the same foe cards
   function pick(G, id, o) {
@@ -9611,7 +9634,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     else {
       var p = sel.map(function (m) { return [AI.pairValue(G, h, m.cards[0], m.cards[1]), m]; }).sort(function (a, b) { return b[0] - a[0]; }), got = {};
       p.forEach(function (x) { var a = x[1].cards.slice().sort().join(), i = D.CARD[x[1].cards[0]].i, slot = c.length < N; if (!slot || got[a] > 1) return; got[a] = (got[a] || 0) + 1; c.push(x[1]); });
-      if (lr && h.hand.length <= 3) c.push(lr);
+      if (lr && h.hand.length <= 3 && !AI.calm(G)) c.push(lr);   // cards are the clock: nobody rests on an empty floor while he can still walk
     }
     var tally = c.map(function (m) { return { m: m, s: 0, n: 0 }; }), play = function (t, k) {
       var g2 = peek(G, seed + k * 991, 1), r0 = g2.round, n = 0; step(g2, t.m); if (t.m.t === 'srest') { var g3 = 0; while (g2.ask && g2.ask.h !== 'sel' && g3++ < 5) step(g2, AI.choose(g2)); }
@@ -9631,7 +9654,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   // the rest of a plan stays good as long as the table looks as foreseen: then the next answer is ready at once
   function look(G) { return JSON.stringify([G.sc, G.round, G.cur, G.ask, G.act && G.act.used, G.figs.map(function (f) { return [f.id, f.pos, f.hp, f.cond, f.armed, f.items && f.items.map(function (i) { return i.st; })]; })]); }
   var kept = {};
-  function keep(G, line) { kept = {}; var c = peek(G, 1, 1); for (var i = 0; i < line.length; i++) { if (!mine(c, G.ask.id)) return; kept[look(c)] = line[i]; step(c, line[i]); } }
+  function keep(G, line) { kept = {}; var c = peek(G, 1, 1); for (var i = 0; i < line.length; i++) { if (!mine(c, G.ask.id) || !legal(c, line[i])) return; kept[look(c)] = line[i]; step(c, line[i]); } }
   // the answer to the question on the table. o: { ms: time to think, id: which hero picks cards, pairs, samples, seed }
   PL.choose = function (G, o) {
     o = o || {}; var A = G.ask; if (!A || G.done) return null;
@@ -11333,7 +11356,7 @@ function dockSelect() {
 // the helper's pick for one hero
 function hintSel(f, quick) {   // quick: nobody asked, only the line of text needs a card
   var save = G.sel, m; if (quick) { G.sel = {}; E.liveHeroes(G).forEach(function (h) { if (h.id !== f.id) G.sel[h.id] = 1; }); }
-  try { if (!quick) { G.sel = Object.assign({}, G.sel); E.liveHeroes(G).forEach(function (h) { if (h.id !== f.id) G.sel[h.id] = 1; }); } m = quick ? AI.choose(G) : AI.plan(G); } catch (e) { m = null; }
+  try { m = quick ? AI.choose(G) : AI.plan(G, f.id); } catch (e) { m = null; }
   G.sel = save; return m && m.t === 'sel' ? m.cards : null;
 }
 // a half whose attack would find nobody while another half would do something: the first tap says so, a second tap plays it
@@ -12276,7 +12299,7 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
   // 'on' rings every step. Menu > Help > Guide.
   var GKEY = 'wickdeep-coach';
   function guideMode() { try { return localStorage.getItem(GKEY) || 'auto'; } catch (e) { return 'auto'; } }
-  function guideOn() { var m = guideMode(); if (m === 'on') return true; return !!NX.hint || !!lesson(); }
+  function guideOn() { var m = guideMode(); if (m === 'on') return true; return !!NX.hint && NX.hint === JSON.stringify(G && G.ask) + '|' + (G && G.round) || !!lesson(); }   // an old hint is over at once: the button is back for the next question
   window.WDGuide = { mode: guideMode, set: function (m) { try { localStorage.setItem(GKEY, m); } catch (e) { } nxUpdate(); }, on: guideOn, hint: function () { NX.hint = JSON.stringify(G.ask) + '|' + G.round; nxUpdate(); } };
   var RKEY = 'wickdeep-rooms-v1';
   // ---------- the first game: three small fights (D.ROOMS in scen.js), free choice, no ring unless 8 s pass without a tap ----------
@@ -12428,12 +12451,12 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
       if ((s === 'rest' || f.hand.length < 2) && $('lrbtn')) return { el: $('lrbtn'), say: who(f) + (f.hand.length < 2 ? 'Out of cards: tap Rest to get them back.' : 'Low on cards: tap Rest to get your played cards back.') };
       if (s === 'rest') s = [];   // resting is not allowed yet (fewer than 2 played cards): ring a card instead
       var c = s.filter(function (x) { return p.indexOf(x) < 0; })[0] || f.hand.filter(function (x) { return p.indexOf(x) < 0; })[0];
-      var say = p.length ? who(f) + 'Pick one more card.' : who(f) + (think && s[0] ? (D.CARD[s[0]].i <= 30 ? 'be early. ' : D.CARD[s[0]].i >= 60 ? 'let them come. ' : '') : '') + 'Tap the glowing card.';
+      var say = p.length ? who(f) + (think ? 'now ' + D.CARD[c].n + ', the glowing card.' : 'Pick one more card.') : who(f) + (think && AI.toward(G, f) ? 'no foe in sight, walk to ' + AI.toward(G, f) + '. ' : think && s[0] ? (D.CARD[s[0]].i <= 30 ? 'be early. ' : D.CARD[s[0]].i >= 60 ? 'let them come. ' : '') : '') + (think && s[0] ? 'Tap ' + D.CARD[c].n + ', the glowing card.' : 'Tap the glowing card.');
       return { el: cardBtn(c), say: say };
     }
     if (UI.useK && G.hex[UI.useK] && G.hex[UI.useK].ob ) return { el: q('#usebtn'), say: PLACE.useText(UI.useK) };   // a thing on the board is picked: say what it will do
     var m = aiMove(), fig = curFig(); if (!m) return { el: q('#pbtns .btn.go') || q('#pbtns .btn'), say: 'Tap the glowing button.' };
-    var pre = who(fig);
+    var pre = who(fig), way = AI.toward(G, fig);
     switch (m.t) {
       case 'el': return { el: btnByText(D.EL_NAME[m.e]), say: pre + 'choose an element.' };
       case 'card': if (A.h === 'haste') return { el: cardBtn(m.c), say: pre + 'one more bottom half.' }; break;
@@ -12441,12 +12464,12 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
       case 'half': {
         var el = m.basic ? q('#tray .cd[data-c="' + m.c + '"] .basic button[data-b="' + m.h + '"]') : q('#tray .cd[data-c="' + m.c + '"] .half[data-h="' + m.h + '"]'), k = halfKind(m);
         var noFoe = k === 'atk' && fig && !E.attackTargets(G, fig, E.parse(m.basic ? 'a2' : D.CARD[m.c][m.h])[0]).length;
-        return { el: el, say: pre + (k === 'move' ? 'tap the glowing ' + (!m.basic && E.parse(D.CARD[m.c][m.h])[0].jump ? 'Jump.' : 'Move to walk.') : noFoe ? 'no foe in reach. Tap the glowing Attack to ' + (A.h === 'second' ? 'end your turn.' : 'use up this card.') : k === 'atk' ? 'tap the glowing Attack.' : k === 'heal' ? 'tap the glowing Heal.' : k === 'shield' ? 'tap the glowing Shield.' : 'tap the glowing half.') };
+        return { el: el, say: pre + (k === 'move' ? 'tap the glowing ' + (!m.basic && E.parse(D.CARD[m.c][m.h])[0].jump ? 'Jump.' : way ? 'Move to walk to ' + way + '.' : 'Move to walk.') : noFoe ? 'no foe in reach. Tap the glowing Attack to ' + (A.h === 'second' ? 'end your turn.' : 'use up this card.') : k === 'atk' ? 'tap the glowing Attack.' : k === 'heal' ? 'tap the glowing Heal.' : k === 'shield' ? 'tap the glowing Shield.' : 'tap the glowing half: ' + halfWords(m.basic ? 'a2' : D.CARD[m.c][m.h]).split(/[.;,]/)[0] + '.') };
       }
       case 'hex': {
-        var h = G.hex[m.k], dt = UI.doorK === m.k || (h && (h.t === 'door' || h.ex));
+        var h = G.hex[m.k], dt = UI.doorK === m.k || (h && (h.t === 'door' && !h.open || h.ex && !/the (door|chest)/.test(way)));
         if (offBoard(m.k) && nxHex !== m.k) { nxHex = m.k; var hw = hexWorld(m.k), fw2 = fig && fig.pos ? hexWorld(fig.pos) : hw; CAM.fit = false; CAM.x = (hw.x + fw2.x) / 2; CAM.y = (hw.y + fw2.y) / 2; clampCam(); drawNow(); }   // the helper's hex is off the screen: bring it on, never ring a different hex
-        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'start' ? 'tap a glowing start hex to place your hero.' : A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'place' ? 'choose where the foe stops.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : A.h === 'cmdhex' ? askWords(A) + '.' : A.h === 'dig' ? 'tap the obstacle to break it.' : h && h.plate ? 'walk onto the floor plate: it opens the barred door.' : dt ? 'walk to the glowing ' + (h && h.ex ? 'exit.' : 'door.') : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
+        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'start' ? 'tap a glowing start hex to place your hero.' : A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'place' ? 'choose where the foe stops.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : A.h === 'cmdhex' ? askWords(A) + '.' : A.h === 'dig' ? 'tap the obstacle to break it.' : h && h.tr ? 'walk to the glowing chest and end your turn there.' : h && h.plate ? 'walk onto the floor plate: it opens the barred door.' : dt ? 'walk to the glowing ' + (h && h.ex ? 'exit.' : 'door.') : way ? 'tap the glowing tile: it is on the way to ' + way + '.' : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
       }
       case 'endturn': return { el: $('endbtn'), say: pre + 'nothing more to do: tap End turn.' };
       case 'more': return { el: hot(m.k), say: pre + 'step closer first.' };
@@ -12455,7 +12478,7 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
       case 'finish': return { el: $('finbtn'), say: 'Goal met and no foe left: finish the round.' };
       case 'tgt': { var t = E.fig(G, m.id); if (UI.aim === m.id && $('mycard')) return { el: $('mycard'), say: pre + 'turn your card.' }; if (t && t.pos && offBoard(t.pos) && nxTgt !== t.pos) { nxTgt = t.pos; var tw = hexWorld(t.pos), fw = fig && fig.pos ? hexWorld(fig.pos) : tw; CAM.fit = false; CAM.x = (tw.x + fw.x) / 2; CAM.y = (tw.y + fw.y) / 2; clampCam(); drawNow(); }   // the foe to hit is off the board view: bring it (and the hero) in
         return { el: (t && hot(t.pos)) || q('#hot .hot.atk') || q('#hot .hot'), say: pre + (A.h === 'heal' ? 'tap the glowing hero to heal.' : A.h === 'cmd' || A.h === 'cmdtgt' ? askWords(A) : 'tap the glowing foe to hit it.') }; }
-      case 'skip': return { el: btnByText('Skip'), say: pre + 'nothing in reach: tap Skip.' };
+      case 'skip': return { el: btnByText('Skip'), say: pre + (A.h === 'move' ? 'you stand well here: tap Skip.' : 'nothing in reach: tap Skip.') };
       case 'ok': return { el: btnByText('OK'), say: pre + 'stunned this turn: tap OK.' };
       case 'srest': return { el: $('srb') || btnByText('Rest') || btnByText('OK'), say: pre + 'rest: lose 1 random played card, get the others back in your hand.' };
       case 'nosrest': return { el: btnByText('No'), say: pre + 'a short rest loses 1 random played card to get the others back. Not needed yet: tap No.' };
