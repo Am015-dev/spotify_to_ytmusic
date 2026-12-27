@@ -29,7 +29,7 @@ const hitBig=(s,p,t,w)=>{if(!t||!t.alive)return 0;const f=foreOf(t),q=hugeAt(f,{
 MSN.m8={box:'x5',huge:1,size:[4,3],n:'The Meeting Point',d:'Three transports race across the mat, each to its own jump point. The enemy already waits there.',facs:[0,1],init:0,win:['Bring 2 transports out, each at its own jump point.','Destroy 2 transports.'],
   how:['The number over a transport is the jump point it must leave at: part of it within range 1.','Assist: a transport lets another one at range 1-2 take a free action.','A transport that rams another one uses no cards and takes no action that turn.'],
   squads(){const used=new Set();return [[0,1,2].map(()=>bigFit('oxcrew',['m_retro'],10,used).e).concat(mSq(0,200,{min:3,max:8,ok:P=>!P.uniq||!used.has(uname(P))})),mSq(1,250,{min:4,max:10})]},
-  setup(k){const M=G.ms,xs=[300,610,920],J=[],T=bigs(0),L=smalls(1),N=L.length;M.away=0;
+  setup(k){const M=G.ms,xs=[300,610,920],J=[],T=bigs(0),L=smalls(1),N=L.length;M.away=0;T.forEach((s,i)=>{for(const x of [s,mateOf(s)])x.name+=' '+(i+1)});
     const room=l=>{const g=3*RANGE+.5,q=40,x=l.slice().sort((a,b)=>a-b);let n=0,at=-g;for(const c of x.concat([MW()+g+q/2])){n+=Math.max(0,Math.floor((c-q/2-g-(at+g)+g+1e-6)/(q+g)));at=c+q/2}return n};
     const far=l=>l.reduce((a,t,i)=>a+near(T[i],t),0),give=l=>T.forEach((s,i)=>{s.goal=l[i].n;lg(F1(),`Transport ${i+1} must leave at jump point ${l[i].n}.`)});
     mSteps([
