@@ -1789,8 +1789,10 @@ html #modal .dlg.start .launchbar .na-play{font-size:26px!important}
 @media (max-height:620px){#bfdial .dface{gap:3px;padding:4px}#bfdial .dwin{padding:4px 6px}#bfbar{padding-top:6px;padding-bottom:calc(6px + var(--sab,0px));gap:4px}}
 
 /* the goal card: the painted frame keeps its corners at every size */
-#bfban:has([data-keep]){background:none;border:24px solid transparent;border-image:url(media/ui-panel-c.webp) 100 fill/24px stretch;border-radius:0;padding:4px 8px 8px;box-shadow:none}
+#bfban:has([data-keep]){background:#0b0920;border:24px solid transparent;border-image:url(media/ui-panel-c.webp) 100 fill/24px stretch;border-radius:0;padding:4px 8px 8px;box-shadow:none}
 #bfban:has([data-keep]){top:50%}
+/* opening card: ship name labels are hidden while it is open */
+html:has(#bfban:not([hidden]) .na-goal) #tags{visibility:hidden}
 
 /* wide screens: the two player mats beside the board */
 #bfside[hidden]{display:none}
@@ -2704,7 +2706,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
     id: 'nb-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4, group: 'UI', when: function () { return typeof BXP !== 'undefined' && typeof UI !== 'undefined'; },
     setup: function () { UI.ex = allEx(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
     checks: [
-      { kind: 'fn', name: 'every box holds as many different cards as the published one (the trader cruiser is not in yet)', fn: function () { var m = BXP.missing(); return m.join(', ') === 'Trade route 18 of 19 cards' || !m.length || m.join(', '); } },
+      { kind: 'fn', name: 'every box holds as many different cards as the published one (only the trade route box is one card short)', fn: function () { var m = BXP.missing(); return m.join(', ') === 'Trade route 18 of 19 cards' || !m.length || m.join(', '); } },
       { kind: 'tap', sel: '.bplist [data-bpsw="w1"]', name: 'leave one expansion out', state: function () { return !!UI.ex.w1; }, expect: function (a, b) { return (a && !b) || 'the switch did not move'; } },
       { kind: 'tap', sel: '[data-bpbox="w1"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 23 || b + ' cards shown'; } },
       { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }
@@ -5437,10 +5439,13 @@ BOXPAGES.push((mv,pic,H)=>[{id:'x20',title:'Expansion: Trade route',size:[112,56
 // Two ship cards (frigates): each section is a ship of its own (aft:1 on the rear one) with its cards, damage and action; energy lies on the rear card.
 // Sources: epic regulations (300 points, 2 to 5 epic points, 6 x 3 ft, set-up, obstacles in pairs), the huge-ship rows of EXPANSION-RULES.md and a public list of the damage decks.
 // OURS, because not public: base size, template lengths and angles, arcs of the guns, where a crippled section stops
-// Decks and dial energy are the printed ones (content/*.json). No Trader cruiser deck is printed anywhere we could read: that ship is off offer (pilot trader1 is hid)
+// Decks and dial energy are the printed ones (content/*.json). The Trader cruiser deck: card list and copies from a shop list and a fan list (content/x20.json)
 Object.assign(SLOTN,{Cg:'Cargo',Hp:'Hardpoint',Tm:'Team'});
 const mateOf=s=>s.mate?ship(s.mate):null,bodyOf=s=>s.body?ship(s.body):s,foreOf=s=>s.aft||s.body?mateOf(s):s,sects=s=>[foreOf(s),mateOf(foreOf(s))].filter(x=>x&&!x.body);// the cards of a huge ship: one or two
-const tank=s=>sects(s).find(x=>SHIPS[x.type].energy)||foreOf(s),cap=s=>SHIPS[tank(s).type].energy;
+const store=s=>sects(s).find(x=>SHIPS[x.type].energy)||foreOf(s);
+// energy limit: the ship card plus the number on a title (ecap); tokens above the limit go back
+const cap=s=>SHIPS[store(s).type].energy+sects(s).reduce((n,x)=>n+x.ups.reduce((a,u)=>a+(!u.gone&&!u.cov&&UPGRADES[u.id].ecap||0),0),0);
+const tank=s=>{const t=store(s);if(t.en>cap(s))t.en=cap(s);return t};
 const hup=(s,id)=>sects(s).find(x=>up(x,id)&&!x.crip),mid=s=>{const f=foreOf(s);return sub(f,mul(fwd(f.h),HGAP/2))};
 function joinUp(f){const a=mateOf(f);if(!a)return;const p=sub(f,mul(fwd(f.h),HGAP));Object.assign(a,{x:p.x,y:p.y,h:f.h,moved:f.moved});showBody(f)}
 function showBody(f){const a=mateOf(f);if(a&&a.body){a.hull=Math.max(1,f.hull-hullDmg(f));a.sh=f.sh;a.shMax=f.shMax}}// the rear target shows what is left of the whole ship
@@ -5449,7 +5454,7 @@ function hugePass(d,src,o,fn,k){const b=ship(d.body);o.hs=b.hs='a';return fn(b,(
 // ---- building the fleet ----
 on('squads',()=>{for(const s of G.ships.slice()){const T=SHIPS[s.type];if(!T.huge||T.aft)continue;s.huge=1;let a=T.two&&G.ships.find(x=>x.side===s.side&&x.type===T.two&&!x.mate);if(!a){addShip(s.side,{p:T.two||s.type+'_a',u:[]});a=G.ships[G.ships.length-1];a.own=s.own}
   a.huge=1;a.mate=s.id;s.mate=a.id;if(T.two)a.aft=1;else{a.body=s.id;a.token=true;a.ups=[]}showBody(s)}
-  for(const s of G.ships)if(s.huge&&!s.body){if(SHIPS[s.type].energy)s.en=SHIPS[s.type].energy;for(const u of s.ups)if(UPGRADES[u.id].en)u.en=UPGRADES[u.id].en}});// epic set-up: every card starts full
+  for(const s of G.ships)if(s.huge&&!s.body){if(SHIPS[s.type].energy)s.en=cap(s);for(const u of s.ups)if(UPGRADES[u.id].en)u.en=UPGRADES[u.id].en}});// epic set-up: every card starts full
 function epicSpots(){const F=G.ships.filter(s=>s.huge&&!s.aft&&!s.body);for(const side of [0,1]){const up1=side===0,h=up1?Math.PI/2:-Math.PI/2,hs=F.filter(s=>s.side===side),used=[];
     hs.forEach((s,i)=>{const x=MATX*(i+1)/(hs.length+1);Object.assign(s,{x,y:up1?HGAP+41:MAT-HGAP-41,h});joinUp(s);used.push([x-46,x+46])});
     const rest=G.ships.filter(s=>s.side===side&&!s.huge&&!s.docked),need=rest.reduce((t,s)=>t+B(s)+16,0),w=Math.min(MATX-60,Math.max(need+used.length*100,900));let x=(MATX-w)/2;const gap=Math.max(6,(w-need-used.length*92)/Math.max(1,rest.length));
@@ -5497,7 +5502,7 @@ on('acts',(s,o)=>{if(!s.huge||s.crip)return;const me=!isHuman(s.side),done=a=>(s
   if(onBar(s,'RV')&&!done('RV')&&!hx(s,'hplant')&&t.en&&sects(s).some(x=>!x.crip&&x.sh<x.shMax))o.push({a:'RV',l:'Recover',d:`Spend all ${t.en} energy of the ship: as many shields come back.`,ai:me&&sects(s).reduce((n,x)=>n+x.shMax-x.sh,0)>=Math.min(2,t.en)});
   if(onBar(s,'RI')&&!done('RI')&&!(hx(s,'hproj')&&t.en<3))o.push({a:'RI',l:'Reinforce',d:'One section gets 1 more evade against every attack this round.',opts:[0,1].map(i=>{const x=i?mateOf(foreOf(s)):foreOf(s);return {l:i?'Reinforce the stern':'Reinforce the bow',q:x.id,p:{x:x.x,y:x.y,h:x.h}}}),ai:me?(th=>th[0]+th[1]?+(th[1]>th[0]):null)([foreOf(s),mateOf(foreOf(s))].map(x=>enemiesOf(s).filter(e=>threatTo(e,e,x,x)>0).length)):null});
   if(onBar(s,'JS')&&!done('JS')&&!hx(s,'hnojam')){const r=hup(s,'t_longjam')?3:2,l=enemiesOf(s).filter(e=>!e.huge&&e.stress<2&&within(e,s,r));if(l.length)o.push({a:'JS',l:'Jam',d:`An enemy at range 1-${r} is filled up to 2 stress tokens.`,targets:l.map(e=>e.id),ai:me?l.sort((a,b)=>primary(b)-primary(a))[0].id:null})}});
-ACTS.RV=(s,x,rec,k)=>{const t=tank(s);if(!t.en)return false;rec();hkEach('recover',s);const all=t.en;let n=Math.min(all,hx(s,'hcowl')?2:99);const part=hup(s,'u_chief6'),l=()=>sects(s).filter(x=>!x.crip&&x.sh<x.shMax);let used=0;while(used<n&&l().length){const x=l().sort((a,b)=>(b.shMax-b.sh)-(a.shMax-a.sh))[0];x.sh++;used++;fx('shield',{id:x.id,n:0})}t.en=part?all-used:0;mark('recover');lg(s.side,`${sname(s)} turns energy into ${used} shield${used===1?'':'s'}.`);showBody(foreOf(s));hkSeq('recovered',k,s,all-used);return true};
+ACTS.RV=(s,x,rec,k)=>{const t=tank(s);if(!t.en)return false;rec();hkEach('recover',s);const all=t.en;let n=Math.min(all,hx(s,'hcowl')?2:99);const part=hup(s,'u_chief6'),l=()=>sects(s).filter(x=>!x.crip&&x.sh<x.shMax);let used=0;while(used<n&&l().length){const x=l().sort((a,b)=>(b.shMax-b.sh)-(a.shMax-a.sh))[0];x.sh++;used++;fx('shield',{id:x.id,n:0})}t.en=part?all-used:0;if(hup(s,'t_eel')){addEnergy(s,3);mark('eel')}mark('recover');lg(s.side,`${sname(s)} turns energy into ${used} shield${used===1?'':'s'}.`);showBody(foreOf(s));hkSeq('recovered',k,s,all-used);return true};
 ACTS.RI=(s,i,rec,k)=>{const x=i?mateOf(foreOf(s)):foreOf(s);if(i!==0&&i!==1)return false;rec();x.reinf=1;mark('reinforce');lg(s.side,`${sname(s)} reinforces its ${i?'stern':'bow'}.`);fx('token',{id:x.id,k2:'evade'});k();return true};
 ACTS.JS=(s,id,rec,k)=>{const t=ship(id);if(!t)return false;rec();jamHuge(s,t,()=>hkSeq('hugeJammed',k,s,t));return true};
 on('defRolled',(s,d,A,k)=>{if(d.reinf){const n=hkFold('reinforce',1,d);for(let i=0;i<n;i++)A.def.push('evade');mark('reinforced');lg(d.side,`${sname(d)} is reinforced: ${n} evade.`)}k()});on('cleanup',s=>{s.reinf=0;if(s.huge)s.evade=0});
@@ -5526,9 +5531,9 @@ Object.assign(DAMAGE,{
   h_pod:HD('hpod','Bridge in Panic','A friendly small or large ship takes 1 stress token. Then the enemy may stress another one. Then flip this card facedown.'),h_eng:HD('hengine','Engine Damage','Speed plus your engine damage cards is 5 or more: no action.'),
   h_proj:HD('hproj','Weak Projector','You cannot reinforce unless you have 3 energy.'),h_grid:HD('hgrid','Grid Overload','All energy of the rear section is lost. Then flip this card facedown.'),
   h_bridge:HD('hbridge','Bridge Hit','One crew card and one team card cannot be used. 3 energy: flip this card facedown.',{en:3}),h_thrust:HD('hopen','Stuck Thrusters','Everybody sees your maneuver as soon as you choose it. 1 energy: roll 1 attack die; on a hit or crit, flip this card facedown.')});
-// each deck: card and printed number of copies, 10 cards. crewq takes a team card only, crewqb (brood) crew or team. trader: OURS, kept for tests only (off offer)
+// each deck: card and printed number of copies, 10 cards. crewq takes a team card only, crewqb (brood) crew or team.
 const HDECK={};{const D={oxen:{f:'cast stab2 direct4 deck2 drive',a:'pod2 eng3 proj cowl leak3'},longf:{f:'comms deck crewq scope drive track gun2 direct2'},longa:{a:'deck grid2 crewq leak2 spine2 plant proj'},
-  marf:{f:'deck direct2 plant proj leak2 drive track gun'},mara:{a:'bridge comms deck crewq thrust2 scope spine2 gun'},brood:{f:'crewqb comms scope2 drive deckb2 clamp3',a:'stab2 off leak2 proj cowl clamp3'},trader:{f:'deck2 scope2 drive2 cargo2 crewqb2',a:'dish2 stab2 proj2 cowl2 leak2 cargo2 off2'}};
+  marf:{f:'deck direct2 plant proj leak2 drive track gun'},mara:{a:'bridge comms deck crewq thrust2 scope spine2 gun'},brood:{f:'crewqb comms scope2 drive deckb2 clamp3',a:'stab2 off leak2 proj cowl clamp3'},trader:{f:'deck2 scope2 drive2 cargo2 crewqb2',a:'dish stab2 proj cowl leak2 cargo2 off'}};
   for(const k in D){HDECK[k]={};for(const q in D[k])HDECK[k][q]=D[k][q].split(' ').flatMap(c=>{const [,n,x]=c.match(/^(\D+)(\d*)$/);return Array(+x||1).fill(n)}).join(' ')}}
 function hugeCard(d){const q=d.aft?'a':d.hs||'f',id=d.id+q;G.hd=G.hd||{};const alt=hkFold('hugeDeck',q,d);if(!G.hd[id]||!G.hd[id].length)G.hd[id]=shuffle(HDECK[d.type][alt].split(' ').map(c=>'h_'+c));return G.hd[id].pop()}
 const COVER=x=>{x.up=false};
@@ -5549,7 +5554,7 @@ on('save',d=>{if(!d.huge||d.body)return false;const m=mateOf(d);if(m&&!m.body&&m
 on('destroyed',d=>{if(!d.huge||d.body)return;const m=mateOf(d);if(m&&m.alive)hugeGone(m)});
 function hugeGone(m){m.alive=false;for(const o of G.ships){if(o.tl===m.id)o.tl=null;if(o.tl2===m.id)o.tl2=null}fx('boom',{id:m.id})}
 function hugeLost(s,t){for(const x of sects(s))x.crip=1;destroy(s,t)}
-TOKW.push(s=>!s.huge?'':s.body?`stern of ${foreOf(s).name}`+(s.reinf?', reinforced: 1 more evade':''):[SHIPS[s.type].energy?`energy ${s.en} of ${cap(s)}`:'',s.crip?'crippled: cannot fight or be targeted':'',s.reinf?'reinforced: 1 more evade':''].filter(Boolean).join(', '));
+TOKW.push(s=>!s.huge?'':s.body?`stern of ${foreOf(s).name}`+(s.reinf?', reinforced: 1 more evade':''):[SHIPS[s.type].energy?`energy ${tank(s).en} of ${cap(s)}`:'',s.crip?'crippled: cannot fight or be targeted':'',s.reinf?'reinforced: 1 more evade':''].filter(Boolean).join(', '));
 // a blast that reaches both sections of a huge ship hits one, the opponent's pick: always the section with less left
 const oneSection=t=>alive().filter(o=>{const m=o.huge&&mateOf(o);if(!m||!m.alive||m.crip)return !o.crip;if(o.crip)return false;const near=x=>polyPointDist(t,corners(x,80))-BOMB_R<=RANGE;if(!near(o)||!near(m))return true;const a=remaining(o),b=remaining(m);return a<b||a===b&&!o.aft&&!o.body});
 // ---- the computer's helm ----
@@ -5573,7 +5578,7 @@ function epicSquad(f,ex,r){const out=[],used=new Set(),l=hugeOf(f,ex);let left=3
 
 </script>
 <script>
-// ---------- the ships and cards of the five big-ship boxes (rules in huge.js). Numbers as printed (content/*.json); OURS: gun arcs; the Trader cruiser is off offer ----------
+// ---------- the ships and cards of the five big-ship boxes (rules in huge.js). Numbers as printed (content/*.json); OURS: gun arcs ----------
 // energy per speed, straight and bank printed apart; null = the dial has no such maneuver
 const hugeDial=(S,B)=>[1,2,3,4].flatMap(s=>[-1,0,1].flatMap(d=>{const e=d?B[s-1]:S[s-1];return e==null?[]:[{s,t:d?'B':'S',d,c:'w',hg:1,e}]}));
 const LONGDIAL=hugeDial([null,3,2,1],[3,2]),MARDIAL=hugeDial([3,3,2,2],[3,2]);
@@ -5585,7 +5590,7 @@ Object.assign(SHIPS,{
   marf:HUGE({n:'Marauder frigate, bow',model:'marf',ex:'x11',fac:1,two:'mara',atk:4,prim:[2,4],gun:'F',hull:8,sh:6,ep:3,acts:['RV','RI'],dial:MARDIAL}),
   mara:HUGE({n:'Marauder frigate, stern',model:'mara',ex:'x11',fac:1,aft:1,hull:8,sh:4,energy:6,ep:0,acts:['TL','CO'],dial:MARDIAL}),
   brood:HUGE({n:'Brood carrier',model:'brood',ex:'x15',fac:1,hull:9,sh:5,energy:4,ep:2,acts:['CO','RV','RI','TL'],dial:hugeDial([3,2,1,1],[2,1])}),
-  trader:HUGE({n:'Trader cruiser',model:'trader',ex:'x20',fac:2,hull:10,sh:4,energy:4,ep:2,acts:['JS','RV','RI','TL']})});
+  trader:HUGE({n:'Trader cruiser',model:'trader',ex:'x20',fac:2,hull:10,sh:4,energy:4,ep:2,acts:['JS','RV','RI','TL'],dial:hugeDial([3,2,2,1],[2,1])})});
 for(const k of ['oxen','brood','trader'])SHIPS[k+'_a']=HUGE({n:SHIPS[k].n+', stern',model:k+'_a',ex:SHIPS[k].ex,fac:SHIPS[k].fac,hull:SHIPS[k].hull,sh:SHIPS[k].sh,ep:0,acts:[]});
 addBox('x5',{oxcrew:{n:'Ox transport',ship:'oxen',ps:3,pts:30,u:['C','C','Cg','Cg','Cg']},oxen_a:{n:'Ox stern',ship:'oxen_a',ps:3,pts:0,u:[],hid:1}},{
   u_comms5:{n:'Rally Beacon',slot:'Cg',pts:4,huge:1,t:'1 energy: a friendly ship at range 1-3 loses all stress tokens and takes 1 focus token.'},
@@ -5601,8 +5606,8 @@ addBox('x5',{oxcrew:{n:'Ox transport',ship:'oxen',ps:3,pts:30,u:['C','C','Cg','C
   u_backgen:{n:'Backup Generator',slot:'Cg',pts:3,huge:1,lim:1,t:'At the end of the round, you may spend 1 energy to recover 1 shield.'},
   u_haze:{n:'Haze Emitter',slot:'Cg',pts:3,huge:1,lim:1,t:'When this ship obstructs an attack, the defender rolls 3 more defense dice instead of 1.'},
   u_booster5:{n:'Jam Amplifier',slot:'Cg',pts:4,huge:1,lim:1,t:'After you jam an enemy, you may give 1 stress token to an unstressed enemy at range 1 of it.'},
-  t_bright:{n:'Kind Lantern',slot:'Ti',pts:5,ship:'oxen',huge:1,uniq:1,t:'Reinforcing the bow gives 2 evades instead of 1.'},
-  t_gale:{n:'Winter Gale',slot:'Ti',pts:4,ship:'oxen',huge:1,uniq:1,t:'At the end of the round, if you have 1 energy or none, gain 1 energy.'},
+  t_bright:{n:'Kind Lantern',slot:'Ti',pts:5,ship:'oxen',huge:1,uniq:1,t:'Reinforcing the bow gives 2 evades instead of 1. Energy limit +2.',ecap:2},
+  t_gale:{n:'Winter Gale',slot:'Ti',pts:4,ship:'oxen',huge:1,uniq:1,t:'At the end of the round, if you have 1 energy or none, gain 1 energy. Energy limit +1.',ecap:1},
   t_longjam:{n:'Loud Whistle',slot:'Ti',pts:2,ship:'oxen',huge:1,uniq:1,t:'Your jam action reaches range 1-3.'},
   m_retro:{n:'War Refit',slot:'Mo',pts:10,ship:'oxen',huge:1,t:'+2 hull, +1 shield.',onAdd:s=>{s.hull+=2;s.sh++;s.shMax++}}});
 addBox('x6',{longbow:{n:'Longbow bow',ship:'longf',ps:4,pts:50,u:['C','Hp','Hp','Tm','Tm','Cg'],ab:'longf',t:'When attacking with your primary weapon, you may spend 1 energy to roll 1 more die.'},longst:{n:'Longbow stern',ship:'longa',ps:4,pts:40,u:['C','Hp','Tm','Cg']}},{
@@ -5638,14 +5643,14 @@ addBox('x15',{broodc:{n:'Brood carrier',ship:'brood',ps:2,pts:40,u:['C','C','Hp'
   u_corsair:{n:'Smooth Helmsman',slot:'C',pts:3,huge:1,fac:1,uniq:1,t:'Action: fly a white straight 1.'},
   u_volatile:{n:'Volatile Cargo',slot:'Cg',pts:4,huge:1,t:'After you defend, you may discard this card: every other ship at range 1 rolls 2 attack dice and suffers the result.'},
   t_dirge:{n:'Dirge of Night',slot:'Ti',pts:4,ship:'brood',huge:1,uniq:1,t:'Ships you launch have pilot skill 8 until the end of the round.'},
-  t_gates:{n:'Open Gates',slot:'Ti',pts:2,ship:'brood',huge:1,uniq:1,t:'You may launch up to 4 ships at once.'},
-  t_quiet:{n:'Quiet Threat',slot:'Ti',pts:6,ship:'brood',huge:1,uniq:1,t:'Once a round, after you lock a ship, you may remove 1 focus token, evade token or lock from it.'}});
-addBox('x20',{trader1:{n:'Trader cruiser',ship:'trader',ps:1,pts:35,u:['C','C','Hp','Tm','Cg','Cg','Cg'],hid:1},trader_a:{n:'Trader stern',ship:'trader_a',ps:1,pts:0,u:[],hid:1}},{
+  t_gates:{n:'Open Gates',slot:'Ti',pts:2,ship:'brood',huge:1,uniq:1,t:'You may launch up to 4 ships at once. Energy limit +1.',ecap:1},
+  t_quiet:{n:'Quiet Threat',slot:'Ti',pts:6,ship:'brood',huge:1,uniq:1,t:'Once a round, after you lock a ship, you may remove 1 focus token, evade token or lock from it. Energy limit +2.',ecap:2}});
+addBox('x20',{trader1:{n:'Trader cruiser',ship:'trader',ps:1,pts:35,u:['C','C','Hp','Tm','Cg','Cg','Cg']},trader_a:{n:'Trader stern',ship:'trader_a',ps:1,pts:0,u:[],hid:1}},{
   u_heavyt:{n:'Heavy Laser Turret',slot:'Hp',pts:5,ship:'trader',huge:1,en:2,t:'Attack (2 energy): attack 4, range 2-3, in any direction.',wpn:WPN(4,[2,3],{cost:2,arc:'T'})},
-  u_quarter:{n:'Quartermaster',slot:'C',pts:2,huge:1,ships:['trader','longf'],uniq:1,t:'At the end of the round, you may spend 1 energy to swap one of your crew or team cards for another that costs as much or less.'},
-  t_queen:{n:'Trade Queen',slot:'Ti',pts:2,ship:'trader',huge:1,uniq:1,addSlots:['C','Tm'],rm1:'Cg',t:'You gain a crew slot and a team slot and lose a cargo slot.'},
-  t_tusk:{n:'Crooked Tusk',slot:'Ti',pts:5,ship:'trader',huge:1,uniq:1,t:'When defending with a reinforced section, you may add 1 more evade. Then it is no longer reinforced.'},
-  t_eel:{n:'Hungry Eel',slot:'Ti',pts:1,ship:'trader',huge:1,uniq:1,t:'When you take a recover action, gain 3 energy first.'},
+  u_quarter:{n:'Quartermaster',slot:'C',pts:2,huge:1,fac:2,uniq:1,t:'At the end of the round, you may spend 1 energy to swap one of your crew or team cards for another that costs as much or less.'},
+  t_queen:{n:'Trade Queen',slot:'Ti',pts:2,ship:'trader',huge:1,uniq:1,addSlots:['C','Tm'],rm1:'Cg',t:'You gain a crew slot and a team slot and lose a cargo slot. Energy limit +1.',ecap:1},
+  t_tusk:{n:'Crooked Tusk',slot:'Ti',pts:5,ship:'trader',huge:1,uniq:1,t:'When defending with a reinforced section, you may add 1 more evade. Then it is no longer reinforced. Energy limit +2.',ecap:2},
+  t_eel:{n:'Hungry Eel',slot:'Ti',pts:1,ship:'trader',huge:1,uniq:1,t:'After you take a recover action, gain 3 energy. Energy limit -1.',ecap:-1},
   u_quick20:{n:'Hidden Magazine',slot:'Cg',pts:3,huge:1,lim:1,t:'When attacking, you may discard this card to roll 2 more attack dice.'},
   u_container:{n:'Loose Container',slot:'Cg',pts:2,huge:1,ships:['trader','oxen'],lim:1,t:'At the end of the Activation phase, you may discard this card to leave a container beside you. It is an obstacle like a debris cloud.'},
   u_aimteam:{n:'Marksman Crew',slot:'Tm',pts:1,huge:1,t:'When attacking, you may change 1 hit to a crit.'}});
@@ -5677,7 +5682,7 @@ ACTS.KS=(s,x,rec,k)=>{rec();mark('corsair');hugeMove(foreOf(s),{s:1,t:'S',d:0,c:
 on('acted',(s,a,was,k)=>{const c=s.huge&&s.alive&&hup(s,'m_autom');if(!c||once(c,'autom')||a==='RV'||a==='RI'||!tank(s).en)return k();const l=actionsFor(s).concat(sects(s).filter(x=>x!==s).flatMap(x=>actionsFor(x))).filter(x=>x.a==='RI'||x.a==='RV'&&tank(s).en>1);if(!l.length)return k();
   const o=l.flatMap(x=>x.opts?x.opts.map((y,i)=>({l:y.l,go:()=>ACTS.RI(foreOf(s),i,()=>{},k)})):[{l:'Recover',go:()=>ACTS.RV(s,0,()=>{},k)}]),go=x=>{setOnce(c,'autom');tank(s).en--;mark('autom');x.go()};if(isHuman(s.side))return ask(s.side,'autom','Practised Drills','Spend 1 energy for one more action?',o.map((x,i)=>({k:''+i,l:x.l})).concat([{k:'-',l:'No'}]),a=>a==='-'?k():go(o[+a]));inDanger(foreOf(s))?go(o.find(x=>/bow/.test(x.l))||o[0]):k()});
 on('hugeJammed',(s,t,k)=>{if(!hup(s,'u_booster5'))return k();const l=alive().filter(o=>o.side===t.side&&o!==t&&!o.huge&&!o.stress&&within(o,t,1));if(!l.length)return k();const go=o=>{if(!o)return k();mark('booster5');lg(s.side,`The jamming spreads to ${sname(o)}: 1 stress.`);addStress(o);flushStress(k)};if(isHuman(s.side))return askShip(s.side,'booster5','Jam Amplifier','Which ship next to it gets 1 stress token?',l.map(o=>o.id),'Nobody',go);go(l[0])});
-on('recover',s=>{if(hup(s,'t_eel')){addEnergy(s,3);mark('eel')}const c=hup(s,'u_repairc'),t=tank(s),x=c&&sects(s).find(x=>x.dmg.some(d=>!d.up));if(x&&t.en>1){t.en--;x.dmg.splice(x.dmg.findIndex(d=>!d.up),1);mark('repairc');lg(s.side,`${sname(x)}'s mech clears 1 damage card.`)}});
+on('recover',s=>{const c=hup(s,'u_repairc'),t=tank(s),x=c&&sects(s).find(x=>x.dmg.some(d=>!d.up));if(x&&t.en>1){t.en--;x.dmg.splice(x.dmg.findIndex(d=>!d.up),1);mark('repairc');lg(s.side,`${sname(x)}'s mech clears 1 damage card.`)}});
 on('recovered',(s,left,k)=>{if(hup(s,'t_tire')){const x=sects(s).filter(x=>!x.crip&&x.sh<x.shMax).sort((a,b)=>a.sh-b.sh)[0];if(x){x.sh++;mark('tire');fx('shield',{id:x.id,n:0});lg(s.side,`${sname(x)} gets 1 more shield.`)}}k()});
 on('acted',(s,a,was,k)=>{const o=a==='CO'&&s.huge&&up(s,'t_harbour')&&!once(s,'harbour');if(!o)return k();setOnce(s,'harbour');const l=(typeof cmdTargets==='function'?cmdTargets(s,isHuman(s.side)?0:1):[]);if(!l.length)return k();const go=t=>{if(!t)return k();mark('harbour');lg(s.side,`${sname(s)} commands ${sname(t)} as well.`);offerFree(t,x=>x.a!=='CO','command',`${t.name}: free action`,`${s.name} lets ${t.name} take 1 free action.`,()=>k())};if(isHuman(s.side))return askShip(s.side,'harbour','Blue Harbour','Which second ship may act?',l.map(o=>o.id),'Nobody',go);go(l[0])});
 on('locked',(s,t,k)=>{const o=s.huge&&hup(s,'t_quiet');if(!o||once(o,'quiet'))return k();const l=[t.focus>0&&'focus',t.evade>0&&'evade',t.tl&&'lock'].filter(Boolean);if(!l.length)return k();const go=x=>{if(x!=='-'){setOnce(o,'quiet');x==='lock'?(t.tl=t.tl2||null,t.tl2=null):t[x]--;mark('quiet');lg(s.side,`${sname(t)} loses ${x==='lock'?'its lock':x==='focus'?'a focus token':'an evade token'}.`)}k()};if(isHuman(s.side))return ask(s.side,'quiet','Quiet Threat',`What does ${t.name} lose?`,l.map(x=>({k:x,l:{focus:'A focus token',evade:'An evade token',lock:'Its target lock'}[x]})).concat([{k:'-',l:'Nothing'}]),go);go(l[0])});
@@ -9173,7 +9178,7 @@ const BXP=(function(){
   const COND={omen:'x19',faith:'x19',pinned:'x19',debt:'x19',copyps:'x22',copyab:'x22',barb:'x22',rattled:'x24',scrambled:'x25',protogun:'x25'};
   const exOf=c=>c.ex||'base',facOf=P=>P.fac!=null?P.fac:SHIPS[P.ship].fac!=null?SHIPS[P.ship].fac:P.ship==='lancer'?0:1;
   const stern=t=>/_a$/.test(t);   // the stern half of a one-card ship is no card of its own
-  const ships=b=>Object.keys(SHIPS).filter(t=>exOf(SHIPS[t])===b&&t!=='envoy'&&!stern(t)&&t!=='trader');
+  const ships=b=>Object.keys(SHIPS).filter(t=>exOf(SHIPS[t])===b&&t!=='envoy'&&!stern(t));
   const art=(t,f)=>{let u=null;try{u=paintedShip({type:t})||V3.art&&(V3.art[t+':'+FACTIONS[f].col]||V3.art[t+':0'])}catch(e){}return u?`<img src="${u}" alt="" draggable="false">`:''};
   const stats=T=>`Attack ${T.atk}, agility ${T.agi}, hull ${T.hull}, shields ${T.sh}`;
   function groups(b){const P=Object.keys(PILOTS).filter(k=>exOf(PILOTS[k])===b&&!PILOTS[k].tk&&!PILOTS[k].hid&&!stern(PILOTS[k].ship)),U=Object.keys(UPGRADES).filter(k=>exOf(UPGRADES[k])===b),g=[];
@@ -9183,10 +9188,8 @@ const BXP=(function(){
     const dmg=b==='base'?'x':b==='x13'?'x2':'',deck=[];if(dmg)for(const k in DAMAGE)for(let i=0;i<(DAMAGE[k][dmg]||0);i++)deck.push('d:'+k);
     for(const t of ships(b))if(HDECK[t])for(const q in HDECK[t])HDECK[t][q].split(' ').forEach(c=>deck.push('d:h_'+c));
     g.push({k:'dmg',l:'Damage cards',ids:deck,extra:1,note:dmg?'The published deck has 33 cards, too.':'The printed decks, card for card.'});
-    if(b==='x20')g.push({k:'notyet',l:'Not in the game yet',ids:['n:trader'],extra:1});
     return g.filter(x=>x.ids.length)}
   function card(id){const k=id.slice(2),t=id[0];
-    if(t==='n')return {n:'Trader cruiser',ty:'The huge ship of this box',x:'Its damage cards and ship card could not be read, so it cannot be played. The cards made only for it wait with it.'};
     if(t==='p'){const P=PILOTS[k],T=SHIPS[P.ship],s=[...new Set(P.u)].map(x=>(SLOTN[x]||x).toLowerCase());return {n:P.n,ty:`${T.n}, ${FACTIONS[facOf(P)].n}`,pic:art(P.ship,facOf(P)),x:P.t||'No ability of its own.',y:[['Pilot skill',`${P.ps}, costs ${P.pts} points`]],foot:[stats(T)+'.',s.length?'Room for: '+s.join(', ')+'.':'No upgrade cards.',P.uniq?'Only one of this pilot in a squadron.':'You may fly several of these.']}}
     if(t==='u'){const U=UPGRADES[k],sh=U.ships||(U.ship?[U.ship]:[]);return {n:U.n,ty:`${SLOTN[U.slot]||U.slot}, costs ${U.pts} points`,x:U.t,foot:[sh.length?'Only for: '+sh.map(x=>SHIPS[x].n).join(', ')+'.':'',U.fac!=null?'Only for the '+FACTIONS[U.fac].n+'.':'',U.facs?'Only for the '+U.facs.map(f=>FACTIONS[f].n).join(' and the ')+'.':'',U.takes?`Takes ${U.takes} slots of its kind.`:'',U.uniq?'Only one in a squadron.':''].filter(Boolean)}}
     if(t==='c')return {n:CONDN[k].n,ty:'Condition, lies beside a ship',x:CONDN[k].t};
@@ -11081,7 +11084,9 @@ function banner(h,ms){if(!ban)return;const now=performance.now();if(!ban.hidden&
   ms=ms>=1e9?ms:Math.max(ms||0,readMs(h));BF.banMs=ms;BF.banUntil=now+Math.min(ms,readMs(h));ban.innerHTML=h;ban.hidden=false;ban.classList.remove('top');ban.classList.remove('go');void ban.offsetWidth;ban.classList.add('go');clearTimeout(BF.banT);
   BF.banT=setTimeout(()=>{ban.hidden=true;BF.banUntil=0;const n=(BF.banQ||[]).shift();if(n)setTimeout(()=>banner(n[0],n[1]),250)},ms);ban.dataset.py='';placeBan()}
 // keep the timed banner off the ships and fully on screen: it sits low (above the bottom bar) when it can, else the first free height; it only moves when it would cover a ship
-function placeBan(){if(!ban||ban.hidden||ban.querySelector('[data-keep]')){if(ban){ban.style.left=ban.style.top=ban.style.transform=ban.style.transition=ban.style.maxWidth=''}return}
+function placeBan(){// the opening card stays above the button bar, so it never covers Start
+  if(ban&&!ban.hidden&&ban.querySelector('.na-goal')){const bt=bar&&!bar.hidden?bar.getBoundingClientRect().top-ov.getBoundingClientRect().top:ov.clientHeight;ban.style.left=ban.style.maxWidth='';ban.style.transform='translate(-50%,0)';ban.style.top=Math.max(8,(bt-ban.offsetHeight)/2)+'px';clearTimeout(BF.placeT);BF.placeT=setTimeout(placeBan,260);return}
+  if(!ban||ban.hidden||ban.querySelector('[data-keep]')){if(ban){ban.style.left=ban.style.top=ban.style.transform=ban.style.transition=ban.style.maxWidth=''}return}
   if(!(typeof v3==='function'&&v3()&&G))return;const o=ov.getBoundingClientRect(),c=V3.r.domElement.getBoundingClientRect(),dx=c.left-o.left,dy=c.top-o.top,Wd=o.width,Ht=o.height;if(!(Wd>0))return;
   const m=8,bt=bar&&!bar.hidden?bar.getBoundingClientRect().top-o.top:Ht;ban.style.transition='none';ban.style.maxWidth=(Wd-2*m)+'px';ban.style.transform='none';ban.style.left='0px';const w=ban.offsetWidth,h=ban.offsetHeight;
   const rs=[];for(const s of alive()){try{const p=XY(s),q=px(p.x,p.y,1);rs.push([q[0]+dx,q[1]+dy,shipR(s)*1.15+4])}catch(e){}}
