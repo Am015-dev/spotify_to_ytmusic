@@ -61,7 +61,7 @@
         G.bdeck = G.bdeck.filter(function (b) { return !/^trk/.test(BON[b].test.t); }); tiles = tiles.filter(function (y) { return !y.some(function (g) { return /^trk/.test(GOL[g].test.t); }); });
       } else if (G.box.x6) G.hb = { deck: DATAX.x6.minis.map(function (b) { return b.id; }), disc: [], gar: [[], [], [], [], []], back: [] };
       if (G.box.short) G.cubes = G.cubes.map(function (n) { return n - 1; });
-      if (G.box.x3) G.bdeck = G.bdeck.filter(function (b) { var t = BON[b].test; return !(t.t === 'word' && t.w.indexOf('Dawn') >= 0); });   // the card for names from the sky stays in the box when these birds are in
+      if (G.box.x3) G.bdeck = G.bdeck.filter(function (b) { var t = BON[b].test; return !(t.t === 'word' && t.w.indexOf('Dawn') >= 0); });   // the sky-names card stays in the box
       if (G.box.pair && opts.seats.length === 2) { G.pair = { m: PMAP.map(function () { return null; }), sp: [0, 0], at: [0, 0] }; tiles = DATAX.x3.pair.tiles; } else delete G.box.pair;
       if (opts.seats.some(function (o) { return o.kind === 'automa'; })) tiles = tiles.filter(function (y) { return !/m-edge|odd-/.test(y); });   // count unknown
     }
