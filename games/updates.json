@@ -1,6 +1,21 @@
 [
  {
   "date": "2026-12-27",
+  "game": "tidewake",
+  "title": "A sea in 3D",
+  "items": [
+   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
+   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found",
+   "The gate, the wave, the whirlpool and the five cannons work as printed",
+   "Each has its own switch, under Play or Boxes and cards",
+   "Three lessons show how they work",
+   "Ships and leviathans now sail a 3D sea, on the phone and the laptop.",
+   "The mark where your other turns end is larger."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "sands-of-qamar",
   "title": "Learn it in four stages",
   "items": [
@@ -186,19 +201,6 @@
    "Questions name the right players again.",
    "The big door opens a portal when you hold one.",
    "Headgear from every box can now be counted as footgear and back."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "tidewake",
-  "title": "Deepwater Perils are back",
-  "items": [
-   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
-   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found",
-   "The gate, the wave, the whirlpool and the five cannons work as printed",
-   "Each has its own switch, under Play or Boxes and cards",
-   "Three lessons show how they work"
   ],
   "check": ""
  },
