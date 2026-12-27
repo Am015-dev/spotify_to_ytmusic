@@ -717,7 +717,7 @@ var WHT = (function () {
     if (P.step === 2 && P.ghost && P.ghost.length && P.primary) return k === 'animals' ? 'Tap the lit pen to place it' : turns(P) ? (P.turn.n > 1 ? 'Tap the piece to turn it, or build here' : 'Build it here, or tap another space') : 'Tap the lit spot to build';
     if (k === 'build' || k === 'freeBuild') {
       if (!U.bld) return 'Pick a pen: bigger pens hold bigger animals';
-      return 'Tap a lit space to place it';
+      return ({ kiosk: 'Pays 1 money per neighbour at a break. ', pavilion: 'Gives +1 appeal. ', petting: 'For farm friends. ' }[String(U.bld).replace('+', '')] || '') + 'Tap a lit space to place it';
     }
     if (k === 'animals') {
       if (Object.keys(P.hex).length) return 'Tap a lit pen to move it in';
