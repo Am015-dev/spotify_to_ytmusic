@@ -26,7 +26,7 @@
   // ---- setup ----
   VT.newGame = function (o) {
     o = o || {};
-    var G = { v: 1, rs: (o.seed == null ? (Date.now() & 0xffffff) : o.seed) >>> 0, np: o.lone ? (o.lone === 'solo' ? 1 : 2) : o.team ? (o.np === 6 ? 6 : 4) : Math.max(2, Math.min(5, o.np || 2)), cur: 0, turn: 0, phase: 'play', pend: null, log: [], ender: -1, left: -1, lastPlayed: null };
+    var G = { v: 1, rs: (o.seed == null ? Math.floor(Math.random() * 0x1000000) : o.seed) >>> 0, np: o.lone ? (o.lone === 'solo' ? 1 : 2) : o.team ? (o.np === 6 ? 6 : 4) : Math.max(2, Math.min(5, o.np || 2)), cur: 0, turn: 0, phase: 'play', pend: null, log: [], ender: -1, left: -1, lastPlayed: null };
     G.seed = G.rs;
     if (o.lone && D.MAPS[o.map] && D.MAPS[o.map].SEAS) o.map = null;   // the book of the Open Sea does not say how Nemo sails there
     G.map = D.mapsFor(G.np).indexOf(o.map) >= 0 ? o.map : D.mapsFor(G.np)[0]; VT.useMap(G.map);
