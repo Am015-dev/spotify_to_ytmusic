@@ -1,0 +1,337 @@
+{
+ "box": "x37",
+ "printed": 24,
+ "in_source": 24,
+ "geometry": "Right isosceles triangle, half of a square tile cut along a diagonal. W and N = the two short legs (right angle in the north-west), D = the long side. Tiles cannot be flipped. Two sets of 12, marked 1 (magazine set) and 2 (shop set).",
+ "rules": [
+  "Each player is dealt 2 half tiles face down (variant: pick them openly, last player first).",
+  "On your turn you may play one of your half tiles instead of drawing a square one; features must match and at least one short leg must touch a placed tile (not only a corner).",
+  "A long side never lies against a square tile's side.",
+  "Game ends after the turn that places the last square tile; unplayed half tiles are lost.",
+  "A priory counts as complete when the 8 spaces round it are filled, half tiles included; a half tile counts 1 point; two half tiles in one square count 1 point together.",
+  "Hill, vineyard, flock and field-sign features are ignored if that box is off; a hill half tile draws a square tile face down under itself, shared by a later second half."
+ ],
+ "cards": [
+  {
+   "key": "half1_lane_farm",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "road",
+    "N": "field",
+    "D": "field"
+   },
+   "shield": false,
+   "text": "road enters from the west leg and ends at a farmhouse; one field",
+   "source": "photo"
+  },
+  {
+   "key": "half1_priory",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "field",
+    "N": "field",
+    "D": "field"
+   },
+   "shield": false,
+   "text": "priory in the middle of one field",
+   "source": "photo",
+   "special": "priory"
+  },
+  {
+   "key": "half1_gate_north",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "city",
+    "N": "road",
+    "D": "field"
+   },
+   "shield": false,
+   "text": "town on the west leg; road from the north leg ends at its gate; the road cuts the field in two",
+   "source": "photo"
+  },
+  {
+   "key": "half1_two_stubs",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "road",
+    "N": "road",
+    "D": "field"
+   },
+   "shield": false,
+   "text": "two road ends: one from the west at a farmhouse, one from the north in a wood; not joined; one field",
+   "source": "photo"
+  },
+  {
+   "key": "half1_gate_bend",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "road",
+    "N": "city",
+    "D": "field"
+   },
+   "shield": false,
+   "text": "town on the north leg; road from the west bends into its gate; road cuts off a field piece between road and town",
+   "source": "photo"
+  },
+  {
+   "key": "half1_bend",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "road",
+    "N": "road",
+    "D": "field"
+   },
+   "shield": false,
+   "text": "one road from west to north; corner field and outer field",
+   "source": "photo"
+  },
+  {
+   "key": "half1_town_west",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "city",
+    "N": "field",
+    "D": "field"
+   },
+   "shield": false,
+   "text": "town on the west leg; one field",
+   "source": "photo"
+  },
+  {
+   "key": "half1_town_corner",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "city",
+    "N": "city",
+    "D": "field"
+   },
+   "shield": false,
+   "text": "one town joined over both legs; field on the long side",
+   "source": "photo"
+  },
+  {
+   "key": "half1_gate_village",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "city",
+    "N": "road",
+    "D": "field"
+   },
+   "shield": false,
+   "text": "town on the west leg; road from the north ends at a village, not at the town; one field around the road end",
+   "source": "photo"
+  },
+  {
+   "key": "half1_town_north_wood",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "field",
+    "N": "city",
+    "D": "field"
+   },
+   "shield": false,
+   "text": "town on the north leg; one field with a wood and animals",
+   "source": "photo"
+  },
+  {
+   "key": "half1_town_north_stub",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "road",
+    "N": "city",
+    "D": "field"
+   },
+   "shield": false,
+   "text": "town on the north leg; road from the west ends in a wood; one field",
+   "source": "photo"
+  },
+  {
+   "key": "half1_two_towns",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "city",
+    "N": "city",
+    "D": "field"
+   },
+   "shield": false,
+   "text": "two separate towns, west and north; one field between them",
+   "source": "photo"
+  },
+  {
+   "key": "half2_town_road",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "city",
+    "N": "road",
+    "D": "road"
+   },
+   "shield": false,
+   "text": "town on the west; road runs from the north leg to the long side; field between town and road, field beyond the road",
+   "source": "photo"
+  },
+  {
+   "key": "half2_hill_road",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "field",
+    "N": "road",
+    "D": "road"
+   },
+   "shield": false,
+   "text": "road from north to long side; hill with rocks and a red flag on the west part",
+   "source": "photo",
+   "special": "hill"
+  },
+  {
+   "key": "half2_town_shield",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "city",
+    "N": "city",
+    "D": "field"
+   },
+   "shield": true,
+   "text": "one town over both legs with a shield; field on the long side",
+   "source": "photo"
+  },
+  {
+   "key": "half2_vineyard",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "field",
+    "N": "road",
+    "D": "field"
+   },
+   "shield": false,
+   "text": "road from the north ends at a hut; vineyard; one field",
+   "source": "photo",
+   "special": "vineyard"
+  },
+  {
+   "key": "half2_town_long",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "field",
+    "N": "field",
+    "D": "city"
+   },
+   "shield": false,
+   "text": "town on the long side only; one field over both legs",
+   "source": "photo"
+  },
+  {
+   "key": "half2_sheep_bend",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "road",
+    "N": "field",
+    "D": "road"
+   },
+   "shield": false,
+   "text": "road from west to long side; sheep in the north field (drawn flock)",
+   "source": "photo",
+   "special": "flock drawing"
+  },
+  {
+   "key": "half2_gate_long",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "city",
+    "N": "field",
+    "D": "road"
+   },
+   "shield": false,
+   "text": "town on the west; road from the long side ends at its gate",
+   "source": "photo"
+  },
+  {
+   "key": "half2_north_road_bend",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "road",
+    "N": "city",
+    "D": "road"
+   },
+   "shield": false,
+   "text": "town on the north; road from west to long side below it, not joined to the town",
+   "source": "photo"
+  },
+  {
+   "key": "half2_gate_north_big",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "city",
+    "N": "road",
+    "D": "city"
+   },
+   "shield": false,
+   "text": "town joined west and long side; road from the north ends at its gate",
+   "source": "photo"
+  },
+  {
+   "key": "half2_north_gate_long",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "field",
+    "N": "city",
+    "D": "road"
+   },
+   "shield": false,
+   "text": "town on the north; road from the long side ends at its gate",
+   "source": "photo"
+  },
+  {
+   "key": "half2_field_sign",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "field",
+    "N": "field",
+    "D": "field"
+   },
+   "shield": false,
+   "text": "field sign of the any-kind type on a hay square; one field",
+   "source": "photo",
+   "special": "field sign: any (universal)"
+  },
+  {
+   "key": "half2_all_town",
+   "kind": "half tile",
+   "copies": 1,
+   "edges": {
+    "W": "city",
+    "N": "city",
+    "D": "city"
+   },
+   "shield": true,
+   "text": "all town with a shield",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "whether the drawn animals on half1_town_north_wood have any rule"
+ ],
+ "notes": "Edges cross-checked against a mod's tile data: all 24 match by edge mix."
+}

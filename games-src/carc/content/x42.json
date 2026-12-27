@@ -1,0 +1,72 @@
+{
+ "box": "x42",
+ "printed": 4,
+ "in_source": 4,
+ "cards": [
+  {
+   "key": "x42_t01",
+   "kind": "double-length market tile",
+   "copies": 1,
+   "edges": {
+    "left_square_N": "F",
+    "right_square_N": "?",
+    "right_E": "C",
+    "right_S": "F",
+    "left_S": "F",
+    "left_W": "R"
+   },
+   "text": "lane from the left end into the town on the right; bonus badge +2 (hide badge, tanners)",
+   "source": "photo"
+  },
+  {
+   "key": "x42_t02",
+   "kind": "double-length market tile",
+   "copies": 1,
+   "edges": {
+    "left_square_N": "C",
+    "right_square_N": "?",
+    "right_E": "C",
+    "right_S": "F",
+    "left_S": "F",
+    "left_W": "R"
+   },
+   "text": "lane from the left end into the town on the right; bonus badge +4 (priory badge)",
+   "source": "photo"
+  },
+  {
+   "key": "x42_t03",
+   "kind": "double-length market tile",
+   "copies": 1,
+   "edges": {
+    "left_square_N": "C",
+    "right_square_N": "?",
+    "right_E": "C",
+    "right_S": "F",
+    "left_S": "F",
+    "left_W": "R"
+   },
+   "text": "lane from the left end into the town on the right; bonus badge +1 (coin badge)",
+   "source": "photo"
+  },
+  {
+   "key": "x42_t04",
+   "kind": "double-length market tile",
+   "copies": 1,
+   "edges": {
+    "left_square_N": "F",
+    "right_square_N": "?",
+    "right_E": "C",
+    "right_S": "F",
+    "left_S": "F",
+    "left_W": "R"
+   },
+   "text": "lane from the left end into the town on the right; bonus badge +3 (shield badge)",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "north edge of the right square (town touches the corner)",
+  "which badge belongs to which trade by name",
+  "rule sheet not in the mods read"
+ ]
+}

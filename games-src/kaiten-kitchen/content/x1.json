@@ -1,0 +1,20 @@
+{
+ "box": "x1",
+ "printed": 4,
+ "in_source": 0,
+ "cards": [
+  {
+   "key": "soy",
+   "kind": "extra set",
+   "copies": 4,
+   "points": 4,
+   "colour": "orange in the later box; original promo card colour ?",
+   "text": "At round end, if your counter has the most different card colours (ties included), this card scores 4.",
+   "source": "later stand-alone box card (photo); count 4 from the repo's fan list"
+  }
+ ],
+ "unknown": [
+  "the promo card itself is in no mod searched; its colour and exact wording",
+  "number of copies of the original promo not seen on a picture"
+ ]
+}
