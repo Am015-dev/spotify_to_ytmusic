@@ -797,6 +797,8 @@ html.slip:not(.ph) #bd>#acts{display:flex!important;flex-flow:row wrap;align-con
 #bd>#selinfo{position:absolute!important;z-index:6;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}#bd>#selinfo .cof{display:flex;align-items:center;justify-content:center;gap:10px;height:100%;background:none!important}#bd>#selinfo .cof *{color:#14202c!important;font-size:18px!important}#bd>#selinfo .cof .chipb{width:58px;height:40px;min-height:0;font-size:24px!important;background:#fff!important}#bd:has(>#selinfo .cof) #pz .tray:has(.die.sel){align-items:flex-start}
 html.slip #bd>#acts:empty{display:none!important}html.slip.ph #bd>#acts{background:none;border:0;padding:3px 2px}
 html.slip:not(.ph) #bd>#says{display:flex!important;flex-flow:row wrap;align-content:center;justify-content:center;gap:6px;padding:4px;overflow:auto}html.slip:not(.ph) #bd>#says:has(.say:nth-of-type(6)){align-content:start}html.slip #bd>#says:empty{display:none!important}
+/* the phrases box is three rows (ui2.js offers fewer phrases once something was said): never cut at the top or bottom */
+html.slip:not(.ph) #bd>#says{align-content:safe center;gap:4px}html.slip:not(.ph) #bd>#says>*{min-height:38px!important;margin:0!important;padding-top:0!important;padding-bottom:0!important;line-height:1.1}html.slip:not(.ph) #bd>#says>.sbub{flex:1 1 calc(50% - 4px);min-width:0;box-sizing:border-box;text-align:center}
 html.slip.fabrief:not(.ph) #pz .tray.p .die.used,html.slip #pz .tray .who{visibility:hidden}
 #bd.ending>#promptDock,#bd.ending>#acts,#bd.ending>#says{visibility:hidden}
 @media (min-width:700px){html.slip:not(.ph) .gx-main{grid-template-rows:minmax(0,1fr) 56px!important}
@@ -6719,10 +6721,10 @@ FA.DATA = {
   },
   abilities: {
     "antic": {"name":"Second Look","text":"Each round the first player may reroll one die. Do it before placing."},
-    "adapt": {"name":"Flip Side","text":"Once per game, flip one unplaced die to its opposite face."},
+    "adapt": {"name":"Flip Side","text":"Once per game for each of you: turn one unplaced die to its opposite face."},
     "mastery": {"name":"Twin Thrust","text":"Equal engine dice earn a reroll token, if one is left."},
     "control": {"name":"Steady Hands","text":"Equal axis dice earn a coffee token, if one is left."},
-    "sync": {"name":"Cross-Check","text":"Once a round, after a gear die and a flap die, roll the traffic die. The co-pilot places it as an extra die."},
+    "sync": {"name":"Cross-Check","text":"Once a round, after a gear die and a flap die, roll the traffic die. The co-pilot places it on any free space, either colour, as an extra die."},
     "together": {"name":"Hand-Over","text":"Once a round, each of you puts a die here. Swap the values, then take them back."}
   },
   crew: [
@@ -9227,10 +9229,10 @@ function renderDock() {
   // briefing phrases
   const sy = $('#says'); if (sy) { sy.innerHTML = ''; if (G.phase !== 'brief') UI.sayAll = false; if (G.phase === 'brief') {
     if (isPh() && document.documentElement.classList.contains('ph-p')) sy.appendChild(h('p.srule', 'After the roll: silence. Your placed dice do the talking.' + (G.ai[1 - (typeof v === 'number' && v >= 0 ? v : 0)] ? ' ' + name(1 - (typeof v === 'number' && v >= 0 ? v : 0)) + ' (computer) goes by the panel, not by phrases.' : '')));
-    for (const s of [0, 1]) for (const c of G.say[s]) sy.appendChild(h('span.sbub.' + (s ? 'c' : 'p'), (who(s) === 'You' ? 'You said' : name(s) + ' says') + ': “' + SAYT[c] + '”'));   // what was said first, so a tapped phrase never just vanishes
-    // the phrases that fit this round first (the same advice the computer crew would give), at most four unless "More phrases" is open
+    for (const s of [0, 1]) if (G.say[s].length) sy.appendChild(h('span.sbub.' + (s ? 'c' : 'p'), (who(s) === 'You' ? 'You' : name(s)) + ': ' + G.say[s].map(c => SAYT[c].replace(/ this round$/, '')).join(', ')));   // what was said first, so a tapped phrase never just vanishes
+    // the phrases that fit this round first (the same advice the computer crew would give), at most three (two once something was said) on a laptop unless "More phrases" is open
     if (typeof v === 'number' && v >= 0 && mayAct(v)) { const mv = FA.validMoves(G, v).filter(m => m.t === 'say').map(m => m.c); let top = []; try { top = FA.AI.say(G, v).filter(c => mv.includes(c)); } catch (e) { }
-      const all = top.concat(mv.filter(c => !top.includes(c))), show = UI.sayAll ? all : all.slice(0, !isPh() ? 4 : document.documentElement.classList.contains('ph-p') ? 3 : 1);
+      const all = top.concat(mv.filter(c => !top.includes(c))), show = UI.sayAll ? all : all.slice(0, !isPh() ? (G.say[0].length || G.say[1].length ? 2 : 3) : document.documentElement.classList.contains('ph-p') ? 3 : 1);
       for (const c of show) sy.appendChild(h('button.say' + (top.includes(c) ? '.rec' : ''), { type: 'button', 'data-a': 'say', 'data-c': c }, SAYT[c]));
       if (all.length > show.length) sy.appendChild(h('button.say.more', { type: 'button', 'data-a': 'saymore' }, 'More phrases…'));
     } } }
@@ -11504,7 +11506,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '0e318ffece28e773bcb0c48255d7bf3c', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '8babbba009d96f1856b5c7aaef2cca8d', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

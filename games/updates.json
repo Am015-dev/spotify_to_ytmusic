@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-27",
+  "game": "final-approach",
+  "title": "Every card compared",
+  "items": [
+   "Rough Air: all 20 strip sides are the printed ones now",
+   "Two altitude tracks and one airport corrected",
+   "Penguins on the strip can be seen again",
+   "All 59 flight cards, the ability cards and the extra boards match the printed ones",
+   "Two ability cards explain better what they do",
+   "On a big screen the phrases of your partner are no longer cut off"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "hoardbreakers",
   "title": "Villains and adventures as printed",
   "items": [
@@ -209,17 +223,6 @@
    "Tiles with two lands were drawn mirrored; now you see exactly what is scored",
    "The 45 tiles of the big box are the printed ones, and the missing elk card is in",
    "Eight waymark cards of our own are out"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "final-approach",
-  "title": "Every landing strip as printed",
-  "items": [
-   "Rough Air: all 20 strip sides are the printed ones now",
-   "Two altitude tracks and one airport corrected",
-   "Penguins on the strip can be seen again"
   ],
   "check": ""
  },
