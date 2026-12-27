@@ -16,9 +16,9 @@ window.WDHAND = (function () {
   // ---------- the fan: one bow of cards, or two when there are many ----------
   H.arc = function (fan) {
     var cs = [].slice.call(fan.querySelectorAll('.cd')), n = cs.length, ph = PH(); if (!n) return;
-    fan.classList.add('bow'); fan.classList.toggle('one', ph && n <= 5);
-    var W = fan.clientWidth, HH = fan.clientHeight, rows = ph ? (n <= 5 ? 1 : 2) : Math.ceil(n / parseInt(fan.style.getPropertyValue('--cols') || 4, 10)), per = Math.ceil(n / rows);
-    var cw = ph ? rows === 1 ? 124 : (W - 6) / per + 5 : 0; fan.classList.toggle('six', per > 5);
+    fan.classList.add('bow'); fan.classList.toggle('one', ph && n <= 4);
+    var W = fan.clientWidth, HH = fan.clientHeight, rows = ph ? (n <= 4 ? 1 : 2) : Math.ceil(n / parseInt(fan.style.getPropertyValue('--cols') || 4, 10)), per = Math.ceil(n / rows);
+    var cw = ph ? rows === 1 ? Math.min(124, (W - 6) / n - 3) : (W - 6) / per + 5 : 0; fan.classList.toggle('six', per > 5);
     cs.forEach(function (c, i) {
       var r = Math.floor(i / per), m = Math.min(per, n - r * per), j = i - r * per, off = j - (m - 1) / 2, rot = off * (ph ? 1.7 : 1.2);
       c.style.setProperty('--rot', rot.toFixed(2) + 'deg'); c.style.setProperty('--dy', (off * off * (ph ? 1.1 : 1.7)).toFixed(1) + 'px'); c.style.setProperty('--z', j + 1 + (rows - r) * 0);
