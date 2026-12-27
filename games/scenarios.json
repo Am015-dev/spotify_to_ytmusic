@@ -1475,6 +1475,14 @@
    "mut": 0
   },
   {
+   "id": "hb-legends",
+   "name": "Legends: both sets",
+   "ask": "Are my two legends readable, and is one of them glowing?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
    "id": "ui-rivals",
    "name": "UI bar: rivals panel",
    "ask": "Is the rivals panel readable?",
