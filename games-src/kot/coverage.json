@@ -1985,8 +1985,8 @@
   },
   {
    "id": "x15",
-   "name": "Four more monsters",
-   "switch": "Options: Sicklehop and three more",
+   "name": "Eight more monsters",
+   "switch": "Options: Eight more monsters",
    "items": [
     {
      "what": "Secret power: Add a 3 to your roll.",
@@ -2243,6 +2243,262 @@
      "state": "in",
      "source": "PHOTO",
      "test": "late-test.js 268"
+    },
+    {
+     "what": "Secret power: Play when another monster would wound you: gain 1 star instead and lose no hearts.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 271"
+    },
+    {
+     "what": "Secret power: At the start of your turn you may roll 1 die fewer and make a monster yield the city.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 272"
+    },
+    {
+     "what": "Secret power: Your claws also wound the monsters on your left and right.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 273"
+    },
+    {
+     "what": "Secret power: Play when another monster would wound you: roll 6 dice. With a claw you lose nothing, and the attacker loses 1 heart per claw.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 274"
+    },
+    {
+     "what": "Secret power: If you roll exactly one 1, gain 1 star.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 275"
+    },
+    {
+     "what": "Secret power: At the start of your turn, every other monster in the city loses 1 heart.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 276"
+    },
+    {
+     "what": "Secret power: Play before resolving: your claws wound all other monsters.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 277"
+    },
+    {
+     "what": "Secret power: A monster that claws you gets this poster. The next claws that wound it pay the attacker 1 energy per heart; you get 1 energy and the poster back.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 278"
+    },
+    {
+     "what": "Secret power: Hang it on a monster you wound. To enter or leave the city it must pay 3 in energy or hearts; then the anchor is yours again.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 281"
+    },
+    {
+     "what": "Secret power: On your turn with at least 3 stars: lose 3 stars and gain 5 in any mix of hearts and energy.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 282"
+    },
+    {
+     "what": "Secret power: If you wound just one monster and it loses at least 2 hearts, every other rival loses 1 heart.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 283"
+    },
+    {
+     "what": "Secret power: Play after your dice, outside the city: the monsters in the city lose 1 heart and yield, then you take the city.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 284"
+    },
+    {
+     "what": "Secret power: Put 3 energy on this card. Each one you take off stops 1 heart of loss. You may pay 3 energy to put 1 back.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 285"
+    },
+    {
+     "what": "Secret power: If you would lose exactly 2 hearts, you lose none.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 286"
+    },
+    {
+     "what": "Secret power: This turn each heart you roll heals 1 extra, past 10 and up to 12.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 287"
+    },
+    {
+     "what": "Secret power: Play after a monster in the city wounds you: it swaps places with another monster, you if you like.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 288"
+    },
+    {
+     "what": "Secret power: When any monster, you too, gains 2 or more energy at once, 1 of it goes on this card. Discard the card to take it all.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 291"
+    },
+    {
+     "what": "Secret power: Two or more 1s: steal 1 star from the monster with the most. Two or more 2s: steal 1 heart from the healthiest.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 292"
+    },
+    {
+     "what": "Secret power: Play before rolling: every energy you roll this turn is taken at once and that die is rolled again for free.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 293"
+    },
+    {
+     "what": "Secret power: Add a 1 or a 2 to your roll.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 294"
+    },
+    {
+     "what": "Secret power: This turn gain 1 energy for every star you gain.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 295"
+    },
+    {
+     "what": "Secret power: Play before your turn starts: skip it, gain 3 hearts and 3 energy and draw a secret power.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 296"
+    },
+    {
+     "what": "Secret power: Play before rolling: take two turns in a row, each with a single roll.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 297"
+    },
+    {
+     "what": "Secret power: If you roll at least two energy, add a claw.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 298"
+    },
+    {
+     "what": "Secret power: When wounded you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 301"
+    },
+    {
+     "what": "Secret power: Once per turn you may turn a 1 into a claw.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 302"
+    },
+    {
+     "what": "Secret power: When you claw a monster in the city you may name a price in energy. If it pays you, it loses no hearts but must yield.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 303"
+    },
+    {
+     "what": "Secret power: At the start of your turn you may lend 3 energy and this card to a monster in the city. Each of its turns it pays you 6 energy or loses 1 heart; paying returns the card.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 304"
+    },
+    {
+     "what": "Secret power: When wounded you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 305"
+    },
+    {
+     "what": "Secret power: Roll 1 extra die. You cannot win with stars.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 306"
+    },
+    {
+     "what": "Secret power: Each 1 you roll this turn gains 1 extra star.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 307"
+    },
+    {
+     "what": "Secret power: In your buy step you may pay 2 energy to turn up 3 more cards for you. Those you leave are discarded at the end of the turn.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "late-test.js 308"
     }
    ]
   }

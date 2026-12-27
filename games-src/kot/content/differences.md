@@ -23,6 +23,6 @@ cultist, Spire (bottom and middle level) and Rampage pieces (die faces). Equal u
 | 187 | energy on the card made each wound heavier | energy on the card adds claws | fixed |
 | mixed Menace sides | first and second sides paired by list order | pairs as printed on the back of each tile | fixed |
 
-## Four later monsters (content/x15.json)
-32 secret powers added (switch m11). Read but open: 267 does not say who loses the heart on a 3 (taken as the owner); 254 leaves out showing hands.
-Seen in the mod and not built: four more monsters with eight cards each (sheriff, sea captain, city robot, giant shark).
+## Eight later monsters (content/x15.json)
+64 secret powers added (switch m11). Read but open: 267 does not say who loses the heart on a 3 (taken as the owner); 254 leaves out showing hands;
+271 and 274 "about to be wounded" taken as a loss caused by another monster; 277 taken as "claws hit every other monster this turn".
