@@ -10,7 +10,7 @@ function flowSync(){if(G&&UI.flowG!==G)flowReset()}
 // ---- guidance level: "full" explains every step, "light" keeps one line. Auto = full for the first round of the first battle ----
 const guideMode=()=>LS.get('na_guide')||'auto';
 function guided(){const m=guideMode();if(m==='full')return true;if(m==='light')return false;return !tourOff()&&(!G||roundShown()<=1)}
-function guideBtn(){const b=document.querySelector('.na-guide');if(b){const on=guided();b.innerHTML=`📘 Guide: <b>${on?'full':'light'}</b>`;b.setAttribute('aria-pressed',String(on));b.title=on?'Step-by-step help is on. Tap for short help only.':'Short help. Tap for step-by-step help.'}}
+function guideBtn(){const b=document.querySelector('.na-guide');if(b){const on=guided();b.innerHTML=`📘 Guide<b>: ${on?'full':'light'}</b>`;b.setAttribute('aria-pressed',String(on));b.title=on?'Step-by-step help is on. Tap for short help only.':'Short help. Tap for step-by-step help.'}}
 // ---- where we are: the summary of round N shows at the start of round N+1, before any dial is set ----
 function sumPending(){return !!(G&&!(typeof BF!=="undefined"&&BF.on)&&!G.winner&&G.phase==='plan'&&planSide()>=0&&G.round>=2&&UI.sumSeen<G.round-1&&!UI.info)}
 function roundShown(){return G?(sumPending()?G.round-1:G.round):0}

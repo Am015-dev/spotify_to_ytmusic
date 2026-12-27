@@ -198,7 +198,7 @@ function debriefHTML(){finishAtk();const me=soloSide();const so=G.sortie!=null?S
   const sides=me<0?[0,1]:[me];for(const k of sides)for(const s of G.ships.filter(x=>x.side===k)){const t=UI.taken[s.id]||0;const ks=UI.kills.filter(x=>x.by===s.id).map(x=>`downed ${esc(ship(x.v).name)} in round ${x.r} with a range-${x.rg} run`);
     const by=UI.kills.find(x=>x.v===s.id);lines.push(`<b>${esc(s.name)}</b> took ${t} hit${t===1?'':'s'}${ks.length?' and '+ks.join(' and '):''}${s.alive?`, and came home with ${s.hull-hullDmg(s)}/${s.hull} hull.`:by?`, then was shot down by ${esc(ship(by.by).name)} in round ${by.r}.`:lostHow(s)}`)}
   const foeLost=G.ships.filter(s=>me>=0&&s.side!==me&&!s.alive&&!UI.kills.some(x=>x.v===s.id));foeLost.forEach(s=>lines.push(`${esc(s.name)}${lostHow(s).replace(/^, (then )?/,' ')}`));
-  const hook=so?(won?so.hook:'Regroup and fly this sortie again.'):'Next sortie: pick a bigger battle size, or switch sides.';
+  const hook=so?(won?so.hook:'Regroup and fly this sortie again.'):G.ms&&G.ms.cp?'The campaign goes on: see what this battle changed.':G.ms?'Fly this mission again from the other side, or pick the next one.':'Next sortie: pick a bigger battle size, or switch sides.';
   return `<div class="dlg debrief"><h2>${head}</h2><p class="muted">${esc(G.winText)} ${G.round} round${G.round===1?'':'s'}.</p><ul>${lines.map(l=>`<li>${l}</li>`).join('')}</ul>
     <p class="hook">📡 ${esc(hook)}</p><details><summary>Full battle report</summary>${statsTable()}</details>
     <div class="acts">${nextSortieBtn().replace('class="btn"','class="btn primary"')}<button class="btn ${nextSortieBtn()?'':'primary'}" data-a="new">New battle</button><button class="btn" data-a="close">Look at the field</button></div></div>`}

@@ -44,6 +44,6 @@ function missionsHTML(){const L=UI.ms=UI.ms||{side:0,big:false},keys=Object.keys
   <div class="acts"><button class="btn" data-ms="x">Back</button></div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-msbox]');if(!b)return;sfx('click');UI.ex[b.dataset.msbox]=true;saveSetup();const d=document.querySelector('.dlg.msn'),y=d?d.scrollTop:0;render();const n=document.querySelector('.dlg.msn');if(n)n.scrollTop=y});
 // the briefing: the rules of this mission in three lines
-const msHow=()=>MX()?`<ul class="na-goal">${MX().how.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'';
+const msHow=side=>G.ms?`<ul class="na-goal">${msInfo(G.ms.k).how.concat('The rival wins this way: '+msAim(1-side).replace(/^./,c=>c.toLowerCase())).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'';
 // what a ship carries: written on its name plate
 const msMarks=()=>MX()&&MX().marks&&G.round>0?alive().map(s=>[s.id,MX().marks(s)]).filter(x=>x[1]):[];

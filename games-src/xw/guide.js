@@ -60,7 +60,7 @@ function recOpt(q){if(q.free&&(G.ms||q.key==='reinforce'))return {o:recMs(q),why
 // Auto-place answers every remaining setup question of the human side at once, with the recommended spot
 function autoPlaceAll(){if(typeof isClient==='function'&&isClient()){if(humanTurn())netSend({act:'autoplace'});return}while(humanTurn()&&autoSetup(sideToAct()));render()}
 // ... for one side, up to a real choice (who has initiative, which edge); gameAct goes on after it
-function autoSetup(side,own){(G.auto=G.auto||[]).push(side);let n=0;while(G&&G.round<1&&!G.winner&&G.phase==='ask'&&G.q&&G.q.side===side&&(own==null||actOwn(side)===own)&&['rock','deploy','sat','disabled'].includes(G.q.key)&&n<40){const kid=G.q.kid;if(!performMove({act:'ask',k:recOpt(G.q).o.k},side).success||G.q&&G.q.kid===kid)break;n++}return n}
+function autoSetup(side,own){if(G&&G.round>0){const q=G.q;return !q||!q.free||q.side!==side||own!=null&&actOwn(side)!==own||!performMove({act:'ask',k:recOpt(q).o.k},side).success||G.q&&G.q.kid===q.kid?0:1}/* a token or a newcomer placed during the battle: only the placing questions */(G.auto=G.auto||[]).push(side);let n=0;while(G&&G.round<1&&!G.winner&&G.phase==='ask'&&G.q&&G.q.side===side&&(own==null||actOwn(side)===own)&&['rock','deploy','sat','disabled','token'].includes(G.q.key)&&n<40){const kid=G.q.kid;if(!performMove({act:'ask',k:recOpt(G.q).o.k},side).success||G.q&&G.q.kid===kid)break;n++}return n}
 // ---- suggestion with its reason and its cost ----
 function sugInfo(s,i){const m0=dialOf(s)[i],m=exColor(s,m0),b=B(s),p=finalPose(s,b,m0);const en=enemiesOf(s);
   const mine=en.map(e=>{const r=arcReach(p,b,e,B(e),s.arc);return r&&rangeOf(r.d)<=3?{e,rg:rangeOf(r.d)}:null}).filter(Boolean).sort((x,y)=>x.rg-y.rg);

@@ -72,7 +72,7 @@ on('amodDone',(s,d,A,k)=>{if(hasCond(s,'faith')&&A['sp'+s.id]&&cnt(A.dice,'hit')
 on('atkDice',(s,d)=>{const c=hasCond(s,'pinned');return c&&c.by!==d.id?-1:0});
 on('afterAttack',(s,d,A,k)=>{const c=hasCond(s,'pinned');if(c&&c.by===d.id)dropCond(s,'pinned');if(pilotHas(s,'brock')&&d.alive&&s.alive)giveCond(d,'pinned',s.id);k()});
 on('endCombat',s=>{const c=hasCond(s,'pinned'),b=c&&ship(c.by);if(b&&!b.fired&&!b.token)dropCond(s,'pinned')});
-on('deployed',(s,k)=>{if(!upT(s,'u_score'))return k();const go=o=>{giveCond(o,'debt',s.id);k()},l=enemiesOf(s).filter(o=>!o.token);if(isHuman(s.side))return askShip(s.side,'score','Old Score','Which enemy owes you?',l.map(o=>o.id),null,go);go(l.sort((a,b)=>b.cost-a.cost)[0])});
+on('deployed',(s,k)=>{if(!upT(s,'u_score'))return k();const go=o=>{giveCond(o,'debt',s.id);k()},l=enemiesOf(s).filter(o=>!o.token);if(isHuman(s.side))return askShip(s.side,'score','Old Score','Which enemy owes you? When you two shoot at each other, 1 focus result may become a crit.',l.map(o=>o.id),null,go);go(l.sort((a,b)=>b.cost-a.cost)[0])});
 const owes=(s,d)=>upT(s,'u_score')&&(c=>c&&c.by===s.id)(hasCond(d,'debt'))||(c=>c&&c.by===d.id)(hasCond(s,'debt'));
 // ---- the command action, and what crews do with their action ----
 // asked while another ship's command is being weighed it says nobody: two shuttles would ask each other for ever
