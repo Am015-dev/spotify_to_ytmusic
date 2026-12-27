@@ -86,7 +86,7 @@ function aiCandidates(st){const o=[];const ex=explored();const np=living().lengt
   if(G.scen==='hexed'){for(const m of G.map){if(tileAt(m.id)&&!G.sc.crosses.includes(m.id))add('build',{k:'cross',cross:m.id},10-(m.fog?2:0)+(G.round>6?4:0))}}
   // gathering
   const rainNow=(wxTab()[G.round]||[]).filter(d=>d!=='animals').length*1.5+G.wx.rain+G.wx.snow;const soak=SC().clouds?0:Math.max(0,Math.round(rainNow)-G.camp.roof);
-  const fneed=Math.max(0,eatersNeed()+soak-st.food);
+  const fneed=Math.max(0,eatersNeed()+soak+(SC().foodNeed?SC().foodNeed():0)-st.food);
   const wdef=(hasShelter()?0:2)+Math.max(0,Math.ceil(cl)-G.camp.roof)*2+soak+((wxTab()[G.round]||[]).includes('snow')?2:0)+(G.scen==='marooned'&&G.sc.pile<15?2:0)+(G.scen==='hexed'?2:0)+(SC().woodNeed?SC().woodNeed():0)-st.wood;
   for(const m of G.map){const t=tileAt(m.id);if(!t||m.id===G.camp.pos)continue;for(const s of srcs(m.id)){if(s.ex)continue;const d=dist(G.camp.pos,m.id);const pen=d>=2?1.5:0;
     if(s.s==='wood')add('gather',{pos:m.id,i:s.i},AIW.wood+Math.max(0,Math.min(4,wdef))*AIW.wneed+pileNeed()*AIW.pile-pen*.5);
@@ -130,7 +130,7 @@ function aiPlan1(forChars){if(!planOpen())return;forChars=forChars||G.chars.filt
     if(!best||bs<AIW.stop)break;
     // assign pawns: the leader first (owner for a personal invention), then helpers
     const cd=best.cd;const life=p=>CHARS[P(p.c).k].die-P(p.c).w;const leadP=cd.owner!=null?chars.find(p=>p.c===cd.owner):chars.slice().sort((a,b)=>best.k<actNeed({type:cd.type,tgt:cd.tgt,alt:cd.alt||0,pw:[]}).max?life(b)-life(a):isAttack(cd)?life(b)-life(a):(P(a.c).det-P(b.c).det)||(life(b)-life(a)))[0];
-    if(!leadP)break;let err=place(leadP.id,cd.type,cd.tgt,cd.alt,cd.pay);if(err){if(globalThis.AIDBG)console.log('fail',cd.type,JSON.stringify(cd.tgt),err);bad.add(cd.type+JSON.stringify(cd.tgt));continue}
+    if(!leadP){bad.add(cd.type+JSON.stringify(cd.tgt));continue}let err=place(leadP.id,cd.type,cd.tgt,cd.alt,cd.pay);if(err){if(globalThis.AIDBG)console.log('fail',cd.type,JSON.stringify(cd.tgt),err);bad.add(cd.type+JSON.stringify(cd.tgt));continue}
     const act=G.plan.acts.find(x=>x.id===UI.lastAct);let left=best.k-1;const addTo=pid=>{const why=pawnWhy(pid,act);if(why)return why;const p=pawnInfo(pid);if(p.c!=null)act.pw.unshift(pid);else act.pw.push(pid);return null};
     for(const p of aiPawnPool(forChars).filter(p=>p.x&&(p.t.includes(cd.type)||p.t.includes(actKind(cd)))))if(left>0&&!addTo(p.id))left--;
     if(left>0){const f=aiPawnPool(forChars).find(p=>p.f);if(f&&!addTo(f.id))left--}
@@ -204,7 +204,7 @@ function planValue(){if(!G||G.over||G.phase!=='plan'||!G.plan)return 0;let t=0;c
 function simOnce(json,seed){const keep=G,hint=AIHINT;AIHINT=0;G=JSON.parse(json);G.rng=seed>>>0;for(const c of G.chars){c.human=false;if(c.hh!==undefined)c.hh=false}
   // hidden order is unknown to the planner: reshuffle every face-down pile
   shuffle(G.ev.deck);shuffle(G.tileDeck);shuffle(G.mys.deck);shuffle(G.hunt);shuffle(G.beast);shuffle(G.discs);for(const d in G.adv)shuffle(G.adv[d]);
-  G.stk.push({f:'fn',k:'go'});const r0=G.round;let n=0;while(!G.over&&n++<80){run();if(G.phase==='plan'&&G.round>=r0+AIHOR)break;if(G.phase==='plan'&&!G.q){aiPlan();G.stk.push({f:'fn',k:'go'});continue}if(!G.stk.length)break}
+  G.stk.push({f:'fn',k:'go'});const r0=G.round;let n=0;while(!G.over&&n++<80){run();if(G.phase==='plan'&&G.round>=r0+(SC().hor||AIHOR))break;if(G.phase==='plan'&&!G.q){aiPlan();G.stk.push({f:'fn',k:'go'});continue}if(!G.stk.length)break}
   const sc=stateScore(G);G=keep;AIHINT=hint;return sc}
 function aiPlanBest(forChars){if(UI.sim||AIPLANS<=1)return aiPlan(forChars);const base=JSON.stringify(G);const fxn=UI.fx.length;UI.sim=1;let best=null,bs=-1e9;const seen=new Set();
   try{for(let i=0;i<AIPLANS;i++){G=JSON.parse(base);AIW.noise=i?1:0;AISTYLE=i||null;aiPlan(forChars);AIW.noise=0;AISTYLE=null;if(planProblems().length)continue;const js=JSON.stringify(G);const key=JSON.stringify(G.plan.acts.map(a=>[a.type,a.tgt,a.pw.length]))+G.res.wood;if(seen.has(key))continue;seen.add(key);

@@ -185,7 +185,7 @@ FN.resolve=fr=>{const a=G.plan.acts.find(x=>x.id===fr.id);if(!a||G.over)return;c
   default:{if(a.type==='special'&&SPEC(a.tgt).cost){const k=SPEC(a.tgt).cost;for(const r in k)pay(r,k[r],payers(ctx),false)}const n=actNeed(a);const dt=dtype(a);const roll=a.pw.length<=n.need&&n.roll&&!!dt;const oS=a.type==='special'&&!!SPEC(a.tgt).onlyS;const T=dt?G.tok[dt]:{};const forceAdv=!oS&&!!T.adv&&!(a.type==='special'&&SPEC(a.tgt).advWound);if(dt){if(!oS)delete T.adv;if(T.time)delete T.time}
     const fri=actor===-1&&(a.pw.includes('fri')||a.pw.includes('crew'));if(c&&tr(c,'drunk')&&['build','gather','explore'].includes(a.type)&&a.pw.filter(q=>{const o=pawnInfo(q);return o&&o.c===c.i}).length>1){lg(`${c.nm} works all day on one thing. Something goes wrong.`,'bad');push({f:'fn',k:'adventure',deck:dt,ctx:Object.assign({},ctx,advCtx(a))})}
     if(a.type==='explore'&&X('traits')&&!G.exp1&&G.stats.explored===1){G.exp1=1;if(tr(c,'pirate')){lg('The Pirate has been here before.','good');push({f:'ops',ops:[['mystery',{treasure:1,draw:1}]],ctx})}}   // the first exploring job counts, also when it fails
-    if(roll){const d=rollDice(dt);if(oS)d.w=d.q=false;if(sec(c)&&sec(c).w&&!d.w){d.w=true;lg(`${c.nm}: “${sec(c).n}”. The throw is a wound.`,'bad')}push({f:'fn',k:'afterRoll',id:a.id,d,forceAdv,actor,fri,rerolls:{}})}
+    if(roll){const d=rollDice(dt);if(SC().guard&&SC().guard(dt)){if(d.q)lg('Our tool saves us from the “?”.','good');d.q=false}if(oS)d.w=d.q=false;if(sec(c)&&sec(c).w&&!d.w){d.w=true;lg(`${c.nm}: “${sec(c).n}”. The throw is a wound.`,'bad')}push({f:'fn',k:'afterRoll',id:a.id,d,forceAdv,actor,fri,rerolls:{}})}
     else if(c&&c.mustRoll&&dt)push({f:'fn',k:'afterRoll',id:a.id,d:{w:false,s:DICE[dt+'-success'][rnd(6)]==='success',q:false},forceAdv,actor,fri,rerolls:{}});   // dizzy: the good-or-bad die is thrown even with two pawns
     else push({f:'fn',k:'outcome',id:a.id,d:{w:false,s:true,q:false},forceAdv,actor,fri})}}};
 // an item we had when the day began still helps when it breaks during the work
@@ -220,7 +220,7 @@ FN.outcome=fr=>{const a=G.plan.acts.find(x=>x.id===fr.id);if(a.type==='special'&
   if(d.w){if(c)wound(c,1,'a mishap');else friWound(1)}
   if(G.over)return;
   const advFrames=[];const sw=a.type==='special'&&SPEC(a.tgt).advWound;
-  if(d.q||fr.forceAdv){if(sw){if(c)wound(c,1,'rough water');else friWound(1)}else if(fr.fri){friWound(1)}else advFrames.push({f:'fn',k:'adventure',deck:dtype(a)||'explore',ctx:Object.assign({},ctx,advCtx(a))})}
+  if(d.q||fr.forceAdv){if(SC().risk&&!fr.fri)advFrames.push(SC().risk(dtype(a),fr.actor));else if(sw){if(c)wound(c,1,'rough water');else friWound(1)}else if(fr.fri){friWound(1)}else advFrames.push({f:'fn',k:'adventure',deck:dtype(a)||'explore',ctx:Object.assign({},ctx,advCtx(a))})}
   if(G.over)return;
   if(!d.s){lg(`${actLabel(a)} fails.`,'bad');if(c)xFailed(a,c);if(c)gainDet(c,2);else if(fr.fri&&G.hand!=='crew'&&G.fri&&!G.fri.dead){G.fri.det+=2;lg('Friday gains 2 determination.','good')}push(...packFind(a,ctx),...advFrames);return}
   push({f:'fn',k:'success',id:a.id,ctx},...packFind(a,ctx),...advFrames)};
@@ -353,7 +353,7 @@ FN.nhealMore=fr=>{nightHeals()};
 FN.night3=fr=>{if(G.over)return;G.items=G.items.filter(i=>i.uses>0);
   push({f:'fn',k:'night4'});
   // optionally move the camp
-  const alt=MAP[G.camp.pos].adj.filter(campCan);if(alt.length&&G.chars.some(hum)&&(G.moveAsk||SC().mustMove&&SC().mustMove())){G.moveAsk=0;push({f:'fn',k:'moveCamp'})}else if(alt.length&&!G.chars.some(hum)){const p=aiMoveCamp();if(p!=null)push({f:'fn',k:'doMove',p})}};
+  const alt=SC().marching&&SC().marching()?[]:MAP[G.camp.pos].adj.filter(campCan);if(alt.length&&G.chars.some(hum)&&(G.moveAsk||SC().mustMove&&SC().mustMove())){G.moveAsk=0;push({f:'fn',k:'moveCamp'})}else if(alt.length&&!G.chars.some(hum)){const p=aiMoveCamp();if(p!=null)push({f:'fn',k:'doMove',p})}};
 FN.night4=fr=>{if(G.over)return;SC().night&&SC().night();if(G.over)return;
   if(!hasShelter()){lg('No shelter: everyone sleeps in the open.','bad');for(const c of living())if(!c.out)wound(c,1,'sleeping in the open');if(crewUp()&&XCREW[G.crew.k].pawn)crewWound(1,'sleeping in the open')}
   for(const c of G.chars)if(c.out&&!c.dead){const t=c.out.pos!=null&&tileAt(c.out.pos);if(!(t&&t.shelter))wound(c,1,'a night in the wild')}
@@ -361,7 +361,7 @@ FN.night4=fr=>{if(G.over)return;SC().night&&SC().night();if(G.over)return;
   const isOut=i=>i!=null&&i>=0&&P(i)&&!!P(i).out,later=[];
   for(const b of G.night.bad||[]){if(isOut(b.c)){if(b.late){later.push({c:null,n:b.n});continue}wound(P(b.c),b.n,'a bad night')}else for(const c of inCamp())wound(c,b.n,'a bad night')}G.night.bad=later;
   if(!has('medicine'))for(const i of G.webs||[])wound(i===-1?'fri':P(i),1,'the web’s poison');
-  if(G.over)return;push({f:'fn',k:'night5'});
+  if(G.over)return;push({f:'fn',k:'night5'});if(SC().evening)push(...SC().evening());
   const fv=G.night.fever||[];G.night.fever=[];for(const x of fv){if(isOut(x.c))wound(P(x.c),2,'fever');else push({f:'fn',k:'fever',n:2*living().length})}};
 // the fever: twice as many wounds as castaways, shared out as we like (Friday may take some)
 FN.fever=fr=>{if(fr.n<1||G.over)return;const l=living().map(c=>({id:c.i,nm:c.nm,l:lifeN(c)}));if(G.fri&&!G.fri.dead)l.push({id:'fri',nm:'Friday',l:lifeN('fri')});l.sort((a,b)=>b.l-a.l);

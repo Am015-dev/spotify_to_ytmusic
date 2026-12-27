@@ -1,8 +1,7 @@
 {
  "box": "x1",
- "in_game": 90,
+ "in_game": 130,
  "published": 130,
- "why_the_islands_are_out": "islands 3 and 4: the number of shoals and of secrets that wins is printed nowhere we could read; islands 1, 2 and 5 are offered (islands.json)",
  "public_found_26_dec": {
   "source": "rule book",
   "risk_cards_at_sea": {
@@ -24,7 +23,7 @@
    ],
    "gathering": [
     "combat",
-    "weapon -1",
+    "morale -1",
     "mark each castaway; next same roll each takes 1 wound, mark stays",
     "nothing",
     "discard 1 determination",
@@ -107,7 +106,7 @@
     "best": "secret and 1 culture point"
    },
    "gift": "each gift raises the mood by 1",
-   "enticement": "1 pawn and the wanted good on a land next to camp; the tribe moves there, the good comes back"
+   "enticement": "1 pawn and the wanted good on a land next to camp; the tribe moves there, the good comes back after the work"
   },
   "single_play_start": {
    "sea_weapon_easy_normal_hard": [
@@ -143,8 +142,7 @@
   }
  },
  "still_not_public": [
-  "how islands 3, 4 and 5 are won",
-  "oars and protection tokens (effects of the tool cards' item side not all read)"
+  "how well the ship is repaired when island 3 is played alone"
  ],
  "seen_in_photos_26_dec": "all five scenario sheets, sea reference tables, both ship boards, tribe table, cabin board, 6 sea tool threat sides, 5 diseases, 6 morning cards of the Naturalist (all book sign), 7 plant cards, 5 crew"
 }

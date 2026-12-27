@@ -222,7 +222,7 @@ const PAGES=[
   ['line','A secret spell throws any die again, twice.']]),
  scen('survey1','Ten Days of Collecting',[
   ['example',goal('survey1'),'Survey Ship, first island. 10 days.'],
-  ['line','On the evening of day 10 we need 16 points: a plant 5, a rare animal 5, a chest set 4, a fossil 1.'],
+  ['line','On the evening of day 10 we need 16 points and 3 of the 4 kinds: a plant 5, a rare animal 5, a chest set 4, a fossil 1.'],
   ['line','<b>Plants</b> grow on totem lands. An explore job, and we need the Pot. Each plant brings a trouble, then waits like a morning card.'],
   ['line','<b>Rare animals</b> live on land with animal signs. 2 pawns, an empty cage and a fight with an unknown animal. No food, no fur.'],
   ['line','<b>Fossils</b>: a gather job on hills or mountains, also under our camp.']]),
@@ -233,7 +233,7 @@ const PAGES=[
   ['line','Rain from day 5, animals from day 8, a storm on day 10.']]),
  scen('survey2','The Broken Ship',[
   ['example',goal('survey2'),'Survey Ship, second island. 8 days.'],
-  ['line','Repair all <b>6 parts of the ship</b>, small or best. Then we sail in the evening.'],
+  ['line','Repair all <b>6 parts of the ship</b>, small or best. Then we may sail in the evening. A full barrel keeps 2 plants or animals; the rest die.'],
   ['table',[['Part','Small','Best, and what it gives'],['Mast','1 big tree, 1 fur','2 big trees, 1 fur: 2 finds'],['Cabin','1 wood','2 wood, 1 fur: Naturalist 2 life'],['Cannons','1 wood','2 wood, Fire: weapon +2'],['Rudder','1 wood','2 wood, Rope: morale +2'],['Main hold','1 wood','2 wood, 2 fur, Medicine: all 1 life'],['Fore hold','2 wood, 1 fur','2 wood, 2 fur, Rope: food keeps']]]]),
  scen('survey2b','Trees, water and storms',[
   ['line','<b>Big trees</b> stand on land with a totem and wood. Felling one is a gather job.'],
@@ -241,6 +241,27 @@ const PAGES=[
   ['line','<b>Search for animals</b> on land with animal signs: one more card for the hunt, once on each land.'],
   ['line','Rain every day, animals from day 3, a storm every night from day 6. Book cards: everybody loses 1 determination. There is a morning card on day 1 too.'],
   ['line','After a won first island you can go on with the same castaways. The storm takes half of your tools, and more points give a better start.']]),
+ scen('voyage3','The Open Sea',[
+  ['example',goal('voyage3'),'Survey Ship, third island. 12 days.'],
+  ['line','The Naturalist sounds shoals: 1 with one or two castaways, 2 with three, 3 with four. Then we sail out of the harbour.'],
+  ['line','Every night the ship sails one place on, the way it looks, if nothing lies on our place. <b>Turn</b> and <b>Clear</b> are exploring jobs.'],
+  ['line','Every morning one hidden token on our place works once. Then it blocks us until we clear it.']]),
+ scen('voyage3b','The ship and the storm',[
+  ['line','Every evening two dice damage two of the six parts. Damage beyond V: all is lost.'],
+  ['line','A damaged part also hurts us every morning, until 1 pawn deals with its card.'],
+  ['line','A repair or such a job leaves the part <b>safe once</b>: the next damage there does nothing.'],
+  ['line','<b>Hunt</b>: 2 pawns, as much food as our weapon, but a fight costs 1 weapon. Nets give 2 back.'],
+  ['line','A “?” is a die on the risk card. Nothing spoils at sea.']]),
+ scen('voyage4','The Neighbours',[
+  ['example',goal('voyage4'),'Survey Ship, fourth island. 10 days.'],
+  ['line','Fetch the secrets of the tribes: 2 with one or two castaways, 3 with three, 4 with four. The tribes live on land with a totem.'],
+  ['line','Every night the camp moves towards a tribe. On the same land we <b>trade</b>: a find lies on each of three things, we keep one find and lose what is under it.'],
+  ['line','Then each <b>gift</b> of what they want lifts the mood by 1. In the best mood they tell where the secret lies.']]),
+ scen('voyage4b','Moods and secrets',[
+  ['line','A secret lies one land away from the tribe: an exploring job fetches it.'],
+  ['line','Each night every tribe reacts. Friendly: 1 culture point. Angry: everybody loses 1 determination. Furious: also palisade -1.'],
+  ['line','The red die and every book card lower moods. Fewer than three things to trade: mood -1.'],
+  ['line','<b>Lure</b>: 1 pawn and the wanted good bring a tribe next to our camp. The good comes back.']]),
  scen('survey5','The Fever',[
   ['example',goal('survey5'),'Survey Ship, fifth island. 8 days.'],
   ['line','Stay alive to the evening of day 8. Plants and animals count 2 once cared for, 5 twice; fossils 1, then 2; a whole set 4; a beach pair 2.'],

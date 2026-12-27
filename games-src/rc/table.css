@@ -187,3 +187,6 @@ body.evening .hex.no .hx.fog{filter:opacity(.8) brightness(.86) saturate(.8)}bod
 @media (min-width:761px){.sq,.sq small{font-size:16px}.chart3{align-self:center}}
 /* three pawns (the Naturalist's spare ones) sit closer */
 .who .pws:has(>.pw:nth-child(3))>.pw+.pw{margin-left:-20px}
+/* the printed chart: three rows of six-sided places, each row half a place to the left of the one above */
+.chart6 .sqs{grid-template-columns:repeat(10,minmax(0,1fr))}.chart6 .sq{gap:1px}.chart6 .shp{width:calc(var(--R)*.45);height:calc(var(--R)*.45)}.chart6 .sjobs{flex-wrap:wrap}.chart6 .hid{position:absolute;bottom:2px;right:3px;display:flex;gap:1px}.chart6 .here .hid{inset:3px auto auto 3px}.chart6 .sq .rx{width:18px;height:18px}
+@media (max-width:760px){.chart6 .sq{align-content:start;padding-top:3px}.chart6 .sq .rx{width:15px;height:15px}}

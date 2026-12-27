@@ -1,12 +1,12 @@
 // ---------- the Survey Ship (box x1), fifth linked island: the fever. Numbers and effects as printed, names and words ours (content/islands.json) ----------
-// Offered as printed for one island alone: the collection from the campaign book's table. Islands 3 and 4 are off: how much wins them is printed nowhere we could read.
+// Played alone the collection comes from the campaign book's table; after island 4 it is our own, and its culture points give the spare pawns.
 // Readings (ours, where the text is short): we win if alive on the evening of day 8 with at least 1 knowledge (the lowest row of the printed table);
 // the determination of the common stock is handed out on day 1; a restorative good is taken from the day's gathering or production of land with a totem.
 const TENT='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><path fill="#cfe3d6" d="M0 0h320v240H0z"/><path fill="#7fb06a" d="M0 132q80-34 160-16t160-12v136H0z"/><path fill="#ecd6a0" d="M0 186q90-22 170-8t150-10v72H0z"/><g stroke="#43342a" stroke-width="5" stroke-linejoin="round"><path fill="#f6ead0" d="M60 196L140 66l80 130z"/><path fill="#c9b48c" d="M140 66l80 130h-46z"/><path fill="#43342a" d="M118 196l22-56 22 56z"/><path fill="#a5743f" d="M236 188h50v24h-50z"/><path fill="#5c9a52" d="M262 186q-30-6-28-30 26 2 28 30zM262 178q4-28 30-28-2 26-30 28z"/></g></svg>');
 const BEACH5={fennel:'Sea Fennel',palm:'Young Palm',grass:'Salt Grass',pea:'Beach Pea',reed:'Lone Reed'};
 const START5={easy:{beasts:2,plants:2,tok:3},standard:{beasts:3,plants:4,tok:2},hard:{beasts:5,plants:5,tok:1}};
 const RANK5=[[78,'the captain’s medal'],[66,'an officer’s name in the books'],[37,'a young scholar’s paper'],[19,'a bosun’s report'],[1,'a sailor’s tale']];
-SCENARIOS.survey5={ref:'scen-s5',box:'survey',n:'The Fever',no:'S5',pic:TENT,rounds:8,spaces:ISLE10,start:8,startTile:8,out:[],ev1:1,noItems:1,
+SCENARIOS.survey5={ref:'scen-s5',box:'survey',n:'The Fever',no:'S5',pic:TENT,rounds:8,spaces:ISLE10,start:8,startTile:8,out:[],carry:1,ev1:1,noItems:1,
  x:'A fever goes through the ship, and what we collected is spoiling: animals are sick, plants wilt, the sets are damp. We land on a small island to save them. The Naturalist must feed, heal and mend what we have. Stay alive until the evening of day 8; what is still sound counts as knowledge.',
  goal1:'Stay alive until the evening of day 8 and bring home as much knowledge as we can.',more:'Only the Naturalist can heal, feed, mend and study fossils. Herbs grow on plains: they stop the die of the day and cure the sick.',
  wx:{},finds:[{n:'Healing Ointment',x:'1 herb.',ops:[['herb5',1]]},{n:'Ripe Fruit',x:'2 food.',ops:[['res','food',2]]},{n:'Rough Green Stone',x:'One morale mark of the Naturalist is covered.',ops:[['stone5']]},{n:'Vanilla Flower',x:'3 determination.',ops:[['det','choose',3]]}],
@@ -70,10 +70,10 @@ FN.share5=()=>{const l=living();ask('team','1 determination from the common stoc
 FN.take5=fr=>gainDet(P(fr.c),1);
 const natPawns=()=>{const n=natC();return n?G.plan.acts.reduce((s,a)=>s+a.pw.filter(p=>p.startsWith('c'+n.i+'_')).length,0):0};
 SCEN.survey5={
- setup(){delete G.carry;addNat();natDeck();G.items=[];G.ev.threat=[null,null];
+ setup(){const C=G.carry;delete G.carry;addNat();natDeck();G.items=[];G.ev.threat=[null,null];
   G.ev.deck=shuffle(G.ev.deck.concat(shuffle(ILLS.map(c=>c.k)).slice(0,G.np+1)));
-  const o=START5[G.diff]||START5.standard;
-  G.sc={herb:0,plants:o.plants,beasts:o.beasts,sets:3,fossils:3,fed:0,healed:0,dug:0,cov:[0,1,2].map(()=>['parrot','fish','wood'][rnd(6)>>1]),box:{wood:0,fish:0,parrot:0},beach:shuffle(['fennel','palm','grass','pea'].flatMap(k=>[k,k]).concat('reed')).map(k=>({k})),tok:o.tok,fast:null};
+  const o=Object.assign({sets:3,fossils:3},START5[G.diff]||START5.standard);if(C){G.from1=1;if(C.haul)for(const k of ['plants','beasts','sets','fossils'])o[k]=C.haul[k];o.tok=C.cul>11?3:C.cul>5?2:C.cul>0?1:0}
+  G.sc={herb:0,plants:o.plants,beasts:o.beasts,sets:o.sets,fossils:o.fossils,fed:0,healed:0,dug:0,cov:Array.from({length:o.sets},()=>['parrot','fish','wood'][rnd(6)>>1]),box:{wood:0,fish:0,parrot:0},beach:shuffle(['fennel','palm','grass','pea'].flatMap(k=>[k,k]).concat('reed')).map(k=>({k})),tok:o.tok,fast:null};
   giveTools(['knife','rope','pot'].filter(k=>!G.inv.built[k]));const i=Math.min(4,G.np)-1;G.morale=[-1,-2,-3,-3][i];for(const c of G.chars)c.w=i===3?5:4;G.res.pfood=G.np+1},
  roundStart(){for(const c of G.chars)for(const k of c.blk||[])c.used[k]=1;if(G.round===1)push(...Array.from({length:G.np+1},()=>({f:'fn',k:'share5'})))},
  bookText:'everybody covers one of their skills: it cannot be used any more',book(){push(...living().map(c=>({f:'fn',k:'cover5',c:c.i})))},

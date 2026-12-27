@@ -28,7 +28,7 @@ const tell4=t=>{if(t.s)return;t.s=1;G.sc.sec++;lg(`The ${tribeN(t)} tell us a se
 const TALK4={k:'talk',n:'Talk It Over',c:0,get x(){return `All of us together pay ${G.np+1} determination: draw 2 ideas and keep 1.`}};
 PLANSKILLS.push('talk');XSKILL_AI.push(['talk',()=>G.chars.reduce((n,c)=>n+c.det,0)>G.np+6]);
 XSKILL.talk={why:()=>living().reduce((n,c)=>n+c.det,0)<G.np+1?`needs ${G.np+1} determination from all of us`:null,use(){for(let i=0;i<G.np+1;i++){const c=living().sort((a,b)=>b.det-a.det)[0];c.det--}invRefill();const l=G.inv.deck.splice(0,2);if(l.length)ask('team','Which idea do we keep?',l.map((k,i)=>({l:INVENTIONS[k].n,d:INVENTIONS[k].x,frames:[{f:'fn',k:'addInv',key:k},{f:'fn',k:'back4',key:l[1-i]}]})),{kind:'inv'})}};
-FN.back4=fr=>{if(fr.key)G.inv.deck.push(fr.key)};
+FN.back4=fr=>{if(fr.key&&G.scen==='survey4')G.inv.deck.push(fr.key)};
 // ---------- the evening with the tribes near us ----------
 FN.gift4=fr=>{const t=tribe(fr.i);if(!near4(t)||owns4(t.w)<1||t.m>9)return;ask('team',`Give the ${tribeN(t)} 1 ${t.w==='weapon'?'weapon level':t.w}?`,[{l:'Give it',d:`Mood ${t.m} becomes ${t.m+1}.`,v:t.w==='food'&&food()<2&&t.m>6?3:0,frames:[{f:'fn',k:'give4',i:fr.i}]},{l:'Not tonight',v:1,frames:[]}],{kind:'lesser'})};
 FN.give4=fr=>{const t=tribe(fr.i);if(t.w==='weapon')weapon(-1);else pay(t.w,1,[],true);mood4(fr.i,1)};
