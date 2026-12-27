@@ -67,7 +67,7 @@ var WHT = (function () {
     }
     // what a choice costs and gives, on the face (review 10 Dec: a decision should not need a detail sheet per card)
     var fv = el('span', 'wht-cfv');
-    if (ty === 'animal' && c.cost != null) { var co = el('b', 'wht-ccost'); co.setAttribute('data-v', c.cost); co.setAttribute('role', 'img'); co.setAttribute('aria-label', 'costs ' + c.cost); fv.appendChild(co); }
+    if (ty === 'animal' && c.cost != null) { var G = window.WHP && WHP.game(), pay = G ? WH.animalCost(G, WHP.seat(), c) : c.cost, co = el('b', 'wht-ccost'); co.setAttribute('data-v', pay); co.setAttribute('role', 'img'); co.setAttribute('aria-label', 'costs ' + pay); fv.appendChild(co); }
     if (ty === 'sponsor' && c.lvl != null) { var lv = el('b', 'wht-clvl'); lv.setAttribute('data-v', c.lvl); lv.setAttribute('role', 'img'); lv.setAttribute('aria-label', 'needs Sponsors strength ' + c.lvl); fv.appendChild(lv); }
     if (ty === 'animal' && c.ap) { var ap = el('b', 'wht-cap'); ap.setAttribute('data-v', '+' + c.ap); ap.setAttribute('role', 'img'); ap.setAttribute('aria-label', 'appeal plus ' + c.ap); fv.appendChild(ap); }
     if (fv.childNodes.length) e.appendChild(fv);
@@ -223,8 +223,9 @@ var WHT = (function () {
   var WHY = { animals: 'No animal fits a home you can afford', build: 'No money or space to build now', cards: 'Cards cannot be played right now', assoc: 'No helper task at this strength', sponsors: 'No sponsor you can play now' };
   function why(G, k) {   // the plain reason an action card cannot be used now
     var p = G.pl[WHP.seat()], B = WH.DATA.buildings, cheap = 99; Object.keys(B).forEach(function (b) { if (B[b].cost != null && B[b].side !== 2) cheap = Math.min(cheap, B[b].cost); });
+    var first = WHP.noUse(k); if (/needs strength|no helper is free/.test(first)) return first;
     if (k === 'build') return p.money < cheap ? 'Build needs ' + (cheap - p.money) + ' more money: try Sponsors' : 'No free space fits a building now';
-    if (k === 'animals') return WHP.noUse(k);
+    if (k === 'animals') return first;
     return WHY[k] || 'That card cannot be played now';
   }
   function lowFirst(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
@@ -641,7 +642,12 @@ var WHT = (function () {
     if (!DIET) { var pads = ['on', 'the', 'table'], pi = 0; if (w.length && w.length < 4) { w.push('to'); w.push('continue'); } while (w.length && w.length < 4) w.push(pads[pi++ % 3]); }
     return w.join(' ');
   }
-  function suggest(G, P) {   // which action card a sensible player would pick now (same order the ghost hand teaches)
+  function suggest(G, P) {   // a newcomer (First game) is not sent to Association before turn 4 while something simpler works
+    var a = pick(G, P); if (a !== 'assoc' || !G.coach || G.turn >= 3 * G.n) return a;
+    var p = G.pl[WHP.seat()], free = p.bld.some(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked; });
+    return P.acts.animals ? 'animals' : P.acts.build && !free ? 'build' : P.acts.sponsors ? 'sponsors' : a;
+  }
+  function pick(G, P) {   // which action card a sensible player would pick now (same order the ghost hand teaches)
     var H = WHP.seat(), p = G.pl[H], C = WH.CARD;
     var animals = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; });
     var free = p.bld.some(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked; });
@@ -724,17 +730,18 @@ var WHT = (function () {
       if (Object.keys(P.hand).length || Object.keys(P.disp).length) return 'Pick a lit animal card to play';
       return fit(P.prompt || 'Finish your Animals action');
     }
-    if (k === 'cards') return DECK ? (Object.keys(P.disp).length ? 'Tap the deck, or take 1 lit card' : 'Tap the deck: ' + drawWord(t)) : 'Take a lit card from the display';
+    if (k === 'cards') return DECK ? (Object.keys(P.disp).length ? 'Deck: ' + drawWord(t) + '. Or take 1 lit card' : 'Tap the deck: ' + drawWord(t)) : 'Take a lit card from the display';
     if (k === 'dig') return (U.dighand ? 'Swap a hand card for a new one' : 'Discard a display card') + ' (' + t.n + ' left)';
     if (k === 'take' || k === 'snap') return G.disp.some(function (c, i) { return c && !P.disp[i]; }) ? 'Take a lit card: lit means your reputation reaches it' : 'Take a lit card from the display';
     if (k === 'upgrade') return 'Upgrade one card: it gets a II mark';
     if (k === 'assoc') return 'Pick a task for your helper';
     if (k === 'sponsors') {
+      if (Object.keys(P.hex).length) return 'Tap a lit space for the building' + (WH.legal(G).some(function (m) { return m.t === 'sponsor' && m.cells && m.cells.length > 1; }) ? '; you can turn it' : '');
       if (Object.keys(P.hand).length || Object.keys(P.disp).length) return 'Play a lit sponsor or take money. Purple number = strength needed';
       return p.hand.some(function (c) { return C[c] && C[c].type === 'sponsor'; }) ? 'Take the money: no sponsor fits yet' : 'Take the money: no sponsor in your hand';
     }
     if (k === 'income' || k === 'breakEnd') return 'Break: every zoo collects its income';
-    if (k === 'animRep') return 'Bonus: take 1 reputation?';
+    if (k === 'animRep') { var rp = p.rep + 1, rc = WH.folderMax({ rep: rp }); if (p.rep >= (p.up.cards ? WH.DATA.maxRep : 9)) return 'Take 1 reputation? You are at your limit'; return 'Take 1 reputation? At ' + rp + ' you reach display card' + (rc > 1 ? 's 1 to ' + rc : ' 1'); }
     if (k === 'twist') { fresh1 = 'sea2'; return t.n > 1 ? 'Pick 2 twists for your action cards' : 'Pick 1 more twist for your action cards'; }
     if (k === 'again') return 'Double token: do ' + ACT[t.a] + ' again?';
     if (k === 'target') return 'Two zoos tie: pick the one to take from';
