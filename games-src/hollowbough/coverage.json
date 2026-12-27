@@ -6462,7 +6462,7 @@
    "id": "x10",
    "name": "The misty wood box",
    "year": 2022,
-   "switch": "five switches, off by default: More Legends, Allotments of the Year, Tansy the Founder, Four More Powers (with The Jubilee); the spider rival is not built",
+   "switch": "five switches, off by default: More Legends, Allotments of the Year, Tansy the Founder, Four More Powers (with The Jubilee); the spider rival has her own button on the title under More, solo, base box only",
    "items": [
     {
      "what": "Founder cards",
@@ -6515,18 +6515,30 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "not in the game: our workers have their own figures",
      "pic": {
       "kind": "none"
      }
     },
     {
      "what": "Activity cards of the spider queen",
-     "published": 20,
+     "published": 18,
+     "ours": 18,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
+     "pic": {
+      "kind": "none"
+     },
+     "test": "spider-test.js"
+    },
+    {
+     "what": "Activity cards of the spider queen: the 2 for the river box",
+     "published": 2,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "source": "PHOTO",
+     "note": "read (content/x10-spider.json), not built: waits for the spider together with the other boxes",
      "pic": {
       "kind": "none"
      }
@@ -6534,79 +6546,86 @@
     {
      "what": "Plot cards",
      "published": 33,
-     "ours": 0,
-     "state": "missing",
+     "ours": 33,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "Plan cards",
      "published": 13,
-     "ours": 0,
-     "state": "missing",
+     "ours": 13,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "Personality cards",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "Her scoring cards (levels 0-4)",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "Her boards",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "drawn on the screen: her page, her figure, spiderlings, webs",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "Spider queen figure",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "drawn on the screen: her page, her figure, spiderlings, webs",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "Spider workers",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "drawn on the screen: her page, her figure, spiderlings, webs",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "12-sided die",
@@ -6614,7 +6633,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "only for her game with the railway box, waits for the spider together with the other boxes",
      "pic": {
       "kind": "none"
      }
@@ -6622,24 +6641,26 @@
     {
      "what": "Season tokens (double-sided)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "LIST",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "drawn on the screen: her page, her figure, spiderlings, webs",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "Web tokens",
      "published": 14,
-     "ours": 0,
-     "state": "missing",
+     "ours": 14,
+     "state": "in",
      "source": "LIST",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "drawn on the screen: her page, her figure, spiderlings, webs",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "Function of each of the 8 new allotment cards",
@@ -6654,11 +6675,23 @@
     },
     {
      "what": "Actions printed on each of the 20 activity cards",
-     "published": 20,
+     "published": 18,
+     "ours": 18,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
+     "pic": {
+      "kind": "none"
+     },
+     "test": "spider-test.js"
+    },
+    {
+     "what": "Actions printed on each of the 20 activity cards: the 2 for the river box",
+     "published": 2,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "source": "PHOTO",
+     "note": "read (content/x10-spider.json), not built: waits for the spider together with the other boxes",
      "pic": {
       "kind": "none"
      }
@@ -6890,596 +6923,650 @@
     {
      "what": "X10 temper card 1: no drawing or playing Meadow cards next to her; she gains level tokens when she plays one next to her",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 temper card 2: taking an adjacent card gives her its points (min 1); discard a card or pay a good per token denied",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 temper card 3: replace a taken adjacent card with a same-colour hand card or you may not take it",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 temper card 4: give her 1 of your tokens per adjacent card taken or you may not take it",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 temper card 5: at her Prepare she takes all side-adjacent cards as trophies",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 temper card 6: after she lands, discard adjacent cards and refill; when you take one, the other adjacent ones are discarded",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 temper card 7: when you take an adjacent card, refill, she rolls and moves to another card and keeps it, refill again",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 temper card 8: adjacent cards cost 1 extra berry, even free plays",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 long plan card 1: each blocked placement gives her level tokens (foil: 1 card or good)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 long plan card 2: landing in Meadow: 2 random hand cards, one discarded one to her (2 deck cards if under 3 in hand); foil by paying 2 tokens/goods",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 long plan card 3: landing: takes a 1+ pt card from your city (foil: 2 cards/goods, then she plays a deck card)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 long plan card 4: landing: web on each basic event and 1 new special event; each web costs a card or good to claim",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 long plan card 5: landing: takes 1 random hand card into her city (deck card if you hold under 2); foil lets you choose",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 long plan card 6: landing: 1 deck trophy per card in your hand; discard first to reduce",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 long plan card 7: landing: 1 deck trophy per good over 3; discard goods to reduce",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 long plan card 8: each resolved green card gets a web and never fires again (foil: 1 card or good)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 long plan card 9: open cards in her city take no space; landing she takes an open card from the Meadow; open visits give her level tokens and you none",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 long plan card 10: web on haven and market; each landing webs an empty exclusive place; your visits to webs give her level tokens; not at level 0",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 long plan card 11: each Prepare 1 one-time plot then 1 season plot",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 long plan card 12: needs personalities: landing draws 1, wipes the other Meadow cards, new random personality",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 long plan card 13: each purple card you play gives her its base points",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 1: blue card played: level tokens",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 2: wipe tan cards from Meadow, keep them out; playing a tan card costs 1 card or good",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 3: web on forest/basic places giving berry or any: visit costs 1 good, she gets 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 4: die picks an event she takes (1-2 left basic, 3-4 right basic, 5-6 left special, 7-8 right special), else level tokens; foil 3",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 5: 3 random hand cards to her; 1 good each to keep",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 6: 3 hand cards turned, unusable",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 7: your buildings face down: no use, no event or end score; 1 card or good each to keep",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 8: 4 exclusive basic places closed to you",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 9: she gets 3/2/1 by your season; events cost 1 card or good",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 10: 2 tokens to her per hand card; discard first to reduce",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 11: wipe Meadow, discard tan hand cards, level tokens; foil 3 goods/cards",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 12: each red card played or visited: level tokens",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 13: forest visits give her 2; blocks her spiders",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 14: die: lose 3 of 1-2 twig, 3 resin, 4-5 berry, 6-8 pebble; foil 2 cards",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 15: top 3 deck cards into her city; discard up to 3 to prevent",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 16: destination visits cost 2 goods/cards",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 17: each basic visit gives her 1 unless you pay 1 good or card",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 18: your critters face down, as closed shop",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 19: half your hand (up) to her; she gets 1 token per card saved",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 20: blue play or trigger costs 1; drawn blue cards are discarded and replaced",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 21: 2 discards before a free play by occupied token",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 22: one idle worker held until your Prepare (else level tokens and a deployed one); foil 2 berries or 3",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 23: purple played: level tokens",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 24: die: lose 3 of 1 twig, 2-3 resin, 4-6 berry, 7-8 pebble; foil 2 cards",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 25: green play costs 2 cards/goods, not reducible",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 26: forest visit costs 1 good or card",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 27: like berry jam for resin places",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 28: die: lose 3 of 1-3 twig, 4-6 resin, 7 berry, 8 pebble; foil 2 cards",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 29: she takes a purple card (else your best); foil: an idle worker on it",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 30: die: lose 3 of 1-2 twig, 3-4 resin, 5-7 berry, 8 pebble; foil 2 cards",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 31: green played: level tokens",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 32: a deployed worker goes to her and is used as her spider (else your next one); foil 2 pebbles or 3",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "X10 plot card 33: each exclusive basic visit gives her 1; blocks her spiders",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "spider-test.js"
     },
     {
      "what": "Ours: city cards, 5 kinds",
@@ -7569,174 +7656,183 @@
     },
     {
      "rule": "Solo opponent or 2 players",
-     "change": "new mode: the spider queen is an extra player, for 1 or 2 people; set up as 2 players (3 forest) or 3 players",
+     "change": "new mode, for 1 person: the spider is an extra player; set up as for 2 players (3 forest places)",
+     "kind": "adds",
+     "state": "in",
+     "test": "spider-test.js",
+     "source": "BOOK",
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js"
+    },
+    {
+     "rule": "Solo opponent or 2 players",
+     "change": "the same mode for 2 people against her (set up as for 3, her hand starts with 2, ties pick the target)",
      "kind": "adds",
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "not built: solo first"
     },
     {
      "rule": "(no base rule)",
      "change": "setup: die and level 0-4 with its scoring card; her hand starts 1 card (2 with two people); 2 spider workers ready, 6 waiting",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js; the part for 2 people is not built"
     },
     {
      "rule": "(no base rule)",
      "change": "activity deck: drop 2 river cards without that box; 1 of 2 of 5 special winter cards kept, shuffled 7, the other on top or bottom as set-aside; deck of 8; later seasons wait",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js"
     },
     {
      "rule": "Seat order",
      "change": "she starts; solo alternates",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js"
     },
     {
      "rule": "Opponent rules",
      "change": "she never gains or loses goods, cards or points by visiting, pays no costs, ignores all card text (duplicates allowed, no pairs); plays the jester into your city unless full or you have one, then discards it",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js"
     },
     {
      "rule": "Giving to an opponent",
      "change": "cards given: into her hand + 1 token each; goods: discard, she draws as many cards, no tokens; tokens: she takes them; with 2 people ties pick the target",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js; the part for 2 people is not built"
     },
     {
      "rule": "Turn",
      "change": "her turn: flip an activity card, take the season action left of the slash, else the right one, else as much of the default as she can",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "limits: city full at 15, no card to discard, no worker, all spots blocked, one special event per season, no great work or keepsake possible",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "actions: draw; discard top card for 1 token; play top of hand; die 1-8 picks a Meadow card (her own space: deck card); play+draw; play+discard; place herself on a Meadow card (not refilled until Prepare)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "spiders only on exclusive spots; blocked: go clockwise or counter-clockwise by the card arrow; may use a locked second graveyard or cloister spot for 2 tokens",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "destination: your open card (she pays you the token), else open card of hers, then +2 tokens in her own city; events: claim if met, else any with 1 required card (2 with railway or jubilee events), basic with 2; journey 5/4/3 without discards, never the 2; haven (or market)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "tie-break: arrow clockwise from top left (rows left to right, columns top down) or counter-clockwise from bottom right",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "she Prepares when in the Meadow with no worker and a card asks for one: recall all, shuffle next season cards into the deck; spring +1 worker, 2 deck cards, discard 1 random Meadow card; summer +2 workers, 2 random Meadow cards to hand; autumn +3 workers, 2 deck cards, discard 2 Meadow cards; may claim one more basic event free",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js"
     },
     {
      "rule": "Game ends when all pass",
      "change": "ends when all people passed and she finishes autumn; trophy cards go into her city even when full (jester discarded); one last free basic event",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js"
     },
     {
      "rule": "Win by more points; tie break by events",
      "change": "you must score more; a tie loses",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js"
     },
     {
      "rule": "Scoring",
      "change": "she: card base values, tokens, journey, events, plus level bonuses: per 0-value card 0,1,1,1,2; per purple/renowned/railway card 0,0,1,2,3; each special event 3,4,5,6,6; keepsake 3,4,5,6,7; activity point gain = level 0-4",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js"
     },
     {
      "rule": "Modules",
      "change": "personalities; plans and plots are solo only, never both, no other boxes with them",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js; solo with the base box only"
     },
     {
      "rule": "Plots",
      "change": "new random plot at each of her Prepares (none in winter); seasonal ones bind all season, one-time ones may be foiled; the autumn one lasts to scoring; a foil is paid before other effects; copies of a place without web pay nothing",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js"
     },
     {
      "rule": "Solo rival (old schemer)",
      "change": "not combinable with her; other boxes set up for 2 (solo) or 3 players; no Spider power; she gets no power",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "spider-test.js",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "printed, in our words: content/x10-spider.json, tested in spider-test.js; solo with the base box only"
     },
     {
      "rule": "With river box",
@@ -7745,7 +7841,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "not built: she plays with the base box only"
     },
     {
      "rule": "With mountain box",
@@ -7754,7 +7850,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "not built: she plays with the base box only"
     },
     {
      "rule": "With jubilee box",
@@ -7763,7 +7859,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "not built: she plays with the base box only"
     },
     {
      "rule": "With railway box",
@@ -7772,7 +7868,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "not built: she plays with the base box only"
     },
     {
      "rule": "With the river, mountain, renowned, fairground, schemer cards",
@@ -7781,7 +7877,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "not built: the solo rival is a game mode of its own. Everything is readable (photos of all cards, 20 action cards included, and the rule book), nothing is missing but the work"
+     "note": "not built: she plays with the base box only"
     },
     {
      "rule": "Ours: set-up: fog on 2 places, 4 open wonders",

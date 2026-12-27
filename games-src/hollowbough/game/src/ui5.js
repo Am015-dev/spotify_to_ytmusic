@@ -11,6 +11,7 @@ const runNext = (year, won) => won && year < 3 ? year + 1 : 1;
 function newGame(mode, o) {
   mode = mode || 'vs'; o = Object.assign({}, UI.opt || DEF, o || {});
   const cfg = { mode, np: o.np || 2, level: o.level || 'normal', solo: o.solo || 1, names: o.names };
+  if (mode === 'solo' && o.spider) { cfg.spider = o.spider; o.solo = cfg.solo = 1; }   // the spider in place of the bear: the plain deck, no other box
   if (mode === 'solo' && o.solo === 'run') { cfg.run = o.run || 1; cfg.solo = cfg.run; }   // three years in a row, a harder rival each year; a lost year starts the run again
   if (mode === 'tutorial') { cfg.tutorial = true; cfg.coached = false; }   // Learn: the step-by-step coach (GXT), one exact target at a time
   else { try { localStorage.setItem('hb_played', '1'); } catch (e) { } }
@@ -24,7 +25,8 @@ function newGame(mode, o) {
   else { players = [{ name: 'You', ai: null }]; for (let i = 1; i < cfg.np; i++) players.push({ name: PNAMES[i - 1], ai: (o.levels && o.levels[i - 1]) || cfg.level }); }
   if (o.camp && mode === 'vs') { const cn = o.camp.names || []; players.forEach((p, i) => { if (i > 0 && cn[i - 1]) p.name = cn[i - 1]; }); }
   if (!o.camp && ['vs', 'solo', 'hot', 'ai'].includes(mode)) cfg.boxes = o.boxes || (/[?&]scn=/.test(location.search) ? {} : boxesOn());   // add-on boxes: never in the story, the lessons or the guided first game
-  G = HB.newGame({ players, solo, seed: UI.seed != null ? UI.seed : undefined, boxes: cfg.boxes });
+  if (cfg.spider) cfg.boxes = {};
+  G = HB.newGame({ players, solo, seed: UI.seed != null ? UI.seed : undefined, boxes: cfg.boxes, spider: cfg.spider });
   if (o.camp) campTwist(o.camp);
   if (mode === 'tutorial') tutStage(G);
   UI.seed = null;
@@ -54,6 +56,7 @@ function overTable(ov) {
 }
 function render() {
   if (!G || !UI.started) return;
+  spLine();
   { const v = viewSeat(); if (v >= 0) GX.recap.view(v); }
   try { if (window.PerfHUD) PerfHUD.wake(); } catch (e) { }
   UI.mmc = null; renderBoard(); renderCard(); renderDrawers();

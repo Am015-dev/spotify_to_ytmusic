@@ -179,6 +179,17 @@ const PAGES = () => [
     boxShown('founder') ? [['heading', HB.FOUNDER.name], ['line', 'Five strong single cards join the deck.']].concat(HB.FOUNDER.cards.map(c => ['row', cardPic(c.key), c.name, c.text])) : [],
     boxShown('morepow') ? [['heading', HB.MOREPOW.name], ['line', 'They are dealt with the powers of The Jubilee: you see 2 and keep 1.']].concat(HB.MOREPOW.powers.map(p => ['line', '<b>' + p.name + '</b>: ' + p.text])) : [],
     boxShown('trailx') ? [['heading', HB.TRAILX.name], ['line', 'They join the finds of The Mountain Trail.']].concat(HB.TRAILX.finds.map(f => ['line', '<b>' + f.name + '</b> (' + HB.TRAIL.areas[f.area] + '): ' + f.text])) : []), size: CARD },
+  { id: 'spider', title: 'Solo against the spider', blocks: [
+    ['line', 'Dame Gossamer goes first, then you take turns. You must have more points than she has. A tie is a loss.'],
+    ['line', 'Each turn she turns over a card. She does its first choice for her season. If that cannot be done, the second. Else the line below.'],
+    ['line', 'She pays nothing and ignores what cards say. Her workers go only to places for one worker. Is one taken, she goes round the board to the next.'],
+    ['line', 'She sits down in the meadow once a season. That space stays empty until she prepares. A die of 8 picks her meadow cards.'],
+    ['line', 'With no worker at home and herself in the meadow, the next worker card makes her prepare. She gets 1, 2, then 3 more workers.'],
+    ['line', 'Give her a card: she takes it and 1 token. Give her goods: she draws as many cards.'],
+    ['line', 'Your year may end before hers. She then plays on alone.'],
+    ['table', [['Her points', ''], ['Cards, tokens, road, basic events', 'as printed'], ['Special event, by level', '3, 4, 5, 6, 6'], ['Card worth 0, by level', '+0, 1, 1, 1, 2'], ['Purple card, by level', '+0, 0, 1, 2, 3']]],
+    ['heading', 'To make her harder'], ['line', 'A <b>mood</b> changes the meadow cards around her while she sits there. A <b>long plan</b> holds the whole game. A new <b>plot</b> comes at each of her Prepares. Some can be stopped for a price, before anything else happens.'],
+    ['line', 'Plans and plots do not go together. She plays with the base box only here. No Grand Hollow Games event.']] },
   { id: 'about', title: 'About this version', blocks: [
     ['line', 'This is the base game with solo play. The extra boxes hold the printed cards and tiles in our own words. The title says which ones are on.'],
     ['line', 'Names, pictures, texts and the story are ours.'],

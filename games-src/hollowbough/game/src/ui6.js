@@ -9,7 +9,7 @@ function renderRival(seat) {
   b.appendChild(tabs);
   if (seat === 'G') {
     const g = HB.grimScore(G); b.appendChild(h('div.kv', h('span', 'Points so far'), h('b', g.total)));
-    b.appendChild(h('p.sm', D.soloName + ' picks a meadow card with a die each turn. His city:'));
+    b.appendChild(h('p.sm', D.soloName + (G.x && G.x.spider ? ' turns over a card each turn and does what it says. Her city:' : ' picks a meadow card with a die each turn. His city:')));
     G.grim.city.forEach(id => b.appendChild(rowCard(id)));
     return;
   }
@@ -91,7 +91,7 @@ function renderStart() {
       more('Solo', 'solo', 'You and Old Grimbeard, with a die'), seg('Old Grimbeard is', 'solo', [1, 2, 3, 'run'], v => v === 'run' ? 'All three in a row' : D.soloLevels[v - 1]),
       h('div.seg', h('span.lbl', 'And harder'), Object.keys(HB.HARDER).map(k => { const on = (o.solov || '').split(',').includes(k); return h('button.chipb' + (on ? '.on' : ''), { 'data-a': 'solov', 'data-v': k, type: 'button', 'aria-pressed': on ? 'true' : 'false', title: HB.HARDER[k][1] }, HB.HARDER[k][0]); })),
       o.solov ? h('p.sm', o.solov.split(',').map(k => HB.HARDER[k][0] + ': ' + HB.HARDER[k][1]).join(' ')) : null,
-      more('Pass and play', 'hot', 'Friends on one screen'), more('Watch', 'ai', 'The computers play each other'), netBlock()));
+      ...spiderBlock(more), more('Pass and play', 'hot', 'Friends on one screen'), more('Watch', 'ai', 'The computers play each other'), netBlock()));
   s.appendChild(h('div.skylogo', { 'aria-hidden': 'true' }, 'Hollowbough', h('small', 'Build a woodland city. Outlast the winter.')));
   s.appendChild(card);
 }
@@ -124,11 +124,11 @@ document.addEventListener('click', ev => {
     case 'cont': nextCard(); break;
     case 'reresult': if (G && G.phase === 'over' && !UI.cards.length) { UI.resultDone = true; queueOver(); } break;
     case 'take': takeDevice(); break;
-    case 'again': { if (campOn()) { const dd = UI.camp; UI.cards = []; GXC.play(dd.id); break; } const m = UI.mode, c = UI.cfg || {}; UI.cards = []; newGame(m, { np: c.np, level: c.level, boxes: c.boxes && offered(c.boxes), solo: c.run ? 'run' : c.solo, run: c.run ? runNext(c.run, !!(G && G.over && G.over.win)) : 0 }); break; }
+    case 'again': { if (campOn()) { const dd = UI.camp; UI.cards = []; GXC.play(dd.id); break; } const m = UI.mode, c = UI.cfg || {}; UI.cards = []; newGame(m, { np: c.np, level: c.level, boxes: c.boxes && offered(c.boxes), spider: c.spider, solo: c.run ? 'run' : c.solo, run: c.run ? runNext(c.run, !!(G && G.over && G.over.win)) : 0 }); break; }
     case 'menu': UI.camp = null; showStart(); break;
     case 'story': storyOpen(); break;
     case 'campfin': campFinish(); break;
-    case 'start': if (d.m !== 'ai' && tutOffer(() => newGame(d.m))) break; newGame(d.m); break;
+    case 'start': if (d.m === 'spider') { const go = () => newGame('solo', { spider: spiderOpt() }); if (!tutOffer(go)) go(); break; } if (d.m !== 'ai' && tutOffer(() => newGame(d.m))) break; newGame(d.m); break;
     case 'play': { const m = (UI.opt && UI.opt.mode) || 'vs'; if (m === 'guided') { if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break; } if (m === 'story') { storyOpen(); break; } if (m !== 'ai' && tutOffer(() => newGame(m))) break; newGame(m); break; }
     case 'learn': tutStart(); break;
     case 'guided': if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break;

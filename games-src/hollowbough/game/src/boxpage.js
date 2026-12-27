@@ -57,6 +57,10 @@ const BXP = (() => {
     rails: () => [cards('Cards', L.cards), grp('st', 'Stations', 'st', L.stations, tile('Station', e => art('station_' + e.key))), grp('pa', 'Parcels', 'pa', L.parcels, tile('Parcel', () => icon('road'), e => ({ ty: 'Parcel for station ' + (e.to + 1) })))],
     renown: () => [cards('Legends', HB.RENOWN.cards)], renownx: () => [cards('Legends', HB.RENOWNX.cards)], allots: () => [cards('Allotments', HB.ALLOTS.cards)], founder: () => [cards('Founder cards', HB.FOUNDER.cards)],
     morepow: () => [grp('pw', 'Powers', 'pw', HB.MOREPOW.powers, tile('Power, keep 1 of 2', () => icon('paw')))],
+    spider: () => { const Z = HB.SPIDER, fig = () => spFig(110, true), t = (k, l, list, ty, x) => grp(k, l, k, list, e => Object.assign({ n: e.name, ty, pic: fig(), x: e.text }, x ? x(e) : {}));
+      return [t('ta', 'Turn cards', Z.acts.filter(a => !a.river).map((a, i) => Object.assign({ name: ['Winter', 'Spring', 'Summer', 'Autumn'][a.s] + ' card ' + a.key[1], text: Z.words(a) }, a)), 'Turn card', a => ({ ty: 'Turn card, ' + (a.w ? 'needs a spiderling' : a.n ? 'she goes herself' : 'no worker') })),
+        t('sl', 'Scoring cards', Z.levels.map((x, i) => Object.assign({ key: 'l' + i, i }, x)), 'Level', x => ({ ty: 'Level ' + x.i, x: 'Where a card says "her level" she takes ' + x.i + '. A special event scores ' + x.special + '. ' + (x.zero ? 'Each card worth 0 scores ' + x.zero + ' more. ' : '') + (x.purple ? 'Each purple card scores ' + x.purple + ' more. ' : '') + 'All else counts as printed.' })),
+        t('sm', 'Moods', Z.moods, 'Mood, 1 a game'), t('sn', 'Long plans', Z.plans, 'Long plan, the whole game'), t('st', 'Plots', Z.plots, '', q => ({ ty: q.once ? 'Plot, hits once' : 'Plot, for a season' }))]; },
     mist: () => [cards('Cards', HB.MIST.cards)],
     fog: () => [cards('Cards', Q.cards), grp('wo', 'Wonders', 'wo', Q.wonders, tile('Wonder', e => art('wonder_' + e.key), e => ({ ty: 'Wonder, costs ' + pl(e.price, 'wisp') })))],
     railway: () => [cards('Cards', HB.RAILWAY.cards), forest(HB.RAILWAY.forest), events('bv', 'Basic events', HB.RAILWAY.bevs, 'Basic event'), events('sv', 'Special events', HB.RAILWAY.sevs, 'Special event'),
@@ -65,7 +69,7 @@ const BXP = (() => {
   };
   const box = (b, n, d, book, p, o) => Object.assign({ b, n, d, k: GR[b] && b !== 'base' && b !== 'none' ? [b] : null, book, what: 'cards and tiles', p, groups: () => GR[b]().filter(g => g.ids.length) }, o || {});
   // Printed boxes a player cannot start: one short list under the playable ones, no switch. Old saves with them still play on (data and engine stay).
-  const NOTIN = [    'The misty wood box: the spider rival (82 cards) is not in the game yet',
+  const NOTIN = [    'The spider with a friend at the table, and together with other boxes (2 of her turn cards): not in the game yet',
     'River extras: not in the game yet (0 of 14)',
     'Collector table pieces: not in the game yet (no cards, no rules)'];
   const B = [
@@ -83,6 +87,7 @@ const BXP = (() => {
     box('founder', 'Tansy the Founder', 'The 5 founder cards as printed. Strong cards for players who know the game.', 5, 'All 5 work: one copy each in the deck. New paintings are still to come.', { say: '5 of 5 printed cards' }),
     box('morepow', 'Four More Powers', 'Four powers of the misty wood box as printed. They join the powers of The Jubilee and need that box.', 4, 'All 4 work.', { say: '4 of 4 printed powers' }),
     box('trailx', 'More Finds', 'The 9 extra finds of the mountain box as printed, 3 of them great beasts. They need The Mountain Trail.', 9, 'All 9 work. New paintings are still to come.', { say: '9 of 9 printed cards' }),
+    Object.assign(box('spider', 'The Spider', 'The solo rival of the misty wood box as printed. Start her on the title under More.', 77, 'Also hers: her den, her figure, 8 spiderlings, 14 webs and 2 season tokens, all drawn on the screen. Not yet: a game for two people against her, and her 2 turn cards for the river box. Paintings are still to come.', { say: '77 of 79 printed cards', inL: 'under More', inT: 'a solo game, on the title under More' }), { k: null }),
     box('none', 'Not in the game', NOTIN.join('\n'), 0, '', { say: 'these cannot be played', inL: 'missing', inT: 'not in the game' })
   ];
   const total = b => b.groups().reduce((s, g) => s + g.ids.length, 0);

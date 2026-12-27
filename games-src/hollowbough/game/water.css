@@ -58,3 +58,12 @@
 #bd.pv.tiny .pv-mead .pvc-type{display:none}   /* shortest phones: cost and power fit, the type line gives way */
 #bd.pv.tall.ord .pv-mead.nodeck{grid-template-rows:repeat(2,minmax(0,1fr))}#bd.pv.tall.ord .pv-mead.nodeck .pv-deck{display:none}   /* long powers: the deck count gives its line to the cards */
 #bd.pv.tall.ord .mc .pvc.tighter .pvc-pw{display:none}
+/* the spider rival (src/spiderpage.js) */
+.spfig svg{display:block;width:var(--pw);height:var(--pw);filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+#bd.pv .mc.spseat{background:radial-gradient(circle,#efe9f6,#b9a9cf);border:2px solid #5b3a8c;border-radius:12px;display:grid;place-items:center;opacity:1;min-height:90px}
+#bd.pv .sphere{display:grid;place-items:center;font-size:14px;color:#2c1838}#bd.pv .sphere b{background:#fff;border-radius:8px;padding:1px 7px}
+#bd.pv .mc.spnear{outline:3px solid #7d57b5;outline-offset:-2px}#bd.pv .wmarked.spweb{background:#4a2d73;left:50%;right:auto;top:auto;bottom:-8px;transform:translateX(-50%);white-space:nowrap;font-size:14px}#bd.pv .mc.spnear{overflow:visible}
+#bd.pv .m-spider .wveil{background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,255,255,.75) 0 1.2deg,transparent 1.2deg 30deg),repeating-radial-gradient(circle at 50% 45%,transparent 0 11px,rgba(255,255,255,.6) 11px 12.5px)}
+#bd.pv .m-spider .wmarked{background:#4a2d73;white-space:nowrap}
+.sppick select{flex:1 1 150px;min-height:44px;font:inherit;font-size:16px;border-radius:10px;border:2px solid #b9a27a;background:#fffaf0;color:#2a1f19;padding:0 8px}
+#bd.pv.tall .tile.m-spider{overflow:visible!important}#bd.pv.tall .m-spider .wmarked{bottom:-14px;line-height:16px}#bd.pv.tall .pv-cell:has(.m-spider){z-index:4}
