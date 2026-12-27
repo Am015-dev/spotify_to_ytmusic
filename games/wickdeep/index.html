@@ -1594,6 +1594,10 @@ body.flipping #tray .cd{visibility:hidden}
 html.desk .inspd:has(.fcl){font-size:20px;line-height:28px}html.desk #myrow{left:auto;right:14px;bottom:14px}html.desk .rtile{font-size:20px;line-height:28px;padding:20px}html.desk .rtile b{font-size:26px;line-height:32px}
 .sg{display:none}
 @media (max-width:700px){.fan.grid .sg{display:block;order:3;flex:0 0 100%;font:600 13px/1 var(--tx);color:#4a3622}#tray.hand3 .fan.grid .cd.wc .ar{flex-wrap:wrap}#tray.restt{padding:2px 6px!important}.rtile{padding:10px;gap:6px}}
+#cardsay{position:absolute;left:8px;right:8px;bottom:62px;z-index:8;display:flex;flex-direction:column;gap:2px;text-align:left;padding:6px 10px;border-radius:8px;border:2px solid #7a5a2a;background:#f8edd0;color:#2a1c10;font:14px/1.3 var(--tx)}
+#cardsay[hidden]{display:none}#cardsay i{font-style:normal;font-weight:700}#cardsay small{opacity:.65;font-size:11px}
+.ord.maybe b::before{content:'acts ';font-weight:400;font-size:.8em}
+@media (min-width:1400px) and (min-height:800px){#start>*{zoom:1.4}}
 
 /* ---- place.js: speaking, notes, camp fire, region rule ---- */
 #wdsay{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;z-index:30;display:flex;gap:10px;align-items:center;max-width:min(560px,94%);width:max-content;padding:8px 14px 8px 8px;border-radius:12px;background:#f6ead0;border:3px solid #3a2414;box-shadow:0 5px 0 #1d120b,0 10px 22px rgba(0,0,0,.45);color:#2a1608;cursor:pointer}
@@ -1809,9 +1813,19 @@ html.desk #bstrip #mycard{width:60px;height:84px;flex:none;font-size:16px}html.d
 html.desk .gx-dock.sel #nstrip:not([hidden]){position:relative;top:80px;border-radius:10px;border:0;margin:0;min-height:48px;z-index:30}html.desk .gx-dock.sel #tray.hand3 .planrow{position:relative;top:-56px}
 html.desk #tray.playrow .cd.wc .art{height:clamp(70px,11vh,126px)}
 .gx-dock.sel #tray .fan:not(:has(.cd.sel~.cd.sel)) .cd[data-c]:not(.sel){outline:3px solid #ffc83d;outline-offset:-3px;box-shadow:0 0 0 3px #ffd76a,0 0 14px 2px rgba(255,215,106,.75)}
-@media (max-width:700px){#board>#nstrip{top:auto;bottom:0;border-bottom:0;border-top:3px solid #1d1408}html.gx-play #order,html.gx-play #goalchip{top:4px!important}#myrow{bottom:calc(var(--nsh,40px) + 6px)}#zoombox{bottom:calc(var(--nsh,40px) + 6px)!important}#again{bottom:calc(var(--nsh,40px) + 6px)}#wdsay{bottom:calc(var(--nsh,40px) + 10px)!important}}
+@media (max-width:700px){#board>#nstrip{top:auto;bottom:0;border-bottom:0;border-top:3px solid #1d1408}html.gx-play #order,html.gx-play #goalchip{top:4px!important}#foeplan{bottom:calc(var(--nsh,40px) + 6px)}#myrow{bottom:calc(var(--nsh,40px) + 6px)}#zoombox{bottom:calc(var(--nsh,40px) + 6px)!important}#again{bottom:calc(var(--nsh,40px) + 6px)}#wdsay{bottom:calc(var(--nsh,40px) + 10px)!important}}
 html.desk #wdsay{bottom:88px!important}html.desk #board:has(#bstrip.up) #wdsay{bottom:18px!important}
 @media (max-width:700px){#board:has(#wdsay:not([hidden])) #zoombox{bottom:140px!important}}   /* the zoom buttons wait above a hero's words, not under them */
+/* newcomer faults 6 and 10: whole card titles on a phone with few cards or two heroes; on a laptop the attack bar stays on the board and a chosen card stays under the line */
+#board>#bstrip{left:50%;box-sizing:border-box;max-width:calc(100% - 224px);flex-wrap:wrap;justify-content:center}
+html.desk .gx-dock.sel #tray .fan{padding-top:22px!important}
+@media (max-width:700px){
+  .gx-dock #tray#tray.hand3 .fan.bow.one .cd.wc .hd{margin-right:calc(var(--w) - var(--vis))}
+  .gx-dock #tray#tray.hand3 .fan.bow.one .cd.wc .hd .nm{white-space:normal!important;overflow:visible!important;text-overflow:clip;max-height:none!important;line-height:1.15}
+  html:not(.desk) #tray.hand3 .planrow:has(.htabs .itm:nth-child(2)) .slot.on .sc{font-size:0!important}
+  html:not(.desk) #tray.hand3 .planrow:has(.htabs .itm:nth-child(2)) .slot.on .sc b{font-size:19px;margin:0}
+}
+html.desk .amdrow:has(.amd:nth-of-type(4)){gap:1px;flex:none}html.desk .amdrow:has(.amd:nth-of-type(4)) .amd{padding:0 4px}html.desk .amdrow:has(.amd:nth-of-type(4)) .amb,html.desk .amdrow:has(.amd:nth-of-type(4)) .amf{height:30px}html.desk .amdrow:has(.amd:nth-of-type(4)) .amf b{font-size:14px}html.desk .amdrow:has(.amd:nth-of-type(4)) .amf small{display:none}
 
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
@@ -5846,18 +5860,20 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   D.MON = {
     rat:     { n: 'Mire Rat', tile: 'dk:hellmouse', cnt: 10, tip: 'Quick and weak. Comes in packs and steals coins.' },
     spider:  { n: 'Loom Spider', tile: 'dk:hatmuncher', cnt: 10, tip: 'Leaps, and every bite poisons. Worse with friends beside you.' },
-    bandit:  { n: 'Saltknife', tile: 'dk:heist', cnt: 6, tip: 'A smuggler: throws from range and leaves traps.' },
+    bandit:  { n: 'Saltknife', tile: 'dk:heist', cnt: 6, tip: 'A smuggler. Its card each round says what it does.' },
     acolyte: { n: 'Ash Acolyte', tile: 'dk:wizard', cnt: 6, tip: 'Burns and curses, close up and from range. Drinks back what it hurts.' },
     hush:    { n: 'Hush', tile: 'dk:cloak', cnt: 10, tip: 'A small floating silence. Slow, poisons from range.' },
     bat:     { n: 'Bell Bat', tile: 'dk:poser', cnt: 10, tip: 'Shrieks from range: every hit muddles.' },
     ooze:    { n: 'Ink Ooze', tile: 'dk:pyramid', cnt: 6, tip: 'Slow and shielded. Spits, and sometimes needs no reach at all.' },
-    ghoul:   { n: 'Chain Ghoul', tile: 'dk:gnawers', cnt: 6, tip: 'Bursts when it falls: 1 damage to everybody next to it.' },
+    ghoul:   { n: 'Chain Ghoul', tile: 'dk:gnawers', cnt: 6, tip: 'Bursts when it falls and hurts everybody next to it.' },
     mother:  { n: 'Rat Mother', tile: 'dk:horde', tint: 'rgba(120,60,30,.35)', cnt: 10, tip: 'Swollen. Bursts when it falls and hurts everybody next to it.' },
     thrall:  { n: 'Tide Thrall', tile: 'dk:stubby', cnt: 4, tip: 'Fast and strong. Uses up every element you leave in the air.' },
     wight:   { n: 'Tallow Wight', tile: 'dk:rattle', cnt: 6, tip: 'A body of old candle wax. Slow, hits hard.' },
     monk:    { n: 'Drowned Monk', tile: 'dk:toads', cnt: 4, tip: 'Hard to hurt, throws brine from range.' },
     ogre:    { n: 'Quarry Ogre', tile: 'dk:troll', cnt: 6, tip: 'Stone skin. Slow, and its big blows cost it blood.' }
   };
+  // a foe's note at a level: the burst number comes from its stat line, so it is never written by hand
+  D.monTip = function (t, L) { var tip = D.MON[t].tip, n = D.monStats(t, L, false).boom, e = D.monStats(t, L, true).boom; return t === 'ghoul' && n ? 'Bursts when it falls: ' + n + ' damage' + (e !== n ? ' (elite ' + e + ')' : '') + ' to everybody next to it.' : tip; };
   // our own maps were drawn with seven more kinds: until the published maps are in, the nearest published kind stands there
   D.MON_AS = { crab: 'ooze', hound: 'rat', mimic: 'ogre', archer: 'bandit', nun: 'acolyte', mole: 'mother', lancer: 'thrall' };
   Object.keys(D.SCEN).forEach(function (id) {
@@ -7580,13 +7596,18 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
       case 25: return q.gone('pillar') < 12 ? of('Pillars', q.gone('pillar'), 12) : 'Get out';
     } return 'Foes left ' + q.foes();
   };
+  // does the boss alone decide this place? Asked of the goal itself: all foes still there, the boss beaten. Then the rest is only in the way
+  var ALONE = {}; R.alone = function (G) {
+    var s = sc(G); if (!on(G) || !s.boss || s.drink || !s.win) return false; if (ALONE[s.id] != null) return ALONE[s.id];
+    var q = new Proxy({}, { get: function (_, k) { return k === 'killed' ? function (t) { return t === s.boss ? 1 : 0; } : k === 'foes' ? function () { return 9; } : function () { return 0; }; } }); return (ALONE[s.id] = !!s.win(q));
+  };
   // whom the helper should fight: in some places hitting the wrong one helps nobody
   R.wise = function (G, list) {
     if (!on(G)) return list; var s = sc(G), me = s.arena && G.act && E.fig(G, G.act.id); if (s.arena) list = list.filter(function (o) { return (o.tag === 'fan') === !!(me && me.cls !== 'ringer'); }); var only = function (f) { var l = list.filter(f); return l.length ? l : list; };
     if (s.drink && list.some(function (o) { return o.kind === 'boss'; })) return only(function (o) { return o.kind === 'boss'; });
     if (s.ward) { var shut = keys(G, function (h) { return h.t === 'door' && !h.open; }).length; return shut || list.some(function (o) { return !s.ward[o.type]; }) ? list.filter(function (o) { return !s.ward[o.type]; }) : list; }   // nothing hurts him yet: leave him, open the next door
     if (s.hard) { var P = things(G, 'pillar'), back = Math.max.apply(null, [0].concat([1, 2, 3, 4].filter(function (n) { return Q(G).left('pillar') && (!Q(G).open(n) || P.some(function (o) { return rooms(G, n).indexOf(o.rm) >= 0; })); }))); return list.filter(function (o) { return !s.hard[o.type] && (o.kind !== 'obj' || rooms(G, back).indexOf(o.rm) >= 0); }); }
-    if (s.id === 317 || s.id === 306 || s.id === 312 || s.id === 319) {   // only the boss or the things count: the rest only when it stands in the way. None in sight: on to the next door
+    if (R.alone(G) || s.id === 306 || s.id === 312 || s.id === 319) {   // only the boss or the things count: the rest only when it stands in the way. None in sight: on to the next door
       var l = list.filter(function (o) { return o.kind === 'boss' || o.kind === 'obj' || E.liveHeroes(G).some(function (h) { return h.pos && E.dist(h.pos, o.pos) <= 2; }); });
       return l.length || keys(G, function (h, k) { return h.t === 'door' && !h.open && !h.lock && E.seen(G, k); }).length ? l : list;
     }
@@ -8668,14 +8689,15 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     var info = monInfo(G, m); if (a.jump) info.fly = true;
     if (X.foe(G, m, a, info, Q)) return;
     if (a.t === 'move') {
-      if (m.cond.imm || info.mv == null) return;   // a dash for move: it never moves (truth MON-3)
+      if (m.cond.imm || info.mv == null) return;   // dash: never moves (MON-3)
       var nextAtk = null; for (var j = Q.ai; j < acts.length && info.atk != null; j++) if (acts[j].t === 'atk') { nextAtk = monsterAttackSpec(G, m, clone(acts[j]), info); break; }
       var mv = a.rel ? info.mv + a.v : a.v; if (mv <= 0) return;
       monMove(G, m, mv, nextAtk || { r: 0, tg: 1 }, info, Q);
     } else if (a.t === 'atk') {
-      if (m.cond.dis || info.atk == null) return;   // a dash for attack: it never attacks (truth MON-3)
+      if (info.atk == null) return;   // dash: never attacks (MON-3)
+      if (m.cond.dis) { ev(G, { e: 'noatk', id: m.id, dis: 1 }); return; }
       var spec = monsterAttackSpec(G, m, a, info);
-      monAttack(G, m, spec, Q);
+      Q.swung = 0; monAttack(G, m, spec, Q); if (!Q.swung) ev(G, { e: 'noatk', id: m.id });
     } else if (a.t === 'heal') {   // h2 = self; h2 r3 = the most hurt ally (or self) within range 3 and line of sight
       foeUse(G, a); if (a.all) { G.figs.slice().forEach(function (o) { if (o.team === m.team && o !== m && o.pos && o.kind !== 'obj') healFig(G, o, a.v, m); }); return; }
       var ht = m; if (a.r) G.figs.forEach(function (o) { if (o.team === m.team && o.pos && o.kind !== 'obj' && o.hp < o.max && rdist(G, m.pos, o.pos) <= a.r && los(G, m.pos, o.pos) && o.max - o.hp > ht.max - ht.hp) ht = o; });
@@ -8742,7 +8764,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     // hexes it can stop on this turn
     var stops = Object.keys(R).filter(function (k) { return R[k].c <= mv && stand(G.hex[k]) && (!figAt(G, k) || figAt(G, k) === m); });
     var ranged = range > 1;
-    // walking distance from every hex to the nearest free hex it could attack the focus from (enemies block, traps cost extra)
+    // walking distance to the nearest free hex it could attack from (enemies block, traps cost)
     var FLD = {}, fq = attackHexes(G, m, focus, range).filter(function (h) { return R[h] && (!figAt(G, h) || figAt(G, h) === m); });
     fq.forEach(function (h) { FLD[h] = 0; });
     for (var qi = 0; qi < fq.length; qi++) W.steps(G, fq[qi], 1).forEach(function (k) { if (FLD[k] != null || !R[k]) return; FLD[k] = FLD[fq[qi]] + (W.toll(G, k, fq[qi]) || 1); fq.push(k); });
@@ -8750,7 +8772,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
       var x = R[k], s = 0;
       if (good(k)) {
         s += 10000;
-        if (ranged && dist(k, focus.pos, G) === 1) s -= 3000;   // ranged monsters avoid being adjacent (disadvantage)
+        if (ranged && dist(k, focus.pos, G) === 1) s -= 3000;   // ranged: not adjacent
         var extra = G.figs.filter(function (o) { return o.team !== m.team && o.pos && o !== focus && !o.cond.inv && rdist(G, k, o.pos) <= range && los(G, k, o.pos); }).length;
         s += Math.min(extra, (spec.tg || 1) - 1) * 500;
       } else {
@@ -8763,7 +8785,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     var bestK = m.pos, bestS = score(m.pos);
     stops.forEach(function (k) { var s = score(k); if (s > bestS) { bestS = s; bestK = k; } });
     if (bestK === m.pos) return;
-    if (G.hands && m.team === 'm' && G.mq && !G.mq.asked && !G.pend) {   // equally good for the foe: the players decide (truth AI-18), once per foe group
+    if (G.hands && m.team === 'm' && G.mq && !G.mq.asked && !G.pend) {   // a tie: players decide (AI-18), once per group
       var tie = stops.filter(function (k) { return score(k) === bestS; }), own = focus.kind === 'hero' ? focus : fig(G, focus.owner); if (!own || own.exh) own = liveHeroes(G)[0];
       if (tie.length > 1 && own) { G.mq.asked = 1; G.pend = { h: 'place', id: own.id, m: m.id, hexes: tie, foc: focus.id, fly: info.fly ? 1 : 0 }; return; }
     }
@@ -8772,7 +8794,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   function monAttack(G, m, spec, Q) {
     Q.hits = Q.hits || {};
     var key = Q.i + ':' + Q.ai;
-    var hit = function (l) { if (l.length) (Q.struck = Q.struck || {})[m.id] = 1; l.forEach(function (o) { if (fig(G, m.id) && o.pos && !o.exh) doAttack(G, m, o, spec); }); };
+    var hit = function (l) { if (l.length) Q.swung = 1; if (l.length) (Q.struck = Q.struck || {})[m.id] = 1; l.forEach(function (o) { if (fig(G, m.id) && o.pos && !o.exh) doAttack(G, m, o, spec); }); };
     if (spec.all || spec.rico) { var c0 = G.act; G.act = spec.rico ? { last: G.flast } : c0; var l0 = X.pool(G, m, { t: 'atk', within: spec.r, rico: spec.rico }); G.act = c0; if (spec.rico) l0 = l0.sort(function (a, b) { return initOf(G, a) - initOf(G, b); }).slice(0, 1); hit(l0); return; }
     var info = monInfo(G, m);
     var focus = findFocus(G, m, spec, info);
@@ -9458,9 +9480,10 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   // ---------- what a position is worth ----------
   // whom to beat first where the place itself sends more foes: 1 = as usual. A, B, C = things that send foes from 2, 3, 4 heroes on
   // '*' = every other foe: where only things or the boss count, the rest is only in the way
-  var FIRST = { 306: { obj: 2.4, '*': 0.6 }, 312: { obj: 2.2, '*': 0.6 }, 319: { obj: 2.4, '*': 0.6 }, 309: { acolyte: 0.7, shut: 60 }, 313: { ooze: 1.7 }, 315: { obj: 1.4, A: 3, B: 3, C: 3, hush: 0.8, acolyte: 2.2 }, 317: { unlit: 1.7, ghoul: 0.5, bat: 0.6 }, 322: { matron: 1.8, spider: 0.7 } };
+  var FIRST = { 306: { obj: 2.4, '*': 0.6 }, 312: { obj: 2.2, '*': 0.6 }, 319: { obj: 2.4, '*': 0.6 }, 309: { acolyte: 0.7, shut: 60 }, 313: { ooze: 1.7 }, 315: { obj: 1.4, A: 3, B: 3, C: 3, hush: 0.8, acolyte: 2.2 }, 317: { unlit: 1.7, ghoul: 0.5, bat: 0.6 } };
+  function firstOf(G) { return FIRST[G.sc] || (W.pub.alone(G) ? (FIRST[G.sc] = Object.assign({ '*': 0.5 }, Object.fromEntries([[D.SCEN[G.sc].boss, 2]]))) : {}); }
   // a foe weighs the same behind the door as in front of us: opening a door or a chest shows work that was there all along, it never makes it more
-  function weight(G, type) { var F = FIRST[G.sc] || {}; return F[type] || F['*'] || 1; }
+  function weight(G, type) { var F = firstOf(G); return F[type] || F['*'] || 1; }
   var HID = 4, FAR = 14;   // how near a hidden foe counts as; how far a walk still costs more with every step
   // turns a hero still has with h cards in hand and d played ones, one card lost per rest
   function turns(h, d) { var t = h >> 1, n = (h % 2) + (h >> 1) * 2 + d - 1; for (; n >= 2; n--) t += n >> 1; return t; }
@@ -9484,7 +9507,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   function near(G, F, k) { var v = F[k]; return v == null ? 30 : v; }
   function value(G) {
     if (G.done) return G.done.won ? 1e5 - G.round * 10 : -1e5;
-    var P = G.pr, s = D.SCEN[G.sc], v = 0, left = 0, first = FIRST[s.id] || {}, back = 0, live = E.liveHeroes(G), boss = null, foes = [], aim = W.pub.aim(G), T = PL.W;
+    var P = G.pr, s = D.SCEN[G.sc], v = 0, left = 0, first = firstOf(G), back = 0, live = E.liveHeroes(G), boss = null, foes = [], aim = W.pub.aim(G), T = PL.W;
     G.figs.forEach(function (f) { if (f.kind === 'boss' && f.pos) boss = f; });
     if (s.hard) { var wise = AI.foes(G, { team: 'h' }); back = 1; }   // the house falls room by room: only the pillars at the back count in full
     G.figs.forEach(function (f) {
@@ -9526,7 +9549,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     if (/311|318|325/.test(s.id) && !flee) v -= 7 * 30 * live.length; if (P && /loot|pull/.test(aim.t)) v += 3 * 30 * live.length * (P.chests.length + P.pulled.length);   // the next chest is far when one is done: that walk was ahead anyway
     if (run && goal.length) { var GF = AI.field(G, goal); live.forEach(function (h) { if (h.pos) v -= (flee ? 7 : 3) * Math.min(30, near(G, GF, h.pos)); }); }
     if (!flee) {
-      if (A.length) { var F = AI.field(G, AI.spots(A)), ds = live.filter(function (h) { return h.pos; }).map(function (h) { return near(G, F, h.pos); }); if (!run && Math.min.apply(null, ds) <= 4) v -= T.split * ds.filter(function (d) { return d > 6; }).length;   // nobody meets a new room alone: a friend two rounds behind is missing in this fight
+      if (A.length) { var F = AI.field(G, AI.spots(A)), ds = live.filter(function (h) { return h.pos; }).map(function (h) { return near(G, F, h.pos); }); if (!run && foes.length && Math.min.apply(null, ds) <= 4) v -= T.split * ds.filter(function (d) { return d > 6; }).length;   // nobody meets a new room alone: a friend two rounds behind is missing in this fight
         live.forEach(function (h) { if (h.pos) v -= T.dist * Math.min(FAR, Math.max(0, near(G, F, h.pos) - (h.cls === 'warden' || h.cls === 'ratter' ? 1 : 2))); }); }
       else if (!run && goal.length) { var DF = AI.field(G, goal); live.forEach(function (h) { if (h.pos) v -= T.door * Math.min(FAR, near(G, DF, h.pos)) + T.dist * FAR; }); }   // never worse than with the last foe still standing: a cleared room is a gain
     }
@@ -9567,7 +9590,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
       case 'move': q = AI.choose(G); if (q.t === 'item') return [q]; return hexes(G, f, A, w.hex).map(function (k) { return { t: 'hex', k: k }; }).concat([{ t: 'skip' }]);
       case 'target': {
         q = AI.choose(G); if (q.t !== 'tgt') return [q]; if (A.set) return [q];
-        return [q].concat(top(A.ids.filter(function (i) { return i !== q.id; }), w.tgt - 1, function (i) { var o = E.fig(G, i); return -o.hp + (o.elite ? 3 : 0) + (o.kind === 'boss' ? 5 : 0) - E.dist(f.pos, o.pos); }).map(function (i) { return { t: 'tgt', id: i }; }));
+        return [q].concat(top(A.ids.filter(function (i) { return i !== q.id; }), w.tgt - 1, function (i) { var o = E.fig(G, i); return -o.hp + (o.elite ? 3 : 0) + (o.kind === 'boss' ? 5 : 0) - E.dist(f.pos, o.pos); }).map(function (i) { return { t: 'tgt', id: i }; })).concat(mv.filter(function (m) { return m.t === 'skip' && A.ids.length; }));
       }
       case 'aoe': return mv.filter(function (m) { return m.t === 'aoe'; }).slice(0, w.tgt + 1);
       case 'cmd': case 'cmdtgt': case 'heal': q = AI.choose(G); return [q].concat(mv.filter(function (m) { return m.t === 'tgt' && m.id !== q.id; }).slice(0, w.tgt - 1));
@@ -10206,7 +10229,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   var D = g.WDD, S = {};
   // ---------- cast (art = painted portrait key in WD_DK) ----------
   S.CAST = {
-    wren: { n: 'Sister Wren', art: 'amazon', role: 'Makes the candles of Wickdeep. Short, practical, jokes when frightened.' },
+    wren: { n: 'Sister Wren', art: 'lantern', role: 'Makes the candles of Wickdeep. Short, practical, jokes when frightened.' },
     hobb: { n: 'Old Hobb', art: 'stubby', role: 'Salt smuggler. Wants out of the Abbey\'s debt before he dies.' },
     corvane: { n: 'Abbot Corvane', art: 'tentacles', role: 'Has rung the bell for a hundred years. Would like to stop.' },
     ansel: { n: 'Brother Ansel', art: 'wizard', role: 'A drowned monk who remembers his own name.' },
@@ -10570,6 +10593,16 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     return l;
   };
 
+  // what this adventure does not pay (reward.noXp / noGold), in words; '' when it pays both
+  C.payNote = function (id) { var s = pub(id), R = s && s.reward || {}; return R.noGold && R.noXp ? 'Practice adventure: no win bonus XP, and coins are worth nothing.' : R.noXp ? 'No win bonus XP in this adventure.' : R.noGold ? 'Coins are worth nothing in this adventure.' : ''; };
+  C.payLine = function (id, L) { var s = pub(id), R = s && s.reward || {}; return 'Coins worth ' + (R.noGold ? 0 : D.goldPerCoin(L)) + 'g \u00b7 win bonus ' + (R.noXp ? 0 : D.bonusXp(L)) + ' XP'; };
+
+  // cards of `now` that carry a name already held in `before` with other powers, said in one line ('' when none)
+  C.newVersions = function (before, now) {
+    var n = now.filter(function (id) { var c = D.CARD[id]; return before.indexOf(id) < 0 && before.some(function (o) { return D.CARD[o].n === c.n; }); }).map(function (id) { return D.CARD[id].n; });
+    return n.length ? 'New version' + (n.length > 1 ? 's' : '') + ' of ' + n.join(' and ') + ': same name, other powers. Read ' + (n.length > 1 ? 'them' : 'it') + ' again.' : '';
+  };
+
   // ---------- after an adventure ----------
   var pe = C.perksEarned; C.perksEarned = function (h) { return pe(h) + (h.perk || 0); };
   function give(c, item, first) { var h = [c.party[first || 0]].concat(c.party).filter(function (x) { return x && x.items.indexOf(item) < 0; })[0]; if (h && C.left(c, item) > 0) { h.items.push(item); return h; } return null; }
@@ -10789,6 +10822,7 @@ function renderHot() {
 function drawNow() {
   if (!CX) return;
   try { renderHot(); } catch (e) { }
+  if (window.WD3 && WD3.paint()) return;   // ?look=3d (crypt3d.js) drew the board
   CX.setTransform(DPR, 0, 0, DPR, 0, 0); CX.imageSmoothingEnabled = true; CX.imageSmoothingQuality = 'high';
   CX.clearRect(0, 0, BW, BH);   // the painted table shows around the dungeon tiles
   if (G && window.WDLOOK && WDLOOK.on()) WDAROUND.draw(CX, WDLOOK.on(), G.sc, BW, BH, Math.min(2, DPR));
@@ -10833,29 +10867,42 @@ function drawNow() {
       CX.strokeStyle = '#6b5442'; CX.lineWidth = Math.max(1, R * 0.08); CX.beginPath(); CX.moveTo(a[0], a[1]); CX.lineTo(b[0], b[1]); CX.stroke();
     });
   });
-  // features
+  keys.forEach(function (k) { drawOnHex(k, R, REG); });
+  drawMarks(R);
+  drawWalls(R, LK);
+  // figures (display state while animating)
+  var figs = view ? view.list() : G.figs.filter(function (f) { return f.pos; });
+  figs.forEach(function (f) { drawFig(f); });
+  if (!UI.busy) { UI.devilK = null; UI.clapD = {}; G.figs.forEach(function (f) { if (f.clap) UI.clapD[f.id] = f.clap; }); }   // the Clapper lies where the board last showed it
+  drawClaps(R, figs);
+  drawLight(keys, figs);
+  if (UI.hl) drawLink(UI.hl); else if (UI.foe && !UI.busy && UI.foe.marks) UI.foe.marks.forEach(drawLink);   // what the foes changed stays marked until my next move
+  drawHints(R * 1.05);
+}
+// what lies or stands on a hex
+function drawOnHex(k, R, REG) {
   var sz = R * 1.25;
-  keys.forEach(function (k) {
-    var s = toScreen(k), h = G.hex[k], p = E.P(k), oi = Math.abs(p[0] * 7 + p[1] * 13) % TILE.obstacles.length;
-    if (h.sand) { hexPath(s.x, s.y, R * 0.94); CX.fillStyle = 'rgba(16,12,24,.62)'; CX.fill(); for (var sd = 0; sd < 5; sd++) { CX.fillStyle = 'rgba(190,170,220,.5)'; CX.fillRect(s.x + R * (((oi + sd * 5) % 9) / 9 - 0.5), s.y + R * (((oi * 3 + sd * 4) % 7) / 7 - 0.45), Math.max(2, R * 0.05), Math.max(2, R * 0.05)); } }   // black sand
-    if (REG && WDLOOK.feature(k, s, REG)) { }
-    else if (h.t === 'o') CX.drawImage(sprite(TILE.obstacles[oi]), s.x - sz / 2, s.y - sz / 2, sz, sz);
-    else if (h.t === 'trap') CX.drawImage(sprite(TILE.trap), s.x - sz / 2, s.y - sz / 2, sz, sz);
-    else if (h.t === 'diff') { CX.globalAlpha = 0.8; CX.drawImage(sprite(TILE.rubble), s.x - sz / 2, s.y - sz / 2, sz, sz); CX.globalAlpha = 1; }
-    else if (h.t === 'door') { CX.drawImage(sprite(h.open ? TILE.doorOpen : TILE.door), s.x - sz / 2, s.y - sz / 2, sz, sz); if (h.lock) [-0.2, 0.2].forEach(function (d) { CX.fillStyle = '#1d1008'; CX.fillRect(s.x - R * 0.72, s.y + R * (d - 0.09), R * 1.44, R * 0.18); CX.fillStyle = '#c9cdd2'; CX.fillRect(s.x - R * 0.68, s.y + R * (d - 0.05), R * 1.36, R * 0.1); }); }   // iron bars: only a floor plate opens it
-    if (h.plate) { hexPath(s.x, s.y, R * 0.6); CX.fillStyle = '#8f949b'; CX.fill(); CX.strokeStyle = '#1d1008'; CX.lineWidth = Math.max(2, R * 0.08); CX.stroke(); hexPath(s.x, s.y, R * 0.36); CX.strokeStyle = '#ffd98a'; CX.stroke(); }
-    var gt = (WDR.pub.aim(G) || {}).t || (D.SCEN[G.sc] && D.SCEN[G.sc].goal || {}).t, goalHex = (h.ex && /reach|escape/.test(gt || 'reach')) || (h.tr && gt === 'loot') || (h.ob && (gt === 'light' && h.ob.t === 'candle' && !(h.ob.lit > 0) || gt === 'free' && h.ob.t === 'cage' && !h.ob.open || gt === 'pull' && h.ob.t === 'lever')) || h.lot && gt === 'look';   // fixall: the goal hex is lit
-    if (goalHex) { CX.save(); CX.shadowColor = '#ffd98a'; CX.shadowBlur = R * 0.6; CX.strokeStyle = 'rgba(255,217,138,.95)'; CX.lineWidth = Math.max(2, R * 0.09); hexPath(s.x, s.y, R * 0.86); CX.stroke(); CX.restore(); }
-    if (h.ex) { CX.fillStyle = 'rgba(255,217,138,.38)'; hexPath(s.x, s.y, R * 0.8); CX.fill(); var xf = Math.max(14, Math.round(R * 0.44)), xw = xf * 2.5, xh = xf * 1.35; CX.fillStyle = '#2a1608'; CX.beginPath(); CX.roundRect ? CX.roundRect(s.x - xw / 2, s.y - xh / 2, xw, xh, 5) : CX.rect(s.x - xw / 2, s.y - xh / 2, xw, xh); CX.fill(); CX.fillStyle = '#ffe7b0'; CX.font = '700 ' + xf + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText('EXIT', s.x, s.y + 1); }
-    if (h.gap) { var gf = Math.max(13, Math.round(R * 0.4)), gw = gf * 2.8; hexPath(s.x, s.y, R * 0.8); CX.fillStyle = 'rgba(120,190,200,.35)'; CX.fill(); CX.strokeStyle = '#bfe9ee'; CX.lineWidth = Math.max(2, R * 0.08); CX.stroke(); CX.fillStyle = '#12313a'; CX.fillRect(s.x - gw / 2, s.y - gf * 0.68, gw, gf * 1.36); CX.fillStyle = '#d9f6fa'; CX.font = '700 ' + gf + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText(h.gap === 1 ? 'GAP' : 'LAND', s.x, s.y + 1); }   // the hole in the wall and where it leads
-    if (h.lot && window.WDLOOK) { var lc = SPR['lot|crate'] || (SPR['lot|crate'] = WDLOOK.thing('crate', 0, 160)); CX.drawImage(lc, s.x - R * 1.15, s.y - R * 1.3, R * 2.3, R * 2.3); tokDisc(s.x + R * 0.42, s.y + R * 0.42, Math.max(10, R * 0.26), '#1f5a22', '#fff', h.lot); }
-    if (h.tr) CX.drawImage(sprite(TILE.chest), s.x - sz / 2, s.y - sz / 2, sz, sz);
-    if (h.rub && h.t === 'f') { CX.fillStyle = 'rgba(30,20,14,.75)'; [[-0.42, 0.2, 0.15], [-0.1, 0.42, 0.1], [0.3, 0.3, 0.17], [0.12, -0.36, 0.09], [-0.34, -0.2, 0.08]].forEach(function (c) { CX.beginPath(); CX.moveTo(s.x + R * (c[0] - c[2]), s.y + R * (c[1] + c[2] * 0.6)); CX.lineTo(s.x + R * c[0], s.y + R * (c[1] - c[2])); CX.lineTo(s.x + R * (c[0] + c[2]), s.y + R * (c[1] + c[2] * 0.6)); CX.closePath(); CX.fill(); }); }   // rubble of a broken obstacle: some cards need it
-    if (h.ward) { hexPath(s.x, s.y, R * 0.7); CX.fillStyle = '#17121d'; CX.fill(); CX.strokeStyle = '#a98cff'; CX.lineWidth = Math.max(2, R * 0.09); CX.stroke(); CX.beginPath(); CX.arc(s.x, s.y, R * 0.22, 0, 7); CX.stroke(); }
-    if ((UI.busy ? UI.devilK || (G.devil && G.devil.k) : G.devil && G.devil.k) === k) { CX.strokeStyle = '#d8c7a8'; CX.lineWidth = Math.max(2, R * 0.1); [0.72, 0.5, 0.28].forEach(function (r, i) { CX.beginPath(); CX.arc(s.x, s.y, R * r, i * 2, i * 2 + 4.6); CX.stroke(); }); }
-    if (h.coin) drawCoin(s.x, s.y, Math.max(12, R * 0.4), h.coin);
-  });
-  // legal targets
+  var s = toScreen(k), h = G.hex[k], p = E.P(k), oi = Math.abs(p[0] * 7 + p[1] * 13) % TILE.obstacles.length;
+  if (h.sand) { hexPath(s.x, s.y, R * 0.94); CX.fillStyle = 'rgba(16,12,24,.62)'; CX.fill(); for (var sd = 0; sd < 5; sd++) { CX.fillStyle = 'rgba(190,170,220,.5)'; CX.fillRect(s.x + R * (((oi + sd * 5) % 9) / 9 - 0.5), s.y + R * (((oi * 3 + sd * 4) % 7) / 7 - 0.45), Math.max(2, R * 0.05), Math.max(2, R * 0.05)); } }   // black sand
+  if (REG && WDLOOK.feature(k, s, REG)) { }
+  else if (h.t === 'o') CX.drawImage(sprite(TILE.obstacles[oi]), s.x - sz / 2, s.y - sz / 2, sz, sz);
+  else if (h.t === 'trap') CX.drawImage(sprite(TILE.trap), s.x - sz / 2, s.y - sz / 2, sz, sz);
+  else if (h.t === 'diff') { CX.globalAlpha = 0.8; CX.drawImage(sprite(TILE.rubble), s.x - sz / 2, s.y - sz / 2, sz, sz); CX.globalAlpha = 1; }
+  else if (h.t === 'door') { CX.drawImage(sprite(h.open ? TILE.doorOpen : TILE.door), s.x - sz / 2, s.y - sz / 2, sz, sz); if (h.lock) [-0.2, 0.2].forEach(function (d) { CX.fillStyle = '#1d1008'; CX.fillRect(s.x - R * 0.72, s.y + R * (d - 0.09), R * 1.44, R * 0.18); CX.fillStyle = '#c9cdd2'; CX.fillRect(s.x - R * 0.68, s.y + R * (d - 0.05), R * 1.36, R * 0.1); }); }   // iron bars: only a floor plate opens it
+  if (h.plate) { hexPath(s.x, s.y, R * 0.6); CX.fillStyle = '#8f949b'; CX.fill(); CX.strokeStyle = '#1d1008'; CX.lineWidth = Math.max(2, R * 0.08); CX.stroke(); hexPath(s.x, s.y, R * 0.36); CX.strokeStyle = '#ffd98a'; CX.stroke(); }
+  var gt = (WDR.pub.aim(G) || {}).t || (D.SCEN[G.sc] && D.SCEN[G.sc].goal || {}).t, goalHex = (h.ex && /reach|escape/.test(gt || 'reach')) || (h.tr && gt === 'loot') || (h.ob && (gt === 'light' && h.ob.t === 'candle' && !(h.ob.lit > 0) || gt === 'free' && h.ob.t === 'cage' && !h.ob.open || gt === 'pull' && h.ob.t === 'lever')) || h.lot && gt === 'look';   // fixall: the goal hex is lit
+  if (goalHex) { CX.save(); CX.shadowColor = '#ffd98a'; CX.shadowBlur = R * 0.6; CX.strokeStyle = 'rgba(255,217,138,.95)'; CX.lineWidth = Math.max(2, R * 0.09); hexPath(s.x, s.y, R * 0.86); CX.stroke(); CX.restore(); }
+  if (h.ex) { CX.fillStyle = 'rgba(255,217,138,.38)'; hexPath(s.x, s.y, R * 0.8); CX.fill(); var xf = Math.max(14, Math.round(R * 0.44)), xw = xf * 2.5, xh = xf * 1.35; CX.fillStyle = '#2a1608'; CX.beginPath(); CX.roundRect ? CX.roundRect(s.x - xw / 2, s.y - xh / 2, xw, xh, 5) : CX.rect(s.x - xw / 2, s.y - xh / 2, xw, xh); CX.fill(); CX.fillStyle = '#ffe7b0'; CX.font = '700 ' + xf + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText('EXIT', s.x, s.y + 1); }
+  if (h.gap) { var gf = Math.max(13, Math.round(R * 0.4)), gw = gf * 2.8; hexPath(s.x, s.y, R * 0.8); CX.fillStyle = 'rgba(120,190,200,.35)'; CX.fill(); CX.strokeStyle = '#bfe9ee'; CX.lineWidth = Math.max(2, R * 0.08); CX.stroke(); CX.fillStyle = '#12313a'; CX.fillRect(s.x - gw / 2, s.y - gf * 0.68, gw, gf * 1.36); CX.fillStyle = '#d9f6fa'; CX.font = '700 ' + gf + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText(h.gap === 1 ? 'GAP' : 'LAND', s.x, s.y + 1); }   // the hole in the wall and where it leads
+  if (h.lot && window.WDLOOK) { var lc = SPR['lot|crate'] || (SPR['lot|crate'] = WDLOOK.thing('crate', 0, 160)); CX.drawImage(lc, s.x - R * 1.15, s.y - R * 1.3, R * 2.3, R * 2.3); tokDisc(s.x + R * 0.42, s.y + R * 0.42, Math.max(10, R * 0.26), '#1f5a22', '#fff', h.lot); }
+  if (h.tr) CX.drawImage(sprite(TILE.chest), s.x - sz / 2, s.y - sz / 2, sz, sz);
+  if (h.rub && h.t === 'f') { CX.fillStyle = 'rgba(30,20,14,.75)'; [[-0.42, 0.2, 0.15], [-0.1, 0.42, 0.1], [0.3, 0.3, 0.17], [0.12, -0.36, 0.09], [-0.34, -0.2, 0.08]].forEach(function (c) { CX.beginPath(); CX.moveTo(s.x + R * (c[0] - c[2]), s.y + R * (c[1] + c[2] * 0.6)); CX.lineTo(s.x + R * c[0], s.y + R * (c[1] - c[2])); CX.lineTo(s.x + R * (c[0] + c[2]), s.y + R * (c[1] + c[2] * 0.6)); CX.closePath(); CX.fill(); }); }   // rubble of a broken obstacle: some cards need it
+  if (h.ward) { hexPath(s.x, s.y, R * 0.7); CX.fillStyle = '#17121d'; CX.fill(); CX.strokeStyle = '#a98cff'; CX.lineWidth = Math.max(2, R * 0.09); CX.stroke(); CX.beginPath(); CX.arc(s.x, s.y, R * 0.22, 0, 7); CX.stroke(); }
+  if ((UI.busy ? UI.devilK || (G.devil && G.devil.k) : G.devil && G.devil.k) === k) { CX.strokeStyle = '#d8c7a8'; CX.lineWidth = Math.max(2, R * 0.1); [0.72, 0.5, 0.28].forEach(function (r, i) { CX.beginPath(); CX.arc(s.x, s.y, R * r, i * 2, i * 2 + 4.6); CX.stroke(); }); }
+  if (h.coin) drawCoin(s.x, s.y, Math.max(12, R * 0.4), h.coin);
+}
+// legal targets, the door to go for, the walk to come
+function drawMarks(R) {
   Object.keys(UI.glow).forEach(function (k) {
     var s = toScreen(k), c = UI.glow[k];
     hexPath(s.x, s.y, R * 0.9); CX.fillStyle = c === 'use' ? 'rgba(60,170,170,.28)' : c === 'aoe' ? 'rgba(220,70,50,.16)' : c === 'atk' ? 'rgba(220,70,50,.32)' : c === 'heal' ? 'rgba(120,220,110,.3)' : 'rgba(255,200,110,.24)'; CX.fill();
@@ -10864,20 +10911,17 @@ function drawNow() {
   if (UI.doorBest && UI.glow[UI.doorBest]) { var sb = toScreen(UI.doorBest); hexPath(sb.x, sb.y, R * 0.9); CX.fillStyle = 'rgba(255,217,138,.5)'; CX.fill(); CX.strokeStyle = '#fff3c4'; CX.lineWidth = Math.max(3, R * 0.14); CX.stroke(); }
   if (UI.doorK) { var sd = toScreen(UI.doorK); hexPath(sd.x, sd.y, R * 1.05); CX.strokeStyle = '#ffd98a'; CX.lineWidth = Math.max(3, R * 0.14); CX.setLineDash([R * 0.25, R * 0.2]); CX.stroke(); CX.setLineDash([]); var df = Math.max(14, Math.round(R * 0.4)); CX.font = '700 ' + df + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillStyle = '#2a1608'; CX.beginPath(); CX.rect(sd.x - df * 1.5, sd.y - R * 1.25 - df * 0.65, df * 3, df * 1.3); CX.fill(); CX.fillStyle = '#ffe7b0'; CX.fillText('DOOR', sd.x, sd.y - R * 1.25 + 1); }
   if (UI.preview) { UI.preview.forEach(function (k, i) { var s = toScreen(k); CX.fillStyle = '#ffd98a'; CX.beginPath(); CX.arc(s.x, s.y, Math.max(2, R * 0.12), 0, 7); CX.fill(); }); }
-  drawWalls(R, LK);
-  // figures (display state while animating)
-  var figs = view ? view.list() : G.figs.filter(function (f) { return f.pos; });
-  figs.forEach(function (f) { drawFig(f); });
-  if (!UI.busy) { UI.devilK = null; UI.clapD = {}; G.figs.forEach(function (f) { if (f.clap) UI.clapD[f.id] = f.clap; }); }   // the Clapper lies where the board last showed it
+}
+function drawClaps(R, figs) {
   Object.keys(UI.clapD || {}).forEach(function (id) { var c = UI.clapD[id], w = figs.filter(function (f) { return f.id === (c.in ? id : c.on); })[0], p = w ? w.dxy || toScreen(w.dpos || w.pos) : c.at ? toScreen(c.at) : null; if (p) drawClapper(p.x + (w ? R * 0.42 : 0), p.y + (w ? R * 0.6 : 0), Math.max(9, R * (w ? 0.26 : 0.4))); });
-  drawLight(keys, figs);
-  if (UI.hl) drawLink(UI.hl); else if (UI.foe && !UI.busy && UI.foe.marks) UI.foe.marks.forEach(drawLink);   // what the foes changed stays marked until my next move
-  // labels above light: damage previews
+}
+// labels above the light: damage previews, up = how far over the middle of the hex
+function drawHints(up) {
   Object.keys(UI.tglow).forEach(function (id) {
     var t = UI.tglow[id], f = E.fig(G, id); if (!f || !f.pos) return;
     var s = toScreen(f.pos); var txt = t.txt;
     CX.font = '700 16px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle';
-    var w = CX.measureText(txt).width + 12, y = s.y - R * 1.05;
+    var w = CX.measureText(txt).width + 12, y = s.y - up;
     CX.fillStyle = '#2a1608'; CX.fillRect(s.x - w / 2, y - 11, w, 22); CX.fillStyle = t.kill ? '#ffd34a' : '#ffb4a4'; CX.fillText(txt, s.x, y);
   });
 }
@@ -11440,7 +11484,7 @@ function showFig(f) {
   if (st) D.statTraits(Object.assign({}, st, { shd: 0 })).forEach(function (x) { lines.push(x); });
   if (f.kind === 'boss') { if (D.BOSS[f.type].imm.length) lines.push('Immune: ' + condWords(D.BOSS[f.type].imm)); (D.BOSS[f.type].sp || []).forEach(function (s, i) { lines.push('Special ' + (i + 1) + ': ' + s.text); }); }
   var md = G.md[f.type]; if (md && md.cur != null) { var mc = D.MDECK[md.fam][md.cur]; lines.push('This round (' + mc.i + '): ' + monCardText(f.type, mc)); }
-  var tip = f.kind === 'mon' ? D.MON[f.type].tip : f.kind === 'boss' ? D.BOSS[f.type].tip : f.tag === 'fan' ? f.team === 'h' ? 'Shouts for the Bellringer.' : 'Shouts for the foes. Strike or heal him ' + f.hp + ' more, and he changes sides.' : f.kind === 'obj' ? 'Smash it to win.' : 'Your ally.';
+  var tip = f.kind === 'mon' ? D.monTip(f.type, G.L) : f.kind === 'boss' ? D.BOSS[f.type].tip : f.tag === 'fan' ? f.team === 'h' ? 'Shouts for the Bellringer.' : 'Shouts for the foes. Strike or heal him ' + f.hp + ' more, and he changes sides.' : f.kind === 'obj' ? 'Smash it to win.' : 'Your ally.';
   showInsp(figName(f), lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + (conds.length ? '<p>' + conds.map(esc).join('<br>') + '</p>' : '') + '<p style="color:var(--dim)">' + esc(tip) + '</p>');
 }
 // what a lasting card still does: its lasting half, and how many uses are left
@@ -11668,7 +11712,7 @@ var sum = e.base + (e.x2 ? ' × 2' : cards[0].filter(function (x) { return x !==
     case 'dmg': v = vf(e.id); var hp0 = v ? v.hp : e.hp + e.n; await say(nm(e.id) + ' loses ' + e.n + ' HP: ' + hp0 + ' to ' + Math.max(0, e.hp), null, e.id, { ms: 1200 }); if (v) v.hp = e.hp; float(e.id, '−' + e.n, 'dmg' + (UI.lastCrit ? ' crit' : '')); UI.lastCrit = false; if (v) { v.flash = 1; draw(); await sleep(speed(90)); v.flash = 0; } draw(); try { GX.buzz && GX.buzz(20); } catch (x) { } return sleep(speed(150));
     case 'heal': v = vf(e.id); if (e.n > 0) await say(nm(e.id) + ' heals ' + e.n + ' HP', e.id); if (v) v.hp = Math.min(v.max, v.hp + e.n); if (e.n > 0) { float(e.id, '+' + e.n, 'heal'); var hp = toScreen((v || E.fig(G, e.id) || {}).pos || '0,0'); FX.play('heal', hp.x, hp.y + CAM.z * 0.5, { count: 8 }); WDFeel.heal(hp.x, hp.y); sfx('heal'); } draw(); return sleep(speed(e.n > 0 ? 300 : 0));
     case 'cure': float(e.id, 'Cured', 'heal'); v = vf(e.id); if (v) { delete v.cond.poi; delete v.cond.wnd; } return;
-    case 'die': v = vf(e.id); await say(figName(v || { kind: e.kind, type: e.type }) + ' is defeated', null, e.id); float(e.id, 'Down', 'info'); if (v && v.pos && WDFeel.on()) { var ds = toScreen(v.pos); WDFeel.dissolve(ds.x, ds.y, sprite(figTile(v), figTint(v)), v.kind === 'boss' ? 1.45 : 1); } if (v && v.team === 'm') toast(figName(v) + ' defeated!'); sfx('die'); if (UI.view) delete UI.view.m[e.id]; draw(); logLine(figName(v || { kind: e.kind, type: e.type }) + ' is defeated.'); return sleep(speed(WDFeel.on() ? 600 : 250));
+    case 'die': v = vf(e.id); await say(figName(v || { kind: e.kind, type: e.type }) + ' is defeated', null, e.id); float(e.id, 'Down', 'info'); if (v && v.pos && WDFeel.on()) { var ds = toScreen(v.pos); WDFeel.dissolve(ds.x, ds.y, sprite(figTile(v), figTint(v)), v.kind === 'boss' ? 1.45 : 1); } if (v && v.team === 'm') toast(figName(v) + ' defeated!'); if (v && v.team === 'm' && v.kind === 'mon' && !v.summoned && !G.nocoin && !UI.toldCoin) { UI.toldCoin = 1; await say('It drops a coin: end your turn on it to pick it up' + (G.sc && (D.SCEN[G.sc].reward || {}).noGold ? ' (worth nothing this time)' : ''), null, v.id, { ms: 2600 }); } sfx('die'); if (UI.view) delete UI.view.m[e.id]; draw(); logLine(figName(v || { kind: e.kind, type: e.type }) + ' is defeated.'); return sleep(speed(WDFeel.on() ? 600 : 250));
     case 'exh': if (e.why === 'away') { await say(nm(e.id) + ' is out, safe and sound', e.id, null, { ms: 1500 }); if (UI.view) delete UI.view.m[e.id]; logLine(figName(E.fig(G, e.id)) + ' got out.'); draw(); return; }
       await say(nm(e.id) + ' is out of the fight', null, e.id, { ms: 1800 }); if (UI.view) delete UI.view.m[e.id]; f = E.fig(G, e.id); toast(figName(f) + ' is out!'); logLine(figName(f) + ' is exhausted.'); sfx('die'); draw(); return sleep(speed(600));
     case 'cond': v = vf(e.id); await say(nm(e.id) + ': ' + D.COND_NAME[e.c] + '. ' + (D.COND_TIP[e.c] || ''), null, e.id, { ms: 1500 }); if (v) v.cond[e.c] = 1; float(e.id, D.COND_NAME[e.c], 'info'); draw(); return sleep(speed(120));
@@ -11694,6 +11738,7 @@ var sum = e.base + (e.x2 ? ' × 2' : cards[0].filter(function (x) { return x !==
     case 'bless1': await say(nm(e.id) + ' gets a bless card: ×2, once', e.id); return;
     case 'dig': case 'heap': { var dp = toScreen(e.k); await say(nm(e.id) + (e.e === 'dig' ? ' breaks the obstacle' : ' sets the Black Lantern'), e.id, null, { path: [e.k] }); FX.play('impact', dp.x, dp.y, {}); sfx('hit'); draw(); return; }
     case 'mktrap': await say(nm(e.id) + ' sets a trap', e.id, null, { path: [e.k] }); sfx('door'); draw(); return;
+    case 'noatk': { var why = nm(e.id) + (e.dis ? ' is disarmed: no attack' : ': no hero in reach, so no attack'); logLine(why + '.'); await say(why, e.id, null, { ms: 1400 }); return; }
     case 'devil': UI.devilK = e.k; sfx('step'); await say('The Soot Whirl turns', null, null, { path: [e.k], ms: 700 }); draw(); return;
     case 'burst': { var bp = toScreen(e.k); await say('It bursts: ' + e.n + ' damage to everybody next to it', null, null, { path: [e.k] }); FX.play('impact', bp.x, bp.y, {}); sfx('hit'); return; }
     case 'mood': { var mt = (/^t/.test(e.k) && TMOODS[e.k.slice(1)]) || MOODS[e.k]; mt = mt && mt.replace(/\bv\b/, e.v); if (mt) await say(nm(e.id) + ': ' + (vf(e.id) && vf(e.id).team === 'm' ? mt.replace('attacks you', 'attacks it') : mt), e.id, null, { ms: 1400 }); return; }
@@ -11783,7 +11828,7 @@ var TURN = (function () {
   }
   function foeInfo(t) {
     var d = G.md[t], cur = G.phase === 'turns' && d.cur != null ? D.MDECK[d.fam][d.cur] : null, f = shown(), l = f && G.phase === 'select' ? lead(f) : null, w = function (c) { return '<li' + (l != null && c.i < l ? ' class="fast"' : '') + '><b>' + c.i + '</b> ' + esc(foeWords(t, c)) + '</li>'; };
-    showInsp(foe(t).n + (cur ? ' acts at ' + cur.i : (foeCards(t).length > 1 ? ' turns over one of these' : ' acts at ' + foeCards(t)[0].i)), cur ? '<ul class="fcl">' + w(cur) + '</ul>' : '<ul class="fcl">' + foeCards(t).map(w).join('') + '</ul>' + (l != null ? '<p>Red: faster than your ' + l + '.</p>' : ''));
+    showInsp(foe(t).n + (cur ? ' acts at ' + cur.i : (foeCards(t).length > 1 ? ' turns over one of these' : ' acts at ' + foeCards(t)[0].i)), cur ? '<ul class="fcl">' + w(cur) + '</ul>' : (foeCards(t).length > 1 ? '<p>Acts somewhere from ' + foeCards(t)[0].i + ' to ' + foeCards(t)[foeCards(t).length - 1].i + '.</p>' : '') + '<ul class="fcl">' + foeCards(t).map(w).join('') + '</ul>' + (l != null ? '<p>Red: faster than your ' + l + '.</p>' : ''));
   }
   // ---------- 5. two heroes fit together ----------
   function uses(c) { var C = D.CARD[c]; return E.parse(C.top).concat(E.parse(C.bot)).map(function (a) { return a.use && a.use.e; }).filter(Boolean); }
@@ -11825,7 +11870,7 @@ var TURN = (function () {
   // ---------- 3. I aim, I turn my own card ----------
   function deckWords(f) {
     var d = f.amd.draw.length ? f.amd.draw : f.amd.disc, up = 0, dn = 0, miss = 0; d.forEach(function (c) { if (c.v === 'null') miss++; else if (c.v === 'x2' || c.v > 0 || c.roll) up++; else if (c.v < 0) dn++; });
-    return d.length + ' cards: ' + up + ' better, ' + dn + ' worse, ' + miss + ' miss';
+    return d.length + ' luck cards: ' + up + ' better, ' + dn + ' worse, ' + miss + ' miss';
   }
   function aimDock(f) {
     var A = G.ask, tr = $('tray'), key = JSON.stringify([A.ids, G.act.i, G.act.used]); if (UI.aimK !== key) { UI.aimK = key; UI.aim = null; }
@@ -11836,7 +11881,7 @@ var TURN = (function () {
     UI.hl = { a: f.id, t: t.id };
     setPrompt('Turn your card to hit ' + figName(t) + '.', (E.canClap(G, f) ? [{ t: 'Throw the Clapper +3', id: 'clapbtn', fn: function () { var keep = UI.aim; doMove({ t: 'clap' }); UI.aim = keep; if (!UI.busy) renderDock(); } }] : []).concat([{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]));
     tr.innerHTML = ''; tr.className = 'aimp'; b.type = 'button'; b.id = 'mycard'; b.className = 'mback'; b.innerHTML = '<span>Turn</span>'; b.setAttribute('aria-label', 'Turn your modifier card to hit ' + figName(t)); b.addEventListener('click', turnCard);
-    w.className = 'aimt'; w.innerHTML = '<b>Attack ' + h.base + (h.sh ? ' against shield ' + h.sh : '') + '</b><span>' + esc(figName(t)) + ' has ' + t.hp + ' HP</span><span>Your ' + deckWords(f) + '</span>' + (h.mode ? '<span>' + (h.mode > 0 ? 'Advantage: turn 2, the better counts' : (h.near ? 'Too close to shoot well' : 'Muddled') + ': turn 2, the worse counts') + '</span>' : '') + (E.dist(f.pos, t.pos) === 1 && back(t) ? '<span class="warn">It hits back for ' + back(t) + '</span>' : '');
+    w.className = 'aimt'; w.innerHTML = '<b>Attack ' + h.base + (h.sh ? ' against shield ' + h.sh : '') + '</b><span>' + esc(figName(t)) + ' has ' + t.hp + ' HP</span><span>Every attack draws 1 of your ' + deckWords(f) + '</span>' + (h.mode ? '<span>' + (h.mode > 0 ? 'Advantage: turn 2, the better counts' : (h.near ? 'Too close to shoot well' : 'Muddled') + ': turn 2, the worse counts') + '</span>' : '') + (E.dist(f.pos, t.pos) === 1 && back(t) ? '<span class="warn">It hits back for ' + back(t) + '</span>' : '');
     tr.appendChild(b); tr.appendChild(w); if (items) tr.appendChild(items);
   }
   function back(t) { var s = t.kind === 'mon' ? D.monStats(t.type, G.L, t.elite).ret : t.kind === 'boss' ? D.BOSS[t.type].ret : 0; return (s || 0) + (t.rnd.ret || 0); }
@@ -11854,7 +11899,7 @@ var TURN = (function () {
     if (A.h === 'sel') { var s = shown(); if (UI.restA === s.id && s.disc.length > 1) return restDock(s); markCards(s); var rb = $('lrbtn'); if (rb) { var n = rb.cloneNode(true); rb.replaceWith(n); n.addEventListener('click', function () { UI.restA = s.id; renderDock(); }); } swapSlots(s); }
     else if (A.h === 'end') { setPrompt(hn(f) + (steps ? ': walk on, or end your turn.' : ': end your turn.'), [{ t: 'End turn', cls: 'go', id: 'endbtn', fn: function () { doMove({ t: 'endturn' }); } }]); itemsCol(f); }
     else if (A.h === 'srest2') $('prompt').textContent = 'By chance you lose ' + D.CARD[A.pick].n + (E.validMoves(G).length > 1 ? '. Or pay 1 HP for another.' : '.');
-    else if (A.h === 'place') { UI.hl = { a: A.m, t: A.foc }; setPrompt('Tap the tile where ' + figName(E.fig(G, A.m)) + ' stops.', []); if (UI.foeT && !isDeskUI()) foeCard(); }
+    else if (A.h === 'place') { UI.hl = { a: A.m, t: A.foc }; setPrompt('Two tiles are equally near. You choose where ' + figName(E.fig(G, A.m)) + ' stops.', []); if (UI.foeT && !isDeskUI()) foeCard(); }
     else if (A.h === 'mtie') setPrompt('Both foe groups act at ' + G.order[A.at].init + '. Who goes first?', A.ts.map(function (t) { return { t: foe(t).n, fn: function () { doMove({ t: 'mt', mt: t }); } }; }));
     else if (A.h === 'target') { if (!A.ids.length) $('prompt').textContent = hn(f) + (steps ? ': nobody in reach. Walk closer, or skip.' : ': nobody in reach. Skip.'); aimDock(f); }
     else if (A.h === 'push') $('prompt').textContent = (A.dir > 0 ? 'Push ' : 'Pull ') + figName(E.fig(G, A.t)) + ': choose the tile' + (A.n > 1 ? ', ' + A.n + ' steps.' : '.');
@@ -12004,6 +12049,7 @@ function showBrief(id) {
   p.appendChild(el('h3', '', 'Foes')); p.appendChild(ml);
   var st = WDT.startText((sc.start || []).concat(CAMP.done[id] ? [] : (CAMP.town || {}).next || []));
   if (st || sc.note && !sc.pub) p.insertAdjacentHTML('beforeend', '<h3>Mind this</h3>' + (st ? '<p>Every hero: ' + esc(st) + '.</p>' : '') + (sc.note && !sc.pub ? '<p>' + esc(sc.note) + '</p>' : ''));
+  if (CAMP.road && sc.pub === 2) { var nv = CAMP.party.map(function (h) { return C.newVersions(D.stageHand(h.cls, 1), D.stageHand(h.cls, 2)); }).filter(Boolean); if (nv.length) p.insertAdjacentHTML('beforeend', '<p><b>' + esc(nv.join(' ')) + '</b></p>'); }
   s.appendChild(p);
   // teaching ladder: the first five scenarios each teach one part of the real rules before you enter
   var NEW = {
@@ -12013,7 +12059,7 @@ function showBrief(id) {
     4: ['Monsters and bosses', ['A monster walks toward the hero it can hit soonest and attacks; gold-ringed <b>elites</b> are stronger.', 'The small number on a monster is its <b>standee number</b>: elites act first, then the lower numbers.', 'The <b>boss</b> uses its own special moves and shrugs off some conditions.']],
     5: ['Elements and holding out', ['Some halves <b>charge an element</b> (strong now, waning next round). Another half can <b>use it</b> for a bonus; you choose.', 'Here you must <b>hold out</b> for the rounds shown: more foes keep coming.']]
   }[id] || (sc.pub && CAMP.road ? D.PUB_TEACH[sc.pub] : null);
-  if (NEW && !CAMP.done[id]) { var np = el('div', 'panel newhere'); np.innerHTML = '<h3>New in this scenario: ' + NEW[0] + '</h3><ul>' + NEW[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; s.appendChild(np); }
+  if (NEW && !CAMP.done[id]) { var np = el('div', 'panel newhere'); np.innerHTML = '<h3>New in this scenario: ' + NEW[0] + '</h3><ul>' + NEW[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; s.insertBefore(np, p); }
   var kit = CAMP.road && sc.pub < 4, shut = sc.pub ? C.roadOpen(CAMP, sc) : '', pend = !kit && CAMP.party.some(function (h) { return C.cardPending(h) || D.HERO[h.cls].hand !== h.hand.length; });
   var m = el('div', 'menu entermenu'); m.style.marginTop = '10px';
   m.appendChild(btn(pend ? 'Level up your heroes first' : CAMP.done[id] ? 'Replay (no rewards)' : 'Enter', 'go', function () { if (pend) { showHero(CAMP.party.findIndex(function (h) { return C.cardPending(h) || D.HERO[h.cls].hand !== h.hand.length; })); return; } startScenario(id); }, 'enterbtn'));
@@ -12035,7 +12081,7 @@ function showBrief(id) {
   if (!C.noGoals(id)) s.appendChild(gp);
   var lvls = CAMP.party.map(function (h) { return C.lvl(h); }), L = Math.max(0, Math.min(7, Math.ceil(lvls.reduce(function (a, b) { return a + b; }, 0) / lvls.length / 2) + CAMP.diff + (CAMP.party.length === 1 ? 1 : 0)));
   var dp = el('div', 'panel'); dp.appendChild(el('h3', '', 'Danger level ' + L));
-  dp.appendChild(el('p', '', 'Traps ' + D.trapDmg(L) + ' · coins worth ' + D.goldPerCoin(L) + 'g · win bonus ' + D.bonusXp(L) + ' XP'));
+  dp.appendChild(el('p', '', 'Traps ' + D.trapDmg(L) + ' · ' + C.payLine(id, L).replace(/^C/, 'c'))); if (C.payNote(id)) dp.appendChild(el('p', 'paynote', C.payNote(id)));
   var dr = el('div', 'row'); [[-1, 'Easier'], [0, 'Normal'], [1, 'Harder']].forEach(function (x) { var b = btn(x[1], CAMP.diff === x[0] ? 'go' : '', function () { CAMP.diff = x[0]; C.save(CAMP); showBrief(id); }); dr.appendChild(b); });
   dp.appendChild(dr); s.appendChild(dp);
   showOnly('camp'); s.scrollTop = 0;
@@ -12085,6 +12131,7 @@ function showResult() {
   if (sum.items.length) p.appendChild(el('p', '', 'Found: ' + sum.items.map(function (i) { return esc(D.ITEM_BY[i].n); }).join(', ')));
   if (sum.unlocked.length) p.appendChild(el('p', '', 'New: ' + sum.unlocked.map(function (u) { return esc(D.SCEN[u].n); }).join(', ')));
   if (sum.shop.length) p.appendChild(el('p', '', 'Shop gets: ' + sum.shop.map(function (i) { return esc(D.ITEM_BY[i].n); }).join(', ')));
+  if (C.payNote(G.sc)) p.appendChild(el('p', 'paynote', C.payNote(G.sc)));
   s.appendChild(p);
   var id = G.sc, m = el('div', 'menu entermenu'); m.style.marginTop = '12px';
   m.appendChild(btn('Continue', 'go', function () { if (typeof GXSE !== 'undefined' && G && G.done) { stageEnd(sum, won, wasDone); return; } G = null; showCamp(); }, 'rsnext'));   // the story choice (ui10) is applied first, then the star card
@@ -12104,14 +12151,14 @@ function stageEnd(sum, won, wasDone) {
   var id = G.sc, sc = D.SCEN[id], fin = won && !wasDone && C.finished(CAMP), pth = CAMP.story && CAMP.story.next, nx = !won ? null : pth && !CAMP.done[pth] && C.available(CAMP).map(Number).indexOf(+pth) >= 0 ? +pth : C.nextScen(CAMP);   // a story choice can pick the next path
   var final = +id === (sc.pub ? D.PUB_FINAL : window.WDS ? WDS.FINAL : 21), next = !won || final ? { last: true } : nx != null ? { id: nx, locked: false, why: '' } : C.finished(CAMP) ? { last: true } : { id: 0, locked: true, why: 'pick a path on the campaign map.' };
   var xp = 0, gold = 0; sum.heroes.forEach(function (h) { xp += h.xp; gold += h.gold; });
-  var ex = [sum.casual ? 'Replay: no XP, gold or checks' : '', sum.stars > sum.prevStars ? '+' + (sum.stars - sum.prevStars) + ' new star' + (sum.stars - sum.prevStars > 1 ? 's' : '') : '']
+  var ex = [sum.casual ? 'Replay: no XP, gold or checks' : C.payNote(G.sc), sum.stars > sum.prevStars ? '+' + (sum.stars - sum.prevStars) + ' new star' + (sum.stars - sum.prevStars > 1 ? 's' : '') : '']
     .concat(sum.heroes.filter(function (h) { return h.lvlUp; }).map(function (h) { return D.HERO[h.cls].n + ' reached level ' + h.lvl; }))
     .concat(sum.items.length ? ['Found: ' + sum.items.map(function (i) { return D.ITEM_BY[i].n; }).join(', ')] : [])
     .concat(sum.unlocked.length ? ['New: ' + sum.unlocked.map(function (u) { return D.SCEN[u].n; }).join(', ')] : []).filter(Boolean).join(' · ');
   var exh = (G.done.res || []).some(function (r) { return r.exh; });
   $('rs').innerHTML = ''; showOnly('rs');
   GXSE.result({ won: won, noun: 'Scenario', kicker: (sc.pub ? 'Adventure ' + sc.pub : 'Scenario ' + sc.id) + ' · ' + sc.n, title: fin ? 'The light returns' : won ? null : 'Defeat', art: won ? 'var(--wd-end-win)' : 'var(--wd-end-lose)', theme: { acc: '#f0a040', go: '#f0a040' },
-    sub: won ? '' : (G.done.why || 'The dark wins this time.') + ' You keep your XP and gold.', stars: GXSE.rows(C.STARS, sum.got), reward: [{ n: xp, label: 'XP' }, { n: gold, label: 'gold' }], extra: ex,
+    sub: won ? '' : (G.done.why || 'The dark wins this time.') + ' You keep your XP and gold.', stars: GXSE.rows(C.noGoals(G.sc) ? C.STARS.slice(0, 2).concat({ text: 'A free star', how: 'Secret goals start with the fourth adventure' }) : C.STARS, sum.got), reward: [{ n: xp, label: 'XP' }, { n: gold, label: 'gold' }], extra: ex,
     progress: scenStrip(id, next.id || null), next: next, nextLabel: 'Next scenario', mapLabel: 'Campaign map',
     lastText: 'The last wick is lit and the Wickdeep sleeps again. Every scenario stays open to replay.',
     hint: won ? '' : exh ? 'A hero was exhausted: rest before your hand runs low, and keep the weakest hero out of reach.' : 'Push the goal sooner: every round the dark draws closer.',
@@ -12333,7 +12380,7 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
     G.figs.forEach(function (f) { if (f.kind === 'hero') lost += f.max - Math.max(0, f.hp); });
     var txt = won ? 'You did it in ' + G.round + (G.round === 1 ? ' round' : ' rounds') + (lost ? ' and lost ' + lost + ' HP.' : ' without a scratch.') : 'The foes were stronger this time.';
     setPrompt('', [{ t: !won ? 'Try again' : n < 3 ? 'Next room' : 'Start the full game', cls: 'go', id: 'roomnext', fn: function () { lockTill = Date.now() + 700; if (!won) startRoom(n); else if (n < 3) startRoom(n + 1); else finishRooms(); } }]);
-    tray.innerHTML = '<div class="roomend"><h3>' + (won ? 'Room clear!' : 'Knocked out') + '</h3><p>' + esc(txt) + '</p><p><b>' + esc(won ? D.ROOMS[n].next : 'Tip: a card with Shield softens every hit that round.') + '</b></p></div>'; tray.className = '';
+    tray.innerHTML = '<div class="roomend"><h3>' + (won ? 'Room clear!' : 'Knocked out') + '</h3><p>' + esc(txt) + '</p><p><b>' + esc(won ? (D.ROOMS[n + 1] && D.ROOMS[n + 1].party.indexOf('warden') >= 0 && C.newVersions(D.stageHand('warden', D.ROOMS[n].stage), D.stageHand('warden', D.ROOMS[n + 1].stage)) + ' ' || '') + D.ROOMS[n].next : 'Tip: a card with Shield softens every hit that round.') + '</b></p></div>'; tray.className = '';
   }
   var _rd0 = renderDock; renderDock = function () { _rd0(); if (UI.room && G && G.done && !UI.busy) roomEnd(); };
   var _sr = showResult; showResult = function () { if (!UI.room) return _sr(); if (G && G.done && !UI.busy) renderDock(); };
@@ -12469,7 +12516,7 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
       case 'hex': {
         var h = G.hex[m.k], dt = UI.doorK === m.k || (h && (h.t === 'door' && !h.open || h.ex && !/the (door|chest)/.test(way)));
         if (offBoard(m.k) && nxHex !== m.k) { nxHex = m.k; var hw = hexWorld(m.k), fw2 = fig && fig.pos ? hexWorld(fig.pos) : hw; CAM.fit = false; CAM.x = (hw.x + fw2.x) / 2; CAM.y = (hw.y + fw2.y) / 2; clampCam(); drawNow(); }   // the helper's hex is off the screen: bring it on, never ring a different hex
-        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'start' ? 'tap a glowing start hex to place your hero.' : A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'place' ? 'choose where the foe stops.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : A.h === 'cmdhex' ? askWords(A) + '.' : A.h === 'dig' ? 'tap the obstacle to break it.' : h && h.tr ? 'walk to the glowing chest and end your turn there.' : h && h.plate ? 'walk onto the floor plate: it opens the barred door.' : dt ? 'walk to the glowing ' + (h && h.ex ? 'exit.' : 'door.') : way ? 'tap the glowing tile: it is on the way to ' + way + '.' : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
+        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'start' ? 'tap a glowing start hex to place your hero.' : A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'place' ? 'two tiles are equally near, so you choose where the foe stops.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : A.h === 'cmdhex' ? askWords(A) + '.' : A.h === 'dig' ? 'tap the obstacle to break it.' : h && h.tr ? 'walk to the glowing chest and end your turn there.' : h && h.plate ? 'walk onto the floor plate: it opens the barred door.' : dt ? 'walk to the glowing ' + (h && h.ex ? 'exit.' : 'door.') : way ? 'tap the glowing tile: it is on the way to ' + way + '.' : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
       }
       case 'endturn': return { el: $('endbtn'), say: pre + 'nothing more to do: tap End turn.' };
       case 'more': return { el: hot(m.k), say: pre + 'step closer first.' };
@@ -12578,7 +12625,7 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
         var m = D.MON[t], n = E.foeSheet(G, t, false), e = E.foeSheet(G, t, true), tr = D.statTraits(n), te = D.statTraits(e);
         h += '<h4>' + esc(m.n) + ' ×' + fs.length + '</h4><p>Normal: HP ' + n.hp + ', Hit ' + n.atk + ', Move ' + n.mv + ' · Elite: HP ' + e.hp + ', Hit ' + e.atk + ', Move ' + e.mv + '</p>';
         if (tr.length || te.length) h += '<p><b>' + (tr.join() === te.join() ? tr.map(esc).join(' · ') : 'Normal: ' + (tr.map(esc).join(', ') || '–') + ' · Elite: ' + te.map(esc).join(', ')) + '</b></p>';
-        h += '<p>' + esc(m.tip) + '</p>';
+        h += '<p>' + esc(D.monTip(t, G.L)) + '</p>';
       }
       if (card && shown) h += '<p class="mnow">This round, initiative ' + card.i + ': <b>' + esc(card.a.indexOf('sp') === 0 && boss ? D.BOSS[t].sp[+card.a[2] - 1].text : words(card.a)) + '</b>' + (card.sh ? ' (deck reshuffles after this round)' : '') + '</p>';
       else h += '<p class="mnow">Its card is revealed after you pick yours.</p>';
@@ -12853,7 +12900,7 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
     G.figs.forEach(function (f) { if (f.hp > 0 && (f.kind === 'mon' || f.kind === 'boss')) mons[f.type] = (mons[f.type] || 0) + (f.pos ? 1 : 0); });
     var ST8 = window.WD_STORY && WD_STORY.get(G.sc);
     return '<div class="tsc"><h4>' + esc(sc.n || 'Scenario') + '</h4><p class="tgoal"><b>Goal:</b> ' + esc(g.text || goalLine()) + '</p><p><b>Now:</b> ' + esc(goalLine()) + ' · Round ' + G.round + (g.t === 'survive' ? ' of ' + g.n : '') + '</p>' +
-      '<p><b>Danger level:</b> ' + G.L + ' (trap damage ' + D.trapDmg(G.L) + ', coin worth ' + D.goldPerCoin(G.L) + ' gold, bonus XP ' + D.bonusXp(G.L) + ')</p>' +
+      '<p><b>Danger level:</b> ' + G.L + ' (trap damage ' + D.trapDmg(G.L) + '). ' + C.payLine(G.sc, G.L) + '. ' + C.payNote(G.sc) + '</p>' +
       (sc.rules ? '<p><b>Special rule:</b> ' + esc(sc.rules) + '</p>' : '') + ((sc.intro || []).length ? '<p class="tintro">' + sc.intro.map(esc).join(' ') + '</p>' : '') +
       (ST8 && ST8.brief && !(sc.intro || []).length ? (function (bl) { return bl.length ? '<p class="tintro">' + bl.map(esc).join(' ') + '</p>' : ''; })([].concat(ST8.brief).reduce(function (a, b) { return a.concat((b && b.l) || []); }, [])) : '') +   // brief: one block or a list of blocks
       '<p><b>Rooms open:</b> ' + Object.keys(G.rev || {}).filter(function (r) { return G.rev[r]; }).length + ' of ' + (G.rooms ? Object.keys(G.rooms).length || G.rooms : '?') + '</p></div>';
@@ -13347,7 +13394,7 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
     c.className = 'mcard' + (boss ? ' boss' : '') + (nowT ? ' now' : ''); c.tabIndex = 0; c.setAttribute('role', 'button');
     var cv = tileCanvas(M.tile, boss ? 'rgba(160,30,20,.25)' : ''); cv.className = 'mc-art';
     var head = document.createElement('div'); head.className = 'mc-head'; head.appendChild(cv);
-    var hn = document.createElement('div'); hn.className = 'mc-n'; hn.innerHTML = '<b>' + esc(M.n) + '</b><span>' + esc(M.tip || '') + '</span>'; head.appendChild(hn);
+    var hn = document.createElement('div'); hn.className = 'mc-n'; hn.innerHTML = '<b>' + esc(M.n) + '</b><span>' + esc((boss ? M.tip : D.monTip(type, G.L)) || '') + '</span>'; head.appendChild(hn);
     c.appendChild(head);
     var body = '';
     if (boss) {
@@ -13368,7 +13415,7 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
     var hd = $('dkscen'); if (!hd) { hd = document.createElement('div'); hd.id = 'dkscen'; var bar = document.querySelector('.gx-bar'), sp = bar.querySelector('.gx-sp'); bar.insertBefore(hd, sp); }
     var sc = D.SCEN[G.sc]; if (!sc) { hd.innerHTML = ''; return; }
     hd.innerHTML = '<span class="dgk">' + esc(sc.place || 'Wickdeep') + ' · Level ' + G.L + '</span><b>' + esc(sc.n || '') + '</b><span class="dgg">' + esc(E.goal(G).text || goalLine()) + ' <em>' + esc(goalLine()) + '</em></span>' +
-      '<span class="dgk" title="Scenario level rules">Trap ' + D.trapDmg(G.L) + ' dmg · Coin ' + D.goldPerCoin(G.L) + 'g · Bonus ' + D.bonusXp(G.L) + ' XP</span>';
+      '<span class="dgk" title="Scenario level rules">Trap ' + D.trapDmg(G.L) + ' dmg · ' + C.payLine(G.sc, G.L) + '</span>';
   }
   function renderR() {
     R.innerHTML = ''; if (!G) return;
@@ -13381,7 +13428,7 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
     if (ts.length) { var h2 = document.createElement('h3'); h2.className = 'dh'; h2.textContent = 'Monsters'; R.appendChild(h2); }
     var foes = foeList();
     ts.forEach(function (t) { R.appendChild(monCard(t, foes.filter(function (f) { return f.type === t; }).sort(function (a, b) { return (a.num || 0) - (b.num || 0); }))); });
-    if (!ts.length) { var p = document.createElement('p'); p.className = 'dnote'; p.textContent = 'No monsters in sight. Open a door to reveal the next room.'; R.appendChild(p); }
+    if (!ts.length) { var p = document.createElement('p'); p.className = 'dnote'; p.textContent = 'No monsters in sight.' + (Object.keys(G.hex).some(function (k) { var h = G.hex[k]; return h.t === 'door' && !h.open && k !== G.knock; }) ? ' Open a door to reveal the next room.' : ''); R.appendChild(p); }
     // attack modifier decks as physical decks: face-down pile (cards left) + the last card drawn face up
     R.appendChild(amdRow());
   }
@@ -13852,13 +13899,18 @@ window.WDHAND = (function () {
     CX.lineCap = 'round';
     [[OUT, 0.27, 0], [W, 0.2, 0], [lt(W, 0.38), 0.07, -0.05]].forEach(function (c) { CX.strokeStyle = c[0]; CX.lineWidth = Math.max(1, q * c[1]); CX.beginPath(); cap.forEach(function (l) { CX.moveTo(l[0], l[1] + q * c[2]); CX.lineTo(l[2], l[3] + q * c[2]); }); CX.stroke(); });
   };
+  // which thing stands on a hex, and its state
+  L.kind = function (k, reg) {
+    var h = G.hex[k], o = h.ob, t;
+    if (o && o.t !== 'plank') { t = o.t; return [t, t === 'candle' ? (o.lit > 0 ? 1 : 0) : t === 'lever' ? (o.on ? 1 : 0) : t === 'gate' || t === 'cage' ? (o.open ? 1 : 0) : t === 'bell' ? (o.cool > 0 ? 1 : 0) : t === 'altar' ? (o.used ? 1 : 0) : t === 'note' ? (o.read ? 1 : 0) : 0]; }
+    if (h.t === 'o') { var a = STAND[reg]; return [a[hash(k) % a.length], null]; }
+    return h.t === 'trap' ? ['trap', null] : h.t === 'diff' ? ['rubble', null] : null;
+  };
+  L.face = face;
   // what stands on a hex; true = drawn here
   L.feature = function (k, s, reg) {
-    var h = G.hex[k], q = CAM.z, o = h.ob, t = null, st = null;
-    if (o && o.t !== 'plank') { t = o.t; st = t === 'candle' ? (o.lit > 0 ? 1 : 0) : t === 'lever' ? (o.on ? 1 : 0) : t === 'gate' || t === 'cage' ? (o.open ? 1 : 0) : t === 'bell' ? (o.cool > 0 ? 1 : 0) : t === 'altar' ? (o.used ? 1 : 0) : t === 'note' ? (o.read ? 1 : 0) : 0; }
-    else if (h.t === 'o') { var a = STAND[reg]; t = a[hash(k) % a.length]; }
-    else if (h.t === 'trap') t = 'trap';
-    else if (h.t === 'diff') { var rc = R[reg].wall; put(CX, stamp('r' + reg, 2.2, 2.4, function (x) { x.translate(0, 0.12); T.rubble(x, lt(rc, 0.2)); }), s, q * 0.92, -q * 0.1); return true; }
+    var h = G.hex[k], q = CAM.z, w = L.kind(k, reg), t = w && w[0], st = w && w[1];
+    if (t === 'rubble') { var rc = R[reg].wall; put(CX, stamp('r' + reg, 2.2, 2.4, function (x) { x.translate(0, 0.12); T.rubble(x, lt(rc, 0.2)); }), s, q * 0.92, -q * 0.1); return true; }
     if (!t) return h.t === 'f' || h.t === 'haz' || h.t === 'pit';
     put(CX, thing(t, st), s, q * 0.94, -q * 0.1); return true;
   };
@@ -14420,6 +14472,25 @@ function showHero(i, first) {
 // the mat's look goes when another screen takes its place
 ['showCamp', 'showBrief', 'showChoice'].forEach(function (k) { var f = window[k]; window[k] = function () { $('camp').classList.remove('mat'); UI.matOf = null; return f.apply(this, arguments); }; });
 (function () { var t = showTitle; showTitle = function () { $('start').classList.remove('pty'); return t.apply(this, arguments); }; })();
+
+</script><script>
+// cardsay: on a phone the card I just picked is written out in full words over the foot of the board, before I press Go.
+(function () {
+  'use strict';
+  var box = document.createElement('button'); box.type = 'button'; box.id = 'cardsay'; box.hidden = true; $('board').appendChild(box);
+  var shut = null;
+  box.addEventListener('click', function (e) { e.stopPropagation(); shut = UI.det; box.hidden = true; });
+  function say() {
+    box.hidden = true;
+    if (!(G && !G.done && !UI.busy && G.ask && G.ask.h === 'sel' && window.matchMedia('(max-width:700px)').matches)) { shut = null; return; }
+    var id = UI.det; if (!id || id === shut || !Object.keys(UI.sel).some(function (h) { return !G.sel[h] && UI.sel[h].indexOf(id) >= 0; })) return;
+    shut = null; var c = D.CARD[id];
+    box.innerHTML = '<b>' + esc(c.n) + ' \u00b7 ' + c.i + '</b><span><i>Top:</i> ' + esc(halfWords(c.top)) + '</span><span><i>Bottom:</i> ' + esc(halfWords(c.bot)) + '</span><small>Tap to close</small>';
+    box.hidden = false;
+  }
+  var rd = renderDock; renderDock = function () { rd(); say(); };
+  var rf = refresh; refresh = function () { rf(); say(); };
+})();
 
 </script>
 <script>
@@ -15522,6 +15593,16 @@ const BXP = (() => {
     window.GXDEV = { queue: queue, note: startNote, list: openList, freeze: freeze, render: render };
   }
   if (D.body) boot(); else D.addEventListener('DOMContentLoaded', boot);
+})();
+
+</script>
+<script>
+/* ?look=3d: the dungeon as a place to look into (trial, off by default). This little piece is all that every player loads: it fetches models/dungeon3d.js
+   (three + props3d.js + crew3d.js + crypt3d.js, joined by build.py) only when the address asks for it. No WebGL, or the file does not come: today's board stays. */
+(function () { 'use strict';
+  if (new URLSearchParams(location.search).get('look') !== '3d') return;
+  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
+  var s = document.createElement('script'); s.src = 'models/dungeon3d.js?v=01fe5659'; s.async = true; document.head.appendChild(s);
 })();
 
 </script>
