@@ -1,6 +1,6 @@
 // Rampart & Vine: scenario tutorials on the shared engine (shell/gx-scenario-tutor.js, docs shell/GXST.md, spec orch/TUTORIAL-SPEC.md).
 // Each lesson builds a small real position (pre-placed tiles and followers), gives the player one tile, one goal, and judges the real game.
-// The old forced-tap tutorial (tutor.js) is retired: tutStart() now opens this picker. Nothing here is ever saved over a real game.
+// The way in is the first game in four stages (stages.js); this picker is "Practise one rule" in the menu. Nothing here is ever saved over a real game.
 // Rules and the lesson that teaches each (the rest of the rules sit in the Help cards, see hlp.js HLP_RULES):
 //   match edges, turn the tile ........ fit        one follower per turn, claim before you finish ... claim
 //   finished town 2 a tile, banner +2 .. town       priory 9 when eight tiles ring it ................ priory

@@ -371,7 +371,7 @@ function legalPlacements(t){const o=[];const sym=symRots(t);for(const k in G.fro
 const SYMR=TT.map((d,t)=>{const seen=new Set(),o=[];for(let r=0;r<4;r++){const sig=JSON.stringify(TSEG[t].map(s=>s.e?s.e.map(e=>(e+r)%4).sort():s.h?s.h.map(h=>(h+2*r)%8).sort():'M'))+JSON.stringify([0,1,2,3].map(s=>edgeT(t,r,s)));if(d.V.length||!seen.has(sig)){seen.add(sig);o.push(r)}}return o});
 function symRots(t){return SYMR[t]}
 // ---------- turns ----------
-function drawNext(){if(G.mk&&G.mk.nx!=null){const t=G.mk.nx;G.mk.nx=null;return t}if(G.rstack.length&&!G.normT)return G.rstack.shift();if(G.lake!=null){const t=G.lake;G.lake=null;return t}if(G.stack.length)return G.stack.shift();return null}
+function drawNext(){if(typeof FG!=='undefined')FG.deal();if(G.mk&&G.mk.nx!=null){const t=G.mk.nx;G.mk.nx=null;return t}if(G.rstack.length&&!G.normT)return G.rstack.shift();if(G.lake!=null){const t=G.lake;G.lake=null;return t}if(G.stack.length)return G.stack.shift();return null}
 function nextTile(){if(G.rstack.length&&!G.normT)return G.rstack[0];if(G.lake!=null)return G.lake;if(G.stack.length)return G.stack[0];return null}
 function tilesLeft(){return G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+bazHeld().length}
 function nextPlayer(first){if(G.mk){G.mk.asked=0;G.mk.hid=null}const p=first?G.first||0:(G.cur.p+1)%(G.co?G.co.n:G.np);startTurn(p,false)}

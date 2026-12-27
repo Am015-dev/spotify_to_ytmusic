@@ -61,9 +61,9 @@ function readPage() { var o = tb.getBoundingClientRect(), t = now(), g = G ? G.s
   tb.querySelectorAll('#crew .tile,#mine .tile').forEach(function (e) { var r = e.getBoundingClientRect(), u = e.dataset.u, L = e.classList, has = function (k) { return L.contains(k); }, w = wires[u], first = !w; if (!r.width) return; if (first) w = wires[u] = {};
     seen[u] = 1; w.x = r.left - ox + r.width / 2; w.y = r.top - o.top + r.height / 2; w.w = r.width; w.h = r.height; w.mine = has('mine'); var cut = has('cut');
     if (cut && !w.cut) { w.cutT = first || fresh || calm || !ANIM ? null : t; w.was = w.cutT == null ? null : { known: w.known, c: w.c }; } w.known = has('known'); w.e = e; if (w.cutT != null && t - w.cutT < 130) L.add('b3cut'); if (!cut) w.cutT = null; w.cut = cut; w.c = has('r') ? 'r' : has('y') ? 'y' : has('e') ? 'e' : w.known ? 'b' : 'back'; w.small = !!e.querySelector('small');
-    var cmp = !!e.closest('.cmp'), glow = has('glow'); w.sel = has('sel') || has('aim'); w.lit = cut || cmp || !glow ? 0 : pick ? 2 : w.mine && has('g-val') ? 0 : 1; if (has('g-solo') && !pick && !tb.classList.contains('learn')) w.lit = 0;
+    var cmp = !!e.closest('.cmp'), glow = has('glow'); w.sel = has('sel') || has('aim'); w.lit = cut || cmp || !glow || w.mine && !has('fgring') && tb.querySelector('#mine .fgring') ? 0 : pick ? 2 : w.mine && has('g-val') ? 0 : 1; if (has('g-solo') && !pick && !tb.classList.contains('learn')) w.lit = 0;
     w.free = !cut && has('g-solo') && !pick && tb.classList.contains('learn'); w.dull = !cut && pick && !glow && !w.sel;
-    w.ring = has('hring') ? 0x9fe0ff : has('npick') ? 0xfff3c4 : has('chg') ? e.style.getPropertyValue('--cg') || 0xffd34d : has('just') ? 0xffd34d : has('g-solo') && tb.classList.contains('learn') ? 0x56c46c : 0;
+    w.ring = has('fgring') ? 0xffd34d : has('fgbad') ? 0xff4a3a : has('hring') ? 0x9fe0ff : has('npick') ? 0xfff3c4 : has('chg') ? e.style.getPropertyValue('--cg') || 0xffd34d : has('just') ? 0xffd34d : has('g-solo') && tb.classList.contains('learn') ? 0x56c46c : 0;
     if (w.cutT === t) { snip(w, t); spray(w.x, w.y, 9, 0xffe066, 130); } else if (w.sel && !w.mine && !cut) aimed = w; });
   for (var u in wires) if (!seen[u]) delete wires[u];
   buildBody(o, ox); readCharge(o, ox, t); readRope(o, ox, t); readLamps(o, ox); }

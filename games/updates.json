@@ -1,26 +1,149 @@
 [
  {
   "date": "2026-12-27",
-  "game": "onyx-atelier",
-  "title": "A jewel case in 3D",
+  "game": "hollowbough",
+  "title": "Learn it in four stages",
   "items": [
-   "New gems now fill the board in the printed order: down first, then clockwise",
-   "The line about a long rival turn fits on a phone",
-   "The table is now in 3D, on the phone and the laptop.",
-   "Stones that cannot join your pick fade clearly; those that can keep a gold ring."
+   "All 92 pieces of the Station Yard and all 69 of the Mountain Trail are in, as printed",
+   "Three small packs too: Little Ones, Fairground News and Old Schemer",
+   "One big box at a time: river, station or mountain",
+   "Twenty legends in two sets, allotments, a founder, more powers and finds",
+   "Each has its own switch under Boxes and cards",
+   "On the phone your city is no longer cut off",
+   "Dame Gossamer: a new solo rival with webs, moods, plans and plots",
+   "Five levels, on the title page under More",
+   "She plays with the base box for now",
+   "Dame Gossamer now plays with the river, mountain, jubilee, railway and small boxes",
+   "She uses the boxes you chose on the title page",
+   "Three river events corrected to the printed ones",
+   "Play against Dame Gossamer with a second person on one screen, or with the computer",
+   "She plays with every box you switch on",
+   "To win you need more points than she has",
+   "The table says which tab to use, and what the other player just did.",
+   "No more cards or buttons covered in her games.",
+   "The first game is now one real game in four visible stages, up to the end of summer.",
+   "Goals count your cards correctly, and Pass needs only one tap."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "rampart-and-vine",
+  "title": "Learn it in four stages",
+  "items": [
+   "436 tiles in 36 boxes were compared with the printed ones and corrected",
+   "Rising signs, way markers and the second river set are in as printed",
+   "Boxes with tiles we could not check are out; the boxes page names them",
+   "24 half tiles: lay one instead of drawing",
+   "Fog and ghosts: 60 tiles, guards and 15 ghosts, with its own start",
+   "A country map of 157 squares with printed towns",
+   "A game you win or lose together, in six levels, with two hounds",
+   "Two more country maps, with ferries and wine villages",
+   "The 30 markers of the maps",
+   "Seven more maps, each with its own marker rule",
+   "One switch, then choose your map",
+   "Fixed: a crash with ghosts and carts, and the score hidden on the phone",
+   "The walled capital, the wheel of luck, toll houses, the market city, the arcade, ten fair tiles and a sixth shrine",
+   "Two country maps can lie side by side as one big map",
+   "Three printed village rules to choose from",
+   "Tolls, village costs and the wheel are named correctly.",
+   "The big map starts larger and in the middle.",
+   "The first game now teaches roads, towns, priories and fields in one growing valley.",
+   "Towns, roads and followers now stand on the table in 3D."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "sunglaze",
+  "title": "Learn it in four stages",
+  "items": [
+   "Our own tools, secret orders and surprise rules are out",
+   "All boards and tiles were compared: every number is as printed",
+   "The market sells looks only; coins spent on tools are back",
+   "Blue and red tiles can wear a second pattern",
+   "It is only a look: switch it on under Boxes and cards",
+   "The table is now in 3D on the laptop. The phone keeps the flat table.",
+   "The first game now teaches the rules in four visible stages of one real game.",
+   "Every tile on the wall says how many points it scored and why."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "kaiten-kitchen",
+  "title": "The belt in 3D",
+  "items": [
+   "The promo bowl's dot is now orange, as on the printed card",
+   "Base cards and counts compared with the printed sheet: no difference",
+   "Counters, belt and dishes are now in 3D, on the phone and the laptop.",
+   "On the phone, messages no longer cover a counter."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "tidewake",
+  "title": "A sea in 3D",
+  "items": [
+   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
+   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found",
+   "The gate, the wave, the whirlpool and the five cannons work as printed",
+   "Each has its own switch, under Play or Boxes and cards",
+   "Three lessons show how they work",
+   "Ships and leviathans now sail a 3D sea, on the phone and the laptop.",
+   "The mark where your other turns end is larger."
   ],
   "check": ""
  },
  {
   "date": "2026-12-27",
   "game": "sands-of-qamar",
-  "title": "Arrows show your way",
+  "title": "Learn it in four stages",
   "items": [
    "The promo djinn of the extras is worth 5 points",
    "The gold on both wish cards was compared: as printed",
    "Majlis counts only your other djinns",
    "While you walk, arrows point to the tiles you may step on next.",
-   "A tile you hold shows a large camel in your colour."
+   "A tile you hold shows a large camel in your colour.",
+   "The first game now teaches the rules in four visible stages of one real game.",
+   "The result explains your points row by row."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "via-tessera",
+  "title": "Learn it in four stages",
+  "items": [
+   "The rival in the solo game now uses the printed die and cards",
+   "Its levels are Standard, Veteran and Expert; our own levels are out",
+   "Partners get the printed team cards",
+   "A salt token now takes the place of the printed goods: grain, tools, wine and brick",
+   "The other side of the card display for partners is in, with a switch of its own",
+   "On a big screen the market cards no longer cover each other",
+   "Produce tells you exactly which goods you will get.",
+   "After the last lesson you go straight to a real game.",
+   "The rival's cards say whose cities pay, and your last turn is announced.",
+   "Equal cards lie in one pile, and the score table shows how each point is counted.",
+   "The first game now teaches the rules in four visible stages of one real game.",
+   "Every card on offer shows what it scores for you now."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "ochre-horizon",
+  "title": "Learn it in four stages",
+  "items": [
+   "Two spaces of the North Sea map were swapped; now they are as printed",
+   "All other maps and the outpost tiles were compared: no difference",
+   "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
+   "Both goals we were not sure about are right as they were",
+   "The planet grows as a 3D landscape. Weak devices keep the drawn one.",
+   "The first game now teaches the rules in four visible stages of one real game.",
+   "You start with a given company and two cards.",
+   "Undo no longer disappears after a wrong space."
   ],
   "check": ""
  },
@@ -41,6 +164,30 @@
    "The level choice is in view on the phone, and passed markers show both numbers.",
    "An action you cannot play says why, and a card shows its real price.",
    "The two markers now visibly meet at the end."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "vale-of-banners",
+  "title": "Learn it in four stages",
+  "items": [
+   "All estates, road spaces, solo estates and steward cards are the printed ones now",
+   "Nothing made up is left, and no box is missing",
+   "The first game now teaches the rules in four visible stages, on the real board.",
+   "Each stage has one goal and ends with what you scored and why."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "onyx-atelier",
+  "title": "A jewel case in 3D",
+  "items": [
+   "New gems now fill the board in the printed order: down first, then clockwise",
+   "The line about a long rival turn fits on a phone",
+   "The table is now in 3D, on the phone and the laptop.",
+   "Stones that cannot join your pick fade clearly; those that can keep a gold ring."
   ],
   "check": ""
  },
@@ -76,37 +223,6 @@
    "Switch it on or off under Boxes and cards",
    "The victory screen always comes, also after the last step into the Furnace.",
    "Every battle shows its result, and card texts and the lamp fit on the phone."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "via-tessera",
-  "title": "Clearer turns",
-  "items": [
-   "The rival in the solo game now uses the printed die and cards",
-   "Its levels are Standard, Veteran and Expert; our own levels are out",
-   "Partners get the printed team cards",
-   "A salt token now takes the place of the printed goods: grain, tools, wine and brick",
-   "The other side of the card display for partners is in, with a switch of its own",
-   "On a big screen the market cards no longer cover each other",
-   "Produce tells you exactly which goods you will get.",
-   "After the last lesson you go straight to a real game.",
-   "The rival's cards say whose cities pay, and your last turn is announced.",
-   "Equal cards lie in one pile, and the score table shows how each point is counted."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "ochre-horizon",
-  "title": "The planet in 3D",
-  "items": [
-   "Two spaces of the North Sea map were swapped; now they are as printed",
-   "All other maps and the outpost tiles were compared: no difference",
-   "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
-   "Both goals we were not sure about are right as they were",
-   "The planet grows as a 3D landscape. Weak devices keep the drawn one."
   ],
   "check": ""
  },
@@ -158,19 +274,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "tidewake",
-  "title": "Deepwater Perils are back",
-  "items": [
-   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
-   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found",
-   "The gate, the wave, the whirlpool and the five cannons work as printed",
-   "Each has its own switch, under Play or Boxes and cards",
-   "Three lessons show how they work"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "wickdeep",
   "title": "All floor plans compared",
   "items": [
@@ -184,19 +287,6 @@
    "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
    "The plans of all 25 adventures match the printed book",
    "The boxes page says which two extra adventures are not public"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "sunglaze",
-  "title": "Other tile looks",
-  "items": [
-   "Our own tools, secret orders and surprise rules are out",
-   "All boards and tiles were compared: every number is as printed",
-   "The market sells looks only; coins spent on tools are back",
-   "Blue and red tiles can wear a second pattern",
-   "It is only a look: switch it on under Boxes and cards"
   ],
   "check": ""
  },
@@ -231,16 +321,6 @@
    "Six of the twelve plan cards had the wrong region on the back; now they are right",
    "Boxes and cards: see every card, box by box",
    "One threat card has one mist mark, as printed"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "kaiten-kitchen",
-  "title": "The bowl's printed colour",
-  "items": [
-   "The promo bowl's dot is now orange, as on the printed card",
-   "Base cards and counts compared with the printed sheet: no difference"
   ],
   "check": ""
  },
@@ -341,31 +421,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "hollowbough",
-  "title": "Two people against the spider: clearer",
-  "items": [
-   "All 92 pieces of the Station Yard and all 69 of the Mountain Trail are in, as printed",
-   "Three small packs too: Little Ones, Fairground News and Old Schemer",
-   "One big box at a time: river, station or mountain",
-   "Twenty legends in two sets, allotments, a founder, more powers and finds",
-   "Each has its own switch under Boxes and cards",
-   "On the phone your city is no longer cut off",
-   "Dame Gossamer: a new solo rival with webs, moods, plans and plots",
-   "Five levels, on the title page under More",
-   "She plays with the base box for now",
-   "Dame Gossamer now plays with the river, mountain, jubilee, railway and small boxes",
-   "She uses the boxes you chose on the title page",
-   "Three river events corrected to the printed ones",
-   "Play against Dame Gossamer with a second person on one screen, or with the computer",
-   "She plays with every box you switch on",
-   "To win you need more points than she has",
-   "The table says which tab to use, and what the other player just did.",
-   "No more cards or buttons covered in her games."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "shipwreck-isle",
   "title": "The horror box tells you more",
   "items": [
@@ -392,31 +447,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "rampart-and-vine",
-  "title": "The new parts explain themselves",
-  "items": [
-   "436 tiles in 36 boxes were compared with the printed ones and corrected",
-   "Rising signs, way markers and the second river set are in as printed",
-   "Boxes with tiles we could not check are out; the boxes page names them",
-   "24 half tiles: lay one instead of drawing",
-   "Fog and ghosts: 60 tiles, guards and 15 ghosts, with its own start",
-   "A country map of 157 squares with printed towns",
-   "A game you win or lose together, in six levels, with two hounds",
-   "Two more country maps, with ferries and wine villages",
-   "The 30 markers of the maps",
-   "Seven more maps, each with its own marker rule",
-   "One switch, then choose your map",
-   "Fixed: a crash with ghosts and carts, and the score hidden on the phone",
-   "The walled capital, the wheel of luck, toll houses, the market city, the arcade, ten fair tiles and a sixth shrine",
-   "Two country maps can lie side by side as one big map",
-   "Three printed village rules to choose from",
-   "Tolls, village costs and the wheel are named correctly.",
-   "The big map starts larger and in the middle."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "nebula-aces",
   "title": "Five more missions, and Fly works on the phone",
   "items": [
@@ -434,16 +464,6 @@
    "A battle with three sides and the trade route campaign are in.",
    "The ship cards no longer cover the Fly button on the phone.",
    "Every campaign starts, and the board no longer turns black."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "vale-of-banners",
-  "title": "Every box as printed",
-  "items": [
-   "All estates, road spaces, solo estates and steward cards are the printed ones now",
-   "Nothing made up is left, and no box is missing"
   ],
   "check": ""
  },

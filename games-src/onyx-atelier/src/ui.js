@@ -222,7 +222,9 @@ var UI = (function () {
     var g = G(), b = $('#againbtn'), t = U.next ? 'Next' : U.rival && !g.over ? 'Skip ' + (hot() ? 'ahead' : rivalName()) : human() && last() && !U.tut ? 'Show again' : '';
     b.style.visibility = t ? '' : 'hidden'; if (t && b.textContent !== t) b.textContent = t;
   }
-  function fitStatus() { var el = $('#logbtn'); el.classList.remove('long'); if (el.scrollHeight > el.clientHeight + 1) el.classList.add('long'); }
+  function fitStatus() { var el = $('#logbtn'); el.classList.remove('long'); if (el.scrollHeight > el.clientHeight + 1) el.classList.add('long');
+    // with the stage line above it, a long report of the rival's move drops its last parts (the log has all of them)
+    var r = $('#recap'); while ($('#stline') && el.scrollHeight > el.clientHeight + 1 && r.textContent.indexOf(', ') > 0) r.textContent = r.textContent.slice(0, r.textContent.lastIndexOf(', ')); }
   // iOS can place the page below the status bar and still report the inset (a 62 px empty band): keep only the part the viewport reaches (orch/IPHONE-BAND.md)
   function fixInsets() {
     var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)'; document.body.appendChild(pr);
@@ -835,7 +837,7 @@ var UI = (function () {
   // ---------- game flow ----------
   function save(clear) { if (U.replay || U.tut || U.camp || (window.GXS && GXS.on)) return; if (clear) LS('oa_save', null); else LS('oa_save', JSON.stringify({ G: U.G, level: U.level })); }
   function newGame(level, seed, first, x2) {   // x2: with The Glassworks
-    stopRival(); U.last = null; U.tut = null; U.guide = null; document.documentElement.classList.remove('lsn-bar'); $('#lsnbtn').hidden = true; U.camp = null; U.hist = []; closeSheet(); var c = document.getElementById('coach'); if (c) c.remove();
+    stopRival(); U.last = null; U.tut = null; U.guide = null; document.documentElement.classList.remove('lsn-bar'); $('#lsnbtn').hidden = true; U.camp = null; U.hist = []; closeSheet(); if (window.OSTAGE) OSTAGE.bar(null); var c = document.getElementById('coach'); if (c) c.remove();
     U.level = level || U.level; LS('oa_level', U.level);
     seed = seed || (Math.random() * 1e9) | 0;
     U.G = E.newGame(seed, first === undefined ? (Math.random() < .5 ? 0 : 1) : first, !!x2);
@@ -851,16 +853,16 @@ var UI = (function () {
   function resume() { try { var s = JSON.parse(LS('oa_save')); U.G = s.G; U.level = s.level || 'normal'; } catch (e) { return newGame(U.level); } $('#title').hidden = true; render(); if (hot() && U.G.turn === 0 && !U.G.over) cover(); else after(); }
   function startTut() { if (window.OTUT) { $('#title').hidden = true; OTUT.start(); } else newGame('easy'); }
   function showTitle() {
-    stopRival(); U.last = null; U.say = U.sub = null; closeSheet(); var c = document.getElementById('coach'); if (c) c.remove(); U.tut = null; U.guide = null; document.documentElement.classList.remove('lsn-bar'); $('#lsnbtn').hidden = true;
+    stopRival(); U.last = null; U.say = U.sub = null; closeSheet(); var c = document.getElementById('coach'); if (c) c.remove(); if (window.OSTAGE) OSTAGE.bar(null); U.tut = null; U.guide = null; document.documentElement.classList.remove('lsn-bar'); $('#lsnbtn').hidden = true;
     if (U.camp) { U.camp = null; U.level = LS('oa_level') || U.level; if (window.OST) OST.render(); }
     var t = $('#title'), sv = LS('oa_save'), seen = LS('oa_seen');
     t.innerHTML = '<div class="hero"><h1>Onyx<br>Atelier</h1><div class="sub">A jeweller\'s duel for two</div><div class="still" aria-hidden="true">' + [12, 58, 41].map(function (id) { return '<div class="' + cardCls(id) + '">' + cardHtml(id) + '</div>'; }).join('') + '<div class="gems">' + ['w', 'u', 'g', 'r', 'k', 'p', 'o'].map(function (k) { return OART.gm(k); }).join('') + '</div></div></div><div class="menu">' +
       (sv ? '<button class="btn pri" data-t="cont">Continue</button>' : '') +
-      (seen || sv ? '' : '<button class="btn pri" data-t="learn">Learn to play<small>New here? Start with this</small></button>') +
+      (seen || sv ? '' : '<button class="btn pri" data-t="learn">' + OSTAGE.label() + '<small>New here? Start with this</small></button>') +
       '<button class="btn' + (sv || !seen ? '' : ' pri') + '" data-t="play">Play<small>' + (glassOn() ? 'With 1 extra: The Glassworks' : 'Base box only') + '</small></button>' +
       '<div class="seg" role="group" aria-label="Rival strength, or two people on this device">' + ['easy', 'normal', 'hard', 'two'].map(function (l) { return '<button class="btn" data-lv="' + l + '" aria-pressed="' + (U.level === l) + '">' + (l === 'two' ? '2 people' : l[0].toUpperCase() + l.slice(1)) + '</button>'; }).join('') + '</div>' +
       '<button class="btn" data-bx-open>Boxes and cards<small>The Glassworks: ' + (glassOn() ? 'on' : 'off') + '</small></button>' +
-      (window.OST ? '<button class="btn" data-t="story">Journey<small>' + OST.line() + '</small></button>' : '') + '<div class="two">' + (seen || sv ? '<button class="btn" data-t="learn">Learn to play</button>' : '') + '<button class="btn" data-t="rules">Rules</button></div></div>';
+      (window.OST ? '<button class="btn" data-t="story">Journey<small>' + OST.line() + '</small></button>' : '') + '<div class="two">' + (seen || sv ? '<button class="btn" data-t="learn">' + OSTAGE.label() + '</button>' : '') + '<button class="btn" data-t="rules">Rules</button></div></div>';
     t.hidden = false;
     t.onclick = function (e) { var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.lv) { U.level = b.dataset.lv; LS('oa_level', U.level); [].forEach.call(t.querySelectorAll('[data-lv]'), function (x) { x.setAttribute('aria-pressed', x === b); }); return; }

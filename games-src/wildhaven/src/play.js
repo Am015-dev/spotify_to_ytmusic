@@ -595,7 +595,7 @@ var WHP = (function () {
     var i = G.log.length - 1; while (i >= 0 && !/^break \d+$/.test(G.log[i].what)) i--;
     if (i < 0) return;
     var trig = G.log[i].seat, L = G.log.slice(i + 1), old = $('#wh-brkpay'); if (old) old.remove();
-    var NAME = { 'appeal income': 'visitors', 'kiosk income': 'kiosks', 'garden kitchen': 'garden kitchen', 'kiosk lane': 'kiosk lane', 'uncovered income space': 'map' };
+    var NAME = { 'appeal income': 'for your appeal', 'kiosk income': 'kiosks', 'garden kitchen': 'garden kitchen', 'kiosk lane': 'kiosk lane', 'uncovered income space': 'map' };
     var w = el('div'), c = el('div', 'wh-paycard'); w.id = 'wh-brkpay'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', 'Break');
     c.appendChild(el('h2', '', 'Break ' + G.breaks + (G.n > 1 ? ': every zoo is paid' : ': your zoo is paid')));
     for (var s = 0; s < G.n; s++) {
@@ -608,7 +608,7 @@ var WHP = (function () {
       l.appendChild(el('b', '', s === H ? 'You' : seatName(s))); l.appendChild(el('span', '', Object.keys(part).map(function (k) { return k + ' ' + part[k]; }).concat(more).join(', ')));
       var r = el('div', 'wh-paysum'); r.appendChild(WHR.ic('money')); r.appendChild(el('b', '', '+' + sum)); row.appendChild(l); row.appendChild(r); c.appendChild(row);
     }
-    c.appendChild(el('p', '', 'All helpers are back.' + (G.solo ? '' : ' ' + (trig === H ? 'You' : seatName(trig)) + ' filled the break track: +1 X-token.')));
+    c.appendChild(el('p', '', 'All helpers are back.' + (G.solo ? '' : ' ' + (trig === H ? 'You' : seatName(trig)) + ' filled the break track: +1 X-token.') + (WHF.on(G) && G.fg.stage < 3 ? ' More appeal, more money. The track starts again.' : '')));
     var go = el('button', 'wh-primary', 'Go on'); go.type = 'button'; go.id = 'wh-paygo'; go.setAttribute('data-gx-primary', '');
     w.onclick = function () { if (!w.isConnected) return; w.remove(); aiPause = 0; sfx('select'); render(); runAI(); };
     c.appendChild(go); w.appendChild(c); document.body.appendChild(w); sfx('coin'); aiPause = Date.now() + 864e5; try { go.focus({ preventScroll: true }); } catch (e) { }
@@ -661,7 +661,7 @@ var WHP = (function () {
   }
   var humanLast = false, aiPre = false, aiShots = 0, aiT0 = 0, aiAct = '';   // director: every rival step stays in view >= 1.2 s; a long turn shortens its later steps, it never hides one
   function runAI() {
-    clearTimeout(timer);
+    clearTimeout(timer); aiPre = false;   // the timer that would have ended the pause is gone: the pause is over too
     if (window.GXR && GXR.isOpen()) { timer = setTimeout(runAI, 400); return; }   // the rival waits while the rules book is open
     if (!G) return;
     if (G.over) { render(); showEnd(); return; }
@@ -858,13 +858,15 @@ var WHP = (function () {
     ov.appendChild(cd); document.body.appendChild(ov); if (window.WH3 && WH3.end) WH3.end(ov, G, H);   // ?look=3d: my finished zoo beside the score
     again.onclick = function () { ov.remove(); if (!ch) return newGame(Object.assign({}, opts, { coach: 0 })); if (ch.level) quick.lvl = ch.level; playWin(ch.game < 3 ? { game: ch.game + 1, total: sum, maps: ch.maps, box: WH.leftover(G) } : null); };
     tt.onclick = function () { ov.remove(); title(); };
+    if (WHF.on(G)) WHF.end(w, again, fullGame);
   }
 
   // ------------------------------------------------------------------ title, games, save
   function save() { if (opts.noSave || !G) return; try { localStorage.setItem('wh-save', WH.serialize(G)); } catch (e) { } }
   function hasSave() { try { var s = localStorage.getItem('wh-save'); return !!s && !WH.deserialize(s).over; } catch (e) { return false; } }   // a finished game is nothing to continue
   function finished() { try { var s = localStorage.getItem('wh-save'); return !!localStorage.getItem('wh-finished') || !!(s && WH.deserialize(s).over); } catch (e) { return false; } }
-  function firstGame() { newGame({ sets: {}, rivals: 1, level: 'easy', first: 0, map: 'A', maps: dealMaps('A', 1, {}), coach: 1 }); }   // a newcomer's start: nothing to choose, the line under the table names the next move
+  function firstGame() { newGame({ sets: {}, rivals: 1, level: 'easy', first: 0, map: 'A', maps: dealMaps('A', 1, {}), coach: 1, seed: 365, stages: 1 }); }   // a newcomer's start: one real game in four stages (first.js), always the deal of the tutorial film (film/SCRIPT.md)
+  function fullGame() { newGame({ sets: {}, rivals: 1, level: 'easy', first: 'random', map: 'A', maps: dealMaps('A', 1, {}) }); }
   var quick = { n: 1, lvl: 'normal', len: 0, how: null, map: null, deal: null };   // real rules by default: the game ends when the tracks meet (REAL-GAME-DIFF.md); the 18-round house rule is no longer offered
   // the boxes a player can switch on: printed content only. Every one is on from the first visit; what the player switches off is remembered (new key: an old "off" was only the old default)
   var EXTRA = [['guests', 'Guests'], ['maps', 'New maps'], ['redrawn', 'Redrawn maps'], ['pack', 'Five plots'], ['wing', 'Sea Wing']];
@@ -877,7 +879,7 @@ var WHP = (function () {
   var boxes = { get: function (k) { return !!quick.sets[k]; }, put: function (k, v) { if (v) quick.sets[k] = 1; else delete quick.sets[k]; }, save: saveSets };   // the same choice as in the New game window (boxpage.js)
   var SOLO = 'Solo: no rivals. 6 rounds of 7, 6, 5, 4, 3 and 2 turns with a break after each of the first five. You start with some appeal (less on Hard). You win with a score of 0 or more.';
   /* start screen: the drawn scene (animals walking to the gate), big title, Play = the full real game
-     (playbook 3.5c; Continue lies above it while a game is saved), two tiles (Journey, Lessons), settings in a window */
+     (playbook 3.5c; Continue lies above it while a game is saved), two tiles (Journey, Practise one rule), settings in a window */
   function title() {
     var T = $('#wh-title'); T.innerHTML = ''; T.style.zIndex = ''; T.className = 'ovl wh-start';
     var tall = innerHeight > innerWidth, W0 = tall ? 900 : 1600, H0 = tall ? 1620 : 900, sc = el('div', 'art' + (tall ? ' wh-tall' : '')); sc.setAttribute('role', 'img'); sc.setAttribute('aria-label', 'The animals walk to the zoo gate');
@@ -895,15 +897,17 @@ var WHP = (function () {
     var cont = hasSave(), big = el('div', 'wh-bigs'), go = function () { T.hidden = true; document.body.classList.remove('wh-titleon'); };
     if (cont) {
       var ct = el('button', 'wh-primary wh-big wh-pulse', 'Continue'); ct.id = 'wh-cont'; ct.type = 'button'; ct.setAttribute('data-gx-primary', '');
+      if (WHF.saved()) ct.appendChild(el('small', 'wh-withx', WHF.saved()));
       ct.onclick = function () { sfx('select'); go(); load(WH.deserialize(localStorage.getItem('wh-save')), {}); };
       big.appendChild(ct);
     }
     var fresh = !finished();   // never finished a game: "First game" leads, Play waits below it
     if (fresh) {
       var fg = el('button', 'wh-primary wh-big' + (cont ? ' wh-big2' : ' wh-pulse'), 'First game'); fg.id = 'wh-first'; fg.type = 'button'; if (!cont) fg.setAttribute('data-gx-primary', '');
-      fg.appendChild(el('small', 'wh-withx', 'Easy, basic map'));
+      fg.appendChild(el('small', 'wh-withx', 'Learn in 4 stages'));
       fg.onclick = function () { sfx('select'); go(); firstGame(); };
       big.appendChild(fg);
+      var wt = el('button', 'wh-primary wh-big wh-big2 wh-watch', 'Watch how to play'); wt.id = 'wh-watch'; wt.type = 'button'; wt.appendChild(el('small', 'wh-withx', '2 short films')); wt.onclick = function () { sfx('tap'); WHV.open(); }; big.appendChild(wt);
     }
     var st = el('button', 'wh-primary wh-big' + (cont || fresh ? ' wh-big2' : ' wh-pulse'), 'Play'); st.id = 'wh-start'; st.type = 'button'; if (!cont && !fresh) st.setAttribute('data-gx-primary', '');
     if (cont) st.textContent = 'Play a new game';
@@ -916,7 +920,7 @@ var WHP = (function () {
       b.appendChild(el('b', '', name)); b.appendChild(el('small', '', line)); b.onclick = function () { sfx('tap'); fn(); }; tiles.appendChild(b);
     };
     tile('wh-journey', 'Journey', '15 stops, one story', '<svg viewBox="0 0 24 24"><path d="M4 19c3-6 6 2 9-4s5-6 7-9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="3 3"/><circle cx="20" cy="6" r="2.4" fill="currentColor"/><circle cx="4" cy="19" r="2" fill="currentColor"/></svg>', function () { go(); if (window.WHJ) WHJ.open(); else newGame({}); });
-    tile('wh-lessons', 'Lessons', 'Learn in 2 minutes each', '<svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>', function () { if (window.WHL && WHL.listWin) WHL.listWin(); });
+    tile('wh-lessons', 'Practise one rule', 'Short lessons', '<svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>', function () { if (window.WHL && WHL.listWin) WHL.listWin(); });
     box.appendChild(tiles);
     var bx = el('button', 'wh-boxbtn', 'Boxes and cards'); bx.type = 'button'; bx.setAttribute('data-a', 'boxes'); box.appendChild(bx);
     T.appendChild(box); T.hidden = false;
@@ -1010,7 +1014,7 @@ var WHP = (function () {
     for (var i = 1; i < n; i++) seats.push({ ai: o.level || 'easy', name: RIVALS[i - 1] });
     var go = { players: n, seats: seats, seed: o.seed || (Date.now() % 100000) + 1, map: o.map || 'A' }; if (o.first != null) go.first = o.first === 'random' ? Math.floor(Math.random() * n) : o.first; if (o.maps) go.maps = o.maps; if (o.meet) go.meet = o.meet; if (o.roundLim) go.roundLim = o.roundLim;
     if (n === 1) go.solo = o.level || 'easy'; if (o.friendly) go.friendly = true; if (o.sets) go.sets = o.sets; if (o.chal && o.chal.box) go.box = o.chal.box;
-    var g = WH.newGame(go); if (o.coach) g.coach = 1; if (o.chal) g.chal = { game: o.chal.game, total: o.chal.total, maps: o.chal.maps, level: o.level, sets: o.chal.sets };
+    var g = WH.newGame(go); if (o.coach) g.coach = 1; if (o.chal) g.chal = { game: o.chal.game, total: o.chal.total, maps: o.chal.maps, level: o.level, sets: o.chal.sets }; if (o.stages) WHF.start(g);
     load(g, o);
   }
   function load(g, o) {
@@ -1093,7 +1097,7 @@ var WHP = (function () {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
   return {
-    tapAct: function (k) { tapAct(k); }, newGame: newGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
+    tapAct: function (k) { tapAct(k); }, newGame: newGame, firstGame: firstGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
     dispWhy: dispWhy, sponsorWhy: sponsorWhy, animalWhy: animalWhy, noUse: noUse, rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
     plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait, aiPre: aiPre, aiText: aiWait ? String(aiWait.text || '') : '', aiAct: aiWait ? aiAct : '', aiTap: !!(aiWait && aiWait.tap) }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
     boxes: boxes,

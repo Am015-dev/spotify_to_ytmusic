@@ -124,9 +124,10 @@ function clashLine(ev){const me=vs(),w=ev.winner,reg=REG[ev.r],al=(G.x&&G.x.al)|
 function elimLine(ev){const d=ev.dead||{};const me=vs();const o=Object.keys(d).map(Number).filter(s=>d[s]&&d[s].length);if(!o.length)return '';const s=o.sort((a,b)=>(b===me)-(a===me))[0];const n=d[s].length;
   return (s===me?'You lose ':sideName(s)+' loses ')+n+' card'+(n>1?'s':'')}
 function bfClash(c){const ev=c.ev;UI.noAnim=true;UI.clashBrk=UI.clashBrk||{};UI.clashBrk[ev.r]={tot:ev.tot,brk:ev.brk,parts:ev.parts};
-  const fin=()=>{if(UI.card!==c)return;UI.clashRes[ev.r]={winner:ev.winner,tot:ev.tot};try{drawOverlay()}catch(e){}const why=elimWhyLine(ev);UI._clashLine=why||clashLine(ev);renderBar();if(window.tbPaint)tbPaint();if(typeof sfx==='function')sfx(ev.winner<0?'tie':'win');
+  const fin=()=>{if(UI.card!==c)return;UI.clashRes[ev.r]={winner:ev.winner,tot:ev.tot};try{drawOverlay()}catch(e){}const why=elimWhyLine(ev),mine=!!(ANIM&&why&&ev.dead&&ev.dead[vs()]);UI._clashLine=mine?why+' Tap to go on.':why||clashLine(ev);renderBar();if(window.tbPaint)tbPaint();if(typeof sfx==='function')sfx(ev.winner<0?'tie':'win');
     try{bfClashHit(ev.r,ev.winner<0?'#c8c0d8':fcol(ev.winner),ev.winner<0)}catch(x){}
     const hold=why?3600:2000;
+    if(mine){clearTimeout(UI._evT);return}
     if(why)setTimeout(()=>{if(UI.card===c){UI._clashLine=clashLine(ev);renderBar();if(window.tbPaint)tbPaint()}},1900/spd());
     bfAuto(c,hold)};
   UI._clashLine='';renderBar();try{evMark()}catch(e){}

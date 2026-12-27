@@ -12,6 +12,11 @@ It is played as the side chosen on the title. What the first game adds (`src/fir
 - After 8 seconds without a move the plan button turns gold. Undo is free as in every war, as long as nothing was rolled or drawn.
 - When it has been played to its end, "Play the full war" becomes the big button. The seven lessons (Menu > Lessons) are played on the same table; lesson 1 is the walk of the relic.
 
+**Four visible stages (27 Dec, `src/stages.js`, `src/stages.css`).** Same war, same rules, same dice. The strip at my edge starts with "Stage 1 of 4: Walk the relic"
+(then Call a nation, March and fight, Win the war; the Night Court begins with Look for the relic). Each stage opens and closes with one card: the die it is about, my goal,
+then what happened with my numbers. A stage ends when its goal is met, at the latest 1 or 2 rounds later. "I know this" skips it, a touch on the strip reads it again, the title goes on
+at the same stage. State in `G.first` (stage, card, b = the table as the stage began), so the saved war carries it. Check: `node tools/stages-test.js <stage folder> [pictures]`.
+
 Order of the lines: how I win, what a turn is, then when they first matter: relic found, walking, armies, raising, cards, the Any die,
 corruption, siege, champions, his points, the last road.
 

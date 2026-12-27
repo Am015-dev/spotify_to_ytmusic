@@ -22,7 +22,7 @@ function lsnSlot(){const st=GXST.state(),W=document.querySelector('.gxst-card');
   W.style.width=(innerWidth-12)+'px';W.style.height='';W.style.maxHeight=(v.bottom-4)+'px';const h=Math.min(st.phase==='play'?Math.max(v.height,W.offsetHeight):186,v.bottom-4);return {left:6,top:v.bottom-Math.min(h,W.offsetHeight),width:innerWidth-12,height:h}}
 const lsnLive=()=>!!window.__lessons&&!!G&&!!window.GXST&&!!GXST.active();
 // ---- entry points the rest of the game calls (they replace the old guided-game button, story prologue and offer)
-function tutBtn(cls,sub){return `<button type="button" class="${cls} gxt-menu" data-lessons="1" data-help><b>Lessons</b>${sub===false?'':'<span>Learn by playing short games</span>'}</button>`}
+function tutBtn(cls,sub){return `<button type="button" class="${cls} gxt-menu" data-lessons="1" data-help><b>Practise one rule</b>${sub===false?'':'<span>Learn by playing short games</span>'}</button>`}
 function tutOn(){return false}
 function tutOffer(){return false}
 function storyOpen(){jyOpen()}

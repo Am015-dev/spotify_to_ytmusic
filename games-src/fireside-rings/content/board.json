@@ -1,0 +1,23 @@
+{
+ "about": "Every measure the engine uses. Sources: BOOK = rule sheet in the workshop mod; ENC = encyclopedia article; MATCH = players' federation: rules of May 2026 and tournament standards of July 2026; CHAMP = rules page of the yearly championship; MAKER = shop pages of board makers; MODEL = the mod's 3D model; PHOTO = photo of a board; FILM = a player's study of 250 filmed shots; OURS = measured nowhere in public, set by us, see note.",
+ "parts": [
+  {"key": "R", "what": "Edge of the playing surface, from the middle", "inch": 13, "mm": 330.2, "source": "MATCH, MODEL"},
+  {"key": "RING15", "what": "Inner circle, the 8 pegs stand on it", "inch": 4, "mm": 101.6, "source": "MATCH, MODEL"},
+  {"key": "RING10", "what": "Middle circle", "inch": 8, "mm": 203.2, "source": "MATCH"},
+  {"key": "START", "what": "Start line", "inch": 12, "mm": 304.8, "source": "MATCH"},
+  {"key": "HOLE", "what": "Hole in the middle, half its width", "inch": 0.6875, "mm": 17.4625, "source": "MATCH"},
+  {"key": "DEPTH", "what": "Depth of the hole (5 to 7 allowed)", "mm": 6, "source": "MATCH"},
+  {"key": "DITCH", "what": "Width of the ditch", "inch": 2, "mm": 50.8, "source": "MATCH"},
+  {"key": "DROP", "what": "Playing surface lies this much above the ditch", "inch": 0.5, "mm": 12.7, "source": "MATCH"},
+  {"key": "DISC", "what": "Disc, half its width (32 mm wide)", "mm": 16, "source": "MAKER"},
+  {"key": "THICK", "what": "Disc, height", "mm": 10, "source": "MAKER"},
+  {"key": "PEGS", "what": "Pegs, evenly spaced, 22.5 degrees off the four quadrant lines", "count": 8, "source": "ENC, MODEL, PHOTO"},
+  {"key": "PEG", "what": "Peg with its rubber sleeve, half its width (3/8 inch wide)", "inch": 0.1875, "mm": 4.7625, "source": "MAKER"},
+  {"key": "LINE", "what": "Width of a drawn line", "mm": 1.6, "source": "OURS", "note": "from the look of photos"},
+  {"key": "E_DISC", "what": "Speed kept in a knock of two wooden discs", "value": 0.85, "source": "FILM", "note": "fitted to the filmed angles and follow, table in rules-notes.md"},
+  {"key": "MU", "what": "Sliding friction on a waxed board", "value": 0.12, "source": "OURS", "note": "no public measure found; between wax on lacquer and dry wood"},
+  {"key": "E_PEG", "what": "Speed kept off a rubber peg", "value": 0.7, "source": "OURS", "note": "makers only say bouncy"},
+  {"key": "E_RAIL", "what": "Speed kept off the outer wall", "value": 0.5, "source": "OURS", "note": "only decides how rarely a disc comes back"},
+  {"key": "LIP", "what": "How far the front of a disc must have dropped to be caught by the far rim", "mm": 1.5, "source": "OURS", "note": "worn edge of a wooden disc; with gravity it gives the fastest shot that still drops"}
+ ]
+}
