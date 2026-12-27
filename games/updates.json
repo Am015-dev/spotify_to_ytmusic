@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-27",
+  "game": "hoardbreakers",
+  "title": "Five new heroes",
+  "items": [
+   "The mountain now holds the 13 adventures of the first box and those of the second",
+   "All tiles, tokens and doors are as printed; several cards corrected",
+   "Our own side adventures and cards are out",
+   "All 15 villains and the rules of the adventures were compared; seven adventures corrected",
+   "A missing adventure of Duskholm is in",
+   "Several choices are yours now: the order of cards, map edges, who rides along",
+   "Oskar, Nela, Runa, Pim and Ulrich join the camp with 49 powers",
+   "The Host heals only when he hits, as printed",
+   "The computer heroes play three hard adventures better"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "hollowbough",
   "title": "Legends of the Wood",
   "items": [
@@ -78,20 +95,6 @@
    "All 59 flight cards, the ability cards and the extra boards match the printed ones",
    "Two ability cards explain better what they do",
    "On a big screen the phrases of your partner are no longer cut off"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "hoardbreakers",
-  "title": "Villains and adventures as printed",
-  "items": [
-   "The mountain now holds the 13 adventures of the first box and those of the second",
-   "All tiles, tokens and doors are as printed; several cards corrected",
-   "Our own side adventures and cards are out",
-   "All 15 villains and the rules of the adventures were compared; seven adventures corrected",
-   "A missing adventure of Duskholm is in",
-   "Several choices are yours now: the order of cards, map edges, who rides along"
   ],
   "check": ""
  },
