@@ -46,7 +46,7 @@ function cardAttacks(G, side, op) {
   armiesOf(G, side).forEach(function (r) {
     if (op.c && G.C[op.c] !== r) return; if (op.wraith && !wraithsAt(G, r)) return; if (op.nat && !(G.A[r][op.nat] && G.A[r][op.nat][0] + G.A[r][op.nat][1])) return;
     attackTargets(G, side, r).forEach(function (t) {
-      if (op.siege && t !== r) return; if (op.relief && !(t !== r && G.IN[t] && armySide(G.IN[t]) === side && units(G.IN[t]))) return; push(r, t); });
+      if (op.siege && t !== r || op.to && t !== op.to) return; if (op.relief && !(t !== r && G.IN[t] && armySide(G.IN[t]) === side && units(G.IN[t]))) return; push(r, t); });
   }); return out;
 }
 // ---- marches over several regions: the way must be free, nobody joins on the way
@@ -125,7 +125,7 @@ function cardPre(G, side, c, die) {
     case 'queen': return isOnMap(G, 'queen');
     case 'pp': return ppPre(G, side, k); case 'holdcap': return controller(G, 'citadel') === 'G' || !!G.gv && gvBad(G, 'au'); case 'gvking': return isOnMap(G, 'queen') || !!G.gv && gvAwake(G, 'au');
     case 'gv': return gvPre(G, k[1]);
-    case 'tame': return G.C.tame === 'F';
+    case 'tame': return G.C.tame === 'F'; case 'mask': return riderKeys(G).length > 0;
     case 'captain': return isOnMap(G, 'marshal') && G.C.wretch !== 'F';
     case 'black': return ridersAt(G, a) > 0 || G.C.marshal === a;
     case 'east': return atWar(G, 'sh') && recSpots(G, side, { at: 'east', nat: 'sh' }).length > 0;
@@ -282,7 +282,7 @@ var OPS = {
   leave: { foe: 1, opts: function (G, s, op, d) { return d.got.length >= op.n ? [] : companions(G).map(function (c) { return { t: 'eopt', c: c, v: c, w: CHARS[c].short + ' leaves' }; }); }, take: function (G, s, op, d, m) { d.got.push(m.v); if (G.F.road >= 0) killChar(G, m.v, 'the Furnace Road'); else separate(G, [m.v], G.F.loc); } },
   frost: { opts: function (G) { return adj(G.F.loc).map(function (r) { return { t: 'eopt', rid: r, w: REG[r].n }; }); }, take: function (G, s, op, d, m) { nextOp(d); G.F.loc = m.rid; log(G, 'G', 'The Relic is driven to ' + REG[m.rid].n, 'company'); ev(G, { k: 'company', rid: m.rid }); } },
   strike: { ask: 1, opts: function (G) { return [{ t: 'eopt', v: 'hunt', w: 'Roll for the Watch' }].concat(G.table.D.filter(function (c) { return CARD[c].type === 'C' && CARD[c].tab !== 'sea'; }).map(function (c) { return { t: 'eopt', v: c, w: 'Discard ' + CARD[c].n }; })); }, take: function (G, s, op, d, m) { nextOp(d); if (m.v === 'hunt') huntRoll(G); else tableDrop(G, CARD[m.v].tab); } },
-  attack: { opts: cardAttacks, take: function (G, s, op, d, m) { nextOp(d); startBattle(G, s, m.from, m.to, m.u || null, { cs: m.u ? m.cs || [] : null, back: G.pend, rounds: op.rounds, nod: op.rounds ? 1 : 0, less: op.relief ? units(G.IN[m.to]) : 0 }); } },
+  attack: { opts: cardAttacks, take: function (G, s, op, d, m) { nextOp(d); startBattle(G, s, m.from, m.to, m.u || null, { cs: m.u ? m.cs || [] : null, back: G.pend, rounds: op.rounds, nod: op.rounds || op.nod ? 1 : 0, less: op.relief ? units(G.IN[m.to]) : 0 }); } },
   move: { run: function (G, s, op) { if (armiesOf(G, s).some(function (r) { return moveArmyTargets(G, s, r).length; })) G.pend = { h: 'amove', side: s, d: { n: 0, max: op.n, moved: [], back: G.pend } }; } },
   far: { ask: 1, opts: farOpts, take: function (G, s, op, d, m) { nextOp(d); farGo(G, s, m, op.steps); (d.moved = d.moved || []).push(m.to); } },
   woses: { ask: 1, opts: function (G, s) { var o = [], sg = !!inAt(G, 'citadel'); armiesOf(G, 'D').filter(function (r) { return landOf(r) === 'va'; }).forEach(function (r) { splits(G, 'D', r, G.A[r]).forEach(function (q) { var u = q.u; (sg ? adj('citadel').filter(function (t) { return !armyAt(G, t, 'G') && !(isSettle(t) && controller(G, t) === 'G'); }) : ['citadel']).forEach(function (t) { if (t !== r && units(G.A[t]) + units(u) <= 10 && belligerentOK(G, u, t)) o.push({ t: 'mv', from: r, to: t, u: u, cs: q.cs }); }); }); }); return o; }, take: function (G, s, op, d, m) { nextOp(d); moveArmy(G, s, m.from, m.to, m.u, m.cs); } },
@@ -622,7 +622,7 @@ function cardWorth(G, s, cid) {   // what the event half is worth now, in the un
       case 'attack': x = cardAttacks(G, s, o).map(function (m) { return WAR.attack(G, s, m.from, m.to); }); v += x.length ? Math.max.apply(null, x) + (o.rounds ? 0.8 : 0) : -1; break; case 'move': x = WAR.marches(G, s, {}); v += x.slice(0, o.n).reduce(function (q, y) { return q + Math.max(0, y.v) * 0.6; }, 0); break;
       case 'far': case 'woses': v += 0.35; break; case 'ride': v += 0.4; break; case 'command': v += 0.4; break; case 'fleet': x = fleetOpts(G).filter(function (m) { return m.t === 'eatk'; }).map(function (m) { return WAR.attack(G, s, m.from, m.to); }); v += x.length ? Math.max(0.3, Math.max.apply(null, x)) : 0.6; break;
       case 'hunttile': v += t * (o.mode === 'taint' ? 1.5 : 1.2); break; case 'taintroll': v += t * (w ? 0.5 : 1.5); break; case 'wound': v += t * (F.taint <= 3 ? 2 : 1); break; case 'lure': v += 1.2 * t; break; case 'breakup': v += 0.7; break; case 'frost': v += 0.4; break; case 'eyes': v += F.road >= 0 ? 0.6 : 0.2; break; case 'dawnless': v += G.dice.D.filter(function (f, i) { return f === 'W' && !G.used.D[i]; }).length * 1.1 - 0.3; break; case 'crow': v += 0.8; break;
-      case 'glass': v += 0.7; break; case 'spyhand': v += G.hand.D.length ? 0.6 : -1; break; case 'anydraw': if (!G.pp) v += 0.42; break;
+      case 'glass': v += 0.7; break; case 'sgarm': v += 0.8; break; case 'mask': v += 0.42 + Math.max.apply(null, [0].concat(riderKeys(G).map(function (k) { return riderBest(G, k); }))); break; case 'spyhand': v += G.hand.D.length ? 0.6 : -1; break; case 'anydraw': if (!G.pp) v += 0.42; break;
       default: if (G.gv) v += gvWorth(G, s, o); if (G.sp) v += kpWorth(G, s, o); if (G.pp) v += ppWorth(G, s, o);
     }
   }); return v - 0.22;
@@ -647,7 +647,7 @@ function cardAnswer(G, s, ms) {   // the computer player's answer to a question 
       case 'sep': return m.cs.length > 1 ? -3 : WAR.post(G, m.cs[0], m.to) - (m.cs[0] === guideOf(G) ? 0.4 : 0); case 'cm': return WAR.post(G, m.c, m.to) - (isOnMap(G, m.c) ? WAR.post(G, m.c, G.C[m.c]) : 0) - ((m.cs || []).length > 1 ? 0.1 : 0);
       case 'mv': return WAR.march(G, s, m.from, m.to, m.u); case 'eatk': return WAR.attack(G, s, m.from, m.to) - (X_may(op, d) ? 0.1 : 0); case 'erec': return (m.k === 'r' ? 0 : 0.3) + WAR.raise1(G, s, m.rid, m.k, m.nat); case 'epol': return 1 + (natSide(m.n) === s ? WAR.call(G, m.n) : G.pol[m.n].s === 1 ? 1 : 0.5);
       case 'ehit': return (VP[REG[keyRid(m.r)].set] || 0) * 0.5 - units(keyArmy(G, m.r)) * 0.03 + (o === 'eagles' ? G.A[m.r].pt[2] : 0); case 'eplay': return cardWorth(G, s, m.c); case 'discard': return -cardWorth(G, s, m.c);
-      case 'eopt': if (o === 'eyes') return F.road < 0 && F.hid && G.dice.G.length > 3 && d.got.length < 2 ? 0.2 : F.road >= 0 ? 0.5 : -0.5; if (o === 'frost') return gateDist(m.rid); if (o === 'strike') return m.v === 'hunt' ? G.hb.g * 0.5 : 0.6; if (o === 'lured') return m.v === 'taint' ? -CHARS[op.c].lv * (F.taint >= 7 ? 2 : 0.8) : -val(op.c) * 0.7; if (o === 'leave') return -val(m.v); if (o === 'loseone') return m.v === 0 ? 1 : m.v === 2 ? 0.6 : 0; if (o === 'wretchgo') return m.v === 'hide' ? 1 : WAR.walk(G, 1); if (o === 'command') return m.v === 'raise' ? 0.5 : WAR.wraith(G); if (o === 'follow') return m.v === 'e' ? 0.3 : 0.1; if (o === 'flee') return armyAt(G, m.rid, 'G') ? 1 : 0.5; if (o === 'roost') return -(DIST[m.rid][F.loc] || 0); return m.v === 'GS' ? 0.1 : 0;
+      case 'eopt': if (o === 'mask') return riderBest(G, m.v) + WAR.raise1(G, s, m.rid, 'l', 'va'); if (o === 'sgarm') return sgWorth(G, m.rid, m.v.split(':')[1]); if (o === 'eyes') return F.road < 0 && F.hid && G.dice.G.length > 3 && d.got.length < 2 ? 0.2 : F.road >= 0 ? 0.5 : -0.5; if (o === 'frost') return gateDist(m.rid); if (o === 'strike') return m.v === 'hunt' ? G.hb.g * 0.5 : 0.6; if (o === 'lured') return m.v === 'taint' ? -CHARS[op.c].lv * (F.taint >= 7 ? 2 : 0.8) : -val(op.c) * 0.7; if (o === 'leave') return -val(m.v); if (o === 'loseone') return m.v === 0 ? 1 : m.v === 2 ? 0.6 : 0; if (o === 'wretchgo') return m.v === 'hide' ? 1 : WAR.walk(G, 1); if (o === 'command') return m.v === 'raise' ? 0.5 : WAR.wraith(G); if (o === 'follow') return m.v === 'e' ? 0.3 : 0.1; if (o === 'flee') return armyAt(G, m.rid, 'G') ? 1 : 0.5; if (o === 'roost') return -(DIST[m.rid][F.loc] || 0); return m.v === 'GS' ? 0.1 : 0;
     } return 0;
   });
 }

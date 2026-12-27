@@ -43,3 +43,5 @@ Built 27 Dec (three small adventure books read as text): the 6 extra adventures 
 - From the rule book's answers, fixed as well: in adventures 2 and 4 of box B the encounter of every turn comes in addition to the usual one (we turned over one), and the chapel holds one monster more than there are heroes (we placed as many as heroes).
 
 Checked, as printed: box A adventure 12's unknown lord is drawn from all seven villain tokens, the dragon among them, and the book's victory is destroying the dragon; `c-bless` and `c-shield` take who is within 1 (self too) when played; `w-cloud` hurts monsters only.
+
+Round 9 (27 Dec): monster, treasure and encounter cards, tiles and power cards were compared by photo earlier (notes in a.json, b.json). Conditions (poisoned, dazed, immobilized, slowed; effect and when they end) match our rule notes; the two mods read hold the tokens but no rule book, so this is not a check against print. Boxes C to G are not built: content/todo.md.

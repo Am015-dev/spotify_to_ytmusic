@@ -29,6 +29,7 @@ const BXP = (() => {
     gov: () => [G1('up', 'Governors, awake', Object.keys(GOV).map(n => 'g:' + n)), G1('bad', 'Governors, lost to the Court', Object.keys(GOV).map(n => 'b:' + n)),
       G1('war', 'Dark warlords', H(CAPT)), G1('tile', 'Watch tiles with a crown', ['w:1', 'w:2'])].concat(two('ev', 'Event cards', xc('gov'))),
     glass: () => two('ev', 'Card', xc('glass')),
+    rider: () => [G1('ev', 'Card', xc('rider')), G1('hero', 'Hero card', H(['rider']))],
     siege: () => []
   };
   const DECK = { DC: 'Empire hero deck', DS: 'Empire war deck', GC: 'Court hero deck', GS: 'Court war deck', DP: 'Empire deck of the peoples', GP: 'Court deck of the peoples', GX: 'comes to the table by itself', DZ: 'Empire call card', GZ: 'Court call card' };
@@ -66,7 +67,8 @@ const BXP = (() => {
     box('smithy', XBOX.smithy.n, XBOX.smithy.line.replace(/\.?$/, '.'), ['smithy', 'towns'], 12),
     box('gov', XBOX.gov.n, XBOX.gov.line + '.', ['gov'], 34, { off: ['contest'], p: 'All 19 event cards are in. Also in the box: 13 figures, 5 governor tokens, 2 dice, the board of corruption and a stronghold tile.' }),
     box('glass', XBOX.glass.n, XBOX.glass.line + '.', ['glass'], 2),
-    box('siege', XBOX.siege.n, 'Not in the game yet.', [], 7, { say: 'Not in the game yet: 2 event cards, the small set of 2 cards, 2 friendship tokens and 3 die faces', inT: 'not in the game yet', p: 'The words of its event cards, what the friendship tokens give and the faces of the dice of the brave deed are not known. Nothing is made up in their place, so the box waits.' })];
+    box('rider', XBOX.rider.n, XBOX.rider.line + '.', ['rider'], 2),
+    box('siege', XBOX.siege.n, 'Not in the game yet.', [], 5, { say: 'Not in the game yet: four signs of the deed die and the Empire side of 2 tokens', inT: 'not in the game yet', p: 'Its cards are read: 2 event cards and the card of the brave deed. Not known yet: what the sword, the horn, the broken helm and the shield on the deed die do, and what the 2 tokens give the Empire. Nothing is made up in their place, so the box waits.' })];
   const total = b => sum(GR[b]().map(g => g.ids.length));
   // the switches: the same choice as "Players and boxes"; an option brings its box with it
   const parent = k => Object.keys(XBOX).find(b => (XBOX[b].opts || []).some(q => q.k === k));

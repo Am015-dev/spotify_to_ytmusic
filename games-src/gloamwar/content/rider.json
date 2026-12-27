@@ -1,0 +1,21 @@
+{
+ "offered": true,
+ "source": "photo of the printed cards (workshop, 27 Dec)",
+ "event": {
+  "key": "xrider-dc30",
+  "copies": 1,
+  "deck": "Empire hero deck",
+  "kind": "character",
+  "initiative": 6,
+  "effect": "Choose an Empire army with a unit of the horse nation. Recruit one leader of that nation in it. Then that army may move or attack. If it attacks, the leader of that nation in it is the hero.",
+  "battle": "Needs a leader or companion in the battle. One hit of the leaders' re-roll also removes a rider of the Court from the battle; with two or more hits a minion in the battle may go instead."
+ },
+ "hero": {
+  "key": "rider",
+  "level": 2,
+  "leadership": 1,
+  "nation": "va",
+  "enters": "When the event was played and the chosen army attacks.",
+  "effect": "One leader of that nation in that army is the hero until the battle ends; then the card is discarded. Battle cards count the hero as a companion of level 2."
+ }
+}

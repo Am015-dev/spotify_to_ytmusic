@@ -18,12 +18,12 @@
 - Maps base, a to f (every space); goals and prizes of all maps and of the goals box.
 
 ## No picture or no second source (left as they are)
-- x1: e64 to e73, eo10, eo11 (newest cards, in no mod; public card list only).
-- eo07: the card says "pay and perform 2 standard projects"; our "lose 10 if you cannot pay the second" is not on the card face.
+- x1: e64 to e73, eo10, eo11 (newest cards, in no mod). 27 Dec: a second source (an open card database, card by card: price, marks, need, effect, points) agrees with all 12; no picture yet.
+- eo07: "lose 10 if you cannot pay the second" is not on the card face, but the second source has the same 10. Kept.
 - x11 company l38: ours one extra project a generation, two from the 9th; a fan summary (not the printed card) says three from the 9th.
 - x11 company l06: the fan summary describes 10 credits laid on the card at set-up; its wording is too short to decide against the list.
 - x11 bonus cards the fan summary does not have: list only.
-- Wide plain: its own standard project tile is in the box (rule sheet) but no source shows its face. We use the ordinary six.
+- Wide plain (27 Dec: six mods and the second source searched, none has it): its own standard project tile is in the box (rule sheet) but no source shows its face. We use the ordinary six.
 
 ## Ours, not printed (a player can start these)
 - Journey / campaign stops with our story, cast and goals (journey*.js), "First game" staged in 4 stages.

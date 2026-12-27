@@ -1,9 +1,62 @@
 {
  "offered": false,
- "missing": {
-  "eventCards": 2,
-  "smallSetCards": 2,
-  "friendshipTokens": 2,
-  "braveDeedDieFaces": 3
- }
+ "source": "photo of the printed cards, die and tokens (workshop, 27 Dec); the die is redrawn from the printed signs",
+ "eventCards": [
+  {
+   "key": "xsiege-gs02",
+   "replaces": "gs02",
+   "copies": 1,
+   "kind": "army",
+   "initiative": 7,
+   "needs": "The minion of the cult in play and an army with a unit of the cult besieging an Empire stronghold.",
+   "effect": "Place up to 2 engines of any kind with that army, then storm with it. In the first round the Empire plays no battle card unless a companion is in the battle, and may not use the card of the brave deed.",
+   "battle": "As on the replaced card."
+  },
+  {
+   "key": "xsiege-gc20",
+   "replaces": "gc20",
+   "copies": 1,
+   "kind": "character",
+   "initiative": 3,
+   "needs": "The first of the riders in play with a Court army besieging an Empire stronghold.",
+   "effect": "The same as the other card, with that army.",
+   "battle": "As on the replaced card."
+  }
+ ],
+ "deedCard": {
+  "copies": 1,
+  "initiative": "3-X",
+  "needs": "One leader or companion in the Empire's army.",
+  "effect": "Put one or more leaders or companions of the army on the card. With every combat roll also roll as many deed dice as their leadership, 3 at most. The card stays until the end of the battle.",
+  "engine": "as printed"
+ },
+ "deedDie": {
+  "copies": 3,
+  "faces": [
+   "hit",
+   "hit",
+   "hit with a sword (a workshop script calls it hit / miss)",
+   "horn (morale)",
+   "broken helm (sacrifice)",
+   "shield"
+  ],
+  "meaning": {
+   "hit": "1 hit",
+   "sword": "?",
+   "horn": "?",
+   "helm": "? (one of those on the card falls; what for is not printed on the die)",
+   "shield": "? (1 hit less, as far as known)"
+  }
+ },
+ "tokens": {
+  "copies": 2,
+  "use": "Only in the base war or with the hidden peoples, no other box",
+  "empireSide": "? (sign: the ring of the company, two arrows leaving it)",
+  "courtSide": "Draw an event card (the same sign as on a known token of that action)"
+ },
+ "missing": [
+  "meaning of the sword, horn, helm and shield of the deed die",
+  "the Empire's side of the tokens",
+  "what a catapult needs to hit when it throws alone"
+ ]
 }

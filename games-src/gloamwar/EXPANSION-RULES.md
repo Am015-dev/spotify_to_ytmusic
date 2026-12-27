@@ -33,7 +33,7 @@ of the corruption board and of the two dice, and a shop picture with two event c
 | Contest rules | Open tiles; stop drawing early and keep the last; no tokens. A switch of its own (`contest`), off at first. | BOOK |
 
 ## x8 Towers and catapults (`siege`)
-**Not offered (26 Dec):** the die faces, the event cards, the small set and the tokens are not known. The code below stays only so that old saves open.
+**Not offered (27 Dec):** all cards are read now, also the signs of the die and both sides of the tokens (content/siege.json). Still missing: what four signs of the die do, the Empire side of the tokens, what a lone catapult needs to hit. The code below stays so that old saves open; the two event cards are built.
 | Base rule | What the box makes of it | Source |
 |---|---|---|
 | Raising troops | A Levy die of the Court raises an engine in a region where it besieges a stronghold: as the whole action, or as one half beside a skutatos or a Wraith. 6 towers, 6 catapults. | GUIDE |
@@ -44,5 +44,9 @@ of the corruption board and of the two dice, and a shop picture with two event c
 | A 1 always misses | In a later storm or a sortie the Court may spend a marker: a 1 becomes a 6. | GUIDE |
 | Attack | A die that attacks may launch a catapult instead: it leaves, one battle die for each marker there, no cards, no answer. Its dice hit on 6 like every throw at walls, and the markers stay (both ours). | GUIDE |
 | A battle card each round | The besieged Empire may start a brave deed instead: strategoi and heroes leave the army, one deed die for each leadership, 3 at most. Not rolled again, not counted for the limit of 5. It lasts to the end of this storm; from the next round on battle cards are played beside it. | GUIDE |
-| Deed dice | Known: they hit, they save or they ask for a sacrifice. The six faces are ours: 2 hit, 2 save, 1 sacrifice (one of them falls, 2 hits less), 1 nothing. | ours |
-| Friendship tokens, 2 event cards, the small set | Not public. Not in the game. | |
+| Deed dice | Signs: hit, hit, hit with a sword, horn, broken helm, shield (PHOTO). The six faces in the code are ours and older: 2 hit, 2 save, 1 sacrifice, 1 nothing. Replace them when the meanings are known. | ours |
+| Friendship tokens | Only in the base war or with the hidden peoples. Court side: draw an event card. Empire side: the ring of the company with two arrows, not confirmed. Not in the game. | PHOTO |
+| Event cards | Two cards of the Court are replaced: up to 2 engines join the siege, then a storm. In its first round the Empire plays no battle card without a companion there and starts no brave deed. | PHOTO |
+
+## x9 The masked rider (`rider`), a small set of 2 cards
+Offered. In small.js. The event card brings a strategos of the Thrakans into an army with one of their units (also besieged); then this army may march or attack. If it attacks, one of these strategoi is the hero (level 2, leadership 1) until the battle ends: G.C.rider is a region only then. Facts: content/rider.json.

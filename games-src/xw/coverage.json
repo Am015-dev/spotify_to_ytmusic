@@ -117,6 +117,14 @@
           "state": "in",
           "source": "BOOK",
           "note": "missions-test.js"
+        },
+        {
+          "what": "Three missions of the core rulebook",
+          "published": 3,
+          "ours": 3,
+          "state": "in",
+          "source": "BOOK",
+          "note": "set-up, special rules, reinforcements and win conditions compared with the 28-page rulebook (27 Dec): same"
         }
       ],
       "rules": [
@@ -500,7 +508,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -648,7 +656,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -842,7 +850,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -928,7 +936,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -1048,7 +1056,15 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Campaign missions of the large ship (H1 to H3)",
+          "published": 3,
+          "ours": 0,
+          "state": "missing",
+          "source": "MOD",
+          "note": "read the object list only; not built (content/todo.md)"
         }
       ],
       "rules": [
@@ -1269,7 +1285,15 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Campaign missions of the large ship (T1 to T4)",
+          "published": 6,
+          "ours": 0,
+          "state": "missing",
+          "source": "MOD",
+          "note": "read the object list only; not built (content/todo.md)"
         }
       ],
       "rules": [
@@ -1413,7 +1437,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -1520,7 +1544,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -1633,7 +1657,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -1816,7 +1840,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -1945,7 +1969,15 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Campaign missions of the large ship (R1 to R4)",
+          "published": 5,
+          "ours": 0,
+          "state": "missing",
+          "source": "MOD",
+          "note": "read the object list only; not built (content/todo.md)"
         }
       ],
       "rules": [
@@ -2099,7 +2131,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -2232,7 +2264,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -2463,7 +2495,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -2609,7 +2641,15 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Campaign missions of the large ship (G1 to G3)",
+          "published": 4,
+          "ours": 0,
+          "state": "missing",
+          "source": "MOD",
+          "note": "read the object list only; not built (content/todo.md)"
         }
       ],
       "rules": [
@@ -2686,7 +2726,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -2842,7 +2882,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -2955,7 +2995,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -3112,7 +3152,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -3272,7 +3312,15 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
+        },
+        {
+          "what": "Campaign missions of the large ship (C1 to C3)",
+          "published": 4,
+          "ours": 0,
+          "state": "missing",
+          "source": "MOD",
+          "note": "read the object list only; not built (content/todo.md)"
         }
       ],
       "rules": [
@@ -3417,7 +3465,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -3517,7 +3565,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -3658,7 +3706,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -3802,7 +3850,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [
@@ -3937,7 +3985,7 @@
           "ours": 0,
           "state": "not public",
           "source": "FORUM",
-          "note": "searched web and card list"
+          "note": "tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md"
         }
       ],
       "rules": [

@@ -1,5 +1,7 @@
 # Thornbound: ours against the printed pieces (mod photos)
-Checked: 12 solo wish cards, 12 solo plan cards, 15 strange Kingdom Cards, 4 crew cards. Regions: 0 north (book suit), 1 middle (sword), 2 south (coin); r = order.
+Checked 27 Dec also: 30 difficulty cards (both sides), 24 threat cards, 20 opponent faction cards, the 6 night Location faces (rewards), the 4 crew cards again and one faction (19 cards of the blue one, 14 basic and 5 advanced). One difference: threat card 9 (our "Torn Coats") shows 1 mist mark, we had 2; fixed.
+
+Checked earlier: 12 solo wish cards, 12 solo plan cards, 15 strange Kingdom Cards, 4 crew cards. Regions: 0 north (book suit), 1 middle (sword), 2 south (coin); r = order.
 
 ## Differences
 Wish cards (WILL): all 12 identical (order, arrow, steal). Strange cards and crew: all identical.

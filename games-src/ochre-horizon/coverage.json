@@ -454,7 +454,7 @@
      "ours": 74,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-more-test.js x1: 74 projects, 11 head starts, 10 companies; kind, price, tags, points and need as in the public list; and one check for each kind of effect",
+     "test": "boxes-more-test.js x1: 74 projects, 11 head starts, 10 companies; kind, price, tags, points and need as in the public list (the 12 newest, in no mod, also agree with a second open card database); and one check for each kind of effect",
      "pic": {
       "kind": "card",
       "count": 74
@@ -1254,7 +1254,7 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "searched the public rule text and card lists: nothing says what is printed on it. The always-for-sale list shows every project with its price",
+     "note": "searched the public rule text, card lists, six workshop mods and an open card database: nothing says what is printed on it. The always-for-sale list shows every project with its price",
      "pic": {
       "kind": "none"
      }

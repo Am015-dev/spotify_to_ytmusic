@@ -140,7 +140,7 @@ titleSlot('anvil');
   u_brake:{n:'Dead Stop Drive',slot:'Il',pts:1,t:'When you reveal your maneuver, you may discard this card to stand still instead (white, speed 0). Then take 1 stress token.'},
   u_cover:{n:'Covering Call',slot:'T',pts:2,uniq:1,fac:2,t:'At the start of combat, you may spend a focus token: a friendly ship at range 1 with higher pilot skill has +1 agility this round.'},
   u_loose:{n:'Salvaged Mech "Loose Wire"',slot:'SM',pts:1,t:'All your speed 3 maneuvers count as green.'},
-  u_tumble:{n:'Salvaged Mech "Tumbler"',slot:'SM',pts:0,uniq:1,t:'You may drop a bomb after your maneuver instead of when you reveal it, unless you overlapped a ship.'},
+  u_tumble:{n:'Salvaged Mech "Tumbler"',slot:'SM',pts:0,uniq:1,t:'You may drop a bomb after your maneuver instead of when you reveal it.'},
   u_load:{n:'Bomb Rack',slot:'Tp',pts:0,ship:'anvil',addSlot:'Bo',lim:1,t:'Your upgrade bar gains a bomb slot.'},
   u_buffer:{n:'Salvaged Mech "Buffer"',slot:'SM',pts:2,t:'When you are dealt a faceup Ship damage card, you may discard it before it takes effect. Then discard this card.'},
   u_deadman:{n:'Last Word Charge',slot:'Il',pts:2,t:'When you are destroyed, each ship at range 1 suffers 1 damage.'},

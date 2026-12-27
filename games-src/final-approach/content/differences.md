@@ -15,7 +15,7 @@
 - Two bells on one space: printed on Cape Fennel black (space 2), Sandhaven Cove red (space 1), Goldendome black (space 1).
 
 ## Open
-- The rules booklet words the alarm rule for "a bell on your space"; it does not say what two bells do. We open one token per bell.
-- Stuck gear: the text puts the blue marker "at 5"; the panel's start mark is between 4 and 5, which is what we use.
-- Turbulence: the printed rule rerolls after a die is placed on an action; we also reroll after a die with no legal space is put aside (no source covers that case).
+- Two bells on one space (decided 27 Dec): the booklet says "an alarm symbol" at the start of a round, the strips print two on three spaces; we open one token per printed bell.
+- Turbulence (27 Dec): the booklet says the reroll comes after a die is placed on an action. We also rerolled after a die put aside; fixed.
+- Stuck gear (27 Dec): the English booklet says the blue marker stays "at 5", the French one says it stays at its starting position; we keep the start mark, between 4 and 5.
 - Flight r2: the first printing of the flight log shows the trainee only; the later card adds fuel. We follow the later card.

@@ -2,7 +2,7 @@
   // ---------- battle flow
   // id, id@version, or id+ = the next card of that name in the Summons deck (null when none is left)
   function mkEnemy(id, row) {
-    var v = null, m, S = G.sup = G.sup || {}; if (id === 'imps') { S.imps = S.imps || shuffle(D.IMPS.slice()); id = S.imps.pop(); if (!id) return null; }
+    var v = null, m, S = G.sup = G.sup || {}; if (id === 'imps') { S.imps = S.imps || shuffle(D.IMPS.slice()); id = S.imps.pop(); if (!id) return null; if (id === 'mad-imp') v = 's'; }   // the summon card holds 5 HP, the encounter card 4
     m = id.split('@'); if (m[1]) { id = m[0]; v = m[1]; } else if (/\+$/.test(id)) { id = id.slice(0, -1); S[id] = S[id] || shuffle(D.ENEMIES[id].sup.slice()); v = S[id].pop(); if (!v) return null; }
     var d = D.ENEMIES[id], A = ascv(d) || {}, hp = v ? d.vr[v].hp || d.hp : A.hp || d.hp, k = G.hs.length; hp = typeof hp === 'number' ? hp * (d.pp ? k : 1) : hp[k - 1]; if (G.ehp !== 100) hp = Math.max(1, Math.round(hp * G.ehp / 100));
     var e = { id: id, hp: hp, mhp: hp, blk: d.b0 || 0, st: {}, i: -1, intent: null, dead: 0, spk: 0, row: row || 0, mode: 0 }; if (v) e.v = v; if (d.beat) e.beat = d.beat; return e;

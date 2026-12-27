@@ -71,8 +71,8 @@ var MPSIGN = {};
 (function () { var add = function (k, l) { l.split(' ').forEach(function (i) { MPSIGN[i] = k; }); };
   add('au', 'ds02 ds06 ds13 ds14 ds15 ds18 ds21 ds24 xgov-dc23 xgov-ds24 xkeepers-dc28 xkeepers-ds25');
   add('va', 'ds03 ds04 ds07 ds09 ds16 ds17 ds19 ds20 ds22 ds23 xgov-ds19 xgov-ds22 xgov-ds16 xkeepers-ds26 xsmithy-ds04 xsmithy-ds19 xsmithy-ds22');
-  add('pt', 'gc20 gc24 gs12 gs14 gs15 gs18 gs19 gs20 gs22 gs24 xgov-gs18 xgov-gs25 xkeepers-gc28 xkeepers-gc17 xkeepers-gs25 xkeepers-gs26 xsmithy-gs20 xsmithy-gs22');
-  add('cv', 'gc21 gc22 gs02 gs10 gs11 gs13 gs16 gs17 gs21'); })();
+  add('pt', 'gc20 gc24 gs12 gs14 gs15 gs18 gs19 gs20 gs22 gs24 xgov-gs18 xgov-gs25 xkeepers-gc28 xkeepers-gc17 xkeepers-gs25 xkeepers-gs26 xsmithy-gs20 xsmithy-gs22 xsiege-gc20');
+  add('cv', 'gc21 gc22 gs02 xsiege-gs02 gs10 gs11 gs13 gs16 gs17 gs21'); })();
 function mpCard(G, id) {
   if (!/^(p-|call)/.test(id)) return MPSIGN[id] ? mpSeatOf(G, MPSIGN[id]) : null;
   var c = CARD[id], t = {}, add = function (k) { var x = k && mpSeatOf(G, k); if (x) t[x] = 1; };

@@ -84,12 +84,12 @@
       var add = function (x) { out.push(Object.assign({}, o, { b: i }, x || {})); };
       if (o.others) G.hs.forEach(function (x, j) { if (x !== h && !x.dead) add({ t: o.t + ' ' + D.H[x.k].name.split(' ')[0], to: j, 'do': o.need ? {} : { swapc: j }, ask: o.need ? 'relic' : 0 }); });
       else if (o.oc) Object.keys(D.H).forEach(function (k) { if (k !== h.k && !D.H[k].box) add({ t: o.t + ' ' + D.H[k].role.split(' ')[1], 'do': { ocard: k } }); });
-      else if (o.rr) { if (e.rr) add({ t: o.t + ' ' + D.RELICS[e.rr].name + ': another relic', 'do': { lose: e.rr, relic: 1 } }); } else add();
+      else if (o.rr) { if (e.rr) add({ t: o.t + ' ' + D.RELICS[e.rr].name + ': another relic', 'do': { lose: e.rr, relic: 1 } }); } else if (o.need !== 'stuck' || evOk(o)) add();
     }); return out;
   }
   function evOk(o) {
     var e = G.evn, h = G.hs[e.who], c = o.need; if (!e.start && !e.sub && D.EVENTS[e.id].uniq && e.ch && e.ch.indexOf(o.b) >= 0) return false; if (o.to != null && o.ask && !myRel(G.hs[o.to]).length) return false;
-    return !c || (c === 'gold' ? G.gold >= o.cost : c === 'relic' ? myRel(h).length > 0 : c === 'pot' ? G.pots.length > 0 : c === 'ur' ? h.deck.some(function (x) { return tdOk({ k: 'rem', ur: 1 }, x); }) : c === 'mask' ? has('red-scarf') : true);
+    return !c || (c === 'gold' ? G.gold >= o.cost : c === 'relic' ? myRel(h).length > 0 : c === 'pot' ? G.pots.length > 0 : c === 'ur' ? h.deck.some(function (x) { return tdOk({ k: 'rem', ur: 1 }, x); }) : c === 'mask' ? has('red-scarf') : c === 'stuck' ? !D.EVENTS[e.id].o.some(function (x) { return x.need !== 'stuck' && evOk(x); }) : true);
   }
   // o.ask / o.after: one button per thing that can be given; with one thing only it is given at once
   function gives(what, h, f) { var a = what === 'pot' ? G.pots.filter(function (x, i, b) { return b.indexOf(x) === i; }) : myRel(h); return a.map(function (id) { return Object.assign({ t: 'Give ' + (what === 'pot' ? D.POTIONS : D.RELICS)[id].name }, f(id)); }); }
