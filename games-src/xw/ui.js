@@ -43,7 +43,7 @@ function dialGrid(s,sug){const d=dialOf(s);const pick=UI.draft[s.id];const CL=di
   return h+'</tbody></table>'}
 // the result line for the player reading it: "You win/lose: …" in a solo or online game, the neutral line in hot-seat or watch
 function winLine(){const me=soloSide();if(!G||!G.winner||me<0||G.winner==='draw')return G?G.winText:'';const won=G.winner==='P'+(me+1);
-  const why=G.ms&&!/^Time/.test(G.winText)?G.winText.replace(/^.*? wins: /,'').replace(/\.$/,''):/^Draw: both squadrons/.test(G.winText)?'both squadrons fell together':/^Time/.test(G.winText)?'on points destroyed when time ran out':won?'every enemy ship is destroyed':'all your ships are destroyed';
+  const why=G.ms&&!/^Time/.test(G.winText)?G.winText.replace(/^.*? wins: /,'').replace(/\.$/,''):/^Draw: both squadrons/.test(G.winText)?'both squadrons fell together':/^Time/.test(G.winText)?'on points destroyed when time ran out':won?'every enemy ship is destroyed':G.ships.filter(s=>s.side===me&&!s.token).length===1?'your ship is destroyed':'all your ships are destroyed';
   return `${won?'You win':'You lose'}: ${why}.`}
 var SUGFIGHT=1,SUGSTR=.2;
 function suggestDial(s){if(s.huge)return hugePlan(s,true);const dk=alive().filter(x=>x.side===s.side&&x!==s&&UI.draft[x.id]!=null).map(x=>x.id+':'+UI.draft[x.id]).join(',');
@@ -199,7 +199,7 @@ function debriefHTML(){finishAtk();const me=soloSide();const so=G.sortie!=null?S
     const by=UI.kills.find(x=>x.v===s.id);lines.push(`<b>${esc(s.name)}</b> took ${t} hit${t===1?'':'s'}${ks.length?' and '+ks.join(' and '):''}${s.alive?`, and came home with ${s.hull-hullDmg(s)}/${s.hull} hull.`:by?`, then was shot down by ${esc(ship(by.by).name)} in round ${by.r}.`:lostHow(s)}`)}
   const foeLost=G.ships.filter(s=>me>=0&&s.side!==me&&!s.alive&&!UI.kills.some(x=>x.v===s.id));foeLost.forEach(s=>lines.push(`${esc(s.name)}${lostHow(s).replace(/^, (then )?/,' ')}`));
   const hook=so?(won?so.hook:'Regroup and fly this sortie again.'):G.ms&&G.ms.cp?'The campaign goes on: see what this battle changed.':G.ms?'Fly this mission again from the other side, or pick the next one.':'Next sortie: pick a bigger battle size, or switch sides.';
-  return `<div class="dlg debrief"><h2>${head}</h2><p class="muted">${esc(G.winText)} ${G.round} round${G.round===1?'':'s'}.</p><ul>${lines.map(l=>`<li>${l}</li>`).join('')}</ul>
+  return `<div class="dlg debrief"><h2>${head}</h2><p class="muted">${esc(winLine())} ${G.round} round${G.round===1?'':'s'}.</p><ul>${lines.map(l=>`<li>${l}</li>`).join('')}</ul>
     <p class="hook">📡 ${esc(hook)}</p><details><summary>Full battle report</summary>${statsTable()}</details>
     <div class="acts">${nextSortieBtn().replace('class="btn"','class="btn primary"')}<button class="btn ${nextSortieBtn()?'':'primary'}" data-a="new">New battle</button><button class="btn" data-a="close">Look at the field</button></div></div>`}
 function lostHow(s){const all=[].concat(...Object.values(UI.ev||{}));if(all.some(e=>e.t.startsWith(s.name+' flies off')))return ', then flew off the battlefield and was lost. Watch the edges: a move that ends off the mat destroys you.';return ', and was lost to asteroid or crit damage.'}
@@ -295,7 +295,7 @@ function startGame(mode,sortie,first){sidesOn();try{boot3D()}catch(e){}if(typeof
   const squads=customSquads(),team=mode==='team'||mode==='teams';
   if(sortie!=null&&SORTIES[sortie]){const so=SORTIES[sortie];UI.mode='solo';
     newGame({fac:[0,1],players:[{human:true},{human:false,lvl:UI.lvl}],sizeK:so.size||'core',squads:so.sq?so.sq.map(sq=>sq.map(e=>({p:e.p,u:e.u.slice()}))):null,ex:Object.assign({w1:true,w2:true,w3:true},UI.ex.clockMin?{clockMin:UI.ex.clockMin}:{},so.ex||{}),seed:freshSeed()});G.sortie=sortie}
-  else if(first){UI.mode='solo';newGame({fac:[0,1],players:[{human:true},{human:false,lvl:'easy'}],sizeK:'core',squads:FIRST_GAME.sq.map(q=>q.map(e=>({p:e.p,u:e.u.slice()}))),ex:Object.assign({},FIRST_GAME.ex),seed:freshSeed()});G.sortie=0}
+  else if(first){UI.mode='solo';newGame({fac:[0,1],players:[{human:true},{human:false,lvl:'easy'}],sizeK:'core',squads:FIRST_GAME.sq.map(q=>q.map(e=>({p:e.p,u:e.u.slice()}))),ex:Object.assign({},FIRST_GAME.ex),seed:freshSeed()});G.sortie=0;G.first=1}
   else{newGame({fac:UI.fac.slice(),players,sizeK:team&&UI.size==='core'?'std':UI.size==='epic'&&!epicOn()?'ready':UI.size,seats:team?[2,mode==='teams'?2:1]:null,squads,ex:Object.assign({},UI.ex),seed:freshSeed(),choose:true});if(G.ex.clockMin){G.t0=Date.now();lg(-1,`Timed game (tournament style): when ${G.ex.clockMin} minutes are up, the round is finished, then more points destroyed wins; equal points is a draw.`)}}
   resetGuide();UI.pl=null;if(sharedScreen())UI.pass='-';camView('tilt');render()}
 // the squads built in the squad builder (battle size "custom"), checked; null = use the battle size's squads

@@ -70,10 +70,10 @@ for f, p in SRC.items():
     body = body.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
 for _f in (os.path.join(S, 'dev.js'), os.path.join(SP, 'shell', 'gx-devreport.js')):   # dev bug notes: inert unless ?dev=1
     body = body.replace('</body>', '<script>\n' + rd(_f).replace('</script', '<\\/script') + '\n</script>\n</body>', 1)
-# ?look=3d: three + the 3D files + the cut lines of the figures go into games/wickdeep/models/dungeon3d.js, fetched only on demand (src/stage3d.js)
+# 3D is the normal look: three + the 3D files + the cut lines of the figures go into games/wickdeep/models/dungeon3d.js, fetched through GXL3 (shell/gx-look3d.js, inlined right before src/stage3d.js)
 look = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + "\n;\nwindow.WD3_CUT='data:image/png;base64," + b64(os.path.join(D, 'art', 'cuts3d.png')) + "';\n" + '\n;\n'.join(rd(os.path.join(S, f)) for f in ('props3d.js', 'crew3d.js', 'crypt3d.js'))
 M3 = os.path.join(D, '..', '..', 'games', 'wickdeep', 'models'); os.makedirs(M3, exist_ok=True); open(os.path.join(M3, 'dungeon3d.js'), 'w', encoding='utf-8').write(look)
-body = body.replace('</body>', '<script>\n' + rd(os.path.join(S, 'stage3d.js')).replace('@V@', hashlib.md5(look.encode()).hexdigest()[:8]) + '\n</script>\n</body>', 1)
+body = body.replace('</body>', '<script>\n' + rd(SH('gx-look3d.js')) + '\n' + rd(os.path.join(S, 'stage3d.js')).replace('@V@', hashlib.md5(look.encode()).hexdigest()[:8]) + '\n</script>\n</body>', 1)
 out = h + body
 open(os.path.join(D, 'wickdeep.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S)))

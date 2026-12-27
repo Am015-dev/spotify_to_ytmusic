@@ -17,7 +17,7 @@ html body .gx-app #dock{position:relative;height:auto;max-height:none!important;
 .sideon #side{display:flex;flex-direction:column;gap:10px;grid-column:2;grid-row:1;padding:6px 10px 10px 4px;min-height:0;overflow:hidden auto;box-sizing:border-box}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:130;max-width:min(92vw,460px);background:#2a2014;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;font-size:16px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s}
 #toast.on{opacity:1;visibility:visible}
-/* the first line: everything that gives points; explained later = a little quieter */.vblit{outline:3px solid #ffd54a!important;outline-offset:2px;border-radius:8px;box-shadow:0 0 14px #ffd54a}body[data-first="1"] :is(#lane,#goods,#r-workers):not(:has(.glow),.glow,.vblit,.vbpoint){opacity:.78}
+/* the first line: everything that gives points; explained later = a little quieter */.vblit{outline:3px solid #ffd54a!important;outline-offset:2px;border-radius:8px;box-shadow:0 0 14px #ffd54a}
 .vbpoint{outline:4px solid #e8a800!important;outline-offset:3px;border-radius:12px;animation:call 1.2s ease-in-out 3}
 @keyframes call{0%,100%{transform:none}50%{transform:translateY(-5px)}}
 .tip{color:#4a3a22;opacity:1}

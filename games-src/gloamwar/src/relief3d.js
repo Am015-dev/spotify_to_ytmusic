@@ -1,4 +1,4 @@
-/* The things that stand on the relief map (?look=3d; joined behind three.js into models/war3d.js by build.py): mountains, woods, cities, the Furnace, all folded
+/* The things that stand on the relief map (joined behind three.js into models/war3d.js by build.py): mountains, woods, cities, the Furnace, all folded
    from flat faces in the colours of the card they replace. RELIEF3D.heap() collects triangles, RELIEF3D.ground() makes the height of the land from the borders.
    x, z = the map units of map.js, y = up. Drawing only. */
 var RELIEF3D = (function () { 'use strict';

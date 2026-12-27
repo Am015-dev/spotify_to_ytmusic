@@ -40,11 +40,11 @@
     render(); L.base = sp.base ? sp.base() : 0;
   }
   var lessons = [
-    { id: 'walk', title: 'Carry the relic', rule: 'An Envoy die walks the relic one step. Dice in the hunt box may find it: then it takes corruption, or he sees where it is.', par: 5,
+    { id: 'walk', title: 'Carry the relic', rule: 'An Envoy die walks the relic one step. Dice in the Watch box may find it: then it takes corruption, or he sees where it is.', par: 5,
       goal: 'Walk the relic 4 steps. You have 6 Envoy dice.',
       setup: function () { stage({ dice: ['C', 'C', 'C', 'C', 'C', 'C'], hunt: 1, focus: 'lanternvale', base: steps }); },
       success: function () { return !G.pend && !SIMPLE.pending && steps() >= L.base + 4; },
-      fail: function () { return usedN() === 6 && !G.pend && !SIMPLE.pending && steps() < L.base + 4 ? 'All six dice are used, and the relic is ' + (4 - steps() + L.base) + ' short. In the war you would rest and go on next round, when the hunt starts again.' : false; },
+      fail: function () { return usedN() === 6 && !G.pend && !SIMPLE.pending && steps() < L.base + 4 ? 'All six dice are used, and the relic is ' + (4 - steps() + L.base) + ' short. In the war you would rest and go on next round, when the Watch starts again.' : false; },
       hints: ['Touch the relic itself. The slip says how likely it is found.', { say: 'Touch the relic, read the slip, then press the gold button.', target: function () { return slip() || document.getElementById('company'); } }],
       debrief: 'Every step of one round makes the next one riskier. Next round the count starts again: that is why you rest.' },
     { id: 'hide', title: 'Hide the relic', rule: 'When the Watch has seen the relic, it cannot walk. Hiding it again costs an Envoy die.', par: 1,
