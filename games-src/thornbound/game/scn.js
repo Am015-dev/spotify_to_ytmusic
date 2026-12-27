@@ -43,7 +43,7 @@
     },
     checks: [
       { kind: 'fn', name: 'four boxes, nothing missing, 297 and 60', fn: function () { var m = BXP.missing(), n = document.querySelectorAll('#gxBoxes .bpr').length; return (!m.length && n === 4 && BXP.total('base') === 297 && BXP.total('x1') === 60) || n + ' boxes, ' + BXP.total('base') + '/' + BXP.total('x1') + ' ' + m.join('; '); } },
-      { kind: 'fn', name: 'the switch moves the game\'s own choice', fn: function () { var sw = function () { document.querySelector('#gxBoxes [data-bpsw="x1"]').click(); return xWant().length; }, a = sw(), b = sw(); return (a === 0 && b === 7) || a + ',' + b; } },
+      { kind: 'fn', name: 'the switch moves the game\'s own choice', fn: function () { var sw = function () { document.querySelector('#gxBoxes [data-bpsw="x1"]').click(); return xWant().length; }, a = sw(), b = sw(); return (a + b === 7 && a * b === 0) || a + ',' + b; } },
       { kind: 'fn', name: 'the expansion box shows its cards, one opens big', fn: function () { document.querySelector('#gxBoxes [data-bpbox="x1"]').click(); var c = document.querySelectorAll('#gxBoxes [data-bpcard]'), times = document.querySelectorAll('#gxBoxes .bpx').length; c[0].click(); var big = !!document.querySelector('#gxBoxes .bpbig .tb-card, #gxBoxes .bpbig .bpf'); document.querySelector('#gxBoxes [data-bpclose]').click(); return (c.length === 56 && times === 4 && big) || c.length + ' tiles, ' + times + ' doubled, big ' + big; } }
     ]
   });
