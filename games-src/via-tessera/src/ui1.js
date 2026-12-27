@@ -247,7 +247,7 @@ function renderMap() {
     else if (st.up && !st.g) { el('circle', { cx: -w / 2 + 16, r: 12.5, fill: '#fff8ec', stroke: '#2b2018', 'stroke-width': 1.5 }, g); el('text', { x: -w / 2 + 16, y: 1, 'class': 'num' }, g).textContent = '?'; }
     else goodSVG(st.up ? st.g : 'coins', -w / 2 + 16, 0, 25, g);
     if (D.M.flood && D.M.flood[G.flood] === pv.id) { el('circle', { cx: w / 2, cy: -14, r: 14, fill: '#4f9cc0', stroke: '#fff8ec', 'stroke-width': 1.5 }, g); goodSVG('food', w / 2, -14, 17, g); }
-    if (!st.up && !G.mk && VT.stage(G, pv.id) < 4) el('text', { x: -w / 2 + 16, y: 1, 'class': 'num' }, g).textContent = VT.coinsOf(G, pv.id);
+    if (!st.up && !G.mk && VT.stage(G, pv.id) < 4) el('text', { x: -w / 2 + 16, y: 1, 'class': 'num' }, g).textContent = '+' + VT.coinsOf(G, pv.id);
     stageBadge(pv.id, w, g);
     el('text', { 'class': 'pl', x: 14, y: 1 }, g).textContent = pv.n;
     if (mine) { pieceSVG('house', me, w / 2 + 2, -16, 30, g); el('text', { x: w / 2 + 2, y: -14, 'class': 'num lt' }, g).textContent = mine; }
@@ -480,16 +480,25 @@ function renderStore() {
   $('#store').innerHTML = h;
 }
 function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-// a played card leaves its place empty: the others lie still until my turn is over or cards come back (the played pile waits too)
+// equal cards lie together as one, always in the same order; a kind played out leaves its place empty until my turn is over or cards come back
+function cardKind(id) { var c = D.CARDS[id]; return [Object.keys(D.ACTS).indexOf(c.act), c.n, c.spec, c.god, c.coins, c.acts, c.gods, c.pm].join('|'); }
 function handPlaces(p, pi) {
-  var S = UI.places, k = G.turn + ':' + pi; if (!S || S.k !== k || p.hand.some(function (id) { return S.ids.indexOf(id) < 0; })) S = UI.places = { k: k, ids: p.hand.slice(), pile: p.disc.length > 0 };
+  var S = UI.places, k = G.turn + ':' + pi, now = p.hand.map(cardKind);
+  if (!S || S.k !== k || now.some(function (x) { return S.ids.indexOf(x) < 0; })) S = UI.places = { k: k, ids: now.filter(function (x, i) { return now.indexOf(x) === i; }).sort(function (a, b) { return parseInt(a, 10) - parseInt(b, 10) || (a < b ? -1 : 1); }), pile: p.disc.length > 0 };
   return S;
 }
 function renderHand() {
   var pi = UI.mode === 'hot' ? Math.max(0, VT.sideToAct(G)) : 0, p = G.pl[pi], t = targets(), h = '', hd = $('#hand'), sl = hd.scrollLeft;
-  var hintI = UI.hint && UI.learn && UI.hint.t === 'play' ? UI.hint.i : -1;
+  var hintI = UI.hint && UI.hint.t === 'play' ? UI.hint.i : -1;
   var P = handPlaces(p, pi);
-  P.ids.forEach(function (id) { var i = p.hand.indexOf(id); if (i < 0) h += '<span class="cd gap"></span>'; else h += cardHTML(id, (t.cards[i] ? 'glow ' : '') + (UI.sel === i ? 'sel ' : '') + (hintI === i ? 'hint' : ''), 'data-i="' + i + '"'); });
+  hideTip();
+  P.ids.forEach(function (kind) {
+    var all = []; p.hand.forEach(function (id, i) { if (cardKind(id) === kind) all.push(i); });
+    if (!all.length) { h += '<span class="cd gap"></span>'; return; }
+    var i = all.indexOf(UI.sel) >= 0 ? UI.sel : all.indexOf(hintI) >= 0 ? hintI : all[0];   // one copy answers for the pile: the picked or hinted one
+    var card = cardHTML(p.hand[i], (t.cards[i] ? 'glow ' : '') + (UI.sel === i ? 'sel ' : '') + (hintI === i && UI.learn ? 'hint' : ''), 'data-i="' + i + '"');
+    h += all.length > 1 ? card.replace('</button>', '<b class="xn">×' + all.length + '</b></button>').replace('aria-label="', 'aria-label="' + all.length + ' of ') : card;
+  });
   if (P.pile && p.disc.length) h += '<button type="button" class="pile" id="pileb" aria-label="Played cards"><b>' + p.disc.length + '</b>played</button>';
   hd.innerHTML = h; fanHand(); hd.scrollLeft = sl;
   var s = hd.querySelector('.cd.sel'); if (s) { var r = s.getBoundingClientRect(), q = hd.getBoundingClientRect(); if (r.right > q.right) hd.scrollLeft += r.right - q.right + 6; else if (r.left < q.left) hd.scrollLeft -= q.left - r.left + 6; }
