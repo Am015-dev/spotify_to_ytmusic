@@ -1,6 +1,18 @@
 [
  {
   "date": "2026-12-27",
+  "game": "lantern-dive",
+  "title": "Learn it in three stages",
+  "items": [
+   "With two divers you now choose the seat of the drone, as in the printed rules",
+   "All 96 job cards and 32 dives were compared: no difference",
+   "The first game now teaches tricks, jobs and signals in three visible stages.",
+   "The table is now in 3D on the laptop. The phone keeps the flat table."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "doorkick-dungeon",
   "title": "Learn it in four stages",
   "items": [
@@ -306,16 +318,6 @@
    "Card 12 was right all along, so nothing is missing any more",
    "The game now always looks like sewn cloth",
    "The choice between two looks is gone"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "lantern-dive",
-  "title": "Choose where the drone sits",
-  "items": [
-   "With two divers you now choose the seat of the drone, as in the printed rules",
-   "All 96 job cards and 32 dives were compared: no difference"
   ],
   "check": ""
  },
