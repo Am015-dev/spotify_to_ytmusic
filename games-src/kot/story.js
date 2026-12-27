@@ -67,7 +67,7 @@ function mbHold(q){if(!(UI.firstGame&&G.mode==='solo'&&!UI.hadTurn))return false
 // ---------- the opening story card ----------
 // a box that is on says what it adds, not only its name
 const extraLi=()=>{const L=EXPS.filter(e=>e.k!=='curse'&&(e.k==='evo'?G.evoOn:exOn(e.k)));if(!L.length)return '';const t=e=>`<b>${esc(e.n)}:</b> ${esc(e.d)}`;
-  return L.length<2?`<li class="cu">${t(L[0])}</li>`:`<li class="cu"><details><summary>With ${L.length} extras: what they add</summary>${L.map(e=>`<p>${t(e)}</p>`).join('')}</details></li>`};
+  return L.length<2?`<li class="cu">${t(L[0])}</li>`:`<li class="cu"><details><summary>What your extras add</summary>${L.map(e=>`<p>${t(e)}</p>`).join('')}</details></li>`};
 const curseLi=()=>extraLi()+(exOn('curse')&&G.curse?`<li class="cu"><b>Curse in play, for everybody:</b> ${esc(CURSES[G.curse].x)} The extra Omen Die can change it, hurt you or help you.</li>`:'');
 function introHTML(){const me=meSeat(),q=me>=0?G.pl[me]:null;const names=G.pl.map(x=>mname(x));
   const cast=names.slice(0,-1).join(', ')+' and '+names[names.length-1];
@@ -75,7 +75,7 @@ function introHTML(){const me=meSeat(),q=me>=0?G.pl[me]:null;const names=G.pl.ma
    ${q?`<p class="you" style="--mc:${MONS[q.m].c}">${monFace(q.m)}<span>You are <b>${esc(UP(mname(q)))}</b></span></p>`:G.mode==='hot'?'<p>Pass the screen to whoever’s turn it is.</p>':'<p>Sit back and watch the computer play.</p>'}
    <div class="goal nocut"><p class="aim">Get <b>${GOAL()} ★</b> first, or be the last monster standing.</p>
    <ul class="how"><li>Three of a kind scores stars: three 3s = 3 ★.</li><li>Downtown pays: ${payIn()} going in, ${payStay()} each turn.</li><li>Claws knock hearts off rivals. 0 ♥ is out.</li>${curseLi()}</ul></div>
-   <div class="acts"><button class="btn primary" data-a="story">▶ Let's smash${G.evoOn&&q?'<small>First you pick a secret power</small>':''}</button>${typeof tutOffer==='function'&&tutOffer()?tutMini():''}</div></div>`}
+   <div class="acts"><button class="btn primary" data-a="story">▶ Let's smash${G.evoOn&&q?`<small>First you pick ${exOn('cost')?'a costume, then ':''}a secret power</small>`:''}</button>${typeof tutOffer==='function'&&tutOffer()?tutMini():''}</div></div>`}
 
 // ---------- tips: the help kit (hlp.js) shows each first-time bubble; the old four-tip tour is retired ----------
 function startTour(){if(window.GXH)GXH.reset();render()}

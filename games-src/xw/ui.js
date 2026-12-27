@@ -77,8 +77,8 @@ function poseReport(s,m){const p=finalPose(s,B(s),m);const b=B(s);const bits=[];
 // the goal and the race, always on top of the dock: who has how many ships and how much hull + shields left
 function raceHTML(){if(!G||G.round<1||G.winner)return '';const me=soloSide();const k0=me>=0?me:0;
   const side=k=>{const a=G.ships.filter(s=>s.side===k&&s.alive);const h=a.reduce((x,s)=>x+Math.max(0,s.hull-hullDmg(s)),0),sh=a.reduce((x,s)=>x+s.sh,0);
-    return `<b>${me>=0?(k===me?'You':'Enemy'):esc(sideName(k))}</b> ${ICO['🛩']}${a.length} <span class="h">${tok('hull')}${h}</span>${sh?` <span class="sh">${tok('shield')}${sh}</span>`:''}`};
-  return `<p class="race" title="Destroy every enemy ship. Ships, hull and shields left (shields go first)" data-full="Destroy every enemy ship. The numbers are ships, hull and shields left (shields go first).">${side(k0)} · ${side(1-k0)}</p>`}
+    return `<b>${me>=0?(k===me?'You':G.fac.length>2?esc(sideName(k)):'Enemy'):esc(sideName(k))}</b> ${ICO['🛩']}${a.length} <span class="h">${tok('hull')}${h}</span>${sh?` <span class="sh">${tok('shield')}${sh}</span>`:''}`};
+  return `<p class="race" title="Destroy every enemy ship. Ships, hull and shields left (shields go first)" data-full="Destroy every enemy ship. The numbers are ships, hull and shields left (shields go first).">${[k0].concat(SIDES().filter(k=>k!==k0)).map(side).join(' · ')}</p>`}
 function renderPrompt(){const el=$('prompt');if(!el)return;if(!G){el.innerHTML='';return}
   if(G.winner){el.innerHTML=`<h2>${esc(winLine())}</h2><div class="acts"><button class="btn primary" data-a="stats">Debrief</button>${nextSortieBtn()}${campBtn()}<button class="btn" data-a="new">New battle</button></div>`;return}
   if(sumPending()){el.innerHTML=raceHTML()+summaryHTML();return}
@@ -146,12 +146,12 @@ function iconize(root){(root||document).querySelectorAll('.gx-bar .btn,.gx-dock-
 if(typeof MutationObserver!=='undefined'){const mo=new MutationObserver(()=>{mo.disconnect();try{iconize()}catch(e){}watchIcons()});const watchIcons=()=>document.querySelectorAll('.gx-bar,.gx-dock-head,#shipcard,#coach,.viewbar,.gx-reopen').forEach(n=>mo.observe(n,{childList:true,subtree:true,characterData:true}));
   document.addEventListener('DOMContentLoaded',()=>{iconize();watchIcons()});if(document.readyState!=='loading'){iconize();watchIcons()}}
 // ---- roster: ship cards ----
-function renderRoster(){const el=$('roster');if(!el||!G)return;const me=soloSide();el.innerHTML=[0,1].map(k=>`<div class="fac f${FACTIONS[G.fac[k]].col}"><h3>${me<0?'':k===me?'Your ships · ':'Enemy · '}${esc(sideName(k))}${G.init===k?' <i title="initiative: wins pilot-skill ties">★ initiative</i>':''}</h3><p class="small muted">${esc(FACTION_BIO[G.fac[k]]||'')}</p>`+
+function renderRoster(){const el=$('roster');if(!el||!G)return;const me=soloSide();el.innerHTML=SIDES().map(k=>`<div class="fac f${FACTIONS[G.fac[k]].col}"><h3>${me<0?'':k===me?'Your ships · ':'Enemy · '}${esc(sideName(k))}${G.init===k?' <i title="initiative: wins pilot-skill ties">★ initiative</i>':''}</h3><p class="small muted">${esc(FACTION_BIO[G.fac[k]]||'')}</p>`+
   shownShips(k).map(s=>{const T=SHIPS[s.type];const hp=s.hull-hullDmg(s);const ps=psOf(s),at=primary(s),ag=agility(s);const cur=(v,b)=>v!==b?` class="chg" title="base ${b}"`:'';
     const tok=shipTokens(s);
-    const art=(typeof paintedShip==='function'&&paintedShip(s))||(typeof shipArt==='function'&&shipArt(s));const fc=FACTIONS[G.fac[s.side]].col;
+    const art=(typeof paintedShip==='function'&&paintedShip(s))||(typeof shipArt==='function'&&shipArt(s));const fc=FACTIONS[facOf(s)].col;
     return `<div class="card pcard fc${fc} ${s.alive?'':'dead'} ${G.cur===s.id?'on':''}" data-sel="${s.id}"><div class="pc-title"><span class="pc-ps" title="pilot skill">${psOf(s)}</span><b>${esc(s.name)}</b>${PILOTS[s.pilot].uniq?'<span class="pc-uq" title="unique pilot">◆</span>':''}</div>
-    <div class="pc-art">${art?`<img src="${art}" alt="" loading="lazy">`:SHIP_SIL}</div><div class="pc-type">${esc(T.n)} <span>· ${esc(FACTIONS[G.fac[s.side]].n)}</span></div>
+    <div class="pc-art">${art?`<img src="${art}" alt="" loading="lazy">`:SHIP_SIL}</div><div class="pc-type">${esc(T.n)} <span>· ${esc(FACTIONS[facOf(s)].n)}</span></div>
     <div class="stats">${statSpans(s)}</div><div class="pc-text">
     <p class="bio small muted">${esc(pilotBio(s))}</p>${PILOTS[s.pilot].t?`<p class="ab">${esc(PILOTS[s.pilot].t)}</p>`:''}${s.ups.length?`<p class="ups">${s.ups.map(u=>`<span class="${u.gone?'gone':''}" title="${esc(UPGRADES[u.id].t)}">${esc(UPGRADES[u.id].n)}</span>`).join('')}</p>`:''}
     ${s.dmg.filter(x=>x.up).map(x=>`<p class="crit" title="${esc(DAMAGE[x.c].t)}">✸ ${esc(DAMAGE[x.c].n)}: ${esc(critPlain(x.c,s))}</p>`).join('')}${s.alive&&s.dmg.some(x=>!x.up)?`<p class="small muted"><i class="na-back" aria-hidden="true"></i>${s.dmg.filter(x=>!x.up).length} hull damage</p>`:''}${s.alive&&tok?`<p class="small">${tok}</p>`:''}</div></div>`}).join('')+'</div>').join('')}
@@ -166,7 +166,7 @@ function focusShips(){if(!G||G.winner)return [];const A=G.atk;if(A&&['amod','dmo
   if(G.phase==='plan'){const ps=planSide();const s=ps>=0&&UI.sel&&ship(UI.sel);return s?[s]:[]}const c=G.cur&&ship(G.cur);if(c)return [c];const s=UI.sel&&ship(UI.sel);return s?[s]:[]}
 function renderShipCard(){const el=$('shipcard');if(!el)return;const ss=focusShips();if(!ss.length){el.innerHTML='';return}
   const one=s=>{const tok=s.alive?shipTokens(s):s.docked==='wait'?'not here yet':s.docked?'docked':'destroyed';const crit=s.dmg.filter(x=>x.up).map(x=>`<span class="crit" title="${esc(DAMAGE[x.c].t)}">✸ ${esc(DAMAGE[x.c].n)}</span>`).join(' ');
-    return `<b class="nm" style="color:var(--c${FACTIONS[G.fac[s.side]].col})" title="${esc(PILOTS[s.pilot].t||'')}">${esc(s.name)}</b> <span class="muted small tp">${esc(SHIPS[s.type].n)}</span><div class="row2"><span class="stats">${statSpans(s,G.round>2||ss.length===2)}</span></div>${tok||crit?`<div class="small">${[tok,crit].filter(Boolean).join(' · ')}</div>`:''}`};
+    return `<b class="nm" style="color:var(--c${FACTIONS[facOf(s)].col})" title="${esc(PILOTS[s.pilot].t||'')}">${esc(s.name)}</b> <span class="muted small tp">${esc(SHIPS[s.type].n)}</span><div class="row2"><span class="stats">${statSpans(s,G.round>2||ss.length===2)}</span></div>${tok||crit?`<div class="small">${[tok,crit].filter(Boolean).join(' · ')}</div>`:''}`};
   el.innerHTML=ss.length===2?`<div class="shipc two" aria-label="Attacker and defender"><div>${one(ss[0])}</div><div>${one(ss[1])}</div></div>`:`<div class="shipc" aria-label="Selected ship"><button class="btn ghost more" data-gx="d-squads" title="All ship cards">🛩 All</button>${one(ss[0])}</div>`}
 // log lines read as short sentences (owner: max ~12 words): "X fires at Y (range 2): 1 hit" -> "X fires at Y. Range 2: 1 hit"
 const logT=t=>String(t).replace(/ \(range (\d)([^)]*)\): /,'. Range $1$2: ').replace(/; /g,'. ');
@@ -195,7 +195,7 @@ function nextSortieBtn(){if(!G||G.sortie==null||soloSide()!==0)return '';const w
   if(won&&i>=SORTIES.length)return '';return `<button class="btn" data-a="sortie" data-k="${i}">${won?'Next sortie ▶':'Fly it again ↻'}<small>${won?esc(SORTIES[i].title):esc(SORTIES[G.sortie].title)}</small></button>`}
 function debriefHTML(){finishAtk();const me=soloSide();const so=G.sortie!=null?SORTIES[G.sortie]:null;const won=me>=0&&G.winner==='P'+(me+1);const lost=me>=0&&G.winner&&G.winner!=='draw'&&!won;
   const head=me<0?esc(G.winText):won?(so?so.win:'Victory.'):lost?(so?so.lose:'Defeat.'):'A draw.';const lines=[];
-  const sides=me<0?[0,1]:[me];for(const k of sides)for(const s of G.ships.filter(x=>x.side===k)){const t=UI.taken[s.id]||0;const ks=UI.kills.filter(x=>x.by===s.id).map(x=>`downed ${esc(ship(x.v).name)} in round ${x.r} with a range-${x.rg} run`);
+  const sides=me<0?SIDES():[me];for(const k of sides)for(const s of G.ships.filter(x=>x.side===k)){const t=UI.taken[s.id]||0;const ks=UI.kills.filter(x=>x.by===s.id).map(x=>`downed ${esc(ship(x.v).name)} in round ${x.r} with a range-${x.rg} run`);
     const by=UI.kills.find(x=>x.v===s.id);lines.push(`<b>${esc(s.name)}</b> took ${t} hit${t===1?'':'s'}${ks.length?' and '+ks.join(' and '):''}${s.alive?`, and came home with ${s.hull-hullDmg(s)}/${s.hull} hull.`:by?`, then was shot down by ${esc(ship(by.by).name)} in round ${by.r}.`:lostHow(s)}`)}
   const foeLost=G.ships.filter(s=>me>=0&&s.side!==me&&!s.alive&&!UI.kills.some(x=>x.v===s.id));foeLost.forEach(s=>lines.push(`${esc(s.name)}${lostHow(s).replace(/^, (then )?/,' ')}`));
   const hook=so?(won?so.hook:'Regroup and fly this sortie again.'):G.ms&&G.ms.cp?'The campaign goes on: see what this battle changed.':G.ms?'Fly this mission again from the other side, or pick the next one.':'Next sortie: pick a bigger battle size, or switch sides.';

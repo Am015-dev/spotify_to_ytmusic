@@ -22,10 +22,10 @@ const pilots=k=>alive().filter(s=>s.side===k&&!s.token);
 const seatsOf=k=>(G.seats&&G.seats[k])||1;
 const planSeat=k=>typeof netOwn==='function'&&netOwn()!=null?netOwn():Math.min(...pilots(k).filter(s=>s.dial==null).map(s=>s.own||0));
 const planShips=k=>{const n=planSeat(k);return pilots(k).filter(s=>s.dial==null&&(s.own||0)===n)};
-const enemiesOf=s=>G.ships.filter(o=>o.alive&&!o.thing&&o.side!==s.side);
+const enemiesOf=s=>G.ships.filter(o=>o.alive&&!o.thing&&o.side!==s.side&&sameTable(o,s));
 const B=s=>s.bs||(s.base==='L'?GEO.large:GEO.small);
 const sname=s=>s.name;
-const sideName=k=>FACTIONS[G.fac[k]].n;
+const sideName=k=>G.nm&&G.nm[k]||FACTIONS[G.fac[k]].n;// G.nm: a mission may name a side that is not one faction
 const isHuman=k=>G.players[k].human;
 const hasUp=(s,id)=>s.ups.some(u=>u.id===id&&!u.gone);
 const crit=(s,k)=>s.dmg.some(x=>x.up&&DAMAGE[x.c].k===k);
@@ -70,15 +70,15 @@ function newGame(opts){if(typeof opts==='string'){const m=opts;opts={players:m==
   for(const k in KONT)delete KONT[k];CST.length=0;
   G={v:2,seed,rng:seed>>>0,round:0,turn:0,phase:'setup',step:0,log:[],ships:[],rocks:[],deck:[],disc:[],winner:null,winText:'',
     fac:opts.fac||[0,1],players:(opts.players||[{human:true,lvl:'normal'},{human:false,lvl:'normal'}]).map(p=>Object.assign({human:false,lvl:'normal'},p)),
-    ex:opts.ex||DEFEX||{},mission:opts.mission||'dogfight',init:0,bombs:[],nb:0,q:null,order:[],oi:0,cur:null,touch:[],moves:[],pts:[0,0],stats:{},pendS:[],inCombat:false,bonus:null,again:false,close:!!opts.close};
-  if(LVMIX)G.players.forEach((p,k)=>{p.lvl=LVMIX[k%LVMIX.length];p.human=false});
+    ex:opts.ex||DEFEX||{},mission:opts.mission||'dogfight',init:0,bombs:[],nb:0,q:null,order:[],oi:0,cur:null,touch:[],moves:[],pts:(opts.fac||[0,1]).map(()=>0),stats:{},pendS:[],inCombat:false,bonus:null,again:false,close:!!opts.close};
+  while(G.players.length<G.fac.length)G.players.push({human:false,lvl:'normal'});if(LVMIX)G.players.forEach((p,k)=>{p.lvl=LVMIX[k%LVMIX.length];p.human=false});
   if(G.mission!=='dogfight'){msInit(G.mission,opts.big);if(opts.cp)G.ms.cp=opts.cp}
   G.deck=shuffle(buildDamageDeck());
   const z=opts.sizeK&&SIZES.find(z=>z.k===opts.sizeK);G.epic=!!opts.epic||opts.sizeK==='epic';syncMat();const squads=opts.squads||(G.ms?msSquads(G.mission):z?[z.squad(G.fac[0],G.ex),z.squad(G.fac[1],G.ex)]:[defaultSquad(G.fac[0]),defaultSquad(G.fac[1])]);
   squads.forEach((sq,k)=>{G.pts[k]=squadCost(sq);sq.forEach((e,i)=>{addShip(k,e);if(opts.seats)G.ships[G.ships.length-1].own=i%opts.seats[k]})});
   hkEach('squads');deploySpots();
   UI.choice=null;UI.busy=false;UI.info=false;UI.sel=null;UI.fx=[];UI.banner='';
-  lg(-1,`${sideName(0)} (${G.pts[0]} pts) vs ${sideName(1)} (${G.pts[1]} pts).`);
+  lg(-1,`${SIDES().map(k=>`${sideName(k)} (${G.pts[k]} pts)`).join(' vs ')}.`);
   G.seats=opts.seats||null;
   if(G.ms){G.init=MX()?mxInit():opts.squads&&G.pts[0]!==G.pts[1]?(G.pts[0]<G.pts[1]?0:1):G.ms.A;lg(-1,`Mission: ${msInfo(G.ms.k).n}. ${sideName(G.init)} has initiative.`);return msSetup(()=>seqEach(alive(),(s,nx)=>hkSeq('deployed',nx,s),()=>startRound()))}
   G.choose=!!opts.choose;// a game set up at the table: the people also choose who has initiative and which edge is theirs (lessons, the first game and the story skip both)
@@ -132,13 +132,13 @@ function startRound(){if(G.winner)return;G.round++;G.turn=G.round;G.phase='plan'
     Object.assign(s.flags,{noAtk:false,juke:false,dead:false,bonus:0,rest:s.flags.restNext,restNext:false,late:false,echo:false,skipAct:false,adren:false,second:false,redline:false,redlining:false,gunned:false,gunnerFocus:false,captive:false,psT:null,peek:null,guard:false,bombed:false,ferro:false,ram:false,quick:false,flares:false,numb:false,cover:0,qdA:false,qdD:false,beta:false,brake:false,disarm:false,dust:false,miro:false,sweep:false,deb:0,debS:0})}
   msStep('plan','plan',()=>seqEach(alive(),(s,nx)=>hkSeq('startPlan',nx,s),startPlan))}
 function startPlan(){G.phase='plan';lg(-1,`Round ${G.round}: set your maneuver dials.`);
-  for(const k of [0,1])if(!isHuman(k)&&!(typeof NET!=='undefined'&&NET.on&&NET.role==='client'))aiPlan(k);
-  if([0,1].every(planDone)){refresh();beginActivationLater();return}
+  for(const k of SIDES())if(!isHuman(k)&&!(typeof NET!=='undefined'&&NET.on&&NET.role==='client'))aiPlan(k);
+  if(SIDES().every(planDone)){refresh();beginActivationLater();return}
   refresh()}
-function beginActivationLater(){if(!ANIM)beginActivation();else setTimeout(()=>{if(G&&G.phase==='plan'&&[0,1].every(planDone))beginActivation()},AIDELAY)}
+function beginActivationLater(){if(!ANIM)beginActivation();else setTimeout(()=>{if(G&&G.phase==='plan'&&SIDES().every(planDone))beginActivation()},AIDELAY)}
 function planDone(k){return alive().filter(s=>s.side===k).every(s=>s.dial!=null)}
-function setDial(s,mi){s.dial=mi;if([0,1].every(planDone))beginActivation();else refresh()}
-function psOrder(asc){const I=s=>s.side===G.init?0:1;return alive().filter(s=>!s.token&&!(asc&&s.auto)).sort((a,b)=>asc?(psOf(a)-psOf(b))||(I(a)-I(b)):(psOf(b)-psOf(a))||(I(a)-I(b)))}// [R3]
+function setDial(s,mi){s.dial=mi;if(SIDES().every(planDone))beginActivation();else refresh()}
+function psOrder(asc){const I=iRank;return alive().filter(s=>!s.token&&!(asc&&s.auto)).sort((a,b)=>asc?(psOf(a)-psOf(b))||(I(a)-I(b)):(psOf(b)-psOf(a))||(I(a)-I(b)))}// [R3]
 function beginActivation(){G.phase='activate';G.step=2;G.order=hugeLast(psOrder(true)).map(s=>s.id);G.oi=0;lg(-1,'All dials set. Ships move from lowest pilot skill up.');
   seqEach(alive(),(s,nx)=>hkSeq('startActivation',nx,s),()=>seqEach(alive().filter(s=>hasUp(s,'u_spot')),(s,nx)=>exIntel(s,nx),()=>seqEach(psOrder(true).filter(s=>s.cloak),exDecloak,()=>{G.phase='activate';msActivationOr(nextActivation)})))}// Spotter: start of the Activation phase [#14]
 function nextActivation(){if(G.winner)return;if(G.oi<G.order.length&&hkAny('arrive',ship(G.order[G.oi])))return;
@@ -157,7 +157,7 @@ function revealAndMove(s){
 // [R4] a stressed ship that reveals a red maneuver flies a non-red one chosen by its opponent (asked when the opponent is human)
 function stressCheck(s,m,k){if(!(s.stress>0&&exColor(s,m).c==='r')||hkAny('redStress',s))return k(m);
   const wh=dialOf(s).map((x,i)=>({x,i,e:exColor(s,x)})).filter(o=>o.e.c!=='r'&&dialOK(s,o.x));if(!wh.length)return k(m);
-  const opp=1-s.side;const fin=o=>{mark('forced');lg(s.side,`${sname(s)} is stressed and can't fly the red ${mText(m)}; ${sideName(opp)} picks ${mText(o.x)} instead.`);k(o.x)};
+  const opp=rivalOf(s.side);const fin=o=>{mark('forced');lg(s.side,`${sname(s)} is stressed and can't fly the red ${mText(m)}; ${sideName(opp)} picks ${mText(o.x)} instead.`);k(o.x)};
   if(isHuman(opp))return ask(opp,'forced',`${s.name} is stressed`,`${s.name} revealed a red ${mText(m)} while stressed. Choose any non-red maneuver on its dial for it to fly instead.`,
     wh.map(o=>({k:''+o.i,l:mText(o.x)+(o.e.c==='g'?' (green)':''),p:finalPose(s,B(s),o.x),b:B(s)})),a=>fin(wh.find(o=>''+o.i===a)));
   fin(aiPickForcedWhite(s,wh))}
@@ -425,7 +425,7 @@ function dealDamage(d,hits,crits,src,k,o){o=o||{};if(d.fix)return mxHurt(d,hits,
 function dealCardDirect(d,src,k){if(d.fix)return mxHurt(d,0,1,src,k);if(d.body)return hugePass(d,src,{},(b,k2)=>dealCardDirect(b,src,k2),k);if(!d.alive)return k&&k();dealOne(d,!d.token,src,!!k,{},()=>{fx('hull',{id:d.id,n:1});destroyCheck(d,src);if(k)G.bombT?hkSeq('bombCard',k,d):k()})}
 // drawn cards wait in G.limbo while a question about them is open, so the deck count stays whole
 const hold=c=>{(G.limbo=G.limbo||[]).push(c);return c},unhold=c=>{const i=(G.limbo||[]).indexOf(c);if(i>=0)G.limbo.splice(i,1);return c};
-function dealOne(d,faceup,src,inter,o,k){if(!d.token&&d.dmg.some(x=>x.up&&DAMAGE[x.c].k==='faceup'&&x.r<G.round))faceup=true;const human=side=>inter&&isHuman(side);
+function dealOne(d,faceup,src,inter,o,k){if(d.body)return hugePass(d,src,o,(b,k2)=>dealOne(b,faceup,src,inter,o,()=>{destroyCheck(b,src);k2()}),k);/* the rear target of a one-card huge ship has no cards of its own */if(!d.token&&d.dmg.some(x=>x.up&&DAMAGE[x.c].k==='faceup'&&x.r<G.round))faceup=true;const human=side=>inter&&isHuman(side);
   const place=c=>{
     const keep=()=>{unhold(c);if(!faceup){d.dmg.push({c,up:false});return k()}const D=DAMAGE[c];
       if(pilotHas(d,'grawl')){mark('grawl');lg(d.side,`${sname(d)} shrugs it off: ${D.n} goes facedown.`);d.dmg.push({c,up:false});return k()}
@@ -479,9 +479,9 @@ function checkWin(){if(G.winner)return true;if(G.ms)return msCheck();const a=[0,
 // Base game: no round limit, fight until one side has no ships. Optional (off by default) tournament-style clock: when time is
 // called the round in progress is finished, then more points destroyed wins and equal points is a draw [#35, rules-notes T1].
 // ex.roundCap is the same scoring at a set round (campaign chapters only).
-function missionCheck(){const clock=G.ex.clockMin&&G.t0&&G.phase==='end'&&Date.now()-G.t0>=G.ex.clockMin*60000;if(clock||G.round>=(G.ex.roundCap||ROUND_CAP)){const sc=[0,1].map(k=>G.ships.filter(s=>s.side!==k&&!s.alive&&!s.docked).reduce((a,s)=>a+s.cost,0));
-    const w=sc[0]===sc[1]?-1:sc[0]>sc[1]?0:1;
-    G.winner=w<0?'draw':'P'+(w+1);G.winText=w<0?`Time: a draw on points destroyed (${sc[0]} each).`:`Time: ${sideName(w)} wins on points destroyed (${sc[w]} to ${sc[1-w]}).`;G.phase='over';G.step=5;lg(-1,G.winText);return true}return false}
+function missionCheck(){const clock=G.ex.clockMin&&G.t0&&G.phase==='end'&&Date.now()-G.t0>=G.ex.clockMin*60000;if(clock||G.round>=(G.ex.roundCap||ROUND_CAP)){const sc=SIDES().map(k=>G.fac.length>2?G.ships.filter(s=>s.side===k&&s.alive).reduce((a,s)=>a+s.cost,0):G.ships.filter(s=>s.side!==k&&!s.alive&&!s.docked).reduce((a,s)=>a+s.cost,0));
+    const mx=Math.max(...sc),w=sc.filter(x=>x===mx).length>1?-1:sc.indexOf(mx);
+    G.winner=w<0?'draw':'P'+(w+1);G.winText=w<0?`Time: a draw on points destroyed (${sc[0]} each).`:`Time: ${sideName(w)} ${G.fac.length>2?`has the most points left (${sc[w]}).`:`wins on points destroyed (${sc[w]} to ${sc[1-w]}).`}`;G.phase='over';G.step=5;lg(-1,G.winText);return true}return false}
 // the End phase; Corinne Hale may attack once more at its start
 function endPhase(){if(G.combatEnd!==G.round){G.combatEnd=G.round;exEndCombat()}G.phase='end';if(exLateAttack())return;G.step=4;G.inCombat=false;for(const s of alive())if(s.flags.doomed&&hullDmg(s)>=s.hull)destroy(s,`${sname(s)} finally breaks apart.`);if(checkWin()){refresh();return}
   msStep('endStart','end',endPhase2)}
@@ -499,7 +499,7 @@ function validMoves(side){if(!G||G.winner)return [];const out=[];
   if(G.phase==='target'){for(const w of weaponsFor(s))for(const t of w.targets)out.push({act:'fire',w:w.k,t:t.id});for(const t of feedTargets(s))out.push({act:'fire',w:'feedback',t});if(G.ms)for(const t of scanTargets(s))out.push({act:'fire',w:'scan',t});out.push({act:'fire',w:'skip'})}
   if(G.phase==='amod'){atkMods().forEach(m=>out.push({act:'amod',k:m.k}));out.push({act:'amod',k:'done'})}
   return out}
-function sideToAct(){if(!G||G.winner)return -1;if(G.phase==='plan'){const k=[0,1].find(k=>!planDone(k));return k==null?-1:k}if(G.phase==='ask')return G.q?G.q.side:-1;if(G.phase==='dmod'||G.phase==='damod')return ship(G.atk.d).side;const s=G.cur&&ship(G.cur);return s&&['action','target','amod'].includes(G.phase)?s.side:-1}
+function sideToAct(){if(!G||G.winner)return -1;if(G.phase==='plan'){const k=SIDES().find(k=>!planDone(k));return k==null?-1:k}if(G.phase==='ask')return G.q?G.q.side:-1;if(G.phase==='dmod'||G.phase==='damod')return ship(G.atk.d).side;const s=G.cur&&ship(G.cur);return s&&['action','target','amod'].includes(G.phase)?s.side:-1}
 function performMove(mv,side){if(side==null)side=sideToAct();if(!G)return {success:false,error:'no game: call newGame() first'};
   if(G.winner)return {success:false,error:'the game is over'};
   if(mv&&mv.act==='place'){const why=G.phase!=='ask'||!G.q||G.q.side!==side?'Nothing to place':placeWhy(G.q,mv.x,mv.y,mv.h);if(why)return {success:false,error:why};resolveAsk({x:mv.x,y:mv.y,h:normA(mv.h)});return {success:true,state:render_game_to_text(side)}}
@@ -520,7 +520,7 @@ function render_game_to_text(side){if(!G)return '{}';if(side==null)side=0;const 
   atk:v.atk&&{a:v.atk.a,d:v.atk.d,dice:v.atk.dice,def:v.atk.def},valid:validMoves(side).length})}
 // rules that must always hold (called by the test scripts every tick)
 function checkInvariants(){if(!G)return [];const bad=[];
-  for(const s of G.ships){if(s.sh<0||s.sh>s.shMax)bad.push(`${s.id} shields ${s.sh}`);if(s.stress<0||s.focus<0||s.evade<0)bad.push(`${s.id} negative tokens`);
+  for(const s of G.ships){if(s.sh<0||s.sh>s.shMax+(s.over||0))bad.push(`${s.id} shields ${s.sh}`);if(s.stress<0||s.focus<0||s.evade<0)bad.push(`${s.id} negative tokens`);
     if(s.alive&&!s.flags.doomed&&hullDmg(s)>=s.hull)bad.push(`${s.id} alive with ${hullDmg(s)} damage`);if(s.alive&&offBoard(s,B(s)))bad.push(`${s.id} alive off the board`);
     if(s.tl&&s.tl===s.tl2&&PILOTS[s.pilot].ab!=='sten')bad.push(`${s.id} holds two locks on one ship`);if(new Set(s.doneR||[]).size!==(s.doneR||[]).length)bad.push(`${s.id} repeated an action this round: ${s.doneR}`)}
   const al=alive().filter(s=>!s.flags.unplaced);for(let i=0;i<al.length;i++)for(let j=i+1;j<al.length;j++)if(polyOverlap(corners(al[i],B(al[i])),corners(al[j],B(al[j]))))bad.push(`${al[i].id} overlaps ${al[j].id}`);
