@@ -103,7 +103,7 @@ Ground.prototype = {
 };
 
 // ---------- what never changes in a game: roads, lanes, woods, fields ----------
-function scenery(D, GEO, gr, goodOf) {
+function scenery(D, GEO, gr) {
   var k = new Kit(), river = function (r) { return r.t === 'sea' && (D.M.rivers || r.rv); }, over = function (p) { return Math.max(gr.at(p.x, p.y), .2) + .5; };
   D.ROUTES.forEach(function (r, n) { if (!river(r)) return; ribbon(k, trail(GEO[r.id], 8), 6.5, over, function (i) { return mul(rgb('#6fb0cb'), .95 + .1 * rnd(i, n, 4)); }); });
   D.ROUTES.forEach(function (r, n) {
@@ -112,27 +112,17 @@ function scenery(D, GEO, gr, goodOf) {
     P = trail(g, 5); for (var i = 1; i < P.length - 1; i += 2) ribbon(k, [P[i], P[i + 1]], 1.5, function (p) { return over(p) + .5; }, r.pass ? '#a8451f' : '#184a6b');
   });
   D.CITIES.forEach(function (c) { if (c.sea) ribbon(k, [c, VT.CITY[c.sea]], .9, function (p) { return over(p) + .3; }, '#2f6f92'); if (c.water) c.adj.forEach(function (o) { if (c.id > o) return; var q = VT.CITY[o], b = SEABEND[c.id + '-' + o], g = { A: c, B: q, cx: b ? b[0] : (c.x + q.x) / 2, cy: b ? b[1] : (c.y + q.y) / 2 }, P = trail(g, 5); for (var i = 1; i < P.length - 1; i += 2) ribbon(k, [P[i], P[i + 1]], 1.5, function (p) { return over(p) + .5; }, '#184a6b'); }); });
-  // free ground: near a town the work of that town, further out woods
+  // free ground: woods on the hills, a few trees and bushes on the plain. Nothing that looks like goods to take
   var put = 0;
   for (var y = 20; y < 590; y += 11) for (var x = 18; x < 970; x += 12) {
     var a = x + rnd(x, y, 1) * 8, b = y + rnd(x, y, 2) * 7, h = gr.at(a, b), f = gr.free(a, b); if (h !== LAND && !(h > LAND && h < 15) || f < 1 || put > 330) continue;
-    var near = null, bd = 78; D.CITIES.forEach(function (c) { if (!goodOf(c.id)) return; var d = Math.hypot(c.x - a, c.y - b); if (d < bd) { bd = d; near = goodOf(c.id); } });
     if (gr.at(a + 5, b) !== h || gr.at(a - 5, b) !== h) continue;
     put++; k.at(a, b, h, rnd(x, y, 5) * .6 - .3, .9 + rnd(x, y, 6) * .35);
-    if (near && h === LAND) work(k, near); else if (rnd(x, y, 7) < .72) tree(k, rnd(x, y, 8));
+    if (rnd(x, y, 7) < (h === LAND ? .34 : .72)) tree(k, rnd(x, y, 8));
   }
   k.at(0, 0, 0); return k.geo();
 }
 function tree(k, r) { k.box(0, 0, 0, 1.2, 3, 1.2, '#6b4a2e'); if (r < .55) { k.round(0, 2, 0, 2.6, 0, 11, 6, '#4f7a45'); } else { k.round(0, 2.5, 0, 2.4, 3.8, 2.4, 6, '#6d9150'); k.round(0, 4.9, 0, 3.8, 1.6, 2.6, 6, '#7da05b', '#8fb068'); } }
-function work(k, g) {
-  var i, j;
-  if (g === 'food') for (i = -1; i < 2; i++) k.box(0, 0, i * 3, 11, 2.2, 2, '#d9a52e', '#f2c94c');
-  else if (g === 'wine') for (i = -1; i < 2; i++) { k.box(0, 0, i * 3.2, 11, 2.6, 1.2, '#4f7a3c', '#6c9a4c'); for (j = -1; j < 2; j++) k.box(j * 3.6, 1.2, i * 3.2 + .8, 1.4, 1.3, .8, '#7c2f6b'); }
-  else if (g === 'brick') { k.box(-1, 0, 0, 9, 2.4, 5, '#a8451f', '#c4603a'); k.box(-1, 2.4, 0, 6, 2.2, 3.6, '#b95230', '#cf7049'); }
-  else if (g === 'tool') { k.round(-2, 0, 0, 4, 1.4, 5, 5, '#77848e', '#93a0aa'); k.round(3, 0, 1.6, 2.6, .8, 3, 5, '#667480', '#8794a0'); }
-  else if (g === 'cloth') for (i = 0; i < 2; i++) { k.box(i * 7 - 3.5, 1.3, i * 3 - 1.5, 4.4, 2.8, 2.6, '#fffaf0'); k.box(i * 7 - .8, 2, i * 3 - 1.5, 1.5, 1.7, 1.5, '#3b3027'); k.box(i * 7 - 3.5, 0, i * 3 - 1.5, 3, 1.3, 1.4, '#3b3027'); }
-  else tree(k, .3);
-}
 
 // ---------- towns ----------
 var STONE = ['#f4e8d0', '#ead8b8', '#f8efdd'], TILE = ['#c98560', '#b9744f', '#d49a72'];
@@ -167,12 +157,13 @@ var PIECE = {
     [-13, 3].forEach(function (x) { k.wheel(x, 5.6, 7.6, 5.6, 1.1, '#3a2417', '#e8c890'); k.wheel(x, 5.6, -7.6, 5.6, 1.1, '#3a2417', '#e8c890'); });
     k.box(9, 6.6, 0, 8, 1.2, 1.4, '#5a3a22'); k.box(16.5, 4.6, 0, 10, 7, 6, '#f1e3c8', '#fff8ea'); k.box(22.6, 8, 0, 4.4, 4.6, 4.2, '#e2cfac', '#fff8ea'); k.box(23, 12.2, 2.6, 1, 2.6, 1, '#3a2417'); k.box(23, 12.2, -2.6, 1, 2.6, 1, '#3a2417'); [[13, 2], [20, 2], [13, -2], [20, -2]].forEach(function (p) { k.box(p[0], 0, p[1], 1.8, 4.8, 1.8, '#cdb68f'); });
   },
-  ship: function (k, c, d) {   // it sails towards +x: a hull with a high stem, one big sail
+  ship: function (k, c, d) {   // it sails towards +x on a patch of water: a hull with a high stem in the colour of the seat, one big white sail with two stripes (a wagon has a coloured arch)
+    for (var w = 0; w < 18; w++) { var e = w / 18 * 6.2832, f = (w + 1) / 18 * 6.2832; k.tri([1, .3, 1], [1 + Math.cos(f) * 25, .3, 1 + Math.sin(f) * 12], [1 + Math.cos(e) * 25, .3, 1 + Math.sin(e) * 12], '#8cc6dc'); k.tri([1, .7, 1], [1 + Math.cos(f) * 22, .7, 1 + Math.sin(f) * 9.6], [1 + Math.cos(e) * 22, .7, 1 + Math.sin(e) * 9.6], '#3f86ab'); }
     var S = [[-18, 13, 2], [-13, 8.6, 6], [-4, 7, 7.4], [6, 7, 6.8], [14, 9.4, 3.6], [20, 15, .4]], i, q;
-    for (i = 0; i < 5; i++) { var a = S[i], b = S[i + 1]; for (q = -1; q < 2; q += 2) { var A = [a[0], a[1], a[2] * q], B = [b[0], b[1], b[2] * q], a1 = [a[0], a[1] - 2.6, a[2] * q * .95], b1 = [b[0], b[1] - 2.6, b[2] * q * .95], a2 = [a[0] * .86, -.5, a[2] * .5 * q], b2 = [b[0] * .86, -.5, b[2] * .5 * q]; if (q > 0) { k.quad(a1, b1, B, A, '#fff4dc'); k.quad(a2, b2, b1, a1, d); } else { k.quad(b1, a1, A, B, '#fff4dc'); k.quad(b2, a2, a1, b1, d); } } k.quad([a[0], a[1] - 2.2, a[2]], [b[0], b[1] - 2.2, b[2]], [b[0], b[1] - 2.2, -b[2]], [a[0], a[1] - 2.2, -a[2]], '#c79a63'); }
+    for (i = 0; i < 5; i++) { var a = S[i], b = S[i + 1]; for (q = -1; q < 2; q += 2) { var A = [a[0], a[1], a[2] * q], B = [b[0], b[1], b[2] * q], a1 = [a[0], a[1] - 2.6, a[2] * q * .95], b1 = [b[0], b[1] - 2.6, b[2] * q * .95], a2 = [a[0] * .86, -.5, a[2] * .5 * q], b2 = [b[0] * .86, -.5, b[2] * .5 * q]; if (q > 0) { k.quad(a1, b1, B, A, '#fff4dc'); k.quad(a2, b2, b1, a1, c); } else { k.quad(b1, a1, A, B, '#fff4dc'); k.quad(b2, a2, a1, b1, d); } } k.quad([a[0], a[1] - 2.2, a[2]], [b[0], b[1] - 2.2, b[2]], [b[0], b[1] - 2.2, -b[2]], [a[0], a[1] - 2.2, -a[2]], '#c79a63'); }
     // mast and sail lean away from the player: seen from above the sail keeps its full height
     var tip = function (x, h) { return [x, 6 + h, 2 - h * .5]; }; k.quad(tip(-2, 0), tip(0, 0), tip(0, 35), tip(-2, 35), '#5a3a22');
-    var X = function (u, v) { var q = tip(-1 + (u - .5) * (31 - v * 7), 6 + v * 23 + (1 - v) * 3 * Math.pow(2 * u - 1, 2)); q[2] += Math.sin(v * Math.PI) * 4 + 1; return q; }; for (i = 0; i < 5; i++) for (q = 0; q < 4; q++) k.quad(X(i / 5, q / 4), X((i + 1) / 5, q / 4), X((i + 1) / 5, (q + 1) / 4), X(i / 5, (q + 1) / 4), i === 2 ? '#fff4dc' : c);
+    var X = function (u, v) { var q = tip(-1 + (u - .5) * (31 - v * 7), 6 + v * 23 + (1 - v) * 3 * Math.pow(2 * u - 1, 2)); q[2] += Math.sin(v * Math.PI) * 4 + 1; return q; }; for (i = 0; i < 5; i++) for (q = 0; q < 4; q++) k.quad(X(i / 5, q / 4), X((i + 1) / 5, q / 4), X((i + 1) / 5, (q + 1) / 4), X(i / 5, (q + 1) / 4), i % 2 ? c : '#fffaf0');
     var Y = [X(-.03, 1), X(1.03, 1)]; k.quad(Y[0], Y[1], [Y[1][0], Y[1][1] + 1.6, Y[1][2] - 1], [Y[0][0], Y[0][1] + 1.6, Y[0][2] - 1], '#5a3a22'); k.tri(tip(0, 30.5), tip(9, 32.5), tip(0, 34.5), c);
   }
 };

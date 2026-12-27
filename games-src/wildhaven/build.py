@@ -30,8 +30,8 @@ if os.path.exists(os.path.join(S, 'table.css')): h = h.replace('</head>', '<styl
 
 h = re.sub(r'@@([\w-]+)@@', lambda m: __import__('base64').b64encode(open(os.path.join(D, 'fonts', m.group(1) + '.woff2'), 'rb').read()).decode(), h)   # Lilita One (heads) and Nunito (text), both OFL
 
-# ?look=3d: three + the three 3D files go into games/wildhaven/models/zoo3d.js, fetched only when the address asks for it (src/look3d.js)
-zoo3 = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + '\n;\n' + '\n;\n'.join(rd(os.path.join(S, f)) for f in ('clay3d.js', 'zoo3d.js', 'place3d.js'))
+# ?look=3d: three + the four 3D files go into games/wildhaven/models/zoo3d.js, fetched only when the address asks for it (src/look3d.js)
+zoo3 = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + '\n;\n' + '\n;\n'.join(rd(os.path.join(S, f)) for f in ('clay3d.js', 'zoo3d.js', 'place3d.js', 'valley3d.js'))
 M3 = os.path.join(REPO, 'games', 'wildhaven', 'models'); os.makedirs(M3, exist_ok=True); open(os.path.join(M3, 'zoo3d.js'), 'w', encoding='utf-8').write(zoo3)
 js, skipped = [], []
 for f, p, optional in SRC:

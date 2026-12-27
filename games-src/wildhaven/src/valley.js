@@ -66,11 +66,11 @@ var WH_PLACE = (function () {
   function Scene(o) {
     var out = [], used = [];
     var wet = o.wet || [], free = function (x, y, w, h) { return !wet.some(function (q) { return y > q[0] && y - Math.min(h, 30) < q[1]; }) && y > (o.sky || -1e9) && o.f.clear(x - w, y - h, x + w, y + 7) && !used.some(function (u) { return x - w < u[2] && x + w > u[0] && y - Math.min(h, 34) < u[3] && y + 6 > u[1]; }); };
-    var api = { put: function (x, y, q, k) { k = k || 1; var w = q[0] * k, h = q[1] * k; if (!free(x, y, w, h)) return false; used.push([x - w, y - Math.min(h, 34), x + w, y + 6]); out.push([y, q[2](x, y, k)]); return true; },
+    var api = { put: function (x, y, q, k) { k = k || 1; var w = q[0] * k, h = q[1] * k; if (!free(x, y, w, h)) return false; used.push([x - w, y - Math.min(h, 34), x + w, y + 6]); out.push([y, q[2](x, y, k), Object.keys(Q).filter(function (n) { return Q[n] === q; })[0], x, k]); return true; },
       // around (x, y): try near places until it fits, so the big pieces of a region always appear
       near: function (x, y, q, k) { for (var r = 0; r < 130; r += 12) for (var a = 0; a < 10; a++) if (api.put(x + Math.cos(a * .628) * r * (o.wide ? 1.6 : 1), y + Math.sin(a * .628) * r * .8, q, k)) return true; return false; },
       fill: function (x0, y0, x1, y1, sx, sy, seed, wish) { var r = rng(seed), n = 0; for (var y = y0; y <= y1; y += sy, n++) for (var x = x0 + (n % 2) * sx * .5; x < x1; x += sx) { var X = x + (r() - .5) * sx * .55, Y = y + (r() - .5) * sy * .5, w = wish[Math.floor(r() * wish.length)], k = .78 + r() * .42; api.put(X, Y, w, k); } },
-      svg: function () { return out.sort(function (a, b) { return a[0] - b[0]; }).map(function (q) { return q[1]; }).join(''); } };
+      svg: function () { var d = o.look3 && WH3.valley(out, o); if (d) return d; o.look3 = 0; return out.sort(function (a, b) { return a[0] - b[0]; }).map(function (q) { return q[1]; }).join(''); } };
     return api;
   }
   var one = function (k, w, h) { return [w, h, function (x, y, s) { return at(x, y, s, x % 2 > 1 ? -1 : 1, E(0, 0, w * .9, 5, SH) + AN[k]()); }]; };
@@ -84,7 +84,8 @@ var WH_PLACE = (function () {
     deer: one('deer', 34, 82), zebra: one('zebra', 38, 72), giraffe: one('giraffe', 34, 112), elephant: one('elephant', 44, 66), lion: one('lion', 40, 58), tiger: one('tiger', 40, 48), flamingo: one('flamingo', 24, 84), penguin: one('penguin', 19, 64), bear: one('bear', 40, 48), tortoise: one('tortoise', 34, 34), croc: one('croc', 54, 26), ape: one('ape', 30, 62), goat: one('goat', 30, 62),
     penDeer: [74, 96, function (x, y, k) { return pen(x, y - 36 * k, 72 * k, '#b9d987', 'deer', .62 * k); }], penGoat: [66, 88, function (x, y, k) { return pen(x, y - 32 * k, 64 * k, '#e3d498', 'goat', .66 * k); }], penTort: [66, 78, function (x, y, k) { return pen(x, y - 32 * k, 64 * k, '#dae09a', 'tortoise', .8 * k); }], penZebra: [76, 96, function (x, y, k) { return pen(x, y - 37 * k, 74 * k, '#e7d28d', 'zebra', .66 * k); }], penTiger: [76, 90, function (x, y, k) { return pen(x, y - 37 * k, 74 * k, '#a6cc7d', 'tiger', .72 * k); }], penBear: [80, 98, function (x, y, k) { return pen(x, y - 39 * k, 78 * k, '#dcecf3', 'bear', .74 * k); }], penEmpty: [58, 62, function (x, y, k) { return pen(x, y - 28 * k, 56 * k, '#c2de90'); }] };
 
-  function build(o) { o.f = field(o); var m = null; o.under = function () { return m || (m = o.draw(o)); }; o.over = function () { return ''; }; return o; }
+  function build(o) { o.f = field(o); var m = null; o.under = function () { var d3 = !!(window.WH3 && WH3.valley); if (d3 && !o.look3) m = null; o.look3 = d3; return m || (m = o.draw(o)); };   // ?look=3d (valley3d.js): the same plan, the pieces as models
+   o.over = function () { return ''; }; return o; }
   function mottle(o, x0, y0, x1, y1, c, seed, n) { var r = rng(seed), s = ''; for (var i = 0; i < n; i++) s += E(x0 + r() * (x1 - x0), y0 + r() * (y1 - y0), 26 + r() * 60, 8 + r() * 14, c); return s; }
 
   /* ================= laptop: 2048 x 1000 ================= */
@@ -126,7 +127,7 @@ var WH_PLACE = (function () {
       c.fill(1390, 200, 2460, 470, 74, 46, 53, [Q.acacia, Q.dry, Q.dry, Q.rock, Q.acacia]); c.fill(716, 206, 1340, 470, 54, 42, 59, [Q.snowpine, Q.snowpine, Q.snowrock, Q.snowpine]); c.fill(-420, 200, 680, 470, 56, 42, 61, [Q.blossom, Q.tree, Q.tree2, Q.bush, Q.flowers, Q.blossom]);
       for (i = 0; i < 26; i++) { var x = 20 + i * 78 + r() * 30; if (x < 690 || x > 1350) c.put(x, i % 2 ? 612 : 486, [12, 24, function (x, y) { return reed(x, y); }]); }
       s += boat(330, 540, .95) + boat(1560, 546, .8);
-      return s + c.svg() + gate(92, 260, .92);
+      s += c.svg(); return s + (o.look3 ? '' : gate(92, 260, .92));
     } });
 
   /* ================= phone: 402 wide, bottom to top ================= */
@@ -154,7 +155,7 @@ var WH_PLACE = (function () {
       W.forEach(function (w, k) { var a = REG[k], e = k < 5 ? REG[k + 1] : 15, n = e - a; w.forEach(function (q, j) { var i = a + Math.min(n - 1, Math.round((j + .4) * n / w.length)); c.near(side(i), ty(i) + 40, q[0], q[1]); }); });
       var F = [[Q.tree, Q.tree2, Q.bush, Q.flowers, Q.flowers], [Q.bush, Q.tree2, Q.flowers, Q.autumn], [Q.pine, Q.dark, Q.pine, Q.tree, Q.bush], [Q.acacia, Q.dry, Q.rock, Q.dry], [Q.snowpine, Q.snowpine, Q.snowrock], [Q.blossom, Q.tree, Q.bush, Q.flowers, Q.tree2]];
       F.forEach(function (w, k) { c.fill(-20, (k < 5 ? edge[k + 1] : 60) + 64, 430, (k ? edge[k] : TH + 40) - 44, 48, 40, 81 + k, w); });
-      return s + c.svg() + gate(201, 104, .8);
+      s += c.svg(); return s + (o.look3 ? '' : gate(201, 104, .8));
     } });
   return { wide: wide, tall: tall, animal: animal, people: people,
     kit: { S: S, P: P, R: R, E: E, L: L, at: at, rng: rng, SH: SH, tree: tree, pine: pine, acacia: acacia, bush: bush, rock: rock, flowers: flowers, reed: reed, hut: hut, kiosk: kiosk, tent: tent, glass: glass, hall: hall, wheel: wheel, gate: gate, manor: manor, peak: peak, cloud: cloud, wave: wave, boat: boat, snowman: snowman } };   // for the backdrops of the stage (stagezoo.js)

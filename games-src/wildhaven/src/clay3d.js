@@ -3,7 +3,7 @@
    One unit = one unit of the drawn map (render.js); x to the right, z towards the player, y up. Drawing only: nothing here knows a rule. */
 var WH3 = (function (T) { 'use strict';
   T.ColorManagement.enabled = false;   // a colour on the model is the colour of the drawing
-  var unit = {}, HR = 23, DEG = Math.PI / 180;
+  var unit = {}, HR = 23, HH = HR * Math.sqrt(3), DEG = Math.PI / 180;
   function solid(k) {
     if (unit[k]) return unit[k]; var g, m = k.split('_'), n = +m[1] || 10;
     if (m[0] === 'box') { g = new T.BoxGeometry(1, 1, 1); g.translate(0, .5, 0); }
@@ -15,7 +15,7 @@ var WH3 = (function (T) { 'use strict';
   }
   function rand(n) { n = (n * 7919 + 13) % 2147483647 || 1; return function () { n = (n * 16807) % 2147483647; return n / 2147483647; }; }
   function tone(c, k) { var x = new T.Color(c); return k < 0 ? x.lerp(new T.Color('#4b2450'), -k) : x.lerp(new T.Color('#ffffff'), k); }
-  function hexes(I, cells) { return cells.map(function (k) { var c = I.cells[k]; return { k: k, x: HR + c.c * HR * 1.5, z: (c.c & 1 ? .5 : 1) * HR * Math.sqrt(3) + c.r * HR * Math.sqrt(3) }; }); }
+  function hexes(I, cells) { return cells.map(function (k) { var c = I.cells[k]; return { k: k, x: HR + c.c * (HR * 1.5), z: (c.c & 1 ? HH / 2 : HH) + c.r * HH }; }); }   // the very sums of render.js: ties in the order of the spaces fall the same way
   // the outlines of a group of spaces: closed rings of corners, the inside always on the same hand
   function rings3(cs) {
     var ed = {}, out = [], key = function (p) { return Math.round(p[0] + .25) + '/' + Math.round(p[1] + .25); };
@@ -84,7 +84,7 @@ var WH3 = (function (T) { 'use strict';
    cs = its spaces, the most central first (as in render.js); free = the spaces without the main picture */
 WH3.model = function (type, I, cells, o) { 'use strict';
   var C = WH3.Clay, tone = WH3.tone, c = new C(), g = new C(), s = [], cs = WH3.hexes(I, cells), enc = /^enc/.test(type), W = '#fffaf0', x = 0, z = 0, r = WH3.rand((cs[0].x * 7 + cs[0].z * 3) | 0);
-  cs.forEach(function (q) { x += q.x / cs.length; z += q.z / cs.length; });
+  cs.forEach(function (q) { x += q.x; z += q.z; }); x /= cs.length; z /= cs.length;   // summed as in render.js, so an animal stands on the same space in both looks
   cs.sort(function (a, b) { return Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z) || a.k.localeCompare(b.k); });
   var GR = { earth: ['#cbe39b', '#a5c974'], wet: ['#b9e0a4', '#86b86c'], gravel: ['#e3dad2', '#b4a79f'], sand: ['#fbe3b0', '#cdb070'], straw: ['#fbe08f', '#c9a54c'], net: ['#cdebc0', '#93c07f'], paving: ['#fbeccb', '#ecd3a2'], ice: ['#e4f1f8', '#bcd9e8'], rubble: ['#d3c8c4', '#b5a9b1'] };
   var alias = { s281: 's652', s271: 's246', s274: 's652', s278: 's247', s279: 's256', s250w: 's250' }[type] || type, KIND = { reptile: 'sand', aviary: 'net', petting: 'straw', kiosk: 'paving', pavilion: 'paving', tank2: 'wet', tank5: 'wet', s243: 'sand', s244: 'ice', s245: 'paving', s246: 'net', s247: 'gravel', s248: 'net', s249: 'net', s250: 'sand', s251: 'ice', s252: 'sand', s253: 'straw', s254: 'paving', s255: 'sand', s256: 'paving', s257: 'paving', s603: 'paving', s652: 'paving' };
@@ -93,7 +93,7 @@ WH3.model = function (type, I, cells, o) { 'use strict';
   c.slab(edge, -.5, Y, ground[0], tone(ground[1], .05), .7);
   if (o.blocked) { cs.forEach(function (q) { c.stone(q.x - 5, Y + 1.5, q.z + 2, 7, 5, '#a99ca6', r() * 6).stone(q.x + 6, Y + 1, q.z - 3, 6, 6, '#c4b9c0', r() * 6).stone(q.x + 3, Y, q.z + 8, 4, 3, '#b5a9b1', r() * 6); }); return { c: c, g: g, s: s, cs: cs, y: Y, ring: ring }; }
   var openWork = /^(kiosk|pavilion|s254|s255|s256|s257|s246|s603|s652|s245)$/.test(alias);
-  if (openWork) edge = WH3.inset(ring, 3), edge.forEach(function (p, i) { if (i % 2 && alias !== 's246') c.bush(p[0], Y, p[1], 2, '#6fa552'); });
+  if (openWork) c.ribbon(WH3.inset(ring, .4), 3, Y + .15, '#e8a06c'), c.ribbon(WH3.inset(ring, 3.4), 1.2, Y + .15, '#fff3dc'), edge = WH3.inset(ring, 6.4), edge.forEach(function (p, i) { if (i % 2 && alias !== 's246') c.bush(p[0], Y, p[1], 1.7, '#6fa552'); });
   else if (enc) c.fence(WH3.inset(ring, 3), Y, '#b9824f', '#d9a468', 6.6);
   else c.fence(WH3.inset(ring, 3), Y, '#fff6e6', '#f3dcb8', 5.6);
   var sp = function (stem, X, y, Zz, h, flip) { s.push([stem, X, y, Zz, h, flip ? 1 : 0]); };
@@ -107,8 +107,13 @@ WH3.model = function (type, I, cells, o) { 'use strict';
   if (main && !enc) {
     slots.shift(); var K = 1.16; c.at(X, Y, Z, 0, K); g.at(X, Y, Z, 0, K);
     if (alias === 'kiosk') { c.box(0, 0, 0, 19, 7.6, 11, '#fbeed6').box(0, 7.6, -4.6, 19, 6, 1.6, '#fbeed6').box(0, 7.6, -3, 15, 5, .8, '#8a5f45').box(0, 7.2, 5, 21, 1.3, 4, '#c99a6c').box(-9, 7.6, 4.6, 1.3, 7, 1.3, W).box(9, 7.6, 4.6, 1.3, 7, 1.3, W).ball(-4, 10.6, 5.4, 1.9, '#ee7a9c').cyl(-4, 8.5, 5.4, .3, 2, '#f0c078', 4, 7).ball(3, 10, 5.4, 2, '#7cc96a').awning(0, 14.6, 0, 23, 8, '#e2684c'); }
-    else if (alias === 'pavilion') { c.cyl(0, 0, 0, 13, 1.4, '#e3cba4', 1, 16); for (var i = 0; i < 6; i++) c.cyl(Math.cos(i * 1.047 + .52) * 10.4, 1.4, Math.sin(i * 1.047 + .52) * 10.4, 1.1, 9.6, W, 1, 8); for (i = 0; i < 12; i++) { var a0 = i * .5236, a1 = a0 + .5236, w = i % 2 ? '#fff3cf' : '#5fae7c', p = function (a, R, y) { return [Math.cos(a) * R, y, Math.sin(a) * R]; }; c.quad(p(a1, 14, 10.4), p(a0, 14, 10.4), p(a0, 8.4, 16.6), p(a1, 8.4, 16.6), w).tri(p(a1, 8.4, 16.6), p(a0, 8.4, 16.6), [0, 19.4, 0], w); } c.cyl(0, 10, 0, 14, .5, '#4c9468', 1, 12).cyl(0, 19, 0, .6, 3, '#a5785a').ball(0, 22.6, 0, 1.6, '#f7c23c').box(0, 1.4, 2, 12, 2.4, 3, '#c98a5c'); }
-    else if (alias === 'petting') { c.house(0, 0, -3, 17, 10, 12, '#dd5a44', '#8c5a4a', 7, 0).box(0, 0, 3.2, 7, 7.4, .6, '#fff1dc').box(0, 0, 3.6, .9, 8.6, .4, '#dd5a44', 0, 0, .7).box(-2.6, .4, 3.6, .9, 8.6, .4, '#dd5a44', 0, 0, -.7).cyl(12, 0, -4, 3.2, 14, '#c9c4c0').dome(12, 14, -4, 3.3, 3, '#e2684c').box(-11, 0, 6, 6, 3.6, 4.4, '#f0c75c', .3); }
+    else if (alias === 'pavilion') {   // a small bandstand at the back of its space, benches in front: the frame and the paving stay in sight
+      c.cyl(0, 0, -2, 10, 1.4, '#e3cba4', 1, 16); for (var i = 0; i < 6; i++) c.cyl(Math.cos(i * 1.047 + .52) * 8, 1.4, Math.sin(i * 1.047 + .52) * 8 - 2, .9, 6.6, W, 1, 8);
+      for (i = 0; i < 12; i++) { var a0 = i * .5236, a1 = a0 + .5236, w = i % 2 ? '#fff3cf' : '#3f9f66', p = function (a, R, y) { return [Math.cos(a) * R, y, Math.sin(a) * R - 2]; }; c.quad(p(a1, 10.4, 7.6), p(a0, 10.4, 7.6), p(a0, 6, 11.6), p(a1, 6, 11.6), w).tri(p(a1, 6, 11.6), p(a0, 6, 11.6), [0, 13.4, -2], w); }
+      c.cyl(0, 7.2, -2, 10.4, .5, '#3a8a58', 1, 12).cyl(0, 13, -2, .5, 2.2, '#a5785a').ball(0, 15.6, -2, 1.3, '#f7c23c'); [-7, 7].forEach(function (d) { c.box(d, 0, 10.4, 7, 2, 2.6, '#c98a5c').box(d, 2, 11.8, 7, 2, .7, '#a5785a'); }); }
+    else if (alias === 'petting') {   // the red barn: red walls, red roof, white boards, larger than every stall
+      c.at(X, Y, Z - 2, 0, 1.36); c.house(0, 0, -2, 19, 9.5, 12, '#d8432f', '#e8604a', 6, 0).box(0, 15.2, -2, 12.4, 1, 1.3, W); [-1, 1].forEach(function (d) { c.box(d * 9.3, 0, 4.2, 1.3, 9.5, .6, W); }); c.box(0, 8.8, 4.3, 19.6, 1.2, .7, W)
+        .box(0, 0, 4.3, 9, 7.6, .6, W).box(0, .6, 4.7, 7.6, 6.4, .4, '#b8331f').box(-3.4, .7, 5, 1.1, 9, .3, W, 0, 0, -.86).box(3.4, .7, 5, 1.1, 9, .3, W, 0, 0, .86).cyl(12.4, 0, -4, 2.7, 13, '#e6e1dc').dome(12.4, 13, -4, 2.9, 2.8, '#e8604a').box(-10.6, 0, 6.4, 5, 3, 3.6, '#f0c75c', .3); }
     else if (alias === 'reptile') { c.cyl(0, 0, 0, 17, 1.6, '#e3cba4', 1, 18).palm(-6, 1, -1, 1).palm(5, 1, -4, .9).ball(4, 3, 4, 4.4, '#6fae5a', 3.6).ball(-5, 3, 6, 3.6, '#8fcb74', 3).cyl(0, 15.6, 0, 3, 1.4, W, .7, 10); g.dome(0, 1.6, 0, 16, 15, '#bfe6e3', 18); for (i = 0; i < 8; i++) rib(c, i * .785, 16.2, 15.2, 1.6, .45, W); hoop(c, 16.2, 1.8, .6, W); hoop(c, 13.9, 9.2, .4, W); }
     else if (alias === 'aviary') { c.cyl(0, 0, 0, 18, 1.4, '#c98a5c', 1, 18).tree(3, 1, -3, 1.25).beam([-10, 8, 4], [4, 10, -2], .8, '#a5785a'); sp('c-508', -5, 10, 4, 12); sp('c-513', 9, 2, 8, 9, 1); for (i = 0; i < 12; i++) { var A = i * .5236; c.beam([Math.cos(A) * 17, 1, Math.sin(A) * 17], [Math.cos(A) * 17, 11, Math.sin(A) * 17], .5, '#d9a24c'); rib(c, A, 17, 13, 11, .45, '#d9a24c'); } hoop(c, 17, 11, .6, '#d9a24c'); hoop(c, 17, 5.6, .4, '#d9a24c'); c.ball(0, 25, 0, 2, '#e2684c'); }
     else if (/^(tank|s245)/.test(alias)) { var big = alias !== 'tank2', w2 = big ? 30 : 22, h = big ? 17 : 12; c.box(0, 0, 0, w2 + 3, 2, 15, '#8a9ac0').box(0, 2, -6, w2, h, 1.4, '#b9e6f1').box(0, 2, -4, w2 - 1, 1.4, 9, '#f0dcae').box(0, h + 2, 0, w2 + 3, 1.8, 15, '#8a9ac0'); [-1, 1].forEach(function (d) { c.box(d * (w2 / 2 + .6), 2, 0, 1.4, h, 14, '#8a9ac0'); }); g.box(0, 2, 0, w2, h, 11, '#8fd9ea'); for (i = 0; i < 3; i++) c.beam([w2 * .3 - i * 5, 3, -3 + i], [w2 * .3 - i * 5 + 1.4, 8 + i * 2, -3 + i], .7, '#5fae74'); sp('c-fish', -w2 * .22, 6, 1, 6.4); if (big) { sp('c-fish', w2 * .2, 11, 2, 4.6, 1); c.awning(0, h + 3.4, 1, w2 + 2, 7, '#4a90c2'); } }
@@ -127,7 +132,9 @@ WH3.model = function (type, I, cells, o) { 'use strict';
     else if (alias === 's256') { c.pool(-3, 0, 3, 13, 8).box(9, 0, -7, 1.4, 14, 1.4, '#f2a63c').box(14, 0, -7, 1.4, 14, 1.4, '#f2a63c').box(11.5, 13.4, -7, 9, 1.4, 5, '#f2a63c'); [[11, 14.6, -5], [6, 9, -2], [1, 4.4, 0], [-4, 2, 2]].reduce(function (a, b) { c.beam(a, b, 1.9, '#4ab0d9', 8); return b; }); }
     else if (alias === 's257') { [-11, 11].forEach(function (d) { c.box(d, 0, 0, 5, 15, 5, '#f3dcb0').box(d, 15, 0, 7, 2, 7, '#e2684c').cyl(d, 17, 0, 4, 5, '#5f9f6a', 0, 4); }); c.beam([-9, 15, 0], [0, 20, 0], 1.5, '#b98558').beam([0, 20, 0], [9, 15, 0], 1.5, '#b98558').ball(0, 18.6, 1, 4, W, 4, 1.2); }
     else if (alias === 's603') { [-7, 0, 7].forEach(function (d) { for (i = 0; i < 8; i++) { var a2 = i * .393, b2 = a2 + .393; c.beam([Math.cos(a2) * 12, Math.sin(a2) * 13, d], [Math.cos(b2) * 12, Math.sin(b2) * 13, d], .8, W); } }); for (i = 0; i < 8; i++) { var u = i * .393, v = u + .393; g.quad([Math.cos(u) * 12, Math.sin(u) * 13, 7], [Math.cos(v) * 12, Math.sin(v) * 13, 7], [Math.cos(v) * 12, Math.sin(v) * 13, -7], [Math.cos(u) * 12, Math.sin(u) * 13, -7], '#8fd9ea'); } c.box(0, 0, 0, 14, .8, 15, '#e3cba4'); sp('c-609', 0, 12, 7, 9); }
-    else if (alias === 's652') { c.cyl(0, 0, 0, 15, 2, '#e3cba4', 1, 18).cyl(0, 2, 0, 1.6, 14, '#c98a5c'); for (i = 0; i < 12; i++) { var c0 = i * .5236, c1 = c0 + .5236, cw = i % 2 ? W : '#8a78c4'; c.tri([Math.cos(c1) * 16, 15, Math.sin(c1) * 16], [Math.cos(c0) * 16, 15, Math.sin(c0) * 16], [0, 22, 0], cw).quad([Math.cos(c1) * 16, 13, Math.sin(c1) * 16], [Math.cos(c0) * 16, 13, Math.sin(c0) * 16], [Math.cos(c0) * 16, 15, Math.sin(c0) * 16], [Math.cos(c1) * 16, 15, Math.sin(c1) * 16], cw); } [[-9, 6], [9, 6], [0, 11]].forEach(function (d, j) { c.cyl(d[0], 2, d[1], .5, 12, '#f7c23c', 1, 6); sp(['c-521', 'c-426', 'c-523'][j], d[0], 4, d[1] + .6, 9, j & 1); }); c.ball(0, 23, 0, 1.7, '#f7c23c'); }
+    else if (alias === 's652') {   // the carousel: a purple hat on a mast, its three animals ride outside the rim where they are seen
+      c.cyl(0, 0, 0, 15, 1.6, '#e3cba4', 1, 18).cyl(0, 1.6, -4, 1.6, 9, '#c98a5c'); for (i = 0; i < 12; i++) { var c0 = i * .5236, c1 = c0 + .5236, cw = i % 2 ? W : '#8a78c4', v3 = function (a, R, y) { return [Math.cos(a) * R, y, Math.sin(a) * R * .86 - 5]; }; c.tri(v3(c1, 10, 10), v3(c0, 10, 10), [0, 15.4, -5], cw).quad(v3(c1, 10, 8.4), v3(c0, 10, 8.4), v3(c0, 10, 10), v3(c1, 10, 10), cw); }
+      [[-9.6, 5.4], [9.6, 5.4], [0, 9]].forEach(function (d, j) { c.cyl(d[0], 1.6, d[1], .45, 9, '#f7c23c', 1, 6); sp(['c-521', 'c-426', 'c-523'][j], d[0], 1.8, d[1] + .6, 10, j & 1); }); c.ball(0, 16.4, -5, 1.4, '#f7c23c'); }
     else c.house(0, 0, 0, 17, 10, 12, W, '#e2684c', 7, 0);
     c.at(0, 0, 0); g.at(0, 0, 0); s.forEach(function (v) { v[1] = X + v[1] * K; v[2] = Y + v[2] * K; v[3] = Z + v[3] * K; v[4] *= K; });
   }

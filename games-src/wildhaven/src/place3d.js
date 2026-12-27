@@ -2,7 +2,7 @@
    fits and turns by itself if only another side fits; "Turn it" swings it round the space you touched; green outline = yes, red outline and
    one reason = no. Every place it offers is one of the engine's own legal moves; Build here is the table's own button, laid beside the piece. */
 (function (W3) { 'use strict';
-  var cx = null, moves = [], shape = null, type = '', grab = null, hover = null, swallow = 0, noT = 0, face = 0, D = window.WH_DATA;
+  var cx = null, moves = [], shape = null, type = '', grab = null, hover = null, swallow = 0, noT = 0, face = 0, stay = null, D = window.WH_DATA;
   var DIR = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]], id3 = function (cs) { return cs.slice().sort().join('|'); };
   function axial(k) { var a = k.split(',').map(Number); return [a[1], a[0] - ((a[1] + (a[1] & 1)) >> 1)]; }
   function offset3(q, r) { return (r + ((q + (q & 1)) >> 1)) + ',' + q; }
@@ -43,11 +43,17 @@
   function under(e, lift) { var g = W3.ground(e.clientX, e.clientY - (lift || 0)), best = null, bd = 34; cx.cells.concat().forEach(function (k) { var q = spots([k])[0], d = Math.hypot(q.x - g[0], q.z - g[1]); if (d < bd) { bd = d; best = k; } }); return best; }
   // called after every drawing of the board
   W3.place = function (c) {
-    cx = c; shown = ''; hover = null; clearTimeout(noT); plan3(); W3.box.classList.toggle('wh3-puts', !!moves.length); W3.piece(null); if (!moves.length) return; var U = WHP.ui(); if (!U.mv || !U.mv.cells) return;
+    cx = c; shown = ''; hover = null; clearTimeout(noT); plan3(); W3.box.classList.toggle('wh3-puts', !!moves.length); W3.piece(null); if (!moves.length) return; var U = WHP.ui(); if (!U.mv || !U.mv.cells) { stay = null; return; }
     face = sideOf(U.mv.cells).f; look3({ ok: 1, cells: U.mv.cells }); var root = document.getElementById('wht'), a = root.querySelector('.wht-tray .wht-tok.wht-prim'), b = [].filter.call(root.querySelectorAll('.wht-tray .wht-tok.wht-second'), function (e) { return /^Turn it/.test(e.textContent); })[0]; if (!a || U.mv.cells.length < 2) return;
-    // the table's own two buttons lie right under the piece (over it when there is no room)
+    // the table's own two buttons lie beside the piece, on the nearest free land: never on the piece, a building, its neighbours or a sign
     W3.over.appendChild(a); if (b) W3.over.appendChild(b); var x = 0, z0 = 1e9, z1 = -1e9; spots(U.mv.cells).forEach(function (q) { x += q.x / U.mv.cells.length; z0 = Math.min(z0, q.z); z1 = Math.max(z1, q.z); });
-    var H = W3.over.clientHeight, W = W3.over.clientWidth, wa = a.offsetWidth, wb = b ? b.offsetWidth + 6 : 0, y = W3.pixel(x, z1 + 21, 0)[1] + 4, px = W3.pixel(x, z1, 0)[0] - (wa + wb) / 2; if (y + 50 > H) y = Math.max(2, W3.pixel(x, z0 - 20, 14)[1] - 52); px = Math.max(3, Math.min(W - wa - wb - 3, px)); a.style.left = px + 'px'; a.style.top = y + 'px'; if (b) { b.style.left = px + wa + 6 + 'px'; b.style.top = y + 'px'; }
+    var near = {}; U.mv.cells.forEach(function (k) { c.I.nb[k].forEach(function (n) { near[n] = 1; }); });
+    var H = W3.over.clientHeight, W = W3.over.clientWidth, wa = a.offsetWidth, wb = b ? b.offsetWidth + 6 : 0, ww = wa + wb, hh = 46, u = W3.pixel(1, 0)[0] - W3.pixel(0, 0)[0], mid = W3.pixel(x, (z0 + z1) / 2, 3), best = null, bs = 1e9;
+    var land = spots(c.cells).map(function (q) { var p = W3.pixel(q.x, q.z, 3), t = c.I.cells[q.k].t; return { x: p[0], y: p[1], w: U.mv.cells.indexOf(q.k) >= 0 ? 90 : c.owner[q.k] != null ? (near[q.k] ? 70 : 34) : near[q.k] ? 26 : /\d/.test(t) || c.I.cells[q.k].bonus ? 22 : 1 }; });
+    var cost = function (X, Y) { var s = 0; land.forEach(function (l) { var ox = Math.min(X + ww, l.x + 20 * u) - Math.max(X, l.x - 20 * u), oy = Math.min(Y + hh, l.y + 16 * u) - Math.max(Y, l.y - 18 * u); if (ox > 0 && oy > 0) s += l.w * ox * oy / (1360 * u * u); }); return s + Math.hypot(X + ww / 2 - mid[0], Y + hh / 2 - mid[1]) / 14; };
+    for (var Y = 2; Y <= H - hh - 2; Y += 8) for (var X = 3; X <= W - ww - 3; X += 8) { var v = cost(X, Y); if (v < bs) { bs = v; best = [X, Y]; } }
+    if (!best) best = [3, 2]; if (stay && stay[2] === W && cost(stay[0], stay[1]) < bs + 9) best = stay; stay = [best[0], best[1], W];   // Turn it, tapped again and again, stays under the finger while that is free
+    a.style.left = best[0] + 'px'; a.style.top = best[1] + 'px'; if (b) { b.style.left = best[0] + wa + 6 + 'px'; b.style.top = best[1] + 'px'; }
   };
   var mine = function (e) { return moves.length && W3.box && e.target.closest && W3.box.contains(e.target) && !e.target.closest('[data-tok],.whm-edge'); };
   addEventListener('pointerdown', function (e) { if (!mine(e) || e.button) return; clearTimeout(noT); grab = { x: e.clientX, y: e.clientY, id: e.pointerId, on: 0, f: null }; }, true);

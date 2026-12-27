@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Learn the chance to win from the dawns of ai-learn.js. python3 ai-fit.py <weights.js> <games.jsonl[:weight]> ... ; env H=24 hidden, EPOCHS=30
-logit = small net over the facts all islands share + per island: a base, its own facts (also times the days left) and small corrections of the shared facts.
+logit = MIX x the old points of ai.js + small net over the facts all islands share + per island: a base, its own facts (also times the days left) and small corrections of the shared facts.
 Every tenth game is held back; the report says how well the held-back games are told apart (AUC) and how sure the numbers are (log loss, base = always the island's average)."""
 import sys, json, os, re
 import numpy as np
-H = int(os.environ.get('H', 24)); EPOCHS = int(os.environ.get('EPOCHS', 12)); rng = np.random.default_rng(1)
+H = int(os.environ.get('H', 24)); EPOCHS = int(os.environ.get('EPOCHS', 12)); MIX = float(os.environ.get('MIX', 2)); rng = np.random.default_rng(1)
 rows, islands = [], {}
 for a in sys.argv[2:]:
     f, _, w = a.partition(':')
@@ -12,11 +12,11 @@ for a in sys.argv[2:]:
         g = json.loads(line)
         if g.get('err') or not g['rows']: continue
         n = len(g['rows'])
-        for x, o, left in g['rows']: rows.append((g['k'], x, o, left, g['win'], float(w or 1) / n ** .5, i % 10 == 0))
+        for x, o, left, pts in g['rows']: rows.append((g['k'], x, o, left, g['win'], float(w or 1) / n ** .5, i % 10 == 0, pts))
 keys = sorted({r[0] for r in rows}); K = {k: i for i, k in enumerate(keys)}
 names = {k: sorted({q for r in rows if r[0] == k for q in r[2]}) for k in keys}
 isl = np.array([K[r[0]] for r in rows]); X = np.nan_to_num(np.array([r[1] for r in rows], np.float32)); y = np.array([r[4] for r in rows], np.float32)
-W = np.array([r[5] for r in rows], np.float32); T = np.array([r[3] / 6 for r in rows], np.float32); held = np.array([r[6] for r in rows])
+W = np.array([r[5] for r in rows], np.float32); T = np.array([r[3] / 6 for r in rows], np.float32); held = np.array([r[6] for r in rows]); PTS = np.array([r[7] for r in rows], np.float32); pmean = np.array([PTS[isl == i].mean() for i in range(len(keys))]) * MIX; PTS = (PTS * MIX - pmean[isl]).astype(np.float32)   # the old points: a fixed first guess
 M = max(len(v) for v in names.values()); O = np.zeros((len(rows), M), np.float32)
 for i, r in enumerate(rows):
     for j, q in enumerate(names[r[0]]): O[i, j] = r[2].get(q) or 0
@@ -31,7 +31,7 @@ P = {k: v.astype(np.float32) for k, v in P.items()}
 S = float(os.environ.get('L2', 15)); L2 = dict(w1=1e-4 * S, b1=0, w2=1e-4 * S, w=4e-3 * S, ws=6e-2 * S, b=1e-4)   # per row of the batch, for own facts per row of that island
 A = {k: [np.zeros_like(v), np.zeros_like(v)] for k, v in P.items()}; step = 0
 def fwd(ix):
-    h = np.maximum(0, X[ix] @ P['w1'].T + P['b1']); s = h @ P['w2'] + (P['w'][isl[ix]] * Z[ix]).sum(1) + (P['ws'][isl[ix]] * X[ix]).sum(1) + P['b'][isl[ix]]
+    h = np.maximum(0, X[ix] @ P['w1'].T + P['b1']); s = h @ P['w2'] + (P['w'][isl[ix]] * Z[ix]).sum(1) + (P['ws'][isl[ix]] * X[ix]).sum(1) + P['b'][isl[ix]] + PTS[ix]
     return h, 1 / (1 + np.exp(-np.clip(s, -30, 30)))
 def report(ix, t):
     p = np.concatenate([fwd(c)[1] for c in np.array_split(ix, 20)]); q = np.clip(p, 1e-5, 1 - 1e-5); yy = y[ix]; b = np.clip(rate[isl[ix]], 1e-3, .999)
@@ -55,10 +55,10 @@ for ep in range(EPOCHS):
             P[k] -= lr * (m / (1 - .9 ** step)) / (np.sqrt(v / (1 - .999 ** step)) + 1e-8)
     if ep % 6 == 5 or ep == EPOCHS - 1: report(te, f'epoch {ep + 1} held back')
 R = lambda a, n=2: [int(v) if v == int(v) else v for v in np.round(np.asarray(a, float), n).tolist()]
-own = {}; P['b1'] = P['b1'] - P['w1'] @ (xm / xs); P['w1'] = P['w1'] / xs; P['b'] = P['b'] - P['ws'] @ (xm / xs); P['ws'] = P['ws'] / xs
+own = {}; P['b1'] = P['b1'] - P['w1'] @ (xm / xs); P['w1'] = P['w1'] / xs; P['b'] = P['b'] - P['ws'] @ (xm / xs) - pmean; P['ws'] = P['ws'] / xs
 P['w1'], P['ws'] = P['w1'][:, :-1], P['ws'][:, :-1]   # gifts to come: 0 in a real game
 for k, i in K.items():
     L = [j for j in range(len(names[k])) if sd[i, j] < 900]
     own[k] = dict(b=R([P['b'][i]])[0], ws=R(P['ws'][i]), names=[names[k][j] for j in L], mean=R(mean[i, L]), spread=R(np.maximum(sd[i, L], .05)), w=R(P['w'][i, L]), wt=R(P['w'][i, [M + j for j in L]]))
-js = 'AIV=' + re.sub(r'(?<![\d.])0\.', '.', json.dumps(dict(net=dict(w1=[R(r, 3) for r in P['w1']], b1=R(P['b1'], 3), w2=R(P['w2'], 3)), own=own), separators=(',', ':'))).replace('"', "'") + ';\n'
+js = 'AIV=' + re.sub(r'(?<![\d.])0\.', '.', json.dumps(dict(mix=MIX, net=dict(w1=[R(r, 3) for r in P['w1']], b1=R(P['b1'], 3), w2=R(P['w2'], 3)), own=own), separators=(',', ':'))).replace('"', "'") + ';\n'
 open(sys.argv[1], 'w').write(js); print(len(js) // 1024, 'KB')

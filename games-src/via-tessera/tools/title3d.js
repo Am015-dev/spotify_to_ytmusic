@@ -1,0 +1,11 @@
+/* The title picture of ?look=3d: the finished 3D map (small map, a game in full swing), without words. After build.py: node tools/title3d.js -> games/via-tessera/models/title3d.webp */
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http'), D = path.join(__dirname, '..'), M = path.join(D, '../../games/via-tessera');
+(async () => {
+  const srv = http.createServer((q, r) => { const u = q.url.split('?')[0], f = u === '/' ? path.join(D, 'via-tessera.html') : path.join(M, u); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': /js$/.test(f) ? 'text/javascript' : /html$/.test(f) ? 'text/html' : 'image/webp' }); r.end(fs.readFileSync(f)); }); await new Promise(r => srv.listen(0, r));
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 2048, height: 1085 } });
+  await p.goto('http://localhost:' + srv.address().port + '/?look=3d'); await p.waitForFunction(() => window.LAND3D && typeof VTUI !== 'undefined'); await p.waitForTimeout(500);
+  await p.evaluate(() => { const U = VTUI.UI; U.fast = true; U.hints = false; U.mute = true; VTUI.startGame('vs', { lvl: 'easy', seed: 8, first: 0 }); }); await p.waitForTimeout(500);
+  await p.evaluate(() => { G.pl[0].ai = 'easy'; let n = 0; while (G.phase === 'play' && n++ < 90) VT.performMove(G, VAI.choose(G, 'normal')); G.pl[0].ai = null; VTUI.render(); }); await p.waitForTimeout(2500);
+  const url = await p.evaluate(() => { LAND3D.draw(); const c = document.querySelector('#map3'), o = document.createElement('canvas'), k = c.width / c.clientWidth, w = c.clientWidth, h = c.clientHeight, x = o.getContext('2d'); o.width = 1500; o.height = 900; const sw = h * .93 * 5 / 3; x.fillStyle = '#3a2417'; x.fillRect(0, 0, 1500, 900); x.drawImage(c, (w - sw) / 2 * k, h * .035 * k, sw * k, h * .93 * k, 0, 0, 1500, 900); return o.toDataURL('image/webp', .82); });
+  const buf = Buffer.from(url.split(',')[1], 'base64'); fs.writeFileSync(path.join(M, 'models/title3d.webp'), buf); console.log('title3d.webp', buf.length, 'bytes'); await b.close(); srv.close();
+})();

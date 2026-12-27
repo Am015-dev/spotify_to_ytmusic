@@ -13,8 +13,9 @@ const GAME=(k,seed,np,gift,plans,sims,tune)=>`(()=>{UI.pause=true;UI.sim=0;AIMS=
    case 12:{const L=[...goalPath().t].filter(k=>INVENTIONS[k]&&!has(k)),B=G.inv.board.filter(k=>!has(k)),k=L.length&&any(3)?L[any(L.length)]:B[any(B.length)];if(k&&INVENTIONS[k]){push({f:'fn',k:'freeBuild',key:k});run()}break}
    case 13:case 14:G.xp.push({t:'any',src:'m_candles',uses:1});break;case 15:case 16:if(G.round>2&&G.scen!=='volcano'&&G.scen!=='sinking'){G.round--;G.ev.deck.push(...G.ev.disc.splice(0,1))}break}}};
  while(!G.over&&s++<900){if(G.q){answer(aiChoose(G.q.title,G.q.opts,G.chars[G.q.who],G.q));continue}
-  if(planOpen()){if(G.round<=last){give();if(G.q||!planOpen())continue}{const o=dawnOwn(G);rows.push([dawnShared(G).map(v=>Math.round(v*100)/100).concat(Math.round(lvl*Math.max(0,last-G.round)*100)/100),o,G.rounds-G.round+1])}
-   aiPlanBest();if(!planOpen())continue;const e=startActions();if(e){bad=e;clearPlan();for(const c of living())for(const p of allPawns().filter(p=>p.c===c.i))if(place(p.id,'rest',null))place(p.id,'camp',null);if(startActions())break}}
+  if(planOpen()){if(G.round<=last){give();if(G.q||!planOpen())continue}{const o=dawnOwn(G);rows.push([dawnShared(G).map(v=>Math.round(v*100)/100).concat(Math.round(lvl*Math.max(0,last-G.round)*100)/100),o,G.rounds-G.round+1,Math.round(dawnPts(G)*100)/100])}
+   const wild=Math.random()<.15;if(wild){AIPLANS=2;AITUNE=0}aiPlanBest();if(wild){AIPLANS=${plans};AITUNE=${tune}}   // now and then a careless day: the judge must know bad mornings too
+if(!planOpen())continue;const e=startActions();if(e){bad=e;clearPlan();for(const c of living())for(const p of allPawns().filter(p=>p.c===c.i))if(place(p.id,'rest',null))place(p.id,'camp',null);if(startActions())break}}
   else if(G.stk.length)run();else break}
  return JSON.stringify({k:'${k}',np:${np},win:G.over&&G.over.win?1:0,day:G.round,of:G.rounds,last,lvl,gift:${gift},bad,rows})})()`;
 if(process.argv[2]==='--worker'){let c,n=0;process.on('message',([k,seed,np,gift,p,s,t])=>{let r;try{if(!c||n++%25===0)c=make(seed);   // a warm engine plays twice as fast
