@@ -371,3 +371,8 @@ html:not(.desk) #rivals .many .rv .rv-k{width:20px!important;height:30px!importa
 .ovwhy .bdh{display:none}
 html.desk body .gx-main #act .autc{flex:0 1 auto;justify-content:center;flex-wrap:wrap}
 html.desk body .gx-main #act .autc .btn{flex:0 1 auto}
+/* pick lists: Skip and "Choose none" stay in view; the two Autumn buttons lie over the hand so the board keeps its size */
+#main .opt[data-k="skip"],#main .selfoot{position:sticky;bottom:-8px;z-index:2;box-shadow:0 -10px 12px rgba(60,30,10,.3)}
+#main .selfoot{display:flex;justify-content:center;padding:6px 0;background:#f0dfb2}
+html:not(.bf-w) #act:has(.autc){position:relative;z-index:6;overflow:visible;flex-wrap:nowrap;padding:1px 8px}
+html:not(.bf-w) #act .autc{position:absolute;top:100%;left:8px;right:8px}
