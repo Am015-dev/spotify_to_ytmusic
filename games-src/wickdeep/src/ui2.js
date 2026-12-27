@@ -406,7 +406,7 @@ function showFig(f) {
   if (st) D.statTraits(Object.assign({}, st, { shd: 0 })).forEach(function (x) { lines.push(x); });
   if (f.kind === 'boss') { if (D.BOSS[f.type].imm.length) lines.push('Immune: ' + condWords(D.BOSS[f.type].imm)); (D.BOSS[f.type].sp || []).forEach(function (s, i) { lines.push('Special ' + (i + 1) + ': ' + s.text); }); }
   var md = G.md[f.type]; if (md && md.cur != null) { var mc = D.MDECK[md.fam][md.cur]; lines.push('This round (' + mc.i + '): ' + monCardText(f.type, mc)); }
-  var tip = f.kind === 'mon' ? D.MON[f.type].tip : f.kind === 'boss' ? D.BOSS[f.type].tip : f.tag === 'fan' ? f.team === 'h' ? 'Shouts for the Bellringer.' : 'Shouts for the foes. Strike or heal him ' + f.hp + ' more, and he changes sides.' : f.kind === 'obj' ? 'Smash it to win.' : 'Your ally.';
+  var tip = f.kind === 'mon' ? D.monTip(f.type, G.L) : f.kind === 'boss' ? D.BOSS[f.type].tip : f.tag === 'fan' ? f.team === 'h' ? 'Shouts for the Bellringer.' : 'Shouts for the foes. Strike or heal him ' + f.hp + ' more, and he changes sides.' : f.kind === 'obj' ? 'Smash it to win.' : 'Your ally.';
   showInsp(figName(f), lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + (conds.length ? '<p>' + conds.map(esc).join('<br>') + '</p>' : '') + '<p style="color:var(--dim)">' + esc(tip) + '</p>');
 }
 // what a lasting card still does: its lasting half, and how many uses are left
@@ -634,7 +634,7 @@ var sum = e.base + (e.x2 ? ' × 2' : cards[0].filter(function (x) { return x !==
     case 'dmg': v = vf(e.id); var hp0 = v ? v.hp : e.hp + e.n; await say(nm(e.id) + ' loses ' + e.n + ' HP: ' + hp0 + ' to ' + Math.max(0, e.hp), null, e.id, { ms: 1200 }); if (v) v.hp = e.hp; float(e.id, '−' + e.n, 'dmg' + (UI.lastCrit ? ' crit' : '')); UI.lastCrit = false; if (v) { v.flash = 1; draw(); await sleep(speed(90)); v.flash = 0; } draw(); try { GX.buzz && GX.buzz(20); } catch (x) { } return sleep(speed(150));
     case 'heal': v = vf(e.id); if (e.n > 0) await say(nm(e.id) + ' heals ' + e.n + ' HP', e.id); if (v) v.hp = Math.min(v.max, v.hp + e.n); if (e.n > 0) { float(e.id, '+' + e.n, 'heal'); var hp = toScreen((v || E.fig(G, e.id) || {}).pos || '0,0'); FX.play('heal', hp.x, hp.y + CAM.z * 0.5, { count: 8 }); WDFeel.heal(hp.x, hp.y); sfx('heal'); } draw(); return sleep(speed(e.n > 0 ? 300 : 0));
     case 'cure': float(e.id, 'Cured', 'heal'); v = vf(e.id); if (v) { delete v.cond.poi; delete v.cond.wnd; } return;
-    case 'die': v = vf(e.id); await say(figName(v || { kind: e.kind, type: e.type }) + ' is defeated', null, e.id); float(e.id, 'Down', 'info'); if (v && v.pos && WDFeel.on()) { var ds = toScreen(v.pos); WDFeel.dissolve(ds.x, ds.y, sprite(figTile(v), figTint(v)), v.kind === 'boss' ? 1.45 : 1); } if (v && v.team === 'm') toast(figName(v) + ' defeated!'); sfx('die'); if (UI.view) delete UI.view.m[e.id]; draw(); logLine(figName(v || { kind: e.kind, type: e.type }) + ' is defeated.'); return sleep(speed(WDFeel.on() ? 600 : 250));
+    case 'die': v = vf(e.id); await say(figName(v || { kind: e.kind, type: e.type }) + ' is defeated', null, e.id); float(e.id, 'Down', 'info'); if (v && v.pos && WDFeel.on()) { var ds = toScreen(v.pos); WDFeel.dissolve(ds.x, ds.y, sprite(figTile(v), figTint(v)), v.kind === 'boss' ? 1.45 : 1); } if (v && v.team === 'm') toast(figName(v) + ' defeated!'); if (v && v.team === 'm' && v.kind === 'mon' && !v.summoned && !G.nocoin && !UI.toldCoin) { UI.toldCoin = 1; await say('It drops a coin: end your turn on it to pick it up' + (G.sc && (D.SCEN[G.sc].reward || {}).noGold ? ' (worth nothing this time)' : ''), null, v.id, { ms: 2600 }); } sfx('die'); if (UI.view) delete UI.view.m[e.id]; draw(); logLine(figName(v || { kind: e.kind, type: e.type }) + ' is defeated.'); return sleep(speed(WDFeel.on() ? 600 : 250));
     case 'exh': if (e.why === 'away') { await say(nm(e.id) + ' is out, safe and sound', e.id, null, { ms: 1500 }); if (UI.view) delete UI.view.m[e.id]; logLine(figName(E.fig(G, e.id)) + ' got out.'); draw(); return; }
       await say(nm(e.id) + ' is out of the fight', null, e.id, { ms: 1800 }); if (UI.view) delete UI.view.m[e.id]; f = E.fig(G, e.id); toast(figName(f) + ' is out!'); logLine(figName(f) + ' is exhausted.'); sfx('die'); draw(); return sleep(speed(600));
     case 'cond': v = vf(e.id); await say(nm(e.id) + ': ' + D.COND_NAME[e.c] + '. ' + (D.COND_TIP[e.c] || ''), null, e.id, { ms: 1500 }); if (v) v.cond[e.c] = 1; float(e.id, D.COND_NAME[e.c], 'info'); draw(); return sleep(speed(120));
@@ -660,6 +660,7 @@ var sum = e.base + (e.x2 ? ' × 2' : cards[0].filter(function (x) { return x !==
     case 'bless1': await say(nm(e.id) + ' gets a bless card: ×2, once', e.id); return;
     case 'dig': case 'heap': { var dp = toScreen(e.k); await say(nm(e.id) + (e.e === 'dig' ? ' breaks the obstacle' : ' sets the Black Lantern'), e.id, null, { path: [e.k] }); FX.play('impact', dp.x, dp.y, {}); sfx('hit'); draw(); return; }
     case 'mktrap': await say(nm(e.id) + ' sets a trap', e.id, null, { path: [e.k] }); sfx('door'); draw(); return;
+    case 'noatk': { var why = nm(e.id) + (e.dis ? ' is disarmed: no attack' : ': no hero in reach, so no attack'); logLine(why + '.'); await say(why, e.id, null, { ms: 1400 }); return; }
     case 'devil': UI.devilK = e.k; sfx('step'); await say('The Soot Whirl turns', null, null, { path: [e.k], ms: 700 }); draw(); return;
     case 'burst': { var bp = toScreen(e.k); await say('It bursts: ' + e.n + ' damage to everybody next to it', null, null, { path: [e.k] }); FX.play('impact', bp.x, bp.y, {}); sfx('hit'); return; }
     case 'mood': { var mt = (/^t/.test(e.k) && TMOODS[e.k.slice(1)]) || MOODS[e.k]; mt = mt && mt.replace(/\bv\b/, e.v); if (mt) await say(nm(e.id) + ': ' + (vf(e.id) && vf(e.id).team === 'm' ? mt.replace('attacks you', 'attacks it') : mt), e.id, null, { ms: 1400 }); return; }
@@ -749,7 +750,7 @@ var TURN = (function () {
   }
   function foeInfo(t) {
     var d = G.md[t], cur = G.phase === 'turns' && d.cur != null ? D.MDECK[d.fam][d.cur] : null, f = shown(), l = f && G.phase === 'select' ? lead(f) : null, w = function (c) { return '<li' + (l != null && c.i < l ? ' class="fast"' : '') + '><b>' + c.i + '</b> ' + esc(foeWords(t, c)) + '</li>'; };
-    showInsp(foe(t).n + (cur ? ' acts at ' + cur.i : (foeCards(t).length > 1 ? ' turns over one of these' : ' acts at ' + foeCards(t)[0].i)), cur ? '<ul class="fcl">' + w(cur) + '</ul>' : '<ul class="fcl">' + foeCards(t).map(w).join('') + '</ul>' + (l != null ? '<p>Red: faster than your ' + l + '.</p>' : ''));
+    showInsp(foe(t).n + (cur ? ' acts at ' + cur.i : (foeCards(t).length > 1 ? ' turns over one of these' : ' acts at ' + foeCards(t)[0].i)), cur ? '<ul class="fcl">' + w(cur) + '</ul>' : (foeCards(t).length > 1 ? '<p>Acts somewhere from ' + foeCards(t)[0].i + ' to ' + foeCards(t)[foeCards(t).length - 1].i + '.</p>' : '') + '<ul class="fcl">' + foeCards(t).map(w).join('') + '</ul>' + (l != null ? '<p>Red: faster than your ' + l + '.</p>' : ''));
   }
   // ---------- 5. two heroes fit together ----------
   function uses(c) { var C = D.CARD[c]; return E.parse(C.top).concat(E.parse(C.bot)).map(function (a) { return a.use && a.use.e; }).filter(Boolean); }
@@ -791,7 +792,7 @@ var TURN = (function () {
   // ---------- 3. I aim, I turn my own card ----------
   function deckWords(f) {
     var d = f.amd.draw.length ? f.amd.draw : f.amd.disc, up = 0, dn = 0, miss = 0; d.forEach(function (c) { if (c.v === 'null') miss++; else if (c.v === 'x2' || c.v > 0 || c.roll) up++; else if (c.v < 0) dn++; });
-    return d.length + ' cards: ' + up + ' better, ' + dn + ' worse, ' + miss + ' miss';
+    return d.length + ' luck cards: ' + up + ' better, ' + dn + ' worse, ' + miss + ' miss';
   }
   function aimDock(f) {
     var A = G.ask, tr = $('tray'), key = JSON.stringify([A.ids, G.act.i, G.act.used]); if (UI.aimK !== key) { UI.aimK = key; UI.aim = null; }
@@ -802,7 +803,7 @@ var TURN = (function () {
     UI.hl = { a: f.id, t: t.id };
     setPrompt('Turn your card to hit ' + figName(t) + '.', (E.canClap(G, f) ? [{ t: 'Throw the Clapper +3', id: 'clapbtn', fn: function () { var keep = UI.aim; doMove({ t: 'clap' }); UI.aim = keep; if (!UI.busy) renderDock(); } }] : []).concat([{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]));
     tr.innerHTML = ''; tr.className = 'aimp'; b.type = 'button'; b.id = 'mycard'; b.className = 'mback'; b.innerHTML = '<span>Turn</span>'; b.setAttribute('aria-label', 'Turn your modifier card to hit ' + figName(t)); b.addEventListener('click', turnCard);
-    w.className = 'aimt'; w.innerHTML = '<b>Attack ' + h.base + (h.sh ? ' against shield ' + h.sh : '') + '</b><span>' + esc(figName(t)) + ' has ' + t.hp + ' HP</span><span>Your ' + deckWords(f) + '</span>' + (h.mode ? '<span>' + (h.mode > 0 ? 'Advantage: turn 2, the better counts' : (h.near ? 'Too close to shoot well' : 'Muddled') + ': turn 2, the worse counts') + '</span>' : '') + (E.dist(f.pos, t.pos) === 1 && back(t) ? '<span class="warn">It hits back for ' + back(t) + '</span>' : '');
+    w.className = 'aimt'; w.innerHTML = '<b>Attack ' + h.base + (h.sh ? ' against shield ' + h.sh : '') + '</b><span>' + esc(figName(t)) + ' has ' + t.hp + ' HP</span><span>Every attack draws 1 of your ' + deckWords(f) + '</span>' + (h.mode ? '<span>' + (h.mode > 0 ? 'Advantage: turn 2, the better counts' : (h.near ? 'Too close to shoot well' : 'Muddled') + ': turn 2, the worse counts') + '</span>' : '') + (E.dist(f.pos, t.pos) === 1 && back(t) ? '<span class="warn">It hits back for ' + back(t) + '</span>' : '');
     tr.appendChild(b); tr.appendChild(w); if (items) tr.appendChild(items);
   }
   function back(t) { var s = t.kind === 'mon' ? D.monStats(t.type, G.L, t.elite).ret : t.kind === 'boss' ? D.BOSS[t.type].ret : 0; return (s || 0) + (t.rnd.ret || 0); }
@@ -820,7 +821,7 @@ var TURN = (function () {
     if (A.h === 'sel') { var s = shown(); if (UI.restA === s.id && s.disc.length > 1) return restDock(s); markCards(s); var rb = $('lrbtn'); if (rb) { var n = rb.cloneNode(true); rb.replaceWith(n); n.addEventListener('click', function () { UI.restA = s.id; renderDock(); }); } swapSlots(s); }
     else if (A.h === 'end') { setPrompt(hn(f) + (steps ? ': walk on, or end your turn.' : ': end your turn.'), [{ t: 'End turn', cls: 'go', id: 'endbtn', fn: function () { doMove({ t: 'endturn' }); } }]); itemsCol(f); }
     else if (A.h === 'srest2') $('prompt').textContent = 'By chance you lose ' + D.CARD[A.pick].n + (E.validMoves(G).length > 1 ? '. Or pay 1 HP for another.' : '.');
-    else if (A.h === 'place') { UI.hl = { a: A.m, t: A.foc }; setPrompt('Tap the tile where ' + figName(E.fig(G, A.m)) + ' stops.', []); if (UI.foeT && !isDeskUI()) foeCard(); }
+    else if (A.h === 'place') { UI.hl = { a: A.m, t: A.foc }; setPrompt('Two tiles are equally near. You choose where ' + figName(E.fig(G, A.m)) + ' stops.', []); if (UI.foeT && !isDeskUI()) foeCard(); }
     else if (A.h === 'mtie') setPrompt('Both foe groups act at ' + G.order[A.at].init + '. Who goes first?', A.ts.map(function (t) { return { t: foe(t).n, fn: function () { doMove({ t: 'mt', mt: t }); } }; }));
     else if (A.h === 'target') { if (!A.ids.length) $('prompt').textContent = hn(f) + (steps ? ': nobody in reach. Walk closer, or skip.' : ': nobody in reach. Skip.'); aimDock(f); }
     else if (A.h === 'push') $('prompt').textContent = (A.dir > 0 ? 'Push ' : 'Pull ') + figName(E.fig(G, A.t)) + ': choose the tile' + (A.n > 1 ? ', ' + A.n + ' steps.' : '.');
