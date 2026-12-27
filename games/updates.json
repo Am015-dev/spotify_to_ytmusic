@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "stitchwise",
+  "title": "The paper rival plays the printed cards",
+  "items": [
+   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
+   "Boxes and cards: see every piece, box by box"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "wildhaven",
   "title": "Redrawn Maps, as printed",
   "items": [
