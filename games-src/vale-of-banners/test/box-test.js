@@ -23,6 +23,7 @@ R('points run on past 100 and 200', () => { const G = g0({}), p = G.P[0]; p.vp =
 R('the tenth estate of later printings: the published mix, a keep on the 6 in the middle', () => { const m = VB.MAPS[9]; is(['castle', 'mine', 'know', 'bld', 'pas', 'ship'].map(c => m.COLCOUNT[c]), [4, 3, 6, 12, 6, 6]); is([m.CELLS[m.HOME].num, m.CELLS[m.HOME].q, m.CELLS[m.HOME].r], [6, 0, 0]); });
 
 box('x1');
+R('the printed plans (content/estates.json), space by space', () => { const C = { C: 'C', M: 'M', K: 'K', B: 'B', P: 'P', S: 'S' }, W = require('../content/estates.json').estates; is(W.map(e => VB.ESTATES.filter(x => x[0] === e.estate).map(x => [x[2], x[3] || VB.NUMS.join(' ')].join('|'))[0]), W.map(e => e.spaces + '|' + e.dice)); });
 R('everybody gets a random one of the eight more estates', () => { for (let s = 0; s < 20; s++) { const L = VB.newGame({ n: 4, seed: s, box: { x1: 1 } }).P.map(p => p.map); is([L.every(x => x >= 11 && x <= 18), new Set(L).size], [true, 4]); } });
 R('option: a tile needs a keep beside it, or built spaces of its own colour up to one; a new keep does not', () => {
   const G = g0({ x1: 1, x1o: 1 }), p = G.P[0], cells = C(G); p.estate = {}; const k = VB.mapOf(p).KEEPS[0]; p.estate[k] = tile('castle'); const a = cells[k].nb.map(x => cells[x]).find(c => c.col !== 'castle' && c.nb.some(x => cells[x].col !== c.col && cells[x].col !== 'castle' && !cells[x].nb.includes(k) && x !== k && !cells[x].nb.some(y => cells[y].col === 'castle' && p.estate[y])));
