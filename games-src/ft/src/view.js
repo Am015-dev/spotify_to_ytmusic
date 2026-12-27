@@ -116,7 +116,7 @@ function render(){if(G&&!UI.modal)document.documentElement.setAttribute('data-gx
   if(!G){document.body.classList.add('nogame');renderModal();return}document.body.classList.remove('nogame');layout();const L=lights(),mp=viewP();
   put('#round',`Round ${G.round}${JR.on&&JR.st&&JR.st.tw.limit?' of '+JR.st.tw.limit:''}${G.endTrig&&!G.over?' <b>last round</b>':''}`);put('#goal',JR.on&&JR.st?`<b>${jName(JR.st)}</b> ${esc(jGoalShort(JR.st))}`:'');
   $('#foes').dataset.n=G.pl.length-1;put('#foes',G.pl.filter(p=>p!==mp).map(p=>matHtml(p,L)).join(''));put('#mine',matHtml(mp,L,UI.mode==='pc'));
-  put('#bids',bidsHtml(L));put('#market',marketHtml(L));put('#djinns',djinnsHtml(L));put('#piles',pilesHtml());put('#edges',edgesHtml(L));renderGrid(L);renderTray(L);
+  put('#bids',bidsHtml(L));put('#market',marketHtml(L));put('#djinns',djinnsHtml(L));put('#piles',pilesHtml());put('#edges',edgesHtml(L));renderGrid(L);if(window.BOARD3)BOARD3.sync(L);renderTray(L);
   document.body.dataset.sheet=UI.mode==='pc'?'':UI.sheet||'';document.body.classList.toggle('jr',JR.on);document.body.dataset.frame=JR.on?jS().skin:'';renderModal();animate();UI.last=capture();overCheck();autoStep()}
 function renderTray(L){const t=tray(L||lights()),home=$(UI.mode==='side'||(UI.mode==='ph'&&UI.sheet)?'#tbl':'#brd');if($('#tray').parentNode!==home)home.append($('#tray'));   // under an open sheet the line goes below it
   $('#tray').classList.toggle('two',!!t.two);$('#tray').classList.toggle('col',t.two===2);put('#tray',`<div class="say${t.cls?' '+t.cls:''}${UI.mode==='ph'&&UI.sheet?' low':''}">${t.who||''}<p>${t.text}</p>${t.pts!=null?`<b class="pts${t.pts<0?' less':''}">${t.pts>=0?'+':'−'}${Math.abs(t.pts)}<small> point${Math.abs(t.pts)===1?'':'s'}</small></b>`:''}${t.ok||''}</div>${t.btns?`<div class="btns">${t.pre||''}${t.btns}</div>`:''}`)}
@@ -140,8 +140,8 @@ function animate(){const L=UI.last,ev=UI.fx.slice(UI.fxSeen);UI.fxSeen=UI.fx.len
   const was=UI.act0;UI.act0=G.act?{c:G.act.color,n:G.act.n,e:G.act.tile}:UI.act0;
   for(const f of ev){if(FXS[f.t]&&typeof sfx==='function')sfx(FXS[f.t]);if(!L||L.seed!==G.seed||UI.replaying)continue;const tile=i=>rc($(`#grid [data-tile="${i}"]`)),S=UI.mode==='pc'?56:40;
     if(f.t==='bid'){const x=G.bids.length?G.bids[G.bids.length-1]:G.order.length&&UI.lastBid;const s=track().find(q=>q.b&&x&&q.b.n===x.n);const e=s&&$(`${UI.mode==='pc'?'#bids':UI.sheet==='bids'?'#bids':'#tray'} [data-spot="${s.s}"] .mk`)||$('#edges .mk');if(e){fly(pic('token-camel-'+f.x),seatEl(f.x,'camel'),rc(e),{size:S,end:1});hideTill(e)}}
-    else if(f.t==='drop'&&G.board[f.x]){const p=UI.prevAt!=null?tile(UI.prevAt):null,c=UI.dropC;if(p&&c){fly(pawn(c),p,tile(f.x),{size:S,ms:420,end:1})}}
-    else if(f.t==='take'&&UI.act0){for(let i=0;i<UI.act0.n;i++)fly(pawn(UI.act0.c),tile(f.x),seatEl(G.cur,UI.act0.c),{size:S,delay:T(200+i*120),gone:!['vizier','elder','artisan'].includes(UI.act0.c)})}
+    else if(f.t==='drop'&&G.board[f.x]){const p=UI.prevAt!=null?tile(UI.prevAt):null,c=UI.dropC;if(p&&c){fly(pawn(c),p,tile(f.x),{size:S,ms:420,end:1,cls:'walk'})}}
+    else if(f.t==='take'&&UI.act0){const a=UI.act0,at=tile(f.x),to=seatEl(G.cur,a.c),off=()=>{for(let i=0;i<a.n;i++)fly(pawn(a.c),at,to,{size:S,delay:T(200+i*120),gone:!['vizier','elder','artisan'].includes(a.c)})};if(window.BOARD3&&BOARD3.on)setTimeout(off,T(430));else off()}
     else if(f.t==='camel'){const e=$(`#grid [data-tile="${f.x}"] .own`);fly(pic(`token-${f.w==='tent'?'tent':'camel'}-${f.p}`),seatEl(f.p,'camel'),tile(f.x),{size:S,delay:T(300),end:1});hideTill(e,900)}
     else if(f.t==='build'){const e=$(`#grid [data-tile="${f.x}"] .built`);fly(pic(f.w==='pal'?'token-palace':'token-palm'),rc($(`#piles [data-info="${f.w==='pal'?'palace':'palm'}"]`))||seatEl(G.cur,'coin'),tile(f.x),{size:S,end:1});hideTill(e)}
     else if(f.t==='coins')for(let i=0;i<4;i++)fly(pic('icon-coin'),was||UI.act0?tile((UI.act0||was).e):null,seatEl(G.cur,'coin'),{size:34,delay:T(i*90)});
