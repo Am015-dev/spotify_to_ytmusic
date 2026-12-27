@@ -1,8 +1,8 @@
-/* Wildhaven in 3D, part 2: the zoo map as a model (?look=3d, loaded by look3d.js). Drawing only: it reads the state, the plan and the drawn map that
+/* Wildhaven in 3D, part 2: the zoo map as a model (the normal look, loaded by look3d.js). Drawing only: it reads the state, the plan and the drawn map that
    table.js hands over in mapInto(), and never writes a rule. The drawn map stays where it is, unseen, stretched to the same view: every tap, lesson
    ring and tooltip goes the way it always went. The camera is straight and still: no perspective, no flights; a space is where it is.
    WH3.tall(h) = the height the model needs for a map of height h; WH3.show(...) = draw this board now. Placing a building: place3d.js. */
-(function (W3) { 'use strict';
+(function (W3) { 'use strict'; if (window.GXL3 && !GXL3.may()) return;
   var T = W3.T, S = .8, C = .6, HEAD = 10, FOOT = 5, HR = 23, HH = HR * Math.sqrt(3), root = document.getElementById('wht') || document.body;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, R = null, scene, cam, sun, box = null, cv = null, over = null, now = 0, cur = null, frames = 0, slowN = 0, slow = false, raf = 0, shade = true, dead = false, seen = {}, live = null, asks = [], still = {}, beat = 0;
   var MEAD = [['#b4dc88', '#8fc266'], ['#f6cf8c', '#e0ad5c'], ['#d9c8ec', '#b49cd3'], ['#b0e0d4', '#7cc0b0']];
@@ -23,7 +23,7 @@
   function start3() {
     cv = document.createElement('canvas'); cv.className = 'wh3-cv'; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
     R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); R.outputColorSpace = T.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false;
-    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); dead = true; leave(); if (window.WHP && WHP.game()) WHP.render(); });
+    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (window.GXL3) GXL3.lost(); dead = true; leave(); if (window.WHP && WHP.game()) WHP.render(); });
     scene = new T.Scene(); cam = new T.OrthographicCamera(-1, 1, 1, -1, 1, 2000);
     sun = new T.DirectionalLight(new T.Color(.31, .35, .26), Math.PI); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0012; sun.shadow.normalBias = .5; sun.shadow.radius = 3; scene.add(sun, sun.target);
     scene.add(new T.HemisphereLight(new T.Color(.7, .66, .75), new T.Color(.54, .47, .58), Math.PI));
@@ -243,11 +243,12 @@
   function turn3(t) {
     raf = requestAnimationFrame(turn3); if (!R) return; var dt = Math.min(.1, (t - last) / 1000 || 0), hid = document.getElementById('wht'); if (!hid || hid.hidden) { if (!box) return; leave(); return; }
     if (!box || !box.isConnected || !box.offsetWidth) return; var busy = W3.busy || bills.list.some(function (b) { return b.t0; }); if (!busy && t - last < 30) return; if (innerWidth < 1024 && document.querySelector('.gx-drawer.on')) { last = t; return; }   // 30 pictures a second are plenty for a stroll
-    asks3(); last = t; now += dt; if (calm && !busy && !shade && !W3.busy) return; draw3(dt);
+    asks3(); last = t; now += dt; if (calm && !busy && !shade && !W3.busy) return; draw3(dt); if (window.GXL3) GXL3.frame();
     if (dt && ++frames > 12) { slowN = dt > .05 ? slowN + 1 : Math.max(0, slowN - 1); if (slowN > 25) slow = true; }
   }
   W3.tall = tall3; W3.takes = function (host) { return !dead && !!host.closest('.wht-center'); }; W3.show = function () { try { show.apply(null, arguments); } catch (e) { console.error(e); dead = true; var s = arguments[1]; leave(); s.removeAttribute('preserveAspectRatio'); setTimeout(function () { WHP.render(); }, 0); } };
   W3.paints = function () { return paints({}); }; W3.piece = piece3; W3.ground = ground3; W3.pixel = pixel3; W3.leave = leave; Object.defineProperty(W3, 'cur', { get: function () { return cur; } }); Object.defineProperty(W3, 'box', { get: function () { return box; } }); Object.defineProperty(W3, 'over', { get: function () { return over; } });
+  if (window.GXL3) GXL3.run(function () { leave(); dead = true; if (window.WHP && WHP.game()) WHP.render(); }, function () { return !!(W3.busy || bills.list.some(function (b) { return b.t0; })); });
   W3.redraw = function () { shade = true; draw3(0); }; W3.info = function () { return { calls: R.info.render.calls, tris: R.info.render.triangles, people: crowd.n, ratio: R.getPixelRatio() }; }; W3.R = function () { return { r: R, scene: scene, cam: cam }; };
   if (window.WHP && WHP.game()) WHP.render();
 })(WH3);

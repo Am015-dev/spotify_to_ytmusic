@@ -1,7 +1,7 @@
-/* Wildhaven in 3D, part 4: the journey's valley (?look=3d). valley.js plans the scenery as always (what stands where) and hands the list over; here the trees,
+/* Wildhaven in 3D, part 4: the journey's valley (the normal look). valley.js plans the scenery as always (what stands where) and hands the list over; here the trees,
    houses, tents, pens and wheels of that list are built from the clay of clay3d.js, drawn ONCE by a renderer of their own and laid into the map as pictures.
    Nothing turns, nothing keeps running: the road, the stops, the signs, the people and the animals are the ones of the drawn map, on top. */
-(function (W3) { 'use strict';
+(function (W3) { 'use strict'; if (window.GXL3 && !GXL3.may()) return;
   var T = W3.T, S = .8, C = .6, W = '#fffaf0', tone = W3.tone;
   // ---- one maker per thing; feet on 0,0, sizes in the units of the drawn valley
   function tree5(col) { return function (c) { c.cyl(0, 0, 0, 3.2, 16, '#a9754a', .8, 6).ball(0, 32, 0, 15, col, 14, 0, 7).ball(-8, 26, 5, 10, tone(col, .14), 0, 0, 6).ball(8, 26, 3, 9, tone(col, -.05), 0, 0, 6); }; }
