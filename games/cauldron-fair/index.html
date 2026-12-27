@@ -1357,6 +1357,10 @@ body:has(#patsheet) .gxh-finger{display:none!important}
 .xtx{display:flex;flex-direction:column;min-width:0;text-align:left}.xnote{font-size:14px;font-weight:700}.xdesc{margin:0;font-size:14px;line-height:1.25}
 @media (max-height:450px){.ttl .logo{margin:0}.ttl .tag{display:none}.ttl .tbtns{gap:4px}.ttl .tbtn{min-height:44px;padding-top:4px;padding-bottom:4px}.ttl .tsegs,.ttl .tsec{margin:0}}
 
+/* rack, second side: the button that turns leftover coins into points */
+.shopfoot .btn.svp{flex:0 0 auto;min-height:56px;min-width:0;padding-inline:8px;margin:0;font-size:15px}
+.shopfoot .btn.svp[aria-pressed=true]{outline:3px solid #f2b83a}
+
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
   --gxc-go:#c9662a;--gxc-go-ink:#fff8ec;--gxc-gold:#f2b93b;--gxc-a1:#4f8a4b;--gxc-a2:#c07a2c;--gxc-a3:#8e3b46;--gxc-road:#b98a52;--gxc-radius:16px;
@@ -5014,7 +5018,7 @@ fn mainFragment(
     id: 'cf-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 5, when: function () { return booted() && typeof BXP !== 'undefined'; },
     setup: function () { showStart(); setAunts(optObj(), 1); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
     checks: [
-      { kind: 'fn', name: 'only the two known gaps are missing', fn: function () { var m = BXP.missing().join(' | '); return m === 'Night Distillers 24 of 33 chips, pages and cards | Exchange Rack 13 of 26 glasses' || m; } },
+      { kind: 'fn', name: 'every box holds the printed cards', fn: function () { var m = BXP.missing().join(' | '); return !m || m; } },
       { kind: 'tap', sel: '.bplist [data-bpsw="x2"]', name: 'leave one box out', state: function () { return !!optObj().aunts; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
       { kind: 'tap', sel: '[data-bpbox="x2"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b >= 47 || b + ' cards shown'; } },
       { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }]
@@ -7779,6 +7783,8 @@ var FORTUNE = [
 var TUBES = ['', 'ruby', 'vp1', 'B1', 'vp2', 'K1', 'vp2', 'R2', 'vp3', 'P1', 'vp3', 'Y4', 'vp4'];
 // box x1, the Exchange Rack (switch opts.rack; never with the tubes, both use the second droplet): at the end all own chip numbers are divided by the number of the glass
 var RACK = [15, 13, 11, 9, 7, 6, 5, 5, 4, 4, 3, 3, 2];
+// the second side: no end scoring by chips; instead every shopping visit sells points, one for the number at your glass
+var RACK2 = [12, 10, 9, 8, 7, 6, 5, 5, 4, 4, 3, 3, 2];
 var DIE = ['vp1', 'vp1', 'vp2', 'ruby', 'drop', 'orange'];   // guessed: the rules list five outcomes for six faces; the fan tool repeats 1 VP
 var DIE_TEXT = { vp1: '1 victory point', vp2: '2 victory points', ruby: '1 ruby', drop: 'droplet one space', orange: 'a Marrow chip in your bag' };
 
@@ -7842,6 +7848,15 @@ var X3 = {
     { id: 'tooth', name: 'Long Tooth', text: 'Right after the brew, buy one more chip for the coins in your glass.', glass: ['', 'rat', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n10', 'n12', 'n14'] }
   ],
   fortune: [
+    { id: 'auntguest', kind: 'blue', both: 1, name: 'A Visiting Aunt', text: 'Turn up one aunt who is not in this game. Everyone may use her once today, free.' },
+    { id: 'twofold', kind: 'blue', name: 'Two for One', text: 'Buy 2 chips today and you get a second copy of the cheaper one free.' },
+    { id: 'redoffer', kind: 'purple', name: 'Red Offer', text: 'Either take 1 ruby, roll the bonus die once and move your rat stone 3 further, or take a red 2.' },
+    { id: 'nosy', kind: 'purple', name: 'Nosy Neighbour', text: 'Choose: your left neighbour removes a white 1 from their bag for good, or takes any chip they like from the supply.' },
+    { id: 'rattrade', kind: 'purple', name: 'Rat Trade', text: 'You may move your rat stone back 2, 4 or 6 to take any 1, 2 or 4 chip, not purple.' },
+    { id: 'rubydraw', kind: 'purple', name: 'Ruby Draw', text: 'Everyone draws 1 chip, takes as many rubies as its number and puts it back.' },
+    { id: 'rathire', kind: 'purple', name: 'Rats for Hire', text: 'You may pay 1 ruby to move your rat stone 1 further, up to 3 times.' },
+    { id: 'kindreturn', kind: 'blue', name: 'Kind Return', text: 'While your pot has not exploded you may, once, put your white 3 back in the bag at any time. Your left neighbour then gets 2 rubies.' },
+    { id: 'ratcoin', kind: 'blue', name: 'Rat Coppers', text: 'When shopping, you have 1 coin more for each rat tail between you and the leader.' },
     { id: 'lastdrop', kind: 'blue', name: 'The Last Drop', text: 'Today your essence rises by the number of the last chip in your pot.' },
     { id: 'bestnose', kind: 'blue', name: 'The Best Nose', text: 'Most essence tonight? Roll the bonus die, or fill your flask. Ties all may.' },
     { id: 'pennyworth', kind: 'purple', both: 1, name: 'A Penny\'s Worth', text: 'You may hand in one aunt\'s penny for any chip you like.' },
@@ -7865,7 +7880,7 @@ CF.DATA = {
   game: 'Cauldron Fair', rounds: 9, limit: 7, maxPlayers: 4, LAST_CHIP: 52, SPOON: 53, TRACK_LEN: 54,
   COINS: COINS, VP: VP, RUBY: RUBY, RUBY_AT: RUBY_AT,
   COLORS: COLORS, SUPPLY: SUPPLY, START_BAG: START_BAG, SHOP_COLORS: SHOP_COLORS, BOOK_ROUND: BOOK_ROUND,
-  BOOKS: BOOKS, SET_NAMES: SET_NAMES, FORTUNE: FORTUNE, DIE: DIE, DIE_TEXT: DIE_TEXT, TUBES: TUBES, RACK: RACK, CHARS: CHARS, X2: X2, X3: X3,
+  BOOKS: BOOKS, SET_NAMES: SET_NAMES, FORTUNE: FORTUNE, DIE: DIE, DIE_TEXT: DIE_TEXT, TUBES: TUBES, RACK: RACK, RACK2: RACK2, CHARS: CHARS, X2: X2, X3: X3,
   startRubies: 1, dropletCost: 2, flaskCost: 2, endCoinsPerVp: 5, endRubiesPerVp: 2, extraWhiteRound: 6,
   rubySpend: 2,
   // rat tails on the printed 50-space loop: between n and n+1 for n = 1, 4, 7 and every even n from 10 to 48
@@ -7907,6 +7922,10 @@ function use(G, k, n) { G.used[k] = (G.used[k] || 0) + (n === undefined ? 1 : n)
 // ---------- small helpers ----------
 const aunts = G => !!G.opts.aunts;                  // box x2 is in the game
 const still = G => !!G.opts.still;                  // box x3 is in the game
+const rackOf = G => G.opts.rackShop ? D.RACK2 : D.RACK;
+// the aunts seat p may still use of colour k: the table's own (a penny) and today's visiting one (free, card "A Visiting Aunt")
+const tiles = (G, p, k) => { const o = []; if (p.pen && p.pen[k]) o.push(G.aunts[k]); if (p.guest && G.guest && G.guest.k === k) o.push(G.guest.n); return o; };
+const may = (G, p, k, n) => tiles(G, p, k).indexOf(n) >= 0;
 const cardsOf = G => (G.rule && G.rule.deck === 'day' ? D.FORTUNE.filter(f => f.kind === 'blue') : D.FORTUNE).concat(still(G) ? D.X3.fortune.filter(f => !f.both || aunts(G)) : []);
 const PAT = {}; D.X3.patients.forEach(x => { PAT[x.id] = x; });
 const bookOf = (G, c) => c === 'O' ? D.BOOKS.O[aunts(G) ? 1 : 0] : c === 'K' ? D.BOOKS.K[G.sets.K || 0] : D.BOOKS[c][G.sets[c]];
@@ -7954,7 +7973,7 @@ function newGame(o) {
   o = o || {};
   const np = Math.max(2, Math.min(o.aunts ? 5 : 4, (o.players | 0) || 2));
   const seed = (o.seed === undefined ? Date.now() : o.seed) | 0;
-  const G = { v: 1, np, seed, rng: seed, round: 1, phase: 'prep', start: 0, sets: {}, supply: null, nextId: 1, fdeck: [], fcard: null, fdisc: [], players: [], log: [], logN: 0, events: [], evN: 0, used: {}, hist: [], rep: null, over: false, winner: -1, winners: [], winText: '', ev: null, shopSeat: -1, opts: { setMode: o.setMode || 1, guided: !!o.guided, tubes: !!o.tubes, ...(o.rack && !o.tubes ? { rack: true } : {}), ...(o.aunts ? { aunts: true } : {}), ...(o.still ? { still: true } : {}) }, force: o.firstCard || null, last: o.length ? Math.max(1, Math.min(D.rounds, o.length | 0)) : D.rounds };
+  const G = { v: 1, np, seed, rng: seed, round: 1, phase: 'prep', start: 0, sets: {}, supply: null, nextId: 1, fdeck: [], fcard: null, fdisc: [], players: [], log: [], logN: 0, events: [], evN: 0, used: {}, hist: [], rep: null, over: false, winner: -1, winners: [], winText: '', ev: null, shopSeat: -1, opts: { setMode: o.setMode || 1, guided: !!o.guided, tubes: !!o.tubes, ...(o.rack && !o.tubes ? { rack: true, ...(o.rack === 'shop' || o.rack === 2 ? { rackShop: true } : {}) } : {}), ...(o.aunts ? { aunts: true } : {}), ...(o.still ? { still: true } : {}) }, force: o.firstCard || null, last: o.length ? Math.max(1, Math.min(D.rounds, o.length | 0)) : D.rounds };
   G.supply = supplyOf(G);
   const sets = o.sets;
   ['G', 'B', 'R', 'Y', 'P'].forEach(c => { G.sets[c] = sets ? sets[c] : (o.setMode === 'random' ? 1 + rnd(G, o.aunts ? 6 : 4) : (o.aunts ? o.setMode : Math.min(4, o.setMode)) || 1); });
@@ -7990,10 +8009,12 @@ function resetSeat(G, p) {
   p.pot = []; p.hold = []; p.q = null; p.lock = false; p.h9 = null; p.postq = []; p.acts = []; p.st = 'draw'; p.boom = false; p.prot = false; p.res = null; p.rat = 0; p.ratTails = 0;
   if (p.pen) { p.aside = []; p.six = []; }
   if (p.open) { p.open = []; p.cam = []; }
+  delete p.guest;
   p.f = { dbl: false, safe: 0, doUsed: false, frOpen: false, frUsed: false, canFlask: false, whites: 0, spill: false };
 }
 function startRound(G) {
   G.phase = 'prep'; G.ev = null; G.shopSeat = -1;
+  delete G.guest;
   for (const p of G.players) resetSeat(G, p);
   if (!G.force && G.rule && G.rule.days && FORT[G.rule.days[G.round]]) G.force = G.rule.days[G.round];
   let id, tracked = true; if (G.force && FORT[G.force]) { id = G.force; const ix = G.fdeck.indexOf(id); if (ix >= 0) G.fdeck.splice(ix, 1); else { const jx = G.fdisc.indexOf(id); if (jx >= 0) G.fdisc.splice(jx, 1); else tracked = false; } G.force = null; } else id = G.fdeck.pop();
@@ -8038,6 +8059,16 @@ function purple(G, id) {
     case 'bounty': for (const p of P) { if (last || !chipsOfValue(G, 4).length) { if (p.ratTails > 0) addVp(G, p, p.ratTails, 'Rat Bounty'); } else ask(G, p, 'bounty'); } if (last) lg(G, 'Last day: Rat Bounty gives points only (a chip could never be drawn).'); break;
     case 'fork': if (last && !G.opts.tubes && !G.opts.rack) lg(G, 'Last day: a droplet step or chip would never be used, so Fork in the Road is skipped.'); else for (const p of P) ask(G, p, 'fork'); break;
     case 'dice': for (const p of P) rollDie(G, p, 'card'); break;
+    case 'auntguest': {
+      const all = []; for (const k of ['s', 'b', 'g']) for (const n of [1, 2, 3, 4]) if (G.aunts[k] !== n) all.push({ k, n });
+      G.guest = all[rnd(G, all.length)]; for (const p of P) p.guest = 1;
+      const a = D.X2.aunts[G.guest.k][G.guest.n]; lg(G, a.name + ' visits for the day, free for everyone, once: ' + a.text); break;
+    }
+    case 'redoffer': for (const p of P) ask(G, p, 'redoffer'); break;
+    case 'nosy': ask(G, P[G.start], 'nosy'); break;
+    case 'rattrade': for (const p of P) if (tradeRat(G, p).length) ask(G, p, 'rattrade'); break;
+    case 'rubydraw': for (const p of P) if (p.bag.length) { const c = p.bag.pop(); ev(G, { t: 'peek', seat: p.seat, chips: [{ i: c.i, c: c.c, v: c.v }] }); bagInsert(p, c); addRuby(G, p, c.v, 'Ruby Draw'); } break;
+    case 'rathire': for (const p of P) if (p.rubies >= 1) ask(G, p, 'rathire'); break;
     case 'pennyworth': for (const p of P) if (p.pen.s + p.pen.b + p.pen.g > 0 && !last) ask(G, p, 'pennyw'); break;
     case 'givetake': for (const p of P) ask(G, p, 'givetake'); break;
     case 'fullbasket': for (const p of P) ask(G, p, 'basket'); break;
@@ -8051,6 +8082,12 @@ function purple(G, id) {
     default: break;
   }
 }
+// Rat Trade: the chips a rat stone far enough ahead can pay for (2 spaces a 1-chip, 4 a 2-chip, 6 a 4-chip)
+const RATCOST = { 1: 2, 2: 4, 4: 6 };
+const tradeRat = (G, p) => [].concat(...[1, 2, 4].filter(v => p.rat - p.droplet >= RATCOST[v]).map(v => anyOf(G, v)));
+function ratOn(G, p, n) { p.rat = Math.min(LASTC, Math.max(p.rat, p.droplet) + n); ev(G, { t: 'rat', seat: p.seat, tails: p.ratTails, pos: p.rat }); lg(G, nm(G, p) + ' moves the rat stone ' + n + ' further.'); }
+// every chip a neighbour may help themselves to (Nosy Neighbour)
+const anyChip = G => Object.keys(G.supply).filter(k => k[0] !== 'W' && bookOut(G, k[0]) && G.supply[k] > 0);
 // upgrade options for a list of chips: [{idx, from, to}] next higher number of the same colour that exists in the supply
 function upgrades(G, chips, onlyColoured) {
   const out = [];
@@ -8066,7 +8103,7 @@ function drop(G, p, n, why) { if (tubesLeft(G, p)) { p.tq += n; p.tw = why; } el
 function tubesLeft(G, p) { return G.opts.tubes || G.opts.rack ? D.TUBES.length - 1 - p.tube : 0; }
 function flushTubes(G) { for (const p of G.players) if (p.tq > 0 && !p.q) ask(G, p, G.phase === 'prep' ? 'tubep' : 'tube', { n: p.tq, max: Math.min(p.tq, tubesLeft(G, p)) }); }
 function tubeStep(G, p) {
-  if (G.opts.rack) { p.tube++; ev(G, { t: 'gain', seat: p.seat, k: 'tube', n: 1 }); use(G, 'rack' + p.tube); lg(G, nm(G, p) + ' moves the rack droplet to number ' + D.RACK[p.tube] + '.'); return; }
+  if (G.opts.rack) { p.tube++; ev(G, { t: 'gain', seat: p.seat, k: 'tube', n: 1 }); use(G, 'rack' + p.tube); lg(G, nm(G, p) + ' moves the rack droplet to number ' + rackOf(G)[p.tube] + '.'); return; }
   const r = D.TUBES[++p.tube]; ev(G, { t: 'gain', seat: p.seat, k: 'tube', n: 1 }); use(G, 'tube' + p.tube); lg(G, nm(G, p) + ' moves the tube droplet to glass ' + p.tube + '.');
   if (r === 'ruby') addRuby(G, p, 1, 'test tube'); else if (r.slice(0, 2) === 'vp') addVp(G, p, +r[2], 'test tube'); else give(G, p, r, G.phase === 'prep', 'test tube');
 }
@@ -8165,7 +8202,7 @@ function explode(G, p, covered) {
   ev(G, { t: 'boom', seat: p.seat, prot: !!covered });
   lg(G, nm(G, p) + '\'s cauldron explodes!' + (covered ? ' (Safe harbour: still scores and shops.)' : ''));
   p.q = null;
-  if (p.pen && p.pen.s && G.aunts.s === 1 && p.flask && p.st === 'draw') { ask(G, p, 's1'); return; }
+  if (may(G, p, 's', 1) && p.flask && p.st === 'draw') { ask(G, p, 's1'); return; }
   enterPost(G, p);
 }
 function enterPost(G, p) {
@@ -8225,6 +8262,9 @@ function buyOptions(G, p, coins) {
   for (let i = 0; i < it.length; i++) for (let j = i + 1; j < it.length; j++) if (it[i].c !== it[j].c && it[i].price + it[j].price <= coins) out.push([it[i].key, it[j].key]);
   return out;
 }
+const costOf = (G, keys) => keys.reduce((a, k) => a + price(G, k[0], +k.slice(1)), 0);
+// rack, second side: how many points the coins left over can buy at this glass
+const rackBuys = (G, p, coins) => G.opts.rackShop ? Math.floor(coins / D.RACK2[p.tube]) : 0;
 function moves(G, seat) {
   if (!G || !Number.isInteger(seat) || seat < 0 || seat >= G.np || G.phase === 'over') return [];
   const p = G.players[seat], out = [];
@@ -8234,6 +8274,7 @@ function moves(G, seat) {
     if (p.bag.length > 0) out.push(L({ t: 'draw' }, 'Draw a chip'));
     if (p.pot.length > 0) out.push(L({ t: 'stop' }, 'Stop here'));
     if (p.flask && f.canFlask && !p.boom && p.pot.length && p.pot[p.pot.length - 1].c === 'W') out.push(L({ t: 'flask' }, 'Flask: put the last white chip back'));
+    if (kindChip(G, p)) out.push(L({ t: 'kindback' }, 'Put your white 3 back; ' + pn(G, left(G, p.seat)) + ' gets 2 rubies'));
     if (f.frOpen && !p.boom) out.push(L({ t: 'froth' }, 'Put the first white chip back (free)'));
     if (G.fcard === 'doover' && !f.doUsed && p.pot.length === 5) out.push(L({ t: 'restart', yes: true }, 'Do-over: tip everything back'));
     if (p.pot.length === 0 && p.rat > p.droplet) for (let n = 0; n < p.rat - p.droplet; n++) out.push(L({ t: 'ratset', n }, 'Rat stone: use only ' + n + ' of its ' + (p.rat - p.droplet) + ' space' + (p.rat - p.droplet > 1 ? 's' : '')));
@@ -8251,12 +8292,17 @@ function moves(G, seat) {
     case 'pick': {
       out.push(L({ t: 'pick', o: 'K1' }, 'Take a Cinder Moth')); for (const k of chipsOfValue(G, 2)) out.push(L({ t: 'pick', o: k }, 'Take a ' + nameOf(k))); out.push(L({ t: 'pick', o: 'rubies' }, 'Take 3 rubies')); break;
     }
+    case 'redoffer': out.push(L({ t: 'redoffer', o: 'mix' }, '1 ruby, a die roll and the rat stone 3 further')); if (G.supply.R2 > 0) out.push(L({ t: 'redoffer', o: 'R2' }, 'Take a ' + nameOf('R2'))); break;
+    case 'nosy': { const l = G.players[left(G, seat)]; if (l.bag.some(c => c.c === 'W' && c.v === 1)) out.push(L({ t: 'nosy', o: 'white' }, l.name + ' removes a white 1 for good')); if (anyChip(G).length) out.push(L({ t: 'nosy', o: 'gift' }, l.name + ' takes any chip they like')); break; }
+    case 'anychip': for (const k of anyChip(G)) out.push(L({ t: 'anychip', o: k }, 'Take a ' + nameOf(k))); break;
+    case 'rattrade': out.push(L({ t: 'rattrade', o: '' }, 'Keep my rat stone')); for (const k of tradeRat(G, p)) out.push(L({ t: 'rattrade', o: k }, 'Rat stone back ' + RATCOST[+k.slice(1)] + ' for a ' + nameOf(k))); break;
+    case 'rathire': for (let n = 0; n <= Math.min(3, p.rubies); n++) out.push(L({ t: 'rathire', n }, n ? 'Pay ' + n + (n > 1 ? ' rubies' : ' ruby') + ': rat stone ' + n + ' further' : 'Keep my rubies')); break;
     case 'swap': out.push(L({ t: 'swap', o: '' }, 'Keep my ruby')); for (const c of oneChips(G)) if (G.supply[c + 1] > 0) out.push(L({ t: 'swap', o: c + 1 }, 'Trade a ruby for a ' + nameOf(c + 1))); break;
     case 'clear': out.push(L({ t: 'clear', o: 'vp' }, 'Score 4 points')); if (p.bag.some(c => c.c === 'W' && c.v === 1)) out.push(L({ t: 'clear', o: 'white' }, 'Remove a white 1 from my bag')); break;
     case 'bribe': for (let n = 0; n <= d.max; n++) out.push(L({ t: 'bribe', n }, n ? 'Move the rat stone back ' + n + ' for ' + n + ' ' + (n > 1 ? 'rubies' : 'ruby') : 'Keep the rat stone')); break;
     case 'bounty': for (const k of chipsOfValue(G, 4)) out.push(L({ t: 'bounty', o: k }, 'Take a ' + nameOf(k))); if (bountyVp(G, p) > 0) out.push(L({ t: 'bounty', o: 'vp' }, 'Score ' + bountyVp(G, p) + ' point' + (bountyVp(G, p) === 1 ? '' : 's') + ' for the rat tails')); break;
     case 'fork': out.push(L({ t: 'fork', o: 'drop' }, 'Droplet 2 spaces')); if (bookOut(G, 'P') && G.supply.P1 > 0) out.push(L({ t: 'fork', o: 'P1' }, 'Take a Dusk Sigh')); break;
-    case 'tube': case 'tubep': if (G.opts.rack) { for (let k = 0; k <= d.max; k++) out.push(L({ t: q.h, k }, (k ? 'Rack ' + (k > 1 ? k + ' steps' : '1 step') + ': from ' + D.RACK[p.tube] + ' to ' + D.RACK[p.tube + k] : '') + (k && k < d.n ? '. ' : '') + (k < d.n ? 'Pot: start ' + (d.n - k) + ' further each day' : ''))); break; }
+    case 'tube': case 'tubep': if (G.opts.rack) { for (let k = 0; k <= d.max; k++) out.push(L({ t: q.h, k }, (k ? 'Rack ' + (k > 1 ? k + ' steps' : '1 step') + ': from ' + rackOf(G)[p.tube] + ' to ' + rackOf(G)[p.tube + k] : '') + (k && k < d.n ? '. ' : '') + (k < d.n ? 'Pot: start ' + (d.n - k) + ' further each day' : ''))); break; }
       for (let k = 0; k <= d.max; k++) out.push(L({ t: q.h, k }, (k ? 'Tubes ' + (k > 1 ? k + ' steps' : '1 step') + ': ' + D.TUBES.slice(p.tube + 1, p.tube + 1 + k).map(tubeText).join(' and ') : '') + (k && k < d.n ? '. ' : '') + (k < d.n ? 'Pot: start ' + (d.n - k) + ' further each day' : ''))); break;
     case 'haggle': out.push(L({ t: 'haggle', idx: -1 }, 'Keep all as they are')); for (const u of upgrades(G, p.hold, true)) out.push(L({ t: 'haggle', idx: u.idx }, 'Swap the ' + nameOf(u.from) + ' for a ' + nameOf(u.to))); break;
     case 'crow': out.push(L({ t: 'crow', idx: -1 }, 'Place none, put them all back')); p.hold.forEach((c, i) => out.push(L({ t: 'crow', idx: i }, 'Place the ' + nameOf(ck(c))))); break;
@@ -8275,13 +8321,17 @@ function moves(G, seat) {
     case 'p2': for (const s of d.sets) out.push(L({ t: 'p2', set: s }, s.length ? 'Trade ' + s.map(k => k + ' purple').join(' + ') : 'Keep my purples')); break;
     case 'p4': out.push(L({ t: 'p4', from: '', to: '' }, 'No upgrade')); for (const u of d.opts.filter(x => G.supply[x.to] > 0)) out.push(L({ t: 'p4', from: u.from, to: u.to }, 'Swap a ' + nameOf(u.from) + ' for a ' + nameOf(u.to))); break;
     case 'de': out.push(L({ t: 'de', o: 'vp' }, 'Take ' + d.vp + ' victory point' + (d.vp === 1 ? '' : 's')), L({ t: 'de', o: 'buy' }, 'Go shopping with ' + d.coins + ' coins')); break;
-    case 'shop': for (const o of buyOptions(G, p, d.coins).filter(x => !d.one || x.length < 2)) out.push(L({ t: 'buy', items: o }, o.length ? 'Buy ' + o.map(nameOf).join(' + ') : 'Buy nothing')); break;
+    case 'shop': for (const o of buyOptions(G, p, d.coins).filter(x => !d.one || x.length < 2)) {
+      const label = o.length ? 'Buy ' + o.map(nameOf).join(' + ') : 'Buy nothing'; out.push(L({ t: 'buy', items: o }, label));
+      const n = d.one ? 0 : rackBuys(G, p, d.coins - costOf(G, o)); if (n) out.push(L({ t: 'buy', items: o, vp: n }, (o.length ? label + ' and ' : 'Buy ') + n + ' point' + (n > 1 ? 's' : '')));
+    } break;
     case 'ruby': { const r = p.rubies, rc = rubyCost(p), mx = Math.floor(r / rc); for (let n = 0; n <= mx; n++) { out.push(L({ t: 'ruby', drop: n, flask: false }, n ? 'Spend ' + n * rc + (n * rc > 1 ? ' rubies' : ' ruby') + ': start ' + n + ' space' + (n > 1 ? 's' : '') + ' further on each day' : 'Keep my rubies')); if (!p.flask && n < mx) out.push(L({ t: 'ruby', drop: n, flask: true }, 'Spend ' + (n + 1) * rc + ((n + 1) * rc > 1 ? ' rubies' : ' ruby') + ': refill the flask' + (n ? ' and start ' + n + ' further on' : ''))); } break; }
     default: break;
   }
   return out;
 }
 function bountyVp(G, p) { return p.ratTails || 0; }
+function kindChip(G, p) { if (G.fcard !== 'kindreturn' || p.boom || p.f.kind) return null; for (let i = p.pot.length - 1; i >= 0; i--) { const c = p.pot[i]; if (c.c === 'W' && c.v === 3) return c; } return null; }
 
 // ---------- apply ----------
 function apply(G, seat, mv) {
@@ -8339,6 +8389,12 @@ function H(G, p, m) {
       p.pot.pop(); bagInsert(p, l); p.flask = false; f.canFlask = false; f.frOpen = false; use(G, 'flask');
       ev(G, { t: 'flask', seat: p.seat, chip: { i: l.i, c: l.c, v: l.v } }); lg(G, nm(G, p) + ' uses the flask: the white ' + l.v + ' goes back into the bag.'); return null;
     }
+    if (t === 'kindback') {
+      const c = kindChip(G, p); if (!c) return 'Kind Return cannot be used now';
+      if (c === p.pot[p.pot.length - 1]) { f.canFlask = false; f.frOpen = false; }
+      p.pot.splice(p.pot.indexOf(c), 1); bagInsert(p, c); f.kind = true; use(G, 'kindback');
+      ev(G, { t: 'flask', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v }, free: true }); lg(G, nm(G, p) + ' puts the white 3 back (Kind Return).'); addRuby(G, G.players[left(G, p.seat)], 2, 'Kind Return'); return null;
+    }
     if (t === 'froth') {
       const l = p.pot[p.pot.length - 1];
       if (!f.frOpen || p.boom || !l || l.c !== 'W') return 'Frothing Pot cannot be used now';
@@ -8361,6 +8417,16 @@ function H(G, p, m) {
   if (AUNTQ[q.h]) return auntAnswer(G, p, m, q.h, d);
   if (STILLQ[q.h]) return stillAnswer(G, p, m, q.h, d);
   switch (q.h) {
+    case 'redoffer': case 'nosy': case 'anychip': case 'rattrade': case 'rathire': {
+      if (!moves(G, p.seat).some(x => x.o === m.o && x.n === m.n)) return 'bad choice';
+      p.q = null;
+      if (q.h === 'redoffer') { if (m.o === 'R2') give(G, p, 'R2', true, 'Red Offer'); else { addRuby(G, p, 1, 'Red Offer'); ratOn(G, p, 3); rollDie(G, p, 'Red Offer'); } }
+      else if (q.h === 'nosy') { const l = G.players[left(G, p.seat)]; if (m.o === 'white') { putBack(G, l.bag.splice(l.bag.findIndex(c => c.c === 'W' && c.v === 1), 1)[0]); lg(G, nm(G, p) + ': ' + nm(G, l) + ' removes a white 1 from the bag.'); } else ask(G, l, 'anychip'); }
+      else if (q.h === 'anychip') give(G, p, m.o, true, 'Nosy Neighbour');
+      else if (q.h === 'rattrade') { if (m.o) { p.rat -= RATCOST[+m.o.slice(1)]; if (p.rat <= p.droplet) p.rat = 0; ev(G, { t: 'rat', seat: p.seat, tails: p.ratTails, pos: p.rat }); give(G, p, m.o, true, 'Rat Trade'); } }
+      else if (m.n) { p.rubies -= m.n; ratOn(G, p, m.n); }
+      break;
+    }
     case 'pick': {
       const o = m.o;
       if (o === 'rubies') addRuby(G, p, 3, 'Pedlar\'s Pick');
@@ -8463,8 +8529,14 @@ function H(G, p, m) {
         if (!bookOut(G, c)) return 'that book is not out yet'; if (!(G.supply[k] > 0)) return 'sold out'; cost += price(G, c, v);
       }
       if (cost > d.coins) return 'not enough coins'; if (d.one && items.length > 1) return 'one chip only';
+      const vp = m.vp === undefined ? 0 : m.vp; if (!Number.isInteger(vp) || vp < 0 || (vp && (d.one || vp > rackBuys(G, p, d.coins - cost)))) return 'cannot buy those points';
       for (const k of items) { if (k === 'K1' && effOf(G, 'K') === 'k5') { p.res && p.res.bought.push(k); use(G, 'buy_K1'); mothGift(G, p, false); continue; } const c = take(G, k); p.newChips.push(c); if (p.res) p.res.bought.push(k); use(G, 'buy_' + k); ev(G, { t: 'buy', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v }, price: price(G, k[0], +k[1]) }); }
-      if (items.length) lg(G, nm(G, p) + ' buys ' + items.map(nameOf).join(' and ') + ' for ' + cost + ' coins.'); else lg(G, nm(G, p) + ' buys nothing.');
+      if (items.length) lg(G, nm(G, p) + ' buys ' + items.map(nameOf).join(' and ') + ' for ' + cost + ' coins.'); else if (!vp) lg(G, nm(G, p) + ' buys nothing.');
+      if (G.fcard === 'twofold' && items.length === 2) {   // the second copy of the cheaper chip is free
+        const k = price(G, items[1][0], +items[1].slice(1)) < price(G, items[0][0], +items[0].slice(1)) ? items[1] : items[0];
+        if (G.supply[k] > 0) { if (k === 'K1' && effOf(G, 'K') === 'k5') mothGift(G, p, false); else { const c = take(G, k); p.newChips.push(c); ev(G, { t: 'gainChip', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v } }); } lg(G, nm(G, p) + ' gets a second ' + nameOf(k) + ' free.'); use(G, 'twofold'); }
+      }
+      if (vp) { addVp(G, p, vp, 'bought at the rack, ' + D.RACK2[p.tube] + ' coins each'); use(G, 'rackbuy'); }
       if (!d.extra) p.res.shop = items.slice(); p.q = null; break;
     }
     case 'tube': case 'tubep': {
@@ -8499,35 +8571,36 @@ function p2reward(G, p, k) {
 // ---------- box x2: the aunts and the powers of books 5 and 6 ----------
 const rubyCost = p => p.res && p.res.thrift ? 1 : D.rubySpend;
 const AUNTQ = { s1: 1, s4: 1, six: 1, asidep: 1, y6: 1, g5: 1, gold: 1, coins: 1, polish: 1, again: 1 };
-function spend(G, p, k) { p.pen[k] = 0; const n = G.aunts[k]; ev(G, { t: 'aunt', seat: p.seat, k, who: n }); lg(G, nm(G, p) + ' pays a penny to ' + D.X2.aunts[k][n].name + '.'); use(G, 'aunt_' + k + n); }
+function spend(G, p, k, n) { const own = p.pen[k] && G.aunts[k] === n; if (own) p.pen[k] = 0; else p.guest = 0; ev(G, { t: 'aunt', seat: p.seat, k, who: n }); lg(G, nm(G, p) + (own ? ' pays a penny to ' : ' takes the free help of ') + D.X2.aunts[k][n].name + '.'); use(G, 'aunt_' + k + n); }
 const whitesAt = p => p.pot.map((c, i) => c.c === 'W' ? i : -1).filter(i => i >= 0).slice(-2);
 // extra moves while brewing: a chip laid aside, the silver aunts 2 and 3
 function brewAunts(G, p, out) {
   for (const c of p.aside) out.push(L({ t: 'aside', i: c.i }, 'Place the ' + nameOf(ck(c)) + ' you laid aside'));
-  if (!p.pen.s || p.boom) return;
-  if (G.aunts.s === 2 && p.bag.length) out.push(L({ t: 'aunt' }, 'Aunt Rummage: draw 6 and place the ones you like'));
-  if (G.aunts.s === 3) { const w = whitesAt(p), nx = i => 'white ' + p.pot[i].v; if (w.length) out.push(L({ t: 'aunt', w: 'last' }, 'Aunt Pluck: put the last ' + nx(w[w.length - 1]) + ' back')); if (w.length > 1) { out.push(L({ t: 'aunt', w: 'prev' }, 'Aunt Pluck: put the ' + nx(w[0]) + ' before it back')); out.push(L({ t: 'aunt', w: 'both' }, 'Aunt Pluck: put both back')); } }
+  if (p.boom) return;
+  if (may(G, p, 's', 2) && p.bag.length) out.push(L({ t: 'aunt', n: 2 }, 'Aunt Rummage: draw 6 and place the ones you like'));
+  if (may(G, p, 's', 3)) { const w = whitesAt(p), nx = i => 'white ' + p.pot[i].v; if (w.length) out.push(L({ t: 'aunt', n: 3, w: 'last' }, 'Aunt Pluck: put the last ' + nx(w[w.length - 1]) + ' back')); if (w.length > 1) { out.push(L({ t: 'aunt', n: 3, w: 'prev' }, 'Aunt Pluck: put the ' + nx(w[0]) + ' before it back')); out.push(L({ t: 'aunt', n: 3, w: 'both' }, 'Aunt Pluck: put both back')); } }
 }
 function brewAunt(G, p, m) {
-  if (!moves(G, p.seat).some(x => x.t === m.t && x.i === m.i && x.w === m.w)) return 'not possible now';
-  const f = p.f;
+  const x0 = moves(G, p.seat).find(x => x.t === m.t && x.i === m.i && x.w === m.w && (m.n === undefined || x.n === m.n)); if (!x0) return 'not possible now';
+  const f = p.f, n = x0.n;
   if (m.t === 'aside') { const c = p.aside.splice(p.aside.findIndex(x => x.i === m.i), 1)[0]; ev(G, { t: 'draw', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v }, how: 'side' }); placeChip(G, p, c, 'aside'); return null; }
-  spend(G, p, 's'); f.canFlask = false; f.frOpen = false;
-  if (G.aunts.s === 2) { for (let i = 0; i < 6 && p.bag.length; i++) p.six.push(p.bag.pop()); ev(G, { t: 'peek', seat: p.seat, chips: p.six.map(c => ({ i: c.i, c: c.c, v: c.v })) }); return null; }
+  spend(G, p, 's', n); f.canFlask = false; f.frOpen = false;
+  if (n === 2) { for (let i = 0; i < 6 && p.bag.length; i++) p.six.push(p.bag.pop()); ev(G, { t: 'peek', seat: p.seat, chips: p.six.map(c => ({ i: c.i, c: c.c, v: c.v })) }); return null; }
   const w = whitesAt(p), idx = m.w === 'both' ? w : m.w === 'prev' ? [w[0]] : [w[w.length - 1]];
   for (const i of idx.slice().reverse()) { const c = p.pot.splice(i, 1)[0]; bagInsert(p, c); ev(G, { t: 'flask', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v }, free: true }); }
   return null;
 }
 // the points of the gold aunts 1 (colours in the pot) and 2 (what stayed in the bag)
-function goldPts(G, p) {
-  if (G.aunts.g === 1) return D.X2.colorPts[new Set(p.pot.filter(c => c.c !== 'W').map(c => c.c)).size];
+function goldPts(G, p, k) {
+  if ((k || G.aunts.g) === 1) return D.X2.colorPts[new Set(p.pot.filter(c => c.c !== 'W').map(c => c.c)).size];
   return 2 * p.bag.filter(c => c.c === 'P' || c.c === 'T' || (c.c !== 'W' && c.c !== 'K' && c.v > 1)).length;
 }
 // bronze 2 and 4 change the coins of this evening. Bronze 4 also helps an exploded maker who took the points: then only the coins of the rubies count (d.own)
-function askCoins(G, p) {
-  if (p.pen.b && G.aunts.b === 4 && p.res.mode === 'vp' && p.boom && p.rubies && G.round < lastOf(G)) { ask(G, p, 'coins', { n: 2 * p.rubies, own: 1 }); return; }
-  if (!p.pen.b || p.res.coins <= 0 || !(p.res.mode === 'both' || p.res.mode === 'buy' || G.round === lastOf(G))) return;
-  const n = G.aunts.b === 2 ? p.res.coins : G.aunts.b === 4 ? 2 * p.rubies : 0; if (n) ask(G, p, 'coins', { n });
+function askCoins(G, p, b) {
+  if (!may(G, p, 'b', b)) return;
+  if (b === 4 && p.res.mode === 'vp' && p.boom && p.rubies && G.round < lastOf(G)) { ask(G, p, 'coins', { n: 2 * p.rubies, own: 1, b }); return; }
+  if (p.res.coins <= 0 || !(p.res.mode === 'both' || p.res.mode === 'buy' || G.round === lastOf(G))) return;
+  const n = b === 2 ? p.res.coins : b === 4 ? 2 * p.rubies : 0; if (n) ask(G, p, 'coins', { n, b });
 }
 const nextSize = (G, c) => 'GBRY'.indexOf(c.c) >= 0 && c.v < 4 && !c.sw && !c.keep && !c.o && G.supply[c.c + c.v * 2] > 0;
 function polishOpts(G, p) {
@@ -8540,9 +8613,13 @@ function raise(G, p, c) { if (!nextSize(G, c)) return; c.sw = 1; const n = take(
 function auntAct(G, p, a) {
   if (a === 'k5') { p.acts.shift(); const n = pcount(G.players[left(G, p.seat)].pot, 'K'), m = lastTwo(p).filter(c => cOf(c) === 'K').length; if (n) addRuby(G, p, n, 'moths next door'); if (m) addRuby(G, p, m, 'own moth at the end'); if (n + m) use(G, 'k5'); return true; }
   if (a === 'k6') { p.acts.shift(); const at = q => q.pot.filter(c => cOf(c) === 'K' && !c.o).map(c => c.pos), all = [...new Set([].concat(...G.players.map(at)))].sort((x, y) => y - x), me = at(p); if (me.indexOf(all[0]) >= 0) { drop(G, p, 1, 'Moth race'); use(G, 'k6'); } if (all.length > 1 && me.indexOf(all[1]) >= 0) addRuby(G, p, 1, 'Moth race'); return true; }
-  if (a === 'g5') { p.acts.shift(); const mx = lastGreens(p).reduce((x, c) => Math.max(x, vOf(c)), 0); if (mx && G.round < lastOf(G)) ask(G, p, 'g5', { max: mx }); return true; }
+  if (a === 'g5') {
+    p.gk = p.gk || lastGreens(p).map(vOf).sort((x, y) => y - x);
+    while (p.gk.length && G.round < lastOf(G)) { const max = p.gk.shift(); if (p.pot.some(c => c.v <= max && !c.sw && !c.o && !c.keep)) { ask(G, p, 'g5', { max }); return true; } }
+    delete p.gk; p.acts.shift(); return true;
+  }
   if (a === 'g6') { p.acts.shift(); for (const c of lastGreens(p)) { rollDie(G, p, 'Dice moss'); use(G, 'g6'); } return true; }
-  if (a === 'p5') { p.acts.shift(); const n = p.pot.reduce((x, c) => x + (cOf(c) === 'P' && !c.o ? D.VP[c.pos] : 0), 0); use(G, 'p5'); if (G.round === lastOf(G)) addVp(G, p, Math.floor(n / D.endCoinsPerVp), 'Second stall'); else if (n && buyList(G, p, n).length) ask(G, p, 'shop', { coins: n, extra: 1 }); return true; }
+  if (a === 'p5') { p.acts.shift(); const n = p.pot.reduce((x, c) => x + (cOf(c) === 'P' && !c.o ? D.VP[c.pos] : 0), 0); use(G, 'p5'); if (G.round === lastOf(G)) addVp(G, p, Math.floor(n / D.endCoinsPerVp), 'Second stall'); else if (n && (buyList(G, p, n).length || rackBuys(G, p, n))) ask(G, p, 'shop', { coins: n, extra: 1 }); return true; }
   if (a === 'p6') { p.acts.shift(); let n = 0; p.pot.forEach((c, i) => { const x = p.pot[i + 1]; if (cOf(c) === 'P' && !c.o && x && !x.o) n += x.v; }); if (n) { addVp(G, p, n, 'Next in line'); use(G, 'p6'); } return true; }
   return false;
 }
@@ -8554,9 +8631,9 @@ function auntMoves(G, p, q, out) {
     case 'six': out.push(L({ t: 'six', i: -1 }, 'Done, the rest go back')); for (const c of p.six) if (c) out.push(L({ t: 'six', i: c.i }, 'Place the ' + nameOf(ck(c)))); break;
     case 'asidep': for (const c of p.aside) out.push(L({ t: 'asidep', i: c.i }, 'Place the ' + nameOf(ck(c)) + ' you laid aside')); break;
     case 'y6': yn('Pay 1 ruby: 3 more spaces', 'Leave it there'); break;
-    case 'g5': out.push(L({ t: 'g5', o: '' }, 'Start tomorrow as usual')); for (const k of new Set(p.pot.filter(c => c.v <= d.max && !c.sw && !c.o).map(ck))) out.push(L({ t: 'g5', o: k }, 'Start tomorrow with the ' + nameOf(k))); break;
+    case 'g5': out.push(L({ t: 'g5', o: '' }, 'Start tomorrow as usual')); for (const k of new Set(p.pot.filter(c => c.v <= d.max && !c.sw && !c.o && !c.keep).map(ck))) out.push(L({ t: 'g5', o: k }, 'Start tomorrow with the ' + nameOf(k))); break;
     case 'gold': { const a = A.g[d.k].name; yn(a + ': ' + (d.k < 3 ? d.n + ' points' : d.k === 3 ? d.n + ' rubies' : 'each step costs 1 ruby tonight'), 'Keep the penny'); break; }
-    case 'coins': yn(A.b[G.aunts.b].name + ': ' + d.n + (d.own ? ' coins' : ' more coins'), 'Keep the penny'); break;
+    case 'coins': yn(A.b[d.b].name + ': ' + d.n + (d.own ? ' coins' : ' more coins'), 'Keep the penny'); break;
     case 'polish': for (const x of d.opts) out.push(L({ t: 'polish', o: x.o }, x.o === '' ? 'Keep the penny' : x.o === 'both' ? 'Aunt Polish: the last two chips, one size up' : 'Aunt Polish: the ' + nameOf(x.o) + ' becomes a ' + x.o[1] * 2)); break;
     case 'again': out.push(L({ t: 'again', o: '' }, 'Keep the penny')); for (const k of d.opts) out.push(L({ t: 'again', o: k }, 'Aunt Again: one more ' + nameOf(k))); break;
     default: return false;
@@ -8566,16 +8643,16 @@ function auntMoves(G, p, q, out) {
 function auntAnswer(G, p, m, h, d) {
   if (!moves(G, p.seat).some(x => x.yes === m.yes && x.o === m.o && x.i === m.i)) return 'bad choice';
   p.q = null;
-  if (h === 's1') { if (!m.yes) { enterPost(G, p); return null; } const c = p.pot.pop(); spend(G, p, 's'); bagInsert(p, c); p.flask = false; p.boom = false; p.prot = false; p.f.canFlask = false; ev(G, { t: 'flask', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v } }); }
-  else if (h === 's4') { if (m.yes) { spend(G, p, 's'); p.res.saved = true; } }
+  if (h === 's1') { if (!m.yes) { enterPost(G, p); return null; } const c = p.pot.pop(); spend(G, p, 's', 1); bagInsert(p, c); p.flask = false; p.boom = false; p.prot = false; p.f.canFlask = false; ev(G, { t: 'flask', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v } }); }
+  else if (h === 's4') { if (m.yes) { spend(G, p, 's', 4); p.res.saved = true; } }
   else if (h === 'six') { if (m.i === -1) sixBack(p); else { const c = p.six.splice(p.six.findIndex(x => x.i === m.i), 1)[0]; ev(G, { t: 'draw', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v }, how: 'crow' }); placeChip(G, p, c, 'six'); } }
   else if (h === 'asidep') { const c = p.aside.splice(p.aside.findIndex(x => x.i === m.i), 1)[0]; if (p.aside.length) p.postq.unshift({ h: 'asidep' }); ev(G, { t: 'draw', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v }, how: 'side' }); if (p.boom) p.f.safe = 0; placeChip(G, p, c, 'after'); }
   else if (h === 'y6') { if (m.yes) { const c = p.pot.find(x => x.i === d.id); p.rubies--; c.pos = Math.min(LASTC, c.pos + 3); ev(G, { t: 'slide', seat: p.seat, chip: c.i, pos: c.pos }); lg(G, nm(G, p) + ' pays a ruby: the ' + nameOf(ck(c)) + ' leaps 3 spaces.'); use(G, 'y6'); } }
-  else if (h === 'g5') { if (m.o) { p.pot.find(c => ck(c) === m.o && !c.sw && !c.o).keep = 1; use(G, 'g5'); lg(G, nm(G, p) + ' keeps a ' + nameOf(m.o) + ' for tomorrow.'); } }
-  else if (h === 'gold') { if (m.yes) { spend(G, p, 'g'); if (d.k < 3) addVp(G, p, d.n, D.X2.aunts.g[d.k].name); else if (d.k === 3) { addRuby(G, p, d.n, 'Aunt Garnet'); p.res.ruby += d.n; p.res.garnet = true; } else p.res.thrift = true; } }
-  else if (h === 'coins') { if (m.yes) { spend(G, p, 'b'); if (d.own) { p.res.glitter = d.n; return null; } p.res.coins += d.n; if (G.round === lastOf(G) && p.boom && !p.prot && !p.res.saved) p.res.mode = Math.floor(p.res.coins / D.endCoinsPerVp) > p.res.vp ? 'buy' : 'vp'; } }
-  else if (h === 'polish') { if (m.o) { spend(G, p, 'b'); if (m.o === 'both') for (const c of lastTwo(p)) raise(G, p, c); else raise(G, p, p.pot.find(c => ck(c) === m.o && nextSize(G, c))); } }
-  else if (h === 'again') { if (m.o) { spend(G, p, 'b'); if (m.o === 'K1' && effOf(G, 'K') === 'k5') mothGift(G, p, false); else give(G, p, m.o, false, 'Aunt Again'); p.res.bought.push(m.o); } }
+  else if (h === 'g5') { if (m.o) { p.pot.find(c => ck(c) === m.o && !c.sw && !c.o && !c.keep).keep = 1; use(G, 'g5'); lg(G, nm(G, p) + ' keeps a ' + nameOf(m.o) + ' for tomorrow.'); } }
+  else if (h === 'gold') { if (m.yes) { spend(G, p, 'g', d.k); if (d.k < 3) addVp(G, p, d.n, D.X2.aunts.g[d.k].name); else if (d.k === 3) { addRuby(G, p, d.n, 'Aunt Garnet'); p.res.ruby += d.n; p.res.garnet = true; } else p.res.thrift = true; } }
+  else if (h === 'coins') { if (m.yes) { spend(G, p, 'b', d.b); if (d.own) { p.res.glitter = d.n; return null; } p.res.coins += d.n; if (G.round === lastOf(G) && p.boom && !p.prot && !p.res.saved) p.res.mode = Math.floor(p.res.coins / D.endCoinsPerVp) > p.res.vp ? 'buy' : 'vp'; } }
+  else if (h === 'polish') { if (m.o) { spend(G, p, 'b', 1); if (m.o === 'both') for (const c of lastTwo(p)) raise(G, p, c); else raise(G, p, p.pot.find(c => ck(c) === m.o && nextSize(G, c))); } }
+  else if (h === 'again') { if (m.o) { spend(G, p, 'b', 3); if (m.o === 'K1' && effOf(G, 'K') === 'k5') mothGift(G, p, false); else give(G, p, m.o, false, 'Aunt Again'); p.res.bought.push(m.o); } }
   return null;
 }
 
@@ -8690,15 +8767,23 @@ function stillAnswer(G, p, m, h, d) {
 
 // ---------- the state machine ----------
 const hasQ = G => G.players.some(p => p.q);
+// green book 5: yesterday's kept chips go in first; one that asks something makes the next one wait
+function placeKept(G) {
+  for (const p of G.players) {
+    while (p.first && p.first.length && !p.q && p.st === 'draw') { const c = p.first.shift(); lg(G, nm(G, p) + ' starts with the ' + nameOf(ck(c)) + ' of yesterday.'); placeChip(G, p, c, 'first'); }
+    if (p.first && (!p.first.length || (p.st !== 'draw' && !p.q))) { for (const c of p.first) bagInsert(p, c); p.first = null; }
+  }
+}
 function adv(G) {
   for (let guard = 0; guard < 200; guard++) {
     if (G.phase === 'over') return;
     flushTubes(G);
     if (G.phase === 'prep') { for (const p of G.players) if (!p.q) { /* nothing */ } if (hasQ(G)) return; if (G.pre) { G.pre = false; startRound(G); continue; } G.phase = 'brew'; ev(G, { t: 'brew' }); lg(G, 'Everyone brews at once: draw, or stop.');
-      for (const p of G.players) if (p.first) { const c = p.first; p.first = null; lg(G, nm(G, p) + ' starts with the ' + nameOf(ck(c)) + ' of yesterday.'); placeChip(G, p, c, 'first'); }   // green book 5
+      placeKept(G);
       if (still(G)) for (const p of G.players) openUp(G, p);
       continue; }
     if (G.phase === 'brew') {
+      placeKept(G);
       for (const p of G.players) settle(G, p);
       if (!G.players.every(p => p.st === 'done')) return;
       G.phase = 'eval'; G.ev = { step: still(G) ? 'ess' : 'start' }; G.rep = { round: G.round, logFrom: G.logN, logTo: 0 }; ev(G, { t: 'eval' }); continue;
@@ -8728,7 +8813,7 @@ function evalStep(G) {
     }
     case 'gifts': {
       if (hasQ(G)) return 'wait';
-      if (aunts(G) && G.aunts.s === 4 && !E.s4) { E.s4 = 1; for (const p of P) if (p.boom && !p.res.saved && p.pen.s) ask(G, p, 's4'); if (hasQ(G)) return 'wait'; }
+      if (aunts(G) && !E.s4) { E.s4 = 1; for (const p of P) if (p.boom && !p.res.saved && may(G, p, 's', 4)) ask(G, p, 's4'); if (hasQ(G)) return 'wait'; }
       E.step = 'die'; return 'go'; }
     case 'die': {
       const cand = P.filter(p => !p.boom || p.res.saved);
@@ -8744,7 +8829,7 @@ function evalStep(G) {
     }
     case 'ruby': {
       if (hasQ(G)) return 'wait';
-      if (aunts(G) && G.aunts.g === 3 && !E.g3) { E.g3 = 1; for (const p of order) if (p.pen.g && D.RUBY[p.res.space] && D.VP[p.res.space] > 1) ask(G, p, 'gold', { k: 3, n: D.VP[p.res.space] }); if (hasQ(G)) return 'wait'; }
+      if (aunts(G) && !E.g3) { E.g3 = 1; for (const p of order) if (may(G, p, 'g', 3) && D.RUBY[p.res.space] && D.VP[p.res.space] > 1) ask(G, p, 'gold', { k: 3, n: D.VP[p.res.space] }); if (hasQ(G)) return 'wait'; }
       for (const p of P) {
         if (D.RUBY[p.res.space] && !p.res.garnet) { addRuby(G, p, 1, 'ruby space'); p.res.ruby++; use(G, 'rubySpace'); if (G.fcard === 'spark') { addRuby(G, p, 1, 'Red Spark'); p.res.ruby++; } }
       }
@@ -8760,8 +8845,8 @@ function evalStep(G) {
     }
     case 'de': {
       if (hasQ(G)) return 'wait';
-      if (aunts(G) && !E.g12) { E.g12 = 1; if (G.aunts.g < 3) for (const p of order) { const n = p.pen.g ? goldPts(G, p) : 0; if (n) ask(G, p, 'gold', { k: G.aunts.g, n }); } if (hasQ(G)) return 'wait'; }
-      if (aunts(G) && G.round === lastOf(G) && !E.b9) { E.b9 = 1; for (const p of order) askCoins(G, p); if (hasQ(G)) return 'wait'; }
+      if (aunts(G)) for (const k of [1, 2]) if (!E['g' + k + 'x']) { E['g' + k + 'x'] = 1; for (const p of order) { const n = may(G, p, 'g', k) ? goldPts(G, p, k) : 0; if (n) ask(G, p, 'gold', { k, n }); } if (hasQ(G)) return 'wait'; }
+      if (aunts(G) && G.round === lastOf(G)) for (const b of [2, 4]) if (!E['b9' + b]) { E['b9' + b] = 1; for (const p of order) askCoins(G, p, b); if (hasQ(G)) return 'wait'; }
       for (const p of order) {
         const r = p.res;
         if (G.fcard === 'glint' && D.RUBY[r.space]) addVp(G, p, 2, 'Ruby Glint');
@@ -8776,10 +8861,11 @@ function evalStep(G) {
       for (; E.i < order.length; E.i++) {
         const p = order[E.i];
         if (p.q) { G.shopSeat = p.seat; return 'wait'; }
-        if (p.pen && p.pen.b && !p.res.bz) { p.res.bz = 1; if (G.aunts.b === 1) { const o = polishOpts(G, p); if (o.length > 1) ask(G, p, 'polish', { opts: o }); } else askCoins(G, p); if (p.q) { G.shopSeat = p.seat; return 'wait'; } }
-        const coins = p.res.mode === 'vp' ? p.res.glitter | 0 : p.res.coins;
-        if (E.asked !== p.seat && coins > 0 && buyList(G, p, coins).length) { E.asked = p.seat; ask(G, p, 'shop', { coins }); G.shopSeat = p.seat; return 'wait'; }
-        if (p.pen && p.pen.b && G.aunts.b === 3 && !p.res.b3 && (p.res.shop || []).some(k => G.supply[k] > 0)) { p.res.b3 = 1; ask(G, p, 'again', { opts: p.res.shop.filter(k => G.supply[k] > 0) }); G.shopSeat = p.seat; return 'wait'; }
+        for (const b of tiles(G, p, 'b')) { if (b === 3 || p.res['bz' + b]) continue; p.res['bz' + b] = 1; if (b === 1) { const o = polishOpts(G, p); if (o.length > 1) ask(G, p, 'polish', { opts: o }); } else askCoins(G, p, b); if (p.q) { G.shopSeat = p.seat; return 'wait'; } }
+        const base = p.res.mode === 'vp' ? p.res.glitter | 0 : p.res.coins, shopping = p.res.mode !== 'vp' || base > 0;
+        const coins = base + (G.fcard === 'ratcoin' && shopping ? D.ratTails(p.vp, leaderVp(G)) : 0);
+        if (E.asked !== p.seat && coins > 0 && (buyList(G, p, coins).length || rackBuys(G, p, coins))) { E.asked = p.seat; ask(G, p, 'shop', { coins }); G.shopSeat = p.seat; return 'wait'; }
+        if (may(G, p, 'b', 3) && !p.res.b3 && (p.res.shop || []).some(k => G.supply[k] > 0)) { p.res.b3 = 1; ask(G, p, 'again', { opts: p.res.shop.filter(k => G.supply[k] > 0) }); G.shopSeat = p.seat; return 'wait'; }
       }
       G.shopSeat = -1; E.step = 'ruby2'; return 'go';
     }
@@ -8787,7 +8873,7 @@ function evalStep(G) {
       if (G.round === lastOf(G)) { E.step = 'clean'; return 'go'; }
       if (G.fcard === 'spring') { for (const p of P) if (!p.flask) { p.flask = true; ev(G, { t: 'refill', seat: p.seat, free: true }); } lg(G, 'Spring Water: every flask is refilled.'); }
       if (hasQ(G) && !E.rubyAsked) return 'wait';
-      if (aunts(G) && G.aunts.g === 4 && !E.g4) { E.g4 = 1; for (const p of P) if (p.pen.g && p.rubies >= 1) ask(G, p, 'gold', { k: 4, n: 0 }); if (hasQ(G)) return 'wait'; }
+      if (aunts(G) && !E.g4) { E.g4 = 1; for (const p of P) if (may(G, p, 'g', 4) && p.rubies >= 1) ask(G, p, 'gold', { k: 4, n: 0 }); if (hasQ(G)) return 'wait'; }
       if (!E.rubyAsked) { E.rubyAsked = true; for (const p of P) if (p.rubies >= rubyCost(p)) ask(G, p, 'ruby'); }
       if (hasQ(G)) return 'wait';
       E.step = 'clean'; return 'go';
@@ -8873,12 +8959,13 @@ function cleanup(G) {
   for (const p of P) {
     if (G.round === lastOf(G)) p.last9 = p.res.pos;
     G.hist.push({ round: G.round, seat: p.seat, gain: p.vp - p.res.vp0, rgain: p.rubies - p.res.ru0, space: p.res.space, coins: p.res.coins, vp: p.res.vp, boom: p.boom, prot: p.prot, mode: p.res.mode, bought: p.res.bought, die: p.res.die, chips: p.res.chips, pot: p.res.pot, white: p.res.white, after: p.vp, fortune: G.fcard });
-    for (const c of p.pot) { unmark(c); if (c.keep) { delete c.keep; p.first = c; } }
-    if (p.first) p.pot = p.pot.filter(c => c !== p.first);
+    const kept = p.pot.filter(c => c.keep); for (const c of p.pot) { unmark(c); delete c.keep; }
+    if (kept.length) { p.first = kept; p.pot = p.pot.filter(c => kept.indexOf(c) < 0); }
     if (p.pen) { p.bag = p.bag.concat(p.aside, p.six); p.aside = []; p.six = []; }
     p.pot = p.pot.filter(function (c) { if (c.sw) { delete c.sw; putBack(G, c); return false; } return true; });   // an upgraded chip goes back to the supply now
-    p.bag = p.bag.concat(p.pot, p.hold, p.newChips); p.pot = []; p.hold = []; p.newChips = []; p.rat = 0; p.q = null;
+    p.bag = p.bag.concat(p.pot, p.hold, p.newChips); p.pot = []; p.hold = []; p.newChips = []; p.rat = 0; p.q = null; delete p.guest; delete p.gk;
   }
+  delete G.guest;
   if (G.round >= lastOf(G)) { finish(G); return; }
   G.round++; G.start = (G.start + 1) % G.np;
   if (G.round === D.extraWhiteRound) { for (const p of P) { const c = take(G, 'W1'); if (c) p.bag.push(c); } lg(G, 'Day 6: everyone adds a white 1 to their bag.'); ev(G, { t: 'extraWhite' }); }
@@ -8887,7 +8974,7 @@ function cleanup(G) {
   startRound(G);
 }
 function finish(G) {
-  if (G.opts.rack) for (const p of G.players) { const t = p.bag.concat(p.side).reduce((a, c) => a + c.v, 0), q = D.RACK[p.tube]; p.rackVp = Math.floor(t / q); addVp(G, p, p.rackVp, 'the rack: ' + t + ' divided by ' + q); }
+  if (G.opts.rack && !G.opts.rackShop) for (const p of G.players) { const t = p.bag.concat(p.side).reduce((a, c) => a + c.v, 0), q = D.RACK[p.tube]; p.rackVp = Math.floor(t / q); addVp(G, p, p.rackVp, 'the rack: ' + t + ' divided by ' + q); }
   for (const p of G.players) { const n = Math.floor(p.rubies / D.endRubiesPerVp); if (n) { addVp(G, p, n, p.rubies + ' rubies at 2 to 1'); p.rubies -= n * D.endRubiesPerVp; p.endVp = n; } }
   if (aunts(G)) for (const p of G.players) { const n = p.pen.s + p.pen.b + p.pen.g; if (n) { addVp(G, p, n * D.X2.penny, n + ' unspent ' + (n > 1 ? 'pennies' : 'penny')); p.penVp = n * D.X2.penny; } }
   G.phase = 'over'; G.over = true; G.ev = null;
@@ -8924,7 +9011,7 @@ function checkInvariants(G) {
   for (const p of G.players) {
     p.bag.forEach(c => add(c, 'bag')); p.pot.forEach(c => add(c, 'pot')); p.hold.forEach(c => add(c, 'hold')); p.side.forEach(c => add(c, 'side')); p.newChips.forEach(c => add(c, 'new'));
     if (p.open) p.open.forEach(c => add(c, 'open'));
-    if (p.pen) { p.aside.forEach(c => add(c, 'aside')); p.six.forEach(c => add(c, 'six')); if (p.first) add(p.first, 'first'); }
+    if (p.pen) { p.aside.forEach(c => add(c, 'aside')); p.six.forEach(c => add(c, 'six')); (p.first || []).forEach(c => add(c, 'first')); }
     if (p.vp < 0 || !Number.isInteger(p.vp)) e.push('vp ' + p.vp); if (p.rubies < 0 || !Number.isInteger(p.rubies)) e.push('rubies ' + p.rubies);
     if (p.droplet < 0 || p.droplet > LASTC) e.push('droplet ' + p.droplet); if (p.tube < 0 || p.tube >= D.TUBES.length || (p.tube && !G.opts.tubes && !G.opts.rack)) e.push('tube ' + p.tube);
     let prev = 0; for (const c of p.pot) { if (c.pos < 1 || c.pos > LASTC) e.push('pos ' + c.pos); if (c.pos < prev) e.push('pot not increasing'); prev = c.pos; }
@@ -8955,9 +9042,9 @@ function render_game_to_text(G) {
 CF.tubeText = tubeText; CF.lastOf = lastOf; CF.newGame = newGame; CF.moves = moves; CF.apply = apply; CF.pending = pending; CF.sideToAct = sideToAct; CF.stripView = stripView; CF.score = score;
 CF.checkInvariants = checkInvariants; CF.render_game_to_text = render_game_to_text; CF.risk = risk;
 CF.whiteSum = whiteSum; CF.limitOf = limitOf; CF.spaceOf = spaceOf; CF.lastPos = lastPos; CF.startPos = startPos; CF.price = price; CF.bookOut = bookOut; CF.effOf = effOf; CF.nameOf = nameOf; CF.buyOptions = buyOptions; CF.buyList = buyList; CF.upgrades = upgrades; CF.moveOf = moveOf; CF.chipsOfValue = chipsOfValue;
-CF.cardsOf = cardsOf; CF.essenceOf = essenceOf; CF.glassLine = glassLine; CF.PAT = PAT; CF.backKeys = backKeys;
+CF.cardsOf = cardsOf; CF.rackOf = rackOf; CF.may = may; CF.rackBuys = rackBuys; CF.essenceOf = essenceOf; CF.glassLine = glassLine; CF.PAT = PAT; CF.backKeys = backKeys;
 CF.bookOf = bookOf; CF.valsOf = valsOf; CF.shopColors = shopColors; CF.supplyOf = supplyOf; CF.cOf = cOf; CF.vOf = vOf; CF.pcount = pcount; CF.goldPts = goldPts; CF.copyOf = copyOf; CF.rubyCost = rubyCost; CF.bowlSum = bowlSum;
-CF._ = { rnd, prnd, shuffleG, shuffleP, take, give, bagInsert, ev, lg, adv, startRound, placeChip, mkChip, ck, enterPost, evalStep, cleanup, rollDie, settle, putBack };
+CF._ = { anyChip, rnd, prnd, shuffleG, shuffleP, take, give, bagInsert, ev, lg, adv, startRound, placeChip, mkChip, ck, enterPost, evalStep, cleanup, rollDie, settle, putBack };
 if (typeof module === 'object' && module.exports) module.exports = CF;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -9159,9 +9246,9 @@ function tubeVal(G, p, k) {
   return v;
 }
 // the rack: k steps of the way to the glass this maker can still reach, with the chips the bag will hold at the end
-AI.RACK = { chips: 4.5, steps: 1.3, w: 1.9 };
+AI.RACK = { chips: 4.5, steps: 1.3, w: 1.9, left: 5 };
 function rackVal(G, p, k) {
-  const days = Math.max(0, CF.lastOf(G) - G.round), all = p.bag.concat(p.pot, p.hold, p.newChips, p.side).reduce((a, c) => a + (c && c.v || 0), 0) + AI.RACK.chips * days, v = i => all / D.RACK[i];
+  const days = Math.max(0, CF.lastOf(G) - G.round), all = p.bag.concat(p.pot, p.hold, p.newChips, p.side).reduce((a, c) => a + (c && c.v || 0), 0) + AI.RACK.chips * days, v = i => G.opts.rackShop ? days * AI.RACK.left / D.RACK2[i] : all / D.RACK[i];
   const end = Math.min(12, p.tube + Math.max(k, Math.round(AI.RACK.steps * days))); return end > p.tube ? AI.RACK.w * k * (v(end) - v(p.tube)) / (end - p.tube) : 0;
 }
 AI.TUBE_AHEAD = 0.8; let TUBE_AHEAD = AI.TUBE_AHEAD; AI.setTubeAhead = x => { TUBE_AHEAD = x; };
@@ -9215,6 +9302,8 @@ function decide(G, seat, level, o) {
       const vNow = best(S, depth).v, vFl = best(U, depth).v - FV[r];
       if (vFl > vNow + 0.05) return flask;
     } else if (flask && depth === 0) { if (S.ws >= 6 && rnd() < 0.8) return flask; }
+    const kind = by('kindback')[0];
+    if (kind) { const U = cloneSim(S); let i = U.pot.length - 1; while (i >= 0 && !(U.pot[i].c === 'W' && U.pot[i].v === 3)) i--; if (i >= 0) { U.pot.splice(i, 1); U.ws -= 3; U.counts.W3 = (U.counts.W3 || 0) + 1; U.n++; if (best(U, Math.max(1, depth)).v - 2 * RW[r] * 0.35 > best(S, Math.max(1, depth)).v) return kind; } }
     if (froth) { const U = cloneSim(S); const w = U.pot.pop(); U.ws -= w.v; U.counts['W' + w.v] = (U.counts['W' + w.v] || 0) + 1; U.n++; if (best(U, depth).v > best(S, depth).v + 0.02 || depth === 0) return froth; }
     if (easy) {
       const rk = E.risk(G, seat); const lim = (weak ? 0.08 + rnd() * 0.47 : 0.30 + (rnd() - 0.5) * 0.2) + (style ? style.shift : 0);
@@ -9235,6 +9324,11 @@ function decide(G, seat, level, o) {
   if (noisy) return legal[Math.floor(rnd() * legal.length)];
   switch (q.h) {
     case 'pick': return bestBy(legal, m => m.o === 'rubies' ? 3 * RW[r] : chipVal(G, p, m.o, LV.base) * 1.0);
+    case 'redoffer': return bestBy(legal, m => m.o === 'R2' ? chipVal(G, p, 'R2', LV.base) : RW[r] + 1.3 + 3 * (CW[r] * 0.9 + 0.35));
+    case 'nosy': { const l = G.players[(seat + 1) % G.np], white = G.round <= 3 ? 4.6 : 2.2, gift = Math.max.apply(null, [0].concat(CF._.anyChip(G).map(k => chipVal(G, l, k, LV.base)))); return legal.find(m => m.o === (gift < white ? 'gift' : 'white')) || legal[0]; }
+    case 'anychip': return bestBy(legal, m => chipVal(G, p, m.o, LV.base));
+    case 'rattrade': return bestBy(legal, m => m.o === '' || G.round === CF.lastOf(G) ? (m.o === '' ? 0 : -1) : chipVal(G, p, m.o, LV.base) - ({ 1: 2, 2: 4, 4: 6 }[+m.o.slice(1)]) * (CW[r] * 0.45 + 0.17));
+    case 'rathire': return bestBy(legal, m => m.n * (CW[r] * 0.9 + 0.35) - m.n * RW[r]);
     case 'swap': return bestBy(legal, m => m.o === '' ? RW[r] : chipVal(G, p, m.o, LV.base));
     case 'clear': return bestBy(legal, m => m.o === 'vp' ? 4 : (G.round <= 3 ? 4.6 : 2.2));
     case 'bribe': { const spaceV = 0.3 + CW[r] * 0.9; return bestBy(legal, m => m.n * (RW[r] - 0 * spaceV) - m.n * spaceV * 0.6 * 0 + (m.n ? 0 : 0) + (RW[r] > spaceV ? m.n : -m.n * 0.01)); }
@@ -9272,7 +9366,16 @@ function decide(G, seat, level, o) {
       const buy = shopChoice(G, p, coins, easy ? 'easy' : 'normal', rnd, weak); const bv = buy.reduce((a, k) => a + chipVal(G, p, k, LV.base), 0) + 0.1;
       return legal.find(m => m.o === (bv * (LV.shop === 'hard' ? 1.05 : 1) > vp ? 'buy' : 'vp')) || legal[0];
     }
-    case 'shop': { if (d.one) return bestBy(legal, m => m.items.length ? chipUtil(G, p, m.items[0], 'normal') : 0); const items = shopChoice(G, p, d.coins, LV.shop, rnd, weak); const mv = pickMove(G, seat, { t: 'buy', items }); return mv || bestBy(legal, m => m.items.length); }
+    case 'shop': {
+      if (d.one) return bestBy(legal, m => m.items.length ? chipUtil(G, p, m.items[0], 'normal') : 0);
+      let items = shopChoice(G, p, d.coins, LV.shop, rnd, weak);
+      if (G.fcard === 'twofold' && !easy) { const util = o => o.reduce((a, k) => a + chipUtil(G, p, k, 'normal'), 0) + (o.length === 2 ? chipUtil(G, p, CF.price(G, o[1][0], +o[1].slice(1)) < CF.price(G, o[0][0], +o[0].slice(1)) ? o[1] : o[0], 'normal') * 0.8 : 0); items = bestBy(legal.filter(m => !m.vp), m => util(m.items)).items; }
+      const all = legal.filter(m => sigOf({ items: m.items }) === sigOf({ items })), mv = all.find(m => m.vp) || all[0];
+      if (G.opts.rackShop) {   // points at the rack compete with chips: a chip bought late has few days left to work
+        const worth = m => m.items.reduce((a, k) => a + chipVal(G, p, k, LV.base), 0) * Math.max(0, CF.lastOf(G) - G.round) / 5 + (m.vp || 0);
+        const only = legal.find(m => !m.items.length && m.vp); if (only && (!mv || worth(only) > worth(mv))) return only;
+      }
+      return mv || bestBy(legal, m => m.items.length); }
     case 'ruby': {
       const rub = p.rubies, mx = Math.floor(rub / CF.rubyCost(p)); let want = { drop: 0, flask: false };
       if (G.round <= 8) {
@@ -9289,12 +9392,15 @@ function decide(G, seat, level, o) {
 }
 // ---- box x2: when to pay a penny. It is worth 2 points at the end, so early days ask for more.
 const need = r => r >= 8 ? 2.05 : r >= 6 ? 2.6 : r >= 4 ? 3.5 : 5;
+// what a visit costs: the visiting aunt is free today
+const cost = (G, p, k, n) => p.guest && G.guest && G.guest.k === k && G.guest.n === n ? 0.05 : need(G.round - 1);
 const yesIf = (legal, x) => legal.find(m => m.yes === !!x);
 function auntBrew(G, p, S, b, depth, ms) {
   if (!ms.length) return null; const r = G.round - 1;
-  if (G.aunts.s === 2) { let t = 0, n = 0; for (const k in S.counts) if (k[0] !== 'W') { t += S.counts[k] * +k.slice(1); n += S.counts[k]; } const got = S.n ? t / S.n * Math.min(6, S.n) : 0; return got * (CW[r] * 0.55 + 0.28) > need(r) ? ms[0] : null; }
-  let bm = null, bv = b.vs + need(r) * 0.75;
-  for (const m of ms) { const U = cloneSim(S), w = U.pot.map((c, i) => c.c === 'W' ? i : -1).filter(i => i >= 0).slice(-2), idx = m.w === 'both' ? w : m.w === 'prev' ? [w[0]] : [w[w.length - 1]]; for (const i of idx.slice().reverse()) { const c = U.pot.splice(i, 1)[0], k = ck(c); U.ws -= c.v; U.counts[k] = (U.counts[k] || 0) + 1; U.n++; } U.lastWhite = false; const v = best(U, Math.max(2, depth)).v; if (v > bv) { bv = v; bm = m; } }
+  const two = ms.find(m => m.n === 2);
+  if (two) { let t = 0, n = 0; for (const k in S.counts) if (k[0] !== 'W') { t += S.counts[k] * +k.slice(1); n += S.counts[k]; } const got = S.n ? t / S.n * Math.min(6, S.n) : 0; if (got * (CW[r] * 0.55 + 0.28) > cost(G, p, 's', 2)) return two; }
+  let bm = null, bv = b.vs + cost(G, p, 's', 3) * 0.75;
+  for (const m of ms.filter(x => x.n === 3)) { const U = cloneSim(S), w = U.pot.map((c, i) => c.c === 'W' ? i : -1).filter(i => i >= 0).slice(-2), idx = m.w === 'both' ? w : m.w === 'prev' ? [w[0]] : [w[w.length - 1]]; for (const i of idx.slice().reverse()) { const c = U.pot.splice(i, 1)[0], k = ck(c); U.ws -= c.v; U.counts[k] = (U.counts[k] || 0) + 1; U.n++; } U.lastWhite = false; const v = best(U, Math.max(2, depth)).v; if (v > bv) { bv = v; bm = m; } }
   return bm;
 }
 const PATIENT = { goose: 5, tooth: 4.5, tune: 4, camel: 3, thread: 3, kite: 2.5, jitters: 3.5, root: 2.5 };
@@ -9313,16 +9419,16 @@ const AUNT = {
   strong: (G, p, d, legal, o) => o.bestBy(legal, m => m.o === '' ? 0 : chipVal(G, p, m.o, o.LV.base) - +m.o.slice(1) / 2 * DW[o.r]),
   trade: (G, p, d, legal, o) => { const l2 = p.pot.slice(-2).map(c => c.i); return o.bestBy(legal, m => { if (!m.o) return 0; const f = p.pot.find(c => c.i === m.i); return chipVal(G, p, m.o, o.LV.base) - chipVal(G, p, ck(f), o.LV.base) - 0.2 + (l2.indexOf(m.i) >= 0 ? (m.o[0] === 'G') - (f.c === 'G') : 0); }); },
   penback: (G, p, d, legal, o) => legal.find(m => m.k === 'g') || legal[0],
-  s1: (G, p, d, legal, o) => { const S = o.S0(), v0 = valueStop(S), U = cloneSim(S), w = U.pot.pop(); U.boom = false; U.prot = false; U.ws -= w.v; U.counts['W' + w.v] = (U.counts['W' + w.v] || 0) + 1; U.n++; U.flask = false; return yesIf(legal, best(U, 1).v - FV[o.r] - v0 > need(o.r)); },
-  s4: (G, p, d, legal, o) => { const s = p.res.space, v = D.VP[s], c = o.r === 8 ? D.COINS[s] / 5 : ecoins(D.COINS[s]) * CW[o.r]; return yesIf(legal, Math.min(v, c) + 0.6 > need(o.r)); },
+  s1: (G, p, d, legal, o) => { const S = o.S0(), v0 = valueStop(S), U = cloneSim(S), w = U.pot.pop(); U.boom = false; U.prot = false; U.ws -= w.v; U.counts['W' + w.v] = (U.counts['W' + w.v] || 0) + 1; U.n++; U.flask = false; return yesIf(legal, best(U, 1).v - FV[o.r] - v0 > cost(G, p, 's', 1)); },
+  s4: (G, p, d, legal, o) => { const s = p.res.space, v = D.VP[s], c = o.r === 8 ? D.COINS[s] / 5 : ecoins(D.COINS[s]) * CW[o.r]; return yesIf(legal, Math.min(v, c) + 0.6 > cost(G, p, 's', 4)); },
   six: (G, p, d, legal, o) => { const S = o.S0(), v0 = valueStop(S); let bm = legal[0], bv = v0 + 0.01; for (const m of legal) if (m.i >= 0) { const c = p.six.find(x => x.i === m.i), U = placeFrom(S, ck(c)), v = valueStop(U) - (c.c === 'W' ? 0.7 * c.v : 0); if (v > bv) { bv = v; bm = m; } } return bm; },
   asidep: (G, p, d, legal) => legal.find(m => p.aside.some(c => c.i === m.i && c.c !== 'W')),
   y6: (G, p, d, legal, o) => yesIf(legal, leaps(o.r)),
   g5: (G, p, d, legal, o) => o.bestBy(legal, m => m.o === '' ? 0 : m.o[0] === 'W' ? -1 : +m.o.slice(1)),
-  gold: (G, p, d, legal, o) => yesIf(legal, d.k < 3 ? d.n >= Math.min(7, need(o.r) + 1) || (o.r === 8 && d.n > 2) : d.k === 3 ? (d.n - 1) * RW[o.r] > need(o.r) : o.r < 8 && Math.floor(p.rubies / 2) * DW[o.r] > need(o.r)),
-  coins: (G, p, d, legal, o) => { const c = d.own ? 0 : p.res.coins; return yesIf(legal, o.r === 8 ? Math.floor((c + d.n) / 5) - Math.floor(c / 5) > 2 : (ecoins(c + d.n) - ecoins(c)) * CW[o.r] > need(o.r)); },
-  polish: (G, p, d, legal, o) => { const up = k => chipVal(G, p, k[0] + k[1] * 2, o.LV.base) - chipVal(G, p, k, o.LV.base), l2 = p.pot.filter(c => !c.o).slice(-2).map(ck), val = m => m.o === '' ? need(o.r) * 0.6 : m.o === 'both' ? up(l2[0]) + up(l2[1]) : up(m.o); return o.r > 7 ? legal[0] : o.bestBy(legal, val); },
-  again: (G, p, d, legal, o) => o.r > 7 ? legal[0] : o.bestBy(legal, m => m.o === '' ? need(o.r) * 0.6 : chipVal(G, p, m.o, o.LV.base))
+  gold: (G, p, d, legal, o) => { const c = cost(G, p, 'g', d.k); return yesIf(legal, d.k < 3 ? d.n >= Math.min(7, c + 1) || (o.r === 8 && d.n > 2) : d.k === 3 ? (d.n - 1) * RW[o.r] > c : o.r < 8 && Math.floor(p.rubies / 2) * DW[o.r] > c); },
+  coins: (G, p, d, legal, o) => { const c = d.own ? 0 : p.res.coins; return yesIf(legal, o.r === 8 ? Math.floor((c + d.n) / 5) - Math.floor(c / 5) > 2 : (ecoins(c + d.n) - ecoins(c)) * CW[o.r] > cost(G, p, 'b', d.b)); },
+  polish: (G, p, d, legal, o) => { const up = k => chipVal(G, p, k[0] + k[1] * 2, o.LV.base) - chipVal(G, p, k, o.LV.base), l2 = p.pot.filter(c => !c.o).slice(-2).map(ck), val = m => m.o === '' ? cost(G, p, 'b', 1) * 0.6 : m.o === 'both' ? up(l2[0]) + up(l2[1]) : up(m.o); return o.r > 7 ? legal[0] : o.bestBy(legal, val); },
+  again: (G, p, d, legal, o) => o.r > 7 ? legal[0] : o.bestBy(legal, m => m.o === '' ? cost(G, p, 'b', 3) * 0.6 : chipVal(G, p, m.o, o.LV.base))
 };
 function withReturn(S, chips) { const T = cloneSim(S); for (const c of chips) { const k = ck(c); T.counts[k] = (T.counts[k] || 0) + 1; T.n++; } return T; }
 function placeFrom(T, key) { const U = cloneSim(T); U.counts[key] = (U.counts[key] || 0) + 1; U.n++; return drawSim(U, key); }
@@ -9466,8 +9572,8 @@ var CF_CREDITS = "<!-- Credits snippet for Cauldron Fair. Generated 2026-10-04. 
 // held chips are replaced by placeholders, the fortune deck order is gone, seed and rng zeroed) and rebuilds the object field by field. The
 // copy answers CF.moves(seat) / CF.AI.choose for its own seat the same as the real state (tools: net-strip-test.js).
 // seat -1 = a watcher (every bag hidden). Pure function: no DOM.
-const NET_TOP = ['v', 'np', 'round', 'phase', 'start', 'sets', 'supply', 'fdeckN', 'fcard', 'fdisc', 'logN', 'evN', 'hist', 'rep', 'over', 'winner', 'winners', 'winText', 'ev', 'shopSeat', 'opts', 'rule', 'aunts', 'patients', 'pre'];
-const NET_PL = ['seat', 'name', 'ai', 'char', 'vp', 'rubies', 'droplet', 'tube', 'tq', 'flask', 'rat', 'ratTails', 'bag', 'bagN', 'pot', 'side', 'hold', 'holdN', 'newChips', 'q', 'postq', 'acts', 'st', 'boom', 'prot', 'f', 'res', 'last9', 'ver', 'endVp', 'lock', 'pen', 'penVp', 'aside', 'six', 'sixN', 'first', 'pat', 'ess', 'essMax', 'openN', 'open', 'cam', 'xrat', 'tuneN', 'rackVp'];
+const NET_TOP = ['v', 'np', 'round', 'phase', 'start', 'sets', 'supply', 'fdeckN', 'fcard', 'fdisc', 'logN', 'evN', 'hist', 'rep', 'over', 'winner', 'winners', 'winText', 'ev', 'shopSeat', 'opts', 'rule', 'aunts', 'patients', 'pre', 'guest'];
+const NET_PL = ['seat', 'name', 'ai', 'char', 'vp', 'rubies', 'droplet', 'tube', 'tq', 'flask', 'rat', 'ratTails', 'bag', 'bagN', 'pot', 'side', 'hold', 'holdN', 'newChips', 'q', 'postq', 'acts', 'st', 'boom', 'prot', 'f', 'res', 'last9', 'ver', 'endVp', 'lock', 'pen', 'penVp', 'aside', 'six', 'sixN', 'first', 'pat', 'ess', 'essMax', 'openN', 'open', 'cam', 'xrat', 'tuneN', 'rackVp', 'guest', 'gk'];
 function netStrip(g, seat) {
   const v = CF.stripView(g, Number.isInteger(seat) && seat >= 0 && seat < g.np ? seat : -1);
   const cp = o => o == null ? o : JSON.parse(JSON.stringify(o));
@@ -9853,7 +9959,7 @@ function netHumans() {
 }
 function netPlan() {
   const o = UI.opt || DEF, hum = netHumans(), np = Math.min(o.aunts ? 5 : 4, Math.max(2, o.np || 2, hum.length)), lvl = o.level || 'normal';
-  return { hum, np, lvl, sets: o.sets == null ? 1 : o.sets, own: o.sets === 'own' ? ownSets(o) : null, tubes: !!o.tubes, aunts: !!o.aunts, still: !!o.still, rack: !!o.rack };
+  return { hum, np, lvl, sets: o.sets == null ? 1 : o.sets, own: o.sets === 'own' ? ownSets(o) : null, tubes: !!o.tubes, aunts: !!o.aunts, still: !!o.still, rack: +o.rack || 0 };
 }
 function netPlayers() {
   if (isClient()) return Array.isArray(NET.opt && NET.opt.pl) ? NET.opt.pl.slice(0, 12).map(p => ({ nm: cleanName(p && p.nm) || 'Player', by: p && typeof p.by === 'string' ? p.by.slice(0, 40) : '', host: !!(p && p.host), seat: p && Number.isInteger(p.seat) ? p.seat : -1 })) : [];
@@ -9995,7 +10101,7 @@ function netLobbyEl() {
     if (host) {
       const oo = UI.opt = UI.opt || Object.assign({}, DEF);
       const seg = (l, key, vals, lab) => h('div.seg', h('span.lbl', l), vals.map(v => h('button.chipb' + (oo[key] === v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': key, 'data-v': v, type: 'button' }, lab ? lab(v) : v)));
-      box.appendChild(h('div.opts', seg('Makers', 'np', npChoices(oo)), seg('Computer level', 'level', ['easy', 'normal', 'hard']), seg('Books', 'sets', setChoices(oo).map(x => x[0]).filter(v => v !== 'own'), v => v === 1 ? 'Beginner' : v === 'random' ? 'Random' : 'Set ' + v), h('div.seg', h('span.lbl', 'Hedge Aunts'), [0, 1].map(v => h('button.chipb' + (!!oo.aunts === !!v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': 'aunts', 'data-v': v, type: 'button' }, v ? 'On' : 'Off'))), h('div.seg', h('span.lbl', 'Night Distillers'), [0, 1].map(v => h('button.chipb' + (!!oo.still === !!v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': 'still', 'data-v': v, type: 'button' }, v ? 'On' : 'Off'))), h('div.seg', h('span.lbl', 'Exchange Rack'), [0, 1].map(v => h('button.chipb' + (!!oo.rack === !!v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': 'rack', 'data-v': v, type: 'button' }, v ? 'On' : 'Off')))));
+      box.appendChild(h('div.opts', seg('Makers', 'np', npChoices(oo)), seg('Computer level', 'level', ['easy', 'normal', 'hard']), seg('Books', 'sets', setChoices(oo).map(x => x[0]).filter(v => v !== 'own'), v => v === 1 ? 'Beginner' : v === 'random' ? 'Random' : 'Set ' + v), h('div.seg', h('span.lbl', 'Hedge Aunts'), [0, 1].map(v => h('button.chipb' + (!!oo.aunts === !!v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': 'aunts', 'data-v': v, type: 'button' }, v ? 'On' : 'Off'))), h('div.seg', h('span.lbl', 'Night Distillers'), [0, 1].map(v => h('button.chipb' + (!!oo.still === !!v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': 'still', 'data-v': v, type: 'button' }, v ? 'On' : 'Off'))), h('div.seg', h('span.lbl', 'Exchange Rack'), [0, 1, 2].map(v => h('button.chipb' + ((+oo.rack || 0) === v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': 'rack', 'data-v': v, type: 'button' }, ['Off', 'Score at end', 'Buy points'][v])))));
     }
     box.appendChild(h('p.sm', o.np + ' makers' + (ai > 0 ? ' · ' + ai + ' computer seat' + (ai > 1 ? 's' : '') + ' (' + (o.lv || 'normal') + ')' : '') + '. Empty seats go to the computer; a friend who leaves is replaced by it.'));
   }
@@ -10281,6 +10387,11 @@ const QINFO = {
   fork: ['Fork in the Road', () => CF.bookOut(G, 'P') && G.supply.P1 > 0 ? 'Take droplet +2, or a Dusk Sigh' : G.supply.P1 > 0 ? 'Take droplet +2. Dusk Sighs arrive day 3.' : 'Take droplet +2. No Dusk Sighs left.'],
   tube: ['A droplet step', (p, d) => G.opts.rack ? (d.n > 1 ? 'Place ' + d.n + ' steps: pot or rack' : 'Move the pot droplet or the rack droplet') : d.n > 1 ? 'Place ' + d.n + ' steps: pot or test tubes' : 'Move the pot droplet or the tube droplet'],
   tubep: ['A droplet step', (p, d) => G.opts.rack ? (d.n > 1 ? 'Place ' + d.n + ' steps: pot or rack' : 'Move the pot droplet or the rack droplet') : d.n > 1 ? 'Place ' + d.n + ' steps: pot or test tubes' : 'Move the pot droplet or the tube droplet'],
+  redoffer: ['Red Offer', () => 'Ruby, die and rat stone, or a red 2'],
+  nosy: ['Nosy Neighbour', () => 'What does your left neighbour get?'],
+  anychip: ['Nosy Neighbour', () => 'Take any chip you like'],
+  rattrade: ['Rat Trade', () => 'Move the rat back for a chip'],
+  rathire: ['Rats for Hire', () => '1 ruby moves the rat stone 1 further'],
   haggle: ['Haggler\'s Hour', () => 'Swap one chip for a higher one'],
   crow: ['Wren Feather: pick one', () => 'Place one as your next chip'],
   peek: ['Peek and Pick', () => 'Place one chip, or none'],
@@ -10377,7 +10488,7 @@ function renderMe() {
 }
 // the test tubes: 12 rewards on a rack, the tube droplet in its glass; lit = how many glasses the steps in hand can reach
 function tubesEl(p, lit) {
-  if (G.opts.rack) return h('button.tubes.rack', { type: 'button', 'data-a': 'tubes', 'aria-label': 'Exchange rack: ' + (p.seat === viewSeat() ? 'your' : p.name + '\'s') + ' number is ' + D.RACK[p.tube] + (p.tube < 12 ? ', next ' + D.RACK[p.tube + 1] : '') }, D.RACK.map((r, i) =>
+  if (G.opts.rack) return h('button.tubes.rack', { type: 'button', 'data-a': 'tubes', 'aria-label': 'Exchange rack: ' + (p.seat === viewSeat() ? 'your' : p.name + '\'s') + ' number is ' + CF.rackOf(G)[p.tube] + (p.tube < 12 ? ', next ' + CF.rackOf(G)[p.tube + 1] : '') }, CF.rackOf(G).map((r, i) =>
     h('span.tb' + (i < p.tube ? '.past' : i === p.tube ? '.here' : i <= p.tube + (lit || 0) ? '.lit' : ''), { html: (i === p.tube ? ico('drop', 14) : '') + '<b>' + r + '</b>' })));
   const pic = r => !r ? '' : r === 'ruby' ? ico('ruby', 18) : r.slice(0, 2) === 'vp' ? '<b>' + r[2] + '</b>' : chipHTML(r, 22);
   return h('button.tubes', { type: 'button', 'data-a': 'tubes', 'aria-label': 'Test tubes: droplet in glass ' + p.tube + ' of 12' + (p.tube < 12 ? ', next: ' + CF.tubeText(D.TUBES[p.tube + 1]) : '') }, D.TUBES.map((r, i) =>
@@ -10455,7 +10566,7 @@ function renderActs() {
 function qSide() { return innerWidth >= 1200 && !document.documentElement.classList.contains('ph'); }
 function renderQ(p, legal, qb) {
   const q = p.q, info = QINFO[q.h]; if (qb.hidden) { UI.qT = tapMark(); qb.classList.toggle('late', bfAnim() && !!BF.launch && Date.now() - BF.launch.t < 300); } qb.hidden = false;   // late: the drawn chip lands first, then its question slides in
-  const fromCard = { pick: 1, swap: 1, clear: 1, bribe: 1, bounty: 1, fork: 1, haggle: 1, peek: 1, gift: 1, restart: 1, givetake: 1, basket: 1, strong: 1, trade: 1 }[q.h];
+  const fromCard = { redoffer: 1, nosy: 1, anychip: 1, rattrade: 1, rathire: 1, pick: 1, swap: 1, clear: 1, bribe: 1, bounty: 1, fork: 1, haggle: 1, peek: 1, gift: 1, restart: 1, givetake: 1, basket: 1, strong: 1, trade: 1 }[q.h];
   qb.append(h('div.qt', fromCard && G.fcard ? fortImg(fcardOf(G.fcard) || { id: G.fcard }, 'qfimg') : null, h('b', info[0]), h('div.qx', info[1](p, q.d))));
   if (p.hold.length && p.hold[0] && p.hold[0].c) qb.append(h('div.hold', { 'data-priv': p.seat }, p.hold.map((c, i) => h('span.cb', chipN(c.c + c.v, 34)))));
   if (q.h === 'six') qb.classList.add('q-six'); else qb.classList.remove('q-six');
@@ -10515,7 +10626,7 @@ function newGame(mode, o) {
   else ai = chars.map((ch, i) => i === 0 ? null : lvOf(ch));
   const names = chars.map(ch => PN[ch]); if (o.camp) { ai = o.ai; o.names.forEach((n, i) => { if (n) names[i] = n; }); }   // short names for the table (the stop card shows the full one)
   const seed = UI.seed != null ? UI.seed : (Date.now() ^ (Math.random() * 1e9)) | 0; UI.seed = null;
-  G = CF.newGame({ players: np, seed, names, ai, chars, setMode: typeof sets === 'object' ? 1 : sets, sets: typeof sets === 'object' ? sets : undefined, rule: o.camp ? o.camp.setup.rule : undefined, tubes: !!c.tubes && mode !== 'tutorial' && mode !== 'guided', aunts: !!c.aunts, still: !!c.still, rack: !!c.rack, guided: mode === 'guided', length: mode === 'tutorial' ? 2 : undefined, firstCard: mode === 'tutorial' ? 'pick' : mode === 'guided' ? 'lucky7' : (o.camp && o.camp.setup && o.camp.setup.firstCard) || undefined });
+  G = CF.newGame({ players: np, seed, names, ai, chars, setMode: typeof sets === 'object' ? 1 : sets, sets: typeof sets === 'object' ? sets : undefined, rule: o.camp ? o.camp.setup.rule : undefined, tubes: !!c.tubes && mode !== 'tutorial' && mode !== 'guided', aunts: !!c.aunts, still: !!c.still, rack: +c.rack || false, guided: mode === 'guided', length: mode === 'tutorial' ? 2 : undefined, firstCard: mode === 'tutorial' ? 'pick' : mode === 'guided' ? 'lucky7' : (o.camp && o.camp.setup && o.camp.setup.firstCard) || undefined });
   if (mode === 'tutorial') G.force = 'thick';      // day 2 (the last day) turns up Thick Skin: a blue card, the limit is 9 all day
   UI.camp = o.camp || null; UI.mode = mode; UI.cfg = c; UI.started = true; UI.holder = -1; UI.focus = 0; UI.evN = G.evN; UI.over = null; UI.overShown = false; UI.rsOpen = false; UI.repSeen = 0; UI.shopSel = []; UI.potSig = ''; UI.tip = null; UI.tipRound = {}; UI.tipMark = null; UI.tipOpen = false; UI.hotShared = 0; UI.tipq = []; UI.tipShown = {};
   UI.coach = { level: mode === 'tutorial' ? 'off' : mode === 'guided' ? 'full' : (UI.coach.level === 'full' && mode !== 'guided' ? 'light' : UI.coach.level), seen: {} };
@@ -10741,7 +10852,7 @@ function showFinal() {
     const row = h('tr' + (G.winners.indexOf(p.seat) >= 0 ? '.w' : ''), h('td', p.seat === viewSeat() ? 'You' : p.name)); gains.forEach(x => row.appendChild(h('td', x))); row.append(h('td', p.vp - sum), h('td', h('b', p.vp))); t.appendChild(row);
   }
   body.appendChild(h('div', { style: 'overflow-x:auto' }, t));
-  body.appendChild(h('p.sm', 'D1 to D' + LASTD() + ' are the points each day brought (fortune cards included). Extra: leftover rubies, 2 rubies for 1 point at the end' + (G.opts.aunts ? ', 2 for each penny you kept' : '') + (G.opts.rack ? ', and the rack: all chip numbers divided by your glass' : '') + '. Tie: the cauldron that went furthest on the last day wins.'));
+  body.appendChild(h('p.sm', 'D1 to D' + LASTD() + ' are the points each day brought (fortune cards included). Extra: leftover rubies, 2 rubies for 1 point at the end' + (G.opts.aunts ? ', 2 for each penny you kept' : '') + (G.opts.rack && !G.opts.rackShop ? ', and the rack: all chip numbers divided by your glass' : '') + '. Tie: the cauldron that went furthest on the last day wins.'));
   const cfg = UI.cfg || {};
   const online = typeof NET !== 'undefined' && NET.on;
   box.appendChild(body);
@@ -10837,8 +10948,8 @@ function menuNote(t) { UI.menuNote = t; const n = $('#menunote'); if (n) n.textC
 // ---------- start screens: painted title -> setup (character cards) / online ----------
 const SETCHOICES = [[1, 'Beginner set', 'Easiest to learn. Best for a first game.'], [2, 'Set 2', 'Safe harbour, side pockets, double steps.'], [3, 'Set 3', 'Lucky sevens, pod pushers, roomier pots.'], [4, 'Set 4', 'Ruby treasure, upgrades, stretching roots.'], ['random', 'Random mix', 'Every colour gets a random set 1 to 4.']];
 // the table's options. Every finished box starts on for everybody once (prefs aunts2, still2, rack1; the old keys are ignored); a later "off" is kept.
-function optObj() { const o = UI.opt = UI.opt || Object.assign({}, DEF, { aunts: UI.prefs.aunts2 === 0 ? 0 : 1, still: UI.prefs.still2 === 0 ? 0 : 1, rack: UI.prefs.rack1 === 0 ? 0 : 1 }, { seats: DEF.seats.slice(), lvBy: Object.assign({}, DEF.lvBy) }); o.np = o.seats.length + 1; return o; }
-const extrasOn = o => [o.aunts ? 'Hedge Aunts' : null, o.still ? 'Night Distillers' : null, o.rack ? 'Exchange Rack' : null].filter(Boolean);
+function optObj() { const o = UI.opt = UI.opt || Object.assign({}, DEF, { aunts: UI.prefs.aunts2 === 0 ? 0 : 1, still: UI.prefs.still2 === 0 ? 0 : 1, rack: UI.prefs.rack1 === 0 ? 0 : UI.prefs.rack1 === 2 ? 2 : 1 }, { seats: DEF.seats.slice(), lvBy: Object.assign({}, DEF.lvBy) }); o.np = o.seats.length + 1; return o; }
+const extrasOn = o => [o.aunts ? 'Hedge Aunts' : null, o.still ? 'Night Distillers' : null, o.rack ? (+o.rack === 2 ? 'Exchange Rack (buying side)' : 'Exchange Rack') : null].filter(Boolean);
 const extrasLine = o => { const on = extrasOn(o); return on.length ? 'With ' + plural(on.length, 'extra') + ': ' + nameList(on) : 'Base box only'; };
 // 'base': the base box only. 'all': every box on
 function setExtras(o, mode) { const on = mode === 'base' ? 0 : 1; setAunts(o, on); setStill(o, on); setRack(o, on); }
@@ -10968,17 +11079,18 @@ document.addEventListener('click', ev => {
     case 'tipmore': UI.tipOpen = !UI.tipOpen; renderTip(); break;
     case 'fort': t.classList.toggle('open'); break;
     case 'fortchip': lpShow(t); break;
-    case 'tubes': if (G.opts.rack) { say('The rack: at the end, all your chip numbers are divided by your glass. Those are extra points.'); break; } say('Test tubes: any droplet step may go here instead of the pot. You get what the next glass shows, at once.'); break;
+    case 'tubes': if (G.opts.rackShop) { say('The rack: whenever you shop, you may also buy points. Each costs the number at your glass.'); break; } if (G.opts.rack) { say('The rack: at the end, all your chip numbers are divided by your glass. Those are extra points.'); break; } say('Test tubes: any droplet step may go here instead of the pot. You get what the next glass shows, at once.'); break;
     case 'hurry': UI.fastAI = true; render(); break;
     case 'ratopen': if (!tutAct({ what: 'ratopen' })) break; UI.ratOpen = !UI.ratOpen; render(); break;
     case 'focus': UI.focus = +d.seat; UI.potSig = ''; render(); break;
     case 'rscont': if (!tutAct({ what: 'rscont' })) break; repContinue(); break;
     case 'shopinfo': UI.shopPick = d.k; UI.shopInfo = null; snd('click'); renderReport(); break;
     case 'shopsel': if (!tutAct({ what: 'shopsel', k: d.k })) break; UI.shopInfo = null; UI.shopPick = d.k; shopToggle(d.k); break;
-    case 'shopbuy': if (t.classList.contains('busy')) break; if (!(UI.shopSel || []).length && UI.noBuyWarn !== G.round && !tutOn() && document.querySelector('#rs .tok.tglow')) { UI.noBuyWarn = G.round; UI.shopInfo = null; renderReport(); break; } if (!tutAct({ what: 'shopbuy' })) break; pressFb(t); shopBuy(); break;
+    case 'shopbuy': if (t.classList.contains('busy')) break; if (!(UI.shopSel || []).length && !UI.shopVp && UI.noBuyWarn !== G.round && !tutOn() && document.querySelector('#rs .tok.tglow')) { UI.noBuyWarn = G.round; UI.shopInfo = null; renderReport(); break; } if (!tutAct({ what: 'shopbuy' })) break; pressFb(t); shopBuy(); break;
     case 'rubysel': if (!tutAct({ what: 'rubysel', k: d.k })) break; UI.shopInfo = d.ri || null; rubySelect(d.k); break;
     case 'rubygo': if (t.classList.contains('busy')) break; if (!tutAct({ what: 'rubygo' })) break; pressFb(t); rubyGo(); break;
     case 'shopclear': UI.shopSel = []; renderReport(); break;
+    case 'shopvp': UI.shopVp = !UI.shopVp; snd('coin'); renderReport(); break;
     case 'take': takeDevice(); break;
     case 'tipok': tipOk(); break;
     case 'tipoff': UI.coach.level = 'off'; tipOk(); savePrefs(); break;
@@ -11149,7 +11261,8 @@ function brewDeck(p, v, legal) {
   const deck = h('div.bdeck' + (heat > .7 ? '.hot' : ''));
   deck.appendChild(h('div.bline', { 'aria-live': 'polite' }, dm || sm ? bfLine(p, r, fm) : ''));
   deck.appendChild(bfMeter(p, v, p.lock ? null : fm, legal));
-  const extras = [legal.find(x => x.t === 'froth') ? h('button.btn.alt.sec', { 'data-a': 'mv', 'data-i': legal.indexOf(legal.find(x => x.t === 'froth')), type: 'button' }, '↩ White chip back, free') : null,
+  const kb = legal.find(x => x.t === 'kindback');
+  const extras = [kb ? h('button.btn.alt.sec', { 'data-a': 'mv', 'data-i': legal.indexOf(kb), type: 'button' }, '\u21a9 White 3 back; neighbour gets 2 rubies') : null, legal.find(x => x.t === 'froth') ? h('button.btn.alt.sec', { 'data-a': 'mv', 'data-i': legal.indexOf(legal.find(x => x.t === 'froth')), type: 'button' }, '↩ White chip back, free') : null,
     legal.find(x => x.t === 'restart') ? h('button.btn.alt.sec', { 'data-a': 'mv', 'data-i': legal.indexOf(legal.find(x => x.t === 'restart')), type: 'button' }, 'Do-over: tip the chips back, once') : null].filter(Boolean);
   const bagArt = KIT.ART.bag ? h('img.bagimg', { src: KIT.ART.bag, alt: '' }) : h('span.bagimg', { html: ico('bag', 80) });
   const bag = dm ? h('button.btn.drawb.bagb' + (BF.pulling ? '.pull' : ''), { 'data-a': 'mv', 'data-i': legal.indexOf(dm), type: 'button', 'aria-label': 'Draw: pull a chip from your bag (' + bagN(p) + ' chips inside)' },
@@ -11266,7 +11379,8 @@ function shopToggle(key) {
 }
 function shopBuy() {
   const v = viewSeat(); if (v < 0) return; const items = UI.shopSel.slice();
-  const go = () => { UI.shopSel = []; UI.shopInfo = null; UI.shopPick = ''; UI.prefs.shopped = true; savePrefs(); if (UI.rubyShown && mineP()) UI.rubyAuto = Object.assign({}, rubyPick(mineP())); UI.advFor = G.rep ? G.rep.round : 0; if (!act({ t: 'buy', items }, v)) { const me = mineP(); if (me) UI.instrNote = { ver: me.ver, text: 'That did not work. Pick again.' }; } };
+  const sq = G.players[v].q, vp = UI.shopVp && sq && sq.h === 'shop' && !sq.d.one ? CF.rackBuys(G, G.players[v], sq.d.coins - items.reduce((a, k) => a + CF.price(G, k[0], +k.slice(1)), 0)) : 0;
+  const go = () => { UI.shopSel = []; UI.shopVp = false; UI.shopInfo = null; UI.shopPick = ''; UI.prefs.shopped = true; savePrefs(); if (UI.rubyShown && mineP()) UI.rubyAuto = Object.assign({}, rubyPick(mineP())); UI.advFor = G.rep ? G.rep.round : 0; if (!act(vp ? { t: 'buy', items, vp } : { t: 'buy', items }, v)) { const me = mineP(); if (me) UI.instrNote = { ver: me.ver, text: 'That did not work. Pick again.' }; } };
   const cs = $$('#rs .sbc'), img = document.querySelector('#rs .sbimg');
   if (!items.length || !bfAnim() || !cs.length || !img) { go(); return; }
   if (UI.buying) return; UI.buying = true;
@@ -11661,6 +11775,8 @@ campInit();
 // and sends the same moves (act() with CF.moves()).
 const STG = { run: false, round: 0, tm: [], iv: [], dirty: false };
 const FORT_SHORT = {
+  auntguest: 'A visiting aunt helps once, free.', twofold: 'Buy 2: cheaper one twice.', redoffer: 'Ruby, die and rat +3, or red 2.', nosy: 'Your left neighbour gets a favour.',
+  rattrade: 'Rat back 2, 4, 6 for a chip.', rubydraw: 'Draw 1: its number in rubies.', rathire: 'Pay rubies: rat moves further.', kindreturn: 'Return your white 3 once.', ratcoin: '1 extra coin per rat tail.',
   bestnose: 'Most essence: roll the die, or flask.',
   lucky7: 'Exactly 7 white: droplet moves one.', spilled: 'If you boom, left rival takes a 2-chip.', doover: 'After chip 5: restart once.', twice: 'Bonus die rolls twice today.',
   thick: 'White limit is 9 today.', marrowfair: 'Orange chips move one extra today.', peek: 'Stop safely: draw 5, place one.', glint: 'Ruby space scores 2 points, even boomed.',
@@ -11899,7 +12015,7 @@ function marketEl(p, q) {
     });
     st.appendChild(row); stalls.appendChild(st);
   }
-  if (!q.d.extra && !(X2ON() && G.aunts.g === 4 && p.pen.g) && p.rubies >= D.rubySpend && G.round < LASTD()) { rubyPick(p); stalls.insertBefore(rubyBar(p), innerWidth < 1024 && innerHeight > innerWidth ? stalls.children[3] : null); UI.rubyShown = true; } else UI.rubyShown = false;
+  if (!q.d.extra && !(X2ON() && CF.may(G, p, 'g', 4)) && p.rubies >= D.rubySpend && G.round < LASTD()) { rubyPick(p); stalls.insertBefore(rubyBar(p), innerWidth < 1024 && innerHeight > innerWidth ? stalls.children[3] : null); UI.rubyShown = true; } else UI.rubyShown = false;
   const more = h('button.smore', { type: 'button', hidden: true, 'aria-label': 'Scroll down to more stalls' });
   more.addEventListener('click', ev => { ev.stopPropagation(); stalls.scrollBy({ top: stalls.clientHeight * .8, behavior: 'smooth' }); });
   wrap.appendChild(h('div.stw', stalls, more)); stalls.addEventListener('scroll', () => smoreUpd(stalls, more), { passive: true });
@@ -11919,9 +12035,11 @@ function marketEl(p, q) {
     }
     if (UI.noBuyWarn === G.round && !sel.length) { ord = 'Coins do not keep. Buy, or start anyway.'; line = 'You have ' + coins + ' coins and no chip.'; }
     info = h('div.sinfo', h('span.stx', h('b.sord', ord), h('span.sdesc', line))); buyB = buy; }
+  const pts = q.d.one ? 0 : CF.rackBuys(G, p, coins - cost);   // rack, second side: leftover coins buy points
+  const ptsB = pts ? h('button.btn.alt.svp', { 'data-a': 'shopvp', type: 'button', 'aria-pressed': UI.shopVp ? 'true' : 'false', 'aria-label': (UI.shopVp ? 'Do not buy ' : 'Buy ') + pts + ' points for ' + pts * D.RACK2[p.tube] + ' coins' }, (UI.shopVp ? '\u2713 ' : '+') + pts + (pts > 1 ? ' points' : ' point')) : null;
   const bagArt = KIT.ART.bag ? h('img.sbimg', { src: KIT.ART.bag, alt: '' }) : h('span.sbimg', { html: ico('bag', 56) });
   const bagz = h('div.shopbag', { 'aria-label': 'Your bag' }, bagArt, h('div.sbin', sel.length ? sel.map(k => h('button.sbc', { 'data-a': 'shopsel', 'data-k': k, type: 'button', 'aria-label': 'Take ' + keyName(k) + ' out again' }, chipN(k, 40))) : h('span.sbe', { html: ico('bag', 22) })));
-  const foot = h('div.shopfoot', bagz, buyB, h('button.btn.go.confirm', { 'data-a': 'shopbuy', type: 'button' }, nextLabel()));
+  const foot = h('div.shopfoot', bagz, buyB, ptsB, h('button.btn.go.confirm', { 'data-a': 'shopbuy', type: 'button' }, nextLabel()));
   // the order, the bag and the buttons lie across the middle of the stalls: every chip is near them. Low screens keep them under the stalls
   if (matchMedia('(min-width:1024px) and (min-height:900px),(orientation:portrait) and (min-height:700px)').matches) {
     const n = stalls.children.length, cols = innerWidth >= 1024 ? 3 : 2; stalls.insertBefore(h('div.smid', info, foot), stalls.children[cols * Math.floor(Math.ceil(n / cols) / 2)]); UI.rsFoot = [];
@@ -12315,6 +12433,10 @@ const FORT_DRAW = (() => {
   const back = P('M74 64Q80 38 54 30M54 30l12 -6M54 30l10 9');
   return { lastdrop: drop(50, 46, '#9be08a') + P('M34 72h32'), bestnose: flask(50, 46) + P('M50 14l3 7h7l-6 5l3 7l-7 -4l-7 4l3 -7l-6 -5h7z', '#f2c14a'), pennyworth: coin(34, 50) + P('M52 50h12M60 44l7 6l-7 6') + C(78, 50, 10, '#e8862e'),
     whiteluck: C(50, 48, 22, '#f8f4ea') + T(50, 55, '3') + P('M50 12v7M22 26l6 5M78 26l-6 5'), softland: P('M24 60Q22 42 40 44Q46 28 60 40Q80 38 78 58Q76 70 60 68H36Q26 70 24 60z', '#fff') + P('M50 14l-5 13h9l-5 12', '#f2c14a'), bettertrade: C(30, 40, 14, '#3b82d6') + T(30, 47, '2', '#fff') + C(70, 58, 14, '#d6392f') + T(70, 65, '2', '#fff') + P('M48 30Q64 26 70 38M70 38l-9 -2M52 68Q36 72 30 60M30 60l9 2'),
+    auntguest: C(50, 56, 18, '#f3d3b4') + P('M26 44h48l-12 -6l-4 -22h-16l-4 22z', '#5a2f86') + P('M42 58h3M55 58h3M43 66q7 5 14 0'), twofold: C(36, 48, 16, '#e8862e') + C(64, 48, 16, '#e8862e') + T(50, 80, '2 = 3'),
+    redoffer: ruby(32, 40) + C(68, 40, 14, '#d6392f') + T(68, 46, '2', '#fff') + P('M26 70h44M60 62l10 8l-10 8'), nosy: P('M28 30Q48 30 50 56Q62 58 62 68Q52 74 42 68Q30 60 28 30z', '#f3d3b4') + C(42, 40, 4, '#3a2416') + T(70, 40, '?'),
+    rattrade: back + C(32, 44, 14, '#3b82d6') + T(32, 51, '4', '#fff'), rubydraw: ruby(34, 36) + ruby(66, 36) + P('M30 56h40l-6 24H36z', '#c98a4a'), rathire: back + ruby(30, 42),
+    kindreturn: C(36, 40, 16, '#f8f4ea') + T(36, 47, '3') + P('M54 34Q76 34 74 58M68 52l6 8l8 -7') + ruby(40, 72) + ruby(64, 72), ratcoin: coin(40, 40) + back,
     pennyback: coin(42, 52) + back, givetake: ruby(30, 46) + P('M46 40h14M54 34l7 6l-7 6M60 56H46M52 50l-7 6l7 6') + C(76, 48, 12, '#3fa04a'), fullbasket: P('M24 48h52l-7 26H31z', '#c98a4a') + P('M32 48Q34 20 50 20Q66 20 68 48') + C(40, 42, 8, '#e8862e') + C(58, 41, 8, '#3fa04a') + P('M28 60h44'), smallgift: P('M28 44h44v30H28z', '#7ab8d8') + P('M24 34h52v11H24z', '#d6392f') + P('M50 34v40M50 34Q34 18 32 28Q34 35 50 34Q66 18 68 28Q66 35 50 34', '#f2c14a'), strongdrop: drop(42, 50) + back };
 })();
 function fortSrc(c) {
@@ -12461,9 +12583,12 @@ function renderAunts() {
 function auntSheet() {
   const old = $('#auntsheet'); if (old) { old.remove(); return; }
   const v = viewSeat(), p = G.players[v >= 0 ? v : focusSeat()], legal = v >= 0 ? (UI.legal[v] = mvList(v)) : [];
-  const row = k => { const a = D.X2.aunts[k][G.aunts[k]], ms = k === 's' ? legal.filter(m => m.t === 'aunt') : [];
+  const row = k => { const a = D.X2.aunts[k][G.aunts[k]], ms = k === 's' ? legal.filter(m => m.t === 'aunt' && m.n === G.aunts.s) : [];
     return h('div.auntrow' + (p.pen[k] ? '' : '.spent'), h('span.apic', { html: auntSVG(k, 72) }), h('div.atx', h('b', a.name), h('p', a.text), ms.length ? h('div.abtn', ms.map(m => h('button.btn.go', { type: 'button', 'data-a': 'mv', 'data-i': legal.indexOf(m) }, m.label.replace(/^Aunt \w+: /, '').replace(/^./, c => c.toUpperCase())))) : h('small', p.pen[k] ? { s: G.aunts.s === 1 ? 'Asked after an explosion.' : G.aunts.s === 4 ? 'Asked in the evening.' : 'While you brew, before you stop.', b: 'Asked at the shop.', g: 'Asked in the evening.' }[k] : 'Penny spent.')), h('span.apen', { html: pennySVG(k, p.pen[k], 40) })); };
-  const s = h('div#auntsheet', { role: 'dialog', 'aria-label': 'The three aunts' }, h('div.asbox', h('div.ashead', h('h3', 'Call an aunt, or close'), h('button.asx', { type: 'button', 'data-a': 'aunts', 'aria-label': 'Close' }, '×')), h('p', 'One penny each, one visit each. A penny you keep is 2 points at the end.'), AK.map(row)));
+  // today's visiting aunt (card "A Visiting Aunt"): free, once
+  const guest = () => { const g = G.guest, a = D.X2.aunts[g.k][g.n], ms = g.k === 's' ? legal.filter(m => m.t === 'aunt' && m.n === g.n) : [];
+    return h('div.auntrow' + (p.guest ? '' : '.spent'), h('span.apic', { html: auntSVG(g.k, 72) }), h('div.atx', h('b', 'Visiting today: ' + a.name), h('p', a.text), ms.length ? h('div.abtn', ms.map(m => h('button.btn.go', { type: 'button', 'data-a': 'mv', 'data-i': legal.indexOf(m) }, m.label.replace(/^Aunt \w+: /, '').replace(/^./, c => c.toUpperCase())))) : h('small', p.guest ? 'Free, once today.' : 'Used today.'))); };
+  const s = h('div#auntsheet', { role: 'dialog', 'aria-label': 'The three aunts' }, h('div.asbox', h('div.ashead', h('h3', 'Call an aunt, or close'), h('button.asx', { type: 'button', 'data-a': 'aunts', 'aria-label': 'Close' }, '×')), h('p', 'One penny each, one visit each. A penny you keep is 2 points at the end.'), AK.map(row), G.guest ? guest() : null));
   s.addEventListener('pointerdown', e => { if (e.target === s) s.remove(); });  s.addEventListener('click', e => { if (e.target.closest('[data-a=mv]')) setTimeout(() => s.remove(), 0); }); document.body.appendChild(s);
 }
 addEventListener('keydown', e => { if (e.key === 'Escape') { const s = $('#auntsheet') || (G && !G.pre && $('#patsheet')); if (s) s.remove(); } });
@@ -12471,7 +12596,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { const s = $('#aunts
 function x2Extras() {   // both boxes
   let e = $('#x2act'); const v = viewSeat(), p = v >= 0 ? G.players[v] : null, on = p && G.phase === 'brew' && p.st === 'draw' && !p.q && focusSeat() === v && !(hotSeat() && UI.holder < 0), legal = on ? UI.legal[v] || [] : [];
   const out = (X3ON() && p ? x3Extras(legal, p) : []).concat(legal.filter(m => m.t === 'aside').map(m => { const c = p.aside.find(x => x.i === m.i); return h('button.btn.alt.sec', { 'data-a': 'mv', 'data-i': legal.indexOf(m), type: 'button' }, 'Place', c ? chipN(c.c + c.v, 26) : null); }));
-  if (legal.some(m => m.t === 'aunt')) out.push(h('button.btn.alt.sec.auntb', { 'data-a': 'aunts', type: 'button' }, h('span', { html: pennySVG('s', 1, 24) }), D.X2.aunts.s[G.aunts.s].name));
+  const am = legal.find(m => m.t === 'aunt'); if (am) out.push(h('button.btn.alt.sec.auntb', { 'data-a': 'aunts', type: 'button' }, h('span', { html: pennySVG('s', 1, 24) }), D.X2.aunts.s[am.n].name));
   if (!out.length) { if (e) e.remove(); return; } if (!e) { e = h('div#x2act'); $('#bd').appendChild(e); } e.innerHTML = ''; out.forEach(b => e.appendChild(b));
 }
 // ---- the options: the box, its makers, its books
@@ -12551,8 +12676,8 @@ function x3Extras(legal, p) {
 function stillChips(o) { return [[0, 'Off'], [1, 'On']].map(([v, n]) => h('button.chipb' + (!!o.still === !!v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'still', 'data-v': v, type: 'button', 'aria-pressed': !!o.still === !!v ? 'true' : 'false', 'aria-label': 'The Night Distillers ' + n }, n)); }
 function setStill(o, on) { o.still = on ? 1 : 0; UI.prefs.still2 = o.still; try { savePrefs(); } catch (e) { } }
 // the Exchange Rack: it shares the second droplet with the test tubes, so one of the two is off
-function rackChips(o) { return [[0, 'Off'], [1, 'On']].map(([v, n]) => h('button.chipb' + (!!o.rack === !!v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'rack', 'data-v': v, type: 'button', 'aria-pressed': !!o.rack === !!v ? 'true' : 'false', 'aria-label': 'The Exchange Rack ' + n }, n)); }
-function setRack(o, on) { o.rack = on ? 1 : 0; if (o.rack && o.tubes) { o.tubes = 0; say('The test tubes are off: the rack uses the same droplet.'); } UI.prefs.rack1 = o.rack; try { savePrefs(); } catch (e) { } }
+function rackChips(o) { return [[0, 'Off'], [1, 'Score at end'], [2, 'Buy points']].map(([v, n]) => h('button.chipb' + ((+o.rack || 0) === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'rack', 'data-v': v, type: 'button', 'aria-pressed': (+o.rack || 0) === v ? 'true' : 'false', 'aria-label': 'The Exchange Rack ' + n }, n)); }
+function setRack(o, on) { o.rack = on === 2 ? 2 : on ? 1 : 0; if (o.rack && o.tubes) { o.tubes = 0; say('The test tubes are off: the rack uses the same droplet.'); } UI.prefs.rack1 = o.rack; try { savePrefs(); } catch (e) { } }
 const boxNames = o => (o.aunts ? ' · Hedge Aunts' : '') + (o.still ? ' · Night Distillers' : '') + (o.rack ? ' · Exchange Rack' : '');
 // ===================== part 13: the turn layer: a banner for whose turn it is, one always-visible instruction line, the rivals' draws one chip at a time,
 // the story voice in the tutorial bubbles and a loss outro for Story chapters. It only READS the game (G, UI) and never sends a move. =====================
@@ -12774,12 +12899,12 @@ const BXP = (() => {
       g('t', 'Test-tube rewards', D.TUBES.map((r, i) => r && 't:' + i).filter(Boolean), { extra: 1, note: 'The back of the pots: an empty glass, then these 12 prizes.' }),
       g('d', 'Bonus die faces', [...new Set(D.DIE)].map(f => 'd:' + f), { extra: 1, note: 'The die has 6 faces. Only 5 of them are known from public sources, so the 1-point face is there twice here.' }),
       g('m', 'The four makers', D.CHARS.slice(0, 4).map((c, i) => 'm:' + i), { extra: 1 })],
-    x1: () => [g('r', 'Glasses, first side', D.RACK.map((v, i) => 'r:' + i), { note: 'Only the start number (12) of the second side is public, so its 13 glasses are missing.' })],
+    x1: () => [g('r', 'Glasses, first side: points at the end', D.RACK.map((v, i) => 'r:' + i)), g('r2', 'Glasses, second side: buy points while shopping', D.RACK2.map((v, i) => 'q:' + i))],
     x2: () => [g('c', 'Chips', chips('x2', X2.supply)), g('b', 'Ingredient book pages', books(['O'], 1, 1).concat(books(['G', 'B', 'R', 'Y', 'P', 'K'], 5, 6), books(['T'], 1, 2))),
       g('a', 'Aunt cards', [].concat(...AK.map(k => Object.keys(X2.aunts[k]).map(n => 'a:' + k + ':' + n)))),
       g('n', 'Pennies', AK.map(k => 'n:' + k), { extra: 1 }), g('m', 'The fifth maker', ['m:4'], { extra: 1 })],
     x3: () => [g('c', 'Chips', chips('x3', X3.supply)), g('b', 'Ingredient book pages', books(['T'], 3, 6)), g('p', 'Patients and their glasses', X3.patients.map(x => 'p:' + x.id)),
-      g('f', 'Fortune cards', X3.fortune.map(c => 's:' + c.id), { note: 'The box has 20. The text of 9 is not shown in any public picture, so those 9 are missing.' })]
+      g('f', 'Fortune cards', X3.fortune.map(c => 's:' + c.id))]
   };
   const dot = t => t.replace(/\.?$/, '.'), tidy = t => t.charAt(0).toUpperCase() + t.slice(1);
   const chip = (c, v) => KIT.chipSVG(c, v, { size: SIZE });
@@ -12804,6 +12929,7 @@ const BXP = (() => {
     if (t === 't') { const r = D.TUBES[+a], col = r.match(/^([BKRPY])(\d)$/); return { n: 'Glass ' + a, ty: 'Test-tube reward', face: col ? chip(col[1], +col[2]) : KIT.icon(r === 'ruby' ? 'ruby' : 'vp', SIZE), x: col ? 'You get a ' + D.COLORS[col[1]].name + ' ' + col[2] + '.' : r === 'ruby' ? 'You get 1 ruby.' : 'You get ' + r.slice(2) + (r === 'vp1' ? ' point.' : ' points.') }; }
     if (t === 'd') return { n: tidy(D.DIE_TEXT[a]), ty: 'Bonus die face', face: KIT.icon('die', SIZE, a), x: 'On ' + D.DIE.filter(f => f === a).length + ' of the 6 faces. You get ' + D.DIE_TEXT[a] + '.' };
     if (t === 'r') { const i = +a; return { n: 'Glass ' + D.RACK[i], ty: 'Exchange Rack, glass ' + (i + 1) + ' of 13', face: glass(D.RACK[i]), x: 'End here: add the numbers of all your chips, divide by ' + D.RACK[i] + ', and score that many points, rounded down.' }; }
+    if (t === 'q') { const i = +a; return { n: 'Glass ' + D.RACK2[i], ty: 'Exchange Rack, second side, glass ' + (i + 1) + ' of 13', face: glass(D.RACK2[i]), x: 'While you shop, buy points: each one costs ' + D.RACK2[i] + ' coins.' }; }
     const c = D.CHARS[+a]; return { n: c.name, ty: c.title, face: avHTML(+a, SIZE), x: c.story, foot: [c.like] };
   }
   const box = (b, n, d, k, book, what, o) => Object.assign({ b, n, d, k, book, what, groups: () => GR[b]() }, o || {});
@@ -12813,7 +12939,7 @@ const BXP = (() => {
     box('x3', 'Night Distillers', 'Patients, essence, four Moonbell pages and new fortune cards.', ['still'], 33, 'chips, pages and cards', { p: 'Five distilling boards and markers, and 8 patient tokens. The 40 extra white chips only replace worn ones, so they are left out.' }),
     box('x1', 'Exchange Rack', 'A shared rack that turns your chips into points. Not with the test tubes.', ['rack'], 26, 'glasses', { p: 'Each maker puts a second droplet from the base box on the rack.' })
   ];
-  return GXBOX({ boxes: B, card, open: '[data-bx-open]', get: k => !!optObj()[k], put: (k, v) => ({ aunts: setAunts, still: setStill, rack: setRack })[k](optObj(), v ? 1 : 0), save: savePrefs,
+  return GXBOX({ boxes: B, card, open: '[data-bx-open]', get: k => !!optObj()[k], put: (k, v) => ({ aunts: setAunts, still: setStill, rack: setRack })[k](optObj(), v ? (k === 'rack' && optObj().rack) || 1 : 0), save: savePrefs,
     title: () => !$('#start').hidden, render: () => { if (!$('#start').hidden) renderStart(); }, play: () => newGame('vs', optObj()) });
 })();
 
@@ -13426,7 +13552,8 @@ const PAGES=()=>[
   ['table',[['Glass','1','2','3','4','5','6','7'],['Number'].concat(D.RACK.slice(0,7)),['Glass','8','9','10','11','12','13',''],['Number'].concat(D.RACK.slice(7),'')]],
   ['step','At the end, add the numbers of all your chips. White counts too.'],
   ['step','Divide by the number of your glass and round down. That is your extra score.'],
-  ['note','60 on the first glass is 4 points. 60 on the last glass is 30.']]},
+  ['note','60 on the first glass is 4 points. 60 on the last glass is 30.'],
+  ['line','<b>Second side</b> (choose "Buy points"): no score from chips at the end. Instead, whenever you shop you may also buy points. One point costs the number at your glass: '+D.RACK2.join(', ')+'.']]},
  {id:'aunts',title:'The Hedge Aunts',on:x2,blocks:[
   ['line','A box you switch on before the game. Up to five makers can play.'],
   ['row',()=>auntSVG('s',56),'Silver aunt','She helps while you brew, or after an explosion.'],
@@ -13466,7 +13593,7 @@ const PAGES=()=>[
  {id:'about',title:'About this version',blocks:[
   ['line','The rules follow a published push-your-luck bag game. Names, card text and art are ours.'],
   ['line','One face of the bonus die is our guess: a second face with 1 point.'],
-  ['line','Left out: 9 of the 20 fortune cards of the Night Distillers and the second side of the Exchange Rack. Their words and numbers are not public.'],
+  ['line','On the last day nobody shops, so coins turn into points at 5 to 1, also with the buying side of the rack.'],
   ['line','Art and music by Am015-dev. Painted table: PixiJS (MIT licence).']]}];
 GXR.init({key:'cauldron-fair',title:'How to play',pages:PAGES,drawer:'rulesd',onClose:()=>schedule(),
   colors:{paper:'#fff8e6',ink:'#3a2616',soft:'#634a35',line:'#e3d2ac',head:'#4a2a22',headInk:'#fff8e6',go:'#f2c230',goInk:'#3a2616'}});
