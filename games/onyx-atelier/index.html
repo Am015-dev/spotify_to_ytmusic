@@ -3011,7 +3011,7 @@ var UI = (function () {
       (W.colour > 90 ? '' : '<div><span>One colour (' + NAME[bc.c] + ')</span><b>' + bc.v + '/' + W.colour + '</b>' + bar(bc.v, W.colour) + '</div>') + '</div>' +
       '<h3>Gems ' + E.held(P) + '/' + lim().hand + ' · Favours ' + P.fav + '</h3><div class="pcols">';
     E.toks(g).forEach(function (c) { h += '<div class="pc">' + OART.gm(c) + '<b>' + P.t[c] + '</b><span>' + (c === 'p' || c === 'o' || c === 'v' ? '&nbsp;' : '+' + (b[c] || 0) + ' bonus') + '</span></div>'; });
-    h += '</div><h3>Jewels owned: ' + P.cards.length + '</h3><p>Each jewel gives a permanent discount in its colour.</p>';
+    h += '</div><h3 data-case="' + p + '">Jewels owned: ' + P.cards.length + '</h3><p>Each jewel gives a permanent discount in its colour.</p>';
     h += '<h3>Kept jewels ' + P.res.length + '/' + E.resLim(P, g) + '</h3>';
     if (!P.res.length) h += '<p>None.</p>';
     else if (me) { h += '<div class="pats">'; P.res.forEach(function (id, i) { var c = E.card(id); h += '<button class="' + cardCls(id) + (E.price(P, id).ok && human() ? ' can' : '') + '" style="--cw:70px;--ch:92px" data-r="' + i + '" aria-label="' + esc(cardLabel(id)) + '">' + cardHtml(id) + '</button>'; }); h += '</div><p>Tap a kept jewel to buy it.</p>'; }
@@ -5220,6 +5220,17 @@ var BXP = (function () {
     save: function () { }, title: T,
     render: function () { if (T()) OA_TEST.showTitle(); else if (OA_TEST.U.G) OA_TEST.render(); },
     play: function () { var b = document.querySelector('#title [data-t="play"]'); if (b) b.click(); } });
+})();
+
+</script>
+<script>
+/* ?look=3d: the gem tray and the shelf of finished jewels in 3D (trial, off by default). This little piece is all that every player loads:
+   it fetches models/look3d.js (three + tray3d.js + case3d.js, joined by build.py) only when the address asks for it.
+   No WebGL, or the file does not come: today's table stays as it is. (FLAG: ?look=3d) */
+(function () { 'use strict';
+  if (new URLSearchParams(location.search).get('look') !== '3d') return;
+  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
+  var s = document.createElement('script'); s.src = 'models/look3d.js?v=44aefac6'; s.async = true; document.head.appendChild(s);
 })();
 
 </script>
