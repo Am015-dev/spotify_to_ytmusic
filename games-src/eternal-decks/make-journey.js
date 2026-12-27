@@ -3,9 +3,9 @@
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const [, , what = 'all', out = path.join(__dirname, '../../games/eternal-decks/media')] = process.argv, SRC = ['storybook', 'story-base', 'story-later', 'journey-figures', 'journey-place', 'journey-map', '../../shell/gx-journey', 'journey-house'];
 (async () => {
-  const b = await chromium.launch(), page = async () => { const p = await b.newPage(); p.on('pageerror', e => console.log('page error', e.message)); for (const f of SRC) { const q = path.join(__dirname, 'src', f + '.js'); if (fs.existsSync(q)) await p.addScriptTag({ path: q }); } return p; };
+  const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), page = async () => { const p = await b.newPage(); p.on('pageerror', e => console.log('page error', e.message)); for (const f of SRC) { const q = path.join(__dirname, 'src', f + '.js'); if (fs.existsSync(q)) await p.addScriptTag({ path: q }); } return p; };
   const pages = await Promise.all([1, 2, 3].map(page)), jobs = await pages[0].evaluate(what => {   // name, box [x, y, w, h], pixels wide, quality, cut out or not
-    const J = []; FIGS.ids.filter(id => !/^(pond|coil|c1|wind)$/.test(id)).forEach(id => {   // only who is in journey-story.json
+    const J = []; FIGS.ids.filter(id => what.includes('-' + id) || !/^(pond|coil|c1|wind)$/.test(id)).forEach(id => {   // only who is in journey-story.json; named ones too: the four others stand in ?look=3d, saved in models/
      (id === 'dark' ? ['glad', 'sad', 'grump', 'nap'] : id === 'you' || id === 'wren' ? ['calm', 'happy', 'grump', 'sad', 'oh'] : /^(fox|crown|dust)$/.test(id) ? ['happy', 'grump', 'nap'] : ['happy', 'grump']).forEach(m => J.push({ g: 'figs', n: 'f-' + id + '-' + m, box: [-6, -14, 212, 314], w: 424, q: .82 })); if (!FIGS.armless.includes(id)) J.push({ g: 'arms', n: 'a-' + id, box: [0, -4, 60, 100], w: 120, q: .82 }); });
     if (window.HOUSE) HOUSE.jobs().forEach(j => J.push(j));
     return J.filter(j => what === 'all' || what.split(',').some(w => w === j.g || w === j.n));

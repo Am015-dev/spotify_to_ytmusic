@@ -12,3 +12,6 @@ What sword, horn, broken helm and shield on the deed die do; what the Empire sid
 
 ## Searched again (27 Dec, workshop)
 Only one mod holds this box (3852155694): card, die and token pictures and a script, no rule text. The three points above stay unknown. The publisher's page offers the official English rule book as a free download but refuses automatic access: the owner has to download it and drop it into assets-inbox.
+
+## Searched again (27 Dec, round 13)
+Web search in English, Russian, German, Italian, Spanish, French, Chinese and Japanese: no new text on the three points. Public previews only say the deed dice can hit the besieger, spare defenders or cause a sacrifice. The publisher's rule book and design notes stay the source.
