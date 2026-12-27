@@ -298,7 +298,7 @@ PH.trace = function () {   // what the rival changed stays ringed until I make m
   var at = on && T2.sel < 0 && !PH.pick && !PH.whole && !T2.pop ? PH.didAt() : '', mv = at && (last.moves || []).slice(-1)[0], g = T2.el('dkDid', 'div', document.getElementById('app')); if (mv && REG[mv.from] && REG[mv.to] && mv.from !== mv.to) h += PH.arrow(REG[mv.from], REG[mv.to], 'did', 'didtip');
   if (at && !PH.wide() && DIR.where(at) === 'off') at = ''; g.hidden = !at; if (at) { g.textContent = PH.didSay(last.cap); TN.at(g, at); }
   if (L._h !== h) { L._h = h; L.innerHTML = h; } if (PH.wide() && (T2.sel >= 0 || PH.pick || (PH.list || []).length)) last = 0;   // never on a button
-  e.hidden = !last; if (!last) return; var t = '<span>' + T2.esc(last.cap) + '</span><b>Show again</b>'; if (e._h !== t) { e._h = t; e.innerHTML = t; e.onclick = function (ev) { ev.stopPropagation(); DIR.replay(); }; }
+  e.hidden = !last; if (!last) return; var t = '<span>' + T2.esc(last.cap) + '</span><b>Show again</b>'; if (e._h !== t) { e._h = t; e.innerHTML = t; e.title = last.cap; e.onclick = function (ev) { ev.stopPropagation(); DIR.replay(); }; }
 };
 // ---------------------------------------------------------------- my edge of the table
 PH.mode = function () {
@@ -409,10 +409,11 @@ PH.names = function (kk) {   // text keeps its size at every zoom; a name that w
   var tr = T2.myTurn() && !DIR.cur && !PH.pick && T2.tg && T2.tg.r || {}, lit = PH.good.length ? PH.good.reduce(function (o, r) { o[r] = 1; return o; }, {}) : Object.keys(tr).length <= 24 ? Object.assign({}, tr) : {}; (PH.marked ? (PH.marked.rids || []).concat(PH.marked.from || []) : []).forEach(function (r) { if (REG[r]) lit[r] = 1; }); var key = k.toFixed(3) + MAPW + G.log.length + JSON.stringify(goal) + Object.keys(lit); if (L._k === key) return; L._k = key;
   var rank = function (r) { return lit[r.id] ? -1 : goal[r.id] ? 0 : r.set === 'strong' ? 1 : r.set === 'city' ? 2 : 3; };
   var ts = PH.whole ? .6 / k : Math.max(1, .84 / k), obs = [], put2 = function (id, x, y, a, r) { obs.push({ l: x - 23 * a, r: x + 23 * a, t: y - 62 * a, b: y + 32 * a, w: r }); };   // a name looks for the spot where it hides the least
-  document.querySelectorAll('#dyn .tok').forEach(function (e) { var m = /translate\(\s*([-\d.]+)[\s,]+([-\d.]+)/.exec(e.getAttribute('transform') || ''); if (m) put2(0, +m[1], +m[2], ts, 3); }); REGIONS.forEach(function (r) { if (r.set) { var c = setPos(r); obs.push({ l: c[0] - 26, r: c[0] + 26, t: c[1] - 38, b: c[1] + 12, w: 1 }); } });
+  document.querySelectorAll('#dyn .tok').forEach(function (e) { var m = /translate\(\s*([-\d.]+)[\s,]+([-\d.]+)/.exec(e.getAttribute('transform') || ''); if (!m) return; put2(0, +m[1], +m[2], ts, 3); if (e.querySelector('.plq')) obs.push({ l: +m[1] - 22 * ts, r: +m[1] + (e.querySelectorAll('.plq').length > 1 ? 34 : 22) * ts, t: +m[2] - 2 * ts, b: +m[2] + 38 * ts, w: 9 }); });   // least of all the strength of an army
+  REGIONS.forEach(function (r) { if (r.set) { var c = setPos(r); obs.push({ l: c[0] - 26, r: c[0] + 26, t: c[1] - 38, b: c[1] + 12, w: 1 }); } });
   REGIONS.filter(function (r) { return r.set || lit[r.id] || goal[r.id]; }).sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (r) {
     var n = rn(r.id), g = goal[r.id], w = n.length * fs * .53 + fs * (g ? 1.9 : .8), x0 = r.x, y0 = r.y + 8 + 32 * ts, best = null, bv = 1e9, set = r.set || G.A[r.id], x, y;
-    (set ? [[0, 0], [-.3, 0], [.3, 0], [0, .7], [-.6, .3], [.6, .3], [-.35, .8], [.35, .8], [-.8, -1], [0, -(76 * ts + fs) / fs]] : [[0, -(8 + 32 * ts) / fs], [0, -(2 + 32 * ts) / fs - 1]]).forEach(function (c, i) {
+    (set ? [[0, 0], [-.3, 0], [.3, 0], [0, .7], [-.6, .3], [.6, .3], [-.35, .8], [.35, .8], [-.8, -1], [0, -(76 * ts + fs) / fs], [0, 1.4], [-.35, 1.5], [.35, 1.5], [.6, .9], [-.6, .9], [.8, -1]] : [[0, -(8 + 32 * ts) / fs], [0, -(2 + 32 * ts) / fs - 1]]).forEach(function (c, i) {
       var cx = Math.max(w / 2 + 4, Math.min(MAPW - w / 2 - 4, x0 + c[0] * w)), cy = Math.min(MAPH - fs, y0 + c[1] * fs), p = { l: cx - w / 2, r: cx + w / 2, t: cy - fs * .8, b: cy + fs * .8 }, v = i * .02; if (cy < fs || put.some(function (o) { return p.l < o.r && p.r > o.l && p.t < o.b && p.b > o.t; })) return;
       obs.forEach(function (o) { var ox = Math.min(p.r, o.r) - Math.max(p.l, o.l), oy = Math.min(p.b, o.b) - Math.max(p.t, o.t); if (ox > 0 && oy > 0) v += o.w * ox * oy / (w * fs * 1.6); }); if (v < bv) { bv = v; best = p; x = cx; y = cy; } });
     if (!best) return; put.push(best);

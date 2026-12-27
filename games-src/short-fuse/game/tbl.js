@@ -153,7 +153,7 @@ function setSay(t,hold){const el=document.getElementById('say');if(!el)return;if
   el.textContent=t;el.className=hold?TBL.cap||'':'';if(!hold)TBL.cap='';const s=G&&!G.over?curSeat():-1;el.style.setProperty('--sc',s>=0?SEATC[posOf(s)%5]:'transparent')}
 function toast(t){TBL.capSeat=-1;const w=String(t).split(/\s+/).slice(0,8).join(' ');setSay(w,typeof plRead==='function'?plRead(w):4000);if(typeof plWait==='function')plWait();const l=document.getElementById('live');if(l)l.textContent=t}
 // ---------- the whole table ----------
-function renderTable(V){if(!G)return;const tb=document.getElementById('tb');if(!tb)return;
+function renderTable(V){if(!G)return;const tb=document.getElementById('tb');if(!tb)return;if(UI.first)FG.aim(V);
   if(TBL.hot&&!TBL.hotNew&&Date.now()>=TBL.sayT)TBL.hot=null;TBL.hotNew=0;const g=glowInfo(V);TBL.lastG=g;const me=V.seat>=0?V.seat:-1;
   // crew
   const order=crewOrder(V).filter(s=>V.stands.some(st=>st.owner===s));let crew='';const zm=!!TBL.zm&&order.length>0;if(zm)zoomPick(V,g,order);
@@ -172,7 +172,7 @@ function renderTable(V){if(!G)return;const tb=document.getElementById('tb');if(!
   tb.classList.toggle('over',!!G.over);tb.classList.toggle('pick',!!UI.sel||!!(V.q&&V.q.who===me));tb.classList.toggle('learn',G.mission<=3||!!UI.coach||!!UI.tut);tb.classList.toggle('up',!!G.up);tb.classList.toggle('mineon',!!mine);tb.classList.toggle('dng',G.dial!=null&&G.dial<=1&&!G.over);
   setSay(sayText(V));
   renderOverlays(V);
-  layoutTable();flushFx();placeGhost(V);
+  layoutTable();flushFx();placeGhost(V);if(UI.first)FG.ring();
   clearTimeout(TBL.lt);TBL.lt=setTimeout(()=>{try{layoutTable()}catch(e){}},320)}
 // ---------- short portrait screens (< 600 px tall): one crewmate zoomed to full-size wires, the others as compact rows ----------
 // The zoomed crewmate follows the move: when what glows changes and the zoomed one has nothing to tap, the zoom moves to the
@@ -185,6 +185,7 @@ function zoomPick(V,g,order){const cnt={};for(const s of order){let n=0;for(cons
     try{const p=ghostPlan(V);if(p&&p.u!=null)pref=seatOfU(p.u)}catch(e){}
     if(pref==null||!hot.includes(pref))try{const W=wwk(V);const m=W&&W.suggestion&&W.suggestion.m;if(m&&m.st!=null)pref=ownerOf(m.st)}catch(e){}
     UI.zoom=hot.includes(pref)?pref:hot.slice().sort((a,b)=>cnt[b]-cnt[a])[0]}}
+  if(TBL.zfix!=null&&order.includes(TBL.zfix))UI.zoom=TBL.zfix;TBL.zfix=null;   // the first game points at a wire of this crewmate
   if(UI.zoom==null)UI.zoom=hot.length?hot[0]:order[0]}
 // the zoom hint holds the message line only until the next tap, so the tap's own explanation (e.g. on a red wire) is never hidden
 document.addEventListener('pointerdown',()=>{TBL.tapAt=Date.now();if(TBL.zhintT&&TBL.sayT===TBL.zhintT)TBL.sayT=0;TBL.zhintT=0},true);
@@ -278,7 +279,7 @@ function renderOverlays(V){const ov=document.getElementById('over'),cv=document.
     const h=`<div class="card2 briefc"><div class="bn">${n}</div><div class="bvil" aria-hidden="true"></div><h2>Goal</h2><p class="bgoal">Cut all ${wires()} wires before the fuse (${G.dial==null?'timer':G.dial+(G.dial===1?' step':' steps')}) runs out.</p>${redRule(V)}<ul class="bpts"><li>Match a crew wire. Both wires are cut.</li><li>Wrong guess. The fuse burns one step.</li><li>Hold all of a number? Cut them alone.</li></ul>${chips.map(c=>`<p class="brule">${ico(c[0])}<b>${esc(c[1])}</b>: ${esc(c[2]||'')}</p>`).join('')}${n===1?'<p class="blg">Warm-up job: try a match, a solo cut and your Twin Probe.</p>':''}<p class="blg"><span class="star">★</span> = foreman, goes first. ${(()=>{const me=V.seat>=0?V.seats[V.seat]:null;const it=me&&me.ch&&CHARS[me.ch]&&ITEMS[CHARS[me.ch].item];return it?`<u class="tl" style="--ai:var(--a-${CHARS[me.ch].item})"></u> = your ${esc(it.n)}, once per job. `:''})()}Tap a name for help.</p><p class="bjob">Job ${n}: ${esc(M.nm)}</p>${JOBTIP[n]?`<p class="btip"><b>Tip</b> ${esc(JOBTIP[n])}</p>`:''}<p class="bstar">&#10003; Clean job: ${missCap(cleanCap(n))}</p><button class="big go" data-a="briefok">Go</button></div>`;if(cv._s!==h){cv._s=h;cv.innerHTML=paintHTML(h)}}
   else if(p>=0){cv.hidden=false;const h=`<div class="card2 pass"><h2>${esc(nm(p))}</h2><button class="big go" data-a="take" data-seat="${p}">${ico('eye')}I am ${esc(nm(p))}</button></div>`;if(cv._s!==h){cv._s=h;cv.innerHTML=h}}
   else{cv.hidden=true;cv._s=''}
-  if(G.over){if(UI.camp&&UI.campShown){ov.hidden=true}else{ov.hidden=false;const w=!!G.over.win;const next=jobStep(G.mission,1);const why=w?'':overWhy(G.over.why,G.over.by,V);const crewBlame=!w&&blameCrew(G.over.why,G.over.by,V);
+  if(G.over){if(UI.first||UI.camp&&UI.campShown){ov.hidden=true}else{ov.hidden=false;const w=!!G.over.win;const next=jobStep(G.mission,1);const why=w?'':overWhy(G.over.why,G.over.by,V);const crewBlame=!w&&blameCrew(G.over.why,G.over.by,V);
     const h=`<div class="card2 end ${w?'win':'lose'}"><div class="endart" aria-hidden="true"></div><h2>${w?'DEFUSED!':'BOOM!'}</h2>${why?`<p>${esc(why+lastMissSay(G.over,V))}</p>`:''}<p class="endline">${esc(UI.coach?(w?STORY.coach.winText:STORY.coach.loseText):(crewBlame?crewBlame:(w?STORY.quick.win:STORY.quick.lose)[G.mission%3]))}</p>${job1Check()}${!UI.coach&&w?`<p class="endstar ${(G.stats.miss||0)<=cleanCap(G.mission)?'got':''}">${(G.stats.miss||0)<=cleanCap(G.mission)?'&#10003; Clean job!':'Clean job needs '+missCap(cleanCap(G.mission))+'. Try again?'}</p>`:''}<p class="endstat">${G.stats.turns||G.turn} turns · ${G.stats.miss||0} miss${(G.stats.miss||0)===1?'':'es'} · ${wires(q=>q.cut)}/${wires()} wires cut</p>${UI.coach?`<div class="row"><button class="big go" data-ce="${UI.coach.pro?'chapter':'play'}">${ico('play')}${UI.coach.pro?'Start chapter 1':'Play a real game'}</button><button class="big" data-ce="again">${ico('flip')}Play it again</button></div>`:isClient()?'<p>Wait for the host</p>':`<div class="row">${w&&next&&!UI.camp?`<button class="big go" data-a="next">${ico('fwd')}Next job</button>`:''}<button class="big${w&&next&&!UI.camp?'':' go'}" data-a="again">${ico('flip')}Again</button><button class="big" data-a="board">${ico('map')}Jobs</button></div>`}</div>`;
     if(ov._s!==h){ov._s=h;ov.innerHTML=h}}}
   else{ov.hidden=true;ov._s=''}}
@@ -363,7 +364,7 @@ function placeGhost(V){const gh=document.getElementById('ghost');const tb=docume
   TBL.ghostSig=sig}
 function ghostDone(kind){if(!UI.ghost)return;if(kind==='info')UI.ghost.info=0;if(kind==='turn')UI.ghost.turn=0;lsSet('sf_ghost',{info:UI.ghost.info,turn:UI.ghost.turn});const gh=document.getElementById('ghost');if(gh)gh.remove()}
 // ---------- input ----------
-function tapTile(si,k){const V=UI.V;if(!V||V.seat<0||G.over||UI.brief)return;const own=ownerOf(si)===V.seat;
+function tapTile(si,k){if(UI.first&&FG.ended()){refresh();return}const V=UI.V;if(!V||V.seat<0||G.over||UI.brief)return;const own=ownerOf(si)===V.seat;
   if(UI.ghost&&UI.ghost.info&&V.q&&V.q.kind==='infoStd'&&own)ghostDone('info');
   if(own)onMine(si,k);else onTile(si,k)}
 function autoFire(){const sel=UI.sel,V=UI.V;if(!sel||sel.mode!=='dual'||!sel.tg.length||sel.v==null)return false;if(sel.two&&sel.v2==null)return false;const need=toolN(sel.tool);if(need!==99&&sel.tg.length<need)return false;

@@ -1,0 +1,9 @@
+# Doorkick Dungeon: staged first game (27 Dec)
+Stages, one real game to level 6 (the journey's own switch for a shorter game), hand, gear and level carry on: 1 Win a fight (gear, first door is a monster), 2 An empty room (sell for a level, own monster or loot), 3 Rivals meddle (help, run, curse, boost), 4 The last level (only from a monster; levels listed one by one; "Play the full game").
+Files: first.js, first.css, first-test.js. Small edits: build.py, body.html, lessons.js, ui.js (menu entry), bf.js (the tap that closes a door card no longer opens the card under it; all games of this title).
+Fixed: the deal, the first doors and treasures; rivals do not meddle or sell before stage 3 explains it. No rule or balance of the full game changed. The full game started from the last card uses the base box only; from the title the chosen boxes.
+Proof: real taps to the end, 402x724 and 1366x768 in the 3D look, 402x724 flat: PASS, about 66 taps. 60 computer games from the learner's seat: 60 won, 58 of them within 6 rounds.
+Helper (no source, phone pictures): "first to level 6; the last level only from beating a monster"; turn: "wear gear, kick door, fight, take treasure, end turn"; empty room, selling, meddling and curses right. Best: stage 3.
+Repaired after the helper: the line said "too weak" with a usable potion in hand, a banner covered the score, squeezed help buttons, a long last stage, nine boxes at once after learning. No second helper has seen these repairs.
+Still weak: the helper stopped in stage 4 and played 1 turn of the full game, not 3, so "plays on with a plan" is not proven. Stage 1 gear is four taps without a choice; stages 1 and 2 mostly point; many Continue taps on rival turns.
+Old lessons test: the same 11 complaints with and without this change (gear, charity).
