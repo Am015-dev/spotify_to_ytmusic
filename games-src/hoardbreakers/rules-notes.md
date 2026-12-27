@@ -208,3 +208,9 @@ Measured 23 Dec, two heroes, ten places of the road: Normal 43 %, Easy with its 
 - "Closest hero" is counted in tiles; with a tie the players choose (later books of the family say it in one sentence: more than one option, the active hero chooses). Ours chooses for them, without asking:
   the hero whom this blow hurts least (armour, hit points left). Until 22 Dec it took the weakest one, which was wrong and killed many heroes. The same for a lost treasure: a used one first, then the cheapest.
 - Second-hand source: the card texts and prices come from a public fan index, not from the printed cards.
+
+## Box C, played against each other (rule book page 15, read 27 Dec; nothing built)
+- Heroes never attack each other unless the adventure says so.
+- Teams: one hero can be a team. Each team has its own experience pile; a team made in the middle of a game starts with an empty one. The active hero decides about paying off encounters and going up a level.
+- A villainous hero counts as villain and as hero. Powers and treasures work on the other heroes as if they were monsters; the others treat this hero as a villain.
+- A villainous hero acts in the own hero phase, not in every villain phase; monsters and encounters still strike as usual, unless the adventure says otherwise.

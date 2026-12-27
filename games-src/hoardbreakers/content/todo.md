@@ -17,7 +17,7 @@ Box F is in (switch `peak`, off by default; facts in box-f.json): 294 cards and 
 Box D is in (switch `quarrels`, off by default; facts in box-d.json): everything printed, 263 cards and tiles, the town, 13 adventures, the campaign. Open: which villains besides the dragon have a large base (no source shows it, 1 space here).
 
 Box C is in (switch `hollow`, off by default; facts in c.json). Left out of it:
-- Adventures 5, 6, 9, 11: a hidden enemy, two teams (twice), everyone alone. They need several people at one table who hide things from each other.
+- Adventures 5, 6, 9, 11 (a hidden enemy, two teams twice, everyone alone). Looked for on 27 Dec: only their kind is recorded (BOXES.md), not heroes, tiles, surges, numbers, start or how they end. The whole text was found only in copies without a licence (a fan remake of the adventure book, translations behind a login), so it was not read. Needed: photos of these four pages from an owned box. The general rules of playing against each other: end of rules-notes.md.
 - Four of its seven allies: nothing that is in the game calls them.
 - The base size of the half spider: no source shows it (1 space here).
 - The bots hardly ever win adventures 7, 8 and 13 (0, 2 and 2 of 24): one game of each was followed move by move beside the book, no rule fault found. The printed numbers stay. Tried for the brain and dropped, because fresh games did not get better: 40 rounds of weight search (67 of 318 won against 77 before), five changes of single habits (weak heroes keep away, edges stay closed, ...), looking ahead in these places. It needs a brain that plans for the whole team.
