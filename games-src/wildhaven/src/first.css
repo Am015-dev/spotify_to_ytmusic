@@ -1,0 +1,12 @@
+/* The first game in four stages (first.js): its two cards, the stage always in sight, and what is explained later is a little quieter */
+#wh-stage { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; background: rgba(255, 244, 222, .6); }
+#wh-stage ul { margin: 0 0 10px; padding-left: 20px; } #wh-stage li { margin: 6px 0; }
+#wh-stage .wh-fgoal { font-weight: 800; } #wh-stage .wh-sec { width: 100%; min-height: 44px; margin-top: 10px; }
+#wh-fg { display: flex; flex: none; align-items: center; gap: 18px; line-height: 1.25; font-size: 16px; color: #4a3540; padding: 4px 12px; border-radius: 10px; background: #fbe8cb; }
+#wh-fg b { font-weight: 900; }
+#wh-fg.wh-fgph { flex-direction: row; justify-content: space-between; gap: 8px; width: 100%; box-sizing: border-box; padding: 2px 8px; font-size: 14px; letter-spacing: -.3px; white-space: nowrap; background: none; overflow: hidden; }
+.wh-fggoals { min-height: 40px; padding: 4px 12px; border: 2px solid #e6c9a0; border-radius: 10px; background: #fffaf0; color: inherit; font: inherit; cursor: pointer; }
+body[data-fg] .gx-bar > .wht-goals { display: none; }
+body[data-fg="1"] #wht :is([data-act="cards"], [data-act="sponsors"], [data-act="assoc"], .wht-xtok, .wht-goalb, .wh-fggoals, .whm-edge):not(.wht-pulse, .wht-sel),
+body[data-fg="2"] #wht :is([data-act="assoc"], .wht-goalb, .wh-fggoals, .whm-edge):not(.wht-pulse, .wht-sel) { opacity: .72; }
+.wh-fgwhy { display: block; font-size: 14px; font-weight: 500; line-height: 1.25; }

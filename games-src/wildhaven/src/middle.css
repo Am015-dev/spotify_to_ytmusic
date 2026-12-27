@@ -117,7 +117,7 @@
 /* laptop hand: continent and kind on the picture, as projects, partner zoos and conditions ask for them */
 #wht.wht-pc:not(.wht-sl) .wht-hand .wht-card .wht-cicons { display: flex; flex-direction: row; top: 54px; right: auto; left: 0; }
 /* phone, a choice in the display: its buttons (stop, swap a hand card) stay under the cards */
-#wht.wht-ph.wht-mkton:not(.wht-v-disp):has(.wht-tray .wht-tok) { --dockR: 322px; }
+#wht.wht-ph.wht-mkton:not(.wht-v-disp):has(.wht-tray .wht-tok) { --dockR: 354px; }
 #wht.wht-ph.wht-mkton:not(.wht-v-disp):has(.wht-tray .wht-tok) .wht-dock { display: flex !important; } #wht.wht-ph.wht-mkton:has(.wht-tray .wht-tok) .wht-dock > :not(.wht-tray) { display: none !important; }
 #wht.wht-ph:has(.wht-tile) { --dockR: 262px; } #wht.wht-ph.wht-short:has(.wht-tile) { --dockR: 222px; }
 /* nine or ten starting cards on a phone: always five to a row, the buttons below stay on the screen */
