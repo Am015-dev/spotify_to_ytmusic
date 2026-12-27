@@ -137,7 +137,8 @@ function aiMarkHard0(p){const dice=G.dice,n=dice.length,R=G.rolls,S=n>7?12:20;le
 function aiRollStep(p){
   if(!G.aiMarked){aiMarkLvl(p);G.dice.forEach(d=>{if(noReroll(d))d.k=true});G.aiMarked=true;refresh();return}
   G.aiMarked=false;
-  const free=G.dice.filter(d=>!d.k&&!noReroll(d)).length;
+  /* Doom Marble: no reroll that would knock it out */
+  const free=p.hp<=others(p).reduce((a,q)=>a+has(q,'or_orb'),0)?0:G.dice.filter(d=>!d.k&&!noReroll(d)).length;
   if(free&&G.rolls>0&&!(p.lvl==='easy'&&G.rolls<=EZROLL)){doReroll('roll');return}
   if(free>=2&&p.cult>0&&!G.tf.uses.cr&&p.lvl!=='easy'){G.tf.uses.cr=1;useCult(p,'r');return}
   if(free>=2&&puffs(p)>0){doReroll('smoke');return}
@@ -205,9 +206,10 @@ function cardValue(p,id){const b=base(id),C=CARDS[b],oth=others(p);
   const hpv=h=>p.hp-h<=0?-99:(p.hp-h<=3?-2.5*h:-0.7*h);
   let cost=costOf(p,id);if(has(p,'gf_blood')&&cost>p.en){const h=cost-p.en;cost+=p.hp-h<=4?9:h*.6}   /* Blood Money: hearts are dearer than energy */
   if(C.t==='D'){
-    const vp={kiosk:1,train:2,tower:3,needle:4,refinery:2,reactor:2,jetsq:5,militia:2,tanks:4,cyclone:2,skydive:2}[b]||0;
+    const vp={or_ice:1,or_super:5,kiosk:1,train:2,tower:3,needle:4,refinery:2,reactor:2,jetsq:5,militia:2,tanks:4,cyclone:2,skydive:2}[b]||0;
     if(vp&&p.vp+vp>=winAt(p)&&!({jetsq:4,militia:2,tanks:3}[b]>=p.hp))return 99;
     let v=vp*vpv;
+    if(b==='or_ice')v+=Math.min(2,maxhp(p)-p.hp);if(b==='or_barr')v=oth.reduce((a,q)=>a+Math.min(3,q.vp),0)*.6;if(b==='lt_fish')v=4;
     if(b==='jetsq')v+=hpv(4);if(b==='militia')v+=hpv(2);if(b==='tanks')v+=hpv(3);if(b==='carpet')v=oth.filter(q=>q.hp<=3).length*6+oth.length*1.5+hpv(3);
     if(b==='flame')v=oth.length*1.3+oth.filter(q=>q.hp<=2).length*6;if(b==='refinery')v+=oth.length*1.8+oth.filter(q=>q.hp<=3).length*6;
     if(b==='patch')v=Math.min(2,maxhp(p)-p.hp)*1.2;if(b==='reactor')v+=Math.min(3,maxhp(p)-p.hp)*1.1;

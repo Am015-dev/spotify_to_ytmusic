@@ -17,6 +17,8 @@ const rlEx={
   gift:[L('Eleven more power cards are shuffled into the deck. No other rule changes.')],
   gift2:[L('One more power card is shuffled into the deck. It finds secret powers when you roll three or more claws.')],
   gift3:[L('Seven more power cards are shuffled into the deck. No other rule changes.'),['table',[['Card','What it does']].concat(GIFTDECK3.map(k=>[CARDS[k].n,CARDS[k].x]))],L('With two monsters the Secret Fan card stays in the box (ours).')],
+  orig:[L('Fourteen more power cards are shuffled into the deck.'),['table',[['Card','What it does']].concat(ORIGDECK.map(k=>[CARDS[k].n,CARDS[k].x]))]],
+  tour:[L('Four more power cards are shuffled into the deck.'),['table',[['Card','What it does']].concat(TOURDECK.map(k=>[CARDS[k].n,CARDS[k].x]))]],
   m2:[L('Pangolash, Tidemaw and Gizmole join the monsters. With Secret powers each has its own eight cards.')],
   m3:[L('Wickerwraith and Nightnip join, and everybody throws their orange dice. The faces are the same.'),H('Gifts'),L('Some of their secret powers are gifts. When your claws wound a monster, you may put a gift in front of it. It works on whoever has it, never on its owner.'),L('Who has a gift may hand it on to a monster it wounds. When the owner is out, its gifts leave the game.')],
   m4:[L('Dreadmurk joins. With Secret powers the Cultists are in the game too, because its cards need them.'),H('Madness'),L('For each madness token you throw one of your dice first and set it aside. It cannot be rerolled this turn, but it counts.'),['row',rlDie('H'),'Lose a token','Outside the city a heart die can remove a token instead of healing. There are 16.']],
@@ -30,7 +32,7 @@ const rlEx={
     ['step','First you, then the other may call for one helper.'],['step','Both decide in secret whether to show their card.'],['step','If both show, the higher strength wins and takes a mask. A tie goes to the monster in the city.'],['step','If only one shows, it wins without a mask. If nobody shows, nothing happens.'],
     L('The winner and its helper get what is written on their cards. A challenger that wins takes the city. Everybody who took part draws a new card.'),
     H('Masks'),L('Every mask beyond the one you wear is worth 2 stars, for as long as you have it. If you must give up a mask and have none, you lose 2 stars.'),L('Who knocks a monster out takes all its masks.')],
-  m10:[L('Suplexor joins the monsters, only with Secret powers off. Masks and challenges are not in the game: the printed cards are not public.')]};
+  m10:[L('Suplexor joins the monsters. With Secret powers it has its own eight cards.')]};
 const RULE_PAGES=()=>{const goal=G&&!UI.info?GOAL():20;return [
  {id:'win',title:'How you win',blocks:[L(`Be the first to <b>${goal} stars</b> and survive your turn, or be the last monster standing.`),L('If everyone falls at once, nobody wins.'),
   ['row',rlIc('star'),'Stars','You get them from the [[dice|dice]] and from [[city|the city]].'],['row',rlIc('H'),'Hearts','You start with 10. At 0 you are out.'],['row',rlIc('E'),'Energy','It buys [[cards|power cards]].']]},

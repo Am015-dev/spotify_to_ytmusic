@@ -16,11 +16,13 @@ const BXP=(function(){
    {b:'bers',n:'Rampage',k:['bers','m7'],d:'Four claws start a rampage and bring one die more.',cards:()=>['t:form'],mon:[17],evo:1,p:'the rampage die, 6 rampage tokens'},
    {b:'baby',n:'Emberling',k:['m8'],d:'A small lava crab that is hard to hit.',cards:()=>[],mon:[18],evo:1,p:''},
    {b:'wick',n:'Menace gauge',k:['wick'],off:['wick2','wmix'],d:'Sets of 1s and 2s raise your menace. Take a tile at 3, 6 and 10.',cards:()=>Object.keys(WTILES).concat(Object.keys(WTILES2)),mon:[],what:'tile sides',p:'10 tiles with two sides, the gauge, one counter for each monster. The second sides are a choice under Options'},
-   {b:'mask',n:'Masks and challenges',no:'Not in the game: the printed cards are not public. Only 1 of 18 challenge cards and 1 of 8 secret powers are.',d:'Challenge the monster that stays in the city for its mask.',cards:()=>['x:0'],mon:[],p:''},
-   {b:'ring',n:'Suplexor',k:['m10'],d:'The four-armed star of the ring. Plays only with Secret powers off.',cards:()=>[],mon:[19],evo:1,p:''},
+   {b:'mask',n:'Masks and challenges',k:['mask'],d:'Challenge the monster that stays in the city for its mask.',cards:()=>CHAL.map(c=>'x:'+c.k),mon:[],p:'6 masks'},
+   {b:'ring',n:'Suplexor',k:['m10'],d:'The four-armed star of the ring.',cards:()=>[],mon:[19],evo:1,p:''},
    {b:'gift',n:'Gift cards',k:['gift'],d:'Eleven more power cards of the first year.',cards:()=>GIFTDECK,mon:[],p:''},
+   {b:'orig',n:'Origin cards',k:['orig'],d:'Fourteen power cards marked with a ringed star.',cards:()=>ORIGDECK,mon:[],p:''},
+   {b:'tour',n:'Later single cards',k:['tour'],d:'Four power cards, each given away on its own.',cards:()=>TOURDECK,mon:[],p:''},
    {b:'stray',n:'Stray gifts',k:['gift3','gift2'],d:'Eight single power cards, each once given away. Wild Mutation needs Secret powers.',cards:()=>GIFTDECK3.concat('gf_draw'),mon:[],p:''}];
-  const BOOK={base:66,xp:48,evo:72,cost:28,cult:8,tower:9,curse:33,bers:9,baby:8,wick:20,mask:26,ring:8,gift:11,stray:8};
+  const BOOK={base:66,xp:48,evo:72,cost:28,cult:8,tower:9,curse:33,bers:9,baby:8,wick:20,mask:18,orig:14,tour:4,ring:8,gift:11,stray:8};
   const B=k=>BOX.find(b=>b.b===k),EXB=BOX.slice(1);
   const evoMons=b=>b.evo===1?b.mon:b.evo||[];
   const evos=m=>evoDeckOf(m).filter(e=>EVO[e]&&!EVO[e].own);

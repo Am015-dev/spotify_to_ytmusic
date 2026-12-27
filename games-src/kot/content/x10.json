@@ -1,16 +1,222 @@
 {
  "box": "Mask pack",
- "offered": false,
- "why": "only 1 of 18 challenge cards and 1 of 8 secret powers are public; workshop mods, card databases and shops searched 26 Dec",
+ "offered": true,
  "cards": [
   {
    "id": "x:0",
-   "name": "Block",
+   "name": "Shield Wall",
+   "team_name": "Classic Hold",
    "kind": "challenge",
    "strength": 4,
+   "reward": "+2 ⚡",
+   "ally_adds": 1,
+   "ally_reward": "+2 ⚡",
    "copies": 1,
-   "source": "rule book",
-   "public": "yes"
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:1",
+   "name": "Triple Punch",
+   "team_name": "Big Throw",
+   "kind": "challenge",
+   "strength": 6,
+   "reward": "no extra reward",
+   "ally_adds": 2,
+   "ally_reward": "+1 ★",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:2",
+   "name": "Sonic Charge",
+   "team_name": "Pile On",
+   "kind": "challenge",
+   "strength": 6,
+   "reward": "no extra reward",
+   "ally_adds": 1,
+   "ally_reward": "a monster you pick in the challenge loses 1 ♥",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:3",
+   "name": "Mountain Grip",
+   "team_name": "Rope Swing",
+   "kind": "challenge",
+   "strength": 6,
+   "reward": "no extra reward",
+   "ally_adds": 0,
+   "ally_reward": "you take the mask, if one is lost",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:4",
+   "name": "Head Lock",
+   "team_name": "Spotlight",
+   "kind": "challenge",
+   "strength": 5,
+   "reward": "+1 ♥",
+   "ally_adds": 2,
+   "ally_reward": "+1 ⚡",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:5",
+   "name": "Leg Sweep",
+   "team_name": "Loud Boo",
+   "kind": "challenge",
+   "strength": 5,
+   "reward": "+1 ⚡",
+   "ally_adds": 1,
+   "ally_reward": "+1 ★",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:6",
+   "name": "Eye Poke",
+   "team_name": "Shoulder Lift",
+   "kind": "challenge",
+   "strength": 5,
+   "reward": "the rival loses 1 ♥",
+   "ally_adds": 0,
+   "ally_reward": "you take the reward of the monster you help",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:7",
+   "name": "Body Check",
+   "team_name": "Tight Squeeze",
+   "kind": "challenge",
+   "strength": 4,
+   "reward": "+1 ★",
+   "ally_adds": 2,
+   "ally_reward": "+1 ⚡",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:8",
+   "name": "Bear Hug",
+   "team_name": "Second Kick",
+   "kind": "challenge",
+   "strength": 4,
+   "reward": "+2 ♥",
+   "ally_adds": 0,
+   "ally_reward": "+2 ★",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:9",
+   "name": "Spin Kick",
+   "team_name": "Look Away",
+   "kind": "challenge",
+   "strength": 3,
+   "reward": "+3 ⚡",
+   "ally_adds": 2,
+   "ally_reward": "+1 ★",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:10",
+   "name": "Chair Shot",
+   "team_name": "Count Along",
+   "kind": "challenge",
+   "strength": 3,
+   "reward": "twice what your helper's card gives it",
+   "ally_adds": 1,
+   "ally_reward": "+1 ★",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:11",
+   "name": "Elbow Drop",
+   "team_name": "Hold Him",
+   "kind": "challenge",
+   "strength": 3,
+   "reward": "+2 ★",
+   "ally_adds": 0,
+   "ally_reward": "+3 ⚡",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:12",
+   "name": "Back Breaker",
+   "team_name": "Stomp Stomp",
+   "kind": "challenge",
+   "strength": 2,
+   "reward": "+4 ♥",
+   "ally_adds": 2,
+   "ally_reward": "+1 ⚡",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:13",
+   "name": "Power Slam",
+   "team_name": "Boost Up",
+   "kind": "challenge",
+   "strength": 2,
+   "reward": "+4 ⚡",
+   "ally_adds": 1,
+   "ally_reward": "a monster you pick in the challenge loses 1 ♥",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:14",
+   "name": "Flying Belly",
+   "team_name": "Last Bell",
+   "kind": "challenge",
+   "strength": 2,
+   "reward": "+3 ★",
+   "ally_adds": 0,
+   "ally_reward": "a monster you pick in the challenge loses 2 ♥",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:15",
+   "name": "Iron Clinch",
+   "team_name": "Tag In",
+   "kind": "challenge",
+   "strength": 1,
+   "reward": "what the rival's card gives",
+   "ally_adds": 2,
+   "ally_reward": "+1 ⚡",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:16",
+   "name": "Belly Flop",
+   "team_name": "Bounce Back",
+   "kind": "challenge",
+   "strength": 1,
+   "reward": "a card for sale, free",
+   "ally_adds": 1,
+   "ally_reward": "+2 ⚡",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "x:17",
+   "name": "Double Knee",
+   "team_name": "Pin Him",
+   "kind": "challenge",
+   "strength": 1,
+   "reward": "a mask from the monster with the most",
+   "ally_adds": 0,
+   "ally_reward": "a monster you pick in the challenge loses 2 ♥",
+   "copies": 1,
+   "source": "photo of the printed card (workshop mod)"
   },
   {
    "id": 171,
@@ -19,12 +225,76 @@
    "cost": null,
    "copies": 1,
    "effect": "If you roll three or more 1s, also gain 1 star, 1 heart and 1 energy.",
-   "source": "rule book",
-   "public": "yes"
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 221,
+   "name": "Fresh Hand",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Gain 3 energy now. OR play it after challenge cards are shown: your card and your helper's are replaced by new ones.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 222,
+   "name": "Face Collector",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "If you roll at least two hearts, pick a monster: take your own mask back from it, or it loses 1 star.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 223,
+   "name": "Ankle Throw",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "When a monster wounds you, roll a die for each claw. Each energy stops 1 claw and costs that monster 1 heart.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 224,
+   "name": "Double or Nothing",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "Before your dice count, pay 3 energy to double your claws. Then no other monster can lose its last heart this turn.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 225,
+   "name": "Pincer Hold",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "If you roll at least three claws, every monster you wound has 1 reroll less on its next turn.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 226,
+   "name": "Soft Landing",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Play when a monster wounds you: lose no hearts and gain 1 heart instead.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 227,
+   "name": "Kind Heart",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Play when your roll has no claw: gain 2 stars and 2 hearts.",
+   "source": "photo of the printed card (workshop mod)"
   }
  ],
- "missing": {
-  "challenge": 17,
-  "secret power": 7
- }
+ "readings": [
+  "Twice the helper card: the reward on the side of the card the helper uses.",
+  "The reward of the rival card: only when the rival showed it.",
+  "A claimed mask goes to the helper only when the helper's side wins.",
+  "A mask taken back is your own colour; spare masks of others are given up first."
+ ]
 }

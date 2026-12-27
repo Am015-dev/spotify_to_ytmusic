@@ -133,7 +133,7 @@ Object.assign(EVO,{
  166:{n:'Pocket Money',t:'T',w:'now',x:'Each monster with more stars than you gives you 1 star.'},
  167:{n:'Snack Time',t:'T',w:'now',fx:{h:2,e:1},x:'Gain 2 hearts and 1 energy.'},
  168:{n:'Tantrum',t:'T',w:'roll',x:'Play before resolving: add 2 claws to your roll.'},
- /* Suplexor: 171 published */
+ /* Suplexor: 171-178; printed are 171 and 221-227, 172-178 are our retired ones */
  171:{n:'Friend of the Crowd',t:'P',w:'perm',x:'If you roll three or more 1s, also gain 1 star, 1 heart and 1 energy.'},
  172:{n:'Ring Entrance',t:'T',w:'now',own:1,fx:{e:2,v:1},x:'Gain 2 energy and 1 star.'},
  173:{n:'Off the Ropes',t:'P',w:'perm',own:1,x:'When you choose to stay in the city after a hit, gain 1 energy.'},
@@ -143,11 +143,19 @@ Object.assign(EVO,{
  177:{n:'Crowd Goes Wild',t:'P',w:'perm',own:1,x:'If you roll four or more claws, gain 1 star.'},
  178:{n:'Second Wind',t:'T',w:'now',own:1,fx:{h:2},x:'Gain 2 hearts.'}});
 /* the deck of a monster by evolution group, where it differs from 1..8: printed cards only. EVOOLD: our retired ones */
-const EVODECK={10:[101,102,183,184,185,186,187,188],11:[111,191,192,194,195,196,197,198],13:[131,132,201,202,203,204,205,206],14:[141,211,212,213,214,215,216,217],15:[151,152,153,154,155,156,157,218]};
-const EVOOLD={10:[103,104,105,106,107,108],11:[112,113,114,115,116,117,118],13:[133,134,135,136,137,138],14:[142,143,144,145,146,147,148],15:[158]};
+Object.assign(EVO,{
+ 221:{n:'Fresh Hand',t:'T',w:'now',fx:{e:3},x:'Gain 3 energy now. OR play it after challenge cards are shown: your card and your helper\'s are replaced by new ones.'},
+ 222:{n:'Face Collector',t:'P',w:'perm',x:'If you roll at least two hearts, pick a monster: take your own mask back from it, or it loses 1 star.'},
+ 223:{n:'Ankle Throw',t:'P',w:'perm',x:'When a monster wounds you, roll a die for each claw. Each energy stops 1 claw and costs that monster 1 heart.'},
+ 224:{n:'Double or Nothing',t:'P',w:'perm',x:'Before your dice count, pay 3 energy to double your claws. Then no other monster can lose its last heart this turn.'},
+ 225:{n:'Pincer Hold',t:'P',w:'perm',x:'If you roll at least three claws, every monster you wound has 1 reroll less on its next turn.'},
+ 226:{n:'Soft Landing',t:'T',w:'react',x:'Play when a monster wounds you: lose no hearts and gain 1 heart instead.'},
+ 227:{n:'Kind Heart',t:'T',w:'roll',fx:{h:2,v:2},x:'Play when your roll has no claw: gain 2 stars and 2 hearts.'}});
+const EVODECK={17:[171,221,222,223,224,225,226,227],10:[101,102,183,184,185,186,187,188],11:[111,191,192,194,195,196,197,198],13:[131,132,201,202,203,204,205,206],14:[141,211,212,213,214,215,216,217],15:[151,152,153,154,155,156,157,218]};
+const EVOOLD={17:[172,173,174,175,176,177,178],10:[103,104,105,106,107,108],11:[112,113,114,115,116,117,118],13:[133,134,135,136,137,138],14:[142,143,144,145,146,147,148],15:[158]};
 Object.assign(EVOG,{183:'Rivals on 12+ stars lose 2 ♥',184:'Three 1s: pay me or bleed',185:'2 ⚡ off, unless the next card is odd',186:'Everyone gives you something',187:'Claws that hit harder with each K.O.',188:'+1 ♥, or shrug off a hit and pass it on',191:'Throw a stubborn monster out',192:'Your victim pays 1 ⚡ or 1 ♥ each turn',194:'Four of a kind pays 1 ⚡ or 1 ♥',195:'Gain 2 hearts right now',196:'Everyone else loses 2 ♥',197:'+1 ♥ when you move in',198:'+2 ♥ and +2 ⚡ after buying a Keep card',201:'Survive one K.O. with 4 ♥',202:'Leave, heal fully, skip a turn',203:'Six dice for ⚡ and ♥',204:'Take the city before someone else',205:'+1 claw in the city',206:'Four of a kind: +1 star',211:'Throw them out before their dice count',212:'Their claws turn on them',213:'Ankh: +2 ⚡',214:'Save a fallen monster and take 4 star',215:'A free die, kept as it falls',216:'Half the stars of the fallen are yours',217:'Snakes pay you 1 ⚡',218:'Two claws: you may rampage'});
 EVO[148].x='If you roll exactly one heart, the other monster with the most stars loses 1 star.';
-Object.assign(EVOG,{71:'+6 ⚡ for you, +3 for everyone else',72:'Hit everyone outside, then slip out again',73:'Make a rival buy another card',74:'Trade 1 star for 2 ⚡ and 2 ♥',75:'One of each face: 2 star and another turn',76:'Save up free ⚡, take it when you need it',77:'Three hearts also score stars',78:'Flip all your dice before resolving',81:'Your hearts count twice',82:'Moving in hits everyone for 2',83:'Gain 2 hearts right now',84:'Up to 12 ♥, +1 when you move in',85:'Whoever you wound loses 1 star',86:'Some hits slide off',87:'1 star for each heart gained this turn',88:'Skip a turn: +3 ♥ and +3 ⚡',91:"Reroll one of a rival's dice, again and again",92:'Every card is 1 ⚡ cheaper',93:'Hits from the city cost 1 ♥ or 1 ⚡ more',94:'Double the ⚡ you gained this turn',95:'Lose no hearts this turn',96:'+1 star for every card you buy',97:'Pay 2 ⚡: claws hit harder and pay ⚡',98:'Gain 3 ⚡ right now',101:'Your victim takes +1 from you, always',102:'Your victim rerolls once less',103:'+1 star for you, −1 for the others',104:'Wound two at once: +1 star',105:'Your claws hit 1 harder this turn',106:'Low on hearts? +1 each turn',107:'+1 ♥ and +2 ⚡ right now',108:'Each gift pays you 2 ⚡',111:'Your victim rolls 1 die fewer',112:'Your victim pays you 1 ⚡ a turn',113:'Gain 3 hearts right now',114:'1 ⚡ for each monster in the game',115:'+1 ⚡ each turn outside the city',116:'+1 ♥ each turn outside the city',117:'The healthiest monster loses 3 ♥',118:'Three hearts also hurt the city',121:'Three 1s drive everyone mad',122:'+1 star each turn outside the city',123:'2 cultists now, and all the ones others use',124:'Your claws leave madness behind',125:'Four of a kind hurts your rivals',126:'Survive one K.O. and take all cultists',127:'Shrug off a big hit and strike back',128:'12 ♥, and ⚡ can take the hits',131:'An extra die while the Darling is yours',132:'Six 1s in the city win the game',133:'+1 ♥ when you start in the city',134:'Add a 1 to your roll',135:'Hits in the city pay you ⚡',136:'+2 ♥ and +1 star right now',137:'Your claws hit 1 harder this turn',138:'Three 1s also hit everyone for 1',141:'Exactly one claw hits everybody',142:'Richest in ⚡: +1 star a turn',143:'Everyone pays you 1 ⚡',144:'One rival loses 2 ♥',145:'+3 ♥ whenever a monster falls',146:'+1 star, or +3 when nearly out',147:'A single ⚡ die pays 3',148:'A single heart costs the leader 1 star',151:'+1 ♥ each turn upright',152:'Scare the city empty and walk in',153:'Rob everyone on a rampage, then join in',154:'Take 1, block the rest, go wild',155:'Skip a turn: +3 ♥ and +3 ⚡',156:'Big hits and changing form score stars',157:'2 ⚡ for each heart lost this turn',158:'On all fours: +1 claw',161:'Turn two dice into 1s, every turn',162:'Big hits often miss you',163:'Keep a card for yourself',164:'No hearts rolled? +1 ♥',165:'Whoever hurts you loses 1 star',166:'Everyone ahead of you pays 1 star',167:'+2 ♥ and +1 ⚡ right now',168:'Add 2 claws to your roll',171:'Three 1s also pay 1 ♥ and 1 ⚡',172:'+2 ⚡ and +1 star right now',173:'Staying in the city pays 1 ⚡',174:'Lose no hearts this turn',175:'Throw them out: they lose 1 star',176:'Your claws hit 1 harder this turn',177:'Four claws score 1 star',178:'Gain 2 hearts right now'});
+Object.assign(EVOG,{71:'+6 ⚡ for you, +3 for everyone else',72:'Hit everyone outside, then slip out again',73:'Make a rival buy another card',74:'Trade 1 star for 2 ⚡ and 2 ♥',75:'One of each face: 2 star and another turn',76:'Save up free ⚡, take it when you need it',77:'Three hearts also score stars',78:'Flip all your dice before resolving',81:'Your hearts count twice',82:'Moving in hits everyone for 2',83:'Gain 2 hearts right now',84:'Up to 12 ♥, +1 when you move in',85:'Whoever you wound loses 1 star',86:'Some hits slide off',87:'1 star for each heart gained this turn',88:'Skip a turn: +3 ♥ and +3 ⚡',91:"Reroll one of a rival's dice, again and again",92:'Every card is 1 ⚡ cheaper',93:'Hits from the city cost 1 ♥ or 1 ⚡ more',94:'Double the ⚡ you gained this turn',95:'Lose no hearts this turn',96:'+1 star for every card you buy',97:'Pay 2 ⚡: claws hit harder and pay ⚡',98:'Gain 3 ⚡ right now',101:'Your victim takes +1 from you, always',102:'Your victim rerolls once less',103:'+1 star for you, −1 for the others',104:'Wound two at once: +1 star',105:'Your claws hit 1 harder this turn',106:'Low on hearts? +1 each turn',107:'+1 ♥ and +2 ⚡ right now',108:'Each gift pays you 2 ⚡',111:'Your victim rolls 1 die fewer',112:'Your victim pays you 1 ⚡ a turn',113:'Gain 3 hearts right now',114:'1 ⚡ for each monster in the game',115:'+1 ⚡ each turn outside the city',116:'+1 ♥ each turn outside the city',117:'The healthiest monster loses 3 ♥',118:'Three hearts also hurt the city',121:'Three 1s drive everyone mad',122:'+1 star each turn outside the city',123:'2 cultists now, and all the ones others use',124:'Your claws leave madness behind',125:'Four of a kind hurts your rivals',126:'Survive one K.O. and take all cultists',127:'Shrug off a big hit and strike back',128:'12 ♥, and ⚡ can take the hits',131:'An extra die while the Darling is yours',132:'Six 1s in the city win the game',133:'+1 ♥ when you start in the city',134:'Add a 1 to your roll',135:'Hits in the city pay you ⚡',136:'+2 ♥ and +1 star right now',137:'Your claws hit 1 harder this turn',138:'Three 1s also hit everyone for 1',141:'Exactly one claw hits everybody',142:'Richest in ⚡: +1 star a turn',143:'Everyone pays you 1 ⚡',144:'One rival loses 2 ♥',145:'+3 ♥ whenever a monster falls',146:'+1 star, or +3 when nearly out',147:'A single ⚡ die pays 3',148:'A single heart costs the leader 1 star',151:'+1 ♥ each turn upright',152:'Scare the city empty and walk in',153:'Rob everyone on a rampage, then join in',154:'Take 1, block the rest, go wild',155:'Skip a turn: +3 ♥ and +3 ⚡',156:'Big hits and changing form score stars',157:'2 ⚡ for each heart lost this turn',158:'On all fours: +1 claw',161:'Turn two dice into 1s, every turn',162:'Big hits often miss you',163:'Keep a card for yourself',164:'No hearts rolled? +1 ♥',165:'Whoever hurts you loses 1 star',166:'Everyone ahead of you pays 1 star',167:'+2 ♥ and +1 ⚡ right now',168:'Add 2 claws to your roll',171:'Three 1s also pay 1 ♥ and 1 ⚡',221:'+3 ⚡, or new challenge cards',222:'Two hearts: a mask back or a star gone',223:'Energy dice stop claws and bite back',224:'Pay 3 ⚡: claws count twice',225:'Three claws: a reroll fewer for them',226:'Dodge a wound and heal 1',227:'No claws? +2 star and +2 ♥',172:'+2 ⚡ and +1 star right now',173:'Staying in the city pays 1 ⚡',174:'Lose no hearts this turn',175:'Throw them out: they lose 1 star',176:'Your claws hit 1 harder this turn',177:'Four claws score 1 star',178:'Gain 2 hearts right now'});
 /* ---- Gift cards: 11 power cards of the first year, and one later one (only with secret powers) ---- */
 Object.assign(CARDS,{
  gf_walk:{n:'Moonlight Stroll',c:3,t:'K',v:3,x:'Pay 3 energy to gain 1 star, as often as you like.'},
@@ -156,11 +164,11 @@ Object.assign(CARDS,{
  gf_leap:{n:'Sky Leap',c:4,t:'K',v:4,x:'Once each turn you may pay 1 energy to lose 1 heart less.'},
  gf_swap:{n:'Wandering Genes',c:3,t:'K',v:2,x:'If you yield the city, you may take any power card from the monster that moves in and give it this card.'},
  gf_bite:{n:'Hungry Fangs',c:5,t:'K',v:5,x:'When you make other monsters lose hearts, gain 1 heart.'},
- gf_truck:{n:'Truck Toss',c:4,t:'K',v:4,x:'On a turn you make others lose 3 or more hearts, gain 2 stars.'},
+ gf_truck:{n:'Truck Toss',c:4,t:'K',v:4,x:'On a turn you make one monster lose 3 or more hearts, gain 2 stars.'},
  gf_roar:{n:'Terrible Roar',c:3,t:'K',v:3,x:'Monsters in the city must yield when your claws hurt them.'},
  gf_stomp:{n:'Quake Stomp',c:3,t:'K',v:3,x:'If you gain 4 or more stars in a turn, everyone rolls 1 die fewer until your next turn.'},
  gf_park:{n:'Fun Fair',c:6,t:'D',x:'Gain 4 stars.'},
- gf_army:{n:'Private Army',c:2,t:'D',x:'Gain 1 star and lose 1 heart for each power card you have.'},
+ gf_army:{n:'Private Army',c:2,t:'D',x:'Gain 1 star and lose 1 heart for each Keep card you have.'},
  gf_draw:{n:'Wild Mutation',c:5,t:'K',v:3,x:'When you roll three or more claws, look at 2 secret powers and keep 1.'},
  /* seven single gift cards of later years (switch gift3) */
  gf_horde:{n:'Wild Fans',c:4,t:'K',v:3.6,x:'At the end of your turn every monster loses 1 heart, you too, unless you pay 1 energy.'},
@@ -170,6 +178,28 @@ Object.assign(CARDS,{
  gf_share:{n:'Best Friends',c:1,t:'K',v:2,x:'Once each turn: gain 1 star, and another monster you choose gains 1 star.'},
  gf_coach:{n:'Kind Trainer',c:2,t:'K',v:3,x:'When another monster gains hearts, you may let it gain 1 more. If you do, gain 1 star or 1 heart.'},
  gf_secret:{n:'Secret Fan',c:4,t:'K',v:3.6,x:'Secretly choose another player when you get this card. If that player wins, you win too.'}});
+/* ---- Origin cards (14) and four later single cards: printed cost, kind and effect, content/x12.json ---- */
+Object.assign(CARDS,{
+ or_orb:{n:'Doom Marble',c:9,t:'K',v:9.5,x:'Other monsters lose 1 heart each time they reroll.'},
+ or_ice:{n:'Freezer Van',c:4,t:'D',x:'Gain 1 star and 2 hearts.'},
+ or_drain:{n:'Thief Beam',c:5,t:'K',v:5.8,x:'When you roll four of a kind, steal 1 star from the monsters with the most stars.'},
+ or_jag:{n:'Spiky Planner',c:3,t:'K',v:3.6,x:'When you yield the city, the monster taking your place loses 1 heart and you gain 1 energy.'},
+ or_scav:{n:'Junk Raider',c:3,t:'K',v:3.6,x:'You may buy cards from the discard pile. One-shot cards bought there go to the bottom of the deck.'},
+ or_two:{n:'Tiny Twos',c:4,t:'K',v:4.8,x:'You may use any of your 2s as a 1.'},
+ or_super:{n:'Mega Tower',c:7,t:'D',x:'Gain 5 stars.'},
+ or_aura:{n:'Ember Halo',c:5,t:'K',v:5.8,x:'When you roll four of a kind, every other monster loses 1 heart.'},
+ or_bio:{n:'Snack Fuel',c:4,t:'K',v:4.6,x:'You may use any of your hearts as energy.'},
+ or_gamma:{n:'Shock Arrival',c:4,t:'K',v:4.8,x:'When you take over the city, every other monster loses 1 heart.'},
+ or_elec:{n:'Spark Plates',c:5,t:'K',v:5.8,x:'When you lose hearts, you may pay 1 energy to lose 1 less.'},
+ or_hung:{n:'Greedy Arrival',c:4,t:'K',v:4.8,x:'Gain 1 star when you take over the city.'},
+ or_barr:{n:'Road Blocks',c:5,t:'D',x:'Every other monster loses 3 stars.'},
+ or_bull:{n:'Stubborn Horns',c:3,t:'K',v:3.6,x:'Gain 1 star when you could yield the city and choose to stay.'},
+ lt_guide:{n:'City Tours',c:4,t:'K',v:4.6,x:'When you yield the city, you may pick another monster to take your place instead of the attacker.'},
+ lt_souv:{n:'Trinket Hoard',c:4,t:'K',v:4.4,x:'Gain 1 star when you buy a one-shot card.'},
+ lt_swap:{n:'Trading Blows',c:2,t:'K',v:3,x:'After a monster claws you, you may lose 1 more heart to make it lose 1 heart.'},
+ lt_fish:{n:'Harbor Catch',c:3,t:'D',x:'Roll 6 dice. Each 1, 2, 3 or heart gives 1 heart, each claw takes 1 heart, each energy die gives 2 energy.'}});
+const ORIGDECK=['or_orb','or_ice','or_drain','or_jag','or_scav','or_two','or_super','or_aura','or_bio','or_gamma','or_elec','or_hung','or_barr','or_bull'];
+const TOURDECK=['lt_guide','lt_souv','lt_swap','lt_fish'];
 const GIFTDECK3=['gf_horde','gf_blood','gf_undead','gf_team','gf_share','gf_coach','gf_secret'];
 const GIFTDECK=['gf_walk','gf_pal','gf_mirror','gf_leap','gf_swap','gf_bite','gf_truck','gf_roar','gf_stomp','gf_park','gf_army'];
 /* ---- Menace tiles, second sides: 4, 4, 2. Published text: spit, flux, defend, sonic, burst. The other five are ours. ---- */
@@ -190,11 +220,12 @@ const WTILESOLD={
  w_hoard:{n:'All Mine',lv:6,t:'W',v:4,own:1,x:'Gain 1 star each time you buy a power card.'},
  w_dread:{n:'Open Maw',lv:10,t:'W',v:7,own:1,x:'You roll 1 extra die and get 1 extra reroll.'}};
 Object.assign(CARDS,WTILES2,WTILESOLD);
-/* ---- Challenge cards (18). s strength, r the reward of the winner, b the bonus an ally adds, a the reward of the ally. The first one is the printed example, the rest are ours. ---- */
-const CHAL=[['Block','Classic Hold',4,{e:2},1,{e:2}],['Old Trick','Big Throw',2,{v:1},3,{v:1}],['Rescue Dive','Pile On',2,{h:2},4,{e:1}],
- ['Head Lock','Rope Swing',1,{v:3},3,{e:2}],['Leg Sweep','Spotlight',1,{h:3},4,{h:1}],['Eye Poke','Loud Boo',1,{e:4},3,{v:1}],
- ['Body Check','Shoulder Lift',3,{v:2},2,{h:1}],['Bear Hug','Tight Squeeze',3,{h:2},2,{e:2}],['Spin Kick','Second Kick',3,{e:3},2,{v:1}],
- ['Chair Shot','Look Away',4,{v:1},1,{h:2}],['Elbow Drop','Count Along',4,{h:1},1,{v:1}],['Back Breaker','Hold Him',5,{e:1},1,{e:1}],
- ['Power Slam','Stomp Stomp',5,{h:1},1,{h:1}],['Flying Press','Boost Up',5,{v:1},0,{v:1}],['Final Bell','Last Bell',6,{e:1},0,{e:2}],
- ['Iron Clinch','Tag In',6,{h:1},0,{h:2}],['Belly Flop','Bounce Back',2,{e:3},3,{h:2}],['Double Knee','Pin Him',3,{v:1},2,{e:1}]]
+/* ---- Challenge cards (18, as printed, content/x10.json). s strength, r reward of the winner, b bonus of an ally, a reward of the ally.
+   e h v: energy, hearts, stars; foe: the rival loses hearts; hurt: pick a monster in the challenge; claim, steal, dbl, copy, free, mask: see chText. ---- */
+const CHAL=[['Shield Wall','Classic Hold',4,{e:2},1,{e:2}],['Triple Punch','Big Throw',6,{},2,{v:1}],['Sonic Charge','Pile On',6,{},1,{hurt:1}],
+ ['Mountain Grip','Rope Swing',6,{},0,{claim:1}],['Head Lock','Spotlight',5,{h:1},2,{e:1}],['Leg Sweep','Loud Boo',5,{e:1},1,{v:1}],
+ ['Eye Poke','Shoulder Lift',5,{foe:1},0,{steal:1}],['Body Check','Tight Squeeze',4,{v:1},2,{e:1}],['Bear Hug','Second Kick',4,{h:2},0,{v:2}],
+ ['Spin Kick','Look Away',3,{e:3},2,{v:1}],['Chair Shot','Count Along',3,{dbl:1},1,{v:1}],['Elbow Drop','Hold Him',3,{v:2},0,{e:3}],
+ ['Back Breaker','Stomp Stomp',2,{h:4},2,{e:1}],['Power Slam','Boost Up',2,{e:4},1,{hurt:1}],['Flying Belly','Last Bell',2,{v:3},0,{hurt:2}],
+ ['Iron Clinch','Tag In',1,{copy:1},2,{e:1}],['Belly Flop','Bounce Back',1,{free:1},1,{e:2}],['Double Knee','Pin Him',1,{mask:1},0,{hurt:2}]]
  .map(([n,m,s,r,b,a],k)=>({k,n,m,s,r,b,a}));

@@ -1,0 +1,45 @@
+{
+ "box": "Later single cards",
+ "cards": [
+  {
+   "id": "lt_guide",
+   "name": "City Tours",
+   "kind": "keep",
+   "cost": 4,
+   "copies": 1,
+   "effect": "When you yield the city, you may pick another monster to take your place instead of the attacker.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "lt_souv",
+   "name": "Trinket Hoard",
+   "kind": "keep",
+   "cost": 4,
+   "copies": 1,
+   "effect": "Gain 1 star when you buy a one-shot card.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "lt_swap",
+   "name": "Trading Blows",
+   "kind": "keep",
+   "cost": 2,
+   "copies": 1,
+   "effect": "After a monster claws you, you may lose 1 more heart to make it lose 1 heart.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "lt_fish",
+   "name": "Harbor Catch",
+   "kind": "discard",
+   "cost": 3,
+   "copies": 1,
+   "effect": "Roll 6 dice. Each 1, 2, 3 or heart gives 1 heart, each claw takes 1 heart, each energy die gives 2 energy.",
+   "source": "photo of the printed card (workshop mod)"
+  }
+ ],
+ "readings": [
+  "Harbor Catch: hearts and claws of the six dice are netted before they are paid.",
+  "City Tours: the monster picked moves into the place just left, before the attacker."
+ ]
+}

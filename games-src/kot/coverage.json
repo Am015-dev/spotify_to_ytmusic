@@ -1374,7 +1374,7 @@
    "id": "x10",
    "name": "Mask pack",
    "year": 2025,
-   "switch": "not offered",
+   "switch": "Options: Masks and challenges; Suplexor",
    "items": [
     {
      "what": "Masks with clips",
@@ -1382,16 +1382,14 @@
      "ours": 6,
      "state": "in",
      "source": "BOOK",
-     "test": "box-test.js x10.1",
-     "note": "built and tested, but not offered: the printed challenge cards are not public"
+     "test": "box-test.js x10.1"
     },
     {
      "what": "Gauge counter of the pack monster",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK",
-     "note": "built and tested, but not offered: the printed challenge cards are not public"
+     "source": "BOOK"
     },
     {
      "what": "Pack monster: Suplexor (board and figure)",
@@ -1399,8 +1397,7 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "box-test.js evo 171",
-     "note": "built and tested, but not offered: the printed challenge cards are not public"
+     "test": "box-test.js evo 171"
     },
     {
      "what": "Challenge card printed in the rule sheet",
@@ -1408,16 +1405,16 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "box-test.js x10.5",
-     "note": "built and tested, but not offered: the printed challenge cards are not public"
+     "test": "box-test.js x10.5"
     },
     {
      "what": "The other challenge cards",
      "published": 17,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "not in the game: the mask box is not offered until these are public"
+     "ours": 17,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read from the cards in a workshop mod",
+     "test": "box-test.js ch:foe"
     },
     {
      "what": "Suplexor: secret power card with a public text",
@@ -1425,16 +1422,16 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "box-test.js evo 171",
-     "note": "built and tested, but not offered: the printed challenge cards are not public"
+     "test": "box-test.js evo 171"
     },
     {
      "what": "Suplexor: the other secret power cards",
      "published": 7,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "not in the game: the mask box is not offered until these are public"
+     "ours": 7,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read from the cards in a workshop mod",
+     "test": "box-test.js evo 221"
     }
    ],
    "rules": [
@@ -1767,7 +1764,7 @@
      "ours": 0,
      "state": "not public",
      "source": "FORUM",
-     "note": "several names listed by shops; no complete list"
+     "note": "boards and cards of four more monsters were seen in a workshop mod on 27 Dec, not read and not built yet"
     },
     {
      "what": "Video game edition gift monster (board and figure)",
@@ -1775,7 +1772,7 @@
      "ours": 0,
      "state": "not public",
      "source": "LIST",
-     "note": "only its picture is shown; no board or rule text found"
+     "note": "boards and cards of four more monsters were seen in a workshop mod on 27 Dec, not read and not built yet"
     },
     {
      "what": "Its secret power cards",
@@ -1783,15 +1780,7 @@
      "ours": 0,
      "state": "not public",
      "source": "LIST",
-     "note": "functions not found"
-    },
-    {
-     "what": "Small later card sets",
-     "published": "not public",
-     "ours": 0,
-     "state": "not public",
-     "source": "FORUM",
-     "note": "shop listings mention two more gift cards without text; places looked at: EXPANSION-RULES-GIFTS.md"
+     "note": "boards and cards of four more monsters were seen in a workshop mod on 27 Dec, not read and not built yet"
     }
    ],
    "rules": [
@@ -1811,6 +1800,186 @@
      "change": "play like base monsters; no own secret cards",
      "kind": "adds",
      "note": "no complete list of these monsters is public; a monster without cards plays like our own monsters with secret powers off"
+    }
+   ]
+  },
+  {
+   "id": "x13",
+   "name": "Origin cards",
+   "year": 2019,
+   "switch": "Options: Origin cards",
+   "items": [
+    {
+     "what": "Power card: keep, cost 9: Other monsters lose 1 heart each time they reroll.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js or_orb"
+    },
+    {
+     "what": "Power card: discard, cost 4: Gain 1 star and 2 hearts.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js or_ice"
+    },
+    {
+     "what": "Power card: keep, cost 5: When you roll four of a kind, steal 1 star from the monsters with the most stars.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js or_drain"
+    },
+    {
+     "what": "Power card: keep, cost 3: When you yield the city, the monster taking your place loses 1 heart and you gain 1 energy.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js or_jag"
+    },
+    {
+     "what": "Power card: keep, cost 3: You may buy cards from the discard pile. One-shot cards bought there go to the bottom of the deck.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js or_scav"
+    },
+    {
+     "what": "Power card: keep, cost 4: You may use any of your 2s as a 1.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js or_two"
+    },
+    {
+     "what": "Power card: discard, cost 7: Gain 5 stars.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js or_super"
+    },
+    {
+     "what": "Power card: keep, cost 5: When you roll four of a kind, every other monster loses 1 heart.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js or_aura"
+    },
+    {
+     "what": "Power card: keep, cost 4: You may use any of your hearts as energy.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js or_bio"
+    },
+    {
+     "what": "Power card: keep, cost 4: When you take over the city, every other monster loses 1 heart.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js or_gamma"
+    },
+    {
+     "what": "Power card: keep, cost 5: When you lose hearts, you may pay 1 energy to lose 1 less.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js or_elec"
+    },
+    {
+     "what": "Power card: keep, cost 4: Gain 1 star when you take over the city.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js or_hung"
+    },
+    {
+     "what": "Power card: discard, cost 5: Every other monster loses 3 stars.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js or_barr"
+    },
+    {
+     "what": "Power card: keep, cost 3: Gain 1 star when you could yield the city and choose to stay.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js or_bull"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Power deck",
+     "state": "in",
+     "test": "box-test.js or_orb",
+     "source": "PHOTO",
+     "change": "the cards are shuffled into the deck; no other rule changes",
+     "kind": "adds"
+    }
+   ]
+  },
+  {
+   "id": "x14",
+   "name": "Later single cards",
+   "year": 2019,
+   "switch": "Options: Later single cards",
+   "items": [
+    {
+     "what": "Power card: keep, cost 4: When you yield the city, you may pick another monster to take your place instead of the attacker.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js lt_guide"
+    },
+    {
+     "what": "Power card: keep, cost 4: Gain 1 star when you buy a one-shot card.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js lt_souv"
+    },
+    {
+     "what": "Power card: keep, cost 2: After a monster claws you, you may lose 1 more heart to make it lose 1 heart.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js lt_swap"
+    },
+    {
+     "what": "Power card: discard, cost 3: Roll 6 dice. Each 1, 2, 3 or heart gives 1 heart, each claw takes 1 heart, each energy die gives 2 energy.",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js lt_fish"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Power deck",
+     "state": "in",
+     "test": "box-test.js lt_guide",
+     "source": "PHOTO",
+     "change": "the cards are shuffled into the deck; no other rule changes",
+     "kind": "adds"
     }
    ]
   }

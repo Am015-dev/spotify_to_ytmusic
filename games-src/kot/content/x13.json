@@ -1,0 +1,131 @@
+{
+ "box": "Origin cards",
+ "cards": [
+  {
+   "id": "or_orb",
+   "name": "Doom Marble",
+   "kind": "keep",
+   "cost": 9,
+   "copies": 1,
+   "effect": "Other monsters lose 1 heart each time they reroll.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "or_ice",
+   "name": "Freezer Van",
+   "kind": "discard",
+   "cost": 4,
+   "copies": 1,
+   "effect": "Gain 1 star and 2 hearts.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "or_drain",
+   "name": "Thief Beam",
+   "kind": "keep",
+   "cost": 5,
+   "copies": 1,
+   "effect": "When you roll four of a kind, steal 1 star from the monsters with the most stars.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "or_jag",
+   "name": "Spiky Planner",
+   "kind": "keep",
+   "cost": 3,
+   "copies": 1,
+   "effect": "When you yield the city, the monster taking your place loses 1 heart and you gain 1 energy.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "or_scav",
+   "name": "Junk Raider",
+   "kind": "keep",
+   "cost": 3,
+   "copies": 1,
+   "effect": "You may buy cards from the discard pile. One-shot cards bought there go to the bottom of the deck.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "or_two",
+   "name": "Tiny Twos",
+   "kind": "keep",
+   "cost": 4,
+   "copies": 1,
+   "effect": "You may use any of your 2s as a 1.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "or_super",
+   "name": "Mega Tower",
+   "kind": "discard",
+   "cost": 7,
+   "copies": 1,
+   "effect": "Gain 5 stars.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "or_aura",
+   "name": "Ember Halo",
+   "kind": "keep",
+   "cost": 5,
+   "copies": 1,
+   "effect": "When you roll four of a kind, every other monster loses 1 heart.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "or_bio",
+   "name": "Snack Fuel",
+   "kind": "keep",
+   "cost": 4,
+   "copies": 1,
+   "effect": "You may use any of your hearts as energy.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "or_gamma",
+   "name": "Shock Arrival",
+   "kind": "keep",
+   "cost": 4,
+   "copies": 1,
+   "effect": "When you take over the city, every other monster loses 1 heart.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "or_elec",
+   "name": "Spark Plates",
+   "kind": "keep",
+   "cost": 5,
+   "copies": 1,
+   "effect": "When you lose hearts, you may pay 1 energy to lose 1 less.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "or_hung",
+   "name": "Greedy Arrival",
+   "kind": "keep",
+   "cost": 4,
+   "copies": 1,
+   "effect": "Gain 1 star when you take over the city.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "or_barr",
+   "name": "Road Blocks",
+   "kind": "discard",
+   "cost": 5,
+   "copies": 1,
+   "effect": "Every other monster loses 3 stars.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": "or_bull",
+   "name": "Stubborn Horns",
+   "kind": "keep",
+   "cost": 3,
+   "copies": 1,
+   "effect": "Gain 1 star when you could yield the city and choose to stay.",
+   "source": "photo of the printed card (workshop mod)"
+  }
+ ]
+}
