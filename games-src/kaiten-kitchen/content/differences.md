@@ -4,7 +4,8 @@
 No difference in kinds, copies (all 12, 108 cards), points or effects. Colour groups match.
 
 ## x1 Dipping Bowl
-- soy: ours colour brown; the same card in the later stand-alone box is orange (original promo card not seen). Still a colour of its own, so no scoring effect.
+- No difference left. The bowl is orange, as on the same card of the later stand-alone box (card and tile pictures). The original promo card is in none of the eight mods read, so its copies (4) and tie handling rest on a fan list and the later rule book.
+- Full check (27 Dec): eight mods read; base cards again match the card sheet and a photo of the rule sheet (14/14/14, rolls 12/8/6, nigiri 10/5/5, custard 10, paste 6, sticks 4).
 
 ## Things a player can start that are not printed content
 - Journey (campaign.json, 20 chapters): the whole story ladder, cast, goals, star targets (e.g. score 45+).
