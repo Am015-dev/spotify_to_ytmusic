@@ -1849,18 +1849,18 @@
     {
      "what": "Story: message birds",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK",
-     "note": "the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it"
+     "note": "one bird each, src/coop.js"
     },
     {
      "what": "Story: chapter overview cards (solo and two-player)",
      "published": 12,
-     "ours": 6,
-     "state": "part",
+     "ours": 12,
+     "state": "in",
      "source": "BOOK",
-     "note": "the six solo cards are in (chapter card on the table); the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it"
+     "note": "goal, tasks, cards and signs of all twelve cards; the card beside my finds shows the one in play"
     },
     {
      "what": "Story: rival figures in red",
@@ -2095,10 +2095,10 @@
      "rule": "Story: two players",
      "change": "each may send 1 good a round by message bird (free for both); two players may have different difficulty",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale2-test.js",
      "source": "BOOK",
-     "note": "the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it"
+     "note": "two people on one screen, or one and a computer partner"
     },
     {
      "rule": "Story: achievements and paths",

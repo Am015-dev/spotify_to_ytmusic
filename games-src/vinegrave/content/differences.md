@@ -26,5 +26,9 @@
 - x4 parcel card (leader rule book): travel plane, free, bought item to the hand, back in hand every round: as built.
 - Stones (promo rules), fixed: a solo rule exists (copy one of 3 random cards the rival has taken), copying nothing is allowed, a copied "exile this card" takes the Stones.
 
+## Fourth pass (27 Dec): the second story for two players, from the campaign book and all 12 chapter cards
+- Built: the version for two together (content/x5-two-player.json), 2 message birds, the 6 other chapter cards.
+- Fixed, version for one: chapter 3 keeps 2 tiles in each 2-point pile (ours had 1); after a won chapter 1 the Beast Sketches join the items (ours left them out); the tinkerer lost the starting helper of chapter 4 (our bug).
+
 ## Not compared
 - x5 monkey helper and the two simple starts, x5 encounters, x7 day tiles, altars and board, bonus tile positions and step connections on the boards.

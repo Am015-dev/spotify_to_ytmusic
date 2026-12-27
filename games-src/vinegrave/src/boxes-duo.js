@@ -1,0 +1,25 @@
+// ===================== the second story for two players together: who plays, the partner button with the message birds and the partner's kept meetings (engine side: coop.js) =====================
+const taleKey = () => TALEKEY + (TL.two ? '-two' : ''), WHOKEY = 'vinegrave-story5-who';
+const duoSet = v => { if ((v === 'ai') !== (TL.two === 'ai')) TL.lvl2 = v === 'ai' ? 'easy' : 'normal'; TL.two = v || ''; TL.lead2 = TL.lead2 || V.LEADS5[3]; try { localStorage.setItem(WHOKEY, TL.two); } catch (e) { } }, duoLoad = () => { try { const v = localStorage.getItem(WHOKEY); duoSet(v === 'hot' || v === 'ai' ? v : ''); } catch (e) { } };
+const duoOf = S => { TL.two = S.two ? (UI.humans.length > 1 ? 'hot' : 'ai') : ''; };   // the game on the table decides which book is written in
+const duoNames = () => TL.two === 'hot' ? ['Player 1', 'Player 2'] : ['You', RIVALS[0]], duoSeats = v => v === 'hot' ? [{ name: 'Player 1' }, { name: 'Player 2' }] : [{ name: 'You' }, { name: RIVALS[0], ai: 'hard', style: 'mixed' }];
+const chapOf = (ch, two) => two ? Object.assign({}, S5.CH[ch], V.DUO.SAY[ch]) : S5.CH[ch];
+const LVW2 = { 1: ['a beast card at the start', 'a coin less, and the birds cost double'], 2: ['a bird walks with you', 'artifacts on the way, a trail of fear'], 3: ['a strong artifact for 2 compasses', 'the last tunnels want three guardians back'], 4: LVW[4], 5: ['double goods at the start', 'the convoys get faster'], 6: LVW[6] };
+const duoSeg = () => `<div class="seg">${[['', 'Alone', 'against the crew'], ['hot', 'Two people', 'one screen'], ['ai', 'With a partner', 'the computer']].map(([v, l, s]) => `<button type="button" class="chipb${TL.two === v ? ' on' : ''}" data-a="taletwo" data-v="${v}" aria-pressed="${TL.two === v}">${l}<small>${s}</small></button>`).join('')}</div>${TL.two === 'ai' ? '<p class="sm">Your partner shares your goal and starts on Easy. The chapters are hard, so plan for both of you.</p>' : ''}`;
+UIACT.taletwo = t => { duoSet(t.dataset.v); taleOpen(); };
+// a card of a plot point starts in either deck
+const plotSeg = (C, id) => `<div class="seg">${duoNames().map((n, i) => { const on = ((C.plotTo || {})[id] ? 1 : 0) === i; return `<button type="button" class="chipb${on ? ' on' : ''}" data-a="plotto" data-id="${id}" data-v="${i}" aria-pressed="${on}">${esc(n)}</button>`; }).join('')}</div>`;
+UIACT.plotto = t => { const C = taleGet(); C.plotTo = Object.assign({}, C.plotTo, { [t.dataset.id]: +t.dataset.v }); talePut(C); talePage(); };
+const consAt = (S, i) => (S5.ROAD[S.con] === i) + (S.con2 != null && S5.ROAD[S.con2] === i);
+const fogBtns = (ms, S) => { const L = ms.filter(q => q.t === 'fog'), he = esc(short(1 - UI.view)); return L.length ? L.map(m => mvBtn(m, `<span>Fog up: ${m.n === 0 ? 'you pay ' + ic('boot') + ic('boot') : m.n === 1 ? `you ${ic('boot')}, ${he} ${ic('boot')}` : `${he} pays ` + ic('boot') + ic('boot')}</span>`, 'go')).join('') : S.fog && S.clue > 1 ? '<p class="no">It needs 2 Boots, from you or your partner.</p>' : ''; };
+// ---- the partner button
+const birdPic = () => S5SVG('<path d="M10 46Q30 40 40 52L62 24Q70 46 58 60L90 50Q84 78 54 80L40 92L42 78Q22 74 10 46Z" fill="#8fb4d8"/><circle cx="24" cy="52" r="3" fill="#4b3626" stroke="none"/>');
+function mateChip(L) { const S = stS(); if (!S || !S.two || !G.p[UI.view]) return ''; const n = S.birds[UI.view], he = G.p[1 - UI.view], k = (he.z && he.z.enc || []).length; return `<button type="button" class="fnd ch5${L.some(m => m.of != null && m.t === 'enc') ? ' glow' : ''}" data-a="mate" data-k="0" aria-label="Your partner: ${n} message ${n === 1 ? 'bird' : 'birds'} ready${k ? ', ' + k + ' kept ' + (k === 1 ? 'meeting' : 'meetings') : ''}">${birdPic()}<b>${n}</b></button>`; }
+UIACT.mate = () => pick('mate', 0);
+function mateSlip(ms) {
+  const S = stS(), s = UI.view, he = G.p[1 - s], nm = esc(short(1 - s)), D = of => ms.filter(m => m.t === 'dove' && (of ? m.of != null : m.of == null)), row = (L, say) => `<div class="dvs">${L.map(m => mvBtn(m, `<span>${ic(m.g)}<br>1 ${V.RNAME[m.g]}</span>`, 'go', '', say(m))).join('')}</div>`, out = D(0), inn = D(1), A = S.birds[s], B = S.birds[1 - s];
+  let h = `<h3>Message birds</h3><p>A bird brings 1 good to the other side. Free: it costs no turn.</p><p><b>You have ${A || 'no'} ${A === 1 ? 'bird' : 'birds'}.</b> ${A ? (out.length ? 'Send ' + nm + ':' : 'You have no goods to send.') : 'It comes back into play next round.'}</p>` + (out.length ? row(out, m => 'Send ' + V.RNAME[m.g]) : '');
+  h += `<p><b>${nm} has ${B || 'no'} ${B === 1 ? 'bird' : 'birds'}.</b> ${B ? (inn.length ? 'Ask for:' : nm + ' has no goods to send.') : ''}</p>` + (inn.length ? row(inn, m => 'Ask for ' + V.RNAME[m.g]) : '');
+  const K = he.z && he.z.enc || []; if (K.length) h += `<h4>Meetings ${nm} kept</h4>` + K.map((e, k) => { const E = V.ENC[e], m = ms.find(q => q.t === 'enc' && q.k === k && q.of != null); return `<div class="grow">${PIC.enc(e)}<p><b>${esc(E.name)}</b><br>${esc(cap1(V.opText(E.r)))}. ${E.free ? 'Free.' : 'Your main action.'}</p></div>${m ? mvBtn(m, 'Use it now', 'go') : ''}`; }).join('');
+  return h;
+}
