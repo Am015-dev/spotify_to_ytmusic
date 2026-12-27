@@ -46,17 +46,20 @@
    "horn": "?",
    "helm": "? (one of those on the card falls; what for is not printed on the die)",
    "shield": "? (1 hit less, as far as known)"
-  }
+  },
+  "note": "second source, 27 Dec: mod 3852155694 (Russian edition) script labels the faces hit / hit-or-miss (the sword face) / hit / morale (horn) / sacrifice (broken helm) / shield; its deed card says only: roll as many as the leadership on the card, 3 at most, every combat roll, stays to the end of the battle. No rule text for the faces."
  },
  "tokens": {
   "copies": 2,
   "use": "Only in the base war or with the hidden peoples, no other box",
   "empireSide": "? (sign: the ring of the company, two arrows leaving it)",
-  "courtSide": "Draw an event card (the same sign as on a known token of that action)"
+  "courtSide": "Draw an event card (the same sign as on a known token of that action)",
+  "first_up": "the Empire's side (script of mod 3852155694); only with the base war or the hidden peoples"
  },
  "missing": [
   "meaning of the sword, horn, helm and shield of the deed die",
   "the Empire's side of the tokens",
   "what a catapult needs to hit when it throws alone"
- ]
+ ],
+ "rulebook": "official English rule book is a free download on the publisher's page; the page refuses automatic access, so the owner has to fetch it"
 }

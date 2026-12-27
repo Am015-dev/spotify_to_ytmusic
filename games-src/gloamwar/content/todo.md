@@ -9,3 +9,6 @@
 - Tokens: the Empire uses its side first, then the token turns to the Court's side.
 ## Still unknown (only in the official rule book)
 What sword, horn, broken helm and shield on the deed die do; what the Empire side of the token does; which numbers hit when a catapult throws alone.
+
+## Searched again (27 Dec, workshop)
+Only one mod holds this box (3852155694): card, die and token pictures and a script, no rule text. The three points above stay unknown. The publisher's page offers the official English rule book as a free download but refuses automatic access: the owner has to download it and drop it into assets-inbox.

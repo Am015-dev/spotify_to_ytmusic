@@ -1,13 +1,10 @@
 {
  "box": "x7",
- "printed": {
-  "plot cards": 1
- },
- "in_source": {
-  "plot cards": 0
- },
- "cards": [],
- "unknown": [
-  "the extra plot card is in none of the mod decks read"
- ]
+ "printed": {"plot cards": 1},
+ "in_source": {"plot cards": 1},
+ "cards": [
+  {"key": "p-echo", "kind": "plot", "copies": 1, "effect": "does again the effect of another plot already triggered, mine or the rival's", "source": "card picture (name and mark only) and the card's note in mod 3368311210; the same picture in mod 3184318995"}
+ ],
+ "notes": ["The face carries a mark, no rule text. Ours (boxes.js echo) does what the note says."],
+ "unknown": []
 }

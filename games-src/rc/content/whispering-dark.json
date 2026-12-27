@@ -6,689 +6,1741 @@
   "book-text": "official rule book (publisher download, 20 pages), read in full 27 Dec",
   "book-picture": "card faces printed in that rule book (small, read at its resolution)",
   "article-photo": "public article photos, read 23 Dec (rc/EXPANSION-RULES.md); numbers not re-checked",
-  "workshop": "no workshop mod holds any piece of this box (31 mods searched by name and text, 27 Dec)"
+  "workshop": "mod 1943530372 (French edition of the box, found 27 Dec under the base game's name): all card faces, rule book (20 p.), campaign booklet (7 p.) and expedition diary (15 p.) as scans"
  },
  "buildable": false,
- "why_not": "most card faces are in no source: see 'unread' per group; scenario sheets, diary, campaign book, lairs and tiles unread",
+ "why_not": "cards are read; still to transcribe from the same mod's scans: campaign booklet (five island sheets), expedition diary (paragraph effects, numbers up to 410), tiles and tokens pictures; the two single-island sheets and the back sides of the castaway cards are not yet located",
  "groups": {
   "castaway_cards": {
-   "name": "Castaway cards (play side / helper side); 3 madness cards each",
+   "name": "Castaway cards",
    "printed": 9,
-   "read_full": 4,
-   "read_partial": 5,
-   "unread": 0,
+   "read_full": 9,
    "cards": [
-    {
-     "key": "officer",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "partial",
-     "helper": {
-      "sanity_cost": 1,
-      "sanity_spaces": 3
-     },
-     "play": [
-      {
-       "det": 2,
-       "effect": "weapon +1"
-      },
-      "?"
-     ],
-     "effect": "helper: one extra one-use pawn (kind '?'). play: 2 det weapon +1; second skill '?'"
-    },
-    {
-     "key": "reporter",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "play": [
-      {
-       "det": 2,
-       "effect": "1 find"
-      },
-      {
-       "det": 3,
-       "effect": "reroll 1 weather die"
-      }
-     ],
-     "helper": {
-      "sanity_cost": 1,
-      "sanity_spaces": 3
-     },
-     "note": "helper side from the article photo",
-     "effect": "play: 2 det take 1 find token; 3 det reroll one weather die in the weather phase. helper: 1 reroll of any job die"
-    },
-    {
-     "key": "priest",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "play": [
-      {
-       "det": 1
-      },
-      {
-       "det": 2
-      }
-     ],
-     "helper": {
-      "sanity_cost": 1,
-      "sanity_spaces": 3
-     },
-     "note": "helper side from the rule-book picture",
-     "effect": "play: 1 det before exploring, if it works and the land has a totem: 1 life or 1 sanity; 2 det the normal weapon also counts as magic today. helper: discard any number of food and take as much lasting food"
-    },
     {
      "key": "psychologist",
      "copies": 1,
-     "source": "article-photo",
-     "status": "partial",
+     "status": "full",
+     "source": "card scan (play side), mod 1943530372",
      "play": [
       {
-       "det": 2,
-       "sanity": 1
+       "cost": "2 D + 1 st",
+       "effect": "remove the delusion token from any character"
       },
       {
-       "det": 3
+       "cost": "3 D",
+       "effect": "any character discards a condition card"
       }
      ],
      "helper": {
       "sanity_cost": 1,
       "sanity_spaces": 3
      },
-     "effect": "play: 2 det + 1 sanity: take a madness/delusion token off anybody ('?' which); 3 det (+?) anybody discards a condition. helper: 1 sanity back for anybody"
+     "helper_effect": "1 sanity back for anybody"
     },
     {
      "key": "doctor",
      "copies": 1,
-     "source": "article-photo",
-     "status": "partial",
+     "status": "full",
+     "source": "card scan (play side), mod 1943530372",
+     "play": [
+      {
+       "cost": "2 D",
+       "effect": "heal 1 W of any character"
+      },
+      {
+       "cost": "3 D",
+       "effect": "heal 1 S of any character"
+      }
+     ],
      "helper": {
       "sanity_cost": 1,
       "sanity_spaces": 3
      },
-     "effect": "play: 2 det 1 life for anybody; second skill '?'. helper: heal 1 life of anybody"
-    },
-    {
-     "key": "thug",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "partial",
-     "helper": {
-      "sanity_cost": 1,
-      "sanity_spaces": 3
-     },
-     "effect": "play: 2 det weapon +3 for this job; second '?'. helper: weapon +3 for one fight of anybody"
+     "helper_effect": "heal 1 life of anybody"
     },
     {
      "key": "heiress",
      "copies": 1,
-     "source": "article-photo",
      "status": "full",
+     "source": "card scan (play side), mod 1943530372",
      "play": [
       {
-       "det": 2
+       "cost": "2 D",
+       "effect": "heal 1 S of any helper"
       },
       {
-       "det": 3
+       "cost": "3 D",
+       "effect": "draw 1 item"
       }
      ],
      "helper": {
       "sanity_cost": 1,
       "sanity_spaces": 3
      },
-     "effect": "play: 2 det 1 sanity back for a helper; 3 det 1 equipment card. helper: +1 use on an equipment card, never above its start (also refills an emptied one)"
+     "helper_effect": "+1 use on an equipment card, never above its start (also refills an emptied one)"
     },
     {
-     "key": "antiquary",
+     "key": "reporter",
      "copies": 1,
-     "source": "book-picture",
      "status": "full",
+     "source": "card scan (play side), mod 1943530372",
      "play": [
       {
-       "det": 2
+       "cost": "2 D",
+       "effect": "draw 1 finds token"
       },
       {
-       "det": 3
+       "cost": "3 D",
+       "effect": "reroll one weather die in the weather phase"
       }
      ],
      "helper": {
       "sanity_cost": 1,
       "sanity_spaces": 3
      },
-     "effect": "play: 2 det: gathering on a totem land gives 1 more of that resource (icon small); 3 det: draw mystery cards until a spell. helper: draw 2 ideas, put 1 on the board, the other back"
+     "helper_effect": "1 reroll of any job die"
     },
     {
      "key": "writer",
      "copies": 1,
-     "source": "article-photo",
-     "status": "partial",
+     "status": "full",
+     "source": "card scan (play side), mod 1943530372",
+     "play": [
+      {
+       "cost": "2 D",
+       "effect": "moral+"
+      },
+      {
+       "cost": "2 D",
+       "effect": "when gathering on a land with a parrot: +1 food"
+      }
+     ],
      "helper": {
       "sanity_cost": 1,
       "sanity_spaces": 3
      },
-     "effect": "helper: put the top beast card into the hunting pile unseen. play side '?'"
+     "helper_effect": "put the top beast card into the hunting pile unseen. play side '?'"
+    },
+    {
+     "key": "officer",
+     "copies": 1,
+     "status": "full",
+     "source": "card scan (play side), mod 1943530372",
+     "play": [
+      {
+       "cost": "2 D",
+       "effect": "wp +1"
+      },
+      {
+       "cost": "2 D",
+       "effect": "1 one-use pawn of the red (hunt) kind"
+      }
+     ],
+     "helper": {
+      "sanity_cost": 1,
+      "sanity_spaces": 3
+     },
+     "helper_effect": "one extra one-use pawn (kind '?'). play: 2 det weapon +1; second skill '?'"
+    },
+    {
+     "key": "thug",
+     "copies": 1,
+     "status": "full",
+     "source": "card scan (play side), mod 1943530372",
+     "play": [
+      {
+       "cost": "2 D",
+       "effect": "wp +3 for this action"
+      },
+      {
+       "cost": "3 D",
+       "effect": "look at the top hunt card; you may discard it"
+      }
+     ],
+     "helper": {
+      "sanity_cost": 1,
+      "sanity_spaces": 3
+     },
+     "helper_effect": "weapon +3 for one fight of anybody"
+    },
+    {
+     "key": "priest",
+     "copies": 1,
+     "status": "full",
+     "source": "card scan (play side), mod 1943530372",
+     "play": [
+      {
+       "cost": "1 D",
+       "effect": "before exploring: if it succeeds and the land has a totem, heal 1 W or 1 S"
+      },
+      {
+       "cost": "2 D",
+       "effect": "this round the normal weapon also counts as mystical weapon (not added to it)"
+      }
+     ],
+     "helper": {
+      "sanity_cost": 1,
+      "sanity_spaces": 3
+     },
+     "helper_effect": "discard any number of food and take as much lasting food"
+    },
+    {
+     "key": "antiquary",
+     "copies": 1,
+     "status": "full",
+     "source": "card scan (play side), mod 1943530372",
+     "play": [
+      {
+       "cost": "2 D",
+       "effect": "when gathering wood on a totem land: +1 wood"
+      },
+      {
+       "cost": "3 D",
+       "effect": "draw mystery cards, resolve only a spell"
+      }
+     ],
+     "helper": {
+      "sanity_cost": 1,
+      "sanity_spaces": 3
+     },
+     "helper_effect": "draw 2 ideas, put 1 on the board, the other back"
     }
-   ]
+   ],
+   "note": "helper sides are not in the mod (only play faces): helper text kept from the earlier sources"
   },
   "surprise_cards": {
-   "name": "New adventure cards (20 build, 20 gather, 20 explore)",
+   "name": "New adventure cards",
    "printed": 60,
-   "read_full": 3,
-   "read_partial": 6,
-   "unread": 51,
+   "read_full": 60,
+   "source": "card scan, mod 1943530372",
    "cards": [
     {
-     "key": "howl",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "pile": "build",
-     "effect": "now: a greater-danger and a mystical-danger token on the camp land; shuffle into the event pile. event half: discard 1 stone(?) or the first player sleeps outside camp; draw another"
+     "key": "endless_road",
+     "now": "fog-like number token on the explored land and ? on explore",
+     "pile": "explore"
     },
     {
-     "key": "secret_passage",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "pile": "gather",
-     "effect": "now: if delusion: 1 wound, 1 sanity, -1 det, into the event pile. event half: each castaway with a delusion discards all det; draw another"
+     "key": "mad_scent",
+     "now": "discard 1 amulet and put ? on explore; else brk on the night",
+     "pile": "explore"
     },
     {
-     "key": "horror",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "pile": "explore",
-     "effect": "now: if delusion: into the event pile; else discard 1 det. event half: first player draws mystery cards until a magic beast and resolves it; draw another"
+     "key": "monkeys",
+     "now": "discard 1 amulet, else 2 st and all D",
+     "pile": "explore"
     },
     {
-     "key": "sur_gather_a",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "partial",
-     "pile": "gather",
-     "effect": "leave it, or reroll on this land and shuffle into the event pile; event half: breakdown on the night, draw another"
+     "key": "terrible_place",
+     "now": "choose: drop every find token got in this exploring, or ev",
+     "event_half": "every player rolls green die; draw another",
+     "pile": "explore"
     },
     {
-     "key": "sur_gather_b",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "partial",
-     "pile": "gather",
-     "effect": "draw 1 mystery card, only a trap or curse (which half of which card '?')"
-    },
-    {
-     "key": "sur_build",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "partial",
-     "pile": "build",
-     "effect": "a reroll on building; if delusion/mad: a condition, else -1 det"
-    },
-    {
-     "key": "sur_explore",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "partial",
-     "pile": "explore",
-     "effect": "1 amulet and a danger marker on exploring, else breakdown on the night; if mad fight a cultist, else 1 life"
+     "key": "hurricane_season",
+     "now": "cloud token on the weather space, ev",
+     "event_half": "first player with del: storm and snow tokens on weather, else cloud token; draw another",
+     "pile": "explore"
     },
     {
      "key": "white_valley",
-     "copies": 1,
-     "source": "book-text",
-     "status": "partial",
-     "pile": "?",
-     "effect": "lowers the magic weapon even if the job failed (only this clarification)"
+     "now": "if the land has a stone sign: token there and wp -1; else mw -1",
+     "pile": "explore"
+    },
+    {
+     "key": "ruined_temple",
+     "now": "choose: discard, or draw 1 mystery (treasure or spell) and ev",
+     "event_half": "if possible discard 1 item; a helper loses 1 S and a character takes 1 W; draw another",
+     "pile": "explore"
+    },
+    {
+     "key": "wild_wind",
+     "now": "if possible r die on weather space, rolled this round: state for one face, else every player loses 1 S; keep on the weather space",
+     "pile": "explore"
+    },
+    {
+     "key": "wise_man",
+     "now": "draw 1 mystery (spell), ev",
+     "event_half": "first player draws a state; draw another",
+     "pile": "explore"
+    },
+    {
+     "key": "wrong_path",
+     "now": "night outside camp; roll brown, green, grey, only sanity faces",
+     "pile": "explore"
+    },
+    {
+     "key": "cursed_glade",
+     "now": "roll ?, green and yellow dice: ignore one die / del / state / 1 W / 1 S / discard 1 D",
+     "pile": "explore"
+    },
+    {
+     "key": "lost_in_fog",
+     "now": "night outside camp; every player rolls the three job dice and pays 1 D per sanity face if able",
+     "pile": "explore"
+    },
+    {
+     "key": "old_temple",
+     "now": "choose: night outside camp, or draw 2 mystery (1 spell or treasure and 1 trap or creature)",
+     "pile": "explore"
+    },
+    {
+     "key": "primitive_altar",
+     "now": "choose: discard, or draw 1 mystery (spell) and ev",
+     "event_half": "first player gets del; draw another",
+     "pile": "explore"
+    },
+    {
+     "key": "old_bag",
+     "now": "choose: discard, or draw 1 mystery (spell) and ev",
+     "event_half": "roll green die; on a sanity face first player draws 1 mystery (curse), else nothing; draw another",
+     "pile": "explore"
+    },
+    {
+     "key": "birds",
+     "now": "with del: 1 W and 1 S; else discard all D",
+     "pile": "explore"
+    },
+    {
+     "key": "hidden_valley",
+     "now": "minus-pawn on the space or land you explored",
+     "pile": "explore"
+    },
+    {
+     "key": "perfume",
+     "now": "adventure marker on your board, ev",
+     "event_half": "choose: discard 1 amulet, or that character uses no pawns this round; draw another",
+     "pile": "explore"
+    },
+    {
+     "key": "horror",
+     "now": "with del ev, else discard 1 D",
+     "event_half": "first player draws 1 mystery (mbeast); draw another",
+     "pile": "explore"
+    },
+    {
+     "key": "village",
+     "now": "with del draw a cultist and fight, else 1 W",
+     "pile": "explore"
+    },
+    {
+     "key": "madness_fit",
+     "now": "brk on the night",
+     "pile": "build"
+    },
+    {
+     "key": "screams",
+     "now": "two strength tokens on the camp land, ev",
+     "event_half": "choose: discard 1 st, or first player sleeps outside camp; draw another",
+     "pile": "build"
+    },
+    {
+     "key": "shadow_warrior",
+     "now": "a cultist card into the hunt pile, ev",
+     "event_half": "r die on weather space, rolled this round; draw another",
+     "pile": "build"
+    },
+    {
+     "key": "daydream",
+     "now": "the job fails (ignore the yellow face), ev",
+     "event_half": "? on build; draw another",
+     "pile": "build"
+    },
+    {
+     "key": "figurine",
+     "now": "choose: discard, or take 2 finds tokens and ev",
+     "event_half": "first player draws 1 mystery (mbeast); draw another",
+     "pile": "build"
+    },
+    {
+     "key": "accident",
+     "now": "roll brown die: 1 W / ev / nothing",
+     "event_half": "first player draws a state; draw another",
+     "pile": "build"
+    },
+    {
+     "key": "buzzing",
+     "now": "discard 1 amulet, else 1 W per S you have lost",
+     "pile": "build"
+    },
+    {
+     "key": "guest",
+     "now": "discard 1 item, else all D",
+     "pile": "build"
+    },
+    {
+     "key": "rotten_wood",
+     "now": "discard 1 amulet, else draw 1 mystery (curse)",
+     "pile": "build"
+    },
+    {
+     "key": "pinned",
+     "now": "number token on build",
+     "pile": "build"
+    },
+    {
+     "key": "dark_stare",
+     "now": "with del draw a state, else discard 1 D",
+     "pile": "build"
+    },
+    {
+     "key": "evil_minion",
+     "now": "with del ev, else discard 1 D",
+     "event_half": "choose: discard 1 amulet, or every character takes 1 W; draw another",
+     "pile": "build"
+    },
+    {
+     "key": "coma",
+     "now": "one helper loses 2 S",
+     "pile": "build"
+    },
+    {
+     "key": "burrow",
+     "now": "with del lose 1 S, else discard all D",
+     "pile": "build"
+    },
+    {
+     "key": "bite",
+     "now": "ev",
+     "event_half": "without medicine first player draws a state; draw another",
+     "pile": "build"
+    },
+    {
+     "key": "knot",
+     "now": "gain del",
+     "pile": "build"
+    },
+    {
+     "key": "parasites",
+     "now": "with del roll brown, grey, green, only wounds; else gain del",
+     "pile": "build"
+    },
+    {
+     "key": "little_well",
+     "now": "with del number token on build, else lose 1 S",
+     "pile": "build"
+    },
+    {
+     "key": "wind_blows",
+     "now": "cover token on the camp land, ev",
+     "event_half": "if the camp land has a cover, first player draws 1 mystery (curse); draw another",
+     "pile": "build"
+    },
+    {
+     "key": "belief",
+     "now": "adventure marker on your board, ev",
+     "event_half": "discard 1 st, else that character takes 1 W and loses 1 S; drop the marker; draw another",
+     "pile": "build"
+    },
+    {
+     "key": "current",
+     "now": "choose: discard 1 st, or brk on the night",
+     "pile": "gather"
+    },
+    {
+     "key": "doors",
+     "now": "draw 1 mystery (curse or trap)",
+     "pile": "gather"
+    },
+    {
+     "key": "water_illusion",
+     "now": "choose: discard, or number token on the gathered land and ev",
+     "event_half": "brk on the night; draw another",
+     "pile": "gather"
+    },
+    {
+     "key": "snake",
+     "now": "ev",
+     "event_half": "with an amulet first player takes 1 W, else loses 2 S; draw another",
+     "pile": "gather"
+    },
+    {
+     "key": "chapel",
+     "now": "choose: the job fails (ignore yellow), or gain del",
+     "pile": "gather"
     },
     {
      "key": "parrots",
-     "copies": 1,
-     "source": "book-text",
-     "status": "partial",
+     "now": "with del cover the food sources of that land",
+     "pile": "gather"
+    },
+    {
+     "key": "monsters",
+     "now": "cover all sources of the land you gathered on",
+     "pile": "gather"
+    },
+    {
+     "key": "pleasant_find",
+     "now": "choose: discard, or draw 1 mystery (treasure or spell) and ev",
+     "event_half": "first player rolls the three job dice; any sanity face = draw a state; draw another",
+     "pile": "gather"
+    },
+    {
+     "key": "dark_forest",
+     "now": "take 2 resources of the kind you wanted (even on failure), ev",
+     "event_half": "brk on the night; draw another",
+     "pile": "gather"
+    },
+    {
+     "key": "surrounded",
+     "now": "with del 2 W, else discard all D",
+     "pile": "gather"
+    },
+    {
+     "key": "fog",
+     "now": "ev",
+     "event_half": "snow-cloud token on weather; draw another",
+     "pile": "gather"
+    },
+    {
+     "key": "carrion",
+     "now": "cover the gathered source",
+     "pile": "gather"
+    },
+    {
+     "key": "guards",
+     "now": "choose: discard, or 1 extra resource of the kind wanted and ev",
+     "event_half": "mw -1; draw another",
+     "pile": "gather"
+    },
+    {
+     "key": "haunted_zone",
+     "now": "strength token and number token on the gathered land",
+     "pile": "gather"
+    },
+    {
+     "key": "secret_passage",
+     "now": "with del 1 W, 1 S, discard 1 D and ev",
+     "event_half": "every player with del discards all D; draw another",
+     "pile": "gather"
+    },
+    {
+     "key": "in_your_steps",
+     "now": "with del draw a cultist and fight, else 1 W",
+     "pile": "gather"
+    },
+    {
+     "key": "happy_find",
+     "now": "adventure marker on your board, ev",
+     "event_half": "that character rolls green, grey, brown, only sanity faces; drop the marker; draw another",
+     "pile": "gather"
+    },
+    {
+     "key": "forgot_errand",
+     "now": "if the gathering succeeded roll the r die: take instead 1 st / 1 wood / 1 food / reroll",
+     "pile": "gather"
+    },
+    {
+     "key": "weakness",
+     "now": "choose: discard all D, or lose 1 S",
+     "pile": "gather"
+    },
+    {
+     "key": "lifeless",
+     "now": "marker on the gather pile",
+     "pile": "gather"
+    }
+   ],
+   "status": "full"
+  },
+  "madness_cards": {
+   "name": "Madness cards, 3 per castaway (one per job pile)",
+   "printed": 27,
+   "read_full": 27,
+   "source": "card scan, mod 1943530372",
+   "cards": [
+    {
+     "key": "drill",
+     "pile": "build",
+     "owner": "officer",
+     "effect": "cover one of your special skills until the scenario ends; again"
+    },
+    {
+     "key": "greed",
+     "pile": "build",
+     "owner": "heiress",
+     "effect": "if possible discard 1 food; again"
+    },
+    {
+     "key": "black_stone",
+     "pile": "build",
+     "owner": "antiquary",
+     "effect": "discard 1 amulet, else 1 W and mw -1; again"
+    },
+    {
+     "key": "brawl",
+     "pile": "build",
+     "owner": "thug",
+     "effect": "1 W; again"
+    },
+    {
+     "key": "blight",
+     "pile": "build",
+     "owner": "doctor",
+     "effect": "2 W; again"
+    },
+    {
+     "key": "diary",
+     "pile": "build",
+     "owner": "writer",
+     "effect": "discard all your D; again"
+    },
+    {
+     "key": "session",
+     "pile": "build",
+     "owner": "psychologist",
+     "effect": "roll brown die: sanity face = draw a state, else discard 1 D; again"
+    },
+    {
+     "key": "blood_rite",
+     "pile": "build",
+     "owner": "priest",
+     "effect": "every player discards 1 D; again"
+    },
+    {
+     "key": "obsession",
+     "pile": "build",
+     "owner": "reporter",
+     "effect": "lose 3 S, split among helpers; again"
+    },
+    {
+     "key": "hypnosis",
      "pile": "gather",
-     "effect": "nothing happens if the land gathered from has no parrot or fish source (only this clarification)"
+     "owner": "psychologist",
+     "effect": "roll grey die: sanity face = draw a state, else discard 1 D; again"
+    },
+    {
+     "key": "terror_attack",
+     "pile": "gather",
+     "owner": "officer",
+     "effect": "cover one of your special skills until the scenario ends; again"
+    },
+    {
+     "key": "confession",
+     "pile": "gather",
+     "owner": "writer",
+     "effect": "discard all your D; again"
+    },
+    {
+     "key": "local_guards",
+     "pile": "gather",
+     "owner": "heiress",
+     "effect": "cover the source you are gathering: used up; again"
+    },
+    {
+     "key": "holy_ground",
+     "pile": "gather",
+     "owner": "priest",
+     "effect": "moral-; again"
+    },
+    {
+     "key": "madman",
+     "pile": "gather",
+     "owner": "doctor",
+     "effect": "take as many W as you have lost S; again"
+    },
+    {
+     "key": "edge",
+     "pile": "gather",
+     "owner": "reporter",
+     "effect": "a helper that already lost at least 1 S loses 1 more; again"
+    },
+    {
+     "key": "ambush",
+     "pile": "gather",
+     "owner": "thug",
+     "effect": "the night is spent outside the camp; again"
+    },
+    {
+     "key": "night_theft",
+     "pile": "gather",
+     "owner": "antiquary",
+     "effect": "if possible discard 1 st or 1 amulet; again"
+    },
+    {
+     "key": "insult_a",
+     "pile": "explore",
+     "owner": "officer",
+     "effect": "cover one of your special skills until the scenario ends; again"
+    },
+    {
+     "key": "insult_b",
+     "pile": "explore",
+     "owner": "officer",
+     "effect": "cover one of your special skills until the scenario ends; again"
+    },
+    {
+     "key": "silent_partner",
+     "pile": "explore",
+     "owner": "psychologist",
+     "effect": "roll green die: sanity face = draw a state, else discard 1 D; again"
+    },
+    {
+     "key": "false_shrine",
+     "pile": "explore",
+     "owner": "priest",
+     "effect": "discard all your D; again"
+    },
+    {
+     "key": "charge",
+     "pile": "explore",
+     "owner": "heiress",
+     "effect": "discard 1 finds token and 1 D, else wp -1; again"
+    },
+    {
+     "key": "surgery",
+     "pile": "explore",
+     "owner": "doctor",
+     "effect": "1 W and 1 S; again"
+    },
+    {
+     "key": "decoy",
+     "pile": "explore",
+     "owner": "antiquary",
+     "effect": "if possible discard 1 amulet; again"
+    },
+    {
+     "key": "dead_end",
+     "pile": "explore",
+     "owner": "thug",
+     "effect": "the night is spent outside the camp; again"
+    },
+    {
+     "key": "secret_meeting",
+     "pile": "explore",
+     "owner": "reporter",
+     "effect": "a helper loses 1 S; again"
     }
    ]
   },
-  "madness_cards": {
-   "name": "Madness cards (3 per castaway: 1 build, 1 gather, 1 explore)",
-   "printed": 27,
-   "read_full": 5,
-   "read_partial": 0,
-   "unread": 22,
-   "cards": [
-    {
-     "key": "mad_build_amulet",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "pile": "build",
-     "effect": "discard 1 amulet, else 1 wound and magic weapon -1; then shuffle back into its pile"
-    },
-    {
-     "key": "mad_build_det",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "full",
-     "pile": "build",
-     "effect": "each castaway -1 det; then shuffle back into its pile"
-    },
-    {
-     "key": "mad_gather_confession",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "pile": "gather",
-     "effect": "discard all det; then shuffle back into its pile"
-    },
-    {
-     "key": "mad_gather_loot",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "full",
-     "pile": "gather",
-     "effect": "if possible discard 1 stone or 1 amulet; then shuffle back into its pile"
-    },
-    {
-     "key": "mad_explore_night",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "pile": "explore",
-     "effect": "spend the night phase outside the camp; then shuffle back into its pile"
-    }
-   ],
-   "note": "which castaway each card belongs to is '?'"
-  },
   "horror_mornings": {
-   "name": "Event cards of horror mode",
-   "printed": 48,
-   "read_full": 3,
-   "read_partial": 0,
-   "unread": 45,
+   "name": "Horror mode event cards",
+   "printed": 47,
+   "read_full": 47,
+   "source": "card scan, mod 1943530372",
    "cards": [
     {
-     "key": "hm_dark_gathering",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "die": "green ?",
-     "effect": "top: the group discards 3 det; for each not discarded remove 1 invention card from the game | action: ? pawn: get 1 amulet | threat: choose 1 invention card and turn it to its item side"
+     "key": "bat_attack",
+     "sign": "mE",
+     "now": "halve mw (down)",
+     "cost": "2 pawns",
+     "reward": "palisade-like sign +1 (the gold round sign, as printed)",
+     "threat": "first player gets del"
     },
     {
-     "key": "hm_brown_wounds",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "full",
-     "die": "brown ?",
-     "effect": "top: if morale below 0 the first castaway gets a madness token | action: 1 pawn: 1 det | threat: everyone with a madness token loses 1 life"
+     "key": "sorcerer",
+     "sign": "mE",
+     "now": "resolve one threat of your choice from the event cards in the threat spaces",
+     "cost": "1 pawn + 1 st",
+     "reward": "take 5 D",
+     "threat": "first player draws a state"
     },
     {
-     "key": "hm_grey_fear",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "full",
-     "die": "grey ?",
-     "effect": "top: the first castaway loses 2 sanity | action: 1 pawn: 2 det | threat: 2 sanity"
+     "key": "black_film",
+     "sign": "qE",
+     "now": "the group discards 3 D, or remove 1 invention card from the game per D not paid",
+     "cost": "1 pawn",
+     "reward": "take 1 wood",
+     "threat": "turn 1 built object back to its invention side"
+    },
+    {
+     "key": "grim_dawn",
+     "sign": "qE",
+     "now": "a player gets del; first player draws 1 mystery (only curse)",
+     "cost": "1 pawn + 1 st",
+     "reward": "every player heals 1 S",
+     "threat": "first player draws a state"
+    },
+    {
+     "key": "damned_land",
+     "sign": "qE",
+     "now": "a player gets del; first player draws 3 mystery (1 curse and 2 treasure)",
+     "cost": "1 pawn",
+     "reward": "draw 1 mystery (only spell)",
+     "threat": "first player loses 1 S"
+    },
+    {
+     "key": "shaman_mark",
+     "sign": "qE",
+     "now": "strength token on hunt space; 1 cultist card into the hunt pile",
+     "cost": "1 pawn + 1 wood",
+     "reward": "mw +1",
+     "threat": "r die on the weather space, rolled this round"
+    },
+    {
+     "key": "bloody_fight",
+     "sign": "qE",
+     "now": "1 cultist and 1 beast card into the hunt pile",
+     "cost": "1 pawn",
+     "reward": "look at top hunt card, may put it under",
+     "threat": "draw 1 hunt card and fight"
+    },
+    {
+     "key": "night_watch",
+     "sign": "qE",
+     "now": "first player gets del; 1 cultist card into the hunt pile",
+     "cost": "1 pawn + 1 wood",
+     "reward": "wp +1 and mw +1",
+     "threat": "green strength token on the hunt space"
+    },
+    {
+     "key": "native_tracks",
+     "sign": "mG",
+     "now": "1 cultist card into the hunt pile",
+     "cost": "1 pawn",
+     "reward": "look at top hunt card, may put it under",
+     "threat": "strength token beside the hunt pile"
+    },
+    {
+     "key": "creeping_fear",
+     "sign": "qG",
+     "now": "first player draws a state",
+     "cost": "2 pawns",
+     "reward": "every player takes 1 D",
+     "threat": "every player loses 1 S"
+    },
+    {
+     "key": "haunted_past",
+     "sign": "qG",
+     "now": "every player discards 1 D; who has none draws a state",
+     "cost": "2 pawns",
+     "reward": "discard one condition card",
+     "threat": "brk on the night"
+    },
+    {
+     "key": "memories",
+     "sign": "mG",
+     "now": "first player draws a state; green strength token on the hunt space",
+     "cost": "1 pawn",
+     "reward": "heal 1 S",
+     "threat": "a helper loses 2 S"
+    },
+    {
+     "key": "black_tide",
+     "sign": "qG",
+     "now": "every player rolls the brown die",
+     "cost": "2 pawns",
+     "reward": "every player rolls brown die, a sanity face heals 1 S",
+     "threat": "first player loses 1 S"
+    },
+    {
+     "key": "lost_hope",
+     "sign": "qG",
+     "now": "a helper loses 2 S",
+     "cost": "2 pawns",
+     "reward": "discard del",
+     "threat": "a helper loses 1 S"
+    },
+    {
+     "key": "traitor",
+     "sign": "qG",
+     "now": "a helper goes mad",
+     "cost": "2 pawns",
+     "reward": "discard del",
+     "threat": "first player loses 1 S"
+    },
+    {
+     "key": "shadows",
+     "sign": "book",
+     "now": "the character with fewest healthy wound boxes gets del",
+     "cost": "1 pawn",
+     "reward": "take 1 D",
+     "threat": "r die on the weather space, rolled this round"
+    },
+    {
+     "key": "leader_burden",
+     "sign": "mB",
+     "now": "moral-; if morale is below 0 first player gets del",
+     "cost": "1 pawn",
+     "reward": "take 1 D",
+     "threat": "every player with del takes 1 W"
+    },
+    {
+     "key": "nightmares",
+     "sign": "qG",
+     "now": "first player loses 2 S",
+     "cost": "1 pawn",
+     "reward": "take 2 D",
+     "threat": "first player loses 2 S"
+    },
+    {
+     "key": "vision",
+     "sign": "book",
+     "now": "mG on explore and brk on the night",
+     "cost": "2 pawns of different players",
+     "reward": "draw 1 invention card",
+     "threat": "mB, mG, mE on their spaces"
+    },
+    {
+     "key": "dark_clouds_h",
+     "sign": "book",
+     "now": "roll the rain/snow die: moral- for each cloud",
+     "cost": "1 pawn + 1 palisade",
+     "reward": "roof +1",
+     "threat": "cloud-with-arrow die token on the weather space"
+    },
+    {
+     "key": "quarrel",
+     "sign": "book",
+     "now": "roll r die: no food in production / moral- / a helper goes mad / nothing",
+     "cost": "2 pawns",
+     "reward": "every player takes 1 D",
+     "threat": "resolve the event effect again"
+    },
+    {
+     "key": "night_howl",
+     "sign": "book",
+     "now": "first player draws 1 mystery (only mbeast)",
+     "cost": "2 pawns",
+     "reward": "mw +1",
+     "threat": "first player draws 1 mystery"
+    },
+    {
+     "key": "living_water",
+     "sign": "book",
+     "now": "2 madness tokens of your choice on action spaces",
+     "cost": "1 pawn + 1 paint",
+     "reward": "take 3 D",
+     "threat": "mB, mG, mE on their spaces"
+    },
+    {
+     "key": "heavy_rain",
+     "sign": "book",
+     "now": "blue markers on 3 lands next to camp; acting on one: draw 1 mystery, remove it",
+     "cost": "1 pawn + 1 palisade",
+     "reward": "moral+",
+     "threat": "first player draws 1 mystery"
+    },
+    {
+     "key": "gift",
+     "sign": "book",
+     "now": "draw 4 mystery cards; each card fewer costs 1 D",
+     "cost": "1 pawn",
+     "reward": "take 1 D and 1 paint",
+     "threat": "first player draws 1 mystery"
+    },
+    {
+     "key": "portal",
+     "sign": "book",
+     "now": "the character with fewest healthy wound boxes gets del; if possible move camp to a hills-mountain sign land (sign as printed)",
+     "cost": "1 pawn",
+     "reward": "draw 2 land tiles, shuffle one back, the other on top",
+     "threat": "if possible cover that terrain sign on a land"
+    },
+    {
+     "key": "moon_eye",
+     "sign": "book",
+     "now": "first player gets del; cover as many sources as all del tokens",
+     "cost": "1 pawn + 1 paint",
+     "reward": "remove 1 cover from a land",
+     "threat": "first player gets del"
+    },
+    {
+     "key": "bitter_cold",
+     "sign": "book",
+     "now": "snow die on weather space, rolled this round",
+     "cost": "2 pawns + 1 paint",
+     "reward": "every helper heals 1 S",
+     "threat": "discard half your palisade (down)"
+    },
+    {
+     "key": "rain_h",
+     "sign": "book",
+     "now": "3 weather markers on lands next to camp; acting there moves the marker to the weather space",
+     "cost": "1 pawn + 1 palisade + 1 wood",
+     "reward": "roof +1",
+     "threat": "brown cloud die on weather space, rolled this round"
+    },
+    {
+     "key": "bright",
+     "sign": "book",
+     "now": "moral-; first player gets del",
+     "cost": "1 pawn",
+     "reward": "heal 1 S",
+     "threat": "first player discards 1 D"
+    },
+    {
+     "key": "depression",
+     "sign": "book",
+     "now": "choose: group discards 3 D, or helpers cannot use skills while the card stays",
+     "cost": "2 pawns + 1 food",
+     "reward": "moral+ twice",
+     "threat": "helpers cannot use skills this round"
+    },
+    {
+     "key": "red_eyes",
+     "sign": "book",
+     "now": "first player gets del; every player with del takes 1 W",
+     "cost": "1 pawn",
+     "reward": "take 1 D",
+     "threat": "every player loses 1 S"
+    },
+    {
+     "key": "unknown_illness",
+     "sign": "book",
+     "now": "first player draws a state",
+     "cost": "1 pawn",
+     "reward": "heal 1 W or 1 S",
+     "threat": "moral-"
+    },
+    {
+     "key": "black_sky",
+     "sign": "book",
+     "now": "first player gets del; every player with del discards 1 D",
+     "cost": "1 pawn + 1 wood",
+     "reward": "every player takes 1 D",
+     "threat": "r die on weather space, rolled this round"
+    },
+    {
+     "key": "morning_mass",
+     "sign": "book",
+     "now": "brk on the night",
+     "cost": "2 pawns",
+     "reward": "take the Bible item or 2 D",
+     "threat": "brk on the night"
+    },
+    {
+     "key": "devotee",
+     "sign": "book",
+     "now": "first player rolls brown, grey, green; per sanity face shuffle one of your madness cards into its pile",
+     "cost": "1 pawn",
+     "reward": "take 1 D",
+     "threat": "the player with fewest healthy sanity boxes loses 1 S"
+    },
+    {
+     "key": "claws",
+     "sign": "book",
+     "now": "red and green strength tokens on the hunt space",
+     "cost": "1 pawn + 1 wood",
+     "reward": "take 2 D",
+     "threat": "a cultist card into the hunt pile"
+    },
+    {
+     "key": "curse_stone",
+     "sign": "book",
+     "now": "discard 1 st",
+     "cost": "1 pawn",
+     "reward": "remove any 1 token from the board",
+     "threat": "discard 1 amulet"
+    },
+    {
+     "key": "stress",
+     "sign": "book",
+     "now": "block the rest (yellow) action this round",
+     "cost": "1 pawn",
+     "reward": "take 1 D",
+     "threat": "block that action this round"
+    },
+    {
+     "key": "lost_guard",
+     "sign": "qB",
+     "now": "cover as many sources on lands as you have st",
+     "cost": "1 pawn + 3 weapon",
+     "reward": "remove 1 cover from a source",
+     "threat": "cover 1 source of any land"
+    },
+    {
+     "key": "night_visit",
+     "sign": "book",
+     "now": "minus-pawn on build; discard 1 wood or 1 st",
+     "cost": "1 pawn",
+     "reward": "take 1 D",
+     "threat": "1 extra-resource sign and a ? token on build"
+    },
+    {
+     "key": "full_moon",
+     "sign": "qB",
+     "now": "first player rolls brown, grey, green, only wounds",
+     "cost": "2 pawns + 1 wood",
+     "reward": "gold round sign +1 (as printed)",
+     "threat": "every player rolls brown, grey, green, only wounds"
+    },
+    {
+     "key": "rage",
+     "sign": "qB",
+     "now": "first player picks a player who takes as many W as the first player's lost S",
+     "cost": "2 pawns",
+     "reward": "heal 1 S",
+     "threat": "brk on the night"
+    },
+    {
+     "key": "unknown_place",
+     "sign": "qB",
+     "now": "mB, mG, mE on their spaces",
+     "cost": "1 pawn",
+     "reward": "clear all tokens from one action space",
+     "threat": "minus-pawn on explore"
+    },
+    {
+     "key": "dark_nature",
+     "sign": "qB",
+     "now": "cover the hills sign on the land nearest the camp",
+     "cost": "1 pawn",
+     "reward": "take 1 D and 1 one-use explore pawn",
+     "threat": "cover the mountain/hills sign on the nearest land"
+    },
+    {
+     "key": "awakening",
+     "sign": "qB",
+     "now": "strength tokens on 2 lands next to camp",
+     "cost": "1 pawn + a hills sign",
+     "reward": "heal 1 S",
+     "threat": "red strength token on the hunt space"
+    },
+    {
+     "key": "memory_gap",
+     "sign": "mB",
+     "now": "first player gets del; discard as many invention cards as all del tokens",
+     "cost": "1 pawn + 1 wood",
+     "reward": "take 1 D, roll grey die: blank face = discard del",
+     "threat": "first player gets del"
     }
    ]
   },
   "campaign_mornings": {
-   "name": "Event cards of the campaign (a fixed pile per island)",
+   "name": "Campaign event cards per island",
    "printed": 34,
-   "read_full": 5,
-   "read_partial": 0,
-   "unread": 29,
+   "read_full": 34,
+   "source": "card scan, mod 1943530372",
    "cards": [
     {
-     "key": "cm1_cold",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "die": "green ? (scenario 1)",
-     "effect": "top: if morale is -1/-2/-3 any one castaway or helper loses 1/2/3 sanity | action: 1 pawn (article read 2 pawns): heal 1 sanity of one castaway or helper | threat: roll the three wound dice, count only sanity sides, split the loss among castaways and helpers"
+     "key": "poison_water",
+     "island": "1",
+     "sign": "qB",
+     "now": "every player takes 1 W",
+     "cost": "1 pawn",
+     "reward": "take 1 D",
+     "threat": "every player rolls the green die and resolves it"
     },
     {
-     "key": "cm2",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "full",
-     "die": "book",
-     "effect": "top: first castaway mad; 1 wood for each madness token | action: 1 pawn + 1 paint: the token goes | threat: snow cloud tonight"
+     "key": "empty_tent",
+     "island": "1",
+     "sign": "book",
+     "now": "set one helper card aside for the scenario",
+     "cost": "2 pawns",
+     "reward": "the helper returns",
+     "threat": "the set-aside helper goes mad"
     },
     {
-     "key": "cm3",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "full",
-     "die": "grey ?",
-     "effect": "top: first castaway mad, 2 cultists into the hunting pile | action: 1 pawn + 1 wood: 1 sanity for a helper, look at 1 hunting card, a cultist goes away | threat: animal die tonight"
+     "key": "dark_clouds",
+     "island": "1",
+     "sign": "qG",
+     "now": "every player discards 1 D or loses 1 S",
+     "cost": "2 pawns",
+     "reward": "every player takes 1 D",
+     "threat": "a helper loses 1 S"
     },
     {
-     "key": "cm4",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "full",
-     "die": "event",
-     "effect": "top: roll the grey surprise die: ? each helper loses 1 sanity, else one helper 2 | action: 2 pawns + 1 amulet: each heals 1 sanity | threat: green wound die for each helper"
+     "key": "freezing",
+     "island": "1",
+     "sign": "qE",
+     "now": "moral-; if morale is -1/-2/-3 a character or helper loses 1/2/3 S",
+     "cost": "2 pawns",
+     "reward": "heal 1 S of a character or helper",
+     "threat": "roll brown, grey, green, only sanity faces; split among characters and helpers"
     },
     {
-     "key": "cm5",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "full",
-     "die": "event",
-     "effect": "top: first castaway mad and a magic beast | action: 2 pawns: 3 sanity back | threat: a magic beast"
+     "key": "black_roots",
+     "island": "1",
+     "sign": "book",
+     "now": "cover 2 wood sources on lands next to the camp",
+     "cost": "1 pawn",
+     "reward": "take the fire invention, build it free",
+     "threat": "cover 2 sources (stone or food signs) next to the camp"
+    },
+    {
+     "key": "burning_statue",
+     "island": "1",
+     "sign": "qB",
+     "now": "first player gets del, else first player loses 2 S",
+     "cost": "1 pawn",
+     "reward": "take 1 D",
+     "threat": "brk on the night"
+    },
+    {
+     "key": "thick_fog",
+     "island": "2",
+     "sign": "mE",
+     "now": "first player loses 1 S; minus-pawn on 3 lands next to the camp",
+     "cost": "1 pawn + 1 wood",
+     "reward": "every player takes 1 D",
+     "threat": "brk on the night"
+    },
+    {
+     "key": "monster",
+     "island": "2",
+     "sign": "mG",
+     "now": "strength token on the camp land and on the hunt space",
+     "cost": "1 pawn + mw -1",
+     "reward": "take 1 amulet",
+     "threat": "a cultist card into the hunt pile"
+    },
+    {
+     "key": "corpse",
+     "island": "2",
+     "sign": "qE",
+     "now": "every player with del loses 1 S",
+     "cost": "2 pawns",
+     "reward": "every player takes 1 D",
+     "threat": "2 helpers lose 1 S each"
+    },
+    {
+     "key": "tornado",
+     "island": "2",
+     "sign": "book",
+     "now": "each player picks 2 equipment cards; for every other one roll build die: discard it / lose 1 use / nothing",
+     "cost": "1 pawn + 1 st",
+     "reward": "+2 uses on one equipment card (not above its start)",
+     "threat": "discard 2 equipment cards"
+    },
+    {
+     "key": "calls",
+     "island": "2",
+     "sign": "qE",
+     "now": "first player gets del and loses 1 S",
+     "cost": "1 pawn + 1 wood",
+     "reward": "discard del",
+     "threat": "nothing"
+    },
+    {
+     "key": "wet_wood",
+     "island": "2",
+     "sign": "qB",
+     "now": "first player gets del; discard as much wood as all del tokens",
+     "cost": "1 pawn + 1 paint",
+     "reward": "first player discards del",
+     "threat": "rain cloud token on the weather space"
+    },
+    {
+     "key": "cracking_stones",
+     "island": "2",
+     "sign": "book",
+     "now": "the player with most D gets del and discards all D",
+     "cost": "1 pawn + 1 wood",
+     "reward": "moral+",
+     "threat": "nothing"
+    },
+    {
+     "key": "stumble",
+     "island": "3",
+     "sign": "book",
+     "now": "first player draws as many mystery cards as all del tokens",
+     "cost": "1 pawn + 1 paint",
+     "reward": "draw 1 mystery (only treasure)",
+     "threat": "first player draws 1 mystery (only mbeast or creature)"
+    },
+    {
+     "key": "stone_bowl",
+     "island": "3",
+     "sign": "book",
+     "now": "characters with del may only act in the camp this round",
+     "cost": "1 pawn + 1 W",
+     "reward": "heal 2 S",
+     "threat": "first player gets del"
+    },
+    {
+     "key": "blood_trail",
+     "island": "3",
+     "sign": "qG",
+     "now": "first player gets del; 2 cultist cards into the hunt pile",
+     "cost": "1 pawn + 1 wood",
+     "reward": "heal 1 S of a helper; draw 1 hunt card, discard it if a cultist else back",
+     "threat": "r die on the weather space, rolled this round"
+    },
+    {
+     "key": "mausoleum",
+     "island": "3",
+     "sign": "book",
+     "now": "minus-pawn on every temple tile with the chamber sign",
+     "cost": "1 pawn + 1 D",
+     "reward": "1 one-use hunt pawn and 1 one-use explore pawn",
+     "threat": "roll the r die and resolve"
+    },
+    {
+     "key": "eye",
+     "island": "3",
+     "sign": "book",
+     "now": "as many helpers as all del tokens lose 1 S each",
+     "cost": "2 pawns",
+     "reward": "discard del",
+     "threat": "nothing"
+    },
+    {
+     "key": "breaking_point",
+     "island": "3",
+     "sign": "book",
+     "now": "every player discards 1 D; who has none rolls brown, grey, green",
+     "cost": "2 pawns",
+     "reward": "every player takes 1 D",
+     "threat": "every player rolls the green die"
+    },
+    {
+     "key": "shadows_in_ruins",
+     "island": "3",
+     "sign": "qE",
+     "now": "first player gets del; lose 3 S split among helpers",
+     "cost": "2 pawns",
+     "reward": "take 2 D",
+     "threat": "roll brown, grey, green, only sanity faces, split among helpers"
+    },
+    {
+     "key": "ghost",
+     "island": "4",
+     "sign": "book",
+     "now": "first player gets del; if possible shuffle a dead character's madness cards into their piles",
+     "cost": "2 pawns",
+     "reward": "heal 1 S of three helpers",
+     "threat": "first player loses 1 S"
+    },
+    {
+     "key": "surprise",
+     "island": "4",
+     "sign": "qE",
+     "now": "every player with del takes 1 W",
+     "cost": "1 pawn + 1 st",
+     "reward": "every player takes 2 D",
+     "threat": "every player with del rolls the grey die"
+    },
+    {
+     "key": "occult_powers",
+     "island": "4",
+     "sign": "book",
+     "now": "each player with del chooses: lose 1 S or draw a state",
+     "cost": "2 pawns",
+     "reward": "discard one condition card",
+     "threat": "first player loses 1 S"
+    },
+    {
+     "key": "camp_monsters",
+     "island": "4",
+     "sign": "book",
+     "now": "first player gets del and draws 1 mystery (only mbeast)",
+     "cost": "2 pawns",
+     "reward": "heal 3 S, split among players and helpers",
+     "threat": "first player draws 1 mystery (only mbeast)"
+    },
+    {
+     "key": "attack",
+     "island": "4",
+     "sign": "book",
+     "now": "first player gets del and rolls brown, grey, green",
+     "cost": "1 pawn",
+     "reward": "take 3 D",
+     "threat": "qB, qG, qE on their spaces"
+    },
+    {
+     "key": "mind_breaker",
+     "island": "4",
+     "sign": "book",
+     "now": "roll grey die: sanity face = every helper loses 1 S; other = one helper loses 2 S",
+     "cost": "2 pawns + 1 amulet",
+     "reward": "every player heals 1 S",
+     "threat": "roll green die for each helper, only sanity faces"
+    },
+    {
+     "key": "dread",
+     "island": "4",
+     "sign": "mB",
+     "now": "every player draws a state",
+     "cost": "2 pawns of different players",
+     "reward": "moral+",
+     "threat": "every player rolls brown die, only wounds"
+    },
+    {
+     "key": "thief",
+     "island": "4",
+     "sign": "qB",
+     "now": "discard 1 equipment card, else discard 1 st or all food",
+     "cost": "1 pawn + wp -1",
+     "reward": "take 2 food",
+     "threat": "a cultist card into the hunt pile"
+    },
+    {
+     "key": "desolation",
+     "island": "5",
+     "sign": "qG",
+     "now": "cover the food-sign sources of all city tiles",
+     "cost": "2 pawns",
+     "reward": "remove 1 cover from a land",
+     "threat": "minus-pawn on each city tile with a covered source"
+    },
+    {
+     "key": "lightning",
+     "island": "5",
+     "sign": "book",
+     "now": "first player takes as many W as lair cards not yet revealed",
+     "cost": "1 pawn + 1 palisade",
+     "reward": "discard del",
+     "threat": "every player rolls the grey die"
+    },
+    {
+     "key": "black_rust",
+     "island": "5",
+     "sign": "mB",
+     "now": "choose: the group discards 4 D, or weapon level halved (round down)",
+     "cost": "2 pawns + 1 D",
+     "reward": "mw +1",
+     "threat": "mw halved (round down)"
+    },
+    {
+     "key": "breaker_in_head",
+     "island": "5",
+     "sign": "qB",
+     "now": "each player with del shuffles one of their madness cards into its pile",
+     "cost": "1 pawn + 1 wood",
+     "reward": "moral+",
+     "threat": "every player loses 1 S"
+    },
+    {
+     "key": "occult_energy",
+     "island": "5",
+     "sign": "qE",
+     "now": "first player gets del; red and green strength tokens on the hunt space",
+     "cost": "2 pawns",
+     "reward": "draw 1 mystery (only treasure or spell)",
+     "threat": "green strength token on the hunt space"
+    },
+    {
+     "key": "extinction",
+     "island": "5",
+     "sign": "qG",
+     "now": "cover one source on 3 different lands next to the camp",
+     "cost": "2 pawns + 1 paint",
+     "reward": "remove 1 cover from a land",
+     "threat": "cover all sources of the camp land"
     }
-   ]
+   ],
+   "note": "island 1: 6 (plus the arrival wreck card), islands 2-5: 7 each; \"arrival\" is listed under wreck_cards"
   },
   "wreck_cards": {
-   "name": "Wreck cards (1 campaign, 2 horror mode)",
+   "name": "Wreck cards",
    "printed": 3,
-   "read_full": 1,
-   "read_partial": 1,
-   "unread": 1,
+   "read_full": 3,
+   "source": "card scan, mod 1943530372",
    "cards": [
     {
-     "key": "wreck_arrival",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "effect": "top: nothing | action: 1 pawn: 1 det; 2 pawns: draw 3 inventions, keep 1 | threat: nothing"
+     "key": "beach_circles",
+     "for": "horror",
+     "now": "nothing",
+     "action": "search stones: 1 pawn: discard the card, take 1 st / 2 pawns: discard, take 1 amulet",
+     "threat": "nothing"
     },
     {
-     "key": "wreck_priest",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "partial",
-     "effect": "top: nothing | action: 1 pawn: draw mystery cards (kind and limit '?'); 2 pawns: draw 1 mystery card of one kind, discard this card | threat: nothing"
+     "key": "painted_trees",
+     "for": "horror",
+     "now": "nothing",
+     "action": "search paint: 1 pawn: discard, take 1 paint / 2 pawns: discard, mw +1",
+     "threat": "nothing"
+    },
+    {
+     "key": "arrival",
+     "for": "campaign 1",
+     "now": "nothing",
+     "action": "scout: 1 pawn: discard, take 1 finds token / 2 pawns: discard, draw 3 invention cards, keep 2",
+     "threat": "nothing"
     }
    ]
   },
   "mystery_cards": {
-   "name": "Mystery cards (6 curse, 6 magic beast, 6 spell, 6 clue)",
-   "printed": 24,
-   "read_full": 3,
-   "read_partial": 1,
-   "unread": 20,
+   "name": "Mystery cards (treasure spells, mystical beasts, curses)",
+   "printed": 18,
+   "read_full": 18,
+   "source": "card scan, mod 1943530372",
    "cards": [
     {
-     "key": "spell_twice",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
+     "key": "crystal_clear",
      "kind": "spell",
-     "effect": "keep; when using a castaway skill you may resolve it twice; then 1 wound(?) and shuffle into the event pile. event half: this round the first player may only build, tidy the camp or rest; draw another"
+     "effect": "keep; any time: heal 5 S among helpers, then you lose 1 S and the card goes ev",
+     "event_half": "a helper with the least S left loses 2 S; draw another"
     },
     {
-     "key": "clue_tokens",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "full",
-     "kind": "clue",
-     "effect": "an idea needing the beach: put any 3 tokens on it; later discard one of them in place of its effect"
+     "key": "miracle",
+     "kind": "spell",
+     "effect": "keep; any time: discard one condition card, then lose 1 S, ev",
+     "event_half": "first player draws a state; draw another"
     },
     {
-     "key": "beast_die",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "partial",
-     "kind": "magic beast",
-     "effect": "roll the animal die: one side beats it; one costs 1 life and roll again; one 1 det and again; empty roll again"
+     "key": "magic_map",
+     "kind": "spell",
+     "effect": "keep; any time: put 2 land markers (two terrain tokens) on one land next to the camp, then lose 1 S, ev",
+     "event_half": "cover all sources of the camp land; draw another"
     },
     {
-     "key": "curse_sources",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "full",
+     "key": "treasure_chest",
+     "kind": "spell",
+     "effect": "keep; any time: discard 1/2/3 finds tokens to take 2/3/4, then lose 1 S, ev",
+     "event_half": "discard 2 resources or tokens from the available space; draw another"
+    },
+    {
+     "key": "alchemy",
+     "kind": "spell",
+     "effect": "keep; discard 1/2/3 st for 2/4/6 wood, or 1/2/3 wood for 1/2/3 st, then lose 1 S, ev",
+     "event_half": "put a minus-pawn marker on build, gather and explore; draw another"
+    },
+    {
+     "key": "perseverance",
+     "kind": "spell",
+     "effect": "keep; when using your special skill you may resolve it twice, then lose 1 S, ev",
+     "event_half": "this round the first player may only build, rest, tidy (the three actions shown); draw another"
+    },
+    {
+     "key": "werewolf",
+     "kind": "mbeast",
+     "effect": "roll the build die for the moon: full = strength 5, wp -1, if del 1 S, gives +1 st; waning = strength 3, gives +1 st"
+    },
+    {
+     "key": "vampire",
+     "kind": "mbeast",
+     "effect": "discard 1 wood (stake): strength 3, gives +1 amulet; else mystical strength 3, mw -1"
+    },
+    {
+     "key": "krampus",
+     "kind": "mbeast",
+     "effect": "roll the r die until the win face: win face = beaten, draw 1 item; face 2 = discard 1 resource or token, reroll; face 3 = discard 1 D, reroll; blank = reroll"
+    },
+    {
+     "key": "spectre",
+     "kind": "mbeast",
+     "effect": "roll r die until win: win / 1 S reroll / discard 1 D reroll / blank reroll"
+    },
+    {
+     "key": "golem",
+     "kind": "mbeast",
+     "effect": "roll r die: win = beaten, draw 1 mystery (only spell); face 2 = wp -1 reroll; face 3 = discard 1 D reroll; blank reroll"
+    },
+    {
+     "key": "zombie",
+     "kind": "mbeast",
+     "effect": "roll r die until win: win / 1 W reroll / discard 1 D reroll / blank reroll"
+    },
+    {
+     "key": "blood_mist",
      "kind": "curse",
-     "effect": "2 different sources next to the camp are used up"
+     "effect": "cover 2 different sources on lands next to the camp"
+    },
+    {
+     "key": "drowsiness",
+     "kind": "curse",
+     "effect": "every player rolls the brown, grey and green dice and resolves only the sanity faces"
+    },
+    {
+     "key": "voices",
+     "kind": "curse",
+     "effect": "put a minus-pawn marker on every land next to the camp"
+    },
+    {
+     "key": "the_hunt",
+     "kind": "curse",
+     "effect": "put a green and a red +1 strength token on the hunt action space"
+    },
+    {
+     "key": "howl",
+     "kind": "curse",
+     "effect": "lose 4 S, split as you like among helpers and characters"
+    },
+    {
+     "key": "black_fluid",
+     "kind": "curse",
+     "effect": "choose: discard 1 amulet, or every character takes 1 W"
     }
    ],
-   "note": "further named card: defensive paintings (secret instructions): a weapon loss of more than 1 is 1 smaller"
+   "note": "rule book counts 24 mystery cards: these 18 plus the 6 campaign clues in clue_cards",
+   "status": "full"
   },
   "cultist_cards": {
-   "name": "Cultist cards",
-   "printed": 10,
-   "read_full": 3,
-   "read_partial": 3,
-   "unread": 4,
+   "name": "Cultists",
+   "printed": 11,
+   "read_full": 11,
+   "source": "card scan, mod 1943530372",
    "cards": [
     {
-     "key": "acolyte",
+     "key": "witch",
      "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "strength": 3,
-     "weapon_loss": 1,
-     "extra": "breakdown on the night",
-     "reward": "1 stone",
-     "effect": "mystical fight: strength 3; weapon afterwards 1; if delusion: breakdown on the night; reward 1 stone"
+     "strength": "2 mystical",
+     "weapon_loss": "-",
+     "if_delusion": "draw a condition card",
+     "reward": "a spell"
     },
     {
      "key": "shaman",
      "copies": 1,
-     "source": "article-photo",
-     "status": "full",
-     "strength": 4,
-     "weapon_loss": 0,
-     "extra": "also draw a curse",
-     "reward": "1 amulet",
-     "effect": "mystical fight: strength 4; weapon afterwards 0; if delusion: also draw a curse; reward 1 amulet"
-    },
-    {
-     "key": "warrior",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "full",
-     "strength": 5,
-     "weapon_loss": 2,
-     "extra": "-1 det (else 1 wound)",
-     "reward": "1 stone",
-     "weapon": "normal weapon, wounds not sanity",
-     "effect": "mystical fight: strength 5; weapon afterwards 2; if delusion: -1 det (else 1 wound); reward 1 stone"
-    },
-    {
-     "key": "sorceress",
-     "copies": 1,
-     "source": "book-text",
-     "status": "partial",
-     "strength": "?",
-     "weapon_loss": "?",
-     "extra": "take a condition card",
-     "reward": "draw a mystery card, only a spell",
-     "effect": "mystical fight: strength ?; weapon afterwards ?; if delusion: take a condition card; reward draw a mystery card, only a spell"
+     "strength": "4 mystical",
+     "weapon_loss": "-",
+     "if_delusion": "draw 1 mystery card (only a curse)",
+     "reward": "+1 amulet thread"
     },
     {
      "key": "child",
      "copies": 1,
-     "source": "book-text",
-     "status": "partial",
-     "strength": "?",
-     "weapon_loss": "?",
-     "extra": "lose 2 sanity",
-     "reward": "1 stone",
-     "effect": "mystical fight: strength ?; weapon afterwards ?; if delusion: lose 2 sanity; reward 1 stone"
+     "strength": "1 mystical",
+     "weapon_loss": "-",
+     "if_delusion": "2 S if del",
+     "reward": "+1 st"
     },
     {
-     "key": "fanatic",
-     "copies": 1,
-     "source": "book-text",
-     "status": "partial",
-     "strength": "?",
-     "weapon_loss": "?",
-     "extra": "breakdown on the night",
-     "reward": "1 stone",
-     "effect": "mystical fight: strength ?; weapon afterwards ?; if delusion: breakdown on the night; reward 1 stone"
+     "key": "disciple",
+     "copies": 4,
+     "strength": "3 mystical",
+     "weapon_loss": "mw -1",
+     "if_delusion": "breakdown if del",
+     "reward": "+1 st"
+    },
+    {
+     "key": "warrior",
+     "copies": 4,
+     "strength": "5 normal",
+     "weapon_loss": "wp -2",
+     "if_delusion": "-1 D if del",
+     "reward": "+1 st"
     }
-   ]
+   ],
+   "note": "eye column = only if the fighter has a delusion token; chest column = reward"
   },
   "condition_cards": {
-   "name": "Condition cards (max 1 per castaway)",
+   "name": "Conditions",
    "printed": 8,
-   "read_full": 4,
-   "read_partial": 1,
-   "unread": 3,
+   "read_full": 8,
+   "source": "card scan, mod 1943530372",
    "cards": [
     {
      "key": "self_harm",
-     "copies": 1,
-     "source": "book-text",
-     "status": "full",
-     "effect": "however much sanity you lose at once, you also take 1 wound"
-    },
-    {
-     "key": "fear_of_blood",
-     "copies": 1,
-     "source": "book-text",
-     "status": "full",
-     "effect": "however many wounds at once, discard 1 det; with none take 1 more wound"
+     "effect": "keep: whenever you lose at least 1 S, also take 1 W"
     },
     {
      "key": "anxiety",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "effect": "whenever you must discard det you discard all of it"
+     "effect": "keep: whenever you must discard at least 1 D, discard all your D"
     },
     {
      "key": "paranoia",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "effect": "each time a book event is carried out, 1 wound"
+     "effect": "keep: whenever a book effect is applied, take 1 W"
     },
     {
-     "key": "paralysis",
-     "copies": 1,
-     "source": "book-text",
-     "status": "partial",
-     "effect": "one of your skills is covered by a marker until the condition is removed (rest of card ?)"
+     "key": "indecision",
+     "effect": "keep: cover one of your special skills with a marker; it cannot be used"
+    },
+    {
+     "key": "sleep_fear",
+     "effect": "keep: each of your special skills costs 1 D more"
+    },
+    {
+     "key": "amnesia",
+     "effect": "every player rolls the green die and resolves it; again into the condition pile"
+    },
+    {
+     "key": "split_mind",
+     "effect": "keep: whenever a book effect is applied, lose 1 S"
+    },
+    {
+     "key": "blood_fear",
+     "effect": "keep: whenever you take at least 1 W, also discard 1 D"
     }
    ]
   },
   "equipment_cards": {
-   "name": "Equipment cards (campaign; acquired in scenario 1)",
+   "name": "Equipment (starting items)",
    "printed": 17,
-   "read_full": 1,
-   "read_partial": 11,
-   "unread": 5,
+   "read_full": 17,
+   "source": "card scan, mod 1943530372",
    "cards": [
     {
-     "key": "field_glasses",
+     "key": "revolver",
      "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "uses": 3,
-     "effect": "draw 2 hunting cards, one back on top, one under the pile"
+     "uses": 2,
+     "effect": "gun; use: wp +3 for now; not discarded at 0"
+    },
+    {
+     "key": "ammunition",
+     "copies": 2,
+     "uses": 4,
+     "effect": "take a use from this card instead of from any gun"
     },
     {
      "key": "rifle",
      "copies": 1,
-     "source": "article-photo",
-     "status": "partial",
      "uses": 2,
-     "effect": "weapon +5 for one fight; 2 uses are spent each time (reading of the article)"
-    },
-    {
-     "key": "tins",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "partial",
-     "uses": 6,
-     "effect": "1 lasting food per use"
-    },
-    {
-     "key": "kit",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "partial",
-     "effect": "counts as rope, shovel, knife, pot"
-    },
-    {
-     "key": "revolver",
-     "copies": 1,
-     "source": "book-text",
-     "status": "partial",
-     "uses": "?",
-     "effect": "weapon +3 for one fight (rule-book example); uses ?"
-    },
-    {
-     "key": "ammo",
-     "copies": 1,
-     "source": "book-text",
-     "status": "partial",
-     "uses": "?",
-     "effect": "pays a use of any gun-marked equipment; uses ?"
-    },
-    {
-     "key": "cooking_set",
-     "copies": 1,
-     "source": "book-text",
-     "status": "partial",
-     "effect": "only perishable food may be used with it; effect ?"
+     "effect": "gun; use: wp +5 for now; each use takes 2; not discarded at 0"
     },
     {
      "key": "first_aid",
      "copies": 1,
-     "source": "book-text",
-     "status": "partial",
-     "effect": "a pawn must be assigned in the job phase; heals that castaway; amount ?"
+     "uses": 6,
+     "effect": "action: 1 pawn + 1 D, heal 2 W"
     },
     {
-     "key": "whiskey",
+     "key": "whisky",
      "copies": 1,
-     "source": "book-text",
-     "status": "partial",
-     "effect": "anyone may use det from the available pile at any time; rest ?"
+     "uses": 1,
+     "effect": "take 5 D into the available space"
+    },
+    {
+     "key": "machete",
+     "copies": 1,
+     "uses": 3,
+     "effect": "wp +1"
+    },
+    {
+     "key": "binoculars",
+     "copies": 1,
+     "uses": 3,
+     "effect": "draw 2 hunt cards, one on top, one under"
+    },
+    {
+     "key": "tins",
+     "copies": 2,
+     "uses": 6,
+     "effect": "take 1 bread"
+    },
+    {
+     "key": "cooking_set",
+     "copies": 1,
+     "uses": 6,
+     "effect": "pay 1 food and 1 D, take 2 food"
     },
     {
      "key": "survival_kit_1",
      "copies": 1,
-     "source": "book-text",
-     "status": "partial",
-     "effect": "only provides item signs for other effects; which ?"
+     "effect": "gives rope, shovel, knife, pot"
     },
     {
      "key": "survival_kit_2",
      "copies": 1,
-     "source": "book-text",
-     "status": "partial",
-     "effect": "only provides item signs for other effects; which ?"
+     "effect": "gives map, fire, brick, medicine"
+    },
+    {
+     "key": "holy_water",
+     "copies": 1,
+     "uses": 3,
+     "effect": "wp -1 and pay 1 D, take mw +1"
+    },
+    {
+     "key": "prayer_book",
+     "copies": 1,
+     "uses": 6,
+     "effect": "pay 2 D and heal 1 S"
     },
     {
      "key": "tent",
-     "copies": 1,
-     "source": "book-text",
-     "status": "partial",
-     "effect": "shelters two castaways each night"
+     "copies": 2,
+     "effect": "shelter for 2 characters"
     }
    ]
   },
   "native_cards": {
-   "name": "Native helpers (never playable)",
+   "name": "Native helpers",
    "printed": 2,
    "read_full": 2,
-   "read_partial": 0,
-   "unread": 0,
+   "source": "card scan, mod 1943530372",
    "cards": [
     {
-     "key": "native_priest",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "full",
-     "sanity_spaces": 3,
-     "effect": "1 sanity: a spell is discarded instead of going into the event pile; 1 sanity + 1 stone: 1 amulet or 1 paint"
+     "key": "tribal_priest",
+     "skill_1": "lose 1 S to discard a used spell instead of shuffling it into the events",
+     "skill_2": "lose 1 S and discard 1 st: take 1 amulet or 1 paint",
+     "track": "sanity boxes: 3, then breakdown"
     },
     {
-     "key": "native_warrior",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "sanity_spaces": 3,
-     "effect": "1 sanity: ignore the land an item needs; fighting a magic beast, 1 sanity: name one die side before rolling and ignore it on all rolls"
+     "key": "tribal_warrior",
+     "skill_1": "lose 1 S to ignore the terrain an object needs",
+     "skill_2": "when a mystical beast makes you roll the r die, the warrior may lose 1 S: choose one face before rolling and ignore it for all rolls",
+     "track": "sanity boxes: 3, then breakdown"
     }
    ]
   },
@@ -710,84 +1762,101 @@
    ]
   },
   "new_ideas": {
-   "name": "New invention cards",
+   "name": "Special inventions (standalone / campaign scenarios)",
    "printed": 3,
    "read_full": 3,
-   "read_partial": 0,
-   "unread": 0,
+   "source": "card scan, mod 1943530372",
    "cards": [
     {
-     "key": "magic_spear",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "need": [
-      "mountains",
-      "1 stone"
-     ],
-     "effect": "magic weapon +1; may be built again and again"
+     "key": "stone_amulet",
+     "cost": "st",
+     "effect": "take 1 amulet; may be built again"
     },
     {
-     "key": "stone_amulet",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "full",
-     "need": [
-      "1 stone"
-     ],
-     "effect": "1 amulet token; may be built again and again"
+     "key": "spiral_spear",
+     "cost": "mountains + st",
+     "effect": "mw +1; may be built again"
     },
     {
      "key": "white_paint",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "full",
-     "need": [
-      "beach"
-     ],
-     "effect": "1 paint token (cancels a sanity die side or a madness token); may be built again and again"
+     "cost": "hills",
+     "effect": "take 1 paint; may be built again"
     }
    ]
   },
   "convict_cards": {
-   "name": "Convict cards (scenario 12)",
-   "printed": 9,
-   "read_full": 1,
-   "read_partial": 2,
-   "unread": 6,
+   "name": "Convict hunt cards",
+   "printed": 8,
+   "read_full": 8,
+   "source": "card scan, mod 1943530372",
    "cards": [
     {
-     "key": "convict_nobody",
-     "copies": 1,
-     "source": "book-picture",
-     "status": "full",
-     "effect": "nobody there: draw 1 starting item card"
+     "key": "marco",
+     "strength": "4",
+     "effect": "if weapon level under 7: 1 W"
     },
     {
-     "key": "convict_b",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "partial",
-     "effect": "strength 4; then 1 food a day gives a one-use pawn (that food does not feed him); rest ?"
+     "key": "merry",
+     "strength": "3",
+     "weapon_loss": "wp -1",
+     "effect": "without medicine: 1 W"
     },
     {
-     "key": "convict_c",
-     "copies": 1,
-     "source": "article-photo",
-     "status": "partial",
-     "effect": "strength 3, weapon -1, without medicine 1 life; rest ?"
+     "key": "raff",
+     "strength": "5",
+     "weapon_loss": "wp -1",
+     "effect": "cannot be taken alive"
+    },
+    {
+     "key": "agathe",
+     "strength": "2",
+     "effect": "if taken alive: each round pay 1 food for 1 one-use pawn; in a round you pay she need not be fed at night"
+    },
+    {
+     "key": "dead_thug",
+     "effect": "mark one convict space"
+    },
+    {
+     "key": "brushwood",
+     "effect": "take 1 wood"
+    },
+    {
+     "key": "hasty_exit",
+     "effect": "draw 1 item"
+    },
+    {
+     "key": "tracks",
+     "effect": "draw 1 mystery card"
     }
-   ],
-   "note": "a 'dead' convict card exists: no effect when killed or starved"
+   ]
   },
   "lair_cards": {
-   "name": "Lair cards (campaign scenario 5)",
+   "name": "Lair symbol cards",
    "printed": 5,
-   "read_full": 0,
-   "read_partial": 0,
-   "unread": 5,
-   "cards": [],
-   "note": "each shows a set of 3 symbols matching a city tile; values ?"
+   "read_full": 5,
+   "source": "card scan, mod 1943530372",
+   "cards": [
+    {
+     "key": "square",
+     "effect": "face shows only the sign: square"
+    },
+    {
+     "key": "hourglass",
+     "effect": "face shows only the sign: hourglass"
+    },
+    {
+     "key": "triangle",
+     "effect": "face shows only the sign: triangle"
+    },
+    {
+     "key": "cross",
+     "effect": "face shows only the sign: cross"
+    },
+    {
+     "key": "spiral",
+     "effect": "face shows only the sign: spiral"
+    }
+   ]
   },
   "new_tiles": {
    "name": "New double-sided tiles (temple / city)",
@@ -797,6 +1866,38 @@
    "unread": 10,
    "cards": [],
    "note": "sources, symbols and numbers ?; city tile 24 is the goal of scenario 4"
+  },
+  "clue_cards": {
+   "name": "Campaign clue cards",
+   "printed": 6,
+   "read_full": 6,
+   "source": "card scan, mod 1943530372",
+   "cards": [
+    {
+     "key": "secret_paint",
+     "effect": "invention: needs the two signs shown (terrain, paint); the owner places its token on the character board and ignores the -1 weapon / mystical weapon of cultists"
+    },
+    {
+     "key": "secret_charm",
+     "effect": "invention: needs hills sign; put 3 tokens on it; when an effect says use them, spend one and ignore the effect"
+    },
+    {
+     "key": "secret_die",
+     "effect": "invention: needs terrain sign and st; put 1 die on it; for the rest of the game that die may be rerolled"
+    },
+    {
+     "key": "map_piece_1",
+     "effect": "take 1 D"
+    },
+    {
+     "key": "map_piece_2",
+     "effect": "take 1 D"
+    },
+    {
+     "key": "map_piece_3",
+     "effect": "take 1 D"
+    }
+   ]
   }
  },
  "tokens": [
@@ -916,7 +2017,8 @@
     "find: nest with eggs"
    ],
    "status": "partial",
-   "source": "book-text"
+   "source": "book-text",
+   "more": "full sheet in the campaign booklet PDF of mod 1943530372, not yet transcribed"
   },
   {
    "key": "c2_temple_search",
@@ -927,7 +2029,8 @@
     "torch can be built any number of times"
    ],
    "status": "partial",
-   "source": "book-text"
+   "source": "book-text",
+   "more": "full sheet in the campaign booklet PDF of mod 1943530372, not yet transcribed"
   },
   {
    "key": "c3_temple_grounds",
@@ -939,7 +2042,8 @@
     "job: examine the ruins"
    ],
    "status": "partial",
-   "source": "book-text"
+   "source": "book-text",
+   "more": "full sheet in the campaign booklet PDF of mod 1943530372, not yet transcribed"
   },
   {
    "key": "c4_city_gates",
@@ -950,7 +2054,8 @@
     "secret instructions built earlier count"
    ],
    "status": "partial",
-   "source": "book-text"
+   "source": "book-text",
+   "more": "full sheet in the campaign booklet PDF of mod 1943530372, not yet transcribed"
   },
   {
    "key": "c5_ritual",
@@ -961,7 +2066,8 @@
     "danger tokens on the hunt space all add to the next fight of their kind"
    ],
    "status": "partial",
-   "source": "book-text"
+   "source": "book-text",
+   "more": "full sheet in the campaign booklet PDF of mod 1943530372, not yet transcribed"
   },
   {
    "key": "s12_convicts",
@@ -1015,11 +2121,39 @@
   "Easier: more helpers, dog, guide, more starting items, fewer cultists, red sticker side empty, a horror wreck card on the right threat space and no round-1 event. Harder: fewer items, no helpers, guide on the 3-player side, more cultists."
  ],
  "unknown": [
-  "unread cards per group (groups.*.unread)",
-  "effects marked '?' on partial cards",
-  "all scenario sheets, campaign book and diary",
-  "lair cards, temple/city tile faces, 3 of 4 new finds",
-  "most equipment uses and effects",
-  "which castaway owns which madness card"
- ]
+  "castaway helper sides for those kept '?' before (mod holds only play faces)",
+  "island sheets and diary paragraphs: in the mod, not transcribed",
+  "sheets of the 2 single islands (not seen in the mod yet)",
+  "temple / city tile and discovery token pictures: in the mod, not transcribed",
+  "signs named 'as printed' in horror_mornings (gold round sign, terrain signs)"
+ ],
+ "legend": {
+  "S": "lose 1 sanity (broken-head sign); +S heal it",
+  "W": "1 wound; heal = remove one",
+  "D": "determination",
+  "st": "stone",
+  "am": "stone amulet",
+  "paint": "white paint",
+  "torch": "torch",
+  "wp": "weapon level",
+  "mw": "mystical weapon level",
+  "del": "delusion token (eye)",
+  "state": "draw a condition card",
+  "cult": "draw a cultist card",
+  "beast": "beast card",
+  "hunt": "the hunting pile",
+  "mys(x)": "draw mystery cards, resolve only kind x: treasure, spell, mbeast (mystical beast), curse, creature, trap",
+  "die(b/g/e/r)": "wound die of building / gathering / exploring; r = hunger-animal weather die",
+  "qB/qG/qE": "adventure ? token on build / gather / explore",
+  "mB/mG/mE": "madness token on those spaces",
+  "brk": "breakdown token",
+  "moral+/-": "morale arrow",
+  "food": "non-perishable food sign as printed (banana/coconut); bread = the other food",
+  "wood": "wood",
+  "item": "starting equipment card",
+  "inv": "invention card",
+  "ev": "shuffle this card into the event pile",
+  "again": "shuffle back into the pile",
+  "pawn": "action pawn; 1x = one use"
+ }
 }
