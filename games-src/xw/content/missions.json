@@ -52,9 +52,9 @@
  ],
  "unknown": [
   "box of each sheet is inferred, not printed",
-  "pilot and upgrade names on the fixed squads of the large-ship campaigns: check against the sheets before use",
-  "h1 which mine token carries which effect",
-  "token art and exact positions in setup diagrams (players place them)"
+  "token art and exact positions in setup diagrams (players place them)",
+  "starting energy of the huge ships in the H, T and R campaigns, m8 and m13: no sheet says it, they start full like in an epic battle",
+  "r2 with no attacker left and nobody taken aboard: the sheet names no result, ours is a draw (then r4)"
  ],
  "missions": [
   {
@@ -263,7 +263,9 @@
     "f0": "2 transports flee, each while part of a section is within R1 of the jump point with its group token",
     "f1": "2 transports destroyed"
    },
-   "end": "when a side meets its goal"
+   "end": "when a side meets its goal",
+   "checked": "read again from the sheet 27 Dec",
+   "edges": "player edges are the 4 ft sides, 3 ft between them"
   },
   {
    "key": "m9",
@@ -530,7 +532,9 @@
     "f1": "all unique f0 ships destroyed"
    },
    "end": "when a side meets its goal",
-   "requires": "both huge ships"
+   "requires": "both huge ships",
+   "checked": "read again from the sheet 27 Dec",
+   "edges": "player edges are the 3 ft sides, 4 ft between them"
   },
   {
    "key": "m14",
@@ -578,7 +582,8 @@
     "f0": "the named ship and its launched shuttle destroyed",
     "f2": "all 4 satellites destroyed, or all f0 ships destroyed"
    },
-   "end": "when a side meets its goal"
+   "end": "when a side meets its goal",
+   "checked": "read again from the sheet 27 Dec"
   },
   {
    "key": "m15",
@@ -1116,7 +1121,8 @@
     "f0": "transport flees with part of a section within R1-2 of the corner between the two f1 edges",
     "f1": "transport destroyed"
    },
-   "end": "when a side meets its goal"
+   "end": "when a side meets its goal",
+   "checked": "read again from the sheet 27 Dec"
   },
   {
    "key": "h2",
@@ -1164,7 +1170,8 @@
     "f0": "transport alive after 8 rounds",
     "f1": "transport destroyed"
    },
-   "end": "after round 8"
+   "end": "after round 8",
+   "checked": "read again from the sheet 27 Dec"
   },
   {
    "key": "h3",
@@ -1216,7 +1223,8 @@
     "f0": "transport alive after 8 rounds",
     "f1": "transport destroyed"
    },
-   "end": "after round 8"
+   "end": "after round 8",
+   "checked": "read again from the sheet 27 Dec"
   },
   {
    "key": "t1",
@@ -1261,7 +1269,8 @@
     "f0": "no frigate section crippled after 6 rounds",
     "f1": "one section crippled (record which)"
    },
-   "end": "after round 6"
+   "end": "after round 6",
+   "checked": "read again from the sheet 27 Dec"
   },
   {
    "key": "t2a",
@@ -1314,7 +1323,9 @@
     "f0": "frigate flees over f1 edge, or all f1 ships destroyed",
     "f1": "one section crippled"
    },
-   "end": "when a side meets its goal"
+   "end": "when a side meets its goal",
+   "checked": "read again from the sheet 27 Dec",
+   "edges": "player edges are the 5 ft sides, 3 ft between them"
   },
   {
    "key": "t2b",
@@ -1358,7 +1369,9 @@
     "f0": "frigate flees over the side edge",
     "f1": "one section crippled"
    },
-   "end": "when a side meets its goal"
+   "end": "when a side meets its goal",
+   "checked": "read again from the sheet 27 Dec",
+   "edges": "f0 edge is a 6 ft side, the f1 edges are the two 3 ft ends"
   },
   {
    "key": "t3a",
@@ -1420,7 +1433,9 @@
     "f0": "all f1 ships destroyed",
     "f1": "frigate or all satellites destroyed"
    },
-   "end": "when a side meets its goal"
+   "end": "when a side meets its goal",
+   "checked": "read again from the sheet 27 Dec",
+   "edges": "player edges 3 ft, 4 ft between them"
   },
   {
    "key": "t3b",
@@ -1431,7 +1446,7 @@
    "initiative": "f1",
    "squads": {
     "f0": {
-     "points": 60,
+     "points": 80,
      "fixed": [
       "bastion frigate"
      ],
@@ -1482,7 +1497,9 @@
     "f0": "6 hyperdrive tokens, or all f1 ships destroyed",
     "f1": "cripples the section with the card"
    },
-   "end": "when a side meets its goal"
+   "end": "when a side meets its goal",
+   "checked": "read again from the sheet 27 Dec",
+   "edges": "player edges 3 ft, 4 ft between them"
   },
   {
    "key": "t4",
@@ -1527,7 +1544,9 @@
     "f0": "frigate flees over f1 edge",
     "f1": "frigate destroyed"
    },
-   "end": "when a side meets its goal"
+   "end": "when a side meets its goal",
+   "checked": "read again from the sheet 27 Dec",
+   "edges": "player edges 3 ft, 6 ft between them"
   },
   {
    "key": "r1",
@@ -1569,7 +1588,8 @@
     "f0": "a ship leaves over f0 edge after one of the two f1 fighters is destroyed",
     "f1": "all f0 ships destroyed"
    },
-   "end": "when a side meets its goal"
+   "end": "when a side meets its goal",
+   "checked": "read again from the sheet 27 Dec"
   },
   {
    "key": "r2",
@@ -1615,7 +1635,8 @@
     "f1": "2 ships captured, or the last non-ionised f0 ship flees",
     "draw": "exactly 1 captured and all other f0 ships destroyed (go to r4)"
    },
-   "end": "when a side meets its goal"
+   "end": "when a side meets its goal",
+   "checked": "read again from the sheet 27 Dec"
   },
   {
    "key": "r3a",
@@ -1652,7 +1673,8 @@
     "f0": "one frigate section crippled",
     "f1": "frigate survives 6 rounds"
    },
-   "end": "after round 6"
+   "end": "after round 6",
+   "checked": "read again from the sheet 27 Dec"
   },
   {
    "key": "r3b",
@@ -1694,7 +1716,8 @@
     "f0": "frigate destroyed, or one section crippled and all other f1 ships destroyed",
     "f1": "all f0 ships destroyed"
    },
-   "end": "when a side meets its goal"
+   "end": "when a side meets its goal",
+   "checked": "read again from the sheet 27 Dec"
   },
   {
    "key": "r4",
@@ -1735,7 +1758,9 @@
     "f0": "frigate destroyed",
     "f1": "all debris clouds destroyed, or all f0 ships"
    },
-   "end": "when a side meets its goal"
+   "end": "when a side meets its goal",
+   "checked": "read again from the sheet 27 Dec",
+   "edges": "f1 edge 3 ft, the two f0 edges are the 5 ft sides"
   },
   {
    "key": "g1",
@@ -1773,7 +1798,8 @@
     "f0": "champion flees with all 3, or the carrier destroyed",
     "f1": "champion destroyed"
    },
-   "end": "when a side meets its goal"
+   "end": "when a side meets its goal",
+   "checked": "read again from the sheet 27 Dec"
   },
   {
    "key": "g2",
@@ -1810,7 +1836,8 @@
     "f1": "champion destroyed, or carrier survives 10 rounds",
     "draw": "carrier destroyed"
    },
-   "end": "10 rounds at most"
+   "end": "10 rounds at most",
+   "checked": "read again from the sheet 27 Dec"
   },
   {
    "key": "g3a",
@@ -1850,7 +1877,8 @@
     "f0": "carrier flees over f1 edge",
     "f1": "carrier leaves by any other edge, or holds 8 tokens"
    },
-   "end": "when a side meets its goal"
+   "end": "when a side meets its goal",
+   "checked": "read again from the sheet 27 Dec"
   },
   {
    "key": "g3b",
@@ -1874,7 +1902,8 @@
    "setup": [
     "f0 places 6 asteroids beyond R1 of edges and R3 of each other; f1 may move up to 3 within R1; 1 random face-down signal token on each",
     "1 scanner token on each docked ship; f1 within R1 of its edge; f0 100-point squad within R1 of its edge",
-    "previous f1 win: carrier starts with 3 energy; previous draw: 1 shield down"
+    "previous f1 win: carrier starts with 3 energy; previous draw: 1 shield down",
+    "energy: the carrier starts with none unless a sheet says so (g1: 3, g3b after an f1 win: 3)"
    ],
    "tokens": {
     "asteroid": 6,
@@ -1892,7 +1921,8 @@
     "f0": "carrier and all scanner ships destroyed before 3 projectors are revealed, or all f1 ships destroyed",
     "f1": "3 projectors discarded, or 2 discarded and the champion destroyed"
    },
-   "end": "when a side meets its goal"
+   "end": "when a side meets its goal",
+   "checked": "read again from the sheet 27 Dec"
   },
   {
    "key": "c1",

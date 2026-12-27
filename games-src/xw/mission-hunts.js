@@ -1,7 +1,7 @@
 // ---------- printed missions of the boxes, second part: hunts, bombs and secrets (facts: content/missions.json; the parts they are built from: mission-kit.js) ----------
 // m14: a bounty hunter in a snare of four satellites
 THING('snare','Satellite',{agi:1,hull:4,tok:'sat',t:'It holds the hunter here.'});
-MSN.m14={box:'x12',big:1,bigL:['Printed hunter','A gang of 100 points'],n:'The Snare',d:'Four satellites hold a hunter in place while two squadrons close in.',facs:[0,2],init:0,win:['Destroy the hunter and its escape shuttle.','Destroy the 4 satellites, or every enemy ship.'],
+MSN.m14={edges:[[0,1],[]],box:'x12',big:1,bigL:['Printed hunter','A gang of 100 points'],n:'The Snare',d:'Four satellites hold a hunter in place while two squadrons close in.',facs:[0,2],init:0,win:['Destroy the hunter and its escape shuttle.','Destroy the 4 satellites, or every enemy ship.'],
   how:['Satellites can be shot: hull 4, agility 1. A crit from the hunter counts twice.','The second squadron arrives after round 3 at the side edges.','When the hunter falls, its shuttle fights on.'],
   squads(){const a=mSq(0,75),ban=a.map(e=>uname(PILOTS[e.p])),b=mSq(0,75,{ok:P=>!P.uniq||!ban.includes(uname(P)),upOk:U=>!U.uniq});return [a.map(e=>Object.assign(e,{tag:'a'})).concat(b.map(e=>Object.assign(e,{tag:'b'}))),G.ms.big?mSq(2,100,{start:SQ('grosh+t_pod')}):SQ('grosh+u_dead+u_cutcrew+m_engine+t_pod')]},
   setup(k){const M=G.ms,side=F0();mSeq(['bl','br','tl','tr'],(c,nx)=>mPut(side,{kind:'tok',tok:{k:'sat',r:SAT_R},key:'token',what:'satellite',title:'Place a satellite',text:'Within range 1 of this corner.',zones:[cornerZ(c,1)],noise:20,ai:p=>-near(p,{x:MATX/2,y:MAT/2})/3},p=>{const t=addThing(side,'snare',p,{thing:1});G.rocks.push(satRock(p,t.id));nx()}),()=>
@@ -13,7 +13,7 @@ MSN.m14={box:'x12',big:1,bigL:['Printed hunter','A gang of 100 points'],n:'The S
   endEnd(k){const M=G.ms;if(G.round!==3||!M.late.length)return k();const l=M.late.map(ship);M.late=[];const Z=[sideBand('l',1),sideBand('r',1)];let i=0;mArrive(l,{key:'reinforce',text:'Within range 1 of a side edge, at least one ship at each.',per:()=>{i++;const one=i===l.length&&l.length>1&&Z.find(z=>!l.some(o=>o.alive&&!o.flags.unplaced&&o.x>0&&inZone(corners(o,B(o)),z)));return {zones:one?[one]:Z,ai:p=>-Math.min(...enemiesOf(l[0]).map(e=>Math.abs(near(e,p)-250)))/5}}},k)},
   check(){if(!crew(1).length)return mWin(0,'the hunter is destroyed.');if(!afoot().length)return mWin(1,'every satellite is destroyed.');return crew(0).length?false:mWin(1,'every enemy ship is destroyed.')},
   line:r=>r?`Satellites left: ${afoot().length} of 4. Shoot them to break free.`:`Destroy the hunter${G.ships.some(s=>s.pilot==='pod')?' shuttle':''}.${G.ms.late.length?` Help comes after round 3, now ${Math.max(1,G.round)}.`:` Satellites left: ${afoot().length}.`}`,
-  goal(s,p){if(s.side!==F1())return 0;const t=afoot().sort((a,b)=>near(a,s)-a.hurt*60-near(b,s)+b.hurt*60)[0];return mHunt(s,p,t,5)-Math.max(0,near(p,t)-200)/25},worth:(s,d)=>d.thing?5:1};
+  goal(s,p,m){if(s.side!==F1())return 0;const t=afoot().sort((a,b)=>near(a,s)-a.hurt*60-near(b,s)+b.hurt*60)[0];return mLook(s,p,m,q=>mHunt(s,q,t,5)-Math.max(0,near(q,t)-220)/25)-(mWayOut(s,p,m)?0:60)-(m&&m.c==='r'?6:0)},worth:(s,d)=>d.thing?5:1};
 const shortNm=s=>s.name.replace(/ (Squadron|Pilot|Wing).*/,'');
 // m15: an agent hides among five charges
 const SKIFF=()=>G.ships.find(s=>s.type==='skiff'&&s.side===F0());

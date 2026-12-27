@@ -37,7 +37,7 @@ const BAR=['F','E','TL','BR','BO','CL'];
 const onBar=(s,a)=>SHIPS[s.type].acts.includes(a)||exExtraBar(s).includes(a);// action icons, including ones added by cards
 const canAct=s=>s.alive&&(!s.stress||exCanActStressed(s));// stressed ships can't take actions, not even free ones
 function hullDmg(s){if(s.fix)return s.hurt||0;if(!s.alive&&s.deadHull!=null)return s.deadHull;return s.dmg.reduce((a,x)=>a+(x.up&&DAMAGE[x.c].k==='direct'?2:1),0)}
-function agility(s){return Math.max(0,s.agi-(crit(s,'frame')?1:0)+(s.flags.juke?1:0)+(s.cloak?2:0)+exAgility(s))}
+function agility(s){return s.agi0?0:Math.max(0,s.agi-(crit(s,'frame')?1:0)+(s.flags.juke?1:0)+(s.cloak?2:0)+exAgility(s))}
 function primary(s){return Math.max(0,s.atk-(crit(s,'weak')?1:0)+exPrimary(s))}
 function psOf(s){if(G.step===2&&hasUp(s,'u_lull'))return 0;if(s.flags.psT!=null&&G.inCombat)return s.flags.psT;if(s.flags.numb)return 0;return s.dmg.some(x=>x.up&&DAMAGE[x.c].k==='cockpit'&&x.r<G.round)?0:s.ps+exPS(s)}
 // ---- player choices: every optional human decision is a question in G.q, answered with performMove({act:'ask',k}).
@@ -70,7 +70,7 @@ function newGame(opts){if(typeof opts==='string'){const m=opts;opts={players:m==
     fac:opts.fac||[0,1],players:(opts.players||[{human:true,lvl:'normal'},{human:false,lvl:'normal'}]).map(p=>Object.assign({human:false,lvl:'normal'},p)),
     ex:opts.ex||DEFEX||{},mission:opts.mission||'dogfight',init:0,bombs:[],nb:0,q:null,order:[],oi:0,cur:null,touch:[],moves:[],pts:[0,0],stats:{},pendS:[],inCombat:false,bonus:null,again:false,close:!!opts.close};
   if(LVMIX)G.players.forEach((p,k)=>{p.lvl=LVMIX[k%LVMIX.length];p.human=false});
-  if(G.mission!=='dogfight')msInit(G.mission,opts.big);
+  if(G.mission!=='dogfight'){msInit(G.mission,opts.big);if(opts.cp)G.ms.cp=opts.cp}
   G.deck=shuffle(buildDamageDeck());
   const z=opts.sizeK&&SIZES.find(z=>z.k===opts.sizeK);G.epic=!!opts.epic||opts.sizeK==='epic';syncMat();const squads=opts.squads||(G.ms?msSquads(G.mission):z?[z.squad(G.fac[0],G.ex),z.squad(G.fac[1],G.ex)]:[defaultSquad(G.fac[0]),defaultSquad(G.fac[1])]);
   squads.forEach((sq,k)=>{G.pts[k]=squadCost(sq);sq.forEach((e,i)=>{addShip(k,e);if(opts.seats)G.ships[G.ships.length-1].own=i%opts.seats[k]})});
@@ -151,7 +151,7 @@ function revealAndMove(s){
   if(isIonized(s)){const m={s:1,t:'S',d:0,c:'w'};lg(s.side,`${sname(s)} is ionised and drifts straight 1.`);s.ion=0;s.flags.ionMove=true;proceedMove(s,m);return}
   else if(s.ion>0)s.ion=0;// a large ship with a single ion token shrugs it off at reveal [R15]
   for(const x of s.dmg)if(x.up&&DAMAGE[x.c].k==='shaken'){x.up=false;lg(s.side,`${sname(s)}'s pilot steadies: ${DAMAGE[x.c].n} goes facedown.`)}
-  exReveal(s,dialOf(s)[s.dial],m=>stressCheck(s,m,mm=>proceedMove(s,mm)))}
+  const M=MX();exReveal(s,M&&M.reveal?M.reveal(s,dialOf(s)[s.dial]):dialOf(s)[s.dial],m=>stressCheck(s,m,mm=>proceedMove(s,mm)))}
 // [R4] a stressed ship that reveals a red maneuver flies a non-red one chosen by its opponent (asked when the opponent is human)
 function stressCheck(s,m,k){if(!(s.stress>0&&exColor(s,m).c==='r')||hkAny('redStress',s))return k(m);
   const wh=dialOf(s).map((x,i)=>({x,i,e:exColor(s,x)})).filter(o=>o.e.c!=='r'&&dialOK(s,o.x));if(!wh.length)return k(m);
@@ -310,7 +310,7 @@ function weaponsFor(s){if(s.token||s.cloak||s.flags.rest||s.flags.disarm&&!HK.ar
   for(const w of list){const t=[];for(const o of hkFold('foes',enemiesOf(s),s)){if(s.flags.disarm&&!hkAny('armed',s,w,o))continue;if(bn&&(bn.target&&bn.target!==o.id||bn.not===o.id)||hkAny('noTarget',s,o,w))continue;if(G.touch.some(p=>(p[0]===s.id&&p[1]===o.id)||(p[1]===s.id&&p[0]===o.id))&&!exTouchOK(s,o))continue;// touching ships can't attack each other [R5]
       const r=arcReach(s,B(s),o,B(o),w.arc);if(!r)continue;const rg=rangeOf(r.d);if(rg<w.rmin||rg>w.rmax)continue;
       if(!(G.again&&w.ui!=null)&&!exWeaponNeedOK(s,w,o))continue;
-      const obstructed=!up(s,'u_steady')&&(G.epic&&hugeWall(s,o,r)||G.rocks.some(q=>q.th!==o.id&&segHitsPoly(r.q,r.p,rockPoly(q)))||enemiesOf(s).some(q=>q!==o&&up(q,'m_bulk')&&segHitsPoly(r.q,r.p,corners(q,B(q)))));t.push({id:o.id,rg:hkFold('rg',rg,s,o,w),obstructed,p:r.p,q:r.q})}
+      const obstructed=!up(s,'u_steady')&&(bigShips()&&hugeWall(s,o,r)||G.rocks.some(q=>q.th!==o.id&&segHitsPoly(r.q,r.p,rockPoly(q)))||enemiesOf(s).some(q=>q!==o&&up(q,'m_bulk')&&segHitsPoly(r.q,r.p,corners(q,B(q)))));t.push({id:o.id,rg:hkFold('rg',rg,s,o,w),obstructed,p:r.p,q:r.q})}
     // a guardian pilot (Brink), in the one round it stands guard: friends at range 1 of it can't be attacked if the attacker could attack the guardian instead
     const guard=t.filter(x=>pilotHas(ship(x.id),'brink'));const ft=t.filter(x=>!guard.some(g=>g.id!==x.id&&ship(g.id).side===ship(x.id).side&&baseDist(ship(g.id),B(ship(g.id)),ship(x.id),B(ship(x.id)))<=RANGE));
     if(ft.length)out.push(Object.assign({},w,{targets:ft}))}
@@ -436,7 +436,7 @@ function dealOne(d,faceup,src,inter,o,k){if(!d.token&&d.dmg.some(x=>x.up&&DAMAGE
         if(human(d.side))return ask(d.side,'scape','Unlucky Lieutenant',`${d.name} is dealt ${D.n}: ${D.t} Discard a crew card to flip it facedown?`,cr.map(u=>({k:u.id,l:`Discard ${UPGRADES[u.id].n}`})).concat([{k:'-',l:'Keep my crew'}]),a=>give(cr.find(u=>u.id===a)));
         if(critRank(c)>=2)return give(cr.slice().sort((a,b)=>UPGRADES[a.id].pts-UPGRADES[b.id].pts)[0])}
       const x={c,up:true,r:G.round};d.dmg.push(x);lg(d.side,`${sname(d)} suffers a critical hit: ${D.n}. ${D.t}`);fx('crit',{id:d.id,c});critNow(d,x,inter,k)};
-    const C={c,faceup,done:false};hkSeq('card',()=>{if(C.done){unhold(c);G.disc.push(c);return k()}faceup=C.faceup;if(C.swap)c=C.swap;
+    const C={c,faceup,done:false};hkSeq('card',()=>{if(C.done){unhold(c);if(!d.huge)G.disc.push(c);return k()}faceup=C.faceup;if(C.swap)c=C.swap;
     if(hasUp(d,'u_brakk')){const use=()=>{unhold(c);mark('brakk');useUp(d,'u_brakk');G.disc.push(c);if(d.sh<d.shMax)d.sh++;lg(d.side,`${sname(d)}'s copilot Brakk patches it up: the damage card is discarded and a shield recovered.`);k()};
       if(human(d.side))return ask(d.side,'brakk','Brakk',`${d.name} is dealt ${faceup?'a faceup card: '+DAMAGE[c].n+' ('+DAMAGE[c].t+')':'a facedown damage card'}. Discard it with Brakk (and recover 1 shield)? Brakk is then discarded.`,[{k:'y',l:'Discard it with Brakk'},{k:'n',l:'Keep Brakk for later'}],a=>a==='y'?use():keep());
       if(aiBrakk(d,c,faceup))return use()}

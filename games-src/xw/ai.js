@@ -32,7 +32,7 @@ function scorePose(s,p,m,enemyPoses,friends,lv){let sc=0;const b=B(s);
 // a computer ship may start turned up to 45 degrees: it takes the facing with the fewest opening moves into a rock
 function aiTurnStart(s){const h0=s.h,hits=h=>{const at=Object.assign({},s,{h});return dialOf(s).filter(m=>{const p=finalPose(at,B(s),m);return offBoard(p,B(s))||G.rocks.some(o=>{const R=rockPoly(o);return polyOverlap(corners(p,B(s)),R)||tplPoints(at,B(s),m,6).some(q=>polyPointDist(q,R)<=TPL_W/2)})}).length};
   let best=h0,bv=hits(h0);for(const d of [15,-15,30,-30,45,-45]){const h=h0+d*Math.PI/180;const P=corners({x:s.x,y:s.y,h},B(s)),y0=s.side===0?RANGE:MAT-RANGE;if(!G.close&&P.some(c=>s.side===0?c.y>y0||c.y<0:c.y<y0||c.y>MAT))continue;if(G.ships.some(o=>o!==s&&polyOverlap(P,corners(o,B(o)))))continue;const v=hits(h)+Math.abs(d)/60;if(v<bv-1){bv=v;best=h}}s.h=normA(best)}
-function aiPlan(k){const psOf=s=>hasUp(s,'u_lull')?0:globalPS(s);const lv=Object.assign({fear:STYLE[G.players[k].style]},LV[G.players[k].lvl]||LV.normal);for(const s of alive())if(s.side===k&&s.huge&&!s.aft)hugePlan(s);const mine=alive().filter(s=>s.side===k&&!s.token&&!s.huge).sort((a,b)=>psOf(a)-psOf(b));if(!mine.length)return;
+function aiPlan(k){const psOf=s=>hasUp(s,'u_lull')?0:globalPS(s);const lv=Object.assign({fear:STYLE[G.players[k].style]},LV[G.players[k].lvl]||LV.normal);for(const s of alive())if(s.side===k&&s.huge&&!s.aft&&!(G.ms&&s.body)/* epic battles still plan the stern, too, which sets the bow back to its first maneuver: see content/todo.md */)hugePlan(s);const mine=alive().filter(s=>s.side===k&&!s.token&&!s.huge).sort((a,b)=>psOf(a)-psOf(b));if(!mine.length)return;
   const enemyPoses=enemiesOf(mine[0]||{side:k}).map(e=>[e,enemyGuess(e,lv.samples)]);const friends=[];
   for(const s of mine){const at0=hkFold('planFrom',s,s),opts=dialOf(s).map((m,i)=>({m,i,p:finalPose(at0,B(s),m)})).filter(o=>dialOK(s,o.m));let best=null,bv=-1e9;
     // wingmen that move after this ship are still at their start positions when it arrives
@@ -53,7 +53,7 @@ function aiPose(side,e){if(!e.moved){const sp=alive().find(o=>o.side===side&&o.f
 function aiOpts(s,a){const st=s.base==='L'?10:5;return (a.opts||[]).map((o,i)=>[o,i]).filter(([o])=>o.sh==null||o.sh%st===0)}
 function aiAction(s,acts){acts=acts||actionsFor(s);if(!acts.length)return ['skip'];if(MX()){const h=acts.find(a=>/^M_/.test(a.a)&&a.ai!=null&&a.ai!==false);if(h)return [h.a,h.ai===true?h.opts?0:undefined:h.ai]}const lv=LV[G.players[s.side].lvl]||LV.normal;
   if(lv===LV.easy&&rnd(3)===0){const a=acts[rnd(acts.length)];return [a.a,a.targets?a.targets[0]:a.opts?0:undefined]}
-  const here={x:s.x,y:s.y,h:s.h};const EP=e=>aiPose(s.side,e);const shots=enemiesOf(s).filter(e=>{const r=arcReach(s,B(s),EP(e),B(e),s.arc);return r&&rangeOf(r.d)<=3});
+  const here={x:s.x,y:s.y,h:s.h};const EP=e=>aiPose(s.side,e);const shots=(MX()?hkFold('foes',enemiesOf(s),s).filter(e=>!e.thing||msTargetWorth(s,e)>1):enemiesOf(s)).filter(e=>{const r=arcReach(s,B(s),EP(e),B(e),s.arc);return r&&rangeOf(r.d)<=3});
   const threats=enemiesOf(s).filter(e=>threatTo(e,EP(e),s,here)>0);
   // a barrel roll or boost that turns no-shot into a shot, or dodges out of danger
   const moveActs=acts.filter(a=>a.a==='BR'||a.a==='BO'||a.a==='EH'||a.a==='DD').map(a=>a.a==='DD'?Object.assign({},a,{opts:a.opts.map(o=>({p:finalPose(s,B(s),o.m)}))}):a);let bestMove=null,bm=0;
@@ -108,7 +108,7 @@ function aiSlipDie(pool){const A=G.atk;const c=pool.find(i=>A.dice[i]==='crit');
 function aiTarget(s){if(G.ms){const c=scanTargets(s);if(c.length&&!(MX()&&MX().rather&&MX().rather(s)))return ['scan',c[0]]}let ws=weaponsFor(s);if(s.dmg.some(x=>x.up&&DAMAGE[x.c].k==='blinded'))ws=ws.filter(w=>w.k==='P');// blinded: no discard-to-fire or lock-spending weapon, the primary clears the card
   let best=null,bv=0;
   for(const w of ws)for(const t of w.targets){const d=ship(t.id);const sd=shotDice(s,w,t,d);
-    let v=expDmg(sd.atk,sd.def,s.focus>0||s.tl===d.id,d.focus>0)+(d.evade?-.5:0);if(v>=remaining(d))v+=3;v*=(1+d.cost/60)*(G.ms?msTargetWorth(s,d):1);if(w.k!=='P')v-=.4;{const f=w.ui!=null&&UPGRADES[s.ups[w.ui].id].wpn.soft;if(f)v*=typeof f==='function'?f(s,d):.5}// keep one-shot weapons for good shots
+    let v=expDmg(sd.atk,sd.def,s.focus>0||s.tl===d.id,d.focus>0)+(d.evade?-.5:0);if(G.ms&&d.reinf)v=Math.max(.05,v-.9*hkFold('reinforce',1,d));if(v>=remaining(d))v+=3;v*=(1+d.cost/60)*(G.ms?msTargetWorth(s,d):1);if(w.k!=='P')v-=.4;{const f=w.ui!=null&&UPGRADES[s.ups[w.ui].id].wpn.soft;if(f)v*=typeof f==='function'?f(s,d):.5}// keep one-shot weapons for good shots
     if(v>bv){bv=v;best=[w.k,t.id]}}
   // the feedback rig: when it kills, or when there is nothing to shoot and the ship can take it
   {const f=feedTargets(s).map(ship).sort((a,b)=>remaining(a)-remaining(b))[0];if(f&&remaining(s)>1&&(remaining(f)<=1||!best&&remaining(s)>3))return ['feedback',f.id]}

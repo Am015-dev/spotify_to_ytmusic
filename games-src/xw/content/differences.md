@@ -49,6 +49,18 @@
 - Barb, cruise, static beam and coupled battery cards; conditions barbed, mimicked, shadowed; pilot mimic
 - The three core rulebook missions against the official 28-page rulebook (content/missions.json)
 
+## Mission sheets with huge ships, read again before building (27 Dec)
+| sheet | first reading | printed |
+|---|---|---|
+| m13, t3a, t3b, t4 | table "4x3", "3x4", "3x6" | the player edges are the short sides, 3 ft; the length lies between them |
+| t2a | table 3x5 | the player edges are the 5 ft sides |
+| t2b | table 3x6 | the frigate's edge is a 6 ft side, the attackers come from both short ends |
+| r4 | table 3x5 | the frigate's edge is short, the attackers have both long sides |
+| t3b | 60 points for the frigate's side | 80 points |
+| h1 | which mine does what "?" | each of the six pictures has its own line on the sheet: six different mines |
+| g1 to g3b | starting energy not noted | none, unless the sheet gives 3 |
+m14 against its sheet: no difference. The lone hunter lost because the computer flew it off the mat in the corners and never focused on a satellite; both are repaired.
+
 ## The full list, card by card (27 Dec): 56 ship cards, 297 pilots, 367 upgrades, 10 conditions, 38 kinds of damage cards
 Sources: a public card list (every record has exactly one card of ours; content/cards.json) and the card pictures of the workshop mods (575 cards by text recognition, about 100 of them by eye).
 Where the list holds a later correction and the picture the first print, the picture counts. No record is missing, none of ours is without a printed card.

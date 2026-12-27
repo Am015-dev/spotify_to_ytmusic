@@ -80,7 +80,7 @@ function raceHTML(){if(!G||G.round<1||G.winner)return '';const me=soloSide();con
     return `<b>${me>=0?(k===me?'You':'Enemy'):esc(sideName(k))}</b> ${ICO['🛩']}${a.length} <span class="h">${tok('hull')}${h}</span>${sh?` <span class="sh">${tok('shield')}${sh}</span>`:''}`};
   return `<p class="race" title="Destroy every enemy ship. Ships, hull and shields left (shields go first)" data-full="Destroy every enemy ship. The numbers are ships, hull and shields left (shields go first).">${side(k0)} · ${side(1-k0)}</p>`}
 function renderPrompt(){const el=$('prompt');if(!el)return;if(!G){el.innerHTML='';return}
-  if(G.winner){el.innerHTML=`<h2>${esc(winLine())}</h2><div class="acts"><button class="btn primary" data-a="stats">Debrief</button>${nextSortieBtn()}<button class="btn" data-a="new">New battle</button></div>`;return}
+  if(G.winner){el.innerHTML=`<h2>${esc(winLine())}</h2><div class="acts"><button class="btn primary" data-a="stats">Debrief</button>${nextSortieBtn()}${campBtn()}<button class="btn" data-a="new">New battle</button></div>`;return}
   if(sumPending()){el.innerHTML=raceHTML()+summaryHTML();return}
   if(UI.hold){if(humanTurn()||planSide()>=0){const ks=UI.holdK.splice(0);UI.hold=null;if(ks.length)setTimeout(()=>{for(const k of ks)k()},0)}else{el.innerHTML=raceHTML()+holdHTML();return}}
   const me=humanTurn();let h='';
@@ -165,7 +165,7 @@ function shipTokens(s){const locks=[s.tl,s.tl2].filter(Boolean).map(id=>ship(id)
 function focusShips(){if(!G||G.winner)return [];const A=G.atk;if(A&&['amod','dmod','damod','ask','target'].includes(G.phase)&&A.a&&A.d&&ship(A.a)&&ship(A.d)&&G.phase!=='target')return [ship(A.a),ship(A.d)];
   if(G.phase==='plan'){const ps=planSide();const s=ps>=0&&UI.sel&&ship(UI.sel);return s?[s]:[]}const c=G.cur&&ship(G.cur);if(c)return [c];const s=UI.sel&&ship(UI.sel);return s?[s]:[]}
 function renderShipCard(){const el=$('shipcard');if(!el)return;const ss=focusShips();if(!ss.length){el.innerHTML='';return}
-  const one=s=>{const tok=s.alive?shipTokens(s):s.docked?'docked':'destroyed';const crit=s.dmg.filter(x=>x.up).map(x=>`<span class="crit" title="${esc(DAMAGE[x.c].t)}">✸ ${esc(DAMAGE[x.c].n)}</span>`).join(' ');
+  const one=s=>{const tok=s.alive?shipTokens(s):s.docked==='wait'?'not here yet':s.docked?'docked':'destroyed';const crit=s.dmg.filter(x=>x.up).map(x=>`<span class="crit" title="${esc(DAMAGE[x.c].t)}">✸ ${esc(DAMAGE[x.c].n)}</span>`).join(' ');
     return `<b class="nm" style="color:var(--c${FACTIONS[G.fac[s.side]].col})" title="${esc(PILOTS[s.pilot].t||'')}">${esc(s.name)}</b> <span class="muted small tp">${esc(SHIPS[s.type].n)}</span><div class="row2"><span class="stats">${statSpans(s,G.round>2||ss.length===2)}</span></div>${tok||crit?`<div class="small">${[tok,crit].filter(Boolean).join(' · ')}</div>`:''}`};
   el.innerHTML=ss.length===2?`<div class="shipc two" aria-label="Attacker and defender"><div>${one(ss[0])}</div><div>${one(ss[1])}</div></div>`:`<div class="shipc" aria-label="Selected ship"><button class="btn ghost more" data-gx="d-squads" title="All ship cards">🛩 All</button>${one(ss[0])}</div>`}
 // log lines read as short sentences (owner: max ~12 words): "X fires at Y (range 2): 1 hit" -> "X fires at Y. Range 2: 1 hit"

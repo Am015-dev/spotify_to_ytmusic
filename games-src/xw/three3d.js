@@ -93,16 +93,16 @@ const PQV='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1
 function playMat(){const g=new THREE.Group();const M=91.4,X=MATX/10;V3.matW=MATX;// an epic battle is played on a mat twice as wide
   const plate=new THREE.Mesh(new THREE.BoxGeometry(X+1.2,.6,M+1.2),new THREE.MeshStandardMaterial({color:0x93a6c4,roughness:1,metalness:0,envMapIntensity:0}));
   plate.position.set(X/2,-.32,M/2);V3.plate=plate;plate.renderOrder=-3;plate.receiveShadow=true;g.add(plate);
-  const grid=V3.gridMat=new THREE.ShaderMaterial({uniforms:{c0:{value:new THREE.Color(0x1457d9)},c1:{value:new THREE.Color(0xd3182c)}},transparent:true,depthWrite:false,
+  const grid=V3.gridMat=new THREE.ShaderMaterial({uniforms:{c0:{value:new THREE.Color(0x1457d9)},c1:{value:new THREE.Color(0xd3182c)},ed:{value:new THREE.Vector4(1,2,0,0)},W:{value:X}},transparent:true,depthWrite:false,
     vertexShader:'varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`uniform vec3 c0,c1;varying vec2 vP;
+    fragmentShader:`uniform vec3 c0,c1;uniform vec4 ed;uniform float W;varying vec2 vP;
       float line(float v,float w){float d=abs(fract(v)-.5);float fw=fwidth(v);return smoothstep(.5-w-fw,.5-w+fw*.2,d);}
       void main(){vec2 p=vP;float M=91.4;
         float h=fract(sin(dot(floor(p*.9),vec2(39.3,11.7)))*24634.63);float star=step(.93,h)*(1.-smoothstep(.05,.13+.1*fract(h*77.),length(fract(p*.9)-.5)));
         float g=max(line(p.x/10.+.5,.01),line(p.y/10.+.5,.01));
         vec4 c=vec4(1.,1.,1.,max(g*.3,star*.55));
-        float a0=smoothstep(.35,.1,abs(p.y-10.)),a1=smoothstep(.35,.1,abs(M-p.y-10.));
-        c=mix(c,vec4(c0,.8),a0);c=mix(c,vec4(c1,.8),a1);
+        vec4 a=smoothstep(.35,.1,abs(vec4(p.y,M-p.y,p.x,W-p.x)-10.))*step(.5,ed);
+        for(int i=0;i<4;i++)c=mix(c,vec4(ed[i]<1.5?c0:c1,.8),a[i]);
         gl_FragColor=c;
         #include <colorspace_fragment>
       }`});
@@ -114,7 +114,7 @@ function playMat(){const g=new THREE.Group();const M=91.4,X=MATX/10;V3.matW=MATX
   for(const [x,z,w,d] of [[X/2,-1.1,X+3.4,1.6],[X/2,M+1.1,X+3.4,1.6],[-1.1,M/2,1.6,M+3.4],[X+1.1,M/2,1.6,M+3.4]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,.9,d),fm);b.position.set(x,.05,z);g.add(b)}
   return g}
 function matFit(){if(!V3.mat||V3.matW===MATX)return;V3.scene.remove(V3.mat);V3.mat.traverse(o=>{if(o.geometry)o.geometry.dispose()});V3.scene.add(V3.mat=playMat());const c=MATX/20,k=V3.key;if(k){k.target.position.x=c;k.position.x=c-55.7;const d=MATX>MAT?100:58;Object.assign(k.shadow.camera,{left:-d,right:d});k.shadow.camera.updateProjectionMatrix()}V3.fitDist=0;fitCam(V3.view)}
-function setMatColors(){if(!V3.gridMat||!G||!G.fac)return;const c=k=>new THREE.Color(sideCol3(k).trim);V3.gridMat.uniforms.c0.value=c(0);V3.gridMat.uniforms.c1.value=c(1)}
+function setMatColors(){if(!V3.gridMat||!G||!G.fac)return;const c=k=>new THREE.Color(sideCol3(k).trim);V3.gridMat.uniforms.c0.value=c(0);V3.gridMat.uniforms.c1.value=c(1);const e=G.ms&&MX()?matEdges():[1,2,0,0];V3.gridMat.uniforms.ed.value.set(e[0],e[1],e[2],e[3])}
 // world position of a board point (mm): board y maps to -z so the board's "up" is away from the first player
 const W=(x,y,hgt)=>new THREE.Vector3(S3(x),hgt||0,S3(MAT-y));
 // ---- hull paint: panel lines, rivets, weathering; shared tileable colour / roughness / normal maps (tinted per material colour) ----

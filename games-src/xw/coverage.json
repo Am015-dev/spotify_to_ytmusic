@@ -1085,18 +1085,18 @@
         {
           "what": "Campaign missions of the large ship (H1 to H3)",
           "published": 3,
-          "ours": 0,
-          "state": "missing",
+          "ours": 3,
+          "state": "in",
           "source": "MOD",
-          "note": "sheets read (content/missions.json); not built (content/todo.md)"
+          "note": "content/missions.json, mission-big-test.js, campaign-sim.js; with the campaign sheet and both rosters"
         },
         {
           "what": "Single mission of the box",
           "published": 1,
-          "ours": 0,
-          "state": "missing",
+          "ours": 1,
+          "state": "in",
           "source": "MOD",
-          "note": "needs huge ships on a wider table; content/todo.md"
+          "note": "content/missions.json, mission-big-test.js"
         }
       ],
       "rules": [
@@ -1322,10 +1322,10 @@
         {
           "what": "Campaign missions of the large ship (T1 to T4)",
           "published": 6,
-          "ours": 0,
-          "state": "missing",
+          "ours": 6,
+          "state": "in",
           "source": "MOD",
-          "note": "sheets read (content/missions.json); not built (content/todo.md)"
+          "note": "content/missions.json, mission-big-test.js, campaign-sim.js; with the campaign sheet"
         }
       ],
       "rules": [
@@ -2030,18 +2030,18 @@
         {
           "what": "Campaign missions of the large ship (R1 to R4)",
           "published": 5,
-          "ours": 0,
-          "state": "missing",
+          "ours": 5,
+          "state": "in",
           "source": "MOD",
-          "note": "sheets read (content/missions.json); not built (content/todo.md)"
+          "note": "content/missions.json, mission-big-test.js, campaign-sim.js; with the campaign sheet"
         },
         {
           "what": "Single mission of the box",
           "published": 1,
-          "ours": 0,
-          "state": "missing",
+          "ours": 1,
+          "state": "in",
           "source": "MOD",
-          "note": "needs huge ships on a wider table; content/todo.md"
+          "note": "content/missions.json, mission-big-test.js; needs the box Old hands, too"
         }
       ],
       "rules": [
@@ -2734,10 +2734,10 @@
         {
           "what": "Campaign missions of the large ship (G1 to G3)",
           "published": 4,
-          "ours": 0,
-          "state": "missing",
+          "ours": 4,
+          "state": "in",
           "source": "MOD",
-          "note": "sheets read (content/missions.json); not built (content/todo.md)"
+          "note": "content/missions.json, mission-big-test.js, campaign-sim.js; with the campaign sheet and roster"
         }
       ],
       "rules": [
@@ -3440,7 +3440,7 @@
           "ours": 0,
           "state": "missing",
           "source": "MOD",
-          "note": "sheets read (content/missions.json); not built (content/todo.md)"
+          "note": "sheets read (content/missions.json); not built: needs three sides, two tables at once and rosters with a reserve (content/todo.md)"
         }
       ],
       "rules": [

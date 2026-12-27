@@ -6,7 +6,7 @@ addBox('x25',{
   dace25:{n:'Lucan Reed',ship:'lancer',ps:7,pts:26,u:['T','Tp','M'],uniq:1,ab:'reed',t:'After you boost or barrel roll, you may turn over your Folding Wings.'},
   cassia:{n:'Cassia Bourne',ship:'lancer',ps:5,pts:25,u:['T','Tp','M'],uniq:1,ab:'cassia',t:'After you boost, you may take 1 stress token to take 1 evade token.'},
   benno:{n:'Benno Marsh',ship:'lancer',ps:4,pts:24,u:['T','Tp','M'],uniq:1,ab:'benno',t:'When it is your turn to fly, if you have a focus token, you may take 1 free action.'},
-  partis:{n:'Rebel Partisan',ship:'lancer',ps:1,pts:22,u:['T','Tp','M']},
+  partis:{n:'Free Partisan',ship:'lancer',ps:1,pts:22,u:['T','Tp','M']},
   toller:{n:'Major Toller',ship:'ferry',ps:6,pts:26,u:['T','C','C'],uniq:1,ab:'toller',t:'When attacking a ship without focus and evade tokens, you may change 1 of your blanks or focus results to a hit.'},
   ostrey:{n:'Captain Ostrey',ship:'ferry',ps:4,pts:24,u:['T','C','C'],uniq:1,ab:'ostrey',t:'When defending against a jammed ship, add 1 evade result.'},
   vesper1:{n:'"Vesper"',ship:'ferry',ps:3,pts:23,u:['C','C'],uniq:1,ab:'vesper',t:'After a friendly ship at range 1 flies a speed 1 maneuver without touching a ship, you may give it 1 of your focus or evade tokens.'},
@@ -19,7 +19,7 @@ addBox('x25',{
   u_grim:{n:'Grim Partisan',slot:'C',pts:1,uniq:1,fac:0,t:'When attacking, you may suffer 1 damage to change all your focus results to crits.'},
   u_director:{n:'Weapons Director',slot:'C',pts:5,uniq:1,fac:1,t:'Set-up: give the condition Prototype Gun to a friendly Iron Armada ship with 3 shields or fewer.'},
   u_blackg:{n:'Night Troopers',slot:'C',takes:2,pts:2,uniq:1,fac:1,t:'When another friendly ship at range 1 is attacked, if you are in the attacker\'s firing arc at range 1-3, the attacker takes 1 stress token.'},
-  u_stubborn:{n:'Stubborn Rebel',slot:'C',pts:2,uniq:1,fac:0,t:'After you defend, you may lock the attacker.'},
+  u_stubborn:{n:'Stubborn Flyer',slot:'C',pts:2,uniq:1,fac:0,t:'After you defend, you may lock the attacker.'},
   u_orefit:{n:'Outlaw Refit',slot:'Tp',pts:-2,ships:['dropship','lancer'],addSlots:['Mo'],cheapT:1,t:'You may equip 2 different modifications. Your talents cost 1 point less.'},
   m_foilo:{n:'Folding Wings, open',slot:'Mo',pts:0,ships:['lancer'],twin:'m_foilc',t:'You may barrel roll. Without stress, you may fly a turn 3 as a red half roll. At the start of the Activation phase, you may turn this card over.'},
   m_foilc:{n:'Folding Wings, closed',slot:'Mo',pts:0,ships:['lancer'],back:1,twin:'m_foilo',t:'Your primary weapon loses 1 die, you may boost, and your bank 2 is green. At the start of the Activation phase, you may turn this card over.'},
@@ -67,7 +67,7 @@ const refitVeil=(s,k)=>{if(!up(s,'u_veil'))return k();const l=alive().filter(o=>
 on('startPlan',refitVeil);on('endCombat',s=>{if(hasCond(s,'scrambled'))dropCond(s,'scrambled')});
 on('deployed',(s,k)=>{if(!up(s,'u_director'))return k();const l=[s].concat(friendsOf(s)).filter(o=>!o.token&&SHIPS[o.type].fac===1&&o.shMax<=3);if(!l.length)return k();const go=o=>{giveCond(o,'protogun',s.id);o.sh++;o.shMax++;k()};if(isHuman(s.side))return askShip(s.side,'director','Weapons Director','Which ship gets the Prototype Gun?',l.map(o=>o.id),null,go);go(l.sort((a,b)=>primary(b)-primary(a)||psOf(b)-psOf(a))[0])});
 on('preRoll',(s,d,w,t,P,k)=>{const o=friendsOf(d).find(o=>up(o,'u_blackg')&&within(o,d,1)&&within(o,s,3)&&inArcs(s,o));if(!o)return k();mark('blackg');lg(o.side,`${sname(o)}'s troopers open up: ${sname(s)} takes 1 stress.`);addStress(s);k()});
-on('afterAttack',(s,d,A,k)=>{if(!d.alive||!s.alive||s.token||!up(d,'u_stubborn')||lockOn(d,s)||!within(s,d,3))return k();may(d,'stubborn','Stubborn Rebel',`Lock ${s.name}?`,'Lock it','No',!d.tl,()=>{mark('stubborn');lg(d.side,`${sname(d)} locks its attacker.`);acquireLock(d,s,k)},k)});
+on('afterAttack',(s,d,A,k)=>{if(!d.alive||!s.alive||s.token||!up(d,'u_stubborn')||lockOn(d,s)||!within(s,d,3))return k();may(d,'stubborn','Stubborn Flyer',`Lock ${s.name}?`,'Lock it','No',!d.tl,()=>{mark('stubborn');lg(d.side,`${sname(d)} locks its attacker.`);acquireLock(d,s,k)},k)});
 on('locked',(s,t,k)=>{if(t.side===s.side||!up(t,'m_baffler')||enemiesOf(t).filter(e=>lockOn(e,t)).length!==1||!lockOn(s,t))return k();mark('baffler');const f=DEF_FACES[rnd(8)];if(f==='evade'){dropLock(s,t);mark('baffled')}lg(t.side,`${sname(t)} tries to shed the lock: ${f}.`);k()});
 on('dmods',(o,A,s,d)=>{if(up(d,'u_jink')&&d.stress<=3&&!A.used.includes('jink'))o.push({k:'jink',l:'Evasive Autopilot',d:'1 stress token: cancel your dice and add 1 evade.',ai:!isHuman(d.side)&&!A.def.includes('evade')&&!(d.focus&&A.def.includes('focus'))&&!d.stress})});
 on('dmodsEnd',(o,A)=>{if(A.used.includes('jink'))o.length=0});DMOD.jink=(A,s,d,k)=>{A.def=['evade'];A.rrd=[true];A.defN=0;addStress(d);lg(d.side,`${sname(d)} lets the autopilot fly: 1 evade.`);flushStress(k)};

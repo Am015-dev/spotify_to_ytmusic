@@ -1,0 +1,13 @@
+// what the tests of the printed missions share: a game in a vm, set up by answering every question, and short words for steps, answers and winners (mission-rules-test.js, mission-big-test.js)
+const mk0=require('./headless'),mk=()=>{const r=mk0();r('shortName=s=>s.name');return r},F=require('./content/missions.json');let ok=0,bad=0;const only=process.argv[2];
+const T=(k,n,f)=>{if(only&&only!==k)return;let r;try{r=f(mk())}catch(e){r='threw '+e.stack.split('\n').slice(0,3).join(' | ')}if(r===true)ok++;else{bad++;console.log('FAIL',k,n,'->',JSON.stringify(r))}};
+const J=JSON.stringify,U=Math.PI/2;
+// two people, every setup question answered with its first spot, stopped at round 1 planning. o.rev = role 0 on the far side
+const go=(run,k,o)=>{o=o||{};run(`{const M=MSN['${k}'],f=${o.rev?'[M.facs[1],M.facs[0]]':'M.facs.slice()'};newGame(Object.assign({mission:'${k}',fac:f,players:[{human:true},{human:true}],seed:${o.seed||5},ex:Object.assign({[M.box]:1},...(M.needs||[]).map(b=>({[b]:1})))},${J(o.g||{})}))}`);run(`{let n=0;while(G.phase==='ask'&&G.round===0&&n++<90)performMove({act:'ask',k:(G.q.opts.find(o=>o.k==='-')||G.q.opts[0]).k},G.q.side)}`);if(run('G.round')!==1)throw Error('setup did not end: '+run('G.phase+" "+(G.q&&G.q.key)'));return run};
+// setup that asks: list of question keys with side roles
+const asked=(run,k,o)=>{o=o||{};run(`{const M=MSN['${k}'];newGame({mission:'${k}',fac:M.facs.slice(),players:[{human:true},{human:true}],seed:${o.seed||5},ex:Object.assign({[M.box]:1},...(M.needs||[]).map(b=>({[b]:1})))})}`);const l=[];for(let n=0;n<90&&run("G.phase==='ask'&&G.round===0");n++){l.push(run('G.q.key+G.q.side'));run("performMove({act:'ask',k:(G.q.opts.find(o=>o.k==='-')||G.q.opts[0]).k},G.q.side)")}return l.filter((x,i)=>x!==l[i-1]).join(' ')};
+const step=(run,s)=>run(`msStep('${s}','plan',()=>{G.done9=1})`),ans=(run,k)=>run(`performMove({act:'ask',k:'${k}'},G.q.side)`),W=run=>run('G.winner==="draw"?"draw":G.winner?""+roleOf(+G.winner[1]-1):""');
+const kill=(run,e)=>run(`for(const s of G.ships.filter(s=>${e}))if(s.alive){s.flags.dyingPS=null;destroy(s,'x')}`),clean=run=>run('G.rocks=G.rocks.filter(o=>o.th);for(const s of G.ships)if(!s.fix&&s.alive){s.x=30+40*G.ships.indexOf(s);s.y=30;s.h=Math.PI/2}');
+const fact=k=>F.missions.find(m=>m.key===k),pts=(run,r)=>run(`G.pts[sideOf(${r})]`);
+const base={init:(k,run)=>{const i=fact(k).initiative,g=run('roleOf(G.init)');return /won more/.test(i)?true:i==='normal rule'?g===run('G.pts[0]===G.pts[1]?1:roleOf(G.pts[0]<G.pts[1]?0:1)')||k==='m5':(i[1]==='0'?0:1)===g}};
+module.exports={mk,F,T,J,U,go,asked,step,ans,W,kill,clean,fact,pts,base,end:n=>{console.log(`${n}: ${ok} pass, ${bad} fail`);process.exit(bad?1:0)}};

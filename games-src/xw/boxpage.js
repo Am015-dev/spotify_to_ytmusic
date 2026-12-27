@@ -23,7 +23,10 @@ const BXP=(function(){
   const tile=t=>{const T=SHIPS[t],f=T.fac!=null?T.fac:t==='lancer'?0:1;return `<div style="--mc:var(--c${FACTIONS[f].col})">${art(t,f)||'<i class="bpnone" aria-hidden="true">✦</i>'}<span><b>${esc(T.n)}</b><span>${FACTIONS[f].n}</span><span>${stats(T)}</span></span></div>`};
   const num=k=>k[0]==='w'?+k[1]:+k.slice(1),mk=(b,n,d,k)=>({b,n,d,k,book:BOOK[b][0],print:BOOK[b][1]?`All different cards. With reprints and copies the printed box holds ${BOOK[b][1]}.`:'',tiles:()=>ships(b).map(tile).join(''),tilesN:ships(b).length,groups:()=>groups(b)});
   const boxes=[mk('base','Base box','Two ship classes, 10 pilots, 5 upgrades and the damage deck. Always on the table.')].concat(EXPS.filter(e=>e.k!=='wreck').slice().sort((a,b)=>(a.k[0]==='w'?0:1)-(b.k[0]==='w'?0:1)||num(a.k)-num(b.k)).map(e=>mk(e.k,e.n,e.d,e.k==='x5'?['x5','wreck']:[e.k])));
-  boxes.find(b=>b.b==='x5').p='One huge wreck that drifts among the rocks instead of 3 asteroids.';
+  const also=(b,t)=>{boxes.find(x=>x.b===b).p=t};
+  also('x5','One huge wreck that drifts among the rocks instead of 3 asteroids. A mission and a campaign of 3 missions: tap Missions on the title.');
+  also('x6','A campaign of 6 missions with branches: tap Missions on the title.');also('x11','A mission and a campaign of 5 missions with branches: tap Missions on the title.');also('x15','A campaign of 4 missions with branches: tap Missions on the title.');
+  also('x20','Not in the game yet: the campaign of this box (4 missions). It needs three sides and two tables at once.');also('x10','Not in the game yet: the mission for exactly three players.');
   return GXBOX({boxes,tilesL:'New ships',card,get:k=>!!UI.ex[k],put:(k,v)=>{UI.ex[k]=v},save:()=>saveSetup(),render:()=>render(),title:()=>!!UI.info,
     play:()=>{const p=document.querySelector('.launchbar [data-start]:not([data-first])');if(p)p.click()}});
 })();

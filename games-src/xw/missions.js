@@ -14,12 +14,12 @@ const carried=s=>(G.sats||[]).filter(t=>t.by===s.id).length;
 const envoy=()=>G.ships.find(s=>s.token);
 const msIs=k=>!!G&&!!G.ms&&G.ms.k===k;
 const disabledNow=s=>msIs('drive')&&G.ms.dis===s.id&&G.round<5;
-const msDialOK=(s,m)=>!disabledNow(s)||m.s<=2;// a disabled ship may only be given speed 1 and 2 maneuvers
+const msDialOK=(s,m)=>MX()?!MX().dialOK||MX().dialOK(s,m):!disabledNow(s)||m.s<=2;// a disabled ship may only be given speed 1 and 2 maneuvers
 
 // ---- setup ----
 function msInit(k,big){G.toks=[];if(MSN[k]){const D=G.fac[0]===MSN[k].facs[0]?0:1;G.ms={k,big:!!big,D,A:1-D,lost:0};G.sats=[];return}const D=G.fac[0]===0?0:1;G.ms={k,big:!!big,D,A:1-D,lost:0};G.sats=[]}
 function msSquads(k){if(MSN[k]){const q=MSN[k].squads();return G.ms.D===0?q:[q[1],q[0]]}const sq=MISSIONS[k].sq,c=l=>l.map(e=>({p:e.p,u:e.u.slice()}));return G.fac.map(f=>c(f===0?sq.f0:sq.f1))}
-function msSetup(done){const M=MX();if(M){for(const s of G.ships)if(!s.token&&!s.docked){s.flags.unplaced=true;s.x=s.y=-400}return M.setup(()=>{if(M.marksUp)M.marksUp();done()})}const {k,big,D,A}=G.ms;
+function msSetup(done){const M=MX();if(M){for(const s of G.ships)if((!s.token||s.body)&&!s.docked){s.flags.unplaced=true;s.x=s.y=-400}return M.setup(()=>{if(M.marksUp)M.marksUp();M.ready?M.ready(done):done()})}const {k,big,D,A}=G.ms;
   if(k==='escort'){addShip(D,{p:'envoy',u:[]});const e=envoy();if(big)e.sh=e.shMax=6;Object.assign(e,{x:MAT/2,y:DEPLOY_Y(e),h:faceIn(D)});}
   for(const s of G.ships)if(!s.token)s.flags.unplaced=true;
   if(k==='escort')return msShips(D,[edgeRect(D,2)],()=>msShips(A,[edgeRect(A,2)],done));
@@ -108,7 +108,7 @@ function msAiSpot(s,spots,n){if(MX())return spots[0].p;const {k,D}=G.ms;let v;
   else{const L=satsLeft();v=o=>s.side===D&&L.length?-Math.abs(o.p.x-L[n%L.length].x):-Math.abs(o.p.x-(MAT/2+(n%2?1:-1)*120))}
   return spots.slice().sort((a,b)=>v(b)-v(a))[0].p}
 // how good a pose is for the mission itself; looks one more maneuver ahead for runs to a place
-function msGoal(s,p,m){if(!G.ms||s.token)return 0;if(MX())return MX().goal?MX().goal(s,p,m)||0:0;const {k,D,A}=G.ms,b=B(s);
+function msGoal(s,p,m){if(!G.ms||s.token)return 0;if(MX())return (MX().goal?MX().goal(s,p,m)||0:0)-(MX().huge?mCrush(s,p):0);const {k,D,A}=G.ms,b=B(s);
   const best=f=>{let v=f(p);let nx=-1e9;for(const m2 of dialOf(s)){if(!msDialOK(s,m2)&&G.round<4)continue;if(exColor(s,m2).c==='r'&&(s.stress||m&&m.c==='r'))continue;const q=finalPose(p,b,m2);if(offBoard(q,b)&&!msFleeOK(s,q))continue;nx=Math.max(nx,f(q))}return v*.5+(nx>-1e8?nx*.5:-20)};
   if(k==='escort'){const e=envoy();if(!e.alive)return 0;const ep=finalPose(e,B(e),dialOf(e)[0]),d=len(sub(ep,p));
     return s.side===A?threatTo(s,p,e,ep)*5-Math.max(0,d-160)/45:-Math.max(0,d-130)/50}
