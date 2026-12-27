@@ -127,7 +127,7 @@ upgradesFor=function(pk,ex){const P=PILOTS[pk],T=SHIPS[P.ship],fac=P.fac!=null?P
 const up=(s,id)=>s.ups.some(u=>u.id===id&&!u.gone&&!u.cov)||hkAny('lent',s,id);
 const upT=(s,id)=>up(s,id)&&!(UPGRADES[id].slot==='T'&&crit(s,'wounded'));// talents are ignored by a wounded pilot
 const within=(a,b,r)=>baseDist(a,B(a),b,B(b))<=r*RANGE;
-function friendsOf(s){return alive().filter(o=>o.side===s.side&&o!==s)}
+function friendsOf(s){return alive().filter(o=>o.side===s.side&&o!==s&&sameTable(o,s))}
 const lockOn=(s,o)=>s.tl===o.id||s.tl2===o.id,lockBy=(s,o)=>lockOn(s,o)?s:hkFold('lender',null,s,o);// whose lock s may spend on o: its own, or one a friend lends
 function dropLock(s,o){if(s.tl===o.id){s.tl=s.tl2;s.tl2=null}else if(s.tl2===o.id)s.tl2=null}
 function exPS(s){return (upT(s,'u_oldinst')?2:0)+hkSum('ps',s)}

@@ -447,7 +447,7 @@
      ]
     },
     "f2": {
-     "points": 40,
+     "points": 49,
      "fixed": [
       {
        "pilot": "reavb",
@@ -467,7 +467,7 @@
    "setup": [
     "exactly 3 players",
     "from f1 then f0 then f2, take turns placing 6 asteroids, none inside a setup area or at R1-2 of another",
-    "f1 sets up along its edge (bottom left in the diagram), f0 along its edge (top middle), f2 along its edge (bottom right)",
+    "setup areas range 1 deep and range 3 long: f1 at the lower end of its edge (the left one), f0 in the middle of its edge (the top one), f2 at the lower end of its edge (the right one)",
     "each takes the 3 order tokens of its side"
    ],
    "tokens": {
@@ -2083,7 +2083,7 @@
     "each side brings 6 obstacles; alternately place 2 at once, within R1 of each other, beyond R1-2 of player edges and earlier obstacles (12)",
     "f2 places jump token A beyond R3 of its edge; opponent places B beyond R3 of its edge and of A",
     "small and large ships in skill order within R1-2 of own edge; cruiser within R1-3",
-    "the loser of the previous mission... the winner's opponent removes 1 reserve ship"
+    "f2 won the previous mission: the opponent removes 1 ship from its reserve; the opponent won it: f2 removes 1"
    ],
    "tokens": {
     "obstacle": 12,

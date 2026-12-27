@@ -217,7 +217,7 @@ function kill(G, m, by) { if (G.c.box && E.AT.fell(G, m, by)) return; if (G.c.hu
   if (D.MON[m.k].trio) { if (!G.mons.some(function (o) { return o.k === m.k; })) G.heroes.forEach(function (h) { while (go(h)); }); }
   else for (i = 0; i < n; i++) if (go(G.heroes[((by ? by.i : 0) + i) % n])) break;
   judge(G); if (!by || G.over) return; if (E.curse(by, 'rage')) endCurse(G, by, 'rage');
-  E.felled(G, m, by); if (!G.act.loot) { G.act.loot = 1; if (G.c.tokens && coins(G, by)) return; if (G.c.box && E.moss(G, by)) return; var it = drawItem(G); if (it && G.c.box && E.luck(G, by, it)) return; if (it) { var w = G.heroes.filter(function (o) { return o !== by && up(o); }); ev('loot', { h: by.i, id: it }); if (w.length) G.todo.push({ k: 'loot', h: by.i, id: it }); else give(G, by, it); } } }
+  E.felled(G, m, by); if (!G.act.loot) { G.act.loot = 1; if (G.c.tokens && coins(G, by)) return; if (G.c.box && E.moss(G, by)) return; var it = drawItem(G); if (it && G.c.box && E.luck(G, by, it)) return; if (it) { var w = G.heroes.filter(function (o) { return o !== by && up(o); }); ev('loot', { h: by.i, id: it, from: m.k }); if (w.length) G.todo.push({ k: 'loot', h: by.i, id: it, from: m.k }); else give(G, by, it); } } }
 function coins(G, h) { var one = function () { return G.tokD.length ? G.tokD.pop() : 100; }, n = one(), b = G.env === 'poor' ? one() : null; if (b !== null) n = n && b ? Math.min(n, b) : n || b; if (!n) return false; G.purse += n; ev('coin', { h: h.i, n: n, all: G.purse }); return true; }   // 0 = the token says: a treasure card
 function drawItem(G) { var one = function () { if (!G.tr.length) { G.tr = shuffle(G, G.trDis); G.trDis = []; } return G.tr.pop() || null; }, a = one(); return a; }
 function give(G, h, id) { if (G.c.box && E.luck(G, h, id)) return; h.items.push({ id: id }); ev('give', { h: h.i, id: id }); }
@@ -347,7 +347,7 @@ function face(G) { var c = D.E[G.card], h = G.heroes[G.own], d = E.tileDist(G, h
   else if (c.k === 'curse') { h.curses.push(c.id); ev('curse', { h: h.i, id: c.id, on: 1 }); stay = true; if (c.box) E.cursed(G); if (c.id === 'hours' && !h.off) { var was = [h.x, h.y]; vanish(G, h, 'time'); spawn(G, h, k, null, was); } }
   else if (c.k === 'env') { E.setEnv(G, c.id); stay = true; }
   else if (c.k === 'hazard' || c.k === 'trap') { if (h.off) ; else if (G.tiles[k].marker) { G.enc++; ev('skip', { id: c.id }); } else if (!E.holy(G, k)) { G.tiles[k].marker = c.id; ev('mark', { id: c.id, at: k }); stay = true; if (!c.lies) h.cards.push({ k: 'trap', id: c.id, at: k }); else if (c.b) G.heroes.forEach(function (o) { if (up(o) && hk(o) === k) atHero(G, o, c.b, c.nm); }); } }   // off the board: what speaks of his tile does nothing
-  else { E.event(G, c, h, d, k); if (G.over) return; }
+  else { var n0 = out.length, t0 = G.todo.length; E.event(G, c, h, d, k); if (G.over) return; if (/^Every hero.*\blose/.test(c.txt) && G.todo.length === t0 && !out.slice(n0).some(function (e) { return e.e === 'hurt'; })) ev('nobody', { id: c.id }); }
   if (c.back) G.backs.push(c.id); else if (!stay) G.encDis.push(c.id); if (c.more) G.enc++; G.todo.push({ k: 'encEnd' }); }
 // ---------- tasks of the cards. t.v = the answer to the last question, t.s = how far this task is
 function disarm(G, h, id) { need10(G, 'disarm', h, id, id === 'cage' ? 0 : (has(h, 'picks') ? 4 : 0) + (h.id === 'sweep' ? 5 : 0) - (G.env === 'oiled' ? 4 : 0)); }
@@ -360,7 +360,7 @@ var DONE = {}, ACT = {};   // the tasks themselves: tasks.js
 function run(G) { var n = 0; while (G.todo.length && !G.pend && !G.over && n++ < 300) { var t = G.todo.shift(), h = G.heroes[t.h];
   switch (t.k) {
     case 'hatk': hatk(G, t); break; case 'mhit': mhit(G, t); break; case 'after': after(G, t); break;
-    case 'loot': if (!G.heroes.some(up)) give(G, h, t.id); else G.pend = { k: 'loot', who: t.h, id: t.id }; break;
+    case 'loot': if (!G.heroes.some(up)) give(G, h, t.id); else G.pend = { k: 'loot', who: t.h, id: t.id, from: t.from }; break;
     case 'lvl': if (h.lvl === 1 && !/[df]/.test(G.c.box || '') && E.xp(G) >= 5) G.pend = { k: 'level', who: t.h }; break;
     case 'daily': G.pend = { k: 'daily', who: t.h, opts: E.dailies(h) }; break;
     case 'slip': var m = G.mons.filter(function (o) { return o.uid === t.uid; })[0], c = m && away(G, hk(m), hk(m)); if (c) shift(G, m, c, 'slip'); break;
