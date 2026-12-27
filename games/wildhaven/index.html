@@ -2573,7 +2573,7 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 #wht.wht-pc:not(.wht-sl) .wht-seat.wht-acting { box-shadow: 0 0 0 5px #f7d362, 0 12px 22px rgba(110, 70, 80, .23); }
 /* laptop: the one instruction stands right above the action cards, in a box of fixed height */
 #wht.wht-pc:not(.wht-sl) .wht-right > .wht-mat { flex: 0 0 auto; margin: 0; }
-#wht.wht-diet.wht-pc:not(.wht-sl) .wht-right > .wht-mat .wht-line { height: 76px; min-height: 76px !important; padding: 6px 8px !important; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: var(--t3) !important; line-height: 1.2; }
+#wht.wht-diet.wht-pc:not(.wht-sl) .wht-right > .wht-mat .wht-line { min-height: 76px !important; padding: 6px 8px !important; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: var(--t3) !important; line-height: 1.2; }
 #wht.wht-pc:not(.wht-sl) .wht-pillart { display: block; }   /* the card the rival plays, shown big beside its sentence */
 /* phone, the rival's turn: its board keeps one size through every step; 'Skip to my turn' lies under the card, on one line */
 #wht.wht-ph.wht-wait:has(.wht-turnpill) { --dockR: 230px !important; }
@@ -2585,7 +2585,7 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 .wht-cpic img, .wh-cart img { object-position: 50% 58%; }
 /* small laptop (1366x768): the instruction, the card rows and the pens share the right column without a scroll */
 @media (max-height: 899px) {
-  #wht.wht-diet.wht-pc:not(.wht-sl) .wht-right > .wht-mat .wht-line { height: 62px; min-height: 62px !important; font-size: var(--t2) !important; padding: 0 4px !important; }
+  #wht.wht-diet.wht-pc:not(.wht-sl) .wht-right > .wht-mat .wht-line { min-height: 62px !important; font-size: var(--t2) !important; padding: 0 4px !important; }
   #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) { gap: 4px; }
   #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts .wht-slot { flex-basis: 34px; height: 34px; }
   #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile) .wht-purse { min-height: 40px; }
@@ -2754,6 +2754,9 @@ body #gxse .gxse-strip li:not(.done):not(.cur) span { background: #f3e2c0; color
 .whm-lane .wht-stc { border-radius: 0; background: #fff6e5; } .whm-lane .whm-ten { box-shadow: inset 1px 0 0 #e6c9a0; }
 .whm-lane .whm-ga { background: #facd44; } .whm-lane .whm-gc { background: #72bc80; }
 #wht .whm-mk-cons { border-radius: 7px; border-color: #c8ecbd; }
+/* the two markers never cover each other: the conservation one keeps a marker's width from the appeal one, on the side it stands */
+.whm-lane .whm-mk-cons { left: max(calc(2px + (var(--i) + .5) * (100% - 4px) / var(--n)), calc(2px + (var(--a) + .5) * (100% - 4px) / var(--n) + 32px)); }
+.whm-lane .whm-mk-cons.whm-passed { left: min(calc(2px + (var(--i) + .5) * (100% - 4px) / var(--n)), calc(2px + (var(--a) + .5) * (100% - 4px) / var(--n) - 32px)); }
 .wht-goals { flex: 1 1 auto; min-width: 0; } .wht-goals[hidden], .wht-goalb[hidden] { display: none !important; }
 .whm-goals { display: flex; gap: 10px; }
 .whm-goal { flex: 0 1 auto; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center; padding: 3px 10px; border-radius: 7px; background: #fff6e5; color: #4a3540; font-size: var(--t2); line-height: 1.2; }
@@ -2913,13 +2916,14 @@ input[type=range] { accent-color: var(--leaf) !important; }
   /* ... or right under the five action cards, which keep one size through the whole turn */
   #wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts { flex: 0 1 auto; }
   #wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-slot { flex: 0 1 92px; height: 92px; }
+  #wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-act { align-content: safe center; }   /* a long reason below makes the cards lower: the name stays */
   #wht.wht-pc:not(.wht-sl) .wht-right > .wht-dock { justify-content: flex-start; align-content: flex-start; }
 }
 /* phone: the order stands over the cards of the market, where it stands in every other step */
 #wht.wht-ph.wht-mkton:not(.wht-v-disp) { grid-template-areas: "center" "mat" "top" "dock"; }
 @media (min-width: 720px) and (min-height: 520px) and (max-height: 899px) {   /* small laptop: the map needs the height, so a pen tile is one low row */
   #wht.wht-pc:not(.wht-sl) { --band: 72px; }
-  #wht.wht-pc:not(.wht-sl) .wht-boardwrap > .wht-mat { bottom: calc(var(--hch) + 14px); height: 66px; gap: 3px; }
+  #wht.wht-pc:not(.wht-sl) .wht-boardwrap > .wht-mat { bottom: calc(var(--hch) + 26px); height: 66px; gap: 3px; }
   #wht.wht-diet.wht-pc:not(.wht-sl) .wht-boardwrap > .wht-mat .wht-line { font-size: var(--t2) !important; }
   #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tok { min-height: 40px; height: 40px; padding: 0 16px; }
   #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile { height: 42px; padding: 2px 6px; grid-template-rows: auto auto; }
@@ -12326,6 +12330,7 @@ var WHP = (function () {
   function showEnd() {
     if (!G || !G.over) return;
     if ($('#wh-break')) { endAfter = true; return; }   // the last break's ceremony first, then the result
+    if (!opts.lesson && !opts.noSave) try { localStorage.setItem('wh-finished', '1'); } catch (e) { }
     if (WHP.onEnd) { var f = WHP.onEnd; return f(G); }
     var sc = WH.score(G), w = el('div', 'wh-result'), won = G.solo ? G.winner === 0 : (G.winner === H || (Array.isArray(G.winner) && G.winner.indexOf(H) >= 0));
     w.appendChild(el('h3', 'wh-rtitle', G.solo ? (won ? 'You won the solo game' : 'Not yet: the zoo needs a score of 0') : won ? 'You win' : seatName(Array.isArray(G.winner) ? G.winner[0] : G.winner) + ' wins'));
@@ -12383,14 +12388,16 @@ var WHP = (function () {
     cd.appendChild(el('p', 'wh-fstory', won ? 'The town keeps your land.' + (star ? ' Children queue for the ' + star + '.' : '') + (riv ? ' ' + riv + ' tips her hat: "Next year."' : '')
       : (riv ? riv + '\'s zoo came further this time. Warden Ada: "We plan better and go again."' : 'Warden Ada: "More animals, sooner. We go again."')));
     if (rt0) rt0.remove(); cd.appendChild(w);
-    ov.appendChild(cd); document.body.appendChild(ov);
-    again.onclick = function () { ov.remove(); if (!ch) return newGame(opts); if (ch.level) quick.lvl = ch.level; playWin(ch.game < 3 ? { game: ch.game + 1, total: sum, maps: ch.maps, box: WH.leftover(G) } : null); };
+    ov.appendChild(cd); document.body.appendChild(ov); if (window.WH3 && WH3.end) WH3.end(ov, G, H);   // ?look=3d: my finished zoo beside the score
+    again.onclick = function () { ov.remove(); if (!ch) return newGame(Object.assign({}, opts, { coach: 0 })); if (ch.level) quick.lvl = ch.level; playWin(ch.game < 3 ? { game: ch.game + 1, total: sum, maps: ch.maps, box: WH.leftover(G) } : null); };
     tt.onclick = function () { ov.remove(); title(); };
   }
 
   // ------------------------------------------------------------------ title, games, save
   function save() { if (opts.noSave || !G) return; try { localStorage.setItem('wh-save', WH.serialize(G)); } catch (e) { } }
   function hasSave() { try { var s = localStorage.getItem('wh-save'); return !!s && !WH.deserialize(s).over; } catch (e) { return false; } }   // a finished game is nothing to continue
+  function finished() { try { var s = localStorage.getItem('wh-save'); return !!localStorage.getItem('wh-finished') || !!(s && WH.deserialize(s).over); } catch (e) { return false; } }
+  function firstGame() { newGame({ sets: {}, rivals: 1, level: 'easy', first: 0, map: 'A', maps: dealMaps('A', 1, {}), coach: 1 }); }   // a newcomer's start: nothing to choose, the line under the table names the next move
   var quick = { n: 1, lvl: 'normal', len: 0, how: null, map: null, deal: null };   // real rules by default: the game ends when the tracks meet (REAL-GAME-DIFF.md); the 18-round house rule is no longer offered
   // the boxes a player can switch on: printed content only. Every one is on from the first visit; what the player switches off is remembered (new key: an old "off" was only the old default)
   var EXTRA = [['guests', 'Guests'], ['maps', 'New maps'], ['redrawn', 'Redrawn maps'], ['pack', 'Five plots'], ['wing', 'Sea Wing']];
@@ -12424,7 +12431,14 @@ var WHP = (function () {
       ct.onclick = function () { sfx('select'); go(); load(WH.deserialize(localStorage.getItem('wh-save')), {}); };
       big.appendChild(ct);
     }
-    var st = el('button', 'wh-primary wh-big' + (cont ? ' wh-big2' : ' wh-pulse'), 'Play'); st.id = 'wh-start'; st.type = 'button'; if (!cont) st.setAttribute('data-gx-primary', '');
+    var fresh = !finished();   // never finished a game: "First game" leads, Play waits below it
+    if (fresh) {
+      var fg = el('button', 'wh-primary wh-big' + (cont ? ' wh-big2' : ' wh-pulse'), 'First game'); fg.id = 'wh-first'; fg.type = 'button'; if (!cont) fg.setAttribute('data-gx-primary', '');
+      fg.appendChild(el('small', 'wh-withx', 'Easy, basic map'));
+      fg.onclick = function () { sfx('select'); go(); firstGame(); };
+      big.appendChild(fg);
+    }
+    var st = el('button', 'wh-primary wh-big' + (cont || fresh ? ' wh-big2' : ' wh-pulse'), 'Play'); st.id = 'wh-start'; st.type = 'button'; if (!cont && !fresh) st.setAttribute('data-gx-primary', '');
     if (cont) st.textContent = 'Play a new game';
     st.appendChild(el('small', 'wh-withx', extraWord(quick.sets)));
     st.onclick = function () { sfx('select'); playWin(); };
@@ -12492,7 +12506,7 @@ var WHP = (function () {
     };
     mw.appendChild(seg('Zoo map', [['first', 'Basic'], ['deal', 'Deal two'], ['row', 'Shared row'], ['pick', 'All']], quick.how, function (v) { quick.how = v; cards(); }));
     mw.appendChild(note); mw.appendChild(box); cards();
-    if (innerWidth < 720) op.insertBefore(mw, xa); else w.appendChild(mw);   // phone: the map choice stands before the extra boxes, above Start
+    if (innerWidth < 720) [mw, xl, xa].forEach(function (e) { op.insertBefore(e, xb); }); else w.appendChild(mw);   // phone: rivals, level and map above Start; the extra boxes after them
     op.appendChild(el('p', 'wh-solo', 'The game ends when somebody\'s appeal and conservation markers meet.'));
     var qb = el('button', 'wh-primary', ch ? 'Start game ' + ch.game + ' of 3' : 'Start game'); qb.id = 'wh-qstart'; qb.type = 'button';
     qb.onclick = function () { var cg = quick.n || !(ch || quick.three) ? null : { game: ch ? ch.game : 1, total: ch ? ch.total : 0, maps: (ch ? ch.maps : []).concat(quick.how === 'deal' ? quick.deal : [quick.map]), box: ch ? ch.box : null, sets: quick.sets }; try { GX.close(); } catch (e) { } T.hidden = true; document.body.classList.remove('wh-titleon'); quick.deal = null; quick.how = quick.how === 'first' ? 'deal' : quick.how; try { localStorage.setItem('wh-played', '1'); } catch (e) { } if (row) { row.maps[0] = quick.map; var rest = row.left.filter(function (m) { return m !== quick.map; }); row.after.forEach(function (s) { row.maps[s] = rest.splice(Math.floor(Math.random() * rest.length), 1)[0]; }); }
@@ -12526,7 +12540,7 @@ var WHP = (function () {
     for (var i = 1; i < n; i++) seats.push({ ai: o.level || 'easy', name: RIVALS[i - 1] });
     var go = { players: n, seats: seats, seed: o.seed || (Date.now() % 100000) + 1, map: o.map || 'A' }; if (o.first != null) go.first = o.first === 'random' ? Math.floor(Math.random() * n) : o.first; if (o.maps) go.maps = o.maps; if (o.meet) go.meet = o.meet; if (o.roundLim) go.roundLim = o.roundLim;
     if (n === 1) go.solo = o.level || 'easy'; if (o.friendly) go.friendly = true; if (o.sets) go.sets = o.sets; if (o.chal && o.chal.box) go.box = o.chal.box;
-    var g = WH.newGame(go); if (o.chal) g.chal = { game: o.chal.game, total: o.chal.total, maps: o.chal.maps, level: o.level, sets: o.chal.sets };
+    var g = WH.newGame(go); if (o.coach) g.coach = 1; if (o.chal) g.chal = { game: o.chal.game, total: o.chal.total, maps: o.chal.maps, level: o.level, sets: o.chal.sets };
     load(g, o);
   }
   function load(g, o) {
@@ -13195,11 +13209,11 @@ var WH_PLACE = (function () {
   function Scene(o) {
     var out = [], used = [];
     var wet = o.wet || [], free = function (x, y, w, h) { return !wet.some(function (q) { return y > q[0] && y - Math.min(h, 30) < q[1]; }) && y > (o.sky || -1e9) && o.f.clear(x - w, y - h, x + w, y + 7) && !used.some(function (u) { return x - w < u[2] && x + w > u[0] && y - Math.min(h, 34) < u[3] && y + 6 > u[1]; }); };
-    var api = { put: function (x, y, q, k) { k = k || 1; var w = q[0] * k, h = q[1] * k; if (!free(x, y, w, h)) return false; used.push([x - w, y - Math.min(h, 34), x + w, y + 6]); out.push([y, q[2](x, y, k)]); return true; },
+    var api = { put: function (x, y, q, k) { k = k || 1; var w = q[0] * k, h = q[1] * k; if (!free(x, y, w, h)) return false; used.push([x - w, y - Math.min(h, 34), x + w, y + 6]); out.push([y, q[2](x, y, k), Object.keys(Q).filter(function (n) { return Q[n] === q; })[0], x, k]); return true; },
       // around (x, y): try near places until it fits, so the big pieces of a region always appear
       near: function (x, y, q, k) { for (var r = 0; r < 130; r += 12) for (var a = 0; a < 10; a++) if (api.put(x + Math.cos(a * .628) * r * (o.wide ? 1.6 : 1), y + Math.sin(a * .628) * r * .8, q, k)) return true; return false; },
       fill: function (x0, y0, x1, y1, sx, sy, seed, wish) { var r = rng(seed), n = 0; for (var y = y0; y <= y1; y += sy, n++) for (var x = x0 + (n % 2) * sx * .5; x < x1; x += sx) { var X = x + (r() - .5) * sx * .55, Y = y + (r() - .5) * sy * .5, w = wish[Math.floor(r() * wish.length)], k = .78 + r() * .42; api.put(X, Y, w, k); } },
-      svg: function () { return out.sort(function (a, b) { return a[0] - b[0]; }).map(function (q) { return q[1]; }).join(''); } };
+      svg: function () { var d = o.look3 && WH3.valley(out, o); if (d) return d; o.look3 = 0; return out.sort(function (a, b) { return a[0] - b[0]; }).map(function (q) { return q[1]; }).join(''); } };
     return api;
   }
   var one = function (k, w, h) { return [w, h, function (x, y, s) { return at(x, y, s, x % 2 > 1 ? -1 : 1, E(0, 0, w * .9, 5, SH) + AN[k]()); }]; };
@@ -13213,7 +13227,8 @@ var WH_PLACE = (function () {
     deer: one('deer', 34, 82), zebra: one('zebra', 38, 72), giraffe: one('giraffe', 34, 112), elephant: one('elephant', 44, 66), lion: one('lion', 40, 58), tiger: one('tiger', 40, 48), flamingo: one('flamingo', 24, 84), penguin: one('penguin', 19, 64), bear: one('bear', 40, 48), tortoise: one('tortoise', 34, 34), croc: one('croc', 54, 26), ape: one('ape', 30, 62), goat: one('goat', 30, 62),
     penDeer: [74, 96, function (x, y, k) { return pen(x, y - 36 * k, 72 * k, '#b9d987', 'deer', .62 * k); }], penGoat: [66, 88, function (x, y, k) { return pen(x, y - 32 * k, 64 * k, '#e3d498', 'goat', .66 * k); }], penTort: [66, 78, function (x, y, k) { return pen(x, y - 32 * k, 64 * k, '#dae09a', 'tortoise', .8 * k); }], penZebra: [76, 96, function (x, y, k) { return pen(x, y - 37 * k, 74 * k, '#e7d28d', 'zebra', .66 * k); }], penTiger: [76, 90, function (x, y, k) { return pen(x, y - 37 * k, 74 * k, '#a6cc7d', 'tiger', .72 * k); }], penBear: [80, 98, function (x, y, k) { return pen(x, y - 39 * k, 78 * k, '#dcecf3', 'bear', .74 * k); }], penEmpty: [58, 62, function (x, y, k) { return pen(x, y - 28 * k, 56 * k, '#c2de90'); }] };
 
-  function build(o) { o.f = field(o); var m = null; o.under = function () { return m || (m = o.draw(o)); }; o.over = function () { return ''; }; return o; }
+  function build(o) { o.f = field(o); var m = null; o.under = function () { var d3 = !!(window.WH3 && WH3.valley); if (d3 && !o.look3) m = null; o.look3 = d3; return m || (m = o.draw(o)); };   // ?look=3d (valley3d.js): the same plan, the pieces as models
+   o.over = function () { return ''; }; return o; }
   function mottle(o, x0, y0, x1, y1, c, seed, n) { var r = rng(seed), s = ''; for (var i = 0; i < n; i++) s += E(x0 + r() * (x1 - x0), y0 + r() * (y1 - y0), 26 + r() * 60, 8 + r() * 14, c); return s; }
 
   /* ================= laptop: 2048 x 1000 ================= */
@@ -13255,7 +13270,7 @@ var WH_PLACE = (function () {
       c.fill(1390, 200, 2460, 470, 74, 46, 53, [Q.acacia, Q.dry, Q.dry, Q.rock, Q.acacia]); c.fill(716, 206, 1340, 470, 54, 42, 59, [Q.snowpine, Q.snowpine, Q.snowrock, Q.snowpine]); c.fill(-420, 200, 680, 470, 56, 42, 61, [Q.blossom, Q.tree, Q.tree2, Q.bush, Q.flowers, Q.blossom]);
       for (i = 0; i < 26; i++) { var x = 20 + i * 78 + r() * 30; if (x < 690 || x > 1350) c.put(x, i % 2 ? 612 : 486, [12, 24, function (x, y) { return reed(x, y); }]); }
       s += boat(330, 540, .95) + boat(1560, 546, .8);
-      return s + c.svg() + gate(92, 260, .92);
+      s += c.svg(); return s + (o.look3 ? '' : gate(92, 260, .92));
     } });
 
   /* ================= phone: 402 wide, bottom to top ================= */
@@ -13283,7 +13298,7 @@ var WH_PLACE = (function () {
       W.forEach(function (w, k) { var a = REG[k], e = k < 5 ? REG[k + 1] : 15, n = e - a; w.forEach(function (q, j) { var i = a + Math.min(n - 1, Math.round((j + .4) * n / w.length)); c.near(side(i), ty(i) + 40, q[0], q[1]); }); });
       var F = [[Q.tree, Q.tree2, Q.bush, Q.flowers, Q.flowers], [Q.bush, Q.tree2, Q.flowers, Q.autumn], [Q.pine, Q.dark, Q.pine, Q.tree, Q.bush], [Q.acacia, Q.dry, Q.rock, Q.dry], [Q.snowpine, Q.snowpine, Q.snowrock], [Q.blossom, Q.tree, Q.bush, Q.flowers, Q.tree2]];
       F.forEach(function (w, k) { c.fill(-20, (k < 5 ? edge[k + 1] : 60) + 64, 430, (k ? edge[k] : TH + 40) - 44, 48, 40, 81 + k, w); });
-      return s + c.svg() + gate(201, 104, .8);
+      s += c.svg(); return s + (o.look3 ? '' : gate(201, 104, .8));
     } });
   return { wide: wide, tall: tall, animal: animal, people: people,
     kit: { S: S, P: P, R: R, E: E, L: L, at: at, rng: rng, SH: SH, tree: tree, pine: pine, acacia: acacia, bush: bush, rock: rock, flowers: flowers, reed: reed, hut: hut, kiosk: kiosk, tent: tent, glass: glass, hall: hall, wheel: wheel, gate: gate, manor: manor, peak: peak, cloud: cloud, wave: wave, boat: boat, snowman: snowman } };   // for the backdrops of the stage (stagezoo.js)
@@ -13879,7 +13894,7 @@ var WHM = (function () {
       r.appendChild(el('b', 'whm-lname', s === me ? 'You' : who(G, s).split(' ').pop()));
       var cs = el('div', 'wht-stcells'); cs.setAttribute('data-rk', 'race-' + s); cs.style.setProperty('--n', end + 1);
       for (var i = 0; i <= end; i++) cs.appendChild(el('i', 'wht-stc' + (i <= ap && ap ? ' whm-ga' : '') + (i >= at && at < end ? ' whm-gc' : '') + (i % 10 === 0 && i ? ' whm-ten' : '')));
-      [['appeal', Math.min(end, ap), p.appeal], ['cons', at, p.cons]].forEach(function (k) { var m = el('b', 'wht-stmk wht-mk' + s + ' whm-mk-' + k[0], String(k[2])); m.style.setProperty('--i', k[1]); m.setAttribute('data-k', 'mk-' + k[0] + '-' + s); cs.appendChild(m); });
+      [['appeal', Math.min(end, ap), p.appeal], ['cons', at, p.cons]].forEach(function (k) { var m = el('b', 'wht-stmk wht-mk' + s + ' whm-mk-' + k[0], String(k[2])); m.style.setProperty('--i', k[1]); if (k[0] === 'cons') { m.style.setProperty('--a', Math.min(end, ap)); if (at < ap) m.classList.add('whm-passed'); } m.setAttribute('data-k', 'mk-' + k[0] + '-' + s); cs.appendChild(m); });
       r.appendChild(cs); r.appendChild(el('span', 'whm-gap', vp < 0 ? -vp + ' to go' : vp ? vp + ' past' : 'met')); b.appendChild(r);
     });
     return b;
@@ -14640,8 +14655,8 @@ var WHT = (function () {
     if (nw) return nw;
     if (k === 'turn' && !U.act) {
       if (G.endLeft >= 0 && G.endBy != null && !P.xpick && !G.solo) return 'Pick an action: this is your last turn';
-      if (DIET) { if (peek) return 'Your hand: tap the pile to put it away'; if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Pick an action: Sponsors can take money' : 'Pick an action: its number is its strength'; }
-      if (G.turn < 2 * G.n && !(window.WHL && WHL.cur && WHL.cur())) return 'Pick an action: its number is its strength';
+      if (DIET && !(G.coach && !peek && !P.xpick)) { if (peek) return 'Your hand: tap the pile to put it away'; if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Pick an action: Sponsors can take money' : 'Pick an action: its number is its strength'; }
+      if (!G.coach && G.turn < 2 * G.n && !(window.WHL && WHL.cur && WHL.cur())) return 'Pick an action: its number is its strength';
       var a = suggest(G, P), an = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; })[0];
       if (a === 'animals') return fit('Pick Animals: an empty pen is waiting');
       if (a === 'build') return an ? 'Pick Build: your animal needs a pen' : 'Pick Build: animals need a pen first';
@@ -15441,11 +15456,11 @@ var WHBX = (function () {
 </script>
 <script>
 /* ?look=3d: the zoo map as a model in 3D (trial, off by default). This little piece is all that every player loads: it fetches models/zoo3d.js
-   (three + clay3d.js + zoo3d.js + place3d.js, joined by build.py) only when the address asks for it. No WebGL, or no file: today's map stays. */
+   (three + clay3d.js + zoo3d.js + place3d.js + valley3d.js, joined by build.py) only when the address asks for it. No WebGL, or no file: today's map stays. */
 (function () { 'use strict';
   if (new URLSearchParams(location.search).get('look') !== '3d') return;
   try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
-  var s = document.createElement('script'); s.src = 'models/zoo3d.js?v=bfde7874'; s.async = true; document.head.appendChild(s);
+  var s = document.createElement('script'); s.src = 'models/zoo3d.js?v=b854701b'; s.async = true; document.head.appendChild(s);
 })();
 
 </script>
@@ -15460,7 +15475,7 @@ var WHBX = (function () {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'bca9b45bac6d43dc9d9570c6bdaeed4d', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'da0eae00dc053354c5c77395569b1046', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
