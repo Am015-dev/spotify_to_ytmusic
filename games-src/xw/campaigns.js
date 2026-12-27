@@ -7,7 +7,7 @@ const CAMPS={};let CST0={};
 function cpDraw(k,fn){const old=G;G={rng:(old?old.rng^0x5bd1e995:freshSeed())>>>0,ms:{k,D:0,A:1},ex:Object.assign({},CST0.ex),fac:MSN[k].facs.slice(),ships:[],toks:[],pts:[0,0],players:[{},{}],log:[]};try{return fn()}finally{if(old)old.rng=G.rng;G=old}}
 const uniqs=l=>l.flatMap(e=>[PILOTS[e.p]].concat(e.u.map(u=>UPGRADES[u]))).filter(X=>X.uniq);
 // the open slots of a ship with these cards: does one more fit?
-function cardFits(p,us,x,ex){if(us.includes(x)||!upgradesFor(p,ex).concat(Object.keys(UPGRADES).filter(k=>us.some(u=>addedSlots(UPGRADES[u]).some(sl=>slotFits(sl,UPGRADES[k]))))).includes(x))return false;const U=UPGRADES[x];if(U.minPs&&PILOTS[p].ps<U.minPs||U.ship&&U.ship!==PILOTS[p].ship||U.only&&!U.only(PILOTS[p])||U.takes||U.rm||U.must)return false;
+function cardFits(p,us,x,ex){if(us.includes(x)||!upgradesFor(p,ex).concat(Object.keys(UPGRADES).filter(k=>us.some(u=>addedSlots(UPGRADES[u]).some(sl=>slotFits(sl,UPGRADES[k]))))).includes(x))return false;const U=UPGRADES[x];if(U.minPs&&PILOTS[p].ps<U.minPs||U.ship&&U.ship!==PILOTS[p].ship||U.only&&!U.only(PILOTS[p],SHIPS[PILOTS[p].ship])||U.takes||U.rm||U.must)return false;
   const open=PILOTS[p].u.concat(us.flatMap(u=>addedSlots(UPGRADES[u])));for(const u of us){const i=open.findIndex(sl=>slotFits(sl,UPGRADES[u]));if(i>=0)open.splice(i,1)}return open.some(sl=>slotFits(sl,U))}
 const cheapOf=p=>cheapest(PILOTS[p].ship)||p,cName=e=>PILOTS[e.p].n,ofLog=(st,k)=>st.log.find(l=>l.k===k);
 function campNew(k,side){const st={k,side,log:[],todo:[]};CST0=st;st.ex=Object.assign({},typeof UI!=='undefined'&&UI.ex||{},{[CAMPS[k].box]:1},...(MSN[CAMPS[k].keys[0]].with||[]).map(b=>({[b]:1})));CAMPS[k].start(st);campRun(st);return st}

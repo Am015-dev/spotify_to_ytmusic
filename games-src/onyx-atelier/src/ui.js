@@ -687,7 +687,7 @@ var UI = (function () {
       (W.colour > 90 ? '' : '<div><span>One colour (' + NAME[bc.c] + ')</span><b>' + bc.v + '/' + W.colour + '</b>' + bar(bc.v, W.colour) + '</div>') + '</div>' +
       '<h3>Gems ' + E.held(P) + '/' + lim().hand + ' · Favours ' + P.fav + '</h3><div class="pcols">';
     E.toks(g).forEach(function (c) { h += '<div class="pc">' + OART.gm(c) + '<b>' + P.t[c] + '</b><span>' + (c === 'p' || c === 'o' || c === 'v' ? '&nbsp;' : '+' + (b[c] || 0) + ' bonus') + '</span></div>'; });
-    h += '</div><h3>Jewels owned: ' + P.cards.length + '</h3><p>Each jewel gives a permanent discount in its colour.</p>';
+    h += '</div><h3 data-case="' + p + '">Jewels owned: ' + P.cards.length + '</h3><p>Each jewel gives a permanent discount in its colour.</p>';
     h += '<h3>Kept jewels ' + P.res.length + '/' + E.resLim(P, g) + '</h3>';
     if (!P.res.length) h += '<p>None.</p>';
     else if (me) { h += '<div class="pats">'; P.res.forEach(function (id, i) { var c = E.card(id); h += '<button class="' + cardCls(id) + (E.price(P, id).ok && human() ? ' can' : '') + '" style="--cw:70px;--ch:92px" data-r="' + i + '" aria-label="' + esc(cardLabel(id)) + '">' + cardHtml(id) + '</button>'; }); h += '</div><p>Tap a kept jewel to buy it.</p>'; }
