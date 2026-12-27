@@ -66,11 +66,11 @@ var WHM = (function () {
       WH.API.projectsInPlay(G).forEach(function (pid) {
         var pr = WH.CARD[pid], w = wants(G, seat, pr), sl = G.slots[pid] || [];
         var x = part('button', 'whm-proj'); x.setAttribute('data-mz', pid); var hd = el('span', 'whm-ph2'), ic = icon(pr.icon); if (ic) hd.appendChild(ic); hd.appendChild(el('b', '', WHR.nm(pid))); x.appendChild(hd);
-        x.appendChild(el('span', 'whm-want', pr.kind === 'release' ? 'set one free: ' + w[0] : w[0] + ': you ' + w[1]));
+        x.appendChild(el('span', 'whm-want', pr.kind === 'release' ? 'one leaves your zoo: ' + w[0] : 'count ' + w[0] + ': you ' + w[1]));
         var lv = el('span', 'whm-lvs');
         pr.slots.forEach(function (q, j) {
           var l = el('span', 'whm-lv' + (sl[j] === -1 ? ' whm-shut' : sl[j] != null ? ' whm-took' : w[1] != null && w[1] >= q.need && sl.indexOf(seat) < 0 ? ' whm-open' : '')); if (sl[j] != null && sl[j] >= 0) l.style.setProperty('--sc', COL[sl[j]]);
-          l.appendChild(el('small', '', (pr.kind === 'release' ? 'size ' : '') + q.need)); var g = el('b', '', '+' + q.cp); g.appendChild(WHR.ic('cons')); l.appendChild(g); lv.appendChild(l);
+          l.appendChild(el('small', '', pr.kind === 'release' ? 'size ' + q.need + (q.need === 4 ? '+' : q.need === 2 ? '-' : '') : String(q.need))); var g = el('b', '', '+' + q.cp); g.appendChild(WHR.ic('cons')); l.appendChild(g); lv.appendChild(l);
         });
         x.appendChild(lv); pj.appendChild(x);
       });
