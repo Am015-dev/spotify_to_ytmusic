@@ -1,0 +1,126 @@
+{
+ "box": "x5",
+ "name": "Large ship: transport",
+ "printed": 20,
+ "in_source": 20,
+ "cards": [
+  {
+   "key": "h_cast",
+   "name": "Dead Transmitter",
+   "deck": "oxen fore",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "You cannot jam. Action: roll 1 attack die; on a hit, flip this card facedown.",
+   "source": "photo"
+  },
+  {
+   "key": "h_stab",
+   "name": "Worn Stabilizers",
+   "deck": "oxen fore",
+   "kind": "damage, Ship",
+   "copies": 2,
+   "text": "After a bank maneuver you suffer 1 damage. Action: roll 1 attack die; on a hit, flip this card facedown.",
+   "source": "photo"
+  },
+  {
+   "key": "h_direct",
+   "name": "Direct Hit, hull",
+   "deck": "oxen fore",
+   "kind": "damage, Ship",
+   "copies": 4,
+   "text": "This card counts as 2 damage against the hull.",
+   "source": "photo"
+  },
+  {
+   "key": "h_deck",
+   "name": "Open Deck",
+   "deck": "oxen fore",
+   "kind": "damage, Ship",
+   "copies": 2,
+   "text": "One of your upgrade cards cannot be used. 2 energy: flip this card facedown.",
+   "source": "photo"
+  },
+  {
+   "key": "h_drive",
+   "name": "Drive Power Lost",
+   "deck": "oxen fore",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "You must spend 1 energy to take an action.",
+   "source": "photo"
+  },
+  {
+   "key": "h_pod",
+   "name": "Bridge in Panic",
+   "deck": "oxen aft",
+   "kind": "damage, Ship",
+   "copies": 2,
+   "text": "A friendly small or large ship takes 1 stress token. Then the enemy may stress another one. Then flip this card facedown.",
+   "source": "photo"
+  },
+  {
+   "key": "h_eng",
+   "name": "Engine Damage",
+   "deck": "oxen aft",
+   "kind": "damage, Ship",
+   "copies": 3,
+   "text": "Speed plus your engine damage cards is 5 or more: no action.",
+   "source": "photo"
+  },
+  {
+   "key": "h_proj",
+   "name": "Weak Projector",
+   "deck": "oxen aft",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "You cannot reinforce unless you have 3 energy.",
+   "source": "photo"
+  },
+  {
+   "key": "h_cowl",
+   "name": "Cracked Cowling",
+   "deck": "oxen aft",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "Recover gives back at most 2 shields and still costs all energy.",
+   "source": "photo"
+  },
+  {
+   "key": "h_leak",
+   "name": "Energy Leak",
+   "deck": "oxen aft",
+   "kind": "damage, Ship",
+   "copies": 3,
+   "text": "You gain 1 energy less after every maneuver.",
+   "source": "photo"
+  }
+ ],
+ "dial_energy_by_speed": {
+  "note": "energy gained per maneuver; straight and bank are printed separately; all maneuvers white",
+  "values": {
+   "1": {
+    "straight": 3,
+    "bank": 2
+   },
+   "2": {
+    "straight": 2,
+    "bank": 1
+   },
+   "3": {
+    "straight": 1
+   },
+   "4": {
+    "straight": 0
+   }
+  },
+  "source": "photo"
+ },
+ "ship": {
+  "key": "oxen",
+  "hull": 8,
+  "shields": 4,
+  "energy": 4,
+  "source": "photo"
+ },
+ "unknown": []
+}

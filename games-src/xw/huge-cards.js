@@ -1,14 +1,15 @@
-// ---------- the ships and cards of the five big-ship boxes (rules in huge.js). Numbers as published; marked OURS in huge.js: dial energy, gun arcs ----------
-// energy per speed is not public: the slower, the more (3, 2, 1, 0)
-const hugeDial=no1=>[1,2,3,4].flatMap(s=>(s>2?[0]:s===1&&no1?[-1,1]:[-1,0,1]).map(d=>({s,t:d?'B':'S',d,c:'w',hg:1,e:4-s})));
-const HUGE=(o)=>Object.assign({huge:1,base:'L',atk:0,agi:0,title:1,arc:'T',nw:'huge: two sections, energy, slow turns',dial:hugeDial()},o);
+// ---------- the ships and cards of the five big-ship boxes (rules in huge.js). Numbers as printed (content/*.json); OURS: gun arcs; the Trader cruiser is off offer ----------
+// energy per speed, straight and bank printed apart; null = the dial has no such maneuver
+const hugeDial=(S,B)=>[1,2,3,4].flatMap(s=>[-1,0,1].flatMap(d=>{const e=d?B[s-1]:S[s-1];return e==null?[]:[{s,t:d?'B':'S',d,c:'w',hg:1,e}]}));
+const LONGDIAL=hugeDial([null,3,2,1],[3,2]),MARDIAL=hugeDial([3,3,2,2],[3,2]);
+const HUGE=(o)=>Object.assign({huge:1,base:'L',atk:0,agi:0,title:1,arc:'T',nw:'huge: two sections, energy, slow turns',dial:hugeDial([3,2,1,0],[3,2])},o);
 Object.assign(SHIPS,{
-  oxen:HUGE({n:'Ox transport',model:'oxen',ex:'x5',fac:0,hull:8,sh:4,energy:4,ep:2,acts:['RV','RI','CO','JS']}),
-  longf:HUGE({n:'Longbow frigate, bow',model:'longf',ex:'x6',fac:0,two:'longa',atk:4,prim:[3,5],gun:'W',hull:8,sh:5,ep:3,acts:['CO','TL'],dial:hugeDial(1)}),
-  longa:HUGE({n:'Longbow frigate, stern',model:'longa',ex:'x6',fac:0,aft:1,hull:8,sh:3,energy:5,ep:0,acts:['RV','RI'],dial:hugeDial(1)}),
-  marf:HUGE({n:'Marauder frigate, bow',model:'marf',ex:'x11',fac:1,two:'mara',atk:4,prim:[1,3],gun:'F',hull:8,sh:6,ep:3,acts:['RV','RI']}),
-  mara:HUGE({n:'Marauder frigate, stern',model:'mara',ex:'x11',fac:1,aft:1,hull:8,sh:4,energy:6,ep:0,acts:['TL','CO']}),
-  brood:HUGE({n:'Brood carrier',model:'brood',ex:'x15',fac:1,hull:9,sh:5,energy:4,ep:2,acts:['CO','RV','RI','TL']}),
+  oxen:HUGE({n:'Ox transport',model:'oxen',ex:'x5',fac:0,hull:8,sh:4,energy:4,ep:2,acts:['RV','RI','CO','JS'],dial:hugeDial([3,2,1,0],[2,1])}),
+  longf:HUGE({n:'Longbow frigate, bow',model:'longf',ex:'x6',fac:0,two:'longa',atk:4,prim:[3,5],gun:'W',hull:8,sh:5,ep:3,acts:['CO','TL'],dial:LONGDIAL}),
+  longa:HUGE({n:'Longbow frigate, stern',model:'longa',ex:'x6',fac:0,aft:1,hull:8,sh:3,energy:5,ep:0,acts:['RV','RI'],dial:LONGDIAL}),
+  marf:HUGE({n:'Marauder frigate, bow',model:'marf',ex:'x11',fac:1,two:'mara',atk:4,prim:[2,4],gun:'F',hull:8,sh:6,ep:3,acts:['RV','RI'],dial:MARDIAL}),
+  mara:HUGE({n:'Marauder frigate, stern',model:'mara',ex:'x11',fac:1,aft:1,hull:8,sh:4,energy:6,ep:0,acts:['TL','CO'],dial:MARDIAL}),
+  brood:HUGE({n:'Brood carrier',model:'brood',ex:'x15',fac:1,hull:9,sh:5,energy:4,ep:2,acts:['CO','RV','RI','TL'],dial:hugeDial([3,2,1,1],[2,1])}),
   trader:HUGE({n:'Trader cruiser',model:'trader',ex:'x20',fac:2,hull:10,sh:4,energy:4,ep:2,acts:['JS','RV','RI','TL']})});
 for(const k of ['oxen','brood','trader'])SHIPS[k+'_a']=HUGE({n:SHIPS[k].n+', stern',model:k+'_a',ex:SHIPS[k].ex,fac:SHIPS[k].fac,hull:SHIPS[k].hull,sh:SHIPS[k].sh,ep:0,acts:[]});
 addBox('x5',{oxcrew:{n:'Ox transport',ship:'oxen',ps:3,pts:30,u:['C','C','Cg','Cg','Cg']},oxen_a:{n:'Ox stern',ship:'oxen_a',ps:3,pts:0,u:[],hid:1}},{
@@ -64,7 +65,7 @@ addBox('x15',{broodc:{n:'Brood carrier',ship:'brood',ps:2,pts:40,u:['C','C','Hp'
   t_dirge:{n:'Dirge of Night',slot:'Ti',pts:4,ship:'brood',huge:1,uniq:1,t:'Ships you launch have pilot skill 8 until the end of the round.'},
   t_gates:{n:'Open Gates',slot:'Ti',pts:2,ship:'brood',huge:1,uniq:1,t:'You may launch up to 4 ships at once.'},
   t_quiet:{n:'Quiet Threat',slot:'Ti',pts:6,ship:'brood',huge:1,uniq:1,t:'Once a round, after you lock a ship, you may remove 1 focus token, evade token or lock from it.'}});
-addBox('x20',{trader1:{n:'Trader cruiser',ship:'trader',ps:1,pts:35,u:['C','C','Hp','Tm','Cg','Cg','Cg']},trader_a:{n:'Trader stern',ship:'trader_a',ps:1,pts:0,u:[],hid:1}},{
+addBox('x20',{trader1:{n:'Trader cruiser',ship:'trader',ps:1,pts:35,u:['C','C','Hp','Tm','Cg','Cg','Cg'],hid:1},trader_a:{n:'Trader stern',ship:'trader_a',ps:1,pts:0,u:[],hid:1}},{
   u_heavyt:{n:'Heavy Laser Turret',slot:'Hp',pts:5,ship:'trader',huge:1,en:2,t:'Attack (2 energy): attack 4, range 2-3, in any direction.',wpn:WPN(4,[2,3],{cost:2,arc:'T'})},
   u_quarter:{n:'Quartermaster',slot:'C',pts:2,huge:1,ships:['trader','longf'],uniq:1,t:'At the end of the round, you may spend 1 energy to swap one of your crew or team cards for another that costs as much or less.'},
   t_queen:{n:'Trade Queen',slot:'Ti',pts:2,ship:'trader',huge:1,uniq:1,addSlots:['C','Tm'],rm1:'Cg',t:'You gain a crew slot and a team slot and lose a cargo slot.'},
@@ -156,7 +157,7 @@ on('startCombat',(s,k)=>{if(s.clampR===G.round)s.flags.noAtk=true;k()});
 BOXPAGES.push((mv,pic,H)=>[{id:'epic',title:'Epic battle: huge ships',size:[112,56],blocks:[
   ['line','300 points a side on a table twice as wide. Each side brings 2 to 5 epic points of huge ships. Pick <b>Epic battle</b> as the battle size.'],
   ['row',pic('oxen'),'Two sections','A bow and a stern. You aim at one of them, never across the middle of the ship.'],
-  ['heading','Its turn'],['line','Huge ships move after all others, and only slowly. No focus, evade or stress tokens, and no free actions.'],['line','<b>Energy</b>: a slow move gives more: 3, 2, 1 or 0. Charge your guns with it, use cards or recover shields.'],
+  ['heading','Its turn'],['line','Huge ships move after all others, and only slowly. No focus, evade or stress tokens, and no free actions.'],['line','<b>Energy</b>: each move gives some, a slow one more. Charge your guns with it, use cards or recover shields.'],
   ['line','<b>In the way</b>: a small or large ship it ends on is destroyed. An obstacle costs a faceup damage card.']]},
  {id:'epic2',title:'Epic battle: guns and damage',size:[112,56],blocks:[
   ['line','<b>Every gun fires once</b> a round: the primary weapon and each charged hardpoint.'],['line','<b>Range 4 and 5</b> exist for some guns. Against a primary weapon the defender rolls 2 or 3 dice more there.'],

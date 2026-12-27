@@ -6,7 +6,7 @@ addBox('x16',{
   gammav:{n:'Gauntlet Squadron Veteran',ship:'maul',ps:5,pts:19,u:['T','Tp','Tp','Ms','Ms','Bo']},
   ashfall:{n:'"Ashfall"',ship:'maul',ps:3,pts:17,u:['Tp','Tp','Ms','Ms','Bo'],uniq:1,ab:'ashfall',t:'When you reveal your maneuver or after you take an action, you may use the action of one of your bomb cards for free.'},
   tineace:{n:'Tine Squadron Ace',ship:'trident',ps:6,pts:34,u:['T','Ca','Ms']},
-  vessane:{n:'Vessane Roe',ship:'trident',ps:7,pts:35,u:['T','Ca','Ms'],uniq:1,ab:'vessane',t:'When you are dealt a faceup damage card, draw 3, resolve the one you choose and discard the others.'},
+  vessane:{n:'Vessane Roe',ship:'trident',ps:7,pts:35,u:['T','Ca','Ms'],uniq:1,ab:'vessane',t:'When your attack deals a faceup damage card, draw 3 instead, deal the one you choose and discard the others.'},
   countess:{n:'Countess Ilvane',ship:'trident',ps:5,pts:34,u:['T','Ca','Ms'],uniq:1,ab:'countess',t:'When you reveal a straight maneuver, you may fly it as a K-turn of the same speed and colour.'}},{
   t_x7:{n:'Racing Refit',slot:'Ti',pts:-2,ship:'trident',rm:['Ca','Ms'],t:'You lose your cannon and missile slots. After a speed 3, 4 or 5 maneuver that touches nothing, you may take a free evade action. Costs -2 points.'},
   t_xd:{n:'Gunboat Refit',slot:'Ti',pts:0,ship:'trident',t:'Once per round, after an attack with a cannon of 3 points or less, you may attack with your primary weapon.'},
@@ -17,7 +17,6 @@ on('usedUp',(s,u)=>{if(UPGRADES[u.id].slot==='T'&&pilotHas(s,'tovar')&&!once(s,'
 {const BM=['PM','PN','PC'],go=(s,k)=>{if(!pilotHas(s,'ashfall')||s.flags.bombed||!freeActs(s,a=>BM.includes(a.a)).length)return k();offerFree(s,a=>BM.includes(a.a),'ashfall',s.name,'Use the action of a bomb card for free?',ok=>{if(ok)mark('ashfall');k()})};
 on('reveal',(s,R,k)=>go(s,k));on('acted',(s,a,was,k)=>BM.includes(a)||G.phase==='combat'||!s.moved?k():go(s,k))}
 on('reveal',(s,R,k)=>{if(!pilotHas(s,'countess')||R.m.t!=='S'||!R.m.s)return k();const x=Object.assign({},R.m,{t:'K'}),b=B(s),go=()=>{R.m=x;mark('countess')};if(isHuman(s.side))return ask(s.side,'countess',s.name,`Fly ${mText(R.m)} as a K-turn?`,[{k:'n',l:'Keep it straight',p:finalPose(s,b,R.m),b},{k:'y',l:'Turn back at the end',p:finalPose(s,b,x),b}],a=>{if(a==='y')go();k()});if(aiBetter(s,x,R.m))go();k()});
-on('faceups',(n,d)=>pilotHas(d,'vessane')?3:n);
 on('flown',(s,m,green,k)=>{if(!up(s,'t_x7')||!m||m.s<3||s.bumped||s.rockHit||s.flags.deb)return k();offerFree(s,a=>a.a==='E','x7',UPGRADES.t_x7.n,`${s.name} may take a free evade action.`,ok=>{if(ok)mark('x7');k()},['E'])});
 on('afterAttack',(s,d,A,k)=>{if(!up(s,'t_xd')||!s.alive||A.w==='P'||once(s,'xd')||UPGRADES[s.ups[A.ups].id].slot!=='Ca'||UPGRADES[s.ups[A.ups].id].pts>3)return k();setOnce(s,'xd');bonusAttack(s,{},did=>{if(did)mark('xd');k()})});
 on('locks',(l,s)=>up(s,'m_long')?enemiesOf(s).filter(o=>!within(o,s,2)).map(o=>o.id):l);

@@ -440,8 +440,8 @@ function dealOne(d,faceup,src,inter,o,k){if(!d.token&&d.dmg.some(x=>x.up&&DAMAGE
       if(human(d.side))return ask(d.side,'brakk','Brakk',`${d.name} is dealt ${faceup?'a faceup card: '+DAMAGE[c].n+' ('+DAMAGE[c].t+')':'a facedown damage card'}. Discard it with Brakk (and recover 1 shield)? Brakk is then discarded.`,[{k:'y',l:'Discard it with Brakk'},{k:'n',l:'Keep Brakk for later'}],a=>a==='y'?use():keep());
       if(aiBrakk(d,c,faceup))return use()}
     keep()},d,C,!!inter)};
-  if(faceup&&o.varn&&src&&pilotHas(src,'varn')){const three=[hold(drawDamage()),hold(drawDamage()),hold(drawDamage())];
-    const pick=j=>{const c=three.splice(j,1)[0];three.forEach(unhold);G.disc.push(...three);mark('varn');lg(src.side,`${sname(src)} draws 3 damage cards and deals ${DAMAGE[c].n}.`);place(c)};
+  if(faceup&&o.varn&&src&&(pilotHas(src,'varn')||pilotHas(src,'vessane'))){const dr=()=>d.huge?hugeCard(d):hold(drawDamage()),three=[dr(),dr(),dr()];
+    const pick=j=>{const c=three.splice(j,1)[0];three.forEach(unhold);if(!d.huge)G.disc.push(...three);mark(pilotHas(src,'vessane')?'vessane':'varn');lg(src.side,`${sname(src)} draws 3 damage cards and deals ${DAMAGE[c].n}.`);place(c)};
     if(human(src.side))return ask(src.side,'varn',src.name,`Choose which of the 3 drawn damage cards to deal faceup to ${d.name}; the others are discarded.`,three.map((c,j)=>({k:''+j,l:`${DAMAGE[c].n}: ${DAMAGE[c].t}`})),a=>pick(+a));
     return pick(aiMaarek(three))}
   const fn=faceup?hkFold('faceups',pilotHas(d,'bex')?2:1,d):1;

@@ -120,9 +120,9 @@ Object.assign(UPGRADES,{
   m_engine:{n:'Engine Upgrade',slot:'Mo',pts:4,ex:'w2',t:'Your action bar gains boost.',addAct:'BO'},
   m_apl:{n:'Rear Sweep Lasers',slot:'Mo',pts:2,ex:'w3',large:1,t:'After an enemy maneuver makes it overlap you, roll 1 attack die: on a hit or crit, that ship suffers 1 damage.'}});
 // restrictions: title to its ship, size-limited cards, faction crew; slots added by a title (the gunship title's torpedo slot) count too [#7]
-upgradesFor=function(pk,ex){const P=PILOTS[pk],T=SHIPS[P.ship],fac=P.fac!=null?P.fac:T.fac,fits=U=>(!U.ship||U.ship===P.ship)&&(!U.ships||U.ships.includes(P.ship))&&(!U.minPs||P.ps>=U.minPs)&&(U.fac==null||U.fac===fac)&&(!U.needAct||T.acts.includes(U.needAct))&&(!U.needSlots||U.needSlots.every(x=>P.u.includes(x)))&&!U.back&&!U.huge&&(!U.maxHull||T.hull<=U.maxHull)&&(!U.only||U.only(P,T));const slots=P.u.slice();
+upgradesFor=function(pk,ex){const P=PILOTS[pk],T=SHIPS[P.ship],fac=P.fac!=null?P.fac:T.fac,fits=U=>(!U.ship||U.ship===P.ship)&&(!U.ships||U.ships.includes(P.ship))&&(!U.minPs||P.ps>=U.minPs)&&(U.fac==null||U.fac===fac)&&(!U.facs||U.facs.includes(fac))&&(!U.needAct||T.acts.includes(U.needAct))&&(!U.needSlots||U.needSlots.every(x=>P.u.includes(x)))&&!U.back&&!U.huge&&(!U.maxHull||T.hull<=U.maxHull)&&(!U.only||U.only(P,T));const slots=P.u.slice();
   for(const k in UPGRADES){const U=UPGRADES[k];if((!U.ex||(ex&&ex[U.ex]))&&fits(U)&&slots.includes(U.slot))slots.push(...addedSlots(U))}
-  return Object.keys(UPGRADES).filter(k=>{const U=UPGRADES[k];return slots.some(sl=>slotFits(sl,U))&&(!U.ex||(ex&&ex[U.ex]))&&fits(U)&&(!U.small||T.base!=='L')&&(!U.large||T.base==='L')})};
+  return Object.keys(UPGRADES).filter(k=>{const U=UPGRADES[k];return slots.filter(sl=>slotFits(sl,U)).length>=(U.takes||1)&&(!U.ex||(ex&&ex[U.ex]))&&fits(U)&&(!U.small||T.base!=='L')&&(!U.large||T.base==='L')})};
 // ---------- rules hooks ----------
 const up=(s,id)=>s.ups.some(u=>u.id===id&&!u.gone&&!u.cov)||hkAny('lent',s,id);
 const upT=(s,id)=>up(s,id)&&!(UPGRADES[id].slot==='T'&&crit(s,'wounded'));// talents are ignored by a wounded pilot

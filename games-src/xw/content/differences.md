@@ -1,0 +1,44 @@
+# Printed pieces against ours (source: photo). One line per difference: key, ours, printed.
+
+## Huge ship damage decks (details and copies in x5/x6/x11/x15 .json; 10 cards per section)
+- h_* all decks: ours two of each | printed copies differ per card:
+- oxen fore: cast 1, stab 2, direct 4, deck 2, drive 1. oxen aft: pod 2, eng 3, proj 1, cowl 1, leak 3
+- longf: comms 1, deck 1, crewq 1, scope 1, drive 1, track 1, gun 2, direct 2. longa: deck 1, grid 2, crewq 1, leak 2, spine 2, plant 1, proj 1
+- marf: deck 1, direct 2, plant 1, proj 1, leak 2, drive 1, track 1, gun 1. mara: bridge 1, comms 1, deck 1, crewq 1, thrust 2, scope 1, spine 2, gun 1
+- brood fore: crewq 1, comms 1, scope 2, drive 1, deck 2, clamp 3. brood aft: stab 2, off 1, leak 2, proj 1, cowl 1, clamp 3
+- h_crewq in longf, longa, mara: ours discards crew or team | printed team only (brood: crew or team)
+- h_deck in brood: ours any upgrade | printed any except the docking clamp
+
+## Huge ship dials and guns
+- oxen energy: ours 3/2/1/0 for speed 1-4 | printed straight 3/2/1/0, bank 2/1
+- longf/longa energy: ours 3/2/1/0 | printed straight -/3/2/1, bank 3/2
+- marf/mara energy: ours 3/2/1/0 | printed straight 3/3/2/2, bank 3/2
+- brood energy: ours 3/2/1/0 | printed straight 3/2/1/1, bank 2/1
+- marf primary range: ours 1-3 | printed 2-4
+
+## Cards
+- vessane (pilot): ours "when you are dealt a faceup card, draw 3 and keep one" | printed "when your attack deals a faceup card, draw 3, choose which to deal" (same words as varn)
+- u_sovereign, u_crimelord, u_blackg: ours 1 crew slot | printed takes 2 crew slots
+- u_loosef: ours 1 missile slot | printed takes 2 missile slots
+- u_bomblet: ours 1 bomb slot | printed takes 2 bomb slots
+- m_ionflow: ours third faction only | printed Free Compact and third faction
+- u_jink: ours no stress limit | printed only usable with 3 or fewer stress tokens (hull 4 or less: same)
+- t_havoc: ours any salvaged mech | printed only unique salvaged mechs
+- protogun (condition): ours shield +1 and strip | printed also: after its primary attack, a friendly ship at range 1-2 carrying u_director may lock the defender
+
+## Printed face differs, ours probably follows a later correction (confirm before changing)
+- u_sovereign: printed change any friendly die after the roll; ours name the face before the roll
+- brink: printed always on; ours once per game
+- manno: printed any friendly ship; ours range 1
+- u_tumble: printed no overlap limit; ours not after overlapping a ship
+
+## Checked, no difference
+- Base damage deck (33) and second core damage deck (33): kinds, copies, effects
+- Dials and stats of all small and large ships that have a picture (no picture: cradle, harbinger, stinger, whisper, fortress, ferry, raptor, bulldog, brute; trader cruiser)
+- Scow turret, Bulldog wide arc, raptor one Free Compact captain: confirmed (were marked as ours)
+- About 300 pilot and upgrade cards read (cost, skill, effect): only the lines above differ
+- Envoy shuttle stats and dial; conditions debt, pinned, omen, faith, rattled, scrambled
+
+## Not checked
+- Harpoon, cruise, jamming beam, linked battery and a few other cards without a readable picture; conditions mimic, shadowed, barb
+- Core booklet mission sheets (no scan found); trader cruiser damage deck and dial

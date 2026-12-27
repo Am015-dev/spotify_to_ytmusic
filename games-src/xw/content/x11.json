@@ -1,0 +1,196 @@
+{
+ "box": "x11",
+ "name": "Large ship: raider frigate",
+ "printed": 20,
+ "in_source": 20,
+ "cards": [
+  {
+   "key": "h_deck",
+   "name": "Open Deck",
+   "deck": "marf fore",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "One of your upgrade cards cannot be used. 2 energy: flip this card facedown.",
+   "source": "photo"
+  },
+  {
+   "key": "h_direct",
+   "name": "Direct Hit, hull",
+   "deck": "marf fore",
+   "kind": "damage, Ship",
+   "copies": 2,
+   "text": "This card counts as 2 damage against the hull.",
+   "source": "photo"
+  },
+  {
+   "key": "h_plant",
+   "name": "Dead Generator",
+   "deck": "marf fore",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "You cannot recover. Action: roll 1 attack die; on a hit or focus, flip this card facedown.",
+   "source": "photo"
+  },
+  {
+   "key": "h_proj",
+   "name": "Weak Projector",
+   "deck": "marf fore",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "You cannot reinforce unless you have 3 energy.",
+   "source": "photo"
+  },
+  {
+   "key": "h_leak",
+   "name": "Energy Leak",
+   "deck": "marf fore",
+   "kind": "damage, Ship",
+   "copies": 2,
+   "text": "You gain 1 energy less after every maneuver.",
+   "source": "photo"
+  },
+  {
+   "key": "h_drive",
+   "name": "Drive Power Lost",
+   "deck": "marf fore",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "You must spend 1 energy to take an action.",
+   "source": "photo"
+  },
+  {
+   "key": "h_track",
+   "name": "Bent Gun Rails",
+   "deck": "marf fore",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "Your primary weapon rolls 2 dice less. 4 energy: flip this card facedown.",
+   "source": "photo"
+  },
+  {
+   "key": "h_gun",
+   "name": "Jammed Mount",
+   "deck": "marf fore",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "One of your hardpoint cards cannot be used. 3 energy: flip this card facedown.",
+   "source": "photo"
+  },
+  {
+   "key": "h_bridge",
+   "name": "Bridge Hit",
+   "deck": "mara aft",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "One crew card and one team card cannot be used. 3 energy: flip this card facedown.",
+   "source": "photo"
+  },
+  {
+   "key": "h_comms",
+   "name": "Comms Down",
+   "deck": "mara aft",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "You cannot take the command action. Action: roll 1 attack die; on a hit or focus, flip this card facedown.",
+   "source": "photo"
+  },
+  {
+   "key": "h_deck",
+   "name": "Open Deck",
+   "deck": "mara aft",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "One of your upgrade cards cannot be used. 2 energy: flip this card facedown.",
+   "source": "photo"
+  },
+  {
+   "key": "h_crewq",
+   "name": "Air Leak",
+   "deck": "mara aft",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "Discard 1 team card of this section (team only, not crew). Then flip this card facedown.",
+   "source": "photo"
+  },
+  {
+   "key": "h_thrust",
+   "name": "Stuck Thrusters",
+   "deck": "mara aft",
+   "kind": "damage, Ship",
+   "copies": 2,
+   "text": "Everybody sees your maneuver as soon as you choose it. 1 energy: roll 1 attack die; on a hit or crit, flip this card facedown.",
+   "source": "photo"
+  },
+  {
+   "key": "h_scope",
+   "name": "Blurred Scopes",
+   "deck": "mara aft",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "You cannot lock ships. Action: roll 1 attack die; on a hit or crit, flip this card facedown.",
+   "source": "photo"
+  },
+  {
+   "key": "h_spine",
+   "name": "Broken Spine",
+   "deck": "mara aft",
+   "kind": "damage, Ship",
+   "copies": 2,
+   "text": "The front section gets 2 facedown damage cards. Then flip this card facedown.",
+   "source": "photo"
+  },
+  {
+   "key": "h_gun",
+   "name": "Jammed Mount",
+   "deck": "mara aft",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "One of your hardpoint cards cannot be used. 3 energy: flip this card facedown.",
+   "source": "photo"
+  }
+ ],
+ "dial_energy_by_speed": {
+  "note": "energy gained per maneuver; straight and bank are printed separately; all maneuvers white",
+  "values": {
+   "1": {
+    "straight": 3,
+    "bank": 3
+   },
+   "2": {
+    "straight": 3,
+    "bank": 2
+   },
+   "3": {
+    "straight": 2
+   },
+   "4": {
+    "straight": 2
+   }
+  },
+  "source": "photo"
+ },
+ "ship": {
+  "keys": [
+   "marf",
+   "mara"
+  ],
+  "fore": {
+   "attack": 4,
+   "range": [
+    2,
+    4
+   ],
+   "hull": 8,
+   "shields": 6,
+   "points": 50
+  },
+  "aft": {
+   "energy": 6,
+   "hull": 8,
+   "shields": 4,
+   "points": 50
+  },
+  "source": "photo"
+ },
+ "unknown": []
+}

@@ -18,7 +18,7 @@ addBox('x25',{
   u_veil:{n:'Static Veil',slot:'Sy',pts:0,uniq:1,t:'At the start of a round, you may switch your weapons off for the round to give a ship at range 1-3 the condition Scrambled.'},
   u_grim:{n:'Grim Partisan',slot:'C',pts:1,uniq:1,fac:0,t:'When attacking, you may suffer 1 damage to change all your focus results to crits.'},
   u_director:{n:'Weapons Director',slot:'C',pts:5,uniq:1,fac:1,t:'Set-up: give the condition Prototype Gun to a friendly Iron Armada ship with 3 shields or fewer.'},
-  u_blackg:{n:'Night Troopers',slot:'C',pts:2,uniq:1,fac:1,t:'When another friendly ship at range 1 is attacked, if you are in the attacker\'s firing arc at range 1-3, the attacker takes 1 stress token.'},
+  u_blackg:{n:'Night Troopers',slot:'C',takes:2,pts:2,uniq:1,fac:1,t:'When another friendly ship at range 1 is attacked, if you are in the attacker\'s firing arc at range 1-3, the attacker takes 1 stress token.'},
   u_stubborn:{n:'Stubborn Rebel',slot:'C',pts:2,uniq:1,fac:0,t:'After you defend, you may lock the attacker.'},
   u_orefit:{n:'Outlaw Refit',slot:'Tp',pts:-2,ships:['dropship','lancer'],addSlots:['Mo'],cheapT:1,t:'You may equip 2 different modifications. Your talents cost 1 point less.'},
   m_foilo:{n:'Folding Wings, open',slot:'Mo',pts:0,ships:['lancer'],twin:'m_foilc',t:'You may barrel roll. Without stress, you may fly a turn 3 as a red half roll. At the start of the Activation phase, you may turn this card over.'},
@@ -27,9 +27,9 @@ addBox('x25',{
   u_tacoff:{n:'Bridge Tactician',slot:'C',pts:2,fac:1,t:'You may take the Command action.'},
   u_splash:{n:'Signal Slicer',slot:'C',pts:2,fac:1,t:'After you jam a ship, you may also jam a ship at range 1 of it that is not jammed.'},
   m_baffler:{n:'Lock Shedder',slot:'Mo',pts:1,small:1,uniq:1,t:'When an enemy locks you, if it is the only enemy lock on you, roll 1 defense die. On an evade, remove the lock.'},
-  u_jink:{n:'Evasive Autopilot',slot:'Sy',pts:1,maxHull:4,t:'When defending, you may take 1 stress token to cancel all your defense dice and add 1 evade result instead.'}});
+  u_jink:{n:'Evasive Autopilot',slot:'Sy',pts:1,maxHull:4,t:'When defending, you may take 1 stress token to cancel all your defense dice and add 1 evade result instead. Not with more than 3 stress tokens.'}});
 Object.assign(CONDN,{scrambled:{n:'Scrambled',t:'This ship cannot change its attack dice against the ship that gave this, at range 1. It goes at the end of combat.'},
-  protogun:{n:'Prototype Gun',t:'1 more shield. Once a round, with the primary weapon, you may give up 1 die result to remove 1 shield from the defender.'}});
+  protogun:{n:'Prototype Gun',t:'1 more shield. Once a round, with the primary weapon, you may give up 1 die result to remove 1 shield from the defender. After your primary attack, a friendly Weapons Director at range 1-2 may lock the defender.'}});
 for(const k of ['raske','dask','karan','rebelsc'])PILOTS[k].own=1;
 // ---- jamming ----
 const jamTargets=s=>enemiesOf(s).filter(o=>!o.token&&within(o,s,2));
@@ -59,6 +59,8 @@ on('amods',(o,A,s,d)=>{const hex=pilotHas(d,'hex'),un=k=>!A.used.includes(k);if(
   const c=hasCond(s,'protogun');if(c&&A.w==='P'&&!A.gun&&!once(s,'proto')&&d.sh>0&&A.dice.length)o.push({k:'protogun',l:'Prototype Gun: strip a shield',d:'Give up 1 die result: the defender loses 1 shield.',ai:!isHuman(s.side)&&(A.dice.includes('blank')||A.dice.includes('focus')&&!s.focus)})});
 AMOD.toller=(A,s,d,k)=>{const i=A.dice.includes('blank')?A.dice.indexOf('blank'):A.dice.indexOf('focus');A.dice[i]='hit';lg(s.side,`${sname(s)} finds the gap: ${diceText(A.dice)}.`);k()};
 AMOD.grim=(A,s,d,k)=>{A.dice=A.dice.map(f=>f==='focus'?'crit':f);lg(s.side,`${sname(s)} pays with 1 damage: ${diceText(A.dice)}.`);dealDamage(s,1,0,null,k)};
+on('afterAttack',(s,d,A,k)=>{const o=A.w==='P'&&s.alive&&d.alive&&hasCond(s,'protogun')&&friendsOf(s).find(o=>up(o,'u_director')&&within(o,s,2)&&o.tl!==d.id&&lockTargets(o).includes(d.id));if(!o)return k();
+  may(o,'protolock','Weapons Director',`${o.name}: lock ${d.name}?`,'Lock it','No',!o.tl,()=>{mark('director');acquireLock(o,d,k)},k)});
 AMOD.protogun=(A,s,d,k)=>{setOnce(s,'proto');const f=['blank','focus','hit','crit'].find(f=>A.dice.includes(f)),i=A.dice.indexOf(f);A.dice.splice(i,1);A.rr.splice(i,1);d.sh--;fx('shield',{id:d.id,n:1});lg(s.side,`The prototype gun strips 1 shield from ${sname(d)}.`);k()};
 // ---- cards ----
 const refitVeil=(s,k)=>{if(!up(s,'u_veil'))return k();const l=alive().filter(o=>o!==s&&!o.token&&within(o,s,3));if(!l.length)return k();const go=o=>{if(!o)return k();s.flags.disarm=true;giveCond(o,'scrambled',s.id);k()};if(isHuman(s.side))return askShip(s.side,'veil','Static Veil','Switch your weapons off this round to scramble which ship?',l.map(o=>o.id),'Nobody',go);go(null)};
@@ -67,7 +69,7 @@ on('deployed',(s,k)=>{if(!up(s,'u_director'))return k();const l=[s].concat(frien
 on('preRoll',(s,d,w,t,P,k)=>{const o=friendsOf(d).find(o=>up(o,'u_blackg')&&within(o,d,1)&&within(o,s,3)&&inArcs(s,o));if(!o)return k();mark('blackg');lg(o.side,`${sname(o)}'s troopers open up: ${sname(s)} takes 1 stress.`);addStress(s);k()});
 on('afterAttack',(s,d,A,k)=>{if(!d.alive||!s.alive||s.token||!up(d,'u_stubborn')||lockOn(d,s)||!within(s,d,3))return k();may(d,'stubborn','Stubborn Rebel',`Lock ${s.name}?`,'Lock it','No',!d.tl,()=>{mark('stubborn');lg(d.side,`${sname(d)} locks its attacker.`);acquireLock(d,s,k)},k)});
 on('locked',(s,t,k)=>{if(t.side===s.side||!up(t,'m_baffler')||enemiesOf(t).filter(e=>lockOn(e,t)).length!==1||!lockOn(s,t))return k();mark('baffler');const f=DEF_FACES[rnd(8)];if(f==='evade'){dropLock(s,t);mark('baffled')}lg(t.side,`${sname(t)} tries to shed the lock: ${f}.`);k()});
-on('dmods',(o,A,s,d)=>{if(up(d,'u_jink')&&!A.used.includes('jink'))o.push({k:'jink',l:'Evasive Autopilot',d:'1 stress token: cancel your dice and add 1 evade.',ai:!isHuman(d.side)&&!A.def.includes('evade')&&!(d.focus&&A.def.includes('focus'))&&!d.stress})});
+on('dmods',(o,A,s,d)=>{if(up(d,'u_jink')&&d.stress<=3&&!A.used.includes('jink'))o.push({k:'jink',l:'Evasive Autopilot',d:'1 stress token: cancel your dice and add 1 evade.',ai:!isHuman(d.side)&&!A.def.includes('evade')&&!(d.focus&&A.def.includes('focus'))&&!d.stress})});
 DMOD.jink=(A,s,d,k)=>{A.def=['evade'];A.rrd=[true];A.defN=0;addStress(d);lg(d.side,`${sname(d)} lets the autopilot fly: 1 evade.`);flushStress(k)};
 READYX.x25=[rdy('dace25+m_foilo+u_adren cassia+m_foilo benno+m_foilo karan'),rdy('toller+u_adren+u_splash+u_spot ostrey+t_spoil+u_blackg+u_will vesper1+u_tacoff+u_director slate'),READY[2]];
 BOXPAGES.push((mv,pic,H)=>[{id:'x25',title:'Expansion: Last stand',size:[112,56],blocks:[

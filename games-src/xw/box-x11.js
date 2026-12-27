@@ -8,7 +8,7 @@ addBox('x11',{
   bray:{n:'Lieutenant Bray',ship:'talonx',ps:3,pts:23,u:['Ms'],uniq:1,ab:'bray2',t:'At the start of the end phase, you may spend your lock to turn 1 random facedown damage card of that ship faceup.'}},{
   t_prime:{n:'Prime Refit',slot:'Ti',pts:0,ship:'talonx',addSlots:['Sy'],cheapSy:1,t:'You gain a system slot. The system card there costs 4 points less, at least 0.'},
   u_atc:{n:'Precision Computer',slot:'Sy',pts:5,ship:'talonx',t:'When attacking with your primary weapon a ship you have locked, you may add 1 crit result. Then you cannot spend locks in this attack.'},
-  u_sovereign:{n:'The Sovereign',slot:'C',pts:8,uniq:1,fac:1,t:'Once a round, before a friendly ship rolls dice, name a die result. After the roll, 1 of its dice must show that result.'}});
+  u_sovereign:{n:'The Sovereign',slot:'C',takes:2,pts:8,uniq:1,fac:1,t:'Once a round, before a friendly ship rolls dice, name a die result. After the roll, 1 of its dice must show that result.'}});
 on('reveal',(s,R,k)=>{const m=R.m;if(!pilotHas(s,'steed')||!m||m.s<1)return k();const max=m.t==='T'||m.t==='B'?3:5,l=[m.s-1,m.s+1].filter(n=>n>=1&&n<=max).map(n=>Object.assign({},m,{s:n}));if(!l.length)return k();const go=x=>{R.m=x;mark('steed')},b=B(s);
   if(isHuman(s.side))return ask(s.side,'steed',s.name,`Fly ${mText(m)} at another speed?`,[{k:'-',l:'Keep '+mText(m),p:finalPose(s,b,m),b}].concat(l.map((x,i)=>({k:''+i,l:mText(x),p:finalPose(s,b,x),b}))),a=>{if(a!=='-')go(l[+a]);k()});const x=l.filter(x=>aiBetter(s,x,m)).sort((a,b)=>aiValue(s,b)-aiValue(s,a))[0];if(x)go(x);k()});
 on('atkDice',(s,d,w,t)=>w.bonus&&t.rg===1&&pilotHas(d,'kress')?-1:0);
