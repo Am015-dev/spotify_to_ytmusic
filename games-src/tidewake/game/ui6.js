@@ -44,6 +44,7 @@ function causeOf(why){const w=String(why||'');let m;
   if(/Rogue Wave|capsized/.test(w)){const ww=G&&G.wave;return {k:'wave',t:`the Rogue Wave caught it. Its capsize roll was too low.`}}
   if(m=/blocked in by (.+)$/.exec(w))return {k:'block',t:`the leviathan ${m[1]} blocked its path.`};
   if(m=/ran into (.+)$/.exec(w))return {k:'mon',t:`it sailed into the leviathan ${m[1]}.`};
+  if(m=/crushed by (.+) as it rose$/.exec(w))return {k:'crush',t:`the leviathan ${m[1]} rose under it.`};
   if(m=/crushed by (.+)$/.exec(w))return {k:'crush',t:`the leviathan ${m[1]} swam onto it.`};
   if(/rift/.test(w))return {k:'rift',t:'the Rift Gate could not find it a safe landing.'};
   return {k:'other',t:w+'.'}}
@@ -89,7 +90,7 @@ function ovUpdate(){if(!G||!UI.started||!kitOk()){TWLOOK.arrow(null);ovApply([])
   for(const k in KS.mons){const a=k.split(',').map(Number),id=+KS.mons[k].split(':')[0];D.push({k:'tag',id:'m'+id,wx:a[0]-BC,wy:.95,wz:a[1]-BC,t:levName(id),cls:'mon'+(UI.hiMon===id||UI.hov===id||dq===id?' hi':'')+(near.has(id)?' near':''),mon:id})}
   for(const k in KS.mael){const a=k.split(',').map(Number);D.push({k:'tag',id:'ma'+k,wx:a[0]-BC,wy:.5,wz:a[1]-BC,t:'Maelstrom',cls:'piece mael'})}
   for(const k in KS.gates){const a=k.split(',').map(Number);D.push({k:'tag',id:'g'+k,wx:a[0]-BC,wy:.55,wz:a[1]-BC,t:'Rift Gate',cls:'piece gate'})}
-  if(KS.wave&&G.wave){const w=G.wave;D.push({k:'tag',id:'wv',wx:w.x-BC,wy:.55,wz:w.y-BC,t:`Rogue Wave: ${(w.r&1)?'column '+(w.x+1):'row '+(w.y+1)}, strength ${waveStr()}`,cls:'piece wave'})}
+  if(KS.wave&&G.wave){const w=G.wave;D.push({k:'tag',id:'wv',wx:w.x-BC,wy:.55,wz:w.y-BC,t:`Rogue Wave on ${bandName(w)}, strength ${waveStr()}`,cls:'piece wave'})}
   if(UI.focus)D.push({k:'ring',id:'fx',wx:UI.focus[0]-BC,wz:UI.focus[1]-BC});
   if(!busy)for(const s of G.ships){const p=shipPos(s);if(!p)continue;const w=p.port!=null?pw(p.c,p.r,p.port):sqW(p.c,p.r);const mine=s.i===me&&me>=0;
 }
@@ -147,9 +148,9 @@ function ovLoop(){try{if(!document.hidden&&OV.items.length)ovPos()}catch(e){}OV.
 document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('[data-mon]');const id=t&&t.dataset.mon!=null&&t.dataset.mon!==''?+t.dataset.mon:null;if(t&&t.classList.contains('otag'))return;if(id!==UI.hov){UI.hov=id;ovUpdate()}});
 // ---------- the Pieces drawer: what is on the board right now ----------
 function piecesNowHTML(){if(!PERILS)return '';if(!G||!UI.started)return '<p class="tiny">Start a game to see where the expansion pieces are.</p>';const o=[];
-  for(const g of G.gates)o.push(`<li><b>Rift Gate</b> on column ${g.x+1}, row ${g.y+1}: junks and leviathans that touch it are thrown to a rolled square.</li>`);
-  if(G.wave){const w=G.wave;o.push(`<li><b>Rogue Wave</b> sweeping ${(w.r&1)?'column '+(w.x+1):'row '+(w.y+1)}, heading ${DNAME[w.r]}, strength ${waveStr()}: any junk in that band rolls a die and must reach ${waveStr()} or capsize.</li>`)}
-  for(const m of G.mons)if(m.k==='M')o.push(`<li><b>Maelstrom</b> on column ${m.x+1}, row ${m.y+1}: moves on calm rolls (1 east, 2 south, 3 west, 4 north) and destroys what it enters.</li>`);
+  for(const g of G.gates)o.push(`<li><b>Rift Gate</b> on ${squareName(g.x,g.y)}: junks and leviathans that touch it are thrown to a rolled square.</li>`);
+  if(G.wave){const w=G.wave;o.push(`<li><b>Rogue Wave</b> sweeping ${bandName(w)}, heading ${DNAME[w.r]}, strength ${waveStr()}: any junk in that band rolls a die and must reach ${waveStr()} or capsize.</li>`)}
+  for(const m of G.mons)if(m.k==='M')o.push(`<li><b>Maelstrom</b> on ${squareName(m.x,m.y)}: moves on calm rolls (1 east, 2 south, 3 west, 4 north) and destroys what it enters.</li>`);
   if(!o.length)o.push('<li class="tiny">No expansion piece is on the board right now'+(G.exp&&(G.exp.rift||G.exp.wave||G.exp.maelstrom||G.exp.cannon)?' (they may still be in the piles)':' (the expansions are off in this game)')+'.</li>');
   const hd=viewSeat()>=0&&G.hands[viewSeat()]?G.hands[viewSeat()].filter(isCannon).length:0;
   return `<h3>On the board now</h3><ul>${o.join('')}</ul>${G.exp&&G.exp.cannon?`<p class="tiny">Deck Cannons: ${hd?'you hold '+hd+' (two is the most you may keep)':'you hold none'}.</p>`:''}`}

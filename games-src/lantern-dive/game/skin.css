@@ -135,7 +135,7 @@ html.sk .gx-drawer-head button.gx-x{background:#0b1f3a!important;border-image:no
 #rstep .rsb{position:fixed;transform:none;width:min(340px,calc(100vw - 24px));max-width:none;box-sizing:border-box}
 /* R5: signal state in words beside your seat (the green token here is the legend for the green token on the other seats) */
 /* R5: while picking a card to signal, the picked card says which token it gets */
-#hand .hc .pkw{position:absolute;left:50%;top:-18px;transform:translateX(-50%);z-index:6;background:#1e8f5a;color:#fff;border:2px solid #bff5d6;border-radius:9px;padding:0 6px;font-size:14px;font-weight:900;line-height:18px;white-space:nowrap;pointer-events:none}
+#hand .hc .pkw{position:absolute;left:50%;top:42%;transform:translateX(-50%);z-index:6;background:#1e8f5a;color:#fff;border:2px solid #bff5d6;border-radius:9px;padding:0 6px;font-size:14px;font-weight:900;line-height:18px;white-space:nowrap;pointer-events:none}
 
 /* G4 review fix: phone header buttons carry a short word under the icon (44px targets), so nobody opens the Log by accident */
 @media (max-width:1023px){
@@ -292,3 +292,4 @@ html:has(#tapon) #acts [data-a="result"]{visibility:hidden}
 /* the jobs sheet is cream: dark names; the menu shows which choice is on */
 #jobbody .rjob b{color:#7a3d0c!important}
 #setbody .btn[aria-pressed="true"]{outline:4px solid #14606e;outline-offset:-3px;border-radius:14px}
+#drawnchip{position:absolute;left:320px;top:9px;white-space:nowrap;pointer-events:none;padding:4px 10px;border:2px solid #0b1f3a;border-radius:10px;background:#fbf3dd;color:#27261f;font-size:15px;font-weight:800;line-height:1.25}html.ph #drawnchip{left:8px;top:8px}

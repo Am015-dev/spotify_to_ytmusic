@@ -61,7 +61,7 @@
     c.className = 'mcard' + (boss ? ' boss' : '') + (nowT ? ' now' : ''); c.tabIndex = 0; c.setAttribute('role', 'button');
     var cv = tileCanvas(M.tile, boss ? 'rgba(160,30,20,.25)' : ''); cv.className = 'mc-art';
     var head = document.createElement('div'); head.className = 'mc-head'; head.appendChild(cv);
-    var hn = document.createElement('div'); hn.className = 'mc-n'; hn.innerHTML = '<b>' + esc(M.n) + '</b><span>' + esc(M.tip || '') + '</span>'; head.appendChild(hn);
+    var hn = document.createElement('div'); hn.className = 'mc-n'; hn.innerHTML = '<b>' + esc(M.n) + '</b><span>' + esc((boss ? M.tip : D.monTip(type, G.L)) || '') + '</span>'; head.appendChild(hn);
     c.appendChild(head);
     var body = '';
     if (boss) {
@@ -82,7 +82,7 @@
     var hd = $('dkscen'); if (!hd) { hd = document.createElement('div'); hd.id = 'dkscen'; var bar = document.querySelector('.gx-bar'), sp = bar.querySelector('.gx-sp'); bar.insertBefore(hd, sp); }
     var sc = D.SCEN[G.sc]; if (!sc) { hd.innerHTML = ''; return; }
     hd.innerHTML = '<span class="dgk">' + esc(sc.place || 'Wickdeep') + ' · Level ' + G.L + '</span><b>' + esc(sc.n || '') + '</b><span class="dgg">' + esc(E.goal(G).text || goalLine()) + ' <em>' + esc(goalLine()) + '</em></span>' +
-      '<span class="dgk" title="Scenario level rules">Trap ' + D.trapDmg(G.L) + ' dmg · Coin ' + D.goldPerCoin(G.L) + 'g · Bonus ' + D.bonusXp(G.L) + ' XP</span>';
+      '<span class="dgk" title="Scenario level rules">Trap ' + D.trapDmg(G.L) + ' dmg · ' + C.payLine(G.sc, G.L) + '</span>';
   }
   function renderR() {
     R.innerHTML = ''; if (!G) return;
@@ -95,7 +95,7 @@
     if (ts.length) { var h2 = document.createElement('h3'); h2.className = 'dh'; h2.textContent = 'Monsters'; R.appendChild(h2); }
     var foes = foeList();
     ts.forEach(function (t) { R.appendChild(monCard(t, foes.filter(function (f) { return f.type === t; }).sort(function (a, b) { return (a.num || 0) - (b.num || 0); }))); });
-    if (!ts.length) { var p = document.createElement('p'); p.className = 'dnote'; p.textContent = 'No monsters in sight. Open a door to reveal the next room.'; R.appendChild(p); }
+    if (!ts.length) { var p = document.createElement('p'); p.className = 'dnote'; p.textContent = 'No monsters in sight.' + (Object.keys(G.hex).some(function (k) { var h = G.hex[k]; return h.t === 'door' && !h.open && k !== G.knock; }) ? ' Open a door to reveal the next room.' : ''); R.appendChild(p); }
     // attack modifier decks as physical decks: face-down pile (cards left) + the last card drawn face up
     R.appendChild(amdRow());
   }

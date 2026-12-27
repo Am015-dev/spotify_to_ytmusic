@@ -69,7 +69,17 @@ window.SEA3D = (function () { 'use strict';
     add(pg, mat({ map: sa2, flatShading: false }));
 
     // ---------- what stands there: large things behind and beside the slab, never in front of it
-    var L = [], G2 = [], used = []; function put(g, x, zz, ry, s, sink) { L.push(S.mv(g, x, floorY(x, zz) - (sink || .08), zz, ry, s)); }
+    var L = [], G2 = [], used = [];
+    // the lantern and the crate keep away from the cards: on the sand left and right of the slab, or (no room there) small in its two lower corners
+    var beach = big && geo.rows2 && Math.min(ox + M.x, W - ox - M.x - M.w) > U * 2.3, off = Math.max(1.45 * U, Math.min(2.1 * U, (ox + M.x) / 2)), ks = beach ? 1.5 : geo.rows2 ? .72 : Math.min(1, (geo.wide ? 80 : 46) / U * .86); slotAt = geo.slots.map(function (s) { return ground(ox + s[0], oy + s[1]); });
+    var spot = function (x, y) { var p = ground(ox + x, oy + y, beach ? -.6 : 0); p.y = beach ? floorY(p.x, p.z) - .03 : hz(p.x, p.z); p.k = ks; return p; }, low = M.y + M.h - (geo.rows2 ? 16 : 10);
+    if (beach) { posL = spot(M.x - off, M.y + M.h * .62); posC = spot(M.x + M.w + off, M.y + M.h * .62); used.push([posL.x, posL.z, 1.2], [posC.x, posC.z, 1.2]); }
+    else if (geo.rows2) { posL = spot(M.x + M.w - U * .5, low); posC = spot(M.x + U * .55, low); }
+    else { var gx = M.x + M.w - (geo.wide ? 100 : 58), gw = geo.wide ? 40 : 23; posL = spot(gx - gw, low); posC = spot(gx + gw, low); }   // one row only: both at the end of the strip under the cards
+    // nothing grows behind the crew: their faces, names and card counts stand on plain sand or water
+    var crew = [].map.call(document.querySelectorAll('#opp .seat'), function (e) { var q = e.getBoundingClientRect(), b = cv.getBoundingClientRect(); var m = big ? 14 : 2; return [q.left - b.left - m, q.top - b.top - m, q.right - b.left + m, q.bottom - b.top + m]; });
+    function hides(x, zz, w, h) { var y = floorY(x, zz), a = new V(x, y, zz).project(cam), t = new V(x, y + h, zz).project(cam), px = (a.x + 1) / 2 * W, pw = w * U * dist / cam.position.distanceTo(new V(x, y, zz)), y0 = (1 - t.y) / 2 * H, y1 = (1 - a.y) / 2 * H; return crew.some(function (c) { return px + pw > c[0] && px - pw < c[2] && y1 > c[1] && y0 < c[3]; }); }
+    function put(g, x, zz, ry, s, sink) { L.push(S.mv(g, x, floorY(x, zz) - (sink || .08), zz, ry, s)); }
     function free(x, zz, w) { if (Math.abs(x) < hw + w + .25 && zz > zt - w - .35) return false; for (var i = 0; i < used.length; i++) if (Math.hypot(used[i][0] - x, used[i][1] - zz) < used[i][2] + w) return false; used.push([x, zz, w]); return true; }
     var side = big ? hw + 2.4 : hw + .5, B = zt - (big ? 2.4 : 3.6);
     if (zone === 1 || zone === 2) { used.push([big ? -hw - 1.2 : -.8, B - 1.6, 3]); put(S.wreck(r), big ? -hw - 1.2 : -.6, B - 1.6, .42, big ? 1.02 : .95, .5); }
@@ -80,10 +90,14 @@ window.SEA3D = (function () { 'use strict';
       [['column'], ['rock'], ['column'], ['crag'], ['rock'], ['coral', '#7d6aa8']],
       [['column'], ['crag'], ['rock'], ['glow', '#7fd8ff'], ['column'], ['crag']],
       [['crag'], ['glow', '#9df0c0'], ['rock'], ['crag'], ['glow', '#ffe08a'], ['crag']]][zone], nk = 0, tries = 0, want = big ? 30 : 18;
-    while (nk < want && tries++ < 900) { var kd = KIND[nk % KIND.length], left = r() < .5 ? -1 : 1, bx = tries % 3 ? left * (side + r() * r() * (big ? 6 : 3)) : (r() - .5) * 2 * (hw + 3), bz = tries % 3 ? zt - 1 + r() * (zb - zt + (big ? 3 : 1)) : zt - .9 - r() * r() * 7, s = .75 + r() * .75; if (!free(bx, bz, .55 * s)) continue; nk++;
-      if (bz > zb - .6) s *= .6;
+    function plant(kd, bx, bz, s) {
       if (kd[0] === 'rock') put(S.rock(z.stone, r, .6 + r() * .5), bx, bz, r() * 6, s * .8); else if (kd[0] === 'kelp') put(S.kelp(kd[1], r, 2.2 + r() * 2.2), bx, bz, r() * 3, s); else if (kd[0] === 'column') put(S.column(z.stone, r, .9 + r() * 2), bx, bz, r(), s); else if (kd[0] === 'crag') put(S.crag(z.stone, r), bx, bz, r() * 3, s);
-      else if (kd[0] === 'glow') { var sd = 1 + (r() * 9999 | 0); put(S.stalks(kd[1], S.rnd(sd)), bx, bz, 0, s); G2.push(S.mv(S.bulbs(kd[1], S.rnd(sd)), bx, floorY(bx, bz) - .08, bz, 0, s)); } else put(S[kd[0]](kd[1], r), bx, bz, r() * 6, s * 1.15); }
+      else if (kd[0] === 'glow') { var sd = 1 + (r() * 9999 | 0); put(S.stalks(kd[1], S.rnd(sd)), bx, bz, 0, s); G2.push(S.mv(S.bulbs(kd[1], S.rnd(sd)), bx, floorY(bx, bz) - .08, bz, 0, s)); } else put(S[kd[0]](kd[1], r), bx, bz, r() * 6, s * 1.15);
+    }
+    // a phone has no room beside the slab: two small ones between the crew, two beside the hand
+    if (!big) [[W * .31, H * .1, .5], [W * .69, H * .1, .5], [16, H * .84, .42], [W - 14, H * .8, .45]].forEach(function (a, i) { var p = ground(a[0], a[1], -.6); plant(KIND[i * 2 % KIND.length], p.x, p.z, a[2] * (KIND[i * 2 % KIND.length][0] === 'kelp' ? .5 : 1)); });
+    while (nk < want && tries++ < 900) { var kd = KIND[nk % KIND.length], left = r() < .5 ? -1 : 1, bx = tries % 3 ? left * (side + r() * r() * (big ? 6 : 3)) : (r() - .5) * 2 * (hw + 3), bz = tries % 3 ? zt - 1 + r() * (zb - zt + (big ? 3 : 1)) : zt - .9 - r() * r() * 7, s = .75 + r() * .75; if (hides(bx, bz, (big ? .6 : .32) * s, { kelp: 3.6, column: 2.4, crag: 2.6, coral: 1.5, pipes: 1.3, glow: 1.4 }[kd[0]] * s || .8 * s) || !free(bx, bz, .55 * s)) continue; nk++;
+      if (bz > zb - .6) s *= .6; plant(kd, bx, bz, s); }
     L = L.concat(S.pebbles(z.stone, r, big ? 70 : 44, function (r) { var x = (r() - .5) * 2 * (hw + (big ? 5 : 1.6)), zz = zt - 2 + r() * (zb - zt + 4); if (Math.abs(x) < hw + .12 && zz > zt - .15 && zz < zb + .15) return null; return [x, floorY(x, zz), zz]; }));
     // a few of them have grown on the rim of the slab itself
     add(S.join(L), mat(), true); if (G2.length) add(S.join(G2), new T.MeshBasicMaterial({ vertexColors: true, color: '#a8c4cc' }));
@@ -91,14 +105,9 @@ window.SEA3D = (function () { 'use strict';
     // ---------- lights: what comes down from above fades with the depth, the lamp does not
     scene.add(new T.HemisphereLight(z.sky, new T.Color(z.sand).multiplyScalar(.35), z.amb)); var sun = new T.DirectionalLight('#eafff4', z.sun); sun.position.set(-4, 9, -3); scene.add(sun);
     lamp = new T.SpotLight('#ffd9a0', 1, 0, 1.0, .9, 1.4); var wide = hw * 1.15 + 1; lamp.position.set(.6, wide * 1.25, zt + (zb - zt) * .75); lamp.angle = Math.min(1.15, Math.atan((wide + .9) / (wide * 1.25))); lamp.intensity = (2.6 + deep * 1.6) * Math.pow(wide * 1.25, 1.4) * 1.55; lamp.target.position.set(0, 0, cz); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.camera.near = .5; lamp.shadow.camera.far = wide * 4; lamp.shadow.bias = -.002; lamp.shadow.normalBias = .03; lamp.shadow.radius = 5; scene.add(lamp, lamp.target);
-    // the lantern and the crate stand on the slab in the two gaps between the places of the row behind
-    var row = geo.slots.slice(1).map(function (s) { return s; }).sort(function (a, b) { return a[0] - b[0]; }), gaps = []; slotAt = geo.slots.map(function (s) { return ground(ox + s[0], oy + s[1]); });
-    if (geo.rows2) for (i = 1; i < row.length; i++) gaps.push([(row[i - 1][0] + row[i][0]) / 2, row[i][1] + geo.ch * .42, row[i][0] - row[i - 1][0] - geo.cw]); else gaps.push([geo.mat.x + geo.mat.w - (geo.wide ? 100 : 58), geo.mat.y + geo.mat.h - 10, geo.wide ? 160 : 92]);   // one row only: both at the end of the strip under the cards
-    var spot = function (g0, sh) { var p = ground(ox + g0[0] + (sh || 0), oy + g0[1]); p.y = hz(p.x, p.z); p.k = Math.min(1.45, Math.max(.34, g0[2] / U * .86)); return p; };
-    if (gaps.length > 1) { posL = spot(gaps[0]); posC = spot(gaps[gaps.length - 1]); } else { gaps[0][2] /= 2; posL = spot(gaps[0], -gaps[0][2] / 2); posC = spot(gaps[0], gaps[0][2] / 2); }
-    var ks = Math.min(posL.k, posC.k); posL.k = posC.k = ks; var ln = add(S.mv(S.lantern(), 0, 0, 0, 0, ks * 1.15), mat({ flatShading: false, emissive: '#5a3208', emissiveIntensity: .5 }), false); ln.position.copy(posL); var gs = add(S.mv(S.glass(), 0, 0, 0, 0, ks * 1.15), new T.MeshBasicMaterial({ vertexColors: true, fog: false })); gs.position.copy(posL); gs.receiveShadow = false;
-    near = new T.PointLight('#ffb84d', 5 * ks, 0, 2); near.position.set(posL.x, posL.y + .75 * ks, posL.z + .35); scene.add(near); halo = glowS('#ffc766', 2.9 * ks, .62); halo.position.set(posL.x, posL.y + .5 * ks, posL.z);
-    var cr = add(S.mv(S.crate(), 0, 0, 0, -.18, ks), mat(), true); cr.position.copy(posC); void cr;
+    var ln = add(S.mv(S.lantern(), 0, 0, 0, 0, ks * 1.15), mat({ flatShading: false, emissive: '#5a3208', emissiveIntensity: .5 }), false); ln.position.copy(posL); var gs = add(S.mv(S.glass(), 0, 0, 0, 0, ks * 1.15), new T.MeshBasicMaterial({ vertexColors: true, fog: false })); gs.position.copy(posL); gs.receiveShadow = false;
+    near = new T.PointLight('#ffb84d', 5 * ks, 0, 2); near.position.set(posL.x, posL.y + .75 * ks, posL.z + .35); scene.add(near); halo = glowS('#ffc766', 2.2 * ks, .42); halo.position.set(posL.x, posL.y + .5 * ks, posL.z);
+    var cr = add(S.mv(S.crate(), 0, 0, 0, -.18, ks), mat({ emissive: '#4a2c14', emissiveIntensity: .7 }), true); cr.position.copy(posC); void cr;
     var rope = add(S.join([S.dye(S.tube([new V(posL.x, posL.y + 1.22 * ks, posL.z), new V(posL.x - .06, posL.y + 5, posL.z - 2), new V(posL.x + .2, posL.y + 12, posL.z - 7)], .016 * Math.max(1, ks), 24, 4), '#caa86a', '#e8fbf6')]), mat({ flatShading: false })); rope.receiveShadow = false;
     turn = new T.PointLight('#ffd27a', 0, 0, 2); turn.position.set(0, 1.1, 0); scene.add(turn); tHalo = glowS('#ffd27a', 3.1, 0); tHalo.material.depthTest = false; tHalo.renderOrder = 2;
 
@@ -149,7 +158,7 @@ window.SEA3D = (function () { 'use strict';
     // whose turn: the light lies on that place; a won trick: on the winner
     var act = UI.fz ? (UI.fz.win ? UI.fz.winner : -1) : G.phase === 'play' && G.trick && !UI.now ? G.trick.turn : -1, from = Math.max(0, viewSeat()), p = act >= 0 ? slotAt[(act - from + G.np) % G.np] : null, e = still ? 1 : 1 - Math.exp(-dt * 6), was = turn.intensity;
     if (p) { turn.position.x += (p.x - turn.position.x) * e; turn.position.z += (p.z + .1 - turn.position.z) * e; } turn.intensity += ((p ? 2.5 : 0) - turn.intensity) * e; tHalo.position.set(turn.position.x, .05, turn.position.z); tHalo.material.opacity = turn.intensity / 2.5 * .34; if (Math.abs(was - turn.intensity) > .01) dirty = true; var ts = act + ':' + (UI.fz ? 1 : 0); if (ts !== K.act) { K.act = ts; dirty = true; }
-    if (still) return; near.intensity = 5 * posL.k * (1 + .05 * Math.sin(s * 5.1) + .04 * Math.sin(s * 7.7)); halo.material.opacity = .6 + .04 * Math.sin(s * 5.1);
+    if (still) return; near.intensity = 5 * posL.k * (1 + .05 * Math.sin(s * 5.1) + .04 * Math.sin(s * 7.7)); halo.material.opacity = .4 + .03 * Math.sin(s * 5.1);
     if (p && now - lastBub > 1500) { lastBub = now; var q = seatSpot(act); if (q && !UI.fz) blow(q, 3, .5); }
     swim.forEach(function (a) { var o = a.o; if (a.k === 'shaft') o.material.opacity = o.userData.o * (.72 + .28 * Math.sin(s * .5 + o.userData.p)); else if (a.k === 'snow') { o.position.set(Math.sin(s * .13) * .4, Math.sin(s * .09) * .3, Math.cos(s * .11) * .3); } else if (a.k === 'fish') { var w = a.x * 2, u = (((a.p + s * a.v) % w) + w) % w - a.x; o.position.set(u, a.y + Math.sin(s * .8 + a.p) * .14, a.z); o.rotation.y = (a.v > 0 ? 0 : Math.PI) + Math.sin(s * 5 + a.p) * .16; } else if (a.k === 'jelly') { var b = Math.sin(s * 1.3 + a.p); o.position.set(a.x + Math.sin(s * .2 + a.p) * .3, a.y + Math.sin(s * .33 + a.p) * .35, a.z); o.scale.set(1 + b * .09, 1 - b * .08, 1 + b * .09); } });
     finds.forEach(function (f) { if (f.t >= 1.2) return; f.t += dt; var u; var bigS = f.job ? 1.7 : 2.1; if (!f.go) { u = Math.min(1, f.t / .55); f.o.scale.setScalar(bigS * (.4 + .6 * u)); f.o.position.set(f.a.x, f.a.y + Math.sin(u * Math.PI * .5) * .1 - (1 - u) * .4, f.a.z); f.o.rotation.y = u * 1.2; if (f.t > 1.1) f.t = 1.1; } else { u = Math.min(1, f.t / .7); var w = u * u * (3 - 2 * u); f.o.position.lerpVectors(f.a, f.h, w); f.o.scale.setScalar(bigS + (1 - bigS) * w); f.o.position.y += Math.sin(w * Math.PI) * .9; f.o.rotation.y = 1.2 * (1 - w); if (u >= 1) f.t = 9; } });

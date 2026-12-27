@@ -1028,14 +1028,15 @@
     var info = monInfo(G, m); if (a.jump) info.fly = true;
     if (X.foe(G, m, a, info, Q)) return;
     if (a.t === 'move') {
-      if (m.cond.imm || info.mv == null) return;   // a dash for move: it never moves (truth MON-3)
+      if (m.cond.imm || info.mv == null) return;   // dash: never moves (MON-3)
       var nextAtk = null; for (var j = Q.ai; j < acts.length && info.atk != null; j++) if (acts[j].t === 'atk') { nextAtk = monsterAttackSpec(G, m, clone(acts[j]), info); break; }
       var mv = a.rel ? info.mv + a.v : a.v; if (mv <= 0) return;
       monMove(G, m, mv, nextAtk || { r: 0, tg: 1 }, info, Q);
     } else if (a.t === 'atk') {
-      if (m.cond.dis || info.atk == null) return;   // a dash for attack: it never attacks (truth MON-3)
+      if (info.atk == null) return;   // dash: never attacks (MON-3)
+      if (m.cond.dis) { ev(G, { e: 'noatk', id: m.id, dis: 1 }); return; }
       var spec = monsterAttackSpec(G, m, a, info);
-      monAttack(G, m, spec, Q);
+      Q.swung = 0; monAttack(G, m, spec, Q); if (!Q.swung) ev(G, { e: 'noatk', id: m.id });
     } else if (a.t === 'heal') {   // h2 = self; h2 r3 = the most hurt ally (or self) within range 3 and line of sight
       foeUse(G, a); if (a.all) { G.figs.slice().forEach(function (o) { if (o.team === m.team && o !== m && o.pos && o.kind !== 'obj') healFig(G, o, a.v, m); }); return; }
       var ht = m; if (a.r) G.figs.forEach(function (o) { if (o.team === m.team && o.pos && o.kind !== 'obj' && o.hp < o.max && rdist(G, m.pos, o.pos) <= a.r && los(G, m.pos, o.pos) && o.max - o.hp > ht.max - ht.hp) ht = o; });
@@ -1102,7 +1103,7 @@
     // hexes it can stop on this turn
     var stops = Object.keys(R).filter(function (k) { return R[k].c <= mv && stand(G.hex[k]) && (!figAt(G, k) || figAt(G, k) === m); });
     var ranged = range > 1;
-    // walking distance from every hex to the nearest free hex it could attack the focus from (enemies block, traps cost extra)
+    // walking distance to the nearest free hex it could attack from (enemies block, traps cost)
     var FLD = {}, fq = attackHexes(G, m, focus, range).filter(function (h) { return R[h] && (!figAt(G, h) || figAt(G, h) === m); });
     fq.forEach(function (h) { FLD[h] = 0; });
     for (var qi = 0; qi < fq.length; qi++) W.steps(G, fq[qi], 1).forEach(function (k) { if (FLD[k] != null || !R[k]) return; FLD[k] = FLD[fq[qi]] + (W.toll(G, k, fq[qi]) || 1); fq.push(k); });
@@ -1110,7 +1111,7 @@
       var x = R[k], s = 0;
       if (good(k)) {
         s += 10000;
-        if (ranged && dist(k, focus.pos, G) === 1) s -= 3000;   // ranged monsters avoid being adjacent (disadvantage)
+        if (ranged && dist(k, focus.pos, G) === 1) s -= 3000;   // ranged: not adjacent
         var extra = G.figs.filter(function (o) { return o.team !== m.team && o.pos && o !== focus && !o.cond.inv && rdist(G, k, o.pos) <= range && los(G, k, o.pos); }).length;
         s += Math.min(extra, (spec.tg || 1) - 1) * 500;
       } else {
@@ -1123,7 +1124,7 @@
     var bestK = m.pos, bestS = score(m.pos);
     stops.forEach(function (k) { var s = score(k); if (s > bestS) { bestS = s; bestK = k; } });
     if (bestK === m.pos) return;
-    if (G.hands && m.team === 'm' && G.mq && !G.mq.asked && !G.pend) {   // equally good for the foe: the players decide (truth AI-18), once per foe group
+    if (G.hands && m.team === 'm' && G.mq && !G.mq.asked && !G.pend) {   // a tie: players decide (AI-18), once per group
       var tie = stops.filter(function (k) { return score(k) === bestS; }), own = focus.kind === 'hero' ? focus : fig(G, focus.owner); if (!own || own.exh) own = liveHeroes(G)[0];
       if (tie.length > 1 && own) { G.mq.asked = 1; G.pend = { h: 'place', id: own.id, m: m.id, hexes: tie, foc: focus.id, fly: info.fly ? 1 : 0 }; return; }
     }
@@ -1132,7 +1133,7 @@
   function monAttack(G, m, spec, Q) {
     Q.hits = Q.hits || {};
     var key = Q.i + ':' + Q.ai;
-    var hit = function (l) { if (l.length) (Q.struck = Q.struck || {})[m.id] = 1; l.forEach(function (o) { if (fig(G, m.id) && o.pos && !o.exh) doAttack(G, m, o, spec); }); };
+    var hit = function (l) { if (l.length) Q.swung = 1; if (l.length) (Q.struck = Q.struck || {})[m.id] = 1; l.forEach(function (o) { if (fig(G, m.id) && o.pos && !o.exh) doAttack(G, m, o, spec); }); };
     if (spec.all || spec.rico) { var c0 = G.act; G.act = spec.rico ? { last: G.flast } : c0; var l0 = X.pool(G, m, { t: 'atk', within: spec.r, rico: spec.rico }); G.act = c0; if (spec.rico) l0 = l0.sort(function (a, b) { return initOf(G, a) - initOf(G, b); }).slice(0, 1); hit(l0); return; }
     var info = monInfo(G, m);
     var focus = findFocus(G, m, spec, info);
