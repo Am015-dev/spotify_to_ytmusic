@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "redline-rally",
+  "title": "Every board compared",
+  "items": [
+   "The automated rivals and the 18 trick pairs are the printed ones",
+   "Our own short circuits are out: every race runs on a printed circuit",
+   "Corner letters as on the printed boards",
+   "Start lines, floods, tunnels, gravel and rival arrows match the printed boards",
+   "All rival cards and abilities are the printed ones"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "perch-and-plume",
   "title": "The last goal tile",
   "items": [
@@ -281,19 +294,6 @@
    "Six of the twelve plan cards had the wrong region on the back; now they are right",
    "Boxes and cards: see every card, box by box",
    "One threat card has one mist mark, as printed"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "redline-rally",
-  "title": "Every board compared",
-  "items": [
-   "The automated rivals and the 18 trick pairs are the printed ones",
-   "Our own short circuits are out: every race runs on a printed circuit",
-   "Corner letters as on the printed boards",
-   "Start lines, floods, tunnels, gravel and rival arrows match the printed boards",
-   "All rival cards and abilities are the printed ones"
   ],
   "check": ""
  },

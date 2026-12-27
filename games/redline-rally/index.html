@@ -627,6 +627,10 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
 #reveal b{font-size:clamp(34px,5vw,72px);line-height:1;font-weight:700;color:#fff6e2;text-shadow:0 0 3px var(--ink),0 0 8px var(--ink),0 0 18px var(--ink),0 4px 0 var(--ink);animation:rv .4s cubic-bezier(.2,1,.3,1)}
 @keyframes rv{from{transform:scale(1.5) rotate(-5deg)}}
 .attract #foot,.attract #rivals,.attract #tags,.attract #mapB,.attract #againB,.attract .gx-bar,.attract #mSigns{display:none!important}
+/* ---- ?look=3d: the race from behind my car ---- */
+#road3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.look3d #land,.look3d #map,.look3d #live{display:none}
+.look3d #mapB{display:block;bottom:12px;padding:64px 0 4px;font-size:14px;width:98px;min-height:0;line-height:20px;z-index:1}#mini3{position:absolute;z-index:2;right:13px;bottom:42px;pointer-events:none}.asks #mini3,.whole3 #mini3{display:none}#game.whole3 #mapB{padding:12px 0}
 /* ---- cards ---- */
 .cd{position:relative;display:block;flex:0 0 auto;width:var(--cw);height:var(--ch);border-radius:calc(var(--cw)*.1);background:#fffaf0;color:var(--ink);box-shadow:inset 0 0 0 calc(var(--cw)*.04) #fffaf0,0 1px 3px rgba(30,12,30,.55);overflow:hidden;text-align:center}
 .cd::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 calc(var(--cw)*.045) #fffaf0}
@@ -806,7 +810,7 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
   #hand .cd.live:hover,#hand .cd:not(.still):not(.dead):hover{transform:translateY(-10px)}
   #msg{font-size:21px;height:auto;width:max-content;min-height:48px;padding:6px 22px 8px}#msg:empty{display:none}
   .gx-bar.gx-bar{padding:12px 16px 0}#where{font-size:21px;padding:7px 16px 9px}.gx-bar button,#againB{font-size:18px}
-  #mapB{display:none}#againB{left:16px;bottom:18px}
+  #mapB{display:none}.look3d #mapB{left:190px;right:auto;bottom:16px;width:224px;padding:154px 0 6px;font-size:18px;line-height:26px}#mini3{right:auto;left:202px;bottom:54px}#game.whole3 #mapB{padding:6px 0;width:150px}.look3d #againB{left:428px}#againB{left:16px;bottom:18px}
   #rivals{display:contents}
   .rc{position:absolute;z-index:3;top:62px;bottom:calc(var(--ch) + 100px);display:flex;flex-direction:column;justify-content:space-evenly;pointer-events:none;--r:clamp(70px,5.2vw,116px)}
   #riv0{left:18px;align-items:flex-start}#riv1{right:18px;align-items:flex-end}
@@ -4415,13 +4419,14 @@ function drawCrowd(c, box, t) {   /* one path per colour: hundreds of people cos
   });
   b.forEach(function (q, k) { c.fillStyle = CROWD[k]; c.fill(q); }); hd.forEach(function (q, k) { c.fillStyle = SKIN[k]; c.fill(q); }); if (any) { c.strokeStyle = SKIN[0]; c.lineWidth = 1.8; c.stroke(arms); }
 }
-function puff(x, y, n, o) { if (noAnim() || CALM) return; o = o || {}; for (var i = 0; i < n; i++) LIVE.dust.push({ x: x + (Math.random() - .5) * (o.w || 10), y: y + (Math.random() - .5) * 8, vx: (o.vx || 0) + (Math.random() - .5) * (o.v || 26), vy: (o.vy || -10) - Math.random() * 14, r: (o.r || 5) * (.7 + Math.random() * .7), g: o.g || 14, a: 1, d: o.d || 1, c: o.c || '#fff6e6' }); if (LIVE.dust.length > 260) LIVE.dust.splice(0, LIVE.dust.length - 260); }
+function puff(x, y, n, o) { if (noAnim() || CALM) return; if (on3()) return ROAD3D.puff(x, y, n, o); o = o || {}; for (var i = 0; i < n; i++) LIVE.dust.push({ x: x + (Math.random() - .5) * (o.w || 10), y: y + (Math.random() - .5) * 8, vx: (o.vx || 0) + (Math.random() - .5) * (o.v || 26), vy: (o.vy || -10) - Math.random() * 14, r: (o.r || 5) * (.7 + Math.random() * .7), g: o.g || 14, a: 1, d: o.d || 1, c: o.c || '#fff6e6' }); if (LIVE.dust.length > 260) LIVE.dust.splice(0, LIVE.dust.length - 260); }
 function cheer(v) { LIVE.cheer = Math.max(LIVE.cheer, v == null ? 1 : v); }
 function gasp() { LIVE.gasp = 1; }
 
 /* ---------- one frame ---------- */
 function liveSize() { var cv = LIVE.cv = $('#live'); if (!cv) return; var d = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(MAP.W * d); cv.height = Math.round(MAP.H * d); LIVE.d = d; LIVE.c = cv.getContext('2d'); }
 function drawLive(dt) {
+  if (on3()) return ROAD3D.frame(dt);
   var c = LIVE.c, m = MAP.cam; if (!c || !m || !G) return; var d = LIVE.d, t = LIVE.t, s = m.s; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, LIVE.cv.width, LIVE.cv.height); c.setTransform(d * s, 0, 0, d * s, (MAP.W / 2 - m.x * s) * d, (MAP.H / 2 - m.y * s) * d);
   var hw = MAP.W / 2 / s, hh = MAP.H / 2 / s, box = [m.x - hw - 20, m.y - hh - 20, m.x + hw + 20, m.y + hh + 30], inb = function (q, r) { return q.x > box[0] - r && q.x < box[2] + r && q.y > box[1] - r && q.y < box[3] + r; };
   var wx = G.weather && $('#title').hidden ? G.weather : '', air = { rain: 'rgba(34,52,96,.2)', storm: 'rgba(28,40,84,.36)', fog: 'rgba(240,240,238,.3)', cloud: 'rgba(60,64,92,.22)', snow: 'rgba(214,230,246,.16)', sun: 'rgba(255,190,60,.12)' }[wx]; if (air) { c.fillStyle = air; c.fillRect(box[0], box[1], box[2] - box[0], box[3] - box[1]); }   /* the light of the day lies over everything */
@@ -4465,7 +4470,7 @@ function carsLive(c, dt, s) {
 function liveStart() {
   cancelAnimationFrame(LIVE.raf); var last = performance.now(); (function f() {
     LIVE.raf = requestAnimationFrame(f); if (!G || $('#game').hidden || noAnim() || CALM || document.hidden) { last = performance.now(); return; }
-    var busy = UI.busy || LIVE.cheer > .02 || LIVE.dust.length > 12; LIVE.odd ^= 1; if (!busy && LIVE.odd) return;   /* at rest every second frame is enough */
+    var busy = UI.busy || LIVE.cheer > .02 || LIVE.dust.length > 12 || on3() && ROAD3D.moving; LIVE.odd ^= 1; if (!busy && LIVE.odd) return;   /* at rest every second frame is enough */
     var n = performance.now(), dt = Math.min(.05, (n - last) / 1000); last = n; LIVE.t += dt; LIVE.cheer *= Math.pow(.42, dt); LIVE.gasp *= Math.pow(.3, dt); drawLive(dt);
   })();
 }
@@ -4483,6 +4488,10 @@ function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
 function ord(n) { return n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'); }
 function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 function nameOf(i) { var c = G.cars[i]; return c.human && !G.hot ? 'You' : c.name.split(' ')[0]; }
+
+/* ?look=3d: the race from behind my car (road3d.js), one extra file, fetched only then. No WebGL, no file: the flat table stays */
+function on3() { return !!(window.ROAD3D && ROAD3D.on); }
+function load3() { var s = document.createElement('script'); s.src = 'models/race3d.js'; s.onload = function () { if (G && $('#title').hidden) buildMap(); }; document.head.appendChild(s); }
 
 /* ---------- cards: one look everywhere (hand, dashboard, piles, in the air) ---------- */
 function cardKind(x) { var u = upgId(x); return x === 'L' ? 's4' : u ? UPG[u].spon ? 'U spon' : (UPG[u].start ? 's' + UPG[u].sp : 'U') : x === 'H' ? 'H' : x === 'X' ? 'X' : 's' + x; }
@@ -4612,7 +4621,7 @@ function buildMap() {
   var fq = tk.at(MAP.flagAt * tk.seg), side = MAP.flagAt ? -1 : 1; sg += '<g class="sign" data-x="' + (fq.x - Math.sin(fq.a) * 88 * side) + '" data-y="' + (fq.y + Math.cos(fq.a) * 88 * side) * K + '"><path d="M0 4V-100" stroke="#4a2a3c" stroke-width="6"/><g class="fl"><path d="M3-100H69V-58H3Z" fill="#fffaf0"/>' + [0, 1, 2, 3, 4, 5].map(function (i) { return [0, 1, 2, 3].map(function (j) { return (i + j) % 2 ? '' : '<path d="M' + (3 + i * 11) + ' ' + (-100 + j * 10.5) + 'h11v10.5h-11z" fill="#2a2140"/>'; }).join(''); }).join('') + '</g></g>';
   $('#mSigns').innerHTML = tk.list.map(function (k) { var p = signXY(tk, k); return '<g class="sign" data-x="' + p.x + '" data-y="' + p.y + '"><path d="M0 0L-52 31" stroke="#342260" stroke-opacity=".34" stroke-width="7"/></g>'; }).join('') + sg;
   fullMap(); $('#mCars').innerHTML = G.cars.map(function (c) { return '<ellipse class="car" id="car' + c.i + '" data-car="' + c.i + '" rx="50" ry="34" fill="#fff" fill-opacity="0"/>'; }).join('');   /* where a car can be tapped; its body is drawn in live.js */
-  var P = tk.dense.map(function (p) { return [p[0], p[1] * K]; }), X = P.map(function (p) { return p[0]; }), Y = P.map(function (p) { return p[1]; }), mm = Math.min, mx = Math.max; MAP.box = [mm.apply(0, X) - 82, mm.apply(0, Y) - 66, mx.apply(0, X) + 82, mx.apply(0, Y) + 62];
+  var P = tk.dense.map(function (p) { return [p[0], p[1] * K]; }), X = P.map(function (p) { return p[0]; }), Y = P.map(function (p) { return p[1]; }), mm = Math.min, mx = Math.max; MAP.box = [mm.apply(0, X) - 82, mm.apply(0, Y) - 66, mx.apply(0, X) + 82, mx.apply(0, Y) + 62]; if (window.ROAD3D) ROAD3D.race();
   sizeMap();
 }
 function laneFor(i, s) { var me = G.cars[i]; if (me.legend && me.pos === s && (me.side || me.across)) return laneOf(me); var N = T(G).N, used = {}; UI.vis.forEach(function (v, k) { if (k !== i && !v.gone && Math.round(v.dest != null ? v.dest : v.p) % N === s % N) used[v.dest != null ? v.destLane : v.lane] = 1; }); return used[0] ? 1 : 0; }
@@ -4637,6 +4646,7 @@ function ringCar(i) { MAP.ring = i; }
 /* ---------- the camera: the whole circuit on a wide screen, my stretch on a phone. It moves only when something is off screen ---------- */
 function sizeMap() {
   var r = $('#mapw').getBoundingClientRect(); MAP.W = Math.max(50, r.width); MAP.H = Math.max(50, r.height); if (!G) return; var w = isWide(); MAP.pt = w ? 58 : 116; MAP.pb = w ? 66 : 24; MAP.px = w ? Math.max(104, MAP.W * .066) : 0;
+  if (on3()) { paintDash(); setCam(wholeCam()); return ROAD3D.size(); }
   liveSize(); paintDash(); landFor(!$('#title').hidden ? gridCam().s : w ? wholeCam().s : zoom()); lookAtMe(true);
 }
 function landFor(s) {   /* paint the land when the circuit or the size is new, sharp for this screen but never above 13 million pixels */
@@ -4651,6 +4661,7 @@ function frameOf(pts, must) {   /* centre the points in the free part of the scr
   return { x: cl(keep((x0 + x1) / 2, must.x, hw, px), WORLD.x0 + hw, WORLD.x0 + WORLD.w - hw), y: cl(keep((y0 + y1) / 2, must.y, hh, py) + off, WORLD.y0 + H, WORLD.y0 + WORLD.h - H), s: s };
 }
 function setCam(c, ms) {
+  if (on3()) { MAP.cam = c; UI.vis.forEach(function (v, i) { placeCar(i); }); return Promise.resolve(); }
   var a = MAP.cam, b = c; if (MAP.raf) { cancelAnimationFrame(MAP.raf); MAP.raf = 0; if (MAP.camDone) { MAP.camDone(); MAP.camDone = null; } }
   if (!a || !ms || noAnim()) { applyCam(b); return Promise.resolve(); }
   return new Promise(function (res) { var t0 = performance.now(), T0 = ms * paceK(); MAP.camDone = res; (function f(now) { var t = Math.min(1, (performance.now() - t0) / T0), e = t * t * (3 - 2 * t); applyCam({ x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, s: a.s + (b.s - a.s) * e }); if (t < 1) MAP.raf = requestAnimationFrame(f); else { MAP.raf = 0; MAP.camDone = null; res(); } })(); });
@@ -4684,6 +4695,7 @@ function nextCorner(pos) { var tk = T(G), N = tk.N; for (var d = 1; d <= N; d++)
 
 /* ---------- notes on the board: what a corner costs, names. They follow the camera and keep clear of the edges ---------- */
 function drawTags() {
+  if (on3()) return ROAD3D.tags();
   var c = MAP.cam, box = $('#tags'); if (!c || !G) return; var list = overview() ? nextOnly() : MAP.tags.slice(), h = '';
   list.forEach(function (t, k) { h += '<span class="tag ' + (t.cls || '') + '" data-k="' + k + '">' + esc(t.txt) + '</span>'; }); if (box._h !== h) { box.innerHTML = h; box._h = h; }
   var mb = $('#mapB'), put = mb.offsetWidth ? [{ x: mb.offsetLeft, y: mb.offsetTop, w: mb.offsetWidth, h: mb.offsetHeight }] : [], low = MAP.pb, top = MAP.pt + (isWide() ? -8 : 10), ks = signK(c.s) * c.s, side = isWide() ? MAP.px : 5;
@@ -4710,10 +4722,10 @@ function ghost(p) {
   pa.innerHTML = '<path class="way" d="' + d + '" stroke="#fffaf0" stroke-width="11" stroke-dasharray="1 27"/>';
   g.innerHTML = '<g transform="translate(' + q.x + ' ' + q.y + ') scale(1 ' + K + ') rotate(' + q.a * 57.2958 + ')"' + (p.tap ? ' class="gtap" id="ghostCar"' : '') + '><rect x="' + (-seg / 2 - 2) + '" y="-30" width="' + (seg + 2) + '" height="60" rx="10" fill="#fffaf0" fill-opacity=".34" stroke="#fffaf0" stroke-width="6"/></g>'; stillLive();
 }
-function trail(i, a, b) { if (b <= a) return; $('#mTrail').insertAdjacentHTML('beforeend', '<path d="' + pathD(a, b, UI.vis[i].lane ? 1 : 0) + '" stroke="' + COLS[G.cars[i].col].hex + '" stroke-width="12" opacity=".5"/>'); }
-function clearTrails() { if ($('#mTrail')) $('#mTrail').innerHTML = ''; }
+function trail(i, a, b) { if (b <= a) return; if (on3()) return ROAD3D.trail(i, a, b); $('#mTrail').insertAdjacentHTML('beforeend', '<path d="' + pathD(a, b, UI.vis[i].lane ? 1 : 0) + '" stroke="' + COLS[G.cars[i].col].hex + '" stroke-width="12" opacity=".5"/>'); }
+function clearTrails() { if (on3()) ROAD3D.untrail(); if ($('#mTrail')) $('#mTrail').innerHTML = ''; }
 function follow(i) {   /* phone: the camera may not run ahead of my moving car */
-  var c = MAP.cam; if (!c || isWide() || UI.whole) return; var q = carXY(i), hw = (MAP.W / 2 - 46) / c.s, up = (MAP.H / 2 - MAP.pt - 16) / c.s, dn = (MAP.H / 2 - MAP.pb - 16) / c.s;
+  var c = MAP.cam; if (!c || on3() || isWide() || UI.whole) return; var q = carXY(i), hw = (MAP.W / 2 - 46) / c.s, up = (MAP.H / 2 - MAP.pt - 16) / c.s, dn = (MAP.H / 2 - MAP.pb - 16) / c.s;
   var x = Math.max(q.x - hw, Math.min(q.x + hw, c.x)), y = Math.max(q.y - dn, Math.min(q.y + up, c.y)); if (x !== c.x || y !== c.y) applyCam({ x: x, y: y, s: c.s });
 }
 /* the car drives along the road, one even move */
@@ -4934,7 +4946,7 @@ async function rivalSteps(i, ev, off, pan) {
     if (e.t === 'move' || e.t === 'slip' || e.t === 'draft' || e.t === 'step') { if (e.to <= v.p) continue; if (e.t === 'step') say(stepSay(i, e.why)); if (e.t === 'draft') say(nm + ' drafts ' + e.n + ' further.'); var ms = Math.min(1300, driveMs(e.to - v.p)); setTags([]); sfx(e.t === 'slip' ? 'slip' : 'engine'); v.slip = e.t === 'slip'; if (v.slip) say(nm + ' slipstreams ' + (e.to - e.from) + ' further.'); if (pan) lookAt(Math.round(v.p), e.to, ms); await drive(i, e.to, ms); v.slip = false; }
     else if (e.t === 'spin') { setTags([cornerTag(cornerAt(e.idx), 'Limit ' + e.limit + ', speed ' + e.speed + ': too fast', 'bad flash')]); await spinCar(i, e.to); }
     else if (e.t === 'cool') { say(nm + ' cools ' + e.n + '.'); await coolHeat(i, e.n); await wait(300); }
-    else if (e.t === 'boost' || (e.t === 'adr' && e.used)) { showCards([e]); drawRivals(); sfx('boost'); say(e.t === 'boost' ? nm + ' boosts: ' + e.add + ' further.' : nm + ' is last: 1 further.'); if (e.t === 'boost' && !e.free) await payHeat(i, 1, 200); await wait(300); }
+    else if (e.t === 'boost' || (e.t === 'adr' && e.used)) { showCards([e]); drawRivals(); sfx('boost'); v.fire = LIVE.t; say(e.t === 'boost' ? nm + ' boosts: ' + e.add + ' further.' : nm + ' is last: 1 further.'); if (e.t === 'boost' && !e.free) await payHeat(i, 1, 200); await wait(300); }
     else if (e.t === 'corner' && e.cost) { say(nm + ' pays ' + e.cost + ' heat: speed ' + e.speed + ', limit ' + e.limit + '.'); await payHeat(i, e.cost, 500 / e.cost); await wait(300); }
     else if (e.t === 'legcard' && e.ab != null) await fullEvent(e, i, v);
     else if (e.t === 'abil') { if (e.id === 'impede') { v.across = true; v.lane = .5; placeCar(i); } say(abilSay(i, e.id)); await wait(500); }
@@ -4988,7 +5000,7 @@ async function playEvents(ev, off) {
       say(s('play', 'plays') + ' ' + (e.cards.length > 1 ? e.cards.map(function (x) { return x.v; }).join(' + ') + ': ' : '') + 'speed ' + e.speed + '.'); v.sp = e.speed; await wait(700);
     }
     else if (e.t === 'cool') { say(s('cool', 'cools') + ' ' + e.n + ' heat back into the engine.', me ? 'good' : ''); await coolHeat(i, e.n); await wait(me ? 700 : 450); }
-    else if (e.t === 'boost') { say(s('boost', 'boosts') + (e.free ? ' for free: +' : ' for 1 heat: +') + e.add + '.'); if (!e.free) await payHeat(i, 1); sfx('boost'); var bq = carXY(i); puff(bq.x - Math.cos(bq.a) * 46, bq.y - Math.sin(bq.a) * 32, 16, { c: '#ff9a3c', r: 7, g: 24 }); v.deck = Math.max(0, v.deck - e.flips.length); v.disc += Math.max(0, e.flips.length - 1); v.cards.push({ x: String(e.add), v: e.add, fresh: 1 }); refresh(i); v.cards[v.cards.length - 1].fresh = 0; v.sp = e.speed; await wait(800); }
+    else if (e.t === 'boost') { say(s('boost', 'boosts') + (e.free ? ' for free: +' : ' for 1 heat: +') + e.add + '.'); if (!e.free) await payHeat(i, 1); sfx('boost'); v.fire = LIVE.t; var bq = carXY(i); puff(bq.x - Math.cos(bq.a) * 46, bq.y - Math.sin(bq.a) * 32, 16, { c: '#ff9a3c', r: 7, g: 24 }); v.deck = Math.max(0, v.deck - e.flips.length); v.disc += Math.max(0, e.flips.length - 1); v.cards.push({ x: String(e.add), v: e.add, fresh: 1 }); refresh(i); v.cards[v.cards.length - 1].fresh = 0; v.sp = e.speed; await wait(800); }
     else if (e.t === 'adr') { if (e.used) { v.adr = 1; v.sp++; refresh(i); say(s('are', 'is') + ' at the back: +1 speed.'); await wait(700); } }
     else if (e.t === 'move' || e.t === 'slip' || e.t === 'draft' || e.t === 'step') {
       if (e.t === 'step') say(stepSay(i, e.why));
@@ -5378,9 +5390,9 @@ function showResult() {
 function boot() {
   try { var s = JSON.parse(lsGet('rr_set4') || 'null'), old = !s && JSON.parse(lsGet('rr_set3') || 'null'); if (old) s = { speed: old.speed, f: old.f }; if (s) for (var k in s) if (k !== 'f' && !(k === 'exp' && !s.xv)) UI.set[k] = s[k]; if (s && s.f) Object.assign(UI.set.f, s.f); if (UI.set.xv < 2) { if ((UI.set.exp || []).length) UI.set.exp = UI.set.exp.concat(4); UI.set.xv = 2; } } catch (e) { } boxFix();   /* xv 2: box 4 came, on once for everybody who plays with boxes */ UI.set.opp = Math.max(1, Math.min(maxCars() - 1, +UI.set.opp || 3)); if (!TRACKDEFS[UI.set.track] || !TRACKDEFS[UI.set.track].full) { UI.set.track = 'canyon'; UI.set.laps = 0; }   /* a saved circuit that is no longer on offer */
   if (!TRACKDEFS[UI.set.f.track] || !TRACKDEFS[UI.set.f.track].full) UI.set.f.track = 'canyon'; if (!SPEEDS[UI.set.speed]) UI.set.speed = 'calm';
-  GX.init({ key: 'rr' }); soundBoot(); var q = new URLSearchParams(location.search); if (q.get('seed')) UI.seedArg = +q.get('seed');
+  GX.init({ key: 'rr' }); soundBoot(); var q = new URLSearchParams(location.search); if (q.get('seed')) UI.seedArg = +q.get('seed'); if (q.get('look') === '3d') load3();
   $('#menuB').onclick = menu; $('#wxB').onclick = raceInfo; $('#skipB').onclick = function () { if (!UI.busy) toStage(UI.stage.n + 1); };
-  $('#mapB').onclick = function () { UI.whole = !UI.whole; $('#mapB').textContent = UI.whole ? 'My car' : 'Whole track'; if (UI.whole) setCam(wholeCam(), 600); else lookAtMe(); };
+  $('#mapB').onclick = function () { UI.whole = !UI.whole; $('#mapB').textContent = UI.whole ? 'My car' : 'Whole track'; if (on3()) { ROAD3D.moving = true; drawLive(0); } else if (UI.whole) setCam(wholeCam(), 600); else lookAtMe(); };
   $('#rivals').addEventListener('click', function (e) { var b = e.target.closest('.rm'); if (b) rivalSheet(+b.dataset.car); });
   $('#map').addEventListener('click', function (e) { var g = e.target.closest('.car,.sign'); if (!g || UI.busy) return; if (g.dataset.road) roadSay(g.dataset.road); else if (g.dataset.car != null) { if (+g.dataset.car !== UI.seat) rivalSheet(+g.dataset.car); else say('This is your car.'); } else if (g.dataset.idx) say('Corner limit ' + g.querySelector('text').textContent + ': each point faster costs 1 heat.'); else say('First over this line wins.'); });
   $('#foot').addEventListener('click', function (e) { if (UI.busy || UI.asking) return; var p = e.target.closest('.pile,.engine,.dial,.thermo'); if (p) say(p.matches('.dial') ? 'Your speed. Red begins above the next corner\'s limit.' : p.matches('.thermo') ? 'It rises with every heat card you pay. At the top you would spin.' : p.classList.contains('engine') ? 'Your engine: heat cards you can still pay.' : p.classList.contains('deck') ? 'Your draw pile. You always draw back to 7.' : 'Your discard. It is shuffled when the draw pile is empty.'); });
