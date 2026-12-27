@@ -5,7 +5,7 @@ Row by row: coverage.json. Names are ours. **Built (22 Dec): x4b, x3, x4a, x4c, 
 All boxes: 1-4 players. Turn order and end triggers do not change in any box unless said here. No book says anything about solo play with a box.
 
 ## x1 Launch gift set (2024, promo)
-- One more spirit card in the spirit deal: **+2 per animal cube on a space next to the spirit cube** (FORUM, one event page). Habitat and solo sun value: not public.
+- One more spirit card in the spirit deal: **+2 per animal cube on a space next to the spirit cube** (FORUM, one event page). Habitat: photo. No solo sun value is printed on the card; we count it +0 (it counts pieces, not groups).
 - 4 clear spirit pawns instead of the spirit cubes. Looks only.
 
 ## x2 Second bee picture (2025, promo)
@@ -59,4 +59,4 @@ All boxes: 1-4 players. Turn order and end triggers do not change in any box unl
 - Book's suggested path: refuges on A; echoes on D; both on C; both plus spirits on B.
 
 ## What a photo from the owner's box would settle
-The gift spirit card (habitat and sun value) and the three-colour card with water and a single leaf (its third token). Also welcome: a flat photo of side B and all 32 animal cards.
+The three-colour card with water and a single leaf (its third token). Also welcome: a flat photo of side B and all 32 animal cards.

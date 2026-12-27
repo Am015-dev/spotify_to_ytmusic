@@ -15,4 +15,4 @@
 - Journey house rules: only small-home animals (stop 2), only big-home animals (stop 12), 3 pockets with rivals (stop 9).
 - Computer players Easy / Normal / Hard and their weightings; "Surprise me" board side; pass and play; hint; undo.
 - Lessons / tutorial with a scripted pocket and card (lessons.js, tutor.js).
-- On-screen scoring panel and result screen instead of reminder cards and score pad; spirit solo sun value of card 43 (+0) is our reading.
+- On-screen scoring panel and result screen instead of reminder cards and score pad; card 43 prints no solo sun value (photo); +0 by the rule book's two card types is our reading.
