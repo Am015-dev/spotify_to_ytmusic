@@ -1,5 +1,5 @@
 // small11-test.js: the way markers (switch si). The loader and helpers follow small4-test.js.
-// Way tiles (set si): flag way 1 = left and ahead, 2 = left and right, 3 = ahead and right.
+// Way tiles (set si): way = pairs of side and arrow (L left, A ahead, R right).
 // Run: node games-src/carc/small11-test.js  -> FAIL lines, then "N passed, M failed"; exit 1 on failure
 const fs=require('fs'),vm=require('vm');const D=(process.env.RV_SRC||__dirname+'/game/src')+'/';
 const src=['data.js','exp-data.js','geo.js','engine.js','engine-exp.js','engine-exp2.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,UI,sideToAct,find,figsIn,figMoves,place,TT,TSEG,SIDESEG,key,P,unkey,DX,DY,pay,roadsAnew,waySigns,wayDir,featPoints,completeNow,finalScores};';
@@ -23,55 +23,29 @@ function turnOn(X,k,p){X.G.stack=[];X.G.cur={p,t:X.G.tiles[k].t,k,bonus:false,bo
 // tiles [[tile id, turn, x, y], ...] laid and joined into roads; returns the root of the road on 0,0
 function roads(X,list){clear(X);for(const [t,r,x,y] of list)lay(X,t,r,x,y);X.roadsAnew();return X.find(sOf(X,'0,0','R'))}
 const F=(X,r)=>X.G.fd[r];
-// the marker is a straight north-south road (sides 0 and 2)
-
-// ---- the switch and the counts ----
-tst('si off: a way marker road has no signs',()=>{const X=fresh({},2,1);const r=roads(X,[['SI_RFR',0,0,0],['BA_RFr',1,0,-1]]);
-  eqT('no signs',{n:0,k:0},X.waySigns(F(X,r)));});
-tst('si off: state has no way switch on',()=>{const X=fresh({},2,1);eqT('si off',undefined,X.G.ex.si);});
-tst('si on: a straight neighbour north counts ahead (1 sign, 1 kind)',()=>{const X=fresh({si:true},2,1);
-  const r=roads(X,[['SI_RFR',0,0,0],['BA_RFr',1,0,-1]]);eqT('ahead',{n:1,k:1},X.waySigns(F(X,r)));});
-tst('si on: a bend north turns left: the left sign counts (way 1 also counts ahead)',()=>{const X=fresh({si:true},2,1);
-  const r=roads(X,[['SI_RFR',0,0,0],['BA_Rr',0,0,-1],['BA_RFr',1,0,1]]);eqT('left and ahead',{n:2,k:2},X.waySigns(F(X,r)));});
-tst('si on: a bend north on its own gives the left sign only',()=>{const X=fresh({si:true},2,1);
-  const r=roads(X,[['SI_RFR',0,0,0],['BA_Rr',0,0,-1]]);eqT('left',{n:1,k:1},X.waySigns(F(X,r)));});
-tst('si on: way 2 (left and right) takes a right turn',()=>{const X=fresh({si:true},2,1);
-  const r=roads(X,[['SI_RFR2',0,0,0],['BA_Rr',3,0,-1]]);eqT('right',{n:1,k:1},X.waySigns(F(X,r)));});
-tst('si on: way 3 (ahead and right) takes a straight road ahead',()=>{const X=fresh({si:true},2,1);
-  const r=roads(X,[['SI_RFR3',0,0,0],['BA_RFr',1,0,-1]]);eqT('ahead',{n:1,k:1},X.waySigns(F(X,r)));});
-tst('si on: a sign counts at most once (two ahead directions give one sign)',()=>{const X=fresh({si:true},2,1);
-  const r=roads(X,[['SI_RFR',0,0,0],['BA_RFr',1,0,-1],['BA_RFr',1,0,1]]);eqT('one ahead sign',{n:1,k:1},X.waySigns(F(X,r)));});
-tst('si on: a junction beside the marker counts nothing',()=>{const X=fresh({si:true},2,1);
-  const r=roads(X,[['SI_RFR',0,0,0],['BA_RRR',0,0,-1]]);eqT('junction ends the road',{n:0,k:0},X.waySigns(F(X,r)));});
-tst('si on: an empty square beside the marker counts nothing',()=>{const X=fresh({si:true},2,1);
-  const r=roads(X,[['SI_RFR',0,0,0]]);eqT('nothing',{n:0,k:0},X.waySigns(F(X,r)));});
-tst('si on: two marker tiles on one road each count their own signs',()=>{const X=fresh({si:true},2,1);
-  const r=roads(X,[['SI_RFR',0,0,0],['SI_RFR',0,0,-1],['SI_RFR3',0,0,1]]);eqT('three markers',{n:3,k:1},X.waySigns(F(X,r)));});
-tst('si on: a sign of a turned marker is read after the turn',()=>{const X=fresh({si:true},2,1);
-  const r=roads(X,[['SI_RFR',1,0,0],['BA_RFr',2,-1,0]]);eqT('turned: ahead is west',{n:1,k:1},X.waySigns(F(X,r)));});
+// SI_t07 is a straight north-south road: arrow ahead at its north end (0A), arrow left at its south end (2L); SI_t06 is east-west: right at west (3R), left at east (1L)
+const A=['SI_t07',0,0,0],aheadN=['BA_RFr',1,0,-1],leftS=['BA_Rr',2,0,1];
+const signs=(ex,list)=>{const X=fresh(ex,2,1);const r=roads(X,list);return [X,r,X.waySigns(F(X,r))]};
+tst('si off: a way marker road has no signs',()=>{eqT('no signs',{n:0,k:0},signs({},[A,aheadN])[2]);eqT('si off',undefined,fresh({},2,1).G.ex.si)});
+tst('the arrow ahead counts a straight neighbour',()=>eqT('ahead',{n:1,k:1},signs({si:true},[A,aheadN])[2]));
+tst('the arrow ahead does not count a bend',()=>eqT('none',{n:0,k:0},signs({si:true},[A,['BA_Rr',0,0,-1]])[2]));
+tst('the arrow left counts a turn to the left',()=>eqT('left',{n:1,k:1},signs({si:true},[A,leftS])[2]));
+tst('the arrow left does not count a straight road',()=>eqT('none',{n:0,k:0},signs({si:true},[A,['BA_RFr',1,0,1]])[2]));
+tst('the arrow right counts a turn to the right',()=>eqT('right',{n:1,k:1},signs({si:true},[['SI_t06',0,0,0],['BA_Rr',2,-1,0]])[2]));
+tst('a turned tile turns its arrows',()=>eqT('ahead is east',{n:1,k:1},signs({si:true},[['SI_t07',1,0,0],['BA_RFr',0,1,0]])[2]));
+tst('a junction beside the arrow counts nothing',()=>eqT('junction',{n:0,k:0},signs({si:true},[A,['BA_RRR',0,0,-1]])[2]));
+tst('an empty square beside the arrow counts nothing',()=>eqT('nothing',{n:0,k:0},signs({si:true},[A])[2]));
+tst('two marker tiles on one road each count their arrows',()=>eqT('two ahead',{n:2,k:1},signs({si:true},[A,['SI_t07',2,0,-1]])[2]));
 
 // ---- points: featPoints, completeNow, final scoring ----
-tst('featPoints: a finished road gets its correct signs times the kinds',()=>{const X=fresh({si:true},2,1);
-  const r=roads(X,[['SI_RFR',0,0,0],['BA_Rr',0,0,-1],['BA_RFr',1,0,1]]);const w=X.waySigns(F(X,r));
-  eqT('base 3 plus 2 signs times 2 kinds',3+w.n*w.k,X.featPoints(F(X,r),true));eqT('two kinds 2 signs = 4',4,w.n*w.k);});
-tst('featPoints: an unfinished road pays 1 per sign whatever the kinds',()=>{const X=fresh({si:true},2,1);
-  const r=roads(X,[['SI_RFR',0,0,0],['BA_Rr',0,0,-1],['BA_RFr',1,0,1]]);const w=X.waySigns(F(X,r));
-  eqT('base 3 plus 2 signs',3+w.n,X.featPoints(F(X,r),false));});
-tst('featPoints: off, the road is worth its tiles only',()=>{const X=fresh({},2,1);
-  const r=roads(X,[['SI_RFR',0,0,0],['BA_Rr',0,0,-1],['BA_RFr',1,0,1]]);eqT('complete 3',3,X.featPoints(F(X,r),true));eqT('open 3',3,X.featPoints(F(X,r),false));});
-tst('completeNow: the winner is paid the road plus its signs, and the log says signs',()=>{const X=fresh({si:true},2,1);
-  const r=roads(X,[['SI_RFR',0,0,0],['BA_Rr',0,0,-1],['BA_RFr',1,0,1]]);putFig(X,0,sOf(X,'0,0','R'));turnOn(X,'0,0',0);
-  const want=X.featPoints(F(X,r),true),before=X.G.pl[0].score;X.completeNow(r);
-  eqT('paid',want,X.G.pl[0].score-before);ok(X.G.log.some(l=>/signs/.test(l.t)),'log says signs');});
-tst('completeNow: with the switch off the same road pays 3',()=>{const X=fresh({},2,1);
-  const r=roads(X,[['SI_RFR',0,0,0],['BA_Rr',0,0,-1],['BA_RFr',1,0,1]]);putFig(X,0,sOf(X,'0,0','R'));turnOn(X,'0,0',0);
-  X.completeNow(r);eqT('paid 3',3,X.G.pl[0].score);});
-tst('finalScores: an unfinished road pays its correct signs, 1 each',()=>{const X=fresh({si:true},2,1);
-  const r=roads(X,[['SI_RFR',0,0,0],['BA_Rr',0,0,-1],['BA_RFr',1,0,1]]);putFig(X,0,sOf(X,'0,0','R'));
-  const w=X.waySigns(F(X,r));const d=X.finalScores().det.find(q=>q.ty==='R'&&q.r===r);
-  ok(!!d,'road in the breakdown');eqT('pts 3 plus signs',3+w.n,d&&d.pts);});
-tst('a marker with one straight neighbour has one correct sign',()=>{const X=fresh({si:true},2,1);
-  const r=roads(X,[['SI_RFR',0,0,0],['BA_RFr',1,0,-1]]);ok(X.waySigns(F(X,r)).n===1,'one sign');});
+tst('featPoints: a finished road gets its signs times the kinds, an open one 1 each',()=>{const [X,r,w]=signs({si:true},[A,aheadN,leftS]);
+  eqT('2 signs, 2 kinds',{n:2,k:2},w);eqT('3 tiles plus 4',7,X.featPoints(F(X,r),true));eqT('3 tiles plus 2',5,X.featPoints(F(X,r),false))});
+tst('featPoints: off, the road is worth its tiles only',()=>{const [X,r]=signs({},[A,aheadN,leftS]);eqT('complete 3',3,X.featPoints(F(X,r),true));eqT('open 3',3,X.featPoints(F(X,r),false))});
+tst('completeNow: the winner is paid the road plus its signs, and the log says signs',()=>{const [X,r]=signs({si:true},[A,aheadN,leftS]);putFig(X,0,sOf(X,'0,0','R'));turnOn(X,'0,0',0);
+  X.completeNow(r);eqT('paid',7,X.G.pl[0].score);ok(X.G.log.some(l=>/signs/.test(l.t)),'log says signs')});
+tst('completeNow: with the switch off the same road pays 3',()=>{const [X,r]=signs({},[A,aheadN,leftS]);putFig(X,0,sOf(X,'0,0','R'));turnOn(X,'0,0',0);X.completeNow(r);eqT('paid 3',3,X.G.pl[0].score)});
+tst('finalScores: an unfinished road pays its correct signs, 1 each',()=>{const [X,r]=signs({si:true},[A,aheadN,leftS]);putFig(X,0,sOf(X,'0,0','R'));
+  const d=X.finalScores().det.find(q=>q.ty==='R'&&q.r===r);ok(!!d,'road in the breakdown');eqT('3 plus 2',5,d&&d.pts)});
 
 // ---- random whole games ----
 function playOut(X,seedR,limit){const r=gen(seedR);const bad=[];let n=0;

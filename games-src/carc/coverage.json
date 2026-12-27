@@ -1060,28 +1060,31 @@
    "id": "x5",
    "name": "The walled capital",
    "year": 2004,
-   "switch": "own start: off, the river stays on",
+   "switch": "off: not in the game yet",
    "items": [
     {
      "what": "Big city tiles, 2x3 each (one city, 12 squares)",
      "published": 2,
-     "ours": 2,
-     "state": "in",
-     "source": "BOOK"
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "printed city squares on record, the walled board is not built"
     },
     {
      "what": "First printing: separate small city tiles",
      "published": 12,
-     "ours": 12,
-     "state": "in",
-     "source": "BOOK"
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "printed city squares on record, the walled board is not built"
     },
     {
      "what": "Overseer figure",
      "published": 1,
-     "ours": 1,
-     "state": "in",
-     "source": "BOOK"
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "printed city squares on record, the walled board is not built"
     }
    ],
    "rules": [
@@ -1189,7 +1192,8 @@
      "test": "x5-test.js",
      "source": "BOOK"
     }
-   ]
+   ],
+   "offered": false
   },
   {
    "id": "x6",
@@ -1584,23 +1588,23 @@
    "id": "x10",
    "name": "Magazine river set (second publisher)",
    "year": 2006,
-   "switch": "on by default",
+   "switch": "off: not in the game yet",
    "items": [
     {
      "what": "Land tiles, 1 source included",
      "published": 12,
-     "ours": 12,
-     "state": "ours",
+     "ours": 0,
+     "state": "missing",
      "source": "LIST",
-     "note": "the faces are ours: the published ones are not public"
+     "note": "10 land and 2 water tiles on record; set-up of the water pieces not public"
     },
     {
      "what": "Tile functions (mirrored or plain versions of known tiles; a source with a road)",
      "published": "not public",
-     "ours": 12,
-     "state": "not public",
+     "ours": 0,
+     "state": "missing",
      "source": "LIST",
-     "note": "ours: a spring with a road, bends, bridges, towns, a priory"
+     "note": "10 land and 2 water tiles on record; set-up of the water pieces not public"
     }
    ],
    "rules": [
@@ -1612,7 +1616,8 @@
      "test": "small19-test.js",
      "source": "LIST"
     }
-   ]
+   ],
+   "offered": false
   },
   {
    "id": "x11",
@@ -1970,36 +1975,39 @@
    "id": "x15",
    "name": "Wheel of luck (stand-alone set)",
    "year": 2009,
-   "switch": "own start: off, the river stays on",
+   "switch": "off: not in the game yet",
    "items": [
     {
      "what": "Land tiles",
      "published": 72,
-     "ours": 72,
-     "state": "in",
-     "source": "BOOK"
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "printed wheel board not on record"
     },
     {
      "what": "of these: tiles with a wheel mark",
      "published": 19,
-     "ours": 19,
-     "state": "in",
-     "source": "BOOK"
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "printed wheel board not on record"
     },
     {
      "what": "Wheel board (4x4 tiles, also start tile)",
      "published": 1,
-     "ours": 1,
-     "state": "in",
+     "ours": 0,
+     "state": "missing",
      "source": "BOOK",
-     "note": "the roads and towns at its outer edge are ours, the wheel is as published"
+     "note": "printed wheel board not on record"
     },
     {
      "what": "Big pig marker",
      "published": 1,
-     "ours": 1,
-     "state": "in",
-     "source": "BOOK"
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "printed wheel board not on record"
     }
    ],
    "rules": [
@@ -2083,7 +2091,8 @@
      "test": "x15-test.js",
      "source": "BOOK"
     }
-   ]
+   ],
+   "offered": false
   },
   {
    "id": "x16",
@@ -2493,21 +2502,23 @@
    "id": "x23",
    "name": "The schoolhouse",
    "year": 2011,
-   "switch": "own start: off, the river stays on",
+   "switch": "off: not in the game yet",
    "items": [
     {
      "what": "School tiles (one block by the start tile)",
      "published": 2,
-     "ours": 2,
-     "state": "in",
-     "source": "BOOK"
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "tile record shows six roads at the school, rules count five"
     },
     {
      "what": "Teacher figure",
      "published": 1,
-     "ours": 1,
-     "state": "in",
-     "source": "BOOK"
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "tile record shows six roads at the school, rules count five"
     }
    ],
    "rules": [
@@ -2543,7 +2554,8 @@
      "test": "small7-test.js",
      "source": "BOOK"
     }
-   ]
+   ],
+   "offered": false
   },
   {
    "id": "x24",
@@ -3182,7 +3194,7 @@
      "ours": 18,
      "state": "in",
      "source": "BOOK",
-     "note": "8 faces from the public rules, 10 faces ours"
+     "note": "faces as in the printed record"
     },
     {
      "what": "of these: hill tiles (8), vineyards (8), monasteries (2): split per online summary",
@@ -3504,15 +3516,15 @@
    "id": "x38",
    "name": "City festival promo",
    "year": 2014,
-   "switch": "on by default",
+   "switch": "off: not in the game yet",
    "items": [
     {
      "what": "Land tiles",
      "published": 3,
-     "ours": 3,
-     "state": "in",
+     "ours": 0,
+     "state": "missing",
      "source": "BOOK",
-     "note": "the publisher advises 2 priories fewer when only the base box is played; we leave all in"
+     "note": "the two tile records disagree"
     }
    ],
    "rules": [
@@ -3532,7 +3544,8 @@
      "test": "small17-test.js",
      "source": "BOOK"
     }
-   ]
+   ],
+   "offered": false
   },
   {
    "id": "x39",
@@ -3612,7 +3625,7 @@
      "ours": 20,
      "state": "in",
      "source": "BOOK",
-     "note": "faces ours, only the counts are published"
+     "note": "faces as in the printed record"
     },
     {
      "what": "of these: circus tiles",
@@ -3620,7 +3633,7 @@
      "ours": 12,
      "state": "in",
      "source": "BOOK",
-     "note": "faces ours, only the counts are published"
+     "note": "faces as in the printed record"
     },
     {
      "what": "of these: acrobat tiles",
@@ -3628,7 +3641,7 @@
      "ours": 8,
      "state": "in",
      "source": "BOOK",
-     "note": "faces ours, only the counts are published"
+     "note": "faces as in the printed record"
     },
     {
      "what": "Animal tokens",
@@ -3773,15 +3786,15 @@
    "id": "x42",
    "name": "Fair-city markets",
    "year": 2017,
-   "switch": "own start: off, the river stays on",
+   "switch": "off: not in the game yet",
    "items": [
     {
      "what": "Double-size tiles",
      "published": 4,
-     "ours": 4,
-     "state": "ours",
+     "ours": 0,
+     "state": "missing",
      "source": "BOOK",
-     "note": "laid as 8 squares; the four roads and four trades are as published, the outer faces are ours"
+     "note": "one outer edge of the double tiles not on record"
     }
    ],
    "rules": [
@@ -3834,7 +3847,8 @@
      "source": "BOOK",
      "note": "our tiles have no farm buildings: 2 for each finished town beside the field"
     }
-   ]
+   ],
+   "offered": false
   },
   {
    "id": "x43",
@@ -3896,21 +3910,23 @@
    "id": "x44",
    "name": "Toll houses",
    "year": 2019,
-   "switch": "off by default",
+   "switch": "off: not in the game yet",
    "items": [
     {
      "what": "Land tiles",
-     "published": 6,
+     "published": 10,
      "ours": 0,
      "state": "missing",
-     "source": "LIST"
+     "source": "LIST",
+     "note": "needs a way of play that is not built"
     },
     {
      "what": "Toll tokens",
      "published": 6,
      "ours": 0,
      "state": "missing",
-     "source": "LIST"
+     "source": "LIST",
+     "note": "needs a way of play that is not built"
     }
    ],
    "rules": [
@@ -3923,7 +3939,8 @@
      "source": "LIST",
      "note": "searched the web and publisher pages; only counts from an encyclopedia"
     }
-   ]
+   ],
+   "offered": false
   },
   {
    "id": "x45",
@@ -3979,35 +3996,39 @@
    "id": "x46",
    "name": "Peasant risings",
    "year": 2020,
-   "switch": "on by default",
+   "switch": "off: not in the game yet",
    "items": [
     {
      "what": "Land tiles",
      "published": 12,
-     "ours": 12,
-     "state": "in",
-     "source": "BOOK"
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "rising sign of each tile not on record"
     },
     {
      "what": "of these: town sign",
      "published": 5,
-     "ours": 5,
-     "state": "in",
-     "source": "BOOK"
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "rising sign of each tile not on record"
     },
     {
      "what": "of these: road sign",
      "published": 4,
-     "ours": 4,
-     "state": "in",
-     "source": "BOOK"
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "rising sign of each tile not on record"
     },
     {
      "what": "of these: monastery sign",
      "published": 3,
-     "ours": 3,
-     "state": "in",
-     "source": "BOOK"
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "rising sign of each tile not on record"
     }
    ],
    "rules": [
@@ -4035,7 +4056,8 @@
      "test": "small10-test.js",
      "source": "BOOK"
     }
-   ]
+   ],
+   "offered": false
   },
   {
    "id": "x47",
@@ -4105,14 +4127,15 @@
    "id": "x48",
    "name": "Way markers",
    "year": 2021,
-   "switch": "on by default",
+   "switch": "off: not in the game yet",
    "items": [
     {
      "what": "Land tiles (each shows 2 of 3 sign types)",
      "published": 12,
-     "ours": 12,
-     "state": "in",
-     "source": "BOOK"
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "signs of each tile not on record"
     }
    ],
    "rules": [
@@ -4140,7 +4163,8 @@
      "test": "small11-test.js",
      "source": "BOOK"
     }
-   ]
+   ],
+   "offered": false
   },
   {
    "id": "x49",
@@ -4154,7 +4178,7 @@
      "ours": 10,
      "state": "ours",
      "source": "BOOK",
-     "note": "3 faces as pictured on the rule sheet, 7 are ours"
+     "note": "faces and chips as in the printed record"
     },
     {
      "what": "Chips",

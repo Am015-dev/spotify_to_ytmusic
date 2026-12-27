@@ -9,7 +9,7 @@
    "copies": 1,
    "edges": {
     "left_square_N": "F",
-    "right_square_N": "?",
+    "right_square_N": "F|C",
     "right_E": "C",
     "right_S": "F",
     "left_S": "F",
@@ -24,7 +24,7 @@
    "copies": 1,
    "edges": {
     "left_square_N": "C",
-    "right_square_N": "?",
+    "right_square_N": "F|C",
     "right_E": "C",
     "right_S": "F",
     "left_S": "F",
@@ -39,7 +39,7 @@
    "copies": 1,
    "edges": {
     "left_square_N": "C",
-    "right_square_N": "?",
+    "right_square_N": "F|C",
     "right_E": "C",
     "right_S": "F",
     "left_S": "F",
@@ -54,7 +54,7 @@
    "copies": 1,
    "edges": {
     "left_square_N": "F",
-    "right_square_N": "?",
+    "right_square_N": "F|C",
     "right_E": "C",
     "right_S": "F",
     "left_S": "F",
@@ -65,8 +65,8 @@
   }
  ],
  "unknown": [
-  "north edge of the right square (town touches the corner)",
-  "which badge belongs to which trade by name",
+  "how the four double tiles lie together as the start",
   "rule sheet not in the mods read"
- ]
+ ],
+ "note": "tile pictures and data: the north edge of the right square is half field (west) and half town (east), a seam where two double tiles meet; badges: +1 wagon makers, +2 tanners, +3 mint, +4 book binders"
 }

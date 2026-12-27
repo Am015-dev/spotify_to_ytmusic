@@ -51,7 +51,7 @@ const THIEVES={
   artisan:{n:'Purple Cutpurse',x:'Each rival gives up an item they choose; you take one of them.'}};
 
 const THIEFVP=6;   // a cutpurse you have not used, at the end
-// wish cards of the Wonder Cities. g = gold; ev = met by an action, all others by what you hold; art = only with the Crafters; pub:0 = its gold is in no public picture, ours follows the other Shadow wishes
+// wish cards of the Wonder Cities. g = gold; ev = met by an action, all others by what you hold; art = only with the Crafters
 const WISHES={
   wheat:{n:'Bread for the Court',g:10,res:'wheat',x:'Hold 2 Wheat. You keep the cards.'},
   fish:{n:'A Feast of Fish',g:10,res:'fish',x:'Hold 2 Fish. You keep the cards.'},
@@ -73,7 +73,7 @@ const WISHES={
   kelder:{n:'A Page Torn Out',g:5,ev:'kill:elder',x:'Remove a Sage with your Shadows.'},
   kmerchant:{n:'A Debt Collected',g:5,ev:'kill:merchant',x:'Remove a Trader with your Shadows.'},
   kassassin:{n:'Shadow Against Shadow',g:10,ev:'kill:assassin',x:'Remove a Shadow with your Shadows.'},
-  kbuilder:{n:'The Unfinished Wall',g:5,pub:0,ev:'kill:builder',x:'Remove a Mason with your Shadows.'},
-  kartisan:{n:'The Broken Mould',g:5,pub:0,art:1,ev:'kill:artisan',x:'Remove a Crafter with your Shadows.'}};
+  kbuilder:{n:'The Unfinished Wall',g:5,ev:'kill:builder',x:'Remove a Mason with your Shadows.'},
+  kartisan:{n:'The Broken Mould',g:5,art:1,ev:'kill:artisan',x:'Remove a Crafter with your Shadows.'}};
 
 const CITYVP=c=>5*c*c;   // for ALL cities held; the 5 on the tile is already in it

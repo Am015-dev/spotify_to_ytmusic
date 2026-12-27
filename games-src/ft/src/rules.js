@@ -133,7 +133,6 @@ const PAGES=()=>{const x=mixEx(),A=x.artisans,S=x.sultan,T=x.thieves,big=A||S,si
  {id:'about',title:'About this version',blocks:[
   ['line','The rules and numbers follow the published game. Names, card text and pictures are our own.'],
   ['line',`Changes: coins${S?' and wish cards in the hand':''} are open for all to see.`],
-  (x.promos||S)&&['line',`Not printed anywhere public, so ours: ${[x.promos&&'the card points of Majlis (0)',S&&`the coins for removing a Mason${A?' or a Crafter':''} (5)`].filter(Boolean).join(' and ')}.`],
   ['line','Tip: touch anything on the table to read what it is.'],
   ['note','Art and music by Am015-dev. All sounds were trimmed, loudness-normalised and converted to MP3 for this game.']]}].filter(Boolean).map(p=>Object.assign(p,{blocks:p.blocks.filter(Boolean)}))};
 GXR.init({key:'soq',title:'Rules',pages:PAGES,drawer:'rulesd',onClose:()=>{if(G){schedule();autoStep()}},

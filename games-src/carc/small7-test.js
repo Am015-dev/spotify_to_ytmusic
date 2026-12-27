@@ -53,11 +53,11 @@ tst('pay: only the first paying feature of a turn reaches the holder',()=>{const
   X.G.figs.push({p:1,k:'f',s:T.s0+i});X.G.pl[1].sup.f--;X.completeNow(X.find(T.s0+i));
   eqT('holder paid only at the first feature',h1,X.P(0).score);});
 
-// ---- the fifth road: no teacher ----
-tst('fifth road: finishing the last of the five school roads gives no teacher and the teacher stays at school',()=>{const X=fresh({sc:true},2,1);
-  const rs=roads(X);eqT('five school roads',5,rs.length);
-  for(const r of rs.slice(0,4))X.G.fd[r].done=1;
-  X.G.fd[rs[4]].done=0;const c=turn(X,0);X.completeNow(rs[4]);X.teaAfter(c);
+// ---- the last road: no teacher ----
+tst('last road: finishing the last of the six school roads gives no teacher and the teacher stays at school',()=>{const X=fresh({sc:true},2,1);
+  const rs=roads(X);eqT('six school roads',6,rs.length);
+  for(const r of rs.slice(0,5))X.G.fd[r].done=1;
+  X.G.fd[rs[5]].done=0;const c=turn(X,0);X.completeNow(rs[5]);X.teaAfter(c);
   eqT('no teacher to any seat',{at:'school',done:1},X.G.tea);});
 
 // ---- river and wind roses: no teacher at all ----

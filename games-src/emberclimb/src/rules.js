@@ -114,10 +114,10 @@
       ['table', [['', 'Real', 'Easy'], ['Your HP', '9 or 10', 'double'], ['Healing Draughts', 'none', '3'], ['Rest heals', '3', '6']]],
       ['line', 'Foes start with 9 of 10 HP in act 1, 3 of 4 in act 2, 2 of 3 in act 3. Their moves are the same.']] },
     { id: 'claws', on: function () { return UI.xOn('x1'); }, title: 'Extra: the claw pack', blocks: [
-      ['example', hand(['a-claw-snap', 'a-claw-spark', 'a-claw-dice']), 'Nine different claws take the place of the two Scrap Claws in the Automaton\'s card rewards.'],
-      ['row', M('a'), 'Costs 0', 'Many claws do more if your last discard costs 0. Play them one after another.'],
-      ['row', M('die3'), 'The claw die', 'Its faces are 0, 1, 1, 2, 2 and 3 damage. It is not the die of the round: no relic sees it or changes it.'],
-      ['note', 'Our own cards: the printed ones are not public.']] },
+      ['example', hand(['a-claw-tally']), 'Eight equal claws take the place of the two Scrap Claws in the Automaton\'s card rewards.'],
+      ['row', M('a'), 'Costs 0', 'Playing one gives you a red cube. Then it hits for as many red cubes as you have this fight: 1, then 2, then 3.'],
+      ['row', M('a'), 'Upgraded', '1 more than that.'],
+      ['note', 'Not in the game yet: the pack\'s special die. What it does could not be found.']] },
     { id: 'fallen', on: function () { return UI.xOn('x2'); }, title: 'Extra: four fallen bosses', blocks: [
       ['row', M('mire-behemoth'), 'Ooze King, 11 HP', 'His Slimed cards are free and deal 1 damage.'],
       ['row', M('brass-titan'), 'Sentinel, 10 HP', 'Winds up Gears, 8 at most. They stay until a card spends them.'],

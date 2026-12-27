@@ -120,7 +120,7 @@ Pieces: Land tiles with a tower base: 18; Tower floors: 30; Tile-dispenser tower
 - [combination, LIST] With x41: Capturing an acrobat: pick any one in the stack; the showmaster may sit on a tower
 
 ## x10: Magazine river set (second publisher) (2006)
-Pieces: Land tiles, 1 source included: 12; the faces are not public, ours are our own.
+Pieces: Land tiles, 1 source included: 12; 10 are land tiles; the spring and one river tile are used only with a river.
 
 - [replaces, LIST] River: The source has a road leaving it, so it cuts the field; use only one source
 - [decision] It is played as more tiles for the first river (its lake ends it); with x8 its spring stays in the box
@@ -446,14 +446,14 @@ Pieces: Cards: 25; 5 kinds x 5 cards: 5.
 - [adds, BOOK] Cards: take two: Draw one more tile, keep one of the two, the other goes back into the bag
 
 ## x48: Way markers (2021)
-Pieces: Land tiles (each shows 2 of 3 sign types): 12.
+Pieces: Land tiles (each shows 2 arrows at its road ends, of 3 kinds): 12.
 
 - [adds, BOOK] Finished road: Also score signs the road obeys on the next tile (left, straight, right): 1 each if one type, 2 if two, 3 if all three; a road ending on the next tile does not count
 - [adds, BOOK] Final scoring: 1 per correct sign on your roads
 - [exception, BOOK] Combinations: None official
 
 ## x49: Wagers (2022)
-Pieces: Betting tiles: 10 (3 faces pictured on the publisher's sheet, 7 are ours); Chips: 36, six a seat: 2/6, 3/6, 4, 4/7+, 5/8+ (on the sheet) and 3/5 (ours).
+Pieces: Betting tiles: 10 (all 10 faces read from pictures); Chips: 36, six a seat: 2/6, 3/6, 4, 4/7+, 5/8+ (on the sheet) and 3/5 (ours).
 
 - [adds, BOOK] After scoring: After the complete turn with a betting tile everybody may lay one chip face down on it; not when all its roads and towns are finished, not on the last tile
 - [adds, BOOK] Settling: When a road or town of the tile is finished, after the usual scoring, the chips are turned: the number of tiles on the chip brings that many points; the single 4 brings 8; a plus means that number or more, for the printed number

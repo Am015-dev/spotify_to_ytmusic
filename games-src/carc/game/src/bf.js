@@ -39,7 +39,7 @@ const XPBOX=[
   {k:'m2',pic:'abbey2',n:'Pilgrim abbeys',t:'6 more abbeys. Works alone or with the great ones.',l:'Pilgrim abbeys'},
   {k:'tu',pic:'tunnel',n:'Tunnels',t:'4 tiles. Two of your tokens join two tunnel mouths.',l:'Tunnels'},
   {k:'r2',pic:'river2',n:'Second river',t:'12 tiles. A river that forks, with a fire hill at its end.',l:'Second river'},
-  {k:'r3',pic:'river2',n:'Third river',t:'12 more river tiles. A road leaves the spring.',l:'Third river'},
+  {k:'r3',pic:'river2',n:'Third river',t:'A new spring, a river tile and 10 land tiles.',l:'Third river'},
   {k:'gi',pic:'giftbox',n:'Gifts',t:'25 cards. Help a rival’s road or town and get a gift.',l:'Gifts'},
   {k:'pl',pic:'rat',n:'The fever',t:'6 outbreak tiles. The fever spreads by one tile each turn.',l:'Fever'},
   {k:'sl',pic:'sling',n:'The fair and the sling',t:'12 fair tiles. After each, everybody throws once.',l:'Fair'},
@@ -48,7 +48,7 @@ const XPBOX=[
   {k:'wf',pic:'wheel',n:'Wheel of luck',t:'A big wheel starts the map. 19 tiles make the hog walk.',l:'Wheel'},
   {k:'cp',pic:'overseer',n:'The walled capital',t:'A city of 12 tiles starts the map. Helpers wait inside.',l:'Capital'},
   {k:'fm',pic:'market',n:'The market city',t:'A city of 8 tiles starts the map. Its roads lead to four trades.',l:'Market city'},
-  ];
+  ].filter(q=>!['wf','cp','fm','da'].includes(q.k));   // not in the game yet: the printed content is not complete (see boxpage.js)
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster',ph:'shadow'};
 AIDELAY=Math.max(AIDELAY,950);   // rival steps are shown one at a time with a caption; tap the board to speed up
 Object.assign(UI,{rot:0,deg:0,turn:-1,stepKey:'',user:false,hint:null,aiT:0,tl:{},mp:{},fxSeen:0,view:{s:.4,x:0,y:0},camp:null,first:false,moved:false,

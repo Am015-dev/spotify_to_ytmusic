@@ -461,13 +461,13 @@ function endTurn(){const c=G.cur;if(G.bets&&betTurn())return;if(G.ex.sl&&c.k&&TT
   if(c.bonusEarned&&tilesLeft()>0){G.stats.bonus++;startTurn(c.p,true);return}
   turnsOver()}
 // ---------- the schoolhouse (switch sc) ----------
-// G.tea={at,done}: at is 'school' or the seat holding the teacher; done=1 once all five school road segments are finished (the teacher then stays in the school).
-// The school tiles (flag school) hold five road segments, each ending at the school. After a turn's scoring, if a road holding one of them was finished this turn,
+// G.tea={at,done}: at is 'school' or the seat holding the teacher; done=1 once all six school road segments are finished (the teacher then stays in the school).
+// The school tiles (flag school) hold six road segments, each ending at the school. After a turn's scoring, if a road holding one of them was finished this turn,
 // the active seat takes the teacher (only when he is in the school). The holder is paid at the next feature that pays somebody (completeNow), then the teacher goes back.
 function schoolRoads(){const o=[];for(const k of G.order){const T=G.tiles[k];if(!TT[T.t].school)continue;TSEG[T.t].forEach((s,i)=>{if(s.ty==='R')o.push(find(T.s0+i))})}return o}
 function teaAfter(c){const T=G.tea;if(T.done)return;const sr=schoolRoads();
   if(!sr.some(r=>G.fd[r].done&&c.scored.some(s=>s.r===r)))return;   // no school road finished this turn
-  if(sr.every(r=>G.fd[r].done)){T.done=1;lg('All five roads of the schoolhouse are finished. The teacher stays in the school.','big');return}
+  if(sr.every(r=>G.fd[r].done)){T.done=1;lg('All six roads of the schoolhouse are finished. The teacher stays in the school.','big');return}
   if(T.at==='school'){T.at=c.p;lg(`${P(c.p).nm} takes the teacher from the schoolhouse.`,'good')}}
 // only the first feature of a turn that pays somebody reaches the holder (c.teaPaid)
 function teaPay(pts,r,c){if(c.teaPaid)return;c.teaPaid=1;const h=G.tea.at;if(h==='school')return;G.tea.at='school';if(!pts)return;

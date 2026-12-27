@@ -484,11 +484,12 @@
     },
     {
      "what": "Promo djinn B: points printed on the card",
-     "published": "?",
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "searched shops, fan listings and web search; no card picture found; ours 0"
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "5 points",
+     "test": "rules-ext-test.js X17"
     },
     {
      "what": "Promo djinn C (ours Dukkan): points on the card (0)",
@@ -1269,19 +1270,19 @@
      "what": "Wish card: your Shadows remove a blue person",
      "published": 1,
      "ours": 1,
-     "state": "not public",
+     "state": "in",
      "source": "PHOTO",
      "test": "rules-ext-test.js W22",
-     "note": "the card is in and works; its gold is covered on the English, French and German summary sheets, not in the booklet, shop pictures or reviews. Ours pays 5 like the three other plain ones; a photo of the card settles it (data.js WISHES pub:0)"
+     "note": "pays 5, read on the card picture"
     },
     {
      "what": "Wish card (Crafters): your Shadows remove a Crafter",
      "published": 1,
      "ours": 1,
-     "state": "not public",
+     "state": "in",
      "source": "PHOTO",
      "test": "rules-ext-test.js W22",
-     "note": "the card is in and works; its gold is covered on the English, French and German summary sheets, not in the booklet, shop pictures or reviews. Ours pays 5 like the three other plain ones; a photo of the card settles it (data.js WISHES pub:0)"
+     "note": "pays 5, read on the card picture"
     },
     {
      "what": "New djinn: gold for pushing and being pushed on the track (card worth 5)",

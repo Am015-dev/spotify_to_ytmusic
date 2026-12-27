@@ -5,7 +5,7 @@
   var url = function (n) { return 'media/' + (/^exp-/.test(n) ? '' : 'tav-') + n + '.webp'; };
   var pic = TV.pic = function (n, cls) { var i = h('img', 'tvp' + (cls ? ' ' + cls : '')); i.src = url(n); i.alt = ''; i.draggable = false; i.decoding = 'sync'; return i; };
   // one thing for each meaning
-  var THING = { gear: XP.gear || XT.FIG.gear, flame: XP.flame || XT.FIG.flame, atk: 'flint', blk: 'walnut', str: 'nail', weak: 'leaf', vuln: 'acorn', poison: 'mushroom', sleep: 'feather', burn: 'ember', nrg: 'ember', coal: 'spent', gold: 'coin', shiv: 'fishbone', mir: 'bead', cube: 'cup', spikes: 'burr', L: 'amber', F: 'frost', D: 'sloe', w: 'chili', c: 'lavender' };
+  var THING = { gear: XP.gear || XT.FIG.gear, flame: XP.flame || XT.FIG.flame, atk: 'flint', blk: 'walnut', str: 'nail', weak: 'leaf', vuln: 'acorn', poison: 'mushroom', sleep: 'feather', burn: 'ember', nrg: 'ember', coal: 'spent', gold: 'coin', shiv: 'fishbone', mir: 'bead', cube: 'cup', claws: 'burr', spikes: 'burr', L: 'amber', F: 'frost', D: 'sloe', w: 'chili', c: 'lavender' };
   var REL = { 'relic-ember-brand': 'brand', 'relic-whetstone-ring': 'ring', 'pot-healing-draught': 'heal', 'pot-fire-flask': 'fire', 'icon-remove': 'relic-knife-roll' };
   function wide() { return innerWidth >= 1024 && innerWidth > innerHeight; }
   // a named slot of the game as its thing on the table; card pictures and portraits have none and keep their painting
@@ -128,6 +128,7 @@
     var right = h('div', 'tray r'), endc = h('div', 'endc'), small = h('div', 'small'), extra = function (id, k, n, name, say, fn, sel) { var t = on(h('button', 'tvt k-' + k + (sel ? ' sel' : ''), null, [pic(THING[k]), num(n), h('em', 'enl', name)]), fn); t.id = id; t.type = 'button'; t.title = name; t.setAttribute('aria-label', say); small.appendChild(t); };
     if (my && cur.mir > 0) extra('mir', 'mir', cur.mir, 'Miracle', 'Spend 1 of ' + cur.mir + ' Miracle: +1 energy', function () { if (UI.busy) return; E.performMove({ t: 'mir' }); render(); });
     if (my && cur.shiv > 0) extra('shiv', 'shiv', cur.shiv, 'Shiv', cur.shiv + ' Shivs: throw one', function () { if (UI.busy || b.pk) return; var al = b.en.filter(function (e) { return !e.dead; }); if (al.length === 1) return throwShiv(b.en.indexOf(al[0])); UI.sel = UI.sel === 's' ? -1 : 's'; render(); }, UI.sel === 's');
+    if (my && cur.claws > 0) extra('claws', 'claws', cur.claws, 'Red cubes', cur.claws + ' red cubes this fight', function () { UI.explain([{ k: 'claws', s: 'x', say: cur.claws + ' red cubes: you get one each time you play a claw, and each claw hits for that many. They go when the fight ends.' }], 'Red cubes'); });
     if (my && cur.cub > 0) extra('cube', 'cube', cur.cub, 'Spring', 'Spend a cube: 1 energy', function () { if (UI.busy || b.pk) return; E.performMove({ t: 'cube' }); render(); });
     right.appendChild(pile('discpile', cur.disc, 'Discard pile', 'disc', 'Discard'));
     if (b.die) { var db = on(h('button', 'foedie', null, [dieEl(b.die), h('em', 'enl', 'Die')]), function () { UI.explain([{ k: 'unk', s: 'x', say: 'One die for everybody, rolled once each round. It shows ' + b.die + '. It picks the moves of some foes and wakes die relics.' }], 'The die', db); }); db.id = 'foedie'; db.type = 'button'; db.setAttribute('aria-label', 'The die: ' + b.die); endc.appendChild(db); }

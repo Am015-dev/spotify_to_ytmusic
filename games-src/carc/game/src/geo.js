@@ -59,6 +59,11 @@ const Qd=(a,c,b)=>quad(a,c,b,14);Object.assign(GEO_FIX,{
     HI_RxR_h:{mark:[78,76],hub:true},
     HI_RrC_h:{mark:[76,78]},HI_C_h:{mark:[76,66]},HI_Cc_h:{mark:[18,56]},HI_CFc_h:{mark:[74,54]},HI_RFR_h:{mark:[78,30]},HI_RRR_h:{mark:[78,30]},HI_CcRr_h:{mark:[31,90]},HI_F_v:{mark:[24,24]},HI_C_v:{mark:[78,52]},HI_Rr_v:{mark:[24,24]},HI_CRR_v:{mark:[20,74]},
     PL_CCRR:{pts:{0:Qd([50,0],[50,42],[80,46]),1:Qd([0,50],[42,50],[46,80])}},SK_Ccc:{mark:[76,91]},C2_RRRr_c:{pts:{2:Qd([50,100],[42,58],[0,50])},hedges:[[[40,60],[32,68]]]},C2_RRr_c:{pts:{1:Qd([50,100],[42,58],[0,50])},hedges:[[[40,60],[32,68]]]},MG_CCCR:{pts:{0:[[50,100],[54,66],[80,52]]}},MG_CRcR:{mark:[50,66]},
+    CI_t04:{hedges:[[[50,23],[50,36]]]},CI_t19:{hedges:[[[50,23],[50,36]]]},CI_t06:{cornerC:[19]},CI_t07:{hedges:[[[40,40],[10,10]]]},SP_t07:{spotF:{0:.16}},LO_t09:{hedges:[[[24,50],[76,50]]]},LO_t12:{hedges:[[[24,50],[76,50]]]},
+    R2_t09:{shape:{0:{poly:[[0,0],[16,34],[18,49.6],[82,49.6],[84,34],[100,0],[100,100],[84,66],[82,50.4],[18,50.4],[16,66],[0,100]],walls:[[[0,0],[16,34],[18,46],[18,54],[16,66],[0,100]],[[100,0],[84,34],[82,46],[82,54],[84,66],[100,100]],[[18,46],[82,46]],[[18,54],[82,54]]]}}},
+    TR_t03:{hub:1},TR_t05:{hub:1},TR_t06:{hub:1},
+    FE_t05:{pts:{0:[[50,100],[50,66]]}},HI_t11:{pts:{1:[[50,100],[50,68]]}},
+    HI_t05:{mark:[30,72],hedges:[[[50,28],[50,102]]]},
     CI_Cc:{cornerC:[19]},CI_CcR:{cornerC:[19],hedges:[[[60,40],[68,32]]]},CI_CFc:{hedges:[[[50,23],[50,36]],[[50,64],[50,77]]]},CI_CFR:{hedges:[[[50,23],[50,36]]]},CI_CRR:{hedges:[[[50,23],[50,36]]]},CI_CRFR:{hedges:[[[50,23],[50,36]]]}});// circus: the corner town is pulled in so its wall clears the ring
 const EDGE_HALF=[[25,1],[75,1],[99,25],[99,75],[75,99],[25,99],[1,75],[1,25]];
 // the garden lies in a field, as far as it can from the follower spots, so that both circles can be tapped
@@ -92,7 +97,7 @@ function fairOf(d){if(!d.fair)return null;
   if(d.id==='SL_CC')return{kind:'band',x:50,y:50,r:17,rim:17,band:[46,0,54,100]};
   const c=FAIR_C[d.id]||[50,50];return{kind:'disc',x:c[0],y:c[1],r:17,rim:d.id==='SL_RRRR'?24:17}}
 const inBand=(x,y,b)=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3];
-const BET_AT={BE_CcR:[80,80],BE_CcRp:[80,80],BE_CR:[22,36],BE_RFR:[30,24],BE_RR:[70,28],BE_C:[50,66],BE_CC:[22,50],BE_RRR:[50,22],BE_CCC:[50,86],BE_CRF:[70,76]};// the betting table's middle on each BE_ tile (a field, off roads and towns)
+const BET_AT={BE_t01:[30,46],BE_t02:[24,48],BE_t03:[82,82],BE_t04:[82,18],BE_t05:[70,46],BE_t06:[22,22],BE_t07:[22,22],BE_t08:[22,22],BE_t09:[78,22],BE_t10:[22,78]};// the betting table's middle on each BE_ tile (a field, off roads and towns)
 const betFree=(x,y,b)=>!b||Math.hypot(x-b.x,y-b.y)>=15;// follower spots, houses and trees keep 15 from the betting table
 const fairFree=(x,y,f)=>!f||(f.kind==='disc'?Math.hypot(x-f.x,y-f.y)>=20:!(x>=f.band[0]-4&&x<=f.band[2]+4&&y>=f.band[1]-4&&y<=f.band[3]+4));// keeps follower spots and houses off the fair
 const rimTo=(A,f)=>{const dx=A[0]-f.x,dy=A[1]-f.y,L=Math.hypot(dx,dy)||1;return [f.x+dx/L*f.rim,f.y+dy/L*f.rim]};// a road from the edge ends at the rim of the fair's ground
@@ -124,7 +129,7 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
      if(g.ring&&!(fix.pts&&fix.pts[j])){}// circus roads are set below
      else if(fix.pts&&fix.pts[j])pts=fix.pts[j];
     else if(r.e.length===2){const [a,b]=r.e;const A=MID[a],B=MID[b];pts=fix.ctrl&&fix.ctrl[j]?quad(A,fix.ctrl[j],B,16):(a+2)%4===b?[A,B]:quad(A,[50+(A[0]+B[0]-100)*.1,50+(A[1]+B[1]-100)*.1],B,16)}
-    else if(r.e.length===3){const [e0,e1,e2]=r.e.slice().sort((a,b)=>a-b);pts=[MID[e0],[50,50],MID[e2]];branch=[MID[e1],[50,50]];spotF=.25}
+    else if(r.e.length>2){const [e0,e1,e2,e3]=r.e.slice().sort((a,b)=>a-b);pts=[MID[e0],[50,50],MID[e2]];branch=e3==null?[MID[e1],[50,50]]:[MID[e1],[50,50],MID[e3]];spotF=.25}
     else{const A=MID[r.e[0]];
       if(g.fair)pts=[A,rimTo(A,g.fair)];// a road to the fair ends at the edge of its yellow ground
       else if(g.mon)pts=[A,[g.mon.x+(A[0]-g.mon.x)*.25,g.mon.y+(A[1]-g.mon.y)*.25]];
@@ -137,6 +142,7 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
           const tgt=[best[0]+(50-best[0])*-.06,best[1]+(50-best[1])*-.06];pts=quad(A,[A[0]+(50-A[0])*.6,A[1]+(50-A[1])*.6],tgt,16)}}}
     let extra=null;if(g.ring&&!(fix.pts&&fix.pts[j])){// on a circus tile every road ends at the rim of the ring
       const rim=A=>{const dx=50-A[0],dy=50-A[1],L=Math.hypot(dx,dy),k=(L-g.ring.r)/L;return [A[0]+dx*k,A[1]+dy*k]};const pcs=r.e.map(e=>{const A=MID[e];return [A,rim(A)]});pts=pcs[0];extra=pcs.slice(1);branch=null;spotF=null}
+    if(fix.spotF&&fix.spotF[j]!=null)spotF=fix.spotF[j];
     const R={seg,pts,inn:r.inn||0,branch,spotF,extra};
     if(d.halft){R.pts=[[100,50],[56,50]];R.stub2=[[0,50],[17,50]];R.spotF=.2}
     else if(d.tunnel&&r.e.length===2){const mv=P=>{const dx=50-P[0],dy=50-P[1],L=Math.hypot(dx,dy);return [P[0]+dx/L*17,P[1]+dy/L*17]};const A=MID[r.e[0]],B=MID[r.e[1]];R.pts=[A,mv(A)];R.stub2=[B,mv(B)];R.tunnel=true}
@@ -156,7 +162,7 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
     if(d.min&&Math.hypot(x-g.mon.x,y-g.mon.y)<=g.mon.r)L=-4;// the priory circle overrides the town here
     if(g.fair&&g.fair.kind==='disc'&&Math.hypot(x-g.fair.x,y-g.fair.y)<=g.fair.rim)L=-4;// the fair's ground overrides the town here
     if(bazPos&&Math.hypot((x-bazPos[0])/17,(y-bazPos[1])/10)<=1)L=-4;// the bazaar sand is not field
-    if(L<0){for(const R of g.roads){if(!R.tunnel&&dLine(x,y,R.pts)<=5.2)L=-2;if(R.extra&&g.ring&&g.ring.kind!=='cir'&&g.ring.kind!=='acr'&&R.extra.some(P=>dLine(x,y,P)<=5.2))L=-2;if(R.branch&&dLine(x,y,R.branch)<=5.2)L=-2}for(const V of g.rivers)if(dLine(x,y,V)<=8)L=-3;for(const p of g.ponds)if(Math.hypot(x-p.x,y-p.y)<=p.r)L=-3;
+    if(L<0){for(const R of g.roads){if(!R.tunnel&&dLine(x,y,R.pts)<=5.2)L=-2;if(R.extra&&g.ring&&R.extra.some(P=>dLine(x,y,P)<=5.2))L=-2;if(R.branch&&dLine(x,y,R.branch)<=5.2)L=-2}for(const V of g.rivers)if(dLine(x,y,V)<=8)L=-3;for(const p of g.ponds)if(Math.hypot(x-p.x,y-p.y)<=p.r)L=-3;
       if(g.fair&&g.fair.kind==='band'&&inBand(x,y,g.fair.band))L=-4;
       for(const h of g.hubs)if(Math.hypot(x-h.x,y-h.y)<=h.r)L=-4;if(g.ring&&Math.hypot(x-50,y-50)<=g.ring.r)L=-4;if(g.mon&&Math.hypot(x-g.mon.x,y-g.mon.y)<=g.mon.r)L=-4;for(const h of g.hedges)if(dLine(x,y,h)<=2.6)L=-4}
     lab[j*N+i]=L}
@@ -209,7 +215,7 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
   if(d.hill)put('hill',fieldOr(10));if(d.vin)put('vin',fieldOr(10));
   if(d.siege)put('siege',fieldOr(10));if(d.fes)put('fes',fieldOr(10));if(d.fev)put('fev',fieldOr(10));if(d.gold)put('gold',fieldOr(10));if(d.mag)put('mag',fieldOr(10));if(d.bag)put('bag',fieldOr(10));
   // the four new marks sit on a free field cell (no road, town, hub or hedge under the centre)
-  if(d.tree)put('tree',markBox(g,q=>lab[q]===-1,'tree',avoidPts()),d.tree);if(d.rise)put('rise',markBox(g,q=>lab[q]===-1,'rise',avoidPts()),d.rise);if(d.way)put('way',markBox(g,q=>lab[q]===-1,'way',avoidPts()),d.way);if(d.look)put('look',markBox(g,q=>lab[q]===-1,'look',avoidPts()),d.look);
+  if(d.tree)put('tree',markBox(g,q=>lab[q]===-1,'tree',avoidPts()),d.tree);if(d.rise)put('rise',markBox(g,q=>lab[q]===-1,'rise',avoidPts()),d.rise);if(d.way)for(let q=0;q<d.way.length;q+=2){const sd=+d.way[q],K=d.way[q+1],D=[[0,-1],[1,0],[0,1],[-1,0]],o=D[sd],p=D[(sd+(K==='R'?1:3))%4];MK.push({k:'way',x:50+o[0]*30+p[0]*17,y:50+o[1]*30+p[1]*17,v:sd+K})}if(d.look)put('look',markBox(g,q=>lab[q]===-1,'look',avoidPts()),d.look);
   if(d.dir!=null)put('dir',fieldOr(10),d.dir);if(d.rose!=null)put('rose',fieldOr(d.rose===5?14:10),d.rose);if(d.sign&&!SIGN_MID.includes(d.id))put('sign',fieldOr(15),d.sign);
   return GEO[t]=g}
 function r2len(R){return lineLen(R.pts)}
@@ -390,15 +396,12 @@ function markSVG0(k,x,y,v){const sh=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy
   if(k==='rose'){const tip=(a,len,c)=>{const t=a*Math.PI/4,dx=Math.sin(t),dy=-Math.cos(t),w=2.4;return `<path d="M${(x-dy*w).toFixed(1)} ${(y+dx*w).toFixed(1)}L${(x+dx*len).toFixed(1)} ${(y+dy*len).toFixed(1)}L${(x+dy*w).toFixed(1)} ${(y-dx*w).toFixed(1)}Z" fill="${c}" stroke="${O}" stroke-width=".5"/>`};
     let p='';if(v===5){for(let a=0;a<8;a++)p+=a%2===0?tip(a,14,a===0?'#c8372d':'#f6ead0'):tip(a,8,'#b9a57a')}else{const dg=[7,1,3,5][v];for(let a=0;a<8;a++){if(a===dg||a===(dg+4)%8)p+=tip(a,13,'#c8372d');else if(a===(dg+2)%8||a===(dg+6)%8)p+=tip(a,7,'#b9a57a')}}
     return sh(x,y+1,14,3)+p+`<circle cx="${x}" cy="${y}" r="2" fill="#f0c23c" stroke="${O}" stroke-width=".6"/>`}
-  if(k==='tree'){const FR=['#d2362c','#cdd54a','#8b1d2a','#6b3a8a','#f08a2c','#f2c530'][v-1]||'#d2362c';const nF=v===3?6:5;let fr='';for(let i=0;i<nF;i++){const a=i*2.1+.4,rr=i%2?6:4;const fx=x+Math.cos(a)*rr*.85,fy=y-3+Math.sin(a)*rr*.6;fr+=`<circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="${v===3?1.5:2}" fill="${FR}" stroke="${O}" stroke-width=".5"/>`}
+  if(k==='tree'){const FR=['#3f5fd0','#f08a2c','#d2362c','#2a1f33','#c8ea6a','#f7d21e'][v-1]||'#d2362c';const nF=v===3?6:5;let fr='';for(let i=0;i<nF;i++){const a=i*2.1+.4,rr=i%2?6:4;const fx=x+Math.cos(a)*rr*.85,fy=y-3+Math.sin(a)*rr*.6;fr+=`<circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="${v===3?1.5:2}" fill="${FR}" stroke="${O}" stroke-width=".5"/>`}
     return sh(x+2,y+11,10,3)+`<rect x="${x-2}" y="${y-2}" width="4" height="13" fill="#7a5233" stroke="${O}" stroke-width=".6"/><circle cx="${x}" cy="${y-8}" r="10" fill="#5f8d3a" stroke="${O}" stroke-width=".9"/><circle cx="${x-3}" cy="${y-11}" r="2.5" fill="#8fbd5a"/>`+fr}
   if(k==='rise'){const W='#c9bda5';let sg='';if(v===1)sg=`<rect x="${x-4}" y="${y+5}" width="8" height="5" fill="${W}" stroke="${O}" stroke-width=".6"/><rect x="${x-5}" y="${y+1}" width="3" height="4" fill="${W}" stroke="${O}" stroke-width=".6"/><rect x="${x+2}" y="${y+1}" width="3" height="4" fill="${W}" stroke="${O}" stroke-width=".6"/>`;else if(v===2)sg=`<path d="M${x-6} ${y+7}L${x+6} ${y+4}" stroke="#8b5e34" stroke-width="2.4"/>`;else sg=`<path d="M${x-5} ${y+8}V${y+2}L${x} ${y-1}L${x+5} ${y+2}V${y+8}Z" fill="#f6ead0" stroke="${O}" stroke-width=".6"/><path d="M${x} ${y-4}V${y+1}M${x-2} ${y-2}H${x+2}" stroke="#a3262a" stroke-width="1.2"/>`;
     return sh(x+1,y+11,9,2.5)+`<path d="M${x-7} ${y-7}L${x+5} ${y+3}" stroke="#8b5e34" stroke-width="1.6"/><path d="M${x-4} ${y-7}L${x+4} ${y+3}" stroke="#7a7a7a" stroke-width="1"/><path d="M${x+7} ${y-7}L${x-5} ${y+3}" stroke="#8b5e34" stroke-width="1.6"/><circle cx="${x+7}" cy="${y-8}" r="2.4" fill="#ffb340" stroke="${O}" stroke-width=".5"/>`+`<circle cx="${x}" cy="${y+4}" r="4.5" fill="${W}" stroke="${O}" stroke-width=".8"/>`+sg}
-  if(k==='way'){let bds='';
-    if(v===1)bds=`<g transform="translate(${x-2} ${y-5}) rotate(180)"><path d="M-7 -2.6H1L4 0L1 2.6H-7Z" fill="#e8d3a0" stroke="${O}" stroke-width=".6"/></g><g transform="translate(${x} ${y-3}) rotate(-90)"><path d="M-6 -2.6H2L5 0L2 2.6H-6Z" fill="#e8d3a0" stroke="${O}" stroke-width=".6"/></g>`;
-    else if(v===2)bds=`<g transform="translate(${x-2} ${y-5}) rotate(180)"><path d="M-7 -2.6H1L4 0L1 2.6H-7Z" fill="#e8d3a0" stroke="${O}" stroke-width=".6"/></g><g transform="translate(${x+2} ${y+1})"><path d="M-7 -2.6H1L4 0L1 2.6H-7Z" fill="#e8d3a0" stroke="${O}" stroke-width=".6"/></g>`;
-    else bds=`<g transform="translate(${x} ${y-3}) rotate(-90)"><path d="M-6 -2.6H2L5 0L2 2.6H-6Z" fill="#e8d3a0" stroke="${O}" stroke-width=".6"/></g><g transform="translate(${x+2} ${y+1})"><path d="M-7 -2.6H1L4 0L1 2.6H-7Z" fill="#e8d3a0" stroke="${O}" stroke-width=".6"/></g>`;
-    return sh(x+1,y+10,9,2.5)+`<rect x="${x-1.2}" y="${y-8}" width="2.4" height="19" fill="#8b5e34" stroke="${O}" stroke-width=".6"/>`+bds}
+  if(k==='way'){const K=v[1],col=K==='L'?'#3f6fd1':K==='R'?'#c8372d':'#2a1c10',d=K==='A'?'M0 8V-6M-4 -2L0 -7L4 -2':K==='L'?'M3 8V-1H-5M-1 -5L-6 -1L-1 3':'M-3 8V-1H5M1 -5L6 -1L1 3';
+    return `<g transform="translate(${x} ${y}) rotate(${v[0]*90})" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#fff6e0" stroke-width="5.4"/><path d="${d}" stroke="${col}" stroke-width="2.8"/></g>`}
   if(k==='look'){const cx0=x+7,cy0=y-7;const sym=v===1?`<circle cx="${cx0}" cy="${cy0-1}" r="1.6" fill="#2a1c10"/><path d="M${cx0-2.6} ${cy0+1}H${cx0+2.6}V${cy0+2.6}H${cx0-2.6}Z" fill="#2a1c10"/>`:v===2?`<path d="M${cx0} ${cy0-2.5}V${cy0+2.5}" stroke="#a3262a" stroke-width="1"/><path d="M${cx0} ${cy0-2.5}H${cx0+2.2}L${cx0+1.4} ${cy0-1}L${cx0+2.2} ${cy0+.5}H${cx0}Z" fill="#c8372d"/>`:v===3?`<path d="M${cx0-2} ${cy0+2}L${cx0} ${cy0-.5}L${cx0+2} ${cy0+2}V${cy0+3}H${cx0-2}Z" fill="#f6ead0"/><path d="M${cx0} ${cy0-.5}V${cy0-2.5}" stroke="#a3262a" stroke-width=".9"/>`:v===4?`<path d="M${cx0-2.6} ${cy0-.5}Q${cx0} ${cy0+1.8} ${cx0+2.6} ${cy0-.5}" stroke="#8b5e34" stroke-width="1.4" fill="none"/>`:`<rect x="${cx0-2.4}" y="${cy0-2.8}" width="4.8" height="3" fill="#c9bda5"/><path d="M${cx0-2.4} ${cy0-2.8}V${cy0-1}M${cx0+2.4} ${cy0-2.8}V${cy0-1}" stroke="${O}" stroke-width=".6"/>`;
     return sh(x+1,y+11,9,2.5)+`<path d="M${x-6} ${y+10}L${x-3} ${y-1}M${x+6} ${y+10}L${x+3} ${y-1}M${x-3} ${y+10}L${x-1} ${y-1}M${x+3} ${y+10}L${x+1} ${y-1}" stroke="#7a4f2b" stroke-width="1.4"/><rect x="${x-4}" y="${y-2}" width="8" height="3" fill="#8b5e34" stroke="${O}" stroke-width=".6"/>`+`<rect x="${x-4}" y="${y-8}" width="8" height="6" fill="#a8703f" stroke="${O}" stroke-width=".6"/><path d="M${x} ${y-8}V${y-13}" stroke="${O}" stroke-width=".6"/><path d="M${x} ${y-13}H${x+4}L${x+3} ${y-11.5}L${x+4} ${y-10}H${x}Z" fill="#c8372d"/>`+`<circle cx="${cx0}" cy="${cy0}" r="3.6" fill="#f6ead0" stroke="${O}" stroke-width=".7"/>`+sym}
   if(k==='herd'){const hog=(hx,hy)=>sh(hx+1,hy+3,5,1.5)+`<ellipse cx="${hx}" cy="${hy}" rx="4.5" ry="3" fill="#f4a6b8" stroke="${O}" stroke-width=".7"/><circle cx="${hx+4.5}" cy="${hy-1}" r="2" fill="#f4a6b8" stroke="${O}" stroke-width=".7"/><path d="M${hx-3} ${hy+2}v2.5M${hx+2} ${hy+2}v2.5" stroke="${O}" stroke-width=".8"/>`;return hog(x-8,y+2)+hog(x+2,y-4)+hog(x-2,y+7)}
