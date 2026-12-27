@@ -7,7 +7,8 @@ var TT_BOXUI = (function () {
 
   // ---- the switches: every add-on box is on until the player turns it off; remembered on this device (the old key tt_boxes meant "off by default" and is not read)
   var LIST = Object.keys(TT.BOXES).filter(function (k) { return !TT.BOXES[k].alone; });   // Playing Alone is a way to play: its own button on the title
-  function chosen() { var o = null, x = {}; try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) { } LIST.forEach(function (k) { if (!o || o[k]) x[k] = 1; }); return x; }
+  function chosen() { var o = null, x = {}; try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) { } var fresh = !o && firstDone(); LIST.forEach(function (k) { if (!fresh && (!o || o[k])) x[k] = 1; }); return x; }
+  function firstDone() { try { return localStorage.getItem('tt_first_done') === '1'; } catch (e) { return false; } }
   function keep(x) { try { localStorage.setItem(KEY, JSON.stringify(x)); } catch (e) { } }
   // the leader's leaflet knows only the base game: gods and halls need a rival who chooses
   function solo() { var x = chosen(); ['x3', 'x6', 'x7'].forEach(function (k) { delete x[k]; }); x.x5 = 1; return x; }
@@ -112,6 +113,7 @@ var TT_BOXUI = (function () {
     UI.peek('<h3>Age I</h3><p>' + (G.gods ? 'Free a marked card and you choose a god of that family.' : 'These cards wait after the wonders are chosen.') + '</p><div id="seep" style="position:relative;width:' + W + 'px;height:' + h * (n * .72 + 1) + 'px"></div>');
     document.querySelector('#peek .pk').style.maxWidth = (W + 36) + 'px';
     G.pyr.forEach(function (c) { var e; if (c.up) e = UI.cardEl(BY[c.id], w); else { e = document.createElement('div'); e.className = 'card v4 down a1'; var bo = UI.backOf(BY[c.id]); if (bo) e.classList.add('own', 'b-' + bo.k); e.innerHTML = slot('back-age1') + (bo ? '<div class="bk">' + bo.svg + '</div>' : '') + badge(c); UI.fillArt(e); } e.style.cssText += ';position:absolute;width:' + w + 'px;height:' + h + 'px;left:' + (W / 2 + c.x * u - w / 2) + 'px;top:' + c.r * h * .72 + 'px;z-index:' + c.r; $('seep').appendChild(e); });
+    UI.fitNames($('seep'));
     if (G.halls) $('seep').insertAdjacentHTML('afterend', '<h3>The halls</h3>' + G.halls.map(function (H, i) { var e = H.ed[0]; return '<div class="bl"><span class="he big">' + (e.up ? icon(BY[e.id]) : '<b class="hq">?</b>') + '</span><p><b>Hall ' + NUM[i] + ', ' + UI.plural(TT.HALLVP[i], 'point') + '.</b> ' + (e.up ? esc(BY[e.id].text) : 'Hidden edict') + '.</p></div>'; }).join('')); UI.fillArt($('peek'));
   }
   function badge(c) { return c.tk == null ? '' : '<span class="ptk">' + (typeof c.tk === 'number' ? slot('gift-' + c.tk) + '<b>-' + c.tk + '</b>' : slot('mark-' + c.tk)) + '</span>'; }
@@ -147,7 +149,8 @@ var TT_BOXUI = (function () {
   var card = function (v) { var c = BY[v]; return [c.stem, c.nm, UI.cap(UI.describe(c))]; }, wonder = function (v) { return [BY[v].stem, BY[v].nm, UI.cap(UI.wtx(BY[v].text))]; }, god = function (v) { return [BY[v].stem, BY[v].nm, BY[v].text]; };
   var marker = function (v) { return ['coin', (v.slice(-1) === '1' ? '5' : '2') + ' coins', 'Marker on ' + (v[0] === '0' ? 'the rival\'s' : 'your') + ' side']; };
   var bonus = function (v) { return [BY[v].stem, BY[v].nm, BY[v].text]; }, plotA = function (v) { return v === 'stop' ? [null, 'No, not now', ''] : [BY[v].stem, BY[v].nm, BY[v].text]; };
-  var hall = function (v) { var k = v.split(':'), t = k[1] && k[1].split('>'); return [null, v === 'stop' ? 'Done' : k[0] === 'mv' ? 'Move ' + NUM[+t[0]] + ' \u2192 ' + NUM[+t[1]] : (k[0] === 'put' ? 'Place in ' : k[0] === 'out' ? 'Remove from ' : 'To hall ') + NUM[+k[1]], '']; };
+  var about = function (i) { var G = U.G, H = G.halls[i], me = seat(), c = X.ctl(G, i), e = H.ed[0]; return UI.plural(TT.HALLVP[i], 'point') + '. ' + (c < 0 ? 'Nobody holds it' : c === me ? 'You hold it' : 'Rival holds it') + ', ' + H.n[me] + ' to ' + H.n[1 - me] + '.' + (e ? ' ' + (e.up ? BY[e.id].text : 'Hidden edict') + '.' : ''); };
+  var hall = function (v) { var k = v.split(':'), t = k[1] && k[1].split('>'); return [null, v === 'stop' ? 'Done' : k[0] === 'mv' ? 'Move ' + NUM[+t[0]] + ' \u2192 ' + NUM[+t[1]] : (k[0] === 'put' ? 'Place in ' : k[0] === 'out' ? 'Remove from ' : 'To hall ') + NUM[+k[1]], v === 'stop' ? '' : about(+(k[0] === 'mv' ? t[1] : k[1]))]; };
   var ASK = {
     speak: { t: 'Your speaker acts', s: function (q) { return UI.plural(q.n, 'action') + ' left. Place a piece.'; }, y: hall, grid: 1, quick: 1 },
     hallput: { t: 'Place a piece', s: 'Pick a hall number for your piece.', y: hall, grid: 1, quick: 1 }, hallout: { t: 'Remove a rival piece', s: 'Pick a hall: remove one rival piece.', y: hall, grid: 1, quick: 1 }, hallmove: { t: 'Move a piece', s: 'Move a piece one hall, or stop.', y: hall, grid: 1, quick: 1 },
@@ -231,7 +234,7 @@ var TT_BOXUI = (function () {
       case 'placed': return me + v('place', 'places') + 'a ' + TT.FAM[e.fam].nm.toLowerCase() + ' god, face down.';
       case 'god': return me + v('call', 'calls') + c.nm + (e.free ? ', free.' : '.');
       case 'copy': return me + v('copy', 'copies') + 'the symbol of ' + c.nm + '.';
-      case 'take': return me + v('take', 'takes') + c.nm + ' from the other city.';
+      case 'take': return me + v('take', 'takes') + c.nm + ' from ' + verb(e.p, 'the rival\'s city', U.mode === 'two' ? 'the other city' : 'your city') + '.';
       case 'sweep': return c ? c.nm + ' is thrown away.' : 'A face-down card is thrown away.';
       case 'unmake': return w.nm + ' is undone.';
       case 'claim': return me + v('take', 'takes') + 'the wonder ' + w.nm + '.';
@@ -286,8 +289,14 @@ var TT_BOXUI = (function () {
     var G = U.G; if (!G.x || G.phase !== 'play' || G.pend.length || U.tut || U.first || U.camp) { shown.tip = null; return ''; }
     if (shown.G === G && shown.n === moment(G)) return shown.tip ? shown.tip[3] : '';
     shown = { G: G, n: moment(G), tip: null };
-    for (var i = 0; i < TIPS.length; i++) { var t = TIPS[i], k = 'tt_new_' + t[0], seen; try { seen = localStorage.getItem(k); } catch (e) { seen = 1; } if (seen || !t[2](G, G.players[p])) continue; try { localStorage.setItem(k, '1'); } catch (e) { } shown.tip = t; return t[3]; }
+    for (var i = 0; i < TIPS.length; i++) { var t = TIPS[i], k = 'tt_new_' + t[0], seen; try { seen = localStorage.getItem(k); } catch (e) { seen = 1; } if (seen || !t[2](G, G.players[p])) continue; shown.tip = t; return t[3]; }
     return '';
+  }
+  var tipT = 0, tipOn = '';
+  function told() {   // called each time the line is written
+    var t = shown.tip, el = $('instr'); if (!t || !el || el.textContent.indexOf(t[3]) < 0) { clearTimeout(tipT); tipOn = ''; return; }
+    if (tipOn === t[0]) return; tipOn = t[0]; clearTimeout(tipT);
+    tipT = setTimeout(function () { tipOn = ''; if (el.textContent.indexOf(t[3]) >= 0) try { localStorage.setItem('tt_new_' + t[0], '1'); } catch (e) { } }, 2500);
   }
   function tipPage() { return shown.tip && shown.G === U.G && shown.n === moment(U.G) ? shown.tip[1] : ''; }
 
@@ -325,5 +334,5 @@ var TT_BOXUI = (function () {
     ].filter(function (p) { var k = p.id.slice(0, 2); return x[k] || k === 'x5' && !$('start').hidden; });
   }
   function backOf(c) { return c.col === 'senate' ? { k: 'senate', nm: 'Hall', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20a10 10 0 0 1 20 0h-5a5 5 0 0 0-10 0z"/><circle cx="12" cy="5" r="3"/></svg>' } : c.shrine ? { k: 'shrine', nm: 'Shrine', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-6 10 6zM4 10h3v8H4zM10.500 10h3v8h-3zM17 10h3v8h-3zM2 19h20v3H2z"/></svg>' } : null; }
-  return { flip: flip, sign: sign, icon: icon, leader: leader, cityList: cityList, mayTap: mayTap, plotButton: plotButton, plotPick: plotPick, ASK: ASK, init: init, chosen: chosen, label: label, row: row, city: city, ask: ask, board: board, click: click, say: say, spot: spot, intent: intent, track: track, tip: tip, mix: mix, solo: solo, pages: pages, badge: badge, backOf: backOf };
+  return { flip: flip, sign: sign, icon: icon, leader: leader, cityList: cityList, mayTap: mayTap, plotButton: plotButton, plotPick: plotPick, ASK: ASK, init: init, chosen: chosen, label: label, row: row, city: city, ask: ask, board: board, click: click, say: say, spot: spot, intent: intent, track: track, told: told, tip: tip, mix: mix, solo: solo, pages: pages, badge: badge, backOf: backOf };
 })();

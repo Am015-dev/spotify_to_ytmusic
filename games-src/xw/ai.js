@@ -27,14 +27,14 @@ function scorePose(s,p,m,enemyPoses,friends,lv){let sc=0;const b=B(s);
   for(const [e,poses] of enemyPoses){let o=0,d=0;for(const ep of poses){o+=threatTo(s,p,e,ep)*(1+1.4/Math.max(1,remaining(e)));d+=threatTo(e,ep,s,p);near=Math.min(near,len(sub(ep,p)))}off+=o/poses.length;def+=d/poses.length}
   // reward shots, fear return fire less than we value our own; flanking (a shot with no return fire) is the ideal
   sc+=off*AIW.off-def*(AIW.def*(lv.fear||1)+(remaining(s)<=2?.8:0))*(1-AIW.tough*Math.min(1,remaining(s)/6));if(off>.3&&def<.15)sc+=1.2;
-  if(near>330)sc-=(near-330)/60;if(lv.chase)sc-=Math.min(near,600)*lv.chase;// first-game rival: always closes on you, so the fight never drifts apart
+  if(near>330&&(near<1e8||!(MX()&&MX().alone)))sc-=(near-330)/60;if(lv.chase)sc-=Math.min(near,600)*lv.chase;// first-game rival: always closes on you, so the fight never drifts apart
   if(G.ms)sc+=msGoal(s,p,m);if(lv.noise)sc+=(rnd(1000)/1000-.5)*lv.noise*2;return sc}
 // a computer ship may start turned up to 45 degrees: it takes the facing with the fewest opening moves into a rock
 function aiTurnStart(s){const h0=s.h,hits=h=>{const at=Object.assign({},s,{h});return dialOf(s).filter(m=>{const p=finalPose(at,B(s),m);return offBoard(p,B(s))||G.rocks.some(o=>{const R=rockPoly(o);return polyOverlap(corners(p,B(s)),R)||tplPoints(at,B(s),m,6).some(q=>polyPointDist(q,R)<=TPL_W/2)})}).length};
   let best=h0,bv=hits(h0);for(const d of [15,-15,30,-30,45,-45]){const h=h0+d*Math.PI/180;const P=corners({x:s.x,y:s.y,h},B(s)),y0=s.side===0?RANGE:MAT-RANGE;if(!G.close&&P.some(c=>s.side===0?c.y>y0||c.y<0:c.y<y0||c.y>MAT))continue;if(G.ships.some(o=>o!==s&&polyOverlap(P,corners(o,B(o)))))continue;const v=hits(h)+Math.abs(d)/60;if(v<bv-1){bv=v;best=h}}s.h=normA(best)}
-function aiPlan(k){const psOf=s=>hasUp(s,'u_lull')?0:globalPS(s);const lv=Object.assign({fear:STYLE[G.players[k].style]},LV[G.players[k].lvl]||LV.normal);for(const s of alive())if(s.side===k&&s.huge&&!s.aft&&!(G.ms&&s.body)/* epic battles still plan the stern, too, which sets the bow back to its first maneuver: see content/todo.md */)hugePlan(s);const mine=alive().filter(s=>s.side===k&&!s.token&&!s.huge).sort((a,b)=>psOf(a)-psOf(b));if(!mine.length)return;
-  const enemyPoses=enemiesOf(mine[0]||{side:k}).map(e=>[e,enemyGuess(e,lv.samples)]);const friends=[];
-  for(const s of mine){const at0=hkFold('planFrom',s,s),opts=dialOf(s).map((m,i)=>({m,i,p:finalPose(at0,B(s),m)})).filter(o=>dialOK(s,o.m));let best=null,bv=-1e9;
+function aiPlan(k){const psOf=s=>hasUp(s,'u_lull')?0:globalPS(s);const lv=Object.assign({fear:STYLE[G.players[k].style]},LV[G.players[k].lvl]||LV.normal);for(const s of alive())if(s.side===k&&s.huge&&!s.aft&&!s.body)hugePlan(s);const mine=alive().filter(s=>s.side===k&&!s.token&&!s.huge).sort((a,b)=>psOf(a)-psOf(b));if(!mine.length)return;
+  const enemyAll=(SEAM?G.ships.filter(o=>o.alive&&!o.thing&&o.side!==k):enemiesOf(mine[0])).map(e=>[e,enemyGuess(e,lv.samples)]);const friends=[];
+  for(const s of mine){const enemyPoses=SEAM?enemyAll.filter(([e])=>sameTable(e,s)):enemyAll,at0=hkFold('planFrom',s,s),opts=dialOf(s).map((m,i)=>({m,i,p:finalPose(at0,B(s),m)})).filter(o=>dialOK(s,o.m));let best=null,bv=-1e9;
     // wingmen that move after this ship are still at their start positions when it arrives
     const avoid=friends.concat(mine.filter(f=>f!==s&&f.dial==null&&psOf(f)>=psOf(s)).map(f=>({s:f,p:{x:f.x,y:f.y,h:f.h},now:true})));
     for(const o of opts){let v=scorePose(s,o.p,exColor(s,o.m),enemyPoses,avoid,lv);
@@ -127,7 +127,7 @@ function aiDmod(){const A=G.atk,d=ship(A.d);const mods=defMods();const r=preview
   const incoming=r.hits+r.crits;
   if(mods.find(m=>m.k==='focus')&&(d.fired||incoming>=1))return 'focus';if(mods.find(m=>m.k==='evade'))return 'evade';return 'done'}
 function aiStep(){if(!G||G.winner||UI.paused)return;if(typeof NET!=='undefined'&&NET.on&&NET.role==='client')return;const k=sideToAct();if(k<0||isHuman(k))return;
-  if(G.phase==='plan'){aiPlan(k);if([0,1].every(planDone))beginActivation();else refresh();return}
+  if(G.phase==='plan'){aiPlan(k);if(SIDES().every(planDone))beginActivation();else refresh();return}
   const s=ship(G.cur);
   if(G.phase==='action'){const [a,arg]=aiAction(s);if(!doAction(s,a,arg))doAction(s,'skip')}
   else if(G.phase==='target'){const [w,t]=aiTarget(s);declare(s,w,t)}

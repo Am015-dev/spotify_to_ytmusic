@@ -7,12 +7,12 @@ const CAMPS={};let CST0={};
 function cpDraw(k,fn){const old=G;G={rng:(old?old.rng^0x5bd1e995:freshSeed())>>>0,ms:{k,D:0,A:1},ex:Object.assign({},CST0.ex),fac:MSN[k].facs.slice(),ships:[],toks:[],pts:[0,0],players:[{},{}],log:[]};try{return fn()}finally{if(old)old.rng=G.rng;G=old}}
 const uniqs=l=>l.flatMap(e=>[PILOTS[e.p]].concat(e.u.map(u=>UPGRADES[u]))).filter(X=>X.uniq);
 // the open slots of a ship with these cards: does one more fit?
-function cardFits(p,us,x,ex){if(us.includes(x)||!upgradesFor(p,ex).concat(Object.keys(UPGRADES).filter(k=>us.some(u=>addedSlots(UPGRADES[u]).some(sl=>slotFits(sl,UPGRADES[k]))))).includes(x))return false;const U=UPGRADES[x];if(U.minPs&&PILOTS[p].ps<U.minPs||U.ship&&U.ship!==PILOTS[p].ship||U.only&&!U.only(PILOTS[p])||U.takes||U.rm||U.must)return false;
+function cardFits(p,us,x,ex){if(us.includes(x)||!upgradesFor(p,ex).concat(Object.keys(UPGRADES).filter(k=>us.some(u=>addedSlots(UPGRADES[u]).some(sl=>slotFits(sl,UPGRADES[k]))))).includes(x))return false;const U=UPGRADES[x];if(U.minPs&&PILOTS[p].ps<U.minPs||U.ship&&U.ship!==PILOTS[p].ship||U.only&&!U.only(PILOTS[p],SHIPS[PILOTS[p].ship])||U.takes||U.rm||U.must)return false;
   const open=PILOTS[p].u.concat(us.flatMap(u=>addedSlots(UPGRADES[u])));for(const u of us){const i=open.findIndex(sl=>slotFits(sl,UPGRADES[u]));if(i>=0)open.splice(i,1)}return open.some(sl=>slotFits(sl,U))}
 const cheapOf=p=>cheapest(PILOTS[p].ship)||p,cName=e=>PILOTS[e.p].n,ofLog=(st,k)=>st.log.find(l=>l.k===k);
 function campNew(k,side){const st={k,side,log:[],todo:[]};CST0=st;st.ex=Object.assign({},typeof UI!=='undefined'&&UI.ex||{},{[CAMPS[k].box]:1},...(MSN[CAMPS[k].keys[0]].with||[]).map(b=>({[b]:1})));CAMPS[k].start(st);campRun(st);return st}
 // the end of a battle: note the winner, then everybody does what the sheet says. A question for the computer is answered at once
-function campEnd(st,g){const C=CAMPS[st.k],k=g.ms.k;if(st.seed===g.seed||C.next(st)!==k)return false;st.seed=g.seed;CST0=st;const w=g.winner==='draw'?'draw':(+g.winner[1]-1)===g.ms.D?0:1;st.log.push({k,w});C.after(st,k,w,g);campRun(st);return true}
+function campEnd(st,g){const C=CAMPS[st.k],k=g.ms.k;if(st.seed===g.seed||C.next(st)!==k)return false;st.seed=g.seed;st.news=[];CST0=st;const w=g.winner==='draw'?'draw':(+g.winner[1]-1)===g.ms.D?0:1;st.log.push({k,w});C.after(st,k,w,g);campRun(st);return true}
 function campRun(st){const C=CAMPS[st.k];CST0=st;let n=0;while(st.todo.length&&n++<60){if(C.run&&C.run(st,st.todo[0])){st.todo.shift();continue}const q=C.ask(st,st.todo[0]);if(!q||!q.opts.length){st.todo.shift();continue}if(q.who===st.side)return;campDo(st,q,q.ai(q.opts))}if(!st.todo.length&&C.pick)C.pick(st)}
 function campDo(st,q,a){const j=st.todo.shift();CAMPS[st.k].ans(st,j,a)}
 function campAnswer(st,a){const q=campAsk(st);if(!q||!q.opts.some(o=>o.k===a))return false;campDo(st,q,a);campRun(st);return true}
@@ -54,13 +54,13 @@ CAMPS.H={box:'x5',n:'Flight of the Ox',d:'Three missions with one transport. Wha
     if(j.t==='free'){const l=st.fleet.filter(e=>st.alive.includes(e.id)&&PILOTS[e.p].uniq&&!st.dead.includes(e.id));return l.length?{who:0,title:'Who earns free cards?',text:'One unique ship that survived gets cards worth up to 5 points. They cost nothing from now on.',opts:l.map(e=>({k:e.id,l:cName(e)})).concat([{k:'-',l:'Nobody'}]),ai:l=>l[0].k}:null}
     if(j.t==='fcard'){const e=st.fleet.find(e=>e.id===j.id),l=e?Object.keys(UPGRADES).filter(u=>!UPGRADES[u].huge&&UPGRADES[u].pts<=j.left&&UPGRADES[u].pts>0&&(!UPGRADES[u].ex||st.ex[UPGRADES[u].ex])&&cardFits(e.p,e.u.concat(e.free),u,st.ex)&&!(UPGRADES[u].uniq&&uniqs(st.fleet).some(X=>uname(X)===uname(UPGRADES[u])))):[];
       return l.length?{who:0,title:`A free card for ${cName(e)}`,text:`${j.left} points left.`,many:1,opts:l.map(u=>({k:u,l:`${UPGRADES[u].n} (${UPGRADES[u].pts})`,t:UPGRADES[u].t})).concat([{k:'-',l:'Done'}]),ai:l=>l.slice().sort((a,b)=>(UPGRADES[b.k]||{pts:-1}).pts-(UPGRADES[a.k]||{pts:-1}).pts)[0].k}:null}},
-  run(st,j){if(j.t==='dead'){for(const id of st.dead){const e=st.fleet.find(e=>e.id===id);if(e&&PILOTS[e.p].uniq)this.strike(st,id)}return true}},
-  ans(st,j,a){if(j.t==='dmg'){if(a==='?'){const l=st.cards.filter(x=>!x.up);a=l[cpDraw('h1',()=>rnd(l.length))].c}if(a!=='-')st.dmg.push(a)}
-    else if(j.t==='erase'){if(a==='res')st.todo.unshift({t:'res',n:1},{t:'res',n:2});else this.strike(st,a)}
-    else if(j.t==='res')st.res=st.res.filter(u=>u!==a);
+  run(st,j){if(j.t==='dead'){for(const id of st.dead){const e=st.fleet.find(e=>e.id===id);if(e&&PILOTS[e.p].uniq)this.strike(st,id,'was destroyed')}return true}},
+  ans(st,j,a){if(j.t==='dmg'){if(a==='?'){const l=st.cards.filter(x=>!x.up);a=l[cpDraw('h1',()=>rnd(l.length))].c}if(a!=='-'){st.dmg.push(a);(st.news=st.news||[]).push(`The transport keeps its damage: ${DAMAGE[a].n}.`)}}
+    else if(j.t==='erase'){if(a==='res')st.todo.unshift({t:'res',n:1},{t:'res',n:2});else this.strike(st,a,'leaves your fleet: the hunters won and strike one ship')}
+    else if(j.t==='res'){st.res=st.res.filter(u=>u!==a);(st.news=st.news||[]).push(`The spare card ${UPGRADES[a].n} is gone: the hunters won and strike it.`)}
     else if(j.t==='free'&&a!=='-')st.todo.unshift({t:'fcard',id:a,left:5});
     else if(j.t==='fcard'&&a!=='-'){st.fleet.find(e=>e.id===j.id).free.push(a);st.todo.unshift({t:'fcard',id:j.id,left:j.left-UPGRADES[a].pts})}},
-  strike(st,id){const e=st.fleet.find(e=>e.id===id);if(PILOTS[e.p].uniq)Object.assign(e,{p:cheapOf(e.p),u:[],free:[]});else st.fleet=st.fleet.filter(x=>x!==e)}};
+  strike(st,id,why){const e=st.fleet.find(e=>e.id===id);(st.news=st.news||[]).push(`${cName(e)} ${why}.${PILOTS[e.p].uniq?` ${PILOTS[cheapOf(e.p)].n} takes the place.`:''}`);if(PILOTS[e.p].uniq)Object.assign(e,{p:cheapOf(e.p),u:[],free:[]});else st.fleet=st.fleet.filter(x=>x!==e)}};
 
 // ---- campaigns whose squadrons are built anew for every battle inside the limits of the sheet; unique ships and cards that were shot down are gone ----
 const lostNames=(g,r)=>{const side=r?1-g.ms.D:g.ms.D;return g.ships.filter(s=>s.side===side&&!s.huge&&!s.thing&&!s.alive&&!s.fled&&!s.docked).flatMap(s=>[PILOTS[s.pilot]].concat(s.ups.map(u=>UPGRADES[u.id]))).filter(X=>X&&X.uniq).map(uname)};
@@ -94,3 +94,42 @@ CAMPS.G=treeCamp({box:'x15',n:'The Brood Hunt',d:'One champion against one carri
   ans(st,j,a){if(j.t==='lead')st.lead=cpDraw('g1',()=>leadFit(a,st.ex));else st.title=a},after(){},
   limits:st=>({camp:1,lead:st.lead,title:st.title}),cp:st=>({k:'G',prev:st.log.length?st.log[st.log.length-1].w:null}),
   why(st){const l=st.log[st.log.length-1];if(!l)return `${st.lead?PILOTS[st.lead.p].n:'The champion'} takes a listening array apart.`;if(l.k==='g1')return l.w===1?'The champion was hit and starts with a damage card, but turns the tables.':'The carrier was hurt and starts 2 shields down. Now the champion wants to take it.';return l.w===0?'The carrier is taken: now it must reach safety.':l.w===1?'The carrier shook them off and follows them home. It starts with 3 energy.':'The carrier was destroyed, a new one follows them home, 1 shield down.'}});
+
+// ---- the trade route: rosters with an active part and a reserve. st.f2 = the outlaws, st.o[faction] = the two rosters of the opponent; the outlaws take one of them over in the first battle ----
+// e = {id, p, u}. st.sel[role] = what moves from the reserve to the active part for the next battle (basic:1 = the plain ship that is always there)
+const CLIM={c1:[60,120],c2a:[100,150],c2b:[100,150],c3:[150,200]},CBASIC=[{p:'bandit',u:[]},{p:'drill',u:[]},{p:'gnatling',u:['t_lightg']}],sumOf=l=>l.reduce((a,e)=>a+pilotCost(e),0);
+CAMPS.C={box:'x20',n:'The Long Way Home',d:'One cruiser, two offers, three battles. Who the outlaws help in the first one decides where the second is fought.',keys:['c1','c2a','c2b','c3'],roles:['Lead the outlaws','Hunt the outlaws'],who:['Rim Outlaws','Compact and Armada'],
+  start(st){st.gone=[];st.n=0;st.cru={u:['u_heavyt'],left:0,dmg:[]};st.sel=[[],[]];st.ally=st.opp=null;this.roll(st,0);this.roll(st,1)},
+  own:(st,l)=>l.map(e=>({id:'r'+st.n++,p:e.p,u:e.u})),
+  // n points of ships for a faction, no name twice in the rosters of one player and nobody who was shot down
+  buy(st,f,n,have){return cpDraw('c1',()=>{const o=noDup(have),ok=o.ok;return this.own(st,mSq(f,n,{max:5,ok:P=>ok(P)&&!(P.uniq&&st.gone.includes(uname(P))),upOk:o.upOk}))})},
+  roll(st,r){if(r===0){const act=this.own(st,[GNAT()]);st.f2={act,res:this.buy(st,2,60,act)};return}st.o={};let have=[];for(const f of [1,0]){const act=this.buy(st,f,60,have);have=have.concat(act);const res=this.buy(st,f,60,have);have=have.concat(res);st.o[f]={act,res}}},
+  ros:(st,r)=>r===0?st.f2:st.opp!=null?st.o[st.opp]:{act:st.o[1].act.concat(st.o[0].act),res:st.o[1].res.concat(st.o[0].res)},
+  facs:(st,k)=>k==='c3'?[2,st.opp]:MSN[k].facs.slice(),
+  next:st=>['c1',st.ally===0?'c2a':'c2b','c3'][st.log.length]||null,won:st=>st.log.length>2?st.log[2].w:null,
+  why(st){const l=st.log[st.log.length-1];if(!l)return 'The outlaws sell weapons to the Compact when an Armada patrol turns up.';return l.k==='c1'?st.ally?'The outlaws helped the Armada: now they guard its prisoners.':'The outlaws helped the Compact: together they steal the data of the Armada.':'Both sides call everything they have left. Whoever wins this battle wins the campaign.'},
+  sheet(st){const rows=st.log.map(l=>({k:l.k,n:MSN[l.k].n,w:l.w})),k=this.next(st);if(k)rows.push({k,n:MSN[k].n,now:1});if(rows.length<2)rows.push({n:'Battle 2',x:'Depends on who the outlaws help'});if(rows.length<3)rows.push({n:MSN.c3.n,x:'The winner takes the campaign'});return rows},
+  basicOf:(st,r)=>CBASIC[r===0?2:st.opp],
+  squad(st,r){return this.ros(st,r).act.concat(st.sel[r])},
+  check(st,r){if(r==null)r=st.side;const k=this.next(st),l=this.squad(st,r),sum=sumOf(l),max=CLIM[k][r],min=k==='c2a'&&r?5:k==='c2b'&&r?2:1;return {sum,max,why:sum>max?`${sum-max} points too many`:l.length<min?`At least ${min} ship${min>1?'s':''}`:''}},
+  toggle(st,id){const r=st.side,S=st.sel[r],i=S.findIndex(e=>e.id===id);if(i>=0)S.splice(i,1);else if(id==='basic')S.push(Object.assign({id:'b'+st.n++,basic:1},this.basicOf(st,r)));else{const e=this.ros(st,r).res.find(e=>e.id===id);if(e)S.push(e)}},
+  // as much as fits: the dearest ships first, plain ones fill the rest
+  pick(st){const k=this.next(st);if(!k)return;st.sel=[[],[]];if(k==='c1')return;for(const r of [0,1]){const R=this.ros(st,r),max=CLIM[k][r],S=st.sel[r];let sum=sumOf(R.act);const need=k==='c2a'&&r?Math.max(0,5-R.act.length):0;
+      for(const e of R.res.slice().sort((a,b)=>pilotCost(b)-pilotCost(a)))if(sum+pilotCost(e)+Math.max(0,need-S.length-1)*12<=max){S.push(e);sum+=pilotCost(e)}while(sum+12<=max&&R.act.length+S.length<12){S.push(Object.assign({id:'b'+st.n++,basic:1},this.basicOf(st,r)));sum+=12}}},
+  redraw:st=>!st.log.length||st.side===1&&!!(st.fresh||[]).length,
+  draw(st,r){if(!st.log.length)this.roll(st,r);else{const R=this.ros(st,1);R.res=R.res.filter(e=>!st.fresh.includes(e.id));this.grow(st)}this.pick(st)},
+  grow(st){const R=st.o[st.opp],l=this.buy(st,st.opp,60,R.act.concat(R.res));R.res=R.res.concat(l);st.fresh=l.map(e=>e.id)},
+  squads(st,k){const f=e=>({p:e.p,u:e.u.slice(),tag:e.id});return [[{p:'trader1',u:st.cru.u.slice()}].concat(this.squad(st,0).map(f)),this.squad(st,1).map(f)]},
+  cp(st,k){const rest=r=>{const R=this.ros(st,r),l=R.res.filter(e=>!st.sel[r].includes(e)).map(e=>Object.assign({},e));if(k==='c3')l.push(Object.assign({basic:1},this.basicOf(st,r)));if(k==='c1'&&r)for(const f of [1,0])for(let n=(60-sumOf(st.o[f].res))/12|0;n>0;n--)l.push(Object.assign({basic:1,id:'b'+st.n++},CBASIC[f]));return l};
+    return {k:'C',prev:st.log.length?st.log[st.log.length-1].w:null,dmg:st.cru.dmg.slice(),res:[rest(0),rest(1)]}},
+  after(st,k,w,g){const at=id=>g.ships.find(s=>s.tag===id),left=s=>!!s&&(s.alive||s.docked||s.fled||(g.ms.dead||[]).some(x=>x.id===s.id&&x.off)),came=e=>!at(e.id)||left(at(e.id));// a ship that left the mat is not destroyed
+    const lose=l=>{for(const e of l)if(!came(e)&&PILOTS[e.p].uniq)st.gone.push(uname(PILOTS[e.p]));return l.filter(came)};
+    for(const r of [0,1]){if(r&&st.opp==null)continue;const R=this.ros(st,r),ids=st.sel[r].map(e=>e.id);R.res=R.res.filter(e=>!ids.includes(e.id));R.act=lose(R.act.concat(st.sel[r]))}
+    if(k==='c1'){st.ally=g.ms.ally;st.opp=1-st.ally;const A=st.o[st.ally],O=st.o[st.opp],joined=O.res.filter(e=>at(e.id)).concat(g.ships.filter(s=>/^b/.test(s.tag||'')&&s.side===g.ms.A).map(s=>({id:s.tag,p:s.pilot,u:s.ups.map(u=>u.id),basic:1})));
+      st.f2.act=st.f2.act.concat(lose(A.act));st.f2.res=st.f2.res.concat(A.res);O.act=lose(O.act.concat(joined));O.res=O.res.filter(e=>!joined.includes(e));delete st.o[st.ally]}
+    st.sel=[[],[]];st.fresh=[];if(st.log.length>2){st.todo=[];return}
+    const t=g.ships.find(s=>s.type==='trader'),off=(g.ms.dead||[]).some(x=>x.id===t.id&&x.off);st.cards=t.alive||t.fled||off?[]:[...new Set(leftDmg(g,'trader').map(x=>x.c))];st.cru.left+=10;st.todo=[{t:'dmg'},{t:'fit'},{t:'grow'}]},
+  ask(st,j){if(j.t==='dmg')return st.cards.length?{who:1,title:'Which damage stays?',text:'The cruiser was destroyed. It is patched up, but starts every later battle with this card.',opts:st.cards.map(c=>({k:c,l:`${DAMAGE[c].n}: ${DAMAGE[c].t}`})),ai:l=>l.slice().sort((a,b)=>(DAMAGE[b.k].k==='direct')-(DAMAGE[a.k].k==='direct'))[0].k}:null;
+    if(j.t==='fit'){const l=hugeOpts('trader1',st.cru.u,st.cru.left,st.ex).filter(u=>!(UPGRADES[u].uniq&&uniqs(st.f2.act.concat(st.f2.res)).some(X=>uname(X)===uname(UPGRADES[u]))));return l.length?{who:0,title:'A new card for the cruiser?',text:`${st.cru.left} points to spend. What you do not spend is kept for later.`,opts:l.map(u=>({k:u,l:`${UPGRADES[u].n} (${UPGRADES[u].pts})`,t:UPGRADES[u].t})).concat([{k:'-',l:'Keep the points'}]),ai:l=>l.slice().sort((a,b)=>(UPGRADES[b.k]||{pts:-1}).pts-(UPGRADES[a.k]||{pts:-1}).pts)[0].k}:null}return null},
+  run(st,j){if(j.t!=='grow')return false;this.grow(st);return true},
+  ans(st,j,a){if(j.t==='dmg')st.cru.dmg.push(a);else if(j.t==='fit'&&a!=='-'){st.cru.u.push(a);st.cru.left-=UPGRADES[a].pts;st.todo.unshift({t:'fit'})}}};

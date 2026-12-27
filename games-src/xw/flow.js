@@ -10,7 +10,7 @@ function flowSync(){if(G&&UI.flowG!==G)flowReset()}
 // ---- guidance level: "full" explains every step, "light" keeps one line. Auto = full for the first round of the first battle ----
 const guideMode=()=>LS.get('na_guide')||'auto';
 function guided(){const m=guideMode();if(m==='full')return true;if(m==='light')return false;return !tourOff()&&(!G||roundShown()<=1)}
-function guideBtn(){const b=document.querySelector('.na-guide');if(b){const on=guided();b.innerHTML=`📘 Guide: <b>${on?'full':'light'}</b>`;b.setAttribute('aria-pressed',String(on));b.title=on?'Step-by-step help is on. Tap for short help only.':'Short help. Tap for step-by-step help.'}}
+function guideBtn(){const b=document.querySelector('.na-guide');if(b){const on=guided();b.innerHTML=`📘 Guide<b>: ${on?'full':'light'}</b>`;b.setAttribute('aria-pressed',String(on));b.title=on?'Step-by-step help is on. Tap for short help only.':'Short help. Tap for step-by-step help.'}}
 // ---- where we are: the summary of round N shows at the start of round N+1, before any dial is set ----
 function sumPending(){return !!(G&&!(typeof BF!=="undefined"&&BF.on)&&!G.winner&&G.phase==='plan'&&planSide()>=0&&G.round>=2&&UI.sumSeen<G.round-1&&!UI.info)}
 function roundShown(){return G?(sumPending()?G.round-1:G.round):0}
@@ -46,7 +46,7 @@ function queueData(){if(!G||G.round===0||G.winner||sumPending())return null;cons
 function tieText(list){const ps=list.filter(Boolean).map(psOf);const tie=ps.some((v,i)=>ps.indexOf(v)!==i);return tie?` (a tie goes to the side with initiative: ${esc(sideName(G.init))})`:''}
 function renderQueue(){const el=$('queue');if(!el)return;const q=queueData();if(!q){el.innerHTML='';return}
   el.innerHTML=`<div class="qrow" role="list" aria-label="${q.title}"><span class="ql"><span class="qt">${q.title} </span><em>(${q.rule})</em>:</span>${q.ids.map((id,i)=>{const s=ship(id);if(!s)return '';const t=q.tag(s,i);
-    return `<button class="qc f${FACTIONS[G.fac[s.side]].col} ${id===q.cur?'cur':''} ${q.done&&q.done(i)?'done':''} ${s.alive?'':'dead'} ${mine(s)?'me':''}" data-sel="${id}" role="listitem" title="${nm(s)}: pilot skill ${psOf(s)}"><b>${esc(shortName(s))}${mine(s)&&soloSide()>=0?'<span class="qy"> (you)</span>':''}</b><i><span class="qs">skill </span>${psOf(s)}${t?`<span class="qx"> · ${t}</span>`:''}${/✓/.test(t)?'<span class="qd"> ✓</span>':''}</i></button>`}).join('<span class="qa" aria-hidden="true">›</span>')}</div><p class="qwhy">${q.why}</p>`;
+    return `<button class="qc f${FACTIONS[facOf(s)].col} ${id===q.cur?'cur':''} ${q.done&&q.done(i)?'done':''} ${s.alive?'':'dead'} ${mine(s)?'me':''}" data-sel="${id}" role="listitem" title="${nm(s)}: pilot skill ${psOf(s)}"><b>${esc(shortName(s))}${mine(s)&&soloSide()>=0?'<span class="qy"> (you)</span>':''}</b><i><span class="qs">skill </span>${psOf(s)}${t?`<span class="qx"> · ${t}</span>`:''}${/✓/.test(t)?'<span class="qd"> ✓</span>':''}</i></button>`}).join('<span class="qa" aria-hidden="true">›</span>')}</div><p class="qwhy">${q.why}</p>`;
 }
 // ---- notices: lost actions, no shot, rocks, forced moves (from the battle log; the log itself is unchanged) ----
 function addNote(n){flowSync();const R=G.round;const L=(UI.notes[R]=UI.notes[R]||[]);if(L.some(x=>x.id===n.id&&x.kind===n.kind))return null;n.r=R;n.t0=Date.now();L.push(n);

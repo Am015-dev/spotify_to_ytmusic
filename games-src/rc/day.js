@@ -111,8 +111,8 @@ function dayLine(i){const {A,B}=daySumData(i);if(!A||!B)return {t:'The day is ov
   const sh=withState(A,hasShelter),s2=withState(B,hasShelter);if(!sh&&s2)g.push('a shelter');if(B.camp.roof>A.camp.roof)g.push('a better roof');if(B.camp.pal>A.camp.pal)g.push('a stronger palisade');if(B.weapon>A.weapon)g.push('a better weapon');
   for(const k in B.inv.built)if(!A.inv.built[k])g.push(k==='fire'?'fire':invReq(k).n.toLowerCase());if(B.sc.pile>A.sc.pile)g.push(`${B.sc.pile-A.sc.pile} wood on the signal pile`);
   const wd=B.res.wood-A.res.wood;if(wd>0)g.push(wd+' wood');if(B.res.pfood>A.res.pfood)g.push((B.res.pfood-A.res.pfood)+' dry food');if(B.res.fur>A.res.fur)g.push((B.res.fur-A.res.fur)+' fur');
-  B.chars.forEach((x,j)=>{const o=A.chars[j];if(o&&x.w>o.w)c.push(`${x.nm} ${x.w-o.w} life`)});if(B.morale<A.morale)c.push('some morale');
-  return {t:`It brought ${g.length?g.join(', '):'nothing new'}.`,s:c.length?`It cost ${c.join(', ')}.`:'It cost nobody any life.',bad:!g.length}}
+  B.chars.forEach((x,j)=>{const o=A.chars[j];if(o&&x.w>o.w)c.push(`${x.nm} ${x.w-o.w} life`);if(o&&B.dark&&x.s>o.s)c.push(`${x.nm} ${x.s-o.s} mind`)});if(B.morale<A.morale)c.push('some morale');
+  return {t:`It brought ${g.length?g.join(', '):'nothing new'}.`,s:c.length?`It cost ${c.join(', ')}.`:B.dark?'It cost nobody any life or mind.':'It cost nobody any life.',bad:!g.length}}
 async function dayEnd(i,b){show(beatState(i));T.skip=false;const w=dayLine(i);say({h:`Day ${b.data.round} is over`,t:w.t,s:w.s,btn:`Go on to day ${b.data.round+1}`,more:dayChanges(i)});sfx('round');
   if(!ANIM)return;if(allAI())return rest(1800);await new Promise(r=>{T.wake=null;T.next=r});T.next=null;sfx('click')}
 // ---------- pieces that move: pawns walk, dice tumble and rest, goods fly to the camp ----------

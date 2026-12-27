@@ -12,7 +12,7 @@ html.bf #tags .tag .tgl{display:none}
 #bf[hidden]{display:none}
 #bfsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #bfl{position:absolute;inset:0}
-#bfl>*{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform}
+#bfl>*{position:absolute;left:0;top:0;pointer-events:auto}
 /* ghost paths */
 .bfp{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
 .bfp.g{stroke:#0a7a3c}.bfp.w{stroke:#24324f}.bfp.r{stroke:#c3142a}
@@ -93,7 +93,7 @@ html.bf #tags .tag .tgl{display:none}
 #bffing[hidden]{display:none}
 @keyframes bftap{0%,100%{margin:12px 0 0 6px}50%{margin:0}}
 @media (prefers-reduced-motion:reduce){#bf *{animation:none!important}}
-#bfl>.bfm,#bfl>.bftgt{z-index:2}
+#bfl>.bfm,#bfl>.bftgt{z-index:2}#bfl>.bfring{z-index:1}#bfl>.bfm.small.set{z-index:0}/* the chip of a set move never covers another ship */
 .bfm em.tg{bottom:-7px;left:-7px;font-size:13px;filter:drop-shadow(0 0 2px #000)}
 .bfd-h{font:700 14px/1.2 "Exo 2",sans-serif;color:#dfe3ff;margin-bottom:2px}.bfd-h i{font-style:normal;opacity:.7;font-size:12px}.bfd-h .y{color:#9cc6ff}.bfd-h .e{color:#ff7a8c}
 .bfdmg{pointer-events:none!important;font:900 34px/1 Orbitron,"Exo 2",sans-serif;color:#ffd27a;text-shadow:0 0 10px #ff5020,0 3px 6px #000;animation:bfrise 2.4s ease-out forwards}

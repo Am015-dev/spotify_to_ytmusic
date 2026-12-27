@@ -376,7 +376,7 @@ var WHT = (function () {
     list.sort(function (a, b) { return (/^Support/.test(b.label) ? 1 : 0) - (/^Support/.test(a.label) ? 1 : 0); }).forEach(function (c) {   // project support (the points) first; every legal task is on the table   // review 8: a short title on the card, the explanation small underneath (never a rulebook sentence as the title)
       if (c.card) { var cf = cardFace(c.card, { lit: 1 }); cf.setAttribute('data-tok', TOK.length); TOK.push(function () { lift(c.card, c.fn); }); tr.appendChild(cf); return; }   // a revealed card is a card: tap to read, then keep
       var m = /^([^:]{2,40}):\s+(.+)$/.exec(c.label || '') || /^(Support)\s+(.+)$/.exec(c.label || ''), ttl = m ? m[1] : c.label, sub = m ? m[2] + (c.note ? ': ' + c.note : c.sub && !/partner zoo|universit/i.test(c.sub) ? ' (' + c.sub + ')' : '') : c.sub;   // 'Partner zoo' alone, five times, said nothing: the place or name comes first
-      if (m && ttl === 'University' && c.note && narrow()) sub = c.note.charAt(0).toUpperCase() + c.note.slice(1);   // phone: what it gives; its name made the last card run off the screen
+      if (m && ttl === 'University') { ttl = m[2]; sub = c.note ? c.note.charAt(0).toUpperCase() + c.note.slice(1) : ''; }   // its own name first: nine cards called 'University' told nothing apart
       var b = addTok(ttl, c.fn, 'wht-choicecard'); b.firstChild.textContent = ttl; b.setAttribute('aria-label', c.label); b.removeAttribute('data-k');   /* five 'Partner zoo' cards share a title: they must not slide into each other */ if (sub) b.appendChild(el('small', '', sub)); });
     if (prim && turns(P)) { addTok('Build here', prim.fn, 'wht-prim'); if (P.turn.n > 1) addTok('Turn it', P.hex[P.turn.c], 'wht-second').appendChild(el('small', '', P.turn.i + ' of ' + P.turn.n)); }
     else if (prim && !(P.ghost && P.ghost.length && P.step === 2) && !(k === 'cards' && WHP.ui().mv) && !(k === 'animals' && /^Place /.test(prim.label))) {
@@ -679,6 +679,8 @@ var WHT = (function () {
     if (!mine || !t) return 'The rival plays next';
     var k = t.k;
     if ($('#wh-event')) return 'Story card: pick one of the two options';
+    if (k === 'finalDrop') return '10 conservation reached: drop one secret goal';
+    if (k === 'tile') return t.at + ' conservation reached: pick a bonus tile';
     var L = window.WHL && WHL.cur && WHL.cur(); if (L && WHL.say && WHL.say()) return 'Lesson: ' + (L.short || L.title);   // the coach bubble on the target says the step (review r6: the generic line pointed at blank slots)
     if (P.dock) return P.prompt;
     if (k === 'keep') return P.keepWhy || (P.primary ? 'Keep the marked cards, or choose your own' : 'Pick your starting cards, then tap Keep');

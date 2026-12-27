@@ -11,6 +11,7 @@ const seat = () => gs().np < 2 ? 0 : S().tg >= 0 ? S().tg : gs().cur, me = () =>
 const def = X.def, key = X.key, cn = X.cn, BO = [4, 6, 3, 1], JO = [2, 1, 0], RING = [0, 1, 2, 3, 7, 6, 5, 4];   // single basic places, single road places, the way round the meadow
 const goods = () => X.rsum(me().res), act = i => Q.acts[i], find = (l, k) => l.find(x => x.key === k);
 const plot = k => S().plot.includes(k), plan = k => S().plan === k, mood = k => S().mood === k && S().slot >= 0;
+const people = () => gs().players.filter(p => !p.ai).length;
 const say = t => { S().did.push(t[0].toUpperCase() + t.slice(1)); X.lg(Q.short + ': ' + t + '.'); };
 const pts = (n, why) => { if (n > 0) { R().pts += n; say((why ? why + ': ' : '') + 'takes ' + n + (n === 1 ? ' token' : ' tokens')); } };
 const OPEN = ['lantern_rest', 'dovecote_depot'], isOpen = id => OPEN.includes(key(id)) || !!def(id).open || key(id) === 'river_crossing', CAP = id => ['mossgrave_glade', 'quietstone_cloister', 'mist_barrow'].includes(key(id)) ? 2 : 1;
@@ -66,7 +67,7 @@ H.spYes = d => { X.use('spider:foil'); if (d.r) me().res[d.r] -= d.num; else X.n
 H.spSay = d => say(d.t);
 // pay one by one to make something smaller: num goes down by 1 for each
 H.spLess = d => { const o = d.num > 0 ? payOpts(d.only, 'spLessGo', d) : []; if (!o.length) { X.now(d.h, { num: d.num }); return; } ask('spless', d.t + ': ' + d.num, o.concat([{ label: 'Enough', h: d.h, d: { num: d.num } }])); };
-H.spLessGo = d => { paid(d); X.now('spLess', { num: d.h === 'spMirror' || d.h === 'spStrings' ? me().hand.length : d.num - 1, only: d.only, t: d.t, h: d.h }); };
+H.spLessGo = d => { if (people() > 1) X.lg(me().name + (d.r ? ' pays 1 ' + X.rn(d.r, 1) : d.tok ? ' pays 1 point token' : ' discards ' + cn(d.c)) + ' to ' + Q.short + '.'); paid(d); X.now('spLess', { num: d.h === 'spMirror' || d.h === 'spStrings' ? me().hand.length : d.num - 1, only: d.only, t: d.t, h: d.h }); };
 
 // ---------- her cards ----------
 const full = () => R().city.filter(id => !def(id).leg && !(plan('inns') && isOpen(id))).length >= HB.CITY;
@@ -289,7 +290,7 @@ H.spMood = d => {   // I took or built the meadow card id that lay beside her; i
   }
 };
 H.spPtsLeft = d => pts(d.num, 'Spiteful');
-H.spFill = d => { const h = me().hand; h.splice(h.indexOf(d.id), 1); gs().meadow[d.slot] = d.id; };
+H.spFill = d => { if (people() > 1) X.lg(me().name + ' lays down ' + cn(d.id) + ' to fill the gap.'); const h = me().hand; h.splice(h.indexOf(d.id), 1); gs().meadow[d.slot] = d.id; };
 const famous = (id, from) => { const i = gs().meadow.indexOf(id); return from === 'meadow' && mood('famous') && i >= 0 && near(i); };
 const costUp = (id, f) => { const c = def(id), old = c.cost; c.cost = Object.assign({}, old, { berry: (old.berry || 0) + 1 }); try { return f(); } finally { c.cost = old; } };
 

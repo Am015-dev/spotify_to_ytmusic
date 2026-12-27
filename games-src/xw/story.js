@@ -20,7 +20,7 @@ const PILOT_BIO={kael:'veteran Lancer pilot who slips shots at the last second',
   miro:'trades armour for firepower and back',deke:'throws bombs forwards, for fun',sten:'never locks on just once',brisa:'takes corners others would not',rafe:'the calmest hands in the fleet',slide:'slides twice as far as you expect',muster:'keeps nervous wings together',omend:'one clean shot is enough'};
 function pilotBio(s){return PILOT_BIO[s.pilot]||SHIP_BIO[s.type]||''}
 // short names for tags and chatter: "Knifepoint", "Slate #1", "Varro"
-function shortName(s){const raw=s.name.replace(/"/g,'').replace(/^(Captain|Lieutenant|Marshal|Sergeant|Major|Colonel|Lord|Lady|Countess|Commander) (?=\S+)/,'').replace(/,.*/,'');if(/Squadron|Pilot|Wing|Group|Runner|Operative|Tracker|Hand$|Trainee|Recruit|Veteran$|Pirate|Raider|Regular|Scout$|Hunter$/.test(raw)){const same=G.ships.filter(o=>o.side===s.side&&o.name===s.name);return raw.split(' ')[0]+(same.length>1?' #'+(same.indexOf(s)+1):'')}
+function shortName(s){const raw=s.name.replace(/"/g,'').replace(/^(The|Captain|Lieutenant|Marshal|Sergeant|Major|Colonel|Lord|Lady|Countess|Commander) (?=\S+)/,'').replace(/,.*/,'');const nr=/^(\S+) transport (\d)$/.exec(raw);if(nr)return nr[1]+' #'+nr[2];if(/Squadron|Pilot|Wing|Group|Runner|Operative|Tracker|Hand$|Trainee|Recruit|Veteran$|Pirate|Raider|Regular|Scout$|Hunter$/.test(raw)){const same=G.ships.filter(o=>o.side===s.side&&o.name===s.name);return raw.split(' ')[0]+(same.length>1?' #'+(same.indexOf(s)+1):'')}
   return raw.length<=12?raw:raw.split(' ')[0]}
 function callSign(s){const raw=s.name.replace(/"/g,'');if(/"/.test(s.name))return raw;if(/Squadron|Pilot|Wing|Group|Runner|Operative|Tracker/.test(raw))return raw.split(' ')[0]+' '+(shortName(s).split('#')[1]||'Lead');const w=raw.split(' ');return w[w.length-1]}
 // what a faceup damage card does, in plain words, for the ship that has it
@@ -47,7 +47,7 @@ function campaign(){try{return JSON.parse(localStorage.getItem('na_camp')||'null
 function saveCampaign(c){try{localStorage.setItem('na_camp',JSON.stringify(c))}catch(e){}}
 // the side the single human plays (solo mode), else -1
 function soloSide(){if(!G)return -1;if(typeof NET!=='undefined'&&NET.on)return NET.mySide;// online: this page's own side (-1 when watching)
-  const h=[0,1].filter(k=>G.players[k].human);return h.length===1?h[0]:-1}
+  const h=SIDES().filter(k=>G.players[k].human);return h.length===1?h[0]:-1}
 function briefingHTML(){const me=soloSide()>=0?soloSide():0,fo=1-me;const mine=G.ships.filter(s=>s.side===me),foe=G.ships.filter(s=>s.side===fo);const so=G.sortie!=null?SORTIES[G.sortie]:null;
   const lead=mine.slice().sort((a,b)=>b.ps-a.ps)[0],boss=foe.slice().sort((a,b)=>(PILOTS[b.pilot].uniq?1:0)-(PILOTS[a.pilot].uniq?1:0)||b.ps-a.ps)[0];
   const F=k=>FACTIONS[G.fac[k]].n;
