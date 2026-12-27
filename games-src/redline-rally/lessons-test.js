@@ -5,6 +5,7 @@
 // show ring; minimise / drag / close / reopen; progress saved; 0 JS errors. Contact sheet of every lesson start: games-src/redline-rally/proof/lessons-<size>-sheet.jpg
 const PW = (() => { try { return require('/opt/node-tools/node_modules/playwright'); } catch (e) { return require('playwright'); } })();
 const fs = require('fs'), path = require('path');
+const look = require('./look-test.js');
 const { turbo, tick, budget } = require('../scripts/turbo.js');
 const html = fs.readFileSync(path.join(__dirname, 'redline-rally.html'));
 const SIZES = (process.argv[2] || '402x874,1366x768').split(',').map(s => s.split('x').map(Number));
@@ -24,11 +25,11 @@ async function run(b, W, H) {
   const tag = W + 'x' + H, phone = W < 600, note = m => { probs.push(tag + ': ' + m); dbg('NOTE ' + m); }, shots = [];
   const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, isMobile: phone, hasTouch: true });
   await turbo(ctx);
-  await ctx.route('**/*', r => (u => u.host === 'gns.test' ? (u.pathname === '/' ? r.fulfill({ status: 200, contentType: 'text/html', body: html }) : r.fulfill({ status: 404, body: '' })) : r.abort())(new URL(r.request().url())));
-  const p = await ctx.newPage(); p.setDefaultTimeout(15000);
+  await ctx.route('**/*', r => (u => u.host === 'gns.test' ? (u.pathname === '/' ? r.fulfill({ status: 200, contentType: 'text/html', body: html }) : look.L3 && /race3d/.test(u.pathname) ? r.fulfill({ status: 200, contentType: 'text/javascript', body: look.body() }) : r.fulfill({ status: 404, body: '' })) : r.abort())(new URL(r.request().url())));
+  const p = await ctx.newPage(); p.setDefaultTimeout(15000 * look.slow);
   p.on('pageerror', e => note('PAGE ERROR ' + e.message));
   p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load|favicon/.test(m.text())) note('console error ' + m.text().slice(0, 140)); });
-  await p.goto('https://gns.test/' + (phone ? '?phone=1' : ''));
+  await p.goto('https://gns.test/?' + look.query + (phone ? '&phone=1' : '')); await look.ready(p);
   await p.waitForFunction(() => window.GXST && GXST.state(), null, { timeout: 20000 });
   await p.evaluate(() => { window.__ev = []; addEventListener('gxst', e => __ev.push(e.detail.type + ':' + (e.detail.id || ''))); GXST.picker(); });
   const st = () => p.evaluate(() => GXST.state());
@@ -135,7 +136,7 @@ async function run(b, W, H) {
   await ctx.close();
 }
 (async () => {
-  const stopB = budget(+(process.env.BUDGET || 110000), 'redline lessons test'); const b = await PW.chromium.launch(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {});
+  const stopB = budget(+(process.env.BUDGET || 110000 * look.slow), 'redline lessons test'); const b = await look.launch(PW.chromium);
   for (const [W, H] of SIZES) { const n = probs.length, t0 = Date.now(); await run(b, W, H).catch(e => probs.push(W + 'x' + H + ': CRASH ' + e.message.split('\n')[0])); console.log((probs.length === n ? 'PASS ' : 'FAIL ') + W + 'x' + H + ' ' + ((Date.now() - t0) / 1000).toFixed(1) + 's'); }
   await b.close(); probs.forEach(x => console.log('  ' + x)); process.exit(probs.length ? 1 : 0);
 })();

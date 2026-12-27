@@ -18,6 +18,7 @@ document.addEventListener('pointerdown', function (e) { if (UI.busy && !UI.askin
 /* ================= start ================= */
 function visSync(i) { var c = G.cars[i], v = UI.vis[i]; v.eng = c.eng; v.max = Math.max(v.max || ENGINE0, c.eng); v.gear = c.gear; v.deck = c.deck.length; v.disc = c.disc.length; v.top = c.disc[c.disc.length - 1] || null; v.cards = []; v.adr = 0; v.gone = gone(G, c) || (!!c.fin && G.phase !== 'resolve'); if (c.human) v.hand = c.hand.slice(); }
 function startGame(o) {
+  if (wait3(function () { startGame(o); })) return; if (window.ROAD3D) ROAD3D.hold = false;
   var s = o || UI.set; UI.stage = (o && o.stage) || null; UI.stRound = 1; UI.season = (o && o.season) || null; UI.wasFull = !!(o && o.full); if (!(o && o.cmp)) UI.cmpDef = null;
   if (s.upg) s = Object.assign({}, s, { full: true, garage: 'regular', n: s.hum + s.opp, humans: s.hum });   /* a journey race with garage cards */
   G = UI.season ? seasonRace(UI.season, { diff: s.diff, legTop: s.legTop, seed: s.seed }) : s.full ? newGame(Object.assign({}, s, { seed: s.seed != null ? s.seed : UI.seedArg })) : newGame({ track: s.track, laps: s.laps || undefined, n: s.hum + s.opp, humans: s.hum, diff: s.diff, seed: o && o.seed != null ? o.seed : UI.seedArg, climit: s.climit, lowheat: s.lowheat, cmp: s.cmp, rival: s.rival, sup: s.sup !== false, exp: o || s.hum + s.opp > 6 ? s.exp : undefined, tour: s.tour, less: s.less }); if (UI.season) G.tour = !!UI.season.tour;

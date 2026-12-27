@@ -2,7 +2,7 @@
 function tileHTML(id, cls, extra) {
   if (!id) return '<span class="ft gone">taken</span>';   // teams: the row closes after both partners
   var t = D.TILES[id], ic = t.role && D.ACTS[t.role] ? D.ACTS[t.role].icon : t.role === 'end' ? 'laurel' : 'scroll', s = !!G.salt;
-  return '<button type="button" class="ft ' + (t.blue ? 'blue ' : 'green ') + (cls || '') + '" data-ft="' + id + '" ' + (extra || '') + ' aria-label="' + esc(t.n + ': ' + D.tileText(id, s)) + '"><b>' + esc(t.n) + '</b>' + icon(ic) + '<span>' + esc(D.tileK(id, s)) + '</span></button>';
+  return '<button type="button" class="ft ' + (t.blue ? 'blue ' : 'green ') + (cls || '') + '" data-ft="' + id + '" ' + (extra || '') + ' aria-label="' + esc(t.n + ': ' + D.tileText(id, s, !!G.mk)) + '"><b>' + esc(t.n) + '</b>' + icon(ic) + '<span>' + esc(D.tileK(id, s, !!G.mk)) + '</span></button>';
 }
 function tileWhen(t) { return t.role === 'end' ? 'Counts at the end' : t.role ? 'With: ' + D.ACTS[t.role].n : 'Any time in your turn'; }
 function ownTilesHTML(p) { return p.tiles ? '<h3 class="ph">Forum tiles</h3>' + (p.tiles.length ? '<div class="fts">' + p.tiles.map(function (id) { return tileHTML(id); }).join('') + '</div>' : '<p class="small">None right now.</p>') : ''; }
@@ -18,10 +18,10 @@ function renderForum() {
 }
 function openForum() {
   var pi = humanSeat(), p = G.pl[pi], ms = usable(pi), can = function (id) { return ms.some(function (m) { return m.id === id; }); };
-  drawer('Forum', '<h3 class="ph">Your tiles' + (ms.some(function (m) { return m.t === 'tile'; }) ? ': tap Use' : '') + '</h3>' + (p.tiles.length ? p.tiles.map(function (id) { var t = D.TILES[id]; return '<div class="frow">' + tileHTML(id) + '<div class="t"><b>' + esc(t.n) + '</b>' + esc(D.tileText(id, !!G.salt)) + '.<br><span class="small">' + tileWhen(t) + (t.blue ? '. Stays with you' : t.role === 'end' ? '' : '. Used once') + '</span></div>' + (can(id) ? '<button type="button" class="btn" data-use="' + id + '">Use</button>' : '') + '</div>'; }).join('') : '<p class="small">None.' + (G.forum.closed ? '' : ' A Herald that takes 4 cards or more back brings one.') + '</p>') +
+  drawer('Forum', '<h3 class="ph">Your tiles' + (ms.some(function (m) { return m.t === 'tile'; }) ? ': tap Use' : '') + '</h3>' + (p.tiles.length ? p.tiles.map(function (id) { var t = D.TILES[id]; return '<div class="frow">' + tileHTML(id) + '<div class="t"><b>' + esc(t.n) + '</b>' + esc(D.tileText(id, !!G.salt, !!G.mk)) + '.<br><span class="small">' + tileWhen(t) + (t.blue ? '. Stays with you' : t.role === 'end' ? '' : '. Used once') + '</span></div>' + (can(id) ? '<button type="button" class="btn" data-use="' + id + '">Use</button>' : '') + '</div>'; }).join('') : '<p class="small">None.' + (G.forum.closed ? '' : ' A Herald that takes 4 cards or more back brings one.') + '</p>') +
     (G.forum.closed ? '' : '<h3 class="ph">Open for the next Herald</h3><div class="fts">' + G.forum.open.map(function (id, i) { return '<div class="fo">' + tileHTML(id) + '<span class="small">' + D.FORUM_NEED[i] + '+ cards back</span></div>'; }).join('') + '</div>') + (canSalt(pi) ? '<button type="button" class="btn alt" id="fsalt">Turn 1 salt into a good</button>' : ''));
   $('#drawer').querySelectorAll('[data-use]').forEach(function (b) { b.onclick = function () { $('#drawer').hidden = true; startTile(b.getAttribute('data-use')); }; });
-  $('#drawer').querySelectorAll('[data-ft]').forEach(function (b) { b.onclick = function () { banner(D.TILES[b.getAttribute('data-ft')].n + ': ' + D.tileText(b.getAttribute('data-ft'), !!G.salt), b); }; });
+  $('#drawer').querySelectorAll('[data-ft]').forEach(function (b) { b.onclick = function () { banner(D.TILES[b.getAttribute('data-ft')].n + ': ' + D.tileText(b.getAttribute('data-ft'), !!G.salt, !!G.mk), b); }; });
   if ($('#fsalt')) $('#fsalt').onclick = function () { $('#drawer').hidden = true; openSalt(); };
 }
 function withTiles(list) {
@@ -45,15 +45,15 @@ function forumPrompt(pi, me) {
 function aucPrompt(pi, me) {
   var a = G.auc, free = a.k == null, last = a.tiles.length === 2;
   if (free) { say(me + (last ? 'Take one of the last two tiles' : 'Pick a tile and open the bidding')); acts([{ t: 'Choose', glow: true, f: openAuc }]); if (!UI.sheet) openAuc(); return; }
-  closeSheet(); var id = a.tiles[a.k]; say(me + 'Bid for ' + D.TILES[id].n + ', or pass', false, G.pl[a.by].name + ' bids ' + a.high + '. ' + D.tileText(id, !!G.salt));
+  closeSheet(); var id = a.tiles[a.k]; say(me + 'Bid for ' + D.TILES[id].n + ', or pass', false, G.pl[a.by].name + ' bids ' + a.high + '. ' + D.tileText(id, !!G.salt, !!G.mk));
   acts([{ t: 'Bid ' + (a.high + 1), glow: true, f: function () { move({ t: 'bid', b: a.high + 1 }); } }, { t: 'Bid ' + (a.high + 2), alt: true, f: function () { move({ t: 'bid', b: a.high + 2 }); } }, { t: 'Pass', alt: true, f: function () { move({ t: 'pass' }); } }]);
 }
 function openAuc() {
-  openSheet(G.auc.tiles.length === 2 ? 'Take a tile' : 'Tile auction', '<p class="lead">' + (G.auc.tiles.length === 2 ? 'It costs nothing' : 'You open with 0 points. Others may go higher') + '</p><div class="fts">' + G.auc.tiles.map(function (id, i) { return '<div class="fo">' + tileHTML(id, 'glow', 'data-au="' + i + '"') + '<span class="small">' + esc(D.tileText(id, !!G.salt)) + '</span></div>'; }).join('') + '</div>', false);
+  openSheet(G.auc.tiles.length === 2 ? 'Take a tile' : 'Tile auction', '<p class="lead">' + (G.auc.tiles.length === 2 ? 'It costs nothing' : 'You open with 0 points. Others may go higher') + '</p><div class="fts">' + G.auc.tiles.map(function (id, i) { return '<div class="fo">' + tileHTML(id, 'glow', 'data-au="' + i + '"') + '<span class="small">' + esc(D.tileText(id, !!G.salt, !!G.mk)) + '</span></div>'; }).join('') + '</div>', false);
   $('#sheet').querySelectorAll('[data-au]').forEach(function (b) { b.onclick = function () { closeSheet(); move({ t: 'offer', k: +b.getAttribute('data-au'), b: 0 }); }; });
 }
 function openGrab() {
-  openSheet('Take one tile', '<p class="lead">More cards taken back open more tiles</p><div class="fts">' + G.forum.open.map(function (id, i) { var on = id && i < G.pend.max; return '<div class="fo' + (on ? '' : ' no') + '">' + tileHTML(id, on ? 'glow' : '', 'data-gr="' + i + '"' + (on ? '' : ' aria-disabled="true"')) + '<span class="small">' + (on ? esc(D.tileText(id, !!G.salt)) : id ? D.FORUM_NEED[i] + ' cards needed' : '') + '</span></div>'; }).join('') + '</div>');
+  openSheet('Take one tile', '<p class="lead">More cards taken back open more tiles</p><div class="fts">' + G.forum.open.map(function (id, i) { var on = id && i < G.pend.max; return '<div class="fo' + (on ? '' : ' no') + '">' + tileHTML(id, on ? 'glow' : '', 'data-gr="' + i + '"' + (on ? '' : ' aria-disabled="true"')) + '<span class="small">' + (on ? esc(D.tileText(id, !!G.salt, !!G.mk)) : id ? D.FORUM_NEED[i] + ' cards needed' : '') + '</span></div>'; }).join('') + '</div>');
   $('#sheet').querySelectorAll('[data-gr]').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-gr'); if (i >= G.pend.max || !G.forum.open[i]) { banner('Needs ' + D.FORUM_NEED[i] + ' cards taken back', b); return; } closeSheet(); move({ t: 'grab', s: i }); }; });
 }
 // a list of moves, one button each

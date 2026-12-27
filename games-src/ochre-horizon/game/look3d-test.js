@@ -1,0 +1,17 @@
+// ?look=3d: the same seeded game with and without 3D (same tiles, same points), no page error, no 3D file without it, drawing budget, the planet in the result window,
+// lost context goes back to today's planet. python3 build.py && node look3d-test.js      Whole games by taps in 3D: PAGE=<served page> LOOK='&look=3d' node e2e.js phone 2 default
+const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), D = path.join(__dirname, '../../../games/ochre-horizon');
+(async () => {
+  let bad = 0; const say = (ok, t) => { if (!ok) bad++; console.log((ok ? 'PASS ' : 'FAIL ') + t); };
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const run = async (n, look) => {
+    const touch = n === 'phone', c = await b.newContext({ viewport: touch ? { width: 402, height: 724 } : { width: 2048, height: 1085 }, hasTouch: touch, isMobile: touch, deviceScaleFactor: touch ? 2 : 1 }), p = await c.newPage(), errs = [], got = []; p.on('pageerror', e => errs.push(e.message));
+    await c.route('http://oh.test/**', r => { const f = new URL(r.request().url()).pathname, q = f === '/' ? path.join(__dirname, 'ochre-horizon.html') : path.join(D, f); got.push(f); return fs.existsSync(q) && fs.statSync(q).isFile() ? r.fulfill({ path: q }) : r.fulfill({ status: 404, body: '' }); });
+    await p.goto('http://oh.test/?fast=1' + (look ? '&look=3d' : '')); if (look) await p.waitForFunction(() => window.OH3 && OH3.on);
+    const res = await p.evaluate(() => { begin({ players: 2, seed: 9 }); let s = 5; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let i = 0; i < 9000 && !OH.G.over; i++) { s = 5 + i * 7919; /* drawing draws random numbers too */ OH.performMove(OHAI.decide('normal')); if (i % 25 === 0) { UI.sel = null; closeWin(); render(); } } closeWin(); theEnd(); return JSON.stringify([OH.G.over, OH.G.final.map(x => x.total), OH.G.tiles]); }), o = { res, errs, got };
+    if (look) { await p.waitForTimeout(400); o.pic = await p.evaluate(() => { const i = document.querySelector('.shot3 img'); return !!i && i.naturalWidth > 100 && getComputedStyle(document.querySelector('.shot3 .band3')).fill === 'none'; }); o.st = await p.evaluate(() => OH3.info()); await p.evaluate(() => document.querySelector('#c3').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()); await p.waitForTimeout(400); o.back = await p.evaluate(() => !document.querySelector('#c3') && !document.body.classList.contains('l3') && !document.querySelector('.rim3') && !!document.querySelector('#map .hex')); }
+    await c.close(); return o;
+  };
+  await Promise.all(['phone', 'laptop'].map(async n => { const [x, y] = await Promise.all([run(n, 1), run(n, 0)]), e = x.errs.concat(y.errs); say(JSON.parse(x.res)[0] && x.res === y.res, `${n}: same seeded game with and without 3D: ${JSON.parse(x.res)[1]}`); say(!e.length, `${n}: no page error ${e.slice(0, 2)}`); say(!y.got.some(f => /models/.test(f)), `${n}: no 3D file without ?look=3d`); say(x.st.calls <= 150 && x.st.tris <= 150000, `${n}: ${x.st.calls} draw calls, ${x.st.tris} triangles`); say(x.pic, `${n}: the planet stands in the result window`); say(x.back, `${n}: lost context gives today's planet back`); }));
+  await b.close(); console.log(bad ? 'FAILED ' + bad : 'ALL PASS'); process.exit(bad ? 1 : 0);
+})();

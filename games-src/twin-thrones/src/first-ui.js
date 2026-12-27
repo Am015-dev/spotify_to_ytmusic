@@ -39,7 +39,7 @@ var TT_FG = (function () {
     var br = E.available(G).filter(function (x) { return BY[x.id].col === 'brown' && BY[x.id].prod; })[0], res = br && Object.keys(BY[br.id].prod)[0];
     if (s === 1) return (br && own('goods', BY[br.id].nm + ' makes ' + res + '. Then ' + res + ' is free for you.', '#c' + br.i)) || (blue && own('blue', 'Blue cards give the most points.', blue)) || own('sell', 'Selling pays ' + E.discardGain(G, 0) + ' coins, and your rival loses that card.') || own('coins', 'Coins count too: every 3 coins are worth 1 point.', '#coins0');
     if (s === 2) return own('war', 'Red cards push the pawn toward your rival. Nine steps win.', '#mil') || own('sci', 'Six different green symbols win at once. Pairs earn a bonus.', cardOf(G, function (c) { return c.sci; }));
-    var gd = cardOf(G, function (c) { return c.guild; }); return gd && own('guild', 'Purple guilds count cards or coins in the richer city.', gd);
+    var gd = cardOf(G, function (c) { return c.guild; }); return gd && own('guild', 'Purple guilds count the city that has more, yours or theirs.', gd);
   }
   // what a quiet part is, in one line: a tap on it before its stage
   function tell(k) {
@@ -49,6 +49,7 @@ var TT_FG = (function () {
   function line() {
     var G = U.G, f = U.first;
     if (G.pend.length) return G.mil ? 'You are behind in war, so you choose who starts.' : 'You took the last card, so you choose who starts.';
+    var lose = F.danger(G); if (lose) { f.now = null; f.sel = null; return lose; }
     var d = due(G); f.now = d ? d.k : null; f.sel = d ? d.sel : null;
     if (d) return d.text;
     if (U.hintShow) return 'The star marks a good card.';
@@ -65,7 +66,7 @@ var TT_FG = (function () {
     var sel = U.first && UI.canAct() && U.first.sel;   // one thing: a red ring; the first text names all ways to win: each of them gets a gold one
     if (sel && sel.join) document.querySelectorAll(sel.join()).forEach(function (e) { e.classList.add('lit'); }); else { var e = sel && document.querySelector(sel); if (e) e.classList.add('ruled'); }
     var h = $('hintbtn'); if (h) h.hidden = !!U.first;   // help comes by itself here: the line only; the star never comes by itself
-    var f = U.first, b = $('fgundo'), k = $('fgknow'), none = f && !f.quiet && !f.undo.length; b.hidden = !f; b.disabled = !canUndo(); b.classList.toggle('none', !!none); k.hidden = !none;   // a phone has one place for both
+    var f = U.first, b = $('fgundo'), k = $('fgknow'), none = f && !f.quiet && !f.undo.length; b.hidden = !f; b.disabled = !canUndo(); b.classList.toggle('none', !!none); k.hidden = !none || U.hold === 'stage';   // a phone has one place for both
   }
 
   // ---- what a card costs me, and why
@@ -94,13 +95,13 @@ var TT_FG = (function () {
     return (me ? 'You ' : 'Your rival ') + (G.over ? 'win' + (me ? '' : 's') : 'lead' + (me ? '' : 's')) + ' ' + x.total + ' to ' + y.total + ', because of ' + r + '.';
   }
   function windowHtml(G) {
-    return '<div id="fgend" role="dialog" aria-label="Age ' + st() + ' done"><h3>Age ' + st() + ' of 3 done</h3><p><b>' + verdict(G) + '</b></p><p>Next: ' + NEXT[st()] + '</p><button class="btn" data-first-next="1">Go on</button><button class="btn alt" data-know="1">I know this</button></div>';
+    return '<div id="fgend" role="dialog" aria-label="Age ' + st() + ' done"><h3>Age ' + st() + ' of 3 done</h3><p><b>' + verdict(G) + '</b></p><p>Next: ' + NEXT[st()] + '</p><button class="btn" data-first-next="1">Go on</button><button class="btn alt" data-know="1">No more tips</button></div>';
   }
   // true = an age is over and its window is up; the old, empty table stays until "Go on"
   function stageEnd() {
     var G = U.G, s = st(); if (G.over || s > 2 || G.age <= s) return false; if (U.first.quiet) { U.first.stage = G.age; U.first.n = 0; return false; }
     U.disp = null; U.flips = null; U.sel = null; U.busy = true; U.hold = 'stage'; U.first.undo = []; U.first.sel = null; U.lastRival = []; U.marks = [];
-    UI.cities(); UI.dock(); $('pyr').innerHTML = windowHtml(G); save(G); return true;
+    UI.cities(); UI.dock(); UI.instr(0, 'Tap Go on for the next age.'); $('pyr').innerHTML = windowHtml(G); save(G); return true;
   }
   function next() { U.first.stage++; U.first.n = 0; U.hold = null; U.busy = false; UI.render(); UI.after(); }
   function know() { U.first.quiet = true; if (U.hold === 'stage') next(); else { save(U.G); UI.render(); } }   // no more explaining; the game itself goes on
