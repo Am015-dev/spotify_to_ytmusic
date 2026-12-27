@@ -1,6 +1,21 @@
 [
  {
   "date": "2026-12-27",
+  "game": "final-approach",
+  "title": "Rough air, as printed",
+  "items": [
+   "Rough Air: all 20 strip sides are the printed ones now",
+   "Two altitude tracks and one airport corrected",
+   "Penguins on the strip can be seen again",
+   "All 59 flight cards, the ability cards and the extra boards match the printed ones",
+   "Two ability cards explain better what they do",
+   "On a big screen the phrases of your partner are no longer cut off",
+   "A die that is put aside no longer starts a reroll"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "meadowfold",
   "title": "Four cards corrected",
   "items": [
@@ -325,21 +340,6 @@
    "Towers and catapults wait until every printed piece is found",
    "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
    "Switch it on or off under Boxes and cards"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "final-approach",
-  "title": "Rough air, as printed",
-  "items": [
-   "Rough Air: all 20 strip sides are the printed ones now",
-   "Two altitude tracks and one airport corrected",
-   "Penguins on the strip can be seen again",
-   "All 59 flight cards, the ability cards and the extra boards match the printed ones",
-   "Two ability cards explain better what they do",
-   "On a big screen the phrases of your partner are no longer cut off",
-   "A die that is put aside no longer starts a reroll"
   ],
   "check": ""
  },
