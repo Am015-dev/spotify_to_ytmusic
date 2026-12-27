@@ -148,6 +148,18 @@ row(rbCard('power', 'm-shield'), 'Stance', 'Your marker lies on one such card at
 row(rbTile('h03'), 'Tight tile', 'All who stand there, heroes and monsters, have 4 less armour.'),
 row(rbTile('h05'), 'The dry cave', 'Nobody on it turns over encounters.'),
 row(rbTile('h10'), 'Red crack', 'Nothing by itself. Some encounters work round it.')] },
+{ id: 'quarrels', title: 'The Four Quarrels', blocks: [
+['line', 'The fourth box. Switch it on under <b>Boxes and cards</b>.'],
+row(function () { return rbDraw().img('Qd-trap', function () { return HB2.thingOf('d-trap'); }, 'thg'); }, 'Traps', 'Step on one, and it shows: nothing, or 1 to 4 damage. On its tile, instead of a blow: 11 or more, and it is gone. Less sets it off. Monsters step over them.'),
+row(rbHero('logger'), 'A good eye', 'The next blow is thrown with two dice, the better one counts. A poor eye: the worse one. One takes the other away.'),
+row(rbTile('d18'), 'Signs', 'Every tile bears a weather. Every skull or mushroom circle brings a monster; without one, none comes.'),
+row(roll(20), 'A 20', 'Does 1 more damage here, on both levels. Experience buys no level.')] },
+{ id: 'quarrels2', title: 'The long story', blocks: [
+row(rbItem('d-gold-chest'), 'Gold', 'It belongs to one hero. What you have found stays yours, won or lost.'),
+row(rbHero('tailor'), 'In the town', 'Sell things for their price, hand things and gold on, buy level 2 for 1000.'),
+row(rbItem('dt-re'), 'Advance tokens', 'From level 2 on. Each works once in every adventure. The next one of a kind costs 100 more, there are six.'),
+['line', 'Win, and the piles change: with 2 surges left another way than with fewer. Who stayed at home gets 200 gold.'],
+['note', 'Lost? Shop, and try the same adventure again.']] },
 { id: 'edges', title: 'Closed edges, cracks, allies', blocks: [
 row(function () { return rbDraw().img('Qhwallp', function () { return HB2.thingOf('hwallp'); }); }, 'Closed for good', 'No tile is laid at such an edge any more.'),
 row(function () { return rbDraw().img('Qhriftp', function () { return HB2.thingOf('hriftp'); }); }, 'A crack', 'Monsters come out. Stand at that edge and close it by 1, instead of a walk. It takes as many as there are heroes.'),

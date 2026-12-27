@@ -1518,15 +1518,164 @@
   },
   {
    "id": "x3",
-   "name": "Box D",
+   "name": "The Four Quarrels (box D)",
    "items": [
     {
-     "what": "The whole box: heroes, monsters, villains, tiles, cards and adventures",
+     "what": "Heroes, two levels each",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "Thea, Ambros, Silke, Florian, Ottilie",
+     "test": "quarrel-test.js: heroes, both levels, first hands"
+    },
+    {
+     "what": "Power cards, ten a hero",
+     "published": 50,
+     "ours": 50,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "quarrel-test.js: every power has had its position"
+    },
+    {
+     "what": "Monster cards, 18 kinds",
+     "published": 46,
+     "ours": 46,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "quarrel-test.js: 46 monster cards of 18 kinds"
+    },
+    {
+     "what": "Villains",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "quarrel-test.js: every villain has had its position"
+    },
+    {
+     "what": "Allies: prisoners, a small dragon, the runner",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "quarrel-test.js: what waits where it is found"
+    },
+    {
+     "what": "Encounters, 41 kinds",
+     "published": 45,
+     "ours": 45,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "quarrel-test.js: every encounter has had its position"
+    },
+    {
+     "what": "Treasures, 27 kinds",
+     "published": 47,
+     "ours": 47,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "quarrel-test.js: every treasure has had its position"
+    },
+    {
+     "what": "Trap tokens",
+     "published": 44,
+     "ours": 44,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "quarrel-test.js: 44 trap tokens"
+    },
+    {
+     "what": "Advance tokens, 4 kinds",
+     "published": 24,
+     "ours": 24,
+     "state": "in",
+     "source": "BOOK",
+     "test": "quarrel-test.js: prices of the tokens"
+    },
+    {
+     "what": "Tiles (halves), 32 and 5 double ones",
+     "published": 42,
+     "ours": 42,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "quarrel-test.js: 42 tiles as printed"
+    },
+    {
+     "what": "The town, backs of the double tiles",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "test": "quarrel-test.js: the town: ten halves"
+    },
+    {
+     "what": "Adventures",
      "published": 13,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST",
-     "note": "adventures counted; see content/todo.md and BOXES.md; not started"
+     "ours": 13,
+     "state": "in",
+     "source": "BOOK",
+     "test": "quarrel-test.js: 13 adventures in their order"
+    }
+   ],
+   "year": 2015,
+   "switch": "SET.quarrels, off by default; its own map, a campaign with a town, or any stop alone",
+   "rules": [
+    {
+     "rule": "One deck of monsters, encounters, treasures and tiles",
+     "change": "This place has its own decks, and the campaign changes them after every adventure",
+     "kind": "replaces",
+     "state": "in",
+     "test": "quarrel-test.js: aftermath of every adventure, both ways",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A new tile brings one monster",
+     "change": "One for every mark, none without; a trap on every trap space",
+     "kind": "replaces",
+     "state": "in",
+     "test": "quarrel-test.js: one monster for every mark",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A space is empty or not",
+     "change": "Trap tokens lie face down; 11 or more instead of a blow takes one away",
+     "kind": "adds",
+     "state": "in",
+     "test": "quarrel-test.js: a trap; stop a trap",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One die for a blow",
+     "change": "A good or a poor eye: two dice, the better or the worse",
+     "kind": "adds",
+     "state": "in",
+     "test": "quarrel-test.js: good eye: two dice",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Experience and a 20 buy level 2",
+     "change": "Level 2 is bought in the town, a 20 does 1 more damage",
+     "kind": "replaces",
+     "state": "in",
+     "test": "quarrel-test.js: a natural 20 does 1 more; gold, level 2, tokens",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Gold belongs to all",
+     "change": "Each hero has a purse; a shop between the adventures",
+     "kind": "replaces",
+     "state": "in",
+     "test": "quarrel-test.js: the long story",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heroes win together",
+     "change": "In the last adventure one of them can change sides",
+     "kind": "exception",
+     "state": "in",
+     "test": "quarrel-test.js: d13: who listens to the dragon",
+     "source": "BOOK"
     }
    ]
   },

@@ -169,6 +169,12 @@ Data `src/hollow.js`, `src/hollow-heroes.js`; rules `src/hollowrules.js` (places
 Edge pieces close an open edge; a crack joins two of them. A stance lasts until the next one or until the hero falls. An ally acts by its own orders after its owner. Several villains act one after the other. A mark takes 4 armour off (four marks). Tight tile: 4 less armour for all on it; dry cave: no encounter; water and depth carry only large figures.
 Bots with strong hands, 40 games each, won: Long Way Up 19, Cold Throne 20, Dim One 17, Who Drew the Sign 21, Four Cracks 1, Bodo in the Crystal 1, Walls 21, How Deep 26, Two Bowls 1. No game broke. The three low ones are printed that hard, or our brain does not see far enough: open.
 
+## The Four Quarrels, the fourth box (published goals, set-up, special rules, numbers; names, pictures, words ours)
+Data `src/quarrels.js`, `src/quarrels-heroes.js`; rules `src/quarrelrules.js` (traps, eyes, gold, monsters, villains, encounters, treasures, adventures), `src/quarrelheroes.js` (gifts, powers, tokens, what a companion makes of it), `src/quarrelcamp.js` (the campaign, no drawing); pictures `src/quarrels-crew.js`, `-mon.js`, `-cards.js`, `-map.js`; table `src/quarrels-table.js`, `src/quarrels-town.js`; tests `quarrel-test.js`; facts `content/box-d.json`. Every key is `d-` + the key there; rows with `box: 'd'` never enter the other decks. Switch `quarrels`, off by default.
+Good eye / poor eye = `h.eye` 1 / -1: two dice for the next blow, the better or the worse counts. Traps `G.traps`, face down until someone steps on one. One monster for every mark of a new tile. No start treasure, no level from experience, a 20 does 1 more on both levels.
+Campaign `localStorage hb_quarrel`: heroes keep gold, treasures, level 2 and tokens; after a win the piles change by the surges left (2 or fewer), who stayed away gets 200 gold; a lost adventure is played again. `G.run` marks a game of it.
+Bots, quick brain: each adventure alone with the first cards and level 1, 31 of 130 won (6, 10, 11 and 13 none of 10). In the long story, with level 2, treasures and tokens, 8 teams of 2 to 5: about every second try is won, every adventure at least by 5 of 8 teams within six tries. No game broke.
+
 ## Ours (not the published rule, or not public)
 1. Tile layouts, names and the share of black arrows (10 of 22).
 2. The thirteen places beside the road, their numbers per level and number of heroes, and villains' hit points in them (chosen by simulation).

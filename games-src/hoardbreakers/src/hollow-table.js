@@ -24,7 +24,7 @@ RG.place = function (k) { var A = D.ADV[k], done = T.WAY.done, open = RG.open(do
 RG.over = function (G) { if (G.adv === 'howdeep' && G.laid > deepest()) try { localStorage.setItem('hb_deep', String(G.laid)); } catch (e) { } };
 // ---------- on the table
 RG.face = function (f) { return D.MON[f.k].turnAt && f.over ? 'maid2' : f.k; };   // the villain with two faces
-RG.zoom = function (id, b) { return (D.MON[id] || 0).box === 'c' || id === 'maid2' ? b.w / 200 : 1; };   // the large figures of this box are drawn as large as they stand; those of the first two keep their size
+RG.zoom = function (id, b) { return b.w === 480 ? 1 : b.w / 200; };   // a figure is drawn on 200 x 240 and stands as large as its box says; only the two of 480 are drawn in full size
 RG.far = function (M, m) { return m && M.far2 && E.orders(m) === M.o2 ? M.far2 : M.far || D.CLOSER; };   // what it does when no line fits
 RG.chips = function (V, h) { return (h.stance ? '<button type="button" class="cd" data-pow="' + h.stance + '">' + D.POW[h.stance].nm + '</button>' : '') + (h.bowl ? '<button type="button" class="cd" data-enc="hbowl">' + (h.bowl > 1 ? 'two bowls' : 'a bowl of water') + '</button>' : ''); };
 RG.once = function (h, id) { var p = D.POW[id], n = p.tok && ((h.tok || {})[id] || p.tok); return p.stance ? h.stance === id ? 'my stance' : 'stance' : p.tok ? n > 1 ? n + ' times' : 'once more' : 'once'; };

@@ -55,3 +55,19 @@ Built 27 Dec, box C (all cards, tiles, heroes, villains and allies read from pho
 - A free step at the time of exploring is taken at the end of the hero's own move.
 - Small choices the game makes itself: which space an ally comes to, which used-up thing comes back first.
 - Box C has no extra guest cards. Adventures 5, 6, 9, 11 and four allies are out: content/todo.md.
+
+Built 27 Dec, box D (cards, tiles and town read from photos, both books read; content/box-d.json). Where the print is silent, or we simplify:
+- Water, altars, pits and the pool have no printed rule: they do not block. Buildings, fences and the plateau of the town do (rule book).
+- Traps do not stop a walk; the walk goes round them where there is a way. The first tile of adventure 1 is laid without traps, like every start tile.
+- "New traps on the unexplored edge": one on each free space of that edge.
+- A good or poor eye counts for the first die of the next blow; a card that strikes several uses it up on the first.
+- The game itself takes the choice that hurts the heroes least: which monster the serpent orders, which one a stirring card wakes.
+- "A hit hero leaves the board" (the Tide's wave) touches heroes only, townspeople lose their hit points and stay.
+- Townspeople's squares lie on houses in the print; a hero can stand there, as the book says.
+- Size of the bases: only the dragon is shown larger than one space (rule book, page 8); the other villains stand on 1.
+- The spirits count as elementals for the binding ring, the villains among them too.
+- An adventure played alone (outside the campaign, not in the book) uses the starting deck, cards 1 to 145, no gold, no treasure. The orb or the fork is there where the adventure needs it.
+- A companion always refuses the dragon's offer. A person who takes it cannot see what the others would have said.
+- A monster that comes to another hero while the monsters act waits for that hero's turn.
+- 100 gold for each neighbour saved (adventure 8) is dealt out one by one among the heroes who were there; in the town gold can be handed on.
+- Four players' roles, "the player on my left / right", go by the order of the heroes round the table.
