@@ -11,12 +11,12 @@ function cutMix(ids,C,own){if(FULLMIX||!DEFEX.f&&!DEFEX.g)return ids;const out=n
   if(DEFEX.f){const d=ids.filter(id=>from(id)==='f'&&DEF[C[id]].d==='door'),n=Math.floor(d.length/(EXPS.some(e=>e.k!=='f'&&DEFEX[e.k])?2:3));shuffle(d).slice(n).forEach(id=>out.add(id))}
   for(const id of out)delete C[id];return ids.filter(id=>!out.has(id))}
 // ---- more than two races or classes ----
-const capOf=id=>id==null?1:cd(id).cap||2;
+const capOf=(id,t,p)=>(id==null?1:cd(id).cap||2)+dn('eh'+t,p);
 const capWord=(c,w)=>c.cap>3?`any number of ${w}`:c.cap===3?`three ${w}`:`two ${w}`;
 function playDual(p,id){const c=cd(id),z=c.sp==='half'?'half':'sup';if(p[z]!=null)discard(p[z]);p[z]=id;lg(p.i,`${p.nm} plays ${c.n}: ${capWord(c,z==='half'?'races':'classes')} allowed.`);revalidate(p);queue(p,[['trim']],id);if(!G.q)runOps()}
 const OPS2={
   // more races or classes than the card allows: the hero says which one goes
-  trim(p,op,src){const z=p.race.length>capOf(p.half)?p.race:p.cls.length>capOf(p.sup)?p.cls:null;if(!z)return;G.ops.unshift({p:p.i,op,src});choose(p.i,'trait',z.slice(),{k:'trait',p:p.i},`One ${z===p.race?'race':'class'} too many. Which one goes?`)},
+  trim(p,op,src){const z=p.race.length>capOf(p.half,'race',p)?p.race:p.cls.length>capOf(p.sup,'class',p)?p.cls:null;if(!z)return;G.ops.unshift({p:p.i,op,src});choose(p.i,'trait',z.slice(),{k:'trait',p:p.i},`One ${z===p.race?'race':'class'} too many. Which one goes?`)},
   undual(p,op,src){const z=p.half!=null?'half':p.sup!=null?'sup':null;if(!z)return applyOp(p,['lvl',op[1]||1],src);
     const old=p[z];p[z]=null;discard(old);lg(p.i,`${p.nm} loses ${cname(old)}.`);G.ops.unshift({p:p.i,op:['trim'],src});
     // another such card in the hand may take its place at once
@@ -77,9 +77,9 @@ function soloDoor(p){const k=dunDraw();if(!k)return;const sp=G.split;if(sp)for(c
   const old=dunKeys(),who=alive().filter(o=>o!==p).map(o=>o.i);G.xd=G.xd||[];if(!G.xd.includes(k))G.xd.push(k);G.split={keys:old,who};for(const d of old)dunEffect(DUN[d].leave,[p]);G.dun=k;G.dun2=[];fx('dungeon',k);
   lg(-1,`New dungeon: ${DUN[k].n}. ${DUN[k].x}`);lg(p.i,`Only ${p.nm} is there. The others follow on their own turn: no help and no trade until then.`);dunEffect(DUN[k].enter,[p]);topWins()}
 // the dungeons that belong to the sets of this game; one needs the epic rules, without them another takes its place
-const dunDeck=()=>DUNS.filter(d=>G.ex[d.box||'e']&&(d.only==null||(d.only==='epic')===ep())).map(d=>d.k);
-function dunDoor(e,all){if(e==='cure')for(const o of all)if(o.curse.length)applyOp(o,['cure'],null);if(e==='door')for(const o of all)if(!o.dead)drawTo(o,'door',1)}
-function portalMore(p,pk){const live=()=>alive().filter(o=>!o.dead);switch(pk){
+const dunDeck=()=>DUNS.filter(d=>G.ex[d.box||'e']&&!!d.own===!!DEFEX.own&&(d.only==null||(d.only==='epic')===ep())).map(d=>d.k);
+function dunDoor(e,all){if(e&&e.startsWith('eh'))P1.dun(e,all);if(e==='cure')for(const o of all)if(o.curse.length)applyOp(o,['cure'],null);if(e==='door')for(const o of all)if(!o.dead)drawTo(o,'door',1)}
+function portalMore(p,pk){if(pk.startsWith('eh')){P1.portal(p,pk);return true}const live=()=>alive().filter(o=>!o.dead);switch(pk){
   case 'solo':soloDoor(p);return true;
   case 'two':dunNext();dunNext(1);return true;
   case 'back':{const k=G.dunX.pop();if(k)dunEnter(k,1);else dunNext();return true}
