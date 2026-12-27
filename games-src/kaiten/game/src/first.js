@@ -46,7 +46,7 @@ function reasons(G) {
   if (c.wasabiUnused && nig) add('hit', name(nig) + ' on your Fire Paste scores ' + 3 * NIG[nig] + ', not ' + NIG[nig] + '.', nig);
   if (c.sashimi % 3 === 2 && n.sashimi) add('set', 'One more Fish Slice finishes your set: 10 points.', 'sashimi');
   if (c.tempura % 2 && n.tempura) add('pair', 'One more Crispy Prawn finishes your pair: 5 points.', 'tempura');
-  if (r.sashimi % 3 === 2 && n.sashimi) add('deny', R + ' needs one Fish Slice for 10. Take it, or risk it.', 'sashimi');
+  if (r.sashimi % 3 === 2 && n.sashimi) add('deny', R + ' needs one Fish Slice for 10, and may have one.', 'sashimi');
   if (r.wasabiUnused && nig && NIG[nig] > 1) add('deny2', R + ' has Fire Paste. ' + name(nig) + ' would score ' + 3 * NIG[nig] + ' there.', nig);
   if (roll) {
     const o = Math.max(...G.players.slice(1).map(p => KK.tableCounts(p.table).icons)), lead = G.players.slice(1).find(p => KK.tableCounts(p.table).icons === o).name, x = ICONS[roll];
@@ -54,7 +54,7 @@ function reasons(G) {
     else if (c.icons > o && c.icons - o <= 2) add('race', 'You lead the rolls by only ' + (c.icons - o) + '. More rolls keep you first.', roll);
     else if (!o && !c.icons) add('race', 'Nobody has rolls yet. ' + rollName(roll) + (x === 1 ? ' puts' : ' put') + ' you first.', roll);
   }
-  if (r.tempura % 2 && n.tempura) add('deny3', R + ' needs one Crispy Prawn for 5. Take it, or risk it.', 'tempura');
+  if (r.tempura % 2 && n.tempura) add('deny3', R + ' needs one Crispy Prawn for 5, and may have one.', 'tempura');
   // two diners swap hands, and after turn 1 I have seen both: the rival takes one dish, the rest comes back
   if (two && G.turn > 1 && !r.chop) {
     const o = {}; nx.hand.forEach(id => { const k = KK.cardKey(id); o[k] = (o[k] || 0) + 1; });
