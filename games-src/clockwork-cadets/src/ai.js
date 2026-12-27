@@ -20,7 +20,7 @@ function value(G) {
   if (G.bomb) {
     const b = G.bomb, goal = m === 1 ? [3, 9] : m === 5 ? E.D.MISSION[5].pads[Math.min(G.pads, 2)] : [10, 15];
     const F = m === 8 ? mapOf(G, 'dep', [goal]) : null, dist = (r, c) => F ? (F[K(r, c)] === undefined ? 60 : F[K(r, c)]) + (S.cell(G, r, c) === 'L' ? 1 : 0) : man(r, c, goal[0], goal[1]) + (r !== goal[0] && c !== goal[1] ? 0.5 : 0);
-    const now = dist(b.r, b.c); v += 5 * b.hp - 6 * now + 60 * G.pads;
+    const now = dist(b.r, b.c), T = { 1: [5, 6], 5: G.easy && G.pads < 2 ? [14, 2] : [8, 5], 8: [4, 9] }[m]; v += T[0] * b.hp - (b.hp < 3 ? T[0] * (3 - b.hp) * 0.6 : 0) - T[1] * now + 60 * G.pads;
     let best = 0; for (let d = 0; d < 4; d++) {   // somebody should stand behind the heart, looking the right way
       const nr = b.r + DR[d], nc = b.c + DC[d]; if (S.solid(G, nr, nc) || dist(nr, nc) >= now) continue;
       const hr = b.r - DR[d], hc = b.c - DC[d]; let q = 0;
@@ -28,8 +28,8 @@ function value(G) {
       for (const s of G.suits) if (man(s.r, s.c, b.r, b.c) === 1 && s.f === d) q += 1.5;
       best = Math.max(best, q);
     }
-    v += Math.min(best, 14) * 0.8;
-    for (const [r, c] of B) { const n = man(r, c, b.r, b.c); if (n < 5) v -= [0, 5, 2.6, 1.4, 0.7][n]; }
+    v += Math.min(best, 14) * (m === 8 ? 1.5 : 0.8);
+    for (const [r, c] of B) { const n = man(r, c, b.r, b.c); if (n < 5) v -= [0, 5, 2.6, 1.4, 0.7][n] * (m === 5 ? 1.7 : 0.9); }
     if (m === 5) v -= Math.max(0, 5 - (G.wall - b.r)) * 4;
   }
   if (m === 0) { const L = G.shards.filter(s => s.st === 'board'); v -= 9 * L.length; const T = L.length ? L.map(s => [s.r, s.c]) : B; for (const s of G.suits) if (T.length) v -= 0.4 * Math.min(...T.map(t => man(t[0], t[1], s.r, s.c))); }
@@ -48,7 +48,7 @@ function value(G) {
   if (m === 6 || m === 10) { const L = G.shards.filter(s => s.st === 'board'); v -= 17 * L.length; const free = G.suits.slice(); for (const g of L) { let j = 0; free.forEach((s, q) => { if (man(s.r, s.c, g.r, g.c) < man(free[j].r, free[j].c, g.r, g.c)) j = q; }); if (free.length) v -= 1.1 * man(free[j].r, free[j].c, g.r, g.c), free.splice(j, 1); } }
   if (m === 4 || m === 6 || m === 9) {
     const F = mapOf(G, 'row', Array.from({ length: G.W }, (_, c) => [0, c])), w = m === 6 ? (G.shards.some(s => s.st === 'board') ? 0.35 : 1.6) : m === 9 ? 2.4 : 1.3;
-    for (const s of G.suits) { const n = F[K(s.r, s.c)]; v -= w * (n === undefined ? 40 : n) + (n > 0 ? w : 0); if (m === 9) v -= 3 * Math.max(0, 4 - (G.wall - s.r)); }
+    let far = 0; for (const s of G.suits) { const n = F[K(s.r, s.c)]; far = Math.max(far, n || 0); v -= w * (n === undefined ? 40 : n) + (n > 0 ? w : 0); if (m === 9) v -= 4 * Math.max(0, 3 + 2 * G.speed - (G.wall - s.r)); } if (m !== 6) v -= 1.5 * far;
   }
   if (m === 4) { const step = G.easy ? 2 : 3; for (const [r] of B) { const t = Math.ceil((17 - r) / step); v -= [60, 16, 6, 2.5, 1, 0.4][t] || 0; } }
   if (m === 7) {

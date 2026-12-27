@@ -7,7 +7,8 @@ const END = { end: 1 }, BOOM = { boom: 1 };
 let LOG = null, CUR = null;
 const mark = (G, seg, i) => { if (CUR) CUR.mark = { seg, i, G: clone(G), at: CUR.ans.length }; };
 const FIXED = ['cell', 'spike', 'gate', 'school'];
-function clone(G) { const H = {}; for (const k in G) H[k] = FIXED.includes(k) || typeof G[k] !== 'object' || G[k] === null ? G[k] : JSON.parse(JSON.stringify(G[k])); return H; }
+function clone(G) { const H = {}; for (const k in G) H[k] = FIXED.includes(k) || typeof G[k] !== 'object' || G[k] === null ? G[k] : copy(G[k]); return H; }
+function copy(x) { if (typeof x !== 'object' || x === null) return x; if (Array.isArray(x)) { if (typeof x[0] !== 'object') return x.slice(); const a = new Array(x.length); for (let i = 0; i < a.length; i++) a[i] = copy(x[i]); return a; } const o = {}; for (const k in x) { const v = x[k]; o[k] = typeof v === 'object' && v !== null ? copy(v) : v; } return o; }
 const ev = (e, o) => { if (LOG) LOG.push({ e, ...o }); };
 const K = (r, c) => r + ',' + c, RC = k => { const i = k.indexOf(','); return [+k.slice(0, i), +k.slice(i + 1)]; };
 const cheb = (a, b, c, d) => Math.max(Math.abs(a - c), Math.abs(b - d));
