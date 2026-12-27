@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "perch-and-plume",
+  "title": "The solo rival plays the printed cards",
+  "items": [
+   "Which action comes in which round is now as printed, and so are the goal counts",
+   "All rival cards of the base box and the nectar box are in"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "emberclimb",
   "title": "Only printed cards",
   "items": [

@@ -4112,13 +4112,13 @@ const GX={key:'gx',open:null,
 /* "Boxes and cards": one page to choose the base box and the expansions and to look at every card of each box. Shared; a game gives its data:
    GXBOX({boxes:[{b,n,d,k,off,book,print,tiles,tilesN,groups,p}],get,put,save,card,render,title,play,tilesL})
    b id, n name, d one line, k the switches it turns (none = base box), off switches that go off with it, book the number of different cards in the published box,
-   groups() -> [{k,l,ids,extra}] (extra: shown, not counted), card(id) -> {n,ty,x,y:[[head,text]],face (the game's own card) or pic or big,html (ready html under the kind),foot}. what: 'cards' in other words; inL, inT: the words of a box without a switch. Any [data-a="boxes"] opens it. Colours: --bx-* in the game's css. */
+   groups() -> [{k,l,ids,extra}] (extra: shown, not counted), card(id) -> {n,ty,x,y:[[head,text]],face (the game's own card) or pic or big,html (ready html under the kind),foot}. what: 'cards' in other words; inL, inT: the words of a box without a switch. say: words instead of the count. Any [data-a="boxes"] (or C.open, a selector) opens it. Colours: --bx-* in the game's css. */
 function GXBOX(C){
   let el=null,box=C.boxes[0].b,kind='all',big=null,list=true,from=null;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const B=k=>C.boxes.find(b=>b.b===k),EX=C.boxes.filter(b=>b.k),TL=C.tilesL||'Monsters';
   const total=k=>B(k).groups().reduce((s,g)=>s+(g.extra?0:g.ids.length),0);
-  const of=b=>`${total(b.b)} of ${b.book} ${b.what||'cards'}`;
+  const of=b=>b.say||`${total(b.b)} of ${b.book} ${b.what||'cards'}`;
   const on=b=>!b.k||b.k.some(C.get),part=b=>on(b)&&!!b.k&&!b.k.every(C.get);
   const set=(b,v)=>{b.k.forEach(s=>C.put(s,v));if(!v)(b.off||[]).forEach(s=>C.put(s,false))};
   const sum=()=>{const n=EX.filter(on).length;return n?`Base box + ${n} expansion${n>1?'s':''}`:'Base box only'};
@@ -4151,8 +4151,8 @@ function GXBOX(C){
   function open(k){if(el)return;from=document.activeElement;try{if(GX.open)GX.close()}catch(e){}list=innerWidth<900;kind='all';if(k)box=k;el=document.createElement('section');el.id='gxBoxes';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Boxes and cards');
     ['pointerdown','pointerup','pointermove','touchstart','touchend','mousedown','wheel'].forEach(n=>el.addEventListener(n,e=>e.stopPropagation(),{passive:true}));el.addEventListener('click',click);document.body.appendChild(el);draw();el.querySelector('[data-bpback]').focus()}
   document.addEventListener('keydown',e=>{if(!el)return;if(e.key!=='Escape'){e.stopPropagation();return}e.stopImmediatePropagation();if(big!=null)shut();else close()},true);
-  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a="boxes"]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();open()},true);
-  return {open,close,sum,total,isOpen:()=>!!el,on:k=>on(B(k)),missing:()=>C.boxes.filter(b=>total(b.b)!==b.book).map(b=>`${b.n} ${of(b)}`)};
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(C.open||'[data-a="boxes"]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();open()},true);
+  return {open,close,sum,total,isOpen:()=>!!el,on:k=>on(B(k)),missing:()=>C.boxes.filter(b=>!b.say&&total(b.b)!==b.book).map(b=>`${b.n} ${of(b)}`)};
 }
 
 </script>
@@ -5584,17 +5584,17 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
   // round's section counts. One card leaves the deck after each of rounds 1-3. Codes: P play a bird (tray birds that fit its bonus
   // card, keep the best face up; none fit = top deck card face down), D draw (discard the whole tray, top deck card face down),
   // F gain food (key order: first face found in the feeder, remove every die with it), E<n> lay n eggs, + / - a goal cube on or off,
-  // K activate all your pink powers. Face-down birds score 3/4/5 points (easy/normal/hard).
+  // K activate all your pink powers. Face-down birds score 3/4/5 points (easy/normal/hard). Every section as the printed cards show it (photo).
   var AUTO_CARDS = [
-    { rm: 1, r: ['P', 'E1', 'D', 'F:bfrgsx'] }, { rm: 2, r: ['E1', 'P', 'E1', 'D'] }, { rm: 3, r: ['F:rgfsbx', 'D', 'P', 'E1'] },
-    { r: ['D', 'F:sxgbrf', 'E1K', 'P'] }, { r: ['E1K', 'E1', 'P', 'F:fbrxgs'] }, { r: ['F:gxsfbr', 'E1', 'F:bsrgfx', 'E1'] },
-    { r: ['E1', 'E1', 'E1', 'P'] }, { r: ['E1', 'F:xrbgsf', 'D', 'E2K'] }, { r: ['F:sgfrbx', 'PK', 'E1', 'F:rxbsgf'] }, { r: ['F:fsbgrx', 'E1', 'F:gbxsrf', 'D'] }];
-  var AUTO_XP = { r: ['E1+', 'D+', 'F:rbgfsx+', 'P+'] };
+    { rm: 1, r: ['F:rfbxgs+'] }, { rm: 2, r: ['E1-', 'D+'] }, { rm: 3, r: ['D+', 'E2-', 'P+'] },
+    { r: ['P', 'E2-', 'D-', 'F:rfbxgsK'] }, { r: ['E1', 'P+', 'P+', 'E3+'] }, { r: ['F:rfbxgsK', 'P', 'E2+', 'D+'] }, { r: ['P', 'D', 'F:frbxgsK', 'E3+'] },
+    { r: ['D-', 'F:xgsrfbK', 'F:bfrxgsK', 'P'] }, { r: ['F:xgsrfbK', 'E2+', 'D', 'E3-'] }, { r: ['E1+', 'F:brfxgsK', 'E3-', 'D-'] }];
+  var AUTO_XP = { r: ['P+', 'P+', 'P+', 'P+'] };
   var AUTO_DOWN = { easy: 3, normal: 4, hard: 5 };
   var AUTO_BASE = { birds: [0, 1, 2, 3], nestEgg: [0, 1, 2, 3], eggsIn: [1, 3, 5, 7], eggsNest: [1, 3, 5, 7], sets: [-1, 0, 1, 2], total: [2, 5, 8, 11] };   // its count by round, as published; so only the expert card still adds a goal cube
   var FKEY = { g: 'grub', s: 'seed', f: 'fish', b: 'berry', r: 'rodent', x: 'gs' };
-  var AUTO_BASEX = { 'one-row': [1, 2, 3, 4], columns: [-1, 0, 1, 2], tucked: [-1, 0, 1, 2], whites: [-1, 0, 1, 2], 'over-4': [-1, 0, 1, 2], supply: [2, 2, 2, 2], inhand: [2, 2, 2, 2], 'no-egg': [1, 2, 3, 4], browns: [0, 1, 2, 3], 'food-cost': [3, 7, 11, 15],
-    'nest-room': [6, 12, 18, 24], 'all-values': [2, 3, 4, 5], grubs: [1, 3, 5, 7], 'berry-seed': [1, 2, 4, 5], 'rodent-fish': [0, 1, 2, 3], 'beak-left': [0, 1, 2, 3], 'beak-right': [0, 1, 2, 3], 'cubes-play': [1, 1, 1, 1], 'small-worth': [0, 1, 2, 3], 'no-goal': [0, 0, 0, 0] };   // x1: round 1 as published, x2: rounds 1 and 3; the other rounds follow the same steps
+  var AUTO_BASEX = { 'one-row': [1, 1, 2, 3], columns: [-1, -1, 0, 1], tucked: [-1, -1, 1, 2], whites: [-1, 0, 1, 1], 'over-4': [-1, 0, 1, 2], supply: [2, 1, 3, 3], inhand: [2, 2, 3, 3], 'no-egg': [1, 3, 5, 6], browns: [0, 2, 4, 5], 'food-cost': [3, 8, 14, 20],
+    'nest-room': [6, 12, 18, 24], 'all-values': [2, 3, 4, 5], grubs: [1, 3, 5, 5], 'berry-seed': [1, 2, 4, 6], 'rodent-fish': [0, 1, 2, 3], 'beak-left': [0, 2, 2, 3], 'beak-right': [0, 2, 2, 3], 'cubes-play': [1, 1, 1, 0], 'small-worth': [0, 2, 2, 3], 'no-goal': [0, 0, 0, 0] };   // x1 (first ten) and x2 (grubs on) goal-count cards, rounds 1-4 (photo)
   var AUTO_X2 = { r: ['P-', 'F:bsrfxg+', 'D+', 'P-'] };   // box x2: one more action card, as published
   var AUTO_ONLY = [{ n: 'Middle shelf', lo: 3, hi: 4, keep: 2 }, { n: 'Top shelf', lo: 5, hi: 7, keep: 1 }, { n: 'Low branches', lo: 2, hi: 3, up: 1, keep: 2, low: 1 }, { n: 'High branches', lo: 4, hi: 6, up: 1, keep: 1, low: 1 }, { n: 'Hummingbird friends', keep: 1, hb: 1 }];   // box x1: what the rival looks for instead of a bonus card
   var AUTO_BONUS_OK = ['ws', 'eats', 'only', 'power', 'nest', 'wild', 'eatsOnly', 'word'];   // bonus tests about the bird card itself (egg ones are skipped)
@@ -5650,8 +5650,9 @@ if (typeof module !== 'undefined') module.exports = PP_DATAX;
     fx(G, { k: 'auto', seat: seat, a: { P: 'play', D: 'draw', F: 'food', E: 'eggs' }[act], txt: txt });
     G.q = null; run(G);
   }
-  function autoNectar(G, none) {   // box x2: the rival's spent nectar goes up and down at the end of a round (two throws of ours for its two cards)
-    G.pl.forEach(function (p) { if (!p.auto || !p.auto.nec) return; var n = p.auto.nec; if (none) n.forEach(function (x, i) { n[i]++; }); for (var k = 0; k < 2; k++) { var h = Math.floor(rnd(G) * 4), up = rnd(G) < .6; if (h < 3) n[h] = Math.max(0, n[h] + (up ? 1 : -1)); } });
+  function autoNectar(G, none) {   // box x2, printed (photo): two action cards beside the rows at round end; section 1-3 = forest, grassland, wetland; cube +1, crossed -1
+    G.pl.forEach(function (p) { if (!p.auto || !p.auto.nec) return; var a = p.auto, n = a.nec; if (none) n.forEach(function (x, i) { n[i]++; });
+      for (var k = 0; k < 2; k++) { if (!a.deck.length) a.deck = shuffle(G, a.all.slice()); var r = autoCard(a.deck.shift()).r; for (var h = 0; h < 3; h++) { var s = r[h] || ''; if (s.indexOf('+') >= 0) n[h]++; else if (s.indexOf('-') >= 0 && n[h] > 0) n[h]--; } } });
   }
   function autoGoal(G, seat, gid, r) {
     var a = G.pl[seat].auto, t = GOL[gid].test.t, base = (AUTO_BASEX[gid] || AUTO_BASE[t] || [0, 0, 0, 0])[Math.min(r, 3)], n = base + a.marks;
@@ -7468,7 +7469,7 @@ var BXP = (function () {
     var p = shortPower(k), w = p.when ? [[p.when, cap1(p.txt)]] : [];
     return { n: b.n, ty: b.p + (b.p === 1 ? ' point' : ' points') + ', ' + NESTN[b.nest] + (b.e ? ', holds ' + b.e + (b.e === 1 ? ' egg' : ' eggs') : ''), face: '<span class="bk-pic">' + artHTML('bird-' + k) + badges(b) + '</span>', html: '<span class="bk-f">' + factsHTML(b) + '</span>', x: w.length ? '' : p.txt, y: w, foot: ['Costs ' + costWords(b) + '.', b.ws ? 'Wings: ' + b.ws + ' cm.' : 'Cannot fly.'] };
   }
-  var P = { x1: 'New egg colours. Two action cards of the solo rival are missing: their text is not public.', x2: 'Nectar, new dice and new mats. Six cards of the solo rival are missing: their text is not public.', x3: 'The map for two players and what 6 or 7 players need. Eleven cards of the solo rival are missing: their text is not public.', x6: 'The garden, the track boards and more nectar.' };
+  var P = { x1: 'New egg colours. Not in the game yet: the two action cards of the solo rival.', x2: 'Nectar, new dice and new mats. Not in the game yet: the solo rival\'s two helper cards.', x3: 'The map for two players and what 6 or 7 players need. Eleven cards of the solo rival are missing: their text is not public.', x6: 'The garden, the track boards and more nectar.' };
   function box(k, n, d) { return { b: k, n: n, d: d, k: k === 'base' ? null : [k], book: BOOK[k], what: k === 'x5' ? 'cards' : 'cards and goals', p: P[k], groups: function () { return groups(k); } }; }
   return GXBOX({ boxes: [box('base', 'Base box', '180 birds, 26 bonus cards and 16 round goals.')].concat([['x1', 'Old World birds', '81 birds. Some work when a round ends.'], ['x2', 'Southern Isles', '95 birds, nectar, new dice and mats.'], ['x3', 'Eastern birds', '90 birds. Also for 6 or 7 players.'], ['x5', 'Regional birds', '150 birds from six parts of the world.'], ['x6', 'Hummingbird Garden', '111 birds, 40 hummingbirds and five tracks.']].map(function (x) { return box(x[0], x[1], x[2]); })), card: card,
     get: function (k) { return !!CFG.box[k]; }, put: function (k, v) { CFG.box[k] = v ? 1 : 0; if (k === 'x2' && v) CFG.box.mats = 0; if (k === 'x3' && !v) CFG.box.pair = 0; },
@@ -9042,6 +9043,7 @@ const PAGES=[
   ['line','95 birds, 5 bonus cards, 8 round goals, new dice and new mats.'],
   ['row',rbFood('nectar'),'Nectar','Pays for any 1 food. You start with 1. All you still have is lost when a round ends.'],
   ['row',rbCube,'Spent nectar','Lies by the row it paid in. At the end, for each row: most spent 5 points, second 2.'],
+  ['line','Solo: the Flock starts with 3, 4 or 5 spent nectar in each row (easy, normal, hard). When a round ends, two of its cards are turned: a goal cube adds 1 to the row beside it, a crossed cube takes 1 away.'],
   ['row',()=>kindIcon('yellow'),'Yellow: at the end of the game','Works once, after round 4.'],
   ['line','Birds that cannot fly have no wings to measure: they fit where a power asks for any wing size.']]},
  {id:'x2mats',on:()=>boxOn('x2')||boxOn('mats'),title:'The new mats',blocks:[
