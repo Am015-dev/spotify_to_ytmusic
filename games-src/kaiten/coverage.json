@@ -377,7 +377,7 @@
      "source": "FORUM",
      "change": "tie for most colours: every tied bowl scores 4",
      "kind": "exception",
-     "note": "the promo sheet was not found; the rule book of the later stand-alone box says 4 also when tied (read again)"
+     "note": "promo card and sheet in none of eight mods read (27 Dec); the later stand-alone box card (picture) and rule book say 4 when tied, and several bowls score"
     },
     {
      "rule": "Each card scores",
@@ -386,7 +386,7 @@
      "source": "FORUM",
      "change": "each of several bowls with one diner scores 4",
      "kind": "exception",
-     "note": "the promo sheet was not found; the rule book of the later stand-alone box lets several bowls score (read again)"
+     "note": "promo card and sheet in none of eight mods read (27 Dec); the later stand-alone box card (picture) and rule book say 4 when tied, and several bowls score"
     },
     {
      "rule": "Deck composition by card",
@@ -399,12 +399,12 @@
     },
     {
      "rule": "Card colours",
-     "state": "ours",
+     "state": "in",
      "test": "rules-test.js x1 X3",
      "source": "PHOTO",
-     "change": "colours: nigiri and Fire Paste yellow, rolls red, prawn purple, fish green, bun blue, sticks teal, custard pink, the bowl its own brown",
+     "change": "colours: nigiri and Fire Paste yellow, rolls red, prawn purple, fish green, bun blue, sticks teal, custard pink, the bowl orange",
      "kind": "adds",
-     "note": "base colours read from the card pictures on the published rule sheet (PHOTO); the bowl's own colour is our own (no picture read)"
+     "note": "base colours read from card pictures; the bowl orange as on the same card of the later stand-alone box (card and tile pictures); the promo card itself is in none of eight mods read"
     },
     {
      "rule": "Printed variants",

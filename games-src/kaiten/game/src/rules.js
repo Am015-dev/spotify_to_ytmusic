@@ -73,7 +73,7 @@ const PAGES = [
  { id: 'bowls', title: 'Extra set: Dipping Bowls', size: [60, 84], on: () => UI.started && G && $('#start').hidden ? !!G.soy : soyWanted(), blocks: [
   ['line', 'A switch at set-up. It changes only this:'],
   R('soy', 'Four bowls join', 'The deck has 112 plates. Draft a bowl like any dish.'),
-  ['step', 'At the end of a round, count the different colours on each counter. Every dish has a colour dot; the bowl’s brown counts too.'],
+  ['step', 'At the end of a round, count the different colours on each counter. Every dish has a colour dot; the bowl’s orange counts too.'],
   ['step', 'A bowl scores <b>4</b> if its counter shows the most colours. Tied counters all score, and every bowl scores.'],
   ['table', [['Colour', 'Dishes'], ['Yellow', 'all nigiri, Fire Paste'], ['Red', 'all rolls'], ['Purple', 'Prawn'], ['Green', 'Fish Slice'], ['Blue', 'Bun'], ['Teal', 'Sticks'], ['Pink', 'Custard (this round only)']]]] },
  { id: 'special', title: 'Special cases', blocks: [
