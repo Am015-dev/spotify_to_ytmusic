@@ -39,8 +39,8 @@ function drawTo(p,deck,n){for(let i=0;i<n;i++){const id=drawOne(deck);if(id==nul
 // ---- player helpers ----
 const P=i=>G.pl[i];
 const alive=()=>G.pl.filter(p=>!p.gone);
-function races(p){if(P1.curseOf(p,'amn')!=null)return ['human'];const r=p.race.map(id=>cd(id).race);if(!r.length)r.push('human');if(dn('elf',p)&&!r.includes('elf'))r.push('elf');return r}
-function classes(p){if(P1.curseOf(p,'amn')!=null)return [];const r=p.cls.map(id=>cd(id).cls);if(!r.includes('wizard')&&P1.couch(p))r.push('wizard');return r}
+function races(p){if(P1.curseOf(p,'amnr')!=null)return ['human'];const r=p.race.map(id=>cd(id).race);if(!r.length)r.push('human');if(dn('elf',p)&&!r.includes('elf'))r.push('elf');return r}
+function classes(p){if(P1.curseOf(p,'amnc')!=null)return [];const r=p.cls.map(id=>cd(id).cls);if(!r.includes('wizard')&&P1.couch(p))r.push('wizard');return r}
 const isRace=(p,r)=>races(p).includes(r);
 const isCls=(p,c)=>classes(p).includes(c);
 const has=(p,f)=>isRace(p,f)||isCls(p,f)||(f==='m'||f==='f')&&P1.sex(p,f)||f==='dwarf'&&P1.worn(p,'dw');
@@ -60,13 +60,13 @@ const kidsOf=(p,id)=>p.eq.filter(e=>e.to===id).map(e=>e.id);
 const goldOf=(p,id)=>(p.stink&&p.stink.includes(id)?(cd(id).g||0)/2:cd(id).g||0)+kidsOf(p,id).reduce((a,k)=>a+(cd(k).g||0),0);
 const fullB=(p,id)=>ownB(p,cd(id))+plusOf(p.eq.find(e=>e.id===id))+kidsOf(p,id).reduce((a,k)=>a+ownB(p,cd(k)),0)+p.eq.reduce((a,e)=>a+(e.id===id||e.to===id?P1.itemX(p,e,cd(e.id),null):0),0);
 const hostC=e=>cd(e.to!=null?e.to:e.id);
-function hostsFor(p,c){return c.gear?steedIds(p):(c.both?steedIds(p):[]).concat(p.eq.filter(e=>e.to==null&&!isB(cd(e.id))&&!cd(e.id).steed&&((cd(e.id).b||0)>0||c.att==='big'&&P1.bigE(p,e.id))&&ATT[c.att](cd(e.id))).map(e=>e.id))}
+function hostsFor(p,c){return c.gear?P1.hosts?.(p)||steedIds(p):(c.both?steedIds(p):[]).concat(p.eq.filter(e=>e.to==null&&!isB(cd(e.id))&&!cd(e.id).steed&&((cd(e.id).b||0)>0||c.att==='big'&&P1.bigE(p,e.id))&&ATT[c.att](cd(e.id))).map(e=>e.id))}
 // take a card and its boosters off the table; returns the entries, the card first
 function lift(p,id){const out=p.eq.filter(e=>e.id===id).concat(p.eq.filter(e=>e.to===id));p.eq=p.eq.filter(e=>!out.includes(e));return out}
 function kidsGo(p,id){for(const k of kidsOf(p,id)){p.eq.splice(p.eq.findIndex(e=>e.id===k),1);discard(k);lg(p.i,`${cname(k)} goes with it.`)}}
 // boosters follow their card; a save from before they were fixed gets them fixed now
 function syncKids(p){syncRank(p);for(const e of p.eq.slice()){const c=cd(e.id);if(!isB(c))continue;let h=p.eq.find(x=>x.id===e.to);
-    if(!h&&!(e.to!=null&&p.tame===e.to)){const t=hostsFor(p,c)[0];if(t==null){p.eq.splice(p.eq.indexOf(e),1);p.hand.push(e.id);continue}e.to=t;h=p.eq.find(x=>x.id===t)}
+    if(!h&&!(e.to!=null&&(p.tame===e.to||p.hire===e.to))){const t=hostsFor(p,c)[0];if(t==null){p.eq.splice(p.eq.indexOf(e),1);p.hand.push(e.id);continue}e.to=t;h=p.eq.find(x=>x.id===t)}
     e.on=h?h.on&&(!c.over||reqOK(p,c,e)):true}
   for(const id of p.curse.slice())if((cd(id).pers||{}).fake&&!p.eq.some(e=>e.fk===id)){p.curse.splice(p.curse.indexOf(id),1);discard(id);lg(p.i,`${cname(id)} is over: the item is gone.`)}}
 // a lasting curse switches something off: footgear, things for two hands, or one single item (e.fk)
@@ -79,7 +79,7 @@ const hireC=p=>p.hire!=null?cd(p.hire):null;
 const hires=p=>p.hire==null?[]:p.hire2==null?[cd(p.hire)]:[cd(p.hire),cd(p.hire2)];   // the second one needs a cheat card (p.hcheat)
 // one item may be held by the hireling (eq entry with hb): it works, but outside your slots, hands and Big limit [card: Porter; rules of the hirelings]
 const own=e=>e.cheat==null&&!e.hb;
-function hireOK(p,c,h){if(h===undefined)h=hireC(p);if(!h||!h.carry||c.steed||c.gear||c.att)return false;if(h.carry==='any'||c.req1&&c.req1.includes(h.carry))return true;if(c.req1)return false;
+function hireOK(p,c,h){if(h===undefined)h=hireC(p);if(!h||!h.carry||c.steed||c.gear||c.att||h.only&&c.req!==h.carry)return false;if(h.carry==='any'||c.req1&&c.req1.includes(h.carry))return true;if(c.req1)return false;
   return [].concat(c.req||[]).every(r=>{const neg=r[0]==='!',k=neg?r.slice(1):r,ok=k==='male'||k==='female'?!h.sex||h.sex===k[0]:k==='human'?RACES.indexOf(h.carry)<0:k===h.carry;return neg?k==='male'||k==='female'||!ok:ok})}
 // which hireling can hold the item: 1, 2 or 0 (nobody)
 const loadBy=(p,id)=>[1,2].find(n=>hireOK(p,cd(id),n===1?hireC(p):p.hire2!=null?cd(p.hire2):null)&&!p.eq.some(e=>e.hb===n&&e.id!==id))||0;
@@ -89,7 +89,7 @@ function nextHire(p){if(p.hire2==null)return;p.hire=p.hire2;p.hire2=null;for(con
 // a new hireling takes the place of the first one; one that a cheat card allows stays
 function newHire(p,id){const h2=p.hire2;p.hire2=null;if(p.hire!=null)dropHire(p,'only one hireling each');p.hire=id;if(h2!=null)p.hire2=h2}
 function swapHire(p){[p.hire,p.hire2]=[p.hire2,p.hire];for(const e of p.eq)if(e.hb)e.hb=3-e.hb}
-function leaveHire(p,keep){const e=p.eq.find(e=>e.hb===1);p.hire=null;nextHire(p);if(!e)return;if(keep){e.hb=0;e.on=false;if(!equipWhy(p,e.id)||e.cheat!=null)e.on=true}else loseCard(p,e.id,'it went with the hireling')}
+function leaveHire(p,keep){const e=p.eq.find(e=>e.hb===1);kidsGo(p,p.hire);p.hire=null;nextHire(p);if(!e)return;if(keep){e.hb=0;e.on=false;if(!equipWhy(p,e.id)||e.cheat!=null)e.on=true}else loseCard(p,e.id,'it went with the hireling')}
 const fgt=()=>G&&G.cb?P(G.cb.who):null;   // a fight has the rules of the fighter's place
 const undeadM=m=>!!mdef(m).undead||!!m.und||!!dn('undead',fgt())||(m.enh||[]).some(id=>cd(id).und);
 // a card's extra bonus in this fight: vu = against undead, vh = against a monster of level 10 or more
@@ -125,7 +125,7 @@ function reqWhy(c){const PL={elf:'Elves',dwarf:'Dwarves',halfling:'Halflings',hu
 function equipWhy(p,id,ignore){const c=cd(id);if(c.t!=='item')return 'not an item';const e=p.eq.find(x=>x.id===id);if(!reqOK(p,c,e))return reqWhy(c);if(c.steed)return null;
   if(e&&(!own(e)||e.to!=null))return null;if(isB(c))return hostsFor(p,c).length?null:`it needs ${c.gear?'a steed':attN(c)} in play`;
   const on=p.eq.filter(x=>x.on&&x.id!==id&&x.id!==ignore&&own(x)&&x.to==null).map(x=>cd(x.id));
-  if(c.slot&&on.some(o=>o.slot===c.slot&&!o.over2===!c.over2))return `you already wear ${c.slot==='head'?'headgear':c.slot==='foot'?'footgear':'armor'}`;
+  if(P1.slot?.(p,c,on)??(c.slot&&on.some(o=>o.slot===c.slot&&!o.over2===!c.over2)))return `you already wear ${c.slot==='head'?'headgear':c.slot==='foot'?'footgear':'armor'}`;
   if(handsOf(p,c)+on.reduce((a,o)=>a+handsOf(p,o),0)>handCap(p)-(ignore!=null&&cd(ignore).xh||0))return 'your hands are full';
   return null}
 function bigCap(p){return isRace(p,'dwarf')?99:1+dn('big',p)+p.eq.reduce((a,e)=>a+(cd(e.id).bigx||0),0)+hires(p).reduce((a,h)=>a+(h.bigx||0),0)+(epic(p)?steedIds(p).length+(isCls(p,'warrior')?1:0):0)}
@@ -195,8 +195,8 @@ function runOps(){while(G.ops.length&&!G.q&&!G.winner){const o=G.ops.shift();app
   if(!G.q&&!G.ops.length&&G.then){const t=G.then;G.then=null;THEN[t]()}}
 const THEN={run:()=>nextRun(),reopen:()=>{if(G.cb)reopen()},none:()=>{},charity:()=>{},lootdone:()=>{}};
 function itemPool(p,what){let es=p.eq.filter(e=>e.to==null);
-  switch(what){case 'head':case 'foot':case 'armor':es=es.filter(e=>cd(e.id).slot===what);break;
-  case 'headW':case 'footW':case 'armorW':es=es.filter(e=>e.on&&cd(e.id).slot===what.slice(0,-1));break;
+  switch(what){case 'head':case 'foot':case 'armor':es=es.filter(e=>cd(e.id).slot===what||cd(e.id).all);break;
+  case 'headW':case 'footW':case 'armorW':es=es.filter(e=>e.on&&(cd(e.id).slot===what.slice(0,-1)||cd(e.id).all));break;
   case 'big':es=es.filter(e=>P1.bigE(p,e.id));break;case 'small':es=es.filter(e=>!P1.bigE(p,e.id));break;
   case 'hands':es=es.filter(e=>cd(e.id).hands);break;
   case 'below':es=es.filter(e=>e.on&&(cd(e.id).slot==='foot'||tagged(e.id,'below')));break;
@@ -356,7 +356,7 @@ function dunMove(p,pk){G.dunX=G.dunX||[];switch(pk){
   case 'doors':for(const o of alive())if(!o.dead)drawTo(o,'door',1);dunNext(1);break;
   default:if(!portalMore(p,pk))dunNext()}}
 // ---- death and looting the body [R §7] ----
-function die(p,why){if(p.dead)return;p.st.deaths++;fx('death',p.i);lg(p.i,`💀 ${p.nm} dies${why?` to ${why}`:''}! Level, race, class and curses stay; the rest is looted.`);
+function die(p,why){if(p.dead||P1.dies?.(p))return;p.st.deaths++;fx('death',p.i);lg(p.i,`💀 ${p.nm} dies${why?` to ${why}`:''}! Level, race, class and curses stay; the rest is looted.`);
   if(p.tame!=null){kidsGo(p,p.tame);discard(p.tame);p.tame=null}const kids={},pool=p.eq.filter(e=>e.to==null).map(e=>e.id).concat(p.hand);for(const e of p.eq){if(e.cheat!=null)pool.push(e.cheat);if(e.to!=null)(kids[e.to]=kids[e.to]||[]).push(e.id)}p.eq=[];p.hand=[];for(const z of ['hire','hire2','hcheat'])if(p[z]!=null){pool.push(p[z]);p[z]=null}if(p.pet!=null){discard(p.pet);p.pet=null}p.dead=true;p.sexPen=false;
   const ord=alive().filter(o=>o!==p&&!o.dead).sort((a,b)=>b.lvl-a.lvl||rnd(3)-1).map(o=>o.i);
   G.loot={v:p.i,pool,ord:G.noloot?[]:ord,i:0,kids};G.noloot=0;
@@ -384,7 +384,7 @@ function landCurse(p,id,taken,ran){const c=cd(id);
   if(!taken&&!ran&&epicC(p,'wizard')&&p.hand.length){if(p.human){G.q={who:p.i,kind:'dodge',curse:id};return}while(p.hand.length>1&&aiDodge(p,id))if(dodge(p,id,p.hand.slice().sort((a,b)=>cardValue(p,a)-cardValue(p,b))[0]))return}
   const pers=(c.ops||[]).some(o=>o[0]==='pers');
   if(!taken&&isRace(p,'orc')&&p.lvl>1){if(p.human){G.q={who:p.i,kind:'orc',curse:id};return}if(aiOrc(p,id)){orcShrug(p,id);return}}
-  queue(p,c.ops||[],id,true);if(dn('curse',p)&&!pers&&!/tax|alllvl|hippo/.test((c.ops||[]).map(o=>o[0]).join()))for(const o of alive())if(o!==p&&!o.dead&&together(p,o))queue(o,c.ops||[],id);if(!pers)discard(id);if(!G.then&&G.cb)G.then='reopen';runOps()}
+  queue(p,c.ops||[],id,true);P1.piano?.(p,c,id);if(dn('curse',p)&&!pers&&!/tax|alllvl|hippo/.test((c.ops||[]).map(o=>o[0]).join()))for(const o of alive())if(o!==p&&!o.dead&&together(p,o))queue(o,c.ops||[],id);if(!pers)discard(id);if(!G.then&&G.cb)G.then='reopen';runOps()}
 function dodge(p,id,card){const v=d6(),mod=runMod(p,null,null)+persMod(p,'die'),ok=v+mod>=R.RUN;spend(p,card);G.lastRoll={v,mod,need:R.RUN,who:p.i,ok,id:(G.lastRoll?G.lastRoll.id:0)+1,what:'run'};
   lg(p.i,`${p.nm} rolls ${v}${mod?` ${mod>0?'+':''}${mod}`:''} to outrun ${cname(id)}: ${ok?'gets away!':'not fast enough.'}`);if(!ok)return false;discard(id);if(!G.then&&G.cb)G.then='reopen';runOps();return true}
 function orcShrug(p,id){loseLv(p,1);lg(p.i,`${p.nm} shrugs off ${cname(id)} like an Orc and loses 1 level instead.`);discard(id);if(!G.then&&G.cb)G.then='reopen';runOps()}
@@ -442,9 +442,9 @@ function endCombat(){const cb=G.cb;if(!cb)return;
 function orcExtra(cb){return cb.help<0&&cb.mons.length&&isRace(P(cb.who),'orc')&&sideStr(cb)-monStr(cb)>10?1:0}
 function resolveWin(){const cb=G.cb,p=P(cb.who);let lv=orcExtra(cb),tr=cb.tr||0;const all=cb.mons.map(m=>({id:m.id,def:mdef(m),tr:monTr(m,cb),enh:m.enh,kill:true,rich:m.rich})).concat(cb.killed);
   for(const k of all){tr+=k.tr;if(!k.kill)continue;lv+=(k.def.lv||1);if(k.def.sp==='fire'&&cb.fire)lv++;if(k.def.sp==='pure'&&cb.help<0&&cb.pb===0&&cb.bers===0&&itemBonus(p,cb)===0)lv++;if(k.def.sp==='plant'&&isRace(p,'elf'))tr++}
-  const kills=all.filter(k=>k.kill);if(p.naughty&&kills.length&&cb.help<0){p.naughty=false;lg(p.i,`${p.nm} is off the naughty list.`)}for(const k of kills)if(k.def.sp==='candy')for(const o of alive())if(!o.dead){const t=drawOne('treasure');if(t!=null){lg(o.i,`${o.nm} picks up ${cname(t)}.`);gain(o,t)}}  const gone=all.filter(k=>!k.kill);
+  if(P1.stunt?.(cb))lv=0;const kills=all.filter(k=>k.kill);if(p.naughty&&kills.length&&cb.help<0){p.naughty=false;lg(p.i,`${p.nm} is off the naughty list.`)}for(const k of kills)if(k.def.sp==='candy')for(const o of alive())if(!o.dead){const t=drawOne('treasure');if(t!=null){lg(o.i,`${o.nm} picks up ${cname(t)}.`);gain(o,t)}}  const gone=all.filter(k=>!k.kill);
   lg(cb.who,kills.length?`${p.nm} defeats ${kills.map(k=>k.def.n).join(' and ')}${cb.help>=0?` with ${P(cb.help).nm}'s help`:''}${gone.length?` (${gone.map(k=>k.def.n).join(' and ')} already sent away)`:''}!`:`${p.nm} sees off ${gone.map(k=>k.def.n).join(' and ')} and keeps the treasure.`);fx('win',cb.who);
-  const mine=cb.who===G.active&&kills.length>0;if(kills.length)tr+=dn('tr',p);if(mine)tr+=hires(p).reduce((a,h)=>a+(h.tr||0),0);if(mine)tr+=eqItems(p).reduce((a,id)=>a+(cd(id).trw||0),0);tr=Math.max(0,tr+persMod(p,'tr'));const luck=mine&&isCls(p,'bard')&&tr>0?epic(p)?2:1:0;tr+=luck;if(kills.length)for(const f of fighters(cb))for(const id of f.curse.slice())if((cd(id).pers||{}).win&&f===p){f.curse.splice(f.curse.indexOf(id),1);discard(id)}   // Bard: draw one more, throw one back
+  const mine=cb.who===G.active&&kills.length>0;if(kills.length)tr+=dn('tr',p);if(mine)tr+=hires(p).reduce((a,h)=>a+(h.tr||0),0);if(mine)tr+=eqItems(p).reduce((a,id)=>a+(cd(id).trw||0),0);tr=Math.max(0,tr+persMod(p,'tr'));const luck=(mine&&isCls(p,'bard')&&tr>0?epic(p)?2:1:0)+(mine&&P1.lucky?.(p)|0);tr+=luck;if(kills.length)for(const f of fighters(cb))for(const id of f.curse.slice())if((cd(id).pers||{}).win&&f===p){f.curse.splice(f.curse.indexOf(id),1);discard(id)}   // Bard: draw one more, throw one back
   if(kills.length)P1.won(cb);cb.won=true;cb.wonLv=lv;cb.wonTr=tr;G.mom=G.mom||[];G.mom.push({k:'kill',who:cb.who,help:cb.help,mon:all[0].def.n,lvl:Math.max(...all.map(k=>k.def.lvl||0)),stolen:!!cb.transfer&&cb.thief===cb.who,turn:G.turn});
   p.st.kills+=kills.length;
   if(cb.help>=0){const h=P(cb.help);h.st.helps++;if(isRace(h,'elf')&&kills.length)gainLv(h,kills.length,'helping',false);if(dn('helpup',p)&&kills.length&&gainLv(h,1,'helping',false))lg(h.i,`${h.nm} goes up a level for helping (${dunNow().n}).`)}
@@ -476,7 +476,7 @@ function payHand(p,n,cont,text){n=Math.min(n,p.hand.length);if(n<=0){resume(cont
 // ---- running away [R §6] ----
 // a steed's own run number replaces the rider's [public rule sheet]; hireling, dungeon and curses come on top
 function runMod(p,cb,m){let x=P1.couch(p)?-1:0;if(isRace(p,'elf'))x+=1;if(isRace(p,'centaur')&&!steedIds(p).length)x+=1;x+=rankSum(p,'run');for(const id of eqItems(p))x+=cd(id).run||0;
-  const sr=steedIds(p).filter(id=>cd(id).steed&&cd(id).run).map(id=>cd(id).run);if(sr.length)x=Math.max(...sr)+eqItems(p).reduce((a,id)=>a+(cd(id).gear?cd(id).run||0:0),0);for(const h of hires(p))x+=h.run||0;x+=dn('run',p)+persMod(p,'run');if(!m)return x;x+=(mdef(m).runm||0)+(m.enh||[]).reduce((a,id)=>a+(cd(id).runm||0),0)+(cb&&cb.runb||0);if(m.like!=null&&!m.mom)x-=1;return x+P1.run(p,cb)}
+  const sr=steedIds(p).filter(id=>cd(id).steed&&cd(id).run).map(id=>cd(id).run);if(sr.length)x=Math.max(...sr)+eqItems(p).reduce((a,id)=>a+(cd(id).gear?cd(id).run||0:0),0);for(const h of hires(p))x+=h.run||0;x+=dn('run',p)+persMod(p,'run');if(!m)return x;x+=(mdef(m).runm||0)+(m.enh||[]).reduce((a,id)=>a+(cd(id).runm||0),0)+(cb&&cb.runb||0);if(m.like!=null&&!m.mom)x-=1;return x+P1.run(p,cb,m)}
 function startRun(){const cb=G.cb;cb.stage='run';cb.runs=[];cb.lv0={};for(const f of fighters(cb))cb.lv0[f.i]=f.lvl;for(const w of fighters(cb))for(const m of cb.mons)cb.runs.push({w:w.i,m:m.id,r:null,ok:null,done:false,auto:!!cb.wall,pen:false});
   lg(cb.who,`${P(cb.who).nm} ${cb.coward?'has to run':`can't win and runs`} for it!`);
   askFall()}
@@ -521,7 +521,7 @@ function rescueOpts(p,r){const c=mdef(runMon(r));const o=[];for(const id of p.ha
 // after a successful escape, a holder of Sticky Paste may force a reroll
 function finishRun(r){const cb=G.cb;
   if(r.ok&&!r.glued){const holders=alive().filter(o=>o.i!==r.w&&o.hand.some(id=>cd(id).sp==='glue'));for(const o of holders){if(o.human){G.q={who:o.i,kind:'glue',run:cb.runs.indexOf(r)};return}if(aiGlue(o,r)){useGlue(o,r);return}}}
-  r.done=true;if(!r.ok){const p=P(r.w),c=mdef(runMon(r));lg(p.i,`Mishap from ${c.n}. ${c.badt}`);fx('bad',p.i);queue(p,c.bad||[],runMon(r).id);G.then='run';runOps();return}
+  if(!r.ok&&P1.blame?.(r))return;r.done=true;if(!r.ok){const p=P(r.w),c=mdef(runMon(r));lg(p.i,`Mishap from ${c.n}. ${c.badt}`);fx('bad',p.i);queue(p,c.bad||[],runMon(r).id);G.then='run';runOps();return}
   nextRun()}
 function useGlue(o,r){const id=o.hand.find(x=>cd(x).sp==='glue');o.hand.splice(o.hand.indexOf(id),1);discard(id);r.glued=true;r.auto=false;lg(o.i,`${o.nm} throws ${cd(id).n}. ${P(r.w).nm} is stuck and must roll again!`);roll(r)}
 // ---- turn flow [R §4] ----
@@ -569,7 +569,7 @@ function takeKicked(p,id,res){if(res&&epic2(p)){const o=drawOne('door');lg(p.i,`
   if(c.t==='curse'){lg(p.i,`${p.nm} ${kv}… a curse!`);G.phase='after';applyCurse(p,id,p.i,true);return}
   if(c.sp==='divine'){lg(p.i,`${p.nm} ${kv}…`);G.phase='after';gain(p,id);G.kicked=null;return}
   lg(p.i,`${p.nm} ${res?'takes back':'kicks the door and finds'} ${c.n}. It goes to hand.`);p.hand.push(id);G.phase='after'}
-function lootRoom(){const p=curPl();const id=drawOne('door');if(id!=null){gain(p,id);lg(p.i,`${p.nm} loots the room and draws a face-down door card.`);if(dn('loot',p))drawTo(p,'door',dn('loot',p))}G.phase='post'}
+function lootRoom(){const p=curPl();const id=drawOne('door');if(id!=null){gain(p,id);lg(p.i,`${p.nm} loots the room and draws a face-down door card.`);drawTo(p,'door',dn('loot',p)+(P1.lootX?.(p)|0))}G.phase='post'}
 function endTurn(){const p=curPl();if(p.hand.length>handLimit(p)&&!p.dead){G.phase='charity';G.charGot={};return}afterEnd()}
 function afterEnd(){if(G.winner)return;nextTurn()}
 // charity: extras go to the lowest-level player(s); if you are the lowest (or tied), discard them [R §4]
@@ -592,7 +592,7 @@ function playsFor(s){const p=P(s),out=[];const cb=G.cb;const my=s===G.active;con
   for(const id of p.hand){const c=cd(id);
     switch(c.t){
     case 'race':case 'class':if(calm)out.push({act:'play',card:id});break;
-    case 'monster':if(my&&G.phase==='after'&&!G.fought&&P1.curseOf(p,'notrouble')==null)out.push({act:'trouble',card:id});if(inCb&&((c.undead||dn('undead',fgt()))&&cb.mons.some(undeadM)||dn('guests',fgt())))out.push({act:'join',card:id});break;
+    case 'monster':if(my&&G.phase==='after'&&!G.fought&&P1.curseOf(p,'notrouble')==null)out.push({act:'trouble',card:id});if(inCb&&((c.undead||dn('undead',fgt()))&&cb.mons.some(undeadM)||c.anyfight||dn('guests',fgt())))out.push({act:'join',card:id});break;
     case 'curse':if(anyTime)for(const o of alive())out.push({act:'play',card:id,tgt:o.i});break;
     case 'level':if(anyTime&&levelOK(p,c))for(const o of alive())if(o.lvl<R.CAPL&&!o.dead&&(o.i===s||!setup))out.push({act:'play',card:id,tgt:o.i});break;
     case 'enh':if(inCb&&!(c.mood&&(G.ex.a||G.ex.b)&&(cb.mood&&c.mood===1||cb.mons.some(m=>m.enh.some(x=>cd(x).mood&&cd(x).k!==c.k&&!(cd(x).b<0&&c.b<0))))))cb.mons.forEach((m,j)=>{if((!c.up||upSign(m))&&!(c.live&&undeadM(m)))out.push({act:'play',card:id,tgt:j})});break;
@@ -902,7 +902,7 @@ function checkInvariants(){if(!G)return[];const v=[];const seen={};const note=(i
   for(const p of G.pl){p.hand.forEach(i=>note(i,'hand'+p.i));p.eq.forEach(e=>{note(e.id,'eq'+p.i);if(e.cheat!=null)note(e.cheat,'cheat'+p.i)});p.race.forEach(i=>note(i,'race'+p.i));p.cls.forEach(i=>note(i,'cls'+p.i));p.curse.forEach(i=>note(i,'curse'+p.i));
     for(const z of ['half','sup','hire','hire2','hcheat','tame','pet','jr'])if(p[z]!=null)note(p[z],z+p.i);moreCheck(p,v,note);
     if(p.lvl<1||p.lvl>R.WIN)v.push(`${p.nm} level ${p.lvl}`);if(p.race.length>capOf(p.half))v.push(`${p.nm} has too many races`);if(p.cls.length>capOf(p.sup))v.push(`${p.nm} has too many classes`);
-    const on=p.eq.filter(e=>e.on&&own(e)&&e.to==null).map(e=>cd(e.id));for(const e of p.eq)if(isB(cd(e.id))&&!p.eq.some(x=>x.id===e.to)&&!(e.to!=null&&p.tame===e.to))v.push(`${p.nm}: ${cname(e.id)} is fixed to nothing`);for(const s of SLOTS)if(!(s==='steed'&&isRace(p,'centaur'))&&on.filter(c=>c.slot===s&&!c.over2).length>1)v.push(`${p.nm} wears two ${s}`);if(on.reduce((a,c)=>a+handsOf(p,c),0)>handCap(p))v.push(`${p.nm} uses more than two hands`);
+    const on=p.eq.filter(e=>e.on&&own(e)&&e.to==null).map(e=>cd(e.id));for(const e of p.eq)if(isB(cd(e.id))&&!p.eq.some(x=>x.id===e.to)&&!(e.to!=null&&(p.tame===e.to||p.hire===e.to)))v.push(`${p.nm}: ${cname(e.id)} is fixed to nothing`);for(const s of SLOTS)if(!(s==='steed'&&isRace(p,'centaur'))&&on.filter(c=>c.slot===s&&!c.over2).length>1)v.push(`${p.nm} wears two ${s}`);if(on.reduce((a,c)=>a+handsOf(p,c),0)>handCap(p))v.push(`${p.nm} uses more than two hands`);
     if(bigCount(p)>bigCap(p))v.push(`${p.nm} carries too many Big items`);for(const e of p.eq)if(e.on&&!reqOK(p,cd(e.id),e))v.push(`${p.nm} wears ${cd(e.id).n} illegally`)}
   if(G.cb){for(const m of G.cb.mons){note(m.id,'combat');m.enh.forEach(i=>note(i,'enh'))}G.cb.os.forEach(o=>note(o.id,'os'));G.cb.killed.forEach(k=>{note(k.id,'killed');k.enh.forEach(i=>note(i,'kenh'))})}
   (G.rip||[]).forEach(i=>note(i,'rip'));if(G.ek)G.ek.todo.concat(G.ek.mons,G.ek.enh).forEach(i=>note(i,'two doors'));for(const o of G.ops)if(o.op[0]==='ekmon'||o.op[0]==='ekenh')note(o.op[1],'two doors');if(G.loot){G.loot.pool.forEach(i=>note(i,'loot'));Object.values(G.loot.kids||{}).forEach(l=>l.forEach(i=>note(i,'loot')))}if(G.pile)G.pile.got.forEach(i=>note(i,'pile'));if(G.q&&G.q.kind==='orc')note(G.q.curse,'pending curse');(G.two||[]).forEach(i=>note(i,'two'));if(G.q&&G.q.cont&&G.q.cont.r&&G.q.cont.r.f==='amulet')note(G.q.cont.r.id,'amulet');if(G.q&&G.q.kind==='dodge')note(G.q.curse,'pending curse');if(G.q&&(G.q.kind==='wild'||G.q.kind==='eat'))note(G.q.card,'wild steed');
