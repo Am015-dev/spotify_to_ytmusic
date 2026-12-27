@@ -55,7 +55,7 @@ One portal takes only the hero who opens it into the new dungeon. The others fol
 5. Two dungeons that contradict each other: the newest counts. No moment between two dungeons.
 
 ## x9 Tooth and Fossil (i)
-As printed (fossils.js, facts content/x9.json): 111 of the 112 cards, doors 67, treasures 44 (one treasure is not public). Ours where the card does not say:
+As printed (fossils.js, facts content/x9.json): all 112 cards, doors 67, treasures 45. Ours where the card does not say:
 1. A jaw hat means rivals are not offered monster boosts against you (consent is never given).
 2. The duck counts any other card that showed a duck picture (on a table, in a fight or in the discards).
 3. Birds at home: a human fighter is asked; the computer has none.

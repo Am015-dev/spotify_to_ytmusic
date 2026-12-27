@@ -906,7 +906,7 @@ function playOneShot(p,id,c,tgt){const cb=G.cb;const s=p.i;
 function revalidate(p){if(dn('free',p)){fixBig(p);syncKids(p);return}for(const e of p.eq)if(e.on&&own(e)&&e.to==null&&!reqOK(p,cd(e.id))){e.on=false;lg(p.i,`${p.nm} can no longer use ${cd(e.id).n}. It is carried instead.`)}fixBig(p);syncKids(p)}
 function doSell(p,ids){let g=sellValue(p,ids);const half=halfLeft(p);if(half)p.halfT=(+p.halfT||0)+Math.min(half,ids.length);
   ids.forEach(id=>{if(hireItem(p).includes(id)){leaveHire(p,true);discard(id);return}const l=lift(p,id);if(l.length){if(l[0].cheat!=null)discard(l[0].cheat);l.slice(1).forEach(x=>discard(x.id))}else p.hand.splice(p.hand.indexOf(id),1);discard(id)});
-  const lv=Math.floor(g/sellMin());const got=gainLv(p,lv,'selling',false);p.soldT=true;fixBig(p);
+  const lv=Math.floor(g/sellMin());const got=gainLv(p,lv,'selling',false);p.soldT=true;revalidate(p); // selling what let you wear a thing takes it off
   lg(p.i,`${p.nm} sells ${ids.length===1?cname(ids[0]):ids.length+' items'} for ${g} gold${half?' (Halfling double price)':''}. +${got} level${got===1?'':'s'}.`)}
 // ---- test hooks (checkInvariants: decks.js) ----
 function render_game_to_text(){if(!G)return JSON.stringify({screen:'start'});const me=typeof mySeat==='function'?mySeat():0;

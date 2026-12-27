@@ -2974,10 +2974,10 @@
     {
      "what": "All cards of the set",
      "published": 112,
-     "ours": 111,
-     "state": "part",
+     "ours": 112,
+     "state": "in",
      "source": "LIST",
-     "note": "the game holds 111 of 112"
+     "test": "fossils-test.js: 112 cards"
     }
    ],
    "rules": [

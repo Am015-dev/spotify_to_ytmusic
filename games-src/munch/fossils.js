@@ -1,4 +1,4 @@
-// ---------- Tooth and Fossil (i) as printed: 111 of the 112 cards (one treasure is not public). Facts per card: content/x9.json; names, words and pictures are ours. Tests: fossils-test.js ----------
+// ---------- Tooth and Fossil (i) as printed: all 112 cards. Facts per card: content/x9.json; names, words and pictures are ours. Tests: fossils-test.js ----------
 // New fields: dino = a dinosaur monster; bone = an item with bone in its name; paleo = a paleontologist hireling; fire / see "opt" = fire only when wished; firex = fire attacks fail on it; firedbl = they count double;
 // nb = neighbours without a steed get +2; bite = the steed that bites on a die roll of 1; shoes2 = two footgears; noold = none of the older made-up race perks; also = a second slot it fills; cute = higher levels leave you alone
 for(const c of CARDS)if(c.x3==='i')c.own=1;
@@ -73,6 +73,7 @@ o('wildfire','p-skyrock','Sky Rock Delivery',5,null,'+5 to either side in any fi
 o('paste','p-resin','Stuck In Resin',3,300,'+3 to either side in any fight.');
 o('hotsauce','p-stirfry','Stir-Fried Flyer',2,300,'+2 to either side, or +4 if the monster has a boost. A fire attack.',{tags:['fire'],stew:1});
 o('pole','p-plaster','Clawprint Plaster Cast',2,200,'+2 to either side in any fight.');
+o('pole','p-toys','Flung Toy Saurs',2,200,'+2 to either side in any fight.');
 o('blazing','p-boomsticks','Bundle of Boom Sticks',4,400,'+4 to either side in any fight. A fire attack.',{tags:['fire']});
 o('courage','p-statue','Instant Statue Syrup',3,400,'+3 to either side in any fight, or +6 against undead.',{vu:3});
 // ---- level cards: 6 ----
@@ -109,7 +110,7 @@ for(const k of CARDS)if(k.x3==='i'&&!k.own)k.pub=2;
 })();
 // the box is printed, so it is on sale again
 {const e=XOUT.find(x=>x.k==='i');if(e){XOUT.splice(XOUT.indexOf(e),1);const j=EXPS.findIndex(x=>x.k>'i');EXPS.splice(j<0?EXPS.length:j,0,e)}
-  const x=EXPS.concat(XOUT).find(x=>x.k==='i');x.d='Dinosaurs, bones and hungry steeds. 111 of 112 cards: one treasure is not public.'}
+  const x=EXPS.concat(XOUT).find(x=>x.k==='i');x.d='Dinosaurs, bones and hungry steeds. All 112 cards.'}
 // ---------- what these cards do ----------
 {const enter2=P1.enter2,side=P1.side,mon=P1.mon,noItem=P1.noItem,run=P1.run,ringRun=P1.ringRun,slips=P1.slips,ai=P1.ai,aiMove=P1.aiMove;
 const dino=c=>!!c.dino||/saur|dino/i.test(c.n),mons=cb=>cb.mons.map(mdef),has1=(p,f)=>eqItems(p).some(id=>cd(id)[f]),mine=(p,f)=>p.race.concat(p.cls).some(id=>cd(id)[f]);

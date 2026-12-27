@@ -1,7 +1,6 @@
 {
  "box": "x9",
  "printed": 112,
- "not_public": "1 treasure card: the only source shows a blank question-mark card in its place.",
  "cards": [
   {
    "n": 1,
@@ -1248,6 +1247,16 @@
    "b": 2,
    "text": "Attach to an item or a steed that has a combat bonus: that bonus grows by 2. It goes with the item or steed if lost, stolen or discarded.",
    "letter": "S"
+  },
+  {
+   "n": 109,
+   "name": "Flung Toy Saurs",
+   "kind": "oneshot",
+   "deck": "treasure",
+   "cp": 1,
+   "text": "Play in any fight: +2 to either side. Single use.",
+   "b": 2,
+   "g": 200
   }
  ]
 }
