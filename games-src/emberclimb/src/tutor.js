@@ -22,11 +22,19 @@
   // ---- one line beside a thing (sel); it moves with the thing when the table is laid again and leaves with it
   var T = null;
   function drop() { if (T) T.d.remove(); T = null; }
-  function place() { if (!T) return; var el = $(T.sel); if (!el || !el.getBoundingClientRect().width || $('.itip') || $('.ec-potpop') || $('.w4boss')) return drop(); UI.besides(T.d, el); var ln = $('.w7now'); if (innerWidth < 700 && ln && el.closest('.hand,.tray')) { T.d.style.top = Math.max(50, ln.getBoundingClientRect().top - T.d.offsetHeight - 4) + 'px'; T.d.style.bottom = 'auto'; }   // phone: above the line, so energy, piles and End turn stay free
+  function place() { if (!T) return; var el = $(T.sel); if (!el || !el.getBoundingClientRect().width || $('.itip') || $('.ec-potpop') || $('.w4boss')) return drop(); UI.besides(T.d, el); if (g().scr === 'battle') clearOf(T.d, el);
     if (el.classList.contains('t-rm') && innerWidth < 700) { var r = el.getBoundingClientRect(); if (r.left < 20) { T.d.style.left = r.right + 4 + 'px'; T.d.style.maxWidth = innerWidth - r.right - 10 + 'px'; T.d.style.top = r.top + 'px'; T.d.style.bottom = 'auto'; } } }   // phone shop: the last row is empty beside "Remove a card", so no ware is covered
   function show(sel, title, text) {
     drop(); var d = document.createElement('div'), s = document.createElement('span'); d.className = 'ectip'; d.setAttribute('role', 'status'); if (title) { var b = document.createElement('b'); b.textContent = title; d.appendChild(b); } s.textContent = text; d.appendChild(s);
-    document.body.appendChild(d); T = { d: d, sel: sel, end: Date.now() + UI.readMs(text) + 2000 }; place();
+    if (!title) { var tb = document.createElement('b'); tb.textContent = 'Tip'; d.insertBefore(tb, s); } document.body.appendChild(d); T = { d: d, sel: sel, end: Date.now() + UI.readMs(text) + 2000 }; place();
+  }
+  // in a fight the bubble takes the freest place near its thing: figures, plans, energy and End turn stay in sight
+  function clearOf(d, el) {
+    var vw = document.documentElement.clientWidth, w = d.offsetWidth, hh = d.offsetHeight, a = el.getBoundingClientRect(), best = null;
+    var R = [].map.call(document.querySelectorAll('.lh .tvfig, .lh .tvslab, .en .tvfig, .en .tvslab, .intent, .energy, #end, .hand .card, .w7now'), function (n) { var r = n.getBoundingClientRect(), mine = n === el || el.contains(n) || n.contains(el); return { l: r.left, t: r.top, r: r.right, b: r.bottom, k: mine ? 4 : n.classList.contains('intent') ? 5 : n.id === 'end' || n.classList.contains('energy') ? 3 : 1 }; });
+    for (var y = 42; y <= innerHeight - hh - 4; y += 6) [6, (vw - w) / 2, vw - w - 6, a.left + a.width / 2 - w / 2, a.left - w - 8, a.right + 8].forEach(function (x) {
+      x = Math.max(6, Math.min(vw - w - 6, x)); var cost = R.reduce(function (s, r) { return s + r.k * Math.max(0, Math.min(x + w, r.r) - Math.max(x, r.l)) * Math.max(0, Math.min(y + hh, r.b) - Math.max(y, r.t)); }, 0) * 100 + Math.hypot(x + w / 2 - a.left - a.width / 2, y + hh / 2 - a.top - a.height / 2); if (!best || cost < best.c) best = { c: cost, x: x, y: y }; });
+    if (best) { d.style.transform = 'none'; d.style.left = Math.round(best.x) + 'px'; d.style.top = Math.round(best.y) + 'px'; d.style.bottom = 'auto'; }
   }
   document.addEventListener('pointerdown', drop, true);   // it lies loose on the table: the next touch goes through it and takes it away
   UI.tipShown = function () { return T && T.d.textContent; };
@@ -54,7 +62,7 @@
   function once(k) { try { if (localStorage.getItem('ec-tip-' + k) === '1') return false; localStorage.setItem('ec-tip-' + k, '1'); return true; } catch (e) { return false; } }
   function tips() {
     var G = g(), b = G.b; if (G.scr !== 'battle' || !b || b.ph !== 'p' || UI.busy || b.pk || b.dw || UI.sel >= 0) return;
-    ['shiv', 'orbs', 'stance'].some(function (k) { return !C.seen[k] && $(AT[k]) && once(k) && (show(AT[k], '', CO.rules[k]), true); }) || (b.kind === 'b' && G.hs.length > 1 && G.lastStand && once('laststand') && (show(AT.laststand, '', CO.rules.laststand), true)) ||
+    (!C.seen.apple && $('.en .tvhp i.ten') && once('apple') && (show('.en .tvhp', '', 'An apple is 10 HP, a berry is 1.'), true)) || ['shiv', 'orbs', 'stance'].some(function (k) { return !C.seen[k] && $(AT[k]) && once(k) && (show(AT[k], '', CO.rules[k]), true); }) || (b.kind === 'b' && G.hs.length > 1 && G.lastStand && once('laststand') && (show(AT.laststand, '', CO.rules.laststand), true)) ||
       [].some.call(document.querySelectorAll('.rows .tvt'), function (n) { var t = n.tip, w = n.closest('[data-w]'); if (!t || !w || C.seen[({ str: 'strength' })[t.k] || t.k] || !once('tok-' + t.k)) return false; show('[data-w="' + w.getAttribute('data-w') + '"] .k-' + t.k, t.t, t.say); return true; });
   }
   setInterval(function () {

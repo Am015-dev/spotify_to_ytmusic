@@ -36,7 +36,7 @@ const IN_PAGE = `(() => {
     const t = document.elementFromPoint(x, y); return t && (t === e || e.contains(t)) ? { x, y } : null; };
   const label = e => (e.innerText || e.getAttribute('aria-label') || '').trim().replace(/\\s+/g, ' ');
   const btns = () => [...document.querySelectorAll('button,[role=button],a[href],[data-a],.btn')].filter(e => !e.disabled);
-  window.__find = res => { for (const s of res) { const re = new RegExp(s, 'i'); for (const e of btns()) { const t = label(e); if (t.length < 160 && !/^(rules|how to|journey|boxes|settings|practi)|\\bonline\\b/i.test(t) && re.test(t)) { const p = vis(e); if (p) return { x: p.x, y: p.y, t, now: performance.now() }; } } } return null; };
+  window.__find = res => { if (document.readyState === 'loading') return null; for (const s of res) { const re = new RegExp(s, 'i'); for (const e of btns()) { const t = label(e); if (t.length < 160 && !/^(rules|how to|journey|boxes|settings|practi)|\\bonline\\b/i.test(t) && re.test(t)) { const p = vis(e); if (p) return { x: p.x, y: p.y, t, now: performance.now() }; } } } return null; };
   window.__targets = () => [...document.querySelectorAll('.bf-tgt,.glow,[data-legal],.legal,.playable,.can,.valid,.selectable,.canplay,.hl')].filter(e => vis(e)).length;
   window.__watch = () => { window.__mut = 0; const o = new MutationObserver(() => { window.__mut = performance.now(); o.disconnect(); }); o.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true }); };
 })();`;
@@ -133,14 +133,14 @@ async function play(base, slug) {
     same = s.text === prev ? same + 1 : 0; prev = s.text;
     let c = s.a.filter(x => !x.deny);
     if (same > 25 || /game over|final scores?|you (won|lost)\b|wins the game|play again/i.test(s.text) && same > 3) {   // finished or stuck: start over
-      r.restarts++; same = 0; await page.reload({ timeout: 90000 }).catch(() => {}); await toFirstMove(o); continue;
+      r.restarts++; same = 0; await page.reload({ timeout: 90000 }).catch(() => {}); await toFirstMove(o); await ev(page, () => { __lt.splice(0); }); continue;
     }
     const good = c.filter(x => x.legal || x.start || x.closer);
     const pool = good.length && rnd() < 0.8 ? good : c;
     const p = pool.length ? pool[Math.floor(rnd() * pool.length)] : await ev(page, k => window.__mk.canvasPt(k), rnd());
     if (p) { await tap(page, p); r.taps++; }
     await sleep(900); await collect();
-    if (!page.url().includes('/' + slug + '/')) { await page.goto(base + '/' + slug + '/').catch(() => {}); await toFirstMove(o); }
+    if (!page.url().includes('/' + slug + '/')) { await page.goto(base + '/' + slug + '/').catch(() => {}); await toFirstMove(o); await ev(page, () => { __lt.splice(0); }); }
     if (Date.now() - t0 > next) { next += 60000; r.samples.push(await memory(o)); }
   }
   await collect(); r.samples.push(await memory(o)); r.errors = o.errs.slice(0, 20);
