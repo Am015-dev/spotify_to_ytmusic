@@ -50,9 +50,10 @@ const overOrder = ov => G.players.map((p, i) => i).sort((a, b) => (b === ov.winn
 function overTable(ov) {
   const ord = overOrder(ov);
   let of = s => ov.scores[s]; if (G.grim) { const g = ov.grim, i = ord.findIndex(s => ov.scores[s].total <= g.total), x = { cards: g.cardPts, tokens: g.tokens, events: g.basic + g.special, journey: g.journey, boxes: g.more, total: g.total }; ord.splice(i < 0 ? ord.length : i, 0, 'G'); of = s => s === 'G' ? x : ov.scores[s]; }   // the spider has a column of her own
-  const t = h('table.vs.ovt'); t.appendChild(h('tr', h('th', ''), ord.map((s, k) => h('th' + (k === 0 ? '.win' : ''), pawn(s, 20), ' ' + (s === 'G' ? SPQ.short : G.players[s].name)))));
-  [['Cards in city', 'cards'], ['Purple bonuses', 'bonus'], ['Point tokens', 'tokens'], ['Goals', 'events'], ['Journey', 'journey'], ['Extra boxes', 'boxes']].forEach(([k, f]) => { if (ord.some(s => of(s)[f])) t.appendChild(h('tr', h('td', k), ord.map((s, i) => h('td' + (i === 0 ? '.win' : ''), of(s)[f] || 0)))); });
-  t.appendChild(h('tr.tot', h('td', 'Total'), ord.map((s, i) => h('td' + (i === 0 ? '.win' : ''), h('b', of(s).total)))));
+  const top = k => k === 0 || (ov.tie && ord[0] !== 'G' && ord[k] !== 'G' && ['total', 'evCount', 'left'].every(f => of(ord[k])[f] === of(ord[0])[f]));
+  const t = h('table.vs.ovt'); t.appendChild(h('tr', h('th', ''), ord.map((s, k) => h('th' + (top(k) ? '.win' : ''), pawn(s, 20), ' ' + (s === 'G' ? SPQ.short : G.players[s].name)))));
+  [['Cards in city', 'cards'], ['Purple bonuses', 'bonus'], ['Point tokens', 'tokens'], ['Goals', 'events'], ['Journey', 'journey'], ['Extra boxes', 'boxes']].forEach(([k, f]) => { if (ord.some(s => of(s)[f])) t.appendChild(h('tr', h('td', k), ord.map((s, i) => h('td' + (top(i) ? '.win' : ''), of(s)[f] || 0)))); });
+  t.appendChild(h('tr.tot', h('td', 'Total'), ord.map((s, i) => h('td' + (top(i) ? '.win' : ''), h('b', of(s).total)))));
   if (ov.tie) t.appendChild(h('tr', h('td', 'Goods left (tie-break)'), ord.map(s => h('td', of(s).left || 0))));
   return t;
 }
@@ -92,7 +93,7 @@ function schedule() {
   UI.aiRun0 = 0;
   if (hotSeat() && UI.holder !== a) {
     UI.holder = -1; closePop(); render();
-    pushCard({ kind: 'pass', seat: a, title: 'Pass the device to ' + p.name, sub: 'Hidden information', body: h('p', 'Your hand stays hidden until you tap.'), buttons: [{ label: "I am " + p.name, a: 'take' }] });
+    pushCard({ kind: 'pass', seat: a, title: 'Pass the device to ' + p.name, sub: 'Hidden information', body: h('div', spOn() && spSince().map(t => h('p.spsince', t)), h('p', 'Your hand stays hidden until you tap.')), buttons: [{ label: "I am " + p.name, a: 'take' }] });
     return;
   }
   if (UI.turnSnd !== G.turn + ':' + a && (!NET.on || a === viewSeat())) { UI.turnSnd = G.turn + ':' + a; if (ANIM && !(UI.cfg && UI.cfg.tutorial) && UI.bannerFor !== 'h:' + a + ':' + G.turn) { UI.bannerFor = 'h:' + a + ':' + G.turn; turnBanner(hotSeat() ? p.name + "'s turn" : HBS.turn.you); } snd('turn', { vol: .6 }); GX.buzz(15); }

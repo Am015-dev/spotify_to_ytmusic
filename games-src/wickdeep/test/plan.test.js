@@ -35,3 +35,12 @@ test('adventure 18: a chest is worth its guard, and every turn on an empty floor
 test('a rest on an empty floor gives away the weakest card for a fight, not the best blow', () => {
   const G = start(302), h = E.heroes(G)[0]; clearFloor(G); h.disc = h.hand.splice(0); G.ask = { h: 'lrest', id: h.id }; const w = c => AI.halfValue(G, h, D.CARD[c].top, 1, 1) + AI.halfValue(G, h, D.CARD[c].bot, 0, 1), c = AI.choose(G).c; assert.ok(h.disc.every(x => w(x) >= w(c)));
 });
+test('where the boss alone decides (17, 22) the helper goes for the boss; elsewhere he does not outweigh the goal', () => {
+  const alone = D.PUB_LIST.filter(s => R.alone({ sc: s.id })).map(s => s.pub); assert.deepStrictEqual(alone, [17, 22]);
+  const G = start(322, 3), hurt = type => { const H = E.clone(G), f = H.figs.find(x => x.type === type); f.hp -= 2; return PLAN.value(H) - PLAN.value(G); }; assert.ok(hurt('matron') > hurt('banditB'));
+});
+test('one thing left to break (12): walking to it is worth more, however far the friends are behind', () => {
+  const G = start(312, 3), o = G.figs.find(f => f.kind === 'obj'); clearFloor(G); if (!G.figs.includes(o)) G.figs.push(o); G.place = [];
+  const F = AI.field(G, AI.spots([o])), far = Object.keys(F).filter(k => F[k] >= 7 && !E.figAt(G, k)), near = Object.keys(F).find(k => F[k] === 4 && !E.figAt(G, k)), h = E.heroes(G); h.forEach((x, i) => { x.pos = far[i]; });
+  const v = PLAN.value(G); h[0].pos = near; assert.ok(PLAN.value(G) > v);
+});

@@ -15,7 +15,7 @@ var TT_TEST = {};
   function stg() { return U.first ? U.first.stage : 0; }   // first game (first-ui.js): the age that is explained, 1 to 3, else 0
   function tell(c) {   // the first game: which card the link comes from, and guilds in fewer words
     var t = describe(c); if (!stg()) return t;
-    if (c.guild && c.guild.coin && !c.guild.per3 && c.guild.cols[0] !== 'wonder') return '1 point and 1 coin per ' + colList(c.guild.cols) + ' card in the richer city';
+    if (c.guild && c.guild.coin && !c.guild.per3 && c.guild.cols[0] !== 'wonder') return '1 point and 1 coin per ' + colList(c.guild.cols) + ' card in the city that has more';
     return t.length > 64 ? t.replace(/, free if you own a chain symbol/, '') : t.replace('a chain symbol', TT.CARDS.filter(function (x) { return x.gives === c.from; }).map(function (x) { return x.nm; })[0] || 'its card'); }
   function legal(G) { return E.validMoves(G); }
   function isAI(p) { return U.mode === 'watch' ? true : U.mode === 'cpu' ? p === 1 : false; }
@@ -34,7 +34,8 @@ var TT_TEST = {};
 
   // ---------- turn layer: the always-visible instruction line, the turn banner, and step-by-step captions (tap to speed up)
   function whoTag(p) { return isAI(p) ? name(p) + (U.mode === 'cpu' ? "'s turn" : ' plays') : U.mode === 'two' ? name(p) + "'s turn" : 'Your turn'; }
-  function setInstr(tag, kind, text, full) { var e = $('instr'); if (!e) return; if (!U.tut && !U.first && !full) text = short8(text); e.dataset.k = kind; e.querySelector('.tg').textContent = tag; e.querySelector('.tx').textContent = text; }
+  function setInstr(tag, kind, text, full) { var e = $('instr'); if (!e) return; if (!U.tut && !U.first && !full) text = short8(text); e.dataset.k = kind; e.querySelector('.tg').textContent = tag; e.querySelector('.tx').textContent = text; if (window.TT_BOXUI && G0()) TT_BOXUI.told(); }
+  function G0() { return U.G && U.G.x; }
   function clearToast() { var e = $('toast'); if (e) { e.style.display = 'none'; clearTimeout(toast.t); } }
   function banner(text, kind, ms) {
     var b = $('banner'); if (!b) return; var zm = $('zoom'); if ((zm && !zm.hidden) || document.querySelector('.gxt-bub, .gxh-bub')) return; var tt = $('toast'); if (tt && tt.style.display === 'block') return; /* FIXED2: one helper at a time; the instruction line already names whose turn it is */ ms = ms || Math.max(560, delay() * 1.05); b.className = 'k-' + kind; b.textContent = text; b.style.display = 'block'; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = 'bann ' + ms + 'ms ease forwards';
@@ -88,6 +89,7 @@ var TT_TEST = {};
       if (got > 0) add(p, who(p) + verb(p, ' gain ', ' gains ') + plural(got, 'coin') + '.', function () { SND.play('coin'); flyCoins(bankEl(), $('coins' + p), got); setCoins(p, G.players[p].coins); popNum('+' + got, $('coins' + p)); setPts(); }, 1600);
       var o = 1 - p, og = G.players[o].coins - snap.coins[o] + evs.reduce(function (n, e) { return n + (e.t === 'loot' && e.p === o ? e.n : 0); }, 0);
       if (og > 0) add(o, who(o) + verb(o, ' collect ', ' collects ') + plural(og, 'coin') + ' of that payment.', function () { flyCoins($('coins' + p), $('coins' + o), og); setCoins(o, G.players[o].coins); popNum('+' + og, $('coins' + o)); setPts(); }, 1600);
+      var sw = act.t === 'wonder' && BY[act.w].steal; if (sw && og < 0) add(o, who(o) + verb(o, ' lose ', ' loses ') + plural(-og, 'coin') + ' to ' + BY[act.w].nm + '.', function () { setCoins(o, G.players[o].coins); popNum(String(og), $('coins' + o)); }, 1600);
       var pdn = G.pend[0]; if (pdn && pdn.type === 'token' && pdn.from !== 'lib') add(pdn.pl, 'A science pair! ' + (isAI(pdn.pl) ? who(pdn.pl) + ' picks' : 'Pick') + ' a progress token.');
     }
     var ages = evs.filter(function (e) { return e.t === 'age'; });
@@ -164,7 +166,7 @@ var TT_TEST = {};
     if (c.perWonder) t.push('+' + c.perWonder + ' coins per wonder you built');
     if (c.guild) {
       var g = c.guild, u = g.cols[0] === 'wonder' ? 'wonder' : colList(g.cols) + ' card';
-      if (g.per3) t.push('scores 1 point per 3 coins in the richer city');
+      if (g.per3) t.push('scores 1 point per 3 coins of the city that has more coins');
       else t.push('scores ' + g.vp + ' point' + (g.vp > 1 ? 's' : '') + ' per ' + u + ' in the city that has more' + (g.coin ? ', and pays ' + g.coin + ' coin per ' + u + ' now' : ''));
     } else if (c.vp) t.push(c.vp + (c.vp === 1 ? ' point' : ' points'));
     if (c.shrine) t.push('5, 12 or 21 points for 1, 2 or 3 great shrines, free with a ' + TT.FAM[c.shrine].nm.toLowerCase() + ' mark');
@@ -214,7 +216,7 @@ var TT_TEST = {};
       var d = BY[w.id], wc = !w.card && G.built < E.cap(G) && G.phase === 'play' && !isAI(p) ? E.wonderInfo(G, p, w.id).coins : -1; h += '<button class="wt' + (w.card ? ' built' : G.built >= E.cap(G) ? ' dead' : '') + '" data-wonder="' + w.id + '" aria-label="Wonder: ' + esc(d.nm) + (w.card ? ' (built)' : '') + '">' + slot(d.stem) + '<span class="wn">' + esc(d.nm) + '</span><span class="wx">' + esc(cap(wtx(d.text))) + '</span><span class="ws" aria-hidden="true">' + wsigns(d) + '</span>' + (wc >= 0 ? '<span class="wc' + (wc > P.coins ? ' no' : '') + '">' + (wc ? tkn('coin', wc) : '<span class="fr">Free</span>') + '</span>' : '') + '</button>';
     });
     for (var k = P.wonders.length; k < (G.lead && p ? 2 : 4); k++) h += '<span class="wt empty"></span>'; h += '</div>'; }
-    if (p === 0 && stg() && !U.first.quiet) h += '<span class="fgst">Age ' + stg() + '<br>of 3</span><button class="btn alt fgk" data-know="1">I know this</button>';
+    if (p === 0 && stg() && !U.first.quiet) h += '<span class="fgst">Age ' + stg() + '<br>of 3</span><button class="btn alt fgk" data-know="1">No more tips</button>';
     h += '</div>';
     // the city: every built card lies there itself, sorted by colour (brown and grey, the goods, share a column)
     var cc = function (id, col, inner) { return '<span class="cc" data-id="' + id + '" data-col="' + col + '">' + inner + '</span>'; };
@@ -231,15 +233,18 @@ var TT_TEST = {};
   }
   // ---------- score bar: civic / science / war / wonders / coins for both sides, leader marked, danger line, turn tracker
   function sbreak(G, p) { var s = E.score(G, p); return { civ: s.blue + s.yellow + s.guild, sci: s.green + s.token, war: s.mil, won: s.wonder, coin: s.coins, box: (s.gods || 0) + (s.halls || 0) + (s.leader || 0), tot: s.total }; }
+  function sideNow() { return E.sideToAct(U.G) || 0; }
   function renderScore() {
     var G = U.G, a = sbreak(G, 0), b = sbreak(G, 1);
     var cur = U.narr && U.mover != null ? U.mover : E.sideToAct(G); [0, 1].forEach(function (p) { var e = $('pts' + p); if (e) { e.classList.toggle('lead', (p ? b.tot > a.tot : a.tot > b.tot)); e.querySelector('b').textContent = shown('pts', p); e.classList.toggle('act', cur === p); } });
     var age = G.phase === 'draft' ? 'Wonder draft<br>pick ' + Math.min(G.draft.pool.length, G.draft.n + 1) + ' of ' + G.draft.pool.length : 'Age ' + AGE[G.age] + ' of III<br>' + G.pyr.filter(function (c) { return !c.taken; }).length + ' cards left';
-    var d = '', k = '', sc0 = Object.keys(E.sciCounts(G, 0)).length, sc1 = Object.keys(E.sciCounts(G, 1)).length, toLoss = 9 + G.mil, toWin = 9 - G.mil;
+    var d = '', k = '', sc0 = Object.keys(E.sciCounts(G, 0)).length, sc1 = Object.keys(E.sciCounts(G, 1)).length, toLoss = 9 + G.mil, toWin = 9 - G.mil, held = function (p) { return G.halls ? G.halls.filter(function (H, i) { return E.X.ctl(G, i) === p; }).length : 0; }, me = U.mode === 'two' ? sideNow() : 0, h0 = held(me), h1 = held(1 - me);
     if (G.phase === 'play' && !G.over) {
       if (toLoss <= 4) { d = '&#9888; Pawn ' + toLoss + ' step' + (toLoss === 1 ? '' : 's') + (stg() ? '<br>from your city' : ' from you.<br>Red pushes it back'); k = 'bad'; }
+      else if (h1 >= 4) { d = '&#9888; Rival holds<br>' + h1 + ' of 6 halls'; k = 'bad'; }
       else if (sc1 >= 4) { d = '&#9888; Rival has<br>' + sc1 + ' of 6 symbols'; k = 'bad'; }
       else if (toWin <= 4) { d = '&#9733; Pawn ' + toWin + ' step' + (toWin === 1 ? '' : 's') + '<br>from victory'; k = 'ok'; }
+      else if (h0 >= 4) { d = '&#9733; You hold<br>' + h0 + ' of 6 halls'; k = 'ok'; }
       else if (sc0 >= 4) { d = '&#9733; You have<br>' + sc0 + ' of 6 symbols'; k = 'ok'; }
     }
     var t = $('trk'); t.className = 'trk' + (k ? ' ' + k : ''); t.innerHTML = d || age; $('instr').dataset.d = k;
@@ -358,7 +363,8 @@ var TT_TEST = {};
     a.classList.toggle('ttsheet', on);
     if (on !== was && G && (G.phase === 'play' || playView()) && P.children.length) { if (!on) d.style.cssText = ''; renderPyr(); }
     if (!on) { if (was) d.style.cssText = ''; return; }
-    var r = P.getBoundingClientRect(), sw = Math.min(640, r.width); d.style.left = r.left + (r.width - sw) / 2 + 'px'; d.style.width = sw + 'px'; d.style.top = 'auto'; d.style.bottom = Math.max(0, innerHeight - r.bottom) + 'px'; var tr = $('tokrow').getBoundingClientRect(); d.style.maxHeight = r.bottom - Math.max(r.top, tr.height ? tr.bottom + 4 : 0) + 'px'; // the sheet covers the pyramid only: the war track, both mats and the token row stay in view and tappable; more choices scroll with a fade cue
+    var r = P.getBoundingClientRect(), sw = Math.min(640, r.width); d.style.left = r.left + (r.width - sw) / 2 + 'px'; d.style.width = sw + 'px'; d.style.top = 'auto'; d.style.bottom = Math.max(0, innerHeight - r.bottom) + 'px'; var tr = $('tokrow').getBoundingClientRect(); d.style.maxHeight = r.bottom - Math.max(r.top, tr.height ? tr.bottom + 4 : 0) + 'px'; if (G.pend[0].type === 'first') { d.style.bottom = 'auto'; d.style.top = Math.max(r.top, tr.height ? tr.bottom + 4 : 0) + 'px'; }   // "who starts?" is about the free cards at the foot of the pyramid: it lies at the top, never on them
+    // the sheet covers the pyramid only: the war track, both mats and the token row stay in view and tappable; more choices scroll with a fade cue
     var hk = d.querySelector('.picker .arm') || d.querySelector('.picker .hint'); if (hk && hk.scrollIntoView) try { hk.scrollIntoView({ block: 'nearest' }); } catch (e) { } // FIXED1: a long revive list scrolls; the hinted choice is brought into view
   }
   function instr(p, text, full) { if (U.narr) return; setInstr(whoTag(p), isAI(p) ? 'rival' : 'you', text, full); }
@@ -367,7 +373,7 @@ var TT_TEST = {};
     if (G.over) { dt.textContent = 'Game over'; msg.textContent = 'Final result'; return; }
     var human = canAct(), pd = G.pend[0];
     dt.textContent = human ? (U.mode === 'two' ? name(p) + ': your move' : 'Your move') : isAI(p) ? name(p) + ' thinks' : 'Wait';
-    if (!human && !U.narr && !isAI(p)) setInstr('Please wait', 'info', 'One moment...');
+    if (!human && !U.narr && !isAI(p) && U.hold !== 'stage') setInstr('Please wait', 'info', 'One moment...');
     if (pd && human) setTimeout(function () { dt.textContent = msg.textContent; }, 0);
     if (!human) { msg.textContent = U.narr ? 'Turn in progress' : isAI(p) ? name(p) + ' is thinking...' : 'Wait...'; return; }
     var M = E.validMoves(G);
@@ -430,6 +436,7 @@ var TT_TEST = {};
     if (side) { var ir = $('instr').getBoundingClientRect(), mr = $('s0').getBoundingClientRect(); tr = new DOMRect(ir.left, ir.top, ir.width, mr.bottom - ir.top); }   // a phone on its side: the slip takes the whole left column
     var why = free ? (bi.chain ? 'Free: you own ' + chainOwned(G, p, c) + '.' : Object.keys(c.cost).length ? 'Free: your city makes what it needs.' : 'It costs nothing.') : okB ? 'You pay ' + plural(bi.coins, 'coin') + (bi.trade ? ' for what you lack.' : '.') : 'You need ' + plural(bi.coins, 'coin') + '. You have ' + coins + '.';
     if (U.first) why = TT_FG.why(G, c);
+    var says = function (t) { return free ? t.replace(/, free if you own a chain symbol/, '') : t; }, full = G.built >= E.cap(G) && G.players[p].wonders.some(function (w) { return !w.card; });
     var hm = (U.hintsOn && U.hintShow && !U.tut && !isAI(p)) ? hintMove(G) : null; if (hm && hm.i !== cell.i) hm = null; // FIXED2: read before the Build button (was declared after it, so Build never glowed)
     var h = '<div class="lift" title="' + esc(cap(describe(c)) + '. ' + why) + '" style="left:' + tr.left + 'px;top:' + tr.top + 'px;width:' + tr.width + 'px;height:' + tr.height + 'px">';
     if (U.ppick) h += TT_BOXUI.plotPick(cell.i) + '</div>';
@@ -437,10 +444,10 @@ var TT_TEST = {};
       h += '<div class="zhd"><b>Which wonder?</b></div><div class="zw">' + wok.map(function (q) { var n = E.wonderInfo(G, p, q.m.w).coins; return '<button class="zwb' + (hm && hm.w === q.m.w ? ' hint' : '') + '" data-a="wonder" data-w="' + q.m.w + '">' + slot(BY[q.m.w].stem) + '<b>' + esc(BY[q.m.w].nm) + '</b>' + (n ? tkn('coin', n) : '<span class="fr">Free</span>') + '</button>'; }).join('') + '</div></div>';
     } else {
       var w0 = wok[0], wi = w0 && E.wonderInfo(G, p, w0.m.w).coins;
-      h += '<div class="zhd" style="--cc:var(--c-' + c.col + ')">' + (U.first ? '<span class="zone' + ((c.nm + tell(c) + why).length > 70 ? ' long' : '') + '"><b>' + esc(c.nm) + '.</b> ' + esc(cap(tell(c))) + '. ' + esc(why) + '</span>' : '<b>' + esc(c.nm) + '</b><span>' + esc(cap(describe(c))) + '</span>') + '<div class="zcard"><span class="pay' + (free ? ' fr' : okB ? '' : ' no') + '">' + (free ? 'Free' : tkn('coin', bi.coins)) + '</span></div></div><div class="zb3">';
+      h += '<div class="zhd" style="--cc:var(--c-' + c.col + ')">' + (U.first ? '<span class="zone' + ((c.nm + tell(c) + why).length > 70 ? ' long' : '') + '"><b>' + esc(c.nm) + '.</b> ' + esc(cap(says(tell(c)))) + '. ' + esc(why) + '</span>' : '<b>' + esc(c.nm) + '</b><span>' + esc(cap(says(describe(c)))) + '</span>') + '<div class="zcard"><span class="pay' + (free ? ' fr' : okB ? '' : ' no') + '">' + (free ? 'Free' : tkn('coin', bi.coins)) + '</span></div></div><div class="zb3">';
       h += '<button class="btn zb' + (okB ? '' : ' off') + (hm && hm.t === 'build' ? ' hint' : '') + '" data-a="build"' + (okB ? '' : ' aria-disabled="true" data-why="' + esc(why) + '"') + '>Build<small>' + (free ? 'free' : okB ? 'pay ' + bi.coins + ' of ' + coins : 'need ' + bi.coins + ', have ' + coins) + '</small></button>';
       h += '<button class="btn zb sell' + (hm && hm.t === 'discard' ? ' hint' : '') + '" data-a="discard">Sell<small>+' + plural(gain, 'coin') + '</small></button>';
-      h += '<button class="btn zb won' + (w0 ? '' : ' off') + (hm && hm.t === 'wonder' ? ' hint' : '') + '"' + (wok.length > 1 ? ' data-wpick="1"' : ' data-a="wonder"') + (w0 ? ' data-w="' + w0.m.w + '"' : ' aria-disabled="true" data-why="' + (wz.length ? 'No wonder you can afford right now. Sell the card for coins, or build it.' : 'You have no wonders left to build.') + '"') + '>Wonder<small>' + (wok.length > 1 ? 'choose 1 of ' + wok.length : w0 ? (wi ? 'pay ' + wi + ' of ' + coins : 'free') : wz.length ? 'too costly' : 'none left') + '</small></button>' + (G.halls ? TT_BOXUI.plotButton(cell.i) : '');
+      h += '<button class="btn zb won' + (w0 ? '' : ' off') + (hm && hm.t === 'wonder' ? ' hint' : '') + '"' + (wok.length > 1 ? ' data-wpick="1"' : ' data-a="wonder"') + (w0 ? ' data-w="' + w0.m.w + '"' : ' aria-disabled="true" data-why="' + (wz.length ? 'No wonder you can afford right now. Sell the card for coins, or build it.' : (full ? 'Only ' + E.cap(G) + ' wonders can be built in a game, and they all stand.' : 'You have no wonders left to build.')) + '"') + '>Wonder<small>' + (wok.length > 1 ? 'choose 1 of ' + wok.length : w0 ? (wi ? 'pay ' + wi + ' of ' + coins : 'free') : wz.length ? 'too costly' : full ? 'all ' + E.cap(G) + ' built' : 'none left') + '</small></button>' + (G.halls ? TT_BOXUI.plotButton(cell.i) : '');
       h += '</div></div>';
     }
     z.innerHTML = h; z.hidden = false; var bn0 = $('banner'); if (bn0) bn0.style.display = 'none'; fillArt(z);
@@ -665,7 +672,7 @@ var TT_TEST = {};
     var h = '<div class="rbx"><div class="rcity" id="rcity"><span class="rpt">' + slot('portrait-p' + (wp + 1)) + '</span><div class="rcards">' + top.map(function (c) { return '<span class="rc">' + slot(c.stem) + '</span>'; }).join('') + '</div></div><h2>' + esc(head) + '</h2><p class="rwhy">' + esc(shortWhy(G, a, b)) + '</p>';
     h += '<details class="rtab"' + (U.tut ? ' open' : '') + '><summary>Full score</summary><table><tr><th></th><th>' + esc(U.mode === 'cpu' ? 'You' : name(0)) + '</th><th>' + esc(name(1)) + '</th></tr>';
     [['Civic cards', 'blue'], ['Science', 'green'], ['Trade cards', 'yellow'], [G.x && G.x.x3 ? 'Great shrines' : 'Guilds', 'guild'], ['Gods', 'gods'], ['Halls', 'halls'], ['Leader', 'leader'], ['Wonders', 'wonder'], ['Science bonus', 'token'], ['Coins', 'coins'], ['War', 'mil']].forEach(function (k) { if (!a[k[1]] && !b[k[1]]) return; h += '<tr><td>' + k[0] + '</td><td class="cu" data-n="' + a[k[1]] + '">0</td><td class="cu" data-n="' + b[k[1]] + '">0</td></tr>'; });
-    h += '<tr class="hl"><td>Points</td><td class="cu" data-n="' + a.total + '">0</td><td class="cu" data-n="' + b.total + '">0</td></tr></table></details>' + (G.reason === 'military' || G.reason === 'science' || G.reason === 'halls' ? '<p class="sm">An early ' + ({ military: 'war', science: 'science', halls: 'Assembly' }[G.reason]) + ' win: points do not decide this game.</p>' : G.winner < 0 ? '<p class="sm">A tie: same points and same civic points, so nobody wins.</p>' : '');
+    h += '<tr class="tot"><td>Points</td><td class="cu" data-n="' + a.total + '">0</td><td class="cu" data-n="' + b.total + '">0</td></tr></table></details>' + (G.reason === 'military' || G.reason === 'science' || G.reason === 'halls' ? '<p class="sm">An early ' + ({ military: 'war', science: 'science', halls: 'Assembly' }[G.reason]) + ' win: points do not decide this game.</p>' : G.winner < 0 ? '<p class="sm">A tie: same points and same civic points, so nobody wins.</p>' : '');
     var nudge = ''; if (U.first) TT_FG.finished(); if (!U.tut && !U.camp && !U.first && !U.solo && U.mode === 'cpu' && (U.lvl === 'easy' || U.lvl === 'medium')) { var nx = U.lvl === 'easy' ? 'medium' : 'normal', nk = 'tt_w_' + U.lvl, ew = 0; try { ew = G.winner === 0 ? (+localStorage.getItem(nk) || 0) + 1 : 0; localStorage.setItem(nk, ew); } catch (e) { ew = G.winner === 0 ? 1 : 0; } if (ew >= 2) nudge = '<p class="sm">You beat ' + U.lvl[0].toUpperCase() + U.lvl.slice(1) + ' ' + ew + ' times in a row. Try ' + nx[0].toUpperCase() + nx.slice(1) + '?</p><button class="btn alt" data-trylvl="' + nx + '">Play ' + nx[0].toUpperCase() + nx.slice(1) + '</button>'; }
     h += nudge + '<p class="line">' + esc(resultLine(G)) + '</p>' + (U.first ? '<button class="btn" data-start="1">Play: a new full game</button><button class="btn alt" data-again="1">First game again</button>' : '<button class="btn" data-again="1">Play again</button>') + '<button class="btn alt" data-title="1">Title</button></div>'; r.innerHTML = h; bgSlot($('rcity'), 'city-board-p' + (wp + 1)); fillArt(r); countUp(r); if (U.tut && window.TT_TUTOR && TT_TUTOR.onResult) TT_TUTOR.onResult(G);
   }
