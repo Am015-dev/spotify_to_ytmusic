@@ -1,6 +1,90 @@
 [
  {
   "date": "2026-12-27",
+  "game": "thornbound",
+  "title": "One total, clearly shown",
+  "items": [
+   "Six of the twelve plan cards had the wrong region on the back; now they are right",
+   "Boxes and cards: see every card, box by box",
+   "One threat card has one mist mark, as printed",
+   "A tied clash now shows the live totals, and says why a card falls.",
+   "The table is in 3D on the laptop. The phone keeps the flat table."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "lantern-dive",
+  "title": "Learn it in three stages",
+  "items": [
+   "With two divers you now choose the seat of the drone, as in the printed rules",
+   "All 96 job cards and 32 dives were compared: no difference",
+   "The first game now teaches tricks, jobs and signals in three visible stages.",
+   "The table is now in 3D on the laptop. The phone keeps the flat table."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "doorkick-dungeon",
+  "title": "Learn it in four stages",
+  "items": [
+   "Six more boxes: steeds, wild things, centaurs, tooth and fossil, and two boxes of dungeons",
+   "You choose the boxes and can look at every card",
+   "Our own made-up cards and dungeons are out",
+   "All 108 printed cards of the first expansion are in; the other four in the box are blank",
+   "Every count was checked against the published card lists again",
+   "Flung Toy Saurs completes the ninth expansion: 112 of 112",
+   "Fixed: an Elf-only weapon stayed on after you sold what let you wear it",
+   "Questions name the right players again.",
+   "The big door opens a portal when you hold one.",
+   "Headgear from every box can now be counted as footgear and back.",
+   "The first game is now one real game in four visible stages, with a fight behind the first door.",
+   "The room, its monsters and heroes are in 3D, on the phone and the laptop."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "gloamwar",
+  "title": "Learn it in four stages",
+  "items": [
+   "All 34 pieces of the governors box and all 62 of the peoples box are in",
+   "More than 20 cards and warlords corrected",
+   "Towers and catapults wait until every printed piece is found",
+   "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
+   "Switch it on or off under Boxes and cards",
+   "The victory screen always comes, also after the last step into the Furnace.",
+   "Every battle shows its result, and card texts and the lamp fit on the phone.",
+   "The first war now has four named stages, and the board shows which places score.",
+   "The map is in 3D on the laptop. The phone keeps the drawn map."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "wildhaven",
+  "title": "Watch it, then play it",
+  "items": [
+   "The 8 redrawn park maps are in",
+   "Every animal, sponsor, project and final card was compared with the printed one",
+   "The Sea Wing waits until all its cards are found",
+   "Five new zoo maps, as printed",
+   "The Sea Wing box is complete: switch it on under Boxes and cards",
+   "Several cards corrected to the printed ones",
+   "The lessons speak at every step and point at the right thing.",
+   "Every choice can be reached on the phone, and you see the map before you start.",
+   "First game starts at once with the basic map, the base box and Easy.",
+   "The level choice is in view on the phone, and passed markers show both numbers.",
+   "An action you cannot play says why, and a card shows its real price.",
+   "The two markers now visibly meet at the end.",
+   "Two short films show how to play: \"Watch how to play\" on the title.",
+   "The first game now teaches in four visible stages of one real game."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "hollowbough",
   "title": "Learn it in four stages",
   "items": [
@@ -149,26 +233,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "wildhaven",
-  "title": "Clear reasons, every time",
-  "items": [
-   "The 8 redrawn park maps are in",
-   "Every animal, sponsor, project and final card was compared with the printed one",
-   "The Sea Wing waits until all its cards are found",
-   "Five new zoo maps, as printed",
-   "The Sea Wing box is complete: switch it on under Boxes and cards",
-   "Several cards corrected to the printed ones",
-   "The lessons speak at every step and point at the right thing.",
-   "Every choice can be reached on the phone, and you see the map before you start.",
-   "First game starts at once with the basic map, the base box and Easy.",
-   "The level choice is in view on the phone, and passed markers show both numbers.",
-   "An action you cannot play says why, and a card shows its real price.",
-   "The two markers now visibly meet at the end."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "vale-of-banners",
   "title": "Learn it in four stages",
   "items": [
@@ -213,21 +277,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "gloamwar",
-  "title": "Every war reaches its end",
-  "items": [
-   "All 34 pieces of the governors box and all 62 of the peoples box are in",
-   "More than 20 cards and warlords corrected",
-   "Towers and catapults wait until every printed piece is found",
-   "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
-   "Switch it on or off under Boxes and cards",
-   "The victory screen always comes, also after the last step into the Furnace.",
-   "Every battle shows its result, and card texts and the lamp fit on the phone."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "hoardbreakers",
   "title": "Come and Get It works",
   "items": [
@@ -251,24 +300,6 @@
    "Level 2 now costs its experience, and a lost game says what felled the hero.",
    "Playing Come and Get It no longer stops the game.",
    "Clearer 3D figures in a crowd."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "doorkick-dungeon",
-  "title": "No more crash with Weirdly Versatile",
-  "items": [
-   "Six more boxes: steeds, wild things, centaurs, tooth and fossil, and two boxes of dungeons",
-   "You choose the boxes and can look at every card",
-   "Our own made-up cards and dungeons are out",
-   "All 108 printed cards of the first expansion are in; the other four in the box are blank",
-   "Every count was checked against the published card lists again",
-   "Flung Toy Saurs completes the ninth expansion: 112 of 112",
-   "Fixed: an Elf-only weapon stayed on after you sold what let you wear it",
-   "Questions name the right players again.",
-   "The big door opens a portal when you hold one.",
-   "Headgear from every box can now be counted as footgear and back."
   ],
   "check": ""
  },
@@ -300,27 +331,6 @@
    "Card 12 was right all along, so nothing is missing any more",
    "The game now always looks like sewn cloth",
    "The choice between two looks is gone"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "lantern-dive",
-  "title": "Choose where the drone sits",
-  "items": [
-   "With two divers you now choose the seat of the drone, as in the printed rules",
-   "All 96 job cards and 32 dives were compared: no difference"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "thornbound",
-  "title": "Solo cards compared",
-  "items": [
-   "Six of the twelve plan cards had the wrong region on the back; now they are right",
-   "Boxes and cards: see every card, box by box",
-   "One threat card has one mist mark, as printed"
   ],
   "check": ""
  },

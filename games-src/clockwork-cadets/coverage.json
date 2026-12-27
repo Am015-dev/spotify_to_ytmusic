@@ -1,0 +1,418 @@
+{
+ "slug": "clockwork-cadets",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The box",
+   "year": 2016,
+   "switch": "always",
+   "offered": false,
+   "items": [
+    {
+     "what": "What Play starts: mission 1 on the printed map, 5 health (Easy 7), 4 suits, double draft",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Command cards, 12 kinds x 6, 3 levels each",
+     "published": 72,
+     "ours": 72,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Damage cards, 20 kinds",
+     "published": 49,
+     "ours": 49,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "King's orders, 12 kinds x 2",
+     "published": 24,
+     "ours": 24,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Orders of his empty slots",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Plans, 10 a cadet",
+     "published": 40,
+     "ours": 40,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Overdrives",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Cadets with a line of 6 slots",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Board tile faces",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Practice yard and missions, set-up, special rules, win and loss",
+     "published": 11,
+     "ours": 11,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Printed easier version of each mission",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Rune die, number die",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Beetles",
+     "published": 100,
+     "ours": 100,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Glass, heart, school, slag wall, king",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Last envelope after mission 10",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "Named at the end of mission 10. Not in the seven workshop mods looked at, the rule books or the fan answers. Not offered."
+    },
+    {
+     "what": "Damage cards by a public web list",
+     "published": 55,
+     "ours": 49,
+     "state": "not public",
+     "source": "LIST",
+     "note": "The list says 55 without naming them; the photos show 49 in 20 kinds. We play the 49 that can be seen."
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Draft of 5, 4 taken",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: draft: 5 cards shown, 4 picked in turn, the rest discarded"
+    },
+    {
+     "rule": "Draft with 3 or 2 cadets",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: draft with 3 or 2 cadets: still 4 cards, the first picks again"
+    },
+    {
+     "rule": "Double draft in round 1",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: first draft is double: 10 shown, 2 each, also with fewer cadets"
+    },
+    {
+     "rule": "Sand glass and cards by chance",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: sand glass runs out: everybody left gets a card by chance"
+    },
+    {
+     "rule": "When the sand glass is used",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: sand glass: off in the yard, in mission 1 only when the heart left the school, and never if the players do not want it"
+    },
+    {
+     "rule": "Programme: stack, 4th card, override",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: programme: new, stack of one element, 4th card pushes the lowest out, other element clears the slot"
+    },
+    {
+     "rule": "Damaged slots take no card",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: no card into a damaged slot"
+    },
+    {
+     "rule": "Scrap",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: scrap coal or steel: repair 1; spark or cam: swap 2 whole slots, one may be empty; or nothing"
+    },
+    {
+     "rule": "Lines 1 to 6",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: the line runs from slot 1 to 6, empty slots are skipped, faults are done again"
+    },
+    {
+     "rule": "First player moves on",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: first player moves on by one each round"
+    },
+    {
+     "rule": "Shoving",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: shoving a suit, also two in a row; not over the edge"
+    },
+    {
+     "rule": "Towing",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: towing: needs 2 moves left, brings the other one space, facing kept"
+    },
+    {
+     "rule": "Oil",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: oil: on in the same direction until off it; then the rest of the move"
+    },
+    {
+     "rule": "Repair pad",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: repair pad: stepping on it repairs 1, twice when left and entered again"
+    },
+    {
+     "rule": "Rocks, spikes, lava",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: rocks stop; spikes cost 1 damage and end the move; lava stops and costs 1"
+    },
+    {
+     "rule": "Rune gates",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: rune gate: shut while the rune is on, open after a step on its colour, on again after passing; own colour always passes; beetles pass"
+    },
+    {
+     "rule": "Trampling",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: walking off the board does nothing; beetles are trampled and count"
+    },
+    {
+     "rule": "Faults, glitches, system",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: damage: slot fault works at once, then covers a rolled slot; the old one goes"
+    },
+    {
+     "rule": "What each damage card does",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: damage: what each card does"
+    },
+    {
+     "rule": "Beetles attack 4 sides",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: beetles hurt suits on 4 sides, with a Cracked Shell on 8; one damage each"
+    },
+    {
+     "rule": "Gears",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: gears: 5 kills one gear, 15 at most"
+    },
+    {
+     "rule": "Plans wake with gears",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: plans sleep until their gears are there"
+    },
+    {
+     "rule": "Which plans a mission allows",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: missions 1 and 2 bring 1 and 2 plans, later ones let you choose 2"
+    },
+    {
+     "rule": "Overdrive",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: overdrive at 15 gears, one for each cadet, before the line"
+    },
+    {
+     "rule": "King: rune shields",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: king: rune shield stops its colour; a hit costs 1 and brings it back"
+    },
+    {
+     "rule": "King: empty slots",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: king, empty slots: touch, face, slant, walk"
+    },
+    {
+     "rule": "King: 12 orders",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: king: his 12 orders at level 1 and 2"
+    },
+    {
+     "rule": "King: new order, three cards",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: king: draws 2, the team slots 1 by its colour; 3 cards in a slot end the game when done"
+    },
+    {
+     "rule": "Practice yard",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 0: a whole game shows the boom, one fault each and 7 beetles"
+    },
+    {
+     "rule": "Mission 1 beetles",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 1: beetles walk 1 to the heart, sideways first, nearest first, else stay"
+    },
+    {
+     "rule": "Mission 1 win",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 1: the heart on the pad wins at once"
+    },
+    {
+     "rule": "Mission 1 loss",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 1: suits are hurt first, then the heart, 1 for each beetle beside it; at 0 lost"
+    },
+    {
+     "rule": "Mission 2 carrying",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 2: carry one piece, drop it when hurt, a beetle may stand on it"
+    },
+    {
+     "rule": "Mission 2 lanes",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 2: beetles walk in lanes; a beetle in the school costs 1 and is no kill"
+    },
+    {
+     "rule": "Mission 2 steps",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 2: three steps worse"
+    },
+    {
+     "rule": "Mission 3",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 3: beetles walk by the die, new ones on that colour; 0 health wins"
+    },
+    {
+     "rule": "Mission 4 beetles",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 4: beetles 3 down (easy 2), oil carries them, a full new row; one at the bottom loses"
+    },
+    {
+     "rule": "Mission 4 steps and win",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 4: second and third tile bring 2 and 3 rows, for good; all in the top row win"
+    },
+    {
+     "rule": "Mission 5 pads",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 5: pads in order, the heart mends up to 5, the third wins"
+    },
+    {
+     "rule": "Mission 5 slag",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 5: the slag shoves, 1 damage a space, suits first, then the heart; covered beetles count; pads make it faster next round"
+    },
+    {
+     "rule": "Mission 5 loss and start of the slag",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 5: the slag over a pad still needed loses; it starts in round 3, on easy with the second pad"
+    },
+    {
+     "rule": "Mission 6",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 6: 0 health takes one of his top cards and he is whole; the door opens with 4 broken and all in the top row"
+    },
+    {
+     "rule": "Mission 7 delivery",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 7: starts carrying; a free rune of the zone locks the piece and its gates for good; beetles never appear there"
+    },
+    {
+     "rule": "Mission 7 beetles",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 7: beetles walk 2 round the rocks; in the zone they cost 1 and are no kill; a locked colour also spawns"
+    },
+    {
+     "rule": "Mission 8 runes",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 8: runes under the suits are off, the others on (also with 2 cadets)"
+    },
+    {
+     "rule": "Mission 8 heart",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 8: the heart passes gates, loses 1 on lava, mends on a pad, wins on the marked pad; red or yellow costs 1"
+    },
+    {
+     "rule": "Mission 9",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 9: the slag from round 1 (easy 3); a shoved suit loses; all in the top row win at once"
+    },
+    {
+     "rule": "Mission 10",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: mission 10: nothing hurts him before all 4 glass hearts are broken; all on pads take a card out"
+    }
+   ]
+  }
+ ]
+}

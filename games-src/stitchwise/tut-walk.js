@@ -18,7 +18,8 @@ let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m);
   // title -> Learn
   const learn = await pg.$('[data-a=learn]'); ok(!!learn, 'Learn button on the title'); await tap(learn); await pg.waitForTimeout(500);
   const seen = []; let shotN = 0, guard = 0;
-  while (guard++ < 60) {
+  while (guard++ < 80) {
+    { await pg.waitForTimeout(200); const c = await pg.$('#stcard [data-st=go]'); if (c) { await tap(c); await pg.waitForTimeout(300); continue; } }   // a stage card
     await pg.waitForFunction(() => (window.GXT2 && !UI.busy && document.querySelector('#tutb .t2-hl, .t2-hl')) || document.querySelector('#tutfin'), null, { timeout: 30000 }).catch(() => {});
     const st = await pg.evaluate(() => { const f = document.querySelector('#tutfin .card'); if (f) return { id: 'score', rule: 'end', say: f.querySelector('h2').textContent }; const b = document.querySelector('#tutb'); return b ? { id: b.dataset.step, rule: b.dataset.rule, say: b.querySelector('.t2t').textContent } : null; });
     if (!st) { ok(false, 'no tutorial step shown'); break; }
