@@ -48,13 +48,13 @@ module.exports = async ({ phone, F, run, say, tap, cut, scene, tickQuiet }) => {
   await tap(word('.gx-drawer.on button', '/Close|×/'), { wait: .3 });
   await say('Your pen is size 3. Size 4 costs 8 money.', [pen(1), act('build')], { tags: [[pen(1), 'size 3', .5, -.15]] });
   await tap(act('build')); await tap('[data-chip="enc4"]', { wait: .5 }); await tap(hex, { wait: .5 });
-  await say('It must touch your zoo. Covering a symbol gives its bonus.', [around('#wh-map .wh-hex.wh-ghost'), word('.wht-tok', '/Build here/')]);
+  await say('It must touch your zoo. Covering a symbol gives its bonus.', [around('#wh-map .wh-hex.wh-ghost'), word('.wht-tok', '/Build here/')], { tags: [[around('#wh-map .wh-hex.wh-ghost'), 'X: +1 strength, once', phone ? 2.2 : 2, .2]] });
   await tap(word('.wht-tok', '/Build here/'), { wait: .4 }); await run(3, `() => !!WHP.plan().next`);
 
   scene(5);
   await run(.4); await tap(juniper, { wait: .8 });
-  await say("Juniper's turn: a university, and reputation goes up by 2.", [panel]);
-  await say('Reputation, universities, partner zoos, helpers: ignore them in your first game.');
+  await say("Juniper gets a university and 2 reputation.", [panel]);
+  await say('Reputation, universities, partner zoos, helpers: ignore them in your first game.', [panel]);
   await tap(juniper, { wait: 1.2, till: () => !WHP.state().ai }); await tickQuiet(600);
 
   scene(6);
@@ -63,14 +63,13 @@ module.exports = async ({ phone, F, run, say, tap, cut, scene, tickQuiet }) => {
   await say('An action grows stronger the longer you leave it.', [row]);
 
   scene(7);
-  await say('An animal needs strength 2, a big enough pen and the money.', [act('animals'), pen(2), coin], { tags: [[act('animals'), 'strength 2', .5, up], [pen(2), 'size 4', .5, -.1], [coin, '17 money', phone ? .8 : .5, phone ? 1.05 : 1.25]] });
-  await tap(act('animals')); await tap(play); await tap(card('a495'), { wait: .6 }); await tap('.wht-liftgo'); await tap(hex, { wait: 2.2 });
-  await say('Each appeal is 1 step. Each conservation is 2 steps.', [mk('appeal', 0), mk('cons', 0)], { sum: '4 appeal + 1 conservation = 4 + 2 = 6 steps' });
-  await say('That is 6 steps: 114 to go is now 108.', [lane], { sum: '4 appeal + 1 conservation = 4 + 2 = 6 steps' });
+  await say('An animal needs strength 2, a big enough pen and the money.', [act('animals'), pen(2), coin], { tags: [[act('animals'), 'strength 2', .5, up], [pen(2), 'size 4', .5, -.1], [coin, '17 money', phone ? 2.2 : .5, phone ? .5 : -.35]] });
+  await tap(act('animals')); await tap(play); await tap(card('a495'), { wait: .6 }); await tap('.wht-liftgo'); await tap(hex, { wait: 2.2 }); await run(.6);
+  await say('Each appeal is 1 step, each conservation 2. Now 108 to go.', [lane], { sum: '4 appeal + 1 conservation = 4 + 2 = 6 steps' });
 
   await to('cards'); scene(8);
   await say('The Cards action draws cards. Strength 4 draws two.', [act('cards')]);
-  await tap(act('cards')); await tap(play, { wait: 1.1 });
+  await tap(act('cards')); await tap(play, { wait: .4 }); await tap('[data-deck]', { wait: 1.5 });
   await to('sponsors');
   await say('Sponsors: play a sponsor card, or take money. You take 4.', [act('sponsors')]);
   await tap(act('sponsors')); await tap(play, { wait: .4 }); await tap(word('.wht-tok', '/Take 4 money/'), { wait: .8 });
@@ -80,10 +79,10 @@ module.exports = async ({ phone, F, run, say, tap, cut, scene, tickQuiet }) => {
   await say('Break: every few turns, zoos get paid. More appeal, more money.', [word('.wh-payrow', '/You/')]);
 
   await F(() => { document.querySelector('#wh-paygo').click(); }); await to('project'); scene(10, 'two turns later');
-  await say('Conservation comes from projects. They need Association at strength 5.', [act('assoc')]);
+  await say('Projects bring conservation. They need Association at strength 5.', [act('assoc')]);
   await tap(act('assoc')); await tap(play, { wait: .5 });
-  await say('This project wants 2 Africa animals. You have 2.', [beast('a495'), beast('a472')], { big: word('.wht-tok', '/Savanna Trust/'), tags: [[beast('a495'), 'Africa 1', .5, -.3], [beast('a472'), 'Africa 2', .5, 1.3]] });
-  await tap(word('.wht-tok', '/Savanna Trust/'), { wait: .5 });
+  await say('This project wants 2 Africa animals. You have 2.', [beast('a495'), beast('a472')], { big: word('.wht-tok', '/Savanna Trust/'), tags: [[beast('a495'), 'Africa 1', 2, .5], [beast('a472'), 'Africa 2', 2, .5]] });
+  await tap(word('.wht-tok', '/Savanna Trust/'), { wait: .25 });
   await say('A project also gives one bonus. You take a free pen.', [], { big: word('.wht-tok', '/Take marker 2/') });
   await tap(word('.wht-tok', '/Take marker 2/'), { wait: .8 });
   await say('2 conservation is 4 steps: 103 to go is now 99.', [lane], { sum: '2 conservation = 2 + 2 = 4 steps' });
@@ -91,9 +90,9 @@ module.exports = async ({ phone, F, run, say, tap, cut, scene, tickQuiet }) => {
   await to('end'); scene(11, 'much later');
   await say('14 to go. This tiger brings 8 appeal and 2 conservation.', [lane, card('a407')]);
   await say('After 10 conservation, each one is 3 steps.', [lane, card('a407')], { sum: '8 appeal + 2 conservation = 8 + 6 = 14 steps' });
-  await tap(card('a407'), { wait: .5 }); await tap('.wht-liftgo'); await tap(hex, { wait: 1.8 });
+  await tap(card('a407'), { wait: .5 }); await tap('.wht-liftgo'); await F(() => { WHP.hold = () => true; }); await tap(hex, { wait: 1.8 });   // Juniper waits while the words are read
   await say('Your markers meet! Juniper gets one last turn.', [lane]);
-  await to('final'); await tickQuiet(4000);
+  await F(() => { WHP.hold = null; }); await to('final'); await tickQuiet(4000);
   const boxes = [word('#wh-final *', '/^You ?12/'), word('#wh-final *', '/^Juniper ?-20/')];
   await say('Your secret goal adds 4 conservation. You end 12 past.', [boxes[0]], { sum: '4 conservation = 3 + 3 + 3 + 3 = 12 steps' });
   await say('Juniper is 20 short: you win. If Juniper gets further, you lose.', boxes);
@@ -101,7 +100,7 @@ module.exports = async ({ phone, F, run, say, tap, cut, scene, tickQuiet }) => {
   scene(12);
   await cut(() => { document.querySelectorAll('#wh-final').forEach(e => e.remove()); localStorage.clear(); WHP.title(); });
   const first = word('#wh-title button', '/First game/');
-  if (await F(`!!(${first})()`)) { await say('Now you: tap First game.', [first]); await tap(first, { wait: 2 }); return; }
+  if (await F(`!!(${first})()`)) { await say('Now you: tap First game.', [first]); await tap(first, { wait: 2.2 }); return; }
   // a build without the First game button: the way through Play
   await say('Now you: tap Play.', ['#wh-start']); await tap('#wh-start');
   const pick = t => `() => [...document.querySelectorAll('button')].filter(e => e.getBoundingClientRect().width > 2 && e.textContent.trim() === '${t}').pop()`;
