@@ -80,7 +80,7 @@ function tutSteps() {
     Object.assign(tutLook('readping', 'Dag shows Tide 4, Dag\'s only Tide. Tap Dag\'s picture.', tutBox('#opp .seat[data-seat="1"]'), () => lead(1)() && G.pings.length > 0), { title: 'A signal', wrong: 'Tap Dag.' }),
     Object.assign(tutTap('nowin', 'Dag must win that Tide 4. Lead your Tide 2 or 9?', tutHand('T2'), pick('T2', 'T9'), lead(1)), { title: 'Your choice', also: tutHand('T9'), wrong: 'Tap Tide 2 or Tide 9.' }),
     { id: 'theirs', title: () => tutLost() ? 'Too high' : 'Dag\'s job is done', say: () => tutLost() ? 'Your 9 won Dag\'s card: dive lost. Tap to take it back.' : 'Your 2 was lower, so Dag wins it. Well played.', target: mat, ready: () => tutTrick(1), wait: go, wrong: on },
-    Object.assign(tutTap('trump', 'Sumi\'s Kelp 8 must win. Play your Sunstar 9 or Lantern 1?', tutHand('S9'), pick('S9', 'L1'), lead(2)), { title: 'You have no Kelp', also: tutHand('L1'), wrong: 'Tap Sunstar 9 or Lantern 1.' }),
+    Object.assign(tutTap('trump', 'Sumi\'s Kelp 8 must win; a Lantern beats any colour. Which card?', tutHand('S9'), pick('S9', 'L1'), lead(2)), { title: 'You have no Kelp', also: tutHand('L1'), avoid: () => ['#hand .hc', '#felt .tc'].map(q => { const r = tutBox(q)(); return r && { left: r.left, top: r.top, right: r.left + r.width, bottom: r.top + r.height }; }), wrong: 'Tap Sunstar 9 or Lantern 1.' }),
     { id: 'won', title: () => tutLost() ? 'Lanterns beat every colour' : 'All jobs are done', say: () => tutLost() ? 'Your Lantern took Sumi\'s card: dive lost. Tap to take it back.' : 'Another colour never wins, so Sumi takes it. The crew wins!', target: mat, ready: () => tutTrick(2), wait: go, wrong: on }
   ];
 }

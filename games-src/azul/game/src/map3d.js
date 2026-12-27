@@ -1,4 +1,4 @@
-/* The Sun Palace as a model (?look=3d): the facade of journey-map.js in relief. Walls stand before the hills, roofs and ledges before the walls, every arch is a
+/* The Sun Palace as a model (3D look): the facade of journey-map.js in relief. Walls stand before the hills, roofs and ledges before the walls, every arch is a
    niche, won tiles lie glazed in it, the great sun is a raised disc. Drawn ONCE for every opening of the map; numbers, faces, the lit stop and every tap stay as
    they are. No WebGL or any fault: the drawn palace stays. */
 (function () { 'use strict';
@@ -39,6 +39,6 @@
     if (kept === key && url) return lay(svg, url);
     Promise.all([raster(colours(svg), w, h), raster(height(svg), w, h)]).then(function (c) { if (me !== turn || !svg.isConnected) return; var R = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }), o; try { R.outputColorSpace = THREE.LinearSRGBColorSpace; R.setPixelRatio(1); o = lit(R, c[0], c[1], (vb.width > 700 ? 34 : 15) * k, .3); } finally { R.dispose(); R.forceContextLoss(); }
       return new Promise(function (ok) { o.toBlob(ok, 'image/webp', .94); }).then(function (f) { if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(f); kept = key; if (me === turn && svg.isConnected) lay(svg, url); }); }).catch(function (e) { console.warn('palace stays drawn:', e); }); }
-  function look() { var s = document.getElementById('jmap'); if (s && !s.dataset.m3) { s.dataset.m3 = 1; raise(s); } }
+  function look() { var s = document.getElementById('jmap'); if (s && !s.dataset.m3 && GXL3.may()) { s.dataset.m3 = 1; raise(s); } }
   new MutationObserver(look).observe(document.body, { childList: true, subtree: true }); look();
 })();

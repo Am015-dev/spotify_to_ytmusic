@@ -17,7 +17,7 @@ function cReg(r) { return function () { return document.getElementById(tokId(r))
 function cTok(r) { return function () { return document.getElementById(tokId(r)) || document.getElementById('rg-' + r); }; }
 var WHY = { cmove: 'walk the Relic toward the Furnace', chide: 'hide the Relic so it can walk again', csep: 'send a hero to wake a nation', dip: 'bring a nation closer to war',
   recruit: 'raise new troops', amove: 'march armies to the front', attack: 'this attack has good odds', lattack: 'a strategos makes this attack strong', lmove: 'move a led army',
-  card: 'play a card', draw: 'draw a card for later', nzmove: 'fly riders to hunt the Relic', charmove: 'move your heroes', sortie: 'break the siege', skip: 'nothing better to do with it',
+  card: 'play a card', draw: 'draw a card for later', nzmove: 'fly riders to help the Watch', charmove: 'move your heroes', sortie: 'break the siege', skip: 'nothing better to do with it',
   minion: 'a servant joins the war', hero: 'a hero joins the war' };
 COACH.get = function () {
   if (!COACH.active()) return null;
@@ -61,7 +61,7 @@ COACH.get = function () {
     else if (m.t === 'cdone') { el = cAct('cdone'); t = 'Tap Keep hidden: the Relic stays secret'; }
     else if (m.t === 'road') { el = cAct('road'); t = 'Step onto the Furnace Road'; }
     else return null;
-  } else if (G.phase === 'hunt') { el = cAct('hunt' + m.n); t = m.n ? 'Send ' + m.n + (m.n === 1 ? ' die' : ' dice') + ' to hunt the Relic' : 'Keep every die for war'; }
+  } else if (G.phase === 'hunt') { el = cAct('hunt' + m.n); t = m.n ? 'Send ' + m.n + (m.n === 1 ? ' die' : ' dice') + ' to the Watch' : 'Keep every die for war'; }
   else if (G.phase === 'act') {
     if (m.t === 'pass') { el = cAct('pass'); t = 'Pass: let the rival act first'; }
     else if (m.t === 'lamp') return null;
@@ -103,7 +103,7 @@ COACH.draw = function () {
   var key = c.pr && c.pr + G.log.length;   // pan/zoom once per target: on a phone the target is brought in view at a readable zoom
   if (c.pr && COACH.focused !== key && (!MV.seen(c.pr) || innerWidth < 700)) { COACH.focused = key; MV.focus(c.pr, innerWidth < 700 ? Math.max(MV.k, 0.95) : 0); }
   var msg = document.getElementById('msg'), early = G.turn <= 3;   // turns 1-3: the bubble says what to tap, the strip says what you are playing for
-  var phone = innerWidth < 900, goalTxt = UI.side === 'D' ? 'Goal: carry the relic to the Furnace' : 'Goal: hunt the relic to corruption 12';
+  var phone = innerWidth < 900, goalTxt = UI.side === 'D' ? 'Goal: carry the relic to the Furnace' : 'Goal: bring the relic to corruption 12';
   var setMsg = function (goal) { var m2 = document.getElementById('msg'); if (m2) m2.innerHTML = '<span class="cpr">' + (goal ? goalTxt : c.text) + '</span>'; };
   setMsg(early && !phone);   // phones: the coach line IS the one instruction line (goal lives in the goal window); PC: goal while the bubble speaks
   var upd = function () { if (document.querySelector('.gx-drawer.on,.gxh-rules,#gxr:not([hidden])')) { ring.style.display = 'none'; if (COACH.bub) COACH.bub.style.display = 'none'; return; }   // a menu or rules window is up: nothing over it, back when it closes

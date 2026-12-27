@@ -1,4 +1,4 @@
-/* ?look=3d, part 1: what stands in the landscape. The birds are the game's own drawings, cut out and gently rounded like soft toys; nests, eggs, trees and stones are
+/* The 3D look, part 1: what stands in the landscape. The birds are the game's own drawings, cut out and gently rounded like soft toys; nests, eggs, trees and stones are
    small solid shapes with the same ink line. Part 2 (reserve3d.js) puts them in their places. Loaded only on demand, see look3d.js. */
 window.PP3S = function (T) { 'use strict';
 var S3 = {}, INK3 = '#2b2135', mats = [], lin = function (h) { return new T.Color(h); };
@@ -25,12 +25,16 @@ var W3 = 220, H3 = 208, texs = {}, forms = {};
 S3.swims = function (id) { var d = toonSpec(id); return !!(d && d.water); }; S3.flies = function (id) { var d = toonSpec(id); return !!d && d.a === 'fly'; };
 function cutout(id, mood) { var d = toonSpec(id), log = d.log ? TK.p('M24 152 H176 V182 H24Z', '#b9794a') + TK.l('M40 164 h40 M96 172 h50', 3, '#8a5532') : '';
   return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W3 * 2 + '" height="' + H3 * 2 + '" viewBox="-10 -20 ' + W3 + ' ' + H3 + '">' + (d.water ? '<clipPath id="w"><path d="M-20 -30H230V' + d.water + 'H-20Z"/></clipPath><g clip-path="url(#w)">' : '<g>') + (log ? '<g stroke="' + INKC + '" stroke-width="4.6">' + log + '</g>' : '') + toonCut(id, mood) + '</g></svg>'; }
+var EDGE3 = 9;
+// a light rim round the outline, so a dark bird does not sink into wood or water; what swims has none under the water line
+function edge(x, w, h, low) { var a = document.createElement('canvas'), b = document.createElement('canvas'), y, i; a.width = b.width = w; a.height = b.height = h; a.getContext('2d').drawImage(x.canvas, 0, 0); y = b.getContext('2d'); y.drawImage(a, 0, 0); y.globalCompositeOperation = 'source-in'; y.fillStyle = '#fffaf0'; y.fillRect(0, 0, w, h);
+  x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); x.save(); if (low) { x.beginPath(); x.rect(0, 0, w, low); x.clip(); } for (i = 0; i < 20; i++) x.drawImage(b, Math.cos(i * .31416) * EDGE3, Math.sin(i * .31416) * EDGE3); x.restore(); x.drawImage(a, 0, 0); }
 S3.pic = function (id, mood, done) {   // {t: texture} at once when it is known, else later through done
   var k = id + '|' + (mood || '') + (looksRight(id) ? '|r' : ''), q = texs[k]; if (q) { if (!q.t) q.w.push(done); return q; } q = texs[k] = { t: null, w: [done] };
   var im = new Image(), own = paintURL(id), c = document.createElement('canvas'); c.width = W3 * 2; c.height = H3 * 2;
   im.onload = function () { if (texs[k] !== q) return; var x = c.getContext('2d', { willReadFrequently: true });
     if (own) { x.beginPath(); x.roundRect(40, 20, W3 * 2 - 80, H3 * 2 - 30, 30); x.save(); x.clip(); var s = Math.max((W3 * 2 - 80) / im.naturalWidth, (H3 * 2 - 30) / im.naturalHeight); x.drawImage(im, W3 - im.naturalWidth * s / 2, H3 - im.naturalHeight * s / 2, im.naturalWidth * s, im.naturalHeight * s); x.restore(); x.lineWidth = 9; x.strokeStyle = INK3; x.stroke(); }   // a painted picture (owner's art) stands there as it is
-    else { if (looksRight(id)) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(im, 0, 0, c.width, c.height); }
+    else { if (looksRight(id)) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(im, 0, 0, c.width, c.height); edge(x, c.width, c.height, (toonSpec(id).water || 0) * 2 + (toonSpec(id).water ? 40 : 0)); }
     if (!forms[id]) forms[id] = puff(x, c.width, c.height); q.t = new T.CanvasTexture(c); q.t.colorSpace = T.SRGBColorSpace; q.t.anisotropy = 4; q.w.forEach(function (f) { if (f) f(q); }); q.w = []; };
   im.src = own || 'data:image/svg+xml,' + encodeURIComponent(cutout(id, mood)); return q; };
 /* the drawing gets a belly: the further from its edge, the nearer to the eye. 1 unit = 200 of the drawing; the feet stand on y = 0 */
@@ -62,8 +66,9 @@ S3.nest = function (kind, n) { var key = kind + n; if (nests[key]) return nests[
 // an egg: 1 = the width of a place
 S3.egg = function () { var g = new T.SphereGeometry(.37, 14, 10), P = g.attributes.position; for (var i = 0; i < P.count; i++) { var y = P.getY(i); P.setY(i, y * 1.28); if (y > 0) { var s = 1 - y * .42; P.setX(i, P.getX(i) * s); P.setZ(i, P.getZ(i) * s); } } g.computeVertexNormals(); var p = new Pile(); p.add(g, '#ffffff', [0, .4, 0], [1, 1, 1], null, .075); g.dispose(); return p.geo(); };
 
-// a free place: the outline of an egg in dashes, turned to the eye, so I can count what still fits
-S3.hole = function (elev) { var p = new Pile(), n = 9, c = Math.cos(elev), s = Math.sin(elev), at = function (a, k) { var y = .42 + Math.sin(a) * .44 * k, x = Math.cos(a) * .31 * k * (Math.sin(a) > 0 ? 1 - Math.sin(a) * .22 : 1); return [x, y * c + .06, .2 - y * s]; }; for (var i = 0; i < n; i++) { var a = i / n * 6.2832, b = a + .42; p.quad(at(a, .84), at(a, 1.1), at(b, 1.1), at(b, .84), '#54402f', [0, 1, 0]); } return p.geo(); };
+// a free place: a pale flat egg with a dashed outline, turned to the eye, so I can count what still fits
+S3.hole = function (elev) { var p = new Pile(), n = 9, c = Math.cos(elev), s = Math.sin(elev), at = function (a, k) { var y = .42 + Math.sin(a) * .44 * k, x = Math.cos(a) * .31 * k * (Math.sin(a) > 0 ? 1 - Math.sin(a) * .22 : 1); return [x, y * c + .06, .2 - y * s]; }; for (var i = 0; i < 18; i++) p.quad([0, .42 * c + .06, .19 - .42 * s], at(i * .34907, 1), at((i + 1) * .34907, 1), [0, .42 * c + .06, .19 - .42 * s], '#fff1d0', [0, 1, 0]);
+  for (i = 0; i < n; i++) { var a = i / n * 6.2832, b = a + .42; p.quad(at(a, .84), at(a, 1.1), at(b, 1.1), at(b, .84), '#54402f', [0, 1, 0]); } return p.geo(); };
 
 // ---------- plants and things. (x, y, z) = the foot, k = height
 S3.tree = function (p, x, y, z, k, n, line) { var st = '#7fa86a', c = [['#b4d99c', '#a5cf8c'], ['#c0e0a8', '#b1d698'], ['#a3cc90', '#94c080']][n % 3];

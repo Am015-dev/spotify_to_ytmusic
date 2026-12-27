@@ -1,4 +1,4 @@
-/* The journey map as a model (?look=3d): the drawn place of place.js, raised and lit. Every house, tree and hill keeps its own drawing and its place; it only gets
+/* The journey map as a model (3D look): the drawn place of place.js, raised and lit. Every house, tree and hill keeps its own drawing and its place; it only gets
    a body, a light side and a shadow. Drawn ONCE for every opening of the map and laid under the stops, signs and figures, which stay as they are.
    No WebGL or any fault: the drawn map stays. */
 (function () { 'use strict';
@@ -36,6 +36,6 @@
           return new Promise(function (ok) { q.toBlob(function (f) { P.push({ src: URL.createObjectURL(f), box: [b[0], b[1], b[2], b[3] + .4] }); ok(); }, 'image/webp', .93); }); }); }); });
     done.then(function () { if (me !== turn || !svg.isConnected) return P.forEach(function (p) { URL.revokeObjectURL(p.src); }); if (kept) kept.P.forEach(function (p) { URL.revokeObjectURL(p.src); }); kept = { key: key, P: P }; lay(svg, L, P); }).catch(function (e) { if (e) console.warn('map stays drawn:', e); }).then(function () { if (R) { R.dispose(); R.forceContextLoss(); } });
   }
-  if (!window.GXJ || !window.THREE) return; var map0 = GXJ.map; GXJ.map = function () { var r = map0.apply(this, arguments); try { raise(); } catch (e) { console.warn('map stays drawn:', e); } return r; };
+  if (!window.GXJ || !window.THREE || !GXL3.may()) return; var map0 = GXJ.map; GXJ.map = function () { var r = map0.apply(this, arguments); try { if (GXL3.may()) raise(); } catch (e) { console.warn('map stays drawn:', e); } return r; };
   if (document.querySelector('.gxj-map')) raise();
 })();

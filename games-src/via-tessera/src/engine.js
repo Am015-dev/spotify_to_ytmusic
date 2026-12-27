@@ -363,7 +363,7 @@
       var cs = count[gd.id] || [], pts = 0;
       if (gd.id === 'owl') cs.forEach(function (c) { pts += val.owl[c.spec] || 0; });
       else pts = cs.length * val[gd.id];
-      out.by[gd.id] = { n: cs.length, each: gd.id === 'owl' ? null : val[gd.id], pts: pts }; out.total += pts;
+      out.by[gd.id] = { n: cs.length, each: gd.id === 'owl' ? null : val[gd.id], vals: gd.id === 'owl' ? cs.map(function (c) { return val.owl[c.spec] || 0; }) : null, pts: pts }; out.total += pts;
     });
     if (p.bid) { out.by.bid = { n: 1, pts: -p.bid }; out.total -= p.bid; }   // points bid for the first tile
     if (p.pts) { out.by.start = { n: 1, pts: p.pts }; out.total += p.pts; }   // against Nemo: your points at the start; his, scored in the game

@@ -28,11 +28,11 @@ for f, p in SRC.items():
     body = body.replace(tag, '<script>\n' + src + '\n</script>')
 for _f in (os.path.join(S, 'dev.js'), os.path.join(SP, 'shell', 'gx-devreport.js')):   # dev bug notes: inert unless ?dev=1
     body = body.replace('</body>', '<script>\n' + rd(_f).replace('</script', '<\\/script') + '\n</script>\n</body>', 1)
-# ?look=3d: one lazy file, three.js and the two cities; the page asks for it only then. It is written to games/twin-thrones/models/, which goes out with the page
+# 3D is the normal look on the laptop: one lazy file, three.js and the two cities, fetched through GXL3 (shell/gx-look3d.js + src/look3d.js). It is written to games/twin-thrones/models/, which goes out with the page
 three = rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')); three = '!' + three[three.index('),') + 2:]   # without its console note, as in the other games
 look = '\n;\n'.join([three.strip()] + [rd(os.path.join(S, f)) for f in ('pieces3d.js', 'cities3d.js')])
 M3 = os.path.join(REPO, 'games', 'twin-thrones', 'models'); os.makedirs(M3, exist_ok=True); open(os.path.join(M3, 'cities3d.js'), 'w', encoding='utf-8').write(look)
-body = body.replace('</body>', '<script>\n' + rd(os.path.join(S, 'look3d.js')).replace('@V@', __import__('hashlib').md5(look.encode('utf-8')).hexdigest()[:8]) + '\n</script>\n</body>', 1)
+body = body.replace('</body>', '<script>\n' + rd(os.path.join(SP, 'shell', 'gx-look3d.js')) + '\n' + rd(os.path.join(S, 'look3d.js')).replace('@V@', __import__('hashlib').md5(look.encode('utf-8')).hexdigest()[:8]) + '\n</script>\n</body>', 1)
 out = (h + body).replace('__GX_BUILD_MD5__', __import__('hashlib').md5((h + body).encode('utf-8')).hexdigest())
 open(os.path.join(D, 'twin-thrones.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S)))
