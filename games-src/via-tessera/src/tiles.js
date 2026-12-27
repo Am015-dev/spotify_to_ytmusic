@@ -44,6 +44,8 @@ add('bazaar', 0, 'merc', 'Bazaar', '6 single goods', 'Trade 6 single goods of an
 add('recall', 0, '', 'Recall', '1 card back', 'Take 1 played card back into your hand', 2);
 VTD.TILES = T;
 // a game without salt: the same tiles, "salt" reads "any good" and "salt city" reads "any city"
-VTD.tileText = function (id, salt) { var t = T[id].what; return salt ? t : t.replace('2 salt', '2 other goods').replace('1 salt', '1 good of your choice').replace('a salt city', 'any city'); };
-VTD.tileK = function (id, salt) { var t = T[id].k; return salt ? t : t.replace('2 salt', '2 any').replace('→ salt', '→ any').replace('1 salt', '1 any good').replace('Salt city', 'Any city'); };
+// with the fish market a region has fish and no marker: these three say what they do there
+var FISH = { clerk: ['Sell fish', 'Sell the fish of the region at once'], tax: ['Fish + coins', 'Producing also pays 1 coin per fish of the region'], quarter: ['Region fish', 'Take the fish of a region that has some'] };
+VTD.tileText = function (id, salt, mk) { if (mk && FISH[id]) return FISH[id][1]; var t = T[id].what; return salt ? t : t.replace('2 salt', '2 other goods').replace('1 salt', '1 good of your choice').replace('a salt city', 'any city'); };
+VTD.tileK = function (id, salt, mk) { if (mk && FISH[id]) return FISH[id][0]; var t = T[id].k; return salt ? t : t.replace('2 salt', '2 any').replace('→ salt', '→ any').replace('1 salt', '1 any good').replace('Salt city', 'Any city'); };
 })(typeof window !== 'undefined' ? window : global);
