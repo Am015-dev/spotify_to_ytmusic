@@ -85,13 +85,13 @@
     d1: { st: 'D', name: 'All for one', how: 'One player wins all four Keys.' }, d7: { st: 'D', name: 'Light blows', how: 'No damage with an 8 or a 9.' }, dx: { st: 'D', name: 'Exact blows', how: 'Win every Key with exact damage.' }, dc: { st: 'D', name: 'Own colours', how: 'Every player wins the Key of their own colour.' },
     ep: { st: 'E', name: 'Deep hush', how: 'Win at level Pro.' }, es: { st: 'E', name: 'Total silence', how: 'Win without signal stones and hints.' }, et: { st: 'E', name: 'Good start', how: 'Everybody does their start task.' }
   };
-  // M3: what a stone can do for the three Clay seats. c = growth points (the first step of each is free; 1 for a2 and 2 for a3 are published, the other prices are ours), need = grown before, g = a gift opened by a stored card, x = needs both stones
+  // M3: what a stone can do for the three Clay seats. c = growth points, the price on the printed record sheet (c 0 = the seat's starting step), need = grown before, g = a gift opened by a stored card, x = needs both stones
   var GROW = [
-    { a1: { how: 'Draw 1 card', c: 0 }, a2: { how: 'Draw 2 cards', c: 1, need: 'a1' }, a3: { how: 'Draw them from the Drift deck too', c: 2, need: 'a2' }, give: { how: 'Give a card', c: 1 }, free: { how: 'Play a card past all curses', c: 2 }, other: { how: 'Store a card under another seat', c: 1 }, redc: { how: 'Red is any colour in a Gem', g: 1 }, redn: { how: 'Red is any number in a Gem', g: 1 }, four: { how: 'Four cards in hand make any Gem', g: 1 } },
-    { b1: { how: 'Draw 2 cards', c: 0 }, give: { how: 'Give a card', c: 1 }, many: { how: 'Give any number of cards to one seat', c: 1, need: 'give' }, free: { how: 'Play a card past all curses', c: 2 }, river: { how: 'Take a River card', c: 2 }, pass: { how: 'Hand a stone to another seat', c: 1, x: 1 }, g159: { how: 'Give a green 1, 5 or 9 without a Favor', g: 1 }, blue2: { how: 'Two blue starting cards under the deck at set-up', g: 1 }, blues: { how: 'One blue stone more', g: 1 } },
-    { c1: { how: 'Draw 2 Drift cards', c: 0 }, give: { how: 'Give a card', c: 1 }, free: { how: 'Play a card past all curses', c: 2 }, last: { how: 'Take the last card off a row', c: 1 }, face: { how: 'Play a card face down as a Prism', c: 2, x: 1 }, yel: { how: 'Yellow cards pass every curse', g: 1 }, fill: { how: 'Draw back to 4 cards in this chapter', g: 1, x: 1 }, pick: { how: 'Choose the Sleepers at set-up', g: 1 } }
+    { a1: { how: 'Draw 1 card', c: 0 }, a2: { how: 'Draw 2 cards', c: 1, need: 'a1' }, a3: { how: 'Draw them from the Drift deck too', c: 2, need: 'a2' }, give: { how: 'Give a card', c: 1 }, free: { how: 'Play a card past all curses', c: 1 }, other: { how: 'Store a card under another seat', c: 1 }, redc: { how: 'Red is any colour in a Gem', g: 1 }, redn: { how: 'Red is any number in a Gem', g: 1 }, four: { how: 'Four cards in hand make any Gem', g: 1 } },
+    { b1: { how: 'Draw 2 cards', c: 1 }, give: { how: 'Give a card', c: 0 }, many: { how: 'Give any number of cards to one seat', c: 1, need: 'give' }, free: { how: 'Play a card past all curses', c: 1 }, river: { how: 'Take a River card', c: 2 }, pass: { how: 'Hand a stone to another seat', c: 1, x: 1 }, g159: { how: 'Give a green 1, 5 or 9 without a Favor', g: 1 }, blue2: { how: 'Two blue starting cards under the deck at set-up', g: 1 }, blues: { how: 'One blue stone more', g: 1 } },
+    { c1: { how: 'Draw 2 Drift cards', c: 1 }, give: { how: 'Give a card', c: 2 }, free: { how: 'Play a card past all curses', c: 0 }, last: { how: 'Take the last card off a row', c: 1 }, face: { how: 'Play a card face down as a Prism', c: 2, x: 1 }, yel: { how: 'Yellow cards pass every curse', g: 1 }, fill: { how: 'Draw back to 4 cards in this chapter', g: 1, x: 1 }, pick: { how: 'Choose the Sleepers at set-up', g: 1 } }
   ];
-  function newStory(level) { return { v: 1, level: level || 'beginner', at: 0, pts: 0, won: 0, lost: 0, score: {}, grown: [['a1'], ['b1'], ['c1']], tok: [0, 0, 0], store: [[], [], []], cat: 0 }; }
+  function newStory(level) { return { v: 1, level: level || 'beginner', at: 0, pts: 0, won: 0, lost: 0, score: {}, grown: [['a1'], ['give'], ['free']], tok: [0, 0, 0], store: [[], [], []], cat: 0 }; }
   function starSet(G) { if (!G.out) return starSet0(G); var o = {}, X = starSet0(G); for (var k in X) if (G.out.indexOf(k) < 0) o[k] = X[k]; return o; }
   function starSet0(G) { return G.mode === 'practice' ? {} : G.stage === 'F' ? STARS_F : G.stage ? STARS_B : G.plus ? STARS_AP : STARS; }
 
@@ -560,7 +560,7 @@
   function nStars(G) { return Object.keys(G.stars).length; }
   function star(G, k) {
     if (G.stars[k] || !starSet(G)[k]) return;
-    G.stars[k] = G.turn + 1; G.log.push({ ev: 'star', k: k }); if (G.story) G.story.pts++;   // M3: a Star is also a growth point
+    G.stars[k] = G.turn + 1; G.log.push({ ev: 'star', k: k }); if (G.story && Object.keys(G.stars).length <= 4) G.story.pts++;   // M3: a Star is also a growth point, 4 in a chapter at most
      var n = nStars(G);
     if (G.stage === 'E') {                                                                  // E3, E5, E6, P5
       if (G.plus) { if (n === 2 || n === 3) G.favors = 3; else if (n >= 4) showHands(G); } else if (n >= 3) showHands(G);
@@ -896,7 +896,7 @@
   function grow(y, s, k, G) { if (growWhy(y, s, k)) return false; if (GROW[s][k].g) y.tok[s]--; else y.pts -= GROW[s][k].c; y.grown[s].push(k); if (G) { G.seats[s].gf[k] = 1; if (k === 'blues') G.seats[s].st++; } return true; }
   // M3: after a chapter. Returns the story as it goes on: next chapter, or the same one again after a first loss
   function storyEnd(G) {
-    var y = clone(G.story), st = G.stage || 'A', pr = G.bonus.filter(function (c) { return c.k === 'p'; }).length; G.seats.forEach(function (S) { pr += S.hand.filter(function (c) { return c.k === 'p'; }).length; });
+    var y = clone(G.story), st = G.stage || 'A', pr = G.bonus.concat(G.river).filter(function (c) { return c.k === 'p'; }).length; G.seats.forEach(function (S) { pr += S.hand.filter(function (c) { return c.k === 'p'; }).length; });
     if (G.over === 'win') { y.score[st] = { stars: Math.min(4, nStars(G)), favors: Math.min(2, G.favors), prisms: Math.min(2, pr), lost: y.lost }; y.at++; y.lost = 0; }
     else {
       y.store = clone(G.sgo.store); y.cat = G.sgo.cat;   // what was grown stays grown, the Stars of the lost try are gone, stored cards come back

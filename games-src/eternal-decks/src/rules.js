@@ -121,12 +121,12 @@ rbSleep('low', 'Sleepers: bottom row', ['mirror', 'maze', 'coil', 'dust']),
 { id: 'story', title: 'Solo story', blocks: [
   ['line', 'Chapters A to E in a row with three Clay seats: red, green, yellow. All draw back to 3. No Brewmother.'],
   ['line', '<b>To win</b> a chapter you also make and give all six Gems. In The Hush all nine Sleepers need one.'],
-  ['line', '<b>Stones.</b> Each seat uses its own, before it plays a card. What a stone can do grows.'],
-  ['line', '<b>Grow.</b> Each Star is one point. A card stored in chapter A or B opens a special gift, two at most.'],
+  ['line', '<b>Stones.</b> Each seat uses its own, before it plays a card. At first red draws a card, green gives one, yellow plays past curses. More is bought.'],
+  ['line', '<b>Grow.</b> Each Star is one point, four in a chapter at most. A card stored in chapter A or B opens a special gift, two at most.'],
   ['line', '<b>Store.</b> Once in a chapter a seat may put a number card or a Prism under itself, in place of playing. All its stored cards show the same number. They stay there. Stored in The Hush, it brings a Gem.'],
   ['line', '<b>The Cat</b> wakes last in the Ghost Quarter. Later it gives you one Gem, once.']] },
 { id: 'story2', title: 'Solo story: 100 points', blocks: [
-  ['table', [['For', 'Points'], ['Each Star, 4 at most', '1'], ['Each Favor left, 2 at most', '1'], ['Each Prism left, 2 at most', '1'], ['A lost try', '-1'], ['Each stored card', '2'], ['A Prism stored in chapter C', '5'], ['A Prism stored in chapter D', '4'], ['Each growth point left at the end', '1']]],
+  ['table', [['For', 'Points'], ['Each Star, 4 at most', '1'], ['Each Favor left, 2 at most', '1'], ['Each Prism left in the River or a hand, 2 at most', '1'], ['A lost try', '-1'], ['Each stored card', '2'], ['A Prism stored in chapter C', '5'], ['A Prism stored in chapter D', '4'], ['Each growth point left at the end', '1']]],
   ['line', 'Stored cards bring 15 at most for each seat, growth points 15. Lost twice, a chapter brings 0 and the story goes on. 60 is a success.']] },
 { id: 'titles', title: 'Titles and goals', blocks: [
   ['line', '<b>Titles</b> give you one gift or one limit. Choose one under “Chapter and level”.'],

@@ -1107,7 +1107,7 @@
      "state": "in",
      "test": "rules-test.js M3",
      "source": "BOOK",
-     "note": "The price of each growth step: two are published, the others are ours (STAGES.md)"
+     "note": "Starting steps and prices as on the printed record sheet (content/base-modes.json)"
     },
     {
      "rule": "M4 Titles and achievements: personal gifts and limits, goals for all, a tick sheet.",

@@ -18,7 +18,31 @@
    "source": "photo"
   }
  ],
- "unknown": [
-  "story record sheets and titles: not in the mod; the growth-step prices stay unknown"
- ]
+ "unknown": [],
+ "story_steps": {
+  "source": "photo of the printed record sheet",
+  "alpha": {
+   "start": "draw 1",
+   "draw 2": 1,
+   "drift draw (after draw 2)": 2,
+   "give a card": 1,
+   "past all curses": 1,
+   "store under other seats": 1
+  },
+  "beta": {
+   "start": "give a card",
+   "draw 2": 1,
+   "give any number (after give)": 1,
+   "past all curses": 1,
+   "take a River card": 2,
+   "hand a stone over (both stones)": 1
+  },
+  "gamma": {
+   "start": "past all curses",
+   "draw 2 Drift": 1,
+   "give a card": 2,
+   "discard the last card of a row": 1,
+   "face down as a Prism (both stones)": 2
+  }
+ }
 }
