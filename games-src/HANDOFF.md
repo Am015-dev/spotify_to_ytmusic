@@ -8,7 +8,7 @@ Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 - Owner's rule (27 Dec): only printed content may be playable, wording and pictures ours; what is not found is off and named on the boxes page ("Not in the game yet"). Story modes keep our own goals.
 - Facts of the printed pieces: `<game>/content/*.json`, differences in `content/differences.md`. Source: workshop mods, tools `scripts/tts-*.py`, method `briefs/same-content.md`. Mod files stay outside the repo.
 - Published 26/27 Dec from a clean second worktree, one game after the other (rows in DEPLOYS.md); about 5 minutes per game on a free machine. Run at most two test-heavy workers beside it.
-- Running: wickdeep (hint button and computer helper; adventures 16 and 24 easier than printed).
+- Wickdeep: hint and maps done; its test player has never won adventures 9, 12, 15, 17, 22, 24, 25 (weak player or printed difficulty: open).
 - Not built although the facts are there: rampart-and-vine half tiles, ghosts, map boards; wildhaven five plots; hollowbough renowned cards; vinegrave 52-piece box (no rules found).
 - Not found: doorkick 5 cards; wildhaven sea wing 46 pieces; crown mask box; shipwreck islands 3 and 4 (what wins them); nebula trader cruiser damage deck; tidewake perils; emberclimb claw die and second box.
 - Not compared yet: hoardbreakers villains and set-ups; via-tessera maps and base cards; ochre-horizon most card pictures; final-approach ability and scenario cards; vinegrave x4/x5 effects.
