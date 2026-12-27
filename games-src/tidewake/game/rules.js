@@ -63,7 +63,7 @@ const PAGES=()=>{const W=both(),names=W.map(x=>`the [[${x[0]==='wave'?'wave':'ma
  {id:'setup',title:'Setting up',blocks:[
   ['row',HP.tile,'Three tiles each','From a pile of 56 currents.'],
   ['table',[['Captains','Leviathans'],['2 to 4','6'],['5 or 6','5'],['7 or 8','4']]],
-  ['row',HP.dice,'Where they rise','Gold die is the column, blue die the row. Column 7 and row 7 have no number. A taken square is rolled again.'],
+  ['row',HP.dice,'Where they rise','Gold die is the column, blue die the row, counted from the bottom. 1 to 6 mean the 2nd, 3rd, 4th, 4th, 5th and 6th. The outer ring is never rolled. A taken square is rolled again.'],
   ['row',HP.mark,'Start marks','All junks take a mark before the first tile. A new game starts with the first captain.'],
   ['line','If a leviathan blocks your start, you may move to another mark on that edge.']],size:[64,64]},
  {id:'interrupt',on:on('cannon','rift'),title:[C&&'Deck Cannon',R&&'Rift Gate'].filter(Boolean).join(' and '),blocks:[
@@ -88,21 +88,20 @@ const PAGES=()=>{const W=both(),names=W.map(x=>`the [[${x[0]==='wave'?'wave':'ma
  {id:'modes',title:'Other ways to play',blocks:[
   ['row',J(2),'Teams','4, 6 or 8 captains in two teams, every other seat. You may lay a tile for a teammate. The last team afloat wins.'],
   ['row',J(3),'Solo','Six leviathans. Outlast all ten. The top bar shows how many are still to rise.'],
-  ['row',J(4),'Easy solo','Destroyed tiles are thrown away. Four leviathans. Stay afloat 24 turns, or through the whole pile.'],
-  ['line','<b>Calm sea:</b> only three leviathans at the start. <b>None:</b> no leviathans.']]},
+  ...(PRINTED_ONLY?[]:[['row',J(4),'Easy solo','Destroyed tiles are thrown away. Four leviathans. Stay afloat 24 turns, or through the whole pile.'],
+  ['line','<b>Calm sea:</b> only three leviathans at the start.']]),
+  ['line','<b>None:</b> no leviathans.']]},
  {id:'keys',title:'Taps and keys',blocks:[
   ['table',[['To do this','Use'],['Choose a tile','Tap it, or 1 2 3'],['Turn it','Turn buttons, R or Q'],['Lay it','Place, or Enter'],['Start','Tap a gold mark'],['Close a popup','Esc']]],
   ['line','<b>Hint</b> explains a danger. It never picks your tile.']]},
  {id:'about',title:'About this version',blocks:[
-  ['line','Every tile, piece and rule of the box and its expansion is in. Names, pictures and texts are ours.'],
-  ['line','No public list shows which 21 of the 35 currents come twice, or how the arrows lie on the leviathans. Both are our own spread.'],
-  ['line','Calm sea and None are choices we added.'+(W.length?` The ${plain} ${W.length>1?'count':'counts'} toward the leviathans at the start.`:'')]]},
+  ['line','The base box is in: the chart and its numbers, the currents and how many of each, the ten leviathan tiles. Names, pictures and texts are ours.'],
+  ['line','Two of the 56 currents could not be read. We take them to be two copies of the one pattern not seen.'],
+  ['line','Not in the game yet: the Deepwater Perils box. See Boxes and cards.']]},
  {id:'guess',title:'Our own choices',blocks:[
   ['line','Where the published rules did not say, we chose.'],
-  ['line','The chart is 7 by 7. The dice numbers run over columns and rows 1 to 6.'],
   ['line','Head on wakes sink both junks.'],
-  ['line','Easy solo starts with four leviathans and ends after 24 turns, because the dice squares cannot hold the whole pile.'],
-  ...when('wave',['line','The Rogue Wave rises to strength 3, then 4.'])]}]};
+  ['line','Teams are 4, 6 or 8 captains.']]}]};
 GXR.init({key:'tidewake',title:'How to play',pages:PAGES,drawer:'rulesd',onClose:()=>schedule(),
   colors:{paper:'#fbf6e8',ink:'#10262d',soft:'#3c545b',line:'#d9ceb2',head:'#0f3f49',headInk:'#fff3d6',go:'#e3b24b',goInk:'#10262d',tile:'#b4d8cf'}});
 })();

@@ -1,0 +1,15 @@
+{
+ "box": "x1",
+ "printed": {
+  "rift gate": 1,
+  "rogue wave": 1,
+  "wave marker": 1,
+  "maelstrom": 1,
+  "deck cannon": 5
+ },
+ "in_source": {},
+ "cards": [],
+ "unknown": [
+  "No mod holds this box: arrow numbers of the wave and maelstrom tiles are not read."
+ ]
+}

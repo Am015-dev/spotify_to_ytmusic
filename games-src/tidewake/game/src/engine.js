@@ -3,7 +3,7 @@
 // (handler key + data, never closures); a pending question (a choice, an interrupt, a bonus swap) is G.q={who,kind,title,opts:[{l,h,d}]}
 // and is answered with the move {a:'q',i}. Cards are ints: 0-55 currents, 56 Rift Gate, 57-61 Deck Cannons. Leviathan ids: 0-9, 10 Rogue Wave, 11 Maelstrom.
 var ANIM=1,AIDELAY=500,DEFSEED=null,TUT=null;   // TUT: the staged tutorial's dice script (kind,arg)=>value|null; null = real dice
-const SAVE='tidewake_save1';
+const SAVE='tidewake_save2';
 let G=null;const UI={sim:0};
 function rnd(n){let t=(G.rng=(G.rng+0x6D2B79F5)|0);t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return Math.floor(((t^t>>>14)>>>0)/4294967296*n)}
 function setSeed(s){DEFSEED=s>>>0;if(G)G.rng=s>>>0}
@@ -82,7 +82,7 @@ function newGame(o){o=o||{};const seed=o.seed!=null?o.seed>>>0:DEFSEED!=null?DEF
   const variant=o.variant||null;const solo=variant==='solo'||variant==='easysolo';
   let np=solo?1:Math.max(2,Math.min(8,o.players||o.np||2));if(variant==='teams'){if(np<4)np=4;else if(np%2)np--}  // teams: 4, 6 or 8 players only (two equal teams)
   const ex=Object.assign({rift:0,wave:0,maelstrom:0,cannon:0},o.exp||{});if(o.noMon)ex.wave=ex.maelstrom=ex.cannon=0;   // no leviathans: nothing to ride in their pile, nothing to shoot
-  G={v:1,seed,rng:seed,np,variant,exp:ex,opts:{noMon:!!o.noMon,goal:o.goalTurns||24},phase:'setup',step:null,turn:0,cur:-1,first:0,order:[],sp:0,
+  G={v:1,seed,rng:seed,np,variant,exp:ex,opts:{noMon:!!o.noMon,goal:o.goalTurns||24,turnGoal:variant==='solo'&&!!o.goalTurns},phase:'setup',step:null,turn:0,cur:-1,first:0,order:[],sp:0,
     ships:[],hands:[],team:null,seats:[],deck:[],gone:[],limbo:null,mdeck:[],mons:[],mgone:[],wave:null,gates:[],bd:new Array(BW*BW).fill(null),
     dice:[0,0],refill:false,arr:null,mq:[],placeElim:[],pool:[],bq:null,batch:[],over:null,ag:[],agI:0,q:null,log:[],logN:0,stats:{}};
   G.first=o.first!=null?o.first%np:rnd(np);
@@ -117,7 +117,7 @@ const monExists=id=>!!monById(id)||(G.arr&&G.arr.id===id);
 function tileToDeck(c){if(G.variant==='easysolo')G.gone.push(c);else G.deck.push(c)}
 function destroyTile(x,y,gone){const c=cellAt(G,x,y);if(!c)return;G.bd[y*BW+x]=null;if(gone)G.gone.push(c[0]);else tileToDeck(c[0]);stat('tileDestroyed');lg(`A current at column ${x+1}, row ${y+1} is torn from the sea.`)}
 // the Rogue Wave and the Maelstrom may share the Rift Gate's square (share); leviathans are never put there
-function rollSq(avoidMon,share){let x,y,k=0;do{x=d6()-1;y=d6()-1;k++}while(k<200&&(monAt(G,x,y)&&avoidMon||!share&&gateAt(G,x,y)));return [x,y]}
+function rollSq(avoidMon,share){let x,y,k=0;do{x=SQ[d6()-1];y=SQY[d6()-1];k++}while(k<200&&(monAt(G,x,y)&&avoidMon||!share&&gateAt(G,x,y)));return [x,y]}
 AG.spawn=d=>{if(!G.mdeck.length){lg('The deep stirs, but no leviathan is left to rise.');return}
   const id=G.mdeck.shift();
   if(id===WAVE_ID){const [x,y]=rollSq(false,true);const own=G.cur>=0?G.cur:(G.first+G.np-1)%G.np;G.wave={x,y,r:rnd(4),n:0,owner:own,pt:G.turn};stat('waveSpawn');lg(`A Rogue Wave rises at column ${x+1}, row ${y+1}, heading ${DNAME[G.wave.r]}.`,'big');if(G.phase==='play'&&G.cur>=0)now('waveRoll',{seat:G.cur});return}   // placed on the active junk's row: it rolls at once
@@ -186,9 +186,11 @@ function eliminate(seat,why,bonus){const s=G.ships[seat];if(!s.alive)return;s.al
   const h=G.hands[seat];G.hands[seat]=[];
   if(bonus&&G.variant!=='teams'||bonus&&G.team[seat]!==G.team[G.cur]){G.pool.push(...h);G.placeElim.push(seat)}else for(const c of h)G.deck.push(c)}
 AG.check=d=>{const batch=G.batch;if(d.clear)G.batch=[];checkEnd(batch)};
+const timedGoal=()=>G.variant==='easysolo'||!!G.opts.turnGoal;   // a stay-afloat-N-turns game
 function checkEnd(batch){if(G.phase!=='play')return;const A=G.ships.filter(s=>s.alive).map(s=>s.i);let win=null,why='';
   if(G.variant==='solo'){if(!A.length){finish([],'The last junk went down.');return}
-    if(!G.mdeck.some(x=>x<10)&&levCount(G)===0&&!G.arr&&!G.opts.noMon){finish([0],'You outlasted every leviathan!');return}return}
+    if(!G.mdeck.some(x=>x<10)&&levCount(G)===0&&!G.arr&&!G.opts.noMon){finish([0],'You outlasted every leviathan!');return}
+    if(G.opts.turnGoal&&G.turn>=G.opts.goal){finish([0],`You kept afloat for ${G.turn} turns!`);return}return}
   if(G.variant==='easysolo'){if(!A.length){finish([],'The last junk went down.');return}
     if(!G.deck.length&&!G.hands[0].length&&!G.limbo){finish([0],'You sailed through every current!');return}
     if(G.turn>=G.opts.goal){finish([0],`You kept afloat for ${G.turn} turns!`);return}return}
