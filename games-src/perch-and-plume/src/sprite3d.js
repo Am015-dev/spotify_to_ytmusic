@@ -4,7 +4,7 @@ window.PP3S = function (T) { 'use strict';
 var S3 = {}, INK3 = '#2b2135', mats = [], lin = function (h) { return new T.Color(h); };
 // ---------- many solid shapes glued into one drawing. The ink line is the same shape a little larger, seen from inside
 function Pile() { this.p = []; this.n = []; this.c = []; this.i = []; }
-var BASE = { ball: new T.SphereGeometry(1, 12, 8), lump: new T.SphereGeometry(1, 9, 6), cone: new T.ConeGeometry(1, 1, 9), rod: new T.CylinderGeometry(1, 1, 1, 10), stick: new T.CylinderGeometry(1, 1, 1, 5), box: new T.BoxGeometry(1, 1, 1), roof: new T.CylinderGeometry(.42, 1, 1, 4).rotateY(Math.PI / 4) };
+var BASE = { ball: new T.SphereGeometry(1, 12, 8), lump: new T.SphereGeometry(1, 9, 6), cone: new T.ConeGeometry(1, 1, 9), rod: new T.CylinderGeometry(1, 1, 1, 10), drum: new T.CylinderGeometry(1, 1, 1, 32), dome: new T.SphereGeometry(1, 24, 14), stick: new T.CylinderGeometry(1, 1, 1, 5), box: new T.BoxGeometry(1, 1, 1), roof: new T.CylinderGeometry(.42, 1, 1, 4).rotateY(Math.PI / 4) };
 var mx = new T.Matrix4(), qx = new T.Quaternion(), ex = new T.Euler(), vx = new T.Vector3(), nx = new T.Vector3(), nm = new T.Matrix3();
 Pile.prototype.add = function (kind, col, at, size, rot, line, lcol) {
   var g = typeof kind === 'string' ? BASE[kind] : kind, P = g.attributes.position, N = g.attributes.normal, I = g.index.array, k = this.p.length / 3, c = lin(col), i, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
@@ -40,17 +40,18 @@ function puff(x, w, h) { var gw = 74, gh = 70, a = x.getImageData(0, 0, w, h).da
   var g = function (i, j) { return i < 0 || j < 0 || i >= gw || j >= gh ? 0 : D[j * gw + i]; };
   for (j = 0; j < gh; j++) for (i = 0; i < gw; i++) D[j * gw + i] = Math.min(g(i, j), g(i - 1, j) + 1, g(i, j - 1) + 1, g(i - 1, j - 1) + 1.4, g(i + 1, j - 1) + 1.4);
   for (j = gh - 1; j >= 0; j--) for (i = gw - 1; i >= 0; i--) D[j * gw + i] = Math.min(g(i, j), g(i + 1, j) + 1, g(i, j + 1) + 1, g(i + 1, j + 1) + 1.4, g(i - 1, j + 1) + 1.4);
-  var nx = 30, ny = 28, P = [], U = [], I = [], live = [], z = function (u, v) { var s = 0, n = 0, m = 0; for (var q = -1; q < 2; q++) for (var p = -1; p < 2; p++) { var d = g(Math.round(u * gw - .5) + p, Math.round(v * gh - .5) + q); m = Math.max(m, d); s += d; n++; } s = Math.min(1, s / n / R); live.push(m > 0); return .17 * Math.sqrt(1 - (1 - s) * (1 - s)); };
+  var box = { x0: 9, x1: -9, top: 0 }; for (j = 0; j < gh; j++) for (i = 0; i < gw; i++) if (D[j * gw + i] > 0) { var X = ((i + .5) / gw - .5) * W3 / 200; box.x0 = Math.min(box.x0, X); box.x1 = Math.max(box.x1, X); box.top = Math.max(box.top, (bot / h - j / gh) * H3 / 200); }   // what of the drawing can be seen, so it can be fitted into its space
+  var nx = 18, ny = 17, P = [], U = [], I = [], live = [], z = function (u, v) { var s = 0, n = 0, m = 0; for (var q = -1; q < 2; q++) for (var p = -1; p < 2; p++) { var d = g(Math.round(u * gw - .5) + p, Math.round(v * gh - .5) + q); m = Math.max(m, d); s += d; n++; } s = Math.min(1, s / n / R); live.push(m > 0); return .17 * Math.sqrt(1 - (1 - s) * (1 - s)); };
   for (j = 0; j <= ny; j++) for (i = 0; i <= nx; i++) { var u = i / nx, v = j / ny; P.push((u - .5) * W3 / 200, (bot / h - v) * H3 / 200, z(u, v)); U.push(u, 1 - v); }
   for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) { var k = j * (nx + 1) + i; if (live[k] || live[k + 1] || live[k + nx + 1] || live[k + nx + 2]) I.push(k, k + nx + 1, k + 1, k + 1, k + nx + 1, k + nx + 2); }
-  var q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(P, 3)); q.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); q.setIndex(I); q.computeVertexNormals(); return q; }
+  var q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(P, 3)); q.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); q.setIndex(I); q.computeVertexNormals(); q.box3 = box; return q; }
 S3.form = function (id) { return forms[id]; };
 
 // ---------- nests: the five homes of the cards, each a tray with a hollow for every egg that fits
-S3.spots = function (n) { var c = n < 4 ? n : Math.ceil(n / 2), o = []; for (var i = 0; i < n; i++) { var b = i >= c, m = b ? n - c : c; o.push([(b ? i - c : i) - (m - 1) / 2, n < 4 ? 0 : b ? -.62 : .62]); } return { c: Math.max(c, 1), two: n > 3, at: o }; };
+S3.spots = function (n) { var one = n < 5, c = one ? n : Math.ceil(n / 2), k = n === 4 ? .8 : 1, o = []; for (var i = 0; i < n; i++) { var b = i >= c, m = b ? n - c : c; o.push([((b ? i - c : i) - (m - 1) / 2) * k, one ? 0 : b ? -.62 : .62]); } return { c: Math.max(c * k, 1), two: !one, at: o }; };   // up to four eggs lie in one row, so none hides another
 var nests = {};
 S3.nest = function (kind, n) { var key = kind + n; if (nests[key]) return nests[key];   // one egg place = 1 wide; front row first
-  var q = S3.spots(n), hw = q.c / 2 + .34, hd = q.two ? 1.36 : .84, p = new Pile(), L = .075, i, a, hollow = { bowl: '#b87a3c', cavity: '#6b4438', ground: '#d3ad68', platform: '#c08546', star: '#e0a820' }[kind] || '#d3ad68';
+  var q = S3.spots(n), hw = q.c / 2 + .34, hd = q.two ? 1.36 : .84, p = new Pile(), L = .075, i, a, hollow = { bowl: '#b87a3c', cavity: '#c08d72', ground: '#d3ad68', platform: '#c08546', star: '#e0a820' }[kind] || '#d3ad68';
   if (kind === 'bowl') { p.add('ball', '#d99a55', [0, .16, 0], [hw + .2, .42, hd + .2], null, L); p.add('rod', '#c98a48', [0, .46, 0], [hw + .1, .2, hd + .1], null, L); }
   else if (kind === 'cavity') { p.add('rod', '#b9794a', [0, .3, 0], [hw + .2, .66, hd + .2], null, L); p.add('rod', '#e0b57e', [0, .62, 0], [hw + .06, .06, hd + .06]); p.add('stick', '#8a5532', [-hw * .5, .3, hd + .18], [.05, .4, .05]); p.add('stick', '#8a5532', [hw * .3, .24, hd + .2], [.05, .3, .05]); }
   else if (kind === 'platform') { for (i = -2; i <= 2; i++) p.add('stick', i % 2 ? '#c98a48' : '#d99a55', [0, .18, i * hd / 2.1], [.13, hw * 2 + .7, .13], [0, i * .05, Math.PI / 2], L); for (i = -2; i <= 2; i++) p.add('stick', i % 2 ? '#d99a55' : '#c98a48', [i * hw / 2.1, .4, 0], [.13, hd * 2 + .5, .13], [Math.PI / 2, 0, i * .06], L); }
@@ -60,6 +61,9 @@ S3.nest = function (kind, n) { var key = kind + n; if (nests[key]) return nests[
   var g = p.geo(); g.top = top; g.w = hw * 2 + .5; g.d = hd * 2; return nests[key] = g; };
 // an egg: 1 = the width of a place
 S3.egg = function () { var g = new T.SphereGeometry(.37, 14, 10), P = g.attributes.position; for (var i = 0; i < P.count; i++) { var y = P.getY(i); P.setY(i, y * 1.28); if (y > 0) { var s = 1 - y * .42; P.setX(i, P.getX(i) * s); P.setZ(i, P.getZ(i) * s); } } g.computeVertexNormals(); var p = new Pile(); p.add(g, '#ffffff', [0, .4, 0], [1, 1, 1], null, .075); g.dispose(); return p.geo(); };
+
+// a free place: the outline of an egg in dashes, turned to the eye, so I can count what still fits
+S3.hole = function (elev) { var p = new Pile(), n = 9, c = Math.cos(elev), s = Math.sin(elev), at = function (a, k) { var y = .42 + Math.sin(a) * .44 * k, x = Math.cos(a) * .31 * k * (Math.sin(a) > 0 ? 1 - Math.sin(a) * .22 : 1); return [x, y * c + .06, .2 - y * s]; }; for (var i = 0; i < n; i++) { var a = i / n * 6.2832, b = a + .42; p.quad(at(a, .84), at(a, 1.1), at(b, 1.1), at(b, .84), '#54402f', [0, 1, 0]); } return p.geo(); };
 
 // ---------- plants and things. (x, y, z) = the foot, k = height
 S3.tree = function (p, x, y, z, k, n, line) { var st = '#7fa86a', c = [['#b4d99c', '#a5cf8c'], ['#c0e0a8', '#b1d698'], ['#a3cc90', '#94c080']][n % 3];
