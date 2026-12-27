@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "wickdeep",
+  "title": "Foes as printed",
+  "items": [
+   "Ghouls, elite monks and two bosses now hit as the printed cards say",
+   "The road maps are still our own; we are redrawing them from the printed ones"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "twin-thrones",
   "title": "One wonder corrected",
   "items": [
