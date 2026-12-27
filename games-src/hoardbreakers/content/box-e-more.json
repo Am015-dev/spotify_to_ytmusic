@@ -1,0 +1,22 @@
+{
+ "box": "e",
+ "note": "Additions to box-e.json from the second web search (round 13, worker G). Unread = \"?\".",
+ "encounters": [
+  {"no": [173], "key": "e-encounter-173", "type": "event", "copies": 1,
+   "lines": ["only if the village tile is in play: a new monster on each empty monster symbol and ambush square of that tile", "otherwise: no effect (reading of the quoted condition)"],
+   "addedAfter": "adventure 4",
+   "source": "forum thread quoted by a search engine (second hand, one source; the page itself refuses reading); added after adventure 4 matches box-e.json adventure 4"}
+ ],
+ "treasureDeck": {"start": {"no": "121-150", "count": 30}, "advanced": {"no": "198-213", "count": 16}, "kinds": ["fortune", "item"],
+   "source": "counts 30 and 16 from a fan wiki summary, number ranges inferred from box-e.json: so 121-126 and 140-141 are start-deck treasures, 213 is an advanced-deck treasure"},
+ "treasures": [
+  {"no": [121, 122, 123, 124, 125, 126], "type": "?", "lines": "?", "price": "?"},
+  {"no": [140, 141], "type": "?", "lines": "?", "price": "?"},
+  {"no": [213], "type": "?", "lines": "?", "price": "?"}
+ ],
+ "advancement": {"kinds": ["heal 2", "recharge", "+1 damage", "reroll", "+2 to hit"], "each": 4, "buyWith": "gold", "price": "? (printed on each token)",
+   "priceRule": "each purchase of a kind raises the price of the next token of that kind", "afterAdventure10": 1500,
+   "source": "rule book as quoted by search results; box-e.json campaign"},
+ "levels": {"max": 2, "level3": "none", "level4": "none",
+   "source": "hero cards have a level 1 side and a level 2 side (review page, photo of hero cards); no level 3 or 4 found for this box. A fan wiki formula (target level x 1000 gold) is about the series in general and is not used."}
+}

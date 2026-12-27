@@ -5865,8 +5865,10 @@ function sfx(kind) {
   } catch (e) { }
 }
 // ---------------------------------------------------------------- hex geometry
+var VALE = null, VK = 1, KY = 1;   // ?look=3d (valley3d.js): VALE draws the country under the map, seen at a slant: heights on the map times VK; KY = the same for corners while drawMap draws
+function mpix(c) { var p = pix(c); p[1] *= VK; return p; }   // a cell on my map (pix: everywhere else)
 function pix(c) { var p = WM.pk(c); return [SZ * SQ3 * (p[0] + p[1] / 2), SZ * 1.5 * p[1]]; }
-function corner(x, y, s, j) { var a = (30 - 60 * j) * Math.PI / 180; return [x + s * Math.cos(a), y - s * Math.sin(a)]; }
+function corner(x, y, s, j) { var a = (30 - 60 * j) * Math.PI / 180; return [x + s * Math.cos(a), y - s * KY * Math.sin(a)]; }
 function poly(x, y, s, js) { return js.map(function (j) { var p = corner(x, y, s, ((j % 6) + 6) % 6); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
 // a hex tile (placed or in the market) as SVG at (x,y), size s
 function tileSvg(tile, x, y, s, rot, opt) {
@@ -6148,12 +6150,13 @@ function undoTake() { if (!UI.undo || !tutOK({ what: 'undo' })) return; G = UI.u
 // ---------------------------------------------------------------- pan and zoom
 function boardWH() { var b = $('#board'); return [b.clientWidth || 390, b.clientHeight || 500]; }
 // the part of the board that is free: the name of a rival's valley takes the top band, on a phone on its side the icons do
-function safeRect() { var wh = boardWH(), top = UI.view !== meSeat() ? 46 : innerWidth > innerHeight && innerWidth < 1000 ? $('.gx-bar').getBoundingClientRect().bottom + 4 : 8, r = wh[0] - 8; return { l: 8, t: top, r: r, b: Math.max(top + 120, wh[1] - 8), rw: r, zt: 1e9 }; }
+function safeRect() { var wh = boardWH(), top = UI.view !== meSeat() ? 46 : innerWidth > innerHeight && innerWidth < 1000 ? $('.gx-bar').getBoundingClientRect().bottom + 4 : 8, r = wh[0] - 8; if (VK < 1) top += innerWidth < 1000 ? 12 : 44;   // 3D: room for what stands on the top row, and for Place above it
+  return { l: 8, t: top, r: r, b: Math.max(top + 120, wh[1] - 8), rw: r, zt: 1e9 }; }
 var HEX_MIN = 44;   // px across: faces read, a finger hits; past that the board pans and edge arrows point to spots outside
 // The camera holds still: a valley keeps its place and size as long as the whole valley and every open spot are in view. now = no glide; force = frame it afresh.
 function fitView(now, force) {
   if (!G) return; var env = G.seats[UI.view].env, cells = Object.keys(env), all = cells.concat(G.over ? [] : WM.spots(env)), sr = safeRect(), hw = SZ * SQ3 / 2, P = UI.pans || (UI.pans = {}), old = P[UI.view];
-  function box(list) { var b = { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 }; list.forEach(function (c) { var p = pix(c); b.x0 = Math.min(b.x0, p[0] - hw); b.x1 = Math.max(b.x1, p[0] + hw); b.y0 = Math.min(b.y0, p[1] - SZ); b.y1 = Math.max(b.y1, p[1] + SZ); }); return b; }
+  function box(list) { var b = { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 }; list.forEach(function (c) { var p = mpix(c); b.x0 = Math.min(b.x0, p[0] - hw); b.x1 = Math.max(b.x1, p[0] + hw); b.y0 = Math.min(b.y0, p[1] - SZ); b.y1 = Math.max(b.y1, p[1] + SZ); }); return b; }
   var b = box(all), aw = sr.r - sr.l, ah = sr.b - sr.t, t = old;
   if (!now && !force && UI.userPan) { edgeArrows(); return; }
   if (force || !old || b.x0 * old.z + old.tx < sr.l - 1 || b.x1 * old.z + old.tx > sr.r + 1 || b.y0 * old.z + old.ty < sr.t - 1 || b.y1 * old.z + old.ty > sr.b + 5) {
@@ -6172,7 +6175,7 @@ function edgeArrows() {
   var h = ''; if (G && G.stage === 'tile' && UI.view === G.cur && !G.seats[G.cur].ai && !UI.ghost) {
     var sr = safeRect(), p = UI.pan, rr = SZ * p.z * 0.75, side = { l: [], r: [], t: [], b: [] };
     var seen = [], part = [], placed = [];   // spots on screen (and partly on screen): an arrow never sits on one of them, nor on another arrow
-    WM.spotsFor(G.seats[UI.view].env, G.hold.tile).forEach(function (c) { var q = pix(c), x = p.tx + q[0] * p.z, y = p.ty + q[1] * p.z; seen.push([x, y]);
+    WM.spotsFor(G.seats[UI.view].env, G.hold.tile).forEach(function (c) { var q = mpix(c), x = p.tx + q[0] * p.z, y = p.ty + q[1] * p.z; seen.push([x, y]);
       var hw = SZ * SQ3 / 2 * p.z - 2, hh = SZ * p.z * 0.75;   // any real part of the spot outside the safe area counts as hidden (the pointed tips may touch the edge)
       if (x - hw < sr.l) side.l.push([x, y, c]); else if (x + hw > (y + hh < sr.zt ? sr.rw : sr.r)) side.r.push([x, y, c]); else if (y - hh < sr.t) side.t.push([x, y, c]); else if (y + hh > sr.b) side.b.push([x, y, c]); else seen.push([x, y]); if (x + hw > sr.l && x - hw < sr.r && y + hh > sr.t && y - hh < sr.b) part.push([x, y]); });
     function free(x, y) { return placed.every(function (v) { return v[0] + 46 < x || v[0] > x + 46 || v[1] + 46 < y || v[1] > y + 46; }) && seen.concat(part).every(function (v) { return v[0] < x - rr || v[0] > x + 44 + rr || v[1] < y - rr || v[1] > y + 44 + rr; }); }
@@ -6191,16 +6194,17 @@ function nearTarget(x, y) {
   else if (G.stage === 'tile' && quickTok()) L = Object.keys(env).filter(quickTarget).concat(ghostTakes() ? [UI.ghost.c] : []);
   else if (G.stage === 'tok') L = WM.tokSpots(env, G.hold.tok);
   var r = $('#board').getBoundingClientRect(), p = UI.pan, best = null, bd = Math.max(26, SZ * SQ3 * p.z * 0.75);
-  L.forEach(function (c) { var q = pix(c), d = Math.hypot(r.left + p.tx + q[0] * p.z - x, r.top + p.ty + q[1] * p.z - y); if (d < bd) { bd = d; best = c; } });
+  L.forEach(function (c) { var q = mpix(c), d = Math.hypot(r.left + p.tx + q[0] * p.z - x, r.top + p.ty + q[1] * p.z - y); if (d < bd) { bd = d; best = c; } });
   return best ? [best, spot] : null;
 }
-function panTo(c) { var q = pix(c), sr = safeRect(), p = UI.pan; p.tx = (sr.l + sr.r) / 2 - q[0] * p.z; p.ty = (sr.t + sr.b) / 2 - q[1] * p.z; applyPan(); }
-function applyPan() { document.documentElement.classList.toggle('wm-panned', !!UI.userPan); var v = $('#vp'); if (v) v.setAttribute('transform', 'translate(' + UI.pan.tx.toFixed(1) + ',' + UI.pan.ty.toFixed(1) + ') scale(' + UI.pan.z.toFixed(3) + ')'); clearTimeout(UI.eaT); UI.eaT = setTimeout(edgeArrows, 60);
+function panTo(c) { var q = mpix(c), sr = safeRect(), p = UI.pan; p.tx = (sr.l + sr.r) / 2 - q[0] * p.z; p.ty = (sr.t + sr.b) / 2 - q[1] * p.z; applyPan(); }
+function applyPan() { document.documentElement.classList.toggle('wm-panned', !!UI.userPan); var v = $('#vp'); if (v) v.setAttribute('transform', 'translate(' + UI.pan.tx.toFixed(1) + ',' + UI.pan.ty.toFixed(1) + ') scale(' + UI.pan.z.toFixed(3) + ')'); if (VALE) VALE.view(); clearTimeout(UI.eaT); UI.eaT = setTimeout(edgeArrows, 60);
   gbarPlace(); }
 // Turn and Place lie beside the tile, on the side that looks away from the valley: never on a tile I might want to tap
 function gbarPlace() {
-  var gb = $('#gbar'); if (!gb || !UI.ghost || !G || !gb.firstChild) return; var P = UI.pan, q = pix(UI.ghost.c), x = q[0] * P.z + P.tx, y = q[1] * P.z + P.ty, R = SZ * P.z, wh = boardWH(), w = gb.offsetWidth, h = gb.offsetHeight;
-  var env = G.seats[G.cur].env, C = Object.keys(env).map(function (c) { var p = pix(c); return [p[0] * P.z + P.tx, p[1] * P.z + P.ty]; });
+  var gb = $('#gbar'); if (!gb || !UI.ghost || !G || !gb.firstChild) return; var P = UI.pan, q = mpix(UI.ghost.c), x = q[0] * P.z + P.tx, y = q[1] * P.z + P.ty, R = SZ * P.z, wh = boardWH(), w = gb.offsetWidth, h = gb.offsetHeight;
+  var env = G.seats[G.cur].env, C = Object.keys(env).map(function (c) { var p = mpix(c); return [p[0] * P.z + P.tx, p[1] * P.z + P.ty]; });
+  if (VK < 1) WM.spotsFor(env, G.hold.tile).forEach(function (c) { var p = mpix(c); if (c !== UI.ghost.c) C.push([p[0] * P.z + P.tx, p[1] * P.z + P.ty]); });   // in 3D the open spots carry their reason too: keep off them
   var best = null; [[x - R - w - 6, y - h / 2], [x + R + 6, y - h / 2], [x - w / 2, y - R - h - 6], [x - w / 2, y + R + 6]].forEach(function (o) {
     var l = Math.max(4, Math.min(wh[0] - w - 4, o[0])), t = Math.max(4, Math.min(wh[1] - h - 4, o[1])), bad = Math.abs(l - o[0]) + Math.abs(t - o[1]);
     C.forEach(function (c) { var dx = Math.max(l - c[0], 0, c[0] - l - w), dy = Math.max(t - c[1], 0, c[1] - t - h), d = Math.hypot(dx, dy); if (d < R * 0.86) bad += R - d; });
@@ -6231,29 +6235,29 @@ function zoomAt(f, cx, cy) { var p = UI.pan, z = Math.max(0.3, Math.min(2.6, p.z
 })();
 // ---------------------------------------------------------------- rendering
 function drawMap() {
-  if (!G) return; var s = G.seats[UI.view], env = s.env, mine = myTurn(), out = '';
+  if (!G) return; var V3 = VALE && VALE.ready(); KY = VK; var s = G.seats[UI.view], env = s.env, mine = myTurn(), out = '';
   var lit = UI.lit && UI.lit.until > Date.now() ? UI.lit.cells : [];
   if (UI.whyA) { var wi = {}; WM.scoreAnimal(env, UI.whyA, wi, csetE(env, UI.whyA)); lit = lit.concat(wi.lit || []); }   // the card's scoring groups stay lit while its why is open
   var hon = hintsOn(), pv = mine && hon ? pvNow() : null, pvl = pv ? pv.lit : [], brk = pv && pv.broke || [], bad = '';
   var an1 = UI.anim && UI.anim.until > Date.now() ? UI.anim : null, neg = null;
   var keys = Object.keys(env).sort(function (a, b) { return WM.pk(a)[1] - WM.pk(b)[1]; });
   keys.forEach(function (c) {
-    var x = env[c], p = pix(c), tgt = mine && (G.stage === 'tok' || (G.stage === 'tile' && UI.ghost && quickTok())) && WM.takes(env, c, G.hold.tok), isLast = G.last && G.last.seat === UI.view && (G.last.tile === c);
-    if (tgt && hon) { var tq = pvTok(env, c, G.hold.tok), tv = tq.d; if (tv < 0 && (!neg || tv < neg.d)) neg = { d: tv, c: c, parts: tq.parts }; bad += pvBadge(p[0] + SZ * 0.5, p[1] - SZ * 0.55, tv, c); }
-    out += '<g class="hx' + (tgt ? ' tgt' : '') + (lit.indexOf(c) >= 0 ? ' lit' : '') + (pvl.indexOf(c) >= 0 ? ' pvlit' : '') + (brk.indexOf(c) >= 0 ? ' pvbrk' : '') + (isLast ? ' last' : '') + (an1 && an1.c === c && an1.k === 'drop' ? ' drop' : '') + '" data-c="' + c + '">' + tileSvg(x, p[0], p[1], SZ - 1, x.rot, { tok: x.tok, map: 1, hop: an1 && an1.c === c && an1.k === 'hop' }) + (tgt ? '<polygon class="ring" points="' + poly(p[0], p[1], SZ - 4, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + (ringed(UI.view).indexOf(c) >= 0 ? '<polygon class="nwr" points="' + poly(p[0], p[1], SZ - 3, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + '</g>';
+    var x = env[c], p = mpix(c), tgt = mine && (G.stage === 'tok' || (G.stage === 'tile' && UI.ghost && quickTok())) && WM.takes(env, c, G.hold.tok), isLast = G.last && G.last.seat === UI.view && (G.last.tile === c);
+    if (tgt && hon) { var tq = pvTok(env, c, G.hold.tok), tv = tq.d; if (tv < 0 && (!neg || tv < neg.d)) neg = { d: tv, c: c, parts: tq.parts }; bad += pvBadge(p[0] + SZ * (V3 ? 0.32 : 0.5), p[1] - SZ * 0.55, tv, c); }
+    out += '<g class="hx' + (tgt ? ' tgt' : '') + (lit.indexOf(c) >= 0 ? ' lit' : '') + (pvl.indexOf(c) >= 0 ? ' pvlit' : '') + (brk.indexOf(c) >= 0 ? ' pvbrk' : '') + (isLast ? ' last' : '') + (an1 && an1.c === c && an1.k === 'drop' ? ' drop' : '') + '" data-c="' + c + '">' + (V3 ? VALE.tile(p[0], p[1]) + (x.way ? waySvg(x.way, p[0], p[1] - 3, 26) : '') : tileSvg(x, p[0], p[1], SZ - 1, x.rot, { tok: x.tok, map: 1, hop: an1 && an1.c === c && an1.k === 'hop' })) + (tgt ? '<polygon class="ring" points="' + poly(p[0], p[1], SZ - 4, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + (ringed(UI.view).indexOf(c) >= 0 ? '<polygon class="nwr" points="' + poly(p[0], p[1], SZ - 3, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + '</g>';
   });
-  if (!(mine && G.stage === 'tile') && !G.over) out = WM.spots(env).map(function (c) { var p = pix(c); return '<polygon class="plot" points="' + poly(p[0], p[1], SZ - 1, [0, 1, 2, 3, 4, 5]) + '"/>'; }).join('') + out;   // the empty plots around the valley always show
+  if (!(mine && G.stage === 'tile') && !G.over) out = WM.spots(env).map(function (c) { var p = mpix(c); return '<polygon class="plot" points="' + poly(p[0], p[1], SZ - 1, [0, 1, 2, 3, 4, 5]) + '"/>'; }).join('') + out;   // the empty plots around the valley always show
   if (mine && G.stage === 'tile') {
-    var sb = {}, open = WM.spotsFor(env, G.hold.tile); if (hon) open.forEach(function (c) { sb[c] = pvSpot(env, c).d; });
-    open.forEach(function (c) { if (UI.ghost && UI.ghost.c === c) return; var p = pix(c); out += '<polygon class="spot' + (UI.hov === c ? ' hov' : '') + '" data-c="' + c + '" points="' + poly(p[0], p[1], SZ - 1, [0, 1, 2, 3, 4, 5]) + '"/>'; if (hon) bad += pvBadge(p[0], p[1], sb[c], c, 1, 0); });
-    if (UI.ghost) { var p = pix(UI.ghost.c), gt = quickTok() && ghostTakes(); out += '<g class="ghost' + (gt ? ' tgt' : '') + '" data-c="' + UI.ghost.c + '">' + tileSvg(G.hold.tile, p[0], p[1], SZ - 1, UI.ghost.rot) + '<polygon class="gring" points="' + poly(p[0], p[1], SZ + 2, [0, 1, 2, 3, 4, 5]) + '"/>' + (gt ? '<polygon class="ring" points="' + poly(p[0], p[1], SZ - 4, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + '</g>'; }
+    var sb = {}, open = WM.spotsFor(env, G.hold.tile); if (hon) open.forEach(function (c) { sb[c] = pvSpot(env, c); });
+    open.forEach(function (c) { if (UI.ghost && UI.ghost.c === c) return; var p = mpix(c); out += '<polygon class="spot' + (UI.hov === c ? ' hov' : '') + '" data-c="' + c + '" points="' + poly(p[0], p[1], SZ - 1, [0, 1, 2, 3, 4, 5]) + '"/>'; if (hon) if (V3) bad = VALE.badge(env, p, sb[c], c) + bad; else bad += pvBadge(p[0], p[1], sb[c].d, c, 1, 0); });
+    if (UI.ghost) { var p = mpix(UI.ghost.c), gt = quickTok() && ghostTakes(); out += '<g class="ghost' + (gt ? ' tgt' : '') + '" data-c="' + UI.ghost.c + '">' + (V3 ? VALE.tile(p[0], p[1]) : tileSvg(G.hold.tile, p[0], p[1], SZ - 1, UI.ghost.rot)) + '<polygon class="gring" points="' + poly(p[0], p[1], SZ + 2, [0, 1, 2, 3, 4, 5]) + '"/>' + (gt ? '<polygon class="ring" points="' + poly(p[0], p[1], SZ - 4, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + '</g>'; }
   }
   var wh = boardWH();
-  pvl.forEach(function (c) { var q = pix(c); bad = '<polygon class="pvring" points="' + poly(q[0], q[1], SZ - 3, [0, 1, 2, 3, 4, 5]) + '"/>' + bad; });
-  brk.forEach(function (c) { var q = pix(c); bad = '<polygon class="pvring brk" points="' + poly(q[0], q[1], SZ - 3, [0, 1, 2, 3, 4, 5]) + '"/>' + bad; });
-  if (UI.ghost && mine && hon && G.stage === 'tile') { var gp = pix(UI.ghost.c); bad += pvBadge(gp[0], gp[1] - SZ * 0.62, pv ? pv.d : 0, UI.ghost.c, 0, 1); }
+  pvl.forEach(function (c) { var q = mpix(c); bad = '<polygon class="pvring" points="' + poly(q[0], q[1], SZ - 3, [0, 1, 2, 3, 4, 5]) + '"/>' + bad; });
+  brk.forEach(function (c) { var q = mpix(c); bad = '<polygon class="pvring brk" points="' + poly(q[0], q[1], SZ - 3, [0, 1, 2, 3, 4, 5]) + '"/>' + bad; });
+  if (UI.ghost && mine && hon && G.stage === 'tile') { var gp = mpix(UI.ghost.c); bad += pvBadge(gp[0], gp[1] - SZ * 0.62, pv ? pv.d : 0, UI.ghost.c, 0, 1); }
   $('#map').innerHTML = terrainDefs() + '<rect class="bgr" x="0" y="0" width="' + wh[0] + '" height="' + wh[1] + '" fill="transparent"/><g id="vp">' + out + '<g class="pvbs">' + bad + '</g></g>';
-  UI.negT = neg; renderLine(pv);
+  KY = 1; if (V3) VALE.lay(); UI.negT = neg; renderLine(pv);
   $('#map').setAttribute('viewBox', '0 0 ' + wh[0] + ' ' + wh[1]); applyPan();
   $('#map').classList.toggle('dimtok', mine && G.stage === 'tok' && WM.tokSpots(env, G.hold.tok).length > 0);
   if (UI.tut && typeof tutDraw === 'function') tutDraw();   // the guided tutorial's glow survives map-only redraws
@@ -6454,7 +6458,7 @@ function showBig(kind, obj, tok) {
     if (!G || G.stage !== 'tile') return null;
     var r = $('#board').getBoundingClientRect(); if (y > r.bottom + 10) return null;
     var bx = x - r.left, by = y - r.top, z = UI.pan, best = null, bd = 1e9;
-    WM.spotsFor(G.seats[G.cur].env, G.hold.tile).forEach(function (c) { var p = pix(c), dx = p[0] * z.z + z.tx - bx, dy = p[1] * z.z + z.ty - by, dd = Math.sqrt(dx * dx + dy * dy); if (dd < bd) { bd = dd; best = c; } });
+    WM.spotsFor(G.seats[G.cur].env, G.hold.tile).forEach(function (c) { var p = mpix(c), dx = p[0] * z.z + z.tx - bx, dy = p[1] * z.z + z.ty - by, dd = Math.sqrt(dx * dx + dy * dy); if (dd < bd) { bd = dd; best = c; } });
     return bd < SZ * z.z * 1.35 ? best : null;
   }
   document.addEventListener('pointerdown', function (e) {
@@ -6472,7 +6476,7 @@ function showBig(kind, obj, tok) {
     }
     if (e.cancelable) e.preventDefault();
     var c = spotAt(e.clientX, e.clientY - LIFT), z = UI.pan;
-    if (c) { var r = $('#board').getBoundingClientRect(), p = pix(c); d.f.style.left = (r.left + p[0] * z.z + z.tx) + 'px'; d.f.style.top = (r.top + p[1] * z.z + z.ty) + 'px'; }
+    if (c) { var r = $('#board').getBoundingClientRect(), p = mpix(c); d.f.style.left = (r.left + p[0] * z.z + z.tx) + 'px'; d.f.style.top = (r.top + p[1] * z.z + z.ty) + 'px'; }
     else { d.f.style.left = e.clientX + 'px'; d.f.style.top = (e.clientY - LIFT) + 'px'; }
     d.f.classList.toggle('snap', !!c);
     if (c !== UI.hov) { UI.hov = c; if (c) sfx('tap'); drawMap(); }
@@ -8220,6 +8224,16 @@ const BXP = (() => {
 
 </script>
 <script>
+/* ?look=3d: my landscape as a piece of country in 3D (trial, off by default). This little piece is all that every player loads: it fetches
+   models/valley3d.js (three + valley3d.js + country3d.js, joined by build.py) only when the address asks for it. No WebGL, no file: today's map stays. */
+(function () {
+  if (new URLSearchParams(location.search).get('look') !== '3d') return;
+  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
+  var s = document.createElement('script'); s.src = 'models/valley3d.js?v=a195cb5a'; s.async = true; document.head.appendChild(s);
+})();
+
+</script>
+<script>
 /* Wildmark game state for the dev bug notes (shell/gx-devreport.js). Dev builds only (?dev=1); returns at once otherwise. */
 (function () {
   var q = new URLSearchParams(location.search);
@@ -8265,7 +8279,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'a661928a8f7aa4aa5dc6b0004b15886c', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '9f2f2f8bfe64bfc18ab1fc591cd55188', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
