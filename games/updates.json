@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "sands-of-qamar",
+  "title": "One djinn corrected",
+  "items": [
+   "The promo djinn of the extras is worth 5 points",
+   "The gold on both wish cards was compared: as printed",
+   "Majlis counts only your other djinns"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "eternal-decks",
   "title": "Solo story as printed",
   "items": [
@@ -309,16 +320,6 @@
   "items": [
    "The claw pack holds the eight printed claws: each one you play in a fight hits harder",
    "Our own second box with four heroes is out, and the second chapter has a printed boss"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "sands-of-qamar",
-  "title": "Two last numbers found",
-  "items": [
-   "The promo djinn of the extras is worth 5 points",
-   "The gold on both wish cards was compared: as printed"
   ],
   "check": ""
  },

@@ -1891,7 +1891,7 @@ const DJINNS=[
  {k:'fath',s:'Claim a tile where only people stand.',u:'claim tile',n:'Fath',vp:4,cost:'EEF',x:'Place a camel on a tile that holds only people.'},
  // promos
  {k:'amir',s:'1 coin when you take Advisors, 2 when a rival does.',n:'Amir',vp:6,cost:null,set:'promos',x:'Each time Advisors are taken: 1 coin to you if yours, 2 if a rival\'s.'},
- {k:'majlis',s:'Each of your djinns, this one too, is worth 5 more points.',n:'Majlis',vp:5,cost:null,set:'promos',x:`At the end, every djinn you own, this one too, earns ${DJN.majlis} extra points.`,},
+ {k:'majlis',s:'Each of your other djinns is worth 5 more points.',n:'Majlis',vp:5,cost:null,set:'promos',x:`At the end, every other djinn you own earns ${DJN.majlis} extra points.`,},
  {k:'dukkan',s:'Take a good whenever a rival ends on a market tile.',n:'Dukkan',vp:0,cost:null,set:'promos',x:'When a rival finishes on a Bazaar you take a good.'},
  // Crafters expansion
  {k:'jawhar',s:'Each precious item is worth 3 more points.',n:'Jawhar',vp:6,cost:null,set:'artisans',x:`Each precious item you hold earns ${DJN.jawhar} extra points.`,},
@@ -2258,7 +2258,7 @@ function scoreOf(p){const s={coins:p.coins,advisors:0,sages:0,crafters:0,djinns:
   s.sages=p.el*(hasDj(p,'hikma')?DJN.hikma:2);
   if(G.ex.artisans){const most=G.pl.every(q=>q.art<=p.art);s.crafters=p.art*(most?3:2)+(hasDj(p,'sana')?DJN.sana*p.art:0);
     for(const k of p.items)if(ITEMS[k].kind==='precious')s.items+=ITEMS[k].vp+(hasDj(p,'jawhar')?DJN.jawhar:0)}
-  for(const k of p.dj)s.djinns+=DJ[k].vp;s.djinns+=THIEFVP*p.thieves.length;if(hasDj(p,'majlis'))s.djinns+=DJN.majlis*p.dj.length;
+  for(const k of p.dj)s.djinns+=DJ[k].vp;s.djinns+=THIEFVP*p.thieves.length;if(hasDj(p,'majlis'))s.djinns+=DJN.majlis*(p.dj.length-1);
   let cities=0;for(const t of G.board){const own=owner(t);if(own!==p.i)continue;if(t.k==='city')cities++;else s.tiles+=t.v;const dbl=G.ex.sultan&&lakeNear(t.i)?2:1;s.palms+=t.palm*(hasDj(p,'nakhla')?DJN.nakhla:3)*dbl;s.palaces+=t.pal*5*dbl;
     if(t.tent===p.i)s.tiles+=AROUND(t.i).filter(j=>!G.board[j].blue&&!G.board[j].block).length}
   if(cities)s.cities=CITYVP(cities);
@@ -2300,7 +2300,7 @@ function outcomes(s,cap){const t=G.board[s];const hand=t.m.slice();const saved=t
   rec(s,-1,L);t.m=saved;return Object.values(res)}
 function goodsGain(p,cards){const base=goodsBest(p);const q=Object.assign({},p,{res:p.res.concat(cards.filter(r=>r!=='fakir')),fk:p.fk+cards.filter(r=>r==='fakir').length});return goodsBest(q)-base+cards.filter(r=>r==='fakir').length*1.2}
 function djValue(p,k){const d=DJ[k];let v=d.vp;const left=Math.max(1,12-G.round*1.2);
-  if(d.cost)v+=Math.min(6,left*.6);if(k==='nakhla')v+=G.board.filter(t=>owner(t)===p.i).reduce((a,t)=>a+t.palm*2,0)+2;if(k==='wazira')v+=p.vz*2+2;if(k==='hikma')v+=p.el*2+2;if(k==='zarifa')v+=Math.floor(p.fk/2)*3;if(k==='majlis')v+=DJN.majlis*(p.dj.length+1);if(k==='hafiz')v-=2;   // nine points, but the power only wards
+  if(d.cost)v+=Math.min(6,left*.6);if(k==='nakhla')v+=G.board.filter(t=>owner(t)===p.i).reduce((a,t)=>a+t.palm*2,0)+2;if(k==='wazira')v+=p.vz*2+2;if(k==='hikma')v+=p.el*2+2;if(k==='zarifa')v+=Math.floor(p.fk/2)*3;if(k==='majlis')v+=DJN.majlis*p.dj.length;if(k==='hafiz')v-=2;   // nine points, but the power only wards
   if(['harith','qasra','khanjar','tariq','amir','dafa','amani'].includes(k))v+=left*.8;return v}
 function bestSummon(p){let b=null,bv=-1e9;for(const k of G.djRow)for(const pay of summonPays(p)){const cost=pay.el*2+pay.fk*1.5;const v=djValue(p,k)-cost;if(v>bv){bv=v;b={k,pay}}}return {b,v:bv}}
 function vizierValue(p,n){const others=G.pl.filter(q=>q.i!==p.i);let v=n*(hasDj(p,'wazira')?DJN.wazira:1);for(const q of others){const before=q.vz<p.vz,after=q.vz<p.vz+n;if(!before&&after)v+=10*(G.round>3?1:.7);else if(!after&&q.vz-p.vz<=n+2)v+=2}return v}
@@ -4454,7 +4454,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '59aead74adb2d4e1ab96c7bab6b56b44', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '3c0fe062627c854173d67e3c609fad9a', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
