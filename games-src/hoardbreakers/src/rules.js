@@ -160,6 +160,19 @@ row(rbHero('tailor'), 'In the town', 'Sell things for their price, hand things a
 row(rbItem('dt-re'), 'Advance tokens', 'From level 2 on. Each works once in every adventure. The next one of a kind costs 100 more, there are six.'),
 ['line', 'Win, and the piles change: with 2 surges left another way than with fewer. Who stayed at home gets 200 gold.'],
 ['note', 'Lost? Shop, and try the same adventure again.']] },
+{ id: 'peak', title: 'The Upside-down Peak', blocks: [
+['line', 'The fifth box. Switch it on under <b>Boxes and cards</b>. Traps and eyes work as in The Four Quarrels.'],
+row(function () { return rbDraw().img('Qf-weakt', function () { return HB2.thingOf('f-weakt'); }, 'thg'); }, 'Weakened', 'Every mark is a hit point nobody can heal. Losing a condition takes one mark off, a surge takes all.'),
+row(rbCard('encounter', 'rune-road'), 'Runes', 'A good and a bad side. A die or a card says which one counts. Many last until your next surge.'),
+row(rbCard('encounter', 'tr2-fire-spouts'), 'Trap cards', 'Six trap tokens bring one. It lies on its tile and among your monsters, and works every turn. There, instead of a blow: 11 or more ends it.'),
+row(rbItem('sp2-lightning'), 'Spells', 'A monster that casts turns over spells until one is on its card.'),
+row(function () { return rbDraw().img('Qf-chestt', function () { return HB2.thingOf('f-chestt'); }, 'thg'); }, 'Chests', 'End a turn on its space: draw two treasures, keep one.'),
+row(function () { return rbDraw().img('Qf-ambush', function () { return HB2.thingOf('f-ambush'); }, 'thg'); }, 'Ambush spaces', 'Some cards bring a monster to the nearest empty one.')] },
+{ id: 'peak2', title: 'The story of the Peak', blocks: [
+row(rbHero('drummer'), 'Levels', 'Level 2 for 2000 gold, level 3 for 3000 from the fifth adventure on: more hit points, a better surge, more cards. Level 4 is not in the game.'),
+row(rbItem('ft-re'), 'Advance tokens', 'Twenty in all, each with its own price. Never more of them than your level.'),
+row(rbItem('f-draught'), 'The market', 'After every adventure four cards of the treasures are turned over. From the ninth on nobody buys or sells things.'),
+['note', 'Lost? You keep what you found, and begin with one surge more, up to four. Won without a surge? One less.']] },
 { id: 'edges', title: 'Closed edges, cracks, allies', blocks: [
 row(function () { return rbDraw().img('Qhwallp', function () { return HB2.thingOf('hwallp'); }); }, 'Closed for good', 'No tile is laid at such an edge any more.'),
 row(function () { return rbDraw().img('Qhriftp', function () { return HB2.thingOf('hriftp'); }); }, 'A crack', 'Monsters come out. Stand at that edge and close it by 1, instead of a walk. It takes as many as there are heroes.'),
