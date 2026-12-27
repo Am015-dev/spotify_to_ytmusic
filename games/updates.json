@@ -1,6 +1,85 @@
 [
  {
   "date": "2026-12-27",
+  "game": "sunglaze",
+  "title": "A 3D table on the laptop",
+  "items": [
+   "Our own tools, secret orders and surprise rules are out",
+   "All boards and tiles were compared: every number is as printed",
+   "The market sells looks only; coins spent on tools are back",
+   "Blue and red tiles can wear a second pattern",
+   "It is only a look: switch it on under Boxes and cards",
+   "The table is now in 3D on the laptop. The phone keeps the flat table."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "onyx-atelier",
+  "title": "A jewel case in 3D",
+  "items": [
+   "New gems now fill the board in the printed order: down first, then clockwise",
+   "The line about a long rival turn fits on a phone",
+   "The table is now in 3D, on the phone and the laptop.",
+   "Stones that cannot join your pick fade clearly; those that can keep a gold ring."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "sands-of-qamar",
+  "title": "Arrows show your way",
+  "items": [
+   "The promo djinn of the extras is worth 5 points",
+   "The gold on both wish cards was compared: as printed",
+   "Majlis counts only your other djinns",
+   "While you walk, arrows point to the tiles you may step on next.",
+   "A tile you hold shows a large camel in your colour."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "wildhaven",
+  "title": "Clear reasons, every time",
+  "items": [
+   "The 8 redrawn park maps are in",
+   "Every animal, sponsor, project and final card was compared with the printed one",
+   "The Sea Wing waits until all its cards are found",
+   "Five new zoo maps, as printed",
+   "The Sea Wing box is complete: switch it on under Boxes and cards",
+   "Several cards corrected to the printed ones",
+   "The lessons speak at every step and point at the right thing.",
+   "Every choice can be reached on the phone, and you see the map before you start.",
+   "First game starts at once with the basic map, the base box and Easy.",
+   "The level choice is in view on the phone, and passed markers show both numbers.",
+   "An action you cannot play says why, and a card shows its real price.",
+   "The two markers now visibly meet at the end."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "crown-city-smash",
+  "title": "Buy is always in reach",
+  "items": [
+   "New: the mask box with its 18 challenge cards, as printed",
+   "New: 14 origin cards and four later single cards",
+   "The question about stealing a roll is easier to read",
+   "Eight new monsters, each with its own eight powers as printed",
+   "Two older powers corrected, and every new card has a picture",
+   "Last time: the mask box with 18 challenge cards",
+   "Ten secret powers of the five gift monsters corrected",
+   "Some react only to hearts lost to claws, some now wait for their condition",
+   "The help now tells you when a card wins the game.",
+   "Choices show their full text, and name tags say what each number means.",
+   "The city is a 3D model now, with your monster in the middle. Weak devices keep the drawn city.",
+   "The curse no longer covers the card you are buying."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "gloamwar",
   "title": "Every war reaches its end",
   "items": [
@@ -42,25 +121,6 @@
    "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
    "Both goals we were not sure about are right as they were",
    "The planet grows as a 3D landscape. Weak devices keep the drawn one."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "crown-city-smash",
-  "title": "The city in 3D",
-  "items": [
-   "New: the mask box with its 18 challenge cards, as printed",
-   "New: 14 origin cards and four later single cards",
-   "The question about stealing a roll is easier to read",
-   "Eight new monsters, each with its own eight powers as printed",
-   "Two older powers corrected, and every new card has a picture",
-   "Last time: the mask box with 18 challenge cards",
-   "Ten secret powers of the five gift monsters corrected",
-   "Some react only to hearts lost to claws, some now wait for their condition",
-   "The help now tells you when a card wins the game.",
-   "Choices show their full text, and name tags say what each number means.",
-   "The city is a 3D model now, with your monster in the middle. Weak devices keep the drawn city."
   ],
   "check": ""
  },
@@ -138,37 +198,6 @@
    "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
    "The plans of all 25 adventures match the printed book",
    "The boxes page says which two extra adventures are not public"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wildhaven",
-  "title": "A First game button",
-  "items": [
-   "The 8 redrawn park maps are in",
-   "Every animal, sponsor, project and final card was compared with the printed one",
-   "The Sea Wing waits until all its cards are found",
-   "Five new zoo maps, as printed",
-   "The Sea Wing box is complete: switch it on under Boxes and cards",
-   "Several cards corrected to the printed ones",
-   "The lessons speak at every step and point at the right thing.",
-   "Every choice can be reached on the phone, and you see the map before you start.",
-   "First game starts at once with the basic map, the base box and Easy.",
-   "The level choice is in view on the phone, and passed markers show both numbers."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "sunglaze",
-  "title": "Other tile looks",
-  "items": [
-   "Our own tools, secret orders and surprise rules are out",
-   "All boards and tiles were compared: every number is as printed",
-   "The market sells looks only; coins spent on tools are back",
-   "Blue and red tiles can wear a second pattern",
-   "It is only a look: switch it on under Boxes and cards"
   ],
   "check": ""
  },
@@ -439,27 +468,6 @@
    "Send goods to each other with the message birds",
    "Three rule mistakes in the solo story corrected",
    "In the second story for two, using a meeting your partner kept no longer stops the game."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "sands-of-qamar",
-  "title": "One djinn corrected",
-  "items": [
-   "The promo djinn of the extras is worth 5 points",
-   "The gold on both wish cards was compared: as printed",
-   "Majlis counts only your other djinns"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "onyx-atelier",
-  "title": "Refill as printed",
-  "items": [
-   "New gems now fill the board in the printed order: down first, then clockwise",
-   "The line about a long rival turn fits on a phone"
   ],
   "check": ""
  },

@@ -5,11 +5,13 @@ function fixSetup(s){s=s||UI.setup;if(!MISSIONS[s.job]||!jobList().includes(s.jo
 function preset(v){const s=UI.setup;if(v==='solo')s.seats=['human','ai','ai','ai','ai'];if(v==='hot')s.seats=['human','human','human','human','human'];if(v==='watch')s.seats=['ai','ai','ai','ai','ai'];s.picked=v;renderStart()}
 function seatMode(s){const k=s.seats.slice(0,s.np).filter(x=>x==='human').length;return k===0?'watch':k===1?'solo':'hot'}
 function endLesson(){if(window.GXST)try{GXST.close()}catch(e){}}   // a lesson and its card never outlive the way to the title or into a real game
-function showStart(){if(isClient()){hideStart();return}endLesson();$('#jobchip').hidden=true;clearTimeout(UI.aiT);UI.aiT=null;toldStop();UI.setup=UI.setup||defaultSetup();sndLoop('hum',true);musicSlot('tavern');$('#start').hidden=false;wideOff(false);renderStart();try{titleArt()}catch(e){}sndLoop('clock_loop',false)}
+function showStart(){if(UI.first)FG.toTitle();if(isClient()){hideStart();return}endLesson();$('#jobchip').hidden=true;clearTimeout(UI.aiT);UI.aiT=null;toldStop();UI.setup=UI.setup||defaultSetup();sndLoop('hum',true);musicSlot('tavern');$('#start').hidden=false;wideOff(false);renderStart();try{titleArt()}catch(e){}sndLoop('clock_loop',false)}
 // the table sizes itself on a big screen (tbl.js layoutTable); only the title uses the shared scale-up (gx-wide.js)
 function wideOff(on){const R=document.documentElement;if((R.getAttribute('data-gx-wide')==='off')===on)return;if(on)R.setAttribute('data-gx-wide','off');else R.removeAttribute('data-gx-wide');if(window.GXW)try{GXW.eval()}catch(e){}}
 function hideStart(){$('#start').hidden=true;wideOff(true);sndLoop('hum',false);if(G&&UI.started&&!G.over&&SND.slot==='tavern')musicStart()}
 function campLine(){try{if(typeof GXC==='undefined'||!window.CAMPAIGN)return '';const p=GXC.progress(),ch=window.CAMPAIGN.chapters,k=ch.findIndex(c=>!(p.ch[c.id]&&p.ch[c.id].beaten));return k<0?'All '+ch.length+' stops done':'Stop '+(k+1)+' of '+ch.length}catch(e){return ''}}
+// the way in: the first game in four stages (stages.js). The one-rule lessons are in the menu
+function firstBtn(){const s=FG.saved();return `<button class="${FG.done()?'btn':'big go'} first" data-a="first">${ico('book')}<span>${s?'First game: go on at stage '+s.f.stage:'First game: learn in 4 stages'}</span></button>${s?'<button class="btn small" data-a="firstnew">Start the first game again</button>':''}`}
 function renderStart(){const s=UI.setup,n=s.job,M=MISSIONS[n],c=jobProg();const saved=savedGame();const tutFirst=firstTime()&&typeof GXT!=='undefined'&&!GXT.isDone(TUT_GAME);const nh=s.seats.slice(0,s.np).filter(x=>x==='human').length;const more=!!(UI.moreOpen||NET.on),onl=isHost(),nOnl=onl?Math.min(s.np,NET.peers.length||1):0;
   let jobs='';for(const [a,b,label] of BOXES.concat(xBoxes())){jobs+=`<div class="box">${esc(label)}</div><div class="jobs">`;for(let k=a;k<=b;k++){const j=c.jobs[k];
       jobs+=`<button class="jt${j&&j.w?' done':''}${k===n?' sel':''}" data-a="job" data-n="${k}" aria-pressed="${k===n}" title="${esc(MISSIONS[k].nm)}"><b>${k}</b><span>${esc(MISSIONS[k].nm)}</span>${j&&j.w?'<i>✓</i>':''}${MISSIONS[k].audio||hasRule(k,'timer')?'<i class="t">⏱</i>':''}</button>`}jobs+='</div>'}
@@ -17,12 +19,12 @@ function renderStart(){const s=UI.setup,n=s.job,M=MISSIONS[n],c=jobProg();const 
   $('#start').innerHTML=`<div class="st-head"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true">${ICO.bomb}</svg><h1>Short Fuse</h1><span style="flex:1"></span>${G&&!G.over?'<button class="btn small" data-a="closestart">Back</button>':''}</div>
   <div class="st-body"><div class="st-main">
    <p class="st-goal">A team bomb puzzle: guess your crew's hidden wires from the clues and cut them all before the fuse burns out. Point at a red one and it explodes.</p>
+   ${firstBtn()}
    <div class="st-set"><div class="jobrow"><button class="btn" data-a="jobprev" aria-label="Previous job">${ico('back')}</button><div class="jobcur"><b>${n}</b><span>${esc(M.nm)}</span>${MISSIONS[n].audio||hasRule(n,'timer')?'<i class="t">⏱</i>':''}</div><button class="btn" data-a="jobnext" aria-label="Next job">${ico('fwd')}</button></div>
    <div class="seg" role="group" aria-label="Crew size"><span class="seglbl">Crew</span>${[2,3,4,5].map(k=>`<button class="btn small${s.np===k?' on':''}" data-a="np" data-v="${k}" ${M.pl.includes(k)?'':'disabled'}>${k}</button>`).join('')}</div>
    <div class="seg" role="group" aria-label="Computer level"><span class="seglbl">Computer</span>${['easy','normal','hard'].map(l=>`<button class="btn small${s.lv===l?' on':''}" data-a="lv" data-v="${l}">${LV_NAME[l]}</button>`).join('')}</div>${xYears(s)}</div>
-   <button class="big go" data-a="start">${ico('play')}${onl?'Start online ('+nOnl+')':nh===0?'Watch':'Play'}</button>${xTitle()}
+   <button class="${FG.done()?'big go':'btn second'}" data-a="start">${ico('play')}${onl?'Start online ('+nOnl+')':nh===0?'Watch':'Play'}</button>${xTitle()}
    <div class="st-pair"><button class="btn wide" data-a="story">${ico('map')}Journey<small>${esc(campLine())}</small><span class="cast" aria-hidden="true"><i class="c-brix"></i><i class="c-quill"></i><i class="c-mole"></i></span></button>
-   <button class="btn wide" data-a="offeryes">${ico('book')}Learn to play<small>10 short lessons</small></button>
    <button class="btn wide" data-a="boxes">${ico('cards')}Boxes and cards<small>${esc(BXP.sum())}</small></button>
    ${saved?`<button class="btn wide" data-a="resume">${ico('fwd')}Continue<small>Job ${saved.G.mission}</small></button>`:''}</div>
    <details class="more"${more?' open data-full="1"':''}><summary>More: seats, online play, all jobs <span aria-hidden="true">▾</span></summary>${more?`

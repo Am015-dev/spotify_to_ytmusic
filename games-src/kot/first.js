@@ -73,6 +73,7 @@ const FG = (function () {
     return null }
   function tip() { const p = cur();   // one good move with its reason
     if (G.phase === 'buy') { const k = suggestCard(p); return k >= 0 ? [`${CARDS[base(G.market[k])].n} is a good buy for your ${p.en} energy.`, `#pshop [data-shop="${k}"]`] : ['Nothing more to do here. End your turn.', '#pacts [data-act="end"]'] }
+    if (p.vp >= winAt(p)) return [`${winAt(p)} stars reached: SMASH, then End turn to win`, '#pacts [data-act="resolve"]'];
     const m = suggestMask(p), keep = G.dice.filter((d, k) => m[k]), s = scoreDice(p, G.dice), word = { E: 'energy', H: 'hearts', C: 'claws' };
     if (!G.rolls || keep.length === G.dice.length) return [s.vp ? `SMASH! now for ${many(s.vp, 'star')}.` : 'No better roll to hope for: tap SMASH!', '#pacts [data-act="resolve"]'];
     if (!keep.length) return ['Nothing matches yet. Roll all six again.', '#pacts [data-act="reroll"]'];
@@ -108,8 +109,9 @@ const FG = (function () {
     const ln = el('fgline', 'div'), end = el('fgend', 'div'); ln.setAttribute('aria-live', 'polite');
     document.querySelectorAll('.fgring').forEach(e => e.classList.remove('fgring'));
     if (!act) { ln.hidden = end.hidden = true; return }
-    const [t, sel] = line(); if (ln.textContent !== t) ln.textContent = t; ln.hidden = !t;
-    if (sel) document.querySelectorAll(sel).forEach((e, k) => { if (k < 6) e.classList.add('fgring') });
+    const [t, sel] = line(); ln.dataset.stage = `Stage ${F().stage} of 4`; if (ln.textContent !== t) ln.textContent = t; ln.hidden = !t;
+    const hits = sel ? [...document.querySelectorAll(sel)] : [], everyDie = hits.length >= 6 && hits[0].classList.contains('die');   // a ring on every die suggests nothing and reads as kept
+    if (!everyDie) hits.forEach((e, k) => { if (k < 6) e.classList.add('fgring') });
     if (end.hidden !== !F().hold) { end.hidden = !F().hold; if (F().hold) { end.innerHTML = windowHTML(); end.setAttribute('role', 'dialog'); end.setAttribute('aria-label', 'End of the stage'); const b = end.querySelector('button'); if (b) b.focus({ preventScroll: true }) } }
     const pa = $('pacts'); let u = $('fgundo');
     if (canUndo() && pa) { if (!u) { u = document.createElement('button'); u.id = 'fgundo'; u.type = 'button'; u.className = 'btn'; u.dataset.fg = 'undo'; u.innerHTML = '<span class="bl">Undo</span>' } if (u.parentNode !== pa) pa.appendChild(u) } else if (u) u.remove() }

@@ -1,31 +1,40 @@
-# Basileia: the tutorial film (script)
+# Basileia: the two tutorial films (script, version 2)
 
-For somebody who has never seen the game. Watched once, muted. After it he knows: the two ways to win, the two ways to lose, that dice are actions and the sides
-take turns, what each face does, the hunt, one battle, and which button to press. Filmed from the Empire's side in the taught first game, which is the real war with
-all its rules (FIRST-GAME.md), so nothing here is a special rule. The words are the ones on the buttons.
+For somebody who has never seen the game, watched once, muted, at most 130 s each. Part 1 "Your first round", part 2 "The Watch, battle, victory". Filmed from the Empire's side in the
+taught first game, which is the real war with all its rules (FIRST-GAME.md). The words are the ones on the buttons, or plain words explained by the picture.
 
-`node games-src/gloamwar/film/make-film.js [phone|laptop|both] --out=<dir> [--look=3d] [--stills] [--build=<dir>]` records it again. The lines live in `scenes.js`;
-a line over 12 words stops the recorder. The war is fixed (seed 864): round 1 is played by real taps, rounds 2, 5 and 10 are positions of the same war,
-played on by the game's own computer players against the Easy rival. If the rules or the computer player change and the war goes another way, the recorder stops and says
-so: then pick another number in `FILM.war(85)` (needs a win at the Furnace whose last tile costs corruption, and a find with a number tile).
+`node games-src/gloamwar/film/make-film.js [phone|laptop|both] [--part=1|2] --out=<dir> [--look=3d] [--stills] [--build=<dir>]` records them again. The lines live in `scenes.js`;
+a line over 12 words stops the recorder.
 
-| # | One idea | What the picture shows | Lines | Source |
-|--:|---|---|---|---|
-| 1 | The aim | Title, tap First game, the aim page: each line ringed | You are the Empire. Win: bring the relic to the Furnace. / Or win: hold 4 points of his cities. / You lose at 12 corruption, or when he holds 10 points. | `TN.aim`, rules pages victory, victory-court |
-| 2 | The table | A blue army, a red army, the relic and its dots | Blue is yours, red is his. The relic follows the dots. | map |
-| 3 | Dice are actions, in turns | Tap Roll your dice; my four dice, his five | Roll your dice: each die is one action. / You use one die, then the Night Court uses one. | page turn |
-| 4 | Envoy, and the hunt | Relic, slip with the odds, Walk one step, his two dice miss | Envoy: the relic walks, or a hero moves. / The dice in his hunt box roll. A 6 finds it. / Not found! Each further step this round is riskier. | pages dice, watch |
-| 5 | Any, Levy, nations at war | Call Golden City: 2 steps from war to 1 | Any: the face you need, here a Levy. / Levy: call a nation towards war, or raise troops. / Only nations at war may attack. Golden City is at peace. | pages dice-more, nations |
-| 6 | Legion, and why this move is good | Three troops march from Chrysopolis to Porthmos, one stays | Legion: use it as Levy, or march, or attack. / Only two troops guard Porthmos. Five hold it better. | pages dice, armies-march |
-| 7 | Decree | The die and the cards | Decree: draw a card, or play one you hold. | page cards |
-| 8 | His turn, a battle | Round 2: he attacks just there. Throw, 3 hits against 1, lose a foot soldier | He attacks! One die per troop, five at most. / You hit on 5 or 6. You choose who takes his hit. / Porthmos held. His attack brought Golden City to war. | pages battle, battle-after, nations |
-| 9 | Found | Round 5: his die finds the relic, tile 3 | Found! This tile adds 3 corruption. | page watch-found |
-| 10 | The end | Round 10: corruption 9 of 12, last step, tile 2, Victory | Last step. Here every step draws a tile. / Now 11 of 12. Just enough! / The relic reached the Furnace: you win! | page relic-road |
-| 11 | What the full war adds, and go | Title: Play the full war, the three rivals, then First game | The full war adds nine extras and stronger rivals. / Now you: tap First game. | `seats.js` |
+**The war** (`war.js`, seed 209467). Part 1 is round 1 by real taps on the page. Part 2 opens at positions reached by real moves after exactly that first round, the game's own computer player
+playing on for both sides. They come from three ways the same war can go on: the fight (608), the hunt (19), the city and the end (634, one war, so the story on the last page fits).
+The cards between the scenes state round, step, corruption and heroes; if a change of the rules or the computer player makes one of them untrue, the recorder stops and says so.
+Then look for other numbers with `node find-war.js` (a held attack on Porthmos, a find on the second step, an empty Court stronghold taken, a win at the Furnace).
 
-Left out on purpose, the first game says it when it first matters: lamps, sieges and walls (inside a city he needs a 6 in the first round: the label under his dice shows it),
-strategoi, champions, heroes who fall for the relic, hiding and resting, passing. The film has no March die: the Empire's dice have none, Legion marches.
+## Part 1: Your first round
+| # | One idea | Lines |
+|--:|---|---|
+| 1 | The aim | You are the Empire. Win: bring the relic to the Furnace. / Or win: hold 4 points of the Night Court's cities. / He wins at 12 corruption, or with 10 points of yours. |
+| 2 | The table | Blue is yours, red is his. / Shield: troops. Yellow: how many ride in armour. / The relic walks this road: 15 steps. |
+| 3 | Dice are actions | Roll your dice: each die is one action. |
+| 4 | Envoy, the Watch, his turn | Envoy: walk the relic, or move a hero. / His Watch box: a 6 on this die finds the relic. / Now he uses one of his dice. |
+| 5 | Decree: a card played, cards drawn | Decree: play a card, or draw one. / One more troop, and two new cards. |
+| 6 | Any, Levy, nations | Any: use it as the face you need. / Golden City sleeps. Nations at peace may not attack. / One step from war. A hero or attack must wake it. |
+| 7 | Legion: a march | Legion: march, attack, or use as Levy. / Guard a weak town beside a big red army. |
+| 8 | New round, the Lamp | card: Round 2: dice back, two new cards / The Lamp changes one die a round, then he gets it. |
+| 9 | Help | Stuck? Tap A plan? |
 
-Picture rules: everything but the thing meant is dimmed and stands still while a line is read (1 s plus 0.35 s a word at least); his first move is seen at normal speed, his later ones
-four times as fast; a jump in time closes calmly and names the round.
-One line of style is laid over the game: the two buttons of the slip wrap under its text (`body.slipat #twActs`), because on 2ad948109 they are squeezed beside it on a wide screen. Take it out when the game is mended.
+## Part 2: The Watch, battle, victory
+| # | One idea | Lines |
+|--:|---|---|
+| 1 | A battle | card: Round 2: he attacks Porthmos, the town you guarded / Each side throws one die per troop, five at most. / You hit with 5 or 6. Behind walls: he needs a 6. / You choose who pays: a foot soldier, or a rider. / He lost 3, you lost 1. He goes home. |
+| 2 | Found: who pays? | card: Two rounds later: relic at step 4, corruption 0, six heroes left / Second step this round: now a 5 or 6 finds it. / Every new round begins at 6 again. / Found! Draw a tile: it says how much it hurts. / Who pays: the relic, or a hero? / The relic paid: corruption is 3 now. |
+| 3 | Taking a city | card: Four rounds later: Thanatra, his stronghold, stands empty / Thanatra is empty: march in. Guards you must beat first. / A stronghold is worth 2: half of the 4 you need. |
+| 4 | The end | card: Five rounds later: relic one step away, corruption 4, five heroes left / Last road: here every step draws a tile. / It costs 3. Below 12 you are safe. / The relic is in the Furnace: you win! |
+| 5 | Go | Leave the extras for later. / Tap First game. Good luck! |
+
+Two new cards in part 1: the card gives one, Kosmas beside the relic gives one more after a Decree die. "Behind walls he needs a 6" holds for the first round of a fight at a city or fortification
+and always at a stronghold's walls. Left out, the first game says it when it matters: sieges, champions, hiding and resting, passing, the Wraiths' second roll.
+
+Picture rules: everything but the thing meant is dimmed and stands still while a line is read (at least 1 s plus 0.42 s a word); a line about a number comes after the counter has moved;
+his first move is shown at normal speed, his later ones four times as fast; a jump in time closes calmly and a full card says where things stand.

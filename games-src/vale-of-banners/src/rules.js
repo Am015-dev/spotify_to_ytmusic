@@ -154,7 +154,7 @@ const PAGES=[
   ['heading','Against the computer'],['line','Gentle, Easy, Normal or Hard. Friends can share the screen.'],
   ['heading','Solo'],['line','25 rounds. You start with 2 workers and may hold any number of crate kinds. Win by filling all 37 spaces.'],
   ['heading','Teams'],['line','With 4 players, 2 against 2. Partners share silver, workers and crates.'],['heading','More',m=>Object.keys(m).length],['line','See the [[boxes|add-ons]].',m=>Object.keys(m).length],
-  ['heading','Learning'],['line','Try the First game on the title, or Lessons in the menu.']]},
+  ['heading','Learning'],['line','Play the First game on the title: it teaches in four stages. Single rules: Practise one rule in the menu.']]},
  ...BOXPAGES,
  {id:'about',title:'About this version',blocks:[
   ['line','The rules follow the first edition of a published dice and tiles game.'],
