@@ -3760,7 +3760,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   GXS.add({ id: 'dk-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4,
     setup: function () { ['a', 'b', 'f'].forEach(function (k) { DEFEX[k] = true; }); BX.open(); return GXS.wait(function () { return document.querySelector('#dkBoxes'); }, 4000); },
     checks: [
-      { kind: 'fn', name: 'every box holds as many cards as the published one (4 of box a and 1 of box i are not known)', fn: function () { var miss = { a: 4, i: 1 }, bad = ['base'].concat(EXPS.map(function (e) { return e.k; })).filter(function (k) { return BX.total(k) !== BX.BOOK[k] - (miss[k] || 0) || BX.printed(k) !== BX.total(k); }); return !bad.length || bad.map(function (k) { return k + ' ' + BX.printed(k) + '/' + BX.total(k) + ' of ' + BX.BOOK[k]; }).join(', '); } },
+      { kind: 'fn', name: 'every box holds as many cards as the published one (1 of box i is not known)', fn: function () { var miss = { i: 1 }, bad = ['base'].concat(EXPS.map(function (e) { return e.k; })).filter(function (k) { return BX.total(k) !== BX.BOOK[k] - (miss[k] || 0) || BX.printed(k) !== BX.total(k); }); return !bad.length || bad.map(function (k) { return k + ' ' + BX.printed(k) + '/' + BX.total(k) + ' of ' + BX.BOOK[k]; }).join(', '); } },
       { kind: 'fn', name: 'only printed cards: every card of every box on offer', fn: function () { var bad = CARDS.filter(function (c) { return c.x3 && EXPS.some(function (e) { return e.k === c.x3; }) && !c.own && c.pub !== 2 && !c.pub; }); return EXPS.length === 9 && !bad.length || EXPS.length + ' boxes, ' + bad.length + ' cards of our own'; } },
       { kind: 'tap', sel: '[data-bxsw="a"]', name: 'leave one expansion out', state: function () { return !!DEFEX.a; }, expect: function (a, b) { return (a && !b) || 'the switch did not move'; } },
       { kind: 'tap', sel: '[data-bxbox="a"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bxcards .x-a[data-bx]').length; }, expect: function (a, b) { return b > 60 || b + ' cards shown'; } },
@@ -13556,7 +13556,7 @@ const BX=(function(){
   const duns=k=>k==='base'?[]:DUNS.filter(d=>(d.box||'e')===k&&!d.own&&d.only!=='short');
   const again=k=>{const m={};(XCOPY[k]||[]).forEach(q=>{const n=Array.isArray(q)?q[0]:q;m[n]=(m[n]||0)+1});return Object.entries(m)};
   const total=k=>cards(k).reduce((s,c)=>s+copies(c),0)+(XCOPY[k]||[]).length+duns(k).length;
-  const BOOK={base:168,a:112,b:112,c:112,d:112,e:36,f:112,g:112,h:36,i:112};   // the number of cards in the published box; the page counts ours against it
+  const BOOK={base:168,a:108,b:112,c:112,d:112,e:36,f:112,g:112,h:36,i:112};   // (the first box: 108 printed cards and 4 blanks) the number of cards in the published box; the page counts ours against it
   // as printed: kind, numbers and effect are the published ones (pub:2, and the copies of base cards). The rest of a box is our own design, and the page says so.
   const printed=k=>k==='base'?total(k):cards(k).filter(c=>c.pub===2).reduce((s,c)=>s+copies(c),0)+(XCOPY[k]||[]).length+duns(k).filter(d=>d.pub===2).length;
   const of=k=>{const p=printed(k),r=total(k)-p;return `${p} of ${BOOK[k]} cards as printed${r?`, ${r} of our own`:''}`};
