@@ -13,12 +13,14 @@ let FITC={key:'',m:{}};
 function poolCounts(){const c={};for(const t of G.stack)c[t]=(c[t]||0)+1;for(const t of G.rstack)c[t]=(c[t]||0)+1;if(G.lake!=null)c[G.lake]=(c[G.lake]||0)+1;return c}
 function fitCount(cx,cy,virt){const ck=G.turn+':'+tilesLeft();if(FITC.key!==ck){FITC={key:ck,m:{},pool:poolCounts()}}
   const need=[];for(let s=0;s<4;s++){const nx=cx+DX[s],ny=cy+DY[s];if(virt&&virt.x===nx&&virt.y===ny)need.push(edgeT(virt.t,virt.r,OPP(s)));else{const N=G.tiles[key(nx,ny)];need.push(N?edgeT(N.t,N.r,OPP(s)):'-')}}
+  need.forEach((e,s)=>{if(e==='X')need[s]='-'});   // the open half of a square asks for nothing
   const sig=need.join('');if(FITC.m[sig]!=null)return FITC.m[sig];let n=0;
   for(const t in FITC.pool){const tt=+t;if(isRiver(tt))continue;for(let r=0;r<4;r++){let ok=true;for(let s=0;s<4;s++)if(need[s]!=='-'&&edgeT(tt,r,s)!==need[s]){ok=false;break}if(ok){n+=FITC.pool[t];break}}}
   return FITC.m[sig]=n}
 // chance that a road/town with these open edges gets finished
-function pDone(oe,lv,virt){if(!oe.length)return 1;const left=tilesLeft();if(left<=0)return 0;const cells=[...new Set(oe.filter(e=>!tunE(e)).map(e=>{const [x,y,s]=e.split(',').map(Number);return key(x+DX[s],y+DY[s])}))];
-  const m=cells.length;const base=Math.max(.03,Math.pow(.78,m)*Math.min(1,left/(4*m+2)))*Math.pow(.5,oe.filter(tunE).length);   // an open tunnel mouth halves the chance
+function pDone(oe,lv,virt){if(!oe.length)return 1;const left=tilesLeft();if(left<=0)return 0;const cells=[...new Set(oe.filter(e=>!tunE(e)&&!e.endsWith(',4')).map(e=>{const [x,y,s]=e.split(',').map(Number);return key(x+DX[s],y+DY[s])}))];
+  const m=cells.length;const base=Math.max(.03,Math.pow(.78,m)*Math.min(1,left/(4*m+2)))*Math.pow(.5,oe.filter(tunE).length)*Math.pow(.2,oe.filter(e=>e.endsWith(',4')).length);   // ,4: a long side waits for a fitting half tile
+     // an open tunnel mouth halves the chance
   if(LVL[lv].slots){// one-ply look at the bag: can each open side still be filled by some tile that is left?
     let q=1;for(const c of cells){const [x,y]=unkey(c);const f=fitCount(x,y,virt);if(!f)return 0.02;q*=Math.min(1,.55+f/left*3)}return base*q}
   return base}
@@ -31,13 +33,13 @@ function mgBonus(roots,n){if(!G.ex.mg||!G.mag)return 0;const on=s=>s!=null&&root
 function gKeys(g,virt){if(g.ty==='M'||g.ty==='G'){const at=g.roots.length?G.fd[g.roots[0]]:virt;return at?houseKeys({ty:'M',x:at.x,y:at.y}):[]}
   return g.roots.reduce((a,r)=>a.concat(G.fd[r].tiles),virt?[key(virt.x,virt.y)]:[])}
 // summary of a feature for valuing: from a board root or a probe group
-function descRoot(r,lv){const F=G.fd[r];if(F.ty==='C'||F.ty==='R')return {ty:F.ty,tiles:F.tiles.length,oe:F.oe,pen:F.pen||0,cat:F.cat,inn:F.inn,done:F.done,p:F.done?1:pDone(F.oe,lv),sg:!!F.sg,mg:mgBonus([r],F.tiles.length),hb:hbOf(F.tiles)};
-   if(F.ty==='M'||F.ty==='G'){const nb=nbrCount(F.x,F.y);return {ty:'M',nb,done:F.done,vin:F.ty==='M'&&G.ex&&G.ex.hi?priVin(F.x,F.y):0,duel:F.done?1:duelMul(F.x,F.y),hb:hbOf(houseKeys(F))}}
+function descRoot(r,lv){const F=G.fd[r];if(F.ty==='C'||F.ty==='R')return {ty:F.ty,tiles:units(F).length,oe:F.oe,pen:F.pen||0,cat:F.cat,inn:F.inn,done:F.done,p:F.done?1:pDone(F.oe,lv),sg:!!F.sg,mg:mgBonus([r],units(F).length),hb:hbOf(F.tiles)};
+   if(F.ty==='M'||F.ty==='G'){const nb=nbrCount(F.x,F.y);return {ty:'M',nb,done:F.done,...ghDesc(F.x,F.y),vin:F.ty==='M'&&G.ex&&G.ex.hi?priVin(F.x,F.y):0,duel:F.done?1:duelMul(F.x,F.y),hb:hbOf(houseKeys(F))}}
   const cs=[],sgc=[];const seen=new Set();for(const c of F.ct){const q=find(c);if(seen.has(q))continue;seen.add(q);const C=G.fd[q];cs.push(C.done?1:pDone(C.oe,lv));sgc.push(!!C.sg)}return {ty:'F',cities:cs,sgc,roots:[r]}}
 // the hills box: a group of the new tile with the new tile on a hill sets hillNew (see shares)
 function descGroup(g,pr,lv,virt){const d=descGroup0(g,pr,lv,virt);if(virt&&G.ex&&G.ex.hi&&TT[virt.t].hill)d.hillNew=1;return d}
 function descGroup0(g,pr,lv,virt){  if(g.ty==='C'||g.ty==='R')return {ty:g.ty,tiles:g.tiles,oe:g.oe,pen:g.pen||0,cat:g.cat,inn:g.inn,done:g.done,p:g.done?1:pDone(g.oe,lv,virt),sg:g.ty==='C'&&sgOf(g,virt),mg:mgBonus(g.roots,g.tiles),hb:hbOfG(g,virt)};
-  if(g.ty==='M'||g.ty==='G'){let vin=0;if(g.ty==='M'&&G.ex&&G.ex.hi){if(g.roots.length){const F=G.fd[g.roots[0]];vin=priVin(F.x,F.y,virt)}else if(virt)vin=priVin(virt.x,virt.y)}const at=g.roots.length?G.fd[g.roots[0]]:virt;return {ty:'M',nb:g.nb,done:g.done,vin,duel:g.done||!at?1:duelMul(at.x,at.y,virt),hb:hbOfG(g,virt)}}
+  if(g.ty==='M'||g.ty==='G'){let vin=0;if(g.ty==='M'&&G.ex&&G.ex.hi){if(g.roots.length){const F=G.fd[g.roots[0]];vin=priVin(F.x,F.y,virt)}else if(virt)vin=priVin(virt.x,virt.y)}const at=g.roots.length?G.fd[g.roots[0]]:virt;return {ty:'M',nb:g.nb,done:g.done,...(at?ghDesc(at.x,at.y,virt):{}),vin,duel:g.done||!at?1:duelMul(at.x,at.y,virt),hb:hbOfG(g,virt)}}
   // field: its towns after this placement (a town joined by this tile is looked up in its new group)
   const rootToG={};pr.groups.forEach((q,j)=>{if(q.ty==='C')for(const r of q.roots)rootToG[r]=j});const seen=new Set();const cs=[],sgc=[];
   const addG=j=>{if(seen.has('g'+j))return;seen.add('g'+j);const q=pr.groups[j];cs.push(q.done?1:pDone(q.oe,lv,virt));sgc.push(sgOf(q,virt))};
@@ -58,9 +60,10 @@ function duelMul(x,y,virt){if(!G.ex.sh)return 1;const kb=duelKind2(x,y,virt);if(
 // the mage adds 1 per tile, the witch halves, the little buildings come on top (both are 0 with their switches off)
 function worth(d,lv){const b=worthBase(d,lv);return (d.mg===-1?b/2:b+(d.mg||0))+(d.hb||0)}
 function worthBase(d,lv){const left=tilesLeft(),prog=1-left/Math.max(1,G.total);
+  if(d.gh){const ch=d.done?1:Math.min(.9,left/(G.np*6));return d.gh==='yard'?(left>G.np*4?4.5:1)*ch:ch*2*(d.fog+(9-d.nb)*.45)+(1-ch)*(1+d.fog)}   // a graveyard brings a guard, an old castle 2 a foggy tile
   if(d.ty==='C'){const n=d.tiles,pen=d.pen,m=d.oe.length;if(d.sg){return d.done?(d.cat?2:1)*(n+pen):0}   // besieged: 1 per tile and banner (2 with a basilica) when finished, 0 while open (callers multiply by the chance to close)
     if(d.done)return (d.cat?3:2)*(n+pen);return d.p*((d.cat?3:2)*(n+pen+m*.6))+(1-d.p)*(d.cat?0:n+pen)}
-  if(d.ty==='R'){const n=d.tiles;if(d.done)return d.inn?2*n:n;return d.p*(d.inn?2:1)*(n+.8)+(1-d.p)*(d.inn?0:n)}
+  if(d.ty==='R'){const n=d.tiles;const pn=d.pen||0;if(d.done)return (d.inn?2*n:n)+2*pn;return d.p*((d.inn?2:1)*(n+.8)+2*pn)+(1-d.p)*((d.inn?0:n)+pn)}
   if(d.ty==='M'){const ch=Math.min(.9,left/(G.np*6)),v=3*(d.vin||0);if(d.done)return 9+v;return (d.nb+(9-d.nb)*ch+v*ch)*(d.duel!=null?d.duel:1)}   // hills box: 3 per vineyard round, times the chance unless finished; shrine duel: times the chance to be first
   let v=0;d.cities.forEach((p,i)=>{let c=p>=1?3:(lv==='hard'?3*p:1.2)*(lv==='hard'?1:.8+prog*.4);if(d.sgc&&d.sgc[i])c*=2;v+=c});return v}   // a besieged town counts as two towns
 // the hills box: with a tie for the most, only tied seats with a follower on a hill tile count (as majority does); a planned follower counts as on a hill when the new tile is one (hillNew)
@@ -68,6 +71,15 @@ function shares(figs,extra,hillNew){const s=strength(figs);if(extra){for(const k
   if(G.ex&&G.ex.hi&&Object.keys(o).length>1){const on={};for(const k in o){const p=+k;if(hillNew&&extra&&extra[k])on[k]=1;else if(figs.some(f=>f.p===p&&isFol(f.k)&&onHill(f)))on[k]=1}if(Object.keys(on).length)return on}
   return o}
 function valueMap(d,figs,lv,extra){const sh=shares(figs,extra,d.hillNew);const w=worth(d,lv);const o={};for(const k in sh)o[k]=w;return o}
+// fog and ghosts (switch gh): what a graveyard or an old castle needs to be valued; what the ghosts of a placement are worth to the seat; whom a ghost visits
+function ghDesc(x,y,virt){if(!G.gh)return {};const T=virt&&virt.x===x&&virt.y===y?virt:G.tiles[key(x,y)],d=T?TT[T.t]:{};if(!d.yard&&!d.crag)return {};
+  return {gh:d.yard?'yard':'crag',fog:fogRound(x,y,1)+(virt&&TT[virt.t].fog&&!G.tiles[key(virt.x,virt.y)]?1:0)}}
+function ghGain(q,t,s){if(!G.gh||ghLeft()<1)return 0;const T=fogTouch(t,q.r,q.x,q.y),v=p=>{const l=G.figs.filter(f=>ghCan(f)&&(f.p===s)===p);return l.length?l.some(f=>(f.gh||0)===2)?2.5:1.6:0};
+  return (T.o?v(false):0)-(T.m?Math.max(0,v(true)-(G.figs.filter(f=>f.p===s&&ghCan(f)).length>3?.5:0)):0)}
+function aiGhost(s,lv){const ms=ghMoves();if(lv==='easy')return ms[rnd(ms.length)];const mine=G.cur.ghq[0]==='m';let best=ms[0],bv=-Infinity;
+  for(const m of ms){const r=find(m.s),f=G.figs.filter(q=>q.s===m.s&&q.k===m.k&&q.p===m.p).sort((a,b)=>(b.gh||0)-(a.gh||0))[0],w=worth(descRoot(r,lv),lv)*(shares(figsIn(r))[m.p]?1:.2),
+      loss=f.gh===2?w+1:G.fd[r].ty==='F'?1.1:Math.min(2,w);   // a farmer pays 1 at the end, a scored one 2, the third ghost costs the whole feature
+    const v=mine?-loss:loss+(G.pl[m.p].score>=Math.max(...G.pl.filter(p=>p.i!==s).map(p=>p.score))?.5:0);if(v>bv){bv=v;best=m}}return best}
 // value of one candidate placement for seat s (without the follower)
 function placeValue(pr,s,lv,virt){const dl={};for(const p of G.pl)dl[p.i]=0;const why=[];
   pr.groups.forEach(g=>{if(g.ty==='F'&&lv==='easy')return;const after=valueMap(descGroup(g,pr,lv,virt),g.figs,lv);let before={};
@@ -94,6 +106,7 @@ function figValue(k,d,figs,s,lv,wt,disc,at){const p=P(s),left=tilesLeft(),prog=1
     if(d.ty==='R'&&d.oe&&d.oe.length&&d.p<.2)cost+=2;return mine-cost+(disc||0)}
   if(k==='bld'){if(d.done||left<G.np*2)return -1;return (d.p<.05?.5:3.2)*Math.min(1,left/20)+.3}
   if(k==='pig'){const sh=shares(figs);if(!sh[s])return -1;return d.cities.reduce((a,q)=>a+(q>=1?1:q*.6),0)-.3}
+  if(k==='grd')return figValue('f',d,figs,s,lv,wt,disc)+(d.done?-.1:d.ty==='F'?.6:p.sup.f<=1?2:.1);   // a guard: a follower no ghost visits
   if(k==='shp')return d.roots?shepVal(d.roots,d.virt,s):-1;
   // the shadow helper (switch ph): judged as a follower, but its cost is only .3
   if(k==='ph'){const mine=(valueMap(d,figs,lv,{[s]:1})[s]||0)*sty(p,d.ty);if(d.done)return mine+.5+(disc||0);return mine-.3+(disc||0)}
@@ -150,7 +163,7 @@ function pyrVal(k,s){if(tilesLeft()<G.np*2)return -1;const L=acrOn(k);let mine=0
 function figOptionsFromProbe(pr,s){if(G.cur&&TT[G.cur.t].vol)return [];const p=P(s),o=[];pr.groups.forEach(g=>{const i=g.segs[0];if(G.rules&&G.rules.nofield&&g.ty==='F')return;
      if(G.ex&&G.ex.hi&&g.ty==='F'&&!g.figs.some(f=>f.k==='shp')&&p.sup.shp>0)o.push({k:'shp',l:i,g});   // a shepherd on a field without another one (see shepVal)
     if(!g.figs.length&&p.sup.abb>0&&(g.ty==='G'||g.ty==='M'))o.push({k:'abb',l:i,g});
-    if(!g.figs.length&&g.ty!=='G'){if(p.sup.f>0)o.push({k:'f',l:i,g});if(p.sup.big>0)o.push({k:'big',l:i,g});if(p.sup.shw>0)o.push({k:'shw',l:i,g})}
+    if(!g.figs.length&&g.ty!=='G'){if(p.sup.f>0)o.push({k:'f',l:i,g});if(p.sup.grd>0)o.push({k:'grd',l:i,g});if(p.sup.big>0)o.push({k:'big',l:i,g});if(p.sup.shw>0)o.push({k:'shw',l:i,g})}
          if(!g.figs.some(f=>isFol(f.k))&&g.ty==='C'&&p.sup.may>0)o.push({k:'may',l:i,g});
      if(!g.figs.some(f=>isFol(f.k))&&p.sup.car>0&&(g.ty==='C'||g.ty==='R'||g.ty==='M'))o.push({k:'car',l:i,g});
      const mine=g.figs.some(f=>f.p===s&&(f.k==='f'||f.k==='big'));if(mine&&(g.ty==='C'||g.ty==='R')&&p.sup.bld>0)o.push({k:'bld',l:i,g});if(mine&&g.ty==='F'&&p.sup.pig>0)o.push({k:'pig',l:i,g})});return o}
@@ -173,7 +186,7 @@ function aiPlan(s,lvIn){const lv=lvIn||lvOf(s),t0=G.cur.t;const places=legalPlac
     let wb=0;if(G.wyr&&TT[t].lady!=null){const g=pr.groups[pr.segGroup[TT[t].lady]];if(g){const sh=shares(g.figs);if(!sh[s]&&Object.keys(sh).length)wb+=.6*worth(descGroup(g,pr,lv,virt),lv)}}
     if(G.kr)for(const g of pr.groups){if(!g.done)continue;if((g.ty==='C'&&g.tiles>G.kr.cs)||(g.ty==='R'&&g.tiles>G.kr.os))wb+=Math.min(6,1+tilesLeft()/10)}
                        const rb=roseGain(q,t),gb=goldGain(pr,virt,s,lv);
-                       const tot=pv.v+bonus+wb+bfv+vb+cr+rb+gb-(q.br?3:0);const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
+                       const tot=pv.v+bonus+wb+bfv+vb+cr+rb+gb+ghGain(q,t,s)-(q.br?3:0);const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
   if(lv==='hard'&&all.length>1&&tilesLeft()>1)best=lookAhead(s,all)||best;
   if(lv==='easy'&&all.length){// mostly random, nudged toward points
     // a beatable first rival: mostly a random spot, one claim now and then, never a farmer; bridge spots only when no other spot exists
@@ -184,7 +197,7 @@ function aiPlan(s,lvIn){const lv=lvIn||lvOf(s),t0=G.cur.t;const places=legalPlac
       if(ops.length&&P(s).style){const mx=Math.max(...ops.map(o=>sty(P(s),o.g.ty)));ops=ops.filter(o=>sty(P(s),o.g.ty)===mx)}   // a styled seat takes its favourite kind of claim
       if(ops.length)best.bf=ops[rnd(ops.length)]}
     if(best.bf&&P(s).sup.f<=EASYK.keep)best.bf=null}
-  const place={act:'place',x:best.q.x,y:best.q.y,r:best.q.r,...(best.q.b?{b:best.q.b}:{})};const fig=best.bf?{act:'fig',k:best.bf.k,l:best.bf.l}:{act:'skip'};
+  const place={act:'place',x:best.q.x,y:best.q.y,r:best.q.r,...(best.q.b?{b:best.q.b}:{})};const J=G.tiles[key(best.q.x,best.q.y)],fig=best.bf?{act:'fig',k:best.bf.k,l:(J?TSEG[J.t].length:0)+best.bf.l}:{act:'skip'};
   return {place,fig,why:best.pv.why,bonus:best.bonus,figOpt:best.bf,bfv:best.bfv,v:best.v,pr:best.pr}}
 // hard: one ply ahead. For the best few plans, play them on a copy of the state and ask what the next rival could
 // gain with any tile still in the bag (weighted by how many are left; the hidden order of the bag is never used).
@@ -192,7 +205,7 @@ function lookAhead(s,all){all.sort((a,b)=>b.v-a.v);const top=all.slice(0,HARDK.t
   const types=Object.keys(pool).map(Number).filter(t=>!isRiver(t)).sort((a,b)=>pool[b]-pool[a]).slice(0,HARDK.types);if(!types.length)return null;
   const snap=JSON.stringify(G),sim=UI.sim;UI.sim=1;let best=null;
   try{for(const c of top){G=JSON.parse(snap);FITC.key='';const m=c.q;doPlace({act:'place',x:m.x,y:m.y,r:m.r,b:m.b});
-      if(G.step==='fig'&&G.cur.p===s){if(c.bf)doFig({act:'fig',k:c.bf.k,l:c.bf.l});else finishTurn()}
+      if(G.step==='fig'&&G.cur.p===s){if(c.bf)doFig({act:'fig',k:c.bf.k,l:(G.cur.hb||0)+c.bf.l});else finishTurn()}
       c.threat=0;if(!G.over&&G.cur.p!==s){const o=G.cur.p;let E=0,W=0;for(const t of types){const L=legalPlacements(t);let bv=0;const step=Math.max(1,Math.floor(L.length/HARDK.cap));
           for(let i=0;i<L.length;i+=step){const q=L[i];const pv=placeValue(probe(t,q.r,q.x,q.y),o,'normal',{x:q.x,y:q.y,t,r:q.r});const v=pv.dl[o]-pv.dl[s];if(v>bv)bv=v}E+=pool[t]*bv;W+=pool[t]}c.threat=W?E/W:0}
       c.v2=c.v-HARDK.w*c.threat;if(!best||c.v2>best.v2)best=c}}
@@ -308,6 +321,7 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
   if(G.step==='place'){if(G.tow&&lvOf(s)!=='easy'&&P(s).score>=6&&tilesLeft()>G.np*4){const b=buyMoves().find(m=>P(s).sup.f<=1||m.k==='big');if(b)return b}
     const plan=aiPlan(s);AIPLAN={turn:G.turn,p:s,bonus:G.cur.bonus,plan};return plan.place}
   if(G.step==='pre')return aiPre(s,lvOf(s));
+  if(G.step==='ghost')return aiGhost(s,lvOf(s));
   if(G.step==='cart')return aiCart(s);
   if(G.step==='wyrm')return aiWyrm(s);
   if(G.step==='cap')return aiCap(s);
@@ -335,7 +349,7 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
   if(G.step==='keep')return aiKeep(s,lvOf(s));
   if(G.step==='flock')return aiFlock(s,lvOf(s));
   if(G.step==='baz')return aiBaz(s);
-  if(G.step==='sign'){const ms=validMoves(s);if(G.sq.add==null)return {act:'sign',add:1};const sad=ms.find(m=>m.act==='sadd');return sad||ms[0]||null}
+  if(G.step==='sign'){const ms=validMoves(s);if(G.sq.add==null)return G.sq.kind==='a'?ms.filter(m=>m.add===1).sort((a,b)=>sgFigs(s,b.kind).length-sgFigs(s,a.kind).length)[0]:{act:'sign',add:1};const sad=ms.find(m=>m.act==='sadd');return sad||ms[0]||null}
   if(G.step==='fairk'||G.step==='throw'||G.step==='swapw'||G.step==='toss'||G.step==='grab'){const fm=aiFairMove(s);if(fm)return fm}
   if(['capin','capov','capout','capend'].includes(G.step)){const cm=capMove(s,lvOf(s));if(cm)return cm}
   // a step with no rule of its own: one legal move is that one; easy picks by rnd; otherwise the best one-ply value
@@ -368,7 +382,13 @@ function abbeyGain(x,y,s,lv){const sp=P(s);let g=0;const cut=new Set(),roots=new
   if(sp.sup.f>1){const n=nbrCount(x,y)+1;g+=n===9?9:.6*n}   // my monk on the abbey itself
   return g}
 // step 'pre': lay the abbey into the best hole when it gains more than 3 (keeping it costs 5 unless the bag is nearly empty); else draw. Last round: lay when it gains anything, else pass
-function aiPre(s,lv){const last=!!G.abq,abs=validMoves(s).filter(m=>m.act==='abbey');
+// step 'pre' with half tiles in hand: a half is an extra turn that is lost with the last tile. It goes down when it is worth more than a tile from the bag, or when few turns are left
+function aiHalf(s,lv){const hs=halfMoves(s);if(!hs.length)return null;const own=P(s).hv.length;
+  if(lv==='easy')return rnd(5)===0?hs[rnd(hs.length)]:null;
+  const W={},pool=Object.keys(poolCounts()).map(Number),step=Math.max(1,Math.floor(pool.length/6));let sum=0,n=0;for(let i=0;i<pool.length;i+=step){sum+=bazWorth(pool[i],s,W);n++}
+  let best=null,bv=-Infinity;for(const m of hs){const v=bazWorth(m.t,s,W);if(v>bv){bv=v;best=m}}
+  return bv>(tilesLeft()<=G.np*(own+1)?0:sum/Math.max(1,n)+1)?best:null}
+function aiPre(s,lv){const hf=G.abq?null:aiHalf(s,lv);if(hf)return hf;const last=!!G.abq,abs=validMoves(s).filter(m=>m.act==='abbey');
   const keep=last||tilesLeft()<G.np*3?0:5;let best=null,bg=-Infinity;
   for(const m of abs){const g=abbeyGain(m.x,m.y,s,lv)-keep;if(g>bg){bg=g;best=m}}
   if(lv==='easy'){if(last&&best)return best;return last?{act:'pass'}:{act:'draw'}}

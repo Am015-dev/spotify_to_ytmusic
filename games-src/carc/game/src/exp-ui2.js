@@ -336,3 +336,19 @@ function marketPanel(){
   p.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const m=ms.find(x=>x.q===b.dataset.q&&x.k===b.dataset.k)||ms.find(x=>x.q===b.dataset.q);if(m)performMove(m,s)});
   const scBtn=p.querySelector('[data-sc]');if(scBtn)scBtn.onclick=()=>performMove({act:'mktno'},s);
   const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;panelAt(p,hr)}
+// ---------- fog and ghosts (switch gh) ----------
+// the name of a graveyard or an old castle (a priory-like feature), null for all others
+function ghName(F){const p=G.gh&&F&&F.ty==='M'&&ghPlace(F);return p?p==='yard'?'graveyard':'old castle':null}
+// the ghosts that stand beside a follower on the map
+function ghBadge(e,f){let b=e.querySelector('.ghb');const n=f.gh||0;if(!n){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='ghb';e.appendChild(b)}if(b.childElementCount!==n)b.innerHTML=xpSvg('ghost').repeat(n);b.setAttribute('aria-label',n+(n>1?' ghosts':' ghost'))}
+// step 'ghost': a glow on each follower that can get the ghost; the label counts the ghosts it has
+function ghostSpots(){if(!G||!G.gh||!G.cur||!myTurn('ghost'))return;const s=sideToAct();
+  for(const m of validMoves(s)){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]),f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p),n=f.gh||0;
+    xpGlowBtn(m,m.p,wx,wy,xpSvg('ghost'),n===2?'Drives off':n?'2nd ghost':'1st ghost',`A ghost for ${m.p===s?'your own':P(m.p).nm+'’s'} ${FIGN[m.k]}, which has ${n}`,()=>{if(UI.moved)return;buzz(10);performMove(m,s);markSeen()})}
+  placeOverlay()}
+function ghostCam(){if(!myTurn('ghost'))return;const s=sideToAct();tweenView(frameCells(validMoves(s).map(m=>unkey(G.sk[m.s])).concat([unkey(G.cur.k)]),GLOWMIN(),CAMMAX()),400)}
+// ---------- the country map (switch mp): the printed squares, with a cottage on each village; a red edge on the villages where a game may start ----------
+function mapSheet(){let s='';MAPA.grid.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='.')return;const X=x*100,Y=y*100;
+    s+=`<rect x="${X+2}" y="${Y+2}" width="96" height="96" rx="5" fill="${(x+y)%2?'#dcd3a8':'#d6cc9d'}" stroke="${c==='s'?'#a8322a':'#8f8152'}" stroke-width="${c==='s'?5:2}"/>`;
+    if(c==='t'||c==='s')s+=roof(X+44,Y+48,26,17,0,ROOFS[0])+roof(X+60,Y+60,17,12,90,ROOFS[1])}));
+  return `<svg class="mapsh" viewBox="-100 -100 1400 2000" aria-hidden="true">${s}</svg>`}

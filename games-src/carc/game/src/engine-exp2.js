@@ -22,7 +22,7 @@ function doRob(m){const c=G.cur,s=G.rq[0],p=P(s);c.robN=(c.robN||0)+1;
 function lookPts(k){const T=G.tiles[k];if(!T||!TT[T.t].look)return 0;const L=TT[T.t].look,ks=ciNine(k).filter(q=>G.tiles[q]);
   if(L===1)return 2*G.figs.filter(f=>isFol(f.k)&&ks.includes(G.sk[f.s])).length;
   if(L===2)return 2*ks.reduce((a,q)=>a+TT[G.tiles[q].t].C.reduce((b,c)=>b+(c.p||0),0),0);
-  if(L===3)return 3*ks.filter(q=>TT[G.tiles[q].t].mon).length;
+  if(L===3)return 3*ks.filter(q=>hasM(G.tiles[q].t)).length;
   if(L===4)return ks.filter(q=>TSEG[G.tiles[q].t].some(s=>s.ty==='R')).length;
   return ks.filter(q=>TSEG[G.tiles[q].t].some(s=>s.ty==='C')).length}
 // scoreAfter snapshots the points of every lookout on the board first (G.cur.lookS), so that two features finished in one turn both count the followers before either goes home
@@ -38,13 +38,16 @@ function completeNow(r){const F=G.fd[r];lookDo(F,r);F.done=1;const fs=figsIn(r),
   // little buildings: the buildings on the feature's tiles add to a feature that pays (see houseKeys)
   if(G.ex.lb&&pts>0&&win.length)pts+=houseSum(houseKeys(F));
   const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]=(G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]||0)+1;
-  const what=F.ty==='C'?`town of ${F.tiles.length} tile${F.tiles.length>1?'s':''}${F.pen?` and ${F.pen} banner${F.pen>1?'s':''}`:''}${F.cat?' with a basilica':''}`:F.ty==='R'?`road of ${F.tiles.length} tile${F.tiles.length>1?'s':''}${F.inn?' with a tavern':''}`:FEAT[F.ty];
-  for(const w of win)pay(w,pts,cat,'complete');
+  const what=F.ty==='C'?`town of ${units(F).length} tile${units(F).length>1?'s':''}${F.pen?` and ${F.pen} banner${F.pen>1?'s':''}`:''}${F.cat?' with a basilica':''}`:F.ty==='R'?`road of ${units(F).length} tile${units(F).length>1?'s':''}${F.inn?' with a tavern':''}`:G.gh&&ghPlace(F)?{yard:'graveyard',crag:'old castle'}[ghPlace(F)]:FEAT[F.ty];
+  for(const w of win)pay(w,ghCut(w,pts,fs),cat,'complete');
+  if(G.gh&&ghPlace(F)==='yard')for(const w of win)ghGuard(w);
   if(G.tea&&win.length)teaPay(pts,r,c);   // before any new teacher (teaAfter, at the end of the turn)
   // the gold switch: a town, road or priory with a winner shares the bars on its tiles (its 3x3 for a priory); see goldShare
   if(G.ex.go&&win.length&&(F.ty==='C'||F.ty==='R'||F.ty==='M'||F.ty==='G'))(c.gl=c.gl||[]).push({ks:F.ty==='C'||F.ty==='R'?F.tiles.slice():ciNine(key(F.x,F.y)),win:win.slice()});
   mktPaid(F,r,pts,win,fs);
-  if(win.length){lg(`The ${what} is finished. ${win.map(w=>P(w).nm).join(' and ')} score${win.length>1?'':'s'} ${pts}.`,'good');fx('score',{r,pts,win,by:c.p,fs:fs.map(f=>[f.p,f.k])})}
+  if(win.length&&fs.some(f=>f.gh))for(const w of win){const q=ghCut(w,pts,fs);lg(`The ${what} is finished. ${P(w).nm} scores ${q}${ghOn(fs.filter(f=>f.p===w))?' after the ghosts':''}.`,'good');if(q)fx('score',{r,pts:q,win:[w],by:c.p,fs:[]})}   // ghosts: each winner's own points
+  else if(win.length&&!pts)lg(`The ${what} is surrounded.`,'good');
+  else if(win.length){lg(`The ${what} is finished. ${win.map(w=>P(w).nm).join(' and ')} score${win.length>1?'':'s'} ${pts}.`,'good');fx('score',{r,pts,win,by:c.p,fs:fs.map(f=>[f.p,f.k])})}
   else if(F.ty==='C'||F.ty==='R')lg(`The ${what} is finished. Nobody has a follower there.`);
   showAward(fs,r,c.p);
   if(F.ty==='C'&&win.length&&pts>=16)storyBeat('bigtown',{win,pts});
@@ -176,11 +179,13 @@ function roadsAnew(){
     if(edgeT(T.t,T.r,s)!=='R'||edgeT(N.t,N.r,OPP(s))!=='R')continue;
     const mine=sideOwn(T.t,T.s0,(s-T.r+4)%4),nb=sideOwn(N.t,N.s0,(OPP(s)-N.r+4)%4);
     for(const a of mine)for(const b of nb)merge(a,b)}}
+  for(const k of G.order){const T=G.tiles[k];for(const [a,b] of TT[T.t].jn||[])if(TSEG[T.t][a].ty==='R')merge(T.s0+a,T.s0+b)}   // two half tiles in one square
   // the segments of one road stay in its set; the open edges below are rebuilt from scratch
   for(const k in G.fer){const T=G.tiles[k],[a,b]=G.fer[k];merge(T.s0+a,T.s0+b)}
   for(const [a,b] of G.tunJ||[])merge(tunSeg(a),tunSeg(b));
   for(const k of G.order){const T=G.tiles[k],[x,y]=unkey(k);segsOf(T.t).forEach((s,i)=>{if(s.ty!=='R')return;const g=T.s0+i;
-    for(const e of segWorld(T.t,T.r,i))if(!G.tiles[key(x+DX[e],y+DY[e])])G.fd[find(g)].oe.push(k+','+e)
+    for(const e of segWorld(T.t,T.r,i)){const N=G.tiles[key(x+DX[e],y+DY[e])];if((!N||edgeT(N.t,N.r,OPP(e))==='X')&&!offMap(T.t,T.r,x,y,e))G.fd[find(g)].oe.push(k+','+e)}
+    if(s.dg)G.fd[find(g)].oe.push(k+',4');
     if(tunL(T.t).includes(i)&&!tunJoined(k,i))G.fd[find(g)].oe.push(tunPseudo(k,i))})}
   // a road stays done only when it is closed and the same set of segments was scored before
   const now=roadSets();for(const q in now){const F=G.fd[now[q]];F.done=!F.oe.length&&done.has(q)?1:0}}
@@ -441,6 +446,27 @@ function doMktno(){const p=G.cur.mq[0].p;lg(`${P(p).nm} scores the road.`);mktNe
 // the quarters' points, when a road, town or priory is finished (not in the final scoring): wagon, mint, binder
 function mktPaid(F,r,pts,win,fs){if(!G.mkt)return;const has=(q,p)=>G.mkt.q[q].some(f=>f.p===p);
   for(let p=0;p<G.np;p++){
-    if(F.ty==='R'&&pts>0&&win.includes(p)&&has('wagon',p)){const v=F.tiles.length;pay(p,v,'extra','mkt');lg(`${P(p).nm}’s wagon scores ${v} for the road.`,'good')}
+    if(F.ty==='R'&&pts>0&&win.includes(p)&&has('wagon',p)){const v=units(F).length;pay(p,v,'extra','mkt');lg(`${P(p).nm}’s wagon scores ${v} for the road.`,'good')}
     if(F.ty==='C'&&F.pen>0&&has('mint',p)&&fs.some(f=>f.p===p&&isFol(f.k))){const v=3*F.pen;pay(p,v,'extra','mkt');lg(`${P(p).nm}’s mint scores ${v} for the town.`,'good')}
     if(F.ty==='M'&&has('binder',p)){pay(p,4,'extra','mkt');lg(`${P(p).nm}’s binder scores 4 for the priory.`,'good')}}}
+// ---------- fog and ghosts (switch gh) ----------
+// Fog lies on roads and fields: TT.fog lists the tile's sides it reaches. A tile that continues a fog bank sets a ghost beside a follower of another seat; a foggy side
+// against a side without fog sets one beside an own follower. G.cur.ghq holds what is still due ('o' another seat, 'm' my own). Two ghosts at most stand by a follower (f.gh): the third drives it off.
+const fogAt=(t,r,s)=>!!TT[t].fog&&TT[t].fog.includes((s-r+4)%4);
+function fogTouch(t,r,x,y){const o={o:0,m:0};for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(!N||edgeT(t,r,s)==='X'||edgeT(N.t,N.r,OPP(s))==='X')continue;const a=fogAt(t,r,s),b=fogAt(N.t,N.r,OPP(s));if(a&&b)o.o=1;else if(a||b)o.m=1}return o}
+// the ghosts beside the figures of a list; the ghosts still in the supply; the figures that can get one (no guard, and only followers)
+const ghOn=l=>l.reduce((a,f)=>a+(f.gh||0),0),ghLeft=()=>STOCK.gh[3]-ghOn(G.figs),ghCan=f=>isFol(f.k)&&f.k!=='grd';
+// a graveyard or an old castle: its feature is a 'M' like a priory (eight squares round it)
+function ghPlace(F){const T=F.ty==='M'&&G.tiles[key(F.x,F.y)];return T?TT[T.t].yard?'yard':TT[T.t].crag?'crag':null:null}
+function fogRound(x,y,own){let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!own&&!dx&&!dy)continue;const T=G.tiles[key(x+dx,y+dy)];if(T&&TT[T.t].fog)n++}return n}
+function ghAsk(){const c=G.cur;if(!G.gh||!c.k)return false;if(!c.ghq){const T=G.tiles[c.k],q=fogTouch(T.t,T.r,...unkey(c.k));c.ghq=[...(q.o?['o']:[]),...(q.m?['m']:[])]}
+  while(c.ghq.length){if(ghLeft()>0&&ghMoves().length){G.step='ghost';return true}c.ghq.shift()}return false}
+function ghMoves(){const c=G.cur,o=[],seen=new Set();for(const f of G.figs){if(!ghCan(f)||(f.p===c.p)!==(c.ghq[0]==='m'))continue;const id=f.s+f.k+f.p;if(!seen.has(id)){seen.add(id);o.push({act:'ghost',s:f.s,k:f.k,p:f.p})}}return o}
+function doGhost(m){const c=G.cur,f=G.figs.filter(q=>q.s===m.s&&q.k===m.k&&q.p===m.p).sort((a,b)=>(b.gh||0)-(a.gh||0))[0];c.ghq.shift();f.gh=(f.gh||0)+1;
+  const nm=`${P(f.p).nm}’s ${FIGN[f.k]}`;fx('ghost',{k:G.sk[f.s],p:f.p,by:c.p,n:f.gh});
+  if(f.gh>2){lg(`The third ghost drives ${nm} off.`,'bad');fx('home',find(f.s));sendHome([f])}else lg(`A ghost haunts ${nm}: ${f.gh} of 2.`,f.p===c.p?'bad':'');
+  preFig()}
+// a scored follower loses 2 points for each ghost beside it; no total falls below 0
+function ghCut(w,pts,fs){const n=G.gh?ghOn(fs.filter(f=>f.p===w)):0;return n?Math.max(-P(w).score,pts-2*n):pts}
+// the keeper of a surrounded graveyard brings one more guard from the supply
+function ghGuard(w){if(!(G.gh.res[w]>0))return;G.gh.res[w]--;P(w).sup.grd++;G.figTotal[w].grd++;lg(`${P(w).nm} gets one more guard for the graveyard.`,'good');fx('guard',{p:w})}

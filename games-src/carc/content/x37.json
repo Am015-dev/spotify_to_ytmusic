@@ -4,12 +4,15 @@
  "in_source": 24,
  "geometry": "Right isosceles triangle, half of a square tile cut along a diagonal. W and N = the two short legs (right angle in the north-west), D = the long side. Tiles cannot be flipped. Two sets of 12, marked 1 (magazine set) and 2 (shop set).",
  "rules": [
-  "Each player is dealt 2 half tiles face down (variant: pick them openly, last player first).",
-  "On your turn you may play one of your half tiles instead of drawing a square one; features must match and at least one short leg must touch a placed tile (not only a corner).",
-  "A long side never lies against a square tile's side.",
+  "For a first game each player is dealt 3 half tiles face down out of the 20 without a sign of another box (variant: all 24 lie open, last player picks first, 3 each).",
+  "On your turn you may play one of your half tiles instead of drawing a square one; at least one side must continue the land of a placed tile, and every touching side must match.",
+  "The long side never lies against a square tile's side; it may lie against the long side of another half tile when the land matches (that alone is touch enough).",
+  "A follower may go on the half tile just laid, also when the half tile beside it already holds one.",
+  "Roads and towns are scored by the normal rules, each half tile being a tile; only for the priory do two half tiles in one square count 1 together. (The tabletop mod counts such a square once for every feature; the publisher's rule sheet names only the priory, and it is followed.)",
+  "A priory is complete when its 8 squares are filled; a half tile fills a square and need not touch the priory tile.",
   "Game ends after the turn that places the last square tile; unplayed half tiles are lost.",
-  "A priory counts as complete when the 8 spaces round it are filled, half tiles included; a half tile counts 1 point; two half tiles in one square count 1 point together.",
-  "Hill, vineyard, flock and field-sign features are ignored if that box is off; a hill half tile draws a square tile face down under itself, shared by a later second half."
+  "Hill, vineyard and sheep tile: with the hills box. The hill draws a square tile face down under itself and counts for the whole square; the vineyard pays 3 to a finished priory beside it; the sheep add 3 when the flock is driven home and no wolf takes them.",
+  "Field sign tile: the player names a kind of follower (town, road or field) and whether all may add one beside one of theirs or all must take one home; the player on the left starts."
  ],
  "cards": [
   {

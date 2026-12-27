@@ -3454,61 +3454,87 @@
    "id": "x37",
    "name": "Half tiles",
    "year": 2014,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Triangle tiles, magazine set",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "two tiles in one square need a new board grid; not built"
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Triangle tiles, shop set",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "two tiles in one square need a new board grid; not built"
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
     {
      "rule": "Set-up",
-     "change": "Each player holds 2 triangle tiles",
+     "change": "Each player is dealt 3 half tiles; those with a sign of another box only with that box",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "two tiles in one square need a new board grid; not built"
+     "state": "in",
+     "test": "half-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Draw a tile",
-     "change": "Instead you may play one of your triangles; a short side (or long to long) must touch; long side never against a square tile",
+     "change": "Instead you may lay one of your half tiles; a short side, or the long side on another half tile, must continue the land; the long side never lies against a square tile",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "two tiles in one square need a new board grid; not built"
+     "state": "in",
+     "test": "half-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Follower",
+     "change": "On the half tile just laid, also when the other half of the square holds one",
+     "kind": "adds",
+     "state": "in",
+     "test": "half-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Road and town",
+     "change": "Each half tile counts as a tile",
+     "kind": "exception",
+     "state": "in",
+     "test": "half-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Monastery",
-     "change": "Triangles count as tiles; two in one square count once",
+     "change": "Half tiles count as tiles; two in one square count once",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "two tiles in one square need a new board grid; not built"
+     "state": "in",
+     "test": "half-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hill, vineyard, sheep",
+     "change": "Work with the hills box; the sheep add 3 to a flock driven home",
+     "kind": "combination",
+     "state": "in",
+     "test": "half-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Field sign",
+     "change": "The mover names towns, roads or fields",
+     "kind": "combination",
+     "state": "in",
+     "test": "half-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Game end",
-     "change": "After the turn with the last square tile; unplayed triangles are lost",
+     "change": "After the turn with the last square tile; unplayed half tiles are lost",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "two tiles in one square need a new board grid; not built"
+     "state": "in",
+     "test": "half-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -3946,49 +3972,97 @@
    "id": "x45",
    "name": "Country maps",
    "year": 2019,
-   "switch": "off by default",
+   "switch": "off by default (a start of its own)",
    "items": [
     {
-     "what": "Map sheets (sold singly, several countries)",
+     "what": "First map sheet (157 squares, 7 printed towns, 14 border links)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "photo"
+    },
+    {
+     "what": "Other map sheets (sold singly)",
      "published": "not public",
      "ours": 0,
-     "state": "not public",
+     "state": "missing",
      "source": "BOOK",
-     "note": "count of maps not in the general sheet"
+     "note": "border links of a second sheet are not read; the others not seen"
     },
     {
      "what": "Map markers",
      "published": 30,
      "ours": 0,
      "state": "missing",
-     "source": "LIST"
+     "source": "BOOK",
+     "note": "only for variants; the split of the values 1 and 2 is not public"
     }
    ],
    "rules": [
     {
      "rule": "Map is open",
-     "change": "Tiles only on printed squares; start with tiles on at least 2 marked start squares",
+     "change": "Tiles only on printed squares; the start tile and two random tiles on the three start villages",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "map-test.js",
      "source": "BOOK"
     },
     {
      "rule": "7 followers",
-     "change": "9 per player suggested",
+     "change": "9 per player",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "map-test.js",
      "source": "BOOK"
     },
     {
-     "rule": "Scoring",
-     "change": "Extra per-country rules with markers",
+     "rule": "Printed towns",
+     "change": "Open for all once a tile touches them; count as tiles",
      "kind": "adds",
-     "state": "not public",
+     "state": "in",
+     "test": "map-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Border",
+     "change": "A printed road or town must be matched and counts as a tile; elsewhere any side fits and is finished",
+     "kind": "adds",
+     "state": "in",
+     "test": "map-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Banners",
+     "change": "2 on roads and towns, 1 at the end",
+     "kind": "exception",
+     "state": "in",
+     "test": "map-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Priory at the border",
+     "change": "Needs and pays only the squares there are",
+     "kind": "exception",
+     "state": "in",
+     "test": "map-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Village variants and markers",
+     "change": "Optional ways to play",
+     "kind": "adds",
+     "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "per-map sheets not opened"
+     "note": "optional in the rule sheet"
+    },
+    {
+     "rule": "Ferry lines",
+     "change": "Only on other sheets",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
     }
    ]
   },
@@ -4234,41 +4308,135 @@
   },
   {
    "id": "x50",
-   "name": "Fog and ghosts (stand-alone)",
+   "name": "Fog and ghosts",
    "year": 2023,
-   "switch": "off by default",
+   "switch": "off by default (a start of its own)",
    "items": [
     {
      "what": "Land tiles",
      "published": 60,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 60,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Large start tile (four squares)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Guards",
      "published": 30,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 30,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Ghosts",
      "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Goal tile and hounds (only the co-operative game)",
+     "published": 3,
      "ours": 0,
      "state": "missing",
-     "source": "LIST"
+     "source": "BOOK",
+     "note": "co-operative levels are not built"
     }
    ],
    "rules": [
     {
-     "rule": "Game",
-     "change": "Cooperative or competitive stand-alone game, can be mixed with the base",
+     "rule": "Start tile",
+     "change": "The large tile with the ruin starts the map",
      "kind": "replaces",
-     "state": "not public",
+     "state": "in",
+     "test": "ghost-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Followers",
+     "change": "5 followers and 2 guards each; 3 more guards of each colour wait",
+     "kind": "replaces",
+     "state": "in",
+     "test": "ghost-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Place a tile",
+     "change": "Fog need not match; it parts fields like a town",
+     "kind": "adds",
+     "state": "in",
+     "test": "ghost-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Before the follower",
+     "change": "Fog bank longer: a ghost beside a rival's follower; foggy side against a clear side: one beside an own follower",
+     "kind": "adds",
+     "state": "in",
+     "test": "ghost-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Third ghost",
+     "change": "Drives the follower off",
+     "kind": "adds",
+     "state": "in",
+     "test": "ghost-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scoring",
+     "change": "-2 for each ghost beside a scored follower, no total below 0",
+     "kind": "exception",
+     "state": "in",
+     "test": "ghost-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Guard",
+     "change": "Never gets a ghost",
+     "kind": "exception",
+     "state": "in",
+     "test": "ghost-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Graveyard",
+     "change": "Surrounded: the keeper comes home with one more guard",
+     "kind": "adds",
+     "state": "in",
+     "test": "ghost-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Old castle",
+     "change": "Surrounded: 2 for each foggy tile of the nine; at the end 1 and 1 for each foggy tile round it",
+     "kind": "adds",
+     "state": "in",
+     "test": "ghost-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "-1 for each ghost; graveyards nothing",
+     "kind": "adds",
+     "state": "in",
+     "test": "ghost-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Co-operative game",
+     "change": "Six levels, all players against the fog",
+     "kind": "replaces",
+     "state": "missing",
      "test": "",
-     "source": "LIST",
-     "note": "rules not collected: a different game"
+     "source": "BOOK"
     }
    ]
   },

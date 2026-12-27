@@ -14,8 +14,8 @@ function prevCalc(x, y, r) {
   for (const g of pr.groups) {
     if (g.ty !== 'C' && g.ty !== 'R') continue;
     const name = PV_TY[g.ty], hold = pvHolders(g.figs), mine = hold.includes(me), rv = hold.filter(i => i !== me);
-    if (g.done) { const pts = g.ty === 'C' ? (g.cat ? 3 : 2) * (g.tiles + g.pen) : (g.inn ? 2 : 1) * g.tiles; if (hold.length) items.push({ k: 'close', name, pts, mine, rv, hl: pvTilesOfRoots(g.roots, k), n: g.tiles }); else items.push({ k: 'closefree', name, pts, hl: pvTilesOfRoots(g.roots, k), n: g.tiles }); }
-    else if (hold.length && g.roots.length) { const pot = g.ty === 'C' ? (g.cat ? 3 : 2) * (g.tiles + g.pen) : (g.inn ? 2 : 1) * g.tiles; items.push({ k: mine ? 'grow' : 'feed', name, pts: pot, mine, rv, hl: pvTilesOfRoots(g.roots, k), n: g.tiles }); }
+    if (g.done) { const pts = g.ty === 'C' ? (g.cat ? 3 : 2) * (g.tiles + g.pen) : (g.inn ? 2 : 1) * g.tiles + 2 * g.pen; if (hold.length) items.push({ k: 'close', name, pts, mine, rv, hl: pvTilesOfRoots(g.roots, k), n: g.tiles }); else items.push({ k: 'closefree', name, pts, hl: pvTilesOfRoots(g.roots, k), n: g.tiles }); }
+    else if (hold.length && g.roots.length) { const pot = g.ty === 'C' ? (g.cat ? 3 : 2) * (g.tiles + g.pen) : (g.inn ? 2 : 1) * g.tiles + 2 * g.pen; items.push({ k: mine ? 'grow' : 'feed', name, pts: pot, mine, rv, hl: pvTilesOfRoots(g.roots, k), n: g.tiles }); }
   }
   for (const rt of pr.mons) { const F = G.fd[rt]; const hold = pvHolders(figsIn(rt)); if (hold.length) items.push({ k: 'close', name: PV_TY[F.ty], pts: 9, mine: hold.includes(me), rv: hold.filter(i => i !== me), hl: [key(F.x, F.y), k], n: 9 }); }
   if (pr.groups.some(g => g.ty === 'M' && g.done)) items.push({ k: 'closefree', name: 'priory', pts: 9, hl: [k], n: 9 });
@@ -38,6 +38,7 @@ function prevFig(l) {
   const T = G.tiles[G.cur.k], id = find(T.s0 + +l), F = G.fd[id]; if (!F) return '';
   const nm = PV_TY[F.ty];
   if (F.ty === 'F') return 'farmer';
+  if (isRing(F) && ghName(F)) return ghName(F);
   if (isRing(F)) return PV_TY[F.ty] + ' 9';
   const done = F.oe && F.oe.length === 0;
   if (done) return nm + ' +' + featPoints(F, true) + ' now';
