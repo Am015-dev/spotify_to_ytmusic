@@ -71,8 +71,8 @@ const flipNow=r=>{const c=UI.card,x=c&&c.kind==='news'&&c.items&&c.items[0];retu
 // the picture of the seat's strongest face-up card in this region (its art key), or undefined
 function strongestImg(R,s){let best=null,bs=-1;for(const id of R.up)if(ownerOf(id)===s){const v=TB.cardInfo(G,id).strength;if(v>bs){bs=v;best=id}}return best==null?undefined:cardSpec(best).img}
 function slotState(V,r,s){const R=V.reg[r],fv=flipNow(r);if(fv&&fv[s]&&fv[s].length)return {count:fv[s].length,value:fv[s].reduce((a,b)=>a+b,0),faceDown:false,img:strongestImg(R,s)};const up=R.up.filter(id=>ownerOf(id)===s),down=R.down.filter(id=>ownerOf(id)===s);
-  const rs=UI.clashRes[r];
-  if(up.length){let tot=0;for(const id of up)tot+=TB.cardInfo(G,id).strength;const st={count:up.length,value:tot,faceDown:false,img:strongestImg(R,s)};
+  const live=G.clash&&G.clash.r===r&&['day','night'].includes(G.step)?preview(V):null,rs=live?null:UI.clashRes[r];
+  if(up.length){let tot=0;for(const id of up)tot+=TB.cardInfo(G,id).strength;const T=live?live.tot:rs&&rs.tot;if(T&&T[s]!=null)tot=T[s];const st={count:up.length,value:tot,faceDown:false,img:strongestImg(R,s)};
     if(rs&&rs.winner!=null){if(rs.winner===s)st.winner=true;else if(rs.winner>=0)st.loser=true}return st}
   if(down.length){const st={count:down.length,faceDown:true};const mine=down.find(id=>id>=0);if(mine!=null&&s===vs()){st.card=cardSpec(mine);st.mineId=mine}return st}
   return null}
@@ -148,7 +148,7 @@ function mapResetReveal(r){try{MAP.m&&MAP.m.resetReveal(LOCID[2*r])}catch(e){}MA
 // strength chips per region: what you know of each side (your hidden cards, revealed cards, Supporters; a rival's hidden card is "?"),
 // the live preview during a Clash, and the final totals (crown = winner) once it is fought
 function regionChips(f){MAP.pills=[[],[],[]];if(!G||!UI.V||G.phase==='setup')return;const V=UI.V,me=vs();const live=G.clash&&['day','night','tally'].includes(G.step)?preview(V):null;
-  for(let r=0;r<3;r++){const R=V.reg[r];const res=UI.clashRes[r];const anySup=V.pl.some(p=>p.supp.r[r]);if(!R.down.length&&!R.up.length&&!anySup&&!res)continue;if(R.done&&!res&&!flipNow(r))continue;
+  for(let r=0;r<3;r++){const R=V.reg[r];const res=live&&live.r===r&&G.step!=='tally'?null:UI.clashRes[r];const anySup=V.pl.some(p=>p.supp.r[r]);if(!R.down.length&&!R.up.length&&!anySup&&!res)continue;if(R.done&&!res&&!flipNow(r))continue;
     const seats=youFirst(V.pl.map(p=>p.seat));const pills=MAP.pills[r]=[];
     const fv=flipNow(r);
     for(const s of seats){let txt,win=false;
