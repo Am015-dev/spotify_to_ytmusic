@@ -1895,7 +1895,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   GXS.add({
     id: 'wm-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4, when: function () { return booted() && typeof BXP !== 'undefined'; },
     setup: function () { UI.sv = 'title'; showTitle(); BXP.open(); return wait(300); },
-    checks: [{ kind: 'fn', name: 'only the two cards that are not public are missing', fn: function () { var m = BXP.missing().join(', '); return m === 'Rare Visitors 4 of 5 cards and tiles, Far Waymarks 14 of 15 cards and tiles' || m || 'no gaps named'; } },
+    checks: [{ kind: 'fn', name: 'only the far cards that are not on record are missing', fn: function () { var m = BXP.missing().join(', '); return m === 'Far Waymarks 6 of 15 cards and tiles' || m || 'no gaps named'; } },
       { kind: 'tap', sel: '.bplist [data-bpsw="x2"]', name: 'leave one box out', state: function () { return !!UI.setup.x.duo; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
       { kind: 'tap', sel: '[data-bpbox="base"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards h3').length; }, expect: function (a, b) { var n = BXP.total('base'); return n === 162 && !!document.querySelector('.bpg [data-bpcard="sc:15"]') || n + ' counted'; } },
       { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }]
@@ -5171,7 +5171,7 @@ if (typeof module !== 'undefined') module.exports = WM;
     bear: { b: { title: 'Bear Trios', rule: 'Each group of exactly 3 bears scores 10.' }, c: { title: 'Mixed Dens', rule: 'Groups of 1, 2 or 3 bears score 2, 5, 8; +3 for one of each size.' }, d: { title: 'Big Dens', rule: 'Groups of 2, 3 or 4 bears score 5, 8, 13.' },
       E: { title: 'Edge Bears', rule: 'Each bear with no bear beside it and a free space beside it scores 3.' }, F: { title: 'Bear Court', rule: 'Each group of 3 or more bears that touches all four other animals scores 12.' }, G: { title: 'Forest Dens', rule: 'Pairs of bears, one of them on forest. 1 to 4 pairs score 5, 12, 20, 29.' },
       P: { title: 'Same Size', rule: 'Groups of 1, 2, 3 or 4 bears score 2, 5, 9, 13 each. Only your best group size counts.' }, T: { title: 'Lone Fisher', rule: 'Bears beside a salmon and beside no other bear: 1 to 7 score 3, 6, 9, 13, 17, 22, 27.' } },
-    elk: { b: { title: 'Elk Herds', rule: 'Shapes of 1, 2, 3 (triangle) or 4 (diamond) elk score 2, 5, 9, 13.' }, c: { title: 'Elk Meadow', rule: 'Any connected group of elk scores by size: 2, 4, 7, 10, 14, 18, 23, 28.' }, d: { title: 'Elk Rings', rule: 'Elk side by side around one space score by number: 2, 5, 8, 12, 16, 21.' },
+    elk: { P: { title: 'Matched Pairs', rule: 'Pairs of elk that all lie the same way (you get the best of the three directions). 1, 2, 3, 4 pairs score 5, 12, 20, 29.' }, b: { title: 'Elk Herds', rule: 'Shapes of 1, 2, 3 (triangle) or 4 (diamond) elk score 2, 5, 9, 13.' }, c: { title: 'Elk Meadow', rule: 'Any connected group of elk scores by size: 2, 4, 7, 10, 14, 18, 23, 28.' }, d: { title: 'Elk Rings', rule: 'Elk side by side around one space score by number: 2, 5, 8, 12, 16, 21.' },
       E: { title: 'Half Rings', rule: 'Groups of exactly 3 elk in a half ring. 1, 2, 3 groups score 10, 21, 33.' }, F: { title: 'Quiet Threes', rule: 'Each triangle of 3 elk scores 13, less 1 for each animal beside it.' }, G: { title: 'Meadow Herds', rule: 'Shapes of 1, 2, 3 (triangle) or 4 (diamond) elk with one on meadow score 3, 6, 10, 14.' } },
     salmon: { b: { title: 'Short Runs', rule: 'Salmon runs (each touching at most 2 salmon) of 1-5+: 2, 4, 9, 11, 17.' }, c: { title: 'Long Runs', rule: 'Only runs of 3, 4 or 5+ salmon score: 10, 12, 15.' }, d: { title: 'Busy Rivers', rule: 'Each run of 3 or more salmon scores 1 per salmon plus 1 per other animal touching it.' },
       E: { title: 'Zigzag Runs', rule: 'Runs in a zigzag of 1 to 6 salmon score 2, 5, 9, 13, 17, 21.' }, F: { title: 'Bear Runs', rule: 'Runs of 1 to 7 score 1, 3, 7, 10, 13, 17, 22, plus 1 for each bear beside the run.' }, G: { title: 'Home Water', rule: 'Runs of 1 to 5 score 2, 4, 7, 10, 14, plus 1 for each salmon on river.' },
@@ -5268,6 +5268,16 @@ if (typeof module !== 'undefined') module.exports = WM;
     foxE: function (env, lit) { var v = 0; cells(env, 'fox').forEach(function (c) { var n = around(env, [c]).length, p = n === 6 ? 4 : n >= 4 ? 2 : 0; if (p) { v += p; lit.push(c); } }); return v; },
     foxF: function (env, lit) { var v = 0; cells(env, 'fox').forEach(function (c) { var o = {}; around(env, [c]).forEach(function (y) { o[env[y].tok] = 1; }); if (Object.keys(o).length === 2) { v += 4; lit.push(c); } }); return v; },
     foxG: function (env, lit) { var v = 0; cells(env, 'fox').forEach(function (c) { var n = W.foxLands(env, c); if (n) { v += n; lit.push(c); } }); return v; },
+    elkP: function (env, lit) {   // disjoint neighbouring pairs, all along one of the three directions; the best direction
+      var best = [];
+      [0, 1, 2].forEach(function (d) {
+        var used = {}, got = [];
+        cells(env, 'elk').forEach(function (c) { if (tokAt(env, nb(c)[d + 3], 'elk')) return; for (var x = c; tokAt(env, x, 'elk'); x = nb(x)[d]) { var y = nb(x)[d]; if (!used[x] && tokAt(env, y, 'elk')) { used[x] = used[y] = 1; got.push([x, y]); } } });
+        if (got.length > best.length) best = got;
+      });
+      best.slice(0, 4).forEach(function (p) { lit.push(p[0], p[1]); });
+      return T([0, 5, 12, 20, 29], best.length);
+    },
     foxP: function (env, lit) { var v = 0; cells(env, 'fox').forEach(function (c) { var o = {}, h = {}; around(env, [c]).forEach(function (y) { if (env[y].tok !== 'fox') o[env[y].tok] = (o[env[y].tok] || 0) + 1; }); for (var a in o) h[Math.min(3, o[a])] = 1; var p = (h[1] ? 1 : 0) + (h[2] ? 2 : 0) + (h[3] ? 2 : 0); if (p) { v += p; lit.push(c); } }); return v; }
   };
   W.foxLands = function (env, c) { var o = {}; nb(c).forEach(function (y, d) { if (env[y]) o[W.edgeT(env[y], (d + 3) % 6)] = 1; }); return Object.keys(o).length; };
@@ -5446,17 +5456,22 @@ if (typeof module !== 'undefined') module.exports = WM;
    computer's choice. Rules and sources: EXPANSIONS.md. State: G.way = {cards: {land: [letters]}, left: {land: pieces}, same}, seat.way = {land: letter}, cell.way = land. */
 (function () {
   var W = window.WM, L = { M: 'peak', F: 'forest', P: 'meadow', W: 'marsh', R: 'river' }, N = { b: 'bear', e: 'elk', s: 'salmon', h: 'hawk', f: 'fox' }, nb = W.nb, TN = W.TER_NAME;
-  function tile(code) {   // MP4bs = four edges peak, two meadow; MPWbfs = three lands; a star = keystone
+  // The printed 45: MP4bs = four edges peak, two meadow; MPWbsf = three lands, two edges each, named clockwise; PPsef = one land, three animals; a star = keystone
+  function tile(code) {
     var m = /^([MFPWR]+)(4?)([beshf]+)(\*?)$/.exec(code), o = { t: m[1].split('').map(function (c) { return L[c]; }).filter(function (x, i, a) { return a.indexOf(x) === i; }), a: m[3].split('').map(function (c) { return N[c]; }) };
+    if (o.t.length === 3) o.t = [o.t[0], o.t[2], o.t[1]];   // edge numbers of the engine run the other way round
     if (m[2]) o.n = 4; if (m[4]) o.key = true; return o;
   }
-  W.TILES2 = ('WP4sf WF4fb FW4bh PR4sf RW4sf MP4bs FR4es RP4hs MF4eb FM4he MR4bh RM4eb MW4eh WM4fh FP4fe PF4eb PM4he PW4fs WR4hs RF4bf ' +
-    'FWReh MWPbfs MFPebf MFWbhf MFRehb MPRehs MWRbhs FPWefs PRFefb PWRhsf ' +
-    'MRFb* MPFe* MWRh* FPWf* PWRs* MWFb* PRFe* MPRh* MPWf* FWRs* MMh* FFf* PPe* WWs* RRb*').split(' ').map(function (c, i) { return Object.assign({ id: 85 + i }, tile(c)); });
+  W.TILES2 = ('WP4sf PR4sb PW4eh FR4es RW4sf MF4eb MW4bf FM4fh MP4bs FP4fh FW4bh WF4ef WR4bf WM4es RM4bh PF4eb RP4hs PM4sh MR4ef RF4eh ' +   // 4 + 2
+    'PRMbfh PRFseh WFMbes WPMbsf WRFefh ' +   // three lands
+    'PPsef RRbhs WWfhs FFbef MMbeh ' +   // one land, three animals
+    'PRWs* RFMb* PFMe* MFRb* MFPe* FWPf* WRPs* MRWh* PWFf* WRMh* ' +   // keystones, three lands
+    'MMb* PPf* RRs* FFe* WWh*').split(' ').map(function (c, i) { return Object.assign({ id: 85 + i }, tile(c)); });   // keystones, one land
   W.STARTERS2 = [['RRb*', 'MWfbh', 'PFes'], ['WWs*', 'MPsbf', 'RFeh'], ['MMh*', 'PRfbh', 'WFes'], ['PPe*', 'MFheb', 'RWfs'], ['FFf*', 'PWshf', 'MRbe']].map(function (s) { return s.map(function (c, i) { var t = tile(c); if (i === 1) t.r = 1; return t; }); });
   // the animals of cards A, B, C (one each) and D (two)
   var ANI = { peak: ['hawk', 'bear', 'elk', 'fox salmon'], forest: ['bear', 'elk', 'fox', 'salmon hawk'], meadow: ['elk', 'fox', 'salmon', 'bear hawk'], marsh: ['fox', 'salmon', 'hawk', 'bear elk'], river: ['salmon', 'hawk', 'bear', 'elk fox'] };
   W.WAYS = 'ABCDEFGHIJKL'.split('');
+  W.wayOffered = function (t, c) { return (c !== 'P2' && c !== 'P3') || t === 'forest'; };   // the printed text of P2 and P3 is on record for the forest only
   W.WAY_PIECE = { peak: 'Lone rock', forest: 'Old giant', meadow: 'Golden tuft', marsh: 'Reed island', river: 'Great fall' };
   var pl = { bear: 'bears', elk: 'elk', salmon: 'salmon', hawk: 'hawks', fox: 'foxes' };
   W.wayInfo = function (t, c) {   // {title, rule} of a card
@@ -5491,7 +5506,7 @@ if (typeof module !== 'undefined') module.exports = WM;
   W.waySetup = function (G, o) {
     var np = G.np, way = G.way = { cards: {}, left: {} }, sc = o.scen && W.SCEN[o.scen - 1].way;
     W.TER.forEach(function (t, i) {
-      var deck = W.WAYS.concat(G.x.far ? t === 'meadow' ? ['P2', 'P3'] : ['P1', 'P2', 'P3'] : []);
+      var deck = W.WAYS.concat(G.x.far ? (t === 'meadow' ? ['P2', 'P3'] : ['P1', 'P2', 'P3']).filter(function (c) { return W.wayOffered(t, c); }) : []);
       for (var j = deck.length - 1; j > 0; j--) { var r = Math.floor(W.rnd(G) * (j + 1)), x = deck[j]; deck[j] = deck[r]; deck[r] = x; }
       way.cards[t] = sc ? sc[i].split('/') : deck.slice(0, G.solo ? 2 : np); way.left[t] = np;
     });
@@ -5856,14 +5871,15 @@ function poly(x, y, s, js) { return js.map(function (j) { var p = corner(x, y, s
 function tileSvg(tile, x, y, s, rot, opt) {
   opt = opt || {}; var out = '', r = rot || 0, six = [0, 1, 2, 3, 4, 5];
   out += '<polygon class="tsh" points="' + poly(x + s * 0.05, y + s * 0.2, s, six) + '" fill="#3a2a14" opacity=".25"/><polygon class="tsd" points="' + poly(x, y + s * 0.13, s, six) + '" fill="#9a7448" stroke="#5e4527" stroke-width="' + (s * 0.035).toFixed(1) + '"/>';
-  var N = tile.t.length, parts = N === 1 ? [[0, 6, tile.t[0]]] : N === 3 ? tile.t.map(function (t, i) { return [r + 2 * i, r + 2 * i + 2, t]; }) : [[r, r + (tile.n || 3), tile.t[0]], [r + (tile.n || 3), r + 6, tile.t[1]]], half = N === 2 && !tile.n;   // [first corner, last corner, land]
-  parts.forEach(function (p) { var js = []; for (var j = p[0]; j <= p[1]; j++) js.push(j); out += '<polygon points="' + poly(x, y, s, N === 1 ? six : js) + (N === 1 || half ? '' : ' ' + x.toFixed(1) + ',' + y.toFixed(1)) + '" fill="url(#pt-' + p[2] + ')"/>'; });
+  var N = tile.t.length, parts = N === 1 ? [[0, 6, tile.t[0]]] : N === 3 ? tile.t.map(function (t, i) { return [r + 2 * i, r + 2 * i + 2, t]; }) : [[r, r + (tile.n || 3), tile.t[0]], [r + (tile.n || 3), r + 6, tile.t[1]]], half = N === 2 && !tile.n;   // [first side, one past the last, land], sides numbered as in the engine
+  var cj = function (e) { return 1 - e; };   // corner() runs clockwise, the engine's sides run the other way
+  parts.forEach(function (p) { var js = []; for (var j = p[0]; j <= p[1]; j++) js.push(cj(j)); out += '<polygon points="' + poly(x, y, s, N === 1 ? six : js) + (N === 1 || half ? '' : ' ' + x.toFixed(1) + ',' + y.toFixed(1)) + '" fill="url(#pt-' + p[2] + ')"/>'; });
   // READ pass (W601): every terrain gets a flat edge band in its legend colour, so where one habitat ends and the next starts is clear at a glance
   (function () {
     var bw = s * 0.12, ap = s * 0.866, rc = (ap - bw / 2) / 0.866;
-    parts.forEach(function (hv) { var js = [], j; for (j = hv[0]; j <= hv[1]; j++) js.push(j); if (hv[1] - hv[0] === 6) js.push(hv[0]);
+    parts.forEach(function (hv) { var js = [], j; for (j = hv[0]; j <= hv[1]; j++) js.push(cj(j)); if (hv[1] - hv[0] === 6) js.push(hv[0]);
       out += '<polyline class="tband" points="' + poly(x, y, rc, js) + '" fill="none" stroke="' + terCol(hv[2]) + '" stroke-width="' + bw.toFixed(1) + '" stroke-linejoin="miter" stroke-linecap="butt"/>'; });
-    if (N > 1) (half ? [[r, r + 3]] : parts.map(function (p) { return [p[0], null]; })).forEach(function (q) { var a0 = corner(x, y, s, ((q[0] % 6) + 6) % 6), a1 = q[1] == null ? [x, y] : corner(x, y, s, ((q[1] % 6) + 6) % 6); out += '<line class="tdiv" x1="' + a0[0].toFixed(1) + '" y1="' + a0[1].toFixed(1) + '" x2="' + a1[0].toFixed(1) + '" y2="' + a1[1].toFixed(1) + '" stroke="#f7f8f3" stroke-width="' + Math.max(2, s * 0.05).toFixed(1) + '" stroke-linecap="round"/>'; });
+    if (N > 1) (half ? [[r, r + 3]] : parts.map(function (p) { return [p[0], null]; })).forEach(function (q) { var a0 = corner(x, y, s, ((cj(q[0]) % 6) + 6) % 6), a1 = q[1] == null ? [x, y] : corner(x, y, s, ((cj(q[1]) % 6) + 6) % 6); out += '<line class="tdiv" x1="' + a0[0].toFixed(1) + '" y1="' + a0[1].toFixed(1) + '" x2="' + a1[0].toFixed(1) + '" y2="' + a1[1].toFixed(1) + '" stroke="#f7f8f3" stroke-width="' + Math.max(2, s * 0.05).toFixed(1) + '" stroke-linecap="round"/>'; });
   })();
   out += '<polygon points="' + poly(x, y, s, [0, 1, 2, 3, 4, 5]) + '" fill="none" stroke="' + (tile.key ? '#e6a52e' : '#2f4638') + '" stroke-width="' + (tile.key ? s * 0.09 : s * 0.03) + '"/>';
   var zr = opt.map && UI.pan && UI.pan.z || 0;   // map only: keep portraits readable at phone zoom (36 px placed, 24 px slots), inside the hex
@@ -6259,7 +6275,7 @@ var PATX = {
   foxb: '0,0x 1,0b -1,0b 0,-1e 0,1e 1,-1. -1,1.', foxc: '0,0x 1,0s 0,-1s -1,1s 1,-1. -1,0. 0,1.', foxd: '0,0x 1,0x 0,1b 1,-1b -1,0e 2,0e 0,-1. 1,1.',
   bearE: '0,0b 1,0. 1,-1. 0,-1. -1,0. -1,1. 0,1.', bearF: '0,0b 1,0b -1,1b 2,-1x 0,-1s 1,1e 0,1h', bearG: '0,0b 1,0b 1,-1. 0,1. -1,1. 2,-1.', bearP: '-1,0b -1,1b 1,-1b 1,0b 0,0. 0,1. 0,-1.', bearT: '0,0b 1,0s 1,-1. 0,-1. -1,0. -1,1. 0,1.',
   elkE: '0,0e 1,0e 1,1e 0,1. 1,-1. -1,1.', elkF: '0,0e 1,0e 0,1e 2,0s 1,1s -1,1.', elkG: '0,0e 1,0e 1,-1e 0,1e -1,1. 2,-1.',
-  salmonE: '-1,1s 0,1s 1,0s 2,0s 0,0. 1,1.', salmonF: '-1,0s 0,0s 1,0s 0,1b 2,-1b 1,-1.', salmonG: '-1,0s 0,0s 1,-1s 0,1. 0,-1. 1,0.', salmonP: '-1,0s 0,0s 1,0s 0,-1b 1,-1b -2,1e -1,1e 0,1e',
+  salmonE: '-1,1s 0,1s 1,0s 2,0s 0,0. 1,1.', salmonF: '-1,0s 0,0s 1,0s 0,1b 2,-1b 1,-1.', salmonG: '-1,0s 0,0s 1,-1s 0,1. 0,-1. 1,0.', elkP: '-1,0e 0,0e -1,1e 0,1e 1,-1. 2,-1.', salmonP: '-1,0s 0,0s 1,0s 0,-1b 1,-1b -2,1e -1,1e 0,1e',
   hawkE: '-1,0h 1,0h 0,0. 0,1. 1,-1.', hawkF: '-1,0h 1,0x 0,0. 0,1. 1,-1.', hawkG: '-1,0h 0,0. 1,0. 2,0h 0,1. 1,-1.', hawkP: '0,0h 1,0. 1,-1. 0,-1. -1,0. -1,1. 0,1.', hawkT: '-2,0e -1,0. 0,0h 0,-1. 1,-1. 1,-2. 2,-2x 1,0.',
   foxE: '0,0x 1,0b 0,1s 1,-1h 0,-1h -1,0e -1,1s', foxF: '0,0x 1,0b 1,-1b 0,-1b -1,1x 0,1x -1,0.', foxG: '0,0x 1,0. 1,-1. 0,-1. -1,0. -1,1. 0,1.', foxP: '0,0x 1,0b 0,1e -1,1e 1,-1s 0,-1s -1,0s', x: '0,0. 1,0. 0,1. 1,-1.',
   f: '0,0? 1,0? 0,1? 1,-1. -1,1. 1,1.', i: '0,0? 1,0? 0,1? 1,-1? -1,1. 2,-1.'
@@ -6919,7 +6935,7 @@ function startX() {
 }
 // ---- set-up switches. Every finished box is on from the first visit (XV: a stored set-up of an older version gets them once)
 var XV = 3, XALL = { promo: 1, duo: 1, tiles: 1, cards: 1, way: 1, far: 1 };
-var XSW = [['promo', 'Rare Visitors', 'One more card for four animals.'], ['duo', 'Two Strangers', 'One more card for bear and hawk.'], ['cards', 'New animal cards', 'Three harder cards for every animal.'], ['tiles', 'New tiles', '45 more tiles. Up to 6 players.'], ['way', 'Waymarks', 'Mark five joined tiles and take a card. Brings the new tiles.'], ['far', 'Far Waymarks', 'Up to three more waymark cards for each land.'], ['quick', 'Quick rules', '15 turns. In between you lay five pairs of your own.']];
+var XSW = [['promo', 'Rare Visitors', 'One more card for every animal.'], ['duo', 'Two Strangers', 'One more card for bear and hawk.'], ['cards', 'New animal cards', 'Three harder cards for every animal.'], ['tiles', 'New tiles', '45 more tiles. Up to 6 players.'], ['way', 'Waymarks', 'Mark five joined tiles and take a card. Brings the new tiles.'], ['far', 'Far Waymarks', 'Up to three more waymark cards for each land.'], ['quick', 'Quick rules', '15 turns. In between you lay five pairs of your own.']];
 function xStart(c) { if (c.xv === 2 && c.x) c.x.duo = Object.keys(c.x).some(function (k) { return c.x[k]; }) ? 1 : 0; else if (c.xv !== XV) c.x = Object.assign({}, XALL); c.xv = XV;   /* version 2 had one box less: the player's own choice stays */ return c; }
 function xDrawn(k, c) { return c.cards === 'mix' || k !== 'promo' && k !== 'duo' && k !== 'cards'; }   // the extra cards join only a drawn set
 function xOn(c) { if (c.cards === 'scen') return WM.scenX(c.scen) || {}; var o = {}; for (var k in c.x) if (c.x[k] && xDrawn(k, c)) o[k] = 1; return o; }
@@ -6952,7 +6968,7 @@ function xNew(k, text, page) {
   if (UI.mode !== 'quick' || UI.tut || UI.lesson || UI.humans > 1) return ''; var P = UI.prefs.xnew || (UI.prefs.xnew = {}), now = G.seed + '.' + G.seats[G.cur].done;
   if (!P[k]) { P[k] = now; savePrefs(); } if (P[k] !== now) return ''; UI.xpage = page; return text;
 }
-function xNewTile(t) { return !t ? '' : t.t.length === 3 ? xNew('three', 'New tile: three lands, two edges each.', 'x-tiles') : t.n ? xNew('four', 'New tile: one land on four edges, one on two.', 'x-tiles') : ''; }
+function xNewTile(t) { return !t ? '' : t.t.length === 1 && !t.key && t.a.length === 3 ? xNew('one3', 'New tile: one land, three animals, no acorn.', 'x-tiles') : t.t.length === 3 ? xNew('three', 'New tile: three lands, two edges each.', 'x-tiles') : t.n ? xNew('four', 'New tile: one land on four edges, one on two.', 'x-tiles') : ''; }
 // ---- ticks and the trail
 function trailData() { var t = UI.prefs.trail || {}; return { s: UI.prefs.scen || {}, g: t.g || {}, l: t.l || {}, g2: t.g2 || {} }; }
 function tick(kind, id) { var t = UI.prefs.trail || (UI.prefs.trail = {}); if (kind === 's') { UI.prefs.scen = UI.prefs.scen || {}; UI.prefs.scen[id] = 1; } else (t[kind] || (t[kind] = {}))[id] = 1; savePrefs(); }
@@ -6981,13 +6997,13 @@ function rulePagesX(own) {
   return [
     { id: 'goals', title: 'Goals and the trail', blocks: [['line', 'Every scenario, goal and rule limit you finish is one step on the trail. It has 50 steps.'], ['step', 'Win a normal game against rivals and tick <b>one goal</b> you reached. There are 25.'], ['step', 'Win with a [[limits|rule limit]] and it is ticked.'], ['step', 'Pass a [[scen|scenario]], also alone, and it is ticked.'], ['note', 'The Trail button on the title shows all of them.']] },
     { id: 'limits', title: 'Rule limits', blocks: [['line', 'Play with one of them if you like. You find them in the game options.']].concat(L, [['note', 'If a tile fits nowhere under the first two, it may go anywhere. The bare start is for up to ' + (big ? 5 : 3) + ' players.']]) },
-    x.promo && { id: 'x-promo', title: 'Extra: Rare Visitors', size: [56, 56], blocks: [['line', 'One more card for four animals joins the draw.'], card('bear', 'P'), card('salmon', 'P'), card('hawk', 'P'), card('fox', 'P'), ['note', 'The elk card is missing: its points are not public.']] },
+    x.promo && { id: 'x-promo', title: 'Extra: Rare Visitors', size: [56, 56], blocks: [['line', 'One more card for every animal joins the draw.'], card('bear', 'P'), card('elk', 'P'), card('salmon', 'P'), card('hawk', 'P'), card('fox', 'P')] },
     x.duo && { id: 'x-duo', title: 'Extra: Two Strangers', size: [56, 56], blocks: [['line', 'One more card for bear and hawk joins the draw. Each looks for other animals.'], card('bear', 'T'), card('hawk', 'T')] },
-    big && { id: 'x-tiles', title: 'Extra: New tiles', size: [84, 96], blocks: [['line', '45 tiles, 5 starts, 35 animals and 15 acorns join the box. <b>1 to 6</b> play.'], ['row', tl(0), 'Four and two', 'One land on four edges, another on two.'], ['row', tl(21), 'Three lands', 'Two edges each.'], ['row', tl(30), 'Keystone with three lands', 'Still one animal, still an acorn.'], ['line', 'With 5 or 6 players the land bonus works as with 3 or 4.'], ['note', 'About 30 of the animals on these tiles are our choice, because no list is public.']] },
+    big && { id: 'x-tiles', title: 'Extra: New tiles', size: [84, 96], blocks: [['line', '45 tiles, 5 starts, 35 animals and 15 acorns join the box. <b>1 to 6</b> play.'], ['row', tl(0), 'Four and two', 'One land on four edges, another on two.'], ['row', tl(20), 'Three lands', 'Two edges each.'], ['row', tl(25), 'One land, three animals', 'No keystone, no acorn.'], ['row', tl(30), 'Keystone with three lands', 'Still one animal, still an acorn.'], ['line', 'With 5 or 6 players the land bonus works as with 3 or 4.']] },
     x.cards && { id: 'x-cards', title: 'Extra: New animal cards', size: [56, 56], blocks: [['line', 'Three more cards for every animal join the draw.']].concat(WM.ANI.reduce(function (o, a) { return o.concat(['E', 'F', 'G'].map(function (c) { return card(a, c); })); }, []), [['note', 'For Two Friends the card says 4 points and the printed rules 3. We use the card.']]) },
     x.way && { id: 'x-way', title: 'Extra: Waymarks', size: [56, 56], blocks: [['heading', 'Before the first turn'], ['line', 'Each player adds one more keystone. The last player chooses first.'], ['line', 'For each land as many cards lie open as players. Alone it is two.'], ['heading', 'In your turn'], ['row', way('forest'), 'Set a waymark', 'Your new tile makes an area of <b>5 or more</b>: you may set that land\'s waymark on this tile and take one card.'],
       ['row', way('river'), 'One for each land', 'You can have five.'], ['line', 'That tile takes no animal and brings no acorn. The animal of this turn may go on another tile.'], ['heading', 'At the end'], ['line', 'The cards score. Two of them make your land bigger, also for the [[bonus|bonus]].'], ['note', 'Eight of the 60 cards could not be seen anywhere. Their animals follow the pattern of the others.']] },
-    x.way && { id: 'x-waycards', title: 'The waymark cards', size: [40, 40], blocks: [['line', 'Every land has these twelve. Here are the ones for forest.']].concat(WM.WAYS.map(function (c) { var i = WM.wayInfo('forest', c); return ['row', way('forest'), i.title, i.rule]; }), !x.far ? [] : [['heading', 'Far Waymarks'], ['line', 'This extra adds up to three more for each land:']].concat(['P1', 'P2', 'P3'].map(function (c) { var i = WM.wayInfo('forest', c); return ['row', way('forest'), i.title, i.rule]; }), ['peak', 'marsh', 'river'].map(function (t) { var i = WM.wayInfo(t, 'P1'); return ['row', way(t), i.title, i.rule]; }), [['note', 'One meadow card is missing: it is not public.']])) },
+    x.way && { id: 'x-waycards', title: 'The waymark cards', size: [40, 40], blocks: [['line', 'Every land has these twelve. Here are the ones for forest.']].concat(WM.WAYS.map(function (c) { var i = WM.wayInfo('forest', c); return ['row', way('forest'), i.title, i.rule]; }), !x.far ? [] : [['heading', 'Far Waymarks'], ['line', 'This extra adds three more for forest and one for peak, marsh and river. These are the forest ones:']].concat(['P1', 'P2', 'P3'].map(function (c) { var i = WM.wayInfo('forest', c); return ['row', way('forest'), i.title, i.rule]; }), ['peak', 'marsh', 'river'].map(function (t) { var i = WM.wayInfo(t, 'P1'); return ['row', way(t), i.title, i.rule]; }), [['note', 'Not in the game yet: In pairs and Wide land for peak, meadow, marsh and river, and one meadow card.']])) },
     x.quick && { id: 'x-quick', title: 'Extra: Quick rules', blocks: [['step', 'You start with <b>five open pairs</b> of your own, one with each animal.'], ['step', 'The game has 15 turns.'], ['step', 'After each of your turns you may lay <b>one</b> of these pairs. Not after your last turn.'], ['step', 'An acorn swaps two animals of your own row.']] }].filter(Boolean);
 }
 document.addEventListener('click', function (e) {
@@ -8052,7 +8068,7 @@ if (typeof document !== 'undefined') document.addEventListener('click', function
       ['note', 'Alone: see [[solo|Playing alone]].']] },
     cardPage('bear'), cardPage('elk'), cardPage('salmon'), cardPage('hawk'), cardPage('fox'),
     { id: 'sets', title: 'Which cards score', blocks: [
-      ['line', 'Every animal has ' + (x.cards ? 'seven cards, A to G' : 'four cards, A to D') + (x.promo ? '. Bear, salmon, hawk and fox have one more' : '') + (x.duo ? '. Bear and hawk have ' + (x.promo ? 'another one' : 'one more') : '') + '. Under <b>Scoring cards</b> you choose:'],
+      ['line', 'Every animal has ' + (x.cards ? 'seven cards, A to G' : 'four cards, A to D') + (x.promo ? '. Every animal has one more' : '') + (x.duo ? '. Bear and hawk have ' + (x.promo ? 'another one' : 'one more') : '') + '. Under <b>Scoring cards</b> you choose:'],
       ['row', rbAni('bear'), 'Drawn', 'One of them for each animal. The normal game.'],
       ['row', rbAni('elk'), 'First game', 'The A cards.'],
       ['row', rbAni('salmon'), 'Family', 'Groups of 1, 2, 3 or more: 2, 5, 9.'],
@@ -8160,7 +8176,7 @@ const BXP = (() => {
     x3: () => { const t = tiles(W.TILES2), n = nums(); return [G_('key', 'Keystone tiles', t.keys), G_('two', 'Other tiles', t.rest), G_('st', 'Starting triads', T('st', W.STARTERS2.map((s, i) => i + W.STARTERS.length))),
       G_('ac', 'Animal cards E, F, G', cards(['E', 'F', 'G']).filter(id => !/:a$/.test(id))), G_('w', 'Waymark cards', ways(W.WAYS, W.TER)), G_('sc', 'Far scenarios', scens(true)), G_('g', 'Goals with waymarks', T('g2', W.GOALS2.map(g => g.id))),
       G_('tk', 'Animals, acorns and pieces', toks(n.ani3).concat(rep('nut', n.acorn3), [].concat(...W.TER.map(l => rep('wp:' + l, 6)))), { extra: 1, note: n.ani3 + ' more of each animal, ' + n.acorn3 + ' more acorns and six waymark pieces for each land.' })]; },
-    x4: () => [G_('w', 'Far waymark cards', ways(['P1', 'P2', 'P3'], W.TER))]
+    x4: () => [G_('w', 'Far waymark cards', ways(['P1', 'P2', 'P3'], W.TER).filter(id => W.wayOffered(id.split(':')[1], id.split(':')[2])))]
   };
   const own = s => s.replace(/(id="|url\(#)(pt-|tc)/g, '$1bx$2');
   const svg = (box, inner) => own('<svg viewBox="' + box + '" aria-hidden="true">' + terrainDefs() + inner + '</svg>');
@@ -8191,10 +8207,10 @@ const BXP = (() => {
   }
   const box = (b, n, d, k, book, o) => Object.assign({ b, n, d, k, book, what: 'cards and tiles', groups: () => GR[b]().filter(g => g.ids.length) }, o || {});
   const B = [box('base', 'Base box', 'Land tiles, animals, scoring cards, scenarios and goals.', null, 162),
-    box('x1', 'Rare Visitors', 'One more card for four animals.', ['promo'], 5, { print: 'Missing: 1 card, the elk card. Its points are not public.', p: 'The printed rule sheet is not public either; the rules book has our own page. These cards join only a drawn set of cards.' }),
+    box('x1', 'Rare Visitors', 'One more card for every animal.', ['promo'], 5, { p: 'The printed rule sheet is not public; the rules book has our own page. These cards join only a drawn set of cards.' }),
     box('x2', 'Two Strangers', 'One more card for bear and hawk.', ['duo'], 2, { p: 'The box also has a rule card; its text is in the rules book. These cards join only a drawn set of cards.' }),
-    box('x3', 'Waymarks', '45 more tiles, waymarks, harder cards and far scenarios.', ['tiles', 'cards', 'way'], 165, { off: ['far'], p: 'No list of the 45 tiles is public: about 30 of the animals on them are our choice. 8 of the 60 waymark cards could not be seen, so their animals follow the pattern of the others.' }),
-    box('x4', 'Far Waymarks', 'Up to three more waymark cards for each land. Needs Waymarks.', ['far'], 15, { print: 'Missing: 1 card, one meadow card. It is not public.', p: 'The eight cards P2 and P3 for peak, meadow, marsh and river work like the forest cards: their printed text could not be seen.' })];
+    box('x3', 'Waymarks', '45 more tiles, waymarks, harder cards and far scenarios.', ['tiles', 'cards', 'way'], 165, { off: ['far'], p: 'The 20 far scenarios and 20 goals follow the rule book.' }),
+    box('x4', 'Far Waymarks', 'More waymark cards. Needs Waymarks.', ['far'], 15, { print: 'Not in the game yet: the cards In pairs and Wide land for peak, meadow, marsh and river (8 cards), and one meadow card. Their printed text is not on record.' })];
   const cfg = () => { const c = UI.setup || (UI.setup = Object.assign({ opp: 1, ai: 'gentle', humans: 1, cards: 'mix', scen: scenNext(), lim: 0, x: {} }, UI.prefs.setup || {})); xStart(c); c.x = c.x || {}; return c; };
   const title = () => !$('#start').hidden;
   return GXBOX({ boxes: B, card, open: '[data-bx-open]', tilesL: 'Tiles', get: k => !!cfg().x[k], put: (k, v) => { const x = cfg().x; x[k] = v ? 1 : 0; if (k === 'far' && v) x.way = x.tiles = 1; if (k === 'tiles' && !v) x.way = 0; },
@@ -8248,7 +8264,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '08c4e4438831a38f8bcf78a198c6e578', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'e7e566ede465542e288a78215f1906f3', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
