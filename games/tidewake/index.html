@@ -747,16 +747,13 @@ html.twl:not(.ph-w) .pcard [data-qkind]>p{display:none}html.twl:not(.ph-w) .pcar
 .tart{display:none}@media (min-width:1000px) and (orientation:landscape){.tart{display:block;position:absolute;inset:0;width:100%;height:100%}}
 /* reading windows: 45 to 75 letters a line, 18 px on a wide screen */
 #optbody small{font-size:16px!important}
-/* choosing a start: order and answer stand on the chart, beside the square (law 1) */
-#sealine{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;pointer-events:none;white-space:nowrap;padding:8px 20px;border-radius:12px;background:#123b42;color:#fff;font:500 24px/1.2 var(--fb);box-shadow:0 4px 10px rgba(10,4,0,.45)}#sealine[hidden]{display:none}
+/* choosing a start: the answer stands beside the square (law 1) */
 .ph-start p{margin:0 0 8px;color:#fff;font:700 17px/1.2 var(--fb);text-align:center}html.ph-w .ph-start p{font-size:22px}
 html:not(.ph-w) .ppop .ph-start{padding:7px 8px}html:not(.ph-w) .ph-start p{margin-bottom:5px}html:not(.ph-w) .ph-start .ps-ctl .pb{width:128px;min-width:0;padding:0;font-size:17px;min-height:44px}html:not(.ph-w) .ph-start .ps-ctl{flex-direction:column;gap:6px}html:not(.ph-w) .ph-start [data-ph=pclose]{display:none}
 html.ph-w .ph-start .ps-ctl .pb{min-width:120px}html.ph-w .ph-start .ps-ctl .pb.pri{min-width:170px}
 .onum{width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#ffc53d;color:#10262d;border:1px solid #10262d;font:800 13px/16px var(--fb);text-align:center;box-sizing:border-box}html.ph-w .onum{width:34px;height:34px;margin:-17px 0 0 -17px;font-size:21px;line-height:32px}
 [data-qkind=gateWake] .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}[data-qkind=gateWake] .opts .btn{padding:4px 2px;line-height:1.1}
 [data-qkind=gatePlace] .opts{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}[data-qkind=gatePlace] .opts .btn{padding:0;border:0!important;background:none!important;box-shadow:none;min-height:0}[data-qkind=gatePlace] .opts img{display:block;width:100%;max-width:92px;margin:auto;border-radius:8px}
-html:not(.ph-w) #sealine{white-space:normal;width:190px;padding:7px 10px;text-align:center;font-size:17px}
-@media (max-height:619px) and (orientation:portrait){html:not(.ph-w) #sealine{width:156px;font-size:16px;padding:5px 8px}}
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
 #gxr#gxr.gxr{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;margin:0;padding:0;background:rgba(8,10,18,.62);font:400 var(--t)/1.5 "Atkinson Hyperlegible","Exo 2",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--gxr-ink);color-scheme:light;letter-spacing:0;text-align:left;text-transform:none;text-shadow:none;zoom:1;-webkit-user-select:text;user-select:text;cursor:auto;pointer-events:auto;font-variant-numeric:lining-nums}
@@ -1565,7 +1562,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
       { kind: 'fn', name: 'Place and Turn buttons are on screen and not covered', fn: function () { var bad = ''; [].forEach.call(document.querySelectorAll('.ps-main button, button[data-a=place]'), function (b) { if (bad || !GXS.vis(b)) return; var r = b.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!inView(b)) bad = b.textContent.trim() + ' off screen'; else if (t && t !== b && !b.contains(t)) bad = b.textContent.trim() + ' covered by ' + (t.id || t.className); }); return !bad || bad; } },
       { kind: 'fn', name: 'the tile row is fully on screen', fn: function () { var bad = ''; [].forEach.call(document.querySelectorAll(pick('.ps-tiles .pt', 'button[data-a=card]')), function (e) { if (!bad && GXS.vis(e) && !inView(e)) bad = 'tile off screen'; }); return !bad || bad; } },
       { kind: 'eq', name: 'turn number', a: function () { var e = $('.chip .c2 b') || $('#barstat .lg b'); return +/\d+/.exec(e.textContent)[0]; }, b: function () { return G.turn; } },
-      { kind: 'eq', name: 'tiles left in the pile', a: function () { var e = $('.chip .c2 small'); return e ? +/(\d+) tiles/.exec(e.textContent)[1] : GXS.num('#barstat .lg[title^=Current] b'); }, b: function () { return G.deck.length; } },
+      { kind: 'eq', name: 'tiles left in the pile', a: function () { var e = $('.chip .c2 small'); return e ? +/(\d+) tiles/.exec(e.textContent)[1] : GXS.num('#barstat .lg[title^=Tiles] b'); }, b: function () { return G.deck.length; } },
       { kind: 'fn', name: 'no line of text over 8 words on the board', fn: function () { if (!ph()) return true; var bad = ''; [].forEach.call(document.querySelectorAll('#ps *, #ps-stat, #pc *, #res *, #main *'), function (e) { if (e.children.length || !GXS.vis(e)) return; var t = (e.textContent || '').trim(); if (words(t) > 8) bad = bad || '"' + t.slice(0, 40) + '" (' + words(t) + ' words)'; }); return !bad || bad; } },
       skin,
       { kind: 'tap', get sel() { return pick('.ps-main [data-a=place]', 'button[data-a=place]'); }, name: 'tap Place', state: function () { return JSON.stringify([G.logN, G.turn, G.step]); }, expect: function (a, b) { return a !== b || 'Place did nothing'; } }
@@ -4436,7 +4433,7 @@ R.build=function(){const host=K.fallback;if(!host)return;const c=style();host.in
   for(const [u,i] of [[-2,'1'],[-1,'2'],[0,'3·4'],[1,'5'],[2,'6']]){h+=`<g font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size="${i.length>1?.24:.3}" text-anchor="middle"><circle cx="${u}" cy="${-G-.31}" r=".18" fill="#f3c957" stroke="${c.ink}" stroke-width=".025"/><text x="${u}" y="${-G-.21}" fill="${INK}">${i}</text><circle cx="${-G-.31}" cy="${-u}" r=".18" fill="#2f66bd" stroke="${c.ink}" stroke-width=".025"/><text x="${-G-.31}" y="${.1-u}" fill="#fff">${i}</text></g>`}
   let sm='';for(let i=0;i<N;i++)for(const k of [1/3,2/3]){const u=i+k-G;sm+=`M${f(u-.07)} ${-G-.13}h.14l-.07 .13zM${f(u-.07)} ${G+.13}h.14l-.07-.13zM${-G-.13} ${f(u-.07)}v.14l.13-.07zM${G+.13} ${f(u-.07)}v.14l-.13-.07z`}h+=`<path d="${sm}" fill="#fff" stroke="${c.ink}" stroke-width=".025" stroke-linejoin="round"/>`;
   add(svg,h);
-  for(const k of ['gLine','gTiles','gLegal','gSpecial','gLev','gGhost','gHover','gShips','gRoute','gDice','gFx'])R[k]=add(svg,'',k==='gLine'||k==='gGhost'||k==='gRoute'||k==='gHover'||k==='gFx'?{'pointer-events':'none'}:{});
+  for(const k of ['gLine','gTiles','gLegal','gSpecial','gLev','gWave','gGhost','gHover','gShips','gRoute','gDice','gFx'])R[k]=add(svg,'',k==='gLine'||k==='gGhost'||k==='gRoute'||k==='gHover'||k==='gFx'?{'pointer-events':'none'}:{});
   svg.insertBefore(R.gLegal,R.gGhost);
   let hit='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)hit+=`<rect x="${x-G}" y="${y-G}" width="1" height="1" fill="transparent" class="tw2-sq" data-c="${x}" data-r="${y}"/>`;add(svg,hit);
   svg.addEventListener('click',ev=>{if(K.onClick)K.onClick(R.pick(ev.clientX,ev.clientY),ev)});
@@ -4467,12 +4464,14 @@ R.mael=function(c,r,on){if(!R.svg)return;const id='m'+c+','+r,old=R.gSpecial.que
 const maelNums=(c,r)=>{const g=G_(),m=g&&(g.arr&&g.arr.k==='M'&&g.arr.x===c&&g.arr.y===r?g.arr:g.mons.find(q=>q.k==='M')),rot=m?m.r:0;
   return [1,2,3,4].map(n=>{const d=DIR[(n-1+rot)%4],x=d[0]*.33,y=d[1]*.33;return `<circle cx="${x}" cy="${y}" r=".13" fill="#ffc53d" stroke="${INK}" stroke-width=".03"/><text x="${x}" y="${y+.075}" text-anchor="middle" font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size=".22" fill="${INK}">${n}</text>`}).join('')};
 const need=()=>{try{return G_()&&G_().wave?waveStr():2}catch(e){return 2}},G_=()=>window.TW_G&&window.TW_G();
-R.waveTile=function(c,r,on){if(!R.svg)return;const id='w'+c+','+r,old=R.gSpecial.querySelector(`[data-id="${id}"]`);if(old)old.remove();if(!on)return;const g=G_(),rot=g&&g.wave?g.wave.r:0;
+R.waveTile=function(c,r,on){if(!R.svg)return;const id='w'+c+','+r,old=R.gWave.querySelector(`[data-id="${id}"]`);if(old)old.remove();if(!on)return;const g=G_(),rot=g&&g.wave?g.wave.r:0;
   // a cresting wave, an arrow the way it rolls, and the number a junk in its line must reach on one die
-  add(R.gSpecial,(painted('tile-rogue',.96)||`<path d="M-.46 .36C-.36-.12 -.1-.42 .16-.34C.36-.28 .4-.04 .22 .04C.24-.1 .1-.14 .04-.02C-.04 .16 .16 .3 .46 .36Z" fill="#2f7fc4" stroke="${INK}" stroke-width=".035" stroke-linejoin="round"/><path d="M-.3 .24C-.22-.04 -.06-.22 .12-.24" fill="none" stroke="#fff" stroke-width=".055" stroke-linecap="round"/>`)+`<path transform="rotate(${rot*90}) translate(0 -.56)" d="M0-.12L.15 .06H-.15Z" fill="#ffc53d" stroke="${INK}" stroke-width=".03" stroke-linejoin="round"/>`,{'data-id':id,'pointer-events':'none',transform:`translate(${c-G+.5} ${r-G+.5})`})};
+  add(R.gWave,'<g class="wv">'+(painted('tile-rogue',.96)||`<path d="M-.46 .36C-.36-.12 -.1-.42 .16-.34C.36-.28 .4-.04 .22 .04C.24-.1 .1-.14 .04-.02C-.04 .16 .16 .3 .46 .36Z" fill="#2f7fc4" stroke="${INK}" stroke-width=".035" stroke-linejoin="round"/><path d="M-.3 .24C-.22-.04 -.06-.22 .12-.24" fill="none" stroke="#fff" stroke-width=".055" stroke-linecap="round"/>`)+`<path transform="rotate(${rot*90}) translate(0 -.56)" d="M0-.12L.15 .06H-.15Z" fill="#ffc53d" stroke="${INK}" stroke-width=".03" stroke-linejoin="round"/></g><g class="wsign" transform="translate(0 .36)"><rect x="-.36" y="-.13" width=".72" height=".26" rx=".1" fill="#2f66bd" stroke="${INK}" stroke-width=".03"/><text y=".08" text-anchor="middle" font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size=".23" fill="#fff">roll ${need()}+</text></g>`,{'data-id':id,'data-wave':c+','+r,'pointer-events':'none',transform:`translate(${c-G+.5} ${r-G+.5})`})};
+// a leviathan on the wave's square: the wave moves to the lower left corner, its sign stays readable beside it
+function waveShare(){if(R.gWave)for(const w of R.gWave.children){const on=!!S.levs[w.getAttribute('data-wave')],a=w.querySelector('.wv'),b=w.querySelector('.wsign'),t=on?'translate(-.24 .2) scale(.58)':'translate(0 0)';if(a.getAttribute('transform')!==t){a.setAttribute('transform',t);b.setAttribute('transform',on?'translate(.1 .39)':'translate(0 .36)')}}}
 const markerArt=window.markerArt=n=>(painted('marker-rogue',.56)||`<rect x="-.25" y="-.2" width=".5" height=".4" rx=".1" fill="#2f7fc4" stroke="${INK}" stroke-width=".03"/>`)+`<text y=".1" text-anchor="middle" font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size=".3" fill="#fff" stroke="${INK}" stroke-width=".06" paint-order="stroke">${n}+</text>`;
-R.marker=function(edge,index,on){if(!R.svg)return;const old=R.gSpecial.querySelector('[data-id="rogue"]');if(old)old.remove();if(!on)return;const u=index-4,p={top:[u,-G-.3],bottom:[u,G+.3],left:[-G-.3,u],right:[G+.3,u]}[edge];
-  add(R.gSpecial,markerArt(need()),{'data-id':'rogue','pointer-events':'none',transform:`translate(${p[0]} ${p[1]})`})};
+// the strength stands on the wave itself (R.waveTile): nothing on the rim, where it hid the board's numbers and words
+R.marker=function(){};
 R.line=function(){if(!R.svg)return;const l=S.line,h=l&&l.row!=null;R.gLine.innerHTML=l?`<rect x="${h?-G:l.col-G}" y="${h?l.row-G:-G}" width="${h?7:1}" height="${h?1:7}" fill="#2f7fc4" fill-opacity=".34"/>`:''};
 R.ghost=function(){if(!R.svg)return;const g=S.ghost;let h=g?`<g opacity=".86">${tileArt(g.paths,1,g.c-G,g.r-G,{edge:g.valid?'#ffc53d':'#c8371f'})}</g>`:'';
   // the way my junk would sail, over the junks (my junk stands on its first bend), with a clear end: a gold buoy, or a cross where it would sink
@@ -4481,7 +4480,7 @@ R.ghost=function(){if(!R.svg)return;const g=S.ghost;let h=g?`<g opacity=".86">${
   R.gRoute.innerHTML=h;if(typeof startGhost==='function')startGhost()};
 // a junk rests just ahead of its mark, on the water its next tile will cover, so the tile it came over stays in full view
 const AHEAD=.24;
-R.update=function(dt,t){if(!R.svg)return;const calm=typeof calmMotion==='function'&&calmMotion();
+R.update=function(dt,t){if(!R.svg)return;waveShare();const calm=typeof calmMotion==='function'&&calmMotion();
   // two junks waiting on one square stand apart, so neither hides the other
   const at=[];for(const id in S.ships){const s=S.ships[id];if(s.node&&s.alive&&!s.moving)at.push(s);s.dx=s.dy=0}
   for(let i=0;i<at.length;i++)for(let j=i+1;j<at.length;j++){const a=at[i],b=at[j],ax=a.x+Math.cos(a.h)*AHEAD,ay=a.z+Math.sin(a.h)*AHEAD,x=b.x+Math.cos(b.h)*AHEAD-ax,y=b.z+Math.sin(b.h)*AHEAD-ay,d=Math.hypot(x,y);if(d<.6){const k=(.6-d)/2,u=d>.02?x/d:1,v=d>.02?y/d:0;a.dx-=u*k;a.dy-=v*k;b.dx+=u*k;b.dy+=v*k}}
@@ -4520,6 +4519,16 @@ const isCannon=c=>c>=57,isGate=c=>c===56,isCur=c=>c<56;
 const inB=(x,y)=>x>=0&&y>=0&&x<BW&&y<BW;
 const SN=i=>SHIP_NAMES[i];
 const levName=id=>id<10?LEV[id].nm:id===WAVE_ID?WAVE_NAME:MAEL_NAME;
+// a square as the chart prints it: gold die = column, blue die = row (data.js SQ, SQY). The outer ring has no number, so it goes by its edge
+const GOLD_NM=['','1','2','3·4','5','6',''],BLUE_NM=['','6','5','3·4','2','1',''];
+function squareName(x,y){const L=BW-1,side=x===0?'left':x===L?'right':'',end=y===0?'top':y===L?'bottom':'';if(side&&end)return `the ${end} ${side} corner`;
+  return side?`the ${side} edge, blue ${BLUE_NM[y]}`:end?`the ${end} edge, gold ${GOLD_NM[x]}`:`gold ${GOLD_NM[x]}, blue ${BLUE_NM[y]}`}
+// the row or column the Rogue Wave sweeps
+function bandName(w){const col=w.r&1,i=col?w.x:w.y;return i===0||i===BW-1?`the ${col?(i?'right':'left')+' edge column':(i?'bottom':'top')+' edge row'}`:col?`the gold ${GOLD_NM[i]} column`:`the blue ${BLUE_NM[i]} row`}
+// "Vey lays" / "You lay": the single captain is called You
+const isYou=i=>G.seats[i].nm==='You';
+const does=(i,v3,v)=>isYou(i)?'You '+v:G.seats[i].nm+' '+v3;
+const junkOf=i=>isYou(i)?'Your junk':G.seats[i].nm+"'s junk";
 // ---------- board helpers (take the state B: G itself or a knowledge view; never touch G.rng) ----------
 const cellAt=(B,x,y)=>B.bd[y*BW+x];
 function monAt(B,x,y){for(const m of B.mons)if(m.x===x&&m.y===y)return m;return null}
@@ -4569,7 +4578,7 @@ function genMoves(B,seat){
   // prohibited placements (own wake to the edge or a leviathan, two ships on one wake in one direction) only when nothing else is legal
   const fine=out.some(m=>m.a==='place');const all=fine||out.length?out.concat(fine?[]:bad):bad;
   return all.length?all:[{a:'pass'}]}
-function describeMove(m){if(!m)return '';switch(m.a){case 'start':return `start at column ${m.x+1}, row ${m.y+1}, port ${m.e}`;
+function describeMove(m){if(!m)return '';switch(m.a){case 'start':return `start at ${squareName(m.x,m.y)}, port ${m.e}`;
   case 'place':return `place tile #${m.t+1} turned ${m.r*90} degrees`+(m.s!=null&&G&&m.s!==G.cur?` for ${SN(m.s)}`:'');case 'gate':return 'play the Rift Gate';
   case 'cannon':return `fire a Deck Cannon at ${levName(m.m)}`;case 'pass':return 'pass (no tile to play)';
   case 'q':return m.l||(G&&G.q&&G.q.opts[m.i]?G.q.opts[m.i].l:'answer '+m.i);default:return m.a}}
@@ -4597,7 +4606,7 @@ function newGame(o){o=o||{};const seed=o.seed!=null?o.seed>>>0:DEFSEED!=null?DEF
   const mids=[];for(let i=0;i<10;i++)mids.push(i);if(ex.wave)mids.push(WAVE_ID);if(ex.maelstrom)mids.push(MAEL_ID);
   if(G.opts.noMon){G.mgone=mids}else G.mdeck=shuffle(mids);
   if(!G.opts.noMon&&o.early)G.mdeck=o.early.filter(id=>G.mdeck.includes(id)).concat(G.mdeck.filter(id=>!o.early.includes(id)));   // Journey: this piece is on the chart from the start
-  lg(`Tidewake: ${np} captain${np>1?'s':''}${variant?' ('+variant+')':''}. ${SN(G.order[0])} sails first.`,'big');
+  lg(`Tidewake: ${np} captain${np>1?'s':''}${variant?' ('+variant+')':''}. ${does(G.order[0],'sails','sail')} first.`,'big');
   for(let i=0;i<np;i++)later('draw',{seat:G.order[i]});
   if(o.hold)for(const st in o.hold)later('give',{seat:+st,what:o.hold[st]});
   if(!G.opts.noMon)later('setupMon',{n:(solo?(o.soloLev||(variant==='easysolo'?4:6)):(o.startLev||LEV_AT_START[np])),placed:0});  // startLev: the 'Calm sea' option (fewer leviathans at the start; the min-3 rule still holds)
@@ -4609,23 +4618,23 @@ AG.setupMon=d=>{if(d.placed>=d.n||!G.mdeck.length){now('fill',{});return}  // mi
   now('spawn',{});now('setupMon',{n:d.n,placed:d.placed+1})}  // literal rule: every tile drawn at set-up (incl. Rogue Wave / Maelstrom) counts toward 6/5/4;
 // ---------- draw ----------
 AG.draw=d=>{if(!G.ships[d.seat].alive)return;const h=G.hands[d.seat];while(h.length<3&&G.deck.length){const c=G.deck.shift();
-  if(isCannon(c)){if(h.filter(isCannon).length>=2){G.gone.push(c);lg(`${G.seats[d.seat].nm} already holds two Deck Cannons and discards a third.`);stat('cannonDiscard');continue}
+  if(isCannon(c)){if(h.filter(isCannon).length>=2){G.gone.push(c);lg(`${does(d.seat,'already holds two Deck Cannons and discards','already hold two Deck Cannons and discard')} a third.`);stat('cannonDiscard');continue}
     G.limbo=c;ask(d.seat,'cannonDraw','You drew a Deck Cannon. Keep it, or show it and discard it for a replacement?',[{l:'Keep the Deck Cannon',h:'cKeep',d:{seat:d.seat}},{l:'Show it and discard it',h:'cDiscard',d:{seat:d.seat}}],{});return}
   h.push(c)}};
 QH.cKeep=d=>{G.hands[d.seat].push(G.limbo);G.limbo=null;stat('cannonKeep');now('draw',{seat:d.seat})};
-QH.cDiscard=d=>{G.gone.push(G.limbo);G.limbo=null;lg(`${G.seats[d.seat].nm} shows a Deck Cannon and discards it.`);stat('cannonDiscard');now('draw',{seat:d.seat})};
+QH.cDiscard=d=>{G.gone.push(G.limbo);G.limbo=null;lg(`${does(d.seat,'shows a Deck Cannon and discards','show a Deck Cannon and discard')} it.`);stat('cannonDiscard');now('draw',{seat:d.seat})};
 // ---------- monsters ----------
 const monById=id=>G.mons.find(m=>m.id===id)||null;
 const monExists=id=>!!monById(id)||(G.arr&&G.arr.id===id);
 function tileToDeck(c){if(G.variant==='easysolo')G.gone.push(c);else G.deck.push(c)}
-function destroyTile(x,y,gone){const c=cellAt(G,x,y);if(!c)return;G.bd[y*BW+x]=null;if(gone)G.gone.push(c[0]);else tileToDeck(c[0]);stat('tileDestroyed');lg(`A current at column ${x+1}, row ${y+1} is torn from the sea.`)}
+function destroyTile(x,y,gone){const c=cellAt(G,x,y);if(!c)return;G.bd[y*BW+x]=null;if(gone)G.gone.push(c[0]);else tileToDeck(c[0]);stat('tileDestroyed');lg(`The tile at ${squareName(x,y)} is torn from the sea.`)}
 // the Rogue Wave and the Maelstrom may share the Rift Gate's square (share); leviathans are never put there
 function rollSq(avoidMon,share){let x,y,k=0;do{x=SQ[d6()-1];y=SQY[d6()-1];k++}while(k<200&&(monAt(G,x,y)&&avoidMon||!share&&gateAt(G,x,y)));return [x,y]}
 AG.spawn=d=>{if(!G.mdeck.length){lg('The deep stirs, but no leviathan is left to rise.');return}
   const id=G.mdeck.shift();
-  if(id===WAVE_ID){const [x,y]=rollSq(true,true);const own=G.cur>=0?G.cur:(G.first+G.np-1)%G.np;G.wave={x,y,r:rnd(4),n:0,owner:own,pt:G.turn};stat('waveSpawn');lg(`A Rogue Wave rises at column ${x+1}, row ${y+1}, heading ${DNAME[G.wave.r]}.`,'big');if(G.phase==='play'&&G.cur>=0)now('waveRoll',{seat:G.cur});return}   // placed on the active junk's row: it rolls at once
+  if(id===WAVE_ID){const [x,y]=rollSq(true,true);const own=G.cur>=0?G.cur:(G.first+G.np-1)%G.np;G.wave={x,y,r:rnd(4),n:0,owner:own,pt:G.turn};stat('waveSpawn');lg(`A Rogue Wave rises at ${squareName(x,y)}, heading ${DNAME[G.wave.r]}.`,'big');if(G.phase==='play'&&G.cur>=0)now('waveRoll',{seat:G.cur});return}   // placed on the active junk's row: it rolls at once
   const [x,y]=rollSq(true,id===MAEL_ID);G.arr={id,k:id===MAEL_ID?'M':'L',x,y,r:rnd(4),dead:[],spawn:1};stat(id===MAEL_ID?'maelSpawn':'levSpawn');
-  lg(`${levName(id)} rises at column ${x+1}, row ${y+1}.`,'big');now('arrive',{})};
+  lg(`${levName(id)} rises at ${squareName(x,y)}.`,'big');now('arrive',{})};
 AG.arrive=d=>{const a=G.arr;if(!a)return;
   const sh=G.ships.filter(s=>s.alive&&s.on&&s.on[0]===a.x&&s.on[1]===a.y);
   for(const s of sh)now('doom',{seat:s.i,cause:{k:'mon',id:a.id,arr:1},near:[a.x,a.y]});now('arrFinal',{})};
@@ -4635,12 +4644,12 @@ AG.arrFinal=d=>{const a=G.arr;if(!a)return;G.arr=null;
   if(other&&other!==old){G.mons.splice(G.mons.indexOf(other),1);G.mgone.push(other.id);stat(a.k==='L'?'levCrush':'maelEatLev');lg(`${levName(a.id)} destroys ${levName(other.id)}.`)}
   if(cellAt(G,a.x,a.y)){destroyTile(a.x,a.y,a.k==='M');} // the whirlpool removes the tile from the game (leviathans recycle it)
   for(const sh of G.ships)if(sh.alive&&sh.on&&sh.on[0]===a.x&&sh.on[1]===a.y&&!a.dead.includes(sh.i))a.dead.push(sh.i); // e.g. a ship that rode a rift wake onto the doomed square meanwhile
-  for(const i of a.dead)if(G.ships[i].alive){eliminate(i,'was crushed by '+levName(a.id),false);stat(a.k==='L'?'levKillShip':'maelKillShip')}
+  for(const i of a.dead)if(G.ships[i].alive){eliminate(i,'was crushed by '+levName(a.id)+(a.spawn?' as it rose':''),false);stat(a.k==='L'?'levKillShip':'maelKillShip')}
   if(old){old.x=a.x;old.y=a.y;old.r=a.r}else G.mons.push({id:a.id,k:a.k,x:a.x,y:a.y,r:a.r})};
 function removeMon(id,why){const m=monById(id);if(m)G.mons.splice(G.mons.indexOf(m),1);if(G.arr&&G.arr.id===id)G.arr=null;if(why==='cannon')G.mdeck.push(id);else G.mgone.push(id)}
 AG.roll=d=>{if(G.opts.noMon)return;
-  if(G.refill){G.refill=false;stat('refill');lg('The sea restores its leviathans; no monster roll this turn.');now('fill',{});now('check',{clear:1});return}
-  const tv=TUT&&TUT('roll');const a=tv?tv[0]:d6(),b=tv?tv[1]:d6();G.dice=[a,b];const t=a+b;lg(`${G.seats[G.cur].nm} rolls ${a}+${b}=${t}.`);
+  if(G.refill){G.refill=false;stat('refill');lg('Fewer than three leviathans are left, so a new one rises instead of the roll.');now('fill',{});now('check',{clear:1});return}
+  const tv=TUT&&TUT('roll');const a=tv?tv[0]:d6(),b=tv?tv[1]:d6();G.dice=[a,b];const t=a+b;lg(`${does(G.cur,'rolls','roll')} ${a}+${b}=${t}.`);
   if(t>=6&&t<=8){stat('monRoll');now('monList',{})}else{stat('calmRoll');if(G.mons.some(m=>m.k==='M'))now('mael',{})}};
 AG.monList=d=>{G.mq=G.mons.filter(m=>m.k==='L').map(m=>m.id).sort((a,b)=>LEV[a].order-LEV[b].order||LEV[b].gold-LEV[a].gold||a-b);now('monStep',{});now('afterMon',{})};
 AG.monStep=d=>{while(G.mq.length&&!monById(G.mq[0]))G.mq.shift();if(!G.mq.length)return;const id=G.mq.shift();now('monAct',{id,die:(TUT&&TUT('mon',id))||d6()});now('monStep',{})};
@@ -4670,8 +4679,8 @@ function waveSlot(s){const w=G.wave;if(!w||w.owner!==s||G.turn+1<=w.pt)return fa
   if(!inB(w.x,w.y)){G.wave=null;G.mgone.push(WAVE_ID);stat('waveOff');lg('The Rogue Wave breaks on the far shore and is gone.');return true}
   lg(`The Rogue Wave rolls ${DNAME[w.r]} (strength ${waveStr()}).`);return true}
 AG.waveRoll=d=>{const s=G.ships[d.seat];if(!s.alive||!G.wave)return;const sq=posSq(s);if(!d.through&&!inRow(sq))return;const r=(TUT&&TUT('wave',d.seat))||d6(),need=waveStr();stat('waveCheck');
-  if(r>=need){lg(`${G.seats[d.seat].nm} rides the Rogue Wave (rolled ${r}, needed ${need}).`);return}
-  stat('waveCapsize');lg(`${G.seats[d.seat].nm} rolls ${r} against the Rogue Wave (needs ${need}) and capsizes!`,'bad');now('doom',{seat:d.seat,cause:{k:'wave'},near:sq})};
+  if(r>=need){lg(`${does(d.seat,'rides','ride')} the Rogue Wave (rolled ${r}, needed ${need}).`);return}
+  stat('waveCapsize');lg(`${does(d.seat,'rolls','roll')} ${r} against the Rogue Wave (needs ${need}) and ${isYou(d.seat)?'capsize':'capsizes'}!`,'bad');now('doom',{seat:d.seat,cause:{k:'wave'},near:sq})};
 // ---------- turns ----------
 AG.turnStart=d=>{if(G.phase!=='play')return;let s=G.cur,k=0,waved=false;
   for(;k<G.np*2;k++){s=(s+1)%G.np;if(waveSlot(s)&&G.ships[s].alive)waved=true;if(G.ships[s].alive)break;waved=false}
@@ -4679,13 +4688,13 @@ AG.turnStart=d=>{if(G.phase!=='play')return;let s=G.cur,k=0,waved=false;
   for(const sh of G.ships)sh.gc=0;G.cur=s;G.turn++;G.placeElim=[];G.batch=[];G.pool=[];G.step=null;lg(`Turn ${G.turn}: ${G.seats[s].nm}.`,'turn');
   if(waved){now('waveRoll',{seat:s});now('check',{clear:1})}now('roll',{});now('blockCheck',{});now('openAct',{})};
 AG.blockCheck=d=>{const s=G.ships[G.cur];if(!s.alive||s.x==null)return;const m=monAt(G,s.x,s.y);
-  if(m){stat('blocked');lg(`${levName(m.id)} sits in front of ${G.seats[G.cur].nm}'s junk.`);now('doom',{seat:G.cur,cause:{k:'mon',id:m.id,blk:1},near:[s.x,s.y]})}
+  if(m){stat('blocked');lg(`${levName(m.id)} sits in front of ${isYou(G.cur)?'your junk':junkOf(G.cur)}.`);now('doom',{seat:G.cur,cause:{k:'mon',id:m.id,blk:1},near:[s.x,s.y]})}
   now('check',{clear:1})};
 AG.openAct=d=>{if(G.phase!=='play')return;if(!G.ships[G.cur].alive){now('turnStart',{});return}G.step='act'};
 AG.endTurn=d=>{G.step=null;now('turnStart',{})};
 // ---------- elimination ----------
 function eliminate(seat,why,bonus){const s=G.ships[seat];if(!s.alive)return;s.alive=false;s.out=why;s.x=s.y=s.e=null;s.on=null;s.tp=null;stat('elim');
-  G.batch.push(seat);lg(`${G.seats[seat].nm}'s junk ${why}.`,'bad');
+  G.batch.push(seat);lg(`${junkOf(seat)} ${why}.`,'bad');
   const h=G.hands[seat];G.hands[seat]=[];
   if(bonus&&G.variant!=='teams'||bonus&&G.team[seat]!==G.team[G.cur]){G.pool.push(...h);G.placeElim.push(seat)}else for(const c of h)G.deck.push(c)}
 AG.check=d=>{const batch=G.batch;if(d.clear)G.batch=[];checkEnd(batch)};
@@ -4700,7 +4709,7 @@ function checkEnd(batch){if(G.phase!=='play')return;const A=G.ships.filter(s=>s.
   if(G.variant==='teams'){const T=new Set(A.map(i=>G.team[i]));
     if(T.size===1){const t=[...T][0];finish(G.ships.filter((s,i)=>G.team[i]===t).map(s=>s.i),`Team ${t+1} is the last afloat.`)}
     else if(!T.size){const t=new Set(batch.map(i=>G.team[i]));finish(G.ships.filter((s,i)=>t.has(G.team[i])).map(s=>s.i),'Every team went down together.')}return}
-  if(A.length===1)finish([A[0]],`${SN(A[0])} is the last junk afloat.`);
+  if(A.length===1)finish([A[0]],`${does(A[0],'is','are')} the last junk afloat.`);
   else if(!A.length)finish(batch.length?batch.slice():[G.cur],'The last junks sank together: they share the win.')}
 function finish(win,why){G.over={win,why};G.phase='over';G.step=null;G.q=null;G.ag=[];lg(why,'big');stat('over')}
 // ---------- dooms and interrupts ----------
@@ -4714,10 +4723,12 @@ AG.doom=d=>{const s=G.ships[d.seat];if(!s.alive)return;const c=d.cause;
   const hand=G.hands[d.seat],opts=[];
   if(c.k==='mon'&&c.id<10&&hand.some(isCannon))opts.push({l:`Fire a Deck Cannon at ${levName(c.id)}`,h:'dCannon',d:{seat:d.seat,cause:c,near:d.near}});
   if(hand.includes(GATE_ID)&&gateCands(d.seat,d.near).length)opts.push({l:'Play the Rift Gate to escape',h:'dGate',d:{seat:d.seat,cause:c,near:d.near}});
-  if(c.blk&&!s.on&&!s.moved){for(const k of startMarks(G,d.seat)){if((k.e>>1)===(s.e>>1)&&!(k.x===s.x&&k.y===s.y))opts.push({l:`Relocate to column ${k.x+1}, row ${k.y+1}`,h:'dReloc',d:{seat:d.seat,x:k.x,y:k.y,e:k.e}})}}
+  if(c.blk&&!s.on&&!s.moved){for(const k of startMarks(G,d.seat)){if((k.e>>1)===(s.e>>1)&&!(k.x===s.x&&k.y===s.y))opts.push({l:`Relocate to ${squareName(k.x,k.y)}`,h:'dReloc',d:{seat:d.seat,x:k.x,y:k.y,e:k.e}})}}
   if(!opts.length){doomEnd(d.seat,c);return}
   opts.push({l:'Accept your fate',h:'dAccept',d:{seat:d.seat,cause:c}});
-  ask(d.seat,'doom',`${G.seats[d.seat].nm}'s junk is about to be lost (${doomWhy(c)}).`,opts,{cause:c})};
+  ask(d.seat,'doom',doomTitle(d.seat,c),opts,{cause:c})};
+// a leviathan that comes onto a junk: say whether it rose there or swam there
+function doomTitle(seat,c){if(c.arr&&G.arr)return `${levName(c.id)} ${G.arr.spawn?'rises under':'swims onto'} ${isYou(seat)?'you':junkOf(seat)}.`;return `${junkOf(seat)} is about to be lost (${doomWhy(c)}).`}
 function doomWhy(c){return c.k==='edge'?'sailing off the board':c.k==='wave'?'capsized by the Rogue Wave':c.blk?`blocked by ${levName(c.id)}`:`${levName(c.id)}`}
 function doomEnd(seat,c){if(c.arr&&G.arr){G.arr.dead.push(seat);return}
   const why=c.k==='edge'?'sailed off the edge of the chart':c.k==='wave'?'capsized in the Rogue Wave':c.blk?'was blocked in by '+levName(c.id):'ran into '+levName(c.id);
@@ -4725,32 +4736,32 @@ function doomEnd(seat,c){if(c.arr&&G.arr){G.arr.dead.push(seat);return}
   eliminate(seat,why,!!c.bonus)}
 QH.dAccept=d=>doomEnd(d.seat,d.cause);
 QH.dCannon=d=>{const h=G.hands[d.seat];const i=h.findIndex(isCannon);G.gone.push(h.splice(i,1)[0]);const id=d.cause.id;
-  lg(`${G.seats[d.seat].nm} fires a Deck Cannon and destroys ${levName(id)}!`,'big');stat('cannonSave');removeMon(id,'cannon');
+  lg(`${does(d.seat,'fires a Deck Cannon and destroys','fire a Deck Cannon and destroy')} ${levName(id)}!`,'big');stat('cannonSave');removeMon(id,'cannon');
   if(!G.opts.noMon&&levCount(G)<3&&G.mdeck.some(x=>x<10))G.refill=true;
   if(d.cause.path)now('moveShip',{seat:d.seat,bonus:d.cause.bonus})};
-QH.dReloc=d=>{const s=G.ships[d.seat];s.x=d.x;s.y=d.y;s.e=d.e;stat('relocate');lg(`${G.seats[d.seat].nm} relocates the start.`)};
-QH.dGate=d=>{const opts=gateCands(d.seat,d.near).map(([x,y])=>({l:`Place the Rift Gate at column ${x+1}, row ${y+1}`,h:'dGateAt',d:{seat:d.seat,x,y,cause:d.cause}}));
+QH.dReloc=d=>{const s=G.ships[d.seat];s.x=d.x;s.y=d.y;s.e=d.e;stat('relocate');lg(`${does(d.seat,'relocates','relocate')} the start.`)};
+QH.dGate=d=>{const opts=gateCands(d.seat,d.near).map(([x,y])=>({l:`Place the Rift Gate at ${squareName(x,y)}`,h:'dGateAt',d:{seat:d.seat,x,y,cause:d.cause}}));
   ask(d.seat,'gateSq','Where does the Rift Gate go?',opts,{})};
 QH.dGateAt=d=>{const h=G.hands[d.seat];h.splice(h.indexOf(GATE_ID),1);stat('gateRescue');putGate(d.x,d.y);
-  const s=G.ships[d.seat];s.on=[d.x,d.y];s.x=s.y=s.e=null;lg(`${G.seats[d.seat].nm} escapes through a Rift Gate.`,'big');now('gateShip',{seat:d.seat});
+  const s=G.ships[d.seat];s.on=[d.x,d.y];s.x=s.y=s.e=null;lg(`${does(d.seat,'escapes','escape')} through a Rift Gate.`,'big');now('gateShip',{seat:d.seat});
   const ord=turnOrderFrom(((G.cur<0?0:G.cur)+1)%G.np);for(const i of ord){const o=G.ships[i];if(i!==d.seat&&o.alive&&o.x===d.x&&o.y===d.y){o.on=[d.x,d.y];o.x=o.y=o.e=null;o.moved=true;now('gateShip',{seat:i})}}};
 function putGate(x,y){G.gates.push({x,y});stat('gatePlay')}
 // ---------- Rift Gate transport ----------
 AG.gateShip=d=>{const s=G.ships[d.seat];if(!s.alive)return;const hasTile=G.hands[d.seat].some(isCur);let tx,ty,k=0;
   for(;k<50;k++){const a=d6(),b=d6();tx=SQ[a-1];ty=SQY[b-1];if(monAt(G,tx,ty)||gateAt(G,tx,ty))continue;if(!cellAt(G,tx,ty)&&!hasTile)continue;break}
   if(k>=50){eliminate(d.seat,'was lost in the rift',false);return}
-  s.tp={x:tx,y:ty};stat('gateTeleport');lg(`${G.seats[d.seat].nm} is carried to column ${tx+1}, row ${ty+1}.`);
+  s.tp={x:tx,y:ty};stat('gateTeleport');lg(`${does(d.seat,'is','are')} carried to ${squareName(tx,ty)}.`);
   if(cellAt(G,tx,ty))gateWake(d.seat,tx,ty);
   else{const opts=[];G.hands[d.seat].forEach((c,i)=>{if(isCur(c))for(let r=0;r<4;r++)opts.push({l:`Place tile #${i+1} turned ${r*90} degrees`,h:'gPlace',d:{seat:d.seat,i,r,tx,ty}})});
-    ask(d.seat,'gatePlace','Place a current where the rift lands you.',opts,{tx,ty})}};
-QH.gPlace=d=>{const h=G.hands[d.seat];const c=h.splice(d.i,1)[0];G.bd[d.ty*BW+d.tx]=[c,d.r];lg(`${G.seats[d.seat].nm} lays a current at column ${d.tx+1}, row ${d.ty+1}.`);
+    ask(d.seat,'gatePlace','Place a tile where the rift lands you.',opts,{tx,ty})}};
+QH.gPlace=d=>{const h=G.hands[d.seat];const c=h.splice(d.i,1)[0];G.bd[d.ty*BW+d.tx]=[c,d.r];lg(`${does(d.seat,'lays','lay')} a tile at ${squareName(d.tx,d.ty)}.`);
   for(const s of G.ships)if(s.alive&&s.i!==d.seat&&s.x===d.tx&&s.y===d.ty)now('moveShip',{seat:s.i});now('gateWakeAsk',{seat:d.seat,tx:d.tx,ty:d.ty})};
 AG.gateWakeAsk=d=>{if(G.ships[d.seat].alive)gateWake(d.seat,d.tx,d.ty)};
 function gateWake(seat,tx,ty){const taken=new Set(G.ships.filter(s=>s.alive&&s.i!==seat&&s.x!=null).map(s=>s.x+','+s.y+','+s.e));
   const all=[],good=[];for(let p=0;p<8;p++){const r=follow(G,tx,ty,p);const o={l:`${p+1}: ${r.st==='ok'?'open sea':r.st==='gate'?'Rift Gate':r.st==='edge'?'off the chart':'leviathan'}`,h:'gWake',d:{seat,tx,ty,p}};
     all.push(o);if(r.st==='gate'&&(G.ships[seat].gc||0)>=2)continue;if(!(r.st==='ok'&&taken.has(r.x+','+r.y+','+r.e)))good.push(o)}
   const fin=good.length?good:all.filter(o=>follow(G,tx,ty,o.d.p).st!=='gate'||(G.ships[seat].gc||0)<2);
-  ask(seat,'gateWake','Pick a numbered wake on the chart.',fin.length?fin:all,{tx,ty})}
+  ask(seat,'gateWake','A tile lies where you land. Pick which numbered wake your junk sails from there.',fin.length?fin:all,{tx,ty})}
 QH.gWake=d=>{const r=follow(G,d.tx,d.ty,d.p);G.ships[d.seat].tp=null;applyRes(d.seat,r,{});now('collide',{})};
 function applyRes(seat,r,o){const s=G.ships[seat];s.moved=true;
   if(r.st==='ok'){s.x=r.x;s.y=r.y;s.e=r.e;s.on=r.on;s.tp=null;if(r.path.length>=2)stat('chain')}
@@ -4761,12 +4772,12 @@ AG.moveShip=d=>{const s=G.ships[d.seat];if(!s.alive||s.x==null||!cellAt(G,s.x,s.
 // ---------- the placement step ----------
 function turnOrderFrom(f){const o=[];for(let k=0;k<G.np;k++)o.push((f+k)%G.np);return o}
 AG.place=d=>{const c=G.hands[G.cur].splice(d.t,1)[0];const S=G.ships[d.s];const fx=S.x,fy=S.y;G.bd[fy*BW+fx]=[c,d.r];G.batch=[];stat('place');
-  lg(`${G.seats[G.cur].nm} lays a current at column ${fx+1}, row ${fy+1}.`);
+  lg(`${does(G.cur,'lays','lay')} a tile at ${squareName(fx,fy)}.`);
   for(const i of turnOrderFrom(G.cur))if(G.ships[i].alive&&G.ships[i].x===fx&&G.ships[i].y===fy)now('moveShip',{seat:i,bonus:1});now('afterPlace',{})};
-AG.gatePlay=d=>{const S=G.ships[d.s];const fx=S.x,fy=S.y;const h=G.hands[G.cur];h.splice(d.t,1);G.batch=[];putGate(fx,fy);lg(`${G.seats[G.cur].nm} opens a Rift Gate at column ${fx+1}, row ${fy+1}.`,'big');
+AG.gatePlay=d=>{const S=G.ships[d.s];const fx=S.x,fy=S.y;const h=G.hands[G.cur];h.splice(d.t,1);G.batch=[];putGate(fx,fy);lg(`${does(G.cur,'opens','open')} a Rift Gate at ${squareName(fx,fy)}.`,'big');
   const who=G.ships.filter(s=>s.alive&&s.x===fx&&s.y===fy).map(s=>s.i);const ord=turnOrderFrom((G.cur+1)%G.np);
   const seq=ord.filter(i=>who.includes(i));for(const i of seq){const s=G.ships[i];s.on=[fx,fy];s.x=s.y=s.e=null;s.moved=true;now('gateShip',{seat:i})}now('afterPlace',{})};
-AG.cannonPlay=d=>{const h=G.hands[G.cur];G.gone.push(h.splice(d.t,1)[0]);G.batch=[];lg(`${G.seats[G.cur].nm} fires a Deck Cannon at ${levName(d.m)}!`,'big');stat('cannonShoot');removeMon(d.m,'cannon');
+AG.cannonPlay=d=>{const h=G.hands[G.cur];G.gone.push(h.splice(d.t,1)[0]);G.batch=[];lg(`${does(G.cur,'fires','fire')} a Deck Cannon at ${levName(d.m)}!`,'big');stat('cannonShoot');removeMon(d.m,'cannon');
   if(!G.opts.noMon&&levCount(G)<3&&G.mdeck.some(x=>x<10))G.refill=true;now('afterPlace',{})};
 function collideSweep(){const keys={};for(const s of G.ships)if(s.alive&&s.x!=null)(keys[s.x+','+s.y+','+s.e]=keys[s.x+','+s.y+','+s.e]||[]).push(s.i);
   for(const k in keys)if(keys[k].length>1){stat('collision');lg('Two junks meet on one wake and both go down!','bad');for(const i of keys[k])eliminate(i,'collided on the wake',i!==G.cur)}}
@@ -4783,7 +4794,7 @@ function bonusAsk(){const hand=G.hands[G.cur],opts=[];
     opts.push({l:`Swap your tile #${i+1} for pool tile #${j+1}`,h:'bSwap',d:{i,j}})})});
   if(!opts.length){bonusEnd();return}
   opts.push({l:'Keep your hand',h:'bDone',d:{}});ask(G.cur,'bonus','Elimination bonus: swap your tiles for those of the sunken crews.',opts,{})}
-QH.bSwap=d=>{const hand=G.hands[G.cur];const old=hand[d.i];hand[d.i]=G.pool[d.j];G.bq.mine.push(G.pool[d.j]);G.pool[d.j]=old;stat('bonusSwap');lg(`${G.seats[G.cur].nm} swaps a tile with the sunken crews.`);bonusAsk()};
+QH.bSwap=d=>{const hand=G.hands[G.cur];const old=hand[d.i];hand[d.i]=G.pool[d.j];G.bq.mine.push(G.pool[d.j]);G.pool[d.j]=old;stat('bonusSwap');lg(`${does(G.cur,'swaps','swap')} a tile with the sunken crews.`);bonusAsk()};
 QH.bDone=d=>bonusEnd();
 function bonusEnd(){for(const c of G.pool)G.deck.push(c);G.pool=[];G.bq=null}
 // ---------- moves ----------
@@ -4795,13 +4806,13 @@ function performMove(m,seat){if(seat==null)seat=sideToAct();const err=legal(m,se
   runMove(m,seat);if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
 function runMove(m,seat){G.agI=0;   // the move itself, already known to be legal
   switch(m.a){
-    case 'start':{const s=G.ships[seat];s.x=m.x;s.y=m.y;s.e=m.e;lg(`${G.seats[seat].nm} sets out from column ${m.x+1}, row ${m.y+1}.`);G.sp++;
+    case 'start':{const s=G.ships[seat];s.x=m.x;s.y=m.y;s.e=m.e;lg(`${does(seat,'sets','set')} out from ${squareName(m.x,m.y)}.`);G.sp++;
       if(G.sp>=G.np){G.phase='play';G.cur=(G.first+G.np-1)%G.np;later('turnStart',{})}break}
     case 'q':{const o=G.q.opts[m.i];G.q=null;QH[o.h](o.d);break}
     case 'place':G.step=null;AG.place(m);break;
     case 'gate':G.step=null;AG.gatePlay(m);break;
     case 'cannon':G.step=null;AG.cannonPlay(m);break;
-    case 'pass':G.step=null;lg(`${G.seats[seat].nm} has nothing to play.`);now('afterPlace',{});break}
+    case 'pass':G.step=null;lg(`${does(seat,'has','have')} nothing to play.`);now('afterPlace',{});break}
   flow()}
 function validMoves(seat){return G?genMoves(G,seat):[]}
 // ---------- knowledge: the view a seat is allowed to see ----------
@@ -5066,7 +5077,7 @@ function dangers(K,seat,m){const hand=K.hands[seat],h=hypo(K,K.ships[m.s],hand[m
 var CHARMS=[2,1,0];   // Osk's charm undoes one sinking: two at Easy, one at Medium, none at Hard; one more after a loss
 var WATERS=[{nm:'Lantern Shallows',by:'Harrow'},{nm:'The Riftway',by:'Sabel'},{nm:'The Long Swell',by:'Harrow'},{nm:'The Dark Reach',by:'Ysolde'}];
 var VOYAGES=[
- {id:'v1',nm:'First Light',np:2,who:['Wick'],calm:1,c:[75,50,5],say:'The Far Light went out last winter. Osk gives you its last flame, and Wick races you to the harbour mouth.',nw:'Lay a tile in front of your junk and sail its line. Off the edge, you sink.',end:'You leave a lamp at the harbour mouth, for the way home. Wick comes along.',gift:['sail','stripes','Striped sail']},
+ {id:'v1',nm:'First Light',np:2,who:['Wick'],calm:1,c:[75,50,5],say:'The Far Light went out last winter. Osk gives you its last flame, and Wick races you to the harbour mouth.',nw:'Lay a tile in front of your junk and sail its wake. Off the edge, you sink.',end:'You leave a lamp at the harbour mouth, for the way home. Wick comes along.',gift:['sail','stripes','Striped sail']},
  {id:'v2',nm:'Something Below',np:2,who:['Wick'],c:[75,60,5],lev:[3,3,4],say:'Past the last lamp the water is black. Wick rows ahead to show you what lives in it.',nw:'Leviathans wake when the gold and the blue die total 6, 7 or 8.',end:'They circle the flame, but they do not touch it.',gift:['wood','teak','Teak hull']},
  {id:'v3',nm:'The Toll Boats',np:3,who:['Toll boat','Toll boat'],c:[100,25,25],lev:[3,3,4],say:'Two boats block the channel. They belong to Harrow, who takes a toll from every ship that sails in the dark.',nw:'Junks can wait on the same square. One tile then moves them all.',end:'Both boats go down, cash boxes and all.',gift:['sail','moon','Moon sail']},
  {id:'v4',nm:'Night Watch',np:1,alone:1,who:[],turns:[19,18,24],lev:[3,4,5],say:'Wick sleeps. Tonight you guard the flame alone.',nw:'No rivals. Stay afloat until the last turn.',end:'Morning comes, and the flame is still lit.',gift:['back','night','Night tile backs']},
@@ -5089,7 +5100,7 @@ var VOYAGES=[
 // Printed pieces only (PRINTED_ONLY, data.js): no expansion piece, the printed number of leviathans at every stop, a stop alone is the printed solo
 // game with our own turn goal. The stops' lines then come from `off` / `nwOff`; these are the ones that still named a piece.
 var PRINTED_STOPS={v6:{nm:'The Last Toll',nw:'One rival: stay off the edge and out of reach of the leviathans.'},v7:{nw:'Two rivals on one chart. Watch where their tiles send you.'},
- v8:{nm:'The Gatekeepers',nw:'Two keepers: your tile can push them off their lines.'},v11:{nm:'The Scouts',nw:'Stay clear of the other junks, and of the leviathans.'},v12:{nm:'Running Before Them'},v13:{nm:'The Short Way',nw:'The leviathans wake on 6, 7 or 8: end away from them.'}};
+ v8:{nm:'The Gatekeepers',nw:'Two keepers: your tile can push them off their wakes.'},v11:{nm:'The Scouts',nw:'Stay clear of the other junks, and of the leviathans.'},v12:{nm:'Running Before Them'},v13:{nm:'The Short Way',nw:'The leviathans wake on 6, 7 or 8: end away from them.'}};
 if(PRINTED_ONLY)VOYAGES.forEach(v=>{v.say=v.off||v.say;v.nw=v.nwOff||v.nw;v.c=v.cOff||v.c;for(const k of ['ex','early','hold','lev','off','nwOff','cOff'])delete v[k];Object.assign(v,PRINTED_STOPS[v.id])});
 // the newGame options of one voyage: L = 0 easy, 1 medium, 2 hard; on = with its expansion pieces; ease = after a loss, one step gentler
 function voyageGame(v,L,on,ease){const ex=on&&v.ex||{},c5=x=>'c'+Math.max(0,Math.min(100,Math.round(x/5)*5)),c=v.c?(on||!v.cOff?v.c:v.cOff)[L]+(ease?25:0):0,lv=v.lev?Math.max(3,v.lev[L]-(ease?1:0)):v.calm?0:v.alone?6:LEV_AT_START[v.np],early=on&&v.early?[v.early==='wave'?WAVE_ID:MAEL_ID]:[],n=lv+early.length;
@@ -5153,7 +5164,7 @@ function tutRig(){const g=G;g.q=null;g.ag=[];g.wave=null;g.arr=null;
   for(const k in _tutWq)delete _tutWq[k]}
 // the Rogue Wave appears at the start of turn 5 (Cobalt's turn), owned by you, so it first moves (and rolls) at the start of turn 6
 {const _ts=AG.turnStart;AG.turnStart=function(d){_ts(d);const w=TS.wave;if(TS.on&&G&&G.exp.wave&&G.turn===w.at&&!G.wave&&G.mdeck.includes(WAVE_ID)){
-  G.mdeck=G.mdeck.filter(x=>x!==WAVE_ID);G.wave={x:w.x,y:w.y,r:w.r,n:0,owner:TS.me,pt:G.turn};lg(`A Rogue Wave rises at column ${w.x+1}, row ${w.y+1}, heading ${DNAME[w.r]}.`,'big')}}}
+  G.mdeck=G.mdeck.filter(x=>x!==WAVE_ID);G.wave={x:w.x,y:w.y,r:w.r,n:0,owner:TS.me,pt:G.turn};lg(`A Rogue Wave rises at ${squareName(w.x,w.y)}, heading ${DNAME[w.r]}.`,'big')}}}
 // Cobalt's moves: the start mark, then the same unturned tile every turn. Everything else (a question) is left to the normal computer.
 function tutAI(seat){if(!TS.on||!G||seat!==TS.co)return null;
   if(G.q)return null;
@@ -5759,15 +5770,15 @@ window.TWSTAGE={figures:FIG,things:n=>THING[n],backdrops:back,colours:{you:'#8a4
 // ===================== Tidewake: our own texts =====================
 const COACH=[
  {id:'start',t:'Welcome aboard',x:'You sail one junk; the last junk afloat wins. After this card, tap an edge square, then Start here, to put your junk on the board.'},
- {id:'cur',t:'Your move',x:'Each turn you lay one tile on the square in front of your junk, and it sails along that tile\'s line. A tick means safe, a cross means you would sink. Press Turn to change the route.'},
+ {id:'cur',t:'Your move',x:'Each turn you lay one tile on the square in front of your junk, and it sails along that tile\'s wake. A tick means safe, a cross means you would sink. Press Turn to change the route.'},
  {id:'edge',t:'The edge',x:'Sailing off the edge of the board sinks you. Early on, pick routes that point back inward.'},
- {id:'coll',t:'Collisions',x:'Two junks that end on the same line heading the same way both sink. A junk already waiting on your square sails too.'},
+ {id:'coll',t:'Collisions',x:'Two junks that end on the same wake heading the same way both sink. A junk already waiting on your square sails too.'},
  {id:'lev',t:'Leviathans',x:'The sea serpents sink any junk that sails into them, or that they swim onto. Keep a square of space between you and them.'},
  {id:'roll',t:'The roll',x:'Every turn starts with two dice added together. 6, 7 or 8 wakes the leviathans and each one moves; any other total is calm.'},
  {id:'move',t:'How leviathans move',x:'Each leviathan rolls its own die and follows the arrow with that number on its tile. On a 6 it stays and a new one rises. Tap a leviathan to read its arrows.'},
  {id:'sunk',t:'A junk goes down',x:'A sunk captain is out of the game. The card says exactly why it sank. Fewer rivals means fewer wakes to dodge.'},
  {id:'min3',t:'Leviathans refill',x:'There are always at least three leviathans. When fewer are left, the next captain skips the roll and new ones rise.'},
- {id:'end',t:'Nicely sailed',x:'That is the whole game: lay a tile, sail its line, dodge the edge, other junks and leviathans. Start a bigger game from the Menu.'}];
+ {id:'end',t:'Nicely sailed',x:'That is the whole game: lay a tile, sail its wake, dodge the edge, other junks and leviathans. Start a bigger game from the Menu.'}];
 const GLOSS_HTML='';
 function dirName(a){return ['north','east','south','west'][a]}
 const ARR_TXT={N:'north',E:'east',S:'south',W:'west'};
@@ -5781,10 +5792,10 @@ const OSK_TEXT={
  goal:['The Lantern Race','Cobalt swears the Reach is his. Last junk afloat keeps the lantern. Pick a gold mark.'],
  reloc:['Your berth','A leviathan blocks your start? Move to another free mark there.'],
  roll:['Dice at dawn','Each turn starts with two dice. {n}: {wake}'],
- lay:['Lay a current','Pick a tile, Turn it, Place it at your bow. SAFE floats; SINKS means off the chart.'],
- sail:['Well sailed!','Your junk rode the current to its end. Now draw back to three.'],
- chain:['Cobalt moves','{riv} laid a current. His tiles join yours. You can ride them.'],
- collide:['Mind his wake','Never stop on another junk\'s line. Two junks on one wake both sink.'],
+ lay:['Lay a tile','Pick a tile, Turn it, Place it at your bow. SAFE floats; SINKS means off the chart.'],
+ sail:['Well sailed!','Your junk rode the wake to its end. Now draw back to three.'],
+ chain:['Cobalt moves','{riv} laid a tile. His tiles join yours. You can ride them.'],
+ collide:['Mind his wake','Never stop on another junk\'s wake. Two junks on one wake both sink.'],
  levmove:['The deep stirs','A leviathan swims one square along an arrow, or turns.'],
  levsink:['Leviathans bite','A leviathan entering your square sinks you. Stay clear of its arrows.'],
  cannon:['A Deck Cannon!','Keep it. If a leviathan would sink you, fire. It is gone.'],
@@ -5799,7 +5810,7 @@ const OSK_TEXT={
  more:['Teams and solo','Bigger games add more captains, teams, and a solo race.']
 };
 // rival comments (Osk on Cobalt's moves), picked in turn; {riv} {n}
-const OSK_RIVAL=['{riv} sailed {n} square(s). Watch where his line ends: never end on it.','{riv} hugs the middle: leviathans have fewer arrows to reach him there.','{riv} is getting bold. A tile that sinks him wins you the lantern.','{riv} turned his tile to dodge the edge. Turn yours too when you see SINKS.'];
+const OSK_RIVAL=['{riv} sailed {n} square(s). Watch where his wake ends: never end on it.','{riv} hugs the middle: leviathans have fewer arrows to reach him there.','{riv} is getting bold. A tile that sinks him wins you the lantern.','{riv} turned his tile to dodge the edge. Turn yours too when you see SINKS.'];
 
 
 </script>
@@ -6848,8 +6859,8 @@ const setPace=v=>{try{TWKit.setSpeed(v)}catch(e){}};
 // a log line in table words ("You lay a tile"); the Log window keeps the full sentence
 function capText(t){t=String(t);const me=youSeat(),mine=me>=0&&!hotSeat()?nm(me):null;let you=false;
   if(mine&&t.indexOf(mine)===0){you=true;t=t.slice(mine.length);t=t.indexOf("'s ")===0?'Your '+t.slice(3):'You'+t.replace(/^ is /,' are ').replace(/^ has /,' have ').replace(/^ (already )?(\w+?)s\b/,(m,a,v)=>/^(i|ha)$/.test(v)?m:' '+(a||'')+v)}
-  else if(mine)t=t.split(mine).join('you');
-  return t.replace(/ lays? a current at column \d+, row \d+\./,you?' lay a tile.':' lays a tile.').replace(/^A current at column \d+, row \d+ is torn from the sea\./,'A tile is torn from the sea.').replace(/ moves (north|east|south|west)/,' swims $1').replace('stays put: a new leviathan rises instead','a new leviathan will rise')}
+  else if(mine)t=t.split(mine+"'s").join('your').split(mine).join('you');
+  return t.replace(/ lays? a tile at [^.]+\./,you?' lay a tile.':' lays a tile.').replace(/^The tile at [^.]+ is torn from the sea\./,'A tile is torn from the sea.').replace(/ moves (north|east|south|west)/,' swims $1').replace('stays put: a new leviathan rises instead','a new leviathan will rise')}
 // eased 0..1 over ms; a tap (sleepFlush) jumps to the end
 function slide(ms,f){if(calmMotion()){f(1);return sleep(ms)}let on=true;const t0=performance.now(),d=Math.max(1,ms/(UI.speed||1));
   const st=()=>{if(!on)return;const k=Math.min(1,(performance.now()-t0)/d);f(k<.5?2*k*k:1-2*(1-k)*(1-k));if(k<1)requestAnimationFrame(st)};st();return sleep(ms).then(()=>{on=false;f(1)})}
@@ -6945,7 +6956,7 @@ async function playEv(e,gen){
     else if(/ran into|crushed|blocked/.test(w)){how='leviathan';const mm=e.pos&&e.pos.on?e.pos.on:(e.pos&&e.pos.x!=null?[e.pos.x,e.pos.y]:null);if(mm)TWKit.leviathanRoar(mm[0],mm[1]);sfx('leviathan_roar')}
     else if(/capsized/.test(w)){how='wave';sfx('rogue_wave')}else sfx('splash');
     if(window.TWFX)TWFX.sink(k);sfx('ship_sink',{at:.2});delete KS.hold[e.seat];delete KS.ships[id];UI.trig.sunk=1;await kitWait(TWKit.sinkShip(id,{how,at}),2500);try{TWKit.removeShip(id)}catch(x){}await sleep(250);break}
-  case 'wavenew':{kitWave({x:e.x,y:e.y,r:e.r});if(window.TWFX)TWFX.wave(e);sfx('rogue_wave');say(`A Rogue Wave arrives: ${(e.r&1)?'column '+(e.x+1):'row '+(e.y+1)}, strength 2. A junk in that band must roll 2 or more or capsize; the wave moves on and gets stronger.`,'big');await sleep(2000);break}
+  case 'wavenew':{kitWave({x:e.x,y:e.y,r:e.r});if(window.TWFX)TWFX.wave(e);sfx('rogue_wave');say(`A Rogue Wave arrives on ${bandName(e)}, strength 2. A junk in that band must roll 2 or more or capsize; the wave moves on and gets stronger.`,'big');await sleep(2000);break}
   case 'wave':{sfx('rogue_wave');TWKit.shake&&TWKit.shake(.04,500);kitWave(e.to);if(window.TWFX)TWFX.wave(e.to);await sleep(1000);break}
   }
 }
@@ -6966,11 +6977,11 @@ function analyse(K,seat,m){const S=K.ships[m.s],tile=K.hands[seat][m.t];const si
   A.bad=A.st==='edge'||A.st==='mon'||A.coll;return A}
 function outcomeHTML(K,seat,m,A){const S=K.ships[m.s],who=m.s===seat?'Your junk':nm(m.s)+"'s junk";const o=[];
   if(A.st==='edge')o.push(`<span class="warn-l">This tile sends ${who.toLowerCase()==='your junk'?'you':nm(m.s)} off the edge: ${who} would sink.</span>`);
-  else if(A.st==='mon')o.push(`<span class="warn-l">This current runs into ${levName(A.mon)}: ${who} would sink.</span>`);
+  else if(A.st==='mon')o.push(`<span class="warn-l">This wake runs into ${levName(A.mon)}: ${who} would sink.</span>`);
   else if(A.st==='gate')o.push(`${who} enters the Rift Gate. It throws the junk far.`);
-  else o.push(`${who} sails ${A.n} current${A.n>1?'s':''} and stops at the flag.`);
+  else o.push(`${who} sails ${A.n} tile${A.n>1?'s':''} and stops at the flag.`);
   if(A.coll)o.push(`<span class="warn-l">Two junks would end on one wake: both sink.</span>`);
-  for(const x of A.others)o.push(x.coll?`<span class="warn-l">${nm(x.i)} also sails here and would crash.</span>`:x.st==='edge'||x.st==='mon'?`${nm(x.i)} also sails and would sink.`:`${nm(x.i)} also sails on.`);
+  for(const x of A.others)o.push(x.coll?`<span class="warn-l">${nm(x.i)==='You'?'You also sail':nm(x.i)+' also sails'} here and would crash.</span>`:x.st==='edge'||x.st==='mon'?`${nm(x.i)==='You'?'You also sail':nm(x.i)+' also sails'} and would sink.`:`${nm(x.i)==='You'?'You also sail':nm(x.i)+' also sails'} on.`);
   return o.join('<br>')}
 // the people who sail against you (painted by the owner); the Journey uses the same faces
 const FACES=[['Vey','vey'],['Brann','brann'],['Wick','wick'],['Harrow','harrow'],['Sabel','sabel'],['Osk','osk'],['Ysolde','ysolde']];
@@ -6982,7 +6993,7 @@ function cardBtn(c,t,o){o=o||{};const sel=o.sel;const own=o.owner;
   if(!o.up)return `<button class="hc back" disabled data-owner="${own}" data-up="0" aria-label="Hidden tile">${cardBack()}</button>`;
   if(c===GATE_ID)return `<button class="hc sp${sel?' sel':''}" data-a="card" data-t="${t}" data-owner="${own}" data-up="1" aria-label="Rift Gate"><span class="n">${t+1}</span>${gateArt()}<span class="lbl">Rift Gate</span></button>`;
   if(isCannon(c))return `<button class="hc sp${sel?' sel':''}" data-a="card" data-t="${t}" data-owner="${own}" data-up="1" aria-label="Deck Cannon"><span class="n">${t+1}</span>${cannonArt()}<span class="lbl">Deck Cannon</span></button>`;
-  return `<button class="hc${sel?' sel':''}" data-a="card" data-t="${t}" data-owner="${own}" data-up="1" aria-label="Current tile ${t+1}"><span class="n">${t+1}</span><img alt="" src="${TWKit.cardURL(BASE_PATHS[CUR_TYPE[c]],{rot:sel?o.rot:0,selected:!!sel,uid:'c'+t,size:96})}"></button>`}
+  return `<button class="hc${sel?' sel':''}" data-a="card" data-t="${t}" data-owner="${own}" data-up="1" aria-label="Tile ${t+1}"><span class="n">${t+1}</span><img alt="" src="${TWKit.cardURL(BASE_PATHS[CUR_TYPE[c]],{rot:sel?o.rot:0,selected:!!sel,uid:'c'+t,size:96})}"></button>`}
 // who may see a hand right now: the seat that holds the device (hot-seat), the one human (me vs computers); never anyone else's
 function viewSeat(){if(!G)return -1;if(NET.on)return NET.mySeat;const h=humans();if(h.length===1)return h[0];if(h.length>=2)return UI.holder;return -1}
 function mustPass(d){if(NET.on)return !!G.seats[d].human&&d!==NET.mySeat;return hotSeat()&&G.seats[d].human&&UI.holder!==d}
@@ -7023,7 +7034,7 @@ function placeHTML(d,K){const mv=validMoves(d);const pl=mv.filter(m=>m.a==='plac
   const rot=pl.length?`<div class="hacts"><button class="btn small" data-a="rot" data-d="-1" aria-label="Turn left" title="Turn left (Q)">&#10226; Left</button><span class="rotl">turned ${(sel.r||0)*90}&deg;</span><button class="btn small" data-a="rot" data-d="1" aria-label="Turn right" title="Turn right (R)">&#10227; Right</button></div>`:'';
   const nT=hand.length;
   UI.pinH=`<div class="pinbox"><div class="hl"><b>${multi?esc(nm(d))+"'s":'Your'} ${nT} tile${nT===1?'':'s'}</b> <span class="tiny">${pl.length?'drag one onto your junk, or turn it and Place':'choose what to do'}</span></div><div class="hand" data-hand="${d}">${hand.map((c,t)=>cardBtn(c,t,{up:true,owner:d,sel:sel&&sel.t===t,rot:sel&&sel.r})).join('')}${rot}</div><div class="row">${btn}${pas?`<button class="btn" data-a="pass">Nothing to play: pass</button>`:''}</div></div>`;
-  let h=`<div class="prompt"><h4>${multi?esc(nm(d))+': lay a current':'Your turn: lay a current'}</h4>${fr}`;
+  let h=`<div class="prompt"><h4>${multi?esc(nm(d))+': lay a tile':'Your turn: lay a tile'}</h4>${fr}`;
   if(outcome)h+=`<p style="margin:6px 0 4px">${outcome}</p>`;if(thr)h+=`<p style="margin:2px 0">${thr}</p>`;
   if(err&&A&&A.bad)h+=`<p class="warn-l" style="margin:4px 0">Not allowed: another tile is safer. You may not sink yourself while a safe move exists.</p>`;
   const cm={};for(const c of cns){const k=c.m+':'+c.s;if(!cm[k])cm[k]=c}const nc=hand.filter(isCannon).length;
@@ -7072,8 +7083,8 @@ function mainHTML0(){
 
 // the blocked-start rescue (rulebook: move to another free start mark on the same edge): each mark once, named like the start list
 // ("Left 3, upper mark"); UI.rl is sorted by risk only for the computer that chooses when an online timer runs out
-function markName(x,y,e){try{const pe=TWKit.portEdge(x,y,e);if(!pe)return `column ${x+1}, row ${y+1}`;const hor=pe.edge==='top'||pe.edge==='bottom';const a=pw(x,y,e),b=pw(x,y,e^1);
-  const first=hor?a[0]<b[0]:a[1]<b[1];return `${pe.edge[0].toUpperCase()+pe.edge.slice(1)} ${pe.index}, ${hor?(first?'left':'right'):(first?'upper':'lower')} mark`}catch(e){return `column ${x+1}, row ${y+1}`}}
+function markName(x,y,e){try{const pe=TWKit.portEdge(x,y,e);if(!pe)return squareName(x,y);const hor=pe.edge==='top'||pe.edge==='bottom';const a=pw(x,y,e),b=pw(x,y,e^1);
+  const first=hor?a[0]<b[0]:a[1]<b[1];const n=squareName(x,y).replace(/^the /,'');return `${n[0].toUpperCase()+n.slice(1)}, ${hor?(first?'left':'right'):(first?'upper':'lower')} mark`}catch(e){return squareName(x,y)}}
 function relocRisk(d,o){const K=knowledge(d),hand=K.hands[d]||[];const B=Object.assign({},K,{ships:K.ships.map(s=>Object.assign({},s))});const S=B.ships[d];S.x=o.d.x;S.y=o.d.y;S.e=o.d.e;S.on=null;
   let best=1;for(let t=0;t<hand.length;t++){if(!isCur(hand[t]))continue;for(let r=0;r<4;r++){const h=hypo(B,S,hand[t],r);if(h.dead.includes(d))continue;const S2=h.B.ships[d];if(!S2.alive||S2.x==null)continue;const v=sinkRisk(h.B,d,null,600);if(v<best)best=v}}return best}
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.rlmore'))UI.rlOpen=e.target.open?UI.rlKey:null},true);   // an opened list stays open when the card is drawn again
@@ -7088,7 +7099,7 @@ function relocHTML(d,q,you,timed){const key=G.logN+':'+q.opts.length;if(UI.rlKey
 // ===================== part 4: the rest of the dock, popups, start screen =====================
 function renderBar(){const el=$('#barstat');if(!el||!G)return;const L=G.mons.filter(m=>m.k==='L').length;const es=timedGoal(),solo=G.variant==='solo'&&!es;
   const toRise=G.mdeck.filter(x=>x<10).length;const R=UI.lastRoll;
-  el.innerHTML=G.phase==='setup'?`<span class="lg">Setup</span>`:`<span class="lg" title="Turns played">Turn <b>${G.turn}</b>${es?` of ${G.opts.goal}`:''}</span><span class="lg" title="Current tiles left in the draw pile">Tiles left <b>${G.deck.length}</b></span><span title="Leviathans (sea monsters) on the board now">Monsters<span class="lg2"> on board</span> <b>${L}</b></span>${solo?`<span title="Leviathans that have not risen yet. You win when they are all gone.">Still to rise <b>${toRise}</b></span>`:''}${R?`<span class="lg" title="Leviathans wake when the two dice total 6, 7 or 8">Wake roll <b>${R[0]}+${R[1]}=${R[0]+R[1]}</b> ${R[0]+R[1]>=6&&R[0]+R[1]<=8?'(stir)':'(calm)'}</span>`:''}`;
+  el.innerHTML=G.phase==='setup'?`<span class="lg">Setup</span>`:`<span class="lg" title="Turns played">Turn <b>${G.turn}</b>${es?` of ${G.opts.goal}`:''}</span><span class="lg" title="Tiles left in the draw pile">Tiles left <b>${G.deck.length}</b></span><span title="Leviathans on the board now">Leviathans<span class="lg2"> on board</span> <b>${L}</b></span>${solo?`<span title="Leviathans that have not risen yet. You win when they are all gone.">Still to rise <b>${toRise}</b></span>`:''}${R?`<span class="lg" title="Leviathans wake when the two dice total 6, 7 or 8">Wake roll <b>${R[0]}+${R[1]}=${R[0]+R[1]}</b> ${R[0]+R[1]>=6&&R[0]+R[1]<=8?'(stir)':'(calm)'}</span>`:''}`;
   $('#dockt').textContent=G.over?'Game over':UI.busy?'Watch the sea':G.phase==='setup'?'Start marks':'What to do now'}
 function renderRoad(){const el=$('#road');if(!el||!G)return;const cur=UI.busy&&UI.curTurn!=null?UI.curTurn:G.q?G.q.who:G.phase==='setup'?G.order[G.sp]:G.cur;
   el.innerHTML=G.order.map(i=>{const s=G.ships[i];const me=viewSeat()===i;return `<span class="rs${i===cur&&!G.over?' cur':''}${s.alive?'':' dead'}${me?' me':''}" title="${esc(G.seats[i].human?'Human':'Computer ('+G.seats[i].lv+')')}">${dot(i)}${esc(nm(i))}${G.team?` <small>${'AB'[G.team[i]]}</small>`:''}${s.alive&&G.phase==='play'?` <small>${G.hands[i].length}t</small>`:''}</span>`}).join('')}
@@ -7111,7 +7122,7 @@ function renderCoach(){const el=$('#coach');if(!el)return;UI.confirm=null;el.inn
   el.innerHTML=UI.guided?`<div class="coach light"><button class="gsw" data-a="guidetoggle" aria-label="Guide is Light: tap for full lessons">Guide: Light &#9662; tap for lessons</button></div>`:''}
 function kitOverlay(){if(!G||!kitOk())return;let legal=[];const gh=UI.gh;UI.gh=null;
   if(!UI.busy&&!G.over){const d=sideToAct();if(d>=0&&G.seats[d].human&&!mustPass(d)){
-    if(G.q){const q=G.q;if(q.kind==='gatePlace'&&q.ctx)legal=[{c:q.ctx.tx,r:q.ctx.ty}];else for(const o of q.opts)if(o.d&&o.d.x!=null&&(o.h==='dGateAt'||o.h==='dReloc'))legal.push({c:o.d.x,r:o.d.y})}
+    if(G.q){const q=G.q;if(q.kind==='doom'&&q.ctx.cause.arr&&G.arr)legal=[{c:G.arr.x,r:G.arr.y}];else if(q.kind==='gatePlace'&&q.ctx)legal=[{c:q.ctx.tx,r:q.ctx.ty}];else for(const o of q.opts)if(o.d&&o.d.x!=null&&(o.h==='dGateAt'||o.h==='dReloc'))legal.push({c:o.d.x,r:o.d.y})}
     else if(G.phase==='setup'){const seen={};for(const o of startInfo(d)){const k=o.m.x+','+o.m.y;if(!seen[k]&&!(PH.pop==='start'&&PH.pd&&PH.pd.x===o.m.x&&PH.pd.y===o.m.y)){seen[k]=1;legal.push({c:o.m.x,r:o.m.y})}}}
     else if(G.phase==='play'&&G.step==='act'&&UI.canPlace&&UI.fronts)legal=UI.fronts.map(s=>({c:G.ships[s].x,r:G.ships[s].y}))}}
   try{TWKit.setLegal(legal);if(gh&&!UI.busy)TWKit.ghost(gh.x,gh.y,BASE_PATHS[CUR_TYPE[gh.card]],{rot:gh.rot,valid:gh.valid,trace:gh.trace});else TWKit.ghost(null)}catch(e){console.error(e)}}
@@ -7179,7 +7190,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   case 'roll':if(UI.rollWait){sfx('confirm');UI.rollWait()}break;
   case 'skip':UI.skip=true;if(UI.rollWait)UI.rollWait();if(humans().length===1&&!NET.on)UI.skipAll=true;if(UI.busy&&!G.over)UI.res={text:'Skipping ahead.'};render();setTimeout(sleepFlush,40);break;
   case 'pause':UI.pause=!UI.pause;if(!UI.pause)schedule();render();break;
-  case 'sunkok':{const id=D.id;UI.sunk=(UI.sunk||[]).filter(c=>c.id!==id);UI.marks=(UI.marks||[]).filter(c=>c.id!==id);renderCards();ovUpdate();break}
+  case 'sunkok':{const id=D.id;UI.sunk=(UI.sunk||[]).filter(c=>c.id!==id);if(!UI.fg)UI.marks=(UI.marks||[]).filter(c=>c.id!==id);renderCards();ovUpdate();break}
   case 'rewind':rewindLast();break;
   case 'coachok':{const c=nextLesson();if(c){UI.seen[c.id]=1;if(G&&G.phase==='play')UI.lessonT=G.turn;saveAll();render()}break}
   case 'guidetoggle':UI.confirm=UI.guide==='full'?'light':'full';renderCoach();break;
@@ -7211,18 +7222,18 @@ function renderCrew(){const b=$('#crewbody');if(!G){b.innerHTML='<p>Start a game
   let h=`<table class="lg2"><tr><th>Captain</th><th>Status</th><th>Tiles</th></tr>`+G.order.map(i=>{const s=G.ships[i];const see=watch&&UI.xray;
     return `<tr><td>${dot(i)} <b>${esc(nm(i))}</b>${G.team?' (team '+'AB'[G.team[i]]+')':''}<br><small>${G.seats[i].human?'Human':'Computer, '+G.seats[i].lv}</small></td><td>${s.alive?'afloat':'sunk: '+esc(s.out)}</td><td data-crewhand="${i}" data-up="${see?1:0}">${s.alive?(see?crewCards(G.hands[i]):'<span class="tiny">'+G.hands[i].length+' hidden</span>'):'-'}</td></tr>`}).join('')+`</table>`;
   if(watch)h+=`<p><button class="swt${UI.xray?' on':''}" data-a="xray"><i></i>Show every hand (watch mode)</button></p>`;
-  h+=`<h3>Piles</h3><table class="lg2"><tr><td>Current pile</td><td>${G.deck.length} tiles</td></tr><tr><td>Leviathans on the board</td><td>${L}${G.mons.some(m=>m.k==='M')?' + Maelstrom':''}</td></tr><tr><td>Leviathan pile</td><td>${G.mdeck.length}</td></tr><tr><td>Gone for good</td><td>${G.mgone.length} leviathans, ${G.gone.length} tiles</td></tr>${G.gates.length?'<tr><td>Rift Gate</td><td>on column '+(G.gates[0].x+1)+', row '+(G.gates[0].y+1)+'</td></tr>':''}${G.wave?'<tr><td>Rogue Wave</td><td>column '+(G.wave.x+1)+', row '+(G.wave.y+1)+', strength '+waveStr()+'</td></tr>':''}</table>`;b.innerHTML=h}
+  h+=`<h3>Piles</h3><table class="lg2"><tr><td>Tile pile</td><td>${G.deck.length} tiles</td></tr><tr><td>Leviathans on the board</td><td>${L}${G.mons.some(m=>m.k==='M')?' + Maelstrom':''}</td></tr><tr><td>Leviathan pile</td><td>${G.mdeck.length}</td></tr><tr><td>Gone for good</td><td>${G.mgone.length} leviathans, ${G.gone.length} tiles</td></tr>${G.gates.length?'<tr><td>Rift Gate</td><td>on column '+(G.gates[0].x+1)+', row '+(G.gates[0].y+1)+'</td></tr>':''}${G.wave?'<tr><td>Rogue Wave</td><td>column '+(G.wave.x+1)+', row '+(G.wave.y+1)+', strength '+waveStr()+'</td></tr>':''}</table>`;b.innerHTML=h}
 function saveSettings(){lsSet('tw_set',{speed:UI.speed,anim:UI.anim,autoRoll:UI.autoRoll})}
 function saveAll(){try{if(!NET.on&&G&&!G.over&&!UI.tut){saveGame();lsSet('tw_ui1',{cols:UI.cols,guide:UI.guide,seen:UI.seen,trig:UI.trig,guided:UI.guided,setup:UI.lastSetup,jr:UI.jr})}}catch(e){}}
 function clearSave(){if(NET.on)return;try{localStorage.removeItem(SAVE)}catch(e){}}
 function savedGame(){try{const s=localStorage.getItem(SAVE);if(!s)return null;const g=JSON.parse(s);if(!g||g.phase==='over'||!g.seats)return null;return g}catch(e){return null}}
 function piecesHTML(){const cnt=t=>1+EXTRA_TYPES.filter(x=>x===t).length;
   const exIcon={gate:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="#6d3fd0" stroke="#e3b24b" stroke-width="4"/><circle cx="24" cy="24" r="7" fill="#c9b3ff"/></svg>`,wave:`<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="8" fill="#1e4aa0"/><path d="M6 30q6-10 12 0t12 0t12 0M6 20q6-10 12 0t12 0t12 0" fill="none" stroke="#ffe9a8" stroke-width="4" stroke-linecap="round"/></svg>`,mael:`<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="8" fill="#14606b"/><path d="M24 24m0-4a4 4 0 1 1-4 4a9 9 0 1 1 9 9a14 14 0 1 1-14-14" fill="none" stroke="#bff" stroke-width="3" stroke-linecap="round"/></svg>`,cannon:`<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="8" fill="#3a3f46"/><rect x="8" y="18" width="26" height="10" rx="5" fill="#14171a" transform="rotate(-18 24 24)"/><circle cx="18" cy="34" r="6" fill="#7a5a14"/><circle cx="38" cy="16" r="3" fill="#ffb347"/></svg>`};
-  return `<div id="piecesnow">${piecesNowHTML()}</div><h3>Current tiles: 56 in the pile</h3><p class="tiny">35 different layouts (every way to join the 8 edge points in 4 pairs). The "x2" and "x3" ones come twice or three times, as printed. A layout can be turned any of 4 ways.</p><div class="pgrid">${Array.from({length:35},(_,t)=>`<div class="pc"><img alt="Current layout ${t+1}" src="${TWKit.cardURL(BASE_PATHS[t],{uid:'pp'+t,size:96})}">${cnt(t)>1?'<span class="x2">x'+cnt(t)+'</span>':''}#${t+1}</div>`).join('')}</div>
+  return `<div id="piecesnow">${piecesNowHTML()}</div><h3>Tiles: 56 in the pile</h3><p class="tiny">35 different layouts (every way to join the 8 edge points in 4 pairs). The "x2" and "x3" ones come twice or three times, as printed. A layout can be turned any of 4 ways.</p><div class="pgrid">${Array.from({length:35},(_,t)=>`<div class="pc"><img alt="Tile layout ${t+1}" src="${TWKit.cardURL(BASE_PATHS[t],{uid:'pp'+t,size:96})}">${cnt(t)>1?'<span class="x2">x'+cnt(t)+'</span>':''}#${t+1}</div>`).join('')}</div>
   <h3>Leviathans: 10 in the pile</h3><p class="tiny">Arrow N on the tile = what die face N does. Arrows are shown for the tile facing north; a leviathan's facing is random when it rises and turns the arrows with it. The diagonal arrow is a quarter turn counterclockwise. Five layouts, each in blue and in gold. Face 6: it stays and another rises. The number is its move order; gold moves before blue.</p>
   <div class="lgrid">${LEV.map(L=>`<div class="lcard"><img alt="${esc(L.nm)}" src="${TWKit.leviathanURL(levArrows(L.id),{id:L.id,uid:'lv'+L.id,size:84})}"><br><b>${esc(L.nm)}</b><br>Order ${L.order}${L.gold?' (gold)':' (blue)'}<br>${L.arr.map((a,i)=>(i+1)+(a==='R'?(L.rd>0?'&#8635;':'&#8634;'):a)).join(' ')}</div>`).join('')}</div>
-  ${!PERILS?'':`<h3>Expansion pieces (Deepwater Perils)</h3><div class="xgrid"><div class="xcard">${exIcon.gate}<b>Rift Gate</b> x1<br><small>In the current pile. Stays on its square; sends junks and leviathans to a rolled square.</small></div><div class="xcard">${exIcon.wave}<b>Rogue Wave</b> x1 (+ edge marker)<br><small>In the leviathan pile. Sweeps a row or column; strength 2, then 3, then 4.</small></div><div class="xcard">${exIcon.mael}<b>Maelstrom</b> x1<br><small>In the leviathan pile. Moves on calm turns to the arrow with the number rolled, 5-6 stays. Destroys what it enters.</small></div><div class="xcard">${exIcon.cannon}<b>Deck Cannon</b> x5<br><small>In the current pile, two per hand. Removes a leviathan about to sink you.</small></div></div>`}
-  <h3>Other things on the board</h3><ul><li><b>Gold marks</b> on the edge: where junks start (two per number).</li><li><b>Gold line</b> on a tile preview: the exact path your junk will sail.</li><li><b>Teal frames</b>: squares you may choose.</li>${!PERILS?'':"<li><b>Blue strip</b>: the Rogue Wave's row or column.</li>"}</ul>`}
+  ${!PERILS?'':`<h3>Expansion pieces (Deepwater Perils)</h3><div class="xgrid"><div class="xcard">${exIcon.gate}<b>Rift Gate</b> x1<br><small>In the tile pile. Stays on its square; sends junks and leviathans to a rolled square.</small></div><div class="xcard">${exIcon.wave}<b>Rogue Wave</b> x1 (+ edge marker)<br><small>In the leviathan pile. Sweeps a row or column; strength 2, then 3, then 4.</small></div><div class="xcard">${exIcon.mael}<b>Maelstrom</b> x1<br><small>In the leviathan pile. Moves on calm turns to the arrow with the number rolled, 5-6 stays. Destroys what it enters.</small></div><div class="xcard">${exIcon.cannon}<b>Deck Cannon</b> x5<br><small>In the tile pile, two per hand. Removes a leviathan about to sink you.</small></div></div>`}
+  <h3>Other things on the board</h3><ul><li><b>Gold marks</b> on the edge: where junks start (two per number).</li><li><b>Gold wake</b> on a tile preview: the exact path your junk will sail.</li><li><b>Teal frames</b>: squares you may choose.</li>${!PERILS?'':"<li><b>Blue strip</b>: the Rogue Wave's row or column.</li>"}</ul>`}
 // ---------- start screen ----------
 function teamN(s){const n=s.np;if(s.variant!=='teams')return n;return [4,6,8].includes(n)?n:n<4?4:n%2?n-1:n}
 // xv:2 = the setup knows the four extras are on by default. An older saved setup (no xv) gets them all on once; after that the player's switches are kept.
@@ -7325,6 +7336,7 @@ function causeOf(why){const w=String(why||'');let m;
   if(/Rogue Wave|capsized/.test(w)){const ww=G&&G.wave;return {k:'wave',t:`the Rogue Wave caught it. Its capsize roll was too low.`}}
   if(m=/blocked in by (.+)$/.exec(w))return {k:'block',t:`the leviathan ${m[1]} blocked its path.`};
   if(m=/ran into (.+)$/.exec(w))return {k:'mon',t:`it sailed into the leviathan ${m[1]}.`};
+  if(m=/crushed by (.+) as it rose$/.exec(w))return {k:'crush',t:`the leviathan ${m[1]} rose under it.`};
   if(m=/crushed by (.+)$/.exec(w))return {k:'crush',t:`the leviathan ${m[1]} swam onto it.`};
   if(/rift/.test(w))return {k:'rift',t:'the Rift Gate could not find it a safe landing.'};
   return {k:'other',t:w+'.'}}
@@ -7370,7 +7382,7 @@ function ovUpdate(){if(!G||!UI.started||!kitOk()){TWLOOK.arrow(null);ovApply([])
   for(const k in KS.mons){const a=k.split(',').map(Number),id=+KS.mons[k].split(':')[0];D.push({k:'tag',id:'m'+id,wx:a[0]-BC,wy:.95,wz:a[1]-BC,t:levName(id),cls:'mon'+(UI.hiMon===id||UI.hov===id||dq===id?' hi':'')+(near.has(id)?' near':''),mon:id})}
   for(const k in KS.mael){const a=k.split(',').map(Number);D.push({k:'tag',id:'ma'+k,wx:a[0]-BC,wy:.5,wz:a[1]-BC,t:'Maelstrom',cls:'piece mael'})}
   for(const k in KS.gates){const a=k.split(',').map(Number);D.push({k:'tag',id:'g'+k,wx:a[0]-BC,wy:.55,wz:a[1]-BC,t:'Rift Gate',cls:'piece gate'})}
-  if(KS.wave&&G.wave){const w=G.wave;D.push({k:'tag',id:'wv',wx:w.x-BC,wy:.55,wz:w.y-BC,t:`Rogue Wave: ${(w.r&1)?'column '+(w.x+1):'row '+(w.y+1)}, strength ${waveStr()}`,cls:'piece wave'})}
+  if(KS.wave&&G.wave){const w=G.wave;D.push({k:'tag',id:'wv',wx:w.x-BC,wy:.55,wz:w.y-BC,t:`Rogue Wave on ${bandName(w)}, strength ${waveStr()}`,cls:'piece wave'})}
   if(UI.focus)D.push({k:'ring',id:'fx',wx:UI.focus[0]-BC,wz:UI.focus[1]-BC});
   if(!busy)for(const s of G.ships){const p=shipPos(s);if(!p)continue;const w=p.port!=null?pw(p.c,p.r,p.port):sqW(p.c,p.r);const mine=s.i===me&&me>=0;
 }
@@ -7428,9 +7440,9 @@ function ovLoop(){try{if(!document.hidden&&OV.items.length)ovPos()}catch(e){}OV.
 document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('[data-mon]');const id=t&&t.dataset.mon!=null&&t.dataset.mon!==''?+t.dataset.mon:null;if(t&&t.classList.contains('otag'))return;if(id!==UI.hov){UI.hov=id;ovUpdate()}});
 // ---------- the Pieces drawer: what is on the board right now ----------
 function piecesNowHTML(){if(!PERILS)return '';if(!G||!UI.started)return '<p class="tiny">Start a game to see where the expansion pieces are.</p>';const o=[];
-  for(const g of G.gates)o.push(`<li><b>Rift Gate</b> on column ${g.x+1}, row ${g.y+1}: junks and leviathans that touch it are thrown to a rolled square.</li>`);
-  if(G.wave){const w=G.wave;o.push(`<li><b>Rogue Wave</b> sweeping ${(w.r&1)?'column '+(w.x+1):'row '+(w.y+1)}, heading ${DNAME[w.r]}, strength ${waveStr()}: any junk in that band rolls a die and must reach ${waveStr()} or capsize.</li>`)}
-  for(const m of G.mons)if(m.k==='M')o.push(`<li><b>Maelstrom</b> on column ${m.x+1}, row ${m.y+1}: moves on calm rolls (1 east, 2 south, 3 west, 4 north) and destroys what it enters.</li>`);
+  for(const g of G.gates)o.push(`<li><b>Rift Gate</b> on ${squareName(g.x,g.y)}: junks and leviathans that touch it are thrown to a rolled square.</li>`);
+  if(G.wave){const w=G.wave;o.push(`<li><b>Rogue Wave</b> sweeping ${bandName(w)}, heading ${DNAME[w.r]}, strength ${waveStr()}: any junk in that band rolls a die and must reach ${waveStr()} or capsize.</li>`)}
+  for(const m of G.mons)if(m.k==='M')o.push(`<li><b>Maelstrom</b> on ${squareName(m.x,m.y)}: moves on calm rolls (1 east, 2 south, 3 west, 4 north) and destroys what it enters.</li>`);
   if(!o.length)o.push('<li class="tiny">No expansion piece is on the board right now'+(G.exp&&(G.exp.rift||G.exp.wave||G.exp.maelstrom||G.exp.cannon)?' (they may still be in the piles)':' (the expansions are off in this game)')+'.</li>');
   const hd=viewSeat()>=0&&G.hands[viewSeat()]?G.hands[viewSeat()].filter(isCannon).length:0;
   return `<h3>On the board now</h3><ul>${o.join('')}</ul>${G.exp&&G.exp.cannon?`<p class="tiny">Deck Cannons: ${hd?'you hold '+hd+' (two is the most you may keep)':'you hold none'}.</p>`:''}`}
@@ -7471,10 +7483,14 @@ function phMini(card,rot,A){const ps=TWKit.rotate(BASE_PATHS[CUR_TYPE[card]],rot
     s+=`<polygon points="${tx.toFixed(1)},${ty.toFixed(1)} ${(bx+nx).toFixed(1)},${(by+ny).toFixed(1)} ${(bx-nx).toFixed(1)},${(by-ny).toFixed(1)}" fill="${col}" stroke="#14232b" stroke-width="2"/>`;
     const e=PH_P[en];s+=`<circle cx="${6+e[0]*88}" cy="${6+e[1]*88}" r="6.5" fill="#fff" stroke="#14232b" stroke-width="3"/>`}
   return s+'</svg>'}
-function phWhy(A){if(!A)return '';if(A.coll)return 'collision';if(A.st==='edge')return 'off the edge';if(A.st==='mon')return 'hits a monster';if(A.st==='gate')return 'Rift Gate';if(A.st==='ok')return (A.n||1)+(A.n>1?' currents':' current')+(A.mons&&A.mons.length?' · monster near':'');return ''}
+function phWhy(A){if(!A)return '';if(A.coll)return 'collision';if(A.st==='edge')return 'off the edge';if(A.st==='mon')return 'hits a leviathan';if(A.st==='gate')return 'Rift Gate';if(A.st==='ok')return (A.n||1)+(A.n>1?' tiles':' tile')+(A.mons&&A.mons.length?' · monster near':'');return ''}
+// no tile in hand, turned any way, gets this junk through: "Turn the tile" would send the player round for ever
+function phAllSink(K,d,s){const pl=(UI.moves||[]).filter(m=>m.a==='place'&&m.s===s),cur=K.hands[d].map((c,t)=>t).filter(t=>isCur(K.hands[d][t]));
+  return pl.length>0&&cur.every(t=>[0,1,2,3].every(r=>{const A=analyse(K,d,{a:'place',t,r,s});return !A||A.bad}))}
+const PH_ALL_SINK='Every tile sinks you. Pick one.';
 // why a tile cannot go down this way (R34: a tap on an X tile gave no sign): a short line in the strip
-function phCantMsg(m,seat){try{if(!m||m.a!=='place')return '';const A=analyse(knowledge(seat),seat,m);if(!A||!A.bad)return '';
-  return "Can't: "+(A.coll?'another junk is in the way':A.st==='mon'?'a leviathan is ahead':A.st==='edge'?'its line runs off the chart':'that way sinks you')+'. Turn the tile.'}catch(e){return ''}}
+function phCantMsg(m,seat){try{if(!m||m.a!=='place')return '';const K=knowledge(seat),A=analyse(K,seat,m);if(!A||!A.bad)return '';if(phAllSink(K,seat,m.s))return PH_ALL_SINK;
+  return "Can't: "+(A.coll?'another junk is in the way':A.st==='mon'?'a leviathan is ahead':A.st==='edge'?'its wake runs off the chart':'that way sinks you')+'. Turn the tile.'}catch(e){return ''}}
 function phCardNote(){if(!PH.on||!UI.sel||UI.busy)return;const d=sideToAct();PH.toast=phCantMsg({a:'place',t:UI.sel.t,r:UI.sel.r,s:UI.sel.s},d)}
 // ---------- what the player may do right now ----------
 function phPlaceCtx(){if(!G||!UI.started||G.over||UI.busy)return null;const d=sideToAct();if(d<0||!G.seats[d].human||mustPass(d))return null;if(NET.on&&d!==NET.mySeat)return null;if(G.q||G.phase!=='play'||G.step!=='act')return null;
@@ -7509,8 +7525,8 @@ function phStripHTML(){if(!G||!UI.started)return '';for(const e of document.quer
   const who=hotSeat()?name+': ':'';
   if(G.q)return out(trayHTML(PH.toast?esc(PH.toast):who+'Answer the card.',{who:d}));
   if(G.phase==='setup'){if(PH.pop==='start')return out(trayHTML(PH.toast?esc(PH.toast):'Your junk waits on its mark.',{who:d,log:false}),(slot&&!wide()?'':phIdleHand())+'<div class="ps-ctl solo"></div>');
-    const ask=PH.toast?esc(PH.toast):fg||who+'<b>Tap a square on the edge</b> to start there.';if(!lessonOn())PH.sea=ask;
-    return out(trayHTML(PH.sea?'':ask,{who:d,log:false}),phIdleHand()+'<div class="ps-ctl solo"></div>')}
+    const ask=PH.toast?esc(PH.toast):fg||who+'<b>Tap a square on the edge</b> to start there.';
+    return out(trayHTML(ask,{who:d,log:false}),phIdleHand()+'<div class="ps-ctl solo"></div>')}
   const c=phPlaceCtx();if(!c)return out(trayHTML('The sea moves.'));
   const {d:dd,K,hand,sel,pl}=c,can=pl.length>0&&!!sel;let tiles='';
   hand.forEach((card,t)=>{const on=can&&sel.t===t;
@@ -7531,8 +7547,7 @@ const lessonOn=()=>{try{return !!(typeof GXST!=='undefined'&&GXST.active())}catc
 // the other captains' mats across the table: who they are, afloat or sunk, and their tiles face down
 function matsHTML(){const me=youSeat();return `<div class="ps-rivals">${G.order.filter(i=>i!==me||hotSeat()).map(i=>{const S=G.ships[i],n=(G.hands[i]||[]).length,up=afloat(i),now=(UI.busy&&UI.curTurn===i&&G.phase!=='setup')||(!UI.busy&&sideToAct()===i),f=faceOf(nm(i)),pic=f||junkURL(colIx(i),{uid:'mt'+i});
     return `<button type="button" class="mat${up?'':' sunk'}${now?' now':''}" data-gx="crewd"><img class="face${f?'':' boat'}" alt="" src="${pic}"><span class="who">${dot(i)}<b>${esc(nm(i))}</b>${G.team&&me>=0?`<em>${G.team[i]===G.team[me]?'Your partner':'Rival'}</em>`:''}</span>${up?`<span class="backs" aria-label="${n} tiles">${Array(n).fill(cardBack()).join('')}</span>`:'<span class="gone">Sunk</span>'}</button>`}).join('')}</div>`}
-function phStrip(){const el=$('#ps');if(!el)return;{const b=$('#bulbbtn');if(b&&G){b.hidden=hardGame()||lessonOn();b.disabled=!hintOn()}}PH.sea='';const h=phStripHTML()+(G&&UI.started&&(G.variant==='solo'||G.variant==='easysolo')&&!G.over?phGoal():'');if(h!==PH.strip){PH.strip=h;el.innerHTML=h}
-  let e=$('#sealine');if(!e){if(!PH.sea)return;e=document.createElement('div');e.id='sealine';$('#board').appendChild(e)}e.hidden=!PH.sea;if(PH.sea&&e.innerHTML!==PH.sea)e.innerHTML=PH.sea}   // choosing a start: the order stands on the chart, among the squares it speaks of
+function phStrip(){const el=$('#ps');if(!el)return;{const b=$('#bulbbtn');if(b&&G){b.hidden=hardGame()||lessonOn();b.disabled=!hintOn()}}const h=phStripHTML()+(G&&UI.started&&(G.variant==='solo'||G.variant==='easysolo')&&!G.over?phGoal():'');if(h!==PH.strip){PH.strip=h;el.innerHTML=h}}
 // "safe now, but...": a leviathan whose own arrows can bring it onto the square in front of where you stop, or onto your tile, on its next wake roll
 function phRisk(K,A){if(!A||A.bad||!A.end)return null;const sq=[A.end];if(A.on)sq.push(A.on);const out=[];let safe=1;for(const id of A.mons||[]){const m=K.mons.find(x=>x.id===id&&x.k==='L');const f=m?monHits(m,sq):[];if(f.length){out.push({id,f});safe*=1-f.length/6}}
   if(!out.length)return null;out.pct=Math.round(16/36*(1-safe)*100);return out.pct>=14?out:null}
@@ -7546,14 +7561,14 @@ function hintText(){const d=hlpSeat();if(d==null)return '';const K=knowledge(d);
     for(const m of K.mons){const f=monHits(m,[[p.x,p.y]]);if(f.length)return hintLev(f,m.id)}
     return (p.x%(BW-1)===0&&p.y%(BW-1)===0)?'A corner: two edges are close, so many tiles sink you.':'No leviathan can reach this square on the next roll.'}
   const s=UI.sel;if(!s||!isCur(K.hands[d][s.t]))return 'Pick up a tile first, then ask.';
-  const m={a:'place',t:s.t,r:s.r,s:s.s},x=dangers(K,d,m)[0];if(!x)return G.opts.noMon?'No danger here: your next tiles still have room.':'No danger in reach. A new leviathan can still rise anywhere.';
+  const m={a:'place',t:s.t,r:s.r,s:s.s};if(phAllSink(K,d,s.s))return PH_ALL_SINK;const x=dangers(K,d,m)[0];if(!x)return G.opts.noMon?'No danger here: your next tiles still have room.':'No danger in reach. A new leviathan can still rise anywhere.';
   return x.k==='mon'?hintLev(x.f,x.id):x.k==='trap'?'From there both your other tiles sink you. You need a lucky draw.':x.k==='wave'?'You stop in the row of the Rogue Wave: you may have to roll or capsize.':
     x.k==='rival'?`${nm(x.i)} waits on that square too. Their next tile moves you as well.`:phCantMsg(m,d)||'This way sinks you. Turn the tile.'}
 document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#bulbbtn'))||!hintOn())return;sfx('click');PH.toast=hintText();phStrip()});
 // the line under the tiles: what this tile does, as a fact
-function phTileNote(K,d,sel){const A=analyse(K,d,{a:'place',t:sel.t,r:sel.r,s:sel.s});if(A.bad)return '<b class="warn-l">This way sinks you.</b> Turn the tile.';
+function phTileNote(K,d,sel){const A=analyse(K,d,{a:'place',t:sel.t,r:sel.r,s:sel.s});if(A.bad)return phAllSink(K,d,sel.s)?'<b class="warn-l">Every tile sinks you.</b> Pick one.':'<b class="warn-l">This way sinks you.</b> Turn the tile.';
   if(lessonOn()||UI.tut)return 'Drag a tile onto your junk, or tap Place.';
-  const hit=A.others.filter(x=>x.coll||x.st==='edge'||x.st==='mon').map(x=>esc(nm(x.i)));if(hit.length)return `<b>This sinks ${hit.join(' and ')}!</b>`;
+  const hit=A.others.filter(x=>x.coll||x.st==='edge'||x.st==='mon').map(x=>esc(nm(x.i)));if(hit.length)return `<b>This sinks ${hit.join(' and ').replace(/\bYou\b/g,'you')}!</b>`;
   if(lsGet('tw_laid',0)<2)return 'Tap a tile to turn it, then Place.';
   return A.st==='gate'?'You sail into the Rift Gate. It throws you far away.':`You sail ${A.n} tile${A.n>1?'s':''} and stop at the gold dot.`}
 // each tile keeps its own turn (Turn used to turn all three previews at once)
@@ -7563,7 +7578,7 @@ function phSelTile(t){if(!UI.sel)return;UI.rots=UI.rots||[];UI.rots[UI.sel.t]=UI
 function phWhose(i){const me=youSeat();return (i===me&&me>=0&&!hotSeat()?'<b>Your turn</b>'+'':'<b>'+esc(nm(i))+"'s turn</b>")}
 // what to do with the tiles: pick, turn, place; and when every tile sinks this way round, say that turning can fix it
 // the goal in one sentence + 3 bullets (Learn to play first screen, Goal card, title)
-const TW_GOAL=['Last junk afloat wins the lantern.','Lay a tile, sail its line.','Edge or leviathan sinks you.','Two junks forced onto one spot both sink.'];
+const TW_GOAL=['Last junk afloat wins the lantern.','Lay a tile, sail its wake.','Edge or leviathan sinks you.','Two junks forced onto one spot both sink.'];
 function goalCardHTML(){return `<div class="gxt-endc twgoal"><div class="gxt-et">${TW_GOAL[0]}</div><ul>${TW_GOAL.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul><div class="gxt-eb"><button type="button" class="gxt-b pri" data-goalok>Got it</button></div></div>`}
 function openGoal(){const o=document.getElementById('twgoal');if(o){o.remove();return}const d=document.createElement('div');d.id='twgoal';d.className='gxt-end';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Goal');d.innerHTML=goalCardHTML();document.body.appendChild(d);
   const close=()=>{d.remove();document.removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
@@ -7582,12 +7597,12 @@ function phTilesHTML(c){const {d,K,hand,sel,pl}=c;if(!pl.length||!sel)return '';
       tiles+=`<button class="ph-t${on?' sel':''}" data-ph="pcard" data-t="${t}" data-owner="${d}" data-up="1" aria-label="Tile ${t+1}: ${A.bad?'sinks':'safe'}, ${phWhy(A)}">${phMini(card,rr,A)}<span class="bd ${A.bad?'sink':phRisk(K,A)?'risk':'safe'}">${A.bad?'SINKS':phRisk(K,A)?'RISKY':'SAFE'}</span><small>${esc(phWhy(A))}</small></button>`}
     else tiles+=`<button class="ph-t sp${on?' sel':''}" data-ph="pcard" data-t="${t}" data-owner="${d}" data-up="1" aria-label="${isGate(card)?'Rift Gate':'Deck Cannon'}">${isGate(card)?gateArt():cannonArt()}<span class="bd">${isGate(card)?'GATE':'CANNON'}</span></button>`});
   const cur=isCur(hand[sel.t]);const err=cur?legal(m,d):'';
-  return `<div class="ph-head"><b>${multi?esc(nm(d))+': lay':'Lay'} a current</b><button class="ph-x" data-ph="pclose" aria-label="Close">&times;</button></div>
+  return `<div class="ph-head"><b>${multi?esc(nm(d))+': lay':'Lay'} a tile</b><button class="ph-x" data-ph="pclose" aria-label="Close">&times;</button></div>
   <div class="ph-tiles" style="touch-action:pan-y">${tiles}</div>
   <div class="ph-ctl"><button class="pb" data-a="rot" data-d="-1" aria-label="Turn left" title="Turn left (Q)">${PH_ICO.rl}</button><span class="ph-rot" style="touch-action:pan-y">turned ${(sel.r||0)*90}&deg; <small>(swipe or tap)</small></span><button class="pb" data-a="rot" data-d="1" aria-label="Turn right" title="Turn right (R)">${PH_ICO.rr}</button>
   ${cur?`<button class="pb pri" data-a="place"${err?' disabled':''}>Place</button>`:(()=>{const g=(UI.moves||[]).find(x=>x.a==='gate'&&x.t===sel.t&&x.s===sel.s);return g?`<button class="pb pri" data-a="gate" data-t="${g.t}" data-s="${g.s}">Play Gate</button>`:''})()}</div>
   ${phTargets(c)}
-  <p class="ph-out">${cur&&selA?outcomeHTML(K,d,m,selA):'This tile cannot be laid on a current.'}${err&&selA&&selA.bad?' <span class="warn-l">Not allowed: another tile is safer.</span>':''}</p>
+  <p class="ph-out">${cur&&selA?outcomeHTML(K,d,m,selA):'This tile cannot be laid here.'}${err&&selA&&selA.bad?' <span class="warn-l">Not allowed: another tile is safer.</span>':''}</p>
   <div class="ps-x">${phExtras(c)}</div>`}
 const phFace=['north','north-east','east','south-east','south','south-west','west','north-west'];
 function phMonInfo(m){const L=LEV[m.id];const d=sideToAct(),vs=viewSeat();const S=vs>=0?G.ships[vs]:null;
@@ -7595,13 +7610,13 @@ function phMonInfo(m){const L=LEV[m.id];const d=sideToAct(),vs=viewSeat();const 
   let thr='';if(S&&S.alive&&S.x!=null){const f=monHits(m,[[S.x,S.y]]);thr=f.length?`<p class="warn-l">Faces ${f.join(', ')} move it onto the square in front of your junk.</p>`:`<p class="tiny">It cannot reach the square in front of your junk this turn.</p>`}
   return {t:levName(m.id),at:[m.x,m.y],h:`<div class="ph-info"><img alt="" src="${TWKit.leviathanURL(levArrows(m.id),{id:m.id,rot:m.r,uid:'pi',size:104})}"><div><p>Wakes when the gold and blue dice total 6, 7 or 8. Then it rolls the white die:</p></div></div><ul class="ph-faces">${faces}</ul>${thr}`}}
 function phInfoData(pd){if(!G||!pd)return null;
-  if(pd.k==='ship'){const S=G.ships[pd.i];if(!S)return null;const p=shipPos(S);const me=viewSeat()===pd.i;const sq=S.x!=null?`front square: column ${S.x+1}, row ${S.y+1}`:S.alive?'on a tile':'sunk';
-    return {t:(me?'You: ':'')+nm(pd.i)+"'s junk",at:p?[p.c,p.r]:null,h:`<p>${dot(pd.i)} <b>${esc(nm(pd.i))}</b> ${G.seats[pd.i].human?'(human)':'(computer, '+esc(G.seats[pd.i].lv)+')'}${G.team?' team '+'AB'[G.team[pd.i]]:''}.</p><p>${S.alive?'Afloat; '+sq+'.':'Sunk.'} Holds ${G.hands[pd.i].length} tile${G.hands[pd.i].length===1?'':'s'}${S.alive&&S.x!=null?'. Its wake follows the tile laid in front of it, and it sinks if it sails off the edge, into a leviathan, or onto another junk\'s wake.':'.'}</p>`}}
+  if(pd.k==='ship'){const S=G.ships[pd.i];if(!S)return null;const p=shipPos(S);const me=viewSeat()===pd.i;const sq=S.x!=null?`front square: ${squareName(S.x,S.y)}`:S.alive?'on a tile':'sunk';
+    return {t:me?'Your junk':nm(pd.i)+"'s junk",at:p?[p.c,p.r]:null,h:`<p>${dot(pd.i)} <b>${esc(nm(pd.i))}</b> ${G.seats[pd.i].human?'(human)':'(computer, '+esc(G.seats[pd.i].lv)+')'}${G.team?' team '+'AB'[G.team[pd.i]]:''}.</p><p>${S.alive?'Afloat; '+sq+'.':'Sunk.'} Holds ${G.hands[pd.i].length} tile${G.hands[pd.i].length===1?'':'s'}${S.alive&&S.x!=null?'. Its wake follows the tile laid in front of it, and it sinks if it sails off the edge, into a leviathan, or onto another junk\'s wake.':'.'}</p>`}}
   const m=G.mons.find(x=>x.x===pd.x&&x.y===pd.y);
   if(pd.k==='mon'){if(!m||m.k!=='L')return null;return phMonInfo(m)}
   if(pd.k==='mael'){if(!m||m.k!=='M')return null;return {t:'Maelstrom',at:[m.x,m.y],h:`<p><b>A whirlpool.</b> On a calm wake roll it moves: 1 east, 2 south, 3 west, 4 north, 5 or 6 stays. It destroys the tile and junk it enters.</p>`}}
   if(pd.k==='gate'){if(!G.gates.some(g=>g.x===pd.x&&g.y===pd.y))return null;return {t:'Rift Gate',at:[pd.x,pd.y],h:`<p><b>A rift in the sea.</b> It stays on its square. Whatever touches it is thrown to a rolled square.</p>`}}
-  if(pd.k==='wave'){const w=G.wave;if(!w)return null;return {t:'Rogue Wave',at:[w.x,w.y],h:`<p><b>A rogue wave</b> sweeping ${(w.r&1)?'column '+(w.x+1):'row '+(w.y+1)}, heading ${DNAME[w.r]}, strength ${waveStr()}. Any junk in that band rolls a die and capsizes if it does not reach ${waveStr()}.</p>`}}
+  if(pd.k==='wave'){const w=G.wave;if(!w)return null;return {t:'Rogue Wave',at:[w.x,w.y],h:`<p><b>A rogue wave</b> sweeping ${bandName(w)}, heading ${DNAME[w.r]}, strength ${waveStr()}. Any junk in that band rolls a die and capsizes if it does not reach ${waveStr()}.</p>`}}
   return null}
 function phInfoHTML(){const I=phInfoData(PH.pd);if(!I)return null;return `<div class="ph-head"><b>${esc(I.t)}</b><button class="ph-x" data-ph="pclose" aria-label="Close">&times;</button></div><div class="ph-body">${I.h}</div>`}
 function phStartHTML(){const d=sideToAct(),pd=PH.pd;let info=[];try{info=startInfo(d).filter(o=>o.m.x===pd.x&&o.m.y===pd.y)}catch(e){}if(!info.length)return null;
@@ -7665,7 +7680,7 @@ function phAfter(){if(!PH.on)return;try{phCards();phPopup();phStrip();phZoom()}c
    const L=G.mons.filter(m=>m.k==='L').length,toRise=G.mdeck.filter(x=>x<10).length,es=timedGoal(),so=G.variant==='solo'&&!es;
    const T=UI.busy&&UI.curTurnN!=null?UI.curTurnN:G.turn;
    if(UI.fg){el.innerHTML=`<span class="chip"><b>Stage ${UI.fg.stage} of 4</b></span>`+race;return}
-   el.innerHTML=`<span class="chip" aria-label="Turn ${T}${es?' of '+G.opts.goal:''}, ${G.deck.length} tiles left, ${L} monsters on the board${so?', '+toRise+' still to rise':''}"><span class="c2"><b>Turn ${T}${es?'/'+G.opts.goal:''}</b><small>${G.deck.length} tiles${so?' &middot; '+toRise+' to rise':''}</small></span></span>`+race};
+   el.innerHTML=`<span class="chip" aria-label="Turn ${T}${es?' of '+G.opts.goal:''}, ${G.deck.length} tiles left, ${L} leviathans on the board${so?', '+toRise+' still to rise':''}"><span class="c2"><b>Turn ${T}${es?'/'+G.opts.goal:''}</b><small>${G.deck.length} tiles${so?' &middot; '+toRise+' to rise':''}</small></span></span>`+race};
  const _act=act;act=function(m,s){if(G&&G.seats[s]&&G.seats[s].human&&m&&m.a==='place'&&lsGet('tw_laid',0)<2)lsSet('tw_laid',lsGet('tw_laid',0)+1);const p=PH.pop,pd=PH.pd;PH.pop=null;PH.pd=null;PH.toast='';const r=_act.apply(this,arguments);if(r===false&&PH.on&&G&&!G.over){PH.pop=p;PH.pd=pd;if(G.seats[s]&&G.seats[s].human)PH.toast=phCantMsg(m,s);phAfter()}return r};
  const _onPick=onPick;PH.orig=_onPick;onPick=function(p){if(Date.now()-(PH.closeT||0)<450)return;if(!PH.on)return _onPick(p);phPick(p)}}
 function phPick(p){if(!G||!UI.started)return;if(PH.cur&&PH.cur.block&&PH.cur.kind!=='coach'&&PH.cur.kind!=='mph'&&PH.cur.kind!=='sunk'&&PH.cur.kind!=='q')return;
@@ -7807,11 +7822,11 @@ function hlpPipExample(){try{const d=sideToAct();const info=startInfo(d);let bes
   for(const o of info){const p=hproj(o.w[0],o.w[1]);if(!p)continue;const dd=Math.abs(p.x-innerWidth/2)*.6+Math.abs(p.y-innerHeight*.55);if(dd<bd){bd=dd;best=p}}return best}catch(e){return null}}
 const HLP_STEPS={
  start:{target:hq('#ps .tray'),title:'Your start',text:'Every square on the edge has marks. Yours stays there until your first tile.',pic:()=>HP.mark()},
- lay:{target:hq('#ps .ps-tiles'),title:'Lay a tile',text:'Tap one, turn it, place it. Your junk sails its line.',pic:()=>HP.tile()},
+ lay:{target:hq('#ps .ps-tiles'),title:'Lay a tile',text:'Tap one, turn it, place it. Your junk sails its wake.',pic:()=>HP.tile()},
  nolay:{target:hq('#ps .ps-x .pb','#ps .ps-ctl .pb','#pin .row .btn','#main .row .btn'),title:'Nothing to lay',text:'No tile fits. Tap Pass, or use a Rift Gate or Deck Cannon if you have one.',pic:()=>HP.pass()},
  cannon:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'A Deck Cannon',text:'Keep it to shoot a leviathan later, or discard it and draw a different tile.',pic:()=>HP.cannon()},
  bonus:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'Sunken crews\' tiles',text:'Swap one of your tiles for a sunken crew\'s tile, or keep your hand.',pic:()=>HP.swap()},
- gate:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'Rift Gate landing',text:'Tap an option below to choose where the Rift Gate puts you.',pic:()=>HP.gate()}
+ gate:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'Rift Gate landing',text:'Pick a wake below: your junk sails it from where the Rift Gate puts you.',pic:()=>HP.gate()}
 };
 // ---------------------------------------------------------------- phases
 // who may decide on the board right now (a seat), or null when the sea is moving, a card is up, or it is not your turn
@@ -7888,7 +7903,7 @@ function tutSteps(){const ph=!!PH.on;const S=[
   {id:'calm',say:'Cobalt laid a tile. Now you rolled a 3: calm, nothing moved.',target:()=>tmon(7),tap:1,run:1,ready:()=>tmine(4)},
   {id:'draw',say:'After each turn you draw back up to three tiles.',target:()=>ttile(2),tap:1,ready:()=>tmine(4),enter:()=>tsel(0,0)},
   {id:'chain',say:'This tile meets Cobalt\'s tile. Tap Place: you sail through both.',target:tplace,until:()=>G.turn>4,ready:()=>tmine(4)&&UI.sel&&UI.sel.t===0&&UI.sel.r===0},
-  {id:'push',say:'Lay a tile at any junk\'s line end, and it sails too.',target:()=>tship(TS.co),tap:1,ready:()=>tcalm()&&G.turn===5&&G.cur===TS.co},
+  {id:'push',say:'Lay a tile at any junk\'s wake end, and it sails too.',target:()=>tship(TS.co),tap:1,ready:()=>tcalm()&&G.turn===5&&G.cur===TS.co},
   {id:'collide',say:'Two junks on one line, same way, both sink.',target:()=>tship(TS.co),tap:1,ready:()=>tcalm()&&G.turn===5&&G.cur===TS.co},
   {id:'place3',say:'This tile is safe: the green tick. Tap Place.',target:tplace,until:()=>G.turn>6,run:1,ready:()=>tmine(6),enter:()=>tsel(0,0)},
   {id:'blocked',say:'Danger! If it swims in front of your bow, you sink.',target:()=>tmon(4),tap:1,run:1,ready:()=>tmine(8)},
@@ -7976,7 +7991,7 @@ const xplays=k=>G&&UI.started?!!G.exp[k]:xon(UI.setup||defaultSetup()).some(x=>x
 const xsub=s=>{const k=xon(s).length;return k?`with ${k} extra${k>1?'s':''}`:'base box only'};
 const xline=s=>{const on=xon(s);return on.length?`With ${on.length} extra${on.length>1?'s':''}: ${on.map(x=>x[1]).join(', ')}`:'Base box only'};
 function homeHTML(){const s=UI.setup,n=soloV(s.variant)?1:teamN(s),r=n-1,fg=FG.saved(),first=!!fg||firstTime()&&!FG.done(),sv=!!savedGame()&&!NET.on;const J=(go)=>bt('Journey','data-pg="journey" id="storybtn"',{go,sub:JR.line()}),F=(go)=>bt('First game',`data-fg="go" aria-label="${fg?'Play on: first game, stage '+fg.stage+' of 4':'Play your first game'}"`,{go,sub:fg?`Go on: stage ${fg.stage} of 4`:FG.done()?'Play it again':'New here?'});
-  return `<svg class="tart" aria-hidden="true"><image href="media/title.webp" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"/></svg><div class="home"><div class="nm"><h1>Tidewake</h1><p>Lay the current, sail its line. The last junk afloat wins.</p></div><nav>
+  return `<svg class="tart" aria-hidden="true"><image href="media/title.webp" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"/></svg><div class="home"><div class="nm"><h1>Tidewake</h1><p>Lay a tile, sail its wake. The last junk afloat wins.</p></div><nav>
    ${sv?bt('Continue','data-a="cont"',{go:!first,sub:contLine()}):''}
    ${NET.on?'':first?F(1):J(!sv)}
        <div class="rw big">${bt('Play','data-pg="quick" id="quickgo"',{sub:(n===1?'Solo':`The full game, ${r} rival${r>1?'s':''}`)+(!PERILS?'':', '+xsub(s))})}${NET.on?'':first?J():F()}</div>
@@ -8122,7 +8137,7 @@ function charmHTML(){const j=UI.jr,c=causeOf(G.ships[0].out);return `<div class=
 function useCharm(yes){const j=UI.jr;UI.charmAsk=false;if(!yes){j.charms=0;overCheck();render();schedule();return}
   const n=--j.charms;j.used=1;rewindLast();G.rng=(G.rng^0x9E3779B9*(n+1))|0;saveAll();sfx('confirm')}
 // the end of a voyage
-const HINT={edge:'Turn inwards early: keep two squares between you and the edge.',mon:'Look where the gold line ends. A leviathan on that square is the end.',crush:'Do not stop next to a leviathan: it swims one square when it wakes.',block:'Keep one empty square between your bow and every leviathan.',collision:'Do not end on a line another junk is waiting on.',wave:'Stay out of the blue row, or cross it early while its number is low.',maelstrom:'The Maelstrom moves on calm rolls. Keep two squares away.',rift:'Lay the gate far from the edge.'};
+const HINT={edge:'Turn inwards early: keep two squares between you and the edge.',mon:'Look where the gold wake ends. A leviathan on that square is the end.',crush:'Do not stop next to a leviathan: it swims one square when it wakes.',block:'Keep one empty square between your bow and every leviathan.',collision:'Do not end on a wake another junk is waiting on.',wave:'Stay out of the blue row, or cross it early while its number is low.',maelstrom:'The Maelstrom moves on calm rolls. Keep two squares away.',rift:'Lay the gate far from the edge.'};
 function finish(){const j=UI.jr;if(!j||j.done)return;const v=byId(j.id),r=P.v[j.id]=P.v[j.id]||{},w=(G.over.win||[]).includes(0);j.done=w?'won':'lost';j.first=!won(j.id);
   if(w){const k=j.on||!v.ex?'full':'base';r[k]=Math.max(r[k]==null?-1:r[k],j.L);r.lost=0;if(v.gift){const id=v.gift[0]+':'+v.gift[1];if(!P.got.includes(id)){P.got.push(id);j.gift=v.gift;if(v.gift[0]!=='title')P.look[v.gift[0]]=v.gift[1]}}}
   else{r.lost=(r.lost||0)+1}save();if(j.gift)dress()}
@@ -8188,18 +8203,19 @@ function next(){const f=UI.fg,st=f.stage;if(st>=LAST){begin(1);return}
 function due(){const f=UI.fg,s=f.stage,t=f.told,own=(k,text,ring)=>t[k]?null:{k,text,ring};
   if(UI.rollWait)return s===2?own('wake','Roll first. On a <b>6, 7 or 8</b> the leviathans wake and move.','[data-a=roll]'):null;
   if(UI.busy||sideToAct()!==0||G.q)return null;
-  if(s===1)return own('goal','<b>Last junk afloat wins.</b> Lay a tile: your junk sails its line.','[data-a=place]')||own('edge','<b>Off the chart you sink.</b> Turn a tile to change its line.','[data-a=rot]');
-  if(s===2)return own('reach','A leviathan that swims onto you sinks you. <b>Keep your distance.</b>');
+  if(s===1)return own('goal','<b>Last junk afloat wins.</b> Lay a tile: your junk sails its wake.','[data-a=place]')||own('edge','<b>Off the chart you sink.</b> Turn a tile to change its wake.','[data-a=rot]');
+  if(s===2)return own('reach','A leviathan sinks you: swimming onto you, or ahead on your turn. <b>Keep away.</b>');
   if(s===3)return own('share','<b>Wick waits on your square.</b> Your tile moves both junks.','[data-a=rot]')||own('back','A rival\'s tile can move you too. Stop where nobody waits.');
   return G.phase==='setup'?own('start','<b>Tap an edge square to start.</b> Stay away from leviathans.'):G.mons.length>(f.lev||99)?own('six','A leviathan rolled a 6, so <b>a new one rose</b>.'):null}
 function line(){const d=due();UI.fg.now=d&&d.k;UI.fg.ring=d&&d.ring;if(G.phase==='play'&&!UI.fg.lev)UI.fg.lev=G.mons.length;return d?d.text:''}
 function ring(){document.querySelectorAll('.ruled').forEach(e=>e.classList.remove('ruled'));const f=UI.fg,e=f&&f.ring&&document.querySelector('#ps '+f.ring);if(e)e.classList.add('ruled')}
+const mustTurn=m=>{const f=UI.fg;return (f.now==='edge'||f.now==='share')&&!f.turned&&!m.r&&validMoves(0).some(x=>x.a==='place'&&x.r)};
 const button=()=>UI.fg.undo.length?'<button class="pb" data-fg="undo">Undo</button>':UI.fg.stage<LAST&&!UI.fg.n?'<button class="pb" data-fg="know">Skip stage</button>':'';
 function undo(){const u=UI.fg.undo.pop();if(!u||UI.busy)return;UI.fg.n=u.n;UI.fg.told=u.told;UI.snap={json:u.json};rewindLast()}
 // ---------------------------------------------------------------- the end of a stage, in words
 function windowHTML(){const f=UI.fg,s=f.stage,last=s===LAST,w=G.over&&(G.over.win||[]).includes(0),out=i=>causeOf(G.ships[i].out).t,sunk=G.ships.findIndex((x,i)=>i&&!x.alive);
   const what=!G.over?`Both junks are still afloat after ${f.n} tiles.`:w?(sunk>0?`You win. ${esc(nm(sunk))} sank: ${esc(out(sunk))}`:'You win: yours is the last junk afloat.'):`You sank: ${esc(out(0))}`;
-  return `<div class="prompt" data-stage="${s}"><h4>${last?(w?'You won the whole game':'That was the whole game'):`Stage ${s} of ${LAST} done`}</h4><p><b>${what}</b></p><p>${last?'You know every rule of the base game. The Journey brings new pieces, one at a time.':NEXT[s]+(s===1&&G.over?' A new race begins.':'')}</p>
+  return `<div class="prompt" data-stage="${s}"><h4>${last?(w?'You won the whole game':'That was the whole game'):`Stage ${s} of ${LAST} ${G.over&&!w?'lost':'done'}`}</h4><p><b>${what}</b></p><p>${last?'You know every rule of the base game. The Journey brings new pieces, one at a time.':NEXT[s]+(s===1&&G.over?' A new race begins.':'')}</p>
    <div class="row">${last?'<button class="btn pri" data-fg="journey">Sail the Journey</button>':'<button class="btn pri" data-fg="next">Go on</button>'}${G.over&&!w?'<button class="btn" data-fg="again">Try this stage again</button>':last?'<button class="btn" data-fg="title">To the title</button>':''}</div></div>`}
 function finish(){const f=UI.fg;f.win=true;UI.sunk=[];if(f.stage===LAST){lsSet('tw_first_done',1);forget()}else store();render()}
 // a word after a move that works but is dangerous: about my own tile, said before the rival moves
@@ -8211,12 +8227,13 @@ function comment(m){try{const x=dangers(knowledge(0),0,m)[0];return !x||x.k==='s
  const _sa=saveAll;saveAll=function(){if(UI.fg){if(G&&!G.over&&!UI.fg.win)store();return}return _sa.apply(this,arguments)};   // the first game never touches the saved real game
  const _cs=clearSave;clearSave=function(){if(!UI.fg)return _cs.apply(this,arguments)};
  const _act=act;act=function(m,seat){const f=UI.fg;if(!f||seat!==0||UI.busy||!G||G.over||m.a==='q')return _act.apply(this,arguments);
+  if(m.a==='place'&&mustTurn(m)){PH.toast='Turn the tile first.';sfx('error');phStrip();return false}
   const u={json:JSON.stringify(G),n:f.n,told:Object.assign({},f.told)},say=m.a==='place'&&!legal(m,0)?comment(m):'',now=f.now;f.say=say;f.n++;if(now)f.told[now]=1;f.lev=G.mons.length;
   const r=_act.apply(this,arguments);if(r===false){f.n=u.n;f.told=u.told}else if(m.a!=='start')f.undo.push(u);f.say='';return r};
  const _am=afterMove;afterMove=function(evs){const f=UI.fg;if(f&&f.say){let i=evs.findIndex(e=>e.t==='turn');if(i<0)i=evs.length;evs.splice(i,0,{t:'log',text:f.say,c:''})}return _am.apply(this,arguments)};
  const _sc=schedule;schedule=function(){const f=UI.fg;if(f&&G&&UI.started&&!UI.busy&&G.q&&G.q.kind==='bonus'&&G.q.who===0&&f.stage<LAST){act({a:'q',i:G.q.opts.findIndex(o=>o.h==='bDone')},0);return}   // the tile swap after a sinking comes with the whole game
   if(f&&G&&UI.started&&!UI.busy&&!G.q){if(f.win){clearTimeout(UI.tm);return}if(G.over||MOVES[f.stage]&&sideToAct()===0&&f.n>=MOVES[f.stage]){clearTimeout(UI.tm);finish();return}}return _sc.apply(this,arguments)};
- const _ps=phStrip;phStrip=function(){const r=_ps.apply(this,arguments);if(UI.fg)ring();return r}}
+ const _ps=phStrip;phStrip=function(){if(UI.fg&&UI.sel&&UI.sel.r)UI.fg.turned=1;const r=_ps.apply(this,arguments);if(UI.fg)ring();return r}}
 let idle=Date.now();for(const e of ['pointerdown','keydown'])addEventListener(e,()=>{idle=Date.now()},true);
 // 8 quiet seconds on my turn: a word about the tile I hold. It blocks nothing and goes with the next tap
 setInterval(()=>{const f=UI.fg;if(UI.busy)idle=Date.now();if(!f||f.win||f.now||UI.busy||PH.toast||GX.open||hlpSeat()!==0||G.phase!=='play'||f.said===f.n||Date.now()-idle<8000)return;f.said=f.n;PH.toast=hintText();phStrip()},1000);
@@ -8328,13 +8345,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       setup: function () { return stack({ setup: 1, first: 1, sp: 1, ships: [{}, { x: 5, y: 6, e: 5 }], mons: [{ id: 0, x: 1, y: 4 }, { id: 3, x: 5, y: 2 }, { id: 6, x: 3, y: 3 }], hands: [[4, 7, 5], [8, 9, 10]] }); },
       success: function () { var m = me(); return did() && m.alive && m.x != null && G.mons.every(function (l) { return dist(m, l) >= 3; }); },
       fail: function () { var m = me(); if (!did() || m.x == null) return false; if (!m.alive) return 'Your junk was lost. ' + why(); var l = G.mons.filter(function (v) { return dist(m, v) < 3; })[0]; return l ? 'A leviathan is only ' + dist(m, l) + (dist(m, l) === 1 ? ' square' : ' squares') + ' from your start. When they wake it can reach your bow.' : false; },
-      hints: ['Leviathans are the dark monsters on the chart. Look for a mark far from all three.', { say: 'The bottom middle is far from every leviathan.', target: function () { return tvis('[data-a=startmark][data-x="3"][data-y="6"][data-e="4"]') || rectEl(tcell(3, 6)); } }],
+      hints: ['Leviathans are the dark creatures on the chart. Look for a mark far from all three.', { say: 'The bottom middle is far from every leviathan.', target: function () { return tvis('[data-a=startmark][data-x="3"][data-y="6"][data-e="4"]') || rectEl(tcell(3, 6)); } }],
       debrief: 'Far from the leviathans, you have room to sail.' },
-    { id: 'lay', title: 'Lay a current', rule: 'Pick a current tile, turn it, then Place it on the square in front of your junk. Your junk sails along its line.', par: 1,
+    { id: 'lay', title: 'Lay a tile', rule: 'Pick a tile, turn it, then Place it on the square in front of your junk. Your junk sails along its line.', par: 1,
       goal: 'Sail your junk one square north.',
       setup: function () { return stack({ ships: [{ x: 3, y: 6, e: 5 }, { x: 6, y: 0, e: 1 }], mons: [{ id: 1, x: 0, y: 2 }, { id: 5, x: 6, y: 3 }, { id: 8, x: 1, y: 4 }], hands: [[4, 7, 5], [8, 9, 10]] }); },
       success: function () { return did() && me().alive && me().x === 3 && me().y === 5; },
-      fail: function () { return did() && me().alive && !(me().x === 3 && me().y === 5) ? 'Your junk sailed sideways. A tile only sends you where its line points: turn it first.' : lost('Your junk sailed off the chart.')(); },
+      fail: function () { return did() && me().alive && !(me().x === 3 && me().y === 5) ? 'Your junk sailed sideways. A tile only sends you where its wake points: turn it first.' : lost('Your junk sailed off the chart.')(); },
       hints: ['One of your tiles can point north once you turn it.', { say: 'Take the third tile, turn it once, then Place.', target: function () { return T(2); } }],
       debrief: 'Pick, turn, place: the junk follows the line to its end.' },
     { id: 'chain', title: 'Chain the wake', rule: 'Your junk keeps sailing along every tile already laid, until it reaches an open end.', par: 1,
@@ -8342,14 +8359,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       setup: function () { return stack({ ships: [{ x: 3, y: 6, e: 5 }, { x: 6, y: 0, e: 1 }], bd: [[3, 5, 0, 0], [3, 4, 2, 0]], mons: [{ id: 1, x: 0, y: 2 }, { id: 5, x: 6, y: 3 }, { id: 8, x: 1, y: 5 }], hands: [[4, 7, 5], [9, 10, 11]] }); },
       success: function () { return did() && me().alive && me().y <= 3 && me().x === 3; },
       fail: function () { return did() && me().alive && !(me().y <= 3 && me().x === 3) ? 'Your tile led away from the tiles already laid, so you stopped after one square.' : lost('Your junk was lost.')(); },
-      hints: ['Two tiles already lie to the north. Aim your tile at them.', { say: 'Turn the third tile until its line points north, then Place.', target: function () { return T(2); } }],
+      hints: ['Two tiles already lie to the north. Aim your tile at them.', { say: 'Turn the third tile until its wake points north, then Place.', target: function () { return T(2); } }],
       debrief: 'Three squares in one turn: tiles chain.' },
     { id: 'push', title: 'Shared square', rule: 'Every junk waiting on the square gets carried by your tile, not only yours. Last junk afloat wins.', par: 1,
       goal: 'Carry Cobalt into the leviathan and win.',
       setup: function () { return stack({ ships: [{ x: 3, y: 5, e: 5 }, { x: 3, y: 5, e: 4 }], mons: [{ id: 2, x: 4, y: 5 }, { id: 4, x: 0, y: 1 }, { id: 7, x: 6, y: 1 }], hands: [[0, 3, 5], [8, 9, 10]] }); },
       success: function () { return !!G.over && G.over.win.indexOf(0) >= 0; },
       fail: function () { return did() && !G.over ? 'Cobalt sailed on safely with you. Send his side of the tile toward the leviathan.' : (G.over && G.over.win.indexOf(0) < 0 ? 'Your junk was lost.' : false); },
-      hints: ['The leviathan is east of the square. Cobalt follows his own line.', { say: 'Turn a tile until Cobalt\'s line heads east, then Place.', target: function () { return T(0); } }],
+      hints: ['The leviathan is east of the square. Cobalt follows his own wake.', { say: 'Turn a tile until Cobalt\'s wake heads east, then Place.', target: function () { return T(0); } }],
       debrief: 'Cobalt sailed into the leviathan. You are the last junk afloat.' },
     { id: 'wake', title: 'Leviathans wake', rule: 'A roll of 6, 7 or 8 wakes the leviathans: each moves one square or turns. One that reaches your bow square sinks you.', par: 1,
       goal: 'End your turn out of reach of both leviathans.',
@@ -8524,26 +8541,26 @@ const on=(...k)=>()=>k.some(xplays),when=(k,...b)=>xplays(k)?b:[],both=()=>[['wa
 const PAGES=()=>{const W=both(),names=W.map(x=>`the [[${x[0]==='wave'?'wave':'mael'}|${x[1]}]]`).join(' and '),plain=W.map(x=>x[1]).join(' and '),C=xplays('cannon'),R=xplays('rift');return [
  {id:'win',title:'How you win',blocks:[
   ['line','Be the <b>last junk afloat</b>. The last one wins the lantern.'],
-  ['row',J(1),'Your junk','You never steer it. You lay current tiles, and the wake lines carry it.'],
+  ['row',J(1),'Your junk','You never steer it. You lay tiles, and their wakes carry it.'],
   ['row',HP.edge,'The edge','Sail off the chart and you sink.'],
   ['row',HP.crash,'Other junks','Two junks ending on one wake can sink each other.'],
   ['row',lev(4),'Leviathans','They wander the chart and sink junks.'],
   ['line','If the last junks sink together, they share the win.']]},
  {id:'turn',title:'Your turn in steps',blocks:[
   ['step','<b>Roll</b> the gold and blue dice. A total of 6, 7 or 8 [[roll|wakes the leviathans]].'],
-  ['step','<b>Place</b> one [[place|current]] on the square in front of your junk.'],
-  ['step','<b>Sail.</b> Your junk follows the wake line to its open end.'],
+  ['step','<b>Place</b> one [[place|tile]] on the square in front of your junk.'],
+  ['step','<b>Sail.</b> Your junk follows the wake to its open end.'],
   ['step','<b>Draw</b> back up to three tiles. The next captain plays.'],
   ['note','Before the first turn, every captain picks a gold start mark on the edge.']]},
- {id:'place',title:'Laying a current',blocks:[
-  ['row',tile(0),'A current','Four wake lines on one tile. Your junk rides the line it enters.'],
+ {id:'place',title:'Laying a tile',blocks:[
+  ['row',tile(0),'A tile','Four wakes on one tile. Your junk rides the wake it enters.'],
   ['row',HP.rot,'Turn it','Any of four ways. A laid tile stays where it is.'],
   ['row',HP.tile,'Place it','Only on the square in front of your junk.'],
   ['line','You may not lay a tile that sinks you, loops forever, or puts two junks on one wake going the same way. If every tile does, you must take one.']]},
  {id:'sail',title:'Sailing',blocks:[
   ['row',HP.line,'Follow the wake','Your junk rides every tile already laid, up to an open end.'],
   ['row',HP.junk,'Other junks move too','If your tile extends their wake, they sail it in the same turn.'],
-  ['row',J(0),'Passing is safe','Two junks may cross the same tile on different lines.'],
+  ['row',J(0),'Passing is safe','Two junks may cross the same tile on different wakes.'],
   ['row',HP.swap,'Elimination bonus','If your tile sinks someone, you may swap tiles from your hand for theirs. The rest go to the bottom of the pile.'],
   ['note','In teams you get no bonus for sinking a teammate.']]},
  {id:'sink',title:'What sinks a junk',blocks:[
@@ -8560,41 +8577,41 @@ const PAGES=()=>{const W=both(),names=W.map(x=>`the [[${x[0]==='wave'?'wave':'ma
  {id:'levs',title:'How leviathans move',blocks:[
   ['row',die(2,'r'),'1 to 5','Swim one square north, east, south or west, or make a quarter turn.'],
   ['row',die(6,'r'),'6','It stays, and a new leviathan rises.'],
-  ['row',lev(9),'Onto a current','The tile goes to the bottom of the pile. Junks on it sink.'],
+  ['row',lev(9),'Onto a tile','The tile goes to the bottom of the pile. Junks on it sink.'],
   ['row',HP.crash,'Onto a leviathan','The one standing still is destroyed.'],
   ['row',HP.edge,'Off the chart','It is gone for good.'],
   ['note','Tap a leviathan on the chart to read its arrows.']]},
  {id:'example',title:'One turn',blocks:[
   ['example',example,'You roll gold 3 and blue 4. That is 7, so the leviathans move first. You still float.'],
-  ['step','You lay a current at your bow.'],
+  ['step','You lay a tile at your bow.'],
   ['step','Your junk sails in from the left and crosses it.'],
-  ['step','It rides on over the current there, and turns south.'],
+  ['step','It rides on over the tile there, and turns south.'],
   ['step','The square below is empty. You stop and draw one tile.']]},
  {id:'setup',title:'Setting up',blocks:[
-  ['row',HP.tile,'Three tiles each','From a pile of 56 currents.'],
+  ['row',HP.tile,'Three tiles each','From a pile of 56 tiles.'],
   ['table',[['Captains','Leviathans'],['2 to 4','6'],['5 or 6','5'],['7 or 8','4']]],
   ['row',HP.dice,'Where they rise','Gold die is the column, blue die the row, counted from the bottom. 1 to 6 mean the 2nd, 3rd, 4th, 4th, 5th and 6th. The outer ring is never rolled. A taken square is rolled again.'],
   ['row',HP.mark,'Start marks','All junks take a mark before the first tile. A new game starts with the first captain.'],
   ['line','If a leviathan blocks your start, you may move to another mark on that edge.']],size:[64,64]},
  {id:'interrupt',on:on('cannon','rift'),title:[C&&'Deck Cannon',R&&'Rift Gate'].filter(Boolean).join(' and '),blocks:[
   ...when('cannon',['row',cannonArt,'Deck Cannon (5)','Fire it when a leviathan is about to sink you, even out of turn. Or, instead of a tile, shoot one beside your junk\'s tile or its front square.'],
-  ['line','It goes to the bottom of its pile. You may show a new cannon and draw again. Hold two at most.']),
-  ...when('rift',['row',gateArt,'Rift Gate (1)','Play it instead of a current, or to escape a sinking.']),
+  ['line','The cannon leaves the game. The leviathan goes to the bottom of its pile. You may redraw a new cannon. Hold two.']),
+  ...when('rift',['row',gateArt,'Rift Gate (1)','Play it instead of a tile, or to escape a sinking.']),
   ['note','Out of turn you have a short timer. Then the computer picks its best advice.']]},
  {id:'gate',on:on('rift'),title:'Through the Rift Gate',blocks:[
   ['row',gateArt,'It stays','On its square for the whole game.'],
   ['row',HP.dice,'Thrown','Junks and leviathans that touch it go to a square rolled on the dice.'],
-  ['row',HP.line,'Ride on','On a current, choose a wake and a direction. On an empty square, lay a current from your hand first.'],
+  ['row',HP.line,'Ride on','On a tile, choose a wake and a direction. On an empty square, lay a tile from your hand first.'],
   ['line','Junks move one at a time, the captain on turn last. Rescued out of turn, your gate lies at your bow. No room there? Beside your junk.']]},
  {id:'wave',on:on('wave'),title:'Rogue Wave',blocks:[
   ['row',()=>expArt('wave'),'A wave across the chart','It sweeps the whole row or column across its heading.'],
-  ['row',die(4,'r'),'Roll to stay afloat','A junk in its line, by sailing or because the wave moved, rolls one die. It must reach the strength, or it capsizes.'],
+  ['row',die(4,'r'),'Roll to stay afloat','A junk in its path, by sailing or because the wave moved, rolls one die. It must reach the strength, or it capsizes.'],
   ['table',[['The wave','Strength'],['New','2'],['After one or two moves','3'],['Later','4']]],
   ['line','It moves one square each round, spares the tiles, and is gone when it leaves the chart.']]},
  {id:'mael',on:on('maelstrom'),title:'Maelstrom',blocks:[
   ['row',()=>expArt('mael'),'A whirlpool','It moves only on calm rolls, when the leviathans stay still.'],
   ['table',[['Die','It goes'],['1 to 4','The way of that arrow on its tile'],['5 or 6','Nowhere']]],
-  ['line','It destroys whatever it enters, leviathans and junks too. A current it destroys leaves the game. Off the chart, it is gone.']]},
+  ['line','It destroys whatever it enters, leviathans and junks too. A tile it destroys leaves the game. Off the chart, it is gone.']]},
  {id:'modes',title:'Other ways to play',blocks:[
   ['row',J(2),'Teams','4, 6 or 8 captains in two teams, every other seat. You may lay a tile for a teammate. The last team afloat wins.'],
   ['row',J(3),'Solo','Six leviathans. Outlast all ten. The top bar shows how many are still to rise.'],
@@ -8605,9 +8622,9 @@ const PAGES=()=>{const W=both(),names=W.map(x=>`the [[${x[0]==='wave'?'wave':'ma
   ['table',[['To do this','Use'],['Choose a tile','Tap it, or 1 2 3'],['Turn it','Turn buttons, R or Q'],['Lay it','Place, or Enter'],['Start','Tap a gold mark'],['Close a popup','Esc']]],
   ['line','<b>Hint</b> explains a danger. It never picks your tile.']]},
  {id:'about',title:'About this version',blocks:[
-  ['line','The base box is in: the chart and its numbers, the currents and how many of each, the ten leviathan tiles. Names, pictures and texts are ours.'],
-  ['line','Two of the 56 currents could not be read. We take them to be two copies of the one pattern not seen.'],
-  ['line','Not in the game yet: the Deepwater Perils box. See Boxes and cards.']]},
+  ['line','The base box is in: the chart and its numbers, the tiles and how many of each, the ten leviathan tiles. Names, pictures and texts are ours.'],
+  ['line','Two of the 56 tiles could not be read. We take them to be two copies of the one pattern not seen.'],
+  ['line',PERILS?'The Deepwater Perils pieces are in too. See Boxes and cards.':'Not in the game yet: the Deepwater Perils box. See Boxes and cards.']]},
  {id:'guess',title:'Our own choices',blocks:[
   ['line','Where the published rules did not say, we chose.'],
   ['line','Head on wakes sink both junks.'],
@@ -8682,20 +8699,20 @@ const BXP = (() => {
   const img = u => `<img alt="" src="${u}">`;
   function card(id) {
     const [t, v] = id.split(':'), n = +v;
-    if (t === 'w') return { n: 'Current ' + (n + 1), ty: 'Wake tile', pic: img(TWKit.cardURL(BASE_PATHS[n], { uid: 'bx' + n, size: 160 })), x: 'Four wake lines on one tile. Lay it on the square in front of your junk, turned any of four ways; your junk rides the line it enters. You may not lay it so that it sinks you, loops forever, or puts two junks on one wake going the same way, unless every tile does.' };
+    if (t === 'w') return { n: 'Current ' + (n + 1), ty: 'Wake tile', pic: img(TWKit.cardURL(BASE_PATHS[n], { uid: 'bx' + n, size: 160 })), x: 'Four wakes on one tile. Lay it on the square in front of your junk, turned any of four ways; your junk rides the wake it enters. You may not lay it so that it sinks you, loops forever, or puts two junks on one wake going the same way, unless every tile does.' };
     if (t === 'l') { const L = LEV[n]; return { n: L.nm, ty: 'Leviathan, moves in order ' + L.order + (L.gold ? ', gold: moves before blue' : ', blue'), pic: img(TWKit.leviathanURL(levArrows(n), { id: n, uid: 'bxl' + n, size: 160 })), x: 'It rolls one die when the leviathans wake and does what that number says. A junk in its square sinks.', y: L.arr.map((a, i) => ['Die ' + (i + 1), a === 'R' ? (L.rd > 0 ? 'turn clockwise' : 'turn counterclockwise') : 'swim ' + ARR_TXT[a]]).concat([['Die 6', 'it stays, and a new leviathan rises']]) }; }
-    if (t === 's') return { n: COL[n].name + ' junk', ty: 'Ship', pic: img(junkURL(n, { uid: 'bx' + n }, 160)), x: 'One captain, one junk. You never steer it: you lay current tiles and the wake lines carry it. The last junk afloat wins. A junk sinks off the edge, in a leviathan square, or when two junks meet on one wake.' };
+    if (t === 's') return { n: COL[n].name + ' junk', ty: 'Ship', pic: img(junkURL(n, { uid: 'bx' + n }, 160)), x: 'One captain, one junk. You never steer it: you lay tiles and their wakes carry it. The last junk afloat wins. A junk sinks off the edge, in a leviathan square, or when two junks meet on one wake.' };
     if (t === 'b') return { n: 'The sea chart', ty: 'Game board, ' + n + ' by ' + n + ' squares', pic: img(boardPic()), x: 'Die 1 to 6 names the 2nd, 3rd, 4th, 4th, 5th and 6th column, and the same rows counted from the bottom, so no leviathan rises on the outer ring. Junks sail every square. The gold marks on the edge are where junks start.' };
     if (t === 'd') return { n: v === 'g' ? 'Gold die' : 'Blue die', ty: 'Die', pic: dieHTML(5, v), x: (v === 'g' ? 'Gives the column.' : 'Gives the row.') + ' Roll both at the start of your turn: a total of 6, 7 or 8 wakes the leviathans. Together they pick the square where a leviathan rises.' };
-    if (t === 'g') return { n: GATE_NAME, ty: 'Special current, in the current pile', pic: gateArt(), x: 'Play it instead of a current, or to escape a sinking. It stays on its square for the whole game. Junks and leviathans that touch it go to a square rolled on the dice. On a current, choose a wake and a direction; on an empty square, lay a current from your hand first.' };
-    if (t === 'r') return { n: WAVE_NAME, ty: 'In the leviathan pile', pic: expArt('wave'), x: 'It sweeps the whole row or column across its heading. A junk in its line rolls one die and must reach the strength, or it capsizes: 2 when new, 3 after one or two moves, 4 later. It moves one square each round, spares the tiles, and is gone when it leaves the chart.' };
+    if (t === 'g') return { n: GATE_NAME, ty: 'Special tile, in the tile pile', pic: gateArt(), x: 'Play it instead of a tile, or to escape a sinking. It stays on its square for the whole game. Junks and leviathans that touch it go to a square rolled on the dice. On a tile, choose a wake and a direction; on an empty square, lay a tile from your hand first.' };
+    if (t === 'r') return { n: WAVE_NAME, ty: 'In the leviathan pile', pic: expArt('wave'), x: 'It sweeps the whole row or column across its heading. A junk in that band rolls one die and must reach the strength, or it capsizes: 2 when new, 3 after one or two moves, 4 later. It moves one square each round, spares the tiles, and is gone when it leaves the chart.' };
     if (t === 'm') return { n: 'Rogue Wave marker', ty: 'Marker on the board edge', pic: `<svg viewBox="-.36 -.36 .72 .72">${markerArt(2)}</svg>`, x: 'It lies on the edge the wave heads for and shows the strength a junk in its line must roll.' };
-    if (t === 'a') return { n: MAEL_NAME, ty: 'In the leviathan pile', pic: expArt('mael'), x: 'A whirlpool. It moves only on calm rolls, one square the way of the arrow with the number rolled (5 or 6: nowhere). Its arrows turn with the tile as it was laid. It destroys whatever it enters, leviathans and junks too. A current it destroys leaves the game. Off the chart, it is gone.' };
-    return { n: CANNON_NAME, ty: 'In the current pile', pic: cannonArt(), x: 'Fire it when a leviathan is about to sink you, even out of turn. Or, instead of a tile, shoot one beside your junk\'s tile or its front square. It goes to the bottom of its pile. You may show a new cannon and draw again. Hold two at most.' };
+    if (t === 'a') return { n: MAEL_NAME, ty: 'In the leviathan pile', pic: expArt('mael'), x: 'A whirlpool. It moves only on calm rolls, one square the way of the arrow with the number rolled (5 or 6: nowhere). Its arrows turn with the tile as it was laid. It destroys whatever it enters, leviathans and junks too. A tile it destroys leaves the game. Off the chart, it is gone.' };
+    return { n: CANNON_NAME, ty: 'In the tile pile', pic: cannonArt(), x: 'Fire it when a leviathan is about to sink you, even out of turn. Or, instead of a tile, shoot one beside your junk\'s tile or its front square. The cannon leaves the game. The leviathan goes to the bottom of its pile. You may show a new cannon and draw again. Hold two at most.' };
   }
   const box = (b, name, d, k, book, o) => Object.assign({ b, n: name, d, k, book, what: 'pieces', groups: () => GR[b]() }, o);
   const later = (b, name, d, p) => box(b, name, d, null, 0, { groups: () => [], say: 'Not in the game yet', inL: 'not yet', inT: 'not in the game yet', p });
-  const B = [box('base', 'Base box', 'The sea chart, the wake tiles, leviathans, junks and dice.', null, 77, { inT: 'always in the game', p: 'Board numbers, leviathan arrows and doubled currents are as printed. Two of the 56 currents could not be read: we use two copies of the one pattern not seen. Leviathan names are ours.' }),
+  const B = [box('base', 'Base box', 'The sea chart, the wake tiles, leviathans, junks and dice.', null, 77, { inT: 'always in the game', p: 'Board numbers, leviathan arrows and doubled tiles are as printed. Two of the 56 tiles could not be read: we use two copies of the one pattern not seen. Leviathan names are ours.' }),
     ...(!PERILS ? [later('x1', 'Deepwater Perils', 'Not in the game yet.', 'Rogue Wave, Maelstrom, Rift Gate and five deck cannons. The printed arrows of the wave and whirlpool tiles could not be found.')]
       : [box('x1', 'Deepwater Perils', 'Rift Gate, Rogue Wave, Maelstrom and five deck cannons.', ['cannon', 'rift', 'wave', 'maelstrom'], 9, { p: 'Each piece also has its own switch under Play. The numbered arrows of the wave and whirlpool tiles are as printed.' })])];
   return GXBOX({ boxes: B, card, get: k => !!setup().exp[k], put: (k, v) => { setup().exp[k] = v ? 1 : 0; }, save: () => lsSet('tw_setup', setup()), title: () => !$('#start').hidden, render: () => { if (!$('#start').hidden) renderStart(); }, play: () => goPage('quick') });
@@ -8708,7 +8725,7 @@ const BXP = (() => {
 (function () { 'use strict';
   if (new URLSearchParams(location.search).get('look') !== '3d' || !window.THREE) return;
   try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
-  var s = document.createElement('script'); s.src = 'models/sea3d.js?v=cb34a094'; s.async = true; document.head.appendChild(s);
+  var s = document.createElement('script'); s.src = 'models/sea3d.js?v=666f3316'; s.async = true; document.head.appendChild(s);
 })();
 
 </script>
@@ -8753,7 +8770,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '892eef0e577c20722f4aa35ad9b30127', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'bc328859677ac335d2c8af33d4be8efb', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
