@@ -104,5 +104,5 @@ Two alarm signs on one space open two tokens (our reading of two signs).
 Tracks: A bad visibility 4000-1000, reroll 2000. B turbulence 5000-2000, reroll 2000. C turbulence 5000 and 4000, bad visibility 3000-1000.
 D turbulence 5000 and 4000, both 3000 and 2000, bad visibility at landing. C and D have no reroll after 6000.
 
-Our rulings where the book is silent: a die on an alarm token counts as a placed die for turbulence and bad visibility; trainee tokens and the cross-check die cannot reset an alarm;
+Our rulings where the book is silent: a die on an alarm token counts as a placed die for turbulence and bad visibility; a die put aside (no legal place) is not placed on an action, so turbulence does not roll again (bad visibility still hands you the waiting die); trainee tokens and the cross-check die cannot reset an alarm;
 with both weathers nothing is rolled again once no waiting die is left; a flight with penguins has 6 tokens instead of 12.

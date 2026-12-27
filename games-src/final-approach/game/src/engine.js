@@ -174,11 +174,11 @@ function startRound(G) {
   if (G.lad) { G.ready = [true, true]; rollDice(G); }   // ladder chapters: no briefing, the dice are rolled at once
 }
 const ALNAME = ['coffee', 'the brakes', 'the landing gear', 'the flaps', "the pilot's radio", "the co-pilot's radio"], ALDIE = i => ALARMS[i].s === null ? 'A 1 of either colour' : (ALARMS[i].s ? 'An orange ' : 'A blue ') + ALARMS[i].v;
-// weather: what happens to the hand after one of my dice was placed or thrown away
-function weatherAfter(G, seat) {
+// weather: what happens to the hand after one of my dice was placed or thrown away (turbulence rolls again only after a die placed on an action, so not after one put aside)
+function weatherAfter(G, seat, aside) {
   const wx = weather(G); if (!wx || G.result || G.phase !== 'place') return; const h = G.dice[seat], w = h.find(d => d.w); let n = 0;
-  if (w) { delete w.w; w.v = d6(G); n = 1; if (wx.includes('t')) for (const d of h) if (!d.u && !d.w && d !== w) { d.v = d6(G); n++; } }
-  else if (wx === 't') for (const d of h) if (!d.u) { d.v = d6(G); n++; }
+  if (w) { delete w.w; w.v = d6(G); n = 1; if (wx.includes('t') && !aside) for (const d of h) if (!d.u && !d.w && d !== w) { d.v = d6(G); n++; } }
+  else if (wx === 't' && !aside) for (const d of h) if (!d.u) { d.v = d6(G); n++; }
   if (n) { ev(G, { t: 'weather', seat, n, k: wx }); use(G, 'weather'); }
 }
 function rollDice(G) {
@@ -442,7 +442,7 @@ function performMove(G, m, seat, trust) {
       if (m.d === 'p') { const p = G.pend; G.pend = null; if (p && p.h === 'intern') { if (p.d.seat === 0) G.intern.unshift(p.d.val); else G.intern.push(p.d.val); G.internUsed--; ev(G, { t: 'internback', seat, val: p.d.val }); lg(G, 'The trainee token ' + p.d.val + ' has nowhere to go and goes back to the row.'); use(G, 'internBack'); } }
       else G.dice[seat][m.d].u = true;
       ev(G, { t: 'toss', seat, d: m.d }); lg(G, (seat === 0 ? 'Pilot' : 'Co-pilot') + ' has no legal place and puts a die aside.'); use(G, 'toss');
-      if (m.d !== 'p') weatherAfter(G, seat);
+      if (m.d !== 'p') weatherAfter(G, seat, true);
       nextTurn(G, G.turn);
       break;
     }

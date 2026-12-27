@@ -1597,19 +1597,19 @@
      "rule": "Rounds with symbols on altitude tracks A to D, and their reroll rows",
      "change": "which rounds carry turbulence / bad visibility",
      "kind": "replaces",
-     "state": "ours",
+     "state": "in",
      "test": "boxes-test.js x3: the strips and the altitude track",
-     "source": "BOOK",
-     "note": "A and three rows of B to D as pictured; the other rows are ours, because no public picture shows them (searched: rules PDF, publisher pictures, reviews)"
+     "source": "PHOTO",
+     "note": "all four tracks row by row as printed (content/x3.json, read from pictures)"
     },
     {
      "rule": "Approach strip contents of the 10 new airports",
      "change": "planes, traffic icons, turns, alarm and total trust symbols",
      "kind": "adds",
-     "state": "ours",
+     "state": "in",
      "test": "boxes-test.js x3: the strips",
-     "source": "BOOK",
-     "note": "3 sides complete, 6 in part, 2 from x1; the rest is ours, because no public picture shows it (searched: rules PDF, publisher pictures, reviews)"
+     "source": "PHOTO",
+     "note": "all 20 sides complete, space by space as printed (content/x3.json, read from pictures)"
     }
    ],
    "offered": true
