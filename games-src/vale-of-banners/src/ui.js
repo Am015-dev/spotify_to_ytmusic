@@ -369,7 +369,7 @@ function renderEstate(box, seat, s) {
   });
   host.insertAdjacentHTML('beforeend', regionSvg(S, W, HH, p));
   if (bx('x4')) [[-3, -2], [3, -2], [0, 3.62]].forEach(function (q, i) { var hot = (p.link || 0) === 3 || (p.link || 0) === 2 && VB.STONES[i].some(function (c) { return p.estate[c]; }); host.appendChild(h('button.stone' + (hot ? '.on' : ''), { type: 'button', 'aria-label': 'Boundary stone', style: 'left:' + (W / 2 + S * 1.732 * q[0]) + 'px;top:' + (HH / 2 + S * 1.5 * q[1]) + 'px;--z:' + S * 1.1 + 'px', onclick: function () { if (!box) lineSay(p.link === 3 ? 'All three stones are joined.' : 'Join two stones: ' + VB.PHASE_BONUS[Math.min(4, G.phase)] + ' points now. All three: a bonus.'); } })); });
-  if (mp.river) host.insertAdjacentHTML('afterbegin', riverSvg(mp, S, W, HH)); es.classList.toggle('land', !!mp.river);
+  if (mp.river || mp.links) host.insertAdjacentHTML('afterbegin', riverSvg(mp, S, W, HH)); es.classList.toggle('land', !!(mp.river || mp.links));
   var tags = [];
   if (mine) VB.fields(G, who).forEach(function (f) {   /* a tag on every field I can build in: how far it is and what closing it brings now */
     if (!f.reach) return;
@@ -776,7 +776,7 @@ function startGame(o) {
   $('#start').hidden = true; $('#rs').hidden = true; $('#tv').hidden = true; FEEL.cam = { z: 1, x: 0, y: 0 };
   save(); render(); musSync(); if (isHuman(VB.actor(G))) rollTray(VB.actor(G)); schedule();
 }
-function resume() { var g = null; try { g = JSON.parse(localStorage.getItem('vob_save')); } catch (e) { } if (!g || g.v !== 2) return showTitle(); startGame({ G: g, told: true }); }
+function resume() { var g = null; try { g = JSON.parse(localStorage.getItem('vob_save')); } catch (e) { } if (!g || g.v !== 2) return showTitle(); VB.oldSave(g); startGame({ G: g, told: true }); }
 function marginLine(won) {   /* the words match the gap: never 'close one' after a 50-point loss */
   var vs = G.P.map(function (p) { return p.vp; }), n = Math.abs(vs[0] - (won ? Math.max.apply(null, vs.slice(1)) : Math.max.apply(null, vs)));
   if (G.teams) n = Math.abs(G.teamVP[0] - G.teamVP[1]);

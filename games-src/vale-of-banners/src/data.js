@@ -81,7 +81,7 @@ var VB = (typeof VB !== 'undefined') ? VB : {};
      every one of them (4 keeps are the start keeps). pub:false = how many animals each pasture tile shows: ours so far. */
   V.OURS = ['PASNUMS'];
   V.BLACKKNOW = ['k7', 'k12', 'k14', 'k15', 'k24', 'k25'];   /* published: the lore tiles sold only from the back lane */
-  V.PASNUMS = [2, 2, 3, 3, 3, 4, 4];   /* animals on the 7 tiles of each kind; the first and last are black-backed */
+  V.PASNUMS = [2, 2, 3, 3, 3, 4, 4];   /* animals on the 7 tiles of each kind; a 3 and a 4 are black-backed */
   V.pool = function () {
     var t = [], id = 0, i;
     function add(o, black) { o.id = 't' + (id++); if (black) o.b = true; t.push(o); }
@@ -89,7 +89,7 @@ var VB = (typeof VB !== 'undefined') ? VB : {};
     for (i = 0; i < 12; i++) add({ t: 'mine' }, i < 2);
     V.KNOW.forEach(function (kn) { add({ t: 'know', k: kn.id }, V.BLACKKNOW.indexOf(kn.id) >= 0); });
     V.BLDKEYS.forEach(function (b) { for (i = 0; i < 7; i++) add({ t: 'bld', k: b }, i < 2); });
-    Object.keys(V.ANIMALS).forEach(function (a) { V.PASNUMS.forEach(function (n, j) { add({ t: 'pas', k: a, n: n }, j === 0 || j === 6); }); });
+    Object.keys(V.ANIMALS).forEach(function (a) { V.PASNUMS.forEach(function (n, j) { add({ t: 'pas', k: a, n: n }, j === 4 || j === 6); }); });
     for (i = 0; i < 26; i++) add({ t: 'ship' }, i < 6);
     return t;
   };

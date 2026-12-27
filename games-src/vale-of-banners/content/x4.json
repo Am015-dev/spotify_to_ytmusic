@@ -1,0 +1,45 @@
+{
+ "key": "spaces: C keep, M mine, K lore, B building, P pasture, S barge, then the die number, row by row",
+ "estates": [
+  {
+   "estate": 23,
+   "spaces": "C6 B5 B4 C3 K2 K1 K6 K5 K4 S5 P4 B3 B1 S2 P3 B6 S1 B2 B6 B5 P4 M1 B2 S5 B4 B3 P1 M2 C6 S1 K2 P5 C6 M3 S4 P1 B3",
+   "source": "photo"
+  },
+  {
+   "estate": 24,
+   "spaces": "B6 B5 B4 C3 B2 M1 K6 K5 B4 B5 M4 M3 P1 K2 B3 C6 S1 S2 P6 K5 K4 B1 S2 S5 S4 P3 K1 C2 S6 P1 P2 P5 B6 B3 C4 B1 B3",
+   "source": "photo"
+  },
+  {
+   "estate": 25,
+   "spaces": "C6 B5 B4 K3 M2 P1 B6 B5 P4 B5 B4 C3 P1 P2 P3 K6 B1 B2 M6 S5 S4 P1 K2 K5 K4 C3 S1 S2 S6 B1 B2 K5 M6 S3 B4 B1 C3",
+   "source": "photo"
+  },
+  {
+   "estate": 26,
+   "spaces": "S6 C5 C4 B3 S2 S1 K6 B5 B4 S5 S4 S3 B1 B2 B3 P6 P1 M2 M6 M5 K4 K1 P2 B5 P4 P3 B1 K2 B6 B1 P2 K5 B6 C3 B4 K1 C3",
+   "source": "photo"
+  },
+  {
+   "estate": 27,
+   "spaces": "M6 M5 K4 K3 K2 B1 B6 S5 B4 C5 K4 B3 K1 S2 C3 P6 P1 P2 K6 B5 B4 M1 P2 S5 S4 B3 B1 B2 P6 S1 S2 B5 B6 P3 C4 C1 B3",
+   "source": "photo"
+  },
+  {
+   "estate": 28,
+   "spaces": "B6 B5 B4 S3 K2 K1 C6 B5 S4 S5 B4 B3 M1 B2 B3 C6 B1 B2 M6 P5 S4 C1 K2 B5 M4 P3 S1 S2 K6 B1 C2 K5 K6 P3 P4 P1 P3",
+   "source": "photo"
+  },
+  {
+   "estate": 29,
+   "spaces": "B6 B5 M4 S3 B2 P1 P6 B5 B4 B5 C4 B3 K1 C2 B3 S6 S1 B2 C6 K5 B4 S1 P2 P5 B4 K3 S1 S2 M6 P1 C2 B5 K6 P3 K4 K1 M3",
+   "source": "photo"
+  },
+  {
+   "estate": 30,
+   "spaces": "S6 S5 K4 M3 S2 B1 K6 K5 S4 P5 B4 B3 B1 B2 C3 C6 S1 C2 P6 P5 P4 P1 B2 B5 B4 K3 B1 C2 B6 B1 K2 K5 B6 M3 P4 S1 M3",
+   "source": "photo"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "key": "spaces: C keep, M mine, K lore, B building, P pasture, S barge, then the die number, row by row",
+ "estates": [
+  {
+   "estate": 21,
+   "spaces": "C6 M5 M4 S3 C2 B1 B6 M5 S4 B5 B4 B3 K1 B2 P3 B6 B1 C2 P6 B5 B4 P1 S2 P5 P4 K3 C1 P2 K6 B1 B2 K5 S6 K3 S4 K1 S3",
+   "source": "photo"
+  },
+  {
+   "estate": 22,
+   "spaces": "K6 K5 B4 B3 K2 C1 B6 C5 B4 B5 S4 B3 B1 S2 B3 B6 B1 M2 M6 M5 S4 B1 B2 K5 P4 K3 K1 P2 S6 C1 P2 C5 P6 S3 S4 P1 P3",
+   "source": "photo"
+  }
+ ]
+}

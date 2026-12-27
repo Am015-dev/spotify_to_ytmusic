@@ -1,104 +1,104 @@
 [
  {
-  "moves": 92,
-  "points": [
-   129
-  ],
-  "hash": "12f3035df541d3c4a5bae841a907b2e70fef4b00d49040a981977d6930fa7986"
- },
- {
-  "moves": 178,
-  "points": [
-   125,
-   129
-  ],
-  "hash": "4642c336de4de8f953725bd364752ac9a87b68ca0dffeda3af0cd621885fd8f2"
- },
- {
-  "moves": 280,
-  "points": [
-   116,
-   146,
-   151
-  ],
-  "hash": "151100be52283cfbe8f2c94d1a151189626aa0b5266d2ad27f4f20cd46f4703e"
- },
- {
-  "moves": 354,
-  "points": [
-   167,
-   216,
-   155,
-   175
-  ],
-  "hash": "fe156c0735864bd6db2f1411af7bb3617b7be9d65f44374a02c7a4f684f986bb"
- },
- {
-  "moves": 105,
-  "points": [
-   171
-  ],
-  "hash": "e3e70742b4f4feeb61c610628cd1f47b3cade2a57ab8e315c07738beccbc3331"
- },
- {
-  "moves": 185,
-  "points": [
-   129,
-   115
-  ],
-  "hash": "8ee925332d541f2293efaf4b8e4224ed53dc5e7e963ff5e64fb79b307d20e460"
- },
- {
-  "moves": 264,
-  "points": [
-   139,
-   171,
-   183
-  ],
-  "hash": "84e8c558d7180449bca96087def7eab4e4f67b26544361d2978f6ccbb1f04033"
- },
- {
-  "moves": 367,
-  "points": [
-   181,
-   156,
-   167,
-   142
-  ],
-  "hash": "c83ae254242d9e4e3c7298a3388789c6c4b9d4e3286c381b5f073ad13750e981"
- },
- {
   "moves": 90,
   "points": [
-   124
+   169
   ],
-  "hash": "3aab2e592c949dde761675494991d21475b7ba387dc93a58fcd3a6275875efa2"
+  "hash": "c40ae3486fff218cb8d2d42eba820295216dab41070459aed5b0aa4f6cd6f6b1"
  },
  {
-  "moves": 71,
+  "moves": 183,
   "points": [
-   55,
-   63
+   135,
+   145
   ],
-  "hash": "53ee867717c500c8a34013c9833bcc54257386e141c35ba5e87a72457d56fbcd"
+  "hash": "27024c2025075e8a170c7ef6c451f55afa0acd90aafb1cf94cf21c7c1b696632"
  },
  {
-  "moves": 275,
+  "moves": 278,
   "points": [
-   121,
-   144,
-   160
+   125,
+   134,
+   133
   ],
-  "hash": "ea0a62c948f548d2cce849d14261d97edba1e0e2d1b3f5395224ed75b6c8a90a"
+  "hash": "150011654b90e4c8a66513b24978e52e0be438f19a561602a0cef7a4005d547f"
  },
  {
-  "moves": 374,
+  "moves": 362,
   "points": [
-   205,
-   122,
-   147,
-   167
+   146,
+   216,
+   186,
+   185
   ],
-  "hash": "7d3a322e47230dd57f441857d04427da8041d7f57795e6eb60d20890d8ce813b"
+  "hash": "a6eee083bbf0fb9bef38c644d84d93f707379ea2b43a95c57898bd5f45340584"
+ },
+ {
+  "moves": 92,
+  "points": [
+   204
+  ],
+  "hash": "d31304f1368517b050273c4bd97cdce31eba5f23c24f92fee2368175bf451603"
+ },
+ {
+  "moves": 188,
+  "points": [
+   141,
+   122
+  ],
+  "hash": "f3ae7f1dd316615ef33491e4ff4e678ab375a19877721bd358e7dbaf414b847d"
+ },
+ {
+  "moves": 273,
+  "points": [
+   176,
+   143,
+   174
+  ],
+  "hash": "99c37020a01cff8a18f48020649ae097876d10e74af6846a66f142b124eecb5f"
+ },
+ {
+  "moves": 373,
+  "points": [
+   194,
+   150,
+   170,
+   157
+  ],
+  "hash": "e2c2628815733d5940ef53bb78707f79d8f19ffb94a91d99d56e47cd339b2935"
+ },
+ {
+  "moves": 91,
+  "points": [
+   98
+  ],
+  "hash": "49e7136b53ec300e28d0f33eefe5c136251dc7b5834fd1649f0d6352033e1baf"
+ },
+ {
+  "moves": 74,
+  "points": [
+   50,
+   67
+  ],
+  "hash": "f06f99dd86db77f09f776afb704bcbd9a9f27d403ecc1add21f71de074264322"
+ },
+ {
+  "moves": 279,
+  "points": [
+   152,
+   141,
+   159
+  ],
+  "hash": "6f88c73e3a2e1a8104dc57be8cb5982beb4d59ba13a7d284208b5299246d4f98"
+ },
+ {
+  "moves": 377,
+  "points": [
+   156,
+   160,
+   166,
+   163
+  ],
+  "hash": "076767997c9b06b92e7c5d5db9d4f6d4209ca65ee61c3950ac664e5f8d614e17"
  }
 ]

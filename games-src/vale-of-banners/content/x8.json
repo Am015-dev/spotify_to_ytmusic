@@ -1,0 +1,210 @@
+{
+ "roadTiles": [
+  {
+   "tile": 1,
+   "spaces": [
+    {
+     "die": 2,
+     "reward": "bld"
+    },
+    {
+     "die": 4,
+     "reward": "kmc"
+    },
+    {
+     "die": 1,
+     "reward": "wk"
+    }
+   ]
+  },
+  {
+   "tile": 2,
+   "spaces": [
+    {
+     "die": 6,
+     "reward": "vp"
+    },
+    {
+     "die": 3,
+     "reward": "sil"
+    },
+    {
+     "die": 4,
+     "reward": "sell"
+    }
+   ]
+  },
+  {
+   "tile": 3,
+   "spaces": [
+    {
+     "die": 4,
+     "reward": "hall"
+    },
+    {
+     "die": 3,
+     "reward": "kmc"
+    },
+    {
+     "die": 2,
+     "reward": "wk"
+    }
+   ]
+  },
+  {
+   "tile": 4,
+   "spaces": [
+    {
+     "die": 4,
+     "reward": "wk"
+    },
+    {
+     "die": 1,
+     "reward": "sell"
+    },
+    {
+     "die": 6,
+     "reward": "bld"
+    }
+   ]
+  },
+  {
+   "tile": 5,
+   "spaces": [
+    {
+     "die": 3,
+     "reward": "hall"
+    },
+    {
+     "die": 5,
+     "reward": "vp"
+    },
+    {
+     "die": 6,
+     "reward": "ps"
+    }
+   ]
+  },
+  {
+   "tile": 6,
+   "spaces": [
+    {
+     "die": 3,
+     "reward": "wk"
+    },
+    {
+     "die": 5,
+     "reward": "kmc"
+    },
+    {
+     "die": 2,
+     "reward": "die"
+    }
+   ]
+  },
+  {
+   "tile": 7,
+   "spaces": [
+    {
+     "die": 4,
+     "reward": "die"
+    },
+    {
+     "die": 1,
+     "reward": "vp"
+    },
+    {
+     "die": 2,
+     "reward": "ps"
+    }
+   ]
+  },
+  {
+   "tile": 8,
+   "spaces": [
+    {
+     "die": 1,
+     "reward": "sil"
+    },
+    {
+     "die": 6,
+     "reward": "die"
+    },
+    {
+     "die": 5,
+     "reward": "bld"
+    }
+   ]
+  },
+  {
+   "tile": 9,
+   "spaces": [
+    {
+     "die": 5,
+     "reward": "sell"
+    },
+    {
+     "die": 2,
+     "reward": "kmc"
+    },
+    {
+     "die": 3,
+     "reward": "vp"
+    }
+   ]
+  },
+  {
+   "tile": 10,
+   "spaces": [
+    {
+     "die": 1,
+     "reward": "ps"
+    },
+    {
+     "die": 2,
+     "reward": "sil"
+    },
+    {
+     "die": 5,
+     "reward": "hall"
+    }
+   ]
+  },
+  {
+   "tile": 11,
+   "spaces": [
+    {
+     "die": 6,
+     "reward": "hall"
+    },
+    {
+     "die": 4,
+     "reward": "ps"
+    },
+    {
+     "die": 3,
+     "reward": "sell"
+    }
+   ]
+  },
+  {
+   "tile": 12,
+   "spaces": [
+    {
+     "die": 5,
+     "reward": "die"
+    },
+    {
+     "die": 6,
+     "reward": "sil"
+    },
+    {
+     "die": 1,
+     "reward": "bld"
+    }
+   ]
+  }
+ ],
+ "rewards": "bld take a building, kmc take keep/mine/lore, ps take barge or pasture, hall build a stored tile, die a free action, wk 4 workers, sil 2 silver, vp 4 points, sell sell one kind",
+ "source": "photo"
+}

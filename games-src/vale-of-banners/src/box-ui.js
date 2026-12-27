@@ -83,9 +83,11 @@ function roadCard(s) {
   card("Pedlar's road", [h('h2', { text: s === UI.view ? "Your pedlar's road" : G.seats[s].name + "'s road" }), h('p', { text: 'Sold crates go here one by one. The same number as the space pays its reward.' }), w], []);
 }
 
-function riverSvg(M, S, W, HH) {   /* alone: the river that joins all landings, from the nearest one to the next */
+function riverSvg(M, S, W, HH) {   /* alone: the river that joins all landings, from the nearest one to the next; on the harder land one stream from each landing to each shore it reaches */
+  var svg = function (d) { return '<svg class="rivr" width="' + W + '" height="' + HH + '" aria-hidden="true"><path d="' + d + '" stroke="#235f82" stroke-width="' + S * (M.links ? .45 : .95) + '"/><path d="' + d + '" stroke="#4fa3c7" stroke-width="' + S * (M.links ? .28 : .7) + '"/></svg>'; };
+  if (M.links) return svg(M.links.map(function (l) { var a = cellXY(M.CELLS[l[0]], S, W, HH), b = cellXY(M.CELLS[l[1]], S, W, HH); return 'M' + a.x + ' ' + a.y + 'Q' + (a.x + b.x) / 2 + ' ' + ((a.y + b.y) / 2 + S * .7) + ' ' + b.x + ' ' + b.y; }).join(''));
   var L = M.river.map(function (c) { return cellXY(M.CELLS[c], S, W, HH); }), at = L.splice(0, 1)[0], d = 'M' + at.x + ' -9L' + at.x + ' ' + at.y; while (L.length) { L.sort(function (a, b) { return Math.hypot(a.x - at.x, a.y - at.y) - Math.hypot(b.x - at.x, b.y - at.y); }); var n = L.shift(); d += 'Q' + (at.x + n.x) / 2 + ' ' + ((at.y + n.y) / 2 + S * .8) + ' ' + n.x + ' ' + n.y; at = n; } d += 'L' + (W + 9) + ' ' + (at.y + S);
-  return '<svg class="rivr" width="' + W + '" height="' + HH + '" aria-hidden="true"><path d="' + d + '" stroke="#235f82" stroke-width="' + S * .95 + '"/><path d="' + d + '" stroke="#4fa3c7" stroke-width="' + S * .7 + '"/></svg>';
+  return svg(d);
 }
 
 /* ---------------- the orchard: row, store, terraces ---------------- */
@@ -138,7 +140,7 @@ function stewEl(p, small) {
   var S = p.stew, w = h('div.stew' + (small ? '.small' : '')), sz = small ? 34 : 52, cards = h('div.scards');
   S.cards.forEach(function (c, i) {
     if (!c) return; var C = VB.stewCard(c.no); cards.appendChild(h('div.scard' + ((G.white <= 4 ? 0 : 1) === i && S.cards[1] ? '.now' : ''), {}, [h('div.sch', {}, [h('span', { text: S.cards[1] ? i ? 'White 5-6' : 'White 1-4' : 'Its card' }), h('b', { text: '+' + C.pts[S.tier] })]),
-      h('div.scs', {}, C.spaces.map(function (k, j) { var e = h('span.scsp', {}, [hexEl(c.on[j], { size: sz, col: k })]); if (j === C.sell && !c.on[j]) e.appendChild(h('i.ssell', { text: 'sells' })); if (j === C.tree && !c.on[j]) e.appendChild(h('i.ssell.t', { text: 'tree' })); return e; }))]));
+      h('div.scs', {}, C.spaces.map(function (k, j) { var e = h('span.scsp', {}, [hexEl(c.on[j], { size: sz, col: k })]); if (j === C.sell && !c.on[j]) e.appendChild(h('i.ssell', { text: 'sells' })); if (C.trees.indexOf(j) >= 0 && !c.on[j]) e.appendChild(h('i.ssell.t', { text: 'tree' })); return e; }))]));
   });
   w.appendChild(cards);
   var res = VB.SKINDS.filter(function (k) { return S.res[k].length; }).map(function (k) { return VB.COLNAME[k] + (S.res[k].length > 1 ? ' x' + S.res[k].length : ''); }).concat(S.res.wild.length ? ['Turned tile' + (S.res.wild.length > 1 ? ' x' + S.res.wild.length : '')] : []);

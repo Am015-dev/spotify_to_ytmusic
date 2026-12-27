@@ -33,11 +33,11 @@
     },
     {
      "what": "Animals shown on each pasture tile (split of 2/3/4 within a kind)",
-     "published": null,
-     "ours": null,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "books say 2 to 4 per tile, the split is not given; ours 2,2,3,3,3,4,4. not public: searched the rule books of three printings and their component pictures"
+     "published": "light backs 2,2,3,3,4 and black backs 3,4 per kind",
+     "ours": "light backs 2,2,3,3,4 and black backs 3,4 per kind",
+     "state": "in",
+     "source": "PHOTO",
+     "test": "test/box-test.js base"
     },
     {
      "what": "Mine tiles (2 black-backed)",
@@ -808,12 +808,12 @@
      "what": "Stone estates (23 to 30; the 2019 collection has only 6)",
      "published": 8,
      "ours": 8,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "estate 23 as published; 24 to 30 are our own drawings with the published mix: only edges of three of them are visible in pictures",
+     "state": "in",
+     "source": "PHOTO",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "test/box-test.js base"
     },
     {
      "what": "Boundary bonus tiles (large, small)",
@@ -840,12 +840,12 @@
      "what": "Plans of estates 24 to 30",
      "published": 7,
      "ours": 7,
-     "state": "ours",
+     "state": "in",
      "source": "PHOTO",
-     "note": "only the right edges of 26, 27 and 30 are visible in pictures and are kept; the rest is our own drawing",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "test/box-test.js base"
     }
    ],
    "rules": [
@@ -1083,12 +1083,12 @@
      "what": "Die number and reward of the last 9 road spaces (3 tiles)",
      "published": 9,
      "ours": 9,
-     "state": "ours",
+     "state": "in",
      "source": "PHOTO",
-     "note": "no picture shows them; ours fill up 6 of each number and 4 of each reward",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "test/box-test.js base"
     }
    ],
    "rules": [
@@ -1102,7 +1102,7 @@
     },
     {
      "rule": "Sold crates go to the sold pile",
-     "state": "in",
+     "state": "in: the sign with the crates sells one kind, the same sign as the action list on the estate boards",
      "test": "test/box-test.js x8 R1",
      "source": "BOOK",
      "change": "they go one by one, left to right, onto the road; a crate whose number matches the space pays that reward at once",
@@ -1258,12 +1258,12 @@
      "what": "Plan of the harder solo estate",
      "published": 1,
      "ours": 1,
-     "state": "ours",
+     "state": "in",
      "source": "PHOTO",
-     "note": "no picture shows it",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "test/box-test.js x10"
     }
    ],
    "rules": [
@@ -1309,7 +1309,7 @@
     },
     {
      "rule": "Grow from any filled space",
-     "state": "in",
+     "state": "in: on the harder land each landing reaches only the shores its own river runs to, as drawn on the board",
      "test": "test/box-test.js x10 R5",
      "source": "BOOK",
      "change": "you can only spread to other regions through the river (barge) spaces",
@@ -1605,15 +1605,15 @@
      }
     },
     {
-     "what": "Plan of estate 22, all but its right edge",
-     "published": null,
+     "what": "Plan of estate 22",
+     "published": 1,
      "ours": 1,
-     "state": "ours",
+     "state": "in",
      "source": "PHOTO",
-     "note": "21 is read space by space from the picture in the public rule book (colour counts and numbers fit). Of 22 only the right edge can be seen there (13 of 37 spaces, on two copies): kept; the other 24 are dealt by tools/make-estates.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "test/box-test.js base"
     }
    ],
    "rules": [
@@ -1805,34 +1805,34 @@
      "what": "Free-turn spaces on the second side",
      "published": 1,
      "ours": 1,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "not visible in any picture",
+     "state": "in",
+     "source": "PHOTO",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "test/box-test.js x14"
     },
     {
      "what": "Steward cards",
      "published": 9,
      "ours": 9,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "card 1 is published; 2 to 9 are ours: pictures show only parts of two more and their points 14/18/22",
+     "state": "in",
+     "source": "PHOTO",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "test/box-test.js x14"
     },
     {
      "what": "Extra cards for orchard play",
      "published": 8,
      "ours": 8,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "same spaces as our cards 2 to 9 with a tree sign; no picture shows them",
+     "state": "in",
+     "source": "PHOTO",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "test/box-test.js x14"
     },
     {
      "what": "Aid sheet",
@@ -1846,15 +1846,15 @@
      }
     },
     {
-     "what": "Spaces, bonus icons and points of steward card 1",
-     "published": 1,
-     "ours": 1,
+     "what": "Spaces, signs and points of the 17 steward cards",
+     "published": 17,
+     "ours": 17,
      "state": "in",
      "source": "PHOTO",
-     "note": "read; the other 16 cards are ours, see the rows above",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "test/box-test.js x14"
     }
    ],
    "rules": [

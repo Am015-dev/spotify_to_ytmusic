@@ -2,7 +2,7 @@
 (function (V) {
   var LET = { C: 'castle', M: 'mine', K: 'know', B: 'bld', P: 'pas', S: 'ship' };
   function cardOf(no) { return V.SCARDS[no > 9 ? no - 8 : no]; }
-  V.stewCard = function (no) { var c = cardOf(no); return { no: no, spaces: c[0].split('').map(function (l) { return LET[l]; }), pts: c[1], crest: c[2], stone: c[3], sell: c[4], tree: no > 9 ? 0 : -1 }; };
+  V.stewCard = function (no) { var c = cardOf(no); return { no: no, spaces: c[0].split('').map(function (l) { return LET[l]; }), pts: c[1], crest: c[2], stone: c[3], sell: c[4], trees: V.STREES[no] || [] }; };
   function open(c) { return c.on.map(function (t, i) { return t ? -1 : i; }).filter(function (i) { return i >= 0; }); }
   V.stewSetup = function (G, p, shuffle) {
     var B = G.box, deck = shuffle(G, B.x13 ? [1, 10, 11, 12, 13, 14, 15, 16, 17] : [1, 2, 3, 4, 5, 6, 7, 8, 9]), k = deck.findIndex(function (n) { return V.stewCard(n).spaces.indexOf('castle') >= 0; }), a = deck.splice(k, 1)[0], b = deck.pop();
@@ -68,13 +68,16 @@
           for (var o = 0; o < 2; o++) { var ci = o ? 1 - sel : sel, c = S.cards[ci]; if (!c) continue; var C = V.stewCard(c.no), fit = open(c).filter(function (i) { return S.res[C.spaces[i]].length; }).sort(function (a, b) { return S.res[C.spaces[b]].length - S.res[C.spaces[a]].length || a - b; })[0]; if (fit != null) { var z = S.res[C.spaces[fit]].pop(); put(ci, fit, z); return effect(z); } }
       }
     }
-    function signs() { var L = done; done = []; L.forEach(function (x) { var C = V.stewCard(x[0]); if (C.sell === x[1]) sell(); if (C.tree === x[1] && G.orow) { var n = G.orow.length, k0 = n === 6 ? G.white - 1 : Math.floor((G.white - 1) / 2); for (var k = 0; k < n; k++) { var q = (k0 + k) % n; if (G.orow[q]) { G.orow[q] = null; p.trees++; ev.push({ e: 'stewtree', p: s, from: 'row', slot: q }); break; } } } }); }
+    function signs() { var L = done; done = []; L.forEach(function (x) { var C = V.stewCard(x[0]); if (C.sell === x[1]) sell(); if (C.trees.indexOf(x[1]) >= 0 && G.orow) { var n = G.orow.length, k0 = n === 6 ? G.white - 1 : Math.floor((G.white - 1) / 2); for (var k = 0; k < n; k++) { var q = (k0 + k) % n; if (G.orow[q]) { G.orow[q] = null; p.trees++; ev.push({ e: 'stewtree', p: s, from: 'row', slot: q }); break; } } } }); }
+    function spot(kind, len) {   /* where on the board the newest tile of a row lies: the tiles laid at the start have their own places */
+      var pre = (G.box.x14a && V.SPREa[kind] || []).concat(G.box.x14b && V.SPREb[kind] || []), free = []; for (var i = 0; i < V.SSPACES[kind]; i++) if (pre.indexOf(i) < 0) free.push(i); return free[len - 1 - pre.length];
+    }
     function finish() {   /* full cards score, their tiles move to the board; a colour filled there takes its bonus */
       for (var guard = 0; guard < 6; guard++) {
         var ci = [0, 1].filter(function (i) { return S.cards[i] && !open(S.cards[i]).length; })[0]; if (ci == null) return;
         var c = S.cards[ci], C = V.stewCard(c.no), extra = 0; ev.push({ e: 'stewcard', p: s, no: c.no }); score(C.pts[S.tier], 'card');
         c.on.forEach(function (t, i) { var kind = C.spaces[i], L = S.board[kind]; L.push(t);
-          if (G.box.x14d && (V.SFREE[kind] || []).indexOf(L.length - 1) >= 0) extra++;
+          if (G.box.x14d && (V.SFREE[kind] || []).indexOf(spot(kind, L.length)) >= 0) extra++;
           if (L.length === V.SSPACES[kind]) { var r = G.colTaken[kind] || 0; G.colTaken[kind] = r + 1; score(V.COLOUR_BONUS[Math.max(2, G.n)][r] || 0, 'colour'); } });
         if (C.stone && G.box.x4) { S.stones++; if (S.stones === 2) score(V.PHASE_BONUS[Math.min(4, G.phase)], 'stones'); if (S.stones === 3) { var k3 = G.stoneTaken = (G.stoneTaken || 0) + 1; score(V.COLOUR_BONUS[Math.max(2, G.n)][k3 - 1] || 0, 'stonebonus'); } }
         if (C.crest && G.crests) for (var k = 0; k < 6; k++) { var d = (G.white - 1 + k) % 6 + 1; if (G.crests[d].length) { var id = Math.min.apply(null, G.crests[d]); G.crests[d].splice(G.crests[d].indexOf(id), 1); S.crests.push(id); ev.push({ e: 'crest', p: s, id: id, from: d }); break; } }

@@ -55,24 +55,24 @@ const BXP = (() => {
     if (p === 'ob') return { n: V.SEATNAME[n] + ' orchard', ty: 'Orchard board', pic: `<span class="vbboard" style="border-color:${V.SEATCOL[n]}">${V.TERR.map(x => `<i>${x[0]}</i>`).join('')}</span>`, x: V.TCELL.length + ' spaces on ' + V.TERR.length + ' terraces in ' + V.TERRLAYER.length + ' layers. A full layer gives a fruit bonus tile.' };
     if (p === 'tr') { const x = V.TERR[n]; return { n: 'Terrace ' + (n + 1), ty: V.LAYERNAME[V.TERRLAYER.findIndex(l => l.indexOf(n) >= 0)] + ' layer', pic: row([`<span class="vbnum">${x[0]}</span>`, gainPic(x[3]).outerHTML, gainPic(x[4]).outerHTML]), x: 'A ' + x[0] + ' plants here. One space: ' + V.GAIN[x[3]].toLowerCase() + '. The other: ' + V.GAIN[x[4]].toLowerCase() + '.' }; }
     if (p === 'bd') return { n: 'Steward board', ty: 'Two sides', pic: row(V.SKINDS.map(c => hx(c, V.SSPACES[c]))), x: 'Spaces for its tiles: ' + V.SKINDS.map(c => V.COLNAME[c].toLowerCase() + ' ' + V.SSPACES[c]).join(', ') + '. On the second side some spaces give it another tile.' };
-    if (p === 'sc') { const c = V.stewCard(n); return { n: 'Steward card ' + n, ty: n > 9 ? 'For orchard play' : 'Its plan', pic: row(c.spaces.map((k, j) => hx(k, j === c.tree ? 'T' : j === c.sell ? '$' : ''))),
+    if (p === 'sc') { const c = V.stewCard(n); return { n: 'Steward card ' + n, ty: n > 9 ? 'For orchard play' : 'Its plan', pic: row(c.spaces.map((k, j) => hx(k, c.trees.indexOf(j) >= 0 ? 'T' : j === c.sell ? '$' : ''))),
       x: 'Build ' + c.spaces.map(k => V.COLNAME[k].toLowerCase()).join(', ') + '. Full card: ' + c.pts.join(', ') + ' points for gentle, middle, heavy.' + (c.crest ? ' It takes a crest, with crests on.' : '') + (c.stone ? ' It lays a stone, with boundary stones on.' : '') + (c.sell >= 0 ? ' The $ space sells.' : '') + (c.tree >= 0 ? ' The T space plants trees.' : '') }; }
     return { n: 'Aid sheet', ty: 'The steward in short', pic: `<span class="vbsheet">${seq(5).map(() => '<i></i>').join('')}</span>`, x: 'It has two cards. The white die picks one, its own die picks a stall, and it takes the first tile that fits. A full card scores. It also sells, buys in the back lane and wins colour bonuses. It hires nobody and reads no lore. At the end it scores 4 a lore tile, 1 a crate, silver and reserve tile, 2 a tile on open cards. You need more points than it has.' };
   }
   const box = (b, book, o) => { const B = V.BOXBY[b] || {}; return Object.assign({ b, n: B.name, d: B.line, k: WAYS.indexOf(b) < 0 && b !== 'base' ? [b] : null, book, what: 'pieces', groups: () => GR[b]().filter(x => x.ids.length) }, o || {}); };
   const way = how => ({ inL: 'a way to play', inT: how });
   const C = { boxes: [
-    box('base', 228, { n: 'Base box', d: 'Tiles, goods, bonus tiles and the first ten estates.', p: '6 market stalls, the back lane, the season, round, banner and points tracks, 9 dice, 24 silver coins and 26 worker markers. Silver and workers never run out in the game.', print: 'How many animals each pasture tile shows is not public: the split of 2, 3 and 4 is ours.' }),
+    box('base', 228, { n: 'Base box', d: 'Tiles, goods, bonus tiles and the first ten estates.', p: '6 market stalls, the back lane, the season, round, banner and points tracks, 9 dice, 24 silver coins and 26 worker markers. Silver and workers never run out in the game.', }),
     box('x1', 8), box('x2', 4), box('x3', 1),
-    box('x4', 10, { print: 'Only estate 23 has a public plan. The edges of some others are seen in pictures; estates 24 to 30 are our own plans.' }),
+    box('x4', 10),
     box('x5', 9), box('x6', 5), box('x7', 1),
-    box('x8', 12, { print: '9 road tiles are as printed; 3 are our own.' }),
+    box('x8', 12),
     box('x9', 4, way('choose 4 players and "2 v 2, one estate"')),
-    box('x10', 2, Object.assign(way('choose Solo and "River land"'), { print: 'The harder river land is our own plan.' })),
+    box('x10', 2, Object.assign(way('choose Solo and "River land"'))),
     box('x11', 18),
-    box('x12', 22, { print: '12 castle figures of the printed 16 are not drawn: we have 4 shapes, and every built keep still gets one. Most of estate 22 is our own plan.' }),
+    box('x12', 22, { print: '12 castle figures of the printed 16 are not drawn: we have 4 shapes, and every built keep still gets one.' }),
     box('x13', 79, { p: 'Also one stall row for trees, one tree store and one draw bag.' }),
-    box('x14', 19, Object.assign(way('choose a paper steward with the players'), { print: 'Card 1 is as printed; the other 16 cards and the free-turn spaces are our own.' }))
+    box('x14', 19, Object.assign(way('choose a paper steward with the players')))
   ], card, title: () => !$('#start').hidden, get: k => !!BOXSET[boxKey(k)], put: (k, v) => { if (v) BOXSET[boxKey(k)] = 1; else delete BOXSET[boxKey(k)]; }, save: boxSave,
     render: () => { if (!$('#start').hidden) showTitle(); else if (G) render(); }, play: () => showSetup() };
   return GXBOX(C);

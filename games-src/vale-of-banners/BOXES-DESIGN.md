@@ -1,7 +1,7 @@
 # Vale of Banners: how the add-on boxes are built (data and engine rules)
 
 Source marks: READ = read space by space from public pictures of the rule books or an online version, checked with the counts; MATH = follows from numbers in the book;
-OURS = not public, our own design under the published rule. Rule text: EXPANSION-RULES.md. Original names never appear here.
+Rule text: EXPANSION-RULES.md. Original names never appear here.
 
 ## 1. Switches
 `G.box` = `{x8: 1, ...}`, only the switched-on boxes, from `newGame({box})`. All off = `{}` and the game is move for move the same as before (`test/golden-test.js`): any extra
@@ -25,12 +25,12 @@ Die numbers are V.NUMS unless given. Our numbers: 1-9 first printing, 10 the ext
 | 19 | x3 | BPBC PPPKM CPMSMB KKBSSBS KBBKBS BPBKC CBBS | READ |
 | 20 | x7 | BBBC CBBMM KKPMKK SSPBKPP BSBPPC BCSBB BSSK, own numbers 2543 61654 543123 6123541 254612 61256 3413 | READ |
 | 21 | x12 | CMMS CBBMS BBBKBP BBCPBBP SPPKCP KBBKS KSKS | READ |
-| 22 | x12 | KKBB KSMCB MSCMSB CPBBSSB KBBSKP KBPCP BBPP | OURS (edge READ: `??BB ???CB ????SB ?????SB ????KP ???CP ??PP`) |
+| 22 | x12 | rows in `content/x12.json` | READ |
 | 23 | x4 | CBBC KKKKK SPBBSP BSBBBPM BSBBPM CSKPC MSPB | READ |
-| 24-30 | x4 | seven more, found by `tools/make-estates.js` with fixed counts, no field over 8; the visible right edges of 26, 27 and 30 are kept | OURS (edges READ) |
+| 24-30 | x4 | rows in `content/x4.json` | READ |
 | 31, 32 | x9 | the two sides of the team estate, section 5 | READ |
 | 33 | x10 | the first solo estate, section 6 | READ |
-| 34 | x10 | the harder solo estate | OURS |
+| 34 | x10 | the harder solo estate: `content/x10.json`; each landing links only the spaces its river runs to | READ |
 Visible edges, `?` = unknown: 26 `???B ???BB ?????B ?????KK ????BK ???KB ??KC`; 27 `??KK ???SB ????SC ?????BM ????BB ????B ??CB`; 30 `??KM ???KS ????BC ?????PP ????BC ???KB ??SM`.
 
 `V.MAPS` stays an array with index = number - 1 (no holes since x12 is in). Every map gets `cells`-like data as now plus `box`, `w`, `h`, `cx`, `cy` (size and middle in space widths / rows) for drawing.
@@ -42,10 +42,8 @@ double-sided board (pairs OURS: 2-3, 4-5, 6-7, 8-9, 10 with 1), takes the side w
 
 ## 4. Pedlar's road (x8), 12 tiles of 3 spaces, `[number, reward]`
 Rewards: bld (take a building from a stall), kmc (keep, mine or lore), ps (barge or pasture), hall (build one stored tile), die (free action like a keep), wk (4 workers), sil (2 silver), vp (4 points),
-sell (sell one kind), load (load all crates of one stall, no step on the banner track).
-1 `2 bld, 4 kmc, 1 wk` · 2 `6 vp, 3 sil, 4 load` · 3 `4 hall, 3 kmc, 2 wk` · 4 `4 wk, 1 load, 6 bld` · 5 `3 hall, 5 vp, 6 ps` · 6 `3 wk, 5 kmc, 2 die` · 7 `4 die, 1 vp, 2 ps` · 8 `1 sil, 6 die, 5 bld`
-· 9 `5 sell, 2 kmc, 3 vp` (1-9 READ, from three printings; the older ones print crate colours, the key colour = number is on the crates) · 10 `1 ps, 3 sell, 6 sil` · 11 `2 hall, 5 die, 4 sil` · 12 `1 bld, 6 hall, 5 ps` (10-12 OURS:
-the nine known tiles use every number 4 or 5 times and every reward at most 4 times; the three fill it up to 6 of each number and 4 of each reward).
+sell (sell one kind; the sign with the crates).
+The twelve tiles as printed: `content/x8.json`.
 Engine: `p.road` = tile numbers (5/4/3 each with 2/3/4 players, solo 5), `p.roadN` = crates laid. `sell`: every crate goes on the next space; number equal = the reward at once, in order; road full = the sold pile.
 `p.sold` and `p.kinds` count as before. Chosen order (option x8o): `{k:'road', i, to}` moves a tile while nobody has moved yet; computers sort theirs so that the kinds they hold come first.
 
@@ -105,7 +103,6 @@ Both effects in the order I choose (`{t:'pair'}`). A full layer = one bonus tile
 
 ## 10. Paper steward (x14)
 Board READ: 6 pastures, 3 mines, 4 keeps, 12 buildings, 6 barges, 6 lore; reserve: one pile for each colour and one for wild tiles. Cards: number, spaces in reading order, points gentle/middle/heavy, crest sign c, stone sign s, `$` = sells when covered.
-1 `M C K` 8/12/16 c (READ) · 2 `B B P S` 14/18/22 s · 3 `C B S B` 14/18/22 c · 4 `P P M B$` 14/18/22 s · 5 `K S B P` 14/18/22 c · 6 `C K B S$ B` 18/23/28 s · 7 `S P B K` 14/18/22 c · 8 `C M B P K` 18/23/28 s · 9 `B K$ B S` 14/18/22 c
-(2-9 OURS: the picture shows only parts of two more cards and the points 14/18/22; ours use up exactly the 37 spaces of the board). 10-17 with orchards = 2-9 with a sign `o` (takes a double) on the first space.
-Side 2 of the board OURS where the free turns lie: the second pasture, the third building, the second barge and the second lore space.
+The card rows above are old; the 17 printed cards are in `content/x14.json` (READ). 10-17 = 2-9 with tree spaces.
+Side 2 of the board READ: free turns at the 5th pasture, 5th and 10th building, 3rd barge, 4th lore space.
 Rules: EXPANSION-RULES.md x14 and "Paper steward: exact order". Modifiers a, b, c, d. In the engine a seat with `stew: {...}`; its whole turn is one move `{k:'stew'}` with one event per step.

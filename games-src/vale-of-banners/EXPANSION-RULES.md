@@ -40,7 +40,7 @@ Pieces: Estate layout 19: 1; plan read from pictures.
 
 ## x4: Boundary stones (2013)
 
-Pieces: Stone estates (23 to 30; the 2019 collection has only 6): 8; Boundary bonus tiles (large, small): 2; places of the stones and estate 23 read, the other seven are ours.
+Pieces: Stone estates (23 to 30; the 2019 collection has only 6): 8; Boundary bonus tiles (large, small): 2; all eight plans read (content/x4.json).
 
 - [replaces] Set-up: estates 1 to 9: everyone gets a random stone estate; boundary bonus tiles laid on the board
 - [adds] Scoring during play: joining two boundary stones with placed tiles scores the season value 10/8/6/4/2
@@ -74,7 +74,7 @@ Pieces: Estate layout 20: 1; plan read from pictures.
 
 ## x8: Pedlar's road (2017)
 
-Pieces: Road tiles of 3 spaces: 12; 27 of the 36 spaces read, 9 ours.
+Pieces: Road tiles of 3 spaces: 12; all 36 spaces read (content/x8.json).
 
 - [adds] Set-up: each player draws road tiles: 5 with 2, 4 with 3, 3 with 4 players, laid in random order (optional: chosen order)
 - [replaces] Sold crates go to the sold pile: they go one by one, left to right, onto the road; a crate whose number matches the space pays that reward at once
@@ -95,7 +95,7 @@ Pieces: Shared team estate sheets (two halves per team, two sides): 4; Shared st
 
 ## x10: Lone steward (2018)
 
-Pieces: Solo estates (beginner side, advanced side): 2; the beginner side read, the harder side ours.
+Pieces: Solo estates (beginner side, advanced side): 2; both sides read (content/x10.json).
 
 - [replaces] Start: 1 silver, 2 workers, 3 goods, no limit on goods kinds
 - [exception] 5 seasons x 5 rounds: 25 rounds with the white die yours to place the crate
@@ -142,7 +142,7 @@ Pieces: Crest tokens, all different: 18.
 
 ## x12: Third-collection extras (2023)
 
-Pieces: Estate layouts 21 and 22: 2; Castle miniatures (look only): 16; Score-marker figures (look only): 4; plan of 21 read from the rule book, of 22 only the right edge is public, the rest is ours.
+Pieces: Estate layouts 21 and 22: 2; Castle miniatures (look only): 16; Score-marker figures (look only): 4; plans of 21 and 22 read (content/x12.json).
 
 - [adds] Set-up: two extra layouts and figures; no rule change
 
@@ -162,7 +162,7 @@ Pieces: Double tiles (two fruit halves): 51; Fruit bonus tiles (6 kinds): 24; Or
 
 ## x14: Paper steward (printed opponent) (2023)
 
-Pieces: Steward board (two sides): 1; Steward cards: 9; Extra cards for orchard play: 8; Aid sheet: 1; board side 1 and card 1 read, the rest ours.
+Pieces: Steward board (two sides): 1; Steward cards: 9; Extra cards for orchard play: 8; Aid sheet: 1; both board sides and all 17 cards read (content/x14.json).
 
 - [adds] Player counts: plays alone against you, or joins a 2 or 3 player game; counts as a player for set-up; moves last at the start
 - [adds] Set-up: own board with one crate of each kind and 1 silver, two open cards (slot 1-4 and 5-6), first card must show a keep; keep tile placed; difficulty of three tiers and optional modifiers A-D

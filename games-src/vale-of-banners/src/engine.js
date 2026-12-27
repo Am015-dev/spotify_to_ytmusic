@@ -3,7 +3,7 @@
 (function (V) {
   /* ---------- geometry: 37 estate spaces, regions (connected same-colour groups) ---------- */
   /* rows = [start, letters, numbers]: start counts half spaces from the middle, '.' = no space */
-  function estate(no, box, rows) {
+  function estate(no, box, rows, links) {
     var CELLS = [], REGIONS = [], AT = {}, M = { no: no, box: box, CELLS: CELLS, REGIONS: REGIONS, COLCOUNT: {}, KEEPS: [] }, mid = (rows.length - 1) / 2, odd = Math.abs(rows[0][0] + mid) % 2;
     rows.forEach(function (row, ri) {
       var r = ri - mid;
@@ -16,6 +16,7 @@
     CELLS.forEach(function (c) {
       [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]].forEach(function (d) { var k = AT[(c.q + d[0]) + ',' + (c.r + d[1])]; if (k != null) c.nb.push(k); });
     });
+    if (links) { M.links = links; links.forEach(function (l) { CELLS[l[0]].nb.push(l[1]); CELLS[l[1]].nb.push(l[0]); }); }   /* a landing and the shore its river runs to */
     CELLS.forEach(function (c) {
       if (c.reg >= 0) return; var reg = { id: REGIONS.length, col: c.col, cells: [] }, st = [c.i]; c.reg = reg.id;
       while (st.length) { var x = st.pop(); reg.cells.push(x); CELLS[x].nb.forEach(function (n) { if (CELLS[n].reg < 0 && CELLS[n].col === c.col) { CELLS[n].reg = reg.id; st.push(n); } }); }
@@ -23,7 +24,7 @@
     });
     /* size and middle for drawing, in spaces */
     var xs = CELLS.map(function (c) { return c.q + c.r / 2; }), lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs); M.w = hi - lo + 1; M.h = rows.length; M.cx = (lo + hi) / 2; if (M.cx) CELLS.forEach(function (c) { c.cx = M.cx; });
-    if (box === 'x10') M.river = CELLS.filter(function (c) { return c.col === 'ship'; }).map(function (c) { return c.i; });   /* the river joins all landings */
+    if (box === 'x10' && !links) M.river = CELLS.filter(function (c) { return c.col === 'ship'; }).map(function (c) { return c.i; });   /* the river joins all landings */
     /* the start keep when nobody chooses: the keep space with the most different colours around it (the middle one on estates 1 and 10 and on the team estate) */
     var kinds = function (k) { var o = {}; CELLS[k].nb.forEach(function (n) { if (CELLS[n].col !== 'castle') o[CELLS[n].col] = 1; }); return Object.keys(o).length * 10 + CELLS[k].nb.length; };
     M.HOME = no === 1 || no === 10 || no === 31 ? AT['0,0'] : M.KEEPS.slice().sort(function (a, b) { return kinds(b) - kinds(a) || a - b; })[0]; M.start = kinds(M.HOME);
@@ -33,8 +34,14 @@
   function plain(rows, nums) { return rows.map(function (w, i) { return [-6 + Math.abs(i - 3), w, nums[i]]; }); }
   V.MAPS = V.LAYOUTS.map(function (layout, mi) { return estate(mi + 1, '', plain(layout, V.NUMS)); });   /* index = number - 1; no hole is ever drawn */
   (V.ESTATES || []).forEach(function (e) { V.MAPS[e[0] - 1] = estate(e[0], e[1], plain(e[2].split(' '), e[3] ? e[3].split(' ') : V.NUMS)); });
-  (V.WIDE || []).forEach(function (e) { V.MAPS[e[0] - 1] = estate(e[0], e[1], e[2]); });
-  V.mapOf = function (p) { return V.MAPS[(p.map || 1) - 1]; };
+  (V.WIDE || []).forEach(function (e) { V.MAPS[e[0] - 1] = estate(e[0], e[1], e[2], e[3]); });
+  V.OLD = {}; (V.OLDPLANS || []).forEach(function (e) { V.OLD[e[0]] = estate(e[0], e[1], plain(e[2].split(' '), V.NUMS)); }); (V.OLDWIDE || []).forEach(function (e) { V.OLD[e[0]] = estate(e[0], e[1], e[2]); });
+  V.mapOf = function (p) { return p.old && V.OLD[p.map] || V.MAPS[(p.map || 1) - 1]; };
+  V.oldSave = function (G) {   /* a game saved before the printed plans and cards: it keeps its estate; the steward's open cards are laid anew */
+    if (G.plans === 2) return G; G.plans = 2; G.P.forEach(function (p) {
+      if (V.OLD[p.map]) p.old = 1; var S = p.stew; if (S) S.cards.forEach(function (c) { if (!c) return; c.on.forEach(function (t) { if (t) S.res[t.t].push(t); }); c.on = V.stewCard(c.no).spaces.map(function () { return null; }); });
+    }); return G;
+  };
   V.SIDES = [[2, 3], [4, 5], [6, 7], [8, 9], [10, 1]];   /* which estates share a board (ours) */
   V.CELLS = V.MAPS[0].CELLS; V.REGIONS = V.MAPS[0].REGIONS; V.HOME = V.MAPS[0].HOME; V.COLCOUNT = V.MAPS[0].COLCOUNT;   /* estate 1 */
 
@@ -50,7 +57,7 @@
     var n = o.n === 1 ? 1 : Math.max(2, Math.min(4, o.n || 2)), box = V.boxClean(o.box, n); if (box.x14) n++;   /* the paper steward takes the last seat */
     var t9 = !!box.x9, teams = n === 4 && (!!o.teams || t9);
     var G = { v: 2, rs: (o.seed == null ? (Date.now() & 0x7fffffff) : o.seed) >>> 0, n: n, nPhases: o.phases || 5, phase: 0, round: 0,
-      seats: [], P: [], depots: {}, goodsAt: {}, black: [], bag: {}, bagB: [], gbag: [], rg: [], white: 1, order: [], ti: 0, pend: [], arrc: 0,
+      plans: 2, seats: [], P: [], depots: {}, goodsAt: {}, black: [], bag: {}, bagB: [], gbag: [], rg: [], white: 1, order: [], ti: 0, pend: [], arrc: 0,
       colTaken: {}, over: false, log: [], noBlack: !!o.noBlack, turn: 0, seq: 0, winner: null, solo: n === 1, teams: teams, sameMap: !!o.sameMap, box: box };
     if (t9) G.t9 = 1; if (box.x10) G.x10 = 1;
     var R = G.rule = o.rule || {};   /* one stop of the journey: {goods, silver, workers: what everybody starts with; gift: {colour: points per tile built}; mine, sale: silver; lane: price; lore: [ids that come up first]} */

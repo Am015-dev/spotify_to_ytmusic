@@ -1,0 +1,19 @@
+{
+ "animalsPerKind": {
+  "lightBacks": [
+   2,
+   2,
+   3,
+   3,
+   4
+  ],
+  "blackBacks": [
+   3,
+   4
+  ],
+  "source": "photo"
+ },
+ "stallSpaces": "the colour of every stall space and back lane space per player count was compared with a picture of the market board: no difference",
+ "estatesCompared": "estates 1 to 9 agree with pictures of the boards",
+ "source": "photo"
+}
