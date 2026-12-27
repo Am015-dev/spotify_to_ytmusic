@@ -181,6 +181,7 @@ function bootDrawers() {
       { id: 'goals', title: 'Round goals', items: PP.DATA.goals.concat(xs('goals')).map(function (g) { return { id: 'goal-' + g.id, name: g.n, count: 1, text: 'Scored at the end of a round: most wins.', tags: ['goal'] }; }) }
     ]; };
     GX.beforeShow(function (id) { if (id === 'gx-refd') GX.refData(cards()); });
-    GX.reference(cards(), { title: 'All cards', label: 'Cards', button: false, picture: function (it, big) { return PP.B[it.id] ? '<div style="position:relative;width:' + (big ? 200 : 52) + 'px;height:' + (big ? 200 : 52) + 'px;border-radius:8px;overflow:hidden" class="bc">' + artHTML('bird-' + it.id) + '</div>' : null; } });
+    // starts empty: beforeShow above fills it on every opening; drawn here it loaded 700 card pictures before the title
+    GX.reference([], { title: 'All cards', label: 'Cards', button: false, picture: function (it, big) { return PP.B[it.id] ? '<div style="position:relative;width:' + (big ? 200 : 52) + 'px;height:' + (big ? 200 : 52) + 'px;border-radius:8px;overflow:hidden" class="bc">' + artHTML('bird-' + it.id) + '</div>' : null; } });
   } catch (e) { }
 }
