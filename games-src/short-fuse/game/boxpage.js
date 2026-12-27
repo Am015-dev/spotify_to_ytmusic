@@ -1,6 +1,6 @@
 // ===================== boxpage.js: "Boxes and cards" (shell/gx-boxes.js): every box, its pieces and every card =====================
 // Ids come from the game's own tables, so each count is a real count; book = the printed number (../coverage.json).
-// The switches are the start page's own (xGet, key sf_boxes2). Every other box (x1-x5) is named as not in the game yet.
+// The switches are the start page's own (xGet, key sf_boxes2). The kit jobs (x5) and the big crowd job (x4) are said as missing.
 const BXP=(()=>{
   const job=n=>'j:'+n,jobs=b=>XBOX.find(x=>x.id===b).jobs.map(job);
   const g=(k,l,ids,extra,note)=>({k,l,ids,extra,note});
@@ -19,9 +19,14 @@ const BXP=(()=>{
   const x=id=>XBOX.find(q=>q.id===id);
   const B=[
     box('base','The base game','Wires, gear, crew and jobs 1 to 66.',null,129,base,{tilesN:nW(['b','r','y']),tiles:tiles(['b','r','y']),
-      p:`Also in the box: the board with its fuse dial, five wire stands, info, validation, red and yellow markers, the equal and not-equal tags, the robot and hero standees and three rule stickers. The rule book is our own rules pages. The five sound jobs are told in our own words. Unsorted-wire, even/odd, count and oxygen tokens work in the game; their printed number is not known. Five sealed surprise boxes and eight bags are packing only: their cards arrive by job number.`}),
-    ...[['x1','Marked reds',1],['x2','Pencil sheets',3],['x3','Two hearts',1],['x4','Big crowd job',48],['x5','Upright kit',11]].map(([b,n,c])=>box(b,n,'Not in the game yet.',null,c,()=>[],
-      {say:'Not in the game yet',inL:'not yet',inT:'not in the game yet'}))];
+      p:`Also in the box: the board with its fuse dial, five wire stands, info, validation, red and yellow markers, the equal and not-equal tags, the robot and hero standees and three rule stickers. The rule book is our own rules pages. The five sound jobs are told in our own words. Unsorted-wire, even/odd, count and oxygen tokens work in the game; there is always one more when a job needs it. Five sealed surprise boxes and eight bags are packing only: their cards arrive by job number.`}),
+    box('x1','Marked reds',x('x1').tx,['x1'],1,()=>[g('j','Job cards',jobs('x1'))],{what:'job card',p:'It uses only base box pieces.'}),
+    box('x2','Pencil sheets',x('x2').tx,['x2'],3,()=>[g('j','Job cards',jobs('x2')),g('sh','Pencil sheets',Object.keys(SHEETS).map(k=>'sh:'+k),true,'The printed numbers. Y is the yellow pair.')],{what:'job cards',p:'The pencil is yours: you tap the boxes on the screen.'}),
+    box('x3','Two hearts',x('x3').tx,['x3'],1,()=>[g('j','Job cards',jobs('x3'))],{what:'job card',p:'Also two heart-shaped position tokens.'}),
+    box('x4','Big crowd job','For 12 to 30 people at several tables.',null,48,()=>[],{say:'Not in the game yet',inL:'not yet',inT:'not in the game yet',
+      p:'Not in the game yet. Three or more tables play at the same time around one shared dial, with a coordinator. This game has one table of five.'}),
+    box('x5',x('x5').nm,'Two end wires for jobs 1 to 66. The kit\'s own 11 jobs are not in yet.',['x5'],11,()=>[],{say:`${nW(['b','r','y','e'])} of 72 wire tiles, 0 of 11 job cards`,tilesN:nW(['b','r','y','e']),tiles:tiles(['b','r','y','e']),
+      p:'In: standing wires, both end wires and their two levels. Pick the level under More on the start page. Not in the game yet: the 11 kit jobs, because their cards are not public. The page deals, so there are no draw bags.'})];
   // ---- one card
   const face=(cls,h)=>`<span class="bxf ${cls}">${h}</span>`;
   const pic=id=>typeof SF_ART!=='undefined'&&SF_ART[id]?`<img src="${SF_ART[id]}" alt="">`:'';
@@ -39,6 +44,6 @@ const BXP=(()=>{
     const M=MISSIONS[k],chips=ruleChips(+k);return {n:k+'. '+M.nm,ty:'Job card'+(M.audio||hasRule(+k,'timer')?', timed':''),x:M.text,y:chips.map(c=>[c[1],c[2]]),
       face:face('job',`<b>${k}</b>${(chips.length?chips:[['check']]).slice(0,3).map(c=>ico(c[0])).join('')}`)}}
   let was=Object.assign({},xGet());
-  return GXBOX({boxes:B,card,tilesL:'Wires',get:k=>xOn(k),put:(k,v)=>{const o=xGet();if(!v)delete o[k];else if(!o[k])o[k]=1},
+  return GXBOX({boxes:B,card,tilesL:'Wires',get:k=>xOn(k),put:(k,v)=>{const o=xGet();if(!v)delete o[k];else if(!o[k])o[k]=k==='x5'?2:1},
     save:()=>{lsSet(X_KEY,xGet());const fresh=XBOX.filter(b=>b.jobs&&xOn(b.id)&&!was[b.id]);if(fresh.length===1&&UI.setup)UI.setup.job=fresh[0].jobs[0];was=Object.assign({},xGet());if(UI.setup)fixSetup()},
     title:()=>!$('#start').hidden,render:()=>{if(!$('#start').hidden)renderStart()},play:()=>{const b=$('#start [data-a="start"]');if(b)b.click()}})})();

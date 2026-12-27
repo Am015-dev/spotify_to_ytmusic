@@ -1,0 +1,147 @@
+{
+ "box": "x4",
+ "printed": 48,
+ "in_source": 0,
+ "source": "the publisher's free print-and-play file, 12 pages, version 1.0",
+ "cards": [
+  {
+   "key": "instructions",
+   "copies": 1,
+   "effect": "a coordinator makes balanced tables of 3-5 (12 to 30 people), picks the level, reads the job aloud, starts all tables together, runs the shared dial, calls out secured fuses, counts explosions"
+  },
+  {
+   "key": "job card",
+   "copies": 4,
+   "red": 1,
+   "yellow": 0,
+   "effect": "normal set-up at each table; equipment 6 and 9 are swapped if drawn; special cards = players: take the 12 fuse cards first, fill up with random two-value cards, shuffle, deal as many to each table as it has players, face up; one marker on each number 1-12 of every board"
+  },
+  {
+   "key": "fuse card",
+   "copies": 12,
+   "values": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "unlock": "a cut pair of its value",
+   "effect": "when its own table has cut all four of the value: dial back 1, called out, all tables take that marker off. Before that, another table that cuts all four of the value must push the dial on 1; after that nothing happens"
+  },
+  {
+   "key": "two-value card",
+   "copies": 18,
+   "pairs": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   "unlock": "a cut pair of each of the two values",
+   "effect": "any time: shared dial one step on or back, your choice"
+  },
+  {
+   "key": "shared dial",
+   "copies": 1,
+   "forward_to_end_mark": 4,
+   "back_to_end_mark": 2,
+   "effect": "every miss at any table: on 1. Reaching or passing an end mark on either side = one explosion counted, play goes on"
+  },
+  {
+   "key": "markers",
+   "copies": 12,
+   "note": "per table, brought by the players"
+  }
+ ],
+ "score": {
+  "0-4": "best",
+  "5-10": "good",
+  "11-15": "fair",
+  "16+": "poor"
+ },
+ "explosions": "1 for each red cut, 1 for each time the dial reaches or would pass an end mark",
+ "levels": [
+  "first time: special cards before the opening tokens",
+  "practised: after them",
+  "experts: after them, and 2 yellow wires more at each table"
+ ],
+ "unknown": [
+  "where the dial stands after an explosion"
+ ]
+}

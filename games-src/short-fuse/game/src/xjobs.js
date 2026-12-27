@@ -1,7 +1,7 @@
 // ===================== Short Fuse: the add-on boxes (extra jobs 67-71, end wires) =====================
 // Data and rule handlers only; the engine calls them like any other job rule. With every switch off nothing here is reachable:
 // the start screen offers these jobs only when their box is on (xui.js), and jobs 1-66 never read this file.
-// Rules and sources: ../EXPANSION-RULES.md. All grids and names are our own.
+// Rules and sources: ../EXPANSION-RULES.md. The sheets of 68-70 are the printed ones (../content/x2.json); names and words are ours.
 const XBOX=[{id:'x1',nm:'Marked reds',jobs:[67],tx:'Two reds on every stand, their numbers beside it. No yellows.'},{id:'x2',nm:'Pencil sheets',jobs:[68,69,70],tx:'The crew ticks a shared sheet. It moves the fuse or says what may be cut.'},{id:'x3',nm:'Two hearts',jobs:[71],tx:'For exactly two players. Point only at the stand with the heart.'},
   {id:'x5',nm:'Upright kit',lv:['Upright wires','End wires','Live ends']}];
 function xJob(n,o,i){MISSIONS[n]=Object.assign({n,pl:[2,3,4,5],blue:12,red:null,yel:null,two:{},dial:'players',eq:{},chars:'standard',chEx:[],timer:null,rules:[],info:'std',tok:'num',audio:false},o,i)}
@@ -13,22 +13,22 @@ RH.markedReds={setup(){G.ms.redm={moved:0};G.markers.red=[];
     lg('Two reds sit on every stand. Their numbers lie beside it.')},
   pub(){return G.ms.redm}};
 // ---------- 68, 69, 70: one shared sheet and a pencil. A cut pair ticks one box of its number, all four at once tick two ----------
-// Our own sheets (Y = the yellow pair). dial: 13 pairs; fx +1 burns a step, -1 turns the fuse back, 0 nothing. rows: five rows of five, left to right.
-// links: 13 pairs around a start; cup / bonus = the pairs a break cup or an extra link hangs on.
-const SHEETS={dialGrid:{cells:[[1,4],[4,7],[7,10],[10,'Y'],['Y',3],[3,6],[6,9],[9,12],[12,2],[2,5],[5,8],[8,11],[11,1]],fx:[1,-1,1,-1,0,1,-1,1,-1,1,-1,1,-1]},
-  leftRight:{cells:[[4,9,1,11,6],[8,2,12,5,10],[6,11,3,'Y',7],[1,10,5,8,3],[12,7,4,2,9]]},
-  linkMap:{cells:[[1,6],[6,11],[11,3],[3,8],[8,'Y'],['Y',5],[5,10],[10,2],[2,7],[7,12],[12,4],[4,9],[9,1]],cup:[1,4,7,10],bonus:[2,6,11]}};
+// The printed sheets (Y = the yellow pair). dial: 13 pairs; fx +1 burns a step, -1 turns the fuse back, 0 nothing. rows: five rows of five, left to right.
+// links: 13 pairs clockwise around a start; cup / bonus = the pairs a break cup or an extra link hangs on. One more cup hangs on no pair: it takes a link of its own.
+const SHEETS={dialGrid:{cells:[[1,'Y'],[2,12],[3,11],[4,10],[5,9],[6,8],[7,7],[8,1],[9,2],[10,3],[11,4],[12,5],['Y',6]],fx:[1,-1,1,-1,1,-1,0,1,-1,1,-1,1,-1]},
+  leftRight:{cells:[[1,12,8,2,'Y'],[6,2,11,7,3],[10,7,3,10,6],[5,11,8,4,9],[12,4,1,9,5]]},
+  linkMap:{cells:[[3,9],[5,6],[1,11],[5,12],[2,10],[6,7],[2,8],[4,11],[7,9],['Y','Y'],[3,10],[1,12],[4,8]],cup:[1,6,10],bonus:[4,8,12]}};
 xJob(68,{red:{m:'exact',n:1},yel:{m:'exact',n:4}},{nm:'Tug of War',rules:[{k:'dialGrid'}],
   text:'A sheet of 13 pairs. Cut two wires of a number and tick one of its two boxes. A full pair moves the fuse at once: six burn a step, six turn it back, one does nothing. Turned back past its start, the bomb goes off too.'});
 xJob(69,{red:{m:'exact',n:1},yel:{m:'exact',n:2}},{nm:'Left to Right',rules:[{k:'leftRight'}],
   text:'Five rows of five boxes. Only a number that is next in some row may be cut: the first open box from the left. A full row opens a break cup, one is open from the start. A cup passes your turn to anyone. No number fits and no cup: a step burns.'});
 xJob(70,{red:{m:'exact',n:1},yel:{m:'exact',n:4}},{nm:'Loose Ends',rules:[{k:'linkMap'}],
-  text:'Thirteen pairs around a start. Three links are drawn before the first turn. Only numbers in a linked pair may be cut. A full pair gives its cutter one more link, chosen alone. Some pairs carry a break cup or an extra link.'});
+  text:'Thirteen pairs around a start. Three links are drawn before the first turn. Only numbers in a linked pair may be cut. A full pair gives its cutter one more link, chosen alone. Some pairs carry a break cup or an extra link. One cup stands alone: link it to open it.'});
 const shK=()=>rules().map(r=>r.k).find(k=>SHEETS[k])||null;
 const boxName=v=>v==='Y'?'yellow':String(v);
 // open boxes of v that may be ticked now ({r,c}); all=true: every open box of v
 function shOpen(k,S,v,all){const o=[];SHEETS[k].cells.forEach((row,r)=>{const next=S.t[r].indexOf(0);row.forEach((x,c)=>{if(x!==v||S.t[r][c])return;if(all||k==='dialGrid'||(k==='leftRight'?c===next:S.link[r]))o.push({r,c})})});return o}
-function shSetup(k){G.ms.sheet={k,t:SHEETS[k].cells.map(r=>r.map(()=>0)),start:G.dial,cups:k==='leftRight'?1:0,used:0,link:SHEETS[k].cells.map(()=>0)}}
+function shSetup(k){G.ms.sheet={k,v:2,t:SHEETS[k].cells.map(r=>r.map(()=>0)),start:G.dial,cups:k==='leftRight'?1:0,used:0,link:SHEETS[k].cells.map(()=>0)}}
 // ticks boxes and settles what the full rows or pairs do
 function shTick(seat,list){const S=G.ms.sheet,k=S.k,D=SHEETS[k];let fx=0,moved=0,links=0;
   for(const b of list){S.t[b.r][b.c]=1;lg(`${SP(seat).nm} ticks ${boxName(D.cells[b.r][b.c])} on the sheet.`);if(S.t[b.r].includes(0))continue;
@@ -38,12 +38,13 @@ function shTick(seat,list){const S=G.ms.sheet,k=S.k,D=SHEETS[k];let fx=0,moved=0
   if(fx>0)advance(fx,'a full pair');else if(fx<0){if(G.dial-fx>S.start)explode('the fuse was turned back past its start');else rewind(-fx,'a full pair')}
   for(let i=0;i<links;i++)now('drawLink',{seat})}
 function shCut(ev){const S=G.ms.sheet,v=ev.v;if(v==='R'||G.over)return;const all=shOpen(S.k,S,v,true);const need=Math.floor(cutCount(v)/2)-(SHEETS[S.k].cells.flat().filter(x=>x===v).length-all.length);if(need<=0)return;
-  if(need>=all.length){shTick(ev.seat,all);return}const can=shOpen(S.k,S,v);if(can.length<2){shTick(ev.seat,can.length?can:all.slice(0,1));return}
+  if(need>=all.length){shTick(ev.seat,all);return}const can=shOpen(S.k,S,v);if(can.length<2||can.every(b=>b.r===can[0].r)){shTick(ev.seat,(can.length?can:all).slice(0,1));return}
   ask(ev.seat,'tickBox','Tick which box?',can.map(b=>({l:shLabel(S.k,b.r),h:'tickBox',d:{seat:ev.seat,r:b.r,c:b.c}})))}
 function shLabel(k,r){const D=SHEETS[k];if(k==='leftRight')return 'Row '+(r+1);return D.cells[r].map(boxName).join(' + ')+(k==='dialGrid'?[': fuse back',': no change',': fuse burns'][D.fx[r]+1]:D.cup.includes(r)?', cup':D.bonus.includes(r)?', extra link':'')}
 QH.tickBox=d=>shTick(d.seat,[{r:d.r,c:d.c}]);
-AG.drawLink=d=>{const S=G.ms.sheet;ask(d.seat,'drawLink','Tap a pair to link',S.link.map((x,r)=>x?null:{l:shLabel(S.k,r),h:'drawLink',d:{seat:d.seat,r}}).filter(Boolean))};
-QH.drawLink=d=>{G.ms.sheet.link[d.r]=1;lg(`${SP(d.seat).nm} links ${SHEETS.linkMap.cells[d.r].map(boxName).join(' and ')} to the start.`)};
+AG.drawLink=d=>{const S=G.ms.sheet;ask(d.seat,'drawLink',G.phase==='turn'&&!S.lone?'Tap a pair or the cup to link':'Tap a pair to link',S.link.map((x,r)=>x?null:{l:shLabel(S.k,r),h:'drawLink',d:{seat:d.seat,r}}).concat(G.phase==='turn'&&!S.lone?{l:'The lone break cup',h:'drawLink',d:{seat:d.seat,r:LONE}}:null).filter(Boolean))};
+const LONE=13;   // the cup that hangs on no pair
+QH.drawLink=d=>{if(d.r===LONE){G.ms.sheet.lone=1;G.ms.sheet.cups++;lg(`${SP(d.seat).nm} links the lone break cup: it is ready.`,'good');return}G.ms.sheet.link[d.r]=1;lg(`${SP(d.seat).nm} links ${SHEETS.linkMap.cells[d.r].map(boxName).join(' and ')} to the start.`)};
 // break cups: at the start of your turn, pass and name the next player
 const cupTo=seat=>G.ms.sheet.cups>0?G.seats.filter(q=>q.i!==seat&&hasWires(q.i)).map(q=>q.i):[];
 function useCup(seat,next){const S=G.ms.sheet;S.cups--;S.used++;G.tfx.coffee=next;lg(`${SP(seat).nm} takes a break cup; ${SP(next).nm} goes next.`);G.hist.push({seat,kind:'coffee',turn:G.turn});endAction()}
@@ -86,10 +87,11 @@ function ewOK(n){const M=MISSIONS[n];return n<=66&&M.tok!=='false'&&M.tok!=='non
 const shOf=K=>K.ms.dialGrid||K.ms.leftRight||K.ms.linkMap||null;
 function xPlan(K){return !!shOf(K)}
 // what ticking box b is worth in fuse steps or freedom
-function shWorth(K,S,r){const D=SHEETS[S.k];if(S.t[r].filter(x=>!x).length>1)return S.k==='leftRight'?.05:0;
+function shWorth(K,S,r,n){const D=SHEETS[S.k];if(S.t[r].filter(x=>!x).length>(n||1))return S.k==='leftRight'?.05:0;
   if(S.k==='leftRight')return .25;if(S.k==='linkMap')return .4+(D.bonus.includes(r)?.3:0)+(D.cup.includes(r)?.15:0);
   const f=D.fx[r];if(!f)return .1;if(f>0)return K.dial<=1?-BOOM:K.dial>=S.start?-.05:-1.6/(K.dial-1);return K.dial>=S.start?-BOOM:.7}
 function xBonus(K,v,n){const S=shOf(K);if(!S)return 0;const can=shOpen(S.k,S,v);const all=shOpen(S.k,S,v,true);if(!all.length)return 0;
+  if(n===4&&all.length===2&&all[0].r===all[1].r)return shWorth(K,S,all[0].r,2);
   if(n===4&&all.length===2){const a=shWorth(K,S,all[0].r),b=shWorth(K,S,all[1].r);if(S.k==='dialGrid'&&a+b<-BOOM/2){const f=all.map(x=>S.t[x.r].filter(y=>!y).length>1?0:SHEETS.dialGrid.fx[x.r]);const d=K.dial-f[0]-f[1];return d<1||d>S.start?-BOOM:.2}return a+b}
   return Math.max(...(can.length?can:all).map(b=>shWorth(K,S,b.r)))}
 function xCand(K,m){if(m.a!=='cup')return null;const nx=seatsAfter(K,K.seat);return m.next===nx[0]?{m,ev:-.75,p:0,why:'a break cup passes the turn'}:null}
@@ -102,5 +104,5 @@ function xAnswer(K,q,rnd,L,held,pick){if(q.kind==='heartPlace'||q.kind==='heartM
   if(q.kind==='cupOrBurn'){const Z=solve(K,Math.min(L.S,40),rnd),M=sampleMasks(K,Z);let mask=0;for(const v of NUMS.concat(['Y']))if(shOpen(S.k,S,v).length&&!K.fin[v])mask|=1<<CODE(v);return pick(d=>d.next==null?-1:pHolds(M,d.next,mask)+rnd()*.01)}
   if(q.kind==='drawLink'){const Z=solve(K,Math.min(L.S,60),rnd,0,L.ch);const D=SHEETS.linkMap;
     const worth=v=>{if(K.fin[v]||!K.tot[v])return 0;let s=held[v]?bestFor(K,Z,v,null).p+.2:0;for(const st of K.stands)for(const x of st.slots)if(!x.cut&&x.tok.some(t=>t.v===v))s+=.35;return shOpen('linkMap',S,v).length?s*.35:s};
-    return pick(d=>D.cells[d.r].reduce((a,v)=>a+worth(v),0)+(D.cup.includes(d.r)?.2:0)+(D.bonus.includes(d.r)?.4:0)+rnd()*.02)}
+    return pick(d=>d.r===LONE?.1:D.cells[d.r].reduce((a,v)=>a+worth(v),0)+(D.cup.includes(d.r)?.2:0)+(D.bonus.includes(d.r)?.4:0)+rnd()*.02)}
   return null}

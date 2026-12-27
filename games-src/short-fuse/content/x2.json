@@ -1,0 +1,15 @@
+{
+ "box": "x2",
+ "printed": 3,
+ "in_source": 3,
+ "source": "the publisher's free download (three sheets), compared with the same three sheets in the workshop mods; box order: rows from the top; links clockwise from the left of the second line",
+ "cards": [
+  {"job": 68, "key": "dialGrid", "copies": 1, "red": 1, "yellow": 4, "sheet": [[1,"Y"],[2,12],[3,11],[4,10],[5,9],[6,8],[7,7],[8,1],[9,2],[10,3],[11,4],[12,5],["Y",6]], "fx": [1,-1,1,-1,1,-1,0,1,-1,1,-1,1,-1],
+   "effect": "a cut pair ticks one box of its number (cutter's choice), a solo cut of four both; a full row must act: +1 burns a step, -1 turns the fuse back; at the end mark or back past the start for this player count: lost"},
+  {"job": 69, "key": "leftRight", "copies": 1, "red": 1, "yellow": 2, "sheet": [[1,12,8,2,"Y"],[6,2,11,7,3],[10,7,3,10,6],[5,11,8,4,9],[12,4,1,9,5]],
+   "effect": "only the first open box of a row; solo of four needs one of the two first in a row and ticks both; a full row opens a cup, one more is free; nothing fits: burn a step or use a cup (start of turn: pass, name the next player)"},
+  {"job": 70, "key": "linkMap", "copies": 1, "red": 1, "yellow": 4, "sheet": [[3,9],[5,6],[1,11],[5,12],[2,10],[6,7],[2,8],[4,11],[7,9],["Y","Y"],[3,10],[1,12],[4,8]], "cup": [1,6,10], "bonus": [4,8,12], "loneCup": 1,
+   "effect": "after the opening tokens the first player and the next two draw one link each from the start to a pair; only numbers in linked pairs; full pair: its cutter draws one more link alone; cup or bonus on a full pair opens; solo of four needs both boxes linked; no legal cut: burn a step or use a cup"}
+ ],
+ "unknown": ["job 70: one cup hangs on no pair and has a link dot of its own; the sheet does not say how it opens. Ours: an earned link may go to it, not one of the first three"]
+}

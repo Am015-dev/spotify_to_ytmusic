@@ -193,35 +193,35 @@
     },
     {
      "what": "Unsorted-wire X tokens",
-     "published": "not public",
-     "ours": "as needed",
-     "state": "not public",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
      "source": "PHOTO",
-     "note": "count not printed; searched rule book and card scans. Behaviour built (test game/rules-test.js 20, 35)"
+     "note": "5 in the workshop mod (the rule book prints no number); the page never runs out of them. Behaviour built (test game/rules-test.js 20, 35)"
     },
     {
      "what": "Even/odd tokens",
-     "published": "not public",
-     "ours": "as needed",
-     "state": "not public",
+     "published": 22,
+     "ours": 22,
+     "state": "in",
      "source": "PHOTO",
-     "note": "count not printed; same search. Behaviour built (test game/rules-test.js 21)"
+     "note": "11 even and 11 odd in the workshop mods (the rule book prints no number); the page never runs out of them. Behaviour built (test game/rules-test.js 21)"
     },
     {
      "what": "x1/x2/x3 count tokens",
-     "published": "not public",
-     "ours": "as needed",
-     "state": "not public",
+     "published": 21,
+     "ours": 21,
+     "state": "in",
      "source": "PHOTO",
-     "note": "count not printed; same search. Behaviour built (test game/rules-test.js 24)"
+     "note": "8, 8 and 5 in the workshop mods (the rule book prints no number); the page never runs out of them. Behaviour built (test game/rules-test.js 24)"
     },
     {
      "what": "Oxygen tokens",
-     "published": "not public",
-     "ours": "as needed",
-     "state": "not public",
+     "published": 32,
+     "ours": 32,
+     "state": "in",
      "source": "PHOTO",
-     "note": "count not printed; job cards imply at least 30. Behaviour built (test game/rules-test.js 44, 49, 63)"
+     "note": "32 in the workshop mods (the rule book prints no number); the page never runs out of them. Behaviour built (test game/rules-test.js 44, 49, 63)"
     },
     {
      "what": "Mission cards in the open box (1-8)",
@@ -1088,7 +1088,7 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "test game/x-test.js x1-1"
+     "note": "compared with the free card, both sides; test game/x-test.js x1-1"
     },
     {
      "what": "New pieces needed (base pieces only)",
@@ -1161,24 +1161,24 @@
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK",
-     "note": "our own grid, same counts; test game/x-test.js x2-1 x2-2"
+     "source": "PHOTO",
+     "note": "the printed numbers, row by row: content/x2.json, publisher's free sheet, compared with the same sheet in the workshop mods; test game/x-test.js x2-1"
     },
     {
      "what": "Tracking sheet for job 69 (5 rows of 5 boxes, 6 break cups)",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK",
-     "note": "our own grid, same counts; test game/x-test.js x2-8 x2-11"
+     "source": "PHOTO",
+     "note": "the printed numbers, row by row: content/x2.json, publisher's free sheet, compared with the same sheet in the workshop mods; test game/x-test.js x2-1"
     },
     {
      "what": "Tracking sheet for job 70 (13 two-box nodes, 4 break cups, 3 bonus links)",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK",
-     "note": "our own map, same counts; test game/x-test.js x2-14"
+     "source": "PHOTO",
+     "note": "the printed numbers, row by row: content/x2.json, publisher's free sheet, compared with the same sheet in the workshop mods; test game/x-test.js x2-1. One cup hangs on no pair; the sheet does not say how it opens. Ours: an earned link may go to it (x2-19)"
     },
     {
      "what": "Pencil (players supply)",
@@ -1308,7 +1308,7 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "test game/x-test.js x3-1"
+     "note": "compared with the free card; test game/x-test.js x3-1"
     },
     {
      "what": "Heart-shaped position tokens",
@@ -1392,7 +1392,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     },
     {
      "what": "Job card (printed once per table plus one)",
@@ -1400,7 +1400,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     },
     {
      "what": "Value fuse cards, one per value 1-12",
@@ -1408,7 +1408,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     },
     {
      "what": "Two-value wire cards",
@@ -1416,7 +1416,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     },
     {
      "what": "Shared dial with an end mark on both sides",
@@ -1424,7 +1424,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     },
     {
      "what": "Small markers per table, one per value (players supply)",
@@ -1432,7 +1432,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     }
    ],
    "rules": [
@@ -1443,7 +1443,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     },
     {
      "rule": "Each table has its own dial",
@@ -1452,7 +1452,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     },
     {
      "rule": "Set-up per table",
@@ -1461,7 +1461,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     },
     {
      "rule": "Equipment in play",
@@ -1470,7 +1470,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     },
     {
      "rule": "Card unlock",
@@ -1479,7 +1479,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     },
     {
      "rule": "Two-value card effect",
@@ -1488,7 +1488,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     },
     {
      "rule": "Fuse card effect",
@@ -1497,7 +1497,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     },
     {
      "rule": "Cutting the second pair of a value",
@@ -1506,7 +1506,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     },
     {
      "rule": "Difficulty",
@@ -1515,7 +1515,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     },
     {
      "rule": "Lose on red or dial end",
@@ -1524,7 +1524,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     },
     {
      "rule": "Win/lose",
@@ -1533,7 +1533,7 @@
      "state": "missing",
      "test": "",
      "source": "BOOK",
-     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
+     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
     }
    ]
   },
@@ -1541,7 +1541,7 @@
    "id": "x5",
    "name": "Upright wires and end wires kit",
    "year": 2026,
-   "switch": "off: not finished yet (the kit jobs are not public)",
+   "switch": "off by default: end wires for jobs 1-66 are in; the 11 kit jobs are not (their cards are not public)",
    "items": [
     {
      "what": "Replacement upright wire tiles, blue",
@@ -1589,7 +1589,7 @@
      "ours": 0,
      "state": "part",
      "source": "BOOK",
-     "note": "the public rules are on our own page (game/rules.js, page x5); the job part is not public"
+     "note": "the leaflet is on our own page (game/rules.js, page x5), compared line by line in two languages; the job cards are not public"
     },
     {
      "what": "Score sheet",
@@ -1603,9 +1603,9 @@
      "what": "Kit job 1 of 11 (end wires may be swapped by the swap or hook cards)",
      "published": 1,
      "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops. The 11 kit job rows are the only rows for the 11 new job cards (a summary row counted them twice and was removed)"
+     "state": "part",
+     "source": "PHOTO",
+     "note": "set-up side read on a product photo: 1 red, 2 of 3 yellow, both end wires, 0 and 13. The rules side is not shown, so it is not built. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German"
     },
     {
      "what": "Kit job 2 of 11 (end wires must be a player's last cut)",
@@ -1613,7 +1613,7 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+     "note": "only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German"
     },
     {
      "what": "Kit job 3 of 11 (end wires may be swapped by the swap or hook cards)",
@@ -1621,7 +1621,7 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+     "note": "only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German"
     },
     {
      "what": "Kit job 4 of 11 (an orphan wire exists; dual or solo cuts allowed)",
@@ -1629,7 +1629,7 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+     "note": "only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German"
     },
     {
      "what": "Kit job 5 of 11 (some wires lie over others)",
@@ -1637,7 +1637,7 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+     "note": "only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German"
     },
     {
      "what": "Kit job 6 of 11 (holder of both end wires solo cuts them last)",
@@ -1645,7 +1645,7 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+     "note": "only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German"
     },
     {
      "what": "Kit job 7 of 11 (columns of wires; both end wires solo cut last)",
@@ -1653,15 +1653,15 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+     "note": "only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German"
     },
     {
-     "what": "Kit job 8 of 11 (nothing published)",
+     "what": "Kit job 8 of 11 (wires stacked: a wire under another is blocked)",
      "published": 1,
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+     "note": "hints only: probes need free wires, tags go on one row, a sweep also counts blocked wires. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German"
     },
     {
      "what": "Kit job 9 of 11 (an end wire copies a blue value)",
@@ -1669,7 +1669,7 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+     "note": "only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German"
     },
     {
      "what": "Kit job 10 of 11 (wires stand or lie down)",
@@ -1677,7 +1677,7 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+     "note": "only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German"
     },
     {
      "what": "Kit job 11 of 11 (two towers of wires)",
@@ -1685,7 +1685,7 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+     "note": "only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German"
     }
    ],
    "rules": [
@@ -1746,7 +1746,7 @@
      "state": "ours",
      "test": "game/x-test.js x5-6",
      "source": "BOOK",
-     "note": "which jobs is not public; ours: jobs whose own rule picks the number, turns wires round or changes what a token means (32 of 66)"
+     "note": "the leaflet says that some jobs do not allow them but names none; ours: jobs whose own rule picks the number, turns wires round or changes what a token means (32 of 66)"
     },
     {
      "rule": "Multi-wire probes",

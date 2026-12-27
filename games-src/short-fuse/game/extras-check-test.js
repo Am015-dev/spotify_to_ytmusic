@@ -9,8 +9,10 @@ const kind=x=>x.id<48?'b':E.WIRES[x.id].c,val=x=>kind(x)==='b'?(x.id>>2)+1:kind(
 const cuts=G=>{const n={};for(const x of all(G))if(x.cut){const v=val(x);n[v]=(n[v]||0)+1}return n};
 // ---- the sheets themselves
 {const S=X.SHEETS,n=c=>{const o={};c.flat().forEach(v=>o[v]=(o[v]||0)+1);return o};const two=o=>[...Array(12)].every((_,i)=>o[i+1]===2);
- for(const [j,k] of [[68,'dialGrid'],[69,'leftRight'],[70,'linkMap']]){const c=S[k].cells;ok(j+' shape',c.length===JOB[j].rows&&c.every(r=>r.length===JOB[j].wide));ok(j+' each number in two boxes',two(n(c)));ok(j+' yellow boxes = yellow wires / 2',n(c).Y===JOB[j].yel/2);ok(j+' no row twice the same number',c.every(r=>new Set(r).size===r.length))}
- const f=S.dialGrid.fx;ok('68: 6 on, 6 back, 1 still',[1,-1,0].map(x=>f.filter(y=>y===x).length).join()==='6,6,1');ok('70: 4 cups, 3 more links',S.linkMap.cup.length===4&&S.linkMap.bonus.length===3)}
+ for(const [j,k] of [[68,'dialGrid'],[69,'leftRight'],[70,'linkMap']]){const c=S[k].cells;ok(j+' shape',c.length===JOB[j].rows&&c.every(r=>r.length===JOB[j].wide));ok(j+' each number in two boxes',two(n(c)));ok(j+' yellow boxes = yellow wires / 2',n(c).Y===JOB[j].yel/2);}
+ const F={dialGrid:'1Y 2,12 3,11 4,10 5,9 6,8 7,7 8,1 9,2 10,3 11,4 12,5 Y6',leftRight:'1,12,8,2,Y 6,2,11,7,3 10,7,3,10,6 5,11,8,4,9 12,4,1,9,5',linkMap:'3,9 5,6 1,11 5,12 2,10 6,7 2,8 4,11 7,9 YY 3,10 1,12 4,8'};
+ for(const k in F)ok(k+' is the printed sheet',S[k].cells.map(r=>r.join()).join(' ').replace(/1,Y/,'1Y').replace('Y,6','Y6').replace('Y,Y','YY')===F[k].replace(',2,Y',',2,Y'))
+ const f=S.dialGrid.fx;ok('68: 6 on, 6 back, 1 still',[1,-1,0].map(x=>f.filter(y=>y===x).length).join()==='6,6,1');ok('70: 4 cups, 3 more links',S.linkMap.cup.length+1===4&&S.linkMap.bonus.length===3)}
 for(const j in JOB)ok(j+' crew sizes',X.MISSIONS[j].pl.join()===JOB[j].pl.join());
 // ---- one game, checked after each move
 function play(job,np,ew,seed,wild){const D=JOB[job],T=`job ${job} np${np} ew${ew} `;R=seed+1;X.setSeed(seed);X.ai.setAiSeed(seed);X.newGame({np,mission:job,mode:'ai',level:'easy',captain:seed%np,ew,up:ew>0||seed%2,years:job===71&&seed%3===0?1+seed%99:0});let G=X.G;games++;
@@ -32,8 +34,8 @@ function play(job,np,ew,seed,wild){const D=JOB[job],T=`job ${job} np${np} ew${ew
       if(job===68){const fx=done.reduce((a,i)=>a+fxOf(i),0);if(done.length){const want=d0-fx;if(want<1||want>S.start)ok(T+'boom past the end or the start',G.over&&!G.over.win,want);else if(!G.over)ok(T+'full pair moves the fuse',G.dial===want,d0+'>'+G.dial+' fx '+fx)}ok(T+'fuse not past its start',G.over||G.dial<=S.start)}
       if(job===69){S.t.forEach(x=>{const z=x.indexOf(0);if(z>=0&&x.slice(z).some(Boolean))x.gap=1});if(!G.over)ok(T+'cups = 1 + full rows - used',S.cups===1+S.t.filter(x=>!x.includes(0)).length-S.used,S.cups);
         const v=m.a==='dual'||m.a==='solo'?m.v:null;if(v&&v!=='R')ok(T+'first open box of a row',C.some((x,i)=>x[S0.t[i].indexOf(0)]===v),v)}
-      if(job===70){const L=S.link.filter(Boolean).length,f=S.t.map((x,i)=>x.includes(0)?0:1+(X.SHEETS.linkMap.bonus.includes(i)?1:0)).reduce((a,b)=>a+b,0);if(ph==='turn'&&!G.q&&!G.over)ok(T+'links = 3 + full pairs + bonus',L===Math.min(13,3+f),L+' of '+(3+f));
-        if(G.log.slice(0,12).some(l=>/^Vaporiser draws/.test(l.t)))vap=1;ok(T+'only linked pairs are ticked',vap||S.t.every((x,i)=>S.link[i]||!x.some(Boolean)),process.env.DBG&&JSON.stringify([m,q0,G.log.slice(0,6).map(l=>l.t)]));if(!G.over)ok(T+'cups',S.cups===S.t.filter((x,i)=>!x.includes(0)&&X.SHEETS.linkMap.cup.includes(i)).length-S.used);
+      if(job===70){const L=S.link.filter(Boolean).length,f=S.t.map((x,i)=>x.includes(0)?0:1+(X.SHEETS.linkMap.bonus.includes(i)?1:0)).reduce((a,b)=>a+b,0);if(ph==='turn'&&!G.q&&!G.over)ok(T+'links = 3 + full pairs + bonus',L+(S.lone||0)===Math.min(14,3+f),L+' of '+(3+f));
+        if(G.log.slice(0,12).some(l=>/^Vaporiser draws/.test(l.t)))vap=1;ok(T+'only linked pairs are ticked',vap||S.t.every((x,i)=>S.link[i]||!x.some(Boolean)),process.env.DBG&&JSON.stringify([m,q0,G.log.slice(0,6).map(l=>l.t)]));if(!G.over)ok(T+'cups',S.cups===S.t.filter((x,i)=>!x.includes(0)&&X.SHEETS.linkMap.cup.includes(i)).length+(S.lone||0)-S.used);
         const v=m.a==='dual'||m.a==='solo'?m.v:null;if(v&&v!=='R')ok(T+'a linked number',C.some((x,i)=>S0.link[i]&&x.some((y,c)=>y===v&&!S0.t[i][c])),v)}
       if(m.a==='cup')ok(T+'the cup names the next',G.over||G.cur===m.next||G.actor===m.next||G.log.slice(0,8).some(l=>l.t==='— '+G.seats[m.next].nm+"'s turn —"),process.env.DBG&&JSON.stringify([m,s.seat,G.cur,G.actor,G.log.slice(0,6).map(l=>l.t)]))}
     if(job===71&&m.a==='dual')ok(T+'only the stand with the heart',h0[1-s.seat]===m.st,m.st+' heart '+h0);

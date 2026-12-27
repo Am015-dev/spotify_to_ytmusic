@@ -89,7 +89,7 @@ const PAGES=[
   ['line','Jobs 68, 69 and 70. The crew shares one sheet. A cut pair ticks one box of its number, all four at once tick two.'],
   ['row',I('fuse'),'68, Tug of War','A full pair burns a step or turns the fuse back. Past its start is a boom too.'],
   ['row',I('order'),'69, Left to Right','Cut only the first open number of a row. A full row opens a break cup.'],
-  ['row',I('map'),'70, Loose Ends','Cut only numbers linked to the start. A full pair gives one more link.'],
+  ['row',I('map'),'70, Loose Ends','Cut only numbers linked to the start. A full pair gives one more link. One cup stands alone: link it to open it.'],
   ['line','<b>Break cup:</b> pass your turn and name who goes next. Nothing fits and no cup? A step burns.']]},
  {id:'x3',on:()=>xBook('x3'),title:'Extra: two hearts',blocks:[
   ['line','Job 71, for exactly two players. 48 blue, one red, and one yellow dealt to every stand.'],
@@ -113,7 +113,7 @@ const PAGES=[
   ['line','<b>Timed jobs:</b> Pause stops the clock and the crew.'],
   ['line','Keys: Esc closes, F9 shows speed.']]},
  {id:'about',title:'About this version',blocks:[
-  ['line','All 66 jobs and every card of the box are in. Names, pictures and story are ours. Other boxes are not in the game yet.'],
+  ['line','All 66 jobs and every card of the box are in. Names, pictures and story are ours. Extra boxes: Boxes and cards, on the start page.'],
   ['line','House rule: four full rounds without progress end the job.'],
   ['line','<b>Journey:</b> at most stops everyone shows extra wires before the start, and the fuse may be longer. The stop card says so. At stop 10 you are never the stranger.'],
   ['line','Quick jobs use the printed rule: one wire each.']]}];

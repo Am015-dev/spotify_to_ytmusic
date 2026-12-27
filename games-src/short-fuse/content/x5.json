@@ -1,9 +1,24 @@
 {
  "box": "x5",
- "printed": "? (11 kit jobs plus 72 wire tiles)",
- "in_source": 0,
- "cards": [],
+ "printed": "72 wire tiles, 11 kit jobs, leaflet, score sheet, 3 bags",
+ "in_source": 72,
+ "source": "free leaflet (two languages), official answers page, publisher's product photos",
+ "cards": [
+  {
+   "key": "end wires for jobs 1-66",
+   "effect": "sort as 0 and 13, one value of their own, cut together; level 1: like blue, no token on a miss, the owner says what it is; level 2: a wrong number explodes; probes may look for them, only end and red wires hit with another number: level 1 owner points out an end wire, level 2 boom; no note card, no sweep; the damper stops the explosion"
+  },
+  {
+   "key": "kit job 1",
+   "red": 1,
+   "yellow": "2 of 3",
+   "end": 2,
+   "effect": "end wires count 0 and 13 for set-up and for the job; swap and hook cards may move them; rules side ?"
+  }
+ ],
  "unknown": [
-  "set-up and rules of kit jobs 1-11: the kit is in none of the 7 workshop mods searched"
+  "rules side of kit job 1",
+  "set-up and rules of kit jobs 2-11 (hints: ../EXPANSION-RULES.md)",
+  "which of jobs 1-66 do not allow end wires"
  ]
 }

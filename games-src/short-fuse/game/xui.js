@@ -1,11 +1,9 @@
 // ===================== xui.js: the add-on boxes on the page (switches, their jobs, their pieces) =====================
-// The extra jobs (67-71) and the upright kit are switched off (X_NOTYET).
+// The extra jobs (67-71) are open in the job list until switched off on the boxes page; the end wires stay off until picked.
 const X_KEY='sf_boxes2';   // a new key: everybody starts with the extra jobs open once, whatever the old default stored
 const xAll=()=>Object.fromEntries(XBOX.filter(b=>b.jobs).map(b=>[b.id,1]));
 function xGet(){if(!UI.x)UI.x=lsGet(X_KEY,null)||Object.assign(xAll(),lsGet('sf_boxes',{}).x5?{x5:lsGet('sf_boxes',{}).x5}:{});return UI.x}
-// only printed content may be played: the extra jobs and the upright kit are not checked against printed cards, so they are off
-const X_NOTYET=true;
-function xOn(id){return !X_NOTYET&&!!xGet()[id]}
+function xOn(id){return !!xGet()[id]}
 // a rules page is there while its box is on, or while the job on the table came from it (the upright kit: only as that job was dealt)
 function xBook(id){const g=UI.started&&G&&!G.over&&$('#start').hidden?G:null,b=XBOX.find(q=>q.id===id);return b.lv&&g?!!g.up:xOn(id)||!!g&&b.jobs.includes(g.mission)}
 function jobList(){const o=[];for(let n=1;n<=66;n++)o.push(n);for(const b of XBOX)if(b.jobs&&xOn(b.id))o.push(...b.jobs);return o}
@@ -17,7 +15,7 @@ function xSwitches(){const b=XBOX.find(q=>q.lv);return xOn(b.id)?`<div class="xs
 function xToggle(id,v){xGet()[id]=+v;lsSet(X_KEY,xGet());sfx('select');renderStart()}
 // ---------- the pencil sheets (68-70): they lie on the table; when a choice is asked, the boxes themselves glow and are tapped ----------
 const X_ONSHEET={tickBox:1,drawLink:1};
-const X_MAP=[[0,0],[1,0],[2,0],[3,0],[4,0],[4,1],[4,2],[3,2],[2,2],[1,2],[0,2],[0,1],[1,1]];   // 70: column, row of each pair around the start (2,1)
+const X_MAP=[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[5,1],[5,2],[4,2],[2,2],[1,2],[0,2],[0,1],[3,2]];   // 70: column, row of each pair around the start, the lone cup last
 function xSheet(V){const S=shOf(V);if(!S)return '';const D=SHEETS[S.k],q=V.q&&V.q.who===V.seat&&V.q.opts&&X_ONSHEET[V.q.kind]&&!UI.brief?V.q:null;
   const opt=r=>q?q.opts.findIndex(o=>o.d.r===r):-1;
   const node=(r,cls,inner,label)=>{const i=opt(r);return i>=0?`<button class="${cls} glow" data-xq="${i}" aria-label="${esc(label)}">${inner}</button>`:`<span class="${cls}">${inner}</span>`};
@@ -26,9 +24,9 @@ function xSheet(V){const S=shOf(V);if(!S)return '';const D=SHEETS[S.k],q=V.q&&V.
   const cups=n=>pass?`<button class="xcup glow" data-xcup aria-label="Take a break cup: pass and name who goes next">${X_CUP}<b>${n}</b></button>`:`<span class="xcup" title="Break cups">${X_CUP}<b>${n}</b></span>`;
   if(S.k==='dialGrid')h=D.cells.map((p,r)=>{const f=D.fx[r],full=!S.t[r].includes(0);return node(r,'xp'+(full?' full':''),`<span>${p.map((v,c)=>bx(r,c,v,1)).join('')}</span><em class="${f>0?'dn':f<0?'up':''}">${f>0?'−1':f<0?'+1':'0'}</em>`,shLabel(S.k,r))}).join('');
   else if(S.k==='leftRight')h=D.cells.map((p,r)=>{const nx=S.t[r].indexOf(0);return node(r,'xr'+(nx<0?' full':''),p.map((v,c)=>bx(r,c,v,c===nx)).join(''),shLabel(S.k,r))}).join('')+cups(S.cups);
-  else{const P=r=>[X_MAP[r][0]*20+10,X_MAP[r][1]*36+14];
-    h=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${S.link.map((l,r)=>{if(!l)return '';const [x,y]=P(r);return `<path d="M50 50L${x} ${y}" class="${S.t[r].includes(0)?'':'full'}"/>`}).join('')}</svg><span class="xst">Start</span>`+
-      D.cells.map((p,r)=>`<div class="xn" style="left:${P(r)[0]}%;top:${P(r)[1]}%">${node(r,'xp'+(S.t[r].includes(0)?'':' full')+(S.link[r]?' lk':''),p.map((v,c)=>bx(r,c,v,S.link[r])).join('')+(D.cup.includes(r)?X_CUP:D.bonus.includes(r)?'<u>+</u>':''),shLabel(S.k,r))}</div>`).join('')+`<div class="xcups">${cups(S.cups)}</div>`}
+  else{const P=r=>[X_MAP[r][0]*16.6+8.5,X_MAP[r][1]*36+14],L=S.link.concat(S.lone?1:0);
+    h=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${L.map((l,r)=>{if(!l)return '';const [x,y]=P(r);return `<path d="M50 50L${x} ${y}" class="${r===LONE||S.t[r].includes(0)?'':'full'}"/>`}).join('')}</svg><span class="xst">Start</span>`+
+      D.cells.map((p,r)=>`<div class="xn" style="left:${P(r)[0]}%;top:${P(r)[1]}%">${node(r,'xp'+(S.t[r].includes(0)?'':' full')+(S.link[r]?' lk':''),p.map((v,c)=>bx(r,c,v,S.link[r])).join('')+(D.cup.includes(r)?X_CUP:D.bonus.includes(r)?'<u>+</u>':''),shLabel(S.k,r))}</div>`).join('')+`<div class="xn" style="left:${P(LONE)[0]}%;top:${P(LONE)[1]}%">${node(LONE,'xp xlone'+(S.lone?' full':''),X_CUP,'The lone break cup')}</div><div class="xcups">${cups(S.cups)}</div>`}
   return `<div class="jc xs x-${S.k}${q?' ask':''}" ${q?'':'data-gx="missiond" role="button" tabindex="0"'} aria-label="The crew's sheet">${h}</div>`}
 const X_CUP='<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#fff" stroke="#1d1712" stroke-width="2"/><path d="M16 11h2.5a2.5 2.5 0 0 1 0 5H16M7 6c0-2 2-2 2-4M12 6c0-2 2-2 2-4" fill="none" stroke="#1d1712" stroke-width="2" stroke-linecap="round"/></svg>';
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#tb [data-xcup]');if(c&&UI.V.legal){e.stopPropagation();const ms=UI.V.legal.other.filter(m=>m.a==='cup');if(ms.length===1)act(ms[0],UI.V.seat);else if(ms.length)startChoose(ms,false);return}

@@ -243,7 +243,7 @@ html.short #tb #tray{gap:3px;padding:3px 4px}html.short #tb #tray .chip{padding:
 .x-linkMap .xn{position:absolute;transform:translate(-50%,-50%)}.x-linkMap .xp{background:#efe8d3;border-color:#b9ad90;position:relative}.x-linkMap .xp.lk{border-color:var(--wb);background:#fff}.x-linkMap .xp.glow{border-color:#e8681c;background:#ffe2b8}
 .x-linkMap .cup,.x-linkMap .xp u{position:absolute;right:-9px;top:-9px;width:18px;height:18px}.x-linkMap .xp u{background:#1c6b1f;color:#fff;border-radius:50%;text-decoration:none;font:800 16px/17px var(--fb);text-align:center}
 .x-linkMap .xst{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 14px/1 var(--fb);background:#14163a;color:#fff6dc;padding:6px 7px;border-radius:6px}
-.x-linkMap .xcups{position:absolute;left:70%;top:50%;transform:translate(-50%,-50%)}.x-linkMap .xcups .cup{position:static}
+.x-linkMap .xcups{position:absolute;left:70%;top:50%;transform:translate(-50%,-50%)}.x-linkMap .xcups .cup,.x-linkMap .xlone .cup{position:static}
 @media (min-width:1500px) and (min-height:850px){#tb #gear:has(.xs){justify-content:center;gap:14px}#tb #gear .jc.xs{max-width:820px;gap:8px;flex:0 1 auto;margin:0}.xs .xb,.x-leftRight .xr .xb{width:30px;height:30px;font-size:20px;line-height:27px}.x-leftRight .xr .xb.on{line-height:26px}.x-dialGrid em{font-size:17px;line-height:19px}.xs .cup{width:28px;height:28px}.xcup{font-size:20px}
  #tb #gear .jc.xs.x-linkMap,#tb #gear .jc.xs.x-linkMap.ask{height:190px;width:820px;max-width:820px;flex:0 0 820px}.x-linkMap .xst{font-size:18px}}
 #tb #gear .jc.xs b{color:#1d1712}

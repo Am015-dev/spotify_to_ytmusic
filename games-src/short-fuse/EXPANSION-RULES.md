@@ -1,8 +1,8 @@
 # Short Fuse: add-on rules, written before any code
 
 Our own words and our own names (x1-x5, in order of year). Sources are the publisher's own free sheets, rule
-leaflet and answers page, plus shop lists. Printed text and puzzle layouts are not copied: draw our own.
-Rows and states are in `coverage.json`. Every add-on is a switch on the start page (More, Extra boxes). x1-x3 are on by default (their jobs are open in the job list); x5 stays off until picked: not finished yet.
+leaflet and answers page, plus shop lists. Printed text is not copied; the numbers on the sheets are the printed ones.
+Rows and states are in `coverage.json`. Every add-on is a switch on the start page (More, Extra boxes). x1-x3 are on by default (their jobs are open in the job list); x5 (end wires) stays off until picked; its 11 jobs are missing.
 
 **Built (22 Dec): x1, x2, x3 and the public part of x5.** Not built: x4 (needs 12 to 30 people) and the 11 kit jobs of x5 (not public).
 Code: `game/src/xjobs.js` (rules, data, computer crew), `game/xui.js` (page). Tests: `game/x-test.js`, `game/base-same.js`, `game/ew-sim.js`, `game/x-play.js`.
@@ -43,7 +43,7 @@ a solo cut of four ticks two.
 - Solo of four: both boxes must be reachable.
 - No legal cut: dial on 1, or use a cup (as in job 69).
 
-The row contents and the node map are our own design with the counts above (`SHEETS` in `game/src/xjobs.js`). Links always run from the start to a node.
+The rows and the node map are the printed ones (`content/x2.json`, `SHEETS` in `game/src/xjobs.js`). Links always run from the start to a node. One cup hangs on no node: ours, an earned link may go to it.
 Ours: the rewind card cannot be used while the fuse is at its start in job 68; two rows finished by one solo cut are settled together.
 
 ## x3 (2025): pair job 71, exactly 2 players. New: 2 heart-shaped tokens
@@ -70,7 +70,7 @@ dial, 12 small markers per table, one base box per table.
 - No instant loss. The coordinator counts 1 for each red cut and each time the dial reaches or would pass an
   end mark. Score: 0-4 best, 5-10 good, 11-15 fair, 16+ poor.
 - Level: first time, special cards before opening tokens; practised, after; experts, after plus 2 yellow per table.
-- Replaces: player count, the loss rule, the dial. Decision needed: our engine seats 2-5 at one table.
+- Replaces: player count, the loss rule, the dial. Not built, see content/todo.md.
 
 ## x5 (2026): upright wires and end wires kit
 Pieces: 48 + 11 + 11 upright replacement tiles, 2 end wires, 3 draw bags, 11 job cards, one rule/job booklet,
@@ -100,7 +100,7 @@ Official answers only hint:
 | 4 | An "orphan" wire exists; it and the one-star end wire allow dual or solo cuts; swap and hook allowed |
 | 5 | Some wires lie on top of others, so a bad choice can leave a pair uncuttable |
 | 6, 7 | A player holding both end wires solo cuts them, last. 7 has columns; 2 or 4 top wires can be solo cut |
-| 8 | Nothing published |
+| 8 | Wires lie over others: probes need free wires, tags go on one row, a sweep also counts blocked wires |
 | 9 | An end wire copies a blue value (reds/yellows may sit between); for equipment it stays an end wire; a two-stand player does not say which stand has it |
 | 10 | Wires stand or lie; probes only on standing wires; moved wires keep their posture; vaporiser cuts lying ones too |
 | 11 | Two towers; equipment cannot be used on tower wires |
