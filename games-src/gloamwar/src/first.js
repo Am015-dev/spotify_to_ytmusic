@@ -4,7 +4,7 @@ var FG = {};
 FG.on = function () { return !!(window.G && G.first); };
 FG.lift = function () { var i = T2.sel; return i < 0 ? '' : T2.as || G.dice[T2.me()][i]; };
 FG.lit = function (f) { return function () { return FG.lift() === f || f === 'A' && FG.lift() === 'X'; }; };
-FG.idle = function () { return G.phase === 'act' && T2.sel < 0; };
+FG.idle = function () { return G.phase === 'act' && T2.sel < 0 && !T2.lamp; };
 FG.NOTES = [   // id, whose game, when it matters, the line (at most 14 words), the thing it is about (ringed). The first that fits is said, each once
   ['aim', 'D', function () { return G.turn === 1 && G.phase === 'company'; }, 'Bring the relic to the Furnace, or take 4 points of his cities.', '#t2road, #t2goal'],
   ['huntG', 'G', function () { return G.phase === 'hunt'; }, 'Dice you send here hunt the relic. They are missing for your armies.', '#t2wbox'],
