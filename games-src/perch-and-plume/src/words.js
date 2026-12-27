@@ -1,6 +1,6 @@
 // ===================== words.js: what a bird, a bonus card or a goal says, in short plain sentences =====================
 var FOODW = { seed: 'seed', fish: 'fish', berry: 'berry', grub: 'grub', rodent: 'rodent', nectar: 'nectar', any: 'any food' };
-var NESTW = { cup: 'cup', bowl: 'bowl', cavity: 'hole', ground: 'ground', platform: 'platform', star: 'any', wild: 'any', none: 'no' };
+var NESTW = { cup: 'cup', bowl: 'bowl', cavity: 'cavity', ground: 'ground', platform: 'platform', star: 'any', wild: 'any', none: 'no' };
 // the power as one short sentence: "When played: draw 1 card."
 function shortPower(id) {
   var pw = PP.power(id), k = pw.k, x = pw.x || [];
@@ -37,4 +37,6 @@ function bonusLine(p, id) {
   return sc.n + (nx ? ' of ' + nx[0] : '') + ' counted \u00b7 ' + sc.pts + ' pts now' + (nx ? ', ' + nx[1] + ' pts at ' + nx[0] : ', top tier');
 }
 function bonusAdv(p, bid) { var out = null; p.bonus.forEach(function (id) { if (!out && PP.bonusHit(id, B[bid], null)) out = PP.BON[id].n; }); return out; }
-function bonusTiers(bc) { return typeof bc.sc === 'string' ? bc.sc + ' point' + (bc.sc === '1' ? '' : 's') + ' each' : bc.sc.map(function (t) { return t[0] + '+: ' + t[1] + ' pts'; }).join(', '); }
+// the star tells nothing when every bird in sight would carry it
+function starOn(p, id) { return bonusAdv(p, id) && !p.hand.concat(G.tray.filter(Boolean)).every(function (x) { return bonusAdv(p, x); }); }
+function bonusTiers(bc) { return bc.test && bc.test.t === 'nestCols' ? '' : typeof bc.sc === 'string' ? bc.sc + ' point' + (bc.sc === '1' ? '' : 's') + ' each' : bc.sc.map(function (t) { return t[0] + '+: ' + t[1] + ' pts'; }).join(', '); }
