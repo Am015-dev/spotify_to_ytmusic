@@ -543,7 +543,7 @@ var WHR = (function () {
       case 'glide': return 'Discard ' + nm(mv.c);
       case 'glideGain': return mv.o === 'rep' ? '1 reputation' : mv.o === 'appeal' ? '2 appeal' : 'A free kiosk or pavilion';
       case 'trade': return mv.o === 'money' ? '1 X-token for 5 money' : '5 money for 1 X-token';
-      case 'symb': return nm(mv.c) + ': ' + WH.CARD[mv.c].text;
+      case 'symb': var sy = WH.CARD[mv.c]; return nm(mv.c) + ': ' + (sy.says ? sy.says[mv.i] : sy.text);   // only the ability this button uses
       case 'dive': return mv.c ? 'Retire ' + nm(mv.c) + ': 1 conservation' : 'Dive: 3 cards, keep 1 sponsor';
       case 'horse': return 'Take ' + nm(mv.c);
       default: return WH_PUI.describe(G, mv);
@@ -562,7 +562,7 @@ var WHR = (function () {
     var who = (G.seats[e.seat] && G.seats[e.seat].name) || 'Seat ' + (e.seat + 1);
     if (e.what === 'game over') return 'The game is over.';
     var what = String(e.what).replace(/\b(kiosk|pavilion|enc[1-5]|petting|reptile|aviary|tank[25])\b/g, function (m) { return bldName(m); });
-    what = what.replace(/\((afr|ame|asi|aus|eur)\)/g, function (m, k) { return ({ afr: 'Africa', ame: 'Americas', asi: 'Asia', aus: 'Australia', eur: 'Europe' })[k]; }).replace(/\bu([1-3])\b/g, 'university $1');
+    what = what.replace(/\((afr|ame|asi|aus|eur)\)/g, function (m, k) { return ({ afr: 'Africa', ame: 'Americas', asi: 'Asia', aus: 'Oceania', eur: 'Europe' })[k]; }).replace(/\bu([1-3])\b/g, 'university $1');
     if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });
     return who + ' ' + what + (e.why ? ' (' + e.why + ')' : '');
   }

@@ -2,7 +2,7 @@
 (function () {
   if (!window.GXS) return;
   if (GXS.MENU_FONTS) GXS.MENU_FONTS.push('Limelight');   // the poster's own title face, inlined by build.py; the check still proves that it loads
-  var booted = function () { return typeof G !== 'undefined' && typeof startGame === 'function' && typeof UI !== 'undefined' && !!document.querySelector('.tbox,#mat .gate'); };
+  var booted = function () { return typeof LOOK3 !== 'undefined' && /ready|flat/.test(LOOK3.state) && typeof G !== 'undefined' && typeof startGame === 'function' && typeof UI !== 'undefined' && !!document.querySelector('.tbox,#mat .gate'); };
   var later = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, $ = function (s) { return document.querySelector(s); };
   function begin(o) { UI.fast = true; window.ANIM = false; startGame(Object.assign({ hum: 1 }, o)); }
   function corner(eng) { begin({ track: 'canyon', laps: 1, opp: 3, diff: 'normal', seed: 9 }); var c = G.cars[0]; c.pos = T(G).list[1].idx - 5; c.hand = ['4', '4', '3', '4', '2', '1', '3']; c.gear = 2; c.eng = eng; freshVis(); UI.gear = 2; UI.sel = [0, 2]; buildMap(); drawPlan(); return later(300); }
