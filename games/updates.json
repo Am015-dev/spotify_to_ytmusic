@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "tidewake",
+  "title": "Deepwater Perils are back",
+  "items": [
+   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
+   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found",
+   "The gate, the wave, the whirlpool and the five cannons work as printed",
+   "Each has its own switch, under Play or Boxes and cards",
+   "Three lessons show how they work"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "nebula-aces",
   "title": "Five more missions, and Fly works on the phone",
   "items": [
@@ -410,19 +423,6 @@
    "Five new zoo maps, as printed",
    "The Sea Wing box is complete: switch it on under Boxes and cards",
    "Several cards corrected to the printed ones"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "tidewake",
-  "title": "Deepwater Perils are back",
-  "items": [
-   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
-   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found",
-   "The gate, the wave, the whirlpool and the five cannons work as printed",
-   "Each has its own switch, under Play or Boxes and cards",
-   "Three lessons show how they work"
   ],
   "check": ""
  },
