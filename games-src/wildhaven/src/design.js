@@ -125,7 +125,7 @@ var WHD = (function () {
   }
 
   // ---------------------------------------------------------------- rival narration: one plain sentence per rival action
-  var CONT = { afr: 'Africa', ame: 'the Americas', asi: 'Asia', aus: 'Australia', eur: 'Europe' };
+  var CONT = { afr: 'Africa', ame: 'the Americas', asi: 'Asia', aus: 'Oceania', eur: 'Europe' };
   function narrate(G, who, ents, lines) {
     var w = ents.map(function (e) { return String(e.what); }), find = function (re) { for (var i = 0; i < w.length; i++) { var m = w[i].match(re); if (m) return m; } return null; };
     var ap = find(/^\+(\d+) appeal/), apS = ap ? ' (+' + ap[1] + ' appeal)' : '', m;

@@ -32,6 +32,7 @@ const LORE={
   chapters:[{n:1,name:'Scramble',steps:['goal','ship','marks','dial','fly']},{n:2,name:'First Contact',steps:['order','action','shoot','dice','usefocus','roll','res1','defend','res2']},
     {n:3,name:'Point Blank',steps:['auto','fly2','stress','lock','shoot2','reroll','confirm','roll2']},{n:4,name:'Convoy Saved',steps:['win']}],
   // quick game: a line of flavour before the first turn and a result line in the game's voice
+  mission:{win:['Mission done. Good flying.','That is how it is done.'],lose:['The mission failed. Your wing regroups.','Not this time. The next try starts wiser.'],draw:'Nobody gets what they came for.'},
   quick:{intro:'The Armada hits the convoy lane. Clear the way.',win:['The raiders run. The convoy slips through.','Clean flying: the lane is clear.'],lose:['Your wing is gone. The convoy scatters.','The Armada owns the lane today.'],draw:'Both wings are spent. The lane stays quiet.'},
   turn:{plan:['Round {r}: plan your move','Tap your ship, pick a move, then tap Fly.'],mine:'Your turn',rival:'Rival’s turn',combat:'Combat'}};
 

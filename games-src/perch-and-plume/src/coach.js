@@ -22,7 +22,7 @@ function tell(id, el, text) {
   if (!tip(el, text, id)) return false; T[id] = 1; UI.tipsT = (UI.tipsT || 0) + 1; save(); return true;
 }
 // ---------------- the first game begins: the aim, and the six sources of points on the things they come from
-var FIRST = { seed: 41 };   // three birds for three places, two of them playable at once; the first goal is birds in the forest
+var FIRST = { seed: 41 };   // three birds for three places, two of them playable at once
 function tutStart() {
   try { if (window.GXC) GXC.close(); } catch (e) { }
   try { localStorage.setItem('pp-played', '1'); } catch (e) { }
@@ -36,11 +36,11 @@ function aimShow() {
 function aimTags() {
   $$('.aimtag').forEach(dropEl); if (UI.cap == null || !$('[data-a="aimgo"]')) return;
   var ph = isPhone(), at = [['Birds: the yellow number', $('#hand .bird .vpb'), 1], ['Eggs in nests: 1 each', ph ? cellEl(1, 2) : $('#ebox'), 2], ['Stored food: 1 each', cellEl(0, 2), 5], ['Tucked cards: 1 each', cellEl(2, 2), 6]];
-  if (!ph) at.push(['Round goals', $('#goals .gr'), 3], ['Your bonus card', $('#mine .bon'), 4]);
+  at.push(['Round goals', ph ? $('#tabs [data-t="goals"]') : $('#goals .gr'), 3], ['Your bonus card', $(ph ? '#pad .bon' : '#mine .bon'), 4]);
   at.forEach(function (x) {
     if (!seen(x[1])) return; var d = document.createElement('div'); d.className = 'aimtag'; d.innerHTML = '<i>' + x[2] + '</i>' + esc(x[0]); document.body.appendChild(d);
     var r = x[1].getBoundingClientRect(), w = d.offsetWidth, h = d.offsetHeight, small = r.width < 60;
-    d.style.left = Math.max(6, Math.min(innerWidth - w - 6, small ? r.left - 6 : r.left + r.width / 2 - w / 2)) + 'px'; d.style.top = (small ? r.top - 4 : r.top + r.height / 2 - h / 2) + 'px';
+    d.style.left = Math.max(6, Math.min(innerWidth - w - 6, small ? r.left - 6 : r.left + r.width / 2 - w / 2)) + 'px'; d.style.top = (ph && x[2] === 3 ? r.top + r.height / 2 - h / 2 : ph && x[2] === 4 ? r.bottom - 6 : x[2] === 3 || x[2] === 4 || !ph && x[2] === 2 ? r.top - h - 2 : small ? r.top - 4 : r.top + r.height / 2 - h / 2) + 'px';   // the goals and the bonus card stay readable under their tags
   });
 }
 document.addEventListener('click', function (e) {
@@ -63,8 +63,9 @@ var BOXTIPS = [
   ['trk', function () { return G.hb && G.pl[UI.view].trk.pos.some(Boolean); }, '#mytrk .trk', 'A returned bird lifts its token. Lifted high, it scores up to 10.'],
   ['over', function () { return G.pl[UI.view].hand.some(function (id) { return overFor(id).length; }); }, '#hand .bird.can', 'Some birds may be laid on top of one of yours.']];
 function boxTip() {
-  if (!G || !G.box || UI.fast || !myTurn() || G.q || panelUp() || $('.tip')) return; var K = 'pp-boxtips', T = {}; try { T = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) { }
-  BOXTIPS.some(function (x) { if (T[x[0]] || !x[1]() || !tip($(x[2]), x[3], x[0])) return false; T[x[0]] = 1; try { localStorage.setItem(K, JSON.stringify(T)); } catch (e) { } return true; });
+  var hum = !!(G && G.q && (G.q.h === 'hum' || G.q.h === 'step'));   // the hummingbirds can be asked on turn 1: their note comes with the question
+  if (!G || !G.box || UI.fast || !myTurn() || G.q && !hum || panelUp() || $('.tip')) return; var K = 'pp-boxtips', T = {}; try { T = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) { }
+  BOXTIPS.some(function (x) { if (T[x[0]] || hum && x[0] !== 'garden' || !x[1]() || !tip($(x[2]), x[3], x[0])) return false; T[x[0]] = 1; try { localStorage.setItem(K, JSON.stringify(T)); } catch (e) { } return true; });
 }
 function coachTurn() {   // my turn begins
   boxTip(); if (!coachOn()) return; UI.tipsT = 0; clearTimeout(UI.idleT);
@@ -80,6 +81,7 @@ function coachTurn() {   // my turn begins
   UI.idleT = setTimeout(function () { if (coachOn() && myTurn() && !UI.sel && !G.q && !panelUp()) tell('plan', $('[data-a="plan"]'), 'Not sure? Ask for one good plan.'); }, 9000);
 }
 function coachLook() {   // something is chosen or asked
+  if (G && G.q && (G.q.h === 'hum' || G.q.h === 'step')) boxTip();
   if (!coachOn() || !myTurn() || panelUp()) return; var x = UI.sel, Q = G.q, p = G.pl[UI.view];
   if (x && x.k === 'row' && !Q) tell('space', $('#mat .mr[data-h="' + x.h + '"] .sp.first'), 'The first free space says what you get. Nothing is done yet.');
   else if (x && x.k === 'card' && playOf(x)) tell('pay', $('#foods'), 'The lifted food pays for the bird.');
