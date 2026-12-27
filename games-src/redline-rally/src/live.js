@@ -137,4 +137,4 @@ function liveStart() {
     var n = performance.now(), dt = Math.min(.05, (n - last) / 1000); last = n; LIVE.t += dt; LIVE.cheer *= Math.pow(.42, dt); LIVE.gasp *= Math.pow(.3, dt); drawLive(dt);
   })();
 }
-function stillLive() { if (noAnim() || CALM || !LIVE.raf) drawLive(0); }
+function stillLive() { if (on3()) return ROAD3D.soon(); if (noAnim() || CALM || !LIVE.raf) drawLive(0); }
