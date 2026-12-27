@@ -47,7 +47,7 @@ for f in re.findall(r'<script src="([^"]+)"></script>', body):
     body = body.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
 body = body.replace('</body>', '<script>\n' + rd(os.path.join(S, 'dev.js')) + '\n</script>\n<script>\n' + rd(sh('gx-devreport.js')) + '\n</script>\n</body>', 1)   # dev bug notes: inert unless ?dev=1
 # ?look=3d: three + the two 3D files go into games/stitchwise/models/quilt3d.js, fetched only on demand (src/look3d.js)
-look = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + '\n;\n' + rd(os.path.join(S, 'cloth3d.js')) + '\n;\n' + rd(os.path.join(S, 'quilt3d.js'))
+look = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + '\n;\n' + rd(os.path.join(S, 'cloth3d.js')) + '\n;\n' + rd(os.path.join(S, 'quilt3d.js')) + '\n;\n' + rd(os.path.join(S, 'map3d.js'))
 M = os.path.join(REPO, 'games', 'stitchwise', 'models'); os.makedirs(M, exist_ok=True); open(os.path.join(M, 'quilt3d.js'), 'w', encoding='utf-8').write(look)
 body = body.replace('@V@', __import__('hashlib').md5(look.encode()).hexdigest()[:8])
 out = h + body

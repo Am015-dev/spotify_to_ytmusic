@@ -12,8 +12,9 @@ var css = document.createElement('style'); css.textContent = [
   'html.q3 #board .qframe,html.q3 #board .oppq::before{background:none!important;box-shadow:none!important}html.q3 #board #quilt,html.q3 #board .oppq{background:none!important;transform-origin:0 0}',
   'html.q3 #board .cll,html.q3 #board .clrun,html.q3 #board .cltape{display:none!important}html.q3 #board #ghost{opacity:0!important}html.q3 #board .qc.lg{background:none!important;box-shadow:none!important}html.q3 #board .qc.t2gap{background:none!important}',
   'html.q3 #board #track .tc.tc.tc{background:none!important;box-shadow:none!important}html.q3 #track .tc img.ic:not(.bfin):not([data-stem="icon-bonus"]){opacity:0}html.q3 #track .tk{background:none!important}',
-  'html.q3 #dock #offers>.offer{background:none!important}html.q3 #dock #offers>.offer:not(.can):not(.sel){box-shadow:none!important}html.q3 #dock #offers>.offer .clshape{opacity:0}html.q3.lap #dock #offers>.offer{padding-right:16px}html.q3.lap #dock #offers.four>.offer:not(.up){padding-right:14px!important}html.q3.ph #dock #offers>.offer .of{padding-right:3px!important}html.q3 #track .tc.on3 .sn{opacity:0}',
-  'html.q3 #dock #offers>.offer.sel .of small{white-space:nowrap}html.q3.ph #dock #offers>.offer.sel .of b{min-width:20px}',
+  'html.q3 #dock #offers>.offer,html.q3.fab #dock #offers>.offer.offer.cant{background:none!important}html.q3 #dock #offers>.offer:not(.can):not(.sel){box-shadow:none!important}html.q3 #dock #offers>.offer .clshape{opacity:0}html.q3.lap #dock #offers>.offer{padding-right:16px}html.q3.lap #dock #offers.four>.offer:not(.up){padding-right:14px!important}html.q3.ph #dock #offers>.offer .of{padding-right:3px!important}html.q3 #track .tc.on3 .sn{opacity:0}',
+  'html.q3.ph #dock #offers>.offer.cant::after{top:-9px;box-shadow:0 1px 3px #0005}html.q3 #dock #offers>.offer.sel .of small{white-space:nowrap}html.q3.ph #dock #offers>.offer.sel .of b{min-width:20px}',
+  '.q3prize{display:flex;justify-content:center;gap:12px;margin:6px 0 0;padding:4px}.q3prize figure{margin:0;flex:1 1 0;max-width:230px;min-width:0;font-weight:700}.q3prize canvas{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.q3prize figcaption{margin-top:3px;font-size:16px}.q3prize .won canvas{box-shadow:0 0 0 4px #e9b24a}',
   '#qcol{position:relative}#qcol>[data-a=sew]{position:absolute;z-index:6;margin:0;min-height:44px;padding:6px 14px;font-size:16px;line-height:1.1;white-space:nowrap;box-shadow:0 0 0 3px #fff8e8,0 6px 16px #000a}html.lap #qcol>[data-a=sew]{min-height:52px;font-size:20px;padding:8px 20px}'].join('\n'); document.head.appendChild(css);
 
 // ---------- the camera: from a point of the page to the table and back
@@ -70,7 +71,7 @@ function quiltAt(name, el, seat, skip) {
   s.lg = null; return s;
 }
 function tintQuilt(s, lit) { // the squares where the picked patch can lie shine warm
-  var k = JSON.stringify(lit); if (s.lg === k) return; s.lg = k; var a = s.body.geometry.attributes.color; s.tint.forEach(function (t) { var c = s.under[t[0]] ? [.26, .2, .16] : lit[t[0]] ? [1, .74, .36] : [1, 1, 1]; for (var j = 0; j < 36; j++) a.setXYZ(t[1] + j, c[0], c[1], c[2]); }); a.needsUpdate = true;
+  var k = JSON.stringify(lit); if (s.lg === k) return; s.lg = k; var a = s.body.geometry.attributes.color; s.tint.forEach(function (t) { var c = s.under[t[0]] ? [.26, .2, .16] : lit[t[0]] ? [1, .9, .66] : [1, 1, 1]; for (var j = 0; j < 36; j++) a.setXYZ(t[1] + j, c[0], c[1], c[2]); }); a.needsUpdate = true;
 }
 
 // ---------- patches that are not sewn: on their labels, in my hand, on their way
@@ -81,6 +82,7 @@ function makeLoose(pid, cells, was) {
   o.key = key; o.cells = swNorm(cells); o.w = bb[0]; o.h = bb[1]; o.turn.children.slice().forEach(drop3); if (!o.g.children.length) { o.g.add(o.turn); scene.add(o.g); }
   var u = Math.min(112, Math.max(40, Math.ceil(UI.cs * pr * 1.15))), sk = skinOf(pid), bag = new Q.Bag3(); Q.sheet3(bag, o.cells, pid + 1, { w: o.w, h: o.h, dx: -o.w / 2, dy: -o.h / 2 });
   var m = new T.Mesh(bag.geo(), clothMat(Q.paint3(o.w, o.h, u, [{ at: o.cells, o: sk, turn: SK.turnOf(pid, o.cells), x: 0, y: 0 }]), UI.cs)); m.material.side = T.DoubleSide; m.castShadow = m.receiveShadow = true; m.frustumCulled = false; o.mesh = m; o.pos0 = Float32Array.from(bag.p); o.nor0 = Float32Array.from(bag.n); o.turn.add(m); o.bend = null;
+  o.cord = many(geos.stitch, mats.cord, Q.seam3(o.cells, -.005, .25).map(function (s) { return [s[0] - o.w / 2, .05, s[1] - o.h / 2, -s[2], .34, .1, .1, '#ffffff']; })); o.cord.receiveShadow = false; o.turn.add(o.cord);
   if (PATCHES[pid].inc) { o.bt0 = buttonsOf(o.cells, PATCHES[pid].inc, pid + 1); o.btn = many(geos.button, mats.glaze, o.bt0); o.btn.castShadow = true; o.btn.position.set(-o.w / 2, 0, -o.h / 2); o.turn.add(o.btn); } else o.btn = null; return o;
 }
 function bendLoose(o) { // cloth hangs from the hand and trails a little behind it; laid down its corners stay up until they are sewn
@@ -152,12 +154,12 @@ var chalk = null;
 function chalkAt(s, cells, ok) {
   var k = s && cells ? [UI.gx, UI.gy, JSON.stringify(cells), ok, s.sx].join() : ''; if (chalk && chalk.k === k) return; if (chalk) drop3(chalk); chalk = null; if (!k) return; var a = [], bd = G.board[s.seat], c = ok ? '#0f5f59' : '#b3271e', at = cells.map(function (q) { return [q[0] + UI.gx, q[1] + UI.gy]; }), S = Q.seam3(at, .01, .25);
   S.forEach(function (p) { a.push([p[0], .1, p[1], -p[2], .23, .01, .115, '#fff8e6']); }); if (!ok) at.forEach(function (q) { if (bd[q[1] * 9 + q[0]] !== -1) [1, -1].forEach(function (d) { a.push([q[0] + .5, .1, q[1] + .5, d * Math.PI / 4, .78, .01, .2, '#fff8e6']); }); }); S.forEach(function (p) { a.push([p[0], .1, p[1], -p[2], .19, .01, .07, c]); }); if (!ok) at.forEach(function (q) { if (bd[q[1] * 9 + q[0]] !== -1) [1, -1].forEach(function (d) { a.push([q[0] + .5, .1, q[1] + .5, d * Math.PI / 4, .7, .01, .12, c]); }); });
-  chalk = many(geos.stitch, mats.chalk, a); chalk.receiveShadow = false; chalk.renderOrder = 9; chalk.k = k; s.g.add(chalk);
+  mats.chalk.depthTest = ok; chalk = many(geos.stitch, mats.chalk, a); chalk.receiveShadow = false; chalk.renderOrder = 9; chalk.k = k; s.g.add(chalk);
 }
 
 // ---------- the page has changed: read it, lay the cloth
 function sewUp(s) { if (!s.sew) return; s.sew = null; s.fresh = null; if (s.st) s.st.count = s.st.instanceMatrix.count; needle.visible = false; }
-var needle, pins, old = null;
+var needle, old = null;
 function sync() {
   if (!R || !G || !UI.started) return; if (!$('#start').hidden) return stop3(); var bq = $('#board #quilt'), b = [board.clientWidth, board.clientHeight, Math.min(UI.wide ? 1.5 : 2, Math.max(1, devicePixelRatio || 1))]; if (!bq || !b[0]) return;
   if (b[0] !== W || b[1] !== H || b[2] !== pr) { W = b[0]; H = b[1]; pr = b[2]; R.setPixelRatio(pr); R.setSize(W, H, false); Object.keys(slots).forEach(function (n) { slots[n].sig = ''; }); }
@@ -171,6 +173,7 @@ function sync() {
   var off = swOffer(G), p = curPatch(), c = curCells(), hum = !G.over && isHuman(swWho(G)) && UI.peek < 0, seen = {}; held = p && c && hum && !G.pend ? p.id : -1; land = held >= 0 ? Math.min(SW.TRACK, G.pos[me] + p.time) : null; var L = $$('#dock #offers>.offer').filter(function (e) { return e.offsetHeight; }); labelsAt(L);
   L.forEach(function (e) { var pid = off[+e.dataset.k], im = $('.clshape', e); if (pid == null || !im || pid === held) return; var x = boxOf(im), bb = bbox(PATCHES[pid].cells), o = loose[pid] = makeLoose(pid, PATCHES[pid].cells, loose[pid]), a = toTable(x.x + x.w / 2, x.y + x.h / 2, 3); seen[pid] = 1; o.no = e.classList.contains('cant'); o.t = { x: a[0], y: 3.5, z: a[2], sx: x.w / bb[0], sz: x.h / bb[1] / CE, curl: .1 }; o.card = 1; });
   if (held >= 0) { var o = loose[held] = makeLoose(held, c, loose[held]); seen[held] = 1; o.card = 0; o.no = false; }
+  Object.keys(loose).forEach(function (q) { loose[q].cord.visible = +q === held; });
   Object.keys(loose).forEach(function (q) { if (!seen[q] && !loose[q].to) goneLoose(q); }); Object.keys(loose).forEach(function (q) { var o = loose[q]; o.mesh.material.color.set(o.no ? '#a59d90' : '#ffffff'); });
   tapeAt(); tokensAt(); touch3();
 }
@@ -188,7 +191,7 @@ function touch3() { // after every move of the picked patch
 function ease(v, t, dt, k) { return v + (t - v) * (1 - Math.exp(-dt / k)); }
 function moveLoose(o, dt) {
   var s, t, k = 85, fly = 0; if (o.to) { s = o.to.seat === slots.me.seat ? slots.me : slots.opp; o.to.t += dt; if (!s || !s.g.visible) return 0; t = { x: s.x0 + (o.to.x + o.w / 2) * s.sx, z: s.z0 + (o.to.y + o.h / 2) * s.sz, y: s.hq, sx: s.sx, sz: s.sz, curl: 0 }; k = 75; }
-  else if (o.card) t = o.t; else { s = slots.me; var drag = (DR.on && DR.moved || CD && CD.on) && finger, fx = drag ? finger[0] - Math.floor(finger[0]) - .5 : 0, fy = drag ? finger[1] - Math.floor(finger[1]) - .5 : 0, ok = ghostOk(); if (UI.gx === 0 && fx < 0 || UI.gx + o.w === 9 && fx > 0) fx = 0; if (UI.gy === 0 && fy < 0 || UI.gy + o.h === 9 && fy > 0) fy = 0; t = { x: s.x0 + (UI.gx + fx + o.w / 2) * s.sx, z: s.z0 + (UI.gy + fy + o.h / 2) * s.sz, y: s.hq + (drag ? .72 : ok ? .16 : .46) * s.cs, sx: s.sx, sz: s.sz, curl: drag ? -.34 : ok ? .1 : -.2 }; k = drag ? 45 : 85; }
+  else if (o.card) { t = o.t; k = 38; } else { s = slots.me; var drag = (DR.on && DR.moved || CD && CD.on) && finger, fx = drag ? finger[0] - Math.floor(finger[0]) - .5 : 0, fy = drag ? finger[1] - Math.floor(finger[1]) - .5 : 0, ok = ghostOk(); if (UI.gx === 0 && fx < 0 || UI.gx + o.w === 9 && fx > 0) fx = 0; if (UI.gy === 0 && fy < 0 || UI.gy + o.h === 9 && fy > 0) fy = 0; t = { x: s.x0 + (UI.gx + fx + o.w / 2) * s.sx, z: s.z0 + (UI.gy + fy + o.h / 2) * s.sz, y: s.hq + (drag ? .8 : .42) * s.cs, sx: s.sx, sz: s.sz, curl: drag ? -.34 : ok ? -.06 : -.2 }; k = drag ? 45 : 85; }
   if (!o.p) { o.p = { x: t.x, y: t.y, z: t.z, sx: t.sx * .8, sz: t.sz * .8 }; o.curl = t.curl; } var p = o.p, x = p.x, z = p.z, dist = Math.hypot(t.x - p.x, t.z - p.z), up = Math.min(1, Math.max(0, dist / UI.cs - .5) / 2.5) * UI.cs * .9; if (dt > 1e5) up = 0;
   p.x = ease(p.x, t.x, dt, k); p.z = ease(p.z, t.z, dt, k); p.y = ease(p.y, t.y + up, dt, 60); p.sx = ease(p.sx, t.sx, dt, 80); p.sz = ease(p.sz, t.sz, dt, 80); o.curl = ease(o.curl, t.curl, dt, 90); o.rot = ease(o.rot, 0, dt, 75); o.flip = ease(o.flip, 0, dt, 85);
   var vx = dt > 1e5 ? 0 : (p.x - x) / Math.max(8, dt) / UI.cs * 6, vz = dt > 1e5 ? 0 : (p.z - z) / Math.max(8, dt) / UI.cs * 6; if (o.card && dist < 1) vx = vz = 0; o.sway[0] = ease(o.sway[0], Math.max(-.16, Math.min(.16, vx)), dt, 90); o.sway[1] = ease(o.sway[1], Math.max(-.16, Math.min(.16, vz)), dt, 90);
@@ -201,9 +204,19 @@ function frame3(now) {
   Object.keys(loose).forEach(function (p) { if (moveLoose(loose[p], dt)) busy = 1; }); Object.keys(loose).forEach(function (p) { var o = loose[p]; if (!o.done) return; var s = o.to.seat === slots.me.seat ? slots.me : slots.opp; goneLoose(p); land1 = 1; if (s) s.sew = { t: 0 }; });
   if (land1) { var me = viewSeat(); lay3($('#board #quilt'), $('#board .oppq[data-seat="' + (1 - me) + '"]'), me, 1 - me); tintQuilt(slots.me, slots.me.lg ? JSON.parse(slots.me.lg) : {}); busy = 1; }
   needle.visible = false; ['me', 'opp'].forEach(function (n) { var s = slots[n]; if (!s || !s.sew || !s.path) return; if (dt > 1e5 || !s.path.length) return sewUp(s); s.sew.t += dt; var N = s.path.length, f = s.sew.t / Math.min(900, 260 + N * 11); if (f >= 1) return sewUp(s); busy = 1; var i = Math.min(N - 1, Math.floor(f * N)), a = s.path[i], u = f * N - i; s.st.count = s.sewFrom + i; needle.visible = true; if (needle.parent !== s.g) s.g.add(needle); needle.position.set(a[0] + Math.cos(a[3]) * .3, a[1] + .06 + .1 * Math.sin(u * Math.PI), a[2] - Math.sin(a[3]) * .3); needle.rotation.set(0, a[3], -.24 + .3 * Math.sin(u * Math.PI), 'YXZ'); });
-  var h = loose[held], pinned = h && !h.card && h.still && ghostOk() && !DR.on; pins.visible = !!pinned; if (pinned) { var c = h.cells, e = [c[0], c[c.length - 1]], g = slots.me; if (pins.parent !== g.g) g.g.add(pins); e.forEach(function (q, i) { place3(pins, i, UI.gx + q[0] + .5, .47, UI.gy + q[1] + (i ? .68 : .3), i ? 2.75 : .4, 1.25, 1.25, 1.25); }); pins.instanceMatrix.needsUpdate = true; }
   tokensAt(); if (UI.walks && Object.keys(UI.walks).length || $$('#board #track .tk').some(function (e) { return e.getAnimations && e.getAnimations().some(function (a) { return a.transitionProperty; }); })) busy = 1;
   var r = busy && slow > 30 && pr > 1.5 ? 1.5 : pr; if (R.getPixelRatio() !== r) R.setPixelRatio(r); solid3(); R.shadowMap.needsUpdate = true; R.render(scene, cam);  if (busy) wake(); else slow = 0;
+}
+// the prize: when the fair is over both finished quilts lie on the result card, each one photographed once from the same table
+function photo3(s, px) {
+  var c = new T.OrthographicCamera(-1, 1, 1, -1, 1, D * 3), w = 9 * s.sx * 1.16, ht = (9 * s.sz * CE + s.hq) * 1.2, x = s.x0 + 4.5 * s.sx, z = s.z0 + 4.5 * s.sz, all = scene.children.filter(function (o) { return o.visible && !o.isLight && o !== s.g && o !== table.g && o !== sun.target; }), pic = K.cv(px, Math.round(px * ht / w));
+  c.left = -w / 2; c.right = w / 2; c.top = ht / 2; c.bottom = -ht / 2; c.position.set(x, D * CE, z + D * SE); c.lookAt(x, 0, z); c.updateProjectionMatrix(); all.forEach(function (o) { o.visible = false; });
+  var g = pic.getContext('2d'), was = R.getPixelRatio(); R.setPixelRatio(1); R.setSize(pic.width, pic.height, false); R.shadowMap.needsUpdate = true; R.render(scene, c); g.drawImage(cv, 0, 0); all.forEach(function (o) { o.visible = true; }); R.setPixelRatio(was); R.setSize(W, H, false); return pic;
+}
+function prize3() {
+  var b = $('#rs:not([hidden]) .rvban.on'); if (!b || !Q3.on || !G || !G.over || $('.q3prize', b)) return; var e = document.createElement('div'); e.className = 'q3prize';
+  [['me', viewSeat()], ['opp', 1 - viewSeat()]].forEach(function (q) { var s = slots[q[0]]; if (!s || !s.g.visible || !s.body) return; sewUp(s); tintQuilt(s, {}); var f = document.createElement('figure'), p = photo3(s, UI.wide ? 460 : 380), n = document.createElement('figcaption'); p.setAttribute('role', 'img'); p.setAttribute('aria-label', 'Finished quilt'); n.textContent = nameOf(q[1]); if (swWinner(G) === q[1]) f.className = 'won'; f.append(p, n); e.append(f); });
+  if (e.children.length) b.insertBefore(e, $('.rvt1', b)); wake();
 }
 function wake() { if (!raf && Q3.on) raf = requestAnimationFrame(frame3); }
 
@@ -212,14 +225,15 @@ function start3() {
   if (R || Q3.lost) return; cv = document.createElement('canvas'); cv.id = 'c3q'; cv.setAttribute('aria-hidden', 'true'); try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'low-power' }); } catch (e) { R = null; Q3.lost = 1; return; } board.insertBefore(cv, board.firstChild);
   R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.setClearColor('#b3c3b1'); cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (cv !== this || !Q3.on) return; Q3.lost = 1; stop3(); if (G) render(); });
   scene = new T.Scene(); cam = new T.PerspectiveCamera(30, 1, 1, 1e4); sun = new T.SpotLight('#fff5e4', 3.0, 0, .3, .1, 0); sun.castShadow = true; var ms = innerWidth >= 900 ? 4096 : 2048; sun.shadow.mapSize.set(ms, ms); sun.shadow.radius = 2.2; scene.add(sun, sun.target, new T.HemisphereLight('#f2f4ff', '#d8c6a6', 1.62));
-  var std = function (o) { return new T.MeshStandardMaterial(o); }; mats = { thread: std({ roughness: .55 }), glaze: std({ roughness: .3, vertexColors: true }), thing: std({ roughness: .5, vertexColors: true }), chalk: new T.MeshBasicMaterial({ depthTest: false, depthWrite: false, transparent: true }), linen: std({ map: Q.tex3(Q.tile3({ c: '#b3c3b1', m: 'linen' }, 92), 1, 1), roughness: 1 }), label: std({ map: Q.tex3(Q.tile3({ c: '#fbf3e0', m: 'cotton' }, 128), 1, 1), roughness: 1, vertexColors: true, side: T.DoubleSide }) };
-  geos = { stitch: Q.stitchGeo3(), button: Q.buttonGeo3(), spool: Q.spoolGeo3('#23706b'), cushion: Q.cushionGeo3('#b8402f'), pin: Q.pinGeo3(), needle: Q.needleGeo3() }; Object.keys(geos).forEach(function (k) { geos[k].keep = 1; });
-  needle = new T.Mesh(geos.needle, mats.thing); needle.castShadow = true; needle.visible = false; pins = new T.InstancedMesh(geos.pin, mats.thing, 2); pins.castShadow = true; pins.frustumCulled = false; pins.visible = false; W = H = 0; Q3.on = true; RT.classList.add('q3');
+  var std = function (o) { return new T.MeshStandardMaterial(o); }; mats = { cord: new T.MeshBasicMaterial(), thread: std({ roughness: .55 }), glaze: std({ roughness: .3, vertexColors: true }), thing: std({ roughness: .5, vertexColors: true }), chalk: new T.MeshBasicMaterial({ depthTest: false, depthWrite: false, transparent: true }), linen: std({ map: Q.tex3(Q.tile3({ c: '#b3c3b1', m: 'linen' }, 92), 1, 1), roughness: 1 }), label: std({ map: Q.tex3(Q.tile3({ c: '#fbf3e0', m: 'cotton' }, 128), 1, 1), roughness: 1, vertexColors: true, side: T.DoubleSide }) };
+  geos = { stitch: Q.stitchGeo3(), button: Q.buttonGeo3(), spool: Q.spoolGeo3('#23706b'), cushion: Q.cushionGeo3('#b8402f'), needle: Q.needleGeo3() }; Object.keys(geos).forEach(function (k) { geos[k].keep = 1; });
+  needle = new T.Mesh(geos.needle, mats.thing); needle.castShadow = true; needle.visible = false; W = H = 0; Q3.on = true; RT.classList.add('q3');
 }
 function stop3() { // leaving the table: everything goes back
-  if (!R) return; Q3.on = false; RT.classList.remove('q3'); cancelAnimationFrame(raf); raf = 0; [needle, pins, chalk].forEach(drop3); Object.keys(loose).forEach(goneLoose); scene.children.slice().forEach(drop3); Object.keys(geos).forEach(function (k) { geos[k].dispose(); }); Object.keys(mats).forEach(function (k) { if (mats[k].map) mats[k].map.dispose(); mats[k].dispose(); }); if (sun.map) sun.map.dispose(); sun.dispose(); R.dispose(); if (!Q3.lost) R.forceContextLoss(); cv.remove(); $$('#board #quilt,#board .oppq').forEach(function (e) { e.style.transform = ''; }); R = scene = chalk = null; slots = {}; tape = {}; labels = {}; table = {}; tok = []; old = null; held = -1;
+  if (!R) return; Q3.on = false; RT.classList.remove('q3'); cancelAnimationFrame(raf); raf = 0; [needle, chalk].forEach(drop3); Object.keys(loose).forEach(goneLoose); scene.children.slice().forEach(drop3); Object.keys(geos).forEach(function (k) { geos[k].dispose(); }); Object.keys(mats).forEach(function (k) { if (mats[k].map) mats[k].map.dispose(); mats[k].dispose(); }); if (sun.map) sun.map.dispose(); sun.dispose(); R.dispose(); if (!Q3.lost) R.forceContextLoss(); cv.remove(); $$('#board #quilt,#board .oppq').forEach(function (e) { e.style.transform = ''; }); R = scene = chalk = null; slots = {}; tape = {}; labels = {}; table = {}; tok = []; old = null; held = -1;
 }
 function guard3(f) { return function () { try { return f.apply(null, arguments); } catch (e) { console.error(e); Q3.lost = 1; stop3(); if (G) render(); } }; }   // a fault in the picture never stops the game
+new MutationObserver(guard3(prize3)).observe($('#rs'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
 Q3.sync = guard3(function () { if (!G || !UI.started || !$('#start').hidden) return; start3(); sync(); }); Q3.touch = guard3(touch3); frame3 = guard3(frame3); Q3.off = stop3; Q3.stats = function () { return R ? { calls: R.info.render.calls, tris: R.info.render.triangles, ratio: R.getPixelRatio() } : {}; };
 Q3.cellAt = function (ev) { var s = slots.me, r = board.getBoundingClientRect(), p = toTable(ev.clientX - r.left, ev.clientY - r.top, s.hq); finger = [(p[0] - s.x0) / s.sx, (p[2] - s.z0) / s.sz]; return [Math.floor(finger[0]), Math.floor(finger[1])]; };
 new MutationObserver(function () { if (!$('#start').hidden) stop3(); }).observe($('#start'), { attributes: true, attributeFilter: ['hidden'] }); addEventListener('pagehide', stop3); addEventListener('pageshow', function (e) { if (e.persisted) Q3.sync(); });
