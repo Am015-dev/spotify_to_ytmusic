@@ -1,6 +1,26 @@
 [
  {
   "date": "2026-12-27",
+  "game": "doorkick-dungeon",
+  "title": "Learn it in four stages",
+  "items": [
+   "Six more boxes: steeds, wild things, centaurs, tooth and fossil, and two boxes of dungeons",
+   "You choose the boxes and can look at every card",
+   "Our own made-up cards and dungeons are out",
+   "All 108 printed cards of the first expansion are in; the other four in the box are blank",
+   "Every count was checked against the published card lists again",
+   "Flung Toy Saurs completes the ninth expansion: 112 of 112",
+   "Fixed: an Elf-only weapon stayed on after you sold what let you wear it",
+   "Questions name the right players again.",
+   "The big door opens a portal when you hold one.",
+   "Headgear from every box can now be counted as footgear and back.",
+   "The first game is now one real game in four visible stages, with a fight behind the first door.",
+   "The room, its monsters and heroes are in 3D, on the phone and the laptop."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "gloamwar",
   "title": "Learn it in four stages",
   "items": [
@@ -255,24 +275,6 @@
    "Level 2 now costs its experience, and a lost game says what felled the hero.",
    "Playing Come and Get It no longer stops the game.",
    "Clearer 3D figures in a crowd."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "doorkick-dungeon",
-  "title": "No more crash with Weirdly Versatile",
-  "items": [
-   "Six more boxes: steeds, wild things, centaurs, tooth and fossil, and two boxes of dungeons",
-   "You choose the boxes and can look at every card",
-   "Our own made-up cards and dungeons are out",
-   "All 108 printed cards of the first expansion are in; the other four in the box are blank",
-   "Every count was checked against the published card lists again",
-   "Flung Toy Saurs completes the ninth expansion: 112 of 112",
-   "Fixed: an Elf-only weapon stayed on after you sold what let you wear it",
-   "Questions name the right players again.",
-   "The big door opens a portal when you hold one.",
-   "Headgear from every box can now be counted as footgear and back."
   ],
   "check": ""
  },
