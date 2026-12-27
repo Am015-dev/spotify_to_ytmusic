@@ -2,7 +2,7 @@
 // node extras-check-test.js           the rule rows and a short run (a few games of every kind)
 // node extras-check-test.js full 0 4  the full run, part 0 of 4 (start the parts side by side)
 const fs=require('fs'),vm=require('vm');
-const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ship.js','survey.js','survey-ship.js','survey-sea.js','survey-tribes.js','voyage-sea.js','voyage-tribes.js','survey-fever.js','logbook.js','logbook-tales.js','logbook-lands.js','logbook-folk.js','logbook-roads.js','logbook-peaks.js','ai.js'];
+const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ship.js','survey.js','survey-ship.js','survey-sea.js','survey-tribes.js','voyage-sea.js','voyage-tribes.js','survey-fever.js','logbook.js','logbook-tales.js','logbook-lands.js','logbook-folk.js','logbook-roads.js','logbook-peaks.js','dark-cards.js','dark.js','dark-isles.js','dark-journey.js','dark-diary.js','ai.js'];
 const code=files.map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n');
 const cerr=[];const ctx={console:{log:console.log,error:(...a)=>cerr.push(a.join(' '))},Math,JSON,Date,setTimeout:()=>0,clearTimeout(){},localStorage:{getItem(){return null},setItem(){},removeItem(){}},refresh(){},performance:{now:()=>Date.now()}};
 vm.createContext(ctx);vm.runInContext(code+';UI.pause=true;UI.sim=true;',ctx);const E=s=>vm.runInContext(s,ctx);
@@ -21,7 +21,7 @@ T('without the Quartermaster 2 uses',true,NG({},{scen:'captain'})+`return G.item
 T('the Pirate takes the first exploring job of the game and fails: the treasure comes all the same',[1,1],`let r=[];const D=JSON.stringify(DICE);${NG({traits:1},{chars:['carpenter','cook']})}G.chars[0].tr='pirate';G.chars[1].tr='child';G.chars.forEach(c=>{c.sec=null});DICE['explore-success']=Array(6).fill('2 determination');DICE['explore-adventure']=Array(6).fill('');DICE['explore-wound']=Array(6).fill('');G.phase='act';const p=MAP[G.camp.pos].adj.find(p=>!targetWhy('explore',p));G.plan.acts=[{id:1,type:'explore',tgt:p,alt:0,pw:['c0_0'],pay:'wood'}];push({f:'fn',k:'resolve',id:1});run();const n=(G.futT||[]).length+Object.keys(G.kept).length+G.mys.disc.length;r=[G.stats.explored,n>0?1:0];Object.assign(DICE,JSON.parse(D));return r`);
 module.exports={E,T,NG,cerr};
 // ---- the games
-const PARTS=E('Object.keys(XPARTS)'),CREW=E('Object.keys(XCREW)').map(k=>'crew:'+k),SW=[...PARTS,...CREW,'hdog'];
+const PARTS=E("Object.keys(XPARTS).filter(k=>k!=='dark')"),CREW=E('Object.keys(XCREW)').map(k=>'crew:'+k),SW=[...PARTS,...CREW,'hdog'];
 const toX=l=>{const x={};for(const k of l){const [a,b]=k.split(':');x[a]=b||1}return x};
 E(`function xchk(on){const bad=[];const ok=t=>!t||on[t];
  const seen=(k,w)=>{const c=CARD[k]||BEAST[k];if(c&&c.x&&!on[c.x])bad.push(w+': '+k)};
@@ -42,7 +42,7 @@ function rndMove(R,wild){if(G.q){const o=G.q.opts;const i=R()<wild?Math.floor(R(
   const ids=allPawns().map(p=>p.id);for(const id of ids){const t=['gather','explore','rest','camp','hunt','threat','special','build'][Math.floor(R()*8)];let tg=null;if(t==='explore')tg=Math.floor(R()*G.map.length);if(t==='gather')tg={pos:Math.floor(R()*G.map.length),i:Math.floor(R()*2)};if(t==='threat')tg=Math.floor(R()*2);if(t==='special'){const s=Object.keys(SPECS());if(!s.length)continue;tg=s[Math.floor(R()*s.length)]}if(t==='build'){const b=['shelter','roof','pal','weapon'].concat(G.inv.board);tg={k:b[Math.floor(R()*b.length)]}}try{if(!placeWhy(id,t,tg))place(id,t,tg)}catch(e){if(t==='gather'||t==='build')continue;throw e}}
   if(planProblems().length)aiPlan();if(planProblems().length){G.plan.acts.length=0;aiPlan()}const w=!G.over&&startActions();return !w||'plan refused: '+w}
  if(G.stk.length){run();return true}return 'stuck in '+G.phase}`);
-const SCN=E('Object.keys(SCENARIOS)');
+const SCN=E('Object.keys(SCENARIOS).filter(k=>!SCENARIOS[k].dark)');
 const words=E(`Object.fromEntries([...XEVENTS,...XMYST,...HADV,...XBEASTS].map(c=>[c.k,[c.x,c.n]]))`);
 // names a base card has too say nothing about an extra
 const base=E('[...EVENTS,...WRECKS,...ADVENTURES,...MYSTERIES].flatMap(c=>[c.n,c.ev&&c.ev.n])');

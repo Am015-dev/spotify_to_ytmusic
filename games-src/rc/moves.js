@@ -11,7 +11,7 @@ const canGo=pid=>!!whereGo(pid);
 // find or make the planned action for a target
 const MULTI=['rest','camp','hunt'];
 // a job of a story that can be done more than once a day: when its pawns are all there, the next pawn starts a new one
-const manyJob=(type,tgt)=>type==='special'?!!(SPEC(tgt)||{}).many:type==='build'&&!!tgt&&!!((SCENARIOS[G.scen].invs||{})[tgt.k]||{}).many;
+const manyJob=(type,tgt)=>type==='special'?!!(SPEC(tgt)||{}).many:type==='build'&&!!tgt&&!!(((SCENARIOS[G.scen].invs||{})[tgt.k]||G.dark&&INVENTIONS[tgt.k]||{}).many);
 function findAct(type,tgt){const key=JSON.stringify(tgt);const l=G.plan.acts.filter(a=>a.type===type&&JSON.stringify(a.tgt)===key);if(MULTI.includes(type)||manyJob(type,tgt))return l.find(a=>a.pw.length<actNeed(a).max)||null;return l[0]||null}
 function placeWhy(pid,type,tgt,alt){if(!planOpen())return 'not planning now';const a=findAct(type,tgt)||{id:-1,type,tgt,alt:alt||0,pw:[]};
   const p=pawnInfo(pid);if(!p)return 'no such pawn';const lead=a.pw.map(pawnInfo).find(q=>q&&q.c!=null);
@@ -55,15 +55,15 @@ function startActions(){if(!planOpen())return 'not planning now';const pr=planPr
   G.stk.push({f:'fn',k:'go'});run();R();return null}
 // ---------- skills ----------
 const PLANSKILLS=['noob','nerd','currents','dig','salted','elder','thrifty','idea','hands','remedy','broth','peptalk','keeneye','recon','track','fortify','drive'];
-function skillWhy(ci,k){const c=P(ci);if(!c||c.dead)return 'not here';const s=skillsOf(c).find(x=>x.k===k);if(!s)return 'not this character';if(c.noSkills)return "can't use skills this round";if(c.used[k])return c.used[k]===2?'switched off for today':'already used this round';if(c.det<s.c)return `needs ${s.c} determination`;
-  if(!PLANSKILLS.includes(k))return s.reroll?'offered when you roll the dice':k==='rage'||k==='knows'?'offered when you fight':k==='moonshine'?'offered in the weather phase':'not now';
+function skillWhy(ci,k){const c=P(ci);if(!c||c.dead)return 'not here';const s=skillsOf(c).find(x=>x.k===k);if(!s)return 'not this character';if(c.noSkills)return "can't use skills this round";if(c.lock&&c.lock[k])return 'this skill is lost for now';if(c.used[k])return c.used[k]===2?'switched off for today':'already used this round';if(c.det<s.c)return `needs ${s.c} determination`;
+  if(!PLANSKILLS.includes(k))return s.when||s.reroll?'offered when you roll the dice':k==='rage'||k==='knows'?'offered when you fight':k==='moonshine'?'offered in the weather phase':'not now';
   if(G.phase!=='plan'||G.q||G.over)return 'use it while planning';if(XSKILL[k])return XSKILL[k].why();
   switch(k){case 'thrifty':return thriftyTarget()?null:'plan a job that costs wood first';case 'idea':return G.inv.deck.length?null:'no inventions left in the deck';case 'hands':return G.plan.hands?'already active':null;
   case 'remedy':return food()-(planOpen()?committed().food:0)<1?'needs 1 spare food (the plan uses the rest)':living().some(x=>x.w>0)?null:'nobody is wounded';case 'keeneye':return G.discs.length||SC().keen?null:'no tokens left';case 'recon':return G.tileDeck.length>1?null:'no tiles left';
   case 'track':return G.hunt.length?null:'no beasts in the hunting deck';case 'drive':return G.beast.length?null:'the beast deck is empty';case 'fortify':return null}return null}
 function thriftyTarget(){let best=null,bw=0;for(const a of G.plan.acts){const w=actCost(a).wood;if(w>bw){bw=w;best=a}}return best}
 function useSkill(ci,k){const why=skillWhy(ci,k);if(why)return why;const c=P(ci);const s=skillsOf(c).find(x=>x.k===k);c.det-=s.c;c.used[k]=1;lg(`${c.nm} uses ${s.n}.`,'step');fx('skill',ci);
-  if(XSKILL[k])XSKILL[k].use(c);else switch(k){
+  if(G.dark)dTwice(c,k);if(XSKILL[k])XSKILL[k].use(c);else switch(k){
   case 'thrifty':{const t=thriftyTarget();lg(`${actLabel(t)} costs 1 wood less.`,'good');G.plan.thrifty=t.id;break}
   case 'idea':{invRefill();const top=G.inv.deck.slice(0,5);ask(ci,'Bright Idea: put one invention on the board',top.map(x=>({l:`${INVENTIONS[x].n}: ${INVENTIONS[x].x}`,art:'inv-'+x,frames:[{f:'fn',k:'addInv',key:x},{f:'fn',k:'setAside',keys:top.filter(y=>y!==x)}]})),{kind:'inv',force:1});break}
   case 'hands':G.plan.hands=1;lg('An extra pawn for a build action this round.','good');break;
@@ -71,7 +71,7 @@ function useSkill(ci,k){const why=skillWhy(ci,k);if(why)return why;const c=P(ci)
   case 'broth':gain('food',1,{});break;
   case 'peptalk':morale(1);break;
   case 'keeneye':{if(SC().keen){SC().keen(ci);break}const a=G.discs.shift(),b=G.discs.shift();const o=[a,b].filter(Boolean).map((x,i,arr)=>({l:`Keep ${discName(x)}: ${discText(x)}`,frames:[{f:'fn',k:'keepDisc',k1:x,k2:arr[1-i]||null}]}));ask(ci,'Keen Eye: keep one token',o,{kind:'disc',force:1});break}
-  case 'recon':{const top=G.tileDeck.slice(0,3);ask(ci,'Scout Ahead: which tile goes on top?',top.map(n=>({l:`Tile ${n}: ${TILES.find(t=>t.no===n).terr}${TILES.find(t=>t.no===n).src.length?' ('+TILES.find(t=>t.no===n).src.join(', ')+')':''}`,frames:[{f:'fn',k:'tileTop',n}]})),{kind:'tiles',force:1});break}
+  case 'recon':{const top=G.tileDeck.slice(0,3);ask(ci,'Scout Ahead: which tile goes on top?',top.map(n=>({l:`Tile ${n}: ${tileOf(n).terr}${tileOf(n).src.length?' ('+tileOf(n).src.join(', ')+')':''}`,frames:[{f:'fn',k:'tileTop',n}]})),{kind:'tiles',force:1});break}
   case 'track':{const k2=G.hunt[0];ask(ci,BEAST[k2]?`Tracker: the next beast is ${cname(k2)} (strength ${BEAST[k2].str}).`:`Tracker: no beast yet, but this: ${cname(k2)}.`,[{l:'Leave it on top',frames:[]},{l:'Put it at the bottom',ops:[['huntTopBottom']]}],{kind:'track',force:1,beast:k2});break}
   case 'fortify':{const o=[{l:'Weapon +1',ops:[['weapon',1]]}];if(hasShelter())o.unshift({l:'Palisade +1',ops:[['pal',1]]});ask(ci,'Fortify',o,{kind:'fortify'});break}
   case 'drive':{const k2=G.beast.shift();G.hunt.unshift(k2);lg('Another beast is driven to the top of the hunting grounds.');break}}
@@ -88,7 +88,7 @@ function itemWhy(k){const it=G.items.find(i=>i.k===k);if(!it||it.uses<1)return '
 function useItem(k,ci){const why=itemWhy(k);if(why)return why;const it=G.items.find(i=>i.k===k);it.uses--;lg(`Used: ${ITEMS[k].n}${it.uses?' ('+it.uses+' use left)':' (used up)'}.`,'step');
   switch(k){case 'biscuits':gain('pfood',1,{});break;case 'bottle':weapon(1);break;
   case 'pipe':{const c=ci!=null?P(ci):living().sort((a,b)=>a.det-b.det)[0];gainDet(c,2);break}
-  case 'stormglass':{const r=Object.assign({},G.wxEarly);for(const d of wxTab()[G.round]){if(r[d])continue;if(d==='rain')r.rain=DICE['weather-rain'][rnd(6)];if(d==='snow')r.snow=DICE['weather-winter'][rnd(6)];if(d==='animals')r.animals=DICE['weather-animals'][rnd(6)]}G.wxEarly=r;lg(`The storm glass reads the sky: ${Object.values(r).join(', ')}.`,'big');break}}
+  case 'stormglass':{const r=Object.assign({},G.wxEarly);for(const d of wxTab()[G.round]){if(r[d])continue;if(d==='rain')r.rain=DICE['weather-rain'][rnd(6)];if(d==='snow')r.snow=DICE['weather-winter'][rnd(6)];if(d==='animals')r.animals=dRed(DICE['weather-animals'][rnd(6)])}G.wxEarly=r;lg(`The storm glass reads the sky: ${Object.values(r).join(', ')}.`,'big');break}}
   G.items=G.items.filter(i=>i.uses>0);R();return null}
 // ---------- kept treasures we use when we like ----------
 function markersOn(){const o=[],T={time:'the slow-going marker',beast:'the danger marker',food:'the +1 food marker',scorch:'the burnt-land marker'};
@@ -96,9 +96,9 @@ function markersOn(){const o=[],T={time:'the slow-going marker',beast:'the dange
     if(m.cov)o.push({l:`The covered ${tileAt(m.id).terr} at ${n}`,p:m.id,t:'cov',v:4});if(m.waste)o.push({l:`The barren land at ${n}`,p:m.id,t:'waste',v:4});if(m.fog)o.push({l:`The fog at ${n}`,p:m.id,t:'fog',v:4+c});if(m.ash)o.push({l:`The ash at ${n}`,p:m.id,t:'ash',v:3+c});
     for(const k in T)if(m.tok[k])o.push({l:cap(T[k])+` at ${n}`,p:m.id,t:'tok',i:k,v:k==='food'?0:2+c})}
   return o.sort((a,b)=>b.v-a.v)}
-function keptWhy(k){if(!G.kept[k])return 'not available';if(!['m_herbal','m_amulet'].includes(k))return 'it works by itself';if(!planOpen())return 'use it while planning';
+function keptWhy(k){if(!G.kept[k])return 'not available';if(CARD[k]&&CARD[k].type==='spell')return spellWhy(k);if(!['m_herbal','m_amulet'].includes(k))return 'it works by itself';if(!planOpen())return 'use it while planning';
   if(k==='m_herbal')return G.ev.wait||G.ev.deck.length?null:'no more morning cards';return markersOn().length?null:'no marker lies on the island'}
-function useKept(k){const w=keptWhy(k);if(w)return w;
+function useKept(k){const w=keptWhy(k);if(w)return w;if(CARD[k]&&CARD[k].type==='spell')return spellUse(k);
   if(k==='m_herbal'){delete G.kept[k];const x=G.ev.wait||G.ev.deck[0],c=CARD[x],n=G.ev.wait?`${cname(x)}, strength ${BEAST[x].str}`:c.ev&&!Array.isArray(c.ev)?c.ev.n:c.n;lg(`We look ahead: ${n} comes next.`,'step');ask('team',`Next morning brings: ${n}`,[{l:'Good to know',frames:[]}],{kind:'track',force:1,card:G.ev.wait?undefined:x,beast:G.ev.wait||undefined})}
   else ask('team','Which marker does the charm take away?',markersOn().map(o=>({l:o.l,frames:[{f:'fn',k:'charm',o}]})),{kind:'heal',force:1});
   run();R();return null}
@@ -106,7 +106,7 @@ FN.charm=fr=>{const o=fr.o,m=G.map[o.p];delete G.kept.m_amulet;if(o.t==='exh')de
 // ---------- discovery tokens ----------
 function discWhy(i){const o=G.own[i];if(!o)return 'gone';if(o.fut)return 'usable after the actions';const d=DISCS[o.k];if(G.over||G.q)return 'not now';if(holdOf(o.k))return 'it waits for its moment';if(d.sc!=null&&SCENARIOS[G.scen].findCost&&(!richest()||richest().det<1))return 'needs 1 determination';
   if(XDISC[o.k]){const w=XDISC[o.k].why();if(w)return w}
-  if(d.pot&&!has('pot'))return 'needs the Pot';if(o.k==='leaves')return 'used in the weather phase';if(o.k==='goat'&&G.weapon<1)return 'needs weapon 1';if(o.k==='thorns'&&!hasShelter())return 'needs a shelter';if(o.k==='healherbs'&&has('medicine'))return 'medicine is already made';if(o.k==='veggies')return 'used at night';
+  if(d.pot&&!hasSign('pot'))return 'needs the Pot';if(o.k==='leaves')return 'used in the weather phase';if(o.k==='goat'&&G.weapon<1)return 'needs weapon 1';if(o.k==='thorns'&&!hasShelter())return 'needs a shelter';if(o.k==='healherbs'&&has('medicine'))return 'medicine is already made';if(o.k==='veggies')return 'used at night';
   if(G.phase!=='plan'&&!['night','weather'].includes(G.phase))return 'use it while planning';return null}
 function discUse(i){const why=discWhy(i);if(why)return why;useDisc(i);run();R();return null}
 // ---------- the signal pile (Marooned) ----------

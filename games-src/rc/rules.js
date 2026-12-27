@@ -129,6 +129,26 @@ const PAGES=[
   x('hdog',['line','The hunting dog is one more pawn for the hunt: weapon +1 there and 1 wound less.']),
   x('traits',['row',M('camp-log'),'Traits','Each castaway gets one: something harder, something easier. Tap a castaway to read it.']),
   x('secrets',['row',M('camp-whisper'),'Secrets','A trouble or a hope until it is settled. At one table, read only your own.'])]},
+ {id:'dark',title:'The Whispering Dark',on:any('dark'),blocks:[
+  ['line','A horror mode. It takes the place of the other extras, and has its own castaways, morning cards and surprise cards.'],
+  ['row',()=>XFACE('d_mind'),'Mind','Each castaway has 5. At 1 a <b>breakdown</b> comes that night: we lose 2 things from our stores before supper. At 0 the castaway goes mad.'],
+  ['row',()=>XFACE('d_medic'),'Helpers','When one of us dies or goes mad, a helper goes on in that place. Without a helper we lose. A death costs 2 morale.'],
+  ['line','Three cards of whoever went mad join the surprise piles.']]},
+ {id:'dark2',title:'Dark: helpers and guide',on:any('dark'),blocks:[
+  ['line','Two helpers stand by (four with help, none in the hard game). Each helps once a day under <b>Our things</b>, for 1 of its 3 mind. After that it goes mad.'],
+  ['row',()=>XFACE('d_guide'),'The guide','Takes the place of Friday: 2 pawns with one or two castaways, else 1. When he would die, a breakdown comes and for two days he can do less.']]},
+ {id:'dark3',title:'Dark: magic and cultists',on:any('dark'),blocks:[
+  ['line','<b>Cultists</b> hide among the animals. Most have magic strength: only our <b>magic weapon</b> counts, and what is missing costs mind, not life.'],
+  ['line','The <b>Spiral Spear</b> (1 stone, mountains) gives magic weapon +1. The <b>Stone Amulet</b> costs 1 stone, <b>White Paint</b> needs a plain. We can make them again and again.'],
+  ['line','<b>Scout and hunt</b>: 3 pawns see two cards and fight one.'],
+  ['line','<b>Magic beasts</b>: throw the animal die until the palisade side comes.']]},
+ {id:'dark4',title:'Dark: marks',on:any('dark'),blocks:[
+  ['line','One side of each hurt die costs 1 mind. 1 <b>white paint</b> stops it.'],
+  ['line','<b>Madness mark</b> on a job: whoever leads it next loses 1 mind.'],
+  ['line','<b>Delusion</b>, the red eye: some cards hurt that castaway more.'],
+  ['line','<b>Condition</b>: at most one each, with a lasting harm. Tap the portrait.'],
+  ['line','<b>Magic danger</b>: on land it costs 1 mind while our magic weapon is 0. On the hunt it makes the next cultist 1 stronger.'],
+  ['line','<b>Stone</b> comes from mountains.']]},
  {id:'ship',title:'The Survey Ship',on:any('sevents sfolk'),blocks:[
   ['line','Pieces for every island. You switch each part on or off with <b>Change</b> under Play.'],
   x('sevents',['row',M('icon-act-threat'),'14 more mornings','Some leave a mystery mark on a job or a land. After the next job there, good or bad, a mystery card of that kind comes. Often nobody knows which kind.']),
@@ -287,9 +307,12 @@ const PAGES=[
   ['line','Four castaways: Carpenter, Cook, Explorer and Soldier. Tap Goal, then <b>All cards</b>, to see everything, with search.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','Names, card text and art are ours. Rules and numbers follow a published co-operative survival board game.'],
-  ['line','Six scenarios, and more in the Driftwood Box, the Survey Ship and the Thick Logbook. Sheet 7 is a licensed bonus and is not offered.'],
+  ['line','Six scenarios, and more in the Driftwood Box, the Survey Ship, the Whispering Dark and the Thick Logbook. Sheet 7 is a licensed bonus and is not offered.'],
   ['line','You pick who plays under <b>Change</b>. The Soldier is of less use with one or two castaways.'],
   ['line','Healing and moving camp at night are offered to you then.']]}];
+// the islands of the Whispering Dark: their own words, while the box is on
+{const out=[];for(const k of SCEN_ORDER){const s=S(k);if(s.box!=='dark')continue;const cut=t=>t.match(/[^.!?]+[.!?]+/g).map(x=>x.trim());const l=cut(s.x),m=cut(s.more||'');out.push({id:k,title:s.n,on:any('dark'),blocks:[['example',goal(k),`The Whispering Dark, ${s.rounds} days.`],['line',l.join(' ')]]});if(m.length)out.push({id:k+'b',title:s.n+', more',on:any('dark'),blocks:[['line',m.join(' ')]]})}
+ PAGES.splice(PAGES.findIndex(p=>p.id==='mystery'),0,...out)}
 // the Thick Logbook: a page or more for every story of the list, from its own sheet (logbook*.js), at most about 75 words each
 {const out=[];for(const k of SCEN_ORDER){const s=S(k);if(s.box!=='log')continue;const t=taleOf(k),parts=[[]];let n=0;for(const x of `${s.x} ${s.more||''}`.match(/[^.!?]+[.!?]+(?:[”’)]+)?/g)){const w=x.trim().split(/\s+/).length;if(n+w>70){parts.push([]);n=0}parts[parts.length-1].push(x.trim());n+=w}
   parts.forEach((p,i)=>out.push({id:k+(i||''),title:s.n+(i?', more':''),blocks:(i?[]:[['example',goal(k),`Thick Logbook, ${s.rounds} days. ${t[1]}.`]]).concat(p.length>2?[['line',p.slice(0,Math.ceil(p.length/2)).join(' ')],['line',p.slice(Math.ceil(p.length/2)).join(' ')]]:[['line',p.join(' ')]])}))}

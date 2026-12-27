@@ -49,7 +49,7 @@ function jobCheck(p,keep){const snap=JSON.stringify(G.plan),la=UI.lastAct;const 
 function applyMove(p){if(!p.move)return 'nothing to move';unplace(p.move.id);const r=doJob(p.act.type,p.act.tgt,p.act.alt,p.lead);if(r)return r;return null}
 // ---------- food: every way to get some today, including threat rewards and the hunt ----------
 function foodIn(list){let n=0;for(const op of list||[]){if(op[0]==='res'&&(op[1]==='food'||op[1]==='pfood'))n+=op[2];if(op[0]==='resPer'&&(op[1]==='food'||op[1]==='pfood'))n+=living().length;if(op[0]==='gatherExtra')n+=0}return n}
-function gatherYield(pos,i){const m=G.map[pos];const s=srcs(pos).find(x=>x.i===i);if(!s||m.exh[i]==='lost')return 0;let n=SCENARIOS[G.scen].gather2?2:1;if(s.s!=='wood'&&m.tok.food)n++;return n}
+function gatherYield(pos,i){const m=G.map[pos];const s=srcs(pos).find(x=>x.i===i);if(!s||m.exh[i]==='lost'||G.dark&&trapShut(s.s))return 0;let n=SCENARIOS[G.scen].gather2?2:1;if(s.s!=='wood'&&m.tok.food)n++;return n}
 function foodOpts(){const o=[];
   for(const m of G.map){const t=tileAt(m.id);if(!t||m.id===G.camp.pos||dist(G.camp.pos,m.id)>2)continue;for(const s of srcs(m.id)){if(s.ex||s.s==='wood')continue;const tgt={pos:m.id,i:s.i};if(targetWhy('gather',tgt))continue;const n=actNeed({type:'gather',tgt});
     o.push({type:'gather',tgt,food:gatherYield(m.id,s.i),pawns:n.max,title:`${s.s==='fish'?' Fish':' Birds'} at place ${m.id+1}`,sure:true,v:gatherYield(m.id,s.i)/n.max-(m.tok.beast&&G.weapon<1?.3:0)})}}
@@ -186,7 +186,7 @@ function advScore(g){let s=stateScore(g);if(g.over)return s;
   for(const c of g.chars){if(c.dead||c.npc)continue;const life=CHARS[c.k].die-c.w;if(life<=4)s-=(5-life)*ADVK.low}
   if(g.scen==='marooned'){const left=5-pileCum().filter(c=>c<=g.sc.pile).length;const days=13-g.round;const slack=days-left;
     const K=ADVK;s+=g.sc.pile*K.pile+Math.min(g.res.wood,K.wcap)*K.wood+Math.min(g.res.food+g.res.pfood,4)*K.food;for(const k in g.inv.built)if(k!=='fire')s-=(INV_BASE[k]||2)*K.inv;if(slack<0)s-=900;else if(slack<K.slackT)s-=(K.slackT-slack)*K.slack;
-    if(!g.inv.built.fire){const mnt=g.map.some(m=>m.tile!=null&&!m.down&&(TILES.find(t=>t.no===m.tile)||{}).terr==='mountains');s+=mnt?8:0;if(g.round>=7)s-=(g.round-6)*25}}
+    if(!g.inv.built.fire){const mnt=g.map.some(m=>m.tile!=null&&!m.down&&(tileOf(m.tile)||{}).terr==='mountains');s+=mnt?8:0;if(g.round>=7)s-=(g.round-6)*25}}
   return s}
 function advSim(json,seed){const keep=G;let sc=-1e9;try{G=JSON.parse(json);G.rng=seed>>>0;for(const c of G.chars){c.human=false;if(c.hh!==undefined)c.hh=false}
     shuffle(G.ev.deck);shuffle(G.tileDeck);shuffle(G.mys.deck);shuffle(G.hunt);shuffle(G.beast);shuffle(G.discs);for(const d in G.adv)shuffle(G.adv[d]);

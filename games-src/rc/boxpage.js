@@ -1,6 +1,6 @@
 // ===================== "Boxes and cards" (shell/gx-boxes.js): every card and piece of each box =====================
 // book = the printed number of pieces (coverage.json). Ids come from the game's own tables; MARK() below are the counters and boards the game keeps as numbers, counted by hand from its rules.
-// The switches are the title's own (UI.setup.x, saved as swi_x2). BX2 (the kinds of the box that is not built) is written in by build.py from coverage.json.
+// The switches are the title's own (UI.setup.x, saved as swi_x2).
 const BXP = (() => {
   const R = {}, pic = u => `<img src="${u}" alt="">`, icon = n => `media/icon-${n}.webp`, die = s => DFACE(s);
   const G_ = (l, list, o) => Object.assign({ k: l, l, ids: list.map(([id, f]) => { R[id] = f; return id; }) }, o);
@@ -28,12 +28,21 @@ const BXP = (() => {
   const find = (k, ty) => ['d:' + k, () => { const d = DISCS[k]; return { n: d.n, ty: ty || 'Find from new land', pic: pic(icon(DSIGN[k] || (/rum|grog|spy|cross/.test(k) ? 'act-rest' : /pistol|sling|totem/.test(k) ? 'res-weapon' : /biscuits|coconuts|salt/.test(k) ? 'res-food' : 'act-explore'))), x: d.x + (d.pot ? ' Only with the Pot.' : '') }; }];
   const copies = (l, f) => l.flatMap(k => Array(DISCS[k].cp || 1).fill(f(k)));
   const scFind = i => ['sf:' + i, () => ({ n: 'Scenario find ' + (i + 1), ty: 'Find whose effect the scenario gives', pic: pic(icon('act-explore')), x: 'What it does depends on the island we play:', y: SCEN_ORDER.filter(s => !sheetOf(s).box).map(s => [sheetOf(s).n, `${sheetOf(s).finds[i].n}. ${sheetOf(s).finds[i].x}`]) })];
-  const who = k => ['ch:' + k, () => { const c = CHARS[k]; return { n: c.n, ty: `Castaway, ${c.die - 1} life`, pic: pic(facePic(k)), y: c.skills.map(s => [`${s.n} (${s.c} determination)`, s.x]), foot: c.inv && INVENTIONS[c.inv] ? [`Own invention: ${INVENTIONS[c.inv].n}.`] : [] }; }];
+  const who = k => ['ch:' + k, () => { const c = CHARS[k]; return { n: c.n, ty: `Castaway, ${c.die - 1} life${c.x3 === 'dark' ? ` and ${MINDMAX} mind` : ''}`, pic: pic(facePic(k)), y: c.skills.map(s => [`${s.n} (${s.c} determination)`, s.x]), foot: c.inv && INVENTIONS[c.inv] ? [`Own invention: ${INVENTIONS[c.inv].n}.`] : [] }; }];
+  // ---- the Whispering Dark ----
+  const MKP = { trap: die('cross'), creature: die('paw'), mbeast: die('paw'), curse: die('ask'), spell: pic('media/camp-whisper.webp'), clue: pic('art/inv-map.webp') }, MKN = { mbeast: 'magic beast', clue: 'find in the temple' };
+  const dk = (c, ty, p) => ['c:' + c.k, () => ({ n: c.n, ty, pic: p || pic(icon(DECKSIGN[c.deck || c.icon] || 'act-gather')), html: html(c.type === 'clue' && ZPLAN[c.k.replace('q_', 'z')] ? ZPLAN[c.k.replace('q_', 'z')].x : cardText(c)) })];
+  const two = k => ['dc:' + k, () => { const c = CHARS[k]; return { n: c.n, ty: 'Castaway card, two sides', pic: pic(facePic(k)), y: c.skills.map(s => [`${s.n} (${s.c} determination)`, s.x]).concat([['As a helper, once a day for 1 mind', DHELP[k]]]) }; }];
+  const helpC = k => ['dh:' + k, () => ({ n: DCREW[k].n, ty: 'Helper who joins on the linked islands', pic: pic(facePic(k)), x: DHELP[k] + ' Each time costs 1 mind.' })];
+  const cultC = c => ['be:' + c.k, () => ({ n: c.n, ty: 'Cultist, hides among the animals', pic: die('paw'), x: cultText(c) })];
+  // the table's own round signs (table.css) as pictures
+  const rx = k => { const i = document.createElement('i'); i.className = 'rx'; i.dataset.r = k; document.body.append(i); const u = getComputedStyle(i).backgroundImage.replace(/^url\("?|"?\)$/g, '').replace(/\\"/g, '"'); i.remove(); return `<img src="${u.replace(/"/g, '&quot;')}" alt="">`; };
+  const land = t => ['nl:' + t.no + (t.sym ? 'c' : ''), () => ({ n: TERRW[t.terr], ty: t.sym ? 'New land of the city' : 'New land of the temple', pic: pic('media/hex-' + ({ dark: 'hills', thorns: 'plains', silence: 'mountains', gate: 'river' }[t.terr] || t.terr) + '.webp'), x: [t.src.length ? 'Gives ' + t.src.map(s => SRCN[s]).join(' and ') + '.' : 'Gives nothing.', DCOSTW[t.terr], t.totem ? 'A totem.' : '', t.beast ? 'Animal tracks.' : '', t.disc ? `Finds: ${t.disc}.` : '', t.shelter ? 'A cave.' : '', t.cult ? 'A cultist joins the hunt.' : '', t.myst ? 'Draw 1 mystery card.' : '', t.sym ? 'Signs: ' + t.sym.join(', ') + '.' : ''].filter(Boolean).join(' ') })];
   const face = (k, s) => ['po:' + k + s, () => ({ n: CHARS[k].n, ty: `Portrait, side ${s + 1} of the sheet`, pic: pic(s ? XFACE(k + '2') : `media/camp-${k}.webp`), x: 'Both sides play the same. Choose the side under Change on the title screen.' })];
   const DN = { 'build-wound': 'Building: hurt die', 'build-success': 'Building: success die', 'build-adventure': 'Building: surprise die', 'gather-wound': 'Gathering: hurt die', 'gather-success': 'Gathering: success die', 'gather-adventure': 'Gathering: surprise die', 'explore-wound': 'Exploring: hurt die', 'explore-success': 'Exploring: success die', 'explore-adventure': 'Exploring: surprise die', 'weather-rain': 'Weather: rain die', 'weather-winter': 'Weather: winter die', 'weather-animals': 'Weather: animal die' };
   const FW = { wound: 'cross', blank: 'dot', success: 'tick', '?': 'ask' };
   const dice = k => ['di:' + k, () => ({ n: DN[k] || k, ty: 'Die, six sides', pic: die(k === 'weather-animals' ? 'paw' : k === 'weather-winter' ? 'snow' : k === 'weather-rain' ? 'cloud' : FW[DICE[k][0]] || 'tick'), x: 'Sides: ' + DICE[k].join(', ') + '.' })];
-  const scen = k => ['sc:' + k, () => { const S = sheetOf(k), t = taleOf(k); return { n: S.n, ty: `Scenario, ${S.rounds} days`, pic: pic(GOALP[k]), x: S.x, y: [['Goal', t[1]], ['Special', t[2]]].concat(S.box === 'log' ? S.finds.map(f => ['Find: ' + f.n, f.x]) : []) }; }];
+  const scen = k => ['sc:' + k, () => { const S = sheetOf(k), t = taleOf(k); return { n: S.n, ty: `Scenario, ${S.rounds} days`, pic: pic(GOALP[k]), x: S.x, y: [['Goal', t[1]], ['Special', t[2]]].concat(S.box === 'log' || S.box === 'dark' ? S.finds.map(f => ['Find: ' + f.n, f.x]) : []) }; }];
   // counters, boards and tokens without a text of their own: [id, name, how many, what it is here, picture]
   const MARK = (id, n, num, x, p) => Array(num).fill(['mk:' + id, () => ({ n, ty: 'Marker or board', pic: p && p[0] === '<' ? p : pic(p || icon('act-build')), x })]);
   const helper = (id, n, x, p) => ['h:' + id, () => ({ n, ty: 'Helper', pic: pic(p), x })];
@@ -91,7 +100,25 @@ const BXP = (() => {
       G_('Linked scenarios', boxScen('survey').filter(k => SCEN_ORDER.includes(k)).map(scen)),
       G_('Also on these sheets', [].concat(...boxScen('survey').filter(k => SCEN_ORDER.includes(k)).map(sheetInv), [inv('mdiary')]), { extra: 1 })
     ],
-    x2: () => [],
+    x2: () => [
+      G_('Castaways with a helper side', DOWN.map(two), { note: SIGN }), G_('Surprise cards', all(DADV, c => dk(c, 'Surprise card, ' + c.deck))),
+      G_('Madness cards', all(DMAD, c => dk(c, `Madness card, ${c.deck}: only when the ${DCREW[c.own].n} is mad`))),
+      G_('Morning cards of the horror mode', all(DMORN, c => dk(c, 'Horror morning card, ' + (c.icon === 'book' ? 'book sign' : c.icon + ' sign')))),
+      G_('Morning cards of the linked islands', all(DCEV, c => dk(c, `Morning card of linked island ${c.isle}`))),
+      G_('Mystery cards', all(DMYS.concat(CLUES), c => dk(c, 'Mystery card, ' + (MKN[c.type] || c.type), MKP[c.type]))),
+      G_('Cultists', all(DCULT, cultC)), G_('Conditions', Object.keys(DCOND).map(k => ['co:' + k, () => ({ n: DCOND[k].n, ty: 'Condition, at most one each', pic: rx('mind'), x: DCOND[k].x })])),
+      G_('Equipment', Object.keys(DGEAR).flatMap(k => Array(DGEAR[k].cp).fill(['ge:' + k, () => ({ n: DGEAR[k].n, ty: 'Equipment' + (DGEAR[k].uses ? `, ${DGEAR[k].uses} use${DGEAR[k].uses > 1 ? 's' : ''}` : ''), pic: pic(icon(DGEAR[k].gun || k === 'ammo' || k === 'bush' ? 'res-weapon' : k === 'tins' || k === 'stove' ? 'res-pfood' : k === 'tent' ? 'res-shelter' : /kit/.test(k) ? 'act-build' : k === 'glasses' ? 'act-explore' : 'act-rest')), x: DGEAR[k].x })]))),
+      G_('Wreckage cards', all(DWRECK, c => dk(c, 'Wreckage card', pic('media/back-lifeboat.webp')))), G_('Islanders', ['n_priest', 'n_spear'].map(helpC)),
+      G_('The guide', [helper('guide', 'The guide, two sides', `Takes the place of Friday. ${FRIDAY.die - 1} life, 2 pawns with one or two castaways, else 1. When he would die he comes back hurt: a breakdown comes, and for two days he can do less.`, facePic('d_guide'))]),
+      G_('New ideas', invs(I => I.kind === 'dark').map(k => inv(k))), G_('Lair cards', LAIRC.map(k => ['la:' + k, () => ({ n: 'Sign of the lair: ' + k, ty: 'Lair card', pic: rx('eye'), x: 'Three of the five signs lie hidden. The land in the city that has all three is the lair.' })])),
+      G_('Prisoner cards', Object.keys(RUN12).map(k => ['pr:' + k, () => ({ n: RUN12[k].n, ty: RUN12[k].str ? 'Prisoner card' : 'Prisoner card, a trace', pic: RUN12[k].str ? die('paw') : pic(icon('act-explore')), x: (RUN12[k].str ? `Strength ${RUN12[k].str}.${RUN12[k].wl ? ` Weapon -${RUN12[k].wl}.` : ''} ` : '') + (RUN12[k].x || '') })])),
+      G_('New lands, side with the temple', TEMPLE.concat(GATE).map(land)), G_('The other side of these lands: the city', CITY.map(land), { extra: 1 }),
+      G_('Stickers for the dice', ['build', 'gather', 'explore'].map(t => ['ds:' + t, () => ({ n: `Hurt die of ${JOBW[t]}`, ty: 'Sticker on a blank side', pic: rx('mind'), x: 'Costs 1 mind. White paint stops it.' })]).concat([['ds:red', () => ({ n: 'Animal die', ty: 'Sticker on a blank side', pic: die('paw'), x: 'A magic beast comes to the camp: strength 3 against our magic weapon. Not with help switched on; on the linked islands from island 4.' })], ['ds:x', () => ({ n: 'Spare sticker', ty: 'Sticker, the same as on the hurt dice', pic: rx('mind'), x: 'The fifth sticker of the sheet. The picture in the book and the dice we saw have one on each die.' })]])),
+      G_('Marks and pieces', [].concat(...[['madness', 'Madness mark', 3, 'Lies on building, gathering or exploring. The next to lead that job loses 1 mind.', 'mind'], ['num', 'Number', 3, 'Marks a land that has something to tell.', 'dot'], ['find', 'New find', 4, 'What it does depends on the island we play.', 'chest'], ['xst', 'Extra stone', 3, 'On building: the next stone building costs 1 more. On a land: the stone there gives 1 more.', 'stone'], ['brk', 'Breakdown', 1, 'Before supper we lose 2 things from our stores.', 'mind'], ['md', 'Magic danger', 6, 'On the hunt: the next cultist is 1 stronger. On a land: with magic weapon 0 each job costs 1 mind.', 'mdang'], ['pt', 'White paint', 6, 'Stops 1 lost mind from a die or a madness mark.', 'paint'], ['am', 'Stone amulet', 4, 'Some cards and people ask for one.', 'amulet'], ['to', 'Torch', 8, 'A job in a dark chamber burns one.', 'torch'], ['st', 'Stone', 8, 'For amulets, the spiral spear and some islands.', 'stone'], ['de', 'Delusion mark', 4, 'On a castaway. Some cards hurt its owner more.', 'eye'], ['dt', 'Determination', 16, 'The same as in the base game.', 'det']].map(([k, n, c, x, r]) => MARK('dk' + k, n, c, x, rx(r))))),
+      G_('Linked islands', [1, 2, 3, 4, 5].map(n => scen('dark' + n))), G_('More islands', ['runaways', 'jaws'].map(scen)),
+      G_('The diary', MARK('diary', 'Diary of the linked islands', 1, `${Object.keys(DIARY).length} pages. New land, villages and allies tell us which page to read; some pages let us choose.`, 'media/camp-log.webp')),
+      G_('Also on these sheets', ['runaways', 'jaws', 'dark1', 'dark2', 'dark4'].flatMap(sheetInv), { extra: 1 })
+    ],
     x3: () => [
       G_('More finds', Object.keys(DISCS).filter(k => DISCS[k].x3 === 'finds').map(k => find(k, 'New find'))),
       G_('More animals', XBEASTS.map(beast)), G_('Stories on the hunt', all(HADV, hunt)),
@@ -116,16 +143,16 @@ const BXP = (() => {
     ]
   };
   const LOGGAP = 'Choose a story under Change on the title screen. Not in the game yet: the hardest sheet of Yesterday and Today, because our scan does not show three of its signs; and 3 stories of a film licence, which stay out.';
-  const sum2 = BX2.reduce((n, [, c]) => n + c, 0);
   const box = (b, n, d, k, book, o) => Object.assign({ b, n, d, k, book, what: 'cards and pieces', groups: () => GR[b]().filter(g => g.ids.length) }, o);
   const B = [
     box('base', 'The base game', 'The island, its cards, animals, tools, castaways and six scenarios.', null, 371, { p: 'Missing, 1 piece: scenario sheet 7, which belongs to a film licence, so it is not built.' }),
     box('x1', 'The Survey Ship', 'Mornings, mystery marks, a ship’s crew and five linked islands.', xOf('ship'), 130, { off: xOf('crew'), p: 'Everything of this box is in the game. The switch turns on the pieces for every island; choose the crew under Change on the title screen, and the five islands in the list of islands.' }),
-    box('x2', 'The Whispering Dark', 'Not built: a horror mode and its own campaign.', null, sum2, { say: `missing: 0 of ${sum2} cards and pieces`, inL: 'missing', inT: 'not in the game', p: 'Nothing of this box is in the game. Most of its card texts are not public, and we do not invent them. In the box: ' + BX2.map(([w, c]) => `${c} ${w}`).join('; ') + '.' }),
+    box('x2', 'The Whispering Dark', 'A horror mode: mind, cultists, helpers, two more islands and five linked ones.', xOf('dark'), 354, { p: 'Off until you switch it on; it replaces the other extras. Missing, 7 pieces: 1 madness card (exploring, of the Novelist), 1 morning card of the horror mode and 1 prisoner card, because our source does not show them; and 4 painted signs, because no card we have says what they do.' }),
     box('x3', 'The Driftwood Box', 'More cards, two castaways, glass, a crew and five scenarios.', xOf(''), 139, { off: ['crew', 'hdog'], p: 'Missing, 9 pieces: the blank cards, 3 morning cards and 6 surprise cards with nothing printed on them. The box leaves them to your pen. Choose one crew member or the dog under Change on the title screen; its scenarios are in the list of islands.' }),
     box('x4', 'The Thick Logbook', 'Easier and harder sheets of our islands, and new stories.', null, 52, { what: 'stories', inL: 'in the list', inT: 'in the list of stories on the title', p: LOGGAP })];
-  const put = (k, v) => { const x = UI.setup.x = UI.setup.x || {}; if (v) x[k] = 1; else delete x[k]; };
-  const save = () => { UI.setup.chars = UI.setup.chars.filter(c => playable(UI.setup).includes(c)); if (!UI.setup.chars.length) UI.setup.chars = ['carpenter', 'cook']; setMode(UI.setup); try { localStorage.setItem('swi_x2', JSON.stringify(UI.setup.x)); } catch (e) { } };
+  let moved = {};   // what one tap has switched: the Whispering Dark goes alone, so it wins only when it was the one tapped
+  const put = (k, v) => { const x = UI.setup.x = UI.setup.x || {}; moved[k] = v; if (v) x[k] = 1; else delete x[k]; };
+  const save = () => { const m = Object.keys(moved), D = moved.dark; moved = {}; if (m.length === 1 && m[0] === 'dark') { UI.setup.x = D ? {} : { dark: 1 }; setX('dark'); return; } if (UI.setup.x.dark) { delete UI.setup.x.dark; if (SCENARIOS[UI.setup.scen].dark) UI.setup.scen = 'marooned'; } UI.setup.chars = UI.setup.chars.filter(c => playable(UI.setup).includes(c)); if (!UI.setup.chars.length) UI.setup.chars = ['carpenter', 'cook']; setMode(UI.setup); try { localStorage.setItem('swi_x2', JSON.stringify(UI.setup.x)); } catch (e) { } };
   const api = GXBOX({ boxes: B, card: id => R[id](), get: k => !!(UI.setup.x || {})[k], put, save, title: () => UI.modal === 'start', render: () => renderModal(), play: () => { const b = $('#modal [data-a="start"]'); if (b) b.click(); } });
   return api;
 })();

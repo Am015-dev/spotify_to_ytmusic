@@ -67,3 +67,25 @@ Readings where the sheet leaves room (our choice, the text allows it):
 - livingdead: tile 8 is not in the pile, as on the other sheets where the camp starts on another land; the find with the pit works at once.
 - photo: one exploring job takes one find; a land counts as unexplored until its last find is taken; the photo itself needs no explored top.
 - sinking: a job done by Friday with the hourglass at work costs him 1 life instead of the extra card, like every surprise card.
+
+## 27 Dec, sixth round: the horror box (x2, The Whispering Dark)
+
+In, as printed: horror mode for the islands of the base box, the two single islands, the five linked islands with all 73 pages of the diary, 347 of 354 pieces. Off by default; it does not mix with the other extras (the book advises against it). Facts: whispering-dark.json, whispering-diary.json. Test: dark-test.js.
+
+Not in, because our source does not show it (named on the boxes page): 1 madness card (exploring, of the Novelist), 1 of 48 morning cards of the horror mode, 1 of 9 prisoner cards, 4 painted signs without a card that says what they do. Nothing was made up for them; the piles are that much smaller.
+
+Open readings, played in the plainest way:
+
+| what | printed | how we play it |
+|---|---|---|
+| second green sticker for a hurt die | the book has 5 stickers; its picture and the dice we saw show 1 on each hurt die, 1 on the animal die | 1 side on each hurt die, the fifth is a spare |
+| first rain die on the island of the prisoners | the sign lies between day 5 and 6 | day 5 |
+| end of linked island 4, exactly 18 mind | 18 stands in the first and in the second band | the first band (the better result for more mind) |
+| temple lands "12 to 23" | the lands we have are 12 to 20, and 24 as the gate | those ten |
+| cultists | the book says 10, the cards are 11 | 11 |
+| the closed letter after linked island 1 | not in our source, a story text without rules | left out |
+| determination "into the available space" (diary, whisky) | shared pool | we share it out at once |
+| page 51, the priest wants an amulet | "if possible" | we give it when we have one |
+| 16 determination marks | the book counts 70 marks in all, 54 can be named | the rest counted as determination |
+
+Our own help for the player, no change of rules: with one or two castaways the guide has 2 pawns as on his card; the next two lands seen on linked island 2 are remembered in the goal line; linked islands 2 to 5 open after the island before is won.

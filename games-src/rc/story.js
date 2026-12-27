@@ -22,7 +22,7 @@ const whyText=w=>w.map(([l,n])=>`${n>0?'+':'−'}${Math.abs(n)} ${l}`).join(', '
 function dayChanges(i){const {r,A,B}=daySumData(i);const ch=[];if(!A||!B)return ch;
     const nm={food:'Food',pfood:'Dry food',wood:'Wood',fur:'Fur'};for(const k of ['food','pfood','wood','fur']){const a=A.res[k]+(A.fut&&A.fut[k]||0),z=B.res[k];{const w=resWhy(i,k);if(a!==z||w.length)ch.push({t:`${nm[k]}: ${a} → ${z}${w.length?` (${whyText(w)})`:''}`,c:z>a?'good':z<a?'bad':''})}}
     const why=dayWhy(r);B.chars.forEach((c,j)=>{const o=A.chars[j];if(!o||c.npc&&G.scen!=='stranded')return;const la=lifeOf(A,o),lz=lifeOf(B,c);const w=why.hurt[c.nm]?` (${why.hurt[c.nm].join(', ')})`:'';if(c.dead&&!o.dead)ch.push({t:`${c.nm} died${w}`,c:'bad'});else if(la!==lz)ch.push({t:`${c.nm}: ${la} → ${lz} life${lz<la?w:''}`,c:lz>la?'good':'bad'})});
-    if(A.fri&&B.fri&&A.fri.w!==B.fri.w)ch.push({t:`Friday: ${FRIDAY.die-A.fri.w} → ${Math.max(0,FRIDAY.die-B.fri.w)} life`,c:B.fri.w>A.fri.w?'bad':'good'});
+    if(A.fri&&B.fri&&A.fri.w!==B.fri.w)ch.push({t:`${handN()}: ${FRIDAY.die-A.fri.w} → ${Math.max(0,FRIDAY.die-B.fri.w)} life`,c:B.fri.w>A.fri.w?'bad':'good'});
     if(A.morale!==B.morale)ch.push({t:`Morale: ${A.morale} → ${B.morale}`,c:B.morale>A.morale?'good':'bad'});
     const sa=withState(A,()=>hasShelter()),sz=withState(B,()=>hasShelter());if(sa!==sz)ch.push({t:sz?'Shelter built':'Shelter lost',c:sz?'good':'bad'});
     for(const [k,n] of [['roof','Roof'],['pal','Palisade']])if(A.camp[k]!==B.camp[k])ch.push({t:`${n}: ${A.camp[k]} → ${B.camp[k]}`,c:B.camp[k]>A.camp[k]?'good':'bad'});

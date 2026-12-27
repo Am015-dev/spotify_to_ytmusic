@@ -24,11 +24,11 @@ async function playDay(){if(T.busy||!G||UI.modal)return;T.busy=true;const tok=T.
       paint();if(T.ask&&G.q.opts.some(o=>qpos(o)!=null)){page('isle');paint()}while(!old()&&G.q&&G.q.title+G.logN===sig)await new Promise(r=>T.poke=r);T.ask=null;if(old())return;paint()}
   }catch(e){console.error(e)}finally{if(tok===T.tok){T.busy=false;T.show=null;T.say=null;T.at=null;T.ring=null;T.skip=false;T.night=0;clearDice();paint();schedule();if(G&&G.over)renderModal()}}}
 // ---------- opening of a scene ----------
-const workers=pw=>{const n={};for(const id of pw){const p=pawnInfo(id);if(!p||p.x&&id!=='dog')continue;const k=p.c!=null?'the '+P(p.c).nm:p.f?'Friday':'the '+pawnLabel(p).toLowerCase();n[k]=1}const a=Object.keys(n);return cap(a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'We')};
+const workers=pw=>{const n={};for(const id of pw){const p=pawnInfo(id);if(!p||p.x&&id!=='dog')continue;const k=p.c!=null?'the '+P(p.c).nm:p.f?handN().replace(/^The /,'the '):'the '+pawnLabel(p).toLowerCase();n[k]=1}const a=Object.keys(n);return cap(a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'We')};
 const DOES={threat:'',hunt:'goes hunting',explore:'explores the jungle',camp:'tidies the camp',rest:'rests'};
 function doingWords(d,s){const w=withState(s,()=>workers(d.pw)),many=w.includes(' and ');const v=(one,all)=>many?all:one;switch(d.type){case 'hunt':return `${w} ${v('goes','go')} hunting.`;case 'explore':return `${w} ${v('explores','explore')} the jungle.`;case 'camp':return `${w} ${v('tidies','tidy')} the camp.`;case 'rest':return `${w} ${v('rests','rest')}.`;case 'threat':return `${w} ${v('deals','deal')} with ${withState(s,()=>jobName(d.type,d.tgt))}.`;default:return `${w} ${withState(s,()=>jobName(d.type,d.tgt)).toLowerCase().replace(/^\w+/,x=>many?x:/ch$/.test(x)?x+'es':x+'s')}.`}}
 // who did the job this card came from
-function actorN(i){for(let k=i;k>=0;k--){const x=UI.beats[k];if(x.kind==='act')return x.data.actor>=0?P(x.data.actor).nm:'Friday'}return 'Somebody'}
+function actorN(i){for(let k=i;k>=0;k--){const x=UI.beats[k];if(x.kind==='act')return x.data.actor>=0?P(x.data.actor).nm:handN()}return 'Somebody'}
 const cardW=(ops,i)=>plain(opsText(ops)).replace(/the acting character|whoever does it/gi,actorN(i));
 async function beatIn(i,b){const d=b.data||{},prev=i>0?beatState(i-1):beatState(i),k=b.kind;
   const quiet=['intro','plan','finds','morning','prod'].includes(k)||k==='dawn'&&b.round===1;
@@ -107,7 +107,7 @@ async function beatRest(i){const b=UI.beats[i],k=b.kind;const ls=beatLines(i).fi
 function sayHead(k,b,i){return k==='act'?(b.data.dice?(b.data.dice.s?'It works':'It fails'):'Done'):({weather:'Evening',night:'Night',prod:'Morning',morning:'Morning',finds:'Back in camp',event:'New card',threat:'The card strikes',adventure:'Surprise',mystery:'Mystery',hstory:'On the hunt',fight:'The fight'})[k]||`Day ${b.round}`}
 // ---------- the evening: one line, what the day brought and what it cost ----------
 function dayLine(i){const {A,B}=daySumData(i);if(!A||!B)return {t:'The day is over.'};const g=[],c=[];
-  const nw=B.map.filter((m,j)=>m.tile!=null&&A.map[j].tile==null).map(m=>TILES.find(t=>t.no===m.tile).terr);if(nw.length)g.push('new land ('+nw.join(', ')+')');
+  const nw=B.map.filter((m,j)=>m.tile!=null&&A.map[j].tile==null).map(m=>tileOf(m.tile).terr);if(nw.length)g.push('new land ('+nw.join(', ')+')');
   const sh=withState(A,hasShelter),s2=withState(B,hasShelter);if(!sh&&s2)g.push('a shelter');if(B.camp.roof>A.camp.roof)g.push('a better roof');if(B.camp.pal>A.camp.pal)g.push('a stronger palisade');if(B.weapon>A.weapon)g.push('a better weapon');
   for(const k in B.inv.built)if(!A.inv.built[k])g.push(k==='fire'?'fire':invReq(k).n.toLowerCase());if(B.sc.pile>A.sc.pile)g.push(`${B.sc.pile-A.sc.pile} wood on the signal pile`);
   const wd=B.res.wood-A.res.wood;if(wd>0)g.push(wd+' wood');if(B.res.pfood>A.res.pfood)g.push((B.res.pfood-A.res.pfood)+' dry food');if(B.res.fur>A.res.fur)g.push((B.res.fur-A.res.fur)+' fur');

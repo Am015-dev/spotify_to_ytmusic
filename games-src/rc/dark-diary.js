@@ -1,0 +1,93 @@
+// ---------- the Whispering Dark (box x2): the diary of the five islands, 73 pages. Choices, effects and jumps as printed (content/whispering-diary.json), every word ours ----------
+// say = what we read, ops = what it does, ch = the ways to go on (need: only if we have it, to: the next page), end = the end of the island: how much mind we have left decides
+const LOSE1D=['each',[['ifDet',[['ldet','actor',1]]]]],FSD=[['san','first',1],['del','first']],TR=['trace',1],LEAVE='Leave this place';
+const DIARY={
+1:{say:'Grey fog lies in the clearing. There are the prints of big paws, but no bird, no beetle, no sound. In the morning nobody wants to stay an hour longer.',ops:[['morale',-2]]},
+2:{say:'We sleep in the tunnels of the cliff. All of us dream the same heavy dream, and one of us wakes with a name in the head that belongs to nobody.',ops:[['san','first',2],LOSE1D]},
+3:{say:'The best camp so far: clear water, soft sand. Then dead fish drift past, hundreds, soft and grey. We have been drinking here since noon.',ops:[['san','all',1],['wound','all',1],['mustGo']]},
+4:{say:'A swim in the falls before breakfast. For three breaths the water runs dark red. Then it is clear again, and something small watches us from the ferns.',ops:[...FSD,['hsan',1]]},
+5:{say:'High above the falls stands a little figure with a torch. It screams, and it jumps. We find nothing below. At dawn we pack without a word.',ops:[['mindEach']]},
+6:{say:'The thicket closes behind us. The air is so heavy that we cough all night. Once a stranger sits at our fire. When we shout, he runs.',ops:[...FSD,['hsan',1]]},
+7:{say:'A cold wind comes down from the hills. It does not howl. It talks, all night, in a language that nobody here knows and everybody nearly understands.',ops:[['san','all',1],['hsanAll',1]]},
+8:{say:'The watchman sees the others knee deep in the river, chanting. He runs to wake the camp. They lie there, all of them, fast asleep and dry.',ops:[['ldetAll','all'],...FSD]},
+9:{say:'Something dark, tall as a man, drops out of a palm tree. It looks us in the eyes, one after the other. Then it opens its arms and flies away.',ops:[['san','first',1],['state','first']]},
+10:{say:'“Help!” somebody shouts from the river, again and again. We count heads. Nobody is missing. The shouting goes on.',ops:[['san','first',1],['hsan',2]]},
+11:{say:'The fog opens for a moment. Behind the camp stands a wall of mountains. We could swear it was further away last night, and that it had no face.',ops:[...FSD,['state','first']]},
+12:{say:'Caves in a cliff, joined by ladders, and white signs painted at every door. The fires are still warm. Nobody is home.',ch:[{l:'Search the village',to:18,v:.5},{l:LEAVE}]},
+13:{say:'We hide and wait. The sun is warm, our eyes fall shut. We wake because a stranger’s cold finger touches a forehead.',ops:[['del','actor']]},
+14:{say:'Huts beside the falls. In the pool stands a wooden frame, and from it a painted rope runs down into the deep water. Something heavy hangs on it.',ch:[{l:'Follow the rope into the water',to:19,v:1},{l:LEAVE}]},
+15:{say:'Huts on a steep slope, in a ring of painted posts. Cords and feathers turn slowly in the wind, although there is no wind.',ch:[{l:'Wait for the people who live here',to:13,v:1},{l:LEAVE}]},
+16:{say:'A village in the jungle, silent and swept clean. Behind the last hut begins a graveyard.',ch:[{l:'Visit the graveyard',to:20,v:1},{l:LEAVE}]},
+17:{say:'Some twenty huts in a valley, a white mark on every door. A small figure stands between them and goes inside when it sees us.',ch:[{l:'Go in after it',to:21,v:1},{l:LEAVE}]},
+18:{say:'In front of the last cave stands a bowl of white paint, still wet. We take it along. The way back is longer than the way here was.',ops:[LOSE1D,['res','paint',1]]},
+19:{say:'The rope ends at a man. He is tied up and weighed down with stones, and his open eyes are black from edge to edge.',ops:[['san','actor',1]]},
+20:{say:'Ten graves, all fresh, all covered with white flowers. The eleventh is dug already, and it is empty.',ops:[['ifDet',[['ldet','actor',1]]],['landTok','mdang']]},
+21:{say:'In the hut sits a shadow, small as a child. A gust of wind, the marks on the doors begin to glow, and under our feet something screams.',ops:[['san','actor',1]]},
+22:{say:'We climb for a better view. Birds dive at us, and black drops run from their eyes. But from up here we see a stretch of the way.',ops:[TR],ch:[{l:'Climb on',to:34,v:1.5},{l:'Climb down'}]},
+23:{say:'Three more of them lie in the reeds, tied like the first. There is white paint on their hands. They tried to protect themselves.',ops:[['morale',-1]]},
+24:{say:'These are the hills on the old map! Behind a thin waterfall stands a woman. She does not move, and her dress is dry.',ops:[TR],ch:[{l:'Go behind the water',to:33,v:.4},{l:'Do not go there'}]},
+25:{say:'For hours we walk in circles in the fog below the hills. Every tree looks like the last one. Then something ahead of us changes.',red:{win:29,hurt:30,det:31}},
+26:{say:'The meadow from the notes! We run into the high grass. Only in the middle do we see the circle on the ground, and that we stand inside.',ops:[TR,['give','amulet',1,[MYS({curse:1,trap:1})]]]},
+27:{say:'Old walls, and paintings all over them, white on black. We are on the right way. We are also not alone. Somebody breathes when we do.',ops:[TR],ch:[{l:'Look at the paintings',to:32,v:.8},{l:'Go away, quickly',ops:[['mTok','build'],['mTok','gather']],v:1.8}]},
+28:{say:'There it is. The temple stands in the evening light, just as the dead man drew it. We camp on its steps. In the carvings above us a huge eye opens, and closes.',end:[[26,'heal 8',[['healMix',8],['res','torch',1]]],[22,'heal 10',[['healMix',10],['det','choose',3]]],[0,'heal 12',[['healMix',12],['res','amulet',1]]]]},
+29:{say:'Red dots glow in the fog, two by two. The more we fear them, the brighter they get. At last we stand on the top, above the fog, and see far.',ops:[TR],ch:[{l:'Throw an amulet at them',need:'amulet',ops:[['give','amulet',1]],v:1.5},{l:'Walk through them',ops:[['san','actor',2]],v:2.4}]},
+30:{say:'It walks like a man and it has claws like a crab. We throw a burning log at it and run. Behind us it takes the log up, and looks at it.',ops:[TR,['mark5']]},
+31:{say:'What a sweet smell! Mushrooms, fat and golden. We have picked half of them when we see what they are growing on.',ops:[TR,['twoDet']]},
+32:{say:'White figures dance around a dark shape. The paint is fresh. We take the pot, and the dark shape jumps out of the wall.',ops:[['res','paint',1],MYS({creature:1,mbeast:1})]},
+33:{say:'The woman is gone. Fat striped fish push around our legs, so many that we can hardly stand. They are not afraid of us at all.',ops:[['del','actor']],ch:[{l:'Catch some of the fish',ops:[['res','food',2],['san','actor',1]],v:.6},{l:'Leave them alone',v:.7}]},
+34:{say:'On the high plain stands an old man. He lifts a finger, and the birds rise. He lowers it, and they fall on us. Then he is only a coat on a stick.',ops:[['roll3','actor'],['keepPawn','explore',1]]},
+38:{say:'We put the pieces side by side. The lines meet: rivers, a path, a gate behind falling water. We leave the temple quickly. Something in there has begun to hum our song.',end:[[22,'heal 8',[['healMix',8],['res','fur',1],['res','stone',1]]],[18,'heal 10',[['healMix',10],['startItem']]],[0,'heal 12',[['healMix',12],['res','paint',1]]]],pre:[['redBeastIn']]},
+42:{say:'Warriors hang a great net between the trees, full of rattles, flutes and white stones. When the wind moves it, the whispering in our heads stops.',ops:[['unlock'],['morale',1]]},
+44:{say:'At the falls an old woman blesses the young warriors. Each gets a white stone on a string. She looks at us for a long time, and gives us one too.',ops:[['unlock'],['res','stone',1]]},
+45:{say:'A seat cut from the rock, and signs all around it. Priests have protected this mountain. For the first time in days we sit down and feel safe.',ops:[['unlock'],['calm','one',1]]},
+46:{say:'Somebody hums our own song. We follow it to a hidden store: wood, torches, water, paint. The warriors laugh and share.',ops:[['unlock'],['heal','choose',1]]},
+47:{say:'A young warrior, bleeding, his back against a tree. Ten villagers with black eyes come at him, slowly. We do not think. We run, shouting.',ops:[['weapon',-1],['woundOne',1],['nativeIn','n_spear']]},
+48:{say:'Painted, armed and silent we walk through the falling water. Behind it the city lies in golden light. While we look, the light goes out.',end:[[18,'heal 8',[['healMix',8],['nextMorale']]],[14,'heal 10',[['healMix',10],['startItem']]],[0,'heal 12',[['healMix',12],['weapon',1]]]]},
+51:{say:'In the storm warriors kneel in a circle and pray. Their priest looks up. He shakes his head and holds out an empty hand.',ops:[['priestGift']]},
+52:{say:'Ten of the masked ones drive the warriors down the steps. Only the priest stays and fights, with his back to a wall.',ch:[{l:'Slip away',ops:[['san','actor',1]],to:57,v:1.6},{l:'Help the priest',ops:[['mw',-1],['weapon',-2]],to:56,v:1.4}]},
+53:{say:'A quiet camp between the ruins. They have been waiting for us, there is even soup. The priest draws a sign on the ground and nods.',ops:[['lairUp'],['det','actor',3]]},
+54:{say:'Shapes run at us through the dust. We lift our weapons, and see painted faces, and they are laughing. “Come!” We run after them.',ops:[['lairUp'],['weapon',2],['mw',1]]},
+55:{say:'The priest closes his hand around the amulet. Then he kneels and draws in the dust: the streets, the steps, the place where the enemy sleeps.',ops:[['lairUp'],['det','actor',2]]},
+56:{say:'One of them falls, the others flee. We help the priest to his feet. He says nothing, but from now on he walks beside us.',ops:[['nativeIn','n_priest'],['fourth']]},
+57:{say:'We lie in the bushes and hold our breath. We hear the spear. When it is quiet, we go on, and nobody looks at anybody.',ops:[['det','actor',3],['fourth']]},
+58:{say:'The circle closes around the black pit. For a moment all is still. Then the ground opens its red eyes, and the thing and all its servants come.',ops:[['last5']]},
+59:{say:'They come over the wall from every side. Only the one who writes this got away, into the dark. If you find these pages, do not land here. Do not listen.',lost:1},
+60:{say:'The last red eye goes out. The masked ones fall where they stand, like empty coats. The dust sinks, and over the city, after all this time, the sun comes up.',won:1},
+61:{say:'This village was left only days ago. Under a bed stand boxes full of white powder, packed with care, as if it were gold.',ops:[['res','paint',1]]},
+62:{say:'A painted warrior steps out of a door. He says three words, twice, and runs. The bag he has forgotten is full of bright stones.',ops:[['res','stone',1]]},
+63:{say:'Broken huts, cold ashes. In a cage in the middle sits a man, his head on his knees. He wears a jacket like ours. We have found him. We have come too late.',ops:[['foundHim']]},
+64:{say:'We bury him by the light of the fire. In his jacket is a notebook, full to the last page: maps, measures, and more and more often one word, “temple”. We are not going home yet.',end:[[30,'heal 8',[['healMix',8],['det','all',1]]],[26,'heal 10',[['healMix',10],['nextMorale']]],[0,'heal 12',[['healMix',12],['mw',1]]]]},
+110:{say:'Huts on both sides of a wide river. The water carries something past us, slowly turning. It has hands.',ch:[{l:'Pull it out and look',to:23,v:1},{l:'Let it float by'}]},
+210:{say:'A slow brown river. The notebook does not know it, so this is not the way to the temple. That is worth knowing too, and the evening is beautiful.',ops:[TR,['det','actor',1]]},
+313:{say:'Under a column a stair winds down. Where the light of the torch ends, something with a bent back is waiting for us.',ch:[{l:'Drive it away with an amulet',need:'amulet',ops:[['give','amulet',1]],to:323,v:1.6},{l:'Fight it',ops:[['mw',-1]],to:324,v:.5},{l:'Hide',to:325,v:1}]},
+316:{say:'Behind a curtain of leaves a thin painted man sings to a white stone. He has not heard us.',ch:[{l:'Go to him and talk',need:'food',ops:[['maybe','food',1]],to:326,v:.2},{l:'Fight him',ops:[['mw',-1]],to:327,v:1.4},{l:'Hide',to:328,v:.6}]},
+317:{say:'A ruin full of roots. In front of us stands a painted warrior with a blade of stone. He is smiling.',ch:[{l:'Throw an amulet and run',need:'amulet',ops:[['give','amulet',1]],to:329,v:1.2},{l:'Fight',ops:[['mw',-1]],to:330,v:2},{l:'Run away',to:331,v:6}]},
+320:{say:'A great hall. A statue leans, falls, and breaks on the altar. The altar is wet, and it is not water.',ch:[{l:'Go to the altar',to:321,v:2},{l:'Keep away from it',to:322,v:1}]},
+321:{say:'From the back of the hall comes a big cat, without a sound, and jumps.',ops:[['catHall']]},
+322:{say:'The pieces of the statue drink the blood, drop by drop. From the galleries above somebody watches us, and does not hide it any more.',ops:[['ifDel','actor',[['san','actor',2]]]]},
+323:{say:'We hold the amulet up and look the thing in the face until there is nothing left to look at. It will know us next time.',ops:[['del','actor'],['hood']]},
+324:{say:'A torch, a spear, and a shout! There is a flash. Then we wake up on the stairs, bleeding a little, alone, and strangely happy.',ops:[['undel','actor'],['wound','actor',1],['det','actor',2],['morale',1]]},
+325:{say:'We go back up, step by step. A whisper comes along, one step behind.',ops:[['ifDel','actor',[['brk']]]]},
+326:{say:'Water and fruit, laid down with open hands. He sings his song to the end. Then he lets us take one of the white stones.',ops:[['res','stone',1],['det','actor',1]]},
+327:{say:'The spear ends the song. We take the fur he sat on. Outside, although it is noon, it gets dark.',ops:[['res','fur',1],['del','actor']]},
+328:{say:'We leave him to his song and go. It was right, and everybody feels it.',ops:[['undel','any']]},
+329:{say:'The amulet flares in the air and turns black. It has given us the ten steps we needed.',ops:[['det','actor',3]]},
+330:{say:'He is fast. He does not stop smiling.',ops:[['cultHall']]},
+331:{say:'We run. He is faster. The blade comes from behind.',ops:[['wound','actor',3]]},
+410:{say:'Ten small boats lie on the bank. The people draw a way for us in the sand, point at the falls, and push off. They are going to war, too.',ops:[['unlock'],['mw',1]]}};
+Object.assign(XOP,{
+ mark5:()=>{const m=G.map.find(m=>m.tile===5);if(m)landTok(m.id,'mdang');else G.sc.tile5=1},
+ twoDet:(op,ctx)=>{if(ctx.actor>=0&&P(ctx.actor).det>1)loseDet(P(ctx.actor),2);else morale(-1)},woundOne:([,n])=>lesser('team','Who takes the wound?',people().map(c=>({l:c.nm,d:`${lifeN(c)} life left`,v:c.w+(lifeN(c)<=n?20:0),frames:[{f:'fn',k:'wound1',c:c.i,n}]}))),
+ last5:()=>push({f:'fn',k:'last5'}),foundHim:()=>{G.sc.met=1},
+ catHall:(op,ctx)=>push({f:'fn',k:'fight',who:ctx.actor,ctx,beast:{n:'the big cat',str:5,wl:2,food:2,fur:1,mb:1,del:[['cultIn',1]]}}),cultHall:(op,ctx)=>push({f:'fn',k:'fight',who:ctx.actor,ctx,beast:{n:'the painted warrior',mys:1,cult:1,str:3,mwl:1,del:[['san','actor',2]],rw:[['disc',1]]}}),
+ priestGift:(op,ctx)=>{if(G.res.amulet>0){G.res.amulet--;lg('We give him an amulet.');readAt(55,ctx)}else{G.sc.priest=G.round;lg('We have no amulet. Another day we can bring him one: 2 pawns.')}}});
+FN.wound1=fr=>wound(P(fr.c),fr.n,'the fight');
+Object.assign(XTEXT,{mark5:()=>'a magic danger lies on one of the river lands',twoDet:()=>'2 determination lost, or morale -1',woundOne:([,n])=>`one of us takes ${n} wound`,last5:()=>'the last fight: magic strength 8',foundHim:()=>'we have found him: the island ends tonight',catHall:()=>'a fight: strength 5, weapon -2, then 2 food and 1 fur. With a delusion mark a cultist joins the hunt',cultHall:()=>'a fight: magic strength 3, magic weapon -1, then we find something useful. With a delusion mark 2 mind lost',priestGift:()=>'we give 1 amulet and he helps us; without one, we can come back another day with 2 pawns and 1 amulet'});
+const dT=o=>{const t=(o||[]).map(x=>x[0]==='give'&&!x[3]||x[0]==='maybe'?`costs ${x[2]} ${x[1]==='food'?'food':RNAME[x[1]]}`:opText(x)).filter(Boolean).join(', ');return t?cap(t)+'.':'Nothing happens.'};
+// one page of the diary: the text, what it does, and the ways to go on
+FN.diary=fr=>{const p=DIARY[fr.n],ctx=Object.assign({},fr.ctx,{card:undefined}),who=ctx.actor>=0&&P(ctx.actor)&&!P(ctx.actor).dead?ctx.actor:'team',T='From the diary',x=o=>Object.assign({kind:'lesser',force:1,say:p.say},o);if(!p||G.over)return;(G.read=G.read||[]).push(fr.n);lg(p.say,'big');
+ if(p.lost||p.won){ask('team',T,[{l:'Go on',v:0,frames:[]}],x());return}
+ if(p.end){const h=healthy(),b=p.end.find(e=>h>=e[0]);ask('team','The end of this island',[{l:'Go on',d:`All of us and the helpers together still have ${h} mind. ${dT(b[2])}`,v:0,frames:[{f:'ops',ops:(p.pre||[]).concat(b[2]),ctx}]}],x());return}
+ if(p.red){let f=redTeeth();while(f==='blank')f=redTeeth();ask(who,T,[{l:'Throw the red die',d:'It decides what we meet.',v:0,frames:[{f:'fn',k:'diary',n:p.red[f],ctx}]}],x());return}
+ const pre=p.ops&&p.ops.length?[{f:'ops',ops:p.ops,ctx}]:[];if(!p.ch){ask(who,T,[{l:'Go on',d:dT(p.ops),v:0,frames:pre}],x());return}
+ ask(who,T,p.ch.filter(c=>!c.need||G.res[c.need]>0||c.need==='food'&&G.res.pfood>0).map(c=>({l:c.l,d:[pre.length?dT(p.ops):'',c.ops?dT(c.ops):'',c.to?'The story goes on.':c.ops||pre.length?'':'Nothing happens.'].filter(Boolean).join(' '),v:c.v||0,frames:pre.concat(c.ops?[{f:'ops',ops:c.ops,ctx}]:[],c.to?[{f:'fn',k:'diary',n:c.to,ctx}]:[])})),x())};

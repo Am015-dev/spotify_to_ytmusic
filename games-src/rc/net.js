@@ -170,6 +170,7 @@ function netAct(m,seat){if(!G||!G.net||!m||typeof m.t!=='string')return null;con
   case 'skill':{if(m.ci!==seat)return 'Only its player can use that skill.';if(typeof m.k!=='string')return null;const r=useSkill(seat,m.k.slice(0,16));if(!r)netUnready(seat);return r}
   case 'kept':{if(seat!==lead)return leadOnly();if(typeof m.k!=='string')return null;return useKept(m.k.slice(0,16))}
   case 'item':{if(seat!==lead)return leadOnly();if(typeof m.k!=='string')return null;return useItem(m.k.slice(0,16))}
+  case 'helper':{if(seat!==lead)return leadOnly();return G.dark&&typeof m.k==='string'?helpUse(m.k.slice(0,16)):null}case 'gear':{if(seat!==lead)return leadOnly();return G.dark&&typeof m.k==='string'?gearUse(m.k.slice(0,16)):null}
   case 'disc':{if(seat!==lead)return leadOnly();if(!I(m.i))return null;return discUse(m.i)}
   case 'pile':{if(seat!==lead)return leadOnly();if(!I(m.n)||m.n<1||m.n>15)return null;return pileAdd(m.n)}
   case 'unpile':{if(seat!==lead)return leadOnly();const r=pileTake();refresh();return r}

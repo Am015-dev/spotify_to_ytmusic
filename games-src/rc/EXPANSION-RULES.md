@@ -98,7 +98,7 @@ Our goal for island 4 (OURS): on the evening of day 10 at least 3 culture points
 
 ## x2, The Whispering Dark (2019)
 
-Not built. CORRECTION (23 Dec 2026): the older line "all cards can be read in public pictures" is wrong. A page-by-page look found one French article that shows the box: about 3 cards of every pile, not all. What can be read is listed under "Read from the pictures" below. The rest (about 170 of 250 cards) needs photos of the box or cards of our own marked "ours". Work order for whoever builds it:
+Built on 27 Dec 2026 from card scans, booklet, sheets, lands and diary: content/whispering-dark.json and content/whispering-diary.json are the facts, content/differences.md names the open readings and the 7 missing pieces. Code: dark-cards.js, dark.js (horror mode), dark-isles.js (two islands), dark-journey.js and dark-diary.js (five linked islands), dark-look.js (table), dark-test.js. What follows is the older reading of public pictures; where it differs, the facts count. Order of the work was:
 1. *Horror mode* for the islands of the base box: sanity track, magic weapon, stone, the 9 castaways as cards with helper sides, new die sides, 60 surprise cards, 27 madness cards, 48 mornings, 24 mystery cards, 10 cultists, 8 conditions, 3 wrecks, local guide. One switch, not together with the other boxes (the book advises against it).
 2. The two single scenarios (convicts; five lairs).
 3. The campaign of five with its diary, 34 mornings, 17 pieces of equipment, new lands.

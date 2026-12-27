@@ -28,7 +28,7 @@ const XOP={
 const XVAL={dayOff:-1,skillsOff:-1,mysRemove:-1,discLose:-1.5,huntOnTop:.3,huntAdd:.5,restBan:-1.5,halfWeapon:0,ldetIf:-1,fish:2,huntCurse:-3,advNow:-1.5};
 function xValue(op){const [k,a,b]=op;if(k==='loseAny')return -1.2*b;if(k==='ifSp')return 0;if(k==='halfWeapon')return -2*Math.ceil(G.weapon/2);
  if(k==='hfight'){const n=G[a.from].find(x=>BEAST[x]),e=(a.strong?5:a.n>1?3:4)+(a.str||0),s=Math.max(0,e-G.weapon)*(a.dbl?2:1);return 3*(a.dbl?2:1)+(a.fur||0)+1-3*s-(n?0:1)}
- return XVAL[k]!=null?XVAL[k]:-.3}
+ const q=XVAL[k];return typeof q==='function'?q(op):q!=null?q:-.3}
 FN.skillOff=fr=>{const c=P(fr.c);if(fr.n<1||c.dead)return;const o=CHARS[c.k].skills.filter(s=>!c.used[s.k]);if(!o.length)return;
  ask(c.i,`${c.nm}: which skill is off today?${fr.n>1?` ${fr.n} to go.`:''}`,o.map(s=>({l:s.n,d:s.x,frames:[{f:'fn',k:'skillOffK',c:c.i,s:s.k},{f:'fn',k:'skillOff',c:c.i,n:fr.n-1}],v:-s.c})),{kind:'lesser'})};
 FN.skillOffK=fr=>{P(fr.c).used[fr.s]=2};
@@ -68,7 +68,7 @@ let SPECS;
 // Artist and Old Cook work like Friday (actor -1); G.hand says whose job is being done
 const itemUses=()=>crewIs('quarter')?4:2;
 const crewN=()=>XCREW[G.crew.k].n,crewUp=()=>!!(G.crew&&!G.crew.dead),crewIs=k=>crewUp()&&G.crew.k===k;
-const handN=()=>G.hand==='crew'&&G.crew?'The '+crewN():'Friday';
+const handN=()=>G.hand==='crew'&&G.crew?'The '+crewN():G.dark?'The guide':'Friday';
 const hand=()=>G.hand==='crew'&&crewUp()?G.crew:G.fri;
 function crewWound(n,why){const c=G.crew;if(!crewUp()||!XCREW[c.k].die||n<=0)return;c.w+=n;if(c.w>=XCREW[c.k].die){c.dead=true;lg(`The ${crewN()} is killed${why?' ('+why+')':''}. The others carry on.`,'bad')}else lg(`The ${crewN()} takes ${n} wound${n>1?'s':''}${why?' ('+why+')':''}.`,'bad')}
 const crewWx=(n,why)=>{boyWx(n,why);if(crewUp()&&XCREW[G.crew.k].wx)crewWound(n,why)};
@@ -77,7 +77,7 @@ const tr=(c,k)=>!!c&&c.tr===k&&!c.dead,trOf=k=>G.chars.find(c=>tr(c,k)),sec=c=>c
 function secEnd(c,how){if(!c.sec)return;lg(`${c.nm}: “${XSECRETS[c.sec].n}” is over${how?': '+how:''}.`,'good');c.sec=null}
 // a job this castaway's trait forbids; own = already one of his pawns there
 const trNo=(c,k,own)=>c.tr==='child'&&k==='hunt'?`${c.nm} is a Child and never hunts`:c.tr==='elder'&&k==='explore'?`${c.nm} has Old Bones and never explores`:c.tr==='lazy'&&own?`${c.nm} is a Sleepyhead: only 1 pawn on each job`:null;
-const skillsOf=c=>CHARS[c.k].skills.concat(c.tr&&XTRAITS[c.tr].sk?[XTRAITS[c.tr].sk]:[]).concat(SC().skills?SC().skills(c):[]);
+const skillsOf=c=>G.dark&&!c.npc?dSkills(c):CHARS[c.k].skills.concat(c.tr&&XTRAITS[c.tr].sk?[XTRAITS[c.tr].sk]:[]).concat(SC().skills?SC().skills(c):[]);
 // ---------- set-up of the parts ----------
 function xSetup(o){const X1=G.x;
  if(X1.spy)for(let i=0;i<3;i++)G.own.push({k:'d_spy',fut:false});
@@ -112,7 +112,7 @@ Object.assign(XSPEC,{
  dig:{on:()=>G.plan.digAt!=null,n:'Dig by the totem',short:'Dig',icon:'dot',dice:'gather',as:'gather',tile:1,shown:()=>true,pos:()=>G.plan.digAt!=null?G.plan.digAt:null,gives:()=>'1 mystery card: a trap or a treasure.',why(){return dist(G.camp.pos,G.plan.digAt)>=99?'no path to it':null},done(){G.map[G.plan.digAt].dug=1},
   win(ctx){const k=G.mys.deck.shift();if(!k)return;if(CARD[k].type==='creature'){lg(`Mystery: ${cname(k)}. It does not count here.`);G.mys.disc.push(k);return}lg(`Mystery: ${cname(k)} (${CARD[k].type}).`,CARD[k].type==='treasure'?'good':'bad');beat('mystery',{card:k});FN.mysDo({card:k,ctx1:ctx})},worth:()=>4}});
 FN.trailGet=fr=>{(G.trail=G.trail||[]).push(fr.g);ops(fr.ops,fr.ctx)};
-SPECS=()=>{const s=SC().specials||{};if(!G||!G.x)return s;const o={};for(const k in XSPEC)if(k==='chart'?G.map.some(m=>m.chart):XSPEC[k].on())o[k]=XSPEC[k];return Object.keys(o).length?Object.assign(o,s):s};
+SPECS=()=>{const s=SC().specials||{};if(G&&G.dark){const o={};for(const k in XSPEC)if(XSPEC[k].dark&&XSPEC[k].on())o[k]=XSPEC[k];return Object.assign(o,s)}if(!G||!G.x)return s;const o={};for(const k in XSPEC)if(XSPEC[k].dark)continue;else if(k==='chart'?G.map.some(m=>m.chart):XSPEC[k].on())o[k]=XSPEC[k];return Object.keys(o).length?Object.assign(o,s):s};
 // rivers on the way: the Sailor's current counts for the first job that uses it
 const riverWay=p=>{const best={[G.camp.pos]:0},q=[G.camp.pos];while(q.length){q.sort((a,b)=>best[a]-best[b]);const a=q.shift();if(a===p)return best[a];if(a!==G.camp.pos&&!tileAt(a))continue;const c=a===G.camp.pos||tileAt(a).terr==='river'?0:1;for(const b of MAP[a].adj)if(best[b]==null||best[b]>best[a]+c){best[b]=best[a]+c;q.push(b)}}return 0};
 function riverSave(a){if(!G.plan.river||!['gather','explore'].includes(a.type))return 0;const at=x=>x.type==='gather'?x.tgt.pos:x.tgt,gain1=x=>way(at(x))-riverWay(at(x));if(gain1(a)<1)return 0;for(const b of G.plan.acts){if(b===a||b.id===a.id)break;if(['gather','explore'].includes(b.type)&&gain1(b)>0)return 0}return gain1(a)}

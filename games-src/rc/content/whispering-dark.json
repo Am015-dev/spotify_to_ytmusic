@@ -1321,7 +1321,7 @@
     },
     {
      "key": "camp_monsters",
-     "island": "4",
+     "island": "5",
      "sign": "book",
      "now": "first player gets del and draws 1 mystery (only mbeast)",
      "cost": "2 pawns",
@@ -2166,7 +2166,7 @@
     },
     {
      "key": "secret_charm",
-     "effect": "invention: needs hills sign; put 3 tokens on it; when an effect says use them, spend one and ignore the effect"
+     "effect": "invention: needs plains sign; put 3 tokens on it; when an effect says use them, spend one and ignore the effect"
     },
     {
      "key": "secret_die",
@@ -2702,5 +2702,18 @@
   "beast": 30,
   "crossed boat": 31,
   "blank": "roll again"
- }
+ },
+ "corrections_27_dec": [
+  "legend: the banana and coconut sign is fresh food (spoils), the bread sign is dry food (keeps)",
+  "the 'number token' on two cards is the extra-stone token: on building the next stone building costs 1 more, on a land its stone gives 1 more",
+  "the '?' on explore or build in endless_road, mad_scent, daydream and night_visit is the throw-again token",
+  "wild_wind throws the rain die: the snow side gives the first castaway a condition, a rain side costs each of us 1 sanity",
+  "white paint and secret_charm need plains, not hills",
+  "dark_nature: now the mountains, threat the hills. dark_clouds: winter die, morale -1 for each snow cloud, threat a snow token",
+  "camp_monsters belongs to island 5, so the campaign mornings are 6, 7, 7, 7, 7 for the islands 1 to 5",
+  "desolation covers bird sources only; the threat of black_roots covers 2 fish or bird sources; the threat of mausoleum throws the red die at once",
+  "madness cards: 26 different ones; the exploring card of the novelist is not in the source, the card of the officer is there twice in its place",
+  "sheet 12: the first rain die belongs to day 5",
+  "island 5: the icy wind takes the place of the usual rain die"
+ ]
 }

@@ -2,7 +2,7 @@
 const BEAST_SP={boa:'disc',gorilla:'disc',iguana:'wound1',jaguar:'nomed2',puma:'nomed2','wild-dog':'nomed2'};
 // island map: 15 hex spaces in rows of 3,5,4,3 (rows offset); camp starts on space 7 with tile 8 (the beach)
 const MAP=[{id:0,q:1,r:0,adj:[4,5,1]},{id:1,q:2,r:0,adj:[0,2,5,6]},{id:2,q:3,r:0,adj:[1,6,7]},
- {id:3,q:0,r:1,adj:[4,8]},{id:4,q:1,r:1,adj:[3,0,5,8]},{id:5,q:2,r:1,adj:[0,1,4,6,9,10]},{id:6,q:3,r:1,adj:[1,2,5,7,10,11]},{id:7,q:4,r:1,adj:[2,6,11]},
+ {id:3,q:0,r:1,adj:[4,8]},{id:4,q:1,r:1,adj:[3,0,5,8,9]},{id:5,q:2,r:1,adj:[0,1,4,6,9,10]},{id:6,q:3,r:1,adj:[1,2,5,7,10,11]},{id:7,q:4,r:1,adj:[2,6,11]},
  {id:8,q:0.5,r:2,adj:[3,4,9,12]},{id:9,q:1.5,r:2,adj:[4,5,8,10,12,13]},{id:10,q:2.5,r:2,adj:[5,6,9,11,13,14]},{id:11,q:3.5,r:2,adj:[6,7,10,14]},
  {id:12,q:1,r:3,adj:[8,9,13]},{id:13,q:2,r:3,adj:[9,10,12,14]},{id:14,q:3,r:3,adj:[10,11,13]}];
 const START_POS=7,START_TILE=8;
