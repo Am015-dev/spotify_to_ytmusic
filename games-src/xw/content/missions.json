@@ -1,6 +1,6 @@
 {
  "box": "base",
- "printed": "3 missions, core rulebook pages 21-23",
+ "printed": "3 core missions (cards), plus 43 further missions (missions) read from the two mission guides in workshop mod elock",
  "source": "book",
  "cards": [
   {
@@ -50,5 +50,2172 @@
    "effect": "raiders scan instead of attacking; after all are scanned a carrier leaves over its own edge; defenders reinforce"
   }
  ],
- "unknown": []
+ "unknown": [
+  "box of each sheet is inferred, not printed",
+  "pilot and upgrade names on several fixed squads could not be matched to our keys (marked ?)",
+  "m10 split of intact/raided stash faces",
+  "m18m depth of the L-shaped setup areas",
+  "g3b number of projector versus false signal tokens",
+  "h1 which mine token carries which effect",
+  "token art and exact positions in setup diagrams (players place them)"
+ ],
+ "missions": [
+  {
+   "key": "m4",
+   "num": 4,
+   "title": "Crate Snatchers",
+   "box": "x2",
+   "area": "3x3",
+   "initiative": "normal rule",
+   "squads": {
+    "f0": {
+     "points": 100
+    },
+    "f1": {
+     "points": 100
+    }
+   },
+   "setup": [
+    "f1 ships within R1-3 of f1 edge, not within R1 of a side edge; 2 of them get an escort token",
+    "f1 places 3 containers within R1-3 of f1 edge, not within R1 of side edges, R3+ apart, facing the f0 edge",
+    "f0 ships within R1 of f0 edge or of a side edge, never within R1-2 of a container; 1 ship gets the runner token"
+   ],
+   "tokens": {
+    "escort": 2,
+    "container": 3,
+    "runner": 1,
+    "tracking": "as needed"
+   },
+   "rules": [
+    "Steal (action, only the runner, container within R1, allowed while stressed): roll 3 attack and 3 defence dice together; more hits (crit results) than evades: take the container; else 1 tracking token on the runner, each adds 1 such result to later steal rolls",
+    "Containers are not ships or obstacles, cannot be attacked. Start of End phase each flies straight 2 toward f0 edge; straight 3 if 1 escort ship within R1, straight 4 if 2",
+    "A destroyed escort's token may move to another f1 ship without one at the end of the End phase",
+    "End of Planning: f0 may move the runner token to another ship; the old ship's tracking tokens are discarded"
+   ],
+   "win": {
+    "f0": "holds 2 containers",
+    "f1": "2 containers leave over the f0 edge (also with no f1 ship left)"
+   },
+   "end": "when a side meets its goal",
+   "notes": {
+    "steal_symbol": "the sheet shows the critical-hit symbol against the evade symbol"
+   }
+  },
+  {
+   "key": "m5",
+   "num": 5,
+   "title": "Price on the Head",
+   "box": "x2",
+   "area": "3x3",
+   "initiative": "normal rule",
+   "squads": {
+    "f0": {
+     "points": 150,
+     "squad_rule": "choose 1 ship as the marked one: its points count double; it has 2 talent slots whatever its bar says; its upgrades cost 10 less in total (min 0)"
+    },
+    "f1": {
+     "points": 90
+    }
+   },
+   "setup": [
+    "f0 ships anywhere not within R1-3 of either player edge, all facing the f0 edge; each gets 1 stress; bounty token on the marked ship",
+    "then f1 ships within R1-3 of f1 edge"
+   ],
+   "tokens": {
+    "bounty": 1
+   },
+   "rules": [],
+   "win": {
+    "f0": "all f1 ships destroyed",
+    "f1": "the marked ship destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "m6",
+   "num": 6,
+   "title": "Stranded Convoy",
+   "box": "x3",
+   "area": "3x3",
+   "initiative": "normal rule",
+   "squads": {
+    "f0": {
+     "points": 100
+    },
+    "f1": {
+     "points": 120
+    }
+   },
+   "setup": [
+    "f0 places 3 disabled ships: the first anywhere, the other two each at R3 of the first and not within R1 of each other; none within R1 of an edge; 4 passengers on each",
+    "f0 ships within R1-2 of the upper-left and/or lower-right corner",
+    "f1 ships within R1-3 of the lower-left corner and/or within R1 of the upper-right corner"
+   ],
+   "tokens": {
+    "disabled ship": 3,
+    "passenger (tracking token)": 12
+   },
+   "rules": [
+    "Disabled ship: counts as an f1 ship, agility 3; no flying, actions or attacks; no damage cards, cannot be destroyed",
+    "Rescue (action for f1 ships within R1, never free): take any number of passengers from 1 disabled ship; per passenger taken the ship suffers damage equal to the speed it just flew",
+    "A disabled ship that takes 1+ critical damage from an attack: f0 captures 1 of its passengers. A destroyed f1 ship: f0 captures all it carried",
+    "An f1 ship with passengers that leaves over an f1 edge is not destroyed: passengers are secured; at the start of an End phase it may return within R1 of an f1 edge with the same upgrades, shields and damage",
+    "End of End phase: f0 may replace each of its ships destroyed this round with the cheapest card of that ship type, within R1-2 of a corner f1 chooses"
+   ],
+   "win": {
+    "f0": "captures 6 passengers, or destroys all f1 ships (disabled ships not counted)",
+    "f1": "secures 5 passengers"
+   },
+   "end": "when a side meets its goal",
+   "edges": {
+    "f0": "two opposite edges",
+    "f1": "the other two edges (see the sheet diagram: f0 = top and right, f1 = bottom and left)"
+   }
+  },
+  {
+   "key": "m7",
+   "num": 7,
+   "title": "Cut the Signal",
+   "box": "x4",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 110,
+     "squad_rule": "put 2 operatives (tracking tokens) on 1 ship card"
+    },
+    "f1": {
+     "points": 100,
+     "squad_rule": "1 non-unique ship is the prototype and gets its ID token"
+    }
+   },
+   "setup": [
+    "f1 places 6 asteroids, each at R1-2 of another, not overlapping, none within R1 of an edge; puts one secret function token face down on each",
+    "f0 may move up to 3 asteroids anywhere within R1 of where they were, then chooses its edge; f1 takes the opposite one",
+    "f1 ships anywhere not within R1-3 of the f0 edge; then f0 ships within R1-2 of its edge"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "function token": 6,
+    "operative": 2,
+    "prototype ID": 1
+   },
+   "rules": [
+    "Each asteroid + token is a facility: an obstacle that can be attacked and locked like an f1 ship; hull 3; agility 4 while face down, 2 face up; damage is counted with tokens, no damage cards; destroyed: token gone, asteroid stays",
+    "Deploy operative: the carrier flies onto a facility and may move 1 operative from card to base; its agility is 0 while there; that ship rolls no asteroid damage",
+    "Start of End phase: an operative deployed this round may look at 1 overlapped function token, then either is spent to destroy that facility or returns to the card; lost without effect if the carrier dies first",
+    "Sync (prototype action): flip 1 facility's token within R1 face up; its function then applies to the prototype",
+    {
+     "functions": [
+      "may change all its hits to crits when attacking",
+      "may attack 1 extra time in its Combat turn",
+      "primary weapon +2 and agility +1",
+      "hull +3",
+      "cannot be attacked with secondary weapons",
+      "all its manoeuvres count as green"
+     ]
+    }
+   ],
+   "win": {
+    "f0": "the prototype destroyed",
+    "f1": "all f0 ships destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "m8",
+   "num": 8,
+   "title": "The Meeting Point",
+   "box": "x5",
+   "area": "4x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 200,
+     "fixed": [
+      {
+       "pilot": "oxen",
+       "u": [
+        "m_retro"
+       ],
+       "count": 3
+      }
+     ],
+     "squad_rule": "each transport: its other upgrades cost 10 less in total (min 0)"
+    },
+    "f1": {
+     "points": 250
+    }
+   },
+   "setup": [
+    "f0 transports each touching the f0 edge, not within R1-2 of a side edge",
+    "f1 places 4 jump points along its edge, each beyond R3 of the others",
+    "f1 splits its ships into 4 groups as evenly as possible by count; each group within R1 of its own jump point",
+    "f0 places its other ships within R1-3 of f0 edge",
+    "f1 removes 1 jump point; for each of the 3 left, its matching group token goes to a different transport"
+   ],
+   "tokens": {
+    "jump point": 4,
+    "group token": 4
+   },
+   "rules": [
+    "A transport that overlaps another uses the huge-ship overlap rules and skips its energy use and action steps",
+    "Assist (transport action): another transport at R1-2 may take 1 free action"
+   ],
+   "win": {
+    "f0": "2 transports flee, each while part of a section is within R1 of the jump point with its group token",
+    "f1": "2 transports destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "m9",
+   "num": 9,
+   "title": "Drifting Pod",
+   "box": "x8",
+   "area": "3x3",
+   "initiative": "f1",
+   "squads": {
+    "f0": {
+     "points": 100,
+     "squad_rule": "at least 1 needle and 1 keel, at least one of them unique"
+    },
+    "f1": {
+     "points": 75,
+     "squad_rule": "no large ships"
+    }
+   },
+   "setup": [
+    "starting with f1, take turns placing 6 asteroids in the central setup area, none within R1 of another",
+    "f0 places the escape pod within R2 of the f1 edge, equally far from both side edges",
+    "from f0, take turns placing ships into your two corner deployment areas (diagonal pairs); at least 25 points in each of your two areas"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "escape pod": 1,
+    "tracking": "as needed"
+   },
+   "rules": [
+    "Pod: not a ship or obstacle; never acts, attacks or obstructs; passes through and over obstacles freely",
+    "End of Activation: f0 may pick 2 of its ships at R1-2 of each other; if a line between them passes through the pod, put 2 tracking tokens on it",
+    "Start of Activation: if the pod has a token, f0 must remove 1 and fly it straight 2, bank left 1 or bank right 1",
+    "End of each End phase: f1 may replace each of its ships of pilot skill 4+ destroyed this round with the cheapest card of that type, within R1-2 of a corner f0 chooses"
+   ],
+   "win": {
+    "f0": "the pod leaves over the f0 edge",
+    "f1": "all f0 ships destroyed"
+   },
+   "end": "when a side meets its goal",
+   "corners": "f1 top-left and bottom-right, f0 top-right and bottom-left"
+  },
+  {
+   "key": "m10",
+   "num": 10,
+   "title": "Grab the Stash",
+   "box": "x9",
+   "area": "3x3",
+   "initiative": "normal rule",
+   "squads": {
+    "f0": {
+     "points": null,
+     "fixed": [
+      {
+       "pilot": "mirel",
+       "u": [
+        "u_burn",
+        "u_beam",
+        "u_rockets",
+        "m_flares",
+        "u_lone",
+        "t_open"
+       ]
+      }
+     ],
+     "alternative": "the same pilot with up to 22 points of upgrades"
+    },
+    "f1": {
+     "points": 75,
+     "squad_rule": "at most 3 ships, no large ships"
+    }
+   },
+   "setup": [
+    "from f1, take turns placing the 6 base asteroids and 3 debris clouds, none within R1 of an edge or of another obstacle",
+    "5 stash tokens face down and shuffled; from f1, take turns placing each face down on an obstacle without one",
+    "f1 squad within R1 of f1 edge; then the f0 ship within R1 of f0 edge"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "debris cloud": 3,
+    "stash token": "5 (intact and raided faces; split of the faces ?)"
+   },
+   "rules": [
+    "The f0 ship may take 1 extra free action in its action step",
+    "Pickup (action during Activation while overlapping an obstacle with a token): reveal it; an intact stash goes to the ship card, a raided one does nothing",
+    "End of each End phase: f1 may call 1 cheapest basic light fighter (drill) per f1 ship lost this round: roll 1 attack die; hit/crit: f1 picks the side edge, focus/blank: f0 picks it; within R1 of that edge"
+   ],
+   "win": {
+    "f0": "leaves over any edge carrying 3 intact stashes",
+    "f1": "the f0 ship destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "m11",
+   "num": 11,
+   "title": "Heavy Ambush",
+   "box": "x9",
+   "area": "3x3",
+   "initiative": "normal rule",
+   "squads": {
+    "f0": {
+     "points": 100,
+     "squad_rule": "exactly 4 small ships"
+    },
+    "f1": {
+     "points": null,
+     "fixed": [
+      {
+       "pilot": "harrow",
+       "u": [
+        "u_ruin",
+        "u_hold",
+        "u_iontorp",
+        "t_ram"
+       ]
+      },
+      {
+       "pilot": "drill",
+       "u": [],
+       "count": 2
+      }
+     ],
+     "alternative": "instead of the named pilot and upgrades up to 60 points on one anvilhead"
+    }
+   },
+   "setup": [
+    "f1 places all 6 asteroids, none within R1 of another",
+    "f1 picks 2 f0 ships; f0 places them within R1 of f0 edge",
+    "f1 places the anvilhead within R1 of either side edge (both are f1 edges)"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "debris cloud": "as needed"
+   },
+   "rules": [
+    "The talent that splashes damage hits friend and foe",
+    "When the anvilhead destroys a ship, f1 places a debris cloud overlapping that ship's base",
+    "End of round 3: f0 places its other 2 ships within R1 of any edge"
+   ],
+   "win": {
+    "f0": "all f1 ships destroyed",
+    "f1": "all 4 f0 ships destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "m12",
+   "num": 12,
+   "title": "Three Hunters",
+   "box": "x10",
+   "area": "3x3",
+   "initiative": "f1, then f0, then f2",
+   "squads": {
+    "f0": {
+     "points": 47,
+     "fixed": [
+      {
+       "pilot": "jax",
+       "u": [
+        "u_brakk",
+        "u_slip",
+        "t_lucky"
+       ]
+      }
+     ]
+    },
+    "f1": {
+     "points": 48,
+     "fixed": [
+      {
+       "pilot": "bram",
+       "u": [
+        "u_beam",
+        "u_seismic",
+        "m_stealth",
+        "u_will"
+       ]
+      }
+     ]
+    },
+    "f2": {
+     "points": 40,
+     "fixed": [
+      {
+       "pilot": "reavb ? (which of the four reaver pilots)",
+       "u": [
+        "u_ionlance",
+        "u_mangle",
+        "u_corr",
+        "u_hotshot",
+        "u_seismic",
+        "t_link"
+       ]
+      }
+     ]
+    },
+    "alternative": "each player 100 points with one ship named champion"
+   },
+   "setup": [
+    "exactly 3 players",
+    "from f1 then f0 then f2, take turns placing 6 asteroids, none inside a setup area or at R1-2 of another",
+    "f1 sets up along its edge (bottom left in the diagram), f0 along its edge (top middle), f2 along its edge (bottom right)",
+    "each takes the 3 order tokens of its side"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "order tokens": "3 per side"
+   },
+   "rules": [
+    "Initiative order f1, f0, f2 (activation and attack at equal pilot skill in that order)",
+    "Champion lost or fled: that player is out; after all simultaneous attacks their other ships are destroyed",
+    "Start of each round: each may give 1 unused order token face down to its champion or a friendly ship within R1-3 of it; revealed at start of Activation; discarded in End phase, used once",
+    {
+     "orders": [
+      "agility +1 until end of round",
+      "pilot skill counts as 12 in Combat",
+      "all manoeuvres green until end of round"
+     ]
+    }
+   ],
+   "win": {
+    "all": "destroy all enemy ships"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "m13",
+   "num": 13,
+   "title": "Run for It",
+   "box": "x11",
+   "area": "4x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 125,
+     "fixed": [
+      "bastion frigate (longf + longa) with 25 points of upgrades"
+     ],
+     "squad_rule": "at least 2 unique ships"
+    },
+    "f1": {
+     "points": 100,
+     "fixed": [
+      "marauder frigate (marf + mara) with 25 points of upgrades"
+     ],
+     "squad_rule": "no large ships"
+    }
+   },
+   "setup": [
+    "from f0, take turns placing 6 asteroids within R2-5 of f0 edge, not within R1 of any edge or each other",
+    "f1 places the frigate within R1 of f1 edge, small ships within R2 of it",
+    "f0 places its small ships within R5 of the f1 edge, facing the f0 edge, straight"
+   ],
+   "tokens": {
+    "asteroid": 6
+   },
+   "rules": [
+    "Start of Activation f1 reveals the frigate dial; each small f0 ship that has the f0 edge in its own firing arc (any range) reduces its revealed speed by the frigate's speed (min 1)",
+    "End of rounds 2 and 3: f0 rolls 1 attack die; on a hit result (the sheet shows the normal hit) its frigate enters within R1 of f0 edge; at the latest end of round 4",
+    "When it enters, fill energy on its upgrades and aft card up to the limit; while it is on the table the pursuit rule is off"
+   ],
+   "win": {
+    "f0": "1 unique small f0 ship leaves over the f0 edge",
+    "f1": "all unique f0 ships destroyed"
+   },
+   "end": "when a side meets its goal",
+   "requires": "both huge ships"
+  },
+  {
+   "key": "m14",
+   "num": 14,
+   "title": "The Snare",
+   "box": "x12",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 150,
+     "squad_rule": "2 groups of up to 75"
+    },
+    "f2": {
+     "points": 50,
+     "fixed": [
+      {
+       "pilot": "grosh",
+       "u": [
+        "u_dead",
+        "u_cutcrew",
+        "m_engine",
+        "t_pod"
+       ]
+      }
+     ],
+     "alternative": "up to 100 points including that pilot with that title"
+    }
+   },
+   "setup": [
+    "f0 places 1 satellite within R1 of each corner",
+    "from f0, take turns placing 6 asteroids within R1-3 of an edge, not within R1-2 of a satellite or another asteroid",
+    "f0 puts one group within R1 of its two edges (at least 1 ship at each); f2 places in the centre, beyond R1-3 of every edge"
+   ],
+   "tokens": {
+    "satellite": 4,
+    "asteroid": 6,
+    "damage tokens": "as needed"
+   },
+   "rules": [
+    "Satellite: obstacle that can be attacked and locked; hull 4, agility 1; 1 token per damage; a crit from the named pilot or its launched shuttle counts 2",
+    "End of round 3: f0 places the other group within R1 of either side edge, at least 1 ship near each"
+   ],
+   "win": {
+    "f0": "the named ship and its launched shuttle destroyed",
+    "f2": "all 4 satellites destroyed, or all f0 ships destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "m15",
+   "num": 15,
+   "title": "Pick Up the Agent",
+   "box": "x14",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": null,
+     "fixed": [
+      {
+       "pilot": "osric",
+       "u": [
+        "u_rebound",
+        "u_roof",
+        "u_kid",
+        "u_grump",
+        "t_nest"
+       ]
+      },
+      {
+       "pilot": "hellas",
+       "u": [
+        "u_hunter",
+        "t_pup"
+       ]
+      }
+     ],
+     "alternative": "up to 79 points: the homestead with its title and the skiff with its title"
+    },
+    "f1": {
+     "points": null,
+     "fixed": [
+      {
+       "pilot": "examiner",
+       "u": [
+        "u_snapeye",
+        "u_seeker",
+        "t_proto",
+        "m_chips"
+       ]
+      },
+      {
+       "pilot": "slate",
+       "u": [],
+       "count": 4
+      }
+     ],
+     "alternative": "up to 79 points with at least 5 ships"
+    }
+   },
+   "setup": [
+    "f1 places any 6 obstacles, none within R1-2 of an edge or R1 of each other",
+    "f0 shuffles 6 sabotage tokens (5 bombs, 1 agent) face down and puts 1 on each obstacle",
+    "f1 squad within R1 of f1 edge; then f0 ship within R1 of f0 edge with the shuttle docked"
+   ],
+   "tokens": {
+    "obstacle": 6,
+    "bomb token": 5,
+    "agent token": 1
+   },
+   "rules": [
+    "Start of round 2: reveal all sabotage tokens",
+    "The shuttle then ignores overlapping the agent's obstacle; overlapping it during Activation it may Pickup (action): equip the agent crew card and the thermal bomb card (u_thermal), remove the token",
+    "Right after the pickup: every ship within R1 of a bombed obstacle takes 1 damage and 1 stress; all bombed obstacles are removed",
+    "End of round 5 without pickup: f1 wins"
+   ],
+   "win": {
+    "f0": "all f1 ships destroyed",
+    "f1": "no pickup by end of round 5, or both f0 ships destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "m16",
+   "num": 16,
+   "title": "Jump and Strike",
+   "box": "x14",
+   "area": "3x3",
+   "initiative": "f2",
+   "squads": {
+    "f0": {
+     "points": 100,
+     "squad_rule": "at least 4 ships"
+    },
+    "f2": {
+     "points": null,
+     "fixed": [
+      {
+       "pilot": "krull",
+       "u": [
+        "u_fury",
+        "u_strip",
+        "u_hoard",
+        "u_spite",
+        "u_feed",
+        "m_chips",
+        "t_over"
+       ]
+      }
+     ],
+     "alternative": "up to 56 points: one scow and its upgrades"
+    }
+   },
+   "setup": [
+    "from f2, take turns placing 6 asteroids, not within R1-2 of an edge or R1 of each other",
+    "f2 places 3 jump tokens (may lie on obstacles), not at R1-2 of each other",
+    "f0 ships within R1 of f0 edge",
+    "f0 picks 1 jump token; f2 places the ship within R1 of it"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "jump token": 3
+   },
+   "rules": [
+    "End of each round f2 may remove all tokens from its ship and lift it, then set it within R1 of any jump token and remove that token"
+   ],
+   "win": {
+    "f0": "the f2 ship destroyed",
+    "f2": "3 f0 ships destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "m17",
+   "num": 17,
+   "title": "Silence the Relays",
+   "box": "x16",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 60,
+     "squad_rule": "2-3 ships, plus free: tineace with the racing refit (t_x7) and 1 talent of cost 1 or less"
+    },
+    "f1": {
+     "points": 60,
+     "squad_rule": "2-3 ships, plus free: a Gamma veteran bomber (gammav) with proximity mines (u_mines) and cluster mines (u_scatter) and 1 talent of cost 1 or less"
+    }
+   },
+   "setup": [
+    "f1 picks a corner: its setup area is the R1-2 square there; f0 takes the opposite corner",
+    "from f1, take turns placing 6 asteroids, beyond R2 of the edges, no overlap",
+    "from f1, take turns choosing asteroids as hidden relays, 2 each, no asteroid twice; f1 relays get a tracking token, f0 relays a stress token",
+    "f1 ships in its square, then f0 ships",
+    "no other bomb upgrades"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "disruptor bomb": "1 design per side",
+    "tracking": 2,
+    "stress": 2
+   },
+   "rules": [
+    "The two free ships are the disruptor ships: they cannot receive ion or tractor tokens",
+    "Once per round at start of Combat each disruptor ship may drop its disruptor bomb (normal drop, straight 1 behind)",
+    "End of each Activation each disruptor bomb flies straight 5 and detonates: every ship it overlapped gets 1 face-up damage; an overlapped relay is disabled (its token removed); the bomb is removed",
+    "End phase: each player may bring back its destroyed disruptor ship, cleaned and reshielded, within R1 of a corner the opponent chooses",
+    "If both goals are met in one round the game goes on without reinforcements; first to destroy all enemy ships wins"
+   ],
+   "win": {
+    "f0": "both f1 relays disabled",
+    "f1": "both f0 relays disabled"
+   },
+   "end": "end of the round in which a goal is met"
+  },
+  {
+   "key": "m18",
+   "num": 16,
+   "title": "Data Heist",
+   "box": "x17",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 100,
+     "squad_rule": "at least 4 ships (any other side may play this role)"
+    },
+    "f2": {
+     "points": 100,
+     "fixed": [
+      {
+       "pilot": "omm",
+       "u": [
+        "u_chute",
+        "m_gyro ? (targeting mount)",
+        "t_caster"
+       ]
+      }
+     ],
+     "fixed_extra": "plus 56 points of ships and upgrades",
+     "alternative": "up to 100 including that pilot"
+    }
+   },
+   "setup": [
+    "f2 places 6 asteroids beyond R2 of all edges and R1 of each other",
+    "f0 places the exit point beyond R3 of all edges and R1 of any obstacle",
+    "f0 gives its 4 intel tokens face down to its ships, max 1 each",
+    "opposite edges; each side sets up along its edge"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "intel token values": [
+     1,
+     2,
+     2,
+     4
+    ],
+    "exit point": 1
+   },
+   "rules": [
+    "A ship destroyed with intel: the token is gone, unless it died by leaving the table, then it goes to the named f2 pilot",
+    "Scan (f2 ship action): flip 1 face-down intel on an enemy ship within R1-3",
+    "End of Combat the named pilot may steal from a ship at R1-2 in its mobile arc: roll 1 attack die +1 per tractor token on the target; hit or crit: take 1 intel face up and deal the target 1 face-up damage",
+    "End of End phase with the named pilot within R1 of the exit point: f2 may end the game"
+   ],
+   "win": {
+    "f0": "destroys the named f2 pilot, or holds intel worth 4+ when the game ends",
+    "f2": "holds intel worth 5+ when the game ends",
+    "draw": "neither"
+   },
+   "end": "when a side meets its goal",
+   "printed_number_note": "the sheet says 16; the workshop mod files it as 18"
+  },
+  {
+   "key": "m18m",
+   "num": 18,
+   "title": "Listening Post",
+   "box": "x21",
+   "area": "3x3",
+   "initiative": "f1",
+   "squads": {
+    "f0": {
+     "points": 100,
+     "squad_rule": "at least 1 bulldog or a named raptor pilot as the flanker"
+    },
+    "f1": {
+     "points": 100,
+     "squad_rule": "at least 1 talon brute as the flanker"
+    },
+    "f2": "may stand in for f0 or f1: 100 points with at least 1 raptor as the flanker"
+   },
+   "setup": [
+    "f0 places 1 satellite beyond R3 of all edges with 1 tracking token on it",
+    "from f1, take turns placing 6 asteroids beyond R1 of edges and of each other, not on the satellite",
+    "no ship at R1-3 of the own left edge corner; each flanker anywhere touching the table edge to the right of its owner's edge",
+    "others along own edge (L-shaped setup areas in the diagram, exact depth ?)"
+   ],
+   "tokens": {
+    "satellite": 1,
+    "asteroid": 6,
+    "tracking": "as needed"
+   },
+   "rules": [
+    "Start of each round after the first: roll 1 attack die; focus, hit or crit: the scan is done, remove the token, the satellite is live",
+    "Pickup (action at R1 of a live satellite): put it on the ship; carrier destroyed: opponent places it touching the ship's base; carrier fled: opponent places it at that edge; a returned satellite gets 1 tracking token and is idle again",
+    "Transmit (carrier action): its owner takes 1 tracking token",
+    "End of a round with 4+ tracking tokens taken by both together: game ends",
+    "Score: enemy points destroyed + 25 per tracking token"
+   ],
+   "win": {
+    "f0": "higher score, or all f1 ships destroyed",
+    "f1": "higher score, or all f0 ships destroyed"
+   },
+   "end": "4 transmissions in total, or a side destroyed"
+  },
+  {
+   "key": "m19",
+   "num": 19,
+   "title": "Twin Targets",
+   "box": "x18",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 90,
+     "squad_rule": "exactly 1 hauler and 1 second-era heavy fighter (lancer2)"
+    },
+    "f1": {
+     "points": 100
+    }
+   },
+   "setup": [
+    "f1 places 6 target tokens (3 pairs by symbol), none at R1-2 of an edge, each beyond R1 of the others",
+    "f1 places 6 asteroids, each touching a different target",
+    "f1 ships anywhere not overlapping asteroids; f0 ships within R1 of any edge"
+   ],
+   "tokens": {
+    "target token": 6,
+    "asteroid": 6,
+    "tracking": "as needed"
+   },
+   "rules": [
+    "f0 ships cannot get ion or tractor tokens; a destroyed f0 ship gets 1 tracking token on its card, drops its damage and regains shields",
+    "Instead of attacking, an f0 ship may put a tracking token on a target at R1 (the lancer2 only in its arc); one token per ship per round",
+    "End of round: both targets of a symbol marked: f0 takes that pair; only one marked: its token comes off"
+   ],
+   "win": {
+    "f0": "all 3 pairs",
+    "f1": "destroys an f0 ship that already had a tracking token"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "m20",
+   "num": 20,
+   "title": "Who Trapped Whom",
+   "box": "x19",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 100,
+     "fixed": [
+      {
+       "pilot": "tack",
+       "u": [
+        "u_jessa",
+        "u_jam",
+        "u_flech",
+        "m_stealth",
+        "t_wingdn/t_wingup"
+       ]
+      }
+     ],
+     "fixed_extra": "plus 70 points of ships and upgrades",
+     "alternative": "up to 100 with at least 1 large ship"
+    },
+    "f1": {
+     "points": 100,
+     "squad_rule": "at least 1 large ship"
+    }
+   },
+   "setup": [
+    "f0 places 6 asteroids and 1 ID token on one; f1 puts an ID token with another number on another",
+    "from f0 each side hides 1 of its large ships (not set up)",
+    "the rest along own edge"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "ID token": 2
+   },
+   "rules": [
+    "End of the first Combat phase: from f0, each places its hidden ship within R1 of the asteroid with its ID, then removes the token"
+   ],
+   "win": {
+    "f0": "all f1 ships destroyed",
+    "f1": "all f0 ships destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "f1",
+   "num": "F1",
+   "title": "Into the Mines",
+   "box": "x13",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": null,
+     "fixed": [
+      {
+       "pilot": "ashw",
+       "u": []
+      }
+     ]
+    },
+    "f1": {
+     "points": null,
+     "fixed": [
+      {
+       "pilot": "zedsq",
+       "u": []
+      },
+      {
+       "pilot": "epsq",
+       "u": []
+      }
+     ]
+    },
+    "at_100": "f1 builds 115; f0 places 3 extra mines"
+   },
+   "setup": [
+    "f1 places 3 asteroids, not at R1-2 of an edge or R1 of each other",
+    "f0 places 3 mines, not within R1-2 of either player edge, not at R1-2 of another mine, not on an asteroid",
+    "f1 within R1 of its edge; then f0 within R2 of its edge"
+   ],
+   "tokens": {
+    "asteroid": 3,
+    "mine": "3 (+3 at 100)"
+   },
+   "rules": [
+    "End of Combat f0 may set off mines: 3 attack dice, every ship at R1 suffers the hits and crits; mine removed; f0 may measure first",
+    "Mines can be attacked and locked as obstacles: hull 2, agility 0, damaged only by crits, 1 token each; 2 tokens destroy"
+   ],
+   "win": {
+    "f0": "all f1 ships destroyed",
+    "f1": "all f0 ships destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "f2",
+   "num": "F2",
+   "title": "Hold the Array",
+   "box": "x13",
+   "area": "3x3",
+   "initiative": "f1",
+   "squads": {
+    "f0": {
+     "points": 36
+    },
+    "f1": {
+     "points": 36,
+     "squad_rule": "at least 2 ships"
+    }
+   },
+   "setup": [
+    "f1 places 3 asteroids, not at R1-3 of a player edge or R1-2 of each other",
+    "f0 places 4 satellites (5 at 100), not at R1-3 of a player edge, not at R1 of each other or an asteroid",
+    "f1 places ships one at a time, alternating within R1 of the f1 edge and within R1 of the f0 edge",
+    "f0 anywhere not at R1-3 of a player edge, not on an asteroid or satellite"
+   ],
+   "tokens": {
+    "asteroid": 3,
+    "satellite": "4 (5 at 100)",
+    "tracking": "round counter",
+    "stress": "as needed"
+   },
+   "rules": [
+    "Start of each Planning (also the first) f1 takes 1 tracking token: count of rounds",
+    "Start of Combat each f1 ship at R1 of a satellite gets 1 stress",
+    "Sabotage (instead of attacking, f1 ship overlapping a satellite): remove it; also allowed if it touches an f0 ship that overlaps the satellite",
+    "End phase of a round with an f0 loss: f0 gets 1 basic ashw within R1 of its edge; only once per game"
+   ],
+   "win": {
+    "f0": "all f1 ships destroyed, or 1 f0 ship and 1 satellite left at the end of round 8",
+    "f1": "all satellites sabotaged, or all f0 ships destroyed (the reinforcement too)"
+   },
+   "end": "round 8 at the latest"
+  },
+  {
+   "key": "f3",
+   "num": "F3",
+   "title": "Limp Home",
+   "box": "x13",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 36
+    },
+    "f1": {
+     "points": 36
+    }
+   },
+   "setup": [
+    "from f1, take turns placing 6 asteroids, not at R1-2 of an edge or R1 of each other",
+    "f0 places the wingmate token beyond R3 of both side edges, within R2 of f0 edge",
+    "f0 ships beyond R3 of both player edges, within R1 of the right side edge",
+    "f1 within R1-2 of the f1 edge and within R1-2 of the left side edge"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "wingmate": 1,
+    "evade": "as needed",
+    "focus": 1
+   },
+   "rules": [
+    "Wingmate: counts as an f0 ship; skill 0, attack 2, agility 2, hull 4, shields 2 (6 at 100); no firing arc; no actions except those on damage cards",
+    "Start of Activation f0 may fly it straight 2, bank left 1 or bank right 1, all green",
+    "Start of Combat it gets 1 focus; it may attack at skill 0 an enemy at R1-2",
+    "Protect (action for f0 ships at R1): 1 evade token on the wingmate; spends at most 1 per attack; all removed in End phase",
+    "End phase: f1 may bring 1 basic epsq per f1 ship lost this round, with 1 face-down damage, within R1 of a side edge f0 chooses"
+   ],
+   "win": {
+    "f0": "the wingmate leaves over the f1 edge",
+    "f1": "the wingmate destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "h1",
+   "num": "H1",
+   "title": "Through the Minefield",
+   "box": "x5",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 125,
+     "fixed": [
+      {
+       "pilot": "oxen",
+       "u": [
+        "m_retro"
+       ]
+      }
+     ]
+    },
+    "f1": {
+     "points": 100
+    }
+   },
+   "setup": [
+    "f1 places 6 mines not at R1-2 of a mine or edge, each with a control token f1 side up, ships within R1 of its two edges",
+    "f0 within R1-3 of the upper-left corner"
+   ],
+   "tokens": {
+    "mine": 6,
+    "control token": 6,
+    "stress": "",
+    "ion": ""
+   },
+   "rules": [
+    "Start of each End phase: side with more ships at R1 of a mine takes control (transport not counted; printed skill 5+ counts 2; tie: no change)",
+    "Start of each End phase f1 may fire 1 of its mines within R1-3 of the transport, then removes it. Effect by range 1/2/3:",
+    {
+     "mine_effects": [
+      "3/2/1 attack dice, each hit or crit is 1 critical",
+      "6/4/2 attack dice, each hit or crit is 1 damage",
+      "5/3/1 stress tokens spread over f0 ships except the transport",
+      "transport at once flies straight 3/2/1 backward",
+      "3/2/1 ion tokens spread over f0 ships",
+      "3/2/1 face-down damage cards of the transport flipped and resolved"
+     ],
+     "count": "6 effects, one per mine; which token shows which beyond this order ?"
+    },
+    "End of End phase: f1 may replace each ship of skill 4+ destroyed this round (not fled, not rammed by the transport) with the cheapest of its type within R1-2 of a corner f0 chooses"
+   ],
+   "win": {
+    "f0": "transport flees with part of a section within R1-2 of the corner between the two f1 edges",
+    "f1": "transport destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "h2",
+   "num": "H2",
+   "title": "Run the Blockade",
+   "box": "x5",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 140,
+     "fixed": [
+      {
+       "pilot": "oxen",
+       "u": [
+        "m_retro"
+       ]
+      }
+     ]
+    },
+    "f1": {
+     "points": 200,
+     "squad_rule": "up to 50 on the table; the rest in groups A and C of 45-55 and B and D of 25-35"
+    }
+   },
+   "setup": [
+    "transport with its rear base edge flush on f0 edge",
+    "f1 places its starting ships at R3 of its edge",
+    "f1 places 4 entry markers flat against edges, each beyond R1 of the others and of the transport",
+    "f0 other ships within R1-2 of its edge; f0 has 2 ion-blast tokens, f1 3 turbolaser tokens"
+   ],
+   "tokens": {
+    "entry marker": 4,
+    "turbolaser token": 3,
+    "ion blast token": 2,
+    "tracking": "round counter"
+   },
+   "rules": [
+    "f0 counts rounds with tracking tokens at each Planning",
+    "End of rounds 2/4/6/7 group A/B/C/D enters within R1 of the marker with its letter; marker removed",
+    "Start of End phase f1 may place 1 turbolaser token within R1-2 of a side edge, not under a ship; then f0 may place 1 ion token",
+    "End of Activation: ships at R1-2 of a turbolaser token with it in arc roll 3 attack dice, take 1 damage per hit; at R1-2 of an ion token in arc: 1 ion token, roll 2, take 1 damage per hit; overlapping counts regardless of arc; then tokens leave the game"
+   ],
+   "win": {
+    "f0": "transport alive after 8 rounds",
+    "f1": "transport destroyed"
+   },
+   "end": "after round 8"
+  },
+  {
+   "key": "h3",
+   "num": "H3",
+   "title": "Rock Gauntlet",
+   "box": "x5",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 125,
+     "fixed": [
+      {
+       "pilot": "oxen",
+       "u": [
+        "m_retro"
+       ]
+      }
+     ]
+    },
+    "f1": {
+     "points": 125
+    }
+   },
+   "setup": [
+    "f1 places 6 asteroids not at R1-2 of an edge or R1 of each other",
+    "f0 transport within R1-3 of its edge, not at R1-2 of side edges; other f0 ships within R1 of it; 4 role tokens on non-transport ships, max 2 each",
+    "f1 ships within R1 of any edge, not at R1 of another ship; at least 50 points within R1 of f1 edge"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "role token": 4,
+    "manoeuvre token": 8
+   },
+   "rules": [
+    "End phase: for each f1 ship at R1 of the transport (skill 5+ counts 3) f1 gives f0 1 manoeuvre token; next Planning the transport cannot choose those; with all 8 f1 chooses its manoeuvre at activation; returned at start of each End phase",
+    "Overlapping obstacles: a damage card and 1 action fewer in the action step",
+    {
+     "roles (while at R1-2 of the transport)": [
+      "primary weapon +1",
+      "may skip its action so the transport takes a free reinforce",
+      "transport gains 1 extra energy",
+      "transport may do 1 extra action, not reinforce or recover"
+     ]
+    },
+    "Reinforcements as in h1, within R1-2 of a corner f0 chooses"
+   ],
+   "win": {
+    "f0": "transport alive after 8 rounds",
+    "f1": "transport destroyed"
+   },
+   "end": "after round 8"
+  },
+  {
+   "key": "t1",
+   "num": "T1",
+   "title": "Wrong Ship",
+   "box": "x6",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": null,
+     "fixed": [
+      "bastion frigate"
+     ]
+    },
+    "f1": {
+     "points": null,
+     "fixed": [
+      {
+       "pilot": "wailer",
+       "u": [
+        "u_will"
+       ]
+      },
+      {
+       "pilot": "onyx",
+       "u": [],
+       "count": 5
+      }
+     ]
+    }
+   },
+   "setup": [
+    "from f1 take turns placing 6 asteroids beyond R2 of player edges, R1 of side edges and of each other",
+    "frigate within R1-2 of f0 edge; f1 within R1 of its edge"
+   ],
+   "tokens": {
+    "asteroid": 6
+   },
+   "rules": [],
+   "win": {
+    "f0": "no frigate section crippled after 6 rounds",
+    "f1": "one section crippled (record which)"
+   },
+   "end": "after round 6"
+  },
+  {
+   "key": "t2a",
+   "num": "T2a",
+   "title": "Caught Refuelling",
+   "box": "x6",
+   "area": "3x5",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 75,
+     "fixed": [
+      "bastion frigate"
+     ],
+     "squad_rule": "no unique cards"
+    },
+    "f1": {
+     "points": 75,
+     "fixed": [
+      {
+       "pilot": "sorin",
+       "u": [
+        "u_redline"
+       ]
+      },
+      {
+       "pilot": "onyx",
+       "u": [],
+       "count": 3
+      }
+     ],
+     "squad_rule": "at most 1 large ship"
+    }
+   },
+   "setup": [
+    "frigate within R2 of f0 edge, parallel, centred; fuel container flush against the aft base on the side toward f1 edge; 4 tracking tokens on the aft card",
+    "the 3 basic f1 fighters within R1 of f1 edge, over R1 apart, each with 1 face-down damage; other f1 ships within R1 of the side edge near the bow",
+    "f0 small ships within R1-3 of the frigate and beyond R3 of the damaged fighters"
+   ],
+   "tokens": {
+    "fuel container": 1,
+    "tracking": 4
+   },
+   "rules": [
+    "Frigate gains 1 less energy per tracking token on the aft card",
+    "Docked from round 1; each Activation while docked remove 1 token, then stay docked (activates without flying) or detach; a destroyed container also ends docking",
+    "Container: attackable and lockable as a ship, agility 2, hull 3 (1 token per damage); destroyed: f1 rolls 4 attack dice, every ship at R1 suffers them"
+   ],
+   "win": {
+    "f0": "frigate flees over f1 edge, or all f1 ships destroyed",
+    "f1": "one section crippled"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "t2b",
+   "num": "T2b",
+   "title": "Patched in a Hurry",
+   "box": "x6",
+   "area": "3x6",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 75,
+     "fixed": [
+      "bastion frigate"
+     ],
+     "squad_rule": "1 single unique ship"
+    },
+    "f1": {
+     "points": 100,
+     "fixed": [
+      {
+       "pilot": "joren",
+       "u": [
+        "u_lead",
+        "u_pbomb"
+       ]
+      }
+     ]
+    }
+   },
+   "setup": [
+    "f1 within R1 of either f1 edge (the two short ends)",
+    "frigate centred between them, bow toward a side edge, aft base within R2 of f0 edge; other f0 ships within R1-3 of it",
+    "frigate starts without shields; a section crippled in t1 starts with its engine/projector failure damage card"
+   ],
+   "tokens": {},
+   "rules": [
+    "Rounds 1-2: no dial for the frigate, it does not fly and gains 3 energy",
+    "A bomb that affects the frigate applies twice"
+   ],
+   "win": {
+    "f0": "frigate flees over the side edge",
+    "f1": "one section crippled"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "t3a",
+   "num": "T3a",
+   "title": "Guard the Relays",
+   "box": "x6",
+   "area": "3x4",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 100,
+     "fixed": [
+      "bastion frigate",
+      {
+       "pilot": "wren",
+       "u": [
+        "u_plasma",
+        "u_assist"
+       ]
+      }
+     ],
+     "squad_rule": "no other unique cards"
+    },
+    "f1": {
+     "points": 100,
+     "fixed": [
+      {
+       "pilot": "varn",
+       "u": [
+        "u_swarmm",
+        "u_dead"
+       ]
+      },
+      {
+       "pilot": "onyx",
+       "u": [],
+       "count": 4
+      }
+     ],
+     "squad_rule": "the basic fighters may buy upgrades"
+    }
+   },
+   "setup": [
+    "frigate within R3 of f0 edge, centred, parallel",
+    "f0 places 5 satellites, one in each range band R1 to R5 from its edge, not at R1-2 of another or on the frigate",
+    "f0 ships within R1-5 of its edge; f1 within R1-2 of its edge"
+   ],
+   "tokens": {
+    "satellite": 5,
+    "damage": "as needed"
+   },
+   "rules": [
+    "Satellites: attackable, lockable, shieldable like f0 ships; hull 2, agility 1; 2 damage tokens destroy",
+    "A destroyed satellite: f1 deals 1 face-up damage to a frigate section",
+    "Recover action may give shields to satellites as well (max 2 each, total up to energy removed); reinforce token may go to a satellite",
+    "The frigate gets no dial, never flies; gains energy equal to satellites left"
+   ],
+   "win": {
+    "f0": "all f1 ships destroyed",
+    "f1": "frigate or all satellites destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "t3b",
+   "num": "T3b",
+   "title": "Jump Drive",
+   "box": "x6",
+   "area": "3x4",
+   "initiative": "f1",
+   "squads": {
+    "f0": {
+     "points": 60,
+     "fixed": [
+      "bastion frigate"
+     ],
+     "squad_rule": "at most 1 unique ship, no large ships, no unique upgrades"
+    },
+    "f1": {
+     "points": 150,
+     "fixed": [
+      {
+       "pilot": "varek",
+       "u": [
+        "t_writ",
+        "u_instr"
+       ]
+      },
+      {
+       "pilot": "hex",
+       "u": []
+      },
+      {
+       "pilot": "tarn",
+       "u": [
+        "u_oldinst"
+       ]
+      }
+     ],
+     "squad_rule": "3 groups, one unique in each, 50 more points per group"
+    }
+   },
+   "setup": [
+    "f1 places 6 asteroids beyond R2 of side edges and each other; 1 group within R1-2 of its edge",
+    "frigate and f0 ships within R3-5 of f0 edge, frigate parallel to side edges and beyond R2 of them; put the hyperdrive card by one section with 1 hyperdrive token",
+    "f1 places 2 entry markers flat: one on the f0 edge, one on a side edge"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "entry marker": 2,
+    "hyperdrive card": 1,
+    "hyperdrive token": "up to 6",
+    "tracking": "round counter"
+   },
+   "rules": [
+    "End of round 2 f1 enters a second group at a marker (removed); end of round 4 the last group at the other",
+    "Hyperdrive card: energy limit 5; up to 4 energy a turn may move from the aft card to it; start of End phase roll 1 die per energy and token on it: per 2 hits add 1 hyperdrive token, per 2 focus remove 1 energy",
+    "A face-up damage card on the frigate removes 1 energy from the card"
+   ],
+   "win": {
+    "f0": "6 hyperdrive tokens, or all f1 ships destroyed",
+    "f1": "cripples the section with the card"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "t4",
+   "num": "T4",
+   "title": "Mined Road",
+   "box": "x6",
+   "area": "3x6",
+   "initiative": "the player who won more missions",
+   "squads": {
+    "f0": {
+     "points": 100,
+     "fixed": [
+      "bastion frigate"
+     ],
+     "squad_rule": "1 free upgrade per mission won"
+    },
+    "f1": {
+     "points": 240,
+     "squad_rule": "4 groups of 50-70"
+    }
+   },
+   "setup": [
+    "f1 places 6 asteroids in its half, beyond R1 of edges and each other",
+    "f1 puts 1 charge token face down on each: all duds plus 2 live, +1 live per mission it won (6 in all)",
+    "f1 places 6 entry markers flat on the side edges, beyond R3 of each other; f0 removes 1 per mission it won",
+    "frigate within R3-5 of f0 edge beyond R2 of side edges; other f0 ships within R1-5",
+    "the cheapest f1 group within R1 of any marker"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "charge (live)": "2 + missions f1 won",
+    "charge (dud)": "the rest",
+    "entry marker": 6
+   },
+   "rules": [
+    "Start of End phase f1 may reveal 1 live charge: 3 attack dice on each ship at R1 of that asteroid; charge and asteroid removed",
+    "A small or large f0 ship overlapping an asteroid reveals and removes its token; live: asteroid removed, 3 attack dice on that ship",
+    "Start of End phase of rounds 1, 3, 5: the cheapest unplaced group enters at a marker (removed); with no marker left, within R1 of f1 edge",
+    "Non-campaign: roll 3 dice; hits = missions f1 won"
+   ],
+   "win": {
+    "f0": "frigate flees over f1 edge",
+    "f1": "frigate destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "r1",
+   "num": "R1",
+   "title": "Shakedown Flight",
+   "box": "x11",
+   "area": "3x3",
+   "initiative": "f0 chooses",
+   "squads": {
+    "f0": {
+     "points": 100,
+     "squad_rule": "no needles"
+    },
+    "f1": {
+     "points": null,
+     "fixed": [
+      "marauder frigate: fore u_quad; aft u_quad + u_twinb",
+      {
+       "pilot": "galesq",
+       "u": [
+        "cluster missiles (u_swarmm)"
+       ],
+       "count": 2
+      }
+     ]
+    }
+   },
+   "setup": [
+    "from f0 take turns placing 6 asteroids beyond R2 of edges and R1 of each other",
+    "f1 within R1 of its edge; then f0 within R1 of its edge"
+   ],
+   "tokens": {
+    "asteroid": 6
+   },
+   "rules": [
+    "Note which destroys each f0 ship: frigate or the two fighters getting 2+ gives a bonus in r2"
+   ],
+   "win": {
+    "f0": "a ship leaves over f0 edge after one of the two f1 fighters is destroyed",
+    "f1": "all f0 ships destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "r2",
+   "num": "R2",
+   "title": "Ion Weather",
+   "box": "x11",
+   "area": "3x3",
+   "initiative": "f1 chooses",
+   "squads": {
+    "f0": {
+     "points": 130,
+     "squad_rule": "small ships only, at most 7"
+    },
+    "f1": {
+     "points": 50,
+     "fixed": [
+      "marauder frigate: fore u_ionhp; aft u_ionhp, u_sensteam, u_engteam",
+      {
+       "pilot": "galesq",
+       "u": [
+        "u_swarmm"
+       ]
+      }
+     ],
+     "squad_rule": "no large ships, no advanced-fighter title; bonus from r1: frigate 2+ kills gives a second aft ion battery; fighters 2+ kills gives each advanced fighter that title plus 1 missile upgrade, both free"
+    }
+   },
+   "setup": [
+    "frigate within R1-3 of the corner opposite the two f0 edges",
+    "f0 within R1 of either f0 edge",
+    "f1 others within R1-3 of that corner"
+   ],
+   "tokens": {
+    "ion": "as needed"
+   },
+   "rules": [
+    "End of Activation roll 2 attack dice: per hit 1 ion on a random f1 ship (not the frigate), per crit 1 ion on the frigate, per blank or focus 1 ion on a random f0 ship; no small ship twice a round",
+    "An ionised f0 ship that an f1 attack would destroy stays as disabled: keeps ion, flies the white straight 1, no actions, cannot attack or be attacked; destroyed if it flees or the frigate overlaps it",
+    "In the frigate's energy use step f1 may spend 3 energy to capture a disabled ship at R1-2"
+   ],
+   "win": {
+    "f0": "one frigate section crippled",
+    "f1": "2 ships captured, or the last non-ionised f0 ship flees",
+    "draw": "exactly 1 captured and all other f0 ships destroyed (go to r4)"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "r3a",
+   "num": "R3a",
+   "title": "Falling Rocks",
+   "box": "x11",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 130
+    },
+    "f1": {
+     "points": 75,
+     "fixed": [
+      "marauder frigate: fore u_quad; aft u_quad, u_gunteam, u_engteam"
+     ]
+    }
+   },
+   "setup": [
+    "f0 places 6 asteroids beyond R2 of edges and R1 of each other; f0 within R1 of its edge",
+    "f1 small and large ships within R2-3 of its edge, facing it, straight",
+    "frigate within R2-3 of f1 edge, parallel to it, bow toward the rock edge (a side edge)"
+   ],
+   "tokens": {
+    "asteroid": 6
+   },
+   "rules": [
+    "End of Activation f0 slides each asteroid 2 range directly away from the rock edge, unrotated; a small or large ship in the path or at the end is destroyed; the frigate instead takes 1 face-up damage on a section of f0's choice and the rock is removed; rocks leaving the table are removed",
+    "End of Planning: rocks removed last round return within R1 of the rock edge, players alternating (f1 placed the first of the game; order carries over), no overlap",
+    "A small or large ship flying onto an obstacle takes 1 critical instead of rolling"
+   ],
+   "win": {
+    "f0": "one frigate section crippled",
+    "f1": "frigate survives 6 rounds"
+   },
+   "end": "after round 6"
+  },
+  {
+   "key": "r3b",
+   "num": "R3b",
+   "title": "The Exchange Trap",
+   "box": "x11",
+   "area": "3x3",
+   "initiative": "f0 chooses",
+   "squads": {
+    "f0": {
+     "points": 155,
+     "squad_rule": "exactly 2 unique ships"
+    },
+    "f1": {
+     "points": 50,
+     "fixed": [
+      "marauder frigate: fore u_quad; aft u_captive, u_quad x2, u_sensteam, u_engteam"
+     ],
+     "squad_rule": "at least 1 unique ship"
+    }
+   },
+   "setup": [
+    "f1 places 5 sleeping turrets, each beyond R1 of each other",
+    "frigate within R1-2 of its edge; f1 secretly picks a side edge",
+    "f0 within R1 of its edge"
+   ],
+   "tokens": {
+    "sleeping turret": 5,
+    "active turret": "up to 5",
+    "tracking": "round counter"
+   },
+   "rules": [
+    "End of round 1 f1 places its other ships within R1 of the chosen side edge",
+    "In the frigate's energy assign step f1 may spend 2 energy to wake a turret at R1-3",
+    "Active turret: hull 3, agility 2; attacks with 2 dice before the frigate; neither attacks nor is attacked by ships on it; frigate overlapping removes it; sleeping ones cannot be attacked",
+    "Frigate cannot recover"
+   ],
+   "win": {
+    "f0": "frigate destroyed, or one section crippled and all other f1 ships destroyed",
+    "f1": "all f0 ships destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "r4",
+   "num": "R4",
+   "title": "Wreck Salvage",
+   "box": "x11",
+   "area": "3x5",
+   "initiative": "f1 chooses",
+   "squads": {
+    "f0": {
+     "points": 155,
+     "squad_rule": "at least 1 unique ship, at most 7; may buy an Ox transport"
+    },
+    "f1": {
+     "points": 60,
+     "fixed": [
+      "marauder frigate: fore u_twinb; aft u_quad, u_gunteam, u_engteam"
+     ],
+     "squad_rule": "at least 1 advanced fighter (talonx)"
+    }
+   },
+   "setup": [
+    "f0 places 3 debris clouds beyond R3 of edges and R1 of each other, then 4 asteroids beyond R2 of edges and R1 of obstacles",
+    "frigate within R1-2 of its edge",
+    "f0 splits into two similar groups, each within R1 of one side edge in its middle R3 band",
+    "f1 other ships within R1-2 of its edge"
+   ],
+   "tokens": {
+    "debris cloud": 3,
+    "asteroid": 4,
+    "damage": "as needed"
+   },
+   "rules": [
+    "Debris clouds can be attacked by primary weapons: hull 4, agility 0; frigate overlapping does not remove one and cannot attack it",
+    "Debris cloud rule: flying through: stress, then 1 attack die, crit = 1 critical; overlapping ships may still attack"
+   ],
+   "win": {
+    "f0": "frigate destroyed",
+    "f1": "all debris clouds destroyed, or all f0 ships"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "g1",
+   "num": "G1",
+   "title": "Cut the Array",
+   "box": "x15",
+   "area": "3x3",
+   "initiative": "f1",
+   "squads": {
+    "f0": {
+     "points": 100,
+     "squad_rule": "must field the champion (unique large ship); brink banned"
+    },
+    "f1": {
+     "points": 110,
+     "fixed": [
+      "brood carrier with u_broadcast, u_dualt, u_clamps and 1 title (t_dirge/t_gates/t_quiet); up to 4 docked ships"
+     ],
+     "squad_rule": "only the carrier and its docked ships"
+    }
+   },
+   "setup": [
+    "f0 picks 3 corners; 1 satellite within R1-3 of each",
+    "carrier within R1-3 of one of those corners with 3 energy",
+    "f0 within R1-3 of the fourth corner"
+   ],
+   "tokens": {
+    "satellite": 3
+   },
+   "rules": [
+    "Satellites are not obstacles",
+    "Start of End phase: champion at R1 of a satellite picks it up"
+   ],
+   "win": {
+    "f0": "champion flees with all 3, or the carrier destroyed",
+    "f1": "champion destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "g2",
+   "num": "G2",
+   "title": "Board Them",
+   "box": "x15",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 100,
+     "squad_rule": "champion required"
+    },
+    "f1": {
+     "points": 110,
+     "fixed": [
+      "brood carrier and up to 4 docked ships"
+     ],
+     "squad_rule": "only the carrier and docked ships"
+    }
+   },
+   "setup": [
+    "f0 picks a side edge and sets up beyond R3 of it, within R1-2 of its own edge",
+    "f1 beyond R2 of side edges, within R2 of its edge, carrier parallel to its edge",
+    "previous win f1: 1 face-down damage on the champion; previous win f0: carrier starts 2 shields down"
+   ],
+   "tokens": {},
+   "rules": [
+    "Start of Combat, leader within R1 of the carrier's bow section: may roll 6 attack dice; if focus + blanks are at most the carrier's damage cards it may dock beside the bow, parallel, facing forward (not if that overlaps a ship)",
+    "While docked: leader cannot attack the carrier, agility 0, no actions, attackers roll 1 die less; the carrier cannot attack it, be attacked or be damaged"
+   ],
+   "win": {
+    "f0": "docked and survives to end of round, or the carrier flees the table",
+    "f1": "champion destroyed, or carrier survives 10 rounds",
+    "draw": "carrier destroyed"
+   },
+   "end": "10 rounds at most"
+  },
+  {
+   "key": "g3a",
+   "num": "G3a",
+   "title": "Runaway Carrier",
+   "box": "x15",
+   "area": "3x3",
+   "initiative": "f0",
+   "squads": {
+    "f0": {
+     "points": 100,
+     "fixed": [
+      "brood carrier with all roster upgrades except side-only ones and clamps, free"
+     ],
+     "squad_rule": "champion required"
+    },
+    "f1": {
+     "points": 100
+    }
+   },
+   "setup": [
+    "8 manoeuvre tokens face down in a pile; f1 places 6 asteroids beyond R3 of f0 edge and R1 of other edges and rocks",
+    "f0 beyond R3 of side edges within R1-2 of its edge (carrier may stick out, base touching)",
+    "f1 within R1 of a side edge and R1-3 of its own edge",
+    "carrier starts 3 shields down"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "manoeuvre token": 8
+   },
+   "rules": [
+    "Carrier cannot be destroyed; the first damage card of each attack on it instead gives it 1 manoeuvre token of f1's choice; it cannot choose those manoeuvres next Planning; each End phase f0 returns 1 at random",
+    "Carrier overlapping an asteroid also gets 1 token",
+    "Reinforcements: skill 4+ f1 ships replaced by the cheapest of the type within R1 of f0 edge"
+   ],
+   "win": {
+    "f0": "carrier flees over f1 edge",
+    "f1": "carrier leaves by any other edge, or holds 8 tokens"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "g3b",
+   "num": "G3b",
+   "title": "Shield Hunt",
+   "box": "x15",
+   "area": "3x3",
+   "initiative": "f1",
+   "squads": {
+    "f0": {
+     "points": 160,
+     "squad_rule": "up to 100 with the champion, plus a reserve of up to 60"
+    },
+    "f1": {
+     "points": 100,
+     "fixed": [
+      "brood carrier, carrier and its upgrades free"
+     ]
+    }
+   },
+   "setup": [
+    "f0 places 6 asteroids beyond R1 of edges and R3 of each other; f1 may move up to 3 within R1; 1 random face-down signal token on each",
+    "1 scanner token on each docked ship; f1 within R1 of its edge; f0 100-point squad within R1 of its edge",
+    "previous f1 win: carrier starts with 3 energy; previous draw: 1 shield down"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "signal token": "6 (number of projectors vs false ?)",
+    "scanner token": "per docked ship"
+   },
+   "rules": [
+    "Scan (action during Activation, carrier or scanner ship at R1): reveal; false: discard; projector: stays face up",
+    "Carrier overlapping a signal asteroid: reveal and discard it",
+    "Revealed projector asteroids can be attacked: hull 3, agility 2; 3 damage: discard projector",
+    "Carrier may spend 4 energy to discard a revealed projector at R1",
+    "End of round 3 f0 brings the reserve within R1 of a side edge"
+   ],
+   "win": {
+    "f0": "carrier and all scanner ships destroyed before 3 projectors are revealed, or all f1 ships destroyed",
+    "f1": "3 projectors discarded, or 2 discarded and the champion destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "c1",
+   "num": "C1",
+   "title": "Sale Gone Bad",
+   "box": "x20",
+   "area": "3x3",
+   "initiative": "f2",
+   "squads": {
+    "f2": {
+     "points": null,
+     "fixed": [
+      "trader cruiser with u_heavyt (40)",
+      {
+       "pilot": "gnatling",
+       "u": [
+        "t_heavy",
+        "u_arc",
+        "m_ionflow"
+       ],
+       "note": "20 points with upgrades"
+      }
+     ]
+    },
+    "allied_f1": {
+     "points": 60,
+     "squad_rule": "active part of its roster"
+    },
+    "allied_f0": {
+     "points": 60,
+     "squad_rule": "active part of its roster"
+    }
+   },
+   "setup": [
+    "f2 places 4 asteroids beyond R3 of edges and R1 of each other",
+    "f2 within R1-3 of lower-left corner, 4 energy on the cruiser",
+    "f1 roster within R1-3 of upper-left corner, f0 roster within R1-3 of lower-right"
+   ],
+   "tokens": {
+    "asteroid": 4,
+    "tracking": "round counter"
+   },
+   "rules": [
+    "Start of round 1 f2 allies with f1 or f0 and controls them too (may turn them 180 degrees); this picks c2a (f0 ally) or c2b (f1 ally)",
+    "End of round 1 the opponent brings up to 60 reserve points within R1-3 of the upper-right corner"
+   ],
+   "win": {
+    "f2": "cruiser and 1 friendly small/large ship alive at end of round 8",
+    "opponent": "cruiser destroyed or all f2-side small/large ships destroyed"
+   },
+   "end": "end of round 8"
+  },
+  {
+   "key": "c2a",
+   "num": "C2a",
+   "title": "Data Raid",
+   "box": "x20",
+   "area": "6x3",
+   "initiative": "f2",
+   "squads": {
+    "f2": {
+     "points": 100,
+     "fixed": [
+      "trader cruiser"
+     ]
+    },
+    "f1": {
+     "points": 150,
+     "squad_rule": "at least 5 ships"
+    }
+   },
+   "setup": [
+    "f2 places 6 asteroids + 3 debris clouds beyond R1 of each other and edges",
+    "f1 within R1-3 of its edge; 5 intel tokens on its ships (small max 1, large max 2)",
+    "f2 cruiser and any ships within 2 rulers of its edge; may hold back up to 2 ships (won c1) or 1 (lost)",
+    "cruiser energy full"
+   ],
+   "tokens": {
+    "asteroid": 6,
+    "debris cloud": 3,
+    "intel": 5
+   },
+   "rules": [
+    "End of each Combat f2 may place 1 held ship within R1 of any edge",
+    "Steal (instead of attacking): f2 ship at R1 (cruiser R1-3), arc not needed; attack dice = primary or a ready secondary value vs target agility; 1 uncancelled result: take 1 intel",
+    "Carrier destroyed: opponent places the tokens touching its base; carrier flees by a wrong edge: its controller places them within R1",
+    "Salvage (action): take 1 loose intel at R1"
+   ],
+   "win": {
+    "f2": "ships carrying 3+ intel flee over f1 edge",
+    "f1": "ships carrying 3+ intel flee over f2 edge, or all f2 ships destroyed"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "c2b",
+   "num": "C2b",
+   "title": "Prisoner Run",
+   "box": "x20",
+   "area": "two 3x3",
+   "initiative": "f0",
+   "squads": {
+    "f2": {
+     "points": 100,
+     "fixed": [
+      "trader cruiser"
+     ]
+    },
+    "f0": {
+     "points": 150
+    }
+   },
+   "setup": [
+    "two separate 3x3 tables A and B, each 3 asteroids + 3 debris clouds beyond R2 of each other (placed by f0)",
+    "f0 places jump token A on table A and B on table B",
+    "f0: at least 2 ships escort force (table A), rest raid force (table B); f2: convoy on B = cruiser, up to 1 own ship, surviving f1 ships of c1; rear guard on A = the rest, at least 1",
+    "convoy within R1-3 of token B with 5 prisoner tokens on the cruiser; f0 within R1-3 of token A (A) and beyond R1-3 of f2 ships (B); rear guard beyond R1-3 of f0",
+    "f2 won before: +3 shields on the cruiser"
+   ],
+   "tokens": {
+    "jump token": 2,
+    "prisoner": 5,
+    "asteroid": 6,
+    "debris cloud": 6
+   },
+   "rules": [
+    "Start of Combat, no f0 ship at R1-2 of token A: an f2 ship at R1 of A may move to within R1 of B (locks dropped)",
+    "Start of Combat an f0 ship at R1 of B may move to within R1 of A",
+    "Free prisoner (instead of attacking, f0 ship at R1 of the cruiser): small 2 / large 3 attack dice vs 1 defence die per cruiser shield; 1 uncancelled: take 1 prisoner"
+   ],
+   "win": {
+    "f2": "prisoners carried by f0 ships destroyed total 3+, or cruiser destroyed with 3+ aboard, or no f0 ship left on table A at an End phase",
+    "f0": "in an End phase, f0 ships on table A carry 3+ prisoners, or the cruiser flees"
+   },
+   "end": "when a side meets its goal"
+  },
+  {
+   "key": "c3",
+   "num": "C3",
+   "title": "Last Stand",
+   "box": "x20",
+   "area": "6x3",
+   "initiative": "f2",
+   "squads": {
+    "f2": {
+     "points": 150,
+     "fixed": [
+      "trader cruiser"
+     ],
+     "note": "plus 150 points"
+    },
+    "opponent": {
+     "points": 200,
+     "note": "f1 or f0, the side not allied before"
+    }
+   },
+   "setup": [
+    "each side brings 6 obstacles; alternately place 2 at once, within R1 of each other, beyond R1-2 of player edges and earlier obstacles (12)",
+    "f2 places jump token A beyond R3 of its edge; opponent places B beyond R3 of its edge and of A",
+    "small and large ships in skill order within R1-2 of own edge; cruiser within R1-3",
+    "the loser of the previous mission... the winner's opponent removes 1 reserve ship"
+   ],
+   "tokens": {
+    "obstacle": 12,
+    "jump token": 2,
+    "tracking": "as needed"
+   },
+   "rules": [
+    "End of End phase, no enemy at R1-2 of A and under 3 tracking on it: f2 may bring 1 reserve ship at R1 of A and add 1 tracking; same for the opponent at B",
+    "Reroute (cruiser action at R1-3 of a jump token): move that token up to R1 from where it is"
+   ],
+   "win": {
+    "f2": "all enemy ships destroyed",
+    "opponent": "all enemy ships destroyed"
+   },
+   "end": "when a side meets its goal"
+  }
+ ],
+ "reading": {
+  "source": "mod: scans of the printed sheets (63-page guide) and the second core set guide (4 pages)",
+  "units": "R1..R5 = range-ruler bands; area in feet (width x depth), 3x3 = the normal mat; f0 = first side (defenders), f1 = second side, f2 = third side",
+  "box": "which box each sheet belongs to is not printed on the pages read: assigned from the ships and upgrade labels on each sheet (inferred). Large campaigns H/T/R/G/C follow their large-ship box.",
+  "pilot_keys": "our pilot keys matched by ship, pilot skill and points; entries with ? are not matched for sure"
+ },
+ "campaigns": [
+  {
+   "key": "H",
+   "box": "x5",
+   "order": [
+    "h1",
+    "h2",
+    "h3"
+   ],
+   "winner": "whoever wins h3",
+   "setup": [
+    "sides chosen; f1 writes all 3 squads before (100 / 200 / 125); unique ships and upgrades (talents excepted) used once",
+    "f0 fleet: up to 9 ship cards within 200 points (transport and its refit free), upgrades only on unique ships; plus 8 different upgrade cards as resources"
+   ],
+   "between": [
+    "f1 may make one face-up transport damage card (or a random face-down one if 5+) permanent",
+    "if f1 won: erase 1 f0 fleet ship (not a survivor of the mission; a unique becomes the cheapest non-unique) or 2 resources",
+    "f0: destroyed uniques become the cheapest non-unique; 1 surviving unique ship gets up to 5 points of free upgrades; if f0 won it may read f1's next squad"
+   ],
+   "single": "8 or any one mission ignores campaign rules"
+  },
+  {
+   "key": "T",
+   "box": "x6",
+   "tree": {
+    "t1": {
+     "f0": "t2a",
+     "f1": "t2b"
+    },
+    "t2a": {
+     "f0": "t3a",
+     "f1": "t3b"
+    },
+    "t2b": {
+     "f0": "t3a",
+     "f1": "t3b"
+    },
+    "t3a": {
+     "any": "t4"
+    },
+    "t3b": {
+     "any": "t4"
+    },
+    "t4": {
+     "any": "winner takes the campaign"
+    }
+   },
+   "between": [
+    "record winner; destroyed unique ships and upgrades are gone for the rest",
+    "f0 frigate fit every mission: fore u_twinb x2, u_gunteam, u_sensteam; aft u_quad, u_engteam, u_reserve",
+    "banned in t1-t2b: wren, varn, varek, t_writ, tarn, hex (the sheet lists these 6)",
+    "single mission: f0 gets 34 extra points for the frigate only"
+   ]
+  },
+  {
+   "key": "R",
+   "box": "x11",
+   "tree": {
+    "r1": {
+     "any": "r2"
+    },
+    "r2": {
+     "f0": "r3a",
+     "f1": "r3b",
+     "draw": "r4"
+    },
+    "r3a": {
+     "f0": "f0 wins campaign",
+     "f1": "r4"
+    },
+    "r3b": {
+     "f0": "r4",
+     "f1": "f1 wins campaign"
+    },
+    "r4": {
+     "any": "winner takes the campaign"
+    }
+   },
+   "between": [
+    "record winner and destroyed uniques (gone)",
+    "frigate carries only the listed upgrades; f1 picks 1 of 3 frigate titles at the start",
+    "mission 13 needs both huge ships and counts rounds (listed in the booklet)",
+    "a third side may replace f0"
+   ]
+  },
+  {
+   "key": "G",
+   "box": "x15",
+   "tree": {
+    "g1": {
+     "any": "g2"
+    },
+    "g2": {
+     "f0": "g3a",
+     "f1": "g3b",
+     "draw": "g3b"
+    },
+    "g3a": {
+     "f0": "f0 wins",
+     "f1": "f1 wins"
+    },
+    "g3b": {
+     "f0": "f0 wins",
+     "f1": "f1 wins"
+    }
+   },
+   "between": [
+    "f0 chooses a unique large ship as champion; its upgrades stay once recorded and count against points",
+    "carrier upgrades stay once recorded; g1: broadcaster (2), double laser turret (5), clamps (0), 1 title; carrier 40 points",
+    "single G2/G3: roll 1 die: hit/crit = f0 won the previous"
+   ]
+  },
+  {
+   "key": "C",
+   "box": "x20",
+   "tree": {
+    "c1": {
+     "f0 ally": "c2a",
+     "f1 ally": "c2b"
+    },
+    "c2a": {
+     "any": "c3"
+    },
+    "c2b": {
+     "any": "c3"
+    },
+    "c3": {
+     "any": "winner takes the campaign"
+    }
+   },
+   "between": [
+    "f2 roster: up to 60 reserve points (cruiser with u_heavyt and one Gnat with its upgrades start active); the other player fills two rosters (f0 and f1), active and reserve up to 60 each",
+    "always available in reserve without limit: f2 a basic Gnat with light title (12), f0 a basic Z-patrol (bandit, 12), f1 a basic light fighter (drill, 12)",
+    "after each mission: destroyed ships leave the active part (uniques for good); destroyed cruiser: opponent records 1 of its damage cards as permanent; f2 may spend up to 10 more points on cruiser upgrades (save allowed); the other player adds up to 60 reserve points",
+    "single missions: c2a cruiser +10; c2b cruiser +10 and up to 30 f1 ships; c3 cruiser +20, up to 50 allied points, 50 reserve each; roll 1 die for previous winner"
+   ]
+  }
+ ]
 }
