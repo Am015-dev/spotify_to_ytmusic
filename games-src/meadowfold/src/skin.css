@@ -809,12 +809,25 @@ html body .gxst-btn{border:2px solid #cdb389;background:#fff}html body .gxst-btn
   #strip .srow{flex-wrap:wrap;align-content:flex-start}#central .htok svg{height:42px}#central .htok:not(.homeb) span{margin-top:-2px}#strip .acard{height:calc(50% - 4px);max-height:112px;flex:1 1 calc(50% - 30px);max-width:calc(50% - 4px)}#strip .srow:has(.spg) .acard{max-width:calc(50% - 30px)}
   #board.foeon #foe{grid-area:strip;margin-top:4px}
 }
-@media (min-width:1700px) and (min-height:800px){
-  #board{grid-template-columns:minmax(0,440px) 184px var(--mw) 132px minmax(0,440px);grid-template-rows:56px var(--bh) calc(var(--tr) + var(--ch) + 20px);grid-template-areas:"top top top top top" "mine row map ref foe" "mine row tray ref foe";gap:0 12px;--rh:200px}
-  #board:not(.hasref){grid-template-columns:minmax(0,440px) 184px var(--mw) minmax(0,440px);grid-template-areas:"top top top top" "mine row map foe" "mine row tray foe"}
+/* every wide screen: the offered animals stand beside my valley, so the board gets the height; the tray is wide enough for 3 tokens + 3 animals + Undo + End in one row; refuges under the rival */
+@media (min-width:1100px) and (min-height:521px){
+  #board{--rh:200px;--rw:220px;--bh:min(calc(100dvh - 56px - var(--tr) - var(--ch) - 40px),880px);--mw:max(640px,calc(var(--bh)*var(--ar,.8)));grid-template-columns:var(--side) var(--rw) var(--mw) var(--side);grid-template-rows:56px var(--bh) calc(var(--tr) + var(--ch) + 20px);grid-template-areas:"top top top top" "mine row map foe" "mine row tray foe";gap:0 12px}
+  #board.hasref{grid-template-areas:"top top top top" "mine row map foe" "mine row tray ref"}
   #board #strip .sg-row,#board #strip .sg-ref{margin:0;justify-content:center}#board #strip .sg-row{grid-area:row}#board #strip .sg-ref{grid-area:ref}
-  #board #strip .sg-row .srow.srow,#board #strip .sg-ref .srow{flex-direction:column;flex:0 0 auto;width:100%!important;align-self:stretch;gap:8px}
-  #board #strip .sg-row .acard{width:100%;max-width:none;flex:0 0 93px;height:93px;padding:4px 8px;grid-template-columns:minmax(0,1fr) 94px;grid-template-rows:minmax(0,1fr) auto}#board #strip .sg-row .acard .ahead{grid-area:1/1}#board #strip .sg-row .acard .pat{grid-area:1/2;width:94px;height:60px}#board #strip .sg-row .acard .track{grid-area:2/1}#board #strip .sg-row .acard .rdy{grid-area:2/2}#board #strip .sg-row .acard .track.ek,#board #strip .sg-row .acard .track.sp{grid-area:2/1/3/3}#board #strip .sg-row .acard .ahead svg{width:28px;height:28px}#board #strip .sg-ref .acard{width:100%;flex:0 0 146px}#central{justify-content:center}#central .pocket{flex:0 1 78px}
+  #board #strip .sg-row .srow.srow,#board #strip .sg-mine .srow{display:flex;direction:ltr;flex-direction:column;flex:0 0 auto;width:100%!important;align-self:stretch;gap:8px}
+  #board #strip .sg-ref .srow{width:100%;gap:6px}#board #strip .sg-ref h3{margin:4px 0}#board #strip .sg-mine h3{align-self:center}
+  #board #strip :is(.sg-row,.sg-mine) .acard:not(.tile){width:100%;max-width:none;flex:0 0 auto;height:93px;padding:4px 8px;grid-template-columns:minmax(0,1fr) 80px;grid-template-rows:minmax(0,1fr) auto}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .ahead{grid-area:1/1;flex-direction:row;align-items:center}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .pat{grid-area:1/2;width:80px;height:60px}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .track{grid-area:2/1}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .rdy{grid-area:2/2;justify-self:end}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .track.ek,#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .track.sp{grid-area:2/1/3/3}#board #strip :is(.sg-row,.sg-mine) .acard:not(.tile) .ahead svg{width:28px;height:28px}#board #strip .sg-ref .acard{width:auto;flex:1 1 0;min-width:0;max-width:132px;height:146px}
+  #central{justify-content:center}#central .pocket{flex:0 1 78px}
   #tside{order:-1}.handrow:has(#endB.last) .sp{display:none}.handrow:has(#endB.last){justify-content:center}
+}
+/* very large screens: cards and texts a third larger */
+@media (min-width:1900px) and (min-height:1000px){#board{--rw:290px}#strip .sg-mine,#strip .sg-row,#tally,#foe .fo h3{zoom:1.3}#tray #line,#line b{font-size:22px}}
+/* phone: four or more things in the hand stand two by two, each with its label inside */
+@media (max-width:759px) and (orientation:portrait){
+  #board{grid-template-columns:minmax(0,1fr) 136px}#central{margin-right:4px!important;column-gap:4px}#central .htok span{letter-spacing:-.6px}#mapw{padding-left:2px}
+  .handrow:has(.htok:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(44px,62px);align-content:center;column-gap:4px}
+  .handrow:has(.htok:nth-child(4)) .htok{height:100%;min-height:0;overflow:hidden;padding:0}
+  #central .handrow:has(.htok:nth-child(4)) .htok svg{height:min(36px,calc(100% - 18px))}#central .handrow:has(.htok:nth-child(4)) .htok span{margin-top:0;line-height:16px}
+  .handrow:has(.htok:nth-child(4)) #undoB,.handrow:has(.htok:nth-child(4)) #endB{grid-column:1/-1;height:44px;min-height:44px}
 }
 @media (max-width:759px) and (max-height:600px) and (orientation:portrait){#strip .acard{height:100%}}

@@ -49,7 +49,7 @@ RG.init = function (t) { T = t; var S = T.SHOW, used = S.used, heal = S.heal, of
   S.hstill = async function (e) { var m = T.mon(e.uid); if (m) T.floatOn(m, 'does nothing', 'heal'); T.S('good'); T.say((m ? D.MON[m.k].nm : 'It') + ' stands in the dark and does nothing.'); await T.wait(900); };
   S.hzap = async function (e) { var m = T.mon(e.uid); if (!m) return; await T.tumble(e.r, D.MON[m.k].nm + ' is on that tile too', [e.hit ? 'Hit!' : 'Missed.', e.r + ' + ' + e.atk + ' against ' + e.ac, 800], e.hit ? 'good' : 'poor'); end(); };
   S.hally = async function (e) { var f = T.f3(e.h); if (!f) return; T.look(f); T.say(nm(f) + ' goes first.'); await T.wait(500); };
-  S.hcard = async function (e) { T.S(e.k === 'hstone' ? 'good' : 'bad'); await T.show(T.bigCard('encounter', e.k, D.MON[e.k].nm, D.MON[e.k].o[0].t), 1700, T.f3(e.h)); };
+  S.hcard = async function (e) { T.S(e.k === 'hstone' ? 'good' : 'bad'); await T.show(T.bigCard('encounter', e.k, D.MON[e.k].nm, D.MON[e.k].o.map(function (q) { return q.t; }).join(' ')), 1700, T.f3(e.h)); };
   S.hturned = async function (e) { var V = T.V(), L = V.mons, m = T.mon(e.uid), i = L.indexOf(m); if (!m) return; T.S('bad'); L.splice(i, 1); T.draw(); m.over = 1; L.splice(i, 0, m); T.draw(); T.say('The pretty face comes off. There are eight legs under it.'); await T.wait(1600); };
   S.hmaps = async function (e) { if (T.f3(e.h).ctl !== 'me') { T.say(who(e.h) + ' knows what comes next.'); await T.wait(700); } };
   S.hcamp = async function (e) { var V = T.V(), k; for (k in V.tiles) delete V.tiles[k].camp; if (e.on) V.tiles[e.at].camp = 1; T.tokens(); T.S(e.on ? 'good' : 'miss'); T.say(e.on ? 'A camp fire. It keeps one encounter away.' : 'The fire is out, and nothing has come.'); await T.wait(1000); };

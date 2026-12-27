@@ -19,6 +19,7 @@ SRC['gx-boxes.js'] = sh('gx-boxes.js'); SRC['boxpage.js'] = os.path.join(S, 'box
 SRC['journey-story.js'] = os.path.join(S, 'journey-story.js')   # the story of the journey (STORY-JOURNEY.md)
 SRC['cloth.js'] = os.path.join(S, 'cloth.js'); SRC['fabric.js'] = os.path.join(S, 'fabric.js')   # the fabric look
 SRC['journey.json'] = os.path.join(D, 'journey.json'); SRC['journey-core.js'] = os.path.join(S, 'journey-core.js')   # the journey: data, pure progress core, map, table
+SRC['look3d.js'] = os.path.join(S, 'look3d.js')   # ?look=3d: the loader; the rest goes into models/quilt3d.js below
 SRC['journey-scene.js'] = os.path.join(S, 'journey-scene.js'); SRC['journey-map.js'] = os.path.join(S, 'journey-map.js'); SRC['journey-ui.js'] = os.path.join(S, 'journey-ui.js'); SRC['journey-looks.js'] = os.path.join(S, 'journey-looks.js'); SRC['journey-screens.js'] = os.path.join(S, 'journey-screens.js'); SRC['journey-stall.js'] = os.path.join(S, 'journey-stall.js')
 for n in range(1, 9):
     p = os.path.join(S, 'ui%d.js' % n)
@@ -45,6 +46,10 @@ for f in re.findall(r'<script src="([^"]+)"></script>', body):
     if f == 'journey-story.js': src = 'window.JSTORY=' + re.sub(r'"(\w+(?:\(\w+\))?): ', r'"\1:', json.dumps(json.load(open(os.path.join(D, 'journey-story.json'), encoding='utf-8')), separators=(',', ':'), ensure_ascii=False).replace(' | ', '|')) + ';\n' + tight(rd(SRC[f]))
     body = body.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
 body = body.replace('</body>', '<script>\n' + rd(os.path.join(S, 'dev.js')) + '\n</script>\n<script>\n' + rd(sh('gx-devreport.js')) + '\n</script>\n</body>', 1)   # dev bug notes: inert unless ?dev=1
+# ?look=3d: three + the two 3D files go into games/stitchwise/models/quilt3d.js, fetched only on demand (src/look3d.js)
+look = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + '\n;\n' + rd(os.path.join(S, 'cloth3d.js')) + '\n;\n' + rd(os.path.join(S, 'quilt3d.js'))
+M = os.path.join(REPO, 'games', 'stitchwise', 'models'); os.makedirs(M, exist_ok=True); open(os.path.join(M, 'quilt3d.js'), 'w', encoding='utf-8').write(look)
+body = body.replace('@V@', __import__('hashlib').md5(look.encode()).hexdigest()[:8])
 out = h + body
 out = out.replace('__GX_BUILD_MD5__', __import__('hashlib').md5(out.encode('utf-8')).hexdigest())
 open(os.path.join(D, 'stitchwise.html'), 'w', encoding='utf-8').write(out)
