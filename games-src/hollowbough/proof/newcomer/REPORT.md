@@ -1,0 +1,10 @@
+# Hollowbough, the spider with two people on one screen: newcomer test, 27 Dec
+Four whole games by real taps, both seats, moves picked by the game's own thinker: phone 402x724 (Sly + Spiteful, Cruel + Greedy, base box), laptop 2048x1085 (Wicked with 5 extras, Dreadful + Contrary). She won all four. No page error, no dead end. Building a card beside her under each of the 8 moods, and 4 endings, tried on set-up tables.
+1. Unclear next step, laptop with the river box: play the keepsake Sand Timer on the River tab: "Use which forest place", but the places glow only on the Map tab, which is closed and has no mark. It looks stuck until you try the tabs. Picture 1.
+2. Covered cards, laptop with 5 extras, first turn of both: the two powers lie on top of the hand, names and prices of the cards cannot be read while you choose. Picture 2.
+3. Moods on the phone: the badges ("Not now", "She +1", "Fill the gap") cover the last line of the meadow cards. With Vain a tap says only "You cannot build that one now", not that her mood is the reason. Picture 3, left.
+4. Cut buttons on the phone, Spiteful: "Pay 1 twig" breaks into three lines and is clipped, the pebble picture lies under its text. Picture 3, right.
+5. The second player is not told what the first one did: the line on top still shows her older move ("Gossamer: visits ..."). Only the Log has it.
+6. The Log does not say what was paid against Spiteful or which card was laid down for Contrary.
+7. Small: the start button "The spider" stands above its own choices (Who plays, mood); the pass screen is one line and a button on an empty page, on the laptop as wide as the screen; a tie of both players lights up only Player 1's column.
+Good: hands stay hidden on the pass screen, also behind Hint, Log and Players; a reload in the middle comes back to the pass screen; the name stands in every prompt; building beside her does what x10-spider.json says for 7 moods (what Grabby keeps at her Prepare was not looked at); ties go to her; Play again keeps two people.
