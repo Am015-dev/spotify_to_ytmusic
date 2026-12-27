@@ -1,7 +1,6 @@
-/* ?look=3d: my landscape as a piece of country in 3D (trial, off by default). This little piece is all that every player loads: it fetches
-   models/valley3d.js (three + valley3d.js + country3d.js, joined by build.py) only when the address asks for it. No WebGL, no file: today's map stays. */
-(function () {
-  if (new URLSearchParams(location.search).get('look') !== '3d') return;
-  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
-  var s = document.createElement('script'); s.src = 'models/valley3d.js?v=@V@'; s.async = true; document.head.appendChild(s);
+/* 3D is the normal look: my landscape as a piece of country. The shared decision and all ways out stand in shell/gx-look3d.js; DEFAULT_3D = false makes it a trial behind ?look=3d again.
+   This little piece is all that every player loads: models/valley3d.js (three + country3d.js + valley3d.js, joined by build.py) is fetched through GXL3. */
+(function () { 'use strict';
+  var DEFAULT_3D = true;
+  GXL3.start({ id: 'wildmark', on: DEFAULT_3D, src: 'models/valley3d.js?v=@V@' });
 })();
