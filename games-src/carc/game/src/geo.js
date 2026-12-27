@@ -343,6 +343,8 @@ function tileSVG(t,opt){opt=opt||{};if(TT[t].stub)return stubSVG(TT[t]);if(TT[t]
   if(d.trv)s+=pictSVG(t,'t',besideRoad(t,d.trv[0]));
   if(opt.ill)for(const m of illMarks(opt.ill))if(m.k!=='g'||!d.gar)s+=pictSVG(t,m.k,m.s.length?besideRoad(t,m.s[0],m.h):inField(t,m.h));
   for(const M of g.marks)s+=`<g transform="rotate(${-90*TXR} ${M.x} ${M.y})">${markSVG(M.k,M.x,M.y,M.v)}</g>`;   // upright, however the tile is turned
+  // the wheel mark (tiles that move the hog): a small wheel in the bottom right corner with its number, upright however the tile is turned
+  if(d.whl){const x=86,y=86;s+=`<g class="whl" transform="rotate(${-90*TXR} ${x} ${y})"><circle cx="${x}" cy="${y}" r="9.5" fill="#8a5a2b" stroke="#3a1a10" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="6.2" fill="none" stroke="#e8edf0" stroke-width="1.4"/><text x="${x}" y="${y+3.4}" font-size="9" font-weight="800" text-anchor="middle" fill="#fff8e0" font-family="sans-serif">${d.whl}</text></g>`}
   if(opt.spots)g.spots.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#000" stroke-width="1"/><text x="${p[0]}" y="${p[1]+2}" font-size="5" text-anchor="middle">${i}</text>`});
   return s}
 // ---------- small pictures beside the roads: travellers (t, toll houses) and what ILLS lists: farm building (f), road rogue (r), herb garden (g) ----------
