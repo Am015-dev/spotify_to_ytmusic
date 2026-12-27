@@ -105,7 +105,7 @@ function playEvents(evs, byAI) {
       case 'battle': sfx('drum'); if (!MV.seen(e.to)) MV.focus(e.to); break;
       case 'round': showRound(e); if (!(window.SIMPLE && SIMPLE.active())) wait = Math.max(wait, battleDice(e) + 700); if (e.B) { if (e.B.takenD) floatAt(e.to, '−' + e.B.takenD, 'hit'); if (e.B.takenA && e.from) floatAt(e.from, '−' + e.B.takenA, 'hit'); } wait = Math.max(wait, 1300); break;
       case 'hunt': if (e.rolls.length) { said = e.hits ? 'The Watch finds the Relic!' : 'The Watch misses the Relic'; sfx('hunt');
-        var hd = window.SIMPLE && SIMPLE.active() ? 0 : DICE.roll([{ label: 'Watch', side: 'G', kind: 'd6', dice: e.rolls, need: e.need }], { kind: 'hunt', title: 'The Night Court hunts the Relic · ' + e.need + '+ finds it', result: e.hits ? 'Found! A watch tile is drawn' : 'Missed: the Relic slips by', hold: 1000 });
+        var hd = window.SIMPLE && SIMPLE.active() ? 0 : DICE.roll([{ label: 'Watch', side: 'G', kind: 'd6', dice: e.rolls, need: e.need }], { kind: 'hunt', title: 'The Watch looks for the Relic · ' + e.need + '+ finds it', result: e.hits ? 'Found! A watch tile is drawn' : 'Missed: the Relic slips by', hold: 1000 });
         wait = Math.max(wait, hd + 1100); } break;
       case 'tile': if (e.dmg > 0) floatAt(G.F.loc, '+' + e.dmg + ' corruption', 'g'); toast('Watch tile: ' + tileName(e.t) + (e.dmg > 0 ? ' · ' + e.dmg + ' corruption' : ''), true); wait = Math.max(wait, 1200); break;
       case 'reveal': toast('The Relic is revealed!', true); break;

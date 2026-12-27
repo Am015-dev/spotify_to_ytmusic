@@ -1184,8 +1184,8 @@
   },
   {
    "id": "gw-own",
-   "name": "Own-hunt goal",
-   "ask": "Does the hunting chapter say only your own hunts (your dice, riders you sent) count?",
+   "name": "Own Watch goal",
+   "ask": "Does the Watch chapter say only your own Watch finds (your dice, riders you sent) count?",
    "sizes": "all",
    "group": "UI",
    "mut": 0

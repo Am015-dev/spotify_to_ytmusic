@@ -1,8 +1,8 @@
-/* The island and the climb in 3D (?look=3d, loaded by look3d.js; the models are in places3d.js).
+/* The island and the climb in 3D (loaded by look3d.js; the models are in places3d.js).
    It only looks: it reads G and the elements the chart puts into #map and #track, and never touches a rule. Every place, step, price and plate stays
    where today's chart has it, so taps, lessons and texts are the same: the land is built so that each place and each step lies exactly under its element.
    The camera never moves. 1 = the width of a place on the chart; x to the right, z towards the eye, y up. */
-(() => { 'use strict';
+(() => { 'use strict'; if (window.GXL3 && !GXL3.may()) return;
 const T = THREE, P3 = VG3P, ELEV = 41 * Math.PI / 180, SE = Math.sin(ELEV), CE = Math.cos(ELEV), FOV = 24;
 const calm = () => reducedMo(), mix = (a, b, t) => a + (b - a) * t, cl = v => Math.max(0, Math.min(1, v)), sm = v => { v = cl(v); return v * v * (3 - 2 * v); }, out = t => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
 const css = document.createElement('style'); css.textContent = `#c3{position:absolute;inset:0;width:100%;height:100%;display:none}.i3 #c3{display:block}.i3 #land{visibility:hidden}
@@ -12,7 +12,7 @@ const css = document.createElement('style'); css.textContent = `#c3{position:abs
 .i3 .st::after{background:none;border-color:transparent;box-shadow:none}.i3 .st.nx::after{background:rgba(255,226,130,.5);box-shadow:0 0 0 3px #f2a900,0 0 10px 4px rgba(255,205,60,.8)}.i3 .st.sf::after{background:none;box-shadow:0 0 0 2px #f2a900}
 .i3 .site.rung .pic::before{inset:2% 0 -4%}`; document.head.appendChild(css);
 
-let R = null, scene, cam, sun, canvas, W = 0, H = 0, U = 1, sig = '', dirty = true, raf = 0, last = 0, dead = false, mats, bodies = {}, anims = [], sites = [], bank = [], walk = null, plan = null, sway = { value: 0 }, wide = { value: 0 }, land = null, waterTex, rings, seq = 0, slow = 16, ratio = 1, shade = true;
+let R = null, scene, cam, sun, canvas, W = 0, H = 0, U = 1, sig = '', dirty = true, raf = 0, last = 0, dead = false, mats, bodies = {}, anims = [], sites = [], bank = [], walk = null, plan = null, sway = { value: 0 }, wide = { value: 0 }, land = null, waterTex, rings, seq = 0, slow = 16, ratio = 1, shade = true, touched = performance.now(), life = 0;
 const dist = () => H / U / 2 / Math.tan(FOV * Math.PI / 360);
 // ---------------------------------------------------------------- from the chart to the land and back
 const eye = new T.Vector3(), dir = new T.Vector3();
@@ -68,7 +68,7 @@ function paint(C, x0, x1, z0, z1) {
 function plants() {   // jungle in every gap; nothing in front of a place, a plate, a price or a trail sign
   const ch = $('#chart').getBoundingClientRect(), box = [...document.querySelectorAll('#map .site,#map .site .plate,#map .site .cost,#map .reg')].map(e => { const r = e.getBoundingClientRect(); return [r.left - ch.left, r.top - ch.top, r.right - ch.left, r.bottom - ch.top]; }), big = W > 700, kind = { palm: [], tree: [], pine: [], fern: [], rock: [] };
   let sd = 5; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, edge = W * (HILL[CH.o] - .012), seen = [];
-  for (let t = 0, n = 0; t < 2600 && n < (big ? 130 : 70); t++) {
+  for (let t = 0, n = 0; t < 2600 && n < (big ? 130 : 34); t++) {
     const px = rnd() * edge, py = H * (-.01 + rnd() * .84), q = rnd(), f = py / H, sand = f > .77, back = f < .26, k = sand ? (q < .4 ? 'palm' : q < .75 ? 'fern' : 'rock') : back ? (q < .45 ? 'pine' : q < .75 ? 'tree' : 'fern') : q < .4 ? 'tree' : q < .62 ? 'palm' : q < .93 ? 'fern' : 'rock';
     const s = (.5 + rnd() * .3) * (big ? 1 : 1.05), w = { palm: 27, tree: 24, pine: 16, fern: 19, rock: 12 }[k] * s / 138 * U, h = { palm: 50, tree: 52, pine: 58, fern: 22, rock: 15 }[k] * s * .72 / 138 * U;
     if (px + w * .7 > edge || box.some(b => px + w > b[0] && px - w < b[2] && py + 4 > b[1] && py - h < b[3]) || seen.some(a => Math.abs(a[0] - px) < (w + a[2]) * .62 && Math.abs(a[1] - py) < U * .13)) continue; const p = onLand(px, py); if (p.y < .03) continue; seen.push([px, py, w]); n++; kind[k].push([p, s, rnd()]);
@@ -90,7 +90,7 @@ const stEl = (r, n) => { const e = document.querySelector(`#track .st[data-r="${
 
 function build() {
   drop(); seq++; W = CH.w; H = CH.h; U = CH.sw; const ch = $('#chart'); ch.style.setProperty('--up', W > 700 ? -.565 : -.56);
-  if (!canvas) { canvas = document.createElement('canvas'); canvas.id = 'c3'; canvas.setAttribute('aria-hidden', 'true'); canvas.addEventListener('webglcontextlost', e => { if (e.target === canvas) { dead = true; leave(); } }); ch.insertBefore(canvas, $('#map')); }
+  if (!canvas) { canvas = document.createElement('canvas'); canvas.id = 'c3'; canvas.setAttribute('aria-hidden', 'true'); canvas.addEventListener('webglcontextlost', e => { if (e.target === canvas) { if (window.GXL3) GXL3.lost(); dead = true; leave(); } }); ch.insertBefore(canvas, $('#map')); }
   if (!R) { R = new T.WebGLRenderer({ canvas, antialias: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; ratio = Math.min(2, Math.max(1.5, devicePixelRatio || 1)); }
   R.setPixelRatio(ratio); R.setSize(W, H, false); scene = new T.Scene(); cam = new T.PerspectiveCamera(FOV, W / H, .5, 60); const d = dist(); eye.set(0, d * SE, d * CE); cam.position.copy(eye); cam.rotation.x = -ELEV; cam.updateMatrixWorld(); wide.value = 1.5 / U; makeMats();
   const C = colours(); scene.background = new T.Color(C[5]); scene.add(new T.HemisphereLight('#fffdf2', '#b3bd9c', isNight() ? 1.35 : 1.5)); sun = new T.DirectionalLight(isNight() ? '#cfd8ff' : '#fff0d0', isNight() ? 1.4 : 1.75); sun.position.set(-5, 9, 4.5); sun.castShadow = true; const r = W / U * .62 + .8, sc = sun.shadow.camera; sun.shadow.mapSize.setScalar(W > 700 ? 2048 : 1024); sun.shadow.bias = -.0015; sun.shadow.normalBias = .02; sun.shadow.radius = 2; Object.assign(sc, { left: -r, right: r, top: r * .85, bottom: -r * .85, near: .5, far: 30 }); scene.add(sun, sun.target);
@@ -145,17 +145,18 @@ function go(m, s, at, wait) {
   m.position.set(x, high(x, z0), z0); m.visible = false; play(dur, wait, t => { m.visible = t > 0 || !wait; const u = sm(t) * (L.length - 1), j = Math.min(L.length - 2, Math.floor(u)), v = u - j, X = mix(L[j][0], L[j + 1][0], v), zz = mix(L[j][1], L[j + 1][1], v), h = Math.abs(Math.sin(t * N * Math.PI)) * .09; m.position.set(X, Math.max(high(X, zz), t > .96 ? at.y : -9) + h, zz); m.rotation.z = Math.sin(t * N * Math.PI) * .1; }, () => { m.rotation.z = 0; m.position.set(at.x, at.y, at.z); });
 }
 
-// ---------------------------------------------------------------- the clock: draws when something changed, or a little wind when nothing does
+// ---------------------------------------------------------------- the clock: draws when something changed; a little wind for 20 seconds after a touch, then nothing is drawn (battery)
+['pointerdown', 'keydown'].forEach(k => addEventListener(k, () => { touched = performance.now(); }, true));
 function on() { const st = $('#start'); return !!G && UI.started && (!st || st.hidden) && CH.w > 40; }
 function tick(t) {
   if (dead) return; raf = requestAnimationFrame(tick); if (document.hidden) return; if (!on()) { if (R) leave(); return; }
   const want = [CH.w, CH.h, CH.sw, G.side, isNight(), isDay(), TOP(), G.sites.length, $('#track').clientWidth, G.sites.map(x => x.lvl).join('')].join();
   try {
     if (want !== sig) { build(); sig = want; $('#chart').classList.add('i3'); sync(); dirty = shade = true; } else if (dirty) sync();
-    const busy = anims.length > 0, still = calm() || UI.fast; if (!dirty && !busy && (still || t - last < 48)) return; if (busy && t - last < 14) return;
+    const busy = anims.length > 0, still = calm() || UI.fast, wind = cl((19500 - performance.now() + touched) / 1500); if (!dirty && !busy && (still || !wind || t - last < 48)) return; if (busy && t - last < 14) return;
     const n = performance.now(); anims = anims.filter(a => { const u = (n - a.t0) / a.dur; if (u < 0) return true; a.f(Math.min(1, still ? 1 : u)); if (u >= 1 || still) { if (a.end) a.end(); return false; } return true; });
-    if (!still) { sway.value = t / 1000; waterTex.offset.set(Math.sin(t / 2600) * .06, Math.sin(t / 1900) * .035); sites.forEach(s => { if (s.guard && !busy) { s.guard.rotation.z = Math.sin(t / 1100 + s.guard.phase) * .035; s.guard.position.y = s.guard.y0 + Math.sin(t / 800 + s.guard.phase) * .012; } }); }
-    if (busy || dirty || shade) R.shadowMap.needsUpdate = true; dirty = shade = false; R.render(scene, cam); slow = slow * .9 + Math.min(200, performance.now() - n) * .1; last = t;
+    if (!still) { life += Math.min(100, t - last) * wind; sway.value = life / 1000; waterTex.offset.set(Math.sin(life / 2600) * .06, Math.sin(life / 1900) * .035); sites.forEach(s => { if (s.guard && !busy) { s.guard.rotation.z = Math.sin(life / 1100 + s.guard.phase) * .035; s.guard.position.y = s.guard.y0 + Math.sin(life / 800 + s.guard.phase) * .012; } }); }
+    if (busy || dirty || shade) R.shadowMap.needsUpdate = true; dirty = shade = false; R.render(scene, cam); if (window.GXL3) GXL3.frame(); slow = slow * .9 + Math.min(200, performance.now() - n) * .1; last = t;
   } catch (e) { console.warn('3D island off:', e); dead = true; cancelAnimationFrame(raf); leave(); }
 }
 // the table's own moments, seen in 3D: who goes where, which leaves part, which piece climbs. Times are those of travel() in ui2.js
@@ -166,6 +167,7 @@ window.travel = function (m, s, was, F) {
   hold = true; let d; try { d = travel0.apply(this, arguments); } finally { hold = false; } if (!R || !d || calm()) return d;
   const site = m.s != null && m.t !== 'beat' ? siteOfRef(m.s) : m.t === 'ans' && was.q && SITEQ[was.q.h] ? m.v : null, paid = F.pay && F.pay.length; plan = { site, wait: paid ? 300 : 0, t: paid ? 1050 : 750, fresh: site != null && was.sites[site] && !was.sites[site].tile }; dirty = true; return d;
 };
+if (window.GXL3) GXL3.run(() => { dead = true; leave(); }, () => anims.length > 0 || UI.busy);
 addEventListener('resize', () => { dirty = true; }); raf = requestAnimationFrame(tick);
 window.VG3 = { info: () => R ? { calls: R.info.render.calls, tris: R.info.render.triangles, ms: +slow.toFixed(1), geos: R.info.memory.geometries, tex: R.info.memory.textures, ratio, reliefs: Object.keys(reliefs) } : null, draw: () => R && R.render(scene, cam), get r() { return R; }, sites: () => sites, wake: () => { dirty = true; } };
 })();

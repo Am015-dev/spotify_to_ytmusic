@@ -120,8 +120,8 @@ function hlpPlan() {
   if (!myMoves().some(x => x.t === m.t && x.c === m.c && x.i === m.i && x.on === m.on && x.dir === m.dir)) return null;   // never advise an illegal move
   if (G.phase === 'play' && m.t === 'play') {
     const T = G.trick; if (G.players[T.turn].helper || ctlSeat(T.turn) !== v) return null;
-    const card = () => document.querySelector('#hand .hc[data-id="' + m.c + '"]'), slot = () => document.querySelector('.tslot[data-seat="' + v + '"]') || document.querySelector('#felt');
-    return { m, from: card, to: slot, why: () => hlpPlayWhy(v, m.c) };
+    const card = () => document.querySelector('#hand .hc[data-id="' + m.c + '"]');
+    return { m, from: card, to: card, why: () => 'Play your ' + cname(m.c) + '. ' + hlpPlayWhy(v, m.c) };   // the bubble names the card and rings it
   }
   if (G.phase === 'assign' && m.t === 'take') {
     const el = () => document.querySelector('#pool [data-key="job' + m.i + '"]');
@@ -135,7 +135,7 @@ function hlpPlan() {
 }
 function hlpSuggest() {
   const p = hlpPlan(); if (!p || !p.to || !p.to()) return null;
-  const why = p.why(); if (!why || capW(why, 15) === '') return null;
+  const why = p.why(); if (!why || capW(why, 20) === '') return null;
   return { why, key: p.m.t + ':' + (p.m.c !== undefined ? p.m.c : p.m.i !== undefined ? p.m.i : p.m.on), target: p.to, from: p.from && p.from() ? p.from : null };
 }
 // ---------------------------------------------------------------- wiring
