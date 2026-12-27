@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "ochre-horizon",
+  "title": "One map corrected",
+  "items": [
+   "Two spaces of the North Sea map were swapped; now they are as printed",
+   "All other maps and the outpost tiles were compared: no difference"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "vinegrave",
   "title": "Story cards as printed",
   "items": [
