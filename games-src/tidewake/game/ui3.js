@@ -12,11 +12,11 @@ function analyse(K,seat,m){const S=K.ships[m.s],tile=K.hands[seat][m.t];const si
   A.bad=A.st==='edge'||A.st==='mon'||A.coll;return A}
 function outcomeHTML(K,seat,m,A){const S=K.ships[m.s],who=m.s===seat?'Your junk':nm(m.s)+"'s junk";const o=[];
   if(A.st==='edge')o.push(`<span class="warn-l">This tile sends ${who.toLowerCase()==='your junk'?'you':nm(m.s)} off the edge: ${who} would sink.</span>`);
-  else if(A.st==='mon')o.push(`<span class="warn-l">This current runs into ${levName(A.mon)}: ${who} would sink.</span>`);
+  else if(A.st==='mon')o.push(`<span class="warn-l">This wake runs into ${levName(A.mon)}: ${who} would sink.</span>`);
   else if(A.st==='gate')o.push(`${who} enters the Rift Gate. It throws the junk far.`);
-  else o.push(`${who} sails ${A.n} current${A.n>1?'s':''} and stops at the flag.`);
+  else o.push(`${who} sails ${A.n} tile${A.n>1?'s':''} and stops at the flag.`);
   if(A.coll)o.push(`<span class="warn-l">Two junks would end on one wake: both sink.</span>`);
-  for(const x of A.others)o.push(x.coll?`<span class="warn-l">${nm(x.i)} also sails here and would crash.</span>`:x.st==='edge'||x.st==='mon'?`${nm(x.i)} also sails and would sink.`:`${nm(x.i)} also sails on.`);
+  for(const x of A.others)o.push(x.coll?`<span class="warn-l">${nm(x.i)==='You'?'You also sail':nm(x.i)+' also sails'} here and would crash.</span>`:x.st==='edge'||x.st==='mon'?`${nm(x.i)==='You'?'You also sail':nm(x.i)+' also sails'} and would sink.`:`${nm(x.i)==='You'?'You also sail':nm(x.i)+' also sails'} on.`);
   return o.join('<br>')}
 // the people who sail against you (painted by the owner); the Journey uses the same faces
 const FACES=[['Vey','vey'],['Brann','brann'],['Wick','wick'],['Harrow','harrow'],['Sabel','sabel'],['Osk','osk'],['Ysolde','ysolde']];
@@ -28,7 +28,7 @@ function cardBtn(c,t,o){o=o||{};const sel=o.sel;const own=o.owner;
   if(!o.up)return `<button class="hc back" disabled data-owner="${own}" data-up="0" aria-label="Hidden tile">${cardBack()}</button>`;
   if(c===GATE_ID)return `<button class="hc sp${sel?' sel':''}" data-a="card" data-t="${t}" data-owner="${own}" data-up="1" aria-label="Rift Gate"><span class="n">${t+1}</span>${gateArt()}<span class="lbl">Rift Gate</span></button>`;
   if(isCannon(c))return `<button class="hc sp${sel?' sel':''}" data-a="card" data-t="${t}" data-owner="${own}" data-up="1" aria-label="Deck Cannon"><span class="n">${t+1}</span>${cannonArt()}<span class="lbl">Deck Cannon</span></button>`;
-  return `<button class="hc${sel?' sel':''}" data-a="card" data-t="${t}" data-owner="${own}" data-up="1" aria-label="Current tile ${t+1}"><span class="n">${t+1}</span><img alt="" src="${TWKit.cardURL(BASE_PATHS[CUR_TYPE[c]],{rot:sel?o.rot:0,selected:!!sel,uid:'c'+t,size:96})}"></button>`}
+  return `<button class="hc${sel?' sel':''}" data-a="card" data-t="${t}" data-owner="${own}" data-up="1" aria-label="Tile ${t+1}"><span class="n">${t+1}</span><img alt="" src="${TWKit.cardURL(BASE_PATHS[CUR_TYPE[c]],{rot:sel?o.rot:0,selected:!!sel,uid:'c'+t,size:96})}"></button>`}
 // who may see a hand right now: the seat that holds the device (hot-seat), the one human (me vs computers); never anyone else's
 function viewSeat(){if(!G)return -1;if(NET.on)return NET.mySeat;const h=humans();if(h.length===1)return h[0];if(h.length>=2)return UI.holder;return -1}
 function mustPass(d){if(NET.on)return !!G.seats[d].human&&d!==NET.mySeat;return hotSeat()&&G.seats[d].human&&UI.holder!==d}
@@ -69,7 +69,7 @@ function placeHTML(d,K){const mv=validMoves(d);const pl=mv.filter(m=>m.a==='plac
   const rot=pl.length?`<div class="hacts"><button class="btn small" data-a="rot" data-d="-1" aria-label="Turn left" title="Turn left (Q)">&#10226; Left</button><span class="rotl">turned ${(sel.r||0)*90}&deg;</span><button class="btn small" data-a="rot" data-d="1" aria-label="Turn right" title="Turn right (R)">&#10227; Right</button></div>`:'';
   const nT=hand.length;
   UI.pinH=`<div class="pinbox"><div class="hl"><b>${multi?esc(nm(d))+"'s":'Your'} ${nT} tile${nT===1?'':'s'}</b> <span class="tiny">${pl.length?'drag one onto your junk, or turn it and Place':'choose what to do'}</span></div><div class="hand" data-hand="${d}">${hand.map((c,t)=>cardBtn(c,t,{up:true,owner:d,sel:sel&&sel.t===t,rot:sel&&sel.r})).join('')}${rot}</div><div class="row">${btn}${pas?`<button class="btn" data-a="pass">Nothing to play: pass</button>`:''}</div></div>`;
-  let h=`<div class="prompt"><h4>${multi?esc(nm(d))+': lay a current':'Your turn: lay a current'}</h4>${fr}`;
+  let h=`<div class="prompt"><h4>${multi?esc(nm(d))+': lay a tile':'Your turn: lay a tile'}</h4>${fr}`;
   if(outcome)h+=`<p style="margin:6px 0 4px">${outcome}</p>`;if(thr)h+=`<p style="margin:2px 0">${thr}</p>`;
   if(err&&A&&A.bad)h+=`<p class="warn-l" style="margin:4px 0">Not allowed: another tile is safer. You may not sink yourself while a safe move exists.</p>`;
   const cm={};for(const c of cns){const k=c.m+':'+c.s;if(!cm[k])cm[k]=c}const nc=hand.filter(isCannon).length;
@@ -118,8 +118,8 @@ function mainHTML0(){
 
 // the blocked-start rescue (rulebook: move to another free start mark on the same edge): each mark once, named like the start list
 // ("Left 3, upper mark"); UI.rl is sorted by risk only for the computer that chooses when an online timer runs out
-function markName(x,y,e){try{const pe=TWKit.portEdge(x,y,e);if(!pe)return `column ${x+1}, row ${y+1}`;const hor=pe.edge==='top'||pe.edge==='bottom';const a=pw(x,y,e),b=pw(x,y,e^1);
-  const first=hor?a[0]<b[0]:a[1]<b[1];return `${pe.edge[0].toUpperCase()+pe.edge.slice(1)} ${pe.index}, ${hor?(first?'left':'right'):(first?'upper':'lower')} mark`}catch(e){return `column ${x+1}, row ${y+1}`}}
+function markName(x,y,e){try{const pe=TWKit.portEdge(x,y,e);if(!pe)return squareName(x,y);const hor=pe.edge==='top'||pe.edge==='bottom';const a=pw(x,y,e),b=pw(x,y,e^1);
+  const first=hor?a[0]<b[0]:a[1]<b[1];const n=squareName(x,y).replace(/^the /,'');return `${n[0].toUpperCase()+n.slice(1)}, ${hor?(first?'left':'right'):(first?'upper':'lower')} mark`}catch(e){return squareName(x,y)}}
 function relocRisk(d,o){const K=knowledge(d),hand=K.hands[d]||[];const B=Object.assign({},K,{ships:K.ships.map(s=>Object.assign({},s))});const S=B.ships[d];S.x=o.d.x;S.y=o.d.y;S.e=o.d.e;S.on=null;
   let best=1;for(let t=0;t<hand.length;t++){if(!isCur(hand[t]))continue;for(let r=0;r<4;r++){const h=hypo(B,S,hand[t],r);if(h.dead.includes(d))continue;const S2=h.B.ships[d];if(!S2.alive||S2.x==null)continue;const v=sinkRisk(h.B,d,null,600);if(v<best)best=v}}return best}
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.rlmore'))UI.rlOpen=e.target.open?UI.rlKey:null},true);   // an opened list stays open when the card is drawn again

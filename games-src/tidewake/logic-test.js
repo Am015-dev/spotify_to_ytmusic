@@ -79,7 +79,7 @@ R('base','Two ships cannot start on the same start mark, and a start is never of
 S('B. Turn structure');
 R('base','A turn is, in order: roll both dice (leviathans may move), place a tile in front of your ship, move your ship, draw back to 3.',()=>{
   mk(3);rig({cur:2,ships:[{x:2,y:0,e:0},{x:5,y:2,e:2},{x:5,y:3,e:2}],hands:[[1,5,6]]});startTurn(0,[1,1]);eq(X.G.cur,0);eq(X.G.step,'act');place(1,0);
-  const t=X.G.log.map(l=>l.t).reverse();const iT=t.findIndex(s=>/^Turn \d+: Crimson/.test(s)),iR=t.findIndex((s,i)=>i>iT&&/rolls/.test(s)),iP=t.findIndex((s,i)=>i>iT&&/lays a current/.test(s));
+  const t=X.G.log.map(l=>l.t).reverse();const iT=t.findIndex(s=>/^Turn \d+: Crimson/.test(s)),iR=t.findIndex((s,i)=>i>iT&&/rolls/.test(s)),iP=t.findIndex((s,i)=>i>iT&&/lays a tile/.test(s));
   ok(iT>=0&&iR>iT&&iP>iR,'turn start, then roll, then place',[iT,iR,iP]);eq(state(0),{x:2,y:1,e:1,on:[2,0]},'moved after placing');eq(X.G.hands[0].length,3,'drew back to 3');eq(X.G.cur,1,'next player')});
 R('base','Monsters move only when the two dice total 6, 7 or 8.',()=>{for(let t=2;t<=12;t++){mk(2);rig();const a=Math.min(6,t-1),b=t-a;X.G.ag=[];DQ=[a,b];E.AG.roll({});const moved=X.G.ag.some(x=>x.h==='monList');eq(moved,t>=6&&t<=8,'total '+t);eq(X.G.dice,[a,b])}});
 R('base','You place a tile on the open square in front of your ship (the square it faces), turned any way; the tile then stays there.',()=>{
