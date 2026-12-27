@@ -1,0 +1,41 @@
+/* The journey map as a model (?look=3d): the drawn place of place.js, raised and lit. Every house, tree and hill keeps its own drawing and its place; it only gets
+   a body, a light side and a shadow. Drawn ONCE for every opening of the map and laid under the stops, signs and figures, which stay as they are.
+   No WebGL or any fault: the drawn map stays. */
+(function () { 'use strict';
+  // two pictures in (the colours; how high everything stands, white = high), one out: the same place as a model, lit from the top left, with shadows that fall
+  var LIT = ['precision highp float; varying vec2 vUv; uniform sampler2D pic; uniform sampler2D hgt; uniform vec2 px; uniform float high; uniform float gloss; uniform float cut;',
+    'float H(vec2 p){ float a=texture2D(hgt,p).r, b=textureLod(hgt,p,2.2).r, c=textureLod(hgt,p,3.6).r; a*=smoothstep(cut,cut*1.6+.001,a); return a*clamp(.25+.45*b/max(a,.02)+.4*c/max(a,.02),0.,1.); }',   // full in the middle, rounded towards every edge
+    'void main(){ float h=H(vUv); vec2 e=px*1.6; vec3 n=normalize(vec3((H(vUv-vec2(e.x,0.))-H(vUv+vec2(e.x,0.)))*high,(H(vUv-vec2(0.,e.y))-H(vUv+vec2(0.,e.y)))*high,3.2));',
+    ' vec3 l=normalize(vec3(-.55,.62,.62)); float d=max(0.,dot(n,l)), sh=0.; for(int i=1;i<=30;i++){ float t=float(i)*high*.055; vec2 q=vUv+vec2(-.66,.75)*t*px; sh=max(sh,smoothstep(0.,.1,H(q)-h-t*.66/high)*(1.-float(i)/42.)); }',
+    ' float ao=clamp((textureLod(hgt,vUv,4.).r-h)*1.1,0.,.3); vec3 c=pow(texture2D(pic,vUv).rgb,vec3(2.2)); float s=pow(max(0.,dot(reflect(-l,n),vec3(0.,0.,1.))),26.)*gloss*step(.05,h);',
+    ' c*=(.5+.82*d*(1.-.62*sh))*(1.-ao)*mix(vec3(1.),vec3(.9,.94,1.08),sh*.8); c+=s*(1.-sh)*vec3(1.,.95,.85); gl_FragColor=vec4(pow(c,vec3(1./2.2))+(fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5)-.5)/120.,1.); }'].join('\n');
+  function lit(R, pic, hgt, high, gloss, cut) {
+    var tx = function (c) { var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t; }, a = tx(pic), b = tx(hgt), g = new THREE.PlaneGeometry(2, 2), s = new THREE.Scene(), c = document.createElement('canvas'); c.width = pic.width; c.height = pic.height;
+    var m = new THREE.ShaderMaterial({ uniforms: { pic: { value: a }, hgt: { value: b }, px: { value: new THREE.Vector2(1 / pic.width, 1 / pic.height) }, high: { value: high }, gloss: { value: gloss }, cut: { value: cut || 0 } }, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: LIT, depthTest: false }), q = new THREE.Mesh(g, m); q.frustumCulled = false; s.add(q);
+    R.setSize(pic.width, pic.height, false); R.render(s, new THREE.Camera()); c.getContext('2d').drawImage(R.domElement, 0, 0); [a, b, g, m].forEach(function (o) { o.dispose(); }); return c;
+  }
+  var kept = null, turn = 0, NS = 'http://www.w3.org/2000/svg';
+  var FILT = '<defs>' + [0, 1, 2].map(function (k) { var a = .16, b = .5 + k * .11; return '<filter id="h3' + k + '" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feColorMatrix values="' + [0, 0, 0].map(function () { return a * .3 + ' ' + a * .6 + ' ' + a * .1 + ' 0 ' + b; }).join(' ') + ' 0 0 0 1 0"/><feComponentTransfer><feFuncA type="linear" slope="4" intercept="-1.6"/></feComponentTransfer></filter>'; }).join('') + '</defs>';   // faint painted shadows have no height
+  function raster(svg, w, h) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(i, 0, 0, w, h); URL.revokeObjectURL(i.src); ok(c); }; i.onerror = no; i.src = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); }); }
+  function still(svg) { var L = []; for (var e = svg.firstElementChild; e && !/gxj-(bossfig|stop|me)/.test(e.getAttribute('class') || ''); e = e.nextElementSibling) L.push(e); return L; }   // ground, scenery and road: all that never moves
+  function lay(svg, L, P) { var at = L[L.length - 1].nextSibling, road = svg.querySelector('.gxj-road'); P.forEach(function (p) { var i = document.createElementNS(NS, 'image'); i.setAttribute('href', p.src); ['x', 'y', 'width', 'height'].forEach(function (k, j) { i.setAttribute(k, p.box[j]); }); i.setAttribute('preserveAspectRatio', 'none'); i.setAttribute('class', 'map3'); svg.insertBefore(i, at); });
+    L.forEach(function (e) { if (e !== road) e.style.display = 'none'; }); if (road) { [].forEach.call(road.children, function (e) { e.style.display = 'none'; }); svg.insertBefore(road, at); } }   // the road stays in place for my piece, which draws its way as it walks
+  function raise() {
+    var map = document.querySelector('.gxj-map'), svg = map && map.querySelector('.gxj-svg'); if (!svg || svg.querySelector('.map3')) return; var L = still(svg), me = ++turn; if (!L.length) return;
+    var m = svg.getScreenCTM(), r = map.getBoundingClientRect(), vb = svg.viewBox.baseVal, tall = map.classList.contains('tall'), x0 = (r.left - m.e) / m.a, x1 = (r.right - m.e) / m.a, y0 = tall ? 0 : (r.top - m.f) / m.d, y1 = tall ? vb.height : (r.bottom - m.f) / m.d;
+    var k = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1)) * m.a; if (!tall) k = Math.min(k, 2600 / (x1 - x0));
+    var road = svg.querySelector('.gxj-road'), css = function (e, f) { var q = getComputedStyle(e); return '<path d="' + e.getAttribute('d') + '" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="' + (f || q.stroke) + '" stroke-width="' + q.strokeWidth + '"' + (q.strokeDasharray !== 'none' ? ' stroke-dasharray="' + q.strokeDasharray + '"' : '') + '/>'; };
+    var S = new XMLSerializer(), tag = L.map(function (e) { return e === road ? [].map.call(e.children, function (c) { return css(c); }).join('') : S.serializeToString(e); }), key = [tag.join('').length, tag[tag.indexOf(tag[tag.length - 1])].length, road && road.innerHTML, x0, x1, y0, y1, k].join('|');
+    if (kept && kept.key === key) return lay(svg, L, kept.P);
+    var n = 0, up = L.map(function (e) { if (e === road) return [].map.call(e.children, function (c, i) { return css(c, ['#5a5a5a', '#4a4a4a', '#747474'][Math.min(2, i)]); }).join(''); if (e.tagName !== 'g') return ''; return '<g filter="url(#h3' + n++ % 3 + ')">' + S.serializeToString(e) + '</g>'; }).join('');
+    var step = 1300, M = 48, jobs = [], y; for (y = y0; y < y1 - 1; y += step) jobs.push([x0, y, x1 - x0, Math.min(step, y1 - y)]);
+    var R = null, P = [], done = Promise.resolve();
+    jobs.forEach(function (b) { done = done.then(function () { if (me !== turn) throw 0; var w = Math.round((b[2] + 2 * M) * k), h = Math.round((b[3] + 2 * M) * k), head = '<svg xmlns="' + NS + '" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + w + '" height="' + h + '" viewBox="' + [b[0] - M, b[1] - M, b[2] + 2 * M, b[3] + 2 * M].join(' ') + '">';
+        return Promise.all([raster(head + tag.join('') + '</svg>', w, h), raster(head + FILT + '<rect x="-9999" y="-9999" width="29999" height="29999"/>' + up + '</svg>', w, h)]).then(function (c) {
+          if (!R) R = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); R.outputColorSpace = THREE.LinearSRGBColorSpace; R.setPixelRatio(1); var o = lit(R, c[0], c[1], 26 * k, .12), q = document.createElement('canvas'), z = Math.round(M * k); q.width = w - 2 * z; q.height = h - 2 * z; q.getContext('2d').drawImage(o, -z, -z);
+          return new Promise(function (ok) { q.toBlob(function (f) { P.push({ src: URL.createObjectURL(f), box: [b[0], b[1], b[2], b[3] + .4] }); ok(); }, 'image/webp', .93); }); }); }); });
+    done.then(function () { if (me !== turn || !svg.isConnected) return P.forEach(function (p) { URL.revokeObjectURL(p.src); }); if (kept) kept.P.forEach(function (p) { URL.revokeObjectURL(p.src); }); kept = { key: key, P: P }; lay(svg, L, P); }).catch(function (e) { if (e) console.warn('map stays drawn:', e); }).then(function () { if (R) { R.dispose(); R.forceContextLoss(); } });
+  }
+  if (!window.GXJ || !window.THREE) return; var map0 = GXJ.map; GXJ.map = function () { var r = map0.apply(this, arguments); try { raise(); } catch (e) { console.warn('map stays drawn:', e); } return r; };
+  if (document.querySelector('.gxj-map')) raise();
+})();

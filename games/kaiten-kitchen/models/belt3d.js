@@ -34,7 +34,7 @@ var DISH3D = {
 var BELT3D = { on: false, dead: false, calls: 0, tris: 0, stats: function () { return { on: BELT3D.on, calls: BELT3D.calls, tris: BELT3D.tris, pr: K3.r ? K3.r.getPixelRatio() : 0, ms: Math.round(K3.ms || 0) }; } };
 var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
 (function () {
-  var FOV = 21, TILT = 50 * Math.PI / 180, S = Math.sin(TILT), C = Math.cos(TILT), LEAN = -27 * Math.PI / 180, CAP = 90;
+  var FOV = 21, TILT = 57 * Math.PI / 180, S = Math.sin(TILT), C = Math.cos(TILT), LEAN = -27 * Math.PI / 180, CAP = 90;
   var H = { table: 0, seat: 12, belt: 22, stage: 74 };   // how high things stand, in px
   var root = document.documentElement, V = function (x, y, z) { return new THREE.Vector3(x, y, z); };
 
@@ -58,6 +58,12 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
       for (var j = 0; j < 26; j++) { x.strokeStyle = 'hsla(18,45%,' + (rnd(i * 50 + j) > .5 ? l - 7 : l + 5) + '%,.35)'; x.lineWidth = 1 + rnd(j) * 1.6; var yy = y + rnd(i * 9 + j * 3) * h / n, b = rnd(j + i) * 7 - 3; x.beginPath(); x.moveTo(0, yy); x.bezierCurveTo(w * .3, yy + b, w * .7, yy - b, w, yy); x.stroke(); }
       x.fillStyle = 'rgba(24,9,4,.75)'; x.fillRect(0, y, w, 3);
     }
+  }
+  function belt6(x, w, h) {   // six links, each with one of the painted dishes of today's belt, pale like an old print: the belt is never a bare grey field
+    var im = PX.img.belt, l = w / 6; for (var i = 0; i < 6; i++) { x.save(); x.beginPath(); x.rect(i * l, 0, l, h); x.clip(); x.translate(i * l, 0); slats(x, l, h); x.restore(); }
+    if (!im) return; var q = im.height / 256, c = document.createElement('canvas'), y = c.getContext('2d'); c.width = c.height = 128; x.globalAlpha = .2;
+    [170, 490, 782, 1072, 1378, 1700].forEach(function (m, i) { y.globalCompositeOperation = 'source-over'; y.clearRect(0, 0, 128, 128); y.drawImage(im, (m - 128) * q, 4 * q, 256 * q, 248 * q, 0, 2, 128, 124); y.globalCompositeOperation = 'destination-in'; var g = y.createRadialGradient(64, 64, 30, 64, 64, 62); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); y.fillStyle = g; y.fillRect(0, 0, 128, 128); x.drawImage(c, i * l + l * .12 - (i % 2 ? 0 : l * .1), h * (i % 2 ? .54 : .1), l * .72, l * .72); });
+    x.globalAlpha = 1;
   }
   function slats(x, w, h) {   // one link of the belt: the crescent plates that turn with it, moving to the left
     x.fillStyle = '#4b4540'; x.fillRect(0, 0, w, h);
@@ -126,7 +132,7 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
       PX.cv.parentNode.insertBefore(cv, PX.cv); K3.cv = cv;
       var s = K3.scene = new THREE.Scene(); s.background = new THREE.Color('#3a2016'); K3.cam = new THREE.PerspectiveCamera(FOV, 1, 50, 9000);
       s.add(new THREE.HemisphereLight('#fff6ea', '#b98f70', 2.1)); var sun = K3.sun = new THREE.DirectionalLight('#fff0d8', 1.9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.normalBias = 1.5; sun.shadow.bias = -.0006; s.add(sun, sun.target);
-      K3.tx = { planks: canvasTex(1024, 512, planks, 1), slats: canvasTex(128, 256, slats, 1), metal: canvasTex(128, 128, metal) };
+      K3.tx = { planks: canvasTex(1024, 512, planks, 1), slats: canvasTex(768, 256, belt6, 1), metal: canvasTex(128, 128, metal) };
       var ct = K3.tx.cloth = new THREE.Texture(PX.img.counter); ct.colorSpace = THREE.SRGBColorSpace; ct.wrapS = THREE.MirroredRepeatWrapping; ct.anisotropy = 8; ct.needsUpdate = true;
       K3.room = new THREE.Group(); s.add(K3.room); K3.dish = {};
       var steel = K3.steel = new THREE.MeshMatcapMaterial({ matcap: K3.tx.metal });
@@ -156,13 +162,13 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
     // the belt runs right through, from the previous diner to the next
     var B = PX.beltR, Z = PX.beltZ; if (B) {
       var zb = spot(w / 2, B.y + 10, H.belt).z, ze = spot(w / 2, B.y + B.h - 4, H.belt).z, r = Math.max(7, Math.min(13, w / 90));
-      K3.link = (ze - zb) * .3; sheet(-wide, wide, H.belt, zb, ze, L({ map: K3.tx.slats }), 2 * wide / K3.link, 1);
+      K3.link = (ze - zb) * 3; sheet(-wide, wide, H.belt, zb, ze, L({ map: K3.tx.slats }), 2 * wide / K3.link, 1);
       [zb - r * .5, ze + r * .5].forEach(function (z) {   // red lacquer sides with a steel rail on top
         box(-wide, wide, 0, H.belt + 2, z - r * .7, z + r * .7, L({ color: '#a03423' })); var o = new THREE.Mesh(new THREE.CylinderGeometry(r * .42, r * .42, 2 * wide, 12).rotateZ(Math.PI / 2), K3.steel); o.position.set(0, H.belt + 3, z); o.castShadow = true; K3.room.add(o);
       });
     }
     PX.seats.forEach(function (o, s) {
-      var R = o.ctr; if (!R) return; var A = spot(R.x + R.w / 2, R.y + 3, H.seat), E = spot(R.x + R.w / 2, R.y + R.h - 9, H.seat), k = A.k * .3 + E.k * .7, x = A.x / A.k * k, hw = R.w / 2 * k, col = pcol(s).c, d = E.z - A.z;
+      var R = o.ctr; if (!R) return; var A = spot(R.x + R.w / 2, R.y + 3, H.seat), E = spot(R.x + R.w / 2, R.y + R.h - (s === viewSeat() ? 20 : 9), H.seat), k = A.k * .3 + E.k * .7, x = A.x / A.k * k, hw = R.w / 2 * k, col = pcol(s).c, d = E.z - A.z;
       var wood = L({ color: '#7a4a2b' }), top = L({ map: K3.tx.cloth, color: '#e6dccd', emissive: '#fff0d6', emissiveIntensity: .16 }); sheet(x - hw, x + hw, H.seat, A.z, E.z, top, 2 * hw / (d * 4), 1, s * .37);
       var me = o.me = s === viewSeat(), lip = L({ color: col, emissive: col, emissiveIntensity: .25 }); box(x - hw - 5, x + hw + 5, 0, H.seat + 3, E.z, E.z + 8, lip); box(x - hw - 5, x + hw + 5, 0, H.seat + 5, A.z - 6, A.z, wood);
       box(x - hw - 6, x - hw, 0, H.seat + 5, A.z, E.z, wood); box(x + hw, x + hw + 6, 0, H.seat + 5, A.z, E.z, wood);
@@ -177,6 +183,7 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
     var o = K3.dish[ty]; if (o) return o; var d = DISH3D[ty], im = PX.img[ty]; if (!d || !im) return null;
     var pt = emptyPlate(ty, im), ft = new THREE.Texture(im); ft.colorSpace = THREE.SRGBColorSpace; ft.anisotropy = 4; ft.needsUpdate = true;
     o = K3.dish[ty] = { p: inst(plateShape(d), new THREE.MeshPhongMaterial({ map: pt, specular: '#5a5248', shininess: 60, side: THREE.DoubleSide }), CAP), f: inst(foodShape(d), new THREE.MeshLambertMaterial({ map: ft, emissive: '#fff', emissiveMap: ft, emissiveIntensity: .3 }), CAP) };
+    if (ty === 'pudding') { var pale = function (m) { return new THREE.MeshLambertMaterial({ map: m, transparent: true, opacity: .42, depthWrite: false }); }; o.gp = inst(plateShape(d), pale(pt), 8, 0); o.gf = inst(foodShape(d), pale(ft), 8, 0); o.gf.renderOrder = 1; }   // the place of a dish nobody has yet: the whole custard, pale
     return o;
   }
   var MX = null, Q0 = null, QQ = null, VP = null, VS = null, CO = null;
@@ -184,13 +191,15 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
   // a dish in the square box x, y, d (px) at height h; up lifts it off the ground there
   function dish(ty, x, y, d, h, o) {
     o = o || {}; var p = spot(x + d / 2, y + d * .6, h + (o.up || 0)), s = d * .5 * p.k * (o.s == null ? 1 : o.s), D = dishOf(ty); if (!D || s < 1) return; var tint = o.dim ? '#b9b1a6' : '#ffffff', py = p.y + s * (o.rise || 0);
+    if (o.ghost) { put(D.gp, p.x, py, p.z, s); put(D.gf, p.x, py, p.z, s); return; }
     put(D.p, p.x, py, p.z, s, o.yaw, tint); if (!o.bare) put(D.f, p.x, py, p.z, s, o.yaw, tint);
-    if (soyOn && !o.bare) { var a = s * .8; put(K3.dotW, p.x + a, py + s * .42, p.z - a * .55, s, 0); put(K3.dot, p.x + a, py + s * .42 + s * .02, p.z - a * .55 + s * .02, s, 0, SOY_TAGS[ty.replace('-nigiri', '')]); }
+    if (soyOn && !o.bare && !o.nodot) { var a = s * (o.left ? -.8 : .8), b = s * .62; put(K3.dotW, p.x + a, py + s * .3, p.z - b, s, 0); put(K3.dot, p.x + a, py + s * .32, p.z - b + s * .02, s, 0, SOY_TAGS[ty.replace('-nigiri', '')]); }
   }
   function lid(x, y, d, h, up, s) { var p = spot(x + d / 2, y + d * .62, h); put(K3.lid, p.x, p.y + (up || 0) * d, p.z, d * .47 * p.k * (s == null ? 1 : s), 0, 0); }
 
+  function each(k, f) { ['p', 'f', 'gp', 'gf'].forEach(function (q) { if (K3.dish[k][q]) f(K3.dish[k][q]); }); }
   function fill(now) {
-    var B = PX.B, k, i; for (k in K3.dish) { K3.dish[k].p.count = K3.dish[k].f.count = 0; } K3.lid.count = K3.dot.count = K3.dotW.count = 0;
+    var B = PX.B, k, i; for (k in K3.dish) { each(k, function (m) { m.count = 0; }); } K3.lid.count = K3.dot.count = K3.dotW.count = 0;
     var st = document.getElementById('stage'), dx = 0, R = K3.ride;
     if (R) { var u = Math.min(1, (now - R.t0) / R.ms), e = R.out ? u * u : u * (2 - u); dx = R.out ? -R.d * e : R.d * (1 - e); K3.bx = R.b0 - R.d * e; if (u >= 1 && !R.out) { K3.ride = null; root.classList.remove('k3ride'); } }
     PX.objs.forEach(function (o) {
@@ -199,8 +208,8 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
         var kk = R ? spot(PX.w / 2, o.y + o.w * .56, H.belt).k : 1, x = o.x + dx / kk; if (x < -o.w * 2 || x > K3.w + o.w * 2) return;
         if (o.back) { dish('soy', x, o.y, o.w, H.belt, { bare: 1 }); lid(x, o.y, o.w, H.belt); } else dish(o.type, x, o.y, o.w, H.belt, { up: 26 * (o.lift || 0), dim: o.locked && !R });
       } else if (o.kind === 'plate') {
-        if (o.vis === 0) return; if (o.dim) { dish('pudding', o.x, o.y, o.w, H.seat, { bare: 1, dim: 1, s: .8 }); return; } var ty = o.type === 'wasabi' && o.on ? 'wasabi-nigiri' : o.type, n = Math.max(1, o.layers - (o.hideTop ? 1 : 0)), d = o.w, step = (d < 46 ? .42 : .68) * d, sc = (o.s == null ? 1 : o.s) * (o.a == null ? 1 : o.a);
-        for (var j = 0; j < n; j++) if (o.dishes) dish(o.dishes[Math.min(j, o.dishes.length - 1)], o.x + j * step, o.y, d, H.seat, { s: sc, rise: j * .1 }); else dish(ty, o.x + j * 1.5, o.y + d * .06, d * .97, H.seat, { s: sc, rise: j * .16, bare: j < n - 1 });
+        if (o.vis === 0) return; if (o.dim) { dish('pudding', o.x, o.y, o.w, H.seat, { ghost: 1 }); return; } var ty = o.type === 'wasabi' && o.on ? 'wasabi-nigiri' : o.type, n = Math.max(1, o.layers - (o.hideTop ? 1 : 0)), d = o.w, step = (d < 46 ? .42 : .68) * d, sc = (o.s == null ? 1 : o.s) * (o.a == null ? 1 : o.a);
+        for (var j = 0; j < n; j++) if (o.dishes) dish(o.dishes[Math.min(j, o.dishes.length - 1)], o.x + j * step, o.y + (n > 2 ? (j % 2 ? .13 : -.09) * d : 0), d, H.seat, { s: sc, rise: j * .07, nodot: j > 0, left: n > 1 }); else dish(ty, o.x + j * 1.5, o.y + d * .06, d * .97, H.seat, { s: sc, rise: j * .16, bare: j < n - 1, left: n > 1 });
       }
     });
     // covered picks beside the trays
@@ -210,13 +219,13 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
       var hosts = st.querySelectorAll('.pod'); for (i = 0; i < hosts.length; i++) {
         var ks = K3.pods[i]; if (!ks) continue; var ds = hosts[i].querySelectorAll('.sdish'), host = hosts[i].querySelector('.shost'), cov = !!hosts[i].querySelector('.kk-cloche'), done = hosts[i].classList.contains('done');
         if (done && !K3.up[i]) K3.up[i] = now; var lv = K3.up[i] ? pxRM() ? 1 : Math.min(1, (now - K3.up[i]) / 520) : 0, away = host.style.visibility === 'hidden';
-        for (var c = 0; c < ds.length; c++) { var b = ds[c].getBoundingClientRect(); if (!b.width) continue; var bx = b.left - B.left, by = b.top - B.top; if (cov && !K3.up[i]) dish('soy', bx, by, b.width, H.stage, { bare: 1 }); else if (!away) dish(ks[c], bx, by, b.width, H.stage); if (cov && lv < 1) lid(bx + b.width * .06, by + b.width * .12, b.width * .88, H.stage, lv * (1.6 - lv) * .95, lv < .6 ? 1 : 1 - (lv - .6) / .4); }
-        var cur = hosts[i].classList.contains('cur'); if (cur) K3.now = ks;
+        for (var c = 0; c < ds.length; c++) { var b = ds[c].getBoundingClientRect(); if (!b.width) continue; var bx = b.left - B.left, by = b.top - B.top; if (cov && !K3.up[i]) dish('soy', bx, by, b.width, H.stage, { bare: 1 }); else if (!away) dish(ks[c], bx, by, b.width, H.stage, { nodot: cov && lv < .9 }); if (cov && lv < 1) lid(bx + b.width * .06, by + b.width * .12, b.width * .88, H.stage, lv * (1.6 - lv) * .95, lv < .6 ? 1 : 1 - (lv - .6) / .4); }
+        hosts[i].classList.toggle('k3name', !cov || lv >= .9); var cur = hosts[i].classList.contains('cur'); if (cur) K3.now = ks;
       }
       var fl = document.querySelector('.flyc.serve'); if (fl && K3.now) for (i = 0; i < fl.children.length; i++) { var q = fl.children[i].getBoundingClientRect(); dish(K3.now[i], q.left - B.left, q.top - B.top, q.width, H.stage + 24); }
     }
     var dr = document.getElementById('dragc'); if (dr) { var g = dr.getBoundingClientRect(), hid = document.querySelector('#belt .hc.dragging'); if (hid) dish(tkey(+hid.dataset.id), g.left - B.left, g.top - B.top, g.width, H.belt + 60); }
-    var all = [K3.lid, K3.dot, K3.dotW]; for (k in K3.dish) all.push(K3.dish[k].p, K3.dish[k].f);
+    var all = [K3.lid, K3.dot, K3.dotW]; for (k in K3.dish) each(k, function (m) { all.push(m); });
     all.forEach(function (m) { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
   }
   function draw() {
@@ -242,7 +251,7 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
   }
   function ride(out, ms, cards) { if (!ANIM || pxRM()) { K3.ride = null; return 0; } K3.ride = { out: out, t0: performance.now(), ms: ms, d: spot(K3.w, PX.beltR ? PX.beltR.y + PX.beltR.h / 2 : K3.h / 2, H.belt).x * 2.3, b0: K3.bx, cards: cards }; root.classList.add('k3ride'); PX.dirty = true; return ms; }
   pxSync = function () {
-    if (!PX.on || !G || !UI.started || BELT3D.dead || G.phase === 'over') { if (BELT3D.on) shut(); return S0.sync(); }
+    if (!PX.on || !G || !UI.started || BELT3D.dead) { if (BELT3D.on) shut(); return S0.sync(); }
     if (!open()) return S0.sync(); place(); var ent = UI.pxEnter || ''; S0.sync(); PX.belt.visible = false; PX.handMask.clear(); PX.handMask.rect(0, 0, 1, 1).fill(0xffffff);
     PX.seats.forEach(function (o) { o.choose = false; });
     if (ent) { PX.objs.forEach(function (o) { if (o.kind === 'card' && !o.detached) { o.x = o.tx; o.y = o.ty; o.w = o.tw; o.delay = o.flip = o.rot = 0; o.a = 1; } }); ride(false, 750 * pace()); }
@@ -269,11 +278,55 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
     + 'html.k3d #tbl .seat.me{transform:translateY(var(--k3z,0px))}html.k3d #beltz{transform:translateY(var(--k3m,0px))}'
     + 'html.k3d .seat,html.k3d .seat.me,html.k3d .seat.me.choose{background:transparent!important;box-shadow:none!important;border-color:transparent!important}'
     + 'html.k3d #stage{background:none!important;height:var(--k3w)!important}html.k3d #stage .sdish>*,html.k3d #stage .kk-cloche,html.k3d .flyc.serve>*,html.k3d #dragc>*{visibility:hidden!important}'
-    + 'html.k3d .slot .sbox:not(.two)>*{visibility:hidden}html.k3d .grp.shelf{background:none!important}html.k3d:not(.ph) .seat.me:not(.wrap) .ctr{flex-wrap:nowrap}html.k3d #belt:not(.two) .hc .gn{top:-30px}html.k3d #belt:not(.two) .hc .hl{top:76%!important}html.k3d.ph #belt.few{align-items:center!important;align-content:center!important}html.k3d.ph #toast{top:52px!important;bottom:auto!important}'
+    + 'html.k3d #stage .pod:not(.k3name) .slab{visibility:hidden}html.k3d .slot .sbox:not(.two)>*{visibility:hidden}html.k3d .grp.shelf{background:none!important}html.k3d:not(.ph) .seat.me:not(.wrap) .ctr{flex-wrap:nowrap}html.k3d #belt:not(.two) .hc .gn{top:-30px}html.k3d #belt:not(.two) .hc .hl{top:76%!important}html.k3d.ph #belt.few{align-items:center!important;align-content:center!important}html.k3d.ph #toast{top:52px!important;bottom:auto!important}'
     + 'html.k3ride .hc .hl,html.k3ride .hc .gn,html.k3ride .hc .rc{opacity:0;transition:none!important}html.k3ride #belt{pointer-events:none}html.k3d #rs:not(.kkfin) .rsbox.bar{transform:translateY(var(--k3n,0px))}html.k3d #bd:has(#stage) #belt .hc{visibility:hidden}'
+    + 'html.k3d.kkend #bd .grp .pl>svg{visibility:hidden!important}html.k3d.kkend .ctr{background:none!important;border-color:transparent!important}html.k3d.kkend #beltz{background:none!important;border-color:transparent!important}'
     + 'html.k3d .slot .st{background:#fff8e6;color:#1f5a28;border-radius:7px;padding:0 5px}';
   document.head.appendChild(css);
   addEventListener('pagehide', function () { if (BELT3D.on) shut(); });
   pxDirty();
+})();
+
+;
+/* The journey map as a model (?look=3d): the drawn place of place.js, raised and lit. Every house, tree and hill keeps its own drawing and its place; it only gets
+   a body, a light side and a shadow. Drawn ONCE for every opening of the map and laid under the stops, signs and figures, which stay as they are.
+   No WebGL or any fault: the drawn map stays. */
+(function () { 'use strict';
+  // two pictures in (the colours; how high everything stands, white = high), one out: the same place as a model, lit from the top left, with shadows that fall
+  var LIT = ['precision highp float; varying vec2 vUv; uniform sampler2D pic; uniform sampler2D hgt; uniform vec2 px; uniform float high; uniform float gloss; uniform float cut;',
+    'float H(vec2 p){ float a=texture2D(hgt,p).r, b=textureLod(hgt,p,2.2).r, c=textureLod(hgt,p,3.6).r; a*=smoothstep(cut,cut*1.6+.001,a); return a*clamp(.25+.45*b/max(a,.02)+.4*c/max(a,.02),0.,1.); }',   // full in the middle, rounded towards every edge
+    'void main(){ float h=H(vUv); vec2 e=px*1.6; vec3 n=normalize(vec3((H(vUv-vec2(e.x,0.))-H(vUv+vec2(e.x,0.)))*high,(H(vUv-vec2(0.,e.y))-H(vUv+vec2(0.,e.y)))*high,3.2));',
+    ' vec3 l=normalize(vec3(-.55,.62,.62)); float d=max(0.,dot(n,l)), sh=0.; for(int i=1;i<=30;i++){ float t=float(i)*high*.055; vec2 q=vUv+vec2(-.66,.75)*t*px; sh=max(sh,smoothstep(0.,.1,H(q)-h-t*.66/high)*(1.-float(i)/42.)); }',
+    ' float ao=clamp((textureLod(hgt,vUv,4.).r-h)*1.1,0.,.3); vec3 c=pow(texture2D(pic,vUv).rgb,vec3(2.2)); float s=pow(max(0.,dot(reflect(-l,n),vec3(0.,0.,1.))),26.)*gloss*step(.05,h);',
+    ' c*=(.5+.82*d*(1.-.62*sh))*(1.-ao)*mix(vec3(1.),vec3(.9,.94,1.08),sh*.8); c+=s*(1.-sh)*vec3(1.,.95,.85); gl_FragColor=vec4(pow(c,vec3(1./2.2))+(fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5)-.5)/120.,1.); }'].join('\n');
+  function lit(R, pic, hgt, high, gloss, cut) {
+    var tx = function (c) { var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t; }, a = tx(pic), b = tx(hgt), g = new THREE.PlaneGeometry(2, 2), s = new THREE.Scene(), c = document.createElement('canvas'); c.width = pic.width; c.height = pic.height;
+    var m = new THREE.ShaderMaterial({ uniforms: { pic: { value: a }, hgt: { value: b }, px: { value: new THREE.Vector2(1 / pic.width, 1 / pic.height) }, high: { value: high }, gloss: { value: gloss }, cut: { value: cut || 0 } }, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: LIT, depthTest: false }), q = new THREE.Mesh(g, m); q.frustumCulled = false; s.add(q);
+    R.setSize(pic.width, pic.height, false); R.render(s, new THREE.Camera()); c.getContext('2d').drawImage(R.domElement, 0, 0); [a, b, g, m].forEach(function (o) { o.dispose(); }); return c;
+  }
+  var kept = null, turn = 0, NS = 'http://www.w3.org/2000/svg';
+  var FILT = '<defs>' + [0, 1, 2].map(function (k) { var a = .16, b = .5 + k * .11; return '<filter id="h3' + k + '" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feColorMatrix values="' + [0, 0, 0].map(function () { return a * .3 + ' ' + a * .6 + ' ' + a * .1 + ' 0 ' + b; }).join(' ') + ' 0 0 0 1 0"/><feComponentTransfer><feFuncA type="linear" slope="4" intercept="-1.6"/></feComponentTransfer></filter>'; }).join('') + '</defs>';   // faint painted shadows have no height
+  function raster(svg, w, h) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(i, 0, 0, w, h); URL.revokeObjectURL(i.src); ok(c); }; i.onerror = no; i.src = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); }); }
+  function still(svg) { var L = []; for (var e = svg.firstElementChild; e && !/gxj-(bossfig|stop|me)/.test(e.getAttribute('class') || ''); e = e.nextElementSibling) L.push(e); return L; }   // ground, scenery and road: all that never moves
+  function lay(svg, L, P) { var at = L[L.length - 1].nextSibling, road = svg.querySelector('.gxj-road'); P.forEach(function (p) { var i = document.createElementNS(NS, 'image'); i.setAttribute('href', p.src); ['x', 'y', 'width', 'height'].forEach(function (k, j) { i.setAttribute(k, p.box[j]); }); i.setAttribute('preserveAspectRatio', 'none'); i.setAttribute('class', 'map3'); svg.insertBefore(i, at); });
+    L.forEach(function (e) { if (e !== road) e.style.display = 'none'; }); if (road) { [].forEach.call(road.children, function (e) { e.style.display = 'none'; }); svg.insertBefore(road, at); } }   // the road stays in place for my piece, which draws its way as it walks
+  function raise() {
+    var map = document.querySelector('.gxj-map'), svg = map && map.querySelector('.gxj-svg'); if (!svg || svg.querySelector('.map3')) return; var L = still(svg), me = ++turn; if (!L.length) return;
+    var m = svg.getScreenCTM(), r = map.getBoundingClientRect(), vb = svg.viewBox.baseVal, tall = map.classList.contains('tall'), x0 = (r.left - m.e) / m.a, x1 = (r.right - m.e) / m.a, y0 = tall ? 0 : (r.top - m.f) / m.d, y1 = tall ? vb.height : (r.bottom - m.f) / m.d;
+    var k = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1)) * m.a; if (!tall) k = Math.min(k, 2600 / (x1 - x0));
+    var road = svg.querySelector('.gxj-road'), css = function (e, f) { var q = getComputedStyle(e); return '<path d="' + e.getAttribute('d') + '" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="' + (f || q.stroke) + '" stroke-width="' + q.strokeWidth + '"' + (q.strokeDasharray !== 'none' ? ' stroke-dasharray="' + q.strokeDasharray + '"' : '') + '/>'; };
+    var S = new XMLSerializer(), tag = L.map(function (e) { return e === road ? [].map.call(e.children, function (c) { return css(c); }).join('') : S.serializeToString(e); }), key = [tag.join('').length, tag[tag.indexOf(tag[tag.length - 1])].length, road && road.innerHTML, x0, x1, y0, y1, k].join('|');
+    if (kept && kept.key === key) return lay(svg, L, kept.P);
+    var n = 0, up = L.map(function (e) { if (e === road) return [].map.call(e.children, function (c, i) { return css(c, ['#5a5a5a', '#4a4a4a', '#747474'][Math.min(2, i)]); }).join(''); if (e.tagName !== 'g') return ''; return '<g filter="url(#h3' + n++ % 3 + ')">' + S.serializeToString(e) + '</g>'; }).join('');
+    var step = 1300, M = 48, jobs = [], y; for (y = y0; y < y1 - 1; y += step) jobs.push([x0, y, x1 - x0, Math.min(step, y1 - y)]);
+    var R = null, P = [], done = Promise.resolve();
+    jobs.forEach(function (b) { done = done.then(function () { if (me !== turn) throw 0; var w = Math.round((b[2] + 2 * M) * k), h = Math.round((b[3] + 2 * M) * k), head = '<svg xmlns="' + NS + '" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + w + '" height="' + h + '" viewBox="' + [b[0] - M, b[1] - M, b[2] + 2 * M, b[3] + 2 * M].join(' ') + '">';
+        return Promise.all([raster(head + tag.join('') + '</svg>', w, h), raster(head + FILT + '<rect x="-9999" y="-9999" width="29999" height="29999"/>' + up + '</svg>', w, h)]).then(function (c) {
+          if (!R) R = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); R.outputColorSpace = THREE.LinearSRGBColorSpace; R.setPixelRatio(1); var o = lit(R, c[0], c[1], 26 * k, .12), q = document.createElement('canvas'), z = Math.round(M * k); q.width = w - 2 * z; q.height = h - 2 * z; q.getContext('2d').drawImage(o, -z, -z);
+          return new Promise(function (ok) { q.toBlob(function (f) { P.push({ src: URL.createObjectURL(f), box: [b[0], b[1], b[2], b[3] + .4] }); ok(); }, 'image/webp', .93); }); }); }); });
+    done.then(function () { if (me !== turn || !svg.isConnected) return P.forEach(function (p) { URL.revokeObjectURL(p.src); }); if (kept) kept.P.forEach(function (p) { URL.revokeObjectURL(p.src); }); kept = { key: key, P: P }; lay(svg, L, P); }).catch(function (e) { if (e) console.warn('map stays drawn:', e); }).then(function () { if (R) { R.dispose(); R.forceContextLoss(); } });
+  }
+  if (!window.GXJ || !window.THREE) return; var map0 = GXJ.map; GXJ.map = function () { var r = map0.apply(this, arguments); try { raise(); } catch (e) { console.warn('map stays drawn:', e); } return r; };
+  if (document.querySelector('.gxj-map')) raise();
 })();
 
