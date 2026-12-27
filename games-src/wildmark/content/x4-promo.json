@@ -1,0 +1,85 @@
+{
+ "box": "x4",
+ "part": "promo waymark pack, round 13",
+ "printed": 15,
+ "cards": [
+  {
+   "key": "forest P2",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point per two animals of the same kind on forest.",
+   "source": "publisher pack picture",
+   "agrees_with": "x4.json"
+  },
+  {
+   "key": "marsh P1",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "4 points.",
+   "source": "publisher pack picture",
+   "agrees_with": "x4.json",
+   "numbers": [
+    4
+   ]
+  },
+  {
+   "key": "forest P3",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "Largest forest area 5, 6-7, 8-9, 10-11, 12+ tiles: 1 2 3 4 5.",
+   "source": "publisher pack picture",
+   "agrees_with": "x4.json",
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "key": "meadow P1",
+   "kind": "waymark",
+   "copies": "?",
+   "text": "?",
+   "source": "not read"
+  },
+  {
+   "key": "meadow P2",
+   "kind": "waymark",
+   "copies": "?",
+   "text": "?",
+   "source": "not read"
+  },
+  {
+   "key": "marsh P2",
+   "kind": "waymark",
+   "copies": "?",
+   "text": "?",
+   "source": "not read"
+  },
+  {
+   "key": "peak P3",
+   "kind": "waymark",
+   "copies": "?",
+   "text": "?",
+   "source": "not read"
+  },
+  {
+   "key": "marsh P3",
+   "kind": "waymark",
+   "copies": "?",
+   "text": "?",
+   "source": "not read"
+  },
+  {
+   "key": "river P3",
+   "kind": "waymark",
+   "copies": "?",
+   "text": "?",
+   "source": "not read"
+  }
+ ],
+ "missing": 6,
+ "inference_not_fact": "Cards read so far suggest one design per number on every land (P2: forest, peak, river equal; P3: forest, meadow equal). No source seen states it, and P1 is not the same on every land in our data. Not to be used as read values without an owner decision."
+}

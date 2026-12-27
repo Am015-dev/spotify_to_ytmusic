@@ -23,7 +23,7 @@
 - x11 company l38: ours one extra project a generation, two from the 9th; a fan summary (not the printed card) says three from the 9th.
 - x11 company l06: the fan summary describes 10 credits laid on the card at set-up; its wording is too short to decide against the list.
 - x11 bonus cards the fan summary does not have: list only.
-- Wide plain (27 Dec: six mods and the second source searched, none has it): its own standard project tile is in the box (rule sheet) but no source shows its face. We use the ordinary six.
+- Wide plain, own standard project tile: the rule sheet lists 1 such tile next to the optional longer Venus board, without its text. An open-source digital version has one standard project used only with that board: raise Venus 1 step for 15, minus 1 per Venus tag you have (at most 5 off). That it is the boxed tile is our inference; no picture of the face.
 
 ## Ours, not printed (a player can start these)
 - Journey / campaign stops with our story, cast and goals (journey*.js), "First game" staged in 4 stages.
