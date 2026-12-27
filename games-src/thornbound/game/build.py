@@ -21,6 +21,9 @@ for f,p in SRC.items():
     body=body.replace(tag,'<script>\n'+src+'\n</script>')
 body=body.replace('</body>','<script>\n'+rd(S+'/dev.js')+'\n</script>\n<script>\n'+rd(SP+'/shell/gx-devreport.js')+'\n</script>\n</body>',1)   # dev bug notes: inert unless ?dev=1
 out=h+body
+# ?look=3d: three.js and the 3D kingdom in one lazy file, fetched only then (last lines of src/ui2.js). It is written to games/thornbound/models/, which goes out with the page
+M3=os.path.join(SP,'..','games','thornbound','models');os.makedirs(M3,exist_ok=True);three=rd(os.path.join(SP,'node_modules','three','build','three.min.js'));three='!'+three[three.index('),')+2:]   # without its console note, as in the other games
+k3='\n;\n'.join([three]+[rd(S+'/'+f) for f in ('realm3d.js','kingdom3d.js')])+'\n';open(os.path.join(M3,'kingdom3d.js'),'w',encoding='utf-8').write(k3);out=out.replace('@K3@',__import__('hashlib').md5(k3.encode('utf-8')).hexdigest()[:8])
 out=out.replace('__GX_BUILD_MD5__',__import__('hashlib').md5(out.encode('utf-8')).hexdigest())
 open(D+'/thornbound.html','w',encoding='utf-8').write(out)
 open(D+'/x.js','w',encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>',out,re.S)))

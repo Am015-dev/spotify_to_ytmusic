@@ -26,9 +26,10 @@
   // ---------- what a position is worth ----------
   // whom to beat first where the place itself sends more foes: 1 = as usual. A, B, C = things that send foes from 2, 3, 4 heroes on
   // '*' = every other foe: where only things or the boss count, the rest is only in the way
-  var FIRST = { 306: { obj: 2.4, '*': 0.6 }, 312: { obj: 2.2, '*': 0.6 }, 319: { obj: 2.4, '*': 0.6 }, 309: { acolyte: 0.7, shut: 60 }, 313: { ooze: 1.7 }, 315: { obj: 1.4, A: 3, B: 3, C: 3, hush: 0.8, acolyte: 2.2 }, 317: { unlit: 1.7, ghoul: 0.5, bat: 0.6 }, 322: { matron: 1.8, spider: 0.7 } };
+  var FIRST = { 306: { obj: 2.4, '*': 0.6 }, 312: { obj: 2.2, '*': 0.6 }, 319: { obj: 2.4, '*': 0.6 }, 309: { acolyte: 0.7, shut: 60 }, 313: { ooze: 1.7 }, 315: { obj: 1.4, A: 3, B: 3, C: 3, hush: 0.8, acolyte: 2.2 }, 317: { unlit: 1.7, ghoul: 0.5, bat: 0.6 } };
+  function firstOf(G) { return FIRST[G.sc] || (W.pub.alone(G) ? (FIRST[G.sc] = Object.assign({ '*': 0.5 }, Object.fromEntries([[D.SCEN[G.sc].boss, 2]]))) : {}); }
   // a foe weighs the same behind the door as in front of us: opening a door or a chest shows work that was there all along, it never makes it more
-  function weight(G, type) { var F = FIRST[G.sc] || {}; return F[type] || F['*'] || 1; }
+  function weight(G, type) { var F = firstOf(G); return F[type] || F['*'] || 1; }
   var HID = 4, FAR = 14;   // how near a hidden foe counts as; how far a walk still costs more with every step
   // turns a hero still has with h cards in hand and d played ones, one card lost per rest
   function turns(h, d) { var t = h >> 1, n = (h % 2) + (h >> 1) * 2 + d - 1; for (; n >= 2; n--) t += n >> 1; return t; }
@@ -52,7 +53,7 @@
   function near(G, F, k) { var v = F[k]; return v == null ? 30 : v; }
   function value(G) {
     if (G.done) return G.done.won ? 1e5 - G.round * 10 : -1e5;
-    var P = G.pr, s = D.SCEN[G.sc], v = 0, left = 0, first = FIRST[s.id] || {}, back = 0, live = E.liveHeroes(G), boss = null, foes = [], aim = W.pub.aim(G), T = PL.W;
+    var P = G.pr, s = D.SCEN[G.sc], v = 0, left = 0, first = firstOf(G), back = 0, live = E.liveHeroes(G), boss = null, foes = [], aim = W.pub.aim(G), T = PL.W;
     G.figs.forEach(function (f) { if (f.kind === 'boss' && f.pos) boss = f; });
     if (s.hard) { var wise = AI.foes(G, { team: 'h' }); back = 1; }   // the house falls room by room: only the pillars at the back count in full
     G.figs.forEach(function (f) {
@@ -94,7 +95,7 @@
     if (/311|318|325/.test(s.id) && !flee) v -= 7 * 30 * live.length; if (P && /loot|pull/.test(aim.t)) v += 3 * 30 * live.length * (P.chests.length + P.pulled.length);   // the next chest is far when one is done: that walk was ahead anyway
     if (run && goal.length) { var GF = AI.field(G, goal); live.forEach(function (h) { if (h.pos) v -= (flee ? 7 : 3) * Math.min(30, near(G, GF, h.pos)); }); }
     if (!flee) {
-      if (A.length) { var F = AI.field(G, AI.spots(A)), ds = live.filter(function (h) { return h.pos; }).map(function (h) { return near(G, F, h.pos); }); if (!run && Math.min.apply(null, ds) <= 4) v -= T.split * ds.filter(function (d) { return d > 6; }).length;   // nobody meets a new room alone: a friend two rounds behind is missing in this fight
+      if (A.length) { var F = AI.field(G, AI.spots(A)), ds = live.filter(function (h) { return h.pos; }).map(function (h) { return near(G, F, h.pos); }); if (!run && foes.length && Math.min.apply(null, ds) <= 4) v -= T.split * ds.filter(function (d) { return d > 6; }).length;   // nobody meets a new room alone: a friend two rounds behind is missing in this fight
         live.forEach(function (h) { if (h.pos) v -= T.dist * Math.min(FAR, Math.max(0, near(G, F, h.pos) - (h.cls === 'warden' || h.cls === 'ratter' ? 1 : 2))); }); }
       else if (!run && goal.length) { var DF = AI.field(G, goal); live.forEach(function (h) { if (h.pos) v -= T.door * Math.min(FAR, near(G, DF, h.pos)) + T.dist * FAR; }); }   // never worse than with the last foe still standing: a cleared room is a gain
     }
@@ -135,7 +136,7 @@
       case 'move': q = AI.choose(G); if (q.t === 'item') return [q]; return hexes(G, f, A, w.hex).map(function (k) { return { t: 'hex', k: k }; }).concat([{ t: 'skip' }]);
       case 'target': {
         q = AI.choose(G); if (q.t !== 'tgt') return [q]; if (A.set) return [q];
-        return [q].concat(top(A.ids.filter(function (i) { return i !== q.id; }), w.tgt - 1, function (i) { var o = E.fig(G, i); return -o.hp + (o.elite ? 3 : 0) + (o.kind === 'boss' ? 5 : 0) - E.dist(f.pos, o.pos); }).map(function (i) { return { t: 'tgt', id: i }; }));
+        return [q].concat(top(A.ids.filter(function (i) { return i !== q.id; }), w.tgt - 1, function (i) { var o = E.fig(G, i); return -o.hp + (o.elite ? 3 : 0) + (o.kind === 'boss' ? 5 : 0) - E.dist(f.pos, o.pos); }).map(function (i) { return { t: 'tgt', id: i }; })).concat(mv.filter(function (m) { return m.t === 'skip' && A.ids.length; }));
       }
       case 'aoe': return mv.filter(function (m) { return m.t === 'aoe'; }).slice(0, w.tgt + 1);
       case 'cmd': case 'cmdtgt': case 'heal': q = AI.choose(G); return [q].concat(mv.filter(function (m) { return m.t === 'tgt' && m.id !== q.id; }).slice(0, w.tgt - 1));
