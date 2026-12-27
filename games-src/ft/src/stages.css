@@ -1,0 +1,13 @@
+/* the first game in four stages (stages.js) */
+#goal:has(.st1){display:flex;flex-direction:column;justify-content:center;line-height:1.12}.st1{font-weight:800;font-size:16px}.st2{font-size:15px}.st2 .ok{font-style:normal;font-weight:800;color:var(--good)}
+html[data-mode=pc] .st1{font-size:18px}html[data-mode=pc] .st2{font-size:16px}html[data-mode=ph] body[data-first]:not([data-first=""]) #round{display:none}
+.stagec{border-top:10px solid var(--go)}.stagec.done{border-top-color:var(--good)}.stagec h2{font-size:25px}.stagec ul{list-style:none;margin:10px 0;padding:0;display:flex;flex-direction:column;gap:9px;--pw:26px}
+.stagec li{display:flex;gap:10px;align-items:center;line-height:1.2}.stagec .si{flex:0 0 66px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap}.stagec .si .pw+.pw{margin-left:-5px}.stagec .si .pc{width:36px;height:36px}.stl{width:46px;height:46px;object-fit:cover;border-radius:8px}
+.stagec .stg{padding:9px 12px;border-radius:10px;background:#f6dfa6}.stagec .stb{font-weight:800;margin:0 0 10px}.stn{color:var(--soft);margin:0 0 10px;font-size:16px}.stagec .acts,.over.first .acts{flex-direction:column;margin-top:14px}
+.score small.why{display:block;font-size:15px;line-height:1.1;color:var(--soft);font-weight:500}
+:is(body[data-first="1"] :is(#edges [data-sheet=bids],#bids,#edges [data-sheet=market],#market,#edges [data-sheet=djinns],#djinns,#piles,.mat .gs),body[data-first="2"] :is(#edges [data-sheet=market],#market,#edges [data-sheet=djinns],#djinns,#piles,.mat .gs)):not(.lit,:has(.lit)){opacity:.62}
+#stay .hp.on{outline:4px solid var(--go);outline-offset:-2px}
+/* the pointed-at tile stands out from the lit ones */
+body[data-first]:not([data-first=""]) .tile.hint{z-index:4}body[data-first]:not([data-first=""]) .tile.hint::after{box-shadow:inset 0 0 0 4px var(--go),0 0 0 3px #fff,0 0 0 7px var(--go);animation:sthint 1s ease-in-out infinite alternate}@keyframes sthint{to{box-shadow:inset 0 0 0 4px var(--go),0 0 0 2px #fff,0 0 0 4px var(--go)}}@media (prefers-reduced-motion:reduce){body[data-first] .tile.hint::after{animation:none!important}}
+body[data-first]:not([data-first=""]) #grid:has(.hint) .tile.soft:not(.hint)::after{box-shadow:inset 0 0 0 2px var(--pick)}
+@media (max-width:1699px){html[data-mode=pc] #tray.two .say.help .face{width:22px;height:22px;margin:-3px 0}}

@@ -63,7 +63,7 @@ function bfMeter(p, v, fm, legal) {
   const open = G.phase === 'brew' && p.st === 'draw' && !p.lock && v === p.seat;
   const m = h('div.meter.' + lv + (ws > prev ? '.up' : ''), { 'data-priv': v, role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': lim, 'aria-valuenow': ws, 'aria-label': 'White chips ' + ws + ' of ' + lim + '.' + (open ? ' Next chip: ' + pct + '% to explode.' : '') },
     cells, h('span.mn', h('b', ws), '/' + lim),
-    fm ? h('button.flb', { 'data-a': 'mv', 'data-i': legal.indexOf(fm), type: 'button', 'aria-label': 'Flask: put the last white chip back in the bag', title: 'Flask: put the last white chip back' }, h('span', { html: ico('flask', 22, true) })) : null);
+    fm ? h('button.flb', { 'data-a': 'mv', 'data-i': legal.indexOf(fm), type: 'button', 'aria-label': 'Flask: undo last white', title: 'Flask: undo last white' }, h('span', { html: ico('flask', 22, true) }), h('small.flbl', 'Flask: undo last white')) : null);
   return m;
 }
 function brewDeck(p, v, legal) {
@@ -81,7 +81,7 @@ function brewDeck(p, v, legal) {
     h('span.bagwrap', bagArt, h('span.hand', { html: bfHand() }), h('span.bagn', bagN(p))), h('span.blt', h('b.bl', 'Draw'), p.pot.length ? h('small.brisk.' + (pct < 15 ? 'lo' : pct < 30 ? 'mid' : 'hi'), pct ? pct + '% risk' : 'Safe') : null))
     : h('button.btn.drawb.bagb.off', { type: 'button', disabled: true }, h('span.bagwrap', bagArt, h('span.bagn', bagN(p))), h('span.blt', h('b.bl', p.lock ? 'Waiting' : 'Draw')));
   const keep = h('small.keep', 'Keep', h('span', { html: ico('vp', 18) }), D.VP[sp], h('span', { html: ico('coin', 18) }), D.COINS[sp], D.RUBY[sp] ? h('span', { html: ico('ruby', 18) }) : null);
-  const stop = sm ? h('button.btn.stopb', { 'data-a': 'mv', 'data-i': legal.indexOf(sm), type: 'button', disabled: BF.pulling ? true : null, 'aria-label': 'Stop and keep ' + D.VP[sp] + ' points and ' + D.COINS[sp] + ' coins' }, h('b', 'Stop'), keep)
+  const stop = sm ? h('button.btn.stopb' + (pct > 40 ? '.gold' : ''), { 'data-a': 'mv', 'data-i': legal.indexOf(sm), type: 'button', disabled: BF.pulling ? true : null, 'aria-label': 'Stop and keep ' + D.VP[sp] + ' points and ' + D.COINS[sp] + ' coins' }, h('b', 'Stop'), keep)
     : h('button.btn.stopb.off', { type: 'button', disabled: true, title: 'Pull your first chip first' }, h('b', 'Stop'), p.pot.length ? keep : h('small.keep', 'after a chip'));
   deck.appendChild(h('div.brow', bag, stop));
   if (extras.length) deck.appendChild(h('div.bextra', extras));   // below Draw/Stop, so the two big buttons never move

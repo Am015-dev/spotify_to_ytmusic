@@ -1,0 +1,11 @@
+# Ochre Horizon: a staged first game (27 Dec, not published)
+- One real game against an easy rival, about 5 to 7 generations, on a planet that starts half ready (0°, 9 % air, 6 seas). Rules and full game unchanged; first cards arranged (`src/first-deal.js`).
+- Stage 1 Raise the planet: company given, two cards, one pointed-at step = +1 rating = +1 point, then the harvest. Stage 2 Cards that pay. Stage 3 Tiles on the map. Stage 4 Goals and the end: points row by row, then "Play the full game".
+- The bar always names the stage; every stage opens and closes with one card with my own numbers; a touch on heat, air or a later thing explains it; "I know this", Undo and coming back at the same stage work.
+- Repaired on the way: after a wrong space the Undo button vanished, in every game mode.
+- Played by taps to the end (`game/first-play.js`): 402x724 and 1366x768, 3D and flat, no error, nothing covered. Edges: `game/first-keep.js`, 11 of 11.
+- Computer players, 10 to 20 games: own advice wins 10 of 10, easy level 9 of 10, random taps 1 of 20.
+- Fresh helper (phone, screenshots only) won 59 to 29: "Most points. A turn is 1 or 2 actions, then the rival. Each step of heat, air or seas gives +1 rating, which is 1 point and 1 credit per harvest. It ends after the generation that fills all three." Then three turns of the full game with a plan: a city, greenery beside it, heat; "I always knew what to do".
+- Repaired after the helper: cut lines, price of the 2nd and 3rd prize, sea cards offered when the seas are full, the winning sentence. The helper did not play again after that.
+- Still weak: in the full game's first pick on a phone, touching a card to read it also keeps it; a rival losing a point is not explained; goal and prize numbers have no unit until opened.
+- 12 table scenario checks fail on small text and overlaps, the same 28 findings as the published build. There were no old one-rule lessons to move under Help.

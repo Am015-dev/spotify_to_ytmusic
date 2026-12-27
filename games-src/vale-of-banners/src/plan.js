@@ -53,7 +53,7 @@
     var L = [], p = G.P[s], add = function (k, t) { L.push({ k: k, t: t }); }, last = G.nRounds || 5, F = V.openFields(G, s);
     if (G.phase === G.nPhases - 1 && G.round >= last - 1) add('last', 'Last round. Silver, crates and workers count now.');
     F.filter(function (f) { return f.left.length === 1; }).slice(0, 2).forEach(function (f) { add('one' + f.id, 'One more ' + V.colN(f.col, 1) + ' closes a field for ' + pts(f.now) + '.'); });
-    if (G.phase < G.nPhases - 1 && G.round >= last - 2) add('season', 'Closing a field pays ' + V.PHASE_BONUS[G.phase] + ' extra, next season ' + V.PHASE_BONUS[G.phase + 1] + '.');
+    if (G.phase < G.nPhases - 1 && G.round >= last - 2) add('season', 'A full field pays ' + V.PHASE_BONUS[G.phase] + ' extra now, ' + V.PHASE_BONUS[G.phase + 1] + ' next season.');
     V.race(G, s).forEach(function (r) {
       if (!r.prize || r.done || !r.rival) return; var a = r.total - r.me, b = r.total - r.rival.n;
       if (b > 0 && b <= 2 && a > 0) add('race' + r.col, G.seats[r.rival.s].name + ' needs ' + b + ' more ' + V.colN(r.col, b) + ' for the colour bonus.');

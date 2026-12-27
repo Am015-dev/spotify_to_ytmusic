@@ -1,0 +1,7 @@
+// Looks for a war that shows all the film needs (war.js). node find-war.js <from> <to> [salts=0-30]: seeds first, then the Empire's many ways to go on. Prints the good ones.
+const { FILMWAR } = require('./war.js'), W = require('../load.js').fast(FILMWAR.toString() + '; newGame.FILMWAR = FILMWAR;'), [a, b] = process.argv.slice(2).map(Number), [s0, s1] = (process.argv[4] || '0-30').split('-').map(Number), C1 = ['ds15', 'ds20'];
+const LISTED = process.env.SEEDS ? process.env.SEEDS.split(',').map(Number) : null;
+for (let s = LISTED ? 0 : a, s_ = s; s_ < (LISTED ? LISTED.length : b); s_++) { s = LISTED ? LISTED[s_] : s_; const G = W.newGame({ seed: s }), c = C1.find(x => G.hand.D.includes(x)); if (!c) continue; const r = W.newGame.FILMWAR(s, 0, c); if (r.no) { if (process.env.V) console.log(s, r.no); continue; } if (process.env.LIST) { console.log('SEED', s, c); continue; }
+  for (let q = s0; q < s1; q++) { const o = W.newGame.FILMWAR(s, q, c), B = o.battle, F = o.found, C = o.city; if (!o.win || o.win.side !== 'D' || o.win.why !== 'kiln' || !B) continue; const ok = [B.held && B.rounds === 1 && B.cas >= 2 && B.he > B.me, !!F, !!C];
+    if (ok.filter(Boolean).length >= +(process.env.NEED || 3)) console.log(s, q, c, 'win', o.turn, '| battle', B.t, B.mine + ':' + B.his, 'lost', B.me, B.he, 'cas', B.cas, 'r' + B.rounds, B.held, '| found', F ? [F.t, 'tile' + F.tile, F.taint + '>' + F.to, 'n' + F.n] + '' : '-', '| city', C ? [C.t, C.from, C.to, C.mine + ':' + C.his, 'r' + C.rounds, 'vp' + C.vp] + '' : '-', '|', (o.end || '').slice(0, 90)); }
+}
