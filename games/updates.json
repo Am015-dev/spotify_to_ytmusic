@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "final-approach",
+  "title": "Every landing strip as printed",
+  "items": [
+   "Rough Air: all 20 strip sides are the printed ones now",
+   "Two altitude tracks and one airport corrected",
+   "Penguins on the strip can be seen again"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "vale-of-banners",
   "title": "Every box as printed",
   "items": [
