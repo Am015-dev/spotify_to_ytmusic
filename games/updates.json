@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-27",
+  "game": "ochre-horizon",
+  "title": "Learn it in four stages",
+  "items": [
+   "Two spaces of the North Sea map were swapped; now they are as printed",
+   "All other maps and the outpost tiles were compared: no difference",
+   "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
+   "Both goals we were not sure about are right as they were",
+   "The planet grows as a 3D landscape. Weak devices keep the drawn one.",
+   "The first game now teaches the rules in four visible stages of one real game.",
+   "You start with a given company and two cards.",
+   "Undo no longer disappears after a wrong space."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "wildhaven",
   "title": "Clear reasons, every time",
   "items": [
@@ -120,19 +136,6 @@
    "After the last lesson you go straight to a real game.",
    "The rival's cards say whose cities pay, and your last turn is announced.",
    "Equal cards lie in one pile, and the score table shows how each point is counted."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "ochre-horizon",
-  "title": "The planet in 3D",
-  "items": [
-   "Two spaces of the North Sea map were swapped; now they are as printed",
-   "All other maps and the outpost tiles were compared: no difference",
-   "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
-   "Both goals we were not sure about are right as they were",
-   "The planet grows as a 3D landscape. Weak devices keep the drawn one."
   ],
   "check": ""
  },
