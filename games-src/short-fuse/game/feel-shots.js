@@ -14,7 +14,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms)); const errs = [];
   const shot = async n => { await p.screenshot({ path: path.join(OUT, n + '-' + W + '.png') }); console.log('shot', n); };
   await p.goto(URL_); await sleep(1000); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('gxt-short-fuse', JSON.stringify({ done: 1 })) });
   await p.reload(); await sleep(1800); await shot('1-title');
-  await tap('#start [data-a="offeryes"]'); await sleep(2600); await shot('2-learn');
+  await tap('#start [data-a="first"]'); await sleep(2600); await shot('2-learn');
   // back to a fresh Quick game through the start screen
   await p.evaluate(() => { try { localStorage.removeItem('sf_save') } catch (e) {} UI.coach = null; }); await p.reload(); await sleep(1800);
   await p.evaluate(() => { try { localStorage.clear(); localStorage.setItem('gxt-short-fuse', JSON.stringify({ done: 1 })) } catch (e) {} }); await p.reload(); await sleep(1800);

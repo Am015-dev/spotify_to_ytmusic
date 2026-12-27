@@ -299,6 +299,12 @@ html body.gwp #dkSide button { background: #3a2110; border-color: #c99a55; color
 @media (orientation: portrait) { #t2zoom .sk { font-size: 14px !important; } .dklp { min-height: 32px; gap: 2px; } .dklp b { display: none; } .dklp i { width: 19px; height: 19px; } .dklp i svg { width: 12px; height: 12px; } #t2rim .dkrv .rd:has(.t2d:nth-child(7)) { gap: 1px; } html body.gwp #t2rim .dkrv .rd:has(.t2d:nth-child(7)) .t2d { width: 18px !important; height: 18px !important; } #dkSide button { min-height: 30px !important; } }
 @media (orientation: portrait) { #phSheet #dkAim.coach { padding: 4px 10px; font-size: 15px; line-height: 1.15; } }
 @media (orientation: landscape) { html body.gwp #phSheet > #dkLast:not([hidden]) { position: static; grid-area: 4 / 2; justify-self: start; align-self: end; max-width: 100%; } }
+@media (orientation: landscape) {   /* a hint and "Show again" share the edge: the hint keeps the left, the button stands under "A plan?" */
+  html body.gwp #phSheet:has(> #dkAim:not([hidden])) > #dkLast { justify-self: end; } html body.gwp #phSheet:has(> #dkLast:not([hidden])) > #dkAim { max-width: calc(100% - 330px); }
+}
+@media (orientation: landscape) and (max-width: 1699px) { html body.gwp #phSheet:has(> #dkAim:not([hidden])) > #dkLast span { display: none; } html body.gwp #phSheet:has(> #dkLast:not([hidden])) > #dkAim { max-width: calc(100% - 170px); } }
+@media (orientation: landscape) and (max-width: 1339px) { html body.gwp #phSheet:has(> #dkAim:not([hidden])) > #dkLast { position: absolute; grid-area: auto; left: 84px; right: auto; bottom: calc(100% + 10px); } html body.gwp #phSheet:has(> #dkLast:not([hidden])) > #dkAim { max-width: none; } }   /* no room for both: the button waits on the sea beside the compass */
+@media (orientation: landscape) and (max-height: 820px) { #phSheet #dkAim.coach { padding: 4px 10px; } }
 @media (orientation: portrait) { html body.gwp.dkfull #t2rules { display: none; } }   /* the strip of phases opens the rules, and so does the menu */
 #t2zoom .card.face .cb b, #t2zoom .phcard.g b { color: #ffd98a !important; } #t2zoom .card.face:not(.g):not(.gc) .cb b { color: inherit !important; }
 @media (orientation: portrait) {   /* the hunt: my dice in one row, box and button under them, each in its place */

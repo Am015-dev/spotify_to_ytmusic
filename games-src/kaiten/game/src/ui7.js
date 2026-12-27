@@ -21,6 +21,7 @@ async function pxInit() {
     if (/jsdom/i.test(navigator.userAgent || '') || /[?&]px=0/.test(location.search) || typeof KK_ART === 'undefined' || !KIT.ART.tempura) return false;
     if (!window.PIXI) { const src = document.getElementById('pixi-src'); if (!src) return false; const s = document.createElement('script'); s.textContent = src.textContent; document.head.appendChild(s); }
     if (!window.PIXI || !PIXI.Application) return false;
+    PIXI.Ticker.system.autoStart = false; PIXI.Ticker.system.stop();   // Pixi's own clock would wake the page 60 times a second for its housekeeping: pxFrame turns it with every picture
     const bd = $('#bd'); const cv = document.createElement('canvas'); cv.id = 'pxc'; cv.setAttribute('aria-hidden', 'true'); bd.insertBefore(cv, bd.firstChild);
     PX.q = gfxLevel(); PX.res = pxBasePR();
     const want = /[?&]px=canvas/.test(location.search) ? ['canvas'] : ['webgl', 'canvas'];
@@ -364,7 +365,8 @@ function pxStepParts(dt) {
 }
 // ambient life: steam over buns, flames on waiting Fire Paste, a glint on paste + nigiri
 function pxAmbient(dt) {
-  const q = PXQ[PX.q]; if (!q.fx || pxRM()) return;
+  const q = PXQ[PX.q]; PX.life = false; if (!q.fx || pxRM() || !pxAwake()) return;
+  PX.life = [...PX.objs.values()].some(o => !o.detached && o.vis && (o.type === 'dumpling' || o.type === 'wasabi'));
   PX.amb = (PX.amb || 0) + dt; if (PX.amb < .12) return; const step = PX.amb; PX.amb = 0;
   for (const [, o] of PX.objs) {
     if (o.detached || o.flying || !o.vis) continue;
@@ -376,10 +378,15 @@ function pxAmbient(dt) {
   }
 }
 // ---- the frame ----
+// The loop sleeps while nothing moves; whoever sets PX.dirty wakes it. Steam, belt and glow live on for 20 seconds after a touch, then the table rests.
+const pxAwake = () => performance.now() - PX.touch < 20000;
 function pxLoop() {
   const PH = window.PerfHUD && PerfHUD.live ? PerfHUD : null;
-  const tick = ts => { PX.raf = (PH ? PH.raf : requestAnimationFrame)(tick); PX.loopT = performance.now(); try { pxFrame(ts); } catch (e) { console.error(e); } };
-  PX.raf = (PH ? PH.raf : requestAnimationFrame)(tick);
+  const wake = () => { if (!PX.raf && PX.on) PX.raf = (PH ? PH.raf : requestAnimationFrame)(tick); };
+  const tick = ts => { PX.raf = 0; PX.loopT = performance.now(); try { pxFrame(ts); } catch (e) { console.error(e); } if (PX.moving || PX.dirty || PX.life || PerfHUDtesting()) wake(); };
+  let dirty = true; Object.defineProperty(PX, 'dirty', { get: () => dirty, set: v => { dirty = v; if (v) wake(); } });
+  const touch = () => { PX.touch = performance.now(); PX.dirty = true; }; touch();
+  for (const t of ['pointerdown', 'keydown']) document.addEventListener(t, touch, { passive: true, capture: true });
 }
 function pxMoving() { return PX.tweens.length > 0 || [...PX.objs.values()].some(o => !o.detached && (Math.abs(o.x - o.tx) > .5 || Math.abs(o.y - o.ty) > .5 || Math.abs(o.w - (o.kind === 'plate' ? o.d : o.tw)) > .5)); }
 function pxFrame(ts) {
@@ -389,7 +396,7 @@ function pxFrame(ts) {
   pxStepTweens(now); pxStepParts(dt); pxAmbient(dt);
   let moving = PX.tweens.length > 0 || PX.parts.length > 0, riding = false;
   // belt scroll (right to left, like the hands); still on Low and with reduced motion
-  if (PX.belt && PX.belt.visible && q.belt && !snap) { PX.belt.tilePosition.x -= dt * 26; moving = true; }
+  if (PX.belt && PX.belt.visible && q.belt && !snap && pxAwake()) { PX.belt.tilePosition.x -= dt * 26; moving = true; }
   const kf = snap ? 1 : 1 - Math.exp(-dt * 13);
   for (const [, o] of PX.objs) {
     if (o.kind === 'card') {
@@ -421,10 +428,10 @@ function pxFrame(ts) {
     } else if (o.single) { o.c.x = o.x + (o.w || 0) / 2; o.c.y = o.y + (o.w || 0) * .7; o.c.alpha = o.a; o.c.rotation = o.rot || 0; o.c.scale.set(o.s || 1); }
   }
   // the choosing diners breathe a soft gold glow (High / Medium)
-  for (const [, so] of PX.seats) { const want = so.choose && q.fx ? .28 + .12 * Math.sin(PX.t * 3) : 0; so.glow.alpha += (want - so.glow.alpha) * kf; if (so.choose && q.fx) moving = true; }
+  for (const [, so] of PX.seats) { const want = so.choose && q.fx ? .28 + .12 * Math.sin(PX.t * 3) : 0; so.glow.alpha += (want - so.glow.alpha) * kf; if (so.choose && q.fx && pxAwake()) moving = true; }
   PX.moving = moving;
   if (PX.riding !== riding) { PX.riding = riding; document.documentElement.classList.toggle('kkmoving', riding); }   // names and tags appear once their dish has arrived
-  if (moving || PX.dirty || PerfHUDtesting()) { PX.dirty = false; try { PX.app.renderer.render(PX.app.stage); PX.frames = (PX.frames || 0) + 1; } catch (e) { pxOff('render: ' + (e && e.message)); } }
+  if (moving || PX.dirty || PerfHUDtesting()) { PX.dirty = false; try { PIXI.Ticker.system.update(now); PX.app.renderer.render(PX.app.stage); PX.frames = (PX.frames || 0) + 1; } catch (e) { pxOff('render: ' + (e && e.message)); } }
 }
 const PerfHUDtesting = () => !!(window.PerfHUD && PerfHUD.testing);
 // ---- PerfHUD: levels, pixel ratio cap, "something is moving" for the idle saver
@@ -436,7 +443,7 @@ function pxPerfReg() {
       getLevel: () => PX.q, isAuto: () => gfxPref() === 'auto',
       setLevel: (l, why) => { if (why === 'apply') setGfx(l); else { PX.autoQ = l; pxApplyQ(); } try { if (GX.open === 'setd') renderMenu(); } catch (e) { } },
       basePR: () => { const d = window.devicePixelRatio || 1; return Math.min((PXQ[PX.q] || PXQ.high).pr, d); }, onPixelRatio: v => pxSetRes(v),
-      isAnimating: () => !!UI.busy || !!PX.tweens.length || !!PX.parts.length || (PX.on && pxMoving()), idleMode: PX.on ? 'throttle' : 'demand', idleFps: 10 });
+      isAnimating: () => !!UI.busy && !$('#stage .goon') || !!PX.tweens.length || !!PX.parts.length || (PX.on && pxMoving()), idleMode: PX.on ? 'throttle' : 'demand', idleFps: 10 });
   } catch (e) { }
 }
 // share of painted (non-transparent) pixels in the canvas: the table is never blank

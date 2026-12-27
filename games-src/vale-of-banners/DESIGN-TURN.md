@@ -30,8 +30,7 @@ LAPTOP 2048x1085                                                  PHONE 402x724
 Rival: his dice lie open and mark the stalls they can reach; a small banner marks the tile he would take if I leave it. His turn is played on
 his own table (laptop: his estate at the side, phone: his estate comes to the middle), one move after the other.
 
-First game: src/first.js. One whole real game for two against the easy neighbour (changed 22 Dec, playbook 2.3): five seasons of five rounds, every tile, crate,
-worker, the back lane, the colour race and the neighbour's estate from the first second. Only the first roll is kind: it can close a field at once. The first
-line is the aim, with everything that gives points ringed in gold. Season 1 explains take, build, close a field; season 2 the keep and the workers; season 3 crates,
-barge, animals, back lane, lore. The back lane, crates and workers are a little quieter in season 1 and say what they are when touched. "I know this" only stops
-the explaining. The seasons 4 and 5 are played without tips, then the normal result. The ten one-rule lessons are in Rules > Practise one rule.
+First game: src/first.js (deal, neighbour), src/stages.js + stages.css (page). One real game of two seasons in four visible stages: 1 dice and tiles (my turns 1, 2),
+2 keeps and workers (until a keep stands, at most 2 turns), 3 crates and silver (rest of season 1), 4 finish the game (season 2, alone, points explained row by row).
+Every stage opens and ends with a card; the bar over the hand names stage and goal. Arranged: the Inn on stall 1, two equal crates, my dice in stages 1 to 3; the easy
+neighbour leaves the tiles that are about to be taught. "I know this" goes to the next stage on the same table. Tests: test/first-test.js, test/stages-test.js.
