@@ -49,7 +49,7 @@ const quip=(n,m,att,B0)=>{const low=k=>String(num(k)).toLowerCase(),court=T2.me(
   if(n>=m*2)return say([num(n)+' against '+low(m)+'. Try to look modest.','They counted you twice. It did not help.'],B0);
   if(m>=n*2)return say([num(m)+' against '+low(n)+'. '+(n===1?'The one is not impressed.':'They brought too few chairs.'),'A good day to be brave. Or quick.'],B0);
   if(court)return say(['Daylight again. Somebody hold the parasol.','Bite first, bow later.'],B0);
-  return say(att?['The plan is simple: forward, and mind the plume.','Everybody charges. Somebody forgot the map.']:['They came at noon. They regret the noon.','Hold the line. And the soup.'],B0)};
+  return say(att?['The plan is simple: forward, and mind the plume.','Everybody charges. Somebody forgot the map.']:['They came at noon. Lunch was at noon.','Hold the line. And the soup.'],B0)};
 X.splash=(el,Q,B0)=>{const sc=el.querySelector('.bscene'),W=innerWidth,H=parseInt(getComputedStyle(sc).getPropertyValue('--fh')),me=T2.me(),big=wide(),att=B0.as===me,a=top(Q.me),b=top(Q.he);if(!a||!b||!H)return;
   const n=Q.me.filter(f=>f.k==='reg'||f.k==='elite').length,m=Q.he.filter(f=>f.k==='reg'||f.k==='elite').length,pk=X.pageKey(me),word=B0.siege||B0.shut?'BONK!':/shade/.test(a+b)?'SWOOSH!':/raider|rider/.test(a+b)?'CRASH!':'KLANG!';
   if(!X.known['word-'+word])X.def('word-'+word,()=>X.word(word),(big?1.5:.62)*dp);

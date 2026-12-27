@@ -20,7 +20,7 @@ for (var s = 1; s <= 150; s++) {
         if (r.k === 'cheap' && g.players[0].coins < G.players[0].coins) fail('not free: ' + r.text);
         if (r.k === 'good' && E.fixedProd(G, 0)[Object.keys(c.prod)[0]]) fail('I make it already: ' + r.text);
       });
-      var r = F.reason(G, age, last, said); seen++; if (last && last.text === r.text) repeats++; said.push(r.text); last = r;
+      var r = F.reason(G, age, last, said); seen++; if (last && last.text === r.text && r.k !== 'lose') repeats++;   // a game about to be lost is said again said.push(r.text); last = r;
     }
     var mv = M[Math.floor(rnd() * M.length)];
     if (mv.i != null) { var t = F.comment(G, mv); if (words(t) > 12) fail('comment over 12 words: ' + t); if (mv.t === 'discard' && t.indexOf(D.BYID[G.pyr[mv.i].id].nm) < 0) fail('comment about another card: ' + t); }

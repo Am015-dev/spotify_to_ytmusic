@@ -1674,7 +1674,7 @@
    },
    "age3": {
     "title": "Ione: Age III",
-    "say": "The last age. Guild cards score from the richer city. Pell has left one for you.",
+    "say": "The last age. Guild cards score from the city that has more. Pell has left one for you.",
     "react": null
    },
    "take-guild": {
@@ -1746,7 +1746,7 @@
    "sell-poor": "You sold a card you could build for free. Selling is best for cards you cannot use.",
    "wonder": "A wonder rises. Its card goes underneath, and you get its points and power.",
    "age": "A new age. Whoever is behind on the war track picks who starts.",
-   "guild": "A guild scores at the very end from the richer city. Big points for the right city."
+   "guild": "A guild scores at the very end from the city that has more. Big points for the right city."
   },
   "later": {
    "trade": "Yellow trade cards make a resource cost just 1 coin.",
@@ -1762,7 +1762,7 @@
    "blue": "Civic: the points printed on your blue cards.",
    "green": "Science: points on green cards, and the sets of symbols.",
    "yellow": "Trade: points from yellow cards.",
-   "guild": "Guilds: purple cards score from the richer city.",
+   "guild": "Guilds: purple cards score from the city that has more.",
    "wonder": "Wonders: the points on the wonders you raised.",
    "token": "Tokens: progress tokens score their own points.",
    "coins": "Coins: 1 point for every 3 coins you kept.",

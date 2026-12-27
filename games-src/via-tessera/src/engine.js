@@ -936,7 +936,7 @@
   }
   function triggerEnd(G, pi, why) {
     if (G.ender >= 0) return;
-    G.ender = pi; G.pl[pi].laurel = true; G.left = (G.team ? G.np / 2 : G.np) - (G.pl[pi].bot ? 0 : 1);   // every other player (or team) gets one more turn
+    G.ender = pi; G.why = why; G.pl[pi].laurel = true; G.left = (G.team ? G.np / 2 : G.np) - (G.pl[pi].bot ? 0 : 1);   // every other player (or team) gets one more turn
     lg(G, G.pl[pi].name + ' ' + why + ' and takes the laurel (+' + D.LAUREL_VP + ').');
   }
   function endTurn(G) {
