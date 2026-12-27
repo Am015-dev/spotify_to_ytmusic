@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "stitchwise",
+  "title": "All in fabric",
+  "items": [
+   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
+   "Boxes and cards: see every piece, box by box",
+   "Card 12 was right all along, so nothing is missing any more",
+   "The game now always looks like sewn cloth",
+   "The choice between two looks is gone"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "nebula-aces",
   "title": "18 new missions",
   "items": [
@@ -147,17 +160,6 @@
    "Every count was checked against the published card lists again",
    "Flung Toy Saurs completes the ninth expansion: 112 of 112",
    "Fixed: an Elf-only weapon stayed on after you sold what let you wear it"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "stitchwise",
-  "title": "Complete",
-  "items": [
-   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
-   "Boxes and cards: see every piece, box by box",
-   "Card 12 was right all along, so nothing is missing any more"
   ],
   "check": ""
  },
