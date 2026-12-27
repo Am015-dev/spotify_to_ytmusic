@@ -11,7 +11,7 @@ function opsValue(list){let v=0;const np=Math.max(1,living().length);for(const o
   case 'spWound':v-=2.5;break;case 'keep':v+=2;break;case 'keepPawn':v+=3;break;case 'passFirst':break;case 'pick':v+=Math.max(...a.map(opsValue));break;
   case 'ifItem':v+=opsValue(has(a)?b:op[3]);break;case 'ifWeapon':v+=opsValue(G.weapon>=a?b:op[3]);break;case 'pileWood':v+=1.5*a;break;case 'unfog':v+=2*a;break;
   default:v+=xValue(op)}}return v}
-function aiChoose(title,opts,c,extra){const kind=extra&&extra.kind;const val=o=>(o.ops?opsValue(o.ops):0);
+function aiChoose(title,opts,c,extra){const seen=aiAsk(opts,c,extra);if(seen!=null)return seen;const kind=extra&&extra.kind;const val=o=>(o.ops?opsValue(o.ops):0);
   const best=f=>{let bi=0,bv=-1e9;opts.forEach((o,i)=>{const v=f(o,i);if(v>bv){bv=v;bi=i}});return bi};
   switch(kind){
   case 'roofpal':{if(extra.sign>0)return best(o=>/Roof/.test(o.l)?(G.camp.roof<=G.camp.pal?2:1):1.5);return best(o=>/oof/.test(o.l)?G.camp.roof-(weatherAhead()?1.5:0):G.camp.pal)}
@@ -159,7 +159,7 @@ function aiPlan1(forChars){if(!planOpen())return;forChars=forChars||G.chars.filt
   for(let n=0;n<3;n++){for(const a of G.plan.acts.slice()){for(const p of aiPawnPool(forChars))if(a.pw.length<actNeed(a).need&&!pawnWhy(p.id,a))a.pw.push(p.id);if(a.pw.length<actNeed(a).need&&a.pw.every(q=>{const o=pawnInfo(q);return o&&(o.c==null||forChars.includes(o.c))}))for(const q of a.pw.slice())unplace(q)}
     for(const p of aiPawnPool(forChars).filter(p=>p.c!=null)){const w=whereGo(p.id);if(w)place(p.id,...w)}}
   if(SC().aiMend)SC().aiMend(forChars);
-  if(!AIHINT&&G.plan.acts.some(a=>a.type==='build')&&living().some(c=>forChars.includes(c.i)&&c.k==='carpenter'&&!skillWhy(c.i,'thrifty')&&c.det>=AIW.thrd))useSkill(living().find(c=>c.k==='carpenter').i,'thrifty')}
+  if(!AIHINT&&G.plan.acts.some(a=>a.type==='build')&&living().some(c=>forChars.includes(c.i)&&c.k==='carpenter'&&!skillWhy(c.i,'thrifty')&&(c.det>=AIW.thrd||AIWILD&&!c.human&&Math.random()<.5)))useSkill(living().find(c=>c.k==='carpenter').i,'thrifty')}
 // cheap boosts before planning: tokens, items, skills, the signal pile
 function aiPrePlan(forChars){if(!AIHINT)aiBoosts(forChars);if(planOpen())aiPile()}
 function aiBoosts(forChars){if(G.dark){dBoosts(forChars);if(!planOpen())return}const hum=forChars.some(i=>P(i)&&P(i).human);for(let i=G.own.length-1;i>=0&&!hum;i--){const k=G.own[i]&&G.own[i].k;if(!k||k==='leaves')continue;
@@ -170,7 +170,8 @@ function aiBoosts(forChars){if(G.dark){dBoosts(forChars);if(!planOpen())return}c
   for(const it of G.items.slice()){if(it.k==='biscuits'&&food()<eatersNeed())useItem('biscuits');if(it.k==='bottle')useItem('bottle');if(it.k==='pipe')useItem('pipe');if(it.k==='stormglass'&&!G.wxEarly&&(wxTab()[G.round]||[]).length)useItem('stormglass')}
   for(const c of living().filter(c=>forChars.includes(c.i)&&!c.npc)){const tr=[['peptalk',()=>G.morale<AIW.pepm&&c.det>=AIW.pepd],['broth',()=>c.det>=AIW.brothd&&food()<eatersNeed()+AIW.brothf],['remedy',()=>living().some(x=>x.w>=AIW.rem)&&c.det>=3],['keeneye',()=>c.det>=6],['fortify',()=>c.det>=5],['drive',()=>c.det>=7&&G.weapon>=4],['idea',()=>c.det>=6&&G.inv.deck.length],...(G.x?XSKILL_AI.map(([k,f])=>[k,()=>f(c)]):[]),...(c.tr==='elder'?[['elder',()=>G.round>4]]:[])];
     // for a human castaway ( Suggest) only skills that need no answer: a question would stop the plan half-made
-    for(const [k,f] of tr)if(!skillWhy(c.i,k)&&f()&&!(c.human&&['dig','nerd','idea','keeneye','recon','track','fortify','remedy'].includes(k))){useSkill(c.i,k);if(!planOpen())return}}}
+    if(AIWILD&&!c.human)for(const k of PLANSKILLS)if(k!=='thrifty'&&!tr.some(t=>t[0]===k))tr.push([k,()=>0]);
+    for(const [k,f] of tr)if(!skillWhy(c.i,k)&&(AIWILD?Math.random()<AIWILD:f())&&!(c.human&&['dig','nerd','idea','keeneye','recon','track','fortify','remedy'].includes(k))){useSkill(c.i,k);if(!planOpen())return}}}
 function aiPile(){if(G.scen==='marooned'){const room=SCEN.marooned.pileRoom();const spare=Math.floor(G.res.wood-(hasShelter()?0:AIW.shkeep)-(G.round>=G.rounds-1?AIW.keepl:AIW.keep)*stormTonight());const stagesLeft=pileCum().length-pileCum().filter(c=>c<=G.sc.pile).length;const late=(10-G.round)<=stagesLeft;if(room&&spare>0&&(late||spare>=AIW.spare))pileAdd(Math.min(room,spare))}}
 // ---------- driving the computer ----------
 let aiTimer=null;
@@ -183,7 +184,7 @@ function aiStep(){if(!G||G.over||!planOpen()||typeof GXR!=='undefined'&&GXR.isOp
   if(allAI()&&planOpen()){const e=startActions();if(e){console.error('AI plan invalid: '+e);clearPlan();for(const c of living())for(const p of allPawns().filter(p=>p.c===c.i))place(p.id,c.w?'rest':'camp',null);startActions()}}refresh()}
 
 // ---------- lookahead: try several plans, play each out to the next dawn a few times on reshuffled decks, keep the best ----------
-var AIPLANS=32,AISIMS=6,AIHOR=1;
+var AIPLANS=40,AISIMS=6,AIHOR=1;
 // Marooned: the chance to win from this dawn, learned from about 12,000 simulated games (one row of weights per day, 2 to 12)
 function dawnFacts(g){const lf=g.chars.filter(c=>!c.npc).map(c=>CHARS[c.k].die-c.w),mn=Math.min(...lf),sm=lf.reduce((a,b)=>a+b,0)/lf.length;const t=g.map.map(m=>m.tile!=null&&!m.down?TILES.find(x=>x.no===m.tile):null);let sw=0,sf=0;t.forEach((x,p)=>{if(!x||p===g.camp.pos||dist(g.camp.pos,p)>1)return;x.src.forEach((s,i)=>{if(!g.map[p].exh[i])s==='wood'?sw++:sf++})});
  const terr=new Set(t.filter(Boolean).map(x=>x.terr)),camp=t[g.camp.pos],sh=g.camp.shelter||!!(camp&&camp.shelter),b=g.inv.built,th=k=>k?-opsValue(CARD[k].te):0;
@@ -217,21 +218,57 @@ function planValue(){if(!G||G.over||G.phase!=='plan'||!G.plan)return 0;let t=0;c
     const dt=dtype(a);if(n.roll&&k<n.max&&PSUCC[dt])v=v*PSUCC[dt]-PWOUND[dt]*AIW.wp-PADV[dt]*AIW.ap+(1-PSUCC[dt])*AIW.sure;
     t+=v-(k-n.max>0?k-n.max:0)}
   return t}
-function simOnce(json,seed){const keep=G,hint=AIHINT;AIHINT=0;G=JSON.parse(json);G.rng=seed>>>0;for(const c of G.chars){c.human=false;if(c.hh!==undefined)c.hh=false}
-  // hidden order is unknown to the planner: reshuffle every face-down pile
+// ---------- the chance to win from this dawn, learned from simulated games on every island (ai-learn.js, ai-fit.py): V = shared facts through a small net + this island's own facts ----------
+// facts every island shares: life, stores, camp, what threatens, what is built, land near the camp, days and weather left
+function dawnShared(g){const st=(v,...a)=>a.map(x=>v>=x?1:0),lf=[],dt=[];for(const c of g.chars)if(!c.dead&&!c.npc&&!c.nat){lf.push(CHARS[c.k].die-c.w);dt.push(c.det)}lf.sort((a,b)=>a-b);const n=lf.length||1,mn=lf[0]||0,nx=lf[1]!=null?lf[1]:mn,avg=lf.reduce((a,b)=>a+b,0)/n;
+ const left=g.rounds-g.round+1,cp=g.camp.pos,ct=tileOf(g.map[cp].tile),sh=g.camp.shelter||!!(ct&&ct.shelter),fd=g.res.food+g.res.pfood,b=g.inv.built;
+ let rn=0,sn=0,an=0,r1=0,s1=0,a1=0,r3=0,cl=0;for(let r=g.round;r<=g.rounds;r++)for(const d of wxTab()[r]||[]){const k=r-g.round;if(d==='rain'){rn++;if(!k)r1=1;if(k<3)r3++}else if(d==='snow'){sn++;if(!k)s1=1;if(k<3)r3++}else if(d==='animals'){an++;if(!k)a1=1}}
+ let nw=0,nf=0,land=0,ex=0,free=0,slow=0,fog=0;for(const m of g.map){if(m.fog)fog++;if(m.tile==null||m.down)continue;land++;const t=tileOf(m.tile);if(!t)continue;const near=m.id!==cp&&dist(cp,m.id)<2;if(near&&(m.tok.time||m.fog||m.ash))slow++;t.src.forEach((s,i)=>{if(m.exh[i]){ex++;return}if(m.id===cp){free++;return}if(near)s==='wood'?nw++:nf++})}
+ const terr=explored(),th=g.ev.threat.map(k=>k&&CARD[k]?-opsValue(CARD[k].te):0),bw=g.ev.wait&&BEAST[g.ev.wait]?Math.max(0,BEAST[g.ev.wait].str-g.weapon):0,it=k=>g.items.reduce((s,i)=>s+(i.k===k?i.uses:0),0);
+ const soon=r1+s1+g.wx.rain+g.wx.snow;cl=Math.max(0,1.3*soon-g.camp.roof);
+ return [mn/10,...st(mn,2,3,4,6),nx/10,avg/10,n/2,n===1?1:0,n>2?1:0,g.fri&&!g.fri.dead?1:0,g.fri&&!g.fri.dead?g.fri.w/3:0,g.dog?1:0,dt.reduce((s,d)=>s+Math.min(d,6),0)/n/4,dt.reduce((s,d)=>s+Math.min(d,15),0)/n/8,Math.min(...dt,9)/4,g.morale/2,g.morale<0?1:0,
+  Math.min(fd/n,2),...st(fd/n,.5,1,1.5),Math.min(g.res.pfood,5)/3,Math.min(g.res.wood,10)/5,...st(g.res.wood,1,2,4),Math.min(g.res.fur,4)/2,g.res.fur?1:0,sh?1:0,sh?left/6:0,Math.min(g.camp.roof,5)/2,...st(g.camp.roof,1,2,3),Math.min(g.camp.pal,4)/2,g.camp.pal?1:0,Math.min(g.weapon,8)/4,...st(g.weapon,1,3),
+  left/6,left<2?1:0,left<4?1:0,rn/4,sn/4,an/4,r1,s1,a1,r3/3,cl,Math.max(0,(rn>0)*1.2+(sn>0)*1.2-g.camp.roof)*Math.min(left,5)/5,a1&&!g.camp.pal?1:0,g.wx.storm?Math.max(0,g.wx.storm-g.camp.pal):0,g.wx.animals||0,
+  Math.min(nw,3)/2,Math.min(nf,3)/2,nf?1:0,land/6,ex/3,free/2,slow/2,fog/4,...['hills','plains','river','mountains','beach'].map(t=>terr.has(t)?1:0),
+  Math.max(-3,Math.min(9,th[0]||0))/4,Math.max(-3,Math.min(9,th[1]||0))/4,bw/3,g.hunt.length?1:0,g.items.reduce((s,i)=>s+i.uses,0)/3,it('rum')/2,g.own.length/3,Math.min(6,Object.keys(g.kept).length)/2,g.xp.length/2,['build','gather','explore'].filter(t=>g.tok[t].time).length,['build','gather','explore'].filter(t=>g.tok[t].adv||g.tok[t].reroll).length,
+  g.night.food||0,g.chars.filter(c=>c.npc&&!c.dead).reduce((s,c)=>s+(CHARS[c.k].die-c.w),0)/5,Object.keys(g.cost).reduce((s,k)=>s+g.cost[k],0)/2,
+  ...DAWNINV.map(k=>b[k]?1:0)]}
+const DAWNINV=['bricks','dam','fire','knife','map','medicine','pot','rope','shovel','basket','bed','belts','bow','cellar','corral','diary','drums','furnace','lantern','moat','pit','raft','sack','shield','wall','snare','fireplace','shortcut','spear'];
+// this island's own facts by name: progress towards the goal, its numbers and lists, its tools and stores
+function dawnOwn(g){const o={},S=SCENARIOS[g.scen],num=v=>typeof v==='number'?v:v===true?1:Array.isArray(v)?v.length:v&&typeof v==='object'?Object.keys(v).length:0;for(const k in g.sc)o[k]=num(g.sc[k]);
+ for(const k in g.sc)if(Array.isArray(g.sc[k])&&g.sc[k].length<12&&typeof g.sc[k][0]==='number')o[k+'+']=g.sc[k].reduce((s,x)=>s+(+x||0),0);else if(g.sc[k]&&typeof g.sc[k]==='object'&&!Array.isArray(g.sc[k])){const v=Object.values(g.sc[k]);if(v.length<12&&v.every(x=>typeof x==='number'))o[k+'+']=v.reduce((a,b)=>a+b,0)}
+ for(const k in g.inv.built)if(!DAWNINV.includes(k))o['b_'+k]=1;for(const k in g.res)if(!RES.includes(k))o['r_'+k]=Math.min(9,g.res[k]);if(g.mw)o.mw=g.mw;if(g.gear)o.gear=g.gear.length;if(g.dark){const s=g.chars.filter(c=>!c.dead&&c.s!=null).map(c=>num(c.s));o.mind=Math.min(...s,99)}
+ if(S.goals||g.sc.goals)o.goals=(g.sc.goals||[]).filter(k=>g.inv.built[k]).length;o.camp=dist(START_POS,g.camp.pos)>9?9:dist(START_POS,g.camp.pos);const T=campTile();o.src=T?T.src.length:0;o.tot=g.map.filter(m=>m.tile!=null&&!m.down&&(tileOf(m.tile)||{}).totem).length;
+ let v=0;try{v=SCEN[g.scen].score?SCEN[g.scen].score(g):goalOf(g)}catch(e){}o.score=Math.max(-999,Math.min(999,+v||0));return o}
+var AIV=null;   // {net: {w1,b1,w2}, own: {island: {names, mean, spread, w, wt, ws, b}}}
+function winLogit(g){const I=AIV&&AIV.own[g.story||g.scen];if(!I||g.cmp&&g.cmp.goal&&g.cmp.goal.type==='custom')return null;const x=dawnShared(g),o=dawnOwn(g),N=AIV.net,t=(g.rounds-g.round+1)/6;let s=I.b;
+ for(let h=0;h<N.b1.length;h++){let a=N.b1[h];const w=N.w1[h];for(let i=0;i<x.length;i++)a+=w[i]*x[i];if(a>0)s+=a*N.w2[h]}
+ for(let i=0;i<x.length;i++)s+=I.ws[i]*x[i];for(let i=0;i<I.names.length;i++){const z=Math.max(-3,Math.min(4,((o[I.names[i]]||0)-I.mean[i])/I.spread[i]));s+=z*(I.w[i]+I.wt[i]*t)}return s}
+// what a dawn is worth to the search: 1000 x the chance to win; islands without learned facts use the old points
+function dawnWorth(g){if(g.over)return AIV&&AIV.own[g.story||g.scen]&&!(g.cmp&&g.cmp.goal&&g.cmp.goal.type==='custom')?(g.over.win?1000:0):stateScore(g);const l=winLogit(g);return l==null?stateScore(g):1000/(1+Math.exp(-l))}
+// play the copy in G on to the next dawn (the hidden order is unknown: every face-down pile is shuffled first) and say what that dawn is worth
+function simOnce(json,seed,opt){const keep=G,hint=AIHINT;AIHINT=0;try{G=JSON.parse(json);G.rng=seed>>>0;for(const c of G.chars){c.human=false;if(c.hh!==undefined)c.hh=false}
   shuffle(G.ev.deck);shuffle(G.tileDeck);shuffle(G.mys.deck);shuffle(G.hunt);shuffle(G.beast);shuffle(G.discs);for(const d in G.adv)shuffle(G.adv[d]);if(G.dark){shuffle(G.cult);shuffle(G.cond)}
-  G.stk.push({f:'fn',k:'go'});const r0=G.round;let n=0;while(!G.over&&n++<80){run();if(G.phase==='plan'&&G.round>=r0+(SC().hor||AIHOR))break;if(G.phase==='plan'&&!G.q){aiPlan();G.stk.push({f:'fn',k:'go'});continue}if(!G.stk.length)break}
-  const sc=stateScore(G);G=keep;AIHINT=hint;return sc}
-// first 32 plans of different kinds, then the best three are changed bit by bit: a job or two go out and something else comes in
-var AIMS=900;   // most time for one day's plan in the browser, in milliseconds
-function aiPlanBest(forChars){if(UI.sim||AIPLANS<=1)return aiPlan(forChars);forChars=forChars||living().map(c=>c.i);const base=JSON.stringify(G),fxn=UI.fx.length,t0=performance.now(),late=()=>AIMS&&performance.now()-t0>AIMS,seed=k=>(G0.seed*31+G0.round*977+k*7919)>>>0,G0=G,seen=new Set(),L=[],any=n=>Math.floor(Math.random()*n);let best=null;UI.sim=1;
-  const more=(e,n)=>{while(e.n<n){e.t+=simOnce(e.js,seed(e.n));e.n++}e.v=e.t/e.n;return e},
-   add=()=>{if(planProblems().length)return null;const key=JSON.stringify(G.plan.acts.map(a=>[a.type,a.tgt,a.pw.length,a.pay]))+G.res.wood+G.items.length+G.own.length;if(seen.has(key))return null;seen.add(key);const e={js:JSON.stringify(G),t:0,n:0,v:0};L.push(e);return e},ours=id=>{const p=pawnInfo(id);return !!p&&(p.c==null||forChars.includes(p.c))};
-  try{for(let i=0;i<AIPLANS&&!(L.length>3&&late());i++){G=JSON.parse(base);AIW.noise=i?1:0;AISTYLE=i||null;AIBOLD=[1,.08,.35][i%3];aiPlan(forChars);AIW.noise=0;AISTYLE=null;const e=add();if(e)more(e,3)}
-    L.sort((a,b)=>b.v-a.v);for(const e of L.slice(0,6))more(e,AISIMS);let top=L.filter(e=>e.n>=AISIMS).sort((a,b)=>b.v-a.v).slice(0,3);
-    for(let i=0;i<40&&top.length&&!late();i++){G=JSON.parse(top[i%top.length].js);const mine=G.plan.acts.filter(a=>a.pw.some(ours));if(!mine.length)break;
+  if(opt)pickOpt(JSON.parse(opt));else G.stk.push({f:'fn',k:'go'});const r0=G.round;let n=0;while(!G.over&&n++<80){run();if(G.phase==='plan'&&G.round>=r0+(SC().hor||AIHOR))break;if(G.phase==='plan'&&!G.q){aiPlan();G.stk.push({f:'fn',k:'go'});continue}if(!G.stk.length)break}
+  return dawnWorth(G)}finally{G=keep;AIHINT=hint}}
+// many plans of different kinds; the best are changed bit by bit (a job or two go out and something else comes in); the last few are played out often enough to tell them apart
+var AIMS=700,AITUNE=60,AIWILD=0;   // AIMS: most time for one day's plan, in milliseconds; AITUNE: changed plans; AIWILD: how freely a try uses skills
+function bareG(){const l=G.log;G.log=[];const j=JSON.stringify(G);G.log=l;return j}
+function aiPlanBest(forChars){if(UI.sim||AIPLANS<=1)return aiPlan(forChars);forChars=forChars||living().map(c=>c.i);const G0=G,base=bareG(),fxn=UI.fx.length,t0=performance.now(),late=p=>AIMS&&performance.now()-t0>AIMS*p,seed=k=>(G0.seed*31+G0.round*977+k*7919)>>>0,seen=new Set(),L=[],any=n=>Math.floor(Math.random()*n);let best=null;UI.sim=1;
+  const more=(e,n)=>{while(e.n<n){e.t+=simOnce(e.js,seed(e.n));e.n++}e.v=e.t/e.n;return e},rank=()=>L.sort((a,b)=>b.v-a.v),
+   add=()=>{if(planProblems().length)return null;const key=JSON.stringify(G.plan.acts.map(a=>[a.type,a.tgt,a.pw.length,a.pay]))+G.res.wood+G.items.length+G.own.length+G.chars.map(c=>c.det);if(seen.has(key))return null;seen.add(key);const e={js:JSON.stringify(G),t:0,n:0,v:0};L.push(e);return more(e,2)},ours=id=>{const p=pawnInfo(id);return !!p&&(p.c==null||forChars.includes(p.c))},
+   go=(noise,style,bold,wild)=>{AIW.noise=noise;AISTYLE=style;AIBOLD=bold;AIWILD=wild;try{aiPlan(forChars)}finally{AIW.noise=0;AISTYLE=null;AIBOLD=1;AIWILD=0;AITABOO=[]}};
+  try{for(let i=0;i<AIPLANS&&!(L.length>3&&late(.45));i++){G=JSON.parse(base);go(i?1:0,i||null,[1,.08,.35][i%3],i%2?.35:0);if(!G.over)add()}
+    rank();for(const e of L.slice(0,8))more(e,AISIMS);rank();
+    for(let i=0;i<AITUNE&&L.length&&!late(.8);i++){G=JSON.parse(L[i%Math.min(4,L.length)].js);const mine=G.plan.acts.filter(a=>a.pw.some(ours));if(!mine.length)break;
       for(let j=i%3===2?2:1;j>0&&mine.length;j--){const a=mine.splice(any(mine.length),1)[0];AITABOO.push(a.type+JSON.stringify(a.tgt));for(const id of a.pw.slice())if(ours(id))unplace(id)}
-      AIW.noise=1.2;AISTYLE=1+any(7);AIBOLD=[1,.08,.35][any(3)];aiPlan(forChars);AIW.noise=0;AISTYLE=null;AITABOO=[];const e=add();if(!e)continue;more(e,3);if(e.v>top[top.length-1].v-8){more(e,AISIMS);top.push(e);top=top.sort((a,b)=>b.v-a.v).slice(0,3)}}
-    best=top[0]}
-  finally{UI.sim=0;AIW.noise=0;AISTYLE=null;AITABOO=[];AIBOLD=1;UI.fx.length=Math.min(UI.fx.length,fxn)}
-  if(best)G=JSON.parse(best.js);else{G=JSON.parse(base);aiPlan(forChars)}}
+      go(1.2,1+any(7),[1,.08,.35][any(3)],0);const e=add();if(!e)continue;if(e.v>=L[Math.min(5,L.length-1)].v*.7)more(e,AISIMS);rank()}
+    for(const [k,n] of [[8,2],[4,4],[2,8]]){for(const e of L.slice(0,k))if(!late(1))more(e,AISIMS*n);const T=L.splice(0,k).sort((a,b)=>b.v-a.v);L.unshift(...T)}
+    best=L[0]}
+  finally{UI.sim=0;AITABOO=[];UI.fx.length=Math.min(UI.fx.length,fxn);G=G0}
+  if(best){G=JSON.parse(best.js);G.log=G.log.concat(G0.log)}else{G=JSON.parse(JSON.stringify(G0));aiPlan(forChars)}}
+// a question to a computer castaway: play every answer on to the next dawn a few times; null = no opinion (then the rules of thumb of aiChoose)
+var AIASK=8;
+function aiAsk(opts,c,extra){if(UI.sim||!AIASK||!AIV||!c||hum(c)||opts.length<2||opts.length>12||['tiles','track'].includes((extra||{}).kind)||winLogit(G)==null)return null;const js=bareG(),fxn=UI.fx.length,s0=(G.seed*17+G.round*331+G.logN*7)>>>0;UI.sim=1;
+  try{const L=opts.map((o,i)=>({i,o:JSON.stringify(o),t:0,n:0})),more=(e,n)=>{while(e.n<n){e.t+=simOnce(js,s0+e.n*7919,e.o);e.n++}};for(const e of L)more(e,AIASK);L.sort((a,b)=>b.t-a.t);for(const e of L.slice(0,2))more(e,AIASK*4);L.sort((a,b)=>b.t/b.n-a.t/a.n);return L[0].t/L[0].n===L[1].t/L[1].n?null:L[0].i}
+  catch(e){return null}finally{UI.sim=0;UI.fx.length=Math.min(UI.fx.length,fxn)}}

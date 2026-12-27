@@ -1,0 +1,31 @@
+{
+ "box": "x1+x2",
+ "read_on": "27 Dec 2026",
+ "printed": {
+  "adventure": 2
+ },
+ "in_source": {
+  "adventure": 0
+ },
+ "cards": [],
+ "found": [
+  {
+   "box": "x1",
+   "year": 2021,
+   "facts": [
+    "a single extra adventure on a map already in the adventure book, with its own story and setup (catalogue line, not the sheet)"
+   ]
+  },
+  {
+   "box": "x2",
+   "year": 2023,
+   "facts": [
+    "a single extra adventure, handed to the backers as a file"
+   ]
+  }
+ ],
+ "unknown": [
+  "both: goal, which map, start spaces, foes by hero count, special rules, rewards",
+  "not in the open companion-app data set (all its editions searched), not in the open card-and-scan data set, no wiki, translation or print-and-play page found"
+ ]
+}
