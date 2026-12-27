@@ -9,5 +9,5 @@ const asked=(run,k,o)=>{o=o||{};run(`{const M=MSN['${k}'];newGame({mission:'${k}
 const step=(run,s)=>run(`msStep('${s}','plan',()=>{G.done9=1})`),ans=(run,k)=>run(`performMove({act:'ask',k:'${k}'},G.q.side)`),W=run=>run('G.winner==="draw"?"draw":G.winner?""+roleOf(+G.winner[1]-1):""');
 const kill=(run,e)=>run(`for(const s of G.ships.filter(s=>${e}))if(s.alive){s.flags.dyingPS=null;destroy(s,'x')}`),clean=run=>run('G.rocks=G.rocks.filter(o=>o.th);for(const s of G.ships)if(!s.fix&&s.alive){s.x=30+40*G.ships.indexOf(s);s.y=30;s.h=Math.PI/2}');
 const fact=k=>F.missions.find(m=>m.key===k),pts=(run,r)=>run(`G.pts[sideOf(${r})]`);
-const base={init:(k,run)=>{const i=fact(k).initiative,g=run('roleOf(G.init)');return /won more/.test(i)?true:i==='normal rule'?g===run('G.pts[0]===G.pts[1]?1:roleOf(G.pts[0]<G.pts[1]?0:1)')||k==='m5':(i[1]==='0'?0:1)===g}};
+const base={init:(k,run)=>{const i=fact(k).initiative,g=run('roleOf(G.init)');return /won more/.test(i)?true:i==='normal rule'?g===run('G.pts[0]===G.pts[1]?1:roleOf(G.pts[0]<G.pts[1]?0:1)')||k==='m5':(x=>x<0?(i[1]==='0'?0:1):x)(run(`MSN['${k}'].facs.indexOf(${+i[1]})`))===g}};
 module.exports={mk,F,T,J,U,go,asked,step,ans,W,kill,clean,fact,pts,base,end:n=>{console.log(`${n}: ${ok} pass, ${bad} fail`);process.exit(bad?1:0)}};
