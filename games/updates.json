@@ -1,6 +1,24 @@
 [
  {
   "date": "2026-12-27",
+  "game": "wickdeep",
+  "title": "All floor plans compared",
+  "items": [
+   "Ghouls, elite monks and two bosses now hit as the printed cards say",
+   "The road maps are still our own; we are redrawing them from the printed ones",
+   "All 25 road maps are the printed ones now, with walls and doors between the rooms",
+   "Moving traps, the current, fallen doorways and other map rules are in",
+   "Our own two heroes and old adventures are out; an old campaign is kept aside",
+   "The Hint button names one useful step: the next door, chest, card or space",
+   "No more waiting in an empty room",
+   "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
+   "The plans of all 25 adventures match the printed book",
+   "The boxes page says which two extra adventures are not public"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "perch-and-plume",
   "title": "Solo rival, southern birds",
   "items": [
@@ -208,22 +226,6 @@
    "All other maps and the outpost tiles were compared: no difference",
    "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
    "Both goals we were not sure about are right as they were"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wickdeep",
-  "title": "A hint that helps",
-  "items": [
-   "Ghouls, elite monks and two bosses now hit as the printed cards say",
-   "The road maps are still our own; we are redrawing them from the printed ones",
-   "All 25 road maps are the printed ones now, with walls and doors between the rooms",
-   "Moving traps, the current, fallen doorways and other map rules are in",
-   "Our own two heroes and old adventures are out; an old campaign is kept aside",
-   "The Hint button names one useful step: the next door, chest, card or space",
-   "No more waiting in an empty room",
-   "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten"
   ],
   "check": ""
  },
