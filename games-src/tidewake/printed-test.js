@@ -26,4 +26,18 @@ for(const np of [2,4,6]){let turns=0,moves=0,spawns=0,sunk=0;const t0=Date.now()
     if(why||X.G.phase!=='over'){bad++;console.log('FAIL',np,g,why||'unfinished')}
     turns+=X.G.turn;const s=X.G.stats;moves+=s.levMove||0;spawns+=s.levSpawn||0;sunk+=s.levKillShip||0}
   console.log(`${np} players: ${G} games, avg turns ${(turns/G).toFixed(1)}, leviathan moves ${moves}, rises ${spawns}, junks crushed ${sunk}, ${((Date.now()-t0)/1000).toFixed(0)}s`)}
+// Deepwater Perils: pieces and printed arrows against content/x1.json, then 10 computer games with every piece
+const X1=require('./content/x1.json').cards,card=k=>X1.find(c=>c.key===k),Q=load(['data.js','engine.js'],';globalThis.__Q={GATE_ID,CANNON_IDS,MAEL_ARR,PERILS};').ctx.__Q;
+assert.strictEqual(Q.PERILS,1);assert.strictEqual(Q.CANNON_IDS.length,card('deck cannon').copies);
+const AT={top:'N',right:'E',bottom:'S',left:'W'},M=card('maelstrom');for(let d=1;d<=6;d++)assert.strictEqual(Q.MAEL_ARR[d-1],M.arrows[d]?AT[M.arrows[d]]:null,'maelstrom die '+d);
+X.newGame({players:2,seed:3,exp:{wave:1}});card('rogue wave').strength_by_round.forEach((v,n)=>{X.G.wave={x:2,y:2,r:0,n,owner:0,pt:0};assert.strictEqual(E.waveStr(),v,'wave strength, round '+(n+1))});
+// a ship carried by the gate lands where the dice would put a leviathan
+for(let sd=1;sd<200;sd++){X.setSeed(sd);X.newGame({players:2,seed:sd,exp:{rift:1}});let k=0;while(X.G.q&&k++<9)X.performMove({a:'q',i:0},X.sideToAct());
+  const G=X.G,s=G.ships[0];G.ag=[];G.agI=0;G.q=null;G.phase='play';G.mons=[];G.bd.fill(null);G.gates=[{x:2,y:2}];Object.assign(s,{x:null,y:null,e:null,on:[2,2]});if(!G.hands[0].some(c=>c<56))G.hands[0]=[1,2,3];E.AG.gateShip({seat:0});
+  assert(s.tp&&s.tp.x>=1&&s.tp.x<=5&&s.tp.y>=1&&s.tp.y<=5,'gate landing '+JSON.stringify(s.tp))}
+{const tot={};for(let g=0;g<10;g++){const np=2+g%4,seed=50021+977*g;X.setSeed(seed);X.ai.setAiSeed(seed^0x5bd1);X.newGame({players:np,level:'normal',first:g%np,exp:{rift:1,wave:1,maelstrom:1,cannon:1}});let k=0,why='';
+    while(X.G.phase!=='over'&&k++<6000){const st=X.ai.aiStep();if(!st){why='stall';break}const m=X.performMove(st.m,st.seat);if(!m.success){why='rejected '+m.error;break}const iv=X.checkInvariants();if(iv.length){why=iv[0];break}}
+    if(why||X.G.phase!=='over'){bad++;console.log('FAIL perils',g,why||'unfinished')}
+    tot.turns=(tot.turns||0)+X.G.turn;for(const s of ['gatePlay','waveSpawn','waveCapsize','maelSpawn','maelMove','cannonShoot','cannonSave'])tot[s]=(tot[s]||0)+(X.G.stats[s]||0)}
+  console.log('PASS content x1; 10 perils games',JSON.stringify(tot))}
 console.log(bad?'FAIL '+bad:'PASS bot games');process.exit(bad?1:0);

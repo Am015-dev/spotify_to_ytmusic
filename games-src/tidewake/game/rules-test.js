@@ -168,6 +168,15 @@ T('FIX5 teams: only 4, 6 or 8 players (5 -> 4, 7 -> 6, 2 -> 4)',()=>{for(const [
 T('FIX3 easy solo (our variant): 4 starting leviathans, goal 24 turns',()=>{game(1,{variant:'easysolo'});eq(X.G.mons.filter(m=>m.k==='L').length,4);eq(X.G.opts.goal,24)});
 T('knowledge hides others\' hands, deck order, monster-deck order and seed',()=>{game(3,{exp:{cannon:1,rift:1}});const K=X.knowledge(1);ok(K.hands[0].every(c=>c===-1)&&K.hands[1].every(c=>c>=0),'own hand only');ok(K.deck.every(c=>c===-1));ok(K.seed===undefined&&K.rng===undefined);
   ok(JSON.stringify(K.mdeck)===JSON.stringify(K.mdeck.slice().sort((a,b)=>a-b)),'monster deck order hidden');inv()});
+T('Maelstrom: the die takes it the way of the printed arrow 1-4, turned as the tile was laid; 5 and 6 keep it still',()=>{game(2,{exp:{maelstrom:1}});
+  const way=[[0,-1],[1,0],[0,1],[-1,0]],seen=new Set();
+  for(let r=0;r<4;r++)for(let sd=1;sd<60;sd++){rig({ships:[{x:5,y:5,e:4},{x:0,y:5,e:6}],mons:[{id:11,x:2,y:2,r},{id:0,x:0,y:0},{id:1,x:5,y:0},{id:2,x:4,y:4}]});X.G.rng=sd*977;const c0=X.G.stats.maelMove||0;X.G.agI=0;E.AG.mael({});run();
+    const m=E.monById(11),d=[m.x-2,m.y-2];if((X.G.stats.maelMove||0)===c0){eq(d,[0,0]);seen.add('still'+r);continue}
+    const face=way.findIndex((w,i)=>{const v=way[(i+r)%4];return v[0]===d[0]&&v[1]===d[1]});ok(face>=0,'one square');eq(m.r,r,'keeps its facing');seen.add(r+':'+face)}
+  eq(seen.size,20,'all four ways and still, for every facing')});
+T('Rogue Wave: placed like a leviathan, so never on a leviathan\'s square',()=>{game(2,{exp:{wave:1}});
+  for(let sd=1;sd<200;sd++){rig({ships:[{x:0,y:0,e:0},{x:5,y:5,e:4}],mons:[{id:0,x:3,y:3},{id:1,x:2,y:3},{id:2,x:3,y:2}],hands:[[1,2,3]]});X.G.rng=sd*433;X.G.mdeck=[10];X.G.agI=0;E.AG.spawn({});
+    ok(X.G.wave&&!E.monAt(X.G,X.G.wave.x,X.G.wave.y),'seed '+sd)}});
 // ---- the published 7x7 board: dice reach columns/rows 1-6 only; start marks sit on all four edges of the 7x7 grid
 {const Y=load(['data.js','engine.js','ai.js']);
  T('7x7 board: 49 squares, start marks on the 7-square edges',()=>{Y.setSeed(9);Y.newGame({players:2,first:0});ok(Y.G.bd.length===49,'49 squares');

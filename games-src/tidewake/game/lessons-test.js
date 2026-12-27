@@ -59,7 +59,7 @@ async function run(b, W, H) {
   const qUp = () => p.waitForFunction(() => GXST.state().phase !== 'play' || (G.q && G.q.who === 0), null, { timeout: 8000 }).catch(() => { });
   const answer = async re => { await qUp(); const i = await p.evaluate(re => { const o = G.q && G.q.opts; if (!o) return -1; return o.findIndex(x => new RegExp(re).test(x.l)); }, re.source); if (i < 0) return false; await tap('[data-a=q][data-i="' + i + '"]'); await sleep(150); if (await p.evaluate(i => !!(G.q && G.q.who === 0 && GXST.state().phase === 'play' && document.querySelector('[data-a=q][data-i="' + i + '"]')), i)) await tap('[data-a=q][data-i="' + i + '"]'); return true; };
   // a question that needs a sensible answer (gate flow): take the first option that rides to an open end / places a tile, never "Accept"
-  const answerAny = async () => { for (let k = 0; k < 6; k++) { await sleep(200); await qUp(); const i = await p.evaluate(() => { const o = G.q && G.q.who === 0 && G.q.opts; if (!o) return -2; const j = o.findIndex(x => /open end/.test(x.l)); return j >= 0 ? j : o.findIndex(x => !/Accept/.test(x.l)); }); if (i === -2) return; if (await p.$('[data-a=q][data-i="' + i + '"]')) await tap('[data-a=q][data-i="' + i + '"]'); } };
+  const answerAny = async () => { for (let k = 0; k < 6; k++) { await sleep(200); await qUp(); const i = await p.evaluate(() => { const o = G.q && G.q.who === 0 && G.q.opts; if (!o) return -2; const j = o.findIndex(x => /open sea|open end/.test(x.l)); return j >= 0 ? j : o.findIndex(x => !/Accept/.test(x.l)); }); if (i === -2) return; if (await p.$('[data-a=q][data-i="' + i + '"]')) await tap('[data-a=q][data-i="' + i + '"]'); } };
   const playGame = async () => {
     for (let k = 0; k < 40; k++) {
       await myTurn(); const s = await st(); if (s.phase !== 'play') return;
@@ -82,7 +82,7 @@ async function run(b, W, H) {
     if (!(await phase('fail', 20000))) { note(id + ': a wrong move did not fail ' + JSON.stringify(await p.evaluate(() => ({ q: !!G.q, busy: UI.busy, ag: G.ag.length, side: sideToAct(), alive: G.ships[0].alive, n: TWL.L.n, ph: GXST.state().phase })))); return false; }
     const s = await st(); if (!/\w{4}/.test(s.msg)) note(id + ': fail has no message'); return true;
   };
-  const ids = Object.keys(SOLVE).filter(k => ['cannon', 'gate', 'wave'].indexOf(k) < 0).filter(k => !process.env.ONLY || process.env.ONLY.split(',').indexOf(k) >= 0);
+  const ids = Object.keys(SOLVE).filter(k => !process.env.ONLY || process.env.ONLY.split(',').indexOf(k) >= 0);
   lap('ready'); // 1) picker
   let s = await st();
   const n = await p.evaluate(() => document.querySelectorAll('.gxst-pick').length);

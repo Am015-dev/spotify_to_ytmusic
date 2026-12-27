@@ -1,5 +1,6 @@
 {
  "box": "x1",
+ "source_note": "the publisher's own rule sheet for this box, with pictures of the tiles; no workshop mod holds the box",
  "printed": {
   "rift gate": 1,
   "rogue wave": 1,
@@ -7,9 +8,78 @@
   "maelstrom": 1,
   "deck cannon": 5
  },
- "in_source": {},
- "cards": [],
+ "in_source": {
+  "rift gate": 1,
+  "rogue wave": 1,
+  "wave marker": 1,
+  "maelstrom": 1,
+  "deck cannon": 5
+ },
+ "cards": [
+  {
+   "key": "rift gate",
+   "kind": "in the current pile",
+   "copies": 1,
+   "effect": "Played instead of a current or to escape a sinking; stays; ships and leviathans on it go to a square rolled like a leviathan's.",
+   "source": "rule sheet"
+  },
+  {
+   "key": "rogue wave",
+   "kind": "in the leviathan pile",
+   "copies": 1,
+   "effect": "Sweeps the row across its heading; a ship in it rolls one die and must reach the strength; moves one square a round toward the marker.",
+   "source": "rule sheet",
+   "arrows_clockwise_from_the_top": [
+    2,
+    3,
+    3,
+    4
+   ],
+   "heading_at_placement": "the arrow 2",
+   "strength_by_round": [
+    2,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "key": "wave marker",
+   "kind": "edge marker",
+   "copies": 1,
+   "effect": "Shows the direction and strength of the wave.",
+   "source": "rule sheet",
+   "arrows_read": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "maelstrom",
+   "kind": "in the leviathan pile",
+   "copies": 1,
+   "effect": "Moves one square on turns without a leviathan roll, to the arrow with the number rolled on one die; destroys what it enters.",
+   "source": "rule sheet",
+   "arrows": {
+    "1": "top",
+    "2": "right",
+    "3": "bottom",
+    "4": "left"
+   },
+   "stays_on": [
+    5,
+    6
+   ]
+  },
+  {
+   "key": "deck cannon",
+   "kind": "in the current pile",
+   "copies": 5,
+   "effect": "Destroys a leviathan about to sink you, or one beside your wake instead of a current; then leaves the game.",
+   "source": "rule sheet"
+  }
+ ],
  "unknown": [
-  "No mod holds this box: arrow numbers of the wave and maelstrom tiles are not read."
+  "The other two arrows of the edge marker are hidden behind the wave tile in the picture; its strength is the wave's, so nothing depends on them."
  ]
 }

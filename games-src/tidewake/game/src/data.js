@@ -33,9 +33,10 @@ var LEV=[
 var SQ=[1,2,3,3,4,5],SQY=[5,4,3,3,2,1],SQW=[0,1,1,2,1,1,0];
 // only printed content can be started: the expansion box, Calm sea and Short solo are off (named on the Boxes page); the Journey's stops use printed pieces
 var PRINTED_ONLY=1;
-function printedOnly(s){if(PRINTED_ONLY){s.exp={rift:0,wave:0,maelstrom:0,cannon:0};s.calmV=false;if(s.variant==='easysolo')s.variant=null}return s}
+var PERILS=1;                        // the Deepwater Perils box, every piece as on the publisher's rule sheet; 0 takes it off offer
+function printedOnly(s){if(PRINTED_ONLY){if(!PERILS)s.exp={rift:0,wave:0,maelstrom:0,cannon:0};s.calmV=false;if(s.variant==='easysolo')s.variant=null}return s}
 var WAVE_ID=10,MAEL_ID=11;            // Rogue Wave and Maelstrom ride in the leviathan deck
-var MAEL_ARR=['E','S','W','N',null,null]; // maelstrom: die 1-6 (5 and 6 = no move)
+var MAEL_ARR=['N','E','S','W',null,null]; // maelstrom: die 1-6, the arrows as printed on its tile before it is turned (5 and 6 = no move)
 var DIRN={N:0,E:1,S:2,W:3};
 var GATE_NAME='Rift Gate',CANNON_NAME='Deck Cannon',WAVE_NAME='Rogue Wave',MAEL_NAME='Maelstrom';
 var LEV_AT_START={1:6,2:6,3:6,4:6,5:5,6:5,7:4,8:4};

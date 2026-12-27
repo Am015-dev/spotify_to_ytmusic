@@ -26,7 +26,7 @@ function monRisk(B,front,on,L,handAfter){if(!L.rk)return 0;let pf=0,po=0;
   for(const m of B.mons){if(m.k==='L'){for(let die=1;die<=5;die++){const a=LEV[m.id].arr[die-1];if(a==='R')continue;const dd=DIR[(DIRN[a]+m.r)%4],tx=m.x+dd[0],ty=m.y+dd[1];
         if(front&&tx===front[0]&&ty===front[1])pf+=1/6;if(on&&tx===on[0]&&ty===on[1])po+=1/6}
       const rise=q=>q?SQW[q[0]]*SQW[BW-1-q[1]]/216:0;pf+=rise(front);po+=rise(on)}   // its 6: a new one rises on that square
-    else{for(let die=1;die<=4;die++){const dd=DIR[DIRN[MAEL_ARR[die-1]]],tx=m.x+dd[0],ty=m.y+dd[1];const w=20/36*0.6;
+    else{for(let die=1;die<=4;die++){const dd=DIR[(DIRN[MAEL_ARR[die-1]]+m.r)%4],tx=m.x+dd[0],ty=m.y+dd[1];const w=20/36*0.6;
         if(front&&tx===front[0]&&ty===front[1])pf+=w/6;if(on&&tx===on[0]&&ty===on[1])po+=w/6}}}
   const alive=B.ships.filter(s=>s.alive).length;const per=Math.min(.95,(16/36)*(pf+po));let risk=1-Math.pow(1-per,Math.max(1,alive));
   if(handAfter){if(handAfter.some(isCannon))risk*=.4;if(handAfter.some(isGate))risk*=.75}return risk}

@@ -1,4 +1,4 @@
-# tidewake: ours against printed (photo, one workshop mod; base only)
+# tidewake: ours against printed (base: photos in one workshop mod; box x1: the publisher's rule sheet with tile pictures)
 
 - board numbers, columns: ours 1-6 over columns 1-6, column 7 never rolled; printed 1=col 2, 2=col 3, 3 and 4=col 4, 5=col 5, 6=col 6 (columns 1 and 7 never)
 - board numbers, rows: ours 1-6 over rows 1-6 from the top; printed 1=2nd row from the bottom, 2=3rd, 3 and 4=middle, 5=5th, 6=6th (top and bottom rows never)
@@ -37,3 +37,10 @@
 - Easy solo: our own 4 starting leviathans and 24-turn goal; team play for 4, 6 or 8 (team sizes ours)
 - Lessons and first-game script; own leviathan names and layouts; our own board numbering; our own 21 doubled currents
 - Rift gate escape onto a neighbour square and two-pass gate guard (our readings)
+
+## Box x1 (all fixed)
+- maelstrom die: ours was 1 east, 2 south, 3 west, 4 north on a fixed compass; printed 1-4 are arrows on the tile (top, right, bottom, left) and turn with it
+- maelstrom after a move: ours forgot which way the tile was laid; it keeps it
+- rift gate landing square: ours used the raw die face; printed the same squares as placing a leviathan
+- rogue wave placement: ours could land on a leviathan's square; printed standard leviathan placement (rolled again)
+- still our reading: where a gate played out of turn is laid; a gate roll onto a leviathan is rolled again

@@ -83,7 +83,7 @@ const PAGES=()=>{const W=both(),names=W.map(x=>`the [[${x[0]==='wave'?'wave':'ma
   ['line','It moves one square each round, spares the tiles, and is gone when it leaves the chart.']]},
  {id:'mael',on:on('maelstrom'),title:'Maelstrom',blocks:[
   ['row',()=>expArt('mael'),'A whirlpool','It moves only on calm rolls, when the leviathans stay still.'],
-  ['table',[['Die','It goes'],['1','East'],['2','South'],['3','West'],['4','North'],['5 or 6','Nowhere']]],
+  ['table',[['Die','It goes'],['1 to 4','The way of that arrow on its tile'],['5 or 6','Nowhere']]],
   ['line','It destroys whatever it enters, leviathans and junks too. A current it destroys leaves the game. Off the chart, it is gone.']]},
  {id:'modes',title:'Other ways to play',blocks:[
   ['row',J(2),'Teams','4, 6 or 8 captains in two teams, every other seat. You may lay a tile for a teammate. The last team afloat wins.'],

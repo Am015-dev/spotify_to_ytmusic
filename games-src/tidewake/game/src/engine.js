@@ -120,7 +120,7 @@ function destroyTile(x,y,gone){const c=cellAt(G,x,y);if(!c)return;G.bd[y*BW+x]=n
 function rollSq(avoidMon,share){let x,y,k=0;do{x=SQ[d6()-1];y=SQY[d6()-1];k++}while(k<200&&(monAt(G,x,y)&&avoidMon||!share&&gateAt(G,x,y)));return [x,y]}
 AG.spawn=d=>{if(!G.mdeck.length){lg('The deep stirs, but no leviathan is left to rise.');return}
   const id=G.mdeck.shift();
-  if(id===WAVE_ID){const [x,y]=rollSq(false,true);const own=G.cur>=0?G.cur:(G.first+G.np-1)%G.np;G.wave={x,y,r:rnd(4),n:0,owner:own,pt:G.turn};stat('waveSpawn');lg(`A Rogue Wave rises at column ${x+1}, row ${y+1}, heading ${DNAME[G.wave.r]}.`,'big');if(G.phase==='play'&&G.cur>=0)now('waveRoll',{seat:G.cur});return}   // placed on the active junk's row: it rolls at once
+  if(id===WAVE_ID){const [x,y]=rollSq(true,true);const own=G.cur>=0?G.cur:(G.first+G.np-1)%G.np;G.wave={x,y,r:rnd(4),n:0,owner:own,pt:G.turn};stat('waveSpawn');lg(`A Rogue Wave rises at column ${x+1}, row ${y+1}, heading ${DNAME[G.wave.r]}.`,'big');if(G.phase==='play'&&G.cur>=0)now('waveRoll',{seat:G.cur});return}   // placed on the active junk's row: it rolls at once
   const [x,y]=rollSq(true,id===MAEL_ID);G.arr={id,k:id===MAEL_ID?'M':'L',x,y,r:rnd(4),dead:[],spawn:1};stat(id===MAEL_ID?'maelSpawn':'levSpawn');
   lg(`${levName(id)} rises at column ${x+1}, row ${y+1}.`,'big');now('arrive',{})};
 AG.arrive=d=>{const a=G.arr;if(!a)return;
@@ -153,9 +153,9 @@ function moveTo(m,dir){let tx=m.x+DIR[dir][0],ty=m.y+DIR[dir][1];
   G.arr={id:m.id,k:m.k,x:tx,y:ty,r:m.r,dead:[],move:1};now('arrive',{})}
 AG.mael=d=>{const m=G.mons.find(x=>x.k==='M');if(!m)return;const die=d6(),a=MAEL_ARR[die-1];
   if(!a){lg('The Maelstrom churns in place.');return}
-  const dir=DIRN[a];let tx=m.x+DIR[dir][0],ty=m.y+DIR[dir][1];
+  const dir=(DIRN[a]+m.r)%4;let tx=m.x+DIR[dir][0],ty=m.y+DIR[dir][1];
   if(!inB(tx,ty)){removeMon(m.id,'off');stat('maelOff');lg('The Maelstrom drains off the chart.');return}
-  stat('maelMove');lg(`The Maelstrom moves ${DNAME[dir]}.`);G.arr={id:m.id,k:'M',x:tx,y:ty,r:0,dead:[],move:1};now('arrive',{});now('refillCheck',{})};
+  stat('maelMove');lg(`The Maelstrom moves ${DNAME[dir]}.`);G.arr={id:m.id,k:'M',x:tx,y:ty,r:m.r,dead:[],move:1};now('arrive',{});now('refillCheck',{})};
 AG.refillCheck=d=>{if(!G.opts.noMon&&levCount(G)<3&&G.mdeck.some(x=>x<10))G.refill=true;now('check',{clear:1})};
 AG.afterMon=d=>{if(!G.opts.noMon&&levCount(G)<3&&G.mdeck.some(x=>x<10))G.refill=true;now('check',{clear:1})};
 AG.fill=d=>{if(levCount(G)<3&&G.mdeck.length){now('spawn',{});now('fill',{})}};
@@ -234,7 +234,7 @@ QH.dGateAt=d=>{const h=G.hands[d.seat];h.splice(h.indexOf(GATE_ID),1);stat('gate
 function putGate(x,y){G.gates.push({x,y});stat('gatePlay')}
 // ---------- Rift Gate transport ----------
 AG.gateShip=d=>{const s=G.ships[d.seat];if(!s.alive)return;const hasTile=G.hands[d.seat].some(isCur);let tx,ty,k=0;
-  for(;k<50;k++){const a=d6(),b=d6();tx=a-1;ty=b-1;if(monAt(G,tx,ty)||gateAt(G,tx,ty))continue;if(!cellAt(G,tx,ty)&&!hasTile)continue;break}
+  for(;k<50;k++){const a=d6(),b=d6();tx=SQ[a-1];ty=SQY[b-1];if(monAt(G,tx,ty)||gateAt(G,tx,ty))continue;if(!cellAt(G,tx,ty)&&!hasTile)continue;break}
   if(k>=50){eliminate(d.seat,'was lost in the rift',false);return}
   s.tp={x:tx,y:ty};stat('gateTeleport');lg(`${G.seats[d.seat].nm} is carried to column ${tx+1}, row ${ty+1}.`);
   if(cellAt(G,tx,ty))gateWake(d.seat,tx,ty);
