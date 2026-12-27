@@ -1,5 +1,6 @@
 /* Shared choice of the 3D look for the games, decided once after the title by start().
    The 3D file is fetched only when this says so; until then, and whenever 3D is not right, the flat table stays.
+   on: true, false, or 'laptop' (3D only from 1000 px width).
    Flat at once: ?look=flat, the game has 3D off, or a slow machine was remembered within the last 7 days.
    Flat later: no WebGL, a software renderer, a missing or late file, a lost context (lost()), or pictures that stay too slow (frame()).
    ?look=3d tries 3D even where the machine is slow and ignores the memory.
@@ -19,7 +20,8 @@
   function start(o) {
     opts = o || {}; G.state = 'idle'; G.why = '';
     if (Q === 'flat') return quiet('asked');
-    if (!opts.on && Q !== '3d') return quiet('off');
+    var on = opts.on === 'laptop' ? innerWidth >= 1000 && innerHeight >= 600 : opts.on;   // 'laptop': the phone keeps the flat table
+    if (!on && Q !== '3d') return quiet('off');
     if (Q !== '3d' && mem()) return quiet('slow before');
     G.state = 'loading';
     var go = function () { setTimeout(poll, 250); };

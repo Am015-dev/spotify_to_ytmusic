@@ -56,10 +56,15 @@ function showTitle() {
 }
 
 // ---------- result ----------
+// cards x value; the Owl's makers are worth different amounts, so equal ones are grouped
+function timesTxt(b) {
+  if (!b.vals) return b.n + '×' + b.each;
+  return b.vals.filter(function (v, i) { return b.vals.indexOf(v) === i; }).map(function (v) { return b.vals.filter(function (x) { return x === v; }).length + '×' + v; }).join(' + ');
+}
 function showResult() {
   if (!G) return;
   var sc = G.pl.map(function (p, i) { return VT.score(G, i); }), w = VT.winner(G), r = $('#result');
-  var rows = gods().map(function (gd) { return '<tr><td><span class="gi">' + icon(gd.icon) + gd.n + '</span></td>' + sc.map(function (s) { var b = s.by[gd.id]; return '<td>' + (b.n ? b.pts + ' <span class="small">(' + b.n + (b.each != null ? '×' + b.each : '') + ')</span>' : '–') + '</td>'; }).join('') + '</tr>'; }).join('');
+  var rows = gods().map(function (gd) { return '<tr><td><span class="gi">' + icon(gd.icon) + gd.n + '</span></td>' + sc.map(function (s) { var b = s.by[gd.id]; return '<td>' + (b.n ? b.pts + ' <span class="small">(' + timesTxt(b) + ')</span>' : '–') + '</td>'; }).join('') + '</tr>'; }).join('');
   rows += '<tr><td><span class="gi">' + icon('laurel') + 'Laurel</span></td>' + sc.map(function (s) { return '<td>' + (s.by.laurel ? s.by.laurel.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (sc.some(function (s) { return s.by.bid; })) rows += '<tr><td><span class="gi">' + icon('scroll') + 'Bid for a tile</span></td>' + sc.map(function (s) { return '<td>' + (s.by.bid ? s.by.bid.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (D.M.SQ) rows += '<tr><td><span class="gi">' + icon('laurel') + 'Incense and gold</span></td>' + sc.map(function (s) { return '<td>' + (s.by.square ? s.by.square.pts : '–') + '</td>'; }).join('') + '</tr>';
@@ -110,7 +115,7 @@ function scoreTable() {
   var me0 = seatOf(), all = G.pl.map(function (p, i) { return sources(i); });
   return '<p class="lead">Every card you own scores for the patron on it. Value × your cards = points.</p><table class="sc-table srcs"><thead><tr><th>Patron</th>' + headHTML() + '</tr></thead>' +
     all[me0].map(function (o, k) {
-      return '<tbody><tr><td><span class="gi">' + icon(o.icon) + '<b>' + o.n + '</b></span></td>' + all.map(function (a) { var x = a[k]; return '<td><b>' + x.pts + '</b>' + (x.cards ? '<br><span class="small">' + (x.val != null ? x.val + '×' + x.cards : word(x.cards, 'card', 'cards')) + '</span>' : '') + '</td>'; }).join('') + '</tr>' +
+      return '<tbody><tr><td><span class="gi">' + icon(o.icon) + '<b>' + o.n + '</b></span></td>' + all.map(function (a) { var x = a[k]; return '<td><b>' + x.pts + '</b>' + (x.cards ? '<br><span class="small">' + (x.val != null ? x.cards + '×' + x.val : word(x.cards, 'card', 'cards')) + '</span>' : '') + '</td>'; }).join('') + '</tr>' +
         '<tr class="nx"><td colspan="' + (seats() + 1) + '">' + (teamed() && gods()[k].id === 'rose' ? D.ROSE_TEAM : gods()[k].rule) + '.<br>' + (addTxt(o) ? '<b>Next: ' + o.step + ' ' + addTxt(o) + '.</b> ' : o.step === 'Complete' ? '<b>Complete.</b> ' : '') + esc(o.cost) + '.' + (o.card != null ? ' One more ' + o.n + ' card: <b>+' + o.card + '</b>.' : '') + '</td></tr></tbody>';
     }).join('') +
     '<tbody><tr class="tot"><td>Total</td>' + G.pl.map(function (p, i) { return '<td>' + VT.score(G, i).total + '</td>'; }).join('') + '</tr></tbody></table>' +
