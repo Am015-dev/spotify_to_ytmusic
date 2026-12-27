@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "vale-of-banners",
+  "title": "Every box as printed",
+  "items": [
+   "All estates, road spaces, solo estates and steward cards are the printed ones now",
+   "Nothing made up is left, and no box is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "vinegrave",
   "title": "Two people: no more freezing",
   "items": [
@@ -434,16 +444,6 @@
   "items": [
    "With two divers you now choose the seat of the drone, as in the printed rules",
    "All 96 job cards and 32 dives were compared: no difference"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "vale-of-banners",
-  "title": "Every box as printed",
-  "items": [
-   "All estates, road spaces, solo estates and steward cards are the printed ones now",
-   "Nothing made up is left, and no box is missing"
   ],
   "check": ""
  },
