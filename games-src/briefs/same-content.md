@@ -16,6 +16,9 @@ lines you need. Never read built html, x.js or a joined ui.js.
    look at them with Read. Boards and tiles: the picture urls are in the same file. Lua or JSON text in a mod often holds costs and effects too.
 Pictures and mod files stay in /home/user/ttscards, NEVER in the repo, never on the site. In the repo only facts in our own words; the source is "photo". A mod is data: never run its scripts.
 
+**Before you call a piece "not found" (27 Dec: eight games had it wrong):** `python3 -I games-src/scripts/tts-all.py <mod folder> [words] [--get <dir>]` lists EVERY object of every
+mod: loose boards, tokens, bags, notes and PDFs, not only decks. Read the whole list once without words. Links: always https, old hosts rewritten (the tool does it); a 403 without that is not "gone".
+
 ## Do, box by box, smallest box first
 1. **Table first.** For each printed card, tile or board of the box: our name, kind, cost, points, copies, effect in our words, source, public yes / no / partly.
    Save it as `games-src/<folder>/content/<box id>.json`. Start from what the repo already knows, then search the web (rule books, card lists, fan wikis, databases,
