@@ -4423,7 +4423,7 @@ window.VG_MUSIC=[];
       if (o.use) return 'use the ' + (o.use === 's' ? 'silver' : 'gold') + ' skill of ' + (o.nt ? 'another' : 'a') + ' waiting helper' + (o.und ? ', who then goes under his stack' : '');
       if (o.ex) return 'this card leaves the game';
       if (o.two) return 'pick two: ' + o.two.map(opText).join(' / ');
-      if (o.or) return o.or.map(function (x) { var e = x.length && x[x.length - 1].end; return e ? 'pass for this round and ' + opText(x.slice(0, -1)) : x.length ? opText(x) : 'nothing'; }).join(' OR ');
+      if (o.or) return o.or.map(function (x) { var e = x.length && x[x.length - 1].end; return e && x.length > 1 ? 'pass for this round and ' + opText(x.slice(0, -1)) : x.length ? (o.or.length < 2 ? 'you may ' : '') + opText(x) : 'nothing'; }).join(' OR ');
       return '';
     }).join(', then ');
   }
@@ -8417,7 +8417,7 @@ const BXP = (() => {
     box('x1', 'The lost scholar', 'A story in four chapters for one player.', ['saga1'], 0, { say: '4 chapters, 47 story cards', p: 'Four chapters, played alone. All 47 story cards do what the printed ones do; their names and words are ours. You meet them in the story.' }),
     box('x3', 'Two add-ons for playing alone', 'What the crew wants, and a fiercer crew.', null, 10, { inL: 'play alone', inT: 'choose them under Rivals and island, Alone' }),
     box('x2', 'Four single cards', 'Given away in 2021 and 2024.', ['promo'], 4, { p: 'Listening Stones needs another player, so it stays out of a solo game. The stories use their own cards only.' }),
-    box('x8', 'Not in the game yet', 'A later card expansion.', null, 0, { say: '0 of 52 pieces', inL: 'missing', inT: 'not in the game', p: '30 artifacts, 20 items and 2 deep ruins of a later card expansion. Also missing: the version of the second story for two players together.' })];
+    box('x8', 'Not in the game yet', 'A later card expansion.', null, 0, { say: '0 of 53 pieces', inL: 'missing', inT: 'not in the game', p: '30 artifacts, 20 items, 2 deep ruins and a newer side of one ruin of a later card expansion. Also missing: the version of the second story for two players together.' })];
   return GXBOX({ boxes: B, card, open: '[data-bx-open]', get: k => k === 'saga1' ? !!BOXES().saga1 : !!BOXES()[k], put: (k, v) => { BOXES()[k] = v; }, save: savePrefs, title: () => !$('#start').hidden, render: () => { if (!$('#start').hidden) showTitle(); }, play: () => { const b = $('#start [data-a="start"]'); if (b) b.click(); } });
 })();
 // ===================== the first game teaches the rules: the aim, what a turn is, then every kind of action once, when it can really be done =====================
@@ -8977,7 +8977,7 @@ GXR.init({key:'vinegrave',title:'Rules',pages:PAGES,drawer:'rulesd',
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '8e8987286f31a4880020ae6341494179', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '7c8397fb2801b70762e8baf5fa202b02', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

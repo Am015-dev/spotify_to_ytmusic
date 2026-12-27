@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "vinegrave",
+  "title": "Every box compared",
+  "items": [
+   "The solo story now deals the 47 printed cards; our own 23 are out",
+   "Four single cards are in, with a switch of their own",
+   "The big temple tile now costs what the printed one does",
+   "All other boxes were compared with the printed cards: no wrong effect found",
+   "Two card texts and the round calendar read better now"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "wickdeep",
   "title": "A hint that helps",
   "items": [
@@ -169,17 +182,6 @@
   "items": [
    "Two spaces of the North Sea map were swapped; now they are as printed",
    "All other maps and the outpost tiles were compared: no difference"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "vinegrave",
-  "title": "Story cards as printed",
-  "items": [
-   "The solo story now deals the 47 printed cards; our own 23 are out",
-   "Four single cards are in, with a switch of their own",
-   "The big temple tile now costs what the printed one does"
   ],
   "check": ""
  },
