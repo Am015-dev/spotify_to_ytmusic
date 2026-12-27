@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "crown-city-smash",
+  "title": "Masks and challenges",
+  "items": [
+   "New: the mask box with its 18 challenge cards, as printed",
+   "New: 14 origin cards and four later single cards",
+   "The question about stealing a roll is easier to read"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "tidewake",
   "title": "Deepwater Perils are back",
   "items": [
