@@ -1,6 +1,24 @@
 [
  {
   "date": "2026-12-27",
+  "game": "crown-city-smash",
+  "title": "Better advice, clearer choices",
+  "items": [
+   "New: the mask box with its 18 challenge cards, as printed",
+   "New: 14 origin cards and four later single cards",
+   "The question about stealing a roll is easier to read",
+   "Eight new monsters, each with its own eight powers as printed",
+   "Two older powers corrected, and every new card has a picture",
+   "Last time: the mask box with 18 challenge cards",
+   "Ten secret powers of the five gift monsters corrected",
+   "Some react only to hearts lost to claws, some now wait for their condition",
+   "The help now tells you when a card wins the game.",
+   "Choices show their full text, and name tags say what each number means."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "tidewake",
   "title": "Deepwater Perils are back",
   "items": [
@@ -254,22 +272,6 @@
    "Brown powers now give the rival tokens by kind, as printed",
    "Two more round goals in the Hummingbird Garden: birds with odd points, birds with even points",
    "Birds, bonus cards and goals of that box are now complete"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "crown-city-smash",
-  "title": "Gift monsters, as printed",
-  "items": [
-   "New: the mask box with its 18 challenge cards, as printed",
-   "New: 14 origin cards and four later single cards",
-   "The question about stealing a roll is easier to read",
-   "Eight new monsters, each with its own eight powers as printed",
-   "Two older powers corrected, and every new card has a picture",
-   "Last time: the mask box with 18 challenge cards",
-   "Ten secret powers of the five gift monsters corrected",
-   "Some react only to hearts lost to claws, some now wait for their condition"
   ],
   "check": ""
  },
