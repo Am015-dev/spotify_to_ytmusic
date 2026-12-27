@@ -1,6 +1,26 @@
 [
  {
   "date": "2026-12-27",
+  "game": "hoardbreakers",
+  "title": "Six more adventures",
+  "items": [
+   "The mountain now holds the 13 adventures of the first box and those of the second",
+   "All tiles, tokens and doors are as printed; several cards corrected",
+   "Our own side adventures and cards are out",
+   "All 15 villains and the rules of the adventures were compared; seven adventures corrected",
+   "A missing adventure of Duskholm is in",
+   "Several choices are yours now: the order of cards, map edges, who rides along",
+   "Oskar, Nela, Runa, Pim and Ulrich join the camp with 49 powers",
+   "The Host heals only when he hits, as printed",
+   "The computer heroes play three hard adventures better",
+   "Stops 17 to 22 in Duskholm, open from the start",
+   "All 50 powers of the five new heroes are in",
+   "The chapel and robbing the Host follow the printed rules, so they are harder"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "gloamwar",
   "title": "The masked rider",
   "items": [
@@ -124,26 +144,6 @@
    "Five linked islands, one after the other, as printed",
    "New: sail and repair the ship on island 3, win over the tribes on island 4",
    "Islands 1, 2 and 5 follow the printed goals and set-up"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "hoardbreakers",
-  "title": "Six more adventures",
-  "items": [
-   "The mountain now holds the 13 adventures of the first box and those of the second",
-   "All tiles, tokens and doors are as printed; several cards corrected",
-   "Our own side adventures and cards are out",
-   "All 15 villains and the rules of the adventures were compared; seven adventures corrected",
-   "A missing adventure of Duskholm is in",
-   "Several choices are yours now: the order of cards, map edges, who rides along",
-   "Oskar, Nela, Runa, Pim and Ulrich join the camp with 49 powers",
-   "The Host heals only when he hits, as printed",
-   "The computer heroes play three hard adventures better",
-   "Stops 17 to 22 in Duskholm, open from the start",
-   "All 50 powers of the five new heroes are in",
-   "The chapel and robbing the Host follow the printed rules, so they are harder"
   ],
   "check": ""
  },
