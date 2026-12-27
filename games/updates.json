@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "onyx-atelier",
+  "title": "Refill as printed",
+  "items": [
+   "New gems now fill the board in the printed order: down first, then clockwise",
+   "The line about a long rival turn fits on a phone"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "vinegrave",
   "title": "The second story for two",
   "items": [

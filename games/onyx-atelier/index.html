@@ -1535,9 +1535,9 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
       { kind: 'tap', sel: '.bplist [data-bpsw="x2"]', name: 'leave the expansion out', state: function () { return localStorage.getItem('oa_extras'); }, expect: function (a, b) { return b === '0' || 'the switch did not move'; } },
       { kind: 'tap', sel: '[data-bpbox="x2"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 25 || b + ' cards shown'; } },
       { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }] });
-  rivalScn('oa-rival-refill', 'Rival refills, then takes gems', 'After it: what did the rival take, and what did you get?', 1, 17);
-  rivalScn('oa-rival-patron', 'Rival spends a Favour, buys, wins a patron', 'After it: what did the rival buy, and who came to it?', 31, 52);
-  rivalScn('oa-rival-again', 'Rival buys, goes again and keeps a jewel', 'After it: what are the two things the rival did?', 6, 46);
+  rivalScn('oa-rival-refill', 'Rival refills, then takes gems', 'After it: what did the rival take, and what did you get?', 3, 34);
+  rivalScn('oa-rival-patron', 'Rival spends a Favour, buys, wins a patron', 'After it: what did the rival buy, and who came to it?', 608, 42);
+  rivalScn('oa-rival-again', 'Rival buys, goes again and keeps a jewel', 'After it: what are the two things the rival did?', 10, 78);
 })();
 
 </script>
@@ -1545,8 +1545,8 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
 // Onyx Atelier data: all 67 jewel cards (30/24/13), 4 patrons, token counts, the board spiral. Numbers match the original one for one; names are ours. (FLAG: none)
 var OD = {
   COUNTS: { gem: 4, pearl: 2, gold: 3 },
-  // refill order, centre outward, clockwise, first step up (cells 0-24 row by row). [unverified: first step direction]
-  SPIRAL: [12,7,8,13,18,17,16,11,6,1,2,3,4,9,14,19,24,23,22,21,20,15,10,5,0],
+  // refill order, centre outward, first step down, then clockwise (cells 0-24 row by row); as on the printed board (photo)
+  SPIRAL: [12,17,16,11,6,7,8,13,18,23,22,21,20,15,10,5,0,1,2,3,4,9,14,19,24],
   // id, lvl, b = bonus colour (w diamond, u sapphire, g emerald, r ruby, k onyx, x = matches a colour, null = none), n = bonus count, c = cost, pts, cr = crowns, ab = ability
   CARDS: [
     {"id":0,"lvl":1,"b":"r","n":1,"c":{"w":2,"k":2,"p":1},"pts":0,"cr":0,"ab":"again"},
@@ -2657,7 +2657,8 @@ var UI = (function () {
   }
   // his whole turn in one line, past tense
   function summary(a, b, rec) {
-    var L = rec.lines.slice(), spent = rec.moves.filter(function (m) { return m.t === 'fav'; }).length, his = b.pl[1].fav - a.pl[1].fav + spent, my = b.pl[0].fav - a.pl[0].fav, z = L.pop();
+    var L = rec.lines.slice(); if (L.filter(function (x) { return x === 'went again'; }).length > 1) L = L.reduce(function (o, x) { if (x === 'went again') o.t = 1; else { o.push((o.t ? 'then ' : '') + x); o.t = 0; } return o; }, []);
+    var spent = rec.moves.filter(function (m) { return m.t === 'fav'; }).length, his = b.pl[1].fav - a.pl[1].fav + spent, my = b.pl[0].fav - a.pl[0].fav, z = L.pop();
     if (L.join().length + z.length > 72) L = L.map(function (x) { return x.replace(/^(spent a Favour) on .*/, '$1'); });   // the line has three rows at most
     return 'Rival ' + (L.length ? L.join(', ') + (L.length > 1 ? ', ' : ', then ') : '') + z + (his > 0 ? ' and gained a Favour' : '') + (my > 0 ? '; you got a Favour' : my < 0 ? '; it was your Favour' : '');
   }
@@ -5105,7 +5106,6 @@ const PAGES=[
  {id:'about',title:'About this version',blocks:[
   ['line','Every rule and card of a published two-player gem game is in.'],
   ['line','Names, pictures and texts are ours. So are the Journey and the rules of its stops, which hold for both sides.'],
-  ['line','We could not check which way the refill spiral first turns. We start upwards.'],
   ['line','Fonts: Cinzel and Alegreya Sans (SIL Open Font License). All art is drawn in code.']]}];
 // with The Glassworks on, these sentences of the base pages change: [page, from, to]
 const X2=[
