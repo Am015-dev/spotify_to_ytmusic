@@ -2588,7 +2588,7 @@
     {
      "type": "title",
      "id": "f-c11",
-     "text": "Feature: The hunt"
+     "text": "Feature: The Watch"
     }
    ],
    "bal": {
@@ -2939,7 +2939,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Corrupt the Relic by 5 with your own hunts by the end of turn 8. Only hunts with your dice in the Watch and riders you sent to where the Relic was last seen count.",
+    "text": "Corrupt the Relic by 5 with your own Watch finds by the end of turn 8. Only finds with your dice in the Watch and riders you sent to where the Relic was last seen count.",
     "k": "taint",
     "n": 5,
     "own": 1
@@ -6830,7 +6830,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Corrupt the Relic by 4 with your own hunts by the end of turn 6. Only hunts with your dice in the Watch and riders you sent to where the Relic was last seen count.",
+    "text": "Corrupt the Relic by 4 with your own Watch finds by the end of turn 6. Only finds with your dice in the Watch and riders you sent to where the Relic was last seen count.",
     "k": "taint",
     "n": 4,
     "own": 1
@@ -8286,7 +8286,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Strike down 1 companion with your own hunts by the end of turn 8. Only hunts with your dice in the Watch and riders you sent to where the Relic was last seen count.",
+    "text": "Strike down 1 companion with your own Watch finds by the end of turn 8. Only finds with your dice in the Watch and riders you sent to where the Relic was last seen count.",
     "k": "kill",
     "n": 1,
     "own": 1
@@ -11728,7 +11728,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Corrupt the Relic by 4 with your own hunts by the end of turn 9. Only hunts with your dice in the Watch and riders you sent to where the Relic was last seen count.",
+    "text": "Corrupt the Relic by 4 with your own Watch finds by the end of turn 9. Only finds with your dice in the Watch and riders you sent to where the Relic was last seen count.",
     "k": "taint",
     "n": 4,
     "own": 1

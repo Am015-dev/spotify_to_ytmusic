@@ -367,7 +367,7 @@ html body.gwp #t2tray .t2dice:has(.t2faces) .t2d[data-i]:not(.lampd) { display: 
   html body.gwp #dkPlan:has(q) { pointer-events: none; }   /* his words may lie over the relic: a touch goes through them; his plan opens on his name */
 }
 @media (orientation: landscape) {
-  html body.dkfull #phSheet #twActs:has(.twr:nth-child(3)) { flex-wrap: nowrap; gap: 6px; } html body.dkfull #phSheet #twActs:has(.twr:nth-child(3)) .twr { flex: 0 1 auto; min-width: 0; padding-left: 9px; padding-right: 9px; }   /* three answers stay one row: a second row lay on the hint */
+  html body.dkfull #phSheet #twActs:not(:has(.slt)):has(.twr:nth-child(3)) { flex-wrap: nowrap; gap: 6px; } html body.dkfull #phSheet #twActs:not(:has(.slt)):has(.twr:nth-child(3)) .twr { flex: 0 1 auto; min-width: 0; padding-left: 9px; padding-right: 9px; }   /* three answers stay one row: a second row lay on the hint */
   html body.dkfull #phSheet:has(.t2faces) #twActs .twt em { display: none; } html body.dkfull #phSheet:has(.t2faces) #twActs .twr { min-height: 44px; white-space: nowrap; }
   html body.dkfull.trow #phSheet > #dkTroop:has(.trf b) { max-width: 100%; } #dkTroop .trf:has(b) { flex: 0 1 66px !important; } #dkTroop .trf:has(b) b { font-size: 13px; }   /* names of heroes stand apart */
 }

@@ -1,8 +1,8 @@
-/* ?look=3d, part 2: my reserve. Forest, meadow and marsh are three terraces of one slope, drawn exactly behind the spaces of my mat: every space, button, number and tap of
+/* The 3D look, part 2: my reserve. Forest, meadow and marsh are three terraces of one slope, drawn exactly behind the spaces of my mat: every space, button, number and tap of
    the table stays where it is, only its painted ground goes away. Reads the table (S(), UI, the classes of its elements), never a rule. The feeder is a small tower: the dice
    fall in at the top and roll out onto its tray. One canvas with two windows, #mat and #fdr. 1 unit = 100 px of the screen in both. Shapes: sprite3d.js. */
-(function () { 'use strict';
-var T = THREE, S3, R3, cv, on3 = false, dead = false, land, tower, mats3 = [], RAD = Math.PI / 180, LEAN3 = 9 * RAD, now = 0, dirty = true, live = 0, last3 = 0, stat = window.PP3 = {};
+(function () { 'use strict'; if (window.GXL3 && !GXL3.may()) return;
+var T = THREE, S3, R3, cv, on3 = false, dead = false, land, tower, mats3 = [], RAD = Math.PI / 180, LEAN3 = 9 * RAD, now = 0, dirty = true, live = 0, last3 = 0, wake3 = 0, life3 = 0, moves3 = false, stat = window.PP3 = {};
 var css3 = document.createElement('style'); css3.textContent = [
   '#c3d{position:absolute;z-index:-1;pointer-events:none}.r3 #tb{isolation:isolate}',
   '.r3 #mat{background:none}.r3 #mat .mr{background:none}.r3 #mat .mr.using{box-shadow:inset 0 0 0 4px var(--tom)}',
@@ -110,11 +110,12 @@ stat.hop = function (seat, to, ms) {   // hook in cubeFly (flow.js): the cube st
   if (!on3 || seat !== UI.view || to.k !== 'cell' || !UI.cube || UI.cube.c < 0 || !cube3.o.visible || to.c >= S().pl[seat].board[to.h].length || still()) return false;
   cube3.by = now3() + aMs(ms); cube3.ms = Math.max(60, aMs(ms)); cube3.from = cube3.p; cube3.to = cubeSpot(to.h, to.c); live = cube3.by + 300; return true; };
 function moveMat(t, dt) {   // one picture of the reserve; true = something still moves
+  life3 = clamp3(life3 + (t < wake3 ? dt : -dt) / 1.5);
   var busy = false, n = 0, hn = 0, i, calm = still(), act = null;
   for (i in birds3) { var o = birds3[i], u, e = calm ? 1 : 1 - Math.exp(-dt * 9); o.x += (o.tx - o.x) * e; o.y += (o.ty - o.y) * e; o.z += (o.tz - o.z) * e; if (Math.abs(o.tx - o.x) + Math.abs(o.tz - o.z) > .004) busy = true;
     var sy = 1, sx = 1, up = o.fly ? o.k * .04 : 0, turn = 0, lean = 0; if (o.born) { u = clamp3((t - o.born) / 420); if (u < 1) { busy = true; sy = Math.max(.02, 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2)); } else o.born = 0; }
     if (o.hop) { u = (t - o.hop) / 1050; if (u >= 1 || calm) o.hop = 0; else { busy = true; var v = u * 2 % 1, f = Math.sin(v * Math.PI) * (u < .5 ? 1 : .55); up += f * o.k * .3; sy *= 1 + (f - .35) * .16; sx = 1 - (f - .35) * .1; turn = Math.sin(u * Math.PI * 2) * .42; } }
-    else if (!calm) { var br = Math.sin(t / 900 + o.ph); sy *= 1 + br * .008; turn = Math.sin(t / 2300 + o.ph) * .05; if (o.swim) { up += Math.sin(t / 1100 + o.ph) * .008; lean = Math.sin(t / 1300 + o.ph) * .02; } }
+    else if (!calm) { var br = Math.sin(t / 900 + o.ph); sy *= 1 + br * .008 * life3; turn = Math.sin(t / 2300 + o.ph) * .05 * life3; if (o.swim) { up += Math.sin(t / 1100 + o.ph) * .008 * life3; lean = Math.sin(t / 1300 + o.ph) * .02 * life3; } }
     o.g.position.set(o.x, o.y + up, o.z); o.g.scale.set(o.kw * sx, o.k * sy, o.k); o.g.rotation.set(-LEAN3, turn, lean); if (o.act) act = o;
     if (o.nest && !o.ghost) { var q = S3.spots(B[o.id].e), g = o.nest.geometry; o.nest.visible = !o.born || t - o.born > 60; for (var j = 0; j < o.eggs && j < q.at.length && n < 90; j++) { var a = o.lay[j] ? clamp3((t - o.lay[j]) / 380) : 1; if (a < 1) busy = true; else o.lay[j] = 0; if (o.lay[j] && t < o.lay[j]) continue; var fall = (1 - a * a) * 1.6 + (a > .72 && a < 1 ? Math.sin((a - .72) / .28 * Math.PI) * .22 : 0), w = o.nk;
       setAt(eggs3, n, o.nat[0] + q.at[j][0] * w, o.nat[1] + (g.top - .12 + (q.at[j][1] < 0 ? .1 : 0) + fall) * w, o.nat[2] + q.at[j][1] * w, w, w, w); eggs3.setColorAt(n++, c4.set(eggCol(o.id))); }
@@ -124,7 +125,7 @@ function moveMat(t, dt) {   // one picture of the reserve; true = something stil
   ring3.visible = !!act; if (act) { u = calm ? 1 : 1 + Math.sin(t / 130) * .05; ring3.position.set(act.tx, act.ty + .03, act.tz); ring3.scale.set(act.kx * .56 * u, 1, act.kx * .42 * u); }
   var p = cube3.p, hy = 0, c = cube3.o; if (cube3.by) { u = clamp3(1 - (cube3.by - t) / cube3.ms); p = [0, 1, 2].map(function (k) { return cube3.from[k] + (cube3.to[k] - cube3.from[k]) * u; }); hy = Math.sin(u * Math.PI) * cube3.from.k * 1.7; busy = true; c.rotation.z = u * Math.PI / 2; if (u >= 1) { cube3.p = cube3.to; cube3.by = 0; cube3.to = null; c.rotation.z = 0; dirty = true; } }
   if (c.visible && p) { var k3 = (cube3.from && cube3.by ? cube3.from.k : cube3.p.k); c.position.set(p[0], p[1] + k3 * .5 + hy, p[2]); c.scale.set(k3, k3, k3); c.rotation.y = .6; }
-  if (!calm) waves.position.x = Math.sin(t / 1500) * .05; return busy; }
+  if (!calm) waves.position.x = Math.sin(t / 1500) * .05 * life3; return busy; }
 
 // ================= the feeder
 var dice3 = [], frame3, facesT, FOOD3 = ['grub', 'seed', 'fish', 'berry', 'rodent', 'gs', 'ns', 'nb', 'nectar'], fallTill = 0, wasDice = '', door3, mouth3;
@@ -154,14 +155,14 @@ function moveDice(t) { var busy = false; dice3.forEach(function (o, i) { if (!o 
 
 // ================= life of the picture
 function begin3() { document.head.appendChild(css3); document.body.classList.add('r3'); S3 = window.PP3S(T); cv = document.createElement('canvas'); cv.id = 'c3d'; cv.setAttribute('aria-hidden', 'true'); $('#tb').insertBefore(cv, $('#tb').firstChild);
-  R3 = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); R3.shadowMap.enabled = true; R3.shadowMap.type = T.PCFSoftShadowMap; R3.shadowMap.autoUpdate = false; R3.info.autoReset = false; R3.autoClear = false; R3.setClearColor(0, 0);
-  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (on3) { dead = true; end3(); } });
+  R3 = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); R3.shadowMap.enabled = true; R3.shadowMap.type = T.PCFSoftShadowMap; R3.shadowMap.autoUpdate = false; R3.info.autoReset = false; R3.autoClear = false; R3.setClearColor(0, 0); cv.removeAttribute('data-engine');   // the scenario check would read three's label as a number to compare
+  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (on3) { if (window.GXL3) GXL3.lost(); dead = true; end3(); } });
   land = new Pane('#mat', 36, 22); tower = new Pane('#fdr', 50, 15); land.scene.background = new T.Color('#c3e4ab');
   eggs3 = new T.InstancedMesh(S3.egg(), S3.toy, 90); eggs3.frustumCulled = false; eggs3.castShadow = true; eggs3.count = 0; land.scene.add(eggs3); holes3 = new T.InstancedMesh(S3.hole(land.e), S3.land, 90); holes3.frustumCulled = false; holes3.count = 0; land.scene.add(holes3);
   ring3 = new T.Mesh(new T.RingGeometry(.86, 1.06, 40).rotateX(-Math.PI / 2), mat3(new T.MeshBasicMaterial({ color: '#e8463c' }))); land.scene.add(ring3);
   var col = CUBEC[UI.view % CUBEC.length], p = new S3.Pile().add('box', INKC, [0, 0, 0], [1.1, 1.1, 1.1]); [0, 1, 2].forEach(function (k) { [-.56, .56].forEach(function (v) { var a = [0, 0, 0], z = [.9, .9, .9]; a[k] = v; z[k] = .02; p.add('box', col[k === 1 ? 1 : 0], a, z); }); }); cube3 = { o: new T.Mesh(p.geo(), mat3(new T.MeshToonMaterial({ vertexColors: true, gradientMap: S3.toy.gradientMap }))), by: 0, seat: UI.view }; cube3.o.castShadow = true; cube3.o.visible = false; land.scene.add(cube3.o);
   facePics(); dieMat = mat3(new T.MeshLambertMaterial({ map: facesT })); inkMat = mat3(new T.MeshBasicMaterial({ color: INKC, side: T.BackSide })); inkBox = new T.BoxGeometry(1.1, 1.1, 1.1);
-  on3 = stat.on = true; size3(); mo3.observe($('#tb'), { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'src'] }); mo3.observe(document.body, { attributes: true, attributeFilter: ['data-tab', 'class'] }); }
+  on3 = stat.on = true; stir3(); size3(); mo3.observe($('#tb'), { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'src'] }); mo3.observe(document.body, { attributes: true, attributeFilter: ['data-tab', 'class'] }); }
 function size3() { var b = $('#tb').getBoundingClientRect(), dpr = window.devicePixelRatio || 1; stat.ratio = Math.min(coarse ? 1.5 : 2, Math.max(1.5, dpr)); var mr = $('#mat').getBoundingClientRect(), fr = $('#fdr').getBoundingClientRect(), o = { left: Math.min(mr.left, fr.left), top: Math.min(mr.top, fr.top) }; o.width = Math.ceil(Math.max(mr.right, fr.right) - o.left); o.height = Math.ceil(Math.max(mr.bottom, fr.bottom) - o.top);
   cv.style.left = o.left - b.left + 'px'; cv.style.top = o.top - b.top + 'px'; cv.style.width = o.width + 'px'; cv.style.height = o.height + 'px'; R3.setPixelRatio(stat.ratio); R3.setSize(o.width, o.height, false); land.fit(o); tower.fit(o); size3.k = sizeKey();
   var rr = function (r, q) { var x = r.x, y = r.y, w = r.w, h = r.h; return 'M' + (x + q) + ' ' + y + 'H' + (x + w - q) + 'A' + q + ' ' + q + ' 0 0 1 ' + (x + w) + ' ' + (y + q) + 'V' + (y + h - q) + 'A' + q + ' ' + q + ' 0 0 1 ' + (x + w - q) + ' ' + (y + h) + 'H' + (x + q) + 'A' + q + ' ' + q + ' 0 0 1 ' + x + ' ' + (y + h - q) + 'V' + (y + q) + 'A' + q + ' ' + q + ' 0 0 1 ' + (x + q) + ' ' + y + 'Z'; };
@@ -178,16 +179,21 @@ var away = 0;
 var lag3 = 16, seen3t = 0, coarse = false;   // a slow device: the quiet movement gets rarer, then the picture a little coarser (never under 1.5)
 function tick3() { requestAnimationFrame(tick3); now = now3(); lag3 += (Math.min(400, now - (seen3t || now)) - lag3) * .06; seen3t = now; if (!wanted()) { if (on3) { away = away || now; if (now - away > 1200) end3(); } return; } away = 0;
   if (document.hidden || !$('#setup').hidden || !$('#result').hidden || !$('#pass').hidden) return;
-  if (!on3) { try { begin3(); } catch (e) { dead = true; end3(); return; } }
-  if (R3.getContext().isContextLost()) { dead = true; end3(); return; }
-  if (!dirty && now > live && (still() || now - last3 < Math.max(48, lag3 * 5))) return; var dt = Math.min(.1, (now - last3) / 1000), moving = false; last3 = now; if (lag3 > 45 && !coarse && stat.ratio > 1.5) { coarse = true; size3(); }
+  if (!on3) { try { begin3(); } catch (e) { if (window.GXL3) GXL3.lost(); dead = true; end3(); return; } }
+  if (R3.getContext().isContextLost()) { if (window.GXL3) GXL3.lost(); dead = true; end3(); return; }
+  if (!dirty && now > live && (still() || now > wake3 && !life3 || now - last3 < Math.max(48, lag3 * 5))) return; var dt = Math.min(.1, (now - last3) / 1000), moving = false; last3 = now; if (lag3 > 45 && !coarse && stat.ratio > 1.5) { coarse = true; size3(); }
   if (dirty) { dirty = false; if (sizeKey() !== size3.k) size3(); readMat(); if (cube3.seat !== UI.view) { end3(); return; } readDice(rolled); rolled = false; dirty = false; R3.shadowMap.needsUpdate = true; }
-  moving = moveMat(now, dt); var fv = getComputedStyle($('#fdr')).visibility === 'visible', m2 = moveDice(now); if (moving || m2) { live = Math.max(live, now + 120); R3.shadowMap.needsUpdate = true; }
+  moving = moveMat(now, dt); var fv = getComputedStyle($('#fdr')).visibility === 'visible', m2 = moveDice(now); moves3 = moving || m2; if (moving || m2) { live = Math.max(live, now + 120); R3.shadowMap.needsUpdate = true; }
   R3.info.reset(); R3.setScissorTest(false); R3.clear(); R3.setScissorTest(true); var shad = R3.shadowMap.needsUpdate; [land, fv && tower].forEach(function (V) { if (!V) return; R3.shadowMap.needsUpdate = shad; R3.setViewport(V.r.x, cv.clientHeight - V.r.y - V.r.h, V.r.w, V.r.h); R3.setScissor(V.r.x, cv.clientHeight - V.r.y - V.r.h, V.r.w, V.r.h); R3.render(V.scene, V.cam); });
-  stat.calls = R3.info.render.calls; stat.tris = R3.info.render.triangles; if (shad) { stat.maxCalls = Math.max(stat.maxCalls || 0, stat.calls); stat.maxTris = Math.max(stat.maxTris || 0, stat.tris); } stat.frames = (stat.frames || 0) + 1; }
+  stat.calls = R3.info.render.calls; stat.tris = R3.info.render.triangles; if (shad) { stat.maxCalls = Math.max(stat.maxCalls || 0, stat.calls); stat.maxTris = Math.max(stat.maxTris || 0, stat.tris); } stat.frames = (stat.frames || 0) + 1; if (window.GXL3) GXL3.frame(); }
 /* the game is left, or the graphics card gives up: today's table is back and everything is released */
 function end3() { on3 = stat.on = false; mo3.disconnect(); document.body.classList.remove('r3'); dropEl(css3); $$('.fall3').forEach(function (e) { e.classList.remove('fall3'); }); if (!R3) { dropEl(cv); return; }
   for (var k in birds3) dropBird(birds3[k]); birds3 = {}; [world3, pads, waves, eggs3, holes3, ring3, cube3 && cube3.o, frame3].forEach(clear3); dice3.forEach(function (o) { if (o) { o.m.parent.remove(o.m); o.m.geometry.dispose(); } }); dice3 = []; if (inkBox) inkBox.dispose(); [land, tower].forEach(function (V) { if (V) V.sun.dispose(); });
   mats3.forEach(function (m) { m.dispose(); }); mats3 = []; if (facesT) facesT.dispose(); facesT = null; S3.free(); world3 = pads = waves = frame3 = null; wasDice = ''; readMat.warm = false; R3.dispose(); if (!dead) R3.forceContextLoss(); R3 = null; dropEl(cv); }
+// the quiet life (breathing, waves) fades out 20 seconds after my last touch; then nothing is drawn until something changes
+function stir3() { wake3 = now3() + 18500; }
+stat.rests = function () { return now3() > wake3; };
+['pointerdown', 'keydown'].forEach(function (k) { addEventListener(k, stir3, { capture: true, passive: true }); });
+if (window.GXL3) GXL3.run(function () { end3(); dead = true; }, function () { return !!UI.busy || moves3; });
 addEventListener('resize', function () { dirty = true; live = now3() + 400; }); requestAnimationFrame(tick3);
 })();

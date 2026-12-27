@@ -84,7 +84,7 @@ function sThreat(s, v) {
   var c = aiClone(G), a = G.A[v.from]; moveArmy(c, s, v.from, v.to, a);
   if (armyThreats(c) <= armyThreats(G)) return '';
   var t = adj(v.to).filter(function (x) { var r = REG[x].set; return (r === 'city' || r === 'strong') && controller(G, x) === 'G'; })[0];
-  return t ? 'threatens ' + rn(t) + ', the hunt sends 1 die fewer' : '';
+  return t ? 'threatens ' + rn(t) + ', the Watch gets 1 die fewer' : '';
 }
 function sRisky(o) { return !!o && o.m && o.m.t === 'die' && o.m.a === 'cmove' && G.F.road < 0 && riskOfMove(G) > 0.5; }
 // label: [title, benefit and cost in one line, region to show]
@@ -93,7 +93,7 @@ SIMPLE.label = function (o) {
   switch (k) {
     case 'cmove': return F.road >= 0 ? ['Climb the Furnace Road', 'one step nearer the Furnace, but the Watch rolls', F.loc] : ['Walk the relic', 'one step nearer the Furnace, but the Watch finds it ' + Math.round(riskOfMove(G) * 100) + '%', F.loc];
     case 'chide': return ['Hide the relic', 'it can walk unseen again, but uses this die', F.loc];
-    case 'nzmove': return ['Riders hunt the relic', 'a stronger hunt near it, but uses this die', F.road < 0 ? F.loc : null];
+    case 'nzmove': return ['Riders seek the relic', 'a stronger Watch near it, but uses this die', F.road < 0 ? F.loc : null];
     case 'attack': case 'lattack': case 'sortie': var a = o.atk || sAtk(s, m); return a ? ['Attack ' + rn(a.to), 'your ' + a.ua + ' troops vs ' + a.ud + ', but you may lose some', a.to] : ['Attack', 'fight a battle, but risk troops', m.from];
     case 'amove': case 'lmove': var v = o.mv || sMarch(s, m); return v ? ['March to ' + rn(v.to), sThreat(s, v) || 'ready to strike from ' + rn(v.from) + ', but exposed', v.to] : ['March', 'move an army, but it may be exposed', m.from];
     case 'dip': return ['Levy ' + NATIONS[m.n].n, (G.pol[m.n].s <= 1 ? 'it goes to war' : 'one step nearer war') + ', uses this die', null];
@@ -108,7 +108,7 @@ SIMPLE.label = function (o) {
     case 'skip': return ['Rest this die', 'no risk, but no gain', null];
     case 'cdone': return ['Stay hidden', 'safe from the Watch, but no step now', F.loc];
     case 'declare': var dh = dawnHold(G, m.to); return ['Bank ' + F.prog + ' step' + (F.prog === 1 ? '' : 's') + ' at ' + rn(m.to), 'the relic stands there for real' + (dh && F.taint > 0 ? ' and heals 1 corruption' : dh ? ' and wakes ' + (NATIONS[REG[m.to].nat] || { n: 'its nation' }).n : '') + ', but the Watch sees it', m.to];
-    case 'road': return ['Enter the Furnace Road', 'the last climb to the Furnace, but hunted every step', F.loc];
+    case 'road': return ['Enter the Furnace Road', 'the last climb to the Furnace, but the Watch strikes at every step', F.loc];
     case 'guide': return [CHARS[m.c].short + ' guides', 'a new guide', null];
     case 'hunt': return ['Watch with ' + m.n + ' dice', 'finds it ' + ADV.huntRisk(m.n) + '%, but only ' + (diceCount(G, 'G') - m.n) + ' dice for war', F.road < 0 ? F.loc : null];
     case 'taint': return ['Take ' + d.dmg + ' corruption', 'corruption ' + Math.min(12, F.taint + d.dmg) + ' of 12', F.loc];
@@ -272,7 +272,9 @@ apply = function (m, byAI, auto) {
 };
 playEvents = function (evs, byAI) {
   if (SIMPLE.active()) evs.forEach(function (e) {
-    if (e.k === 'round') SIMPLE.onRound(e);
+    if (e.k === 'round') { SIMPLE.onRound(e); SIMPLE.lastR = SIMPLE.qb ? null : e; }
+    if (e.k === 'battleEnd') { var S = window.T2 && T2.bs, R = SIMPLE.lastR; SIMPLE.lastR = null;   // it ended after my own choice (who falls, storm no more): the result was not on the table yet
+      if (S && !S.told && R && R.to === e.to && S.to === e.to && !SIMPLE.pending && !SIMPLE.mround && !SIMPLE.qb) { SIMPLE.round = R; SIMPLE.pending = 'round'; } }
     if (e.k === 'hunt' && e.rolls && e.rolls.length && !SIMPLE.pending) { SIMPLE.hunt = { e: e, dmg: 0, tile: null }; SIMPLE.pending = 'hunt'; }
     if (e.k === 'tile' && e.why === 'road' && !SIMPLE.pending) { SIMPLE.hunt = { e: { k: 'hunt', rolls: [], need: 0, hits: 1, road: 1 }, dmg: 0, tile: null }; SIMPLE.pending = 'hunt'; }   // the Furnace Road: a tile at every step, no dice
     if (e.k === 'tile' && SIMPLE.hunt && SIMPLE.pending === 'hunt') { SIMPLE.hunt.dmg = e.dmg; SIMPLE.hunt.tile = tileName(e.t); SIMPLE.hunt.t = e.t; SIMPLE.hunt.bag = [G.pool.length + 1, G.pool.concat([e.t]).filter(function (x) { return x.v === 3; }).length]; }
@@ -372,7 +374,7 @@ SIMPLE.dock = function () {
   else if (P === 'hunt') { q = 'The Watch'; sub = ''; }
   else if (cur && cur.opts) {
     var o0 = cur.opts[0], L0 = SIMPLE.label(o0), k0 = o0.m.t === 'die' ? o0.m.a : o0.m.t;
-    q = G.pend && G.pend.h === 'damage' ? 'The Watch found the relic' : G.phase === 'company' ? 'The relic' : G.phase === 'hunt' ? 'How hard do you hunt?' : 'Choose your move';
+    q = G.pend && G.pend.h === 'damage' ? 'The Watch found the relic' : G.phase === 'company' ? 'The relic' : G.phase === 'hunt' ? 'How many dice for the Watch?' : 'Choose your move';
     sub = cur.opts.length > 1 ? 'Each choice has a cost. Read them.' : '';
     SIMPLE.why = S_WHY[k0] || '';
     btns = sBtn(o0, 0, true) + (cur.opts.length > 1 ? '<div class="ssec">' + cur.opts.slice(1).map(function (o, i) { return sBtn(o, i + 1, false); }).join('') + '</div>' : '');
