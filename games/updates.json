@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-27",
+  "game": "shipwreck-isle",
+  "title": "The voyage is complete",
+  "items": [
+   "The fever island of the Survey Ship is in, with the printed rules",
+   "Seven journey stops that hardly anybody could win have new goals",
+   "Islands 3 and 4 wait: how much wins them is not known yet",
+   "Five linked islands, one after the other, as printed",
+   "New: sail and repair the ship on island 3, win over the tribes on island 4",
+   "Islands 1, 2 and 5 follow the printed goals and set-up"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "rampart-and-vine",
   "title": "Together against the fog",
   "items": [
@@ -279,17 +293,6 @@
   "items": [
    "Six of the twelve plan cards had the wrong region on the back; now they are right",
    "Boxes and cards: see every card, box by box"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "shipwreck-isle",
-  "title": "A new island, and a journey you can win",
-  "items": [
-   "The fever island of the Survey Ship is in, with the printed rules",
-   "Seven journey stops that hardly anybody could win have new goals",
-   "Islands 3 and 4 wait: how much wins them is not known yet"
   ],
   "check": ""
  },

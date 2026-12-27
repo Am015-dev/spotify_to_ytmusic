@@ -477,6 +477,9 @@ body.evening .hex.no .hx.fog{filter:opacity(.8) brightness(.86) saturate(.8)}bod
 @media (min-width:761px){.sq,.sq small{font-size:16px}.chart3{align-self:center}}
 /* three pawns (the Naturalist's spare ones) sit closer */
 .who .pws:has(>.pw:nth-child(3))>.pw+.pw{margin-left:-20px}
+/* the printed chart: three rows of six-sided places, each row half a place to the left of the one above */
+.chart6 .sqs{grid-template-columns:repeat(10,minmax(0,1fr))}.chart6 .sq{gap:1px}.chart6 .shp{width:calc(var(--R)*.45);height:calc(var(--R)*.45)}.chart6 .sjobs{flex-wrap:wrap}.chart6 .hid{position:absolute;bottom:2px;right:3px;display:flex;gap:1px}.chart6 .here .hid{inset:3px auto auto 3px}.chart6 .sq .rx{width:18px;height:18px}
+@media (max-width:760px){.chart6 .sq{align-content:start;padding-top:3px}.chart6 .sq .rx{width:15px;height:15px}}
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
 #gxr#gxr.gxr{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;margin:0;padding:0;background:rgba(8,10,18,.62);font:400 var(--t)/1.5 "Atkinson Hyperlegible","Exo 2",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--gxr-ink);color-scheme:light;letter-spacing:0;text-align:left;text-transform:none;text-shadow:none;zoom:1;-webkit-user-select:text;user-select:text;cursor:auto;pointer-events:auto;font-variant-numeric:lining-nums}
@@ -1250,7 +1253,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   GXS.add({ id: 'si-help', name: 'Rules window', ask: 'Can you read the rules?', seed: 41, group: 'UI', when: booted, setup: function () { return table(5).then(function () { GXR.open(); return idle(200); }); }, checks: [
     { kind: 'visible', sel: '#gxr h2', name: 'rules' }, { kind: 'tap', sel: '#gxr .gxr-x', name: 'the cross closes it', state: function () { return GXR.isOpen(); }, expect: function (a, b) { return a && !b || 'did not close'; } } ] });
   GXS.add({ id: 'si-boxes', name: 'Boxes and cards', ask: 'Is every box and card there, and are the gaps named?', seed: 5, group: 'UI', when: booted, setup: function () { return table(5).then(function () { BXP.open('x3'); return idle(300); }); }, checks: [
-    { kind: 'fn', name: 'only the known gaps are missing', fn: function () { var m = BXP.missing().join(' | '); return m === 'The base game 366 of 371 cards and pieces | The Survey Ship 91 of 130 cards and pieces | The Driftwood Box 114 of 139 cards and pieces' || m; } },
+    { kind: 'fn', name: 'only the known gaps are missing', fn: function () { var m = BXP.missing().join(' | '); return m === 'The base game 366 of 371 cards and pieces | The Driftwood Box 114 of 139 cards and pieces' || m; } },
     { kind: 'fn', name: 'the box not built says so', fn: function () { return /missing: 0 of 353/.test($('#gxBoxes .bplist').textContent) || 'no words'; } },
     { kind: 'fn', name: 'the Driftwood Box shows its 114 pieces and more', fn: function () { var n = 0; all('#gxBoxes .bpcards h3'); [].forEach.call(document.querySelectorAll('#gxBoxes [data-bpcard]'), function (c) { var x = c.querySelector('.bpx'); n += x ? parseInt(x.textContent, 10) : 1; }); return BXP.total('x3') === 114 && n >= 114 || BXP.total('x3') + ' counted, ' + n + ' shown'; } },
     { kind: 'fn', name: 'every card of every box has a name, a text and a picture', fn: function () { var bad = [], b = ['base', 'x1', 'x3'], i = 0; for (; i < b.length; i++) { document.querySelector('#gxBoxes [data-bpbox="' + b[i] + '"]').click(); [].forEach.call(document.querySelectorAll('#gxBoxes [data-bpcard]'), function (c) { var t = c.querySelector('.bpt'); if (!c.querySelector('.bpp img[src], .bpp svg') || /undefined|NaN|\[object/.test(t.textContent + c.innerHTML.slice(0, 400)) || t.textContent.length < 12) bad.push(c.dataset.bpcard); }); } return !bad.length || bad.length + ': ' + bad.slice(0, 8).join(); } },
@@ -3613,7 +3616,7 @@ FN.resolve=fr=>{const a=G.plan.acts.find(x=>x.id===fr.id);if(!a||G.over)return;c
   default:{if(a.type==='special'&&SPEC(a.tgt).cost){const k=SPEC(a.tgt).cost;for(const r in k)pay(r,k[r],payers(ctx),false)}const n=actNeed(a);const dt=dtype(a);const roll=a.pw.length<=n.need&&n.roll&&!!dt;const oS=a.type==='special'&&!!SPEC(a.tgt).onlyS;const T=dt?G.tok[dt]:{};const forceAdv=!oS&&!!T.adv&&!(a.type==='special'&&SPEC(a.tgt).advWound);if(dt){if(!oS)delete T.adv;if(T.time)delete T.time}
     const fri=actor===-1&&(a.pw.includes('fri')||a.pw.includes('crew'));if(c&&tr(c,'drunk')&&['build','gather','explore'].includes(a.type)&&a.pw.filter(q=>{const o=pawnInfo(q);return o&&o.c===c.i}).length>1){lg(`${c.nm} works all day on one thing. Something goes wrong.`,'bad');push({f:'fn',k:'adventure',deck:dt,ctx:Object.assign({},ctx,advCtx(a))})}
     if(a.type==='explore'&&X('traits')&&!G.exp1&&G.stats.explored===1){G.exp1=1;if(tr(c,'pirate')){lg('The Pirate has been here before.','good');push({f:'ops',ops:[['mystery',{treasure:1,draw:1}]],ctx})}}   // the first exploring job counts, also when it fails
-    if(roll){const d=rollDice(dt);if(oS)d.w=d.q=false;if(sec(c)&&sec(c).w&&!d.w){d.w=true;lg(`${c.nm}: “${sec(c).n}”. The throw is a wound.`,'bad')}push({f:'fn',k:'afterRoll',id:a.id,d,forceAdv,actor,fri,rerolls:{}})}
+    if(roll){const d=rollDice(dt);if(SC().guard&&SC().guard(dt)){if(d.q)lg('Our tool saves us from the “?”.','good');d.q=false}if(oS)d.w=d.q=false;if(sec(c)&&sec(c).w&&!d.w){d.w=true;lg(`${c.nm}: “${sec(c).n}”. The throw is a wound.`,'bad')}push({f:'fn',k:'afterRoll',id:a.id,d,forceAdv,actor,fri,rerolls:{}})}
     else if(c&&c.mustRoll&&dt)push({f:'fn',k:'afterRoll',id:a.id,d:{w:false,s:DICE[dt+'-success'][rnd(6)]==='success',q:false},forceAdv,actor,fri,rerolls:{}});   // dizzy: the good-or-bad die is thrown even with two pawns
     else push({f:'fn',k:'outcome',id:a.id,d:{w:false,s:true,q:false},forceAdv,actor,fri})}}};
 // an item we had when the day began still helps when it breaks during the work
@@ -3648,7 +3651,7 @@ FN.outcome=fr=>{const a=G.plan.acts.find(x=>x.id===fr.id);if(a.type==='special'&
   if(d.w){if(c)wound(c,1,'a mishap');else friWound(1)}
   if(G.over)return;
   const advFrames=[];const sw=a.type==='special'&&SPEC(a.tgt).advWound;
-  if(d.q||fr.forceAdv){if(sw){if(c)wound(c,1,'rough water');else friWound(1)}else if(fr.fri){friWound(1)}else advFrames.push({f:'fn',k:'adventure',deck:dtype(a)||'explore',ctx:Object.assign({},ctx,advCtx(a))})}
+  if(d.q||fr.forceAdv){if(SC().risk&&!fr.fri)advFrames.push(SC().risk(dtype(a),fr.actor));else if(sw){if(c)wound(c,1,'rough water');else friWound(1)}else if(fr.fri){friWound(1)}else advFrames.push({f:'fn',k:'adventure',deck:dtype(a)||'explore',ctx:Object.assign({},ctx,advCtx(a))})}
   if(G.over)return;
   if(!d.s){lg(`${actLabel(a)} fails.`,'bad');if(c)xFailed(a,c);if(c)gainDet(c,2);else if(fr.fri&&G.hand!=='crew'&&G.fri&&!G.fri.dead){G.fri.det+=2;lg('Friday gains 2 determination.','good')}push(...packFind(a,ctx),...advFrames);return}
   push({f:'fn',k:'success',id:a.id,ctx},...packFind(a,ctx),...advFrames)};
@@ -3781,7 +3784,7 @@ FN.nhealMore=fr=>{nightHeals()};
 FN.night3=fr=>{if(G.over)return;G.items=G.items.filter(i=>i.uses>0);
   push({f:'fn',k:'night4'});
   // optionally move the camp
-  const alt=MAP[G.camp.pos].adj.filter(campCan);if(alt.length&&G.chars.some(hum)&&(G.moveAsk||SC().mustMove&&SC().mustMove())){G.moveAsk=0;push({f:'fn',k:'moveCamp'})}else if(alt.length&&!G.chars.some(hum)){const p=aiMoveCamp();if(p!=null)push({f:'fn',k:'doMove',p})}};
+  const alt=SC().marching&&SC().marching()?[]:MAP[G.camp.pos].adj.filter(campCan);if(alt.length&&G.chars.some(hum)&&(G.moveAsk||SC().mustMove&&SC().mustMove())){G.moveAsk=0;push({f:'fn',k:'moveCamp'})}else if(alt.length&&!G.chars.some(hum)){const p=aiMoveCamp();if(p!=null)push({f:'fn',k:'doMove',p})}};
 FN.night4=fr=>{if(G.over)return;SC().night&&SC().night();if(G.over)return;
   if(!hasShelter()){lg('No shelter: everyone sleeps in the open.','bad');for(const c of living())if(!c.out)wound(c,1,'sleeping in the open');if(crewUp()&&XCREW[G.crew.k].pawn)crewWound(1,'sleeping in the open')}
   for(const c of G.chars)if(c.out&&!c.dead){const t=c.out.pos!=null&&tileAt(c.out.pos);if(!(t&&t.shelter))wound(c,1,'a night in the wild')}
@@ -3789,7 +3792,7 @@ FN.night4=fr=>{if(G.over)return;SC().night&&SC().night();if(G.over)return;
   const isOut=i=>i!=null&&i>=0&&P(i)&&!!P(i).out,later=[];
   for(const b of G.night.bad||[]){if(isOut(b.c)){if(b.late){later.push({c:null,n:b.n});continue}wound(P(b.c),b.n,'a bad night')}else for(const c of inCamp())wound(c,b.n,'a bad night')}G.night.bad=later;
   if(!has('medicine'))for(const i of G.webs||[])wound(i===-1?'fri':P(i),1,'the web’s poison');
-  if(G.over)return;push({f:'fn',k:'night5'});
+  if(G.over)return;push({f:'fn',k:'night5'});if(SC().evening)push(...SC().evening());
   const fv=G.night.fever||[];G.night.fever=[];for(const x of fv){if(isOut(x.c))wound(P(x.c),2,'fever');else push({f:'fn',k:'fever',n:2*living().length})}};
 // the fever: twice as many wounds as castaways, shared out as we like (Friday may take some)
 FN.fever=fr=>{if(fr.n<1||G.over)return;const l=living().map(c=>({id:c.i,nm:c.nm,l:lifeN(c)}));if(G.fri&&!G.fri.dead)l.push({id:'fri',nm:'Friday',l:lifeN('fri')});l.sort((a,b)=>b.l-a.l);
@@ -4646,8 +4649,8 @@ XSKILL_AI.push(['mercy',()=>G.ev.threat[0]&&opsValue(CARD[G.ev.threat[0]].te)<-3
 // drawn by code until a painted picture is there: three collection chests on the beach
 const CHESTS='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><path fill="#bfe0da" d="M0 0h320v240H0z"/><path fill="#5fb7bf" d="M0 78q40-14 80 0t80 0 80 0 80 0v60H0z"/><path fill="#ecd6a0" d="M0 120q80-26 170-12t150-6v138H0z"/><path fill="#d9bd7c" d="M0 206q160-30 320 4v30H0z"/>'+[[36,96,1],[176,88,1],[98,128,1.25]].map(q=>`<g transform="translate(${q[0]} ${q[1]}) scale(${q[2]})" stroke="#43342a" stroke-width="4" stroke-linejoin="round"><path fill="#a5743f" d="M4 34h96v40H4z"/><path fill="#c08a4e" d="M4 34Q4 6 28 6h48q24 0 24 28z"/><path fill="none" d="M26 7v67M78 7v67"/><path fill="#e0b04a" d="M44 27h16v18H44z"/></g>`).join('')+'<g stroke="#43342a" stroke-width="3"><path fill="none" stroke="#3f7f3c" stroke-width="5" d="M262 176v-44"/><path fill="#5c9a52" d="M262 160q-26-2-28-20 24 0 28 20zM262 150q24-4 26-22-24 2-26 22z"/><circle cx="262" cy="122" r="13" fill="#d98aa5"/><circle cx="262" cy="122" r="5" fill="#f4d36a"/></g></svg>');
 SCENARIOS.survey1={ref:'scen-s1',box:'survey',n:'Ten Days of Collecting',no:'S1',pic:CHESTS,rounds:10,spaces:ISLE10,start:8,startTile:8,out:[],goalPts:16,
- x:'The survey ship leaves us and a Naturalist on an island for ten days. Bring back what nobody has seen: plants and rare animals are 5 points each, a set of three collection chests 4, a fossil 1. With 16 points or more on the evening of day 10 we win. If one of us dies, the Naturalist too, all lose.',
- goal1:'Collect 16 points for the survey ship by the evening of day 10: plants and rare animals 5 each, chest sets 4, fossils 1.',more:'Plants grow where we find totems, and we need the Pot. Rare animals live where we see animal signs: they need an empty cage. Fossils lie in hills and mountains.',
+ x:'The survey ship leaves us and a Naturalist on an island for ten days. Bring back what nobody has seen: plants and rare animals are 5 points each, a set of three collection chests 4, a fossil 1. With at least 3 of these 4 kinds and 16 points on the evening of day 10 we win. If one of us dies, the Naturalist too, all lose.',
+ goal1:'By the evening of day 10 collect 16 points and at least 3 of 4 kinds: plants and rare animals 5 each, chest sets 4, fossils 1.',more:'Plants grow where we find totems, and we need the Pot. Rare animals live where we see animal signs: they need an empty cage. Fossils lie in hills and mountains.',
  wx:Object.fromEntries([5,6,7,8,9,10].map(d=>[d,d<8?['rain']:['rain','animals']])),
  finds:[{n:'Soft Pelt',x:'1 fur.',ops:[['res','fur',1]]},{n:'Sharp Flint',x:'Weapon +1.',ops:[['weapon',1]]},{n:'Oiled Cloth',x:'In the evening: ignore 1 rain cloud.',hold:'skipRain'},{n:'Dry Branches',x:'2 wood.',ops:[['res','wood',2]]}],
  invs:{chests:{n:'Collection Chests',kind:'scen',r:{wood:3},x:'Three chests. Put them on a wood, a fishing and a bird spot: each card with the book sign then fills a set, 4 points.'},cage:{n:'Cages',kind:'scen',it:['rope'],r:{wood:2},multi:1,x:'Two cages for rare animals. We can make more, but never have more than 4 empty ones.'}},book:'chests',totem:'plants'};
@@ -4687,7 +4690,7 @@ Object.assign(XOP,{
  wildTonight:()=>{G.sc.wild=1;lg('Somebody must watch it tonight: the first castaway sleeps in the wild.','bad')},
  plantHungry:()=>{G.sc.hungry=1;lg('After the next production the plant wants 2 food.','bad')},
  feedPlant:([,n])=>{const no={l:'Let the plant die',frames:[{f:'fn',k:'haulGone',h:'plants'}]};if(food()<n){if(G.sc.plants)haulLoses('plants');return}ask('team',`The plant is hungry. Give it ${n} food?`,[{l:`Give ${n} food`,frames:[{f:'fn',k:'plantFed',n}]},no],{kind:'first'})},
- exhaustLand:(op,ctx)=>{if(ctx.pos==null)return;const t=tileAt(ctx.pos);t.src.forEach((s,i)=>{G.map[ctx.pos].exh[i]=G.map[ctx.pos].exh[i]||1});lg('The vine has choked everything on that land: its spots are used up.','bad')},
+ exhaustLand:(op,ctx)=>{const t=ctx.pos!=null&&tileAt(ctx.pos);if(!t)return;t.src.forEach((s,i)=>{G.map[ctx.pos].exh[i]=G.map[ctx.pos].exh[i]||1});lg('The vine has choked everything on that land: its spots are used up.','bad')},
  finderReroll:()=>{const c=P(G.sc.finder);if(c&&!c.dead){c.rr=1;lg(`${c.nm} itches: from now on a good throw must be thrown again.`,'bad')}},
  findLost:()=>{const l=Object.keys(HAUL).filter(k=>typeof G.sc[k]==='number'&&G.sc[k]);ask('team','What do we lose of our collection?',l.sort((a,b)=>HAUL[a][2]-HAUL[b][2]).map(k=>({l:`1 ${HAUL[k][0]} (${pts(HAUL[k][2])})`,frames:[{f:'fn',k:'haulGone',h:k}]})),{kind:'first'})},
  fossil:()=>haulAdd('fossils')});
@@ -4704,7 +4707,7 @@ const rareSpec=p=>({n:'Catch a rare animal',short:'Rare',icon:'bag',as:'hunt',so
  gives:()=>`5 points. We fight it first, and nobody knows how strong it is. Our weapon: ${G.weapon}. No food, no fur.`,worth:()=>G.sc.beasts>=6?0:G.weapon<2?.3:calm(5+Math.min(5,G.weapon)*2+(G.round>7?3:0)),
  win(ctx){const k=takeBeast('beast');if(!k){lg('The animal has gone.','bad');return}G.sc.rare.splice(G.sc.rare.indexOf(p),1);G.sc.cages--;push({f:'fn',k:'fight',beast:{n:BEAST[k].n,k:undefined,str:BEAST[k].str,wl:BEAST[k].wl,pal:BEAST[k].pal},who:ctx.actor,ctx},{f:'fn',k:'caught',b:k})}});
 FN.caught=fr=>{lg(`We catch ${an(BEAST[fr.b].n.toLowerCase())}.`,'good');haulAdd('beasts')};
-const fossilSpec=p=>({n:'Look for fossils',short:'Fossils',icon:'dot',as:'gather',dice:'gather',tile:1,pos:()=>p,shown:()=>!!tileAt(p)&&['hills','mountains'].includes(tileAt(p).terr),why(){return !this.shown()?'no fossils here':G.sc.fossils>=9?'we have them all':hereJob(p)},gives:()=>'1 fossil: 1 point.',worth:()=>calm(G.round>7||haulPts()>10?5:2.4),win(){haulAdd('fossils')}});
+const fossilSpec=p=>({n:'Look for fossils',short:'Fossils',icon:'dot',as:'gather',dice:'gather',tile:1,pos:()=>p,shown:()=>!!tileAt(p)&&['hills','mountains'].includes(tileAt(p).terr),why(){return !this.shown()?'no fossils here':G.sc.fossils>=9?'we have them all':hereJob(p)},gives:()=>'1 fossil: 1 point.',worth:()=>calm(G.round>7||haulPts()>10||!G.sc.fossils?5:2.4),win(){haulAdd('fossils')}});
 const plantFind=p=>({n:'Find the plant',short:'Plant',icon:'plant',as:'explore',dice:'explore',tile:1,pos:()=>p,shown:()=>G.sc.beds.includes(p),why(){return !this.shown()?'no plant place here':!has('pot')?'needs the Pot':!G.sc.pdeck.length?'we have them all':hereJob(p)},gives:()=>'A rare plant: 5 points. Each one brings its own trouble.',worth:()=>calm(living().some(c=>lifeN(c)<5)?6:13),
  win(ctx){const k=G.sc.pdeck.shift();if(!k)return;G.sc.beds.splice(G.sc.beds.indexOf(p),1);beat('hstory',{card:k});lg(`A rare plant: ${cname(k)}.`,'big');haulAdd('plants');if(k==='p_acid')G.sc.finder=ctx.actor;push({f:'ops',ops:CARD[k].ev,ctx:Object.assign({},ctx,{card:k,half:'ev',pos:p})},{f:'fn',k:'placeThreat',card:k})}});
 const kindsIn=()=>new Set(G.map.flatMap(m=>Object.keys(m.box||{}).map(i=>tileAt(m.id)&&tileAt(m.id).src[i])).filter(Boolean));
@@ -4722,13 +4725,14 @@ function natDeck(){
   const n=G.ev.deck.filter(k=>CARD[k].icon==='book').length,pool=shuffle(EVENTS.concat(XEVENTS.filter(e=>X(e.x)),NATEV).filter(e=>e.icon==='book').flatMap(e=>Array(e.cp||1).fill(e.k)));   // the same number of book cards, his six among those we draw from
   G.ev.deck=shuffle(G.ev.deck.filter(k=>CARD[k].icon!=='book').concat(pool.slice(0,n)));}
 function mendNight(){if(!G.sc.mend)return;G.sc.mend=0;const o=tired();ask('team','Which spot recovers?',o.map(x=>({l:`${tileAt(x.p).src[x.i]==='wood'?'Wood':'Food'} at place ${x.p+1}`,frames:[{f:'fn',k:'mended',p:x.p,i:x.i}]})),{kind:'heal'})}
+const kinds1=()=>Object.keys(HAUL).filter(k=>G.sc[k]).length;
 SCEN.survey1={
- setup(){addNat();natDeck();
+ setup(){addNat();natDeck();G.res.pfood+=G.np+1;
   G.sc={plants:0,beasts:0,sets:0,fossils:0,cages:0,chests:0,rare:[],beds:[],pdeck:shuffle(PLANTS.map(p=>p.k)),finder:-1}},
  points:haulPts,
- goal(){return `Points ${haulPts()}/${SCENARIOS.survey1.goalPts}`},
- words(){const s=G.sc;return `${haulPts()} of ${SCENARIOS.survey1.goalPts} points. Plants ${s.plants}, rare animals ${s.beasts}, chest sets ${s.sets}, fossils ${s.fossils}. Empty cages ${s.cages}.`},
- soon(){const l=SCENARIOS.survey1.goalPts-haulPts(),d=11-G.round;return `${d===1?'The last day':d+' days left'}. ${l>0?`${pts(l)} to go.`:'We have enough. Stay alive until the evening of day 10.'}${G.round<10?' On day 10 a storm comes.':' A storm comes tonight.'}`},
+ goal(){return `Points ${haulPts()}/${SCENARIOS.survey1.goalPts}, kinds ${kinds1()}/3`},
+ words(){const s=G.sc;return `${haulPts()} of ${SCENARIOS.survey1.goalPts} points, ${kinds1()} of 3 kinds. Plants ${s.plants}, rare animals ${s.beasts}, chest sets ${s.sets}, fossils ${s.fossils}. Empty cages ${s.cages}.`},
+ soon(){const l=SCENARIOS.survey1.goalPts-haulPts(),d=11-G.round;return `${d===1?'The last day':d+' days left'}. ${l>0?`${pts(l)} to go.`:kinds1()<3?`${3-kinds1()} more kind${kinds1()<2?'s':''} to go.`:'We have enough. Stay alive until the evening of day 10.'}${G.round<10?' On day 10 a storm comes.':' A storm comes tonight.'}`},
  places:()=>[has('chests')?'s_chest':'b_chests','b_cage','s_mend'],pics:{b_chests:CHESTS,b_cage:'art/inv-corral.webp',s_chest:CHESTS,s_mend:'media/icon-act-gather.webp'},small:{b_chests:'Chests',b_cage:'Cages',s_chest:'Put chests',s_mend:'Recover'},
  bookText:'when a wood, a fishing and a bird spot are under chests, we fill a set: 4 points',book(){if(kindsIn().size===3)haulAdd('sets');else lg('The chests are not on all three kinds of spots: nothing for the collection.')},
  roundStart(){if(G.round===10){G.wx.storm=1;lg('The sky turns black: a storm comes tonight.','bad')}},
@@ -4744,31 +4748,32 @@ SCEN.survey1={
  tonight(add){if(G.sc.eat2)add('nat',food()-committed().food>living().length?'ok':'bad','The Naturalist needs 1 more food tonight, or loses 2 life.',2,'food')},
  specials:Object.assign({},JOBS1,...ISLE10.map(p=>({['r'+p]:rareSpec(p),['f'+p]:fossilSpec(p),['p'+p]:plantFind(p)}))),
  invWorth:k=>({rope:5,pot:9,cage:G.sc.cages<1&&G.sc.rare.length&&G.weapon>1?12:0,chests:G.round<7?6:0})[k]||0,exploreWorth:()=>G.round<7?3:0,weaponWorth:()=>G.weapon<4?2:0,woodNeed:()=>has('rope')&&G.sc.rare.length&&!G.sc.cages?2:0,aiMove:()=>null,
- score:g=>haulPts(g)*8+g.sc.cages*6+(g.inv.built.pot?10:0)+(g.inv.built.rope?8:0),
- endRound(){if(G.round<10)return;const n=haulPts();if(n>=SCENARIOS.survey1.goalPts)win(`The survey ship is back. ${n} points for the collection${n>=51?': the best haul in years':n>=31?': a fine haul':''}.`);else{G.over={win:false,why:`Only ${pts(n)} for the collection. The survey is over.`};lg('The captain shakes his head: this is not enough.','bad');fx('lose')}}};
+ score:g=>haulPts(g)*8+Math.min(3,Object.keys(HAUL).filter(k=>g.sc[k]).length)*15+g.sc.cages*6+(g.inv.built.pot?10:0)+(g.inv.built.rope?8:0),
+ endRound(){if(G.round<10)return;const n=haulPts();if(n>=SCENARIOS.survey1.goalPts&&kinds1()>2)win(`The survey ship is back. ${n} points for the collection${n>=51?': the best haul in years':n>=31?': a fine haul':''}.`);else{G.over={win:false,why:n>=SCENARIOS.survey1.goalPts?`Only ${kinds1()} of 3 kinds in the collection. The survey is over.`:`Only ${pts(n)} for the collection. The survey is over.`};lg('The captain shakes his head: this is not enough.','bad');fx('lose')}}};
 
 </script>
 <script>
 // ---------- the Survey Ship (box x1), second linked island: the broken ship. Rules: EXPANSION-RULES.md, x1, "Scenario 2" and "Single scenarios". Names and words ours ----------
-// The goal as published (rule book): all 6 parts of the ship repaired, small or best, within the 8 days.
+// The goal as printed: all 6 parts of the ship repaired, small or best, and water for what we collected (a barrel keeps 2 plants or animals); then we may leave in the evening.
+// Reading: we may leave with less water, but what has none dies.
 const PARTS2={mast:['Mast',{fur:1},1,'Small repair of the mast.',{fur:1},2,null,'Best repair of the mast. 2 finds.'],cabin:['Cabin',{wood:1},0,'Small repair of the cabin.',{wood:2,fur:1},0,null,'Best repair of the cabin. The Naturalist gets 2 life back.'],guns:['Cannons',{wood:1},0,'Small repair of the cannons.',{wood:2},0,'fire','Best repair of the cannons. Weapon +2.'],
  rudder:['Rudder',{wood:1},0,'Small repair of the rudder.',{wood:2},0,'rope','Best repair of the rudder. Morale +2.'],hold:['Main Hold',{wood:1},0,'Small repair of the main hold.',{wood:2,fur:2},0,'medicine','Best repair of the main hold. Everybody gets 1 life back.'],fore:['Fore Hold',{wood:2,fur:1},0,'Small repair of the fore hold.',{wood:2,fur:2},0,'rope','Best repair of the fore hold. Food no longer spoils.']};
 const invs2={barrel:{n:'Water Barrel',kind:'scen',r:{wood:1},multi:1,x:'An empty barrel. Fill it at a river: it holds water for the voyage.'}};
 for(const k in PARTS2){const p=PARTS2[k];invs2[k+'1']={n:p[0],kind:'scen',r:p[1],tree:p[2],x:p[3]+(p[2]?' Needs 1 big tree.':'')};invs2[k+'2']={n:p[0]+', best repair',kind:'scen',r:p[4],tree:p[5],it:p[6]?[p[6]]:[],x:p[7]+(p[5]?' Needs 2 big trees.':'')}}
 // the published set-up for playing it alone: easy, normal, hard
-const START2={easy:{lands:5,used:3,ideas:3,tools:5,w:0,rp:5,mor:1,res:3},standard:{lands:6,used:4,ideas:2,tools:4,w:1,rp:3,mor:0,res:1},hard:{lands:7,used:5,ideas:1,tools:3,w:2,rp:2,mor:-1,res:0}};
+const START2={easy:{lands:6,wp:3,used:3,ideas:3,tools:5,w:0,rp:5,mor:1,res:3},standard:{lands:7,wp:2,used:4,ideas:2,tools:4,w:1,rp:3,mor:0,res:1},hard:{lands:8,wp:1,used:5,ideas:1,tools:3,w:2,rp:2,mor:-1,res:0}};
 const SHIPPIC='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><path fill="#bfe0da" d="M0 0h320v240H0z"/><path fill="#5fb7bf" d="M0 150q40-16 80 0t80 0 80 0 80 0v90H0z"/><path fill="#ecd6a0" d="M0 204q90-30 170-14t150-8v58H0z"/><g stroke="#43342a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="none" stroke-width="9" d="M150 146V40"/><path fill="none" stroke="#a5743f" stroke-width="4" d="M150 146V40"/><path fill="#f6ead0" d="M158 48q58 26 52 78h-52z"/><path fill="#e6d3a5" d="M142 62q-40 26-38 64h38z"/><path fill="#a5743f" d="M44 140h226l-34 56H86z"/><path fill="#8a5a34" d="M44 140h226l-10 17H54z"/><path fill="#3a2a20" d="M112 164h34v20h-30z"/><path fill="#c79a5c" d="M184 160l44 6-4 12-42-6z"/><path fill="#c79a5c" d="M190 178l36-8 3 10-37 9z"/><circle cx="84" cy="168" r="6" fill="#bfe0da"/><path fill="#b98a4e" d="M246 200q0-14 18-14t18 14v22q0 10-18 10t-18-10z"/><path fill="none" d="M246 204h36M246 218h36"/></g></svg>');
 const BARREL='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><g stroke="#43342a" stroke-width="5" stroke-linejoin="round"><path fill="#b98a4e" d="M38 34q0-18 42-18t42 18q12 46 0 92 0 18-42 18t-42-18q-12-46 0-92z"/><path fill="#8a5a34" d="M96 18q26 4 26 16 12 46 0 92 0 14-26 17 16-62 0-125z" stroke="none"/><path fill="none" d="M38 34q0-18 42-18t42 18q12 46 0 92 0 18-42 18t-42-18q-12-46 0-92z"/><path fill="#6f7479" d="M33 50q47 14 94 0l1 14q-48 14-96 0zM32 96q48 14 96 0l-1 14q-47 14-94 0z"/><ellipse cx="80" cy="33" rx="38" ry="12" fill="#63bfe0"/></g></svg>');
 SCENARIOS.survey2={ref:'scen-s2',box:'survey',n:'The Broken Ship',no:'S2',pic:SHIPPIC,rounds:8,spaces:ISLE10,start:8,startTile:8,out:[],carry:1,ev1:1,noItems:1,
- x:'A storm has thrown the survey ship onto the beach. Repair all six parts of it, small or best. When they are done in the evening, we sail. The storms get worse: after day 8 the ship is lost.',
- goal1:'Within 8 days repair all 6 parts of the ship.',more:'The mast needs a big tree: they stand on land with a totem and wood. A best repair costs more and helps us. Barrels are filled at a river, one a day at each river.',
+ x:'A storm has thrown the survey ship onto the beach. Repair all six parts of it, small or best. A barrel of water keeps two of our plants or animals alive. When all is done we sail in the evening. The storms get worse: after day 8 the ship is lost.',
+ goal1:'Within 8 days repair all 6 parts of the ship, and fill a barrel for every two plants or animals we bring.',more:'The mast needs a big tree: they stand on land with a totem and wood. A best repair costs more and helps us. Barrels are filled at a river, one a day at each river.',
  wx:Object.fromEntries([1,2,3,4,5,6,7,8].map(d=>[d,d<3?['rain']:['rain','animals']])),
  finds:[{n:'Dry Hide',x:'1 fur.',ops:[['res','fur',1]]},{n:'Box of Tools',x:'A one-time extra pawn for a build action.',ops:[['keepPawn','build',1]]},{n:'Iron Spike',x:'Weapon +1.',ops:[['weapon',1]]},{n:'Good News',x:'2 determination.',ops:[['det','choose',2]]}],
  invs:invs2,book:'alldet',totem:'bigtree'};
-const done2=k=>!!(G.inv.built[k+'1']||G.inv.built[k+'2']),parts2=()=>Object.keys(PARTS2).filter(done2),need2=()=>G.np+1;
+const done2=k=>!!(G.inv.built[k+'1']||G.inv.built[k+'2']),parts2=()=>Object.keys(PARTS2).filter(done2),need2=()=>G.scen==='survey2'&&G.haul?Math.ceil((G.haul.plants+G.haul.beasts)/2):G.np+1;
 const treeLand=p=>{const t=tileAt(p);return !!t&&!!t.totem&&t.src.includes('wood')};
 const bigTree=p=>({n:'Fell a big tree',short:'Tree',icon:'wood',as:'gather',dice:'gather',tile:1,pos:()=>p,shown:()=>G.sc.big.includes(p),why(){return !this.shown()?'no big tree here':hereJob(p)},gives:()=>'A big tree for the mast. It is no wood for other things.',worth:()=>done2('mast')||G.sc.trees>=(G.sc.big.length>1?2:1)?0:calm(12),win(){G.sc.big.splice(G.sc.big.indexOf(p),1);G.sc.trees++;lg(`We have ${G.sc.trees} big tree${G.sc.trees>1?'s':''}.`,'big')}});
-const fillAt=p=>({n:'Fill a barrel',short:'Water',icon:'water',as:'fill',dice:null,tile:1,get need(){return 1+way(p)},pos:()=>p,shown:()=>!!tileAt(p)&&tileAt(p).terr==='river'&&p!==G.camp.pos,why(){return !this.shown()?'no river here':G.sc.empty<=G.plan.acts.filter(a=>a.type==='special'&&/^w\d/.test(a.tgt)&&a.tgt!=='w'+p).length?'needs an empty barrel':hereJob(p)},gives:()=>'One barrel is full of water. Once a day at each river.',worth:()=>G.sc.full<need2()?1:0,win(){fill2('')}});
+const fillAt=p=>({n:'Fill a barrel',short:'Water',icon:'water',as:'fill',dice:null,tile:1,get need(){return 1+way(p)},pos:()=>p,shown:()=>!!tileAt(p)&&tileAt(p).terr==='river'&&p!==G.camp.pos,why(){return !this.shown()?'no river here':G.sc.empty<=G.plan.acts.filter(a=>a.type==='special'&&/^w\d/.test(a.tgt)&&a.tgt!=='w'+p).length?'needs an empty barrel':hereJob(p)},gives:()=>'One barrel is full of water. Once a day at each river.',worth:()=>G.sc.full<need2()?parts2().length>4?7:3:0,win(){fill2('')}});
 const lairAt=p=>({n:'Search for animals',short:'Tracks',icon:'paw',as:'explore',dice:'explore',tile:1,pos:()=>p,shown:()=>!!tileAt(p)&&!!tileAt(p).beast&&!G.sc.lair.includes(p),why(){return !this.shown()?'no animals here':!G.beast.length?'no animals are left':hereJob(p)},gives:()=>'One more animal for the hunt. Then this land has no more.',worth:()=>G.hunt.length?0:G.weapon>2?4:1,win(){G.sc.lair.push(p);const k=G.beast.shift();if(k)G.hunt.push(k);shuffle(G.hunt);lg('Fresh tracks: one more animal for the hunt.','good')}});
 const fill2=w=>{if(G.sc.empty<1)return;G.sc.empty--;G.sc.full++;lg(`${w}A barrel is full (${G.sc.full} of ${need2()}).`,'good')};
 // what is left of the first island when it is won, and what its points are worth here
@@ -4781,19 +4786,27 @@ function storm2(C){G.inv.built={};for(const k of ['camp','res'])Object.assign(G[
  const p=C.pts,n=natC();if(p>=31){n.det+=2;for(const c of G.chars)if(!c.nat)c.det++}if(p>=37)G.morale=Math.min(3,G.morale+1);if(p>=44)n.extra=2;if(p>=51)G.sc.gift=1;
  lg(`The storm takes 1 roof, 1 palisade, half of our tools and all fresh food. Then the ship comes: everybody gets up to 6 life back.${p>=31?' The collection has earned us a better start.':''}`,'big')}
 function fresh2(){const s=START2[G.diff]||START2.standard,o=[G.camp.pos];for(let i=1;i<s.lands;i++){const f=[...new Set(o.flatMap(p=>MAP[p].adj))].filter(p=>!o.includes(p)&&G.map[p].down!=='sea');const p=f[rnd(f.length)];G.map[p].tile=G.tileDeck.shift();o.push(p)}
- const src=shuffle(o.flatMap(p=>tileAt(p).src.map((x,i)=>[p,i])));for(const [p,i] of src.slice(0,s.used))G.map[p].exh[i]=1;
+ for(const p of o.filter(p=>tileAt(p).src.length).slice(0,s.used))G.map[p].exh[rnd(tileAt(p).src.length)]=1;   // one spot on a land, from the beach on
+ G.camp.pos=[11,10,9,8].find(p=>o.includes(p));   // the shelter stands in the middle row, as far from the beach as we know land
  const st=G.inv.board.filter(k=>INVENTIONS[k].kind==='start'),more=G.inv.board.filter(k=>INVENTIONS[k].kind!=='start').concat(G.inv.deck);shuffle(more);G.inv.board=st.concat(more.splice(0,s.ideas));G.inv.deck=more;
- G.camp.shelter=true;G.camp.roof=G.camp.pal=s.rp;for(const k of shuffle(st.slice()).slice(0,s.tools)){G.inv.built[k]=1;if(k==='knife')G.weapon++}
+ G.camp.shelter=true;G.sc.split=s.rp;G.camp.roof=Math.ceil(s.rp/2);G.camp.pal=Math.floor(s.rp/2);for(const k of shuffle(G.inv.board.slice()).slice(0,s.tools))G.inv.built[k]=1;G.weapon=s.wp;G.haul=Object.assign({},HAUL6[G.diff]||HAUL6.standard)
  for(const c of G.chars)c.w=s.w;G.morale=s.mor;G.res.wood=G.res.fur=s.res;G.res.pfood=G.np+1}
 FN.keep2=fr=>{const l=Object.keys(G.inv.built).filter(k=>INVENTIONS[k]);if(l.length<=G.sc.keepN)return;ask('team',`The storm: which tool is lost? ${l.length-G.sc.keepN} to go.`,l.sort((a,b)=>(INV_BASE[a]||2)-(INV_BASE[b]||2)).map(k=>({l:INVENTIONS[k].n,d:INVENTIONS[k].x,frames:[{f:'fn',k:'loseInvK',key:k},{f:'fn',k:'keep2'}]})),{kind:'heal'})};
-SCEN.survey2={
+FN.split2=()=>{const n=G.sc.split;G.sc.split=0;ask('team',`${n} levels for roof and palisade: how do we share them?`,Array.from({length:n+1},(_,i)=>({l:`Roof ${n-i}, palisade ${i}`,v:Math.abs(i-Math.floor(n/3)),frames:[{f:'fn',k:'splitOn2',r:n-i,p:i}]})),{kind:'lesser'})};
+FN.splitOn2=fr=>{G.camp.roof=fr.r;G.camp.pal=fr.p};
+// all parts done: we may sail tonight; what has no water dies on the way
+const dry2=()=>G.haul?Math.max(0,G.haul.plants+G.haul.beasts-G.sc.full*2):0;
+FN.leave2=()=>{if(G.over||parts2().length<6)return;const n=dry2();if(!n){G.sc.go=1;return}
+ ask('team',`The ship is ready, but ${n} of our plants and animals have no water. Do we sail tonight?`,[{l:'Sail tonight',d:`${n} of them die.`,v:n,frames:[{f:'fn',k:'sail2'}]}].concat(G.round<8?[{l:'Stay one more day',d:'We can fill more barrels.',v:Math.min(...living().map(lifeN))<4?20:G.round<7?.5:2.5,frames:[]}]:[]),{kind:'lesser'})};
+FN.sail2=()=>{for(let n=dry2();n>0;n--){if(G.haul.plants)G.haul.plants--;else G.haul.beasts--}G.sc.go=1;lg('What had no water is lost.','bad')};
+SCEN.survey2={evening:()=>[{f:'fn',k:'leave2'}],
  setup(){const n=addNat();natDeck();G.items=[];G.ev.threat=[null,null];G.sc={big:[],trees:0,lair:[],empty:0,full:0};const C=G.carry;delete G.carry;if(C){storm2(C);G.from1=1}else fresh2();if(C&&C.haul)G.haul=C.haul;for(const m of G.map)if(treeLand(m.id))G.sc.big.push(m.id);G.stats.explored=G.map.filter(m=>m.tile!=null).length},
  goal(){return `Ship ${parts2().length}/6`},
  words(){const l=Object.keys(PARTS2).filter(k=>!done2(k)).map(k=>PARTS2[k][0].toLowerCase());return `Ship: ${parts2().length} of 6 parts repaired${l.length?`. To do: ${l.join(', ')}`:''}. Water: ${G.sc.full} of ${need2()} barrels full${G.sc.empty?`, ${G.sc.empty} empty`:''}. Big trees: ${G.sc.trees}.`},
- soon(){const a=6-parts2().length,d=9-G.round;return `${d===1?'The last day':d+' days left'}. ${a?`Still to do: ${a} part${a>1?'s':''} of the ship.`:'All is ready: tonight we sail.'}${G.round>=5?` ${G.round>5?'A storm tonight.':'Storms from tomorrow.'}`:''}`},
+ soon(){const a=6-parts2().length,d=9-G.round;return `${d===1?'The last day':d+' days left'}. ${a?`Still to do: ${a} part${a>1?'s':''} of the ship.`:dry2()?'The ship is ready. Fill more barrels, or sail and lose what has no water.':'All is ready: tonight we sail.'}${G.round>=5?` ${G.round>5?'A storm tonight.':'Storms from tomorrow.'}`:''}`},
  places:()=>['b_barrel','s_mend'],pics:{b_barrel:BARREL,s_mend:'media/icon-act-gather.webp'},small:{b_barrel:'Water barrel',s_mend:'Recover'},front:k=>!!invs2[k],
  bookText:'everybody loses 1 determination',book(){for(const c of living())loseDet(c,1,'dark thoughts')},
- roundStart(){if(G.round===1){if(G.sc.gift){G.sc.gift=0;push({f:'ops',ops:[['mystery',{treasure:1,until:1}]],ctx:{actor:G.first}})}if(G.sc.keepN!=null)push({f:'fn',k:'keep2'})}
+ roundStart(){if(G.round===1){if(G.sc.gift){G.sc.gift=0;push({f:'ops',ops:[['mystery',{treasure:1,until:1}]],ctx:{actor:G.first}})}if(G.sc.keepN!=null)push({f:'fn',k:'keep2'});if(G.sc.split)push({f:'fn',k:'split2'})}
   if(G.round>=6){G.wx.storm=1;lg('Black clouds: a storm comes tonight.','bad')}if(G.inv.built.fore2)G.night.fresh=1},
  invWhy(k){const I=invs2[k];if(!I||k==='barrel')return null;const p=k.slice(0,-1),o=p+(k.endsWith('1')?'2':'1');return done2(p)?'already repaired':G.plan.acts.some(a=>a.type==='build'&&a.tgt.k===o)?'the other repair is planned':I.tree>G.sc.trees?`${I.tree} big tree${I.tree>1?'s':''} first`:null},
  built(k){if(k==='barrel'){G.sc.empty++;lg('One more empty barrel.','good')}},
@@ -4803,10 +4816,10 @@ SCEN.survey2={
  note:p=>G.sc.big.includes(p)?' A big tree stands here.':'',
  specials:Object.assign({mend:JOBS1.mend},...ISLE10.map(p=>({['t'+p]:bigTree(p),['w'+p]:fillAt(p),['l'+p]:lairAt(p)}))),
  afterActions(){mendNight()},
- invWorth(k){const I=invs2[k];if(k==='barrel')return -2;if(!I)return k==='rope'||k==='fire'?2:0;return k.endsWith('1')?calm(9):calm(8)},
+ invWorth(k){const I=invs2[k];if(k==='barrel')return G.sc.full+G.sc.empty<need2()?parts2().length>4?6:1:-2;if(!I)return k==='rope'||k==='fire'?2:0;return k.endsWith('1')?calm(9):calm(8)},
  exploreWorth:()=>G.map.some(m=>tileAt(m.id)&&tileAt(m.id).terr==='river')&&(G.sc.big.length||G.sc.trees||done2('mast'))?-1:4,woodNeed:()=>parts2().length<6?3:0,aiMove:()=>null,
- score:g=>Object.keys(PARTS2).filter(k=>g.inv.built[k+'1']||g.inv.built[k+'2']).length*26+Math.min(1,g.sc.trees)*10,
- endRound(){if(parts2().length===6)win('The ship floats. Six good parts and a fair wind: we sail on.')}};
+ score:g=>Object.keys(PARTS2).filter(k=>g.inv.built[k+'1']||g.inv.built[k+'2']).length*26+Math.min(1,g.sc.trees)*10+Math.min(5,g.sc.full)*5+Math.min(5,g.sc.empty)*2,
+ endRound(){if(parts2().length===6&&(G.sc.go||!G.haul))win('The ship floats. Six good parts and a fair wind: we sail on.')}};
 
 </script>
 <script>
@@ -4879,7 +4892,7 @@ function chart3(){const s=G.sc,q=ahead3();const cell=p=>{const t=token3(p),here=
  return `<div class="chart3"><div class="sqs">${G.sc.sea.map((x,p)=>cell(p)).join('')}</div><p>The ship looks ${SIDES[s.dir]}: ${q==null?'the chart ends there, the ship stays':'tonight it sails to the yellow place'}.</p><div class="sjobs">${specBtns(G.camp.pos)}</div></div>`}
 // ---------- the step from one island to the next ----------
 // OURS: wounds, determination, morale, weapon, food, wood, fur and tools come along; the crossing heals 3
-function carryNext(){return {from:G.scen,np:G.np,pts:0,chars:G.chars.map(c=>({k:c.k,w:c.w,det:c.det,sp:c.sp,cov:c.cov,nat:c.nat,tr:c.tr,trN:c.trN,sec:c.sec})),fri:G.fri&&!G.fri.dead?{w:G.fri.w,det:G.fri.det}:null,dog:G.dog,morale:G.morale,weapon:G.weapon,res:G.res,built:Object.keys(G.inv.built).filter(k=>INVENTIONS[k]&&!TOKTOOL.includes(k)),haul:G.haul,best:G.scen==='survey2'?Object.keys(PARTS2).filter(k=>G.inv.built[k+'2']):null,cul:G.sc.cul,secrets:G.sc.sec}}
+function carryNext(){return {from:G.scen,np:G.np,pts:0,chars:G.chars.map(c=>({k:c.k,w:c.w,det:c.det,sp:c.sp,cov:c.cov,nat:c.nat,tr:c.tr,trN:c.trN,sec:c.sec})),fri:G.fri&&!G.fri.dead?{w:G.fri.w,det:G.fri.det}:null,dog:G.dog,morale:G.morale,weapon:G.weapon,res:G.res,built:Object.keys(G.inv.built).filter(k=>INVENTIONS[k]&&!TOKTOOL.includes(k)),haul:G.haul,best:G.scen==='survey2'?Object.keys(PARTS2).filter(k=>G.inv.built[k+'2']):null,cul:G.sc.cul,secrets:G.sc.sec,full:G.sc.full,kept:G.kept,gifts:G.scen==='voyage3'?Math.max(0,G.sc.snd-need6()):0}}
 function arrive(C){G.from1=1;G.haul=C.haul;G.morale=C.morale;G.weapon=C.weapon;G.dog=C.dog;G.fri=C.fri?Object.assign({dead:false},C.fri):null;Object.assign(G.res,C.res);G.camp.shelter=true;
  for(const c of G.chars){const o=C.chars.find(x=>x.k===c.k);if(o)Object.assign(c,{w:Math.max(0,o.w-3),det:o.det,sp:o.sp||{},cov:o.cov||[]},X('traits')&&o.tr?{tr:o.tr,trN:o.trN}:{},X('secrets')?{sec:o.sec}:{})}
  for(const k of C.built){G.inv.built[k]=1;if(!G.inv.board.includes(k)){G.inv.deck=G.inv.deck.filter(x=>x!==k);G.inv.board.push(k)}}lg('We go on with the same crew. The crossing gives everybody up to 3 life back.','big')}
@@ -4948,7 +4961,7 @@ const tell4=t=>{if(t.s)return;t.s=1;G.sc.sec++;lg(`The ${tribeN(t)} tell us a se
 const TALK4={k:'talk',n:'Talk It Over',c:0,get x(){return `All of us together pay ${G.np+1} determination: draw 2 ideas and keep 1.`}};
 PLANSKILLS.push('talk');XSKILL_AI.push(['talk',()=>G.chars.reduce((n,c)=>n+c.det,0)>G.np+6]);
 XSKILL.talk={why:()=>living().reduce((n,c)=>n+c.det,0)<G.np+1?`needs ${G.np+1} determination from all of us`:null,use(){for(let i=0;i<G.np+1;i++){const c=living().sort((a,b)=>b.det-a.det)[0];c.det--}invRefill();const l=G.inv.deck.splice(0,2);if(l.length)ask('team','Which idea do we keep?',l.map((k,i)=>({l:INVENTIONS[k].n,d:INVENTIONS[k].x,frames:[{f:'fn',k:'addInv',key:k},{f:'fn',k:'back4',key:l[1-i]}]})),{kind:'inv'})}};
-FN.back4=fr=>{if(fr.key)G.inv.deck.push(fr.key)};
+FN.back4=fr=>{if(fr.key&&G.scen==='survey4')G.inv.deck.push(fr.key)};
 // ---------- the evening with the tribes near us ----------
 FN.gift4=fr=>{const t=tribe(fr.i);if(!near4(t)||owns4(t.w)<1||t.m>9)return;ask('team',`Give the ${tribeN(t)} 1 ${t.w==='weapon'?'weapon level':t.w}?`,[{l:'Give it',d:`Mood ${t.m} becomes ${t.m+1}.`,v:t.w==='food'&&food()<2&&t.m>6?3:0,frames:[{f:'fn',k:'give4',i:fr.i}]},{l:'Not tonight',v:1,frames:[]}],{kind:'lesser'})};
 FN.give4=fr=>{const t=tribe(fr.i);if(t.w==='weapon')weapon(-1);else pay(t.w,1,[],true);mood4(fr.i,1)};
@@ -4983,15 +4996,241 @@ SCEN.survey4={
 
 </script>
 <script>
+// ---------- the Survey Ship (box x1), third linked island as printed: the open sea. Facts: content/islands.json "sea"; names and words ours ----------
+// (survey-sea.js is the older version with our own numbers: only for old saves.)
+// The chart: three rows of four sea places, each row half a place to the left of the one above. 8 is the start (lower left), 3 the harbour (upper right).
+// Sides: 0 upper right, 1 right, 2 lower right, 3 lower left, 4 left, 5 upper left.
+// Readings, where the text is short: turned off the edge anywhere but at the harbour the ship stays; the anti-"?" tokens help the first job of their kind that throws dice each day;
+// played alone, how well the ship was repaired is printed nowhere: 0, 2 or 5 parts start at II (easy, normal, hard), as a table for playing alone has it that is not from the box.
+const seaAt=(r,x)=>{const q=(x-(2-r))/2;return r<0||r>2||q<0||q>3||q%1?null:r*4+q},seaX=p=>p%4*2+2-(p/4|0),SEADIR=[[-1,1],[0,2],[1,1],[1,-1],[0,-2],[-1,-1]];
+const sail6=(p,d)=>seaAt((p/4|0)+SEADIR[d][0],seaX(p)+SEADIR[d][1]);
+const far6=(a,b)=>{const y=Math.abs((a/4|0)-(b/4|0)),x=Math.abs(seaX(a)-seaX(b));return Math.max(y,(x+y)/2)};
+const SIDE6=['to the upper right','to the right','to the lower right','to the lower left','to the left','to the upper left'];
+const SEA6={start:8,goal:3,tok:[1,1,1,1,2,1,1,1,1,1,1,1].map((n,p)=>p===0?2:n),shoal:[1,3,5,7,9,11],isl:[2,6,10]};
+const need6=()=>[1,1,2,3][Math.min(4,G.np)-1];
+// what lies on the sea: name, number, what it does, who can stop it for 2 determination
+const MEET6={curse:['Old Curse',1,'the ship turns twice, left or right by chance','missionary'],kraken:['Giant Squid',1,'the first castaway fights','soldier'],mist:['Thick Fog',1,'1 food is lost','cook'],shallow:['Shallows',2,'one more hidden token lies here','explorer'],
+ rocks:['Sharp Rocks',2,'the hull loses 1 wood','carpenter'],god:['Sea Spirit',1,'one token leaves the sea, or we turn the ship',null],stream:['Strong Current',2,'the ship turns, left or right by chance','explorer'],siren:['Strange Song',1,'the Naturalist does no job today','cook'],
+ ghost:['Empty Ship',2,'morale -1','missionary'],whirl:['Whirlpool',1,'one part of the ship is damaged','carpenter'],weed:['Seaweed',2,'everybody loses 1 determination','soldier']};
+// the card of each part, turned over when the part is damaged: what it does every morning, what the job needs
+const CARD6={mast:['everybody loses 1 determination',{wood:1},'Splint the mast'],cabin:['the Naturalist does no job',{food:1},'Free the Naturalist'],guns:['the hull loses 1 wood',{wood:1},'Wedge the cannons'],rudder:['the ship turns by chance',{},'Lash the rudder','rope'],hold:['morale -1',{},'Stack the barrels'],fore:['the first castaway fights',{},'Catch the animals','weapon']};
+const sea6tool=(n,part,r,x,o)=>Object.assign({n,kind:'scen',part,r,x:`${x} Belongs to the ${HULL[part][0].toLowerCase()}.`},o);
+const invs6={nest6:sea6tool('Lookout Post','mast',{wood:1},'Once a day an exploring job throws no “?” die.'),study6:sea6tool('Small Study','cabin',{food:1},'2 life back.'),net6:sea6tool('Strong Nets','guns',{},'Weapon +2. Can be made again and again. Needs 1 rope.',{rp:1,multi:1}),
+ oars6:sea6tool('Long Oars','rudder',{},'2 oars: each stops one chance turn. Needs 1 big tree.',{tree:1}),chest6:sea6tool('Sea Chests','hold',{wood:1},'Once a day a gathering job throws no “?” die.'),kit6:sea6tool('Tool Kit','fore',{wood:1},'Once a day a building job throws no “?” die. Needs 1 rope.',{rp:1})};
+const GUARD6={explore:'nest6',gather:'chest6',build:'kit6'};
+SCENARIOS.voyage3={ref:'scen-s3',box:'survey',n:'The Open Sea',no:'S3',pic:SHIPPIC,rounds:12,spaces:ISLE10,start:8,startTile:8,out:[],carry:1,ev1:1,noItems:1,
+ x:'We sail with the survey ship. Every night it sails one place on, the way it looks, if nothing lies in its way. Every day the sea damages two parts of it. The Naturalist sounds shoals on the way: 1 with one or two castaways, 2 with three, 3 with four. Then we leave the chart from the harbour, by the evening of day 12.',
+ goal1:'By the evening of day 12 sound the shoals (1 with one or two castaways, 2 with three, 3 with four) and sail out through the harbour.',more:'What lies on our place holds the ship until we clear it. A damaged part hurts us every morning until somebody deals with its card.',
+ wx:{9:['animals'],10:['animals'],11:['animals'],12:['animals']},
+ finds:[{n:'Island People',x:'Everybody who worked there loses 1 life. One of them comes along: 1 more pawn for any job until the end.',ops:[]},{n:'Giant Tortoises',x:'The Naturalist does no job on the next day.',ops:[]},{n:'Bones of a Great Lizard',x:'The Naturalist gets 3 determination.',ops:[]},{n:'Buried Chest',x:'1 treasure card.',ops:[]}],
+ invs:invs6,book:'none',totem:'none'};
+const PART6=Object.keys(HULL);
+const nat6Off=r=>{const n=natC();if(n&&!n.dead){n.idle=r;lg(`The Naturalist does no job ${r===G.round?'today':'tomorrow'}.`,'bad')}};
+const hullLose=(w,n)=>{const s=G.sc,k=w==='wood'?'hull':'rope',d=Math.min(n||1,s[k]);s[k]-=d;if(d)lg(`The hull loses ${d} ${w} (now ${s[k]}).`,'bad')};
+FN.hull6=fr=>hullLose(fr.w);
+// one damage by the die: a reroll token takes it, and we throw again
+function seaHit(){const s=G.sc;for(;;){const k=PART6[rnd(6)];if(s.rr[k]){delete s.rr[k];lg(`${HULL[k][0]}: the work done there holds. We throw again.`,'good');continue}hit6(k);return}}
+function hit6(k){const s=G.sc;s.lv[k]++;s.loose[k]=1;if(s.lv[k]>5){G.over={win:false,why:`The ${HULL[k][0].toLowerCase()} breaks for good. The ship is lost.`};lg(G.over.why,'bad');fx('lose');return}
+ lg(`${HULL[k][0]}: damage ${LVL[s.lv[k]]}.`,'bad');if(s.lv[k]<5)return;if(k==='cabin')morale(-2);if(k==='fore'&&G.haul.sets){G.haul.sets--;lg('1 chest set of our collection is lost.','bad')}}
+const HULL5={mast:'the ship cannot sail',cabin:'morale -2 at once',guns:'we cannot hunt',rudder:'we cannot turn',hold:'every morning 1 barrel is lost, and what lived from it',fore:'1 chest set is lost'};
+// ---------- turning ----------
+const turn6=n=>{const s=G.sc;s.dir=(s.dir+n+12)%6;lg(`The ship now looks ${SIDE6[s.dir]}.`,'big')};
+FN.turn6=fr=>turn6(fr.n);
+FN.flip6=fr=>{const n=rnd(2)?fr.n:-fr.n;lg(`The turn token: ${n<0?'left':'right'}${fr.n>1?', twice':''}.`,'big');if(!G.sc.oars){turn6(n);return}
+ ask('team',`The ship turns ${n<0?'left':'right'}${fr.n>1?' twice':''}. Use an oar?`,[{l:'Let it turn',v:want6((G.sc.dir+n+12)%6),frames:[{f:'fn',k:'turn6',n}]},{l:`Use an oar (we have ${G.sc.oars})`,v:want6(G.sc.dir)+.8,frames:[{f:'fn',k:'oar6'}]}],{kind:'lesser'})};
+FN.oar6=()=>{G.sc.oars--;lg('The oars hold our course.','good')};
+// where the computer and the hint want to go: the shoals still needed, then the harbour, then out
+function aim6(){const s=G.sc,n=need6()-s.snd,l=n>0?s.shoal.filter(p=>p!==s.at||!natC()||natC().idle===G.round):[];if(n>0&&s.shoal.includes(s.at)&&n===1)return SEA6.goal;if(!l.length)return SEA6.goal;return l.sort((a,b)=>far6(s.at,a)+far6(a,SEA6.goal)-far6(s.at,b)-far6(b,SEA6.goal))[0]}
+// 0: this side takes us nearer
+function want6(d){const s=G.sc,t=aim6(),q=sail6(s.at,d);if(s.at===t)return q==null?0:2;return q==null?1.5:Math.max(0,far6(q,t)-far6(s.at,t)+1)}
+const turns6=()=>{const c=G.sc.dir,o=[0,1,2,3,4,5].map(d=>[want6(d),Math.min((d-c+6)%6,(c-d+6)%6)]),m=Math.min(...o.map(x=>x[0]));return Math.min(...o.filter(x=>x[0]===m).map(x=>x[1]))};
+const turnsAt6=g=>{const k=G;G=g;const n=turns6();G=k;return n};
+var W6=Object.assign({d:18,t:13,u:5,f:2.5,h:2,w:4,r:11,n:15,p:7,k:9},typeof AIWX!=='undefined'&&AIWX.s6||{});
+// ---------- the tokens on the sea ----------
+const lie6=p=>G.sc.lie[p],up6=p=>lie6(p).filter(t=>t.up);
+function more6(p){const s=G.sc;if(p==null)return;if(!s.pool.length){s.pool=shuffle(s.used);s.used=[]}const k=s.pool.shift();if(k){lie6(p).push({k});lg('One more hidden token lies on the sea.','bad')}}
+FN.meet6=()=>{const t=lie6(G.sc.at).find(x=>!x.up);if(!t)return;t.up=1;const M=MEET6[t.k],c=M[3]&&living().find(x=>x.k===M[3]&&x.det>1);lg(`On our place: ${M[0]}. ${cap(M[2])}.`,'big');
+ if(!c){FN.meetGo6({key:t.k});return}ask(c.i,`${M[0]}: ${M[2]}.`,[{l:'Let it happen',v:t.k==='curse'||t.k==='whirl'||t.k==='kraken'?3:1.5,frames:[{f:'fn',k:'meetGo6',key:t.k}]},{l:`${c.nm} stops it (2 determination)`,v:c.det>3?1:2,frames:[{f:'fn',k:'meetStop6',c:c.i}]}],{kind:'lesser'})};
+FN.meetStop6=fr=>{const c=P(fr.c);c.det-=2;lg(`${c.nm} knows what to do: it does no harm.`,'good')};
+FN.meetGo6=fr=>{const s=G.sc;switch(fr.key){case 'curse':push({f:'fn',k:'flip6',n:2});break;case 'stream':push({f:'fn',k:'flip6',n:1});break;case 'kraken':fight3(G.first,'the giant squid');break;case 'mist':if(food())pay('food',1,[],true);break;case 'shallow':more6(s.at);break;case 'rocks':hullLose('wood');break;
+ case 'siren':nat6Off(G.round);break;case 'ghost':morale(-1);break;case 'whirl':seaHit();break;case 'weed':for(const c of living())if(!G.over)loseDet(c,1,'the seaweed');break;
+ case 'god':{const o=[-1,1].map(n=>({l:`Turn the ship ${n<0?'left':'right'}`,v:want6((s.dir+n+6)%6)+(want6(s.dir)?0:3),frames:[{f:'fn',k:'turn6',n}]}));s.lie.forEach((l,p)=>{if(l.length)o.push({l:p===s.at?'Take one token from our place':`Take a token from place ${p+1}`,v:p===s.at?.5:2+far6(s.at,p),frames:[{f:'fn',k:'away6',p}]})});ask('team','The sea spirit grants us one thing.',o,{kind:'lesser'})}}};
+FN.away6=fr=>{const l=lie6(fr.p),i=Math.max(0,l.findIndex(t=>t.up)),t=l.splice(i,1)[0];if(t){G.sc.used.push(t.k);lg(`${t.up?MEET6[t.k][0]:'A hidden token'}: gone from place ${fr.p+1}.`,'good')}};
+// every card that lies on its bad side
+FN.loose6=()=>{const l=PART6.filter(k=>G.sc.loose[k]);push(...l.map(p=>({f:'fn',k:'looseGo6',p})))};
+FN.looseGo6=fr=>{if(G.over)return;lg(`${HULL[fr.p][0]}: ${CARD6[fr.p][0]}.`,'bad');switch(fr.p){case 'mast':for(const c of living())if(!G.over)loseDet(c,1,'the broken mast');break;case 'cabin':nat6Off(G.round);break;case 'guns':hullLose('wood');break;case 'rudder':push({f:'fn',k:'flip6',n:1});break;case 'hold':morale(-1);break;case 'fore':fight3(G.first,'the loose animals')}};
+// ---------- a "?" on the dice: the six-sided die and the card of that kind ----------
+const RISK6={build:['1 pawn less tomorrow','the hull loses 1 wood','the hull loses 1 rope','nothing happens','all determination is lost','a reroll token leaves the ship'],explore:['one part of the ship is damaged','nothing happens','a hidden token lies ahead of us','nothing happens','everybody loses 1 determination','one damage less tonight'],gather:['a fight','morale -1','poison: the next time everybody loses 1 life','nothing happens','1 determination is lost','1 rope, 1 wood or 1 food']};
+FN.risk6=fr=>{if(G.over)return;const d=rnd(6),t=fr.t,s=G.sc,c=fr.actor>=0?P(fr.actor):firstC();lg(`“?”: the die shows ${d+1}: ${RISK6[t][d]}.`,'big');
+ if(t==='build'){if(d===0)c.pmNext=1;if(d===1)hullLose('wood');if(d===2)hullLose('rope');if(d===4&&c.det){lg(`${c.nm} loses ${c.det} determination.`,'bad');c.det=0}
+  if(d===5){const o=PART6.filter(k=>s.rr[k]);if(o.length)ask('team','Which part loses its reroll token?',o.map(k=>({l:HULL[k][0],v:s.lv[k],frames:[{f:'fn',k:'rrOff6',p:k}]})),{kind:'lesser'})}}
+ if(t==='explore'){if(d===0)seaHit();if(d===2)more6(sail6(s.at,s.dir));if(d===4)for(const x of living())if(!G.over)loseDet(x,1,'the endless grey');if(d===5)s.less=1}
+ if(t==='gather'){if(d===0)fight3(c.i,'a loose animal');if(d===1)morale(-1);if(d===2){if(s.poison)for(const x of living())if(!G.over)wound(x,1,'the poison');s.poison=1}if(d===4)loseDet(c,1,'hard work');if(d===5)ask(c.i,'A lucky find. What do we take?',['food','wood','rope'].map(r=>({l:`1 ${r}`,v:r==='food'?food()<eatersNeed()?0:2:r==='wood'?1:3,frames:[{f:'fn',k:'lucky6',r}]})),{kind:'lesser'})}};
+FN.rrOff6=fr=>{delete G.sc.rr[fr.p]};FN.lucky6=fr=>{if(fr.r==='rope'){G.sc.lineF++;lg('+1 rope (arrives after the actions).','good')}else gain(fr.r,1,{fut:true})};
+// ---------- jobs ----------
+const on6=o=>Object.assign({as:'explore',tile:1,pos:()=>G.camp.pos,shown:()=>true},o),plan6=(re,ex)=>G.plan.acts.filter(a=>a.type==='special'&&re.test(a.tgt)&&a.tgt!==ex).length;
+const rope6=ex=>G.plan.acts.reduce((n,a)=>n+(a.type==='build'&&invs6[a.tgt.k]&&a.tgt.k!==ex?invs6[a.tgt.k].rp||0:a.type==='special'&&a.tgt==='cd_rudder'&&ex!=='cd_rudder'?1:0),0);
+const repair6=k=>({n:`Repair the ${HULL[k][0].toLowerCase()}`,as:'build',dice:'build',shown:()=>true,brief:'better, and safe once',get cost(){const l=G.sc.lv[k];return l===5?{wood:2}:l===4?{wood:1}:{}},why:()=>G.sc.lv[k]<2?'as good as new':null,
+ gives:()=>`Damage ${LVL[G.sc.lv[k]]} becomes ${LVL[Math.max(1,G.sc.lv[k]-1)]}, and the next damage there does nothing. At damage V: ${HULL5[k]}. One more and the ship is lost.${G.sc.rr[k]?' It is safe once already.':''}`,
+ worth:()=>[0,0,1,4,14,40][G.sc.lv[k]]*(G.sc.rr[k]?.4:1)+(k==='mast'&&G.sc.lv[k]>4?8:0),win(){const s=G.sc;s.lv[k]=Math.max(1,s.lv[k]-1);s.rr[k]=1;lg(`${HULL[k][0]}: damage ${LVL[s.lv[k]]}, and safe once.`,'good')}});
+const card6=k=>({n:CARD6[k][2],as:'threat',first:1,dice:null,need:1,cost:CARD6[k][1],shown:()=>!!G.sc.loose[k],brief:'ends its harm',why:()=>!G.sc.loose[k]?'nothing is loose there':CARD6[k][3]==='rope'&&G.sc.line-rope6('cd_rudder')<1?'needs 1 rope':CARD6[k][3]==='weapon'&&G.weapon<1?'needs weapon 1':null,
+ gives:()=>`Every morning now: ${CARD6[k][0]}. This ends it, gives 1 determination, and the next damage there does nothing.${CARD6[k][3]?` Needs ${CARD6[k][3]==='rope'?'1 rope':'weapon 1'}.`:''}`,worth:()=>({mast:9,cabin:G.sc.snd<need6()?20:4,guns:3,rudder:11,hold:6,fore:9})[k]+(G.sc.rr[k]?0:4),
+ win(ctx){if(!G.sc.loose[k])return;if(CARD6[k][3]==='rope')G.sc.line--;delete G.sc.loose[k];G.sc.rr[k]=1;const c=ctx.actor>=0?P(ctx.actor):null;if(c)gainDet(c,1);else friDet(1);lg(`${HULL[k][0]}: all is well again.`,'good')}});
+const course6=i=>on6({n:'Turn the ship',short:i?'Again':'Turn',icon:'wheel',dice:'explore',shown:()=>i===0||plan6(/^turn/)>=i,why:()=>G.sc.lv.rudder>4?'the rudder is broken':plan6(/^turn/,'turn'+i)<i?'first the turn before':null,gives:()=>`The ship looks ${SIDE6[G.sc.dir]}. When it works we turn it one side to the left or right.`,
+ worth:()=>turns6()>i?(lie6(G.sc.at).length>up6(G.sc.at).length||lie6(G.sc.at).length&&!plan6(/^clear/)?4:15):0,win(ctx){ask(ctx.actor>=0?ctx.actor:'team','Which way do we turn?',[-1,1].map(n=>{const d=(G.sc.dir+n+6)%6;return {l:n<0?'Left':'Right',d:`Then it looks ${SIDE6[d]}.`,v:want6(d)*3+Math.min(...[0,1,2,3,4,5].filter(e=>want6(e)===0).map(e=>Math.min((e-d+6)%6,(d-e+6)%6)),9),frames:[{f:'fn',k:'turn6',n}]}}),{kind:'lesser'})}});
+const clear6=i=>on6({n:'Clear the way',short:i?'Again':'Clear',icon:'oars',dice:'explore',shown:()=>up6(G.sc.at).length>i,why:()=>up6(G.sc.at).length>plan6(/^clear/,'clear'+i)?null:'nothing open lies here',gives:()=>'One open token on our place goes away. The ship sails only from a free place.',worth:()=>G.sc.lv.mast>4?3:G.sc.shoal.includes(G.sc.at)&&G.sc.snd<need6()&&natC()&&natC().idle===G.round?2:16,
+ win(){const l=lie6(G.sc.at);if(up6(G.sc.at).length)FN.away6({p:G.sc.at});if(!l.length)lg('The way is free.','good')}});
+const SHOAL6=['a one-time extra pawn for exploring','5 determination, after the work','one part of the ship is damaged','a one-time extra pawn for building or gathering','1 food','the hull loses 2 wood'];
+const sound6=on6({nat:1,n:'Sound the shoal',short:'Sound',icon:'water',dice:null,need:1,shown:()=>G.sc.shoal.includes(G.sc.at),why:()=>!G.sc.shoal.includes(G.sc.at)?'no shoal here':natC()&&natC().idle===G.round?'the Naturalist does no job today':null,leadWhy:c=>c!=='fri'&&c.nat?null:'for the Naturalist',gives:()=>`Sounding ${G.sc.snd+1}. We need ${need6()}. Nobody knows what the shoal brings.`,worth:()=>G.sc.snd<need6()?40:2,
+ win(){const s=G.sc,i=s.shoal.indexOf(s.at);if(i<0)return;s.shoal.splice(i,1);const n=s.nos.splice(rnd(s.nos.length),1)[0];s.snd++;lg(`Sounding ${s.snd} is on the chart. The shoal: ${SHOAL6[n]}.`,'big');fx('build');
+  if(n===0)G.xp.push({t:'explore',uses:1});if(n===1)s.gulls=1;if(n===2)seaHit();if(n===3)G.xp.push({t:['build','gather'],uses:1});if(n===4)gain('food',1,{fut:true});if(n===5)hullLose('wood',2)}});
+const land6=(k,short,icon,w,win)=>on6({n:`Fetch ${short.toLowerCase()} from the islet`,short,icon,as:'gather',dice:'gather',shown:()=>G.sc.isl.includes(G.sc.at),why:()=>G.sc.isl.includes(G.sc.at)?null:'no islet here',gives:()=>`${k==='tree'?'A big tree for the oars':short}. In the evening we turn over one find, and the islet is used up.`,worth:w,win});
+const strip6=i=>({n:'Take from the hull',as:'gather',dice:'gather',shown:()=>i===0||plan6(/^hull/)>=i,brief:'1 wood or 1 rope',why:()=>plan6(/^hull/,'hull'+i)<i?'first the one before':G.sc.hull+G.sc.rope>i?null:'the hull has nothing left',gives:()=>`1 wood or 1 rope for our work. The hull still has ${G.sc.hull} wood and ${G.sc.rope} rope.`,
+ worth:()=>{const v=PART6.filter(k=>G.sc.lv[k]>4).length*2+PART6.filter(k=>G.sc.lv[k]===4).length+PART6.filter(k=>G.sc.loose[k]&&CARD6[k][1].wood).length,w=G.res.wood+plan6(/^hull/);return G.sc.line-rope6()+G.sc.lineF<1&&G.weapon<W6.w&&!G.plan.acts.some(a=>/^hull/.test(a.tgt))?W6.r:w<v?12:w<2?6.5:.6},
+ win(ctx){const s=G.sc,o=[];if(s.hull)o.push({l:`1 wood (${s.hull} left)`,v:s.line+s.lineF<1&&(s.loose.rudder||G.weapon<W6.w)?2:0,frames:[{f:'fn',k:'strip6',w:'wood'}]});if(s.rope)o.push({l:`1 rope (${s.rope} left)`,v:1,frames:[{f:'fn',k:'strip6',w:'rope'}]});if(o.length)ask(ctx.actor>=0?ctx.actor:'team','What do we take from the hull?',o,{kind:'lesser'})}});
+FN.strip6=fr=>{const s=G.sc,k=fr.w==='wood'?'hull':'rope';if(!s[k])return;s[k]--;FN.lucky6({r:fr.w})};
+const JOBS6=Object.assign(Object.fromEntries(PART6.flatMap(k=>[['fix_'+k,repair6(k)],['cd_'+k,card6(k)]])),{turn0:course6(0),turn1:course6(1),turn2:course6(2),clear0:clear6(0),clear1:clear6(1),sound:sound6,
+ is_food:land6('food','3 food','food',()=>food()<eatersNeed()?9:5,()=>gain('food',3,{fut:true})),is_wood:land6('wood','2 wood','wood',()=>6,()=>gain('wood',2,{fut:true})),is_tree:land6('tree','Big tree','plant',()=>has('oars6')?0:3,()=>{G.sc.treesF++;lg('A big tree comes on board after the actions.','good')}),hull0:strip6(0),hull1:strip6(1),
+ fish6:{n:'Hunt at sea',as:'hunt',soft:1,dice:null,need:2,shown:()=>true,brief:'food, but a fight',why:()=>G.sc.lv.guns>4?'the cannons are broken':null,gives:()=>`${G.weapon} food, as much as our weapon. First a fight: three dice, and our weapon stops that many wounds. Then the weapon loses 1.`,worth:()=>Math.max(0,Math.min(G.weapon,eatersNeed()*2-1-food()))*W6.k-(G.weapon<2?3:0),win(ctx){const n=G.weapon;fight3(ctx.actor,'a big fish');if(!G.over&&n)gain('food',n,{fut:true})}}});
+// ---------- the chart on the table ----------
+function chart6(){const s=G.sc,q=lie6(s.at).length||s.lv.mast>4?null:sail6(s.at,s.dir);
+ const cell=(l,p)=>{const here=p===s.at,nm=p===SEA6.start?'Start':p===SEA6.goal?'Harbour':'',up=l.filter(t=>t.up),hid=l.length-up.length;
+  return `<div class="sq ${here?'here':''} ${p===q?'next':''} ${nm?'end':''}" style="grid-area:${(p/4|0)+1}/${seaX(p)+1}/auto/span 2">${nm?`<b>${nm}</b>`:''}${here?`<span class="shp" style="rotate:${s.dir*60+30}deg">${SHIP3}</span>`:''}${up.map(t=>`<em class="bad">${MEET6[t.k][0].split(' ').pop()}</em>`).join('')}${hid?`<span class="hid">${'<i class="rx" data-r="what"></i>'.repeat(hid)}</span>`:''}${s.shoal.includes(p)?'<small class="sho">Shoal</small>':''}${s.isl.includes(p)?'<small class="isl">Islet</small>':''}<span class="sr">place ${p+1}${here?', our ship':''}${hid?`, ${hid} hidden`:''}</span></div>`};
+ const off=sail6(s.at,s.dir)==null;
+ return `<div class="chart3 chart6"><div class="sqs">${s.lie.map(cell).join('')}</div><p>${lie6(s.at).length?'Something lies here: the ship stays tonight.':s.lv.mast>4?'The mast is broken: the ship stays.':off?s.at===SEA6.goal?s.snd>=need6()?'Tonight we sail out of the harbour!':'Tonight we leave the chart with too few soundings!':'The chart ends there: the ship stays.':'Tonight it sails to the yellow place.'}</p><div class="sjobs">${specBtns(G.camp.pos)}</div></div>`}
+// ---------- set-up ----------
+const NOSKILL6=['idea','moonshine','recon','keeneye','track','fortify','knows','fresh','mercy','calm'];   // skills that cannot be used at sea
+// the collection when an island is played alone: the printed table
+const HAUL6={easy:{beasts:2,plants:2,sets:3,fossils:3},standard:{beasts:3,plants:4,sets:3,fossils:3},hard:{beasts:5,plants:5,sets:3,fossils:3}};
+SCEN.voyage3={atSea:1,campN:'Our ship',box:{q:0,r:0,w:7.4,h:6.7},isle:chart6,animalW:'From day 9 the red die: it may cost wood or rope of the hull, food, or a fight.',
+ setup(){const C=G.carry,d=G.diff in HAUL6?G.diff:'standard';delete G.carry;addNat();for(const m of G.map){m.tile=null;m.down='sea';m.tok={}}G.tileDeck=[];G.hunt=[];G.items=[];G.discs=[];G.inv.board=[];G.inv.deck=[];G.ev.threat=[null,null];
+  G.ev.deck=shuffle(['book','build','gather','explore'].flatMap(i=>shuffle(EVENTS.filter(e=>e.icon===i).map(e=>e.k)).slice(0,3)));
+  const all=shuffle(Object.keys(MEET6).flatMap(k=>Array(MEET6[k][1]).fill(k))),small=C?PART6.filter(k=>!(C.best||[]).includes(k)):shuffle(PART6.slice()).slice(0,{easy:0,standard:2,hard:5}[d]);
+  G.haul=C&&C.haul?C.haul:Object.assign({},HAUL6[d]);
+  G.sc={at:SEA6.start,dir:1,lv:Object.fromEntries(PART6.map(k=>[k,small.includes(k)?2:1])),rr:{},loose:{},hull:10,rope:5,line:0,lineF:0,trees:0,treesF:0,oars:0,full:C&&C.full!=null?C.full:Math.ceil((G.haul.plants+G.haul.beasts)/2),snd:0,less:0,lie:SEA6.tok.map(n=>all.splice(0,n).map(k=>({k}))),pool:null,used:[],shoal:SEA6.shoal.slice(),nos:[0,1,2,3,4,5],isl:SEA6.isl.slice()};G.sc.pool=all;
+  G.camp.shelter=true;G.weapon={easy:3,standard:2,hard:1}[d];
+  if(C){G.weapon=C.weapon;G.morale=C.morale<0?C.morale+1:C.morale;Object.assign(G.res,C.res,{food:0});for(const c of G.chars){const o=C.chars.find(x=>x.k===c.k);if(o)c.w=Math.max(0,o.w-6)}G.from1=1}G.res.food+=G.np+1},
+ goal(){return `Soundings ${G.sc.snd}/${need6()}, then out of the harbour`},
+ words(){const s=G.sc;return `${s.snd} of ${need6()} soundings. The harbour is ${pl(far6(s.at,SEA6.goal),'place')} away; we leave from there. Hull: ${s.hull} wood, ${s.rope} rope. For our work: ${s.line} rope${s.trees?`, ${s.trees} big tree${s.trees>1?'s':''}`:''}${s.oars?`, ${s.oars} oar${s.oars>1?'s':''}`:''}.`},
+ soon(){const s=G.sc,w=PART6.filter(k=>s.lv[k]>4).map(k=>HULL[k][0].toLowerCase()),f=far6(s.at,SEA6.goal);return w.length?`Damage V: ${w.join(' and ')}. One more breaks the ship.`:`${13-G.round===1?'The last day':13-G.round+' days left'}, ${f} place${f===1?'':'s'} to the harbour and one night to sail out.`},
+ campIds:()=>[...PART6.filter(k=>G.sc.loose[k]).map(k=>'s_cd_'+k),...PART6.map(k=>'s_fix_'+k),'s_fish6','s_hull0',...(plan6(/^hull/)?['s_hull1']:[]),'work','camp','rest'],
+ pics:Object.fromEntries(PART6.flatMap(k=>[['s_fix_'+k,'media/icon-act-build.webp'],['s_cd_'+k,'media/icon-act-threat.webp']]).concat([['s_fish6','media/icon-act-hunt.webp'],['s_hull0','media/icon-res-wood.webp'],['s_hull1','media/icon-res-wood.webp']])),
+ small:Object.fromEntries(PART6.flatMap(k=>[['s_fix_'+k,HULL[k][0]],['s_cd_'+k,CARD6[k][2]]]).concat([['s_fish6','Hunt at sea'],['s_hull0','From the hull'],['s_hull1','Hull, once more']])),
+ lvl:id=>/^s_fix_/.test(id)?LVL[G.sc.lv[id.slice(6)]]+(G.sc.rr[id.slice(6)]?', safe once':''):'',
+ roundStart(){const s=G.sc,h=G.haul;s.less=0;G.night.fresh=1;for(const c of G.chars)for(const k of NOSKILL6)c.used[k]=2;
+  if(s.lv.hold>4&&s.full){s.full--;lg('The main hold leaks: 1 barrel is lost.','bad');while(h.plants+h.beasts>s.full*2){if(h.plants)h.plants--;else h.beasts--;lg('Without water 1 plant or animal of our collection dies.','bad')}}},
+ // the morning: only the sign of the card counts, then one hidden token on our place, then every damaged part
+ event(){const k=G.ev.deck.shift(),c=k&&CARD[k],s=G.sc;push({f:'fn',k:'meet6'},{f:'fn',k:'loose6'});if(!c)return;G.ev.disc.push(k);
+  if(c.icon==='book')push({f:'fn',k:'flip6',n:1});else if(c.icon==='explore')more6(s.at);
+  else if(c.icon==='build'){const o=[['wood',s.hull],['rope',s.rope]].filter(x=>x[1]).map(([w,n])=>({l:`1 ${w} from the hull (${n} left)`,v:w==='wood'?1:n<3?2:0,frames:[{f:'fn',k:'hull6',w}]}));if(o.length)ask('team','A wave takes something from the hull. What?',o,{kind:'lesser'})}
+  else{const o=RES.filter(r=>G.res[r]).map(r=>({l:`1 ${RNAME[r]}`,v:{fur:0,wood:1,food:2,pfood:2.5}[r],ops:[['lose',r,1]]}));if(s.line)o.push({l:'1 rope',v:.5,frames:[{f:'fn',k:'line6'}]});if(o.length)ask('team','The sea wants its share. What do we lose?',o,{kind:'lesser'});else wound(firstC(),1,'nothing left to give')}},
+ prodAll(){gain('food',1,{})},
+ guard(t){const k=GUARD6[t];if(!k||!hadItem(k)||G.plan.used[k])return false;G.plan.used[k]=1;return true},risk:(t,actor)=>({f:'fn',k:'risk6',t,actor}),
+ invWhy(k){const I=invs6[k];if(!I)return null;return G.sc.loose[I.part]?`the ${HULL[I.part][0].toLowerCase()} is damaged: deal with its card first`:I.rp&&G.sc.line-rope6(k)<1?'needs 1 rope: take it from the hull':I.tree&&!G.sc.trees?'needs a big tree from an islet':null},
+ built(k){if(k==='net6'){G.sc.line--;G.sc.netF=1;lg(`${invs6[k].n}: ready.`,'big');fx('build')}},
+ made(k){const s=G.sc,I=invs6[k];if(!I)return;s.line-=I.rp||0;s.trees-=I.tree||0;if(k==='study6')healWho(2);if(k==='oars6')s.oars=2},
+ afterActions(){const s=G.sc;s.line+=s.lineF;s.trees+=s.treesF;s.lineF=s.treesF=0;if(s.netF){s.netF=0;weapon(2)}if(s.gulls){s.gulls=0;ops([['det','choose',5]],{})}
+  const l=G.plan.acts.filter(a=>a.type==='special'&&/^is_/.test(a.tgt)&&a.pw.length&&!a.off);if(l.length&&s.isl.includes(s.at)){s.isl=s.isl.filter(p=>p!==s.at);push({f:'fn',k:'find6',who:[...new Set(l.flatMap(a=>a.pw.map(pawnInfo).filter(p=>p&&(p.c!=null||p.f===1)).map(p=>p.c!=null?p.c:'fri')))]})}
+  push({f:'fn',k:'storm6',n:2-s.less})},
+ animal(f){if(/palisade/.test(f)){const s=G.sc;const o=[['wood',s.hull],['rope',s.rope]].filter(x=>x[1]).map(([w,n])=>({l:`1 ${w} from the hull (${n} left)`,v:w==='wood'?1:n<3?2:0,frames:[{f:'fn',k:'hull6',w}]}));if(o.length)ask('team','Something gnaws at the hull. What is lost?',o,{kind:'lesser'})}else redDie(f)},
+ tonight(add){const s=G.sc,sure=k=>G.plan.acts.some(a=>a.type==='special'&&a.tgt==='fix_'+k&&jobSure(a)===1),w=PART6.filter(k=>s.lv[k]>4&&!s.rr[k]&&!sure(k));add('sea',w.length?'bad':'maybe',w.length?`The ${w.map(k=>HULL[k][0].toLowerCase()).join(' and the ')} may break for good tonight: then all is lost.`:`Tonight the sea damages ${2-s.less} part${s.less?'':'s'} of the ship.`,w.length?1:0,w.length?'s_fix_'+w[0]:null)},
+ specials:JOBS6,get hor(){return W6.h},invWorth:k=>({nest6:2,study6:living().some(c=>lifeN(c)<6)?6:0,net6:G.weapon<W6.w?W6.n:0,oars6:2,chest6:1,kit6:2})[k]||0,exploreWorth:()=>0,aiMove:()=>null,
+ score(g){const s=g.sc,a=s.at,n=[1,1,2,3][Math.min(4,g.np)-1]-s.snd,d=n>0&&s.shoal.length?Math.min(...s.shoal.map(p=>far6(a,p)+far6(p,SEA6.goal))):far6(a,SEA6.goal);return -Math.max(0,n)*70-d*W6.d-s.lie[a].length*W6.t-turnsAt6(g)*W6.u+Math.min(9,g.res.food+g.res.pfood)*W6.f+Math.min(W6.w+1,g.weapon)*W6.p+Math.min(1,s.line)*W6.p-Object.values(s.lv).reduce((t,l)=>t+[0,0,4,10,26,90][l],0)+Math.min(3,g.res.wood)*4+Object.keys(s.rr).length*4-Object.keys(s.loose).length*6+s.hull*.3+s.line*2+s.oars*2},
+ endRound(){const s=G.sc;if(lie6(s.at).length){lg('Something lies in our way: the ship stays.');return}if(s.lv.mast>4){lg('No mast, no sailing: the ship stays.','bad');return}const q=sail6(s.at,s.dir);
+  if(q!=null){s.at=q;lg(`The ship sails to place ${q+1}.`,'big');return}if(s.at!==SEA6.goal){lg('The chart ends here: the ship stays.');return}
+  if(s.snd>=need6())win(`Out of the harbour, with ${s.snd} sounding${s.snd===1?'':'s'} on the chart. The ship still floats.`);else{G.over={win:false,why:`The ship left the chart with only ${s.snd} of ${need6()} soundings.`};lg(G.over.why,'bad');fx('lose')}}};
+FN.line6=()=>{G.sc.line--;lg('1 rope is lost.','bad')};
+FN.storm6=fr=>{for(let i=0;i<fr.n&&!G.over;i++)seaHit()};
+// the find of the islet: one of four, then it goes back among them
+FN.find6=fr=>{const i=rnd(4),F=SCENARIOS.voyage3.finds[i],n=natC();lg(`On the islet: ${F.n}. ${F.x}`,'big');if(i===0){for(const w of fr.who)if(!G.over)wound(w==='fri'?'fri':P(w),1,'the island people');G.xp.push({t:['threat','hunt','build','gather','explore','camp','special'],uses:99})}if(i===1)nat6Off(G.round+1);if(i===2&&n)gainDet(n,3);if(i===3)ops([['mystery',{treasure:1,until:1}]],{actor:G.first})};
+// the red die where it works as in every game
+function redDie(f){if(f==='discard 1 food'){if(pay('food',1,inCamp(),true))for(const c of inCamp())wound(c,1,'hungry animals')}else if(f==='palisade -1')roofPal('pal',-1,false,false,inCamp());else if(f==='fight beast strength 3')push({f:'fn',k:'fight',beast:{n:'hungry animals',str:3},who:-2,ctx:{}})}
+
+</script>
+<script>
+// ---------- the Survey Ship (box x1), fourth linked island as printed: the tribes. Facts: content/islands.json "tribes"; names and words ours ----------
+// (survey-tribes.js is the older version with our own numbers: only for old saves. The map step, the lure of goods and "Talk It Over" are shared.)
+// Readings, where the text is short: with two castaways the sheet asks for 3 secrets, but only 2 tribes with 1 secret each live here, so 2 are enough;
+// a tool given to a tribe is gone for good; the camp goes to a neighbouring land we know that is nearer to the tribe, and stays if there is none.
+// mood boxes: furious, angry, calm (3 parts, the start in the middle), friendly, best friends
+const FOLK7=[['wood',[1,3,2,1,2,2,1]],['food',[1,3,2,1,2,2,1]],['fur',[1,3,1,1,1,2,1]],['weapon',[1,3,2,1,1,2,1]]],DIE7=['palisade -1','discard 1 food','blank','fight beast strength 3'];
+const box7=i=>FOLK7[i][1],top7=i=>box7(i).reduce((a,b)=>a+b,0)-1,mid7=i=>box7(i).slice(0,3).reduce((a,b)=>a+b,0);
+const face7=(i,m)=>{let n=0;for(let k=0;k<7;k++){n+=box7(i)[k];if(m<n)return k<2?k:k<5?2:k-2}return 4},FACES7=['furious','angry','calm','friendly','best friends'];
+const count7=()=>[2,2,3,4][Math.min(4,G.np)-1],need7=()=>Math.min([2,3,3,4][Math.min(4,G.np)-1],count7());
+const t7=i=>G.sc.tr[i],n7=i=>TRIBES[FOLK7[i][0]][0],w7=i=>FOLK7[i][0],own7=i=>owns4(w7(i));
+function mood7(i,n){const t=t7(i),b=t.m;t.m=Math.max(0,Math.min(top7(i),b+n));if(t.m!==b)lg(`The ${n7(i)}: mood ${t.m} of ${top7(i)} (${FACES7[face7(i,t.m)]}).`,n>0?'good':'bad')}
+const gap7=(a,b)=>{const p=MAP[a],q=MAP[b],y=Math.abs(p.r-q.r);return y+Math.max(0,Math.abs(p.q-q.q)-y/2)};
+SCENARIOS.voyage4={ref:'scen-s4',box:'survey',n:'The Neighbours',no:'S4',pic:HUTS,rounds:10,spaces:ISLE10,start:8,startTile:8,out:[],carry:1,ev1:1,noItems:1,
+ x:'Tribes live on this island: two with one or two castaways, three with three, four with four. Each wants one thing and guards one secret. We find them on land with a totem, trade with them at night and give them gifts. Whoever is our best friend tells where the secret lies, and we must fetch it. Bring home 2 secrets with one or two castaways, 3 with three, 4 with four, by the evening of day 10.',
+ goal1:'By the evening of day 10 fetch the secrets of the tribes: 2 with one or two castaways, 3 with three, 4 with four.',more:'Every night our camp moves towards a tribe that still has its secret. On the same land we must trade: three tools lie out, one goes, one find stays. Then every gift lifts the mood by 1.',
+ wx:Object.fromEntries([1,2,3,4,5,6,7,8,9,10].map(d=>[d,['animals']])),
+ finds:[{n:'Dead Bear',x:'With a Knife: 2 fur.',ops:[['ifItem','knife',[['res','fur',2]],[]]]},{n:'Bundle of Canes',x:'With a Knife: weapon +2.',ops:[['ifItem','knife',[['weapon',2]],[]]]},{n:'Young Birds',x:'1 food, and one more animal for the hunt.',ops:[['res','food',1],['track4']]},{n:'Small Stone Figure',x:'A gift that every tribe takes.',ops:[['beads7']]}],
+ invs:{},book:'moods',totem:'none'};
+XOP.beads7=()=>{G.sc.any++;lg(`A gift that every tribe takes (we have ${G.sc.any}).`,'good')};XVAL.beads7=3;XTEXT.beads7=()=>'a gift that every tribe takes';
+var W7=Object.assign({wn:5,fn:3,tw:3,tn:2,ex:7,lu:9,md:7,wd:3,fd:2.5,th:1.5,h:2,un:12,pt:.8},typeof AIWX!=='undefined'&&AIWX.s7||{});
+// ---------- morning: the tribes move on ----------
+FN.move7=()=>{G.sc.tr.forEach((t,i)=>{if(t.p==null)return;t.p=step4(t.p,rnd(6));lg(`The ${n7(i)} move on to place ${t.p+1}.`)})};
+// ---------- jobs ----------
+const lure7=i=>({icon:'hut',as:'explore',dice:null,need:1,tile:1,get n(){return `Lure the ${n7(i)}`},get short(){return `${n7(i)} ${t7(i).m}`},pos:()=>t7(i)?t7(i).p:null,shown:()=>!!t7(i)&&t7(i).p!=null,
+ why(){return !t7(i)||t7(i).p==null?'not found yet':own7(i)<1?`needs ${TRIBES[w7(i)][1]} to show`:MAP[G.camp.pos].adj.some(tileAt)?null:'no land next to our camp'},gives(){const t=t7(i);return `The ${n7(i)} are ${FACES7[face7(i,t.m)]}: mood ${t.m} of ${top7(i)}. They want ${TRIBES[w7(i)][1]}. We show it and they come to a land next to our camp; it comes back after the work.`},
+ worth(){const t=t7(i);if(!t||t.p==null||t.told||G.round>9)return .3;const far=gap7(t.p,G.camp.pos),ready=own7(i)+G.sc.any+3>=top7(i)-t.m;return tileAt(t.p)&&far<2?.4:calm(ready?W7.lu:W7.lu*.4)},
+ win(ctx){ask(ctx.actor>=0?ctx.actor:'team',`Where do the ${n7(i)} come to?`,MAP[G.camp.pos].adj.filter(p=>tileAt(p)).map(p=>({l:`Place ${p+1} (${tileAt(p).terr})`,v:-srcs(p).filter(s=>!s.ex).length,frames:[{f:'fn',k:'come7',i,p}]})),{kind:'lesser'})}});
+FN.come7=fr=>{t7(fr.i).p=fr.p;lg(`The ${n7(fr.i)} come to place ${fr.p+1}.`,'big')};
+const fetch7=p=>({n:'Fetch the secret',short:'Secret',icon:'what',as:'explore',dice:'explore',tile:1,pos:()=>p,shown:()=>!!G.sc.mark&&G.sc.mark.includes(p),why(){return !this.shown()?'no secret here':hereJob(p)},gives:()=>`A secret of the tribes. We have ${G.sc.sec} of ${need7()}.`,worth:()=>30,
+ win(){const i=G.sc.mark.indexOf(p);if(i<0)return;G.sc.mark.splice(i,1);G.sc.sec++;lg(`Secret ${G.sc.sec} of ${need7()} is ours.`,'big');fx('build')}});
+// ---------- night: the camp moves, we trade, we give, they answer ----------
+const goal7=()=>G.sc.tr.map((t,i)=>i).filter(i=>t7(i).p!=null&&!t7(i).told);   // tribes we know that still have their secret
+FN.march7=()=>{const c=G.camp.pos,l=goal7();if(!l.length||l.some(i=>t7(i).p===c))return;const o=[];
+ for(const p of MAP[c].adj.filter(campCan)){const n=l.filter(i=>gap7(p,t7(i).p)<gap7(c,t7(i).p));if(n.length){const near=n.sort((a,b)=>gap7(p,t7(a).p)-gap7(p,t7(b).p))[0];o.push({l:`Place ${p+1} (${tileAt(p).terr}), towards the ${n.map(n7).join(' and the ')}`,v:gap7(p,t7(near).p)*2-Math.min(4,own7(near))*.5-srcs(p).filter(s=>!s.ex).length*.4,frames:[{f:'fn',k:'doMove',p}]})}}
+ if(o.length)ask('team','The camp moves towards a tribe tonight. Where to?',o,{kind:'lesser'});else lg('No land we know leads to a tribe: the camp stays.')};
+const things7=()=>Object.keys(G.inv.built).filter(k=>INVENTIONS[k]).map(k=>({t:'inv',k,n:INVENTIONS[k].n,v:k==='knife'?4+(G.weapon<3?2:0):(INV_BASE[k]||2)})).concat(G.items.filter(i=>i.uses>0).map(i=>({t:'item',k:i.k,n:ITEMS[i.k].n,v:1})),Object.keys(G.kept).filter(k=>G.kept[k]&&/^m_/.test(k)&&CARD[k]).map(k=>({t:'kept',k,n:cname(k),v:3})));
+FN.trade7=fr=>{const i=fr.i;if(G.over||t7(i).p!==G.camp.pos)return;if(things7().length<3){lg(`We have too few things to trade with the ${n7(i)}. They are not pleased.`,'bad');mood7(i,-1);return}t7(i).met=G.round;lg(`We meet the ${n7(i)}.`,'big');push({f:'fn',k:'lay7',i,l:[]})};
+FN.lay7=fr=>{if(fr.l.length<3){const o=things7().filter(x=>!fr.l.some(y=>y.t===x.t&&y.k===x.k)).sort((a,b)=>a.v-b.v);ask('team',`Trade: lay out thing ${fr.l.length+1} of 3. One of them will go.`,o.map(x=>({l:x.n,v:x.v,frames:[Object.assign({},fr,{l:fr.l.concat({t:x.t,k:x.k,n:x.n,v:x.v})})]})),{kind:'lesser'});return}
+ if(G.discs.length<3){G.discs=shuffle(G.discs.concat(G.sc.old));G.sc.old=[]}const d=G.discs.splice(0,3);
+ ask('team',`The ${n7(fr.i)}: which find, for which thing?`,fr.l.slice(0,d.length).map((x,j)=>({l:`Take: ${discName(d[j])}. Give: ${x.n}.`,d:discText(d[j]),v:x.v-discValue(d[j])*W7.pt,frames:[{f:'fn',k:'swap7',x,d:d[j],rest:d.filter((q,n)=>n!==j)}]})),{kind:'lesser'})};
+FN.swap7=fr=>{const x=fr.x;G.sc.old.push(...fr.rest,fr.d);G.own.push({k:fr.d,fut:false});lg(`We take: ${discName(fr.d)}. We give: ${x.n}.`,'good');if(x.t==='inv'){loseInv(x.k);G.inv.board=G.inv.board.filter(k=>k!==x.k)}else if(x.t==='item')G.items=G.items.filter(i=>i.k!==x.k);else delete G.kept[x.k]};
+FN.gift7=fr=>{const i=fr.i,t=t7(i);if(G.over||t.met!==G.round||t.p!==G.camp.pos||t.m>=top7(i))return;const w=w7(i),o=[],left=top7(i)-t.m,all=own7(i)+G.sc.any;if(all<1)return;
+ if(own7(i)>0)o.push({l:`Give 1 ${w==='weapon'?'weapon level':w}`,d:`Mood ${t.m} becomes ${t.m+1} of ${top7(i)}. We have ${own7(i)}.`,v:t.told?3:w==='food'&&!G.res.food?(all>=left?0:G.res.pfood>eatersNeed()?0:2):0,frames:[{f:'fn',k:'give7',i},fr]});
+ if(G.sc.any)o.push({l:'Give what every tribe takes',d:`Mood ${t.m} becomes ${t.m+1}. We have ${G.sc.any}.`,v:!t.told&&all>=left?.5:3,frames:[{f:'fn',k:'give7',i,any:1},fr]});
+ ask('team',`Gifts for the ${n7(i)}. At mood ${top7(i)} they tell their secret.`,o.concat([{l:'No more gifts tonight',v:1,frames:[]}]),{kind:'lesser'})};
+FN.give7=fr=>{const w=w7(fr.i);if(fr.any)G.sc.any--;else if(w==='weapon')weapon(-1);else pay(w,1,[],true);mood7(fr.i,1)};
+FN.react7=fr=>{const i=fr.i,t=t7(i),n=n7(i);if(G.over)return;const f=face7(i,t.m);
+ if(f<2){lg(`The ${n} are ${FACES7[f]} and come at night.`,'bad');if(f<1)roofPal('pal',-1,false,false,inCamp());for(const c of living())if(!G.over)loseDet(c,1,`the ${n}`)}
+ if(f>2){G.sc.cul++;lg(`The ${n} share their ways with us: culture point ${G.sc.cul}.`,'good')}
+ if(f>3&&!t.told&&t.p!=null){t.told=1;const p=step4(t.p,rnd(6));G.sc.mark.push(p);lg(`The ${n} tell us where their secret lies: place ${p+1}. An exploring job can fetch it.`,'big')}};
+SCEN.voyage4={
+ setup(){const C=G.carry;delete G.carry;addNat();natDeck();G.ev.threat=[null,null];G.items=[{k:'pistol',uses:1}];giveTools(['rope','pot','knife']);G.camp.shelter=true;G.res.pfood=G.np+1;
+  G.sc={cul:0,sec:0,any:C&&C.gifts||0,detF:0,old:[],mark:[],tr:FOLK7.slice(0,count7()).map((x,i)=>({m:mid7(i),p:null}))};
+  G.haul=C&&C.haul||null;if(C){G.from1=1;for(const k in C.kept||{})if(/^m_/.test(k)&&CARD[k])G.kept[k]=C.kept[k]}},
+ goal(){return `Secrets ${G.sc.sec}/${need7()}`},
+ words(){return `${G.sc.sec} of ${need7()} secrets${G.sc.mark.length?`, ${G.sc.mark.length} to fetch`:''}. ${G.sc.tr.map((t,i)=>t.told?`${n7(i)}: secret told`:`${n7(i)} (want ${TRIBES[w7(i)][1]}): mood ${t.m} of ${top7(i)}${t.p==null?', not found':`, place ${t.p+1}`}`).join('; ')}. Culture points: ${G.sc.cul}.`},
+ soon(){const d=11-G.round,h=G.sc.tr.filter(t=>t.p==null).length;return `${d===1?'The last day':d+' days left'}. ${G.sc.mark.length?'A secret waits to be fetched.':h?`${h} tribe${h>1?'s':''} not found: they live on land with a totem.`:goal7().length?'At night the camp moves towards a tribe. Bring gifts.':'Fetch the last secret.'}`},
+ bookText:'the mood of every tribe falls by 1',book(){G.sc.tr.forEach((t,i)=>mood7(i,-1))},animalW:'The red die makes one tribe angrier: mood -1. It does not hurt us.',
+ skills:c=>c.nat?[TALK4]:[],event(){push({f:'fn',k:'drawEvent'},{f:'fn',k:'move7'})},
+ totem(pos){const i=G.sc.tr.findIndex(t=>t.p==null);if(i<0)return;t7(i).p=pos;lg(`A village: the ${n7(i)} live here. They want ${TRIBES[w7(i)][1]}.`,'big')},
+ noFinds:()=>true,land(t){if(t.disc){G.sc.detF+=t.disc;lg(`No finds on this island: ${t.disc} determination after the work.`,'good')}},
+ afterActions(){const n=G.sc.detF;G.sc.detF=0;if(n)ops([['det','choose',n]],{})},
+ animal(f){const i=DIE7.indexOf(f);if(i>=0&&t7(i)){lg(`The red die: the ${n7(i)} are angry with us.`,'bad');mood7(i,-1)}if(G.wx.animals){const g=DICE['weather-animals'][rnd(6)];lg(`The card wants the die once more: ${g}.`,'big');redDie(g)}},
+ marching:()=>goal7().length>0,
+ evening:()=>[{f:'fn',k:'march7'},...G.sc.tr.flatMap((t,i)=>[{f:'fn',k:'trade7',i},{f:'fn',k:'gift7',i}]),...G.sc.tr.map((t,i)=>({f:'fn',k:'react7',i}))],
+ tonight(add){G.sc.tr.forEach((t,i)=>{const f=face7(i,t.m);if(f<2)add('tribe'+i,'bad',`The ${n7(i)} are ${FACES7[f]}: everybody loses 1 determination${f<1?', palisade -1':''}.`,0)});const l=goal7();if(l.length&&!l.some(i=>t7(i).p===G.camp.pos))add('march','ok','The camp moves towards a tribe; half of roof and palisade is lost.',0);else if(l.length)add('march','ok','A tribe is here: we trade tonight.',0)},
+ note:p=>G.sc.tr.map((t,i)=>t.p===p?` The ${n7(i)} live here now.`:'').join('')+(G.sc.mark.includes(p)?' A secret lies here.':''),
+ specials:Object.assign(Object.fromEntries([0,1,2,3].map(i=>['lu'+i,lure7(i)])),...ISLE10.map(p=>({['se'+p]:fetch7(p)}))),
+ aiMove:()=>null,foodNeed:()=>t7(1).told||t7(1).p==null?0:W7.fn,invWorth:k=>({sack:7,basket:7,cellar:t7(1).told?0:5,snare:3,map:2}[k]||0)+(things7().length<4?W7.tw:-W7.tn),weaponWorth:()=>t7(3)&&!t7(3).told?2:0,get hor(){return W7.h},woodNeed:()=>t7(0).told?0:W7.wn,exploreWorth:()=>G.sc.tr.some(t=>t.p==null)?W7.ex:0,
+ score(g){const s=g.sc;return s.sec*160+s.mark.length*90+s.tr.reduce((n,t,i)=>n+(t.told?0:t.m*W7.md+(face7(i,t.m)>1?0:-6)+(t.p==null?-W7.un:-gap7(t.p,g.camp.pos)*2)),0)+s.any*5+(s.tr[0].told?0:Math.min(6,g.res.wood)*W7.wd)+Math.min(6,Object.keys(g.inv.built).length+g.items.length)*W7.th*2+(s.tr[1].told?0:Math.min(7,g.res.food+g.res.pfood)*W7.fd)+(s.tr[2]&&!s.tr[2].told?Math.min(5,g.res.fur)*3:0)+(s.tr[3]&&!s.tr[3].told?Math.min(5,g.weapon)*3:0)},
+ endRound(){if(G.sc.sec>=need7())win(`The last secret is in the Naturalist’s book. We leave as friends, with ${G.sc.cul} culture point${G.sc.cul===1?'':'s'}.`)}};
+
+</script>
+<script>
 // ---------- the Survey Ship (box x1), fifth linked island: the fever. Numbers and effects as printed, names and words ours (content/islands.json) ----------
-// Offered as printed for one island alone: the collection from the campaign book's table. Islands 3 and 4 are off: how much wins them is printed nowhere we could read.
+// Played alone the collection comes from the campaign book's table; after island 4 it is our own, and its culture points give the spare pawns.
 // Readings (ours, where the text is short): we win if alive on the evening of day 8 with at least 1 knowledge (the lowest row of the printed table);
 // the determination of the common stock is handed out on day 1; a restorative good is taken from the day's gathering or production of land with a totem.
 const TENT='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><path fill="#cfe3d6" d="M0 0h320v240H0z"/><path fill="#7fb06a" d="M0 132q80-34 160-16t160-12v136H0z"/><path fill="#ecd6a0" d="M0 186q90-22 170-8t150-10v72H0z"/><g stroke="#43342a" stroke-width="5" stroke-linejoin="round"><path fill="#f6ead0" d="M60 196L140 66l80 130z"/><path fill="#c9b48c" d="M140 66l80 130h-46z"/><path fill="#43342a" d="M118 196l22-56 22 56z"/><path fill="#a5743f" d="M236 188h50v24h-50z"/><path fill="#5c9a52" d="M262 186q-30-6-28-30 26 2 28 30zM262 178q4-28 30-28-2 26-30 28z"/></g></svg>');
 const BEACH5={fennel:'Sea Fennel',palm:'Young Palm',grass:'Salt Grass',pea:'Beach Pea',reed:'Lone Reed'};
 const START5={easy:{beasts:2,plants:2,tok:3},standard:{beasts:3,plants:4,tok:2},hard:{beasts:5,plants:5,tok:1}};
 const RANK5=[[78,'the captain’s medal'],[66,'an officer’s name in the books'],[37,'a young scholar’s paper'],[19,'a bosun’s report'],[1,'a sailor’s tale']];
-SCENARIOS.survey5={ref:'scen-s5',box:'survey',n:'The Fever',no:'S5',pic:TENT,rounds:8,spaces:ISLE10,start:8,startTile:8,out:[],ev1:1,noItems:1,
+SCENARIOS.survey5={ref:'scen-s5',box:'survey',n:'The Fever',no:'S5',pic:TENT,rounds:8,spaces:ISLE10,start:8,startTile:8,out:[],carry:1,ev1:1,noItems:1,
  x:'A fever goes through the ship, and what we collected is spoiling: animals are sick, plants wilt, the sets are damp. We land on a small island to save them. The Naturalist must feed, heal and mend what we have. Stay alive until the evening of day 8; what is still sound counts as knowledge.',
  goal1:'Stay alive until the evening of day 8 and bring home as much knowledge as we can.',more:'Only the Naturalist can heal, feed, mend and study fossils. Herbs grow on plains: they stop the die of the day and cure the sick.',
  wx:{},finds:[{n:'Healing Ointment',x:'1 herb.',ops:[['herb5',1]]},{n:'Ripe Fruit',x:'2 food.',ops:[['res','food',2]]},{n:'Rough Green Stone',x:'One morale mark of the Naturalist is covered.',ops:[['stone5']]},{n:'Vanilla Flower',x:'3 determination.',ops:[['det','choose',3]]}],
@@ -5055,10 +5294,10 @@ FN.share5=()=>{const l=living();ask('team','1 determination from the common stoc
 FN.take5=fr=>gainDet(P(fr.c),1);
 const natPawns=()=>{const n=natC();return n?G.plan.acts.reduce((s,a)=>s+a.pw.filter(p=>p.startsWith('c'+n.i+'_')).length,0):0};
 SCEN.survey5={
- setup(){delete G.carry;addNat();natDeck();G.items=[];G.ev.threat=[null,null];
+ setup(){const C=G.carry;delete G.carry;addNat();natDeck();G.items=[];G.ev.threat=[null,null];
   G.ev.deck=shuffle(G.ev.deck.concat(shuffle(ILLS.map(c=>c.k)).slice(0,G.np+1)));
-  const o=START5[G.diff]||START5.standard;
-  G.sc={herb:0,plants:o.plants,beasts:o.beasts,sets:3,fossils:3,fed:0,healed:0,dug:0,cov:[0,1,2].map(()=>['parrot','fish','wood'][rnd(6)>>1]),box:{wood:0,fish:0,parrot:0},beach:shuffle(['fennel','palm','grass','pea'].flatMap(k=>[k,k]).concat('reed')).map(k=>({k})),tok:o.tok,fast:null};
+  const o=Object.assign({sets:3,fossils:3},START5[G.diff]||START5.standard);if(C){G.from1=1;if(C.haul)for(const k of ['plants','beasts','sets','fossils'])o[k]=C.haul[k];o.tok=C.cul>11?3:C.cul>5?2:C.cul>0?1:0}
+  G.sc={herb:0,plants:o.plants,beasts:o.beasts,sets:o.sets,fossils:o.fossils,fed:0,healed:0,dug:0,cov:Array.from({length:o.sets},()=>['parrot','fish','wood'][rnd(6)>>1]),box:{wood:0,fish:0,parrot:0},beach:shuffle(['fennel','palm','grass','pea'].flatMap(k=>[k,k]).concat('reed')).map(k=>({k})),tok:o.tok,fast:null};
   giveTools(['knife','rope','pot'].filter(k=>!G.inv.built[k]));const i=Math.min(4,G.np)-1;G.morale=[-1,-2,-3,-3][i];for(const c of G.chars)c.w=i===3?5:4;G.res.pfood=G.np+1},
  roundStart(){for(const c of G.chars)for(const k of c.blk||[])c.used[k]=1;if(G.round===1)push(...Array.from({length:G.np+1},()=>({f:'fn',k:'share5'})))},
  bookText:'everybody covers one of their skills: it cannot be used any more',book(){push(...living().map(c=>({f:'fn',k:'cover5',c:c.i})))},
@@ -5167,7 +5406,7 @@ function aiCandidates(st){const o=[];const ex=explored();const np=living().lengt
   if(G.scen==='hexed'){for(const m of G.map){if(tileAt(m.id)&&!G.sc.crosses.includes(m.id))add('build',{k:'cross',cross:m.id},10-(m.fog?2:0)+(G.round>6?4:0))}}
   // gathering
   const rainNow=(wxTab()[G.round]||[]).filter(d=>d!=='animals').length*1.5+G.wx.rain+G.wx.snow;const soak=SC().clouds?0:Math.max(0,Math.round(rainNow)-G.camp.roof);
-  const fneed=Math.max(0,eatersNeed()+soak-st.food);
+  const fneed=Math.max(0,eatersNeed()+soak+(SC().foodNeed?SC().foodNeed():0)-st.food);
   const wdef=(hasShelter()?0:2)+Math.max(0,Math.ceil(cl)-G.camp.roof)*2+soak+((wxTab()[G.round]||[]).includes('snow')?2:0)+(G.scen==='marooned'&&G.sc.pile<15?2:0)+(G.scen==='hexed'?2:0)+(SC().woodNeed?SC().woodNeed():0)-st.wood;
   for(const m of G.map){const t=tileAt(m.id);if(!t||m.id===G.camp.pos)continue;for(const s of srcs(m.id)){if(s.ex)continue;const d=dist(G.camp.pos,m.id);const pen=d>=2?1.5:0;
     if(s.s==='wood')add('gather',{pos:m.id,i:s.i},AIW.wood+Math.max(0,Math.min(4,wdef))*AIW.wneed+pileNeed()*AIW.pile-pen*.5);
@@ -5211,7 +5450,7 @@ function aiPlan1(forChars){if(!planOpen())return;forChars=forChars||G.chars.filt
     if(!best||bs<AIW.stop)break;
     // assign pawns: the leader first (owner for a personal invention), then helpers
     const cd=best.cd;const life=p=>CHARS[P(p.c).k].die-P(p.c).w;const leadP=cd.owner!=null?chars.find(p=>p.c===cd.owner):chars.slice().sort((a,b)=>best.k<actNeed({type:cd.type,tgt:cd.tgt,alt:cd.alt||0,pw:[]}).max?life(b)-life(a):isAttack(cd)?life(b)-life(a):(P(a.c).det-P(b.c).det)||(life(b)-life(a)))[0];
-    if(!leadP)break;let err=place(leadP.id,cd.type,cd.tgt,cd.alt,cd.pay);if(err){if(globalThis.AIDBG)console.log('fail',cd.type,JSON.stringify(cd.tgt),err);bad.add(cd.type+JSON.stringify(cd.tgt));continue}
+    if(!leadP){bad.add(cd.type+JSON.stringify(cd.tgt));continue}let err=place(leadP.id,cd.type,cd.tgt,cd.alt,cd.pay);if(err){if(globalThis.AIDBG)console.log('fail',cd.type,JSON.stringify(cd.tgt),err);bad.add(cd.type+JSON.stringify(cd.tgt));continue}
     const act=G.plan.acts.find(x=>x.id===UI.lastAct);let left=best.k-1;const addTo=pid=>{const why=pawnWhy(pid,act);if(why)return why;const p=pawnInfo(pid);if(p.c!=null)act.pw.unshift(pid);else act.pw.push(pid);return null};
     for(const p of aiPawnPool(forChars).filter(p=>p.x&&(p.t.includes(cd.type)||p.t.includes(actKind(cd)))))if(left>0&&!addTo(p.id))left--;
     if(left>0){const f=aiPawnPool(forChars).find(p=>p.f);if(f&&!addTo(f.id))left--}
@@ -5285,7 +5524,7 @@ function planValue(){if(!G||G.over||G.phase!=='plan'||!G.plan)return 0;let t=0;c
 function simOnce(json,seed){const keep=G,hint=AIHINT;AIHINT=0;G=JSON.parse(json);G.rng=seed>>>0;for(const c of G.chars){c.human=false;if(c.hh!==undefined)c.hh=false}
   // hidden order is unknown to the planner: reshuffle every face-down pile
   shuffle(G.ev.deck);shuffle(G.tileDeck);shuffle(G.mys.deck);shuffle(G.hunt);shuffle(G.beast);shuffle(G.discs);for(const d in G.adv)shuffle(G.adv[d]);
-  G.stk.push({f:'fn',k:'go'});const r0=G.round;let n=0;while(!G.over&&n++<80){run();if(G.phase==='plan'&&G.round>=r0+AIHOR)break;if(G.phase==='plan'&&!G.q){aiPlan();G.stk.push({f:'fn',k:'go'});continue}if(!G.stk.length)break}
+  G.stk.push({f:'fn',k:'go'});const r0=G.round;let n=0;while(!G.over&&n++<80){run();if(G.phase==='plan'&&G.round>=r0+(SC().hor||AIHOR))break;if(G.phase==='plan'&&!G.q){aiPlan();G.stk.push({f:'fn',k:'go'});continue}if(!G.stk.length)break}
   const sc=stateScore(G);G=keep;AIHINT=hint;return sc}
 function aiPlanBest(forChars){if(UI.sim||AIPLANS<=1)return aiPlan(forChars);const base=JSON.stringify(G);const fxn=UI.fx.length;UI.sim=1;let best=null,bs=-1e9;const seen=new Set();
   try{for(let i=0;i<AIPLANS;i++){G=JSON.parse(base);AIW.noise=i?1:0;AISTYLE=i||null;aiPlan(forChars);AIW.noise=0;AISTYLE=null;if(planProblems().length)continue;const js=JSON.stringify(G);const key=JSON.stringify(G.plan.acts.map(a=>[a.type,a.tgt,a.pw.length]))+G.res.wood;if(seen.has(key))continue;seen.add(key);
@@ -6827,7 +7066,7 @@ async function beatIn(i,b){const d=b.data||{},prev=i>0?beatState(i-1):beatState(
     sfx('place');await withState(prev,()=>walk(d.pw,id));T.at={id,pw:d.pw};paint();if(!d.dice)await rest(700);else{await rest(300);await throwDice(d.dice,id,null)}break}
   case 'adventure':{const c=CARD[d.card];sfx('mystery');say({pic:'media/back-default.webp',h:`Surprise card: ${c.n}`,t:c.decide?'We may choose.':cardW(c.ops,i)||'Nothing happens now.',s:c.shuffle&&c.ev?`It may come back later as “${c.ev.n}”.`:''});await rest(2800,1);break}
   case 'mystery':{const c=CARD[d.card];sfx('mystery');say({pic:'media/back-default.webp',h:`Mystery card: ${c.n}`,t:cardW(c.ops,i)||(KEEPX[c.k]?'We keep it. '+KEEPX[c.k]:'Nothing happens now.')});await rest(2600,1);break}
-  case 'hstory':{const c=CARD[d.card];sfx('mystery');say({pic:'media/icon-act-hunt.webp',h:`On the hunt: ${c.n}`,t:c.ops.some(o=>o[0]==='pick')?'No animal yet. We may choose.':cardW(c.ops,i),s:G.hstoryTold?'':'Stories lie between the animals. The hunter does what the card says.'});G.hstoryTold=1;await rest(2800,1);break}
+  case 'hstory':{const c=CARD[d.card];sfx('mystery');say({pic:'media/icon-act-hunt.webp',h:c.ops?`On the hunt: ${c.n}`:`A rare plant: ${c.n}`,t:!c.ops?cardW(c.ev,i):c.ops.some(o=>o[0]==='pick')?'No animal yet. We may choose.':cardW(c.ops,i),s:G.hstoryTold||!c.ops?'':'Stories lie between the animals. The hunter does what the card says.'});G.hstoryTold=1;await rest(2800,1);break}
   case 'fight':{const B=BEAST[d.beast]||(d.str!=null?{str:d.str}:null),w=prev.weapon;sfx('fight');say({pic:d.beast?artUrl('beast-'+d.beast):'media/icon-act-hunt.webp',h:cap(d.name||'A beast'),t:B?`Strength ${B.str} against our weapon ${w}${B.str>w?`: ${pl(B.str-w,'life','life')} at risk.`:': we are strong enough.'}`:'We have to fight.'});await rest(2200,1);break}
   case 'weather':{page('camp');say({h:'Evening',t:beatLines(i).some(l=>/Weather: calm/.test(l.t))?'The sky is clear. No rain tonight.':'We look at the sky.'});await rest(1100);break}
   case 'night':sfx('night');page('camp');say({h:'Night',t:'We eat and sleep.'});await rest(1100);break;
@@ -7431,7 +7670,7 @@ campInit();
 // ---------- the frame around the table: title, windows, menu, settings, start of a game, taps ----------
 const $=s=>document.querySelector(s);const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // the end of a won island of the Survey Ship: the next one can go on from it
-const PREV={survey2:'survey1',survey3:'survey2',survey4:'survey3'},NTH=['first','second','third','fourth','fifth'],nextOf=k=>Object.keys(PREV).find(n=>PREV[n]===k&&SCEN_ORDER.includes(n)),carryKey=k=>'swi_survey'+(k==='survey2'?'':k.slice(6));
+const PREV={survey2:'survey1',voyage3:'survey2',voyage4:'voyage3',survey5:'voyage4'},NTH=['first','second','third','fourth','fifth'],nextOf=k=>Object.keys(PREV).find(n=>PREV[n]===k&&SCEN_ORDER.includes(n)),carryKey=k=>'swi_survey'+(k==='survey2'?'':k.slice(6));
 const carry1=k=>{try{const c=JSON.parse(localStorage.getItem(carryKey(k||'survey2'))||'null');return c&&c.chars&&(k&&k!=='survey2'||c.map)?c:null}catch(e){return null}};
 function carrySave(){const n=nextOf(G.scen);
   // the whole voyage without one lost island is worth 10 points more
@@ -7440,7 +7679,7 @@ function carrySave(){const n=nextOf(G.scen);
 const goesOn=s=>!!PREV[s.scen]&&s.goOn!==false&&!!carry1(s.scen);
 function goOnSet(on){const s=UI.setup,c=carry1(s.scen);s.goOn=on;if(on&&c){s.chars=c.chars.filter(x=>!x.nat).map(x=>x.k);if(s.chars.includes('missionary'))s.x.sfolk=1;if(s.chars.some(k=>k==='gamer'||k==='sailor'))s.x.folk=1}setMode(s)}
 const boxN=S=>S.box==='survey'?', Survey Ship':', Driftwood Box';
-const SCEN_ORDER=['marooned','hexed','stranded','volcano','raiders','settlers','doctor','captain','cages','clocks','cove','survey1','survey2','survey5'];   // survey3 and survey4 are not offered: how much wins them is printed nowhere. Their code stays so that an old save opens.
+const SCEN_ORDER=['marooned','hexed','stranded','volcano','raiders','settlers','doctor','captain','cages','clocks','cove','survey1','survey2','voyage3','voyage4','survey5'];   // survey3 and survey4 are older versions with our own numbers: not offered, their code stays so that an old save opens.
 // one die: an ivory cube, a drawn sign and the word for it
 const DSYM={tick:'<path d="M13 25l8 8 15-18" stroke="#2c7a36" stroke-width="6"/>',cross:'<path d="M15 15l18 18M33 15L15 33" stroke="#b3271c" stroke-width="6"/>',drop:'<path d="M24 9c-6 9-10 14-10 19a10 10 0 0 0 20 0c0-5-4-10-10-19z" fill="#b3271c"/>',ask:'<path d="M17 18c0-9 15-9 15 0 0 6-8 5-8 12M24 37v.5" stroke="#8a5200" stroke-width="5"/>',dot:'<circle cx="24" cy="24" r="4" fill="#6b5a3c"/>',
  cloud:'<path d="M14 28a6 6 0 0 1 2-11 9 9 0 0 1 17 2 5 5 0 0 1 0 9z" fill="#4c7ba3"/><path d="M17 33l-2 5M25 33l-2 5M33 33l-2 5" stroke="#4c7ba3" stroke-width="3"/>',snow:'<path d="M24 10v28M12 17l24 14M36 17L12 31" stroke="#3d7fb5" stroke-width="4"/>',paw:'<ellipse cx="24" cy="30" rx="8" ry="6.500" fill="#5a3a1c"/><circle cx="14" cy="22" r="3.500" fill="#5a3a1c"/><circle cx="21" cy="16" r="3.500" fill="#5a3a1c"/><circle cx="28" cy="16" r="3.500" fill="#5a3a1c"/><circle cx="35" cy="22" r="3.500" fill="#5a3a1c"/>'};
@@ -7533,7 +7772,7 @@ function startHtml(){const o=UI.setup;let saved=null;try{saved=localStorage.getI
    <button class="${nf&&!saved?'b1':'b2'}" data-a="lesson">First game, with tips for three days</button>
    <button class="${!nf&&!saved?'b1':'b2'}" data-a="start">Play<small>${xWith(o.x)}</small></button>
    <button class="lnk" data-a="opts" aria-expanded="${UI.opts}">${esc(SCENARIOS[o.scen].n)}, ${pl(o.chars.length,'castaway')}, ${MODES[o.diff].n.toLowerCase()}${xName(o.x)?', with '+xName(o.x):''}. Change</button>
-   ${UI.opts?`<div class="ops"><p class="xline"><b>${xCount(o.x)?`With ${pl(xCount(o.x),'extra')}: ${esc(xName(o.x))}.`:'The base box only.'}</b> ${o.x.crew||o.x.hdog||xOn(o.x,'crew').length?'Your helpers make it easier than the rule book.':'Helpers stay off, so it is as hard as the rule book.'}</p>${seg('Extras',[['x','base','Base box only',!xCount(o.x)],['x','def','All extras',Object.keys(XPARTS).every(k=>!!o.x[k]===(XPARTS[k].b!=='crew'))&&!o.x.crew&&!o.x.hdog]])}<div class="qrow"><h3>Which island</h3><div class="isles">${SCEN_ORDER.map((k,i)=>`<button class="${o.scen===k?'on':''}" data-scen="${k}" aria-pressed="${o.scen===k}"><img src="${GOALP[k]}" alt=""><b>${esc(SCENARIOS[k].n)}</b><small>${SCENARIOS[k].rounds} days${SCENARIOS[k].box?boxN(SCENARIOS[k]):i?', harder':', start here'}</small></button>`).join('')}</div><div class="seg"><button class="sg" data-a="surprise">Surprise me</button></div></div><p>${esc(GOAL1[o.scen])}${o.scen==='captain'&&lettersHad().length?` Letters found: ${lettersHad().length} of 8. This trip costs ${20+5*lettersHad().length} gold, and we start with 5 determination.`:''}</p>${PREV[o.scen]&&carry1(o.scen)?seg('How we begin',[['goon','1',`Go on from the ${NTH[+PREV[o.scen].slice(6)-1]} island${o.scen==='survey2'?` (${carry1().pts} points)`:''}`,goesOn(o)],['goon','0','A new crew',!goesOn(o)]]):''}${goesOn(o)?`<p>The same castaways, with their wounds and ${o.scen==='survey2'?'half of ':''}their tools.</p>`:''}${goesOn(o)?'':seg('Who is washed ashore',playable(o).map(k=>['char',k,CHARS[k].n,o.chars.includes(k)]))}${o.chars.length<3&&o.chars.includes('soldier')?'<p>The rule book says: the Soldier is of less use with one or two castaways.</p>':''}${seg('Rules',Object.keys(MODES).filter(k=>MODES[k].kind==null||o.scen==='marooned').map(k=>['diff',k,MODES[k].n,o.diff===k]))}<p>${esc(MODES[o.diff].x)}</p>${seg('The wreck on day 1',[['wreck','0','Food crates',!o.wreck],['wreck','1','Drawn at random',!!o.wreck]])}${sw('The Driftwood Box: more cards',[['all','The whole box',xOn(o.x,'').length===xOf('').length]],xs(''))}${sw('The Survey Ship: pieces for every island',[['allship','All of it',xOn(o.x,'ship').length===xOf('ship').length]],xs('ship'))}${sw('From the ship’s crew, up to 2 (easier; the book: 2 easy, 1 normal, none hard)',[],xs('crew'))}${sw('Somebody from the crew comes along (easier)',[['nocrew','Nobody',!(o.x||{}).crew]],[...Object.keys(XCREW).map(k=>[k,XCREW[k].n,(o.x||{}).crew===k,XCREW[k].x]),['hdog','Hunting dog',!!(o.x||{}).hdog,HDOGX+' The book says: only one of the dogs.']])}<button class="b1" data-a="start">Play this island</button>${onlineBlock()}</div>`:''}
+   ${UI.opts?`<div class="ops"><p class="xline"><b>${xCount(o.x)?`With ${pl(xCount(o.x),'extra')}: ${esc(xName(o.x))}.`:'The base box only.'}</b> ${o.x.crew||o.x.hdog||xOn(o.x,'crew').length?'Your helpers make it easier than the rule book.':'Helpers stay off, so it is as hard as the rule book.'}</p>${seg('Extras',[['x','base','Base box only',!xCount(o.x)],['x','def','All extras',Object.keys(XPARTS).every(k=>!!o.x[k]===(XPARTS[k].b!=='crew'))&&!o.x.crew&&!o.x.hdog]])}<div class="qrow"><h3>Which island</h3><div class="isles">${SCEN_ORDER.map((k,i)=>`<button class="${o.scen===k?'on':''}" data-scen="${k}" aria-pressed="${o.scen===k}"><img src="${GOALP[k]}" alt=""><b>${esc(SCENARIOS[k].n)}</b><small>${SCENARIOS[k].rounds} days${SCENARIOS[k].box?boxN(SCENARIOS[k]):i?', harder':', start here'}</small></button>`).join('')}</div><div class="seg"><button class="sg" data-a="surprise">Surprise me</button></div></div><p>${esc(GOAL1[o.scen])}${o.scen==='captain'&&lettersHad().length?` Letters found: ${lettersHad().length} of 8. This trip costs ${20+5*lettersHad().length} gold, and we start with 5 determination.`:''}</p>${PREV[o.scen]&&carry1(o.scen)?seg('How we begin',[['goon','1',`Go on from the ${NTH[+PREV[o.scen].slice(6)-1]} island${o.scen==='survey2'?` (${carry1().pts} points)`:''}`,goesOn(o)],['goon','0','A new crew',!goesOn(o)]]):''}${goesOn(o)?`<p>${{survey2:'The same castaways, with their wounds and half of their tools.',voyage3:'The same castaways. The ship’s doctor gives everybody up to 6 life back; the tools stay on the island.',voyage4:'The same castaways, healed. Soundings beyond the goal are gifts for the tribes.'}[o.scen]||'The same castaways, with the collection we still have.'}</p>`:''}${goesOn(o)?'':seg('Who is washed ashore',playable(o).map(k=>['char',k,CHARS[k].n,o.chars.includes(k)]))}${o.chars.length<3&&o.chars.includes('soldier')?'<p>The rule book says: the Soldier is of less use with one or two castaways.</p>':''}${seg('Rules',Object.keys(MODES).filter(k=>MODES[k].kind==null||o.scen==='marooned').map(k=>['diff',k,MODES[k].n,o.diff===k]))}<p>${esc(MODES[o.diff].x)}</p>${seg('The wreck on day 1',[['wreck','0','Food crates',!o.wreck],['wreck','1','Drawn at random',!!o.wreck]])}${sw('The Driftwood Box: more cards',[['all','The whole box',xOn(o.x,'').length===xOf('').length]],xs(''))}${sw('The Survey Ship: pieces for every island',[['allship','All of it',xOn(o.x,'ship').length===xOf('ship').length]],xs('ship'))}${sw('From the ship’s crew, up to 2 (easier; the book: 2 easy, 1 normal, none hard)',[],xs('crew'))}${sw('Somebody from the crew comes along (easier)',[['nocrew','Nobody',!(o.x||{}).crew]],[...Object.keys(XCREW).map(k=>[k,XCREW[k].n,(o.x||{}).crew===k,XCREW[k].x]),['hdog','Hunting dog',!!(o.x||{}).hdog,HDOGX+' The book says: only one of the dogs.']])}<button class="b1" data-a="start">Play this island</button>${onlineBlock()}</div>`:''}
    <button class="b2" data-a="story">Journey: ${esc(campLine())}</button><button class="b2" data-a="boxes">Boxes and cards</button></div>`}
 // the weather of the scenario sheet in one sentence
 function wxLine(){const tb=wxTab(),by={};for(const [d,n] of [['rain','rain'],['snow','snow'],['animals','hungry animals']]){const r=Object.keys(tb).map(Number).filter(r=>r<=lastDay()&&tb[r].includes(d)).sort((a,b)=>a-b)[0];if(r)(by[r]=by[r]||[]).push(n)}
@@ -7906,7 +8145,7 @@ const PAGES=[
   ['line','A secret spell throws any die again, twice.']]),
  scen('survey1','Ten Days of Collecting',[
   ['example',goal('survey1'),'Survey Ship, first island. 10 days.'],
-  ['line','On the evening of day 10 we need 16 points: a plant 5, a rare animal 5, a chest set 4, a fossil 1.'],
+  ['line','On the evening of day 10 we need 16 points and 3 of the 4 kinds: a plant 5, a rare animal 5, a chest set 4, a fossil 1.'],
   ['line','<b>Plants</b> grow on totem lands. An explore job, and we need the Pot. Each plant brings a trouble, then waits like a morning card.'],
   ['line','<b>Rare animals</b> live on land with animal signs. 2 pawns, an empty cage and a fight with an unknown animal. No food, no fur.'],
   ['line','<b>Fossils</b>: a gather job on hills or mountains, also under our camp.']]),
@@ -7917,7 +8156,7 @@ const PAGES=[
   ['line','Rain from day 5, animals from day 8, a storm on day 10.']]),
  scen('survey2','The Broken Ship',[
   ['example',goal('survey2'),'Survey Ship, second island. 8 days.'],
-  ['line','Repair all <b>6 parts of the ship</b>, small or best. Then we sail in the evening.'],
+  ['line','Repair all <b>6 parts of the ship</b>, small or best. Then we may sail in the evening. A full barrel keeps 2 plants or animals; the rest die.'],
   ['table',[['Part','Small','Best, and what it gives'],['Mast','1 big tree, 1 fur','2 big trees, 1 fur: 2 finds'],['Cabin','1 wood','2 wood, 1 fur: Naturalist 2 life'],['Cannons','1 wood','2 wood, Fire: weapon +2'],['Rudder','1 wood','2 wood, Rope: morale +2'],['Main hold','1 wood','2 wood, 2 fur, Medicine: all 1 life'],['Fore hold','2 wood, 1 fur','2 wood, 2 fur, Rope: food keeps']]]]),
  scen('survey2b','Trees, water and storms',[
   ['line','<b>Big trees</b> stand on land with a totem and wood. Felling one is a gather job.'],
@@ -7925,6 +8164,27 @@ const PAGES=[
   ['line','<b>Search for animals</b> on land with animal signs: one more card for the hunt, once on each land.'],
   ['line','Rain every day, animals from day 3, a storm every night from day 6. Book cards: everybody loses 1 determination. There is a morning card on day 1 too.'],
   ['line','After a won first island you can go on with the same castaways. The storm takes half of your tools, and more points give a better start.']]),
+ scen('voyage3','The Open Sea',[
+  ['example',goal('voyage3'),'Survey Ship, third island. 12 days.'],
+  ['line','The Naturalist sounds shoals: 1 with one or two castaways, 2 with three, 3 with four. Then we sail out of the harbour.'],
+  ['line','Every night the ship sails one place on, the way it looks, if nothing lies on our place. <b>Turn</b> and <b>Clear</b> are exploring jobs.'],
+  ['line','Every morning one hidden token on our place works once. Then it blocks us until we clear it.']]),
+ scen('voyage3b','The ship and the storm',[
+  ['line','Every evening two dice damage two of the six parts. Damage beyond V: all is lost.'],
+  ['line','A damaged part also hurts us every morning, until 1 pawn deals with its card.'],
+  ['line','A repair or such a job leaves the part <b>safe once</b>: the next damage there does nothing.'],
+  ['line','<b>Hunt</b>: 2 pawns, as much food as our weapon, but a fight costs 1 weapon. Nets give 2 back.'],
+  ['line','A “?” is a die on the risk card. Nothing spoils at sea.']]),
+ scen('voyage4','The Neighbours',[
+  ['example',goal('voyage4'),'Survey Ship, fourth island. 10 days.'],
+  ['line','Fetch the secrets of the tribes: 2 with one or two castaways, 3 with three, 4 with four. The tribes live on land with a totem.'],
+  ['line','Every night the camp moves towards a tribe. On the same land we <b>trade</b>: a find lies on each of three things, we keep one find and lose what is under it.'],
+  ['line','Then each <b>gift</b> of what they want lifts the mood by 1. In the best mood they tell where the secret lies.']]),
+ scen('voyage4b','Moods and secrets',[
+  ['line','A secret lies one land away from the tribe: an exploring job fetches it.'],
+  ['line','Each night every tribe reacts. Friendly: 1 culture point. Angry: everybody loses 1 determination. Furious: also palisade -1.'],
+  ['line','The red die and every book card lower moods. Fewer than three things to trade: mood -1.'],
+  ['line','<b>Lure</b>: 1 pawn and the wanted good bring a tribe next to our camp. The good comes back.']]),
  scen('survey5','The Fever',[
   ['example',goal('survey5'),'Survey Ship, fifth island. 8 days.'],
   ['line','Stay alive to the evening of day 8. Plants and animals count 2 once cared for, 5 twice; fossils 1, then 2; a whole set 4; a beach pair 2.'],
@@ -8089,9 +8349,15 @@ const BXP = (() => {
       G_('Cages, chests and numbers', [].concat(MARK('cage', 'Cage', 4, 'Holds one rare animal. Never more than 4 empty ones.', 'art/inv-corral.webp'), MARK('chest', 'Collection chest', 3, 'Stands on a source. A wood, a fishing and a bird spot under chests fill a set.', CHESTS), MARK('num', 'Red number', 6, 'The table writes these numbers itself.', icon('act-explore')))),
       G_('The ship board and its parts', [].concat(MARK('ship', 'Ship board, two sides', 1, 'The broken ship: what each part costs to repair.', SHIPPIC), Object.keys(PARTS2).flatMap(k => MARK('part' + k, 'Part: ' + PARTS2[k][0], 1, PARTS2[k][3] + ' ' + PARTS2[k][7], icon('act-build'))))),
       G_('Barrels and big trees', MARK('barrel', 'Barrel or big tree', 11, 'Barrels are filled at a river. Big trees are felled for the mast and the guns.', BARREL)),
+      G_('Oars and protection marks', [].concat(MARK('oar', 'Oar', 2, 'Stops one chance turn of the ship.', 'art/inv-raft.webp'), [['nest6', 'an exploring'], ['chest6', 'a gathering'], ['kit6', 'a building']].flatMap(([k, t]) => MARK('grd' + k, `Protection mark: ${invs6[k].n}`, 1, `Once a day ${t} job throws no “?” die.`, icon('act-camp'))))),
+      G_('Tools of the sea', Object.keys(invs6).map(k => ['st:' + k, () => { const I = invs6[k], c = CARD6[I.part]; return { n: I.n, ty: 'Tool of the sea, two sides', pic: pic(icon('act-build')), x: I.x, y: [['Costs', [I.r.wood && '1 wood', I.r.food && '1 food', I.rp && '1 rope', I.tree && '1 big tree'].filter(Boolean).join(' and ')], ['When the part is damaged', `Every morning: ${c[0]}. The job “${c[2]}” ends it: 1 pawn${c[1].wood ? ' and 1 wood' : c[1].food ? ' and 1 food' : c[3] === 'rope' ? ' and 1 rope' : c[3] ? ', weapon 1' : ''}. It gives 1 determination, and the part is safe once.`]] }; }])),
+      G_('Risk cards at sea', ['build', 'gather', 'explore'].map(k => ['rk:' + k, () => ({ n: `Risk card: ${k}`, ty: 'Risk card, with the six-sided die', pic: pic(icon('act-' + k)), x: RISK6[k].map((t, i) => `${i + 1}: ${t}`).join('. ') + '.' })])),
+      G_('Tokens on the sea', Object.keys(MEET6).flatMap(k => MARK('sea' + k, MEET6[k][0], MEET6[k][1], `${MEET6[k][2][0].toUpperCase() + MEET6[k][2].slice(1)}. ${MEET6[k][3] ? `The ${CHARS[MEET6[k][3]].n} can stop it for 2 determination.` : 'Nobody can stop it.'} It holds the ship until we clear it.`, die(k === 'god' ? 'ask' : 'cross')))),
+      G_('Islets, turn token, ship and die', [].concat(MARK('islet', 'Islet', 3, 'A big tree, 2 wood and 3 food, one job each. In the evening we turn over a find, and the islet is used up.', 'media/hex-beach.webp'), MARK('turn', 'Turn token', 1, 'Thrown like a coin: the ship turns left or right.', '<svg viewBox="0 0 48 48"><path d="M24 8a16 16 0 1 1-15 11" fill="none" stroke="#43342a" stroke-width="5"/><path d="M4 22l6-12 8 9z" fill="#43342a"/></svg>'), MARK('pawn6', 'Ship', 1, 'Shows where the ship is and which way it looks.', SHIP3), MARK('d6', 'Six-sided die', 1, 'For the damage of the sea, the risk cards, the steps of the tribes and the days of the fever.', die('dot')))),
+      G_('Table of the tribes', MARK('tribes', 'Table of the tribes', 1, FOLK7.map((f, i) => `${TRIBES[f[0]][0]} want ${TRIBES[f[0]][1]}: ${top7(i) + 1} steps of mood, start at ${mid7(i)}`).join('. ') + '. Furious, angry, calm, friendly, best friends.', HUTS)),
       G_('Sickness cards', ILLS.map(ill)),
       G_('Beach cards', [].concat(...Object.keys(BEACH5).map(k => MARK('beach' + k, 'Beach card: ' + BEACH5[k], k === 'reed' ? 1 : 2, k === 'reed' ? 'The odd one: it has no pair.' : 'A pair is worth 2 knowledge.', 'media/hex-beach.webp')))),
-      G_('Cabin board', MARK('cabin', 'Cabin board', 1, 'Counts the collection: plants and rare animals 5 points each, chest sets 4, fossils 1.', TENT)),
+      G_('Cabin board', MARK('cabin', 'Cabin board', 1, 'Counts the collection: plants and rare animals 5 points each, chest sets 4, fossils 1. It also counts soundings and secrets of the tribes.', TENT)),
       G_('Linked scenarios', boxScen('survey').filter(k => SCEN_ORDER.includes(k)).map(scen)),
       G_('Also on these sheets', [].concat(...boxScen('survey').filter(k => SCEN_ORDER.includes(k)).map(sheetInv), [inv('mdiary')]), { extra: 1 })
     ],
@@ -8118,7 +8384,7 @@ const BXP = (() => {
   const box = (b, n, d, k, book, o) => Object.assign({ b, n, d, k, book, what: 'cards and pieces', groups: () => GR[b]().filter(g => g.ids.length) }, o);
   const B = [
     box('base', 'The base game', 'The island, its cards, animals, tools, castaways and six scenarios.', null, 371, { p: 'Missing, 5 pieces: scenario sheet 7, which belongs to a film licence, so it is not built; and the second portrait side of the 4 castaway sheets, which plays the same as the first.' }),
-    box('x1', 'The Survey Ship', 'Mornings, mystery marks, a ship’s crew and three linked islands.', xOf('ship'), 130, { off: xOf('crew'), p: 'Not in the game yet, 40 pieces: the third island (the open sea: how many shoals must be sounded is printed nowhere we could read) and the fourth (the tribes: how many secrets must be learned), with their cards, boards and tokens. The switch turns on the pieces for every island; choose the crew under Change on the title screen, and islands 1, 2 and 5 in the list of islands.' }),
+    box('x1', 'The Survey Ship', 'Mornings, mystery marks, a ship’s crew and five linked islands.', xOf('ship'), 130, { off: xOf('crew'), p: 'Everything of this box is in the game. The switch turns on the pieces for every island; choose the crew under Change on the title screen, and the five islands in the list of islands.' }),
     box('x2', 'The Whispering Dark', 'Not built: a horror mode and its own campaign.', null, sum2, { say: `missing: 0 of ${sum2} cards and pieces`, inL: 'missing', inT: 'not in the game', p: 'Nothing of this box is in the game. Most of its card texts are not public, and we do not invent them. In the box: ' + BX2.map(([w, c]) => `${c} ${w}`).join('; ') + '.' }),
     box('x3', 'The Driftwood Box', 'More cards, two castaways, glass, a crew and five scenarios.', xOf(''), 139, { off: ['crew', 'hdog'], p: 'Missing, 25 pieces: 9 blank cards to write on, which have no rules, and 16 coloured food pieces, which count as plain food. Choose one crew member or the dog under Change on the title screen; its scenarios are in the list of islands.' }),
     box('x4', 'The Thick Logbook', 'A book of scenarios sold on its own.', null, 0, { say: 'missing: its stories are not public', inL: 'missing', inT: 'not in the game', p: 'No public rule text or card list was found, only shop texts. How many pieces it has is not known.' })];
@@ -8196,7 +8462,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '1d9ac312be0cf93ec26b371e92e57d98', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'e59e2da69a601d7657f0a6be0ccf16e2', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
