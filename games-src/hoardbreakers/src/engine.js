@@ -122,7 +122,7 @@ function heal(G, h, n) { if (E.unhealed(G, h)) return; var b = h.hp; h.hp = Math
 var ILL = ['poison', 'daze', 'held', 'web'], ill = E.ill = function (h) { return ILL.filter(function (c) { return h[c]; })[0]; };   // the worst condition a hero has
 function cure(G, h) { var c = ill(h); if (c) { h[c] = 0; ev('cond', { h: h.i, c: c, on: 0 }); } }
 function cond(G, h, c) { if (!c || !up(h)) return; c.split('+').forEach(function (k) { if (k === 'pit') return vanish(G, h, 'pit'); if (E.spared(G, h, k)) return; if (!h[k]) { h[k] = 1; ev('cond', { h: h.i, c: k, on: 1 }); } }); }
-function hurt(G, h, n, why) { if (up(h) && n > 0) n = E.soften(G, h, n, why); if (!up(h) || n <= 0) return; h.hp = Math.max(0, h.hp - n); G.stat.last = why; ev('hurt', { h: h.i, n: n, hp: h.hp, why: why, down: h.hp <= 0 }); E.wounded(G, h, n); if (h.hp <= 0 && h.load && G.c.thing && !G.tiles[hk(h)].marker) { h.load--; mark(G, G.c.thing, hk(h)); } }
+function hurt(G, h, n, why) { if (up(h) && n > 0) n = E.soften(G, h, n, why); if (!up(h) || n <= 0) return; h.hp = Math.max(0, h.hp - n); if (!h.hp) h.felled = why; G.stat.last = why; ev('hurt', { h: h.i, n: n, hp: h.hp, why: why, down: h.hp <= 0 }); E.wounded(G, h, n); if (h.hp <= 0 && h.load && G.c.thing && !G.tiles[hk(h)].marker) { h.load--; mark(G, G.c.thing, hk(h)); } }
 function endCurse(G, h, id) { h.curses.splice(h.curses.indexOf(id), 1); G.encDis.push(id); ev('curse', { h: h.i, id: id, on: 0 }); }
 // ---------- a throw against 10: shaking something off, stopping a trap, opening a cage or a lock. A task, because a Rabbit's Foot may turn it round
 function lucky(G, h) { var f = function (o) { return has(o, 'charm') || has(o, 'hbone'); }; return f(h) ? h : G.heroes.filter(function (o) { return up(o) && f(o); })[0]; }
