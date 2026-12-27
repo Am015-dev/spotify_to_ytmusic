@@ -249,11 +249,12 @@ function partnerSaw(m, s, was) { if (!isMain(m) && m.t !== 'dove') return; const
 function capMine(m, g) { const t = caption(m, UI.view, g); return UI.humans.length > 1 || (m.t === 'dove' && m.of != null) ? t : t.replace(/^\S+ (\w+)/, (a, w) => 'You ' + (/(sses|ches|shes)$/.test(w) ? w.slice(0, -2) : w.replace(/s$/, ''))); }
 function after(was) {
   if (!G) return; render();
-  if (G.phase === 'over') { if (UI.mode === 'first') firstDone(); else clearSave(); UI.tip = ''; endBatch(); UI.endTip = UI.tip; wait(UI.fast ? 0 : 900, () => showResult()); return; }
+  if (G.phase === 'over') { if (UI.mode === 'first') firstDone(); else clearSave(); UI.tip = ''; endBatch(); UI.endTip = UI.mode === 'first' ? `Stage ${G.rounds} of ${G.rounds} done. The rows show where every point came from.` : UI.tip; wait(UI.fast ? 0 : 900, () => showResult()); return; }
   if (was && was.round !== G.round && roundCard(was)) return;
   goOn();
 }
 function goOn() {
+  if (fgOn() && !UI.fast && G.phase === 'play' && G.fg.op !== G.round) return stOpen();
   const s = VG.actor(G); if (!isHuman(s)) { rivalMove(); return; }
   if (UI.batch) { endBatch(); } UI.skip = false; if (s !== UI.view) { if (UI.humans.length > 1) { showPass(s); return; } UI.view = s; }
   if (UI.auto && UI.auto.length) { const m = UI.auto.shift(); if (VG.moves(G).some(x => VG.same(x, m))) { act(m); return; } UI.auto = null; }
