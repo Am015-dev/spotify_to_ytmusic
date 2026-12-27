@@ -301,11 +301,12 @@ function renderHand(v) {
   // owner 1 Dec (no overlaps): cards sit side by side; too many for one row -> two rows (tall screens) or the row shrinks to fit (short PC screens)
   const tight = document.documentElement.classList.contains('ph-short'), fit1 = n < 2 || pitchFor(n) >= hw + 4, tall = isPh();
   const rows = tight ? (n > 1 && pitchFor(n) < need && n >= 7 ? 2 : 1) : (!fit1 && tall && n >= 4 ? 2 : 1), per = rows === 2 ? Math.ceil(n / 2) : n;
-  const sc = tight ? 1 : rows === 2 ? (innerHeight < 700 ? .72 : innerHeight < 800 ? .8 : innerHeight < 900 ? .9 : 1) : !fit1 ? Math.max(.6, (W + 4) / (n * (hw + 4))) : 1, cw = hw * sc;
+  const hk = [G.seed, G.att, v, W, innerHeight].join(':'); if (!UI.handH || UI.handH.k !== hk) UI.handH = { k: hk, h: 0, sc: 1 };
+  const sc = UI.handH.sc = Math.min(UI.handH.sc, tight ? 1 : rows === 2 ? (innerHeight < 700 ? .72 : innerHeight < 800 ? .8 : innerHeight < 900 ? .9 : 1) : !fit1 ? Math.max(.6, (W + 4) / (n * (hw + 4))) : 1), cw = hw * sc;   // the cards never grow in a dive: few cards left look like many
   const pitch = per > 1 ? Math.min(maxP * sc, (W - cw) / (per - 1)) : 0;
   const rowStep = tight ? Math.round(ch * .78) : Math.round(ch * sc) + 6, padTop = isPh() ? 14 : 20;
   box.classList.toggle('two', rows === 2); box.style.setProperty('--rs', (tight ? rowStep : Math.round(ch) + 2) + 'px');
-  const hh = Math.round(padTop + ch * sc + (rows === 2 ? rowStep : 0) + (isPh() ? 4 : 16)), hk = [G.seed, G.att, v, W, innerHeight].join(':'); if (!UI.handH || UI.handH.k !== hk) UI.handH = { k: hk, h: 0 };
+  const hh = Math.round(padTop + ch * sc + (rows === 2 ? rowStep : 0) + (isPh() ? 4 : 16));
   UI.handH.h = Math.max(UI.handH.h, hh);   // a phone hand keeps its height for the whole dive: two rows become one, but the line, the cards and the mat stay where they are
   box.style.height = (isPh() ? UI.handH.h : hh) + 'px';   // PC: cards end 16 px above the screen edge box.style.minHeight = box.style.height;
   btns.forEach((b, i) => {

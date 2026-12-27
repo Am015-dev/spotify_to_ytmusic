@@ -1,7 +1,7 @@
-/* The shelf of finished jewels in 3D (?look=3d, after tray3d.js): a brass and glass case, one bay for each colour, because ten points in one colour win.
+/* The shelf of finished jewels in 3D (3D look, after tray3d.js): a brass and glass case, one bay for each colour, because ten points in one colour win.
    On a wide table it stands in both mats; on a phone it stands in the panel behind "You" and "Rival". Rings, brooches and tiaras are real gold with the
-   same cut stones as the tray; the points stand under each jewel as flat text. It reads G.pl[p].cards and never changes them. */
-(function () { 'use strict';
+   same cut stones as the tray; the points of each colour stand on the front edge of its bay as flat text. It reads G.pl[p].cards and never changes them. */
+(function () { 'use strict'; if (!window.O3) return;
 var O3 = window.O3, T = O3.T, BAYS = ['w', 'u', 'g', 'r', 'k', ''], SW = 1.16, RAD = Math.PI / 180, PITCH = 30 * RAD;
 var scene, cam, gold = {}, gems = {}, box, glass, floor, back, posts, walls, lining, views = [], mx = new T.Matrix4(), loc = new T.Matrix4(), qt = new T.Quaternion(), ps = new T.Vector3(), sc = new T.Vector3(), eu = new T.Euler(), v3 = new T.Vector3(), aspect = 0, high = 0;
 var css = document.createElement('style'); css.textContent = [
@@ -40,24 +40,25 @@ function shapeCase(a) { if (Math.abs(a - aspect) < .01) return; aspect = a; var 
   var dist = W / a / 2 / Math.tan(cam.fov / 2 * RAD); dist = Math.max(dist, W * 1.03 / a / 2 / Math.tan(cam.fov / 2 * RAD)) + dep * .42; cam.aspect = a; cam.position.set(0, dist * Math.sin(PITCH) + .5, dist * Math.cos(PITCH)); cam.lookAt(0, .5, 0); cam.near = Math.max(.5, dist - 6); cam.far = dist + 6; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   glass.scale.set(w, run, 1); glass.position.set(0, (yb + yf) / 2, (zb + zf) / 2); glass.rotation.x = tilt - Math.PI / 2; }
 
-// a bay with jewels in it is twice as wide as an empty one, so what is there is seen large; every bay is lined in the colour it collects
+// a bay is as wide as the jewels in it need, an empty one is narrow, so what is there is seen large; every bay is lined in the colour it collects
+function colsOf(n) { return n < 3 ? 1 : Math.ceil(n / 2); }   // side by side in a bay; two steps
 var LINING = [0xdfeaf4, 0x8fb0f2, 0x8fd3ae, 0xf09aa5, 0x8d8b98, 0xf0e2c4], bays = [], tone = new T.Color();
-function shapeBays(n) { var sum = 0, x = -3 * SW; n = n.map(function (k) { return k ? 2 : 1; }); n.forEach(function (k) { sum += k; }); bays = n.map(function (k, i) { var w = k / sum * 6 * SW, b = { x: x + w / 2, w: w }; x += w; if (i < 5) setBox(walls, 4 + i, x, .16, 0, .035, .9, high);
+function shapeBays(n) { var sum = 0, x = -3 * SW; n = n.map(function (k) { return k ? Math.max(1.2, colsOf(k)) : .6; }); n.forEach(function (k) { sum += k; }); bays = n.map(function (k, i) { var w = k / sum * 6 * SW, b = { x: x + w / 2, w: w }; x += w; if (i < 5) setBox(walls, 4 + i, x, .16, 0, .035, .9, high);
     [0, 1].forEach(function (s) { setBox(lining, i * 2 + s, b.x, s ? .61 : .01, (s ? -.25 : .25) * high, w - .08, .02, high * .5 - .06); lining.setColorAt(i * 2 + s, tone.set(LINING[i])); }); return b; }); walls.instanceMatrix.needsUpdate = lining.instanceMatrix.needsUpdate = lining.instanceColor.needsUpdate = true; }
-// ---------- laying the jewels out: one alone stands large; more share the two steps
-var SPOTS = { 1: [[0, 0]], 2: [[-.24, 1], [.24, 0]], 3: [[-.27, 1], [.27, 1], [0, 0]], 4: [[-.27, 1], [.27, 1], [-.27, 0], [.27, 0]] };
-function spotOf(i, n) { if (n <= 4) return SPOTS[n][i]; var per = Math.ceil(n / 2), up = i < per, c = up ? per : n - per, j = up ? i : i - per; return [c === 1 ? 0 : (j / (c - 1) - .5) * .74, up ? 1 : 0]; }
+// ---------- laying the jewels out: one alone stands large; more share the two steps. [x in parts of the bay, step]
+function spotOf(i, n) { if (n === 1) return [0, 0]; if (n === 2) return i ? [.14, 0] : [-.14, 1]; var per = colsOf(n), up = i < per, c = up ? per : n - per, j = up ? i : i - per; return [((j + .5) - c / 2) / per * .94, up ? 1 : 0]; }
 function drawOne(v, t) {
   var P = OA_TEST.U.G.pl[v.p], E = OA_TEST.E, w = v.c.clientWidth, h = v.c.clientHeight, k, busy = false, tags = [], r = O3.ratio; if (!w || !h) return false;
   if (v.c.width !== Math.round(w * r) || v.c.height !== Math.round(h * r)) { v.c.width = Math.round(w * r); v.c.height = Math.round(h * r); } shapeCase(w / h);
   var key = P.cards.join() + '|' + JSON.stringify(P.att) + v.c.width + 'x' + v.c.height; if (key === v.key && !v.busy) return false; if (!v.seen || v.G !== OA_TEST.U.G) { v.seen = {}; P.cards.forEach(function (id) { v.seen[id] = -1e9; }); v.G = OA_TEST.U.G; }
   for (k in gold) gold[k].count = 0; for (k in gems) gems[k].count = 0;
   shapeBays(BAYS.map(function (b) { return P.cards.filter(function (id) { return (E.colourOf(P, id) || '') === b; }).length; }));
-  BAYS.forEach(function (b, bi) { var wide3 = Math.min(1.45, bays[bi].w / SW), l = P.cards.filter(function (id) { return (E.colourOf(P, id) || '') === b; }).sort(function (x, y) { return E.card(y).lvl - E.card(x).lvl || y - x; });
-    l.forEach(function (id, i) { var c = E.card(id), s = spotOf(i, l.length), at = SEATS[c.lvl], big = l.length === 1 ? 1.38 : l.length === 2 ? 1.12 : l.length < 5 ? .86 : .7; if (c.lvl === 3) big *= .86; big *= wide3; if (v.seen[id] === undefined) v.seen[id] = O3.quiet ? -1e9 : t; var q = Math.min(1, (t - v.seen[id]) / 700), e = 1 - Math.pow(1 - q, 3); if (q < 1) busy = true;
-      var x = bays[bi].x + s[0] * wide3, y = s[1] ? .6 : 0, z = s[1] ? -high * .27 : high * .2; mx.compose(ps.set(x, y + (1 - e) * .9, z), qt.setFromEuler(eu.set(0, (1 - e) * 2.4, 0)), sc.setScalar(big)); var g = gold[c.lvl]; g.setMatrixAt(g.count++, mx);
+  BAYS.forEach(function (b, bi) { var sum = 0, l = P.cards.filter(function (id) { return (E.colourOf(P, id) || '') === b; }).sort(function (x, y) { return E.card(y).lvl - E.card(x).lvl || y - x; });
+    l.forEach(function (id, i) { var c = E.card(id), s = spotOf(i, l.length), at = SEATS[c.lvl], big = Math.min(l.length === 1 ? 1.6 : 1.3, bays[bi].w / colsOf(l.length) / .8); if (c.lvl === 3) big *= .86; if (v.seen[id] === undefined) v.seen[id] = O3.quiet ? -1e9 : t; var q = Math.min(1, (t - v.seen[id]) / 700), e = 1 - Math.pow(1 - q, 3); if (q < 1) busy = true;
+      var x = bays[bi].x + s[0] * bays[bi].w, y = s[1] ? .6 : 0, z = s[1] ? -high * .27 : high * .2; mx.compose(ps.set(x, y + (1 - e) * .9, z), qt.setFromEuler(eu.set(0, (1 - e) * 2.4, 0)), sc.setScalar(big)); var g = gold[c.lvl]; g.setMatrixAt(g.count++, mx);
       loc.compose(ps.fromArray(at.p), qt.setFromEuler(eu.set(at.a * RAD, 0, 0)), sc.setScalar(at.s)); gems[b || 'p'].put(loc.premultiply(mx), 1, .35);
-      if (c.pts && q > .6) { v3.set(x + .3 * big, y, z + .2 * big).project(cam); tags.push([(v3.x + 1) / 2 * v.c.width, (1 - v3.y) / 2 * v.c.height, c.pts]); } }); });
+      if (q > .6) sum += c.pts || 0; });
+    if (sum) { v3.set(bays[bi].x, .02, high / 2 + .19).project(cam); tags.push([(v3.x + 1) / 2 * v.c.width, (1 - v3.y) / 2 * v.c.height, sum]); } });   // one number for each colour: ten in one colour win, and no jewel is covered
   for (k in gold) { gold[k].visible = gold[k].count > 0; gold[k].instanceMatrix.needsUpdate = true; } for (k in gems) gems[k].done();
   var x = v.c.getContext('2d'); O3.shoot(scene, cam, v.c.width, v.c.height, x); O3.caseInfo = [O3.R.info.render.calls, O3.R.info.render.triangles];
   // points: the same dark disc and pale figure as on the cards

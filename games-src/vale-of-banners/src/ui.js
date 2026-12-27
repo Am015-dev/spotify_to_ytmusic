@@ -79,7 +79,7 @@ function toastOff() { clearTimeout(toast.t); $('#toast').classList.remove('on');
 function lineSet(t) { var e = $('#say'); if (e) e.textContent = t; }
 function lineSay(msg, ms) {   /* a note in the one line for a readable time, then the turn's line again */
   UI.note = msg; lineSet(msg); $('#prompt').classList.add('note'); clearTimeout(lineSay.t);
-  lineSay.t = setTimeout(function () { noteOff(); if (G) lineSet(promptText()); }, Math.max(ms || 0, readMs(msg)));
+  lineSay.t = setTimeout(function () { noteOff(); if (G) lineSet(promptText()); if (G && UI.first) FG.point(); }, Math.max(ms || 0, readMs(msg)));
 }
 function noteOff() { if (!UI.note) return; UI.note = null; clearTimeout(lineSay.t); $('#prompt').classList.remove('note'); }
 function setCap(msg) { UI.cap = msg; noteOff(); lineSet(msg); }   /* what is happening now */
@@ -304,7 +304,7 @@ function renderStrip() {   /* whose turn, and the seasons as a road: each season
     seg.appendChild(h('em', { text: '+' + VB.PHASE_BONUS[i] })); road.appendChild(seg);
   }
   tt.appendChild(road);
-  if (FG.explains() && !G.over && mine) tt.appendChild(h('button.stripb', { type: 'button', id: 'knowB', text: 'I know this', 'aria-label': 'I know this: stop explaining', onclick: function () { if (!tvOpen() && !UI.busy) FG.know(); } }));
+  if (FG.explains() && !G.over && mine) tt.appendChild(h('button.stripb', { type: 'button', id: 'knowB', text: 'I know this', 'aria-label': 'I know this: go to the next stage', onclick: function () { if (!tvOpen() && !UI.busy) FG.know(); } }));
   else if (!FG.explains() && !sideOn() && !lesson()) tt.appendChild(h('button.stripb', { type: 'button', id: 'planB', text: 'Plan', onclick: function () { GX.show('scored'); } }));
   o.appendChild(tt);
 }
@@ -325,7 +325,7 @@ function renderMarket() {
     var gd = h('div.stgoods' + (litBy('ship', function (m) { return m.v === d; }).length ? '.glow' : ''), { id: 'gs-' + d }); G.goodsAt[d].forEach(function (g) { gd.appendChild(crateEl(g)); });
     if (gd.classList.contains('glow')) { gd.setAttribute('role', 'button'); gd.setAttribute('tabindex', '0'); gd.setAttribute('aria-label', 'Load goods from stall ' + d); }
     if (G.crests) G.crests[d].forEach(function (no) { hd.insertBefore(h('button.crb' + (mt && legalNow().some(function (m) { return m.k === 'crest' && m.id === no && !m.w; }) ? '.glow' : ''), { type: 'button', id: 'cr-' + no, 'aria-label': 'Crest: ' + VB.CRESTS[no][1], onclick: function (e) { if (row && !st.classList.contains('open')) return; e.stopPropagation(); tapCrest(d, no); } }, [crestEl(no, sideOn() ? 34 : 22)]), null); });
-    gd.addEventListener('click', function (e) { if (!litBy('ship', function (m) { return m.v === d; }).length) return; e.stopPropagation(); doMove({ k: 'ship', v: d }); });
+    gd.addEventListener('click', function (e) { if (!litBy('ship', function (m) { return m.v === d; }).length) { if (FG.what('goods') && G.goodsAt[d].length && !row) { e.stopPropagation(); lineSay(FG.what('goods')); } return; } e.stopPropagation(); doMove({ k: 'ship', v: d }); });
     hd.appendChild(gd); st.appendChild(hd);
     var tl = h('div.sttiles');
     G.depots[d].forEach(function (t, k) {
@@ -501,7 +501,7 @@ function renderSide() {   /* laptop: the rival's own table, then my plan */
     bd.appendChild(hv); bx.appendChild(bd); sd.appendChild(bx); renderEstate(mini, s, S);
     if (p.road) { var rr = h('button.road8.his', { type: 'button', 'aria-label': 'His road', onclick: function () { roadCard(s); } }); for (var ri = p.roadN; ri < Math.min(p.roadN + 5, p.road.length * 3); ri++) rr.appendChild(roadSpace(p, ri, s)); bx.appendChild(rr); }
   }
-  sd.appendChild(planEl(UI.view));
+  sd.appendChild(FG.side() || planEl(UI.view));
 }
 function renderPlanWindow() {
   var b = $('#scorebody'); if (!b) return; b.innerHTML = ''; b.appendChild(planEl(UI.view));
@@ -547,6 +547,7 @@ function tapMarket(d, k) {
   if (lg.length && lg[0].k === 'lay') { UI.lay = UI.lay ? null : { v: d, slot: k }; return render(); }
   if (lg.length) { touch(); return doMove(lg[0]); }
   if (myTurn() && inHand()) return lineSay(pend() ? 'Not this one: only the lit tiles are free.' : 'Stall ' + d + ': ' + needNote(d, 'take'));
+  if (FG.what(t.t)) return lineSay(FG.what(t.t));
   var M = myTurn() ? legalNow().filter(function (m) { return m.k === 'take' && m.v === d && m.slot === k; }) : [];
   showTile(t, optionsFor(M, 'Take'), M.length ? null : myTurn() ? needNote(d, 'take') : null);
 }
@@ -588,7 +589,7 @@ function whyNot(ci) {   /* a refused space says its reason */
 }
 function tapGoods(g) {
   var lg = litBy('sell', function (m) { return m.v === g; }); if (lg.length) { touch(); return doMove(lg[0]); }
-  if (myTurn() && inHand()) return lineSay(VB.GOODS[g] + ': ' + needNote(g, 'sell'));
+  if (myTurn() && inHand()) return lineSay(VB.GOODS[g] + ': ' + needNote(g, 'sell')); if (FG.what('goods')) return lineSay(FG.what('goods'));
   var p = dockSeat(), n = p.goods[g] || 0, M = myTurn() ? legalNow().filter(function (m) { return m.k === 'sell' && m.v === g; }) : [];
   card(VB.GOODS[g], [h('h2', { text: n + ' ' + VB.GOODS[g] }), h('p', { text: 'A ' + g + ' sells them all: ' + VB.saleVP(G, p, n) + ' points and ' + VB.saleSilver(G, p, n) + ' silver' + (p.know.saleWk ? ' and 1 worker.' : '.') })].concat(M.length ? [] : [h('p.tip', { text: needNote(g, 'sell') })]), optionsFor(M, 'Sell'));
 }
@@ -599,12 +600,13 @@ function tapDie(i) {
 function tapSilver() {
   if (!myTurn() || shownSeat() !== UI.view) return; if (UI.die === 's') { UI.die = null; UI.look = null; return render(); }
   var p = me(), c = VB.blackCost(p);
+  if (!canBuy() && FG.what('silver')) return lineSay(FG.what('silver'));
   if (!canBuy()) return lineSay(G.noBlack ? 'Silver: 1 point each at the end.' : pend() ? 'First the free action, or skip it.' : p.bought ? 'You already bought a tile this turn.' : 'The back lane costs ' + c + ' silver, you have ' + p.silver + '.');
   touch(); UI.sel = null; UI.bump = {}; UI.die = 's'; sfx('coin'); render();
 }
 function tapWorkers() {
   var m = litBy('workers')[0]; if (m && myTurn()) { touch(); return doMove(m); }
-  if (myTurn()) lineSay('Workers turn a die: take a die, then touch + or \u2212.');
+  if (myTurn()) lineSay(FG.what('workers') || 'Workers turn a die: take a die, then touch + or \u2212.');
 }
 function showSeat(s) {
   if (sideOn() && G.n > 1) { UI.seen2 = s; return render(); }
@@ -662,13 +664,13 @@ function doMove(m) {
   if (!m || UI.busy) return Promise.resolve(); var mine = UI.moveSeq = (UI.moveSeq || 0) + 1; gateOff(); popsOff(); noteOff(); UI.ring = null;
   var s = VB.actor(G), waited = !!G.wait, riv = !isHuman(s); if (!riv) UI.last = null;
   var src = srcFor(m, s), vp0 = G.P.map(function (p) { return p.vp; }), parts = [], won = { n: 0, why: [] }, prevCell = UI.lastCell, sold = !riv && m.k === 'sell' ? [] : null, ord0 = nextFirst();
-  if (m.k === 'end') UI.undo = []; else if (!riv && !lesson()) (UI.undo = UI.undo || []).push({ g: JSON.stringify(G), u: JSON.stringify({ bump: UI.bump, chain: UI.chain, lastCell: UI.lastCell, die: UI.die }) });
+  if (m.k === 'end') UI.undo = []; else if (!riv && !lesson()) (UI.undo = UI.undo || []).push({ g: JSON.stringify(G), u: JSON.stringify({ bump: UI.bump, chain: UI.chain, lastCell: UI.lastCell, die: UI.die, first: UI.first }) });
   /* two equal dice are one entry in the engine: the die I hold is the one that turns over */
   var want = !riv && typeof m.die === 'number' && typeof UI.die === 'number' && UI.die !== m.die ? UI.die : null, hadPend = !!pend();
   var said = m.k === 'end' || m.k === 'skip' ? '' : describe(m, s).replace(/^You (\w+?)s\b/, 'You $1'), r = VB.performMove(G, m); if (!r.ok) { if (UI.undo) UI.undo.pop(); sfx('bad'); lineSay('That does not fit there.'); render(); return Promise.resolve(); }
   if (want != null) G.P[s].used = [G.P[s].used[1], G.P[s].used[0]];
   r.ev.forEach(function (ev) { if (ev.e === 'score') srcAdd(ev.p, ev.why, ev.n); });
-  if (!riv && UI.first) FG.after(m);
+  if (UI.first) FG.after(m, r.ev);
   if (typeof m.die === 'number') { delete UI.bump[want != null ? want : m.die]; UI.die = null; } if (m.k === 'buy') UI.die = null; if (m.k === 'end') { UI.bump = {}; UI.die = null; }
   UI.busy = true; UI.sel = null; UI.lay = null; UI.askOff = -1; if (!riv) UI.look = null; if (/^(otake|oplace)$/.test(m.k)) UI.orch = 1; else if (m.k === 'place' || m.k === 'end') UI.orch = 0;
   if (m.k === 'end') UI.chain = 0; else if (m.k !== 'discard' && m.k !== 'skip') UI.chain = hadPend ? UI.chain + 1 : 1;
@@ -747,9 +749,10 @@ function onTurnChange() {   /* what happens to the table between turns, one thin
   else if (G.turn % G.n === 0 && G.ti === 0) {
     var gd = G.goodsAt[G.white], crate = gd && gd.length ? gd[gd.length - 1] : 0;
     if (G.round === 0 && G.phase > 0) {
-      q.push(function () { UI.across = null; render(); if (FG.explains()) return FG.stageEnd(); if (still()) return; return seasonCard(G.phase - 1); });
+      q.push(function () { UI.across = null; render(); if (FG.over()) return FG.stageEnd(); if (still()) return; return seasonCard(G.phase - 1); });
       q.push(function () { snapSeason(); });
-    } else if (crate && !UI.quick) q.push(function () { return tell(G.lost ? 'Round ' + (G.round + 1) + ': ' + VB.GOODS[crate] + ' comes to stall ' + G.white + ', a tile leaves stall ' + G.lost.v + '.' : 'Round ' + (G.round + 1) + ': the white die brings ' + VB.GOODS[crate] + ' to stall ' + G.white + '.', ['wdie', 'gs-' + G.white]); });
+    } else if (FG.over()) q.push(function () { UI.across = null; return FG.stageEnd(); });
+    else if (crate && !UI.quick) q.push(function () { return tell(G.lost ? 'Round ' + (G.round + 1) + ': ' + VB.GOODS[crate] + ' comes to stall ' + G.white + ', a tile leaves stall ' + G.lost.v + '.' : 'Round ' + (G.round + 1) + ': the white die brings ' + VB.GOODS[crate] + ' to stall ' + G.white + '.', ['wdie', 'gs-' + G.white]); });
   }
   if (!G.over && isHuman(a) && UI.lastHuman !== a && G.seats.filter(function (s) { return s.human; }).length > 1) q.push(function () { return tell('Pass the device to ' + G.seats[a].name + '.', null, true); });
   return q.reduce(function (pr, f) { return pr.then(function () { if (ok()) return f(); }); }, Promise.resolve()).then(function () {
@@ -762,7 +765,7 @@ function onTurnChange() {   /* what happens to the table between turns, one thin
 function schedule() {
   clearTimeout(UI.aiT); if (!G || G.over || UI.busy || UI.replay || tvOpen() || (window.GXR && GXR.isOpen())) return;
   if (isHuman(VB.actor(G))) return;
-  UI.aiT = setTimeout(function () { if (window.GXR && GXR.isOpen() || UI.busy || !G || G.over || isHuman(VB.actor(G))) return; aiPlay(UI.first ? VB.FIRST.rival(G) : VB.aiMove(G)); }, UI.fast ? 5 : UI.quick ? 60 : 180);
+  UI.aiT = setTimeout(function () { if (window.GXR && GXR.isOpen() || UI.busy || !G || G.over || isHuman(VB.actor(G))) return; aiPlay(UI.first ? FG.rival() : VB.aiMove(G)); }, UI.fast ? 5 : UI.quick ? 60 : 180);
 }
 
 /* ---------------- game start / end ---------------- */
@@ -803,9 +806,9 @@ function showResult() {
   hero.appendChild(h('ul.hl', {}, hl.map(function (x) { return h('li', { text: x[0] + ' ' + x[1] }); }))); c.appendChild(hero);
   var dl = decided(); if (dl) c.appendChild(h('p.decided', { text: dl }));
   tb.appendChild(h('tr', {}, [''].concat(G.rank.map(function (s) { return G.seats[s].name; })).map(function (x) { return h('th', { text: x }); })));
-  SRC_ORDER.forEach(function (k) { if (!SR.some(function (o) { return o[k] > 0; })) return; tb.appendChild(h('tr', {}, [h('td', { text: SRC_LBL[k] })].concat(SR.map(function (o) { return h('td', { text: String(o[k] || 0) }); })))); });
+  SRC_ORDER.forEach(function (k) { if (!SR.some(function (o) { return o[k] > 0; })) return; tb.appendChild(h('tr', {}, [h('td', {}, [document.createTextNode(SRC_LBL[k]), FG.rowWhy(k) ? h('span.rwhy', { text: FG.rowWhy(k) }) : null])].concat(SR.map(function (o) { return h('td', { text: String(o[k] || 0) }); })))); });
   tb.appendChild(h('tr.tot', {}, [h('td', { text: 'Total' })].concat(G.rank.map(function (s) { return h('td', { text: String(G.P[s].vp) }); }))));
-  var det = h('details.det', {}, [h('summary', { text: 'All points' })]); det.appendChild(tb); countUp(tb); c.appendChild(det);
+  var det = h('details.det', {}, [h('summary', { text: 'All points' })]); if (UI.first) det.open = true; det.appendChild(tb); countUp(tb); c.appendChild(det);
   { var vline = G.solo ? (won ? VSTORY.soloWin : VSTORY.soloLose) : UI.camp ? null : marginLine(won); if (vline) c.appendChild(h('p.voice', { text: vline })); }
   var cd = null; try { cd = UI.camp && GXC.active(); } catch (e) { }
   if (cd) {   /* journey: which goal decided the stop and which of the others were met */
@@ -816,11 +819,11 @@ function showResult() {
   }
   var ac = h('div.acts', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-top:10px' });
   if (cd) ac.appendChild(h('button.btn', { type: 'button', id: 'campfin', text: 'Go on', onclick: function () { rs.hidden = true; try { GXC.finish(G); } catch (e) { console.error(e); } } }));
-  else if (UI.first) ac.appendChild(h('button.btn', { type: 'button', id: 'fullB', text: 'Play: a new game', onclick: FG.full }));
+  else if (UI.first) ac.appendChild(h('button.btn', { type: 'button', id: 'fullB', text: 'Play the full game', onclick: FG.full }));
   else ac.appendChild(h('button.btn', { type: 'button', id: 'again', text: 'Play again', onclick: function () { startGame(Object.assign({}, UI.lastOpts)); } }));
   ac.appendChild(h('button.btn.alt', { type: 'button', id: 'lookB', text: 'Look at the board', onclick: function () { rs.hidden = true; } }));
   if (!UI.camp) ac.appendChild(h('button.btn.alt', { type: 'button', id: 'titleB', text: 'Menu', onclick: showTitle }));
-  c.appendChild(ac); rs.appendChild(c); rs.hidden = false; try { artApply(rs); } catch (e) { }
+  if (UI.first) ac.classList.add('firstacts'); c.appendChild(ac); rs.appendChild(c); rs.hidden = false; try { artApply(rs); } catch (e) { }
   try { if (!UI.camp && !UI.first && window.GNS && GNS.result) GNS.result({ game: 'vale-of-banners', mode: 'quick', won: won, score: G.P[0].vp }); } catch (e) { }
 }
 
@@ -833,7 +836,7 @@ function showTitle() {
   var c = h('div.tcard'), known = FG.done(), mid = FG.saved();
   c.appendChild(h('h1', { text: 'Vale of Banners' }));
   c.appendChild(h('p.sub', { text: 'You are the steward of an estate. Close its fields before your neighbour does. Most points after five seasons wins.' }));
-  c.appendChild(h('button.btn' + (known ? '.sec' : '.big'), { type: 'button', id: 'tutB', 'data-a': 'tut', text: mid ? 'Go on with the first game' : 'First game', onclick: FG.resume }));
+  c.appendChild(h('button.btn' + (known ? '.sec' : '.big'), { type: 'button', id: 'tutB', 'data-a': 'tut', text: mid ? 'Go on: first game, stage ' + mid.f.stage + ' of ' + FG.STAGES : 'First game: learn in ' + FG.STAGES + ' stages', onclick: FG.resume }));
   c.appendChild(h('button.btn' + (known ? '.big' : '.sec'), { type: 'button', id: 'quickB', 'data-a': 'start', html: 'Play the full game<small>' + boxLine() + '</small>', onclick: showSetup }));
   if (hasSave()) c.appendChild(h('button.btn.alt', { type: 'button', id: 'resumeB', text: 'Continue saved game', onclick: resume }));
   c.appendChild(h('button.btn.alt', { type: 'button', id: 'storyB', html: 'Journey<small>' + VBJ.line() + '</small>', onclick: VBJ.open }));
@@ -912,7 +915,7 @@ function drawers() {
   try {
     GX.settings({
       id: 'setd', title: 'Menu',
-      menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['Lessons', function () { GX.close(); lessonsOpen(); }], ['Boxes and cards', function () { GX.close(); BXP.open(); }],
+      menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['Practise one rule', function () { GX.close(); lessonsOpen(); }], ['Boxes and cards', function () { GX.close(); BXP.open(); }],
         ['New game', function () { GX.close(); if (UI.camp && GXC.active()) startGame(Object.assign({}, UI.lastOpts)); else if (UI.first) FG.start(); else startGame(Object.assign({}, UI.lastOpts)); }, !!(G && !G.over)],
         ['Leave', function () { GX.close(); showTitle(); }]]; },
       sound: function (S) {
@@ -958,7 +961,7 @@ function lessonsOpen() { if (window.VBLESSONS) VBLESSONS.open(); }
 /* live goals of the stop: chips over the dock (journey only), with counters; the stop's own rule stands beside them */
 var GSHORT = { won: 'Win', sales: 'Sold', land: 'Built', score: 'Score', chain: 'Chain', regions: 'Fields', margin: 'Lead', winSales: 'Sold', winChain: 'Chain' };
 function goalChips() {
-  var d = null, box = $('#docktitle'); try { d = UI.camp && GXC.active(); } catch (e) { } box.innerHTML = ''; $('#dock').classList.toggle('hasgoals', !!d); if (!d) return;
+  var d = null, box = $('#docktitle'); try { d = UI.camp && GXC.active(); } catch (e) { } box.innerHTML = ''; $('#dock').classList.toggle('hasgoals', !!d || !!UI.first); if (UI.first) return FG.chips(box); if (!d) return;
   var M = VBJ.metrics(G); VBJ.ruleShort(G).forEach(function (r) { box.appendChild(h('span.gchip.rule', { title: 'Holds for everybody: ' + d.stop.new, text: r })); });
   d.stars.forEach(function (s, i) {
     var t = s.test, k = { winSales: 'sales', winChain: 'chain' }[t.k] || t.k, ok = k !== t.k ? M[k] >= t.v && M.margin > 0 : t.k === 'won' ? M.margin > 0 : VBJ.testOk(t, M);

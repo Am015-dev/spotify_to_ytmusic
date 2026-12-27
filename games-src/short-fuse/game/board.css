@@ -16,8 +16,8 @@
 #tb .trk{grid-template-columns:repeat(6,21px);grid-auto-rows:20px;gap:2px}
 #tb #track .cn12{width:21px;min-width:0;height:20px;border-radius:10px;border:0;background:#4a4138;color:#fff;font-weight:700;font-size:14px!important;line-height:20px}
 #tb #track .cn12.done{background:#1f7a33}
-#spop{position:absolute;left:0;top:0;transform:translateX(-50%);z-index:21;opacity:1;min-width:70px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#1f7a33;color:#fff;height:42px;margin-top:2px;display:grid;place-items:center;animation:none}
-#spop b{font-weight:800;font-size:22px;line-height:1;color:#fff;text-shadow:none}
+#spop{position:absolute;left:0;top:0;transform:translateX(-50%);z-index:21;opacity:1;min-width:70px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#1f7a33;color:#fff;height:20px;top:auto;bottom:3px;display:grid;place-items:center;animation:none}
+#spop b{font-weight:800;font-size:16px;line-height:1;color:#fff;text-shadow:none}
 #spop.bad{background:#b3140c}#spop.bad b{color:#fff}
 #spop.on{animation:none}
 /* the one line: who acts and what to do, or what just happened */
@@ -296,3 +296,9 @@ html:not(.lesson) #tb #crew:not(.two):not(.scroll):not(.zm){justify-content:safe
 .bkmap span.wr{border-right:4px solid #e0553a}.bkmap span.wb{border-bottom:4px solid #e0553a}
 /* a big screen has room: the number track, the count and the gear strip grow with the wires */
 @media (min-width:1500px) and (min-height:850px){#track{zoom:1.6}#cutc{zoom:1.25}}
+#tb .fz .mlc{position:absolute;right:38px;bottom:0;font-size:12px;line-height:14px;font-weight:700;color:var(--cream);white-space:nowrap;text-shadow:0 0 3px #000}
+@media (min-width:900px){#tb .fz .mlc{font-size:16px;line-height:18px}}
+/* the title stands once, on the title page's own bar; the line under Play is read on a busy picture */
+body:has(#start:not([hidden])) .gx-bar h1{visibility:hidden}
+#start .xon{width:fit-content;margin-inline:auto;padding:4px 12px;border-radius:8px;background:var(--panel);color:var(--cream);font-size:16px;font-weight:700;text-shadow:none}
+#start .more .xon{background:none}

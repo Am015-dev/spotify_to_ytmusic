@@ -1,4 +1,4 @@
-/* ?look=3d, part 2: the scene, the figures and the camera. Drawing only: it reads G and UI and never changes a rule. The camera looks down at one
+/* The 3D look, part 2: the scene, the figures and the camera. Drawing only: it reads G and UI and never changes a rule. The camera looks down at one
    fixed angle without perspective, so the flat map's own pan, zoom, taps, rings and point badges (ui.js drawMap) fit on top: only its heights shrink by VK.
    A picture is drawn when something changed; while nothing moves, nothing is computed. */
 var VALE3D = (function () {
@@ -42,7 +42,7 @@ var VALE3D = (function () {
     for (var k = 4; k >= 0; k--) { var d = 34 - k * .75; o.card([x, y + .6 + FWD[1] * d, z + 5 + FWD[2] * d], W, H, LEAN, uv, k ? .2 : 1); }
   }
   function signs(o, x, z, y, list) {
-    var n = list.length, r = n === 1 ? 15 : n === 2 ? 13 : 11.6, off = n === 1 ? [[0, 0]] : n === 2 ? [[-14, 0], [14, 0]] : [[-12.6, 8], [12.6, 8], [0, -13]];
+    var n = list.length, r = n === 1 ? 15 : n === 2 ? 13 : 12.9, off = n === 1 ? [[0, 0]] : n === 2 ? [[-14, 0], [14, 0]] : [[-13.4, 7.5], [13.4, 7.5], [0, -14]];
     list.forEach(function (a, i) { var k = WM.ANI.indexOf(a), uv = [k * CW / AX, 0, (k + 1) * CW / AX, CW / AY], h = 2 * r; for (var j = 3; j >= 0; j--) { var d = 26 - j * .9; o.card([x + off[i][0], y + FWD[1] * d, z + (off[i][1] / SQ) + r * SQ + FWD[2] * d], h, h, Math.PI / 2 - TILT, uv, j ? .32 : 1); } });
   }
   function guest(o, foot, x, X, Z) { var y = Math.max.apply(null, x.t.map(function (t) { return CO.LEVEL[t]; })) + .5; if (x.tok) figure(o, foot, x.tok, X, Z, y); else if (!x.way) signs(o, X, Z, y, x.a); }
@@ -51,7 +51,8 @@ var VALE3D = (function () {
   function build() {
     var bd = $('#board'), cv = document.createElement('canvas'), r; cv.id = 'vale3d'; cv.setAttribute('aria-hidden', 'true');
     try { r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { dead = true; return false; }
-    cv.addEventListener('webglcontextlost', function (e) { if (!S || S.cv !== cv) return; e.preventDefault(); dead = true; leave(); if (G) render(); });
+    cv.addEventListener('webglcontextlost', function (e) { if (!S || S.cv !== cv) return; e.preventDefault(); if (window.GXL3) GXL3.lost(); dead = true; leave(); if (G) render(); });
+    cv.removeAttribute('data-engine');   /* three's own mark; the scenarios read it as a number of the game */
     bd.insertBefore(cv, $('#map')); r.setClearColor(0, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false;
     var sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 4000), sun = new THREE.DirectionalLight('#fff3d8', 2.5), sky = new THREE.HemisphereLight('#f4f8ff', '#cdb48c', 1.75), t = sun.target;
     sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = .6; sun.shadow.radius = 3; sc.add(sun, t, sky);
@@ -92,13 +93,13 @@ var VALE3D = (function () {
   }
   // the rings of the map (its classes say which), laid on the land: over the hills, under the animals
   function marks(env) {
-    var L = [], sum = !!$('#map .pvring:not(.brk)');
+    var L = [], sum = !!$('#map .pvring:not(.brk)'), ask = !!$('#map .hx.tgt');
     $$('#map .hx, #map .ghost').forEach(function (e) {
       var c = e.getAttribute('data-c'), has = function (k) { return e.classList.contains(k); }, x = env[c]; if (!x) return;
       if (e.querySelector('.nwr')) L.push([c, '#1f5f8f', 5, 34]);
       if (has('pvlit') || sum && has('ghost')) L.push([c, '#2f6b36', 3.4, 36]);
       if (has('pvbrk')) L.push([c, '#a83a2a', 3.4, 36, [[0, .24], [.36, .6], [.72, .96]]]);
-      if (has('lit')) L.push([c, '#fffdf0', 4, 34]);
+      if (has('lit') && !ask) L.push([c, '#2f6b36', 3.4, 36]);   // what just scored; not while the line asks for a ringed tile: then only the tiles to tap have rings
       if (has('tgt')) L.push([c, '#fffdf0', 8.4, 34]);   // a ring that asks to be tapped has a white edge, a keystone's rim a dark one
       if (has('tgt') || has('ghost')) L.push([c, '#f0a412', 4.2, has('ghost') && !has('tgt') ? 38 : 34]);
     });
@@ -122,7 +123,7 @@ var VALE3D = (function () {
     g.position.y = lift; g.rotation.y = 0; if (S.grow) S.grow.scale.y = 1; if (S.up) { S.up.position.y = 0; }
     if (m) { var k = Math.max(0, Math.min(1, (now - m.t0) / m.ms)), e = 1 - Math.pow(1 - k, 3); g.position.y = lift + m.from * (1 - e) + (m.turn ? Math.sin(k * Math.PI) * 9 : 0); g.rotation.y = -m.turn * (1 - e); if (m.rise && S.grow) S.grow.scale.y = Math.max(.05, k < .35 ? .05 : 1 - Math.pow(1 - (k - .35) / .65, 3)); if (S.up && m.hop) S.up.position.y = m.hop * (1 - k * k); if (S.up && m.turn) S.up.rotation.y = -g.rotation.y; if (k < 1) more = true; else S.move = null; S.r.shadowMap.needsUpdate = true; }
     if (S.up && !m) S.up.rotation.y = 0;
-    var t0 = performance.now(); S.r.render(S.sc, S.cam); S.ms = performance.now() - t0; S.calls = S.r.info.render.calls; S.tris = S.r.info.render.triangles; if (more) ask();
+    var t0 = performance.now(); S.r.render(S.sc, S.cam); S.ms = performance.now() - t0; if (window.GXL3) GXL3.frame(); S.calls = S.r.info.render.calls; S.tris = S.r.info.render.triangles; if (more) ask();
   }
 
   // ---------- small pictures of the same land: the tiles in the market and in my hand, the rival's valley beside mine, my finished valley in the result window
@@ -159,15 +160,17 @@ var VALE3D = (function () {
     parts.forEach(function (x, i) { var X = (i - (parts.length - 1) / 2) * 23; out += x.t ? '<polygon points="' + poly(X, 12, 11, [0, 1, 2, 3, 4, 5]) + '" fill="' + TER_FLAT[x.t] + '" stroke="' + TER_BAND[x.t] + '" stroke-width="2.4"/><g transform="translate(' + (X - 7.2) + ',4.4) scale(.6)">' + (x.t === 'meadow' ? WHEAT : TER_PAT[x.t]) + '</g>' : tokenSvg(x.a, X, 12, 11, ' sm'); });
     return out + '</g>';
   }
-  var css = document.createElement('style'); css.textContent = '#vale3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.wm3d #map .hit3{fill:transparent}.wm3d #map .spot,.wm3d #map .spot.hov,.wm3d #map .plot{fill:transparent;stroke:none}.wm3d #map.dimtok .hx:not(.tgt){opacity:1}.wm3d #map .ring,.wm3d #map .gring,.wm3d #map .nwr,.wm3d #map .pvring{stroke:none}.vfin svg{display:block;margin:6px auto 2px;width:100%;height:min(24vh,300px)}.pvb.spot3 text{font:800 21px var(--font);fill:var(--ink);stroke:#f7f8e6;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.pvb.spot3.dn text{fill:var(--go)}'; document.head.appendChild(css);
+  var css = document.createElement('style'); css.textContent = '#vale3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.wm3d #map .hit3{fill:transparent}.wm3d #map .spot,.wm3d #map .spot.hov,.wm3d #map .plot{fill:transparent;stroke:none}.wm3d #map.dimtok .hx:not(.tgt){opacity:1}.wm3d #map .ring,.wm3d #map .gring,.wm3d #map .nwr,.wm3d #map .pvring{stroke:none}.vfin svg{display:block;margin:6px auto 2px;width:100%;height:min(24vh,300px)}@media(max-width:700px){.vfin{order:9}}.pvb.spot3 text{font:800 21px var(--font);fill:var(--ink);stroke:#f7f8e6;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.pvb.spot3.dn text{fill:var(--go)}'; document.head.appendChild(css);
   return {
     ready: function () { return !dead && $('#start').hidden && (S || build()); },   // asked by drawMap: true = the country is drawn here
     tile: function (x, y) { return '<polygon class="hit3" points="' + poly(x, y, SZ - 1, [0, 1, 2, 3, 4, 5]) + '"/>'; },
-    badge: badge, pic: pic, rival: rival, finished: finished, lay: function () { if (S) lay(); }, view: view, leave: leave, S: function () { return S; },
+    badge: badge, pic: pic, rival: rival, finished: finished, lay: function () { if (S) lay(); }, view: view, leave: leave, off: function () { leave(); dead = true; if (G) render(); }, S: function () { return S; },
     stats: function () { return S && { calls: S.calls, tris: S.tris, ms: S.ms, q: S.q, builds: S.builds, geo: S.r.info.memory.geometries, tex: S.r.info.memory.textures }; }
   };
 })();
 (function () {
+  if (window.GXL3 && !GXL3.may()) return;
+  if (window.GXL3) GXL3.run(function () { VALE3D.off(); }, function () { var s = VALE3D.S(); return !!(s && s.move); });
   new MutationObserver(function () { if (!$('#start').hidden) VALE3D.leave(); }).observe($('#start'), { attributes: true, attributeFilter: ['hidden'] });
   addEventListener('pagehide', function () { VALE3D.leave(); }); addEventListener('pageshow', function (e) { if (e.persisted && G) render(); });
   VALE = VALE3D; if (G && $('#start').hidden) { render(); fitView(true, true); }

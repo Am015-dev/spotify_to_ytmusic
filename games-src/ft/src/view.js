@@ -38,9 +38,12 @@ function people(m,hand){const n={};for(const c of m)n[c]=(n[c]||0)+1;const tot=m
 const sortP=a=>a.slice().sort((x,y)=>TRIBES.indexOf(x)-TRIBES.indexOf(y));
 function tileIn(t,L){const own=owner(t),mv=G.move,hand=mv&&mv.at===t.i?mv.hand:[];const s=SIGNS[t.k];
   const built=pic('token-palace').repeat(t.pal>2?1:t.pal)+(t.pal>2?`<b>${t.pal}</b>`:'')+pic('token-palm').repeat(t.palm>2?1:t.palm)+(t.palm>2?`<b>${t.palm}</b>`:'');
+  // the way on the screen from the tile the move starts on to this one: only direct neighbours get an arrow
+  let arr='';if(mv&&mv.at!=null&&mv.at!==t.i&&me()&&L.lit.has(t.i)&&(L.sel==null||L.sel===t.i)){const o=slots(),C=cols(),pos=i=>[o.indexOf(i)%C,Math.floor(o.indexOf(i)/C)];const [fx,fy]=pos(mv.at),[tx,ty]=pos(t.i),dx=tx-fx,dy=ty-fy;
+    const d=Math.abs(dx)+Math.abs(dy)!==1?'':dx===1?'r':dx===-1?'l':dy===1?'d':'u';if(d)arr=`<svg class="arr arr-${d}" viewBox="0 0 128 128" aria-hidden="true"><path d="M64 10L116 70H84V116H44V70H12Z"/></svg>`}
   return `<img class="land" src="media/tile-${t.k}.webp" alt="">${t.wish?`<span class="does wish">${wishIcon(t.wish)}<b>${WISHES[t.wish].g}</b></span>`:s?`<span class="does">${s()}</span>`:''}${t.block?'':`<b class="val">${t.v}</b>`}
    <span class="ppl" data-n="${Math.min(7,t.m.length+hand.length)}">${people(sortP(t.m),sortP(hand))}</span>
-   ${own!=null?`<img class="own" src="media/token-${t.tent!=null?'tent':'camel'}-${own}.webp" alt="">`:''}${built?`<span class="built">${built}</span>`:''}`}
+   ${own!=null&&t.tent==null&&!t.m.length&&!hand.length?`<i class="own cam" aria-hidden="true"><i></i></i>`:own!=null?`<img class="own" src="media/token-${t.tent!=null?'tent':'camel'}-${own}.webp" alt="">`:''}${built?`<span class="built">${built}</span>`:''}${arr}`}
 function tileSay(t){const o=owner(t),n=handCounts(t.m);return `${TILEDEF[t.k].n}, ${t.v} points. ${Object.keys(n).map(c=>nPeople(n[c],c)).join(', ')||'Nobody here'}.${o!=null?' Held by '+P(o).nm+'.':''}${t.wish?` Wish card ${WISHES[t.wish].n}: ${WISHES[t.wish].x} ${WISHES[t.wish].g} coins.`:''}`}
 function cols(){const a=Math.max(G.W,G.H),b=Math.min(G.W,G.H);return UI.mode==='ph'?b:a}
 // the engine's grid is W wide; a tall screen shows it turned, neighbours stay neighbours

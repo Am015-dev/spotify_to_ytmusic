@@ -1,8 +1,7 @@
-/* ?look=3d: the island as a real little island in a moving sea (trial, off by default). This little piece is all that every player loads:
-   it fetches models/isle3d.js (three + land3d.js + isle3d.js, joined by build.py) only when the address asks for it.
-   No WebGL, or the file does not come: today's table stays as it is. */
+/* On the laptop 3D is the normal look: the island as a real little island in the sea; the phone keeps the drawn island. The shared decision and all ways out stand in
+   shell/gx-look3d.js; DEFAULT_3D = false makes it a trial behind ?look=3d again, true gives it to the phone too.
+   This little piece is all that every player loads: models/isle3d.js (three + land3d.js + isle3d.js, joined by build.py) is fetched through GXL3. */
 (function () { 'use strict';
-  if (new URLSearchParams(location.search).get('look') !== '3d') return;
-  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
-  var s = document.createElement('script'); s.src = 'models/isle3d.js?v=@V@'; s.async = true; document.head.appendChild(s);
+  var DEFAULT_3D = 'laptop';
+  GXL3.start({ id: 'shipwreck-isle', on: DEFAULT_3D, src: 'models/isle3d.js?v=@V@' });
 })();

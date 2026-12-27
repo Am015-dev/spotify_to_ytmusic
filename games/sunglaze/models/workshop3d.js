@@ -64,8 +64,8 @@ function wsPaintFloor(S,o){const q=o.k,c=mkCanvas(Math.round(o.r.w*q),Math.round
   for(let i=0;i<W*H/50;i++){x.fillStyle=R()<.5?'rgba(255,240,220,.09)':'rgba(40,25,15,.12)';x.fillRect(R()*W,R()*H,1+R()*3,1+R()*2)}
   for(const r of o.cells){const X=r.x-o.r.x-1,Y=r.y-o.r.y-1;if(S.im.floor)x.drawImage(S.im.floor,X,Y,r.w+2,r.h+2);else{x.fillStyle='#e3a99c';x.fillRect(X,Y,r.w+2,r.h+2)}x.fillStyle='rgba(255,240,230,.42)';x.fillRect(X+r.w*.13,Y+r.w*.13,r.w*.76+2,r.h*.76+2)}return c}
 
-/* ?look=3d, part 2: the workshop at play. It watches the page's own table (BF, ui9.js), puts a real tile where the page has one, and takes over
-   three pictures of ui9.js: bfFly, bfDrop and bfFlip (a tile on its way). It never writes G or BF. Lost context, no WebGL: wsOff() gives today's view back. */
+/* The 3D look, part 2: the workshop at play. It watches the page's own table (BF, ui9.js), puts a real tile where the page has one, and takes over
+   three pictures of ui9.js: bfFly, bfDrop and bfFlip (a tile on its way). It never writes G or BF. Lost context, no WebGL: wsStop() gives today's view back for good. */
 const WS3={on:false,S:null,dirty:true,geoKey:'',objs:[],raf:0,t:0,last:0,img:null,ps:[],calm:false,drag:null,over:-1};
 const WSCSS=`
 html.ws3 #bf{background:#8b715b!important}html.ws3 #bf::before{display:none}
@@ -84,7 +84,7 @@ html.ws3 #bf .bf-row.dim{opacity:1}html.ws3 #bf .bf-row.dim .bf-rack{background:
 html.ws3 #bf .bf-floor{margin-top:15px;background:none}html.ws3 #bf .bf-fll{color:#fff3dc;text-shadow:0 1px 2px #2a170b,0 0 6px #2a170b}
 html.ws3 #bf .bf-floor.ok .bf-fl{box-shadow:0 0 0 2.5px #ff9a76}
 html.ws3 #bf .bf-floor .bf-c>span{background:none}
-html.ws3 #bf .bf-c em{color:#0f4f23!important;text-shadow:none;inset:auto -5px 0 auto;min-width:22px;height:19px;font-size:14px!important;line-height:19px;background:#fffdf4;border-radius:7px;box-shadow:0 1px 3px rgba(40,20,0,.45)}html.ws3.bf-wide #bf .bf-c em{min-width:30px;height:25px;font-size:18px!important}html.ws3 #bf .bf-c em.soon{opacity:1}
+html.ws3 #bf .bf-c em{color:#0f4f23!important;text-shadow:none;inset:auto 2px 2px auto;min-width:22px;height:19px;font-size:14px!important;line-height:19px;background:#fffdf4;border-radius:7px;box-shadow:0 1px 3px rgba(40,20,0,.45)}html.ws3.bf-wide #bf .bf-c em{min-width:30px;height:25px;font-size:18px!important}html.ws3 #bf .bf-c em.soon{opacity:1}
 html.ws3 #bf .bf-c.tgt2{box-shadow:inset 0 0 0 3px #2f8a4a}
 html.ws3 #bf .bf-riv{background:none;box-shadow:none}html.ws3 #bf .bf-riv .rv-bd{background:none;box-shadow:none}
 html.ws3 #bf .bf-pl{top:0!important;bottom:auto!important;margin-top:-17px!important}
@@ -98,9 +98,9 @@ function wsLoad(){if(WS3.img)return Promise.resolve();const f={plate:'kiln-disc'
   return Promise.all(Object.entries(f).map(([k,v])=>wsPic('media/'+v+'.webp').then(i=>WS3.img[k]=i)))}
 function wsInst(S,g,m,n,cast){const i=new THREE.InstancedMesh(g,m,n);i.count=0;i.frustumCulled=false;i.castShadow=!!cast;i.receiveShadow=true;i.instanceMatrix.setUsage(THREE.DynamicDrawUsage);i.setColorAt(0,new THREE.Color(1,1,1));S.scene.add(i);return i}
 function wsOn(){if(WS3.on||!BF.root)return;let r;const cv=document.createElement('canvas');cv.id='ws3';cv.setAttribute('aria-hidden','true');
-  try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){WS3.dead=true;return}
+  try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){WS3.dead=true;GXL3.lost();return}
   const S=WS3.S={r,cv,im:WS3.img,scene:new THREE.Scene(),cam:new THREE.PerspectiveCamera(),aniso:Math.min(8,r.capabilities.getMaxAnisotropy())};
-  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(WS3.S===S){WS3.dead=true;wsOff()}});
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(WS3.S===S)wsStop(true)});
   r.info.autoReset=false;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.NoToneMapping;S.scene.background=new THREE.Color(0x5a4636);
   S.env=wsEnv(r);S.scene.environment=S.env.texture;
   S.scene.add(new THREE.HemisphereLight(0xf4f1ee,0xb08a68,1.15));const sun=S.sun=new THREE.DirectionalLight(0xffe4bd,2.0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=1.2;sun.shadow.radius=2.2;S.scene.add(sun,sun.target);
@@ -126,6 +126,7 @@ function wsOn(){if(WS3.on||!BF.root)return;let r;const cv=document.createElement
 // everything goes: textures, buffers, the canvas and its context
 function wsOff(){const S=WS3.S;if(!S)return;WS3.on=false;WS3.S=null;cancelAnimationFrame(WS3.raf);WS3.raf=0;WS3.mo.disconnect();document.documentElement.classList.remove('ws3');
   for(const o of WS3.objs)if(o.fly)o.fly.end();WS3.objs=[];WS3.ps=[];S.scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)o.geometry.dispose();for(const m of [].concat(o.material||[])){for(const k of ['map','normalMap','roughnessMap'])if(m[k])m[k].dispose();m.dispose()}});S.env.dispose();S.r.dispose();try{S.r.forceContextLoss()}catch(e){}S.cv.remove();try{bfDraw()}catch(e){}}
+function wsStop(lost){if(lost)GXL3.lost();WS3.dead=true;wsOff()}
 function wsWake(){if(WS3.on&&!WS3.raf){WS3.last=performance.now();WS3.raf=requestAnimationFrame(wsFrame)}}
 const wsBox=e=>{const r=e.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}};
 // ---------- the room: planes, bench, boards, floor, laid under the page's own places ----------
@@ -252,7 +253,7 @@ function wsDraw(){const S=WS3.S,V=wsTmp.M?wsTmp:Object.assign(wsTmp,{M:new THREE
   S.r.info.reset();S.r.render(S.scene,S.cam)}
 function wsFrame(){WS3.raf=0;if(!WS3.on)return;const n=performance.now(),dt=Math.min(.25,Math.max(.001,(n-WS3.last)/1000));WS3.last=n;
   if(!G||BF.root.classList.contains('empty')){wsOff();return}
-  try{if(WS3.dirty){WS3.dirty=false;wsSync()}const busy=wsStep(dt);if(WS3.S.A)wsDraw();if(busy||WS3.dirty||BF.dg&&BF.dg.on)WS3.raf=requestAnimationFrame(wsFrame)}catch(e){console.error(e);WS3.dead=true;wsOff()}}
+  try{if(WS3.dirty){WS3.dirty=false;wsSync()}const busy=wsStep(dt);if(WS3.S.A){wsDraw();GXL3.frame()}if(busy||WS3.dirty||BF.dg&&BF.dg.on)WS3.raf=requestAnimationFrame(wsFrame)}catch(e){console.error(e);wsStop(true)}}
 WS3.info=()=>{const S=WS3.S;return S?{calls:S.r.info.render.calls,tris:S.r.info.render.triangles,tex:S.r.info.memory.textures,geo:S.r.info.memory.geometries,objs:WS3.objs.length,pr:S.r.getPixelRatio()}:null};
 // ---------- hooks: the pictures of ui9.js that show a tile on its way, and a little more room on a wide screen ----------
 {const st=document.createElement('style');st.textContent=WSCSS;document.head.appendChild(st);
@@ -267,10 +268,11 @@ WS3.info=()=>{const S=WS3.S;return S?{calls:S.r.info.render.calls,tris:S.r.info.
    if(e.pointerType!=='touch'&&UI.sel){const r=e.target.closest&&e.target.closest('.bf-me [data-bfrow]'),v=r?+r.dataset.bfrow:-1;if(v!==WS3.over){WS3.over=v;WS3.dirty=true;wsWake()}}});
  addEventListener('resize',()=>{WS3.dirty=true;wsWake()});addEventListener('pagehide',()=>wsOff());
  // the workshop opens with a game and closes with it
- const look=()=>{if(WS3.dead)return;const want=!!G&&BF.on&&!BF.root.hidden&&!BF.root.classList.contains('empty')&&!UI.modal;if(want&&!WS3.on&&!WS3.loading){WS3.loading=true;wsLoad().then(()=>{WS3.loading=false;wsOn()})}};
+ GXL3.run(()=>wsStop(),()=>wsBusyPage()||WS3.objs.some(o=>o.fly)||!!(BF.dg&&BF.dg.on));
+ const look=()=>{if(WS3.dead||!GXL3.may())return;const want=!!G&&BF.on&&!BF.root.hidden&&!BF.root.classList.contains('empty')&&!UI.modal;if(want&&!WS3.on&&!WS3.loading){WS3.loading=true;wsLoad().then(()=>{WS3.loading=false;if(GXL3.may())wsOn()})}};
  const _wr=bfRender;bfRender=function(){const r=_wr.apply(this,arguments);look();return r};look()}
 
-/* The Sun Palace as a model (?look=3d): the facade of journey-map.js in relief. Walls stand before the hills, roofs and ledges before the walls, every arch is a
+/* The Sun Palace as a model (3D look): the facade of journey-map.js in relief. Walls stand before the hills, roofs and ledges before the walls, every arch is a
    niche, won tiles lie glazed in it, the great sun is a raised disc. Drawn ONCE for every opening of the map; numbers, faces, the lit stop and every tap stay as
    they are. No WebGL or any fault: the drawn palace stays. */
 (function () { 'use strict';
@@ -311,6 +313,6 @@ WS3.info=()=>{const S=WS3.S;return S?{calls:S.r.info.render.calls,tris:S.r.info.
     if (kept === key && url) return lay(svg, url);
     Promise.all([raster(colours(svg), w, h), raster(height(svg), w, h)]).then(function (c) { if (me !== turn || !svg.isConnected) return; var R = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }), o; try { R.outputColorSpace = THREE.LinearSRGBColorSpace; R.setPixelRatio(1); o = lit(R, c[0], c[1], (vb.width > 700 ? 34 : 15) * k, .3); } finally { R.dispose(); R.forceContextLoss(); }
       return new Promise(function (ok) { o.toBlob(ok, 'image/webp', .94); }).then(function (f) { if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(f); kept = key; if (me === turn && svg.isConnected) lay(svg, url); }); }).catch(function (e) { console.warn('palace stays drawn:', e); }); }
-  function look() { var s = document.getElementById('jmap'); if (s && !s.dataset.m3) { s.dataset.m3 = 1; raise(s); } }
+  function look() { var s = document.getElementById('jmap'); if (s && !s.dataset.m3 && GXL3.may()) { s.dataset.m3 = 1; raise(s); } }
   new MutationObserver(look).observe(document.body, { childList: true, subtree: true }); look();
 })();
