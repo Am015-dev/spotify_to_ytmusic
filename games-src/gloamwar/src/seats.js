@@ -55,7 +55,7 @@ SEATS.PAGES = [
   { id: 'players', title: 'Three and four players', blocks: [
     ['line', 'The rules stay the same. Each player holds some nations and champions; the computer plays the empty places.'],
     ['line', '<b>Golden City</b>: Golden City, Monks. <b>Thrakans</b>: Thrakans, Anatol, Smiths.'], ['line', '<b>Night Throne</b>: the Throne, Marshal, Voice, all new riders. <b>Dark Lamp</b>: the Cult, the Corsairs, the Hierophant.'],
-    ['heading', 'The leading player'], ['line', 'He changes every round. He decides about the relic, the guide, the hunt dice and the watch tiles of his side.'],
+    ['heading', 'The leading player'], ['line', 'He changes every round. He decides about the relic, the guide, the Watch dice and the watch tiles of his side.'],
     ['heading', 'Order'], ['line', 'The other Empire player, the other Court player, the leading Empire player, the leading Court player. And again.']] },
   { id: 'players-2', title: 'Four hands, one side', blocks: [
     ['line', 'Round 1: one card from each deck for each player. Later one card, from a deck of your choice. You hold 4 cards at most.'], ['line', 'After drawing, both players of a side may swap one card, unseen.'],

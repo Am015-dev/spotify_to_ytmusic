@@ -11,7 +11,7 @@ const lazy = n => [HERE, ...fs.readdirSync(GAMES)].map(d => path.join(GAMES, d, 
 const html = {};   // slug -> the built page the test asked for
 async function fit(page) {
   if (page.__3d) return; page.__3d = true; pages++; let seen = false; await page.exposeFunction('__saw3d', () => { if (!seen) { seen = true; stood++; } }).catch(() => { });
-  await page.addInitScript(() => { const t = setInterval(() => { if (document.querySelector('.l3c,.l3d,.est3,.l3,.look3d,.v3,.wh3-on') && window.__saw3d) { clearInterval(t); window.__saw3d(); } }, 200); }).catch(() => { });
+  await page.addInitScript(() => { const t = setInterval(() => { if (document.querySelector('.l3c,.l3d,.est3,.l3,.look3d,.v3,.wh3-on,.sea3,.i3') && window.__saw3d) { clearInterval(t); window.__saw3d(); } }, 200); }).catch(() => { });
   const go = page.goto.bind(page); page.goto = async (u, o) => { await page.route(/\/models\/(\w+3d)\.js/, r => r.fulfill({ contentType: 'text/javascript', path: lazy(new URL(r.request().url()).pathname.split('/').pop()) })); if (u.startsWith('file:')) { const [f, q] = u.split('?'), file = fileURLToPath(f), slug = SLUG[path.basename(file)] || path.basename(file, '.html'); html[slug] = file; const b = await server(); await page.route(b + '/' + slug + '/?*', r => r.fulfill({ contentType: 'text/html', body: fs.readFileSync(html[slug], 'utf8') })); u = b + '/' + slug + '/?' + (q || ''); }
     const x = new URL(u); if (!x.searchParams.has('look')) x.searchParams.set('look', process.env.LOOK || '3d'); return go(x.href, o); };
 }

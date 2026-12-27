@@ -48,6 +48,7 @@
   #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile .wht-hexpic { display: none; }
   #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile b { grid-area: 1 / 1; } #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile .wht-tsize { grid-area: 2 / 1; }
   #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile .wht-tcost { grid-area: 1 / 2 / 3 / 3; }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile .wht-tdesc { display: none; } #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile:has(.wht-tdesc) b { grid-area: 1 / 1 / 3 / 2; align-self: center; white-space: normal; }   /* no room for the note: the line above says it when the tile is picked */
   .gx-drawer.on.wht-lifted { bottom: 3vh !important; max-height: 94vh; } .gx-drawer.on.wht-lifted .wh-zoom .wh-card.wh-big .wh-cart { flex-basis: 250px; height: 250px; }
   .gx-drawer.on.wht-lifted .wht-foot { padding: 6px 16px 8px; } .gx-drawer.on.wht-lifted .wht-ask { margin-bottom: 4px; }
 }
@@ -75,3 +76,21 @@
 .wh-zoom .wh-card.wh-big { height: auto !important; max-height: none !important; aspect-ratio: auto !important; flex: 0 0 auto; }
 .wh-zoom .wh-card.wh-big .wh-cart { max-height: 32vh; }
 #wht.wht-pc .wht-dock:not(:has(.wht-choicecard)) > .wht-purse.wht-withx { flex-direction: column; width: 60px; flex: 0 0 60px; height: auto; gap: 3px; }
+
+/* laptop, late game: the five action cards never shrink under 44 px (picture, name, number); what does not fit below them scrolls */
+#wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts { min-height: 270px !important; }
+#wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-slot { min-height: 44px !important; }
+#wht.wht-pc:not(.wht-sl) .wht-right > .wht-top { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+@media (max-height: 899px) {   /* a small laptop: the market's six cards are lower, so money stays on screen under them */
+  #wht.wht-pc:not(.wht-sl):not(.wht-evon) .wht-right > .wht-dock { flex: 1 0 auto; max-height: 45%; overflow-y: auto; }
+  #wht.wht-pc:not(.wht-sl) .wht-right:has(> .wht-top .wht-dslot) > .wht-acts { gap: 4px; min-height: 254px !important; padding-top: 6px; padding-bottom: 4px; }
+  #wht.wht-pc.wht-displive:not(.wht-sl):not(.wht-evon) { grid-template-columns: clamp(300px, 27vw, 380px) minmax(0, 1fr) 316px !important; }
+  #wht.wht-pc.wht-displive:not(.wht-sl) .wht-right > .wht-acts { flex: 0 0 auto; gap: 3px; min-height: 0 !important; padding-top: 3px; padding-bottom: 3px; }
+  #wht.wht-pc.wht-displive:not(.wht-sl) .wht-right > .wht-acts .wht-slot { flex: 0 0 44px; height: 44px; }
+  #wht.wht-pc.wht-displive:not(.wht-sl) .wht-right > .wht-top .wht-disp { grid-template-columns: repeat(3, 1fr); --ch: 86px; }
+  #wht.wht-pc.wht-displive:not(.wht-sl) .wht-right > .wht-top .wht-disp .wht-card .wht-cpic { height: 30px !important; }
+  #wht.wht-pc.wht-displive:not(.wht-sl) .wht-right > .wht-top .wht-disp .wht-card .wht-cname { top: 30px !important; bottom: 18px !important; }
+}
+/* phone: money, X-tokens, the X-token button and the secret goals are one row, also at 375 wide */
+#wht.wht-ph .wht-dock:has(> .wht-goalb:not([hidden])) > .wht-tray { flex: 1 1 0; min-width: 0; }
+@media (max-width: 389px) { #wht.wht-ph .wht-dock:has(> .wht-goalb:not([hidden])) > .wht-tray .wht-tok small { display: none; } }

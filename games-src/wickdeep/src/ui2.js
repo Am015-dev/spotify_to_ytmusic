@@ -438,7 +438,7 @@ function foeWords(type, mc) {
   var all = E.parse(mc.a), els = all.filter(function (a) { return a.t === 'infuse'; }), low = function (t) { return t.charAt(0).toLowerCase() + t.slice(1); };
   return all.filter(function (a) { return a.t !== 'infuse'; }).map(function (a) {
     if (a.t === 'move') return n.mv != null && n.mv + a.v > 0 ? (a.jump ? 'jumps ' : 'walks ') + (n.mv + a.v) : 'stays put';
-    if (a.t === 'atk') { var d = function (s) { return Math.max(0, s.atk + a.v); }; return low(actText(Object.assign({}, a, { rel: 0, v: nor || !el ? d(n) + (elt && d(el) !== d(n) ? ' (elite ' + d(el) + ')' : '') : d(el) }), true).txt).replace(/^attack /, 'hits for ').replace(/ · range (\d)/, ' from $1 away').replace(/ · /g, ', '); }
+    if (a.t === 'atk') { var d = function (s) { return Math.max(0, s.atk + a.v); }; return low(actText(Object.assign({}, a, { rel: 0, v: nor || !el ? d(n) + (elt && d(el) !== d(n) ? ' (elite ' + d(el) + ')' : '') : d(el) }), true).txt).replace(/^attack /, 'hits for ').replace(/^hits for 0(?! \()/, 'hits weakly: 0 before the luck card').replace(/ · range (\d)/, ' from $1 away').replace(/ · /g, ', '); }
     if (a.t === 'special') return D.BOSS[type].sp[a.v - 1].text;
     var t = actText(a, true); return low(String(t.txt || t.tag || ''));
   }).concat(els.length ? ['makes ' + (els.length > 5 ? 'every element' : els.map(function (a) { return a.e === 'any' ? 'an element' : D.EL_NAME[a.e]; }).join(', '))] : []).filter(Boolean).join(', then ');
@@ -616,7 +616,9 @@ async function playEv(e) {
       var cards = [e.mod].concat(e.other ? [e.other] : []);
       cards.forEach(function (set, si) { set.forEach(function (x) { var mm = modHTML(x), d = document.createElement('div'); d.className = 'mod ' + mm.cls + (si === 1 ? ' off' : ''); d.innerHTML = mm.t + '<small>' + (si === 0 ? (e.adv ? 'kept: better' : e.dis ? (e.near ? 'too close: worse' : 'kept: worse') : '') : 'not used') + '</small>'; mc.appendChild(d); }); });
       var lab = document.createElement('div'); lab.className = 'modlab'; var mv0 = cards[0].map(function (x) { return modHTML(x).t; }).join(' ');
-var sum = e.base + (e.x2 ? ' × 2' : cards[0].filter(function (x) { return x !== 'x2' && x !== 'null' && +x; }).map(function (x) { return (+x < 0 ? ' − ' : ' + ') + Math.abs(+x); }).join('')) + (e.sh ? ' − shield ' + e.sh : '');
+var pv = e.pv == null ? e.base : e.pv, up = e.base - pv, sum = pv + (up ? (up < 0 ? ' − ' : ' + ') + Math.abs(up) : '');   // the printed attack, then what added to it
+if (e.x2 && up) sum = '(' + sum + ')';
+sum += (e.x2 ? ' × 2' : cards[0].filter(function (x) { return x !== 'x2' && x !== 'null' && +x; }).map(function (x) { return (+x < 0 ? ' − ' : ' + ') + Math.abs(+x); }).join('')) + (e.sh ? ' − shield ' + e.sh : '');
       lab.textContent = e.nul ? 'Miss' : (sum === String(e.base) ? '' : sum + ' = ') + e.dmg + ' damage'; mc.appendChild(lab);
       amdShown(e);
       sfx(e.x2 ? 'crit' : e.nul ? 'miss' : 'hit');
@@ -626,7 +628,7 @@ var sum = e.base + (e.x2 ? ' × 2' : cards[0].filter(function (x) { return x !==
       var ts = toScreen(tg.pos), as = toScreen(at.pos), ranged = E.dist(at.pos, tg.pos) > 1;
       FX.play(ranged ? 'impact' : 'slash', ts.x, ts.y, ranged ? { angle: Math.atan2(ts.y - as.y, ts.x - as.x) } : { facing: ts.x >= as.x ? 1 : -1 });
       WDFeel.hit(ts.x, ts.y, { crit: !!e.x2, miss: !!e.nul, img: sprite(figTile(tg), figTint(tg)), big: tg.kind === 'boss' ? 1.45 : 1 });
-      logLine(figName(at) + ' hits ' + figName(tg) + ': ' + e.base + ' ' + cards[0].map(function (x) { return modHTML(x).t; }).join(' ') + ' → ' + (e.nul ? 'miss' : e.dmg));
+      logLine(figName(at) + ' hits ' + figName(tg) + ': ' + mv0 + ' → ' + lab.textContent);
       await hold(1500);
       mc.hidden = true;
       return;
