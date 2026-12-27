@@ -5,4 +5,4 @@
 7 fixed: one glass line in the first normal game; "Add a ringed gem" only when one is ringed; one colour is matched without asking; 4+ jewels fold into one pile (laptop).
 8 fixed: two texts now say what content/x2.json says. NOTE: engine still refuses gold for Glass hook and works Double seal once a turn (rules unchanged).
 Checks: test/newcomer.js (new), rules, glass rules, learn walk, 3D phone: ok. 136 scenarios pass, 8 fail the same on the published page; golden test fails on untouched code too.
-Not run: hint.js (over 10 minutes; engine and AI unchanged). Live 3D file is rebuilt at the next deploy.
+Not run: hint.js (stopped, too slow). Not seen on screen: the one-colour auto match and the glass line. Live 3D file is rebuilt at the next deploy.

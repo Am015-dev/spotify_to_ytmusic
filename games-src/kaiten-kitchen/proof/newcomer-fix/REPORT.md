@@ -3,5 +3,5 @@
 4 fixed: trays and score table stay clear; the stage window opens from a "Stage result" button (a skipped stage still opens it at once).
 5 fixed: on the laptop my dishes start at the left; "Last moves" drops its oldest lines instead of being cut.
 6 no fault. 7 not tested by the newcomer, not a fault, not tested here.
-Checks: newcomer-test.js (new), first-test, rules-test, first-ui-test (4 sizes): ok. Scenarios: 65 pass; the failures are the same list on the untouched code (plain build lacks the deploy's font step).
+Checks: newcomer-test.js (new), first-test, rules-test, first-ui-test (4 sizes): ok. Scenarios: 65 pass; the failures are the same list on the untouched code (my guess: the plain build lacks a font step the deploy adds).
 Phone 402x724 and laptop 2048x1085 looked at, also ?look=3d.
