@@ -10,7 +10,7 @@ const BXP = (() => {
   // rule lines of the rules book: page id and the blocks a..b of it
   const rules = (id, a, b) => PG[id].slice(a || 0, b).filter(x => x[0] !== 'table' && x[0] !== 'example').map(x => x[0] === 'row' ? [x[2], clean(x[3])] : [x[0] === 'note' ? 'Note' : 'Rule', clean(x[1])]);
   const R = (...l) => [].concat(...l.map(a => rules(...a)));
-  const NAME = { meeple: 'follower', champ: 'large follower', mason: 'mason', hog: 'hog', abbot: 'abbot', reeve: 'reeve', cart: 'cart', granary: 'granary', shepherd: 'shepherd', showmaster: 'showmaster', shadow: 'shadow helper' };
+  const NAME = { meeple: 'follower', champ: 'large follower', mason: 'mason', hog: 'hog', abbot: 'abbot', reeve: 'reeve', cart: 'cart', granary: 'granary', shepherd: 'shepherd', showmaster: 'showmaster', shadow: 'shadow helper', guard: 'guard' };
   // one figure per colour (PNAMES from..to), n of each
   const figs = (k, from, to, n, y) => [].concat(...PNAMES.slice(from, to).map((c, i) => { const s = from + i, id = `f:${k}:${s}`; TOK[id] = () => ({ n: `${c} ${NAME[k]}`, ty: 'Figure', pic: pcHtml(k, s), y: y() }); return rep(id, n || 1); }));
   const tok = (id, n, name, ty, pic, y) => { TOK[id] = () => ({ n: name, ty, pic: typeof pic === 'function' ? pic() : xpSvg(pic), y: typeof y === 'function' ? y() : [['Rule', y]] }); return rep(id, n); };
@@ -19,29 +19,32 @@ const BXP = (() => {
   const RULE = {};   // set -> the rule lines every tile of it carries
   const tiles = (sets, note) => { const ids = []; sets.forEach(s => SETS[s].forEach(i => ids.push(...rep('t:' + i, TT[i].c || 1)))); return g('t', 'Tiles', ids, note); };
   function tileCard(i) {
-    const d = TT[i], sd = e => list(e.map(x => SIDE[x])), x = [];
+    const d = TT[i], sd = e => list(e.map(x => SIDE[x])), x = [], y0 = [];
     d.C.forEach(c => x.push(`Town on the ${sd(c.e)} side${c.e.length > 1 ? 's' : ''}${c.p ? ', with a banner' : ''}${c.g ? ', with ' + c.g : ''}.`));
     d.R.forEach(c => x.push(c.e.length > 1 ? `Road from ${list(c.e.map(q => SIDE[q]))}.` : `Road to the ${sd(c.e)} side.`));
     if ((d.V || []).length) x.push('A river runs on this tile.');
-    if (d.mon) x.push('A priory or abbey stands here.');
+    if (d.yard || d.crag) { x.push(d.yard ? 'A graveyard.' : 'An old castle.'); y0.push(...rules('fog', d.yard ? 5 : 6, d.yard ? 6 : 7)); } else if (d.mon) x.push('A priory or abbey stands here.');
+    if (d.fog) x.push(`Fog on the ${sd(d.fog)} side${d.fog.length > 1 ? 's' : ''}.`);
+    if (d.half) { const L = { C: 'town', R: 'road', F: 'field' }; x.length = 0; x.push(`North: ${L[d.e[0]]}. West: ${L[d.e[3]]}. Long side: ${L[d.hd]}.`); if (d.C.some(c => c.p)) x.push('With a banner.'); if (d.mon) x.push('A priory stands here.'); if (d.hx) x.push(d.hx === 'hi' ? 'Dealt only with the hills box.' : 'Dealt only with field signs.');
+      if (d.hill) x.push('A hill: one unseen tile goes under it.'); if (d.vin) x.push('A vineyard: 3 more for a finished priory beside it.'); if (d.shp) x.push('Three sheep: 3 more when the flock is driven home.'); if (d.sign) x.push('A sign: you name town, road or field.'); }
     if (d.gar) x.push('A herb garden.');
     if (!x.length) x.push(d.F.length ? 'Open field.' : 'A start board or special square.');
     const y = [];
-    if (d.mon) y.push(...rules('priory', 0, 1));
+    if (y0.length) y.push(...y0); else if (d.mon) y.push(...rules('priory', 0, 1));
     if (d.gar) y.push(...rules('priory', 2, 3));
     if (d.R.length) y.push(...rules('score', 0, 1));
     if (d.C.length) y.push(...rules('score', 1, 2));
     if (!y.length) y.push(...rules('farm', 0, 1));
     if (d.set === 'wy') { if (d.vol) y.push(...rules('wyrm', 0, 1)); if (d.wyr) y.push(...rules('wyrm', 1)); if (d.lady != null) y.push(...rules('lady', 0, 1)); if (d.gate) y.push(...rules('lady', 1, 2)); }
     else y.push(...(RULE[d.set] ? RULE[d.set]() : []));
-    return { n: d.n, ty: d.c ? 'Land tile' : 'Start board square', pic: tileSvg(i, 0), x: x.join(' '), y };
+    return { n: d.n, ty: d.set === 'mp' ? 'Printed on the sheet' : d.half ? 'Half tile' : d.c ? 'Land tile' : 'Start board square', pic: tileSvg(i, 0), x: x.join(' '), y };
   }
   const card = id => id[0] === 't' ? tileCard(+id.slice(2)) : TOK[id]();
   Object.assign(RULE, {
     river: () => R(['river', 0, 5]), r2: () => R(['river', 4]), ic: () => R(['taverns']), tb: () => R(['merchants']), kr: () => R(['crown']), tw: () => R(['towers']), ab: () => R(['abbey', 1]), sp: () => R(['bridge'], ['keep'], ['bazaar']),
     hi: () => R(['shepherd'], ['hills']), ci: () => R(['circus'], ['acrobats']), sg: () => R(['small1', 0, 2]), sk: () => R(['small1', 0, 2]), sh: () => R(['small1', 2, 4]), fe: () => R(['small1', 4]), cs: () => R(['small2', 0, 1]), c2: () => R(['small2', 0, 2]),
     go: () => R(['small3', 0, 3]), fl: () => R(['small3', 3]), mg: () => R(['small4', 0, 2]), wr: () => R(['small4', 2]), rb: () => R(['small5']), sc: () => R(['small6']), fr: () => R(['small7']), tr: () => R(['small9']), ri: () => R(['small10']), si: () => R(['small11']), tu: () => R(['small12']),
-    lo: () => R(['small13']), mo: () => R(['small14']), m2: () => R(['small14']), pl: () => R(['small16']), wf: () => R(['wheel']), sl: () => R(['fair']), da: () => R(['festival']), be: () => R(['wagers']), cp: () => R(['capital']), fm: () => R(['market']) });
+    lo: () => R(['small13']), mo: () => R(['small14']), m2: () => R(['small14']), pl: () => R(['small16']), wf: () => R(['wheel']), sl: () => R(['fair']), da: () => R(['festival']), be: () => R(['wagers']), hf: () => R(['half', 1, 4]), gh: () => R(['fog', 1, 3]), mp: () => R(['sheet', 1, 5]), cp: () => R(['capital']), fm: () => R(['market']) });
   const SHORT = { base: 'Land, roads, towns, priories and followers.', x1: '12 river tiles start the valley.', x2: 'Taverns, basilicas and a sixth colour.', x3: 'Goods, mason and hog.' };
   const fol = () => R(['follow', 0, 4]);
   // every box: id, name, switch (setup key), printed pieces, groups, words
@@ -89,7 +92,7 @@ const BXP = (() => {
       return [tiles(['hi']), g('s', 'Flock tokens', [].concat(...Object.keys(n).map(v => tok('s:' + v, n[v], +v ? v + ' sheep' : 'Wolf', 'Flock token', +v ? 'sheep' : 'wolf', () => R(['shepherd']))))), g('f', 'Shepherds', figs('shepherd', 0, 6, 1, () => R(['shepherd'])))]; }, { p: 'The cloth bag for the flock tokens is not counted: the computer draws.' }],
     ['x35', 'Famous monasteries (first set)', 'mo', 6, () => [tiles(['mo'])]],
     ['x36', 'Famous monasteries (second set)', 'm2', 6, () => [tiles(['m2'])]],
-    ['x37', 'Half tiles', 0, 24, () => [], { say: 'Not in the game yet', p: 'Two triangle tiles share one square. That needs a new kind of board, which is not built.' }],
+    ['x37', 'Half tiles', 'hf', 24, () => [tiles(['hf'])]],
     ['x38', 'City festival promo', 0, 3, () => [], { say: 'Not in the game yet', p: 'The only tile pictures found are of a different set, the yearly fair tiles. Not settled yet.' }],
     ['x39', 'Fair promo tile', 0, 1, () => [], { say: 'Not in the game yet', p: 'A single tile that we do not have.' }],
     ['x40', 'Lookout towers', 'lo', 12, () => [tiles(['lo'])]],
@@ -98,12 +101,16 @@ const BXP = (() => {
     ['x42', 'Fair-city markets', 0, 8, () => [], { say: 'Not in the game yet', p: 'The double tiles are on record, how they lie together at the start is not.' }],
     ['x43', 'Orchards', 'tr', 30, () => [tiles(['tr']), g('o', 'Fruit tokens', [].concat(...[1, 2, 3, 4, 5, 6].map(f => [].concat(...STOCK.fruit.map(v => tok(`q:${f}:${v}`, 1, `${['Blue','Orange','Red','Black','Green','Yellow'][f-1]} fruit, worth ${v}`, 'Fruit token', 'fruit' + f, () => R(['small9'])))))))]],
     ['x44', 'Toll houses', 0, 16, () => [], { say: 'Not in the game yet', p: '10 tiles and 6 toll houses. Their rules need a way of play that is not built.' }],
-    ['x45', 'Country maps', 0, 30, () => [], { say: 'Not in the game yet', p: 'Map sheets and 30 markers. The maps need another board; how many maps there are is not public.' }],
+    ['x45', 'Country map', 'mp', 52, () => [g('m', 'Map sheet', tok('o:sheet', 1, 'The sheet', '157 squares', () => mapSheet(), () => R(['sheet']))),
+      g('t', 'Printed towns', MAPA.town.map(([q]) => 't:' + TT.findIndex(d => d.id === q))),
+      g('l', 'Links over the border', MAPA.link.map(([q]) => 't:' + TT.findIndex(d => d.id === q)))], { p: 'The sheets are sold one by one, and this is the first. The others are missing, and so are the 30 markers for a second way to play: how many of them are worth 1 or 2 is not public.' }],
     ['x46', 'Peasant risings', 'ri', 12, () => [tiles(['ri'])]],
     ['x47', 'Gift cards', 'gi', 25, () => [g('c', 'Cards', [].concat(...GIFTK.map(k => tok('w:' + k, STOCK.gifts, GIFT_NAME[k], 'Gift card', 'giftbox', GIFT_TXT[k]))))]],
     ['x48', 'Way markers', 'si', 12, () => [tiles(['si'])]],
     ['x49', 'Wagers', 'be', 46, () => [tiles(['be']), g('c', 'Chips', [].concat(...CHIPS.map((c, j) => [].concat(...PNAMES.map((nm, i) => tok(`z:${j}:${i}`, 1, `${nm} chip ${c.n.join(' or ')}${c.plus ? ' or more' : ''}`, 'Betting chip', () => `<span style="color:${PCOL[i]}">${xpSvg('chip').replace(/>4<\/text>/, '>' + c.n.join('/') + (c.plus ? '+' : '') + '</text>')}</span>`, () => R(['wagers'])))))))]],
-    ['x50', 'Fog and ghosts', 0, 105, () => [], { say: 'Not in the game yet', p: 'A game of its own: 60 tiles, 30 guards and 15 ghosts. Its faces are not public.' }],
+    ['x50', 'Fog and ghosts', 'gh', 106, () => [g('t', 'Tiles', SETS.gh.filter(i => TT[i].c).map(i => 't:' + i)),
+      g('s', 'Start tile', tok('o:ruin', 1, 'The ruin', 'Large start tile, four squares', () => `<svg viewBox="0 0 200 200" aria-hidden="true">${[['00', 0, 0], ['10', 100, 0], ['01', 0, 100], ['11', 100, 100]].map(([q, x, y]) => `<g transform="translate(${x} ${y})">${tileSVG(TT.findIndex(d => d.id === 'GH_' + q))}</g>`).join('')}</svg>`, () => R(['fog', 0, 1]))),
+      g('f', 'Guards', figs('guard', 0, 6, STOCK.gh[1] + STOCK.gh[2], () => R(['fog', 0, 1], ['fog', 3, 4]))), g('g', 'Ghosts', tok('o:ghost', STOCK.gh[3], 'Ghost', 'Figure', 'ghost', () => R(['fog', 2, 5])))], { p: 'It can also be played as a game against the fog, all together. That way to play is not in the game.' }],
     ['x51', 'Other promo tiles and regional sets', 0, 0, () => [], { say: 'Not in the game yet', p: 'Small promos after 2014. No open, complete list exists, so they cannot be counted.' }]];
   const desc = (id, k) => SHORT[id] || ((XPBOX.find(q => q.k === k) || {}).t || { r2: 'A river that forks.' }[k] || (id === 'x13' ? 'Repeats of two other boxes.' : 'Not in the game.'));
   const boxes = DEF.map(([b, n, k, book, groups, o]) => Object.assign({ b, n, d: desc(b, k), k: k ? [k] : null, book, what: 'tiles and pieces', inL: b === 'base' ? 'always in' : 'missing', inT: b === 'base' ? 'always on the table' : 'not in the game', groups: () => groups().filter(q => q.ids.length) }, o || {}));

@@ -18,12 +18,12 @@ const BXP=(function(){
    {b:'wick',n:'Menace gauge',k:['wick'],off:['wick2','wmix'],d:'Sets of 1s and 2s raise your menace. Take a tile at 3, 6 and 10.',cards:()=>Object.keys(WTILES).concat(Object.keys(WTILES2)),mon:[],what:'tile sides',p:'10 tiles with two sides, the gauge, one counter for each monster. The second sides are a choice under Options'},
    {b:'mask',n:'Masks and challenges',k:['mask'],d:'Challenge the monster that stays in the city for its mask.',cards:()=>CHAL.map(c=>'x:'+c.k),mon:[],p:'6 masks'},
    {b:'ring',n:'Suplexor',k:['m10'],d:'The four-armed star of the ring.',cards:()=>[],mon:[19],evo:1,p:''},
-   {b:'late',n:'Four more monsters',k:['m11'],d:'Sicklehop, Brickbite, Redmane and Ampwyrm, each with 8 secret powers.',cards:()=>[],mon:[20,21,22,23],evo:1,p:''},
+   {b:'late',n:'Eight more monsters',k:['m11'],d:'Sicklehop, Brickbite, Redrock, Ampbot and four more, each with 8 secret powers.',cards:()=>[],mon:[20,21,22,23,24,25,26,27],evo:1,p:''},
    {b:'gift',n:'Gift cards',k:['gift'],d:'Eleven more power cards of the first year.',cards:()=>GIFTDECK,mon:[],p:''},
    {b:'orig',n:'Origin cards',k:['orig'],d:'Fourteen power cards marked with a ringed star.',cards:()=>ORIGDECK,mon:[],p:''},
    {b:'tour',n:'Later single cards',k:['tour'],d:'Four power cards, each given away on its own.',cards:()=>TOURDECK,mon:[],p:''},
    {b:'stray',n:'Stray gifts',k:['gift3','gift2'],d:'Eight single power cards, each once given away. Wild Mutation needs Secret powers.',cards:()=>GIFTDECK3.concat('gf_draw'),mon:[],p:''}];
-  const BOOK={base:66,xp:48,evo:72,cost:28,cult:8,tower:9,curse:33,bers:9,baby:8,wick:20,mask:18,orig:14,tour:4,ring:8,late:32,gift:11,stray:8};
+  const BOOK={base:66,xp:48,evo:72,cost:28,cult:8,tower:9,curse:33,bers:9,baby:8,wick:20,mask:18,orig:14,tour:4,ring:8,late:64,gift:11,stray:8};
   const B=k=>BOX.find(b=>b.b===k),EXB=BOX.slice(1);
   const evoMons=b=>b.evo===1?b.mon:b.evo||[];
   const evos=m=>evoDeckOf(m).filter(e=>EVO[e]&&!EVO[e].own);

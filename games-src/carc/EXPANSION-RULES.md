@@ -358,13 +358,13 @@ Pieces: Monastery tiles: 6.
 - [combination, LIST] With x17/x12: An abbot monastery never counts as finished (no keep pay, no duel)
 
 ## x37: Half tiles (2014)
-Pieces: Triangle tiles, magazine set: 12; Triangle tiles, shop set: 12 (the 2020 sheet of the publisher has both, 4 of them with signs of other boxes).
+Pieces: Triangle tiles, magazine set: 12; Triangle tiles, shop set: 12 (the 2020 sheet of the publisher has both, 4 of them with signs of other boxes). Switch hf, test half-test.js.
 
-- [adds, BOOK] Set-up: Each player draws 3 triangles and keeps them face down (or picks them in reverse order)
-- [replaces, BOOK] Draw a tile: Instead you may play one of your triangles: a short side must continue the land; the long side only against another triangle, never against a square tile
-- [adds, BOOK] Follower: On the new triangle, or on the triangle beside it in the same square
-- [exception, BOOK] Priory: A square with one triangle counts as a full square; two triangles in one square count once
-- [decision] Not built: two tiles in one square need a second layer in the board grid, in every rule that looks at a neighbour. That is a rebuild of the engine of a live game, not an extra
+- [adds, BOOK] Set-up: Each player is dealt 3 triangles, face down (or picks them in reverse order: not offered)
+- [replaces, BOOK] Draw a tile: Instead you may play one of your triangles: one side must continue the land; the long side only against another triangle, never against a square tile
+- [adds, BOOK] Follower: On the new triangle only, also when the triangle beside it in the same square holds one
+- [exception, BOOK] Priory: A square with one triangle counts as a full square; two triangles in one square count once. Roads and towns count each triangle
+- [combination, BOOK] Hill, vineyard and sheep triangle only with x34, the any-land field sign only with x18 or x30
 
 ## x38: City festival promo (2014)
 Pieces: Land tiles: 3 (publisher's own sheet, a picture of the pack's back).
@@ -422,11 +422,13 @@ Pieces: Land tiles: 10; Toll tokens: 6.
 - [adds, LIST, not public] Road: a toll token goes on, or moves to, a crossing instead of a follower; it multiplies by 1 or 2 and turns over after each use. What it counts are small pictures beside the road and travellers on the new tiles; neither the pictures nor the full text are public, so it is not built
 
 ## x45: Country maps (2019)
-Pieces: Map sheets (sold singly, several countries): not public; Map markers: 30.
+Pieces: Map sheets (sold singly, several countries): the first one is in; Map markers: 30, only for variants. Switch mp, test map-test.js, facts content/x45.json.
 
-- [replaces, BOOK] Map is open: Tiles only on printed squares; start with tiles on at least 2 marked start squares
-- [replaces, BOOK] 7 followers: 9 per player suggested
-- [adds, BOOK, not public] Scoring: Extra per-country rules with markers (per-map sheets not opened)
+- [replaces, BOOK] Map is open: Tiles only on printed squares; the start tile and two random tiles on the three start villages; not with the rivers or another box with a start of its own
+- [replaces, BOOK] 7 followers: 9 per player
+- [adds, BOOK] Printed towns join when a tile touches them. Links at the border must match and count as a tile; a plain border fits anything and finishes it
+- [exception, BOOK] A banner pays 2 on roads too, 1 at the end. A priory at the border needs and pays only the squares there are
+- [adds, BOOK] Not built: the variants with villages and markers (the markers' values are not public), ferry lines (other sheets)
 
 ## x46: Peasant risings (2020)
 Pieces: Land tiles: 12; of these: town sign: 5; of these: road sign: 4; of these: monastery sign: 3.
@@ -461,10 +463,15 @@ Pieces: Betting tiles: 10 (all 10 faces read from pictures); Chips: 36, six a se
 - [adds, BOOK] Chips go back to their owners
 - [adds, BOOK] Game end: All chips left are settled first, with the tiles laid so far (ours: on the larger open feature of the tile)
 
-## x50: Fog and ghosts (stand-alone) (2023)
-Pieces: Land tiles: 60; Guards: 30; Ghosts: 15.
+## x50: Fog and ghosts (2023)
+Pieces: Land tiles: 60; large start tile: 1 (four squares); Guards: 30; Ghosts: 15; goal tile and 2 hounds for the co-operative game. Switch gh, test ghost-test.js. Facts: content/x50.json (publisher's rule sheet and photos).
 
-- [replaces, LIST, not public] Game: Cooperative or competitive stand-alone game, can be mixed with the base (rules not collected: a different game)
+- [replaces, BOOK] Start: the large tile with the ruin; not with the rivers or another box that has a start of its own
+- [replaces, BOOK] Followers: 5 and 2 guards each, 3 more guards of each colour in the supply
+- [adds, BOOK] Fog need not match and parts fields. A longer fog bank: 1 ghost to a rival's follower; a foggy side against a clear one: 1 to an own follower; theirs first
+- [adds, BOOK] The third ghost drives a follower off. A scored follower loses 2 a ghost, at the end 1 a ghost; no total below 0. Guards get none
+- [adds, BOOK] Graveyard: surrounded, the keeper brings a guard. Old castle: surrounded, 2 for each foggy tile of the nine; at the end 1 and 1 for each foggy tile round it
+- [replaces, BOOK] Co-operative game in six levels: not built
 
 ## x51: Other promo tiles and regional sets (after 2014) (2015)
 Pieces: Fair, magazine and country promos, building sets, sheds: not public.

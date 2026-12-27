@@ -228,3 +228,14 @@ html .seat:has(.xpheld) .sl1{flex:0 0 auto}html .seat:has(.xpheld) .sl2{min-widt
 @media (min-width:700px){html .seat:has(.xpheld) .sl1{margin-left:9px;min-width:56px}}
 /* question panels on a phone on its side: low, so that every button is on the screen */
 @media(orientation:landscape) and (max-height:560px){#baz .bzh,#mktp .bzh,#fairp .bzh{display:none}#baz,#robp,#fairp,#betp,#capp,#mktp{padding:6px 10px!important}#baz .bzup{width:62px;height:62px;margin:0 auto}#baz .bzt{width:52px;height:52px}#baz .bzgrid{margin:2px 0}#baz .bzl{margin:2px 0}#mktp .rbb,#fairp .rbb,#mktp .bzb{font-size:15px!important;padding:0 9px!important}#mktp .bzbtns,#fairp .bzbtns{gap:5px}#mktp .bzbtns+.bzbtns,#fairp .bzbtns+.bzbtns{margin-top:5px}}
+/* half tiles (switch hf): the triangles in hand, and a square with one half shows the table through its free side */
+.hfrow{display:flex;gap:8px}.hftile{width:64px;height:64px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}.hftile svg{width:100%;height:100%;display:block}
+.hftile:disabled{opacity:.4;cursor:default}.hftile:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+#hback{min-height:44px;padding:8px 14px;font-size:16px}
+.hfsign{display:grid;grid-template-columns:auto auto;gap:6px}.hfsign .btn.big{font-size:16px!important;padding:8px 12px!important;min-height:44px}
+#htile.hf,#htile.hf .spin{background:none!important;border-color:transparent!important;box-shadow:none!important}html .tl.hf{background:none}html .tl.hf::before,html .tl.hf::after{display:none}html .tl.hf.last,html .tl.hf.lit2,html .tl.hf.pvhl{filter:drop-shadow(0 0 3px #ffd24a) drop-shadow(0 0 3px #ffd24a)}#ground b.hf{box-shadow:none;background:none}
+@media(min-width:1024px){.hftile{width:96px;height:96px}}
+/* fog and ghosts (switch gh): the ghosts beside a follower */
+.mp .ghb{position:absolute;right:-24%;top:-16%;display:flex;pointer-events:none;z-index:2}.mp .ghb svg{width:calc(var(--ms,40px)*.5);height:calc(var(--ms,40px)*.5);margin-left:calc(var(--ms,40px)*-.16);filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+/* the country map (switch mp) */
+#ground .mapsh{position:absolute;left:-100px;top:-100px;width:1400px;height:2000px}

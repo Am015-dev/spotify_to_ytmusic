@@ -253,7 +253,7 @@ function aiBuyStep(p){const U=G.tf.uses;
 function aiEvoPick(p,two){return two.slice().sort((a,b)=>(EVOV[b]||(EVO[b].t==='T'?3:3))-(EVOV[a]||3))[0]}
 function aiFreezeFace(o,p){const s=inCity(p.i)||inCity(o.i)?'C':'H';return p.vp>=14?'1':s}
 function aiMimic(p,t,moving){const cur0=moving&&p.tok.mim?cardKeepValue(p,p.tok.mim.id):-9;const b=t.slice().sort((a,c)=>cardKeepValue(p,c.id)-cardKeepValue(p,a.id))[0];if(moving&&cardKeepValue(p,b.id)<cur0+2)return 'n';return b.o+':'+b.id}
-function aiStartEvo(p,L){if(L.includes(155)&&p.form==='b'&&p.hp<=5)return 'e155';if(L.includes(64)&&!inCity(p.i)&&p.hp<=5)return 'e64';if(L.includes(34)&&p.lvl!=='easy'&&Math.random()<.35)return 'e34';return 'n'}
+function aiStartEvo(p,L){if(L.includes(155)&&p.form==='b'&&p.hp<=5)return 'e155';if(L.includes(64)&&!inCity(p.i)&&p.hp<=5)return 'e64';if(L.includes(296)&&!inCity(p.i)&&p.hp<=5)return 'e296';if(L.includes(293))return 'e293';if(L.includes(297)&&p.lvl!=='easy'&&Math.random()<.3)return 'e297';if(L.includes(34)&&p.lvl!=='easy'&&Math.random()<.35)return 'e34';return 'n'}
 function aiExotic(p){return p.en>=5&&(inCity(p.i)||G.city>=0)&&p.hp>=5}
 function aiKwStart(p,opts){const lead=mostOf('vp',others(p))[0];for(const o of opts){if(/:Hunter$/.test(o.k)&&lead&&(lead.hp<=4||lead.vp>=13))return o.k;if(/:Sneaky$/.test(o.k)&&Math.random()<.5)return o.k}return 'n'}
 function aiHunt(p,src,id){const oth=others(p);if(src==='e'&&id===636){const m=oth.slice().sort((a,b)=>b.en-a.en)[0];return m.i}return oth.slice().sort((a,b)=>(a.hp-b.vp*0.3)-(b.hp-a.vp*0.3))[0].i}

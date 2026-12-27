@@ -265,6 +265,28 @@ const PAGES=[
   ['line','When its road or town is finished, count the tiles. A chip with that number brings that many points. The single 4 brings 8.'],
   ['line','A plus means that number or more.'],
   ['line','All chips go back to their owners.']]},
+ {id:'half',title:'Half tiles',blocks:[
+  ['line','Everybody gets three triangles. Only you see yours.'],
+  ['line','On your turn you may lay one instead of drawing a tile. It must continue the land like any tile.'],
+  ['line','The long side never lies against a square tile. It fits the long side of another half tile when the land matches.'],
+  ['line','Two halves may share a square, each with a follower of its own.'],
+  ['line','In a road or town every half counts as a tile. Round a priory a square counts once, with one half or two.'],
+  ['line','The last square tile ends the game. Halves in hand are lost.']]},
+ {id:'fog',title:'Fog and ghosts',blocks:[
+  ['line','A large tile with a ruin starts the map. Everybody has five followers and two guards.'],
+  ['line','Fog lies on roads and fields. You may ignore it when you match a tile, but it parts fields as towns do.'],
+  ['line','Your tile makes a fog bank longer: put a ghost beside a rival’s follower. A foggy side meets a side without fog: put one beside your own. When both happen, the rival’s comes first.'],
+  ['line','The third ghost drives a follower off without points. Guards never get a ghost.'],
+  ['line','Each ghost costs 2 points when its follower scores, and 1 at the end of the game. Nobody falls below 0.'],
+  ['line','A follower on a graveyard comes home when eight tiles surround it and brings one more guard.'],
+  ['line','An old castle, once surrounded, pays 2 for each of the nine tiles with fog. At the end of the game it pays 1, and 1 for each foggy tile round it.']]},
+ {id:'sheet',title:'The country map',blocks:[
+  ['line','Tiles lie only on the squares of the sheet. The start tile and two tiles from the bag lie on the three villages with a red edge. Everybody has nine followers.'],
+  ['line','A tile touches a laid tile as always. A printed town counts as laid once a tile touches it: then everybody may build on beside it.'],
+  ['line','Where a road or a town is printed over the border, your tile must match it. It counts as one more tile.'],
+  ['line','Where nothing is printed, any side fits. A road or town that reaches the border is finished there.'],
+  ['line','Each banner pays 2, on roads too, and 1 at the end of the game.'],
+  ['line','A priory at the border needs only the squares there are, and pays 1 for each.']]},
  {id:'capital',title:'The walled capital',blocks:[
   ['line','When your tile gives points to others and none to you, put a follower in one of four quarters and move the overseer.'],
   ['line','Before a town is finished and paid, everybody may send followers from the castle there. The smithy serves roads, the minster priories.'],
@@ -287,7 +309,7 @@ const PAGES=[
    ['heading','No farmers'],['line','A choice for an easier first game: nobody lies in the fields.']]},
   {id:'about',title:'About this version',blocks:[
    ['line','The base game and more than forty added boxes are in, big and small. This book shows only the boxes that are switched on.'],
-   ['line','Left out: half tiles, country maps, toll houses, the fog game and a few single tiles. Their rules or pictures are not public, or they need another board.'],
+   ['line','Left out: the other country maps, toll houses and a few single tiles. Their rules or pictures are not public, or they need another board.'],
    ['line','Tile faces that nobody has published are our own: the edges of the start boards.'],
    ['line','In the royal messages the game moves the marker for you.'],
   ['line','Names, pictures, story and chapter twists are ours.'],
@@ -296,7 +318,7 @@ const PAGES=[
 window.RV_PAGES=PAGES.map(p=>({id:p.id,blocks:p.blocks}));   // the Boxes and cards page shows the same rule text
 // a page of an added box shows only when its box is in play (on the start screen: when it is switched on)
 const PAGE_ON={river:'river r2 r3',taverns:'ic',merchants:'tb',crown:'kr',wyrm:'wy',lady:'wy',towers:'tw',prisoners:'tw',abbey:'ab',cart:'ab',granary:'ab',bridge:'sp',keep:'sp',bazaar:'sp',shepherd:'hi',hills:'hi',circus:'ci',acrobats:'ci',showmaster:'ci',
-  small1:'sg sk sh fe',small2:'cs c2 ph lb',small3:'go fl',small4:'mg wr',small5:'rb',small6:'sc',small7:'fr',small8:'ms',small9:'tr',small10:'ri',small11:'si',small12:'tu',small13:'lo',small14:'mo m2',small15:'gi',small16:'pl',wheel:'wf',fair:'sl',festival:'da',wagers:'be',capital:'cp',market:'fm'};
+  small1:'sg sk sh fe',small2:'cs c2 ph lb',small3:'go fl',small4:'mg wr',small5:'rb',small6:'sc',small7:'fr',small8:'ms',small9:'tr',small10:'ri',small11:'si',small12:'tu',small13:'lo',small14:'mo m2',small15:'gi',small16:'pl',wheel:'wf',fair:'sl',festival:'da',wagers:'be',capital:'cp',market:'fm',half:'hf',fog:'gh',sheet:'mp'};
 // pages that share several small boxes: [switches, name, number of blocks]; only the parts in play are shown
 const PAGE_PARTS={small1:[['sg sk','sieges',2],['sh','shrines',2],['fe','festival',1]],small2:[['cs c2','field signs',1],['c2','',1],['ph','shadow helper',1],['lb','little buildings',1]],small4:[['mg','mage and witch',2],['wr','wind roses',3]],small3:[['go','gold',3],['fl','gliders',2]]};
 for(const p of PAGES){const ks=PAGE_ON[p.id],parts=PAGE_PARTS[p.id],all=p.blocks;if(ks)p.on=()=>{const e=G&&G.ex&&!G.over&&G.order.length?G.ex:UI.setup||{},has=q=>q.split(' ').some(k=>e[k]);

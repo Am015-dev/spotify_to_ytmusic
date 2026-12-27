@@ -192,6 +192,12 @@ function xpSvg(n){
       '<path d="M16 58 V36 C16 22 48 22 48 36 V58 Z" fill="#2a2420" stroke="#3a1a10" stroke-width="1.6"/>'+
       '<path d="M10 34 C12 18 52 18 54 34" fill="none" stroke="#b5ae9f" stroke-width="2.4" stroke-linecap="round"/>'+
       '<path d="M22 30 V58 M32 26 V58 M42 30 V58" stroke="#6a655a" stroke-width="1.2"/>',
+    // the country map (switch mp)
+    sheet:'<path d="M6 12L24 6L40 12L58 6V52L40 58L24 52L6 58Z" fill="#e6dcb0" stroke="#3a1a10" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 6V52M40 12V58M6 28L24 22L40 28L58 22M6 43L24 37L40 43L58 37" stroke="#8f8152" stroke-width="1.8" fill="none"/><rect x="28" y="28" width="9" height="9" fill="#c0613a" stroke="#3a1a10"/>',
+    // a ghost (switch gh)
+    ghost:'<path d="M14 56V28C14 4 50 4 50 28V56L42 49L36 56L30 49L22 56Z" fill="#cfe9f7" stroke="#23445a" stroke-width="3" stroke-linejoin="round"/><circle cx="25" cy="27" r="4" fill="#23445a"/><circle cx="39" cy="27" r="4" fill="#23445a"/><ellipse cx="32" cy="38" rx="4" ry="5" fill="#23445a"/>',
+    // the half tile (switch hf): a triangle of land with a road
+    half:'<path d="M6 6 H60 L6 60 Z" fill="#8fb04e" stroke="#3a1a10" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 33 Q30 33 33 7" fill="none" stroke="#8a6a3a" stroke-width="8"/><path d="M6 33 Q30 33 33 7" fill="none" stroke="#efe2bf" stroke-width="5"/>',
     // the second river (switch r2): a blue river that forks in two on green
     river2:'<rect x="0" y="0" width="64" height="64" rx="8" fill="#6fae4f" stroke="#3a1a10" stroke-width="1.6"/>'+
       '<path d="M32 60 C32 46 32 40 32 34 C32 26 16 22 12 8" fill="none" stroke="#3a1a10" stroke-width="10" stroke-linecap="round"/>'+
@@ -400,10 +406,20 @@ function preHand(h){
   const b=document.createElement('button');b.id='hskip';b.type='button';b.className='btn big';
   b.textContent=draw?'Draw a tile':'No abbey';
   b.addEventListener('click',()=>{if(!UI.moved)performMove(m,sideToAct())});
-  h.appendChild(b)}
+  halfRow(h);h.appendChild(b)}
+// the half tiles in hand (switch hf): a tap takes one instead of a tile from the bag; one that fits nowhere is grey
+function halfRow(h){
+  const hv=G.ex.hf&&!G.abq?P(sideToAct()).hv:[];if(!hv.length)return;
+  const ms=validMoves(sideToAct()),d=document.createElement('div');d.className='hfrow';
+  for(const t of hv){const m=ms.find(q=>q.act==='half'&&q.t===t),b=document.createElement('button');b.type='button';b.className='hftile';b.disabled=!m;b.innerHTML=tileSvg(t,0);
+    b.setAttribute('aria-label',`Half tile: ${TT[t].n}${m?'':', fits nowhere now'}`);b.addEventListener('click',()=>{if(!UI.moved)performMove(m,sideToAct())});d.appendChild(b)}
+  h.appendChild(d)}
+// a half tile is in hand: a button takes the choice back
+function halfBack(h){let b=$('#hback');const on=!!(G.cur.half&&myTurn('place'));if(!on){if(b)b.remove();return}
+  if(!b){b=document.createElement('button');b.id='hback';b.type='button';b.className='btn';b.textContent='Back';b.setAttribute('aria-label','Put the half tile back and choose again');b.addEventListener('click',()=>{UI.sel=null;performMove({act:'unhalf'},sideToAct())});h.appendChild(b)}}
 // the camera frames the holes of the abbey and the newest tile
 function preCam(){
-  if(!G||!myTurn('pre'))return;
+  if(!G||!myTurn('pre')||!validMoves(sideToAct()).some(m=>m.act==='abbey'))return;
   const keys=new Set([G.order[G.order.length-1]]);
   for(const m of validMoves(sideToAct()))if(m.act==='abbey')keys.add(key(m.x,m.y));
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
@@ -548,6 +564,7 @@ function signHand(h){
   h=h||$('#hand');if(!h)return;h.innerHTML='';
   if(!G||!G.sq||!myTurn('sign'))return;
   const mk=(id,txt,m)=>{const b=document.createElement('button');b.id=id;b.type='button';b.className='btn big';b.textContent=txt;b.addEventListener('click',()=>signAns(m));return b};
+  if(G.sq.kind==='a'){const L={s:'towns',c:'roads',f:'fields'},d=document.createElement('div');d.className='hfsign';for(const m of validMoves(sideToAct())){const b=mk('hsign'+m.kind+m.add,`${m.add?'Add':'Take home'}: ${L[m.kind]}`,m);d.appendChild(b)}h.appendChild(d);return}   // the half tile's sign: the land is my choice
   if(G.sq.add==null){h.appendChild(mk('hsign1','All may add one',{act:'sign',add:1}));h.appendChild(mk('hsign0','All take one home',{act:'sign',add:0}));return}
   if(validMoves(sideToAct()).some(m=>m.act==='spass'))h.appendChild(mk('hspass','No, thanks',{act:'spass'}))}
 // the camera frames the sign tile and the tiles of the spots
@@ -911,6 +928,7 @@ function xpAI(m,s,end){
     capend:`${who(s)} sends a follower from the capital.`,
     crown:`${who(s)} puts a follower on the wheel.`,
     wplag:`${who(s)} takes a follower home.`,
+    ghost:m.act!=='ghost'?'':`${who(s)} ${who(s)==='You'?'send':'sends'} a ghost to ${who(m.p)==='You'?'you':m.p===s?'an own follower':who(m.p)}.`,
     bet:m.no?`${who(s)} lays no chip.`:`${who(s)} lays a chip.`,
     betw:`${who(s)} picks what counts.`,
     fairk:`${who(s)} picks a fair game.`,

@@ -26,7 +26,7 @@ const EXPS=[
  {k:'tour',n:'Later single cards',c:'4 cards',more:1,d:'Four more power cards, each given away on its own.'},
  {k:'mask',n:'Masks and challenges',c:'18 cards',more:1,d:'Everyone wears a mask. Challenge a monster that stays in the city and take its mask, worth 2 stars.'},
  {k:'m10',n:'Suplexor',c:'1 monster',more:1,d:'The four-armed star of the ring, with its own 8 secret powers.'},
- {k:'m11',n:'Sicklehop and three more',c:'4 monsters',more:1,d:'Four later monsters, each with its own 8 secret powers.'},
+ {k:'m11',n:'Eight more monsters',c:'8 monsters',more:1,d:'Eight later monsters, each with its own 8 secret powers.'},
  {k:'duo',n:'Duel city',c:'energy, no ★',two:true,d:'Only with two monsters: moving into the city gives 1 energy instead of 1 star, and starting your turn there gives 1 energy instead of 2 stars.'}];
 const BFACES=['C2','E2','O','C','C','E'];   /* rampage die: double claw, double energy, ouch (lose 1 heart), claw, claw, energy */
 const FFACES=['FE','FW','FS','FA'];        /* Omen Die: eye, water, snake, ankh */

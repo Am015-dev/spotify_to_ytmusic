@@ -1,5 +1,5 @@
 {
- "box": "Four more monsters (switch m11)",
+ "box": "Eight more monsters (switch m11)",
  "cards": [
   {
    "id": 231,
@@ -295,7 +295,7 @@
   },
   {
    "id": 266,
-   "name": "Cyclone Wings",
+   "name": "Cyclone Fans",
    "t": "P",
    "w": "perm",
    "copies": 1,
@@ -321,6 +321,331 @@
    "w": "roll",
    "copies": 1,
    "effect": "Play when you roll two 1s, two 2s and two 3s: gain 5 stars.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 271,
+   "name": "Stand-in",
+   "t": "T",
+   "w": "react",
+   "copies": 1,
+   "effect": "Play when another monster would wound you: gain 1 star instead and lose no hearts.",
+   "source": "photo",
+   "public": "yes",
+   "note": "\"about to be wounded\" read as a loss caused by another monster"
+  },
+  {
+   "id": 272,
+   "name": "Long Lasso",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "At the start of your turn you may roll 1 die fewer and make a monster yield the city.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 273,
+   "name": "Short Arm of the Law",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Your claws also wound the monsters on your left and right.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 274,
+   "name": "Quick Draw",
+   "t": "T",
+   "w": "react",
+   "copies": 1,
+   "effect": "Play when another monster would wound you: roll 6 dice. With a claw you lose nothing, and the attacker loses 1 heart per claw.",
+   "source": "photo",
+   "public": "yes",
+   "note": "\"about to be wounded\" read as a loss caused by another monster"
+  },
+  {
+   "id": 275,
+   "name": "Lone Badge",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "If you roll exactly one 1, gain 1 star.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 276,
+   "name": "One Town, One Boss",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "At the start of your turn, every other monster in the city loses 1 heart.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 277,
+   "name": "Ancient Bellow",
+   "t": "T",
+   "w": "roll",
+   "copies": 1,
+   "effect": "Play before resolving: your claws wound all other monsters.",
+   "source": "photo",
+   "public": "yes",
+   "note": "read as: this turn the claws hit every other monster"
+  },
+  {
+   "id": 278,
+   "name": "Wanted Poster",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "A monster that claws you gets this poster. The next claws that wound it pay the attacker 1 energy per heart; you get 1 energy and the poster back.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 281,
+   "name": "Heavy Anchor",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Hang it on a monster you wound. To enter or leave the city it must pay 3 in energy or hearts; then the anchor is yours again.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 282,
+   "name": "Out of the Limelight",
+   "t": "T",
+   "w": "now",
+   "copies": 1,
+   "effect": "On your turn with at least 3 stars: lose 3 stars and gain 5 in any mix of hearts and energy.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 283,
+   "name": "Sunk Liner Curse",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "If you wound just one monster and it loses at least 2 hearts, every other rival loses 1 heart.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 284,
+   "name": "Catch and Release",
+   "t": "T",
+   "w": "now",
+   "copies": 1,
+   "effect": "Play after your dice, outside the city: the monsters in the city lose 1 heart and yield, then you take the city.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 285,
+   "name": "Deep Shell",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Put 3 energy on this card. Each one you take off stops 1 heart of loss. You may pay 3 energy to put 1 back.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 286,
+   "name": "Tide King Mail",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "If you would lose exactly 2 hearts, you lose none.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 287,
+   "name": "Starfish Blood",
+   "t": "T",
+   "w": "roll",
+   "copies": 1,
+   "effect": "This turn each heart you roll heals 1 extra, past 10 and up to 12.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 288,
+   "name": "Haul Back",
+   "t": "T",
+   "w": "react",
+   "copies": 1,
+   "effect": "Play after a monster in the city wounds you: it swaps places with another monster, you if you like.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 291,
+   "name": "Power Grid",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "When any monster, you too, gains 2 or more energy at once, 1 of it goes on this card. Discard the card to take it all.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 292,
+   "name": "Stretch Limbs",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Two or more 1s: steal 1 star from the monster with the most. Two or more 2s: steal 1 heart from the healthiest.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 293,
+   "name": "Endless Loop",
+   "t": "T",
+   "w": "start",
+   "copies": 1,
+   "effect": "Play before rolling: every energy you roll this turn is taken at once and that die is rolled again for free.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 294,
+   "name": "Silver Searchlight",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Add a 1 or a 2 to your roll.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 295,
+   "name": "In the Spotlight",
+   "t": "T",
+   "w": "now",
+   "copies": 1,
+   "effect": "This turn gain 1 energy for every star you gain.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 296,
+   "name": "Hard Reboot",
+   "t": "T",
+   "w": "start",
+   "copies": 1,
+   "effect": "Play before your turn starts: skip it, gain 3 hearts and 3 energy and draw a secret power.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 297,
+   "name": "Bad Logic",
+   "t": "T",
+   "w": "start",
+   "copies": 1,
+   "effect": "Play before rolling: take two turns in a row, each with a single roll.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 298,
+   "name": "Coil Booster",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "If you roll at least two energy, add a claw.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 301,
+   "name": "Ambush Bite",
+   "t": "T",
+   "w": "react",
+   "copies": 1,
+   "effect": "When wounded you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn.",
+   "source": "photo",
+   "public": "yes",
+   "note": "two identical cards, as printed"
+  },
+  {
+   "id": 302,
+   "name": "Three-Point Fork",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Once per turn you may turn a 1 into a claw.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 303,
+   "name": "The Arrangement",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "When you claw a monster in the city you may name a price in energy. If it pays you, it loses no hearts but must yield.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 304,
+   "name": "Loan With Teeth",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "At the start of your turn you may lend 3 energy and this card to a monster in the city. Each of its turns it pays you 6 energy or loses 1 heart; paying returns the card.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 305,
+   "name": "Ambush Bite",
+   "t": "T",
+   "w": "react",
+   "copies": 1,
+   "effect": "When wounded you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn.",
+   "source": "photo",
+   "public": "yes",
+   "note": "two identical cards, as printed"
+  },
+  {
+   "id": 306,
+   "name": "Pale Reaper",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Roll 1 extra die. You cannot win with stars.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 307,
+   "name": "Off-Beat Dancer",
+   "t": "T",
+   "w": "roll",
+   "copies": 1,
+   "effect": "Each 1 you roll this turn gains 1 extra star.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 308,
+   "name": "Card Shark",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "In your buy step you may pay 2 energy to turn up 3 more cards for you. Those you leave are discarded at the end of the turn.",
    "source": "photo",
    "public": "yes"
   }

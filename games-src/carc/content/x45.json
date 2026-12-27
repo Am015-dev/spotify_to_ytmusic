@@ -28,8 +28,193 @@
     "..oooooooo..",
     ".....ooo...."
    ],
-   "printed_city_shields": "by city, row/col: (3,4)2 (5,9)3 (6,5)2 (8,1)+(9,1) one double city with 3 shields (11,4)2 (15,8)2",
-   "border_links": "printed town stubs and road posts with shields round the edge; exact sides not transcribed"
+   "towns": [
+    {
+     "at": [
+      4,
+      3
+     ],
+     "sides": "NE",
+     "shields": 2
+    },
+    {
+     "at": [
+      9,
+      5
+     ],
+     "sides": "NESW",
+     "shields": 3
+    },
+    {
+     "at": [
+      5,
+      6
+     ],
+     "sides": "SW",
+     "shields": 2
+    },
+    {
+     "at": [
+      1,
+      8
+     ],
+     "sides": "NES",
+     "shields": 3
+    },
+    {
+     "at": [
+      1,
+      9
+     ],
+     "sides": "NEW",
+     "shields": 0
+    },
+    {
+     "at": [
+      4,
+      11
+     ],
+     "sides": "ESW",
+     "shields": 2
+    },
+    {
+     "at": [
+      8,
+      15
+     ],
+     "sides": "NW",
+     "shields": 2
+    }
+   ],
+   "links": [
+    {
+     "square": [
+      4,
+      0
+     ],
+     "side": "N",
+     "kind": "road",
+     "shields": 2
+    },
+    {
+     "square": [
+      10,
+      2
+     ],
+     "side": "E",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      10,
+      3
+     ],
+     "side": "E",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      1,
+      5
+     ],
+     "side": "W",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      11,
+      6
+     ],
+     "side": "E",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      0,
+      8
+     ],
+     "side": "W",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      11,
+      9
+     ],
+     "side": "S",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      0,
+      10
+     ],
+     "side": "W",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      1,
+      13
+     ],
+     "side": "W",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      10,
+      14
+     ],
+     "side": "E",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      2,
+      15
+     ],
+     "side": "W",
+     "kind": "road",
+     "shields": 1
+    },
+    {
+     "square": [
+      9,
+      16
+     ],
+     "side": "E",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      3,
+      16
+     ],
+     "side": "S",
+     "kind": "town",
+     "shields": 1
+    },
+    {
+     "square": [
+      6,
+      17
+     ],
+     "side": "S",
+     "kind": "road",
+     "shields": 1
+    }
+   ],
+   "note": "columns and rows count from 0; the double town at 1,8 and 1,9 shares its 3 shields"
   },
   {
    "key": "x45_map_b",
@@ -75,16 +260,18 @@
   "Suggested: 9 followers each; 110-120 tiles (90-100 for the second map's variant); expansion rules best left out, tiles kept.",
   "A printed town square is never covered; once a tile touches it, it counts as a placed tile and anyone may build round it.",
   "A printed town or lane stub at the map edge must be matched; a lane ending at the edge is finished there; a plain edge takes anything; a priory on the edge needs only the squares that exist and scores those.",
+  "A printed town or lane stub at the border counts as a tile of the feature.",
   "A ferry line joins lanes: +1 point plus its shields when the lane finishes.",
   "Every shield is worth 2 in scoring (town or lane), 1 at the end.",
   "Village variants (pick one): covering a village grants one extra tile (once per turn); or costs 2 points; or a finished lane gets +2 per uncovered village beside it.",
   "Variant wine (a third map): 30 markers face down, one per square, not orthogonal neighbours; covering one takes it; 2 points of one colour make a wine; sell one per turn: 5 when your tile reaches a border link, 9 when covering a village of that colour; unsold scores 0.",
   "Variant islands (a fourth map): 20 markers on squares, 6 face-up stacks of 5 tiles on 3 islands (2 stacks each), 3 wave squares unusable; pay a marker of an island's colour to take its top tile instead of drawing.",
-  "Variant second turn (second map): markers on coloured spots; once per turn send a follower to the island space for an extra turn; 3 markers of equal value or of 3 different colours are spent at once and bring all your followers back."
+  "Variant second turn (second map): markers on coloured spots; once per turn send a follower to the island space for an extra turn; 3 markers of equal value or of 3 different colours are spent at once and bring all your followers back.",
+  "Variant upgrade (first map): 30 markers face down, taken when covered (1 or 2 points at once); 4 points of markers turn a follower into one that counts as 2 until it scores."
  ],
  "unknown": [
-  "number of different maps sold",
-  "border link positions and sides",
-  "other maps' extra rules (rule sheets for one series read)"
+  "split of the markers' values 1 and 2 per colour",
+  "border links of the second map",
+  "the other sheets"
  ]
 }

@@ -198,3 +198,12 @@ Ours: halves 0..7 and sides 0..3 (0 = north); printed: sides 1..4 and halves 5..
 - x1 river, current compilation: 17 pieces (14 + 2 lakes + double source), see x1.json.
 - x10: the printed set in the mod is 10 land tiles + 2 water tiles, not 12 river tiles.
 - x42 market city: printed outer faces read: every double tile has lane at the far west, town at the east, field south; badges +1, +2, +3, +4.
+
+## x37 (hf) 24/24
+All 24 half tiles are in, compared side by side by half-test.js. The start hand is 3 (the publisher's sheet), not 2 as noted before.
+
+## x50 (gh) 60/60
+All 60 tiles and the large start tile are in, compared by ghost-test.js. Corrected from the publisher's rule sheet: 2 points a ghost (not 1), 2 points a foggy tile for a surrounded castle (not 1), 2 guards each at the start (not 1). Fog sides of tiles 13, 29, 51, 55 and 60 measured again from the photo.
+
+## x45 (mp) first sheet
+157 squares, 7 printed towns and 14 border links as on the photo, compared by map-test.js. The 30 markers and the other sheets are missing.

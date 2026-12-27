@@ -1,4 +1,4 @@
-// The reading pages (panels.js): every log line of whole games becomes clean rows, rules pages follow the expansions in play, the menu has six entries, every setting works.
+// The reading pages (panels.js): every log line of whole games becomes clean rows, rules pages follow the expansions in play, the menu has seven entries, every setting works.
 // usage: node panels-test.js [kot2.html]
 const { JSDOM } = require('jsdom'), fs = require('fs'), path = require('path');
 const html = fs.readFileSync(path.resolve(process.argv[2] || path.join(__dirname, 'kot2.html')), 'utf8');
@@ -32,7 +32,7 @@ E(`UI.xp='base';UI.evo=false;UI.ex={};newGame('ai')`); T('classic game: no expan
 E(`UI.xp='trial';UI.evo=true;UI.ex={curse:true};newGame('ai')`); T('only the expansions in play have a page', pages().join() === 'win,turn,dice,example,city,harbor,cards,xp,xpk,evo,curse,cases,online,keys,about', pages());
 T('every page opens and has text', JSON.parse(E(`JSON.stringify(GXR.pages().map(p=>{GXR.open(p.id);return document.querySelector('#gxr article').textContent.length}))`)).every(n => n > 80)); E('GXR.close()');
 // menu and settings
-T('six menu entries', w.document.querySelectorAll('#menuwrap button').length === 6);
+T('seven menu entries', w.document.querySelectorAll('#menuwrap button').length === 7, w.document.querySelectorAll('#menuwrap button').length);
 E(`GX.show('dr-settings')`); const tap = s => w.document.querySelector(`[data-set="${s}"]`).dispatchEvent(new w.MouseEvent('click', { bubbles: true })), on = s => w.document.querySelector(`[data-set="${s}"]`).getAttribute('aria-pressed') === 'true';
 for (const [a, b, js] of [['speed:2', 'speed:1', 'UI.speed===2'], ['pause:0', 'pause:1', '!UI.paused'], ['order:ask', 'order:auto', "UI.order==='ask'"], ['hints:1', 'hints:0', 'UI.hints===true&&PPH.on'], ['snd:0', 'snd:1', 'SND.on===false'], ['mus:0', 'mus:1', 'SND.music===false'], ['gfx:low', 'gfx:auto', "gfxPref()==='low'"]]) { tap(a); const y = E(js) && on(a) && !on(b); tap(b); T('setting ' + a, y && !E(js) && on(b), { y, now: E(js), b: on(b) }); }
 // new game asks once
