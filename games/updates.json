@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "hoardbreakers",
+  "title": "Only the printed adventures",
+  "items": [
+   "The mountain now holds the 13 adventures of the first box and those of the second",
+   "All tiles, tokens and doors are as printed; several cards corrected",
+   "Our own side adventures and cards are out"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "wildmark",
   "title": "Lands drawn on the right side",
   "items": [
