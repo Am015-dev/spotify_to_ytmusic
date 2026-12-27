@@ -127,7 +127,7 @@ function drawOverlay(){const ov=MAP.ov,m=MAP.m;if(!ov||!m)return;const V=UI.V,f=
   {const K=rivalMarks(),ring=(x,y,w,h,s,rx)=>{for(const [c,k] of [[fcol(s),9],['#fff3c4',16]])f.unshift('<rect class="tb-mark" pointer-events="none" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="none" stroke="'+c+'" stroke-width="'+k+'"/>')};
     for(const [l,s] of K.loc){const p=m.locPos(LOCID[l]);ring(p.x-52,p.y-52,104,104,s,52)}
     for(const [r,s] of K.slot){const w=slotW()*CARDH/slotH();ring(Math.round(seatX(s)-w/2-9),cardY(r)-9,Math.round(w+18),CARDH+18,s,14)}}
-  ov.innerHTML=f.join('');supFly();evMark()}
+  ov.innerHTML=f.join('');supFly();evMark();if(window.TB3K)TB3K.sync()}
 // Supporters walk from their owner's mat to the region
 function supFly(){const now={},V=UI.V;for(let r=0;r<3;r++)for(let s=0;s<G.np;s++)now[r+'|'+s]=V.pl[s].supp.r[r]+V.pl[s].supp.x[r];const was=MAP.supPrev;MAP.supPrev=now;if(!was||!ANIM||UI.noAnim||typeof flyEl!=='function')return;
   for(const k in now)if(now[k]>(was[k]||0)){const [r,s]=k.split('|').map(Number),from=typeof seatEl==='function'&&seatEl(s);if(!from)continue;const f=from.getBoundingClientRect(),p=mapToClient(seatX(s)+(G.np>2?48:80),cardY(r)+66);flyEl(pawnSVG(fcol(s),now[k]-(was[k]||0),36),{left:f.left+f.width/2-18,top:f.top+f.height/2-18,width:36,height:36},{left:p.x-18,top:p.y-18,width:36,height:36},{ms:900})}}
@@ -139,7 +139,7 @@ function setHl(ids,regs,rec){MAP.hl=ids||[];MAP.hlR=regs||[];MAP.rec=rec||{};app
 function applyHl(){const m=MAP.m;if(!m)return;const sel=null;m.highlight(MAP.hl.map(l=>LOCID[l]));m.select(sel);
   for(let l=0;l<6;l++){const g=m.locEl(LOCID[l]);if(g){const on=MAP.hl.includes(l);g.classList.toggle('glow',on);g.classList.toggle('rec',on&&MAP.rec.loc===l)}}
   if(MAP.pan)MAP.pan.querySelectorAll('[data-reg]').forEach(g=>{const r=+g.getAttribute('data-reg');const on=(MAP.hlR||[]).includes(r);g.classList.toggle('rglow',on);g.classList.toggle('rrec',on&&MAP.rec.reg===r)});
-  drawSelName()}
+  drawSelName();if(window.TB3K)TB3K.sync()}
 function drawSelName(){}
 // brief flourish when the region's cards are flipped (kit reveal on the region's slots)
 function mapReveal(ev){if(!MAP.m||!ANIM)return Promise.resolve();const a=LOCID[2*ev.r];const ents=ev.parts.filter(s=>ev.cardsF&&ev.cardsF[s]&&ev.cardsF[s].length).map(s=>{const ids=ev.cardsF[s];let tot=0;for(const id of ids)tot+=TB.cardInfo(G,id).strength;return {seat:s,value:tot,winner:ev.winner===s}});
@@ -147,9 +147,9 @@ function mapReveal(ev){if(!MAP.m||!ANIM)return Promise.resolve();const a=LOCID[2
 function mapResetReveal(r){try{MAP.m&&MAP.m.resetReveal(LOCID[2*r])}catch(e){}MAP.slotDirty=true}
 // strength chips per region: what you know of each side (your hidden cards, revealed cards, Supporters; a rival's hidden card is "?"),
 // the live preview during a Clash, and the final totals (crown = winner) once it is fought
-function regionChips(f){if(!G||!UI.V||G.phase==='setup')return;const V=UI.V,me=vs();const live=G.clash&&['day','night','tally'].includes(G.step)?preview(V):null;
+function regionChips(f){MAP.pills=[[],[],[]];if(!G||!UI.V||G.phase==='setup')return;const V=UI.V,me=vs();const live=G.clash&&['day','night','tally'].includes(G.step)?preview(V):null;
   for(let r=0;r<3;r++){const R=V.reg[r];const res=UI.clashRes[r];const anySup=V.pl.some(p=>p.supp.r[r]);if(!R.down.length&&!R.up.length&&!anySup&&!res)continue;if(R.done&&!res&&!flipNow(r))continue;
-    const seats=youFirst(V.pl.map(p=>p.seat));const pills=[];
+    const seats=youFirst(V.pl.map(p=>p.seat));const pills=MAP.pills[r]=[];
     const fv=flipNow(r);
     for(const s of seats){let txt,win=false;
       if(fv){if(fv[s])txt=String(fv[s].reduce((a,b)=>a+b,0)+V.pl[s].supp.r[r]);else continue}else
@@ -169,3 +169,6 @@ function renderCouncils(){const el=$('#cstrip');if(!el)return;const V=UI.V;if(!V
   const n=DD.COUNCILS.reduce((a,c)=>a+V.council[c].length,0);const all='<button class="cs-c cs-f" data-a="road4" aria-label="Councils and Favour"><b>Councils</b><span>'+(n?n+(n>1?' cards':' card'):'empty')+'</span></button>';
   let tac='';if(me>=0){const P=V.pl[me];const left=P.tac.filter(t=>!t.ex&&!t.burn).length;tac='<button class="cs-c cs-t" data-a="rival" data-s="'+me+'" aria-label="Your Tactics"><b>Tactics</b><span>'+left+' left</span></button>'}
   const h=(taught('council')?all:'')+(taught('tactic')?tac:'');if(el._h!==h){el._h=h;el.innerHTML=h}}
+// ?look=3d: the kingdom as a landscape (kingdom3d.js, a trial, off by default). One extra file, fetched only then; no WebGL, no file: this map stays
+(function(){if(new URLSearchParams(location.search).get('look')!=='3d')return;try{const g=document.createElement('canvas').getContext('webgl2');if(!g)return;const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(e){return}
+  addEventListener('load',()=>{const s=document.createElement('script');s.src='models/kingdom3d.js?v=@K3@';s.async=true;document.head.appendChild(s)})})();
