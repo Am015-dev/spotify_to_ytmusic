@@ -652,7 +652,7 @@ function checkInvariants(G) {
   useMap(G); var bad = [];
   var tot = {}; NAT_ORDER.forEach(function (n) { tot[n] = [G.R[n][0] + G.dead[n][0], G.R[n][1] + G.dead[n][1], G.R[n][2] + G.dead[n][2]]; });
   ['A', 'IN'].forEach(function (k) { for (var r in G[k]) { if (!REG[r]) bad.push('bad region ' + r); var a = G[k][r]; if (units(a) > 10 && !G.pend) bad.push('stack>10 ' + r); if (k === 'IN' && units(a) > 5 && !G.pend) bad.push('siege>5 ' + r); for (var n in a) for (var i = 0; i < 3; i++) { if (a[n][i] < 0) bad.push('neg ' + r); tot[n][i] += a[n][i]; } } });
-  for (var nr in G.N) tot.pt[2] += G.N[nr]; if (G.hillcv) tot.cv[0] -= G.hillcv;
+  for (var nr in G.N) tot.pt[2] += G.N[nr]; if (G.hillcv) tot.cv[0] -= G.hillcv; if (G.C.rider && G.C.rider !== 'out') tot.va[2]++;
   for (var bp = G.pend; bp; bp = bp.d && bp.d.back) if (bp.h === 'battle' && bp.d.rear) for (var bn in bp.d.rear) for (var bi = 0; bi < 3; bi++) tot[bn][bi] += bp.d.rear[bn][bi];
   var SUc = setupOf(G), RIc = reinfOf(G);
   NAT_ORDER.forEach(function (n) { var s = SUc, e = [0, 0, 0]; for (var r in s) if (s[r][n]) for (var i = 0; i < 3; i++) e[i] += s[r][n][i]; for (var j = 0; j < 3; j++) { e[j] += RIc[n][j] + (j === 2 && G.gv && G.gv[n] && !G.gv[n].was ? 1 : 0); if (e[j] !== tot[n][j]) bad.push('count ' + n + j + ' ' + tot[n][j] + '!=' + e[j]); } });

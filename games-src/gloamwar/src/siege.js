@@ -2,6 +2,14 @@
    G.sg = {at: {region: {t: towers, c: catapults, d: despair markers}}}. In a battle: B.sg = 1, B.deed = {l: strategoi, cs: heroes who left the army for the deed, r: the last throw}. */
 XBOX.siege = { soon: 1, n: 'Towers and catapults', year: 2026, line: 'Engines for the Court before your walls, brave deeds for the besieged' };
 var SGMAX = 6, SGDOOM = 12, SGHERE = 5, DEED = ['hit', 'hit', 'save', 'save', 'fall', ''];   // the six faces of the deed die are ours
+// The two event cards that replace (read on the printed cards, 27 Dec): up to 2 engines of any kind join the siege, then a storm of the usual length. In its first round the Empire
+// plays a battle card only with a companion there, and starts no brave deed (B.nod).
+OPS.sgarm = { may: function () { return true; }, opts: function (G, s, op, d) {
+  if (d.got.length >= 2) return []; var o = [];
+  (d.got.length ? [d.got[0]] : cardAttacks(G, s, op.c ? { siege: 1, c: op.c } : { siege: 1, nat: op.nat }).map(function (m) { return m.to; })).forEach(function (r) { ['t', 'c'].forEach(function (k) { if (sgSum(G, k) < SGMAX) o.push({ t: 'eopt', v: r + ':' + k, rid: r, w: (k === 't' ? 'A siege tower at ' : 'A catapult at ') + REG[r].n }); }); }); return o; },
+  take: function (G, s, op, d, m) { d.got.push(m.rid); sgRaise(G, m.rid, m.v.split(':')[1]); d.q[d.i + 1] = Object.assign({}, d.q[d.i + 1], { to: m.rid }); } };   // the storm is where the engines stand
+XK('siege', 'gs02', 2, 'GS', 'A', 'Engines before the Walls', 'onslaught', 'gs20', 'ram:cv', [{ o: 'sgarm', nat: 'cv' }, { o: 'attack', siege: 1, nat: 'cv', nod: 1 }], 'With {vael} in play and {cv} troops at a siege: place up to 2 engines there, then storm. In the first round the Empire plays no battle card unless a companion is there, and starts no brave deed.');
+XK('siege', 'gc20', 20, 'GC', 'C', 'The Ram and Its Towers', 'dread', 'gs14', 'ram:marshal', [{ o: 'sgarm', c: 'marshal' }, { o: 'attack', siege: 1, c: 'marshal', nod: 1 }], 'With the {marshal} at a siege: place up to 2 engines there, then storm. In the first round the Empire plays no battle card unless a companion is there, and starts no brave deed.');
 function sgSetup(G) { G.sg = { at: {} }; }
 function sgHere(G, r) { return G.sg && G.sg.at[r] || null; }
 function sgSum(G, k) { var t = 0; for (var r in G.sg.at) t += G.sg.at[r][k]; return t; }
@@ -32,7 +40,7 @@ function sgSpend(G, B, n) { if (!n) return; var r = B.r, i = 0, k = n; G.sg.at[B
 function sgLead(G, B, d) { return d.l + d.cs.filter(function (c) { return isOnMap(G, c); }).reduce(function (t, c) { return t + CHARS[c].ld; }, 0); }
 function sgWho(G, B) { var a = G.IN[B.to], l = 0; for (var n in a || {}) l += a[n][2]; return { l: l, cs: charsAt(G, B.to, 'D').filter(function (c) { return CHARS[c].ld > 0; }) }; }
 function sgDeeds(G, B) {   // the usual choices; any part is legal (sgDeedOK)
-  if (!G.sg || !B.siege || B.as !== 'G' || B.deed || B.stage && B.stage !== 'dcard' && B.stage !== 'acard') return []; var w = sgWho(G, B), o = [], add = function (l, cs) { if ((l || cs.length) && !o.some(function (m) { return m.l === l && m.cs.join() === cs.join(); })) o.push({ t: 'deed', l: l, cs: cs }); };
+  if (!G.sg || !B.siege || B.as !== 'G' || B.deed || B.nod && B.round <= 1 || B.stage && B.stage !== 'dcard' && B.stage !== 'acard') return []; var w = sgWho(G, B), o = [], add = function (l, cs) { if ((l || cs.length) && !o.some(function (m) { return m.l === l && m.cs.join() === cs.join(); })) o.push({ t: 'deed', l: l, cs: cs }); };
   for (var i = 1; i <= Math.min(3, w.l); i++) add(i, []); w.cs.forEach(function (c) { add(0, [c]); }); if (w.cs.length + w.l > 1) add(w.l, w.cs); return o;
 }
 function sgDeedOK(G, B, m) { var w = sgWho(G, B); return !B.deed && m.l >= 0 && m.l <= w.l && m.l === Math.floor(m.l) && m.l + m.cs.length > 0 && m.cs.every(function (c, i) { return w.cs.indexOf(c) >= 0 && m.cs.indexOf(c) === i; }); }

@@ -18,7 +18,7 @@ function startBattle(G, s, from, to, u, o) {
     return;
   }
   if (G.mp) mpTouch(G, natsIn(go), at);
-  attackedNations(G, ar.def, 'attacked', to);
+  attackedNations(G, ar.def, 'attacked', to); if (o.rider) riderIn(G, B, at, go);
   log(G, s, (s === 'D' ? 'Empire' : 'Night Court') + (B.siege ? ' storms the walls of ' : B.sortie ? ' sallies out at ' : ' attacks ') + REG[to].n, 'battle');
   ev(G, { k: 'battle', from: from, to: to, s: s });
   G.pend = { h: 'battle', side: B.ds, d: B };
@@ -138,7 +138,7 @@ function advance(G, B, u, cs) {   // the winner moves in with all or part of the
 }
 function endBattle(G, B, why) {
   if (B.luck) G.firstWon = B.luck === B.as ? why === 'won' : why !== 'won';   // scripted first battle: did the player come out on top
-  rearBack(G, B); if (G.hillcv) ppHillsBack(G, B);
+  rearBack(G, B); if (B.rider) riderOut(G); if (G.hillcv) ppHillsBack(G, B);
   // garrison comes out when nobody besieges it
   clean(G, B.to); clean(G, B.from); ['to', 'from'].forEach(function (k) { releaseSiege(G, B[k]); });   // clean first: lone leaders left by a wiped besieger fall before the garrison comes out
   clean(G, B.to); clean(G, B.from); if (G.sg && B.siege) sgDoomUp(G, B.to);

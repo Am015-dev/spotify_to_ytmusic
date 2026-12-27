@@ -1990,6 +1990,47 @@
    "offered": true
   },
   {
+   "id": "x9",
+   "name": "The masked rider (small set)",
+   "year": 2026,
+   "switch": "on by default in the full war",
+   "items": [
+    {
+     "what": "Event card of the Empire",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Hero card",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Cards raise troops",
+     "change": "A leader of the horse nation joins an army with a unit of that nation, also behind besieged walls; then that army may march or attack",
+     "kind": "adds",
+     "state": "in",
+     "test": "small-test.js",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Leaders",
+     "change": "In that attack one of these leaders is a hero of level 2 and leadership 1 until the battle ends; battle cards count a companion",
+     "kind": "exception",
+     "state": "in",
+     "test": "small-test.js",
+     "source": "PHOTO"
+    }
+   ],
+   "offered": true
+  },
+  {
    "id": "x8",
    "name": "Towers and catapults",
    "year": 2026,
@@ -2013,9 +2054,9 @@
      "what": "Dice of the brave deed",
      "published": 3,
      "ours": 0,
-     "state": "not public",
-     "source": "GUIDE",
-     "note": "The six faces are not known. The box is not offered"
+     "state": "partly",
+     "source": "PHOTO",
+     "note": "Signs read on the workshop die: 2 hits, hit with a sword, horn, broken helm, shield. What the last four do is in the rule book only, which no open source shows. The box is not offered"
     },
     {
      "what": "Despair markers",
@@ -2028,33 +2069,25 @@
      "what": "Friendship tokens (second side: seeing glass)",
      "published": 2,
      "ours": 0,
-     "state": "not public",
-     "source": "GUIDE",
-     "note": "Known: the Empire uses one, then it is a seeing token of the Court. What either side gets is not public (searched 22 and 23 Dec; the publisher's page refuses programs). Not in the game, not replaced"
+     "state": "partly",
+     "source": "PHOTO",
+     "note": "Both sides seen: the Court side draws an event card (known sign); the Empire side shows the ring of the company and two arrows, its action is not confirmed. Not in the game"
     },
     {
      "what": "Event cards",
      "published": 2,
-     "ours": 0,
-     "state": "not public",
-     "source": "GUIDE",
-     "note": "Their words are not public (searched as above). Not in the game"
+     "ours": 2,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "Built (siege-test.js): both replace a card of the Court. Not offered, because the box waits for the die"
     },
     {
      "what": "Card of the brave deed",
      "published": 1,
      "ours": 1,
-     "state": "ours",
-     "source": "GUIDE",
-     "note": "Its printed words are not known. The box is not offered"
-    },
-    {
-     "what": "Small set with it: event card and hero card",
-     "published": 2,
-     "ours": 0,
-     "state": "not public",
-     "source": "GUIDE",
-     "note": "Its words are not public (searched as above). Not in the game"
+     "state": "in",
+     "source": "PHOTO",
+     "note": "Read: works as built. The box is not offered"
     }
    ],
    "rules": [
@@ -2119,10 +2152,10 @@
      "rule": "A battle card each round",
      "change": "A brave deed takes its place: leaders and heroes of the garrison leave the army for up to 3 special dice; it lasts for later rounds of the storm",
      "kind": "adds",
-     "state": "not public",
+     "state": "partly",
      "test": "siege-test.js",
-     "source": "GUIDE",
-     "note": "Die faces not known; the box is not offered"
+     "source": "PHOTO",
+     "note": "Card and die signs read; four signs without a known effect; the box is not offered"
     },
     {
      "rule": "Tokens",
@@ -2131,7 +2164,15 @@
      "state": "not public",
      "test": "",
      "source": "GUIDE",
-     "note": "What they give is not public: not in the game"
+     "note": "Court side: draw an event card. Empire side not confirmed: not in the game"
+    },
+    {
+     "rule": "Event cards",
+     "change": "Two cards of the Court are replaced: up to 2 engines join a siege, then a storm; in its first round no battle card without a companion and no brave deed",
+     "kind": "exception",
+     "state": "in",
+     "test": "siege-test.js",
+     "source": "PHOTO"
     }
    ],
    "offered": true
