@@ -235,3 +235,12 @@ body:has(.spot) .mark{pointer-events:none}.spot{position:absolute;width:400px;he
 @media(max-width:899px){.ware>img:not(.thing){height:62px}#page.quarrel .crew img{height:62px}#page.quarrel .crew button{min-width:58px;font-size:14px;padding:3px 3px 5px}#page.quarrel header ul{font-size:15px}}
 /* the fifth box: many chips on one hero go into two rows on a phone, gold and tokens are in the pack then */
 @media(max-width:899px){#mat>.cds:has(.qf){flex-wrap:wrap-reverse;width:166px}#mat>.cds:has(.qf) [data-info=gold5],#mat>.cds:has(.qf) [data-info=tokf]{display:none}}
+/* newcomer faults: hand text never pushes the damage line out; phone map bar wraps; who-goes halves are named; small targets; notes stay free of Take back */
+.card .tx{flex:0 1 auto;min-height:0;overflow:hidden}.card .ft{flex:none}
+.fan[data-cap]::before,.rug[data-cap]::before{content:attr(data-cap);position:absolute;left:4px;top:-8px;padding:3px 8px;border-radius:3px;background:#f3e4c6;color:#2e1f30;font-weight:700;font-size:14px;line-height:1;pointer-events:none;z-index:9}
+@media(max-width:899px){.way{flex-wrap:wrap;gap:6px}
+#pSurge{min-width:44px;min-height:44px;align-items:center}#piles{width:148px}.pile{width:44px}#pEnc{left:52px}.cord{width:44px}.aimb{min-height:44px}
+#mat>.cds .cd{position:relative}#mat>.cds .cd::after{content:'';position:absolute;inset:-9px 0}
+body:has(#acts .btn.quiet) #foes{margin-top:44px}#hand{bottom:19px}}
+@media(max-width:899px){.tall .hintl{bottom:268px}.fan[data-cap]::before{top:-4px}}
+@media(min-width:900px){.card .tx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}}

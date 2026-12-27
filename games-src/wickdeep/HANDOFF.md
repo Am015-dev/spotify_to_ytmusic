@@ -59,3 +59,6 @@ Hold-outs and cage races (5, 7, 28, 32) last only 5 to 6 rounds; doors still use
 - Saves: campaigns are upgraded (C.upgrade: old items are paid back in gold), a half-played old adventure is dropped.
 - Open: on a big TOUCH screen (tablet layout at laptop width) the two cards stretch into tall strips and the plain Move button is cut; with a mouse the desk layout is right.
 - Next: SCENARIOS-PLAN.md.
+
+## 3D trial (`?look=3d`, off by default)
+`src/stage3d.js` fetches `games/wickdeep/models/dungeon3d.js` (three + `props3d.js` things, `crew3d.js` figures, `crypt3d.js` camera, room, floor sheets) only when asked. Hooks: `ui1.drawNow` asks `WD3.paint()` first; `drawOnHex`, `drawMarks`, `drawClaps`, `drawHints` (ui1.js) and `WDLOOK.kind`, `WDLOOK.face` (look.js) are the same drawing code, cut out so that both views use it. Taps, floats and effects find their place through `toScreen` / `fromScreen`, which look through the 3D camera while it is on. A new thing in look.js needs a body in props3d.js, a new figure a cut line in `art/cuts3d.png` (without one it stands as a whole card); `node test/dungeon3d.test.js` tells.

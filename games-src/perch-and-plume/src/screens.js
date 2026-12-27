@@ -48,7 +48,7 @@ function showConfig() {
       (CFG.box.x6 ? [['calm', 'Without the hummingbirds', 'Only the birds of Hummingbird Garden.'], ['short', 'A shorter game', '1 turn less in every round.']].map(function (x) { return '<button type="button" class="btn boxb' + (CFG.box[x[0]] ? ' on' : '') + '" data-box="' + x[0] + '" aria-pressed="' + !!CFG.box[x[0]] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></button>'; }).join('') : '') + '</div></div>';
     h += '<div class="tmenu"><button type="button" class="btn big primary" data-go="1">Start the year</button><button type="button" class="btn" data-back="1">Back</button></div>';
     el.innerHTML = h;
-    $$('[data-all]', el).forEach(function (b) { b.onclick = function () { CFG.box = +b.dataset.all ? Object.assign({}, DEFBOX) : {}; draw(); }; });
+    $$('[data-all]', el).forEach(function (b) { b.onclick = function () { CFG.box = +b.dataset.all ? Object.assign({ pair: 1 }, DEFBOX) : {}; draw(); }; });
     $$('[data-n]', el).forEach(function (b) { b.onclick = function () { CFG.n = +b.dataset.n; draw(); }; });
     $$('[data-k]', el).forEach(function (b) { b.onclick = function () { var x = b.dataset.k.split(':'); CFG.kinds[+x[0]] = x[1]; draw(); }; });
     $$('[data-l]', el).forEach(function (b) { b.onclick = function () { CFG.lvl = b.dataset.l; draw(); }; });
