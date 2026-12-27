@@ -669,7 +669,7 @@
      "ours": 7,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js; 12 of 14 sides checked against pictures (content/x1.json), Amberley black dice corrected; the 2 Nunatak sides have no picture",
+     "note": "read space by space from the printable sheet; test: boxes-test.js; all 14 sides checked against pictures, the 2 Nunatak sides on the publisher's print-and-play sheet (content/x1.json), Amberley black dice corrected; flight cards compared (test: boxes-test.js flight cards)",
      "pic": {
       "kind": "none"
      }

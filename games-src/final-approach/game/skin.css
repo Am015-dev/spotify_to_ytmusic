@@ -110,6 +110,8 @@ html.slip:not(.ph) #bd>#acts{display:flex!important;flex-flow:row wrap;align-con
 #bd>#selinfo{position:absolute!important;z-index:6;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}#bd>#selinfo .cof{display:flex;align-items:center;justify-content:center;gap:10px;height:100%;background:none!important}#bd>#selinfo .cof *{color:#14202c!important;font-size:18px!important}#bd>#selinfo .cof .chipb{width:58px;height:40px;min-height:0;font-size:24px!important;background:#fff!important}#bd:has(>#selinfo .cof) #pz .tray:has(.die.sel){align-items:flex-start}
 html.slip #bd>#acts:empty{display:none!important}html.slip.ph #bd>#acts{background:none;border:0;padding:3px 2px}
 html.slip:not(.ph) #bd>#says{display:flex!important;flex-flow:row wrap;align-content:center;justify-content:center;gap:6px;padding:4px;overflow:auto}html.slip:not(.ph) #bd>#says:has(.say:nth-of-type(6)){align-content:start}html.slip #bd>#says:empty{display:none!important}
+/* the phrases box is three rows (ui2.js offers fewer phrases once something was said): never cut at the top or bottom */
+html.slip:not(.ph) #bd>#says{align-content:safe center;gap:4px}html.slip:not(.ph) #bd>#says>*{min-height:38px!important;margin:0!important;padding-top:0!important;padding-bottom:0!important;line-height:1.1}html.slip:not(.ph) #bd>#says>.sbub{flex:1 1 calc(50% - 4px);min-width:0;box-sizing:border-box;text-align:center}
 html.slip.fabrief:not(.ph) #pz .tray.p .die.used,html.slip #pz .tray .who{visibility:hidden}
 #bd.ending>#promptDock,#bd.ending>#acts,#bd.ending>#says{visibility:hidden}
 @media (min-width:700px){html.slip:not(.ph) .gx-main{grid-template-rows:minmax(0,1fr) 56px!important}
