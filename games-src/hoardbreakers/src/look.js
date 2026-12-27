@@ -30,7 +30,7 @@ L.plans = function (G, base) { var c = [], add = function (m) { if (m && !c.some
   A.score(G).some(function (p) { if (!p.m) return false; var k = p.m.t + (p.m.p || ''); by[k] = (by[k] || 0) + 1; if (by[k] <= (p.m.t === 'move' ? 4 : 2)) add(p.m); return c.length >= L.K; });
   E.legal(G, 1).forEach(function (m) { var k = m.t === 'end' ? 'end' + (m.eye || '') : m.t === 'help' || m.t === 'item' || m.t === 'trap' || m.t === 'take' || m.t === 'power' && D.POW[m.p].use === 'day' ? [m.t, m.p, m.i, m.on].join() : ''; if (k && !seen[k]) { seen[k] = 1; add(m); } }); return c; };
 // one hero after the other: looking one round ahead made it worse there (0 of 15 games against 22 of 100), so the first idea counts
-L.start = function (G) { var b = A.think(G), P = G.phase === 'hero' || G.pend ? L.plans(G, b) : [b.m], n = Math.ceil(L.M / 3); return { G: G, base: b, k: 0, i: 0, to: n, live: P.map(function (m) { return { m: m, s: 0, n: 0, v: [] }; }), done: P.length < 2 || !!G.c.lairs }; };
+L.start = function (G) { var b = A.think(G), P = G.phase === 'hero' || G.pend ? L.plans(G, b) : [b.m], n = Math.ceil(L.M / 3); return { G: G, base: b, k: 0, i: 0, to: n, live: P.map(function (m) { return { m: m, s: 0, n: 0, v: [] }; }), done: P.length < 2 || !!G.c.lairs || !!G.c.plain }; };
 function trial(G, m, no) { var C = L.hide(G, G.turn * 1000 + no + Math.abs(G.rng) % 997), end = C.turn + C.heroes.length, i = 0; E.apply(C, m); while (!C.over && C.turn < end && i++ < 400) E.apply(C, A.think(C).m); return L.worth(C); }
 L.step = function (J, ms) {   // think for ms milliseconds (without: to the end). Answers {m, why}, or null = not finished
   var t0 = Date.now(), rank = function () { J.live.sort(function (a, b) { return b.s / b.n - a.s / a.n; }); };

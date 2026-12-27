@@ -262,6 +262,7 @@ Coffins (FORUM): 1 of 10 hides the Host, 1 a stake, 3 a treasure. NOT FOUND: wha
 | 17 Two Lamps, One Tunnel | the sick hero starts a turn at the fountain with the holy water | he starts alone in the bone nook, level 2 with two more powers; a stack of 7 for his way, the other one for ours | each turn we dig on either side; his encounters turn his cards down, all down = damage of his surge; at the stair both maps join and an alarm rings | Kasper, at the fountain |
 | 18 The Skull | carry the skull out by the start | chapel 9 to 12, circle 13 to 16; the Host's crypt is laid far from the circle; 5 things on black arrows | who starts a turn at 0 becomes a wraith; we must beat him and pray in the chapel. Lost with two wraiths | the Host |
 | 19 Three on the Roof | beat all the statues | the king's crypt is the 5th tile; **1 surge** | with it all statues wake (2, or 3 for 4 and 5 heroes); no more tiles, an encounter every turn | - |
+Built 27 Dec: numbers 14 to 19 of this table are stops 17 to 22 on the map (`src/webrules.js`, test `web-test.js`); 16 is "Nela's Brother", because the print asks for the cleric, not the fighter; in 19 the statues come out of the monster pile.
 Our box A adventures run shorter than the book (villain at tile 5 to 7 instead of 9 to 12): start from the same shortening and settle numbers with `sim-adv.js`, aim 75 / 55 / 35.
 
 ### 5f. In five publishable parts
