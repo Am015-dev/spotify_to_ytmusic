@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "vale-of-banners",
+  "title": "Every box as printed",
+  "items": [
+   "All estates, road spaces, solo estates and steward cards are the printed ones now",
+   "Nothing made up is left, and no box is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "wickdeep",
   "title": "Foes as printed",
   "items": [
