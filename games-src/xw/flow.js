@@ -110,7 +110,7 @@ function rockHits(s,m){const key=[G.round,s.id,s.x,s.y,s.h,m.s,m.t,m.d||0].join(
 function offMat(s,m){const p=finalPose(s,B(s),m);return offBoard(p,B(s))&&!(G.ms&&msFleeOK(s,p))}// leaving that wins a mission is no danger
 // a move the ★ must never pick while any safe move exists: off the mat, onto or through a rock, or a red while stressed
 function unsafeMv(s,m){return offMat(s,m)||rockHits(s,m)>0||(exColor(s,m).c==='r'&&!!s.stress)||!dialOK(s,m)}
-function rockHits0(s,m){const b=B(s),p=finalPose(s,b,m);if(G.rocks.some(o=>polyOverlap(corners(p,b),rockPoly(o))))return 2;return tplPoints(s,b,m,4).some(q=>G.rocks.some(o=>polyPointDist(q,rockPoly(o))<=TPL_W/2))?1:0}
+function rockHits0(s,m){const b=B(s),p=finalPose(s,b,m),X=MX(),L=X?G.rocks.filter(o=>!pilotHas(s,'mirel')&&!(X.ignoreRock&&X.ignoreRock(s,o))):G.rocks;/* a mission may make a rock harmless for a ship */if(L.some(o=>polyOverlap(corners(p,b),rockPoly(o))))return 2;return tplPoints(s,b,m,4).some(q=>L.some(o=>polyPointDist(q,rockPoly(o))<=TPL_W/2))?1:0}
 function recBox(s,sug){if(!UI.hints)return '';const m=dialOf(s)[sug],c=exColor(s,m).c;const si=sugInfo(s,sug);
   const bad=dialOf(s).filter((x,i)=>i!==sug&&rockHits(s,x)).length;const rock=bad&&!rockHits(s,m)?` It also avoids the asteroids that ${bad} other move${bad>1?'s':''} would hit.`:'';
   let alt='';if(c==='r'){const a=saferAlt(s);if(a!=null&&a!==sug)alt=` Safer: <b>${mvWords(dialOf(s)[a])}</b>.`}
@@ -141,7 +141,7 @@ function actNow(s,o,a){const mi=inArcOf(s),th=arcsOnMe(s);
   if(o.a==='TL'){const t=ship(o.arg);if(!t)return '';const rg=rangeOf(baseDist(s,B(s),t,B(t)));const ina=mi.some(x=>x.e===t);return `Lock ${nm(t)} (range ${rg}): when you attack it you may reroll any attack dice. The lock stays until you use it.${ina?'':' It is not in your arc right now.'}`}
   if(o.p&&/^(BR|BO|EH|DD)$/.test(o.a)){const mi2=inArcOf(s,o.p),th2=arcsOnMe(s,o.p);return `${o.a==='BO'?'Surge forward':o.a==='DD'?'Turn hard':'Slide sideways'} (hover to see the ghost). Ends ${mi2.length?`with ${nm(mi2[0].e)} in your arc at range ${mi2[0].rg}`:'with nobody in your arc'}${th2.length?`, in ${nm(th2[0].e)}'s arc`:', outside every enemy arc'}.`}
   return a&&a.d?a.d:''}
-function recAct(s){const acts=actionsFor(s);if(acts.some(a=>/^RP\d/.test(a.a)))return acts.find(a=>/^RP\d/.test(a.a)).a;const mi=inArcOf(s),th=arcsOnMe(s);const has=x=>acts.some(a=>a.a===x);
+function recAct(s){const acts=actionsFor(s);const go=MX()&&acts.find(a=>/^M_/.test(a.a));if(go)return go.a;/* the action of the mission comes first */if(acts.some(a=>/^RP\d/.test(a.a)))return acts.find(a=>/^RP\d/.test(a.a)).a;const mi=inArcOf(s),th=arcsOnMe(s);const has=x=>acts.some(a=>a.a===x);
   if(!mi.length&&th.length&&has('E'))return 'E';if(has('F'))return 'F';if(has('E'))return 'E';return null}
 function actionHTML(s){const acts=actionsFor(s);const g=guided();const rec=recAct(s);const ord=G.order||[];const i=ord.indexOf(s.id);
   let h=`<p class="head">Activation · ${esc(shortName(s))}: choose one action</p>${stepList([`Reveal and move: ${s.rev?mvWords(s.rev):'moved'}`,'Choose one action'],1)}`;

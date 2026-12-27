@@ -3,15 +3,15 @@
 // Nothing is locked to a grid: any legal spot, any facing. A red outline means the spot is not allowed, and the line below says why.
 const DEG=Math.PI/180;
 function placing(){return !!(G&&G.phase==='ask'&&G.q&&G.q.free&&humanTurn())}
-function placePoly(F,p){return F.kind==='rock'?rockPoly(Object.assign({},F.rock,{x:p.x,y:p.y,rot:p.h})):F.kind==='sat'?satPoly(p):corners(p,F.b)}
+function placePoly(F,p){return F.kind==='tok'?tokPoly(Object.assign({},F.tok,p)):F.kind==='rock'?rockPoly(Object.assign({},F.rock,{x:p.x,y:p.y,rot:p.h})):F.kind==='sat'?satPoly(p):corners(p,F.b)}
 function placeNow(){const q=G.q,k=q.kid+'|'+G.seed;if(!UI.pl||UI.pl.k!==k){const r=recOpt(q).o||q.opts[0],p=(r&&r.p)||{x:MATX/2,y:MAT/2,h:0};UI.pl={k,x:p.x,y:p.y,h:p.h}}return UI.pl}
-function placeWhat(q){return q.free.kind==='rock'?'the '+rockName(q.free.rock):q.free.kind==='sat'?'the satellite':shortName(ship(q.free.id))}
+function placeWhat(q){return q.free.kind==='tok'||q.free.kp&&q.free.what?(q.free.kind==='ship'?shortName(ship(q.free.id)):'the '+q.free.what):q.free.kind==='rock'?'the '+rockName(q.free.rock):q.free.kind==='sat'?'the satellite':shortName(ship(q.free.id))}
 // kit = the board layer's own helpers (board.js)
 function placeUI(kit){const q=G.q,F=q.free,P=placeNow();const line=(pts,c)=>kit.pathW(pts.concat([pts[0]]),c);
   for(const z of F.zones||[])line([{x:z[0],y:z[1]},{x:z[2],y:z[1]},{x:z[2],y:z[3]},{x:z[0],y:z[3]}],'bfzone');
   if(F.kind==='rock'&&!F.ms){const a=2*RANGE,b=MAT-a,c=MATX-a;line([{x:a,y:a},{x:c,y:a},{x:c,y:b},{x:a,y:b}],'bfzone')}
   if(F.kind==='sat'){const z=edgeRect(G.ms.D,F.r);line([{x:RANGE,y:z[1]},{x:MAT-RANGE,y:z[1]},{x:MAT-RANGE,y:z[3]},{x:RANGE,y:z[3]}],'bfzone')}
-  const out=kit.pathW([],'bfpl'),nose=F.kind==='ship'?kit.pathW([],'bfpl'):null;const turns=F.kind!=='sat';
+  const out=kit.pathW([],'bfpl'),nose=F.kind==='ship'?kit.pathW([],'bfpl'):null;const turns=F.kind!=='sat'&&!F.lockH&&!(F.tok&&F.tok.r);
   const grip=kit.item('','bfgrip',{x:P.x,y:P.y,label:'Drag '+placeWhat(q),tag:'div'}),turn=turns?kit.item('⟳','bfturn',{x:P.x,y:P.y,label:'Turn '+placeWhat(q),tag:'div'}):null;
   const none=q.opts.find(o=>o.k==='-');
   kit.setBtns(`${turns?'<button class="btn" type="button" data-pl="l" aria-label="Turn left">↺</button><button class="btn" type="button" data-pl="r" aria-label="Turn right">↻</button>':''}<button class="btn primary big" type="button" data-pl="ok">Place ✓</button>${none?`<button class="btn" type="button" data-pl="no">${esc(none.l)}</button>`:'<button class="btn" type="button" data-a="autoplace">Auto-place all</button>'}`);
@@ -28,7 +28,7 @@ function placeUI(kit){const q=G.q,F=q.free,P=placeNow();const line=(pts,c)=>kit.
 // the real model stands where the piece will stand; ships still waiting to be placed stay off the mat
 function placeShow(F,P){if(typeof V3==='undefined'||!V3.on)return;
   if(F.kind==='ship'){const m=V3.ships[F.id];if(m){m.visible=true;m.position.copy(W(P.x,P.y));m.rotation.y=P.h}const l=V3.labels[F.id];if(l)l.style.display='none';return}
-  if(!V3.plM||V3.plK!==UI.pl.k){if(V3.plM)V3.root.remove(V3.plM);V3.plK=UI.pl.k;V3.plM=F.kind==='rock'?(F.rock.wreck?wreckMesh:rockMesh)(Object.assign({},F.rock,{x:P.x,y:P.y}),G.rocks.length):satMesh();V3.plR=F.kind==='rock'?F.rock.rot:0;V3.root.add(V3.plM)}
+  if(!V3.plM||V3.plK!==UI.pl.k){if(V3.plM)V3.root.remove(V3.plM);V3.plK=UI.pl.k;V3.plM=F.kind==='rock'?(F.rock.wreck?wreckMesh:rockMesh)(Object.assign({},F.rock,{x:P.x,y:P.y}),G.rocks.length):F.tok?tokMesh(F.tok):satMesh();V3.plR=F.kind==='rock'?F.rock.rot:0;V3.root.add(V3.plM)}
   V3.plM.position.copy(W(P.x,P.y,V3.plM.position.y));V3.plM.rotation.y=P.h-V3.plR}
 function placeTap(g){if(!placing()||!UI.pl||!UI.plDraw)return false;UI.pl.x=Math.max(0,Math.min(MATX,g.x));UI.pl.y=Math.max(0,Math.min(MAT,g.y));sfx('click');UI.plDraw();return true}
 function placeGo(){const P=UI.pl;if(!placing()||!P||placeWhy(G.q,P.x,P.y,P.h))return;sfx('token');uiAct({act:'place',x:P.x,y:P.y,h:P.h})}
@@ -58,22 +58,17 @@ function satMesh(){const g=new THREE.Group(),r=S3(SAT_R),M=(c,m)=>new THREE.Mesh
   if(V3.plM&&!(placing()&&G.q.free.kind!=='ship'&&UI.pl&&UI.pl.k===V3.plK)){V3.root.remove(V3.plM);V3.plM=null;V3.plK=null}
   if(placing()&&UI.pl&&UI.pl.k===G.q.kid+'|'+G.seed)placeShow(G.q.free,UI.pl);return r}}
 // ---- missions: the aim and how far it is, always on top of the mat ----
-function msStatus(){if(!G||!G.ms)return '';const {k,D,A}=G.ms;
+function msStatus(){if(!G||!G.ms)return '';if(MX()){const k=typeof soloSide==='function'?soloSide():0;return esc(MX().line(roleOf(k>=0?k:planSide()>=0?planSide():0)))}const {k,D,A}=G.ms;
   if(k==='escort'){const e=envoy(),hp=e.alive?e.hull-hullDmg(e):0,far=Math.max(0,Math.ceil((D===0?MAT-e.y-20:e.y-20)/120));return `Shuttle ${tok('hull')}${hp}${e.shMax?` ${tok('shield')}${e.sh}`:''} · ${far} move${far===1?'':'s'} to safety`}
   if(k==='drive'){const s=ship(G.ms.dis);return !s?'':G.round<5?`Drive out: escape from round 5, now ${Math.max(1,G.round)}`:'Drive repaired: leave over an edge!'}
   const L=satsLeft().length,c=alive().filter(s=>carried(s));return L?`${L} satellite${L===1?'':'s'} left · ${c.reduce((n,s)=>n+carried(s),0)} scanned`:`Data aboard ${c.map(s=>esc(shortName(s))).join(', ')||'nobody'}: ${G.fac[0]===0?'home is the top edge':'home is the bottom edge'}`}
-function msBar(ov,k){let e=document.getElementById('bfms');if(!e){if(!ov)return;e=document.createElement('div');e.id='bfms';e.setAttribute('role','status');ov.appendChild(e)}const h=G&&G.ms&&G.round>0&&k&&k!=='over'?msStatus():'';e.hidden=!h;if(e._h!==h){e._h=h;e.innerHTML=h}}
-const msAim=side=>MISSIONS[G.ms.k].win[G.fac[side]===0?0:1];
-function missionsHTML(){const L=UI.ms=UI.ms||{side:0,big:false};
-  return `<div class="dlg msn" role="dialog" aria-modal="true" aria-label="Missions"><h2>Missions</h2><p class="lead">Three battles with their own way to win.</p>
-  <div class="row seg"><button class="btn ${L.side===0?'on':''}" data-ms="side0">Fly for the ${esc(FACTIONS[0].n)}</button><button class="btn ${L.side===1?'on':''}" data-ms="side1">Fly for the ${esc(FACTIONS[1].n)}</button><button class="btn ${L.big?'':'on'}" data-ms="small">Printed squadrons<small>2 or 3 ships</small></button><button class="btn ${L.big?'on':''}" data-ms="big">100 points a side<small>${fleetCount(true).ships+' ship classes'}</small></button></div>
-  ${Object.keys(MISSIONS).map(k=>{const M=MISSIONS[k];return `<section class="mcard"><h3>${esc(M.n)}</h3><p>${esc(M.d)}</p><p><b>You win:</b> ${esc(M.win[L.side])}</p><button class="btn primary" data-ms="${k}">Fly it</button></section>`}).join('')}
-  <div class="acts"><button class="btn" data-ms="x">Back</button></div></div>`}
+function msBar(ov,k){let e=document.getElementById('bfms');if(!e){if(!ov)return;e=document.createElement('div');e.id='bfms';e.setAttribute('role','status');ov.appendChild(e)}const h=G&&G.ms&&G.round>0&&k&&k!=='over'?msStatus():'';e.hidden=!h;if(e._h!==h){e._h=h;e.innerHTML=h&&`<span data-keep>${h}</span>`}}
+const msAim=side=>msInfo(G.ms.k).win[MX()?roleOf(side):G.fac[side]===0?0:1];
 function startMission(k,o){o=o||{};try{boot3D()}catch(e){}if(typeof NET!=='undefined'&&NET.on)netLeave(true);const L=Object.assign({side:0,big:false},UI.ms,o);
   Object.assign(UI,{msn:false,info:false,stats:false,rules:false,draft:{},pass:null,sel:null,sugCache:null,autoSetup:false,advOpen:false,camp:null,mode:'solo',pl:null});
-  const fac=L.side===0?[0,1]:[1,0];newGame({mission:k,big:L.big,fac,players:[{human:true},{human:false,lvl:UI.lvl}],ex:Object.assign({},UI.ex),squads:L.big?fac.map(f=>randomSquad(f,100,UI.ex)):undefined,seed:freshSeed()});resetGuide();camView('tilt');render()}
+  const X=MSN[k],F=X?X.facs:[0,1],fac=L.side===0?F.slice():[F[1],F[0]];newGame({mission:k,big:L.big&&(!X||!!X.big),fac,players:[{human:true},{human:false,lvl:UI.lvl}],ex:Object.assign({},UI.ex),squads:L.big&&!X?fac.map(f=>randomSquad(f,100,UI.ex)):undefined,seed:freshSeed()});resetGuide();camView('tilt');render()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ms]');if(!b)return;const a=b.dataset.ms,L=UI.ms=UI.ms||{side:0,big:false};sfx('click');
-  if(a==='open')UI.msn=true;else if(a==='x')UI.msn=false;else if(a==='side0'||a==='side1')L.side=+a[4];else if(a==='big'||a==='small')L.big=a==='big';else if(MISSIONS[a]){startMission(a);return}render()});
+  if(a==='open')UI.msn=true;else if(a==='x')UI.msn=false;else if(a==='side0'||a==='side1')L.side=+a[4];else if(a==='big'||a==='small')L.big=a==='big';else if(MISSIONS[a]||MSN[a]&&UI.ex[MSN[a].box]){startMission(a);return}render()});
 // ---- what you fly in Play: one tap on the title. The ready squadrons, every ship class, or your own ----
 function fleetCount(all){const X=all?UI.ex:{},P=Object.keys(PILOTS).filter(k=>!PILOTS[k].tk&&(!PILOTS[k].ex||X[PILOTS[k].ex]));return {ships:new Set(P.map(k=>PILOTS[k].ship)).size,pilots:P.length,ups:Object.keys(UPGRADES).filter(u=>!UPGRADES[u].ex||X[UPGRADES[u].ex]).length}}
 const FLEETS=[['ready','Ready squadrons','100 points a side'],['all','Random ships'],['custom','Build my squadron','100 points']];

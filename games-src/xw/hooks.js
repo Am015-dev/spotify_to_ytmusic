@@ -29,3 +29,6 @@ const nearF=(s,r)=>friendsOf(s).filter(o=>within(o,s,r)||hkAny('longArm',s)&&wit
 // what the computer looks at before it uses a card: enemies it could shoot now, and whether anybody could shoot it
 const shotsNow=s=>enemiesOf(s).filter(e=>{const r=arcReach(s,B(s),e,B(e),s.arc);return r&&rangeOf(r.d)<=3}),inDanger=s=>enemiesOf(s).some(e=>threatTo(e,e,s,s)>0);
 const inFront=(s,o)=>!!arcReach(s,B(s),o,B(o),'F');
+// the printed missions of the boxes (mission-kit.js): MX = the one being played, msStep = its rules for one step of the round; without such a mission nothing happens
+const MSN={},MX=()=>G&&G.ms?MSN[G.ms.k]||null:null;
+function msStep(name,ph,k){const M=MX();if(!M||!M[name])return k();M[name](()=>{if(checkWin()){refresh();return}G.phase=ph;k()})}

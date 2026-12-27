@@ -51,7 +51,7 @@ const pulse=(s,k)=>{const c=UI.statChg[s.id];return c&&c[k]&&Date.now()-c[k]<260
 // the suggested spot varies between games (not within one): pick among the near-best by a hash of the game's seed and the question
 function recPick(q,sc){const a=q.opts.map(o=>[o,sc(o)]).filter(x=>x[1]!=null).sort((x,y)=>x[1]-y[1]);if(!a.length)return q.opts[0];const ok=a.filter(x=>x[1]<=a[0][1]+1.3);let h=((G&&G.seed|0)^Math.imul((q.kid|0)+1,2246822519))>>>0;h=Math.imul(h^h>>>15,2654435761)>>>0;return ok[(h>>>8)%ok.length][0]}
 // missions and reinforcements: the computer's own choice of spot
-function recMs(q){const F=q.free,put=q.opts.filter(o=>o.p);if(!put.length)return q.opts[0];if(F.kind==='ship'){const p=msAiSpot(ship(F.id),put,0);return put.find(o=>o.p===p)||put[0]}
+function recMs(q){const F=q.free,put=q.opts.filter(o=>o.p);if(!put.length||F.kp)return q.opts[0];if(F.kind==='ship'){const p=msAiSpot(ship(F.id),put,0);return put.find(o=>o.p===p)||put[0]}
   const t=F.kind==='rock'?ship(G.ms.dis)||{x:MAT/2,y:MAT/2}:{x:MAT/2,y:G.ms.D===0?200:714};return put.slice().sort((a,b)=>len(sub(a.p,t))-len(sub(b.p,t)))[0]}
 function recOpt(q){if(q.free&&(G.ms||q.key==='reinforce'))return {o:recMs(q),why:'a good place for this mission'};if(q.key==='rock'){const best=recPick(q,o=>{const m=/^([A-E])([1-5])$/.exec(o.l);return m?Math.abs('ABCDE'.indexOf(m[1])-2)+Math.abs(+m[2]-4)*1.2:null});
     return {o:best,why:'in their half, where it blocks their approach and not yours'}}

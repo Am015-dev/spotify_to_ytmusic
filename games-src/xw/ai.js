@@ -51,7 +51,7 @@ function aiPose(side,e){if(!e.moved){const sp=alive().find(o=>o.side===side&&o.f
 // the action-step choice; acts restricts it (free actions), otherwise every legal action
 // a barrel roll may stop at any millimetre; the computer weighs five stops per side
 function aiOpts(s,a){const st=s.base==='L'?10:5;return (a.opts||[]).map((o,i)=>[o,i]).filter(([o])=>o.sh==null||o.sh%st===0)}
-function aiAction(s,acts){acts=acts||actionsFor(s);if(!acts.length)return ['skip'];const lv=LV[G.players[s.side].lvl]||LV.normal;
+function aiAction(s,acts){acts=acts||actionsFor(s);if(!acts.length)return ['skip'];if(MX()){const h=acts.find(a=>/^M_/.test(a.a)&&a.ai!=null&&a.ai!==false);if(h)return [h.a,h.ai===true?h.opts?0:undefined:h.ai]}const lv=LV[G.players[s.side].lvl]||LV.normal;
   if(lv===LV.easy&&rnd(3)===0){const a=acts[rnd(acts.length)];return [a.a,a.targets?a.targets[0]:a.opts?0:undefined]}
   const here={x:s.x,y:s.y,h:s.h};const EP=e=>aiPose(s.side,e);const shots=enemiesOf(s).filter(e=>{const r=arcReach(s,B(s),EP(e),B(e),s.arc);return r&&rangeOf(r.d)<=3});
   const threats=enemiesOf(s).filter(e=>threatTo(e,EP(e),s,here)>0);
@@ -105,7 +105,7 @@ function aiRerollAtk(s,pool,max){const A=G.atk,d=ship(A.d);const canF=(s.focus>0
   const bad=i=>A.dice[i]==='blank'||(A.dice[i]==='focus'&&!canF);return pool.filter(bad).sort((a,b)=>(A.dice[a]==='blank'?0:1)-(A.dice[b]==='blank'?0:1)).slice(0,max)}
 function aiRerollDef(d,pool,max){const A=G.atk;if(max>1)return pool.filter(i=>A.def[i]==='blank'||A.def[i]==='focus'&&!d.focus).slice(0,max);const b=pool.find(i=>A.def[i]==='blank');if(b!=null)return [b];const f=pool.find(i=>A.def[i]==='focus');if(f!=null&&!d.focus)return [f];return []}
 function aiSlipDie(pool){const A=G.atk;const c=pool.find(i=>A.dice[i]==='crit');if(c!=null)return [c];const h=pool.find(i=>A.dice[i]==='hit');return [h!=null?h:pool[0]]}
-function aiTarget(s){if(G.ms){const c=scanTargets(s);if(c.length)return ['scan',c[0]]}let ws=weaponsFor(s);if(s.dmg.some(x=>x.up&&DAMAGE[x.c].k==='blinded'))ws=ws.filter(w=>w.k==='P');// blinded: no discard-to-fire or lock-spending weapon, the primary clears the card
+function aiTarget(s){if(G.ms){const c=scanTargets(s);if(c.length&&!(MX()&&MX().rather&&MX().rather(s)))return ['scan',c[0]]}let ws=weaponsFor(s);if(s.dmg.some(x=>x.up&&DAMAGE[x.c].k==='blinded'))ws=ws.filter(w=>w.k==='P');// blinded: no discard-to-fire or lock-spending weapon, the primary clears the card
   let best=null,bv=0;
   for(const w of ws)for(const t of w.targets){const d=ship(t.id);const sd=shotDice(s,w,t,d);
     let v=expDmg(sd.atk,sd.def,s.focus>0||s.tl===d.id,d.focus>0)+(d.evade?-.5:0);if(v>=remaining(d))v+=3;v*=(1+d.cost/60)*(G.ms?msTargetWorth(s,d):1);if(w.k!=='P')v-=.4;{const f=w.ui!=null&&UPGRADES[s.ups[w.ui].id].wpn.soft;if(f)v*=typeof f==='function'?f(s,d):.5}// keep one-shot weapons for good shots

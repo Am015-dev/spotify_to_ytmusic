@@ -17,9 +17,9 @@ const disabledNow=s=>msIs('drive')&&G.ms.dis===s.id&&G.round<5;
 const msDialOK=(s,m)=>!disabledNow(s)||m.s<=2;// a disabled ship may only be given speed 1 and 2 maneuvers
 
 // ---- setup ----
-function msInit(k,big){const D=G.fac[0]===0?0:1;G.ms={k,big:!!big,D,A:1-D,lost:0};G.sats=[]}
-function msSquads(k){const sq=MISSIONS[k].sq,c=l=>l.map(e=>({p:e.p,u:e.u.slice()}));return G.fac.map(f=>c(f===0?sq.f0:sq.f1))}
-function msSetup(done){const {k,big,D,A}=G.ms;
+function msInit(k,big){G.toks=[];if(MSN[k]){const D=G.fac[0]===MSN[k].facs[0]?0:1;G.ms={k,big:!!big,D,A:1-D,lost:0};G.sats=[];return}const D=G.fac[0]===0?0:1;G.ms={k,big:!!big,D,A:1-D,lost:0};G.sats=[]}
+function msSquads(k){if(MSN[k]){const q=MSN[k].squads();return G.ms.D===0?q:[q[1],q[0]]}const sq=MISSIONS[k].sq,c=l=>l.map(e=>({p:e.p,u:e.u.slice()}));return G.fac.map(f=>c(f===0?sq.f0:sq.f1))}
+function msSetup(done){const M=MX();if(M){for(const s of G.ships)if(!s.token&&!s.docked){s.flags.unplaced=true;s.x=s.y=-400}return M.setup(()=>{if(M.marksUp)M.marksUp();done()})}const {k,big,D,A}=G.ms;
   if(k==='escort'){addShip(D,{p:'envoy',u:[]});const e=envoy();if(big)e.sh=e.shMax=6;Object.assign(e,{x:MAT/2,y:DEPLOY_Y(e),h:faceIn(D)});}
   for(const s of G.ships)if(!s.token)s.flags.unplaced=true;
   if(k==='escort')return msShips(D,[edgeRect(D,2)],()=>msShips(A,[edgeRect(A,2)],done));
@@ -62,9 +62,9 @@ function msSats(k){const D=G.ms.D,rs=G.ms.big?[3,3,2,2]:[3,2];
     put(spots[rnd(Math.min(9,spots.length))].p)},k)}
 
 // ---- during the game ----
-function msRound(){if(msIs('drive')){const s=ship(G.ms.dis);if(G.round===5&&s.alive)lg(s.side,`${sname(s)}'s drive is repaired: every maneuver is allowed. It must leave over either player's edge.`)}if(G.ms)G.ms.lost=0}
+function msRound(){if(MX())return;if(msIs('drive')){const s=ship(G.ms.dis);if(G.round===5&&s.alive)lg(s.side,`${sname(s)}'s drive is repaired: every maneuver is allowed. It must leave over either player's edge.`)}if(G.ms)G.ms.lost=0}
 // start of the activation phase: the envoy shuttle may move straight 2 or bank 1
-function msActivation(k){const s=msIs('escort')&&envoy();if(!s||!s.alive)return k();
+function msActivation(k){if(MX())return msStep('act','activate',k);const s=msIs('escort')&&envoy();if(!s||!s.alive)return k();
   const go=m=>{G.phase='activate';if(!m){lg(s.side,`${sname(s)} holds its place.`);return k()}s.rev=m;executeMove(s,m,()=>{if(G.winner){refresh();return}if(ANIM){refresh();setTimeout(k,900)}else k()})};
   if(isHuman(s.side))return ask(s.side,'envoy','Move the envoy shuttle','It flies before every other ship.',dialOf(s).map((m,i)=>({k:''+i,l:mText(m),p:finalPose(s,B(s),m),b:B(s)})).concat([{k:'-',l:'Stay'}]),a=>go(a==='-'?null:dialOf(s)[+a]));
   go(msEnvoyMove(s))}
@@ -73,42 +73,42 @@ function msEnvoyMove(s){let best=null,bv=-1e9;const up=s.side===0?1:-1;for(const
     if(v>bv){bv=v;best=m}}return best}
 const canProtect=s=>{const e=msIs('escort')&&!s.token&&envoy();return !!e&&e.alive&&e.side===s.side&&baseDist(s,B(s),e,B(e))<=RANGE};
 // satellites this ship may scan instead of attacking: it overlaps the token, or it touches a defender that does
-function scanTargets(s){if(!msIs('relay')||s.side!==G.ms.A||!s.alive||G.bonus)return [];const on=o=>t=>polyOverlap(corners(o,B(o)),satPoly(t));
+function scanTargets(s){if(MX())return !G.bonus&&s.alive&&MX().instead?MX().instead(s):[];if(!msIs('relay')||s.side!==G.ms.A||!s.alive||G.bonus)return [];const on=o=>t=>polyOverlap(corners(o,B(o)),satPoly(t));
   const near=G.touch.filter(p=>p.includes(s.id)).map(p=>ship(p[0]===s.id?p[1]:p[0])).filter(o=>o.side!==s.side&&o.alive);
   return satsLeft().filter(t=>on(s)(t)||near.some(o=>on(o)(t))).map(t=>t.id)}
-function doScan(s,id){const t=G.sats.find(t=>t.id===id);t.by=s.id;mark('scan');lg(s.side,`${sname(s)} scans a satellite. ${satsLeft().length?`${satsLeft().length} left.`:'All data is aboard: fly it home!'}`);fx('token',{id:s.id,k2:'focus'});afterAttackDone(s)}
+function doScan(s,id){if(MX()){mark('instead');return MX().doInstead(s,id,()=>afterAttackDone(s))}const t=G.sats.find(t=>t.id===id);t.by=s.id;mark('scan');lg(s.side,`${sname(s)} scans a satellite. ${satsLeft().length?`${satsLeft().length} left.`:'All data is aboard: fly it home!'}`);fx('token',{id:s.id,k2:'focus'});afterAttackDone(s)}
 
 // ---- leaving the mat ----
-function edgeOut(p,b){const c=corners(p,b),o={L:-Math.min(...c.map(q=>q.x)),R:Math.max(...c.map(q=>q.x))-MAT,0:-Math.min(...c.map(q=>q.y)),1:Math.max(...c.map(q=>q.y))-MAT};return Object.keys(o).sort((a,b)=>o[b]-o[a])[0]}
-function msFleeOK(s,p){if(!G.ms||!offBoard(p,B(s)))return false;const e=edgeOut(p,B(s)),{k,A}=G.ms;
+function edgeOut(p,b){const c=corners(p,b),o={L:-Math.min(...c.map(q=>q.x)),R:Math.max(...c.map(q=>q.x))-MATX,0:-Math.min(...c.map(q=>q.y)),1:Math.max(...c.map(q=>q.y))-MAT};return Object.keys(o).sort((a,b)=>o[b]-o[a])[0]}
+function msFleeOK(s,p){if(!G.ms||!offBoard(p,B(s)))return false;if(MX())return !!MX().fleeOK&&!!MX().fleeOK(s,edgeName(p,B(s)));const e=edgeOut(p,B(s)),{k,A}=G.ms;
   if(k==='escort')return !!s.token&&e===''+A;
   if(k==='drive')return s.id===G.ms.dis&&G.round>=5&&(e==='0'||e==='1');
   return s.side===A&&!satsLeft().length&&carried(s)>0&&e===''+A}
 function msWin(w,text){G.winner='P'+(w+1);G.winText=`${sideName(w)} wins: ${text}`;G.phase='over';G.step=5;lg(-1,G.winText);return true}
-function msFlee(s){if(!msFleeOK(s,s))return false;s.deadHull=hullDmg(s);s.alive=false;s.fled=true;for(const o of G.ships){if(o.tl===s.id){o.tl=o.tl2;o.tl2=null}else if(o.tl2===s.id)o.tl2=null}
+function msFlee(s){if(!msFleeOK(s,s))return false;if(MX()){const e=edgeName(s,B(s));mLeave(s);MX().flee(s,e);return true}s.deadHull=hullDmg(s);s.alive=false;s.fled=true;for(const o of G.ships){if(o.tl===s.id){o.tl=o.tl2;o.tl2=null}else if(o.tl2===s.id)o.tl2=null}
   return msWin(s.side,{escort:'the envoy shuttle got through.',drive:`${sname(s)} escaped.`,relay:`${sname(s)} brought the data home.`}[G.ms.k])}
-function msLost(s){if(!G.ms)return;if(s.side===(G.ms.k==='relay'?G.ms.D:G.ms.A)&&!s.token)G.ms.lost++;
+function msLost(s){if(!G.ms)return;if(MX()){(G.ms.dead=G.ms.dead||[]).push({id:s.id,side:s.side,r:G.round,off:offBoard(s,B(s))});if(MX().lost)MX().lost(s,G.ms.by);G.ms.by=null;return}if(s.side===(G.ms.k==='relay'?G.ms.D:G.ms.A)&&!s.token)G.ms.lost++;
   const c=(G.sats||[]).filter(t=>t.by===s.id);if(c.length){c.forEach(t=>{t.by=null;t.gone=true});lg(s.side,`The satellite data aboard ${sname(s)} is lost.`)}}
-function msCheck(){const {k,D,A}=G.ms,up=s=>s.alive||s.fled||s.flags.dyingPS!=null;
+function msCheck(){if(MX())return G.round>0&&!!MX().check()||missionCheck();const {k,D,A}=G.ms,up=s=>s.alive||s.fled||s.flags.dyingPS!=null;
   if(k==='escort'&&!up(envoy()))return msWin(A,'the envoy shuttle is destroyed.');
   if(k==='drive'&&G.ms.dis&&!up(ship(G.ms.dis)))return msWin(A,'the disabled ship is destroyed.');
   if(k==='relay'){if(!G.ships.some(s=>s.side===A&&up(s)))return msWin(D,'every raider is destroyed.');if(G.sats.length&&G.sats.every(t=>t.gone))return msWin(D,'no satellite data is left to steal.')}
   return missionCheck()}
 // end phase: one new ship for each ship of the reinforced side destroyed this round
-function msReinforce(k){if(!G.ms||!G.ms.lost||G.winner)return k();const {k:m,D,A}=G.ms,side=m==='relay'?D:A,n=G.ms.lost;G.ms.lost=0;
+function msReinforce(k){if(MX())return msStep('endEnd','end',k);if(!G.ms||!G.ms.lost||G.winner)return k();const {k:m,D,A}=G.ms,side=m==='relay'?D:A,n=G.ms.lost;G.ms.lost=0;
   const zones=m==='drive'?[edgeRect(0,1),edgeRect(1,1)]:[edgeRect(side,1)];
   seqEach([...Array(n).keys()],(i,nx)=>{addShip(side,{p:m==='relay'?'cadet':'drill',u:[]});const s=G.ships[G.ships.length-1];s.flags.unplaced=true;
     msPlaceOne(s,zones,i,'No reinforcement',ok=>{if(ok){mark('reinforce');lg(side,`${sname(s)} joins the fight.`)}else G.ships.splice(G.ships.indexOf(s),1);G.phase='end';nx()})},k)}
 
 // ---- computer play ----
 // where a computer ship starts: near what it hunts or guards
-function msAiSpot(s,spots,n){const {k,D}=G.ms;let v;
+function msAiSpot(s,spots,n){if(MX())return spots[0].p;const {k,D}=G.ms;let v;
   if(k==='escort'){const e=envoy(),off=(n%2?1:-1)*(s.side===D?90:120)*(1+(n>>1));v=o=>-Math.abs(o.p.x-(e.x+off))}
   else if(k==='drive'){const t=G.ms.dis&&ship(G.ms.dis);v=o=>s.side===D?-Math.abs(o.p.x-MAT/2):t?-Math.hypot(o.p.x-t.x,o.p.y-t.y):-Math.abs(o.p.x-MAT/2)-((o.p.y<MAT/2)===(n%2===0)?0:500)}
   else{const L=satsLeft();v=o=>s.side===D&&L.length?-Math.abs(o.p.x-L[n%L.length].x):-Math.abs(o.p.x-(MAT/2+(n%2?1:-1)*120))}
   return spots.slice().sort((a,b)=>v(b)-v(a))[0].p}
 // how good a pose is for the mission itself; looks one more maneuver ahead for runs to a place
-function msGoal(s,p,m){if(!G.ms||s.token)return 0;const {k,D,A}=G.ms,b=B(s);
+function msGoal(s,p,m){if(!G.ms||s.token)return 0;if(MX())return MX().goal?MX().goal(s,p,m)||0:0;const {k,D,A}=G.ms,b=B(s);
   const best=f=>{let v=f(p);let nx=-1e9;for(const m2 of dialOf(s)){if(!msDialOK(s,m2)&&G.round<4)continue;if(exColor(s,m2).c==='r'&&(s.stress||m&&m.c==='r'))continue;const q=finalPose(p,b,m2);if(offBoard(q,b)&&!msFleeOK(s,q))continue;nx=Math.max(nx,f(q))}return v*.5+(nx>-1e8?nx*.5:-20)};
   if(k==='escort'){const e=envoy();if(!e.alive)return 0;const ep=finalPose(e,B(e),dialOf(e)[0]),d=len(sub(ep,p));
     return s.side===A?threatTo(s,p,e,ep)*5-Math.max(0,d-160)/45:-Math.max(0,d-130)/50}
@@ -120,4 +120,4 @@ function msGoal(s,p,m){if(!G.ms||s.token)return 0;const {k,D,A}=G.ms,b=B(s);
   if(k==='relay'&&s.side===D){const c=alive().filter(o=>o.side===A&&carried(o));return c.reduce((t,o)=>t+threatTo(s,p,o,finalPose(o,B(o),{s:2,t:'S',d:0}))*3-Math.max(0,len(sub(o,p))-250)/80,0)}
   return 0}
 // how much more a target is worth to the computer in a mission
-const msTargetWorth=(s,d)=>!G.ms?1:d.token||G.ms.dis===d.id?2.5:carried(d)?2.2:1;
+const msTargetWorth=(s,d)=>!G.ms?1:MX()?MX().worth?MX().worth(s,d):1:d.token||G.ms.dis===d.id?2.5:carried(d)?2.2:1;

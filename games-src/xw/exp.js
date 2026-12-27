@@ -169,7 +169,7 @@ function orrinFor(s){return friendsOf(s).find(o=>pilotHas(o,'orrin')&&o.stress<=
 function gainFocus(s,n,act){if(s.huge)return;s.focus+=n;if(pilotHas(s,'perrin')||[s].concat(friendsOf(s)).some(o=>up(o,'u_ferro')))(G.pendF=G.pendF||[]).push({id:s.id,act:!!act});if(hkAny('focusIf',s))(G.pendF=G.pendF||[]).push({id:s.id,ev:'focused'})}
 function dropStress(s){s.stress--;hkEach('stressOff',s);if(up(s,'u_koa')){mark('koa');lg(s.side,`${sname(s)}'s engineer turns the relief into a focus token.`);gainFocus(s,1)}}
 // ion tokens go through here: Orla Finch may answer each one at the next safe point
-function giveIon(s,n){s.ion+=n;if(hkAny('ionIf',s))(G.pendF=G.pendF||[]).push({id:s.id,ev:'ionised'});if(enemiesOf(s).some(o=>pilotHas(o,'orla')))(G.pendF=G.pendF||[]).push({id:s.id,ion:1})}
+function giveIon(s,n){if(s.immune)return;s.ion+=n;if(hkAny('ionIf',s))(G.pendF=G.pendF||[]).push({id:s.id,ev:'ionised'});if(enemiesOf(s).some(o=>pilotHas(o,'orla')))(G.pendF=G.pendF||[]).push({id:s.id,ion:1})}
 function flushIon(s,k){const o=enemiesOf(s).find(o=>pilotHas(o,'orla')&&!o.stress&&within(o,s,3));if(!o)return k();
   const go=()=>{mark('orla');addStress(o);lg(o.side,`${sname(o)} overloads the ion charge on ${sname(s)}: 1 damage.`);dealDamage(s,1,0,o,k)};
   if(isHuman(o.side))return ask(o.side,'orla',o.name,`${s.name} got an ion token. Take 1 stress token to make it suffer 1 damage?`,[{k:'y',l:'Yes: 1 damage'},{k:'n',l:'No'}],a=>a==='y'?go():k());go()}

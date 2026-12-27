@@ -52,10 +52,7 @@
  ],
  "unknown": [
   "box of each sheet is inferred, not printed",
-  "pilot and upgrade names on several fixed squads could not be matched to our keys (marked ?)",
-  "m10 split of intact/raided stash faces",
-  "m18m depth of the L-shaped setup areas",
-  "g3b number of projector versus false signal tokens",
+  "pilot and upgrade names on the fixed squads of the large-ship campaigns: check against the sheets before use",
   "h1 which mine token carries which effect",
   "token art and exact positions in setup diagrams (players place them)"
  ],
@@ -64,7 +61,7 @@
    "key": "m4",
    "num": 4,
    "title": "Crate Snatchers",
-   "box": "x2",
+   "box": "w2",
    "area": "3x3",
    "initiative": "normal rule",
    "squads": {
@@ -105,7 +102,7 @@
    "key": "m5",
    "num": 5,
    "title": "Price on the Head",
-   "box": "x2",
+   "box": "w2",
    "area": "3x3",
    "initiative": "normal rule",
    "squads": {
@@ -135,7 +132,7 @@
    "key": "m6",
    "num": 6,
    "title": "Stranded Convoy",
-   "box": "x3",
+   "box": "w3",
    "area": "3x3",
    "initiative": "normal rule",
    "squads": {
@@ -346,7 +343,7 @@
    "tokens": {
     "asteroid": 6,
     "debris cloud": 3,
-    "stash token": "5 (intact and raided faces; split of the faces ?)"
+    "stash token": "5: 3 intact, 2 raided"
    },
    "rules": [
     "The f0 ship may take 1 extra free action in its action step",
@@ -451,7 +448,7 @@
      "points": 40,
      "fixed": [
       {
-       "pilot": "reavb ? (which of the four reaver pilots)",
+       "pilot": "reavb",
        "u": [
         "u_ionlance",
         "u_mangle",
@@ -766,10 +763,10 @@
      "points": 100,
      "fixed": [
       {
-       "pilot": "omm",
+       "pilot": "maeva",
        "u": [
         "u_chute",
-        "m_gyro ? (targeting mount)",
+        "m_gyro",
         "t_caster"
        ]
       }
@@ -830,7 +827,7 @@
     "f0 places 1 satellite beyond R3 of all edges with 1 tracking token on it",
     "from f1, take turns placing 6 asteroids beyond R1 of edges and of each other, not on the satellite",
     "no ship at R1-3 of the own left edge corner; each flanker anywhere touching the table edge to the right of its owner's edge",
-    "others along own edge (L-shaped setup areas in the diagram, exact depth ?)"
+    "others within R1 of own edge (standard rule; the diagram shows the same strip)"
    ],
    "tokens": {
     "satellite": 1,
@@ -1881,7 +1878,7 @@
    ],
    "tokens": {
     "asteroid": 6,
-    "signal token": "6 (number of projectors vs false ?)",
+    "signal token": "6: 3 projectors, 3 false",
     "scanner token": "per docked ship"
    },
    "rules": [
