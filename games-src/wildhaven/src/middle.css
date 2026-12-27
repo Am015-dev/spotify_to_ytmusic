@@ -69,7 +69,7 @@
 .whm-lane { gap: 8px !important; }
 .whm-lname { flex: 0 0 78px; padding: 1px 6px; box-sizing: border-box; border-radius: 5px; background: var(--sc); color:#fff; font-size: var(--t2); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .whm-gap { flex: 0 0 70px; font-size: var(--t2); font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
-#wht .whm-lane .wht-stcells { gap: 0; margin: 0 26px 0 8px; }   /* right: the conservation marker at the far end never covers the number of spaces */
+#wht .whm-lane .wht-stcells { gap: 0; margin: 0 50px 0 8px; }   /* right: the conservation marker at the far end never covers the number of spaces */
 .whm-lane .wht-stc { border-radius: 0; background: #fff6e5; } .whm-lane .whm-ten { box-shadow: inset 1px 0 0 #e6c9a0; }
 .whm-lane .whm-ga { background: #facd44; } .whm-lane .whm-gc { background: #72bc80; }
 #wht .whm-mk-cons { border-radius: 7px; border-color: #c8ecbd; }
