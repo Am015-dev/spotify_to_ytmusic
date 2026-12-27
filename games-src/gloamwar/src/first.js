@@ -7,9 +7,9 @@ FG.lit = function (f) { return function () { return FG.lift() === f || f === 'A'
 FG.idle = function () { return G.phase === 'act' && T2.sel < 0 && !T2.lamp; };
 FG.NOTES = [   // id, whose game, when it matters, the line (at most 14 words), the thing it is about (ringed). The first that fits is said, each once
   ['aim', 'D', function () { return G.turn === 1 && G.phase === 'company'; }, 'Bring the relic to the Furnace, or take 4 points of his cities.', '#t2road, #t2goal'],
-  ['huntG', 'G', function () { return G.phase === 'hunt'; }, 'Dice you send here hunt the relic. They are missing for your armies.', '#t2wbox'],
+  ['huntG', 'G', function () { return G.phase === 'hunt'; }, 'Dice you send to the Watch look for the relic. They are missing for your armies.', '#t2wbox'],
   ['turn', 'DG', function () { return G.turn === 1 && FG.idle(); }, 'Take one die, or touch a piece. Then he takes one of his.', '#t2tray .t2dd'],
-  ['box', 'D', function () { return G.hb.g > 0 && FG.idle(); }, function () { return 'He put ' + G.hb.g + (G.hb.g === 1 ? ' die' : ' dice') + ' in the hunt box. They look for your relic.'; }, '#dkHt'],
+  ['box', 'D', function () { return G.hb.g > 0 && FG.idle(); }, function () { return 'He put ' + G.hb.g + (G.hb.g === 1 ? ' die' : ' dice') + ' in the Watch box. They look for your relic.'; }, '#dkHt'],
   ['seen', 'D', function () { return !G.F.hid && G.F.road < 0 && FG.idle(); }, 'He saw the relic. Hide it with an Envoy die before it walks again.', '#company'],
   ['walk', 'D', FG.lit('C'), 'Touch the relic to walk one step. Each step makes the next one riskier.', '#company'],
   ['army', 'DG', FG.lit('A'), 'Touch an army. Only nations at war may attack or enter other lands.', '.ob.nats'],
