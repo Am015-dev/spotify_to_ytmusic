@@ -64,7 +64,7 @@ function render() {
       for (let i = 0; i < size; i++) {
         const s = tr.sp[i], n = G.planes[i], b = h('button.sp' + (i + 1 === pos ? '.you' : '') + (i === size - 1 ? '.air' : ''), { type: 'button', 'data-a': 'space', 'data-i': i, style: 'left:' + i * cw + 'px;width:' + cw + 'px', 'aria-label': 'Space ' + (i + 1) + (i === size - 1 ? ' (airport)' : '') + ', ' + n + ' plane' + (n === 1 ? '' : 's') + (s[1] ? ', traffic die x' + s[1] : '') + (s[2] ? ', corridor ' + tabText(s[2]) : '') + (i + 1 === pos ? ', your plane is here' : '') });
         const pls = h('div.pls'); for (let k = 0; k < n; k++) pls.appendChild(G.penguin ? h('i.pl.pgn', signEl('penguin')) : h('i.pl', { html: PLANE_SVG }));
-        if (s[3]) b.appendChild(h('span.flg', s[3].includes('a') ? signEl('bell', 'alarm bell') : null, s[3].includes('t') ? signEl('mute', 'total trust') : null));
+        if (s[3]) b.appendChild(h('span.flg', s[3].split('a').slice(1).map(() => signEl('bell', 'alarm bell')), s[3].includes('t') ? signEl('mute', 'total trust') : null));
         // badges on top of the space (traffic-die icons, corridor tab), planes in the middle, the number at the bottom: nothing sits on a plane token
         if (s[2] && G.mods.tabs) b.appendChild(h('div.bdg', h('i.tb', tabText(s[2]))));
         b.append(pls, h('div.bot', h('span.nm', i === size - 1 ? 'Airport' : String(i + 1)), s[1] ? h('i.tf', { 'data-n': s[1], title: 'Traffic die: ' + s[1] + ' roll' + (s[1] > 1 ? 's' : '') + ' when a round starts here' }, h('i.tfd', '⚄'), s[1] > 1 ? h('b', '×' + s[1]) : null) : null)); strip.appendChild(b);

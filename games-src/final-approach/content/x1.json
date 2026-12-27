@@ -1,0 +1,287 @@
+{
+ "note": "Facts in our own words. Strings count space by space, space 1 (start) first, airport last. dice = traffic die signs, turns = allowed axis positions, bells = alarm signs, trust = no-talk sign.",
+ "strips": [
+  {
+   "track": "gul-y",
+   "side": "Gullhaven, yellow",
+   "planes": "0001211",
+   "dice": "1010100",
+   "turns": {
+    "2": [
+     0,
+     1,
+     2
+    ],
+    "4": [
+     -2,
+     -1,
+     0
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "gul-b",
+   "side": "Gullhaven, black",
+   "planes": "0000110",
+   "dice": "0010100",
+   "turns": {
+    "1": [
+     0,
+     1,
+     2
+    ],
+    "3": [
+     1,
+     2
+    ],
+    "5": [
+     -2,
+     -1
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "amb-y",
+   "side": "Amberley Field, yellow",
+   "planes": "01121211",
+   "dice": "30000200",
+   "turns": {
+    "4": [
+     -1,
+     0,
+     1
+    ],
+    "6": [
+     -1,
+     0,
+     1
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "amb-b",
+   "side": "Amberley Field, black",
+   "planes": "10012132",
+   "dice": "30110000",
+   "turns": {
+    "2": [
+     0
+    ],
+    "4": [
+     -2,
+     -1
+    ],
+    "6": [
+     1,
+     2
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "mon-y",
+   "side": "Montclair, yellow",
+   "planes": "01002212",
+   "dice": "30011100",
+   "turns": {},
+   "source": "photo"
+  },
+  {
+   "track": "mon-r",
+   "side": "Montclair, red",
+   "planes": "10001121",
+   "dice": "20010100",
+   "turns": {
+    "4": [
+     -2,
+     -1
+    ],
+    "6": [
+     1,
+     2
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "nun-r",
+   "side": "Nunatak Strip, red",
+   "planes": "00011100",
+   "dice": "30000000",
+   "turns": {
+    "2": [
+     -2,
+     -1
+    ],
+    "5": [
+     0,
+     1
+    ]
+   },
+   "source": "print sheet",
+   "note": "no picture of this side"
+  },
+  {
+   "track": "nun-b",
+   "side": "Nunatak Strip, black",
+   "planes": "01000000",
+   "dice": "20000000",
+   "turns": {
+    "3": [
+     -1,
+     0
+    ],
+    "5": [
+     1,
+     2
+    ],
+    "7": [
+     -1,
+     0
+    ]
+   },
+   "source": "print sheet",
+   "note": "no picture of this side"
+  },
+  {
+   "track": "azu-y",
+   "side": "Azure Rock, yellow",
+   "planes": "0000111",
+   "dice": "3000000",
+   "turns": {
+    "1": [
+     -2,
+     -1
+    ],
+    "2": [
+     0,
+     1,
+     2
+    ],
+    "3": [
+     -2,
+     -1
+    ],
+    "4": [
+     1,
+     2
+    ],
+    "5": [
+     -2,
+     -1
+    ],
+    "6": [
+     1,
+     2
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "azu-b",
+   "side": "Azure Rock, black",
+   "planes": "0001111",
+   "dice": "3000000",
+   "turns": {
+    "1": [
+     -2,
+     -1
+    ],
+    "2": [
+     1,
+     2
+    ],
+    "3": [
+     -2,
+     -1
+    ],
+    "4": [
+     1,
+     2
+    ],
+    "5": [
+     -2,
+     -1
+    ],
+    "6": [
+     1,
+     2
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "bel-g",
+   "side": "Bellarosa, green",
+   "planes": "111122",
+   "dice": "301000",
+   "turns": {
+    "2": [
+     -1,
+     0
+    ],
+    "4": [
+     0,
+     1
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "bel-r",
+   "side": "Bellarosa, red",
+   "planes": "112112",
+   "dice": "300000",
+   "turns": {
+    "2": [
+     0
+    ],
+    "4": [
+     0
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "dan-y",
+   "side": "Danewater, yellow",
+   "planes": "011212",
+   "dice": "300100",
+   "turns": {
+    "3": [
+     0,
+     1
+    ],
+    "5": [
+     -2,
+     -1
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "dan-r",
+   "side": "Danewater, red",
+   "planes": "111111",
+   "dice": "401100",
+   "turns": {
+    "3": [
+     0,
+     1
+    ],
+    "4": [
+     1,
+     2
+    ],
+    "5": [
+     -2,
+     -1
+    ]
+   },
+   "source": "photo"
+  }
+ ]
+}

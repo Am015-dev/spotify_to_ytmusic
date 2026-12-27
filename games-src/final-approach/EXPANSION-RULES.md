@@ -98,14 +98,11 @@ Alarm reset dice: flaps blue 4, co-pilot radio blue 6, concentration 1 (either),
 - Start at 5000 combines with trainee, fuel, real time and the lettered tracks as listed per flight.
 - The books give no rule for mixing boxes beyond the flight cards.
 
-## What is public for x3, and what is ours (22 Dec)
-| Thing | Read from pictures | Ours, because the rest is hidden behind other pieces |
-|---|---|---|
-| Altitude tracks | A complete (bad visibility at 4000, 3000, 2000, 1000; rerolls at 6000 and 2000); three rows of B, C or D: 5000 turbulence, 3000 both, 2000 bad visibility with a reroll | the other rows of B, C, D |
-| Strips Q6 yellow, Q7 yellow, Q7 red | complete | nothing |
-| Strips Q1 green, Q2 green, Q3 green, Q4 yellow, Q9 yellow, Q10 red | airport end, flags and tabs as far as visible | the hidden spaces |
-| Strips Q5 (both), Q8 yellow | visible end equals the x1 strip of the same airport | rest taken from the x1 strip |
-| Strips Q1 black, Q2 red, Q3 red, Q4 black, Q6 red, Q8 red, Q9 black, Q10 black | nothing (back sides) | the whole side |
+## Strips and altitude tracks (26 Dec)
+All 20 x3 strip sides and the four lettered tracks are read from pictures: `content/x3.json` (base and x1 in `content/base.json`, `content/x1.json`). Every flight is offered.
+Two alarm signs on one space open two tokens (our reading of two signs).
+Tracks: A bad visibility 4000-1000, reroll 2000. B turbulence 5000-2000, reroll 2000. C turbulence 5000 and 4000, bad visibility 3000-1000.
+D turbulence 5000 and 4000, both 3000 and 2000, bad visibility at landing. C and D have no reroll after 6000.
 
 Our rulings where the book is silent: a die on an alarm token counts as a placed die for turbulence and bad visibility; trainee tokens and the cross-check die cannot reset an alarm;
 with both weathers nothing is rolled again once no waiting die is left; a flight with penguins has 6 tokens instead of 12.

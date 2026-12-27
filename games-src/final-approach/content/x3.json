@@ -1,0 +1,448 @@
+{
+ "note": "Facts in our own words. Strings count space by space, space 1 (start) first, airport last. dice = traffic die signs, turns = allowed axis positions, bells = alarm signs, trust = no-talk sign.",
+ "strips": [
+  {
+   "track": "fen-g",
+   "side": "Cape Fennel, green",
+   "planes": "0111011",
+   "dice": "2000000",
+   "turns": {
+    "3": [
+     -2,
+     -1,
+     0
+    ],
+    "5": [
+     -2,
+     -1,
+     0
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "fen-b",
+   "side": "Cape Fennel, black",
+   "planes": "0011111",
+   "dice": "3000000",
+   "turns": {
+    "1": [
+     2
+    ],
+    "3": [
+     -2,
+     -1
+    ],
+    "5": [
+     -2
+    ]
+   },
+   "source": "photo",
+   "bells": "1211110"
+  },
+  {
+   "track": "cov2-g",
+   "side": "Sandhaven Cove, green",
+   "planes": "00011011",
+   "dice": "30000000",
+   "turns": {
+    "3": [
+     1,
+     2
+    ],
+    "6": [
+     1,
+     2
+    ]
+   },
+   "source": "photo",
+   "bells": "11101110"
+  },
+  {
+   "track": "cov2-r",
+   "side": "Sandhaven Cove, red",
+   "planes": "00011111",
+   "dice": "40000000",
+   "turns": {
+    "2": [
+     1,
+     2
+    ],
+    "4": [
+     1,
+     2
+    ],
+    "6": [
+     1,
+     2
+    ]
+   },
+   "source": "photo",
+   "bells": "21101110"
+  },
+  {
+   "track": "jad2-g",
+   "side": "Jadewall, green",
+   "planes": "011222",
+   "dice": "300000",
+   "turns": {
+    "2": [
+     -2,
+     -1,
+     0
+    ],
+    "4": [
+     0,
+     1,
+     2
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "jad2-r",
+   "side": "Jadewall, red",
+   "planes": "111122",
+   "dice": "301100",
+   "turns": {
+    "2": [
+     -2,
+     -1
+    ],
+    "3": [
+     0,
+     1
+    ],
+    "4": [
+     1,
+     2
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "dom2-y",
+   "side": "Goldendome, yellow",
+   "planes": "01021111",
+   "dice": "30110100",
+   "turns": {
+    "4": [
+     0,
+     1
+    ],
+    "6": [
+     -1,
+     0
+    ]
+   },
+   "source": "photo",
+   "trust": "00000111"
+  },
+  {
+   "track": "dom2-b",
+   "side": "Goldendome, black",
+   "planes": "01111111",
+   "dice": "21010100",
+   "turns": {
+    "2": [
+     -2,
+     -1
+    ],
+    "4": [
+     -2,
+     -1
+    ],
+    "5": [
+     -1
+    ]
+   },
+   "source": "photo",
+   "bells": "20111010",
+   "trust": "00011111"
+  },
+  {
+   "track": "azu3-y",
+   "side": "Azure Rock, yellow",
+   "planes": "0000111",
+   "dice": "3000000",
+   "turns": {
+    "1": [
+     -2,
+     -1
+    ],
+    "2": [
+     0,
+     1,
+     2
+    ],
+    "3": [
+     -2,
+     -1
+    ],
+    "4": [
+     1,
+     2
+    ],
+    "5": [
+     -2,
+     -1,
+     0
+    ],
+    "6": [
+     1,
+     2
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "azu3-b",
+   "side": "Azure Rock, black",
+   "planes": "0001111",
+   "dice": "4000000",
+   "turns": {
+    "1": [
+     -2,
+     -1
+    ],
+    "2": [
+     1,
+     2
+    ],
+    "3": [
+     -2,
+     -1
+    ],
+    "4": [
+     1,
+     2
+    ],
+    "5": [
+     -2,
+     -1
+    ],
+    "6": [
+     1,
+     2
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "wil-y",
+   "side": "Willowmark, yellow",
+   "planes": "00012",
+   "dice": "20100",
+   "turns": {
+    "1": [
+     1,
+     2
+    ],
+    "2": [
+     -2,
+     -1,
+     0
+    ],
+    "3": [
+     0,
+     1,
+     2
+    ]
+   },
+   "source": "photo",
+   "bells": "01110"
+  },
+  {
+   "track": "wil-r",
+   "side": "Willowmark, red",
+   "planes": "01111",
+   "dice": "30000",
+   "turns": {
+    "1": [
+     1,
+     2
+    ],
+    "2": [
+     -2,
+     -1
+    ],
+    "3": [
+     1
+    ]
+   },
+   "source": "photo",
+   "bells": "01110"
+  },
+  {
+   "track": "cor-y",
+   "side": "Coral Fence, yellow",
+   "planes": "01122",
+   "dice": "30110",
+   "turns": {
+    "1": [
+     -2,
+     -1
+    ],
+    "3": [
+     -2,
+     -1
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "cor-r",
+   "side": "Coral Fence, red",
+   "planes": "00112",
+   "dice": "30000",
+   "turns": {
+    "1": [
+     -2,
+     -1
+    ],
+    "3": [
+     -2
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "amb-y",
+   "side": "Amberley Field, yellow",
+   "planes": "01121211",
+   "dice": "30000200",
+   "turns": {
+    "4": [
+     -1,
+     0,
+     1
+    ],
+    "6": [
+     -1,
+     0,
+     1
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "ambx-r",
+   "side": "Amberley Field, red",
+   "planes": "10012132",
+   "dice": "20120100",
+   "turns": {
+    "2": [
+     1
+    ],
+    "4": [
+     -2,
+     -1
+    ],
+    "6": [
+     1,
+     2
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "sie-y",
+   "side": "Sierra Alta, yellow",
+   "planes": "0101112",
+   "dice": "4010100",
+   "turns": {
+    "2": [
+     0,
+     1
+    ],
+    "3": [
+     -1,
+     0
+    ],
+    "5": [
+     -2,
+     -1
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "sie-b",
+   "side": "Sierra Alta, black",
+   "planes": "0001111",
+   "dice": "3010010",
+   "turns": {
+    "1": [
+     1,
+     2
+    ],
+    "3": [
+     -1
+    ],
+    "5": [
+     -2,
+     -1
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "nunx-r",
+   "side": "Nunatak Strip, red",
+   "planes": "00010011",
+   "dice": "30000000",
+   "turns": {
+    "2": [
+     -2,
+     -1
+    ],
+    "5": [
+     0,
+     1
+    ]
+   },
+   "source": "photo",
+   "note": "3 penguins"
+  },
+  {
+   "track": "nunx-b",
+   "side": "Nunatak Strip, black",
+   "planes": "00000011",
+   "dice": "20000000",
+   "turns": {
+    "3": [
+     -1,
+     0
+    ],
+    "5": [
+     1,
+     2
+    ],
+    "7": [
+     -1,
+     0
+    ]
+   },
+   "source": "photo",
+   "note": "2 penguins"
+  }
+ ],
+ "altitude": {
+  "A": {
+   "rows": "6000 reroll; 5000; 4000 v; 3000 v; 2000 v reroll; 1000 v; 0",
+   "source": "photo"
+  },
+  "B": {
+   "rows": "6000 reroll; 5000 t; 4000 t; 3000 t; 2000 t reroll; 1000; 0",
+   "source": "photo"
+  },
+  "C": {
+   "rows": "6000 reroll; 5000 t; 4000 t; 3000 v; 2000 v; 1000 v; 0",
+   "source": "photo"
+  },
+  "D": {
+   "rows": "6000 reroll; 5000 t; 4000 t; 3000 tv; 2000 tv; 1000; 0 v",
+   "source": "photo"
+  }
+ }
+}

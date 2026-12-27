@@ -173,7 +173,7 @@
     boxFlights('x2', 1, 'Return visits', 0, 4),
     { id: 'x3a', on: box('x3'), title: 'Box: Rough Air, alarms', blocks: [
       ['line', 'The alarm board holds 6 closed tokens. If a round starts with a bell on your space, one opens.'],
-      ['line', 'That system stops: a die there does nothing. The die shown on the token resets it at once, and the system works again in the same round.'],
+      ['line', 'Two bells on your space open two. That system stops: a die there does nothing. The die shown on the token resets it at once, and the system works again in the same round.'],
       ['table', [['Alarm', 'Reset with'], ['Coffee', '1, either of you'], ['Brakes', 'orange 2'], ['Gear', 'orange 3'], ['Flaps', 'blue 4'], ['Pilot radio', 'orange 5'], ['Co-pilot radio', 'blue 6']]],
       ['line', 'You may land with open alarms. Without the coffee system you earn none, but you may spend yours.']] },
     { id: 'x3b', on: box('x3'), title: 'Box: Rough Air, weather', blocks: [
@@ -184,12 +184,11 @@
     { id: 'x3c', on: box('x3'), title: 'Box: Rough Air, the rest', blocks: [
       ['row', hp('mute'), FD.mods.trust.name, 'A crossed speaker under your plane when a round ends: no talk before the next one.'],
       ['row', hp('gear'), FD.mods.belly.name, 'Gear spaces are closed and you need no gear to land. With alarms, only the flaps, co-pilot radio and coffee tokens are used.'],
-      ['line', 'On the ice, penguins stand in for planes: 6 tokens, same rules.'],
-      ['note', 'Several strips and rows of this box are our own: no public picture shows them.']] },
+      ['line', 'On the ice, penguins stand in for planes: 6 tokens, same rules.']] },
     { id: 'x3d', on: () => box('x3')() && !box('x1')(), title: 'Box: Rough Air, two more', blocks: glideHead },
     boxFlights('x3', 1, 'Rough air: green and yellow', 0, 5), boxFlights('x3', 2, 'Rough air: yellow and red', 5, 10), boxFlights('x3', 3, 'Rough air: red', 10, 15), boxFlights('x3', 4, 'Rough air: black', 15, 20),
     { id: 'journey', title: 'First flight and Journey', blocks: [
-      ['line', '<b>First flight</b> teaches as you play, in four rounds.'],
+      ['line', '<b>First flight</b> teaches as you play, in seven rounds.'],
       ['line', '<b>Journey</b> is our story of the 21 flights in order, one stop each.'],
       ['line', 'A stop may have its own rule, for both seats. The card says it before you fly.'],
       ['line', 'Help from the ground may be on offer. The normal game never changes.']] },

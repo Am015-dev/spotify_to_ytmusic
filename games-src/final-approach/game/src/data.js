@@ -58,7 +58,7 @@ FA.DATA = {
     {"id":"t2","lad":2,"ap":"pad","col":"green","trk":"tut-a","alt":"tu","mods":[],"ab":0,"title":"Speed and the runway","text":"Add the engines: fly the approach and stop on the airport."},
     {"id":"t3","lad":3,"ap":"pad","col":"green","trk":"tut-b","alt":"tu","mods":[],"ab":0,"title":"Clear the way","text":"Add the radio: send planes away before you reach them."},
     {"id":"t4","lad":4,"ap":"pad","col":"green","trk":"tut-b","alt":"tu","mods":[],"ab":0,"title":"Wheels and flaps","text":"Add landing gear and flaps: both must be down to land."},
-    {"id":"tt","lad":0,"ap":"pad","col":"green","trk":"tut-d","alt":"gy","mods":[],"ab":0,"title":"Tutorial flight","text":"A short, easy flight: four rounds, one new control each."},
+    {"id":"tt","lad":0,"ap":"pad","col":"green","trk":"pad-g","alt":"gy","mods":[],"ab":0,"title":"Tutorial flight","text":"Your first flight: seven rounds, one new control in each of the first four."},
     {"id":"t5","lad":5,"ap":"pad","col":"green","trk":"tut-b","alt":"tu","mods":[],"ab":0,"title":"Brakes","text":"Add the brakes: they set how fast you may touch down."}
   ],
   airports: {

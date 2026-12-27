@@ -15,7 +15,7 @@ function renderStart() {
 // a first-time Play goes straight to chapter 1 of the flight school; everybody else picks a flight
 function playNow() { newGame('vs'); }   // R3: a quick game is a real flight (Goal card first); the ladder lives in Story
 // the button that starts the first flight (title, setup and in-game menu)
-function tutEl(cls) { return h('button.' + cls, { type: 'button', 'data-a': 'offeryes' }, h('b', 'Play a first flight'), h('span', 'Four rounds, learn as you play')); }
+function tutEl(cls) { return h('button.' + cls, { type: 'button', 'data-a': 'offeryes' }, h('b', 'Play a first flight'), h('span', 'Seven rounds, learn as you play')); }
 // tall phone: the painted portrait title (media/title-phone.webp); the landscape art stays the fallback
 function ttlSrc(land) { try { return matchMedia('(max-aspect-ratio:4/5)').matches ? 'media/title-phone.webp' : land; } catch (e) { return land; } }
 function ttlImg(land) { const im = h('img.ttl-bg', { src: ttlSrc(land), alt: '' }); im.addEventListener('error', () => { if (im.src.indexOf('title-phone') > -1) im.src = land; }); return im; }

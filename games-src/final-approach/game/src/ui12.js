@@ -1,4 +1,4 @@
-// ===================== part 12: the first flight: a real, short flight (four rounds) played freely =====================
+// ===================== part 12: the first flight: the first printed flight (seven rounds) played freely =====================
 // The controls open round by round (tut-plan.js; a closed one stays on the panel and says when it opens). Any legal move is allowed. The coach says one line
 // in the guide line's place, the first time a control matters, and rings that control. Undo takes back my last die; a lost round can be played again.
 const TUT_GAME = 'final-approach', TUT_SETUP = TUT_PLAN.setup;
@@ -11,11 +11,11 @@ const ringSlot = k => '#pz .slot[data-slot="' + k + '"]';
 function ffPick() {
   const S = UI.ff.seen, r = G.round, open = g => !G.slots[g] && G.keys.includes(g);
   if (G.result) return null;
-  if (G.phase === 'brief') return r === 0 && !S.goal ? ['goal', 'You are the pilot. Land with Ravi in round 4. Tap Roll.', '#acts [data-a=ready]'] : null;
+  if (G.phase === 'brief') return r === 0 && !S.goal ? ['goal', 'You are the pilot. Land with Ravi in round 7. Tap Roll.', '#acts [data-a=ready]'] : null;
   if (G.pend || G.turn !== 0) return null;
   if (typeof UI.sel === 'number' && UI.sel >= 0) return r > 0 && G.coffee > 0 && !S.spend ? ['spend', 'Spend coffee: minus or plus changes this die by one.', '.cof'] : UI.ff.cur;
-  if (r === 3 && !S.gear3) { const i = [0, 1, 2].find(i => open('lg' + i) && !G.pl.sw.lg[i]), d = i >= 0 && FA.unusedDice(G, 0).map(d => G.dice[0][d].v).find(x => FA.SLOT['lg' + i].vals.includes(x)); if (d) return ['gear3', 'One landing gear is still up. Your ' + d + ' lowers it.', ringSlot('lg' + i), d]; }
-  if (r === 3 && !S.land) return ['land', 'Landing: the Engines total must not be higher than the brakes.', '#pz .grp[data-g=gBrakes]'];
+  if (FA.isFinal(G) && !S.gear3) { const i = [0, 1, 2].find(i => open('lg' + i) && !G.pl.sw.lg[i]), d = i >= 0 && FA.unusedDice(G, 0).map(d => G.dice[0][d].v).find(x => FA.SLOT['lg' + i].vals.includes(x)); if (d) return ['gear3', 'One landing gear is still up. Your ' + d + ' lowers it.', ringSlot('lg' + i), d]; }
+  if (FA.isFinal(G) && !S.land) return ['land', 'Landing: the Engines total must not be higher than the brakes.', '#pz .grp[data-g=gBrakes]'];
   const mi = mandInfo(0); if (S.axis && S.engines && mi && (mi.tight || mi.lost)) return null;   // my last dice belong to Axis and Engines: no new rule now, the guide line says it
   if (open('br0') && !G.pl.sw.br[0] && !S.brakes) return ['brakes', 'Brakes go 2, then 4, then 6. They limit landing speed.', ringSlot('br0')];
   if (open('lg1') && !S.gear) return ['gear', 'All landing gear must be down. A 3 or 4 fits here.', ringSlot('lg1')];
@@ -65,7 +65,7 @@ function ffEnd() {
   const b = (t, a, c) => h('button.tbtn' + (c || ''), { type: 'button', 'data-a': a }, h('b', t));
   document.body.appendChild(h('div.fa-fin.ffend', { role: 'dialog', 'aria-modal': 'true', 'aria-label': win ? 'You landed' : 'The flight is over' }, h('div.fc', h('h2', win ? 'You landed!' : endWords()),
     h('p', win ? 'Level wings, a clear runway, and speed ' + G.landSpeed + ' within brakes ' + G.landBrake + '.' : missStory(G.result) || G.result.msg),
-    win ? h('p', 'The full flight has seven rounds and nine planes. Every control is open from the start.') : null,
+    win ? h('p', 'In the full flight every control is open from the start.') : null,
     win ? b('Full flight', 'play', '.go') : b('Try this round again', 'ffretry', '.go'), win ? b('Journey', 'camp') : b('Full flight', 'play'), b('Back to the title', 'menu'))));
 }
 document.addEventListener('click', e => {

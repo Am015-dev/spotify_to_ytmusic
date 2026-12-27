@@ -1,0 +1,328 @@
+{
+ "note": "Facts in our own words. Strings count space by space, space 1 (start) first, airport last. dice = traffic die signs, turns = allowed axis positions, bells = alarm signs, trust = no-talk sign.",
+ "strips": [
+  {
+   "track": "pad-g",
+   "side": "Port Alder, green (both faces alike)",
+   "planes": "0012132",
+   "dice": "0000000",
+   "turns": {},
+   "source": "photo"
+  },
+  {
+   "track": "fox-g",
+   "side": "Foxmere, green",
+   "planes": "011222",
+   "dice": "101010",
+   "turns": {},
+   "source": "photo"
+  },
+  {
+   "track": "fox-y",
+   "side": "Foxmere, yellow",
+   "planes": "111212",
+   "dice": "201110",
+   "turns": {},
+   "source": "photo"
+  },
+  {
+   "track": "sea-g",
+   "side": "Seabright Bay, green",
+   "planes": "01121021",
+   "dice": "20000000",
+   "turns": {
+    "3": [
+     -1,
+     0
+    ],
+    "5": [
+     -2,
+     -1
+    ],
+    "6": [
+     -2,
+     -1,
+     0
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "sea-r",
+   "side": "Seabright Bay, red",
+   "planes": "10111211",
+   "dice": "30011100",
+   "turns": {
+    "2": [
+     -1,
+     0
+    ],
+    "4": [
+     -2,
+     -1
+    ],
+    "5": [
+     -1,
+     0
+    ],
+    "7": [
+     -2,
+     -1
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "orr-g",
+   "side": "Lake Orrin, green",
+   "planes": "00101110",
+   "dice": "20010000",
+   "turns": {},
+   "source": "photo"
+  },
+  {
+   "track": "orr-r",
+   "side": "Lake Orrin, red",
+   "planes": "10100100",
+   "dice": "30101010",
+   "turns": {},
+   "source": "photo"
+  },
+  {
+   "track": "gcx-g",
+   "side": "Grand Crossing, green",
+   "planes": "00001212",
+   "dice": "40101100",
+   "turns": {},
+   "source": "photo"
+  },
+  {
+   "track": "gcx-y",
+   "side": "Grand Crossing, yellow",
+   "planes": "01022131",
+   "dice": "11021000",
+   "turns": {
+    "3": [
+     -1,
+     0,
+     1
+    ],
+    "7": [
+     1,
+     2
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "cas-g",
+   "side": "Castlemoor, green",
+   "planes": "00110111",
+   "dice": "10100100",
+   "turns": {
+    "2": [
+     -1,
+     0
+    ],
+    "4": [
+     1,
+     2
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "cas-y",
+   "side": "Castlemoor, yellow",
+   "planes": "00130323",
+   "dice": "00010100",
+   "turns": {},
+   "source": "photo"
+  },
+  {
+   "track": "bwr-y",
+   "side": "Bowlrock, yellow",
+   "planes": "01111",
+   "dice": "30000",
+   "turns": {
+    "2": [
+     -2,
+     -1
+    ],
+    "3": [
+     -1,
+     0
+    ],
+    "4": [
+     -2,
+     -1
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "bwr-r",
+   "side": "Bowlrock, red",
+   "planes": "01112",
+   "dice": "30200",
+   "turns": {
+    "2": [
+     -2,
+     -1
+    ],
+    "3": [
+     -1,
+     0
+    ],
+    "4": [
+     -2,
+     -1
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "plm-y",
+   "side": "Palmreach, yellow",
+   "planes": "0021231",
+   "dice": "2001100",
+   "turns": {},
+   "source": "photo"
+  },
+  {
+   "track": "plm-r",
+   "side": "Palmreach, red",
+   "planes": "0122112",
+   "dice": "3010100",
+   "turns": {},
+   "source": "photo"
+  },
+  {
+   "track": "frm-y",
+   "side": "Frostmere, yellow",
+   "planes": "001110",
+   "dice": "201010",
+   "turns": {},
+   "source": "photo"
+  },
+  {
+   "track": "frm-b",
+   "side": "Frostmere, black",
+   "planes": "002110",
+   "dice": "201000",
+   "turns": {
+    "2": [
+     -2,
+     -1,
+     0
+    ],
+    "4": [
+     0,
+     1,
+     2
+    ],
+    "5": [
+     -1,
+     0,
+     1
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "tws-y",
+   "side": "Twin Spires, yellow",
+   "planes": "00110111",
+   "dice": "20010000",
+   "turns": {
+    "2": [
+     1,
+     2
+    ],
+    "4": [
+     0,
+     1
+    ],
+    "5": [
+     1,
+     2
+    ],
+    "7": [
+     1,
+     2
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "tws-b",
+   "side": "Twin Spires, black",
+   "planes": "00101111",
+   "dice": "30100100",
+   "turns": {
+    "2": [
+     0,
+     1
+    ],
+    "4": [
+     -2
+    ],
+    "5": [
+     -1,
+     0
+    ],
+    "6": [
+     0,
+     1
+    ],
+    "7": [
+     1,
+     2
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "cls-r",
+   "side": "Cloudspire, red",
+   "planes": "011111",
+   "dice": "300100",
+   "turns": {
+    "3": [
+     -2,
+     -1
+    ],
+    "4": [
+     -2,
+     -1,
+     0
+    ],
+    "5": [
+     1,
+     2
+    ]
+   },
+   "source": "photo"
+  },
+  {
+   "track": "cls-b",
+   "side": "Cloudspire, black",
+   "planes": "101111",
+   "dice": "301110",
+   "turns": {
+    "3": [
+     -2,
+     -1
+    ],
+    "4": [
+     -2,
+     -1
+    ],
+    "5": [
+     2
+    ]
+   },
+   "source": "photo"
+  }
+ ]
+}

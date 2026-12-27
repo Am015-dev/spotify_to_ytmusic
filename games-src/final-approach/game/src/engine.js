@@ -167,8 +167,8 @@ function startRound(G) {
       use(G, 'trafficRoll');
     }
   }
-  // alarm bell on my space: one face-down token opens (none left: nothing)
-  if (sp && sp[3] && sp[3].includes('a') && G.alarm && G.alarm.down.length) { const id = G.alarm.down.shift(); if (id >= 0) { G.alarm.up.push(id); G.alarm.seq.push(id); ev(G, { t: 'alarm', id }); lg(G, 'Alarm: ' + ALNAME[id] + ' stopped. ' + ALDIE(id) + ' resets it.'); use(G, 'alarm'); } }
+  // each alarm bell on my space: one face-down token opens (none left: nothing)
+  for (let n = (sp && sp[3] || '').split('a').length - 1; n > 0 && G.alarm && G.alarm.down.length; n--) { const id = G.alarm.down.shift(); if (id >= 0) { G.alarm.up.push(id); G.alarm.seq.push(id); ev(G, { t: 'alarm', id }); lg(G, 'Alarm: ' + ALNAME[id] + ' stopped. ' + ALDIE(id) + ' resets it.'); use(G, 'alarm'); } }
   // total trust: the last round ended on a crossed speaker, so nobody talks and the dice are rolled at once
   if (G.round > 0 && sp && sp[3] && sp[3].includes('t')) { G.ready = [true, true]; ev(G, { t: 'trust' }); lg(G, 'Total trust: no talk before this round.'); use(G, 'trust'); rollDice(G); return; }
   if (G.lad) { G.ready = [true, true]; rollDice(G); }   // ladder chapters: no briefing, the dice are rolled at once

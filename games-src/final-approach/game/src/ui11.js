@@ -217,7 +217,7 @@ function roShow(a) {
   const b = roSnap(), n = trackOf().sp.length, mv = b.pos - a.pos, rt = roRating(a, b), sp = G.log.slice().reverse().find(l => /speed|Speed/.test(typeof l === 'string' ? l : (l.t || '')));
   const has = k => G.keys.includes(k), placed = G.log.filter(l => l.r === a.r + 1 && / puts a /.test(l.t)).length, all = G.mods.glide ? 6 : 8, box = all - placed;   // the dice really placed: early story stops use fewer
   const why = !box ? 'All ' + all + ' dice are placed.' : G.lad === 1 ? 'Both Axis dice are placed. The other ' + box + ' stay in the box: only the Axis is open today.' : placed + ' dice are placed. ' + (box > 1 ? 'The other ' + box + ' fit' : 'The last one fits') + ' no open space.';
-  const nx = G.opens && G.opens[b.r].length ? 'New: Landing gear and Flaps are open.' : '', nxt = !nx ? '' : b.r === 1 ? nx : 'New: Brakes are open.';
+  const nx = G.opens && (G.opens[b.r] || []).length ? 'New: Landing gear and Flaps are open.' : '', nxt = !nx ? '' : b.r === 1 ? nx : 'New: Brakes are open.';
   const lines = [
     !flies() ? '' : 'Plane: ' + (mv ? 'moved ' + mv + ' space' + (mv > 1 ? 's' : '') : 'stayed put') + ' → ' + (b.pos >= n ? 'on the airport' : 'space ' + b.pos + ' of ' + n),
     'Axis: ' + (b.axis === 0 ? 'level' : 'tilted ' + Math.abs(b.axis) + (b.axis < 0 ? ' left' : ' right')),

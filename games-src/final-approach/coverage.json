@@ -120,28 +120,12 @@
      "note": "test: rules-test.js track shapes and totals"
     },
     {
-     "what": "Strip sides compared space by space with printed pictures (pad-g, bwr-y)",
-     "published": 2,
-     "ours": 2,
+     "what": "Strip sides compared space by space with pictures (all 21)",
+     "published": 21,
+     "ours": 21,
      "state": "in",
      "source": "PHOTO",
-     "note": "every plane, traffic icon and corridor tab is equal"
-    },
-    {
-     "what": "Strip sides compared as far as the pictures show them (gcx-g, plm-r, cas-g, sea-r)",
-     "published": 4,
-     "ours": 4,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "only part of each side is visible in public pictures; every visible space is equal"
-    },
-    {
-     "what": "Strip sides with no public picture",
-     "published": 15,
-     "ours": 15,
-     "state": "not public",
-     "source": "LIST",
-     "note": "numbers come from a second-hand digital copy; searched: both rule books, publisher pictures, print sheets, reviews. No contradiction found in the six sides that could be compared"
+     "note": "all equal; content/base.json; test: boxes-test.js strip base"
     },
     {
      "what": "Flight booklets (rules pages)",
@@ -685,7 +669,7 @@
      "ours": 7,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "note": "read space by space from the printable sheet; test: boxes-test.js; 12 of 14 sides checked against pictures (content/x1.json), Amberley black dice corrected; the 2 Nunatak sides have no picture",
      "pic": {
       "kind": "none"
      }
@@ -981,9 +965,9 @@
      "what": "Approach strips (double-sided)",
      "published": 10,
      "ours": 10,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "10 double-sided strips are in. 3 sides are read complete from public pictures, 6 as far as visible, 2 equal the x1 strip of the same airport; the hidden spaces and the other sides are our own design, because no public picture shows them (list in EXPANSION-RULES.md). test: boxes-test.js x3: the strips",
+     "state": "in",
+     "source": "PHOTO",
+     "note": "all 20 sides read complete from pictures; content/x3.json; test: boxes-test.js strip x3",
      "pic": {
       "kind": "none"
      }
@@ -992,9 +976,9 @@
      "what": "Altitude tracks A to D (2 double-sided strips)",
      "published": 2,
      "ours": 2,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "track A is complete from a picture; of B, C and D three rows are pictured in the book, the other rows are ours: not public. test: boxes-test.js",
+     "state": "in",
+     "source": "PHOTO",
+     "note": "all four read complete from pictures; content/x3.json; test: boxes-test.js x3 altitude",
      "pic": {
       "kind": "none"
      }
@@ -1228,7 +1212,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q2 (green): alarms; ability cards 1",
@@ -1239,7 +1223,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q3 (green): altitude track A; ability cards 1",
@@ -1250,7 +1234,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q4 (yellow): no module icon (total trust is a strip symbol); ability cards 2",
@@ -1261,7 +1245,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q5 (yellow): own rule (engines out) + ice; ability cards 2",
@@ -1272,7 +1256,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip taken from the x1 strip of the same airport. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q6 (yellow): own rule (gear stuck) + alarms + fuel; ability cards 1",
@@ -1283,7 +1267,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip read complete from a picture. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q7 (yellow): track B + start 5000 + trainee; ability cards 0",
@@ -1294,7 +1278,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip read complete from a picture. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q8 (yellow): track A + leak; ability cards 2",
@@ -1305,7 +1289,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip taken from the x1 strip of the same airport. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q9 (yellow): start 5000 + trainee; ability cards 1",
@@ -1316,7 +1300,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q7 (red): track D + start 5000 + fuel + trainee; ability cards 0",
@@ -1327,7 +1311,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip read complete from a picture. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q2 (red): track C + alarms; ability cards 2",
@@ -1338,7 +1322,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q6 (red): own rule + alarms + fuel + wind; ability cards 1",
@@ -1349,7 +1333,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q8 (red): track C + leak + real time; ability cards 1",
@@ -1360,7 +1344,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q10 (red): own rule (head wind, penguins) + wind + ice; ability cards 1",
@@ -1371,7 +1355,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q3 (red): track C + wind; ability cards 1",
@@ -1382,7 +1366,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q1 (black): track D + alarms + wind + trainee; ability cards 0",
@@ -1393,7 +1377,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q9 (black): start 5000 + fuel + real time; ability cards 1",
@@ -1404,7 +1388,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q5 (black): own rule (engines out) + ice; ability cards 1",
@@ -1415,7 +1399,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip taken from the x1 strip of the same airport. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q4 (black): alarms; ability cards 2",
@@ -1426,7 +1410,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     },
     {
      "what": "Flight x3 Q10 (black): own rule + fuel + head wind + ice + trainee; ability cards 0",
@@ -1437,7 +1421,7 @@
      "pic": {
       "kind": "none"
      },
-     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
+     "note": "card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights"
     }
    ],
    "rules": [

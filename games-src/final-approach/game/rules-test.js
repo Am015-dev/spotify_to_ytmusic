@@ -362,8 +362,8 @@ t('ladder 2-4: checklist items grow, speed uses auto-brakes 6 before chapter 5',
 t('ladder: checklist matches the engine fields', () => { const G = FA.newGame({ lad: 4, seed: 3 }); G.pl.axis = 1; G.pl.sw.lg = [1, 1, 1]; const c = Object.fromEntries(FA.checklist(G).map(x => [x.k, x])); eq(c.axis.ok, false); eq(c.gear.ok, true); eq(c.gear.n, 3); eq(c.flaps.ok, false); eq(c.planes.n, FA.planesOnTrack(G)); });
 t('ladder: the real game is untouched (no lad): keys, dice, briefing', () => { const G = FA.newGame({ scenario: 'g1', seed: 2 }); eq(G.lad, 0); eq(G.phase, 'brief'); ok(!G.open); eq(G.keys.length, FA.slotKeys(G.mods).length); });
 
-t('first flight: 4 rounds from 3000 ft on the 4-space strip, one plane on space 3; the controls open round by round and any legal order of dice is allowed', () => {
-  const P = require('./tut-plan.js'), G = FA.newGame(Object.assign({ seed: 5 }, P.setup)); eq(D.rounds - G.row0, 4); eq(G.planes.join(''), '0010'); eq(FA.altRow(G)[0], 3000);
+t('first flight: the first printed flight, 7 rounds on its printed strip; the controls open round by round and any legal order of dice is allowed', () => {
+  const P = require('./tut-plan.js'), G = FA.newGame(Object.assign({ seed: 5 }, P.setup)); eq(D.rounds - G.row0, 7); eq(G.planes.join(''), FA.newGame({ scenario: 'g1', seed: 5 }).planes.join('')); eq(FA.scen('tt').trk, FA.scen('g1').trk); eq(FA.altRow(G)[0], 6000);
   eq(P.opens.reduce((a, x) => a.concat(x), []).sort().join(), FA.slotKeys(G.mods).slice().sort().join(), 'every control opens');
   const at = []; for (let n = 0; n < 200 && !G.result && G.round < 3; n++) {
     if (!at[G.round]) at[G.round] = G.keys.slice(); const s = FA.pending(G)[0];
