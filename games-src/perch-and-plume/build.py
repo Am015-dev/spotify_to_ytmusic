@@ -27,10 +27,10 @@ for f, p in SRC:
     src = rd(p)
     if f == 'data.js': src = pre + camp + src
     js.append('<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
-# ?look=3d: three + the two 3D files go into games/perch-and-plume/models/look3d.js, fetched only on demand (src/look3d.js)
+# 3D is the normal look on the laptop: three + the two 3D files go into games/perch-and-plume/models/look3d.js, fetched through GXL3 (shell/gx-look3d.js + src/look3d.js)
 look = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + '\n;\n' + rd(os.path.join(S, 'sprite3d.js')) + '\n;\n' + rd(os.path.join(S, 'reserve3d.js'))
 M3 = os.path.join(REPO, 'games', 'perch-and-plume', 'models'); os.makedirs(M3, exist_ok=True); open(os.path.join(M3, 'look3d.js'), 'w', encoding='utf-8').write(look)
-js.append('<script>\n' + rd(os.path.join(S, 'look3d.js')).replace('@V@', hashlib.md5(look.encode()).hexdigest()[:8]) + '\n</script>')
+js.append('<script>\n' + rd(os.path.join(SH, 'gx-look3d.js')) + '\n' + rd(os.path.join(S, 'look3d.js')).replace('@V@', hashlib.md5(look.encode()).hexdigest()[:8]) + '\n</script>')
 js.append('<script>\n' + rd(os.path.join(S, 'dev.js')) + '\n</script>')
 js.append('<script>\n' + rd(os.path.join(SH, 'gx-devreport.js')) + '\n</script>')   # dev bug notes: inert unless ?dev=1
 body = body.replace('<!--SCRIPTS-->', '\n'.join(js))
