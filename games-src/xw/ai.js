@@ -88,7 +88,6 @@ function aiPickPS(fr){if(!fr.length)return null;const shot=o=>enemiesOf(o).some(
 function aiLockPick(f,ts){const t=ts.map(ship);const inArc=o=>{const r=arcReach(f,B(f),o,B(o),f.arc);return r&&rangeOf(r.d)<=3};return t.sort((a,b)=>(inArc(b)-inArc(a))||(remaining(a)-remaining(b)))[0]}
 function aiJan(j,s,d){return j.alive&&!j.stress}// an extra attack die is worth her stress token
 // stand guard when an enemy could shoot both the guardian and a friend beside it, and the guardian can take it
-function aiBrink(s,fr){const can=(e,o)=>{const r=arcReach(e,B(e),o,B(o),e.arc);return !!r&&rangeOf(r.d)<=3};return remaining(s)>1&&enemiesOf(s).some(e=>can(e,s)&&fr.some(f=>can(e,f)))}
 // decloak towards the best place for the dial already set; stay hidden only while no enemy is near
 function aiDecloak(s,o){if(!enemiesOf(s).some(e=>within(e,s,3)))return null;const m=exColor(s,dialOf(s)[s.dial]),EP=enemiesOf(s).map(e=>[e,[{x:e.x,y:e.y,h:e.h}]]);
   return o.map(x=>({x,v:scorePose(s,finalPose(x.p,B(s),m),m,EP,[],{noise:0})-(G.rocks.some(r=>tplPoints(x.p,B(s),m,6).some(q=>polyPointDist(q,rockPoly(r))<=TPL_W/2))?5:0)})).sort((a,b)=>b.v-a.v)[0].x}

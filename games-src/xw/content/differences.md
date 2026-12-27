@@ -32,11 +32,11 @@
 - dial energy: ours 3/2/1/0 | printed straight 3/2/2/1, bank 2/1 (fixed); deck: ours two of each | printed fore 2 each of five kinds, aft dish 1, stab 2, proj 1, cowl 1, leak 2, cargo 2, off 1 (fixed)
 - title energy limit: ours ignored | printed Lantern +2, Gale +1, Open Gates +1, Quiet Threat +2, Trade Queen +1, Crooked Tusk +2, Hungry Eel -1 (fixed; frigate titles carry no number)
 
-## Printed face differs, ours probably follows a later correction (confirm before changing)
-- u_sovereign: printed change any friendly die after the roll; ours name the face before the roll
-- brink: printed always on; ours once per game
-- manno: printed any friendly ship; ours range 1
-- u_tumble: printed no overlap limit; ours not after overlapping a ship
+## Printed face differed, now as printed (card pictures, 27 Dec)
+- u_sovereign: any friendly die is changed after the roll and then stays (fixed; the computer and the button turn it to a crit or an evade, the best result)
+- brink: always on, not once a game (fixed)
+- manno: any other friendly ship, no range (fixed)
+- u_tumble: also after a move that ended on a ship (fixed)
 
 ## Checked, no difference
 - Base damage deck (33) and second core damage deck (33): kinds, copies, effects
@@ -45,6 +45,10 @@
 - About 300 pilot and upgrade cards read (cost, skill, effect): only the lines above differ
 - Envoy shuttle stats and dial; conditions debt, pinned, omen, faith, rattled, scrambled
 
+## Checked 27 Dec, no difference
+- Barb, cruise, static beam and coupled battery cards; conditions barbed, mimicked, shadowed; pilot mimic
+- The three core rulebook missions against the official 28-page rulebook (content/missions.json)
+
 ## Not checked
-- Harpoon, cruise, jamming beam, linked battery and a few other cards without a readable picture; conditions mimic, shadowed, barb
-- Core booklet mission sheets (no scan found)
+- About 400 pilot and upgrade cards still not read one by one
+- Missions 4 to 19 and the large-ship campaigns (content/todo.md)

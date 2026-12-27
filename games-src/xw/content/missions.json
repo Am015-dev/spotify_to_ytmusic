@@ -1,0 +1,54 @@
+{
+ "box": "base",
+ "printed": "3 missions, core rulebook pages 21-23",
+ "source": "book",
+ "cards": [
+  {
+   "key": "escort",
+   "copies": 1,
+   "squads": [
+    "rookie-line heavy fighter (skill 4)",
+    "2 light fighters (skill 1)"
+   ],
+   "shuttle": {
+    "agility": 2,
+    "hull": 6,
+    "shields_at_100": 6,
+    "moves": "straight 2, bank 1 either way, optional, start of activation",
+    "no_faceup": true
+   },
+   "effect": "escorts may put evade tokens on it at range 1, one spent per attack, all removed at round end; hunters get a new light fighter for each lost one; escorts win off the far edge, hunters by destroying it"
+  },
+  {
+   "key": "drive",
+   "copies": 1,
+   "squads": [
+    "hero pilot with 1-point talent",
+    "two named light fighters, one with 3-point talent"
+   ],
+   "effect": "one defender flies speed 1-2 until round 5, then must leave over a player edge; hunters place 6 rocks and reinforce"
+  },
+  {
+   "key": "relay",
+   "copies": 1,
+   "squads": [
+    "heavy fighter with torpedo and mech",
+    "light fighters skill 4 (talent) and 3"
+   ],
+   "satellites": {
+    "within_range": [
+     3,
+     2
+    ],
+    "at_100": [
+     3,
+     3,
+     2,
+     2
+    ]
+   },
+   "effect": "raiders scan instead of attacking; after all are scanned a carrier leaves over its own edge; defenders reinforce"
+  }
+ ],
+ "unknown": []
+}

@@ -260,7 +260,7 @@ function checkMines(s,tp,k){seqEach(G.bombs.filter(t=>!FUSED.includes(t.k)),(t,n
     if(hit&&s.alive&&t.k==='clus'){mark('clus');const d=bombDice(s,t,2);lg(s.side,`${sname(s)} triggers a scatter mine: ${diceText(d)}.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);return dealDamage(s,cnt(d,'hit')+cnt(d,'crit'),0,null,()=>hkSeq('bombGone',nx,t))}
     if(hit&&s.alive){mark('mine');const d=bombDice(s,t,3);lg(s.side,`${sname(s)} triggers a contact mine: ${diceText(d)}.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);return dealDamage(s,cnt(d,'hit'),cnt(d,'crit'),null,()=>hkSeq('bombGone',nx,t))}nx()},k)}
 // ---- after a maneuver ----
-function exAfterMove(s,m,bumpedInto,tp,k10){const k9=()=>s.alive?hkSeq('moved',k10,s,m,bumpedInto):k10();const k0=()=>s.alive&&!bumpedInto&&up(s,'u_tumble')&&!s.flags.ionMove?exBomb(s,k9,true):k9();const k=()=>{if(s.alive&&bumpedInto&&bumpedInto.alive&&bumpedInto.side!==s.side&&pilotHas(s,'grane')){mark('grane');lg(s.side,`${sname(s)} grinds into ${sname(bumpedInto)}: 1 damage.`);return dealDamage(bumpedInto,1,0,s,k0)}k0()};checkMines(s,tp,()=>{
+function exAfterMove(s,m,bumpedInto,tp,k10){const k9=()=>s.alive?hkSeq('moved',k10,s,m,bumpedInto):k10();const k0=()=>s.alive&&up(s,'u_tumble')&&!s.flags.ionMove?exBomb(s,k9,true):k9();const k=()=>{if(s.alive&&bumpedInto&&bumpedInto.alive&&bumpedInto.side!==s.side&&pilotHas(s,'grane')){mark('grane');lg(s.side,`${sname(s)} grinds into ${sname(bumpedInto)}: 1 damage.`);return dealDamage(bumpedInto,1,0,s,k0)}k0()};checkMines(s,tp,()=>{
   if(bumpedInto&&bumpedInto.side!==s.side&&up(bumpedInto,'m_apl')&&s.alive){mark('apl');const f=ATK_FACES[rnd(8)];lg(bumpedInto.side,`${sname(bumpedInto)}'s rear sweep lasers fire: ${f}.`);if(f==='hit'||f==='crit')return dealDamage(s,1,0,bumpedInto,k)}
   if(bumpedInto&&bumpedInto.side!==s.side&&up(bumpedInto,'m_ionbump')&&s.alive){mark('ionbump');const f=ATK_FACES[rnd(8)];lg(bumpedInto.side,`${sname(bumpedInto)}'s ion bumper sparks: ${f}.`);if(f==='hit'||f==='crit')giveIon(s,1)}k()})}
 // Lark Castellan: after a green maneuver another friendly ship at range 1 may take 1 free action from its own action bar [#12]
@@ -361,9 +361,6 @@ function exStartCombat(k){for(const s of alive())s.flags.psT=null;
       if(H){const opts=[];for(const f of fr)for(const w of ['tl','tl2'])if(s[w])opts.push({k:f.id+'|'+w,l:`${f.name} gets the lock on ${ship(s[w]).name}`});opts.push({k:'-',l:'Keep my locks'});
         return ask(s.side,'varek',s.name,'You may assign 1 of your target locks to a friendly ship at range 1 that has none.',opts,a=>{if(a==='-')return give(null);const [f,w]=a.split('|');give(ship(f),w)})}
       give(fr[0],'tl')};
-    const brink=n2=>{if(!pilotHas(s,'brink')||s.guardUsed)return n2();const fr=friendsOf(s).filter(o=>within(o,s,1));if(!fr.length)return n2();
-      const set=y=>{if(y){s.guardUsed=true;s.flags.guard=true;mark('brink');lg(s.side,`${sname(s)} stands guard this round: friends at range 1 are covered.`)}n2()};
-      if(H)return ask(s.side,'brink',s.name,'Stand guard this round? An enemy that could attack you cannot attack your friends at range 1. Works once per game.',[{k:'y',l:'Stand guard'},{k:'n',l:'Not now'}],a=>set(a==='y'));set(aiBrink(s,fr))};
     const calm=n2=>{if(!upT(s,'u_calm'))return n2();const fr=friendsOf(s).filter(o=>within(o,s,1)&&o.stress>0);if(!fr.length)return n2();
       const go=f=>{if(f){dropStress(f);mark('calm');lg(s.side,`${sname(s)} talks ${sname(f)} down: 1 stress removed.`)}n2()};
       if(H&&fr.length>1)return askShip(s.side,'calm','Calm Voice','Remove 1 stress token from which ship?',fr.map(o=>o.id),null,go);go(fr[0])};
@@ -383,7 +380,7 @@ function exStartCombat(k){for(const s of alive())s.flags.psT=null;
       if(H)return askShip(s.side,'cover','Covering Call','Spend a focus token: which ship gets +1 agility this round?',fr.map(o=>o.id),'Nobody',go);go(weaponsFor(s).length?null:fr.find(o=>enemiesOf(o).some(e=>threatTo(e,e,o,o)>0)))};
     const dust=n2=>{if(!up(s,'u_dust'))return n2();const go=()=>{useUp(s,'u_dust');s.flags.dust=true;mark('dust');lg(s.side,`${sname(s)} takes a breath of star dust: focus results count this round.`);addStress(s);n2()};if(H)return ask(s.side,'dust','Star Dust','Discard it and take 1 stress token: this round your focus results may become hits or evades?',[{k:'y',l:'Use it'},{k:'n',l:'Keep it'}],a=>a==='y'?go():n2());weaponsFor(s).length&&!s.focus?go():n2()};
     const rim=n2=>dust(()=>ilsa(()=>grab('maro',()=>friendsOf(s),s.name,'Take 1 token from another friendly ship?')(()=>grab('pella',()=>enemiesOf(s),s.name,'Take 1 token from an enemy?')(()=>cover(()=>{if(pilotHas(s,'muster'))for(const f of [s].concat(friendsOf(s)))if(f.stress>0&&within(f,s,1)){dropStress(f);mark('muster');lg(s.side,`${sname(s)} calms ${sname(f)}: 1 stress removed.`)}n2()})))));
-    rim(()=>hold(()=>flares(()=>brink(()=>quill(()=>pack(()=>swap(()=>calm(()=>kellan(()=>varek(()=>s.alive?hkSeq('startCombat',nx,s):nx()))))))))))},()=>k())}
+    rim(()=>hold(()=>flares(()=>quill(()=>pack(()=>swap(()=>calm(()=>kellan(()=>varek(()=>s.alive?hkSeq('startCombat',nx,s):nx())))))))))},()=>k())}
 // ---- weapons and dice ----
 // "Snapshot Eye" (Deadeye): an Attack (target lock) weapon may use focus instead; "Hex" stops attackers spending focus, so neither a
 // focus-cost weapon nor paying a lock cost with focus works against him [#18]
