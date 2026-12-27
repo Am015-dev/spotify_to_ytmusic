@@ -1,6 +1,71 @@
 [
  {
   "date": "2026-12-27",
+  "game": "crown-city-smash",
+  "title": "The city in 3D",
+  "items": [
+   "New: the mask box with its 18 challenge cards, as printed",
+   "New: 14 origin cards and four later single cards",
+   "The question about stealing a roll is easier to read",
+   "Eight new monsters, each with its own eight powers as printed",
+   "Two older powers corrected, and every new card has a picture",
+   "Last time: the mask box with 18 challenge cards",
+   "Ten secret powers of the five gift monsters corrected",
+   "Some react only to hearts lost to claws, some now wait for their condition",
+   "The help now tells you when a card wins the game.",
+   "Choices show their full text, and name tags say what each number means.",
+   "The city is a 3D model now, with your monster in the middle. Weak devices keep the drawn city."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "hoardbreakers",
+  "title": "Come and Get It works",
+  "items": [
+   "The mountain now holds the 13 adventures of the first box and those of the second",
+   "All tiles, tokens and doors are as printed; several cards corrected",
+   "Our own side adventures and cards are out",
+   "All 15 villains and the rules of the adventures were compared; seven adventures corrected",
+   "A missing adventure of Duskholm is in",
+   "Several choices are yours now: the order of cards, map edges, who rides along",
+   "Oskar, Nela, Runa, Pim and Ulrich join the camp with 49 powers",
+   "The Host heals only when he hits, as printed",
+   "The computer heroes play three hard adventures better",
+   "Stops 17 to 22 in Duskholm, open from the start",
+   "All 50 powers of the five new heroes are in",
+   "The chapel and robbing the Host follow the printed rules, so they are harder",
+   "The Hollow Range: nine adventures with cracks, stances and allies",
+   "The Four Quarrels: thirteen adventures as one long story, with a town, a shop and traps",
+   "Switch them on under Boxes and cards",
+   "The dungeon is now in 3D, with a real 20-sided die. Weak devices keep the flat table.",
+   "New region: The Upside-down Peak, thirteen adventures with a town and a shop. Switch it on under Boxes and cards.",
+   "Level 2 now costs its experience, and a lost game says what felled the hero.",
+   "Playing Come and Get It no longer stops the game.",
+   "Clearer 3D figures in a crowd."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "doorkick-dungeon",
+  "title": "No more crash with Weirdly Versatile",
+  "items": [
+   "Six more boxes: steeds, wild things, centaurs, tooth and fossil, and two boxes of dungeons",
+   "You choose the boxes and can look at every card",
+   "Our own made-up cards and dungeons are out",
+   "All 108 printed cards of the first expansion are in; the other four in the box are blank",
+   "Every count was checked against the published card lists again",
+   "Flung Toy Saurs completes the ninth expansion: 112 of 112",
+   "Fixed: an Elf-only weapon stayed on after you sold what let you wear it",
+   "Questions name the right players again.",
+   "The big door opens a portal when you hold one.",
+   "Headgear from every box can now be counted as footgear and back."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "tidewake",
   "title": "Deepwater Perils are back",
   "items": [
@@ -102,23 +167,6 @@
   "items": [
    "The promo bowl's dot is now orange, as on the printed card",
    "Base cards and counts compared with the printed sheet: no difference"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "doorkick-dungeon",
-  "title": "Right names, right door",
-  "items": [
-   "Six more boxes: steeds, wild things, centaurs, tooth and fossil, and two boxes of dungeons",
-   "You choose the boxes and can look at every card",
-   "Our own made-up cards and dungeons are out",
-   "All 108 printed cards of the first expansion are in; the other four in the box are blank",
-   "Every count was checked against the published card lists again",
-   "Flung Toy Saurs completes the ninth expansion: 112 of 112",
-   "Fixed: an Elf-only weapon stayed on after you sold what let you wear it",
-   "Questions name the right players again.",
-   "The big door opens a portal when you hold one."
   ],
   "check": ""
  },
@@ -306,50 +354,6 @@
    "Three printed village rules to choose from",
    "Tolls, village costs and the wheel are named correctly.",
    "The big map starts larger and in the middle."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "hoardbreakers",
-  "title": "3D dungeon and a fifth region",
-  "items": [
-   "The mountain now holds the 13 adventures of the first box and those of the second",
-   "All tiles, tokens and doors are as printed; several cards corrected",
-   "Our own side adventures and cards are out",
-   "All 15 villains and the rules of the adventures were compared; seven adventures corrected",
-   "A missing adventure of Duskholm is in",
-   "Several choices are yours now: the order of cards, map edges, who rides along",
-   "Oskar, Nela, Runa, Pim and Ulrich join the camp with 49 powers",
-   "The Host heals only when he hits, as printed",
-   "The computer heroes play three hard adventures better",
-   "Stops 17 to 22 in Duskholm, open from the start",
-   "All 50 powers of the five new heroes are in",
-   "The chapel and robbing the Host follow the printed rules, so they are harder",
-   "The Hollow Range: nine adventures with cracks, stances and allies",
-   "The Four Quarrels: thirteen adventures as one long story, with a town, a shop and traps",
-   "Switch them on under Boxes and cards",
-   "The dungeon is now in 3D, with a real 20-sided die. Weak devices keep the flat table.",
-   "New region: The Upside-down Peak, thirteen adventures with a town and a shop. Switch it on under Boxes and cards.",
-   "Level 2 now costs its experience, and a lost game says what felled the hero."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "crown-city-smash",
-  "title": "Better advice, clearer choices",
-  "items": [
-   "New: the mask box with its 18 challenge cards, as printed",
-   "New: 14 origin cards and four later single cards",
-   "The question about stealing a roll is easier to read",
-   "Eight new monsters, each with its own eight powers as printed",
-   "Two older powers corrected, and every new card has a picture",
-   "Last time: the mask box with 18 challenge cards",
-   "Ten secret powers of the five gift monsters corrected",
-   "Some react only to hearts lost to claws, some now wait for their condition",
-   "The help now tells you when a card wins the game.",
-   "Choices show their full text, and name tags say what each number means."
   ],
   "check": ""
  },

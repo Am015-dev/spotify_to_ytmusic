@@ -48,6 +48,7 @@
   #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile .wht-hexpic { display: none; }
   #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile b { grid-area: 1 / 1; } #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile .wht-tsize { grid-area: 2 / 1; }
   #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile .wht-tcost { grid-area: 1 / 2 / 3 / 3; }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile .wht-tdesc { display: none; } #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile:has(.wht-tdesc) b { grid-area: 1 / 1 / 3 / 2; align-self: center; white-space: normal; }   /* no room for the note: the line above says it when the tile is picked */
   .gx-drawer.on.wht-lifted { bottom: 3vh !important; max-height: 94vh; } .gx-drawer.on.wht-lifted .wh-zoom .wh-card.wh-big .wh-cart { flex-basis: 250px; height: 250px; }
   .gx-drawer.on.wht-lifted .wht-foot { padding: 6px 16px 8px; } .gx-drawer.on.wht-lifted .wht-ask { margin-bottom: 4px; }
 }
@@ -58,3 +59,20 @@
 #wht.wht-ph .wht-tray .wht-tile { min-height: 66px; padding: 2px 3px; gap: 1px; }
 #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray:has(.wht-turnpill) { align-items: center; } #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray > .wht-skipme { display: none; }   /* it would do the same as "Tap to go on": one next step only */
 @media (min-width: 1200px) { #wh-brkpay { justify-content: flex-end !important; padding-right: 330px !important; } }   /* the break is said beside the action cards, my next touch */
+
+/* words and signs: project lines, needs met / not yet, slot strengths, X-token count, building notes */
+.wh-need.wh-pline { color: var(--ink); }
+.wh-need.wh-met { color: #256b32; }
+#wht .wht-tdesc { text-align: center; }
+#wht .wht-purse.wht-withx { width: auto; flex: 0 0 auto; gap: 6px; }
+.wht-xcount { display: flex; flex-direction: column; align-items: center; line-height: 1.1; font-size: 12px; color: var(--ink); background: #fff6e5; border-radius: 8px; padding: 4px 5px; }
+.wht-xcount b { font-size: 18px; }
+.wht-xcount small { font-size: 12px; font-weight: 700; white-space: nowrap; }
+#wht .wht-slot > .wht-sn { z-index: 6 !important; }
+#wht.wht-ph .wht-purse.wht-withx { gap: 2px; min-width: 0; }
+#wht.wht-ph .wht-purse .wht-xcount { padding: 4px 2px; }
+#wht.wht-ph .wht-xcount small { display: none; }
+#wht.wht-ph .wht-xcount b::before { content: 'X '; font-size: 13px; }
+.wh-zoom .wh-card.wh-big { height: auto !important; max-height: none !important; aspect-ratio: auto !important; flex: 0 0 auto; }
+.wh-zoom .wh-card.wh-big .wh-cart { max-height: 32vh; }
+#wht.wht-pc .wht-dock:not(:has(.wht-choicecard)) > .wht-purse.wht-withx { flex-direction: column; width: 60px; flex: 0 0 60px; height: auto; gap: 3px; }
