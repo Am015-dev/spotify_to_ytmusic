@@ -907,6 +907,7 @@ var WHP = (function () {
       fg.appendChild(el('small', 'wh-withx', 'Learn in 4 stages'));
       fg.onclick = function () { sfx('select'); go(); firstGame(); };
       big.appendChild(fg);
+      var wt = el('button', 'wh-primary wh-big wh-big2 wh-watch', 'Watch how to play'); wt.id = 'wh-watch'; wt.type = 'button'; wt.appendChild(el('small', 'wh-withx', '2 short films')); wt.onclick = function () { sfx('tap'); WHV.open(); }; big.appendChild(wt);
     }
     var st = el('button', 'wh-primary wh-big' + (cont || fresh ? ' wh-big2' : ' wh-pulse'), 'Play'); st.id = 'wh-start'; st.type = 'button'; if (!cont && !fresh) st.setAttribute('data-gx-primary', '');
     if (cont) st.textContent = 'Play a new game';

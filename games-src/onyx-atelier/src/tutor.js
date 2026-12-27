@@ -64,7 +64,7 @@ var OTUT = (function () {
 
   // ---- lessons, in the order a player really meets them. Each: one sentence + why + a checklist.
   var LESSONS = [
-    { key: 'map', no: 1, m: ['First full counter wins the game', '20 points · 10 crowns · 10 one colour'], title: 'Your goal and your screen', say: X.win, why: 'Gems buy jewels; jewels bring points and crowns. That is the whole game.', map: true,
+    { key: 'map', no: 1, m: ['First full counter wins the game', '20 points · 10 crowns · 10 points in one colour'], title: 'Your goal and your screen', say: X.win, why: 'Gems buy jewels; jewels bring points and crowns. That is the whole game.', map: true,
       checks: ['Look over the labelled screen', 'Tap a label to learn that part'], next: 'Start' },
     { key: 'take', no: 2, m: ['Tap 3 gems in a line, then Take', 'They pay for the Ruby Ring, ringed blue'], title: 'Your first turn: take gems', say: X.take, why: 'Gems are the money you pay for jewels with. ' + X.limit, cells: [0, 1, 2],
       checks: ['Tap 3 touching gems in a line', 'Tap Take'], on: function (m) { return m.t === 'take'; } },
@@ -240,11 +240,11 @@ var OTUT = (function () {
     var gs = s.m[0], gb = s.m[1];
     if (s.key === 'fav' && s.ticks[0]) gs = 'Now take gems or buy';
     if (s.key === 'win') gb = 'Points ' + E.points(U.G.pl[0]) + '/20 · Crowns ' + E.crowns(U.G.pl[0]) + '/10';
-    if (s.practice) { var hm = !U.G.over && hint(); gs = U.G.over ? (U.G.over.winner === 0 ? 'You won!' : 'Your rival won') : { take: 'Take the ringed gems', buy: 'Buy the ringed jewel', reserve: 'Gold first, then the ringed jewel', refill: 'Tap Refill' }[hm && hm.t] || 'Tap the ringed piece'; gb = U.G.over ? 'Tap End' : 'Practice: any move is fine'; }   // phone: the ring shows where, the bar says what
+    if (s.practice) { var hm = !U.G.over && hint(); gs = U.G.over ? (U.G.over.winner === 0 ? 'You won!' : 'Your rival won') : { take: 'Take the ringed gems', buy: 'Buy the ringed jewel', reserve: 'Gold first, then the ringed jewel', refill: 'Tap Refill' }[hm && hm.t] || 'Tap the ringed piece'; gb = U.G.over ? 'Tap End' : 'Ringed: one good move. Any move is fine'; }   // phone: the ring shows where, the bar says what
     if (s.key === 'take' && T.warn) { gs = T.warn; gb = 'That does not pay. Nothing taken'; }
     if (T.gift) gb = T.gift;
     U.guide = { say: gs, sub: gb };
-    phoneBar();
+    OSTAGE.bar(step); phoneBar();
     w.style.display = 'none'; chip.style.display = 'none';
     ringSel = suggest();
     if (ringSel && !R(ringSel) && /\.card/.test(ringSel) && R('#dock [data-w="mkt"]')) ringSel = '#dock [data-w="mkt"]';   // phone: the jewel sits in the closed Market window
@@ -252,17 +252,29 @@ var OTUT = (function () {
     paintRing(ringSel);
     var want = s.key === 'take' && !ov && $(cardSel(TARGET)); if (want) want.classList.add('want');   // the jewel these gems pay for
     layoutMap();
+    OSTAGE.note(T, step, U.G, U.G.turn === 0 && !U.busy && !U.G.pend && !U.G.over);
   }
 
+  // a new stage: the closing card of the old one, then the opening card of the new one, then the lesson
   function go(i) {
-    step = i; var s = STEPS[i]; if (!s) return end();
+    if (!STEPS[i]) return end();
+    var n = OSTAGE.of(i); if (n === T.stage) return enter(i);
+    var from = T.stage; T.stage = n;
+    function open() { OSTAGE.opening(n, function () { enter(i); }, function () {
+      T.skipped = T.jump = true;
+      if (n < 2) { T.stage = n + 1; go(OSTAGE.first[n + 1]); } else { OSTAGE.clear(); end(); UI.newGame(U.level, 0); } }); }
+    if (from !== undefined && i === OSTAGE.first[n] && !T.jump) OSTAGE.closing(from, U.G, open); else open();
+  }
+  function enter(i) {
+    T.jump = false; step = i; var s = STEPS[i];
     T.card = s.card; T.gift = ''; T.warn = null;   // the UI opens the market and lights only this jewel
     s.ticks = s.checks.map(function () { return false; });
-    if (s.stage) { try { var g2 = E.clone(U.G); s.stage(g2); E.checkInvariants(g2); U.G = g2; } catch (e) { /* the position cannot be staged: the lesson still teaches by text */ } U.sel = []; U.mode = null; }
+    if (s.stage && !T.resumed) { try { var g2 = E.clone(U.G); s.stage(g2); E.checkInvariants(g2); U.G = g2; } catch (e) { /* the position cannot be staged: the lesson still teaches by text */ } U.sel = []; U.mode = null; }
     if (s.map !== T.mapOn) showMap(!!s.map);
-    UI.render(); paint();
+    T.resumed = false; OSTAGE.save(i, U.G); UI.render(); paint();
   }
   function next() {
+    var card = $('#stcard [data-st="go"]'); if (card) return card.click();
     var s = STEPS[step]; if (!s) return end();
     if (s.practice) return end();
     if (s.key === 'take') T.skipped = true;
@@ -271,7 +283,7 @@ var OTUT = (function () {
     go(step + 1);
   }
   function end() {
-    var c = $('#coach'); if (c) c.remove(); clearInterval(T && T.timer); U.tut = null; U.guide = null; document.documentElement.classList.remove('lsn-bar'); $('#lsnbtn').hidden = true; UI.LS('oa_seen', '1'); UI.render();
+    var c = $('#coach'); if (c) c.remove(); OSTAGE.bar(null); clearInterval(T && T.timer); U.tut = null; U.guide = null; document.documentElement.classList.remove('lsn-bar'); $('#lsnbtn').hidden = true; UI.LS('oa_seen', '1'); UI.render();
     if (U.G && U.G.turn === 1 && !U.G.over) UI.aiTurn();
   }
   function start() {
@@ -298,12 +310,15 @@ var OTUT = (function () {
       onRender: function () {
         var g = U.G;
         if (T.waitNext !== undefined && g.turn === 0 && !U.busy && !g.pend) { var n = T.waitNext; T.waitNext = undefined; go(n); return; }
-        if (step === STEPS.length - 1 && g.over && !STEPS[step].ticks[0]) STEPS[step].ticks[0] = true;
+        if (step === STEPS.length - 1 && g.over && !STEPS[step].ticks[0]) { STEPS[step].ticks[0] = true; OSTAGE.clear(); OSTAGE.result(g, function () { end(); UI.newGame(U.level, 0); }); }
+        else if (!g.over && g.turn === 0 && !U.busy && !g.pend && T.savedN !== g.n) { T.savedN = g.n; OSTAGE.save(step, g); }
         paint();
       } };
     UI.newGame('easy', 1, 0); U.tut = T; U.G = setup(); U.sel = []; U.mode = null; mini = false; pos = null; mapPick = null;
     var t0 = document.getElementById('toast'); if (t0) t0.classList.remove('on');
-    root(); go(0);
+    var back = OSTAGE.saved();
+    if (back && back.step > 0 && STEPS[back.step] && back.G && !back.G.over) { U.G = back.G; T.resumed = true; }
+    root(); go(T.resumed ? back.step : 0);
     T.timer = setInterval(function () { if (!U.tut) return clearInterval(T.timer); paint(); }, 300);
     if (!start.hooked) { start.hooked = true; document.addEventListener('click', function () { setTimeout(function () { if (U.tut) paint(); }, 0); }); }   // a sheet opened by a tap moves the ring at once
   }

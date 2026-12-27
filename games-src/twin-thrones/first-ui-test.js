@@ -8,19 +8,20 @@ async function run(b, [W, H], seed) {
   const p = await (await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true })).newPage(); p.setDefaultTimeout(6000);
   p.on('pageerror', e => note('PAGE ERROR ' + e.message)); let r = seed * 7919; const rnd = n => (r = (r * 48271) % 2147483647) % n;
   const st = () => p.evaluate(() => { const U = TT_UI.U, G = U.G, vis = s => [...document.querySelectorAll(s)].filter(e => { const q = e.getBoundingClientRect(); return q.width > 3 && q.height > 3 && getComputedStyle(e).visibility !== 'hidden'; }).length, tx = document.querySelector('#instr .tx');
-    return { stage: U.first && U.first.stage, n: U.first && U.first.n, can: TT_UI.canAct(), pend: G.pend.length, pt: G.pend[0] && G.pend[0].type, draft: G.phase === 'draft', win: (document.querySelector('#fgend') || {}).innerText, line: tx && tx.textContent, cut: tx && tx.scrollHeight > tx.clientHeight + 2, av: vis('#pyr .card.av:not(.cant)'), wt: vis('.wt'), mil: vis('#mil'), bon: vis('#bonusp') + vis('.tok'), res: !document.querySelector('#res').hidden, lit: vis('.lit'), quiet: U.first && U.first.quiet, legal: [...new Set(G.over ? [] : TT.E.validMoves(G).map(m => m.i))].length, G: JSON.stringify(G), mark: G.mil }; });
+    return { label: tx ? getComputedStyle(tx, '::before').content : '', stage: U.first && U.first.stage, n: U.first && U.first.n, can: TT_UI.canAct(), pend: G.pend.length, pt: G.pend[0] && G.pend[0].type, draft: G.phase === 'draft', win: (document.querySelector('#fgend') || {}).innerText, line: tx && tx.textContent, cut: tx && tx.scrollHeight > tx.clientHeight + 2, av: vis('#pyr .card.av:not(.cant)'), wt: vis('.wt'), mil: vis('#mil'), bon: vis('#bonusp') + vis('.tok'), res: !document.querySelector('#res').hidden, lit: vis('.lit'), quiet: U.first && U.first.quiet, legal: [...new Set(G.over ? [] : TT.E.validMoves(G).map(m => m.i))].length, G: JSON.stringify(G), mark: G.mil }; });
   const T = s => p.locator(s).first().tap(), pause = ms => p.waitForTimeout(ms);
   const idle = async () => { for (let k = 0; k < 120; k++) { const s = await st(); if (s.win || s.res || (s.can && s.line)) return s; await pause(40); } note('stuck: nobody can move'); return st(); };
   await p.goto(URL); await pause(300); await p.evaluate(() => { window.AIDELAY = 10; });
   ok(!(await p.locator('#start [data-gxt-open]').count()), 'lessons button on the title'); ok(await p.evaluate(() => { const e = document.querySelector('#start'); return e.scrollHeight <= innerHeight + 1; }), 'title scrolls');
   await T('[data-first-go]');
   if (seed > 1) { await pause(100); await p.evaluate(s => TT_TEST.first(1, s), seed); }
-  let undone = false, resumed = false, texts = new Set(), turnKey = '', turnTexts = new Set(), rivalWar = false, ended = false, guard = 0;
+  const opened = []; let undone = false, resumed = false, texts = new Set(), turnKey = '', turnTexts = new Set(), rivalWar = false, ended = false, guard = 0;
   while (guard++ < 130) {
-    const s = await idle(), Z = sum[s.stage] = sum[s.stage] || { games: 0, moves: 0, taps: 0, texts: new Set() };
+    const s = await idle(); if (!s.res) ok(s.label.includes('Stage ' + s.stage + ' of 4: '), 'the stage is not named: ' + s.label); const Z = sum[s.stage] = sum[s.stage] || { games: 0, moves: 0, taps: 0, texts: new Set() };
     if (s.win) {
-      ok(/\d/.test(s.win) && /Next: /.test(s.win) && /of 3 done/.test(s.win), 'stage window without numbers or Next: ' + s.win); ok(!/★|☆/.test(s.win), 'stars'); Z.games++; Z.taps++;
-      if (seed === 2 && s.stage === 1) { const g = s.G; await T('#fgend [data-know]'); await pause(150); const w = await idle(); ok(w.stage === 2 && w.quiet && w.G === g, 'I know this must only stop the explaining'); ok(!(await p.locator('.fgk').count()), 'I know this still on the table'); turnKey = ''; continue; }
+      const done = /Stage \d done/.test(s.win); if (done) { ok(/\d/.test(s.win) && s.win.includes('Next: Stage ' + (s.stage + 1) + ' of 4'), 'closing card without numbers or Next: ' + s.win); Z.games++; } else { ok(s.win.startsWith('Stage ' + s.stage + ' of 4: ') && /Your goal: /.test(s.win), 'opening card: ' + s.win); opened.push(s.stage); }
+      ok(!/★|☆/.test(s.win), 'stars'); Z.taps++; ok(await p.evaluate(() => { const r = document.querySelector('#fgend').getBoundingClientRect(), i = document.querySelector('#instr').getBoundingClientRect(); return r.top >= 0 && r.bottom <= i.top + 4; }), 'stage card covers the line: ' + s.stage);
+      if (seed === 2 && s.stage === 1 && done) { const g = s.G; await T('#fgend [data-know]'); await pause(150); const w = await idle(); ok(w.stage === 2 && w.quiet && !w.win && w.G === g, 'I know this must only stop the explaining'); ok(!(await p.locator('.fgk').count()), 'I know this still on the table'); turnKey = ''; continue; }
       await T('[data-first-next]'); await pause(120); ok(!(await p.locator('#again').count()), 'Show again offers a turn of the last stage'); turnKey = ''; continue;
     }
     if (s.res) { ended = true; ok(/won|win/i.test(await p.locator('#res h2').innerText()), 'result without a winner'); ok(await p.locator('#res [data-start="1"]').count() === 1, 'no Play on the result'); break; }
@@ -37,14 +38,14 @@ async function run(b, [W, H], seed) {
     await T(z.b && (!z.s || rnd(4)) ? '#zoom [data-a=build]' : '#zoom [data-a=discard]'); Z.taps++; Z.moves++; await pause(60);
     const a = await idle();
     if (!undone && !a.win && a.stage === 2) { await T('#fgundo'); await pause(60); const u = await idle(); ok(u.G === s.G, 'Undo is not the table before my move'); undone = true; Z.moves--; }
-    if (undone && !resumed) { resumed = true; const g = (await idle()).G; await p.reload(); await pause(300); await p.evaluate(() => { window.AIDELAY = 10; }); ok(/Continue: age 2 of 3/.test(await p.locator('[data-first-go]').innerText()), 'no Continue on the title'); await T('[data-first-go]'); await pause(120); const c = await idle(); ok(c.stage === 2 && c.G === g, 'did not come back to the same table'); }
+    if (undone && !resumed) { resumed = true; const g = (await idle()).G; await p.reload(); await pause(300); await p.evaluate(() => { window.AIDELAY = 10; }); ok(/Continue: stage 2 of 4/.test(await p.locator('[data-first-go]').innerText()), 'no Continue on the title'); await T('[data-first-go]'); await pause(120); const c = await idle(); ok(c.stage === 2 && c.G === g, 'did not come back to the same table'); }
   }
-  ok(ended, 'the game did not reach its result (guard ' + guard + ')'); if (seed !== 2) ok(undone && resumed, 'undo or resume not reached'); war += rivalWar ? 1 : 0;
+  { const o = opened.join(); ok(seed === 2 ? !opened.includes(2) : '1,2,3,4'.includes(o) && o && (seed > 1 || opened[0] === 1), 'opening cards shown: ' + o); } ok(ended, 'the game did not reach its result (guard ' + guard + ')'); if (seed !== 2) ok(undone && resumed, 'undo or resume not reached'); war += rivalWar ? 1 : 0;
   if (seed === 1) { await p.evaluate(() => TT_UI.showStart()); await T('#start [data-practise]'); await pause(300); ok(await p.evaluate(() => !!(GXST.state() && GXST.state().open)) || await p.locator('.gxst-card,.gxst-picker,[class*=gxst-p]').count(), 'Practise one rule does not open the list'); }
   await p.context().close();
 }
 (async () => {
-  const b = await chromium.launch(), jobs = []; for (let s = 1; s <= SEEDS; s++) for (const v of [[402, 724], [375, 667]]) jobs.push([v, s]);
+  const b = await chromium.launch(), jobs = []; for (let s = 1; s <= SEEDS; s++) for (const v of (process.argv[3] ? [[+process.argv[3], +process.argv[4]]] : [[402, 724], [375, 667]])) jobs.push([v, s]);
   for (let i = 0; i < jobs.length; i += 3) await Promise.all(jobs.slice(i, i + 3).map(([v, s]) => run(b, v, s).catch(e => probs.push(v[0] + ' seed ' + s + ': ' + e.message.slice(0, 200)))));
   for (const k in sum) if (+k) console.log('stage', k, 'games', sum[k].games, 'my moves', sum[k].moves, 'taps', sum[k].taps, 'different texts', sum[k].texts.size, '\n   ' + [...sum[k].texts].join('\n   '));
   if (war < jobs.length * 2 / 3) probs.push('the rival used the war track in only ' + war + ' of ' + jobs.length + ' games');   // it cannot when I take every red card it can pay for
