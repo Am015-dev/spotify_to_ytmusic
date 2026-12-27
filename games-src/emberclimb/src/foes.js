@@ -16,7 +16,7 @@
   // ---------- act 1
   f('hex-acolyte', 1, 'Hex Acolyte', 9, [{ atk: 1, str: 1 }], {}, 'cultist in a feathered hood chanting by a candle');
   var g3 = { atk: 3, blk: 1 }, g4 = { atk: 4 }, gb = { blk: 2, str: 1 }, gB = { blk: 3, str: 1 };
-  f('gnawer', 1, 'Gnawer', 10, die(g3, g4, gb), { vr: { f: { hp: 7, pat: die(gb, { atk: 2, blk: 1 }, { atk: 3 }) }, h: { hp: 7, pat: die({ atk: 2, blk: 1 }, gb, { atk: 3 }) }, t: { pat: die(gB, g3, g4) }, s0: { pat: die(g4, gB, g3) }, s1: { pat: die(g3, g4, gB) } }, sup: ['s0', 's1'] }, 'oversized scruffy rat showing yellow teeth');
+  f('gnawer', 1, 'Gnawer', 10, die(g3, g4, gb), { vr: { f: { hp: 8, pat: die(gb, { atk: 2, blk: 1 }, { atk: 3 }) }, h: { hp: 7, pat: die({ atk: 2, blk: 1 }, gb, { atk: 3 }) }, t: { pat: die(gB, g3, g4) }, s0: { pat: die(g4, gB, g3) }, s1: { pat: die(g3, g4, gB) } }, sup: ['s0', 's1'] }, 'oversized scruffy rat showing yellow teeth');
   f('rust-tick', 1, 'Rust Tick', 4, die({ str: 1 }, { atk: 2 }, { atk: 2 }), { curl: 2, vr: { f: { hp: 3, pat: die({ str: 1 }, { atk: 2 }, { atk: 1 }) }, s0: { hp: 3, pat: die({ atk: 2 }, { atk: 1 }, { str: 1 }) } }, sup: ['s0'] }, 'rust-coloured tick the size of a dog');
   f('moss-tick', 1, 'Moss Tick', 3, die({ atk: 1 }, { weak: 1 }, { atk: 2 }), { curl: 2, vr: V(3, [[{ atk: 1 }, { weak: 1 }, { atk: 2 }], [{ atk: 2 }, { atk: 1 }, { weak: 1 }]]), sup: ['s0', 's1'], img: 'rust-tick' }, 'moss-green tick the size of a dog');
   f('ooze-drop', 1, 'Ooze Drop', 3, [{ atk: 1 }], { img: 'bile-blob' }, 'small drop of yellow ooze with two eyes');
@@ -24,7 +24,7 @@
   f('spine-slug', 1, 'Spine Slug', 5, die(pv, pd, a2), { vr: V(5, [[pv, pd, a2], [pd, pv, a2], [pv, a2, pd], [a2, pd, pv]]), sup: ['s0', 's1', 's2', 's3'], img: 'mire-slug' }, 'slug covered in sharp grey spines');
   f('mire-slug', 1, 'Mire Slug', 5, die(a2, mw, md), { vr: V(5, [[a2, mw, md], [md, a2, mw], [mw, md, a2], [mw, a2, md]]), sup: ['s0', 's1', 's2', 's3'] }, 'fat grey-green slug with eyestalks on a swamp log');
   var bw = { atk: 1, weak: 2 }, bs = { atk: 3, add: SL(2) };
-  f('bile-blob', 1, 'Bile Blob', 8, [{ atk: 1, all: 1 }, { atk: 4, add: DZ }, { call: 'mire-slug' }], { A: [{ min: 7, hp: 9, pat: [{ atk: 2, all: 1 }, { atk: 4, add: D2 }, { call: 'mire-slug' }] }], vr: V(10, [[bw, g4, bs], [g4, bs, bw], [bs, bw, g4]]), sup: ['s0', 's0', 's1', 's2'] }, 'quivering yellow blob of acid with floating bones');
+  f('bile-blob', 1, 'Bile Blob', 8, [{ atk: 1, all: 1 }, { atk: 4, add: DZ }, { call: 'mire-slug' }], { A: [{ min: 7, hp: 9, pat: [{ atk: 2, all: 1 }, { atk: 4, add: D2 }, { call: 'mire-slug' }] }], vr: V(12, [[bw, g4, bs], [g4, bs, bw], [bs, bw, g4]]), sup: ['s0', 's0', 's1', 's2'] }, 'quivering yellow blob of acid with floating bones');
   var vw = { atk: 2, weak: 1 }, a3 = { atk: 3 }, iv = { atk: 2, vuln: 1, last: 1 }, L = function (s) { return Object.assign({}, s, { last: 1 }); };
   f('snare-vine', 1, 'Snare Vine', 10, die(vw, a3, md), { vr: V(10, [[vw, md, a3], [vw, a3, md], [md, vw, a3], [a3, vw, md]]), sup: ['s0', 's1', 's2', 's3'] }, 'thorny vine bundle with a grasping tendril');
   f('ash-imp', 1, 'Ash Imp', 10, die(md, iv, a3), { vr: V(10, [[L(md), iv, L(a3)], [L(a3), L(md), iv], [L(a3), iv, L(md)], [iv, L(a3), L(md)]]), sup: ['s0', 's1', 's2', 's3'] }, 'small black imp with ember eyes and bat wings');
@@ -32,7 +32,7 @@
   f('gape-grub-b', 1, 'Pale Grub', 5, die({ str: 2 }, a2, { atk: 1, all: 1, str: 1 }), { deathVuln: 1, img: 'gape-grub' }, 'smaller wide-mouthed pale grub');
   var LV = { steal: 2, leave: 1 };
   f('coin-snatcher', 1, 'Coin Snatcher', 9, [a2, g3, LV], { A: [{ min: 7, hp: 7 }], img: 'ash-imp' }, 'hooded thief hugging a coin sack');
-  f('mad-imp', 1, 'Mad Imp', 4, [{ atk: 1 }], { rage: 1, img: 'ash-imp' }, 'red imp shaking with anger');
+  f('mad-imp', 1, 'Mad Imp', 4, [{ atk: 1 }], { vr: { s: { hp: 5 } }, rage: 1, img: 'ash-imp' }, 'red imp shaking with anger');
   f('sly-imp', 1, 'Sly Imp', 2, [a2], { img: 'ash-imp' }, 'thin imp with a knife behind its back');
   f('fat-imp', 1, 'Fat Imp', 3, [{ atk: 1, all: 1 }], { img: 'ash-imp' }, 'round imp with a club');
   f('hat-imp', 1, 'Hat Imp', 4, [{ g: 1, idle: 1, say: 'mumbles' }, { atk: 3, all: 1 }], { img: 'ash-imp' }, 'imp with a tall wizard hat');
@@ -53,7 +53,7 @@
   var kb = { blkFor: ['bone-caller', 3] };
   f('grave-knight', 2, 'Grave Knight', 15, die(a3, kb), { fury: 'bone-caller', pat2: [a3], vr: { b: { pat: die(kb, a3) } } }, 'rusted skeleton knight with a cracked tower shield');
   var ca = { atk: 2, weak: 1 }, ch = { healAll: 3 }, cs = { strAll: 1, last: 1 };
-  f('bone-caller', 2, 'Bone Caller', 10, die(ch, ca, cs), { vr: V(10, [[ch, ca, cs], [ca, cs, ch]]), sup: ['s0', 's1'] }, 'hunched necromancer rattling a staff of bones');
+  f('bone-caller', 2, 'Bone Caller', 12, die(ch, ca, cs), { vr: V(12, [[ch, ca, cs], [ca, cs, ch]]), sup: ['s0', 's1'] }, 'hunched necromancer rattling a staff of bones');
   var bt = { atk: 1, hits: 2 }, s1 = { str: 1 };
   f('cellar-bat', 2, 'Cellar Bat', 5, die(bt, s1, a3), { fly: 1, vr: V(4, [[s1, bt, a3], [s1, a3, bt], [a3, bt, s1]]), sup: ['s0', 's1', 's2'], img: 'skyclaw' }, 'big bat with a torn ear');
   f('stone-orb', 2, 'Stone Orb', 5, [{ atk: 2, blk: 5 }, { atk: 5 }], { keepBlk: 1, b0: 10, img: 'sleeper-statue' }, 'round stone guard with a glowing slit');
@@ -80,7 +80,7 @@
   f('push-stone', 3, 'Push Stone', 7, die({ atk: 1, add: D2 }, a3), { vr: V(7, [[a3, { atk: 1, add: D2 }]]), sup: ['s0'], img: 'gate' }, 'floating blue stone with rings');
   var wd = { atk: 3, add: DZ, str: 1 }, w2 = { atk: 2, str: 2 };
   f('orb-walker', 3, 'Lamp Walker', 22, die(wd, w2), { vr: { b: { pat: die(w2, wd) } }, img: 'iron-warden' }, 'tall thin walker holding a lamp orb');
-  f('tower-root', 3, 'Tower Root', 17, [{ g: 1, idle: 1, say: 'digs in' }, { die: [{ atk: 2, then: { atk: 3, all: 1 } }, { atk: 4, then: { atk: 2, all: 1 } }] }], { img: 'snare-vine' }, 'pillar of roots with one eye');
+  f('tower-root', 3, 'Tower Root', 28, [{ g: 1, idle: 1, say: 'digs in' }, { die: [{ atk: 2, then: { atk: 3, all: 1 } }, { atk: 4, then: { atk: 2, all: 1 } }] }], { img: 'snare-vine' }, 'pillar of roots with one eye');
   f('fading-giant', 3, 'Fading Giant', 99, [{ g: 1, atk: 6 }, { g: 1, atk: 9 }, { g: 1, atk: 12 }, { atk: 15, boom: 1 }], { shift: 1, img: 'ashen-wraith' }, 'see-through giant falling to dust');
   f('flesh-knot', 3, 'Restless Knot', 17, die({ vuln: 1, all: 1, last: 1 }, { add: D2, all: 1 }, { atk: 3, hits: 2 }, { atk: 5, blk: 5 }, { atk: 7 }, { atk: 4, weak: 1 }), { react: 1, img: 'bile-blob' }, 'writhing knot of arms and eyes');
   f('great-maw', 3, 'Great Maw', 28, [{ g: 1, vuln: 1, all: 1, last: 1 }, { atk: 2, hits: 3 }, { str: 2 }, { atk: 6 }], { pub: 'h', A: [{ min: 7, pat: [{ g: 1, atk: 2, vuln: 1, all: 1, last: 1 }, n2, { str: 2 }, { atk: 8 }] }], img: 'gnawer' }, 'house-sized open mouth on small legs');

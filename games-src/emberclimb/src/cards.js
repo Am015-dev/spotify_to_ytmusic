@@ -271,7 +271,7 @@
   c('conjure', 'Blade of Light', 'P', 'r', 'X', [['power', 'blade', { n: 1, k: 'x', m: 1 }]], { o: [['power', 'blade', { n: 2, k: 'x', m: 1 }]] }, 'sword made of sunlight in an open hand', '', { img: 'm-judgment' });
   // ---------- colourless (22): sold by the merchant and given by some events
   hero = 'n';
-  c('finesse', 'Finesse', 'S', 'u', 0, [['blk', 1], ['draw', 1]], { o: [['blk', 2], ['draw', 1]] }, 'light-footed step over a rope', 'x');
+  c('finesse', 'Finesse', 'S', 'u', 0, [['blk', 1], ['draw', 1]], { o: [['blk', 1], ['draw', 1]], f: '' }, 'light-footed step over a rope', 'x');
   c('good-instincts', 'Good Instincts', 'S', 'u', 0, [['blkany', 1]], { o: [['blkany', 2]] }, 'eyes opening wide in a dark corridor');
   c('flash', 'Flash of Steel', 'A', 'u', 0, [['dmg', 1], ['draw', 1]], { f: '' }, 'blade leaving its sheath in a blink', 'x', { img: 's-strike' });
   c('swift-strike', 'Swift Kick', 'A', 'u', 0, [['dmg', 1], ['swaprow']], { o: [['dmg', 2], ['swaprow']] }, 'boot in mid air', '', { img: 'm-wheel-kick' });

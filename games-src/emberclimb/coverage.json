@@ -21,7 +21,7 @@
      "published": 85,
      "ours": 85,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "test: rules-test.js \"cards in the box\""
     },
     {
@@ -29,7 +29,7 @@
      "published": 10,
      "ours": 10,
      "state": "in",
-     "source": "LIST",
+     "source": "PHOTO",
      "note": "starter size from the card list in rules-notes.md; test: rules-test.js \"starter decks and HP\""
     },
     {
@@ -37,31 +37,31 @@
      "published": 30,
      "ours": 30,
      "state": "in",
-     "source": "LIST",
-     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+     "source": "PHOTO",
+     "note": "compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js"
     },
     {
      "what": "warrior: uncommon cards",
      "published": 28,
      "ours": 28,
      "state": "in",
-     "source": "LIST",
-     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+     "source": "PHOTO",
+     "note": "compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js"
     },
     {
      "what": "warrior: rare cards",
      "published": 15,
      "ours": 15,
      "state": "in",
-     "source": "LIST",
-     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+     "source": "PHOTO",
+     "note": "compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js"
     },
     {
      "what": "warrior: upgraded sides (distinct cards)",
      "published": 61,
      "ours": 61,
      "state": "in",
-     "source": "LIST",
+     "source": "PHOTO",
      "note": "every card has an upgraded back (book); card numbers from the card list; test: rules-test.js \"every card line is 9 words or fewer, every upgrade changes the card\""
     },
     {
@@ -69,7 +69,7 @@
      "published": 87,
      "ours": 87,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "test: rules-test.js \"cards in the box\""
     },
     {
@@ -77,7 +77,7 @@
      "published": 12,
      "ours": 12,
      "state": "in",
-     "source": "LIST",
+     "source": "PHOTO",
      "note": "starter size from the card list in rules-notes.md; test: rules-test.js \"starter decks and HP\""
     },
     {
@@ -85,31 +85,31 @@
      "published": 26,
      "ours": 26,
      "state": "in",
-     "source": "LIST",
-     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+     "source": "PHOTO",
+     "note": "compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js"
     },
     {
      "what": "rogue: uncommon cards",
      "published": 32,
      "ours": 32,
      "state": "in",
-     "source": "LIST",
-     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+     "source": "PHOTO",
+     "note": "compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js"
     },
     {
      "what": "rogue: rare cards",
      "published": 15,
      "ours": 15,
      "state": "in",
-     "source": "LIST",
-     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+     "source": "PHOTO",
+     "note": "compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js"
     },
     {
      "what": "rogue: upgraded sides (distinct cards)",
      "published": 64,
      "ours": 64,
      "state": "in",
-     "source": "LIST",
+     "source": "PHOTO",
      "note": "every card has an upgraded back (book); card numbers from the card list; test: rules-test.js \"every card line is 9 words or fewer, every upgrade changes the card\""
     },
     {
@@ -117,7 +117,7 @@
      "published": 85,
      "ours": 85,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "test: rules-test.js \"cards in the box\""
     },
     {
@@ -125,7 +125,7 @@
      "published": 10,
      "ours": 10,
      "state": "in",
-     "source": "LIST",
+     "source": "PHOTO",
      "note": "starter size from the card list in rules-notes.md; test: rules-test.js \"starter decks and HP\""
     },
     {
@@ -133,31 +133,31 @@
      "published": 32,
      "ours": 32,
      "state": "in",
-     "source": "LIST",
-     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+     "source": "PHOTO",
+     "note": "compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js"
     },
     {
      "what": "automaton: uncommon cards",
      "published": 26,
      "ours": 26,
      "state": "in",
-     "source": "LIST",
-     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+     "source": "PHOTO",
+     "note": "compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js"
     },
     {
      "what": "automaton: rare cards",
      "published": 15,
      "ours": 15,
      "state": "in",
-     "source": "LIST",
-     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+     "source": "PHOTO",
+     "note": "compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js"
     },
     {
      "what": "automaton: upgraded sides (distinct cards)",
      "published": 61,
      "ours": 61,
      "state": "in",
-     "source": "LIST",
+     "source": "PHOTO",
      "note": "every card has an upgraded back (book); card numbers from the card list; test: rules-test.js \"every card line is 9 words or fewer, every upgrade changes the card\""
     },
     {
@@ -165,7 +165,7 @@
      "published": 85,
      "ours": 85,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "test: rules-test.js \"cards in the box\""
     },
     {
@@ -173,7 +173,7 @@
      "published": 10,
      "ours": 10,
      "state": "in",
-     "source": "LIST",
+     "source": "PHOTO",
      "note": "starter size from the card list in rules-notes.md; test: rules-test.js \"starter decks and HP\""
     },
     {
@@ -181,31 +181,31 @@
      "published": 26,
      "ours": 26,
      "state": "in",
-     "source": "LIST",
-     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+     "source": "PHOTO",
+     "note": "compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js"
     },
     {
      "what": "monk: uncommon cards",
      "published": 32,
      "ours": 32,
      "state": "in",
-     "source": "LIST",
-     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+     "source": "PHOTO",
+     "note": "compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js"
     },
     {
      "what": "monk: rare cards",
      "published": 15,
      "ours": 15,
      "state": "in",
-     "source": "LIST",
-     "note": "rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js \"two copies of every common, 15 rares, 2 tokens per hero\""
+     "source": "PHOTO",
+     "note": "compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js"
     },
     {
      "what": "monk: upgraded sides (distinct cards)",
      "published": 64,
      "ours": 64,
      "state": "in",
-     "source": "LIST",
+     "source": "PHOTO",
      "note": "every card has an upgraded back (book); card numbers from the card list; test: rules-test.js \"every card line is 9 words or fewer, every upgrade changes the card\""
     },
     {
@@ -221,7 +221,7 @@
      "published": 17,
      "ours": 17,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "test: rules-test.js \"cards in the box\""
     },
     {
@@ -229,7 +229,7 @@
      "published": 22,
      "ours": 22,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "17 uncommon, 5 rare; test: rules-test.js \"cards in the box\""
     },
     {
@@ -253,7 +253,7 @@
      "published": 4,
      "ours": 4,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "test: rules-test.js \"encounter, elite and boss decks\""
     },
     {
@@ -261,7 +261,7 @@
      "published": 34,
      "ours": 34,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "12/12/10; test: rules-test.js \"encounter, elite and boss decks\""
     },
     {
@@ -269,7 +269,7 @@
      "published": 9,
      "ours": 9,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "3/3/3; test: rules-test.js \"encounter, elite and boss decks\""
     },
     {
@@ -277,7 +277,7 @@
      "published": 89,
      "ours": 89,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "Table SUMMONS in foes.js; test: rules-test.js \"Summons decks\". The totals per act are printed; how the 8 acolytes split between act 2 and 3 is worked out from them"
     },
     {
@@ -285,7 +285,7 @@
      "published": 9,
      "ours": 9,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "test: rules-test.js \"encounter, elite and boss decks\""
     },
     {
@@ -293,7 +293,7 @@
      "published": 18,
      "ours": 18,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "test: rules-test.js \"elites: 9 cards, 18 harder ones for ascension 1 and 12, all different\""
     },
     {
@@ -301,7 +301,7 @@
      "published": 51,
      "ours": 51,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "12/14/11, ascension 6/5/2, 1 in the unlock deck; test: rules-test.js \"relics, boss relics, potions, blessings, events\""
     },
     {
@@ -309,7 +309,7 @@
      "published": 26,
      "ours": 26,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "11 cards (one pair, one second life as a card of its own), 11 harder ones, 2 of the last boss, the 2 elites of act 4; test: rules-test.js \"boss cards\""
     },
     {
@@ -317,7 +317,7 @@
      "published": 20,
      "ours": 20,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "14 + 6 unlocks; test: rules-test.js \"relics, boss relics, potions, blessings, events\""
     },
     {
@@ -325,7 +325,7 @@
      "published": 58,
      "ours": 58,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "test: rules-test.js \"relics, boss relics, potions, blessings, events\""
     },
     {
@@ -333,15 +333,15 @@
      "published": 20,
      "ours": 20,
      "state": "in",
-     "source": "BOOK",
-     "note": "one die face of one relic disputed between sources; test: rules-test.js \"relics, boss relics, potions, blessings, events\""
+     "source": "PHOTO",
+     "note": "compared with pictures on 27 Dec; test: printed-test.js"
     },
     {
      "what": "Potion cards",
      "published": 29,
      "ours": 29,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "note": "test: rules-test.js \"relics, boss relics, potions, blessings, events\""
     },
     {

@@ -48,7 +48,7 @@ In the data every entry carries `pub`: 1 = published function and numbers, `'n'`
 - Foe `pit-champion`: Weak and Strength; or Weak and "acts last".
 - Foe `great-maw`, below ascension 7: 2 x 3, then 6; or 2 x 2, then 8.
 - Foe `ember-tyrant`: "cannot gain Weak" stands in one source only.
-- Relic `snake-eye`, faces 5 and 6: your next card costs 2 or 0; or a Dazed.
+- Relic `snake-eye`, faces 5 and 6: a Dazed (photo of the card, 27 Dec; an older list said cost 2 or 0).
 - Potion `rust-oil`: 1 Vulnerable; or 2.
 - Relic `red-skull` costs 9 or 8. Foe `soul-keeper` adds 2 Dazed (rule book) or 2 Slimed.
 
