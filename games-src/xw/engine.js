@@ -218,6 +218,7 @@ function actionsFor(s){if(s.token)return [];const T=SHIPS[s.type],out=[];const d
     s.dmg.forEach((x,i)=>{if(x.up&&DAMAGE[x.c].fix&&!done('RP'+i))out.push({a:'RP'+i,l:'Repair: '+DAMAGE[x.c].n,d:DAMAGE[x.c].t})});
     if(!only&&G.ms&&canProtect(s)&&!done('PR'))out.push({a:'PR',l:'Protect',d:'Put an evade token on the envoy shuttle.'});
     const ex=[];if(!only)exActions(s,ex);ex.forEach(a=>{if(!done(a.a))out.push(a)})}
+  else if(!only){const ex=[];exActions(s,ex);ex.forEach(a=>{if(BARACT.includes(a.a)&&!done(a.a))out.push(a)})}
   const hushed=quelled(s);
   for(const a of acts){if(hushed&&(a==='F'||a==='E'))continue;if(a==='F')out.push({a:'F',l:'Focus',d:'Take a focus token: change all your focus results to hits when attacking, or to evades when defending.'});
     if(a==='E')out.push({a:'E',l:'Evade',d:'Take an evade token: add one evade result when defending.'});

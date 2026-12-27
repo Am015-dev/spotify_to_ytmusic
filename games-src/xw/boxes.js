@@ -81,7 +81,7 @@ addBox('x9',{
   siege:{n:'Siege Wing Pilot',ship:'anvilhead',ps:3,pts:40,u:['Tp','C','C','C','Bo']}},{
   u_sparks:{n:'Tinkerer Sparks',slot:'C',pts:3,uniq:1,fac:0,t:'Action: roll 2 defense dice. Take a focus token for each focus and an evade token for each evade.'},
   u_dread:{n:'The Pale Warden',slot:'C',pts:3,uniq:1,fac:1,t:'At the end of combat, each enemy at range 1 without stress gets 1 stress token.'},
-  u_relay:{n:'Fleet Signaller',slot:'C',pts:3,fac:1,t:'Action: up to 2 friendly ships at range 1-2 take a focus token. Then take 1 stress token.'},
+  u_relay:{n:'Fleet Signaller',slot:'C',pts:3,fac:1,t:'Action: up to 2 friendly ships at range 1-2, this one included, take a focus token. Then take 1 stress token.'},
   u_swerve:{n:'Last-Second Swerve',slot:'T',pts:2,t:'When you reveal a maneuver, you may switch to another one of the same speed. It counts as red.'},
   u_steady:{n:'Gunner Steadfast',slot:'C',pts:2,uniq:1,fac:0,t:'You may attack while on an asteroid, and your attacks are never obstructed.'},
   u_burn:{n:'Reckless Engineer',slot:'C',pts:2,uniq:1,fac:0,t:'Action: take a free boost, then 1 ion token.'},

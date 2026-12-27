@@ -49,6 +49,56 @@
 - Barb, cruise, static beam and coupled battery cards; conditions barbed, mimicked, shadowed; pilot mimic
 - The three core rulebook missions against the official 28-page rulebook (content/missions.json)
 
+## The full list, card by card (27 Dec): 56 ship cards, 297 pilots, 367 upgrades, 10 conditions, 38 kinds of damage cards
+Sources: a public card list (every record has exactly one card of ours; content/cards.json) and the card pictures of the workshop mods (575 cards by text recognition, about 100 of them by eye).
+Where the list holds a later correction and the picture the first print, the picture counts. No record is missing, none of ours is without a printed card.
+All numbers (points, skill, dice, agility, hull, shields, dials with colours, slots, copies) were equal. Only slots taken, limits and effects differed:
+
+### Fixed
+- ormund, freed: ours the two abilities swapped between the sides | printed: outlaw ignores bombs and adds the evade, Compact stops a bomb
+- u_forest: ours 1 crew slot | printed takes 2
+- u_snapeye: ours small ships only | printed any ship
+- t_x7: ours a free evade action, not after a bump | printed 1 evade token after any speed 3-5 maneuver
+- u_hoard: ours one of the ship's own shields, one at a time | printed spare shield tokens, any number
+- u_prophet: ours only without stress | printed no such limit
+- karan: ours an extra focus token | printed moves one of its own
+- u_ground: ours the enemy gets the ion token, the card stays | printed the enemy may take it, then the card is discarded
+- u_selfless: ours all damage | printed hits only, crits stay
+- u_r4e: ours never leaves | printed may be discarded after such an action to remove 1 stress
+- u_artist: ours every bomb | printed once a round
+- u_mantle: ours the cloak just goes | printed decloak or drop the cloak
+- u_harl: ours a red maneuver was refused under stress | printed the turned dial may be flown under stress
+- t_flag: ours only unstressed ships could take the stress instead | printed any ship in range
+- clerk: ours could not command a stressed ship, so its ability never came up | printed any ship
+- garro2: ours not in extra attacks | printed the whole round; lock-spending u_gunhand too
+- dirge: ours its attackers could still change defence dice (u_feint, u_prophet, u_rattle) | printed no dice at all
+- redlead: ours any direction | printed front arc only
+- t_van: ours only enemies counted | printed any ship in the arc
+- t_crossf: ours the Dropship counted as New Guard | printed not
+- u_clamps: ours every class named Talon | printed talon, talonx, razor, maul
+- m_tubes: ours one hardpoint slot | printed every hardpoint slot
+- t_lark: ours every faceup card | printed once in each attack
+- u_hold5: ours chosen by the rules | printed the player's choice
+- u_volatile: ours measured from the bow | printed from the section that was attacked
+- u_fence: ours illicit cards | printed illicit or cargo
+- m_ionflow: ours not with an ion token | printed no such limit
+- skipper: ours at least 2 dice | printed no such limit
+- omen: ours any faceup card | printed only a crit of an attack
+- u_jink: ours an evade token could still be added | printed no more changes
+- esme: ours only the standard use of focus | printed her tokens count as the friend's own (costs of weapons and cards too)
+- maeva, nyssa: ours enemies only | printed any ship (offered to people; the computer picks enemies)
+- toller, u_grim, u_quarry, u_atc, u_gunhand, odessa, skipper: ours blocked by hex | printed hex stops only focus tokens and rerolls
+- u_sparks6, bray: ours a card turned faceup had no immediate effect | printed it takes effect
+- u_redline, lark: ours not the icons of later boxes (turn arc, command, brace, reload, jam) | printed any icon of the action bar
+- m_quick: ours also those icons | printed only actions printed on upgrade cards
+- "a friendly ship" includes the ship itself (rules: a ship is friendly to itself and at range 1 of itself): u_ferro, u_relay, u_harsk, u_opspec, u_beacon, serra, raske
+- printed totals on the boxes page now count condition cards: x19 69, x22 22, x24 35, x25 44; base 18
+
+### List and picture differ, picture taken
+- brink, manno, u_sovereign, u_tumble (see above), t_x7, u_snapeye, u_prophet, u_glare (list: only one on a ship), m_slam (list: only actions of the action bar), kestan (list: a slip of the pen, the attacker gets the card)
+
+### No picture found, list taken
+- dask: list "another ship"; a fan page says "friendly ship": kept friendly. Pod pilot, two-sided backs (landing side, exhausted, recharging, closed wings), u_ground (its picture sheet is black)
+
 ## Not checked
-- About 400 pilot and upgrade cards still not read one by one
 - Missions 4 to 19 and the large-ship campaigns (content/todo.md)

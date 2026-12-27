@@ -81,7 +81,7 @@ Object.assign(UPGRADES,{
   u_slip:{n:'Slippery',slot:'T',pts:2,ex:'w2',t:'When defending, if you have no stress, you may take 1 stress token to choose 1 attack die: the attacker must reroll it.'},
   u_seeker:{n:'Seeker Missiles',slot:'Ms',pts:5,ex:'w2',t:'Attack (target lock): discard this card (keep the lock). Attack 4, range 2-3. The defender cannot spend evade tokens.',wpn:WPN(4,[2,3],{need:'TL',discard:1,noEvade:1})},
   u_redline:{n:'Redline',slot:'T',pts:3,ex:'w2',t:'Once per round, after an action you may take 1 free action from your action bar, then take a stress token.'},
-  u_snapeye:{n:'Snapshot Eye',slot:'T',pts:1,ex:'w2',small:1,t:'Weapons that need a target lock can use focus instead: spend a focus token where you would spend a lock.'},
+  u_snapeye:{n:'Snapshot Eye',slot:'T',pts:1,ex:'w2',t:'Weapons that need a target lock can use focus instead: spend a focus token where you would spend a lock.'},
   u_allin:{n:'All-In',slot:'T',pts:4,ex:'w2',t:'Action: until the end of the round, +1 primary weapon value and -1 agility.'},
   u_tailgun:{n:'Tail Gunner',slot:'C',pts:5,ex:'w2',t:'After an attack that does not hit, you may at once make a primary weapon attack (against any legal target). You cannot attack again this round.'},
   u_ionlance:{n:'Ion Lance',slot:'Ca',pts:3,ex:'w2',t:'Attack 3, range 1-3. On a hit the defender suffers 1 damage and gets an ion token; then cancel all dice.',wpn:WPN(3,[1,3],{ion:1})},
@@ -149,9 +149,9 @@ function decloakOptions(s){const out=[],bank=pilotHas(s,'sidle');const put=(k,l,
   for(const m of bank?[{s:2,t:'B',d:-1},{s:2,t:'B',d:1}]:[{s:2,t:'S',d:0}])put('a'+m.d,`Ahead, ${mText(m)}`,finalPose(s,B(s),m),clear(m));
   for(const dir of [-1,1])for(const bk of bank?[1,-1]:[0])for(const sh of [0,10,-10])put(['r',dir,bk,sh].join('_'),`${dir<0?'Left':'Right'}${bk?bk>0?', leaning forward':', leaning back':''}${sh?sh>0?', nose ahead':', nose behind':''}`,sidePose(s,dir,sh,bk?{s:2,t:'B',d:-dir*bk}:{s:2,t:'S',d:0}));
   return out}
-function exDecloak(s,k){if(!s.alive||!s.cloak)return k();const o=decloakOptions(s);if(!o.length)return k();
+function exDecloak(s,k,none){if(!s.alive||!s.cloak)return k();const o=decloakOptions(s);if(!o.length)return k();
   const go=x=>{if(!x)return k();const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:x.p.x,y:x.p.y,h:normA(x.p.h)});s.cloak=0;mark('decloak');lg(s.side,`${sname(s)} decloaks and slips away.`);fx('move',{id:s.id,path:[from,{x:s.x,y:s.y,h:s.h}],dur:ANIM?420:0});exVeilTuning(s,()=>flushStress(k))};
-  if(isHuman(s.side))return ask(s.side,'decloak',s.name,'Decloak now? The ship moves along a speed 2 template before anyone flies. While cloaked it cannot attack.',o.concat([{k:'-',l:'Stay cloaked'}]),a=>go(a==='-'?null:o.find(x=>x.k===a)));
+  if(isHuman(s.side))return ask(s.side,'decloak',s.name,none?'The borrowed cloak fails. Move along a speed 2 template first?':'Decloak now? The ship moves along a speed 2 template before anyone flies. While cloaked it cannot attack.',o.concat([{k:'-',l:none||'Stay cloaked'}]),a=>go(a==='-'?null:o.find(x=>x.k===a)));
   go(aiDecloak(s,o))}
 function exVeilTuning(s,k){if(!up(s,'m_veil'))return k();offerFree(s,a=>a.a==='E','veil','Veil Tuning',`${s.name} may take a free evade action.`,ok=>{if(ok)mark('veil');k()},['E'])}
 // Corinne Hale: one attack at the start of the End phase, then none in the next round. True = the attack is on, endPhase runs again after it
@@ -166,7 +166,7 @@ function isIonized(s){return s.huge?false:s.base==='L'?s.ion>=2:s.ion>=1}// larg
 // the computer decides at once; a human's choice waits in G.pendS until the next safe point (flushStress), where it is asked.
 function orrinFor(s){return friendsOf(s).find(o=>pilotHas(o,'orrin')&&o.stress<=2&&within(o,s,2))}
 // every focus token gained and every stress token removed goes through these two, so "after you gain / remove" powers trigger; their choices wait in G.pendF for the next flushStress
-function gainFocus(s,n,act){if(s.huge)return;s.focus+=n;if(pilotHas(s,'perrin')||friendsOf(s).some(o=>up(o,'u_ferro')))(G.pendF=G.pendF||[]).push({id:s.id,act:!!act});if(hkAny('focusIf',s))(G.pendF=G.pendF||[]).push({id:s.id,ev:'focused'})}
+function gainFocus(s,n,act){if(s.huge)return;s.focus+=n;if(pilotHas(s,'perrin')||[s].concat(friendsOf(s)).some(o=>up(o,'u_ferro')))(G.pendF=G.pendF||[]).push({id:s.id,act:!!act});if(hkAny('focusIf',s))(G.pendF=G.pendF||[]).push({id:s.id,ev:'focused'})}
 function dropStress(s){s.stress--;hkEach('stressOff',s);if(up(s,'u_koa')){mark('koa');lg(s.side,`${sname(s)}'s engineer turns the relief into a focus token.`);gainFocus(s,1)}}
 // ion tokens go through here: Orla Finch may answer each one at the next safe point
 function giveIon(s,n){s.ion+=n;if(hkAny('ionIf',s))(G.pendF=G.pendF||[]).push({id:s.id,ev:'ionised'});if(enemiesOf(s).some(o=>pilotHas(o,'orla')))(G.pendF=G.pendF||[]).push({id:s.id,ion:1})}
@@ -174,7 +174,7 @@ function flushIon(s,k){const o=enemiesOf(s).find(o=>pilotHas(o,'orla')&&!o.stres
   const go=()=>{mark('orla');addStress(o);lg(o.side,`${sname(o)} overloads the ion charge on ${sname(s)}: 1 damage.`);dealDamage(s,1,0,o,k)};
   if(isHuman(o.side))return ask(o.side,'orla',o.name,`${s.name} got an ion token. Take 1 stress token to make it suffer 1 damage?`,[{k:'y',l:'Yes: 1 damage'},{k:'n',l:'No'}],a=>a==='y'?go():k());go()}
 function flushFocus(p,k){const s=ship(p.id);if(!s||!s.alive)return k();if(p.ev)return hkSeq(p.ev,k,s);if(p.ion)return flushIon(s,k);let token=true;
-  const f=friendsOf(s).find(o=>up(o,'u_ferro')&&!o.flags.ferro&&within(o,s,3));
+  const f=[s].concat(friendsOf(s)).find(o=>up(o,'u_ferro')&&!o.flags.ferro&&(o===s||within(o,s,3)));// a ship is friendly to itself, at range 1
   const move=()=>pilotHas(s,'perrin')&&(p.act||token)?offerFree(s,a=>a.a==='BR'||a.a==='BO','perrin',`${s.name}: free move`,'You may take a free boost or barrel roll.',ok=>{if(ok)mark('perrin');k()},['BO','BR']):k();
   if(!f||s.focus<1)return move();
   const swap=()=>{f.flags.ferro=true;token=false;s.focus--;s.evade++;mark('ferro');lg(f.side,`${sname(f)}'s decoy officer gives ${sname(s)} an evade token instead of the focus.`);move()};
@@ -264,17 +264,18 @@ function exAfterMove(s,m,bumpedInto,tp,k10){const k9=()=>s.alive?hkSeq('moved',k
   if(bumpedInto&&bumpedInto.side!==s.side&&up(bumpedInto,'m_apl')&&s.alive){mark('apl');const f=ATK_FACES[rnd(8)];lg(bumpedInto.side,`${sname(bumpedInto)}'s rear sweep lasers fire: ${f}.`);if(f==='hit'||f==='crit')return dealDamage(s,1,0,bumpedInto,k)}
   if(bumpedInto&&bumpedInto.side!==s.side&&up(bumpedInto,'m_ionbump')&&s.alive){mark('ionbump');const f=ATK_FACES[rnd(8)];lg(bumpedInto.side,`${sname(bumpedInto)}'s ion bumper sparks: ${f}.`);if(f==='hit'||f==='crit')giveIon(s,1)}k()})}
 // Lark Castellan: after a green maneuver another friendly ship at range 1 may take 1 free action from its own action bar [#12]
-function exLark(s,green,k){if(!green||!pilotHas(s,'lark'))return k();const bar=o=>a=>BAR.includes(a.a)&&onBar(o,a.a);const fr=friendsOf(s).filter(o=>within(o,s,1)&&freeActs(o,bar(o)).length);if(!fr.length)return k();
+function exLark(s,green,k){if(!green||!pilotHas(s,'lark'))return k();const bar=o=>a=>BAR.concat(BARACT).includes(a.a)&&onBar(o,a.a);const fr=friendsOf(s).filter(o=>within(o,s,1)&&freeActs(o,bar(o)).length);if(!fr.length)return k();
   const go=o=>{if(!o)return k();mark('lark');lg(s.side,`${sname(s)} calls ${sname(o)} to action.`);offerFree(o,bar(o),'lark',`${o.name}: free action`,`${s.name} lets ${o.name} take 1 free action from its action bar.`,()=>k())};
   if(isHuman(s.side))return askShip(s.side,'lark',s.name,'Choose another friendly ship at range 1: it may take 1 free action from its action bar.',fr.map(o=>o.id),'Nobody',go);
   go(aiPickFriend(fr))}
 // at the end of the Combat phase: The Pale Warden
 function exEndCombat(){for(const s of alive().filter(s=>up(s,'u_dread')))for(const e of enemiesOf(s))if(!e.stress&&within(e,s,1)){mark('dread');lg(s.side,`${sname(e)} loses its nerve near ${sname(s)}: 1 stress.`);addStress(e)}for(const s of alive())hkEach('endCombat',s)}
 // ---- actions ----
-const cardAct=a=>!!ACTS[a.a]||['JK','MK','PA','SL','EH','DD','EX','PM','SB','DO','SK','RL','BN'].includes(a.a);// actions printed on an upgrade card
+const BARACT=['RA','CO','RF','RE','JM','RV','RI','JS'];// icons of the action bar that the boxes add: no card prints them as an action
+const cardAct=a=>!!ACTS[a.a]&&!BARACT.includes(a.a)&&a.a!=='HA'&&a.a!=='RX'||['JK','MK','PA','SL','EH','DD','EX','PM','SB','DO','SK','RL','BN'].includes(a.a);// actions printed on an upgrade card
 function exActions(s,out){const done=a=>(s.doneR||[]).includes(a);
   if(up(s,'u_sparks'))out.push({a:'SK',l:'Tinkerer Sparks',d:UPGRADES.u_sparks.t});
-  if(up(s,'u_relay')&&friendsOf(s).some(o=>within(o,s,2)))out.push({a:'RL',l:'Fleet Signaller',d:UPGRADES.u_relay.t});
+  if(up(s,'u_relay'))out.push({a:'RL',l:'Fleet Signaller',d:UPGRADES.u_relay.t});
   if(up(s,'u_burn')&&!done('BO')){const o=boostOptions(s);if(o.length)out.push({a:'BN',l:'Reckless boost',d:UPGRADES.u_burn.t,opts:o})}
   if(up(s,'u_patch')&&s.dmg.some(x=>!x.up))out.push({a:'PA',l:'Mech "Patch": repair',d:UPGRADES.u_patch.t});
   if(upT(s,'u_lead')){const t=friendsOf(s).filter(o=>within(o,s,2)&&psOf(o)<psOf(s)&&freeActs(o,a=>a.a!=='SL').length);if(t.length)out.push({a:'SL',l:'Wing Leader',d:UPGRADES.u_lead.t,targets:t.map(o=>o.id)})}
@@ -303,7 +304,7 @@ function exDoAction(s,act,arg,rec,k){if(ACTS[act])return ACTS[act](s,arg,rec,k);
     const lock=()=>{lg(s.side,`${sname(s)} locks onto ${sname(t)}.`);acquireLock(s,t,boost)};
     if(isHuman(s.side))ask(s.side,'dodgelock','Mech "Dodger"',`You are in the firing arc of ${t.name}. Lock onto it?`,[{k:'y',l:'Lock on'},{k:'n',l:'No'}],a=>a==='y'?lock():boost());else lock();return true}
   if(act==='SK'){rec();mark('sparks');const d=rollN(DEF_FACES,2),f=cnt(d,'focus');s.evade+=cnt(d,'evade');lg(s.side,`${sname(s)}'s tinkerer rolls ${diceText(d)}.`);if(f)gainFocus(s,f);k();return true}
-  if(act==='RL'){rec();mark('relay');const fr=friendsOf(s).filter(o=>within(o,s,2)),end=()=>{addStress(s);k()};const give=(l,n)=>{if(!n||!l.length)return end();const go=o=>{if(!o)return end();gainFocus(o,1);lg(s.side,`${sname(s)} signals ${sname(o)}: a focus token.`);give(l.filter(x=>x!==o),n-1)};
+  if(act==='RL'){rec();mark('relay');const fr=[s].concat(nearF(s,2)),end=()=>{addStress(s);k()};const give=(l,n)=>{if(!n||!l.length)return end();const go=o=>{if(!o)return end();gainFocus(o,1);lg(s.side,`${sname(s)} signals ${sname(o)}: a focus token.`);give(l.filter(x=>x!==o),n-1)};
       if(isHuman(s.side))return askShip(s.side,'relay','Fleet Signaller',`Give a focus token to a friendly ship (${n} left).`,l.map(o=>o.id),n<2?'No second ship':null,go);go(aiPickFocus(l))};give(fr,2);return true}
   if(act==='BN'){const o=boostOptions(s)[arg];if(!o)return false;rec();s.doneR.push('BO');mark('burn');const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:o.p.x,y:o.p.y,h:normA(o.p.h)});giveIon(s,1);lg(s.side,`${sname(s)} burns its engines: a boost and 1 ion token.`);fx('move',{id:s.id,path:[from,{x:s.x,y:s.y,h:s.h}],dur:ANIM?420:0});k();return true}
   if(act==='EX'){rec();s.flags.allin=true;lg(s.side,`${sname(s)} goes all-in: +1 attack, -1 agility this round.`);k();return true}
@@ -324,8 +325,10 @@ function exLockSpent(s,k0){const k=()=>hkSeq('lockSpent',k0,s);if(!pilotHas(s,'h
 // a focus token spent in an attack: the salvaged mech "Follow-Up" may lock the defender
 function attackFocus(s,d,k){spendFocus(s,()=>{if(!up(s,'u_agro')||lockOn(s,d)||!lockTargets(s).includes(d.id))return k();const go=()=>{mark('agro');lg(s.side,`${sname(s)}'s mech locks onto ${sname(d)}.`);acquireLock(s,d,k)};
   if(isHuman(s.side))return ask(s.side,'agro','Mech "Follow-Up"',`Lock onto ${d.name}?`,[{k:'y',l:'Lock on'},{k:'n',l:'No'}],a=>a==='y'?go():k());go()})}
+// an enemy locked by this pilot cannot change any dice, the defender's included
+const frozen=(s,d)=>pilotHas(d,'dirge')&&lockOn(d,s);
 // Rattler: the attacker spends its lock, the defender rerolls the dice it chose. Before the defender changes its dice
-function exRattle(s,d,k9){const A=G.atk,k=()=>hkSeq('defRolled',k9,s,d,A);if(!up(s,'u_rattle')||!lockOn(s,d)||!A.def.length)return k();const go=l=>{if(!l||!l.length)return k();mark('rattle');dropLock(s,d);for(const i of l){A.def[i]=DEF_FACES[rnd(8)];A.rrd[i]=true}lg(d.side,`${sname(d)} must reroll ${l.length} (${diceText(A.def)}).`);exLockSpent(s,k)};
+function exRattle(s,d,k9){const A=G.atk,k=()=>hkSeq('defRolled',k9,s,d,A);if(!up(s,'u_rattle')||!lockOn(s,d)||!A.def.length||frozen(s,d))return k();const go=l=>{if(!l||!l.length)return k();mark('rattle');dropLock(s,d);for(const i of l){A.def[i]=DEF_FACES[rnd(8)];A.rrd[i]=true}lg(d.side,`${sname(d)} must reroll ${l.length} (${diceText(A.def)}).`);exLockSpent(s,k)};
   if(isHuman(s.side))return pickDice(s.side,'def','Rattler: spend your lock, reroll their dice',A.def.map((f,i)=>i),99,go);
   go(cnt(A.dice,'hit')+cnt(A.dice,'crit')?A.def.map((f,i)=>i).filter(i=>A.def[i]==='evade'||A.def[i]==='focus'&&d.focus):null)}
 // Parting Word: the last word before the dice are compared
@@ -384,8 +387,10 @@ function exStartCombat(k){for(const s of alive())s.flags.psT=null;
 // ---- weapons and dice ----
 // "Snapshot Eye" (Deadeye): an Attack (target lock) weapon may use focus instead; "Hex" stops attackers spending focus, so neither a
 // focus-cost weapon nor paying a lock cost with focus works against him [#18]
-function eyeOK(s,o,w){return !quelled(s)&&s.base!=='L'&&upT(s,'u_snapeye')&&s.focus>0&&!(w.spend==='TL'&&pilotHas(o,'hex'))}
-function exWeaponNeedOK(s,w,o){if(w.need==='SNAP')return !!G.bonus&&G.bonus.only==='T';if(w.need==='TL')return !!lockBy(s,o)||eyeOK(s,o,w);if(w.need==='F')return s.focus>0&&!quelled(s)&&!(w.spend==='F'&&pilotHas(o,'hex'));return !w.need}
+// this pilot's friends may treat its focus tokens as their own while they attack
+const lendF=s=>friendsOf(s).find(o=>pilotHas(o,'esme')&&o.focus>0&&within(o,s,2)),hasF=s=>s.focus>0||!!lendF(s),payF=s=>{const o=s.focus>0?s:lendF(s);if(!o)return;o.focus--;if(o!==s)mark('esme')};
+function eyeOK(s,o,w){return !quelled(s)&&upT(s,'u_snapeye')&&hasF(s)&&!(w.spend==='TL'&&pilotHas(o,'hex'))}
+function exWeaponNeedOK(s,w,o){if(w.need==='SNAP')return !!G.bonus&&G.bonus.only==='T';if(w.need==='TL')return !!lockBy(s,o)||eyeOK(s,o,w);if(w.need==='F')return hasF(s)&&!quelled(s)&&!(w.spend==='F'&&pilotHas(o,'hex'));return !w.need}
 function exRange(s,w){if(w.k!=='P'&&pilotHas(s,'rhane'))return [Math.max(1,w.rmin-1),Math.min(3,w.rmax+1)];return [w.rmin,w.rmax]}
 function exTouchOK(s,o){return pilotHas(s,'arlo')||hkAny('touchOK',s,o)}
 // "Shiv": outside the defender's printed firing arc; a turret ship's firing arc is its front arc [#16]
@@ -402,7 +407,7 @@ function exPreRoll(s,d,w,t,again,k){const P={extra:0,lockSpent:false};
       const byFocus=()=>{mark('snapeye');lg(s.side,`${sname(s)} spends focus in place of a lock.`);attackFocus(s,d,nx)};
       if(lock&&eye&&isHuman(s.side))return ask(s.side,'pay',w.n,`Pay for ${w.n} with your target lock, or spend a focus token instead (Snapshot Eye)?`,[{k:'l',l:'Spend the target lock'},{k:'f',l:'Spend a focus token'}],a=>a==='l'?byLock():byFocus());
       return lock?byLock():eye?byFocus():nx()}
-    if(w.spend==='F'&&s.focus>0)return attackFocus(s,d,nx);nx()};
+    if(w.spend==='F'&&hasF(s))return attackFocus(s,d,nx);nx()};
   const juno=nx=>{const j=friendsOf(s).find(o=>pilotHas(o,'juno')&&!o.stress&&within(o,s,3));if(!j)return nx();
     const yes=()=>{addStress(j);P.extra++;mark('juno');lg(j.side,`${sname(j)} feeds ${sname(s)} targeting data: +1 attack die.`);nx()};
     if(isHuman(j.side))return ask(j.side,'juno',j.name,`${s.name} is attacking ${d.name}. Take 1 stress token to give it 1 extra attack die?`,[{k:'y',l:'Yes: +1 attack die'},{k:'n',l:'No'}],a=>a==='y'?yes():nx());
@@ -416,7 +421,7 @@ function exPreRoll(s,d,w,t,again,k){const P={extra:0,lockSpent:false};
     if(isHuman(s.side))return ask(s.side,'miro',s.name,'Trade a shield and an attack die?',o.concat([{k:'x',l:'Neither'}]),a=>go(a==='x'?null:a));go(s.sh>0&&remaining(d)<=2?'+':s.sh<s.shMax&&remaining(d)>3?'-':null)};
   pay(()=>lorn(()=>miro(()=>juno(()=>prey(()=>hkSeq('preRoll',()=>flushStress(()=>k(P)),s,d,w,t,P))))))}
 // focus spent anywhere (attack, defence, weapon costs) goes through here: Garrick Dray may pass it on [#26]
-function spendFocus(s,k9){const k=()=>hkSeq('spentFocus',k9,s);s.focus--;if(!pilotHas(s,'garrick'))return k();const fr=friendsOf(s).filter(o=>within(o,s,2));if(!fr.length)return k();
+function spendFocus(s,k9){const k=()=>hkSeq('spentFocus',k9,s);payF(s);if(!pilotHas(s,'garrick'))return k();const fr=friendsOf(s).filter(o=>within(o,s,2));if(!fr.length)return k();
   const give=f=>{if(f){gainFocus(f,1);mark('garrick');lg(s.side,`${sname(s)} passes the spent focus to ${sname(f)}.`)}k()};
   if(isHuman(s.side))return askShip(s.side,'garrick',s.name,'You may place the focus token you just spent on another friendly ship at range 1-2.',fr.map(o=>o.id),'Discard it',give);give(aiPickFocus(fr))}
 // defender modifies the attack dice first (1e order) [R11]
@@ -450,11 +455,11 @@ function exAMods(out){const A=G.atk,s=ship(A.a),d=ship(A.d);const hex=pilotHas(d
   if(!hex&&loneOK(s)&&!A.used.includes('lone')&&rerollPool('horace').length)out.push({k:'lone',l:'Lone Hunter: reroll 1 blank',d:'Reroll 1 of your blank results.'});
   if(pilotHas(s,'halden')&&s.stress>0&&cnt(A.dice,'focus'))out.push({k:'halden',l:`${s.name}: focus → hits`,d:'Remove 1 stress token: all focus results become hits.'});
   if(!hex&&pilotHas(s,'dorn')&&!A.used.includes('dorn')&&any&&nearFoes(s))out.push({k:'dorn',l:`${s.name}: reroll ${nearFoes(s)>1?'up to '+nearFoes(s):'1 die'}`,d:'Reroll 1 die for each enemy at range 1.'});
-  if(!hex&&upT(s,'u_calc')&&s.focus>0&&!quelled(s)&&cnt(A.dice,'focus')&&!A.used.includes('calc'))out.push({k:'calc',l:'Cold Calculation: focus → crit',d:'Spend a focus token: 1 focus result becomes a crit.'});
+  if(!hex&&upT(s,'u_calc')&&hasF(s)&&!quelled(s)&&cnt(A.dice,'focus')&&!A.used.includes('calc'))out.push({k:'calc',l:'Cold Calculation: focus → crit',d:'Spend a focus token: 1 focus result becomes a crit.'});
   if(!hex&&upT(s,'u_wired')&&s.stress&&!A.used.includes('wired')&&rerollPool('wired').length)out.push({k:'wired',l:'Live Nerves: reroll focus results',d:'While stressed, reroll any focus results.'});
-  if(!hex&&up(s,'u_guide')&&s.focus>0&&!quelled(s)&&blanks&&!A.used.includes('guide'))out.push({k:'guide',l:'Weapon Guidance: blank → hit',d:'Spend a focus token: 1 blank becomes a hit.'});
-  if(pilotHas(s,'rafe')&&s.focus>0&&cnt(A.dice,'focus')&&!A.used.includes('rafe'))out.push({k:'rafe',l:`${s.name}: focus → hit`,d:'Free while you hold a focus token.'});
-  if(!hex&&pilotHas(s,'omend')&&s.focus>0&&lockOn(s,d)&&!quelled(s)&&A.dice.length)out.push({k:'omend',l:`${s.name}: all crits`,d:'Spend focus and lock: all results become crits.'});
+  if(!hex&&up(s,'u_guide')&&hasF(s)&&!quelled(s)&&blanks&&!A.used.includes('guide'))out.push({k:'guide',l:'Weapon Guidance: blank → hit',d:'Spend a focus token: 1 blank becomes a hit.'});
+  if(pilotHas(s,'rafe')&&hasF(s)&&cnt(A.dice,'focus')&&!A.used.includes('rafe'))out.push({k:'rafe',l:`${s.name}: focus → hit`,d:'Free while you hold a focus token.'});
+  if(!hex&&pilotHas(s,'omend')&&hasF(s)&&lockOn(s,d)&&!quelled(s)&&A.dice.length)out.push({k:'omend',l:`${s.name}: all crits`,d:'Spend focus and lock: all results become crits.'});
   if(s.flags.dust&&cnt(A.dice,'focus'))out.push({k:'dust',l:'Star Dust: focus → hits',d:'All focus results become hits.'});
   {const e=friendsOf(s).find(o=>pilotHas(o,'esme')&&o.focus>0&&within(o,s,2));if(!hex&&e&&!quelled(s)&&cnt(A.dice,'focus'))out.push({k:'esme',l:`${e.name}'s focus: focus → hits`,d:'Spend a focus token of this friend.'})}
   if(U.h2c&&cnt(A.dice,'hit')&&!A.used.includes('h2c'))out.push({k:'h2c',l:'Mangler: hit → crit',d:'Change 1 hit to a crit.'});
@@ -464,8 +469,8 @@ function exAMods(out){const A=G.atk,s=ship(A.a),d=ship(A.d);const hex=pilotHas(d
   if(s.flags.gunnerFocus&&A.gun&&A.w==='P'&&cnt(A.dice,'focus')&&!A.used.includes('rook'))out.push({k:'rook',l:'Sable Rook: focus → hit',d:'Change 1 focus to a hit.'})}
 function exApplyAMod(k){const A=G.atk,s=ship(A.a);A.used.push(k);
   if(k==='rafe')A.dice[A.dice.indexOf('focus')]='hit';
-  else if(k==='omend'){dropLock(s,ship(A.d));s.focus--;A.lockSpent=true;A.dice=A.dice.map(()=>'crit');mark('omend')}
-  else if(k==='guide'){s.focus--;A.dice[A.dice.indexOf('blank')]='hit'}
+  else if(k==='omend'){dropLock(s,ship(A.d));payF(s);A.lockSpent=true;A.dice=A.dice.map(()=>'crit');mark('omend')}
+  else if(k==='guide'){payF(s);A.dice[A.dice.indexOf('blank')]='hit'}
   else if(k==='dust')A.dice=A.dice.map(f=>f==='focus'?'hit':f);
   else if(k==='esme'){const e=friendsOf(s).find(o=>pilotHas(o,'esme')&&o.focus>0&&within(o,s,2));e.focus--;A.dice=A.dice.map(f=>f==='focus'?'hit':f);mark('esme')}
   else if(k==='corr'){A.dice=['hit','hit'];A.rr=[true,true];A.locked=true}
