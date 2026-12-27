@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-27",
+  "game": "redline-rally",
+  "title": "Every circuit in 3D",
+  "items": [
+   "The automated rivals and the 18 trick pairs are the printed ones",
+   "Our own short circuits are out: every race runs on a printed circuit",
+   "Corner letters as on the printed boards",
+   "Start lines, floods, tunnels, gravel and rival arrows match the printed boards",
+   "All rival cards and abilities are the printed ones",
+   "All ten circuits are now real landscapes: mountains, harbour, desert, dunes, vineyards and more.",
+   "Tunnels, a bridge, rain, and a finish with a cheering crowd.",
+   "Weak devices keep the drawn table."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "via-tessera",
   "title": "Promises that hold",
   "items": [
@@ -356,19 +372,6 @@
    "Eight waymark cards of our own are out",
    "In pairs for peak and river, Wide land for the meadow",
    "One fox card corrected to the printed points"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "redline-rally",
-  "title": "Every board compared",
-  "items": [
-   "The automated rivals and the 18 trick pairs are the printed ones",
-   "Our own short circuits are out: every race runs on a printed circuit",
-   "Corner letters as on the printed boards",
-   "Start lines, floods, tunnels, gravel and rival arrows match the printed boards",
-   "All rival cards and abilities are the printed ones"
   ],
   "check": ""
  },
