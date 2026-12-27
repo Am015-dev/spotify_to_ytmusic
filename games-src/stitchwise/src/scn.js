@@ -1,6 +1,7 @@
 // Stitchwise scenarios (shell/gx-scenario.js): ?scn=<id> builds ONE state directly.
 (function () {
   if (!window.GXS) return;
+  if (GXS.MENU_FONTS) GXS.MENU_FONTS.push('Stitch Sans');   // this game's own face (font/), inlined by build.py; the check still proves that it loads
   var booted = function () { return typeof G !== 'undefined' && typeof newGame === 'function' && typeof UI !== 'undefined' && document.querySelector('#bd'); };
   var q = function (s) { var b = document.querySelector(s); return b && !b.disabled && b.getBoundingClientRect().width > 3 ? b : null; };
   function quiet() { try { GXH.setEnabled(false); GXH.hide(); } catch (e) { } }
