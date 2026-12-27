@@ -6739,7 +6739,7 @@ window.KK_PLACE = (function () {
   function lots(o, b, step, row, seed, make) { const r = rng(seed), out = []; let n = 0; for (let y = b[1]; y <= b[3]; y += row, n++) for (let x = b[0] + (n % 2) * step * .45; x < b[2]; x += step) { const X = x + (r() - .5) * step * .2, Y = y + (r() - .5) * row * .2; for (const t of make(X, Y, [r(), r(), r()])) if (o.f.clear(t.x - 3, t.y - t.h, t.x + t.w + 3, t.y + 5)) { out.push([t.y, t.s]); break; } } return out; }
   /* little lamp posts beside the belt */
   const posts = (o, a, b, c) => { const p = o.f.pts, out = []; for (let i = a; i < b && i < p.length - 1; i += 9) for (const d of [1, -1]) { const q = p[i], n = p[i + 1], l = Math.hypot(n[0] - q[0], n[1] - q[1]) || 1, m = (o.pave + 24) * d, x = q[0] - (n[1] - q[1]) / l * m, y = q[1] + (n[0] - q[0]) / l * m + 14; if (o.f.clear(x - 7, y - 40, x + 7, y, o.pave - 8)) { out.push([y, shade(x + 2, y, 8, 3) + ink(R(x - 2, y - 30, 4, 30, '#7a4630'), 1.4) + lantern(x, y - 36, .62, c)]); break; } } return out; };
-  const paint = a => a.sort((p, q) => p[0] - q[0]).map(p => p[1]).join('');
+  const paint = a => a.sort((p, q) => p[0] - q[0]).map(p => '<g class="t3">' + p[1] + '</g>').join('');   // t3: one thing each, for map3d.js
   const WALL = ['#e8b98a', '#f3d9a6', '#d99a72', '#f0c98a', '#dcae96'], TILE = ['#5b4a6e', '#8a4038', '#3f6f78', '#6b4a3a'], CL = ['#33507f', '#b5342a', '#3f7d4c', '#c9861a'];
   const town = big => (x, y, q) => { const w = 54 + q[1] * 22, c = WALL[Math.floor(q[0] * 5)], o = { roof: TILE[Math.floor(q[2] * 4)], cloth: CL[Math.floor(q[1] * 4)], lamp: q[2] > .45 ? '#e5553a' : null }, mk = (h, f) => ({ x, y, w: w + 10, h: h + 26, s: house(x, y, w, h, c, Object.assign({ floor: f }, o)) }); return [big && q[0] > .3 ? mk(72, 1) : mk(44, 0), mk(44, 0), { x: x + 8, y, w: 36, h: 44, s: tree(x + 26, y, 1, q[0] > .6 ? '#e08a4a' : null) }, { x: x + 10, y, w: 22, h: 28, s: tree(x + 21, y, .62) }]; };
   const FOOD = ['bun', 'roll', 'prawn', 'custard', 'egg'];
@@ -10744,6 +10744,7 @@ async function pxInit() {
     if (/jsdom/i.test(navigator.userAgent || '') || /[?&]px=0/.test(location.search) || typeof KK_ART === 'undefined' || !KIT.ART.tempura) return false;
     if (!window.PIXI) { const src = document.getElementById('pixi-src'); if (!src) return false; const s = document.createElement('script'); s.textContent = src.textContent; document.head.appendChild(s); }
     if (!window.PIXI || !PIXI.Application) return false;
+    PIXI.Ticker.system.autoStart = false; PIXI.Ticker.system.stop();   // Pixi's own clock would wake the page 60 times a second for its housekeeping: pxFrame turns it with every picture
     const bd = $('#bd'); const cv = document.createElement('canvas'); cv.id = 'pxc'; cv.setAttribute('aria-hidden', 'true'); bd.insertBefore(cv, bd.firstChild);
     PX.q = gfxLevel(); PX.res = pxBasePR();
     const want = /[?&]px=canvas/.test(location.search) ? ['canvas'] : ['webgl', 'canvas'];
@@ -11087,7 +11088,8 @@ function pxStepParts(dt) {
 }
 // ambient life: steam over buns, flames on waiting Fire Paste, a glint on paste + nigiri
 function pxAmbient(dt) {
-  const q = PXQ[PX.q]; if (!q.fx || pxRM()) return;
+  const q = PXQ[PX.q]; PX.life = false; if (!q.fx || pxRM() || !pxAwake()) return;
+  PX.life = [...PX.objs.values()].some(o => !o.detached && o.vis && (o.type === 'dumpling' || o.type === 'wasabi'));
   PX.amb = (PX.amb || 0) + dt; if (PX.amb < .12) return; const step = PX.amb; PX.amb = 0;
   for (const [, o] of PX.objs) {
     if (o.detached || o.flying || !o.vis) continue;
@@ -11099,10 +11101,15 @@ function pxAmbient(dt) {
   }
 }
 // ---- the frame ----
+// The loop sleeps while nothing moves; whoever sets PX.dirty wakes it. Steam, belt and glow live on for 20 seconds after a touch, then the table rests.
+const pxAwake = () => performance.now() - PX.touch < 20000;
 function pxLoop() {
   const PH = window.PerfHUD && PerfHUD.live ? PerfHUD : null;
-  const tick = ts => { PX.raf = (PH ? PH.raf : requestAnimationFrame)(tick); PX.loopT = performance.now(); try { pxFrame(ts); } catch (e) { console.error(e); } };
-  PX.raf = (PH ? PH.raf : requestAnimationFrame)(tick);
+  const wake = () => { if (!PX.raf && PX.on) PX.raf = (PH ? PH.raf : requestAnimationFrame)(tick); };
+  const tick = ts => { PX.raf = 0; PX.loopT = performance.now(); try { pxFrame(ts); } catch (e) { console.error(e); } if (PX.moving || PX.dirty || PX.life || PerfHUDtesting()) wake(); };
+  let dirty = true; Object.defineProperty(PX, 'dirty', { get: () => dirty, set: v => { dirty = v; if (v) wake(); } });
+  const touch = () => { PX.touch = performance.now(); PX.dirty = true; }; touch();
+  for (const t of ['pointerdown', 'keydown']) document.addEventListener(t, touch, { passive: true, capture: true });
 }
 function pxMoving() { return PX.tweens.length > 0 || [...PX.objs.values()].some(o => !o.detached && (Math.abs(o.x - o.tx) > .5 || Math.abs(o.y - o.ty) > .5 || Math.abs(o.w - (o.kind === 'plate' ? o.d : o.tw)) > .5)); }
 function pxFrame(ts) {
@@ -11112,7 +11119,7 @@ function pxFrame(ts) {
   pxStepTweens(now); pxStepParts(dt); pxAmbient(dt);
   let moving = PX.tweens.length > 0 || PX.parts.length > 0, riding = false;
   // belt scroll (right to left, like the hands); still on Low and with reduced motion
-  if (PX.belt && PX.belt.visible && q.belt && !snap) { PX.belt.tilePosition.x -= dt * 26; moving = true; }
+  if (PX.belt && PX.belt.visible && q.belt && !snap && pxAwake()) { PX.belt.tilePosition.x -= dt * 26; moving = true; }
   const kf = snap ? 1 : 1 - Math.exp(-dt * 13);
   for (const [, o] of PX.objs) {
     if (o.kind === 'card') {
@@ -11144,10 +11151,10 @@ function pxFrame(ts) {
     } else if (o.single) { o.c.x = o.x + (o.w || 0) / 2; o.c.y = o.y + (o.w || 0) * .7; o.c.alpha = o.a; o.c.rotation = o.rot || 0; o.c.scale.set(o.s || 1); }
   }
   // the choosing diners breathe a soft gold glow (High / Medium)
-  for (const [, so] of PX.seats) { const want = so.choose && q.fx ? .28 + .12 * Math.sin(PX.t * 3) : 0; so.glow.alpha += (want - so.glow.alpha) * kf; if (so.choose && q.fx) moving = true; }
+  for (const [, so] of PX.seats) { const want = so.choose && q.fx ? .28 + .12 * Math.sin(PX.t * 3) : 0; so.glow.alpha += (want - so.glow.alpha) * kf; if (so.choose && q.fx && pxAwake()) moving = true; }
   PX.moving = moving;
   if (PX.riding !== riding) { PX.riding = riding; document.documentElement.classList.toggle('kkmoving', riding); }   // names and tags appear once their dish has arrived
-  if (moving || PX.dirty || PerfHUDtesting()) { PX.dirty = false; try { PX.app.renderer.render(PX.app.stage); PX.frames = (PX.frames || 0) + 1; } catch (e) { pxOff('render: ' + (e && e.message)); } }
+  if (moving || PX.dirty || PerfHUDtesting()) { PX.dirty = false; try { PIXI.Ticker.system.update(now); PX.app.renderer.render(PX.app.stage); PX.frames = (PX.frames || 0) + 1; } catch (e) { pxOff('render: ' + (e && e.message)); } }
 }
 const PerfHUDtesting = () => !!(window.PerfHUD && PerfHUD.testing);
 // ---- PerfHUD: levels, pixel ratio cap, "something is moving" for the idle saver
@@ -11159,7 +11166,7 @@ function pxPerfReg() {
       getLevel: () => PX.q, isAuto: () => gfxPref() === 'auto',
       setLevel: (l, why) => { if (why === 'apply') setGfx(l); else { PX.autoQ = l; pxApplyQ(); } try { if (GX.open === 'setd') renderMenu(); } catch (e) { } },
       basePR: () => { const d = window.devicePixelRatio || 1; return Math.min((PXQ[PX.q] || PXQ.high).pr, d); }, onPixelRatio: v => pxSetRes(v),
-      isAnimating: () => !!UI.busy || !!PX.tweens.length || !!PX.parts.length || (PX.on && pxMoving()), idleMode: PX.on ? 'throttle' : 'demand', idleFps: 10 });
+      isAnimating: () => !!UI.busy && !$('#stage .goon') || !!PX.tweens.length || !!PX.parts.length || (PX.on && pxMoving()), idleMode: PX.on ? 'throttle' : 'demand', idleFps: 10 });
   } catch (e) { }
 }
 // share of painted (non-transparent) pixels in the canvas: the table is never blank
@@ -11797,12 +11804,104 @@ function extrasBoot() {
 
 </script>
 <script>
-/* ?look=3d: the restaurant in 3D (trial, off by default). This little piece is all that every player loads: it fetches models/belt3d.js
-   (three + dishes3d.js + belt3d.js, joined by build.py) only when the address asks for it. No WebGL, no painted table, or no file: today's table stays. */
-(function () {
-  if (new URLSearchParams(location.search).get('look') !== '3d') return;
-  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
-  var s = document.createElement('script'); s.src = 'models/belt3d.js?v=f8690dd4'; s.async = true; document.head.appendChild(s);
+/* Shared choice of the 3D look for the games, decided once after the title by start().
+   The 3D file is fetched only when this says so; until then, and whenever 3D is not right, the flat table stays.
+   on: true, false, or 'laptop' (3D only from 1000 px width).
+   Flat at once: ?look=flat, the game has 3D off, or a slow machine was remembered within the last 7 days.
+   Flat later: no WebGL, a software renderer, a missing or late file, a lost context (lost()), or pictures that stay too slow (frame()).
+   ?look=3d tries 3D even where the machine is slow and ignores the memory.
+   The lazy 3D file asks may() first, hands over run(stop, busy), and calls frame() after each picture it draws. */
+(function () { 'use strict';
+  var m = /[?&]look=([^&#]*)/.exec(location.search || ''), Q = m ? m[1] : '';
+  var KEY = 'gx_flat3_', WEEK = 7 * 864e5;
+  var G = { state: 'idle', why: '', start: start, may: may, run: run, frame: frame, lost: lost };
+  var opts = {}, stopFn = null, busyFn = null, timer = 0, open = false, tiring = false, slow = 16, bad = 0, vis = 0;
+  window.GXL3 = G;
+  document.addEventListener('visibilitychange', function () { vis++; });
+
+  function quiet(why) { G.state = 'flat'; G.why = why; return false; }
+  function call(f, a) { try { if (typeof f === 'function') f(a); } catch (e) { } }
+  function mem() { try { var t = +localStorage.getItem(KEY + opts.id); return !!t && Date.now() - t < WEEK; } catch (e) { return false; } }
+
+  function start(o) {
+    opts = o || {}; G.state = 'idle'; G.why = '';
+    if (Q === 'flat') return quiet('asked');
+    var on = opts.on === 'laptop' ? innerWidth >= 1000 && innerHeight >= 600 : opts.on;   // 'laptop': the phone keeps the flat table
+    if (!on && Q !== '3d') return quiet('off');
+    if (Q !== '3d' && mem()) return quiet('slow before');
+    G.state = 'loading';
+    var go = function () { setTimeout(poll, 250); };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
+    return true;
+  }
+  function poll() {
+    if (G.state !== 'loading') return;
+    var ok = false; try { ok = !opts.when || !!opts.when(); } catch (e) { ok = false; }
+    if (ok) checkGL(); else setTimeout(poll, 40);
+  }
+  function checkGL() {
+    var c = null, chip = '', x = null;
+    try { c = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: Q !== '3d' }); } catch (e) { c = null; }
+    if (!c) return flat('no webgl');
+    try { var d = c.getExtension('WEBGL_debug_renderer_info'); chip = String(c.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : c.RENDERER)); } catch (e) { chip = ''; }
+    try { x = c.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { }
+    if (Q !== '3d' && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip)) return flat('software');
+    fetch3d();
+  }
+  function fetch3d() {
+    var s = document.createElement('script');
+    s.src = opts.src; s.async = true;
+    s.onload = function () { clearTimeout(timer); if (G.state === 'loading') { G.state = 'ready'; call(opts.ready); } };
+    s.onerror = function () { flat('missing'); };
+    timer = setTimeout(function () { flat('late'); }, Q === '3d' ? 60000 : 6000);
+    document.head.appendChild(s);
+  }
+  function flat(why) { if (G.state === 'flat') return; G.state = 'flat'; G.why = why; call(opts.flat, why); }
+  function may() { return G.state !== 'flat'; }
+  function run(stop, busy) { stopFn = stop; busyFn = busy; }
+  function lost() { if (G.state === 'flat') return; G.state = 'flat'; G.why = 'lost'; }
+
+  function frame() {
+    if (Q === '3d' || G.state !== 'ready' || open || tiring) return;
+    open = true;
+    var t0 = performance.now(), v = vis, hid = document.hidden, done = false;
+    var end = function () { done = true; open = false; };
+    try {
+      requestAnimationFrame(function () {
+        if (done) return;
+        var gap = performance.now() - t0; end();
+        if (!hid && !document.hidden && v === vis) sample(gap);
+      });
+    } catch (e) { end(); return; }
+    setTimeout(function () { if (done) return; end(); if (!hid && !document.hidden && v === vis) sample(900); }, 900);   // slower than one picture a second counts too
+  }
+  function sample(gap) {
+    slow = slow * .85 + gap * .15;
+    if (slow > 80) bad++; else bad = Math.max(0, bad - 2);
+    if (bad > 45) tire();
+  }
+  function tire() {
+    tiring = true;
+    try { localStorage.setItem(KEY + opts.id, String(Date.now())); } catch (e) { }
+    settle();
+  }
+  function settle() {
+    var b = false;
+    try { b = typeof busyFn === 'function' && !!busyFn(); } catch (e) { b = false; }
+    if (b) { setTimeout(settle, 200); return; }
+    if (G.state !== 'ready') return;
+    G.state = 'flat'; G.why = 'slow';
+    try { if (typeof stopFn === 'function') stopFn(); } catch (e) { }
+  }
+})();
+
+</script>
+<script>
+/* 3D is the normal look: the belt restaurant as a room. The shared decision and all ways out stand in shell/gx-look3d.js; DEFAULT_3D = false makes it a trial behind ?look=3d again.
+   This little piece is all that every player loads: models/belt3d.js (three + dishes3d.js + belt3d.js + map3d.js, joined by build.py) is fetched through GXL3. */
+(function () { 'use strict';
+  var DEFAULT_3D = true;
+  GXL3.start({ id: 'kaiten-kitchen', on: DEFAULT_3D, src: 'models/belt3d.js?v=4bc10aad' });
 })();
 
 </script>
@@ -12249,7 +12348,7 @@ GXR.init({ key: 'kaiten-kitchen', title: 'How to play', pages: PAGES, drawer: 'r
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '8dfec439470601ba0f5a01f2a837b95f', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '50bce4604822ba5ad3f404d5e6f4bb02', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

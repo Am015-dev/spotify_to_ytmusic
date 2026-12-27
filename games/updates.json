@@ -1,6 +1,34 @@
 [
  {
   "date": "2026-12-27",
+  "game": "sunglaze",
+  "title": "Learn it in four stages",
+  "items": [
+   "Our own tools, secret orders and surprise rules are out",
+   "All boards and tiles were compared: every number is as printed",
+   "The market sells looks only; coins spent on tools are back",
+   "Blue and red tiles can wear a second pattern",
+   "It is only a look: switch it on under Boxes and cards",
+   "The table is now in 3D on the laptop. The phone keeps the flat table.",
+   "The first game now teaches the rules in four visible stages of one real game.",
+   "Every tile on the wall says how many points it scored and why."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "kaiten-kitchen",
+  "title": "The belt in 3D",
+  "items": [
+   "The promo bowl's dot is now orange, as on the printed card",
+   "Base cards and counts compared with the printed sheet: no difference",
+   "Counters, belt and dishes are now in 3D, on the phone and the laptop.",
+   "On the phone, messages no longer cover a counter."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "tidewake",
   "title": "A sea in 3D",
   "items": [
@@ -94,20 +122,6 @@
    "Nothing made up is left, and no box is missing",
    "The first game now teaches the rules in four visible stages, on the real board.",
    "Each stage has one goal and ends with what you scored and why."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "sunglaze",
-  "title": "A 3D table on the laptop",
-  "items": [
-   "Our own tools, secret orders and surprise rules are out",
-   "All boards and tiles were compared: every number is as printed",
-   "The market sells looks only; coins spent on tools are back",
-   "Blue and red tiles can wear a second pattern",
-   "It is only a look: switch it on under Boxes and cards",
-   "The table is now in 3D on the laptop. The phone keeps the flat table."
   ],
   "check": ""
  },
@@ -253,16 +267,6 @@
    "Six of the twelve plan cards had the wrong region on the back; now they are right",
    "Boxes and cards: see every card, box by box",
    "One threat card has one mist mark, as printed"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "kaiten-kitchen",
-  "title": "The bowl's printed colour",
-  "items": [
-   "The promo bowl's dot is now orange, as on the printed card",
-   "Base cards and counts compared with the printed sheet: no difference"
   ],
   "check": ""
  },

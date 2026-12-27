@@ -11,12 +11,13 @@ function tip(el, text, id) {
     var x = Math.max(6, Math.min(innerWidth - w - 6, p[1])), y = Math.max(50, Math.min(innerHeight - h - 6, p[2])), over = function (q) { return Math.max(0, Math.min(x + w, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + h, q.bottom) - Math.max(y, q.top)); };
     var cost = i + over(r) * 5 + keep.reduce(function (a, q) { return a + over(q) * 3; }, 0); if (!best || cost < best.cost) best = { cost: cost, x: x, y: y, side: p[0] };
   });
+  $$('.fg-lit').forEach(function (x) { x.classList.remove('fg-lit'); }); if (G && UI.mode === 'first') { el.classList.add('fg-lit'); if (id === 'price') $$('#mat .pr').forEach(function (x) { x.classList.add('fg-lit'); }); }
   d.style.left = best.x + 'px'; d.style.top = best.y + 'px'; d.classList.add(best.side);
   var a = d.querySelector('i'); if (best.side === 'up' || best.side === 'down') a.style.left = Math.max(12, Math.min(w - 24, cx - best.x - 8)) + 'px'; else a.style.top = Math.max(10, Math.min(h - 24, cy - best.y - 8)) + 'px';
   return true;
 }
 document.addEventListener('pointerdown', function () { $$('.tip').forEach(function (d) { d.dataset.old = 1; }); }, true);
-document.addEventListener('click', function () { setTimeout(function () { $$('.tip[data-old]').forEach(dropEl); }, 0); });
+document.addEventListener('click', function () { setTimeout(function () { $$('.tip[data-old]').forEach(dropEl); if (!$('.tip')) $$('.fg-lit').forEach(function (x) { x.classList.remove('fg-lit'); }); }, 0); });
 function tell(id, el, text) {
   if (!coachOn()) return false; var T = UI.told = UI.told || {}; if (T[id] || UI.tipsT >= 2 || $('.tip')) return false;
   if (!tip(el, text, id)) return false; T[id] = 1; UI.tipsT = (UI.tipsT || 0) + 1; save(); return true;
@@ -24,11 +25,13 @@ function tell(id, el, text) {
 // ---------------- the first game begins: the aim, and the six sources of points on the things they come from
 var FIRST = { seed: 41 };   // three birds for three places, two of them playable at once
 function tutStart() {
+  FG.close();
   try { if (window.GXC) GXC.close(); } catch (e) { }
   try { localStorage.setItem('pp-played', '1'); } catch (e) { }
   startGame({ seats: [{ name: 'You', kind: 'human', face: 'you' }, { name: 'Pip', kind: 'ai', lvl: 'easy', face: 'pip' }], mode: 'first', seed: FIRST.seed, first: 0, hold: !UI.fast,
     prep: function (g) { PP.performMove(g, PPAI.setup(g, 0), 0); PP.performMove(g, PPAI.setup(g, 1), 1); g.fx = []; } });
   if (!UI.fast) aimShow();
+  if (FG.on()) FG.open(1);
 }
 function aimShow() {
   clearTimeout(UI.pumpT); UI.busy = true; UI.need = 'pad'; UI.turnKey = G.turn; UI.score0 = 0; UI.cap = 'Most points after 4 rounds wins. Six ways:'; UI.capB = '<button type="button" class="btn pri" data-a="aimgo">Start</button>'; render(); aimTags();
@@ -73,7 +76,7 @@ function coachTurn() {   // my turn begins
   var star = $('#hand .bird.star,#shop .bird.star'), pw = rows.filter(function (h) { return p.board[h].some(function (x) { return PP.power(x.id).col === 'brown'; }); })[0];
   if (!T.cubes) tell('cubes', $('#heap'), 'Each cube is one turn. You have ' + n + ' this round.');
   else if (!T.rival) tell('rival', $('#rvl .rh') && !isPhone() ? $('#rvl') : $('#tabs [data-t="rvl"]'), 'Pip plays by the same rules on this mat.');
-  else if (pw != null && !T.power) tell('power', $('#mat .mhd[data-h="' + pw + '"]'), 'Use this row: its birds work for you again.');
+  else if (pw != null && !T.power) tell('power', $('#mat .mhd[data-h="' + pw + '"]'), 'Brown birds work again each time you use their row.');
   else if (row != null && !eggs && !T.price) tell('price', $('#mat .pr[data-c="' + p.board[row].length + '"]'), 'Birds further right cost eggs from your nests.');
   else if (star && !T.star) tell('star', star, 'The star: this bird counts for your bonus card.');
   else if (n <= 4 && !T.goal) tell('goal', isPhone() ? $('#tabs [data-t="goals"]') : $('#goals .gr.now'), 'After your last cube: most "' + PP.GOL[G.goals[G.round]].n + '" gets ' + PP.GOALPTS[G.round][0] + ' points.');
