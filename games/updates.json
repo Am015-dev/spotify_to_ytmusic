@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-27",
+  "game": "rampart-and-vine",
+  "title": "Together against the fog",
+  "items": [
+   "436 tiles in 36 boxes were compared with the printed ones and corrected",
+   "Rising signs, way markers and the second river set are in as printed",
+   "Boxes with tiles we could not check are out; the boxes page names them",
+   "24 half tiles: lay one instead of drawing",
+   "Fog and ghosts: 60 tiles, guards and 15 ghosts, with its own start",
+   "A country map of 157 squares with printed towns",
+   "A game you win or lose together, in six levels, with two hounds",
+   "Two more country maps, with ferries and wine villages",
+   "The 30 markers of the maps"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "hoardbreakers",
   "title": "Six more adventures",
   "items": [
@@ -110,20 +127,6 @@
    "Five new zoo maps, as printed",
    "The Sea Wing box is complete: switch it on under Boxes and cards",
    "Several cards corrected to the printed ones"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "rampart-and-vine",
-  "title": "Half tiles, ghosts and a map",
-  "items": [
-   "436 tiles in 36 boxes were compared with the printed ones and corrected",
-   "Rising signs, way markers and the second river set are in as printed",
-   "Boxes with tiles we could not check are out; the boxes page names them",
-   "24 half tiles: lay one instead of drawing",
-   "Fog and ghosts: 60 tiles, guards and 15 ghosts, with its own start",
-   "A country map of 157 squares with printed towns"
   ],
   "check": ""
  },

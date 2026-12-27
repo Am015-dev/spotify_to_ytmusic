@@ -2187,6 +2187,14 @@
    "mut": 0
   },
   {
+   "id": "rv-together",
+   "name": "Together against the fog",
+   "ask": "Are points, ghosts and tiles left clear?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
    "id": "rv-zoom",
    "name": "Tile zoom: place a follower",
    "ask": "Is the zoomed tile and its spots clear?",
