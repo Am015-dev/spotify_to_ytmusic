@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "perch-and-plume",
+  "title": "Solo rival, southern birds",
+  "items": [
+   "Which action comes in which round is now as printed, and so are the goal counts",
+   "All rival cards of the base box and the nectar box are in",
+   "Brown powers now give the rival tokens by kind, as printed"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "rampart-and-vine",
   "title": "Ten country maps",
   "items": [
@@ -224,16 +235,6 @@
    "All 34 pieces of the governors box and all 62 of the peoples box are in",
    "More than 20 cards and warlords corrected",
    "Towers and catapults wait until every printed piece is found"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "perch-and-plume",
-  "title": "The solo rival plays the printed cards",
-  "items": [
-   "Which action comes in which round is now as printed, and so are the goal counts",
-   "All rival cards of the base box and the nectar box are in"
   ],
   "check": ""
  },
