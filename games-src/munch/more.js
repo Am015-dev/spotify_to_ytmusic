@@ -37,7 +37,7 @@ function playMore(p,id,tgt){const c=cd(id);if(c.sp==='junior'){p.jr=id;lg(p.i,`$
 function syncRank(p){if(!p.rank||!p.rank.length)return;p.rank=p.rank.filter(r=>{if(p.race.includes(r.to)||p.cls.includes(r.to))return true;discard(r.id);lg(p.i,`${cname(r.id)} goes with it.`);return false})}
 const rankSum=(p,f)=>(p.rank||[]).reduce((a,r)=>a+(cd(r.id)[f]||0),0);
 const noHate=(p,v)=>v.b>0&&(p.rank||[]).some(r=>cd(r.id).nohate&&cd(r.to).race===v.race);
-const bare=p=>!p.eq.some(e=>e.on&&cd(e.id).slot==='armor');
+const bare=p=>!p.race.some(id=>cd(id).noold)&&!p.eq.some(e=>e.on&&cd(e.id).slot==='armor');
 // what race, class and place add to the items
 const traitB=p=>rankSum(p,'b')+(isRace(p,'scale')&&bare(p)?2:0)+(dn('hat',p)&&p.eq.some(e=>e.on&&cd(e.id).slot==='head')?dn('hat',p):0)
   +(steedIds(p).length?hires(p).reduce((a,h)=>a+(h.st||0),0):0)+p.eq.reduce((a,e)=>a+(e.on&&cd(e.id).set&&!curseOff(p,e)?['head','armor','foot'].filter(z=>p.eq.some(x=>x.on&&cd(x.id).slot===z)).length:0),0);
@@ -55,7 +55,7 @@ function roomSteed(p,why,main){if(!isRace(p,'centaur'))return dropSteed(p,why,ma
 function herd(p){if(isRace(p,'centaur'))return;const l=p.eq.filter(e=>cd(e.id).steed&&e.cheat==null).map(e=>({id:e.id,b:cd(e.id).b||0})).concat(p.tame!=null?[{id:p.tame,b:cd(p.tame).tr}]:[]).sort((a,b)=>b.b-a.b);
   for(const x of l.slice(1))if(x.id===p.tame){p.tame=null;kidsGo(p,x.id);discard(x.id);lg(p.i,`${p.nm} loses ${cname(x.id)} (only one steed each).`)}else loseCard(p,x.id,'only one steed each')}
 // Scalefolk: caught while running, an item stays behind like a tail, once a fight
-function tailAsk(p,r){const cb=G.cb,k='tail'+p.i;if(!isRace(p,'scale')||cb.used[k])return false;const pool=itemPool(p,'any');if(!pool.length)return false;cb.used[k]=1;choose(p.i,'tail',pool.concat('No'),{k:'tail',run:cb.runs.indexOf(r)},'Caught! Leave an item and get away?');return true}
+function tailAsk(p,r){const cb=G.cb,k='tail'+p.i;if(!isRace(p,'scale')||p.race.some(id=>cd(id).noold)||cb.used[k])return false;const pool=itemPool(p,'any');if(!pool.length)return false;cb.used[k]=1;choose(p.i,'tail',pool.concat('No'),{k:'tail',run:cb.runs.indexOf(r)},'Caught! Leave an item and get away?');return true}
 Object.assign(CONT,{
   undual:(c,v)=>{if(!/^Play/.test(v))return;const p=P(c.p);p.hand.splice(p.hand.indexOf(c.id),1);playDual(p,c.id)},
   guest:(c,v)=>{const p=P(c.p);if(typeof v!=='number')return;p.hand.splice(p.hand.indexOf(v),1);inPlay(v);lg(p.i,`${p.nm} sends in ${cname(v)} as well, level ${cd(v).lvl}.`);fx('monster',v);enterMonster(v,p.i,false);reopen();if(c.n>1)G.ops.unshift({p:p.i,op:['guest',c.n-1],src:c.src})},
