@@ -59,7 +59,7 @@ const BXP = (() => {
   };
 
   // ---- one piece ----
-  const cost = c => Object.keys(c.cost).map(g => c.cost[g] + ' ' + D.GOOD_NAME[g]).join(' and ');
+  const cost = c => Object.keys(c.cost).map(g => c.cost[g] + ' ' + gn(g, c.cost[g])).join(' and ');
   const rule = c => c.acts ? c.acts.map(a => [D.ACTS[a].n, actRule(a) || D.ACTS[a].what]) : actRule(c.act) && !c.pm ? [['Rule', actRule(c.act)]] : [];
   const DIE = { card: ['Card die', 'Which market card Nemo takes.'], crew: ['Crew die', 'What new piece Nemo gets.'], trade: ['Trader die', 'The good Nemo builds by.'], buy: ['Patron die', 'The good Nemo builds by.'] };
   const FACE = { L: 'cart', S: 'ship', best: 'his best', 1: '1' };

@@ -1,6 +1,41 @@
 [
  {
   "date": "2026-12-27",
+  "game": "tidewake",
+  "title": "Deepwater Perils are back",
+  "items": [
+   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
+   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found",
+   "The gate, the wave, the whirlpool and the five cannons work as printed",
+   "Each has its own switch, under Play or Boxes and cards",
+   "Three lessons show how they work"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "nebula-aces",
+  "title": "Five more missions, and Fly works on the phone",
+  "items": [
+   "The damage decks of the huge ships hold the printed cards, with the printed number of copies",
+   "About ten upgrade cards now take the slots and do what the printed cards say",
+   "The trader cruiser is out until its damage cards are found",
+   "The trader cruiser flies, with 19 cards and its own damage deck",
+   "Titles of big ships change how much energy they hold",
+   "The opening card is readable, also with many ships",
+   "Eighteen printed missions with their own way to win, sorted by box",
+   "52 cards now do what the printed card does",
+   "A question during an attack shows its whole sentence",
+   "Four campaigns with the large ships: what you lose stays lost",
+   "Every mission has its own way to win, sorted by box",
+   "A battle with three sides and the trade route campaign are in.",
+   "The ship cards no longer cover the Fly button on the phone.",
+   "Every campaign starts, and the board no longer turns black."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "vale-of-banners",
   "title": "Every box as printed",
   "items": [
@@ -147,25 +182,6 @@
    "Play against Dame Gossamer with a second person on one screen, or with the computer",
    "She plays with every box you switch on",
    "To win you need more points than she has"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "nebula-aces",
-  "title": "38 new missions",
-  "items": [
-   "The damage decks of the huge ships hold the printed cards, with the printed number of copies",
-   "About ten upgrade cards now take the slots and do what the printed cards say",
-   "The trader cruiser is out until its damage cards are found",
-   "The trader cruiser flies, with 19 cards and its own damage deck",
-   "Titles of big ships change how much energy they hold",
-   "The opening card is readable, also with many ships",
-   "Eighteen printed missions with their own way to win, sorted by box",
-   "52 cards now do what the printed card does",
-   "A question during an attack shows its whole sentence",
-   "Four campaigns with the large ships: what you lose stays lost",
-   "Every mission has its own way to win, sorted by box"
   ],
   "check": ""
  },
@@ -407,19 +423,6 @@
    "Five new zoo maps, as printed",
    "The Sea Wing box is complete: switch it on under Boxes and cards",
    "Several cards corrected to the printed ones"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "tidewake",
-  "title": "Deepwater Perils are back",
-  "items": [
-   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
-   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found",
-   "The gate, the wave, the whirlpool and the five cannons work as printed",
-   "Each has its own switch, under Play or Boxes and cards",
-   "Three lessons show how they work"
   ],
   "check": ""
  },
