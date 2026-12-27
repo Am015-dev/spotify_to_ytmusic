@@ -143,7 +143,7 @@ The road runs from Emberhold over a pass or a river to each next one, so the map
 with every win there. Exceptions that the book asks for: B 13 after B 12; the A + B stops after three wins in each; panel 7 can be walked alone but says "best at level 2".
 D, E, F, G are stories in order: one stop is open, the next after a win; a stop once won can be played again at any time.
 **Heroes** belong to the whole map. All five of today go anywhere; the heroes of a box stand at their own panel and join after its first win. One screen of figures, sorted by panel.
-Same kind of hero twice in a party: the cards of that kind are dealt out between them (BOOK, A + B).
+Same kind of hero twice in a party: each has the ten cards of the own box (NOT FOUND: neither rule book has a rule for it).
 **Items and money.** One saved purse, one shelf at the inn. In panels 1, 2 and 4 the book starts each hero with one random treasure: ours is "take one thing from the shelf, or draw one",
 the rest stays; what we found goes on the shelf after a win. In 3, 5, 6 and 7 everything travels (BOOK) and the inn is a shop. No gold is lost at a border.
 **Levels.** In 1, 2, 4 everybody starts at level 1 and rises in the game (BOOK). In 3, 5, 6, 7 a bought level stays (BOOK). A level bought there does not count in 1, 2, 4, or they get too easy.

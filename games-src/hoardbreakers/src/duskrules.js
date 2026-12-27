@@ -101,7 +101,7 @@ function mild1(G, m, L, b) { return L.slice().sort(function (x, y) { return said
 E.GO.deep = function (G, h) { var d = E.tileDist(G, '0,0'), k = tileOf(h), L = [0, 1, 2, 3].filter(function (s) { return E.linked(G, k, s) && far(d, I.nb(k, s)) > far(d, k); }).map(function (s) { return I.nb(k, s); }); L.some(function (n) { return carry(G, h, n); }); };   // sent 1 tile deeper into the castle
 E.PLAN.kasper = function (G, m, L, d) { var O = D.MON.kasper.o, a = L.filter(function (h) { return E.adj(G, m, h); }), n = L.filter(function (h) { return far(d, tileOf(h)) <= 1; }), c = G.heroes[G.cur]; if (a.length) return { i: 0, o: O[0], tg: [mild1(G, m, a, O[0].b)], go: 'sip' };
   if (n.length > 1) return { i: 1, o: O[1], tg: n }; if (/^start/.test(G.tiles[tileOf(m)].id)) return { i: 2, o: O[2], tg: up(c) ? [c] : [], go: 'home' }; return { i: 3, o: null, tg: [], go: 'drift' }; };
-E.GO.sip = function (G, m, A) { I.atHero(G, A.tg[0], A.o.b, D.MON[m.k].nm, m.uid); if (m.hp < (m.max || D.MON[m.k].hp)) { m.hp++; ev('mend', { uid: m.uid, hp: m.hp }); } E.GO.drift(G, m); };
+E.GO.sip = function (G, m, A) { I.atHero(G, A.tg[0], A.o.b, D.MON[m.k].nm, m.uid, { sip: 2 }); };   // a hit heals him 1 and he runs on
 E.GO.home = function (G, m, A) { A.tg.forEach(function (h) { I.hurt(G, h, 1, 'cold breath from the stairs'); }); };
 E.GO.drift = function (G, m) { var k = arrowTo(G, tileOf(m)); if (k) carry(G, m, k); };
 E.PLAN.mirre = function (G, m, L, d) { var O = D.MON.mirre.o, n = L.filter(function (h) { return far(d, tileOf(h)) <= 1; }), on = n.filter(function (h) { return tileOf(h) === tileOf(m); }); if (n.length > 1) return { i: 0, o: O[0], tg: n }; if (on.length) return { i: 1, o: O[1], tg: on };
