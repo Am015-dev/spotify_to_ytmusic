@@ -1350,8 +1350,8 @@ html body .ban.fig{background:none;clip-path:none;width:20px;height:24px}.ban.fi
 /* ---- ?look=3d: the land is drawn behind the same spaces (estate3d.js) ---- */
 #es.est3{background:#2f7ba4;overflow:hidden}#est3d{position:absolute;left:0;top:0;display:block;pointer-events:none}#es.est3::after{content:'';position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 3px var(--sc,#8a6a3a);pointer-events:none;z-index:9}
 .est3 .hx{background:none!important;filter:none!important;height:calc(var(--hex)*1.1547*var(--k3));position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.est3 .hx .nn{bottom:3%}.est3 .ter{display:none}.est3 .cell{height:calc(var(--hex)*.866*var(--k3));filter:none!important}
-.est3 .fig12{width:calc(var(--hex)*.34);top:72%;left:24%}.est3.small .ftag{font-size:15px;line-height:18px;padding:0 6px;border-radius:9px}
-.est3 .cell.tagged .num{top:calc(50% - var(--hex)*.11)}
+.est3 .fig12{width:calc(var(--hex)*.34);top:72%;left:24%}.est3.small .ftag{font-size:14px;line-height:17px;padding:0 4px;gap:3px;border-radius:9px}.est3 .cell.glow{height:max(42px,calc(var(--hex)*.866*var(--k3)))}.mini3{position:absolute;left:0;top:0;display:block;pointer-events:none}.fin3{position:relative;line-height:0;border-radius:12px;overflow:hidden;width:max-content;max-width:100%;margin:0 auto 8px;box-shadow:0 0 0 3px var(--gold)}.fin3 .mini3{position:static}.minies.est3{overflow:hidden}.minies.est3 .ltag{font-size:14px;line-height:15px;padding:0 3px}
+.est3 .cell.tagged .num{top:calc(50% - var(--hex)*.14)}
 .est3 .cell:is(.fmark,.hov) .hx{background:rgba(255,255,255,.5)!important}
 .est3 .cell.afar .num{color:#1d140a!important;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff}
 .ltag{position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);background:#fffdf4;color:#8f1d1a;border-radius:7px;padding:0 5px;font-size:14px;line-height:17px;font-weight:900;box-shadow:0 1px 2px rgba(0,0,0,.45);z-index:3;pointer-events:none}.sideon .ltag{font-size:16px;line-height:20px}
@@ -6916,7 +6916,7 @@ function renderEstate(box, seat, s) {
   var es = box || $('#es'), who = seat == null ? shownSeat() : seat, p = G.P[who], mp = VB.mapOf(p), S = s || L.s, W = box ? S * mp.w * 1.732 + 4 : L.ew, HH = box ? S * (mp.h * 1.5 + .5) + 4 : L.eh, mine = !box && who === UI.view;
   es.innerHTML = ''; if (p.stew) { es.appendChild(stewEl(p, !!box)); if (box) es.style.cssText = 'background:none;width:auto;height:auto'; return; } if (box) { es.style.width = W + 'px'; es.style.height = HH + 'px'; es.style.setProperty('--hex', Math.floor(S * 1.732 + 1) + 'px'); es.style.setProperty('--sc', VB.SEATCOL[who]); }
   var host = es; if (!box) { host = h('div', { id: 'esin', style: 'width:' + W + 'px;height:' + HH + 'px' }); es.appendChild(host); camClamp(); camApply(host); }
-  var E3 = !box && window.EST3 && EST3.ok(p) ? EST3.fit(mp, W, HH) : null, XY = function (c) { return E3 ? EST3.at(c) : cellXY(c, S, W, HH); }; if (E3) S = E3.s; if (!box) es.classList.toggle('est3', !!E3);   /* ?look=3d (estate3d.js): the same spaces, lying in the 3D land */
+  var E3 = window.EST3 && EST3.ok(p) ? box ? EST3.small(p, mp, W, HH, who) : EST3.fit(mp, W, HH) : null, XY = function (c) { return E3 ? (box ? E3 : EST3).at(c) : cellXY(c, S, W, HH); }; if (E3) S = E3.s; if (!box) es.classList.toggle('est3', !!E3);   /* ?look=3d (estate3d.js): the same spaces, lying in the 3D land */
   var his = box && UI.last && UI.last.cells[seat] || [], glow = {}, xid = box && box.getAttribute('data-x');
   if (mine) litBy('place').forEach(function (m) { glow[m.cell] = 1; });
   VB.mapOf(p).CELLS.forEach(function (c) {
@@ -6933,11 +6933,11 @@ function renderEstate(box, seat, s) {
   if (mine) VB.fields(G, who).forEach(function (f) {   /* a tag on every field I can build in: how far it is and what closing it brings now */
     if (!f.reach) return;
     var at = f.left.map(function (c) { return XY(mp.CELLS[c]); }).sort(function (a, b) { return b.y - a.y || a.x - b.x; })[0];
-    var tg = host.appendChild(h('span.ftag' + (f.left.length === 1 ? '.one' : ''), { style: 'left:' + at.x + 'px;top:' + (at.y + S * (E3 ? E3.flat * .68 : .66)) + 'px', title: f.left.length + ' missing. Closed now: ' + f.now + ' points' + (f.next ? ', next season ' + f.next : '') }, [f.size > 1 ? h('i', { text: f.have + '/' + f.size }) : null, h('b', { text: '+' + f.now })]));
-    if (E3) { $('#ec-' + at.i).classList.add('tagged'); if (mp.CELLS[at.i].nb.some(function (n) { return mp.CELLS[n].r > mp.CELLS[at.i].r && !p.estate[n] && mp.CELLS[n].nb.some(function (k) { return p.estate[k]; }); })) tg.classList.add('tight'); }   /* the rows lie closer together: the short tag leaves the number below it free */
+    var tg = host.appendChild(h('span.ftag' + (f.left.length === 1 ? '.one' : ''), { style: 'left:' + at.x + 'px;top:' + (at.y + S * (E3 ? E3.flat * .42 : .66)) + 'px', title: f.left.length + ' missing. Closed now: ' + f.now + ' points' + (f.next ? ', next season ' + f.next : '') }, [f.size > 1 ? h('i', { text: f.have + '/' + f.size }) : null, h('b', { text: '+' + f.now })]));
+    if (E3) { $('#ec-' + at.i).classList.add('tagged'); return; }   /* in 3D the tag lies inside its own space, so it hides nothing and keeps its count */
     tags.forEach(function (o) { if (Math.abs(o.y - at.y) < 20 && Math.abs(o.x - at.x) < (S > 40 ? 92 : 72)) { o.e.classList.add('tight'); tg.classList.add('tight'); } }); tags.push({ x: at.x, y: at.y, e: tg });   /* two tags side by side on small spaces: only the points, so none hides the other */
   });
-  if (E3) EST3.show(es, p, mp, W, HH, who, glow);
+  if (E3) if (box) E3.put(es); else EST3.show(es, p, mp, W, HH, who, glow);
 }
 /* ---- my edge of the table: dice, line, storage, crates, silver, workers, one or two buttons ---- */
 function dieEl(p, i, seat, mine) {
@@ -7352,7 +7352,7 @@ function gameOver() { try { if (UI.first) FG.clear(); else if (UI.mode === 'quic
 function showResult() {
   var rs = $('#rs'); toastOff(); rs.innerHTML = ''; var c = h('div.card', { role: 'dialog', 'aria-label': 'Result' });
   var w = G.winner, you = G.seats.filter(function (s) { return s.human; }).length === 1, won = G.teams ? w % 2 === 0 : w === 0; c.classList.add(won || !you ? 'rwin' : 'rlose'); setTimeout(function () { sfx(won ? 'big' : 'bad'); }, 150);
-  var ra = won && you ? 'ui-result-win' : 'ui-result-lose'; if (ART.img[ra]) c.appendChild(h('div.rart', { 'data-art': ra }));
+  var ra = won && you ? 'ui-result-win' : 'ui-result-lose'; var fin = window.EST3 && EST3.finished(Math.min(400, innerWidth - 110)); if (fin) c.appendChild(fin); else if (ART.img[ra]) c.appendChild(h('div.rart', { 'data-art': ra }));
   c.appendChild(h('h2', { text: G.solo ? (won ? 'Every space built. You win.' : 'So close: ' + G.soloFilled + ' of ' + VB.mapOf(G.P[0]).CELLS.length + ' spaces') : G.teams ? (won ? 'Your team wins, ' + G.teamVP[0] + ' to ' + G.teamVP[1] : G.seats[1].name + ' and ' + G.seats[3].name + ' win, ' + G.teamVP[1] + ' to ' + G.teamVP[0]) : you ? (w === 0 ? 'You win!' : G.seats[w].name + ' wins this time') : G.seats[w].name + ' wins' }));
   var tb = h('table.rsrc'), SR = G.rank.map(function (s) { return srcOf(s); }), vp = G.teams ? G.teamVP : G.P.map(function (x) { return x.vp; });
   var flag = 'token-banner-' + (w < 0 ? 0 : w), hero = h('div.hero', {}, [ART.img[flag] ? h('div.emb.flag', { 'data-art': flag }) : h('div.emb', { text: (G.solo || w < 0 ? 'Y' : G.teams ? (won ? 'Y' : G.seats[1].name) : G.seats[w].name).charAt(0).toUpperCase() }),
@@ -7549,12 +7549,102 @@ boot();
 
 </script>
 <script>
-/* ?look=3d: my estate as real land in 3D (trial, off by default). Every player loads only these few lines; models/estate3d.js (three.js + estate3d.js,
-   joined by build.py) is fetched when the address asks for it. No WebGL, no file, lost context: EST3 stays empty and the flat estate stays. */
+/* Shared choice of the 3D look for the games, decided once after the title by start().
+   The 3D file is fetched only when this says so; until then, and whenever 3D is not right, the flat table stays.
+   on: true, false, or 'laptop' (3D only from 1000 px width).
+   Flat at once: ?look=flat, the game has 3D off, or a slow machine was remembered within the last 7 days.
+   Flat later: no WebGL, a software renderer, a missing or late file, a lost context (lost()), or pictures that stay too slow (frame()).
+   ?look=3d tries 3D even where the machine is slow and ignores the memory.
+   The lazy 3D file asks may() first, hands over run(stop, busy), and calls frame() after each picture it draws. */
 (function () { 'use strict';
-  if (new URLSearchParams(location.search).get('look') !== '3d') return;
-  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
-  var s = document.createElement('script'); s.src = 'models/estate3d.js?v=cfdca374'; s.async = true; s.onload = function () { if (window.UI && UI.redraw) UI.redraw(); }; document.head.appendChild(s);
+  var m = /[?&]look=([^&#]*)/.exec(location.search || ''), Q = m ? m[1] : '';
+  var KEY = 'gx_flat3_', WEEK = 7 * 864e5;
+  var G = { state: 'idle', why: '', start: start, may: may, run: run, frame: frame, lost: lost };
+  var opts = {}, stopFn = null, busyFn = null, timer = 0, open = false, tiring = false, slow = 16, bad = 0, vis = 0;
+  window.GXL3 = G;
+  document.addEventListener('visibilitychange', function () { vis++; });
+
+  function quiet(why) { G.state = 'flat'; G.why = why; return false; }
+  function call(f, a) { try { if (typeof f === 'function') f(a); } catch (e) { } }
+  function mem() { try { var t = +localStorage.getItem(KEY + opts.id); return !!t && Date.now() - t < WEEK; } catch (e) { return false; } }
+
+  function start(o) {
+    opts = o || {}; G.state = 'idle'; G.why = '';
+    if (Q === 'flat') return quiet('asked');
+    var on = opts.on === 'laptop' ? innerWidth >= 1000 && innerHeight >= 600 : opts.on;   // 'laptop': the phone keeps the flat table
+    if (!on && Q !== '3d') return quiet('off');
+    if (Q !== '3d' && mem()) return quiet('slow before');
+    G.state = 'loading';
+    var go = function () { setTimeout(poll, 250); };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
+    return true;
+  }
+  function poll() {
+    if (G.state !== 'loading') return;
+    var ok = false; try { ok = !opts.when || !!opts.when(); } catch (e) { ok = false; }
+    if (ok) checkGL(); else setTimeout(poll, 40);
+  }
+  function checkGL() {
+    var c = null, chip = '', x = null;
+    try { c = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: Q !== '3d' }); } catch (e) { c = null; }
+    if (!c) return flat('no webgl');
+    try { var d = c.getExtension('WEBGL_debug_renderer_info'); chip = String(c.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : c.RENDERER)); } catch (e) { chip = ''; }
+    try { x = c.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { }
+    if (Q !== '3d' && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip)) return flat('software');
+    fetch3d();
+  }
+  function fetch3d() {
+    var s = document.createElement('script');
+    s.src = opts.src; s.async = true;
+    s.onload = function () { clearTimeout(timer); if (G.state === 'loading') { G.state = 'ready'; call(opts.ready); } };
+    s.onerror = function () { flat('missing'); };
+    timer = setTimeout(function () { flat('late'); }, Q === '3d' ? 60000 : 6000);
+    document.head.appendChild(s);
+  }
+  function flat(why) { if (G.state === 'flat') return; G.state = 'flat'; G.why = why; call(opts.flat, why); }
+  function may() { return G.state !== 'flat'; }
+  function run(stop, busy) { stopFn = stop; busyFn = busy; }
+  function lost() { if (G.state === 'flat') return; G.state = 'flat'; G.why = 'lost'; }
+
+  function frame() {
+    if (Q === '3d' || G.state !== 'ready' || open || tiring) return;
+    open = true;
+    var t0 = performance.now(), v = vis, hid = document.hidden, done = false;
+    var end = function () { done = true; open = false; };
+    try {
+      requestAnimationFrame(function () {
+        if (done) return;
+        var gap = performance.now() - t0; end();
+        if (!hid && !document.hidden && v === vis) sample(gap);
+      });
+    } catch (e) { end(); return; }
+    setTimeout(function () { if (done) return; end(); if (!hid && !document.hidden && v === vis) sample(900); }, 900);   // slower than one picture a second counts too
+  }
+  function sample(gap) {
+    slow = slow * .85 + gap * .15;
+    if (slow > 80) bad++; else bad = Math.max(0, bad - 2);
+    if (bad > 45) tire();
+  }
+  function tire() {
+    tiring = true;
+    try { localStorage.setItem(KEY + opts.id, String(Date.now())); } catch (e) { }
+    settle();
+  }
+  function settle() {
+    var b = false;
+    try { b = typeof busyFn === 'function' && !!busyFn(); } catch (e) { b = false; }
+    if (b) { setTimeout(settle, 200); return; }
+    if (G.state !== 'ready') return;
+    G.state = 'flat'; G.why = 'slow';
+    try { if (typeof stopFn === 'function') stopFn(); } catch (e) { }
+  }
+})();
+
+/* 3D is the normal look: my estate as real land. The shared decision and all ways out stand in shell/gx-look3d.js; DEFAULT_3D = false makes it a trial behind ?look=3d again.
+   Every player loads only these few lines; models/estate3d.js (three.js + estate3d.js, joined by build.py) is fetched through GXL3. */
+(function () { 'use strict';
+  var DEFAULT_3D = true;
+  GXL3.start({ id: 'vale-of-banners', on: DEFAULT_3D, src: 'models/estate3d.js?v=63e6f2dd', ready: function () { if (window.UI && UI.redraw) UI.redraw(); } });
 })();
 
 </script>
@@ -8357,7 +8447,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'f04639f4daec4f78f92202a0b91b69ed', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'a11365bf0111a8017c101b1b1c12f1b6', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
