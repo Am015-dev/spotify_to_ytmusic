@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "redline-rally",
+  "title": "Every board compared",
+  "items": [
+   "The automated rivals and the 18 trick pairs are the printed ones",
+   "Our own short circuits are out: every race runs on a printed circuit",
+   "Corner letters as on the printed boards",
+   "Start lines, floods, tunnels, gravel and rival arrows match the printed boards",
+   "All rival cards and abilities are the printed ones"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "wildmark",
   "title": "Three more far waymarks",
   "items": [
@@ -342,17 +355,6 @@
   "items": [
    "The gift wonder now costs what the printed card says",
    "Every other card was compared: all the same"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "redline-rally",
-  "title": "Rivals and tricks as printed",
-  "items": [
-   "The automated rivals and the 18 trick pairs are the printed ones",
-   "Our own short circuits are out: every race runs on a printed circuit",
-   "Corner letters as on the printed boards"
   ],
   "check": ""
  },
