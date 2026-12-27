@@ -1,6 +1,26 @@
 [
  {
   "date": "2026-12-27",
+  "game": "via-tessera",
+  "title": "Learn it in four stages",
+  "items": [
+   "The rival in the solo game now uses the printed die and cards",
+   "Its levels are Standard, Veteran and Expert; our own levels are out",
+   "Partners get the printed team cards",
+   "A salt token now takes the place of the printed goods: grain, tools, wine and brick",
+   "The other side of the card display for partners is in, with a switch of its own",
+   "On a big screen the market cards no longer cover each other",
+   "Produce tells you exactly which goods you will get.",
+   "After the last lesson you go straight to a real game.",
+   "The rival's cards say whose cities pay, and your last turn is announced.",
+   "Equal cards lie in one pile, and the score table shows how each point is counted.",
+   "The first game now teaches the rules in four visible stages of one real game.",
+   "Every card on offer shows what it scores for you now."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "ochre-horizon",
   "title": "Learn it in four stages",
   "items": [
@@ -118,24 +138,6 @@
    "Switch it on or off under Boxes and cards",
    "The victory screen always comes, also after the last step into the Furnace.",
    "Every battle shows its result, and card texts and the lamp fit on the phone."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "via-tessera",
-  "title": "Clearer turns",
-  "items": [
-   "The rival in the solo game now uses the printed die and cards",
-   "Its levels are Standard, Veteran and Expert; our own levels are out",
-   "Partners get the printed team cards",
-   "A salt token now takes the place of the printed goods: grain, tools, wine and brick",
-   "The other side of the card display for partners is in, with a switch of its own",
-   "On a big screen the market cards no longer cover each other",
-   "Produce tells you exactly which goods you will get.",
-   "After the last lesson you go straight to a real game.",
-   "The rival's cards say whose cities pay, and your last turn is announced.",
-   "Equal cards lie in one pile, and the score table shows how each point is counted."
   ],
   "check": ""
  },
