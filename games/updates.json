@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "emberclimb",
+  "title": "Only printed cards",
+  "items": [
+   "The claw pack holds the eight printed claws: each one you play in a fight hits harder",
+   "Our own second box with four heroes is out, and the second chapter has a printed boss"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "rampart-and-vine",
   "title": "Every tile as printed",
   "items": [
