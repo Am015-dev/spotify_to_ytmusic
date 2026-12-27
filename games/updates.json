@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "shipwreck-isle",
+  "title": "A new island, and a journey you can win",
+  "items": [
+   "The fever island of the Survey Ship is in, with the printed rules",
+   "Seven journey stops that hardly anybody could win have new goals",
+   "Islands 3 and 4 wait: how much wins them is not known yet"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "meadowfold",
   "title": "Four cards corrected",
   "items": [
