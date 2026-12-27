@@ -3,7 +3,7 @@
 Proof of 2, 200 games, 2 players, Beginner, same 200 seeds: old bulb 114 won, teammates' own choice in my seat 153, **new bulb 159** (79.5 %).
 Tests on the final code: rules 238 of 238, scenarios 117 of 117 (2 new), end window 8 of 8, guard ok, whole games by taps in both sizes. Earlier the same day: Journey 6868 of 6868, chapters B, D and F by taps.
 **For the coordinator:** law 3 wants "always the hint wins" at 60 % or less (`scripts/laws.py`). A bulb as good as the teammates is above that on purpose. laws.json is not measured again.
-Not tested: a real phone, sound, 3 and 4 players on the page. Rules and content/*.json are untouched. The advice texts are in the new file `src/advice.js`.
+Not tested: a real phone, sound, 4 players on the page. The long win-rate sweep of rules-test.js (it only reports rates for the teammates) had not ended at hand-in. Rules and content/*.json are untouched. The advice texts are in the new file `src/advice.js`.
 Pictures: 1 and 4 the end, 2 the warning and the power card, 3 the Gem and the Star, 5 laptop.
 
 | # | Fixed | How |
@@ -12,7 +12,7 @@ Pictures: 1 and 4 the end, 2 the warning and the power card, 3 the Gem and the S
 | 2 | yes | The bulb makes the move a teammate would make in my place. It sees no hidden card |
 | 3 | yes | While Wren has 0 cards the warning stays with a card picked, and "Give Wren" is the first button. If a move wins at once, the line says so |
 | 4 | yes | The use of a power card comes first, then "Drop in River". The card that takes River cards and the free Gem each have a small window to choose |
-| 5 | yes | The stone shows the move Wren would make now, and Wren tends to keep to it. Kept on 76 % of turns (was 24 %), another row 14 % (was 45 %) |
+| 5 | yes | The stone shows the move Wren would make now, and Wren tends to keep to it. Kept on 76 % of turns (was 24 %), another row 14 % (was 46 %) |
 | 6 | yes | The strip and the line name the open Star with the fewest steps. The Any row shows "3/4" |
 | 7 | yes | "1, 5 and 9 win a Star: wake a Sleeper first." |
 | 8 | yes | Each button says "stops 6, wins a Star". With more than two on a phone a star stands for the words |
