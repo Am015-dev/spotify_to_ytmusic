@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "rampart-and-vine",
+  "title": "Every tile as printed",
+  "items": [
+   "436 tiles in 36 boxes were compared with the printed ones and corrected",
+   "Rising signs, way markers and the second river set are in as printed",
+   "Boxes with tiles we could not check are out; the boxes page names them"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "sands-of-qamar",
   "title": "Two last numbers found",
   "items": [
