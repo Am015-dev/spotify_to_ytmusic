@@ -3,6 +3,7 @@
    square, button and label of the page keeps its place, and only what stands up (walls, roofs, trees, followers) leans up the screen and moves as I pan.
    The page's own frames, spots and labels stay on top. One tile: country3d.js. */
 (function () { 'use strict';
+if (window.GXL3 && !GXL3.may()) return;
 var T = THREE, C3 = window.COUNTRY3, board = document.getElementById('board'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 var DROP = 9, CELL = 324, PAD = 8, STEP = CELL + PAD * 2, PER = 6, PAGE = STEP * PER, HERO = 640;
 var css = document.createElement('style'); css.textContent = [
@@ -10,15 +11,17 @@ var css = document.createElement('style'); css.textContent = [
   '.l3 #world .tl:not(.fly){background:none!important;box-shadow:none!important;filter:none!important}.l3 #world .tl:not(.fly)>svg{visibility:hidden}.l3 #ground b{visibility:hidden}.l3 #world .tl.drop{animation:none}',
   '.l3 #world .tl:not(.lit):not(.lit2)::before{display:none}','.l3 #world .tl.lit::before,.l3 #world .tl.lit2::before{background:rgba(255,226,120,.16)}','.l3 #world .glow.sel>svg:first-child{visibility:hidden}.l3 #world .glow.sel::after{background:none}',
   '.l3 #ov{isolation:isolate}.l3 #ov .mp.in3{filter:none;z-index:var(--z3)}.l3 #ov .mp.in3>.pc,.l3 #ov .mp.in3>.abbot{visibility:hidden}.l3 #ov .mp.in3::before{content:"";position:absolute;inset:-38% -36% -22% -24%;background:var(--p3) center/100% 100%;pointer-events:none}.l3 #ov .mp.in3:has(.shd)::before{opacity:.55}',
-  '.l3.t3 #world .glow:not(.sel)>svg:first-child{visibility:hidden}.l3.t3 #world .glow:not(.sel)::before{content:"";position:absolute;left:-4%;top:-26%;width:108%;height:130%;background:var(--t3) center/100% 100%;opacity:.62;pointer-events:none}',
+  '.l3.t3 #world .glow:not(.sel)>svg:first-child{visibility:hidden}.l3.t3 #world .glow:not(.sel)::before{content:"";position:absolute;left:-4%;top:-26%;width:108%;height:130%;background:var(--t3) center/100% 100%;opacity:.8;pointer-events:none}',
   '.l3 #htile{overflow:visible!important}.l3 #htile.in3 .spin{visibility:hidden}#htile>.h3{display:none}.l3 #htile.in3>.h3{display:block;position:absolute;left:-4%;top:-26%;width:108%;height:130%;max-width:none;pointer-events:none}'].join('\n'); document.head.appendChild(css);
 var cv, R, S, cam, sun, matB, matG = [], on = false, dead = false, W = 1, H = 1, dirty = false, raf = 0, idleT = 0, awake = 0, shadowDue = true, ratio = Math.max(1.5, Math.min(2, devicePixelRatio || 1)), slow = 0;
-var pages = [], where = {}, spare = [], chunks = {}, loose = {}, bags = {}, hero = null, flags = [], carts = [], flagM, cartM, skirtM, stateOf = {}, gameOf = null, orderSig = '', stats = { calls: 0, tris: 0 };
+var pages = [], where = {}, spare = [], chunks = {}, loose = {}, bags = {}, hero = null, flags = [], carts = [], flagM, cartM, skirtM, stateOf = {}, gameOf = null, orderSig = '', stats = { calls: 0, tris: 0, draws: 0 };
 
 function boot() {
+  if (window.GXL3 && !GXL3.may()) return;
   cv = document.createElement('canvas'); cv.id = 'land3'; cv.setAttribute('aria-hidden', 'true'); board.insertBefore(cv, document.getElementById('world'));
   try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { cv.remove(); return; }
-  R.setPixelRatio(ratio); R.setClearColor(0, 0); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.info.autoReset = false;
+  if (window.GXL3) GXL3.run(end, function () { return Object.keys(loose).length > 0 || !!UI.tw; });
+  cv.removeAttribute('data-engine'); R.setPixelRatio(ratio); R.setClearColor(0, 0); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.info.autoReset = false;
   S = new T.Scene(); cam = new T.PerspectiveCamera(); cam.matrixAutoUpdate = false; cam.rotation.set(-Math.PI / 2, 0, 0);
   S.add(new T.HemisphereLight(0xfff6e2, 0x9a8a5c, 1.75)); sun = new T.DirectionalLight(0xffeccb, 2.1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .5; sun.shadow.intensity = .62; S.add(sun, sun.target);
   matB = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }); 
@@ -28,12 +31,12 @@ function boot() {
   flagM = inst(fg, new T.MeshLambertMaterial({ color: 0xfff3d6, side: T.DoubleSide }), 80); flagM.castShadow = false;
   var cb = new C3.Bag(); cb.box(0, 0, 2.2, 9, 2.6, 5.4, '#8a5a33', '#a9743f', 1); [[-2.4, -1], [0, 1.2], [2.4, -.6]].forEach(function (q, i) { cb.crown(q[0], q[1], 4.6, 1.8, 3, i % 2 ? '#7a1f3d' : '#e3b23c'); }); [-1, 1].forEach(function (s) { [-2.6, 2.6].forEach(function (x) { cb.box(x, s * 3, 0, 3.2, 3.2, .7, '#4a2e18', '#4a2e18', 1); }); }); cb.box(8.6, 0, 2, 6.4, 3, 2.6, '#b08a5c', '#c39c6b', 1); cb.box(12.4, 0, 4, 2.4, 3.2, 1.9, '#a07a4e', '#b08a5c', 1); [[6.4, 1], [10.6, 1], [6.4, -1], [10.6, -1]].forEach(function (q) { cb.box(q[0], q[1], 0, .8, 2.2, .8, '#7a5a38', 0, 1); });
   cartM = inst(C3.geometry([{ b: cb, x: 0, z: 0 }]), matB, 12);
-  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); end(); });
+  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (window.GXL3) GXL3.lost(); end(); });
   if (window.ResizeObserver) new ResizeObserver(size).observe(board); size();
   wrap('renderTiles', land); wrap('renderGlows', function () { heroSync(); handSync(); }); wrap('renderHand', handSync); wrap('renderFigSpots', heroSync); wrap('renderMeeples', people); wrap('applyView', touch); wrap('texApply', repaint);
   new MutationObserver(touch).observe(document.getElementById('ov'), { subtree: false, childList: true }); document.getElementById('ov').addEventListener('transitionend', touch);
   addEventListener('pagehide', function (e) { if (!e.persisted) end(); }); document.addEventListener('visibilitychange', touch);
-  window.LAND3D = { stat: function () { return { calls: stats.calls, tris: stats.tris, shadowCalls: stats.sc, shadowTris: stats.st, pages: pages.length, ratio: ratio, tiles: Object.keys(where).length, plain: G ? G.order.filter(function (k) { return C3.plain(G.tiles[k].t); }).length : 0, on: on, textures: R.info.memory.textures, geometries: R.info.memory.geometries }; }, end: end, draw: function () { frame(performance.now(), true); }, lose: function () { R.forceContextLoss(); } };
+  window.LAND3D = { stat: function () { return { calls: stats.calls, tris: stats.tris, draws: stats.draws, shadowCalls: stats.sc, shadowTris: stats.st, pages: pages.length, ratio: ratio, tiles: Object.keys(where).length, plain: G ? G.order.filter(function (k) { return C3.plain(G.tiles[k].t); }).length : 0, on: on, textures: R.info.memory.textures, geometries: R.info.memory.geometries }; }, end: end, draw: function () { frame(performance.now(), true); }, lose: function () { R.forceContextLoss(); } };
   if (G) { land(); heroSync(); handSync(); people(); } }
 function wrap(n, f) { var o = window[n]; window[n] = function () { var v = o.apply(this, arguments); if (!dead) try { f(); } catch (e) { console.error('3D: ' + e.message); end(); } return v; }; }
 function mesh(g, m) { var q = new T.Mesh(g || new T.BufferGeometry(), m); q.castShadow = q.receiveShadow = true; q.frustumCulled = !!g; S.add(q); return q; }
@@ -138,8 +141,8 @@ function frame(now, still) { raf = 0; dirty = false; if (dead || !on || !G || !W
   if (hero && hero.w) { var w = hero.w, f = (lens.d - w.up) / lens.d, sc = (w.sc || 1) * f, px = w.x * 100 + 50 - 50 * (w.sc || 1), pz = w.y * 100 + 50 - 50 * (w.sc || 1), X = lens.x + (px - lens.x) * f, Y = lens.z + (pz - lens.z) * f, g = w.k && loose[w.k] ? loose[w.k].m.scale.y : (w.sc || 1) > 1 ? 1 : tall; hero.m.position.set(X, w.up + (w.up ? 0 : .15), Y); hero.m.scale.set(sc, 1, sc); hero.k0.position.set(X, w.up, Y); hero.k0.scale.set(sc, .7, sc); hero.b.position.set(X, w.up, Y); hero.b.scale.set(sc, sc * g, sc); if (w.up) shadowDue = true; }
   var live = !calm && slow < 26 && now - awake < 20000 && (flags.length || carts.length), q = calm ? 0 : t; flags.forEach(function (f, i) { EU.set(0, Math.sin(q * 1.7 + i * 1.3) * .35 - .2, 0); Q.setFromEuler(EU); V.set(f[0], f[1] * tall, f[2]); Z.set(9.5, 5.6, 9.5); flagM.setMatrixAt(i, M.compose(V, Q, Z)); }); flagM.count = flags.length; flagM.instanceMatrix.needsUpdate = true;
   carts.forEach(function (c, i) { var u = c.at; if (!calm) { u = (q * 7 / c.len + i * .37) % 2; } var back = u > 1; if (back) u = 2 - u; var p = along(c.path, Math.min(.999, u)), r = along(c.path, Math.min(.999, u + .02)), l = along(c.path, Math.max(0, u - .02)); EU.set(0, -Math.atan2(r[1] - l[1], r[0] - l[0]) + (back ? Math.PI : 0), 0); Q.setFromEuler(EU); V.set(p[0], .3, p[1]); Z.set(.95, .95, .95); cartM.setMatrixAt(i, M.compose(V, Q, Z)); }); cartM.count = carts.length; cartM.instanceMatrix.needsUpdate = true;
-  var sh = shadowDue; R.shadowMap.needsUpdate = shadowDue; shadowDue = false; R.info.reset(); var c0 = performance.now(); R.render(S, cam); var c1 = performance.now(); if (R.info.render.calls > stats.calls) stats.calls = R.info.render.calls; stats.tris = Math.max(stats.tris, R.info.render.triangles); if (!sh) { stats.sc = R.info.render.calls; stats.st = R.info.render.triangles; }
-  if (still) return; if (move && now - (frame.last || 0) > 34 && now - (frame.last || 0) < 300 && ++slow === 26 && ratio > 1.5) { ratio = 1.5; R.setPixelRatio(ratio); size(); } frame.last = now;
+  var sh = shadowDue; R.shadowMap.needsUpdate = shadowDue; shadowDue = false; R.info.reset(); var c0 = performance.now(); R.render(S, cam); stats.draws++; var c1 = performance.now(); if (R.info.render.calls > stats.calls) stats.calls = R.info.render.calls; stats.tris = Math.max(stats.tris, R.info.render.triangles); if (!sh) { stats.sc = R.info.render.calls; stats.st = R.info.render.triangles; }
+  if (still) return; if (window.GXL3) GXL3.frame(); if (move && now - (frame.last || 0) > 34 && now - (frame.last || 0) < 300 && ++slow === 26 && ratio > 1.5) { ratio = 1.5; R.setPixelRatio(ratio); size(); } frame.last = now;
   if (move) again(); else if (live) { clearTimeout(idleT); idleT = setTimeout(again, 45); } }
 function again() { if (!dead && !raf) raf = requestAnimationFrame(frame); }
 function touch() { if (dead) return; awake = performance.now(); if (!on) return; again(); }
