@@ -4757,7 +4757,7 @@ var VB = (typeof VB !== 'undefined') ? VB : {};
      every one of them (4 keeps are the start keeps). pub:false = how many animals each pasture tile shows: ours so far. */
   V.OURS = ['PASNUMS'];
   V.BLACKKNOW = ['k7', 'k12', 'k14', 'k15', 'k24', 'k25'];   /* published: the lore tiles sold only from the back lane */
-  V.PASNUMS = [2, 2, 3, 3, 3, 4, 4];   /* animals on the 7 tiles of each kind; the first and last are black-backed */
+  V.PASNUMS = [2, 2, 3, 3, 3, 4, 4];   /* animals on the 7 tiles of each kind; a 3 and a 4 are black-backed */
   V.pool = function () {
     var t = [], id = 0, i;
     function add(o, black) { o.id = 't' + (id++); if (black) o.b = true; t.push(o); }
@@ -4765,7 +4765,7 @@ var VB = (typeof VB !== 'undefined') ? VB : {};
     for (i = 0; i < 12; i++) add({ t: 'mine' }, i < 2);
     V.KNOW.forEach(function (kn) { add({ t: 'know', k: kn.id }, V.BLACKKNOW.indexOf(kn.id) >= 0); });
     V.BLDKEYS.forEach(function (b) { for (i = 0; i < 7; i++) add({ t: 'bld', k: b }, i < 2); });
-    Object.keys(V.ANIMALS).forEach(function (a) { V.PASNUMS.forEach(function (n, j) { add({ t: 'pas', k: a, n: n }, j === 0 || j === 6); }); });
+    Object.keys(V.ANIMALS).forEach(function (a) { V.PASNUMS.forEach(function (n, j) { add({ t: 'pas', k: a, n: n }, j === 4 || j === 6); }); });
     for (i = 0; i < 26; i++) add({ t: 'ship' }, i < 6);
     return t;
   };
@@ -4823,7 +4823,7 @@ if (typeof module !== 'undefined') module.exports = VB;
     { id: 'x7', name: 'Contest estate two', line: 'One more estate to choose.' },
     { id: 'x8', name: "Pedlar's road", line: 'Sold crates walk down a road and earn rewards.', opts: [{ id: 'x8o', name: 'Lay it yourself', line: 'Put your road tiles in the order you like.' }] },
     { id: 'x9', name: 'Two on one estate', line: 'Four players: partners build one large estate together.', opts: [{ id: 'x9b', name: 'Harder side', line: 'The estate with rocks in it.' }] },
-    { id: 'x10', name: 'Lone steward', line: 'Alone: fill four pieces of land along a river.', opts: [{ id: 'x10b', name: 'Harder estate', line: 'More pieces, fewer landings.' }] },
+    { id: 'x10', name: 'Lone steward', line: 'Alone: fill four pieces of land along a river.', opts: [{ id: 'x10b', name: 'Harder estate', line: 'More pieces; each landing reaches only its own shores.' }] },
     { id: 'x11', name: 'Crests', line: 'Doubles fetch a crest: a strong rule with a price each season.' },
     { id: 'x12', name: 'Third-collection extras', line: 'Two more estates, castle figures and score figures.' },
     { id: 'x13', name: 'Orchard terraces', line: 'A second place to build: fruit trees in pairs.', opts: [{ id: 'x13o', name: 'Fewer fruits', line: 'Two or three players leave some fruit out.' }] },
@@ -4844,17 +4844,16 @@ if (typeof module !== 'undefined') module.exports = VB;
     if (o.x10 && box.x10t) o.x10t = box.x10t; if (o.x14 && box.x14p != null) o.x14p = box.x14p; return o;
   };
 
-  /* ---- estates. no: our number; own die numbers only where the plan has them ---- */
+  /* ---- estates. no: our number; own die numbers only where the plan has them. 1 to 30 and 33, 34 are read from pictures ---- */
   V.ESTATES = [
     [10, '', 'KKKC BBSPM MBBSPS CBSCKBS KSBPKB BBPBM PPBC'],
     [11, 'x1', 'BBBB KKCPP KKSSPP CBBBBBC SPPKKM SSCMM SBBB'], [12, 'x1', 'PPPP BBBPB SMMCBB SCSPSSM SKBBKC KKBKB KCBB'], [13, 'x1', 'BBKB MCKKB MBKKKC CPBPPPB BMCSPB BSBSP SSBS'], [14, 'x1', 'MBBS BCMCB BPPMPB KBPKPBS KBPKBS KCSCS KBBS'],
     [15, 'x1', 'MKKC CKBBP SPBBBP SPMBBBP SSMSSP KCBBC KKBB'], [16, 'x1', 'BBBB CKKKP KBKKPP BBMMCSS BMSSPP CBBBP SSBC'], [17, 'x1', 'KKCB SSBBB BSPPPC BBCMPPK SSSPMK BBCMK BKBB'], [18, 'x1', 'BBBB BBCSS PPPCSS MMMCBBB SSCKKB KKPPB KKPB'],
     [19, 'x3', 'BPBC PPPKM CPMSMB KKBSSBS KBBKBS BPBKC CBBS'], [20, 'x7', 'BBBC CBBMM KKPMKK SSPBKPP BSBPPC BCSBB BSSK', '2543 61654 543123 6123541 254612 61256 3413'],
-    [21, 'x12', 'CMMS CBBMS BBBKBP BBCPBBP SPPKCP KBBKS KSKS'], [22, 'x12', 'KKBB KSMCB MSCMSB CPBBSSB KBBSKP KBPCP BBPP'],
+    [21, 'x12', 'CMMS CBBMS BBBKBP BBCPBBP SPPKCP KBBKS KSKS'], [22, 'x12', 'KKBB KCBCB BSBBSB BBMMMSB BKPKKP SCPCP SSPP'],
     [23, 'x4', 'CBBC KKKKK SPBBSP BSBBBPM BSBBPM CSKPC MSPB'],
-    /* ours (tools/make-estates.js): nobody has published these seven; the edges of 26, 27 and 30 are as seen in pictures */
-    [24, 'x4', 'PPCB BCPBB BBKPBM KKKPMBS BPKMBB BCKSS SSSC'], [25, 'x4', 'SPCB SSPBB KKPCBB SBBSSKC CBKKKB PBBMM PPBM'], [26, 'x4', 'CPCB BPSBB PBMSSB SCBMSKK SBBMBK PPKKB PBKC'], [27, 'x4', 'BBKK CBPSB SSBPSC MMCBPBM SPPKBB SKKBB KPCB'],
-    [28, 'x4', 'CBBK KBCMP KKBMPP BCKBSPP BKBSBM BSBSB CSSP'], [29, 'x4', 'CPPK BPCKK BBBKBB BBSSPPC BSSBCM BPBKM SSKM'], [30, 'x4', 'PSKM PMSKS BPPCBC BBBKBPP BCBKBC BBKKB SSSM']];
+    [24, 'x4', 'BBBC BMKKB BMMPKB CSSPKKB SSSPKC SPPPB BCBB'], [25, 'x4', 'CBBK MPBBP BBCPPP KBBMSSP KKKCSS SBBKM SBBC'], [26, 'x4', 'SCCB SSKBB SSSBBB PPMMMKK PBPPBK BBPKB CBKC'], [27, 'x4', 'MMKK KBBSB CKBKSC PPPKBBM PSSBBB PSSBB PCCB'],
+    [28, 'x4', 'BBBS KKCBS SBBMBB CBBMPSC KBMPSS KBCKK PPPP'], [29, 'x4', 'BBMS BPPBB BCBKCB SSBCKBS PPBKSS MPCBK PKKM'], [30, 'x4', 'SSKM SBKKS PBBBBC CSCPPPP BBBKBC BBKKB MPSM']];
   /* contest estates: [number, the box that adds it]. Chosen like the first ten when the box is on; the rest of the game is unchanged with it off */
   V.CONTEST = [[19, 'x3'], [20, 'x7'], [21, 'x12'], [22, 'x12']];
   V.contestNos = function (box) { return V.CONTEST.filter(function (c) { return box && box[c[1]]; }).map(function (c) { return c[0]; }); };
@@ -4863,11 +4862,17 @@ if (typeof module !== 'undefined') module.exports = VB;
     [31, 'x9', [[-9, 'CBBB..PPBK', '6543..3456'], [-10, 'MSBMK.PBSBK', '41654.55512'], [-11, 'BCSMKKPBSBCK', '543125621323'], [-12, 'BBBSSSCBSCBBK', '6126541426214'], [-11, 'KCSPBMMMSBCK', '254312313452'], [-10, 'KSPBB.BBPPK', '61256.65215'], [-9, 'SPPB..BPPK', '3413..3143']]],
     [32, 'x9', [[7, 'KPPBBPS', '4314213'], [2, 'SP.KCKKKPS', '25.4431652'], [1, 'SBPB..P.B.B', '5563..6.3.4'], [0, 'SB.BMCMMMB.B', '62.5461521.5'], [3, 'BCB..C.BCB', '452..4.626'], [0, 'SB.BSCSSSB.B', '43.1411235.3'], [1, 'SBKB..K.B.B', '1436..5.1.1'], [2, 'SK.PCPPPKM', '64.4363421'], [7, 'PKKBBKM', '6124163']]],
     [33, 'x10', [[0, 'PB.SMBB', '64.6562'], [-1, 'CKC.BPCK', '232.4243'], [0, 'MS..BSB', '51..631'], [1, '', ''], [-2, 'BS..KKKP', '24..5351'], [-3, 'BB..SBCPS', '54..12463'], [-4, 'PK...BMBP', '13...6512']]],
-    [34, 'x10', [[0, 'KK..BS..BB', '26..54..53'], [-1, 'KCM.KBB.BKS', '432.613.265'], [0, 'S...K...P', '6...4...1'], [1, '', ''], [0, 'CS..PS..MC', '41..12..31'], [-1, 'BPP.BBM.SBP', '526.565.243'], [0, 'B...C...BP', '1...4...31']]]];   /* 34 is ours: six pieces, one landing each */
+    [34, 'x10', [[-10, 'S....C..BMKK', '6....6..5342'], [-5, 'B.B.S.....S', '2.4.5.....4'], [-6, 'PC.B', '65.1'], [-7, 'PP.....K.BB', '32.....3.63'], [-12, 'S....PP..KC....S', '3....45..14....1'], [-9, 'BB.KK.S...PBB', '63.56.2...124'], [-8, 'BB.M......MC', '15.2......11']], [[0,1],[0,6],[8,2],[8,12],[8,15],[8,20],[9,4],[9,15],[9,17],[18,13],[18,12],[18,26],[18,24],[23,17],[23,31],[28,34],[28,29],[28,22]]]];   /* the harder river land: pieces apart, each landing reaches the spaces its own river runs to */
+
+  /* plans of an earlier version, not offered any more: only an old save that stands on one still uses it */
+  V.OLDPLANS = [
+    [22, 'x12', 'KKBB KSMCB MSCMSB CPBBSSB KBBSKP KBPCP BBPP'], [24, 'x4', 'PPCB BCPBB BBKPBM KKKPMBS BPKMBB BCKSS SSSC'], [25, 'x4', 'SPCB SSPBB KKPCBB SBBSSKC CBKKKB PBBMM PPBM'], [26, 'x4', 'CPCB BPSBB PBMSSB SCBMSKK SBBMBK PPKKB PBKC'], [27, 'x4', 'BBKK CBPSB SSBPSC MMCBPBM SPPKBB SKKBB KPCB'], [28, 'x4', 'CBBK KBCMP KKBMPP BCKBSPP BKBSBM BSBSB CSSP'], [29, 'x4', 'CPPK BPCKK BBBKBB BBSSPPC BSSBCM BPBKM SSKM'], [30, 'x4', 'PSKM PMSKS BPPCBC BBBKBPP BCBKBC BBKKB SSSM']];
+  V.OLDWIDE = [
+    [34, 'x10', [[0, 'KK..BS..BB', '26..54..53'], [-1, 'KCM.KBB.BKS', '432.613.265'], [0, 'S...K...P', '6...4...1'], [1, '', ''], [0, 'CS..PS..MC', '41..12..31'], [-1, 'BPP.BBM.SBP', '526.565.243'], [0, 'B...C...BP', '1...4...31']]]];
 
   /* ---- the road: [die number, reward] ---- */
-  V.ROAD = [[[2, 'bld'], [4, 'kmc'], [1, 'wk']], [[6, 'vp'], [3, 'sil'], [4, 'load']], [[4, 'hall'], [3, 'kmc'], [2, 'wk']], [[4, 'wk'], [1, 'load'], [6, 'bld']], [[3, 'hall'], [5, 'vp'], [6, 'ps']], [[3, 'wk'], [5, 'kmc'], [2, 'die']],
-    [[4, 'die'], [1, 'vp'], [2, 'ps']], [[1, 'sil'], [6, 'die'], [5, 'bld']], [[5, 'sell'], [2, 'kmc'], [3, 'vp']], [[1, 'ps'], [3, 'sell'], [6, 'sil']], [[2, 'hall'], [5, 'die'], [4, 'sil']], [[1, 'bld'], [6, 'hall'], [5, 'ps']]];   /* the last three are ours */
+  V.ROAD = [[[2, 'bld'], [4, 'kmc'], [1, 'wk']], [[6, 'vp'], [3, 'sil'], [4, 'sell']], [[4, 'hall'], [3, 'kmc'], [2, 'wk']], [[4, 'wk'], [1, 'sell'], [6, 'bld']], [[3, 'hall'], [5, 'vp'], [6, 'ps']], [[3, 'wk'], [5, 'kmc'], [2, 'die']],
+    [[4, 'die'], [1, 'vp'], [2, 'ps']], [[1, 'sil'], [6, 'die'], [5, 'bld']], [[5, 'sell'], [2, 'kmc'], [3, 'vp']], [[1, 'ps'], [2, 'sil'], [5, 'hall']], [[6, 'hall'], [4, 'ps'], [3, 'sell']], [[5, 'die'], [6, 'sil'], [1, 'bld']]];   /* the sign with the crates means: sell one kind */
   V.GAIN = { bld: 'Take a building', kmc: 'Take keep, mine or lore', ps: 'Take barge or pasture', hall: 'Build one stored tile', die: 'A free action', wk: '4 workers', sil: '2 silver', vp: '4 points', sell: 'Sell one kind', load: 'Load one stall',
     white: 'Use the white die', lane: 'Back lane tile, free', dbl: 'Take a pair of trees' };
   V.ROADTILES = function (n) { return n <= 2 ? 5 : n === 3 ? 4 : 3; };
@@ -4912,9 +4917,11 @@ if (typeof module !== 'undefined') module.exports = VB;
   };
 
   /* ---- the paper steward: cards [spaces, points gentle middle heavy, crest sign, stone sign, place that sells]; letters as on the estates ---- */
-  V.SCARDS = [null, ['MCK', [8, 12, 16], 1, 0, -1], ['BBPS', [14, 18, 22], 0, 1, -1], ['CBSB', [14, 18, 22], 1, 0, -1], ['PPMB', [14, 18, 22], 0, 1, 3], ['KSBP', [14, 18, 22], 1, 0, -1], ['CKBSB', [18, 23, 28], 0, 1, 3], ['SPBK', [14, 18, 22], 1, 0, -1], ['CMBPK', [18, 23, 28], 0, 1, -1], ['BKBS', [14, 18, 22], 1, 0, 1]];
+  V.SCARDS = [null, ['MCK', [8, 12, 16], 1, 0, -1], ['BBPS', [14, 18, 22], 1, 0, -1], ['SBPB', [14, 18, 22], 0, 1, 2], ['BCKMB', [17, 21, 25], 1, 0, -1], ['KBPK', [14, 18, 22], 0, 1, 0], ['SKBS', [14, 18, 22], 0, 0, 0], ['BCBPS', [17, 21, 25], 1, 0, 2], ['CMPS', [14, 18, 22], 1, 1, 1], ['PBBK', [14, 18, 22], 0, 0, 3]];
+  V.STREES = { 10: [1, 3], 11: [1], 12: [4], 13: [1, 3], 14: [2, 3], 15: [4], 16: [2], 17: [0, 2] };   /* cards 10 to 17 = 2 to 9 with these spaces also taking a pair of trees */
   V.SSPACES = { pas: 6, mine: 3, castle: 4, bld: 12, ship: 6, know: 6 }; V.SKINDS = ['castle', 'mine', 'know', 'pas', 'bld', 'ship'];
-  V.SFREE = { pas: [1], bld: [2], ship: [1], know: [1] };   /* side 2: spaces that give another tile (ours) */
+  V.SFREE = { pas: [4], bld: [4, 9], ship: [2], know: [3] };   /* side 2: the spaces (counted along the board) that give another tile */
+  V.SPREa = { bld: [0, 6], pas: [0], ship: [0], know: [0] }; V.SPREb = { bld: [11], mine: [2], castle: [3] };   /* where the head start and the old land lie */
 })(VB);
 if (typeof module !== 'undefined') module.exports = VB;
 
@@ -4925,7 +4932,7 @@ if (typeof module !== 'undefined') module.exports = VB;
 (function (V) {
   /* ---------- geometry: 37 estate spaces, regions (connected same-colour groups) ---------- */
   /* rows = [start, letters, numbers]: start counts half spaces from the middle, '.' = no space */
-  function estate(no, box, rows) {
+  function estate(no, box, rows, links) {
     var CELLS = [], REGIONS = [], AT = {}, M = { no: no, box: box, CELLS: CELLS, REGIONS: REGIONS, COLCOUNT: {}, KEEPS: [] }, mid = (rows.length - 1) / 2, odd = Math.abs(rows[0][0] + mid) % 2;
     rows.forEach(function (row, ri) {
       var r = ri - mid;
@@ -4938,6 +4945,7 @@ if (typeof module !== 'undefined') module.exports = VB;
     CELLS.forEach(function (c) {
       [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]].forEach(function (d) { var k = AT[(c.q + d[0]) + ',' + (c.r + d[1])]; if (k != null) c.nb.push(k); });
     });
+    if (links) { M.links = links; links.forEach(function (l) { CELLS[l[0]].nb.push(l[1]); CELLS[l[1]].nb.push(l[0]); }); }   /* a landing and the shore its river runs to */
     CELLS.forEach(function (c) {
       if (c.reg >= 0) return; var reg = { id: REGIONS.length, col: c.col, cells: [] }, st = [c.i]; c.reg = reg.id;
       while (st.length) { var x = st.pop(); reg.cells.push(x); CELLS[x].nb.forEach(function (n) { if (CELLS[n].reg < 0 && CELLS[n].col === c.col) { CELLS[n].reg = reg.id; st.push(n); } }); }
@@ -4945,7 +4953,7 @@ if (typeof module !== 'undefined') module.exports = VB;
     });
     /* size and middle for drawing, in spaces */
     var xs = CELLS.map(function (c) { return c.q + c.r / 2; }), lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs); M.w = hi - lo + 1; M.h = rows.length; M.cx = (lo + hi) / 2; if (M.cx) CELLS.forEach(function (c) { c.cx = M.cx; });
-    if (box === 'x10') M.river = CELLS.filter(function (c) { return c.col === 'ship'; }).map(function (c) { return c.i; });   /* the river joins all landings */
+    if (box === 'x10' && !links) M.river = CELLS.filter(function (c) { return c.col === 'ship'; }).map(function (c) { return c.i; });   /* the river joins all landings */
     /* the start keep when nobody chooses: the keep space with the most different colours around it (the middle one on estates 1 and 10 and on the team estate) */
     var kinds = function (k) { var o = {}; CELLS[k].nb.forEach(function (n) { if (CELLS[n].col !== 'castle') o[CELLS[n].col] = 1; }); return Object.keys(o).length * 10 + CELLS[k].nb.length; };
     M.HOME = no === 1 || no === 10 || no === 31 ? AT['0,0'] : M.KEEPS.slice().sort(function (a, b) { return kinds(b) - kinds(a) || a - b; })[0]; M.start = kinds(M.HOME);
@@ -4955,8 +4963,14 @@ if (typeof module !== 'undefined') module.exports = VB;
   function plain(rows, nums) { return rows.map(function (w, i) { return [-6 + Math.abs(i - 3), w, nums[i]]; }); }
   V.MAPS = V.LAYOUTS.map(function (layout, mi) { return estate(mi + 1, '', plain(layout, V.NUMS)); });   /* index = number - 1; no hole is ever drawn */
   (V.ESTATES || []).forEach(function (e) { V.MAPS[e[0] - 1] = estate(e[0], e[1], plain(e[2].split(' '), e[3] ? e[3].split(' ') : V.NUMS)); });
-  (V.WIDE || []).forEach(function (e) { V.MAPS[e[0] - 1] = estate(e[0], e[1], e[2]); });
-  V.mapOf = function (p) { return V.MAPS[(p.map || 1) - 1]; };
+  (V.WIDE || []).forEach(function (e) { V.MAPS[e[0] - 1] = estate(e[0], e[1], e[2], e[3]); });
+  V.OLD = {}; (V.OLDPLANS || []).forEach(function (e) { V.OLD[e[0]] = estate(e[0], e[1], plain(e[2].split(' '), V.NUMS)); }); (V.OLDWIDE || []).forEach(function (e) { V.OLD[e[0]] = estate(e[0], e[1], e[2]); });
+  V.mapOf = function (p) { return p.old && V.OLD[p.map] || V.MAPS[(p.map || 1) - 1]; };
+  V.oldSave = function (G) {   /* a game saved before the printed plans and cards: it keeps its estate; the steward's open cards are laid anew */
+    if (G.plans === 2) return G; G.plans = 2; G.P.forEach(function (p) {
+      if (V.OLD[p.map]) p.old = 1; var S = p.stew; if (S) S.cards.forEach(function (c) { if (!c) return; c.on.forEach(function (t) { if (t) S.res[t.t].push(t); }); c.on = V.stewCard(c.no).spaces.map(function () { return null; }); });
+    }); return G;
+  };
   V.SIDES = [[2, 3], [4, 5], [6, 7], [8, 9], [10, 1]];   /* which estates share a board (ours) */
   V.CELLS = V.MAPS[0].CELLS; V.REGIONS = V.MAPS[0].REGIONS; V.HOME = V.MAPS[0].HOME; V.COLCOUNT = V.MAPS[0].COLCOUNT;   /* estate 1 */
 
@@ -4972,7 +4986,7 @@ if (typeof module !== 'undefined') module.exports = VB;
     var n = o.n === 1 ? 1 : Math.max(2, Math.min(4, o.n || 2)), box = V.boxClean(o.box, n); if (box.x14) n++;   /* the paper steward takes the last seat */
     var t9 = !!box.x9, teams = n === 4 && (!!o.teams || t9);
     var G = { v: 2, rs: (o.seed == null ? (Date.now() & 0x7fffffff) : o.seed) >>> 0, n: n, nPhases: o.phases || 5, phase: 0, round: 0,
-      seats: [], P: [], depots: {}, goodsAt: {}, black: [], bag: {}, bagB: [], gbag: [], rg: [], white: 1, order: [], ti: 0, pend: [], arrc: 0,
+      plans: 2, seats: [], P: [], depots: {}, goodsAt: {}, black: [], bag: {}, bagB: [], gbag: [], rg: [], white: 1, order: [], ti: 0, pend: [], arrc: 0,
       colTaken: {}, over: false, log: [], noBlack: !!o.noBlack, turn: 0, seq: 0, winner: null, solo: n === 1, teams: teams, sameMap: !!o.sameMap, box: box };
     if (t9) G.t9 = 1; if (box.x10) G.x10 = 1;
     var R = G.rule = o.rule || {};   /* one stop of the journey: {goods, silver, workers: what everybody starts with; gift: {colour: points per tile built}; mine, sale: silver; lane: price; lore: [ids that come up first]} */
@@ -5543,7 +5557,7 @@ if (typeof module !== 'undefined') module.exports = VB;
 (function (V) {
   var LET = { C: 'castle', M: 'mine', K: 'know', B: 'bld', P: 'pas', S: 'ship' };
   function cardOf(no) { return V.SCARDS[no > 9 ? no - 8 : no]; }
-  V.stewCard = function (no) { var c = cardOf(no); return { no: no, spaces: c[0].split('').map(function (l) { return LET[l]; }), pts: c[1], crest: c[2], stone: c[3], sell: c[4], tree: no > 9 ? 0 : -1 }; };
+  V.stewCard = function (no) { var c = cardOf(no); return { no: no, spaces: c[0].split('').map(function (l) { return LET[l]; }), pts: c[1], crest: c[2], stone: c[3], sell: c[4], trees: V.STREES[no] || [] }; };
   function open(c) { return c.on.map(function (t, i) { return t ? -1 : i; }).filter(function (i) { return i >= 0; }); }
   V.stewSetup = function (G, p, shuffle) {
     var B = G.box, deck = shuffle(G, B.x13 ? [1, 10, 11, 12, 13, 14, 15, 16, 17] : [1, 2, 3, 4, 5, 6, 7, 8, 9]), k = deck.findIndex(function (n) { return V.stewCard(n).spaces.indexOf('castle') >= 0; }), a = deck.splice(k, 1)[0], b = deck.pop();
@@ -5609,13 +5623,16 @@ if (typeof module !== 'undefined') module.exports = VB;
           for (var o = 0; o < 2; o++) { var ci = o ? 1 - sel : sel, c = S.cards[ci]; if (!c) continue; var C = V.stewCard(c.no), fit = open(c).filter(function (i) { return S.res[C.spaces[i]].length; }).sort(function (a, b) { return S.res[C.spaces[b]].length - S.res[C.spaces[a]].length || a - b; })[0]; if (fit != null) { var z = S.res[C.spaces[fit]].pop(); put(ci, fit, z); return effect(z); } }
       }
     }
-    function signs() { var L = done; done = []; L.forEach(function (x) { var C = V.stewCard(x[0]); if (C.sell === x[1]) sell(); if (C.tree === x[1] && G.orow) { var n = G.orow.length, k0 = n === 6 ? G.white - 1 : Math.floor((G.white - 1) / 2); for (var k = 0; k < n; k++) { var q = (k0 + k) % n; if (G.orow[q]) { G.orow[q] = null; p.trees++; ev.push({ e: 'stewtree', p: s, from: 'row', slot: q }); break; } } } }); }
+    function signs() { var L = done; done = []; L.forEach(function (x) { var C = V.stewCard(x[0]); if (C.sell === x[1]) sell(); if (C.trees.indexOf(x[1]) >= 0 && G.orow) { var n = G.orow.length, k0 = n === 6 ? G.white - 1 : Math.floor((G.white - 1) / 2); for (var k = 0; k < n; k++) { var q = (k0 + k) % n; if (G.orow[q]) { G.orow[q] = null; p.trees++; ev.push({ e: 'stewtree', p: s, from: 'row', slot: q }); break; } } } }); }
+    function spot(kind, len) {   /* where on the board the newest tile of a row lies: the tiles laid at the start have their own places */
+      var pre = (G.box.x14a && V.SPREa[kind] || []).concat(G.box.x14b && V.SPREb[kind] || []), free = []; for (var i = 0; i < V.SSPACES[kind]; i++) if (pre.indexOf(i) < 0) free.push(i); return free[len - 1 - pre.length];
+    }
     function finish() {   /* full cards score, their tiles move to the board; a colour filled there takes its bonus */
       for (var guard = 0; guard < 6; guard++) {
         var ci = [0, 1].filter(function (i) { return S.cards[i] && !open(S.cards[i]).length; })[0]; if (ci == null) return;
         var c = S.cards[ci], C = V.stewCard(c.no), extra = 0; ev.push({ e: 'stewcard', p: s, no: c.no }); score(C.pts[S.tier], 'card');
         c.on.forEach(function (t, i) { var kind = C.spaces[i], L = S.board[kind]; L.push(t);
-          if (G.box.x14d && (V.SFREE[kind] || []).indexOf(L.length - 1) >= 0) extra++;
+          if (G.box.x14d && (V.SFREE[kind] || []).indexOf(spot(kind, L.length)) >= 0) extra++;
           if (L.length === V.SSPACES[kind]) { var r = G.colTaken[kind] || 0; G.colTaken[kind] = r + 1; score(V.COLOUR_BONUS[Math.max(2, G.n)][r] || 0, 'colour'); } });
         if (C.stone && G.box.x4) { S.stones++; if (S.stones === 2) score(V.PHASE_BONUS[Math.min(4, G.phase)], 'stones'); if (S.stones === 3) { var k3 = G.stoneTaken = (G.stoneTaken || 0) + 1; score(V.COLOUR_BONUS[Math.max(2, G.n)][k3 - 1] || 0, 'stonebonus'); } }
         if (C.crest && G.crests) for (var k = 0; k < 6; k++) { var d = (G.white - 1 + k) % 6 + 1; if (G.crests[d].length) { var id = Math.min.apply(null, G.crests[d]); G.crests[d].splice(G.crests[d].indexOf(id), 1); S.crests.push(id); ev.push({ e: 'crest', p: s, id: id, from: d }); break; } }
@@ -6366,9 +6383,11 @@ function roadCard(s) {
   card("Pedlar's road", [h('h2', { text: s === UI.view ? "Your pedlar's road" : G.seats[s].name + "'s road" }), h('p', { text: 'Sold crates go here one by one. The same number as the space pays its reward.' }), w], []);
 }
 
-function riverSvg(M, S, W, HH) {   /* alone: the river that joins all landings, from the nearest one to the next */
+function riverSvg(M, S, W, HH) {   /* alone: the river that joins all landings, from the nearest one to the next; on the harder land one stream from each landing to each shore it reaches */
+  var svg = function (d) { return '<svg class="rivr" width="' + W + '" height="' + HH + '" aria-hidden="true"><path d="' + d + '" stroke="#235f82" stroke-width="' + S * (M.links ? .45 : .95) + '"/><path d="' + d + '" stroke="#4fa3c7" stroke-width="' + S * (M.links ? .28 : .7) + '"/></svg>'; };
+  if (M.links) return svg(M.links.map(function (l) { var a = cellXY(M.CELLS[l[0]], S, W, HH), b = cellXY(M.CELLS[l[1]], S, W, HH); return 'M' + a.x + ' ' + a.y + 'Q' + (a.x + b.x) / 2 + ' ' + ((a.y + b.y) / 2 + S * .7) + ' ' + b.x + ' ' + b.y; }).join(''));
   var L = M.river.map(function (c) { return cellXY(M.CELLS[c], S, W, HH); }), at = L.splice(0, 1)[0], d = 'M' + at.x + ' -9L' + at.x + ' ' + at.y; while (L.length) { L.sort(function (a, b) { return Math.hypot(a.x - at.x, a.y - at.y) - Math.hypot(b.x - at.x, b.y - at.y); }); var n = L.shift(); d += 'Q' + (at.x + n.x) / 2 + ' ' + ((at.y + n.y) / 2 + S * .8) + ' ' + n.x + ' ' + n.y; at = n; } d += 'L' + (W + 9) + ' ' + (at.y + S);
-  return '<svg class="rivr" width="' + W + '" height="' + HH + '" aria-hidden="true"><path d="' + d + '" stroke="#235f82" stroke-width="' + S * .95 + '"/><path d="' + d + '" stroke="#4fa3c7" stroke-width="' + S * .7 + '"/></svg>';
+  return svg(d);
 }
 
 /* ---------------- the orchard: row, store, terraces ---------------- */
@@ -6421,7 +6440,7 @@ function stewEl(p, small) {
   var S = p.stew, w = h('div.stew' + (small ? '.small' : '')), sz = small ? 34 : 52, cards = h('div.scards');
   S.cards.forEach(function (c, i) {
     if (!c) return; var C = VB.stewCard(c.no); cards.appendChild(h('div.scard' + ((G.white <= 4 ? 0 : 1) === i && S.cards[1] ? '.now' : ''), {}, [h('div.sch', {}, [h('span', { text: S.cards[1] ? i ? 'White 5-6' : 'White 1-4' : 'Its card' }), h('b', { text: '+' + C.pts[S.tier] })]),
-      h('div.scs', {}, C.spaces.map(function (k, j) { var e = h('span.scsp', {}, [hexEl(c.on[j], { size: sz, col: k })]); if (j === C.sell && !c.on[j]) e.appendChild(h('i.ssell', { text: 'sells' })); if (j === C.tree && !c.on[j]) e.appendChild(h('i.ssell.t', { text: 'tree' })); return e; }))]));
+      h('div.scs', {}, C.spaces.map(function (k, j) { var e = h('span.scsp', {}, [hexEl(c.on[j], { size: sz, col: k })]); if (j === C.sell && !c.on[j]) e.appendChild(h('i.ssell', { text: 'sells' })); if (C.trees.indexOf(j) >= 0 && !c.on[j]) e.appendChild(h('i.ssell.t', { text: 'tree' })); return e; }))]));
   });
   w.appendChild(cards);
   var res = VB.SKINDS.filter(function (k) { return S.res[k].length; }).map(function (k) { return VB.COLNAME[k] + (S.res[k].length > 1 ? ' x' + S.res[k].length : ''); }).concat(S.res.wild.length ? ['Turned tile' + (S.res.wild.length > 1 ? ' x' + S.res.wild.length : '')] : []);
@@ -6899,7 +6918,7 @@ function renderEstate(box, seat, s) {
   });
   host.insertAdjacentHTML('beforeend', regionSvg(S, W, HH, p));
   if (bx('x4')) [[-3, -2], [3, -2], [0, 3.62]].forEach(function (q, i) { var hot = (p.link || 0) === 3 || (p.link || 0) === 2 && VB.STONES[i].some(function (c) { return p.estate[c]; }); host.appendChild(h('button.stone' + (hot ? '.on' : ''), { type: 'button', 'aria-label': 'Boundary stone', style: 'left:' + (W / 2 + S * 1.732 * q[0]) + 'px;top:' + (HH / 2 + S * 1.5 * q[1]) + 'px;--z:' + S * 1.1 + 'px', onclick: function () { if (!box) lineSay(p.link === 3 ? 'All three stones are joined.' : 'Join two stones: ' + VB.PHASE_BONUS[Math.min(4, G.phase)] + ' points now. All three: a bonus.'); } })); });
-  if (mp.river) host.insertAdjacentHTML('afterbegin', riverSvg(mp, S, W, HH)); es.classList.toggle('land', !!mp.river);
+  if (mp.river || mp.links) host.insertAdjacentHTML('afterbegin', riverSvg(mp, S, W, HH)); es.classList.toggle('land', !!(mp.river || mp.links));
   var tags = [];
   if (mine) VB.fields(G, who).forEach(function (f) {   /* a tag on every field I can build in: how far it is and what closing it brings now */
     if (!f.reach) return;
@@ -7306,7 +7325,7 @@ function startGame(o) {
   $('#start').hidden = true; $('#rs').hidden = true; $('#tv').hidden = true; FEEL.cam = { z: 1, x: 0, y: 0 };
   save(); render(); musSync(); if (isHuman(VB.actor(G))) rollTray(VB.actor(G)); schedule();
 }
-function resume() { var g = null; try { g = JSON.parse(localStorage.getItem('vob_save')); } catch (e) { } if (!g || g.v !== 2) return showTitle(); startGame({ G: g, told: true }); }
+function resume() { var g = null; try { g = JSON.parse(localStorage.getItem('vob_save')); } catch (e) { } if (!g || g.v !== 2) return showTitle(); VB.oldSave(g); startGame({ G: g, told: true }); }
 function marginLine(won) {   /* the words match the gap: never 'close one' after a 50-point loss */
   var vs = G.P.map(function (p) { return p.vp; }), n = Math.abs(vs[0] - (won ? Math.max.apply(null, vs.slice(1)) : Math.max.apply(null, vs)));
   if (G.teams) n = Math.abs(G.teamVP[0] - G.teamVP[1]);
@@ -8248,24 +8267,24 @@ const BXP = (() => {
     if (p === 'ob') return { n: V.SEATNAME[n] + ' orchard', ty: 'Orchard board', pic: `<span class="vbboard" style="border-color:${V.SEATCOL[n]}">${V.TERR.map(x => `<i>${x[0]}</i>`).join('')}</span>`, x: V.TCELL.length + ' spaces on ' + V.TERR.length + ' terraces in ' + V.TERRLAYER.length + ' layers. A full layer gives a fruit bonus tile.' };
     if (p === 'tr') { const x = V.TERR[n]; return { n: 'Terrace ' + (n + 1), ty: V.LAYERNAME[V.TERRLAYER.findIndex(l => l.indexOf(n) >= 0)] + ' layer', pic: row([`<span class="vbnum">${x[0]}</span>`, gainPic(x[3]).outerHTML, gainPic(x[4]).outerHTML]), x: 'A ' + x[0] + ' plants here. One space: ' + V.GAIN[x[3]].toLowerCase() + '. The other: ' + V.GAIN[x[4]].toLowerCase() + '.' }; }
     if (p === 'bd') return { n: 'Steward board', ty: 'Two sides', pic: row(V.SKINDS.map(c => hx(c, V.SSPACES[c]))), x: 'Spaces for its tiles: ' + V.SKINDS.map(c => V.COLNAME[c].toLowerCase() + ' ' + V.SSPACES[c]).join(', ') + '. On the second side some spaces give it another tile.' };
-    if (p === 'sc') { const c = V.stewCard(n); return { n: 'Steward card ' + n, ty: n > 9 ? 'For orchard play' : 'Its plan', pic: row(c.spaces.map((k, j) => hx(k, j === c.tree ? 'T' : j === c.sell ? '$' : ''))),
+    if (p === 'sc') { const c = V.stewCard(n); return { n: 'Steward card ' + n, ty: n > 9 ? 'For orchard play' : 'Its plan', pic: row(c.spaces.map((k, j) => hx(k, c.trees.indexOf(j) >= 0 ? 'T' : j === c.sell ? '$' : ''))),
       x: 'Build ' + c.spaces.map(k => V.COLNAME[k].toLowerCase()).join(', ') + '. Full card: ' + c.pts.join(', ') + ' points for gentle, middle, heavy.' + (c.crest ? ' It takes a crest, with crests on.' : '') + (c.stone ? ' It lays a stone, with boundary stones on.' : '') + (c.sell >= 0 ? ' The $ space sells.' : '') + (c.tree >= 0 ? ' The T space plants trees.' : '') }; }
     return { n: 'Aid sheet', ty: 'The steward in short', pic: `<span class="vbsheet">${seq(5).map(() => '<i></i>').join('')}</span>`, x: 'It has two cards. The white die picks one, its own die picks a stall, and it takes the first tile that fits. A full card scores. It also sells, buys in the back lane and wins colour bonuses. It hires nobody and reads no lore. At the end it scores 4 a lore tile, 1 a crate, silver and reserve tile, 2 a tile on open cards. You need more points than it has.' };
   }
   const box = (b, book, o) => { const B = V.BOXBY[b] || {}; return Object.assign({ b, n: B.name, d: B.line, k: WAYS.indexOf(b) < 0 && b !== 'base' ? [b] : null, book, what: 'pieces', groups: () => GR[b]().filter(x => x.ids.length) }, o || {}); };
   const way = how => ({ inL: 'a way to play', inT: how });
   const C = { boxes: [
-    box('base', 228, { n: 'Base box', d: 'Tiles, goods, bonus tiles and the first ten estates.', p: '6 market stalls, the back lane, the season, round, banner and points tracks, 9 dice, 24 silver coins and 26 worker markers. Silver and workers never run out in the game.', print: 'How many animals each pasture tile shows is not public: the split of 2, 3 and 4 is ours.' }),
+    box('base', 228, { n: 'Base box', d: 'Tiles, goods, bonus tiles and the first ten estates.', p: '6 market stalls, the back lane, the season, round, banner and points tracks, 9 dice, 24 silver coins and 26 worker markers. Silver and workers never run out in the game.', }),
     box('x1', 8), box('x2', 4), box('x3', 1),
-    box('x4', 10, { print: 'Only estate 23 has a public plan. The edges of some others are seen in pictures; estates 24 to 30 are our own plans.' }),
+    box('x4', 10),
     box('x5', 9), box('x6', 5), box('x7', 1),
-    box('x8', 12, { print: '9 road tiles are as printed; 3 are our own.' }),
+    box('x8', 12),
     box('x9', 4, way('choose 4 players and "2 v 2, one estate"')),
-    box('x10', 2, Object.assign(way('choose Solo and "River land"'), { print: 'The harder river land is our own plan.' })),
+    box('x10', 2, Object.assign(way('choose Solo and "River land"'))),
     box('x11', 18),
-    box('x12', 22, { print: '12 castle figures of the printed 16 are not drawn: we have 4 shapes, and every built keep still gets one. Most of estate 22 is our own plan.' }),
+    box('x12', 22, { print: '12 castle figures of the printed 16 are not drawn: we have 4 shapes, and every built keep still gets one.' }),
     box('x13', 79, { p: 'Also one stall row for trees, one tree store and one draw bag.' }),
-    box('x14', 19, Object.assign(way('choose a paper steward with the players'), { print: 'Card 1 is as printed; the other 16 cards and the free-turn spaces are our own.' }))
+    box('x14', 19, Object.assign(way('choose a paper steward with the players')))
   ], card, title: () => !$('#start').hidden, get: k => !!BOXSET[boxKey(k)], put: (k, v) => { if (v) BOXSET[boxKey(k)] = 1; else delete BOXSET[boxKey(k)]; }, save: boxSave,
     render: () => { if (!$('#start').hidden) showTitle(); else if (G) render(); }, play: () => showSetup() };
   return GXBOX(C);
@@ -8315,7 +8334,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'fc2b91bb17743acf56c2cbb2edd97736', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'db8381d584dffe9e9880f0e2b0db9b17', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
