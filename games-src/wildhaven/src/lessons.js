@@ -164,6 +164,7 @@ var WHL = (function () {
   function open(i) { var b = best(); return i === 0 || !!b[L[i - 1].id]; }
   function listWin() {
     var b = best(), w = document.createElement('div'); w.className = 'wh-lessons';
+    var fg = document.createElement('button'); fg.type = 'button'; fg.className = 'wh-primary'; fg.id = 'wh-fgagain'; fg.textContent = 'First game: learn in 4 stages'; fg.onclick = function () { try { GX.close(); } catch (e) { } WHP.firstGame(); }; w.appendChild(fg);
     L.forEach(function (l, i) {
       var r = document.createElement('div'); r.className = 'wh-lrow2'; var im = window.WHART && WHART.img(['a-450', 's-257', 'a-416', 'ui-act-cards', 's-215', 'ui-act-sponsors', 's-256', 'f-005', 's-217', 'f-009'][i] || 'a-433', 'wh-lpic', ''); if (im) r.appendChild(im);
       var t = document.createElement('div'); t.className = 'wh-ltt'; t.innerHTML = '';
@@ -176,7 +177,7 @@ var WHL = (function () {
       r.appendChild(p); w.appendChild(r);
     });
     var T = $('#wh-title'); if (T && !T.hidden) T.style.zIndex = '40';   // the drawer (z 41) must sit above the title screen
-    WHP.openWin('Lessons', w);
+    WHP.openWin('Practise one rule', w);
   }
   function start() { var b = best(); for (var i = 0; i < 3; i++) if (!b[L[i].id]) return play(L[i].id); WHP.newGame({}); }
   function play(id, o) {

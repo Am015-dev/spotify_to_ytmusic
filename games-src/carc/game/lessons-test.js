@@ -106,9 +106,9 @@ async function run(b, W, H) {
   { const c0 = (await st()).card, dy = top0 - c0.top, dx = left0 - c0.left;   // drag it back to where it started, so later lessons see the default spot
     await p.mouse.move(hd[0] + 8, hd[1] + 60); await p.mouse.down(); await p.mouse.move(hd[0] + 8 + dx / 2, hd[1] + 60 + dy / 2, { steps: 4 }); await p.mouse.move(hd[0] + 8 + dx, hd[1] + 60 + dy, { steps: 4 }); await p.mouse.up(); await sleep(300); }
   LOG('step5 done');
-  // 7) close; the old tutorial entry opens the picker again
+  // 7) close; "Practise one rule" opens the picker again
   await tap('.gxst-hd .gxst-ib[aria-label="Close"]'); if ((await st()).open || await p.$('.gxst-card')) note('close left the card');
-  await p.evaluate(() => tutStart()); await sleep(300); s = await st(); if (!s.open || s.phase !== 'picker') note('tutStart did not reopen the picker');
+  await p.evaluate(() => FG.practise()); await sleep(300); s = await st(); if (!s.open || s.phase !== 'picker') note('Practise one rule did not reopen the picker');
   if (await p.evaluate(() => !!localStorage.getItem(SAVE))) note('a lesson game was saved over the real game');
   const ev = await p.evaluate(() => __ev.join(',')); ['start', 'fail', 'retry', 'hint', 'win', 'close', 'picker'].forEach(t => { if (ev.indexOf(t + ':') < 0) note('no ' + t + ' event'); });
   const cols = phone ? 4 : 3, cw = phone ? 300 : 455, ch = Math.round(cw * H / W);

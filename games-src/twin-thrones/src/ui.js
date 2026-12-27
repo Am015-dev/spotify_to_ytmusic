@@ -48,9 +48,10 @@ var TT_TEST = {};
     var i = 0, seq = U.seq; U.narr = true; U.fast = false; clearTimeout(U.nt);
     function next() {
       clearTimeout(U.nt); if (seq !== U.seq) { U.narr = false; return; }
-      if (i >= items.length) { U.narr = false; U.skipNarr = null; if (done) done(); return; }
-      var it = items[i++]; setInstr(it.tag, it.kind, it.text); if (it.fn) { try { it.fn(); } catch (e) { console.error(e); } }
-      U.nt = setTimeout(next, delay() >= 300 ? Math.max(it.ms || 0, readMs(it.text)) * (speed() === 'fast' && U.mode === 'cpu' && (it.kind === 'rival' || U.mover === 1) ? 0.5 : 1) : stepMs() + (it.extra || 0));
+      if (i >= items.length) { clearRest(); U.narr = false; U.skipNarr = null; if (done) done(); return; }
+      var it = items[i++]; setInstr(it.tag, it.kind, it.text); if (it.fn) { try { it.fn.call(it); } catch (e) { console.error(e); } }
+      var theirs = U.mode === 'cpu' && !U.tut && !U.first && U.mover === 1; if (theirs && delay() >= 300 && items.length > 1 && !U.skipTo && !$('tapskip')) showPill('tapskip', 'Skip to my turn');
+      U.nt = setTimeout(next, delay() >= 300 && !(theirs && U.skipTo) ? Math.max(it.ms || 0, readMs(it.text)) * (U.mode === 'cpu' && !U.tut && !U.first && (it.kind === 'rival' || U.mover === 1) ? (speed() === 'fast' ? 0.45 : 0.65) : 1) : stepMs() + (it.extra || 0));
     }
     U.skipNarr = next; next(); // a tap moves on by ONE step, so nothing is ever skipped unseen
   }
@@ -79,7 +80,7 @@ var TT_TEST = {};
       else if (ev.t === 'revive') add(q, w + verb(q, ' rebuild ', ' rebuilds ') + BY[ev.id].nm + ' for free.', function () { mark($('s' + q)); setPts(); });
       else if (ev.t === 'box') add(ev.p, TT_BOXUI.say(ev, who, verb), function () { if (ev.k === 'god' || ev.k === 'gift') SND.play('take'); mark(TT_BOXUI.spot(ev)); [0, 1].forEach(function (z) { setCoins(z, G.players[z].coins); }); TT_BOXUI.row(); setPts(); }, 1800);
       else if (ev.t === 'first') add(ev.who, who(ev.who) + ' will start the new age.');
-      else if (ev.t === 'mil') it.push({ tag: 'War', kind: kindOf(p), text: 'The war pawn moves ' + plural(ev.n, 'step') + ' toward ' + (cpu ? (ev.p === 0 ? name(1) : 'you') : name(1 - ev.p)) + '.', fn: function () { if (U.disp) U.disp.mil = Math.max(-9, Math.min(9, U.disp.mil + (ev.p === 0 ? 1 : -1) * ev.n)); SND.play('pawn'); renderMil(); mark($('pawn')); setTimeout(setPts, 700); }, ms: 1700 });
+      else if (ev.t === 'mil') it.push({ tag: 'War', kind: kindOf(p), text: 'The war pawn moves ' + plural(ev.n, 'step') + ' toward ' + (cpu ? (ev.p === 0 ? name(1) : 'you') : name(1 - ev.p)) + '.', fn: function () { var me = this, was = U.disp ? U.disp.mil : null; if (U.disp) U.disp.mil = Math.max(-9, Math.min(9, U.disp.mil + (ev.p === 0 ? 1 : -1) * ev.n)); if (was != null) { var said = [0, 1].map(function (z) { var a = E.milVP({ mil: was }, z), b = E.milVP({ mil: U.disp.mil }, z); return a === b ? '' : (cpu && z === 0 ? 'you' : name(z)) + ' now ' + b + ', was ' + a; }).filter(Boolean); if (said.length) { me.text = 'War points: ' + said.join('; ') + '.'; me.ms = 2200; setInstr(me.tag, me.kind, me.text, true); } } SND.play('pawn'); renderMil(); mark($('pawn')); setTimeout(setPts, 700); }, ms: 1700 });
       else if (ev.t === 'loot') it.push({ tag: 'War', kind: kindOf(p), text: w + verb(q, ' lose ', ' loses ') + plural(ev.n, 'coin') + ' to the war pawn.', fn: function () { SND.play('coin'); if (U.disp) U.disp.loot = null; renderMil(); flyCoins($('coins' + q), bankEl(), ev.n); setCoins(q, Math.max(0, shown('coins', q) - ev.n)); popNum('-' + ev.n, $('coins' + q)); }, ms: 1700 });
     });
     // coins a card or wonder pays, once its other effects have been told
@@ -519,7 +520,7 @@ var TT_TEST = {};
   function rest(fn) {
     clearRest(); var go = function () { if (U.rest !== go) return; clearRest(); fn(); }, more = isAI(E.sideToAct(U.G)), v = speed();
     U.rest = go; if (more && !U.skipTo) showPill('tapskip', 'Skip to my turn');
-    if (U.skipTo || v !== 'wait') { U.restT = setTimeout(go, U.skipTo ? 0 : v === 'fast' ? 800 : 1500); return; }
+    if (U.skipTo || v !== 'wait') { U.restT = setTimeout(go, U.skipTo ? 0 : v === 'fast' ? 500 : U.first ? 1500 : 900); return; }
     showPill('tapgo', 'Tap to go on');
   }
   // what the rival changed stays ringed until I make my move; "Show again" plays his turn once more on a copy of the table
@@ -726,7 +727,7 @@ var TT_TEST = {};
   }, true);
   document.addEventListener('click', function (ev) {
     var t = ev.target, q = function (s) { return t.closest ? t.closest(s) : null; }, b;
-    if (q('#tapskip')) { U.skipTo = true; if (U.rest) U.rest(); return; }
+    if (q('#tapskip')) { U.skipTo = true; if (U.rest) U.rest(); else if (U.narr && U.skipNarr) U.skipNarr(); return; }
     if (q('#again')) { if (canAct() && U.lastRival.length) replay(); return; }
     if ((b = q('[data-speed]'))) { try { localStorage.setItem('tt_speed', b.dataset.speed); } catch (e) { } menuRender(); return; }
     if (TT_FG.click(q)) return;

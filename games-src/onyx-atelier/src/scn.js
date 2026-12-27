@@ -74,7 +74,7 @@
   function ovl(a, b) { return a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }
   function learnTo(key) { window.AIDELAY = 0; var t = document.getElementById('title'); if (t) t.hidden = true; OTUT.start();
     var c = document.getElementById('coach'); if (c) c.setAttribute('data-gx-skip', '');   // the floating guide window is judged by the checks below, not the generic cover check
-    var i = 0; return (function step() { if (OTUT.steps[OTUT.stepNo()].key === key || i++ > 12) return wait(300); OTUT.next(); return wait(250).then(step); })(); }
+    var i = 0; return (function step() { if (OTUT.steps[OTUT.stepNo()].key === key || i++ > 30) return wait(300); OTUT.next(); return wait(250).then(step); })(); }
   GXS.add({
     id: 'oa-guide-panels', name: 'Guide steps aside for Rules, Menu and Log', ask: 'With the guide up, can you read and close every panel?', seed: 1, when: booted,
     setup: function () { return learnTo('take'); },

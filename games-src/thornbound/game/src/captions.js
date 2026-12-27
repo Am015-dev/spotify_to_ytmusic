@@ -14,7 +14,7 @@ function capWhole(it){try{const x=plain(String(it&&it.text||'')),m=it&&it.m||{};
   if((a=x.match(/^(.+?)(?:'s|\u2019s)? ([^'\u2019]+?)(?: \([^)]*\))? (?:goes|moves) to the (Lost|Discard) Pile/))&&!/eliminat|under/i.test(x))return (a[1]==='Your'?'Your':nm(a[1])+'\u2019s')+' '+a[2]+' leaves for the '+a[3]+' Pile.';
 }catch(e){}return null}
 // the reason a card left a Clash, said before the result
-function elimWhyLine(ev){try{const e=(ev.elims||[]).find(x=>x.k==='elim');if(!e)return '';const id=e.ids[0],s=(id/100)|0,who=(s===vs()?'Your ':sideName(s)+'\u2019s ')+TB.cardName(G,id),more=ev.elims.filter(x=>x.k==='elim').length-1,tail=more>0?' (+'+more+' more)':'';
+function elimWhyLine(ev){try{const all=(ev.elims||[]).filter(x=>x.k==='elim'),e=all.find(x=>((x.ids[0]/100)|0)===vs())||all[0];if(!e)return '';const id=e.ids[0],s=(id/100)|0,who=(s===vs()?'Your ':sideName(s)+'\u2019s ')+TB.cardName(G,id),more=ev.elims.filter(x=>x.k==='elim').length-1,tail=more>0?' (+'+more+' more)':'';
   const by=e.by&&e.by[0]!=null&&e.by[0]!==id?TB.cardName(G,e.by[0]):'';
   const why={Deadly:(by||'A Deadly card')+' is Deadly',drawback:'a rival '+(/Heir joins/.test(e.t||'')?'Heir':'Follower')+' is there','Blast Charge':'Blast Charge hits it','Night Blades':'its own Night Blades'}[e.why]||'it was eliminated';
   return who+' leaves: '+why+tail+'.'}catch(x){return ''}}

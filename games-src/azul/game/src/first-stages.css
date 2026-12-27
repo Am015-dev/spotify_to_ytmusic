@@ -1,0 +1,26 @@
+/* the first game in four stages (first-stages.js): stage chip in the top bar, cards, one ring, what is explained later is quieter */
+#bf .fg-chip{appearance:none;flex:0 1 auto;min-width:0;min-height:44px;margin:0 2px;padding:2px 8px;border:0;border-radius:10px;background:#fff1c8;color:#3a1a0a;font:700 14px/1.15 var(--ff);text-align:left;cursor:pointer}
+#bf .fg-chip b{font-weight:800;display:block;white-space:nowrap}#bf .fg-chip span{white-space:nowrap}
+html[data-fg] #bf .bf-sack{display:none}
+/* one text at a time, on two lines at most: what a touch told goes before the line */
+html[data-fg] #bf .bf-say{white-space:normal;line-height:1.18;text-align:center;font-size:15px;overflow:visible}html[data-fg] #bf .bf-say>span{overflow:visible;text-wrap:balance}
+html[data-fg] #bf .bf-sayw:has(.bf-did.help) .bf-say{display:none}html[data-fg] #bf .bf-did.help{font-size:15px!important}
+html[data-fg]:not(.bf-land) #bf .bf-flb{display:none}html[data-fg]:not(.bf-land) #bf .bf-chip:has(.pic)>b{display:none}
+html:is([data-fg="1"],[data-fg="2"]) #bf .rv-say{visibility:hidden}
+#bf .fg-undo{appearance:none;flex:none;min-width:44px;height:44px;padding:0 10px;border:0;border-radius:12px;background:#fff1c8;color:#3a1a0a;font:800 15px var(--ff);cursor:pointer}
+#bf .fg-lit{outline:4px solid #ffb400;outline-offset:1px;border-radius:10px}
+html[data-fg="1"] #bf .bf-floor:not(.ok,.fg-lit),html:is([data-fg="1"],[data-fg="2"]) #bf :is([data-k="sun"],.bf-sunlbl):not(.up,.fg-lit){opacity:.6}
+.fg-ov{position:absolute;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,14,36,.55)}
+#bf .fg-card{width:min(440px,100%);padding:18px;outline:none}#bf .fg-card h2{margin:0 0 10px;font:700 25px/1.15 var(--ff-h);color:#23407a;text-wrap:balance}
+#bf .fg-card ul{margin:0;padding:0 0 0 20px}#bf .fg-card li{margin:0 0 8px;font:600 17px/1.32 var(--ff)}#bf .fg-card p{margin:10px 0 0;font:600 17px/1.32 var(--ff)}
+#bf .fg-card .fg-goal{padding:10px 12px;border-radius:10px;background:#f6dc93}#bf .fg-card .fg-note{font-size:15px;color:#5a3a1c}
+#bf .fg-pic{float:right;margin:0 6px 6px 14px}#bf .fg-pic svg{display:block;overflow:visible;width:92px;height:92px}#bf .fg-pic.wall svg{width:148px;height:148px}
+#bf .fg-acts{clear:both;display:flex;gap:10px;padding-top:16px}#bf .fg-acts .bf-go.ghost{flex:0 1 auto;padding:0 16px}
+#bf .fg-why{display:block;font:600 14px/1.2 var(--ff);color:#5a3a1c}
+#bf .bf-go:focus-visible,#bf .fg-chip:focus-visible,#bf .fg-undo:focus-visible{outline:3px solid #23407a;outline-offset:2px}
+@media (min-width:1024px){html.bf.bf-wide[data-fg] #bf .bf-say{font-size:20px}html[data-fg] #bf .bf-did.help{font-size:19px!important}#bf .fg-chip{font-size:18px;padding:4px 14px}#bf .fg-chip b{display:inline}#bf .fg-undo{height:52px;font-size:18px;padding:0 16px}
+ #bf .fg-card{width:min(600px,100%);max-width:600px;padding:26px 30px}#bf .fg-card h2{font-size:32px}#bf .fg-card :is(li,p){font-size:20px}#bf .fg-card .fg-note{font-size:17px}#bf .fg-pic svg{width:130px;height:130px}#bf .fg-pic.wall svg{width:210px;height:210px}#bf .fg-why{font-size:15px}}
+html[data-fg] #bf .bf-sayw:has(.bf-say>span:last-child:empty):not(:has(.bf-did)){visibility:hidden}
+html[data-fg] #bf .bf-did:not(.help){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-fg]:not(.bf-land) #bf .bf-chip:has(em)>i:not(.pic){display:none}
+html[data-fg]:not(.bf-land) #bf .bf-chip:has(.pic){flex:0 0 auto}html[data-fg]:not(.bf-land) #bf .bf-chip:not(:has(.pic))>i:first-child{display:none}

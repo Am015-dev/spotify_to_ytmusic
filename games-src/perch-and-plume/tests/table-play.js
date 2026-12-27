@@ -24,7 +24,7 @@ const LIMIT = +(process.env.LIMIT || 95) * 1000, bad = {}, note = (k, m) => { (b
   };
   const read = async k => { await p.waitForSelector('.gxs-go', { timeout: 6000 }).catch(() => note('no story', k)); for (let i = 0; i < 40 && await p.$('.gxs-go'); i++) { await p.waitForTimeout(60); if (i === 1) await shot('stage-' + k); await tap('.gxs-go'); await p.waitForTimeout(60); } if (await p.$('.gxs-go')) note('stage does not end', k); await p.waitForTimeout(150); };
   await shot('title');
-  if (what === 'first') { await tap('[data-t="first"]'); await p.waitForTimeout(350); await shot('aim'); await tap('[data-a="aimgo"]'); }
+  if (what === 'first') { await tap('[data-t="first"]'); await p.waitForTimeout(350); await shot('fg-open1'); await tap('#fgcard [data-fg="go"]'); await p.waitForTimeout(150); await shot('aim'); await tap('[data-a="aimgo"]'); }
   else if (/^stop/.test(what)) {   // stop7: the journey from the map to the result card; every tap a finger, the stage read to its end
     const n = +what.slice(4); await p.evaluate(n => { const ch = {}; CAMPAIGN.chapters.slice(0, n - 1).forEach(q => { ch[q.id] = { beaten: true, stars: 2, tries: 1, losses: 0 }; }); localStorage.setItem('gns-campaign-perch-and-plume', JSON.stringify({ v: 1, road: 1, level: 'easy', ch, unlocked: [], last: null })); GXC.load(); }, n);
     await tap('[data-t="story"]'); await p.waitForTimeout(500); await shot('map'); await tap('.gxj-call .gxj-go'); await p.waitForTimeout(400); await shot('card'); await tap('.gxj-row .gxj-go'); await read('before');
@@ -34,6 +34,7 @@ const LIMIT = +(process.env.LIMIT || 95) * 1000, bad = {}, note = (k, m) => { (b
   while (Date.now() - t0 < LIMIT) {
     const st = await p.evaluate(() => {
       const vis = s => { const e = document.querySelector(s); return !!e && !e.hidden && e.getBoundingClientRect().width > 0; }, R = s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(); };
+      const fg = document.getElementById('fgcard'); if (fg) return { k: 'card', id: fg.dataset.card, say: fg.innerText.replace(/\n+/g, ' | '), bar: document.getElementById('rnd').textContent };
       if (vis('#result')) return { k: 'result' }; if (vis('#pass')) return { k: 'tap', s: '#passgo' }; if (vis('#setup') && document.getElementById('keepgo')) return { k: 'tap', s: '#keepgo', n: 'keepgo' };
       if (!G || G.phase !== 'play') return { k: 'wait' };
       const o = { box: ['#mat', '#line', '#hand', '#mine', '#rvl', '#shop', '#fdr'].map(s => s + ' ' + R(s)).join(' '), hand: UI.V ? null : (UI.ord[UI.view] || []).slice(), view: UI.view, page: document.documentElement.scrollWidth > innerWidth || scrollY > 0, busy: UI.busy, sig: JSON.stringify([G.q, UI.sel, UI.gsDie, G.pl[UI.view], G.feeder]), need: UI.need, rv: UI.rvOn, cube: !!UI.cube, turn: G.turn, round: G.round };
@@ -61,6 +62,7 @@ const LIMIT = +(process.env.LIMIT || 95) * 1000, bad = {}, note = (k, m) => { (b
       if (m.t === 'pick' || m.t === 'pickb') return S(`#pick ${J(m)}`, m.t);
       return S(`#line ${J(m)}`, m.t);
     });
+    if (st.k === 'card') { await shot('fg-' + st.id); console.log('  card ' + st.id + ' [' + st.bar + '] ' + st.say); await tap('#fgcard [data-fg="go"]'); await p.waitForTimeout(150); continue; }
     if (st.k === 'result') { await p.waitForTimeout(300); await shot('result'); done = true; if (/^stop/.test(what)) { const won = await p.evaluate(() => campIsWon(G, UI.camp)); await tap('#again'); await read('after'); await p.waitForSelector('.gxj-card', { timeout: 6000 }).catch(() => note('no result card', what)); await p.waitForTimeout(300); await shot('done'); const t = await p.textContent('.gxj-card').catch(() => ''); if (!(won ? /Stop \d+ done/ : /Not this time/).test(t)) note('result card', t.slice(0, 80)); console.log(what + (won ? ' won' : ' lost')); } break; }
     if (st.page) note('page scrolls', 'yes'); if (st.cut) note('line cut', st.cut);
     if (st.box) { if (base && base !== st.box) note('moved', base + '  ->  ' + st.box); base = st.box; }

@@ -28,7 +28,7 @@ function musicSlot() {
 }
 function musicSync() { if (MUS_ON) try { GXMUS.sync(); } catch (e) { } }
 // ---------------- help kit: first-time bubbles per phase + the hint bulb (from the computer's own choice)
-function panelUp() { var m = document.querySelector('.gxc'); return !!((window.GX && GX.open) || (m && !m.hidden) || !$('#title').hidden || !$('#setup').hidden || !$('#result').hidden || !$('#pass').hidden || !$('#pop').hidden); }
+function panelUp() { if (FG.up()) return true; var m = document.querySelector('.gxc'); return !!((window.GX && GX.open) || (m && !m.hidden) || !$('#title').hidden || !$('#setup').hidden || !$('#result').hidden || !$('#pass').hidden || !$('#pop').hidden); }
 // live chapter goal: always visible during a story chapter, with the count and a tick once met
 var GOAL_LABEL = { forest: 'Forest birds', eggs: 'Eggs', birds: 'Birds played', goals: 'Round-goal points', bonus: 'Bonus points', score: 'Score', margin: 'Lead over the best rival' };
 function campGoalLive(g, def) {
