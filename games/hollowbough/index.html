@@ -16515,7 +16515,7 @@ GXR.init({ key: 'hollowbough', title: 'How to play', pages: PAGES, drawer: 'rule
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'fb55973d3eeb82d2eba370ecec2eb8b1', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'b2837fe2bfac78245e8d5a571193e68e', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
@@ -16726,6 +16726,17 @@ GXR.init({ key: 'hollowbough', title: 'How to play', pages: PAGES, drawer: 'rule
     window.GXDEV = { queue: queue, note: startNote, list: openList, freeze: freeze, render: render };
   }
   if (D.body) boot(); else D.addEventListener('DOMContentLoaded', boot);
+})();
+
+</script>
+<script>
+/* ?look=3d: the places as a small living glade in 3D (trial, off by default). This little piece is all that every player loads:
+   it fetches models/look3d.js (three + glade3d.js, joined by build.py) only when the address asks for it.
+   No WebGL, or the file does not come: today's table stays as it is. */
+(function () { 'use strict';
+  if (new URLSearchParams(location.search).get('look') !== '3d') return;
+  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
+  var s = document.createElement('script'); s.src = 'models/look3d.js'; s.async = true; document.head.appendChild(s);
 })();
 
 </script>

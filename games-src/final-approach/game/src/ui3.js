@@ -135,5 +135,6 @@ function onEnd() {
   if (UI.overShown) return; UI.overShown = true; const ff = tutGame(); if (!ff) clearSave(); hideRecap();   // no round card over the ending picture
   const win = G.result.win; try { if (win && !ff) { UI.won[G.sid] = 1; savePrefs(); } snd(win ? 'win' : 'lose'); } catch (e) { }
   const fin = () => { if (ff) { if (tutGame() && G.result) ffEnd(); } else if (typeof campOn === 'function' && campOn()) campFinish(); else showEndBoard(); };
+  if (window.FA3 && FA3.end(win, fin)) return;
   if (typeof pxEnd === 'function' && ANIM && typeof PX !== 'undefined' && PX.on) { pxEnd(win, fin); } else setTimeout(fin, ANIM ? 500 : 0);
 }
