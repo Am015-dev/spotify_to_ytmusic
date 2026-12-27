@@ -42,6 +42,7 @@ B.GEAR = [
   loot('shackles', 'Two Curtain Hooks', 'Instead of a blow, once: on a monster next to you. From now on it loses 1 whenever it vanishes and stands elsewhere.', 0, { when: 'hero', fx: 'hooks', use: 1 })
 ];
 B.GEAR = B.GEAR.concat([['cat', 'The Baker\'s Cat'], ['stew', 'A Bowl of Cabbage Stew'], ['mirror', 'A Hand Mirror'], ['portrait', 'Portrait of Somebody\'s Aunt'], ['skull', 'The Skull from the Shelf'], ['lantern', 'A Paper Lantern']].map(function (q) { return loot(q[0], q[1], 'On Patch\'s tile, instead of a blow: show it to him. Three things calm him, three make him rage, and then all there lose 1.', 0, { when: 'hero', fx: 'show', stay: 1, gift: 1 }); }));
+B.GEAR.push(loot('icon', 'The Little Sun Behind the Lamp', 'Once: every hero heals 2, or one hero heals everything.', 0, { when: 'hero', fx: 'icon' }));   // comes with the lamp of the chapel
 B.GEAR.forEach(function (i) { i.gear = 1; D.ITEM[i.id] = i; D.E[i.id] = { id: i.id, k: 'thing', nm: i.nm, txt: 'End a move next to it: it is yours.', box: 'b' }; }); D.E.qwater = { id: 'qwater', k: 'thing', nm: 'Bottle from the Font', txt: 'End a move next to it: it is yours.', box: 'b' };
 B.ITEMS.concat(B.LUCK).forEach(function (i) { D.ITEM[i.id] = i; });
 B.SHARED = [['charm', 3], ['picks', 1]];
@@ -163,7 +164,7 @@ B.ROADS = {
   chapel: { pub: 2, nm: 'The Lamp in the Chapel', where: 'The old chapel', goal: 'Find the chapel. Beat all who stand there and take the lamp.', rule: ['They hear you', 'In the chapel a monster waits for each hero. From then on every turn brings an encounter.'], laid: HALLS, tile: 'q05', at: [9, 12], win: 'fetch', late: 1,
     before: ['Father Quill has kept one lamp burning for forty years.', 'Last night somebody carried it up to the castle.'], after: 'The lamp stands in the village again, and for one night nobody bolts the door.', lost: 'The chapel is dark now, and it hums.',
     says: { teller: 'quill', in: ['quill', 'It is only a small lamp. But they cannot bear it.'], mid: ['hero', 'Candle wax, and somebody has scratched it off.'], place: ['hero', 'There it burns. And they all sit around it, very angry.'], thing: ['hero', 'Warm! Come, home with it.'] } },
-  machine: { pub: 3, nm: 'Doctor Thimble\'s Machine', where: 'The laboratory', goal: 'Find the laboratory. Beat Doctor Thimble and break his machine.', rule: ['He has made it cheap', 'Buying off an encounter costs 1 experience. At a white arrow you may give a treasure for a new power card.'], tile: 'q06', at: [9, 13], win: 'room', foe: 'thimble', buy: 1, deal: 1,
+  machine: { pub: 3, nm: 'Doctor Thimble\'s Machine', where: 'The laboratory', goal: 'Find the laboratory. Beat Doctor Thimble and break his machine.', rule: ['Wild magic', 'Buying off an encounter costs the active hero 1 hit point. At a white arrow you may give a treasure for a new power card.'], tile: 'q06', at: [9, 13], win: 'room', foe: 'thimble', sting: 1, deal: 1,
     before: ['Three village clocks have stopped, and the smith\'s bellows breathe by themselves.', 'Doctor Thimble needed parts.'], after: 'The clocks go again. All of them backwards, but they go.', lost: 'Behind you something draws its first breath.',
     says: { teller: 'wenna', in: ['wenna', 'He was such a quiet lodger. He only took the spoons.'], mid: ['hero', 'My spoon! With my name on it!'], place: ['thimble', 'Do not touch anything! Touch THAT, and hold it.'] } },
   robbing: { pub: 4, nm: 'Robbing the Host', where: 'The whole castle', goal: 'Carry 12 treasures out by the stairs.', rule: ['Before sunset', 'Every white arrow moves the sun. After the seventh every turn brings an encounter. What is used up does not count. Who goes out early stays out, and what they carry counts.'], win: 'haul', n: 12, sun: 7,
@@ -210,7 +211,7 @@ Object.assign(B.ROADS, {
     says: { teller: 'quill', in: ['quill', 'Every skull down there is a stitch for him. Choose your way well.'], mid: ['hero', 'I hear a sewing machine.'], half: ['hero', 'It hums. He is nearly done.'], place: ['caller', 'Too early! I have one more arm to do.'] } }
 });
 Object.keys(B.ROADS).sort(function (a, b) { return B.ROADS[a].pub - B.ROADS[b].pub; }).forEach(function (k, i) { var A = B.ROADS[k]; A.box = 'b'; A.no = i + 1; D.ADV[k] = A; });
-B.STOPS = Object.keys(B.ROADS).filter(function (k) { return k !== 'friend'; }).sort(function (a, b) { return B.ROADS[a].pub - B.ROADS[b].pub; });   // in the order of the book. 'friend' is not offered: what its six reaction tokens show is not known (old saves still play it)
+B.STOPS = Object.keys(B.ROADS).sort(function (a, b) { return B.ROADS[a].pub - B.ROADS[b].pub; });   // in the order of the book
 D.FOLK.quill = 'Father Quill'; D.FOLK.wenna = 'Wenna, the innkeeper'; D.FOLK.kasper = 'Kasper';
 D.B = B; if (typeof module !== 'undefined' && typeof require !== 'undefined') module.exports = D;
 })(typeof window !== 'undefined' ? window : globalThis);

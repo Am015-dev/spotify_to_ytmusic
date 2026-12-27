@@ -1,0 +1,31 @@
+# Ours against the printed piece (adventure books of both boxes, all 15 villain cards, photos)
+
+Fixed, box A:
+| key | was | printed |
+|---|---|---|
+| caller (shaman), lightning | no push | hero moved 1 tile along the arrow |
+| maw, tongue | 2 damage | 1 damage |
+| statue | 10 hit points, cracks at 4 left | 6, then turns over with 10 more (overflow lost) |
+| adventure 2 | second trio card replaced by another monster | discarded, no new draw |
+| adventure 3 | satchel taken any time | at the end of a hero phase |
+| adventure 6, 13 | either gate | always the first chamber entrance |
+| adventure 7, 11, the Kettle chamber | way out laid for us | the player picks the open chamber edge |
+| adventure 9 | the crown gave nothing | a treasure card comes with it |
+| adventure 11, dragon breath, gates flare | among the top 3 | among the top 4 (3 drawn, 1 shuffled in) |
+| adventure 13 | Old Guard anywhere; a lost chamber replayed | Old Guard above the last four; on to the next chamber |
+| map boons | edge chosen for us | the player picks it |
+
+Fixed, box B:
+| key | was | printed |
+|---|---|---|
+| adventure 3 | buying an encounter off cost 1 experience | costs 5 as always, and the active hero loses 1 |
+| adventure 9 | the farthest group always crept | the player picks it |
+| adventure 11 | not offered | offered; 3 calm, 3 rage |
+| adventure 2 | the lamp alone | the sun treasure comes with it |
+| peeked monsters and encounters, quiet minute, coach ticket, sleeping monster, kept treasure, shaken condition | chosen for the player | the player chooses (a companion still takes the sensible one) |
+
+Still not as printed:
+- "Quiet minute" on the monster pile: the next monster card drawn brings no monster (as printed); the card does not lie visibly on the pile.
+- Adventure 11 of box A is not offered as a sequel (one surge) after a lost 10.
+- The 5 heroes of box B and their 50 powers: all facts in b.json, not built.
+- 3 treasures of box B used only by the extra adventures; 6 extra adventures: no source.
