@@ -135,6 +135,8 @@ R.update=function(dt,t){if(!R.svg)return;waveShare();const calm=typeof calmMotio
   // two junks waiting on one square stand apart, so neither hides the other
   const at=[];for(const id in S.ships){const s=S.ships[id];if(s.node&&s.alive&&!s.moving)at.push(s);s.dx=s.dy=0}
   for(let i=0;i<at.length;i++)for(let j=i+1;j<at.length;j++){const a=at[i],b=at[j],ax=a.x+Math.cos(a.h)*AHEAD,ay=a.z+Math.sin(a.h)*AHEAD,x=b.x+Math.cos(b.h)*AHEAD-ax,y=b.z+Math.sin(b.h)*AHEAD-ay,d=Math.hypot(x,y);if(d<.6){const k=(.6-d)/2,u=d>.02?x/d:1,v=d>.02?y/d:0;a.dx-=u*k;a.dy-=v*k;b.dx+=u*k;b.dy+=v*k}}
+  // the flat chart lies unseen under the 3D sea: nothing to repaint
+  if(window.SEA3D&&SEA3D.on)return;
   const front=S.ghost&&UI.route&&UI.sel?'s'+UI.sel.s:'';   // the junk that waits on the tile I hold steps back, so the start of its line is in view
   for(const id in S.ships){const s=S.ships[id];if(!s.node)continue;const ah=id===front?-.12:AHEAD;const gone=!s.alive&&s.sink>=1;s.node.style.display=gone?'none':'';if(gone)continue;
     const bob=calm?0:Math.sin(t*1.7+s.phase)*.012,x=s.x+s.dx+Math.cos(s.h)*ah,y=s.z+s.dy+Math.sin(s.h)*ah+bob-s.y*.5+s.sink*.14,k=Math.max(.01,s.scale*(1-s.sink*.5))*.86;
