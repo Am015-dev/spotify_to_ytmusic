@@ -172,6 +172,7 @@ function aiRollEvo(p){const c=counts();const s=scoreDice(p,G.dice);
     if(EVO[e].plus&&s.dmg>=1&&s.targets.length||e===168&&s.targets.length)return k;if(e===134&&c['1']===2)return k;if(e===81&&c.H>=2&&canHealDice(p)&&maxhp(p)-p.hp>c.H)return k;
     if(e===617&&c.H===3)return k;
     if(e===618&&c.E===3&&G.market.length)return k;
+    if(e===277&&c.C>0)return k;
     if(e===54&&!canHealDice(p)&&c.H>=2&&s.targets.length)return k}
   return -1}
 function aiEvoToPlay(p){for(let k=0;k<p.hand.length;k++){if(!evoUsable(p,k))continue;const e=p.hand[k],E=EVO[e];

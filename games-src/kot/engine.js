@@ -391,8 +391,9 @@ function clawStep(p,R,done){const c=R.c,inT=R.inT;let claws=c.C*(G.tf.tiger?2:1)
   if(G.tf.exotic){G.tf.exotic=false;if(c.C>=3){p.en+=2;G.tf.exoHit=true;cov('evo:26:win')}else{hitSync(p,2,null,'fx');cov('evo:26:lose')}}
   if(rolled&&has(p,'alpha')){gainVP(p,has(p,'alpha'));cov('card:alpha')}
   G.tf.clawsRolled=c.C;
-  let tg=[];if(amt>0&&G.tf.selfharm){tg=[p];cov('evo:212:self')}else if(amt>0&&G.tf.jealous!==undefined){tg=P(G.tf.jealous).alive?[P(G.tf.jealous)]:[]}else if(amt>0){if(H&&P(H.t).alive&&H.t!==p.i){tg=[P(H.t)];cov('kw:Hunter:target')}else if(has(p,'nova')){tg=others(p);cov('card:nova')}else if(G.tf.roar){tg=others(p);cov('evo:277:all')}else tg=inT?others(p).filter(q=>!inCity(q.i)):others(p).filter(q=>inCity(q.i));
+  let tg=[];if(amt>0&&G.tf.selfharm){tg=[p];cov('evo:212:self')}else if(amt>0&&G.tf.jealous!==undefined){tg=P(G.tf.jealous).alive?[P(G.tf.jealous)]:[]}else if(amt>0){if(H&&P(H.t).alive&&H.t!==p.i){tg=[P(H.t)];cov('kw:Hunter:target')}else if(has(p,'nova')){tg=others(p);cov('card:nova')}else tg=inT?others(p).filter(q=>!inCity(q.i)):others(p).filter(q=>inCity(q.i));
     if(G.evoOn&&hasE(p,273)){for(const j of neighbours(p.i))if(!tg.includes(P(j)))tg.push(P(j));cov('evo:273')}}
+  if(G.tf.roar&&rolled){others(p).forEach(q=>hitSync(q,1,p,'fx'));cov('evo:277:all');R.out.push('every other monster loses 1♥')}
   const items=tg.map(q=>({q,a:amt,src:p,kind:q===p?'fx':'claw'}));
   if(rolled&&has(p,'scorch'))for(const j of neighbours(p.i)){items.push({q:P(j),a:has(p,'scorch'),src:p,kind:'fx',fire:true});cov('card:scorch')}
   if(!items.length){if(c.C||amt)R.out.push('claws hit nobody');done();return}

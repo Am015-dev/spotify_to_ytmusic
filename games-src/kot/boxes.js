@@ -124,10 +124,10 @@ function boxRx(q,a,src,kind,o){if(has(q,'or_elec')&&q.en>=1)o.push({k:'elec',l:'
   if(inHand(q,154)>=0&&q.form==='b'&&a>1)o.push({k:'shell',l:`Play ${evoName(154)}`,d:'Lose only 1 heart this turn, then rampage on all fours.'});
   if(inHand(q,127)>=0&&inCity(q.i)&&(q.hp-a===1||q.hp-a===2))o.push({k:'dream',l:`Play ${evoName(127)}`,d:'Lose nothing. Everyone else loses 2 hearts.'});
   if((inHand(q,128)>=0||G.tf.naga&&G.tf.naga[q.i])&&q.en>=1)o.push({k:'eld',l:`Pay ${Math.min(a,q.en)} energy: gain hearts instead`,d:evoName(128)})}
-function boxLost(q,src,lost,kind){lateLost(q,src,lost,kind);if(has(q,'gf_mirror')&&kind!=='mir'){cov('card:gf_mirror');applyLoss(src,has(q,'gf_mirror'),q,'mir',null)}
+function boxLost(q,src,lost,kind){lateLost(q,src,lost,kind);if(hasE(q,165)){loseVP(src,1);cov('evo:165')}if(has(q,'gf_mirror')&&kind!=='mir'){cov('card:gf_mirror');applyLoss(src,has(q,'gf_mirror'),q,'mir',null)}
   if(kind!=='claw')return;
   if(has(q,'lt_swap'))later(next=>{if(!q.alive||q.hp<2||!src.alive){next();return}ask(q.i,CARDS.lt_swap.n,`Lose 1 more heart to make ${mname(src)} lose 1 heart?`,[{k:'y',l:'Trade blows'},{k:'n',l:'No'}],()=>src.hp<=1||q.hp>=7?'y':'n',k=>{if(k==='y'){cov('card:lt_swap');q.hp--;fx(q.i,'-1♥','hurt');hitSync(src,1,q,'fx');flushHits(()=>{deaths();next()})}else next()})});
-  if(hasE(src,85)){loseVP(q,1);cov('evo:85')}if(hasE(q,165)){loseVP(src,1);cov('evo:165')}if(hasE(q,135)&&inCity(q.i)){gainE(q,1);cov('evo:135')}
+  if(hasE(src,85)){loseVP(q,1);cov('evo:85')}if(hasE(q,135)&&inCity(q.i)){gainE(q,1);cov('evo:135')}
   if(G.beau&&G.beau.h===q.i){G.beau.h=src.i;cov('beau:move');lg(src.i,`${mname(src)} takes the Darling from ${mname(q)}.`)}}
 function drill(src,q,cb){const go=k=>{if(k==='p'){loseE(q,1);gainE(src,1);cb(0)}else cb(1);cov('evo:93')};if(q.en<1){go('t');return}
   ask(q.i,evoName(93),`${mname(src)} drills: give it 1 energy, or lose 1 extra heart?`,[{k:'p',l:'Give 1 energy'},{k:'t',l:'Lose 1 extra heart'}],()=>q.en>=3||q.hp<=5?'p':'t',go)}
@@ -228,7 +228,7 @@ function toyPick(p,done){if(!G.market.length||p.tok.toy){done();return}ask(p.i,e
   c=>{G.market[G.market.indexOf(c)]=null;G.limbo=(G.limbo||[]).concat([c]);p.tok.toy=c;refill();lg(p.i,`${mname(p)} keeps ${CN(c)} for itself.`);done()})}
 
 /* ---- playing a secret power ---- */
-function boxUsable(p,e){const t=G.tf;switch(e){case 87:return !!(t.hpGot&&t.hpGot[p.i]);case 94:return !!(t.enGot&&t.enGot[p.i]);case 153:case 154:return p.form==='b';case 157:return p.form==='a'&&(t.lost[p.i]||0)>0;case 163:return G.market.length>0;case 241:case 245:case 254:case 262:case 268:return lateUsable(p,e);case 227:return G.phase==='roll'&&p===cur()&&!G.dice.some(d=>d.f==='C'||d.f==='C2');case 166:return others(p).some(q=>q.vp>p.vp);case 198:return G.phase==='buy'&&t.boughtKeep===p.i;case 211:case 212:case 214:case 216:return false}}
+function boxUsable(p,e){const t=G.tf;switch(e){case 87:return !!(t.hpGot&&t.hpGot[p.i]);case 94:return !!(t.enGot&&t.enGot[p.i]);case 153:case 154:return p.form==='b';case 157:return p.form==='a'&&(t.lost[p.i]||0)>0;case 163:return G.market.length>0;case 241:case 245:case 254:case 262:case 268:case 277:case 282:case 284:case 287:case 295:return lateUsable(p,e);case 227:return G.phase==='roll'&&p===cur()&&!G.dice.some(d=>d.f==='C'||d.f==='C2');case 166:return others(p).some(q=>q.vp>p.vp);case 198:return G.phase==='buy'&&t.boughtKeep===p.i;case 211:case 212:case 214:case 216:return false}}
 /* returns true when it calls done itself */
 function boxPlay(p,e,done){const E=EVO[e],oth=others(p),F=E.fx;
   if(F){if(F.h)heal(p,F.h);if(F.e)gainE(p,F.e);if(F.v>0)gainVP(p,F.v);if(F.v<0)loseVP(p,-F.v);oth.forEach(q=>{if(F.oe)gainE(q,F.oe);if(F.ov)loseVP(q,-F.ov)});return false}

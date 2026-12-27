@@ -1,0 +1,408 @@
+{
+ "box": "Video game gift monster and four more monsters: all five were already in the game",
+ "already_in": "hatchling = Emberling (161-168, switch m8); lawman lizard 271-278, sea captain 281-288, city robot 291-298, giant shark 301-308 (switch m11)",
+ "monsters": {
+  "hatchling": "the gift monster of the video game edition",
+  "lawman lizard": "monster of the second city box",
+  "sea captain": "monster of the second city box",
+  "city robot": "monster of the second city box",
+  "giant shark": "extra monster of the second city box"
+ },
+ "boards": "Every one of the five uses the ordinary monster board: hearts start 10 (top 10), stars start 0 (win at 20); no own board power. Their powers are only their 8 secret cards, played with the ordinary secret power rules (content of switch m11).",
+ "source": {
+  "kind": "photo of the printed cards: card sheets in a workshop mod",
+  "mod": "1202229096"
+ },
+ "cards": [
+  {
+   "id": 301,
+   "monster": "hatchling",
+   "name": "Keepsake",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Take one of the three face-up power cards and put it under this card: only you may buy it. Once you buy it, reserve another one.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 302,
+   "monster": "hatchling",
+   "name": "Too Sweet to Hit",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "A monster whose claws or cards wound you loses 1 star.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 303,
+   "monster": "hatchling",
+   "name": "Growth Spurt",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "If you roll no heart, gain 1 heart.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 304,
+   "monster": "hatchling",
+   "name": "Little Tail",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Once per turn you may change two of your dice to 1.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 305,
+   "monster": "hatchling",
+   "name": "So Little",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "When a monster wounds you, roll one die for each of its claws; if any shows a heart, you lose no hearts.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 306,
+   "monster": "hatchling",
+   "name": "Care for the Young",
+   "t": "T",
+   "w": "play",
+   "copies": 1,
+   "effect": "Every monster with more stars than you gives you 1 star.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 307,
+   "monster": "hatchling",
+   "name": "Overlooked",
+   "t": "T",
+   "w": "play",
+   "copies": 1,
+   "effect": "Add 2 claws to your roll.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 308,
+   "monster": "hatchling",
+   "name": "Tasty Bite",
+   "t": "T",
+   "w": "play",
+   "copies": 1,
+   "effect": "Gain 2 hearts and 1 energy.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 309,
+   "monster": "lawman lizard",
+   "name": "Big Lasso",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "You may roll one die fewer to make a monster leave the city.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 310,
+   "monster": "lawman lizard",
+   "name": "Single Star Badge",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Gain 1 extra star when you roll exactly one 1.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 311,
+   "monster": "lawman lizard",
+   "name": "Old Roar",
+   "t": "T",
+   "w": "play",
+   "copies": 1,
+   "effect": "When you roll a claw, all other monsters lose 1 heart. (Card shows heart icon without a number: 1 is our reading.)",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 312,
+   "monster": "lawman lizard",
+   "name": "Sworn Helper",
+   "t": "T",
+   "w": "play",
+   "copies": 1,
+   "effect": "Play when another monster's claws would take hearts from you: gain 1 star instead of losing the hearts.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 313,
+   "monster": "lawman lizard",
+   "name": "Quick Draw",
+   "t": "T",
+   "w": "play",
+   "copies": 1,
+   "effect": "Play when another monster's claws would take hearts from you: roll 6 dice. With at least one claw you lose no hearts and that monster loses 1 heart for each claw rolled.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 314,
+   "monster": "lawman lizard",
+   "name": "Not Room for Two",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "At the start of your turn every other monster in the city loses 1 heart.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 315,
+   "monster": "lawman lizard",
+   "name": "Wanted Poster",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Give this card to a monster whose claws made you lose hearts. The next time it loses hearts from claws, the monster that wounded it takes 1 energy from the bank for each heart lost; then you gain 1 energy and take this card back.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 316,
+   "monster": "lawman lizard",
+   "name": "Short Arm of the Law",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Your claws always also wound your neighbours at the table.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 317,
+   "monster": "sea captain",
+   "name": "Curse of the Great Wreck",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "If your claws wound only one monster and it loses at least 2 hearts, the other monsters lose 1 heart.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 318,
+   "monster": "sea captain",
+   "name": "Wreck Anchor",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Give this to a monster your claws wound. When it must or wants to move, it has to spend 3 in any mix of energy and hearts; once paid, take the card back.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 319,
+   "monster": "sea captain",
+   "name": "Deep Shell",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Put 3 energy from the bank on this card. Take 1 off to lose 1 heart less. You may pay 3 energy to add 1 energy from the bank to the card.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 320,
+   "monster": "sea captain",
+   "name": "Backwash",
+   "t": "T",
+   "w": "play",
+   "copies": 1,
+   "effect": "Play after losing hearts to claws of a monster in the city: swap the places of that monster and another monster (may be you).",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 321,
+   "monster": "sea captain",
+   "name": "Hook and Throw Back",
+   "t": "T",
+   "w": "play",
+   "copies": 1,
+   "effect": "Play after resolving your dice, only if you are not in the city: the monster in the city loses 1 heart and leaves, then you take its place.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 322,
+   "monster": "sea captain",
+   "name": "Sea King's Mail",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "If you would lose exactly 2 hearts, you lose none.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 323,
+   "monster": "sea captain",
+   "name": "Out of the Limelight",
+   "t": "T",
+   "w": "play",
+   "copies": 1,
+   "effect": "In your turn, with at least 3 stars: lose 3 stars to gain 5 in any mix of energy and hearts.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 324,
+   "monster": "sea captain",
+   "name": "Starfish Cells",
+   "t": "T",
+   "w": "play",
+   "copies": 1,
+   "effect": "This turn each heart you roll heals 1 extra, and you may go above 10 up to 12 hearts.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 325,
+   "monster": "city robot",
+   "name": "Coil Booster",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "When you roll at least two energy, add a claw to your roll.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 326,
+   "monster": "city robot",
+   "name": "Cables Everywhere",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Each time any monster (you too) gains at least 2 energy at once, move one of that energy onto this card. Discard the card to take all its energy.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 327,
+   "monster": "city robot",
+   "name": "Centre Stage",
+   "t": "T",
+   "w": "play",
+   "copies": 1,
+   "effect": "Gain 1 energy for each star you gain this turn.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 328,
+   "monster": "city robot",
+   "name": "Stretching Arms",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Two or more 1s rolled: steal 1 star from the monster with most stars. Two or more 2s rolled: steal 1 heart from the monster with most hearts. You choose on a tie.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 329,
+   "monster": "city robot",
+   "name": "Silver Searchlight",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "You may add a 1 or a 2 to your roll.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 330,
+   "monster": "city robot",
+   "name": "Endless Cycle",
+   "t": "T",
+   "w": "play",
+   "copies": 1,
+   "effect": "Play before rolling. While rolling, each energy shown gives 1 energy at once and that die may be rolled again at no cost.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 331,
+   "monster": "city robot",
+   "name": "Does Not Compute",
+   "t": "T",
+   "w": "play",
+   "copies": 1,
+   "effect": "Play before rolling. Take 2 turns in a row; in each you roll only once.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 332,
+   "monster": "city robot",
+   "name": "Full Restart",
+   "t": "T",
+   "w": "play",
+   "copies": 1,
+   "effect": "Play before your turn starts: skip the turn, gain 3 hearts and 3 energy and draw a secret card.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 333,
+   "monster": "giant shark",
+   "name": "Money Lender",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "At the start of your turn you may give this card and 3 energy to a monster in the city. At the start of its turn it loses 1 heart unless it pays 6 energy; if it pays, take the card back.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 334,
+   "monster": "giant shark",
+   "name": "Golden Trident",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Once per turn you may change one of your 1s to a claw.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 335,
+   "monster": "giant shark",
+   "name": "Off-Beat Dancer",
+   "t": "T",
+   "w": "play",
+   "copies": 1,
+   "effect": "Gain 1 extra star for each 1 you roll.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 336,
+   "monster": "giant shark",
+   "name": "Pale Killer",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "Roll 1 extra die. You can no longer win with stars.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 337,
+   "monster": "giant shark",
+   "name": "Card Sharp",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "While buying power cards you may pay 2 energy to reveal 3 more; discard the extra ones at the end of your turn.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 338,
+   "monster": "giant shark",
+   "name": "The Boss",
+   "t": "P",
+   "w": "perm",
+   "copies": 1,
+   "effect": "When a monster in the city must lose hearts to your claws, you may name a price in energy. If it pays you, it loses no hearts but must leave the city.",
+   "source": "photo of the printed card (workshop mod)"
+  },
+  {
+   "id": 339,
+   "monster": "giant shark",
+   "name": "Ambush",
+   "t": "T",
+   "w": "play",
+   "copies": 2,
+   "effect": "When claws take hearts from you, you may discard this to draw a secret card. If it is the other copy of this card, reveal it: the monster that wounded you loses 3 hearts. Either way shuffle your discards back into your deck. At most one per turn.",
+   "source": "photo of the printed card (workshop mod)"
+  }
+ ]
+}

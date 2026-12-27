@@ -52,7 +52,16 @@ D();mine(273);S('G.city=1');R1(['C','1','1','2','2','3']);ok(273,all('hp'),J([10
 D();S('P(0).hand.push(274)');rand(C1);bite();ok(274,J([S('P(0).hp'),S('P(1).hp')]),J([10,4]));
 D();mine(275);R1(['1','E','E','H','H','2']);ok(275,S('P(0).vp'),2);
 D();mine(276);S('G.city=1');start();ok(276,S('P(1).hp'),9);
-D();faces(['C','E','E','1','2','3']);play(0,277);S('resolve()');ok(277,all('hp'),J([10,9,9,9]));
+D();faces(['C','C','E','1','2','3']);play(0,277);S('resolve()');ok(277,all('hp'),J([10,9,9,9]));
+D();S('P(0).hand.push(277)');faces(['E','E','E','1','2','3']);ok('277 needs a claw',S('evoUsable(P(0),0)'),false);
+/* printed limits: claws only, and the moment the card names */
+D();S('P(0).hand.push(271,274)');ok('271 274 not on card damage',S("hitOptions(P(0),1,P(1),'fx').length"),0);
+C();S('P(0).hand.push(288);G.city=1');S('P(0).human=false;hitSync(P(0),1,P(1),"fx");flushHits(()=>{});flushQ(()=>{})');ok('288 not on card damage',S('P(0).hand.length'),1);
+K();S('P(0).hand.push(301)');S('P(0).human=false;hitSync(P(0),1,P(1),"fx");flushHits(()=>{});flushQ(()=>{})');ok('301 not on card damage',S('P(0).hand.length'),1);
+C();S('P(0).hand.push(282)');faces(['E','E','E','1','2','3']);ok('282 needs 3 stars',S('evoUsable(P(0),0)'),false);
+C();S('P(0).hand.push(284);G.city=1');faces(['E','E','E','1','2','3']);ok('284 only after the dice',S('evoUsable(P(0),0)'),false);
+W();S('P(1).hand.push(295);G.phase="roll"');ok('295 own turn only',S('evoUsable(P(1),0)'),false);
+D();set(0,{evo:[165]});set(1,{vp:3});S('hitSync(P(0),1,P(1),"fx");flushHits(()=>{})');ok('165 card wounds too',S('P(1).vp'),2);
 D();mine(278);bite();S('G.active=2;hitSync(P(1),2,P(2),"claw");flushHits(()=>{})');ok(278,J([S('P(2).en'),S('P(0).en'),S('G.bounty')]),J([2,1,null]));
 C();mine(281);S('G.city=1');R1(['C','1','1','2','2','3']);ok('281 hung',S('G.anchor&&G.anchor.t'),1);set(1,{en:2});S('if(!inCity(1)){G.city=1;G.anchor={o:0,t:1}}leaveCity(P(1),"yield")');ok('281 paid',J([S('P(1).en'),S('G.anchor')]),J([0,null]));
 C();set(0,{vp:3,hp:8});play(0,282);ok(282,J([S('P(0).vp'),S('P(0).hp'),S('P(0).en')]),J([0,10,3]));

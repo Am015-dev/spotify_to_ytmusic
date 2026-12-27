@@ -50,13 +50,13 @@ Object.assign(EVO,{
  267:{n:'Fame Cannon',t:'P',w:'perm',x:'If you roll at least three claws, roll a die. 1: take a power card. 2: gain 1 star. 3: lose 1 heart. Claw: add a claw. Heart: draw a secret power. Energy: gain 2 energy.'},
  268:{n:'Clean Sweep',t:'T',w:'roll',x:'Play when you roll two 1s, two 2s and two 3s: gain 5 stars.'},
  /* Dustplate */
- 271:{n:'Stand-in',t:'T',w:'react',x:'Play when another monster would wound you: gain 1 star instead and lose no hearts.'},
+ 271:{n:'Stand-in',t:'T',w:'react',x:'Play when another monster\'s claws would wound you: gain 1 star instead and lose no hearts.'},
  272:{n:'Long Lasso',t:'P',w:'perm',x:'At the start of your turn you may roll 1 die fewer and make a monster yield the city.'},
  273:{n:'Short Arm of the Law',t:'P',w:'perm',x:'Your claws also wound the monsters on your left and right.'},
- 274:{n:'Quick Draw',t:'T',w:'react',x:'Play when another monster would wound you: roll 6 dice. With a claw you lose nothing, and the attacker loses 1 heart per claw.'},
+ 274:{n:'Quick Draw',t:'T',w:'react',x:'Play when another monster\'s claws would wound you: roll 6 dice. With a claw you lose nothing, and the attacker loses 1 heart per claw.'},
  275:{n:'Lone Badge',t:'P',w:'perm',x:'If you roll exactly one 1, gain 1 star.'},
  276:{n:'One Town, One Boss',t:'P',w:'perm',x:'At the start of your turn, every other monster in the city loses 1 heart.'},
- 277:{n:'Ancient Bellow',t:'T',w:'roll',x:'Play before resolving: your claws wound all other monsters.'},
+ 277:{n:'Ancient Bellow',t:'T',w:'roll',x:'Play when your dice show a claw: every other monster loses 1 heart when you resolve.'},
  278:{n:'Wanted Poster',t:'P',w:'perm',x:'A monster that claws you gets this poster. The next claws that wound it pay the attacker 1 energy per heart; you get 1 energy and the poster back.'},
  /* Inkskipper */
  281:{n:'Heavy Anchor',t:'P',w:'perm',x:'Hang it on a monster you wound. To enter or leave the city it must pay 3 in energy or hearts; then the anchor is yours again.'},
@@ -66,7 +66,7 @@ Object.assign(EVO,{
  285:{n:'Deep Shell',t:'P',w:'perm',x:'Put 3 energy on this card. Each one you take off stops 1 heart of loss. You may pay 3 energy to put 1 back.'},
  286:{n:'Tide King Mail',t:'P',w:'perm',x:'If you would lose exactly 2 hearts, you lose none.'},
  287:{n:'Starfish Blood',t:'T',w:'roll',x:'This turn each heart you roll heals 1 extra, past 10 and up to 12.'},
- 288:{n:'Haul Back',t:'T',w:'react',x:'Play after a monster in the city wounds you: it swaps places with another monster, you if you like.'},
+ 288:{n:'Haul Back',t:'T',w:'react',x:'Play after a monster in the city claws you: it swaps places with another monster, you if you like.'},
  /* Gridclaw */
  291:{n:'Power Grid',t:'P',w:'perm',x:'When any monster, you too, gains 2 or more energy at once, 1 of it goes on this card. Discard the card to take it all.'},
  292:{n:'Stretch Limbs',t:'P',w:'perm',x:'Two or more 1s: steal 1 star from the monster with the most. Two or more 2s: steal 1 heart from the healthiest.'},
@@ -77,15 +77,15 @@ Object.assign(EVO,{
  297:{n:'Bad Logic',t:'T',w:'start',x:'Play before rolling: take two turns in a row, each with a single roll.'},
  298:{n:'Coil Booster',t:'P',w:'perm',x:'If you roll at least two energy, add a claw.'},
  /* Loanjaw */
- 301:{n:'Ambush Bite',t:'T',w:'react',x:'When wounded you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn.'},
+ 301:{n:'Ambush Bite',t:'T',w:'react',x:'When claws wound you, you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn.'},
  302:{n:'Three-Point Fork',t:'P',w:'perm',x:'Once per turn you may turn a 1 into a claw.'},
  303:{n:'The Arrangement',t:'P',w:'perm',x:'When you claw a monster in the city you may name a price in energy. If it pays you, it loses no hearts but must yield.'},
  304:{n:'Loan With Teeth',t:'P',w:'perm',x:'At the start of your turn you may lend 3 energy and this card to a monster in the city. Each of its turns it pays you 6 energy or loses 1 heart; paying returns the card.'},
- 305:{n:'Ambush Bite',t:'T',w:'react',x:'When wounded you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn.'},
+ 305:{n:'Ambush Bite',t:'T',w:'react',x:'When claws wound you, you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn.'},
  306:{n:'Pale Reaper',t:'P',w:'perm',x:'Roll 1 extra die. You cannot win with stars.'},
  307:{n:'Off-Beat Dancer',t:'T',w:'roll',x:'Each 1 you roll this turn gains 1 extra star.'},
  308:{n:'Card Shark',t:'P',w:'perm',x:'In your buy step you may pay 2 energy to turn up 3 more cards for you. Those you leave are discarded at the end of the turn.'}});
-Object.assign(EVOG,{271:'A star instead of a wound',272:'1 die fewer to clear the city',273:'Your claws also hit your neighbours',274:'6 dice: claws turn the hit back',275:'Exactly one 1: +1 ★',276:'City monsters lose 1 ♥ each your turn',277:'Claws hit everyone',278:'Your attacker gets a price on its head',
+Object.assign(EVOG,{271:'A star instead of a wound',272:'1 die fewer to clear the city',273:'Your claws also hit your neighbours',274:'6 dice: claws turn the hit back',275:'Exactly one 1: +1 ★',276:'City monsters lose 1 ♥ each your turn',277:'Everyone else loses 1 ♥',278:'Your attacker gets a price on its head',
  281:'It costs them 3 to move',282:'3 ★ for 5 ♥ or ⚡',283:'One big hit hurts them all',284:'Throw them out and take the city',285:'3 energy that soaks damage',286:'Losses of exactly 2 miss you',287:'Heart dice heal double, up to 12',288:'Swap your attacker out',
  291:'Skim their energy',292:'Pairs of 1s or 2s steal',293:'Energy dice pay and roll again',294:'A free 1 or 2',295:'Every star also pays ⚡',296:'Skip: +3 ♥, +3 ⚡, a power',297:'Two turns, one roll each',298:'Two energy: +1 claw',
  301:'Draw for a 3-heart bite',302:'Once a turn, a 1 becomes a claw',303:'They may pay to lose nothing',304:'Lend 3 ⚡, collect 6',305:'Draw for a 3-heart bite',306:'1 more die, no star win',307:'Each 1 is also a star',308:'3 more cards, for you only'});
@@ -97,7 +97,7 @@ Object.assign(EVOG,{231:'A free 3 this turn',232:'A free 1 every turn',233:'Hear
 Object.assign(EVOV,{231:3,232:4,233:5,234:4,235:4,236:3,237:2,238:4,241:3,242:5,243:4,244:4,245:4,246:3,247:3,248:4,251:4,252:3,253:4,254:3,255:3,256:3,257:4,258:3,261:3,262:3,263:3,264:4,265:3,266:4,267:4,268:2});
 Object.assign(AIWAIT,{256:p=>{const O=others(p),t=p.en+O.reduce((a,q)=>a+q.en,0);return Math.ceil(t/(O.length+1))<=p.en},254:p=>!others(p).some(q=>q.evo.length+q.hand.length),282:p=>p.vp>=winAt(p)-4||maxhp(p)-p.hp<2&&p.en>=4,284:p=>p.hp<=6,295:p=>!(G.tf.vpGot||{})[p.i],247:p=>inCity(p.i)?false:p.hp<=4,245:()=>false});
 const twos=c=>['1','2','3'].every(f=>c[f]>=2);
-function lateUsable(p,e){const roll=G.phase==='roll'&&p===cur();switch(e){case 241:return roll&&G.rolls>=rerollsOf(p);case 245:return p===cur()&&!inCity(p.i);case 262:return roll&&inCity(p.i);case 268:return roll&&twos(counts());case 254:case 295:return p===cur();case 282:return p===cur()&&p.vp-maskStars(p)>=3;case 284:return p===cur()&&G.phase==='buy'&&!inCity(p.i)&&G.city>=0;case 287:return roll}}
+function lateUsable(p,e){const roll=G.phase==='roll'&&p===cur();switch(e){case 241:return roll&&G.rolls>=rerollsOf(p);case 245:return p===cur()&&!inCity(p.i);case 262:return roll&&inCity(p.i);case 277:return roll&&G.dice.some(d=>d.f==='C'||d.f==='C2');case 268:return roll&&twos(counts());case 254:case 295:return p===cur();case 282:return p===cur()&&p.vp-maskStars(p)>=3;case 284:return p===cur()&&G.phase==='buy'&&!inCity(p.i)&&G.city>=0;case 287:return roll}}
 /* returns true when it calls done itself */
 function latePlay(p,e,done){const oth=others(p),end=()=>{deaths();done()},hit=(L,n)=>hitAll(L.map(q=>({q,a:n,src:p,kind:'fx'})),end);
   switch(e){
@@ -172,9 +172,9 @@ function lateStartQ(p,Q){const m=lateHeld('loan');
 function lateLost(q,src,lost,kind){if(!G.evoOn)return;
   if(kind==='claw'){const m=lateHeld('bounty');if(m&&m.t===q.i){gainE(src,lost);gainE(P(m.o),1);G.bounty=null;cov('evo:278:paid')}else if(!m&&hasE(q,278)){G.bounty={o:q.i,t:src.i};cov('evo:278')}}
   const bite=()=>[301,305].find(e=>inHand(q,e)>=0);
-  if(bite()&&!G.tf.uses['bite'+q.i])later(next=>{const e=bite();if(!e||!q.alive||G.tf.uses['bite'+q.i]){next();return}ask(q.i,EVO[e].n,`Discard it and draw? Drawing the other one costs ${mname(src)} 3 hearts.`,[{k:'y',l:'Play it'},{k:'n',l:'Keep it'}],()=>'y',k=>{if(k!=='y'){next();return}
+  if(kind==='claw'&&bite()&&!G.tf.uses['bite'+q.i])later(next=>{const e=bite();if(!e||!q.alive||G.tf.uses['bite'+q.i]){next();return}ask(q.i,EVO[e].n,`Discard it and draw? Drawing the other one costs ${mname(src)} 3 hearts.`,[{k:'y',l:'Play it'},{k:'n',l:'Keep it'}],()=>'y',k=>{if(k!=='y'){next();return}
     G.tf.uses['bite'+q.i]=1;playHand(q,e);const x=evoTop(q);if(x!==undefined)q.hand.push(x);q.edeck=shuffle(q.edeck.concat(q.edisc));q.edisc=[];if(x===301||x===305){cov('evo:301:strike');lg(q.i,`${mname(q)} draws ${EVO[x].n}: ${mname(src)} is bitten.`);if(src.alive)hitSync(src,3,q,'fx')}flushHits(()=>{deaths();next()})})});
-  if(inHand(q,288)>=0&&inCity(src.i))later(next=>{const L=alive().filter(x=>x!==src&&!inCity(x.i));if(!q.alive||!src.alive||!inCity(src.i)||inHand(q,288)<0||!L.length){next();return}
+  if(kind==='claw'&&inHand(q,288)>=0&&inCity(src.i))later(next=>{const L=alive().filter(x=>x!==src&&!inCity(x.i));if(!q.alive||!src.alive||!inCity(src.i)||inHand(q,288)<0||!L.length){next();return}
     ask(q.i,EVO[288].n,`Swap ${mname(src)} out of the city?`,[...L.map(x=>({k:String(x.i),l:x===q?'Take its place':mname(x)})),{k:'n',l:'No'}],()=>q.hp>=7&&L.includes(q)?String(q.i):'n',k=>{if(k==='n'){next();return}playHand(q,288);const top=G.city===src.i;leaveCity(src,'swap');(top?enterCity:enterBay)(P(+k),'is hauled');next()})})}
 function lateGodfather(src,q,a,done){const go=n=>{if(!n){done(a);return}ask(q.i,EVO[303].n,`Pay ${mname(src)} ${n} energy, lose nothing and leave the city?`,[{k:'y',l:'Pay and leave'},{k:'n',l:'Refuse'}],()=>q.hp<=a+2||n<=2&&q.hp<=6?'y':'n',k=>{if(k!=='y'){done(a);return}q.en-=n;src.en+=n;cov('evo:303');leaveCity(q,'yield');done(0)})};
   const max=Math.min(q.en,5);if(!max||!lateCanLeave(q)){done(a);return}
@@ -196,7 +196,7 @@ Object.assign(BOXRX,{s238:q=>{playHand(q,238);G.tf.safe[q.i]=true;return 0},hat:
   dep:q=>{playHand(q,271);gainVP(q,1);return 0},
   duel:(q,a,src)=>{playHand(q,274);const n=[0,1,2,3,4,5].filter(()=>FACES[rnd(6)]==='C').length;lg(q.i,`${mname(q)} draws first: ${n} claws.`);if(!n)return a;cov('evo:274:hit');applyLoss(src,n,q,'fx',null);return 0},
   deep:(q,a)=>{const n=Math.min(a,q.tok.shell||0);q.tok.shell-=n;cov('evo:285:use');return a-n}});
-function lateRx(q,a,src,kind,o){if(src&&src.i!==q.i){if(inHand(q,271)>=0)o.push({k:'dep',l:`Play ${evoName(271)}`,d:'Lose nothing and gain 1 star.'});if(inHand(q,274)>=0)o.push({k:'duel',l:`Play ${evoName(274)}`,d:'Roll 6 dice: a claw turns the hit back.'})}
+function lateRx(q,a,src,kind,o){if(kind==='claw'&&src&&src.i!==q.i){if(inHand(q,271)>=0)o.push({k:'dep',l:`Play ${evoName(271)}`,d:'Lose nothing and gain 1 star.'});if(inHand(q,274)>=0)o.push({k:'duel',l:`Play ${evoName(274)}`,d:'Roll 6 dice: a claw turns the hit back.'})}
   if(hasE(q,285)&&q.tok.shell>0)o.push({k:'deep',l:`${evoName(285)}: take ${Math.min(a,q.tok.shell)} off`,d:`${q.tok.shell} energy on the card.`});if(inHand(q,238)>=0)o.push({k:'s238',l:`Play ${evoName(238)}`,d:'No hearts lost this turn.'});if(kind==='claw'&&src&&src.i!==q.i&&q.en>=1&&hasE(q,248))o.push({k:'hat',l:`${evoName(248)} (pay 1 ⚡)`,d:'Lose 1 heart less.'})}
 /* buttons that change dice: [key, card, label, from faces, to faces] */
 const LATEDIE=[['code1',0,'Use a 1 as energy',['1'],['E']],['codee',0,'Use energy as a 1',['E'],['1']],['codec',0,'Use energy as a claw',['E'],['C']],['hd',243,'A 1 or 2 becomes energy',['1','2'],['E']],['vib1',263,'A claw becomes a 1',['C'],['1']],['vib2',263,'A claw becomes a 2',['C'],['2']],['fork',302,'A 1 becomes a claw',['1'],['C']]];

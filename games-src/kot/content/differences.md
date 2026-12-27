@@ -25,4 +25,14 @@ cultist, Spire (bottom and middle level) and Rampage pieces (die faces). Equal u
 
 ## Eight later monsters (content/x15.json)
 64 secret powers added (switch m11). Read but open: 267 does not say who loses the heart on a 3 (taken as the owner); 254 leaves out showing hands;
-271 and 274 "about to be wounded" taken as a loss caused by another monster; 277 taken as "claws hit every other monster this turn".
+271, 274 and 277 were re-read, see the next part.
+
+## Video game gift monster and four more (content/x16.json)
+All five were already in the game: the hatchling is Emberling (161 to 168); the other four are four of the eight later monsters (271 to 308). Nothing added: a second copy would double a deck. Comparing the 40 cards with the card photos gave these fixes:
+
+| our key | ours (before) | printed | now |
+|---|---|---|---|
+| 277 | your claws hit all other monsters | when you roll a claw, all other monsters lose 1 heart (no number on the card: read as 1) | fixed |
+| 271, 274, 288, 301, 305 | also on losses from cards | only on losses from claws | fixed |
+| 165 | claws only | any wound by a monster (claws or cards) | fixed |
+| 282, 284, 295 | playable without the card's condition | 3 stars needed; after the dice, outside the city; own turn | fixed |

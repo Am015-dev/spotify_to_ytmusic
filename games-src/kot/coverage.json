@@ -1764,15 +1764,16 @@
      "ours": 0,
      "state": "not public",
      "source": "FORUM",
-     "note": "boards and cards of four more monsters were seen in a workshop mod on 27 Dec, not read and not built yet"
+     "note": "not seen: the four monsters with cards found in mod 1202229096 are already in Eight more monsters"
     },
     {
      "what": "Video game edition gift monster (board and figure)",
      "published": 1,
-     "ours": 0,
-     "state": "not public",
+     "ours": 1,
+     "state": "in",
+     "test": "box-test.js evo 161 to 168",
      "source": "LIST",
-     "note": "boards and cards of four more monsters were seen in a workshop mod on 27 Dec, not read and not built yet"
+     "note": "it is Emberling (Anniversary crate): all 8 cards match the card photos in mod 1202229096"
     },
     {
      "what": "Its secret power cards",
@@ -1780,7 +1781,7 @@
      "ours": 0,
      "state": "not public",
      "source": "LIST",
-     "note": "boards and cards of four more monsters were seen in a workshop mod on 27 Dec, not read and not built yet"
+     "note": "Emberling's eight cards (ids 161 to 168)"
     }
    ],
    "rules": [
@@ -2245,7 +2246,7 @@
      "test": "late-test.js 268"
     },
     {
-     "what": "Secret power: Play when another monster would wound you: gain 1 star instead and lose no hearts.",
+     "what": "Secret power: Play when another monster's claws would wound you: gain 1 star instead and lose no hearts.",
      "published": 1,
      "ours": 1,
      "state": "in",
@@ -2269,7 +2270,7 @@
      "test": "late-test.js 273"
     },
     {
-     "what": "Secret power: Play when another monster would wound you: roll 6 dice. With a claw you lose nothing, and the attacker loses 1 heart per claw.",
+     "what": "Secret power: Play when another monster's claws would wound you: roll 6 dice. With a claw you lose nothing, and the attacker loses 1 heart per claw.",
      "published": 1,
      "ours": 1,
      "state": "in",
@@ -2293,7 +2294,7 @@
      "test": "late-test.js 276"
     },
     {
-     "what": "Secret power: Play before resolving: your claws wound all other monsters.",
+     "what": "Secret power: Play when your dice show a claw: every other monster loses 1 heart.",
      "published": 1,
      "ours": 1,
      "state": "in",
@@ -2365,7 +2366,7 @@
      "test": "late-test.js 287"
     },
     {
-     "what": "Secret power: Play after a monster in the city wounds you: it swaps places with another monster, you if you like.",
+     "what": "Secret power: Play after a monster in the city claws you: it swaps places with another monster, you if you like.",
      "published": 1,
      "ours": 1,
      "state": "in",
@@ -2437,7 +2438,7 @@
      "test": "late-test.js 298"
     },
     {
-     "what": "Secret power: When wounded you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn.",
+     "what": "Secret power: When claws wound you, you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn.",
      "published": 1,
      "ours": 1,
      "state": "in",
@@ -2469,7 +2470,7 @@
      "test": "late-test.js 304"
     },
     {
-     "what": "Secret power: When wounded you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn.",
+     "what": "Secret power: When claws wound you, you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn.",
      "published": 1,
      "ours": 1,
      "state": "in",

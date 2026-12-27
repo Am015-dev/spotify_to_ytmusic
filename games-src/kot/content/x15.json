@@ -392,10 +392,10 @@
    "t": "T",
    "w": "roll",
    "copies": 1,
-   "effect": "Play before resolving: your claws wound all other monsters.",
+   "effect": "When you roll a claw, every other monster loses 1 heart.",
    "source": "photo",
    "public": "yes",
-   "note": "read as: this turn the claws hit every other monster"
+   "note": "the card shows a heart with no number: read as 1"
   },
   {
    "id": 278,
