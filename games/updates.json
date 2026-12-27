@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "short-fuse",
+  "title": "Every job as printed",
+  "items": [
+   "Seven jobs now follow the printed rule exactly: 3, 12, 40, 47, 53, 59 and 65",
+   "Jobs and kits we could not check are out for now; the boxes page names them"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "hollowbough",
   "title": "Station Yard, Mountain Trail, Jubilee",
   "items": [
