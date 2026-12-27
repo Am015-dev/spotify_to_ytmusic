@@ -125,7 +125,7 @@ function hlpWhy(m, v) {
     case 'flaps': return 'Extends a flap. All four must be out to land.';
     case 'brakes': case 'ice': return 'Sets a brake. The last-round speed must stay within it.';
     case 'alarm': return 'Resets this alarm: ' + ALSYS[FA.ALARMS[S.ix].sys].toLowerCase() + ' works again at once.';
-    case 'conc': return 'A spare die on Coffee earns a token to bend a later die by one.';
+    case 'conc': return G.coffee >= D.coffeeMax ? 'Coffee is full: this only uses up a spare die.' : 'A spare die on Coffee earns a token to bend a later die by one.';
     case 'kero': return 'Fuel space: this burns ' + val + ', skipping it burns ' + D.keroSkip + '.';
     case 'intern': return 'This trains the trainee: place the next token too.';
   }
@@ -153,8 +153,8 @@ function hlpPlan(opt) {
   if (!m) return null;
   if (m.t === 'rrpick') { const ds = m.m.map((x, i) => x ? i : -1).filter(i => i >= 0); const vs = ds.map(i => G.dice[v][i].v).join(' and ');
     return { m, why: ds.length ? 'Roll your ' + vs + ' again: they fit no open job. Then tap Reroll.' : 'Every die fits a job: keep them all.', to: () => document.querySelector('#acts [data-a=rrpick]'), from: null, rr: ds }; }
-  if (!named) m = hlpSafe(m, v);
-  const why = capW(hlpWhy(m, v), 15) || 'This keeps the flight on track.';
+  let crash = false; if (!named) ({ m, crash } = FA.AI.advise(G, v, m));
+  const why = crash ? 'Warning: every move left ends this flight.' : capW(hlpWhy(m, v), 15) || 'This keeps the flight on track.';
   const sel = typeof UI.sel === 'number' ? UI.sel : -1;
   if (m.t === 'say') { const q = '#says [data-a=say][data-c="' + m.c + '"]'; return (e => e && e.getBoundingClientRect().width > 0)(document.querySelector(q)) ? { m, why, to: () => document.querySelector(q), from: null } : null; }
   if (m.t === 'ready') return { m, why, to: () => document.querySelector('#acts [data-a=ready]'), from: null };
@@ -171,18 +171,7 @@ function hlpPlan(opt) {
     if ((UI.cof || 0) !== m.c) return { m, why: cw, to: btn, from: null };
     return { m, why: cw, to: slotEl, from: null };
   }
-  return { m, why, to: slotEl, from: sel === m.d ? null : () => hlpDie(v, m.d) };
-}
-// the advice never leaves an Axis or Engine space empty: when the dice left are only just enough for them, they go there first
-// (also when the flight is already lost and every move scores the same, so the last turns still read right)
-function hlpSafe(m, v) {
-  if (!m || m.t !== 'place' || G.pend) return m;
-  const mand = ['ax' + v, 'en' + v].filter(k => G.keys.includes(k) && !G.slots[k]);
-  if (!mand.length || mand.includes(m.to) || FA.leftDice(G, v) > mand.length) return m;
-  const ms = FA.validMoves(G, v).filter(x => x.t === 'place' && mand.includes(x.to)).sort((a, b) => Math.abs(a.c || 0) - Math.abs(b.c || 0));
-  if (!ms.length) return m;
-  const ok = x => { try { const c = FA.clone(G); const r = FA.performMove(c, x, v); return r.ok && !(c.result && !c.result.win); } catch (e) { return false; } };
-  return ms.find(ok) || ms[0];
+  return { m, why, crash, to: slotEl, from: sel === m.d ? null : () => hlpDie(v, m.d) };
 }
 function hlpSuggest() { const p = hlpPlan(); return p && p.to() ? { why: p.why, key: p.m.t + ':' + (p.m.to || p.m.c || p.m.d), target: p.to, from: p.from } : null; }
 // ---------------------------------------------------------------- wiring
@@ -206,6 +195,6 @@ document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('[data-a=ask]'); if (a) { e.stopPropagation(); e.preventDefault();
     // a coach line this seat cannot act on (Ravi's flaps, a die you do not hold) goes away before other advice is given
     if (tutGame() && UI.ff && UI.ff.cur && UI.aim && !aimMove(actSeat(), UI.aim)) { UI.ff.off = UI.ff.key; UI.ff.cur = null; render(); }
-    const p = hlpPlan(true); if (p && p.m) { UI.cpt = p.m.t === 'place' ? { k: p.m.to, d: p.m.d, c: p.m.c || 0 } : null; if (p.rr) UI.rrm = [0, 1, 2, 3].map(i => p.rr.includes(i)); UI.askWhy = p.m.t === 'place' && p.m.c ? p.why : (p.m.t === 'place' ? 'Try your ' + (p.m.d === 'p' ? '' : G.dice[actSeat()][p.m.d].v + ' on ') + slotName(p.m.to) + ': ' + p.why.charAt(0).toLowerCase() + p.why.slice(1) : p.why); } else UI.askWhy = 'Any open job is fine: no move is clearly better.'; render(); }
+    const p = hlpPlan(true); if (p && p.m) { UI.cpt = p.m.t === 'place' ? { k: p.m.to, d: p.m.d, c: p.m.c || 0 } : null; if (p.rr) UI.rrm = [0, 1, 2, 3].map(i => p.rr.includes(i)); UI.askWhy = p.crash || (p.m.t === 'place' && p.m.c) ? p.why : (p.m.t === 'place' ? 'Try your ' + (p.m.d === 'p' ? '' : G.dice[actSeat()][p.m.d].v + ' on ') + slotName(p.m.to) + ': ' + p.why.charAt(0).toLowerCase() + p.why.slice(1) : p.why); } else UI.askWhy = 'Any open job is fine: no move is clearly better.'; render(); }
 }, true);
 setTimeout(hintsSync, 300);

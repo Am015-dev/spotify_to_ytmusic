@@ -104,12 +104,17 @@ function layTable() {
   }
   m.innerHTML = h;
 }
-function rowArtInit() {   // the drawn landscapes, painted once into a flat picture: nothing is drawn anew while things fly over them
-  HABN.forEach(function (n, r) {
-    var u = 'data:image/svg+xml,' + encodeURIComponent(SCN.rowScene(r)), im = new Image(), set = function (x) { document.documentElement.style.setProperty('--row' + r, 'url("' + x + '")'); };
+function rowArtInit() {   // the landscapes: each row shows its vector picture at once; afterwards, one row at a time after the title is painted, it is baked into a flat picture (nothing is drawn anew while things fly over them)
+  var svg = HABN.map(function (n, r) { var u = 'data:image/svg+xml,' + encodeURIComponent(SCN.rowScene(r)); document.documentElement.style.setProperty('--row' + r, 'url("' + u + '")'); return u; });
+  var setRow = function (r, x) { document.documentElement.style.setProperty('--row' + r, 'url("' + x + '")'); };
+  var later = function (f) { if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 1500 }); else setTimeout(f, 1500); };
+  var flat = function (r, done) {
+    var u = svg[r], im = new Image(), set = function (x) { setRow(r, x); done(); };
     im.onload = function () { try { var k = Math.max(1, 1700 / (im.naturalWidth || 1000)), c = document.createElement('canvas'); c.width = (im.naturalWidth || 1000) * k; c.height = (im.naturalHeight || 160) * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); c.toBlob(function (b) { set(b ? URL.createObjectURL(b) : u); }); } catch (e) { set(u); } };
     im.onerror = function () { set(u); }; im.src = u;
-  });
+  };
+  var r = 0, next = function () { if (r >= HABN.length) return; var k = r++; later(function () { flat(k, next); }); };
+  requestAnimationFrame(function () { requestAnimationFrame(next); });   // two frames: the title is laid out and painted first
 }
 function cellEl(h, c) { return $('#mat .cell[data-h="' + h + '"][data-c="' + c + '"]'); }
 function render() {

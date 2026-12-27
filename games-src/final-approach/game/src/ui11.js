@@ -98,7 +98,7 @@ function slotPreview(k, v, val) {
     case 'gear': return G.pl.sw.lg[S.ix] ? { big: '=', cap: 'same' } : { big: '↓', cap: 'down', good: true };
     case 'flaps': return G.pl.sw.fl[S.ix] ? { big: '=', cap: 'same' } : { big: '↓', cap: 'out', good: true };
     case 'brakes': return G.pl.sw.br[S.ix] ? { big: '=', cap: 'same' } : { big: String(S.vals[0]), cap: 'brake', good: true };
-    case 'conc': return { big: '+1', cap: 'coffee', good: true };
+    case 'conc': return G.coffee >= D.coffeeMax ? { big: '0', cap: 'full' } : { big: '+1', cap: 'coffee', good: true };
   }
   return null;
 }
@@ -117,7 +117,7 @@ function aiChip(m, seat) {
     case 'gear': return G.pl.sw.lg[S.ix] ? 'Gear already down.' : 'Lowers a landing gear.';
     case 'flaps': return G.pl.sw.fl[S.ix] ? 'Flap already out.' : 'Extends a flap.';
     case 'brakes': return G.pl.sw.br[S.ix] ? 'Brake already set.' : 'Sets the brakes to ' + S.vals[0] + '.';
-    case 'conc': return 'Earns a coffee token.';
+    case 'conc': return G.coffee >= D.coffeeMax ? 'Coffee is full: no token, the die is just spent.' : 'Earns a coffee token.';
     case 'kero': return 'Burns ' + val + ' fuel.';
     case 'intern': return 'Trains the trainee.';
   }
@@ -226,7 +226,7 @@ function roShow(a) {
   roHide();
   const el = h('div.fa-ro.' + (hintsMode() ? rt[0] : 'good'), { role: 'dialog', 'aria-label': 'Round ' + (a.r + 1) + ' over' },
     h('div.rh', h('b', 'Round ' + (a.r + 1) + ' over'), h('span', why)), h('ul', ...lines.map(t => h('li', t))),
-    nxt || G.opens && b.r === 3 ? h('p.rr', nxt || 'Next: the landing round. The plane stops moving.') : null,
+    nxt || G.opens && FA.isFinal(G) ? h('p.rr', nxt || 'Next: the landing round. The plane stops moving.') : null,
     hintsMode() ? h('p.rr', h('b', rt[0] === 'good' ? 'Good' : rt[0] === 'okay' ? 'Okay' : 'Watch out'), ' ' + rt[1]) : null, h('button.rgo', { type: 'button', 'data-ro': 'go' }, 'Next round'));
   el.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-ro]')) roHide(); });
   document.body.appendChild(el); FT.ro = el; clearTimeout(FT.roT); FT.roT = setTimeout(roHide, tutGame() ? 14000 : 8000);
@@ -235,7 +235,7 @@ function roShow(a) {
 // what this flight changes at set-up (add-on boxes): a later start, more planes
 const setupNote = sc => [sc.start ? 'You start at ' + sc.start + ' feet: one round less, no reroll token at the start.' : '', sc.add ? 'One more plane on space ' + sc.add.join(' and on space ') + '.' : ''].filter(Boolean).join(' ');
 function goalCard(inStory) {
-  const n = D.rounds - G.row0, mods = flightMods(scenOf()).map(m => D.mods[m] && D.mods[m].name).filter(Boolean);
+  const n = D.rounds - G.row0;
   // a short visual checklist: the landing conditions, each with its icon and an empty tick box that the in-game checklist fills
   const rows = [['air', 'At the airport'], ['planes', 'No planes ahead'], ['gear', 'Gear 3 down'], ['flaps', 'Flaps 4 out'], ['axis', 'Wings level'], ['speed', 'Speed ≤ brakes']].filter(r => !(r[0] === 'speed' && G.mods.glide || r[0] === 'gear' && G.mods.belly));
   if (scenOf().mods.includes('intern')) rows.push(['intern', 'Trainee done']); if (scenOf().mods.includes('ice')) rows.push(['ice', 'Icy brakes done']);
@@ -244,9 +244,9 @@ function goalCard(inStory) {
     h('ul.gcl', { 'aria-label': 'To land you need' }, ...rows.map(([k, t]) => h('li', { 'data-k': k }, h('span.gbx', { 'aria-hidden': 'true' }), ico(k), h('span', t)))),
     h('p.gcr', G.mods.glide ? 'Every round: fill the Axis. You place 3 of your 4 dice.' : 'Every round: fill both Axis and Engines.'),
     (ap => ap ? h('p.fwx', wxImg('wx-' + ap.wx, ap.wx), wxImg('time-' + ap.tod, ap.tod), ap.name + ': ' + ap.wx + ', ' + ap.tod + '.') : null)(D.airports[scenOf().ap]),
-    mods.length ? h('p', 'Today also: ' + mods.join(', ') + '.') : null,
     setupNote(scenOf()) ? h('p', setupNote(scenOf())) : null,
-    inStory ? null : flightMods(scenOf()).filter(m => D.mods[m].box).map(m => h('p.sm', h('b', D.mods[m].name + ': '), D.mods[m].text)));
+    inStory ? null : flightMods(scenOf()).map(m => D.mods[m]).concat(G.mods.traffic ? [D.mods.traffic] : [], G.mods.tabs ? [D.mods.turns] : []).map(m => h('p.sm', h('b', m.name + ': '), m.text)),
+    inStory ? null : G.abil.map(a => h('p.sm', h('b', 'Your ability card, ' + D.abilities[a].name + ': '), D.abilities[a].text)));
 }
 function goalShow() {
   roHide(); const el = h('div.fa-ro.fa-goal', { role: 'dialog', 'aria-label': 'Goal' }, goalCard(false), h('button.rgo', { type: 'button', 'data-ro': 'go' }, 'Got it'));
@@ -286,7 +286,7 @@ document.addEventListener('pointerover', e => { if (!hintsMode()) return; const 
     '#ftrk .ftd.p i.on{background:#3d7fe0;border-color:#cfe0ff;opacity:1}#ftrk .ftd.c i.on{background:#f08a24;border-color:#ffe0c0;opacity:1}' +
     '#fprev{margin:4px 0;padding:6px 10px;border-radius:10px;background:#e9f6ea;color:#0d2a12;border:2px solid #2e8b45;font-size:15px;line-height:1.3;font-weight:700}#fprev.bad{background:#fde9e6;color:#5c0f08;border-color:#c0392b}' +
     'html.ph #ftrk{display:none!important}.altdots.ftk{gap:2px}.altdots .dk{width:10px;height:14px;border-radius:3px;border:1.5px solid rgba(255,255,255,.6);opacity:.4}.altdots .dk.p.on{background:#3d7fe0;opacity:1}.altdots .dk.c.on{background:#f08a24;opacity:1}.altdots .dsep{width:4px}html.ph #fprev{font-size:14px;padding:4px 8px;margin:2px 0}' +
-    '.gcl{list-style:none;padding:0!important;margin:8px 0!important;display:grid;grid-template-columns:1fr 1fr;gap:6px}.gcl li{display:flex;align-items:center;gap:6px;margin:0!important;min-height:36px;padding:4px 6px;border-radius:10px;background:rgba(29,79,154,.10);font-size:15px;font-weight:800;line-height:1.15}.gcl .gbx{flex:0 0 20px;height:20px;border-radius:6px;background:#fff;border:2px solid #5d6f7f}.gcl .gci{flex:0 0 22px;height:22px;color:#1d4f9a}.gcl .gci svg{width:22px;height:22px}.gcr{margin:4px 0 6px;font-size:15px;font-weight:700}' + '.fa-goal{border-color:#1d4f9a}.fa-goal b,.fa-goal h3{display:block;font-size:17px;line-height:1.3;margin:0 0 6px}.fa-goal ul{margin:6px 0 10px}.fgoal ul{padding-left:18px}.fgoal li{margin:3px 0}.stbox .fgoal{background:#e8f0fb;color:#10223a;border-radius:12px;padding:10px 14px;margin:0 0 10px}' +
+    '.gcl{list-style:none;padding:0!important;margin:8px 0!important;display:grid;grid-template-columns:1fr 1fr;gap:6px}.gcl li{display:flex;align-items:center;gap:6px;margin:0!important;min-height:36px;padding:4px 6px;border-radius:10px;background:rgba(29,79,154,.10);font-size:15px;font-weight:800;line-height:1.15}.gcl .gbx{flex:0 0 20px;height:20px;border-radius:6px;background:#fff;border:2px solid #5d6f7f}.gcl .gci{flex:0 0 22px;height:22px;color:#1d4f9a}.gcl .gci svg{width:22px;height:22px}.gcr{margin:4px 0 6px;font-size:15px;font-weight:700}' + '.fa-goal{border-color:#1d4f9a;max-height:calc(100vh - 24px);overflow:auto}.fa-goal b,.fa-goal h3{display:block;font-size:17px;line-height:1.3;margin:0 0 6px}.fa-goal ul{margin:6px 0 10px}.fgoal ul{padding-left:18px}.fgoal li{margin:3px 0}.stbox .fgoal{background:#e8f0fb;color:#10223a;border-radius:12px;padding:10px 14px;margin:0 0 10px}' +
     '#acts .btn.ask{background:#fff4d6;color:#3a2a00;border:2px solid #c98a12}.gxh-bulb.hon{box-shadow:0 0 0 3px #ffd46b,0 0 14px #ffd46b}' +
     '#pz .slot .sword{display:block;font-size:15px;line-height:1.1;font-weight:800;letter-spacing:-.3px;color:#fff;background:rgba(10,18,30,.9);border-radius:5px;padding:0 3px;white-space:nowrap}html.ph #pz .slot.hasv .sl{background:rgba(10,18,30,.9);border-radius:5px;padding:0 3px;color:#fff}html.ph #pz .slot .r1{pointer-events:none}html.ph #pz .slot .sword,html.ph #pz .slot .sl{position:relative;z-index:1}html.ph #pz .slot.hasv .sl{font-size:15px;line-height:1.05}' +
     '#pz .trayhit{position:absolute;inset:0;min-height:44px;background:transparent;border:0;padding:0;margin:0;z-index:3;cursor:help}#pz .tray .die.cover{pointer-events:none}#pz .slot[data-slot^=co] .sword{letter-spacing:-.8px;padding:0 1px}#acts .btn[data-a=rr]:not(.go){flex:0 0 auto;width:auto;min-width:0;margin:0 0 0 auto;padding:0 18px;font-size:15px}.ck .cw{font-size:14px;font-weight:800;white-space:nowrap;padding:0 3px}html.ph .gstrip.chk .ckrow{gap:5px;flex-wrap:nowrap;padding-right:0}html.ph .ck{padding:0 1px}html.ph .ckrow:has(.ck:nth-child(6)) .ck .cw{letter-spacing:-.5px;padding:0 1px}html.ph .ckrow:has(.ck:nth-child(6)){gap:3px}html.ph .gstrip.chk .gi{display:none}html.ph .gstrip.chk{padding:2px 4px}html.ph .gstrip.chk .ckrow.ckwrap,.ckwrap{flex-wrap:wrap!important;row-gap:4px;justify-content:center}html.ph .gstrip.chk:has(.ckwrap){height:auto!important;min-height:44px}'+

@@ -1224,7 +1224,6 @@ html:not(.ph) .lbtn{font-size:16px;padding:0 18px}
 .seat{align-self:stretch}.ctr{align-content:center;align-items:center}
 html:not(.ph) .ctr{gap:10px 16px;padding:8px 18px}
 html:not(.ph) .seat.me .ctr{gap:10px 20px;padding:10px 20px}
-html:not(.ph) .seat.me .ctr>.grp:first-child:not(.shelf){margin-left:auto}   /* my dishes stand over my belt, in the middle */
 html:not(.ph) .ctr>.none{font-size:18px}
 #cheat .aidn{margin:8px 0 0;font-weight:700}
 @media (min-width:1024px) and (min-height:900px){#cheat{gap:clamp(10px,2.2vh,26px)}#cheat h3{font-size:18px}#cheat .aid{grid-template-columns:64px 1fr;gap:0 14px;font-size:18px;grid-template-rows:auto auto}#cheat .aid>svg{grid-row:1/3}#cheat .aid b{align-self:end;font-size:18px}#cheat .aid span{text-align:left;align-self:start}}
@@ -8749,7 +8748,7 @@ function reasons(G) {
   if (c.wasabiUnused && nig) add('hit', name(nig) + ' on your Fire Paste scores ' + 3 * NIG[nig] + ', not ' + NIG[nig] + '.', nig);
   if (c.sashimi % 3 === 2 && n.sashimi) add('set', 'One more Fish Slice finishes your set: 10 points.', 'sashimi');
   if (c.tempura % 2 && n.tempura) add('pair', 'One more Crispy Prawn finishes your pair: 5 points.', 'tempura');
-  if (r.sashimi % 3 === 2 && n.sashimi) add('deny', R + ' needs one Fish Slice for 10. Take it, or risk it.', 'sashimi');
+  if (r.sashimi % 3 === 2 && n.sashimi) add('deny', R + ' needs one Fish Slice for 10, and may have one.', 'sashimi');
   if (r.wasabiUnused && nig && NIG[nig] > 1) add('deny2', R + ' has Fire Paste. ' + name(nig) + ' would score ' + 3 * NIG[nig] + ' there.', nig);
   if (roll) {
     const o = Math.max(...G.players.slice(1).map(p => KK.tableCounts(p.table).icons)), lead = G.players.slice(1).find(p => KK.tableCounts(p.table).icons === o).name, x = ICONS[roll];
@@ -8757,7 +8756,7 @@ function reasons(G) {
     else if (c.icons > o && c.icons - o <= 2) add('race', 'You lead the rolls by only ' + (c.icons - o) + '. More rolls keep you first.', roll);
     else if (!o && !c.icons) add('race', 'Nobody has rolls yet. ' + rollName(roll) + (x === 1 ? ' puts' : ' put') + ' you first.', roll);
   }
-  if (r.tempura % 2 && n.tempura) add('deny3', R + ' needs one Crispy Prawn for 5. Take it, or risk it.', 'tempura');
+  if (r.tempura % 2 && n.tempura) add('deny3', R + ' needs one Crispy Prawn for 5, and may have one.', 'tempura');
   // two diners swap hands, and after turn 1 I have seen both: the rival takes one dish, the rest comes back
   if (two && G.turn > 1 && !r.chop) {
     const o = {}; nx.hand.forEach(id => { const k = KK.cardKey(id); o[k] = (o[k] || 0) + 1; });
@@ -9795,6 +9794,10 @@ function renderTable() {
   UI.land = null; markCur();
   if (!tbl.__ap) { tbl.__ap = 1; try { KIT.applyTable($('#bd'), 'day'); } catch (e) { } }
 }
+function fitRecent(r) {
+  const b = r.closest('.gx-dock-body'); while (b && r.children.length && b.scrollHeight > b.clientHeight + 1) r.lastChild.remove();
+  if (r.children.length === 1) r.replaceChildren();
+}
 const shelfOn = n => !!n || !isPh() && !(fgOn() && FG.stage < 4);   // no custard spot before the first game reaches custard
 const spreadOf = g => g.dishes && g.dishes.length ? g.dishes : !isPh() && g.n > 1 && !g.on ? new Array(Math.min(g.n, 5)).fill(g.type) : null;
 const layersOf = g => { const d = spreadOf(g); return d ? d.length : Math.min(g.n, 3); };
@@ -10011,6 +10014,7 @@ function renderRecent() {
   if (r.dataset.sg === sg) return; r.dataset.sg = sg; r.replaceChildren();
   if (isPh() || !L.length) return;
   r.appendChild(h('div.rh', 'Last moves')); for (const e of L) r.appendChild(h('div.ri', e.t));
+  requestAnimationFrame(() => fitRecent(r));
 }
 // PC dock: the player aid that lies next to the board in a box game (phones: the Rules button)
 const AID = () => [['squid', NIG.egg > 1 ? 'Sun ' + NIG.egg + ', Sunset 2, Moon 3' : '1, 2 or 3 each', 'Nigiri', 1], ['tempura', 'two make 5', '', 1], ['sashimi', 'three make 10', '', 2], ['dumpling', '1, 3, 6, 10, 15', '', 2], ['roll2', 'most ' + D.makiFirst + ', second ' + D.makiSecond, '', 3], ['wasabi', 'next nigiri ×3', '', 3], ['chop', 'later: take two', '', 4], ['pudding', 'end: most +' + D.puddingMost + ', fewest −' + D.puddingFewest, '', 4]];   // last = the first-game stage that brings it
@@ -10423,13 +10427,13 @@ function showRound(sc, ge) {
     if (!done || tok !== UI.seq || !UI.rsOpen) return;
     UI.rsInfo.done = true; F.msg = null; 
     if (last) {
-      if (fgOn() && FG.stage < 4) { fgWindow(); return; }
+      if (fgOn() && FG.stage < 4) { fgStageEnd(); return; }
       F.crown = true; markWinners();
       if (campOn()) { renderDock(); await tw(1500); if (tok === UI.seq && UI.rsOpen) afterRound(ge); }
       else showFinal();
       return;
     }
-    if (fgOn() && FG.stage < 4) { fgWindow(); return; }
+    if (fgOn() && FG.stage < 4) { fgStageEnd(); return; }
     say('Round ' + sc.round + ' scored|' + (F.lead ? F.lead + ' ' : '') + 'Tap Next round.');
     rsBar([{ label: 'Next round', a: 'rsnext', cls: 'go' }]);
     try { document.querySelector('#rs [data-a=rsnext]').focus({ preventScroll: true }); } catch (e) { }
@@ -11292,6 +11296,7 @@ function stageClear() { const s = $('#stage'); if (s) s.remove(); UI.cur = null;
 const dishName = k => ICONS[k] ? ICONS[k] + (ICONS[k] === 1 ? ' Roll' : ' Rolls') : TY[k].name;
 const signed = d => (d > 0 ? '+' : '\u2212') + Math.abs(d);
 const gapPop = async (s, k, d) => { const e = trayEl(s, k); if (e) await tallyPop(signed(d), e, chipOf(s), d < 0 ? 'neg' : ''); };
+const rollWhy = (rank, d, me) => d > 0 ? (rank === 1 ? 'most rolls' : 'second on rolls') : rank === 1 ? (me ? 'you still lead the rolls' : 'still leads the rolls') : rank === 2 ? 'still second on rolls' : 'still not enough rolls';
 // one line for a revealed dish: who took it, what it scores now and why, or what it is building towards
 function revealLine(s, pk, d, t1) {
   const me = s === viewSeat() && !hotSeat(), nm = me ? 'You' : pname(s), c = KK.tableCounts(t1[s]), k = pk.cards[0].key, n = pk.cards.length;
@@ -11301,7 +11306,7 @@ function revealLine(s, pk, d, t1) {
     if (k === 'tempura') why = d ? 'a pair' : 'a second one makes 5';
     else if (k === 'sashimi') why = d ? 'a set of three' : c.sashimi % 3 + ' of 3';
     else if (k === 'dumpling') why = c.dumpling > 1 ? 'bun number ' + c.dumpling : '';
-    else if (ICONS[k]) why = d > 0 ? makiRank(liveScores(t1).map(r => r.icons))[s].rank === 1 ? 'most rolls' : 'second on rolls' : 'still not enough rolls';
+    else if (ICONS[k]) why = rollWhy(makiRank(liveScores(t1).map(r => r.icons))[s].rank, d, me);
     else if (k === 'wasabi') why = 'the next nigiri triples'; else if (k === 'chop') why = 'two dishes on a later turn'; else if (k === 'pudding') why = 'it counts at the end';
   }
   return nm + '|' + nm + (me ? ' take ' : ' takes ') + what + ': ' + (d ? signed(d) + (why ? ', ' + why : '') : why || 'no points yet') + '.';
@@ -11566,7 +11571,11 @@ function hlpInit() {
   GXH.init({ game: 'kaiten-kitchen', defaultOn: false, steps: HLP_STEPS, rules: HLP_RULES, avoid: '#belt .hc[data-up="1"],#tbl .grp.usable,#rs .btn,#acts .btn,#labacts .lbtn' });
   GXH.bulb({ el: '#bulbbtn', suggest: hlpSuggest, rulesFor: () => hlpPhase() || 'pick' });
 }
-function hlpAfter() { hlpInit(); if (typeof GXH !== 'undefined') GXH.phase(hlpPhase()); }
+function hlpAfter() {
+  hlpInit(); if (typeof GXH === 'undefined') return;
+  const ph = hlpPhase(), c = !ph && GXH.state().cur; if (c && c.kind === 'bulb' && c.phase === 'pick' && canPick()) return;   // the hint stays until a tap
+  GXH.phase(ph);
+}
 hlpInit(); setInterval(() => { try { hlpAfter(); } catch (e) { } }, 450);
 { const _ng = newGame; newGame = function (mode) { if (mode === 'guided' && typeof GXH !== 'undefined') { hlpInit(); GXH.reset(); GXH.setEnabled(true); } return _ng.apply(this, arguments); }; }
 // ---- game feel (8 Nov): the Goal card, readable messages, a vibrate tick ----
@@ -11649,6 +11658,10 @@ function fgWindow(skipped) {
     last ? [b('fgnext', 'Play the full game'), b('fgstop', 'Stop here', 1)] : [b('fgnext', 'Go on'), b('fgskip', 'I know this, skip it', 1)]));
   rs.classList.add('kkfin'); try { rs.querySelector('button').focus({ preventScroll: true }); } catch (e) { }
 }
+function fgStageEnd() {
+  clearTimeout(FG.idle); FG.undo = []; if (FG.stage === 3) lsSet('kk_done', '1'); fgSave();
+  say('Stage ' + FG.stage + ' scored|Look at the trays, then tap.'); rsBar([{ label: 'Stage result', a: 'fgres', cls: 'go' }]);
+}
 function fgClose() { const rs = $('#rs'); rs.classList.remove('kkfin'); }
 function fgNext() { fgClose(); if (FG.stage === 3) { closeRS(); fgBegin(4); return; } FG.stage++; FG.key = ''; afterRound(null); }
 function fgSkip(now) {   // now = the stage on the table, else the one after it
@@ -11658,7 +11671,7 @@ function fgSkip(now) {   // now = the stage on the table, else the one after it
 }
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('[data-a]'), a = t && t.dataset.a;
-  if (a === 'first') { try { GX.close(); } catch (x) { } fgStart(); } else if (a === 'fgnext') fgNext(); else if (a === 'fgskip') fgSkip(); else if (a === 'fgknow') { GX.close(); fgSkip(true); }
+  if (a === 'first') { try { GX.close(); } catch (x) { } fgStart(); } else if (a === 'fgres') fgWindow(); else if (a === 'fgnext') fgNext(); else if (a === 'fgskip') fgSkip(); else if (a === 'fgknow') { GX.close(); fgSkip(true); }
   else if (a === 'fgstop') { fgClose(); showStart(); } else if (a === 'undo') fgUndo(); else if (a === 'replay') replayReveal();
 });
 // the full game of stage 4 ends like every full game; "Play again" is then a normal quick game
@@ -11780,6 +11793,16 @@ function extrasBoot() {
 (function () {
   const sf = showFinal; showFinal = function () { const r = sf.apply(this, arguments); try { endBanner(); } catch (e) { } return r; };
   const rs = renderStart; renderStart = function () { const r = rs.apply(this, arguments); try { sndMusic(); } catch (e) { } return r; };
+})();
+
+</script>
+<script>
+/* ?look=3d: the restaurant in 3D (trial, off by default). This little piece is all that every player loads: it fetches models/belt3d.js
+   (three + dishes3d.js + belt3d.js, joined by build.py) only when the address asks for it. No WebGL, no painted table, or no file: today's table stays. */
+(function () {
+  if (new URLSearchParams(location.search).get('look') !== '3d') return;
+  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
+  var s = document.createElement('script'); s.src = 'models/belt3d.js?v=f8690dd4'; s.async = true; document.head.appendChild(s);
 })();
 
 </script>
@@ -12226,7 +12249,7 @@ GXR.init({ key: 'kaiten-kitchen', title: 'How to play', pages: PAGES, drawer: 'r
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '8b3220e067308980974ae8d002cd9367', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '8dfec439470601ba0f5a01f2a837b95f', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

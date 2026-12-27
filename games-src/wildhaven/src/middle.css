@@ -73,6 +73,9 @@
 .whm-lane .wht-stc { border-radius: 0; background: #fff6e5; } .whm-lane .whm-ten { box-shadow: inset 1px 0 0 #e6c9a0; }
 .whm-lane .whm-ga { background: #facd44; } .whm-lane .whm-gc { background: #72bc80; }
 #wht .whm-mk-cons { border-radius: 7px; border-color: #c8ecbd; }
+/* the two markers never cover each other: the conservation one keeps a marker's width from the appeal one, on the side it stands */
+.whm-lane .whm-mk-cons { left: max(calc(2px + (var(--i) + .5) * (100% - 4px) / var(--n)), calc(2px + (var(--a) + .5) * (100% - 4px) / var(--n) + 32px)); }
+.whm-lane .whm-mk-cons.whm-passed { left: min(calc(2px + (var(--i) + .5) * (100% - 4px) / var(--n)), calc(2px + (var(--a) + .5) * (100% - 4px) / var(--n) - 32px)); }
 .wht-goals { flex: 1 1 auto; min-width: 0; } .wht-goals[hidden], .wht-goalb[hidden] { display: none !important; }
 .whm-goals { display: flex; gap: 10px; }
 .whm-goal { flex: 0 1 auto; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center; padding: 3px 10px; border-radius: 7px; background: #fff6e5; color: #4a3540; font-size: var(--t2); line-height: 1.2; }

@@ -2,7 +2,7 @@
 function optObj() { return UI.opt = UI.opt || { scenario: 'g1', role: 0, level: 'normal', abil: [] }; }
 function logoSVG() { return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#2c5f6c" stroke="#fff4dc" stroke-width="1.4"/><path d="M12 3l2.4 7 6.6 2.4-6.6 1.8L12 21l-2.4-6.8L3 12.4 9.6 10z" fill="#fff4dc"/></svg>'; }
 function renderStart() {
-  const s = $('#start'); s.hidden = false; s.innerHTML = '';
+  const s = $('#start'), kept = s.dataset.v === UI.sv && !s.hidden ? [s.scrollTop, ($('#cfg') || {}).scrollTop || 0] : null; s.hidden = false; s.innerHTML = '';
   const rs = $('#rs'); if (rs && !UI.rsOpen) rs.hidden = true;
   if (typeof NET !== 'undefined' && NET.on) { s.dataset.v = 'net'; netStartScreen(s); return; }
   if (!UI.sv) UI.sv = UI.onl ? 'online' : 'title';
@@ -11,6 +11,7 @@ function renderStart() {
   if (ART.title) s.appendChild(h('img.ttl-bg.dim', { src: ART.title, alt: '' }));
   if (UI.sv === 'online') { s.appendChild(onlineEl()); return; }
   s.appendChild(setupEl());
+  if (kept) { s.scrollTop = kept[0]; const c = $('#cfg'); if (c) c.scrollTop = kept[1]; }
 }
 // a first-time Play goes straight to chapter 1 of the flight school; everybody else picks a flight
 function playNow() { newGame('vs'); }   // R3: a quick game is a real flight (Goal card first); the ladder lives in Story

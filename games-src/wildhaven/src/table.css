@@ -1054,7 +1054,7 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 #wht.wht-pc:not(.wht-sl) .wht-seat.wht-acting { box-shadow: 0 0 0 5px #f7d362, 0 12px 22px rgba(110, 70, 80, .23); }
 /* laptop: the one instruction stands right above the action cards, in a box of fixed height */
 #wht.wht-pc:not(.wht-sl) .wht-right > .wht-mat { flex: 0 0 auto; margin: 0; }
-#wht.wht-diet.wht-pc:not(.wht-sl) .wht-right > .wht-mat .wht-line { height: 76px; min-height: 76px !important; padding: 6px 8px !important; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: var(--t3) !important; line-height: 1.2; }
+#wht.wht-diet.wht-pc:not(.wht-sl) .wht-right > .wht-mat .wht-line { min-height: 76px !important; padding: 6px 8px !important; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: var(--t3) !important; line-height: 1.2; }
 #wht.wht-pc:not(.wht-sl) .wht-pillart { display: block; }   /* the card the rival plays, shown big beside its sentence */
 /* phone, the rival's turn: its board keeps one size through every step; 'Skip to my turn' lies under the card, on one line */
 #wht.wht-ph.wht-wait:has(.wht-turnpill) { --dockR: 230px !important; }
@@ -1066,7 +1066,7 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 .wht-cpic img, .wh-cart img { object-position: 50% 58%; }
 /* small laptop (1366x768): the instruction, the card rows and the pens share the right column without a scroll */
 @media (max-height: 899px) {
-  #wht.wht-diet.wht-pc:not(.wht-sl) .wht-right > .wht-mat .wht-line { height: 62px; min-height: 62px !important; font-size: var(--t2) !important; padding: 0 4px !important; }
+  #wht.wht-diet.wht-pc:not(.wht-sl) .wht-right > .wht-mat .wht-line { min-height: 62px !important; font-size: var(--t2) !important; padding: 0 4px !important; }
   #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) { gap: 4px; }
   #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts .wht-slot { flex-basis: 34px; height: 34px; }
   #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile) .wht-purse { min-height: 40px; }

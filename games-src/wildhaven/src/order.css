@@ -34,13 +34,14 @@
   /* ... or right under the five action cards, which keep one size through the whole turn */
   #wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts { flex: 0 1 auto; }
   #wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-slot { flex: 0 1 92px; height: 92px; }
+  #wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-act { align-content: safe center; }   /* a long reason below makes the cards lower: the name stays */
   #wht.wht-pc:not(.wht-sl) .wht-right > .wht-dock { justify-content: flex-start; align-content: flex-start; }
 }
 /* phone: the order stands over the cards of the market, where it stands in every other step */
 #wht.wht-ph.wht-mkton:not(.wht-v-disp) { grid-template-areas: "center" "mat" "top" "dock"; }
 @media (min-width: 720px) and (min-height: 520px) and (max-height: 899px) {   /* small laptop: the map needs the height, so a pen tile is one low row */
   #wht.wht-pc:not(.wht-sl) { --band: 72px; }
-  #wht.wht-pc:not(.wht-sl) .wht-boardwrap > .wht-mat { bottom: calc(var(--hch) + 14px); height: 66px; gap: 3px; }
+  #wht.wht-pc:not(.wht-sl) .wht-boardwrap > .wht-mat { bottom: calc(var(--hch) + 26px); height: 66px; gap: 3px; }
   #wht.wht-diet.wht-pc:not(.wht-sl) .wht-boardwrap > .wht-mat .wht-line { font-size: var(--t2) !important; }
   #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tok { min-height: 40px; height: 40px; padding: 0 16px; }
   #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile { height: 42px; padding: 2px 6px; grid-template-rows: auto auto; }
