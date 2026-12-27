@@ -1,59 +1,54 @@
 {
  "box": "x1",
- "status": "not built: the price in goods of all 3 is not public (the token route is)",
+ "note": "The old schemer cards. Prices, points and copies read from pictures of the printed cards.",
  "cards": [
   {
-   "name": "Swap Weasel",
-   "kind": "critter",
-   "colour": "tan",
-   "unique": true,
-   "cost": "Free if you put an occupied token on any building of yours. What it costs in goods: not public.",
-   "points": 0,
-   "copies": 1,
-   "effect": "When played, pick one rival and exchange hands. An empty hand is allowed (the rival gets nothing). A rival holding more than your hand limit first discards down to it, choosing which.",
-   "source": [
-    "publisher card list (public card data)",
-    "publisher question sheet",
-    "fan score app"
-   ],
-   "public": "partly"
-  },
-  {
-   "name": "Sneer Stoat",
-   "kind": "critter",
-   "colour": "purple",
-   "unique": true,
-   "cost": "Free if you put an occupied token on a purple building of yours. What it costs in goods: not public.",
-   "points": 2,
-   "copies": 1,
-   "effect": "At game end, 1 point for each event one chosen rival achieved; they keep theirs.",
-   "source": [
-    "publisher card list (public card data)",
-    "publisher question sheet",
-    "fan score app"
-   ],
-   "public": "partly"
-  },
-  {
-   "name": "Brawling Rat",
+   "key": "sm_rowdy",
+   "name": "Schemer the Rowdy",
    "kind": "critter",
    "colour": "green",
    "unique": true,
-   "cost": "Free if you put an occupied token on a green building of yours. What it costs in goods: not public.",
+   "cost": {
+    "berry": 3
+   },
    "points": 0,
    "copies": 1,
-   "effect": "When played only: move a green building or critter from a rival city into yours and activate it, then put this card into that rival's city. It activates for them: they discard 2 cards, and again at every later activation. Goods stay on a stolen goods store; a stolen paired card loses its pair; never a renowned card, a card with a renowned one on it, or a paired card. A full rival city is fine once the green card has left it. Neither move counts as playing a card.",
-   "source": [
-    "publisher card list (public card data)",
-    "publisher question sheet",
-    "fan score app"
-   ],
-   "public": "partly",
-   "note": "colour, unique and points from the score app only"
+   "effect": "When played: take a green card from a rival city into yours and use it, then this card goes into that city. There it makes its holder discard 2 cards, at once and at every production. Free by occupying any green building of yours.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "key": "sm_ruler",
+   "name": "Schemer the Ruler",
+   "kind": "critter",
+   "colour": "purple",
+   "unique": true,
+   "cost": {
+    "berry": 4
+   },
+   "points": 2,
+   "copies": 1,
+   "effect": "At the end: 1 point for each event one rival achieved. Free by occupying any purple building of yours.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "key": "sm_robber",
+   "name": "Schemer the Robber",
+   "kind": "critter",
+   "colour": "tan",
+   "unique": true,
+   "cost": {
+    "berry": 2
+   },
+   "points": 0,
+   "copies": 1,
+   "effect": "When played: swap your hand with a rival. Free by occupying any building of yours.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
   }
- ],
- "open": [
-  "price in goods of each",
-  "a second source for points"
  ]
 }

@@ -444,14 +444,14 @@ function trayChip(m, i, tg) {
     else inner = [h('b', ({ hostler_hedgehog: 'Inn −3', pulley_lift: 'Crane −3', thornhold_cells: 'Cells −3', gavel_marten: 'Swap' })[m.how] || 'Play'), m.via != null ? cardEl(m.via, 26) : null];
   } else if (m.type === 'worker' && m.k === 'journey') inner = [ic('road', 22), h('b', D.journey[m.i].points)];
   else if (m.type === 'choose') {
-    if (m.kind === 'power' || m.kind === 'basker') inner = [h('b', m.label.split(': ')[0]), h('span.eff', m.label.slice(m.label.indexOf(': ') + 2))];   // a jubilee power says what it does
+    if (m.kind === 'power' || m.kind === 'basker' || m.kind === 'tmap' || m.kind === 'rlcar' && m.label.includes(': ')) inner = [h('b', m.label.split(': ')[0]), h('span.eff', m.label.slice(m.label.indexOf(': ') + 2))];   // a jubilee power says what it does
     else if (m.card !== undefined && effQ()) inner = [h('b', cname(m.card)), h('span.eff', effLine(m.card))];
     else if (m.card !== undefined && faceQ()) inner = PV_ON ? [pvFace(m.card, { small: true })] : [cardEl(m.card, 78), h('b.tcn', cname(m.card))];   // R39: the choices face up, with names
     else if (m.card !== undefined) inner = [cardEl(m.card, UI.trayCw || 44)];
     else if (m.res !== undefined) inner = [ic(m.res, 24), h('b', m.label ? chipText(m.label) : rname(m.res, 1))];
     else inner = [h('b', chipText(m.label) || 'OK')];
   } else inner = [h('b', chipText(m.label))];
-  const b = h('button.tchip.glow' + (m.kind === 'power' || m.kind === 'basker' ? '.teff.jpow' : m.type === 'choose' && m.card !== undefined ? (effQ() ? '.teff' : faceQ() ? '.tcard.tbig' : '.tcard') : ''), { 'data-a': 'tm', 'data-mi': i, type: 'button', title: m.label || '' }, inner);
+  const b = h('button.tchip.glow' + (m.kind === 'power' || m.kind === 'basker' || m.kind === 'tmap' ? '.teff.jpow' : m.type === 'choose' && m.card !== undefined ? (effQ() ? '.teff' : faceQ() ? '.tcard.tbig' : '.tcard') : ''), { 'data-a': 'tm', 'data-mi': i, type: 'button', title: m.label || '' }, inner);
   if (m.label) b.setAttribute('aria-label', m.label);
   UI.tgEls[tg] = b; return b;
 }

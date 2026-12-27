@@ -926,13 +926,76 @@
    "public": "yes"
   },
   {
-   "key": "car_reward",
-   "name": "Car rewards",
-   "kind": "tile",
-   "copies": 18,
-   "effect": null,
-   "source": "rule book (count only); web search found no list of the rewards",
-   "public": "no"
+   "key": "car_token",
+   "name": "Token wagon",
+   "kind": "car reward",
+   "copies": 3,
+   "get": {
+    "pts": 1
+   },
+   "effect": "Gain 1 point token. Taken after you play the station card beside it, or (one of the three) after the Hill Halt.",
+   "source": "photo; rule book",
+   "public": "yes"
+  },
+  {
+   "key": "car_any",
+   "name": "Mixed wagon",
+   "kind": "car reward",
+   "copies": 3,
+   "get": {
+    "any": 1
+   },
+   "effect": "Gain 1 good of any kind. Taken after you play the station card beside it, or (one of the three) after the Hill Halt.",
+   "source": "photo; rule book",
+   "public": "yes"
+  },
+  {
+   "key": "car_berry",
+   "name": "Berry wagon",
+   "kind": "car reward",
+   "copies": 3,
+   "get": {
+    "berry": 1
+   },
+   "effect": "Gain 1 berry. Taken after you play the station card beside it, or (one of the three) after the Hill Halt.",
+   "source": "photo; rule book",
+   "public": "yes"
+  },
+  {
+   "key": "car_pebble",
+   "name": "Pebble wagon",
+   "kind": "car reward",
+   "copies": 3,
+   "get": {
+    "pebble": 1
+   },
+   "effect": "Gain 1 pebble. Taken after you play the station card beside it, or (one of the three) after the Hill Halt.",
+   "source": "photo; rule book",
+   "public": "yes"
+  },
+  {
+   "key": "car_resin",
+   "name": "Resin wagon",
+   "kind": "car reward",
+   "copies": 3,
+   "get": {
+    "resin": 1
+   },
+   "effect": "Gain 1 resin. Taken after you play the station card beside it, or (one of the three) after the Hill Halt.",
+   "source": "photo; rule book",
+   "public": "yes"
+  },
+  {
+   "key": "car_twig",
+   "name": "Twig wagon",
+   "kind": "car reward",
+   "copies": 3,
+   "get": {
+    "twig": 2
+   },
+   "effect": "Gain 2 twigs. Taken after you play the station card beside it, or (one of the three) after the Hill Halt.",
+   "source": "photo; rule book",
+   "public": "yes"
   }
  ]
 }

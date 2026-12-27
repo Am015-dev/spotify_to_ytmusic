@@ -38,17 +38,22 @@ function renderDrawers() {
 // ---- start screen
 // The boxes a player can switch on: only printed content, and only a box whose printed rules all work. Everything else in HB.EXTRA stays in the engine
 // so that an old save still opens and plays on; a saved choice of such a box is dropped here. Chosen on the title, remembered on this device (key hb_boxes2)
-const OFFER = ['river', 'jubilee'], BOXPICK = OFFER;
+const OFFER = ['river', 'railway', 'trail', 'jubilee', 'cubs', 'news', 'schemers'], BOXPICK = ['river', 'jubilee', 'cubs', 'news', 'schemers'];
+// as before: of these three big boxes, one at a time
+const CLASH = ['river', 'railway', 'trail'];
+function oneBig(o, keep) { const w = o[keep] && CLASH.includes(keep) ? keep : CLASH.find(c => o[c]); CLASH.forEach(c => { if (c !== w && o[c]) o[c] = false; }); return o; }
 const BOXNAME = Object.fromEntries(HB.EXTRA.map(e => [e.box, HB[e.box.toUpperCase()].name]));
-const BOXADDS = { river: 'The river box: frog, pearls, keepsakes, great works, 20 cards.', jubilee: 'Market, ribbon prize, a power for you, more places and events.' };
+const BOXADDS = { river: 'The river box: frog, pearls, keepsakes, great works, 20 cards.', jubilee: 'Market, ribbon prize, a power for you, more places and events.',
+  railway: 'Station cards with wagon rewards, guests, tickets. Not with the river or the mountain box.', trail: 'Weather, finds, maps and a closing journey. Not with the river or the station box.',
+  cubs: 'Little cubs and their school, 6 cards.', news: 'A morning sheet, a fair and a ball ground, 15 cards.', schemers: 'Three schemers who bother your rivals.' };
 const offered = o => Object.fromEntries(OFFER.map(k => [k, !!(o && o[k])]));
-const boxSet = l => offered(Object.fromEntries(l.map(k => [k, true])));
-function boxesOn() { try { const b = JSON.parse(localStorage.getItem('hb_boxes2')); if (b) return offered(b); }   // a saved choice stays as it is
+const boxSet = l => oneBig(offered(Object.fromEntries(l.map(k => [k, true]))));
+function boxesOn() { try { const b = JSON.parse(localStorage.getItem('hb_boxes2')); if (b) return oneBig(offered(b)); }   // a saved choice stays as it is
   catch (e) { } return boxSet(BOXPICK); }
 // is box b in the game on the table (G.x holds it), or on the title while no game runs
 function boxShown(b) { return G && UI.started ? !!(G.x && G.x[b]) : !!boxesOn()[b]; }
 function boxLine() { const on = OFFER.filter(b => boxesOn()[b]).map(b => BOXNAME[b]); return on.length ? 'With ' + on.length + (on.length === 1 ? ' extra: ' : ' extras: ') + on.join(', ') : 'Base box only'; }
-function boxWhy() { return OFFER.every(b => boxesOn()[b]) ? 'Both boxes: a longer game, more tabs to look at.' : 'Fewer boxes make a shorter game.'; }
+function boxWhy() { return 'One of river, station and mountain at a time. Fewer boxes make a shorter game.'; }
 // the first time something of a box can be used: one line under the prompt, once on this device, one per turn; its rules are one tap away
 const BOXNEW = { railway: 'New: Yard. Station cards, guests and tickets.', trail: 'New: Trail. Your finds and the weather.', river: 'New: River. Send your frog for pearls.', plans: 'New: two secret Plans. Meet them for points.', ridge: 'New: Ridge. Pay goods, climb, score.', water: 'New: Stream. Sail to landings for rewards.', fair: 'New: Fair. Enter spare cards for points.', jubilee: 'New: Jubilee. A market, a ribbon and your power.', rails: 'New: Train. Deliver parcels for points.', fog: 'New: Fog. Catch wisps, buy wonders.' };
 function boxNew() {
@@ -125,7 +130,7 @@ document.addEventListener('click', ev => {
     case 'guided': if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break;
     case 'opt': { const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); UI.opt = UI.opt || Object.assign({}, DEF); UI.opt[d.k] = isNaN(+d.v) ? d.v : +d.v; renderStart(); break; }
     case 'wsw': UI.wPan = d.v; snd('click', { vol: .4 }); render(); break;
-    case 'boxes': case 'box': { UI.boxOpen = true; const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); const b = a === 'box' ? boxesOn() : boxSet(d.v === 'all' ? OFFER : []); if (a === 'box') b[d.v] = !b[d.v]; try { localStorage.setItem('hb_boxes2', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
+    case 'boxes': case 'box': { UI.boxOpen = true; const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); const b = a === 'box' ? boxesOn() : boxSet(d.v === 'all' ? OFFER : []); if (a === 'box') { b[d.v] = !b[d.v]; oneBig(b, d.v); } try { localStorage.setItem('hb_boxes2', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
     case 'rules': GX.show('rulesd'); break;
     case 'lessons': try { GX.close(); } catch (e) { } if (typeof GXST !== 'undefined') GXST.picker(); break;
     case 'save': save(); toast('Game saved.'); break;

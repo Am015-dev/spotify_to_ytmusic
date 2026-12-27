@@ -1,40 +1,39 @@
 {
  "box": "x12",
- "status": "nothing to build: no give-away card with a public effect of its own and a public price",
+ "note": "The give-away cubs promo. Prices, points and copies read from pictures of the printed cards.",
  "cards": [
   {
-   "name": "Cubs",
+   "key": "sm_cubs",
+   "name": "Little Cubs",
    "kind": "critter",
    "colour": "green",
    "unique": false,
-   "cost": "not public",
+   "cost": {
+    "berry": 3
+   },
    "points": 1,
    "copies": 4,
-   "effect": "Effect not public.",
-   "source": [
-    "publisher card list (public card data)",
-    "fan score app"
-   ],
-   "public": "no",
-   "note": "share one space; from the score app"
+   "effect": "All your Little Cubs share one space. When played and in production: take 1 point token and draw 1 card for each Little Cubs in your city.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
   },
   {
+   "key": "sm_cub_school",
    "name": "Cub School",
    "kind": "building",
    "colour": "purple",
    "unique": true,
-   "cost": "not public",
+   "cost": {
+    "twig": 2,
+    "resin": 2
+   },
    "points": 1,
    "copies": 2,
-   "effect": "Lets an occupied token bring a Cubs card in free; end scoring for Cubs: sources differ.",
-   "source": [
-    "fan score app",
-    "fan listing"
-   ],
-   "public": "partly"
+   "effect": "At the end: 2 points for each Little Cubs in your city.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
   }
- ],
- "open": [
-  "the other give-away cards listed publicly are other pictures of base and renowned cards, so they change nothing"
  ]
 }

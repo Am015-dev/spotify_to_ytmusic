@@ -16,14 +16,21 @@ const pick = (G, re) => { const m = HB.moves(G, G.q.who).find(x => re.test(x.lab
 const all = G => { while (G.q) HB.apply(G, HB.moves(G, G.q.who)[0]); };
 const P = (G, s) => G.players[s || 0];
 
-test('the table and the game data agree: 33 find cards (30 in, 3 out), 12 weather cards, same names, kinds, points and copies', () => {
-  const t = table.cards, fin = t.filter(c => c.kind !== 'weather' && c.public !== 'no'), wx = t.filter(c => c.kind === 'weather');
-  eq([wx.length, fin.length, t.filter(c => c.group === 'find' && c.in === false).length], [12, 30, 3]);
+test('map tiles: 24, table = data; 1 more than players lies on each stretch', () => { const t = table.cards.filter(c => c.group === 'tile'); eq(t.map(c => [c.name, c.points, c.cost]), R.maps.map(c => [c.name, c.pts, c.cost])); eq(t.length, 24); const G = mk(3); eq(W(G).maps.map(r => r.length), [4, 4, 4]); eq(mk(1).x.trail.maps.map(r => r.length), [2, 2, 2]); });
+const trip = (maps, kit) => { const G = quiet(), p = P(G); W(G).pl[0].maps = maps.map(n => R.maps.findIndex(m => m.name === n)); (kit || []).forEach(k => give(G, 0, k)); p.res = { twig: 0, resin: 0, pebble: 0, berry: 0 }; p.pts = 0; return G; };
+const go = G => doM(G, 0, m => m.type === 'pass'), yes = G => pick(G, /^Pay .*points$/), pts = G => HB.score(G, 0).boxes;
+test('closing journey: pay in order, stop when you like, only paid stops score', () => { const G = trip(['Stilt Wood', 'Honeyed Grotto']); P(G).res.twig = 3; go(G); eq(G.q.kind, 'tgo'); yes(G); eq([P(G).res.twig, pts(G), !!(G.q && G.q.who === 0 && G.q.kind === 'tgo')], [0, 3, false]); });
+test('closing journey: any goods, cards and point tokens pay their share', () => { const G = trip(['Twin Lantern Gap', 'Otter Bay']), [a, b] = hold(G, 0, ['flintpit', 'amber_still']); P(G).pts = 3; P(G).res.pebble = 1; go(G); yes(G); eq(P(G).pts, 0); yes(G); pick(G, /pebble/); pick(G, /Discard/); pick(G, /Discard/); eq([pts(G), P(G).res.pebble, P(G).hand.length, G.discard.includes(a) && G.discard.includes(b)], [7, 0, 0, true]); T.inv(G); });
+test('Gorge Gate first for 6 goods, Far Water last for 6 cards, Whole-Way Trail adds 4', () => { const G = trip(['Reed Meres'], ['gorge_gate', 'far_water', 'whole_path']); P(G).res.berry = 8; hold(G, 0, ['flintpit', 'flintpit', 'flintpit', 'amber_still', 'amber_still', 'amber_still']); go(G); yes(G); for (let i = 0; i < 6; i++) pick(G, /berry/); yes(G); pick(G, /berry/); pick(G, /berry/); yes(G); for (let i = 0; i < 6; i++) pick(G, /Discard/); eq([pts(G), P(G).res.berry, P(G).hand.length], [7 + 2 + 7 + 4, 0, 0]); T.inv(G); });
+test('getting ready: chart a map, then keep a find; the solo bear takes the other map', () => { for (const np of [2, 1]) { const G = quiet(), B = np === 1 ? mk(1) : G; if (np === 1) B.x.trail.wx = [3, 3, 3, 3]; prepare(B, 0); eq(B.q.kind, 'tmap'); const i = B.q.opts[0].d.i, other = B.x.trail.maps[0][1], was = B.grim && B.grim.pts; HB.apply(B, HB.moves(B, 0)[0]); eq([B.x.trail.pl[0].maps, B.q.kind], [[i], 'tfind']); if (B.grim) eq(B.grim.pts - was >= R.maps[other].pts, true); } });
+test('the table and the game data agree: 33 find cards, 12 weather cards, same names, kinds, points and copies', () => {
+  const t = table.cards, fin = t.filter(c => c.group === 'find' && c.public !== 'no'), wx = t.filter(c => c.kind === 'weather');
+  eq([wx.length, fin.length, t.filter(c => c.in === false).length], [12, 33, 0]);
   eq(fin.map(c => [c.name, c.kind, c.points]).sort(), R.finds.map(c => [c.name, c.kind, c.pts || 0]).sort());
   eq(wx.map(c => c.name), R.weather.flatMap(l => l.slice(0, 3).map(c => c.name)));
-  eq(R.finds.filter(c => c.kind === 'beast').length, 5); eq([0, 1, 2].map(a => R.finds.filter(c => c.area === a).length), [11, 10, 9]);
+  eq(R.finds.filter(c => c.kind === 'beast').length, 5); eq([0, 1, 2].map(a => R.finds.filter(c => c.area === a).length), [11, 10, 12]);
 });
-test('setup: a weather card per season, three find piles, nobody has anything; the eagle stays out of a solo game', () => { const G = HB.newGame({ players: [{}, {}, {}], seed: 3, boxes: { trail: true } }); eq([W(G).wx.length, W(G).deck.map(d => d.length), W(G).pl.length], [4, [11, 10, 9], 3]); eq(W(mk(1)).deck[1].includes(FI('great_eagle')), false); eq(HB.cardCount(G), HB.cardCount(HB.newGame({ players: [{}, {}], seed: 1 }))); });
+test('setup: a weather card per season, three find piles, nobody has anything; the eagle stays out of a solo game', () => { const G = HB.newGame({ players: [{}, {}, {}], seed: 3, boxes: { trail: true } }); eq([W(G).wx.length, W(G).deck.map(d => d.length), W(G).pl.length], [4, [11, 10, 12], 3]); eq(W(mk(1)).deck[1].includes(FI('great_eagle')), false); eq(HB.cardCount(G), HB.cardCount(HB.newGame({ players: [{}, {}], seed: 1 }))); });
 
 // ---- weather
 const forest = (G, key) => { const i = HB.DATA.forest.findIndex(f => f.key === key); G.forest[0] = i; };

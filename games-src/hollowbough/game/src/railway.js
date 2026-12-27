@@ -1,4 +1,5 @@
 // The Station Yard (printed railway box): rules. State: G.x.railway = { st:[3 station cards], gp:[[guest pile],[guest pile]] (top = last), gd:[discarded guests],
+//   car:[the wagon tile beside each station card], bag:[tiles to draw], used:[tiles taken],
 //   pl:[{ gold, t:[outbound,inbound], res, ready, guests:[], pow, attic:[], snail:[] }] }. Card flags (data-railway.js) drive the engine hooks.
 (function (g) {
 'use strict';
@@ -19,6 +20,18 @@ const worth = id => 0.4 + CARD(id).pts * 0.6 + (CARD(id).color === 'green' ? 0.5
 const refill = () => { const t = S().st; for (let i = 0; i < 3; i++) if (t[i] == null || t[i] < 0) { const c = X.deckTake(); t[i] = c; } };
 const stCards = () => S().st.filter(c => c >= 0);
 const topG = i => { const q = S(); if (!q.gp[0].length && !q.gp[1].length && q.gd.length) { X.shuffle(q.gd); const n = Math.ceil(q.gd.length / 2); q.gp = [q.gd.slice(0, n), q.gd.slice(n)]; q.gd = []; } const p = q.gp[i]; return p.length ? p[p.length - 1] : -1; };
+
+// ---------- wagon rewards: taken when the turn's effects are done, then a new tile comes out of the bag ----------
+const atEnd = (h, d) => { const ag = gs().ag, i = ag.findIndex(a => a.h === 'endTurn'); ag.splice(i < 0 ? ag.length : i, 0, { h, d }); };
+const carWorth = [1, 0.9, 0.55, 0.8, 0.7, 0.8];
+H.rlCar = d => {
+  const q = S(), t = q.car[d.i], c = R.cars[t]; if (!c) return;
+  q.used.push(t); if (!q.bag.length) { q.bag = X.shuffle(q.used); q.used = []; } q.car[d.i] = q.bag.pop();
+  X.use('rl:' + c.key); X.lg(P(d.seat).name + ' takes the ' + c.name + '.');
+  if (c.get) X.gain(d.seat, c.get); else if (c.key === 'car_token') P(d.seat).pts++; else goods(d.seat, 1);
+};
+// after the Hill Halt: the reward of one of the three wagons
+const pickCar = s => { if (S().car) ask(s, 'rlcar', 'Take the reward of one wagon?', S().car.map((t, i) => ({ label: R.cars[t].name + ': ' + R.cars[t].text, h: 'rlCar', d: { seat: s, i, v: carWorth[t] } })).concat([skip()])); };
 
 // ---------- guests ----------
 function meets(s, n) {
@@ -177,11 +190,11 @@ HB.SRCNAME = SRC;
 const inPool = s => X.meadowCards().concat(stCards());
 const waiting = s => P(s).dep.map((pl, j) => ({ pl, j })).filter(x => !x.pl.perm && x.pl.k !== 'event');
 const ticketOk = (s, i) => me(s).t[i] && (i === 0 || P(s).season >= 2) && waiting(s).some(w => { const p = P(s), sv = p.dep.splice(w.j, 1)[0], alt = X.locOpts(s).some(l => !(l.k === sv.k && l.i === sv.i && l.c === sv.c)); p.dep.splice(w.j, 0, sv); return alt; });
-const SPOT = [['Hill Halt', 'Discard 3 cards from the meadow or station, then take 3 of them into your hand'], ['Guest House', 'Send one waiting guest away and welcome one of the two on show']];
+const SPOT = [['Hill Halt', 'Discard 3 cards from the meadow or station, take 3 into your hand, then 1 wagon reward'], ['Guest House', 'Send one waiting guest away and welcome one of the two on show']];
 const spotOpen = (s, i) => !P(s).dep.some(pl => pl.k === 'rail' && pl.i === i) && (i === 0 ? inPool().length >= 3 && room(s) : topG(0) >= 0 || topG(1) >= 0);
 H.rlHill = d => {   // step 'cut': discard 3; then 'take': take 3
-  if (d.left <= 0) { if (d.step === 'cut') { X.refill(); refill(); X.now('rlHill', { seat: d.seat, step: 'take', left: 3 }); } else { X.refill(); refill(); } return; }
-  if (d.step === 'take' && !room(d.seat)) { X.refill(); refill(); return; }
+  if (d.left <= 0) { if (d.step === 'cut') { X.refill(); refill(); X.now('rlHill', { seat: d.seat, step: 'take', left: 3 }); } else { pickCar(d.seat); X.refill(); refill(); } return; }
+  if (d.step === 'take' && !room(d.seat)) { pickCar(d.seat); X.refill(); refill(); return; }
   const cut = d.step === 'cut', pool = inPool(); if (!pool.length) { X.now('rlHill', { seat: d.seat, step: d.step, left: 0 }); return; }
   ask(d.seat, cut ? 'rlcut' : 'rltake', cut ? 'Discard 3 cards on the table (' + d.left + ' to go)' : 'Take 3 cards into your hand (' + d.left + ' to go)', pool.map(id => ({ label: (cut ? 'Discard ' : 'Take ') + cn(id), card: id, h: 'rlHillGo', d: { seat: d.seat, step: d.step, left: d.left, id, v: cut ? -worth(id) : worth(id) } })));
 };
@@ -227,6 +240,7 @@ HB.BOX.railway = {
     const pw = X.shuffle(R.powers.map((_, i) => i)), jub = !!G.x.jubilee;   // with the jubilee box its powers are dealt instead
     q.pl = G.players.map((_, i) => ({ gold: 3, t: [true, true], res: -1, ready: true, guests: [], pow: jub ? '' : R.powers[pw[i % pw.length]].key, attic: [], snail: [] }));
     refill();
+    q.bag = X.shuffle(R.cars.flatMap((c, i) => Array(c.copies).fill(i))); q.car = [0, 1, 2].map(() => q.bag.pop()); q.used = [];
     for (const w of q.pl) if (w.pow === 'snail') for (let i = 0; i < 7; i++) w.snail.push(X.deckTake());
     if (!jub) G.noSpring = true;   // with player powers the spring brings no new worker
     if (G.x.water) G.bev = G.bev.filter(e => D.basicEvents[e.k].x !== 'railway');
@@ -237,7 +251,7 @@ HB.BOX.railway = {
     if (!jub) G.players.forEach((p, i) => X.lg(p.name + ' has the power ' + R.powers.find(a => a.key === q.pl[i].pow).name + '.'));
   },
   sources(a) { const w = me(a.seat); for (const id of stCards()) a.srcs.push([id, 'station']); if (w.res >= 0) a.srcs.push([w.res, 'reserve']); for (const id of w.attic) a.srcs.push([id, 'attic']); },
-  take(d) { const w = me(d.seat); if (d.from === 'station') { S().st[S().st.indexOf(d.id)] = -1; const G = gs(); if (G.grim) G.grim.pts++; } else if (d.from === 'reserve') { w.res = -1; const G = gs(); if (G.grim) X.later('rlGrimRes', {}); } else out1(w.attic, d.id); },
+  take(d) { const w = me(d.seat); if (d.from === 'station') { const at = S().st.indexOf(d.id); if (S().car) atEnd('rlCar', { seat: d.seat, i: at }); S().st[at] = -1; const G = gs(); if (G.grim) G.grim.pts++; } else if (d.from === 'reserve') { w.res = -1; const G = gs(); if (G.grim) X.later('rlGrimRes', {}); } else out1(w.attic, d.id); },
   afterTake() { refill(); },
   how(a) {
     const { seat, id, from, out } = a, w = me(seat), c = CARD(id), p = P(seat);
@@ -283,9 +297,9 @@ HB.BOX.railway = {
     for (const e of p.city) { const b = bonusOf(s, key(e.id)); if (b) { o.bonus += b; o.det.push({ card: e.id, bonus: b }); } if (key(e.id) === 'copying_dormouse') { const m = copyBest(s); if (m) { o.bonus += m; o.det.push({ card: e.id, bonus: m }); } } }
   },
   cards(add) { const q = S(); q.st.forEach(id => { if (id >= 0) add(id, 'station'); }); q.pl.forEach(w => { if (w.res >= 0) add(w.res, 'reserve'); w.attic.forEach(id => add(id, 'attic')); w.snail.forEach(id => add(id, 'snail')); }); },
-  check(err) { const q = S(); if (q.gp[0].length + q.gp[1].length + q.gd.length + q.pl.reduce((n, w) => n + w.guests.length, 0) !== R.guests.length) err.push('guests lost'); q.pl.forEach((w, i) => { if (w.gold < 0) err.push('golden tokens below 0 seat ' + i); }); },
+  check(err) { const q = S(); if (q.car && q.car.length + q.bag.length + q.used.length !== 18) err.push('wagons lost'); if (q.gp[0].length + q.gp[1].length + q.gd.length + q.pl.reduce((n, w) => n + w.guests.length, 0) !== R.guests.length) err.push('guests lost'); q.pl.forEach((w, i) => { if (w.gold < 0) err.push('golden tokens below 0 seat ' + i); }); },
   // piles are face down: the snail stacks and the order under the top guests
-  strip(v, seat) { const q = v.x.railway; q.pl.forEach((w, i) => { w.snail = w.snail.map(() => -1); if (i !== seat) w.attic = w.attic.map(() => -1); }); q.gp = q.gp.map(p => p.length ? p.slice(0, -1).sort((a, b) => a - b).concat(p.slice(-1)) : p); },
+  strip(v, seat) { const q = v.x.railway; if (q.bag) q.bag.sort(); q.pl.forEach((w, i) => { w.snail = w.snail.map(() => -1); if (i !== seat) w.attic = w.attic.map(() => -1); }); q.gp = q.gp.map(p => p.length ? p.slice(0, -1).sort((a, b) => a - b).concat(p.slice(-1)) : p); },
   hidden(v, seat, fill) { const q = v.x.railway; q.pl.forEach(w => { w.snail = fill(w.snail); w.attic = fill(w.attic); }); },
   value(V, s) {
     return X.withG(V, () => { const w = me(s), more = 3 - P(s).season; let v = 0; for (const k of w.guests) v += meets(s, R.guests[k].need) ? R.guests[k].pts : gval(s, k) * (more ? 0.6 : 0.1);
@@ -299,7 +313,7 @@ HB.BOX.railway = {
     const res = w.res < 0 && w.ready ? inPool().map(id => ({ tg: 'reserve:' + id, name: 'Reserve ' + cn(id), text: 'Play it later for 1 good less.' })) : [];
     return { tab: 'Yard', title: 'Station yard', count: w.gold, head: [w.gold + ' golden tokens', 'Tickets ' + w.t.filter(Boolean).length, 'Reserve ' + (w.res >= 0 ? 'holding a card' : w.ready ? 'ready' : 'after Prepare')],
       note: pw ? { h: pw.name, t: pw.text } : null,
-      groups: [{ h: 'Station cards', rows: stCards().map(id => card(id, 'station')) },
+      groups: [{ h: 'Station cards', rows: stCards().map(id => { const r = card(id, 'station'), c = q.car && R.cars[q.car[q.st.indexOf(id)]]; if (c) r.text = c.name + ': ' + c.text + ' ' + r.text; return r; }) },
         { h: w.res >= 0 || w.attic.length ? 'Set aside for you' : '', rows: (w.res >= 0 ? [card(w.res, 'reserve')] : []).concat(w.attic.map(id => card(id, 'attic'))) },
         { h: 'Places for a worker', cols: 2, rows: [spot(0), spot(1)] },
         { h: 'Tickets', rows: [0, 1].filter(i => w.t[i]).map(i => ({ tg: 'ticket:' + i, name: i ? 'Return ticket' : 'Outbound ticket', text: 'Move one of your workers to another place and use it.' + (i ? ' From summer on.' : ''), why: i && P(s).season < 2 ? 'Only from summer on.' : 'No worker of yours can move now.' })) },
@@ -335,7 +349,7 @@ function baseBonus(s, k) {
 function copyBest(s) { let m = 0; for (const r of rivals(s)) for (const e of X.cityEntries(r)) if (CARD(e.id).color === 'purple' && key(e.id) !== 'copying_dormouse') m = Math.max(m, baseBonus(s, key(e.id))); return m; }
 
 const QV = (W, s, o) => o.d && o.d.v != null ? o.d.v : 0;
-for (const k of ['rlrun', 'rldraw', 'rlgive', 'rlpantry', 'rlrag', 'rltink', 'rlbooth', 'rlbuy', 'rljay', 'rlwork', 'rlsign', 'rlcut', 'rltake', 'rlsend', 'rlguest', 'rlbat', 'rlbee', 'rlsnail', 'rlkeep', 'rltie']) HB.BOXQ = Object.assign(HB.BOXQ || {}, { [k]: QV });
+for (const k of ['rlrun', 'rldraw', 'rlgive', 'rlpantry', 'rlrag', 'rltink', 'rlbooth', 'rlbuy', 'rljay', 'rlwork', 'rlsign', 'rlcut', 'rltake', 'rlsend', 'rlguest', 'rlbat', 'rlbee', 'rlsnail', 'rlkeep', 'rltie', 'rlcar']) HB.BOXQ = Object.assign(HB.BOXQ || {}, { [k]: QV });
 HB.BOXV = Object.assign(HB.BOXV || {}, {
   likeness_booth: () => 0.7, jam_steward: () => 2, toll_arch: rem => 0.6 * rem, work_foreman: rem => 0.5 * rem, lending_shelf: (rem, fut) => 1.2 * fut, understudy_jay: () => 1, greeting_goose: (rem, fut) => 1.2 * fut, glass_pavilion: () => 4,
   plenty_pantry: rem => 0.8 * rem, shift_vole: () => 0.8, glass_nursery: rem => 0.8 * rem, workshop_yard: rem => 0.8 * rem, bargain_hare: () => 0.9, twin_gleaner: rem => 0.8 * rem, colour_gallery: () => 3, ticket_counter: rem => 0.6 * rem,

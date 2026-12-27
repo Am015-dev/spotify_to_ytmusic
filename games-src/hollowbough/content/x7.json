@@ -549,57 +549,395 @@
   },
   {
    "group": "find",
-   "name": "Last-map trail (4 points)",
-   "kind": "needs maps",
+   "name": "Whole-Way Trail",
+   "kind": "score",
    "cost": null,
-   "points": null,
+   "points": 4,
    "copies": 1,
-   "effect": "4 points if you pay every map of your closing journey",
+   "effect": "4 points at the end if you paid for every map tile of your closing journey.",
    "area": "High passes",
-   "source": "rule book (public copy); second public copy of the same text agrees",
-   "public": "no",
-   "in": false,
+   "source": "photo; rule book",
+   "public": "yes",
+   "in": true,
    "why": "needs the map tiles, which are not public"
   },
   {
    "group": "find",
-   "name": "First-stage tile",
-   "kind": "needs maps",
+   "name": "Gorge Gate",
+   "kind": "stage",
    "cost": null,
-   "points": null,
+   "points": 7,
    "copies": 1,
-   "effect": "first stage of the closing journey, costs 6 goods of any kind; points not public",
+   "effect": "Goes at the start of your closing journey: pay 6 goods of any kind, 7 points.",
    "area": "Far crest",
-   "source": "rule book (public copy); second public copy of the same text agrees",
-   "public": "no",
-   "in": false,
+   "source": "photo; rule book",
+   "public": "yes",
+   "in": true,
    "why": "needs the map tiles, which are not public"
   },
   {
    "group": "find",
-   "name": "Last-stage tile",
-   "kind": "needs maps",
+   "name": "Far Water",
+   "kind": "stage",
    "cost": null,
-   "points": null,
+   "points": 7,
    "copies": 1,
-   "effect": "last stage of the closing journey, costs 6 cards; points not public",
+   "effect": "Goes at the end of your closing journey: discard 6 cards, 7 points.",
    "area": "Far crest",
-   "source": "rule book (public copy); second public copy of the same text agrees",
-   "public": "no",
-   "in": false,
+   "source": "photo; rule book",
+   "public": "yes",
+   "in": true,
    "why": "needs the map tiles, which are not public"
   },
   {
    "group": "tile",
-   "name": "Map tiles",
+   "name": "Bramble Ford",
    "kind": "map tile",
-   "cost": null,
-   "points": null,
-   "copies": 24,
-   "effect": "taken at each get-ready, paid in order at the end for points",
-   "source": "rule book shows only examples",
-   "public": "no",
-   "in": false
+   "cost": {
+    "cards": 1,
+    "berry": 1
+   },
+   "points": 2,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 2 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Twin Lantern Gap",
+   "kind": "map tile",
+   "cost": {
+    "tokens": 3
+   },
+   "points": 4,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 4 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Still Water Rim",
+   "kind": "map tile",
+   "cost": {
+    "any": 5
+   },
+   "points": 5,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 5 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Hollow Warren",
+   "kind": "map tile",
+   "cost": {
+    "cards": 4
+   },
+   "points": 4,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 4 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Sunbaked Flats",
+   "kind": "map tile",
+   "cost": {
+    "berry": 1,
+    "twig": 1,
+    "resin": 1,
+    "pebble": 1,
+    "cards": 1
+   },
+   "points": 6,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 6 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Steaming Pools",
+   "kind": "map tile",
+   "cost": {
+    "any": 3
+   },
+   "points": 3,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 3 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Honeyed Grotto",
+   "kind": "map tile",
+   "cost": {
+    "resin": 3
+   },
+   "points": 4,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 4 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Otter Bay",
+   "kind": "map tile",
+   "cost": {
+    "cards": 2,
+    "any": 1
+   },
+   "points": 3,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 3 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Grey Fangs",
+   "kind": "map tile",
+   "cost": {
+    "pebble": 3
+   },
+   "points": 5,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 5 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Worm Gorge",
+   "kind": "map tile",
+   "cost": {
+    "twig": 1,
+    "resin": 1,
+    "pebble": 1
+   },
+   "points": 4,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 4 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Reed Meres",
+   "kind": "map tile",
+   "cost": {
+    "any": 2
+   },
+   "points": 2,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 2 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Tiny Vale",
+   "kind": "map tile",
+   "cost": {
+    "cards": 3
+   },
+   "points": 3,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 3 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Stilt Wood",
+   "kind": "map tile",
+   "cost": {
+    "twig": 3
+   },
+   "points": 3,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 3 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Mouse Crossing",
+   "kind": "map tile",
+   "cost": {
+    "cards": 2
+   },
+   "points": 2,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 2 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Winding Ferry",
+   "kind": "map tile",
+   "cost": {
+    "tokens": 2
+   },
+   "points": 3,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 3 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Painted Meadow",
+   "kind": "map tile",
+   "cost": {
+    "berry": 5
+   },
+   "points": 6,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 6 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Far Lookout Fort",
+   "kind": "map tile",
+   "cost": {
+    "cards": 1,
+    "twig": 1
+   },
+   "points": 2,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 2 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Sandstone Cut",
+   "kind": "map tile",
+   "cost": {
+    "cards": 1,
+    "resin": 1
+   },
+   "points": 2,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 2 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Veiled Cascade",
+   "kind": "map tile",
+   "cost": {
+    "cards": 3,
+    "any": 3
+   },
+   "points": 6,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 6 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "New Bramble Fields",
+   "kind": "map tile",
+   "cost": {
+    "berry": 3
+   },
+   "points": 4,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 4 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Round Isle",
+   "kind": "map tile",
+   "cost": {
+    "cards": 5
+   },
+   "points": 5,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 5 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Wrecker Sands",
+   "kind": "map tile",
+   "cost": {
+    "twig": 2,
+    "resin": 2
+   },
+   "points": 5,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 5 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "Flat Top Hill",
+   "kind": "map tile",
+   "cost": {
+    "cards": 1,
+    "pebble": 1
+   },
+   "points": 3,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 3 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "group": "tile",
+   "name": "The Marsh",
+   "kind": "map tile",
+   "cost": {
+    "cards": 1,
+    "any": 1
+   },
+   "points": 2,
+   "copies": 1,
+   "effect": "Pay the price on the closing journey, after the tiles before it: 2 points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
   }
  ]
 }

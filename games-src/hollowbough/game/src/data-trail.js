@@ -1,5 +1,5 @@
 // Add-on box "The Mountain Trail": the printed effects of the mountain box, in our own names and words (content/x7.json).
-// Not here because their values are not public: the map tiles and so the closing expedition, and the three find cards that need it.
+// The 24 map tiles make each player's closing journey; its three find cards are the last three of the far crest.
 (function (g) {
   var HB = g.HB = g.HB || {};
   var f = function (key, area, kind, name, text, pic, more) { return Object.assign({ key: key, area: area, kind: kind, name: name, text: text, pic: pic }, more || {}); };
@@ -51,10 +51,21 @@
       f('long_road_path', 2, 'score', 'Long Road Path', '1 point for each point you scored on the Long Road, up to 7.', 'station_meadow_end', { pts: 7 }),
       f('walkers_town', 2, 'score', 'Walkers\' Town', '6 points at the end, less 1 for each tan card.', 'station_mossy_halt', { pts: 6 }),
       f('elders_town', 2, 'score', 'Elders\' Town', '6 points at the end, less 1 for each blue card.', 'station_reading_room', { pts: 6 }),
-      f('wayhouse_town', 2, 'score', 'Wayhouse Town', '6 points at the end, less 1 for each red card.', 'station_market_loop', { pts: 6 })
+      f('wayhouse_town', 2, 'score', 'Wayhouse Town', '6 points at the end, less 1 for each red card.', 'station_market_loop', { pts: 6 }),
+      f('whole_path', 2, 'score', 'Whole-Way Trail', '4 points at the end if you paid for every stop of your closing journey.', 'ledge_slate_step', { pts: 4 }),
+      f('gorge_gate', 2, 'stage', 'Gorge Gate', 'The first stop of your closing journey: pay 6 goods of any kind for 7 points.', 'ledge_goat_gate', { pts: 7, cost: { any: 6 } }),
+      f('far_water', 2, 'stage', 'Far Water', 'The last stop of your closing journey: discard 6 cards for 7 points.', 'ledge_spring_basin', { pts: 7, cost: { cards: 6 } })
     ]
   };
-  R.lists = [['Weather', [].concat.apply([], R.weather), '1 of 3 for each season'], ['Find', R.finds, '3 are shown, you keep 1']];
+  // map tiles: [name, points, price]; price keys: the four goods, any, cards (from your hand), tokens (point tokens)
+  R.costText = function (c) { return ['berry', 'twig', 'resin', 'pebble', 'any', 'cards', 'tokens'].filter(function (k) { return c[k]; }).map(function (k) { var n = c[k], s = n === 1 ? '' : 's';
+    return n + ' ' + (k === 'berry' ? (n === 1 ? 'berry' : 'berries') : k === 'resin' ? 'resin' : k === 'any' ? (n === 1 ? 'good' : 'goods') + ' of any kind' : k === 'cards' ? 'card' + s : k === 'tokens' ? 'point token' + s : k + s); }).join(', '); };
+  R.maps = [['Bramble Ford', 2, { cards: 1, berry: 1 }], ['Twin Lantern Gap', 4, { tokens: 3 }], ['Still Water Rim', 5, { any: 5 }], ['Hollow Warren', 4, { cards: 4 }], ['Sunbaked Flats', 6, { berry: 1, twig: 1, resin: 1, pebble: 1, cards: 1 }],
+    ['Steaming Pools', 3, { any: 3 }], ['Honeyed Grotto', 4, { resin: 3 }], ['Otter Bay', 3, { cards: 2, any: 1 }], ['Grey Fangs', 5, { pebble: 3 }], ['Worm Gorge', 4, { twig: 1, resin: 1, pebble: 1 }], ['Reed Meres', 2, { any: 2 }], ['Tiny Vale', 3, { cards: 3 }],
+    ['Stilt Wood', 3, { twig: 3 }], ['Mouse Crossing', 2, { cards: 2 }], ['Winding Ferry', 3, { tokens: 2 }], ['Painted Meadow', 6, { berry: 5 }], ['Far Lookout Fort', 2, { cards: 1, twig: 1 }], ['Sandstone Cut', 2, { cards: 1, resin: 1 }],
+    ['Veiled Cascade', 6, { cards: 3, any: 3 }], ['New Bramble Fields', 4, { berry: 3 }], ['Round Isle', 5, { cards: 5 }], ['Wrecker Sands', 5, { twig: 2, resin: 2 }], ['Flat Top Hill', 3, { cards: 1, pebble: 1 }], ['The Marsh', 2, { cards: 1, any: 1 }]
+  ].map(function (a, i) { return { key: 'map_' + i, name: a[0], pts: a[1], cost: a[2], text: 'Pay ' + R.costText(a[2]) + ': ' + a[1] + ' points.' }; });
+  R.lists = [['Map tile', R.maps, 'face up on the trail'], ['Weather', [].concat.apply([], R.weather), '1 of 3 for each season'], ['Find', R.finds, '3 are shown, you keep 1']];
   HB.EXTRA = (HB.EXTRA || []).concat([{ box: 'trail', cards: [] }]);
   if (typeof module === 'object' && module.exports) module.exports = R;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -1,4 +1,4 @@
-// Rules of "The Mountain Trail". State: G.x.trail = { wx:[4], seen:[4 flags], deck:[[find index] x3], row:[], hold:[card], pl:[{ got:[{ k, tuck:[], on:[] }], berry, over }] }
+// Rules of "The Mountain Trail". State: G.x.trail = { wx:[4], seen:[4 flags], deck:[[find index] x3], row:[], hold:[card], pl:[{ got:[{ k, tuck:[], on:[] }], berry, over, maps:[tile], done }], maps:[[tile] x3] }
 // k = index in HB.TRAIL.finds; tuck = cards under a card, on = cards lying face up on it. Workers on a find: dep { k:'tfind', o, f:key }; a great beast: dep.big.
 (function (g) {
 'use strict';
@@ -70,6 +70,27 @@ function beastLocs(s, b) {
   return l.filter(x => !(x.k === 'forest' && wx(s) === 'glaze')).map(x => { const loc = Object.assign({}, x); delete loc.label; return { label: x.label, d: { seat: s, b, loc } }; });
 }
 
+// ---------- the closing journey ----------
+const stage = k => F[FI(k)];
+const journey = s => (mine(s, 'gorge_gate') ? [stage('gorge_gate')] : []).concat((me(s).maps || []).map(i => R.maps[i]), mine(s, 'far_water') ? [stage('far_water')] : []);
+const canGo = (s, c) => { const p = P(s), fix = RES.reduce((n, r) => n + (c[r] || 0), 0); return RES.every(r => p.res[r] >= (c[r] || 0)) && X.rsum(p.res) - fix >= (c.any || 0) && p.hand.length >= (c.cards || 0) && p.pts >= (c.tokens || 0); };
+H.mtJourney = d => {
+  const s = d.seat, t = journey(s)[me(s).done]; if (!t || !canGo(s, t.cost)) return;
+  X.ask(s, 'tgo', 'Your journey: travel to ' + t.name + '?', [{ label: 'Pay ' + R.costText(t.cost) + ': ' + t.pts + ' points', h: 'mtGo', d: { seat: s } }, { label: 'Stop here', h: 'noop' }]);
+};
+H.mtGo = d => {
+  const s = d.seat, p = P(s), c = journey(s)[me(s).done].cost;
+  for (const r of RES) p.res[r] -= c[r] || 0; p.pts -= c.tokens || 0;
+  X.now('mtPay', { seat: s, any: c.any || 0, cards: c.cards || 0 });
+};
+H.mtPay = d => {
+  const s = d.seat, p = P(s);
+  if (d.any > 0) return X.ask(s, 'tany', 'The journey: pay ' + d.any + ' more', RES.filter(r => p.res[r] > 0).map(r => ({ label: 'Pay 1 ' + one(s, r), res: r, h: 'mtPayOne', d: Object.assign({}, d, { r }) })));
+  if (d.cards > 0) return X.ask(s, 'tgive', 'The journey: discard ' + d.cards + ' more', p.hand.map(id => ({ label: 'Discard ' + HB.cardName(id), card: id, h: 'mtPayOne', d: Object.assign({}, d, { card: id }) })));
+  const t = journey(s)[me(s).done]; me(s).done++; X.use('trail:map'); if (t.kind === 'stage') X.use('trail:stage'); X.lg(pn(s) + ' travels to ' + t.name + ' for ' + t.pts + ' points.'); X.now('mtJourney', { seat: s });
+};
+H.mtPayOne = d => { const p = P(d.seat), n = { seat: d.seat, any: d.any, cards: d.cards }; if (d.r) { p.res[d.r]--; n.any--; } else { p.hand.splice(p.hand.indexOf(d.card), 1); G().discard.push(d.card); n.cards--; } X.now('mtPay', n); };
+
 // ---------- playing a card from under or on a find card ----------
 function plays(s) {
   const out = [];
@@ -85,8 +106,10 @@ HB.BOX.trail = {
   canPay,
   setup() {
     const np = G().np, deck = [0, 1, 2].map(a => X.shuffle(F.map((c, i) => i).filter(i => F[i].area === a && !(G().solo && F[i].key === 'great_eagle'))));
-    Object.assign(S(), { wx: [X.rnd(3), X.rnd(3), X.rnd(3), X.rnd(3)], deck, row: [], hold: [], pl: Array.from({ length: np }, () => ({ got: [], berry: 0, over: 0 })) });
+    Object.assign(S(), { wx: [X.rnd(3), X.rnd(3), X.rnd(3), X.rnd(3)], deck, row: [], hold: [], pl: Array.from({ length: np }, () => ({ got: [], berry: 0, over: 0, maps: [], done: 0 })) });
+    const m = X.shuffle(R.maps.map((_, i) => i)), k = G().solo ? 2 : np + 1; S().maps = [m.splice(0, k), m.splice(0, k), m.splice(0, k)];
   },
+  passed(d) { if (S().maps) X.now('mtJourney', { seat: d.seat }); },
   moves(s, out) {
     const p = P(s), w = wx(s);
     for (let i = out.length - 1; i >= 0; i--) { const m = out[i]; if ((m.type === 'worker' && m.k === 'forest' && w === 'glaze') || (m.type === 'play' && !canPay(s, m.card, m.from, m.how))) out.splice(i, 1); }
@@ -126,10 +149,12 @@ HB.BOX.trail = {
   },
   score(s, o) {
     const p = P(s), col = c => p.city.filter(e => HB.cardOf(e.id).color === c).length;
+    const trip = me(s).maps ? journey(s) : [], done = me(s).done || 0; for (let i = 0; i < done; i++) o.pts += trip[i].pts;
     for (const e of me(s).got) {
       const c = F[e.k]; if (c.kind !== 'score') continue;
       let n = 0;
       switch (c.key) {
+        case 'whole_path': n = done && done === trip.length ? 4 : 0; break;
         case 'violet_path': n = col('purple') >= 3 ? 4 : 0; break;
         case 'leaf_path': n = col('green') >= 4 ? 4 : 0; break;
         case 'walkers_path': n = col('tan') >= 3 ? 4 : 0; break;
@@ -153,7 +178,7 @@ HB.BOX.trail = {
   },
   check(err) {
     const t = S(), n = t.deck.reduce((a, d) => a + d.length, 0) + t.row.length + t.pl.reduce((a, w) => a + w.got.length, 0);
-    if (n !== F.length - (G().solo ? 1 : 0)) err.push('find cards lost or doubled: ' + n);
+    if (n !== F.length - (G().solo ? 1 : 0) - (t.maps ? 0 : 3)) err.push('find cards lost or doubled: ' + n);
   },
   value(V, s) {
     return X.withG(V, () => { const left = 3 - P(s).season; return me(s).got.reduce((v, e) => { const c = F[e.k]; return v + (c.kind === 'open' || c.kind === 'mine' ? 0.9 * left : c.kind === 'beast' ? 1.1 * left : c.kind === 'gear' ? 0.6 * left + 0.5 * e.tuck.length : 0); }, 0); });
@@ -167,6 +192,10 @@ HB.BOX.trail = {
     groups.push({ h: 'Your finds (' + own.length + ' of 3)', cols: 2, rows: own });
     const open = []; S().pl.forEach((x, o) => { if (o !== s) x.got.forEach(e => { const c = F[e.k]; if (c.kind === 'open') open.push(row(c, { tg: 'tspot:' + o + ':' + c.key, tag: 'Of ' + pn(o), pawns: takenBy(o, c.key), why: closed(s, o, c) })); }); });
     groups.push({ h: 'Open to you', cols: 2, rows: open });
+    if (S().maps) {
+      groups.push({ h: 'Your closing journey', cols: 2, rows: journey(s).map((t, i) => ({ pic: t.pic, name: t.name, text: t.text, tag: i < w.done ? 'Travelled' : 'Stop ' + (i + 1) })) });
+      if (season < 3) groups.push({ h: 'Maps here: you take 1 when you get ready', cols: 2, rows: S().maps[season].map(i => ({ name: R.maps[i].name, text: R.maps[i].text })) });
+    }
     const ids = []; w.got.forEach(e => e.tuck.forEach(id => ids.push(id))); S().pl.forEach(x => x.got.forEach(e => e.on.forEach(id => ids.push(id))));
     groups.push({ h: 'Cards you may play from the trail', cols: 2, rows: ids.map(id => ({ tg: 'tplay:' + id, name: HB.cardName(id), text: HB.cardOf(id).text, why: 'You cannot pay for it now.' })) });
     groups.push({ h: 'Weather seen', cols: 2, rows: R.weather.map((list, i) => { const known = G().players.some(p => p.season >= i), c = list[S().wx[i]]; return { name: HB.SEASONS[i] + (known ? ': ' + c.name : ''), text: known ? c.text : 'Not turned up yet.', on: i === season }; }) });
@@ -241,7 +270,17 @@ H.mtStayYes = d => { const x = P(d.seat).dep.find(e => e.big === 'shaggy_ox'); x
 H.mtExplore = d => {
   const s = d.seat, p = P(s);
   if (wx(s) === 'fire' && p.workers > p.dep.length) { p.workers--; p.lost++; X.use('trail:wx:fire'); X.lg('The Brush Fire keeps one of ' + pn(s) + '\'s workers.'); }
-  const area = p.season - 1, row = S().deck[area].splice(0, 3); S().row = row;
+  const area = p.season - 1, maps = S().maps && S().maps[area];
+  if (maps && maps.length) X.ask(s, 'tmap', 'Chart: add 1 map to your closing journey', maps.map(i => ({ label: R.maps[i].name + ': ' + R.maps[i].text, h: 'mtChart', d: { seat: s, i, area } })));
+  else X.now('mtDiscover', { seat: s });
+};
+H.mtChart = d => {
+  const t = S(), row = t.maps[d.area]; row.splice(row.indexOf(d.i), 1); me(d.seat).maps.push(d.i); X.lg(pn(d.seat) + ' charts ' + R.maps[d.i].name + '.');
+  if (G().grim && row.length) G().grim.pts += R.maps[row.shift()].pts;   // the bear takes the one you leave
+  X.now('mtDiscover', { seat: d.seat });
+};
+H.mtDiscover = d => {
+  const s = d.seat, p = P(s), area = p.season - 1, row = S().deck[area].splice(0, 3); S().row = row;
   const can = p.hand.length + X.rsum(p.res);
   X.ask(s, 'tfind', 'Keep 1: left free, next costs 1, last 2', row.map((k, i) => ({ label: F[k].name + ' (' + (i ? 'pay ' + i : 'free') + '): ' + F[k].text, h: 'mtKeep', d: { seat: s, i, area }, i })).filter(o => o.i <= can));
 };
@@ -348,7 +387,7 @@ H.mtShedOne = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.card), 
 const worst = (W, s, o) => -(HB.cardOf(o.card).pts + (HB.cardOf(o.card).unique ? 0.5 : 0));
 const have = (W, s, r) => W.players[s].res[r];
 Object.assign(HB.BOXQ = HB.BOXQ || {}, {
-  tfind: (W, s, o) => X.withG(W, () => { const c = F[S().row[o.d.i]]; return { open: 4, mine: 3.5, beast: 3.8, gear: 2.5, once: 2, score: (c.pts || 0) * 0.6 }[c.kind] - 1.1 * o.d.i; }),
+  tfind: (W, s, o) => X.withG(W, () => { const c = F[S().row[o.d.i]]; return { open: 4, mine: 3.5, beast: 3.8, gear: 2.5, once: 2, score: (c.pts || 0) * 0.6, stage: 3 }[c.kind] - 1.1 * o.d.i; }),
   tunit: (W, s, o) => o.card !== undefined ? 0.5 + worst(W, s, o) * 0.2 : 0.1 * have(W, s, o.res),
   ttax: (W, s, o) => have(W, s, o.res), tless: (W, s, o) => o.res ? have(W, s, o.res) : -1,
   tdrop: worst, tshed: worst, tcolor: worst,
@@ -358,6 +397,8 @@ Object.assign(HB.BOXQ = HB.BOXQ || {}, {
   ttake: (W, s, o) => o.card === undefined ? 0 : HB.cardOf(o.card).pts + 0.1,
   tname: (W, s, o) => { const c = HB.DATA.cards.find(x => x.key === o.d.key); return c.pts - 0.3 * Math.max(0, X.rsum(c.cost) - X.rsum(W.players[s].res)); },
   tdig: (W, s, o) => X.withG(W, () => o.h === 'mtDigTake' ? (S().hold.length >= 3 ? 2 : 0) : 1),
+  tmap: (W, s, o) => { const t = R.maps[o.d.i]; return t.pts - 0.4 * Object.values(t.cost).reduce((a, n) => a + n, 0); },
+  tgo: (W, s, o) => o.h === 'noop' ? 0 : 1, tany: (W, s, o) => have(W, s, o.res), tgive: worst,
   thide: (W, s, o) => -o.d.j, tstay: (W, s, o) => o.h === 'noop' ? 0 : 1,
 });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

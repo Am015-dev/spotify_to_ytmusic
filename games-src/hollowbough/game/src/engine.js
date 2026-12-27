@@ -8,7 +8,7 @@
 'use strict';
 const HB = g.HB = g.HB || {};
 const DATA = HB.DATA || (typeof require === 'function' ? require('./data.js') : null);
-if (!HB.EXTRA && typeof require === 'function') ['water', 'ridge', 'fair', 'rails', 'fog', 'packs', 'promos', 'ridgex', 'waterx', 'jubilee', 'river', 'railway', 'trail', 'mist'].forEach(b => require('./data-' + b + '.js'));   // same order as in build.py: it fixes the card ids
+if (!HB.EXTRA && typeof require === 'function') ['water', 'ridge', 'fair', 'rails', 'fog', 'packs', 'promos', 'ridgex', 'waterx', 'jubilee', 'river', 'railway', 'trail', 'mist', 'smalls'].forEach(b => require('./data-' + b + '.js'));   // same order as in build.py: it fixes the card ids
 const RES = ['twig', 'resin', 'pebble', 'berry'];
 const HAND = 8, CITY = 15;
 let G = null;
@@ -75,7 +75,7 @@ const blockedSlot = i => !!(G.grim && G.grim.mb.indexOf(i) >= 0);
 function meadowCards() { const o = []; for (let i = 0; i < G.meadow.length; i++) if (G.meadow[i] >= 0 && !blockedSlot(i)) o.push(G.meadow[i]); return o; }
 function gain(seat, o) { const p = P(seat); for (const r of RES) if (o[r]) p.res[r] += o[r]; }
 function payRes(seat, o) { const p = P(seat); for (const r of RES) if (o[r]) { p.res[r] -= o[r]; if (p.res[r] < 0) throw new Error('negative resource ' + r); } }
-function afford(res, cost, any, sb) { let s = 0; for (const r of RES) { const d = (cost[r] || 0) - res[r]; if (d > 0) s += d; } if (sb) s -= Math.floor(Math.max(0, res[sb.r] - (cost[sb.r] || 0)) / sb.k); return s <= (any || 0); }
+function afford(res, cost, any, sb) { let s = 0; for (const r of RES) { const d = (cost[r] || 0) - res[r]; if (d > 0) s += d; } if (sb) s -= Math.min(sb.once ? 1 : 99, Math.floor(Math.max(0, res[sb.r] - (cost[sb.r] || 0)) / sb.k)); return s <= (any || 0); }
 const subsOf = (seat, c) => G.x && G.x.jubilee ? BOX.jubilee.subs(seat, c) : null;
 const plain = (cost) => { const o = {}; for (const r of RES) if (cost[r]) o[r] = cost[r]; return o; };
 
@@ -90,6 +90,7 @@ function cityCount(p, excl) {
     if (excl && excl.has(e.id)) continue;
     if (key(e.id) === 'footsore_drifter' || key(e.id) === 'river_runner' || key(e.id) === 'river_corsair') continue;
     const c = def(e.id); if (c.extraSpace) n--; if (c.noSpace) continue;
+    if (c.stack && p.city.find(x => key(x.id) === key(e.id) && !(excl && excl.has(x.id))) !== e) continue;   // all of them share one space
     if (e.share != null && c.shareWith && !(excl && excl.has(e.share))) continue;   // shares its partner's space
     if (def(e.id).nospace || def(e.id).leg || (e.pair != null && def(e.pair).leg)) continue;   // no room needed; a legend brings its own
     if (e.pair != null && !(excl && excl.has(e.pair))) { if (e.id < e.pair) n++; continue; }
@@ -378,6 +379,7 @@ function occTargets(p, id) {
   const e1 = p.city.find(e => isA(e.id, c.linked) && !e.occ);
   if (e1) out.push(e1.id);
   if (c.home) for (const e of p.city) if (!e.occ && e !== e1 && def(e.id).kind === 'construction' && def(e.id).color === c.home) out.push(e.id);
+  if (c.anyOcc) for (const e of p.city) if (!e.occ && e !== e1 && def(e.id).kind === 'construction' && (c.anyOcc === 'any' || def(e.id).color === c.anyOcc)) out.push(e.id);
   const eh = p.city.find(e => !e.occ && e !== e1 && def(e.id).hosts === c.color); if (eh) out.push(eh.id);
   const e2 = p.city.find(e => key(e.id) === 'elderheart_oak' && !e.occ);
   if (e2) out.push(e2.id);
@@ -390,6 +392,7 @@ function placeable(seat, id, excl) {
   if (c.unique && p.city.some(e => key(e.id) === k && !(excl && excl.has(e.id)))) return false;
   if (!c.leg && p.city.some(e => def(e.id).leg && def(e.id).as === k && !(excl && excl.has(e.id)))) return false;
   if (c.leg || c.nospace) return true;
+  if (c.stack && p.city.some(e => key(e.id) === k && !(excl && excl.has(e.id)))) return true;
   if (k === 'mudpie_jester') return G.grim ? true : foolTargets(seat).length > 0;
   if (k === 'toppled_hall') return p.city.some(e => def(e.id).kind === 'construction' && !def(e.id).fixed && !(excl && excl.has(e.id)) && cityCount(p, new Set([...(excl || []), e.id])) < CITY);   // razing it must free a space
   if (k === 'footsore_drifter') return true;
@@ -506,7 +509,7 @@ function doAction(seat, m) {
     lg(p.name + ' prepares for ' + SEASONS[p.season + 1] + '.');
     now('prepare', { seat });
   } else if (m.type === 'pass') {
-    p.passed = true; lg(p.name + ' passes.');
+    p.passed = true; lg(p.name + ' passes.'); if (G.x) now('boxHook', { fn: 'passed', seat });
   } else if (BOX[m.box] && G.x && G.x[m.box]) BOX[m.box].act(seat, m);
   else throw new Error('bad move');
 }
@@ -681,9 +684,9 @@ H.waive = d => {
 };
 H.payRem = d => {
   const p = P(d.seat), rem = plain(d.rem || {}), sb = subsOf(d.seat, def(d.id));
-  if (sb && !d.paid) {
+  if (sb && !d.paid && !(sb.once && d.subbed)) {
     const opts = [];
-    for (const r of RES) if (r !== sb.r && rem[r] > 0 && p.res[sb.r] >= (rem[sb.r] || 0) + sb.k) { const r2 = Object.assign({}, rem); r2[r]--; r2[sb.r] = (r2[sb.r] || 0) + sb.k; if (afford(p.res, r2, 0, sb)) opts.push({ label: 'Pay ' + sb.k + ' ' + rn(sb.r, sb.k) + ' instead of 1 ' + rn(r, 1), res: r, h: 'payRem', d: Object.assign({}, d, { rem: r2 }) }); }
+    for (const r of RES) if (r !== sb.r && rem[r] > 0 && p.res[sb.r] >= (rem[sb.r] || 0) + sb.k) { const r2 = Object.assign({}, rem); r2[r]--; r2[sb.r] = (r2[sb.r] || 0) + sb.k; if (afford(p.res, r2, 0, sb.once ? null : sb)) opts.push({ label: 'Pay ' + sb.k + ' ' + rn(sb.r, sb.k) + ' instead of 1 ' + rn(r, 1), res: r, h: 'payRem', d: Object.assign({}, d, { rem: r2, subbed: 1 }) }); }
     if (opts.length && afford(p.res, rem, 0)) opts.unshift({ label: 'Pay ' + rtxt(rem), h: 'payRem', d: Object.assign({}, d, { rem, paid: true }) });
     if (opts.length) { use('how:power'); ask(d.seat, 'swap', 'Pay for ' + cn(d.id) + ' (' + rtxt(rem) + ')', opts); return; }
   }
@@ -727,7 +730,7 @@ H.place = d => {
   now('onPlay', { seat: s, id });
   now('afterPlay', { seat: s, id, own: true }); if (G.x) now('boxHook', { fn: 'played', seat: s, id });
 };
-H.boxHook = d => boxes(d.fn, d);   // tells the add-on boxes that a worker stands or a card lies
+H.boxHook = d => boxes(d.fn, d.fn === 'claimed' ? d.seat : d);   // tells the add-on boxes that a worker stands or a card lies
 H.grimRemove = d => { const gr = G.grim, i = gr.city.indexOf(d.id); if (i >= 0) { gr.city.splice(i, 1); G.discard.push(d.id); } };
 H.foolDo = d => {
   const t = d.to; G.limbo.splice(G.limbo.indexOf(d.id), 1); use('fx:fool');
@@ -1008,6 +1011,7 @@ H.uniGo = d => {
 // ================= events =================
 H.claimEv = d => {
   const s = d.seat, p = P(s);
+  if (G.x) now('boxHook', { fn: 'claimed', seat: s });
   if (d.e === 'b') { const ev = G.bev[d.i]; ev.o = s; use('bev:' + DATA.basicEvents[ev.k].key); lg(p.name + ' achieves ' + DATA.basicEvents[ev.k].name + '.'); return; }
   const ev = G.sev[d.i], sp = DATA.specialEvents[ev.k]; ev.o = s; use('sev:' + sp.key); lg(p.name + ' achieves ' + sp.name + '.');
   if (sp.cost) payRes(s, sp.cost);

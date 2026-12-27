@@ -95,7 +95,7 @@ HB.BOX.jubilee = {
   did: 'uses the market',
   hand: s => HB.HAND + ({ crest: 2, night: 1, murmur: 3 }[pow(s)] || 0),
   // what 1 good of a building's price may be paid with: k of res r
-  subs: (s, c) => c.kind !== 'construction' ? null : ({ prickle: { r: 'berry', k: 2 }, bushy: { r: 'twig', k: 2 }, slider: { r: 'resin', k: 1 } })[pow(s)] || null,
+  subs: (s, c) => c.kind !== 'construction' ? null : ({ prickle: { r: 'berry', k: 2, once: true }, bushy: { r: 'twig', k: 2, once: true }, slider: { r: 'resin', k: 1 } })[pow(s)] || null,
   setup() {
     const n = gs().np, rat = gs().grim ? J.powers.findIndex(p => p.key === 'whisker') : -1, t = X.shuffle(J.powers.map((_, i) => i).filter(i => i !== rat));
     Object.assign(S(), { rib: X.rnd(J.ribbons.length), side: J.tokens.map(() => 0), mark: -1, wild: D.basic.map(() => false), pile: X.shuffle(D.forest.map((f, i) => i).filter(i => X.inBox(D.forest[i]) && !gs().forest.includes(i))),
@@ -130,7 +130,7 @@ HB.BOX.jubilee = {
   placed(d) {
     const s = d.seat, p = P(s), l = d.loc, k = pow(s), basic = l.k === 'basic', forest = l.k === 'forest' || l.k === 'lizard', got = RES.filter(r => d.pre && p.res[r] > d.pre[r]);
     if (k === 'night') { X.now('jNight', { seat: s }); X.now('jNight2', { seat: s }); }
-    if (k === 'newt' && basic && S().wild[l.i]) { S().wild[l.i] = false; me(s).wild++; note(s, 'takes a wild token.'); }
+    if (k === 'newt' && basic && S().wild[l.i]) { S().wild[l.i] = false; note(s, 'takes the token there.'); askGain(s, RES, 'Pool Newt: the token is any 1 good'); }
     if (k === 'bushy' && got.includes('twig')) { p.res.twig++; note(s, '1 more twig.'); }
     if (k === 'prickle' && (basic || forest) && !got.includes('berry')) { p.res.berry++; note(s, '1 berry.'); }
     if (k === 'crumb' && (basic || forest) && lacking(s).length) askGain(s, lacking(s), 'Crumb Finder: a good you have none of', true);

@@ -27,16 +27,20 @@
   J.ribbons = [
     { key: 'green', name: 'Green Fields Ribbon', color: 'green', text: 'Most green cards: 6 points, second most: 3.' },
     { key: 'critters', name: 'Good Neighbours Ribbon', kind: 'critter', text: 'Most critters: 6 points, second most: 3.' },
-    { key: 'buildings', name: 'Stout Walls Ribbon', kind: 'construction', text: 'Most buildings: 6 points, second most: 3.' }
+    { key: 'buildings', name: 'Stout Walls Ribbon', kind: 'construction', text: 'Most buildings: 6 points, second most: 3.' },
+    { key: 'red', name: 'Open Road Ribbon', color: 'red', text: 'Most red cards: 6 points, second most: 3.' },
+    { key: 'blue', name: 'Quiet Council Ribbon', color: 'blue', text: 'Most blue cards: 6 points, second most: 3.' },
+    { key: 'purple', name: 'Blooming Corner Ribbon', color: 'purple', text: 'Most purple cards: 6 points, second most: 3.' },
+    { key: 'tan', name: 'Wayfarer Ribbon', color: 'tan', text: 'Most tan cards: 6 points, second most: 3.' }
   ];
   J.tokens = [{ cost: { twig: 3 }, cards: 1 }, { cost: { resin: 2 }, cards: 2 }, { cost: { pebble: 1 }, cards: 3 }, { cost: { berry: 2 }, cards: 2 }];
   J.tokens.forEach(function (t, i) { var r = Object.keys(t.cost)[0]; t.key = 'stall_' + r; t.name = { twig: 'Twig', resin: 'Resin', pebble: 'Pebble', berry: 'Berry' }[r] + ' Stall'; t.text = t.cost[r] + ' ' + (r === 'berry' ? 'berries' : r + (r === 'resin' || t.cost[r] === 1 ? '' : 's')) + ' and ' + t.cards + (t.cards === 1 ? ' card' : ' cards') + '.'; });
   // one each game, 2 offered, 1 kept
   J.powers = [
-    { key: 'newt', name: 'Pool Newt', text: 'A wild token lies on each basic place. Visit the place to take it; spend it once as any 1 good.' },
+    { key: 'newt', name: 'Pool Newt', text: 'A wild token lies on each basic place. Visit the place and take its token too: 1 good of any kind, at once.' },
     { key: 'crest', name: 'Red Crest', text: 'You may hold 2 more cards. After you draw, you may draw 1 more.' },
     { key: 'sly', name: 'Sly Tail', text: 'At a forest place you may instead use any place, not a lasting one, where a rival worker stands.' },
-    { key: 'prickle', name: 'Prickleback', text: 'A basic or forest visit that gave no berry gives 1. For a building, 2 berries may stand for any 1 good, as often as you like.' },
+    { key: 'prickle', name: 'Prickleback', text: 'A basic or forest visit that gave no berry gives 1. For a building, 2 berries may stand for 1 good, once per building.' },
     { key: 'basker', name: 'Sun Basker', text: 'Unused forest places form your own pile. Each season draw 3 and keep 1 that only you may visit.' },
     { key: 'crumb', name: 'Crumb Finder', text: 'After a basic or forest visit, gain 1 good you have none of.' },
     { key: 'digger', name: 'Deep Digger', text: 'When a worker brings you goods, you may trade 1 of them for 1 pebble.' },
@@ -44,7 +48,7 @@
     { key: 'night', name: 'Night Eyes', text: 'You may hold 1 more card. After you place a worker: you may discard 1 card, and you may draw 1. Give the drawn card away to draw 2.' },
     { key: 'bill', name: 'Flat Bill', text: 'Five point tokens start on this card. Once a turn, spend 1 for any 1 good and 1 card from the deck or meadow. Unspent ones score.' },
     { key: 'whisker', name: 'Sharp Whiskers', text: 'Mark a meadow card. When anyone plays it, gain 1 good you have none of, then mark another. Not in a solo game.' },
-    { key: 'bushy', name: 'Bushy Tail', text: 'A worker that brings a twig brings 1 more. For a building, 2 twigs may stand for any 1 good, as often as you like.' },
+    { key: 'bushy', name: 'Bushy Tail', text: 'A worker that brings a twig brings 1 more. For a building, 2 twigs may stand for 1 good, once per building.' },
     { key: 'murmur', name: 'Murmur', text: 'You may hold 3 more cards. Draw each card from the deck or the meadow; the meadow refills afterwards.' },
     { key: 'hopper', name: 'Pond Hopper', text: 'When you play a green card, you may first discard 1 card to use it twice.' },
     { key: 'shell', name: 'Slow Shell', text: 'After you play a card, put 1 good on this power, or take back the one there with 1 more of it. What stays counts as yours at the end.' }

@@ -1,4 +1,4 @@
-// Add-on box "The Station Yard" (the printed railway box: same actions and numbers, names and words ours). Car rewards are not public and are not here.
+// Add-on box "The Station Yard" (the printed railway box: same actions and numbers, names and words ours). The 18 wagon rewards lie beside the station cards.
 (function (g) {
   var HB = g.HB = g.HB || {}, D = HB.DATA || (typeof require === 'function' ? require('./data.js') : null); D = D.DATA || D;
   var TY = { green: 'production', tan: 'traveler', red: 'destination', blue: 'governance', purple: 'prosperity' };
@@ -81,7 +81,11 @@
     { key: 'bee', name: 'Bee: Busy Afternoon', text: 'After a card that is not green, discard 1 card to make one of your green cards produce. Not in autumn.' },
     { key: 'snail', name: 'Snail: Slow Gifts', text: '7 unseen cards. When a rival plays a green card, you may hand them one and use that card’s production yourself.' }
   ];
-  R.lists = [['Guest', R.guests, function (p) { return p.text; }], ['Power', R.powers, function (p) { return p.text; }]];
+  // 3 of each: the reward beside a station card
+  R.cars = [['token', 'Token wagon', 'Gain 1 point token.', null], ['any', 'Mixed wagon', 'Gain 1 good of any kind.', null], ['berry', 'Berry wagon', 'Gain 1 berry.', { berry: 1 }],
+    ['pebble', 'Pebble wagon', 'Gain 1 pebble.', { pebble: 1 }], ['resin', 'Resin wagon', 'Gain 1 resin.', { resin: 1 }], ['twig', 'Twig wagon', 'Gain 2 twigs.', { twig: 2 }]]
+    .map(function (a) { return { key: 'car_' + a[0], name: a[1], text: a[2], get: a[3], copies: 3 }; });
+  R.lists = [['Wagon reward', R.cars, function (p) { return p.text; }], ['Guest', R.guests, function (p) { return p.text; }], ['Power', R.powers, function (p) { return p.text; }]];
   HB.EXTRA = (HB.EXTRA || []).concat([{ box: 'railway', cards: R.cards }]);
   if (typeof module === 'object' && module.exports) module.exports = R;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

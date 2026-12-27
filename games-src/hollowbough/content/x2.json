@@ -1,109 +1,106 @@
 {
  "box": "x2",
- "status": "not built: the price in goods of all 6 is not public",
+ "note": "The fairground news cards. Prices, points and copies read from pictures of the printed cards.",
  "cards": [
   {
-   "name": "Lantern Fair",
-   "kind": "building",
-   "colour": "green",
-   "unique": true,
-   "cost": "not public",
-   "points": 1,
-   "copies": 2,
-   "effect": "When played and at each production: either draw 1 card for each other green card in your city, or take 1 good of any kind for every 2 other green cards (round down).",
-   "source": [
-    "publisher card list (public card data)",
-    "fan score app",
-    "fan forum thread"
-   ],
-   "public": "partly",
-   "note": "one source counts every production card; same thing"
-  },
-  {
-   "name": "Town Caller",
-   "kind": "critter",
-   "colour": "green",
-   "unique": true,
-   "cost": "not public",
-   "points": 2,
-   "copies": 2,
-   "effect": "When played and at each production you may give 2 cards to a rival for 3 point tokens. If no rival can take them they are discarded and you still get the 3.",
-   "source": [
-    "publisher card list (public card data)",
-    "publisher question sheet",
-    "fan score app",
-    "fan listing"
-   ],
-   "public": "partly"
-  },
-  {
-   "name": "Ribbon Juggler",
-   "kind": "critter",
-   "colour": "tan",
-   "unique": false,
-   "cost": "not public",
-   "points": 0,
-   "copies": 3,
-   "effect": "When played, pick one: pay 3 twigs for 4 points; or pay 1 twig per deck card turned up, one at a time, as long as you like, and if the printed points of the turned cards reach 6 take 6 point tokens. Turned cards are discarded.",
-   "source": [
-    "publisher card list (public card data)",
-    "publisher question sheet",
-    "fan listing",
-    "fan score app"
-   ],
-   "public": "partly",
-   "note": "the 3-twig option comes from the fan listing only"
-  },
-  {
-   "name": "Ball Champion",
-   "kind": "critter",
-   "colour": "purple",
-   "unique": false,
-   "cost": "not public",
-   "points": 2,
-   "copies": 3,
-   "effect": "All of yours share one city space. Each is worth 2, plus 2 for every other one (two: 8 in all, three: 18).",
-   "source": [
-    "publisher card list (public card data)",
-    "fan score app"
-   ],
-   "public": "partly"
-  },
-  {
-   "name": "Ball Ground",
-   "kind": "building",
-   "colour": "red",
-   "unique": false,
-   "cost": "not public",
-   "points": 2,
-   "copies": 3,
-   "effect": "Worker place: name a colour other than green and draw 4 (not past the hand limit). If any has that colour, 3 point tokens. Keep the cards.",
-   "source": [
-    "publisher card list (public card data)",
-    "fan score app"
-   ],
-   "public": "partly",
-   "note": "the card data also marks it open to rivals, its text does not say; check on a photo"
-  },
-  {
+   "key": "sm_sheet",
    "name": "Morning Sheet",
    "kind": "building",
    "colour": "blue",
    "unique": true,
-   "cost": "not public",
+   "cost": {
+    "resin": 2,
+    "pebble": 2
+   },
    "points": 3,
    "copies": 2,
-   "effect": "Put 1 point token on it for each event you achieve. With 3 or more on it at game end, 3 more points.",
-   "source": [
-    "publisher card list (public card data)",
-    "fan score app",
-    "fan forum thread"
-   ],
-   "public": "partly"
+   "effect": "Put 1 point token here each time you achieve an event. With 3 or more here at the end: 3 more points.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "key": "sm_fair",
+   "name": "Lantern Fair",
+   "kind": "building",
+   "colour": "green",
+   "unique": true,
+   "cost": {
+    "twig": 2,
+    "pebble": 1
+   },
+   "points": 1,
+   "copies": 2,
+   "effect": "When played and in production: draw 1 card for each other green card in your city, or take 1 good of any kind for every 2 other green cards.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "key": "sm_ball",
+   "name": "Ball Ground",
+   "kind": "building",
+   "colour": "red",
+   "unique": false,
+   "cost": {
+    "twig": 1,
+    "resin": 1,
+    "pebble": 1
+   },
+   "points": 2,
+   "copies": 3,
+   "effect": "Send a worker here (rivals too, 1 point token to you): name a colour other than green and draw 4. If any of them has that colour, take 3 point tokens.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "key": "sm_tosser",
+   "name": "Ribbon Tosser",
+   "kind": "critter",
+   "colour": "tan",
+   "unique": false,
+   "cost": {
+    "berry": 2
+   },
+   "points": 0,
+   "copies": 3,
+   "effect": "When played: pay 3 twigs for 4 point tokens, or pay 1 twig for each card you turn up from the deck. If their points reach 6, take 6 point tokens. The turned cards are discarded.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "key": "sm_champion",
+   "name": "Ball Champion",
+   "kind": "critter",
+   "colour": "purple",
+   "unique": false,
+   "cost": {
+    "berry": 2
+   },
+   "points": 2,
+   "copies": 3,
+   "effect": "All your Ball Champions share one space. At the end: 2 points for each other Ball Champion in your city.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
+  },
+  {
+   "key": "sm_caller",
+   "name": "Town Caller",
+   "kind": "critter",
+   "colour": "green",
+   "unique": true,
+   "cost": {
+    "berry": 2
+   },
+   "points": 2,
+   "copies": 2,
+   "effect": "When played and in production: you may give a rival 2 cards for 3 point tokens.",
+   "source": "photo",
+   "public": "yes",
+   "in": true
   }
- ],
- "open": [
-  "price in goods of each",
-  "whether the ball ground is open to rivals"
  ]
 }

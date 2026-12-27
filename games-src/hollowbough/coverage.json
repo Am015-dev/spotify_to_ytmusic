@@ -1976,98 +1976,67 @@
    "id": "x1",
    "name": "Old schemer cards",
    "year": 2018,
-   "switch": "on by default (Three Odd Lodgers, our own design in its place)",
+   "switch": "on by default (The Old Schemer: the printed cards in our own words)",
    "items": [
     {
      "what": "Cards in the pack",
      "published": 3,
-     "ours": 0,
-     "state": "ours",
+     "ours": 3,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the free token route are: content/x1.json). Three Odd Lodgers is our own box, tested in packs-test.js",
+     "note": "test: smalls-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "smalls-test.js"
     },
     {
      "what": "X1 card 1: free by an occupied token on any building of yours; on play trade your whole hand with one opponent (allowed with an empty hand)",
      "published": 1,
-     "ours": 0,
-     "state": "ours",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the free token route are: content/x1.json). Three Odd Lodgers is our own box, tested in packs-test.js",
+     "note": "test: smalls-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "smalls-test.js"
     },
     {
      "what": "X1 card 2: free by an occupied token on a purple building; at end 1 pt per event achieved by one chosen opponent (they keep theirs)",
      "published": 1,
-     "ours": 0,
-     "state": "ours",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the free token route are: content/x1.json). Three Odd Lodgers is our own box, tested in packs-test.js",
+     "note": "test: smalls-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "smalls-test.js"
     },
     {
      "what": "X1 card 3: free by an occupied token on a green building; steal a green card from a rival city and activate it, put this card in their city where it makes them discard 2 cards; stolen cellar keeps goods; a stolen paired spouse card does not share; never a renowned card",
      "published": 1,
-     "ours": 0,
-     "state": "ours",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the free token route are: content/x1.json). Three Odd Lodgers is our own box, tested in packs-test.js",
+     "note": "test: smalls-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "smalls-test.js"
     },
     {
      "what": "Cost and points of the three cards",
      "published": null,
-     "ours": 0,
-     "state": "ours",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the free token route are: content/x1.json). Three Odd Lodgers is our own box, tested in packs-test.js",
+     "note": "test: smalls-test.js",
      "pic": {
       "kind": "none"
-     }
-    },
-    {
-     "what": "Ours: Attic Moth",
-     "published": 0,
-     "ours": 1,
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own piece",
-     "pic": {
-      "kind": "card"
-     }
-    },
-    {
-     "what": "Ours: Crooked House",
-     "published": 0,
-     "ours": 1,
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own piece",
-     "pic": {
-      "kind": "card"
-     }
-    },
-    {
-     "what": "Ours: Long Table",
-     "published": 0,
-     "ours": 1,
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own piece",
-     "pic": {
-      "kind": "card"
-     }
+     },
+     "test": "smalls-test.js"
     }
    ],
    "rules": [
@@ -2075,28 +2044,28 @@
      "rule": "Deck of 128",
      "change": "the 3 cards may be shuffled in",
      "kind": "adds",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "smalls-test.js",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the free token route are: content/x1.json). Three Odd Lodgers is our own box, tested in packs-test.js"
+     "note": "test: smalls-test.js"
     },
     {
      "rule": "A card is always played into your own city",
      "change": "schemer card 3 moves into the robbed opponent city after its theft",
      "kind": "exception",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "smalls-test.js",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the free token route are: content/x1.json). Three Odd Lodgers is our own box, tested in packs-test.js"
+     "note": "test: smalls-test.js"
     },
     {
      "rule": "A rival city card stays put",
      "change": "one card can be taken from a rival city",
      "kind": "exception",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "smalls-test.js",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and the free token route are: content/x1.json). Three Odd Lodgers is our own box, tested in packs-test.js"
+     "note": "test: smalls-test.js"
     },
     {
      "rule": "Solo with the spider queen (x10)",
@@ -2106,46 +2075,6 @@
      "test": "",
      "source": "BOOK",
      "note": "not in: price in goods not public (effects, points and the free token route are: content/x1.json). Three Odd Lodgers is our own box, tested in packs-test.js"
-    },
-    {
-     "rule": "Ours: 3 cards join the deck",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "packs-test.js: each pack has its own switch"
-    },
-    {
-     "rule": "Ours: Attic Moth: 1 of the last 6 discards into the hand",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "packs-test.js: Attic Moth"
-    },
-    {
-     "rule": "Ours: Crooked House: 1 point per empty space, at most 6",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "packs-test.js: Crooked House"
-    },
-    {
-     "rule": "Ours: Long Table: 1 berry for every 4 cards, at most 3",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "packs-test.js: Long Table"
-    },
-    {
-     "rule": "Ours: may be mixed with every other extra box",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "packs-test.js: 6 computer games with everything on"
     }
    ],
    "offered": true
@@ -2154,166 +2083,115 @@
    "id": "x2",
    "name": "Fairground news cards",
    "year": 2019,
-   "switch": "on by default (The Travelling Players, our own design in its place)",
+   "switch": "on by default (Fairground News: the printed cards in our own words)",
    "items": [
     {
      "what": "Cards in the set",
      "published": 15,
-     "ours": 0,
-     "state": "ours",
+     "ours": 15,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and copies are: content/x2.json). The Travelling Players is our own box, tested in packs-test.js",
+     "note": "test: smalls-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "smalls-test.js"
     },
     {
      "what": "Distinct cards",
      "published": 6,
-     "ours": 0,
-     "state": "ours",
+     "ours": 6,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and copies are: content/x2.json). The Travelling Players is our own box, tested in packs-test.js",
+     "note": "test: smalls-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "smalls-test.js"
     },
     {
      "what": "Copies, cost, colour and points of each",
      "published": null,
-     "ours": 0,
-     "state": "ours",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and copies are: content/x2.json). The Travelling Players is our own box, tested in packs-test.js",
+     "note": "test: smalls-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "smalls-test.js"
     },
     {
      "what": "X2 card 1: green: draw 1 per green card in your city, or gain 1 good per pair of green cards (not counting itself)",
      "published": null,
-     "ours": 0,
-     "state": "ours",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and copies are: content/x2.json). The Travelling Players is our own box, tested in packs-test.js",
+     "note": "test: smalls-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "smalls-test.js"
     },
     {
      "what": "X2 card 2: each event you achieve puts 1 point token on it; with 3 or more at game end gain 3 more",
      "published": null,
-     "ours": 0,
-     "state": "ours",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and copies are: content/x2.json). The Travelling Players is our own box, tested in packs-test.js",
+     "note": "test: smalls-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "smalls-test.js"
     },
     {
      "what": "X2 card 3: on play choose a printed option; the second: pay 1 twig per card revealed, as often as you like; revealed base points 6 or more gives 6 point tokens; discard them",
      "published": null,
-     "ours": 0,
-     "state": "ours",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and copies are: content/x2.json). The Travelling Players is our own box, tested in packs-test.js",
+     "note": "test: smalls-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "smalls-test.js"
     },
     {
      "what": "X2 card 4: all champions in your city share one space; each is worth 2 extra per other champion (three total 18)",
      "published": null,
-     "ours": 0,
-     "state": "ours",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and copies are: content/x2.json). The Travelling Players is our own box, tested in packs-test.js",
+     "note": "test: smalls-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "smalls-test.js"
     },
     {
      "what": "X2 card 5: worker spot: name a non-green colour, draw 4, any match gives 3 point tokens; keep the cards",
      "published": null,
-     "ours": 0,
-     "state": "ours",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and copies are: content/x2.json). The Travelling Players is our own box, tested in packs-test.js",
+     "note": "test: smalls-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "smalls-test.js"
     },
     {
      "what": "X2 card 6: green: may give 2 cards to an opponent for 3 point tokens",
      "published": null,
-     "ours": 0,
-     "state": "ours",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and copies are: content/x2.json). The Travelling Players is our own box, tested in packs-test.js",
+     "note": "test: smalls-test.js",
      "pic": {
       "kind": "none"
-     }
-    },
-    {
-     "what": "Ours: Juggling Otter",
-     "published": 0,
-     "ours": 3,
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own piece",
-     "pic": {
-      "kind": "card"
-     }
-    },
-    {
-     "what": "Ours: Puppet Wagon",
-     "published": 0,
-     "ours": 3,
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own piece",
-     "pic": {
-      "kind": "card"
-     }
-    },
-    {
-     "what": "Ours: Drum Rabbit",
-     "published": 0,
-     "ours": 3,
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own piece",
-     "pic": {
-      "kind": "card"
-     }
-    },
-    {
-     "what": "Ours: Ticket Booth",
-     "published": 0,
-     "ours": 3,
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own piece",
-     "pic": {
-      "kind": "card"
-     }
-    },
-    {
-     "what": "Ours: Grand Finale",
-     "published": 0,
-     "ours": 3,
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own piece",
-     "pic": {
-      "kind": "card"
-     }
+     },
+     "test": "smalls-test.js"
     }
    ],
    "rules": [
@@ -2321,19 +2199,19 @@
      "rule": "Deck of 128",
      "change": "15 cards are shuffled in (advised for experienced players)",
      "kind": "adds",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "smalls-test.js",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and copies are: content/x2.json). The Travelling Players is our own box, tested in packs-test.js"
+     "note": "test: smalls-test.js"
     },
     {
      "rule": "One city space per card",
      "change": "all champion cards share one space",
      "kind": "exception",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "smalls-test.js",
      "source": "BOOK",
-     "note": "not in: price in goods not public (effects, points and copies are: content/x2.json). The Travelling Players is our own box, tested in packs-test.js"
+     "note": "test: smalls-test.js"
     },
     {
      "rule": "Solo with the spider queen (x10)",
@@ -2343,62 +2221,6 @@
      "test": "",
      "source": "BOOK",
      "note": "not in: price in goods not public (effects, points and copies are: content/x2.json). The Travelling Players is our own box, tested in packs-test.js"
-    },
-    {
-     "rule": "Ours: 15 cards join the deck",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "packs-test.js: each pack has its own switch"
-    },
-    {
-     "rule": "Ours: Juggling Otter: 1 point token per kind of good held",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "packs-test.js: Juggling Otter"
-    },
-    {
-     "rule": "Ours: Puppet Wagon: 2 cards with 3 or fewer in hand, else 1 twig",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "packs-test.js: Puppet Wagon"
-    },
-    {
-     "rule": "Ours: Drum Rabbit: 1 point token, 2 when a rival has more cards",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "packs-test.js: Drum Rabbit"
-    },
-    {
-     "rule": "Ours: Ticket Booth: 1 card after a shared basic place",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "packs-test.js: Ticket Booth"
-    },
-    {
-     "rule": "Ours: Grand Finale: 1 point per colour with 2 cards or more",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "packs-test.js: Grand Finale"
-    },
-    {
-     "rule": "Ours: may be mixed with every other extra box",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "packs-test.js: 6 computer games with everything on"
     }
    ],
    "offered": true
@@ -3449,10 +3271,10 @@
     {
      "what": "Ribbon prize tiles (1 per game)",
      "published": 7,
-     "ours": 3,
+     "ours": 7,
      "state": "in",
      "source": "BOOK",
-     "note": "test: jubilee-test.js \"... Ribbon: 6 for the most, 3 for the second\"; 3 of 7, the other 4 are not public",
+     "note": "test: jubilee-test.js ribbons",
      "pic": {
       "kind": "none"
      }
@@ -3581,13 +3403,14 @@
     {
      "what": "The other four ribbon categories",
      "published": 4,
-     "ours": 0,
-     "state": "ours",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: what these 4 ribbon prizes count is not public",
+     "note": "test: jubilee-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "jubilee-test.js"
     },
     {
      "what": "Goods and cards on the 4 market tokens",
@@ -4188,7 +4011,7 @@
    "id": "x7",
    "name": "The mountain box",
    "year": 2020,
-   "switch": "off by default (The Mountain Trail: the printed content in our own words, without the map tiles)",
+   "switch": "off by default (The Mountain Trail: the printed content in our own words; one of river, station, mountain at a time)",
    "items": [
     {
      "what": "Mountain board",
@@ -4215,13 +4038,14 @@
     {
      "what": "Find cards (11 per area)",
      "published": 33,
-     "ours": 30,
-     "state": "missing",
+     "ours": 33,
+     "state": "in",
      "source": "BOOK",
-     "note": "30 of 33 in (trail-test.js); 3 need the map tiles",
+     "note": "test: trail-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "trail-test.js"
     },
     {
      "what": "Great beast figures",
@@ -4237,24 +4061,26 @@
     {
      "what": "Home map tiles",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "BOOK",
-     "note": "not public or only for the closing journey",
+     "note": "test: trail-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "trail-test.js"
     },
     {
      "what": "Map tiles",
      "published": 24,
-     "ours": 0,
-     "state": "missing",
+     "ours": 24,
+     "state": "in",
      "source": "BOOK",
-     "note": "not public or only for the closing journey",
+     "note": "test: trail-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "trail-test.js"
     },
     {
      "what": "Traveller rabbits",
@@ -4314,13 +4140,14 @@
     {
      "what": "Cost and points of each of the 24 map tiles",
      "published": 24,
-     "ours": 0,
-     "state": "missing",
+     "ours": 24,
+     "state": "in",
      "source": "BOOK",
-     "note": "not public or only for the closing journey",
+     "note": "test: trail-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "trail-test.js"
     },
     {
      "what": "Weather (winter): 1 good less from a forest place (not cards)",
@@ -4589,13 +4416,14 @@
     {
      "what": "X7 find card (peaks) 2: 4 pts if you pay every map of your expedition",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "needs the map tiles, which are not public",
+     "note": "test: trail-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "trail-test.js"
     },
     {
      "what": "X7 find card (peaks) 3: worker spot: discard 5 cards of 5 colours for 8 tokens",
@@ -4776,13 +4604,14 @@
     {
      "what": "X7 find card (ridge) 8: goes first in the expedition; costs 6 any goods",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "needs the map tiles, which are not public",
+     "note": "test: trail-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "trail-test.js"
     },
     {
      "what": "X7 find card (ridge) 9: 6, -1 per destination card",
@@ -4809,13 +4638,14 @@
     {
      "what": "X7 find card (ridge) 11: goes last; discard 6 cards",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "needs the map tiles, which are not public",
+     "note": "test: trail-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "trail-test.js"
     },
     {
      "what": "Ours: city cards, 6 kinds",
@@ -4874,7 +4704,7 @@
      "state": "in",
      "test": "trail-test.js: setup",
      "source": "BOOK",
-     "note": "without map tiles and travellers"
+     "note": ""
     },
     {
      "rule": "Prepare for Season ends the action",
@@ -4952,10 +4782,10 @@
      "rule": "Game ends on pass, then score",
      "change": "right after passing you may pay your maps in order; you score every paid map",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "trail-test.js",
      "source": "BOOK",
-     "note": "map tiles not public"
+     "note": "test: trail-test.js"
     },
     {
      "rule": "Solo setup",
@@ -5233,7 +5063,7 @@
    "id": "x9",
    "name": "The railway box",
    "year": 2022,
-   "switch": "off by default (The Station Yard)",
+   "switch": "off by default (The Station Yard; one of river, station, mountain at a time)",
    "items": [
     {
      "what": "Station board",
@@ -5310,13 +5140,14 @@
     {
      "what": "Train car reward tiles",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
+     "ours": 18,
+     "state": "in",
      "source": "BOOK",
-     "note": "the list of rewards is not public",
+     "note": "test: railway-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "railway-test.js"
     },
     {
      "what": "Station bag",
@@ -5405,13 +5236,14 @@
     {
      "what": "Rewards on the 18 car tiles",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
+     "ours": 18,
+     "state": "in",
      "source": "BOOK",
-     "note": "the list of rewards is not public",
+     "note": "test: railway-test.js",
      "pic": {
       "kind": "none"
-     }
+     },
+     "test": "railway-test.js"
     },
     {
      "what": "X9 card 1: tan building, 3 twig, 1 pts, golden token home: tan; on play copy a tan card in a rival city as yours (copying another of itself lets you copy your own); not jester, main street, ruin or renowned",
@@ -8072,90 +7904,19 @@
    "id": "x12",
    "name": "Give-away promo cards",
    "year": 2024,
-   "switch": "on by default (Six Stray Cards, our own design in its place)",
+   "switch": "on by default (The Little Ones: the printed cards in our own words)",
    "items": [
     {
      "what": "Promo cards with their own effect (the rest of 100+ are alternate art)",
-     "published": null,
-     "ours": 0,
-     "state": "ours",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
      "source": "LIST",
-     "note": "not in: no give-away card has both a public effect and a public price (content/x12.json). Six Stray Cards is our own box, tested in promos-test.js",
+     "note": "test: smalls-test.js",
      "pic": {
       "kind": "none"
-     }
-    },
-    {
-     "what": "Ours: Night Postman",
-     "published": 0,
-     "ours": 1,
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own piece",
-     "pic": {
-      "kind": "card"
-     }
-    },
-    {
-     "what": "Ours: Weathervane",
-     "published": 0,
-     "ours": 1,
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own piece",
-     "pic": {
-      "kind": "card"
-     }
-    },
-    {
-     "what": "Ours: Snail Courier",
-     "published": 0,
-     "ours": 1,
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own piece",
-     "pic": {
-      "kind": "card"
-     }
-    },
-    {
-     "what": "Ours: Seed Library",
-     "published": 0,
-     "ours": 1,
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own piece",
-     "pic": {
-      "kind": "card"
-     }
-    },
-    {
-     "what": "Ours: Choir Cricket",
-     "published": 0,
-     "ours": 1,
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own piece",
-     "pic": {
-      "kind": "card"
-     }
-    },
-    {
-     "what": "Ours: Moon Garden",
-     "published": 0,
-     "ours": 1,
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own piece",
-     "pic": {
-      "kind": "card"
-     }
+     },
+     "test": "smalls-test.js"
     }
    ],
    "rules": [
@@ -8163,66 +7924,10 @@
      "rule": "Deck",
      "change": "a few promo cards have play effects; effects not public",
      "kind": "adds",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "smalls-test.js",
      "source": "LIST",
-     "note": "not in: no give-away card has both a public effect and a public price (content/x12.json). Six Stray Cards is our own box, tested in promos-test.js"
-    },
-    {
-     "rule": "Ours: 6 cards join the deck",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "promos-test.js: own switch"
-    },
-    {
-     "rule": "Ours: Night Postman: 1 card for each red card in your city, at most 3",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "promos-test.js: Night Postman"
-    },
-    {
-     "rule": "Ours: Weathervane: any 1 good each time you prepare",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "promos-test.js: Weathervane"
-    },
-    {
-     "rule": "Ours: Snail Courier: 1 of your workers comes back",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "promos-test.js: Snail Courier"
-    },
-    {
-     "rule": "Ours: Seed Library: 1 berry and 1 card",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "promos-test.js: Seed Library"
-    },
-    {
-     "rule": "Ours: Choir Cricket: 1 point token for every 5 cards in your city",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "promos-test.js: Choir Cricket"
-    },
-    {
-     "rule": "Ours: Moon Garden: 1 point for every 2 cards left in your hand, at most 4",
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "our own rule",
-     "test": "promos-test.js: Moon Garden"
+     "note": "test: smalls-test.js"
     }
    ],
    "offered": true

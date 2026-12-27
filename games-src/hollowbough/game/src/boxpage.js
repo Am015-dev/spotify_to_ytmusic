@@ -1,4 +1,8 @@
 // ===================== "Boxes and cards" (shell/gx-boxes.js): every card and tile, box by box =====================
+// the three small packs borrow paintings the same way
+const SMALL = ['CUBS', 'NEWS', 'SCHEMERS'].flatMap(k => HB[k] ? HB[k].cards : []);
+if (typeof HB_ART !== 'undefined') for (const c of SMALL) HB_ART[c.key] = HB_ART[c.pic];
+Object.assign(PV_DOES, Object.fromEntries(SMALL.map(c => [c.key, c.does])));
 // One entry per box of coverage.json. Ids and counts come from the data tables. The switches are those of the title (boxesOn, key hb_boxes2).
 // Only printed content is offered (OFFER in ui6.js); `book` is the published box's number of different pieces with a text.
 // the Station Yard borrows paintings and short lines the game already has
@@ -39,6 +43,7 @@ const BXP = (() => {
       grp('rw', 'Great works', 'rw', HB.RIVER.works, tile('Great work', () => icon('flag'), e => ({ x: e.pts + ' points. Costs ' + costText(e.cost) + ', ' + e.pearl + ' pearls and ' + e.drop + ' cards.' }))),
       forest(HB.RIVER.forest), events('sv', 'Special events', HB.RIVER.events, 'Special event')],
     riverx: () => [], trailx: () => [],
+    cubs: () => [cards('Cards', HB.CUBS.cards)], news: () => [cards('Cards', HB.NEWS.cards)], schemers: () => [cards('Cards', HB.SCHEMERS.cards)],
     water: () => [cards('Cards', W.cards), grp('la', 'Landings', 'la', W.landings, tile('Landing', e => art('land_' + e.key))),
       grp('fl', 'Floats', 'fl', W.floats, e => ({ n: e.name, ty: 'Float of the parade', pic: art('float_' + e.key), x: W.parts.map(p => p.name + ': ' + pl(p.lantern, 'lantern') + ' and ' + p.goods + ' ' + rname(e.good, p.goods) + ', ' + pl(p.pts, 'point')).join('. ') + '.' })),
       promises(W.promises.filter(own))],
@@ -46,32 +51,32 @@ const BXP = (() => {
     jubilee: () => [events('bv', 'Basic event', J.basic, 'Basic event'), events('sv', 'Special events', J.special, 'Special event'), grp('jf', 'Forest places', 'jf', J.forest, tile('Forest place', e => art(e.like))),
       grp('rb', 'Ribbon prizes', 'rb', J.ribbons, tile('Ribbon prize, 1 drawn each game', () => icon('star'))), grp('mk', 'Market stalls', 'mk', J.tokens, tile('Market token', () => art('contest_full_basket'))), grp('pw', 'Powers', 'pw', J.powers, tile('Power, keep 1 of 2', () => icon('paw')))],
     fair: () => [cards('Cards', F.cards), grp('ct', 'Contests', 'ct', F.contests, tile('Contest', e => art('contest_' + e.key))), grp('ta', 'Talents', 'ta', F.talents, tile('Talent, keep 1 of 2', () => icon('paw')))],
-    trail: () => [grp('we', 'Weather', 'we', [].concat(...HB.TRAIL.weather), tile('Weather of a season', () => icon('flag'))), grp('fi', 'Find cards', 'fi', HB.TRAIL.finds, tile('Find card', e => art(e.pic), e => ({ ty: e.kind === 'beast' ? 'Great beast' : 'Find, ' + HB.TRAIL.areas[e.area] })))],
+    trail: () => [grp('we', 'Weather', 'we', [].concat(...HB.TRAIL.weather), tile('Weather of a season', () => icon('flag'))), grp('fi', 'Find cards', 'fi', HB.TRAIL.finds, tile('Find card', e => art(e.pic), e => ({ ty: e.kind === 'beast' ? 'Great beast' : 'Find, ' + HB.TRAIL.areas[e.area] }))), grp('mt', 'Map tiles', 'mt', HB.TRAIL.maps, tile('Map tile', () => icon('road')))],
     ridge: () => [cards('Cards', R.cards), ledges(R.ledges.filter(own)), grp('sk', 'Skies', 'sk', R.skies, tile('Sky of a season', e => icon(e.get ? Object.keys(e.get)[0] : 'flag'))), songs(R.songs.filter(own))],
     ridgex: () => [grp('be', 'Great beasts', 'be', RX.beasts, tile('Great beast', e => art('beast_' + e.key))), ledges(R.ledges.filter(ofBox('ridgex'))), songs(R.songs.filter(ofBox('ridgex')))],
     rails: () => [cards('Cards', L.cards), grp('st', 'Stations', 'st', L.stations, tile('Station', e => art('station_' + e.key))), grp('pa', 'Parcels', 'pa', L.parcels, tile('Parcel', () => icon('road'), e => ({ ty: 'Parcel for station ' + (e.to + 1) })))],
     mist: () => [cards('Cards', HB.MIST.cards)],
     fog: () => [cards('Cards', Q.cards), grp('wo', 'Wonders', 'wo', Q.wonders, tile('Wonder', e => art('wonder_' + e.key), e => ({ ty: 'Wonder, costs ' + pl(e.price, 'wisp') })))],
     railway: () => [cards('Cards', HB.RAILWAY.cards), forest(HB.RAILWAY.forest), events('bv', 'Basic events', HB.RAILWAY.bevs, 'Basic event'), events('sv', 'Special events', HB.RAILWAY.sevs, 'Special event'),
-      grp('gu', 'Guests', 'gu', HB.RAILWAY.guests, tile('Guest', () => icon('paw'))), grp('yp', 'Powers', 'yp', HB.RAILWAY.powers, tile('Power, 1 each', () => icon('paw')))],
+      grp('wr', 'Wagon rewards, 3 of each', 'wr', HB.RAILWAY.cars, tile('Wagon reward, 3 tiles', () => icon('road'))), grp('gu', 'Guests', 'gu', HB.RAILWAY.guests, tile('Guest', () => icon('paw'))), grp('yp', 'Powers', 'yp', HB.RAILWAY.powers, tile('Power, 1 each', () => icon('paw')))],
     none: () => [], promos: () => [cards('Cards', HB.PROMOS.cards)]
   };
   const box = (b, n, d, book, p, o) => Object.assign({ b, n, d, k: GR[b] && b !== 'base' && b !== 'none' ? [b] : null, book, what: 'cards and tiles', p, groups: () => GR[b]().filter(g => g.ids.length) }, o || {});
   // Printed boxes a player cannot start: one short list under the playable ones, no switch. Old saves with them still play on (data and engine stay).
-  const NOTIN = ['The Station Yard: not in the game yet (74 of 92 in; its 18 car rewards are missing)',
-    'The Mountain Trail: not in the game yet (42 of 69 in)',
-    'Deep in the Mist: not in the game yet (23 of 106 in)',
+  const NOTIN = [    'Deep in the Mist: not in the game yet (23 of 106 in)',
     'River extras: not in the game yet (0 of 14)',
     'Mountain extras: not in the game yet (0 of 9 find cards, 0 of 3 great beasts)',
-    'Old schemer cards: not in the game yet (0 of 3)',
-    'Fairground news cards: not in the game yet (0 of 15)',
     'First renowned cards: not in the game yet (0 of 10)',
-    'Give-away promo cards: not in the game yet',
     'Collector table pieces: not in the game yet (no cards, no rules)'];
   const B = [
     box('base', 'Base box', 'The deck, the places and the events.', 92, 'Also: workers in 4 colours (6 each), the four kinds of goods, point and occupied tokens, the die of the solo rival and the board. All drawn on the screen.'),
     box('river', 'The River Deep', 'The river box as printed, in our words. On for a new player.', 46, 'All 46 printed cards and tiles work: 8 new deck cards (20 copies), 12 river cards, 12 keepsakes, 4 great works, 6 special events, 4 forest places. From one list only: the river cards, events, forest places and prices. Three free-building pairs are read from the names. New paintings are still to come.', { say: '46 of 46 printed cards and tiles' }),
-    box('jubilee', 'The Jubilee', 'The jubilee box as printed, in our own words and pictures. On for a new player.', 40, 'Not here: 4 of the 7 ribbon prizes (not in the game yet), seats for 5 and 6 players, the 5 optional solo variants, its boards and figures. Pictures for the new places, events and powers still need painting.', { say: 'printed: 36 of 40 pieces with a text' }),
+    box('jubilee', 'The Jubilee', 'The jubilee box as printed, in our own words and pictures. On for a new player.', 40, 'Not here: seats for 5 and 6 players, the 5 optional solo variants, its boards and figures. Pictures for the new places, events and powers still need painting.', { say: '40 of 40 printed pieces with a text' }),
+    box('railway', 'The Station Yard', 'The railway box as printed, in our words. Not with the river or the mountain box.', 80, 'All printed cards, tiles and powers work, the 18 wagon tiles (6 kinds) too. New paintings are still to come.', { say: '92 of 92 printed cards and tiles' }),
+    box('trail', 'The Mountain Trail', 'The mountain box as printed, in our words. Not with the river or the station box.', 69, 'All 12 weather cards, 33 finds and 24 map tiles work. New paintings are still to come.', { say: '69 of 69 printed cards and tiles' }),
+    box('cubs', 'The Little Ones', 'The give-away cubs as printed.', 2, 'Both cards work: 6 copies in the deck.'),
+    box('news', 'Fairground News', 'The fairground news cards as printed.', 6, 'All 6 different cards work: 15 copies in the deck.'),
+    box('schemers', 'The Old Schemer', 'The three schemer cards as printed.', 3, 'All 3 work.'),
     box('none', 'Not in the game', NOTIN.join('\n'), 0, '', { say: 'these cannot be played', inL: 'missing', inT: 'not in the game' })
   ];
   const total = b => b.groups().reduce((s, g) => s + g.ids.length, 0);

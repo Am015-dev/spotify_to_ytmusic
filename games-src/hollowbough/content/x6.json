@@ -194,39 +194,43 @@
   },
   {
    "kind": "ribbon",
-   "name": "Ribbon not named 1",
+   "name": "Open Road Ribbon",
    "copies": 1,
-   "public": "no",
-   "in": false,
-   "effect": "what it counts is not public",
-   "source": "rule book says 7 tiles, shows 2"
+   "public": "yes",
+   "in": true,
+   "effect": "Most red cards: 6 points, second most: 3.",
+   "source": "photo",
+   "points": "6 / 3"
   },
   {
    "kind": "ribbon",
-   "name": "Ribbon not named 2",
+   "name": "Quiet Council Ribbon",
    "copies": 1,
-   "public": "no",
-   "in": false,
-   "effect": "what it counts is not public",
-   "source": "rule book says 7 tiles, shows 2"
+   "public": "yes",
+   "in": true,
+   "effect": "Most blue cards: 6 points, second most: 3.",
+   "source": "photo",
+   "points": "6 / 3"
   },
   {
    "kind": "ribbon",
-   "name": "Ribbon not named 3",
+   "name": "Blooming Corner Ribbon",
    "copies": 1,
-   "public": "no",
-   "in": false,
-   "effect": "what it counts is not public",
-   "source": "rule book says 7 tiles, shows 2"
+   "public": "yes",
+   "in": true,
+   "effect": "Most purple cards: 6 points, second most: 3.",
+   "source": "photo",
+   "points": "6 / 3"
   },
   {
    "kind": "ribbon",
-   "name": "Ribbon not named 4",
+   "name": "Wayfarer Ribbon",
    "copies": 1,
-   "public": "no",
-   "in": false,
-   "effect": "what it counts is not public",
-   "source": "rule book says 7 tiles, shows 2"
+   "public": "yes",
+   "in": true,
+   "effect": "Most tan cards: 6 points, second most: 3.",
+   "source": "photo",
+   "points": "6 / 3"
   },
   {
    "kind": "market token",
@@ -283,8 +287,8 @@
    "public": "yes",
    "in": true,
    "points": 0,
-   "effect": "A wild token lies on each basic place. Visit the place to take it; spend it once as any 1 good.",
-   "source": "rule book; rules site mirror"
+   "effect": "A wild token lies on each basic place. Visit the place and take its token too: 1 good of any kind, at once.",
+   "source": "photo"
   },
   {
    "kind": "power",
@@ -313,8 +317,8 @@
    "public": "yes",
    "in": true,
    "points": 0,
-   "effect": "A basic or forest visit that gave no berry gives 1. For a building, 2 berries may stand for any 1 good, as often as you like.",
-   "source": "rule book; rules site mirror"
+   "effect": "A basic or forest visit that gave no berry gives 1. For a building, 2 berries may stand for 1 good, once per building.",
+   "source": "photo"
   },
   {
    "kind": "power",
@@ -393,8 +397,8 @@
    "public": "yes",
    "in": true,
    "points": 0,
-   "effect": "A worker that brings a twig brings 1 more. For a building, 2 twigs may stand for any 1 good, as often as you like.",
-   "source": "rule book; rules site mirror"
+   "effect": "A worker that brings a twig brings 1 more. For a building, 2 twigs may stand for 1 good, once per building.",
+   "source": "photo"
   },
   {
    "kind": "power",
