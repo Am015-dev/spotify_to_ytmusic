@@ -30,8 +30,16 @@ Fixed, box B:
 Still not as printed:
 - "Quiet minute" on the monster pile: the next monster card drawn brings no monster (as printed); the card does not lie visibly on the pile.
 - Adventure 11 of box A is not offered as a sequel (one surge) after a lost 10.
-- 1 of the 50 powers of box B, `w-crowd`: card and rule book (read 27 Dec) do not say who stands next to its marker or who may enter it, and disagree on which monsters move. The 5 heroes and the other 49 powers are in.
 - `o-deep`: the card says "2 damage" in the box and, hit or miss, "it takes 2 damage" next to another hero, without "+2" or "instead". Read as both (4 on a hit).
-- 3 treasures of box B used only by the extra adventures; 6 extra adventures: no source.
+
+Built 27 Dec (three small adventure books read as text): the 6 extra adventures of box B, `w-crowd`, the last 3 treasures. Where the print is silent or disagrees:
+- `w-crowd`: card "a tile 1 away", rule book answers "any tile on or next to the marker": the answer counts. The marker stands on one space of its tile (ours).
+- Tunnel: the set-up steps put the stair at 5 to 8 and the fountain at 7 to 10; the remark beside them says 4 to 8 and 7 to 11. The steps count. "2nd level with one extra daily and one extra utility": two cards more in all.
+- Skull: "the heroes win by taking the skull and escaping": whoever carries it leaves by the stairs, and it is won. A bearer who becomes a wraith drops it there (silent). Nobody left standing: lost (silent).
+- Curse: a turned hero acts by the werewolf's lines, and his bites infect too. The nearest hero is his target.
+- Sword, water and skull cannot be lost to a card that takes treasure (silent; the goal would be gone).
+- Holy sign and holy book: no adventure we know asks for them. On the boxes page only.
+- Hard starts "Three on the Roof" with no surge at all (one less than 1).
+- From the rule book's answers, fixed as well: in adventures 2 and 4 of box B the encounter of every turn comes in addition to the usual one (we turned over one), and the chapel holds one monster more than there are heroes (we placed as many as heroes).
 
 Checked, as printed: box A adventure 12's unknown lord is drawn from all seven villain tokens, the dragon among them, and the book's victory is destroying the dragon; `c-bless` and `c-shield` take who is within 1 (self too) when played; `w-cloud` hurts monsters only.

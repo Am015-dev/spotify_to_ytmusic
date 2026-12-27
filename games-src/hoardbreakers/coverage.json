@@ -629,10 +629,11 @@
     {
      "what": "Treasures of the adventures",
      "published": 10,
-     "ours": 7,
-     "state": "part",
+     "ours": 10,
+     "state": "in",
      "source": "LIST",
-     "note": "Not in: holy sign, holy book, sun sword (content/b.json); only the extra adventures use them"
+     "note": "No adventure of the book, the web, the demo or the contest asks for the holy sign and the holy book: only on the boxes page",
+     "test": "web-test.js: sword, hymn book, doorplate"
     },
     {
      "what": "Villains",
@@ -653,11 +654,11 @@
     {
      "what": "Power cards, ten a hero",
      "published": 50,
-     "ours": 49,
-     "state": "part",
+     "ours": 50,
+     "state": "in",
      "source": "LIST",
      "test": "heroes-test.js: one position for every power",
-     "note": "w-crowd is left out: the facts do not say who stands next to a marker that fills a tile, or who may enter it"
+     "note": "w-crowd follows the maker's answer in the rule book; on which space of its tile the crowd stands is ours"
     },
     {
      "what": "Tiles of the stack",
@@ -685,9 +686,10 @@
     {
      "what": "Extra adventures, published on the web and in a contest",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "test": "web-test.js"
     },
     {
      "what": "Adventures for this box and the first together",
@@ -789,10 +791,10 @@
     {
      "what": "Item tokens",
      "published": 17,
-     "ours": 12,
-     "state": "part",
+     "ours": 17,
+     "state": "in",
      "source": "BOOK",
-     "note": "The six of stop 12 and the six of stop 11; the others belong to the extra adventures"
+     "note": "Those of stops 11, 12, 18, 19 and 21; the water of 20"
     },
     {
      "what": "Reaction tokens",
@@ -1204,11 +1206,11 @@
      "source": "BOOK"
     },
     {
-     "rule": "Stops 14 to 19: the usual goal",
+     "rule": "Stops 17 to 22: the usual goal",
      "change": "Six extra adventures",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "web-test.js",
      "source": "BOOK"
     },
     {

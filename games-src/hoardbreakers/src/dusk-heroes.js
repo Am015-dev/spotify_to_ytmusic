@@ -1,5 +1,5 @@
 /* Hoardbreakers data: the five heroes of the second box and their powers. Keys and numbers are those of content/b.json (powers); names and words are ours.
-   One printed power is not here: w-crowd (D.B.UNBUILT says why). What the new words do: heropowers.js. */
+   What the new words do: heropowers.js. */
 (function (root) { 'use strict';
 var D = (typeof require !== 'undefined' && typeof module !== 'undefined') ? require('./dusk.js') : root.HBD, k;
 var H = D.B.HEROES = {
@@ -7,7 +7,7 @@ var H = D.B.HEROES = {
   midwife: { nm: 'Nela', role: 'Midwife', ac: 16, hp: 8, sp: 5, sv: 4, cards: ['c-word', 'c-lance', 'c-mend', 'c-beacon', 'c-shield'], more: ['c-flare', 'c-advance', 'c-column', 'c-ground', 'c-bless'], ab: 'Busy hands', abt: 'A move without a blow: one other hero on her tile heals 1.' },
   hunter: { nm: 'Runa', role: 'Poacher', ac: 15, hp: 8, sp: 6, sv: 4, cards: ['r-hunt', 'r-hitrun', 'r-split', 'r-parry'], more: ['r-careful', 'r-twin', 'r-run', 'r-bound', 'r-yield', 'r-aid'], ab: 'Sharp ears', abt: 'She may open any open edge of her tile from where she stands.' },
   sweep: { nm: 'Pim', role: 'Chimney sweep', ac: 14, hp: 8, sp: 6, sv: 4, cards: ['o-sneak', 'o-deft', 'o-snipe', 'o-barrage', 'o-stealth'], more: ['o-back', 'o-riposte', 'o-deep', 'o-spring', 'o-leap'], ab: 'Small fingers', abt: '+5 on the die to stop a trap.' },
-  clock: { nm: 'Ulrich', role: 'Clockmaker', ac: 14, hp: 6, sp: 6, sv: 3, cards: ['w-step', 'w-missile', 'w-burst', 'w-ball', 'w-shield'], more: ['w-wave', 'w-cloud', 'w-bolt', 'w-dispel'], ab: 'Good advice', abt: 'Other heroes on his tile have +1 on the die when they strike.' }
+  clock: { nm: 'Ulrich', role: 'Clockmaker', ac: 14, hp: 6, sp: 6, sv: 3, cards: ['w-step', 'w-missile', 'w-burst', 'w-ball', 'w-shield'], more: ['w-wave', 'w-cloud', 'w-bolt', 'w-dispel', 'w-crowd'], ab: 'Good advice', abt: 'Other heroes on his tile have +1 on the die when they strike.' }
 };
 // the hand that wins most (8,000 games with random hands, two or three heroes of both boxes)
 var STRONG = { ferry: ['f-breath', 'f-push', 'f-cleave', 'f-come', 'f-second'], midwife: ['c-word', 'c-lance', 'c-mend', 'c-column', 'c-shield'], hunter: ['r-hitrun', 'r-hunt', 'r-run', 'r-aid'], sweep: ['o-sneak', 'o-snipe', 'o-back', 'o-riposte', 'o-stealth'], clock: ['w-step', 'w-wave', 'w-missile', 'w-bolt', 'w-dispel'] };
@@ -61,9 +61,9 @@ var P = {
   'w-burst': { nm: 'Striking Hour', use: 'will', rg: 1, only: 1, atk: 7, dmg: 1, area: 1, txt: 'Hits every monster on one tile 1 away, not on your own.' },
   'w-ball': { nm: 'Midnight', use: 'day', rg: 1, only: 1, atk: 7, dmg: 3, miss: 1, area: 1, txt: 'Hits every monster on one tile 1 away, not on your own. A miss does 1.' },
   'w-cloud': { nm: 'Hot Steam', use: 'day', rg: 1, at: 1, steam: 3, txt: 'A tile 1 away where nothing lies: all monsters there lose 1 after this move and your next two.' },
+  'w-crowd': { nm: 'Standing Room Only', use: 'help', when: 'hero', mob: 1, txt: 'A crowd of paper people on any tile where nothing lies. Put every monster on that tile or next to it. The crowd counts as a hero: armour 14, 1 hit point.' },
   'w-bolt': { nm: 'Three Sparks', use: 'day', rg: 1, atk: 7, dmg: 2, miss: 1, n: 3, txt: 'Up to three monsters within 1 tile. A miss does 1.' }
 };
-D.B.UNBUILT = { 'w-crowd': 'a marker that fills a whole tile and counts as a hero: the facts do not say who stands next to it, or who may enter' };
 for (k in P) { P[k].box = 'b'; D.POW[k] = P[k]; }
 for (k in H) { H[k].box = 'b'; H[k].all = H[k].cards.concat(H[k].more); H[k].extra = []; H[k].strong = STRONG[k]; D.HEROES[k] = H[k]; }
 D.CREW = { a: Object.keys(D.HEROES).filter(function (h) { return !D.HEROES[h].box; }), b: Object.keys(H) };   // who came in which box
