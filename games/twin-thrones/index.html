@@ -4916,8 +4916,8 @@ if (typeof module !== 'undefined') module.exports = TT;
   D.DECISIONS = [['right', 'green', 'red', 'own'], ['right', 'green', 'red', 'own'], ['right', 'green', 'red', 'own'], ['right', 'red', 'green', 'own'], ['right', 'red', 'green', 'own'], ['right', 'own', 'red', 'green', 'peak'],
     ['left', 'green', 'red', 'own'], ['left', 'red', 'green', 'own'], ['left', 'red', 'green', 'own'], ['left', 'red', 'green', 'own'], ['left', 'green', 'red', 'own'], ['left', 'own', 'green', 'red', 'ring']].map(function (q) { return { from: q[0], cols: q.slice(1, 4), sign: q[4] || '' }; });
 
-  // ---- the single cards. The build cost of the World Fair is not public: ours is that of Marble Barrow, the wonder nearest to it (2 points and a free card)
-  W('x1', 'w-worldfair', 'World Fair', 'C2 G2 P1', { vp: 2, ask: ['back'] }, '2 points, build a card of the far row free');
+  // ---- the single cards
+  W('x1', 'w-worldfair', 'World Fair', 'W1 C2 G1 P1', { vp: 2, ask: ['back'] }, '2 points, build a card of the far row free');
   W('x2', 'w-torch', 'Harbour Torch', 'W1 C1 S1 G1 P1', { vp: 5, ask: ['lots'] }, '5 points. Of the 3 cards left out, you build 1, the rival 1');
   plot('echo', 'The Echo', ['echo'], 'Do again what any used plot did, yours or the rival\'s', 'x7');
   // the same two wonders with another picture: they take the place of the first ones
@@ -6489,7 +6489,7 @@ var TT_BOXUI = (function () {
       { id: 'x5', title: 'Box: Playing Alone', blocks: [L('A leader plays by cards. No gods or halls with him.'), row('coin', 'Coins', 'You start with 7, the leader with none, but with one or two bonus tokens.'), ['step', 'Three wonders lie open. Take two, the leader gets the third. Do it twice.'], L('The leader\u2019s wonders stand from the start. Only their shields, coins and token count, and their points at the end.'), L('The leader opens Age I, and starts later ages when the choice is his.'), ['note', 'He is very strong on points. Look for a win by war or science.']] },
       { id: 'x5turn', title: 'The leader\u2019s turn', blocks: [['step', 'A decision card shows a side and three colours.'], ['step', 'Looking from that side, the leader builds the first free card of the first colour, else of the second, else of the third.'], ['step', 'No match: the first free card on that side.'], L('He never pays. Guilds are looked for in Age III only.'), L('If the sign on the card is his, he takes another turn. For a science pair he takes the bonus token on that side.'), ['note', 'Sides are seen from your chair. Of two cards at the same spot, the nearer one comes first.']] },
       { id: 'x5who', title: 'The five leaders', blocks: TT.LEADERS.map(function (l) { return row(l.stem, l.nm, 'Wants ' + (l.col === 'purple' ? 'guilds' : l.col + ' cards') + '. Sign: ' + (l.signs.map(function (s) { return s === 'ring' ? 'circle' : 'triangle'; }).join(' and ') || 'none') + '. Starts with ' + l.tokens.map(function (t) { return BY[t].nm; }).join(' and ') + (l.late ? '. 5 points at the end of Age III' : '') + '.'); }) },
-      { id: 'x1', title: 'Single card: World Fair', blocks: [row('w-worldfair', 'One more wonder', 'It joins the draw. 2 points.'), L('When you raise it, build any card of the far row free, even if other cards still cover it.'), ['note', 'Its printed cost is not public. Ours is the cost of Marble Barrow.']] },
+      { id: 'x1', title: 'Single card: World Fair', blocks: [row('w-worldfair', 'One more wonder', 'It joins the draw. 2 points.'), L('When you raise it, build any card of the far row free, even if other cards still cover it.')] },
       { id: 'x2', title: 'Single card: Harbour Torch', blocks: [row('w-torch', 'One more wonder', 'It joins the draw. 5 points.'), ['step', 'Look at the three cards of this age that were left out.'], ['step', 'Build one free.'], ['step', 'Throw one away. The rival builds the last one free.']] },
       { id: 'x7', title: 'Single card: The Echo', blocks: [row('p-echo', 'One more plot', 'It joins the plots of The Assembly.'), L('It does again what any used plot did, yours or the rival\u2019s. With no used plot it does nothing.')] },
       { id: 'x4', title: 'Two new pictures', blocks: [row('w-sky-tomb-b', 'Sky Tomb', 'Another picture, the same wonder.'), row('w-archive-of-dust-b', 'Archive of Dust', 'Another picture, the same wonder.'), L('They take the place of the first pictures while the switch is on.')] },
@@ -7454,7 +7454,7 @@ var TT_BOXPAGE = (function () {
     sw('x3', TT.BOXES.x3.nm, TT.BOXES.x3.sum, 26, { p: 'Also: the board of six god places, 10 family marks, 3 gift markers, the copy mark, the barrier, card backs, score pad, rule book and help card.' }),
     sw('x6', TT.BOXES.x6.nm, TT.BOXES.x6.sum, 49, { off: ['x7'], p: 'Also: the board of six halls, 12 influence pieces for each player, 4 new war markers that move pieces, card backs, score pad, rule book and help card.' }),
     box('x5', TT.BOXES.x5.nm, TT.BOXES.x5.sum, null, 17, { what: 'cards', inL: 'play alone', inT: 'start it with Play alone on the title', p: 'Also: one leaflet.' }),
-    sw('x1', TT.BOXES.x1.nm, TT.BOXES.x1.sum, 1, { what: 'card', p: 'The printed build cost of this wonder is not public. Ours is the cost of the nearest wonder, Marble Barrow.' }),
+    sw('x1', TT.BOXES.x1.nm, TT.BOXES.x1.sum, 1, { what: 'card', p: 'One more wonder card for the draft.' }),
     sw('x2', TT.BOXES.x2.nm, TT.BOXES.x2.sum, 1, { what: 'card' }),
     sw('x4', TT.BOXES.x4.nm, TT.BOXES.x4.sum, 2, { what: 'cards', p: 'Each takes the place of the wonder it copies; only the picture differs.' }),
     sw('x7', TT.BOXES.x7.nm, TT.BOXES.x7.sum, 1, { what: 'card' })];
@@ -8112,7 +8112,7 @@ var TT_FG = (function () {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'f19483c6a081467f450e8385455e9480', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '484f4d54ede6b2f08a36ebe79347bfe7', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "twin-thrones",
+  "title": "One wonder corrected",
+  "items": [
+   "The gift wonder now costs what the printed card says",
+   "Every other card was compared: all the same"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "redline-rally",
   "title": "Rivals and tricks as printed",
   "items": [
