@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "gloamwar",
+  "title": "The masked rider",
+  "items": [
+   "All 34 pieces of the governors box and all 62 of the peoples box are in",
+   "More than 20 cards and warlords corrected",
+   "Towers and catapults wait until every printed piece is found",
+   "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
+   "Switch it on or off under Boxes and cards"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "final-approach",
   "title": "Rough air, as printed",
   "items": [
@@ -264,17 +277,6 @@
    "All other maps and the outpost tiles were compared: no difference",
    "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
    "Both goals we were not sure about are right as they were"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "gloamwar",
-  "title": "Cards and warlords as printed",
-  "items": [
-   "All 34 pieces of the governors box and all 62 of the peoples box are in",
-   "More than 20 cards and warlords corrected",
-   "Towers and catapults wait until every printed piece is found"
   ],
   "check": ""
  },
