@@ -29,7 +29,7 @@
 - maps quarters, volcano, oursea, narrowsea: all 11 mods of the game list other maps only (every board and tile picture looked at); they stay as they are, unread
 - the eight tiles of x4: every mod holds the same 27 forum tiles and no others; fish markers: a picture only
 - volcano tiles and markers, ship track, bonus spaces for carts
-- Open Sea extra costs differ from the card display's other side; which is right for that board: ?
+- Open Sea extra costs differ from the card display's other side; settled: ours are the printed ones for that board (27 Dec, print-maps.json)
 
 ## Ours that a player can start and that is not printed content
 - rival levels "First steps" (40 points), "Strong veteran" (2 houses), "Strong expert" (track 8): printed cards show three levels only (a rule book may add more: ?)

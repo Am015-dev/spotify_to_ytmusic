@@ -17,11 +17,15 @@ SRC = {**{f: _sh(f) for f in ('gx-journey.js', 'gx-story.js', 'gx-scenario.js', 
        'gx-rules.js': _sh('gx-rules.js'), 'gx-boxes.js': _sh('gx-boxes.js'), 'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'), 'audio-data.js': os.path.join(SP, 'audio', 'sands', 'audio-data.js'), 'trystero.min.js': os.path.join(SP, 'net', 'trystero.min.js'),
        'netroom.js': os.path.join(SP, 'net', 'netroom.js'), 'three.min.js': os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')}
 ORDER = ['gx-scenario.js', 'scn.js', 'shell.js', 'gx-viewport.js', 'gameaudio.js', 'audio-data.js', 'trystero.min.js', 'three.min.js', 'gx-glb.js', 'netroom.js',
-         'data.js', 'djinns.js', 'engine.js', 'ai.js', 'sound.js', 'net.js', 'journey.js', 'gx-journey.js', 'gx-story.js', 'view.js', 'control.js', 'learn.js', 'music.js', 'stops.js', 'journey-story.json', 'cast.js', 'place.js', 'journeyui.js', 'assetlist.js', 'models3d.js', 'menus.js', 'gx-rules.js', 'rules.js', 'gx-boxes.js', 'boxpage.js']
+         'data.js', 'djinns.js', 'engine.js', 'ai.js', 'sound.js', 'net.js', 'journey.js', 'gx-journey.js', 'gx-story.js', 'view.js', 'control.js', 'learn.js', 'music.js', 'stops.js', 'journey-story.json', 'cast.js', 'place.js', 'journeyui.js', 'assetlist.js', 'models3d.js', 'menus.js', 'gx-rules.js', 'rules.js', 'gx-boxes.js', 'boxpage.js', 'look3d.js']
+# ?look=3d: the 3D land goes into one lazy file in games/sands-of-qamar/models/; three.js is in the page already (title lamp, piece list)
+_b3 = rd(os.path.join(D, 'people3d.js')) + '\n;\n' + rd(os.path.join(D, 'board3d.js'))
+open(os.path.join(_G, 'models', 'board3d.js'), 'w', encoding='utf-8').write(_b3)
 for f in ORDER:
     tag = f'<script src="{f}"></script>'; assert tag in b, f
     src = rd(SRC.get(f, os.path.join(D, f)))
     if f.endswith('.json'): import json; src = 'window.JSTORY=' + json.dumps(json.loads(src), ensure_ascii=False, separators=(',', ':')) + ';'
+    if f == 'look3d.js': src = src.replace('@V@', __import__('hashlib').md5(_b3.encode('utf-8')).hexdigest()[:8])
     if f == 'three.min.js': src = '!' + src[src.index('),') + 2:]   # same cut the other 3D games use
     b = b.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
 assert '<script src=' not in b
