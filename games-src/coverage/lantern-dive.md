@@ -95,7 +95,7 @@
 | Used job cards are reshuffled only when the job deck runs out |  | in | rules-test.js job deck |
 | A failure nobody could have avoided is not counted: swap jobs or deal again |  | in: free when it is proven with open cards that no sharing of the jobs and no order of play could win; what the search cannot finish counts. An unused flare is not held against the crew (ours) | rules-test.js unavoidable (4), avoidable |
 | No talk or hints about your cards outside the signals |  | ours: a table rule: computer divers use only public knowledge; people are on their honour |  |
-| Two divers: the players choose where the third member sits |  | ours: the drone has a fixed seat |  |
+| Two divers: the players choose where the third member sits |  | in: chosen on the setup screen beside Team size | rules-test.js: two divers choose the drone's seat |
 | Two divers: flare passing and number of shared narcosis tokens |  | not public: rule book does not say; we swap between the two divers and use one token |  |
 
 ### Stand-in Commander dives (2021, on by default): incomplete

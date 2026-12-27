@@ -100,7 +100,7 @@
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Five goods | adds: Salt is a sixth good: it stands for any other good at any time; it is never bought or sold | in | rules-test-x.js: salt becomes any good at any time; salt is never bought or sold |
-| One token of its letter per city | adds: 1 salt city token joins every letter in play; on older maps it takes the place of 1 token of its letter | in | rules-test-x.js: salt tokens: one salt city per letter on every map |
+| One token of its letter per city | adds: 1 salt city token joins every letter in play; on older maps it takes the place of the grain (A), tools (B), wine (C) or brick (D) token | in | rules-test-x.js: salt tokens: one salt city per letter on every map |
 | House cost by good | adds: A salt city costs 1 tool, 1 wine and 5 coins times the houses there | in | rules-test-x.js: salt city: 1 tool, 1 wine, 5 coins |
 | Patrons Eagle and Sickle | adds: Salt cities count for both | in | rules-test-x.js: salt city counts for Eagle and Sickle |
 | Patron Owl | adds: Each Maker card may count a salt city as one kind of good; with several Makers every card counts the salt cities again | in | rules-test-x.js: a salt city counts for every Maker card |
@@ -161,7 +161,7 @@
 | Bonus good of a region | replaces: Bull Island: the one-city region gives a bonus good of your choice; its marker lies coin side up until coins are taken | in | rules-test-x.js: Bull Island: a bonus good of your choice; its marker lies there coin side up; taxes take the marker away |
 | Governor: coins on all markers | replaces: Bull Island: 2 more coins | in | rules-test-x.js: Bull Island: taxes pay 2 coins more |
 
-### Partners (2018, on by default (solo cards); teams are offered at 4 and 6 players, its maps are in the choice): incomplete
+### Partners (2018, on by default (solo cards); teams are offered at 4 and 6 players, its maps are in the choice): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -176,7 +176,7 @@
 | Two Seas map: roads and sea lanes, 1 crossing, 1 double lane | 77 | 77 | in | PHOTO |
 | Copper Island map: cities | 30 | 30 | in | PHOTO |
 | Copper Island map: roads and sea lanes | 71 | 71 | in | PHOTO |
-| Card display with other extra costs | 1 | 0 | not public: the printed costs are in no rule book, sheet or review found (publisher pages, rule books in two languages, two reviews, two searches) | BOOK |
+| Card display with other extra costs | 1 | 1 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -232,7 +232,7 @@
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Two or more players | replaces: One player against a rival without hand, goods or coins; every card names his answer | in | rules-test-x.js: solo: 20 points, 6 coins, no Grand Governor tile; the rows Governor to Envoy, one check each |
-| Points at 0 | replaces: You start with 20, 10 or 0 points by level; the rival scores during the game | in | rules-test-x.js: Veteran, Strong veteran, Expert; taxes and Makers score for him at once |
+| Points at 0 | replaces: You start with 20, 10 or 0 points by level; the rival scores during the game | in | rules-test-x.js: Veteran, Expert, removed levels fall back; taxes and Makers score for him at once |
 | Builder: houses next to your pieces | adds: The rival builds by dice and a fixed order of cities | in | rules-test-x.js: he builds in order of the alphabet; an empty city first; a new region first; he moves a piece beside the city |
 | Tie | replaces: The Laurel decides | in | rules-test-x.js: a tie goes to the laurel |
 | Two players against the rival | combination: Team play as in Partners, he answers only the first partner | in | rules-test-x.js: coop: both act, he answers once; Courier; Rose for him |

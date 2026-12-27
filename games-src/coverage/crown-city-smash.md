@@ -246,17 +246,17 @@
 | Tile sides | adds: choose first side (first game), second side, or a mix at set-up; a tile is never flipped during play | in | box-test.js x9.3 |
 | Discard all cards effects | exception: tiles are removed too where an effect says so (see clarifications) | in | box-test.js x9.4 |
 
-### Mask pack (2025, not offered): incomplete
+### Mask pack (2025, Options: Masks and challenges; Suplexor): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Masks with clips | 6 | 6 | in: built and tested, but not offered: the printed challenge cards are not public | BOOK |
-| Gauge counter of the pack monster | 1 | 1 | in: built and tested, but not offered: the printed challenge cards are not public | BOOK |
-| Pack monster: Suplexor (board and figure) | 1 | 1 | in: built and tested, but not offered: the printed challenge cards are not public | BOOK |
-| Challenge card printed in the rule sheet | 1 | 1 | in: built and tested, but not offered: the printed challenge cards are not public | BOOK |
-| The other challenge cards | 17 | 0 | not public: not in the game: the mask box is not offered until these are public | BOOK |
-| Suplexor: secret power card with a public text | 1 | 1 | in: built and tested, but not offered: the printed challenge cards are not public | BOOK |
-| Suplexor: the other secret power cards | 7 | 0 | not public: not in the game: the mask box is not offered until these are public | BOOK |
+| Masks with clips | 6 | 6 | in | BOOK |
+| Gauge counter of the pack monster | 1 | 1 | in | BOOK |
+| Pack monster: Suplexor (board and figure) | 1 | 1 | in | BOOK |
+| Challenge card printed in the rule sheet | 1 | 1 | in | BOOK |
+| The other challenge cards | 17 | 17 | in: read from the cards in a workshop mod | PHOTO |
+| Suplexor: secret power card with a public text | 1 | 1 | in | BOOK |
+| Suplexor: the other secret power cards | 7 | 7 | in: read from the cards in a workshop mod | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -311,12 +311,116 @@
 | Gift card: keep, cost 1: 1 star for me and for another monster each turn (2022) | 1 | 1 | in | PHOTO |
 | Gift card: keep, cost 2: 1 heart more for others, 1 star or heart for me (2022) | 1 | 1 | in | PHOTO |
 | Gift card: keep, cost 4: win with a secretly chosen player (2022). Ours: not with two monsters | 1 | 1 | in | PHOTO |
-| Gift monsters with board only, no cards | not public | 0 | not public: several names listed by shops; no complete list | FORUM |
-| Video game edition gift monster (board and figure) | 1 | 0 | not public: only its picture is shown; no board or rule text found | LIST |
-| Its secret power cards | 8 | 0 | not public: functions not found | LIST |
-| Small later card sets | not public | 0 | not public: shop listings mention two more gift cards without text; places looked at: EXPANSION-RULES-GIFTS.md | FORUM |
+| Gift monsters with board only, no cards | not public | 0 | not public: boards and cards of four more monsters were seen in a workshop mod on 27 Dec, not read and not built yet | FORUM |
+| Video game edition gift monster (board and figure) | 1 | 0 | not public: boards and cards of four more monsters were seen in a workshop mod on 27 Dec, not read and not built yet | LIST |
+| Its secret power cards | 8 | 0 | not public: boards and cards of four more monsters were seen in a workshop mod on 27 Dec, not read and not built yet | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Power deck | adds: the seven single gift cards are shuffled in; no other rule changes | in | box-test.js x12.2 |
 | Gift monsters | adds: play like base monsters; no own secret cards | not public: no complete list of these monsters is public; a monster without cards plays like our own monsters with secret powers off |  |
+
+### Origin cards (2019, Options: Origin cards): complete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Power card: keep, cost 9: Other monsters lose 1 heart each time they reroll. | 1 | 1 | in | PHOTO |
+| Power card: discard, cost 4: Gain 1 star and 2 hearts. | 1 | 1 | in | PHOTO |
+| Power card: keep, cost 5: When you roll four of a kind, steal 1 star from the monsters with the most stars. | 1 | 1 | in | PHOTO |
+| Power card: keep, cost 3: When you yield the city, the monster taking your place loses 1 heart and you gain 1 energy. | 1 | 1 | in | PHOTO |
+| Power card: keep, cost 3: You may buy cards from the discard pile. One-shot cards bought there go to the bottom of the deck. | 1 | 1 | in | PHOTO |
+| Power card: keep, cost 4: You may use any of your 2s as a 1. | 1 | 1 | in | PHOTO |
+| Power card: discard, cost 7: Gain 5 stars. | 1 | 1 | in | PHOTO |
+| Power card: keep, cost 5: When you roll four of a kind, every other monster loses 1 heart. | 1 | 1 | in | PHOTO |
+| Power card: keep, cost 4: You may use any of your hearts as energy. | 1 | 1 | in | PHOTO |
+| Power card: keep, cost 4: When you take over the city, every other monster loses 1 heart. | 1 | 1 | in | PHOTO |
+| Power card: keep, cost 5: When you lose hearts, you may pay 1 energy to lose 1 less. | 1 | 1 | in | PHOTO |
+| Power card: keep, cost 4: Gain 1 star when you take over the city. | 1 | 1 | in | PHOTO |
+| Power card: discard, cost 5: Every other monster loses 3 stars. | 1 | 1 | in | PHOTO |
+| Power card: keep, cost 3: Gain 1 star when you could yield the city and choose to stay. | 1 | 1 | in | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Power deck | adds: the cards are shuffled into the deck; no other rule changes | in | box-test.js or_orb |
+
+### Later single cards (2019, Options: Later single cards): complete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Power card: keep, cost 4: When you yield the city, you may pick another monster to take your place instead of the attacker. | 1 | 1 | in | PHOTO |
+| Power card: keep, cost 4: Gain 1 star when you buy a one-shot card. | 1 | 1 | in | PHOTO |
+| Power card: keep, cost 2: After a monster claws you, you may lose 1 more heart to make it lose 1 heart. | 1 | 1 | in | PHOTO |
+| Power card: discard, cost 3: Roll 6 dice. Each 1, 2, 3 or heart gives 1 heart, each claw takes 1 heart, each energy die gives 2 energy. | 1 | 1 | in | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Power deck | adds: the cards are shuffled into the deck; no other rule changes | in | box-test.js lt_guide |
+
+### Eight more monsters (?, Options: Eight more monsters): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Secret power: Add a 3 to your roll. | 1 | 1 | in | PHOTO |
+| Secret power: Add a 1 to your roll. | 1 | 1 | in | PHOTO |
+| Secret power: When you would lose hearts, roll a die for each one. Every heart rolled saves 2 of them. | 1 | 1 | in | PHOTO |
+| Secret power: Add a 2 to your roll. | 1 | 1 | in | PHOTO |
+| Secret power: Put 3 energy on this card. Once per turn move 1 off it to add a claw. A heart die may put 1 energy back instead of healing you. | 1 | 1 | in | PHOTO |
+| Secret power: At the start of your turn with fewer than 8 hearts, gain 1 energy; with fewer than 5, gain 2 instead. | 1 | 1 | in | PHOTO |
+| Secret power: Roll 1 extra die this turn. While this card is discarded, three hearts bring it back to your hand. | 1 | 1 | in | PHOTO |
+| Secret power: Play when you would lose hearts: you lose no hearts until the end of this turn. | 1 | 1 | in | PHOTO |
+| Secret power: Play before your first reroll: this turn you may use a 1 as energy, and energy as a 1 or a claw. | 1 | 1 | in | PHOTO |
+| Secret power: When you drop to 0 hearts: go back to 4 hearts, gain 2 energy and play on. | 1 | 1 | in | PHOTO |
+| Secret power: Once per turn you may turn one 1 or 2 into energy. | 1 | 1 | in | PHOTO |
+| Secret power: If you roll at least two energy, add a claw. | 1 | 1 | in | PHOTO |
+| Secret power: Play while outside the city: gain 2 stars, and the monsters in the city must yield. | 1 | 1 | in | PHOTO |
+| Secret power: If your claws make two or more monsters lose hearts, gain 1 energy for each of them. | 1 | 1 | in | PHOTO |
+| Secret power: Every monster outside the city, you too, loses 2 hearts. | 1 | 1 | in | PHOTO |
+| Secret power: When another monster claws you, you may pay 1 energy to lose 1 heart less. | 1 | 1 | in | PHOTO |
+| Secret power: Each set of three of a face you roll: the monsters on your left and right lose 1 heart. | 1 | 1 | in | PHOTO |
+| Secret power: When another monster yields the city, it loses 1 heart. | 1 | 1 | in | PHOTO |
+| Secret power: When you drop to 0 hearts, roll 3 dice. With a heart among them you stay in, on 2 hearts. | 1 | 1 | in | PHOTO |
+| Secret power: Use it when you like on your turn: discard it, and every other monster discards one secret power from its hand or table. | 1 | 1 | in | PHOTO |
+| Secret power: If you roll three 1s, then at the end of your turn every other monster loses 1 heart for each star you gained this turn. | 1 | 1 | in | PHOTO |
+| Secret power: Collect all energy from all monsters, then deal it out one at a time, clockwise from you. | 1 | 1 | in | PHOTO |
+| Secret power: Every other monster loses 2 hearts. | 1 | 1 | in | PHOTO |
+| Secret power: Each 2 you roll this turn also adds a claw. | 1 | 1 | in | PHOTO |
+| Secret power: If you roll four of a kind, add 2 claws. | 1 | 1 | in | PHOTO |
+| Secret power: Play while in the city: each heart you roll this turn gains 1 star. | 1 | 1 | in | PHOTO |
+| Secret power: Once per turn you may turn one claw into a 1 or a 2. | 1 | 1 | in | PHOTO |
+| Secret power: A monster you claw that does not yield the city loses 2 more hearts. | 1 | 1 | in | PHOTO |
+| Secret power: Play before resolving: pick up all your dice and roll them three times again. | 1 | 1 | in | PHOTO |
+| Secret power: If you roll at least three hearts, every other monster loses 1 heart. | 1 | 1 | in | PHOTO |
+| Secret power: If you roll at least three claws, roll a die. 1: take a power card. 2: gain 1 star. 3: lose 1 heart. Claw: add a claw. Heart: draw a secret power. Energy: gain 2 energy. | 1 | 1 | in | PHOTO |
+| Secret power: Play when you roll two 1s, two 2s and two 3s: gain 5 stars. | 1 | 1 | in | PHOTO |
+| Secret power: Play when another monster would wound you: gain 1 star instead and lose no hearts. | 1 | 1 | in | PHOTO |
+| Secret power: At the start of your turn you may roll 1 die fewer and make a monster yield the city. | 1 | 1 | in | PHOTO |
+| Secret power: Your claws also wound the monsters on your left and right. | 1 | 1 | in | PHOTO |
+| Secret power: Play when another monster would wound you: roll 6 dice. With a claw you lose nothing, and the attacker loses 1 heart per claw. | 1 | 1 | in | PHOTO |
+| Secret power: If you roll exactly one 1, gain 1 star. | 1 | 1 | in | PHOTO |
+| Secret power: At the start of your turn, every other monster in the city loses 1 heart. | 1 | 1 | in | PHOTO |
+| Secret power: Play before resolving: your claws wound all other monsters. | 1 | 1 | in | PHOTO |
+| Secret power: A monster that claws you gets this poster. The next claws that wound it pay the attacker 1 energy per heart; you get 1 energy and the poster back. | 1 | 1 | in | PHOTO |
+| Secret power: Hang it on a monster you wound. To enter or leave the city it must pay 3 in energy or hearts; then the anchor is yours again. | 1 | 1 | in | PHOTO |
+| Secret power: On your turn with at least 3 stars: lose 3 stars and gain 5 in any mix of hearts and energy. | 1 | 1 | in | PHOTO |
+| Secret power: If you wound just one monster and it loses at least 2 hearts, every other rival loses 1 heart. | 1 | 1 | in | PHOTO |
+| Secret power: Play after your dice, outside the city: the monsters in the city lose 1 heart and yield, then you take the city. | 1 | 1 | in | PHOTO |
+| Secret power: Put 3 energy on this card. Each one you take off stops 1 heart of loss. You may pay 3 energy to put 1 back. | 1 | 1 | in | PHOTO |
+| Secret power: If you would lose exactly 2 hearts, you lose none. | 1 | 1 | in | PHOTO |
+| Secret power: This turn each heart you roll heals 1 extra, past 10 and up to 12. | 1 | 1 | in | PHOTO |
+| Secret power: Play after a monster in the city wounds you: it swaps places with another monster, you if you like. | 1 | 1 | in | PHOTO |
+| Secret power: When any monster, you too, gains 2 or more energy at once, 1 of it goes on this card. Discard the card to take it all. | 1 | 1 | in | PHOTO |
+| Secret power: Two or more 1s: steal 1 star from the monster with the most. Two or more 2s: steal 1 heart from the healthiest. | 1 | 1 | in | PHOTO |
+| Secret power: Play before rolling: every energy you roll this turn is taken at once and that die is rolled again for free. | 1 | 1 | in | PHOTO |
+| Secret power: Add a 1 or a 2 to your roll. | 1 | 1 | in | PHOTO |
+| Secret power: This turn gain 1 energy for every star you gain. | 1 | 1 | in | PHOTO |
+| Secret power: Play before your turn starts: skip it, gain 3 hearts and 3 energy and draw a secret power. | 1 | 1 | in | PHOTO |
+| Secret power: Play before rolling: take two turns in a row, each with a single roll. | 1 | 1 | in | PHOTO |
+| Secret power: If you roll at least two energy, add a claw. | 1 | 1 | in | PHOTO |
+| Secret power: When wounded you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn. | 1 | 1 | in | PHOTO |
+| Secret power: Once per turn you may turn a 1 into a claw. | 1 | 1 | in | PHOTO |
+| Secret power: When you claw a monster in the city you may name a price in energy. If it pays you, it loses no hearts but must yield. | 1 | 1 | in | PHOTO |
+| Secret power: At the start of your turn you may lend 3 energy and this card to a monster in the city. Each of its turns it pays you 6 energy or loses 1 heart; paying returns the card. | 1 | 1 | in | PHOTO |
+| Secret power: When wounded you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn. | 1 | 1 | in | PHOTO |
+| Secret power: Roll 1 extra die. You cannot win with stars. | 1 | 1 | in | PHOTO |
+| Secret power: Each 1 you roll this turn gains 1 extra star. | 1 | 1 | in | PHOTO |
+| Secret power: In your buy step you may pay 2 energy to turn up 3 more cards for you. Those you leave are discarded at the end of the turn. | 1 | 1 | in | PHOTO |

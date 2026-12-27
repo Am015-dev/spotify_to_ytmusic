@@ -83,7 +83,7 @@
 | Planning deck (budget shown on the backs) | 12 | 12 | in: test R90, R91 | BOOK |
 | Difficulty levels | 5 | 5 | in: test R92, R100 | BOOK |
 | Choice filters on the cards | 4 | 4 | in: test R96 | BOOK |
-| Budget, filter order and income printed on each of the 24 cards | 24 | 24 | ours: The full list is not public (rule books in English and German, review pictures, code hosts, web searches). Read in pictures: three whole cards (1, time-buttons-distance, 4 | 8, buttons-time-distance, 0 | 8, size-buttons-distance, 0) and parts of two (4, time-size-distance | ?, buttons-size-distance). These are used as printed. All other values are ours, after the pattern seen there: distance always last, a high budget has a low income; set so that the five levels get harder step by step | PHOTO |
+| Budget, filter order and income printed on each of the 24 cards | 24 | 24 | in: test R90: every card against content/x3.json. Card 12: the first two rules could not be read and are left out; only the last one (distance, on every card) is in. It can pay 0 and one patch is free, so they never matter | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

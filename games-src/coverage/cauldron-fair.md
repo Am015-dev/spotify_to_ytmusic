@@ -73,7 +73,7 @@
 |---|---|---|---|---|
 | Rack of glasses, 2 parts, first side: 15 13 11 9 7 6 5 5 4 4 3 3 2 | 13 | 13 | in | PHOTO, LIST |
 | A second droplet for each maker (from the base box) | 4 | 4 | in | LIST |
-| Second side of the rack, start 12 | 13 | 0 | not public: only the 12 is known; searched 23 Dec: rules pages of two shops and one player, encyclopedia, shop photo (shows the first side only), three review sites, two catalogues (refuse automatic reading) | LIST |
+| Second side of the rack: 12 10 9 8 7 6 5 5 4 4 3 3 2, points bought while shopping | 13 | 13 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -149,7 +149,7 @@
 | Teal chips | 30 | 30 | in | BOOK |
 | White chips: 25 x 1, 10 x 2, 5 x 3 | 40 | 0 | ours: the book: they only replace worn chips; nothing wears out here | BOOK |
 | Fortune cards readable in public pictures | 11 | 11 | in | PHOTO |
-| Fortune cards with a text that is not public | 9 | 0 | not public: their texts are hidden in every picture; searched 23 Dec: rule book, rules sites, 15 review sites in English, German and French with their photos, two shops, card compendium | FORUM |
+| Fortune cards read from photos (content/x3.json) | 9 | 9 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

@@ -137,13 +137,13 @@
 | Four players: order of play, other player first, side by side |  | in | party-test.js: the other player of the Empire first, then in turn |
 | Four players: hand of 4; round 1 one card from each deck, later one from a deck of choice; one blind swap |  | in | party-test.js: one card from each deck; four in hand; a swap is offered |
 | Four players: only own nations march, fight, rise and step |  | in | party-test.js: a Levy steps only his own nations; cards for one player |
-| Four players: the player's sign printed on an event card |  | not public: The book explains the sign, no public list says which cards carry it (searched: card lists, card databases, forum). Our 36 one-player cards follow from the nation or champion the card names. Photograph needed |  |
+| Four players: the player's sign printed on an event card |  | in: Signs read on the cards | gov-test.js |
 | Four players: mixed armies, who leads them |  | in | party-test.js: a mixed army; more than ten |
 | Four players: elites of Cult and Corsairs lead while the hierophant is in play |  | in | party-test.js: with the hierophant the elites of the Corsairs lead too |
 | Three players: one Empire player, never twice in a row the same nation or army |  | in | party-test.js: not the same nation twice running; the same mixed army |
 | Three and four players: who of the winning side has won |  | in | party-test.js: the Court: own conquests minus own losses; equal: both |
 
-### The old oak (small set) (2012, on by default in the full war): incomplete
+### The old oak (small set) (2012, on by default in the full war): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -158,7 +158,7 @@
 | Heroes give +1 die in battle | adds: He gives +1 when the defender stands in the wood, the Cult's tower or a Thrakan region | in | oak-test.js: +1 die against an army among the Thrakans |
 | Level 0 never moves | exception: Level 2 after the first wood card or wood battle half | in | oak-test.js: asleep he does not walk; awake he walks 2; a battle half of the wood wakes him too |
 | The three wood cards | combination: With the hidden peoples: a call of the wood or a march of the wood makes him level 2 | in | peoples-test.js: the walking oak and the wood |
-| The three wood cards | combination: With the hidden peoples: his second card | not public: Only the sentence that it exists is public; its text was found nowhere. Photograph needed |  |
+| The three wood cards | combination: With the hidden peoples: his second card | in | peoples-test.js |
 
 ### Keepers of the lamps (2012, on by default in the full war, with the council): complete
 
@@ -208,7 +208,7 @@
 | Seven heroes start beside the relic | adds: Council (choice): other forms, secret until seen; five of them may start at home; then the Court gets one or two tokens: move riders and champions, or one nation one step | in: A hill boy lost in a battle turns up next door: the Empire says where | keepers-test.js: the council |
 | Two sides | combination: Three and four players: who holds the new figures and chooses the dice | in | keepers-test.js: three and four players |
 
-### The hidden peoples (2016, on by default in the full war): incomplete
+### The hidden peoples (2016, on by default in the full war): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -221,12 +221,12 @@
 | Figures: the spiders | 8 | 8 | in | LIST |
 | Cards of the peoples, Empire | 20 | 20 | in: All 20 are in with their text | LIST |
 | Cards of the peoples, Court | 20 | 20 | in: All 20 are in with their text | LIST |
-| Signs on five Empire and five Court cards of the peoples (which die plays them) | 10 | 0 | not public: In no public list; ours: the Decree die and the face that fits the card. Photograph needed | LIST |
+| Signs on five Empire and five Court cards of the peoples (which die plays them) | 10 | 10 | in: Read on the cards; 13 other signs corrected too | PHOTO |
 | Call cards, Empire | 6 | 6 | in | LIST |
 | Call cards, Court | 6 | 6 | in | LIST |
 | Event cards that replace, Empire | 6 | 6 | in | LIST |
 | Event cards that replace, Court | 3 | 3 | in | LIST |
-| Second card of the old oak | 1 | 0 | not public: Only two of its lines are public | BOOK |
+| Second card of the old oak | 1 | 1 | in: Built | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -284,17 +284,17 @@
 | Heroes at home | combination: With the council: the smith starts in Chalkeia or Dytika | in | keepers-test.js: two homes to choose from |
 | Governors | combination: With the five governors: those of the Smiths and of Hydrea are not used, two cards stay | in | gov-test.js |
 
-### The five governors (2023, on by default in the full war): incomplete
+### The five governors (2023, on by default in the full war): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Dice of the governors | 2 | 2 | in | BOOK |
-| Governors, awake | 5 | 5 | ours: All five cards seen on a public photo (23 Dec). Read and built: how each wakes, level, leadership, strength, first gift, the die face of the second. Hard to read or hidden, filled by us: levels of Dendropolis and Agrinia (2), the 3 of Agrinia's leadership, the end of the second gift of Sideros, Hydrea and Agrinia | PHOTO |
-| Governors, corrupted | 5 | 5 | ours: All five cards seen on a public photo (23 Dec) and built. Hidden behind another card: the end of the second weakness of Hydrea; ours: the Court gives up its card, the Empire's is cancelled | PHOTO |
-| Dark warlords | 3 | 3 | ours: Throne and Corsairs read and built. The card of the Cult's warlord is too blurred: when he comes, his 2 and 2, his battle gift and what he does in the hunt are ours | PHOTO |
+| Governors, awake | 5 | 5 | in: All five cards read in full (26 Dec) | PHOTO |
+| Governors, corrupted | 5 | 5 | in: All five cards read in full (26 Dec) | PHOTO |
+| Dark warlords | 3 | 3 | in: All three read in full (26 Dec) | PHOTO |
 | Figures | 13 | 13 | in | PHOTO |
-| Event cards of the Empire | 10 | 1 | not public: 1 of 10 readable (the new hero card) and built. The words of 3 new and 6 replaced ones are not public (searched 22 and 23 Dec: publisher refuses programs, rule sites, reviews, shops): the old cards stay | PHOTO |
-| Event cards of the Court | 9 | 1 | not public: 1 of 9 readable (war card 18, replaced) and built. The words of 4 new and 4 replaced ones are not public (searched as above): the old cards stay | PHOTO |
+| Event cards of the Empire | 10 | 10 | in: All ten read and built | PHOTO |
+| Event cards of the Court | 9 | 9 | in: All nine read and built | PHOTO |
 | Watch tiles with a crown | 2 | 2 | in | BOOK |
 | Governor tokens | 5 | 5 | in | BOOK |
 | Board of their corruption | 1 | 1 | in | PHOTO |
@@ -302,7 +302,7 @@
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: Five governors stand as leaders in Hydrea, Sideros, Chrysopolis, Agrinia and Dendropolis; 11 cards replaced, 8 added; two crown tiles in the cup | ours: Governors and tiles as published; of the cards one is replaced and one added, the other 17 are not public | gov-test.js |
+| Set-up | adds: Five governors stand as leaders in Hydrea, Sideros, Chrysopolis, Agrinia and Dendropolis; 11 cards replaced, 8 added; two crown tiles in the cup | in: As published | gov-test.js |
 | Dice | adds: A governor's die for each side the round after its first governor or warlord; then one die is put away after the roll, Court first; Watch faces may not be put away except on that die | in | gov-test.js |
 | Watch box | exception: The Court's governor's die is never laid into it before the roll | in | gov-test.js |
 | Lamps | adds: A Lamp may change this die; not in the round of a governor token | in | gov-test.js |
@@ -330,20 +330,20 @@
 |---|---|---|---|
 | Decks are secret | adds: Top three cards of a Court deck: one away, one shuffled in, one back on top; then draw a card | in | small-test.js |
 | Leaders roll again | adds: Battle half: the crowned ranger or an awake governor rests: the Court has no roll again | in: The awake governor is in with that box (gov-test.js) | small-test.js |
-| Hands are secret | adds: The Court holds the capital (or its governor is corrupted): it sees the hand, one card back into its deck, or away when the second glass is in play; draws when the first is | in: The second glass is one of the governors' cards whose words are not public: the seen card always goes back into the deck | small-test.js |
+| Hands are secret | adds: The Court holds the capital (or its governor is corrupted): it sees the hand, one card back into its deck, or away when the second glass is in play; draws when the first is | in: With the second lamp on the table the seen card leaves play (small box of the governors, built) | small-test.js |
 | Leaders roll again | adds: Battle half: up to 5 rider leadership rests, the Empire has as much less | in | small-test.js |
 
-### Towers and catapults (2026, on by default in the full war): incomplete
+### Towers and catapults (2026, not offered): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Siege towers | 6 | 6 | in | GUIDE |
 | Catapults | 6 | 6 | in | GUIDE |
-| Dice of the brave deed | 3 | 3 | ours: Three dice as published. Public is only that they strike, protect or ask for a sacrifice; the six faces (2, 2, 1, 1 blank) are ours | GUIDE |
+| Dice of the brave deed | 3 | 0 | not public: The six faces are not known. The box is not offered | GUIDE |
 | Despair markers | 12 | 12 | in | GUIDE |
 | Friendship tokens (second side: seeing glass) | 2 | 0 | not public: Known: the Empire uses one, then it is a seeing token of the Court. What either side gets is not public (searched 22 and 23 Dec; the publisher's page refuses programs). Not in the game, not replaced | GUIDE |
 | Event cards | 2 | 0 | not public: Their words are not public (searched as above). Not in the game | GUIDE |
-| Card of the brave deed | 1 | 1 | ours: Its rule is public and built (window "Who dares the deed?"); the printed words are not | GUIDE |
+| Card of the brave deed | 1 | 1 | ours: Its printed words are not known. The box is not offered | GUIDE |
 | Small set with it: event card and hero card | 2 | 0 | not public: Its words are not public (searched as above). Not in the game | GUIDE |
 
 | Rule | Change by this box | State | Test |
@@ -354,6 +354,6 @@
 | One round more for an elite | exception: A tower may be given up instead | in | siege-test.js |
 | A storm ends | adds: Each catapult leaves a despair marker, 5 in a region at most; they go when the siege ends | in | siege-test.js |
 | A 1 always misses | exception: A despair marker turns a 1 into a 6 in a later storm or sortie | in | siege-test.js |
-| Attack by a battle | adds: A catapult is given up: battle dice by the markers there, no cards, no answer | ours: Public: the catapult goes, dice by the markers, no cards, no answer. Ours: it needs a 6 like every throw at walls, and the markers stay | siege-test.js |
-| A battle card each round | adds: A brave deed takes its place: leaders and heroes of the garrison leave the army for up to 3 special dice; it lasts for later rounds of the storm | ours: Public and built: who leaves the army, dice by leadership up to 3, never rolled again, not counted for the limit, it lasts, cards from the next round on. Ours: the faces | siege-test.js |
+| Attack by a battle | adds: A catapult is given up: battle dice by the markers there, no cards, no answer | ours: The box is not offered (26 Dec) | siege-test.js |
+| A battle card each round | adds: A brave deed takes its place: leaders and heroes of the garrison leave the army for up to 3 special dice; it lasts for later rounds of the storm | not public: Die faces not known; the box is not offered | siege-test.js |
 | Tokens | adds: Used by the Empire they become a gift for the Court | not public: What they give is not public: not in the game |  |

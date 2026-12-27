@@ -22,7 +22,7 @@
 | Adventures | 13 | 13 | in | BOOK |
 | Tiles of the stack | 22 | 22 | in | BOOK |
 | Long halls among them | 2 | 2 | in | LIST |
-| Tiles with walls, ways out and arrows as printed | 22 | 0 | ours: No public list or picture of each tile. Our layouts: 10 black, 12 white arrows. A fan count says 14 black of 24, special tiles included. Photo wanted: all tiles, face up | BOOK |
+| Tiles with walls, ways out and arrows as printed | 22 | 22 | in: As printed, from pictures: walls, arrows, marks, doors (content/a.json) | LIST |
 | Gates | 2 | 2 | in | BOOK |
 | Chamber rooms, two of them large | 10 | 10 | in | BOOK |
 | Other ways in | 3 | 3 | in | BOOK |
@@ -31,21 +31,21 @@
 | Start tile, counts as two | 1 | 1 | in | BOOK |
 | Surges | 5 | 5 | in: Two or three in a game; all five in the three linked adventures of both boxes | BOOK |
 | Closed doors | 8 | 8 | in | BOOK |
-| Which doors are open, trapped, locked | 8 | 0 | not public: Searched rule book, fan index, photos. Ours 3, 2, 3. Photo wanted: the eight door tokens, face up | BOOK |
+| Which doors are open, trapped, locked | 8 | 8 | in: 4 open, 2 trapped, 2 locked | LIST |
 | Treasure tokens | 33 | 33 | in | LIST |
-| Gold on each token | 28 | 0 | not public: Searched: component list, card index, shop pictures. Known: 100 to 500, five say treasure card. The split is ours. Photo wanted: all gold tokens, face up | LIST |
+| Gold on each token | 28 | 28 | in: 100x9, 200x11, 300x5, 400x2, 500x1 | LIST |
 | Candles (time tokens) | 5 | 5 | in | BOOK |
 | Things that break: altar, gate | 2 | 2 | in | BOOK |
 | Tacks | 3 | 3 | in | BOOK |
 | Monster tokens for the unknown lord | 7 | 7 | in | BOOK |
-| Numbers of the fifth villager | 1 | 0 | not public: Searched: card index, rule book, answers of the publisher. He has no numbers there; ours in D.VILL. Photo wanted: his card | LIST |
+| Numbers of the fifth villager | 1 | 1 | in | LIST |
 | Promo monster | 1 | 1 | in: Numbers as printed; its card travels to the second player on the left. In: switch "Rare guests" | LIST |
 | Bonus adventures, free, linked | 3 | 3 | in: The three web adventures for this box and the second together, one by one or as a chain of three | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Set-up: start tile, two surges, one treasure each, heroes by the stairs |  | in | rules-test.js: setup |
-| Harder with one surge, easier with three; nothing else changes |  | in: Easy adds a stated help of ours on top (4th surge, level 2, an encounter costs 3), said on the set-up screen; Normal and Hard are as printed | road-test.js: levels change only the surges; box-test.js: Easy is a stated help |
+| Harder with one surge, easier with three; nothing else changes |  | in | road-test.js: levels change only the surges; box-test.js: a level changes the surges and nothing else |
 | A hero phase: move and attack, attack and move, or two moves |  | in | rules-test.js: actions |
 | Speed counts spaces, diagonals too; not through walls, corners or monsters; through heroes |  | in | rules-test.js: speed, monsters block, no squeezing |
 | Tiles are counted straight, never diagonally, and around walls |  | in | rules-test.js: tiles are not counted diagonally |
@@ -104,12 +104,12 @@
 | Treasures: things | 20 | 20 | in | LIST |
 | Treasures: luck, works at once | 20 | 20 | in | LIST |
 | Treasures: blessings | 5 | 5 | in | LIST |
-| Treasures of the adventures | 10 | 6 | part: In: lamp, silver knife, stake, amulet, torch, shackles. Missing: holy sign, book, sun sword (only the extra adventures use them) and one card whose text is not public. Photo wanted: the ten adventure treasures | LIST |
+| Treasures of the adventures | 10 | 7 | part: Not in: holy sign, holy book, sun sword (content/b.json); only the extra adventures use them | LIST |
 | Villains | 8 | 8 | in | LIST |
-| Heroes, two levels each | 5 | 0 | missing: The five heroes of the first box play here until then | LIST |
-| Power cards, ten a hero | 50 | 0 | missing | LIST |
+| Heroes, two levels each | 5 | 5 | in: Oskar, Nela, Runa, Pim, Ulrich. Chosen together with the heroes of the first box, one to five go in | LIST |
+| Power cards, ten a hero | 50 | 49 | part: w-crowd is left out: the facts do not say who stands next to a marker that fills a tile, or who may enter it | LIST |
 | Tiles of the stack | 40 | 40 | in | BOOK |
-| Walls and arrow of each tile | 40 | 0 | not public: Searched rule book, adventure book, card index, photos. Layouts are ours: 22 black, 18 white arrows. Photo wanted: all 40 tiles, face up | BOOK |
+| Walls and arrow of each tile | 40 | 40 | in: As printed, from pictures (content/b.json) | LIST |
 | Adventures of the box | 13 | 13 | in | BOOK |
 | Extra adventures, published on the web and in a contest | 6 | 0 | missing | BOOK |
 | Adventures for this box and the first together | 3 | 3 | in: Mixed decks of ten kinds, 15 encounters of each box and both treasure decks as published. Which 15, and the corner where the giant wakes, are ours: the sheet leaves them to chance or to the table | BOOK |
@@ -122,12 +122,12 @@
 | The lamp | 1 | 1 | in | BOOK |
 | Coffin tokens | 10 | 10 | in | BOOK |
 | Coffins of the last night: which hide him, the stake, a treasure | 5 | 5 | in: One "he appears", one stake, three treasures, from a player who counted the tokens. It was 3 of 10 here before: our mistake | FORUM |
-| What the other five coffins show | 5 | 0 | not public: Searched: adventure book, rule book, card index, forum, shop pictures. Ours: they are empty. Photo wanted: the fronts of the ten coffin tokens | FORUM |
+| What the other five coffins show | 5 | 5 | in: Two treasures, three traps, a monster, the bottle, one empty: with the villain and the stake ten | LIST |
 | Time tokens | 5 | 5 | in | BOOK |
 | Monster number tokens | 40 | 40 | in: 20 in stop 8, 20 in stop 9 | BOOK |
 | Item tokens | 17 | 12 | part: The six of stop 12 and the six of stop 11; the others belong to the extra adventures | BOOK |
 | Reaction tokens | 6 | 6 | in | BOOK |
-| How many reactions are calm | 1 | 0 | not public: At least three are needed. Ours: 3 of 6. Searched: adventure book, card index, forum. Photo wanted: the fronts of the six reaction tokens | BOOK |
+| How many reactions are calm | 1 | 1 | in: 3 calm, 3 rage (the six tokens in three mods) | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -146,7 +146,7 @@
 | Stop 1: a goal is met at once | replaces: Won when my turn begins on the stair | in | dusk-test.js: Checking Out: the stair is tile 11 |
 | Stop 2: way in | adds: Two long halls lie beside the way in; chapel as tile 9 to 12 | in | dusk-test.js: The Lamp |
 | Stop 2: a tile brings one monster | exception: The chapel brings one for each hero, dealt round; from then on an encounter every turn | in | dusk-test.js: The Lamp |
-| Stop 3: an encounter is bought off for 5 | replaces: It costs 1 | in | dusk-test.js: Doctor Thimble: an encounter |
+| Stop 3: an encounter is bought off for 5 | adds: The same, and the active hero loses 1 hit point | in | dusk-test.js: Doctor Thimble: an encounter |
 | Stop 3: my five cards stay | adds: At a white arrow I may give a treasure for one of my unused power cards | in | dusk-test.js: Doctor Thimble: an encounter |
 | Stop 3: beat the villain | adds: The machine (armour 15, 5 hit points) must break as well | in | dusk-test.js: Doctor Thimble: he and his machine |
 | Stop 4: a goal tile | replaces: None: out with 12 treasures; used-up ones do not count; heroes leave one by one | in | dusk-test.js: Robbing the Host |
@@ -187,3 +187,5 @@
 | Both boxes, the giant: he waits | adds: Every skull is a stitch; at ten he wakes; 5 experience show three tiles | in | dusk-test.js: the giant: workshop is tile 17 |
 | Both boxes, one after the other: each game starts new | adds: Hit points come back; level and treasures stay; spent surges are gone | in | dusk-test.js: both boxes: the published mix |
 | A promo monster acts like the others | adds: Then its card goes to the second player on the left | in | dusk-test.js: the two rare guests |
+| Each hero takes one card of his own, 1 that helps, 2 for every turn, 1 for once | exception: Runa has no card of her own: four cards. Heroes of both boxes go in together, one to five | in | heroes-test.js: the hand |
+| Heroes have one gift | adds: Five new gifts: armour or +1 on the die for the others on the tile, healing without a blow, opening any edge of the tile, +5 against traps | in | heroes-test.js: ferryman, midwife, poacher, sweep, clockmaker |

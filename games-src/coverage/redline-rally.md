@@ -73,7 +73,7 @@
 | A season can be left and continued |  | in | exp-table-test.js season left and continued |
 | Tournament mode: gears stay secret until each car reveals; two gears are paid at the reveal; a mistake is corrected by one card less or one flip more |  | in | exp-test.js tournament |
 
-### The rain box (2024, on by default (circuits in the choice; cards and rules come with their circuit, a full race or a season)): incomplete
+### The rain box (2024, on by default (circuits in the choice; cards and rules come with their circuit, a full race or a season)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -92,7 +92,7 @@
 | Score pad (the season table) | 1 | 1 | in | BOOK |
 | Rival lines before the corners | 11 | 11 | in: two of them read from a photo of the board (23 Dec 2026): 5 and 9 spaces | BOOK, PHOTO |
 | Arrows for automated rivals on Cactus Bend | 8 | 8 | in: read from a photo of the board (23 Dec 2026) | BOOK, PHOTO |
-| Press letters on Cactus Bend | 5 | 0 | not public: its circuit card is in no public picture (publisher, shops, reviews, two more searches on 23 Dec 2026); event Safety Kerbs uses letter C = the limit 4 corner, counted as on the other cards | BOOK, PHOTO |
+| Press letters on Cactus Bend | 5 | 5 | in: as printed on the circuit card (content/x1.json) | BOOK, PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

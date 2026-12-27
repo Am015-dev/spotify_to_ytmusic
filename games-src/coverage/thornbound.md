@@ -26,8 +26,8 @@
 | Solo: bid tokens (2, 5, 6, 7, 8, 9, 10, 12) | 8 | 8 | in | PHOTO |
 | Solo: threat cards with a fog back | 24 | 24 | in | LIST |
 | Solo: sides of the 30 two-sided difficulty cards | 60 | 60 | in | LIST |
-| Solo: wish cards | 12 | 12 | ours: the faces are only partly pictured in public; every known fact is kept (kinds, arrows, steal order on half of them), the rest is our even spread | BOOK |
-| Solo: plan cards | 12 | 12 | ours: the faces are only partly pictured in public; every known fact is kept (kinds, arrows, steal order on half of them, 3 backs that lie), the rest is our even spread | BOOK |
+| Solo: wish cards | 12 | 12 | in: regions, arrows, steal, Supporter split and backs checked against the printed faces | PHOTO |
+| Solo: plan cards | 12 | 12 | in: regions, arrows, steal, Supporter split and backs checked against the printed faces | PHOTO |
 | Solo: Herald | 1 | 1 | in | BOOK |
 | Solo: Supporters | 10 | 10 | in | BOOK |
 | Solo: board and site tile | 2 | 2 | in | BOOK |

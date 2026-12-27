@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Keystone tiles (one land, one animal) | 25 | 25 | in | LIST |
 | Tiles with two lands | 60 | 60 | in | LIST |
-| Starting triads | 5 | 5 | in | BOOK |
+| Starting triads | 5 | 5 | in | BOOK, PHOTO |
 | Animals: 20 each of bear, elk, salmon, hawk, fox | 100 | 100 | in | BOOK |
 | Acorns | 25 | 25 | in | BOOK |
 | Scoring cards A to D, four per animal | 20 | 20 | in | BOOK, PHOTO |
@@ -70,21 +70,21 @@
 | Limit 10: one secret card each, open once an acorn is spent |  | in | base-box-test.js: limit 10 |
 | Every tick is one step on the trail |  | in | base-box-test.js: trail |
 
-### Rare Visitors (small card pack) (2021, on by default (the elk card is not public: left out and named on its rule page)): incomplete
+### Rare Visitors (small card pack) (2021, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Card P: bear, salmon, hawk, fox | 4 | 4 | in | PHOTO |
-| Card P: elk | 1 | 0 | not public: pairs by direction, 1 pair = 5; the other numbers and shapes are hidden in every picture; searched 23 Dec: 8 shops, publisher, two catalogues, reviews | PHOTO |
+| Card P: bear, elk, salmon, hawk, fox | 5 | 5 | in | PHOTO |
 | Rule sheet | 1 | 0 | not public: only its front is pictured | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One of four cards is drawn per animal | adds: one more card for bear, salmon, hawk and fox joins the draw | in | x-test.js: x1 draw |
+| One of four cards is drawn per animal | adds: one more card for every animal joins the draw | in | x-test.js: x1 draw |
 | Bears score by groups | replaces: groups of 1, 2, 3, 4: 2, 5, 9, 13 each; only the best single group size | in | x-test.js: bear P |
 | Salmon score by the length of the run | replaces: a run of 3+ scores the groups of other animals beside it: 1, 3, 5 | in | x-test.js: salmon P |
 | Hawks score by number or sight | replaces: free spaces beside all hawks, each counted once | in | x-test.js: hawk P |
 | Foxes score what is beside them | replaces: a single, a pair and a triple of one kind: 1, 2, 2 | in: players ask whether the last number is a misprint; the printed one counts here | x-test.js: fox P |
+| Elk score in lines | replaces: neighbouring pairs all along one direction: 5 12 20 29 | in | content-test.js: elk P |
 
 ### Two Strangers (two cards) (2022, on by default): complete
 
@@ -103,7 +103,7 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Tiles | 45 | 45 | not public: no list of the 45 tiles is public. Number, keystones and splits are as published and all 45 are in the game; about 30 of the animals on them are ours | BOOK, PHOTO |
+| Tiles | 45 | 45 | in: all 45 as printed (content/x3.json) | PHOTO |
 | of these keystones | 15 | 15 | in | BOOK |
 | Starting triads | 5 | 5 | in | BOOK |
 | Animals, 7 of each | 35 | 35 | in | BOOK |
@@ -149,14 +149,14 @@
 | Scenarios 11 to 20: a card taken is gone | exception: two players may take the same one | in | x-test.js: scen same card |
 | Goals: one tick for the winner | replaces: with waymarks everybody who reaches a goal may tick one, solo too | in | x-test.js: goals |
 
-### Far Waymarks (small card pack) (2024, on by default, needs Waymarks (the meadow card is not public: left out and named on its rule page)): incomplete
+### Far Waymarks (small card pack) (2024, on by default, needs Waymarks (9 cards are not in the game yet and are named on the boxes page)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Waymark cards P1: peak, forest, marsh, river | 4 | 4 | in | PHOTO |
 | Waymark card P1: meadow | 1 | 0 | not public: half hidden in every picture; searched 23 Dec: 7 shops, publisher, two catalogues | PHOTO |
 | Waymark cards P2, P3: forest | 2 | 2 | in | PHOTO |
-| Waymark cards P2, P3: the other four lands | 8 | 8 | not public: in the game with the function of the forest cards for their own land; the texts of these eight are in no picture | PHOTO |
+| Waymark cards P2, P3: the other four lands | 8 | 0 | not public: not in the game yet, named on the boxes page: the texts of these eight are not on record | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

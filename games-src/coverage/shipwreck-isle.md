@@ -91,9 +91,9 @@
 | Variant: random wreckage card |  | in | logic-test.js PB57 |
 | Scenario 1: pile stage by stage, win on days 10 to 12 at once |  | in | logic-test.js V1 to V8, PB36, PB37 |
 | Scenario 2: fog, five crosses to the end of the round, totems |  | in | logic-test.js V9 to V20, V14 |
-| Scenario 3: rescue, storm on the book sign, four totems |  | in | logic-test.js V21 to V28, PB38 |
-| Scenario 4: lava, ash, shrines, new lands, boat |  | in | logic-test.js W1 to W23, PB39 |
-| Scenario 5: villages, fort, raids |  | in | logic-test.js Y1 to Y26, PB40 |
+| Scenario 3: rescue, storm on the book sign, four totems |  | not public: not offered: what wins this island is not public; kept for old saves |  |
+| Scenario 4: lava, ash, shrines, new lands, boat |  | not public: not offered: what wins this island is not public; kept for old saves |  |
+| Scenario 5: villages, fort, raids |  | not public: not offered: what wins this island is not public; kept for old saves |  |
 | Scenario 6: nine inventions, children, bad crops, wasteland, reclaim |  | in | logic-test.js V29 to V40, V35, PB41, PB42 |
 | Points of the scenario sheets |  | in | logic-test.js PB58 |
 | Finds, items, skills and treasures can be used at almost any time, also to meet a sudden demand |  | in | logic-test.js PB60, P15, R4, R5 |
@@ -121,10 +121,10 @@
 | Encounters at sea (11 kinds) | 16 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | PHOTO |
 | Islets, turn token, ship pawn, six-sided die | 6 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | BOOK |
 | Tribe table | 1 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | PHOTO |
-| Disease cards | 5 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | PHOTO |
-| Beach cards (4 pairs and 1) | 9 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | PHOTO |
+| Disease cards | 5 | 5 | in | PHOTO |
+| Beach cards (4 pairs and 1) | 9 | 9 | in | PHOTO |
 | Cabin board | 1 | 1 | in | PHOTO |
-| Linked scenarios | 5 | 2 | part: islands 1 and 2; what wins islands 3 to 5 is not public | PHOTO |
+| Linked scenarios | 5 | 3 | part: islands 1, 2 and 5; islands 3 and 4: the number of shoals and of secrets needed to win is printed nowhere we could read (content/islands.json) | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -144,16 +144,16 @@
 | Scenario 1: a beast lair on new land | adds: The hunting card as always, and a rare beast on the land | in | logic-test.js X1-49 |
 | Scenario 2: set-up | replaces: Goes on from the end of scenario 1: a storm takes roof, palisade, tokens, treasures and half of the tools, then the ship comes and heals | in | logic-test.js X1-71, 80, 81, 84 |
 | Scenario 2: jobs | adds: Six ship parts, small or best repair; barrels, big trees, searching for beasts | in | logic-test.js X1-72 to 77 |
-| Scenario 3: the island | replaces: No island: 12 sea places, a ship that sails 1 place each night in the direction it looks | in | logic-test.js X1-91, 104 |
-| Scenario 3: the jobs | replaces: Only Tidy and Rest stay as they are; hunt, build, gather and explore are replaced by jobs of the ship | in | logic-test.js X1-95, 96, 103, 105 to 107 |
-| Scenario 3: weather | replaces: Two ship dice a day damage two of six parts; damage beyond the last space sinks the ship | in | logic-test.js X1-90, 93, 94 |
-| Scenario 3: fighting | replaces: Three wound dice minus the weapon, then the weapon drops by 1 | in | logic-test.js X1-101 |
-| Scenario 3: food spoils | removes: Nothing spoils at sea | in | logic-test.js X1-102 |
-| Scenario 4: a day | adds: Tribes move each morning; ideas can be bought; at night the camp moves, we trade, give gifts and the tribes react | in | logic-test.js X1-122, 125 to 129 |
-| Scenario 4: the animal die | replaces: Lowers the mood of one tribe instead of hurting us | in | logic-test.js X1-120, 123 |
-| Scenario 5: weather | replaces: A six-sided die with six troubles; a herb stops it | in | logic-test.js X1-142 to 144 |
-| Scenario 5: morning cards | adds: A disease works at once and another card is drawn | in | logic-test.js X1-141 |
-| Scenario 5: the finds of the campaign | replaces: Lose their worth and must be healed, restored or fed again by the Naturalist | in | logic-test.js X1-145, 146 |
+| Scenario 3: the island | replaces: No island: 12 sea places, a ship that sails 1 place each night in the direction it looks | not public: not offered: what wins this island is not public; kept for old saves |  |
+| Scenario 3: the jobs | replaces: Only Tidy and Rest stay as they are; hunt, build, gather and explore are replaced by jobs of the ship | not public: not offered: what wins this island is not public; kept for old saves |  |
+| Scenario 3: weather | replaces: Two ship dice a day damage two of six parts; damage beyond the last space sinks the ship | not public: not offered: what wins this island is not public; kept for old saves |  |
+| Scenario 3: fighting | replaces: Three wound dice minus the weapon, then the weapon drops by 1 | not public: not offered: what wins this island is not public; kept for old saves |  |
+| Scenario 3: food spoils | removes: Nothing spoils at sea | not public: not offered: what wins this island is not public; kept for old saves |  |
+| Scenario 4: a day | adds: Tribes move each morning; ideas can be bought; at night the camp moves, we trade, give gifts and the tribes react | not public: not offered: what wins this island is not public; kept for old saves |  |
+| Scenario 4: the animal die | replaces: Lowers the mood of one tribe instead of hurting us | not public: not offered: what wins this island is not public; kept for old saves |  |
+| Scenario 5: weather | replaces: A six-sided die with six troubles; a herb stops it | in | logic-test.js X1-140 to X1-156 |
+| Scenario 5: morning cards | adds: A disease works at once and another card is drawn | in | logic-test.js X1-140 to X1-156 |
+| Scenario 5: the finds of the campaign | replaces: Lose their worth and must be healed, restored or fed again by the Naturalist | in | logic-test.js X1-140 to X1-156 |
 | Together with the Driftwood Box | combination: The trait of the Moaner cannot be used in this campaign | in | logic-test.js X1-86 |
 
 ### The Whispering Dark (2019, not finished yet, not offered): not started

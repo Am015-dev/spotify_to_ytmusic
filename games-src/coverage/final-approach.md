@@ -18,9 +18,7 @@
 | Traffic die | 1 | 1 | in: test: rules-test.js traffic: dice results | LIST |
 | Altitude track, two sides | 1 | 1 | in: test: rules-test.js altitude | LIST |
 | Approach strips (11 double-sided; 21 flight sides) | 11 | 11 | in: test: rules-test.js track shapes and totals | LIST |
-| Strip sides compared space by space with printed pictures (pad-g, bwr-y) | 2 | 2 | in: every plane, traffic icon and corridor tab is equal | PHOTO |
-| Strip sides compared as far as the pictures show them (gcx-g, plm-r, cas-g, sea-r) | 4 | 4 | in: only part of each side is visible in public pictures; every visible space is equal | PHOTO |
-| Strip sides with no public picture | 15 | 15 | not public: numbers come from a second-hand digital copy; searched: both rule books, publisher pictures, print sheets, reviews. No contradiction found in the six sides that could be compared | LIST |
+| Strip sides compared space by space with pictures (all 21) | 21 | 21 | in: all equal; content/base.json; test: boxes-test.js strip base | PHOTO |
 | Flight booklets (rules pages) | 2 | 1 | ours: replaced by in-game help cards, coach and tutorial in our own words | BOOK |
 | Record of flights landed (tick on the scenario) | 1 | 1 | in: tick in the flight picker; test: boxes-tap.js (won base flight and won box flight, kept apart, after a reload) | BOOK |
 | Module: fuel track and marker (start 20) | 1 | 1 | in: test: rules-test.js fuel watch | BOOK |
@@ -103,7 +101,7 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Printable promo airport strips (double-sided) | 7 | 7 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
+| Printable promo airport strips (double-sided) | 7 | 7 | in: read space by space from the printable sheet; test: boxes-test.js; all 14 sides checked against pictures, the 2 Nunatak sides on the publisher's print-and-play sheet (content/x1.json), Amberley black dice corrected; flight cards compared (test: boxes-test.js flight cards) | PHOTO |
 | Flight x1 P1 (yellow): ice; ability cards 2 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
 | Flight x1 P1 (black): fuel + ice; ability cards 1 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
 | Flight x1 P2 (yellow): leak; ability cards 2 | 1 | 1 | in: read space by space from the printable sheet; test: boxes-test.js | PHOTO |
@@ -146,8 +144,8 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Approach strips (double-sided) | 10 | 10 | ours: 10 double-sided strips are in. 3 sides are read complete from public pictures, 6 as far as visible, 2 equal the x1 strip of the same airport; the hidden spaces and the other sides are our own design, because no public picture shows them (list in EXPANSION-RULES.md). test: boxes-test.js x3: the strips | BOOK |
-| Altitude tracks A to D (2 double-sided strips) | 2 | 2 | ours: track A is complete from a picture; of B, C and D three rows are pictured in the book, the other rows are ours: not public. test: boxes-test.js | BOOK |
+| Approach strips (double-sided) | 10 | 10 | in: all 20 sides read complete from pictures; content/x3.json; test: boxes-test.js strip x3 | PHOTO |
+| Altitude tracks A to D (2 double-sided strips) | 2 | 2 | in: all four read complete from pictures; content/x3.json; test: boxes-test.js x3 altitude | PHOTO |
 | Alarm board | 1 | 1 | in: test: boxes-tap.js x3cg | BOOK |
 | Alarm token: flaps (reset with a blue 4) | 1 | 1 | in: test: boxes-test.js x3 alarms: the right number and colour | BOOK |
 | Alarm token: co-pilot radio (reset with a blue 6) | 1 | 1 | in: test: boxes-test.js x3 alarms: the right number and colour | BOOK |
@@ -168,26 +166,26 @@
 | Module: head wind | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
 | Module: penguins on the strip | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
 | Module: start at 5000 ft | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
-| Flight x3 Q1 (green): turbulence/visibility track B + fuel; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q2 (green): alarms; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q3 (green): altitude track A; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q4 (yellow): no module icon (total trust is a strip symbol); ability cards 2 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q5 (yellow): own rule (engines out) + ice; ability cards 2 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q6 (yellow): own rule (gear stuck) + alarms + fuel; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip read complete from a picture. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q7 (yellow): track B + start 5000 + trainee; ability cards 0 | 1 | 0 | not public: its altitude track is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q8 (yellow): track A + leak; ability cards 2 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q9 (yellow): start 5000 + trainee; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q7 (red): track D + start 5000 + fuel + trainee; ability cards 0 | 1 | 0 | not public: its altitude track is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q2 (red): track C + alarms; ability cards 2 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q6 (red): own rule + alarms + fuel + wind; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q8 (red): track C + leak + real time; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q10 (red): own rule (head wind, penguins) + wind + ice; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q3 (red): track C + wind; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q1 (black): track D + alarms + wind + trainee; ability cards 0 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q9 (black): start 5000 + fuel + real time; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q5 (black): own rule (engines out) + ice; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q4 (black): alarms; ability cards 2 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
-| Flight x3 Q10 (black): own rule + fuel + head wind + ice + trainee; ability cards 0 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q1 (green): turbulence/visibility track B + fuel; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q2 (green): alarms; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q3 (green): altitude track A; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q4 (yellow): no module icon (total trust is a strip symbol); ability cards 2 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q5 (yellow): own rule (engines out) + ice; ability cards 2 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q6 (yellow): own rule (gear stuck) + alarms + fuel; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q7 (yellow): track B + start 5000 + trainee; ability cards 0 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q8 (yellow): track A + leak; ability cards 2 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q9 (yellow): start 5000 + trainee; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q7 (red): track D + start 5000 + fuel + trainee; ability cards 0 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q2 (red): track C + alarms; ability cards 2 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q6 (red): own rule + alarms + fuel + wind; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q8 (red): track C + leak + real time; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q10 (red): own rule (head wind, penguins) + wind + ice; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q3 (red): track C + wind; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q1 (black): track D + alarms + wind + trainee; ability cards 0 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q9 (black): start 5000 + fuel + real time; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q5 (black): own rule (engines out) + ice; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q4 (black): alarms; ability cards 2 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
+| Flight x3 Q10 (black): own rule + fuel + head wind + ice + trainee; ability cards 0 | 1 | 1 | in: card (modules, abilities, colour), strip side and altitude track as printed. test: boxes-test.js strip x3, x3 20 computer flights | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

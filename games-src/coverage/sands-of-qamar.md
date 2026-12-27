@@ -74,13 +74,13 @@
 | Score: goods as sets of different kinds; Mystics nothing |  | in | logic-test.js 92, 93, 94 |
 | Highest total wins; a tie is shared |  | in | logic-test.js 95, 96 |
 
-### Three more djinns (promo cards) (2014, on by default): incomplete
+### Three more djinns (promo cards) (2014, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Promo djinn A (ours Amir): points on the card (6) | 1 | 1 | in | LIST |
 | Promo djinn B (ours Majlis): bonus per djinn you own, itself included (5) | 1 | 1 | in | LIST |
-| Promo djinn B: points printed on the card | ? | 0 | not public: searched shops, fan listings and web search; no card picture found; ours 0 | LIST |
+| Promo djinn B: points printed on the card | 1 | 1 | in: 5 points | PHOTO |
 | Promo djinn C (ours Dukkan): points on the card (0) | 1 | 1 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
@@ -194,8 +194,8 @@
 | Wish card (Crafters): own 3 precious items, 15 | 1 | 1 | in | PHOTO |
 | Wish cards: your Shadows remove a yellow, white or green person, 5 gold | 3 | 3 | in | PHOTO |
 | Wish card: your Shadows remove a red person, 10 | 1 | 1 | in | BOOK |
-| Wish card: your Shadows remove a blue person | 1 | 1 | not public: the card is in and works; its gold is covered on the English, French and German summary sheets, not in the booklet, shop pictures or reviews. Ours pays 5 like the three other plain ones; a photo of the card settles it (data.js WISHES pub:0) | PHOTO |
-| Wish card (Crafters): your Shadows remove a Crafter | 1 | 1 | not public: the card is in and works; its gold is covered on the English, French and German summary sheets, not in the booklet, shop pictures or reviews. Ours pays 5 like the three other plain ones; a photo of the card settles it (data.js WISHES pub:0) | PHOTO |
+| Wish card: your Shadows remove a blue person | 1 | 1 | in: pays 5, read on the card picture | PHOTO |
+| Wish card (Crafters): your Shadows remove a Crafter | 1 | 1 | in: pays 5, read on the card picture | PHOTO |
 | New djinn: gold for pushing and being pushed on the track (card worth 5) | 1 | 1 | in | PHOTO |
 | New djinn: gold for wish cards (card worth 6) | 1 | 1 | in | PHOTO |
 | Gold coins of value 5 | 42 | 0 | ours: coins are a number | BOOK |

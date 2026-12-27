@@ -91,7 +91,7 @@
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Extra spirit card: +2 per animal cube next to the spirit cube | 1 | 1 | in: effect from one event page; not seen on a photo of the card | FORUM |
-| Habitat of that card | 1 | 1 | ours: no picture of the card found (publisher site, shops, event pages, two searches); ours: a field between two single leaves | FORUM |
+| Habitat of that card | 1 | 1 | in: read on a card picture: rock of 3, field (home), tree of 3 in a straight line | PHOTO |
 | Clear spirit pawns that replace the spirit cubes (looks only) | 4 | 4 | in | LIST |
 
 | Rule | Change by this box | State | Test |
@@ -119,7 +119,7 @@
 | Card B: tree1, mount1, building home in a tight triangle; track 4/10/17 | 1 | 1 | in | PHOTO |
 | Seven more card faces (habitat and track), read on publisher pictures | 7 | 7 | in: seen on three or more pictures; the third number of one card (3/10/15) sits in a dark edge | PHOTO |
 | Mirror reminder card | 1 | 1 | ours: a page of the rules book with both ways of one home, instead of a card | BOOK |
-| Last card face: water, tree of 1 (home), third token hidden; track 4/8/15 | 1 | 1 | ours: the third token lies under another card on every public picture (publisher, 3 shops, reviews); we use a building, the only colour mix the other nine cards leave open | PHOTO |
+| Last card face: water, tree of 1 (home), field; track 4/8/15 | 1 | 1 | in: read on a card picture | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

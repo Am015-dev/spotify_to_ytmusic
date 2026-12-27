@@ -1,13 +1,13 @@
 # vale-of-banners: what is in, what is missing (made by scripts/coverage.py)
 
-### The base game (first edition) (2011, always): incomplete
+### The base game (first edition) (2011, always): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Hex tiles in all | 164 | 164 | in | BOOK |
 | Building tiles (8 kinds x 7; 16 black-backed) | 56 | 56 | in | BOOK |
 | Pasture tiles (4 animal kinds x 7; 8 black-backed) | 28 | 28 | in | BOOK |
-| Animals shown on each pasture tile (split of 2/3/4 within a kind) | None | None | not public: books say 2 to 4 per tile, the split is not given; ours 2,2,3,3,3,4,4. not public: searched the rule books of three printings and their component pictures | BOOK |
+| Animals shown on each pasture tile (split of 2/3/4 within a kind) | light backs 2,2,3,3,4 and black backs 3,4 per kind | light backs 2,2,3,3,4 and black backs 3,4 per kind | in | PHOTO |
 | Mine tiles (2 black-backed) | 12 | 12 | in | BOOK |
 | Barge tiles (6 black-backed) | 26 | 26 | in | BOOK |
 | Lore tiles, all different (6 black-backed: 7,12,14,15,24,25) | 26 | 26 | in | BOOK |
@@ -139,14 +139,14 @@
 |---|---|---|---|
 | Set-up: estates 1 to 9 | adds: one extra layout, four copies; no rule change | in | test/box-test.js x3 R0 |
 
-### Boundary stones (2013, on by default (in the choice of the estate)): incomplete
+### Boundary stones (2013, on by default (in the choice of the estate)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Stone estates (23 to 30; the 2019 collection has only 6) | 8 | 8 | ours: estate 23 as published; 24 to 30 are our own drawings with the published mix: only edges of three of them are visible in pictures | BOOK |
+| Stone estates (23 to 30; the 2019 collection has only 6) | 8 | 8 | in | PHOTO |
 | Boundary bonus tiles (large, small) | 2 | 2 | in | BOOK |
 | Plan of estate 23 with the 3 stone places | 1 | 1 | in: read; the stone places sit on the player board | PHOTO |
-| Plans of estates 24 to 30 | 7 | 7 | ours: only the right edges of 26, 27 and 30 are visible in pictures and are kept; the rest is our own drawing | PHOTO |
+| Plans of estates 24 to 30 | 7 | 7 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -194,18 +194,18 @@
 |---|---|---|---|
 | Set-up | adds: one extra layout; no rule change | in | test/box-test.js x7 R0 |
 
-### Pedlar's road (2017, on by default): incomplete
+### Pedlar's road (2017, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Road tiles of 3 spaces | 12 | 12 | in | BOOK |
 | Die number and reward of 27 road spaces (9 tiles) | 27 | 27 | in: read from the pictures of three printings | PHOTO |
-| Die number and reward of the last 9 road spaces (3 tiles) | 9 | 9 | ours: no picture shows them; ours fill up 6 of each number and 4 of each reward | PHOTO |
+| Die number and reward of the last 9 road spaces (3 tiles) | 9 | 9 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Set-up | adds: each player draws road tiles: 5 with 2, 4 with 3, 3 with 4 players, laid in random order (optional: chosen order) | in | test/box-test.js x8 R0 |
-| Sold crates go to the sold pile | replaces: they go one by one, left to right, onto the road; a crate whose number matches the space pays that reward at once | in: the crate sign is read as loading all crates of one stall, without a step on the banner track | test/box-test.js x8 R1 |
+| Sold crates go to the sold pile | replaces: they go one by one, left to right, onto the road; a crate whose number matches the space pays that reward at once | in: the sign with the crates sells one kind, the same sign as the action list on the estate boards: the crate sign is read as loading all crates of one stall, without a step on the banner track | test/box-test.js x8 R1 |
 | Road full | adds: further sold crates go to the sold pile | in | test/box-test.js x8 R2 |
 | Combination | combination: the paper steward uses no road; it gets 1 extra point per sale | in | test/box-test.js x8 R3 |
 
@@ -227,13 +227,13 @@
 | Most points wins | replaces: team totals are added | in | test/box-test.js x9 R5 |
 | Tie on points | replaces: team with more empty spaces wins | in | test/box-test.js x9 R6 |
 
-### Lone steward (2018, a way to play: alone, "River land"): incomplete
+### Lone steward (2018, a way to play: alone, "River land"): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Solo estates (beginner side, advanced side) | 2 | 2 | in | BOOK |
 | Plan of the beginner solo estate | 1 | 1 | in: read space by space | PHOTO |
-| Plan of the harder solo estate | 1 | 1 | ours: no picture shows it | PHOTO |
+| Plan of the harder solo estate | 1 | 1 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -242,7 +242,7 @@
 | Highest score wins | replaces: win only by filling all 37 spaces | in | test/box-test.js x10 R2 |
 | Start keep on a keep space | exception: any keep space of the solo estate | in | test/box-test.js x10 R3 |
 | Stalls only empty when tiles are taken | adds: each round remove one tile from the white-die stall (next stall clockwise if empty); 2-player board | in | test/box-test.js x10 R4 |
-| Grow from any filled space | replaces: you can only spread to other regions through the river (barge) spaces | in | test/box-test.js x10 R5 |
+| Grow from any filled space | replaces: you can only spread to other regions through the river (barge) spaces | in: on the harder land each landing reaches only the shores its own river runs to, as drawn on the board | test/box-test.js x10 R5 |
 | Barge takes one stall's goods | adds: then all goods on the other stalls leave the game; you may trade 5 crates for one back-lane tile, stored face down, usable on any colour, with no effect | in | test/box-test.js x10 R6 |
 | End-scoring lore scores at game end | replaces: scores at once when placed | in | test/box-test.js x10 R7 |
 | Colour bonus points | replaces: no points: take a back-lane tile and place it directly with its effect; repeats if that completes a colour | in | test/box-test.js x10 R8 |
@@ -288,7 +288,7 @@
 | Estate layouts 21 and 22 | 2 | 2 | in | BOOK |
 | Castle miniatures (look only) | 16 | 4 | ours: look only: a drawn castle figure (4 shapes) stands on every built keep, as many as are built; a keep with a crest shows the crest instead | BOOK |
 | Score-marker figures (look only) | 4 | 4 | ours: look only: 4 drawn busts, one for each seat, beside the points (the narrow phone bar has no room for a colour mark, with or without the box) | BOOK |
-| Plan of estate 22, all but its right edge | None | 1 | ours: 21 is read space by space from the picture in the public rule book (colour counts and numbers fit). Of 22 only the right edge can be seen there (13 of 37 spaces, on two copies): kept; the other 24 are dealt by tools/make-estates.js | PHOTO |
+| Plan of estate 22 | 1 | 1 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -318,16 +318,16 @@
 | Game end | adds: each bonus tile scores one separate connected area of its fruit: 1,3,6,10,15,21,28,36,45,55,66,78,91 for sizes 1-13; an area scores only once | in | test/box-test.js x13 R7 |
 | Combination | combination: with the paper steward: see its rules (cards 1 and 10-17, doubles pile scored by count) | in | test/box-test.js x13 R8 |
 
-### Paper steward (printed opponent) (2023, a way to play: alone, or one more rival with 2 or 3 players): incomplete
+### Paper steward (printed opponent) (2023, a way to play: alone, or one more rival with 2 or 3 players): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Steward board, first side | 1 | 1 | in: read | BOOK |
-| Free-turn spaces on the second side | 1 | 1 | ours: not visible in any picture | BOOK |
-| Steward cards | 9 | 9 | ours: card 1 is published; 2 to 9 are ours: pictures show only parts of two more and their points 14/18/22 | BOOK |
-| Extra cards for orchard play | 8 | 8 | ours: same spaces as our cards 2 to 9 with a tree sign; no picture shows them | BOOK |
+| Free-turn spaces on the second side | 1 | 1 | in | PHOTO |
+| Steward cards | 9 | 9 | in | PHOTO |
+| Extra cards for orchard play | 8 | 8 | in | PHOTO |
 | Aid sheet | 1 | 1 | in: it is the page in the rules book | BOOK |
-| Spaces, bonus icons and points of steward card 1 | 1 | 1 | in: read; the other 16 cards are ours, see the rows above | PHOTO |
+| Spaces, signs and points of the 17 steward cards | 17 | 17 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

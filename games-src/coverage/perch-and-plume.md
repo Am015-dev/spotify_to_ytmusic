@@ -24,7 +24,7 @@
 | First player token | 1 | 1 | in | BOOK |
 | Score pad | 1 | 1 | ours: live points table on the table and result screen | BOOK |
 | Rule book and card appendix | 2 | 1 | ours: our own rules pages; what a power does stands on its card | BOOK |
-| Solo rival action cards (plus 1 expert card) | 11 | 11 | ours: 11 cards like the published ones in kind and number; which action stands in which round is ours, the faces are not public as text | BOOK |
+| Solo rival action cards (plus 1 expert card) | 11 | 11 | in: every round section of the 11 cards as the printed cards show it (logic-test.js PHOTO) | photo |
 | Solo rival summary and goal-count cards | 4 | 0 | ours: 2 summary and 2 goal cards; goal counts are in the engine | BOOK |
 | Birds with power: no power | 6 | 6 | in: tests/deck-mix.js | LIST |
 | Birds with power: all draw 1 from the deck | 4 | 4 | in: tests/deck-mix.js | LIST |
@@ -124,8 +124,8 @@
 | Goal tiles, two-sided (10 goals) | 5 | 5 | in | BOOK |
 | Egg pieces, new colour | 15 | unlimited | ours: drawn eggs in the colours of the base game; no limit in the rules | BOOK |
 | Food tokens | 38 | unlimited | ours: screen counters | BOOK |
-| Solo rival cards (2 of them solo-only bonus cards) | 4 | 2 | part: the 2 solo-only bonus cards are in (B38); the 2 action cards of this box could not be read | BOOK |
-| Solo goal-count cards | 2 | 2 | part: the counts of round 1 are the published ones (B39); the later rounds follow the same steps as the base table, not read | BOOK |
+| Solo rival cards (2 of them solo-only bonus cards) | 4 | 2 | part: the 2 solo-only bonus cards are in (B38); not in the game yet: the 2 action cards of this box, not found | BOOK |
+| Solo goal-count cards | 2 | 2 | in: all four rounds as printed (logic-test.js PHOTO) | photo |
 | Reference tile | 1 | 1 | ours: our rules pages say the same | BOOK |
 | Score pad (multiplayer and solo sides) | 1 | 1 | ours: the live points table has the extra lines | BOOK |
 | Storage tray with lid | 1 | 0 | ours: box part, no play function | BOOK |
@@ -183,7 +183,7 @@
 | New food dice (replace all 5) | 5 | 5 | in | BOOK |
 | Nectar tokens | 69 | unlimited | ours: screen counters | BOOK |
 | Egg pieces, new colour | 15 | unlimited | ours: drawn eggs in the colours of the base game; no limit in the rules | BOOK |
-| Solo rival cards | 7 | 1 | part: the extra action card is in (B84); how much nectar the rival spends each turn is our own rule; the other cards were not readable | LIST |
+| Solo rival cards | 7 | 5 | part: the extra action card is in (B84) and the goal counts of all rounds (logic-test.js PHOTO); the two nectar cards are in as printed (tests/box-rules.js B84, B84a, B84b); of the 7: action card, 2 nectar, 2 goal-count; not built: 2 helper cards | LIST |
 | Reference tile | 1 | 1 | ours: our rules pages say the same | BOOK |
 | Score pad | 1 | 1 | ours: the live points table has the extra lines | BOOK |
 | Bonus: sets of all 4 nest types (1 set 3 pts, 2 sets 8) | 1 | 1 | in | BOOK |

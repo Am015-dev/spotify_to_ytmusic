@@ -156,12 +156,12 @@
 | Alone: rival idols 3 points each different face-up one, 2 for repeats and face-down ones |  | in | logic-test.js K12 |
 | Player counts 1 to 4 (alone against the rival crew, or 2 to 4) |  | in | rules-test.js: whole games alone and with 2, 3 and 4 players |
 
-### The lost scholar (free solo story) (2021, on by default: The lost scholar, at the choice Alone (also under More for the table when alone)): incomplete
+### The lost scholar (free solo story) (2021, on by default: The lost scholar, at the choice Alone (also under More for the table when alone)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Solo story chapters | 4 | 4 | in: test scholar-test.js A1 to 4q, screens scholar-ui.js | BOOK |
-| Story cards (two choices each) | None | 23 | ours: the printed cards are not public: our own cards of the published kind, marked ours (8 for chapter 1, 6 for chapter 2, 3 for chapter 3, 6 for chapter 4) | OWN |
+| Story cards | 47 | 47 | in: content-test.js compares every card with content/x1.json; names and words ours | PHOTO |
 | Story markers on ruins (chapter 1) | 8 | 8 | in: test 1b, 1h; chapter 3 uses three of them in the tunnels, test 3c | BOOK |
 
 | Rule | Change by this box | State | Test |
@@ -175,19 +175,19 @@
 | Chapter 4 | replaces: rising water, lost camps, the wreck, three artifacts under small tiles, notebook into the temple, 2-point tile back for a compass | in | scholar-test.js: 4a to 4q |
 | Presents between chapters | adds: cards and helpers carried over, a better choice with more tasks | in | scholar-test.js: C2 to C5 |
 | End of the story | adds: sum of four scores, four endings | in | scholar-test.js: C6 |
-| Ours: texts and gifts of the story cards | adds: two choices, or a gift instead of the temple extra | ours: our own cards; the kind and the moments are published | scholar-test.js: 1h, 2i, 2j, 3g |
+| Story cards as printed | adds: chapter 1: 10 cards and the heron card; chapter 3: 3 of 8; chapters 2 and 4: 1 of 4 per row, each an optional swap for the reward of that row | in | content-test.js |
 
-### Three extra cards of 2021 (2021, not built: their texts are not public): not started
+### Three extra cards of 2021 (2021, on by default: Extra cards, with the other extras; not in the stories): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Extra card A (first crowdfunding extra) | 1 | 0 | not public: type, price, points, signs and function not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403) | LIST |
-| Extra card B (second crowdfunding extra): a relic that can copy a rival card effect | 1 | 0 | not public: only that one sentence is public; type, price, points, signs not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403) | FORUM |
-| Extra card C (autumn 2021 fair extra) | 1 | 0 | not public: type, price, points, signs and function not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403) | LIST |
+| Extra card A (first crowdfunding extra) | 1 | 1 | in: content-test.js | PHOTO |
+| Extra card B (second crowdfunding extra): a relic that can copy a rival card effect | 1 | 1 | in: content-test.js; needs another player, so it is left out of a solo game | PHOTO |
+| Extra card C (autumn 2021 fair extra) | 1 | 1 | in: content-test.js | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Market decks as in the box | adds: each extra card is shuffled into its deck (item or artifact) | not public: how to add them is not written on the pages read |  |
+| Market decks as in the box | adds: each extra card is shuffled into its deck (item or artifact) | in: shuffled into the item or artifact deck | content-test.js |
 
 ### Two solo add-ons: crew goals and fierce crew (2021, offered at the choice Alone (another way to play): goals (2, 3 or 4), first goal worth 4, fierce crew): complete
 
@@ -343,15 +343,15 @@
 | Chapter 5 (far side, cascade) | replaces: rival supply truck moves on each rival dig and loses the game at the end of its path; buying a card in its column or spending a guardian gift on its site pushes it back; rival keeps encounters for 3 points; goal: hold out 5 rounds | in | tale-test 5a-j |
 | Chapter 6 (far side, root) | replaces: no temple tiles; usurper moves down the track; 9 (two: 18) guardians in its pile; new guardians on found ruins rounds II, III; two ceremonies in the idol chambers: place 1 (two: 2) idols before its 4th fear tile and again before its last action; goal: stop both | in | tale-test 6a-o |
 
-### Extra card of 2024 (2024, not built: its text is not public): not started
+### Extra card of 2024 (2024, on by default: Extra cards, with the other extras; not in the stories): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Extra card D (2024 fair extra): retrieves a placed explorer | 1 | 0 | not public: price, points, signs, type and exact function not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403) | FORUM |
+| Extra card D (2024 fair extra): retrieves a placed explorer | 1 | 1 | in: content-test.js | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Market decks as in the box | adds: shuffled into its deck | not public: not written on the pages read |  |
+| Market decks as in the box | adds: shuffled into its deck | in: shuffled into the item or artifact deck | content-test.js |
 
 ### Night and day temples (2025, on by default: New pieces; the night and day temples are in the choice of the climb and in Surprise me): incomplete
 
@@ -367,7 +367,7 @@
 | Research bonus tiles | 6 | 6 | in | PHOTO |
 | Lantern markers | 4 | 4 | in | PHOTO |
 | Dark tablets | 28 | 28 | in | PHOTO |
-| Solo rival tiles (2 temple tiles, 5 fierce from x3) | 7 | 7 | part: all 7 work by the book; the arrow on the back of the two temple tiles is not public, we gave the night tile left and the day tile right | BOOK |
+| Solo rival tiles (2 temple tiles, 5 fierce from x3) | 7 | 7 | in: all 7 work by the book; arrow on the back of the two temple tiles (night left, day right) from one source only, the tile backs in a table-top mod | BOOK |
 | Crew goal cards (from x3) | 5 | 5 | in | PHOTO |
 | Card dividers | 4 | 0 | ours: storage only; the program sorts the cards itself | BOOK |
 
@@ -392,3 +392,21 @@
 | Solo day | adds: one extra rival tile: takes the lowest temple tile on the track (1: then magnifier +1; 5: take; 10: first marks it and moves 2, later takes); enters a passage when arrow and position allow and then moves a lantern | in | x7-test S1 S5-S8 |
 | Solo add-ons of x3 | combination: in this box; with the day temple, spare base tiles are needed for goal rewards; rambler snacks count as figures | in | x7-test S9 |
 | With x4 / x5 | combination: leaders and new cards combine; track overlays do not (at own risk); Scholar may use the shelf on altars | in | x7-test N15 D3 D17, rules-test x7all |
+
+### A later card expansion (None, off by default: Later cards, on the page Boxes and cards and with the other extras; not in the stories): complete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Artifacts | 30 | 30 | in: x8-test.js against content/x8.json | PHOTO |
+| Items | 20 | 20 | in: x8-test.js against content/x8.json | PHOTO |
+| Deep ruin tiles | 2 | 2 | in: x8-test.js against content/x8.json | PHOTO |
+| Ruin tile that replaces a base one | 1 | 1 | in: x8-test.js; takes the place of the Hollow Tree when the box is on | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Decks and ruin stacks | adds: all pieces are mixed into the base decks and stacks, beside every other box | in: before the leaders take their cards | x8-test.js |
+| Dread cards run out | changes: a card that gives one to the hand gives a fear tile; a tile counts as a Dread card in the play area | in: the captain's hidden Dread counts too | x8-test.js |
+| Ties | changes: the owner of one item wins a tie, played or not | in: Tea Service | x8-test.js |
+| One main action a turn | changes: three artifacts give one more | in: the turn ends after the second one, or with a pass | x8-test.js |
+| Price of an artifact | changes: three may be paid in any mix of coins and compasses | in: the player chooses the mix | x8-test.js |
+| A card that is exiled | adds: three cards bring Dread when they leave the game, also right after their use | in: not when they are dropped from the stall, where nobody owns them | x8-test.js |
