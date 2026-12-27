@@ -1,5 +1,5 @@
 # Builds ochre-horizon.html (one self-contained file) and x.js (all our scripts, for node --check).
-import re,os,json,base64,subprocess,sys
+import re,os,json,base64,hashlib,subprocess,sys
 D=os.path.dirname(os.path.abspath(__file__))
 SP=os.path.abspath(os.path.join(D,'..','..'))   # games-src
 def rd(*p):return open(os.path.join(*p),encoding='utf-8').read()
@@ -12,7 +12,11 @@ def script(m):
     if f=='campaign.json':return '<script>\nwindow.CAMPAIGN='+J('campaign.json')+';window.JSTORY='+J('journey-story.json')+';\n</script>'
     p=os.path.join(SP,'shell',f) if f.startswith('gx-') else os.path.join(D,f) if f=='scn.js' else os.path.join(D,'src',f)
     return '<script>\n'+rd(p).replace('</script','<\\/script')+'\n</script>'
-out=h+re.sub(r'<script src="([\w.-]+)"></script>',script,rd(D,'body.html'))
+# ?look=3d: three + the two 3D files go into games/ochre-horizon/models/planet3d.js, fetched only on demand (src/look3d.js)
+three=re.sub(r"^console\.warn\([^)]*\),","!",rd(SP,'node_modules','three','build','three.min.js'),count=1).strip()
+look='\n;\n'.join([three]+[rd(D,'src',f) for f in ('planet3d.js','tiles3d.js')])
+M3=os.path.join(SP,'..','games','ochre-horizon','models');os.makedirs(M3,exist_ok=True);open(os.path.join(M3,'planet3d.js'),'w',encoding='utf-8').write(look)
+out=h+re.sub(r'<script src="([\w.-]+)"></script>',script,rd(D,'body.html')).replace('@V@',hashlib.md5(look.encode()).hexdigest()[:8])
 open(os.path.join(D,'ochre-horizon.html'),'w',encoding='utf-8').write(out)
 open(os.path.join(D,'x.js'),'w',encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>',out,re.S)))
 print('ochre-horizon.html',len(out.encode('utf-8')),'bytes')

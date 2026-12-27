@@ -24,7 +24,7 @@ maze: 'Power: swap with a row card.', coil: 'Power: take 2 River cards.', dust: 
   ['line', 'You all play together. <b>Light 4 Stars</b> before anyone is stuck without a move.'],
   ['row', rbStar, '4 of the 6 Stars', 'See [[stars|the six ways]] to light one.'],
   ['heading', 'You lose together'],
-  ['line', 'A player has no card on their turn, or the Last Light goes out.'],
+  ['line', 'A player has no card on their turn, or the [[river|River]] fills up when no Prism is left: that puts out the Last Light.'],
   ['line', 'If both happen on the same turn as the fourth Star, you win.']] },
 { id: 'turn', title: 'Your turn', blocks: [
   ['line', 'Do exactly <b>one</b> thing. You can never pass.'],
@@ -60,7 +60,7 @@ maze: 'Power: swap with a row card.', coil: 'Power: take 2 River cards.', dust: 
   ['line', 'A row filled with no Sleepers left is closed. Its cards stay. It gives a bonus:'],
   ['row', rbOne({ id: 'any', k: 'camp' }), 'Top row: the Any card', 'Put it on another open row: any order there until that row is cleared. It counts as a Prism.'],
   ['row', rbMark('down'), 'Middle row', 'All Favors come back.'],
-  ['row', rbStar, 'Bottom row', 'A Star.']] },
+  ['row', rbStar, 'Bottom row (Any)', 'A Star.']] },
 { id: 'gems', title: 'Making a Gem', blocks: [
   ['line', 'Pick hand cards that fit an unused recipe, tap the recipe, then a woken Sleeper without a Gem. The cards go to the River. Each recipe works once.'],
   rbGem([rbNum(2, R), rbNum(6, B)], 'any2', 'Any two cards.'),

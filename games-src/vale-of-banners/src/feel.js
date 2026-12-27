@@ -96,7 +96,7 @@ function camApply(el, smooth) {
   var c = FEEL.cam, w = el || $('#esin'); if (!w) return;
   w.style.transition = smooth && !UI.fast ? 'transform ' + (animMs(420) / 1000) + 's cubic-bezier(.2,.8,.2,1)' : 'none';
   w.style.transform = 'translate(' + c.x + 'px,' + c.y + 'px) scale(' + c.z + ')';
-  var f = $('#zfit'); if (f) f.hidden = c.z <= 1.02;
+  var f = $('#zfit'); if (f) f.hidden = c.z <= 1.02; if (window.EST3) EST3.zoom(smooth ? 450 : 0);
 }
 function camClamp() { var c = FEEL.cam, W = L.ew, H = L.eh; c.z = Math.max(1, Math.min(2.6, c.z)); c.x = Math.min(0, Math.max(W - W * c.z, c.x)); c.y = Math.min(0, Math.max(H - H * c.z, c.y)); if (c.z <= 1.001) { c.z = 1; c.x = 0; c.y = 0; } }
 function camTo(ci, z) {   /* glide so cell ci is in view; returns a promise when settled */
@@ -128,6 +128,7 @@ function feelZoom() {
 function spark(from, to, el, ms, d) { return wait(animMs(d || 0)).then(function () { return flyEl(el, from, to || from, ms || 560); }); }
 function box(r, w) { return r && { left: r.left + r.width / 2 - w / 2, top: r.top + r.height / 2 - w / 2, width: w }; }
 function moment(ev, p) {   /* after the tile has landed on its space, before its points and gains are counted */
+  if (window.EST3) EST3.land(ev);
   if (UI.fast) return; var t = ev.tile, r = rectOf(pid(ev.p, 'ec-' + ev.cell)), k = t.t === 'bld' ? t.k : t.t, P = function (id) { return rectOf(pid(ev.p, id)); }, kids = [], i; if (!r) return;
   var cell = document.getElementById(pid(ev.p, 'ec-' + ev.cell)); if (cell) cell.classList.add('m-' + k);
   if (k === 'castle') { sfx('chain'); return spark(box(r, 44), box(P('die-0'), 44), h('span.die.free.fdie', { text: '?' }), 620); }
@@ -139,7 +140,7 @@ function moment(ev, p) {   /* after the tile has landed on its space, before its
   if (k === 'know') { sfx('page'); if (isHuman(ev.p)) popCard(t); return wait(animMs(isHuman(ev.p) ? 1500 : 300)); }
   if (k === 'pas') {   /* the meadow counts itself: each herd of the kind jumps and says its number */
     var MP = VB.mapOf(p), extra = p.know.pasVP ? 1 : 0, herd = MP.REGIONS[MP.CELLS[ev.cell].reg].cells.filter(function (c) { var x = p.estate[c]; return x && x.t === 'pas' && x.k === t.k; });
-    return herd.reduce(function (pr, c) { return pr.then(function () { var e = document.getElementById(pid(ev.p, 'ec-' + c)); if (!e) return; e.classList.add('hop'); e.appendChild(h('span.cnt', { text: '+' + (p.estate[c].n + extra) })); sfx('take'); return wait(animMs(300)); }); }, Promise.resolve());
+    return herd.reduce(function (pr, c) { return pr.then(function () { var e = document.getElementById(pid(ev.p, 'ec-' + c)); if (!e) return; e.classList.add('hop'); if (window.EST3) EST3.hop(ev.p, c); e.appendChild(h('span.cnt', { text: '+' + (p.estate[c].n + extra) })); sfx('take'); return wait(animMs(300)); }); }, Promise.resolve());
   }
   sfx('page'); return wait(animMs(250));   /* the halls that hand on the action: what they opened lights up right after */
 }
@@ -150,7 +151,7 @@ function chainParty(n, s) {
   document.body.appendChild(e); setTimeout(function () { e.remove(); }, 1900);
 }
 function flashRegion(ci, x, s) {
-  if (UI.fast) return; var MP = VB.mapOf(G.P[s == null ? UI.view : s]);
+  if (window.EST3) EST3.done(s, ci); if (UI.fast) return; var MP = VB.mapOf(G.P[s == null ? UI.view : s]);
   MP.REGIONS[MP.CELLS[ci].reg].cells.forEach(function (c, k) { var e = document.getElementById((x || '') + 'ec-' + c); if (e) { e.classList.remove('rflash'); void e.offsetWidth; e.style.setProperty('--fd', k * 60 + 'ms'); e.classList.add('rflash'); } });
 }
 function flyPts(from, toEl, txt) {

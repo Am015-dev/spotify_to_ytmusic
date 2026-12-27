@@ -49,7 +49,7 @@ function render() {
   feedTick();
   if (UI.pvLast == null || UI.pvG !== G.sid + ':' + G.seed) { UI.pvLast = G.pl.axis; UI.pvG = G.sid + ':' + G.seed; UI.pvA = null; } else if (UI.pvLast !== G.pl.axis) { UI.pvA = { from: UI.pvLast, to: G.pl.axis, t0: Date.now() }; UI.pvLast = G.pl.axis; }
   const pos = dispPos();
-  const LY = UI.LY = FA.layout(W, Hh, { mods: G.mods, me, lad: G.lad || 0, slip: !document.documentElement.classList.contains('ph-l') }); UI.W = W; slipHome();
+  const LY = UI.LY = FA.layout(W, Hh, { mods: G.mods, me, lad: G.lad || 0, slip: !document.documentElement.classList.contains('ph-l'), look3: window.FA3 ? FA3.head() : 0 }); UI.W = W; slipHome();
   resultFx(LY.r);
   const legal = selectedLegal(), r = LY.r, rows = altRows(), tr = trackOf(), size = tr.sp.length;
   pz.innerHTML = '';
@@ -151,6 +151,7 @@ function render() {
   if (r.hud) { const row = rows[G.round + G.row0]; pz.appendChild(css(h('div.hudc', h('b', 'Round ' + (G.round + 1) + ' of ' + (D.rounds - G.row0) + (isPh() ? '' : ' · ' + row[0] + ' ft')), (tm => isPh() && tm ? tm : [h('span', G.result ? 'Flight over' : G.phase === 'brief' ? 'Briefing' : (G.pend ? pendLabel() : (G.turn === 0 ? 'Pilot' : 'Co-pilot') + ' places')), tm])(rtEl())), r.hud)); }   // phones: two short lines, the clock replaces the turn line (the prompt says whose turn it is)
   renderDock(); renderBar(); phPost();
   if (typeof pxSync === 'function') pxSync();
+  if (window.FA3) FA3.sync();
   if (typeof netRenderHook === 'function') netRenderHook();
   if (typeof ftAfter === 'function') try { ftAfter(); } catch (e) { }   // tracker, preview, slot needs, coach pointer (ui11.js)
 }

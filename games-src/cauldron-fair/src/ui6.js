@@ -25,7 +25,7 @@ function bfPull(m, v) {
 function bfEndPull() { BF.pulling = false; BF.fast = false; document.documentElement.classList.remove('pulling'); $$('.bagb').forEach(b => b.classList.remove('pull')); }
 // the chip pops out of the bag, hangs for a beat, then the painted layer flies it onto the spiral
 function bfReveal(chip) {
-  if (!bfAnim()) return 0; const bag = document.querySelector('#acts .bagb'); if (!bag) return 0;
+  if (!bfAnim()) return 0; if (window.POT3D && POT3D.on) return POT3D.reveal(); const bag = document.querySelector('#acts .bagb'); if (!bag) return 0;
   const r = bag.getBoundingClientRect(); if (r.width < 4) return 0;
   const key = chip.c + chip.v, sz = Math.round(Math.min(84, Math.max(56, r.height * .8)));
   const x0 = r.left + r.width / 2, y0 = r.top + r.height * .35, x1 = x0, dk = $('#dock'), y1 = Math.max(70, (dk ? dk.getBoundingClientRect().top : r.top) - sz * .6);   // over the pot's edge, never over the line that names it
@@ -105,7 +105,7 @@ function bfHeat() {
 // ---------- the explosion ----------
 function bfBoom(e) {
   if (!bfAnim()) return; const mine = isMine(e.seat), f = focusSeat(); if (e.seat !== f && !mine) return;
-  const big = mine, T = big ? 460 : 220, TOT = big ? 1600 : 1000;           // a tension beat on the deciding draw, then the bang, then the result
+  const big = mine, L3 = window.POT3D && POT3D.on ? POT3D.hold : 0, T = L3 + (big ? 460 : 220), TOT = L3 * 2 + (big ? 1600 : 1000);           // a tension beat on the deciding draw, then the bang, then the result
   BF.fxUntil = Date.now() + TOT + 40; clearTimeout(BF.repT);
   const o = h('div.boomfx' + (e.prot ? '.prot' : '') + (big ? '' : '.small'), { 'aria-hidden': 'true' }, h('div.btense'), h('div.bflash'), h('div.bword', e.prot ? 'BOOM… safe!' : 'BOOM!'), h('div.bsub', 'Whites ' + CF.whiteSum(G.players[e.seat]) + ', the limit is ' + CF.limitOf(G, G.players[e.seat])));
   o.style.setProperty('--T', T + 'ms'); o.style.setProperty('--S', big ? 1 : .6);
