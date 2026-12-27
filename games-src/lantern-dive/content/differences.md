@@ -3,7 +3,8 @@
 ## base
 - No difference: all 96 job cards (effect and the 3/4/5-diver numbers) match, and all 32 dives (difficulty and special rule) match, dive 3 = 3 included.
 - Lantern-card redeal conditions printed on the job cards match ours.
-- Two divers: the players choose where the third member sits; ours fixes the seat (known, coverage.md).
+- Two divers: the printed rule lets the players choose where the third member sits; ours does too (setup, "Drone sits": left or right).
+- Full check (27 Dec): four mods read whole (scripted, English, German, Korean); no further object kind. The rule book PDF in them confirms the flare and shared-token points it leaves open.
 
 ## x1
 - Not checked: the promo sheet is in no mod.
