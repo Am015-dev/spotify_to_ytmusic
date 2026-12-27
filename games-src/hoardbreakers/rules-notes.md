@@ -175,6 +175,12 @@ Good eye / poor eye = `h.eye` 1 / -1: two dice for the next blow, the better or 
 Campaign `localStorage hb_quarrel`: heroes keep gold, treasures, level 2 and tokens; after a win the piles change by the surges left (2 or fewer), who stayed away gets 200 gold; a lost adventure is played again. `G.run` marks a game of it.
 Bots, quick brain: each adventure alone with the first cards and level 1, 31 of 130 won (6, 10, 11 and 13 none of 10). In the long story, with level 2, treasures and tokens, 8 teams of 2 to 5: about every second try is won, every adventure at least by 5 of 8 teams within six tries. No game broke.
 
+## The Upside-down Peak, the fifth box (published goals, set-up, special rules, numbers; names, pictures, words ours)
+Data `src/peak.js`, `src/peak-heroes.js`; rules `src/peakrules.js` (levels, weakened, runes, trap cards, chests, spells of monsters, encounters, adventures), `src/peakheroes.js` (powers, spells of heroes, tokens, the companion), `src/peakcamp.js` (the campaign, no drawing); pictures `src/peak-crew.js`, `-mon.js`, `-cards.js`, `-map.js`; table `src/peak-table.js`, `src/peak-town.js`; tests `peak-test.js`; facts `content/box-f.json`. Keys are `f-` + the key there (powers, spells `sp2-`, runes `rune-`, trap cards `tr2-` keep theirs); rows with `box: 'f'` never enter the other decks. Switch `peak`, off by default.
+Trap tokens, eyes, gold and bought tokens are those of the fourth box. Weakened = `h.wk`: that many hit points less at most, until a condition is lost or a surge is used. Trap cards lie among the monster cards of who drew them and on their tile. A chest opens at the end of a turn on its space.
+Campaign `localStorage hb_peak`: gold, things, levels 2 and 3, tokens (no more than the level); surges 2, one less after a win without one, one more after every loss up to 4; the piles change after every win.
+Bots, 10 games each, alone, level 1, three heroes: 9, 4, 1, 7, 0, 0, 7, 0, 0, 3, 0, 0, 0 of 10. No game broke.
+
 ## Ours (not the published rule, or not public)
 1. Tile layouts, names and the share of black arrows (10 of 22).
 2. The thirteen places beside the road, their numbers per level and number of heroes, and villains' hit points in them (chosen by simulation).
@@ -202,3 +208,9 @@ Measured 23 Dec, two heroes, ten places of the road: Normal 43 %, Easy with its 
 - "Closest hero" is counted in tiles; with a tie the players choose (later books of the family say it in one sentence: more than one option, the active hero chooses). Ours chooses for them, without asking:
   the hero whom this blow hurts least (armour, hit points left). Until 22 Dec it took the weakest one, which was wrong and killed many heroes. The same for a lost treasure: a used one first, then the cheapest.
 - Second-hand source: the card texts and prices come from a public fan index, not from the printed cards.
+
+## Box C, played against each other (rule book page 15, read 27 Dec; nothing built)
+- Heroes never attack each other unless the adventure says so.
+- Teams: one hero can be a team. Each team has its own experience pile; a team made in the middle of a game starts with an empty one. The active hero decides about paying off encounters and going up a level.
+- A villainous hero counts as villain and as hero. Powers and treasures work on the other heroes as if they were monsters; the others treat this hero as a villain.
+- A villainous hero acts in the own hero phase, not in every villain phase; monsters and encounters still strike as usual, unless the adventure says otherwise.
