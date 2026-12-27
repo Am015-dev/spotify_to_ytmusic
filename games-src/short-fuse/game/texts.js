@@ -40,7 +40,7 @@ const BRIEFS={
 37:'The stadium. The shared restriction changes every time a number is finished.',
 38:'The foreman has a blind spot. One of their wires is flipped, seen by everyone but them.',
 39:'The royal court. One noble number must go all four at once. Do it before the deck runs dry.',
-40:'A tower block with count tokens everywhere, the opening ones too.',
+40:'A tower block where every other crew member counts, and the rest only say even or odd.',
 41:'Snares on the lawn: each of you holds one yellow snare wire. The fuse is already nearly gone.',
 42:'Big top night. The acts keep interrupting: wires come back, seats move, cut wires fly.',
 43:'A friendly robot walks the track holding spare wires. Cut the number it stands on to take one.',
@@ -109,7 +109,7 @@ const RULE_DOC={
  yellowTrio:['four','Yellow trio','The three yellows go only together, in one pointing.'],
  memory:['eye','Lights out','Tokens lie beside the stand, not in front of the wire. No validation tokens.'],
  sir:['user','Yes, boss','The boss turns up a number and picks who cuts it.'],
- robotFuse:['robot','Robot fuse','The robot is the fuse: it steps forward after cuts. At 12, boom.'],
+ robotFuse:['robot','Robot fuse','The robot is the fuse: it steps forward after cuts. Past space 12, boom.'],
  redTide:['drop','Red tide','Reds leak from the pile into hands during the job.'],
  challenges:['trophy','Dares','Meet a dare card to turn the fuse back one step.'],
  dialGrid:['fuse','Tug of war','Each cut pair ticks a box. A full pair burns a step or turns the fuse back. Never turn it past its start.'],
@@ -122,7 +122,7 @@ const RULE_DOC={
  meteor:['star','Meteors','Each finished meteor value turns the fuse back a step.'],
  hotPotato:['cards','Hot potato','Cut only values on your cards. Hand one card on after each turn.'],
  bunker:['map','Bunker','Each cut moves the crew on the bunker map. Reach each objective in time.']};
-const TOKFAM_DOC={par:'Info tokens show only EVEN or ODD.',cnt:'Count tokens (x1, x2, x3). They show how many of that value are on that stand. Cut ones are included.',false:'Every token is false: it means "this wire is NOT this value".',none:'No info tokens at all: a miss shows nothing.'};
+const TOKFAM_DOC={alt:'Seat by seat from the foreman: count tokens (x1, x2, x3), then EVEN or ODD, and so on.',par:'Info tokens show only EVEN or ODD.',cnt:'Count tokens (x1, x2, x3). They show how many of that value are on that stand. Cut ones are included.',false:'Every token is false: it means "this wire is NOT this value".',none:'No info tokens at all: a miss shows nothing.'};
 const INFO_DOC={rand:'Opening tokens are placed at random.',none:'No opening tokens.',neg:'Opening tokens say two values you do NOT hold.',false:'Opening tokens are false.'};
 // why the job was lost, in plain words, with a tip
 function lossHelp(why){why=String(why||'');
@@ -158,7 +158,7 @@ function refEntries(){const E=[];const add=(s,n,tags,t,c,sub)=>E.push({s,n,tags:
  add('Tokens','Validation token',['green check'],'Goes on the track once a value has all four wires cut.',12);
  add('Tokens','Red and yellow markers',['on the track'],'Show which red and yellow values are in the job. "2 out of 3": three are marked. Only two wires are really in play. The markers show a "?".',null);
  add('Tokens','Even / odd token',['jobs 21, 33'],'Replaces info tokens. It tells only whether the wire is even or odd. Yellow keeps its own token.',null);
- add('Tokens','Count token (x1, x2, x3)',['jobs 24, 40'],'Replaces info tokens. That value appears that many times on that stand, cut wires included. Never on a red.',null);
+ add('Tokens','Count token (x1, x2, x3)',['jobs 24, 40 (every other seat)'],'Replaces info tokens. That value appears that many times on that stand, cut wires included. Never on a red.',null);
  add('Tokens','False token',['jobs 17, 52'],'Means "this wire is NOT this value". Shown on the table as "!5".',null);
  add('Tokens','Equal / unequal tag',['from the Equal and Unequal Tag cards'],'Clipped between two neighbouring wires of one stand. They are the same value, or they are different values.',2);
  add('Tokens','X token',['jobs 20, 35'],'Marks an unsorted wire at the right end of a stand. No gear and no personal tool can touch it.',null);

@@ -1,0 +1,2966 @@
+{
+ "box": "base",
+ "printed": 121,
+ "in_source": 121,
+ "cards": [
+  {
+   "key": "job1",
+   "name": "Boot Camp I",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-6",
+     "count": 24
+    },
+    "red": {
+     "mode": "none",
+     "count": 0
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {},
+   "equipment_swapped_out": [],
+   "text": "Tutorial. Only blue wires 1-6 (24 tiles); no equipment. Introduces the two cut actions: a dual cut (name a value, point at one teammate wire; on success both wires are cut in place, on failure the dial advances and the teammate shows the true value with an info token, and the active player never reveals which of their own wires they meant) and a solo cut (all the remaining wires of a value are in your hand: cut all 4, or the last 2). Also sets the defaults for every later mission: dial set for player count, one character each with a once-per-mission Twin Probe, opening info tokens placed clockwise from the Captain.",
+   "source": "photo"
+  },
+  {
+   "key": "job2",
+   "name": "Boot Camp II",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-8",
+     "count": 32
+    },
+    "red": {
+     "mode": "none",
+     "count": 0
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 2,
+     "candidates": "1.1-7.1"
+    }
+   },
+   "two_player": {},
+   "equipment_swapped_out": [],
+   "text": "Blue 1-8 (32 tiles) plus 2 yellow drawn from 1.1-7.1. No equipment. Yellows share the single value \"yellow\": to cut one you must hold one and call \"yellow\". A wrong call on a yellow wire gets the yellow info token. The yellow token cannot be used for the opening info placement.",
+   "source": "photo"
+  },
+  {
+   "key": "job3",
+   "name": "Boot Camp III",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-10",
+     "count": 40
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1,
+     "candidates": "1.5-9.5"
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {},
+   "equipment_swapped_out": [
+    "eq11",
+    "eq12"
+   ],
+   "text": "Blue 1-10 plus 1 red drawn from 1.5-9.5. Pointing at a red ends the job; a player left with only reds reveals them at the start of their turn. Equipment appears from this job: one random card per player; cards 11 (skip turn) and 12 (equal tag) are swapped out if drawn.",
+   "source": "photo"
+  },
+  {
+   "key": "job4",
+   "name": "Field Day One",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 2
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 1,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "From here on all 48 blue wires are used. 1 red, 2 yellow. Recap mission, with no new rules.",
+   "source": "photo"
+  },
+  {
+   "key": "job5",
+   "name": "Field Day Two",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1
+    },
+    "yellow": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 2,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Introduces \"2 out of 3\": draw 3 yellows, mark their slots with \"?\" markers, secretly keep 2 in the pool and set 1 aside unseen.",
+   "source": "photo"
+  },
+  {
+   "key": "job6",
+   "name": "Field Day Three",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 2,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Four yellows in play. They are cut two at a time by dual cuts, or by a solo cut if one player holds all the remaining yellows (all 4, or the last 2).",
+   "source": "photo"
+  },
+  {
+   "key": "job7",
+   "name": "Last Lesson",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 1,
+     "of": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "out_of",
+     "keep": 1,
+     "of": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Introduces \"1 out of 2\" for red: 2 candidate values are marked, and only 1 red is actually in play.",
+   "source": "photo"
+  },
+  {
+   "key": "job8",
+   "name": "Graduation",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 1,
+     "of": 2
+    },
+    "yellow": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "out_of",
+     "keep": 1,
+     "of": 3,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "No special rules. Winning unlocks box 9-19.",
+   "source": "photo"
+  },
+  {
+   "key": "job9",
+   "name": "Pecking Order",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 2
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 2,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Draw 3 Number cards face up in a row (a, b, c) and put the sequence card (side A) over the first one. No b-value wire may be cut until at least 2 a-value wires are cut. No c-value wire may be cut until at least 2 a and 2 b wires are cut. Once 2 a wires are cut, flip a face down and move the sequence card to b, and so on. Values not on the three cards are free.",
+   "source": "photo"
+  },
+  {
+   "key": "job10",
+   "name": "No Coffee Today",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4
+    }
+   },
+   "two_player": {},
+   "equipment_swapped_out": [
+    "eq11"
+   ],
+   "text": "Real-time. Start a 15-minute timer after setup (12 minutes with 2 players). There is no fixed turn order: when the previous turn is over, anyone may call \"Snip!\" and take the next turn. No one may take two turns in a row, except with 2 players or when they are the only player with wires left (FAQ). Card 11 is replaced if drawn.",
+   "source": "photo",
+   "timer": {
+    "seconds": 900,
+    "two_player_seconds": 720,
+    "on_expire": "explode"
+   }
+  },
+  {
+   "key": "job11",
+   "name": "Colourblind",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "none",
+     "count": 0
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 2
+    }
+   },
+   "two_player": {
+    "yellow": {
+     "mode": "exact",
+     "count": 4,
+     "dealing": "shuffled"
+    },
+    "captain_no_opening_info": true
+   },
+   "equipment_swapped_out": [],
+   "text": "Draw one Number card at random and lay it face up on the mission card. The four blue wires of that value act as red: cutting one explodes the bomb, and a player can only get rid of them by revealing them when they are the only wires (with any reds) left in hand, as with Reveal Reds. With 2 players: 4 yellow, and the Captain places no opening info token.",
+   "source": "photo"
+  },
+  {
+   "key": "job12",
+   "name": "Paperwork",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 2,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Put one face-up Number card over each equipment card in play, leaving the equipment value visible. An equipment card unlocks only after 2 wires of its own value AND 2 wires of the covering Number card value are cut. When a pair matching a covering Number card is cut, discard that Number card. One pair may satisfy both an equipment card and a Number card (FAQ). If the yellow-unlocked extra card adds 2 equipment cards, each also gets a number card on it; it is removed at once if 2 wires of that value are already cut, otherwise later.",
+   "source": "photo"
+  },
+  {
+   "key": "job13",
+   "name": "Triple Trouble",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "captain_no_opening_info": true
+   },
+   "equipment_swapped_out": [],
+   "text": "The 3 reds are not shuffled in: deal one face down to each player starting with the Captain and going clockwise (with 2 players the Captain gets 2, one per stand; with 4-5 players some players get none), then deal the blues. Opening info tokens are drawn at random rather than chosen: place yours in front of a matching wire, or face up beside your hand if you have none; redraw a yellow token. New action: cut the 3 reds at once by pointing at 3 uncut wires anywhere on the table; if any of them is not red, the bomb explodes. With 4-5 players a player without a red may still try this. A player holding only reds must take this action and cannot Reveal Reds. Equipment and detectors cannot target reds (FAQ). With 2 players the Captain places no opening info token.",
+   "source": "photo"
+  },
+  {
+   "key": "job14",
+   "name": "The Rookie",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Shuffle the character cards and deal one face down to each player. Whoever gets the Captain card is \"the rookie\" for this mission. If the rookie fails a dual cut, the bomb explodes at once. The rookie may not use the damper (card 9). The rookie may not use card 9.",
+   "source": "photo"
+  },
+  {
+   "key": "job15",
+   "name": "Lost in Translation",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 1,
+     "of": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Draw the usual number of equipment cards but lay them face down without looking. Shuffle the 12 Number cards into a face-down deck and turn the top one up. When all 4 wires of the face-up Number value are cut, turn one equipment card face up: it is immediately usable whatever its number. Then turn up the next Number card. A Number card whose value is already finished is discarded and replaced, without gaining equipment.",
+   "source": "photo"
+  },
+  {
+   "key": "job16",
+   "name": "Groundhog Day",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1
+    },
+    "yellow": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 2,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Like mission 9 but with sequence side B: all 4 wires of value a must be cut before any b-value wire, and all 4 a and all 4 b before any c-value wire. Other values are free.",
+   "source": "photo"
+  },
+  {
+   "key": "job17",
+   "name": "Fibber",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Deal the characters at random; the Captain-card holder is the liar. At setup the liar places 2 info tokens, both of which must be FALSE (the value does not match the wire it points at) and neither in front of a red. All of the liar's tokens mean \"this wire is NOT this value\". When a dual cut aimed at the liar's hand fails, the liar places a token showing the value that was called (which is therefore false). The liar cannot use equipment cards but can take part in the handsets (2) and sweep (8) effects.",
+   "source": "photo"
+  },
+  {
+   "key": "job18",
+   "name": "Bat-Signal",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "No random equipment: only the sweep card (8) is on the board, permanently available. Shuffle the Number cards into a face-down deck. No opening info tokens. Each turn the active player turns up the top Number card, runs a sweep on that value, then picks a player (possibly themselves) who must make a cut action using that value. Reshuffle the deck when empty. A Number card is discarded once its 4 wires are cut. A player holding only reds at the start of their turn must Reveal Reds. Play passes to the left of the active player, not of the chosen cutter (FAQ).",
+   "source": "photo"
+  },
+  {
+   "key": "job19",
+   "name": "Cave Lair",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1
+    },
+    "yellow": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3
+    }
+   },
+   "two_player": {},
+   "equipment_swapped_out": [],
+   "text": "Audio and real-time mission. The track is the clock: the villain announces a 15-minute self-destruct, but halfway through he jumps the countdown, so the real limit is about 11 minutes of play. If the bomb is not defused when his countdown hits zero, it explodes. After the opening info tokens, play the Mission 19 track. Whenever the alert sound plays, stop and listen until it plays again; the narration never counts toward any time.",
+   "source": "photo",
+   "timer": {
+    "seconds": 668,
+    "source": "audio",
+    "displayed_fake": "15:00 jumping to 5:00 after 337 s"
+   }
+  },
+  {
+   "key": "job20",
+   "name": "Odd One Out",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 2
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [
+    "eq2"
+   ],
+   "text": "When dealing, the last wire dealt to each stand is not sorted: it goes at the far right whatever its value, with an X token in front. Equipment cards and personal items cannot be used on X wires at all, and X wires are ignored by the full scan (5) and the sweep (8). Card 2 is replaced if drawn.",
+   "source": "photo"
+  },
+  {
+   "key": "job21",
+   "name": "Even Stevens",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 1,
+     "of": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 2,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Replace the info tokens with even/odd tokens for the whole mission: in setup, on failed cuts and with the sticky note (4). They show only whether a wire is even or odd.",
+   "source": "photo"
+  },
+  {
+   "key": "job22",
+   "name": "Ruled Out",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4
+    }
+   },
+   "two_player": {},
+   "equipment_swapped_out": [],
+   "text": "Setup: instead of an opening info token, each player takes 2 tokens for values they do NOT hold and lays them beside their stand (yellow allowed; 2-stand players put one by each stand; fewer if fewer values are missing). When the first 2 yellows are cut, each player in turn from the Captain picks an info token from the supply and gives it to their left neighbour, who places it truthfully (or beside the stand if they hold no such wire).",
+   "source": "photo"
+  },
+  {
+   "key": "job23",
+   "name": "Small Town",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 1,
+     "of": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "No equipment on the board: make a face-down deck of 7 random equipment cards instead. Lay a random Number card face up. The 4 wires of that value can only be cut together, by a special action: point at all 4 (no equipment or Twin Probe); success cuts them, failure explodes the bomb. Until it succeeds, discard the top equipment card at the end of every round (before the Captain's turn). Once it succeeds, every equipment card left in the deck goes face up and is usable at once. The 4 wires may be pointed at even by a player holding none of that value.",
+   "source": "photo"
+  },
+  {
+   "key": "job24",
+   "name": "Head Count",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Replace the info tokens with ×1/×2/×3 tokens everywhere (setup, failures, sticky note). A token says how many times that value appears on that stand, counting cut wires; ×2 and ×3 may go on any wire of that value. Never place them in front of a red. With the sticky note they may tag a cut wire. If a tagged wire is swapped with the handsets, its token is discarded (FAQ).",
+   "source": "photo"
+  },
+  {
+   "key": "job25",
+   "name": "Big Ears",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Nobody may say a wire number aloud; express it some other way (spell it, hold up fingers, mime, describe it). Every slip advances the dial 1.",
+   "source": "photo"
+  },
+  {
+   "key": "job26",
+   "name": "Dwindling Options",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {},
+   "equipment_swapped_out": [
+    "eq10"
+   ],
+   "text": "Lay all 12 Number cards face up. On your turn first turn over one face-up Number card of your choice, then you must cut (dual or solo) that value. When none are face up, turn them all up again. When a value is finished, remove its card. If you hold no wire matching any face-up card, skip your turn with no penalty. Card 10 is replaced if drawn.",
+   "source": "photo"
+  },
+  {
+   "key": "job27",
+   "name": "Putty",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4
+    }
+   },
+   "two_player": {
+    "captain_no_opening_info": true
+   },
+   "equipment_swapped_out": [
+    "eq7"
+   ],
+   "text": "Determine the Captain as usual, then turn all character cards face down: no personal items this mission. Card 7 is replaced if drawn. When the first 2 yellows are cut, draw as many info tokens at random as there are players and lay them in a row; from the Captain clockwise each player takes one and places it truthfully (or face up beside their stand if they lack it). With 2 players the Captain places no opening info token.",
+   "source": "photo"
+  },
+  {
+   "key": "job28",
+   "name": "Butterfingers",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "The Captain puts their character card back in the box: no Twin Probe. The Captain cannot use any equipment or personal item. If the Captain fails a dual cut the bomb explodes. The Captain may still take part in the handsets (2) and sweep (8) effects.",
+   "source": "photo"
+  },
+  {
+   "key": "job29",
+   "name": "Read My Mind",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "captain_no_opening_info": true
+   },
+   "equipment_swapped_out": [],
+   "text": "Deal 2 Number cards face down to each player (3 to the player on the Captain's right); the rest form a deck. Each turn: (1) the player to the active player's right lays one of their Number cards face down; (2) the active player takes their turn; (3) the card is revealed, and if the active player has just cut that value the dial advances 1; (4) the active player takes the revealed card into their hand. A Number card is discarded once its value is finished. A player down to 1 card draws from the deck until they get a value not yet finished. When only one value remains, discard the last Number card at once. With 2 players the Captain places no opening info token.",
+   "source": "photo"
+  },
+  {
+   "key": "job30",
+   "name": "Runaway Bus",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 1,
+     "of": 2
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4
+    }
+   },
+   "two_player": {},
+   "equipment_swapped_out": [],
+   "text": "Audio and real-time mission. Shuffle the Number cards into a deck, then play the Mission 30 track before the first turn. The narration calls timed phases in which given values must be cut.",
+   "source": "photo"
+  },
+  {
+   "key": "job31",
+   "name": "Handicap",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {},
+   "equipment_swapped_out": [],
+   "text": "Lay out constraint cards A-E face up. Before the info tokens, from the Captain clockwise, each player picks one and lays it in front of them; discard the rest. Each player must obey their constraint. A player who cannot obey it at the start of their turn turns it face down and plays freely for the rest of the mission (even if things later change, per FAQ). With 2 players, avoid pairing A with B or C with D.",
+   "source": "photo"
+  },
+  {
+   "key": "job32",
+   "name": "Clown Tricks",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Shuffle all 12 constraints into a deck and turn one up. Everyone must obey the face-up constraint. At the start of each turn, the Captain may (after discussion) replace it with the next card. A player blocked by it says so and skips their turn (the dial does not move). Constraints never affect Reveal Reds. An empty deck means no constraint (FAQ).",
+   "source": "photo"
+  },
+  {
+   "key": "job33",
+   "name": "Casino Royale",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Even/odd tokens replace info tokens throughout (setup, failed cuts, mistakes, sticky note).",
+   "source": "photo"
+  },
+  {
+   "key": "job34",
+   "name": "Mole Hunt",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {},
+   "equipment_swapped_out": [],
+   "text": "Choose the Captain normally, then shuffle all character cards (the Captain card included) and deal them face down; shuffle constraints A-E and deal one face down to each player. Everyone looks at their own two cards. Whoever holds the Captain card is secretly the weak link, and only they must obey their constraint, without revealing it. While the characters are hidden, nobody has a personal item. If the weak link is blocked by their constraint, the dial advances 2 and everyone discards their constraint and character cards. At the start of their own turn, any other player may accuse: name the weak link and describe their constraint, without discussion. If the accusation is wrong in either part, the dial advances 1. If it is right, all characters turn face up, the constraints are discarded and personal items become usable. Not playable with 2 players.",
+   "source": "photo"
+  },
+  {
+   "key": "job35",
+   "name": "Hard-Wired",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [
+    "eq2"
+   ],
+   "text": "Before the red and yellow wires are shuffled in, give each player one blue wire face down per stand: it goes unsorted at the far right with an X token. Then shuffle and deal the rest normally. X wires can be cut normally (dual or solo), but only after all 4 yellows are cut. Equipment and personal items cannot touch X wires (full scan 5 and sweep 8 included). Card 2 is replaced if drawn.",
+   "source": "photo"
+  },
+  {
+   "key": "job36",
+   "name": "Beach Panic",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 1,
+     "of": 3
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 2
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Deal 5 Number cards face up in a row without reordering them. The Captain alone chooses which end the sequence card (side A) goes at, arrow pointing in. Values on the row must be cut in order starting from the sequence-card end: when 2 wires of the card next to the sequence card are cut, remove that card, and the player who cut them alone chooses whether the sequence card stays or moves to the other end. Values not in the row are free.",
+   "source": "photo"
+  },
+  {
+   "key": "job37",
+   "name": "Moving Goalposts",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Constraint deck (all 12), one face up; everyone obeys it. Each time a value is finished (4 wires cut), replace the face-up constraint with the next card. A blocked player says so and skips (no dial step), but if nobody can play for a whole round, the dial advances 1 and the constraint is replaced. An empty deck means no more constraints. Reveal Reds is never constrained.",
+   "source": "photo"
+  },
+  {
+   "key": "job38",
+   "name": "Blind Spot",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "After the deal, the Captain turns one of their wires around without looking at it and puts it at the far right; the teammates can see its value. Only the Captain may cut that wire, with an ordinary cut but no equipment or Twin Probe, and if that cut fails the bomb explodes. Nobody else may cut it; a player whose only option would be to cut it skips their turn and the dial advances 1. If it is red, the Captain reveals it when only reds remain (FAQ).",
+   "source": "photo"
+  },
+  {
+   "key": "job39",
+   "name": "The Noble Four",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "No equipment cards. Put any Number card face up in the first equipment slot, and make a face-down deck of 8 random Number cards. Opening info tokens are drawn at random (place truthfully or beside the stand; redraw yellow). The 4 wires of the face-up value must be cut together by a special action: point at all 4 (no personal items), even if you hold none; failure explodes the bomb. Until it is done, discard the top deck card at the end of each round (before the Captain's turn). Afterwards, deal the remaining deck cards face down evenly from the Captain clockwise; each player places one info token for a value from their cards near their stand (ignore it if no token of that value is left). The dealt number cards go one at a time clockwise from the captain; each player puts an info token of each received value on their own stand (skip it if no such token is left).",
+   "source": "photo"
+  },
+  {
+   "key": "job40",
+   "name": "Yippee-Ki-Yay",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "captain_no_opening_info": true
+   },
+   "equipment_swapped_out": [],
+   "text": "Both count tokens (x1/x2/x3) and odd/even tokens replace number tokens, alternating by seat for the whole job: the captain uses count tokens, the player on their left odd/even, the next count, and so on. This covers the opening token, missed cuts and the sticky note. Neither kind may sit on a red. With 2 players the captain places no opening token and only the second player places one (odd/even).",
+   "source": "photo"
+  },
+  {
+   "key": "job41",
+   "name": "Tripwire Tango",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 1,
+     "of": 3
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": "players_max_4"
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 2,
+     "dealing": "one_per_player_from_captain"
+    }
+   },
+   "equipment_swapped_out": [
+    "eqY"
+   ],
+   "text": "Yellows equal to the player count (maximum 4) are tripwires: deal one face down to each player (with 5 players the Captain gets none) instead of shuffling them in. The dial starts on the last space before the skull. Opening info tokens are drawn at random (truthful or beside the stand). Card Y (yellow) is replaced if drawn. Tripwires are never cut normally; they go one at a time by a special action: point at a teammate's tripwire; if right, it is revealed and the dial moves BACK 1; if wrong, an info token is placed and the dial advances 1. A player left with only their own tripwire (plus any reds) skips their turn. With 2 players: 2 of 3 red, 2 yellow. If the pointed wire is red, the bomb explodes (FAQ).",
+   "source": "photo"
+  },
+  {
+   "key": "job42",
+   "name": "Big Top",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 1,
+     "of": 3
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4
+    }
+   },
+   "two_player": {},
+   "equipment_swapped_out": [],
+   "text": "Audio mission with no time limit. Play the Mission 42 track before the first round; it calls circus \"acts\" that disrupt the table.",
+   "source": "photo"
+  },
+  {
+   "key": "job43",
+   "name": "Robo-Pal",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "captain_random_opening_info": true
+   },
+   "equipment_swapped_out": [],
+   "text": "Put the robot on space 1 of the board track and deal it some wires face down, unseen (2p 5, 3-4p 4, 5p 3). At the end of every turn the robot moves 1 space; at 12 it turns round and walks back down (11, 10, ...). Whenever the active player cuts wires of the value the robot is standing on, they take one wire from the robot without showing it and sort it into their hand (a 2-stand player picks the stand). To win, every wire must be cut (or red revealed), the robot's included. The coffee break (11) does not stop the robot. With 2 players the Captain draws their opening info token at random.",
+   "source": "photo"
+  },
+  {
+   "key": "job44",
+   "name": "Deep Dive",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 1,
+     "of": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {},
+   "equipment_swapped_out": [
+    "eq10"
+   ],
+   "text": "Put 2 oxygen tokens per player in the reserve (drawn on the card). Card 10 is replaced, and the two-value-probe character is not allowed. Before any cut action, take oxygen from the reserve according to the value's depth: 1-4 cost 1, 5-8 cost 2, 9-12 cost 3. At the start of the Captain's turn all oxygen returns to the reserve. A player who cannot afford a cut skips their turn and the dial advances 1. No talking; the only allowed signal is a thumbs-up meaning \"I need oxygen\". FAQ: you may pass voluntarily for 1 dial step; the damper (9) can cancel that step, or fake a depth-1 cut.",
+   "source": "photo"
+  },
+  {
+   "key": "job45",
+   "name": "Volunteers",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [
+    "eq10",
+    "eq11"
+   ],
+   "text": "No clockwise order. Shuffle the Number cards into a deck. Each turn the Captain turns one up, and the first player (the Captain included) to call \"Snip!\" must cut that value. Discard a Number card once its value is finished; reshuffle when the deck runs out. Calling \"Snip!\" without holding the value, or saying anything else (such as \"not me\"), advances the dial 1. If nobody volunteers, the Captain names a player (or themselves); if that player lacks the value, they place one info token of their choice in front of their stand and the dial advances 1. A player holding only reds may call \"Snip!\" at any time to Reveal Reds. Cards 10 and 11 are replaced; no two-value-probe character.",
+   "source": "photo"
+  },
+  {
+   "key": "job46",
+   "name": "Double-Oh",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "none",
+     "count": 0
+    },
+    "yellow": {
+     "mode": "fixed",
+     "values": [
+      5.1,
+      6.1,
+      7.1,
+      8.1
+     ],
+     "count": 4
+    }
+   },
+   "two_player": {
+    "captain_no_opening_info": true
+   },
+   "equipment_swapped_out": [
+    "eq7"
+   ],
+   "text": "No red wires. 4 yellows with the fixed values 5.1, 6.1, 7.1 and 8.1. The four 7s must be cut last. Special action: a player who has only 7s left at the start of their turn must cut all four 7s at once; if that fails, the bomb explodes. Finding a 7 earlier is handled like an ordinary failed cut (info token plus 1 dial step). Card 7 is replaced. With 2 players the Captain places no opening token.",
+   "source": "photo"
+  },
+  {
+   "key": "job47",
+   "name": "Mental Math",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [
+    "eq10"
+   ],
+   "text": "All 12 number cards face up. To cut, use up 2 of them: their sum or difference is the value to cut. When none are left, lay all 12 out again. A player who cannot or will not play discards 2 cards of their choice and the dial advances 1. Card 10 is swapped out; the two-value-probe character is not used.",
+   "source": "photo"
+  },
+  {
+   "key": "job48",
+   "name": "Three Amigos",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 3
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "one_per_player_from_captain_captain_gets_2"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "The 3 yellows are dealt one each, clockwise from the Captain (with 2 players the Captain takes 2, one per stand), then everything else is dealt. Yellows are not cut normally: a special action cuts all 3 at once by pointing at 3 wires; with 4-5 players even a player without a yellow may try. On failure, every pointed wire gets an info token, but the dial advances only 1.",
+   "source": "photo"
+  },
+  {
+   "key": "job49",
+   "name": "Bottle Post",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [
+    "eq10"
+   ],
+   "text": "Everyone keeps oxygen tokens in view: 2p 7 each, 3p 6, 4p 5, 5p 4. To try a cut of value V you must first give V oxygen tokens to any one teammate (not necessarily the one you target). A player who cannot afford a cut skips their turn and the dial advances 1. No talking; only the thumbs-up signal. Card 10 is replaced; no two-value-probe character. FAQ: a player who empties their stand or reveals reds loses their remaining oxygen; you may pass voluntarily for 1 dial step.",
+   "source": "photo"
+  },
+  {
+   "key": "job50",
+   "name": "Lights Out",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 2
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Remove the validation tokens and the red/yellow markers. Before shuffling, everyone looks at the red and yellow wires in play. Opening info: point at your wire, then lay the token beside your stand rather than in front of the wire. Failed cuts also put the info token beside the stand rather than in front of the wire. Nobody may share what they remember. Equipment works normally.",
+   "source": "photo"
+  },
+  {
+   "key": "job51",
+   "name": "Yes, Sir!",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 2,
+     "dealing": "shuffled"
+    },
+    "captain_no_opening_info": true
+   },
+   "equipment_swapped_out": [
+    "eq10"
+   ],
+   "text": "Shuffle the Number cards into a deck. The dial starts one step further back, as if there were one more player. Each turn the active player becomes \"Sir/Ma'am\": turns up the top Number card and alone chooses who (possibly themselves) must make a cut with that value; that player answers \"Yes, Sir/Ma'am!\" and does it. The next Sir/Ma'am is the player to the left of the last one. If the chosen player lacks the value, they place one info token of their choice in front of their stand and the dial advances 1. Discard a Number card once its value is finished; reshuffle when empty. A player holding only reds at the start of their turn must Reveal Reds. Card 10 is replaced; no two-value-probe character. With 2 players: 2 red, and the Captain places no opening token.",
+   "source": "photo"
+  },
+  {
+   "key": "job52",
+   "name": "Two-Faced",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 4,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [
+    "eq1",
+    "eq12"
+   ],
+   "text": "Every info token in this mission is false: it means \"this wire is NOT this value\". At setup each player places 2 false tokens (pointing at blue or red wires). When a dual cut fails, the owner of the targeted wire places a token showing the value that was called. Cards 1 and 12 are replaced.",
+   "source": "photo"
+  },
+  {
+   "key": "job53",
+   "name": "Robo-Rogue",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [
+    "eq6",
+    "eq9"
+   ],
+   "text": "No dial: the robot is the fuse and starts just before space 1. At the end of each turn it moves +1 after a successful cut, -1 if the value cut equals the space it stands on, +2 after a failed cut. The bomb explodes only when the robot goes past space 12. Cards 6 and 9 are swapped out.",
+   "source": "photo"
+  },
+  {
+   "key": "job54",
+   "name": "Red Tide",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 11
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 11,
+     "dealing": "facedown_pile_not_dealt"
+    }
+   },
+   "equipment_swapped_out": [
+    "eq10"
+   ],
+   "text": "Real-time audio mission (10 minutes). All 11 reds are kept out of the deal in a face-down pile; the audio makes players draw them into their hands. Oxygen in view: 2p 9 each, 3p 6, 4p 3, 5p 2; the rest is the central reserve. A cut costs oxygen by depth (1-4 = 1, 5-8 = 2, 9-12 = 3), paid to the reserve. A player who cannot afford any cut at the start of their turn skips it and the dial advances 1 (if you can play, you must, per FAQ). Each time a validation token is placed, every player takes 1 oxygen from the reserve. Card 10 is replaced; no two-value-probe character. Play the Mission 54 track before the first round. Winning opens box 55-66.",
+   "source": "photo",
+   "timer": {
+    "seconds": 600,
+    "source": "audio"
+   }
+  },
+  {
+   "key": "job55",
+   "name": "Nope Dares You",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Turn up as many challenge cards as there are players. The dial starts on the last space before the skull. Completing a challenge discards it and moves the dial back 1. A challenge is a condition, either about one stand's layout or about a team sequence of cuts.",
+   "source": "photo"
+  },
+  {
+   "key": "job56",
+   "name": "Haywire",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "After the deal, each player turns one of their own wires around without looking and puts it at the far right; only the teammates see its value. Each player must cut their own flipped wire themselves with an ordinary cut, without equipment or Twin Probe, and failure explodes the bomb. A player may also dual-cut a teammate's flipped wire, but doing so (even successfully) advances the dial 1. The setup panel shows a Number card, but the FAQ erratum says Number cards are NOT used. A flipped red is revealed with Reveal Reds (FAQ).",
+   "source": "photo"
+  },
+  {
+   "key": "job57",
+   "name": "Self-Destruct",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 2,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [
+    "eq1010"
+   ],
+   "text": "Lay all 12 Number cards face up and pair each with a random face-up constraint card. Each time a validation token is placed, the constraint paired with that number becomes active on the board (on top of any previous one; only one is active at a time). Everyone must obey the active constraint. A blocked player says so and skips (no dial step), but if nobody can play for a whole round, the bomb explodes. Reveal Reds is never constrained. Card 10-10 is replaced.",
+   "source": "photo"
+  },
+  {
+   "key": "job58",
+   "name": "Probe Party",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [
+    "eq4",
+    "eq7"
+   ],
+   "text": "Put every info token back in the box: no opening tokens and no tokens on failures, so failed cuts give no information. In exchange, every player's Twin Probe can be used on every turn, without limit. Cards 4 and 7 are replaced; no new characters (everyone must have a Twin Probe).",
+   "source": "photo"
+  },
+  {
+   "key": "job59",
+   "name": "Robot Guide",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [
+    "eq10"
+   ],
+   "text": "12 number cards face up in a random line, robot on card 7 facing the longer side. To cut: leave the robot or move it forward (never back) to a card whose value you hold, cut that value, then keep or reverse its facing. If none of the values under or ahead of it can be used, turn the robot round, advance the dial 1 and then still take the turn. A finished value's card is turned face down. The skip card (11) skips the whole turn. Card 10 is swapped out; no two-value-probe character.",
+   "source": "photo"
+  },
+  {
+   "key": "job60",
+   "name": "Nope Returns",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "out_of",
+     "keep": 2,
+     "of": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Same as mission 55: challenges equal to the player count, the dial on the last space before the skull, and each completed challenge moves the dial back 1.",
+   "source": "photo"
+  },
+  {
+   "key": "job61",
+   "name": "Pass It On",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 2,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Each player gets a random face-up constraint from A-E. With 2 players, put 2 more A-E cards face up on the table, one at the Captain's left and one at the right; with 3 players, 1 extra at the Captain's left. Each player must obey their own constraint; a blocked player skips (no dial step), but if nobody can play for a whole round, the bomb explodes. Every round, before the Captain's turn, the team may agree to rotate all constraint cards one seat, clockwise or counter-clockwise. At any time a player may swap their constraint for a random card from F-L by advancing the dial 1. Reveal Reds is never constrained.",
+   "source": "photo"
+  },
+  {
+   "key": "job62",
+   "name": "Meteor Run",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "Turn up as many Number cards as there are players. The dial starts on the last space before the skull. Each time all 4 wires of a face-up Number value are cut, the dial moves back 1.",
+   "source": "photo"
+  },
+  {
+   "key": "job63",
+   "name": "Unsinkable",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 3,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [
+    "eq10"
+   ],
+   "text": "The Captain starts with all the oxygen: 2p 14, 3p 18, 4p 24, 5p 30. To try a cut of value V, put V oxygen in the reserve on the card. At the end of your turn hand all your remaining oxygen to your left neighbour. After each round the Captain starts their turn by taking all the oxygen from the reserve. A player who cannot afford a cut skips and the dial advances 1 (you must play if you can, per FAQ). No talking; only the thumbs-up signal. Card 10 is replaced; no two-value-probe character. If the captain does not play (no wires left, or the turn is skipped by card 11), the returned oxygen goes to the next player.",
+   "source": "photo"
+  },
+  {
+   "key": "job64",
+   "name": "Double Haywire",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 1
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {
+    "red": {
+     "mode": "exact",
+     "count": 2,
+     "dealing": "shuffled"
+    }
+   },
+   "equipment_swapped_out": [],
+   "text": "After the deal, each player turns 2 of their wires around without looking. Following the teammates' directions, the lower one goes to the far left and the higher one to the far right. A 2-stand player flips only 2 in total: the lowest goes far left of stand 1, the highest far right of stand 2 (FAQ). Owners must cut their own flipped wires themselves with ordinary cuts, without equipment or Twin Probe, and failure explodes. Dual-cutting a teammate's flipped wire is allowed but costs 1 dial step.",
+   "source": "photo"
+  },
+  {
+   "key": "job65",
+   "name": "Hot Potato",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 3
+    },
+    "yellow": {
+     "mode": "none",
+     "count": 0
+    }
+   },
+   "two_player": {},
+   "equipment_swapped_out": [
+    "eq10"
+   ],
+   "text": "All 12 number cards are dealt face up (with 5 players the captain and the left neighbour get 3, others 2). A cut must use a value on one of your face-up cards; if you hold none, skip and advance the dial 1. At the end of every turn the active player gives one of their number cards to any teammate. A card whose value is finished is turned face down; face-down cards may still be given away. The skip card (11) skips the whole turn. Card 10 is swapped out; no two-value-probe character. Not for 2 players.",
+   "source": "photo"
+  },
+  {
+   "key": "job66",
+   "name": "Bunker Showdown",
+   "kind": "job",
+   "copies": 1,
+   "players": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "wires": {
+    "blue": {
+     "values": "1-12",
+     "count": 48
+    },
+    "red": {
+     "mode": "exact",
+     "count": 2
+    },
+    "yellow": {
+     "mode": "exact",
+     "count": 2
+    }
+   },
+   "two_player": {},
+   "equipment_swapped_out": [],
+   "text": "Final mission: audio, real-time, with a movement board. Put the bunker card near the board, ground floor up, with the hero standee on the helicopter square. Shuffle constraints A-E: lay 4 face up, one against each side of the bunker card, and the fifth face up as the ACTION constraint. After every cut action, successful or not, you MUST move the standee one square toward a side whose constraint your cut satisfied (for example cutting a 10 lets you move toward an \"even\" side or a \"7-12\" side). Walls block; if every allowed move is blocked, stay put. Yellows may only be cut when the audio says so. On a striped square, a successful cut that also satisfies the ACTION constraint performs that square's action (the audio explains it), and you do not move. On the stairs square, flip the bunker card to the other floor, put the standee on that floor's stairs and keep the N orientation. A trap icon advances the dial 1. A solo cut of 4 counts as 2 cuts (2 moves or actions). Play the Mission 66 track before the first round.",
+   "source": "photo"
+  },
+  {
+   "key": "eq1",
+   "name": "Unequal Tag",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 1,
+    "count": 2
+   },
+   "timing": "any_time",
+   "text": "Place the single ≠ marker against two neighbouring wires on your own stand whose values differ. One of the two may already be cut. Two reds, or two yellows, always count as equal, so they can never take this marker.",
+   "source": "photo"
+  },
+  {
+   "key": "eq2",
+   "name": "Handsets",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 2,
+    "count": 2
+   },
+   "timing": "any_time",
+   "text": "Swap one wire with a teammate. You hand them one of your uncut wires face down; they hand you one of theirs face down; each of you slots the new wire into sorted position. Any uncut wire may be swapped, red or yellow included. Everyone sees which slot each wire left and where it went. A player with two stands puts the incoming wire on the stand the outgoing one came from. Info tokens travel with their wire. Neither player may ask for or hint at a value.",
+   "source": "photo"
+  },
+  {
+   "key": "eq3",
+   "name": "Triple Probe",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 3,
+    "count": 2
+   },
+   "timing": "your_turn",
+   "text": "During a dual cut, name a number (not yellow) and point at three wires on one teammate stand. The cut succeeds if at least one matches; the teammate cuts one matching wire without saying how many matched. On failure the dial advances 1 and the teammate places one info token in front of one of the three (their choice).",
+   "source": "photo"
+  },
+  {
+   "key": "eq4",
+   "name": "Sticky Note",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 4,
+    "count": 2
+   },
+   "timing": "any_time",
+   "text": "Place an info token showing the true value in front of one of your own blue wires.",
+   "source": "photo"
+  },
+  {
+   "key": "eq5",
+   "name": "Full Scan",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 5,
+    "count": 2
+   },
+   "timing": "your_turn",
+   "text": "During a dual cut, name a number (not yellow) and point at a teammate's entire stand. Success if any wire on it matches; the teammate cuts one matching wire without saying how many. On failure the dial advances 1 and the teammate places one info token in front of a wire of their choice.",
+   "source": "photo"
+  },
+  {
+   "key": "eq6",
+   "name": "Rewind",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 6,
+    "count": 2
+   },
+   "timing": "any_time",
+   "text": "Move the detonator dial back one step.",
+   "source": "photo"
+  },
+  {
+   "key": "eq7",
+   "name": "Recharge",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 7,
+    "count": 2
+   },
+   "timing": "any_time",
+   "text": "Pick one or two character cards whose personal item has already been used and turn them face up; each can be used once more this mission.",
+   "source": "photo"
+  },
+  {
+   "key": "eq8",
+   "name": "Sweep",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 8,
+    "count": 2
+   },
+   "timing": "any_time",
+   "text": "Call out a number from 1 to 12. Every player, you included, answers yes if they hold at least one uncut blue wire of that number. Players with two stands answer once per stand. Nobody says how many or where. Red and yellow wires never count.",
+   "source": "photo"
+  },
+  {
+   "key": "eq9",
+   "name": "Damper",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 9,
+    "count": 2
+   },
+   "timing": "start_of_your_turn",
+   "text": "Turn this card face down before you make a dual cut this turn. If that cut fails, the dial does not move, and if it lands on a red wire the bomb does not go off. A wrong non-red wire still gets its info token (number or yellow); a red one gets none.",
+   "source": "photo"
+  },
+  {
+   "key": "eq10",
+   "name": "Two-Value Probe",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 10,
+    "count": 2
+   },
+   "timing": "your_turn",
+   "text": "During a dual cut, name two values (yellow may be one of them) for a single wire. You must hold both values. If the wire is either, the cut succeeds and you cut your matching wire, so teammates also learn that you hold the other value. The two values need not be adjacent. It can be combined with the double, triple or full-scan probes.",
+   "source": "photo"
+  },
+  {
+   "key": "eq11",
+   "name": "Coffee Break",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 11,
+    "count": 2
+   },
+   "timing": "your_turn",
+   "text": "Skip your turn and choose, without discussion, who takes the next turn; play carries on clockwise from that player.",
+   "source": "photo"
+  },
+  {
+   "key": "eq12",
+   "name": "Equal Tag",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 12,
+    "count": 2
+   },
+   "timing": "any_time",
+   "text": "Place the single = marker against two neighbouring wires on your own stand that share a value. One may already be cut. Any two reds, or any two yellows, count as the same.",
+   "source": "photo"
+  },
+  {
+   "key": "eqY",
+   "name": "Hidden Compartment",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": "yellow",
+    "count": 2
+   },
+   "timing": "instant",
+   "text": "As soon as it unlocks, draw two more equipment cards and add them to this mission. They may already be unlocked if their values have been cut.",
+   "source": "photo"
+  },
+  {
+   "key": "eq22",
+   "name": "Lone Tag",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 2,
+    "count": 4
+   },
+   "timing": "any_time",
+   "text": "Place a ×1 token in front of one of your blue wires, cut or uncut. It means that value appears only once on that stand, counting cut wires.",
+   "source": "photo"
+  },
+  {
+   "key": "eq33",
+   "name": "Supply Drop",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 3,
+    "count": 4
+   },
+   "timing": "instant",
+   "text": "All equipment cards already used this mission turn face up again and can be used once more.",
+   "source": "photo"
+  },
+  {
+   "key": "eq99",
+   "name": "Express Pass",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 9,
+    "count": 4
+   },
+   "timing": "your_turn",
+   "text": "Make a solo cut of two identical wires from your hand even if other wires of that value are still uncut elsewhere.",
+   "source": "photo"
+  },
+  {
+   "key": "eq1010",
+   "name": "Vaporiser",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 10,
+    "count": 4
+   },
+   "timing": "instant",
+   "text": "Draw an info token at random from the supply and reveal its number. Every player cuts all of their remaining wires of that number.",
+   "source": "photo"
+  },
+  {
+   "key": "eq1111",
+   "name": "Hook Line",
+   "kind": "equipment",
+   "copies": 1,
+   "unlock": {
+    "value": 11,
+    "count": 4
+   },
+   "timing": "any_time",
+   "text": "Point at a teammate wire, take it without revealing it, and slot it into your hand in sorted order. Everyone sees where it came from and where it went.",
+   "source": "photo"
+  },
+  {
+   "key": "ch_base",
+   "name": "base characters (captain + 4)",
+   "kind": "character",
+   "copies": 5,
+   "text": "Each has the two-wire probe, once per job.",
+   "source": "photo"
+  },
+  {
+   "key": "ch_new1",
+   "kind": "character",
+   "copies": 1,
+   "text": "Personal tool: sweep (as card 8), any time.",
+   "source": "photo"
+  },
+  {
+   "key": "ch_new2",
+   "kind": "character",
+   "copies": 1,
+   "text": "Personal tool: handsets (as card 2), any time.",
+   "source": "photo"
+  },
+  {
+   "key": "ch_new3",
+   "kind": "character",
+   "copies": 1,
+   "text": "Personal tool: triple probe (as card 3), on your turn.",
+   "source": "photo"
+  },
+  {
+   "key": "ch_new4",
+   "kind": "character",
+   "copies": 1,
+   "text": "Personal tool: two-value probe (as card 10), on your turn.",
+   "source": "photo"
+  },
+  {
+   "key": "conA",
+   "kind": "restriction",
+   "copies": 1,
+   "text": "even values only",
+   "source": "photo"
+  },
+  {
+   "key": "conB",
+   "kind": "restriction",
+   "copies": 1,
+   "text": "odd values only",
+   "source": "photo"
+  },
+  {
+   "key": "conC",
+   "kind": "restriction",
+   "copies": 1,
+   "text": "values 1-6 only",
+   "source": "photo"
+  },
+  {
+   "key": "conD",
+   "kind": "restriction",
+   "copies": 1,
+   "text": "values 7-12 only",
+   "source": "photo"
+  },
+  {
+   "key": "conE",
+   "kind": "restriction",
+   "copies": 1,
+   "text": "values 4-9 only",
+   "source": "photo"
+  },
+  {
+   "key": "conF",
+   "kind": "restriction",
+   "copies": 1,
+   "text": "no values 4-9",
+   "source": "photo"
+  },
+  {
+   "key": "conG",
+   "kind": "restriction",
+   "copies": 1,
+   "text": "no equipment cards and no personal tool",
+   "source": "photo"
+  },
+  {
+   "key": "conH",
+   "kind": "restriction",
+   "copies": 1,
+   "text": "a failed cut by or against you places no token and no value is said; you cannot cut a wire with a token in front; the sticky note is unusable",
+   "source": "photo"
+  },
+  {
+   "key": "conI",
+   "kind": "restriction",
+   "copies": 1,
+   "text": "may not cut the right-most uncut wire on a teammate's stand",
+   "source": "photo"
+  },
+  {
+   "key": "conJ",
+   "kind": "restriction",
+   "copies": 1,
+   "text": "may not cut the left-most uncut wire on a teammate's stand",
+   "source": "photo"
+  },
+  {
+   "key": "conK",
+   "kind": "restriction",
+   "copies": 1,
+   "text": "no solo cuts",
+   "source": "photo"
+  },
+  {
+   "key": "conL",
+   "kind": "restriction",
+   "copies": 1,
+   "text": "a failed cut moves the dial 2",
+   "source": "photo"
+  },
+  {
+   "key": "challenge1",
+   "kind": "challenge",
+   "copies": 1,
+   "text": "instead of the normal action, name a teammate wire red; explode if it is not",
+   "source": "photo"
+  },
+  {
+   "key": "challenge2",
+   "kind": "challenge",
+   "copies": 1,
+   "text": "4 players in a row cut even values",
+   "source": "photo"
+  },
+  {
+   "key": "challenge3",
+   "kind": "challenge",
+   "copies": 1,
+   "text": "a stand's uncut wires form only separate pairs",
+   "source": "photo"
+  },
+  {
+   "key": "challenge4",
+   "kind": "challenge",
+   "copies": 1,
+   "text": "first 3 validation tokens sum to 18",
+   "source": "photo"
+  },
+  {
+   "key": "challenge5",
+   "kind": "challenge",
+   "copies": 1,
+   "text": "2 players in a row solo cut",
+   "source": "photo"
+  },
+  {
+   "key": "challenge6",
+   "kind": "challenge",
+   "copies": 1,
+   "text": "a stand has at least 5 uncut wires with cut neighbours",
+   "source": "photo"
+  },
+  {
+   "key": "challenge7",
+   "kind": "challenge",
+   "copies": 1,
+   "text": "3 players in a row cut consecutive values, rising or falling",
+   "source": "photo"
+  },
+  {
+   "key": "challenge8",
+   "kind": "challenge",
+   "copies": 1,
+   "text": "first 2 validation tokens match 2 number cards laid on this card",
+   "source": "photo"
+  },
+  {
+   "key": "challenge9",
+   "kind": "challenge",
+   "copies": 1,
+   "text": "a stand holds only odd uncut wires, at least 6, yellow and red ignored",
+   "source": "photo"
+  },
+  {
+   "key": "challenge10",
+   "kind": "challenge",
+   "copies": 1,
+   "text": "a stand has at least 7 wires cut with both end wires uncut",
+   "source": "photo"
+  },
+  {
+   "key": "number info tokens 1-12",
+   "kind": "component",
+   "copies": 24,
+   "text": "count taken from the pieces in the mods",
+   "source": "photo"
+  },
+  {
+   "key": "yellow info tokens",
+   "kind": "component",
+   "copies": 2,
+   "text": "count taken from the pieces in the mods",
+   "source": "photo"
+  },
+  {
+   "key": "odd tokens",
+   "kind": "component",
+   "copies": 11,
+   "text": "count taken from the pieces in the mods",
+   "source": "photo"
+  },
+  {
+   "key": "even tokens",
+   "kind": "component",
+   "copies": 11,
+   "text": "count taken from the pieces in the mods",
+   "source": "photo"
+  },
+  {
+   "key": "unsorted X tokens",
+   "kind": "component",
+   "copies": 5,
+   "text": "count taken from the pieces in the mods",
+   "source": "photo"
+  },
+  {
+   "key": "count x1",
+   "kind": "component",
+   "copies": 8,
+   "text": "count taken from the pieces in the mods",
+   "source": "photo"
+  },
+  {
+   "key": "count x2",
+   "kind": "component",
+   "copies": 8,
+   "text": "count taken from the pieces in the mods",
+   "source": "photo"
+  },
+  {
+   "key": "count x3",
+   "kind": "component",
+   "copies": 5,
+   "text": "count taken from the pieces in the mods",
+   "source": "photo"
+  },
+  {
+   "key": "oxygen tokens",
+   "kind": "component",
+   "copies": 32,
+   "text": "count taken from the pieces in the mods",
+   "source": "photo"
+  },
+  {
+   "key": "number cards",
+   "kind": "component",
+   "copies": 12,
+   "text": "count taken from the pieces in the mods",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "timed audio scripts of jobs 19, 30, 42, 54, 66 (recordings not fetched)",
+  "bunker floor layout not re-checked",
+  "job 18: chosen player holds no such wire",
+  "job 15: which face-down card turns up",
+  "job 24: token on a failed cut against a yellow",
+  "jobs 38/56/64: exact procedure for cutting your own unseen wire",
+  "job 48: a red among the 3 pointed wires",
+  "job 52: sticky note"
+ ]
+}

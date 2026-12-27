@@ -159,7 +159,7 @@ function clockTick(){if(!clockRunning()){UI.clockAcc=0;sndLoop('clock_loop',fals
 const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function togglePause(){if(isClient()){toast('Only the host can pause the job.');return}UI.pause=!UI.pause;try{if(TOLD.on)speechSynthesis[UI.pause?'pause':'resume']()}catch(e){}if(!UI.pause){clearTimeout(UI.aiT);UI.aiT=null}toast(UI.pause?'Paused: the clock and the computer crew wait.':'Play resumes.');refresh()}
 // ---------- music mood ----------
-function audioMood(V){if(!G||G.over)return;const c=timedJob()?clockLeft(V):null;const low=(G.dial!=null&&G.dial<=1)||(G.ms.rf&&G.ms.rf.at>=10)||(c&&c.real<30);musicMood(low?'tension':'main')}
+function audioMood(V){if(!G||G.over)return;const c=timedJob()?clockLeft(V):null;const low=(G.dial!=null&&G.dial<=1)||(G.ms.rf&&G.ms.rf.at>=11)||(c&&c.real<30);musicMood(low?'tension':'main')}
 function tid(u){return 'g'+(UI.gameN||0)+'u'+u}
 function uOf(id){const m=/u(\d+)$/.exec(String(id));return m?+m[1]:null}
 // what the crew changed stays ringed in the actor's colour until my own next move
@@ -282,7 +282,7 @@ function jobState(V){const ms=V.ms,o=[];const N=s=>nm(s);
   if(ms.challenges)o.push('Dares: '+ms.challenges.cards.map(c=>`${CHALLENGES[c.id].n}${c.dead?' (cannot be met)':''}`).join('; ')+(ms.challenges.done.length?`. Met: ${ms.challenges.done.length}`:'')+'.');
   if(ms.robotLine)o.push(`Robot on ${ms.robotLine.line[ms.robotLine.at]} in the line ${ms.robotLine.line.join(' ')}.`);
   if(ms.meteor)o.push(`Meteor values: ${ms.meteor.vals.map(v=>v+(G.fin[v]?' ✓':'')).join(', ')}.`);
-  if(ms.hotPotato)o.push('Cards: '+ms.hotPotato.cards.map((c,i)=>`${N(i)} ${c.map(x=>x.v).join('/')}`).join('; ')+'.');
+  if(ms.hotPotato)o.push('Cards: '+ms.hotPotato.cards.map((c,i)=>`${N(i)} ${c.map(x=>x.up?x.v:x.v+' (down)').join('/')}`).join('; ')+'.');
   if(ms.bunker){const b=ms.bunker;o.push(`Bunker ${b.f?'basement':'ground floor'}, crew on row ${b.r+1} column ${b.c+1}. Goal: ${b.goal}. Sides: up ${b.sides.U}, right ${b.sides.R}, down ${b.sides.D}, left ${b.sides.L}.`)}
   o.push(...xNow(V));
   if(V.robot)o.push(`The robot holds ${V.robot.n} wire${V.robot.n===1?'':'s'}.`);

@@ -161,7 +161,7 @@
    "equipment": {
     "count": "players",
     "exclude": [
-     "eq2",
+     "eq11",
      "eq12"
     ]
    },
@@ -180,7 +180,7 @@
      "kind": "forced_reveal_red_at_turn_start"
     }
    ],
-   "rules": "Blue 1-10 (40 tiles) plus 1 red drawn from 1.5-9.5. Pointing at a red in a cut ends the mission at once. A player whose remaining wires are all red must reveal them at the start of their turn, and takes no further part. Equipment is introduced: one random card per player, but cards 2 and 12 are put back and replaced. A card unlocks when 2 wires of its value are cut, and works once.",
+   "rules": "Blue 1-10 (40 tiles) plus 1 red drawn from 1.5-9.5. Pointing at a red in a cut ends the mission at once. A player whose remaining wires are all red must reveal them at the start of their turn, and takes no further part. Equipment is introduced: one random card per player, but cards 11 and 12 are put back and replaced. A card unlocks when 2 wires of its value are cut, and works once.",
    "gaps": [],
    "documentation": "full",
    "sources": [
@@ -789,7 +789,7 @@
      "required": 2
     }
    ],
-   "rules": "Put one face-up Number card over each equipment card in play, leaving the equipment value visible. An equipment card unlocks only after 2 wires of its own value AND 2 wires of the covering Number card value are cut. When a pair matching a covering Number card is cut, discard that Number card. One pair may satisfy both an equipment card and a Number card (FAQ).",
+   "rules": "Put one face-up Number card over each equipment card in play, leaving the equipment value visible. An equipment card unlocks only after 2 wires of its own value AND 2 wires of the covering Number card value are cut. When a pair matching a covering Number card is cut, discard that Number card. One pair may satisfy both an equipment card and a Number card (FAQ). Cards added by the yellow-unlocked card get a number card too.",
    "gaps": [],
    "documentation": "full",
    "sources": [
@@ -2871,7 +2871,7 @@
      "type": "count_on_stand"
     }
    ],
-   "rules": "Count tokens (×1/×2/×3) replace info tokens everywhere, as in mission 24; the opening token is a count token too. With the sticky note a token may go on a cut wire. With 2 players the Captain places no opening token.",
+   "rules": "Count tokens (×1/×2/×3) replace info tokens everywhere, as in mission 24; Count and even/odd tokens alternate by seat from the captain (who counts), the opening token included. With the sticky note a token may go on a cut wire. With 2 players the Captain places no opening token.",
    "gaps": [],
    "documentation": "full",
    "sources": [
@@ -3448,7 +3448,7 @@
      }
     }
    ],
-   "rules": "Lay all 12 Number cards face up. To cut, pick 2 available Number cards and add or subtract them to get the value you must cut (for example 3+9 = 12, or 10-3 = 7), then discard both. When none are left, lay all 12 out again. If you cannot, or do not want to, play, the dial advances 1. Card 10 is replaced; no two-value-probe character.",
+   "rules": "Lay all 12 Number cards face up. To cut, pick 2 available Number cards and add or subtract them to get the value you must cut (for example 3+9 = 12, or 10-3 = 7), then discard both. When none are left, lay all 12 out again. If you cannot, or do not want to, play, the dial advances 1 and you discard 2 Number cards of your choice. Card 10 is replaced; no two-value-probe character.",
    "gaps": [
     "Whether the result must be 1-12 (presumably yes); whether yellow can ever be cut (presumably via a solo cut or with no cards); whether the cards are discarded on a failed cut (presumably yes); with an odd count of 1 card left, presumably refresh."
    ],
@@ -3925,7 +3925,7 @@
      }
     }
    ],
-   "rules": "No detonator dial; the robot replaces it. Put it just before space 1 of the track. At the end of each turn it moves: +1 after a successful cut, -1 after a successful cut whose value equals the space it is on, +2 after a failed cut. If it reaches 12, the bomb explodes. Cards 6 and 9 are replaced.",
+   "rules": "No detonator dial; the robot replaces it. Put it just before space 1 of the track. At the end of each turn it moves: +1 after a successful cut, -1 after a successful cut whose value equals the space it is on, +2 after a failed cut. If it goes past space 12, the bomb explodes. Cards 6 and 9 are replaced.",
    "gaps": [
     "Movement after Reveal Reds or a skipped turn (assume none).",
     "Whether anything else that would advance the dial (constraint L, etc.) moves the robot (assume +1 per step)."
@@ -4423,7 +4423,7 @@
      }
     }
    ],
-   "rules": "Lay the 12 Number cards face up in a random line. Stand the robot on card 7, facing the longer side. To cut: (1) leave the robot where it is, or move it forward (never back) to a Number card matching a value in your hand; (2) cut using the value the robot is on; (3) turn the robot around or leave it facing the same way. If no cut is possible with the values under or ahead of the robot, skip your turn, the dial advances 1, and turn the robot around. When a value is finished, turn its card face down. The coffee break (11) skips a whole turn. Card 10 is replaced; no two-value-probe character.",
+   "rules": "Lay the 12 Number cards face up in a random line. Stand the robot on card 7, facing the longer side. To cut: (1) leave the robot where it is, or move it forward (never back) to a Number card matching a value in your hand; (2) cut using the value the robot is on; (3) turn the robot around or leave it facing the same way. If no cut is possible with the values under or ahead of the robot, turn the robot around, advance the dial 1, then still take your turn. When a value is finished, turn its card face down. The coffee break (11) skips a whole turn. Card 10 is replaced; no two-value-probe character.",
    "gaps": [
     "Whether the robot may stop on, or pass over, face-down (finished) cards (presumably pass over, not stop).",
     "Yellow wires cannot be cut here (there are none)."
@@ -4875,7 +4875,7 @@
      "end_of_turn": "give_one_card_to_teammate"
     }
    ],
-   "rules": "Deal all 12 Number cards out as evenly as possible, face up in front of the players (with 5 players the Captain and their left neighbour get 3, the others 2). Every cut you attempt must be of a value matching one of your Number cards. If you hold no wire matching any of your cards, skip your turn and the dial advances 1. At the end of every turn the active player gives one of their Number cards to a teammate of their choice. When a value is finished, turn its card face down (face-down cards stay but are never given). The coffee break (11) just lets you skip. Card 10 is replaced; no two-value-probe character. Not playable with 2 players.",
+   "rules": "Deal all 12 Number cards out as evenly as possible, face up in front of the players (with 5 players the Captain and their left neighbour get 3, the others 2). Every cut you attempt must be of a value matching one of your Number cards. If you hold no wire matching any of your cards, skip your turn and the dial advances 1. At the end of every turn the active player gives one of their Number cards to a teammate of their choice. When a value is finished, turn its card face down (face-down cards may still be given). The coffee break (11) just lets you skip. Card 10 is replaced; no two-value-probe character. Not playable with 2 players.",
    "gaps": [
     "Whether face-down cards may be given (\"faceup = numbers you can give\" implies only face-up ones may be)."
    ],

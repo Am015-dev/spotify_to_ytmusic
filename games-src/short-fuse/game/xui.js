@@ -1,9 +1,11 @@
 // ===================== xui.js: the add-on boxes on the page (switches, their jobs, their pieces) =====================
-// The extra jobs (67-71) are open in the job list until switched off under "More"; the upright kit has an open row and stays off until picked.
+// The extra jobs (67-71) and the upright kit are switched off (X_NOTYET).
 const X_KEY='sf_boxes2';   // a new key: everybody starts with the extra jobs open once, whatever the old default stored
 const xAll=()=>Object.fromEntries(XBOX.filter(b=>b.jobs).map(b=>[b.id,1]));
 function xGet(){if(!UI.x)UI.x=lsGet(X_KEY,null)||Object.assign(xAll(),lsGet('sf_boxes',{}).x5?{x5:lsGet('sf_boxes',{}).x5}:{});return UI.x}
-function xOn(id){return !!xGet()[id]}
+// only printed content may be played: the extra jobs and the upright kit are not checked against printed cards, so they are off
+const X_NOTYET=true;
+function xOn(id){return !X_NOTYET&&!!xGet()[id]}
 // a rules page is there while its box is on, or while the job on the table came from it (the upright kit: only as that job was dealt)
 function xBook(id){const g=UI.started&&G&&!G.over&&$('#start').hidden?G:null,b=XBOX.find(q=>q.id===id);return b.lv&&g?!!g.up:xOn(id)||!!g&&b.jobs.includes(g.mission)}
 function jobList(){const o=[];for(let n=1;n<=66;n++)o.push(n);for(const b of XBOX)if(b.jobs&&xOn(b.id))o.push(...b.jobs);return o}

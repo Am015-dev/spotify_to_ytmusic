@@ -1,6 +1,6 @@
 // ===================== boxpage.js: "Boxes and cards" (shell/gx-boxes.js): every box, its pieces and every card =====================
 // Ids come from the game's own tables, so each count is a real count; book = the printed number (../coverage.json).
-// The switches are the start page's own (xGet, key sf_boxes2). The kit jobs (x5) and the big crowd job (x4) are said as missing.
+// The switches are the start page's own (xGet, key sf_boxes2). Every other box (x1-x5) is named as not in the game yet.
 const BXP=(()=>{
   const job=n=>'j:'+n,jobs=b=>XBOX.find(x=>x.id===b).jobs.map(job);
   const g=(k,l,ids,extra,note)=>({k,l,ids,extra,note});
@@ -20,13 +20,8 @@ const BXP=(()=>{
   const B=[
     box('base','The base game','Wires, gear, crew and jobs 1 to 66.',null,129,base,{tilesN:nW(['b','r','y']),tiles:tiles(['b','r','y']),
       p:`Also in the box: the board with its fuse dial, five wire stands, info, validation, red and yellow markers, the equal and not-equal tags, the robot and hero standees and three rule stickers. The rule book is our own rules pages. The five sound jobs are told in our own words. Unsorted-wire, even/odd, count and oxygen tokens work in the game; their printed number is not known. Five sealed surprise boxes and eight bags are packing only: their cards arrive by job number.`}),
-    box('x1','Marked reds',x('x1').tx,['x1'],1,()=>[g('j','Job cards',jobs('x1'))],{what:'job card',p:'It uses only base box pieces.'}),
-    box('x2','Pencil sheets',x('x2').tx,['x2'],3,()=>[g('j','Job cards',jobs('x2')),g('sh','Pencil sheets',Object.keys(SHEETS).map(k=>'sh:'+k),true,'Our own grids with the printed counts.')],{what:'job cards',p:'The pencil is yours: you tap the boxes on the screen.'}),
-    box('x3','Two hearts',x('x3').tx,['x3'],1,()=>[g('j','Job cards',jobs('x3'))],{what:'job card',p:'Also two heart-shaped position tokens.'}),
-    box('x4','Big crowd job','A print-and-play job for 12 to 30 people.',null,48,()=>[],{say:'missing: 0 of 48 pieces',inL:'missing',inT:'not in the game',
-      p:'Missing: instruction sheets, job cards, value fuse cards, two-value wire cards, a shared dial and markers. It needs several tables and a coordinator; this game seats five.'}),
-    box('x5',x('x5').nm,'Wires stand up; two end wires can join. Its jobs are missing.',['x5'],11,()=>[],{say:`0 of 11 job cards, ${nW(['b','r','y','e'])} of 72 wire tiles`,tilesN:nW(['b','r','y','e']),tiles:tiles(['b','r','y','e']),
-      p:'Missing: the 11 kit job cards are sealed and their rules are not public, so this box is not finished. Its booklet and score sheet go with them (the start page ticks jobs you win), and the page deals, so there are no draw bags. Pick upright wires, end wires or live ends under More on the start page.'})];
+    ...[['x1','Marked reds',1],['x2','Pencil sheets',3],['x3','Two hearts',1],['x4','Big crowd job',48],['x5','Upright kit',11]].map(([b,n,c])=>box(b,n,'Not in the game yet.',null,c,()=>[],
+      {say:'Not in the game yet',inL:'not yet',inT:'not in the game yet'}))];
   // ---- one card
   const face=(cls,h)=>`<span class="bxf ${cls}">${h}</span>`;
   const pic=id=>typeof SF_ART!=='undefined'&&SF_ART[id]?`<img src="${SF_ART[id]}" alt="">`:'';

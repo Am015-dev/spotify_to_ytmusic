@@ -151,7 +151,7 @@ function pAt(Z,st,k,code){const key=st+':'+k;if(Z.M.known[key]!=null)return Z.M.
 function pJoint(Z,cells,fn){if(!Z.samples.length)return 0;let n=0;for(const s of Z.samples){const vals=cells.map(([st,k])=>{const key=st+':'+k;return Z.M.known[key]!=null?Z.M.known[key]:s[Z.M.ref[key]]});if(fn(vals))n++}const p=n/Z.samples.length;return Z.exact?p:Math.min(p,.85)}
 // ---------- scoring helpers ----------
 const BOOM=1000;
-function fuseLeft(K){if(K.dial!=null)return K.dial;if(K.ms.robotFuse)return Math.max(1,Math.floor((12-K.ms.robotFuse.at)/2));return 9}
+function fuseLeft(K){if(K.dial!=null)return K.dial;if(K.ms.robotFuse)return Math.max(1,Math.floor((13-K.ms.robotFuse.at)/2));return 9}
 function missSteps(K){let s=1;const me=K.seats[K.seat];const cons=[me.con&&me.con!=='?'&&!me.conDown?me.con:null,K.ms.globCon&&K.ms.globCon.con].filter(Boolean);if(cons.includes('L'))s=2;return s}
 function missCost(K,extra){if(K.tfx.damper)return 0;const me=K.seats[K.seat];if(K.ms.rookie&&me.role==='rookie')return BOOM;if(K.rules.includes('butterfingers')&&K.seat===K.captain)return BOOM;
   const f=fuseLeft(K)-(missSteps(K)+(extra||0));if(K.ms.robotFuse)return f<=0?BOOM:1.5+4/(f+.5);if(f<=0)return BOOM;return (1.2+4/(f+.5))*1.6}
@@ -178,7 +178,7 @@ function bonusFor(K,v,n){let b=typeof xBonus==='function'?xBonus(K,v,n):0;const 
 function noisy(L,rnd){return (rnd()-.5)*2*L.noise}
 // ---------- team-level helpers (everything from K and the sampled deals) ----------
 // the price of burning one fuse step now (skips, passes, a crewmate's flipped wire)
-function stepCost(K,n){if(K.ms.robotFuse){const f=Math.floor((12-K.ms.robotFuse.at-(n||1))/2);return f<=0?BOOM:1.5+4/(f+.5)}const f=fuseLeft(K)-(n||1);return f<=0?BOOM:1.2+4/(f+.5)}
+function stepCost(K,n){if(K.ms.robotFuse){const f=Math.floor((13-K.ms.robotFuse.at-(n||1))/2);return f<=0?BOOM:1.5+4/(f+.5)}const f=fuseLeft(K)-(n||1);return f<=0?BOOM:1.2+4/(f+.5)}
 // crewmates in turn order after seat s (only those who still hold wires)
 function seatsAfter(K,s){const p=K.seats[s].pos;const o=[];for(let k=1;k<K.np;k++){const q=K.seats.find(x=>x.pos===(p+k)%K.np);if(q&&q.nUncut)o.push(q.i)}return o}
 // per sampled deal, a bitmask per seat of the values (codes) that seat holds uncut (flipped wires excluded: their owner cannot name them)
@@ -384,6 +384,7 @@ function aiAnswer(K,rnd,L){rnd=rnd||mkRng(kHash(K));L=L||AILV[K.seats[K.seat].lv
   // (proposed engine question, 61: trade a blocking restriction at the start of the turn)
   case 'blockedSwap':return L.think>=1&&stepCost(K)<BOOM&&O.length>1?1:0;
   case 'bkMove':return pick(d=>bunkerOptScore(K,d)+rnd()*.01);
+  case 'mathDrop':return pick(d=>(K.fin[d.v]?2:0)-Math.abs(d.v-6.5)/12);   // throw away what is least useful
   case 'robotTurn':{const s=K.ms.robotLine;let ahead=0,behind=0;s.line.forEach((v,p)=>{if(K.fin[v])return;if((p-s.at)*s.dir>0)ahead+=held[v]||0;else if(p!==s.at)behind+=held[v]||0});return behind>ahead?1:0}
   default:return 0}}
 function pickBy(O,f){let bi=0,bv=-1e9;O.forEach((o,i)=>{const v=f(o.d,i);if(v>bv){bv=v;bi=i}});return bi}

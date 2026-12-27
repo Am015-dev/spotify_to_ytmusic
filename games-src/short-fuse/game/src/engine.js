@@ -158,8 +158,10 @@ function tokFromSupply(v){const k=v==='Y'?'Y':v;if(G.tokSup[k]>0){G.tokSup[k]--;
 function returnTok(t){if(t.sp)return;if(t.t==='n'||t.t==='f')G.tokSup[t.v==='Y'?'Y':t.v]++;else if(t.t==='y')G.tokSup.Y++}
 function mkTok(kind,v){const o={t:kind,v};if(kind==='n'||kind==='y'||kind==='f'){if(!tokFromSupply(kind==='y'?'Y':v)){o.sp=1;if(G.ms.redm)lg(`No ${VN(v)} token is left: the number is only said out loud.`)}}return o}
 function countOnStand(si,v){return G.st[si].w.filter(x=>cv(x.id)===v).length}
+// job 40 ('alt'): count and even/odd tokens alternate by seat, the foreman counts
+function famOf(seat){return G.tokFam!=='alt'?G.tokFam:clockFrom(G.captain).indexOf(seat)%2?'par':'cnt'}
 // the token a wire gets for showing its value, in this job's token family
-function trueTok(si,sl,called){const v=cv(sl.id);const fam=G.tokFam;if(v==='E')return {t:'w',v:'E'};   // no token: its owner only says what it is
+function trueTok(si,sl,called){const v=cv(sl.id);const fam=famOf(ownerOf(si));if(v==='E')return {t:'w',v:'E'};   // no token: its owner only says what it is
   if(fam==='none')return null;
   if(fam==='false'||(SP(ownerOf(si)).role==='liar'&&hasRule(G.mission,'liar')))return called!=null&&called!==v?mkTok('f',called):null;
   if(fam==='par'){if(v==='Y')return mkTok('y','Y');return {t:'p',v:v%2===0?'e':'o'}}
@@ -243,7 +245,7 @@ function checkUnlocks(){for(const e of G.eq){if(e.cover!=null&&cutCount(e.cover)
     if(e.st!=='locked'||e.down)continue;const E=EQUIP[e.id];if(e.cover!=null)continue;if(cutCount(E.v)>=E.need){unlockEq(e)}}}
 function unlockEq(e){e.st='ready';e.down=0;const E=EQUIP[e.id];lg(`${E.n} is unlocked.`,'good');if(E.timing==='instant')now('instant',{id:e.id})}
 AG.instant=d=>{const e=G.eq.find(x=>x.id===d.id&&x.st==='ready');if(!e)return;e.st='used';G.stats.eqUse++;const k=EQUIP[d.id].kind;
-  if(k==='more'){const add=G.eqPool.splice(0,2);lg(`Hidden Compartment: ${add.length} more equipment card${add.length===1?'':'s'} join the job.`,'good');for(const id of add)G.eq.push({id,st:'locked',down:0,cover:null,perm:0});checkUnlocks()}
+  if(k==='more'){const add=G.eqPool.splice(0,2);lg(`Hidden Compartment: ${add.length} more equipment card${add.length===1?'':'s'} join the job.`,'good');for(const id of add)G.eq.push({id,st:'locked',down:0,cover:G.ms.coverDeck?G.ms.coverDeck.shift():null,perm:0});checkUnlocks()}
   else if(k==='refresh'){let n=0;for(const x of G.eq)if(x.st==='used'&&x!==e){x.st='ready';n++}lg(`Supply Drop: ${n} used card${n===1?'':'s'} work again.`,'good')}
   else if(k==='vapor'){vaporise()}};
 function vaporise(){const bag=[];for(const k in G.tokSup)if(k!=='Y')for(let i=0;i<G.tokSup[k];i++)bag.push(+k);shuffle(bag);
@@ -378,7 +380,7 @@ function eqMoves(seat){const o=[];if(G.phase!=='turn'||G.q||G.over)return o;
     switch(id){
     case 'eq1':case 'eq12':for(const si of standsOf(seat)){const w=G.st[si].w;for(let k=0;k+1<w.length;k++)o.push({a:'eq',id,s:si,k})}break;
     case 'eq2':for(const x of mine)if(!x.sl.cut)for(const q of G.seats)if(q.i!==seat&&hasWires(q.i))o.push({a:'eq',id,s:x.s,k:x.k,to:q.i});break;
-    case 'eq4':for(const x of ownBlue(seat,G.tokFam==='cnt'))o.push(G.tokFam==='false'?{a:'eq',id,s:x.s,k:x.k,fv:cv(x.sl.id)%12+1}:{a:'eq',id,s:x.s,k:x.k});break;
+    case 'eq4':for(const x of ownBlue(seat,famOf(seat)==='cnt'))o.push(G.tokFam==='false'?{a:'eq',id,s:x.s,k:x.k,fv:cv(x.sl.id)%12+1}:{a:'eq',id,s:x.s,k:x.k});break;
     case 'eq6':if(G.dial!=null&&G.dial<DIAL_MAX)o.push({a:'eq',id});break;
     case 'eq7':{const used=G.seats.filter(q=>q.chUsed&&q.ch).map(q=>q.i);for(const a of used)o.push({a:'eq',id,who:[a]});for(let a=0;a<used.length;a++)for(let b=a+1;b<used.length;b++)o.push({a:'eq',id,who:[used[a],used[b]]});break}
     case 'eq8':for(const v of NUMS)o.push({a:'eq',id,v});break;
@@ -423,7 +425,7 @@ function legalEq(seat,m){if(!EQUIP[m.id])return 'unknown card';if(!eqOK(seat,m.i
     if(a.flip||b.flip||a.x||b.x)return 'equipment cannot touch that wire';if(G.marks.some(x=>x.t===(m.id==='eq1'?'neq':'eq')))return 'the tag is already placed';
     const eq=sameVal(a.id,b.id);if(m.id==='eq1'&&eq)return 'those two are equal';if(m.id==='eq12'&&!eq)return 'those two are not equal';return ''}
   case 'eq2':return legalSwap(seat,m.s,m.k,m.to);
-  case 'eq4':{const a=ownSlot(seat,m.s,m.k);if(!a)return 'pick one of your own wires';if(a.flip||a.x)return 'equipment cannot touch that wire';if(WIRES[a.id].c!=='b'||isRed(a.id))return 'only a blue wire';if(a.cut&&G.tokFam!=='cnt')return 'only an uncut wire';
+  case 'eq4':{const a=ownSlot(seat,m.s,m.k);if(!a)return 'pick one of your own wires';if(a.flip||a.x)return 'equipment cannot touch that wire';if(WIRES[a.id].c!=='b'||isRed(a.id))return 'only a blue wire';if(a.cut&&famOf(seat)!=='cnt')return 'only an uncut wire';
     if(G.tokFam==='false'&&(!NUMS.includes(m.fv)||m.fv===cv(a.id)))return 'name a value the wire is NOT';return ''}
   case 'eq6':return G.dial!=null&&G.dial<DIAL_MAX?'':'the fuse cannot turn back further';
   case 'eq7':{if(!Array.isArray(m.who)||!m.who.length||m.who.length>2||new Set(m.who).size!==m.who.length)return 'pick one or two crew';return m.who.every(i=>SP(i)&&SP(i).chUsed&&SP(i).ch)?'':'pick crew whose tool is spent'}
@@ -461,7 +463,7 @@ function insertSlot(si,sl){if(G.ms.redm)G.ms.redm.moved=1;const w=G.st[si].w;let
 function startSwap(seat,s,k,to){const give=G.st[s].w[k];const opts=uncutOf(to).filter(x=>!x.sl.x&&!x.sl.flip).map(x=>({l:`Give stand ${x.s+1} slot ${x.k+1}`,h:'swapBack',d:{seat,to,gu:give.u,ru:x.sl.u}}));
   ask(to,'swapPick',`${SP(seat).nm} offers a wire trade: pick one of yours to hand over`,opts)}
 QH.swapBack=d=>{const g=findU(d.gu),r=findU(d.ru);const gs=g.s,rs=r.s;G.st[gs].w.splice(g.k,1);const r2=findU(d.ru);G.st[r2.s].w.splice(r2.k,1);
-  if(G.tokFam==='cnt'){g.sl.tok=[];r.sl.tok=[]}
+  if(G.tokFam==='cnt'||G.tokFam==='alt')for(const x of [g.sl,r.sl])x.tok=x.tok.filter(t=>t.t!=='c')
   const k1=insertSlot(rs,g.sl),k2=insertSlot(gs,r.sl);G.marks=G.marks.filter(x=>![g.sl.u,r.sl.u].includes(x.a)&&![g.sl.u,r.sl.u].includes(x.b));
   dropStaleAnn(gs);dropStaleAnn(rs);lg(`${SP(d.seat).nm} and ${SP(d.to).nm} trade wires: in at stand ${rs+1} slot ${k1+1} and stand ${gs+1} slot ${k2+1}.`)};
 // ===================== mission rule handlers =====================
@@ -511,7 +513,7 @@ RH.timer={setup(r){const M=MISSIONS[G.mission];const lim=r.script==='m19'?SCRIPT
 // ---------- 11: a blue value that behaves as red ----------
 RH.fakeRed={setup(){lg(`Number card ${G.ms.fakeRed}: every blue ${G.ms.fakeRed} counts as red.`)},pub(){return {v:G.ms.fakeRed}}};
 // ---------- 12: covering number cards ----------
-RH.eqCover={setup(){const d=shuffle(NUMS.slice());G.eq.forEach((e,i)=>e.cover=d[i])},pub(){return {covers:G.eq.map(e=>e.cover)}}};
+RH.eqCover={setup(){const d=shuffle(NUMS.slice());G.eq.forEach((e,i)=>e.cover=d[i]);G.ms.coverDeck=d.slice(G.eq.length)},pub(){return {covers:G.eq.map(e=>e.cover)}}};
 // ---------- 13: the three reds go together ----------
 function holdsColour(seat,v){return uncutOf(seat).some(x=>!x.sl.flip&&cv(x.sl.id)===v)}
 RH.redTriple={noReveal(){return true},forcedStart(r,seat){const u=uncutOf(seat);if(u.length&&u.every(x=>isRed(x.sl.id)))G.tfx.force='red3'},
@@ -747,14 +749,18 @@ RH.sevens={name(r,seat,v){return v===7?'the 7s go last, all four at once':''},
 // the default pair keeps the most useful cards: it spends cards whose own value is already finished, then the ones least needed
 function mathPair(v){const u=G.ms.mt.up;let best=null,bs=1e9;const cost=x=>(G.fin[x]?0:2)+Math.abs(x-6.5)/12;
   for(let i=0;i<u.length;i++)for(let j=0;j<u.length;j++){if(i===j)continue;let p=null;if(u[i]+u[j]===v&&i<j)p=[u[i],u[j],'+'];else if(u[i]-u[j]===v)p=[u[i],u[j],'-'];if(!p)continue;const sc=cost(p[0])+cost(p[1]);if(sc<bs){bs=sc;best=p}}return best}
+// a passed turn: burn a step, then the passer throws away two number cards of their choice
+function mathSkip(seat,why){G.tfx.acted=1;G.tfx.skipped=1;G.hist.push({seat,kind:'skip',turn:G.turn});lg(`${SP(seat).nm} ${why}.`);advance(1,'no sum played');if(!G.over){G.step='end';schedEnd();now('mathDrop',{seat,left:2})}}
+AG.mathDrop=d=>{ask(d.seat,'mathDrop',`Discard a number card (${d.left} to go)`,G.ms.mt.up.map(v=>({l:`Discard ${v}`,h:'mathDrop',d:{seat:d.seat,v,left:d.left}})))};
+QH.mathDrop=d=>{const u=G.ms.mt.up;u.splice(u.indexOf(d.v),1);lg(`${SP(d.seat).nm} discards card ${d.v}.`);if(!u.length){G.ms.mt.up=NUMS.slice();lg('The number cards are laid out again.')}if(d.left>1)now('mathDrop',{seat:d.seat,left:d.left-1})};
 RH.math={setup(){G.ms.mt={up:NUMS.slice()}},
   dualParams(r,seat,m){if(m.a!=='dual'&&m.a!=='solo')return null;if(m.v==='Y')return false;const p=mathPair(m.v);return p?{calc:p}:false},
   legalCut(r,seat,m){if(m.a!=='dual'&&m.a!=='solo')return '';const c=m.calc;const u=G.ms.mt.up;if(!Array.isArray(c)||c.length!==3)return 'pick two number cards to make the value';const [a,b,op]=c;
     if(a===b&&u.filter(x=>x===a).length<2||!u.includes(a)||!u.includes(b))return 'those cards are not available';const res=op==='+'?a+b:op==='-'?a-b:null;return res===m.v?'':'the cards do not make that value'},
   pay(r,seat,v,m){const u=G.ms.mt.up;u.splice(u.indexOf(m.calc[0]),1);u.splice(u.indexOf(m.calc[1]),1);lg(`${SP(seat).nm} uses ${m.calc[0]} ${m.calc[2]} ${m.calc[1]} = ${v}.`);if(u.length<2){G.ms.mt.up=NUMS.slice();lg('The number cards are laid out again.')}},
   moves(){return [{a:'pass',pass:1}]},acts:['pass'],legalX(r,m,seat){return G.step==='act'&&seat===G.actor&&!G.tfx.acted?'':'not now'},
-  doX(r,m,seat){G.tfx.acted=1;G.hist.push({seat,kind:'skip',turn:G.turn});lg(`${SP(seat).nm} cannot or will not play.`);advance(1,'no sum played');if(!G.over){G.step='end';schedEnd()}},
-  stuck(r,seat){skipTurn('no card pair makes a value they hold',1);return true},pub(){return G.ms.mt}};
+  doX(r,m,seat){mathSkip(seat,'cannot or will not play')},
+  stuck(r,seat){mathSkip(seat,'holds no value the cards can make');return true},pub(){return G.ms.mt}};
 // ---------- 48: three yellows at once ----------
 RH.yellowTrio={name(r,seat,v){return v==='Y'?'the yellows go only all three at once':''},
   moves(r,seat){return remaining('Y')>0&&(G.np>=4||holdsColour(seat,'Y'))?exampleMulti(seat,'y3',remaining('Y'),true):[]},acts:['multi'],
@@ -767,9 +773,9 @@ RH.sir={setup(){G.ms.sir={deck:shuffle(NUMS.slice()),disc:[],v:null,who:null}},
   start(r,seat){if(busy())return;const v=drawNum(G.ms.sir);if(v==null)return;G.ms.sir.disc.push(v);lg(`Boss ${SP(seat).nm} turns up ${v}.`);designate(seat,v,'sir')},
   name(r,seat,v){const s=G.ms.sir;return s.v!=null&&seat===s.who&&v!==s.v?`you must cut ${s.v}`:''},end(){G.ms.sir.v=null;G.ms.sir.who=null},pub(){return {v:G.ms.sir.v,who:G.ms.sir.who}}};
 // ---------- 53: the robot is the fuse ----------
-RH.robotFuse={setup(){G.ms.rf={at:0}},dialAdv(r,n,ctx){if(ctx.miss){G.tfx.rfMiss=1;return true}G.ms.rf.at+=n;lg(`The robot lurches ${n} space${n>1?'s':''} forward (${G.ms.rf.at}).`,'bad');if(G.ms.rf.at>=12)explode('the robot reached 12');return true},
+RH.robotFuse={setup(){G.ms.rf={at:0}},dialAdv(r,n,ctx){if(ctx.miss){G.tfx.rfMiss=1;return true}G.ms.rf.at+=n;lg(`The robot lurches ${n} space${n>1?'s':''} forward (${G.ms.rf.at}).`,'bad');if(G.ms.rf.at>12)explode('the robot passed space 12');return true},
   cut(r,ev){if(ev.kind!=='mass'&&ev.kind!=='reveal'){G.tfx.cutOk=1;G.tfx.cutV=ev.v}},
-  end(){const f=G.ms.rf;let d=0;if(G.tfx.rfMiss)d=2;else if(G.tfx.cutOk)d=G.tfx.cutV===f.at?-1:1;if(!d)return;f.at=Math.max(0,f.at+d);lg(`The robot moves to ${f.at}.`,d>0?'bad':'good');if(f.at>=12)explode('the robot reached 12')},
+  end(){const f=G.ms.rf;let d=0;if(G.tfx.rfMiss)d=2;else if(G.tfx.cutOk)d=G.tfx.cutV===f.at?-1:1;if(!d)return;f.at=Math.max(0,f.at+d);lg(`The robot moves to ${f.at}.`,d>0?'bad':'good');if(f.at>12)explode('the robot passed space 12')},
   pub(){return {at:G.ms.rf.at}}};
 // ---------- 54: the red tide ----------
 RH.redTide={setup(){G.ms.rt={ei:0,limit:SCRIPTS.m54.limit}},
@@ -810,9 +816,10 @@ function checkChallenges(){if(!G.ms.chal||G.over)return;const H=G.hist.filter(h=
 RH.unlimitedDD={};
 // ---------- 59: the robot guide ----------
 RH.robotLine={setup(){const line=shuffle(NUMS.slice());const at=line.indexOf(7);G.ms.rl={line,at,dir:(11-at)>=at?1:-1,v:null}},
-  start(r,seat){if(busy())return;const s=G.ms.rl;const h=heldVals(seat);const opts=[];const ok=p=>!G.fin[s.line[p]]&&h[s.line[p]]&&!canName(seat,s.line[p],{kind:'dual'});
-    if(ok(s.at))opts.push({l:`Leave the robot on ${s.line[s.at]}`,h:'robotGo',d:{p:s.at}});for(let p=s.at+s.dir;p>=0&&p<12;p+=s.dir)if(ok(p))opts.push({l:`Move it forward to ${s.line[p]}`,h:'robotGo',d:{p}});
-    if(!opts.length){G.ann.push({k:'holdsNone',seat,vals:s.line.filter((v,p)=>(p-s.at)*s.dir>=0&&!G.fin[v]),turn:G.turn});s.dir=-s.dir;skipTurn('no value under or ahead of the robot',1);return}
+  start(r,seat){if(busy())return;const s=G.ms.rl;const h=heldVals(seat);const ok=p=>!G.fin[s.line[p]]&&h[s.line[p]]&&!canName(seat,s.line[p],{kind:'dual'});
+    const build=()=>{const o=[];if(ok(s.at))o.push({l:`Leave the robot on ${s.line[s.at]}`,h:'robotGo',d:{p:s.at}});for(let p=s.at+s.dir;p>=0&&p<12;p+=s.dir)if(ok(p))o.push({l:`Move it forward to ${s.line[p]}`,h:'robotGo',d:{p}});return o};
+    let opts=build();if(!opts.length){G.ann.push({k:'holdsNone',seat,vals:s.line.filter((v,p)=>(p-s.at)*s.dir>=0&&!G.fin[v]),turn:G.turn});s.dir=-s.dir;lg('No value under or ahead of the robot: it turns around.');
+      advance(1,'the robot turned around');if(G.over)return;opts=build();if(!opts.length){skipTurn('no value the robot can reach',0);return}}
     ask(seat,'robotGo','Robot guide: leave it or move it forward to a value you hold',opts)},
   name(r,seat,v){const s=G.ms.rl;return s.v!=null&&v!==s.v?`the robot stands on ${s.v}`:''},
   stuck(r,seat){const s=G.ms.rl;if(s.v==null)return false;s.dir=-s.dir;s.v=null;skipTurn('the robot value can no longer be cut',1);return true},
@@ -826,7 +833,7 @@ RH.meteor={setup(){G.ms.met={vals:shuffle(NUMS.slice()).slice(0,G.np)};lg(`Meteo
 RH.hotPotato={setup(){const d=shuffle(NUMS.slice());const order=clockFrom(G.captain);const per=G.np===3?[4,4,4]:G.np===4?[3,3,3,3]:[3,3,2,2,2];order.forEach((s,i)=>SP(s).cards=d.splice(0,per[i]))},
   start(r,seat){if(busy())return;const h=heldVals(seat);const up=SP(seat).cards.filter(v=>!G.fin[v]);if(!up.some(v=>h[v])){G.ann.push({k:'holdsNone',seat,vals:up,turn:G.turn});skipTurn('holds none of their card values',1)}},
   name(r,seat,v){const up=SP(seat).cards.filter(x=>!G.fin[x]);return up.includes(v)?'':'you may only cut values on your number cards'},
-  postAct(r,seat){const up=SP(seat).cards.filter(v=>!G.fin[v]);if(!up.length)return;const o=[];for(const v of up)for(const q of G.seats)if(q.i!==seat)o.push({l:`Give ${v} to ${q.nm}`,h:'potato',d:{from:seat,v,to:q.i}});ask(seat,'potato','Hand one of your number cards to a crewmate',o)},
+  postAct(r,seat){const o=[];for(const v of SP(seat).cards)for(const q of G.seats)if(q.i!==seat)o.push({l:`Give ${v}${G.fin[v]?' (face down)':''} to ${q.nm}`,h:'potato',d:{from:seat,v,to:q.i}});ask(seat,'potato','Hand one of your number cards to a crewmate',o)},
   pub(){return {cards:G.seats.map(s=>s.cards.map(v=>({v,up:!G.fin[v]})))}}};
 QH.potato=d=>{const c=SP(d.from).cards;c.splice(c.indexOf(d.v),1);SP(d.to).cards.push(d.v);lg(`${SP(d.from).nm} hands card ${d.v} to ${SP(d.to).nm}.`)};
 // ---------- 66: the bunker ----------

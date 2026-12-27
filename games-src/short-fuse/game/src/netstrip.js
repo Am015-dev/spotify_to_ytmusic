@@ -20,6 +20,7 @@ function netStrip(G0,seat){
   const e0=Object.keys(EQUIP)[0];
   for(const e of P.eq)if(e.down)e.id=e0;
   P.eqDeck=P.eqDeck.map(()=>e0);P.eqPool=P.eqPool.map(()=>e0);
+  if(P.ms.coverDeck)P.ms.coverDeck=P.ms.coverDeck.map(()=>0);   // job 12: the number cards still to come
   const blank=a=>a.map(x=>typeof x==='number'?0:typeof x==='string'?'':Array.isArray(x)?[]:x&&typeof x==='object'?{}:x);
   const scr=o=>{if(!o||typeof o!=='object')return;for(const k in o){const v=o[k];if(Array.isArray(v)&&(k==='deck'||k==='fl'||k==='box'))o[k]=blank(v);else if(v&&typeof v==='object'&&!Array.isArray(v))scr(v)}};scr(P.ms);
   if(P.ms.mr&&P.ms.mr.fd&&P.ms.mr.fd.from!==seat)P.ms.mr.fd.v=1;
