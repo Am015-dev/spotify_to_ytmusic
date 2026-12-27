@@ -109,7 +109,7 @@ function aids(kind,c){const o=[],it=k=>G.items.find(i=>i.k===k&&i.uses>0&&!i.fut
   return o}
 FN.aid=fr=>{const miss=fr.n-have(fr.kind,fr.c);if(miss<=0||G.over||fr.kind==='det'&&P(fr.c).dead)return;const o=aids(fr.kind,fr.c);if(!o.length)return;
   const w={det:`${fr.kind==='det'?P(fr.c).nm:''} must give ${fr.n} determination and has ${have('det',fr.c||0)}`,food:`We must give ${fr.n} food and have ${have('food')}`,pal:'The palisade must take a hit, and there is none left',weapon:'The weapon must drop, and it is already too low'}[fr.kind];
-  ask(fr.kind==='det'?fr.c:'team',`${w}. Use something?`,o.map(x=>Object.assign(x,{frames:x.frames.concat(fr)})).concat([{l:`No, take the ${miss>1?miss+' wounds':'wound'}`,frames:[]}]),{kind:'aid',force:1})};
+  ask(fr.kind==='det'?fr.c:'team',`${w}. Use something?`,o.map(x=>Object.assign(x,{frames:x.frames.concat(fr)})).concat([{l:`No, lose ${miss} life`,frames:[]}]),{kind:'aid',force:1})};
 FN.aidItem=fr=>{const i=G.items.find(x=>x.k===fr.it);i.uses--;lg(`Used: ${ITEMS[fr.it].n}.`,'step');if(fr.it==='pipe')gainDet(P(fr.c),2);else if(fr.it==='bottle')weapon(1);else gain('pfood',1,{});G.items=G.items.filter(x=>x.uses>0)};
 FN.aidDisc=fr=>{useDisc(G.own.findIndex(x=>x.k===fr.d&&!x.fut))};
 FN.aidBroth=fr=>{const c=P(fr.c);c.det-=3;c.used.broth=1;gain('food',1,{})};
@@ -232,7 +232,7 @@ function doOp(op,ctx){const [k,a,b,c2]=op;const who=w=>whoList(w,ctx);
   case 'coverArrows':for(let i=0;i<a;i++)push({f:'fn',k:'coverArrow',left:a-i});break;
   case 'orderTiles':push({f:'fn',k:'orderTiles',left:G.tileDeck.slice(0,3),at:0});break;
   case 'peekTiles':lg(`You scout the next island tiles: ${G.tileDeck.slice(0,3).map(n=>'#'+n+' '+tileOf(n).terr).join(', ')}.`);G.peek=G.tileDeck.slice(0,3);break;
-  case 'campTok':G.map[G.camp.pos].tok['c_'+a]=1;lg(`The camp tile now makes 1 more ${a}.`,'good');break;
+  case 'campTok':if(G.dark&&a!=='wood'){XOP.campTok(op,ctx);break}G.map[G.camp.pos].tok['c_'+a]=1;lg(`The camp tile now makes 1 more ${a}.`,'good');break;
   case 'charReroll':if(ctx.actor!=null&&ctx.actor>=0)P(ctx.actor).rr=1;break;
   case 'charRerollOff':for(const c of G.chars)c.rr=0;break;
   case 'charRerollNext':if(ctx.actor!=null&&ctx.actor>=0)P(ctx.actor).rrNext=1;break;

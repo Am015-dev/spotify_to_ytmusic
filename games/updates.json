@@ -1,6 +1,86 @@
 [
  {
   "date": "2026-12-27",
+  "game": "tidewake",
+  "title": "Deepwater Perils are back",
+  "items": [
+   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
+   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found",
+   "The gate, the wave, the whirlpool and the five cannons work as printed",
+   "Each has its own switch, under Play or Boxes and cards",
+   "Three lessons show how they work"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "nebula-aces",
+  "title": "Five more missions, and Fly works on the phone",
+  "items": [
+   "The damage decks of the huge ships hold the printed cards, with the printed number of copies",
+   "About ten upgrade cards now take the slots and do what the printed cards say",
+   "The trader cruiser is out until its damage cards are found",
+   "The trader cruiser flies, with 19 cards and its own damage deck",
+   "Titles of big ships change how much energy they hold",
+   "The opening card is readable, also with many ships",
+   "Eighteen printed missions with their own way to win, sorted by box",
+   "52 cards now do what the printed card does",
+   "A question during an attack shows its whole sentence",
+   "Four campaigns with the large ships: what you lose stays lost",
+   "Every mission has its own way to win, sorted by box",
+   "A battle with three sides and the trade route campaign are in.",
+   "The ship cards no longer cover the Fly button on the phone.",
+   "Every campaign starts, and the board no longer turns black."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "vale-of-banners",
+  "title": "Every box as printed",
+  "items": [
+   "All estates, road spaces, solo estates and steward cards are the printed ones now",
+   "Nothing made up is left, and no box is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "vinegrave",
+  "title": "Two people: no more freezing",
+  "items": [
+   "The solo story now deals the 47 printed cards; our own 23 are out",
+   "Four single cards are in, with a switch of their own",
+   "The big temple tile now costs what the printed one does",
+   "All other boxes were compared with the printed cards: no wrong effect found",
+   "Two card texts and the round calendar read better now",
+   "Thirty artifacts, twenty items and three ruins, all with the printed effects",
+   "Switch it on under Boxes and cards",
+   "It mixes with every other box",
+   "The card now also works when you play alone",
+   "You see what every card does before you copy it",
+   "You may copy nothing and only put a card on top",
+   "Play its six chapters with a second person on one screen, or with a computer partner",
+   "Send goods to each other with the message birds",
+   "Three rule mistakes in the solo story corrected",
+   "In the second story for two, using a meeting your partner kept no longer stops the game."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "ochre-horizon",
+  "title": "Every card compared",
+  "items": [
+   "Two spaces of the North Sea map were swapped; now they are as printed",
+   "All other maps and the outpost tiles were compared: no difference",
+   "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
+   "Both goals we were not sure about are right as they were"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "shipwreck-isle",
   "title": "Scouting no longer freezes the day",
   "items": [
@@ -84,28 +164,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "vinegrave",
-  "title": "The second story for two",
-  "items": [
-   "The solo story now deals the 47 printed cards; our own 23 are out",
-   "Four single cards are in, with a switch of their own",
-   "The big temple tile now costs what the printed one does",
-   "All other boxes were compared with the printed cards: no wrong effect found",
-   "Two card texts and the round calendar read better now",
-   "Thirty artifacts, twenty items and three ruins, all with the printed effects",
-   "Switch it on under Boxes and cards",
-   "It mixes with every other box",
-   "The card now also works when you play alone",
-   "You see what every card does before you copy it",
-   "You may copy nothing and only put a card on top",
-   "Play its six chapters with a second person on one screen, or with a computer partner",
-   "Send goods to each other with the message birds",
-   "Three rule mistakes in the solo story corrected"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "hollowbough",
   "title": "Two against the spider",
   "items": [
@@ -124,25 +182,6 @@
    "Play against Dame Gossamer with a second person on one screen, or with the computer",
    "She plays with every box you switch on",
    "To win you need more points than she has"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "nebula-aces",
-  "title": "38 new missions",
-  "items": [
-   "The damage decks of the huge ships hold the printed cards, with the printed number of copies",
-   "About ten upgrade cards now take the slots and do what the printed cards say",
-   "The trader cruiser is out until its damage cards are found",
-   "The trader cruiser flies, with 19 cards and its own damage deck",
-   "Titles of big ships change how much energy they hold",
-   "The opening card is readable, also with many ships",
-   "Eighteen printed missions with their own way to win, sorted by box",
-   "52 cards now do what the printed card does",
-   "A question during an attack shows its whole sentence",
-   "Four campaigns with the large ships: what you lose stays lost",
-   "Every mission has its own way to win, sorted by box"
   ],
   "check": ""
  },
@@ -389,19 +428,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "tidewake",
-  "title": "Deepwater Perils are back",
-  "items": [
-   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
-   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found",
-   "The gate, the wave, the whirlpool and the five cannons work as printed",
-   "Each has its own switch, under Play or Boxes and cards",
-   "Three lessons show how they work"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "via-tessera",
   "title": "Salt as printed, market cards in full",
   "items": [
@@ -416,33 +442,11 @@
  },
  {
   "date": "2026-12-27",
-  "game": "ochre-horizon",
-  "title": "Every card compared",
-  "items": [
-   "Two spaces of the North Sea map were swapped; now they are as printed",
-   "All other maps and the outpost tiles were compared: no difference",
-   "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
-   "Both goals we were not sure about are right as they were"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "lantern-dive",
   "title": "Choose where the drone sits",
   "items": [
    "With two divers you now choose the seat of the drone, as in the printed rules",
    "All 96 job cards and 32 dives were compared: no difference"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "vale-of-banners",
-  "title": "Every box as printed",
-  "items": [
-   "All estates, road spaces, solo estates and steward cards are the printed ones now",
-   "Nothing made up is left, and no box is missing"
   ],
   "check": ""
  },

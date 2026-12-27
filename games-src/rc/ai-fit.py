@@ -4,7 +4,7 @@ logit = small net over the facts all islands share + per island: a base, its own
 Every tenth game is held back; the report says how well the held-back games are told apart (AUC) and how sure the numbers are (log loss, base = always the island's average)."""
 import sys, json, os, re
 import numpy as np
-H = int(os.environ.get('H', 24)); EPOCHS = int(os.environ.get('EPOCHS', 12)); LAM = float(os.environ.get('LAM', .8)); rng = np.random.default_rng(1)
+H = int(os.environ.get('H', 24)); EPOCHS = int(os.environ.get('EPOCHS', 12)); rng = np.random.default_rng(1)
 rows, islands = [], {}
 for a in sys.argv[2:]:
     f, _, w = a.partition(':')
@@ -12,14 +12,11 @@ for a in sys.argv[2:]:
         g = json.loads(line)
         if g.get('err') or not g['rows']: continue
         n = len(g['rows'])
-        t = g['win']; ys = []
-        for r in reversed(g['rows']):   # target: the end of the game, mixed with what the search expected on the days in between
-            v = r[3] if len(r) > 3 else None; t = t if v is None else LAM * t + (1 - LAM) * v; ys.append(t)
-        for r, t in zip(g['rows'], reversed(ys)): rows.append((g['k'], *r[:3], t, float(w or 1) / n ** .5, i % 10 == 0, g['win']))
+        for x, o, left in g['rows']: rows.append((g['k'], x, o, left, g['win'], float(w or 1) / n ** .5, i % 10 == 0))
 keys = sorted({r[0] for r in rows}); K = {k: i for i, k in enumerate(keys)}
 names = {k: sorted({q for r in rows if r[0] == k for q in r[2]}) for k in keys}
 isl = np.array([K[r[0]] for r in rows]); X = np.nan_to_num(np.array([r[1] for r in rows], np.float32)); y = np.array([r[4] for r in rows], np.float32)
-W = np.array([r[5] for r in rows], np.float32); T = np.array([r[3] / 6 for r in rows], np.float32); held = np.array([r[6] for r in rows]); won = np.array([r[7] for r in rows], np.float32)
+W = np.array([r[5] for r in rows], np.float32); T = np.array([r[3] / 6 for r in rows], np.float32); held = np.array([r[6] for r in rows])
 M = max(len(v) for v in names.values()); O = np.zeros((len(rows), M), np.float32)
 for i, r in enumerate(rows):
     for j, q in enumerate(names[r[0]]): O[i, j] = r[2].get(q) or 0
@@ -31,13 +28,13 @@ xm, xs = X.mean(0), np.maximum(X.std(0), .05); X = (X - xm) / xs   # undone in t
 D = X.shape[1]; rate = np.array([np.average(y[isl == i], weights=W[isl == i]) for i in range(len(keys))])
 P = dict(w1=rng.normal(0, .03, (H, D)), b1=np.zeros(H), w2=rng.normal(0, .15, H), w=np.zeros((len(keys), 2 * M)), ws=np.zeros((len(keys), D)), b=np.log((rate + .02) / (1.02 - rate)))
 P = {k: v.astype(np.float32) for k, v in P.items()}
-S = float(os.environ.get('L2', 50)); L2 = dict(w1=1e-4 * S, b1=0, w2=1e-4 * S, w=4e-3 * S, ws=6e-2 * S, b=1e-4)   # per row of the batch, for own facts per row of that island
+S = float(os.environ.get('L2', 15)); L2 = dict(w1=1e-4 * S, b1=0, w2=1e-4 * S, w=4e-3 * S, ws=6e-2 * S, b=1e-4)   # per row of the batch, for own facts per row of that island
 A = {k: [np.zeros_like(v), np.zeros_like(v)] for k, v in P.items()}; step = 0
 def fwd(ix):
     h = np.maximum(0, X[ix] @ P['w1'].T + P['b1']); s = h @ P['w2'] + (P['w'][isl[ix]] * Z[ix]).sum(1) + (P['ws'][isl[ix]] * X[ix]).sum(1) + P['b'][isl[ix]]
     return h, 1 / (1 + np.exp(-np.clip(s, -30, 30)))
 def report(ix, t):
-    p = np.concatenate([fwd(c)[1] for c in np.array_split(ix, 20)]); q = np.clip(p, 1e-5, 1 - 1e-5); yy = won[ix]; b = np.clip(rate[isl[ix]], 1e-3, .999)
+    p = np.concatenate([fwd(c)[1] for c in np.array_split(ix, 20)]); q = np.clip(p, 1e-5, 1 - 1e-5); yy = y[ix]; b = np.clip(rate[isl[ix]], 1e-3, .999)
     auc = []
     for i in range(len(keys)):
         m = isl[ix] == i; a, c = q[m & (yy > 0)], q[m & (yy < 1)]
@@ -59,6 +56,7 @@ for ep in range(EPOCHS):
     if ep % 6 == 5 or ep == EPOCHS - 1: report(te, f'epoch {ep + 1} held back')
 R = lambda a, n=2: [int(v) if v == int(v) else v for v in np.round(np.asarray(a, float), n).tolist()]
 own = {}; P['b1'] = P['b1'] - P['w1'] @ (xm / xs); P['w1'] = P['w1'] / xs; P['b'] = P['b'] - P['ws'] @ (xm / xs); P['ws'] = P['ws'] / xs
+P['w1'], P['ws'] = P['w1'][:, :-1], P['ws'][:, :-1]   # gifts to come: 0 in a real game
 for k, i in K.items():
     L = [j for j in range(len(names[k])) if sd[i, j] < 900]
     own[k] = dict(b=R([P['b'][i]])[0], ws=R(P['ws'][i]), names=[names[k][j] for j in L], mean=R(mean[i, L]), spread=R(np.maximum(sd[i, L], .05)), w=R(P['w'][i, L]), wt=R(P['w'][i, [M + j for j in L]]))

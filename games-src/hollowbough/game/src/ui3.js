@@ -10,7 +10,8 @@ function deadSay(tg) {
     if (UI.boxWhy && UI.boxWhy[tg]) { toast(UI.boxWhy[tg]); return; }
     const m = /^x:([hm])(\d+)$/.exec(tg);
     if (m) {
-      const id = +m[2], c = cdef(id), cost = c.cost || {}, miss = [];
+      const id = +m[2], c = cdef(id), cost = c.cost || {}, miss = [], mood = m[1] === 'm' ? spWhy(id) : '';
+      if (mood) { toast(mood); return; }
       for (const r of HB.RES) { const n = (cost[r] || 0) - (p.res[r] || 0); if (n > 0) miss.push(n + ' more ' + (r === 'berry' ? (n > 1 ? 'berries' : 'berry') : r === 'resin' ? 'resin' : r + (n > 1 ? 's' : ''))); }
       if (miss.length) { toast('Needs ' + miss.join(' and ')); return; }
       if (p.city.length >= HB.CITY) { toast('Your city is full'); return; }

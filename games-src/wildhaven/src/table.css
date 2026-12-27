@@ -1146,3 +1146,16 @@ body.wh-table.wh-coached:has(.gx-drawer.on):not(:has(.gx-drawer.on .wht-liftgo))
 #wht.wht-ph.wht-short .wht-acts .wht-act.wht-alt .wht-an { top: calc(100% - 45px); height: 18px; }
 #wht.wht-ph.wht-short .wht-acts .wht-act.wht-alt .wht-apow { display: grid; top: calc(100% - 27px); font-size: 11px; line-height: 1.1; padding: 0 1px; letter-spacing: -.2px; }
 #wht.wht-ph.wht-short .wht-acts .wht-act.wht-alt .wht-upmark { top: 0; right: 0; font-size: 11px; line-height: 13px; padding: 0 3px; }
+/* phone: a long list of choices scrolls inside its box; the last one and Back were below the screen */
+#wht.wht-ph .wht-dock .wht-tray:has(.wht-choicecard:nth-child(7)) { max-height: 240px; overflow-y: auto; align-content: flex-start; overscroll-behavior: contain; }
+/* new game on a wide screen: the rows scroll in their own column, Start stands under them and covers none */
+@media (min-width: 900px) and (min-height: 501px) {
+  .gx-drawer .wh-quick > .wh-qopts { grid-area: 1 / 1 / 3 / 2; min-height: 0; overflow-y: auto; gap: 12px; }
+  .gx-drawer .wh-quick > #wh-qstart { position: static; min-height: 64px; box-shadow: none; }
+  .gx-drawer .wh-quick .wh-seg button { min-height: 46px; white-space: normal; line-height: 1.15; }
+  .gx-drawer .wh-mappick .wh-seg { flex: 0 0 auto; }
+}
+/* lesson result: the numbers of the lessons still to come were dark on dark */
+body #gxse .gxse-strip li:not(.done):not(.cur) span { background: #f3e2c0; color: #4a3540; opacity: 1; }
+/* title on a phone: Settings stands under the name sign, never on its corner */
+@media (max-width: 899px) { .wh-start .wh-gear { top: calc(128px + env(safe-area-inset-top)); } }

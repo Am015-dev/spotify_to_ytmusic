@@ -232,7 +232,10 @@ function dawnShared(g){const st=(v,...a)=>a.map(x=>v>=x?1:0),lf=[],dt=[];for(con
   Math.min(nw,3)/2,Math.min(nf,3)/2,nf?1:0,land/6,ex/3,free/2,slow/2,fog/4,...['hills','plains','river','mountains','beach'].map(t=>terr.has(t)?1:0),
   Math.max(-3,Math.min(9,th[0]||0))/4,Math.max(-3,Math.min(9,th[1]||0))/4,bw/3,g.hunt.length?1:0,g.items.reduce((s,i)=>s+i.uses,0)/3,it('rum')/2,g.own.length/3,Math.min(6,Object.keys(g.kept).length)/2,g.xp.length/2,['build','gather','explore'].filter(t=>g.tok[t].time).length,['build','gather','explore'].filter(t=>g.tok[t].adv||g.tok[t].reroll).length,
   g.night.food||0,g.chars.filter(c=>c.npc&&!c.dead).reduce((s,c)=>s+(CHARS[c.k].die-c.w),0)/5,Object.keys(g.cost).reduce((s,k)=>s+g.cost[k],0)/2,
-  ...DAWNINV.map(k=>b[k]?1:0)]}
+  ...DAWNINV.map(k=>b[k]?1:0),...goalPace(left)]}
+// how much of the goal is done and how much is left for each day that is left, read from the island's own goal line ("3/5", "Fire ✗")
+function goalPace(left){let L=[],m;try{const t=String(SC().goal()).replace(/<[^>]*>/g,''),re=/(-?\d+)\/(\d+)|[✓✗]/g;while(m=re.exec(t))if(m[2]){if(+m[2]>0)L.push([Math.max(0,+m[1]),+m[2]])}else L.push([m[0]==='✓'?1:0,1])}catch(e){}
+ if(!L.length)return [0,0,0,0,0,0,0,1];const f=L.map(([a,b])=>Math.min(1,a/b)),D=f.reduce((s,x)=>s+x,0)/L.length,R=L.reduce((s,[a,b])=>s+Math.max(0,b-a),0),w=Math.min(...f);return [D,w,Math.min(3,(1-D)/left*2),Math.min(3,(1-w)/left*2),Math.min(4,R/left/2),R?0:1,left<2&&R?1:0,0]}
 const DAWNINV=['bricks','dam','fire','knife','map','medicine','pot','rope','shovel','basket','bed','belts','bow','cellar','corral','diary','drums','furnace','lantern','moat','pit','raft','sack','shield','wall','snare','fireplace','shortcut','spear'];
 // this island's own facts by name: progress towards the goal, its numbers and lists, its tools and stores
 function dawnOwn(g){const o={},S=SCENARIOS[g.scen],num=v=>typeof v==='number'?v:v===true?1:Array.isArray(v)?v.length:v&&typeof v==='object'?Object.keys(v).length:0;for(const k in g.sc)o[k]=num(g.sc[k]);
@@ -242,8 +245,8 @@ function dawnOwn(g){const o={},S=SCENARIOS[g.scen],num=v=>typeof v==='number'?v:
  let v=0;try{v=SCEN[g.scen].score?SCEN[g.scen].score(g):goalOf(g)}catch(e){}o.score=Math.max(-999,Math.min(999,+v||0));return o}
 var AIV=null;   // {net: {w1,b1,w2}, own: {island: {names, mean, spread, w, wt, ws, b}}}
 function winLogit(g){const I=AIV&&AIV.own[g.story||g.scen];if(!I||g.cmp&&g.cmp.goal&&g.cmp.goal.type==='custom')return null;const x=dawnShared(g),o=dawnOwn(g),N=AIV.net,t=(g.rounds-g.round+1)/6;let s=I.b;
- for(let h=0;h<N.b1.length;h++){let a=N.b1[h];const w=N.w1[h];for(let i=0;i<x.length;i++)a+=w[i]*x[i];if(a>0)s+=a*N.w2[h]}
- for(let i=0;i<x.length;i++)s+=I.ws[i]*x[i];for(let i=0;i<I.names.length;i++){const z=Math.max(-3,Math.min(4,((o[I.names[i]]||0)-I.mean[i])/I.spread[i]));s+=z*(I.w[i]+I.wt[i]*t)}return s}
+ for(let h=0;h<N.b1.length;h++){let a=N.b1[h];const w=N.w1[h];for(let i=0;i<w.length;i++)a+=w[i]*x[i];if(a>0)s+=a*N.w2[h]}
+ for(let i=0;i<I.ws.length;i++)s+=I.ws[i]*x[i];for(let i=0;i<I.names.length;i++){const z=Math.max(-3,Math.min(4,((o[I.names[i]]||0)-I.mean[i])/I.spread[i]));s+=z*(I.w[i]+I.wt[i]*t)}return s}
 // what a dawn is worth to the search: 1000 x the chance to win; islands without learned facts use the old points
 function dawnWorth(g){if(g.over)return AIV&&AIV.own[g.story||g.scen]&&!(g.cmp&&g.cmp.goal&&g.cmp.goal.type==='custom')?(g.over.win?1000:0):stateScore(g);const l=winLogit(g);return l==null?stateScore(g):1000/(1+Math.exp(-l))}
 // play the copy in G on to the next dawn (the hidden order is unknown: every face-down pile is shuffled first) and say what that dawn is worth
@@ -257,16 +260,15 @@ function bareG(){const l=G.log;G.log=[];const j=JSON.stringify(G);G.log=l;return
 function aiPlanBest(forChars){if(UI.sim||AIPLANS<=1)return aiPlan(forChars);forChars=forChars||living().map(c=>c.i);const G0=G,base=bareG(),fxn=UI.fx.length,t0=performance.now(),late=p=>AIMS&&performance.now()-t0>AIMS*p,seed=k=>(G0.seed*31+G0.round*977+k*7919)>>>0,seen=new Set(),L=[],any=n=>Math.floor(Math.random()*n);let best=null;UI.sim=1;
   const more=(e,n)=>{while(e.n<n){e.t+=simOnce(e.js,seed(e.n));e.n++}e.v=e.t/e.n;return e},rank=()=>L.sort((a,b)=>b.v-a.v),
    add=()=>{if(planProblems().length)return null;const key=JSON.stringify(G.plan.acts.map(a=>[a.type,a.tgt,a.pw.length,a.pay]))+G.res.wood+G.items.length+G.own.length+G.chars.map(c=>c.det);if(seen.has(key))return null;seen.add(key);const e={js:JSON.stringify(G),t:0,n:0,v:0};L.push(e);return more(e,2)},ours=id=>{const p=pawnInfo(id);return !!p&&(p.c==null||forChars.includes(p.c))},
-   go=(noise,style,bold,wild)=>{AIW.noise=noise;AISTYLE=style;AIBOLD=bold;AIWILD=wild;try{aiPlan(forChars)}finally{AIW.noise=0;AISTYLE=null;AIBOLD=1;AIWILD=0;AITABOO=[]}};
-  try{for(let i=0;i<AIPLANS&&!(L.length>3&&late(.45));i++){G=JSON.parse(base);go(i?1:0,i||null,[1,.08,.35][i%3],i%2?.35:0);if(!G.over)add()}
+   go=(noise,style,bold,wild)=>{AIW.noise=noise;AISTYLE=style;AIBOLD=bold;AIWILD=wild;try{aiPlan(forChars);return !G.over&&!G.q&&add()}catch(e){return null}finally{AIW.noise=0;AISTYLE=null;AIBOLD=1;AIWILD=0;AITABOO=[]}};   // a find used now can undo a job that is already planned: such a try is dropped
+  try{for(let i=0;i<AIPLANS&&!(L.length>3&&late(.45));i++){G=JSON.parse(base);go(i?1:0,i||null,[1,.08,.35][i%3],i%2?.35:0)}
     rank();for(const e of L.slice(0,8))more(e,AISIMS);rank();
     for(let i=0;i<AITUNE&&L.length&&!late(.8);i++){G=JSON.parse(L[i%Math.min(4,L.length)].js);const mine=G.plan.acts.filter(a=>a.pw.some(ours));if(!mine.length)break;
       for(let j=i%3===2?2:1;j>0&&mine.length;j--){const a=mine.splice(any(mine.length),1)[0];AITABOO.push(a.type+JSON.stringify(a.tgt));for(const id of a.pw.slice())if(ours(id))unplace(id)}
-      go(1.2,1+any(7),[1,.08,.35][any(3)],0);const e=add();if(!e)continue;if(e.v>=L[Math.min(5,L.length-1)].v*.7)more(e,AISIMS);rank()}
+      const e=go(1.2,1+any(7),[1,.08,.35][any(3)],0);if(!e)continue;if(e.v>=L[Math.min(5,L.length-1)].v*.7)more(e,AISIMS);rank()}
     for(const [k,n] of [[8,2],[4,4],[2,8]]){for(const e of L.slice(0,k))if(!late(1))more(e,AISIMS*n);const T=L.splice(0,k).sort((a,b)=>b.v-a.v);L.unshift(...T)}
     best=L[0]}
   finally{UI.sim=0;AITABOO=[];UI.fx.length=Math.min(UI.fx.length,fxn);G=G0}
-  UI.worth=best?best.v:null;   // what the search expects of this day (ai-learn.js)
   if(best){G=JSON.parse(best.js);G.log=G.log.concat(G0.log)}else{G=JSON.parse(JSON.stringify(G0));aiPlan(forChars)}}
 // a question to a computer castaway: play every answer on to the next dawn a few times; null = no opinion (then the rules of thumb of aiChoose)
 var AIASK=6,AIASKMS=220;   // AIASKMS: most time for all the questions of a day
