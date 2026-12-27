@@ -132,7 +132,7 @@ var WHR = (function () {
     if (o.big && type === 'project') projLines(c).forEach(function (t) { e.appendChild(el('div', 'wh-need wh-pline', t)); });
     if (o.big && o.G && (type === 'animal' || type === 'sponsor')) {
       if (type === 'animal') e.appendChild(el('div', 'wh-need wh-pline', 'Adds to your zoo: ' + (c.cat || []).concat(c.cont || []).map(iconName).join(', ')));
-      needList(c, id, o.G, o.seat).forEach(function (q) { var x = el('div', 'wh-need' + (q[1] ? ' wh-met' : ' wh-nono')); x.appendChild(q[2]); x.appendChild(document.createTextNode(q[0] + (q[1] ? ': met' : ': not yet'))); e.appendChild(x); });
+      if (o.needs !== false) needList(c, id, o.G, o.seat).forEach(function (q) { var x = el('div', 'wh-need' + (q[1] ? ' wh-met' : ' wh-nono')); x.appendChild(q[2]); x.appendChild(document.createTextNode(q[0] + (q[1] ? ': met' : ': not yet'))); e.appendChild(x); });
     }
     if (!o.mini && !o.dock && c.text) {   /* phone dock cards: no rules text (the i button reads it big) */
  var tb = el('div', 'wh-ctext wh-len-' + (c.text.length > 150 ? 'xl' : c.text.length > 95 ? 'l' : c.text.length > 50 ? 'm' : 's'), c.text); e.appendChild(tb); if (!o.big) fitText(e, tb, id); }

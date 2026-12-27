@@ -1069,15 +1069,14 @@ var WHT = (function () {
     root.classList.toggle('wht-evon', !!$('#wh-event'));   // a story card takes the dock: action cards, coins and hand step aside
     root.setAttribute('data-step', stepNow);
     R.scn.hidden = R.scn.hidden || false;
+    drawHand(G, P, mine); drawMat(G, P, mine);   // hand and sentence first: the map sizes itself to what they leave
     // the maps last: they size themselves to their box
     mapInto(R.board, G, H, mine ? P : {});
     if (rivalMap) rivalMap();
     Object.keys(walking).forEach(function (id) { var t2 = walkTok(id); if (t2) t2.classList.add('wht-walkhide'); });
     var camOn = !!(st.ai && P.changed && P.changed.length);
     if (view === 'rival') camera(R.rival.querySelector('.wht-rmap'), 'r', camOn ? P.changed : null); else camera(R.board, 'z', null);   // the changed spaces are the rival's: never tint your own zoo with them
-    drawHand(G, P, mine);
     try { if (window.WHZ && !DIET) WHZ.decorate(G); } catch (e) { }
-    drawMat(G, P, mine);
     var un = $('#whtundo'); if (un) { un.disabled = false; un.classList.toggle('wht-off', !P.undoFn); un.setAttribute('aria-disabled', P.undoFn ? 'false' : 'true'); }
     if (isReplay) return;
     requestAnimationFrame(function () { flip(old); physical(G, old); ghost(G, P, mine); });
