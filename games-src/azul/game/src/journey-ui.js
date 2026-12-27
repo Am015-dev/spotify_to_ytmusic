@@ -25,9 +25,10 @@ function rec(id){const r=st.rec.riv[id];return r?`You ${r[0]}, ${fn(id)} ${r[1]}
 function titleHtml(){let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE))}catch(e){}if(sv&&(!sv.v||sv.over))sv=null;const nx=C.next(st),o=UI.setup,lv={easy:'easy',normal:'medium',hard:'hard'}[o.lv[1]]||'easy';
   if(NET.on)return `<div class="mbox start sg-title"><h2>Sunglaze</h2><div class="acts"><button class="btn go bigb" data-a="netopen">Back to the online lobby</button></div></div>`;
   return `<div class="mbox start jy-title"><h2>Sunglaze</h2><p class="lede">Take tiles, fill your wall. Most points wins.</p>
-   ${sv?`<button type="button" class="jy-b go bigb" data-ui="continue">Continue ${sv.jy?'stop '+(sv.jy.i+1):'your game'}</button>`:''}
-   <div class="jy-two"><button type="button" class="jy-b lg${sv?'':' go bigb'}" data-ui="start"><b>Play</b><span>${o.np===2?'Against '+fn(rivals()[0]||'tamsin'):o.np+' players'}, ${lv}, ${(n=>n?n+' extra'+(n>1?'s':''):'base box')(exNames(o.ex).length)}</span></button><button type="button" class="jy-b" data-jy="quick">Change</button></div>
-   <button type="button" class="jy-b lg" data-ui="journey"><b>Journey</b><span>${nx<0?'The sun is set. Play any stop again':nx===0?'Build the great sun, in 24 games':`Stop ${nx+1} of ${N}: ${J.stops[nx].name}`}</span></button>
+   ${sv&&sv.fg?`<button type="button" class="jy-b go bigb" data-ui="continue">Continue: ${FSTG.saved(sv)}</button>`:''}${FSTG.isDone()?'':FSTG.titleBtn(!sv)}
+   ${sv&&!sv.fg?`<button type="button" class="jy-b go bigb" data-ui="continue">Continue ${sv.jy?'stop '+(sv.jy.i+1):'your game'}</button>`:''}
+   <div class="jy-two"><button type="button" class="jy-b lg${sv||!FSTG.isDone()?'':' go bigb'}" data-ui="start"><b>Play</b><span>${o.np===2?'Against '+fn(rivals()[0]||'tamsin'):o.np+' players'}, ${lv}, ${(n=>n?n+' extra'+(n>1?'s':''):'base box')(exNames(o.ex).length)}</span></button><button type="button" class="jy-b" data-jy="quick">Change</button></div>
+   ${FSTG.isDone()?FSTG.titleBtn():''}<button type="button" class="jy-b lg" data-ui="journey"><b>Journey</b><span>${nx<0?'The sun is set. Play any stop again':nx===0?'Build the great sun, in 24 games':`Stop ${nx+1} of ${N}: ${J.stops[nx].name}`}</span></button>
    <div class="jy-go2"><button type="button" class="jy-b" data-a="tutorial">Practise one rule</button><button type="button" class="jy-b" data-a="boxes">Boxes and cards</button></div></div>`}
 const EXNAME={odd:'Odd kilns',gold:'Gold kilns',mix:'Mixed kiln',big:'Big kiln'},GLASSNAME={x2:'Glass doubling',bonus:'Glass bonus'};
 // the extras of a player's ex: prism, one special kiln, a glass board (the unmarked wall is part of the base box)
@@ -139,7 +140,7 @@ function why(L,you){const mine=L.find(r=>isYou(r.p))||L[0],rv=L.filter(r=>r!==mi
 function after(you){let h='';const u=G.out;if(!u)return '';if(G.jy){const s=J.stops[G.jy.i],[who,t]=you?s.won:s.lost;h+=says(who,t.replace('{n}',C.shards(st)))+(u.coins?`<p class="jy-pay">+${u.coins} <i class="jy-c"></i> for a new stop</p>`:'')}
   const p=G.pl[0],nm={best:`Your best score: ${p.score}, before ${u.old.best}.`,margin:`Your biggest win, before ${u.old.margin} points.`,big:`Your best single tile: +${p.tr.big}.`,clean:`Your cleanest win: ${p.tr.broke} broken.`};
   if(G.last)h+=`<p class="jy-pay">Same tiles: ${G.last.score} points last time, ${p.score} now.</p>`;else if(u.rec.length)h+=`<p class="jy-pay">${nm[u.rec[0]]}</p>`;return h}
-function buttons(you){const b=(a,t,g)=>`<button class="bf-go${g?' ghost':''}" ${a}>${t}</button>`,see=b('data-bf="close"','See boards',1);if(isClient())return `<div class="bf-btns">${see}</div>`;if(!G.cfg)return `<div class="bf-btns">${b('data-a="new"','Play again')}${see}</div>`;
+function buttons(you){if(G.fg)return FSTG.endBtns();const b=(a,t,g)=>`<button class="bf-go${g?' ghost':''}" ${a}>${t}</button>`,see=b('data-bf="close"','See boards',1);if(isClient())return `<div class="bf-btns">${see}</div>`;if(!G.cfg)return `<div class="bf-btns">${b('data-a="new"','Play again')}${see}</div>`;
   const same=G.out?b('data-jy="same"','Same tiles',1):'';if(G.jy)return `<div class="bf-btns">${you?b('data-jy="on"','Go on'):b('data-jy="again"','Try again')+b('data-jy="on"','Go on',1)}${same}${see}</div>`;
  const up=bfLvUp();
   return `<div class="bf-btns">${up&&you?b('data-bf="lvup"','Try '+up.to):''}${b('data-ui="start"','Play again',up&&you)}${same}${see}</div>`}
@@ -152,4 +153,4 @@ function fix(g){   // our own stop rules, tools and secret orders are gone: a sa
 window.startHtml=titleHtml;window.quickHtml=quickHtml;window.beginGame=begin;window.jyOpen=map;window.jyFix=fix;window.jyChip=chip;window.jyRules=rulesCard;window.jyWhy=why;window.jyAfter=after;window.jyButtons=buttons;
 document.addEventListener('DOMContentLoaded',()=>setTimeout(dress,0));if(document.readyState!=='loading')setTimeout(dress,0);
 try{const j=new URLSearchParams(location.search).get('journey');if(j!=null)setTimeout(()=>{map();if(j==='market')market();else if(+j>0)card(+j-1)},400)}catch(e){}
-return {map,card,market,play:go2,state:()=>st,set:s=>{st=s;keep();dress()},begin}})();
+return {start,map,card,market,play:go2,state:()=>st,set:s=>{st=s;keep();dress()},begin}})();

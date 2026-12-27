@@ -1,0 +1,10 @@
+# Short Fuse: first game in four stages (27 Dec)
+One real job for three on one bomb (numbers 1 to 10, two yellows, one red, three gear cards), about 26 turns, 9 of them mine. Code: `game/first.js`, `game/stages.js`, `game/stages.css`.
+1. First cut: show a wire, match a token. 2. Work out a wire: low to high, no token; cutting alone; what a miss shows. 3. Gear and yellow: Rewind, the yellow pair, where the red hides. 4. Finish the bomb: free choice, result row by row, then the full game (job 4).
+Arranged: the deal, the crew's opening tokens, two moves by Plum (one is a wrong guess that shows the yellow), and in stages 1 to 3 the crew guesses nothing else wrong and leaves gear and yellow to me. Stage 4 is the normal crew. No rule or balance of the full game changed.
+Proof: `stages-play.js` plays title to full game by real taps at 402x724 and 1366x768 (flat): no errors. `?look=flat` was played on the laptop before the last code move. `stages-edge.js`: boom and take back, skip, leave, go on. `first-test.js`: 12 of 12 won.
+Helper (pictures only): "The team wins by cutting every non-red wire. Lose if the fuse runs out or anyone points at red. Tap a crew wire, then my wire with that number." Worked out a wire with no token; planned 3 turns of job 4.
+Repaired after the helper: in every job my hand jumped when I picked a crew wire (Notes now steps aside); a line spoke of green wires that are not green; "tap it" was unclear; "four of each number" is said. Not played again by a helper after this.
+Weak: Sticky Note and Damper are only explained on touch; long gear names are cut off; a wire that has a token gets a second one after a miss; the crew's gear use is easy to overlook.
+3D look: only stage 1 seen in full in stills, a slow software picture; look once on a real phone. Not published.
+Old faults, the same without this change: `playable-test.js` (does not get past the job card), scenario `menu` (phone, laptop: fonts, a covered number) and `sf-board` (laptop: board 37% of the screen).

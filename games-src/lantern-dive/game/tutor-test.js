@@ -3,7 +3,7 @@
 // Runs per size: one clean run; at 390x763 also one run with rotations half way (portrait -> landscape -> portrait) and a "leave and come back" run.
 // Checks per step: the bubble is short (say <= 20 words, title <= 4), inside the screen and never over the spotlight; the target is visible and not covered by
 // the kit; a wrong tap (outside the spotlight) does not advance and shakes the bubble; the right action advances; nothing stuck for 8 s; no page errors.
-// At the end: the "You know the rules" card, a real game from it, the menu shows "Tutorial ✓", the progress is remembered. Screenshots (390x763):
+// At the end: the "Stage 1 done" card, "Next stage" opens stage 2 (stages 2 and 3: ../proof/staged-first-game/play.js). Screenshots (390x763):
 // playtest/tutor-early.png, tutor-trick.png, tutor-jobdone.png, tutor-end.png.
 const PW=(()=>{try{return require('playwright')}catch(e){return require('/opt/node-tools/node_modules/playwright')}})();
 const fs=require('fs'),path=require('path');
@@ -25,13 +25,11 @@ async function run(browser,W,H,mode){const tag=W+'x'+H+' '+mode;const t0=Date.no
   await p.goto('https://gns.test/?phone=1');await sleep(900);
   await p.evaluate(()=>{try{localStorage.clear()}catch(e){}});
   await p.reload();await sleep(900);
-  // first visit: the title shows "New here? Learn in 5 minutes" as the first option
-  const first=await p.evaluate(()=>{showStart();const b=document.querySelector('#start .tbtn');return b?{t:b.textContent,gxt:b.hasAttribute('data-gxt-open')}:null});
-  if(!first||!first.gxt||!/New here/.test(first.t))note(tag,'first menu option is not "New here? Learn in 5 minutes": '+JSON.stringify(first));
-  if(first&&wc(first.t)>0&&!/Learn in 5 minutes/.test(first.t))note(tag,'label: '+first.t);
-  // start it with a finger, from the menu
-  const tb=await p.evaluate(()=>{const b=document.querySelector('#start [data-gxt-open]');const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]},mode);
-  await p.touchscreen.tap(tb[0],tb[1]);await sleep(500);
+  // first visit: the title's first option is the first game; its stage 1 card starts the staged dive
+  const first=await p.evaluate(()=>{showStart();const b=document.querySelector('#start .tbtn');return b?{t:b.textContent,lf:b.hasAttribute('data-lf')}:null});
+  if(!first||!first.lf||!/learn in 3 stages/.test(first.t))note(tag,'first menu option is not the staged first game: '+JSON.stringify(first));
+  const tapSel=async sel=>{const r=await p.evaluate(q=>{const b=document.querySelector(q).getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]},sel);await p.touchscreen.tap(r[0],r[1]);await sleep(500)};
+  await tapSel('#start [data-lf]');await tapSel('#lfcard button');
   await p.evaluate(()=>{AIDELAY=120});
   const state=()=>p.evaluate(()=>GXT.state());
   const shot=async(n)=>{if(W===390&&H===844&&mode==='clean'){fs.mkdirSync(SHOTS,{recursive:true});await p.screenshot({path:path.join(SHOTS,n+'.png')})}};
@@ -101,7 +99,7 @@ async function run(browser,W,H,mode){const tag=W+'x'+H+' '+mode;const t0=Date.no
     // "Skip tutorial": once, at step 3, tap it with a finger: everything goes away, the menu is back, the tutorial is not marked done
     if(mode==='skip'&&s.i>=3){const sk=info.skip;await p.touchscreen.tap((sk.left+sk.right)/2,(sk.top+sk.bottom)/2);await sleep(500);
       const o=await p.evaluate(()=>({run:GXT.running(),dom:document.querySelectorAll('.gxt-cell,.gxt-bub,.gxt-top,.gxt-end').length,start:!document.querySelector('#start').hidden,
-        btn:(document.querySelector('#start [data-gxt-open] b')||{}).textContent,st:JSON.parse(localStorage.getItem('gxt-lantern-dive')||'{}'),saved:!!localStorage.getItem('ld_save')}));
+        btn:(document.querySelector('#start [data-lf] b')||{}).textContent,st:JSON.parse(localStorage.getItem('gxt-lantern-dive')||'{}'),saved:!!localStorage.getItem('ld_save')}));
       if(o.run||o.dom)note(tag,'Skip left tutorial elements on screen ('+o.dom+')');if(!o.start)note(tag,'Skip did not return to the menu');
       if(/✓/.test(o.btn||''))note(tag,'a skipped tutorial shows Tutorial ✓');if(o.st.done)note(tag,'a skipped tutorial was marked done');if(o.st.open)note(tag,'a skipped tutorial is still "open"');if(o.saved)note(tag,'skip saved the staged game');
       const n=await p.evaluate(()=>{newGame('vs',{np:3,kind:'log',mission:1});return !!G&&UI.started&&UI.mode==='vs'});if(!n)note(tag,'no normal game after Skip');
@@ -109,14 +107,9 @@ async function run(browser,W,H,mode){const tag=W+'x'+H+' '+mode;const t0=Date.no
       totals.runs++;console.log(tag,'done');await ctx.close();return}
     // "leave and come back": once, at step 6, reload the page; the menu must offer restart or exit
     if(mode==='leave'&&!left&&s.i>=6){left=true;await p.reload();await sleep(1000);
-      const o=await p.evaluate(()=>{showStart();const b=document.querySelector('#start [data-gxt-open]');return {t:b&&b.textContent,active:GXT.active()}});
-      if(o.active)note(tag,'tutorial still running after a reload');
-      const bb=await p.evaluate(()=>{const b=document.querySelector('#start [data-gxt-open]');const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});
-      await p.touchscreen.tap(bb[0],bb[1]);await sleep(300);
-      const d=await p.evaluate(()=>({dlg:!!document.querySelector('.gxt-end [data-gxt-dlg=restart]'),exit:!!document.querySelector('.gxt-end [data-gxt-dlg=exit]')}));
-      if(!d.dlg||!d.exit)note(tag,'reopening a half-done tutorial offered no restart/exit ('+JSON.stringify(d)+')');
-      else{const rb=await p.evaluate(()=>{const b=document.querySelector('[data-gxt-dlg=restart]');const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});await p.touchscreen.tap(rb[0],rb[1]);await sleep(600);await p.evaluate(()=>{AIDELAY=120});
-        const r2=await state();if(!r2.active||r2.i!==0)note(tag,'restart did not start at step 0 ('+JSON.stringify({a:r2.active,i:r2.i})+')');lastSig='';lastT=Date.now();seenIds=[]}
+      const act=await p.evaluate(()=>{showStart();return GXT.active()});if(act)note(tag,'tutorial still running after a reload');
+      await tapSel('#start [data-lf]');await tapSel('#lfcard button');await p.evaluate(()=>{AIDELAY=120});
+      const r2=await state();if(!r2.active||r2.i!==0)note(tag,'coming back did not restart stage 1 ('+JSON.stringify({a:r2.active,i:r2.i})+')');lastSig='';lastT=Date.now();seenIds=[];
       continue}
     // ---- do exactly what the step asks
     {const w=650-(Date.now()-(await state()).shownAt);if(w>0)await sleep(w)}   // the kit ignores taps in the first 600 ms of a new bubble
@@ -137,27 +130,15 @@ async function run(browser,W,H,mode){const tag=W+'x'+H+' '+mode;const t0=Date.no
     await sleep(300);
     const e=await p.evaluate(()=>{const c=document.querySelector('.gxt-end');if(!c)return null;const r=c.querySelector('.gxt-endc').getBoundingClientRect();return {t:c.querySelector('.gxt-et').textContent,btns:[...c.querySelectorAll('[data-gxt-end]')].map(b=>({t:b.textContent,k:b.dataset.gxtEnd,r:(()=>{const q=b.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom,q.width,q.height]})()})),inside:r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight}});
     if(!e)note(tag,'no end card');else{
-      if(!/know the rules/i.test(e.t))note(tag,'end card title: '+e.t);
-      const ks=e.btns.map(b=>b.k).join();if(ks!=='play,story')note(tag,'end card buttons: '+ks);
+      if(!/Stage 1 done/.test(e.t))note(tag,'end card title: '+e.t);
+      const ks=e.btns.map(b=>b.k).join();if(ks!=='next,story')note(tag,'end card buttons: '+ks);
       if(!e.inside)note(tag,'end card outside the screen');
       for(const b of e.btns)if(b.r[5]<40)note(tag,'end button too small: '+b.t);
       await shot('tut-end');
-      const play=e.btns.find(b=>b.k==='play');await p.touchscreen.tap((play.r[0]+play.r[2])/2,(play.r[1]+play.r[3])/2);await sleep(500);
-      const after=await p.evaluate(()=>({run:GXT.running(),dom:document.querySelectorAll('.gxt-cell,.gxt-bub,.gxt-end,.gxt-top').length,start:!document.querySelector('#start').hidden,sv:document.querySelector('#start').dataset.v,
-        btn:(document.querySelector('#start [data-gxt-open] b')||{}).textContent,st:JSON.parse(localStorage.getItem('gxt-lantern-dive')||'{}'),saved:!!localStorage.getItem('ld_save')}));
+      const nx=e.btns.find(b=>b.k==='next');await p.touchscreen.tap((nx.r[0]+nx.r[2])/2,(nx.r[1]+nx.r[3])/2);await sleep(600);
+      const after=await p.evaluate(()=>({run:GXT.running(),dom:document.querySelectorAll('.gxt-cell,.gxt-bub,.gxt-end,.gxt-top').length,lf:UI.lf,card:(document.querySelector('#lfcard h2')||{}).textContent}));
       if(after.run||after.dom)note(tag,'tutorial elements left on screen after the end card ('+after.dom+')');
-      const real=await p.evaluate(()=>({vs:UI.mode==='vs'&&UI.started&&!!G&&G.phase!=='over',tut:!!G&&!!G.stack}));
-      if(!real.vs)note(tag,'"Play a real game" did not start a real game');if(real.tut)note(tag,'the real game reused the tutorial deal');
-      if(!after.st.done)note(tag,'tutorial not remembered as done');
-      if(after.saved&&real.tut)note(tag,'the staged tutorial game was saved as a normal game');
-      // the title screen too, and a normal game still starts and plays a move
-      await p.evaluate(()=>{UI.sv='title';renderStart()});
-      const tt=await p.evaluate(()=>[...document.querySelectorAll('#start .tbtn b, #start [data-gxt-open]')].map(b=>b.textContent));
-      if(!tt.some(x=>/Tutorial ✓/.test(x)))note(tag,'title menu does not show Tutorial ✓: '+tt.join('|'));
-      if(/New here/.test(tt.join('')))note(tag,'"New here" still shown after the tutorial');
-      const n=await p.evaluate(()=>{newGame('vs',{np:3,kind:'log',mission:1});return !!G&&UI.started&&UI.mode==='vs'&&G.phase==='assign'});
-      if(!n)note(tag,'a normal game did not start after the tutorial');
-      else{await sleep(1200);const hb=await p.evaluate(()=>({bub:!!document.querySelector('.gxt-bub,.gxt-cell'),gx:document.querySelectorAll('.gxh-bub').length}));if(hb.bub)note(tag,'tutorial elements in a normal game')}
+      if(after.lf!==2||!/Stage 2 of 3/.test(after.card||''))note(tag,'Next stage did not open stage 2: '+JSON.stringify(after));
     }
   }
   if(mode!=='skip'&&mode!=='leave'){const want=await p.evaluate(()=>TUT_RULES.map(r=>r[0]));const miss=want.filter(x=>!seenIds.includes(x));if(miss.length)note(tag,'rule steps never shown: '+miss.join(','));

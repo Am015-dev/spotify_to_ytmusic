@@ -46,7 +46,7 @@ function newGame(mode, o) {
   } while (early && G.tasks.some(t => FAST_JOBS.includes(t.id)) && ++tries < 20 && (seed = (seed + 7919) | 0, true));   // the first dives of a quick game deal other jobs than those a single early trick can lose
   if (mode !== 'tutorial') G.share = 1;   // the computer crew passes (when the rules let it) so every human diver holds a job: the crew does not carry you
   G.noProg = mode === 'tutorial' || (mission.kind !== 'log' && mission.kind !== 'deep');
-  resetUI(mode, { np, level: opt.level, lv: (opt.lv || DEF.lv).slice(), seats: chefs ? chefs.slice(1) : null, kind: opt.kind, mission: opt.mission, d: opt.d, cmt: opt.cmt, deep: opt.deep, job: opt.job, timer: !!opt.timer, drone: opt.drone });
+  UI.lf = o.lf || 0; lfClose(); resetUI(mode, { np, level: opt.level, lv: (opt.lv || DEF.lv).slice(), seats: chefs ? chefs.slice(1) : null, kind: opt.kind, mission: opt.mission, d: opt.d, cmt: opt.cmt, deep: opt.deep, job: opt.job, timer: !!opt.timer, drone: opt.drone });
   UI.news = [];
   UI.coach = { level: mode === 'tutorial' || !UI.prefs.hints ? 'off' : 'light', seen: {}, keep: false };
   UI.said = {}; UI.dlg = null; try { drawDlg(); } catch (e) { }
@@ -80,6 +80,7 @@ function aiWants() {
 function schedule() {
   clearTimeout(UI.tm);
   if (!G || !UI.started) return;
+  if (lfTick()) return;   // the first game's stage line and cards (first.js)
   if (G.phase === 'over') { if (!UI.busy && !UI.overShown) showResult(); return; }
   if (UI.busy) return;
   if (window.GXR && GXR.isOpen() && !NET.on) return;   // the crew waits while the rules book is open
