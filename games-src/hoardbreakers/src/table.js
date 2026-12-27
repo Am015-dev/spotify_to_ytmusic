@@ -28,6 +28,7 @@ var C = { s: 60, x: 0, y: 0, by: 0 };
 function box() { var r = $('#view'); return { w: r.clientWidth, h: r.clientHeight }; }
 function bounds() { var x0 = 99, y0 = 99, x1 = -99, y1 = -99; for (var k in V.tiles) { var t = V.tiles[k]; x0 = Math.min(x0, t.tx); y0 = Math.min(y0, t.ty); x1 = Math.max(x1, t.tx + 1); y1 = Math.max(y1, t.ty + 1); } return { x: x0 * 4, y: y0 * 4 - .6, w: (x1 - x0) * 4, h: (y1 - y0) * 4 + 1.1 }; }
 function look(f, now, mid) { if (f && f.off) f = null;   // close to the figures. The view opens when the dungeon grows, never closes, and slides only when f would lie at the rim
+  if (window.HB3) return HB3.look(f, now, C);   // ?look=3d has its own camera: dungeon3d.js
   var b = box(), q = bounds(), s = C.s, L = big(); if (!b.w) return; var lo = L ? Math.max(70, innerHeight / 10.9) : 47, fit = Math.max(lo, Math.min(L ? innerHeight / 7.6 : 56, Math.min(b.w / (q.w + (L ? 1 : .2)), b.h / q.h)));
   if (now || !s) s = fit; else if (!C.by) s = Math.min(s, fit); f = f || { x: C.x - .5, y: C.y - .5 };
   var go = function (c, p, a, n, v, m, d) { var half = v / 2 / s; if (n <= 2 * half) return d ? a + n - half + .5 : a + n / 2; if (now || mid || Math.abs(p - c) > half - m) c = p - d; return Math.max(a + half - .5, Math.min(a + n - half + 1.2, c)); };
