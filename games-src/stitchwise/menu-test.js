@@ -16,7 +16,7 @@ let fails = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fails++; console.log
     const go = pg.locator('button:visible', { hasText: /^(Start|Begin|Let.s|Got it|OK|Tap to go on)/ }).first(); if (await go.count()) await go.click({ timeout: 1000 }).catch(() => { }); await pg.waitForTimeout(300); } };
   await openMenu();
   const items = await pg.evaluate(() => [...document.querySelectorAll('#setd .gx-mi')].map(e => { const r = e.getBoundingClientRect(); return { t: e.textContent.trim(), x: r.x, y: r.y, h: r.height, sw: e.scrollWidth, cw: e.clientWidth }; }));
-  ok(items.map(c => c.t).join() === 'Continue,Rules,First game,Settings,New game,Leave', 'the menu has its six entries: ' + items.map(c => c.t).join());
+  ok(items.map(c => c.t).join() === 'Continue,Rules,Boxes and cards,First game,Settings,New game,Leave', 'the menu has its seven entries: ' + items.map(c => c.t).join());
   ok(items.every((c, i) => c.h >= 44 && c.x === items[0].x && c.sw <= c.cw + 1 && (!i || c.y >= items[i - 1].y + items[i - 1].h)), 'the entries stand on one edge, do not overlap or overflow ' + JSON.stringify(items.slice(0, 3)));
   await tapText('#setd', 'Settings'); await pg.waitForTimeout(200);
   ok(await pg.evaluate(() => [...document.querySelectorAll('#setd .gx-sec-t,#setd h3,#setd .gx-row-l')].filter(e => e.textContent.trim() === 'Game').length <= 1), 'no duplicate Game heading');

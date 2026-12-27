@@ -1,4 +1,4 @@
-// The extra boxes outside a game: the default, remembered switches, saved games, two players, old saves, the look. node extras-save-test.js   (URL env = served build)
+// The extra boxes outside a game: the default, remembered switches, saved games, two players, old saves. node extras-save-test.js   (URL env = served build)
 const { chromium } = require('playwright');
 let fails = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log('FAIL', m); } };
@@ -37,7 +37,6 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log('FAIL', m); } };
   await pg.waitForFunction(() => !UI.busy && isHuman(swWho(G)), null, { timeout: 8000 });
   ok(await pg.evaluate(() => G.solo.lvl === 4 && G.solo.deck === 'plan' && G.five === null && G.owned[1].length + G.solo.disc.length > 2), 'level 4 with open cards is played');
   const before = await state(); await open(); await tap('[data-a=resume]'); ok(await state() === before, 'the saved game comes back as it was'); ok(await pg.evaluate(() => UI.names[1] === XT.name()), 'with its rival');
-  const look = await pg.evaluate(() => CLOTH.on); await open(); await pg.evaluate(l => { localStorage.sw_look = l ? 'classic' : 'fabric'; }, look); await open(); await tap('[data-a=resume]'); ok(await state() === before && await pg.evaluate(() => CLOTH.on) !== look, 'also in the other look');
   ok(await pg.locator('#pills .pstrip[data-seat="1"]').count() === 1, 'the table stands');
 
   // two players: the ribbon goes along, the paper rival stays at home; tutorial and journey know neither

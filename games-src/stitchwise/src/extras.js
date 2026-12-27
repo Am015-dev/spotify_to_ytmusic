@@ -8,7 +8,7 @@ var XT = (function () {
   X.on = P;
   function set(k, v) { P[k] = v; try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { } }
   X.card = card; X.ruleName = function (f) { return RULE[f][0]; };
-  // the button box (x1): nicer pieces, no rule. Blue sewn buttons, leather squares in black (the first 3 won) and grey (the last 2), a spool as my marker. A look for either cloth or classic, off by default, never on the journey (its stall sells its own)
+  // the button box (x1): nicer pieces, no rule. Blue sewn buttons, leather squares in black (the first 3 won) and grey (the last 2), a spool as my marker. A look only, off by default, never on the journey (its stall sells its own)
   var BOX = false, LEA = ['3a3532', '8d8f93'], won = {}; try { BOX = localStorage.getItem('sw_box') === '1'; } catch (e) { }
   X.box = function () { return BOX && !UI.camp; };
   X.setBox = function (v) { BOX = !!v; try { localStorage.setItem('sw_box', BOX ? '1' : '0'); } catch (e) { } };

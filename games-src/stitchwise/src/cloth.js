@@ -1,7 +1,7 @@
 /* cloth.js: the sewing box. Every material of the fabric look comes from here; drawn once into small bitmaps, no picture files, no live filters.
 
    SHORT HOW-TO (for the journey map and every other new screen)
-   CLOTH.on                         true when the fabric look is showing (?look=fabric). Hang your CSS under  html.fab
+   CLOTH.on                         always true: fabric is the only look. Hang your CSS under  html.fab
    CLOTH.piece(g, d, o)             one piece of cloth on a canvas context. d = svg path text (or a list of them). o:
         c colour  m material: cotton linen canvas denim tweed flannel corduroy knit felt leather   p print (see P) with c2 its colour
         h height over the cloth behind (px, default 3)   w stroke width: d is then a ribbon of that width instead of a filled shape
@@ -21,8 +21,8 @@
 var CLOTH = (function () {
   'use strict';
   var C = { ink: '#33261f', cream: '#f7eedb', oat: '#e9dcc0', sand: '#d6c19a', berry: '#a83a4a', madder: '#b9473c', brick: '#c9653f', coral: '#e08d70', saffron: '#e5a83e', mustard: '#cf9a30', butter: '#f1d68c', moss: '#7f9143', sage: '#a3b48a', forest: '#44725a', teal: '#23706b', sea: '#82b7ab', sky: '#93b9d1', denim: '#4f739f', navy: '#3a4f78', plum: '#7b4869', mauve: '#b586a2', rose: '#d6707f', blush: '#efc0b2', cocoa: '#8d6147', leather: '#a56b43', slate: '#6f8290' };
-  var PAD = .16, on = false, m = /[?&]look=(\w+)/.exec(location.search); try { on = (m ? m[1] : localStorage.getItem('sw_look')) === 'fabric'; } catch (e) { on = !!m && m[1] === 'fabric'; }   // the player's choice (lookRow in ui3.js); ?look= wins
-  if (on) document.documentElement.classList.add('fab');
+  var PAD = .16, on = true;   // the only look (owner, 27 Dec)
+  document.documentElement.classList.add('fab');
   var DPR = Math.min(3, Math.max(1, window.devicePixelRatio || 1)), sd = 1;
   function rnd() { return (sd = sd * 16807 % 2147483647) / 2147483647; }
   function cv(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }

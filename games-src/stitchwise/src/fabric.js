@@ -1,4 +1,4 @@
-// fabric.js: the whole game made of cloth (?look=fabric). FAB is null in the old look; art.js and ui1 to ui4 call FAB.<part> where they draw. Never the rules. Materials: cloth.js, styles: fabric.css.
+// fabric.js: the whole game made of cloth (the only look). art.js and ui1 to ui4 call FAB.<part> where they draw. Never the rules. Materials: cloth.js, styles: fabric.css.
 var FAB = CLOTH.on ? (function () {
   'use strict';
   var K = CLOTH, F = {}, C = K.C, D = K.DPR, RT = document.documentElement, SEAT = [C.teal, '#a8452f'];
