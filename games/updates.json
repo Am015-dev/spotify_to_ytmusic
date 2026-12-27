@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "cauldron-fair",
+  "title": "All fortune cards are in",
+  "items": [
+   "The nine missing cards of the second book of fortune are in: 20 of 20",
+   "The second side of the rack can be chosen, with points to buy in the shop",
+   "One green book corrected"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "shipwreck-isle",
   "title": "28 more stories",
   "items": [
@@ -347,17 +358,6 @@
    "Our own tools, secret orders and surprise rules are out",
    "All boards and tiles were compared: every number is as printed",
    "The market sells looks only; coins spent on tools are back"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "cauldron-fair",
-  "title": "All fortune cards are in",
-  "items": [
-   "The nine missing cards of the second book of fortune are in: 20 of 20",
-   "The second side of the rack can be chosen, with points to buy in the shop",
-   "One green book corrected"
   ],
   "check": ""
  },
