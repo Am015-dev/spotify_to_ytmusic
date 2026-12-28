@@ -49,7 +49,7 @@ for (k in F.BOSS) { var B1 = Object.assign(F.BOSS[k], { box: 'f', villain: 1 });
 ['dead-many-eye', 'bone-eye-tyrant'].forEach(function (m) { D.MON['f-' + m + '-v'] = Object.assign({}, F.MON[m], { villain: 1, as: 'f-' + m }); });
 D.MON['f-stone'] = { nm: 'The Humming Stone', ac: 8, hp: 20, xp: 0, o: [], obj: 1, villain: 1, box: 'f', close: 1 };
 D.MON['f-living-floor'] = MF('The Floor Is Alive', 15, 3, 3, 0, 0, 'odd', [{ at: 'tile', do: 'all', b: [7, 3, 1], t: 'Bites every hero on its tile. +7, 3 damage, miss 1. Nobody walks off that tile, and everybody there counts as standing next to it' }], { box: 'f', still: 1, trapcard: 1, far: 'Else: it waits' });
-D.C.ALLY['f-nameless'] = { i: 45, nm: 'Nobody Special', ac: 12, hp: 2, box: 'f', card: 1, txt: 'Within 1 tile of a monster: steps up and strikes, +7, 1 damage. Else 1 tile towards its hero. Acts before the monsters, and monsters take it for a hero.' };
+D.C.ALLY['f-nameless'] = { i: 45, nm: 'Nobody Special', ac: 12, hp: 2, atk: 7, box: 'f', card: 1, txt: 'Within 1 tile of a monster: steps up and strikes, +7, 1 damage. Else 1 tile towards its hero. Acts before the monsters, and monsters take it for a hero.' };
 // ---- spells: x = what a hero does with it, y = whom a monster takes
 var SPL = function (id, nm, txt, y, a, o) { return Object.assign({ id: 'sp2-' + id, nm: nm, txt: txt, who: y, box: 'f', spell: 1, gp: 0, atkp: a }, o); };
 F.SPELLS = [

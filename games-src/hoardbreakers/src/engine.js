@@ -75,7 +75,8 @@ E.armour = function (m) { var M = D.MON[m.k]; return (M.ac2 && m.hp <= M.rage ? 
 E.need = function (atk, ac) { return Math.max(1, ac - atk); };
 E.chance = function (atk, ac) { return Math.max(0, Math.min(1, (21 - E.need(atk, ac)) / 20)); };
 E.xp = function (G, buy) { return coin(G, buy).reduce(function (a, c) { return a + c.xp; }, 0); };
-function coin(G, buy) { return G.c.noxp || buy && G.c.hoard ? [] : G.c.nohuman ? G.xp.filter(function (c) { return (D.MON[c.k] || {}).fam !== 'human'; }) : buy && G.c.nodead ? G.xp.filter(function (c) { return (D.MON[c.k] || {}).fam !== 'dead'; }) : G.xp; }
+function coin(G, buy) { return G.c.box === 'e' ? coin1(G, buy).filter(function (c) { return !D.MON[c.k].keep; }) : coin1(G, buy); }   // keep = a card that is never spent
+function coin1(G, buy) { return G.c.noxp || buy && G.c.hoard ? [] : G.c.nohuman ? G.xp.filter(function (c) { return (D.MON[c.k] || {}).fam !== 'human'; }) : buy && G.c.nodead ? G.xp.filter(function (c) { return (D.MON[c.k] || {}).fam !== 'dead'; }) : G.xp; }
 function pay(G, need, buy) {   // the cards that make 5 (or what it costs) with the least waste
   if (need <= 0) { ev('pay', { n: 0 }); return true; }
   var a = coin(G, buy).slice().sort(function (p, q) { return q.xp - p.xp; }).slice(0, 12), best = null;
@@ -361,7 +362,7 @@ function run(G) { var n = 0; while (G.todo.length && !G.pend && !G.over && n++ <
   switch (t.k) {
     case 'hatk': hatk(G, t); break; case 'mhit': mhit(G, t); break; case 'after': after(G, t); break;
     case 'loot': if (!G.heroes.some(up)) give(G, h, t.id); else G.pend = { k: 'loot', who: t.h, id: t.id, from: t.from }; break;
-    case 'lvl': if (h.lvl === 1 && !/[df]/.test(G.c.box || '') && E.xp(G) >= 5) G.pend = { k: 'level', who: t.h }; break;
+    case 'lvl': if (h.lvl === 1 && !/[def]/.test(G.c.box || '') && E.xp(G) >= 5) G.pend = { k: 'level', who: t.h }; break;
     case 'daily': G.pend = { k: 'daily', who: t.h, opts: E.dailies(h) }; break;
     case 'slip': var m = G.mons.filter(function (o) { return o.uid === t.uid; })[0], c = m && away(G, hk(m), hk(m)); if (c) shift(G, m, c, 'slip'); break;
     case 'close': m = G.mons.filter(function (o) { return o.uid === t.uid; })[0]; h = unit(G, t.h); c = m && h && up(h) && !E.adj(G, m, h) && beside(G, h, m); if (c) shift(G, m, c); break;
