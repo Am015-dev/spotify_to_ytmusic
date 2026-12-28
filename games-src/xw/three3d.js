@@ -22,7 +22,7 @@ function perfHooks(){if(!PH)return;
     // auto, test and restore changes are not saved; Apply on the result card is a choice by hand (saved, then never auto-changed)
     setLevel:(l,w)=>{if(w==='apply'){try{localStorage.setItem(GFXKEY,l)}catch(e){}V3.pinned=true}setQuality(l)},
     basePR:()=>{const d=window.devicePixelRatio||1;return V3.q==='high'?Math.min(2,d):V3.q==='medium'?Math.min(1.5,d):1},
-    onPixelRatio:v=>{V3.r.setPixelRatio(v);V3.w=0;resize3D()},
+    onPixelRatio:v=>{V3.r.setPixelRatio(XWF.on?XWF.cap(v):v);V3.w=0;resize3D()},
     orbit:t=>{if(t==null){if(V3.orb0!=null){V3.cam.yaw=V3.orb0;V3.orb0=null;V3.ez=null}return}if(V3.orb0==null)V3.orb0=V3.cam.yaw;V3.ez=null;V3.cam.yaw=V3.orb0+Math.sin(t*Math.PI*2)*.6},
     isAnimating:()=>V3.busy,
     beforeTest:()=>{if(typeof toggleMenu==='function')toggleMenu(false)}})}
@@ -52,7 +52,7 @@ function init3D(){const cv=document.getElementById('c3');if(!cv||typeof THREE===
   perfHooks();(PH?PH.raf:requestAnimationFrame)(loop3D);return true}
 // ---- quality levels ----
 function setQuality(q){if(!['high','medium','low'].includes(q))q='high';const r=V3.r;const lo0=V3.q==='low';V3.q=q;glbLoad();if(V3.glbOK&&lo0!==(q==='low'))V3.gid=null;const dpr=window.devicePixelRatio||1;
-  {let want=q==='high'?Math.min(2,dpr):q==='medium'?Math.min(1.5,dpr):1;/* software rendering (no GPU): fewer pixels keeps taps responsive */if(V3.soft)want=Math.min(want,.5);r.setPixelRatio(PH?PH.pixelRatio(want):want)}
+  {let want=q==='high'?Math.min(2,dpr):q==='medium'?Math.min(1.5,dpr):1;/* software rendering (no GPU): fewer pixels keeps taps responsive */if(V3.soft)want=Math.min(want,.5);if(XWF.on)want=XWF.cap(want);r.setPixelRatio(PH?PH.pixelRatio(want):want)}
   const sh=q!=='low',ms=q==='high'?2048:1024,st=q==='high'?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
   if(r.shadowMap.enabled!==sh||V3.key.shadow.mapSize.x!==ms||r.shadowMap.type!==st){r.shadowMap.enabled=sh;r.shadowMap.type=st;V3.key.castShadow=sh;V3.key.shadow.mapSize.set(ms,ms);if(V3.key.shadow.map){V3.key.shadow.map.dispose();V3.key.shadow.map=null}
     V3.scene.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)})}
@@ -520,7 +520,7 @@ function onClick3D(e){if(window.PHN&&PHN.on&&PHN.tap(e))return;const c=V3.r.domE
   const picks=Object.values(V3.ships).filter(g=>g.visible).map(g=>g.userData.pick);const h=rc.intersectObjects(picks)[0];if(h&&typeof uiAct==='function'){uiAct({ship:h.object.userData.ship});return}
   const pt=new THREE.Vector3();if(typeof matPick==='function'&&rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),pt))matPick(pt.x*10,MAT-pt.z*10)}
 // the canvas fills the whole board (width AND height); the camera is refitted to the new aspect ratio
-function resize3D(){if(!V3.r)return;const el=V3.r.domElement.parentElement;const w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight);if(w===V3.w&&h===V3.h)return;V3.w=w;V3.h=h;
+function resize3D(){if(!V3.r)return;const el=V3.r.domElement.parentElement;const w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight);if(w===V3.w&&h===V3.h||XWF.on&&!XWF.sized())return;V3.w=w;V3.h=h;
   V3.r.setSize(w,h,false);V3.camera.aspect=w/h;V3.camera.fov=26;/* a long lens: the far edge of the mat stays almost as large as the near one */V3.camera.updateProjectionMatrix();fitCam(V3.view);V3.ez=null;placeCam();sizePost();renderFrame()}// draw at once: a resized canvas is blank until the next frame
 // ---- post-processing (High): HDR scene in an MSAA target, soft-knee bright pass, three-level blur, bloom + vignette + grade + dither ----
 function makePost(){const P={};const hf={type:THREE.HalfFloatType,depthBuffer:false};
@@ -594,7 +594,7 @@ function shipArt(s){const k=s&&V3.art?V3.art[s.type+':'+FACTIONS[facOf(s)].col]:
 // ---- animation loop ----
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const _v=new THREE.Vector3();
-function loop3D(now){(PH?PH.raf:requestAnimationFrame)(loop3D);if(!V3.on)return;V3.frames++;const raw=(now-V3.clock)/1000;const dt=Math.min(.05,raw);V3.clock=now;V3.t+=dt;const t=V3.t;const reduce=reduceMotion();
+function loop3D(now){(PH?PH.raf:requestAnimationFrame)(loop3D);if(!V3.on||XWF.on&&!XWF.gate(now))return;V3.frames++;const raw=(now-V3.clock)/1000;const dt=Math.min(.05,raw);V3.clock=now;V3.t+=dt;const t=V3.t;const reduce=reduceMotion();
   if(V3.tU)V3.tU.value=t;
   for(let i=V3.later.length-1;i>=0;i--){if(now>=V3.later[i].t){const f=V3.later[i].fn;V3.later.splice(i,1);try{f()}catch(e){}}}
   const cur=G&&G.cur,sel=typeof UI!=='undefined'?UI.sel:null;let nMove=0,easing=false;
@@ -632,7 +632,7 @@ function loop3D(now){(PH?PH.raf:requestAnimationFrame)(loop3D);if(!V3.on)return;
   else if(V3.ez){const e=V3.ez,k=Math.min(1,(now-e.t0)/e.dur),q=ease(k);const C={};for(const n of ['yaw','pitch','dist','tx','tz'])C[n]=e.from[n]+(V3.cam[n]-e.from[n])*q;placeCam(sx,sy,C);if(k>=1)V3.ez=null}
   else placeCam(sx,sy);
   if(XWF.act)XWF.act.tick(now,t,reduce);if(XWF.on)XWF.tick(t,reduce);
-  renderFrame();
+  renderFrame();if(XWF.on)XWF.drawn();
   // what the player should see smoothly: ship moves, bolts and explosions, delayed hits, camera glides and drags, shake, flash, the speed test
   const anyAnim=Object.keys(V3.anim).length>0;
   V3.busy=!!(XWF.act&&XWF.act.busy||anyAnim||easing||V3.fxq.length||V3.later.length||V3.ez||V3.drag||V3.shake>0||V3.flashT>0||PH&&PH.testing);
