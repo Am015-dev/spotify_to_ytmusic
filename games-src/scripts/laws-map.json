@@ -929,7 +929,7 @@
    "pop": "body[data-scr=match] #app:has(.ask),body[data-scr=cup] #app,body[data-scr=after] #app",
    "popline": "#line",
    "pri": ".go",
-   "skip": "^(menu|undo|keep|swap|watch again|last standings|to the title|close|pause|1x|2x|how to|boxes)",
+   "skip": "^(menu|the cup:|undo|keep|swap|watch again|last standings|to the title|close|pause|1x|2x|how to|boxes)",
    "mine": "!!RCGame.S&&(/^(draft|cup|after)$/.test(RCGame.S.scr)||RCGame.S.scr==='rival'&&RCGame.S.ready||!!RCMatch.ask)",
    "move": "RCGame.S?[RCGame.S.G.round,RCGame.S.scr,((RCGame.S.G.p[0].d||{}).got||[]).length,(RCGame.S.G.p[0].d||{}).step].join():0",
    "over": "!!RCGame.S&&RCGame.S.scr==='champ'",
