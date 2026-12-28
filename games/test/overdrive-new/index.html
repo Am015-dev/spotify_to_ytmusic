@@ -1290,7 +1290,7 @@ const pFov=f=>{const a=camera.aspect;return a<.9?Math.min(100,f*(1+.5*Math.min(1
 const DPR2=()=>Math.min(devicePixelRatio||1,2);
 const DRES={s:1,t:0,n:0,sum:0,sq:0,skip:0};function dresStep(ms){if(SET.qm==='auto'||SET.dres!=='on'||paused||document.hidden||!(state==='roam'||state==='race'||state==='countdown')||ms>150||ms<=0){DRES.t=DRES.n=DRES.sum=DRES.sq=0;return}DRES.t+=ms;DRES.sum+=ms;DRES.sq+=ms*ms;DRES.n++;if(DRES.t<2000)return;const a=DRES.sum/DRES.n,sd=Math.sqrt(Math.max(0,DRES.sq/DRES.n-a*a)),cap30=Math.abs(a-33.3)<3&&sd<4;DRES.t=DRES.n=DRES.sum=DRES.sq=0;if(DRES.skip>0){DRES.skip--;return}
   const s=a>22&&!cap30?Math.max(.6,DRES.s-.15):a<15||cap30&&DRES.s<1?Math.min(1,DRES.s+.1):DRES.s;if(s!==DRES.s){const p0=renderer.getPixelRatio();DRES.s=s;resize();if(renderer.getPixelRatio()===p0&&a>22)DRES.s=s+.15;DRES.skip=1}}
-function resize(){const w=innerWidth,h=innerHeight;const cap=Math.min(LOWMEM?1.5:3,{std:1.5,sharp:2,max:3}[SET.res]||{low:1,med:1.5,high:2}[SET.q]),bud=lowGfx?3.4e6:2.8e6;let pr=Math.min(devicePixelRatio||1,cap);if(w*h*pr*pr>bud)pr=Math.sqrt(bud/(w*h));if(SET.qm==='auto'&&lowGfx)pr=Math.min(pr,1.5);if(SET.qm==='auto'&&DRES.s<1)pr=Math.max(.5,pr*DRES.s);else if(SET.dres==='on'&&DRES.s<1)pr=Math.max(Math.min(pr,1),pr*DRES.s);   /* scale-1: Auto graphics scales below 1 css px too (98qg_qgov.js) */if(lowGfx)pr=Math.min(pr,SET.q==='low'?1:2);RZ.n++;
+function resize(){const w=innerWidth,h=innerHeight;const cap=Math.min(LOWMEM?1.5:3,{std:1.5,sharp:2,max:3}[SET.res]||{low:1,med:1.5,high:2}[SET.q]),bud=window.__BUD||(lowGfx?3.4e6:2.8e6);let pr=Math.min(devicePixelRatio||1,cap);if(w*h*pr*pr>bud)pr=Math.sqrt(bud/(w*h));if(SET.qm==='auto'&&lowGfx)pr=Math.min(pr,1.5);if(SET.qm==='auto'&&DRES.s<1)pr=Math.max(.5,pr*DRES.s);else if(SET.dres==='on'&&DRES.s<1)pr=Math.max(Math.min(pr,1),pr*DRES.s);   /* scale-1: Auto graphics scales below 1 css px too (98qg_qgov.js) */if(lowGfx)pr=Math.min(pr,SET.q==='low'?1:2);RZ.n++;
   if(w!==RZ.w||h!==RZ.h||pr!==RZ.pr||renderer.getPixelRatio()!==pr||composer._width!==w||composer._height!==h||composer._pixelRatio!==pr){RZ.w=w;RZ.h=h;RZ.pr=pr;RZ.re++;renderer.setDrawingBufferSize(w,h,pr);composer._pixelRatio=pr;composer.setSize(w,h);bloom.resolution.set(w*pr/2,h*pr/2)}
   SPRSCALE.value=h*pr*.5/Math.tan(THREE.MathUtils.degToRad(34));camera.aspect=w/h;camera.updateProjectionMatrix()}
 const RZ={n:0,re:0,req:0,w:0,h:0,pr:0,tm:0,t:0};function RZ_req(){RZ.req++;RZ.t=performance.now();clearTimeout(RZ.tm);RZ.tm=setTimeout(()=>resize(),250)}
@@ -19583,7 +19583,12 @@ if(FILM.on)try{
      ?frames=0       off, as before          ?frames=.6 .. 1   another size, to compare
      FILM.frames.k   may be changed while the game runs. Two players on one screen, garage and menus stay at full size. */
 {
-  const q = new URLSearchParams(location.search).get('frames'), want = q === null ? .7 : +q;
+  const q = new URLSearchParams(location.search).get('frames'), MOUSE = matchMedia('(pointer:fine)').matches, CARD = PB_gpu(), STRONG = MOUSE && /NVIDIA|GeForce|RTX|Radeon (RX|Pro W)|Apple M/i.test(CARD), want = q === null ? MOUSE ? 1 : .7 : +q;
+  /* a computer with a mouse gets every point (owner, 28 Dec: "horrible resolution": 1565 x 876 points stretched over 2560 x 1432). Only when the game's own control has gone down does the picture shrink there.
+     Half the points stays the rule for phones. A strong graphics card may also draw the full size of a large screen */
+  if (STRONG) window.__BUD = 5.2e6;
+  if (MOUSE && store.get('mho_film_gov', 0) !== 2) { store.set('mho_film_gov', 2); GOV.s = 1; GOV.d = 0; if (GOV.on) GOV_apply(1); }   // quality saved while the picture loop ran twice
+  if (STRONG) resize();
   if (want > 0) {
     const F = FILM.frames = { k: clamp(want, .5, 1), now: 1 }, PT = new Float32Array([1]), src = { value: new THREE.Vector2(1, 1) }, amt = { value: 0 };
     /* drops of light are sized in points of the picture: they shrink with it */
@@ -19603,7 +19608,7 @@ if(FILM.on)try{
     m.needsUpdate = true;
     const size = k => { const pr = renderer.getPixelRatio(); composer._pixelRatio = pr * k; composer.setSize(innerWidth, innerHeight); bloom.resolution.set(innerWidth * pr * k / 2, innerHeight * pr * k / 2); SPRSCALE.value = innerHeight * pr * k * .5 / Math.tan(THREE.MathUtils.degToRad(34)); PT[0] = k; F.now = k; amt.value = k < .999 ? 1 : 0; src.value.set(Math.floor(composer.renderTarget1.width), Math.floor(composer.renderTarget1.height)); };
     /* never under .6 points for a point of the page: the game's own control may already have made the picture small */
-    const goal = () => (typeof SP_S !== 'undefined' && SP_S.on) || !(state === 'roam' || state === 'race' || state === 'countdown') ? 1 : Math.min(1, Math.max(F.k, .6 / renderer.getPixelRatio()));
+    const goal = () => (typeof SP_S !== 'undefined' && SP_S.on) || !(state === 'roam' || state === 'race' || state === 'countdown') ? 1 : Math.min(1, Math.max(MOUSE && q === null && GOV.s < .8 ? .8 : F.k, .6 / renderer.getPixelRatio()));
     /* the game compares sizes before it renews its buffers: show it the ones it knows, then put ours back only if it renewed them */
     resize = (f => function () { const k = F.now, re = RZ.re; if (k !== 1) composer._pixelRatio = renderer.getPixelRatio(); const r = f.apply(this, arguments);
       if (k !== 1) { if (RZ.re !== re) size(k); else { composer._pixelRatio = renderer.getPixelRatio() * k; SPRSCALE.value *= k; } } return r; })(resize);
@@ -19866,7 +19871,7 @@ void main(){ vec3 p=P(vUv); float z=-p.z,ao=1.,ray=0.,dust=0.,j=(mod((mod(floor(
     vec3 n=normalize(cross(P(vUv+vec2(px.x,0.))-p,P(vUv+vec2(0.,px.y))-p));
 #endif
     float o=0.;
-    for(int i=0;i<TAPS;i++){ float k=(float(i)+.5+j*.5)/float(TAPS),g=(float(i)*2.4+j*6.283); float R=mix(.25,2.6,k*k); vec2 s=vec2(cos(g),sin(g))*min(R/z*uPrj*.5,vec2(.16)); vec3 v=P(vUv+s)-p; float l=length(v); o+=max(0.,dot(n,v)/(l+.05)-.08)*smoothstep(4.,1.2,l); }
+    for(int i=0;i<TAPS;i++){ float k=(float(i)+.5+j*.5)/float(TAPS),g=(float(i)*2.4+j*6.283); float R=mix(.12,1.3,k*k); vec2 s=vec2(cos(g),sin(g))*min(R/z*uPrj*.5,vec2(.045)); vec3 v=P(vUv+s)-p; float l=length(v); o+=max(0.,dot(n,v)/(l+.05)-.08)*smoothstep(1.7,.6,l); }
     ao=1.-min(1.,o/float(TAPS)*5.2)*smoothstep(95.,50.,z); }
   if(uStep>3.5){ vec3 w=(uCam*vec4(p,1.)).xyz,e=uCam[3].xyz,v=w-e; float L=min(length(v),95.); v=normalize(v); vec3 A=normalize(cross(uSun,vec3(0.,1.,0.))),B=cross(A,uSun);
     if(uSunV.z<0.){ vec2 s=uSunV.xy/-uSunV.z*uPrj*.5+.5,q=(s-vUv); q*=min(1.,.75/max(length(q),1e-4)); float m=0.; for(int i=0;i<RAYS;i++){ float k=(float(i)+j)/float(RAYS); vec2 t=vUv+q*k; m+=step(.99995,texture2DLodEXT(tD,clamp(t,0.,1.),0.).r)*(1.-k*.6); } ray=m/float(RAYS)*pow(max(dot(v,uSun),0.),3.); }
@@ -19874,10 +19879,10 @@ void main(){ vec3 p=P(vUv); float z=-p.z,ao=1.,ray=0.,dust=0.,j=(mod((mod(floor(
   gl_FragColor=vec4(ao,ray,dust,1.); }`, ['tD', 'uInv', 'uCam', 'uPrj', 'px', 'uSunV', 'uSun', 'uStep', 'uT', 'uGround']),
   full: LAD_fs(`varying vec2 vUv; uniform sampler2D tH; uniform vec2 px; uniform vec3 uC; uniform float uStep,uK;
 void main(){ vec2 u=(floor(vUv/px-.5)+1.)*px; vec3 h=(texture2D(tH,u-px).rgb+texture2D(tH,u+px*vec2(1.,-1.)).rgb+texture2D(tH,u+px*vec2(-1.,1.)).rgb+texture2D(tH,u+px).rgb)*.25;
-  float a=mix(.10,1.,h.r); vec3 c=vec3(.004,.004,.012)*(1.-h.r); if(uStep>3.5){ float b=min(.7,h.b*1.9)*.55*uK; a*=1.-b; c+=uC*(b*.62+h.g*.5*uK); } gl_FragColor=vec4(c,a); }`, ['tH', 'px', 'uC', 'uStep', 'uK']),
+  float a=mix(.25,1.,h.r); vec3 c=vec3(.004,.004,.012)*(1.-h.r); if(uStep>3.5){ float b=min(.7,h.b*1.9)*.55*uK; a*=1.-b; c+=uC*(b*.62+h.g*.5*uK); } gl_FragColor=vec4(c,a); }`, ['tH', 'px', 'uC', 'uStep', 'uK']),
   setSize(w, h) { this.rt.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1)); this.px.set(1 / Math.max(1, w >> 1), 1 / Math.max(1, h >> 1)); },
   go(R, m, to, u) { for (const k in u) m.uniforms[k].value = u[k]; this.me.material = m; R.setRenderTarget(to); R.render(this.sc, this.cam); },
-  fit() { const q = FILM.q > 1 ? 5 : 8, d = this.half.defines; if (d.TAPS !== q) { d.TAPS = q; d.RAYS = q; d.DUST = q > 5 ? 4 : 3; d.BEAM = q > 5 ? 'N(b*.15+uT*.02)*.75+N(b*.5-uT*.03)*.25' : 'N(b*.15+uT*.02)*.86+.07'; this.half.needsUpdate = true; } },
+  fit() { const q = FILM.q > 1 ? 5 : 12, d = this.half.defines; if (d.TAPS !== q) { d.TAPS = q; d.RAYS = Math.min(q, 8); d.DUST = q > 5 ? 4 : 3; d.BEAM = q > 5 ? 'N(b*.15+uT*.02)*.75+N(b*.5-uT*.03)*.25' : 'N(b*.15+uT*.02)*.86+.07'; this.half.needsUpdate = true; } },
   render(R, write, read) {
     this.fit();
     const e = camera.projectionMatrix.elements, s = this.sun.copy(FILM.light.sun).transformDirection(camera.matrixWorldInverse), L = moonL.color, k = moonL.intensity * .16;
@@ -19887,7 +19892,8 @@ void main(){ vec2 u=(floor(vUv/px-.5)+1.)*px; vec3 h=(texture2D(tH,u-px).rgb+tex
   dispose() { this.rt.dispose(); },
 };
 Object.assign(LAD_POST.full, { transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.SrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });   // light over the scene, darker by its alpha; the scene's own alpha (distance for the far blur) stays
-LAD_POST.half.defines = { TAPS: 8, RAYS: 8, DUST: 4, BEAM: 'N(b*.15+uT*.02)' }; LAD_POST.me.frustumCulled = false; LAD_POST.sc.add(LAD_POST.me);
+/* near and small only: samples far from the point drew every edge several times, streaks over trees and walls (owner, 28 Dec: "horrible resolution") */
+LAD_POST.half.defines = { TAPS: 12, RAYS: 8, DUST: 4, BEAM: 'N(b*.15+uT*.02)' }; LAD_POST.me.frustumCulled = false; LAD_POST.sc.add(LAD_POST.me);
 function LAD_finish() {   // depth as a picture: only while the step is on
   const on = LAD.step >= 3 && !FILM_split(); if (on === LAD_POST.enabled) return; LAD_POST.enabled = on;
   for (const t of [composer.renderTarget1, composer.renderTarget2]) { if (t.depthTexture) t.depthTexture.dispose(); t.depthTexture = on ? new THREE.DepthTexture(t.width, t.height, THREE.UnsignedInt248Type, undefined, undefined, undefined, undefined, undefined, undefined, THREE.DepthStencilFormat) : null; t.dispose(); }
@@ -20056,6 +20062,110 @@ if (new URLSearchParams(location.search).get('alive') !== '0') {
 
 }catch(e){console.error('film 70-alive.js',e)}
 
+/* 80-near.js */
+if(FILM.on)try{
+/* NEAR: what one sees from close by. Three parts, each with its own switch: `?habit=0`, `?people=0`, `?dark=0`; `?near=0` = without this file. Looks only: place, speed, rules and dice of a car are never written.
+   HABITS: each of the four drivers of 70-alive.js moves its car about ONE axis of its own, so big that the outline tells who it is: calm hardly moves, a small slow sway, hurried DARTS from side to side, lost SHAKES its head, show-off does WHEELIES. The same four in track races.
+   PEOPLE: fewer, larger, in small groups at the kerb of MY road; they wave, and step back if I come near.   DARK: soft dark spots on the ground under and round what stands there: one draw call, no pass over the whole picture. */
+{ const q = new URLSearchParams(location.search), has = k => q.get('near') !== '0' && q.get(k) !== '0';
+  const NE = FILM.near = { habit: has('habit'), people: has('people'), dark: has('dark'), who: ['SWAYS', 'DARTS', 'SHAKES', 'WHEELIE'], fans: [], ms: 0, n: 0, t: 0 };
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches ? .3 : 1, soft = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+  const free = () => state === 'roam' && RO.on && !RO.ch && !(RO.sp && !RO.sp.done) && !!HUB.cars && !!HUB.nodes;
+  const E3 = new THREE.Euler(), M4 = new THREE.Matrix4(), Q4 = new THREE.Quaternion(), V3 = new THREE.Vector3(), fr = mkF();
+  let seed = 90210; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+  /* ---------- habits ---------- up = nose up, roll, yaw in radians, side in metres; g = how much of it (0..1) */
+  const H = { up: 0, roll: 0, yaw: 0, side: 0 };
+  function habit(w, t, g) { H.up = H.roll = H.yaw = H.side = 0; g *= calm;
+    if (w === 0) { H.roll = .15 * Math.sin(t * 1.6) * g; }
+    else if (w === 1) { const s = Math.sin(t * 5.6), c = Math.cos(t * 5.6), k = Math.tanh(s * 2.6); H.side = 1.7 * k * g; H.yaw = .42 * c * (1 - k * k) * 1.6 * g; H.roll = -.06 * c * g; }
+    else if (w === 2) { const u = t % 3.4, e = soft(0, .25, u) * (1 - soft(2.3, 2.7, u)); H.yaw = 1.1 * Math.sin(u * 5.46) * e * g; H.up = -.1 * e * g; }
+    else { const u = t % 3; H.up = (.78 * soft(0, .32, u) * (1 - soft(1.35, 1.62, u)) + (u > 1.62 ? -.07 * Math.sin((u - 1.62) * 14) * Math.exp(-(u - 1.62) * 4) : u > .3 ? .04 * Math.sin(u * 13) * (1 - soft(1.2, 1.35, u)) : 0)) * g; }
+    return H; }
+  if (NE.habit) {
+    /* city traffic: between the seat on the road and the drawing of body and wheels */
+    FX19_seat = (f => function (c, dx, dz, im, M) { const r = f.apply(this, arguments); if (c.alW == null || c.pk || c.tr || c.dead > 0 || !free()) return r; const d = Math.hypot(c.x - RO.x, c.z - RO.z); if (d > 110) return r;
+      const B = im.userData.fxWB, l = B ? B.l : 1.3, wide = B ? B.w : .8, near = soft(5, 9, d);   /* beside me a car is where the game has it */
+      habit(c.alW, NE.t + (c.j * 7 + c.k * 3) * .37, .5 + .5 * soft(.5, 5, c.cv || 0)); H.side *= near; H.yaw *= .4 + .6 * near; c.neX = H.side * dz; c.neZ = -H.side * dx; c.neT = NE.t;
+      M4.makeRotationFromEuler(E3.set(-H.up, H.yaw, H.roll)).setPosition(H.side, Math.abs(Math.sin(H.up)) * l + Math.abs(Math.sin(H.roll)) * wide, 0); M.multiply(M4); return r; })(FX19_seat);
+    /* rivals on a circuit: on top of 35-race-feel.js */
+    const kind = s => s.neW ?? (s.neW = (i => i % 4 === 0 ? 0 : ({ blocks: 1, late: 2, outside: 3 })[FILM.feel ? FILM.feel.of(s).who : ''] ?? i % 4)(Math.max(0, ships.indexOf(s)))); NE.kind = kind;
+    posShip = (f => function (s, dt, snap) { const r = f.apply(this, arguments); if (!s || s.isPlayer || snap || !dt || !pl || (state !== 'race' && state !== 'finished') || !s.mesh || s.air || (s.boatK || 0) > .5 || s.dead > 0 || s.eliminated || typeof SP_S !== 'undefined' && SP_S.on) return r; const ud = s.mesh.userData, m = ud.m; if (!m || !ud.gbM || !ud.gbM.length || Math.abs(tdd(s.dist, pl.dist)) > 150) return r;
+      let room = 1; for (const o of ships) if (o !== s && !(o.dead > 0) && !o.eliminated) room = Math.min(room, Math.max(soft(5.5, 10, Math.abs(tdd(o.dist, s.dist))), soft(3, 5.5, Math.abs(o.x - s.x))));
+      const k = s.neR = (s.neR ?? 1) + (room - (s.neR ?? 1)) * Math.min(1, dt * 5), i = ships.indexOf(s), sc = m.scale.y || 1; if (!s.neL) { s.neL = 1.3; s.neB = .8; for (const w of ud.gbM) if (w.userData.r) { s.neL = Math.max(s.neL, w.position.z * sc); s.neB = Math.max(s.neB, Math.abs(w.position.x) * sc); } }
+      habit(kind(s), raceT + i * 1.37, soft(4, 14, s.v)); H.side = clamp(s.x + H.side * k, -MARGIN, MARGIN) - s.x; H.yaw *= (.25 + .75 * k) * .6; H.roll *= .5 + .5 * k;
+      const F = frameAt(TD, s.dist, fr); m.position.addScaledVector(F.r, H.side).addScaledVector(F.u, Math.sin(Math.abs(H.up)) * s.neL + Math.abs(Math.sin(H.roll)) * s.neB); if (ud.shadow) ud.shadow.position.addScaledVector(F.r, H.side);
+      m.quaternion.multiply(Q4.setFromEuler(E3.set(H.up, H.yaw, H.roll))); return r; })(posShip); }
+
+  /* ---------- people ---------- */
+  const crew = new Map(); NE.crew = crew;
+  function road(x, z) { const a = cityAt(x, z); if (a && a.d < 12 && a.road.cls !== 'ped' && !a.road.ab) return { x: a.p.x, z: a.p.z, tx: a.p.tx, tz: a.p.tz, w: a.road.w }; const f = fillAt(x, z); if (!f || f.d > f.r.w / 2 + 6) return null; const r = f.r, t = clamp((x - r.x0) * r.ux + (z - r.z0) * r.uz, 0, r.L); return (r.cross || []).some(c => Math.abs(c[0] - t) < 13) ? null : { x: r.x0 + r.ux * t, z: r.z0 + r.uz * t, tx: r.ux, tz: r.uz, w: r.w }; }
+  let wait = 0, turn = 0;
+  function invite() { const fx = Math.sin(RO.h), fz = Math.cos(RO.h), v = Math.abs(RO.v), P = HUB.peds, PN = LV_pn(P.length); if (NE.fans.length >= 4 || RO.onAB) return;
+    for (const D of [clamp(v * 3 + 22, 34, 95), clamp(v * 3 + 52, 64, 125)]) { const p = road(RO.x + fx * D, RO.z + fz * D); if (!p) continue; const s = Math.sign(p.tx * fx + p.tz * fz) || 1, tx = p.tx * s, tz = p.tz * s; if (tx * fx + tz * fz < .9 || NE.fans.some(g => Math.hypot(g.x - p.x, g.z - p.z) < 30) || JUNC.some(J => Math.hypot(J.x - p.x, J.z - p.z) < J.r + 6)) continue;
+      const me = (RO.x - p.x) * tz - (RO.z - p.z) * tx, W = p.w / 2; if (Math.abs(me) > W + 2) continue; const o = (me < 0 ? -1 : 1) * (p.w < 15 && turn++ % 2 ? -1 : 1), g = { x: p.x, z: p.z, tx, tz, o, W, n: 0 }, L = [];
+      for (let i = 0; i < PN && L.length < 3; i++) { const q = P[i]; if (q.cw || q.ofS || crew.has(q) || FILM.alive && FILM.alive.crew.has(q)) continue; const rx = q._x - RO.x, rz = q._z - RO.z, al = rx * fx + rz * fz; if (al < -12 || Math.hypot(rx, rz) > 130 || q._x !== q._x) L.push([i, q]); }
+      if (L.length < 2) return; L.forEach(([i, q], k) => { const lat = o * (W - .3 + (k % 2) * .5), a = (k - (L.length - 1) / 2) * 1.75, x = p.x + tz * lat + tx * a, z = p.z - tx * lat + tz * a; const c = cityAt(x, z), f = fillAt(x, z); if (c && c.road.cls !== 'ped' && c.d < c.road.w / 2 - .8 || f && f.d < f.r.w / 2 - .8 || roamHit(x, z, .5, groundAt(x, z, RO.y + 3) + .3)) return;   /* never in the lane of another road */ q.ofS = { x, z, h: Math.atan2(-o * tz, o * tx), near: 1 }; q._x = x; q._z = z; q.yc = 0; q.y = RO.y + 1; q.jx = q.jz = 0; crew.set(q, { g, lat, a, k, b: 0, hop: 0, h: 0, off: 0 }); g.n++; });
+      if (g.n) { NE.fans.push(g); return; } } }
+  const leave = q => { crew.delete(q); q.ofS = null; q.jy = q.jv = q.spin = 0; LV_pedPut(q); };
+  function meet(dt) { const on = free() && (!RO.foot || RO.foot === 'car') && !RO.wk; if (on && (wait -= dt) <= 0) { wait = .3; invite(); }
+    for (const g of [...NE.fans]) { const al = (g.x - RO.x) * g.tx + (g.z - RO.z) * g.tz, far = Math.hypot(g.x - RO.x, g.z - RO.z); if (!on || al < -14 || far > 150) { for (const [q, r] of crew) if (r.g === g) leave(q); NE.fans.splice(NE.fans.indexOf(g), 1); } }
+    for (const [q, r] of crew) { const g = r.g, al = (g.x - RO.x) * g.tx + (g.z - RO.z) * g.tz + r.a, v = Math.max(6, Math.abs(RO.v)), me = (RO.x - g.x) * g.tz - (RO.z - g.z) * g.tx, gap = g.o * (r.lat - me), close = al < v * 1.5 + 5 && al > -7;
+      const need = close ? clamp(gap < 5.2 ? 1.5 : 0, 0, 9) + Math.max(0, 1.4 - gap) : 0, wave = close || al < v * 3 + 12 ? 1 : 0; r.b += clamp(need - r.b, -dt * 1.6, dt * 7); r.h += (wave - r.h) * Math.min(1, dt * 7); r.back = need > .1; q.jy = 1e-9; q.jv = q.kx = q.kz = q.spin = 0; } }
+  if (NE.people) { SC_K.ped *= 1.5;
+    LV_walk = (f => function () { return Math.round(f.apply(this, arguments) * .6); })(LV_walk);
+    pedStep = (f => function (dt) { const t0 = performance.now(); try { if (HUB.peds) meet(dt); } catch (e) { NE.err(e); } NE.ms += performance.now() - t0; const o = f.apply(this, arguments); for (const q of crew.keys()) if (q.jy <= 1e-6) q.jy = 0; return o; })(pedStep);
+    const part = (m, i, x, y, a, b, c) => { _pA[0] = x; _pA[1] = y; _pA[2] = 0; _pA[3] = a; _pA[4] = b; _pA[5] = c; L3_part(m, i); };
+    L3_pose = (f => function (p, i, x, z, h, S2, air, S, d, sp, dt) { const r = crew.get(p); if (!r) return f.apply(this, arguments); const Q = HUB.pP, g = r.g, t = NE.t * 1 + i * 1.7, b = r.b, going = r.back && b < 1.4 ? 1 : 0, hop = r.back ? 0 : Math.abs(Math.sin(t * 6)) * .3 * r.h * calm, X = x + g.tz * g.o * b, Z = z - g.tx * g.o * b, face = Math.atan2(RO.x - X, RO.z - Z), leg = going ? Math.sin(t * 16) * .8 : 0;
+      p._x = X; p._z = Z; _pq.setFromAxisAngle(_hup, h + clamp(angDiff(face, h), -1.1, 1.1)); _pB.compose(_pv.set(X, p.y + hop, Z), _pq, _ps.set(S2, S2, S2));
+      const lean = r.back ? -.16 * Math.min(1, b) : 0, up = r.h, sw = Math.sin(t * 10) * .45 * up, aL = r.back ? -1.5 * up : r.k % 2 ? -2.9 * up : -.1, aR = r.back ? -1.5 * up : -2.9 * up, oL = r.back ? -.5 : r.k % 2 ? -.12 - sw : -.12, oR = r.back ? .5 : .12 + sw;
+      part(Q.legL, i, -.3, 1.25, leg, 0, 0); part(Q.legR, i, .3, 1.25, -leg, 0, 0); part(Q.hip, i, 0, 1.36, 0, 0, 0); part(Q.tor, i, 0, 2.22, lean, 0, 0); part(Q.armL, i, -.86, 2.78, aL, 0, oL); part(Q.handL, i, -.86, 2.78, aL, 0, oL); part(Q.armR, i, .86, 2.78, aR, 0, oR); part(Q.handR, i, .86, 2.78, aR, 0, oR); part(Q.head, i, 0, 3.32, lean, 0, 0); part(Q.hair, i, 0, 3.62, lean, 0, 0); return true; })(L3_pose); }
+
+  /* ---------- dark corners ---------- one flat square a thing; its four corners follow the ground; dark inside the foot, fading out over `m` metres */
+  if (NE.dark) { const N = 620, g = new THREE.InstancedBufferGeometry(), at = (n, k) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(N * k), k); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(n, a); return a; };
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, 0, -1, 1, 0, -1, -1, 0, 1, 1, 0, 1]), 3)); g.setIndex([0, 2, 1, 1, 2, 3]); const aP = at('aP', 4), aS = at('aS', 4), aH = at('aH', 4);   /* P: x z heading strength, S: half width, half length, fade, 1 = kerb, 3 = foot of a wall: strips without fade at their ends; 2 = a thing on the grass, which is drawn up to 27 cm above the height one drives on, H: heights */
+    const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -12, blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,   /* the scene's alpha is the distance for the far blur */
+      vertexShader: 'attribute vec4 aP,aS,aH;varying vec2 v;varying vec3 h;varying float k;void main(){vec2 e=vec2(aS.x+aS.z,aS.y+(mod(aS.w,2.)>.5?0.:aS.z));v=position.xz*e;h=vec3(aS.xy,mod(aS.w,2.)>.5?-aS.z:aS.z);float c=cos(aP.z),s=sin(aP.z);vec2 u=position.xz*.5+.5;float y=mix(mix(aH.x,aH.y,u.x),mix(aH.z,aH.w,u.x),u.y);vec4 p=viewMatrix*vec4(aP.x+v.x*c+v.y*s,y+(aS.w>1.5?.3:.06),aP.y-v.x*s+v.y*c,1.);k=aP.w*smoothstep(95.,60.,-p.z);gl_Position=projectionMatrix*p;}',
+      fragmentShader: 'varying vec2 v;varying vec3 h;varying float k;void main(){vec2 q=max(abs(v)-h.xy,0.);float d=h.z<0.?q.x/-h.z:length(q)/h.z;d=max(0.,1.-d);gl_FragColor=vec4(0.,0.,0.,k*d*d);}' });
+    const im = new THREE.Mesh(g, mat); im.name = 'near_dark'; im.frustumCulled = false; im.raycast = () => { }; im.renderOrder = 1; im.userData.keep = 1; NE.mesh = im; let n = 0, still = 0, cx = 1e9, cz = 1e9, props = null, grid = null;
+    const put = (x, z, h, k, w, l, m, strip, a, b, c, d) => { if (n >= N) return; aP.setXYZW(n, x, z, h, k); aS.setXYZW(n, w, l, m, strip); aH.setXYZW(n++, a, b, c, d); };
+    const hts = new WeakMap(), foot = (o, x, z, h, k, w, l, m, strip, y0) => { let q = hts.get(o); if (!q) { const c = Math.cos(h), s = Math.sin(h), X = w + m, Z = l + (strip % 2 ? 0 : m), y = (a, b) => groundAt(x + a * c + b * s, z - a * s + b * c, y0 + 1.5); hts.set(o, q = [y(-X, -Z), y(X, -Z), y(-X, Z), y(X, Z)]); q.ok = Math.max(...q) - Math.min(...q) < 1 + (X + Z) * .3; } if (q.ok) put(x, z, h, k, w, l, m, strip, ...q); };
+    const FOOT = { lamp: [.16, .75, .7], tree: [.35, 1.5, .62], tree2: [.35, 1.5, .62], tree3: [.35, 1.5, .62], bush: [.5, .7, .55], bench: [.7, .5, .6], bin: [.3, .5, .65], planter: [.7, .5, .6], dumpster: [.9, .7, .65], post: [.1, .45, .6], hydrant: [.2, .4, .6], sign: [.12, .5, .6], crate: [.5, .5, .6], car: [.85, .7, .75], car2: [.85, .7, .75], car3: [.85, .7, .75], car4: [.85, .7, .75], tlight: [.16, .7, .7], clight: [.16, .7, .7], stop: [.8, .7, .6], container: [1.2, 1, .7] };
+    /* a wall: pieces of 7 m on the sides that look at me */
+    const sides = new WeakMap(), walls = o => { const c = o.c ?? 1, s = o.s ?? 0, dx = RO.x - o.x, dz = RO.z - o.z, lx = dx * c - dz * s, lz = dx * s + dz * c; let W = sides.get(o); if (!W) sides.set(o, W = {});
+      for (const [k, nx, nz, half, off, near] of [[0, 1, 0, o.hd, o.hw, lx], [1, -1, 0, o.hd, o.hw, -lx], [2, 0, 1, o.hw, o.hd, lz], [3, 0, -1, o.hw, o.hd, -lz]]) { if (near < off) continue; const m = Math.max(1, Math.round(half / 3.5)), l = half / m;
+        for (let i = 0; i < m; i++) { const u = -half + l * (2 * i + 1), ax = nx ? nx * off : u, az = nx ? u : nz * off, x = o.x + ax * c + az * s, z = o.z - ax * s + az * c; if (n > 230 || Math.hypot(x - RO.x, z - RO.z) > 60) continue; foot(W[k * 100 + i] || (W[k * 100 + i] = {}), x, z, Math.atan2(s, c) + (nx ? 0 : Math.PI / 2), .92, .3, l, 3, 3, RO.y + 1); } } };
+    const R0 = 72, ends = new Map();
+    function around() { if (props !== HUB.props) { props = HUB.props; grid = new Map(); for (const p of props || []) { if (!FOOT[p.t]) continue; const k = Math.floor(p.x / 40) * 10000 + Math.floor(p.z / 40); let L = grid.get(k); if (!L) grid.set(k, L = []); L.push(p); } }
+      n = 0; const kx = Math.floor(RO.x / 40), kz = Math.floor(RO.z / 40), seen = new Set();
+      for (let a = -2; a < 3; a++) for (let b = -2; b < 3; b++) { const k = (kx + a) * 10000 + kz + b;
+        for (const o of HUB.grid && HUB.grid.get(k) || []) { if (seen.has(o) || o.rh !== undefined && o.rh < 1.3 || o.y0 != null && !bFloor(o, o.y0)) continue; seen.add(o); walls(o); }
+        for (const p of grid.get(k) || []) { if (p.dead || p.hid || Math.hypot(p.x - RO.x, p.z - RO.z) > R0 || n > 400) continue; const f = FOOT[p.t]; foot(p, p.x, p.z, p.ry || 0, f[2], f[0], f[0], f[1], 2, p.y ?? RO.y); } }
+      const gx = Math.floor(RO.x / 64), gz = Math.floor(RO.z / 64);
+      const strip = (id, x0, z0, x1, z1, w) => { const L = Math.hypot(x1 - x0, z1 - z0); if (L < .5 || L > 40) return; const h = Math.atan2(x1 - x0, z1 - z0), tx = (x1 - x0) / L, tz = (z1 - z0) / L, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2; if (Math.hypot(mx - RO.x, mz - RO.z) > R0 || JUNC.some(J => Math.hypot(J.x - mx, J.z - mz) < J.r + 3)) return; for (const s of [-1, 1]) { const key = id + s; let o = ends.get(key); if (!o) ends.set(key, o = {}); if (n < 500) foot(o, mx + tz * s * w / 2, mz - tx * s * w / 2, h, .68, .12, L / 2, .95, 1, RO.y); } };
+      if (ends.size > 4000) ends.clear();
+      for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const k = (gx + a) * 100000 + gz + b, L = CITY_G.get(k) || []; for (let j = 0; j < L.length; j += 2) { const S = CITY_S[L[j]], p = S.pts[L[j + 1]], e = S.pts[L[j + 1] + 1]; if (e && S.r.cls !== 'ped' && !S.r.ab) strip(L[j] + '.' + L[j + 1] + '.', p.x, p.z, e.x, e.z, S.r.w); }
+        for (const r of FILL_G && FILL_G.get(k) || []) { if (seen.has(r)) continue; seen.add(r); for (let t = 0; t < r.L - 1; t += 10) { const e = Math.min(r.L, t + 10); if ((r.cross || []).some(c => Math.abs(c[0] - (t + e) / 2) < 9)) continue; strip('f' + r.x0.toFixed() + '.' + r.z0.toFixed() + '.' + t + '.', r.x0 + r.ux * t, r.z0 + r.uz * t, r.x0 + r.ux * e, r.z0 + r.uz * e, r.w); } } }
+      still = n; }
+    /* moving things, each picture */
+    const under = (x, y, z, h, w, l, m, k, hx = 0) => put(x, z, h, k, w, l, m, 0, y - hx, y - hx, y + hx, y + hx);
+    function dark() { const city = state === 'roam' && RO.on && HUB.grp && HUB.grp.visible, race = !city && ['countdown', 'race', 'finished'].includes(state) && !!pl; im.visible = !!(city || race) && !(typeof SP_S !== 'undefined' && SP_S.on); if (!im.visible) return; if (im.parent !== scene) scene.add(im);
+      if (city) { if (Math.hypot(RO.x - cx, RO.z - cz) > 10 || props !== HUB.props) { cx = RO.x; cz = RO.z; around(); } n = still; if (Math.abs(RO.y - groundAt(RO.x, RO.z, RO.y + 1)) < .35 && (pl.boatK || 0) < .5 && (!RO.foot || RO.foot === 'car') && !RO.wk) { const s = Math.sin(RO.h) * 2.5, c = Math.cos(RO.h) * 2.5; under(RO.x, RO.y, RO.z, RO.h, .75, 1.75, .75, .85, (groundAt(RO.x + s, RO.z + c, RO.y + 1) - groundAt(RO.x - s, RO.z - c, RO.y + 1)) / 2); }
+        for (const c of HUB.cars) { if (c.dead > 0 || c.x == null || Math.abs(c.x - RO.x) > 70 || Math.abs(c.z - RO.z) > 70 || n > 560) continue; const e = c.neT > NE.t - .1; under(c.x + (e ? c.neX : 0), c.y || 0, c.z + (e ? c.neZ : 0), Math.atan2(c.hdx ?? c.CVhx ?? 0, c.hdz ?? c.CVhz ?? 1), .65, 1.6, .65, .8, 2.2 * Math.sin(-(c.fsk ? c.fpt : 0))); }
+        for (const p of HUB.peds || []) if (n < N && p._x === p._x && Math.abs(p._x - RO.x) < 45 && Math.abs(p._z - RO.z) < 45) under(p._x, p.y, p._z, 0, .15, .15, .55, p.jy > 0 ? .25 : .7); }
+      else { n = 0; cx = 1e9; for (const s of ships) { if (!s.mesh.visible || s.air || s.dead > 0 || (s.boatK || 0) > .5 || Math.abs(tdd(s.dist, pl.dist)) > 90) continue; const F = frameAt(TD, s.dist, fr); V3.copy(F.p).addScaledVector(F.r, s.x); const h = Math.atan2(F.t.x, F.t.z), a = F.r.y, b = F.t.y; put(V3.x, V3.z, h, .8, 1, 2, .8, 0, V3.y - 1.8 * a - 2.8 * b, V3.y + 1.8 * a - 2.8 * b, V3.y - 1.8 * a + 2.8 * b, V3.y + 1.8 * a + 2.8 * b); } }
+      g.instanceCount = n; NE.dots = n; aP.needsUpdate = aS.needsUpdate = aH.needsUpdate = true; }
+    NE.draw = dark;
+    composer.render = (f => function () { const t0 = performance.now(); try { dark(); } catch (e) { NE.err(e); im.visible = false; } NE.ms += performance.now() - t0; return f.apply(this, arguments); })(composer.render);
+    /* the picture that already holds dark corners (60-ladder.js): stronger, at no cost */
+    const L = composer.passes.find(p => p.half && p.full); if (L) { L.half.fragmentShader = L.half.fragmentShader.replace('*5.2)', '*8.5)').replace('mix(.25,2.6,k*k)', 'mix(.2,2.2,k*k)'); L.half.needsUpdate = true; } }
+
+  NE.err = e => { if (!NE.e1) { NE.e1 = 1; console.error('film near', e); } };
+  hubTrafficStep = (f => function (dt) { NE.t += dt; NE.n++; return f.apply(this, arguments); })(hubTrafficStep);
+}
+
+}catch(e){console.error('film 80-near.js',e)}
+
 /* 97-carload.js */
 if(FILM.on)try{
 /* CARLOAD (28 Dec, the owner's iPhone: no own car at all). Real cause: 128 cars of the garage are made of bricks from a file of their own (models/*.js).
@@ -20085,12 +20195,12 @@ if (new URLSearchParams(location.search).get('side') !== '0') LKG_step = (f => f
   q.sideDone = 1; SIDE.runs++; SIDE.n += P.length - q.sideP; SIDE.ms += t0 - q.side0; return f.apply(this, arguments); })(LKG_step);
 /* the menu: its first picture asked for about 60 programs one after the other, each one a stop (10.6 s in one piece on the owner's laptop). Now trial pictures come first: the game does everything for a picture,
    but nothing is drawn, only the programs it would need are handed out; when all are built, side by side, the real pictures begin */
-if (new URLSearchParams(location.search).get('side') !== '0') frame = (f => { let t0 = 0, ok = 0, tries = 0; const ids = () => new Set(renderer.info.programs.map(p => p.id));
+if (new URLSearchParams(location.search).get('side') !== '0') frame = (f => { let t0 = 0, ok = 0, tries = 0, quiet = false; const ids = () => new Set(renderer.info.programs.map(p => p.id));
   const trial = now => { const had = ids(), cr = composer.render, own = Object.prototype.hasOwnProperty.call(composer, 'render'); composer.render = () => { try { P2_compile(scene, camera); if (LKG.on) { const Q = [], R = renderer, rt = R.getRenderTarget(); LKG_passQ(Q); R.setRenderTarget(composer.readBuffer); for (const o of Q) if (typeof o !== 'function') R.compile(o, camera, LKG.es || (LKG.es = new THREE.Scene())); R.setRenderTarget(rt); } } catch (e) { console.warn('trial picture', e.message); } };
     try { f(now); } finally { if (own) composer.render = cr; else delete composer.render; } return renderer.info.programs.some(p => !had.has(p.id)); };
   return function (now) { if (ok) return f(now); if (!t0) t0 = performance.now(); const late = performance.now() - t0 > 15000;
     if (!late && renderer.info.programs.some(p => !p.isReady())) return requestAnimationFrame(frame);
-    if (!late && tries++ < 4 && trial(now)) return;   // f has asked for the next picture itself
+    if (!late && !quiet && tries++ < 4) { quiet = !trial(now); return; }   // ALWAYS return: f has asked for the next picture itself; going on here started a second loop, every picture came twice, the car hardly moved (28 Dec)
     ok = 1; SIDE.menu = Math.round(performance.now() - t0); const had = ids(), a = performance.now(); try { return f(now); } finally { SIDE.first = Math.round(performance.now() - a); SIDE.late = renderer.info.programs.filter(p => !had.has(p.id)).map(p => p.type.replace('Material', '') + ':' + p.name + '#' + p.id); } }; })(frame);
 /* the city, the same rule: behind the loading curtain no picture is drawn while programs are being built */
 if (new URLSearchParams(location.search).get('side') !== '0') composer.render = (f => { let last = 0; SIDE.skip = 0; return function () { const e = document.querySelector('#ld2');
@@ -20105,6 +20215,8 @@ if (window.__T) { const s = t => (t / 1000).toFixed(1), stops = (a, b) => LKG.lt
   const iv = setInterval(() => { if (!booted) return; if (!m) m = performance.now(); if (performance.now() - m < 2500) return; clearInterval(iv); const n = performance.getEntriesByType('navigation')[0] || {}, r = performance.getEntriesByType('resource').filter(e => e.responseEnd < code), k = (window.__bmk || []).filter(b => b[0] < m + 50);
     N.start = `page ${s(n.responseEnd || 0)}, ${r.length} files ${s(Math.max(0, ...r.map(e => e.responseEnd)))}, code read ${s(code)}, ${k.map(b => b[1] + ' ' + s(b[0])).slice(-7).join(', ')}, ready ${s(m)}, programs ${SIDE.menu}, first picture ${SIDE.first} with ${(SIDE.late || []).length} late; stops ${stops(0, m + 2500)}`; }, 100);
   roamLoad = (f => async function () { const t = performance.now(); try { return await f.apply(this, arguments); } finally { const D = DREV, K = (window.__bmk || []).filter(b => b[0] >= t && !/^(hub|xc|frame)/.test(b[1])); N.go = `wait ${D.gateMs}, link ${D.prewMs}, settle ${D.settleMs}, ${renderer.info.programs.length} surfaces${D.hard ? ', limit hit' : ''}; side by side ${SIDE.n} in ${Math.round(SIDE.ms)}, ${SIDE.skip} pictures skipped; stops ${stops(t, 1e12)}`; } })(roamLoad); }
+/* test pages: how fast while playing */
+if (window.__T) { let n = 0, ms = 0, same = 0, last = -1, t0 = performance.now(); frame = (f => function (now) { const a = performance.now(); try { return f(now); } finally { n++; ms += performance.now() - a; if (now === last) same++; last = now; if (a - t0 > 2000) { window.__T.note.speed = `${(n / (a - t0) * 1000).toFixed(0)} pictures a second, script ${(ms / n).toFixed(1)} ms, ${renderer.info.render.calls} calls, ${SET.q}, drawn at ${renderer.domElement.width}x${renderer.domElement.height}${same ? ', TWICE ' + same : ''}`; n = ms = same = 0; t0 = a; } } })(frame); }
 
 }catch(e){console.error('film 98-start.js',e)}
 

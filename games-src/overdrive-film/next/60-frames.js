@@ -3,7 +3,12 @@
      ?frames=0       off, as before          ?frames=.6 .. 1   another size, to compare
      FILM.frames.k   may be changed while the game runs. Two players on one screen, garage and menus stay at full size. */
 {
-  const q = new URLSearchParams(location.search).get('frames'), want = q === null ? .7 : +q;
+  const q = new URLSearchParams(location.search).get('frames'), MOUSE = matchMedia('(pointer:fine)').matches, CARD = PB_gpu(), STRONG = MOUSE && /NVIDIA|GeForce|RTX|Radeon (RX|Pro W)|Apple M/i.test(CARD), want = q === null ? MOUSE ? 1 : .7 : +q;
+  /* a computer with a mouse gets every point (owner, 28 Dec: "horrible resolution": 1565 x 876 points stretched over 2560 x 1432). Only when the game's own control has gone down does the picture shrink there.
+     Half the points stays the rule for phones. A strong graphics card may also draw the full size of a large screen */
+  if (STRONG) window.__BUD = 5.2e6;
+  if (MOUSE && store.get('mho_film_gov', 0) !== 2) { store.set('mho_film_gov', 2); GOV.s = 1; GOV.d = 0; if (GOV.on) GOV_apply(1); }   // quality saved while the picture loop ran twice
+  if (STRONG) resize();
   if (want > 0) {
     const F = FILM.frames = { k: clamp(want, .5, 1), now: 1 }, PT = new Float32Array([1]), src = { value: new THREE.Vector2(1, 1) }, amt = { value: 0 };
     /* drops of light are sized in points of the picture: they shrink with it */
@@ -23,7 +28,7 @@
     m.needsUpdate = true;
     const size = k => { const pr = renderer.getPixelRatio(); composer._pixelRatio = pr * k; composer.setSize(innerWidth, innerHeight); bloom.resolution.set(innerWidth * pr * k / 2, innerHeight * pr * k / 2); SPRSCALE.value = innerHeight * pr * k * .5 / Math.tan(THREE.MathUtils.degToRad(34)); PT[0] = k; F.now = k; amt.value = k < .999 ? 1 : 0; src.value.set(Math.floor(composer.renderTarget1.width), Math.floor(composer.renderTarget1.height)); };
     /* never under .6 points for a point of the page: the game's own control may already have made the picture small */
-    const goal = () => (typeof SP_S !== 'undefined' && SP_S.on) || !(state === 'roam' || state === 'race' || state === 'countdown') ? 1 : Math.min(1, Math.max(F.k, .6 / renderer.getPixelRatio()));
+    const goal = () => (typeof SP_S !== 'undefined' && SP_S.on) || !(state === 'roam' || state === 'race' || state === 'countdown') ? 1 : Math.min(1, Math.max(MOUSE && q === null && GOV.s < .8 ? .8 : F.k, .6 / renderer.getPixelRatio()));
     /* the game compares sizes before it renews its buffers: show it the ones it knows, then put ours back only if it renewed them */
     resize = (f => function () { const k = F.now, re = RZ.re; if (k !== 1) composer._pixelRatio = renderer.getPixelRatio(); const r = f.apply(this, arguments);
       if (k !== 1) { if (RZ.re !== re) size(k); else { composer._pixelRatio = renderer.getPixelRatio() * k; SPRSCALE.value *= k; } } return r; })(resize);
