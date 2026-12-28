@@ -22,6 +22,7 @@ How far read: **full** = all of it, **part** = some of it, **pictures** = only t
 | 28 Dec | [Picture study of an open world of 2013](https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study/), [2](https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study-part-2/), [3](https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study-part-3/) | full | far city as blocks, far cars as two lamps, small poor mirror | [Open world, frames](../3d-look/14-open-world-frames.md) |
 | 28 Dec | [Picture study of the western](https://imgeself.github.io/posts/2020-06-19-graphics-study-rdr2/) | full | four shadow rings; the mirror holds only things that stand still | [Open world, frames](../3d-look/14-open-world-frames.md) |
 | 28 Dec | [Patent: finding the way in traffic](https://patents.google.com/patent/US11684855B2/en) | part | density by street, every driver with own habits | [Open world, frames](../3d-look/14-open-world-frames.md) |
+| 28 Dec | [game-feel-spellbook](https://github.com/acar-murat/game-feel-spellbook), [vibedgames](https://github.com/kyh/vibedgames) (both MIT, found by us) | the parts on the twelve words: full | the twelve words with start values, order, checks, traps; what the preview pictures could not tell | [Twelve passes](../3d-look/17-twelve-passes.md) |
 
 ## How an AI watches a film (owner's method, 28 Dec, tried and works)
 An AI sees no film, but it reads words and pictures. `games-src/scripts/watch-video.py film.mp4` makes both:
