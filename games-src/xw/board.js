@@ -31,28 +31,30 @@ function shownXY(s){const m=V3.ships[s.id];if(!m)return {x:s.x,y:s.y};return {x:
 // ---- camera: frame the points that matter, inside the part of the board that is not under the bars ----
 function rayGround(sx,sy){const c=V3.r.domElement;const v=new THREE.Vector2(sx/c.clientWidth*2-1,-(sy/c.clientHeight)*2+1);const rc=new THREE.Raycaster();rc.setFromCamera(v,V3.camera);const p=new THREE.Vector3();return rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),p)?p:null}
 // the part of the screen the mat gets: the same through a whole battle, whatever the tray, the dial or the caption need right now
-const rows=s=>{const v=dialOf(s).map(m=>m.s);return Math.max(...v)-Math.min(...v)+1};
-function reserve(){if(WIDE())return 150;const my=alive().filter(mineS);return Math.max(256,104+47*Math.max(1,...my.map(rows)))}
+const rows=s=>{const v=dialOf(s).map(m=>m.t==='V'?-m.s:m.s)/* backwards lies under the others */;return Math.max(...v)-Math.min(...v)+1};
+function reserve(){if(WIDE())return 150;const my=alive().filter(mineS);const n=Math.max(1,...my.map(rows));return Math.max(256,n>5?364:104+47*n)}   // six speeds: a tighter dial
 // phone: the tray under the board. Its line and buttons stand at its top edge, right under the board, always in the same place; cards and dice lie below them
-const tray=()=>Math.min(reserve(),ov.clientHeight*.5);
+const tray=()=>Math.min(reserve(),ov.clientHeight*.585);   // .585: the dial with five speeds fits under the board (it covered the stern of 22 classes, 28 Dec)
 const barH=()=>{const e=[...btns.children].pop()||hint;return bar.hidden?0:Math.max(0,e.getBoundingClientRect().bottom-bar.getBoundingClientRect().top)};
 const les=()=>typeof GXST!=='undefined'&&!!GXST.active();
 const dockTop=()=>R.classList.contains('gxst-dock-top')?parseFloat(R.style.getPropertyValue('--gxst-dock-h'))||0:0;   // the lesson card above the board
 function fit(pts,minW){if(!v3()||!pts.length)return;const C=V3.cam,cam=V3.camera,from=Object.assign({},C);const c=V3.r.domElement,Wd=c.clientWidth,Ht=c.clientHeight;
   const dh=dockTop();
-  const tp=Math.max((WIDE()?64:50)+(G&&G.ms&&!WIDE()?Math.max(22,(e=>e&&!e.hidden?e.offsetTop+e.offsetHeight-60:0)($('bfms'))):0),dh+6),bt=Math.min(reserve(),Ht*.5),sd=WIDE()?6+Wd*.165:8;
+  const tp=Math.max((WIDE()?64:50)+(G&&G.ms&&!WIDE()?Math.max(22,(e=>e&&!e.hidden?e.offsetTop+e.offsetHeight-60:0)($('bfms'))):0),dh+6),bt=tray(),sd=WIDE()?6+Wd*.165:8;
   let a=1e9,b=-1e9,d=1e9,e=-1e9;for(const p of pts){a=Math.min(a,p.x);b=Math.max(b,p.x);d=Math.min(d,p.y);e=Math.max(e,p.y)}
   const grow=(l,h,M)=>{const w=Math.min(M,Math.max(minW,h-l)),m=Math.max(w/2,Math.min(M-w/2,(l+h)/2));return [m-w/2,m+w/2]};[a,b]=grow(a,b,MATX);[d,e]=grow(d,e,MAT);
   const box=[{x:a,y:d},{x:b,y:d},{x:a,y:e},{x:b,y:e}];C.tx=S3((a+b)/2);C.tz=S3(MAT-(d+e)/2);
   for(let i=0;i<24;i++){placeCam();cam.updateMatrixWorld();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of box){const q=px(p.x,p.y);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
+    for(const p of pts)if(p.hull){const q=px(p.x,p.y),r=Math.max(p.hull,shipR(p.s)*(V3.ships[p.s.id]?V3.ships[p.s.id].userData.half*20/B(p.s)+.1:1.3));x0=Math.min(x0,q[0]-r);x1=Math.max(x1,q[0]+r);y0=Math.min(y0,q[1]-r);y1=Math.max(y1,q[1]+r)}   // the drawn hull is larger than its base: whole hulls, not only bases
     const k=Math.max((x1-x0)/(Wd-2*sd),(y1-y0)/(Ht-tp-bt));C.dist=Math.max(34,Math.min(900,C.dist*Math.pow(k,.85)));
     placeCam();cam.updateMatrixWorld();const g0=rayGround((x0+x1)/2,(y0+y1)/2),g1=rayGround(Wd/2,tp+(Ht-tp-bt)/2);if(g0&&g1){C.tx+=g0.x-g1.x;C.tz+=g0.z-g1.z}if(Math.abs(k-1)<.01&&i>3)break}
-  V3.fitDist=Math.max(C.dist,V3.fitDist||0);if(ANIM&&!reduceMotion())V3.ez={from,t0:performance.now(),dur:520};else V3.ez=null}
+  V3.fitDist=Math.max(C.dist,V3.fitDist||0);if(ANIM&&!reduceMotion())V3.ez={from,t0:performance.now(),dur:520};else V3.ez=null;if(BF.sel&&BF.dial&&!BF.dial.hidden)dialSide(ship(BF.sel))}
 const XY=s=>({x:s.x,y:s.y});
 function around(s,r){r=r||B(s)*1.2;return [{x:s.x-r,y:s.y-r},{x:s.x+r,y:s.y+r}]}
 // one framing per round: every ship and every place it can fly to. Set by the player's first tap of the round, then the camera stands still
 function roundFrame(whole){BF.frR=G.round;const pts=[{x:0,y:0},{x:MATX,y:MAT}],cl=(v,M)=>Math.max(0,Math.min(M||MAT,v));
   if(!whole){pts.length=0;for(const s of alive()){const b=B(s),ps=[XY(s),...dialOf(s).map(m=>finalPose(s,b,m))];for(const p of ps)for(const q of around(p,b*.5+30))pts.push({x:cl(q.x,MATX),y:cl(q.y)})}for(const t of G.ms?satsLeft().concat(G.toks||[],afoot()):[])pts.push(...around(t,SAT_R+20))}
+  const hull=(s,p)=>({x:p.x,y:p.y,s,hull:(WIDE()?80:50)*(s.base==='L'?1.25:1)/2+3});for(const s of alive()){pts.push(hull(s,XY(s)));if(!whole)for(const m of dialOf(s)){const p=finalPose(s,B(s),m);if(!offBoard(p,B(s)))pts.push(hull(s,p))}}
   BF.fitP=1;requestAnimationFrame(()=>{BF.fitP=0;if(G&&pts.length)fit(pts,520)})}
 function tapFrame(){if(G.phase==='plan'&&G.round>1&&BF.frR!==G.round)roundFrame()}
 // ---- what is going on ----
@@ -182,6 +184,14 @@ BF.placeCoach=function(e){if(!e||e.hidden||!ov||!(typeof v3==='function'&&v3()&&
   const ys=[];for(let y=Math.min(Math.max(50,lo),hi);y<=hi;y+=8)ys.push(y);for(let y=Math.min(Math.max(50,lo),hi)-8;y>=lo;y-=8)ys.push(y);for(let y=hi+8;y<=hi2;y+=8)ys.push(y);
   let best=null;for(const y of ys){const a=area(y);if(best==null||a<best[0]){best=[a,y];if(!a)break}}
   e.style.top=(best?best[1]:50).toFixed(0)+'px';clearTimeout(BF.coachT);BF.coachT=setTimeout(()=>BF.placeCoach(e),100)};
+// name plates: only the ship that acts and the ship it aims at carry one; any other shows its own for a moment when it is touched (or under the mouse)
+function named(){const N=new Set(),k=ctx(),w=BF.wave,R=UI.hold&&UI.hold.R;if(BF.tagT&&performance.now()<BF.tagT.until)N.add(BF.tagT.id);
+  if(w){N.add(w.a);N.add(w.d);if(w.R){N.add(w.R.a);N.add(w.R.d)}}else if(R){N.add(R.a);N.add(R.d)}
+  else if(k==='plan'){const s=ship(BF.sel)||(BF.fingT&&BF.fingT.dataset.bfship?ship(BF.fingT.dataset.bfship):null);if(s){N.add(s.id);const m=BF.sel&&UI.draft[s.id]!=null&&dialOf(s)[UI.draft[s.id]],a=m&&!offMat(s,m)?inArcOf(s,finalPose(s,B(s),m)):[];if(a.length)N.add(a[0].e.id)}}
+  else if(G.atk){N.add(G.atk.a);N.add(G.atk.d)}else{N.add(G.cur);if(k==='target')for(const x of weaponsFor(ship(G.cur)))for(const t of x.targets)N.add(t.id);if(BF.sub&&BF.sub.targets)BF.sub.targets.forEach(i=>N.add(i))}return N}
+BF.named=()=>{const n=performance.now();if(!BF.nmT||n-BF.nmT>80||BF.nmK!==BF.key){BF.nmT=n;BF.nmK=BF.key;try{BF.nm=named()}catch(e){BF.nm=null}}return BF.nm};
+for(const ev of ['pointerdown','pointermove'])document.addEventListener(ev,e=>{if(!BF.on||!G||!ov||ev==='pointermove'&&e.pointerType!=='mouse'||e.target.closest&&e.target.closest('#modal,.gx-bar,#bfdial,#bfbar,#bfside'))return;const c=V3.r.domElement.getBoundingClientRect(),x=e.clientX-c.left,y=e.clientY-c.top;let b=null,bd=1e9;
+  for(const s of alive()){const p=shownXY(s),q=px(p.x,p.y,1),d=Math.hypot(q[0]-x,q[1]-y);if(d<Math.max(28,shipR(s)*1.3)&&d<bd){bd=d;b=s}}if(b){BF.tagT={id:b.id,until:performance.now()+(e.pointerType==='mouse'?900:2600)};BF.nmT=0;if(typeof PH!=='undefined'&&PH&&PH.wake)PH.wake()}},true);
 BF.circ=()=>{const c=V3.r.domElement.getBoundingClientRect();return alive().map(s=>{const p=XY(s),q=px(p.x,p.y,1);return[q[0]+c.left,q[1]+c.top,shipR(s)]})};
 // arrows as printed on a real dial: forward is up, left is the pilot's left. The ghost on the mat shows where the move ends
 function mvLabel(m){if(!m)return '';if(m.s===0)return '■';if(m.t==='V'&&!m.d)return rotIco('↓')+'<b>'+m.s+'</b>';const a=ARROW[m.t]||['↑','↑'];return rotIco(m.d>0?a[1]:a[0])+'<b>'+m.s+'</b>'}
@@ -279,13 +289,14 @@ function learnDial(s){const v=suggestDial(s);if(!G.first)return v;const L=dialOf
 function mvReason(s,m){const p=finalPose(s,B(s),m),c=exColor(s,m).c;if(offMat(s,m))return [['bad','Off the mat: ship lost']];if(offBoard(p,B(s)))return [['ok','Off this edge: you win the mission']];const a=inArcOf(s,p),t=arcsOnMe(s,p);
   return (m.hg?[['ok',`Gains ${gainOf(s,m)} energy`]]:hasFlaps(s)&&!s.stress?[['','First flies 1 ahead or a bank 1']]:[]).concat([rockHits(s,m)?['bad','Hits a rock: may lose hull']:a.length?['ok',`Shot at ${shortName(a[0].e)}, range ${a[0].rg}`]:['',noShotWhy(s,p)],
     c==='r'?['bad','Hard move: stress, no action']:c==='g'&&s.stress?['ok','Easy move: clears stress']:t.length?['bad',t.length>1?t.length+' rivals can shoot you':shortName(t[0].e)+' can shoot you']:['ok','No rival can shoot you']])}
+// a big table: the moves lie on the side of the ship that is planned, but never over that very ship (measured where the camera will stand)
+function dialSide(s){const el=BF.dial,cam=V3.camera,p0=cam.position.clone(),q0=cam.quaternion.clone();placeCam(0,0,V3.cam);cam.updateMatrixWorld();const q=px(s.x,s.y),r=Math.max(44,shipR(s)*1.3);cam.position.copy(p0);cam.quaternion.copy(q0);cam.updateMatrixWorld();
+  el.classList.toggle('rt',q[0]>ov.clientWidth/2);if(!WIDE())return;const c=V3.r.domElement.getBoundingClientRect(),f=el.getBoundingClientRect(),x=q[0]+c.left,y=q[1]+c.top;if(x>f.left-r&&x<f.right+r&&y>f.top-r)el.classList.toggle('rt')}
 function dialPlan(s){const b=B(s),L=dialList(s),pick=UI.draft[s.id];const el=dialEl(),face=el.querySelector('.dface'),key=G.round+'|'+s.id+':'+L.map(o=>o.i+(o.no?'x':'')).join(',')+'@'+[s,...enemiesOf(s),...G.rocks].map(o=>o.x.toFixed(0)+','+o.y.toFixed(0)+','+(o.h||0).toFixed(2)).join(';')+G.seed;BF.dlist=L;
   if(BF.dkey!==key){BF.dkey=key;/* loops sit at the outer ends, left and right; the K-turn shares the right end */const lp=L.some(o=>'LH'.includes(o.m.t)),dcol=m=>m.t==='V'?(lp?1:0)+3+m.d:'LH'.includes(m.t)?(m.d<0?1:7):(lp?1:0)+(m.t==='K'?6:m.t==='S'?3:m.t==='B'?(m.d<0?2:4):(m.d<0?1:5));const top=Math.max(...L.map(x=>x.m.s));face.innerHTML=L.map((o,k)=>{const m=o.m,rk=rockHits(s,m)||offMat(s,m),aim=!rk&&inArcOf(s,finalPose(s,b,m)).length;
-      return `<div class="ditem ${exColor(s,m).c}${rk?' danger':''}${o.no?' no':''}" role="button" data-k="${k}" aria-label="${esc(mvWords(m)+': '+mvReason(s,m).map(r=>r[1]).join(', '))}" style="grid-column:${dcol(m)};grid-row:${1+top-(m.t==='V'?-m.s:m.s)}">${mvLabel(m)}${m.hg?`<small class="den">⚡${m.e}</small>`:''}${offMat(s,m)?'<em class="rk om">out</em>':rk?'<em class="rk">!</em>':aim?`<em class="aim">${AIM}</em>`:''}</div>`}).join('');face.classList.toggle('six',!lp&&L.some(o=>o.m.t==='K'));face.classList.toggle('seven',lp)}
+      return `<div class="ditem ${exColor(s,m).c}${rk?' danger':''}${o.no?' no':''}" role="button" data-k="${k}" aria-label="${esc(mvWords(m)+': '+mvReason(s,m).map(r=>r[1]).join(', '))}" style="grid-column:${dcol(m)};grid-row:${1+top-(m.t==='V'?-m.s:m.s)}">${mvLabel(m)}${m.hg?`<small class="den">⚡${m.e}</small>`:''}${offMat(s,m)?'<em class="rk om">out</em>':rk?'<em class="rk">!</em>':aim?`<em class="aim">${AIM}</em>`:''}</div>`}).join('');face.classList.toggle('six',!lp&&L.some(o=>o.m.t==='K'));face.classList.toggle('seven',lp);face.classList.toggle('tall',rows(s)>5)}
   face.querySelectorAll('.ditem').forEach(it=>it.classList.toggle('on',L[+it.dataset.k].i===pick));
-  el.classList.toggle('rt',px(s.x,s.y)[0]>ov.clientWidth/2);/* a big table: the moves lie on the side of the ship that is planned */
-  el.hidden=false;const m=pick!=null&&dialOf(s)[pick];
-  if(WIDE()){const q=px(s.x,s.y),c=V3.r.domElement.getBoundingClientRect(),f=face.getBoundingClientRect(),x=q[0]+c.left,y=q[1]+c.top;if(x>f.left-30&&x<f.right+30&&y>f.top-30)el.classList.toggle('rt')}/* never over that very ship */
+  el.hidden=false;const m=pick!=null&&dialOf(s)[pick];dialSide(s);
   el.querySelector('.dwin').innerHTML=`<button class="dback" type="button" data-bf="dclose" aria-label="Back">◀</button><div class="dwd">${m?`<b>Set ${esc(mvWords(m).replace(/^./,c=>c.toLowerCase()))}?</b>`+mvReason(s,m).map(r=>`<span class="${r[0]}">${esc(r[1])}</span>`).join(''):`<b>Tap a move for ${esc(shortName(s))}</b><span class="dkey"><em class="aim">${AIM}</em> shot ahead <em class="rk">!</em> rock <em class="rk om">out</em> lost${s.huge?' ⚡ energy':''}</span><span>${s.stress?'Stressed: only green moves clear it':Math.abs(shipDeg(s))>45?'Left and right as the pilot sees them':'The rivals will move too'}</span>`}</div><button class="btn primary" type="button" data-bf="dlock" ${m?'':'disabled'}>Set ✓</button>`;
   if(m){const p=finalPose(s,b,m);pathW(tplPoints(s,b,m,4),'bfp on '+exColor(s,m).c);ghostW(s,m,exColor(s,m).c+' on',true);if(!offMat(s,m))inArcOf(s,p).forEach(x=>BF.mark[x.e.id]=GOLD)}
   BF.mark[s.id]=GOLD;setHint('');setBtns('');finger(null)}
@@ -321,9 +332,11 @@ function diceBox(A,res){const a=ship(A.a),d=ship(A.d);const r=res?{hits:0,crits:
   <div class="bfd-r def"><span class="who"><b class="${mineS(d)?'y':'e'}">${esc(shortName(d))}</b>dodge</span><div class="dice">${dr||(rolled?'<i class="muted">no dice</i>':'<i class="muted">rolls next</i>')}</div></div>
   <div class="bfd-out${late}">${out}</div>`}
 // on a wide table the tray stands in the middle, or the nearest free place when the shooter or the target stands there; it keeps its place for the whole shot
-function placeDice(a,d){if(!WIDE()){dice.style.top=dice.style.left='';return}const k=[G.round,a.id,d.id].join(),h=320,w=720,Wd=ov.clientWidth,Ht=ov.clientHeight-136,x0=Wd*.165+10;
+function placeDice(a,d){if(!WIDE()){dice.style.top=dice.style.left='';return}let w=720,h=320;const k=[G.round,a.id,d.id].join(),n=410,Wd=ov.clientWidth,Ht=ov.clientHeight-136,x0=Wd*.165+10;
   if(BF.dpK!==k){BF.dpK=k;const hit=(x,y)=>[a,d].reduce((n,s)=>{const p=shownXY(s),q=px(p.x,p.y,2),r=Math.max(70,shipR(s)*1.6+26);return n+Math.max(0,r-Math.hypot(q[0]-Math.max(x,Math.min(x+w,q[0])),q[1]-Math.max(y,Math.min(y+h,q[1]))))},0),all=[];
-    for(const x of [(Wd-w)/2,x0,Wd-x0-w,(Wd-w)/2-160,(Wd-w)/2+160])for(const y of [Ht-h-8,(Ht-h)*.75,(Ht-h)/2])all.push([hit(x,y),x,y]);BF.dpY=all.reduce((m,c)=>c[0]<m[0]?c:m)}dice.style.left=BF.dpY[1]+'px';dice.style.top=BF.dpY[2]+'px'}
+    for(const x of [(Wd-w)/2,x0,Wd-x0-w,(Wd-w)/2-160,(Wd-w)/2+160])for(const y of [Ht-h-8,(Ht-h)*.75,(Ht-h)/2])all.push([hit(x,y),x,y]);BF.dpY=all.reduce((m,c)=>c[0]<m[0]?c:m);
+    if(BF.dpY[0]){const sl=[];w=n;h=330;for(const x of [x0,Wd-x0-n])for(const y of [Ht-h-8,(Ht-h)/2,56])sl.push([hit(x,y),x,y,1]);BF.dpY=[BF.dpY,...sl].reduce((m,c)=>c[0]<m[0]?c:m)}/* both ships in the middle: a narrow tray beside them */}
+  dice.classList.toggle('slim',!!BF.dpY[3]);dice.style.left=BF.dpY[1]+'px';dice.style.top=BF.dpY[2]+'px'}
 function shotLine(aId,dId){const a=ship(aId),d=ship(dId);if(!a||!d)return;BF.shot=[shownXY(a),shownXY(d)];pathW(BF.shot,'bfshot fire',2.5)}
 function diceUI(){const A=G.atk;if(!A)return watchUI();const a=ship(A.a),d=ship(A.d);shotLine(A.a,A.d);if(mineS(a))G.myShot=G.round;marks(A.a,A.d);dice.innerHTML=diceBox(A);dice.hidden=false;dice.className='';placeDice(a,d);
   if(BF.wave){setHint(BF.wave.h,capSide());setBtns(skipB());return}
