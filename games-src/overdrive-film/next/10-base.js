@@ -87,7 +87,7 @@ vec3 fmMirror(vec3 e){
   diffuseColor.rgb=mix(tar,c*.84,paint); roughnessFactor=${FILM_IF(4, 'mix(.93,.62,paint)', '.6')}; metalnessFactor=0.;
   normal=normalize(mix(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz,.95)+(viewMatrix*vec4(b.x,0.,b.y,0.)).xyz);   // pieces of road lie at slightly different angles: mostly lit as one
   #ifdef FILM_WET
-  { float w=uFilm.y*smoothstep(.42,.60,fmTwo(fmP*.16+3.)); diffuseColor.rgb*=1.-.28*w; roughnessFactor=mix(roughnessFactor,.34,w); fmPud=.30*uFilm.y*smoothstep(.62,.68,fmTwo(fmP*.16+3.)); }   // rain: a thin film, no pools
+  { float w=uFilm.y*smoothstep(.42,.60,fmTwo(fmP*.16+3.)); diffuseColor.rgb*=1.-.55*w; roughnessFactor=mix(roughnessFactor,.52,w); fmPud=.30*uFilm.y*smoothstep(.62,.68,fmTwo(fmP*.16+3.)); }   // rain: a thin film, no pools
   #endif
 }
 #endif
