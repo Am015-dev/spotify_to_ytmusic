@@ -42,13 +42,14 @@ function frame(S){P=S.P;K=SL.k;if(last!==S){last=S;FXL=[];COR=[];GH=[];bombs=[];
  if(P.mel>(n.mel||0)+1e-6){n.mt=now;n.md=P.facing;}n.mel=P.mel;
  if(P.dash>0){if(!(n.gt>now-.035)){n.gt=now;GH.push({t:now,x:P.x,y:P.y,z:P.z,f:P.facing,fa:P._fa,f0:P._f0});}}GH=GH.filter(q=>now-q.t<.26);
  for(const b of bombs)if(S.bombsL.indexOf(b)<0){n.boom=now;add({k:'boom',x:b.x,y:Math.min(b.y,FL-20),z:b.z,m:.5});}bombs=S.bombsL.slice();
- for(const f of S.fx)if(f.pic==='fx-ft-dust'){f.pic='';if(P.dash>0&&!(n.dt>now-.2)){n.dt=now;add({k:'puff',x:P.x-P.facing*10,y:FL,z:P.z,m:.32,big:1});}}
+ for(const f of S.fx)if(f.pic==='fx-ft-blood-spark')f.pic='';   // teal and pink splash: nobody knew what it was
+ else if(f.pic==='fx-ft-dust'){f.pic='';if(P.dash>0&&!(n.dt>now-.2)){n.dt=now;add({k:'puff',x:P.x-P.facing*10,y:FL,z:P.z,m:.32,big:1});}}
  FXL=FXL.filter(f=>now-f.t<f.m);COR=COR.filter(q=>now-q.t<lies(q));apart(S);}
 /* nobody stands exactly on somebody: only the picture moves aside, whoever is striking stays where he really is */
 function apart(S){const A=S.E.filter(e=>!e.dead&&!e.fly),busy=e=>e.id!=='gunner'&&(danger(e)||HOT.test(e.state));for(const e of A)e._tx=0;const near=(a,b)=>abs((a.z==null?1:a.z)-(b.z==null?1:b.z))<.35;
  for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const a=A[i],b=A[j],m=(a.id===b.id&&a.id==='gunner'?.33:.23)*K*(a.h+b.h),d=b.x+b._tx-a.x-a._tx;if(near(a,b)&&abs(d)<m){const s=sgn(d),v=(m-abs(d))/2;if(!busy(a))a._tx-=s*v;if(!busy(b))b._tx+=s*v;}}
  for(const e of A){const d=e.x+e._tx-P.x,m=.2*K*(e.h+P.h);if(!busy(e)&&near(e,P)&&abs(d)<m)e._tx+=sgn(d)*(m-abs(d));const s=e._sx||0;e._sx=s+clamp(clamp(e._tx,-90,90)-s,-260*dt,260*dt);}}
-const lies=q=>q.id==='bigheavy'?30:1.7;   // the beaten boss stays on the ground: his fall has four pictures, cut off at .45 s he stood there like a statue
+const lies=q=>q.id==='bigheavy'?30:/heavy|guard/.test(q.id)?1.7:1.1;   // the beaten boss stays on the ground: his fall has four pictures, cut off at .45 s he stood there like a statue
 const fit=c=>{const l=F.S._pn&&F.S._pn.low;if(l>0)c.translate(0,l/(K*(.9+.1*(P.z==null?1:P.z))));};
 const hf0=F.hitFeel;F.hitFeel=function(e,d,src){if(hf0)hf0.apply(this,arguments);if(e&&!e.dead&&d>0)e._hf={hp:e.hp+d,d,dir:src&&src.vx?sgn(src.vx):sgn(e.x-F.S.P.x),mel:!!(src&&src.melee)};};
 /* ----- a figure: no shadow of its own (under() puts it on the ground), pushed back when hit, my jump and guard as clear poses ----- */
@@ -75,7 +76,7 @@ function under(c,k,at){const S=F.S;c.save();for(const e of S.E)if(!e.dead&&!e.hi
  for(const b of S.bombsL){const y=floorY(b.z);oval(c,b.x,y,20,6,'rgba(0,0,0,.55)');}
  for(const o of S.E.concat(P)){if(o.dead)continue;const y=floorY(o.z),up=clamp((FL-o.y)/144,0,1),w=(o===P?.36:.3*Math.max(1,o.w/34)+.1)*o.h*K*(1-.3*up),x=o.x+(o===P?0:o._sx||0);
   const g=c.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,'rgba(0,0,0,.92)');g.addColorStop(.6,'rgba(0,0,0,.62)');g.addColorStop(1,'rgba(0,0,0,0)');if(o===P)oval(c,x,y+1,w*1.1,w*.27,'rgba(255,190,70,.2)',GOLD,2.5);c.save();c.translate(x,y+1);c.scale(1,.24);c.fillStyle=g;c.fillRect(-w,-w,2*w,2*w);c.restore();}
- for(const q of COR){const u=now-q.t,s=q.s,m=ease(clamp(u/.4,0,1));SL.z=q.z;const x=q.x+q.dir*q.far*m,y=FL-Math.sin(Math.PI*clamp(u/.4,0,1))*(q.far>50?34:9);oval(c,x,floorY(q.z)+1,.42*q.h*K,.08*q.h*K,'rgba(0,0,0,.5)');at(c,x,y,k);c.globalAlpha*=clamp((lies(q)-u)/.4,0,1);s._pc=0;c.filter='grayscale(1) brightness(1.05)';ART.fE=s;const sf=FA.shadow;FA.shadow=null;deep++;try{dw0.call(IN,c,q.id,'die',x,y,q.h,q.f<0,Math.min(u,/heavy/.test(q.id)?1.2:.45),'#fff');}finally{deep--;FA.shadow=sf;ART.fE=null;c.restore();}}
+ for(const q of COR){const u=now-q.t,s=q.s,m=ease(clamp(u/.4,0,1));SL.z=q.z;const x=q.x+q.dir*q.far*m,y=FL-Math.sin(Math.PI*clamp(u/.4,0,1))*(q.far>50?34:9);oval(c,x,floorY(q.z)+1,.42*q.h*K,.08*q.h*K,'rgba(0,0,0,.5)');at(c,x,y,k);c.globalAlpha*=clamp((lies(q)-u)/.4,0,1);s._pc=0;c.filter='brightness(.62) saturate(.7)';ART.fE=s;const sf=FA.shadow;FA.shadow=null;deep++;try{dw0.call(IN,c,q.id,'die',x,y,q.h,q.f<0,Math.min(u,/heavy/.test(q.id)?1.2:.45),'#fff');}finally{deep--;FA.shadow=sf;ART.fE=null;c.restore();}}
  for(const q of GH){const a=1-(now-q.t)/.26;SL.z=q.z;at(c,q.x,q.y,k);c.globalAlpha=.75*a;const s={h:P.h,facing:q.f,_xa:'dash',_fa:q.fa,_f0:q.f0},sf=FA.shadow;FA.shadow=null;ART.fE=s;deep++;try{dw0.call(IN,c,'kai','run-a',q.x,q.y,P.h,q.f<0,q.t,'#fff');}finally{deep--;FA.shadow=sf;ART.fE=null;c.restore();}}
  SL.z=null;c.restore();}
 /* ----- shots: mine a long thin gold needle, theirs a thick red bolt with a tail ----- */
