@@ -31,7 +31,7 @@ An AI sees no film, but it reads words and pictures. `games-src/scripts/watch-vi
 4. New lesson: a row in the table above with "Read: words and pictures", the rule on its topic page.
 
 Tried on a clip of 12 s with speech and text on it: 15 s of work, all on-screen words read, the cut found; a robot voice was partly misheard ("asphalt"), so check names and technical words against the text in the picture.
-The film file must be handed over (sent in the chat, or a screen recording from a phone with sound). We do not load films from sites that refuse automatic access. Films stay outside this folder; only our own words go in.
+The film file must be handed over (sent in the chat, or a screen recording from a phone with sound). We do not load films from sites that refuse automatic access: yt-dlp (open source) was tried once from here on 28 Dec, YouTube answered "confirm you're not a bot", so we stopped; the owner can run it on his own computer. Films stay outside this folder; only our own words go in.
 **To do again with this method:** the eight shorts above marked "pictures".
 
 Back to [start](../START.md).
