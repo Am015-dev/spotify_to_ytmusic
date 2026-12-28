@@ -3,8 +3,8 @@
 // kinds: 0 house front (p0 style, p1 how many windows lit), 1 plain (p0 metal), 2 lamp, 3 sign (p0 word, p1 upright, p2 1 = bright board / 0 = dark board with bright letters, p3 letters), 4 screen, 6 strip of light
 (function(){
 const W=17,L=800,words=()=>(typeof window!=='undefined'?window.CITYBUILD:require('./city-build.js')).WORDS;
-const NEON=[[.10,.62,1],[1,.30,.05],[.08,.95,.62],[1,.09,.07],[.42,.24,1],[1,.66,.16],[.16,.85,1],[.62,.30,1]];
-const WALL=[[.27,.25,.24],[.17,.18,.21],[.25,.22,.20],[.20,.11,.085],[.14,.13,.15],[.24,.20,.17]];
+const NEON=[[.10,.46,1],[1,.30,.05],[.12,.80,1],[1,.09,.07],[.10,.46,1],[1,.66,.26],[1,.09,.07],[.12,.80,.85]];   // no violet: that is my ship; no pink: that is an enemy shot
+const WALL=[[.25,.25,.26],[.16,.18,.22],[.22,.21,.22],[.19,.115,.10],[.13,.13,.16],[.22,.20,.19]];
 function build(seed){
  let s=seed*7919+13;const r=()=>{s=(s*1664525+1013904223)>>>0;let v=s;v^=v>>>15;v=Math.imul(v,0x2c1b3c6d);v^=v>>>12;return(v>>>0)/4294967296;},R=(a,b)=>a+(b-a)*r(),pick=a=>a[Math.floor(r()*a.length)];
  const o=[],lamps=[],WD=words();
