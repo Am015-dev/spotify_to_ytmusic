@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "onyx-atelier",
+  "title": "Learn it in three stages",
+  "items": [
+   "New gems now fill the board in the printed order: down first, then clockwise",
+   "The line about a long rival turn fits on a phone",
+   "The table is now in 3D, on the phone and the laptop.",
+   "Stones that cannot join your pick fade clearly; those that can keep a gold ring.",
+   "The first game now shows three stages: take gems, buy jewels, ways to win."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "hoardbreakers",
   "title": "Learn it in three stages",
   "items": [
@@ -300,18 +313,6 @@
    "Nothing made up is left, and no box is missing",
    "The first game now teaches the rules in four visible stages, on the real board.",
    "Each stage has one goal and ends with what you scored and why."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "onyx-atelier",
-  "title": "A jewel case in 3D",
-  "items": [
-   "New gems now fill the board in the printed order: down first, then clockwise",
-   "The line about a long rival turn fits on a phone",
-   "The table is now in 3D, on the phone and the laptop.",
-   "Stones that cannot join your pick fade clearly; those that can keep a gold ring."
   ],
   "check": ""
  },
