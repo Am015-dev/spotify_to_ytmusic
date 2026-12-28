@@ -1,0 +1,39 @@
+{
+ "slug": "dome-sweet-dome",
+ "commit": "cc29a574d",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 272,
+   "far": 0,
+   "worst": 570,
+   "jumps": 45,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 156,
+   "far": 0,
+   "worst": 298,
+   "jumps": 48,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "right": 10,
+  "waits": 70,
+  "silent": 0,
+  "who": "fresh helper, ten pictures only, 28 Dec, an EARLIER build (47e014f97): 10 of 10 a right touch or wait, 3 to 4 of them 'sure', the others 'not sure'. Not asked again on the final build"
+ },
+ "emptyTouch": 0,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 0,
+  "hint": 27.5,
+  "empty": 0,
+  "decisions": 2025
+ }
+}
