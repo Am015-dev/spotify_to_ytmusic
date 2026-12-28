@@ -1,23 +1,23 @@
 {
  "slug": "fireside-rings",
- "commit": "c4e71f13",
+ "commit": "2ea8ac17",
  "eye": {
   "laptop": {
-   "touches": 30,
-   "median": 271,
+   "touches": 31,
+   "median": 279,
    "far": 0,
    "most": 512
   },
   "phone": {
-   "touches": 30,
-   "median": 125,
+   "touches": 31,
+   "median": 143,
    "far": 0,
    "most": 215
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 32,
+  "waits": 34,
   "silent": 0,
   "who": "not yet shown to a stranger (step 4)"
  },
