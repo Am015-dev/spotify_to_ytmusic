@@ -39,7 +39,7 @@ window.CCTable = (function () { 'use strict';
     U.V = U.g.G; CCBoard.show(U.g.G, { ms: 0 });
   }
   function pause(ms) { return U.set.speed === 'touch' ? Promise.resolve() : rest(ms); }
-  async function move(e, ms) { U.V = e.G; CCDock.draw(U); var k = U.skip || fast0 ? 0 : ms * SP[U.set.speed]; await CCBoard.show(e.G, { ms: k, ev: e }); }
+  async function move(e, ms) { U.V = e.G; CCDock.draw(U); var k = U.skip || fast0 ? 0 : ms * SP[U.set.speed]; if (U.skip || fast0) return; await CCBoard.show(e.G, { ms: k, ev: e }); }
   function stageOf(e) { if (e.e === 'card') return { pic: P.card(e.k, e.lv), t: W.card(e.k), s: (D.CARD[e.k] ? D.CARD[e.k].lv[e.lv - 1] : D.PLAN[e.k].text), who: e.who }; if (e.e === 'fault' || e.e === 'faulty') return { pic: P.dmg(e.id), t: D.DMG[e.id].name, s: D.DMG[e.id].text, who: e.who, bad: 1 }; if (e.e === 'rune') return { pic: P.die({ c: e.c }), t: 'Rune die', s: e.why === 'beetles walk' ? 'The beetles follow this colour.' : e.why === 'new beetles' ? 'New beetles on this colour.' : '', die: 1 }; if (e.e === 'num') return { pic: P.die({ n: e.n }), t: 'Number die', s: '', die: 1 }; if (e.e === 'kingcard') return { pic: P.king(e.k, e.lv), t: W.card(e.k) || 'Small order', s: D.BOSS[e.k] ? D.BOSS[e.k].lv[e.lv - 1] : D.BEMPTY[e.k][0] }; if (e.e === 'kingslot') return { pic: P.king(e.k, e.lv), t: W.card(e.k), s: 'In his line now, level ' + e.lv + '.' }; if (e.e === 'plan') return { pic: P.plan(e.id), t: W.card(e.id), s: D.PLAN[e.id].text }; return null; }
   function say(t, who) { U.say = { t: t, who: who }; CCDock.line(U); }
   function note(t, e) { U.log.push([U.V.round, e.who === undefined ? -1 : e.who, t]); if (U.log.length > 400) U.log.shift(); }
@@ -79,7 +79,7 @@ window.CCTable = (function () { 'use strict';
       case 'swap': pairs(A, o.map(function (x, n) { return { p: x.swap, i: n }; }), act); break; case 'colour': A.go = o.map(function (x, n) { return { pic: P.rune(x.c), t: '', i: n, say: 'colour ' + P.RE[x.c] }; }); break;
       case 'order': A.go = o.map(function (x, n) { return { pic: P.king(x.k), t: W.card(x.k), i: n, big: 1 }; }); break; case 'unslot': A.go = o.map(function (x, n) { return { pic: P.king(x.k), t: W.card(x.k), i: n, big: 1 }; }); break;
       case 'slot': o.forEach(function (x, n) { A.slots[x.put] = A.slots[x.put] || { t: W.slotSay(x, G, i), i: n }; }); break; case 'scrapfor': scrapping(A, o, q.k0 || q.k, i, G, act); break;
-      case 'pick': if (U.sel >= 0 && o[U.sel]) { var c = D.CARD[o[U.sel].k]; A.line = c.name; A.sub = c.lv[0]; A.go = [{ t: 'Take it', i: U.sel, main: 1 }]; } break;
+      case 'pick': if (U.sel >= 0 && o[U.sel]) { var c = D.CARD[o[U.sel].k]; A.line = 'Take ' + c.name + '?'; A.sub = c.lv[0]; A.go = [{ t: 'Take it', i: U.sel, main: 1 }]; } break;
       case 'place': placing(A, q, G, act); break;
     } return A;
   }
@@ -89,7 +89,7 @@ window.CCTable = (function () { 'use strict';
     A.line = fix ? 'Touch the damage to repair.' : L.length ? U.first >= 0 ? 'Now touch the slot it changes with.' : 'Touch two slots to swap them.' : 'Nothing to gain: throw the card away?'; }
   function again() { if (!U.wait) return; var q = U.reh ? U.reh.R.q : U.g.q; U.ask = build(q, U.reh ? U.reh.R.G : U.g.G, U.reh ? U.reh.act : act); refresh(); }
   function placing(A, q, G, act) {
-    var H = hand(q), k = H[U.sel], i = q.who; if (U.hold !== null) { A.line = 'Ready? Your line runs after Lock in.'; A.go = [{ t: 'Show my line', f: showLine }, { t: 'Lock in', f: lock, main: 1 }]; return; }
+    var H = hand(q), k = H[U.sel], i = q.who; if (U.hold !== null) { A.line = 'Lock in your line, or show it first.'; A.go = [{ t: 'Show my line', f: showLine }, { t: 'Lock in', f: lock, main: 1 }]; return; }
     if (k === undefined) { A.line = q.opts[0].done ? 'Play a plan card, or go on.' : 'Touch a card, then a slot.'; A.go.push({ t: 'Show my line', f: showLine }); return; }
     var L = q.opts.map(function (x, n) { return Object.assign({ n: n }, x); }).filter(function (x) { return x.k === k.k; }); if (U.scrap) { A.go = []; scrapping(A, L.filter(function (x) { return x.scrap; }), k.k, i, G, act); A.go.push({ t: 'Back', f: function () { U.scrap = false; U.first = -1; again(); } }); Object.keys(A.slots).forEach(function (j) { var z = A.slots[j]; if (z.i !== undefined) { var n = z.i; z.i = undefined; z.f = function () { put(n); }; } }); A.go.forEach(function (g) { if (g.i !== undefined) { var n = g.i; g.i = undefined; g.f = function () { put(n); }; } }); return; }
     A.line = (D.CARD[k.k] || D.PLAN[k.k]).name + ': touch a slot, or scrap it.'; A.sub = ''; L.forEach(function (x) { if (x.put === undefined) return; if (A.slots[x.put]) { A.go.push({ t: 'Under slot ' + (x.put + 1), f: function () { put(x.n); } }); return; } A.slots[x.put] = { t: W.slotSay(x, G, i), how: x.how, f: function () { put(x.n); } }; }); A.scrap = L.some(function (x) { return x.scrap; }); A.go.push({ t: 'Show my line', f: showLine });
@@ -117,7 +117,7 @@ window.CCTable = (function () { 'use strict';
     Z.R = R; var T = function (ms) { return rest(U.set.speed === 'touch' ? ms : ms); }, me = U.me; for (var n = 0; n < R.L.length; n++) { if (Z.stop) return; var e = R.L[n], s = e.G.suits[me]; if (e.e === 'slot' || e.e === 'faulty') U.act = { who: me, slot: e.slot, chalk: 1 }; if (e.e === 'move' && e.who === me || e.e === 'tow' && e.whom === me) Z.path.push([s.r, s.c]); if (/^(hit|smash|trample|kinghit)$/.test(e.e) && e.r !== undefined) { Z.hits.push([e.r, e.c]); }
       var t = W.why(e, e.G); if (t || e.e === 'move' || e.e === 'turn') { if (t && e.e !== 'line') say(t, me); CCBoard.cross(Z.hits); CCBoard.ghost({ i: me, r: s.r, c: s.c, f: s.f, path: Z.path }); CCDock.draw(U); await rest(e.e === 'move' || e.e === 'turn' ? 330 : e.e === 'card' ? 600 : 420); } }
     if (Z.stop) return; if (R.q) { U.ask = build(R.q, R.G, Z.act); U.ask.go.push({ t: 'Stop', f: stopLine }); refresh(); return; }
-    U.act = null; U.say = null; U.ask = { line: R.how === 'dice' ? 'Here a die decides. The chalk stops.' : R.how === 'card' ? 'Here you draw a hidden card.' : R.how === 'end' ? 'Here the mission would be over.' : 'That is your line on this board.', sub: 'Beetles and partners may still move.', go: [{ t: 'Wipe it off', f: stopLine, main: 1 }], marks: [], slots: {}, act: Z.act }; refresh();
+    U.act = null; U.say = null; U.ask = { line: R.how === 'dice' ? 'Here a die decides. Go on.' : R.how === 'card' ? 'Here a hidden card comes. Go on.' : R.how === 'end' ? 'Here the mission would end. Go on.' : 'That was your line. Go on.', sub: 'Beetles and partners may still move.', go: [{ t: 'Go on', f: stopLine, main: 1 }], marks: [], slots: {}, act: Z.act }; refresh();
   }
   function stopLine() { var Z = U.reh; if (!Z) return; Z.stop = true; if (U.hurry) U.hurry(); U.reh = null; U.act = null; U.say = null; U.sel = Z.keep.sel; U.hold = Z.keep.hold; U.scrap = Z.keep.scrap; U.first = -1; CCBoard.cross([]); CCBoard.ghost(null); U.ask = build(U.g.q, U.V, act); refresh(); }
 

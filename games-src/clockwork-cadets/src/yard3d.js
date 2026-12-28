@@ -64,7 +64,7 @@ window.CCYard = function () { 'use strict';
     var key = JSON.stringify(G.rune) + (view ? view.turn : 0) + G.wall; if (key === runeKey && !force) return; runeKey = key; var L = [], king = !!G.boss || Object.keys(G.gate).length;
     G.cell.forEach(function (s, r) { for (var c = 0; c < s.length; c++) if (EC[s[c]] && r < G.wall) L.push({ x: c + .5, z: r + .5, y: .075, w: .84, k: s[c], off: king && !G.rune[s[c]] }); });
     var o = .5; [[G.W / 2, -o], [G.W + o, G.H / 2], [G.W / 2, G.H + o], [-o, G.H / 2]].forEach(function (p, d) { L.push({ x: p[0], z: p[1], y: .1, w: .72, k: G.compass[d] }); });
-    if (!M.sign) M.sign = new T3.MeshStandardMaterial({ map: sheet(), transparent: true, alphaTest: .4, roughness: .3, metalness: .05, envMapIntensity: .6 });
+    if (!M.sign) M.sign = new T3.MeshStandardMaterial({ map: sheet(), transparent: true, alphaTest: .4, roughness: 1, metalness: 0, envMapIntensity: .15 });
     if (runes) { runes.geometry.dispose(); runes.geometry = discs(L); } else { runes = new T3.Mesh(discs(L), M.sign); runes.receiveShadow = true; scene.add(runes); }
     bars.forEach(function (b) { b.want = G.rune[b.c] ? 1 : 0; });
   }
