@@ -1,6 +1,21 @@
 [
  {
   "date": "2026-12-27",
+  "game": "wildmark",
+  "title": "Learn it in four stages",
+  "items": [
+   "Tiles with two lands were drawn mirrored; now you see exactly what is scored",
+   "The 45 tiles of the big box are the printed ones, and the missing elk card is in",
+   "Eight waymark cards of our own are out",
+   "In pairs for peak and river, Wide land for the meadow",
+   "One fox card corrected to the printed points",
+   "The first game now shows four stages, and each animal says how it scores.",
+   "The valley is in 3D, on the phone and the laptop."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "stitchwise",
   "title": "First game in four stages",
   "items": [
@@ -535,19 +550,6 @@
    "Two ability cards explain better what they do",
    "On a big screen the phrases of your partner are no longer cut off",
    "A die that is put aside no longer starts a reroll"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wildmark",
-  "title": "Three more far waymarks",
-  "items": [
-   "Tiles with two lands were drawn mirrored; now you see exactly what is scored",
-   "The 45 tiles of the big box are the printed ones, and the missing elk card is in",
-   "Eight waymark cards of our own are out",
-   "In pairs for peak and river, Wide land for the meadow",
-   "One fox card corrected to the printed points"
   ],
   "check": ""
  },
