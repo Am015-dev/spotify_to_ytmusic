@@ -23,6 +23,7 @@ One folder, plain text, one page a topic. Open it in Obsidian as a vault, or rea
 Under 120 lines. English a beginner reads. Links between pages as `[words](page.md)`. No names of original games, publishers or designers; no private data: this folder is public.
 
 ## How it grows
+- **A film from the owner:** `games-src/scripts/watch-video.py` turns it into words with times and picture sheets, see [Sources](sources/README.md).
 - **A link from the owner:** read it, add a row to [Sources](sources/README.md) (what we learned, where we used it), put the lesson on its topic page.
 - **Every job hands in one finding**, or writes "nothing new". The coordinator puts it on the page it belongs to; nobody starts a new page for it.
 - **A newer finding wins:** change the old line, do not write a second one beside it.

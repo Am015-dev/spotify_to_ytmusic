@@ -42,6 +42,7 @@ From a maker who took a space battle from first draft to finished film in 36 hou
 - Explosions: thick smoke first, fire only in the cracks. Large things break slowly.
 - After "more" comes "less". Plan that round.
 - An AI sees stills, no film: rhythm, shake and weight are judged by a person.
+- To let it learn from a film: `code/scripts/watch-video.py film.mp4` writes down the words with their times and makes sheets with one picture of every scene, the time printed on it.
 
 ## 6. Rules for play that no look may break
 1. **The eye stays:** what to do, where to touch and the button lie close together.
