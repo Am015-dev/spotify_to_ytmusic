@@ -3,7 +3,8 @@
      FILM.cull.on    may be switched while the game runs     FILM.cull.keep   the same for the kept shadow alone     FILM.cull.st   numbers of the last test
    1 Still sets (houses, trees, wall parts) are tested piece by piece every .25 s, and at once when the camera has used up the margin of the last test: nothing can be missing.
      The game's own lists are never changed: a short copy takes their place while a picture is drawn.
-   2 The shadow of still things is drawn once and kept; each picture copies it and adds only what moves. New when the sun, the place or a still thing changes. */
+   2 The shadow of still things is drawn once and kept; each picture copies it and adds only what moves. New when the sun, the place or a still thing changes.
+   3 Races (28 Dec, owner's laptop, 15 pictures a second): the river's mirror drew the whole race a second time even when no river was in sight; all 192 places of the traffic were sent, 48 of them used; hidden parts of the cars were moved twice a picture. */
 if (new URLSearchParams(location.search).get('cull') !== '0') {
   const Q = FILM.cull = { on: true, keep: true, step: 250, st: { sets: 0, inst: 0, seen: 0, tests: 0, ms: 0, max: 0, still: 0, live: 0, redraw: 0, prep: 0 } }, gl = renderer.getContext(), V = new THREE.Vector3(), M4 = new THREE.Matrix4(), SPH = new THREE.Sphere();
   const main = c => c === camera && !(typeof SP_S !== 'undefined' && SP_S.on);
@@ -59,11 +60,11 @@ if (new URLSearchParams(location.search).get('cull') !== '0') {
   }
 
   /* ---- the test: a piece stays when it could come into view by turning T.a or moving T.d from here ---- */
-  const T = { t: -1e9, p: new THREE.Vector3(1e9, 0, 0), q: new THREE.Quaternion(), px: 0, py: 0, a: 0, d: 0, N: new Float64Array(12), fr: new THREE.Frustum(), cp: new THREE.Vector3(), cq: new THREE.Quaternion(), sc: new THREE.Vector3() };
+  const T = { t: -1e9, p: new THREE.Vector3(1e9, 0, 0), q: new THREE.Quaternion(), px: 0, py: 0, a: 0, d: 0, k: 0, N: new Float64Array(12), fr: new THREE.Frustum(), cp: new THREE.Vector3(), cq: new THREE.Quaternion(), sc: new THREE.Vector3() };
   function test(S) {
     const b = S.b, N = T.N, x0 = T.p.x, y0 = T.p.y, z0 = T.p.z, sn = Math.sin(T.a), far = camera.far * 1.5, C = S.C, n = C ? C.n : S.n; let k = 0, sum = 7;
     for (let i = 0; i < n; i++) { const j = i * 4, x = b[j] - x0, y = b[j + 1] - y0, z = b[j + 2] - z0, r = b[j + 3], l = Math.sqrt(x * x + y * y + z * z), m = r + T.d + (l + r) * sn;
-      if (l - r > far || N[0] * x + N[1] * y + N[2] * z < -m || N[3] * x + N[4] * y + N[5] * z < -m || N[6] * x + N[7] * y + N[8] * z < -m || N[9] * x + N[10] * y + N[11] * z < -m) continue;
+      if (l - r > far || r < l * T.k || N[0] * x + N[1] * y + N[2] * z < -m || N[3] * x + N[4] * y + N[5] * z < -m || N[6] * x + N[7] * y + N[8] * z < -m || N[9] * x + N[10] * y + N[11] * z < -m) continue;
       if (C) { const a = C.R[i * 6], c = C.R[i * 6 + 1]; if (k && S.st[k - 1] + S.ct[k - 1] === a) S.ct[k - 1] += c; else { S.st[k] = a; S.ct[k] = c; S.by[k] = a * (C.size || 0); k++; } } else { S.ix[k++] = i; sum = Math.imul(sum, 31) + i | 0; } }
     S.k = k; if (C) return; Q.st.inst += n; Q.st.seen += k; if (sum === S.sum && k === S.kk) return; S.sum = sum; S.kk = k; S.all = k === n; if (!k || S.all) return;
     if (k > S.cap) { S.cap = Math.min(n, Math.ceil(k * 1.4) + 8); const mk = w => { const a = new THREE.InstancedBufferAttribute(new Float32Array(S.cap * w), w); a.setUsage(THREE.DynamicDrawUsage); return a; }; S.my = [mk(16)]; if (S.cs) S.my[1] = mk(S.cs.itemSize); S.mx = S.ex.map(e => mk(S.g.attributes[e].itemSize)); }
@@ -71,6 +72,7 @@ if (new URLSearchParams(location.search).get('cull') !== '0') {
     put(S.src, S.my[0]); if (S.cs) { if (!S.my[1] || S.my[1].itemSize !== S.cs.itemSize) { S.cap = 0; S.sum = -1; S.all = true; return; } put(S.cs, S.my[1]); } S.ex.forEach((e, i) => put(S.g.attributes[e], S.mx[i]));
   }
   function look(now) {
+    const small = FILM.save && FILM.save.n >= 5 ? .008 : 0; if (small !== T.k) { T.k = small; T.t = -1e9; }   // last step of FILM.save: under about 8 points high
     const c = camera, e = c.projectionMatrix.elements; c.matrixWorld.decompose(T.cp, T.cq, T.sc); const mv = T.cp.distanceTo(T.p), an = 2 * Math.acos(Math.min(1, Math.abs(T.cq.dot(T.q)))), dt = now - T.t, zoom = e[0] < T.px * .985 || e[5] < T.py * .985;
     const used = mv > T.d || an + .012 > T.a || zoom, due = dt > Q.step; let bad = used || due && (mv > .05 || an > .001) || due;
     if (due) find();
@@ -78,8 +80,55 @@ if (new URLSearchParams(location.search).get('cull') !== '0') {
     for (const S of SETS) { const ok = fresh(S); if (!ok) { if (S.at && !S.C) { if (now - S.t < 2000 && ++S.late > 6) { S.off = true; S.all = true; continue; } if (now - S.t >= 2000) { S.t = now; S.late = 0; } } read(S); } if (bad || !ok) test(S); }   // a set the game writes again and again is left alone
     SETS = SETS.some(S => S.off) ? SETS.filter(S => !S.off) : SETS;
   }
-  const put = () => { for (const S of SETS) { if (S.swapped) continue; const o = S.o; S.swapped = true; S.lay = o.layers.mask; if (!S.k) { o.layers.mask = 0; continue; } if (S.C || S.all) continue; S.cnt = o.count; o.count = S.k; o.instanceMatrix = S.my[0]; if (S.cs) o.instanceColor = S.my[1]; S.ex.forEach((e, i) => { S.old = S.old || []; S.old[i] = S.g.attributes[e]; S.g.attributes[e] = S.mx[i]; }); S.sw = true; } };
-  const back = () => { for (const S of SETS) { if (!S.swapped) continue; const o = S.o; S.swapped = false; o.layers.mask = S.lay; if (!S.sw) continue; S.sw = false; o.count = S.cnt; o.instanceMatrix = S.src; if (S.cs) o.instanceColor = S.cs; S.ex.forEach((e, i) => { S.g.attributes[e] = S.old[i]; }); } };
+  const put = () => { for (const S of SETS) { if (S.swapped) continue; const o = S.o; S.swapped = true; S.lay = o.layers.mask; if (!S.k) { o.layers.mask = 0; continue; } if (S.C || S.all) continue; S.cnt = o.count; o.count = S.k; o.instanceMatrix = S.my[0]; if (S.cs) o.instanceColor = S.my[1]; S.ex.forEach((e, i) => { S.old = S.old || []; S.old[i] = S.g.attributes[e]; S.g.attributes[e] = S.mx[i]; }); S.sw = true; } raceOut(); };
+  const back = () => { for (const S of SETS) { if (!S.swapped) continue; const o = S.o; S.swapped = false; o.layers.mask = S.lay; if (!S.sw) continue; S.sw = false; o.count = S.cnt; o.instanceMatrix = S.src; if (S.cs) o.instanceColor = S.cs; S.ex.forEach((e, i) => { S.g.attributes[e] = S.old[i]; }); } raceBack(); };
+
+  /* ---- races ---- */
+  const inRace = () => state === 'race' || state === 'countdown' || state === 'finished', DYN = new WeakMap(), RC_ = { on: false, L: [], S: [], far: [], farT: 0 };
+  /* single pieces of the track that look smaller than k (half their size over their distance), looked for four times a second */
+  function tiny(at, p, k) { const now = performance.now(); if (now - at.farT < 250) return at.far; at.farT = now; at.far = []; if (WORLD) WORLD.traverseVisible(o => { if (!o.isMesh || o.isInstancedMesh || o.isReflector || !solid(o.material)) return; const g = o.geometry; if (!g.boundingSphere) { if (!g.attributes.position || !g.attributes.position.array) return; g.computeBoundingSphere(); } SPH.copy(g.boundingSphere).applyMatrix4(o.matrixWorld); if (SPH.radius < SPH.center.distanceTo(p) * k) at.far.push(o); }); return at.far; }
+  Q.river = 0;   // 1 = always counts as seen (test)
+  /* traffic: four sets of 48 places each, every car uses one place in one of them. Only cars in view go to the card, in a short copy; ground shadows, glow and the game's own lists stay as they are */
+  function raceOut() {
+    if (RC_.on || !inRace()) return; RC_.on = true; const N = T.N, p = T.cp;
+    for (const o of TRM) for (const key in o) { const im = o[key]; if (!im || !im.isInstancedMesh || !im.visible) continue; const g = im.geometry, fI = g.attributes.fI, all = im.instanceMatrix.count; if (Object.keys(g.attributes).some(k => g.attributes[k].isInstancedBufferAttribute && k !== 'fI')) continue;
+      let D = DYN.get(im); if (!D || D.n !== all) { const mk = w => { const a = new THREE.InstancedBufferAttribute(new Float32Array(all * w), w); a.setUsage(THREE.DynamicDrawUsage); return a; }; DYN.set(im, D = { im, n: all, M: mk(16), C: im.instanceColor && mk(im.instanceColor.itemSize), F: fI && mk(4) }); }
+      if (!!D.C !== !!im.instanceColor) { D.C = im.instanceColor && new THREE.InstancedBufferAttribute(new Float32Array(all * im.instanceColor.itemSize), im.instanceColor.itemSize); } if (!D.F && fI) D.F = new THREE.InstancedBufferAttribute(new Float32Array(all * 4), 4);
+      if (!g.boundingSphere) g.computeBoundingSphere(); const c = g.boundingSphere.center, r = g.boundingSphere.radius + c.length() + 1, A = im.instanceMatrix.array, B = D.M.array; let k = 0;
+      for (let i = 0; i < im.count; i++) { const j = i * 16; if (A[j] * A[j] + A[j + 1] * A[j + 1] + A[j + 2] * A[j + 2] < 1e-6) continue; const x = A[j + 12] - p.x, y = A[j + 13] - p.y, z = A[j + 14] - p.z, l = Math.sqrt(x * x + y * y + z * z);
+        if (l - r > camera.far || r < l * T.k) continue; let out = false; for (let q = 0; q < 12; q += 3) if (RC_.N[q] * x + RC_.N[q + 1] * y + RC_.N[q + 2] * z < -r) { out = true; break; } if (out) continue;
+        for (let q = 0; q < 16; q++) B[k * 16 + q] = A[j + q]; if (D.C) { const w = D.C.itemSize; for (let q = 0; q < w; q++) D.C.array[k * w + q] = im.instanceColor.array[i * w + q]; } if (D.F) for (let q = 0; q < 4; q++) D.F.array[k * 4 + q] = fI.array[i * 4 + q]; k++; }
+      D.lay = im.layers.mask; D.cnt = im.count; D.m0 = im.instanceMatrix; D.c0 = im.instanceColor; D.f0 = fI; RC_.L.push(D); if (!k) { im.layers.mask = 0; continue; }
+      const up = a => { if (a) { a.clearUpdateRanges(); a.addUpdateRange(0, k * a.itemSize); a.needsUpdate = true; } }; up(D.M); up(D.C); up(D.F); im.count = k; im.instanceMatrix = D.M; if (D.C) im.instanceColor = D.C; if (D.F) g.attributes.fI = D.F; }
+    const hide = o => { RC_.S.push([o, o.layers.mask]); o.layers.mask = 0; };
+    if (typeof ART8 !== 'undefined') { for (const t of ART8.ims) if (!t.count) hide(t);   // empty sets were set up like full ones
+      for (const s of ART8.cars) if (s.a8m && s.a8m.visible && s.mesh.position.distanceTo(p) > ART8.far + 12) { s.a8m.visible = false; RC_.S.push([s.a8m]); } }   // its own program throws the shadow away beyond this distance, after the work
+    if (T.k) for (const o of tiny(RC_, p, T.k)) hide(o);
+  }
+  function raceBack() { if (!RC_.on) return; RC_.on = false; for (const D of RC_.L) { const im = D.im; im.layers.mask = D.lay; im.count = D.cnt; im.instanceMatrix = D.m0; im.instanceColor = D.c0; if (D.f0) im.geometry.attributes.fI = D.f0; } RC_.L.length = 0; for (const [o, m] of RC_.S) if (m === undefined) o.visible = true; else o.layers.mask = m; RC_.S.length = 0; }
+  /* the river: the card itself says whether a single point of it was seen (asked without waiting, the answer comes some pictures later). Drawn after the houses, so that hidden water does not count */
+  function river() { const w = waterRefl; if (!w || w.userData.cullQ) return; const st = w.userData.cullQ = { q: [], seen: performance.now(), n: 0, size: 0, far: [], farT: 0 }; w.renderOrder = 1; const before = w.onBeforeRender, after = w.onAfterRender, rt = w.getRenderTarget(), W = rt.width, H = rt.height, T0 = 0x8C2F;
+    w.onBeforeRender = function (R, sc, cam) { if (cam !== camera || !Q.on) return before.apply(this, arguments); const now = performance.now();
+      while (st.q.length && gl.getQueryParameter(st.q[0], gl.QUERY_RESULT_AVAILABLE)) { const q = st.q.shift(); if (gl.getQueryParameter(q, gl.QUERY_RESULT)) st.seen = now; gl.deleteQuery(q); }
+      const save = FILM.save && FILM.save.n >= 1, k = save ? 2 : 1; if (st.size !== k) { st.size = k; rt.setSize(W / k, H / k); st.n = 0; }
+      if ((Q.river || now - st.seen < 400) && !(save && st.n++ % 2)) { const S = [], hide = o => { if (o && o.visible) { o.visible = false; S.push(o); } };   // too small or too flat to be seen in moving water
+        if (inRace()) { back(); if (typeof ART8 !== 'undefined') for (const s of ART8.cars) if (s.a8m) hide(s.a8m); for (const o of TRM) for (const key in o) hide(o[key]); hide(trShadow); hide(trGlow); for (const o of tiny(st, T.cp, .02)) hide(o); }
+        Q.st.mirror = (Q.st.mirror | 0) + 1; const u = scene.updateMatrixWorld; scene.updateMatrixWorld = () => { }; try { before.apply(this, arguments); } finally { scene.updateMatrixWorld = u; for (const o of S) o.visible = true; if (shown) put(); } }
+      if (st.q.length < 4) { st.ask = gl.createQuery(); gl.beginQuery(T0, st.ask); } };
+    w.onAfterRender = function () { if (st.ask) { gl.endQuery(T0); st.q.push(st.ask); st.ask = null; } return after.apply(this, arguments); }; }
+  /* where things stand: hidden branches wait until they are shown again (then all of it is worked out), and what has not moved is not worked out anew */
+  { const walk = (o, force) => { if (!o.visible) { o.matrixWorldNeedsUpdate = true; return; }
+      if (o.matrixAutoUpdate) { const p = o.position, q = o.quaternion, s = o.scale, c = o.__cm; if (!c || c[0] !== p.x || c[1] !== p.y || c[2] !== p.z || c[3] !== q._x || c[4] !== q._y || c[5] !== q._z || c[6] !== q._w || c[7] !== s.x || c[8] !== s.y || c[9] !== s.z || c[10] !== o.matrix.elements[12] || c[11] !== o.matrix.elements[0]) {
+        o.updateMatrix(); const e = o.matrix.elements; o.__cm = [p.x, p.y, p.z, q._x, q._y, q._z, q._w, s.x, s.y, s.z, e[12], e[0]]; } }
+      if (o.matrixWorldNeedsUpdate || force) { if (o.matrixWorldAutoUpdate) { if (o.parent) o.matrixWorld.multiplyMatrices(o.parent.matrixWorld, o.matrix); else o.matrixWorld.copy(o.matrix); } o.matrixWorldNeedsUpdate = false; force = true; }
+      const own = !o.__carWalk && o.updateMatrixWorld !== THREE.Object3D.prototype.updateMatrixWorld, ch = o.children; if (own) { o.updateMatrixWorld(force); return; } for (let i = 0; i < ch.length; i++) walk(ch[i], force); };
+    const f = scene.updateMatrixWorld; scene.updateMatrixWorld = function (force) { if (!Q.on || force || !inRace()) return f.apply(this, arguments); for (const c of this.children) walk(c, false); };
+    /* while a car is put on the road its 46 hidden parts (other bodies, far copies) are left out: the game goes through all parts six times a picture, for eight cars */
+    let posing = false; const P = THREE.Object3D.prototype, seen = (o, cb) => { cb(o); for (const c of o.children) if (c.visible) seen(c, cb); };
+    posShip = (g => function (s) { const m = s && s.mesh, b = m && m.userData.m; if (!Q.on || !b || !inRace()) return g.apply(this, arguments);
+      if (!m.__carWalk) { m.__carWalk = 1; m.updateMatrixWorld = function (force) { if (!posing) return P.updateMatrixWorld.call(this, force); walk(this, force); }; }
+      if (!b.__carWalk) { b.__carWalk = 1; b.traverse = function (cb) { if (!posing) return P.traverse.call(this, cb); seen(this, cb); }; }
+      posing = true; try { return g.apply(this, arguments); } finally { posing = false; } })(posShip); }
 
   /* ---- the kept shadow ---- */
   const K = { on: false, dirty: true, map: null, size: 0, at: new THREE.Vector3(1e9, 0, 0), dir: new THREE.Vector3(), L: [], seen: new WeakMap(), t: 0, half: 0, slack: 0, pos: new THREE.Vector3(), tgt: new THREE.Vector3(), copy: false }, sh = moonL.shadow, SM = renderer.shadowMap, D3 = new THREE.Vector3(), X3 = new THREE.Vector3(), Y3 = new THREE.Vector3();
@@ -118,7 +167,7 @@ if (new URLSearchParams(location.search).get('cull') !== '0') {
   let shown = 0; const deep = [];
   scene.onBeforeRender = (f => function (R, sc, cam) { f.apply(this, arguments); deep.push(shown);
     if (shown) { back(); shown = 0; return; }   // a mirror inside a picture sees everything
-    if (!Q.on || !main(cam)) { if (K.half && (!Q.on || cam === camera)) shadowLook(0); return; } const t = performance.now(); try { look(t); shadowLook(t); shown = 1; put(); } catch (e) { back(); shadowBack(); shown = 0; Q.on = false; console.error('film cull', e); }
+    if (!Q.on || !main(cam)) { if (K.half && (!Q.on || cam === camera)) shadowLook(0); return; } const t = performance.now(); try { look(t); river(); if (inRace()) { M4.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); T.fr.setFromProjectionMatrix(M4); RC_.N = RC_.N || new Float64Array(12); for (let i = 0; i < 4; i++) T.fr.planes[i].normal.toArray(RC_.N, i * 3); } shadowLook(t); shown = 1; put(); } catch (e) { back(); shadowBack(); shown = 0; Q.on = false; console.error('film cull', e); }
     const d = performance.now() - t; Q.st.ms = Q.st.ms * .95 + d * .05; Q.st.max = Math.max(Q.st.max, d); })(scene.onBeforeRender);
   scene.onAfterRender = (f => function () { const was = deep.pop(); if (shown) { back(); shadowBack(); shown = 0; } else if (was) { shown = 1; put(); } return f.apply(this, arguments); })(scene.onAfterRender);
 

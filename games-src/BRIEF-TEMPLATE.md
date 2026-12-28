@@ -76,3 +76,4 @@ Orchestrator notes
 
 **Look or feel jobs:** work in rounds with a fresh judge, `knowledge/autonomous.md` (list first, `games-src/JUDGE.md`, at most 5 rounds, hand in the best).
 **Any 3D look, two lines that must stand in the order:** (1) "Do the twelve passes of knowledge/3d-look/17-twelve-passes.md in that order, one picture per pass (`?step=N`), table of all twelve in the report: in / does not fit, why." (2) "Drive the game by code with games-src/scripts/quick-shots.js or turbo.js. No waiting, no playing at human pace."
+**And a third (28 Dec, owner: "use the cab and space example"):** "Work after knowledge/3d-look/18-code-only.md, section 5: first the example's picture beside ours (camera, size, outline, light), then surfaces; open the example's source, not our summary."
