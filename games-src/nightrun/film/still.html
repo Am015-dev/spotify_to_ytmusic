@@ -2,11 +2,11 @@
 <style>html,body{margin:0;height:100%;background:#120e16;overflow:hidden}canvas{width:100%;height:100%;display:block}#r{position:fixed;left:12px;top:10px;font:13px/1.45 ui-monospace,monospace;color:#cfe6ff;white-space:pre;text-shadow:0 1px 3px #000}</style>
 <canvas id="c"></canvas><div id="r"></div>
 <script src="actor-motion.js"></script><script src="actor-models.js"></script><script src="actor-models-fleet.js"></script><script src="city-glsl.js"></script><script src="city-build.js"></script><script src="still-world.js"></script><script src="still-glsl.js"></script><script src="still.js"></script><script>
-// runs by itself. ?t=3.2 one still, ?fps=1 read-out, ?px=.75 share of the pixels
+// runs by itself. ?t=3.2 one still, ?fps=1 read-out, ?px=.75 share of the pixels, ?smear=0 without smear, ?seed=
 {const Q=new URLSearchParams(location.search),c=document.getElementById('c'),r=document.getElementById('r'),still=Q.has('t')||matchMedia('(prefers-reduced-motion: reduce)').matches,gl=c.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:Q.has('t'),powerPreference:'high-performance'});
 const fit=()=>{const d=Math.min(devicePixelRatio||1,Q.has('t')?3:1.5);c.width=innerWidth*d;c.height=innerHeight*d;};fit();
-try{const S=STILL.make(gl,{w:innerWidth,h:innerHeight,portrait:innerHeight>innerWidth,seed:+(Q.get('seed')||23),px:+(Q.get('px')||1),fine:Q.has('fine')});window.S=S;
- if(!S)r.textContent='This scene needs WebGL2.';else if(still){S.draw(+(Q.get('t')||5.4));document.title='done';onresize=()=>{fit();S.size();S.draw(5.4);};}
+try{const S=STILL.make(gl,{w:innerWidth,h:innerHeight,portrait:innerHeight>innerWidth,seed:+(Q.get('seed')||23),px:+(Q.get('px')||1),fine:Q.has('fine')});window.S=S;if(Q.has('smear'))S.amt=+Q.get('smear');
+ if(!S)r.textContent='This scene needs WebGL2.';else if(still){S.draw(+(Q.get('t')||4.6));document.title='done';onresize=()=>{fit();S.size();S.draw(4.6);};}
  else{let t0,k=0,f0=0;onresize=()=>{fit();S.portrait=innerHeight>innerWidth;S.size();};const go=n=>{t0??=n;S.draw((n-t0)/1000);if(Q.has('fps')&&++k%30===0){r.textContent=(30000/(n-f0)).toFixed(1)+' pictures a second\n'+S.stat.draws+' draw calls, '+(S.stat.tris/1000|0)+'k triangles';f0=n;}requestAnimationFrame(go);};requestAnimationFrame(go);}
 }catch(e){r.textContent=e.message;document.title='error';console.error(e.message);}}
 </script></html>
