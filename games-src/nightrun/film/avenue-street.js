@@ -186,7 +186,9 @@ function render(S,L){const o=S3,q=QUAL[AV.q],c2=gl.canvas,P=o.P;size(q,c2.width,
  sync(S);const cx=X(S.P.x)+3;if(S.shake>(last.sk||0)+1){last.kick=now;last.kp=clamp(S.shake*.012,.03,.14);}last.sk=S.shake||0;if(now-(last.quake||-9)<.02){last.kick=now;last.kp=.05;}V=camera(S,asp,port);AV.V=V;
  const pl=placeAt(cx+1),k=last.n<2?1:1-Math.exp(-dt*2);tint=tint.map((v,i)=>mix(v,HUE[pl][i],k));
  const OUT=[],DG=[];last.dl=null;o.goal=X(S.st.boss.x+o.vw/2-50);const G=o.ga;let gn=0;const spr=(a,b,w,c,t,sd=0)=>{if(gn>=o.GN)return;G.set([a[0],a[1],a[2],w,...(b||a),sd,c[0],c[1],c[2],t],gn++*12);};
- me(S,OUT);them(S,OUT,DG);things(S,OUT);if(AV.dry)return;   // tests: movement goes on, nothing is sent to the card
+ me(S,OUT);them(S,OUT,DG);things(S,OUT);
+ if(window.STREETIMPACT)STREETIMPACT({S,ME,LI,PT,OUT,last,now,dt,light,part,splash,spr,FEET,BOD,X,Y,Z,W});   // ?shot=1: what shots, blows, steps and falls do (street-impact.js)
+ if(AV.dry)return;   // tests: movement goes on, nothing is sent to the card
  const CR=[];traffic(cx,spr,CR);
  // lamps nearest to the fight; the fight's own flashes
  const calm=typeof SET!=='undefined'&&SET&&(SET.reduce||SET.flash===0),SI=[];   // police lamps: red and blue in turn, under one and a half a second; still when the player wants no flashing
