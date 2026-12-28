@@ -54,13 +54,7 @@ Runs in seconds, without a picture: smallest gap between each pair of actors and
 Long renders: finished pictures are kept and the next run goes on where it stopped; write to a side file, then rename; low priority; never two heavy jobs on one graphics card (that crashed the example's whole desktop).
 
 ## 6. Prompts
-**How the author of the example asked** (worth copying):
-- The first prompt names place, time, weather, materials, how full it is, how things move, the camera and the feeling, AND what does not matter ("doesn't have to be realtime"). That last sentence made the quality possible.
-- They asked for ONE picture first, then a rough draft of everything.
-- Their notes say what they SEE and how it FEELS, not how to repair it: "it stays always behind the car like a videogame", "they turn too quickly without effort", "they appear in sync".
-- One round, one topic; what is good is said too ("render quality is good, only problem is the camera").
-Our form for a code world:
-> Build [game table] as [place, time, weather] in our own code, no models, no pictures. Things: [...], dense, worn, nothing clean. Light: [...]. Movement: [who does what to whom], heavy. Feeling: [...]. The camera stands still, every space stays readable. Does not matter: [loading time / first version on the laptop only]. Show me one picture first.
+**The example's prompts word for word, round by round, what each one changed, and our four ready ones: `PROMPTS-FILM-LOOK.md`.** Every film look job starts from that page. In short: name place, time, weather, material, wear, how full, movement, feeling, and what does not matter; one picture first; one topic a round; say what you see and how it feels, not how to repair it.
 
 **For Flow (ideas).** Form of a prompt: place and scale / the things / light / lens / material and wear / mood / what must not be there. One idea per picture. Add always:
 `no text, no letters, no numbers, no logos, no known characters or brands`
