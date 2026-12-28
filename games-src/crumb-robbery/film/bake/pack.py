@@ -9,12 +9,12 @@ if os.path.exists(f'{src}/set.exr'):
     for q in range(92, 50, -3):
         im.save(f'{art}/{name}-set.webp', quality=q, method=6)
         if os.path.getsize(f'{art}/{name}-set.webp') < lim: break
-Image.open(f'{src}/front.png').save(f'{art}/{name}-front.webp', quality=82, method=6)
-S = {}; [S.update(json.load(open(f))) for f in glob.glob(f'{src}/sprites*.json')]; pics = {}
+T = [int(255 * (i / 255) ** .86 + .5) for i in range(256)] * 3 + list(range(256)); Image.open(f'{src}/front.png').convert('RGBA').point(T).save(f'{art}/{name}-front.webp', quality=82, method=6)
+S = {}; [S.update(json.load(open(f))) for f in sorted(glob.glob(f'{src}/sprites*.json'))]; pics = {}
 for n, i in S.items():
-    f = np.asarray(Image.open(f'{src}/{n}.png').convert('RGBA'), float) / 255
+    f = np.asarray(Image.open(f'{src}/{n}.png').convert('RGBA').point(T), float) / 255
     if not i['a']:
-        w, o = [np.asarray(Image.open(f'{src}/{n}.{k}.png').convert('RGB').filter(ImageFilter.GaussianBlur(1.2)), float).mean(2) + 6 for k in ('with', 'without')]; sh = np.clip(1 - w / o - .035, 0, .92); h, v = sh.shape; e = np.minimum.reduce([np.arange(v)[None] + 0 * sh, v - 1 - np.arange(v)[None] + 0 * sh, h - 1 - np.arange(h)[:, None] + 0 * sh, np.arange(h)[:, None] + 0 * sh]); sh *= np.clip(e / 12, 0, 1)
+        w, o = [np.asarray(Image.open(f'{src}/{n}.{k}.png').convert('RGB').point(T[:768]).filter(ImageFilter.GaussianBlur(1.2)), float).mean(2) + 6 for k in ('with', 'without')]; sh = np.clip(1 - w / o - .035, 0, .92); h, v = sh.shape; e = np.minimum.reduce([np.arange(v)[None] + 0 * sh, v - 1 - np.arange(v)[None] + 0 * sh, h - 1 - np.arange(h)[:, None] + 0 * sh, np.arange(h)[:, None] + 0 * sh]); sh *= np.clip(e / 12, 0, 1)
         al = f[..., 3]; A = al + sh * (1 - al); f = np.dstack([f[..., :3] * (al / np.maximum(A, 1e-5))[..., None], A])
     im = Image.fromarray((f * 255 + .5).astype(np.uint8)); b = im.point(lambda q: q if q > 6 else 0).getchannel('A').getbbox(); pics[n] = im.crop(b); i['b'] = [i['b'][0] + b[0], i['b'][1] + b[1]]
 x = y = rh = 0; SW = 1600; out = Image.new('RGBA', (SW, 6000))

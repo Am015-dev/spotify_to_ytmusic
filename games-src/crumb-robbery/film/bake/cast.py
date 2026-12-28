@@ -5,7 +5,7 @@ from mathutils import Vector, Matrix
 import kit as K, mats as M
 from kit import Kit, melt, empty, fbm, noise, lin, link
 P2 = math.pi / 2; A = np.array
-WHO = dict(hattie=dict(col='#d5261c', w=1., h=1., big=.95), dumpling=dict(col='#f0629c', w=1.55, h=.94, big=.92), sackville=dict(col='#2a7fd8', w=.98, h=.95, big=.98), toots=dict(col='#f0b01c', w=1.05, h=1., big=1.), lank=dict(col='#3fa345', w=.82, h=1.42, big=.90), pip=dict(col='#efe6cf', w=.95, h=.72, big=.76, base='#b5602f'), cat=dict(col='#24407f', w=1.35, h=1.05, big=.95))
+WHO = dict(hattie=dict(col='#d5261c', w=1., h=1., big=.95), dumpling=dict(col='#f0629c', w=1.55, h=.94, big=.92), sackville=dict(col='#2a7fd8', w=.98, h=.95, big=.98), toots=dict(col='#f0b01c', w=1.05, h=1., big=1.), lank=dict(col='#3fa345', w=.82, h=1.22, big=.88), pip=dict(col='#efe6cf', w=.95, h=.72, big=.76, base='#b5602f'), cat=dict(col='#24407f', w=1.35, h=1.05, big=.95))
 DARK, FUR, LITE = lin('#1f1e28'), lin('#8b8f9b'), lin('#e9e2d2')
 POSE = dict(x=0, y=0, z=0, face=0, rx=0, rz=0, sy=1, sit=0, head=0, nod=0, tilt=0, al=.12, ar=.12, fl=0, fr=0, el=.25, er=.25, ll=0, lr=0, tail=0, pillow=0, bag=0, own=1, stars=0, wide=1, hat=0)
 def wob(p, a=.012, k=16): return a * fbm(p * k, 3)
@@ -97,10 +97,10 @@ class Fig:
         o = part(b, s.arms[1][2], lambda p: np.where((np.abs(np.sin(p[:, 0] * 26 + .3 * noise(p * 9))) > .93)[:, None], lin('#5f86b8'), lin('#efe9da')), lambda p: .02 * fbm(p * (5, 5, 5), 3), v=.014); o.location = (0, -.30, .03); s.props['pillow'] = o
         s.props['bag'] = j = empty((0, -.05, .05), s.arms[0][2]); bag(j, .9)
         # stars of tin on thin wire
-        s.stars = empty((0, hy + (.52 if id == 'hattie' else .40), 0), s.headj); b = Kit(); br = M.brass('#e0a62c', .18)
+        s.stars = empty((0, hy + (.58 if id == 'hattie' else .47), 0), s.headj); b = Kit(); br = M.paint('#ffca2e', .3, 0, 0, .3)
         for i in range(5):
             a = i * math.tau / 5; c = A((math.cos(a) * .33, .05 * (i % 2), math.sin(a) * .33)); v = []
-            for z in (-.014, .014): v += [(math.sin(k * math.pi / 5) * (.045 if k % 2 else .10), math.cos(k * math.pi / 5) * (.045 if k % 2 else .10), z) for k in range(10)]
+            for z in (-.014, .014): v += [(math.sin(k * math.pi / 5) * (.055 if k % 2 else .135), math.cos(k * math.pi / 5) * (.055 if k % 2 else .135), z) for k in range(10)]
             b.raw(v, [tuple(range(10))[::-1], tuple(range(10, 20))] + [(k, (k + 1) % 10, 10 + (k + 1) % 10, 10 + k) for k in range(10)], br, K.mat4(tuple(c), (0, P2 - a, .2 * i)), False); b.tube([(0, -.2, -.02), tuple(c * (.5, 0, .5) + (0, -.09, 0)), tuple(c - (0, .06, 0))], .005, M.iron('#8d8a82', .1), 5, 5)
         plain(b, s.stars)
         getattr(s, '_' + id)(part, plain, hy, m, col)
