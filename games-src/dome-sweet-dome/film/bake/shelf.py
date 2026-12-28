@@ -23,11 +23,11 @@ def tin(atlas):
     col = g.mix(1., print_, g.X('ShaderNodeAttribute', attribute_name='Col'), 'MULTIPLY'); mr = g.X('ShaderNodeSeparateXYZ', {0: g.X('ShaderNodeAttribute', attribute_name='mr', out=1)}, out=0); ro = g.X('ShaderNodeSeparateXYZ', {0: g.X('ShaderNodeAttribute', attribute_name='mr', out=1)}, out=1)
     col0 = col; rgb = [g.X('ShaderNodeSeparateColor', {0: col}, out=q) for q in (0, 2)]; win = g.math('MULTIPLY', g.ramp(rgb[0], .93, .98), g.math('MULTIPLY', g.ramp(rgb[1], .12, .16), g.ramp(rgb[1], .40, .32)))   # the lamp yellow of the windows: somebody is at home
     big = g.noise(k=2.6, d=3); fine = g.noise(k=16, d=7, rough=.7); col = g.mix(1., col, g.mix(g.ramp(big, .3, .7), (.72, .69, .66), (1.02, 1., .97)), 'MULTIPLY'); col = g.mix(g.ramp(g.ao(.13), .15, .85), g.mix(1., col, (.16, .11, .09), 'MULTIPLY'), col)
-    col = g.X('ShaderNodeGamma', {0: col, 1: 1.45})   # the film curve takes colour out: give it back here
+    col = g.X('ShaderNodeGamma', {0: col, 1: 1.3})   # the film curve takes colour out: give it back here
     chip = g.math('MULTIPLY', g.edge(.045), g.ramp(g.noise(k=6, d=6, rough=.7), .47, .52)); spot = g.ramp(g.noise(k=3.2, d=9, rough=.72), .665, .675); chip = g.math('MAXIMUM', chip, spot); rust = g.ramp(fine, .5, .62)
     col = g.mix(chip, col, g.mix(rust, (.34, .30, .26), (.15, .06, .025))); scr = g.ramp(g.noise((50, 3, 24), 2.2, 3, .3), .70, .74, 0, .35); col = g.mix(scr, col, (.55, .50, .42)); col = g.mix(g.math('MULTIPLY', g.up(), g.ramp(big, .3, .75, .02, .12)), col, M.DUST)
     met = g.math('MAXIMUM', mr, g.math('MULTIPLY', chip, .8)); r = g.math('ADD', g.math('MULTIPLY', ro, .62), g.ramp(big, .3, .8, .0, .16)); dent = g.noise(k=3.1, d=2); h = g.math('SUBTRACT', g.math('MULTIPLY', dent, 1.6), g.math('MULTIPLY', chip, .25))
-    return g.done(g.bsdf(col, r, met, g.bump(h, .5, .05, g.X('ShaderNodeBevel', {'Radius': .03}, samples=3)), Coat_Weight=.9, Coat_Roughness=.09, Emission_Color=col0, Emission_Strength=g.math('MULTIPLY', win, 2.6)))
+    return g.done(g.bsdf(col, r, met, g.bump(h, .5, .05, g.X('ShaderNodeBevel', {'Radius': .03}, samples=3)), Coat_Weight=.9, Coat_Roughness=.09, Emission_Color=col0, Emission_Strength=g.math('MULTIPLY', win, .55)))
 @M.memo
 def dust(a='#6f6686', b='#38304c'):
     """moon dust: flocked, a little glitter"""
@@ -46,6 +46,12 @@ def turned(col='#b8842f', rough=.2):
     g = M.G('turned' + col); c = lin(col); n = g.noise(k=1.7, d=6, rough=.6); f = g.noise((1.5, 60, 1.5), 2., 3); st = g.ramp(g.noise(k=4.5, d=8, rough=.72), .60, .72, 0, .55); b = g.mix(g.ramp(n, .35, .7), tuple(c), tuple(c * (.66, .58, .46))); b = g.mix(st, b, tuple(c * (.30, .22, .16))); b = g.mix(g.math('MULTIPLY', g.edge(.05), .7), b, tuple(M.np_min(c * 1.5 + .06))); b = g.mix(g.ramp(g.ao(.3), .15, .9), tuple(c * (.10, .07, .05)), b)
     return g.done(g.bsdf(b, g.math('ADD', g.ramp(n, .3, .75, rough, rough + .16), g.math('MULTIPLY', st, .3)), 1., g.bump(g.math('ADD', f, g.math('MULTIPLY', st, .6)), .22, .008)))
 @M.memo
+def lacquer(col='#5a0806'):
+    """thick red lacquer on the ring: deep, wet looking, worn through to brass in a few places on the edge"""
+    g = M.G('lacquer'); c = lin(col); n = g.noise(k=1.3, d=5); f = g.noise(k=9, d=8, rough=.7); b = g.mix(g.ramp(n, .3, .7), tuple(c * .65), tuple(c * 1.25)); b = g.mix(g.ramp(g.ao(.2), .1, .8), tuple(c * .1), b)
+    chip = g.math('MULTIPLY', g.ramp(f, .64, .655), g.ramp(g.noise(k=2.1, d=3), .52, .58)); b = g.mix(chip, b, tuple(lin('#a87a34'))); scr = g.ramp(g.noise((3, 60, 3), 2.4, 3), .70, .74, 0, .25); b = g.mix(scr, b, tuple(c * 3))
+    return g.done(g.bsdf(b, g.math('ADD', g.ramp(n, .3, .7, .22, .34), g.math('MULTIPLY', chip, .2)), g.math('MULTIPLY', chip, .9), g.bump(g.math('SUBTRACT', g.math('MULTIPLY', n, .4), chip), .3, .012), Coat_Weight=1., Coat_Roughness=.05))
+@M.memo
 def leather(col):
     g = M.G('book' + col); c = lin(col); n = g.noise(k=3, d=6); f = g.noise((30, 30, 30), 1.6, 3); b = g.mix(g.ramp(n, .35, .7), tuple(c * .6), tuple(c * 1.15)); b = g.mix(g.math('MULTIPLY', g.edge(.05), g.ramp(n, .35, .6)), b, tuple(c * .5 + .16)); b = g.mix(g.ramp(g.ao(.2), .1, .8), tuple(c * .1), b)
     return g.done(g.bsdf(b, .55, 0., g.bump(f, .3, .01)))
@@ -59,6 +65,7 @@ def toy(name, d, atlas, fit=True, k=1.):
     p = np.array(d['p']).reshape(-1, 3); a, b = p.min(0), p.max(0)
     if fit: p = p - ((a[0] + b[0]) / 2, a[1], (a[2] + b[2]) / 2); q = min(1.5 / (b[0] - a[0]), 1.8 / (b[1] - a[1]), 1.3 / (b[2] - a[2])) * k; p = p * q
     else: p = p * k
+    p = p + np.array(d['n']).reshape(-1, 3) * .006   # thin sheet has two sides in one place: apart a little, or each shades the other black
     f = np.array(d['i']).reshape(-1, 3); me = bpy.data.meshes.new(name); me.from_pydata(p.tolist(), [], f.tolist()); idx = np.empty(len(me.loops), int); me.loops.foreach_get('vertex_index', idx)
     me.uv_layers.new(name='uv').data.foreach_set('uv', np.array(d['t']).reshape(-1, 2)[idx].ravel()); me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT').data.foreach_set('color', np.c_[np.array(d['c']).reshape(-1, 3), np.ones(len(p))].ravel()); mr = np.array(d['m']).reshape(-1, 2); me.attributes.new('mr', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', np.c_[mr, 0 * mr[:, :1]].ravel())
     me.materials.append(tin(atlas)); me.polygons.foreach_set('use_smooth', [True] * len(f)); me.normals_split_custom_set_from_vertices(np.array(d['n']).reshape(-1, 3).tolist()); me.update(); return link(bpy.data.objects.new(name, me)), p.max(0) - p.min(0)
@@ -91,7 +98,7 @@ def globe(s):
     k = Kit(); k.lathe(0, 0, 0, prof(3.) + prof(2.93)[::-1], shellglass(), n=128); s.shell = k.obj('shell'); k = Kit(); k.lathe(0, 0, 0, prof(3.004), mirror(), n=128); s.skin = k.obj('skin')
     for o in (s.shell, s.skin): o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
     # base: red lacquered ring with brass pins, turned brass foot, worn
-    red = M.paint('#420503', .16, 1.1, .2, .2); br = turned(); dk = turned('#8a5c22', .3); k = Kit(); t = lambda q, m, n=160: k.lathe(0, 0, 0, q, m, n=n)
+    red = lacquer(); br = turned(); dk = turned('#8a5c22', .3); k = Kit(); t = lambda q, m, n=160: k.lathe(0, 0, 0, q, m, n=n)
     t([(2.50, -1.80), (2.72, -1.84), (2.86, -1.80), (2.93, -1.70), (2.94, -1.56), (2.88, -1.44), (2.76, -1.38), (2.62, -1.40), (2.58, -1.52)], red)
     t([(2.60, -2.02), (2.80, -2.01), (2.86, -1.96), (2.86, -1.88), (2.78, -1.82), (2.5, -1.80)], br); t([(2.56, -2.16), (2.60, -2.10), (2.56, -2.02)], dk)
     t([(3.08, -3.238), (3.02, -3.112), (2.86, -2.958), (2.70, -2.748), (2.60, -2.538), (2.55, -2.342), (2.56, -2.16)], br); t([(3.10, DESK), (3.28, DESK + .02), (3.32, -3.36), (3.30, -3.28), (3.20, -3.235), (3.04, -3.23)], dk)
