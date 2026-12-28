@@ -3,7 +3,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#cfe3ee;overscroll-behavior:none}
 body{font:16px/1.2 Lilita,sans-serif;color:var(--ink);letter-spacing:.01em;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #0a4a8a;outline-offset:2px}p,h1,h2,h3{margin:0;font-weight:400}
-#gl,#flat{position:fixed;inset:0;width:100%;height:100%;display:block;filter:saturate(1.18) contrast(1.03)}#board{position:fixed;inset:0}
+#gl,#flat{position:fixed;inset:0;width:100%;height:100%;display:block}#board{position:fixed;inset:0}
 .f{width:44px;height:44px;object-fit:contain;display:block}
 .ib{width:44px;height:44px;border-radius:14px;background:var(--paper);box-shadow:0 3px 0 #b98d55,0 5px 12px #4a1f0844;display:grid;place-items:center;flex:none}.ib svg{width:24px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
 /* rivals */
@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 #row2{display:flex;gap:6px;height:56px}
 .slip{position:relative;background:var(--paper);border-radius:8px 8px 12px 12px;box-shadow:inset 0 -5px 0 var(--k),0 3px 8px #4a1f0844;display:grid;grid-template-columns:1fr;justify-items:center;align-content:start;padding-top:3px;transition:transform .14s}
 .slip::before{content:"";position:absolute;left:0;right:0;top:-5px;height:6px;background:conic-gradient(from 135deg at 50% 0,var(--paper) 25%,transparent 0) 0 0/10px 6px}
-.slip .v{font-size:32px;line-height:1;color:var(--k);display:flex;align-items:center;gap:4px}.slip .v .c1{font-size:21px}.slip .nm{display:none;font-size:16px;color:var(--k)}.slip .rk{font-size:15px;line-height:16px;color:var(--soft)}.slip .f{width:40px;height:40px}
+.slip .v{font-size:32px;line-height:1;color:var(--k);display:flex;align-items:center;gap:4px}.slip .v .c1{font-size:21px}.slip .nm{display:none;font-size:16px;color:var(--k)}.slip .rk{font-size:15px;line-height:16px;color:var(--soft)}.slip .f{width:50px;height:44px;margin:0 0 -3px}
 .slip .mine{position:absolute;right:2px;top:19px;display:grid;gap:3px}.slip .mine span{background:var(--teal);color:#fff;border-radius:7px;font-size:15px;min-width:20px;height:22px;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
 .slip.out .v{font-size:16px;color:var(--soft);height:32px}.slip.out .f{opacity:.45}
 .lit{outline:3px solid var(--gold);outline-offset:0}.on{transform:translateY(-4px);outline-color:var(--red)}
@@ -66,7 +66,7 @@ body[data-scr=title] :is(#top,#dock,#bar){visibility:hidden}body:not([data-scr=t
  #top{left:20px;right:20px;top:16px}#seats{display:flex;gap:10px;justify-content:center}#seats .seat{width:210px;min-height:70px;padding:7px 10px}#seats.many .seat{width:auto;flex:0 1 170px}.seat b,.seat em{font-size:19px}.seat p{font-size:17px}
  #bar{left:50%;right:auto;transform:translateX(-50%);width:460px;top:98px}
  #dock{left:50%;right:auto;transform:translateX(-50%);width:860px;bottom:14px;grid-template-columns:1fr 1fr}#sign{grid-column:1/-1;width:640px;height:62px;justify-self:center}#say{font-size:22px}#did{font-size:17px}#row1,#row2{height:122px}#row2{flex-wrap:wrap;gap:9px}#row2 .bt{flex:1 1 40%;min-height:56px;font-size:20px}#row2 .bt.back{flex:0 0 90px}#row1{gap:8px}
- .slip .nm{display:block}.slip.fc .nm{font-size:16px}.slip .f{width:44px;height:44px}.slip .rk{font-size:16px}
+ .slip .nm{display:block}.slip.fc .nm{font-size:16px}.slip .f{width:56px;height:50px;margin:0 0 -5px}.slip .rk{font-size:16px}
  #win{place-items:center}.wb{padding:26px;width:min(100%,660px)}.wb h2{font-size:32px}
  .logo h1{font-size:88px;-webkit-text-stroke-width:16px}.logo p{font-size:21px}#title .tb{width:460px;justify-self:center}}
 @media(min-width:900px) and (min-height:950px){:root{--dock:322px;--top:104px}#dock{width:760px;bottom:20px;gap:11px;grid-template-columns:1fr}#sign{width:760px;height:74px}#say{font-size:26px}#did{font-size:19px}#coins{font-size:30px}#coins small{font-size:18px}.slip .rk{font-size:18px;line-height:19px}.seat p{font-size:18px}#row1{height:146px}#row2{height:70px;flex-wrap:nowrap}#row2 .bt{flex:1;min-height:69px;font-size:24px}.bt small{font-size:18px}.slip .v{font-size:42px}.slip .f{width:66px;height:66px}.slip .nm{font-size:18px}.no16{font-size:26px}.cubes i{width:19px;height:19px}#bar{top:112px}}
