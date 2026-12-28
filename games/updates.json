@@ -1,6 +1,24 @@
 [
  {
   "date": "2026-12-27",
+  "game": "emberclimb",
+  "title": "Learn it in four stages",
+  "items": [
+   "The claw pack holds the eight printed claws: each one you play in a fight hits harder",
+   "Our own second box with four heroes is out, and the second chapter has a printed boss",
+   "The maps of acts 2 and 3 now have the printed rooms and paths",
+   "Foes, prices, events, two cards, a relic and a blessing corrected to the printed ones",
+   "On a phone the Join buttons no longer cover rooms",
+   "Your HP now shows at the campfire, in events, in the shop and on the map.",
+   "On the laptop a card you cannot play says why.",
+   "A full belt can swap a potion.",
+   "The first climb now shows four stages, each with a goal and a result.",
+   "Two or three foes stand side by side and never overlap on the laptop."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "cauldron-fair",
   "title": "Learn it in four stages",
   "items": [
@@ -396,22 +414,6 @@
    "Boxes and cards: see every card and piece, box by box",
    "On the laptop the board is larger, and Undo and the rival's cards show in full.",
    "On the phone everything in your hand is readable."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "emberclimb",
-  "title": "Clearer choices",
-  "items": [
-   "The claw pack holds the eight printed claws: each one you play in a fight hits harder",
-   "Our own second box with four heroes is out, and the second chapter has a printed boss",
-   "The maps of acts 2 and 3 now have the printed rooms and paths",
-   "Foes, prices, events, two cards, a relic and a blessing corrected to the printed ones",
-   "On a phone the Join buttons no longer cover rooms",
-   "Your HP now shows at the campfire, in events, in the shop and on the map.",
-   "On the laptop a card you cannot play says why.",
-   "A full belt can swap a potion."
   ],
   "check": ""
  },
