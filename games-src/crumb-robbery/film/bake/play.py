@@ -9,7 +9,7 @@ tall = which == 'tall'; os.makedirs(out, exist_ok=True); T0 = time.time(); P = d
 if tall:   # two cars in a row, the engine on top; seven places need a fourth terrace
     U = int(N > 6); X = [-1, 1, 1, -1, -1, 1, 1]; row = lambda i: 2 + U - (i // 2); P.update(up=U, size=(1080, 2204), pad=(220, 488), fov=math.degrees(2 * math.atan(math.tan(math.radians(10)) / (1080 / 804))), fit=[(-3.5, 0, 1), (3.5, 0, 1), (-3.4, 9.55 + 2.5 * U, -4 - 2 * U), (3.4, 9.55 + 2.5 * U, -4 - 2 * U)], C=[(1.72 * X[i], 2.5 * row(i), -2 * row(i)) for i in range(N)])
     if U: P.update(string=10., lamp=(-2.5, 11.25, -10.))
-else: G = max(0, N - 5); P.update(long=G, pad=(95, 330), string=4.7, lamp=(-6.3 - 1.2 * G, 4.8, -6.5), fit=[(-9. - 1.7 * G, 0, 1), (9. + 1.7 * G, 0, 1), (-8.4, 5.6, 0), (8.4, 5.6, 0)], C=[(3.4 * i - 1.7 * (N - 1), 0, 0) for i in range(N)])
+else: G = max(0, N - 5); P.update(long=G, gate=.85, pad=(95, 330), string=4.7, lamp=(-6.3 - 1.2 * G, 4.8, -6.5), fit=[(-9. - 1.7 * G, 0, 1), (9. + 1.7 * G, 0, 1), (-8.4, 5.6, 0), (8.4, 5.6, 0)], C=[(3.4 * i - 1.7 * (N - 1), 0, 0) for i in range(N)])
 scene.PLAN[which] = P; C = P['C']; W, H = P['size']
 
 STEP = [dict(face=1.05, ll=.9 * q, lr=-.85 * q, fl=-.9 if q > 0 else 1.1, fr=1.1 if q > 0 else -.9, el=.8, er=.8, rx=.12, tail=.1 * q) for q in (1, -1)]
@@ -48,6 +48,12 @@ if what == 'haze':   # only the dust in the lamp light, everything else black: a
     for q in meshes(): q.data.materials.clear(); q.data.materials.append(mt)
     g = M.G('dust'); v = g.X('ShaderNodeVolumeScatter', {0: (.8, .88, 1), 'Density': g.math('MULTIPLY', g.noise(k=.22, d=5), .030), 'Anisotropy': .35}); g.t.links.new(v, g.o.inputs[1]); k = kit.Kit(); k.box(0, 8, -9.6, 44, 26, 17, g.m, b=0); k.obj('air')
     sc.cycles.volume_step_rate = 2.; sc.world.node_tree.nodes['Background'].inputs[1].default_value = 0; shoot('haze', True)
+if what == 'passes':   # the same view, one step after the other: shapes, surfaces, small lamps, lens
+    cl = M.G('clay'); cm = cl.done(cl.bsdf((.5, .5, .5), .8)); lamps = [o for o in sc.objects if o.type == 'LIGHT' and o.name.split('.')[0] in ('bulb', 'post', 'head')]; sc.camera.data.dof.use_dof = False
+    for o in lamps: o.hide_render = True
+    sc.view_layers[0].material_override = cm; shoot('p1', True); sc.view_layers[0].material_override = None; shoot('p2', True)
+    for o in lamps: o.hide_render = False
+    shoot('p3', True)
 if what == 'front':
     f = set(s.front)
     for o in meshes(): o.visible_camera = o in f

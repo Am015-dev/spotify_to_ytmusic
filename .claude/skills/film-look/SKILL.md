@@ -23,6 +23,7 @@ Example: github.com/ezjones/cab-9-chase (MIT, 2026 Ez Jones): 37.5 s of film, ab
 | **Step by step prompts that work** (street, jet, a whole game), what each step asks for in detail | `wiki/13-step-prompts.md` |
 | **Speed in a big world** and what makes a city feel alive (study of the big open world game of 2026) | `wiki/14-open-world-frames.md` |
 | **From flat to real in twelve passes**: order, start values, checks, what to give up first | `wiki/17-twelve-passes.md` |
+| **How realistic 3D is made by code only** (plates, wear, light, browser numbers, the work loop) | `wiki/18-code-only.md` |
 | **Give and take notes on a draft**; smoke and fire, size, swarms, cuts (space battle of the same maker) | `wiki/16-directing.md` |
 
 **The eight rules that hold for every job**

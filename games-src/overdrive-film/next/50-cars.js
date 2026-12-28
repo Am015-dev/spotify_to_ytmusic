@@ -54,7 +54,7 @@ float fcKeep=1.,fcCoat=0.; if(vFH.w!=0.){ float S=abs(vFH.w); vec3 fo=normalize(
   { vec3 g=raw; float m=min(min(distance(g,vec3(.584,.617,.672)),distance(g,vec3(.686,.723,.775))),min(min(distance(g,vec3(.397,.434,.479)),distance(g,vec3(.738,.768,.807))),min(distance(g,vec3(.254,.275,.318)),distance(g,vec3(.485,.527,.578))))); metal=step(m,.006); }
   diffuseColor.rgb=fcBase; roughnessFactor=fcRough;   // walls get streaks and faded spots, vehicles stay clean
   bool lamp=hi>1.05&&uFK<1.5;
-  if(lamp){ vec3 c=raw/hi; float red=step(c.g*2.,c.r)*step(c.b*2.,c.r); vec2 q=vFP.xy/max(vFH.xy,vec2(.02)); totalEmissiveRadiance+=c*(red>.5?mix(.5,3.2,vFC.z):.95)*(.35+.75*exp(-dot(q,q)*3.)); diffuseColor.rgb=c*.12; roughnessFactor=.12; }
+  if(lamp){ vec3 c=raw/hi; float red=step(c.g*2.,c.r)*step(c.b*2.,c.r); vec2 q=vFP.xy/max(vFH.xy,vec2(.02)); totalEmissiveRadiance+=c*(red>.5?mix(1.1,4.5,vFC.z):.95)*(.35+.75*exp(-dot(q,q)*3.)); diffuseColor.rgb=c*.12; roughnessFactor=.12; }
   else if(uFK==2.&&hi>.05&&metal<.5){ /* pane of a traffic car */
 #ifndef FC_LITE
     vec3 rd=normalize((-normalize(vViewPosition))*vFM); if(vFH.x>0.){ vec3 rm=fcRoom(clamp(vFP,-vFH.xyz,vFH.xyz)*.999,rd,vFH.xyz,fract(vFC.w)); diffuseColor.rgb=rm*.45; totalEmissiveRadiance+=rm*.16; }
@@ -64,11 +64,11 @@ float fcKeep=1.,fcCoat=0.; if(vFH.w!=0.){ float S=abs(vFH.w); vec3 fo=normalize(
     roughnessFactor=.05; }
   else if(uFK==3.){ float f=1.-abs(dot(normalize(vViewPosition),normal)); float lens=vFH.x>0.&&max(vFH.x,max(vFH.y,vFH.z))<.68||raw.g<.36*max(raw.r,raw.b)?1.:0.; /* small coloured glass is a lamp or a beacon and keeps its colour */ diffuseColor.a=mix(mix(.26,.80,lens),.92,f*f*f); totalEmissiveRadiance+=raw*.22*lens; roughnessFactor=.05; }
   else {
-    if(rubber>.5){ float r=length(vFP.yz),w=vFH.x; diffuseColor.rgb=vec3(.030); roughnessFactor=.82; metalnessFactor=0.; fcKeep=.06;
+    if(rubber>.5){ float r=length(vFP.yz),w=vFH.x; diffuseColor.rgb=vec3(.014,.015,.017); roughnessFactor=.88; metalnessFactor=0.; fcKeep=.06;
       if(vFH.y>.3&&an.x<.6){ float g=smoothstep(.055,.03,abs(abs(vFP.x)-w*.36))+smoothstep(.055,.03,abs(vFP.x)); float an2=atan(vFP.z,vFP.y)*18./6.2832; g=max(g,smoothstep(.12,.06,abs(fract(an2+step(0.,vFP.x)*.5)-.5))*step(w*.36,abs(vFP.x))); diffuseColor.rgb*=1.-.65*g*near; }
       else if(vFH.y>.3){ float g=smoothstep(.03,.012,abs(r-vFH.y*.9))+smoothstep(.03,.012,abs(r-vFH.y*.74)); bn+=vec3(0.,vFP.yz/max(r,.01))*g*.35*near; roughnessFactor-=.12*g; } }
-    else if(metal>.5){ metalnessFactor=1.; roughnessFactor=.20+.16*fcn(u*vec2(1.,14.))*near; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.79,.80),.45); }
-    else { if(roughnessFactor<.5)roughnessFactor=min(roughnessFactor,.22); if(roughnessFactor<.5)fcCoat=1.; diffuseColor.rgb*=.97+.06*fract(vFC.w*7.31+.17)+.10*vFC.x; }
+    else if(metal>.5){ metalnessFactor=1.; roughnessFactor=.20+.16*fcn(u*vec2(1.,14.))*near; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.88,.90),.6); float ry=(vec4(reflect(-normalize(vViewPosition),normal),0.)*viewMatrix).y; diffuseColor.rgb*=mix(.16,1.25,smoothstep(-.12,.10,ry)); }   /* dark ground and bright sky stand in it with a sharp line */
+    else { if(roughnessFactor<.5)roughnessFactor=min(roughnessFactor,.22); if(roughnessFactor<.5)fcCoat=1.; diffuseColor.rgb*=.97+.06*fract(vFC.w*7.31+.17)+.10*vFC.x; diffuseColor.rgb*=mix(.74,1.10,smoothstep(.1,2.2,vFO.y)); }   /* light above, deeper below */
     if(vFH.x>0.&&rubber<.5){ /* the true brick: joint, rounded edge, light and shade round a stud */
       vec3 d3=vFH.xyz-abs(vFP); d3+=step(.6,an)*9.; float dm=min(d3.x,min(d3.y,d3.z)); vec3 ax=step(d3,vec3(dm+1e-5))*sign(vFP); float f=smoothstep(.30,.05,px);
       float jo=smoothstep(.014+px*.9,.002,abs(dm))*step(max(vFH.x,max(vFH.y,vFH.z)),20.); diffuseColor.rgb*=1.-.45*jo*mix(.4,1.,f); roughnessFactor=mix(roughnessFactor,.75,jo*f); fcKeep*=1.-.8*jo*f;
@@ -85,12 +85,12 @@ float fcKeep=1.,fcCoat=0.; if(vFH.w!=0.){ float S=abs(vFH.w); vec3 fo=normalize(
     clearcoatNormal=normal;
 #endif
   }
-  ${FILM.pass >= 10 ? 'if(uFK<1.5){ float r=1.-abs(dot(normal,normalize(vViewPosition))); r*=r*r*r*(1.-smoothstep(.35,.8,(vec4(normal,0.)*viewMatrix).y)); totalEmissiveRadiance+=vec3(.55,.76,1.)*r*(.26+.14*vFC.x)*(.15+.85*min(uFilm.z,1.)); }   /* sky along the edges: the car stands off from the road */' : ''} }
+  ${FILM.pass >= 10 ? 'if(uFK<1.5){ float r=1.-abs(dot(normal,normalize(vViewPosition))); r*=r*r*r*(1.-smoothstep(.35,.8,(vec4(normal,0.)*viewMatrix).y)); totalEmissiveRadiance+=vec3(.55,.76,1.)*r*(.40+.20*vFC.x)*(.15+.85*min(uFilm.z,1.)); }   /* sky along the edges: the car stands off from the road */' : ''} }
 `;
 /* the second skin: rubber and joints have none, clean plastic mirrors a little more */
 FC.ft = `
 #ifdef USE_CLEARCOAT
-material.clearcoat*=clamp(fcKeep,0.,1.); material.clearcoatF0=mix(material.clearcoatF0,vec3(.11),fcCoat); material.clearcoatRoughness=max(material.clearcoatRoughness,mix(.05,.3,1.-clamp(fcKeep,0.,1.)));
+material.clearcoat*=clamp(fcKeep,0.,1.); material.clearcoatF0=mix(material.clearcoatF0,vec3(.05),fcCoat); material.clearcoatRoughness=max(material.clearcoatRoughness,mix(.05,.3,1.-clamp(fcKeep,0.,1.)));
 #endif
 `;
 /* the game's sky is so blue that red plastic mirrors purple: the mirror picture keeps its light and loses colour */
@@ -98,7 +98,7 @@ FC.fl = `
 #if defined( RE_IndirectSpecular )
 radiance=mix(vec3(dot(radiance,vec3(.3,.55,.15))),radiance,.35);
 #ifdef USE_CLEARCOAT
-clearcoatRadiance=mix(vec3(dot(clearcoatRadiance,vec3(.3,.55,.15))),clearcoatRadiance,.35);
+clearcoatRadiance=mix(vec3(dot(clearcoatRadiance,vec3(.3,.55,.15))),clearcoatRadiance,.35)*mix(1.,.5,smoothstep(.6,.95,(vec4(normal,0.)*viewMatrix).y));   /* flat decks stay red instead of milky */
 #endif
 #endif
 `;

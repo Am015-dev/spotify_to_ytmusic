@@ -149,13 +149,20 @@ class H(SimpleHTTPRequestHandler):
         tool = '' if '/__report' in h else '<script>' + open(os.path.join(SP, 'shell', 'gx-devreport.js'), encoding='utf-8').read() + '</script>'
         h = h[:i] + self.PRE + h[i:]; j = h.rfind('</body>'); self.html(h[:j] + tool + h[j:] if j > 0 else h + tool)
 
-    TEST_NOW = [('test/crumb-robbery/', 'Crumb Robbery', 'the lamp-lit train, now a real game'), ('test/clockwork-night/?look=night&mission=1', 'Clockwork Cadets by night', 'mission 1')]   # only what the coordinator has photographed and played (owner, 28 Dec 20:24: "I do not know what to see")
-    IN_WORK = ['Overdrive', 'Nightrun flight', 'Nightrun on foot', 'Dome Sweet Dome', 'Pancake Derby', 'Rumpus Cup', 'Redline Rally by night', 'Nebula Aces']
+    TEST_NOW = [('test/nightrun-new/?look=new&street=new&sky=avenue&film=0', 'Nightrun', 'FLIGHT: near camera, new plated ships. ON FOOT: new 3D street (first street)'),
+                ('test/redline-near/?look=night', 'Redline Rally by night', 'near camera, new cars, real light'),
+                ('test/overdrive-new/', 'Overdrive', 'dry road, real river, rivals that race, half the drawing work'),
+                ('test/nebula-new/?look=film', 'Nebula Aces', 'one ship (Ember) rebuilt from plates'),
+                ('test/dome-sweet-dome/', 'Dome Sweet Dome', 'the snow globe on the shelf at night'),
+                ('test/pancake-derby/', 'Pancake Derby', 'the breakfast table'),
+                ('test/rumpus-lamp/', 'Rumpus Cup', 'the lamp-lit pond'),
+                ('test/crumb-robbery/', 'Crumb Robbery', 'the lamp-lit train, laptop and phone'), ('test/clockwork-night/?look=night&mission=1', 'Clockwork Cadets by night', 'mission 1')]   # only what the coordinator has photographed at exactly this link (owner, 28 Dec 20:24: "I do not know what to see")
+    IN_WORK = []
 
     def work_list(self):   # the first page: what to test now, large; what is not ready, without links; then every live game
         rows = ''.join('<a class="now" href="%s">%s<i>%s</i></a>' % t for t in self.TEST_NOW)
         rest = ''.join('<a href="%s/">%s</a>' % (d, d.replace('-', ' ').title()) for d in sorted(os.listdir(self.directory)) if d != 'test' and os.path.isfile(os.path.join(self.directory, d, 'index.html')))
-        self.html('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local app</title><style>body{font:18px/1.4 system-ui;background:#14110f;color:#f6ecd9;margin:0 auto;padding:20px;max-width:760px}h1{margin:0 0 6px}h2{margin:28px 0 8px}a{display:block;color:#fff;background:#2c241d;border-radius:10px;padding:12px 14px;margin:8px 0;text-decoration:none}a.now{background:#b3261e;font-size:24px;font-weight:700;padding:20px}i{display:block;font:16px/1.3 system-ui}p{margin:6px 0}</style></head><body><h1>Test now</h1><p>Found something? Press F1 or Bug, write one line, press Add + Send.</p>' + rows + '<h2>Not ready, being rebuilt</h2><p>' + ', '.join(self.IN_WORK) + '</p><h2>Games that are online</h2>' + rest + '</body></html>')
+        self.html('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local app</title><style>body{font:18px/1.4 system-ui;background:#14110f;color:#f6ecd9;margin:0 auto;padding:20px;max-width:760px}h1{margin:0 0 6px}h2{margin:28px 0 8px}a{display:block;color:#fff;background:#2c241d;border-radius:10px;padding:12px 14px;margin:8px 0;text-decoration:none}a.now{background:#b3261e;font-size:24px;font-weight:700;padding:20px}i{display:block;font:16px/1.3 system-ui}p{margin:6px 0}</style></head><body><h1>Test now</h1><p>Found something? Press F1 or Bug, write one line, press Add + Send.</p>' + rows + ('<h2>Not ready, being rebuilt</h2><p>' + ', '.join(self.IN_WORK) + '</p>' if self.IN_WORK else '') + '<h2>Games that are online</h2>' + rest + '</body></html>')
 
     def page_md5(self):
         ref = urllib.parse.urlparse(self.headers.get('Referer') or '').path
