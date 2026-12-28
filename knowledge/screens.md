@@ -59,7 +59,7 @@ Proof: "eyes jump around is restrictive" (owner, 22 Dec).
 - Log, rules, scores, settings, card lists and rival boards are windows that open and close (playbook 4.7, [layout](../.claude/skills/boardgame-builder/references/layout-shell.md)). They close with a cross, Esc or a tap outside.
 - Do not open a new window for the next step of a move ([laws brief](../games-src/BRIEF-LAWS-FIX.md)). Never stack popups.
 - Every card can be touched to read it big, with its words, also on the rival's turn (3.5b).
-- A card list shows every component with its count, two taps from the game ([product bar](../games-src/PRODUCT-BAR.md) 7).
+- A card list shows every component with its count, two taps from the game ([product bar](archive/PRODUCT-BAR.md) 7).
 - A hand on a small phone may take two overlapping rows if every card stays visible and touchable ([Doorkick review](../games-src/REVIEWS/doorkick-round4-final.md)).
 - The rules book: contents, one short page at a time, Back and Next always in the same place; full screen on the phone ([kit](../games-src/shell/GX-KIT.md)).
 

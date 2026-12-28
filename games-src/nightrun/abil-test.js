@@ -80,7 +80,7 @@ const OFF = () => {   // ?abil=0
     line(on <= off + .1, `stationary DASH/EMP spam bot clears ${Math.round(100 * on)}% with abilities, ${Math.round(100 * off)}% without (stages 3/8/20 Normal, ${res.on[1]} runs)`); }
   for (const [w, h] of [[390, 763], [763, 390]]) {
     const ctx = await br.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true }), p = await ctx.newPage(); await p.goto(`http://127.0.0.1:${port}/index.html?all=1`); await READY(p);
-    await p.evaluate(() => { const m = window.__mnr; m.startStory(3); }); await p.waitForTimeout(600);
+    await p.evaluate(() => { const m = window.__mnr; m.startStory(3); }); await p.waitForFunction(() => document.getElementById('bDash').offsetWidth > 0, null, { timeout: 8000 }).catch(() => { }); await p.waitForTimeout(600);
     const r = await p.evaluate(() => { const g = id => { const e = document.getElementById(id); if (!e) return null; const b = e.getBoundingClientRect(), s = getComputedStyle(e, '::after'); return { w: b.width, h: b.height, x: b.x, y: b.y, vis: !!e.offsetParent, ring: /conic/.test(s.backgroundImage), n: e.dataset.n }; };
       return { d: g('bDash'), e: g('bEmp'), W: innerWidth, H: innerHeight }; });
     const ok = b => b && b.vis && b.w >= 48 && b.h >= 48 && b.x >= 0 && b.y >= 0 && b.x + b.w <= r.W && b.y + b.h <= r.H && b.ring;

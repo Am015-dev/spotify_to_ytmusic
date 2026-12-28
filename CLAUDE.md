@@ -1,35 +1,34 @@
-# Game Night Shelf: read this first (keep this file under 3 KB)
+# Game Night Shelf: read first (keep under 3 KB)
 
 Browser board games, live from `games/` at https://am015-dev.github.io/spotify_to_ytmusic/. Branch `alex/brave-carson-rbpmlk`,
-never main. COORDINATOR: read `games-src/COORDINATOR-PROTOCOL.md` first. Next steps: `games-src/HANDOFF.md`. How-to: `games-src/PLAYBOOK.md`. UI standard: `games-src/UI-BAR.md`. Knowledge by topic: `knowledge/START.md`.
+never main. COORDINATOR: first `games-src/COORDINATOR-PROTOCOL.md`. Next: `games-src/HANDOFF.md`. How: `knowledge/START.md`,
+`games-src/PLAYBOOK.md`. UI: `games-src/UI-BAR.md`.
 
 ## Hard rules
-- Never write an original game's, publisher's or designer's name in the repo or on the site. No model names, no Co-Authored-By,
+- Never write an original game's, publisher's or designer's name in repo or site. No model names, Co-Authored-By,
   Claude-Session or other AI attribution in files, commits or PRs.
-- Don't edit Mainhattan Overdrive. Nightrun belongs to this orchestrator.
+- Mainhattan Overdrive and Nightrun: only the orchestrator edits and publishes them (owner's yes, 28 Dec); keep a copy of the last version.
 - Game workers: first load Skills boardgame-builder, fun-game-design, impeccable; read board-first-play.md.
-- FOUR LAWS (PLAYBOOK-MISTAKES.md, top): the eye stays, always clear what next, random taps lose, nothing missing. Measured in laws.json.
+- FOUR LAWS (PLAYBOOK-MISTAKES.md): the eye stays, always clear what next, random taps lose, nothing missing (laws.json).
 - Never unwire owner art (assets-inbox/<game>); free art fills empty slots only.
-- Before pushing: `git fetch origin alex/brave-carson-rbpmlk && git merge`; never force-push; `git add` explicit paths only.
-- Blocked command: never try it another way; do the rest, push, report it in one line. Decide, never ask; never wait. Red gate: `games-src/scripts/save-work.sh`.
+- Before pushing: `git fetch origin alex/brave-carson-rbpmlk && git merge`; never force-push; `git add` explicit paths.
+- Blocked command: never try another way; do the rest, push, report in one line. Never ask or wait; decide, act, one-line
+  report (owner 24 Nov). Red gate: `games-src/scripts/save-work.sh`.
 - Screenshots vs benchmarks (URLs); no visual deploy unless every critic row >= 7 and the orchestrator saw the shots.
 - Nightrun RELEASE (owner, 31 Oct): playable, sellable at $5. Freeze lifted for WORKER-RULES.md 19; rules 15-18 stay.
 
-## How we work
-- Workers: the owner's number N (now 50) is cap AND target: fill up to N while work is open, never more. Fewer = say why (PLAYBOOK 6.8).
-- One task = ~30 min and ONE deliverable, fully briefed up front (games-src/BRIEF-TEMPLATE.md). Then 5 report lines and stop.
-  No idle workers, no self-wake-ups, no follow-up messages except the owner's new bug reports.
-- Model by task complexity, always set it: HAIKU = mechanical, checklist, no judgement (run tests, bisect by flag,
-  copy, list, wire known ids, data-table edits). SONNET = well-specified code, bugs, tuning to a measurable gate, research.
-  OPUS = open design/feel, cross-system changes, reviewer scoring, anything a cheaper tier failed twice. Escalate one tier after a
-  failed attempt; never Opus for chores.
-- TEST ONCE (owner, 23 Dec; PLAYBOOK-MISTAKES 6.13): never run a test again that passed on the same code; only the test of what changed, the full set one time
-  before the push, publishing = one `--deploy` run. Unfinished work is switched off by default (flag), so nothing gets reverted.
-- Done = the independent audit passes (games-src/scripts/ui-audit.spec.js), never a worker's self-report.
-- Orchestrator: deploys at most every 30 min, stays under 100k tokens of context (hand off with a HANDOFF note), reports to the
-  owner once per round with live times in UTC.
-- Read less: start from `games-src/scripts/find.sh --maps` and the game's MODULES.md; read only the line ranges you change; never
-  read built html, x.js or joined ui.js. Edit the file that owns the function.
-- Prove a change on one game, owner says yes, then roll out. Shared/shell changes deploy all games in ONE build-all call.
-- Stamp deployed files (stamp-copyright.py). Live deploys that pass their checks are pre-approved.
-- Owner 24 Nov: never ask him for approval; decide, act, one-line report. Skills, you and every worker: karpathy-guidelines, ponytail (saves tokens), i-have-adhd (read its SKILL.md).
+## How we work (more: `knowledge/working.md`)
+- Workers: the owner's number N (now 50) is cap AND target: fill to N while work is open. Fewer = say why (PLAYBOOK 6.8).
+- One task = ~30 min, ONE deliverable, briefed fully (games-src/BRIEF-TEMPLATE.md); 5 report lines, stop. No idle workers,
+  self-wake-ups or follow-ups except the owner's new bug reports.
+- Always set the model: HAIKU = mechanical (tests, bisect, copy, list, wiring, data tables). SONNET = specified code, bugs,
+  tuning to a gate, research. OPUS = open design/feel, cross-system, review scoring, twice failed. Up one tier after a fail.
+- TEST ONCE (owner, 23 Dec; PLAYBOOK-MISTAKES 6.13): no passed test again on the same code; test what changed, full set once
+  before push, publishing = one `--deploy`. Unfinished work is off by a flag, so nothing gets reverted.
+- Done = the independent audit (games-src/scripts/ui-audit.spec.js), never a self-report.
+- Orchestrator: deploys at most every 30 min, under 100k tokens of context (HANDOFF note), reports to owner once per round, UTC.
+- Read less: `games-src/scripts/find.sh --maps`, the game's MODULES.md, only lines you change; never built html, x.js or
+  joined ui.js. Edit the file that owns the function.
+- Prove a change on one game, owner says yes, roll out. Shared/shell changes: all games in ONE build-all call.
+- Stamp deployed files (stamp-copyright.py). Deploys that pass their checks are pre-approved.
+- Skills, you and every worker: karpathy-guidelines, ponytail, i-have-adhd (read its SKILL.md).
