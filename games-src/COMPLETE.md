@@ -37,7 +37,7 @@ Complete = every released card, piece with a rule, and rule is playable. Cardboa
 | Emberclimb | The bosses' climb (4 heroes, bosses, climb) not offered: cards not published. 1 special die not found |
 | Perch & Plume | solo only: 6 of 10 rival cards assumed equal, 2 round goals unknown, 1 booklet partly unread |
 | Rampart & Vine | longer river variant (its rule book contradicts itself), later promo tiles (not found), 2 blank tiles, 1 magazine printing (we play the later one). In since 28 Dec: the printed rules for the capital with other boxes, village rules, the joined map, the choice of the score marker |
-| Short Fuse | Big crowd job (12-30 players) not built. Upright kit: 10 of 11 jobs not found, 1 only half |
+| Short Fuse | Upright kit: 10 of 11 jobs not found, 1 only half. The big crowd job (12-30 players) is in: you play one table, computers the others |
 | Hoardbreakers | box E: rules done and off, pictures missing, 9 of 46 treasures and 17 of 20 token prices not found; expansion G not built; 4 Allies and 4 Adventures of the third box off; 5 level-4 hero values not found |
 | Hollowbough ✔ (station box) | 5 and 6 players and the 5 jubilee solo variants are in (28 Dec); spider solo with the two small card sets (prices not found); table pieces drawn on screen |
 

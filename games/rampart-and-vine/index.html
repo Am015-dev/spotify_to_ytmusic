@@ -779,6 +779,7 @@ html .seat.cur,html.sk .seat.cur{border-color:var(--c);opacity:1}
 #seats .seat b,html.sk #seats .seat b{font:800 25px/.95 var(--ff)!important;border:0;text-align:right;min-width:0;flex:0 0 auto}
 #seats .seat .sl2{display:flex;margin:0;gap:2px}#seats .seat .sl2 .fi,#seats .seat .sl2 .ic{width:22px;height:22px}#seats .seat .gd{display:inline-flex;align-items:center;font:800 14px/1 var(--ff)}
 #seats[data-n="3"] .sl2 .fi,#seats[data-n="4"] .sl2 .fi{display:none}
+@media(max-width:699px){#seats .seat .sl2:has(>.fi:nth-child(2)){flex-direction:column;gap:1px}#seats .seat .sl2:has(>.fi:nth-child(2)) .fi{width:18px;height:18px}#seats .seat:has(.sl2>.fi:nth-child(2)) .sl1{flex:0 0 auto;min-width:max-content}}   /* two extra figures stand one over the other: name and score keep their room */
 #seats .sl2:has(.fi:nth-child(3)) .fi{display:none}   /* every set at once: the score needs the room, the pieces lie on the mat and in the tray */
 @media(max-width:699px){#top .tbtn{display:none!important}#seats[data-n="4"] .seat .nm{display:none!important}#seats:has(.seat:nth-child(3)) .seat,html.sk #seats:has(.seat:nth-child(3)) .seat{flex:1 1 0;gap:2px;padding:0 5px 0 1px;border-width:3px}#seats[data-n="4"],#seats[data-n="3"]{gap:4px!important}#seats:has(.seat:nth-child(3)) .seat .fl{display:block!important;flex-basis:32px;width:32px;height:36px}#seats:has(.seat:nth-child(3)) .seat .fl .fi{width:28px;height:28px}#seats:has(.seat:nth-child(3)) .seat .fl em{right:-1px}#seats:has(.seat:nth-child(3)) .seat b{font-size:20px!important}#seats:has(.seat:nth-child(3)) .seat .nm{max-width:none!important}#seats[data-n="4"] .seat .sl2,#seats[data-n="3"] .seat .sl2{display:none}}
 @media(min-width:1024px){#seats .seat .nm,html.sk #seats .seat .nm,#seats .seat .fl em{font-size:16px!important}html .seat,html.sk .seat,html .seat.cur,html.sk .seat.cur{flex-basis:190px}}
@@ -1046,6 +1047,10 @@ html .gxj-puck.done .rim{fill:#3f5c1e}html .gxj-puck.done .in{fill:#7fa04a}
 #msgp .bzbtns{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
 #msgp .bzbtns+.bzbtns{margin-top:8px}
 #msgp .bzb{min-width:44px;min-height:44px;padding:0 14px;border:2px solid #3a1a10;border-radius:999px;background:#fff8e0;color:#3a1a10;font:700 16px var(--ff);cursor:pointer}
+#msgp .mkb{display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 14px;text-align:left}
+#msgp .mkb>svg,#msgp .mkb>img{width:30px;height:30px;flex:none}
+#msgp .mkb b,#msgp .mkb small{display:block;font-size:16px;line-height:1.2}
+#msgp .mkb small{font-weight:400}
 #msgp .bzb:focus-visible{outline:2px solid #3a1a10;outline-offset:2px}
 .tchm{display:inline-block;width:20px;height:20px;vertical-align:middle}
 .tchm svg{display:block;width:100%;height:100%}
@@ -1107,6 +1112,7 @@ html .gxj-puck.done .rim{fill:#3f5c1e}html .gxj-puck.done .in{fill:#7fa04a}
 #hand .btn[aria-pressed=false]{filter:saturate(.45) brightness(.82)}
 #modal .card .btn[data-a=more] small{display:block;margin-left:.5em}
 /* every extra on: many kinds of follower. The tray wraps them; Skip stays on the screen */
+#hand .capk{width:52px;height:56px;padding:4px;flex:0 0 auto;border:2px solid #3a1a10;border-radius:12px;background:#fff8e0}#hand .capk[aria-pressed=true]{background:#ffe39a;box-shadow:0 0 0 2px #d9a441}#hand .capk .fi,#hand .capk svg,#hand .capk img{width:40px;height:40px;display:block}
 #hand .supply{min-width:0;flex:0 1 auto}#hand .supply~button,#hand #hskip{flex:0 0 auto}
 html #hand .supply:has(button:nth-child(5)){gap:4px}html #hand .supply:has(button:nth-child(5)) button{width:44px;height:52px}html #hand .supply:has(button:nth-child(5)) .fi{width:36px;height:36px}
 @media (orientation:portrait){html #hand:has(.supply button:nth-child(5)){flex-wrap:wrap;row-gap:4px}html #hand:has(.supply button:nth-child(5)) .supply{flex:1 1 100%;flex-wrap:wrap!important;justify-content:center;box-sizing:border-box;padding:0 26px;row-gap:4px}}
@@ -6403,7 +6409,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
     G.pl.push({i,nm:(o.names&&o.names[i])||PNAMES[i],human:seat==='human'&&i<hands,lv:(o.lv&&o.lv[i%hands])||'normal',score:0,brg:ex.sp?brN:0,kee:ex.sp?brN:0,
       sup:{f:ex.co&&hands<3?3:ex.gh?STOCK.gh[0]:ex.mp?9:STOCK.fol,...(ex.gh&&!ex.co?{grd:STOCK.gh[1]}:{}),big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0,may:ex.ab?1:0,car:ex.ab?1:0,brn:ex.ab?1:0,...(ex.hi?{shp:1}:{}),shw:ex.ci?1:0,...(ex.ph?{ph:1}:{})},...(ex.rb?{rob:null}:{}),abbey:ex.ab?1:0,goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
   // the royal messages (switch ms): the eight messages are shuffled into G.msg; each seat has two score markers p.mk=[a,b], a+b=score
-  if(ex.ms){G.msg=shuffle(STOCK.msgs.slice());G.msgUp=null;for(const p of G.pl)p.mk=[0,0]}
+  if(ex.ms){G.msg=shuffle(STOCK.msgs.slice());G.msgUp=null;G.mkq=[];for(const p of G.pl)p.mk=[0,0]}   // G.mkq: gains whose marker a person still has to choose, [seat, points]; a save without it keeps the old rule (the game chooses)
   // gift cards (switch gi): the deck G.gft and the discard G.gfd; each seat holds p.gf (kinds), none at the start
   if(ex.gi){G.gft=shuffle(GIFTK.flatMap(k=>Array(STOCK.gifts).fill(k)));G.gfd=[];for(const p of G.pl)p.gf=[]}
   for(const p of G.pl){if(o.sk&&o.sk[p.i]!=null)p.sk=o.sk[p.i];if(o.style&&o.style[p.i])p.style=o.style[p.i]}
@@ -6461,9 +6467,9 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   else if(scOn){place(start,0,0,0);place(TT.findIndex(d=>d.id==='SC_W'),0,1,0);place(TT.findIndex(d=>d.id==='SC_E'),0,2,0);G.tea={at:'school',done:0}}
   else if(ex.mp)mapLay(start);
   else if(ex.gh){for(const q of ['00','10','01','11'])place(TT.findIndex(d=>d.id==='GH_'+q),0,+q[0],+q[1])}
-  else if(cpOn){G.cap={q:{castle:[],market:[],smithy:[],minster:[]},ov:'castle'};cpLay()}
+  else if(cpOn){G.cap={q:{castle:[],market:[],smithy:[],minster:[]},ov:'castle'};G.comb=1;cpLay()}   // G.comb: the printed rules between the capital or the wheel and other boxes (granary, festival); a save without it plays on without them
   else if(fmOn){G.mkt={q:{wagon:[],mint:[],binder:[],tanner:[]}};fmLay()}
-  else if(wfOn){G.whl={at:0,cr:[[],[],[],[],[],[]]};wheelLay()}
+  else if(wfOn){G.whl={at:0,cr:[[],[],[],[],[],[]]};G.comb=1;wheelLay()}
   else place(start,0,0,0);
   if(ex.co)coInit(hands);
   if(ex.sl)G.fair=null;
@@ -6649,7 +6655,7 @@ function goldPts(b){const r=b>=10?4:b>=7?3:b>=4?2:1;return b*r}
 // why 'rob' marks points won by robbing: they rob nothing, and robbers at the robbing seat's old score move on with it.
 function pay(seat,pts,cat,why){const o=P(seat),old=o.score;o.score+=pts;o.sc[cat]+=pts;
   // the messages (switch ms): one marker of the seat moves; the active seat's message is due when that marker stands on a multiple of 5
-  if(G.ex.ms&&pts>0){const i=mkPick(seat,pts);o.mk[i]+=pts;if(G.cur&&seat===G.cur.p&&o.mk[i]%5===0)G.cur.msgDue=1}
+  if(G.ex.ms&&pts>0){if(G.mkq&&o.human&&!G.over)G.mkq.push([seat,pts]);else mkAdd(seat,mkPick(seat,pts),pts)}
   else if(G.ex.ms&&pts<0)mkMove(seat,pts);
   if(!G.ex.rb||!(pts>0))return;
   if(why==='rob'){for(const q of G.pl)if(q.rob===old)q.rob=old+pts;return}
@@ -6658,12 +6664,20 @@ function pay(seat,pts,cat,why){const o=P(seat),old=o.score;o.score+=pts;o.sc[cat
   for(const w of owners){const half=Math.ceil(pts/2);lg(`${P(w).nm}’s robber takes ${half} from ${o.nm}.`,'good');fx('score',{r:-1,pts:half,win:[w],by:seat,fs:[],extra:'rob'});pay(w,half,'extra','rob')}}
 // the royal messages (switch ms). mkPick: which marker a gain of pts moves. The active seat: the one that lands on a multiple of 5;
 // when both or none does, the lower one. Other seats: the lower one (a tie takes marker 0).
-function mkPick(seat,pts){const o=P(seat),hit=[0,1].filter(i=>(o.mk[i]+pts)%5===0);
+function mkAdd(seat,i,pts){const o=P(seat);o.mk[i]+=pts;if(G.cur&&seat===G.cur.p&&msgAt(seat,o.mk[i]))G.cur.msgDue=1}
+// a marker that stops at v brings a message: a multiple of 5, and no marker of another seat on that space of the 50-space track
+function msgAt(seat,v){return v%5===0&&!(G.mkq&&G.pl.some(q=>q.i!==seat&&q.mk.some(n=>(n-v)%50===0)))}
+// the next gain that needs a choice becomes the step 'mark'; two markers on one space need none
+function mkAsk(){const q=G.mkq;while(q&&q.length){const [s,n]=q[0],o=P(s);if(o.mk[0]!==o.mk[1]){G.step='mark';return true}q.shift();mkAdd(s,0,n)}return false}
+function doMark(m){const [s,n]=G.mkq.shift();mkAdd(s,m.i,n);lg(`${P(s).nm} moves the ${m.i?'messenger':'marker'} to ${P(s).mk[m.i]}.`);G.step=null;afterKeeps()}
+function mkPick(seat,pts){const o=P(seat),hit=[0,1].filter(i=>msgAt(seat,o.mk[i]+pts));
   if(G.cur&&seat===G.cur.p&&hit.length===1)return hit[0];
   return o.mk[0]<=o.mk[1]?0:1}
 // points that change a score outside pay (bazaar, buy-back, sprite, final scoring): a gain moves marker 0; a loss comes off the higher marker first (a score below 0 stays on marker 0)
 function mkMove(seat,d){const o=P(seat);if(d>=0){o.mk[0]+=d;return}
-  let need=-d;for(const i of [0,1].sort((a,b)=>o.mk[b]-o.mk[a])){const t=Math.min(need,o.mk[i]);o.mk[i]-=t;need-=t}o.mk[0]-=need}
+  let need=-d;for(const i of [0,1].sort((a,b)=>o.mk[b]-o.mk[a])){const t=Math.min(need,o.mk[i]);o.mk[i]-=t;need-=t}
+  if(need>0&&G.mkq)for(const q of G.mkq)if(q[0]===seat){const t=Math.min(need,q[1]);q[1]-=t;need-=t}   // points not on the track yet
+  o.mk[0]-=need}
 // a message of the active seat is due: draw the front message into G.msgUp and run the 'msg' step (at most 10 in a turn)
 function msgNext(){const c=G.cur;if(!G.ex.ms||!c||!c.msgDue)return false;c.msgDue=0;
   if((c.msgN||0)>=10)return false;c.msgN=(c.msgN||0)+1;
@@ -6690,7 +6704,7 @@ function msgEnd(w){G.msg.push(w);G.msgUp=null;G.step=null;afterKeeps()}
 // the seat's followers on the map: the 'msg1' step lists one move for each
 function m1Own(p){return G.figs.filter(f=>f.p===p&&isFol(f.k))}
 // the points of a feature for message 'one', as in the final scoring (the seat holds the majority; once per feature)
-function m1Pts(F,r,fs,p){if(F.done||!majority(fs).includes(p))return 0;
+function m1Pts(F,r,fs,p){if(F.done||!(G.mkq||majority(fs).includes(p)))return 0;   // the later printing asks for no majority
   if(F.ty==='F'){const {n,q}=fieldCount(F);if(!n)return 0;const hb=G.ex.lb?houseSum(F.tiles):0;return n*(fs.some(f=>f.p===p&&f.k==='pig')?4:3)+q+hb}
   let pts=featPoints(F,false);if(G.mag&&(F.ty==='C'||F.ty==='R')&&magOn(r).length)pts=magPts(pts,F,magOn(r));if(G.ex.lb&&pts>0)pts+=houseSum(houseKeys(F));return pts}
 // the 'msg1' step: one own follower on the map goes home; the seat with the majority on its feature gets the feature's points (once per feature). The step ends with the last follower.
@@ -6831,7 +6845,7 @@ function finish(p){if(G.over)return;if(G.co){coEnd(false,'tiles');return}if(G.ba
   if(G.bets)betEnd();
   if(G.cap&&capEndStart())return;
   endGame()}
-function endGame(){G.step=null;
+function endGame(){G.step=null;while(G.mkq&&G.mkq.length){const [s,n]=G.mkq.shift();P(s).mk[0]+=n}if(G.mkq)G.mkq=null;   // both markers are added up now, nothing is asked any more
   // the circus: the tent's value is scored once more (see finish); the tent leaves the board
   if(G.cir&&G.cir.at!=null){scoreCircus();G.cir.at=null;G.cir.val=null}
   // an unpaid keep lets its follower go home (supply); the keep itself scores nothing
@@ -6874,7 +6888,7 @@ function probe(t,r,x,y){const k=key(x,y),J=G.tiles[k],segs=segsOf(t),n=segs.leng
   const mons=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const N=G.tiles[key(x+dx,y+dy)];if(!N||!ring(N.t)||abbotAt(key(x+dx,y+dy)))continue;const mi=TSEG[N.t].findIndex(s=>s.ty==='M'||s.ty==='G');const rt=find(N.s0+mi);if(!G.fd[rt].done&&!J&&nbrCount(x+dx,y+dy)===nbrFull(x+dx,y+dy)-1)mons.push(rt)}
   return {groups:out,segGroup,mons}}
 // ---------- the move list ----------
-function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='arcr')return G.arc.sw.p2;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];if(G.step==='rob')return G.rq[0];if(G.step==='wplag')return G.wq[0];if(G.step==='bet')return G.cur.betQ[0];if(G.step==='fairk')return G.fair.by;if(G.step==='throw'||G.step==='swapw'||G.step==='toss')return G.fair.q[0];if(G.step==='grab')return (G.fair.q[0]+1)%G.pl.length;if(G.step==='capout')return G.cur.coq[0].p;if(G.step==='capend')return G.cap.eq[0];if(G.step==='mkt')return G.cur.mq[0].p;if(G.step==='norse')return G.mk.nq[0].p;return G.cur.p}
+function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='arcr')return G.arc.sw.p2;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];if(G.step==='rob')return G.rq[0];if(G.step==='wplag')return G.wq[0];if(G.step==='bet')return G.cur.betQ[0];if(G.step==='fairk')return G.fair.by;if(G.step==='throw'||G.step==='swapw'||G.step==='toss')return G.fair.q[0];if(G.step==='grab')return (G.fair.q[0]+1)%G.pl.length;if(G.step==='capout')return G.cur.coq[0].p;if(G.step==='capend')return G.cap.eq[0];if(G.step==='mkt')return G.cur.mq[0].p;if(G.step==='norse')return G.mk.nq[0].p;if(G.step==='mark')return G.mkq[0][0];return G.cur.p}
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s!==sideToAct()||s<0)return[];
   if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));
     o.push(...bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).map(q=>({act:'place',x:q.x,y:q.y,r:q.r,b:q.b})));
@@ -6894,6 +6908,7 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='capin')return capinMoves();if(G.step==='capov')return CPQ.map(q=>({act:'capov',q}));
   if(G.step==='capout')return capoutMoves();if(G.step==='capend')return capEndMoves(G.cap.eq[0]);
   if(G.step==='mkt')return mktMoves();
+  if(G.step==='mark')return [{act:'mark',i:0},{act:'mark',i:1}];
   if(G.step==='msg')return [{act:'msg',do:1},{act:'msg',do:0}];
   if(G.step==='msg1'){const o=[],seen=new Set();for(const f of m1Own(G.cur.p)){const id=f.s+'|'+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'msg1',s:f.s,k:f.k})}}return o}
   if(G.step==='ferry')return ferryMoves();
@@ -6968,6 +6983,7 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'capstay':doCapstay();break;
     case 'mkt':doMkt(m);break;
     case 'mktno':doMktno();break;
+    case 'mark':doMark(m);break;
     case 'msg':doMsg(m);break;
     case 'msg1':doMsg1(m);break;
     case 'wplag':doWplag(m);break;
@@ -7040,7 +7056,7 @@ function checkInvariants(){const v=[];if(!G)return v;if(G.fv)fevInv(v);
   if(G.ex.sp){const on=G.order.filter(k=>TT[G.tiles[k].t].br).length;const hand=G.pl.reduce((a,p)=>a+p.brg,0);if(hand+on!==G.brTotal)v.push(`bridges ${hand}+${on} != ${G.brTotal}`)}
   for(const p of G.pl){const s=Object.values(p.sc).reduce((a,b)=>a+b,0)+Object.values(p.end).reduce((a,b)=>a+b,0);if(s!==p.score)v.push(`${p.nm} score ${p.score} != parts ${s}`)}
   // the royal messages (switch ms): two markers per seat that add up to the score; the eight messages are all there
-  if(G.ex.ms){for(const p of G.pl){if(p.mk[0]+p.mk[1]!==p.score)v.push(`${p.nm} markers ${p.mk[0]}+${p.mk[1]} != score ${p.score}`)}
+  if(G.ex.ms){for(const p of G.pl){const w=(G.mkq||[]).reduce((a,q)=>a+(q[0]===p.i?q[1]:0),0);if(p.mk[0]+p.mk[1]+w!==p.score)v.push(`${p.nm} markers ${p.mk[0]}+${p.mk[1]} != score ${p.score}`)}
     const ms=[...G.msg,...(G.msgUp?[G.msgUp]:[])].sort().join(',');if(ms!==['road','town','priory','pen','kn','fa','tile','one'].sort().join(','))v.push('messages are not eight: '+ms)}
   if(G.ex.tb){const held=G.pl.reduce((a,p)=>a+GOODS.reduce((b,g)=>b+p.goods[g],0),0);let inDone=0;for(const r in G.fd){const F=G.fd[r];if(F.ty==='C'&&F.done)inDone+=GOODS.reduce((b,g)=>b+F.gd[g],0)}if(held!==inDone)v.push(`goods ${held} != ${inDone} in closed towns`)}
   // the wyrm lies on its tile: nothing stands there except a figure put there after it woke (skipped while it walks)
@@ -7052,7 +7068,8 @@ function checkInvariants(){const v=[];if(!G)return v;if(G.fv)fevInv(v);
   if(G.ex.ab&&!OPENSTEP.concat('keep').includes(G.step)){for(const f of G.figs)if(f.k==='brn'&&figsIn(find(f.s)).some(q=>isFol(q.k)))v.push('follower on a field with a granary')}
   // little buildings: the buildings on the map and in the supplies make up floor(18/np) per seat
   if(G.ex.lb){let n=0;for(const k in G.bl)n+=G.bl[k].length;for(const p of G.pl)n+=p.bld.h+p.bld.t+p.bld.s;if(n!==Math.floor(18/G.np)*G.np)v.push(`buildings ${n} != ${Math.floor(18/G.np)*G.np}`)}
-  if(G.wyr&&G.wyr.at!=null&&G.step!=='wyrm'){for(const f of G.figs)if(f.k!=='brn'&&G.sk[f.s]===G.wyr.at&&!(G.cur&&G.cur.k===G.wyr.at&&G.step==='fig'))v.push('figure on the wyrm tile '+G.wyr.at)}
+  // (skipped in step capout too: a figure may join a priory finished under the wyrm; it is paid and goes home at once)
+  if(G.wyr&&G.wyr.at!=null&&G.step!=='wyrm'&&G.step!=='capout'){for(const f of G.figs)if(f.k!=='brn'&&G.sk[f.s]===G.wyr.at&&!(G.cur&&G.cur.k===G.wyr.at&&G.step==='fig'))v.push('figure on the wyrm tile '+G.wyr.at)}
   // the acrobats: at most three per stack, only on open acrobat tiles
   if(G.acr)for(const k in G.acr){const L=G.acr[k];if(!L.length)continue;if(L.length>3)v.push('more than three acrobats on '+k);
     if(!G.tiles[k]||!TT[G.tiles[k].t].acr)v.push('acrobats off an acrobat tile '+k);else if(TT[G.tiles[k].t].br||G.tiles[k].t===ABX)v.push('acrobats on a bridged tile '+k)}
@@ -7156,6 +7173,10 @@ function figMoves(pi){if(G.co)return coFigMoves(pi);const c=G.cur,p=P(pi),T=G.ti
   if(!c.esc)for(const f of G.figs){if(f.p!==pi||!isFol(f.k))continue;const r=find(f.s),F=G.fd[r];if(!F||F.ty!=='C'||!F.sg||F.done)continue;if(escOpen(r))o.push({act:'esc',s:f.s,k:f.k})}
   // the festival (switch fe): every own figure on the map but a granary may be sent home; that is the figure of the turn (see doBack)
   if(TT[T.t].fes)for(const f of G.figs)if(f.p===pi&&f.k!=='brn')o.push({act:'back',s:f.s,k:f.k});
+  // also out of a quarter of the capital without the overseer, or off a crown space; prisoners stay
+  if(TT[T.t].fes&&G.comb){const one=(L,x)=>[...new Set(L.filter(f=>f.p===pi).map(f=>f.k))].forEach(k=>o.push({act:'back',...x,k}));
+    if(G.cap)for(const q of CPQ)if(q!==G.cap.ov)one(G.cap.q[q],{q});
+    if(G.whl)G.whl.cr.forEach((C,w)=>one(C,{w}))}
   if(G.ex.ri)riMoves(pi,T,o);
   if(G.toll&&!c.figPlaced)for(const k of G.order)if(!G.toll.at.includes(k)&&crossing(G.tiles[k].t))o.push({act:'toll',k});
   return o}
@@ -7168,7 +7189,10 @@ function doEsc(m){const c=G.cur,p=P(c.p);const f=G.figs.find(q=>q.s===m.s&&q.k==
   sprGone(f);
   c.esc=1;lg(`${p.nm}’s ${FIGN[f.k]} slips out of the besieged town and goes home.`,'good');fx('esc',{p:c.p});sendHome([f])}
 // the festival: a figure of mine goes home from the map, without points; it is the figure of the turn
-function doBack(m){const c=G.cur,p=P(c.p);const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===c.p);
+function doBack(m){const c=G.cur,p=P(c.p);
+  if(m.s==null){const L=m.q?G.cap.q[m.q]:G.whl.cr[m.w];L.splice(L.findIndex(q=>q.p===c.p&&q.k===m.k),1);p.sup[m.k]++;
+    lg(`${p.nm}’s ${FIGN[m.k]} leaves the ${m.q?m.q+' of the capital':'wheel'} for the festival.`,'big');fx('back',{p:c.p});finishTurn();return}
+  const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===c.p);
   sprGone(f);
   lg(`${p.nm}’s ${FIGN[f.k]} goes home for the festival.`,'big');fx('back',{p:c.p});sendHome([f]);finishTurn()}
 // little buildings (switch lb): the house takes the figure step; the building stays on the tile
@@ -7370,6 +7394,9 @@ function capOutStart(c){if(!G.cap)return false;
   const roots=[...finRoots(c),...finPriories(c)].filter(r=>CAPQ[G.fd[r].ty]);
   const coq=[];for(const r of roots){const q=CAPQ[G.fd[r].ty];if(G.cap.ov===q)continue;
     for(let i=1;i<=G.np;i++){const p=(c.p+i)%G.np;if(G.cap.q[q].some(f=>f.p===p))coq.push({r,q,p})}}
+  // a field with a granary is about to be scored: the market may send farmers there too
+  if(G.comb&&G.cap.ov!=='market')for(const r of new Set(G.figs.filter(f=>f.k==='brn').map(f=>find(f.s))))if(figsIn(r).some(f=>isFol(f.k)))
+    for(let i=1;i<=G.np;i++){const p=(c.p+i)%G.np;if(G.cap.q.market.some(f=>f.p===p))coq.push({r,q:'market',p})}
   if(!coq.length)return false;
   c.coq=coq;G.step='capout';lg('The capital’s figures may go onto the features this tile finishes.','big');capoutNext();return true}
 // the scoring of the turn, after the capital's questions about the figures that leave the quarters (see capOutStart)
@@ -7469,7 +7496,7 @@ function phMoves(pi,T,o){const c=G.cur,p=P(pi),nf=G.rules&&G.rules.nofield;if(p.
 function afterKeeps(){if(norseAsk())return;const c=G.cur;
   payKeeps();
   // the royal messages (switch ms): after all scoring of the turn (keeps and gold), before the signs and the carts
-  if(G.ex.ms){if(G.ex.go)goldShare(c);if(msgNext())return}
+  if(G.ex.ms){if(G.ex.go)goldShare(c);if(mkAsk()||msgNext())return}
   const sk=signDue(c);if(sk){c.sgn=1;G.sq={kind:sk,add:null,ask:[]};G.step='sign';lg(`The sign on “${TT[G.tiles[c.k].t].n}” calls on the ${SIGNW[sk]}.`,'big');return}
   if(c.carts&&c.carts.length){c.carts.sort((a,b)=>(a.p-c.p+G.np)%G.np-(b.p-c.p+G.np)%G.np);nextCart();return}
   endTurn()}
@@ -8101,7 +8128,9 @@ const capoutOK=(e,f)=>f.p===e.p&&(G.fd[find(e.r)].ty!=='G'||f.k==='abb');
 function capoutNext(){const c=G.cur;while(c.coq.length&&!G.cap.q[c.coq[0].q].some(f=>capoutOK(c.coq[0],f)))c.coq.shift();
   if(c.coq.length)return;c.coq=null;G.step=null;scoreDone()}
 function capoutMoves(){const e=G.cur.coq[0];const ks=[...new Set(G.cap.q[e.q].filter(f=>capoutOK(e,f)).map(f=>f.k))];return ks.map(k=>({act:'capout',k})).concat([{act:'capstay'}])}
-function doCapout(m){const c=G.cur,e=c.coq[0],i=G.cap.q[e.q].findIndex(f=>f.p===e.p&&f.k===m.k);G.cap.q[e.q].splice(i,1);G.figs.push({p:e.p,k:m.k,s:e.r});
+function doCapout(m){const c=G.cur,e=c.coq[0],i=G.cap.q[e.q].findIndex(f=>f.p===e.p&&f.k===m.k);G.cap.q[e.q].splice(i,1);
+  const r=find(e.r),free=G.wyr&&G.sk[e.r]===G.wyr.at?G.par.findIndex((_,j)=>find(j)===r&&G.sk[j]!==G.wyr.at):-1;   // not on the wyrm's own tile
+  G.figs.push({p:e.p,k:m.k,s:free<0?e.r:free});
   lg(`${P(e.p).nm}’s ${FIGN[m.k]} leaves the ${e.q} of the capital for the feature.`,'good');fx('capout',{p:e.p,q:e.q,k:m.k,r:e.r});capoutNext()}
 // step capend (the end of the game, when the market holds figures and the overseer is not in it): one figure at a time, round the table
 function capEndStart(){if(!G.cap||G.cap.ov==='market'||!G.cap.q.market.length)return false;
@@ -8856,6 +8885,7 @@ function escMove(s,lv){if(lv==='easy'||!(G.ex.sg||G.ex.sk)||P(s).sup.f>2)return 
 // festival (switch fe): a figure of seat s goes home instead of placing one. Value: 1.2 with no followers in supply, .6 with one, plus (1.5 - w) when the figure's feature is worth w < 1.5 and the bag is deep enough; the cheapest figure (w times chance) is the one taken; never on easy
 function backBest(s,lv){if(lv==='easy'||!G.ex.fe||tilesLeft()<=0)return null;const p=P(s);let best=null,bw=Infinity;
   for(const m of figMoves(s)){if(m.act!=='back')continue;const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===s);if(!f)continue;const r=find(f.s),d=descRoot(r,lv);const w=worth(d,lv)*(d.p!=null?d.p:1);if(w<bw){bw=w;best=m}}
+  if(!best&&!p.sup.f){const m=figMoves(s).find(q=>q.act==='back'&&q.s==null);if(m)return {m,v:1.2}}   // nobody left in hand: out of the capital or off the wheel
   if(!best)return null;let v=p.sup.f===0?1.2:p.sup.f===1?.6:0;
   if(bw<1.5&&tilesLeft()>4*G.np)v+=1.5-bw;
   return v>0?{m:best,v}:null}
@@ -8960,6 +8990,7 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;if(G.co)return ai
     const fit=segs.find(g=>{const n=G.fd[find(g)].tiles.length;return ch.some(x=>x.n.includes(n)||(x.plus&&n>x.n[x.n.length-1]))});
     return {act:'betw',s:fit!=null?fit:segs[0]}}
   if(G.step==='keep')return aiKeep(s,lvOf(s));
+  if(G.step==='mark')return {act:'mark',i:mkPick(s,G.mkq[0][1])};
   if(G.step==='flock')return aiFlock(s,lvOf(s));
   if(G.step==='baz')return aiBaz(s);
   if(G.step==='sign'){const ms=validMoves(s);if(G.sq.add==null)return G.sq.kind==='a'?ms.filter(m=>m.add===1).sort((a,b)=>sgFigs(s,b.kind).length-sgFigs(s,a.kind).length)[0]:{act:'sign',add:1};const sad=ms.find(m=>m.act==='sadd');return sad||ms[0]||null}
@@ -9154,7 +9185,7 @@ const HLP_RULES=[
 ];
 // ---------------------------------------------------------------- the advice: the normal computer's own pick
 const HLPS={key:'',plan:null};
-function hlpPlan(){if(!G||G.over||!G.cur||UI.sim||!myTurn()||G.co||xp3Step()||G.step==='pre'||G.step==='ghost'||G.step==='cart'||G.step==='keep'||G.step==='sign'||G.step==='mage'||G.step==='ferry'||G.step==='fmove'||G.step==='flock'||G.step==='bet'||G.step==='betw'||G.step==='capin'||G.step==='capov'||G.step==='capout'||G.step==='capend'||G.step==='mkt'||G.step==='fruit'||G.step==='flea'||(G.fv&&UI.fleeOpen)||G.step==='baz'||G.step==='rob'||G.step==='fairk'||G.step==='throw'||G.step==='swapw'||G.step==='toss'||G.step==='grab'||G.step==='msg'||G.step==='msg1'||isGiftStep()||G.step==='gold'||G.step==='land'||UI.figK==='esc'||UI.figK==='back'||UI.tun)return null;const s=G.cur.p;
+function hlpPlan(){if(!G||G.over||!G.cur||UI.sim||!myTurn()||G.co||xp3Step()||G.step==='pre'||G.step==='mark'||G.step==='ghost'||G.step==='cart'||G.step==='keep'||G.step==='sign'||G.step==='mage'||G.step==='ferry'||G.step==='fmove'||G.step==='flock'||G.step==='bet'||G.step==='betw'||G.step==='capin'||G.step==='capov'||G.step==='capout'||G.step==='capend'||G.step==='mkt'||G.step==='fruit'||G.step==='flea'||(G.fv&&UI.fleeOpen)||G.step==='baz'||G.step==='rob'||G.step==='fairk'||G.step==='throw'||G.step==='swapw'||G.step==='toss'||G.step==='grab'||G.step==='msg'||G.step==='msg1'||isGiftStep()||G.step==='gold'||G.step==='land'||UI.figK==='esc'||UI.figK==='back'||UI.tun)return null;const s=G.cur.p;
   if(G.step==='place'){const k=G.turn+':'+G.order.length+':'+G.cur.t;if(HLPS.key!==k){HLPS.key=k;HLPS.plan=null;try{HLPS.plan=aiPlan(s,'normal')}catch(e){}}
     const pl=HLPS.plan;if(!pl||!isLegal(pl.place,s))return null;return {kind:'place',move:pl.place,why:hlpWhyPlace(pl,s)}}
   if(G.step==='fig'){let m=null;try{m=bestFigNow(s,'normal')}catch(e){}if(!m||!isLegal(m,s))return null;return {kind:'fig',move:m,why:hlpWhyFig(m,s)}}
@@ -10060,7 +10091,7 @@ const XPBOX=[
   {k:'wr',pic:'rose',n:'Wind roses',t:'6 tiles. The right quarter of the map pays 3.',l:'Roses'},
   {k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.',l:'no farmers',r:1},
   {k:'rb',pic:'robber',n:'Robbers',t:'8 tiles. A robber takes half of a rival\'s next points.',l:'Robbers'},
-  {k:'ms',pic:'letter',n:'Messages',t:'Land on a 5 or 0 and a royal message comes.',l:'Messages'},
+  {k:'ms',pic:'letter',n:'Messages',t:'Two score markers. You choose which one moves; a stop on 5 or 0 brings a message.',l:'Messages'},
   {k:'sc',pic:'teacher',n:'Schoolhouse',t:'2 school tiles. Finish a school road and the teacher scores with you.',l:'School'},
   {k:'fr',pic:'ferry',n:'Ferries',t:'8 lake tiles. A ferry joins two roads, and can move.',l:'Ferries'},
   {k:'tr',pic:'fruit1',n:'Orchards',t:'6 tree tiles. Pick fruit, then sell different kinds.',l:'Orchards'},
@@ -10201,7 +10232,7 @@ function camSpot(x,y,ms){const m=measure(),c=UI.view.s*100,sx=(x+.5)*c+UI.view.x
 function hiddenGlows(){return [...$('#world').querySelectorAll('.glow')].filter(g=>g.style.visibility==='hidden').map(g=>[+g.dataset.x,+g.dataset.y])}
 function camGlows(){const gl=UI.legal.filter(q=>q.r===UI.rot).map(q=>[q.x,q.y]);if(!gl.length)return;const gm=GLOWMIN();if(fitsAt(gl,gm)){tweenView(frameCells(gl,gm,CAMMAX()),420);return}
   const h=hiddenGlows(),c=h[0]||gl[0],by=gl.slice().sort((a,b)=>Math.hypot(a[0]-c[0],a[1]-c[1])-Math.hypot(b[0]-c[0],b[1]-c[1])),out=[];for(const q of by){out.push(q);if(!fitsAt(out,gm)){out.pop();break}}tweenView(frameCells(out.length?out:[c],gm,CAMMAX()),420)}
-function camArea(k,ms){if(UI.user||!G||UI.show||myTurn('wyrm')||myTurn('flea')||myTurn('cap')||myTurn('pre')||myTurn('cart')||myTurn('keep')||myTurn('sign')||myTurn('mage')||myTurn('flock')||myTurn('baz')||myTurn('wplag')||myTurn('ghost')||xp3Step()||myTurn('bet')||myTurn('betw')||myTurn('fairk')||myTurn('throw')||myTurn('swapw')||myTurn('toss')||myTurn('grab')||myTurn('capin')||myTurn('capov')||myTurn('capout')||myTurn('capend')||myTurn('mkt')||myTurn('gold')||myTurn('land')||myTurn('msg')||myTurn('ferry')||myTurn('fmove')||myTurn('fruit')||isGiftStep())return;camValley(null,unkey(k),ms)}
+function camArea(k,ms){if(UI.user||!G||UI.show||myTurn('wyrm')||myTurn('flea')||myTurn('cap')||myTurn('pre')||myTurn('cart')||myTurn('keep')||myTurn('sign')||myTurn('mage')||myTurn('flock')||myTurn('baz')||myTurn('wplag')||myTurn('ghost')||xp3Step()||myTurn('bet')||myTurn('betw')||myTurn('fairk')||myTurn('throw')||myTurn('swapw')||myTurn('toss')||myTurn('grab')||myTurn('capin')||myTurn('capov')||myTurn('capout')||myTurn('capend')||myTurn('mkt')||myTurn('gold')||myTurn('land')||myTurn('mark')||myTurn('msg')||myTurn('ferry')||myTurn('fmove')||myTurn('fruit')||isGiftStep())return;camValley(null,unkey(k),ms)}
 function recentre(){UI.free=1;try{recentreNow()}finally{UI.free=0}}   // Recentre is my own tap: it may zoom
 function recentreNow(){UI.user=false;if(!G||!G.order.length||G.over){if(G&&G.order.length)refit(true);return}sfx('click');if(myTurn('place')){if(UI.sel)camSpot(UI.sel.x,UI.sel.y);else if(hiddenGlows().length&&UI.rcT===G.order.length+':'+UI.rot)camGlows();else{UI.rcT=G.order.length+':'+UI.rot;camAim()}}else if(myTurn('fig'))zoomTile(G.cur.k,true);else if(G.cur&&G.cur.k&&G.tiles[G.cur.k])camArea(G.cur.k);else camArea(G.order[G.order.length-1])}
 function selSpot(x,y){UI.sel={x,y,r:UI.rot};sfx('click');UI.user=false;renderGlows();renderHand();if(hintsOn())try{pvHighlight(prevCalc(x,y,UI.rot).hl)}catch(e){}renderStatus();camSpot(x,y)}
@@ -10404,7 +10435,7 @@ function handInner(){const h=$('#hand');
   else if(G.fair&&(G.step==='throw'||G.step==='toss'||G.step==='grab')){const hk=G.step+':'+G.turn+':'+G.fair.q.length+':'+myTurn()+':'+!!UI.sling;if(UI.handKey===hk&&h.children.length)return;UI.handKey=hk;if(!myTurn())h.innerHTML='<div class="slot" aria-hidden="true"></div>';else if(G.step==='throw')slingHand(h);else meterHand(h)}
   else if(G.step==='fairk'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='swapw'&&G.fair){UI.handKey=null;if(myTurn('swapw'))swapHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
-  else if(G.step==='baz'||G.step==='rob'||G.step==='msg'||G.step==='msg1'||G.step==='wplag'||G.step==='ghost'||G.step==='bet'||G.step==='betw'||G.step==='mkt'||G.step==='capout'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
+  else if(G.step==='baz'||G.step==='rob'||G.step==='mark'||G.step==='msg'||G.step==='msg1'||G.step==='wplag'||G.step==='ghost'||G.step==='bet'||G.step==='betw'||G.step==='mkt'||G.step==='capout'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='fig'){UI.handKey=null;
     if(myTurn()){const ab=abbotOut(G.cur.p),s=P(G.cur.p).sup,FM=figMoves(G.cur.p),can=new Set(FM.filter(m=>m.act==='fig'||m.act==='gate').map(m=>m.k));h.innerHTML=`<div class="supply" aria-label="Your followers left">${[['meeple',s.f],['champ',s.big],['mason',s.bld],['hog',s.pig],['abbot',s.abb],['reeve',s.may],['cart',s.car],['shepherd',s.shp],['showmaster',s.shw],['shadow',s.ph],['guard',s.grd]].filter(q=>q[1]).map(q=>{const k=Object.keys(FIGICON).find(x=>FIGICON[x]===q[0]);return `<button type="button" data-k="${k}" aria-pressed="${k===UI.figK}" aria-label="${FIGN[k]}, ${q[1]} left"${can.has(k)?'':' disabled'}>${fi(q[0],G.cur.p)}<b>${q[1]}</b></button>`}).join('')||'<em>None left</em>'}${FM.some(m=>m.act==='lady')?`<button type="button" data-k="lady" aria-label="Send a knight home" aria-pressed="${UI.figK==='lady'}">${xpSvg('lady')}</button>`:''}${FM.some(m=>m.act==='spr')?`<button type="button" data-k="spr" aria-label="Call the sprite" aria-pressed="${UI.figK==='spr'}">${xpSvg('sprite')}</button>`:''}${FM.some(m=>m.act==='tower')?`<button type="button" data-k="tower" aria-label="Build a tower floor" aria-pressed="${UI.figK==='tower'}">${xpSvg('tower')}<b>${P(G.cur.p).fl}</b></button>`:''}${FM.some(m=>m.act==='top')?`<button type="button" data-k="top" aria-label="Put a follower on a tower" aria-pressed="${UI.figK==='top'}">${fi('meeple',G.cur.p)}<span style="display:inline-block;width:22px;height:22px">${xpSvg('tower')}</span></button>`:''}${FM.some(m=>m.act==='toll')?`<button type="button" data-k="toll" class="tollb" aria-label="${G.toll.at[G.cur.p]?'Move your toll house':'Put your toll house'}" aria-pressed="${UI.figK==='toll'}">${tollPic(G.cur.p)}</button>`:''}${FM.some(m=>m.act==='barn')?`<button type="button" data-k="brn" aria-label="Granary" aria-pressed="${UI.figK==='brn'}">${xpPiece('brn',G.cur.p)}</button>`:''}${G.whl&&FM.some(m=>m.act==='crown')?`<button type="button" data-k="crown" aria-label="Wheel" aria-pressed="${!!UI.crown}" class="wheelb">${xpSvg('wheel')}</button>`:''}${FM.some(m=>m.act==='bridge')?`<button type="button" data-k="bridge" aria-label="Bridge, ${P(G.cur.p).brg} left" aria-pressed="${UI.figK==='bridge'}">${xpSvg('bridge')}<b>${P(G.cur.p).brg}</b></button>`:''}${FM.some(m=>m.act==='tun')?`<button type="button" data-k="tun" class="tunb" aria-label="Tunnel, ${P(G.cur.p).tun} tokens left" aria-pressed="${!!UI.tun}">${xpSvg('tunnel')}<b>${P(G.cur.p).tun}</b><span>Tunnel</span></button>`:''}${FM.some(m=>m.pr||m.act==='prot')?`<button type="button" data-k="prot" class="protb" aria-label="Protect a follower" aria-pressed="${!!UI.prot}">${xpSvg('fork')}<b>Protect</b></button>`:''}${G.ex.fl&&FM.some(m=>m.act==='fly')?`<button type="button" data-k="fly" aria-label="Send a glider off" aria-pressed="false">${xpSvg('glider')}</button>`:''}${FM.some(m=>m.act==='esc')?`<button type="button" data-k="esc" aria-label="Slip a follower out of the town" aria-pressed="${UI.figK==='esc'}">${xpSvg('esc')}</button>`:''}${FM.some(m=>m.act==='back')?`<button type="button" data-k="back" aria-label="Take a figure home" aria-pressed="${UI.figK==='back'}">${xpSvg('firework')}</button>`:''}${FM.some(m=>m.act==='acro')?`<button type="button" data-k="acro" aria-label="Acrobat" aria-pressed="${UI.figK==='acro'}">${xpSvg('acro')}</button>`:''}${FM.some(m=>m.act==='pyr')?`<button type="button" data-k="pyr" aria-label="Score a full stack" aria-pressed="${UI.figK==='pyr'}">${xpSvg('acro')}<b>15</b></button>`:''}${FM.filter(m=>m.act==='house').map(m=>`<button type="button" data-k="house-${m.b}" aria-label="Put up a ${HOUSE_KIND[m.b][1].toLowerCase()}">${xpSvg(HOUSE_KIND[m.b][0])}<b>${P(G.cur.p).bld[m.b]}</b></button>`).join('')}</div>${ab!=null?`<button id="habb"><b>Abbot home</b><span>+${nbrCount(G.fd[ab].x,G.fd[ab].y)}</span></button>`:''}<button id="hskip">Skip</button>`;if(ab!=null)$('#habb').addEventListener('click',onAbbot);$('#hskip').addEventListener('click',()=>onSkip());for(const b of h.querySelectorAll('.supply button'))b.addEventListener('click',()=>holdFig(b.dataset.k));trimTray(h)}
     else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
@@ -10457,6 +10488,7 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
   else if(G.ex&&G.ex.tr&&G.step==='fruit'){tn=myTurn('fruit')?'Fruit':shortName(sideToAct());t=myTurn('fruit')?'Pick one, or sell different kinds.':'Looks at the fruit.'}
   else if(G.ex&&G.ex.gi&&isGiftStep()){tn=myTurn()?'Gift':shortName(sideToAct());t=myTurn()?GIFT_LINE[G.step]:shortName(sideToAct())+' uses a gift.'}
   else if(G.ex&&G.ex.ms&&G.step==='msg1'){tn=shortName(sideToAct());t='Tap the follower to score.'}
+  else if(G.ex&&G.ex.ms&&G.step==='mark'){tn=shortName(sideToAct());t='Choose which marker moves.'}
   else if(G.ex&&G.ex.ms&&G.step==='msg'){tn=shortName(sideToAct());t='A message from the king.'}
   else if(G.ex&&G.ex.sp&&G.step==='baz'){tn='The bazaar';t=!myTurn()?'Each player gets one tile.':G.baz&&G.baz.pick==null?'Pick a tile for sale.':G.baz&&G.baz.ask.length?'Bid more, or pass.':'Keep the tile, or sell it.'}
   else if(UI.tut&&UI.tutTile){tn='Learn';t='Tap the lit tile to go on.'}
@@ -10498,7 +10530,7 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
   if(UI.stg&&G&&!G.over)t=FG.line()||t;
   say(t,tn,'')}
 // ---------- turn bookkeeping ----------
-function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G.step+(G.step==='wyrm'?G.wyr.mv.left:'')+(G.step==='wplag'?G.wq[0]:'')+(G.step==='ghost'?G.cur.ghq.join(''):'')+(G.step==='bet'?':b'+G.cur.betQ.length:'')+(G.fair&&['fairk','throw','swapw','toss','grab'].includes(G.step)?G.step+'@'+G.fair.q.length:'')+(G.step==='capout'&&G.cur.coq?':'+G.cur.coq.length:'')+(G.step==='mkt'&&G.cur.mq?':'+G.cur.mq.length:'')+(G.step==='capend'&&G.cap.eq?':'+G.cap.eq.length:'')+(G.ex.sp&&G.step==='fig'?':'+(G.cur.br||[]).length:'')+(G.ex.sp&&G.step==='baz'&&G.baz?':'+bazKey():'')+(G.cur.esc?':esc':'')+(G.cur.ph?':ph':'')+(G.cur.askN?':q'+G.cur.askN:'')+(G.step==='sign'&&G.sq?':'+G.sq.add+':'+G.sq.ask.length:'');if(key===UI.stepKey)return;UI.stepKey=key;UI.gateR=null;UI.prot=false;UI.tun=false;UI.crown=false;UI.giftOpen=false;UI.fleeOpen=false;UI.fleeS=null;
+function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G.step+(G.step==='wyrm'?G.wyr.mv.left:'')+(G.step==='wplag'?G.wq[0]:'')+(G.step==='ghost'?G.cur.ghq.join(''):'')+(G.step==='bet'?':b'+G.cur.betQ.length:'')+(G.fair&&['fairk','throw','swapw','toss','grab'].includes(G.step)?G.step+'@'+G.fair.q.length:'')+(G.step==='mark'?':m'+G.mkq.length+':'+(G.cur.msgN||0):'')+(G.step==='capout'&&G.cur.coq?':'+G.cur.coq.length:'')+(G.step==='mkt'&&G.cur.mq?':'+G.cur.mq.length:'')+(G.step==='capend'&&G.cap.eq?':'+G.cap.eq.length:'')+(G.ex.sp&&G.step==='fig'?':'+(G.cur.br||[]).length:'')+(G.ex.sp&&G.step==='baz'&&G.baz?':'+bazKey():'')+(G.cur.esc?':esc':'')+(G.cur.ph?':ph':'')+(G.cur.askN?':q'+G.cur.askN:'')+(G.step==='sign'&&G.sq?':'+G.sq.add+':'+G.sq.ask.length:'');if(key===UI.stepKey)return;UI.stepKey=key;UI.gateR=null;UI.prot=false;UI.tun=false;UI.crown=false;UI.giftOpen=false;UI.fleeOpen=false;UI.fleeS=null;
   if(G.ex.gi&&isGiftStep()){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;if(myTurn())UI.camDue=()=>giftCam();return}
   if(G.step==='rob'||G.ex.tr&&G.step==='fruit'||G.ex.sp&&G.step==='baz'){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;return}
   if(G.step==='bet'||G.step==='betw'){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;if(myTurn())UI.camDue=()=>betCam();return}
@@ -10521,7 +10553,7 @@ function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G
   else if(myTurn('keep')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>keepCam()}
   else if(myTurn('sign')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>signCam()}
   else if(myTurn('mage')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>mageCam()}
-  else if(G.ex&&G.ex.ms&&(myTurn('msg')||myTurn('msg1'))){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>myTurn('msg1')?msgCam():zoomTile(G.cur.k,true)}
+  else if(G.ex&&G.ex.ms&&(myTurn('msg')||myTurn('msg1')||myTurn('mark'))){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>myTurn('msg1')?msgCam():zoomTile(G.cur.k,true)}
   else if(myTurn('ferry')||myTurn('fmove')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>ferryCam()}
   else if(myTurn('gold')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>goldCam()}
   else if(myTurn('land')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>landCam()}
@@ -10610,7 +10642,7 @@ function showResult(){if(G.co){coResult();return}const win=G.over.win,me=G.pl.fi
 // ---------- start screen, menu, rules ----------
 function savedGame(){try{const g=JSON.parse(localStorage.getItem(SAVE));return g&&g.v===1&&!g.over?g:null}catch(e){return null}}
 // the extras: every offered box is on from the first visit; a box not offered yet (h) stays off. The abbot belongs to today's base box.
-const XTRA=Object.fromEntries([['river','River'],['ic','Taverns'],['tb','Merchants'],...XPBOX.filter(q=>!q.r).map(q=>[q.k,q.l])]),XNOTYET=['ms'],XSTART=['sc','wr','cp','wf','fm','gh','mp'],XDONE=Object.keys(XTRA).filter(k=>k!=='mk'&&!XNOTYET.includes(k)&&!XSTART.includes(k)&&!XPBOX.some(q=>q.k===k&&q.h));   // XNOTYET: coverage.json still has open rows
+const XTRA=Object.fromEntries([['river','River'],['ic','Taverns'],['tb','Merchants'],...XPBOX.filter(q=>!q.r).map(q=>[q.k,q.l])]),XNOTYET=[],XASK=['ms'],XSTART=['sc','wr','cp','wf','fm','gh','mp'],XDONE=Object.keys(XTRA).filter(k=>k!=='mk'&&!XNOTYET.includes(k)&&!XASK.includes(k)&&!XSTART.includes(k)&&!XPBOX.some(q=>q.k===k&&q.h));   // XNOTYET: coverage.json still has open rows; XASK: finished, but it asks at every scoring, so it is switched on by hand
 // boxes with a start of their own (XSTART) forbid the rivers and each other: the rivers are on by default; switching one on switches the others off
 function startPick(o,k){if(o[k]&&XTRA[k])o.co=0;if(k==='mk'&&o.mk&&!o.mp){o.mp=true;startPick(o,'mp')}if(k==='cz'&&o.cz)o.sh=o.sg=true;   // the sixth shrine belongs to these two
   if(o[k]&&XSTART.includes(k))for(const q of ['river','r2','r3',...XSTART])if(q!==k)o[q]=false;if(k==='river'&&!o.river)o.r3=false;if(k==='r3'&&o.r3)o.river=true;if(o[k]&&(k==='river'||k==='r2'||k==='r3'))for(const q of XSTART)o[q]=false}
@@ -10655,7 +10687,7 @@ function showGoal(){const o=$('#goal');if(o)o.remove();return;if(UI.coach||UI.tu
   $('#app').appendChild(d);$('#goalok').addEventListener('click',()=>d.remove())}
 function setupOpts(){setupClamp();   // co: together against the fog, its own tiles only
   const s=UI.setup,np=s.people+s.rivals,seats=[];for(let i=0;i<np;i++)seats.push(i<s.people?'human':'ai');return {np,seats,lv:seats.map(()=>s.co?'hard':s.lv),draw:true,ex:s.co?{co:s.co}:Object.assign({river:s.river,ic:s.ic,tb:s.tb,abb:s.abb},Object.fromEntries(XPBOX.filter(q=>!q.r).map(q=>[q.k,!!s[q.k]])),s.mp?{map:s.map,...(s.vil?{vil:s.vil}:{})}:{}),...(XPBOX.some(q=>q.r&&s[q.k])?{rules:Object.fromEntries(XPBOX.filter(q=>q.r&&s[q.k]).map(q=>[q.k,true]))}:{})}}
-function resetUI(){stopShow();UI.mv=null;{const pi=$('#pinfo');if(pi)pi.remove()}UI.recap="";UI.rv=null;UI.rvLine="";UI.capQ=[];UI.cap=null;UI.capCur=0;clearTimeout(UI.capT);UI.fx.length=0;UI.fxSeen=0;UI.turn=-1;UI.stepKey='';UI.endShown=false;UI.handKey=null;UI.aiT&&clearTimeout(UI.aiT);UI.aiT=0;for(const k in UI.tl)UI.tl[k].remove();UI.tl={};for(const k in UI.mp)UI.mp[k].remove();UI.mp={};$('#ov').innerHTML='';UI.seenInit=false;UI.legal=[];UI.hint=null;UI.hintFig=null;closeMenu()}
+function resetUI(){stopShow();document.querySelectorAll('.cap-svg,.cap-fig,.wheel-svg,.wheel-fig,.wheel-hog-svg').forEach(e=>e.remove());UI.mv=null;{const pi=$('#pinfo');if(pi)pi.remove()}UI.recap="";UI.rv=null;UI.rvLine="";UI.capQ=[];UI.cap=null;UI.capCur=0;clearTimeout(UI.capT);UI.fx.length=0;UI.fxSeen=0;UI.turn=-1;UI.stepKey='';UI.endShown=false;UI.handKey=null;UI.aiT&&clearTimeout(UI.aiT);UI.aiT=0;for(const k in UI.tl)UI.tl[k].remove();UI.tl={};for(const k in UI.mp)UI.mp[k].remove();UI.mp={};$('#ov').innerHTML='';UI.seenInit=false;UI.legal=[];UI.hint=null;UI.hintFig=null;closeMenu()}
 function loadSaved(){const g=savedGame();if(!g)return;UI.stg=null;resetUI();G=fixSave(g);UI.camp=null;UI.fxSeen=0;UI.fx.length=0;$('#modal').innerHTML='';UI.lastOpts=setupOpts();render();refit(false);if(G.step!=='place'&&G.step!=='fig'){UI.stepKey='';render()}schedAI()}
 // ---------- gestures: drag to move, pinch / wheel to zoom, tap during a computer turn to speed it up ----------
 function initGestures(){const b=boardEl(),pt=new Map();let last=null;
@@ -11199,15 +11231,15 @@ function backSpots(p){
   if(!G||!myTurn('fig'))return;
   for(const m of figMoves(p)){
     if(m.act!=='back')continue;
-    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
-    xpGlowBtn(m,p,wx,wy,xpSvg('firework'),'Take home','Take this figure home',()=>onExtra(m));
+    const n=m.q?Math.min(3,G.cap.q[m.q].findIndex(q=>q.p===p&&q.k===m.k)):0,[wx,wy]=m.q?[CAPMID[m.q][0]+(n-2)*30,CAPMID[m.q][1]+40]:m.w!=null?crownPos(m.w,G.whl.cr[m.w].findIndex(q=>q.p===p&&q.k===m.k)):spotWorld(G.sk[m.s],G.sl[m.s]);
+    xpGlowBtn(m,p,wx,wy,m.s==null?pcHtml(FIGICON[m.k]||'meeple',p):xpSvg('firework'),'Take home','Take '+FIGN[m.k]+' home',()=>onExtra(m));
   }
   placeOverlay()}
 // the camera frames the siege or festival spots and the newest tile
 function festCam(){
   if(!G||!myTurn('fig'))return;
   const keys=new Set([G.cur.k]);
-  for(const m of figMoves(sideToAct()))if((m.act==='esc'||m.act==='back')&&m.s!=null)keys.add(G.sk[m.s]);
+  for(const m of figMoves(sideToAct()))if(m.act==='esc'||m.act==='back')if(m.s!=null)keys.add(G.sk[m.s]);else for(const k of m.q?['0,0','3,2']:['0,0','3,3'])keys.add(k);
   if(keys.size<2)return;
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
 // the keep step: a glowing keep on each town tile; a tap builds the keep
@@ -11328,7 +11360,7 @@ function msgSpots(){
   xpClearSpots();
   for(const m of validMoves(s).filter(q=>q.act==='msg1')){
     if(m.s==null||m.s<0||G.sk[m.s]==null)continue;
-    const r=find(m.s),pts=majority(figsIn(r)).includes(s)?featPoints(G.fd[r],false):0;
+    const r=find(m.s),pts=m1Pts(G.fd[r],r,figsIn(r),s);
     const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
     xpGlowBtn(m,s,wx,wy,xpSvg('letter'),pts+(pts===1?' pt':' pts'),'Score this follower alone: '+pts+(pts===1?' point':' points'),()=>performMove(m,s));
   }
@@ -11785,8 +11817,14 @@ const MSG_SHORT={road:'smallest road',town:'smallest town',priory:'smallest prio
 const MSG_SAY={road:'Points of your smallest open road.',town:'Points of your smallest open town.',priory:'Points of your smallest open priory.',pen:'2 points for each banner in your towns.',kn:'2 points for each of your followers in towns.',fa:'2 points for each of your farmers.',tile:'Lay one more tile now.',one:'Score one follower alone. It comes home.'};
 function msgPanel(){
   let p=$('#msgp');
-  if(!G||!G.ex||!G.ex.ms||G.step!=='msg'||!G.msgUp||G.over||UI.show||!myTurn('msg')){if(p)p.remove();return}
+  const mk=!!G&&!!G.ex&&!!G.ex.ms&&G.step==='mark'&&myTurn('mark')&&!UI.show&&!G.over;
+  if(!mk&&(!G||!G.ex||!G.ex.ms||G.step!=='msg'||!G.msgUp||G.over||UI.show||!myTurn('msg'))){if(p)p.remove();return}
   if(!p){p=document.createElement('div');p.id='msgp';p.setAttribute('role','group');p.setAttribute('aria-label','A royal message');document.body.appendChild(p)}
+  if(mk){const [s,n]=G.mkq[0],o=P(s);p.setAttribute('aria-label','Choose a score marker');
+    p.innerHTML=`<h3 class="bzh">${n} point${n===1?'':'s'}: which marker moves?</h3><p class="bzl">${s===G.cur.p?'On your turn a stop on 5 or 0, alone there, brings a message.':'Both are added up at the end. Messages come only on your own turn.'}</p><div class="bzbtns">${[0,1].map(i=>`<button type="button" class="bzb mkb" data-i="${i}">${i?xpSvg('letter'):fi('meeple',s)}<span><b>${i?'Messenger':'Marker'} ${o.mk[i]} to ${o.mk[i]+n}</b><small>${s===G.cur.p&&msgAt(s,o.mk[i]+n)?'Brings a message':'No message'}</small></span></button>`).join('')}</div>`;
+    p.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>performMove({act:'mark',i:+b.dataset.i},s));
+    const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;panelAt(p,hr);return}
+  p.setAttribute('aria-label','A royal message');
   const s=sideToAct(),w=G.msgUp,pts=msgPts(w,s);
   const take=w==='tile'?'Lay one more tile':w==='one'?'Choose a follower':`Take it: ${pts} point${pts===1?'':'s'}`;
   p.innerHTML=`<h3 class="bzh">A royal message</h3><p class="bzl">${esc(MSG_SAY[w]||'')}</p><div class="bzbtns"><button type="button" class="bzb" data-do="1">${esc(take)}</button></div><div class="bzbtns"><button type="button" class="bzb" data-do="0">Take 2 points</button></div>`;
@@ -12093,7 +12131,7 @@ function capoutPanel(){
   if(!p){p=document.createElement('div');p.id='capp';p.setAttribute('role','group');p.setAttribute('aria-label','The capital');document.body.appendChild(p)}
   const s=sideToAct(),ms=validMoves(s).filter(m=>m.act==='capout');
   const btns=ms.map(m=>`<button type="button" class="rbb" data-k="${m.k}">${fi(FIGICON[m.k]||'meeple',s)}<span>Send</span></button>`).join('');
-  p.innerHTML=`<h3 class="bzh">The capital</h3><p class="bzl">Send a follower to the finished town (road, priory) before it scores?</p><div class="bzbtns">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Stay</button></div>`;
+  p.innerHTML=`<h3 class="bzh">The capital</h3><p class="bzl">${G.cur.coq[0].q==='market'?'A granary scores this field. Send a farmer from the market first?':'Send a follower to the finished town (road, priory) before it scores?'}</p><div class="bzbtns">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Stay</button></div>`;
   p.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>performMove({act:'capout',k:b.dataset.k},s));
   p.querySelector('[data-no]').onclick=()=>performMove({act:'capstay'},s);
   const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;panelAt(p,hr)}
@@ -13364,7 +13402,7 @@ const PAGES=[
          ['row',()=>xpSvg('shrine'),'Shrine','Works like a priory. No tile may put two shrines beside one priory, or two priories beside one shrine.'],
          ['line','Followers on a shrine and a priory side by side race. The first finished scores 9, the other gets nothing.'],
          ['line','With the sixth shrine box the priory may stand beside any tile of the besieged town.'],
-         ['row',()=>xpSvg('firework'),'Festival','After a firework tile, place a follower as usual, or take any one figure of yours home.']]},
+         ['row',()=>xpSvg('firework'),'Festival','After a firework tile, place a follower as usual, or take any one figure of yours home, also from the capital or the wheel.']]},
          {id:'small2',title:'Signs, shadow, houses',blocks:[
           ['row',()=>xpSvg('meeple'),'Field signs','On a sign tile, all players add a follower beside one of their own, or all take one home.'],
           ['line','More field signs follow the same rule on six more tiles.'],
@@ -13393,7 +13431,8 @@ const PAGES=[
             ['line','You have two score markers. Points move one of them.'],
             ['line','On your turn, if a marker stops on a number that ends in 5 or 0, a royal message comes.'],
             ['line','Do what it says, or take 2 points instead. The points may bring one more message.'],
-             ['line','The game moves the marker that brings a message, else the lower one.']]},
+             ['line','For every gain you choose the marker. A space with a marker of somebody else brings no message.'],
+             ['line','“One follower” pays without a majority. Computer rivals choose for themselves.']]},
             {id:'small9',title:'Orchards',blocks:[
              ['line','Four fruit tokens lie on each tree tile, worth 5, 4, 3 and 2.'],
              ['line','Put a follower on the tree tile or on a tile beside it, and you may pick one token or sell.'],
@@ -13534,7 +13573,8 @@ const PAGES=[
   ['line','When your tile gives points to others and none to you, put a follower in one of four quarters and move the overseer.'],
   ['line','Before a town is finished and paid, everybody may send followers from the castle there. The smithy serves roads, the minster priories.'],
   ['line','Nobody leaves the quarter where the overseer stands.'],
-  ['line','At the end the market sends farmers to the fields.']]},
+  ['line','At the end, and before a granary is paid, the market may send farmers to the fields.'],
+  ['line','With the crown: the capital is one closed town at the end, but never the largest. No tower, wyrm, sprite or gate reaches inside.']]},
  {id:'market',title:'The market city',blocks:[
   ['line','Four roads leave the city. When a road that leads there is finished, over crossroads too, whoever scores it may send one follower from it to a trade. Without another follower on the road you give up its points.'],
   ['line','Wagons: 1 more for each tile of every road you finish. Mint: 3 for each banner of a finished town you stand in.'],
@@ -13794,7 +13834,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'cfc733d242eef946e7726281233c4d72', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'accdb224cb18bfd107f05ffefc7b6ff0', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

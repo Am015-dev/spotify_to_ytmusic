@@ -81,7 +81,7 @@ SWEEPS = {
     "rampart-and-vine": ("carc/game",           ["sweep.js", "rotate-test.js"]),
     "sands-of-qamar":   ("ft",                  ["rules-test.js", "sweep.js", "rotate-test.js"]),
     "shipwreck-isle":   ("rc",                  ["sweep.js"]),
-    "short-fuse":       ("short-fuse/game",     ["sweep.js", "rotate-test.js"]),
+    "short-fuse":       ("short-fuse/game",     ["sweep.js", "rotate-test.js", "crowd-test.js"]),
     "stitchwise":       ("stitchwise",          ["rules-test.js"]),
     "sunglaze":         ("azul/game",           ["sweep.js", "rotate-test.js"]),
     "thornbound":       ("thornbound/game",     ["sweep.js"]),

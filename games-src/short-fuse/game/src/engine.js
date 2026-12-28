@@ -52,6 +52,7 @@ function newGame(o){o=o||{};const seed=o.seed!=null?o.seed>>>0:DEFSEED!=null?DEF
   G={v:1,seed,rng:seed,np,mission:n,phase:'setup',step:null,turn:0,round:0,cur:-1,actor:-1,captain:0,pos:[],seats:[],st:[],robot:null,pile:[],aside:[],box:[],gone:[],
     dial:0,eq:[],eqPool:[],eqDeck:[],tokSup:clone(INFO_TOKENS),tokBox:{},valid:[],fin:{},validOff:0,ann:[],hist:[],marks:[],ms:{},markers:{},tot:{},clock:0,ag:[],agI:0,q:null,over:null,winText:'',
     log:[],logN:0,uid:0,tfx:{},prompt:null,blockRun:0,stats:{dual:0,dualOk:0,solo:0,miss:0,eqUse:0,turns:0},opts:{turnSec:o.turnSec||12,realtime:!!o.realtime,full:!!o.full},eqOut:[],tokFam:M.tok};
+  if(o.crowd)G.opts.crowd=o.crowd;   // job 72: how many tables, which level
   if(o.years)G.opts.years=Math.min(99,o.years|0);
   if(o.up)G.up=1;if(o.ew&&ewOK(n))G.ew=o.ew;   // the upright kit: G.ew 1 = end wires, 2 = a wrong number on one explodes
   G.captain=o.captain!=null?o.captain:rnd(np);
@@ -230,7 +231,7 @@ function advanceClock(sec){G.clock+=sec;hook('tick')}
 function advance(n,why,ctx){if(G.over||n<=0)return;if(hookAny('dialAdv',n,ctx||{}))return;G.dial-=n;lg(`The fuse burns ${n} step${n>1?'s':''} (${why}). ${Math.max(0,G.dial)} left.`,'bad');if(G.dial<=0)explode('the fuse burnt down')}
 function rewind(n,why){if(G.dial==null)return;const b=G.dial;G.dial=Math.min(DIAL_MAX,G.dial+n);if(G.dial>b)lg(`The fuse turns back (${why}). ${G.dial} left.`,'good')}
 function explode(why){if(G.over)return;G.over={win:false,why,by:G.actor!=null?G.actor:null};G.winText='BOOM! '+why;G.phase='over';G.q=null;G.ag=[];lg('BOOM! '+why,'big')}
-function checkWin(){if(G.over)return;if(G.st.some(s=>s.w.some(x=>!x.cut)))return;if(G.robot&&G.robot.w.length)return;const r=hookAny('winBlock');if(r){explode(r);return}
+function checkWin(){if(G.over)return;if(G.st.some(s=>s.w.some(x=>!x.cut)))return;if(G.robot&&G.robot.w.length)return;if(hookAny('tableClear'))return;const r=hookAny('winBlock');if(r){explode(r);return}
   G.over={win:true,why:'every wire is safe'};G.winText='Defused! Every wire is safe.';G.phase='over';G.q=null;G.ag=[];lg('Defused! The crew made it.','big')}
 // ---------- cutting ----------
 function cutSlot(sl){if(sl.cut)return;sl.cut=1;for(const t of sl.tok.splice(0))if(t.t==='n'||t.t==='y'||t.t==='f')returnTok(t);else if(t.t!=='w')sl.tok.push(t);
@@ -321,6 +322,7 @@ function dualMiss(d){const seat=d.seat;const T=d.us.map(u=>findU(u));const owner
   const damper=!!G.tfx.damper;
   if(d.ownFlip){explode(`${SP(seat).nm} missed while cutting their own flipped wire`);return}
   if(T.every(x=>isRed(x.sl.id))){if(damper){lg(`The Damper smothers it: that was red! Nothing happens.`,'good');G.stats.miss++;afterMiss({seat,v:d.v,kind:'dual'});endAction();return}
+    if(hookAny('redHit',{seat,sl:T[0].sl,v:d.v}))return;   // job 72 counts it and plays on
     explode(`${SP(seat).nm} pointed at ${T.length>1?'only red wires':'a red wire'}`);return}
   const isEnd=x=>cv(x.sl.id)==='E',ends=G.ew?T.filter(isEnd):[];
   if(ends.length&&T.every(x=>isEnd(x)||isRed(x.sl.id))){lg(`${SP(owner).nm}: "That is an end wire."`);   // only end and red wires were pointed at
@@ -916,7 +918,7 @@ function checkInvariants(){const v=[];if(!G)return v;const WC=WIRE_COUNT+(G.ew?2
   if(G.ms.ox){const t=G.ms.ox.res+G.seats.reduce((a,s)=>a+s.ox,0)+(G.ms.ox.lost||0);if(t!==G.ms.ox.total)v.push(`oxygen ${t} != ${G.ms.ox.total}`)}
   if(G.q&&(!SP(G.q.who)||!G.q.opts.length))v.push('bad question');
   for(const k in G.tfx)if(typeof G.tfx[k]==='function')v.push('function in G');
-  if(G.phase==='turn'&&!G.over&&!G.q&&!G.ag.length&&!['act','claim','snip'].includes(G.step))v.push('stalled step '+G.step);
+  if(G.phase==='turn'&&!G.over&&!G.q&&!G.ag.length&&!['act','claim','snip'].includes(G.step)&&!G.tfx.wait)v.push('stalled step '+G.step);
   return v}
 // ===================== text view, save, clock =====================
 function wireText(seat,si,sl){const x=slotView(seat,si,sl);let s=x.v==null?'??':x.v==='R'?'R'+(x.s!=null?x.s:''):x.v==='Y'?'Y'+x.s:String(x.v);if(x.cut)s='['+s+']';if(x.x)s+='X';if(x.flip)s+='~';if(x.tok.length)s+='{'+x.tok.map(t=>t.t+(t.v!=null?t.v:'')).join(',')+'}';return s}
