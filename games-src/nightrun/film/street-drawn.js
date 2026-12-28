@@ -35,7 +35,7 @@ void main(){if(flip<0.&&P.y<0.)discard;float mag=length(fwidth(uv)*sz.xy);vec4 t
  vec3 k=c*1.55+.006;float nv=max(dot(n,V),0.);vec3 r=k*D*mix(.55,1.22,smoothstep(-.55,.75,dot(n,KD)));float ink=1.-.92*smoothstep(.42,.78,b.z);r+=min(S,vec3(9.))*(.024+.17*lu)*ink;if(on(4.))r+=around(P,reflect(-V,n),ro)*(.05+.16*pow(1.-nv,4.))*(1.2-ro)*ink;
  if(on(10.)){float ed=smoothstep(.04,.26,b.z)*ink,l=dot(n,KD);vec3 cool=TINT*.5+vec3(.20,.27,.40);r+=(KC*.9*smoothstep(.30,.95,l)*gS+cool*1.6*smoothstep(.35,1.,n.y)+cool*.7*smoothstep(.5,.95,-l))*(k*1.5+.010)*ed*(hero>.5?1.15:.8);r+=vec3(1.,.05,.02)*ed*dang*(.25+.75*smoothstep(-.2,.8,l));}
  r*=on(5.)?mix(.42,1.,smoothstep(0.,.42,P.y)):1.;r+=c*b.w*(hero>.5?2.6:1.9)*(1.-dim)*(on(12.)?1.:.4);
- r+=(c*2.+vec3(1.,.8,.55)*(.03+b.z*b.z*.8))*hit;r*=1.-.45*dim;if(flip<0.)r*=3.2;o=vec4(fog(min(r,vec3(24)),P),msaa>.5?a:1.);}`;
+ r+=(c*2.2+vec3(1.,.8,.55)*.03)*ink*hit;r*=1.-.45*dim;if(flip<0.)r=r*5.+c*.5;o=vec4(fog(min(r,vec3(24)),P),msaa>.5?a:1.);}`;
 /* ---------- card: programs, one pair of pictures a sheet ---------- */
 let gl=null,G=null,ART=null;const SH=window.STREETDRAWN={n:0,ms:0};
 function program(v,f){const mk=(k,t)=>{const x=gl.createShader(k);gl.shaderSource(x,t);gl.compileShader(x);return x;},p=gl.createProgram(),a=mk(gl.VERTEX_SHADER,v),b=mk(gl.FRAGMENT_SHADER,f);gl.attachShader(p,a);gl.attachShader(p,b);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error('drawn: '+(gl.getShaderInfoLog(a)||gl.getShaderInfoLog(b)||gl.getProgramInfoLog(p)));

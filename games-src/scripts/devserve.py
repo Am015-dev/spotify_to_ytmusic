@@ -162,14 +162,14 @@ class H(SimpleHTTPRequestHandler):
         h = h[:i] + self.PRE + h[i:]; j = h.rfind('</body>'); self.html(h[:j] + tool + h[j:] if j > 0 else h + tool)
 
     TEST_NOW = [('test/nightrun-new/?look=new&street=new&sky=avenue&film=0&men=drawn', 'Nightrun, YOUR drawings', 'ON FOOT: your own characters and animations in the new 3D street'),
-                ('test/nightrun-new/?look=new&street=new&sky=avenue&film=0', 'Nightrun, 3D figures', 'FLIGHT: near camera, hits you can see. ON FOOT: 3D figures, being rebuilt after your drawings'),
+                ('test/nightrun-new/?look=new&street=new&sky=avenue&film=0', 'Nightrun, 3D figures', 'FLIGHT: near camera, hits you can see. ON FOOT: Kai and the shield man in 3D after your drawings'),
                 ('test/redline-near/?look=night', 'Redline Rally by night', 'calm screen: one line, your cards'),
                 ('test/overdrive-new/', 'Overdrive', 'sharp on the phone, dry road, rivals that race'),
                 ('test/nebula-new/?look=film', 'Nebula Aces', 'one ship (Ember) rebuilt from plates'),
-                ('test/dome-sweet-dome/', 'Dome Sweet Dome', 'the snow globe on the shelf at night'),
+                ('test/dome-sweet-dome/', 'Dome Sweet Dome', 'calm table, the aim first'),
                 ('test/pancake-derby/', 'Pancake Derby', 'calm table: bet or shake'),
                 ('test/rumpus-lamp/', 'Rumpus Cup', 'the aim first, a real round from the first minute'),
-                ('test/crumb-robbery/', 'Crumb Robbery', 'the lamp-lit train, laptop and phone'), ('test/clockwork-night/?look=night&mission=1', 'Clockwork Cadets by night', 'mission 1')]   # only what the coordinator has photographed at exactly this link (owner, 28 Dec 20:24: "I do not know what to see")
+                ('test/crumb-robbery/', 'Crumb Robbery', 'calm table: lay one card'), ('test/clockwork-night/?look=night&mission=1', 'Clockwork Cadets by night', 'mission 1')]   # only what the coordinator has photographed at exactly this link (owner, 28 Dec 20:24: "I do not know what to see")
     IN_WORK = []
 
     def work_list(self):   # the first page: what to test now, large; what is not ready, without links; then every live game

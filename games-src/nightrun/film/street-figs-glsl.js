@@ -7,17 +7,17 @@ G.FIGF=F.slice(0,j)+`uniform sampler2D BT;
 void body(){int k=int(col.a-1.5);vec3 V=normalize(eye-P),n=normalize(N);
  if(col.b>.5){if(gl_FrontFacing==(flip>0.))discard;vec3 e=vec3(.004,.005,.008);o=vec4(fog(mix(e,vec3(1.2,1.1,.9),hit*.5),P),1);return;}
  if(dot(n,V)<0.)n=normalize(n-V*dot(n,V)*1.02);
- vec3 t=texture(BT,col.rg).rgb,c=t*t*(t*.35+.65);float lu=dot(t,vec3(.35,.5,.15));
+ vec3 t=texture(BT,col.rg).rgb,c=pow(t,vec3(1.75));float lu=dot(t,vec3(.35,.5,.15));
  float ro=k==0?.80:k==1?.38:k==2?.30:k==3?.52:k==4?.50:k==5?.75:.24,me=k==6?.85:k==2?.35:0.,cloth=k==0?1.:0.;
  // his strokes are the folds: dark lines lie deep, light ones stand up
- if(on(3.))n=bump(n,P,(lu-.25)*(k==3?.0015:.0045));
+ if(on(3.))n=bump(n,P,(lu-.25)*(k==3?.0008:.0026));
  float teal=clamp((min(t.g,t.b)-t.r-.34)*6.,0.,1.)*smoothstep(.55,.70,t.g),pink=clamp((min(t.r,t.b)-t.g-.32)*5.,0.,1.)*smoothstep(.45,.62,t.r),li=k==3||k==4?0.:max(teal,pink);
  vec3 lc=teal>pink?vec3(.10,1.,.72):vec3(.95,.16,1.);
  float wet=on(4.)?smoothstep(.1,.9,n.y)*.8+.2:0.;ro=mix(ro,ro*(k==0?.80:.66),wet*(k==3?.4:1.));
- vec3 D,S;lights(P,n,V,ro,.12,1.,D,S);float up=n.y*.5+.5,nv=max(dot(n,V),0.);vec3 Gd=groundL(P.x,P.z,3.);D+=AM*(1.6+1.2*up)+Gd*(.07+.10*(1.-up))+TINT*.075*(.4+up);
- c*=2.0;vec3 f0=mix(vec3(.05),c*1.6,me),r=c*(1.-me*.6)*D+min(S,vec3(7.))*mix(vec3(.05),f0*1.3,me)*(k==0?1.:k==3?.8:1.8);
- if(on(4.))r+=around(P,reflect(-V,n),ro)*(f0+(1.-f0)*pow(1.-nv,5.))*(1.25-ro)*(k==0?.55:1.5);
- r+=c*(.030+.055*TINT);   // never lost in the dark: his figures are always readable
+ vec3 D,S;lights(P,n,V,ro,.12,1.,D,S);float up=n.y*.5+.5,nv=max(dot(n,V),0.);vec3 Gd=groundL(P.x,P.z,3.);D+=AM*(.9+.8*up)+Gd*(.07+.10*(1.-up))+TINT*.075*(.4+up);
+ c*=1.75;vec3 f0=mix(vec3(.05),c*1.6,me),r=c*(1.-me*.6)*D+min(S,vec3(7.))*mix(vec3(.045),f0*1.2,me)*(k==0?.8:k==3?.7:1.5);
+ if(on(4.))r+=around(P,reflect(-V,n),ro)*(f0+(1.-f0)*pow(1.-nv,5.))*(1.25-ro)*(k==0?.30:1.0);
+ r+=c*(vec3(.115,.112,.118)+.05*TINT);   // never lost in the dark: his figures are always readable
  float ao=on(5.)?mix(.6,1.,smoothstep(0.,.45,P.y+.12*n.y)):1.;r*=ao;
  if(on(10.)){vec3 g=normalize(N);float w=pow(1.-max(dot(g,V),0.),3.5);r+=mix(TINT*.30+vec3(.08,.12,.17),vec3(.07,.30,.28),hero)*w*max(dot(g,normalize(vec3(-.6,.6,-.5))),0.)*.9;}
  r+=lc*li*(1.-dim)*(on(12.)?.62:.3);
@@ -26,6 +26,7 @@ void body(){int k=int(col.a-1.5);vec3 V=normalize(eye-P),n=normalize(N);
 /* small numbers -> points for the card, and his picture on it (unit 9) */
 const un=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer);},pic=new WeakMap(),img={};
 const FG=window.STREETFIGS={
+ who:(k,m)=>k==='rusher'&&m&&m.seed>.5&&window.STREETBODY&&STREETBODY.grunt?'grunt':k,   // the runner has two faces in his sheets: knife man and grunt, half and half; rules and moves are the same
  pre(B){if(!img[B.t.length]){const m=img[B.t.length]=new Image();m.src=B.t;}return img[B.t.length];},
  mesh(B,rest){FG.pre(B);const P=un(B.p,Int16Array),W=un(B.w,Uint8Array),C=un(B.c,Uint16Array),I=un(B.i,Uint16Array),M=un(B.m,Uint8Array),nb=P.length/3,N=new Float32Array(nb*3),nt=M.length;
   for(let t=0;t<nt;t++){const q=[0,1,2].map(e=>C[I[t*3+e]*3]*3),e=(a,b,k)=>P[b+k]-P[a+k],[a,b,c]=q,x=e(a,b,1)*e(a,c,2)-e(a,b,2)*e(a,c,1),y=e(a,b,2)*e(a,c,0)-e(a,b,0)*e(a,c,2),z=e(a,b,0)*e(a,c,1)-e(a,b,1)*e(a,c,0);for(const v of q){N[v]+=x;N[v+1]+=y;N[v+2]+=z;}}
