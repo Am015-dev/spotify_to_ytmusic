@@ -1,8 +1,8 @@
 /* Rumpus Cup look: the fourteen figures of the stand-in rival, Driftwood (cream). One idea for all: a bleached stump on twig legs, with something the sea
    left on its head. Three shared knocks: whack (wood), wash (water), thud (things). Needs figures.js and then fig-weather.js, which holds the shared parts
-   (RCF.kit) and says how a knock is written. Drawing only. */
+   (RCF.kitWeather) and says how a knock is written. Drawing only. */
 (function (RC, RCF) { 'use strict';
-  var K = RCF.kit, mouth = K.mouth, ring = K.ring, turn = K.turn, coil = K.coil, at = K.at, up = K.up, shake = K.shake;
+  var K = RCF.kitWeather, mouth = K.mouth, ring = K.ring, turn = K.turn, coil = K.coil, at = K.at, up = K.up, shake = K.shake;
   var INK = RCF.INK, PALE = '#f3e8cd', GREY = '#b9a887', DARK = '#8a7352', SEA = '#4fb0a8', FOAM = '#f2fbf6', RED = '#d8321f', RUST = '#a8522a', SUN = '#f9c22e';
   RCF.TEAMS.driftwood = RCF.TEAMS.driftwood || { name: 'Driftwood', col: '#e8d6b0' };
   function feet(b, w, h) { [-1, 1].forEach(function (s) { b.roll([[s * w * .8, h, 0], [s * w * 1.2, h * .55, .03], [s * w, .05, .02]], [.07, .05], GREY); b.roll([[s * w, .06, 0], [s * w * 1.1, .05, .22]], [.06, .03], GREY, { n: 5, m: 5 }); b.roll([[s * w, .06, 0], [s * w * 1.7, .05, .14]], [.05, .03], GREY, { n: 5, m: 5 }); }); }
