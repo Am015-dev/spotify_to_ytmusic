@@ -1,4 +1,5 @@
 # Playbook: change one place, land in every game
+> **Film look, 3D trials, Flow for ideas: `PLAYBOOK-FILM-LOOK.md` (28 Dec).**
 > **PLAYBOOK-MISTAKES.md (22 Dec) wins where this file differs: sizes, text, pacing, tutorials, worker count, looking at pictures.**
 
 > **Nightrun (22 Oct 2026): games-src/nightrun/WORKER-RULES.md overrides this file where they differ** (review branches nr/Wxx instead of pushing live, phone screenshots looked at but never committed, simhunt fast-sim gate, no generated files in worker commits, every design task names a player decision, reviews score fun anchored to players' 10-12/100). Lessons and sources: games-src/nightrun/PROCESS-AUDIT-2026-10-22.md.

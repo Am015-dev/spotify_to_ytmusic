@@ -1,0 +1,90 @@
+# Playbook: film look (owner, 28 Dec: "try more advanced graphics 3d"; second version, rebuilt from the code of his example)
+Example: github.com/ezjones/cab-9-chase (MIT), a taxi chase through neon rain, 37.5 s of film. Read on 28 Dec: README and prompts, movement, materials, light and finishing; NOT read: how the houses and cars are modelled (`city.cpp`, `vehicles.cpp`, `mesh.cpp`), most of `scene.cpp`, `gpu.cpp`. **No Blender, no models, no textures, no engine: all is code.**
+Numbers below are the example's own, as a starting point. Ours come after the trials (`redline-rally/film-code/`, `redline-rally/film/`, `crumb-robbery/film/`). How to build: `briefs/film-look.md`.
+
+## 1. The ten things that make it good
+1. **Everything is a function of time.** place(t), lean(t), sparks(t): any picture can be made alone, in any order, and is the same each time. For us: an animation is `f(event, t)`, never "add a bit every frame". Then pause, skip, 2x, reduced motion and tests come for free.
+2. **The movement is a table, not a formula.** Each actor has rows `time: ahead, sideways, up`, measured FROM THE HERO, so "pull alongside, then slam" is three rows. Smooth curves through the rows that never overshoot. The first version steered by formula and looked "like a videogame".
+3. **Hits are a list of their own:** when, which side, how strong, how long it scrapes. Knock, wobble, sparks, light flash, sound and shake all read the SAME row, so they always agree.
+4. **Weight is worked out in a fixed order:** path -> speed from grip and brakes -> place -> keep clear of walls -> lean of the body -> knocks -> camera -> framing -> shake.
+   Grip went from 74 to 43, throttle 42 to 26, brakes 55 to 34 (m/s2): that is what "needs more weight" meant.
+5. **The body hangs on a soft spring:** it leans BEFORE the turn (0.24 s early), slides its tail, squats, rocks once when let go. The heavier car has a slower spring and leans later (0.10 s). Two characters, one formula.
+6. **A hit has three parts:** a push that starts 0.06 s before the contact, a wobble that dies away in about 2 s, and what flies off.
+7. **Materials are layers of dirt, not colours** (section 3). Nothing is clean, nothing is equal: some panels do not match, a tenth of the neon flickers, some blinds are half down.
+8. **Water is a second skin** over everything: its own shine and its own bumps above the dry material. Puddles stand where water really stands: in the ruts, at the kerb, in low spots.
+9. **One hero.** The taxi is the warmest and sharpest thing in every picture; the world smears past it, it does not. The lens opens by itself before the hero would leave the frame.
+10. **It checks itself** before anything is rendered (section 5).
+
+## 2. The way, step by step (stop at every gate)
+| Step | What | Gate |
+|---|---|---|
+| 1 Idea | pictures from Flow or one good prompt (section 6) | owner picks one |
+| 2 One still | the real table with its real spaces in that world | owner looks at ONE picture; nothing else is built before the yes |
+| 3 Grey preview | no colours, no effects; hero nearly white, rivals nearly black; on every picture: number, seconds, name of the moment ("B SLAMS SIDE"); hits as plain white lines | notes by number: "212: too fast" |
+| 4 Weight | brake, lean, slide, settle, in the preview, still grey | "does it cost them effort?" |
+| 5 Sparks, shake, sound | read from the hit list | do they come from the real point? |
+| 6 Full picture | materials, light, water, finishing | side by side with the still of step 2 |
+| 7 On devices | size, first picture, work per picture, phone and laptop | then the gates of PLAYBOOK-MISTAKES.md |
+One topic per round. The example needed four rounds: picture, camera, weight, render. A preview must take minutes, never the full quality.
+
+## 3. Recipes (from its shaders)
+- **Rust and worn paint:** three sizes of noise added up (about 1.7, 7 and 46 per metre) and one stretched downwards for drips. Where the sum passes a limit: paint -> brown stain -> grey primer -> rust, each with its own shine. More of it low down and round the wheels.
+- **Wet road:** dark, uneven asphalt, patches, cracks, worn lines; puddle mask = big noise + ruts + kerb; puddles nearly a mirror (roughness 0.025), wet asphalt 0.11 to 0.19; two layers of rain rings, only near by.
+- **Drops on paint and glass:** small beads that bend only the shine, only close to the eye.
+- **Windows with rooms:** no models behind them: the shader works out where the look would meet the back wall, floor and ceiling of a box and paints a lamp, a picture, furniture and a person as shadows, curtains or blinds. Dirt on the glass. One flat pane, a whole flat behind it.
+- **Neon:** white-hot core, coloured glow round it, thin frame; the glow in the damp air makes the mood.
+- **Fog** is lit by every lamp near by: that gives the halos. A little extra warm light near the street stands for all the bounces nobody calculates.
+- **Rain** takes its colour from the blurred picture behind each drop. Cheap, and it always fits: use it on the phone too.
+- **Sparks:** about 600 a hit, 0.2 to 1.1 s long, they keep 80 to 100 % of the car's speed, air slows them, white-yellow -> orange -> red; every fourth bursts into a small star; the contact lights up its surroundings for that moment.
+- **Finishing, in this order:** clean the noise, rain, spray, flames, sparks, bloom, slight colour fringe at the edges, darker corners, cooler shadows, film curve, grain. Rain and sparks come AFTER the cleaning, or it wipes them away.
+- **Shake (films only):** a kick away from the hit within one picture, a ring that dies in about a second, harder when the camera is close.
+- **Flashing lights** stay below three flashes a second (the example: 1.25). Always.
+
+## 4. How it gets into a game
+The example needs 1.5 to 2 s a picture on a strong graphics card: never live. In a board game the camera stands still, and that is our luck.
+| Way | How | Good for |
+|---|---|---|
+| **A. Code in the page** (closest to the example, on trial) | our own shaders on the player's graphics card; while the table stands still the light adds up to film quality; phones get the same materials with cheap mirrors | wet, shiny, glowing worlds; no picture files at all |
+| **B. Painted once** (on trial) | the still set calculated offline, shipped as a picture with depth; pieces live, in the same light. Our machines have no graphics card, so Blender's Cycles stands in for the example's renderer | worlds full of small things; weak phones |
+| **C. Short film** | 2 to 5 s for a great moment, by A, by B or by Flow from our own first and last picture | at most three in a game; may be skipped |
+What differs from a film, always: the camera stays (law 1), every space, number and piece can be read at 402x724, nothing is drawn at rest, reduced motion gets stills, no smear on anything I must read.
+
+## 5. Check before you render (the example's `--check`, ours to build: `scripts/motion-check.js`)
+Runs in seconds, without a picture: smallest gap between each pair of actors and to every wall; **worst jerk** of each actor with its time (its worst jolts fell more than fiftyfold); turning speed; hero and target always inside the picture; for us also: no figure in front of a number or of the space it must show, the line of text agrees with the hit list.
+Long renders: finished pictures are kept and the next run goes on where it stopped; write to a side file, then rename; low priority; never two heavy jobs on one graphics card (that crashed the example's whole desktop).
+
+## 6. Prompts
+**The example's prompts word for word, round by round, what each one changed, and our four ready ones: `PROMPTS-FILM-LOOK.md`.** Every film look job starts from that page. In short: name place, time, weather, material, wear, how full, movement, feeling, and what does not matter; one picture first; one topic a round; say what you see and how it feels, not how to repair it.
+
+**For Flow (ideas).** Form of a prompt: place and scale / the things / light / lens / material and wear / mood / what must not be there. One idea per picture. Add always:
+`no text, no letters, no numbers, no logos, no known characters or brands`
+Pictures for ideas: upright 9:16 for the phone, 16:9 for the laptop.
+
+**The Great Crumb Robbery**
+> Macro photograph of a handmade model railway at night on a hobby table. An old tin steam train with four wagons, side walls open like a doll's house, warm tiny bulbs inside. Small painted raccoon figurines with hats and sacks creep over the roofs, a cross orange cat figurine in a guard's uniform in the first wagon. Flocked grass, plaster rock with brush marks, a desk lamp as the moon, a huge coffee mug far out of focus. Shallow depth of field, a little dust in the light, chipped paint. Funny and cosy.
+
+**Redline Rally**
+> Low aerial view of a street circuit at night in heavy rain. Six small vintage racing cars with mud and worn paint, glowing tail lamps. Wet asphalt mirrors neon signs and warm windows, puddles with rings, spray behind the wheels, lit fog between old houses, a full grandstand under umbrellas. Long lens, cinematic, tense.
+
+**Pancake Derby**
+> Food photograph of a sunny breakfast table. Five fluffy pancakes with thin legs and silly faces, each with another topping: blueberry, strawberry, matcha, lemon, chocolate. They ride on each other's backs in a wobbly stack along a round track of toast slices around a teal coffee pot. Golden syrup, melting butter, steam, morning light through a window, crumbs everywhere. Mouth-watering, very funny.
+
+**Dome Sweet Dome**
+> Close photograph of an old souvenir snow globe on a messy desk. Inside a tiny moon colony of painted tin toys from the 1960s: domes, rocket, greenhouse, a grinning wind-up robot, many smiling colonists. One dome is cracked and five colonists float away waving. Moon dust as snow, brass foot, lamp light, scratches on the glass. Dry black humour.
+
+**A great moment (frames to video).** Take OUR table picture as first AND last picture (ask the coordinator for it), 9:16:
+> The camera does not move. The cat pushes the wagon door open, the raccoons jump in fright, scramble up the ladder and squeeze together on the roof. The wagon rocks and settles. Dust in the lamp light. Real weight, stop when everything is still again.
+Good only if the first and the last picture really match and nothing in the set has changed; else Blender makes it.
+
+## 7. Flow: what for, and how it comes to us
+Ideas (world, light, material, faces), title films, and great moments between two pictures of ours. Never boards, spaces, cards, numbers, text, or anything that must look the same twice.
+- Best way for the owner: send the picture or clip in the chat with the game's name and one sentence. Finished art with a slot name goes the old way (`ART-HOWTO.md`, `assets-inbox/`).
+- Idea pictures are reference only: not in the repo, not on the site, never traced one to one. Never feed photos or scans of a printed game into Flow.
+- A clip that goes into a game: cut, sound off, under 1.5 MB, listed in `credits.html`.
+- Open, look it up at Google before a game with such a clip is SOLD: the commercial terms of the owner's plan. Several sites say every clip carries an invisible mark; a visible mark may have to be switched off.
+
+## 8. What we know so far
+- What made our look trials of 28 Dec good: one material seen at first sight, one joke in every figure, one line of text, a still camera, a second worker for the rules.
+- Weak points each time: tall or many figures hide numbers; picture and line say different things; nobody tried a real phone.
+- Blender 5.3 as a Python module runs on the workers' machines: 8 s for a simple 804x1340 picture on 4 cores.
+- After the trials this list gets: size, first picture, pictures a second on the owner's phone and laptop, and which of the ways A and B wins for which kind of game.
