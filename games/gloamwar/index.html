@@ -2712,11 +2712,45 @@ html body.gwp #t2tray .t2dice:has(.t2faces) .t2d[data-i]:not(.lampd) { display: 
 #dkPhase .stg { text-decoration: none; margin-right: 12px; padding: 5px 11px; border-radius: 4px; background: #f6ead0; color: #24180e; font-weight: 700; white-space: nowrap; }
 .vp .o { fill: none; stroke: #e0261a; stroke-width: 5; } .vp.D .o { stroke: #2f6fe0; } .vp .n { fill: #a81e14; stroke: #fff3d2; stroke-width: 2; } .vp.D .n { fill: #1f4f9a; } .vp text { fill: #fff; font: 700 17px var(--ui, sans-serif); text-anchor: middle; } #gwV { pointer-events: none; }
 body[data-stage="1"] #dkObj .ob:is(.hand, .decks, .nats):not(.tgt, .ckring) { opacity: .7; } body[data-stage="2"] #dkObj .ob:is(.hand, .decks):not(.tgt, .ckring) { opacity: .7; }   /* explained later: quieter, never hidden */
-#stEnd ul { list-style: none; margin: 0 0 12px; padding: 0; } #stEnd li { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 5px 8px; font: 16px/1.3 var(--ui, sans-serif); } #stEnd li.hit { background: #f3df9d; } #stEnd li b { font: 700 17px/1.3 var(--ui, sans-serif) !important; text-align: left; color: #24180e; } #stEnd h4 { margin: 0 0 6px !important; } #stEnd #stFull { position: sticky; bottom: 4px; width: 100%; margin: 0 0 14px; } #stEnd li em { text-align: left; grid-column: 1 / 3; font-style: normal; font-size: 15px; }
+#stEnd ul { list-style: none; margin: 0 0 12px; padding: 0; } #stEnd li { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 5px 8px; font: 16px/1.3 var(--ui, sans-serif); } #stEnd li.hit { background: #f3df9d; } #stEnd li b { font: 700 17px/1.3 var(--ui, sans-serif) !important; text-align: left; color: #24180e; } #stEnd h4 { margin: 0 0 6px !important; } #stEnd #stFull { width: 100%; margin: 0 0 12px; } #stEnd li em { text-align: left; grid-column: 1 / 3; font-style: normal; font-size: 15px; }
 @media (orientation: portrait) { #dkPhase.fst { justify-content: flex-start; } #dkPhase.fst i:not(.now) { display: none; } #dkPhase.fst .stg { margin-right: 10px; padding: 3px 8px; } #t2zoom .aimw.st1 .aimap svg { max-height: 14vh; } .aimw.st1 .aimg { margin: 4px 0 6px; gap: 4px; } .aimw.st1 h3 { margin: 0; } .aimw.st1 h4 { margin: 6px 0 3px; } .aimw.st1 ul { gap: 3px; } .aimw.st1 .aimap { padding: 3px; } .aimw.st1 .stgoal { margin: 4px 0 8px !important; padding: 5px 10px; } .aimw.st1 .strow1 { margin: 4px 0; } .aimw.st1 .stskip { margin: 2px auto 0; } .aimw.st1 li { line-height: 1.2; } }
 @media (orientation: landscape) { .aimw.st1 .aimap svg { max-height: 24vh; } .aimw.st1 .aimg { margin: 4px 0; } .aimw.st1 h4 { margin: 2px 0 3px; } .aimw.st1 ul { gap: 3px; } .aimw.st1 li { line-height: 1.2; } .aimw.st1 .strow1 { margin: 2px 0; } .aimw.st1 .stgoal { margin: 4px 0 8px !important; } .aimw.st1 .stskip { margin-top: 0; } }
 @media (orientation: landscape) and (max-width: 1300px) { #dkPhase.fst i:not(.now) { display: none; } }
 @media (orientation: portrait) { html body.dkfull #phSheet[data-mode=ask][data-n="3"] #dkObj { display: none; } }   /* three answers and their reason need the room: nothing half cut at the edge */
+
+/* The films window (gx-film.js). A game sets the --gxfm-* variables on its dialog. */
+dialog.gx-film { box-sizing: border-box; width: min(760px, 94vw); max-width: none; max-height: 96dvh; padding: 0; border: 6px solid var(--gxfm-edge); border-radius: var(--gxfm-radius, 26px); background: var(--gxfm-bg); color: var(--gxfm-ink); overflow: hidden; flex-direction: column; }
+dialog.gx-film[open] { display: flex; }
+dialog.gx-film::backdrop { background: var(--gxfm-veil); }
+.gxfm-hd { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 4px 20px; }
+.gxfm-hd h2 { margin: 0; font: var(--gxfm-weight, 400) var(--gxfm-t4)/1.2 var(--gxfm-head); color: var(--gxfm-title); }
+.gxfm-x { flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--gxfm-chip); color: inherit; font-size: 30px; line-height: 1; cursor: pointer; }
+.gxfm-body { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 16px; overflow: auto; }
+.gxfm-row { flex: none; display: flex; align-items: center; gap: 18px; padding: 10px; border: 0; border-radius: var(--gxfm-card, 20px); background: var(--gxfm-chip); box-shadow: 0 5px 0 var(--gxfm-chip-edge); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.gxfm-row img { flex: none; width: 45%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--gxfm-still-radius, 14px); background: var(--gxfm-still); }
+.gxfm-row b { display: block; font: var(--gxfm-weight, 400) var(--gxfm-t4)/1.2 var(--gxfm-head); }
+.gxfm-row small { display: block; margin-top: 6px; font-size: var(--gxfm-t2); }
+.gxfm-film { flex: 0 1 auto; min-height: 0; width: 100%; background: var(--gxfm-bg-flat); border-radius: 12px; object-fit: contain; }
+.gxfm-film[hidden] { display: none; }
+.gxfm-end { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.gxfm-end[hidden] { display: none; }
+.gxfm-end p { flex: 1 0 100%; margin: 20px 0; font-size: var(--gxfm-t3); text-align: center; }
+.gxfm-end button { flex: 1 1 140px; min-height: 52px; font-size: var(--gxfm-t3); }
+dialog.gx-film:has(video:not([hidden])) { width: min(1180px, 96vw); }
+@media (max-width: 899px) {
+  dialog.gx-film, dialog.gx-film:has(video:not([hidden])) { width: 100vw; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .gxfm-body { flex: 1 1 auto; } .gxfm-body:has(video) { padding: 0 0 8px; gap: 8px; } .gxfm-film { flex: 1 1 0; border-radius: 0; } .gxfm-end { padding: 0 12px; }
+  .gxfm-row { flex-direction: column; align-items: stretch; gap: 8px; } .gxfm-row img { width: 100%; }
+}
+
+/* The two short films (film.js, shell/gx-film.css): paper, purple and gold, and the button on the title */
+#gw-film { --gxfm-edge: #d4a937; --gxfm-radius: 6px; --gxfm-bg: var(--grain, none), #f8eedb; --gxfm-bg-flat: #f8eedb; --gxfm-ink: #24180e; --gxfm-veil: rgba(23, 8, 34, .75); --gxfm-weight: 700; --gxfm-title: #33204c; --gxfm-chip: var(--grain, none), #ecdcb8; --gxfm-chip-edge: #c7ad74; --gxfm-card: 3px; --gxfm-still: #dfcba0; --gxfm-still-radius: 2px; --gxfm-t2: 17px; --gxfm-t3: 20px; --gxfm-t4: 21px; font-family: 'Alegreya Sans', sans-serif; }
+#gw-film .gxfm-x { border-radius: 2px; }
+#gw-film :is(h2, .gxfm-row b) { font-family: var(--byz-disp, Cinzel), serif !important; }   /* the page sets its text face with !important */
+#gw-film .gxfm-end .btn { border: 0; border-radius: 2px; background: var(--grain, none), #ecdcb8; color: #24180e; box-shadow: 2px 3px 5px rgba(20, 8, 30, .45); text-shadow: none; }
+#gw-film .gxfm-end .btn.pri { background: var(--grain, none), #e8b443; }
+body #title .trow .btn.watch { background: var(--grain, none), #33204c !important; color: #f8eedb !important; box-shadow: inset 0 0 0 2px #d4a937 !important; }
+@media (max-width: 899px) and (max-height: 740px) { #title #watchB small { display: none; } #title #watchB ~ :is(#shortB, #chapB) { flex: 1 1 40%; min-width: 0; order: 1; } }   /* the added button must not make the title scroll */
 
 /* ---- my battle (T2.scene): the ground from edge to edge, my table edge in front of it */
 html body.gwp #t2say { pointer-events: none; }   /* a line to read, never a cover over the buttons beside it */
@@ -4909,6 +4943,58 @@ const GX={key:'gx',open:null,
     menuHTML: menuHTML, label: label
   };
 })();
+
+</script>
+<script>
+/* "Watch how to play" (global GXFILM): a dialog with a game's short films as rows; the chosen one plays in the browser's own player. Needs gx-film.css.
+   o: id (of the dialog), v (films get a new address when it changes), films [[file name, title, length]], atTitle(), firstGame(), sound(on), primary and secondary (button classes).
+   Files: games/<slug>/media/<name>-phone|laptop.mp4 and <name>.webp. No byte of a film is fetched before its row is tapped. */
+function GXFILM(o) {
+  'use strict';
+  var box = null, video = null, back = false;
+  function el(t, c, s) { var e = document.createElement(t); if (c) e.className = c; if (s != null) e.textContent = s; if (t === 'button') e.type = 'button'; return e; }
+  function btn(c, s, fn) { var b = el('button', c, s); b.onclick = fn; return b; }
+  function file(n) { return 'media/' + n + '?v=' + o.v; }
+  function stop() { if (!video) return; var v = video; video = null; v.onerror = v.onended = null; v.pause(); v.removeAttribute('src'); v.load(); }   // also ends a download that still runs
+  function closed() {
+    if (!box) return; stop(); box.remove(); box = null; o.sound(true);
+    if (back) { back = false; history.back(); }   // the step "back" was waiting for is taken away again
+  }
+  function close() { if (box) box.close(); }
+  addEventListener('popstate', function () { if (box) { back = false; close(); } });
+  function onward() {   // from the title: into the first game. From a running game: back to it, never over it
+    return o.atTitle() ? btn(o.primary, 'First game', function () { close(); o.firstGame(); }) : btn(o.primary, 'Back to the game', close);
+  }
+  function show(title) {
+    stop(); box.innerHTML = '';
+    var hd = el('div', 'gxfm-hd'), x = btn('gxfm-x', '×', close); x.setAttribute('aria-label', 'Close'); hd.appendChild(el('h2', '', title)); hd.appendChild(x); box.appendChild(hd);
+    var b = el('div', 'gxfm-body'); box.appendChild(b); return b;
+  }
+  function list() {
+    var b = show('Watch how to play');
+    o.films.forEach(function (f, i) {
+      var r = btn('gxfm-row', null, function () { play(i); }), im = el('img'), t = el('span'); im.alt = ''; im.src = file(f[0] + '.webp');
+      t.appendChild(el('b', '', (i + 1) + '. ' + f[1])); t.appendChild(el('small', '', f[2] + ', no sound')); r.appendChild(im); r.appendChild(t); b.appendChild(r);
+    });
+  }
+  function play(i) {
+    var f = o.films[i], b = show(f[1]), end = el('div', 'gxfm-end'), v = video = el('video', 'gxfm-film');
+    v.controls = true; v.muted = true; v.preload = 'none'; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', 'Film: ' + f[1]);
+    var after = function (text, more) { end.innerHTML = ''; if (text) end.appendChild(el('p', '', text)); end.appendChild(more); end.appendChild(onward()); end.hidden = false; };
+    v.onended = function () { after('', i === 0 ? btn(o.secondary, 'Next film', function () { play(1); }) : btn(o.secondary, 'Both films', list)); };
+    v.onplaying = function () { end.hidden = true; };
+    v.onerror = function () { v.hidden = true; after(o.atTitle() ? 'The film cannot be loaded. The first game teaches you the same.' : 'The film cannot be loaded.', btn(o.secondary, 'Try again', function () { play(i); })); };
+    end.hidden = true; b.appendChild(v); b.appendChild(end);
+    v.src = file(f[0] + (matchMedia('(max-width: 899px) and (orientation: portrait)').matches ? '-phone' : '-laptop') + '.mp4');
+    var p = v.play(); if (p) p.catch(function () { });   // a browser that wants its own tap shows its play button; a missing file comes in through onerror
+  }
+  function open() {
+    if (box) return; try { GX.close(); } catch (e) { }
+    box = el('dialog'); box.id = o.id; box.className = 'gx-film'; box.setAttribute('aria-label', 'Watch how to play'); box.addEventListener('close', closed); document.body.appendChild(box);
+    list(); box.showModal(); o.sound(false); history.pushState({ gxfm: 1 }, ''); back = true;
+  }
+  return { open: open, close: close };
+}
 
 </script>
 <script>
@@ -10100,7 +10186,7 @@ function menuInit() {
         [['New game', go(function () { if (G && G.scn && window.CAMP) CAMP.direct(G.scn.id); else startGame({ side: UI.side, level: UI.level }); }), !!(G && !G.over)], ['Leave', go(showTitle)]]); },
       game: function (S) { S.appendChild(GX.row('Look up', [b('Glossary', function () { glossary(); }), b('Chapters', function () { CAMP.open(); })])); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; ls('gw-snd', v); }))); S.appendChild(GX.row('Speed', GX.seg([['calm', 'Calm'], ['fast', 'Fast'], ['tap', 'Wait for my tap']], PACE.mode(), function (v) { PACE.setMode(v); DICE.setQuick(v === 'fast'); }, 'Game speed'))); },
-      help: function (S) { try { S.appendChild(GXH.settingsRow()); } catch (e) { } },
+      help: function (S) { if (window.GWFILM) S.appendChild(GX.row('Two short films', [b('Watch how to play', GWFILM.open)])); try { S.appendChild(GXH.settingsRow()); } catch (e) { } },
       about: { name: 'Basileia', version: '1.0', text: 'An original world for the Game Night Shelf. Font: IM Fell English (SIL OFL). Icons: game-icons.net by Lorc and Delapouite, CC BY 3.0. Map and tokens drawn in code.' } });
     if (GX.aiDelay && !UI.fast) AIDELAY = GX.aiDelay(700);
     GX.onPref && GX.onPref(function (k) { if (k === 'ai' && !UI.fast) AIDELAY = GX.aiDelay(700); });
@@ -16341,6 +16427,22 @@ TR.some = function (B) {   // after the battle: only some move in
 
 </script>
 <script>
+/* Basileia's two short films (global GWFILM; the window is shell/gx-film.js): "Watch how to play" on the title and in Menu > Help.
+   Files: games/gloamwar/media. The build leaves V empty while one of the six is missing, and then there is no button. */
+var GWFILM = (function () {
+  'use strict';
+  var V = 'dc19cdae', was = true;
+  if (!V) return null;
+  return GXFILM({
+    id: 'gw-film', v: V, films: [['film1', 'Your first round', '2 minutes'], ['film2', 'The Watch, battle, victory', '2 minutes']], primary: 'btn pri', secondary: 'btn',
+    atTitle: function () { return document.getElementById('title').classList.contains('on'); },
+    firstGame: function () { var sv = ls('gw-save'); if (sv && sv.G && !sv.G.win && sv.G.first && sv.G.first.stage) resumeGame(); else FG.start(); },   // never over a first game under way
+    sound: function (on) { if (on) SND.on = was; else { was = SND.on; SND.on = false; } }
+  });
+})();
+
+</script>
+<script>
 /* The first game = the real war on the whole table against an easy rival (FIRST-GAME.md). Loaded last.
    Nothing is hidden, locked or changed. The only extra: one line under the caption when a rule first matters, beside the thing it is about. */
 var FG = {};
@@ -16401,6 +16503,7 @@ FG.title = function () {
   var full = function () { startWar(null); }, short = function () { startWar(last ? nextWar(last) : WARS[0].id); };   // the short war is a named extra
   var add = function (id, t, f) { var b = document.getElementById(id); if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'btn big'; row.appendChild(b); } b.innerHTML = t; b.onclick = f; return b; };
   sb.innerHTML = done ? 'Play the full war<small>' + SEATS.with() + '</small>' : 'First game<small>Learn in ' + FG.STAGES + ' stages</small>'; sb.onclick = startMain = done ? full : FG.start;
+  if (window.GWFILM) add('watchB', 'Watch how to play<small>2 short films</small>', GWFILM.open).classList.add('watch');
   add('fullB', done ? 'First game<small>Learn in ' + FG.STAGES + ' stages</small>' : 'Play the full war<small>' + SEATS.with() + '</small>', done ? FG.start : full); add('shortB', 'Short war', short).title = 'Our own start in the middle of the war';
   var sv = ls('gw-save'), at = sv && sv.G && !sv.G.win && sv.G.first && sv.G.first.stage; if (at) { sb.innerHTML = 'Go on: first game<small>Stage ' + at + ' of ' + FG.STAGES + ': ' + FG.name(at, sv.side) + '</small>'; sb.onclick = startMain = resumeGame; document.getElementById('contRow').style.display = 'none'; add('fullB', 'Play the full war<small>' + SEATS.with() + '</small>', full); add('againB', 'First game again', FG.start); } else if (document.getElementById('againB')) document.getElementById('againB').remove();
   var on = SEATS.words(); add('boxB', 'Players and boxes' + (on ? '<small>' + on + '</small>' : ''), SEATS.open);
@@ -17006,7 +17109,7 @@ FG.vp = function () {
     var held = function (sd) { return FG.held(sd) || 'none taken'; };
     var rows = [li('The relic\'s road', Math.max(0, t.w), t.n, 'The Empire wins at the Furnace.', w === 'kiln'), li('Corruption', G.F.taint, TAINT_MAX, 'The Night Court wins at ' + TAINT_MAX + '.', /taint|joke/.test(w)), li((D ? 'Your' : 'His') + ' city points', vpOf(G, 'D'), VPWIN.D, held('D'), w === 'vp' && G.win.side === 'D'), li((D ? 'His' : 'Your') + ' city points', vpOf(G, 'G'), VPWIN.G, held('G'), w === 'vp' && G.win.side === 'G')];
     at.insertAdjacentHTML('afterbegin', '<div id="stEnd"><h4>Stage ' + FG.STAGES + ' of ' + FG.STAGES + ': how it ended</h4><ul>' + rows.join('') + '</ul></div>');
-    row.querySelectorAll('.pri').forEach(function (b) { b.classList.remove('pri'); }); var b = document.createElement('button'); b.type = 'button'; b.className = 'btn big pri'; b.id = 'stFull'; b.textContent = 'Play the full war'; b.onclick = function () { startWar(null); }; document.getElementById('stEnd').appendChild(b); return r;
+    row.querySelectorAll('.pri').forEach(function (b) { b.classList.remove('pri'); }); var b = document.createElement('button'); b.type = 'button'; b.className = 'btn big pri'; b.id = 'stFull'; b.textContent = 'Play the full war'; b.onclick = function () { startWar(null); }; document.getElementById('stEnd').prepend(b); return r;
   };
 })();
 

@@ -86,7 +86,7 @@
       { kind: 'text', sel: '#fgt', re: /take one column/, name: 'the first rule' },
       { kind: 'visible', sel: '#fgt', name: 'the strip' },
       { kind: 'play', name: 'four turns bring stage 2 with the five animals', snap: function () { return UI.cfg.fg.st; },
-        steps: [{ sel: function () { var n = 0; while (G.seats[0].done < 4 && n++ < 80) WM.apply(G, WM.AI.choose(G, G.cur ? 'gentle' : 'easy')); while (G.cur !== 0 && n++ < 99) WM.apply(G, WM.AI.choose(G, 'gentle')); step(); return document.querySelector('#goalGo'); }, after: 400 }],
+        steps: [{ sel: function () { var n = 0; while (G.seats[0].done < 4 && n++ < 80) WM.apply(G, WM.AI.choose(G, G.cur ? 'gentle' : 'easy')); while (G.cur !== 0 && n++ < 99) WM.apply(G, WM.AI.choose(G, 'gentle')); step(); return document.querySelector('#fgNext'); }, after: 400 }, { sel: '#goalGo', after: 300 }],
         verify: function (a, b) { return a === 1 && b === 2 || 'stage ' + a + ' -> ' + b; } }
     ]
   });

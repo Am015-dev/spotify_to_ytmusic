@@ -3,25 +3,26 @@
 const CC_ENGINE = (() => {
 const D = typeof CC_DATA !== 'undefined' ? CC_DATA : require('./data.js');
 const DR = [-1, 0, 1, 0], DC = [0, 1, 0, -1], EL = ['coal', 'cam', 'spark', 'steel'], COL = { coal: 'R', cam: 'G', spark: 'Y', steel: 'B' }, SIDE = { N: 0, E: 1, S: 2, W: 3 };
-const END = { end: 1 }, BOOM = { boom: 1 };
-let LOG = null, CUR = null;
+const END = { end: 1 }, BOOM = { boom: 1 }, PEEK = { peek: 'dice' }, PEEK_CARD = { peek: 'card' };
+let LOG = null, CUR = null, SRC = null;   // SRC: the table whose copy goes on every event (snap games and rehearsals only)
 const mark = (G, seg, i) => { if (CUR) CUR.mark = { seg, i, G: clone(G), at: CUR.ans.length }; };
 const FIXED = ['cell', 'spike', 'gate', 'school'];
 function clone(G) { const H = {}; for (const k in G) H[k] = FIXED.includes(k) || typeof G[k] !== 'object' || G[k] === null ? G[k] : copy(G[k]); return H; }
 function copy(x) { if (typeof x !== 'object' || x === null) return x; if (Array.isArray(x)) { if (typeof x[0] !== 'object') return x.slice(); const a = new Array(x.length); for (let i = 0; i < a.length; i++) a[i] = copy(x[i]); return a; } const o = {}; for (const k in x) { const v = x[k]; o[k] = typeof v === 'object' && v !== null ? copy(v) : v; } return o; }
-const ev = (e, o) => { if (LOG) LOG.push({ e, ...o }); };
+const ev = (e, o) => { if (LOG) { const x = { e, ...o }; if (SRC) x.G = clone(SRC); LOG.push(x); } };
 const K = (r, c) => r + ',' + c, RC = k => { const i = k.indexOf(','); return [+k.slice(0, i), +k.slice(i + 1)]; };
 const cheb = (a, b, c, d) => Math.max(Math.abs(a - c), Math.abs(b - d));
 
 // ---------- chance ----------
 function rnd(G) { let t = G.rng = (G.rng + 0x6D2B79F5) | 0; t = Math.imul(t ^ t >>> 15, 1 | t); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
 const ri = (G, n) => Math.floor(rnd(G) * n);
-function shuffle(G, a) { for (let i = a.length - 1; i > 0; i--) { const j = ri(G, i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// G.rehearse (set only on the private copy of a rehearsal) makes the dice and the hidden cards stop the rehearsal before anything changes
+function shuffle(G, a) { if (G.rehearse) throw PEEK_CARD; for (let i = a.length - 1; i > 0; i--) { const j = ri(G, i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const FORCE = {};   // tests only: FORCE.rune = ['R'], FORCE.num = [3]
-function rune(G, who, why) { const c = FORCE.rune && FORCE.rune.length ? FORCE.rune.shift() : 'RGYB'[Math.floor(ri(G, 12) / 3)]; ev('rune', { who, c, why }); return c; }
-function num(G, who, why) { const n = FORCE.num && FORCE.num.length ? FORCE.num.shift() : 1 + ri(G, 6); ev('num', { who, n, why }); return n; }
+function rune(G, who, why) { if (G.rehearse) throw PEEK; const c = FORCE.rune && FORCE.rune.length ? FORCE.rune.shift() : 'RGYB'[Math.floor(ri(G, 12) / 3)]; ev('rune', { who, c, why }); return c; }
+function num(G, who, why) { if (G.rehearse) throw PEEK; const n = FORCE.num && FORCE.num.length ? FORCE.num.shift() : 1 + ri(G, 6); ev('num', { who, n, why }); return n; }
 const dirOf = (G, c) => G.compass.indexOf(c);
-function draw(G, a, b, n) { const L = []; while (n-- > 0) { if (!G[a].length) { if (!G[b].length) break; G[a] = shuffle(G, G[b]); G[b] = []; ev('reshuffle', { what: a }); } L.push(G[a].pop()); } return L; }
+function draw(G, a, b, n) { if (G.rehearse) throw PEEK_CARD; const L = []; while (n-- > 0) { if (!G[a].length) { if (!G[b].length) break; G[a] = shuffle(G, G[b]); G[b] = []; ev('reshuffle', { what: a }); } L.push(G[a].pop()); } return L; }
 
 // ---------- the board ----------
 function board(m) {
@@ -703,11 +704,12 @@ function* main(G) {
 }
 
 // ---------- a game ----------
-function run(g, a) { const p = LOG, q = CUR; LOG = g.log; CUR = g; try { const x = a === undefined ? g.gen.next() : g.gen.next(a); g.q = x.done ? null : x.value; } finally { LOG = p; CUR = q; } return g; }
+function run(g, a) { const p = LOG, q = CUR, s = SRC; LOG = g.log; CUR = g; SRC = g.snap ? g.G : null; try { const x = a === undefined ? g.gen.next() : g.gen.next(a); g.q = x.done ? null : x.value; } finally { LOG = p; CUR = q; SRC = s; } return g; }
+// snap: every event also carries G, a copy of the table at that moment. Not part of the save.
 function newGame(o) {
-  o = { mission: 1, level: 'normal', cadets: ['okko', 'dorrit', 'fenja', 'wexley'], seed: 1, ...o };
+  const { snap, ...rest } = o; o = { mission: 1, level: 'normal', cadets: ['okko', 'dorrit', 'fenja', 'wexley'], seed: 1, ...rest };
   if (o.cadets.length < 2 || o.cadets.length > 4 || new Set(o.cadets).size !== o.cadets.length) throw new Error('2 to 4 different cadets');
-  const g = { opt: o, G: init(o), ans: [], log: [], q: null }; g.gen = main(g.G); return run(g);
+  const g = { opt: o, G: init(o), ans: [], log: [], q: null, snap: !!snap }; g.gen = main(g.G); return run(g);
 }
 function answer(g, a) {
   if (!g.q) throw new Error('the game is over'); if (!(a >= 0 && a < g.q.opts.length && a % 1 === 0) && !(a === -1 && g.q.timed)) throw new Error('no such answer: ' + a);
@@ -715,13 +717,24 @@ function answer(g, a) {
 }
 const timeUp = g => g.q && g.q.k === 'pick' && g.q.timed ? answer(g, -1) : [];
 const save = g => JSON.stringify({ opt: g.opt, ans: g.ans });
-const load = s => { const x = typeof s === 'string' ? JSON.parse(s) : s, g = newGame(x.opt); x.ans.forEach(a => answer(g, a)); return g; };
+// load(s, {snap: 1}): replays without snapshots, then the events from here on carry them
+const load = (s, o) => { const x = typeof s === 'string' ? JSON.parse(s) : s, g = newGame(x.opt); x.ans.forEach(a => answer(g, a)); if (o && o.snap) g.snap = true; return g; };
+// my line from table G for seat i, on a private copy. Stops (how 'dice' or 'card') before any die or hidden card; 'done' at the end; 'end' when the game would be over.
+function rehearse(G, i) { const H = clone(G); H.rehearse = true; return rehearseTurn(H, line(H, i), undefined); }
+function rehearseTurn(H, gen, a) {
+  const o = { q: null, G: H, L: [], how: null, step: b => { if (!o.q) return o; if (!(b >= 0 && b < o.q.opts.length && b % 1 === 0)) throw new Error('no such answer: ' + b); return rehearseTurn(H, gen, b); } };
+  const p = LOG, c = CUR, s = SRC; LOG = o.L; CUR = null; SRC = H;
+  try { const x = gen.next(a); if (x.done) o.how = H.over ? 'end' : 'done'; else o.q = x.value; }
+  catch (e) { if (e === PEEK) o.how = 'dice'; else if (e === PEEK_CARD) o.how = 'card'; else if (e === END) o.how = 'end'; else if (e === BOOM) o.how = 'boom'; else throw e; }
+  finally { LOG = p; CUR = c; SRC = s; }
+  return o;
+}
 // What a player may think through: a copy of the open table with other dice and an unknown order of the decks.
 function dream(G, seed) { const H = clone(G); H.rng = seed | 0; shuffle(H, H.deck); shuffle(H, H.ddeck); shuffle(H, H.bdeck); return H; }
 function think(G, gen, choose, max = 400) { const p = LOG, c = CUR; LOG = null; CUR = null; try { let x = gen.next(), n = 0; while (!x.done) { if (++n > max) return 'long'; x = gen.next(choose(x.value, G)); } return 'done'; } catch (e) { if (e === END) return 'end'; if (e === BOOM) return 'boom'; throw e; } finally { LOG = p; CUR = c; } }
 // tests: play one stretch with a chooser, get the events and how it ended
 function record(gen, choose, G) { const p = LOG, L = LOG = []; try { let x = gen.next(), n = 0; while (!x.done) { if (++n > 500) throw new Error('endless'); x = gen.next(choose(x.value, G)); } return { L, how: 'done' }; } catch (e) { if (e === END) return { L, how: 'end' }; if (e === BOOM) return { L, how: 'boom' }; throw e; } finally { LOG = p; } }
-return { D, record, newGame, answer, timeUp, save, load, clone, shuffle, dream, think, FORCE, DR, DC, COL, K, RC, cheb,
+  return { D, record, newGame, answer, timeUp, save, load, rehearse, clone, shuffle, dream, think, FORCE, DR, DC, COL, K, RC, cheb,
   gen: { line, slots, slotDo, put, scrap, hurt, fault, faultDo, step, walk, doCard, beetles, attack, king, kingDo, slag, draft, programme, usePlan, overdrive, arrive, main, windows, picked, repair },
   see: { cell, solid, suitAt, bombAt, bossAt, shardAt, targets, near, order, putOpts, scrapOpts, has, own, top, whole, el, kingOpen, kingFar, kingCheb, beside, flood, siegeFar, siegeWay, dirOf, gateAt, inZone, superOff, colName }, init };
 })();

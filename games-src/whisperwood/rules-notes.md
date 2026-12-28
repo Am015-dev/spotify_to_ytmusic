@@ -3,7 +3,7 @@ A creature has its lair on exactly one hex of the wood. Every keeper holds one t
 Sources: public rule summary checked against the rule book ("BOOK"), the publisher's one-page sheet for two ("SHEET"). Tiles, clue wording and puzzles are our own work, see the last part.
 
 ## What Play starts
-Plain wood, 3 keepers (you and 2 rivals on Normal), a new puzzle, two opening refusals each, then turn by turn until the lair is found.
+Plain wood, 3 keepers (you and 2 rivals, Easy the first time, then the level chosen last), a new puzzle, two opening refusals each, then turn by turn until the lair is found.
 
 ## Set-up
 1. Six tiles of 18 hexes lie 2 across and 3 down: 108 hexes. Order is free, each tile may be turned half round.
