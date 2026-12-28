@@ -101,15 +101,38 @@ def strap(name,bone,pts,w,t,mat='leather',mirror=False,side=None):
         for i in range(len(P)):d=nrm(P[min(i+1,len(P)-1)]-P[max(i-1,0)]);c=A([.0,P[i][1],0]);u=nrm(P[i]-c);u=nrm(u-d*(u@d));r.append(ring(P[i],u,np.cross(d,u),t,t,w,6,3))
         B.loft(r,one(bone),name,mat,mirror)
     return f
+def ringband(name,y,h,k,mat='leather',x=0):   # a band round the head
+    def f(B,o,H,hs,one):B.loft([ring(H([.010+x,y+dy,0]),X_,Z_,.090*q*hs,.111*q*hs,.079*q*hs,18,2.2) for dy,q in((-h,k*.985),(-h*.8,k),(h*.8,k),(h,k*.985))],one(HD),name,mat,cap=(0,0))
+    return f
+def cowl(y,rx,rz):return lambda B,o,H,hs,one:cw(B,o,y,rx,rz)
+def cap_(B,o,H,hs,one):   # a peaked cap
+    B.loft([ring(H([x,y,0]),X_,Z_,f*hs,b*hs,z*hs,20,2.25) for y,x,f,b,z in((1.700,.0,.096,.114,.084),(1.712,.0,.100,.117,.087),(1.745,-.002,.100,.116,.088),(1.775,-.006,.092,.106,.082),(1.797,-.010,.070,.082,.066),(1.806,-.012,.034,.042,.034))],one(HD),'cap','cloth',cap=(0,1))
+    n=11;top=[];bot=[]
+    for r in(0,.45,.8,1.):
+        g=[];b=[]
+        for i in range(n):t=(i/(n-1)-.5)*2.1;x=np.cos(t);z=np.sin(t);p=H([.080*x+.012+r*.088*max(.12,x**.8),1.712-.016*r-.020*z*z-.012*r*z*z,z*(.084+.004*r)]);g.append(p+A([0,.006,0]));b.append(p-A([0,.006,0]))
+        top.append(g);bot.append(b)
+    B.loft([bot[0],*bot[1:],*top[::-1]],one(HD),'brim','cloth',cap=(0,0),closed=False)
+def blob(name,bone,c,r,mat='hard',mirror=False,n=10,e=2.2):
+    def f(B,o,H,hs,one):
+        q=A(c,float);B.loft([ring(q+Y_*r[1]*np.sin(t),X_,Z_,r[0]*np.cos(t)+.002,r[0]*np.cos(t)+.002,r[2]*np.cos(t)+.002,n,e) for t in(-1.35,-.9,-.35,.35,.9,1.35)],one(bone),name,mat,mirror)
+    return f
+def limbband(name,bone,t0,t1,r,mat='leather',mirror=True):   # a band or guard round the sleeve, metres from the shoulder
+    def f(B,o,H,hs,one):
+        R=B.R;a=R['a'];Zl=nrm(np.cross(a,X_));B.loft([ring(R['S']+a*t,X_,Zl,r*k,r*k,r*k,12,2.6) for t,k in((t0,.94),(t0+.006,1),(t1-.006,1),(t1,.94))],one(bone),name,mat,mirror,cap=(0,0))
+    return f
+def kpx(V,T):return V
 # ---------- paint: every triangle takes the piece of his drawing it covers
 LIMB={'leg','shaft','arm'}
 FR_BACK={'trunk','hood','pelvis','collar','cowl'}
 def paint(B,V,o):
     v=B.v;t=B.t;own=V.skin(v);cand=[V.px(own),V.px(V.skin(v,True))];Q=cand[0][t];z,idn,_=raster(Q*A([2,2,1]),V.w*2,V.h*2);Np=np.cross(own[t[:,1]]-own[t[:,0]],own[t[:,2]]-own[t[:,0]]);face=[None,None];vis=[]
-    al=np.asarray(V.im.getchannel('A')).astype(float)/255;cover=idn>=0;m2=np.asarray(V.im.getchannel('A').resize((V.w*2,V.h*2),2))>110;skip=o.get('skip');iou=(cover&m2).sum()/(cover|m2).sum()
+    al=np.asarray(V.im.getchannel('A')).astype(float)/255;cover=idn>=0;m2=np.asarray(V.im.getchannel('A').resize((V.w*2,V.h*2),2))>110;skip=o.get('skip');hid=np.isin(np.array(B.names)[B.part],o.get('hidden',[]));cv=raster((Q*A([2,2,1]))[~hid],V.w*2,V.h*2)[1]>=0;iou=(cv&m2).sum()/(cv|m2).sum()
     for k,P in enumerate(cand):
         q=P[t];c=q.mean(1);W=(own if k==0 else V.skin(v,True))[t];n=np.cross(W[:,1]-W[:,0],W[:,2]-W[:,0])*(1 if k==0 else -1);n/=np.linalg.norm(n,axis=1)[:,None]+1e-12;vd=A([0,np.sin(V.p),np.cos(V.p)]);f=n@vd;xi=np.clip((c[:,0]*2).astype(int),0,V.w*2-1);yi=np.clip((c[:,1]*2).astype(int),0,V.h*2-1);vz=(c[:,2]>z[yi,xi]-.022);vis.append((f,vz))
     S=np.where(vis[0][1],vis[0][0],-1);M=np.where(vis[1][1],vis[1][0],-1);use=np.where((S>.30)&(S>=M-.35),0,np.where(M>.30,1,2));nm=np.array(B.names)[B.part];ctr=v[:,:3][t].mean(1)
+    if 'hood' in B.names:
+        I=(nm=='head')&((np.abs(ctr[:,2])>.050)|(ctr[:,0]<.045))&(ctr[:,1]>1.56);o.setdefault('dark',I)
     force=o.get('from',{})
     for k in force:use[nm==k]=force[k]
     uv=np.zeros((len(t),3,2))
@@ -132,6 +155,10 @@ def paint(B,V,o):
             q=V.px(V.skin(P,k==1))
         else:q=V.px(V.skin(P,k==1))
         uv[i]=q[:,:2]
+    for part,(x0,y0,x1,y1) in o.get('rect',{}).items():   # things he hides in this frame take a piece of cloth of the same kind
+        I=np.where(np.char.startswith(nm.astype(str),part))[0]
+        if len(I):
+            q=v[:,:3][t[I]];lo,hi=q.reshape(-1,3).min(0),q.reshape(-1,3).max(0);n=np.abs(np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0]));ax=np.where(n[:,0]>n[:,2],2,0);h=np.stack([(q[i,:,a]-lo[a])/(hi[a]-lo[a]+1e-6) for i,a in enumerate(ax)]);w=(hi[1]-q[:,:,1])/(hi[1]-lo[1]+1e-6);uv[I]=np.stack([x0+(x1-x0)*h,y0+(y1-y0)*w],2);use[I]=3
     # keep off his black outer line: draw towards the middle of the limb
     for part in set(nm):
         I=nm==part
@@ -143,6 +170,7 @@ def paint(B,V,o):
                 for _ in range(3):
                     e=EDGE(V,q);q=q+e
                 uv[J_]=q.reshape(-1,3,2)
+    if 'dark' in o:uv[o['dark']]=A(o.get('darkpx',(74,86)))
     return uv,use,iou,cover,m2
 _EC={}
 def EDGE(V,q):   # a step away from the edge of his figure, where a point lies outside or on the outer line (2.2 px)
