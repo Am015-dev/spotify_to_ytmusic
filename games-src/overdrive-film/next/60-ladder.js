@@ -240,7 +240,7 @@ const LAD_POST = {
   half: LAD_fs(`varying vec2 vUv; uniform sampler2D tD; uniform mat4 uInv,uCam; uniform vec2 uPrj,px; uniform vec3 uSunV,uSun; uniform float uStep,uT,uGround;
 float H(vec2 p){p=fract(p*vec2(.1031,.1030)+.013);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7+p.y);}
 float N(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+vec2(1,1)),f.x),f.y);}
-vec3 P(vec2 uv){vec4 q=uInv*vec4(vec3(uv,texture2D(tD,uv).r)*2.-1.,1.);return q.xyz/q.w;}
+vec3 P(vec2 uv){vec4 q=uInv*vec4(vec3(uv,texture2DLodEXT(tD,uv,0.).r)*2.-1.,1.);return q.xyz/q.w;}
 void main(){ vec3 p=P(vUv); float z=-p.z,ao=1.,ray=0.,dust=0.,j=(mod((mod(floor(gl_FragCoord.x),4.)+4.*mod(floor(gl_FragCoord.y),4.))*7.,16.)+.5)/16.;   // sixteen places in a square of four: the blur below takes them out again
   if(z<95.){ 
 #if TAPS > 5
@@ -252,7 +252,7 @@ void main(){ vec3 p=P(vUv); float z=-p.z,ao=1.,ray=0.,dust=0.,j=(mod((mod(floor(
     for(int i=0;i<TAPS;i++){ float k=(float(i)+.5+j*.5)/float(TAPS),g=(float(i)*2.4+j*6.283); float R=mix(.25,2.6,k*k); vec2 s=vec2(cos(g),sin(g))*min(R/z*uPrj*.5,vec2(.16)); vec3 v=P(vUv+s)-p; float l=length(v); o+=max(0.,dot(n,v)/(l+.05)-.08)*smoothstep(4.,1.2,l); }
     ao=1.-min(1.,o/float(TAPS)*5.2)*smoothstep(95.,50.,z); }
   if(uStep>3.5){ vec3 w=(uCam*vec4(p,1.)).xyz,e=uCam[3].xyz,v=w-e; float L=min(length(v),95.); v=normalize(v); vec3 A=normalize(cross(uSun,vec3(0.,1.,0.))),B=cross(A,uSun);
-    if(uSunV.z<0.){ vec2 s=uSunV.xy/-uSunV.z*uPrj*.5+.5,q=(s-vUv); q*=min(1.,.75/max(length(q),1e-4)); float m=0.; for(int i=0;i<RAYS;i++){ float k=(float(i)+j)/float(RAYS); vec2 t=vUv+q*k; m+=step(.99995,texture2D(tD,clamp(t,0.,1.)).r)*(1.-k*.6); } ray=m/float(RAYS)*pow(max(dot(v,uSun),0.),3.); }
+    if(uSunV.z<0.){ vec2 s=uSunV.xy/-uSunV.z*uPrj*.5+.5,q=(s-vUv); q*=min(1.,.75/max(length(q),1e-4)); float m=0.; for(int i=0;i<RAYS;i++){ float k=(float(i)+j)/float(RAYS); vec2 t=vUv+q*k; m+=step(.99995,texture2DLodEXT(tD,clamp(t,0.,1.),0.).r)*(1.-k*.6); } ray=m/float(RAYS)*pow(max(dot(v,uSun),0.),3.); }
     for(int i=0;i<DUST;i++){ float t=L*(float(i)+j)/float(DUST); vec3 q=e+v*t; vec2 b=vec2(dot(q,A),dot(q,B)); dust+=smoothstep(26.,2.,q.y-uGround)*smoothstep(.53,.62,BEAM)*smoothstep(13.,36.,t); } dust*=(.25+.75*L/95.)/float(DUST)*(.8+1.4*pow(max(dot(v,uSun),0.),2.)); }   // the pattern lies across the sunlight, so it stands in the air as beams
   gl_FragColor=vec4(ao,ray,dust,1.); }`, ['tD', 'uInv', 'uCam', 'uPrj', 'px', 'uSunV', 'uSun', 'uStep', 'uT', 'uGround']),
   full: LAD_fs(`varying vec2 vUv; uniform sampler2D tH; uniform vec2 px; uniform vec3 uC; uniform float uStep,uK;
