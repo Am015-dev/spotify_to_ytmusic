@@ -1,5 +1,5 @@
 # Playbook: film look (owner, 28 Dec: "try more advanced graphics 3d"; second version, rebuilt from the code of his example)
-Example: github.com/ezjones/cab-9-chase (MIT), a taxi chase through neon rain, 37.5 s of film. Its README, prompts and all 2,200 lines were read on 28 Dec. **No Blender, no models, no textures, no engine: all is code.**
+Example: github.com/ezjones/cab-9-chase (MIT), a taxi chase through neon rain, 37.5 s of film. Read on 28 Dec: README and prompts, movement, materials, light and finishing; NOT read: how the houses and cars are modelled (`city.cpp`, `vehicles.cpp`, `mesh.cpp`), most of `scene.cpp`, `gpu.cpp`. **No Blender, no models, no textures, no engine: all is code.**
 Numbers below are the example's own, as a starting point. Ours come after the trials (`redline-rally/film-code/`, `redline-rally/film/`, `crumb-robbery/film/`). How to build: `briefs/film-look.md`.
 
 ## 1. The ten things that make it good
