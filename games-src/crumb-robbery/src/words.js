@@ -11,21 +11,21 @@ const SAY = (() => {
     const e = L[0], B = L.map(x => x.b), i = e.b;
     switch (e.e) {
       case 'step': return me(i) ? `Your card: ${ACT[e.k].name}!` : `${n(i)}: ${ACT[e.k].name}.`;
-      case 'dash': return `${n(i)} ${v(i, 'run')} ${e.roof ? 'over the roofs ' : ''}to ${car(e.to)}.`;
+      case 'dash': return `${n(i)} ${v(i, 'run')} to ${e.roof ? 'the roof of ' : ''}${car(e.to)}.`;
       case 'climb': return e.roof ? `${n(i)} ${v(i, 'climb')} onto the roof of ${car(e.car)}.` : `${n(i)} ${v(i, 'climb')} down into ${car(e.car)}.`;
       case 'flee': return `The Inspector! ${list(B)} ${pl(B, 'flee', 'flees')} to the roof.`;
       case 'ticket': return e.why === 'met the Inspector' ? `${list(B)} ${pl(B, 'get', 'gets')} a ticket: one useless card.` : `${list(B)} ${pl(B, 'get', 'gets')} a ticket: ${e.why.replace('the Inspector\'s', 'his')}.`;
       case 'noticket': return 'Not enough tickets left, so nobody gets one.';
       case 'grab': return `${n(i)} ${v(i, 'grab')} ${LOOT[e.k]}.`;
       case 'pop': return `Pop! ${n(i)} ${v(i, 'hit')} ${o(e.at)}: a cork in ${me(e.at) ? 'your' : 'their'} cards.`;
-      case 'shove': return `${n(i)} ${v(i, 'shove')} ${o(e.at)} over to ${car(e.to)}.`;
+      case 'shove': return `${n(i)} ${v(i, 'shove')} ${o(e.at)} over to ${V.b[e.at].roof ? 'the roof of ' : ''}${car(e.to)}.`;
       case 'drop': return `${n(i)} ${v(i, 'drop')} ${LOOT[e.k]}.`;
       case 'nodrop': return `${n(i)} ${v(i, 'have', 'has')} no loot to drop.`;
       case 'snatch': return `Quick paws: ${o(i)} ${v(i, 'keep')} the bag from ${o(e.from)}.`;
       case 'stay': return /is there/.test(e.why) ? '' : `${list(B)} ${pl(B, 'stay', 'stays')}: the train ends here.`;
       case 'slide': return e.why === 'shoved' ? '' : e.why === 'Kickback' ? `Kickback! ${n(i)} ${v(i, 'slide')} to ${car(e.to)}.` : e.why === 'branch' ? `${list(B)} ${pl(B, 'are', 'is')} swept to the last roof.` : `${list(B)} ${pl(B, 'slide', 'slides')} one car towards the engine.`;
       case 'inspector': return e.b === undefined ? `The Inspector walks to ${car(e.to)}.` : `${n(i)} ${v(i, 'whistle')}: the Inspector goes to ${car(e.to)}.`;
-      case 'spared': return 'Dimple is spared: somebody else is in reach.';
+      case 'spared': return 'Dimple\'s gift: you must pick somebody else in reach.';
       case 'nothing': return e.k ? NONE[e.k](i, e.why) : e.b !== undefined ? `Nothing for ${o(i)}: ${e.why}.` : `Nothing happens: ${e.why}.`;
       case 'event': return `${EVENT[e.id]}!`;
       case 'tin': return 'The second Cake Tin lands in the Inspector\'s car.';
