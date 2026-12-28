@@ -511,3 +511,8 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .plbl .laps { display: block; font-style: normal; font-size: calc(14px * var(--tz, 1)); line-height: 1; margin-top: 1px; }
 .askc.pairc { display: inline-flex; gap: 2px; }
 .plaque:has(.laps) { gap: 1px; }
+
+/* first game: the stage name sits on the Stars strip, one bar */
+.starboard.fbar{flex-wrap:wrap;align-content:center;row-gap:0}.starboard .fstg{flex:0 0 100%;text-align:center;font-style:normal;font-weight:700;font-size:13px;line-height:15px}
+@media (min-width:760px){.starboard.fbar{flex-wrap:nowrap}.starboard .fstg{flex:0 1 auto;font-size:15px;margin-right:10px}}
+#bd :is(.rec,.favor,.stone,.eternal,.card[data-what="bonus"],.lastlight).aim { box-shadow: 0 0 0 3px #ffd35a, 0 0 14px #ffd35a; }
