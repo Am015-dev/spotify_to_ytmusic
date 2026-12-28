@@ -28,10 +28,10 @@ def tin(atlas):
     met = g.math('MAXIMUM', mr, g.math('MULTIPLY', chip, .8)); r = g.math('ADD', g.math('MULTIPLY', ro, .62), g.ramp(big, .3, .8, .0, .16)); dent = g.noise(k=3.1, d=2); h = g.math('SUBTRACT', g.math('MULTIPLY', dent, 1.6), g.math('MULTIPLY', chip, .25))
     return g.done(g.bsdf(col, r, met, g.bump(h, .5, .05, g.X('ShaderNodeBevel', {'Radius': .014}, samples=2)), Coat_Weight=.55, Coat_Roughness=.13))
 @M.memo
-def dust(a='#8f86a4', b='#544c6a'):
+def dust(a='#6f6686', b='#38304c'):
     """moon dust: flocked, a little glitter"""
-    g = M.G('moon'); n = g.noise(k=1.1, d=7, rough=.62); f = g.noise(k=34, d=5, rough=.7); c = g.mix(g.ramp(n, .36, .64), tuple(lin(b)), tuple(lin(a))); c = g.mix(g.ramp(f, .35, .7, 0, .5), c, tuple(lin(a) * 1.25)); c = g.mix(g.ramp(g.ao(.5), .1, .85), tuple(lin(b) * .22), c)
-    return g.done(g.bsdf(c, .92, 0., g.bump(g.math('ADD', f, g.math('MULTIPLY', n, 1.4)), .55, .035), Sheen_Weight=.25))
+    g = M.G('moon'); n = g.noise(k=1.1, d=7, rough=.62); f = g.noise(k=34, d=5, rough=.7); c = g.mix(g.ramp(n, .36, .64), tuple(lin(b)), tuple(lin(a))); c = g.mix(g.ramp(f, .35, .7, 0, .5), c, tuple(lin(a) * 1.2)); c = g.mix(g.ramp(g.geo.outputs['Pointiness'], .505, .55, 0, .5), c, tuple(lin(a) * 1.5)); c = g.mix(g.ramp(g.geo.outputs['Pointiness'], .495, .45, 0, .7), c, tuple(lin(b) * .5)); c = g.mix(g.ramp(g.ao(.5), .1, .85), tuple(lin(b) * .22), c)
+    return g.done(g.bsdf(c, .92, 0., g.bump(g.math('ADD', f, g.math('MULTIPLY', n, 2.4)), .8, .05), Sheen_Weight=.25))
 @M.memo
 def shellglass():
     g = M.G('shell'); return g.done(g.X('ShaderNodeBsdfRefraction', {0: (.985, .995, 1.), 1: 0., 'IOR': 1.45}))
@@ -71,9 +71,9 @@ def globe(s):
             a = i * math.tau / n; r = j / 60; x, z = 0., 0.
             for _ in range(6): y = ground(x, z); q = math.sqrt(max(.1, 2.93 ** 2 - y * y)) * r; x, z = q * math.cos(a), q * math.sin(a)
             v.append((x, ground(x, z), z))
-    v = np.array(v); h = .035 * fbm(v * 1.4, 4) + .02 * fbm(v * 5 + 9, 3)
+    v = np.array(v); h = .07 * fbm(v * 1.4, 4) + .035 * fbm(v * 5 + 9, 3)
     for cx, cz, r in ((-1.9, .5, .30), (.35, 1.75, .26), (2.15, .25, .24), (-.75, -2.2, .34), (1.25, -1.6, .3), (-2.2, -.9, .2), (-1.0, 1.9, .16), (1.7, 1.4, .15), (.1, -.7, .2)):
-        d = np.hypot(v[:, 0] - cx, v[:, 2] - cz) / r; h += np.where(d < 1, -.10 * r / .3 * (1 - d ** 2.5), 0) + .055 * r / .3 * np.exp(-((d - 1.08) / .22) ** 2)
+        d = np.hypot(v[:, 0] - cx, v[:, 2] - cz) / r; h += np.where(d < 1, -.15 * r / .3 * (1 - d ** 2.5), 0) + .075 * r / .3 * np.exp(-((d - 1.08) / .22) ** 2)
     v[:, 1] += h; f = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(60) for i in range(n)]
     k = Kit(); k.raw(v, [q[::-1] for q in f], dust())
     for i in range(46):   # pebbles, more at the edge where nobody stands
@@ -90,7 +90,7 @@ def globe(s):
     k = Kit(); k.lathe(0, 0, 0, prof(3.) + prof(2.93)[::-1], shellglass(), n=128); s.shell = k.obj('shell'); k = Kit(); k.lathe(0, 0, 0, prof(3.004), mirror(), n=128); s.skin = k.obj('skin')
     for o in (s.shell, s.skin): o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
     # base: red lacquered ring with brass pins, turned brass foot, worn
-    red = M.paint('#650e0a', .2, 1.1, .25, .25); br = turned(); dk = turned('#8a5c22', .3); k = Kit(); t = lambda q, m, n=160: k.lathe(0, 0, 0, q, m, n=n)
+    red = M.paint('#420503', .16, 1.1, .2, .2); br = turned(); dk = turned('#8a5c22', .3); k = Kit(); t = lambda q, m, n=160: k.lathe(0, 0, 0, q, m, n=n)
     t([(2.50, -1.80), (2.72, -1.84), (2.86, -1.80), (2.93, -1.70), (2.94, -1.56), (2.88, -1.44), (2.76, -1.38), (2.62, -1.40), (2.58, -1.52)], red)
     t([(2.60, -2.02), (2.80, -2.01), (2.86, -1.96), (2.86, -1.88), (2.78, -1.82), (2.5, -1.80)], br); t([(2.56, -2.16), (2.60, -2.10), (2.56, -2.02)], dk)
     t([(3.08, -3.238), (3.02, -3.112), (2.86, -2.958), (2.70, -2.748), (2.60, -2.538), (2.55, -2.342), (2.56, -2.16)], br); t([(3.10, DESK), (3.28, DESK + .02), (3.32, -3.36), (3.30, -3.28), (3.20, -3.235), (3.04, -3.23)], dk)
@@ -103,8 +103,7 @@ def plate(s, font):
     b(0, H / 2 - .20, 0, W, .40, .14, br); b(0, -H / 2 + .09, 0, W, .18, .14, br); [b(q * (W / 2 - .27), -.11, 0, .54, H - .56, .139, br) for q in (-1, 1)]; b(0, -.11, -.05, W - .9, H - .5, .02, dk)
     for q in (-1, 1):
         for r in (-1, 1): k.raw(*K._ico(3), M.brass('#8e6527', .3), s.plate_m @ K.mat4((q * (W / 2 - .13), r * (H / 2 - .13), .07), s=(.062, .062, .035))); k.raw(*K._box(.09, .014, .02, .002), dk, s.plate_m @ K.mat4((q * (W / 2 - .13), r * (H / 2 - .13), .10), (0, 0, q * .5 + r * .3)), False)
-    b(0, H / 2 - .39, .06, W - 1.06, .035, .06, dk); s.dig = [(q * .345, -.11) for q in (-1, 1)]; s.plate = k.obj('plate'); m = s.plate_m; ink = M.G('ink'); im = ink.done(ink.bsdf((.012, .007, .005), .8))
-    o = text('STILL WITH US', m @ Vector((0, H / 2 - .20, .072)), .315, im, font, (tilt, 0, 0), .004)
+    b(0, H / 2 - .39, .06, W - 1.06, .035, .06, dk); s.dig = [(q * .345, -.11) for q in (-1, 1)]; s.plate = k.obj('plate'); m = s.plate_m
 def digit(s, i, n, font):   # one leaf pair of the counter with its number
     x, y = s.dig[i]; k = Kit(); lf = M.paint('#1d1b20', .42, .35, .5, .2); q = lambda yy, h: k.raw(*K._box(.66, h, .05, .02), lf, s.plate_m @ K.mat4((x, y + yy, .0)), False); q(.262, .505); q(-.262, .505)
     for e in (-1, 1): k.raw(*K._box(.03, .12, .07, .005), M.brass('#8e6527', .3), s.plate_m @ K.mat4((x + e * .325, y, .01)), False)
