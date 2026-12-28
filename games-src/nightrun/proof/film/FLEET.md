@@ -26,13 +26,13 @@ Order = when a player meets them (story stage). "Model" = drawn by code in the f
 | `carrier`, `zdrn` | 19 | ship-ecarrier (own tint), ship-ezdrone | yes | fleet-5 (warmer paint), fleet-6 |
 | `minelayer` | 22 | ship-eminelayer | yes | fleet-6 |
 | `ecruiser` | 22 | ship-ecruiser | yes, its three guns where the game fires from | fleet-6 |
-| boss `tresor-wart` | 5 | spr-boss-tresor-wart | open | |
-| boss `sek-adler` | 8 | spr-boss-sek-adler | open | |
-| boss `bruecken-waechter` | 13 | spr-boss-bruecken-waechter | open | |
-| boss `flusskrake` | 16 | spr-boss-flusskrake | open | |
-| boss `schranken-wart` | 21 | spr-boss-schranken-wart | open | |
-| boss `zentral-ice` | 24 | spr-boss-zentral-ice | open | |
-| boss `messe-waechter` | 29 | spr-boss-messe-waechter | open | |
-| boss `kronos` | 32 | spr-boss-kronos | open | |
-| boss `hoplite` | 37 | spr-boss-hoplite | open | |
-| boss `talos` | 40 | spr-boss-talos | open | |
+| boss `tresor-wart` | 5 | spr-boss-tresor-wart | at work: BOSS-A | |
+| boss `sek-adler` | 8 | spr-boss-sek-adler | at work: BOSS-A | |
+| boss `bruecken-waechter` | 13 | spr-boss-bruecken-waechter | at work: BOSS-A | |
+| boss `flusskrake` | 16 | spr-boss-flusskrake | at work: BOSS-A | |
+| boss `schranken-wart` | 21 | spr-boss-schranken-wart | at work: BOSS-A | |
+| boss `zentral-ice` | 24 | spr-boss-zentral-ice | at work: BOSS-B | |
+| boss `messe-waechter` | 29 | spr-boss-messe-waechter | at work: BOSS-B | |
+| boss `kronos` | 32 | spr-boss-kronos | at work: BOSS-B | |
+| boss `hoplite` | 37 | spr-boss-hoplite | at work: BOSS-B | |
+| boss `talos` | 40 | spr-boss-talos | at work: BOSS-B | |
