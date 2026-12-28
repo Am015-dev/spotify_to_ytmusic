@@ -39,7 +39,7 @@ function realtimeJob(n){const M=MISSIONS[n];return !!(M.audio||hasRule(n,'timer'
 function startJob(s){if(isClient())return;endLesson();
   lsSet('sf_played',1);s=Object.assign({},s);s.names=(s.names||DEFNAMES).slice();let plan=null;
   if(isHost()){plan=netPlan(s);if(plan.err){NET.err=plan.err;UI.netOpen=true;netRender();return}NET.err='';s.np=plan.np;s.seats=plan.seats;s.names=plan.names;fixSetup(s)}
-  if(!plan&&!s.camp)lsSet('sf_setup',{job:s.job,np:s.np,seats:s.seats,lv:s.lv,chars:s.chars,names:s.names,years:s.years});UI.lastSetup=s.camp?UI.lastSetup:s;
+  if(!plan&&!s.camp)lsSet('sf_setup',{job:s.job,np:s.np,seats:s.seats,lv:s.lv,chars:s.chars,names:s.names,years:s.years,ct:s.ct,cl:s.cl});UI.lastSetup=s.camp?UI.lastSetup:s;
   const seats=s.seats.slice(0,s.np);const chars={};let any=0;for(let i=0;i<s.np;i++)if(s.chars&&s.chars[i]){chars[i]=s.chars[i];any=1}
   UI.rt=realtimeJob(s.job);UI.started=false;clearTimeout(UI.aiT);UI.aiT=null;UI.sel=null;UI.prev=null;UI.holder=-1;UI.offSeat=null;UI.campDone=0;UI.campShown=0;UI.wwk=null;UI.pause=false;
   UI.camp=s.camp||null;UI.brief=(NET.on||isHost()||s.camp)?null:{n:s.job};UI.aiNotBefore=0;UI.lastPrompt=null;
@@ -47,7 +47,7 @@ function startJob(s){if(isClient())return;endLesson();
   if(typeof GXH!=='undefined'){UI.ghost={info:0,turn:0};if(s.camp&&s.camp.hints)GXH.setEnabled(true)}
   const o={np:s.np,mission:s.job,seats,level:s.lv,names:s.names.slice(0,s.np),realtime:UI.rt};if(any){try{const ch=[];for(let i=0;i<s.np;i++)ch[i]=chars[i]||null;o.chars=ch}catch(e){}}
   if(s.captain==null&&s.job===1&&!s.camp&&!NET.on&&seats.indexOf('human')>=0)s.captain=seats.indexOf('human');   // review R1: job 1, you are the foreman: you go first and hold the two labelled stands
-  if(s.captain!=null&&s.captain<s.np)o.captain=s.captain;if(s.seed!=null)o.seed=s.seed;if(s.twist)o.twist=s.twist;if(s.clues)o.clues=s.clues;if(s.fuse)o.fuse=s.fuse;if(s.notYou)o.notYou=1;if(s.lvs)o.lv=s.lvs;if(xOn('x5')&&!s.camp){o.up=1;o.ew=xGet().x5-1}if(s.years&&hasRule(s.job,'hearts'))o.years=s.years;
+  if(s.captain!=null&&s.captain<s.np)o.captain=s.captain;if(s.seed!=null)o.seed=s.seed;if(s.twist)o.twist=s.twist;if(s.clues)o.clues=s.clues;if(s.fuse)o.fuse=s.fuse;if(s.notYou)o.notYou=1;if(s.lvs)o.lv=s.lvs;if(xOn('x5')&&!s.camp){o.up=1;o.ew=xGet().x5-1}if(s.years&&hasRule(s.job,'hearts'))o.years=s.years;if(s.job===CR_JOB)o.crowd={tables:s.ct||3,level:s.cl||1};
   kitReset();UI.started=true;hideStart();NET.starting=true;try{try{newGame(o)}catch(e){try{delete o.chars;newGame(o)}catch(e2){console.error(e2);UI.started=false;showStart();return}}
   if(plan)netBound(plan)}finally{NET.starting=false}
   if(humans().length===1&&!NET.on)UI.holder=humans()[0];

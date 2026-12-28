@@ -38,7 +38,7 @@ RH.crowd={
   nextTurn(){if(!crOf().clear[G.crT])return null;G.tfx.wait=1;G.step='clear';return 'wait'},
   tableClear(){const cr=crOf();if(!cr.clear[G.crT]){cr.clear[G.crT]=1;crSay('clear',`${crT(G.crT)}: every wire is cut.`,'good')}return true},
   dialAdv(r,n,ctx){for(let i=0;i<n;i++){crSay('miss',`${crT(G.crT)}: ${ctx.miss?'a wrong guess':'a lost turn'}. The dial goes on 1.`,'bad');crDial(1)}return true},
-  redHit(r,x){const cr=crOf();cr.red++;cutSlot(x.sl);G.stats.miss++;crSay('red',`${crT(G.crT)} cuts the red wire: explosion ${cr.bang+cr.red}. Play goes on.`,'bad');
+  redHit(r,x){const cr=crOf();cr.red++;G.reds=(G.reds||0)+1;cutSlot(x.sl);G.stats.miss++;crSay('red',`${crT(G.crT)} cuts the red wire: explosion ${cr.bang+cr.red}. Play goes on.`,'bad');
     afterCut({seat:x.seat,v:x.v,n:1,kind:'dual',ok:0});endAction();return true},
   finish(r,v){const cr=crOf(),f=cr.fuse[v];if(!f||f.done)return;
     if(f.t===G.crT){f.done=1;crSay('safe',`${crT(G.crT)} makes fuse ${v} safe. The dial goes back 1.`,'good');crDial(-1)}

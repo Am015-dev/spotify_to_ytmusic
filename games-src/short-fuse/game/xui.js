@@ -1,8 +1,8 @@
 // ===================== xui.js: the add-on boxes on the page (switches, their jobs, their pieces) =====================
-// The extra jobs (67-71) are open in the job list until switched off on the boxes page; the end wires stay off until picked.
+// The extra jobs (67-72) are open in the job list until switched off on the boxes page; the end wires stay off until picked.
 const X_KEY='sf_boxes2';   // a new key: everybody starts with the extra jobs open once, whatever the old default stored
 const xAll=()=>Object.fromEntries(XBOX.filter(b=>b.jobs).map(b=>[b.id,1]));
-function xGet(){if(!UI.x)UI.x=lsGet(X_KEY,null)||Object.assign(xAll(),lsGet('sf_boxes',{}).x5?{x5:lsGet('sf_boxes',{}).x5}:{});return UI.x}
+function xGet(){if(!UI.x){UI.x=lsGet(X_KEY,null)||Object.assign(xAll(),lsGet('sf_boxes',{}).x5?{x5:lsGet('sf_boxes',{}).x5}:{});if(!lsGet('sf_x4',0)){lsSet('sf_x4',1);UI.x.x4=1;lsSet(X_KEY,UI.x)}}return UI.x}   // x4 came later: it is open once for old players too
 function xOn(id){return !!xGet()[id]}
 // a rules page is there while its box is on, or while the job on the table came from it (the upright kit: only as that job was dealt)
 function xBook(id){const g=UI.started&&G&&!G.over&&$('#start').hidden?G:null,b=XBOX.find(q=>q.id===id);return b.lv&&g?!!g.up:xOn(id)||!!g&&b.jobs.includes(g.mission)}
