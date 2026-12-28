@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Rumpus Cup: the clay look</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Grandstander;font-weight:700;src:url(grandstander-700.woff2) format('woff2');font-display:block}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#d98f5a}
+body{font:700 19px/1.25 Grandstander,sans-serif;color:#2b1d1a}
+#film{position:fixed;inset:0;width:100%;height:100%;display:block}
+#glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 38% 34%,rgba(255,214,150,.13),rgba(80,30,40,0) 48%,rgba(52,18,38,.42) 100%)}
+#over,#cut{position:fixed;inset:0}#cut{background:#2b1220;opacity:0;pointer-events:none;transition:opacity .25s}#cut.on{opacity:1}
+#line{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));min-height:66px;display:grid;place-items:center;padding:12px 18px;text-align:center;text-wrap:balance;background:#fbeccb var(--clay) 0 0/420px;border-radius:26px 31px 24px 33px/30px 25px 33px 26px;box-shadow:inset 0 3px 3px #fff8e4,inset 0 -6px 7px -1px #b98f5a99,0 6px 12px #3a142766}
+.card{position:absolute;padding:0 4px 26px;border:0;background:none;color:#2b1d1a;font:inherit;font-size:18px;line-height:1.05;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;touch-action:manipulation}
+.card b{min-height:2.1em;display:grid;place-items:end center}.card span{font-size:14px;margin-top:5px;color:#6b3f2a}
+.card:focus-visible{outline:4px solid #2b1d1a;outline-offset:2px;border-radius:18px}
+.name,.team{position:absolute;transform:translate(-50%,0);text-align:center;font-size:17px;line-height:1.05;width:7.2em;color:#1c2a10}.team{font-size:26px;width:auto;white-space:nowrap}
+@media(min-width:900px){body{font-size:30px}#line{left:50%;right:auto;transform:translateX(-50%);width:min(860px,70vw);bottom:26px;min-height:82px}.card{font-size:42px;padding-bottom:88px}.card span{font-size:24px}.name{font-size:23px}.team{font-size:34px}}
+</style></head><body>
+<canvas id="film" role="img" aria-label="A clay film: odd figures knock each other off a raft on a small lake"></canvas><div id="glow"></div><div id="over"></div><div id="cut"></div>
+<p id="line" style="margin:0"><span id="say" role="status">&nbsp;</span></p>
+<script src="vendor/three.min.js"></script><script src="clay.js"></script><script src="figures.js"></script><script src="set.js"></script><script src="film.js"></script>
+<script>document.fonts.load('700 20px Grandstander').finally(function(){LOOK.start()})</script>
+</body></html>
