@@ -2,7 +2,7 @@
    python3 build.py && node rivals-check.cjs <track|city> <good,mid,random,idle> <races> <first seed> [old,new] [out: name for the lines from above]
    old = the game's own rivals (FILM.rivals.off). One line of JSON per driver and version. */
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
-const R = path.join(__dirname, '../../.staging/overdrive-next'), [track = 'nord', who = 'good', n = '5', seed0 = '1', ver = 'old,new', out = ''] = process.argv.slice(2);
+const R = process.env.PAGE_DIR || path.join(__dirname, '../../.staging/overdrive-next'), [track = 'nord', who = 'good', n = '5', seed0 = '1', ver = 'old,new', out = ''] = process.argv.slice(2);
 const srv = http.createServer((q, a) => { const p = path.normalize(decodeURIComponent(q.url.split('?')[0])); fs.readFile(path.join(R, p === '/' ? 'index.html' : p), (e, d) => { if (e) { a.writeHead(404); return a.end(); }
   if (p === '/') { let t = d.toString(); const s = t.lastIndexOf('<script type="module">'), k = t.indexOf('</script>', s), dice = 'const R=mul(20990)'; if (!t.includes(dice)) throw Error('the dice of the game have moved');
     t = t.slice(0, k) + '\nwindow.__ev=s=>eval(s);\n' + t.slice(k); d = Buffer.from(t.replace(dice, 'const R=(()=>{let f=mul(20990);window.__seed=n=>{f=mul(n);const g=mul(n+1);Math.random=()=>g()};return()=>f()})()')); }
