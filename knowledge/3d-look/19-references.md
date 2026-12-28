@@ -36,6 +36,16 @@ Colour strength: G1 .74 to .76 (one picture .34), G2 .50 to .67, G3 .53 to .57, 
 | F5 tall shooter | the same on a narrow picture: hits, beams and gems glow, the ground stays calm and dark |
 Our flight, 22:37 on the phone: colour strength .37 (F1 .58 to .77, F3 .55 to .80, city F2 .32 to .48). Seen: we look steeply DOWN on the street, the horizon lies at the upper edge, so speed cannot be seen; every window is sharp; kills are small orange clouds; engine flames are two thin lines; yellow, blue, orange, red all at once.
 
+## Real games for the race (28 Dec 23:30)
+`python3 games-src/scripts/look-refs.py load <folder outside the repo> race`
+| Set | What it fixes |
+|---|---|
+| **D1 drive, still and moving = TARGET for the drive** | bright, simple shapes like ours, and still alive: the car stands ACROSS the road in a slide, smoke in lumps behind the wheels, black skid marks that stay, camera low, swinging out and rolling, rivals beside the car |
+| **D2 toy cars** | our cars: small toys photographed close; deep colour, clear coat, thick tyres, blurred near and far ground |
+| D3 light | low warm sun, long shadows, cool shade; crowd and trees as calm masses |
+| D4 slide | smoke, light trails, smeared walls |
+Overdrive 23:03: median .60 to .65, **.50 to .72 of the picture brighter than .6; the games .27 to .51 and .03 to .32**. Ours is washed out: that is a measured fault, first to be repaired. Seen: the car always stands straight behind a level camera; no smoke, no marks, no lean; roadsides full of small things of the same brightness.
+
 ## What the measuring said (480x270, mean of frames)
 | | median | black under .06 | bright over .6 | colour strength |
 |---|---|---|---|---|
