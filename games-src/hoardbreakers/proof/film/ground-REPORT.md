@@ -1,0 +1,11 @@
+# GROUND: gate, dark feet, shapes behind the board, laptop cards (28 Dec, NOT published)
+1. **Weakest first:** the dark spot under figures is quiet: from this steep camera the foot disc and the ring hide much of it, one sees it mostly beside heroes without a ring. No real phone was tried; all speeds are software drawing.
+2. **Laptop shapes** show only their tips in the narrow strip above the board (0 to 110 px); where a dungeon is ragged they stand behind its highest row only.
+3. **Laptop text:** 4 of 377 very long cards (such as "Hit Me, Go On") still have their NAME under the order strip at 1366x768; their text is whole. A raised card is 1.8 times as wide (1.5 on large screens), so it covers more of its neighbours.
+4. **Baked dark at walls** knows only its own tile: a wall on the neighbour tile throws none over the seam.
+5. **Gate:** two thirds as large and 0.76 of a space farther out. Its top lies below the front edge of the last row: 15 px on the phone, 28 px at 1366x768 (measured); 2048x1085 seen in a picture. On the laptop the order strip lies over its lower part.
+6. **Dark feet:** one soft spot under everybody (one drawing for all), dark along walls and things painted once into the floor's picture, wall feet, tile feet and the cave floor beside the tiles by corner colours. No full-screen pass.
+7. **Cave behind:** two large shapes on the phone, three on the laptop, the farther the paler, feet in mist, no light and no movement on them; nothing small added. They step back where a tile may be laid. Seen in six boxes.
+8. **Laptop cards:** cut texts 148 > 0 of 377 (each text put into a raised card and measured); "Act after my move" stands 18 px under the goal panel (before: hidden behind it).
+9. **Speed, same browser, painted in turn, before > after:** phone 206.5 > 200.6 ms (0.97), laptop 365 > 370 ms (1.01). Drawings at the start 20 > 23, at most 53 in the six boxes (budget 90).
+10. **Tests:** all 22 test files of the folder pass, run once on this build; `stage-test` with all five parts, one first game played to the end by real taps on the phone (flat drawing, won). Rules and dice untouched (only `dungeon3d.js`, `cave3d.js`, `table.css`). Sheet: `ground-before-after.jpg`.
