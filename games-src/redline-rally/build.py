@@ -32,4 +32,5 @@ open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(
 # the 3D race: one lazy file with three.js; the page asks for it after the title stands (never with ?look=flat). It is written to games/redline-rally/models/, which goes out with the page
 M3 = os.path.join(D, '..', '..', 'games', 'redline-rally', 'models'); os.makedirs(M3, exist_ok=True); three = rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')); three = '!' + three[three.index('),') + 2:]   # without its console note, as in the other games
 open(os.path.join(M3, 'race3d.js'), 'w', encoding='utf-8').write('\n;\n'.join([three] + [rd(os.path.join(S, f)) for f in ('scenery3d.js', 'places3d.js', 'marks3d.js', 'road3d.js')]) + '\n')
+open(os.path.join(M3, 'film3d.js'), 'w', encoding='utf-8').write(rd(os.path.join(S, 'film3d.js')))   # night and rain, asked for with ?look=film only
 print('redline-rally.html', len(out.encode('utf-8')), 'bytes;', len(have), 'pictures present')
