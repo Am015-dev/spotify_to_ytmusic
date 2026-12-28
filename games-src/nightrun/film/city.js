@@ -87,7 +87,7 @@ CY.light=(x,y,t)=>{const S=st,p=S.v.at(x,y),a=S.mood.amb,l=S.mood.low,hg=Math.ex
  for(const f of S.flashes){const k=power(f,t);if(!k)continue;const dx=f.p[0]+f.cx-S.cx-p[0],dy=f.p[1]-p[1],w=k*200/(200+dx*dx+dy*dy);r+=f.c[0]*w;g+=f.c[1]*w;b+=f.c[2]*w;}
  const m=Math.max(r,g,b,1e-4);out[0]=r/m;out[1]=g/m;out[2]=b/m;out[3]=Math.min(1,m);return out;};
 CY.mood=n=>{const S=st;S.mood=B_.MOODS[n];S.v=CY.view(S.w,S.h,S.portrait,S.mood.pitch);for(const c of S.chunks.values())S.free.push(c);S.chunks.clear();S.lcx=undefined;};   // another place: all blocks new with the next picture
-CY.at=(x,y)=>st.v.at(x,y);
+CY.at=(x,y)=>st.v.at(x,y);CY.tex=()=>({nz:st.nz,gt:st.gt});   // tex: noise and letters, for street.js
 function measure(S){const n=performance.now(),d=n-(S.last||n);S.last=n;if(d<=0||d>400)return;S.dts.push(d);if(S.dts.length>90)S.dts.shift();S.stat.fps=1000/(S.dts.reduce((a,b)=>a+b,0)/S.dts.length);
  if(!S.auto||S.q>=3)return;if((S.cool=(S.cool||0)+1)<36)return;const last=S.dts.slice(-24).sort((a,b)=>a-b)[12],want=S.portrait?33.4:16.8;if(last>want*1.2){CY.quality(S.q+1);S.cool=0;S.dts.length=0;}else if(S.cool>600)S.cool=36;}
 CY.draw=(t,scroll,o={})=>{const S=st;if(!S)return;const gl=S.gl,v=S.v,q=STEPS[S.q],P=S.P,M=S.mood,cx=scroll*v.mpp;S.cx=cx;S.fr=(S.fr||0)+1;if(S.W!==gl.canvas.width||S.H!==gl.canvas.height)CY.size(S.w,S.h);if(!o.still)measure(S);
