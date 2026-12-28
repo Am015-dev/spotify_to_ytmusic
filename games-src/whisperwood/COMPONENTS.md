@@ -10,4 +10,4 @@
 | Clues, plain wood | 23 | content/clues.json |
 | Clues, deep wood (the 23, coal, and the "not" of all) | 48 | content/clues.json |
 | Set-up cards | none: endless puzzles | puzzle.js |
-| Pawn that shows the hex asked or searched | 1 | step 2, on the table |
+| Pawn that shows the hex asked or searched | 1 | src/flat.js, src/wood3d.js |

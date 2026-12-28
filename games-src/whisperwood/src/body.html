@@ -1,0 +1,19 @@
+<body>
+<div id="app">
+<header id="bar"><h1 id="name">Whisperwood</h1><div id="keep" aria-label="The keepers"></div>
+  <nav><button type="button" class="ib" id="logb" aria-label="What happened"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 10h14M5 15h9M5 20h6"/></svg></button><button type="button" class="ib" id="menub" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav></header>
+<section id="log" aria-label="What happened"><h2>What happened</h2><button type="button" class="x" data-shut="log" aria-label="Close">×</button><ol id="lines"></ol></section>
+<main id="board" aria-label="The wood"><svg id="ov" role="group" aria-label="The hexes of the wood"></svg><div id="round" hidden></div><button type="button" id="whole" hidden>Whole wood</button></main>
+<section id="card" hidden aria-label="This hex"></section>
+<section id="dock" aria-label="Your turn">
+  <p id="line" data-law="line" aria-live="polite"></p>
+  <div id="clue"></div>
+  <div id="acts"></div>
+</section>
+<section id="book" aria-label="Notebook"></section>
+</div>
+<div id="title" hidden></div>
+<div id="win" class="win" role="dialog" aria-label="Window" hidden></div>
+<script src="lib.js"></script>
+</body>
+</html>

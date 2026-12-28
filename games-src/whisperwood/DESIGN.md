@@ -24,7 +24,7 @@ Plain short sentences, at most 12 words. No long dashes, no exclamation marks in
 
 ## World and looks
 World units: flat-topped hexes, circumradius 1. Hex h: c = h % 12, r = floor(h/12); x = 1.5*c, z = sqrt(3)*(r + (c & 1 ? .5 : 0)). Board middle: x 8.25, z about 7.36. y is up. `WWBoard.at(h) -> {x,z}`.
-Both looks are the same kind of object, `LOOK`:
+Both looks are the same kind of object, `LOOK` (the search round is drawn by table.js on top, the same for both):
 - `mount(host, scene)` puts one canvas into host. `scene = {cells: WWPuzzle.cells(board), marks: board.marks (the landmarks), seats}`.
 - `setView({k, x, z}, W, H)`: k = px per world unit at the board middle, x/z = the world point in the middle of the box; draws once.
 - `top(h) -> height` of the ground of a hex; `project(x, y, z) -> {x, y}` in CSS px of host. The overlay takes ALL its places from project(), so both looks have the same taps.
@@ -32,15 +32,15 @@ Both looks are the same kind of object, `LOOK`:
 - `setMarks([{v, h, yes, seat}], {drop: index or -1}) -> Promise` draws all marks; the dropped one falls 0.45 s with a small bounce.
 - `pawn(h or null) -> Promise`: a small wooden pawn slides to the hex being asked or searched, 0.5 s.
 - `dim(set of h or null)`: hexes outside the set go grey and low in light (used only at the end, and to show a touched line's hex).
-- `light(h, seat, state)`: search round: state 'wait' | 'yes' | 'no' beside the hex; null clears.
 - `stats() -> {draws, calls, tris, frames}`, `dispose()`. Nothing is drawn while nothing moves.
 Page rules: reduced motion = no falling or sliding, same waits.
 
 ## The page
-Phone (402x724, 402x670), top to bottom: a 44 px bar (keepers as faces with colour ring and sign, whose turn it is; Log, Menu); the board, full width, the whole wood seen at once; my clue on a paper strip, always in sight ("Your clue: within 2 steps of a lantern", with picture); the line "what to do now" with, below it, the hex card or the buttons; a Notebook tab at the lower edge. No page scroll ever.
-The notebook on the phone is a drawer over the lower part. The board keeps its size; if the touched hex would be covered, the board moves up once so that it stays seen. Keeper tabs, then all clue kinds as a grid of chips (picture + short word, 3 columns, at least 44 px high): one tap crosses out for this keeper, one more tap brings it back.
-Laptop (1366x768, 2048x1085): left column: keepers with face and their last line of talk, the list of what was asked and answered; middle: the board, as large as the height allows, my clue and the line directly under it; right: the notebook as an open book lying on the table: one row per clue kind (picture + words), one column per keeper, tap a cell to cross out. In deep wood each row has two halves, "is" and "is not".
-A touched hex shows its card: laptop beside the hex (never over it, inside the board area), phone in the lower part. The card says what the hex is ("Swamp, owl ground"), then buttons "Ask Wren", "Ask Oake", "Search here", a small Pencil button and x. Below them what it costs: "If the answer is no, you put down one of your own no cubes." A button that cannot be used stays visible and says why when tapped ("Wren has already answered here", "Your own clue rules this hex out"). A closed hex says who closed it.
+Phone (402x724, 402x670), top to bottom: a 46 px bar (keepers' faces, whose turn, List, Menu); the last lines of what was asked, always in sight; the board, the whole wood at once; directly under it the line "what to do now"; my clue on a paper strip and the Notebook button. No page scroll ever.
+The notebook on the phone is a drawer over the lower part; the board moves up so that the touched hex stays seen. Keeper tabs, then all clue kinds as chips, 3 columns, 44 px high: one tap crosses out, one more brings it back.
+Laptop 1366x768: left the keepers and the list, middle the board with the line and my clue under it, right the notebook. From 1600x900: the keepers sit across the table above the board, which keeps about 640 px height so that no way of the eye is over 700 px (law 1).
+Deep wood: a switch "The clue is / is not" above the notebook.
+A touched hex shows its card beside it (laptop) or above/below it (phone), never over it: what the hex is, Pencil, what a no costs, "Ask Wren", "Ask Oake", "Search here". While a card is open the other hexes are calm but can still be touched. A button that cannot be used stays and says why when tapped. A closed hex says who closed it.
 While a hex is touched, the notebook lights every clue kind that would be true there. That is the tool "which kinds of clue would it fit". Clue kinds already crossed out stay crossed out.
 Pencil: tap = a light ring (maybe), tap again = a light cross (not here), again = nothing. Mine only, drawn thin and pale, never like a real mark.
 The list: every line is "Wren asked Oake: no" with small signs; tap it and that hex is ringed and pulses twice.

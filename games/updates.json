@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-27",
+  "game": "twin-thrones",
+  "title": "Learn it in four stages",
+  "items": [
+   "The gift wonder now costs what the printed card says",
+   "Every other card was compared: all the same",
+   "The tip warns you when the rival is close to winning, also by halls.",
+   "Clearer totals and wording.",
+   "The first game now has four named stages, one for each age and one for the end.",
+   "Prices, trading and the ways to win are explained when they first matter."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "vinegrave",
   "title": "A first game that teaches the aim",
   "items": [
@@ -435,18 +449,6 @@
    "Jobs and kits we could not check are out for now; the boxes page names them",
    "The three pencil sheets carry the printed numbers",
    "The upright kit with end wires can be switched on again"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "twin-thrones",
-  "title": "Warnings before it is too late",
-  "items": [
-   "The gift wonder now costs what the printed card says",
-   "Every other card was compared: all the same",
-   "The tip warns you when the rival is close to winning, also by halls.",
-   "Clearer totals and wording."
   ],
   "check": ""
  },

@@ -75,10 +75,10 @@
     {
      "what": "Pawn",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "comes with the table in step 2"
+     "note": "walks to the hex that is asked or searched"
     }
    ],
    "rules": [
