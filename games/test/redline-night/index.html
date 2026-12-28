@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><script>{const p="test:",s=Storage.prototype,g=s.getItem,t=s.setItem,r=s.removeItem;s.getItem=function(k){return g.call(this,p+k)};s.setItem=function(k,v){return t.call(this,p+k,v)};s.removeItem=function(k){return r.call(this,p+k)}}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Redline Rally: night race in the rain</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0a10;overflow:hidden;color:#f4ead8;font:600 17px/1.3 system-ui,sans-serif}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#0b0a1000,#0b0a10d9 45%)}
+#say{margin:0;max-width:34ch;text-shadow:0 1px 3px #000}
+#go{flex:none;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:#d8402e;color:#fff;font:700 17px/1 system-ui,sans-serif;cursor:pointer}
+#go:hover{background:#e8513d}#go:active{background:#b93222}#go:focus-visible{outline:3px solid #ffd9a0;outline-offset:3px}#go:disabled{background:#4c4450;color:#d5cbd2;cursor:default}
+#fps{position:fixed;left:8px;top:8px;margin:0;padding:5px 9px;background:#0b0a10cc;border-radius:4px;font:500 13px/1.3 ui-monospace,monospace}
+@media (min-width:900px){#bar{padding:14px 28px 18px}#say{font-size:22px}#go{font-size:20px;min-height:54px}}
+</style>
+<canvas id="view" role="img" aria-label="Lagoon Straight at night in the rain, seen from above, with six racing cars"></canvas>
+<p id="fps" hidden></p>
+<div id="bar"><p id="say" aria-live="polite">Red is on 6. Blue holds the corner.</p><button id="go" type="button">Overtake at the 5</button></div>
+<script src="data.js"></script><script src="track.js"></script>
+<script src="materials.js"></script><script src="models.js"></script><script src="set.js"></script><script src="light.js"></script><script src="motion.js"></script><script src="engine.js"></script><script src="main.js"></script>
+</html>
+<a href="../" style="position:fixed;z-index:99999;right:8px;top:calc(56px + env(safe-area-inset-top));background:#000b;color:#fff;font:600 15px/1 system-ui;padding:13px 14px;border-radius:9px;text-decoration:none">Tests</a>
