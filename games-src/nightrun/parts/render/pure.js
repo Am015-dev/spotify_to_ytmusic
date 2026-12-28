@@ -60,7 +60,7 @@ const PURL=window.PURL={K:90/520,get PK(){return wcv!==cv?2.1:1.3;},   // W215/W
   ink(w_,h_,fn,lit,ck){   // W244/W329: ONE light pass for every actor (player, enemies, boss, pickups): fn draws the actor at the local origin; we add a soft contact shadow below, a faint 1 px dark rim, a cyan/magenta scene grade and a top-down neon rim light. Built once per sheet frame into pooled canvases, then cached.
     const m=ctx.getTransform(),ps=Math.hypot(m.a,m.b),O=this.O||(this.O=[document.createElement('canvas'),document.createElement('canvas'),document.createElement('canvas')]),w=Math.ceil(w_*ps+14),h=Math.ceil(h_*ps+14);
     if(!(ps>0)||w*h>4e6){fn();return;}
-    const CC=this.IC||(this.IC=new Map()),CK=ck&&ck+'|'+Math.round(ps*50)+'|'+Math.round(Math.atan2(m.b,m.a)*12)+'|'+lit,hit=CK&&CC.get(CK);   // W255: an actor sheet frame (time in 1/15 s steps, rotation in 1/12 rad steps) is inked once and then copied: the ink pass was 18 canvas ops per actor per frame
+    const tn=FILMV.tone(),CC=this.IC||(this.IC=new Map()),CK=ck&&ck+'|'+Math.round(ps*50)+'|'+Math.round(Math.atan2(m.b,m.a)*12)+'|'+lit+(tn?tn[0]:''),hit=CK&&CC.get(CK);   // W255: an actor sheet frame (time in 1/15 s steps, rotation in 1/12 rad steps) is inked once and then copied: the ink pass was 18 canvas ops per actor per frame
     if(hit){ctx.drawImage(hit.cv,0,0,hit.w,hit.h,-hit.W/2,-hit.H/2,hit.W,hit.H);return;}
     for(const c of O)if(c.width<w||c.height<h){c.width=Math.max(c.width,w);c.height=Math.max(c.height,h);}
     const a=O[0].getContext('2d'),b=O[1].getContext('2d'),W_=w/ps,H_=h/ps,o=ctx;
@@ -74,7 +74,7 @@ const PURL=window.PURL={K:90/520,get PK(){return wcv!==cv?2.1:1.3;},   // W215/W
     tc.globalAlpha=.32;for(const[x,y]of[[-u,0],[u,0],[0,-u],[0,u]])im(O[1],x,y);tc.globalAlpha=1;   // 1 device px dark rim, faint: separates from bright sky, invisible on the dark city (no pale outline)
     im(O[0],0,0);
     const c=O[2].getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);c.drawImage(O[0],0,0,w,h,0,0,w,h);c.globalCompositeOperation='source-in';
-    const gx=w/2-dx*h/2,gy=h/2-dy*h/2,gr=c.createLinearGradient(gx,gy,w/2+dx*h/2,h/2+dy*h/2);gr.addColorStop(0,'#38e8ff');gr.addColorStop(.55,'#7a3cff');gr.addColorStop(1,'#ff2fa8');c.fillStyle=gr;if(pb)pb.hud++;c.fillRect(0,0,w,h);if(pb)pb.hud--;
+    const gx=w/2-dx*h/2,gy=h/2-dy*h/2,gr=c.createLinearGradient(gx,gy,w/2+dx*h/2,h/2+dy*h/2);gr.addColorStop(0,tn?tn[1]:'#38e8ff');gr.addColorStop(.55,tn?tn[2]:'#7a3cff');gr.addColorStop(1,tn?tn[3]:'#ff2fa8');c.fillStyle=gr;if(pb)pb.hud++;c.fillRect(0,0,w,h);if(pb)pb.hud--;
     tc.globalCompositeOperation='soft-light';tc.globalAlpha=.5;im(O[2],0,0);tc.globalCompositeOperation='source-over';tc.globalAlpha=1;   // W329: graded toward the city's cyan (top) / magenta (bottom) so the actor sits in the scene's light
     if(lit!==0){c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);c.drawImage(O[0],0,0,w,h,0,0,w,h);c.globalCompositeOperation='source-in';c.fillStyle='#bdf6ff';if(pb)pb.hud++;c.fillRect(0,0,w,h);if(pb)pb.hud--;   // top-down neon rim light: the art's own shape minus itself shifted down (screen)
       const sx=Math.max(1.5,1.8*(window.devicePixelRatio||1));c.globalCompositeOperation='destination-out';c.drawImage(O[0],0,0,w,h,dx*sx,dy*sx,w,h);c.globalCompositeOperation='source-over';

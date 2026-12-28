@@ -44,7 +44,12 @@ const PB=window.PB={hud:0,   // >0 while a HUD function runs (qa/pureprobe.js co
     const t=document.createElement('canvas');t.width=pw;t.height=ph;const q=t.getContext('2d');q.drawImage(b,0,0,pw,ph);q.globalCompositeOperation='source-in';this.hud++;q.fillStyle='#14000a';q.fillRect(0,0,pw,ph);this.hud--;
     g.globalAlpha=.9;for(const[x,y]of[[-1,0],[1,0],[0,-1],[0,1],[-.7,-.7],[.7,-.7],[-.7,.7],[.7,.7]])g.drawImage(t,o+x*o,o+y*o);g.globalAlpha=1;g.drawImage(b,o,o,pw,ph);
     C.set(k,c={c,W:(pw+o*2)/ps,H:(ph+o*2)/ps});if(C.size>240)C.delete(C.keys().next().value);return c;},
-  eshot(n,x,y,w,h,ang){const b=this.img(n);if(!b)return;h=h||w*b.height/b.width;const s=this.spr(n,w,h);if(!s)return;ctx.save();ctx.translate(x,y);if(ang)ctx.rotate(ang);ctx.drawImage(s.c,-s.W/2,-s.H/2,s.W,s.H);ctx.restore();},
+  // film look: the shot of film/actor.js as one stamp per size: ink ring, reserved pink, white heart (drawn here and not in WebGL, so it stays above every sprite)
+  stamp(x,y,w,h,ang){const m=ctx.getTransform(),ps=Math.hypot(m.a,m.b),pw=Math.max(6,Math.round(w*ps)),ph=Math.max(6,Math.round(h*ps)),k='f|'+pw+'|'+ph,C=this.SC||(this.SC=new Map()),o=Math.ceil(ph*.6);let c=C.get(k);
+    if(!c){c=document.createElement('canvas');c.width=pw+2*o;c.height=ph+2*o;const g=c.getContext('2d'),X=c.width/2,Y=c.height/2,pill=(q,col)=>{const a=ph*q/2,l=(pw-ph)/2;g.fillStyle=col;g.beginPath();g.arc(X+l,Y,a,-Math.PI/2,Math.PI/2);g.arc(X-l,Y,a,Math.PI/2,Math.PI*1.5);g.fill();},E=this.EBC;
+      g.shadowColor=`rgba(${E},.75)`;g.shadowBlur=ph*.5;pill(1,'#14000a');g.shadowBlur=0;pill(.98,'#14000a');pill(.8,`rgb(${E})`);pill(.4,'#fff');c={c,W:c.width/ps,H:c.height/ps};C.set(k,c);if(C.size>240)C.delete(C.keys().next().value);}
+    ctx.save();ctx.translate(x,y);if(ang)ctx.rotate(ang);ctx.drawImage(c.c,-c.W/2,-c.H/2,c.W,c.H);ctx.restore();},
+  eshot(n,x,y,w,h,ang){if(FILMV.live&&n==='fx-bullet-shell'){this.hud++;this.stamp(x,y,h?w*.8:w*.62,(h||w)*.62,h?ang:0);this.hud--;return;}const b=this.img(n);if(!b)return;h=h||w*b.height/b.width;const s=this.spr(n,w,h);if(!s)return;ctx.save();ctx.translate(x,y);if(ang)ctx.rotate(ang);ctx.drawImage(s.c,-s.W/2,-s.H/2,s.W,s.H);ctx.restore();},
   ebul(){const u=Math.max(.2,(cv.clientWidth||W)/(rotMode?H:W)),mn=12/u;   // phone: an orb is never under ~11 css px across (its bright body >= 8 px)
     for(const b of G.eb){const a=Math.atan2(b.vy||0,b.vx||-1),r=b.r||5;
       if(b.hm>0){this.eshot('fx-bullet-shell',b.x,b.y,Math.max(r*6,mn*1.2),0,G.t*5);continue;}
