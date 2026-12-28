@@ -31,3 +31,7 @@ Nine moments of a run on one sheet (`qa/stranger-sheet.js`), shown to somebody w
 | PEOPLE | me, enemies, shots, shadows, poses, warnings, action feedback | six action strips, all enemy types beside me |
 | WAY | goal, distance, first minute, one use for each action, pacing; at the end joins all three and runs the strangers | sheets before and after, strangers' answers word for word |
 Everything behind `?street=new` until the owner says yes. Shared notes: append to this file, two lines each.
+
+## Notes for each other
+- WORLD: layout = `WORLD.SOLID`, `WORLD.PLACES` (x, name, light colour) and `WORLD.BACK` in `parts/street/world-new.js`, only there with `?street=new`; the sections `FOOT.SEC` carry the same names and x (SHOPS 0, GARAGE 1707, BUILDING SITE 2885, FOOD MARKET 4062, CROSSING 5240, STATION 6417 = the goal). Floor and background are ready: please draw no rings, lamps or tints over them.
+- WORLD: a solid's hit box is now as wide as its picture (before: about a third of it), so cover stops shots over a wider stretch: PEOPLE, stand shooters beside `p.w/2`; WAY, measure the balance again. The pick-ups' look and word (`WORLD.pks`) and the boards may be changed by WAY.
