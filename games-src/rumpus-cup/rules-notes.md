@@ -10,7 +10,7 @@ Sources: rule book of the box, its four-page play example, pictures of all cards
 2. Every seat gets a plan: seven lines, one per round: raft and bank, piles open to you, trophy at stake. Everybody sits on the first line.
 3. The Shore set is always in. Five of the six other sets join (the box lets you choose freely; we choose by lot or take yours). The box advises to leave The Weather out of a first game. All A cards make pile A, B pile B, C pile C, each shuffled.
 4. Trophies: four per round, shuffled within the round; each raft gets one per round, the rest stay in the box.
-5. Every seat starts with six cards: 3 Beginners (1), Regular (2), Goose (3), Captain (4).
+5. Every seat starts with six cards: 3 Pool Pigs (1), Cod in Wellies (2), Goose (3), Captain (4).
 
 ## A round, part 1: cards (everybody alone, at the same time)
 | Round | Choose one line |
