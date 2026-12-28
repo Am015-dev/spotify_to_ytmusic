@@ -92,7 +92,7 @@
       b.ball(0, 2.08, -.02, 1.0, .12, .54, WOOD, { sq: .4 }); b.roll([[-.6, 2.14, .3], [0, 2.4, .3], [.6, 2.14, .3]], .08, WOOD); b.ball(0, 2.3, .34, .13, .12, .08, GOLD); b.ball(0, .26, 0, .94, .1, .5, WOOD, { sq: .4 });
       b.roll([[0, .5, .34], [.06, .42, .56], [.0, .2, .62]], [.12, .1], PINK); b.ball(-.01, .14, .66, .13, .08, .12, PINK); [-1, 0, 1].forEach(function (i) { b.ball(i * .08 - .01, .1, .77, .04, .04, .05, CREAM, { rough: 0 }); }); [-1, 1].forEach(function (s) { b.roll([[s * .62, 1.82, .44], [s * .24, 1.7, .5]], .05, DEEP); });   // a paw between the doors, angry brows
     },
-    knock: { say: 'Sat down. The raft did the rest.', d: 1.8, hit: .55, fly: [3, 12],
+    knock: { say: 'Sat down. The raft did the rest.', d: 1.8, hit: .55, fly: [1.7, 12],
       me: function (u, q, s) { var a = from(u, .2, .55); if (u < .2) { q.sy = .82; q.fl = q.fr = .4; } else if (u < .55) { q.y += 2.2 * 4 * a * (1 - a) * .6; q.fl = q.fr = 2.6; q.sy = 1.08; } else if (u < .75) q.sy = .7; q.x += s * .45 * a; if (u > .55 && u < 1) q.rz = s * .1; },
       him: function (u, q, s) { if (u > .15) q.ep = 1 + .4 * from(u, .15, .5); if (u > .55) { var a = out(from(u, .55, 1)); q.badge = 0; q.y += 1.9 * a; q.x += s * .35 * a; q.sy = 1.4; q.fl = q.fr = 2.9; q.rz = -s * .4 * a; } } } });
 })(RC, RCF);

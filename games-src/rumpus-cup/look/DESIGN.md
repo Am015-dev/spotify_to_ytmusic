@@ -14,7 +14,7 @@
 13. Numbers are rolled sausages on a clay disc on a stick, always turned to the lens. At least 24 px high on a phone.
 14. Figures move in steps of 1/12 second, and the clay shifts a hair on every picture (`uBoil`). Nothing is drawn between two steps.
 15. Every action has: small (wind-up), long (in the air), flat (landing). Eyes grow when frightened. Hold the funny picture for a third of a second or more.
-16. Every kind of figure has its own knock, and the joke is in the thing itself: all ten are in knocks.js. The other figure's face must stay in sight at the funniest moment.
+16. Every kind of figure has its own knock, and the joke is in the thing itself: ten are in knocks.js, the others in the fig files (RC.ownKnock plays them). The other figure's face must stay in sight at the funniest moment.
 17. After the knock always the same: arc, crown of clay, bob, swim, climb, shake, drip. The player learns it once.
 18. The camera stands still in a match. Mine is below (phone) or left (laptop), the rival's above or right. Knocked figures land beside the raft, on their own side.
 19. One line says what happened, on a pressed clay strip at the bottom, at most 45 letters: 19 px phone, 30 px laptop, Grandstander 700.

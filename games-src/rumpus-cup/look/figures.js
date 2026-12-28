@@ -59,6 +59,6 @@ var RCF = (function (RC) { 'use strict';
     return f;
   }
   function detail(f, fine) { if (f.fine !== fine) { f.fine = fine; f.all.forEach(function (m) { m.geometry = fine ? m.userData.hi : m.userData.lo; }); } }
-  function forget() { Object.keys(made).forEach(function (k) { var o = made[k]; [o.body, o.extra].concat(o.arms, o.eyes).forEach(function (g) { if (g) g.dispose(); }); }); made = {}; }
-  return { F: F, TEAMS: TEAMS, build: build, shapes: shapes, detail: detail, forget: forget, INK: INK, CREAM: CREAM };
+  function forget(keep) { Object.keys(made).forEach(function (k) { if (keep && keep.indexOf(k.slice(0, -1)) >= 0) return; var o = made[k]; [o.body, o.extra].concat(o.arms, o.eyes).forEach(function (g) { if (g) g.dispose(); }); delete made[k]; }); }   // all, or all but these
+  return { F: F, TEAMS: TEAMS, build: build, shapes: shapes, detail: detail, forget: forget, has: function (id) { return !!made[id + 1]; }, INK: INK, CREAM: CREAM };
 })(RC);

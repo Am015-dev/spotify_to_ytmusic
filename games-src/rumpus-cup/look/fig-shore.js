@@ -1,11 +1,10 @@
 /* Rumpus Cup figures: The Shore (Goose, Team Banner, Fan Ferry, Captain), and the parts of Shore, Kitchen and Attic (RCF.kit3).
-   Load order: figures.js, the other workers' fig-*.js, then fig-shore.js, fig-kitchen.js, fig-attic.js LAST: this RCF.bench passes figures that are not ours on to the bench() it finds.
+   Load after figures.js, before fig-kitchen.js and fig-attic.js, which use its parts.
    Key = card id. gooseS uses goose, captainS uses captain; Pool Pig, Cod in Wellies and Sideways Crab stay in figures.js.
    knock, same shape as in fig-orchestra.js: { say, d seconds, hit, me(u, q, s), him(u, q, s), fly: [height, spin] }. u runs 0 to 1, the blow lands at u = hit, s = 1 or -1 is the way from me to him.
    q is a film.js pose that already holds the figure's place (me at the edge, him on the raft, 1.7 away): the functions add to it. At u = 1 he flies: film.js fly() with the two numbers of `fly`, then bath(). */
 (function (RC, RCF) { 'use strict';
   var INK = RCF.INK, CREAM = RCF.CREAM, F = RCF.F;
-  var fine = 1;   // how fine the clay is pressed right now, see fit()
   var K = RCF.kit3 = {
     legs: function (b, w, h, r, col, shoe, z) { [-1, 1].forEach(function (s) { b.roll([[s * w, h, 0], [s * w * 1.1, h * .5, .02], [s * w, .1, 0]], r, col); b.ball(s * w * 1.05, .1, .1 + (z || 0), r * 1.5, .11, r * 2.1, shoe, { rough: .02 }); }); },
     arm: function (col, r, l, hand, hr) { return function (a, s) { a.roll([[0, 0, 0], [s * l * .45, -l * .35, .05], [s * l * .55, -l, .12]], r, col); a.ball(s * l * .55, -l, .13, hr || r * 1.5, hr || r * 1.5, hr || r * 1.5, hand || col); }; },
@@ -13,24 +12,12 @@
     // a rolled hoop: up = 1 stands like a wheel, else it lies like a belt
     hoop: function (b, x, y, z, rx, ry, r, col, up, o) { var p = []; for (var i = 0; i < 10; i++) { var c = Math.cos(i * .6283) * rx, s = Math.sin(i * .6283) * ry; p.push(up ? [x + c, y + s, z] : [x + c, y, z + s]); } b.roll(p, r, col, Object.assign({ closed: true, n: 20, m: 6 }, o)); },
     // turned on a wheel: [radius, height] from the top down; wob = flutes [how many, how deep]
-    lathe: function (b, x, z, prof, col, wob) { var P = [], I = [], m = Math.max(10, Math.round(26 * fine)), n = prof.length - 1; prof.forEach(function (q, i) { for (var j = 0; j < m; j++) { var a = j / m * 6.2832, r = q[0] * (1 + (wob ? wob[1] * Math.cos(a * wob[0]) : 0)); P.push(x + Math.cos(a) * r, q[1], z + Math.sin(a) * r); if (i < n) { var k = (j + 1) % m; I.push(i * m + j, i * m + k, (i + 1) * m + j, i * m + k, (i + 1) * m + k, (i + 1) * m + j); } } }); b.add(P, I, col, .035); },
+    lathe: function (b, x, z, prof, col, wob) { var P = [], I = [], m = Math.max(10, Math.round(26 * Math.sqrt(b.q))), n = prof.length - 1; prof.forEach(function (q, i) { for (var j = 0; j < m; j++) { var a = j / m * 6.2832, r = q[0] * (1 + (wob ? wob[1] * Math.cos(a * wob[0]) : 0)); P.push(x + Math.cos(a) * r, q[1], z + Math.sin(a) * r); if (i < n) { var k = (j + 1) % m; I.push(i * m + j, i * m + k, (i + 1) * m + j, i * m + k, (i + 1) * m + k, (i + 1) * m + j); } } }); b.add(P, I, col, .035); },
     out: function (u) { return 1 - Math.pow(1 - u, 3); },
     from: function (u, a, b) { return Math.max(0, Math.min(1, (u - a) / (b - a))); },   // the part of u between a and b, as 0 to 1
     jerk: function (u, n) { return u < 1 ? (Math.round(u * n) % 2 ? 1 : -1) : 0; }
   }, from = K.from, out = K.out, jerk = K.jerk;
-  // triangles: a figure added with K.add is pressed coarser, step by step, until it is under the limit (8,000; bench 3,000). The step found is kept.
-  var plain = RCF.build;
-  function tris(f) { var n = 0; f.g.traverse(function (o) { if (o.geometry) n += o.geometry.index.count / 3; }); return n; }
-  function fit(id, mat, max) {
-    var d = F[id], L = RC.Lump.prototype, ball = L.ball, roll = L.roll, key = 'q' + max, q = d[key] || 1.25, f;
-    L.ball = function (x, y, z, a, b, c, col, o) { var m = Math.max(a, b, c), n = m > .55 ? 5 : m > .3 ? 4 : m > .17 ? 3 : m > .07 ? 2 : 1; if (o && o.d === 5) n = 4; return ball.call(this, x, y, z, a, b, c, col, Object.assign({}, o, { d: Math.max(1, Math.round(n * q)) })); };
-    L.roll = function (p, r, col, o) { return roll.call(this, p, r, col, Object.assign({}, o, { n: Math.max(o && o.closed ? 8 : p.length > 2 ? 4 : 3, Math.round((o && o.n || Math.max(6, p.length * 4)) * .75 * q)), m: Math.max(4, Math.round(((r[0] || r) > .12 ? 9 : 7) * q)) })); };
-    try { for (;; q *= .9) { fine = Math.min(1, q); f = plain(id, mat); if (tris(f) <= max || q < .15) break; } } finally { L.ball = ball; L.roll = roll; fine = 1; }
-    d[key] = q; return f;
-  }
-  RCF.build = function (id, mat) { return F[id].own ? fit(id, mat, 8000) : plain(id, mat); };
-  var bench = RCF.bench; RCF.bench = function (id, mat) { return bench && !F[id].own ? bench(id, mat) : fit(id, mat, 3000); };
-  K.add = function (id, d) { d.own = 1; F[id] = d; };
+  K.add = function (id, d) { F[id] = d; };
   RCF.TEAMS.shore = { name: 'The Shore', col: '#2fc3a4' };
   var DARK = '#17846f', PALE = '#d3f5e0', ORANGE = '#f08a24', GOLD = '#ffc93a';
 
