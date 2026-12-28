@@ -4,7 +4,7 @@ Test page and shooter live in `film/actor-fleet-test/` (the game build packs eve
 
 | Type (`e.type`) | First met | Owner's picture | Model | Sheet |
 |---|---|---|---|---|
-| `drone` (`e.ldr` = golden leader) | 1 | ship-edrone | yes, colour repaired | fleet-0 |
+| `drone` (`e.ldr` = golden leader) | 1 | ship-edrone | yes, colour repaired | fleet-0, leader: fleet-9 |
 | `charger` | 1 | ship-echarger | yes | fleet-1 |
 | `turret` (also the shield cores of a boss) | 1 | ship-eturret | yes | fleet-1 |
 | `gate` (two pylons) | 1 to 4 | ship-egate | yes | fleet-1 |
@@ -24,7 +24,7 @@ Test page and shooter live in `film/actor-fleet-test/` (the game build packs eve
 | `sniper` | 14 | ship-esniper | yes | fleet-5 |
 | `healer` | 16 | ship-ehealer | yes | fleet-5 |
 | `ecarrier`, `efdrone` | 16 | ship-ecarrier, ship-ecdrone | yes | fleet-5, fleet-7 |
-| `carrier`, `zdrn` | 19 | ship-ecarrier (own tint), ship-ezdrone | yes | fleet-5 (warmer paint), fleet-6 |
+| `carrier`, `zdrn` | 19 | ship-ecarrier (own tint), ship-ezdrone | yes | fleet-9, fleet-6 |
 | `minelayer` | 22 | ship-eminelayer | yes | fleet-6 |
 | `ecruiser` | 22 | ship-ecruiser | yes, its three guns where the game fires from | fleet-6 |
 | boss `tresor-wart` | 5 | spr-boss-tresor-wart | yes | boss-a-tresor-wart, boss-a-tresor-wart-game |
@@ -37,3 +37,14 @@ Test page and shooter live in `film/actor-fleet-test/` (the game build packs eve
 | boss `kronos` | 32 | spr-boss-kronos | at work: BOSS-B | |
 | boss `hoplite` | 37 | spr-boss-hoplite | at work: BOSS-B | |
 | boss `talos` | 40 | spr-boss-talos | at work: BOSS-B | |
+
+## Report
+1. **Built:** all 28 enemy types of the flight (25 new, the first three repainted). Bosses belong to BOSS-A and BOSS-B (FILM-LOOK.md). All types in the running game, laptop and phone: `fleet-game.jpg` (scratch build, nothing published, no game file edited).
+2. **Files:** `film/actor-models-fleet.js` (models, colours, `MODELS.TYPES`), `film/actor-fleet.js` (renderer; wraps `ACTORS.make`, adds `ACTORS.has(type)` and `ACTORS.bodyLen(type, w)`), two small lines in `film/actor-models.js`. Row fields are explained at the top of `actor-fleet.js`.
+3. **Repaired:** the drone no longer turns pale or pink near a lamp: an enemy keeps its own colour, a city lamp gives brightness and at most a third of its tint, never towards pink.
+4. **Pink stays with the enemy shots:** the owner's pink `splitter`, `swarm` and `fk-bait` are plum, violet and wine here, with violet lamps. This differs from the owner's pictures on purpose.
+5. **Checks:** `film/actor-fleet-test/actor-fleet-check.js` 1970 of 1970 (every type has a whole model, under 11,000 triangles, no paint or lamp near the reserved pink, cruiser guns where the game fires from); `actor-test.js` 12 of 12; JOIN's `qa/film-test.js` both halves pass with these models.
+6. **Load, full screen (ship, 14 enemies, 120 shots, 3 ends):** 122,000 to 144,000 triangles (budget 237,000), 34 to 36 draw calls (was 11), 2 to 4 ms JavaScript. Pictures measured in software only: 440 to 580 ms with three other jobs running, says nothing about a real graphics card. Not measured on a phone or a laptop with a graphics card.
+7. **Weakest, own judgement:** `minelayer` still has something of a rifle in outline; `gwalker` stands with a wider stride than the picture; `ecruiser` carries its side guns further out than the picture because the game fires from there; surfaces are smoother and carry fewer small parts than the owner's drawings; `ebomber`, `ecarrier` and `carrier` are close to each other on the phone.
+8. **For JOIN:** (a) road units need `foot: e.gnd ? e.r * U : null` in their row, otherwise they float a few pixels above the road; (b) a burning gate beam is painted over the pylon, classic has the pylon in front; (c) `einterceptor` does not turn along its dive, as in the look before; (d) models are built at first sight, 10 to 130 ms each here: call `A.warm(list of types)` behind the title.
+9. **For BOSS-A and BOSS-B:** add to `MODELS.KINDS` and `MODELS.TYPES` (`boss: 1`; names work with or without `boss-`). `move: {part: {gone: 2}}` breaks a plate off at phase 2 or 3; `m: 'spin' | 'swing' | 'wave'` moves a part. The phase code has had no picture yet, because no boss model exists here.
