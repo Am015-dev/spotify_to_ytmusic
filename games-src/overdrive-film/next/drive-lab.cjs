@@ -42,6 +42,8 @@ if (require.main === module) srv.listen(0, async () => { const b = await chromiu
       sway: `__go();L.run(200,['KeyW']);o.sway=L.run(50,['KeyW','KeyD']).concat(L.run(100,['KeyW','KeyA']),L.run(50,['KeyW','KeyD']),L.run(90,['KeyW']))`,
       drift: `__go();L.run(240,['KeyW']);o.drift=L.run(20,['KeyW']).concat(L.run(35,['KeyW','KeyD','KeyX']),L.run(45,['KeyW','KeyX']),L.run(40,['KeyW','KeyA','KeyX']),L.run(80,['KeyW']))`,
       brakebend: `__go();L.run(240,['KeyW']);o.brakebend=L.run(15,['KeyW']).concat(L.run(9,['KeyW','KeyD']),L.run(60,['KeyD','KeyS']),L.run(60,['KeyW']))`,
+      /* brake and steering let go, then only steering against it */
+      catch: `__go(8,9);L.run(240,['KeyW']);o.catch=L.run(9,['KeyW','KeyD']).concat(L.run(30,['KeyD','KeyS']),L.run(100,['KeyW','KeyA']),L.run(30,['KeyW']))`,
       jump: `__go();L.run(200,['KeyW']);pressed.fire=true;o.jump=L.run(130,['KeyW'])`, bigjump: `__go();L.run(200,['KeyW']);RO.vy=22;RO.y+=.1;o.bigjump=L.run(170,['KeyW'])`,
       /* the ground under the right wheels is 14 cm higher for 12 m */
       kerb: `__go();L.run(150,['KeyW']);{const g0=groundAt,x0=RO.x,z0=RO.z,S=Math.sin(RO.h),C=Math.cos(RO.h);groundAt=(x,z,y)=>{const a=(x-x0)*S+(z-z0)*C,b=(x-x0)*C-(z-z0)*S;return g0(x,z,y)+(a>14&&a<26&&b<0?.14:0)};o.kerb=L.run(110,['KeyW']);groundAt=g0}`,
