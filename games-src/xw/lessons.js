@@ -133,8 +133,9 @@
   setInterval(function () { try { syncGoal(); } catch (e) { } }, 250);
   // the lesson card on a laptop: a strip under the last ship card of the left (your) column, never over the ship cards
   // laptop: the card lies in the rival's panel, my own panel holds the dial
+  var laptop = function () { return innerWidth >= 1200 && innerWidth > innerHeight * 1.4; };
   var laptopSlot = function () {
-    if (!(innerWidth >= 1200 && innerWidth > innerHeight * 1.4)) return null;
+    if (!laptop()) return null;
     var sec = document.querySelector('#bfside section.e');
     if (!sec || !sec.getClientRects().length) return null;
     var r = sec.getBoundingClientRect(), cards = sec.querySelectorAll('.scard'), last = cards[cards.length - 1];
@@ -197,14 +198,15 @@
 
   var go = function () {
     if (!(typeof UI !== 'undefined' && typeof GX !== 'undefined' && window.GXH && typeof render === 'function')) { setTimeout(go, 200); return; }
-    GXST.init({ game: 'nebula-aces', scenarios: lessons, noBtn: true, dock: innerWidth < 600 ? 'top' : null, keepClear: ['.bfring', '#bfdial', '#bfbtns', '#bfdice', '.bfm', '.bfact', '.bftgt', '#bftop', '.bfdial'],
+    GXST.init({ game: 'nebula-aces', scenarios: lessons, noBtn: true, dock: laptop() ? null : 'top', overBar: true, keepClear: ['.bfring', '#bfdial', '#bfbtns', '#bfdice', '.bfm', '.bfact', '.bftgt', '#bftop', '.bfdial'],
       phoneSlot: laptopSlot,
       // judge only what the player has seen: wait for the step on screen. The aim lesson ends right after my own shot's result, before the Slate answers
       settled: function () { if (!G || G.phase === 'setup' || UI.busy) return false; var w = BF.wave, s = GXST.active(); if (w && w.R && w.R.a === 's1') { L.shown = true; return false; } return !(w || UI.hold) || (!!L.shown && !!s && s.id === 'aim'); } });
     window.addEventListener('gxst', function (ev) {
       var t = ev.detail && ev.detail.type;
       var say = t === 'picker' && $('.gxst-say'); if (say) say.textContent = 'Win by destroying every rival ship. Tap a lesson.';
-      if (t === 'close' && L.on) { L.on = false; window.TUTPH = false; try { PHN.apply(); } catch (e) { } try { UI.info = true; render(); } catch (e) { } }
+      if (L.on && (t === 'win' || t === 'fail')) UI.paused = true;   // the battle rests until Retry, Next or Close
+      if (t === 'close' && L.on) { UI.paused = false; try { schedule(); } catch (e) { } L.on = false; window.TUTPH = false; try { PHN.apply(); } catch (e) { } try { UI.info = true; render(); } catch (e) { } }
     });
     if (/[?&]lessons=1/.test(location.search)) GXST.picker();
     var one = /[?&]lesson=([a-z]+)/.exec(location.search); if (one) GXST.start(one[1]);   // ?lesson=<id> opens one lesson (contact sheets)

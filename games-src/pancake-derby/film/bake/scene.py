@@ -5,15 +5,15 @@ from kit import Kit, link, lin
 from mathutils import Vector, Matrix
 import importlib.util, os
 # size: the baked picture in page points (1 point = 1 px at the base window), at: where the middle of the ring lies in it, u: points a unit at the middle of the ring
-PLAN = dict(tall=dict(rx=3.10, rz=2.95, size=(524, 860), at=(262, 352), u=50.5, D=13.5, px=2., wall=-9.4), wide=dict(rx=4.75, rz=2.75, size=(1500, 880), at=(750, 372), u=88., D=10.5, px=1.4, wall=-8.3))
+PLAN = dict(tall=dict(rx=3.10, rz=3.50, size=(524, 860), at=(262, 352), u=50.5, D=13.5, px=2., wall=-9.4), wide=dict(rx=4.75, rz=2.75, size=(1500, 880), at=(750, 372), u=88., D=10.5, px=1.4, wall=-8.3))
 PITCH = math.radians(36); BACK = .30; TOP = .27; SUN = Vector((-.84, .43, .16)).normalized()   # towards the sun
 def ring(P):   # as in look/set.js: 16 even steps, forward runs left to right in front
     n = 720; a = np.arange(n + 1) / n * TAU; x, z = P['rx'] * np.sin(a), P['rz'] * np.cos(a); L = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(z)))]
     def pos(s): d = ((s - 8) / 16) % 1 * L[-1]; t = float(np.interp(d, L, a)); return P['rx'] * math.sin(t), P['rz'] * math.cos(t), math.atan2(math.sin(t) / P['rx'], math.cos(t) / P['rz'])
     return pos
-def cup_at(tall): return (-1.40, .42) if tall else (-2.65, .45)
+def cup_at(tall): return (0., -.55) if tall else (0., -.35)   # alone in the middle of the ring: the cup is the only thing in there
 def pile_at(P, tall, on): m = -1 if on == 'first' else 1; return (m * 2.62, 3.32) if tall else (m * (P['rx'] + .55), P['rz'] - .15)
-def out_at(tall, i): return (-1.50 + i * .60, 1.12) if tall else (-1.70 + i * .70, .86)
+def out_at(tall, i): return (-1.10 + i * .55, 1.0) if tall else (-1.30 + i * .65, .95)
 
 def mug(k, x, z, s=1., col='#e8e2d4', band=None):
     c = F.china(col); pr = [(.0, .02), (.40, .0), (.46, .04), (.50, .25), (.52, .62), (.525, .90), (.50, .925), (.475, .90), (.47, .62), (.44, .22), (.38, .10), (.0, .09)]; k.lathe(x, .10 * s, z, [(a * s, b * s) for a, b in pr], c, n=64)
@@ -60,40 +60,24 @@ def chevrons(k, x, z):   # chocolate arrows on the cloth: this way round
     c = F.sauce('#3a1608', .0)
     for i in range(3): q = x - .62 + i * .58; k.tube([(q - .17, .045, z - .27), (q + .16, .05, z), (q - .17, .045, z + .27)], [.045, .075, .045], c, 14, 8)
 def room(S, tall):
-    k = Kit(); zb = S.P['wall'] + 2.6; wall = M.paint('#8d9a94', .9, 0, .1, .3); fr = F.china('#efe8da', 0, .5)
+    k = Kit(); zb = S.P['wall'] + 2.6; wall = M.paint('#8d9a94', .9, 0, .1, .3); fr = F.china('#6d675e', 0, .5)
     k.box(0, -9, zb - 4, 60, .3, 40, M.wood('#5a3a22', 'x', .6, .3), b=0); k.box(0, -4.6, zb - 2.6, 60, 9.4, .3, wall, b=0); k.box(0, -.20, zb - 2.0, 30, .22, 1.3, fr, b=.05)   # wall under the sill
     for x in (-13, -6.5, 0, 6.5, 13): k.box(x, 6, zb - 2.8, .35, 14, .3, fr, b=.03)
     for y in (2.6, 6.2): k.box(0, y, zb - 2.8, 30, .22, .25, fr, b=.03)
-    g = M.G('sky'); y = g.X('ShaderNodeSeparateXYZ', {0: g.tc.outputs['Object']}, out=1); n = g.noise(k=.12, d=5); c = g.mix(g.ramp(y, 1, 13), (1.0, .50, .20), (.62, .52, .60)); tr = g.ramp(g.math('ADD', y, g.math('MULTIPLY', n, 9.)), 5.0, 6.6); c = g.mix(tr, g.mix(g.ramp(g.noise(k=.5, d=4), .35, .65), (.035, .05, .02), (.42, .30, .07)), c); sky = g.done(g.X('ShaderNodeEmission', {0: c, 1: 2.3})); k.box(0, 4, zb - 14, 90, 36, .1, sky, b=0)
-    # things on the sill and at the far end of the table, all out of focus
-    te = F.china('#c9683a', .2); 
-    for x, s in ((-5.4, 1.2), (4.6, 1.0), (8.5, 1.3), (-9.6, 1.4)): k.lathe(x, -.09, zb - 2.0, [(0, 0), (.42 * s, 0), (.62 * s, .95 * s), (.68 * s, .95 * s), (.68 * s, 1.1 * s), (.0, 1.05 * s)], te, n=30); [k.ball(x + random.Random(i * 7 + int(x)).uniform(-.8, .8) * s, 1.25 * s + random.Random(i * 3 + int(x)).uniform(0, 1.3) * s, zb - 2 + random.Random(i).uniform(-.5, .5), .42 * s, .10 * s, .2 * s, F.soft('#4c7a34', .4, .5), (random.Random(i).uniform(-1, 1), i, .5), 2) for i in range(26)]
+    g = M.G('sky'); y = g.X('ShaderNodeSeparateXYZ', {0: g.tc.outputs['Object']}, out=1); n = g.noise(k=.12, d=5); c = g.mix(g.ramp(y, 1, 13), (.62, .42, .30), (.34, .36, .46)); tr = g.ramp(g.math('ADD', y, g.math('MULTIPLY', n, 9.)), 5.0, 6.6); c = g.mix(tr, g.mix(g.ramp(g.noise(k=.5, d=4), .35, .65), (.02, .035, .03), (.10, .12, .07)), c); sky = g.done(g.X('ShaderNodeEmission', {0: c, 1: .42})); k.box(0, 4, zb - 14, 90, 36, .1, sky, b=0)
     k.obj('room')
 def build(tall):
     P = PLAN['tall' if tall else 'wide']; S = type('S', (), {})(); S.P = P; S.tall = tall; S.pos = ring(P); random.seed(5); k = Kit(); rx, rz = P['rx'], P['rz']; R = random.Random(11)
     zb, zf = -7.0, (6.0 if tall else 4.6); X = 7.2 if tall else 11.5
-    for i in range(-3, 9): k.box(0, -.26 , zb - 1.0 + i * 1.95 + .97, 40, .5, 1.94, M.wood(('#7a4a28', '#6d4124', '#835231')[i % 3], 'x', .38, .8, .5, .05, .35), b=.03)
-    F.cloth(-X, X, zb + .35, zf, [(0, 0, rx + 1.0, rz + 1.0)] + [(*pile_at(P, tall, o), 1.0, 1.1) for o in ('first', 'last')], n=620 if tall else 820)
-    for s in range(1, 17): x, z, yaw = S.pos(s); F.slice_(x, z, yaw * 1.0 + R.uniform(-.05, .05), s, s)
-    # inside the ring: coffee, melting butter
-    jam, syr, juice, marm = F.sauce('#8f0d18', .5), F.sauce('#8a3a08', .6), F.soft('#f0a22e', .5, .25, .3, .05), F.sauce('#c85a0c', .5)
-    if tall: S.steam = (.62, 1.0, -.80); mug(k, .62, -.80, .92, '#2c7f7c'); butterdish(k, -1.10, -1.08, .58, -.25)
-    else: S.steam = (1.55, 1.2, -.50); mug(k, 1.55, -.50, 1.05, '#2c7f7c'); butterdish(k, -.75, -.72, .85, -.2)
-    for o in ('first', 'last'): x, z = pile_at(P, tall, o); board(k, x, z, o.capitalize(), -.10 if o == 'first' else .10)
-    ging = M.cloth('#b3392e', 60)
-    if tall:
-        jar(k, -3.0, -4.75, 1.05, jam, ging); jug(k, 2.95, -4.75, 1.05, syr); jar(k, -1.75, -5.6, .85, marm, ging); k.lathe(1.75, 0, -5.7, [(0, .03), (.44, .03), (.56, 1.35), (0, 1.36)], juice, n=40); k.lathe(1.75, .0, -5.7, [(0, 0), (.48, 0), (.62, 1.75)], F.pane(), n=40); flower(k, -4.7, -5.7); jar(k, 4.6, -5.2, 1.1, juice, None)
-        fr = [(-3.6, -3.55, .30), (3.75, -3.2, .27), (4.1, -2.75, .22)]; spoon(k, 1.9, 5.15, .25, 1.0); spoon(k, -1.0, 5.55, .12, 1.05, True); fr += [(-3.3, 4.85, .33), (-2.65, 5.2, .28)]; bl = [(3.6, 5.1), (3.9, 4.75), (3.2, 5.45), (-3.7, 3.3), (4.2, 5.3), (0.2, 4.95), (3.35, 2.7)]
-    else:
-        jar(k, -5.9, -3.7, 1.15, jam, ging); jug(k, 5.9, -3.5, 1.2, syr); jar(k, -4.0, -4.8, .95, marm, ging); k.lathe(4.1, 0, -5.0, [(0, .03), (.46, .03), (.58, 1.4), (0, 1.41)], juice, n=40); k.lathe(4.1, 0, -5.0, [(0, 0), (.5, 0), (.64, 1.8)], F.pane(), n=40); flower(k, -7.9, -5.2); jar(k, 7.7, -5.0, 1.2, marm, ging)
-        k.lathe(-8.0, 0, .3, [(0, .03), (1.2, .03), (1.75, .2), (1.78, .24), (1.72, .25), (1.2, .1), (0, .08)], F.china(), n=80); fr = [(-7.6, .2, .36), (-8.3, -.2, .33), (-8.5, .75, .35), (-7.8, .95, .30), (-6.3, 3.4, .30), (6.9, -1.6, .3)]; spoon(k, 7.6, 2.4, 1.15, 1.25); spoon(k, 8.7, 2.0, 1.25, 1.25, True); bl = [(6.9, 1.0), (7.25, .7), (7.3, 1.25), (-6.1, 3.9), (-3.4, 4.2), (3.6, 4.1), (6.6, -2.2)]
-    for i, (x, z, s) in enumerate(fr): F.strawberry(k, x, s * (.95 if not (not tall and i < 4) else 1.3), z, s, (1.35 + .3 * math.sin(i * 2.1), 0, i * 1.9))
-    for i, (x, z) in enumerate(bl): F.blueberry(k, x, .15, z, .155, (.5 * math.sin(i), i, .6))
+    for i in range(-3, 9): k.box(0, -.26 , zb - 1.0 + i * 1.95 + .97, 40, .5, 1.94, M.wood(('#4a2f20', '#43291c', '#513524')[i % 3], 'x', .38, .8, .5, .05, .35), b=.03)
+    F.cloth(-X, X, zb + .35, zf, [(0, 0, rx + 1.0, rz + 1.0)], n=620 if tall else 820)
+    for s in range(1, 17): x, z, yaw = S.pos(s); F.slice_(x, z, yaw * 1.0 + R.uniform(-.05, .05), 0, s)   # no number burnt in: the page writes one only where a racer stands or a napkin may lie
+    S.steam = None   # calm table (28 Dec, owner: "very cluttered"): no jars, plants, fruit, cutlery, mug or boards; the version before is in git, 7d11ec3a
     goal(k, S); chevrons(k, 0, rz - 1.08)
     def spot(r):
         if r.random() < .6: x, z, _ = S.pos(r.uniform(0, 16)); q = r.choice((-1, 1)) * r.uniform(.6, 1.1); l = math.hypot(x, z); return x * (1 + q / l), z * (1 + q / l), .03
         return r.uniform(-rx - 1.5, rx + 1.5), r.uniform(-rz - 1, rz + 1.6), .03
-    F.crumbs(k, 330 if tall else 420, spot); k.obj('things'); room(S, tall); lights(S, P); return S
+    F.crumbs(k, 70 if tall else 90, spot); k.obj('things'); room(S, tall); lights(S, P); return S
 def camera(S, P):
     W, H = P['size']; D = P['D']; o = Vector((0, math.sin(PITCH) * D + .3, math.cos(PITCH) * D)); f = P['u'] * D; sc = bpy.context.scene; cam = bpy.data.cameras.new('cam'); co = link(bpy.data.objects.new('cam', cam)); co.location = o; co.rotation_euler = (-PITCH, 0, 0); sc.camera = co
     cam.sensor_fit = 'HORIZONTAL'; cam.sensor_width = 36; cam.lens = 36 * f / W; m = max(W, H); cam.shift_x = (W / 2 - P['at'][0]) / W; cam.shift_y = (P['at'][1] - H / 2) / W; cam.clip_end = 200; cam.dof.use_dof = True; cam.dof.focus_distance = D - .6; cam.dof.aperture_fstop = cam.lens / 1000 / (.20 if S.tall else .22); cam.dof.aperture_blades = 7
@@ -103,11 +87,11 @@ def lights(S, P):
     camera(S, P); light(S)
 def light(S):
     def rotq(v): return Vector(v).to_track_quat('Z', 'Y').to_euler()
-    l = bpy.data.lights.new('sun', 'SUN'); l.energy = 8.5; l.color = (1, .62, .30); l.angle = math.radians(2.6); S.sun = link(bpy.data.objects.new('sun', l)); S.sun.rotation_euler = rotq(SUN)
+    l = bpy.data.lights.new('sun', 'SUN'); l.energy = float(os.environ.get('SUN', 6.8)); l.color = (1, .62, .30); l.angle = math.radians(2.6); S.sun = link(bpy.data.objects.new('sun', l)); S.sun.rotation_euler = rotq(SUN)
     def area(n, p, size, e, col, to=(0, 0, 0)): l = bpy.data.lights.new(n, 'AREA'); l.size = size; l.energy = e; l.color = col; o = link(bpy.data.objects.new(n, l)); o.location = p; o.rotation_euler = rotq(Vector(p) - Vector(to)); o.visible_camera = False; return o
     k = Kit(); m = F.soft('#4a3320', 0); q = SUN.to_track_quat('Z', 'Y').to_matrix().to_4x4(); c = Matrix.Translation(SUN * 17)   # the side window the sun comes through: frame and bars lie as soft shadows on the cloth, the ring stays in the sun
-    for v, w in ((-4.85, .5), (-16.4, 20.), (15.0, 20.)) if S.tall else ((-4.55, .5), (-16.2, 20.), (14.1, 20.)): k.raw(*kit._box(60, w, .1, 0), m, c @ q @ Matrix.Translation((0, v, 0)))   # on the cloth: z = v - .155 x
+    for v, w in ((-4.85, .5), (-16.4, 20.), (17.2, 20.)) if S.tall else ((-4.55, .5), (-16.2, 20.), (14.1, 20.)): k.raw(*kit._box(60, w, .1, 0), m, c @ q @ Matrix.Translation((0, v, 0)))   # on the cloth: z = v - .155 x
     o = k.obj('bars'); o.visible_camera = False; o.visible_glossy = False
-    area('window', (1, 6.5, -11), 9, 520, (.60, .72, 1)); area('bounce', (4, 7, 12), 9, 210, (1, .80, .62))
+    area('window', (1, 6.5, -11), 9, 420, (.60, .72, 1)); area('bounce', (4, 7, 12), 9, 210, (1, .80, .62))
 def setup(sp=96, denoise=True, scale=100):
     sc = bpy.context.scene; r = sc.render; r.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = sp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .03; cy.use_denoising = denoise; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_prefilter = 'ACCURATE'; cy.max_bounces = 8; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.transparent_max_bounces = 16; cy.sample_clamp_indirect = 4; cy.blur_glossy = 1.; cy.caustics_reflective = cy.caustics_refractive = False; r.use_persistent_data = False; r.resolution_percentage = scale; r.film_transparent = True; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .1

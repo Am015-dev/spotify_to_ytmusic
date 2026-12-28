@@ -47,10 +47,17 @@ def save(batch, page_md5):
         elif it.get('svg'):
             shot = 'shot-%d.svg' % i
             open(os.path.join(d, shot), 'w', encoding='utf-8').write(urllib.parse.unquote(it['svg'].split(',', 1)[1]))
+        more = []
+        for e in it.get('extra') or []:   # canvases alone, page copy alone
+            if e.get('png'):
+                name = 'shot-%d-%s.jpg' % (i, ''.join(ch for ch in str(e.get('name')) if ch.isalnum()))
+                open(os.path.join(d, name), 'wb').write(base64.b64decode(e['png'].split(',', 1)[1]))
+                more.append('![%s](%s)' % (name, name))
         json.dump(st, open(os.path.join(d, 'state-%d.json' % i), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
         summ = (st.get('game') or {}).get('summary') or {}
         md += ['## %d. %s' % (i, (it.get('note') or '').strip()), '',
-               ('![shot %d](%s)' % (i, shot)) if shot else '(no shot)', '',
+               ('![shot %d](%s)' % (i, shot)) if shot else '(no shot)', ''] + more + [
+               *(['- picture: ' + str(it['err'])] if it.get('err') else []),
                '- url: ' + str(st.get('url')), '- scn: ' + str(st.get('scn')),
                '- viewport: %sx%s dpr %s %s' % (vp.get('w'), vp.get('h'), vp.get('dpr'), vp.get('orient')),
                '- build: ' + str(st.get('build')), '- time: ' + str(st.get('t')),
@@ -146,7 +153,12 @@ class H(SimpleHTTPRequestHandler):
     def with_bug(self, f):   # every page gets the bug button, also Nightrun, Overdrive and the test pages that are built without it (owner, 28 Dec: "use the local web app so I can send you bugs directly")
         import re
         h = open(f, encoding='utf-8', errors='replace').read(); m = re.search(r'<head(\s[^>]*)?>', h) or re.search(r'<!doctype[^>]*>', h, re.I); i = m.end() if m else 0
-        tool = '' if '/__report' in h else '<script>' + open(os.path.join(SP, 'shell', 'gx-devreport.js'), encoding='utf-8').read() + '</script>'
+        js = open(os.path.join(SP, 'shell', 'gx-devreport.js'), encoding='utf-8').read()
+        baked = re.search(r'<script>\s*/\* GX dev bug notes.*?</script>', h, re.S)   # a built page carries an older copy: serve today's instead
+        if baked:
+            md5 = re.search(r"var BUILD = '([^']*)'", baked.group(0))
+            h = h[:baked.start()] + '<script>' + js.replace('__GX_BUILD_MD5__', md5.group(1) if md5 else '') + '</script>' + h[baked.end():]
+        tool = '' if '/__report' in h else '<script>' + js + '</script>'
         h = h[:i] + self.PRE + h[i:]; j = h.rfind('</body>'); self.html(h[:j] + tool + h[j:] if j > 0 else h + tool)
 
     TEST_NOW = [('test/nightrun-new/?look=new&street=new&sky=avenue&film=0', 'Nightrun', 'FLIGHT: near camera, new plated ships. ON FOOT: new 3D street (first street)'),

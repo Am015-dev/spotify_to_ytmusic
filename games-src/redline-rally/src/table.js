@@ -56,7 +56,7 @@ function setGate(gear, opts, from) {
   kn.onpointerdown = null; kn.className = 'knob g' + gear; kn.textContent = gear; kn.style.left = kn.style.top = '';
   if (old !== gear && !noAnim() && !CALM) { var a = GXY[old], b = GXY[gear], f = function (x, y) { return { left: x + '%', top: y + '%' }; }; kn.animate(a[0] === b[0] ? [f(a[0], a[1]), f(b[0], b[1])] : [f(a[0], a[1]), f(a[0], 50), f(b[0], 50), f(b[0], b[1])], { duration: a[0] === b[0] ? 150 : 260, easing: 'cubic-bezier(.3,0,.2,1)' }); }
 }
-function engine(n) { var h = ''; for (var k = 0; k < n; k++) h += card('H'); return '<div class="engine" aria-label="Engine: ' + plural(n, 'heat card') + '"><div class="heat">' + h + '</div></div>'; }
+function engine(n) { var h = ''; for (var k = 0; k < n; k++) h += card('H'); return '<div class="engine' + (n <= 1 ? ' low' : '') + '" aria-label="Engine: ' + plural(n, 'heat card') + '"><div class="heat">' + h + '</div><b class="en">' + n + '</b></div>'; }
 function thermo(n, max) { max = max || ENGINE0; return '<span class="thermo' + (n <= 1 ? ' hot' : '') + '"><i style="height:' + Math.round((1 - Math.min(max, n) / max) * 100) + '%"></i></span>'; }   /* spent heat rises in the glass */
 function placesHtml(v, n) {   /* as many places as the gear */
   var h = ''; for (var k = 0; k < n; k++) { var c = v.cards[k]; h += '<span class="place">' + (c ? c.back ? card('back') : card(c.x, c.fresh ? 'turn' : '', c.x === 'X' ? c.v : null) : '') + '</span>'; } return h;
@@ -64,17 +64,17 @@ function placesHtml(v, n) {   /* as many places as the gear */
 function sumOf(v) { var s = 0, any = 0; v.cards.forEach(function (c) { if (!c.back) { s += c.v; any = 1; } }); return any ? s + (v.adr || 0) : null; }
 function setDial(s) {   /* the needle shows my total, the red part begins above the next corner's limit */
   var e = $('#sum'), n = s == null || s === '' ? 0 : parseInt(s, 10), at = Math.round(UI.vis[UI.seat].p), nc = nextCorner(at); if (nc && at + nc.d > total(G)) nc = null;   /* no limits after the line */
-  var over = nc && s !== '' && s != null && n > nc.limit; e.textContent = s == null ? '' : s; $('#needle').style.transform = 'rotate(' + dialA(n) + 'deg)'; $('#dRed').setAttribute('d', nc && nc.limit < DMAX ? dialRed(nc.limit) : ''); $('.dial').classList.toggle('over', !!over); $('.dial').setAttribute('aria-label', 'Speed ' + (s || 0) + (nc ? ', next corner limit ' + nc.limit : ''));
+  var over = nc && s !== '' && s != null && n > nc.limit && (isWide() || n >= nc.d); e.textContent = s == null ? '' : s; $('#needle').style.transform = 'rotate(' + dialA(n) + 'deg)'; $('#dRed').setAttribute('d', nc && nc.limit < DMAX ? dialRed(nc.limit) : ''); $('.dial').classList.toggle('over', !!over); $('.dial').setAttribute('aria-label', 'Speed ' + (s || 0) + (nc ? ', next corner limit ' + nc.limit : ''));
 }
 /* o: {gear, from, opts (choosing), places, sum, acts (html of the buttons)} */
 function drawMat(o) {
   var i = UI.seat, v = UI.vis[i]; o = o || UI.matO || {}; UI.matO = o;
   var g = o.gear || v.gear, n = o.places != null ? o.places : Math.max(v.cards.length, 0), s = o.sum != null ? o.sum : sumOf(v), hd = '<b class="sum" id="sum"></b>';
-  if (!$('#gears')) $('#mat').innerHTML = '<div class="gw">' + gate(g, 1) + '</div><div class="dial" role="img">' + dialSvg() + hd + '</div><div class="store" id="store"></div><div class="play"><div class="places" id="table"></div><div class="acts" id="acts"></div></div>';
+  if (!$('#gears')) $('#mat').innerHTML = '<div class="gw">' + gate(g, 1) + '</div><p id="why"></p><div class="dial" role="img">' + dialSvg() + hd + '</div><div class="store" id="store"></div><div class="play"><div class="places" id="table"></div><div class="acts" id="acts"></div></div>';
   $('#foot').style.setProperty('--cc', COLS[G.cars[i].col].hex); setGate(g, o.opts, o.from); setDial(s);
   var en = Math.max(0, v.eng - (o.paid || 0)), st = $('#store'), fill = st.querySelector('.thermo i'), was = fill && fill.style.height; st.innerHTML = pile('deck', v.deck, 'back', 'Draw pile') + engine(en) + thermo(en, v.max) + pile('disc', v.disc, v.top || 'back', 'Discard pile');
   if (was && !noAnim()) { fill = st.querySelector('.thermo i'); var to = fill && fill.style.height; if (fill && to !== was) fill.animate([{ height: was }, { height: to }], { duration: 500, easing: 'ease-out' }); }
-  $('#table').innerHTML = o.cards || placesHtml(v, n); var ac = $('#acts'), home = isWide() ? $('#line') : $('#mat .play'); if (ac.parentNode !== home) home[isWide() ? 'prepend' : 'append'](ac); ac.innerHTML = o.acts || ''; $('#foot').classList.toggle('done', !o.opts && !n);
+  $('#table').innerHTML = o.cards || placesHtml(v, n); var ac = $('#acts'); if (ac.parentNode !== $('#line')) $('#line').prepend(ac); var di = $('#mat .dial'), pl = $('#mat .play'); if (phone() !== (di.parentNode === pl)) phone() ? pl.append(di) : $('#store').before(di);   /* phone: my speed lies in one tray with its cards */ ac.innerHTML = o.acts || ''; $('#foot').classList.toggle('done', !o.opts && !n);
 }
 /* a card that leaves my hand leaves its place empty: the others lie still until cards are drawn or a new turn begins (UI.places = null) */
 function handPlaces(H) {
@@ -92,8 +92,8 @@ function drawHand(o) {   /* o: {sel: indexes lying in front of me (choosing) or 
   });
   $('#hand').style.setProperty('--n', Math.max(7, ids.length)); $('#hand').innerHTML = h;
 }
-function say(t, cls) {   /* the first sentence is the order (or the news), what follows stands small under it */
-  var m = $('#msg'), k = /^(.+?[.!?]) (.+)$/.exec(t || ''); if (m.textContent !== t) m.innerHTML = k ? '<span>' + esc(k[1]) + ' <small>' + esc(k[2]) + '</small></span>' : esc(t); m.className = cls || ''; signsClear(); }
+function say(t, cls, brief) {   /* the first sentence is the order (or the news), what follows stands small under it. A phone shows the order alone (brief: its shorter form), a tap on it says the rest */
+  var m = $('#msg'), k = /^(.+?[.!?]) (.+)$/.exec(t || ''); m._more = brief ? t : k ? k[2] : ''; if (phone()) { if ($('#why')) $('#why').textContent = k ? k[2] : ''; if (brief || k && cls !== 'warn') { t = brief || k[1]; k = null; } } if (m.textContent !== t) m.innerHTML = k ? '<span>' + esc(k[1]) + ' <small>' + esc(k[2]) + '</small></span>' : esc(t); m.className = cls || ''; signsClear(); }
 function signsClear() { if (on3()) return;   /* a corner sign whose number lies behind the message or the dashboard is not drawn half: the note on the road says the limit */
   var m = $('#msg').getBoundingClientRect(), low = $('#mapw').getBoundingClientRect().bottom; document.querySelectorAll('#mSigns .sign[data-idx]').forEach(function (e) { var r = e.querySelector('.sh text').getBoundingClientRect(); e.style.visibility = r.bottom > low || m.width && r.right > m.left && r.left < m.right && r.bottom > m.top && r.top < m.bottom ? 'hidden' : ''; });
 }
@@ -104,11 +104,11 @@ function seenRank() {
   var r = rankList(G), end = total(G), V = UI.vis;
   return r.slice().sort(function (a, b) { var x = V[a], y = V[b]; return (x.p >= end && y.p >= end ? 0 : Math.round(y.p) - Math.round(x.p) || laneRank(x) - laneRank(y)) || r.indexOf(a) - r.indexOf(b); });
 }
-function ranks() { var k = seenRank().join(); if (k !== UI.rankK) { UI.rankK = k; drawRivals(); where(); } }
+function ranks() { var k = seenRank().join(); if (k !== UI.rankK) { UI.rankK = k; drawRivals(); where(); } drawRace(); }
 
 /* ---------- the rivals: people at the edge of the place. Built once, then only what changes is touched ---------- */
 function drawRivals() {
-  if (!G) return; var R = G.cars.filter(function (c) { return c.i !== UI.seat; }), key = UI.seat + ':' + UI.rtok0 + ':' + R.map(function (c) { return c.i + c.name; }).join(), rank = seenRank();
+  if (!G) return; drawRace(); $('#game').classList.toggle('his', UI.act >= 0 && UI.act !== UI.seat); var R = G.cars.filter(function (c) { return c.i !== UI.seat; }), key = UI.seat + ':' + UI.rtok0 + ':' + R.map(function (c) { return c.i + c.name; }).join(), rank = seenRank();
   if ($('#rivals')._k !== key) {
     $('#rivals')._k = key; var h = [[], []]; R.forEach(function (c, k) { h[k % 2].push('<button class="rm' + (c.legend ? ' auto' : '') + '" id="m' + c.i + '" data-car="' + c.i + '" style="--cc:' + COLS[c.col].hex + '"><span class="por">' + face(c.drv, COLS[c.col].hex) + '</span><b class="who">' + esc(nameOf(c.i)) + '</b><span class="mini"><span class="knob"></span>' + (c.legend ? '' : '<span class="tw"></span>') + '</span><i class="rk"></i><span class="places"></span></button>'); });
     $('#riv0').innerHTML = h[0].join(''); $('#riv1').innerHTML = h[1].join(''); $('#game').classList.toggle('solo', !R.length); $('#game').classList.toggle('many', R.length > 5);
@@ -179,7 +179,7 @@ function ringCar(i) { MAP.ring = i; }
 
 /* ---------- the camera: the whole circuit on a wide screen, my stretch on a phone. It moves only when something is off screen ---------- */
 function sizeMap() {
-  var r = $('#mapw').getBoundingClientRect(); MAP.W = Math.max(50, r.width); MAP.H = Math.max(50, r.height); if (!G) return; var w = isWide(); MAP.pt = w ? 58 : 116; MAP.pb = w ? 66 : 24; MAP.px = w ? Math.max(104, MAP.W * .066) : 0;
+  var r = $('#mapw').getBoundingClientRect(); MAP.W = Math.max(50, r.width); MAP.H = Math.max(50, r.height); if (!G) return; var w = isWide(); if (w) { MAP.pt = 58; MAP.pb = 66; } else pads(); MAP.px = w ? Math.max(104, MAP.W * .066) : 0;
   if (on3()) { paintDash(); setCam(wholeCam()); return ROAD3D.size(); }
   liveSize(); paintDash(); landFor(!$('#title').hidden ? gridCam().s : w ? wholeCam().s : zoom()); lookAtMe(true);
 }

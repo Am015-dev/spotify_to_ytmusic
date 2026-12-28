@@ -1,7 +1,7 @@
 /* CARS: every car, traffic car and boat of the game in real plastic. The owner's shapes stay: only surfaces, lamps and the way the body rides on its wheels change.
    All vehicles wear the game's few shared materials, so one shader patch reaches them all. Each vertex learns which brick it belongs to (fP place in the brick, fH half size):
    seams, bevels, tint, dents and loose bricks follow the true bricks. Speeds, grip and hit boxes are never touched. */
-const FC = FILM.cars = { off: /[?&]cars=0/.test(location.search) || !/[?&]cars=1/.test(location.search) && matchMedia('(pointer:coarse)').matches /* plain surfaces. Owner's iPhone, 28 Dec: his own car was not drawn at all with these surfaces; phones stay plain until ?cars=1 has been seen working there (99-carcheck.js looks at every material and repairs) */, hits: [], ships: new Set(), mats: new Set(), t: 0, geo: new WeakSet(), stat: { tris: 0, ms: 0 } };
+const FC = FILM.cars = { off: /[?&]cars=0/.test(location.search) /* phones too: the owner's missing car of 28 Dec was a brick file that came too late (97-carload.js), not these surfaces; 99-carcheck.js still looks after them */, hits: [], ships: new Set(), mats: new Set(), t: 0, geo: new WeakSet(), stat: { tris: 0, ms: 0 } };
 FC.lite = () => (FILM.q != null ? FILM.q >= 2 : SET.q === 'low' || lowGfx || !!LOWMEM);
 /* ---------- the plastic ---------- */
 FC.vp = `

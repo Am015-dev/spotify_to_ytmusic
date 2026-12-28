@@ -8776,12 +8776,15 @@ function rockMesh(o,idx){const seed=Math.round(o.x*7+o.y*13)+idx*101;const gr=gl
 // the engine hum (GA sample 'engine_loop') plays while any ship flies a maneuver; one copy at most, faded in and out
 function engineBed(on){if(on===!!V3.engOn)return;V3.engOn=on;if(typeof sndEngine==='function')sndEngine(on)}
 // ---- sync the scene with G ----
+// the guard, once per change of the game: why a ship that lives has no model to see ('' = it has one). What it put back stands in the bug note (dev.js)
+function lostModel(s,m){const U=m.userData,a=V3.anim[s.id];return U.spent?'its hull had come apart':a&&a.boom?'its end was still playing':!U.mdl.visible?'its hull was hidden':m.parent!==V3.root?'it was out of the scene':''}
 function sync3D(){if(!V3.on||!G)return;matFit();if(PH)PH.wake();
-  const gid=G.seed+':'+G.ships.length+':'+G.rocks.length+(G.turned?':t':'')+(G.ms&&G.ms.rk||'');if(V3.gid!==gid){V3.gid=gid;V3.keep={};for(const k in V3.ships)V3.root.remove(V3.ships[k]);V3.ships={};V3.rocks.forEach(r=>V3.root.remove(r));V3.rocks=[];V3.anim={};V3.later=[];setMatColors();
+  const gid=G.seed+':'+G.ships.length+':'+G.rocks.length+(G.turned?':t':'')+(G.ms&&G.ms.rk||'');/* another game object is another battle, also with the same dice (Retry of a lesson, a loaded round): a hull that broke apart there must not come back. Only an online guest gets a new object for the same battle */if(V3.gid!==gid||V3.g!==G&&!(typeof NET!=='undefined'&&NET.role==='client')){V3.gid=gid;V3.keep={};V3.hitAt={};for(const k in V3.ships)V3.root.remove(V3.ships[k]);V3.ships={};V3.rocks.forEach(r=>V3.root.remove(r));V3.rocks=[];V3.anim={};V3.later=[];if(XWF.act)XWF.act.reset();setMatColors();
     G.rocks.forEach((o,i)=>{const m=o.sat?new THREE.Group():o.wreck?wreckMesh(o):o.deb?debrisMesh(o):rockMesh(o,i);V3.root.add(m);V3.rocks.push(m)})}
-  V3.bombs=V3.bombs||{};const live=new Set((G.bombs||[]).map(t=>t.id));for(const id in V3.bombs)if(!live.has(id)){V3.root.remove(V3.bombs[id]);delete V3.bombs[id]}
+  V3.g=G;V3.bombs=V3.bombs||{};const live=new Set((G.bombs||[]).map(t=>t.id));for(const id in V3.bombs)if(!live.has(id)){V3.root.remove(V3.bombs[id]);delete V3.bombs[id]}
   for(const t of (G.bombs||[]))if(!V3.bombs[t.id]){V3.bombs[t.id]=bombMesh(t);V3.root.add(V3.bombs[t.id])}
-  for(const s of G.ships){let m=V3.ships[s.id];if(!m){m=V3.ships[s.id]=shipMesh(s);V3.root.add(m);m.position.copy(W(s.x,s.y));m.rotation.y=s.h}
+  for(const s of G.ships){let m=V3.ships[s.id];const why=m&&s.alive&&lostModel(s,m);if(why){if(XWF.act)XWF.act.reset(s.id);V3.root.remove(m);delete V3.anim[s.id];m=null;V3.back=(V3.back||0)+1;(V3.backLog=V3.backLog||[]).push(`round ${G.round} ${G.phase}: ${s.id} ${s.name} put back, ${why}`);if(V3.backLog.length>10)V3.backLog.shift()}
+    if(!m){m=V3.ships[s.id]=shipMesh(s);V3.root.add(m);m.position.copy(W(s.x,s.y));m.rotation.y=s.h}
     m.visible=s.alive||(V3.anim[s.id]&&V3.anim[s.id].boom)||!!(V3.keep&&V3.keep[s.id]);if(!XWF.act&&m.userData.mdl&&m.userData.mdl.damage)at(s.id,()=>{const h=hullDmg(s);m.userData.mdl.damage(!h?0:h*2>=s.hull?2:1)});if(!V3.anim[s.id]){m.position.copy(W(s.x,s.y));m.rotation.y=s.h}}
   drainFx();drawGuides();tags3D()}
 // hits land when the bolt arrives: effects on a ship that was just shot at are delayed until then
@@ -9691,7 +9694,7 @@ function near(s,P,t0,dur){const b=B(s),n=70;for(const o of G.ships.concat(G.rock
     const d0=Math.hypot(P[0].x-o.x,P[0].y-o.y),e=P[P.length-1],d1=Math.hypot(e.x-o.x,e.y-o.y);if(best>lim||best>Math.min(d0,d1)-4)continue;const dir=[(x[0]-o.x)/best,-(x[1]-o.y)/best],t=t0+dur*k0-60,pow=clamp(1.5-best/lim,.5,1);R.hits.push({id:s.id,t,dir,pow,near:1});if(isS)R.hits.push({id:o.id,t:t+70,dir:[-dir[0],-dir[1]],pow:pow*.8,near:1})}}
 function skip(){for(const id in R.fly)delete R.fly[id];R.dial=null;for(const a of R.shots)a.cut=1;R.shots.length=0;for(const h of R.hits)if(h.dead)over(h);R.hits=R.hits.filter(h=>!h.near&&!h.dead)}
 // ---- what the game tells: the same list three3d.js drains. true = done here
-X.act={R,bake,lean,weight,skip,fx(f,m){if(!V3.on||reduceMotion())return false;const now=performance.now();
+X.act={R,bake,lean,weight,skip,reset,fx(f,m){if(!V3.on||reduceMotion())return false;const now=performance.now();
   if(f.k==='move'&&m){const s=ship(f.id),F=R.fly[f.id];if(F&&F.path.length===f.path.length&&f.dur>200){F.lead+=now-(F.t0+F.lead);F.t0=now-F.lead;F.M.lead=F.lead/1000}else if(s&&f.dur>200)start(s,f.path,now,0,f.dur,f);else delete R.fly[f.id];return false}
   if(f.k==='shot'){R.aim={f,t:now};return true}
   if(R.aim&&R.aim.f.d===f.id&&['shield','hull','crit','boom','miss'].includes(f.k)&&!(f.k==='shield'&&f.n===0)){const p=R.aim.f,a=V3.ships[p.a];R.aim=null;const h={id:f.id,sh:0,hull:0,crit:0};// the result is known: everything it brought becomes ONE row
@@ -9736,7 +9739,7 @@ function shieldMat2(){return new THREE.ShaderMaterial({uniforms:{amp:{value:0},h
       #include <colorspace_fragment>
     }`})}
 // ---- the end: the hull comes apart into the parts FLEET names, else into four pieces cut from the model itself (same material, nothing to compile)
-function split(m){const mdl=m.userData.mdl,out=[];if(mdl.split){mdl.split().slice().forEach((o,k)=>{if(!o.children.length)return;const pv=o.position.clone(),h=new THREE.Group();h.userData.part=o;h.visible=false;V3.fxRoot.add(h);out.push({h,pv,k,o})});return out}
+function split(m){const mdl=m.userData.mdl,out=[];m.userData.spent=1;/* never whole again: a ship that lives needs a new model */if(mdl.split){mdl.split().slice().forEach((o,k)=>{if(!o.children.length)return;const pv=o.position.clone(),h=new THREE.Group();h.userData.part=o;h.visible=false;V3.fxRoot.add(h);out.push({h,pv,k,o})});return out}
   m.updateWorldMatrix(true,true);const inv=mdl.matrixWorld.clone().invert(),bx=new THREE.Box3();const T=[];
   mdl.traverse(o=>{if(!o.isMesh||o.isSprite||!o.geometry||!o.geometry.attributes.position||[].concat(o.material)[0].blending===THREE.AdditiveBlending)return;T.push([o,inv.clone().multiply(o.matrixWorld)])});for(const [o,M] of T){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bx.union(o.geometry.boundingBox.clone().applyMatrix4(M))}
   if(!T.length)return out;const L=bx.getSize(V(0,0,0)),C=bx.getCenter(V(0,0,0));const P=[0,1,2,3].map(()=>new THREE.Group()),p=V(0,0,0),tri=V(0,0,0);
@@ -9745,6 +9748,8 @@ function split(m){const mdl=m.userData.mdl,out=[];if(mdl.split){mdl.split().slic
     lists.forEach((l,k)=>{if(!l.length)return;const g2=new THREE.BufferGeometry();for(const a in G0.attributes)g2.setAttribute(a,G0.attributes[a]);g2.setIndex(l);const q2=new THREE.Mesh(g2,o.material);q2.matrixAutoUpdate=false;q2.matrix.copy(M);q2.castShadow=true;q2.frustumCulled=false;P[k].add(q2)})}
   const at0=[[.36,0],[-.05,-.32],[-.05,.32],[-.3,0]];P.forEach((o,k)=>{if(!o.children.length)return;const pv=V(C.x+at0[k][0]*L.x,C.y,C.z+at0[k][1]*L.z),h=new THREE.Group();o.position.copy(pv).multiplyScalar(-1);h.add(o);h.visible=false;V3.fxRoot.add(h);out.push({h,pv,k})});return out}
 function over(h){if(h.done)return;h.done=1;const m=V3.ships[h.id];if(m){m.visible=false;delete V3.anim[h.id]}for(const r of h.rest||[]){V3.fxRoot.remove(r.h);r.h.traverse(o=>{if(o.isMesh){const g=o.geometry;for(const a in g.attributes)delete g.attributes[a];/* shared with the living ships: only the own index goes */g.dispose()}})}h.rest=[]}
+// another battle (no id), or one ship gets a new model: its rows end here, or an old end would hide the new ship
+function reset(id){for(const h of R.hits)if(!id||h.id===id)over(h);R.hits=R.hits.filter(h=>id&&h.id!==id);if(id){delete R.fly[id];return}R.fly={};R.shots=[];R.burst=[];R.dial=R.aim=null}
 const BREAK=.62,END=2;
 // ---- drawing: one cloud of points (glow and smoke), one set of spark lines, one set of plates, two of bolts: five draws, whatever happens
 const NP=700,NL=300,NI=64,NB=24;
@@ -15186,7 +15191,7 @@ GXR.init({key:'nebula-aces',title:'Rules',pages:PAGES,opens:'[data-a="rules"]',o
     if (typeof G === 'undefined' || !G) return { summary: { screen: 'no game (title or menu)' } };
     var full; try { full = JSON.parse(JSON.stringify(G)); } catch (e) { full = null; }
     return { summary: { phase: G.phase, round: G.round, turn: G.turn, cur: G.cur, seed: G.seed, mode: typeof UI !== 'undefined' ? UI.mode : null,
-        winner: G.winner, ask: G.q ? G.q.key : null, pts: G.pts, ships: (G.ships || []).length, lastLog: (G.log || []).slice(-5) }, G: full };
+        winner: G.winner, ask: G.q ? G.q.key : null, pts: G.pts, ships: (G.ships || []).length, modelsPutBack: typeof V3 !== 'undefined' && V3.backLog || [], lastLog: (G.log || []).slice(-5) }, G: full };
   };
 })();
 (function () {
