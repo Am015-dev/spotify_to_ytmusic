@@ -44,13 +44,14 @@ def side(p):return p*A(1,1,0)+np.abs(p[:,2:3])*A(0,0,1)   # both sides at once
 PAL=[]
 class Man:
     def __init__(s,sw=.19,hw=.10,ua=.28,fa=.26):
-        a=A(0,-.766,.643);s.a=a;s.S=A(0,1.42,sw);s.E=s.S+a*ua;s.W=s.E+a*fa;s.K=A(.012,.50,hw+.02);s.N=A(0,.09,hw+.025);s.J=A(0,.93,hw);s.ua,s.fa=ua,fa;s.V=[];s.NN=[];s.B=[];s.T=[];s.M=[];s.C=[];s.O=[];s.F=[];s.n=0;s.pal=[];s.names=[]
+        a=A(0,-.766,.643);s.a=a;s.S=A(0,1.42,sw);s.E=s.S+a*ua;s.W=s.E+a*fa;s.K=A(.012,.50,hw+.02);s.N=A(0,.09,hw+.025);s.J=A(0,.93,hw);s.ua,s.fa=ua,fa;s.V=[];s.NN=[];s.B=[];s.T=[];s.M=[];s.C=[];s.O=[];s.F=[];s.n=0;s.pal=[];s.names=[];s.q=.79
         s.Z=np.cross(a,A(1,0,0));s.Z=s.Z if s.Z[2]>0 else -s.Z   # outer side of the right arm
     def col(s,c,m):
         k=(tuple(c),m)
         if k not in s.pal:s.pal.append(k)
         return s.pal.index(k)
     def net(s,f,lo,hi,h,tris):
+        tris=tris*s.q
         lo,hi=A(lo),A(hi);n=np.ceil((hi-lo)/h).astype(int)+1;g=[lo[i]+h*np.arange(n[i]) for i in range(3)];P=np.stack(np.meshgrid(*g,indexing='ij'),-1).reshape(-1,3);D=np.concatenate([f(P[i:i+400000]) for i in range(0,len(P),400000)]).reshape(n)
         v,t,_,_=marching_cubes(D,0.);v=v*h+lo
         if len(t)>tris:v,t=fs.simplify(v.astype(np.float32),t.astype(np.int64),target_count=int(tris),agg=3);v=v.astype(float)
@@ -65,7 +66,7 @@ class Man:
         a,b,k=w(v);z=np.zeros(len(v));s.V.append(v);s.NN.append(n);s.B.append(np.stack([z+a,z+b,z+k],1));s.C.append(np.full(len(v),s.col(c,m)));s.O.append(np.ones(len(v)) if paint is None else paint(v,n)*np.ones(len(v)));s.T.append(t+s.n);s.n+=len(v);s.names.append((name,len(t)))
         if f is not None:s.F.append((f,v.min(0)-.06,v.max(0)+.06))
     def add(s,name,f,lo,hi,h,tris,w,c,m,paint=None,shade=True):s.put(name,*s.net(f,lo,hi,h,tris),w,c,m,paint,f if shade else None)
-    def line(s,f,pts,r,w,c,m=7,step=.02,flat=.6,closed=False):
+    def line(s,f,pts,r,w,c,m=7,step=.035,flat=.6,closed=False):
         """a thin cord that lies on the surface of f along pts"""
         P=[];pts=[A(q) for q in pts]+([A(pts[0])] if closed else [])
         for a,b in zip(pts[:-1],pts[1:]):k=max(1,int(np.linalg.norm(b-a)/step));P+=[a+(b-a)*i/k for i in range(k)]
@@ -81,6 +82,19 @@ class Man:
         T=np.array(T);e1,e2=V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]
         if (np.cross(e1,e2)*Q[T[:,0]]).sum()<0:T=T[:,::-1]
         s.put('line',V,T,Q,w,c,m)
+    def plate(s,name,pts,o,ax,ay,th,w,c,m,edge=0.,taper=None):
+        """a flat shape: outline pts (x, y) on the axes ax, ay from o; th = half thickness; edge = how far the outline is pulled in on the faces; taper(x, y) -> thickness 0..1"""
+        Q=A(pts);n=len(Q);ax,ay=nrm(ax),nrm(ay);az=np.cross(ax,ay);mid=Q.mean(0);I=mid+(Q-mid)*(1-edge);tp=np.ones(n) if taper is None else A([taper(x,y) for x,y in I]);V=[];N=[];T=[]
+        at=lambda q,z:A(o)+ax*q[0]+ay*q[1]+az*z
+        def face(P):
+            P=A(P);g=np.cross(P[1]-P[0],P[2]-P[0]);g/=np.linalg.norm(g)+1e-12;k=len(V);V.extend(P);N.extend([g]*len(P));T.extend([[k,k+i,k+i+1] for i in range(1,len(P)-1)])
+        ar=sum(Q[i][0]*Q[(i+1)%n][1]-Q[(i+1)%n][0]*Q[i][1] for i in range(n));q=list(range(n)) if ar>0 else list(range(n))[::-1]
+        def cap(sg):
+            c=at(mid,sg*th*(1 if taper is None else taper(*mid)))
+            for i in range(n):a,b=q[i],q[(i+1)%n];P=[c,at(I[a],sg*th*tp[a]),at(I[b],sg*th*tp[b])];face(P if sg>0 else P[::-1])
+        cap(1);cap(-1)
+        for i in range(n):a,b=q[i],q[(i+1)%n];face([at(I[a],-th*tp[a]),at(Q[a],0),at(Q[b],0),at(I[b],-th*tp[b])][::1]);face([at(Q[a],0),at(I[a],th*tp[a]),at(I[b],th*tp[b]),at(Q[b],0)][::-1])
+        s.put(name,A(V),np.array(T),A(N),w,c,m)
     # ---- who follows which bone
     def one(s,b):return lambda v:(b,b,1.)
     def legw(s,v):
