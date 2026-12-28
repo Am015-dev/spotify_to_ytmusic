@@ -158,7 +158,7 @@ function cardArt(kind,id){const h=hash(kind+id);
   if(id==='dragon'||id==='rattle')return back2(NIGHT[id],h)+G(150,190,0,id==='rattle'?Q.bones(1.6):Q.gold(2.4,4))+`<g transform="translate(290 -8) scale(-.52 .52)">${V[id]('stand')}</g>`;
   if(V[id])return back2(NIGHT[id],h)+fig2(V[id]('stand',100,210),150,194,.8,1);
   if(H[kind]){const e=PW[POWER[id]];return back2(HC[kind],h,{g:60})+e[0](kind)+fig2(H[kind](e[2],100,210),e[3],188,e[4]*(1+(h%5-2)*.03))+e[1](kind)}
-  if(!ENC[id])throw new Error('no picture for '+id);const e=ENC[id];return back2(e[0],h)+(h>>5&1&&!/lost|breath|loud|song|^(f|tr2|rune)-/.test(id)?`<g transform="translate(300 0) scale(-1 1)">${e[1]()}</g>`:e[1]())}
+  if(!ENC[id])throw new Error('no picture for '+id);const e=ENC[id];return back2(e[0],h)+(h>>5&1&&!/lost|breath|loud|song|^(f|e|tr2|rune)-/.test(id)?`<g transform="translate(300 0) scale(-1 1)">${e[1]()}</g>`:e[1]())}
 const card=(kind,id)=>out('card:'+kind+':'+id,()=>make(300,200,()=>cardArt(kind,id)));
 /* backs, 200 x 280: a frame of the deck's colour with one big sign */
 const BK={encounter:['#3a4a8a',()=>eyesDark(0,-6,4.4,'#ffd35a')+L('M-40 40L-24 56L-8 40L8 58L24 42L40 54',INK,6)],power:['#5a3f9a',()=>rays(0,0,40,90,10,'#fff3c4',.4)+star(0,0,58,GOLD)+star(0,0,28,'#fff6d0')],tile:['#5a5484',()=>G(0,60,0,FE.stairs(0,0),1.5)]};
