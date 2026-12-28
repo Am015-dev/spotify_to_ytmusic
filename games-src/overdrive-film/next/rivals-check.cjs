@@ -1,15 +1,17 @@
 /* How do the rivals drive? Races at machine speed, no pictures: the game's own stepSim / tkStep in a loop, seeded dice, a test driver at the wheel.
-   python3 build.py && node rivals-check.cjs <track|city> <good|mid|random|idle> <races> <first seed> [query, e.g. rivals=0] [out.json]
-   Before = rivals=0. One line of JSON per run; lines of one lap for the picture from above go into out.json. */
+   python3 build.py && node rivals-check.cjs <track|city> <good,mid,random,idle> <races> <first seed> [old,new] [out: name for the lines from above]
+   old = the game's own rivals (FILM.rivals.off). One line of JSON per driver and version. */
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
-const R = path.join(__dirname, '../../.staging/overdrive-next'), [track = 'nord', who = 'good', n = '5', seed0 = '1', query = '', out = ''] = process.argv.slice(2);
+const R = path.join(__dirname, '../../.staging/overdrive-next'), [track = 'nord', who = 'good', n = '5', seed0 = '1', ver = 'old,new', out = ''] = process.argv.slice(2);
 const srv = http.createServer((q, a) => { const p = path.normalize(decodeURIComponent(q.url.split('?')[0])); fs.readFile(path.join(R, p === '/' ? 'index.html' : p), (e, d) => { if (e) { a.writeHead(404); return a.end(); }
   if (p === '/') { let t = d.toString(); const s = t.lastIndexOf('<script type="module">'), k = t.indexOf('</script>', s), dice = 'const R=mul(20990)'; if (!t.includes(dice)) throw Error('the dice of the game have moved');
     t = t.slice(0, k) + '\nwindow.__ev=s=>eval(s);\n' + t.slice(k); d = Buffer.from(t.replace(dice, 'const R=(()=>{let f=mul(20990);window.__seed=n=>{f=mul(n);const g=mul(n+1);Math.random=()=>g()};return()=>f()})()')); }
   a.writeHead(200, { 'content-type': { '.js': 'text/javascript', '.json': 'application/json' }[path.extname(p)] || 'text/html;charset=utf-8' }); a.end(d); }); });
 /* ---------- runs inside the game ---------- */
 const TRACK = `(() => {
-  const L0 = 6, W0 = 3.4, LT = 6.4, WT = 3.62; /* the car as it is drawn: 3.5 wide, 6.2 long (the game itself only parts them at 2.5 x 5.4) */
+  /* do two cars stand in each other, as they are drawn (turned as they are turned)? */
+  const body = (a, b) => { const f = tdd(b.dist, a.dist), g = b.x - a.x, c = Math.abs(Math.cos(a.yaw - b.yaw)), s = Math.abs(Math.sin(a.yaw - b.yaw)), l = (L0 + L0 * c + W0 * s) / 2, w = (W0 + W0 * c + L0 * s) / 2; return [a, b].every(q => { const S = Math.sin(q.yaw), C = Math.cos(q.yaw); return Math.abs(f * C + g * S) < l && Math.abs(g * C - f * S) < w; }); };
+  const L0 = 5.9, W0 = 3.3, LT = 6.4, WT = 3.62; /* the car as it is drawn: 3.5 wide, 6.2 long (the game itself only parts them at 2.5 x 5.4) */
   window.__race = (track, who, seed, rec) => { __seed(seed); menuTab = 'quick'; menuTrack = track; if (window.__rvCls) userCls = CLASSES.find(c => c.id === __rvCls); T = 0; acc = 0; startRace(); state = 'race'; cdT = 0; CC = null; slowmo = 0;
     const ai = ships.filter(s => s !== pl), M = { over: 0, onMe: 0, byMe: 0, contact: 0, contactMe: 0, lapTicks: 0, lapMe: 0, off: 0, spins: 0, brakes: 0, rubMin: 9, rubMax: 0, lead: 0, ms: 0, steps: 0 }, side = new Map(), touch = new Map(), lines = ai.map(() => []), me = [], bin = 12, nb = Math.ceil(TD.L / bin), at = Array.from({ length: nb }, () => []), brk = new Map(), dice = mul(seed * 7 + 3);
     let rs = 0, rt = 0; const ctl0 = window.__ctl0 || (window.__ctl0 = ctlPlayer);
@@ -25,7 +27,7 @@ const TRACK = `(() => {
       for (let i = 0; i < ships.length; i++) { const a = ships[i]; if (a.dead > 0) continue; const B = R15_b(a, a.x); if (a.x < B[0] - .3 || a.x > B[1] + .3) M.off++; for (let j = i + 1; j < ships.length; j++) { const b = ships[j]; if (b.dead > 0 || a.air || b.air) continue; const dd = b.dist - a.dist, dx = Math.abs(b.x - a.x), k = key(i, j), mine = a === pl || b === pl; if (mine && !live) continue;
         if (raceT > 8) { const s = side.get(k); if (Math.abs(dd) > 5) { const w = Math.sign(dd); if (s && s !== w && Math.abs(dd) < 60) { if (mine) { const ahead = dd > 0 ? b : a; ahead === pl ? M.byMe++ : M.onMe++; } else M.over++; } side.set(k, w); } }
         if (raceT > 3 && Math.abs(dd) < LT && dx < WT) { if (raceT - (touch.get(k) ?? -9) > .4) mine ? M.contactMe++ : M.contact++; touch.set(k, raceT); }
-        if (raceT > 3 && Math.abs(dd) < L0 && dx < W0) mine ? M.lapMe++ : M.lapTicks++; } }
+        if (raceT > 3 && Math.abs(dd) < 8 && dx < 8 && body(a, b)) mine ? M.lapMe++ : M.lapTicks++; } }
       if (n % 6 === 0) { const ld = Math.max(...ai.filter(s => !s.dead).map(s => s.dist)); if (live && raceT > 15) M.lead = Math.max(M.lead, ld - pl.dist);
         ai.forEach((s, i) => { if (s.dead > 0) return; if (raceT > 10) { M.rubMin = Math.min(M.rubMin, s.rubber); M.rubMax = Math.max(M.rubMax, s.rubber); } const on = s.bkA > .3; if (on && !brk.get(s)) M.brakes++; brk.set(s, on); if (s.lap >= 0 && !s.finished) at[Math.floor(mod(s.dist, TD.L) / bin) % nb].push([i, s.lap, s.x, s.v]); if (rec && s.lap === 0) lines[i].push([+mod(s.dist, TD.L).toFixed(1), +s.x.toFixed(2), +s.v.toFixed(1)]); }); if (rec && pl.lap === 0) me.push([+mod(pl.dist, TD.L).toFixed(1), +pl.x.toFixed(2), +pl.v.toFixed(1)]); } }
     const sd = a => { const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / a.length); }; const wide = at.filter(b => b.length > 6).map(b => sd(b.map(q => q[2]))); M.lineSd = wide.reduce((a, b) => a + b, 0) / wide.length;
@@ -39,15 +41,13 @@ srv.listen(0, async () => { const t0 = Date.now(), b = await chromium.launch({ a
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && /film|rival/i.test(m.text()) && errs.push(m.text().slice(0, 400)));
   const cache = path.join(require('os').tmpdir(), 'rivals-three'); fs.mkdirSync(cache, { recursive: true });
   await p.route(/cdn\.jsdelivr\.net/, r => { const u = r.request().url(), f = path.join(cache, u.replace(/\W/g, '_')); if (!kept[u]) { if (fs.existsSync(f)) kept[u] = fs.readFileSync(f); else { kept[u] = execFileSync('curl', ['-sfL', u], { maxBuffer: 1e8 }); fs.writeFileSync(f, kept[u]); } } r.fulfill({ body: kept[u], contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }); });
-  await p.goto(`http://localhost:${srv.address().port}/?film=1&${query}`); await p.waitForFunction(() => window.__ev && __ev('typeof booted!=="undefined"&&booted'), null, { polling: 300 }); const boot = Date.now() - t0;
-  const res = [];
+  await p.goto(`http://localhost:${srv.address().port}/?film=1`); await p.waitForFunction(() => window.__ev && __ev('typeof booted!=="undefined"&&booted'), null, { polling: 300 }); const boot = Date.now() - t0;
   if (track === 'city') { await p.evaluate(fs.readFileSync(path.join(__dirname, 'proof/rivals-city.js'), 'utf8')); await p.evaluate(() => __city()); console.error('city ready', Date.now() - t0); }
   else { await p.evaluate(() => { window.requestAnimationFrame = () => 1; __ev('composer.render=()=>{};0'); }); await p.waitForTimeout(200); await p.evaluate(s => { __ev(s); }, TRACK); if (process.env.CLS) await p.evaluate(c => { window.__rvCls = c; }, process.env.CLS); }
   if (process.env.SET) await p.evaluate(c => __ev(c), process.env.SET);
-  let cd; if (process.env.PROF) { cd = await p.context().newCDPSession(p); await cd.send('Profiler.enable'); await cd.send('Profiler.start'); } const tr = Date.now();
-  for (let i = 0; i < +n; i++) (res.push(JSON.parse(await p.evaluate(([t, w, s, r]) => __ev(`window.${t === 'city' ? '__cityRace' : '__race'}('${t}','${w}',${s},${r})`), [track, who, +seed0 + i, !!out && i === 0]))), console.error('race', i, Date.now() - t0));
-  console.error('races took', Date.now() - tr); if (cd) { const { profile: Q } = await cd.send('Profiler.stop'), id = new Map(Q.nodes.map(n => [n.id, n])), par = {}, tot = {}; Q.nodes.forEach(n => (n.children || []).forEach(k => par[k] = n.id)); Q.samples.forEach((s, i) => { const seen = new Set(); for (let q = s; q; q = par[q]) { const c = id.get(q).callFrame, z = c.functionName + ':' + c.lineNumber; if (!seen.has(z)) { seen.add(z); tot[z] = (tot[z] || 0) + Q.timeDeltas[i]; } } }); console.error(Object.entries(tot).sort((a, b) => b[1] - a[1]).slice(0, 45).map(([k, v]) => Math.round(v / 1e3) + ' ' + k).join(' | ')); }
-  if (process.env.DUMP) console.log(await p.evaluate(c => __ev(c), process.env.DUMP));
-  if (out) { fs.writeFileSync(out, JSON.stringify(res[0])); for (const k of ['lines', 'me', 'P', 'names']) delete res[0][k]; }
-  const S = { track, who, query, races: res.length, places: res.map(r => r.place).join(' ') }; for (const k of Object.keys(res[0])) if (typeof res[0][k] === 'number' && k !== 'place') S[k] = +(res.reduce((a, r) => a + (r[k] || 0), 0) / res.length).toFixed(2); if (res[0].did) { S.did = {}; for (const r of res) for (const k in r.did) S.did[k] = +((S.did[k] || 0) + r.did[k] / res.length).toFixed(2); } S.msStep = +(S.ms / S.steps).toFixed(4); S.boot = boot; S.all = Date.now() - t0; if (errs.length) S.errs = [...new Set(errs)].slice(0, 4);
-  console.log(JSON.stringify(S)); await b.close(); srv.close(); process.exit(0); });
+  /* one page load, all drivers, "old" and "new" rivals one after the other */
+  for (const v of ver.split(',')) for (const w of who.split(',')) { await p.evaluate(o => { __ev('FILM.rivals').off = o; }, v === 'old'); const res = [], tr = Date.now();
+    for (let i = 0; i < +n; i++) { const r = JSON.parse(await p.evaluate(([t, w, s, r]) => __ev(`window.${t === 'city' ? '__cityRace' : '__race'}('${t}','${w}',${s},${r})`), [track, w, +seed0 + i, !!out && i === 0])); if (out && i === 0) fs.writeFileSync(`${out}-${track}-${w}-${v}.json`, JSON.stringify(r)); for (const k of ['lines', 'me', 'P', 'names']) delete r[k]; res.push(r); }
+    const S = { track, who: w, rivals: v, races: res.length, places: res.map(r => r.place).join(' '), wins: res.filter(r => r.place === 1).length }; for (const k of Object.keys(res[0])) if (typeof res[0][k] === 'number' && k !== 'place') S[k] = +(res.reduce((a, r) => a + (r[k] || 0), 0) / res.length).toFixed(2); if (v === 'new' && res[0].did) { S.did = {}; for (const r of res) for (const k in r.did) S.did[k] = +((S.did[k] || 0) + r.did[k] / res.length).toFixed(2); }
+    S.msStep = +(S.ms / S.steps).toFixed(4); S.sec = Math.round((Date.now() - tr) / 1000); if (errs.length) S.errs = [...new Set(errs)].slice(0, 4); if (process.env.DUMP) S.dump = await p.evaluate(c => __ev(c), process.env.DUMP); console.log(JSON.stringify(S)); }
+  await b.close(); srv.close(); process.exit(0); });

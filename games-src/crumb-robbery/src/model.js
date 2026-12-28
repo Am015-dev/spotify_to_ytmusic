@@ -12,11 +12,11 @@ const SHOW = (() => {
     switch (e.e) {
       case 'dash': b.car = e.to; break; case 'climb': b.roof = e.roof; break; case 'flee': b.roof = true; break; case 'slide': b.car = e.to; break; case 'inspector': V.insp = e.to; break;
       case 'grab': delete V.spot[e.tok]; b.n[e.k]++; b.sum += G.tok[e.tok].v; break; case 'pop': b.corks = e.left; x.hit++; break; case 'ticket': b.hit++; break;
-      case 'drop': b.n[e.k]--; b.sum -= G.tok[e.tok].v; V.spot[e.tok] = [e.car, e.roof]; break; case 'snatch': V.b[e.from].n.bag--; b.n.bag++; break;
+      case 'drop': b.n[e.k]--; b.sum -= G.tok[e.tok].v; V.spot[e.tok] = [e.car, e.roof]; break; case 'snatch': V.b[e.from].n.bag--; b.n.bag++; V.b[e.from].sum -= G.tok[e.tok].v; b.sum += G.tok[e.tok].v; break;
       case 'tin': V.spot[e.tok] = [e.car, false]; break; case 'fine': b.n.bag--; b.sum -= G.tok[e.tok].v; break; case 'tip': b.tip = 250; b.sum += 250; break;
       case 'step': V.step = e.i; if (V.stack[e.i]) { V.stack[e.i].seen = true; V.stack[e.i].k = e.k; V.stack[e.i].b = e.b; } break; case 'round': V.stack = []; V.step = 0; V.round = e.n - 1; break;
     }
   }
-  const same = (A, B) => ['insp', 'round'].filter(k => A[k] !== B[k]).concat(A.b.flatMap((b, i) => ['car', 'roof', 'corks', 'hit'].filter(k => b[k] !== B.b[i][k]).map(k => i + k).concat(Object.keys(b.n).filter(k => b.n[k] !== B.b[i].n[k]).map(k => i + k))), JSON.stringify(Object.entries(A.spot).sort()) === JSON.stringify(Object.entries(B.spot).sort()) ? [] : ['spot']);
+  const same = (A, B) => ['insp', 'round'].filter(k => A[k] !== B[k]).concat(A.b.flatMap((b, i) => ['car', 'roof', 'corks', 'hit', 'sum'].filter(k => b[k] !== B.b[i][k]).map(k => i + k).concat(Object.keys(b.n).filter(k => b.n[k] !== B.b[i].n[k]).map(k => i + k))), JSON.stringify(Object.entries(A.spot).sort()) === JSON.stringify(Object.entries(B.spot).sort()) ? [] : ['spot']);
   return { from, apply, same };
 })();
