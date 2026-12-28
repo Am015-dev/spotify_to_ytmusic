@@ -21,7 +21,7 @@ function hook(S) {
 function topic(S, q) { // the first thing on the table that was not met yet
   var F = S.first, s = F.seen, p = S.G.p[0], one = function (k, sel, t) { return s[k] ? null : [k, sel, t]; };
   switch (q.k) {
-    case 'work': return one('plans', '#plates .lit', 'Coins build plans. Their people move in.') || one('buttons', '#btns .go', 'Or do one thing. Buildings help.') || (S.G.mishap || F.stage > 1 ? one('meals', '[data-g=meals]', 'Dinner: one meal for every building.') : null) || (S.G.deck.length > 4 && S.G.mishap > 1 ? one('pile', '#pile', 'All these come again. Tap to look.') : null) || (p.b.length > 3 ? one('rival', '.riv', 'Tap a rival to look inside.') : null);
+    case 'work': return one('plans', '#plates .lit', 'Coins build plans. Their people move in.') || one('buttons', '#btns .go', 'Or do one thing. Buildings help.') || (S.G.mishap || F.stage > 1 ? one('meals', '[data-g=meals]', 'Dinner: one meal for every building.') : null) || (S.G.deck.length > 4 && S.G.mishap > 1 ? one('pile', '#pile', 'All these come again. Tap to look.') : null) || (p.people < 14 && p.b.length ? one('beds', '[data-g=people]', 'At 0 here you must close a building.') : null) || (p.b.length > 3 ? one('rival', '.riv', 'Tap a rival to look inside.') : null);
     case 'place': return one('crate', '#plates .lit', 'A crate only pays where it is spent.'); case 'raze': return one('raze', '#plates .lit', 'Its people lose their beds. Then some leave.'); case 'favour': return one('favour', '#btns .go', 'It comes back every round, for you.');
     case 'may': return one('may', '#btns .go', 'You may. You do not have to.'); case 'discard': return one('discard', '#plates .lit', 'Thrown away plans may come back.');
   } return null;
