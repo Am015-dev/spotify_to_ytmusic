@@ -2433,6 +2433,56 @@
    "mut": 0
   }
  ],
+ "rumpus-cup": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "rc-first-cards",
+   "name": "The first five cards",
+   "ask": "Can I read all five cards?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "rc-throw-out",
+   "name": "My shelf: throw a card out",
+   "ask": "Can I throw a figure out and take it back?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "rc-raft",
+   "name": "The match on the raft",
+   "ask": "Do I see who stands on the raft?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "rc-after",
+   "name": "The card after the match",
+   "ask": "Do I see why I won or lost?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "rc-cup",
+   "name": "Standings and plan",
+   "ask": "Do I see my place and my next rival?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  }
+ ],
  "sands-of-qamar": [
   {
    "id": "menu",
