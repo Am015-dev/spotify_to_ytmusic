@@ -4,7 +4,23 @@
 const G=window.STREETGLSL,F=G.FIGF,i=F.indexOf('centroid in vec3 P,N,Q;'),j=F.indexOf('void main(){');if(i<0||j<0)throw Error('street-figs: text of avenue-street-glsl.js has changed');
 G.FIGV=G.FIGV.replace('P=w+M.xyz;','if(A.a>1.5&&A.b>.5){float d=length(w+M.xyz-eye);w+=normalize(k)*clamp(d*.00135,.0035,.011);}P=w+M.xyz;').replace('uniform float flip;','uniform float flip;uniform vec3 eye;');
 G.FIGF=F.slice(0,j)+`uniform sampler2D BT;
+// the flat men (Kai, the knife man): one colour a part, a painted light side and a cool shade side, a thin rim from the lamp
+void flatBody(vec3 V,vec3 n,vec3 c,float k){
+ float ro=k==0.?.80:k==6.?.24:.45,me=k==6.?.35:0.;
+ vec3 D,S;lights(P,n,V,ro,.10,1.,D,S);
+ float nl=dot(n,normalize(KD)),lit=smoothstep(-.125,.125,nl);   // the soft step on N.L, about .25 wide
+ vec3 shade=c*vec3(.30,.36,.46)*.55;                             // the shade side: a cool dark tint of the same colour
+ vec3 base=mix(shade,c,lit);
+ float up=n.y*.5+.5;vec3 G=groundL(P.x,P.z,3.);
+ vec3 amb=AM*(.55+.45*up)+G*(.05+.08*(1.-up));
+ vec3 r=base*(D*.9+amb)+min(S,vec3(4.))*mix(vec3(.04),c,me)*.6;
+ float nv=max(dot(n,V),0.);
+ r+=pow(1.-nv,4.)*.5*KC*c;                                        // a thin rim from the lamp
+ if(k==6.)r+=vec3(1.,.09,.02)*dang*dang*1.6;
+ o=vec4(fog(min(r,vec3(3.)),P),1);
+}
 void body(){int k=int(col.a-1.5);vec3 V=normalize(eye-P),n=normalize(N);
+ if(mt.z>.5&&col.b<.5){flatBody(V,n,pow(texture(BT,col.rg).rgb,vec3(1.75)),float(k));return;}
  if(col.b>.5){if(gl_FrontFacing==(flip>0.))discard;vec3 e=vec3(.004,.005,.008);o=vec4(fog(mix(e,vec3(1.2,1.1,.9),hit*.5),P),1);return;}
  if(dot(n,V)<0.)n=normalize(n-V*dot(n,V)*1.02);
  vec3 t=texture(BT,col.rg).rgb,c=pow(t,vec3(1.75));float lu=dot(t,vec3(.35,.5,.15));
