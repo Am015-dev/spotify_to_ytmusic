@@ -703,8 +703,8 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     tb.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   }
   // one suggestion, on the line and ringed on the table
-  function hint() {
-    if (!myTurn() || (U.G.asks && U.G.asks.length)) return; if ((U.G.seats[U.me].gf || {}).nohint) { U.tip = 'Your title gives no hints.'; return render(); } U.G.hint = 1; var m = BOT.hint(U.G); if (!m) return; U.tipTo = null;
+  function hint(mv) {
+    if (!myTurn() || (U.G.asks && U.G.asks.length)) return; if ((U.G.seats[U.me].gf || {}).nohint) { U.tip = 'Your title gives no hints.'; return render(); } U.G.hint = 1; var m = mv || (U.first && U.first.stage ? U.first.advice(U.G) : BOT.hint(U.G)); if (!m) return; U.tipTo = null;
     if (U.pend) { var pt = U.advice.pend(U.G, m); if (!pt) return; U.tip = pt[0]; U.hl = pt[1]; return render(); }
     var ids = m.cards || [m.card], c = hcard(ids[0]); U.sel = []; if (m.t === 'field' && m.flip) U.flip[c.id] = true;
     if (m.t === 'st' || m.t === 'store' || m.t === 'extra' || m.stones) { U.tip = 'Tap Stones: ' + U.story.say(m) + '.'; U.hl = ['.sdraw']; return render(); }
@@ -756,7 +756,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
       if (tok !== U.seq) return;
       var G = U.G, s = G.cur, q = '[data-seat="' + s + '"]'; U.busy = true;
       U.cap = NAMES[s] + '’s turn'; U.hl = [q]; U.tag = null; if (!U.fast) render(); await hold(600); if (tok !== U.seq) return;
-      var m = BOT.teamMove(G) || BOT.best(G), A = ED.clone(G); ED.play(G, m); BOT.stone(G, s); ED.note(G);
+      var m = U.first && U.first.stage ? EDFD.wren(G) : BOT.teamMove(G) || BOT.best(G), A = ED.clone(G); ED.play(G, m); BOT.stone(G, s); ED.note(G);
       if (!await tell(A, m, s, rectOf(q))) return;
       if (!U.fast && !U.auto && !(U.first && U.first.stage) && !G.over && G.cur === 0 && G.turn >= 3 * G.np && !lsGet('ed2-asked') && !X()) {   // asked once, between Wren's move and mine
         lsSet('ed2-asked', '1'); U.ask = true; render(); await hold(0); U.ask = false; if (tok !== U.seq) return;
