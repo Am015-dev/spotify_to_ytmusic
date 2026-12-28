@@ -1,0 +1,119 @@
+/* The table (global SceneTable): the model train on the shelf at night. The set, the lamp light and every figure are path traced pictures (film/bake/play.py);
+   this file only knows where things stand and lays the pictures on top of each other. Plain 2D canvas. At rest nothing is drawn: LOOP calls draw() only when something moved. */
+const SceneTable = host => {
+  const FLOOR = .53, ROOF = 2.22, SX = [.05, -.9, .85, -.42, .45, 0], EX = [.42, 1.12, .75, .2, 1.3, .9], KINDS = ['bag', 'cherry', 'tin'], WORTH = { bag: '250+', cherry: '500', tin: '1000' };
+  const clamp = v => Math.max(0, Math.min(1, v)), mix = (a, b, u) => a + (b - a) * u, ease = u => u * u * (3 - 2 * u), out = u => 1 - Math.pow(1 - u, 3), mix3 = (a, b, u) => a.map((v, i) => mix(v, b[i], u));
+  const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d'), veil = document.createElement('canvas'), vx = veil.getContext('2d'); canvas.className = 'stage'; canvas.setAttribute('aria-hidden', 'true'); host.prepend(canvas);
+  let V = null, box = [0, 0], W = 0, H = 0, dpr = 1, A = null, F = null, I = {}, kind = '', view = { s: 1, x: 0, y: 0 }, figs = [], cat = null, toks = {}, slot = {}, fx = [], nowB = -1, lamp = null, glow = 0, draws = 0, dead = false, wake, gen = 0; const ready = new Promise(r => { wake = r; });
+
+  /* ---- pictures: one size only, the set first ---- */
+  const cache = {}, once = (url, f) => cache[url] || (cache[url] = f(url)), json = u => once(u, u => fetch(u).then(r => { if (!r.ok) throw Error(u); return r.json(); })), img = u => once(u, async u => { const i = new Image(); i.src = u; await i.decode(); return i; });
+  async function load(n) {
+    const d = 'scene/' + kind + '-', my = ++gen, on = () => !dead && my === gen, figures = Promise.all([json(d + 'fig.json'), img(d + 'fig.webp')]), rest = Promise.all([img(d + `front${n}.webp`), img(d + `lit${n}.webp`)]);
+    const [a, set] = await Promise.all([json(d + `set${n}.json`), img(d + `set${n}.webp`)]); if (!on()) return; A = a; I = { set }; frame(); if (F) sync(V); LOOP.poke();
+    const [f, fig] = await figures, [front, lit] = await rest; if (!on()) return; F = f; I = { set, fig, front, lit }; sync(V); wake(); if (api.changed) api.changed();
+  }
+  /* ---- the camera of the bake: world -> picture -> page ---- */
+  function eye(p) { const c = A.cam, d = p.map((v, i) => v - c.o[i]), q = a => d[0] * a[0] + d[1] * a[1] + d[2] * a[2], z = -q(c.z), k = c.ht / 2 / c.h / z; return [c.w / 2 + q(c.x) * k, c.ht / 2 - q(c.y) * k, k]; }
+  const page = p => { const e = eye(p); return [e[0] * view.s + view.x, e[1] * view.s + view.y, e[2] * view.s]; };
+  function frame() {   // the train fills the free part of the screen, the picture covers all of it
+    const C = A.C, end = C[C.length - 1], t = eye([0, C[0][1] + ROOF + 1.12, C[0][2] + .3])[1], b = eye([0, end[1], end[2] + .8])[1], xs = C.flatMap((c, i) => [eye([c[0] - (i ? 1.6 : 1.95), c[1], c[2] + .7])[0], eye([c[0] + 1.62, c[1], c[2] + .7])[0]]), l = Math.min(...xs), r = Math.max(...xs), free = H - box[0] - box[1];
+    const s = Math.max(Math.min(free / (b - t), (W - 6) / (r - l)), W / A.cam.w, H / A.cam.ht), keep = (v, size, full) => Math.min(0, Math.max(full - size * s, v)); view = { s, x: keep(W / 2 - (l + r) / 2 * s, A.cam.w, W), y: keep(box[0] + free / 2 - (t + b) / 2 * s, A.cam.ht, H) };
+  }
+  /* ---- places ---- */
+  const key = (c, up) => c * 2 + (up ? 1 : 0), base = c => [A.C[c][0] + (c ? 0 : .72), A.C[c][1], A.C[c][2]];
+  function seatOf(id, k) { const m = slot[id]; if (m && m.k === k) return m.s; const used = Object.keys(slot).filter(j => j !== String(id) && slot[j].k === k).map(j => slot[j].s); let s = 0; while (used.includes(s) && s < 5) s++; slot[id] = { k, s }; return s; }
+  function spot(c, up, s) { const o = A.C[c]; return [o[0] + (c ? SX : EX)[s], o[1] + (up ? ROOF : FLOOR), o[2] + (s < 3 && (c || s < 2) ? .33 : -.12)]; }
+  const home = i => { const b = i === 'cat' ? { car: V.insp, roof: false } : V.b[i]; return spot(b.car, b.roof, seatOf(i, key(b.car, b.roof))); };
+  const carOf = p => A.C.reduce((a, c, i) => { const d = Math.hypot(c[0] + (i ? 0 : .72) - p[0], (c[1] + 1.2 - p[1]) * 1.1); return d < a[0] ? [d, i] : a; }, [1e9, 0])[1];
+  function lay() {   // the loot of every place, side by side at the front edge, one kind after the other
+    const P = {}, groups = []; for (const t in V.spot) { const p = V.spot[t]; if (p === 'side') { const c = A.C[0]; P[t] = [c[0] - .35, c[1] + .2, c[2] + .95]; } else (groups[key(...p)] = groups[key(...p)] || []).push(t); }
+    const tags = []; groups.forEach((L, k) => { const c = k >> 1, up = k % 2, b = base(c); L.sort((x, y) => KINDS.indexOf(V.kind[x]) - KINDS.indexOf(V.kind[y]) || x - y); const step = Math.min(.44, (c ? 2.3 : 1.05) / Math.max(1, L.length - 1)); L.forEach((t, i) => { P[t] = [b[0] + (i - (L.length - 1) / 2) * step - (c ? .12 : 0), b[1] + (up ? ROOF : FLOOR), b[2] + (up ? .6 : .56)]; }); KINDS.forEach(n => { const G = L.filter(t => V.kind[t] === n); if (G.length) tags.push({ k, x: G.reduce((a, t) => a + P[t][0], 0) / G.length, y: b[1] + (up ? 1.98 : .36), z: b[2] + .84, t: (G.length > 1 ? G.length + '× ' : '') + WORTH[n] }); }); }); return { P, tags };
+  }
+  function build(v, b) {
+    V = v; box = b; W = host.clientWidth; H = host.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2.5); canvas.width = W * dpr; canvas.height = H * dpr; veil.width = W / 2; veil.height = H / 2; const k = W < H * 1.05 ? 'phone' : 'laptop', n = V.cars.length; if (k !== kind) F = null; const same = k === kind && A && A.C.length === n; kind = k; figs = V.b.map(b => ({ who: ART.LOOK[b.who] })); cat = { who: 'cat' };
+    if (same) { frame(); if (F) sync(V); LOOP.poke(); } else { A = null; load(n); }
+  }
+  function sync(v) { V = v; if (!A) return; slot = {}; fx = []; figs.concat(cat).forEach((f, i) => { rest(f, home(f === cat ? 'cat' : i)); }); const L = lay().P; toks = {}; for (const t in V.kind) toks[t] = { at: L[t] || null, k: 1, h: 0, rz: 0 }; LOOP.poke(); }
+  function rest(f, at) { const c = carOf(at); f.at = at; f.h = 0; f.sy = 1; f.rz = 0; f.pose = 'stand'; f.flip = at[0] - base(c)[0] > .3 ? -1 : 1; f.front = at[1] - A.C[c][1] > 1.5; }
+
+  /* ---- one picture ---- */
+  const find = (who, l, pose) => F[`${who}.${l}.${pose}`] || F[`${who}.${l === 'i' ? 'r' : 'i'}.${pose}`] || F[`${who}.${l}.stand`] || F[`${who}.i.stand`];
+  function stamp(s, p, o = {}, shadow) { const R = shadow ? s.sr : s.r, O = shadow ? s.so : s.o; if (!R) return; const e = eye(p), k = e[2] / s.k * (o.k || 1), sy = o.sy || 1; ctx.save(); ctx.globalAlpha = o.a === undefined ? 1 : o.a; ctx.translate(e[0], e[1]); if (o.rz) ctx.rotate(o.rz); ctx.scale(k * Math.pow(sy, -.5) * (o.flip || 1), k * sy); ctx.drawImage(I.fig, R[0], R[1], R[2], R[3], -O[0], -O[1], R[2], R[3]); ctx.restore(); }
+  const light = f => f.front ? 'r' : 'i', up = (p, h) => [p[0], p[1] + h, p[2]];
+  function shade(f) { if (f.noShade) return; const s = find(f.who, light(f), f.pose), g = s.sr ? s : find(f.who, light(f), 'stand'); stamp(g, f.at, { flip: f.flip, a: clamp(1 - f.h * 1.5) }, 1); }
+  const body = f => stamp(find(f.who, light(f), f.pose), up(f.at, f.h), f);
+  function thing(t, l) { const o = toks[t], s = F[`${V.kind[t]}.${l}`]; if (!o.fly) stamp(s, o.at, { k: 1 }, 1); stamp(s, up(o.at, o.h), { k: o.k, rz: o.rz }); }
+  function soft(c, x, y, rx, ry, col, a) { c.save(); c.translate(x, y); c.scale(rx, ry); const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(.55, `rgba(${col},${a * .55})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(-1, -1, 2, 2); c.restore(); }
+  function draw() {
+    if (!A || dead || !I.set) return; draws++; ctx.setTransform(1, 0, 0, 1, 0, 0); const q = view, base = () => ctx.setTransform(dpr * q.s, 0, 0, dpr * q.s, dpr * q.x, dpr * q.y); base(); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(I.set, 0, 0); if (!F || !I.front) return;
+    const lit = glow > 0 && lamp ? lamp.filter(l => l.car !== undefined).map(l => (l.up ? 'r' : 'i') + l.car) : []; ctx.globalAlpha = glow; lit.forEach(n => { const o = A.lit[n]; if (o) ctx.drawImage(I.lit, o.r[0], o.r[1], o.r[2], o.r[3], o.b[0], o.b[1], o.r[2], o.r[3]); }); ctx.globalAlpha = 1;
+    const all = figs.concat(cat), ids = Object.keys(toks).filter(t => toks[t].at), high = t => toks[t].fly || V.spot[t] === 'side' || (V.spot[t] || [])[1], far = (a, b) => a.at[2] - b.at[2], inside = all.filter(f => !f.front).sort(far), outside = all.filter(f => f.front).sort(far);
+    inside.forEach(shade); inside.forEach(body); ids.filter(t => !high(t)).forEach(t => thing(t, 'i')); ctx.drawImage(I.front, 0, 0);
+    outside.forEach(shade); outside.forEach(body); ids.filter(high).sort((a, b) => far(toks[a], toks[b])).forEach(t => thing(t, 'r')); fx.forEach(e => e.f(e.u));
+    if (document.body.dataset.mode !== 'title') tags(); if (glow > 0 && lamp) night(lit, all); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (nowB >= 0 && figs[nowB]) name(figs[nowB], nowB);
+  }
+  function night(lit, all) {   // the room goes dark, the places that can be chosen stay in the lamp light
+    const w = veil.width, h = veil.height; vx.setTransform(1, 0, 0, 1, 0, 0); vx.globalCompositeOperation = 'source-over'; vx.clearRect(0, 0, w, h); vx.fillStyle = `rgba(7,9,30,${.6 * glow})`; vx.fillRect(0, 0, w, h); vx.globalCompositeOperation = 'destination-out'; const q = view; vx.setTransform(q.s / 2, 0, 0, q.s / 2, q.x / 2, q.y / 2);
+    const hole = f => { const s = find(f.who, light(f), f.pose), e = eye(up(f.at, f.h)), k = e[2]; soft(vx, e[0], e[1] - .58 * k, .95 * k, 1.15 * k, '0,0,0', 1); soft(vx, e[0], e[1] - .58 * k, .8 * k, .95 * k, '0,0,0', 1); return s; };
+    lit.forEach(n => { const o = A.lit[n]; if (o) vx.drawImage(I.lit, o.r[0], o.r[1], o.r[2], o.r[3], o.b[0], o.b[1], o.r[2], o.r[3]); }); all.forEach(f => { if (lit.includes((f.at[1] - A.C[carOf(f.at)][1] > 1.5 ? 'r' : 'i') + carOf(f.at))) hole(f); }); const who = lamp.filter(l => l.fig !== undefined).map(l => figs[l.fig]); who.forEach(hole);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.drawImage(veil, 0, 0, W, H); ctx.globalCompositeOperation = 'lighter'; who.forEach(f => { const p = page(f.at), k = p[2]; soft(ctx, p[0], p[1] - .7 * k, .9 * k, 1.2 * k, '255,176,84', .34 * glow); soft(ctx, p[0], p[1], .75 * k, .22 * k, '255,196,110', .6 * glow); }); ctx.globalCompositeOperation = 'source-over';
+  }
+  function label(t, x, y, px, bg, fg, edge) { ctx.font = `${px}px Bree,Georgia,serif`; const w = ctx.measureText(t).width + px * .8, h = px * 1.32; ctx.fillStyle = 'rgba(8,6,16,.55)'; ctx.beginPath(); ctx.roundRect(x - w / 2 + 1, y - h / 2 + 2, w, h, 3); ctx.fill(); ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 3); ctx.fill(); if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = 1.2; ctx.stroke(); } ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y + px * .06); return w; }
+  function tags() {   // paper price tags on the sill
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const px = Math.max(12, Math.min(17, page(A.C[1])[2] * .27)); let k = -1, right = 0; ctx.font = `${px}px Bree,Georgia,serif`; lay().tags.forEach(g => { const p = page([g.x, g.y, g.z]), w = ctx.measureText(g.t).width + px * .8; let x = p[0]; if (g.k === k) x = Math.max(x, right + w / 2 + 3); k = g.k; right = x + w / 2; label(g.t, x, p[1], px, '#fff3d6', '#2a2030', '#a8324a'); });
+  }
+  function name(f, i) { const who = V.b[i].who, s = find(f.who, light(f), 'stand'), p = page(up(f.at, f.h)), px = W < 900 ? 14 : 19, y = Math.max(box[0] - 4 + px, p[1] - s.o[1] / s.k * p[2] - px * 1.25), t = SAY.n(i); ctx.fillStyle = ART.COL[who]; ctx.beginPath(); ctx.moveTo(p[0] - px * .5, y + px * .5); ctx.lineTo(p[0] + px * .5, y + px * .5); ctx.lineTo(p[0], y + px * 1.2); ctx.fill(); label(t, p[0], y, px, ART.COL[who], ART.DARK[who] ? '#2a2030' : '#fff', '#fff3d6'); }
+
+  /* ---- moves: wind up, hop, squash, settle. Nothing longer than 1.5 s ---- */
+  const run = (ms, f) => LOOP.run(LOOP.still ? Math.min(ms, 160) : ms, u => { if (!LOOP.still || u >= 1) f(u); });
+  function effect(ms, f) { if (LOOP.still) return Promise.resolve(); const e = { u: 0, f }; fx.push(e); return LOOP.run(ms, u => { e.u = u; }).then(() => { fx = fx.filter(x => x !== e); }); }
+  const dust = (p, k = 1) => effect(420, u => [-1, 0, 1].forEach(d => { const e = eye([p[0] + d * (.12 + .34 * out(u)) * k, p[1] + .05 + .1 * u, p[2] + .1]), r = e[2] * (.09 + .16 * out(u)) * k; soft(ctx, e[0], e[1], r * 1.3, r, '226,205,176', .42 * (1 - u) * (1 - u)); }));
+  const settle = f => LOOP.run(LOOP.still ? 1 : 300, u => { if (!f.busy) f.sy = 1 - .16 * Math.exp(-5 * u) * Math.cos(u * 11); if (u >= 1 && !f.busy) f.sy = 1; });
+  const pose = async (f, p, ms, g) => { f.pose = p; await run(ms, u => { if (g) g(u); }); };
+  const swell = f => u => { f.sy = 1 - .12 * Math.sin(Math.min(1, u * 3) * 3.14) * (u < .34 ? 1 : 0); };   // a small squash whenever the pose changes
+  function hop(f, to, ms, n, h, bulge, p) {   // toys move in hops: down, up, long in the air, flat again
+    const a = f.at.slice(), d = Math.sign(to[0] - a[0]), outside = f.front || to[1] - A.C[carOf(to)][1] > 1.5; let last = 0; f.busy = true; if (Math.abs(to[0] - a[0]) > .2) f.flip = d;
+    return run(ms, u => { const v = Math.min(.9999, u) * n, i = Math.floor(v), k = v - i, air = clamp((k - .14) / .72), e = (i + ease(air)) / n, z = bulge * 4 * e * (1 - e); f.at = mix3(a, to, e); f.at[2] += z; f.h = h * 4 * air * (1 - air); f.sy = k < .14 ? 1 - .16 * Math.sin(k / .14 * 1.57) : air < 1 ? 1.07 - .05 * air : .86; f.pose = p || (i % 2 ? 'run2' : 'run1'); f.front = outside || z > .4; f.noShade = z > .4 || Math.abs(to[1] - a[1]) > .5; if (i !== last) { last = i; dust(f.at, .7); } if (u >= 1) { f.at = to; f.h = 0; } }).then(() => { f.busy = false; f.noShade = false; rest(f, to); dust(to); settle(f); });
+  }
+  async function dash(f, from, i) {   // car by car, so that nobody flies through the rock
+    const to = V.b[i].car, up = V.b[i].roof, d = Math.sign(to - from); for (let c = from + d; d && c !== to + d; c += d) await leg(f, c === to ? home(i) : spot(c, up, 0), up);
+  }
+  const leg = (f, to, up) => Math.abs(to[1] - f.at[1]) > 1 ? hop(f, to, 500, 1, .75, 1.3) : up ? hop(f, to, 400, 1, .5, .1) : hop(f, to, 640, 3, .17, .95);
+  async function climb(f, to, down) {
+    const c = carOf(f.at), C = A.C[c]; if (!c) return hop(f, to, 620, 1, .9, .9, down ? 'eek' : 'cheer'); const lo = [C[0] + 1.33, C[1] + .5, C[2] + 1.28], hi = [lo[0], C[1] + 1.95, lo[2]], a = down ? hi : lo, b = down ? lo : hi;
+    await hop(f, a, 260, 1, .2, .01); f.front = f.noShade = f.busy = true; await run(520, u => { f.pose = Math.floor(u * 5) % 2 ? 'climb2' : 'climb1'; f.at = mix3(a, b, u); f.flip = 1; f.sy = 1 + .04 * Math.sin(u * 31); }); f.busy = false; await hop(f, to, 300, 1, .35, .01, 'cheer');
+  }
+  const head = f => { const s = find(f.who, 'i', 'stand'); return f.at[1] + s.o[1] / s.k; };
+  async function carry(t, a, b, ms, h, spin) { const o = toks[t]; o.fly = true; await run(ms, u => { o.at = mix3(a, b, u); o.h = h * 4 * u * (1 - u); o.rz = (spin || 0) * (1 - u); }); o.at = b; o.h = o.rz = 0; }
+  async function spread() { const L = lay().P, from = {}; for (const t in L) from[t] = toks[t].at || L[t]; await run(180, u => { for (const t in L) if (!toks[t].fly) toks[t].at = mix3(from[t], L[t], ease(u)); }); }
+  async function stars(f, d) { f.busy = false; await pose(f, 'ow', 170, u => { f.h = .22 * 4 * u * (1 - u); f.rz = .12 * d * u; }); f.h = f.rz = 0; dust(f.at, 1.1); await pose(f, 'stars', 600, u => { f.sy = 1 - .2 * Math.exp(-7 * u) * Math.cos(u * 18); f.flip = Math.floor(u * 4) % 2 ? -1 : 1; }); rest(f, f.at); settle(f); }
+  async function shot(f, x) {   // aim, flash, cork through the air, stars
+    const d = Math.sign(x.at[0] - f.at[0]) || 1, tr = f.who === 'toots'; f.flip = d; await pose(f, 'aim', 360, u => { f.sy = 1 + .05 * u; f.rz = -.05 * d * u; }); const m = [f.at[0] + d * (tr ? 1.0 : .72), f.at[1] + (tr ? .86 : .62), f.at[2] + .2], hit = [x.at[0], x.at[1] + .65, x.at[2] + .3], far = Math.hypot(hit[0] - m[0], hit[1] - m[1]);
+    effect(130, u => { const e = eye(m); ctx.globalCompositeOperation = 'lighter'; soft(ctx, e[0], e[1], e[2] * 1.5, e[2] * 1.3, '255,180,90', .7 * (1 - u)); soft(ctx, e[0], e[1], e[2] * .4, e[2] * .35, '255,240,200', 1 - u); ctx.globalCompositeOperation = 'source-over'; }); effect(460, u => stamp(F['puff.' + light(f)], up(m, .25 * u), { k: .35 + .75 * out(u), a: 1 - u * u })); run(130, u => { f.rz = .13 * d * (1 - u); });
+    await effect(Math.min(420, 150 + 34 * far), u => stamp(F['cork.r'], up(mix3(m, hit, u), Math.min(.6, .08 * far) * 4 * u * (1 - u)), { rz: u * 9 * d, flip: d })); rest(f, f.at); await stars(x, d);
+  }
+  async function play(e, v) {   // v already stands as it is AFTER the event; everybody finds the way there
+    V = v; if (!A || !F) return LOOP.wait(300); const f = typeof e.b === 'number' ? figs[e.b] : null, x = typeof e.at === 'number' ? figs[e.at] : null, t = e.tok;
+    if (e.e === 'dash' || e.e === 'slide') return dash(f, e.from === undefined ? carOf(f.at) : e.from, e.b);
+    if (e.e === 'climb') return climb(f, home(e.b), !e.roof);
+    if (e.e === 'flee') { await pose(f, 'eek', 200, u => { f.h = .1 * Math.sin(u * 3.14); }); return hop(f, home(e.b), 560, 1, .8, 1.1, 'eek'); }
+    if (e.e === 'inspector') { const w = f && pose(f, 'cheer', 420, u => { f.h = .1 * Math.abs(Math.sin(u * 6.3)); }).then(() => rest(f, f.at)); await LOOP.wait(f ? 260 : 60); await leg(cat, home('cat'), false); return w; }
+    if (e.e === 'grab') { const o = toks[t], a = o.at.slice(), top = [f.at[0], head(f) + .1, f.at[2] + .1]; f.flip = Math.sign(a[0] - f.at[0]) || 1; await pose(f, 'duck', 240, swell(f)); f.sy = 1; f.pose = 'cheer'; pose(f, 'cheer', 620, u => { f.h = .12 * Math.abs(Math.sin(u * 6.28)); }); await carry(t, a, top, 300, .2); await LOOP.wait(200); await run(160, u => { o.k = 1 - .9 * u; }); toks[t] = { at: null, k: 1, h: 0, rz: 0 }; rest(f, f.at); settle(f); return spread(); }
+    if (e.e === 'pop') return shot(f, x);
+    if (e.e === 'shove') { const d = Math.sign(x.at[0] - f.at[0]) || 1; f.flip = d; await pose(f, 'wind', 340, u => { f.rz = -.08 * d * u; f.sy = 1 - .06 * u; }); f.pose = 'swing'; f.rz = .06 * d; f.sy = 1.05; const m = [x.at[0], x.at[1] + .6, x.at[2] + .3]; effect(700, u => stamp(F['down.' + light(x)], up(m, .2 * out(u) - .55 * u * u), { k: .4 + .7 * out(u), a: 1 - u * u * u })); await pose(x, 'ow', 280, u => { x.h = .3 * u * (1 - u); x.rz = .2 * d * Math.sin(u * 3.14); }); rest(f, f.at); rest(x, x.at); return settle(f); }
+    if (e.e === 'drop') { const o = toks[t], to = lay().P[t]; o.k = 1; const a = [f.at[0], f.at[1] + .7, f.at[2] + .3]; o.at = a; await carry(t, a, to, 400, .5, 6.28); o.fly = false; dust(to, .7); return spread(); }
+    if (e.e === 'tin') { const to = lay().P[t]; await carry(t, toks[t].at.slice(), to, 800, 1.2); toks[t].fly = false; dust(to); return spread(); }
+    if (e.e === 'nothing' && f) { if ((e.k === 'shove' || e.k === 'pop') && !/cork/.test(e.why || '')) for (let i = 0; i < 4; i++) { f.flip = i % 2 ? 1 : -1; await pose(f, e.k === 'pop' ? 'aim' : i % 2 ? 'swing' : 'wind', 150, swell(f)); } await pose(f, 'sad', 560, u => { f.rz = .05 * Math.sin(u * 12); }); return rest(f, f.at); }
+    if (e.e === 'tip') { await pose(f, 'cheer', 640, u => { f.h = .13 * Math.abs(Math.sin(u * 9.4)); }); return rest(f, f.at); }
+    if ((e.e === 'ticket' || e.e === 'fine') && f) { await pose(f, 'sad', 520, u => { f.rz = .05 * Math.sin(u * 14); }); return rest(f, f.at); }
+  }
+  const api = {
+    build, sync, draw, play, ready, now(i) { nowB = i; LOOP.poke(); },
+    light(l) { if (l) { lamp = l; glow = LOOP.still ? 1 : 0; run(260, u => { glow = u; }); } else { lamp = null; glow = 0; } LOOP.poke(); },
+    place(c, up) { if (!A) return { x: 0, y: 0, w: 0, h: 0 }; const o = A.C[c], a = c ? -1.55 : -.1, b = 1.55, y = o[1] + (up ? 2.08 : .5), p = page([o[0] + a, y + (up ? 1.2 : 1.55), o[2] + .6]), q = page([o[0] + b, y, o[2] + .6]); const top = Math.max(p[1], box[0] + 6); return { x: p[0], y: top, w: q[0] - p[0], h: Math.max(44, q[1] - top) }; },
+    fig(i) { const f = i === 'cat' ? cat : figs[i]; if (!A || !F || !f.at) return { x: W / 2, y: H / 2, h: 0 }; const s = find(f.who, light(f), 'stand'), p = page(f.at), h = s.o[1] / s.k * p[2]; return { x: p[0], y: p[1] - h, h }; },
+    loot(t) { const p = toks[t] && toks[t].at && A ? page(up(toks[t].at, .2)) : [-999, -999]; return [p[0], p[1]]; },
+    stats: () => ({ kind, places: A && A.C.length, draws }), close() { dead = true; canvas.remove(); } };
+  return api;
+};

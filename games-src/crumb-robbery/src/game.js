@@ -2,10 +2,12 @@
 const GAME = (() => {
   const $ = s => document.querySelector(s), E = CREngine, KEY = 'crumb-robbery', Q = new URLSearchParams(location.search), FAST = +Q.get('rate') || 1;
   const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, write = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
-  const prefs = Object.assign({ seats: 4, level: 'normal', who: 'quickpaw', expert: false, sound: true, pace: 1, look: '3d', first: 0 }, read(KEY + '-prefs')), keep = () => { write(KEY + '-prefs', prefs); LOOP.rate = prefs.pace * FAST; SND.set(prefs.sound); };
+  const prefs = Object.assign({ seats: 4, level: 'normal', who: 'quickpaw', expert: false, sound: true, pace: 1, first: 0 }, read(KEY + '-prefs')), keep = () => { write(KEY + '-prefs', prefs); LOOP.rate = prefs.pace * FAST; SND.set(prefs.sound); };
   const S = { G: null, V: null, view: null, mode: 'title', gen: 0, sel: null, turn: null, asking: null, first: null, level: 'normal', faults: [], log: [], kept: new Set() }, ORDER = ['grab', 'dash', 'climb', 'pop', 'shove', 'whistle'];
+  const SEATS = [2, 4];   // shortcut: only trains of five places have pictures yet; 3, 5 and 6 seats come back with film/play/*-set4, 6, 7
+  if (!SEATS.includes(prefs.seats)) prefs.seats = 4;
   const human = s => s === 0 && !S.auto, G = () => S.G, mineB = i => S.G.b[i].seat === 0, wait = ms => LOOP.wait(ms), GONE = { gone: 1 };
-  const save = () => write(KEY + '-save', S.G && S.G.phase !== 'over' ? { G: { ...S.G, ev: [] }, first: S.first, level: S.level } : null), saved = () => { const s = read(KEY + '-save'); return s && s.G && s.G.v === 1 && s.G.b ? s : null; };
+  const save = () => write(KEY + '-save', S.G && S.G.phase !== 'over' ? { G: { ...S.G, ev: [] }, first: S.first, level: S.level } : null), saved = () => { const s = read(KEY + '-save'); return s && s.G && s.G.v === 1 && s.G.b && SEATS.includes(s.G.seats) ? s : null; };
 
   /* ---- the line, the labels ---- */
   function say(t, ask, who) { if (!t) return; const l = $('#line'); $('#say').textContent = t; l.className = ask ? 'ask' : ''; l.style.setProperty('--c', who === undefined ? '' : ART.COL[S.V.b[who].who]); if (S.log[S.log.length - 1] !== t) S.log.push(t); }
@@ -15,7 +17,7 @@ const GAME = (() => {
     $('#seats').innerHTML = L.map((b, i) => { const m = b.seat === 0, on = now >= 0 ? b.seat === now : now === -2 && V.stack[V.step].b === i, z = (k, v) => `<span class="${v ? '' : 'z'}">${ART.S[k]}${v}</span>`; return `<button type="button" class="seat${m ? ' me' : ''}${on ? ' on' : ''}${ART.DARK[b.who] ? ' dark' : ''}" data-b="${i}" style="--c:${ART.COL[b.who]}" aria-label="${SAY.NAME[b.who]}: ${b.n.bag} bags, ${b.n.cherry} cherries, ${b.n.tin} tins, ${b.corks} corks left"><span class="pic"><img alt="" src="${ART.src(b.who, 'stand')}"></span><span class="have">${z('bag', b.n.bag)}${z('cherry', b.n.cherry)}${z('tin', b.n.tin)}${z('cork', b.corks)}</span><b>${m && !S.G.duel ? 'You: ' + b.sum : m ? SAY.NAME[b.who] + ' ' + b.sum : SAY.NAME[b.who]}</b></button>`; }).join('');
   }
   function round() {
-    const V = S.V, c = E.RC[S.G.rounds[V.round]], q = S.mode === 'plan' && S.G.phase === 'plan' ? S.G.seq[S.G.at].t : 99; $('#round').innerHTML = `<span>Round<br>${V.round + 1} of 5</span><span class="sg">${c.signs.split('').map((s, i) => `<span class="${i === q ? 'now' : i < q ? 'was' : ''}">${ART.S[s]}</span>`).join('')}</span><span class="ev"><small>${c.event ? 'After the run' : 'No surprise'}</small>${c.name.replace('Station: ', '')}</span>`;
+    const V = S.V, c = E.RC[S.G.rounds[V.round]], q = S.mode === 'plan' && S.G.phase === 'plan' ? S.G.seq[S.G.at].t : 99, stage = S.first && S.first.st < 3 && FIRST.tag(S.first).split(': '); $('#round').innerHTML = `<span>Round<br>${V.round + 1} of 5</span><span class="sg">${c.signs.split('').map((s, i) => `<span class="${i === q ? 'now' : i < q ? 'was' : ''}">${ART.S[s]}</span>`).join('')}</span><span class="ev"><small>${stage ? stage[0] : c.event ? 'After the run' : 'No surprise'}</small>${stage ? stage[1] : c.name.replace('Station: ', '')}</span>`;
   }
   const back = x => S.V.b.findIndex(b => b.seat === x.s), colour = x => ART.COL[S.V.b[x.seen || x.s === 0 ? x.b : back(x)].who];
   function pile() { $('#pile').innerHTML = S.mode === 'plan' ? S.V.stack.map(x => `<span class="mini"><i class="${x.seen ? '' : 'down'}" style="--c:${colour(x)}${x.seen || x.s ? '' : ';color:#fff'}">${x.seen || x.s === 0 ? ART.glyph(x.k) : ''}</i></span>`).join('') : ''; }
@@ -31,15 +33,15 @@ const GAME = (() => {
       + (keepNow ? '<button type="button" class="card deck" data-done="1"><strong>✓</strong><b>Done</b></button>' : `<button type="button" class="card deck${S.sel === 'deck' ? ' sel' : ''}" data-draw="1"><strong>${S.G.p[0].deck.length ? '+' + Math.min(3, S.G.expert ? 3 : S.G.p[0].deck.length) : '–'}</strong>${S.sel === 'deck' ? '<span class="go">Draw</span>' : '<b>Draw</b>'}</button>`);
   }
   function you(on) { document.querySelectorAll('.you').forEach(e => e.remove()); if (!on || !S.view) return; S.V.b.forEach((b, i) => { if (b.seat) return; const p = S.view.fig(i), e = document.createElement('span'); e.className = 'you'; e.style.cssText = `--c:${ART.COL[b.who]};left:${p.x}px;top:${p.y - 2}px`; e.textContent = 'You'; $('#marks').append(e); }); }
-  function stageTag() { document.querySelectorAll('.stage1').forEach(e => e.remove()); if (!S.first || S.mode === 'title') return; const e = document.createElement('span'); e.className = 'stage1'; e.textContent = FIRST.tag(S.first); e.style.top = $('#top').getBoundingClientRect().bottom + 5 + 'px'; $('#marks').append(e); }
-  function all() { document.body.dataset.mode = S.mode; seats(); round(); pile(); S.mode === 'run' ? runCards() : hand(); stageTag(); you(S.mode === 'plan'); }
+  function all() { document.body.dataset.mode = S.mode; seats(); round(); pile(); S.mode === 'run' ? runCards() : hand(); you(S.mode === 'plan'); }
   function pop(i, html) { const p = S.view.fig(i), e = document.createElement('span'); e.className = 'pop'; e.innerHTML = html; e.style.left = Math.max(46, Math.min(innerWidth - 46, p.x)) + 'px'; e.style.top = p.y - 4 + 'px'; $('#marks').append(e); setTimeout(() => e.remove(), 1350); }
 
-  /* ---- the view: live 3D or paper ---- */
+  /* ---- the view: the train on the shelf ---- */
   function layout() {
-    if (!S.V) return; const t = S.mode === 'title', H = innerHeight, box = t ? [H * .2, H * .27] : [$('#top').getBoundingClientRect().bottom - (innerWidth < 900 ? 12 : 0), H - $('#line').getBoundingClientRect().top + (innerWidth < 900 ? 22 : 30)];
-    const k = [innerWidth, H, S.mode === 'title', S.V.cars.join(), S.V.b.map(b => b.who).join(), S.view.flat].join('|'); if (k === S.built) return S.view.sync(S.V); S.built = k; S.view.build(S.V, box); LOOP.poke();
+    if (!S.V) return; const t = S.mode === 'title', H = innerHeight, box = t ? [$('#title h1').getBoundingClientRect().bottom - 6, H - $('#title .acts').getBoundingClientRect().top] : [$('#top').getBoundingClientRect().bottom - (innerWidth < 900 ? 12 : 0), H - $('#line').getBoundingClientRect().top + (innerWidth < 900 ? 22 : 30)];
+    const k = [innerWidth, H, S.mode === 'title', S.V.cars.join(), S.V.b.map(b => b.who).join()].join('|'); if (k === S.built) return S.view.sync(S.V); S.built = k; S.view.build(S.V, box); LOOP.poke();
   }
+  const redraw = () => { if (S.mode === 'title') return; you(S.mode === 'plan'); if (S.asking) S.asking.draw(); };   // the pictures have come: labels find their figures
   function setView(v) { if (S.view) S.view.close(); S.view = v; S.built = ''; LOOP.view(v); if (S.V) { layout(); all(); if (S.asking) S.asking.draw(); } }
 
   /* ---- my choices ---- */
@@ -66,14 +68,16 @@ const GAME = (() => {
       const D = [...new Set(L.filter(x => x.o[key] !== undefined || key === 'keep' && k === 'shove').map(x => val[key](x.o)))]; if (D.length < 2) continue; const vic = L[0].o.b, me = S.G.duel ? SAY.NAME[B(b).who] + ': ' : '', nm = i => SAY.NAME[B(i).who];
       const text = key === 'b' ? (k === 'pop' ? me + 'Pop: tap who gets your cork.' : me + 'Shove: tap who you shove.') : key === 'drop' ? `Shove ${nm(vic)}: what should fall out?` : key === 'keep' ? 'Quick paws: keep the bag, or let it fall?' : key === 'tok' ? me + 'Grab: tap what you take.' : k === 'shove' ? `Shove ${nm(vic)}: tap the car to push them to.` : k === 'whistle' ? me + 'Whistle: tap the Inspector\'s next car.' : me + 'Dash: tap the car you run to.';
       const got = await new Promise(res => {
-        S.asking = { draw() {
+        const near = (x, y) => { const T = key === 'b' ? D.map(d => [d, S.view.fig(d)]).map(([d, p]) => [d, p.x, p.y + p.h / 2]) : key === 'tok' ? L.map(l => [tag(l.o.tok), ...S.view.loot(l.o.tok)]) : [], n = T.map(t => [Math.hypot(t[1] - x, t[2] - y), t[0]]).sort((a, b) => a[0] - b[0])[0]; return n && n[0] < 48 ? (res(n[1]), true) : false; };   // the thing itself can be touched too
+        S.asking = { near, draw() {
           const M = $('#marks'); M.querySelectorAll('.tgt').forEach(e => e.remove()); const put = (cls, r, d, label, name) => { const e = document.createElement('button'); e.type = 'button'; e.className = 'tgt ' + cls; e.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; e.innerHTML = label ? `<span>${label}</span>` : ''; e.setAttribute('aria-label', name || label); e.onclick = () => res(d); M.append(e); };
           if (key === 'car') { const up = k === 'whistle' ? false : k === 'shove' ? B(vic).roof : B(b).roof; D.forEach(c => put('', S.view.place(c, up), c, c === 0 ? 'Engine' : 'Here', up ? 'roof ' + c : 'car ' + c)); }
           else if (key === 'b' && !tight(D)) D.forEach(i => { const p = S.view.fig(i), w = Math.max(46, p.h * .85); put('who', { x: p.x - w / 2, y: p.y - 3, w, h: Math.max(46, p.h + 6) }, i, nm(i)); });
-          else { const h = $('#hand'); h.className = 'picks'; h.innerHTML = ''; D.forEach(d => { const e = document.createElement('button'), kd = key === 'keep' ? 'bag' : String(d).replace(/\d+/, ''), n = String(d).replace(/\D+/, ''); e.type = 'button'; e.className = 'pick'; e.innerHTML = key === 'b' ? `<img alt="" src="${ART.src(B(d).who, 'stand')}"><span>${nm(d)}</span>` : ART.S[kd] + `<span>${key === 'keep' ? (d ? 'Keep it' : 'Let it fall') : { bag: 'Bag', cherry: 'Cherry', tin: 'Cake Tin' }[kd] + '<br>' + (n || { bag: '250 to 500', cherry: 500, tin: 1000 }[kd])}</span>`; e.onclick = () => res(d); h.append(e); }); }
+          else { const h = $('#hand'); h.className = 'picks'; h.innerHTML = ''; D.forEach(d => { const e = document.createElement('button'), kd = key === 'keep' ? 'bag' : String(d).replace(/\d+/, ''), n = String(d).replace(/\D+/, ''); e.type = 'button'; e.className = 'pick'; e.innerHTML = key === 'b' ? `<img alt="" src="${ART.src(B(d).who, 'stand')}"><span>${nm(d)}</span>` : ART.loot(kd) + `<span>${key === 'keep' ? (d ? 'Keep it' : 'Let it fall') : { bag: 'Bag', cherry: 'Cherry', tin: 'Cake Tin' }[kd] + '<br>' + (n || { bag: '250 to 500', cherry: 500, tin: 1000 }[kd])}</span>`; e.onclick = () => res(d); h.append(e); }); }
+          S.view.light(key === 'car' ? D.map(car => ({ car, up: k === 'whistle' ? false : k === 'shove' ? B(vic).roof : B(b).roof })) : key === 'b' ? D.map(fig => ({ fig })) : key === 'tok' ? [{ car: B(b).car, up: B(b).roof }] : [{ fig: vic === undefined ? b : vic }]);
         } }; S.asking.draw(); say(text, true, b);
       });
-      S.asking = null; $('#marks').querySelectorAll('.tgt').forEach(e => e.remove()); runCards(); SND.play('pick'); L = L.filter(x => val[key](x.o) === got);
+      S.asking = null; S.view.light(null); $('#marks').querySelectorAll('.tgt').forEach(e => e.remove()); runCards(); SND.play('pick'); L = L.filter(x => val[key](x.o) === got);
     }
     return { a: 'choose', i: L[0].i };
   }
@@ -108,15 +112,15 @@ const GAME = (() => {
       S.view.now(-1); save(); if (S.first) { prefs.first = 1; keep(); } await wait(300); ok(); await WIN.result(S); ok();
     } catch (e) { if (e !== GONE) { S.faults.push(String(e.stack || e)); throw e; } }
   }
-  function open(G, o) { LOOP.clear(); S.gen++; Object.assign(S, { G, first: o.first || null, level: o.level, turn: null, asking: null, sel: null, faults: [], log: [], mode: G.phase === 'run' ? 'run' : 'plan' }); G.ev = G.ev || []; S.V = SHOW.from(G); if (G.phase === 'plan' && !G.at && G.ev.length) S.V.stack = []; SAY.set(S.V, i => mineB(i) && !G.duel); $('#marks').innerHTML = ''; S.view.now(-1); say(' '); all(); layout(); all(); LOOP.touch(); play(); }
+  function open(G, o) { LOOP.clear(); S.gen++; Object.assign(S, { G, first: o.first || null, level: o.level, turn: null, asking: null, sel: null, faults: [], log: [], mode: G.phase === 'run' ? 'run' : 'plan' }); G.ev = G.ev || []; S.V = SHOW.from(G); if (G.phase === 'plan' && !G.at && G.ev.length) S.V.stack = []; SAY.set(S.V, i => mineB(i) && !G.duel); $('#marks').innerHTML = ''; S.view.now(-1); say(' '); all(); layout(); all(); play(); }
   function start(o = {}) {
     const n = o.seats || prefs.seats, seed = o.seed || (Math.random() * 1e9) | 0, others = E.inner.shuffle({ rng: seed }, E.WHO.filter(w => w !== prefs.who)), who = o.who || [prefs.who, ...others].slice(0, n === 2 ? 4 : n);
     open(E.newGame({ seats: n, seed, who, expert: prefs.expert && n > 2, ...o.fix }), { first: o.first, level: o.level || prefs.level }); save();
   }
   const resume = () => { const s = saved(); if (!s) return; if (s.first && s.first.st < Math.min(3, s.G.round)) Object.assign(s.first, { st: Math.min(3, s.G.round), seen: {}, turns: 0 }); open(s.G, s); };
   function title() { LOOP.clear(); S.gen++; S.mode = 'title'; S.turn = S.asking = null; const s = saved(), G = s ? s.G : E.newGame({ seats: 4, seed: 5, who: ['quickpaw', 'ledger', 'dimple', 'upshot'], cars: ['mail', 'fruit', 'tea', 'parlour'] }); S.G = G; S.V = SHOW.from(G); if (S.view) S.view.now(-1); $('#marks').innerHTML = ''; document.body.dataset.mode = 'title'; WIN.title(); if (S.view) layout(); }
-  $('#stage').addEventListener('pointerdown', () => { if (S.mode === 'title') return; if (S.asking) return no($('#hand').className === 'picks' ? 'Tap one of the yellow cards below.' : 'Tap one of the yellow frames.'); if (S.turn) return no('Plans come from your cards below.'); LOOP.hurry = 5; });
+  $('#stage').addEventListener('pointerdown', e => { if (S.mode === 'title') return; if (S.asking) return S.asking.near(e.clientX, e.clientY) || no($('#hand').className === 'picks' ? 'Tap one of the yellow cards below.' : 'Tap where the lamps are lit.'); if (S.turn) return no('Plans come from your cards below.'); LOOP.hurry = 5; });
   $('#hand').addEventListener('pointerdown', () => { if (!S.turn && !S.asking) LOOP.hurry = 5; });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!S.view) return; layout(); if (S.mode !== 'title') { all(); if (S.asking) S.asking.draw(); } }, 180); });
-  return { S, save, prefs, keep, start, resume, saved, title, setView, layout, all, say, E, $ };
+  return { S, SEATS, save, prefs, keep, start, resume, saved, title, setView, redraw, layout, all, say, E, $ };
 })();

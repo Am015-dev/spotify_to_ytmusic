@@ -21,5 +21,6 @@ const ART = (() => {
   const glyph = k => `<svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GLYPH[k]}</svg>`;
   function photo(who, k) { const p = POSE[k]; if (k === 'whistle') return `<img alt="" src="${src('insp', 'stand')}">`; if (k === 'pop') return `<img alt="" class="${LOOK[who] === 'toots' ? '' : 'left'}" src="${src(who, LOOK[who] === 'toots' ? 'cork' : 'stand')}">`; return `<img alt="" src="${src(who, p)}">`; }
   const face = (who, k) => photo(who, k) + (k === 'pop' && LOOK[who] === 'toots' ? '' : `<svg class="ink" viewBox="0 0 140 140" aria-hidden="true">${INK[k]}</svg>`);
-  return { LOOK, COL, DARK, S, src, face, glyph, svg };
+  const loot = k => `<img class="loot" alt="" src="media/loot_${k}.webp">`;
+  return { LOOK, COL, DARK, S, loot, src, face, glyph, svg };
 })();
