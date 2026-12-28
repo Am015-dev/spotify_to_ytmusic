@@ -173,6 +173,18 @@ row(rbHero('drummer'), 'Levels', 'Level 2 for 2000 gold, level 3 for 3000 from t
 row(rbItem('ft-re'), 'Advance tokens', 'Twenty in all, each with its own price. Never more of them than your level.'),
 row(rbItem('f-draught'), 'The market', 'After every adventure four cards of the treasures are turned over. From the ninth on nobody buys or sells things.'),
 ['note', 'Lost? You keep what you found, and begin with one surge more, up to four. Won without a surge? One less.']] },
+{ id: 'fern', title: 'Fernhorn', blocks: [
+['line', 'The forest box. Switch it on under <b>Boxes and cards</b>. Traps, eyes, chests and ambush spaces work as in the two boxes before.'],
+row(rbCard('encounter', 'e-tr-screamer'), 'Trap cards', 'One lies on its tile and works every turn of the hero who holds it. There, instead of a blow: 11 or more ends it.'),
+row(rbItem('sp2-late-fireball'), 'Spells', 'Two of the villains cast in every hero\'s turn. One panel says who casts, what it does and what everybody loses.'),
+row(function () { return rbDraw().img('Qe-brave', function () { return HB2.thingOf('e-brave'); }, 'thg'); }, 'The Brave Heart', '1 extra hit point, or give it up to lose a condition. There is only one of it.'),
+row(function () { return rbDraw().img('me-snake-guardstand0', function () { return HBART.monster('e-snake-guard', 'stand', 0); }); }, 'Held fast', 'Next to a Knot nobody can walk.'),
+row(function () { return rbDraw().img('He-shape-catstand', function () { return HBART.hero('e-shape-cat', 'stand'); }); }, 'Animals', 'The gardener can be an ape, a cat or a crocodile: other hit points, one card. At 0 he is himself again and loses 1 or 2.')] },
+{ id: 'fern2', title: 'The story of Fernhorn', blocks: [
+row(rbHero('lockkeeper'), 'Level 2', 'From the second place on: 2000 gold at the fort, 1500 on the top and in the tomb. There is no level 3.'),
+row(rbItem('ft-re'), 'Advance tokens', 'Three can be bought. The prices of the other seventeen are not known.'),
+row(rbItem('e-draught'), 'Four places', 'At the port you buy and sell. At the fort you sell, and can buy one surge for the next adventure. In the tomb each hero buys one thing after each win.'),
+['note', 'Lost? You keep what you found, and begin with one surge more, up to four. Won without a surge? One less.']] },
 { id: 'edges', title: 'Closed edges, cracks, allies', blocks: [
 row(function () { return rbDraw().img('Qhwallp', function () { return HB2.thingOf('hwallp'); }); }, 'Closed for good', 'No tile is laid at such an edge any more.'),
 row(function () { return rbDraw().img('Qhriftp', function () { return HB2.thingOf('hriftp'); }); }, 'A crack', 'Monsters come out. Stand at that edge and close it by 1, instead of a walk. It takes as many as there are heroes.'),

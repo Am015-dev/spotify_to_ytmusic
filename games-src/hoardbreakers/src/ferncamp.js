@@ -9,6 +9,7 @@ C6.cards = function (C) { return Object.keys(C.done).length ? 6 : 4; };
 C6.surges = function (C) { return was.surges(C) + (C.more || 0); };
 C6.surge = function (C, id) { var h = C.team[id]; if (C6.stage(C) !== 1 || C.more || !h || h.gold < SURGE) return false; h.gold -= SURGE; C.more = 1; return true; };
 var free1 = function (C, id) { return C6.stage(C) < 3 || !(C.once || {})[id]; }, once = function (C, id) { if (C6.stage(C) === 3) { C.once = C.once || {}; C.once[id] = 1; } };   // in the tomb each hero buys one thing between two adventures
+C6.free = free1;
 C6.fee = function (C, id) { return C.team[id].lvl > 1 || !free1(C, id) ? 0 : [0, 2000, 1500, TOMB][C6.stage(C)]; };
 C6.choices = function (C, id, base) { return was.choices(C, id, base).slice(0, 1); };
 C6.level = function (C, id, cards) { var ok = was.level(C, id, cards); if (ok) once(C, id); return ok; };

@@ -1,4 +1,4 @@
-/* Hoardbreakers data of the forest box, Fernhorn. Everything here carries box: 'e'. Numbers, copies and effects are those of content/box-e.json; names and words are ours. Off until its pictures are there (switch `fern`).
+/* Hoardbreakers data of the forest box, Fernhorn. Everything here carries box: 'e'. Numbers, copies and effects are those of content/box-e.json; names and words are ours. Its pictures: fern-mon.js, fern-cards.js. Off by default (switch `fern`).
    A key is 'e-' + the key in that file. Eight of its ten spells are cards of the Peak (sp2-) with the same numbers. What the new words do: fernrules.js. early = copies in the starting deck; the others come in as the long story goes on (AFTER). GAPS = printed pieces nobody could read: they are not in the game. */
 (function (root) { 'use strict';
 var D = (typeof require !== 'undefined' && typeof module !== 'undefined') ? require('./peak-heroes.js') : root.HBD, W = D.FERN = {}, k;
@@ -178,8 +178,24 @@ W.ROADS = {
   j13: { min: 2, nm: 'The Last Lock', where: 'The room behind the last lock', goal: 'Find the other stone mouth and beat the Locksmith.', rule: ['He is always one tile off', 'Near him he casts, and when he is hurt he is gone. The blessings of the forest hurt him.'], ...foeAt('e-face-gate-1', 'e-lich-lord', { swap: 'e-crypt' }), start: 'e-face-gate-2',
     before: ['Behind the last lock sits the one who made them all.', 'He is not hiding. He is waiting to see whether his locks were good.'], after: 'He nods, takes off his spectacles and is dust. Every lock in the mountain springs open.', lost: 'Click.' }
 };
+// what is said in them: teller = who tells the beginning, in = at the way in, mid = after a few tiles, place = when it is found, foe = when he comes, half = half way
+W.SAYS = {
+  j1: { teller: 'gardener', in: ['gardener', 'You pull, they shout. It is not personal. I think.'], mid: ['hero', 'Something is humming. Not me.'], place: ['hero', 'There they are. They are looking at us.'], half: ['hero', 'Two in the bag. It is a loud bag.'] },
+  j2: { teller: 'gardener', in: ['gardener', 'I would like to say sorry to them. From far away.'], mid: ['hero', 'That is not a hedge. That is a wall.'], place: ['hero', 'Do not touch anything with a point.'], foe: ['e-spore-chieftain', 'You. Soup.'] },
+  j3: { teller: 'puppeteer', in: ['puppeteer', 'Four hands! What I could do with four hands.'], mid: ['hero', 'That was a tree. It flew past.'], foe: ['e-great-ape', 'Hrm?'] },
+  j4: { teller: 'balloonist', in: ['balloonist', 'From above it all looks the same. From below too.'], mid: ['hero', 'We have passed this frog before.'], place: ['hero', 'I smell soup.'] },
+  j5: { teller: 'lockkeeper', in: ['lockkeeper', 'Five. I count them, you lay them down.'], mid: ['hero', 'Slippers. In the mud.'], half: ['hero', 'And stay there, please.'] },
+  j6: { teller: 'lockkeeper', in: ['lockkeeper', 'If you hear a small bell, do not go to supper.'], mid: ['hero', 'It has become quite cold.'], foe: ['e-pale-sorceress', 'You are late. Sit down with the others.'] },
+  j7: { teller: 'balloonist', in: ['balloonist', 'I know the winds up there. I do not know him.'], mid: ['hero', 'Feathers. Large ones.'], foe: ['e-wing-tyrant', 'Mine. All of it. Up to there.'] },
+  j8: { teller: 'iceseller', in: ['iceseller', 'He is six. Nobody raises his voice, is that clear?'], mid: ['hero', 'Do you hear that? The second verse.'], place: ['hero', 'Hello, you. That was a long way down.'] },
+  j9: { teller: 'puppeteer', in: ['puppeteer', 'A prince! Is my collar straight?'], mid: ['hero', 'Stairs. In a forest.'], foe: ['e-serpent-lord', 'Visitors. How very nice. Do stand closer together.'] },
+  j10: { teller: 'lockkeeper', in: ['lockkeeper', 'A door is only a wall that has not been asked.'], mid: ['hero', 'Something rattles. Keys?'], foe: ['e-great-stone-fiend', 'Knock.'] },
+  j11: { teller: 'iceseller', in: ['iceseller', 'One each. Whoever is first waits, and does not touch.'], mid: ['hero', 'Is that the same corridor?'], place: ['hero', 'A gate. One more, somewhere.'] },
+  j12: { teller: 'balloonist', in: ['balloonist', 'I suggest we run. I suggest we run now.'], mid: ['hero', 'It has become louder.'], place: ['hero', 'There! In, in, in!'] },
+  j13: { teller: 'gardener', in: ['gardener', 'The forest has given us what it had. Now it is our turn.'], mid: ['hero', 'All these doors, and every one is open.'], foe: ['e-lich-lord', 'You opened them all? Then tell me: which was the best?'] }
+};
 W.STOPS = Object.keys(W.ROADS);
-W.STOPS.forEach(function (a, i) { var A = W.ROADS[a], no = i + 1; A.no = A.pub = no; A.box = 'e'; A.buy = no < 4 ? 5 : no < 7 ? 6 : no < 10 ? 7 : 8; A.q = { no: no, swap: A.swap || '', cave: no > 9 ? 1 : 0, stray: A.stray || 0, key: A.key || 0, roller: A.roller || 0 }; delete A.swap; delete A.stray; delete A.key; delete A.roller; D.ADV[a] = A; });
+W.STOPS.forEach(function (a, i) { var A = W.ROADS[a], no = i + 1; A.no = A.pub = no; A.says = W.SAYS[a]; A.box = 'e'; A.buy = no < 4 ? 5 : no < 7 ? 6 : no < 10 ? 7 : 8; A.q = { no: no, swap: A.swap || '', cave: no > 9 ? 1 : 0, stray: A.stray || 0, key: A.key || 0, roller: A.roller || 0 }; delete A.swap; delete A.stray; delete A.key; delete A.roller; D.ADV[a] = A; });
 // what happens to the piles after a win, and the gold: [no surge used, else]. tok = the trap tokens change too
 W.AFTER = {
   j1: { gold: [200, 100], out: {"tr":{"e-copper":1},"mon":{"e-straw-decoy":1}}, inn: {"tr":{"e-silver":1},"enc":{"e-vine-strike":1}} },
