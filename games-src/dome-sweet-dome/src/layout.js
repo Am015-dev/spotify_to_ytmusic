@@ -17,9 +17,9 @@
     var side = Math.min((x0 - cx - 8 * U) / 3.1, (cx - 232 * U) / 3), p = side, k, room = cw - 52 * U, hi = Math.min(170 * U, room / Math.max(1, n) / .76);
     for (i = 0; i < n; i++) rivals.push({ x: x0 + room * (i + .5) / n, foot: 185 * U, hi: hi });
     for (k = 0; k < 6; k++) p = Math.min(side, (H - 36 * U) / (3 + foot(p, H)));
-    var gy = 200 * U, ly = gy + 64 * U, pyy = ly + 56 * U;
+    var gy = 214 * U, ly = gy + 70 * U, pyy = ly + 66 * U;
     return { tall: false, U: U, rivals: rivals, globe: { cx: cx, cy: H - 20 * U - foot(p, H) * p, px: p },
-      card: R(28 * U, 190 * U, 200 * U, 280 * U), goods: R(x0, gy, cw, 56 * U), line: R(x0, ly, cw, 48 * U), panel: R(x0, pyy, cw, H - 16 * U - pyy), menu: R(W - 28 * U - 44, 8, 44, 44) };
+      card: R(28 * U, 190 * U, 200 * U, 280 * U), goods: R(x0, gy, cw, 56 * U), line: R(x0, ly, cw, 48 * U), panel: R(x0, pyy, cw, H - 16 * U - pyy), menu: R(W - 28 * U - Math.max(44, 44 * U), 8, Math.max(44, 44 * U), Math.max(44, 44 * U)) };
   }
   root.DSDLayout = DSDLayout; if (typeof module !== 'undefined') module.exports = DSDLayout;
 })(typeof window !== 'undefined' ? window : globalThis);

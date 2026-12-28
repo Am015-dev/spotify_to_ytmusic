@@ -2,23 +2,30 @@
 window.DSDShow = (function () { 'use strict';
 var E = DSDEngine, K = E.K, W = DSDWords, $ = function (s) { return document.querySelector(s); }, S = null, shown = null, L = null, fast = false, hurry = false, wake = [], mine = {}, tags = [], busy = false;
 var three = function () { return window.DSDStage && DSDStage.on ? DSDStage : null; };
-function wait(ms) { if (fast || hurry) return Promise.resolve(); return new Promise(function (ok) { var t = setTimeout(end, ms / S.speed); function end() { clearTimeout(t); wake.splice(wake.indexOf(end), 1); ok(); } wake.push(end); }); }
+function wait(ms) { if (fast || hurry) return Promise.resolve(); return new Promise(function (ok) { var t = setTimeout(end, ms * (S.first && S.first.stage < 4 ? 1.5 : 1) / S.speed); function end() { clearTimeout(t); wake.splice(wake.indexOf(end), 1); ok(); } wake.push(end); }); }
 function rush() { if (!busy) return; hurry = true; wake.slice().forEach(function (f) { f(); }); }
 function seen(p) { return p && !fast ? Promise.race([p, new Promise(function (ok) { wake.push(ok); setTimeout(ok, 2600); })]) : Promise.resolve(); } // a 3D move never holds the game up
 var art = window.DSD_TOYS || null;
 function pic(id, cls) { var c = art && art[id]; return c ? '<span class="pic ' + (cls || '') + '" style="background-position:' + (c[0] * 100 / 9) + '% ' + (c[1] * 100 / (art._rows - 1)) + '%"></span>' : '<span class="pic none ' + (cls || '') + '"></span>'; }
 var ICON = { coins: 'coin', meals: 'meal', people: 'person', crates: 'crate', plans: 'plan' };
 function icon(w) { return pic(ICON[w] || w, 'ic'); }
+// the small second sign: what this card is about
+var SIGN = { doorbot: 'panicroom', valet: 'crate', tidybot: 'cratehall', buddy: 'favour', foreman: 'plan', postie: 'postoffice', borer: 'deepshaft', auditor: 'coin', beaver: 'plan', blender: 'meal', sergeant: 'banner', pickaxe: 'tinquarry', handyman: 'spareparts', librarian: 'drawer', nurse: 'flasks', snatcher: 'soup', bouncer: 'towerblock', thinker: 'idea', piler: 'crate', forklift: 'dock',
+  monday: 'crate', volunteers: 'person', buried: 'compost', mince: 'meal', rent: 'huts', library: 'drawer', filing: 'plan', mugs: 'coin', plansale: 'plan', flatpack: 'crate', taxman: 'coin', bitofall: 'swapshop', whipround: 'coin', takeapart: 'shredder', friends: 'favour', present: 'favour', again: 'echo', thinkbig: 'towerblock', fertiliser: 'cabbages', interest: 'coin', quiet: 'windowbox', digsnacks: 'sandpit', promises: 'plan', lateshift: 'sparkwheel', showoff: 'banner',
+  belts: 'coin', salad: 'cabbages', eureka: 'plan', crateorder: 'crate', testdrive: 'drawer', glow: 'gaswell', screws: 'crate', sightseers: 'viewinn', barter: 'swapshop', snacks: 'soup', hiss1: 'seconddome', hiss2: 'seconddome', queue: 'soup', oops1: 'spareparts', oops2: 'spareparts', oops3: 'spareparts', button: 'robot-mad', wobble: 'hamsters', lightsout: 'batteries', newhelper: 'agenda' };
 // what a card looks like when it is not a building: the things it gives and takes
 function face(k) {
-  if (k.kind === 'building') return pic(k.id); if (k.kind === 'helper') return pic('robot-mad') + (k.lose ? '<b class="less">-' + k.lose + '</b>' : ''); if (k.kind === 'favour') return pic({ 'f-meals': 'meal', 'f-crate': 'crate', 'f-plan': 'plan', 'f-coins': 'coin', 'f-people': 'person' }[k.id]) + pic('favour', 'mini');
+  if (k.kind === 'building') return pic(k.id); return big1(k) + (SIGN[k.id] ? pic(SIGN[k.id], 'sign') : '');
+}
+function big1(k) {
+  if (k.kind === 'helper') return pic('robot-mad') + (k.lose ? '<b class="less">-' + k.lose + '</b>' : ''); if (k.kind === 'favour') return pic({ 'f-meals': 'meal', 'f-crate': 'crate', 'f-plan': 'plan', 'f-coins': 'coin', 'f-people': 'person' }[k.id]) + pic('favour', 'mini');
   if (k.kind === 'mishap') { var d = k.do[0], n = d[0] === 'lose' || d[0] === 'oops' ? d[1] : 0; return pic({ dinner: 'meal', forms: 'plan', newhelper: 'robot', readme: 'agenda' }[k.id] || 'leave') + (n ? '<b class="less">-' + n + '</b>' : ''); }
   if (k.id === 'shift') return ['coin', 'meal', 'crate', 'plan'].map(function (i) { return pic(i, 'four'); }).join(''); if (k.id === 'uhoh') return pic('leave'); return pic(k.kind === 'rule' ? 'rule' : k.kind === 'idea' ? 'idea' : 'agenda');
 }
 function total(p) { return p.out ? 0 : p.people + p.b.reduce(function (n, b) { return n + K[S.G.k[b.c]].people; }, 0); }
 function crates(p) { return p.b.reduce(function (n, b) { return n + b.cr; }, 0); }
 function fresh() { var G = S.G; shown = { p: G.p.map(function (p) { return { people: p.people, coins: p.coins, meals: p.meals, out: p.out, hand: p.hand.concat(p.first), n: p.hand.length + p.first.length, b: p.b.map(function (b) { return { c: b.c, cr: b.cr }; }) }; }), card: G.card === null ? null : G.k[G.card], deck: G.deck.length }; }
-function start(s, keep) { S = s; mine = {}; tags = []; if (keep) fresh(); else { var c = E.CD.setup; shown = { p: S.G.p.map(function () { return { people: c.people, coins: c.coins, meals: c.meals, out: false, hand: [], n: c.plans, b: [] }; }), card: null, deck: S.G.seats === 1 ? 9 : 8 }; } }
+function start(s, keep) { S = s; mine = {}; since = []; tags = []; if (keep) fresh(); else { var c = E.CD.setup; shown = { p: S.G.p.map(function () { return { people: c.people, coins: c.coins, meals: c.meals, out: false, hand: [], n: c.plans, b: [] }; }), card: null, deck: S.G.seats === 1 ? 9 : 8 }; } }
 function state() { return { people: shown.p[0].people, total: total(shown.p[0]), b: shown.p[0].b.map(function (b) { return { c: b.c, id: S.G.k[b.c], cr: b.cr }; }), rivals: shown.p.slice(1).map(function (p) { return { total: total(p), b: p.b.map(function (b) { return S.G.k[b.c]; }) }; }) }; }
 function same() { return shown.p.every(function (p, s) { var q = S.G.p[s]; return total(p) === E.total(S.G, s) && (p.out || p.people === q.people) && p.coins === q.coins && p.meals === q.meals && p.b.length === q.b.length && p.b.every(function (b) { var o = q.b.find(function (x) { return x.c === b.c; }); return o && o.cr === b.cr; }); }); }
 
@@ -34,9 +41,9 @@ function apply(e) { // one event on the shown state
 }
 function count(e) { // what a card did to me and to my dome, for the sentence after it and for the result
   if (e.s !== 0) return; var T = S.tale, add = function (k, n) { mine[k] = (mine[k] || 0) + n; };
-  if (e.e === 'gain' || e.e === 'drop') { var n = e.e === 'gain' ? e.n : -e.n; add(e.what, n); if (e.what === 'people') { var o = n < 0 ? T.lost : T.got; o[e.w] = (o[e.w] || 0) + e.n; } }
+  if (e.e === 'gain' || e.e === 'drop') { var n = e.e === 'gain' ? e.n : -e.n; add(e.what, n); if (e.what === 'people') { var o = n < 0 ? T.lost : T.got; o[e.w] = (o[e.w] || 0) + e.n; since1(e.w, n); } }
   if (e.e === 'draw') add('plans', e.n); if (e.e === 'discard') add('plans', -1); if (e.e === 'crate') add('crates', e.n); if (e.e === 'spend') add('crates', -1);
-  if (e.e === 'build') { mine.built = K[e.id].name; mine.moved = e.n; T.got[e.id] = (T.got[e.id] || 0) + e.n; T.built = (T.built || 0) + 1; } if (e.e === 'raze') { mine.lost = K[e.id].name; T.closed = (T.closed || 0) + 1; } if (e.e === 'short') T.lost[e.w] = T.lost[e.w] || 0;
+  if (e.e === 'build') { mine.built = K[e.id].name; mine.moved = e.n; T.got[e.id] = (T.got[e.id] || 0) + e.n; T.built = (T.built || 0) + 1; } if (e.e === 'raze') { mine.lost = K[e.id].name; since.push({ t: K[e.id].name + ' closed', n: 0, turn: S.turn }); T.closed = (T.closed || 0) + 1; } if (e.e === 'short') T.lost[e.w] = T.lost[e.w] || 0;
 }
 
 /* ---- drawing the parts around the globe ---- */
@@ -46,63 +53,70 @@ function layout() {
   box($('#goods'), L.goods); box($('#line'), L.line); box($('#panel'), L.panel); box($('#menu'), L.menu); var g = L.globe, r = 3 * g.px; box($('#flat'), { x: g.cx - r, y: g.cy - r, w: 2 * r, h: 2 * r }); cardAt(); if (S) { rivals(); goods(); flat(); } return L;
 }
 function rivals() {
-  $('#rivals').innerHTML = shown.p.slice(1).map(function (p, i) { var r = L.rivals[i], w = L.tall ? Math.min(innerWidth * .27, r.hi * 1.15) : r.hi * .98; return '<button type="button" class="riv' + (p.out ? ' out' : '') + '" data-riv="' + (i + 1) + '" style="left:' + (r.x - w / 2) + 'px;top:' + (r.foot - r.hi) + 'px;width:' + w + 'px;height:' + r.hi + 'px" aria-label="' + S.names[i + 1] + ', ' + total(p) + ' people"><b class="num">' + total(p) + '</b><i>' + S.names[i + 1] + '</i></button><p class="tag" style="left:' + r.x + 'px;top:' + (r.foot + 3) + 'px;max-width:' + (L.tall ? innerWidth * .28 : r.hi * 1.2) + 'px">' + (p.out ? 'gone' : tags[i + 1] || '') + '</p>'; }).join('');
+  $('#rivals').innerHTML = shown.p.slice(1).map(function (p, i) { var r = L.rivals[i], gap = L.rivals[1] ? L.rivals[1].x - L.rivals[0].x : 999, w = Math.min(gap - 6, r.hi * (three() ? 1.1 : .86)); return '<button type="button" class="riv' + (p.out ? ' out' : '') + '" data-riv="' + (i + 1) + '" style="left:' + (r.x - w / 2) + 'px;top:' + (r.foot - r.hi) + 'px;width:' + w + 'px;height:' + r.hi + 'px" aria-label="' + S.names[i + 1] + ', ' + total(p) + ' people"><b class="num">' + total(p) + '</b><i>' + S.names[i + 1] + '</i></button><p class="tag" style="left:' + r.x + 'px;top:' + (r.foot + 3) + 'px;max-width:' + (L.tall ? innerWidth * .28 : r.hi * 1.2) + 'px">' + (p.out ? 'gone' : tags[i + 1] || '') + '</p>'; }).join('');
 }
 function goods(hot) {
   var p = shown.p[0], v = { coins: p.coins, meals: p.meals, plans: p.n, crates: crates(p), people: p.people };
-  $('#goods').innerHTML = ['coins', 'meals', 'crates', 'plans', 'people'].map(function (k) { return '<span class="chip' + (hot === k ? ' hot' : '') + '" data-g="' + k + '" title="' + (k === 'people' ? 'people outside' : k) + '">' + icon(k) + '<b>' + v[k] + '</b>' + (k === 'people' ? '<small>outside</small>' : '') + '</span>'; }).join('') + (window.DSDHand ? DSDHand.drawer() : '');
-  $('#flat .num').textContent = total(p); $('#pile b').textContent = shown.deck;
+  $('#goods').innerHTML = ['coins', 'meals', 'crates', 'people'].map(function (k) { return '<button type="button" class="chip' + (hot === k ? ' hot' : '') + '" data-g="' + k + '" >' + icon(k) + '<b>' + v[k] + '</b>' + '<small>' + (k === 'people' ? 'no bed' : v[k] === 1 ? k.slice(0, -1) : k) + '</small></button>'; }).join('') + (window.DSDHand ? DSDHand.drawer() : '');
+  $('#flat .num').textContent = total(p); $('#pile b').textContent = shown.deck; $('#pile span').textContent = shown.deck === 1 ? 'card left' : 'cards left'; aim(); recap();
 }
+var since = []; // what the cards did to my people since my last answer; stays in the sky of my globe until I answer
+function recap() { $('#recap').innerHTML = since.slice(-4).map(function (x) { return '<span class="' + (x.n < 0 ? 'bad' : '') + '">' + x.t + (x.n ? ' <b>' + (x.n > 0 ? '+' : '') + x.n + '</b>' : '') + '</span>'; }).join(''); }
+function since1(w, n) { var l = since[since.length - 1], t = K[w] ? K[w].name.replace('Favour: ', 'A favour, ') : W.ACT[w] || 'You'; if (l && l.t === t && l.turn === S.turn) l.n += n; else since.push({ t: t, n: n, turn: S.turn }); }
+function aim() { var me = total(shown.p[0]), n = S.G.seats, t = S.first && window.DSDGuide && DSDGuide.aim(S), r = 1 + shown.p.filter(function (p) { return total(p) > me; }).length; $('#aim').textContent = t || (n === 1 ? 'Mishap ' + (S.G.mishap || 0) + ' of 13' : ['', 'You lead', 'You are 2nd', 'You are 3rd', 'You are 4th', 'You are 5th'][r]); }
 function flat() { $('#flat .town').innerHTML = shown.p[0].b.map(function (b) { return '<span>' + pic(S.G.k[b.c]) + (b.cr ? '<b>' + b.cr + '</b>' : '') + '</span>'; }).join(''); }
 function table() { document.body.classList.toggle('three', !!three()); if (three()) DSDStage.show(state()); }
 function all() { rivals(); goods(); flat(); card(shown.card); table(); }
 
 var big = false;
-function cardAt() { var c = $('#card'), g = L.globe, r = L.card, w = Math.min(innerWidth * .74, 330 * L.U), h = w * 1.36; box(c, big ? { x: g.cx - w / 2 - (L.tall ? Math.max(0, g.cx + w / 2 - innerWidth + 8) : 0), y: Math.max(8, g.cy - h * .5), w: w, h: h } : r); c.classList.toggle('big', big); box($('#pile'), { x: r.x, y: r.y + r.h + 8, w: r.w, h: 44 }); }
-function card(id, how) { var c = $('#card'), k = id && K[id]; big = how === 'big'; c.hidden = !k; if (k) { c.className = 'k-' + k.kind; c.innerHTML = '<em>' + (k.kind === 'start' ? 'Everybody' : k.kind === 'favour' ? 'Only you' : W.KIND[k.kind]) + '</em><span class="art">' + face(k) + '</span><b>' + k.name + '</b><p>' + k.text + '</p>'; } cardAt(); }
-function say(t, now) { var el = $('#say'); if (el.textContent !== t) el.textContent = t; $('#line').classList.toggle('now', !!now); document.body.classList.toggle('two', !!now && el.getClientRects().length > 1); }
+function cardAt() { var c = $('#card'), g = L.globe, r = L.card, w = Math.min(innerWidth * .74, 330 * L.U), h = w * 1.36; box(c, big ? { x: g.cx - w / 2 - (L.tall ? Math.max(0, g.cx + w / 2 - innerWidth + 8) : 0), y: Math.max(8, g.cy - h * .5), w: w, h: h } : r); c.classList.toggle('big', big); box($('#pile'), { x: r.x, y: r.y + r.h + 8, w: r.w, h: 44 }); $('#recap').style.left = g.cx + 'px'; $('#recap').style.top = g.cy - 2.55 * g.px + 'px'; box($('#aim'), { x: r.x - 4, y: r.y + r.h + 70 * (L.U < 1.05 ? 1 : L.U), w: r.w + 8, h: 24 * L.U }); }
+function card(id, how) { var c = $('#card'), k = id && K[id]; big = how === 'big'; c.hidden = !k; if (k) { c.className = 'k-' + k.kind; c.innerHTML = '<em>' + (k.id === 'shift' ? 'Your turn' : k.kind === 'start' ? 'Everybody' : k.kind === 'favour' ? 'Only you' : W.KIND[k.kind]) + '</em><span class="art">' + face(k) + '</span><b>' + k.name + '</b><p>' + k.text + '</p>'; } cardAt(); }
+function say(t, now) { var el = $('#say'); if (el.textContent !== t) el.textContent = t; $('#line').classList.toggle('now', !!now); document.body.classList.toggle('two', !!now && el.offsetHeight > 2.6 * parseFloat(getComputedStyle(el).fontSize)); }
 function pop(text, x, y, bad) { if (fast || hurry) return; var e = document.createElement('b'); e.className = 'pop' + (bad ? ' bad' : ''); e.innerHTML = text; e.style.left = x + 'px'; e.style.top = y + 'px'; document.body.appendChild(e); setTimeout(function () { e.remove(); }, 1300 / S.speed); }
 function fly(what, n, from) { // a number goes from its cause to its place
-  if (fast || hurry) return; var t = $('#goods [data-g="' + what + '"]').getBoundingClientRect(), a = from || { x: L.card.x + L.card.w / 2, y: L.card.y + L.card.h / 2 }, to = what === 'people' ? { x: L.globe.cx, y: L.globe.cy + 2.4 * L.globe.px } : { x: t.x + t.width / 2, y: t.y + t.height / 2 }; if (n < 0) { var q = a; a = to; to = q; }
+  if (fast || hurry) return; var t = (what === 'plans' ? $('#plates') : $('#goods [data-g="' + what + '"]')).getBoundingClientRect(), a = from || { x: L.card.x + L.card.w / 2, y: L.card.y + L.card.h / 2 }, to = what === 'people' ? { x: L.globe.cx, y: L.globe.cy + 2.4 * L.globe.px } : { x: t.x + t.width / 2, y: t.y + t.height / 2 }; if (n < 0) { var q = a; a = to; to = q; }
   var e = document.createElement('b'); e.className = 'fly' + (n < 0 ? ' bad' : ''); e.innerHTML = (n > 0 ? '+' : '') + n + icon(what); e.style.left = a.x + 'px'; e.style.top = a.y + 'px'; document.body.appendChild(e); var dx = to.x - a.x, dy = to.y - a.y; if (e.animate) e.animate([{ transform: 'translate(-50%,-50%) scale(.5)' }, { transform: 'translate(-50%,-90%) scale(1.25)', offset: .3 }, { transform: 'translate(-50%,-90%) scale(1.25)', offset: .5 }, { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(.8)' }], { duration: 640 / S.speed, easing: 'cubic-bezier(.4,0,.4,1)' }); setTimeout(function () { e.remove(); }, 620 / S.speed);
 }
 function origin(w) { var t = three(), b = shown.p[0].b.find(function (b) { return S.G.k[b.c] === w; }); return b ? t ? t.at(b.c) : { x: L.globe.cx, y: L.globe.cy } : null; }
 function spot(c) { var t = three(), q = t && t.at(c); return q || { x: L.globe.cx, y: L.globe.cy }; }
 
 /* ---- playing a list of events ---- */
-var note = function (s, t) { tags[s] = tags[s] ? (tags[s] + ', ' + t).length > 34 ? tags[s] : tags[s] + ', ' + t : t; };
-function rivalNote(e) { var s = e.s, k = e.id && K[e.id]; if (e.e === 'act' && e.act !== 'build') note(s, W.ACT[e.act]); else if (e.e === 'build') note(s, '+' + k.name); else if (e.e === 'raze') note(s, 'closed ' + k.name); else if (e.e === 'out') tags[s] = 'gone'; else if ((e.e === 'gain' || e.e === 'drop') && e.what === 'people') note(s, (e.e === 'gain' ? '+' : '-') + e.n); }
+var rank = []; function note(s, t, r) { if (r >= (rank[s] || 0)) { rank[s] = r; tags[s] = t; } } // one tag a rival: the largest thing done on this card
+function folk(s, n) { sums[s] = (sums[s] || 0) + n; note(s, (sums[s] > 0 ? '+' : '') + sums[s] + ' people', 2); } var sums = [];
+function rivalNote(e) { clear(); var s = e.s, k = e.id && K[e.id]; if (e.e === 'act' && e.act !== 'build') note(s, W.ACT[e.act], 1); else if (e.e === 'build') note(s, '+ ' + k.name, 4); else if (e.e === 'raze') note(s, '- ' + k.name, 5); else if (e.e === 'out') tags[s] = 'gone'; else if ((e.e === 'gain' || e.e === 'drop') && e.what === 'people') folk(s, e.e === 'gain' ? e.n : -e.n); }
 async function rivalsMove() { rivals(); var t = three(); if (t && !hurry && !fast) shown.p.slice(1).forEach(function (p, i) { t.play({ k: 'rival', i: i, total: total(p), b: p.b.map(function (b) { return S.G.k[b.c]; }) }); }); }
 var MOOD = { wobble: 'shake', lightsout: 'dark', dinner: 'dinner', button: 'mad', readme: 'wave' };
 async function me(e, sum) {
   var t = three(), k = e.id && K[e.id], a;
-  if (e.e === 'build') { DSDSound.play('build'); goods(); flat(); if (window.DSDHand) DSDHand.rest(); say(W.after('', { built: k.name, moved: k.people }, S.G.turn)); if (t && !hurry && !fast) { await seen(t.play({ k: 'build', c: e.c, id: e.id })); t.play({ k: 'total', n: total(shown.p[0]) }); } else await wait(300); a = spot(e.c); pop('+' + k.people + icon('people'), a.x, a.y); await wait(650); return; }
+  if (e.e === 'build') { DSDSound.play('build'); goods(); flat(); if (window.DSDHand) DSDHand.rest(); say(W.after('', { built: k.name, moved: k.people }, S.G.turn)); if (t && !hurry && !fast) { await seen(t.play({ k: 'build', c: e.c, id: e.id })); t.play({ k: 'total', n: total(shown.p[0]) }); } else await wait(300); a = spot(e.c); pop(k.name + (k.people ? ' +' + k.people + icon('people') : ''), Math.min(a.x, innerWidth - 110), a.y); await wait(480); return; }
   if (e.e === 'raze') { DSDSound.play('raze'); say(k.name + ' is closed.'); goods(); flat(); if (t && !hurry && !fast) await seen(t.play({ k: 'raze', c: e.c })); await wait(350); return; }
-  if (e.e === 'crate' || e.e === 'spend' || e.e === 'move') { DSDSound.play('crates'); goods('crates'); flat(); a = spot(e.c); var d = e.e === 'crate' ? e.n : -1; pop((d > 0 ? '+' : '') + d + icon('crates'), a.x, a.y, d < 0); if (t && !hurry && !fast) { t.play({ k: 'crate', c: e.c, n: d }); if (e.to !== undefined) t.play({ k: 'crate', c: e.to, n: 1 }); } await wait(420); return; }
+  if (e.e === 'crate' || e.e === 'spend' || e.e === 'move') { DSDSound.play('crates'); goods('crates'); flat(); a = spot(e.c); var d = e.e === 'crate' ? e.n : -1; pop((d > 0 ? '+' : '') + d + icon('crates'), a.x, a.y, d < 0); if (t && !hurry && !fast) { t.play({ k: 'crate', c: e.c, n: d }); if (e.to !== undefined) t.play({ k: 'crate', c: e.to, n: 1 }); } await wait(260); return; }
   if (e.e === 'gain' || e.e === 'drop') { var n = e.e === 'gain' ? sum : -sum;
-    if (e.what === 'people') { DSDSound.play(n < 0 ? 'leave' : 'arrive'); fly('people', n, origin(e.w)); if (t && !hurry && !fast) { t.play({ k: 'total', n: total(shown.p[0]) }); await seen(t.play({ k: n < 0 ? 'leave' : 'arrive', n: Math.abs(n) })); } else await wait(500); goods(); return; }
-    DSDSound.play(e.what); fly(e.what, n, origin(e.w)); await wait(480); goods(e.what); await wait(120); return; }
-  if (e.e === 'draw') { DSDSound.play('plans'); fly('plans', e.n, origin(e.w)); await wait(480); goods('plans'); if (window.DSDHand) DSDHand.rest(); return; }
+    if (e.what === 'people') { DSDSound.play(n < 0 ? 'leave' : 'arrive'); fly('people', n, origin(e.w)); if (t && !hurry && !fast) { t.play({ k: 'total', n: total(shown.p[0]) }); await Promise.race([seen(t.play({ k: n < 0 ? 'leave' : 'arrive', n: Math.abs(n) })), wait(n < 0 ? 850 : 520)]); } else await wait(500); goods(); return; }
+    if (e.w === 'dinner' && e.e === 'drop') { say('Dinner: one meal for every building.'); shown.p[0].b.slice(0, e.n).forEach(function (b, i) { var q = spot(b.c); setTimeout(function () { pop('-1' + icon('meals'), q.x, q.y, 1); }, i * 130 / S.speed); }); await wait(300 + e.n * 110); }
+    DSDSound.play(e.what); fly(e.what, n, origin(e.w)); await wait(380); goods(e.what); return; }
+  if (e.e === 'draw') { DSDSound.play('plans'); fly('plans', e.n, origin(e.w)); await wait(320); goods('plans'); if (window.DSDHand) DSDHand.rest(); return; }
   if (e.e === 'discard') { DSDSound.play('plans'); goods('plans'); if (window.DSDHand) DSDHand.rest(); await wait(260); return; }
   if (e.e === 'saved') { say(K[e.by].name + ' saves the day.'); await wait(900); return; } if (e.e === 'passed') { say(S.names[e.from] + ' passes you a plan.'); await wait(700); return; } if (e.e === 'out') { say('Your dome is empty.'); DSDSound.play('bad'); await wait(1400); }
 }
+var stale = false; function clear() { if (stale) { tags = []; rank = []; sums = []; stale = false; } } // the tags of the last card stay until somebody does something new
 async function flip(e) {
-  var k = K[e.id], own = e.s, mineToo = own === null || own === undefined || own === 0; tags = []; mine = {}; S.turn = e.turn; rivals(); goods();
-  if (!mineToo) { tags[own] = k.name.replace('Favour: ', '+ '); rivals(); card(e.id); say(S.names[own] + ' gets a favour.'); await wait(520); return; }
-  DSDSound.play('card'); card(e.id, 'big'); $('#card').classList.remove('turn'); void $('#card').offsetWidth; $('#card').classList.add('turn'); say(k.kind === 'start' && e.id === 'shift' ? 'A Shift. Everybody does one thing.' : k.name + (k.kind === 'mishap' || k.kind === 'helper' ? ', for everybody.' : '.'));
-  await wait(k.id === 'shift' ? 700 : (S.met[e.id] ? 1150 : 2100)); S.met[e.id] = 1; card(e.id); await wait(260); var t = three(), m = k.kind === 'helper' ? 'mad' : MOOD[e.id]; if (m === 'mad') DSDSound.play('bad'); if (t && m && !hurry && !fast) await seen(t.play({ k: 'mood', m: m }));
+  var k = K[e.id], own = e.s, mineToo = own === null || own === undefined || own === 0; stale = true; mine = {}; S.turn = e.turn; rivals(); goods();
+  if (!mineToo) { clear(); tags[own] = k.name.replace('Favour: ', '+ '); rivals(); card(e.id); say(S.names[own] + ' gets a favour.'); await wait(300); return; }
+  DSDSound.play('card'); var known = S.met[e.id]; card(e.id, e.id === 'shift' && known ? '' : 'big'); $('#card').classList.remove('turn'); void $('#card').offsetWidth; $('#card').classList.add('turn'); say(k.kind === 'start' && e.id === 'shift' ? 'A Shift. Everybody does one thing.' : k.name + (k.kind === 'mishap' || k.kind === 'helper' ? ', for everybody.' : '.'));
+  await wait(k.id === 'shift' ? (known ? 260 : 900) : known ? 760 : 1900); S.met[e.id] = 1; if (big) { card(e.id); await wait(known ? 140 : 240); } var t = three(), m = k.kind === 'helper' ? 'mad' : MOOD[e.id]; if (m === 'mad') DSDSound.play('bad'); if (t && m && !hurry && !fast) { var q = t.play({ k: 'mood', m: m }); if (!known) await seen(q); }
 }
 async function play(list, hook) {
   if (!list.length) return; busy = true; hurry = false; var open = false;
   for (var i = 0; i < list.length; i++) { var e = list[i];
-    if (e.e === 'flip' || e.e === 'end') { if (open) { open = false; await rivalsMove(); await wait(560); } if (e.e === 'flip' && S.turn && !hurry && !fast && Object.keys(mine).length) { say(W.after(S.G.k[S.G.card], mine, S.turn)); await wait(950); } if (hook) { hurry = hurry && !(hook.stops && hook.stops(e)); await hook(e, i); } }
+    if (e.e === 'flip' || e.e === 'end') { if (open) { open = false; await rivalsMove(); await wait(shown.card === 'shift' ? 800 : 380); } if (e.e === 'flip' && S.turn && !hurry && !fast && mine.people && !mine.built) { say(W.after('', mine, S.turn)); await wait(520); } if (hook) { hurry = hurry && !(hook.stops && hook.stops(e)); await hook(e, i); } }
     if (e.e === 'flip') { apply(e); await flip(e); continue; }
-    if (e.e === 'shuffle') { apply(e); goods(); say('The Agenda starts again. All ' + e.n + ' cards.'); await wait(900); continue; }
-    if (e.e === 'add') { apply(e); goods(); var k = K[e.id]; if (e.secret) say('A closed card joins the Agenda: ' + (k.kind === 'helper' ? 'a helper.' : 'a house rule.')); else say((e.s ? S.names[e.s] + ' adds ' : e.s === 0 ? 'You add ' : 'New in the Agenda: ') + k.name.replace('Favour: ', 'a favour, ') + '.'); $('#pile').classList.remove('hot'); void $('#pile').offsetWidth; $('#pile').classList.add('hot'); if (!e.s) await wait(800); continue; }
+    if (e.e === 'shuffle') { apply(e); goods(); say('The Agenda starts again. All ' + e.n + ' cards.'); await wait(650); continue; }
+    if (e.e === 'add') { apply(e); goods(); var k = K[e.id]; if (e.secret) say('A closed card joins the Agenda: ' + (k.kind === 'helper' ? 'a helper.' : 'a house rule.')); else say((e.s ? S.names[e.s] + ' adds ' : e.s === 0 ? 'You add ' : 'New in the Agenda: ') + k.name.replace('Favour: ', 'a favour, ') + '.'); $('#pile').classList.remove('hot'); void $('#pile').offsetWidth; $('#pile').classList.add('hot'); if (!e.s) await wait(e.s === 0 ? 420 : 620); continue; }
     if (e.s === 0) { var sum = e.n; if (e.e === 'gain' || e.e === 'drop') while (list[i + 1] && list[i + 1].e === e.e && list[i + 1].s === 0 && list[i + 1].what === e.what && list[i + 1].w === e.w) { apply(e); count(e); e = list[++i]; sum += e.n; } apply(e); count(e); if (hook && hook.mine) hook.mine(e); await me(e, sum); continue; }
     if (e.s > 0) { apply(e); rivalNote(e); open = true; }
   }
-  if (open) { await rivalsMove(); await wait(420); } var p = shown.p[0], q = S.G.p[0]; p.hand = q.hand.concat(q.first); shown.p.forEach(function (x, s) { x.n = S.G.p[s].hand.length + S.G.p[s].first.length; }); shown.deck = S.G.deck.length + S.G.add.length; if (hurry || fast) all(); else { goods(); flat(); } busy = false; hurry = false;
+  if (open) { await rivalsMove(); await wait(shown.card === 'shift' ? 500 : 260); } var p = shown.p[0], q = S.G.p[0]; p.hand = q.hand.concat(q.first); shown.p.forEach(function (x, s) { x.n = S.G.p[s].hand.length + S.G.p[s].first.length; }); shown.deck = S.G.deck.length + S.G.add.length; if (hurry || fast) all(); else { goods(); flat(); } busy = false; hurry = false;
 }
-return { start: start, play: play, layout: layout, all: all, same: same, rush: rush, say: say, card: card, goods: goods, face: face, pic: pic, icon: icon, total: total, spot: spot, three: three, pop: pop, state: state, wait: wait, get L() { return L; }, get shown() { return shown; }, get busy() { return busy; }, get big() { return big; }, fast: function (v) { fast = v; }, get isFast() { return fast; } };
+return { start: start, play: play, layout: layout, all: all, same: same, aim: aim, answered: function () { since = []; recap(); }, rush: rush, say: say, card: card, goods: goods, face: face, pic: pic, icon: icon, total: total, spot: spot, three: three, pop: pop, state: state, wait: wait, get L() { return L; }, get shown() { return shown; }, get busy() { return busy; }, get big() { return big; }, fast: function (v) { fast = v; }, get isFast() { return fast; } };
 })();

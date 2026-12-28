@@ -92,35 +92,37 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 .tk{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:5px;color:#fff;font-size:15px;padding:0 4px}
 .c1{display:inline-block;width:.82em;height:.82em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe48a,#ffbf2e 55%,#d98e06);box-shadow:inset 0 0 0 .09em #b87400}
 .seat.hit,.hitc{animation:hit .5s}@keyframes hit{40%{transform:scale(1.09)}}
+@media(max-width:899px){#seats.many .seat{grid-template-columns:1fr auto;min-height:52px}#seats.many .seat i{display:none}#seats.many .tk{min-width:17px;padding:0 2px}#row2 .bt:nth-child(1):nth-last-child(4) .cubes i{width:11px;height:13px}#row2 .bt:nth-last-child(4){flex-grow:1.25}}
 /* stage of the first game */
 #bar{position:fixed;z-index:3;left:6px;right:6px;top:calc(max(6px,env(safe-area-inset-top)) + 72px);display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--teal);color:#fff;border-radius:12px;padding:0 4px 0 12px;height:36px}#bar b{font-weight:400}#bar button{height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:3px}
 /* my side */
 #dock{position:fixed;z-index:3;left:6px;right:6px;bottom:max(6px,env(safe-area-inset-bottom));display:grid;gap:7px}
-#sign{display:grid;grid-template-columns:auto 1fr;background:var(--paper);border-radius:14px;min-height:58px;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--red),0 4px 12px #4a1f0844}
-#coins{display:grid;place-content:center;justify-items:center;padding:0 10px 0 14px;font-size:24px;border-right:2px dashed var(--line);margin:9px 0;min-width:66px}#coins span{display:flex;gap:4px;align-items:center}#coins small{font-size:15px;color:var(--soft);white-space:nowrap}
-#sign .tx{padding:7px 14px 7px 11px;display:grid;align-content:center;gap:1px;min-width:0}#did{font-size:15px;color:var(--soft)}#say{font-size:18px;text-wrap:balance}#did:empty,#say:empty{display:none}
+#sign{display:grid;grid-template-columns:auto 1fr;background:var(--paper);border-radius:14px;height:78px;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--red),0 4px 12px #4a1f0844}
+#sign{overflow:hidden}#sign.can{grid-template-columns:auto 1fr auto}#sign>button{display:none}#sign.can>button{display:grid;justify-items:center;align-content:center;width:54px;margin:5px 5px 5px 0;font-size:15px;color:var(--teal);border-left:2px dashed var(--line)}#sign svg{width:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#coins{display:grid;place-content:center;justify-items:center;padding:0 8px;font-size:24px;background:var(--teal);color:#fff;border-radius:9px 0 0 9px;margin:5px 0 5px 5px;min-width:66px}#coins span{display:flex;gap:4px;align-items:center}#coins small{font-size:15px;white-space:nowrap}
+#sign .tx{padding:7px 9px 7px 11px;display:grid;align-content:center;gap:1px;min-width:0}#did{line-height:1.1;font-size:15px;color:var(--soft)}#say{font-size:18px;line-height:1.1}#did:empty,#say:empty{display:none}
 #sign.no{animation:no .4s}@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 #row1{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;height:98px}#row1.n16{grid-template-columns:repeat(8,minmax(0,1fr))}
 #row2{display:flex;gap:6px;height:56px}
 .slip{position:relative;background:var(--paper);border-radius:8px 8px 12px 12px;box-shadow:inset 0 -5px 0 var(--k),0 3px 8px #4a1f0844;display:grid;grid-template-columns:1fr;justify-items:center;align-content:start;padding-top:3px;transition:transform .14s}
 .slip::before{content:"";position:absolute;left:0;right:0;top:-5px;height:6px;background:conic-gradient(from 135deg at 50% 0,var(--paper) 25%,transparent 0) 0 0/10px 6px}
 .slip .v{font-size:32px;line-height:1;color:var(--k);display:flex;align-items:center;gap:4px}.slip .v .c1{font-size:21px}.slip .nm{display:none;font-size:16px;color:var(--k)}.slip .rk{font-size:15px;line-height:16px;color:var(--soft)}.slip .f{width:40px;height:40px}
-.slip .mine{position:absolute;right:-1px;top:-7px;display:flex;gap:2px}.slip .mine span{background:var(--teal);color:#fff;border-radius:7px;font-size:15px;min-width:20px;height:22px;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.slip .mine{position:absolute;right:2px;top:19px;display:grid;gap:3px}.slip .mine span{background:var(--teal);color:#fff;border-radius:7px;font-size:15px;min-width:20px;height:22px;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
 .slip.out .v{font-size:16px;color:var(--soft);height:32px}.slip.out .f{opacity:.45}
-.lit{outline:3px solid var(--gold);outline-offset:0}.on{transform:translateY(-10px);outline-color:var(--red)}
+.lit{outline:3px solid var(--gold);outline-offset:0}.on{transform:translateY(-4px);outline-color:var(--red)}
 .off{filter:saturate(.75) brightness(.93)}
 .bt{flex:1;min-width:0;border-radius:14px;background:var(--paper);box-shadow:0 4px 0 #b98d55,0 6px 12px #4a1f0844;display:grid;place-content:center;justify-items:center;gap:2px;font-size:19px;padding:0 4px;text-align:center}.bt small{font-size:15px;color:var(--soft);white-space:nowrap}.bt:active{transform:translateY(2px)}
 .bt.go{background:var(--red);color:#fff;box-shadow:0 4px 0 #7d1207,0 6px 12px #4a1f0855}.bt.go small{color:#ffe9d2}.bt.back{flex:0 0 74px}
 .cubes{display:flex;gap:3px;height:17px;align-items:center}.cubes i{width:15px;height:15px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #4a1f0888}.cubes i.x{background:none!important;box-shadow:inset 0 0 0 2px #4a1f0840}
 .no16{border-radius:10px;background:var(--paper);font-size:21px;box-shadow:0 2px 5px #4a1f0833}.no16.off{color:#8f7455;box-shadow:none;background:#f3e6c6}
-.fc{--k:#4a1f08}.fc .nm{display:block;font-size:15px}.fc.gone{background:#f3e6c6aa;box-shadow:inset 0 0 0 2px #c9ad7a}
+.fc{--k:#4a1f08}.fc .nm{display:block;font-size:15px;letter-spacing:-.03em}.fc.gone{background:#f3e6c6aa;box-shadow:inset 0 0 0 2px #c9ad7a}
+.sum .t small{font-size:15px;color:var(--soft)}
 /* flying things */
 #pops{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}.pop{position:absolute;transform:translate(-50%,-50%);background:var(--paper);border-radius:12px;padding:5px 11px;font-size:22px;box-shadow:0 3px 10px #4a1f0866;animation:pop 1.5s both}.pop.good{color:#1c6b2c}.pop.bad{color:var(--red)}@keyframes pop{0%{opacity:0;transform:translate(-50%,0) scale(.6)}15%{opacity:1;transform:translate(-50%,-60%) scale(1.1)}80%{opacity:1;transform:translate(-50%,-80%)}100%{opacity:0;transform:translate(-50%,-120%)}}
 .fly{position:absolute;left:0;top:0;width:48px;height:58px;border-radius:7px;background:var(--paper);display:grid;place-items:center;align-content:center;box-shadow:0 5px 12px #4a1f0866;font-size:22px}.fly .f{width:32px;height:32px}
 /* windows */
 #win{position:fixed;inset:0;z-index:9;display:grid;place-items:end center;padding:8px;background:#4a1f0840}
-.wb{background:var(--paper);border-radius:20px;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 6px var(--red),0 10px 30px #4a1f0866;width:min(100%,560px);max-height:calc(100dvh - 16px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:18px;gap:12px}
-.wb h2{font-size:26px;padding-right:44px}.wb .k{color:var(--teal);font-size:16px}.wb .x{position:absolute;top:14px;right:14px}.wb{position:relative}.wc{overflow:auto;display:grid;gap:10px;align-content:start;font:400 18px/1.35 'Alegreya Sans',sans-serif}.wc b{font-weight:700}.wb footer{display:flex;gap:8px}.wb footer .bt{height:54px}
+.wb{background:var(--paper);border-radius:20px;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 6px var(--red),0 10px 30px #4a1f0866;width:min(100%,560px);max-height:calc(100dvh - 16px);display:grid;grid-template-rows:auto minmax(0,1fr);grid-auto-rows:auto;padding:18px;gap:12px}
+.wb h2{font-size:26px;padding-right:44px}.wb h2.low{padding:0;text-align:center}.wb .k{color:var(--teal);font-size:16px}.wb .x{position:absolute;top:14px;right:14px}.wb{position:relative}.wc{overflow:auto;display:grid;gap:10px;align-content:start;font:400 18px/1.35 'Alegreya Sans',sans-serif}.wc b{font-weight:700}.wb footer{display:flex;gap:8px}.wb footer .bt{height:54px}
 .pod{display:flex;gap:4px;justify-content:space-between}.pod div{flex:1;text-align:center;font:16px Lilita;display:grid;justify-items:center}.pod div:first-child .f{width:64px;height:64px}.pod .f{width:46px;height:46px}.pod{align-items:end}
 .sum{display:grid;gap:5px}.sum .r{display:grid;grid-template-columns:28px 62px 1fr auto;gap:7px;align-items:center;background:#fbe9c0;border-radius:10px;padding:5px 9px 5px 6px;font:17px Lilita;min-height:42px}.sum .r.me{background:#cfe9e2}.sum .r>i{width:28px;height:28px;border-radius:7px;color:#fff;font-style:normal;display:grid;place-items:center}.sum .it{display:flex;flex-wrap:wrap;gap:4px 9px;font-size:16px}.sum .it span{display:flex;align-items:center;gap:2px}.sum .f{width:26px;height:26px}.sum .t{font-size:20px;display:flex;gap:4px;align-items:center;white-space:nowrap}.neg{color:#a81c0c}.pos{color:#1c6b2c}
 .pile{display:flex;flex-wrap:wrap;gap:7px;min-height:98px;align-content:start}.pc{width:58px;height:92px;border-radius:9px;display:grid;justify-items:center;align-content:center;color:#fff;font:18px Lilita;box-shadow:0 3px 7px #4a1f0844}.pc.up{background:#fff!important;color:var(--ink)}.pc .f{width:40px;height:40px}.pc small{font-size:15px;color:var(--soft)}.pc.up{animation:flip .3s}@keyframes flip{from{transform:rotateY(90deg)}}
@@ -138,12 +140,12 @@ body[data-scr=title] :is(#top,#dock,#bar){visibility:hidden}body:not([data-scr=t
 @media(min-width:900px){:root{--dock:222px;--top:88px}body{font-size:18px}
  #top{left:20px;right:20px;top:16px}#seats{display:flex;gap:10px;justify-content:center}#seats .seat{width:210px;min-height:70px;padding:7px 10px}#seats.many .seat{width:auto;flex:0 1 170px}.seat b,.seat em{font-size:19px}.seat p{font-size:17px}
  #bar{left:50%;right:auto;transform:translateX(-50%);width:460px;top:98px}
- #dock{left:50%;right:auto;transform:translateX(-50%);width:860px;bottom:14px;grid-template-columns:1fr 1fr}#sign{grid-column:1/-1;width:640px;justify-self:center}#say{font-size:22px}#did{font-size:17px}#row1,#row2{height:122px}#row2{flex-wrap:wrap;gap:9px}#row2 .bt{flex:1 1 40%;min-height:56px;font-size:20px}#row2 .bt.back{flex:0 0 90px}#row1{gap:8px}
+ #dock{left:50%;right:auto;transform:translateX(-50%);width:860px;bottom:14px;grid-template-columns:1fr 1fr}#sign{grid-column:1/-1;width:640px;height:62px;justify-self:center}#say{font-size:22px}#did{font-size:17px}#row1,#row2{height:122px}#row2{flex-wrap:wrap;gap:9px}#row2 .bt{flex:1 1 40%;min-height:56px;font-size:20px}#row2 .bt.back{flex:0 0 90px}#row1{gap:8px}
  .slip .nm{display:block}.slip.fc .nm{font-size:16px}.slip .f{width:44px;height:44px}.slip .rk{font-size:16px}
  #win{place-items:center}.wb{padding:26px;width:min(100%,660px)}.wb h2{font-size:32px}
  .logo h1{font-size:88px;-webkit-text-stroke-width:16px}.logo p{font-size:21px}#title .tb{width:460px;justify-self:center}}
-@media(min-width:900px) and (min-height:950px){:root{--dock:272px;--top:104px}#dock{width:1080px;bottom:22px;gap:11px}#sign{width:820px;min-height:70px}#say{font-size:26px}#did{font-size:19px}#coins{font-size:30px}#coins small{font-size:18px}.slip .rk{font-size:18px;line-height:19px}.seat p{font-size:18px}#row1,#row2{height:150px}#row2 .bt{min-height:69px;font-size:24px}.bt small{font-size:18px}.slip .v{font-size:42px}.slip .f{width:66px;height:66px}.slip .nm{font-size:18px}.no16{font-size:26px}.cubes i{width:19px;height:19px}#bar{top:112px}}
-@media(max-width:899px) and (max-height:600px){:root{--dock:208px}#row1{height:82px}.slip .f{width:34px;height:34px}.slip .v{font-size:27px}#row2{height:50px}#sign{min-height:52px}.logo h1{font-size:46px}.tb .bt{min-height:52px}}
+@media(min-width:900px) and (min-height:950px){:root{--dock:322px;--top:104px}#dock{width:760px;bottom:20px;gap:11px;grid-template-columns:1fr}#sign{width:760px;height:74px}#say{font-size:26px}#did{font-size:19px}#coins{font-size:30px}#coins small{font-size:18px}.slip .rk{font-size:18px;line-height:19px}.seat p{font-size:18px}#row1{height:146px}#row2{height:70px;flex-wrap:nowrap}#row2 .bt{flex:1;min-height:69px;font-size:24px}.bt small{font-size:18px}.slip .v{font-size:42px}.slip .f{width:66px;height:66px}.slip .nm{font-size:18px}.no16{font-size:26px}.cubes i{width:19px;height:19px}#bar{top:112px}}
+@media(max-width:899px) and (max-height:600px){:root{--dock:228px}#row1{height:82px}.slip .f{width:34px;height:34px}.slip .v{font-size:25px}.slip .rk{line-height:14px}#row2{height:50px}#sign{height:88px}#sign .tx{padding:5px 8px}#say{font-size:17px}.logo h1{font-size:46px}.tb .bt{min-height:52px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.pop{animation:none}}
 
 </style></head><body data-scr="title">
@@ -152,7 +154,7 @@ body[data-scr=title] :is(#top,#dock,#bar){visibility:hidden}body:not([data-scr=t
 <div id="bar" hidden><b></b><button type="button" data-a="know">I know this</button></div>
 <main id="board" aria-label="The breakfast table"></main>
 <section id="dock" aria-label="Your side of the table">
-  <div id="sign"><div id="coins" aria-label="Your coins"></div><div class="tx"><p id="did" aria-live="polite"></p><p id="say" data-law="line" aria-live="polite"></p></div></div>
+  <div id="sign"><div id="coins" aria-label="Your coins"></div><div class="tx"><p id="did" aria-live="polite"></p><p id="say" data-law="line" aria-live="polite"></p></div><button type="button" data-a="again" aria-label="Show the rivals' moves again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4.500h4.500"/></svg>Again</button></div>
   <div id="row1"></div><div id="row2"></div>
 </section>
 <div id="pops" aria-hidden="true"></div>
@@ -838,10 +840,10 @@ window.PDD = (function () { 'use strict';
   function worth(p, rank) { return p.tickets.reduce(function (a, t) { return a + (rank[0] === t.c ? t.v : rank[1] === t.c ? 1 : -1); }, 0) + p.shakes; }
   function line(say, did) { $('#say').textContent = say || ''; if (did != null) $('#did').textContent = did; }
   function no(t) { PDS.play('no'); line(t); var s = $('#sign'); s.classList.remove('no'); void s.offsetWidth; s.classList.add('no'); }
-  function coins() { var p = G.p[0], n = worth(p, E.rank(G.track)); $('#coins').innerHTML = '<span><i class="c1"></i>' + p.coins + '</span>' + (p.tickets.length || p.shakes ? '<small>now ' + W.signed(n) + '</small>' : ''); }
+  function coins() { var p = G.p[0], n = worth(p, E.rank(G.track)); $('#coins').innerHTML = '<span><small>You</small><i class="c1"></i>' + p.coins + '</span>' + (p.tickets.length || p.shakes ? '<small>leg ' + W.signed(n) + '</small>' : ''); }
   function seats() {
     var S = $('#seats'); S.className = G.seats > 5 ? 'many' : ''; S.innerHTML = G.p.map(function (p, i) { if (!i) return ''; var t = p.tickets.map(function (t) { return '<span class="tk" style="background:' + W.RACER[t.c].c + '">' + t.v + '</span>'; }).join('');
-      return '<button type="button" class="seat' + (G.turn === i && !mine ? ' turn' : '') + '" data-seat="' + i + '" aria-label="' + W.P(i) + ', ' + W.coin(p.coins) + '"><i style="background:' + W.SEAT[i].c + '">' + W.P(i)[0] + '</i><b>' + W.P(i) + '</b><em><i class="c1" style="width:.8em;height:.8em"></i>' + p.coins + '</em><p>' + t + (p.shakes ? '<span class="tk" style="background:#8a5a14">+' + p.shakes + '</span>' : '') + (last[i] ? '<span>' + last[i] + '</span>' : '') + '</p></button>'; }).join('');
+      return '<button type="button" class="seat' + (G.turn === i && !mine ? ' turn' : '') + '" data-seat="' + i + '" aria-label="' + W.P(i) + ', ' + W.coin(p.coins) + '"><i style="background:' + W.SEAT[i].c + '">' + W.P(i)[0] + '</i><b' + (G.seats > 5 ? ' style="color:' + W.SEAT[i].c + '"' : '') + '>' + W.P(i) + '</b><em><i class="c1" style="width:.8em;height:.8em"></i>' + p.coins + '</em><p>' + t + (p.shakes ? '<span class="tk" style="background:#8a5a14">+' + p.shakes + '</span>' : '') + (last[i] && p.tickets.length + !!p.shakes < 2 ? '<span>' + last[i] + '</span>' : '') + '</p></button>'; }).join('');
   }
   function slips(lit) {
     var rank = E.rank(G.track), p = G.p[0];
@@ -854,18 +856,18 @@ window.PDD = (function () { 'use strict';
     if (g) G = g; if (my != null) mine = my; if (!G) return; coins(); seats(); var r1 = $('#row1'), r2 = $('#row2'), m = mine ? u.mode : 'act', lit = mine, p = G.p[0], a = '', b = '', L = mine ? E.legal(G) : [];
     r1.className = m === 'napkin' ? 'n16' : '';
     if (m === 'act' || m === 'ticket') a = slips(lit);
-    if (m === 'act') { var free = G.seats >= 6 && L.some(function (x) { return x.a === 'partner'; }), c = lit ? 'lit' : 'off', law = lit ? 'lit' : ''; b = bt('shake', 'Shake', cubes(), c, law) + bt('napkin', 'Napkin', p.nap ? 'move it' : 'lay it', c, law) + bt('race', 'Race bet', p.hand.length ? p.hand.length + ' cards' : 'all laid', p.hand.length ? c : 'off', p.hand.length ? law : '') + (G.seats >= 6 ? bt('partner', 'Partner', p.mate == null ? 'choose' : W.P(p.mate), free ? c : 'off', free ? law : '') : ''); }
+    if (m === 'act') { var free = G.seats >= 6 && L.some(function (x) { return x.a === 'partner'; }), c = lit ? 'lit' : 'off', law = lit ? 'lit' : ''; b = bt('shake', 'Shake', G.out.length === 4 ? 'ends the leg!' : cubes(), c, law) + bt('napkin', 'Napkin', p.nap ? 'move it' : 'lay it', c, law) + bt('race', 'Race bet', p.hand.length ? p.hand.length + ' cards' : 'all laid', p.hand.length ? c : 'off', p.hand.length ? law : '') + (G.seats >= 6 ? bt('partner', 'Partner', p.mate == null ? 'choose' : W.P(p.mate), free ? c : 'off', free ? law : '') : ''); }
     if (m === 'ticket') { b = bt('back', 'Back', '', 'back') + bt('take', 'Take ' + W.R(u.c), 'the ' + E.VAL[G.tickets[u.c]] + ' ticket', 'go', 'go'); }
     if (m === 'napkin') { var ok = L.filter(function (x) { return x.a === 'napkin'; }).map(function (x) { return x.at; }); for (var i = 1; i <= 16; i++) a += '<button type="button" class="no16 ' + (ok.indexOf(i) >= 0 ? 'lit' : 'off') + (u.at === i ? ' on' : '') + '"' + (ok.indexOf(i) >= 0 ? ' data-law="lit"' : '') + ' data-at="' + i + '" aria-label="Slice ' + i + (ok.indexOf(i) >= 0 ? '' : ', not free') + '">' + i + '</button>';
       b = bt('back', 'Back', '', 'back') + (u.at ? bt('syrup', 'Syrup +1', 'one further', 'go', 'go') + bt('crumbs', 'Crumbs \u22121', 'one back', 'go', 'go') : ''); }
-    if (m === 'race') { for (i = 0; i < 5; i++) { var has = p.hand.indexOf(i) >= 0, R = W.RACER[i]; a += has ? '<button type="button" class="slip fc lit' + (u.c === i ? ' on' : '') + '" data-law="lit" style="--k:' + R.c + '" data-hand="' + i + '" aria-label="Finish card ' + R.n + '">' + W.img(i) + '<span class="nm">' + R.n + '</span></button>' : '<div class="slip fc gone"></div>'; }
+    if (m === 'race') { for (i = 0; i < 5; i++) { var has = p.hand.indexOf(i) >= 0, R = W.RACER[i]; a += has ? '<button type="button" class="slip fc lit' + (u.c === i ? ' on' : '') + '" data-law="lit" style="--k:' + R.c + '" data-hand="' + i + '" aria-label="Finish card ' + R.n + '">' + W.img(i) + '<span class="nm">' + R.n + '</span></button>' : '<div class="slip fc gone">' + W.img(i) + '<span class="nm">' + (G.first.some(function (q) { return q.s === 0 && q.c === i; }) ? 'First' : 'Last') + '</span></div>'; }
       b = bt('back', 'Back', '', 'back') + (u.c != null ? bt('first', 'First of all', pile('first'), 'go', 'go') + bt('last', 'Last of all', pile('last'), 'go', 'go') : ''); }
     if (m === 'partner') { G.p.forEach(function (q, i) { if (i && q.mate == null && a.split('data-mate').length < 6) a += '<button type="button" class="slip fc lit' + (u.s === i ? ' on' : '') + '" data-law="lit" style="--k:' + W.SEAT[i].c + '" data-mate="' + i + '"><span class="v">' + W.P(i)[0] + '</span><span class="nm">' + W.P(i) + '</span><span class="nm" style="display:flex;gap:2px">' + q.tickets.slice(0, 3).map(function (t) { return '<span class="tk" style="background:' + W.RACER[t.c].c + '">' + t.v + '</span>'; }).join('') + '</span></button>'; }); b = bt('back', 'Back', '', 'back') + (u.s ? bt('pair', 'Ask ' + W.P(u.s), 'partners this leg', 'go', 'go') : ''); }
     r1.innerHTML = a; r2.innerHTML = b;
   }
-  function pile(on) { var n = G[on].length; return n ? n + (n > 1 ? ' cards lie' : ' card lies') : 'pays up to 8'; }
+  function pile(on) { var n = G[on].length; return n ? 'right pays ' + (E.C.finish.right[n] || 1) + (n > 1 ? ' to ' : ' or ') + '8' : 'right pays 8'; }
   // what the line says while I choose
-  function ask() { switch (u.mode) { case 'ticket': return 'First: ' + W.signed(E.VAL[G.tickets[u.c]]) + '. Second: +1. Else: \u22121.'; case 'napkin': return u.at ? 'A racer stops on ' + u.at + ': syrup or crumbs?' : 'Lay your napkin on a lit slice.'; case 'race': return u.c != null ? 'Is ' + W.R(u.c) + ' first or last of all?' : 'Whole race: pick a finish card.'; case 'partner': return u.s ? 'You also earn from ' + W.P(u.s) + '\u2019s best ticket.' : 'Pick a partner for this leg.'; } return 'Your turn: take a ticket or shake.'; }
+  function ask() { switch (u.mode) { case 'ticket': return 'Take it? 1st ' + W.signed(E.VAL[G.tickets[u.c]]) + ', 2nd +1, else\u00a0\u22121.'; case 'napkin': return u.at ? 'On ' + u.at + ': choose a side.' : 'Lay it on a lit slice.'; case 'race': return u.c != null ? W.R(u.c) + ': first or last?' : 'Pick your race card.'; case 'partner': return u.s ? 'Ask ' + W.P(u.s) + '? You share best bets.' : 'Pick a partner for this leg.'; } return (innerWidth < 900 ? 'Take' : 'Your turn: take') + ' a ticket or shake.'; }
   return { u: u, draw: draw, line: line, no: no, ask: ask, coins: coins, seats: seats, worth: worth, last: function (i, t) { if (i == null) last = {}; else last[i] = t; }, set: function (m, o) { delete u.c; delete u.at; delete u.on; delete u.s; u.mode = m; Object.assign(u, o || {}); } };
 })();
 
@@ -874,17 +876,17 @@ window.PDD = (function () { 'use strict';
 // cards.js: the windows: the count of a leg, the opening of the finish cards, the result (PDC).
 window.PDC = (function () { 'use strict';
   var W = PDW, $ = function (s) { return document.querySelector(s); }, box = $('#win'), done = null;
-  function win(o) { box.innerHTML = '<div class="wb" role="dialog" aria-modal="true" aria-label="' + o.t + '">' + (o.x ? '<button type="button" class="ib x" data-w="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' : '') + '<div>' + (o.k ? '<p class="k">' + o.k + '</p>' : '') + '<h2>' + o.t + '</h2></div><div class="wc">' + o.b + '</div>' + (o.f ? '<footer>' + o.f.map(function (b, i) { return '<button type="button" class="bt ' + (i ? '' : 'go') + '"' + (i ? '' : ' data-law="go"') + ' data-w="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</footer>' : '') + '</div>'; box.hidden = false; box.must = !o.x; var g = box.querySelector('footer .go') || box.querySelector('button'); if (g) g.focus({ preventScroll: true, focusVisible: false }); return new Promise(function (ok) { done = ok; }); }
+  function win(o) { box.innerHTML = '<div class="wb" role="dialog" aria-modal="true" aria-label="' + o.t + '">' + (o.x ? '<button type="button" class="ib x" data-w="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' : '') + '<div class="hd">' + (o.k ? '<p class="k">' + o.k + '</p>' : '') + (o.low ? '' : '<h2>' + o.t + '</h2>') + '</div><div class="wc">' + o.b + '</div>' + (o.low ? '<h2 class="low">' + o.t + '</h2>' : '') + (o.f ? '<footer>' + o.f.map(function (b, i) { return '<button type="button" class="bt ' + (i ? '' : 'go') + '"' + (i ? '' : ' data-law="go"') + ' data-w="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</footer>' : '') + '</div>'; box.hidden = false; box.must = !o.x; var g = box.querySelector('footer .go') || box.querySelector('button'); if (g) g.focus({ preventScroll: true, focusVisible: false }); return new Promise(function (ok) { done = ok; }); }
   function shut(v) { if (box.hidden) return; box.hidden = true; box.innerHTML = ''; var f = done; done = null; if (f) f(v); }
   box.addEventListener('click', function (e) { var b = e.target.closest('[data-w]'); if (b) { PDS.play('tap'); shut(b.dataset.w); } else if (e.target === box && !box.must) shut('x'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.must) shut('x'); });
   function pod(rank) { return '<div class="pod">' + rank.map(function (c, i) { return '<div>' + W.img(c) + W.PL[i + 1] + '</div>'; }).join('') + '</div>'; }
   var cls = function (n) { return n < 0 ? 'neg' : 'pos'; };
-  function sums(pays, G) { return '<div class="sum">' + G.p.map(function (p, s) { var e = pays.find(function (e) { return e.seat === s; }), it = e ? e.parts.map(function (q) { return '<span class="' + cls(q.n) + '">' + (q.why === 'shakes' ? '<i class="c1" style="background:#8a5a14;box-shadow:none"></i>shook ' : q.why === 'partner' ? W.P(q.from) + ' ' : W.img(q.c)) + W.signed(q.n) + '</span>'; }).join('') : 'no bets';
-    return '<div class="r' + (s ? '' : ' me') + '"><i style="background:' + W.SEAT[s].c + '">' + W.P(s)[0] + '</i>' + W.P(s) + '<div class="it">' + it + '</div><div class="t"><i class="c1"></i>' + (e ? e.coins : p.coins) + '</div></div>'; }).join('') + '</div>'; }
-  function leg(ev, G, o) { var L = ev.find(function (e) { return e.e === 'legend'; }), pays = ev.filter(function (e) { return e.e === 'pay' && e.why === 'leg'; }), me = pays.find(function (e) { return e.seat === 0; });
-    var t = me ? me.n > 0 ? 'You win ' + W.coin(me.n) : me.n < 0 ? 'You lose ' + W.coin(me.n) : 'You win nothing' : 'You had no bets';
-    return win({ k: (o.k ? o.k + '. ' : '') + 'Leg ' + L.leg + ': five dice are out', t: L.why === 'finish' ? 'The race is over!' : t, b: pod(L.rank) + sums(pays, G) + (o.more || ''), f: [['go', o.go]] }); }
+  function sums(pays, G, nap) { return '<div class="sum">' + G.p.map(function (p, s) { var e = pays.find(function (e) { return e.seat === s; }), it = e ? e.parts.map(function (q) { return '<span class="' + cls(q.n) + '">' + (q.why === 'shakes' ? '<i class="c1" style="background:#8a5a14;box-shadow:none"></i>shook ' : q.why === 'partner' ? W.P(q.from) + ' ' : W.img(q.c)) + W.signed(q.n) + '</span>'; }).join('') : nap[s] ? '' : 'no bets'; if (nap[s]) it += '<span class="pos">napkin +' + nap[s] + '</span>';
+    return '<div class="r' + (s ? '' : ' me') + '"><i style="background:' + W.SEAT[s].c + '">' + W.P(s)[0] + '</i>' + W.P(s) + '<div class="it">' + it + '</div><div class="t"><small>has</small><i class="c1"></i>' + (e ? e.coins : p.coins) + '</div></div>'; }).join('') + '</div>'; }
+  function leg(ev, G, o) { var L = ev.find(function (e) { return e.e === 'legend'; }), pays = ev.filter(function (e) { return e.e === 'pay' && e.why === 'leg'; }), me = pays.find(function (e) { return e.seat === 0; }), n = (me ? me.n : 0) + o.nap[0];
+    var t = n > 0 ? 'You earn ' + W.coin(n) + ' this leg' : n < 0 ? 'You lose ' + W.coin(n) + ' this leg' : me || o.nap[0] ? 'You earn nothing this leg' : 'You had no bets this leg';
+    return win({ low: 1, k: (o.k ? o.k + '. ' : '') + 'Leg ' + L.leg + ': five dice are out', t: L.why === 'finish' ? 'The race is over!' : t, b: pod(L.rank) + sums(pays, G, o.nap) + (o.more || ''), f: [['go', o.go]] }); }
   // the finish cards, one after the other, in the order they were laid
   async function open(ev, G, tell) {
     for (var on of ['first', 'last']) { var i0 = ev.findIndex(function (e) { return e.e === 'open' && e.on === on; }), c = ev[i0].c, list = []; for (var i = i0 + 1; ev[i] && ev[i].e === 'pay' && ev[i].why === 'bet'; i++) list.push(ev[i]);
@@ -894,7 +896,7 @@ window.PDC = (function () { 'use strict';
   }
   function end(G, sum, first) { var w = G.winners, me = w.indexOf(0) >= 0, order = G.p.map(function (_, i) { return i; }).sort(function (a, b) { return G.p[b].coins - G.p[a].coins || a - b; }), KEYS = [['ticket', 'Legs'], ['nap', 'Napkin'], ['race', 'Race']], top = w[0], rival = order.find(function (i) { return w.indexOf(i) < 0; }), why = '';
     if (rival != null) { var d = KEYS.map(function (k) { return [k[0], sum[top][k[0]] - sum[rival][k[0]]]; }).sort(function (a, b) { return b[1] - a[1]; })[0]; why = { ticket: 'The leg tickets decided it.', nap: 'The napkin coins decided it.', race: 'The race bets decided it.' }[d[0]]; }
-    PDS.play(me ? 'win' : 'lose');
+    PDS.play(me ? 'win' : 'lose'); if (G.p.some(function (p, i) { return 3 + sum[i].ticket + sum[i].nap + sum[i].race !== p.coins; })) TB.err = 'sums';
     return win({ k: 'Most coins win', t: me ? w.length > 1 ? 'You share the win!' : 'You win the derby!' : w.map(W.P).join(' and ') + (w.length > 1 ? ' win' : ' wins'), b: '<table class="fin"><tr><th>Seat</th><th>Start</th>' + KEYS.map(function (k) { return '<th>' + k[1] + '</th>'; }).join('') + '<th>Coins</th></tr>' + order.map(function (i) { return '<tr class="' + (i ? '' : 'me') + '"><td>' + W.P(i) + '</td><td>3</td>' + KEYS.map(function (k) { return '<td class="' + cls(sum[i][k[0]]) + '">' + W.signed(sum[i][k[0]]) + '</td>'; }).join('') + '<td>' + G.p[i].coins + '</td></tr>'; }).join('') + '</table><p>' + why + (first ? ' That was the whole game. You know all of it now.' : '') + '</p>', f: [['again', first ? 'Play a normal game' : 'Play again'], ['title', 'Title']] }); }
   return { win: win, shut: shut, leg: leg, open: open, end: end, pod: pod, isOpen: function () { return !box.hidden; } };
 })();
@@ -903,13 +905,13 @@ window.PDC = (function () { 'use strict';
 <script>
 // play.js: one game at the table (PDG). engine.js decides everything; this file plays its events one after the other, asks the rivals and takes my touches.
 window.PDG = (function () { 'use strict';
-  var E = PancakeDerby, W = PDW, D = PDD, $ = function (s) { return document.querySelector(s); }, KEY = 'pancake-derby-game-v1', G = null, cfg = null, sum = [], gen = 0, my = false, said = '', busy = false;
+  var E = PancakeDerby, W = PDW, D = PDD, $ = function (s) { return document.querySelector(s); }, KEY = 'pancake-derby-game-v1', G = null, cfg = null, sum = [], gen = 0, my = false, said = '', busy = false, seen = [];
   function store(v) { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (e) { } }
   function saved() { try { var s = JSON.parse(localStorage.getItem(KEY)); return s && s.G && s.G.v === 1 && s.G.phase === 'play' ? s : null; } catch (e) { return null; } }
   function save() { if (G.phase === 'play') store({ G: G, cfg: cfg, sum: sum }); else store(null); }
   var alive = function (g) { if (g !== gen) throw 'left'; };
   async function rest(ms, g) { await TB.wait(ms / 1000); alive(g); }
-  function pop(t, p, cls) { var e = document.createElement('b'); e.className = 'pop ' + (cls || ''); e.textContent = t; e.style.left = Math.max(50, Math.min(innerWidth - 50, p[0])) + 'px'; e.style.top = Math.max(40, p[1]) + 'px'; $('#pops').appendChild(e); setTimeout(function () { e.remove(); }, 1500); }
+  function pop(t, p, cls) { var e = document.createElement('b'); e.className = 'pop ' + (cls || ''); e.textContent = t; $('#pops').appendChild(e); var h = e.offsetWidth / 2 + 8; e.style.left = Math.max(h, Math.min(innerWidth - h, p[0])) + 'px'; e.style.top = Math.max(40, p[1]) + 'px'; setTimeout(function () { e.remove(); }, 1500); }
   function mid(el) { var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
   function place(s) { return mid(s ? document.querySelector('[data-seat="' + s + '"]') || $('#seats') : $('#coins')); }
   function fly(from, to, html) { var e = document.createElement('div'); e.className = 'fly'; e.innerHTML = html; $('#pops').appendChild(e); var f = function (p, k) { return 'translate(' + (p[0] - 24) + 'px,' + (p[1] - 29) + 'px) scale(' + k + ')'; }, ms = matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 430 / TB.speed; if (!e.animate) { e.remove(); return Promise.resolve(); } return e.animate([{ transform: f(from, 1) }, { transform: f([(from[0] + to[0]) / 2, (from[1] + to[1]) / 2 - 30], 1.15), offset: .5 }, { transform: f(to, .6) }], { duration: ms, easing: 'ease-in-out' }).finished.then(function () { e.remove(); }, function () { e.remove(); }); }
@@ -918,27 +920,27 @@ window.PDG = (function () { 'use strict';
   // ---- the events of one action, one after the other ----
   async function show(ev, was, g) {
     var H = JSON.parse(JSON.stringify(was)), s = was.turn, me = s === 0, before = lead(was.track); // H: the table as far as it was shown
-    var tell = function (t) { said = t; D.line(me ? '' : '', t); }; H.turn = s;
+    var tell = function (t) { said = t; D.line(me ? '' : 'Wait for your turn.', t); }; H.turn = s;
     for (var e of ev) {
       if (e.e === 'legend') break; var t = W.say(e);
       if (e.e === 'ticket') { tell(t); var a = mid(document.querySelector('[data-slip="' + e.c + '"]') || $('#row1')); PDS.play('slip'); H.tickets[e.c]++; await fly(a, me ? a : place(s), W.img(e.c) + e.v); alive(g); H.p[s].tickets.push({ c: e.c, v: e.v }); D.last(s, ''); D.draw(H, false); }
-      else if (e.e === 'lay') { tell(t); H.p[s].nap = { at: e.at, side: e.side }; D.last(s, 'on ' + e.at); await TB.lay(s, e.at, e.side); D.draw(H, false); }
-      else if (e.e === 'bet') { tell(t); H[e.on].push({ s: s }); if (me) H.p[0].hand = G.p[0].hand.slice(); D.last(s, e.on === 'first' ? 'race: first' : 'race: last'); await TB.bet(e.on, s); D.draw(H, false); }
+      else if (e.e === 'lay') { tell(t); H.p[s].nap = { at: e.at, side: e.side }; D.last(s, 'napkin'); await TB.lay(s, e.at, e.side); D.draw(H, false); }
+      else if (e.e === 'bet') { tell(t); H[e.on].push({ s: s }); if (me) H.p[0].hand = G.p[0].hand.slice(); D.last(s, 'race bet'); await TB.bet(e.on, s); D.draw(H, false); }
       else if (e.e === 'partner') { tell(t); H.p[s].mate = e.with; H.p[e.with].mate = s; PDS.play('bell'); D.draw(H, false); }
-      else if (e.e === 'shake') { tell(v(s) + ' the cup\u2026'); D.last(s, 'shook'); await TB.shake(e); alive(g); tell(t); H.p[s].shakes++; H.out.push({ d: e.die, n: e.n, light: e.face === 'light' }); D.draw(H, false); await rest(e.die === 5 ? 700 : 500, g); }
+      else if (e.e === 'shake') { tell(v(s) + ' the cup\u2026'); D.last(s, ''); await TB.shake(e); alive(g); tell(t); H.p[s].shakes++; H.out.push({ d: e.die, n: e.n, light: e.face === 'light' }); D.draw(H, false); await rest(e.die === 5 ? 700 : 500, g); }
       else if (e.e === 'waffle') { tell(t); await rest(1000, g); }
       else if (e.e === 'move') { if (e.why === 'die' && e.carries.length) tell(W.R(e.who) + ' carries ' + e.carries.map(W.R).join(' and ') + '.'); await TB.move(e); alive(g); H.track = TB.track(); D.draw(H, false); }
       else if (e.e === 'napkin') { tell(t); var p = TB.at(e.at, 1.2); pop('+1 coin', p, 'good'); await rest(650, g); }
-      else if (e.e === 'pay' && e.why === 'napkin') { H.p[e.seat].coins = e.coins; sum[e.seat].nap += e.n; PDS.play('coin'); D.draw(H, false); var q = document.querySelector('[data-seat="' + e.seat + '"]') || $('#coins'); q.classList.add('hit'); }
+      else if (e.e === 'pay' && e.why === 'napkin') { H.p[e.seat].coins = e.coins; PDS.play('coin'); D.draw(H, false); var q = document.querySelector('[data-seat="' + e.seat + '"]') || $('#coins'); q.classList.add('hit'); }
       else if (e.e === 'cross') { tell(t); PDS.play('bell'); await rest(1100, g); }
       alive(g);
     }
-    if (ev.some(function (e) { return e.e === 'shake'; })) { await TB.keep(); alive(g); var l = lead(H.track); if (l !== before) { TB.mood((function (o) { o[l] = 'up'; o[before] = 'down'; return o; })({})); if (!ev.some(function (e) { return e.e === 'cross'; })) { said += ' ' + W.R(l) + ' leads now.'; D.line('', said); pop(W.R(l) + ' leads!', TB.head(l)); } } }
+    if (ev.some(function (e) { return e.e === 'shake'; })) { await TB.keep(); alive(g); var l = lead(H.track); if (l !== before) { TB.mood((function (o) { o[l] = 'up'; o[before] = 'down'; return o; })({})); if (!ev.some(function (e) { return e.e === 'cross'; })) { said = W.R(l) + ' leads now.'; D.line(me ? '' : 'Wait for your turn.', said); var mineToo = H.p[0].tickets.some(function (t) { return t.c === l; }); pop(W.R(l) + (mineToo ? ' leads: yours!' : ' leads!'), TB.head(l), mineToo ? 'good' : ''); } } }
   }
   var v = function (s) { return s ? W.P(s) + ' shakes' : 'You shake'; };
   async function act(x) {
-    var g = gen, was = JSON.parse(JSON.stringify(G)), me = G.turn === 0; my = false; busy = true; TB.light([]); if (me) TB.speed = PDT.speed(); D.set('act');
-    var ev = E.act(G, x); save(); D.draw(was, false);
+    var g = gen, was = JSON.parse(JSON.stringify(G)), me = G.turn === 0; my = false; busy = true; $('#sign').classList.remove('can'); TB.light([]); if (me) TB.speed = PDT.speed(); D.set('act');
+    var ev = E.act(G, x); ev.forEach(function (e) { if (e.e === 'pay') sum[e.seat][{ leg: 'ticket', napkin: 'nap', bet: 'race' }[e.why]] += e.n; if (e.e === 'pay' && e.why === 'napkin') sum[e.seat].leg = (sum[e.seat].leg || 0) + e.n; }); if (me) seen = []; seen.push({ ev: ev, was: was }); save(); D.draw(was, false);
     try {
       await show(ev, was, g); if (!me) await rest(x.a === 'shake' ? 900 : 1100, g);
       var L = ev.find(function (e) { return e.e === 'legend'; });
@@ -947,14 +949,16 @@ window.PDG = (function () { 'use strict';
     } catch (e) { if (e !== 'left') throw e; }
   }
   async function count(ev, g) {
-    var over = G.phase === 'over', o = cfg.first ? PDF.count(ev, over) : {}, m = {}, L = ev.find(function (e) { return e.e === 'legend'; }); ev.forEach(function (e) { if (e.e === 'pay' && e.why === 'leg') sum[e.seat].ticket += e.n; if (e.e === 'pay' && e.why === 'bet') sum[e.seat].race += e.n; }); if (!over) save();
+    var over = G.phase === 'over', o = cfg.first ? PDF.count(ev, over) : {}, m = {}, L = ev.find(function (e) { return e.e === 'legend'; });
     m[L.rank[0]] = 'up'; m[L.rank[4]] = 'down'; TB.mood(m); D.line('', over ? 'The race is over.' : 'Five dice are out: the leg is over.'); PDS.play('bell'); await rest(1300, g);
-    var H = JSON.parse(JSON.stringify(G)); await PDC.leg(ev, H, { k: o.k, more: o.more, go: over ? 'Open the race bets' : 'Next leg' }); alive(g); D.last(); said = '';
+    var H = JSON.parse(JSON.stringify(G)); await PDC.leg(ev, H, { k: o.k, more: o.more, nap: sum.map(function (q) { return q.leg || 0; }), go: over ? 'Open the race bets' : 'Next leg' }); alive(g); D.last(); said = ''; seen = []; sum.forEach(function (q) { q.leg = 0; }); if (!over) save();
     if (over) { await PDC.open(ev, G, function (ms) { return TB.wait(ms / 1000); }); alive(g); D.draw(G, false); var first = cfg.first; if (first) PDF.finished(); var a = await PDC.end(G, sum, first); alive(g); a === 'again' ? PDT.begin(first ? null : cfg) : PDT.open(); return; }
     TB.newleg(); TB.mood({}); D.draw(G, false); if (cfg.first) { await PDF.stage(G.leg); alive(g); }
   }
   function next(g) { alive(g); busy = false; D.draw(G, G.turn === 0); G.turn === 0 ? mine() : rival(g); }
-  function mine() { my = true; TB.speed = PDT.speed(); D.set('act'); D.draw(G, true); D.line(D.ask(), cfg.first && PDF.tip(G) || said); PDS.play('turn'); }
+  function mine() { my = true; TB.speed = PDT.speed(); D.set('act'); D.draw(G, true); D.line(D.ask(), cfg.first && PDF.tip(G) || said); PDS.play('turn'); $('#sign').classList.toggle('can', seen.some(function (q) { return q.was.turn !== 0; })); }
+  // the rivals' moves since my turn once more, on the table; nothing of the game changes
+  async function again() { var g = gen, keep = said; my = false; $('#sign').classList.remove('can'); TB.light([]); TB.ghost(); try { for (var q of seen.filter(function (q) { return q.was.turn !== 0; })) { D.draw(q.was, false); TB.sync(q.was); await rest(350, g); await show(q.ev, q.was, g); await rest(800, g); } } catch (e) { if (e !== 'left') throw e; return; } said = keep; TB.sync(G); next(g); }
   async function rival(g) {
     var s = G.turn; D.line('Wait: ' + W.P(s) + ' is choosing.'); var t = performance.now(), x = await PDBrain.choose(E.view(G, s), cfg.level); if (g !== gen) return; var left = 350 - (performance.now() - t); try { if (left > 0) await rest(left, g); } catch (e) { return; } if (!E.legal(G).length) return; act(x);
   }
@@ -968,7 +972,7 @@ window.PDG = (function () { 'use strict';
     if (d.slip != null) { var c = +d.slip; if (G.tickets[c] >= E.VAL.length) return D.no('No ' + W.R(c) + ' ticket is left.'); if (u.mode === 'ticket' && u.c === c) return act({ a: 'ticket', c: c }); PDS.play('tap'); return mode('ticket', { c: c }); }
     if (d.at != null) return spot(+d.at); if (d.hand != null) { PDS.play('tap'); return mode('race', { c: +d.hand }); } if (d.mate != null) { PDS.play('tap'); return mode('partner', { s: +d.mate }); }
     PDS.play('tap'); switch (d.a) {
-      case 'back': return mode('act'); case 'take': return act({ a: 'ticket', c: u.c }); case 'shake': return act({ a: 'shake' }); case 'napkin': return mode('napkin'); case 'syrup': case 'crumbs': return act({ a: 'napkin', at: u.at, side: d.a });
+      case 'back': return mode('act'); case 'again': return again(); case 'take': return act({ a: 'ticket', c: u.c }); case 'shake': return act({ a: 'shake' }); case 'napkin': return mode('napkin'); case 'syrup': case 'crumbs': return act({ a: 'napkin', at: u.at, side: d.a });
       case 'race': return G.p[0].hand.length ? mode('race') : D.no('All your finish cards are laid.'); case 'first': case 'last': return act({ a: 'bet', on: d.a, c: u.c }); case 'pair': return act({ a: 'partner', s: u.s });
       case 'partner': return E.legal(G).some(function (x) { return x.a === 'partner'; }) ? mode('partner') : D.no('No free partner this leg.'); }
   }
@@ -989,7 +993,7 @@ window.PDG = (function () { 'use strict';
   function begin(o) { stop(); cfg = o; G = E.newGame({ seats: o.seats, seed: o.seed }); sum = G.p.map(function () { return { ticket: 0, nap: 0, race: 0 }; }); save(); table(); }
   function resume() { var s = saved(); if (!s) return; stop(); G = s.G; cfg = s.cfg; sum = s.sum; table(); }
   async function table() { var g = gen; document.body.dataset.scr = 'play'; said = ''; D.last(); D.set('act'); D.draw(G, false); TB.sync(G); $('#bar').hidden = true; TB.speed = PDT.speed(); if (cfg.first) { await PDF.stage(Math.min(4, G.leg)); if (g !== gen) return; } else D.line('', 'Most coins at the end win.'); next(g); }
-  function stop() { gen++; my = false; busy = false; PDC.shut('left'); TB.drop(); TB.light([]); TB.ghost(); }
+  function stop() { gen++; seen = []; $('#sign').classList.remove('can'); my = false; busy = false; PDC.shut('left'); TB.drop(); TB.light([]); TB.ghost(); }
   return { begin: begin, resume: resume, stop: stop, saved: saved, wire: wire, G: function () { return G; }, cfg: function () { return cfg; }, mine: function () { return my && !PDC.isOpen(); } };
 })();
 
@@ -1129,7 +1133,7 @@ window.PDT = (function () { 'use strict';
   async function menu() { var game = document.body.dataset.scr === 'play', a = await PDC.win({ x: 1, t: 'Menu', b: '<div class="list">' + [['rules', 'Rules'], ['settings', 'Settings']].concat(game ? [['new', 'New game'], ['leave', 'Leave to the title']] : []).map(function (b) { return '<button type="button" class="bt" data-w="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</div>' }); if (a === 'rules') GXR.open(); if (a === 'settings') settings(); if (a === 'new') begin(); if (a === 'leave') open(); }
   // the ring gets the room between the rivals and my side; it changes with the size of the window only
   function layout() { if (!TB.ready) return; var b = room(); if (TB.box && b.every(function (v, i) { return Math.abs(v - TB.box[i]) < 3; }) && TB.w === innerWidth && TB.h === innerHeight) return; TB.w = innerWidth; TB.h = innerHeight; TB.size(b); if (document.body.dataset.scr === 'play' && PDG.G()) return; }
-  function room() { var c = getComputedStyle(document.documentElement), top = parseFloat(c.getPropertyValue('--top')), dock = parseFloat(c.getPropertyValue('--dock')), W = innerWidth, H = innerHeight, wide = W >= 900; if (wide) { var w = Math.min(W * .84, 1500); return [(W - w) / 2, top + 14, (W + w) / 2, H - dock - 14]; } return [6, top + 34, W - 6, H - dock - 14]; }
+  function room() { var c = getComputedStyle(document.documentElement), top = parseFloat(c.getPropertyValue('--top')), dock = parseFloat(c.getPropertyValue('--dock')), W = innerWidth, H = innerHeight, wide = W >= 900; if (wide) { var w = Math.min(W * .84, 1500); return [(W - w) / 2, top + 14, (W + w) / 2, H - dock - 14]; } if (PDG.G() && PDG.G().seats > 5) top += 28; return [6, top + 34, W - 6, H - dock - 14]; }
   function boot() {
     keep(); PDG.wire(); $('#menub').onclick = function () { PDS.wake(); menu(); };
     $('#title').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (!b) return; PDS.wake(); PDS.play('tap'); var a = b.dataset.t; if (a === 'play') begin(); if (a === 'first') { PDF.begin(); layout(); } if (a === 'resume') { PDF.fresh(); PDG.resume(); layout(); } if (a === 'more') more(); if (a === 'rules') GXR.open(); });
