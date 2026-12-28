@@ -1,6 +1,89 @@
 [
  {
   "date": "2026-12-27",
+  "game": "stitchwise",
+  "title": "First game in four stages",
+  "items": [
+   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
+   "Boxes and cards: see every piece, box by box",
+   "Card 12 was right all along, so nothing is missing any more",
+   "The game now always looks like sewn cloth",
+   "The choice between two looks is gone",
+   "The first game now teaches in 4 short stages, each with its own goal.",
+   "Quilts, patches and buttons are now in 3D, on the phone and the laptop.",
+   "A patch in your hand lies exactly over the squares it will take."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "meadowfold",
+  "title": "The valley in 3D",
+  "items": [
+   "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
+   "Boxes and cards: see every card and piece, box by box",
+   "On the laptop the board is larger, and Undo and the rival's cards show in full.",
+   "On the phone everything in your hand is readable.",
+   "The board, animals and landscapes are now in 3D.",
+   "When red pays nothing, the game says so."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "short-fuse",
+  "title": "First game in four stages",
+  "items": [
+   "Seven jobs now follow the printed rule exactly: 3, 12, 40, 47, 53, 59 and 65",
+   "Jobs and kits we could not check are out for now; the boxes page names them",
+   "The three pencil sheets carry the printed numbers",
+   "The upright kit with end wires can be switched on again",
+   "The first game defuses one real bomb in 4 short stages.",
+   "The table is now in 3D, on the phone and the laptop."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "gloamwar",
+  "title": "Watch how to play",
+  "items": [
+   "All 34 pieces of the governors box and all 62 of the peoples box are in",
+   "More than 20 cards and warlords corrected",
+   "Towers and catapults wait until every printed piece is found",
+   "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
+   "Switch it on or off under Boxes and cards",
+   "The victory screen always comes, also after the last step into the Furnace.",
+   "Every battle shows its result, and card texts and the lamp fit on the phone.",
+   "The first war now has four named stages, and the board shows which places score.",
+   "The map is in 3D on the laptop. The phone keeps the drawn map.",
+   "Two short films on the title show the first round, the battle and the victory.",
+   "The button on the victory page no longer covers your points."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "wickdeep",
+  "title": "Learn it in three stages",
+  "items": [
+   "Ghouls, elite monks and two bosses now hit as the printed cards say",
+   "The road maps are still our own; we are redrawing them from the printed ones",
+   "All 25 road maps are the printed ones now, with walls and doors between the rooms",
+   "Moving traps, the current, fallen doorways and other map rules are in",
+   "Our own two heroes and old adventures are out; an old campaign is kept aside",
+   "The Hint button names one useful step: the next door, chest, card or space",
+   "No more waiting in an empty room",
+   "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
+   "The plans of all 25 adventures match the printed book",
+   "The boxes page says which two extra adventures are not public",
+   "The first fights now show three stages: move and attack, act first, two heroes.",
+   "Rooms, heroes and foes are in 3D, on the phone and the laptop."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "twin-thrones",
   "title": "Learn it in four stages",
   "items": [
@@ -171,23 +254,6 @@
    "Headgear from every box can now be counted as footgear and back.",
    "The first game is now one real game in four visible stages, with a fight behind the first door.",
    "The room, its monsters and heroes are in 3D, on the phone and the laptop."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "gloamwar",
-  "title": "Learn it in four stages",
-  "items": [
-   "All 34 pieces of the governors box and all 62 of the peoples box are in",
-   "More than 20 cards and warlords corrected",
-   "Towers and catapults wait until every printed piece is found",
-   "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
-   "Switch it on or off under Boxes and cards",
-   "The victory screen always comes, also after the last step into the Furnace.",
-   "Every battle shows its result, and card texts and the lamp fit on the phone.",
-   "The first war now has four named stages, and the board shows which places score.",
-   "The map is in 3D on the laptop. The phone keeps the drawn map."
   ],
   "check": ""
  },
@@ -395,37 +461,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "wickdeep",
-  "title": "All floor plans compared",
-  "items": [
-   "Ghouls, elite monks and two bosses now hit as the printed cards say",
-   "The road maps are still our own; we are redrawing them from the printed ones",
-   "All 25 road maps are the printed ones now, with walls and doors between the rooms",
-   "Moving traps, the current, fallen doorways and other map rules are in",
-   "Our own two heroes and old adventures are out; an old campaign is kept aside",
-   "The Hint button names one useful step: the next door, chest, card or space",
-   "No more waiting in an empty room",
-   "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
-   "The plans of all 25 adventures match the printed book",
-   "The boxes page says which two extra adventures are not public"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "stitchwise",
-  "title": "All in fabric",
-  "items": [
-   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
-   "Boxes and cards: see every piece, box by box",
-   "Card 12 was right all along, so nothing is missing any more",
-   "The game now always looks like sewn cloth",
-   "The choice between two looks is gone"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "redline-rally",
   "title": "Every circuit in 3D",
   "items": [
@@ -437,30 +472,6 @@
    "All ten circuits are now real landscapes: mountains, harbour, desert, dunes, vineyards and more.",
    "Tunnels, a bridge, rain, and a finish with a cheering crowd.",
    "Weak devices keep the drawn table."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "short-fuse",
-  "title": "Jobs 67 to 71 as printed",
-  "items": [
-   "Seven jobs now follow the printed rule exactly: 3, 12, 40, 47, 53, 59 and 65",
-   "Jobs and kits we could not check are out for now; the boxes page names them",
-   "The three pencil sheets carry the printed numbers",
-   "The upright kit with end wires can be switched on again"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "meadowfold",
-  "title": "A larger board and whole cards",
-  "items": [
-   "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
-   "Boxes and cards: see every card and piece, box by box",
-   "On the laptop the board is larger, and Undo and the rival's cards show in full.",
-   "On the phone everything in your hand is readable."
   ],
   "check": ""
  },

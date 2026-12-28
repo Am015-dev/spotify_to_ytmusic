@@ -1,0 +1,37 @@
+{
+ "slug": "clockwork-cadets",
+ "commit": "3788e4eb",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 312,
+   "far": 0,
+   "worst": 600,
+   "jumps": 51,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 181,
+   "far": 0,
+   "worst": 349,
+   "jumps": 52,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 0
+ },
+ "emptyTouch": 11.4,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 77.5,
+  "easy": 27.5,
+  "hint": 95,
+  "empty": 0,
+  "decisions": 5571
+ }
+}

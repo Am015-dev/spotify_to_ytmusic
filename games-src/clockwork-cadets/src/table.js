@@ -18,7 +18,8 @@ window.CCTable = (function () { 'use strict';
   function leave() { U.run++; U.wait = false; if (U.hurry) U.hurry(); document.body.classList.remove('playing'); CCDock.sheet(null); CCBoard.marks([]); CCTitle.show(); }
 
   /* ---------- time ---------- */
-  function rest(ms) { if (fast0 || U.skip || ms <= 0) return Promise.resolve(); return new Promise(function (ok) { var t = setTimeout(done, ms * SP[U.set.speed]); function done() { clearTimeout(t); U.hurry = null; ok(); } U.hurry = done; }); }
+  function rest(ms) { if (fast0 || U.skip || ms <= 0) return Promise.resolve(); return new Promise(function (ok) { var t = setTimeout(done, ms * SP[U.set.speed]); function done() { clearTimeout(t); if (U.freeze) { t = setTimeout(done, 50); return; } U.hurry = null; ok(); }   /* freeze: only the picture test holds the game still */
+    U.hurry = done; }); }
   function touch() { return new Promise(function (ok) { U.hurry = function () { U.hurry = null; ok(); }; }); }
   function hurry() { CCBoard.finish(); if (U.hurry) U.hurry(); }
 
@@ -116,7 +117,7 @@ window.CCTable = (function () { 'use strict';
   async function walkGhost(Z, R) {
     Z.R = R; var T = function (ms) { return rest(U.set.speed === 'touch' ? ms : ms); }, me = U.me; for (var n = 0; n < R.L.length; n++) { if (Z.stop) return; var e = R.L[n], s = e.G.suits[me]; if (e.e === 'slot' || e.e === 'faulty') U.act = { who: me, slot: e.slot, chalk: 1 }; if (e.e === 'move' && e.who === me || e.e === 'tow' && e.whom === me) Z.path.push([s.r, s.c]); if (/^(hit|smash|trample|kinghit)$/.test(e.e) && e.r !== undefined) { Z.hits.push([e.r, e.c]); }
       var t = W.why(e, e.G); if (t || e.e === 'move' || e.e === 'turn') { if (t && e.e !== 'line') say(t, me); CCBoard.cross(Z.hits); CCBoard.ghost({ i: me, r: s.r, c: s.c, f: s.f, path: Z.path }); CCDock.draw(U); await rest(e.e === 'move' || e.e === 'turn' ? 330 : e.e === 'card' ? 600 : 420); } }
-    if (Z.stop) return; if (R.q) { U.ask = build(R.q, R.G, Z.act); U.ask.go.push({ t: 'Stop', f: stopLine }); refresh(); return; }
+    if (Z.stop) return; if (R.q) { U.say = null; U.ask = build(R.q, R.G, Z.act); U.ask.go.push({ t: 'Stop', f: stopLine }); refresh(); return; }
     U.act = null; U.say = null; U.ask = { line: R.how === 'dice' ? 'Here a die decides. Go on.' : R.how === 'card' ? 'Here a hidden card comes. Go on.' : R.how === 'end' ? 'Here the mission would end. Go on.' : 'That was your line. Go on.', sub: 'Beetles and partners may still move.', go: [{ t: 'Go on', f: stopLine, main: 1 }], marks: [], slots: {}, act: Z.act }; refresh();
   }
   function stopLine() { var Z = U.reh; if (!Z) return; Z.stop = true; if (U.hurry) U.hurry(); U.reh = null; U.act = null; U.say = null; U.sel = Z.keep.sel; U.hold = Z.keep.hold; U.scrap = Z.keep.scrap; U.first = -1; CCBoard.cross([]); CCBoard.ghost(null); U.ask = build(U.g.q, U.V, act); refresh(); }
