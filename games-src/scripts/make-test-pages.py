@@ -32,7 +32,7 @@ subprocess.run(['git', 'checkout', '-q', '--', str(live)], cwd=R, check=True); s
 ITEMS = [('nightrun-new/?fps=1', 'Mainhattan Nightrun, new look', 'Play it, Flight and On foot: new cities, streets, ships, enemies and ten bosses.'),
          ('nightrun-new/?fps=1&amp;film=3', 'Nightrun again, new look forced', 'Only if the first link falls back to the classic look: lightest version, stays on.'),
          ('rumpus-new/', 'Rumpus Cup, you turn the cards', 'Play it: planning table, your own hand in the match, new clay. Half finished, tell me if it feels like a game now.'),
-         ('overdrive-new/', 'Mainhattan Overdrive, new look', 'Play it: drive the city, race, open the garage. Race feel and podium still to come.'),
+         ('overdrive-new/', 'Mainhattan Overdrive, new look', 'Play it: drive the city, race to the podium, open the garage.'),
          ('overdrive-street/?fps=1', 'Overdrive, the crash', 'Tap Drift for the crash, Evening for the lamps.'),
          ('redline-night/?fps=1', 'Redline Rally, night in the rain', 'Tap Overtake. One move, no cards yet.'),
          ('crumb-train/', 'Crumb Robbery, model railway', 'Watch the 26 second scene. Not playable yet.')]

@@ -22,9 +22,9 @@ const UNIT = () => {
   const s0 = JSON.parse(JSON.stringify(T.stat)); dash();
   ok('beat dash near bullets = parry, charge back, i-frames .5 s', T.stat.parry === s0.parry + 1 && S.n === 2 && P.inv > .4 && m.G.pb.some(b => b.tm), `parry ${T.stat.parry - s0.parry} n ${S.n} inv ${P.inv.toFixed(2)} refl ${T.stat.refl - s0.refl}`);
   for (let i = 0; i < 40; i++) m.step(1 / 60); clr(); to(true); S.n = 3; S.r = 0; dash(); ok('beat dash into empty air costs one charge', S.n === 2, 'n ' + S.n);
-  for (let i = 0; i < 40; i++) m.step(1 / 60); clr(); to(false); S.n = 3; S.r = 0; dash(); const pen = G.tm.pen; ok('off-beat panic dash (no bullet near) empties the charges and locks the dash 2 s', S.n === 0 && pen > 1.5, `n ${S.n} lock ${pen.toFixed(2)}`);
+  for (let i = 0; i < 40; i++) m.step(1 / 60); clr(); to(false); S.n = 3; S.r = 0; dash(); const pen = G.tm.pen; ok('off-beat dash = full shielded dash for one charge, next one within .5 s', S.n === 2 && pen < .5 && P.dashT > .15 && !P.dashSh, `n ${S.n} lock ${pen.toFixed(2)}`);
   S.n = 3; dash(); ok('no dash during the lock', S.n === 3);
-  for (let i = 0; i < 40; i++) m.step(1 / 60); const b0 = T.stat.brk; S.n = 4; to(false); dash(); for (let i = 0; i < 100; i++) m.step(1 / 60); to(false); S.n = 4; dash(); ok('late twice in a row breaks the chain', T.stat.brk === b0 + 1, 'brk ' + (T.stat.brk - b0));
+  for (let i = 0; i < 40; i++) m.step(1 / 60); const b0 = T.stat.brk; S.n = 4; to(false); dash(); for (let i = 0; i < 100; i++) m.step(1 / 60); to(false); S.n = 4; dash(); ok('late dashes do not break the chain', T.stat.brk === b0, 'brk ' + (T.stat.brk - b0));
   // seeker: a marked shot due within .45 s is caught by a beat dash, flies back for 40
   for (let i = 0; i < 100; i++) m.step(1 / 60); clr(); G.tm.pen = 0; P.dashT = 0; S.r = 0; to(true); S.n = 3; G.en.push({ type: 'drone', x: 760, y: P.y, r: 14, hp: 999, max: 999, flash: 0, t: 0, bf: 99, gr: 0, score: 0, vx: 0, vy: 0 }); m.eb(P.x + 90, P.y, Math.PI, 300, '#f00', 7); G.eb[G.eb.length - 1].cxM = 1; const mk0 = T.stat.mark, ne0 = G.eb.length, cx0 = G.eb.some(b => b.cxM), pr0 = T.stat.parry, pf0 = T.stat.pf; dash();
   ok('beat dash catches a marked seeker shot (40 dmg back)', T.stat.mark === mk0 + 1 && m.G.pb.some(b => b.tm && b.dm === 40), `mark ${T.stat.mark - mk0} pb40 ${m.G.pb.filter(b => b.tm).map(b => b.dm).join(',')} eb ${ne0} marked ${cx0} pf ${T.stat.pf - pf0} parry ${T.stat.parry - pr0} pen ${G.tm.pen.toFixed(2)} n ${S.n} dashT ${P.dashT.toFixed(2)}`);
@@ -32,10 +32,10 @@ const UNIT = () => {
   const emp = (n, nb) => { clr(); if (m.G.tm) { m.G.tm.h = 0; m.G.tm.hl = 0; } for (let k = 0; k < nb; k++) m.eb(500 + k * 8, 100 + k * 30, Math.PI, 40, '#fff', 5); P.emp = n; A.st().m = 0; const st = JSON.parse(JSON.stringify(T.stat)); m.press('Emp'); m.step(1 / 60); return { left: P.emp, w: T.stat.waste - st.waste, t: [1, 2, 3].map(i => T.stat['e' + i] - st['e' + i]), bub: !!(A.st().bub) }; };
   const e1 = emp(1, 8), e2 = emp(2, 8), e3 = emp(3, 8), e0 = emp(3, 1);
   { clr(); G.tm.h = 0; G.tm.hl = 0; G.tm.pen = 0; const S2 = A.st(); let lk = 0; for (let q = 0; q < 6; q++) { S2.n = 3; P.dashT = 0; G.tm.pen = 0; to(false); dash(); if (G.tm.hl > 0) { lk = q + 1; break; } }
-    ok('W49 mashing heats: off-beat presses lock DASH + EMP (heat)', lk >= 3 && lk <= 5 && G.tm.hl > 1.5, 'locked at press ' + lk); const e0 = P.emp = 2; m.press('Emp'); m.step(1 / 60); ok('W49 EMP locked while overheated', P.emp === 2, 'emp ' + P.emp); G.tm.h = 0; G.tm.hl = 0; }
+    ok('W49 mashing heats: off-beat presses lock DASH (heat)', lk >= 3 && lk <= 5 && G.tm.hl > 1.5, 'locked at press ' + lk); const e0 = P.emp = 2; m.press('Emp'); m.step(1 / 60); ok('EMP fires while the dash is overheated', P.emp < 2, 'emp ' + P.emp); G.tm.h = 0; G.tm.hl = 0; }
   ok('EMP spends every held charge', e1.left === 0 && e2.left === 0 && e3.left === 0, [e1.left, e2.left, e3.left].join('/'));
   ok('EMP x1 / x2 (+bubble) / x3 tiers', e1.t[0] === 1 && e2.t[1] === 1 && e2.bub && e3.t[2] === 1, JSON.stringify([e1.t, e2.t, e3.t]));
-  ok('EMP on a near-empty screen = wasted', e0.w === 1 && e0.left === 0);
+  ok('EMP on a near-empty screen fires for one charge', e0.w === 1 && e0.left === 2, JSON.stringify(e0));
   m.abort(); return out;
 };
 const OFF = () => { const m = window.__mnr, A = window.ABIL; m.SET.diff = 'normal'; try { m.applySet(); } catch (e) { } m.startStory(10); m.simOn(true); for (let i = 0; i < 20; i++) m.step(1 / 60);
