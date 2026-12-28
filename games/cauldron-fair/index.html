@@ -1368,6 +1368,26 @@ html.ph.ph-p body:has(.bextra .btn.sec) .gx-dock{max-height:calc(var(--dockh) + 
 html.ph #toast{top:auto;bottom:calc(var(--dockh) + 8px)}
 @media (min-width:1024px){html:not(.ph) .rtg i{font-size:22px}html:not(.ph) .rtg i svg{width:18px;height:18px}html:not(.ph) .rboard .rhelp{font-size:19px}.shopfoot:has(.btn.confirm[data-a=rubygo]){justify-content:center}html body .shopfoot .btn.go.confirm[data-a=rubygo]{flex:0 0 360px}}
 
+/* newcomer test 2: named flask, coin / star key, safe choice, buy first, lesson card before the shop */
+.meter .flb{width:auto;min-width:44px;border-radius:22px;padding:0 10px;gap:5px}
+.meter .flb .flbl{font-size:13px;font-weight:800;line-height:1.1;color:#fff6df;max-width:11em;text-align:left}
+@media (max-width:1023px){.meter .flb .flbl{max-width:7.5em}}
+#potkey{position:absolute;right:8px;bottom:6px;z-index:4;display:flex;flex-direction:column;gap:2px;pointer-events:none;background:rgba(30,18,10,.82);color:#fff6df;border-radius:10px;padding:4px 9px;font-size:13px;font-weight:800}
+#potkey>span{display:flex;align-items:center;gap:5px}#potkey svg{width:18px;height:18px;display:block}
+@media (min-width:1024px){#potkey{font-size:16px;right:calc(50% - 390px);bottom:24px}}
+html body #acts .btn.stopb.gold{background:linear-gradient(180deg,#ffd45a,#f0a81e);border-color:#7a4a06;color:#3a2206;box-shadow:0 0 0 3px #ffe680,0 4px 10px rgba(0,0,0,.4)}
+html body #acts .brow:has(.stopb.gold) .bagb{filter:saturate(.35) brightness(.85);box-shadow:none}
+html body .shopfoot:has(.sbuy.big) .sbuy.big{flex:1 1 auto!important}
+html body .shopfoot:has(.sbuy.big) .shopbag{flex:0 1 150px!important}
+html body .shopfoot:has(.sbuy.big) .btn.go.confirm{flex:0 0 130px!important;filter:grayscale(.55) brightness(.9)}
+body:has(.gxst-card.gxst-win:not(.gxst-min)) #rs{visibility:hidden}
+.rtg{min-width:34px;min-height:34px}
+.rbt.rflask i{font-size:18px!important}
+html:not(.ph) #caul{padding:54px 0}
+/* choice sheets sit low: only as tall as their words and buttons, the pot stays in view */
+@media (min-width:1200px){html body:not(.x) #qbox:not([hidden]){min-height:0}}
+html.ph.ph-p body #qbox:not([hidden]){min-height:0}
+
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
   --gxc-go:#c9662a;--gxc-go-ink:#fff8ec;--gxc-gold:#f2b93b;--gxc-a1:#4f8a4b;--gxc-a2:#c07a2c;--gxc-a3:#8e3b46;--gxc-road:#b98a52;--gxc-radius:16px;
@@ -1663,6 +1683,30 @@ html.gx-reduce .gxs-root *,html.gx-noanim .gxs-root *{transition:none!important;
 /* the stage: dark wood round it, red and cream cloth like the tents, paper for the words */
 .cf-story{--gxs-room:#2b1a12;--gxs-cloth:#b8372b;--gxs-cloth2:#8f261e;--gxs-paper:#fbf1d8;--gxs-ink:#2f1c12;--gxs-go:#1c6f67;--gxs-mark:#a86f0c;--gxs-mark-off:#dcc79a;--gxs-font:inherit}
 body:has(.gxs-root) :is(#start,.gxc),body:has(.gxc:not([hidden])) #start{visibility:hidden}
+
+/* the first game in four stages (stages.js) */
+#barstat .fgst{background:#7b1f2e;color:#fff6df;border:1px solid #f2b83a;border-radius:9px;font:800 16px/1.15 var(--font,inherit);padding:3px 10px;min-height:34px;white-space:nowrap;cursor:pointer}
+#barstat .fgd{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}#barstat .fgd>*{display:inline-flex;align-items:center;gap:2px}
+html.ph:has(body[data-fg]) #barstat{flex-direction:column;align-items:flex-start;gap:1px;flex-shrink:0;overflow:visible}
+html.ph #barstat .fgst{font-size:14px;padding:2px 7px;min-height:24px;position:relative}html.ph #barstat .fgst::after{content:"";position:absolute;inset:-4px 0 -6px}
+html.ph #barstat .fgd{font-size:14px;line-height:1;padding-left:4px}
+html.ph:has(body[data-fg]) .gx-bar [data-gx=scored]{display:none}   /* on a phone the scores are in the Menu; the stage needs the room */
+#goalcard.fgc .gc{max-width:420px;max-height:calc(100dvh - 32px);overflow:auto}#goalcard.fgc.end .gc{border-color:#3f7d3a}
+#goalcard.fgc li,#goalcard.fgc p{line-height:1.35}#goalcard.fgc p{margin:0 0 12px;padding:0 8px}
+.fgpic{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin:0 0 12px}.fgpic>b{font-size:24px;margin:0 4px}
+#goalcard .fggoal{background:#f6dc8f;border-radius:10px;padding:10px 12px!important}#goalcard .fgauto{color:#5b3a24}.fgbig{font-size:20px;font-weight:900}
+#goalcard .gcok+.gcok{margin-top:8px}#goalcard .gcok.alt{background:transparent;color:#5b1722;border:2px solid #7b1f2e;font-size:16px}
+.fgpoint{outline:4px solid #ffd23a!important;outline-offset:3px;border-radius:14px}.fglit{outline:3px solid #ffd23a;outline-offset:3px;border-radius:10px}
+.bextra .btn.fgundo{flex:0 0 auto!important;min-width:132px;margin:0 auto;justify-content:center;text-align:center}.fgundo:disabled{opacity:.55}#rs .dord+.fgundo{display:block;margin:0 auto 8px;min-height:44px}
+body[data-fg] #acts .stopb.off{pointer-events:none}
+body:is([data-fg="1"],[data-fg="2"]) :is(#acts .flb,#barstat .fgr,#rs .rbar):not(.fgpoint){opacity:.75}
+.fgtab{width:100%;margin-top:4px}.fgtab td:first-child,.fgtab th:first-child{text-align:left}.fgtab td small{display:block;font-size:14px;font-weight:500;line-height:1.25}
+.fgfull{margin-top:12px;padding:10px 12px;border-radius:10px;background:#f6dc8f;color:#2b1a12}.fgfull p{margin:2px 0 0}
+.rtg.fgpoint{border-radius:50%}
+body[data-fg] .stg-tally .dtable .ds{flex:1 0 auto;max-height:none}   /* a long pot makes its row taller, it never runs over the next box */
+html.ph body[data-fg] .ddie small{white-space:normal;max-width:68px;text-align:center}
+.fgkept{margin:0;font-weight:700;text-align:center}
+@media (max-width:1023px) and (orientation:portrait){html body[data-fg] .mkt .smid .sinfo{height:106px}}   /* a chip's whole text, never cut */
 
 /* gx-help.css: coach bubbles, the lightbulb, the ghost finger and the rules cards (see gx-help.js and GX-KIT.md section 9).
    Everything the kit draws carries data-help. Override the look with the --gxh-* variables on :root. */
@@ -9546,7 +9590,7 @@ function potSVG(o) {
     s += `<g class="sp" data-i="${i}"><circle cx="${p.x}" cy="${p.y}" r=".5" fill="${pad(i)}" stroke="#3a2616" stroke-width=".05" opacity="${i === 0 ? .9 : .94}"/>`;
     if (i > 0 && !isSp) s += `<text transform="scale(.01)" x="${f2((p.x) * 100)}" y="${f2((f2(p.y + .16)) * 100)}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="46" fill="#4a2a22">${D.COINS[i]}</text>`;
     if (isSp) s += `<text transform="scale(.01)" x="${f2((p.x) * 100)}" y="${f2((f2(p.y - .02)) * 100)}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="26" fill="#6a3a12">15 VP</text><text transform="scale(.01)" x="${f2((p.x) * 100)}" y="${f2((f2(p.y + .3)) * 100)}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="26" fill="#6a3a12">35</text>`;
-    if (i > 0 && !isSp && D.VP[i] > 0) s += `<rect x="${f2(p.x - .26)}" y="${f2(p.y - .5)}" width=".52" height=".36" rx=".08" fill="#7a4a1a" stroke="#fff6dc" stroke-width=".03"/><text transform="scale(.01)" x="${f2((p.x) * 100)}" y="${f2((f2(p.y - .21)) * 100)}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="30" fill="#fff6dc">${D.VP[i]}</text>`;
+    if (i > 0 && !isSp && D.VP[i] > 0) s += `<rect x="${f2(p.x - .26)}" y="${f2(p.y - .5)}" width=".52" height=".36" rx=".08" fill="#7a4a1a" stroke="#fff6dc" stroke-width=".03"/><text transform="scale(.01)" x="${f2((p.x) * 100)}" y="${f2((f2(p.y - .21)) * 100)}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="28" fill="#fff6dc">★${D.VP[i]}</text>`;
     if (D.RUBY[i]) s += `<path transform="translate(${f2(p.x - .52)} ${f2(p.y - .56)}) scale(.019)" d="M12 3 L19 9 L12 21 L5 9 Z" fill="#e0334c" stroke="#7a1022" stroke-width="1.6"/>`;
     s += '</g>';
   }
@@ -10404,7 +10448,7 @@ const QINFO = {
   haggle: ['Haggler\'s Hour', () => 'Swap one chip for a higher one'],
   crow: ['Wren Feather: pick one', () => 'Place one as your next chip'],
   peek: ['Peek and Pick', () => 'Place one chip, or none'],
-  y1: ['Send a white back', () => 'Put the white chip back in the bag?'],
+  y1: ['Sunroot: send a white back', () => 'Put the white chip back in the bag?'],
   restart: ['Do-Over', () => 'Start the day again? Once only'],
   side: ['Scarlet Cap beside the pot', () => 'Add it, keep it, or return it'],
   gift: ['Spilled Brew', () => 'Take any 2-chip'],
@@ -10518,6 +10562,12 @@ function renderStage() {
   const bi = $('#bagi'); if (bi) bi.innerHTML = ico('bag', 34) + '<b style="color:#f8eed8;font-size:15px;text-shadow:0 1px 2px #000">' + bagN(p) + '</b>';
   const cb = $('#cbad'); if (cb) { cb.hidden = !p.boom; cb.className = 'cbad' + (p.prot ? ' prot' : ''); cb.textContent = p.prot ? 'Exploded, but safe!' : 'Exploded!'; }
   if (typeof pxDirty === 'function') pxDirty();
+  renderPotKey();
+}
+// the two numbers of a space, named beside the pot
+function renderPotKey() {
+  const c = $('#caul'); if (!c || $('#potkey')) return;
+  c.appendChild(h('div#potkey', h('span', h('span', { html: ico('coin', 18) }), 'coins'), h('span', h('span', { html: ico('vp', 18) }), 'points')));
 }
 // ---------- dock ----------
 function renderRisk() {
@@ -10915,7 +10965,7 @@ function buildRef() {
   for (let i = 1; i < D.TRACK_LEN; i++) tt.appendChild(h('tr', h('td', i === D.SPOON ? '53 (spoon)' : i), h('td', D.COINS[i]), h('td', D.VP[i]), h('td', D.RUBY[i] ? '◆' : '')));
   sec('The cauldron spiral (spaces 1 to 53)', false, h('p.sm', 'Chips sit on spaces 1 to 52. You score the space after your last chip. Past 52, the chip stays on 52 and you score the spoon.'), tt);
   const dg = h('div.rcard', h('div.rt', h('b', 'The bonus die (6 faces)'), h('div', D.DIE.map(f => D.DIE_TEXT[f]).join(', ') + '.'), h('div.sm', 'The safe cauldron with the most coins rolls it.')));
-  sec('Bonus die and rat tails', false, dg, h('div.rcard', h('div.rt', h('b', 'Rat tails'), h('div', 'The score track has rat tails drawn on it, about one every second point. Count the tails between you and the leader. From day 2, your first chip starts that much further.'))));
+  sec('Bonus die and rat tails', false, dg, h('div.rcard', h('div.rt', h('b', 'Rat tails'), h('div', 'Rat tails are the marks on the score track. Count the marks between your points and the leader\'s. From day 2, your rat stone starts that many spaces further on, and Rat Bounty pays 1 point per tail.'))));
   return root;
 }
 function renderScores() {
@@ -10937,7 +10987,7 @@ function renderDrawers() {
   if (GX.open === 'setd') renderMenu();
   if (GX.open === 'refd') { const b = $('#refbody'); const k = [G && G.seed, $('#start').hidden, boxShown('aunts'), boxShown('still')].join(); if (b && b.dataset.k !== k) { b.dataset.k = k; b.innerHTML = ''; b.appendChild(buildRef()); } }
 }
-function renderMenu() { GX.short('setd', $('#setbody'), () => [['Rules', () => GX.show('rulesd')], ['Boxes and cards', () => BXP.open()]].concat([['Lessons', 'lessonsOpen:1']], typeof NET !== 'undefined' && NET.on ? [] : [['New game', 'menu']]), renderPrefs); }
+function renderMenu() { GX.short('setd', $('#setbody'), () => [['Rules', () => GX.show('rulesd')], ['Boxes and cards', () => BXP.open()]].concat([['Practise one rule', 'lessonsOpen:1']], typeof NET !== 'undefined' && NET.on ? [] : [['New game', 'menu']]), renderPrefs); }
 document.documentElement.classList.add('gx-plain');   // plain reading windows (shell.css), also before the menu was opened once
 function renderPrefs() {
   const b = $('#setbody'); b.innerHTML = '';
@@ -10995,14 +11045,13 @@ function titleEl() {
   return h('div.ttl', bg, h('div.ttl-in',
     h('div', h('h1.logo', h('span.ic', { html: logoSVG() }), h('span', 'Cauldron Fair')), h('p.tag', 'Brew bold. Stop wise.')),
     h('div.tbtns',
-      firstTime() ? tutNode('tbtn go') : null,   // W471: on a first visit Learn to play is the one big primary button
+      FG.titleBtn(),   // the first game in four stages (stages.js); the one-rule lessons are under Menu and Options
       sv ? h('button.tbtn.go', { 'data-a': 'loadsave', type: 'button' }, h('b', 'Continue'), h('span', 'your fair goes on')) : null,
-      h('button.tbtn' + (firstTime() || sv ? '' : '.go'), { 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Play'), h('span', 'against the computer makers · ' + (extrasOn(optObj()).length ? 'with ' + nameList(extrasOn(optObj())) : 'base box only'))),
+      h('button.tbtn' + (!FG.done() || FG.saved() || sv ? '' : '.go'), { 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Play'), h('span', 'against the computer makers · ' + (extrasOn(optObj()).length ? 'with ' + nameList(extrasOn(optObj())) : 'base box only'))),
       h('div.tsegs', h('div.tseg', h('span.lbl', 'Table for'), npChoices(optObj()).map(v => h('button.chipb' + (optObj().np === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'np', 'data-v': v, type: 'button', 'aria-pressed': optObj().np === v ? 'true' : 'false' }, String(v)))),
       (() => { const o = optObj(), cur = o.seats.every(c => (o.lvBy[c] || TEMPER[c]) === o.lvBy[o.seats[0]]) ? o.lvBy[o.seats[0]] : ''; return h('div.tseg', h('span.lbl', 'Rivals'), ['easy', 'normal', 'hard'].map(v => h('button.chipb' + (cur === v ? '.on' : ''), { 'data-a': 'lvall', 'data-v': v, type: 'button', 'aria-pressed': cur === v ? 'true' : 'false', 'aria-label': 'Computer makers play ' + v }, v))); })()),
       h('div.tsegs', h('div.tseg', h('span.lbl', 'Pots'), tubeChips(optObj())), h('div.tseg', h('button.tsb.tbx', { 'data-bx-open': '1', type: 'button' }, 'Boxes and cards'))),
       h('div.tsec',
-        firstTime() ? null : h('button.tsb', { 'data-lessons-open': '1', type: 'button' }, 'Lessons'),   // never lost after the first visit
         h('button.tsb', { 'data-a': 'play', type: 'button' }, firstTime() ? 'More options' : 'Options'),
         h('button.tsb', { 'data-a': 'story', type: 'button' }, 'Journey: ' + campLine()),
         h('button.tsb', { 'data-a': 'online', type: 'button' }, 'Online')))));
@@ -11265,7 +11314,7 @@ function bfMeter(p, v, fm, legal) {
   const open = G.phase === 'brew' && p.st === 'draw' && !p.lock && v === p.seat;
   const m = h('div.meter.' + lv + (ws > prev ? '.up' : ''), { 'data-priv': v, role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': lim, 'aria-valuenow': ws, 'aria-label': 'White chips ' + ws + ' of ' + lim + '.' + (open ? ' Next chip: ' + pct + '% to explode.' : '') },
     cells, h('span.mn', h('b', ws), '/' + lim),
-    fm ? h('button.flb', { 'data-a': 'mv', 'data-i': legal.indexOf(fm), type: 'button', 'aria-label': 'Flask: put the last white chip back in the bag', title: 'Flask: put the last white chip back' }, h('span', { html: ico('flask', 22, true) })) : null);
+    fm ? h('button.flb', { 'data-a': 'mv', 'data-i': legal.indexOf(fm), type: 'button', 'aria-label': 'Flask: undo last white', title: 'Flask: undo last white' }, h('span', { html: ico('flask', 22, true) }), h('small.flbl', 'Flask: undo last white')) : null);
   return m;
 }
 function brewDeck(p, v, legal) {
@@ -11283,7 +11332,7 @@ function brewDeck(p, v, legal) {
     h('span.bagwrap', bagArt, h('span.hand', { html: bfHand() }), h('span.bagn', bagN(p))), h('span.blt', h('b.bl', 'Draw'), p.pot.length ? h('small.brisk.' + (pct < 15 ? 'lo' : pct < 30 ? 'mid' : 'hi'), pct ? pct + '% risk' : 'Safe') : null))
     : h('button.btn.drawb.bagb.off', { type: 'button', disabled: true }, h('span.bagwrap', bagArt, h('span.bagn', bagN(p))), h('span.blt', h('b.bl', p.lock ? 'Waiting' : 'Draw')));
   const keep = h('small.keep', 'Keep', h('span', { html: ico('vp', 18) }), D.VP[sp], h('span', { html: ico('coin', 18) }), D.COINS[sp], D.RUBY[sp] ? h('span', { html: ico('ruby', 18) }) : null);
-  const stop = sm ? h('button.btn.stopb', { 'data-a': 'mv', 'data-i': legal.indexOf(sm), type: 'button', disabled: BF.pulling ? true : null, 'aria-label': 'Stop and keep ' + D.VP[sp] + ' points and ' + D.COINS[sp] + ' coins' }, h('b', 'Stop'), keep)
+  const stop = sm ? h('button.btn.stopb' + (pct > 40 ? '.gold' : ''), { 'data-a': 'mv', 'data-i': legal.indexOf(sm), type: 'button', disabled: BF.pulling ? true : null, 'aria-label': 'Stop and keep ' + D.VP[sp] + ' points and ' + D.COINS[sp] + ' coins' }, h('b', 'Stop'), keep)
     : h('button.btn.stopb.off', { type: 'button', disabled: true, title: 'Pull your first chip first' }, h('b', 'Stop'), p.pot.length ? keep : h('small.keep', 'after a chip'));
   deck.appendChild(h('div.brow', bag, stop));
   if (extras.length) deck.appendChild(h('div.bextra', extras));   // below Draw/Stop, so the two big buttons never move
@@ -11798,8 +11847,8 @@ const FORT_SHORT = {
   thick: 'White limit is 9 today.', marrowfair: 'Orange chips move one extra today.', peek: 'Stop safely: draw 5, place one.', glint: 'Ruby space scores 2 points, even boomed.',
   spring: 'Flasks refill free tonight.', froth: 'First white chip may go back.', spark: 'Ruby space gives one extra ruby.', pick: 'Black chip, any 2-chip, or 3 rubies.',
   slide: 'Droplet moves one space.', swap: 'Trade 1 ruby for a 1-chip.', alms: 'Fewest rubies take 1 ruby.', underdog: 'Fewest points take a green 1.',
-  clear: 'Score 4 points, or remove a white 1.', swarm: 'Rat stone moves by your rat tails.', dip: 'Draw 5: lowest gets blue 2.', bribe: 'Rat back 1 to 3 spaces for rubies.',
-  bounty: 'Take a 4-chip, or points per tail.', fork: 'Droplet +2, or take a purple chip.', dice: 'Everyone rolls the bonus die once.', haggle: 'Draw 4: swap one for a bigger chip.',
+  clear: 'Score 4 points, or remove a white 1.', swarm: 'Rat stone moves on by your tails behind.', dip: 'Draw 5: lowest gets blue 2.', bribe: 'Rat back 1 to 3 spaces for rubies.',
+  bounty: 'Take a 4-chip, or 1 point per rat tail.', fork: 'Droplet +2, or take a purple chip.', dice: 'Everyone rolls the bonus die once.', haggle: 'Draw 4: swap one for a bigger chip.',
   whiteluck: 'Last chip white: its number in points.', softland: 'Explode today: 2 more essence.', bettertrade: 'After stopping: swap one 2 or 4.', pennyback: 'One spent penny comes back tonight.',
   givetake: 'Pay rubies for a chip, or take 2.', fullbasket: '8 rat tails, 4 die rolls or 3 steps.', smallgift: '2 rat tails or more: roll the die.', strongdrop: 'Droplet back for a 2-chip or 4-chip.'
 };
@@ -11886,7 +11935,7 @@ function stgRow(d, v, anim) {
   const out = h('div.dout');
   if (lose) out.appendChild(h('span.dboom', { html: ico('boom', 30), title: 'Exploded' }));
   else if (d.boom) out.appendChild(h('span.dboom.safe', { html: ico('check', 26), title: 'Boom, but safe' }));
-  if (d.die.length) out.appendChild(h('span.ddie' + (anim ? '.pend' : ''), { 'aria-label': 'Bonus die' }, d.die.map(f => h('i', { html: KIT.ICON.die(36, anim ? null : f) })), h('small', 'Bonus')));
+  if (d.die.length) out.appendChild(h('span.ddie' + (anim ? '.pend' : ''), { 'aria-label': 'Bonus die' }, d.die.map(f => h('i', { html: KIT.ICON.die(36, anim ? null : f) })), h('small', 'Die: ' + d.die.map(f => ({ vp1: '1 point', vp2: '2 points', ruby: '1 ruby', drop: 'droplet +1', orange: 'Marrow chip' })[f]).join(', '))));
   if (d.bought.length && !anim) out.appendChild(h('span.dbag', { html: ico('bag', 20) }, d.bought.slice(0, 2).map(k => chipN(k, 24))));
   row.appendChild(out);
   return row;
@@ -11943,7 +11992,7 @@ function stgRace(ds, v, play, R) {
   const top = Math.max(1, ...ds.map(d => d.after));
   const box = h('div.drace', { 'aria-label': 'Points after day ' + R.round });
   // the headline always speaks about the numbers on screen: counted-up totals while the day plays, the new totals once they are in
-  const lead = key => { const ord = ds.slice().sort((a, b) => b[key] - a[key]), a = ord[0], b = ord[1]; return { a, tie: !!b && a[key] === b[key], line: !b ? '' : a[key] === b[key] ? 'Level at ' + a[key] + ' points.' : (a.p.seat === v ? 'You lead' : a.p.name + ' leads') + ' by ' + (a[key] - b[key]) + '.' }; };
+  const lead = key => { const ord = ds.slice().sort((a, b) => b[key] - a[key]), a = ord[0], b = ord[1]; return { a, tie: !!b && a[key] === b[key], line: !b ? '' : a[key] === b[key] ? 'Level at ' + a[key] + (a[key] === 1 ? ' point.' : ' points.') : (a.p.seat === v ? 'You lead' : a.p.name + ' leads') + ' by ' + (a[key] - b[key]) + '.' }; };
   const fresh = !play && STG.raced !== R.round, first = lead(play || fresh ? 'start' : 'after');
   const por = h('img.drpor', { alt: '', width: 112, height: 112, draggable: 'false' }); por.onerror = () => por.remove();
   const hl = h('span', play || fresh ? 'Counting…' : first.line);
@@ -12040,14 +12089,14 @@ function marketEl(p, q) {
   stalls.addEventListener('click', ev => { const b = ev.target.closest('.tok,.rbt'), sx = ev.target.closest('.stall,.rbar'); if ((b && b.classList.contains('tcut')) || (!b && sx && sx.querySelector('.tout'))) { const s = sx; if (s) setTimeout(() => { const ns = s.isConnected ? s : null; if (ns) ns.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 0); } });
   let info, buyB; { const k = UI.shopPick, bk = k ? CF.bookOf(G, k[0]) : null;
     const ri = UI.shopInfo && UI.rubyShown ? RUBY_INFO[UI.shopInfo] : null;
-    let ord = q.d.one ? 'Tap one chip to buy it.' : 'Tap a chip. Buy up to 2.', line = q.d.one ? 'One chip for these coins, apart from your shopping.' : q.d.extra ? 'A second stall, apart from your shopping.' : 'Two different colours. A tap shows what a chip does.', buy = null;
+    let ord = q.d.one ? 'Tap one chip to buy it.' : 'Buy, then pick a second.', line = q.d.one ? 'One chip for these coins, apart from your shopping.' : q.d.extra ? 'A second stall, apart from your shopping.' : 'Two different colours. A tap shows what a chip does.', buy = null;
     if (ri) { ord = 'Tap a chip, or start the day.'; line = h('span', h('b', ri.split(':')[0] + ':'), ri.slice(ri.indexOf(':') + 1)); }
     else if (bk) {
       const price = CF.price(G, k[0], +k.slice(1)), on = sel.indexOf(k) >= 0, rest = sel.filter(x => x[0] !== k[0]).reduce((a, x) => a + CF.price(G, x[0], +x.slice(1)), 0);
       const why = on ? '' : !CF.bookOut(G, k[0]) ? 'On sale from day ' + D.BOOK_ROUND[k[0]] + '.' : G.supply[k] < 1 ? 'Sold out.' : price + rest > coins ? 'Costs ' + price + ', you have ' + (coins - rest) + '.' : '';
       line = h('span', h('b', keyName(k) + ': '), bk.text);
       ord = why ? why + (stalls.querySelector('.tok.tglow') ? ' Tap a lit chip.' : ' Start the day.') : !on ? 'Buy ' + keyName(k) + ', or tap another.' : sel.length < 2 && !q.d.one ? 'Tap one more chip, or start the day.' : 'Bag packed. Tap ' + nextLabel() + '.';
-      buy = why ? null : h('button.btn.go.sbuy', { 'data-a': 'shopsel', 'data-k': k, type: 'button' }, on ? 'Put it back' : 'Buy for ' + price);
+      buy = why ? null : h('button.btn.go.sbuy' + (on ? '' : '.big'), { 'data-a': 'shopsel', 'data-k': k, type: 'button' }, on ? 'Put it back' : 'Buy for ' + price);
     }
     if (UI.noBuyWarn === G.round && !sel.length) { ord = 'Coins do not keep. Buy, or start anyway.'; line = 'You have ' + coins + ' coins and no chip.'; }
     info = h('div.sinfo', h('span.stx', h('b.sord', ord), h('span.sdesc', line))); buyB = buy; }
@@ -12115,10 +12164,8 @@ function rubyBar(p) {   // the ruby stall of the market: plain words on each but
 const RUBY_INFO = { drop: 'Move your drop: 2 rubies push your droplet 1 space further. Every brew from now on starts there, so each chip lands further out.',
   flask: 'Refill flask: 2 rubies refill your flask. In the next brew you can put back one white chip you just drew.' };
 function rubyBoard(p) {   // the ruby-only screen: a zoomed cauldron, the droplet, its next spaces, the flask
-  const S = rubyState(p), pts = KIT.GEO.pts, R = KIT.GEO.R, i0 = p.droplet, i1 = Math.min(D.TRACK_LEN - 1, p.droplet + S.mx);
-  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = i0; i <= i1; i++) { x0 = Math.min(x0, pts[i].x); x1 = Math.max(x1, pts[i].x); y0 = Math.min(y0, pts[i].y); y1 = Math.max(y1, pts[i].y); }
-  const sz = Math.max(6, Math.max(x1 - x0, y1 - y0) + 3), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, vx = cx - sz / 2, vy = cy - sz / 2;
-  const svg = KIT.potSVG({ pot: [], droplet: p.droplet + S.sel.drop, rat: 0, space: null, boom: false, mini: false, uid: 'rb', label: 'Your cauldron', size: 400 }).replace(/viewBox="[^"]*" width="\d+" height="\d+"/, 'viewBox="' + vx.toFixed(2) + ' ' + vy.toFixed(2) + ' ' + sz.toFixed(2) + ' ' + sz.toFixed(2) + '"');
+  const S = rubyState(p), pts = KIT.GEO.pts, R = KIT.GEO.R, sz = 2 * R, vx = -R, vy = -R;   // the whole pot, as on the brew screen
+  const svg = KIT.potSVG({ pot: [], droplet: p.droplet + S.sel.drop, rat: 0, space: null, boom: false, mini: false, uid: 'rb', label: 'Your cauldron', size: 400 });
   const wrap = h('div.rboard'); wrap.appendChild(h('div.rtop', rubyGems(p, S.cost), h('b.rcost', { html: S.cost ? ico('ruby', 20) : '' }, S.cost ? '−' + S.cost : '')));
   const pot = h('div.rpot', { html: svg });
   for (let k = 0; k <= S.mx; k++) {
@@ -12307,7 +12354,7 @@ const TUT_RULES = [
 const TUT_GAME = 'cauldron-fair', TUT_SEED = 23;
 const tutOn = () => typeof GXT !== 'undefined' && GXT.active() && UI.mode === 'tutorial';
 const firstTime = () => !UI.prefs.played;
-const tutBtn = cls => '<button type="button" class="' + cls + ' gxt-menu" data-lessons-open="1" data-help><b>Lessons</b></button>';   // the old dimming guided game is retired: this opens the scenario lessons (lessons.js)
+const tutBtn = cls => '<button type="button" class="' + cls + ' gxt-menu" data-lessons-open="1" data-help><b>Practise one rule</b></button>';   // the old dimming guided game is retired: this opens the scenario lessons (lessons.js)
 function tutNode(cls, row) { const w = document.createElement('div'); w.innerHTML = tutBtn(cls); const b = w.firstChild; if (!b) return null; return row ? h('div.mrow', b) : b; }
 // the game's input handlers ask the kit BEFORE they act; false = not what this step asks (the click is ignored)
 function tutAct(x) { if (!tutOn()) return true; return GXT.act(Object.assign({ type: 'tap' }, x)); }
@@ -12852,6 +12899,197 @@ document.addEventListener('pointerup', ev => { const d = DRAG.on; if (!d || ev.p
 document.addEventListener('pointercancel', () => dragEnd(false), true);
 // the click that the browser sends after a drag is not a tap
 document.addEventListener('click', ev => { if (DRAG.skipUntil && Date.now() < DRAG.skipUntil && ev.isTrusted) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+// ===================== part 14: the first game in four stages: ONE real game of 4 days against the easy maker, base box only =====================
+// A stage runs from an evening's shop to the next day's count (stage 1 starts with the first brew), so what I buy goes on into the next stage. The engine is not changed: only
+// the length, the four fortune cards and the first chips of days 1 and 2 are arranged. It lives in its own save (cf_first); the saved normal game is never touched.
+var FG = (function () {
+  const KEY = 'cf_first', N = 4, LASTS = 3;   // LASTS = the last stage that ends with a card (the fourth ends with the final screen)
+  const NAME = [0, 'Draw and stop', 'Buy chips', 'Rubies and flask', 'The last day'], CARDS = { days: { 2: 'alms', 3: 'spark', 4: 'glint' } };
+  const DEAL = ['W2', 'G1', 'W1', 'O1', 'W2', 'W1', 'W1', 'W3', 'W1'];   // day 1: ends up on a ruby space with whites 6 of 7
+  let f = null, hist = [];
+  const on = () => !!f && !!G && UI.mode === 'first' && UI.started;
+  const me = () => G.players[0], riv = () => G.players[1], pts = n => plural(n, 'point'), low = k => keyName(k).replace(/ \(.*\)/, '');
+  const fresh = s => ({ stage: s, open: 0, told: {}, n: {}, dealt: f ? f.dealt : 0 });   // n = what I did in this stage
+  const put = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } };
+  function saved() { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.v === 1 && s.G && s.G.players && s.f && s.f.stage >= 1 && s.f.stage <= N ? s : null; } catch (e) { return null; } }
+  const done = () => { try { return localStorage.getItem(KEY + '_done') === '1'; } catch (e) { return false; } };
+  const keep = () => { if (f && G) { if (G.phase === 'over') { put(KEY, null); put(KEY + '_done', '1'); } else put(KEY, JSON.stringify({ v: 1, G, f })); } return true; };
+
+  // ---------- the table ----------
+  function deal() {
+    if (!f || !G || G.phase === 'over' || G.phase === 'eval' || f.dealt === G.round || me().pot.length) return; f.dealt = G.round;
+    if (G.round === 1) tutOrder(me(), DEAL);
+    else if (G.round === 2) { const b = bought(1); if (b.length) tutOrder(me(), b.length > 1 ? ['W1', b[0], 'W2', b[1]] : ['W1', b[0]]); }   // the new chips come early, so I see what I paid for
+  }
+  const bought = day => { const x = G.hist.find(e => e.round === day && e.seat === 0); return ((x && x.bought) || []).slice(0, 2); };
+  // put a table on the screen: start, resume, undo and skip all come through here
+  function show() {
+    Object.keys(UI.tm).forEach(k => clearTimeout(UI.tm[k])); clearTimeout(UI.tm0); clearTimeout(BF.repT); clearTimeout(UI.advT); UI.advT = 0; UI.advFor = 0; UI.tm = {}; UI.seq++;
+    closeRS(true); card0(); bfEndPull(); BF.fxUntil = 0; $$('.boomfx,.bfchip').forEach(e => e.remove());
+    window.G = G; UI.camp = null; UI.mode = 'first'; UI.cfg = Object.assign({}, DEF, { np: 2, aunts: 0, still: 0, rack: 0, tubes: 0 }); UI.started = true; UI.holder = -1; UI.focus = 0; UI.autoF = 0; UI.fastAI = false; UI.evN = G.evN; UI.newsN = G.logN; UI.over = null; UI.overShown = false; UI.potSig = '';
+    UI.tip = null; UI.tipq = []; UI.shopSel = []; UI.shopPick = ''; UI.shopInfo = null; UI.rubyFor = ''; UI.rubyAuto = null; UI.noBuyWarn = 0; UI.instrNote = null; RF.n = -1; try { GX.close(); } catch (e) { }
+    const st = $('#start'); if (st) st.hidden = true; document.body.dataset.fg = f.stage;
+    UI.repSeen = G.rep ? G.rep.round : 0; if (G.phase === 'eval' && me().q) { UI.rsOpen = true; UI.rsMode = 'report'; UI.stgPlay = false; STG.raced = G.rep.round; }
+    afterApply(true); tick(); sndMusic();
+  }
+  function start() {
+    f = null; hist = []; f = fresh(1);
+    G = CF.newGame({ players: 2, seed: UI.seed != null ? UI.seed : (Date.now() ^ (Math.random() * 1e9)) | 0, names: [PN[DEF.me], PN[DEF.seats[0]]], ai: [null, 'easy'], chars: [DEF.me, DEF.seats[0]], setMode: 1, rule: CARDS, firstCard: 'spring', length: N }); UI.seed = null;
+    show();
+  }
+  function resume() { const s = saved(); if (!s) return start(); G = s.G; f = s.f; hist = []; show(); }
+  function full() { put(KEY, null); put(KEY + '_done', '1'); leave(); closeRS(true); newGame('vs', Object.assign({}, optObj(), { np: 2, seats: DEF.seats.slice(), sets: 1, aunts: 0, still: 0, rack: 0, tubes: 0 })); }
+  function leave() { f = null; hist = []; delete document.body.dataset.fg; card0(); }
+
+  // ---------- undo: every step of mine in this stage ----------
+  function undo() { if (!hist.length || BF.pulling || UI.buying) return; const s = JSON.parse(hist.pop()); G = s.G; f = s.f; show(); }
+  const undoBtn = () => h('button.btn.alt.sec.fgundo', { 'data-fg': 'undo', type: 'button', disabled: hist.length ? null : true }, '\u21a9 Undo');
+
+  // ---------- stages ----------
+  const reached = s => !!G.rep && G.rep.round >= s && (G.phase !== 'eval' || G.round > s || !!me().q && /^(shop|ruby)$/.test(me().q.h));   // the count of day s is through
+  function tick() {   // the only place where cards open: it reads the table, so a resumed game says the same
+    if (!on() || $('#goalcard') || G.phase === 'over' || UI.sim) return;
+    if (!f.open) return openCard();
+    if (f.stage <= LASTS && UI.rsOpen && UI.rsMode === 'report' && !STG.run && !STG.hold && reached(f.stage)) endCard();
+  }
+  function to(s) { f = fresh(s); hist = []; document.body.dataset.fg = s; }
+  function skip() {   // "I know this": the rest of the stage is really played, both makers by the computer
+    const s = f.stage; if (s > LASTS) return full();
+    for (let i = 0; i < 3000 && !reached(s) && G.phase !== 'over'; i++) {
+      deal(); const w = CF.pending(G)[0]; if (w == null) break; const m = CF.AI.choose(G, w, w ? 'easy' : 'normal') || CF.moves(G, w)[0];
+      if (!CF.apply(G, w, stripM(m)).ok) CF.apply(G, w, stripM(CF.moves(G, w)[0]));
+    }
+    const line = did(s)[0]; to(s + 1); f.auto = 'Played for you: ' + line.charAt(0).toLowerCase() + line.slice(1); show();
+  }
+
+  // ---------- cards ----------
+  const card0 = () => { const e = $('#goalcard'); if (e) e.remove(); };
+  function card(cls, title, kids, btns) {   // the class dayc makes schedule() wait while it is read
+    card0(); const e = h('div#goalcard.dayc.fgc' + cls, { role: 'dialog', 'aria-label': title }, h('div.gc', h('h3', title), kids, btns.map(b => h('button.gcok' + (b[2] ? '.alt' : ''), { type: 'button', id: b[0] }, b[1]))));
+    btns.forEach((b, i) => e.querySelectorAll('.gcok')[i].addEventListener('click', () => { e.remove(); b[3](); })); document.body.appendChild(e); instrBar(); snd('page');
+  }
+  const chips = ks => ks.map(k => chipHTML(k, 40)).join(''), to_ = '<b>→</b>';
+  const PIC = [0, () => chips(['W2', 'G1', 'O1']) + to_ + ico('coin', 38) + ico('vp', 38), () => ico('coin', 38) + to_ + chips(['G2', 'B1', 'R1']) + to_ + ico('bag', 42), () => ico('ruby', 34) + ico('ruby', 34) + to_ + ico('drop', 38) + ico('flask', 38, true), () => ico('coin', 38) + ico('ruby', 38) + to_ + ico('vp', 42)];
+  const shopNow = () => !!me().q && me().q.h === 'shop';   // points after an explosion: no shop that night
+  const NEWS = s => s === 1 ? ['Most points after the last day wins. This game has 4 days, a full one has 9.', 'Draw chips. Each one moves as many spaces as its number.', 'Stop, and the space after your last chip pays points and coins.', 'More than 7 in white chips explodes the pot: then you get points or coins, not both.'] :
+    s === 2 ? ['Coins buy chips. They stay in your bag for all the days to come.', 'More good chips make the white ones rarer, so your pots go further every day.', shopNow() ? 'Coins you do not spend are lost.' : 'You took the points, so there is no shop tonight. Stop in time tomorrow, then you shop.'] :
+    s === 3 ? ['2 rubies move your droplet: every pot from now on starts 1 space further.', 'The flask puts back the white chip you just drew. After that it is empty.', '2 rubies fill it again.'] :
+    [shopNow() ? 'Tonight is the last shop. Tomorrow’s coins buy nothing.' : 'No shop tonight, and tomorrow’s coins buy nothing.', 'Instead, 5 coins give 1 point, and so do 2 rubies.', 'Tomorrow you and ' + riv().name + ' choose Draw or Stop at the same time.'];
+  const GOAL = s => s === 1 ? 'reach a space with a point, then stop.' : s === 2 ? (shopNow() ? 'buy one or two chips, then draw them tomorrow.' : 'stop in time tomorrow, so you can shop.') : s === 3 ? (me().rubies >= D.rubySpend ? 'spend 2 rubies, then go further than yesterday.' : 'stop on a space with a ruby.') : 'have more points than ' + riv().name + ' when the day ends.';
+  function openCard() {
+    const s = f.stage, go = () => { f.open = 1; keep(); if (UI.rsOpen) renderReport(); render(); schedule(); };
+    card('.open', 'Stage ' + s + ' of ' + N + ': ' + NAME[s], [f.auto ? h('p.fgauto', f.auto) : null, h('div.fgpic', { 'aria-hidden': 'true', html: PIC[s]() }), h('ul', NEWS(s).map(t => h('li', t))), h('p.fggoal', h('b', 'Your goal: '), GOAL(s))],
+      [['fgGo', f.open ? 'Back to the game' : s === 1 ? 'Start' : 'Go on', 0, go], ['fgSkip', s > LASTS ? 'I know this: play the full game' : 'I know this: skip stage ' + s, 1, skip]]);
+  }
+  function endCard() {
+    const s = f.stage; snd('round');
+    const d = at(s), met = s === 1 ? d && !d.boom && d.vp > 0 : s === 2 ? bought(1).length : me().droplet || f.n.fill;
+    card('.end', 'Stage ' + s + ' done' + (met ? ': goal reached' : ''), [h('ul', did(s).map(t => h('li', t))), h('p.fgbig', verdict()), h('p', 'Next: ', h('b', 'Stage ' + (s + 1) + ' of ' + N + ': ' + NAME[s + 1]))], [['fgNext', 'Go on', 0, () => { to(s + 1); keep(); render(); openCard(); }]]);
+  }
+  function verdict() { const a = me().vp, b = riv().vp, n = riv().name; return a === b ? 'Level at ' + pts(a) + '.' : a > b ? 'You lead ' + a + ' to ' + b + '.' : n + ' leads ' + b + ' to ' + a + '.' + (D.ratTails(a, b) ? ' Being behind gives you a head start tomorrow.' : ''); }
+  const at = s => stgData(me(), { round: s }), DIET = { vp1: '1 point', vp2: '2 points', ruby: '1 ruby', drop: '1 step for your droplet', orange: 'a Marrow chip' };
+  function did(s) {   // what happened, with my numbers
+    const d = at(s), o = [], yes = s > 1 ? at(s - 1) : null, n = f && f.stage === s ? f.n : {}; if (!d) return ['the day is over.'];
+    if (d.boom) o.push('Your pot exploded. You took the ' + (d.mode === 'vp' ? pts(d.vp) + ', so no shop.' : plural(d.coins, 'coin') + ', so no points.'));
+    else o.push('You stopped on space ' + d.coins + ': ' + nameList([pts(d.vp), plural(d.coins, 'coin')].concat(D.RUBY[d.sp] ? '1 ruby' : [])) + '.');
+    if (d.die.length) o.push('Best safe pot of the day: the bonus die gave you ' + d.die.map(x => DIET[x]).join(' and ') + '.');
+    if (s === 2) { const b = bought(1), got = b.filter(k => d.pot.indexOf(k) >= 0); o.push(!b.length ? 'You bought no chip last night.' : 'You bought ' + nameList(b.map(low)) + (got.length ? ' and drew ' + (got.length > 1 ? 'both' : b.length > 1 ? 'one of them' : 'it') + ' today.' : '. Not drawn today, but still in your bag.')); }
+    if (s === 3) o.push(me().droplet ? 'Your droplet is on space ' + me().droplet + ': every pot starts there.' : n.fill ? '2 rubies filled your flask again.' : 'You kept your rubies: 2 are worth 1 point at the end.', n.flask ? 'The flask put a white chip back.' : 'You did not use the flask.');
+    if (yes) o.push('Yesterday you reached space ' + yes.coins + ', today ' + d.coins + '.');
+    return o;
+  }
+
+  // ---------- the one line: a rule when it first matters, with the thing itself ringed ----------
+  function due() {
+    if (!on() || UI.rsOpen || G.phase !== 'brew') return null; const p = me(), s = f.stage; if (p.st !== 'draw' || p.lock || p.q || focusSeat() !== 0) return null;
+    const n = p.pot.length, last = p.pot[n - 1], ws = CF.whiteSum(p), lim = CF.limitOf(G, p), sp = CF.spaceOf(p), r = CF.risk(G, 0), once = (k, t, el, lit) => f.told[k] ? null : { k, t, el, lit }, bag = '#acts .bagb', stop = '#acts .stopb', fl = mvOf(0, 'flask');
+    const from = n > 1 ? p.pot[n - 2].pos : Math.max(p.droplet, p.rat), key = last ? last.c + last.v : '';
+    if (G.round === N) return !n ? { t: 'Last day! Draw a chip. ' + riv().name + ' draws at the same time.', el: bag } : { t: 'Stop pays ' + pts(D.VP[sp]) + ', ' + Math.floor(D.COINS[sp] / D.endCoinsPerVp) + ' more for ' + plural(D.COINS[sp], 'coin') + (D.RUBY[sp] && G.fcard === 'glint' ? ', 2 for the ruby space.' : '.') };
+    return (s === 1 && !n ? { t: 'Tap the bag to draw your first chip.', el: bag } : null)
+      || (s === 1 && n === 1 ? { t: 'A ' + last.v + ' moves ' + plural(last.v, 'space') + '. The gold ring after it pays.', el: bag } : null)
+      || (s === 2 && n && bought(1).indexOf(key) >= 0 ? once('new', 'Your new ' + low(key) + ' moved you ' + plural(last.pos - from, 'space') + '.', null) : null)
+      || (s === 3 && !n && p.droplet ? once('drop', 'Your pot now starts on space ' + p.droplet + '. Draw.', bag) : null)
+      || (f.n.flask && !p.flask ? once('empty', 'The flask is empty now. ' + (G.fcard === 'spring' ? 'Today’s card fills it tonight.' : '2 rubies fill it again.'), null) : null)
+      || (s >= 3 && fl && ws >= lim - 2 && r.boom ? once('flask', 'Whites ' + ws + ' of ' + lim + '. The flask puts this one back.', '#acts .flb') : null)
+      || (n >= 3 && last.c === 'W' ? once('white', 'White chips add up. Over 7: boom, and only points or coins.', null, '#acts .mcells') : null)
+      || (n && D.VP[sp] ? once('space', 'The gold ring pays ' + pts(D.VP[sp]) + ' and ' + plural(D.COINS[sp], 'coin') + ' if you stop.', null, stop) : null)
+      || (n && D.RUBY[sp] && ws >= lim - 1 ? once('stop', 'A ruby space, and nearly at 7. Stop here?', stop) : null)
+      || (n ? { t: r.boom ? r.boom + ' of ' + plural(r.n, 'chip') + ' would explode the pot. Draw or stop?' : 'No chip can explode the pot yet. Draw.' } : null);
+  }
+  function point() {   // one ring, on the thing the line talks about; the cards and the day's count have none
+    $$('.fgpoint,.fglit').forEach(e => e.classList.remove('fgpoint', 'fglit')); if (!on() || $('#goalcard')) return; let d = due(); f.now = d && d.k; if (UI.instrNote) d = null;
+    if (!d && UI.rsOpen) d = shopLine() || dropLine(); if (!d) return; const e = d.el && $(d.el); if (e && !e.disabled) e.classList.add('fgpoint'); if (d.lit) $$(d.lit).forEach(x => x.classList.add('fglit'));
+  }
+  const dropLine = () => me().q && me().q.h === 'ruby' && f.stage >= 3 && f.stage < N && !me().droplet && !rubyPick(me()).drop ? { t: '2 rubies move your droplet 1 space, for good. Tap the lit space.', el: '#rs .rtg:not(.here)' } : null;   // no shop tonight: the rubies alone
+  function shopLine() {   // the order line of the stalls, until I touch a chip or a ruby button
+    const q = me().q; if (!on() || !q || q.h !== 'shop' || q.d.one || q.d.extra || UI.shopPick || UI.shopInfo || (UI.shopSel || []).length || UI.noBuyWarn === G.round) return null;
+    if (f.stage === 3 && UI.rubyShown) return { t: '2 rubies move your droplet for good. Tap it.', sub: 'Or refill the flask. Then buy chips with your ' + q.d.coins + ' coins.', el: '#rs .rbt.rdrop' };
+    if (f.stage === N) return { t: 'Last shop: ' + q.d.coins + ' coins, up to two colours.', sub: 'Rubies you keep: 2 are 1 point tomorrow.' };
+    return { t: 'You have ' + q.d.coins + ' coins. Tap a chip.', sub: 'Up to two, in different colours. They go into your bag.', el: '#rs .tok.sug' };
+  }
+
+  // ---------- the end: every row of points explained ----------
+  const ROWS = [['Your pots', 'the points of the space where a pot stopped', /^the scoring space$/], ['Bonus die', 'for the best safe pot of a day', /^bonus die$/], ['Last coins', '5 coins of the last day are 1 point', /coins = 1 point/], ['Last rubies', '2 rubies you kept are 1 point', /rubies at 2 to 1/], ['Cards and chips', 'gifts of fortune cards and chip powers', null]];
+  function sources(p) {
+    const re = new RegExp('^' + p.name + ' scores (\\d+) points? \\((.*)\\)\\.$'), out = [0, 0, 0, 0, 0];
+    G.log.forEach(l => { const m = re.exec(l.t); if (m) { const i = ROWS.findIndex(r => r[2] && r[2].test(m[2])); if (i >= 0) out[i] += +m[1]; } }); out[4] = p.vp - out[0] - out[1] - out[2] - out[3]; return out;
+  }
+  function final() {
+    const body = $('#rs .rsbody'), foot = $('#rs .rsfoot'); if (!body || !foot) return; const a = sources(me()), b = sources(riv()), win = body.querySelector('.win');
+    body.innerHTML = ''; if (win) body.appendChild(win);
+    body.appendChild(h('p.fgbig', G.winners.length > 1 ? 'A shared win at ' + pts(me().vp) + '.' : me().vp === riv().vp ? 'Level at ' + pts(me().vp) + ': the last pot that went further wins.' : Math.max(me().vp, riv().vp) + ' to ' + Math.min(me().vp, riv().vp) + ': most points after the last day wins.'));
+    body.appendChild(h('table.fin-tab.fgtab', h('tr', h('th', 'Where the points came from'), h('th', 'You'), h('th', riv().name)), ROWS.map((r, i) => a[i] || b[i] || i < 4 ? h('tr', h('td', h('b', r[0]), h('small', r[1])), h('td', a[i]), h('td', b[i])) : null), h('tr.w', h('td', h('b', 'Total')), h('td', h('b', me().vp)), h('td', h('b', riv().vp)))));
+    body.appendChild(h('div.fgfull', h('b', 'The full game'), h('p', '9 days instead of 4: eight shops to build your bag. Before day 6 everyone gets one more white chip.')));
+    foot.innerHTML = ''; foot.appendChild(h('div.cbtns', { style: 'display:flex;gap:8px;flex-wrap:wrap' }, h('button.btn.go', { 'data-fg': 'full', type: 'button' }, 'Play the full game'), h('button.btn.alt', { 'data-fg': 'start', type: 'button' }, 'First game again'), h('button.btn.alt', { 'data-a': 'menu', type: 'button' }, 'Menu')));
+  }
+
+  // ---------- title button ----------
+  function titleBtn() { const s = saved(); return h('button.tbtn.fgt' + (done() && !s || hasSave() ? '' : '.go'), { 'data-fg': s ? 'resume' : 'start', type: 'button' }, h('b', 'First game: learn in ' + N + ' stages'), h('span', s ? 'go on at stage ' + s.f.stage + ': ' + NAME[s.f.stage] : 'one real game of 4 days, about 8 minutes')); }
+
+  // ---------- where the page asks ----------
+  const wrap = (fn, mine) => function () { return on() ? mine.call(this, fn, arguments) : fn.apply(this, arguments); };
+  save = wrap(save, () => keep()); clearSave = wrap(clearSave, () => keep());
+  tutFix = wrap(tutFix, () => deal());
+  hlpAfter = wrap(hlpAfter, () => { hlpInit(); if (typeof GXH !== 'undefined') GXH.phase(null); });   // the stages speak, the first-time bubbles do not; the bulb still answers
+  bfGhostTarget = wrap(bfGhostTarget, () => f.open && f.stage === 1 && !me().pot.length && !UI.rsOpen && !$('#goalcard') && !BF.pulling && me().st === 'draw' ? $('#acts .bagb:not(.off)') : null);
+  commit = wrap(commit, (fn, a) => {
+    const m = a[1]; if (a[0] !== 0) return fn.apply(null, a);
+    const was = JSON.stringify({ G, f }), before = f; hist.push(was); if (f.now) f.told[f.now] = 1; if (m.t === 'flask') f.n.flask = 1; if (m.t === 'ruby' && m.flask) f.n.fill = 1;
+    const ok = fn.apply(null, a); if (!ok && f === before) hist.pop(); return ok;
+  });
+  instrInfo = wrap(instrInfo, (fn, a) => { const i = fn.apply(null, a), d = i && !i.rival && due(); return d ? { who: 'YOUR TURN', text: d.t } : i; });
+  brewDeck = wrap(brewDeck, (fn, a) => { const d = fn.apply(null, a); let x = d.querySelector('.bextra'); if (!x) d.appendChild(x = h('div.bextra')); x.appendChild(undoBtn()); return d; });
+  watchDeck = wrap(watchDeck, (fn, a) => { const d = fn.apply(null, a); d.appendChild(h('div.bextra', undoBtn())); return d; });
+  marketEl = wrap(marketEl, (fn, a) => { const w = fn.apply(null, a), l = shopLine(); if (l) { const o = w.querySelector('.sord'), s = w.querySelector('.sdesc'); if (o) o.textContent = l.t; if (s) s.textContent = l.sub; } return w; });
+  rubyBoard = wrap(rubyBoard, (fn, a) => { const w = fn.apply(null, a), l = dropLine(), t = w.querySelector('.rhelp'); if (l && t) t.textContent = l.t; return w; });
+  stgScreen = wrap(stgScreen, (fn, a) => { const r = fn.apply(null, a), o = r.box.querySelector('.dord'); if (o) { o.textContent = 'Your pot exploded: points or coins, never both.'; o.after(undoBtn()); } const d = G.phase === 'over' && r.box.querySelector('.drace'); if (d) d.appendChild(h('p.fgkept', 'Then the rubies you kept: every 2 are 1 more point.')); return r; });
+  renderBar = wrap(renderBar, (fn, a) => {
+    fn.apply(null, a); const b = $('#barstat'); if (!b) return; const p = me(); b.innerHTML = '';
+    b.append(h('button.fgst', { 'data-fg': 'card', type: 'button', 'aria-label': 'Stage ' + f.stage + ' of ' + N + ': ' + NAME[f.stage] + '. Tap to read it again' }, 'Stage ' + f.stage + ' of ' + N + ': ' + NAME[f.stage]),
+      h('span.fgd', { 'data-fg': 'what' }, 'Day ' + G.round + ' of ' + LASTD(), h('span', { html: ico('vp', 17) }), h('b', p.vp), h('span.fgr', h('span', { html: ico('ruby', 16) }), h('b', p.rubies))));
+  });
+  render = wrap(render, (fn, a) => { fn.apply(null, a); point(); tick(); });
+  renderReport = wrap(renderReport, (fn, a) => { fn.apply(null, a); point(); tick(); });
+  showFinal = wrap(showFinal, (fn, a) => { fn.apply(null, a); keep(); final(); });
+  const ss = showStart; showStart = function () { if (on()) { keep(); leave(); UI.started = false; UI.mode = 'vs'; UI.seq++; } return ss.apply(this, arguments); };
+  const ng = newGame; newGame = function () { if (f) leave(); return ng.apply(this, arguments); };
+  const ls = loadSave; loadSave = function () { if (f) { keep(); leave(); UI.mode = 'vs'; } return ls.apply(this, arguments); };
+  document.addEventListener('click', ev => {
+    const t = ev.target.closest && ev.target.closest('[data-fg]');
+    if (t && t !== document.body) switch (t.dataset.fg) {
+      case 'start': return start();
+      case 'resume': return resume();
+      case 'full': return full();
+      case 'undo': return undo();
+      case 'card': if (on() && !BF.pulling && !STG.run && Date.now() >= BF.fxUntil && G.phase !== 'over') openCard(); return;
+      case 'what': return say(f.stage < 3 ? 'Star: your points. Red: your rubies, stage 3 explains them.' : 'Star: your points. 2 rubies: a droplet step or a full flask.');
+    }
+    if (!on() || !ev.target.closest) return; const x = ev.target.closest('#me .st,.meter');
+    if (x && !ev.target.closest('.flb')) return say(x.matches('.meter') ? 'White chips in your pot. More than 7 and it explodes.' : x.title + '.');
+    if (ev.target.closest('.brow') && !ev.target.closest('button') && me().st === 'draw' && !me().pot.length) say('Draw one chip first. Then you may stop.');   // a disabled Stop lets the touch through (stages.css)
+  });
+  return { start, resume, full, titleBtn, saved, done, on, sources, get f() { return f; } };
+})();
 
 </script>
 <script>
@@ -13607,7 +13845,7 @@ const PAGES=()=>[
   ['row',()=>avHTML(0,56),'Against the computer','2 to '+(x2()?5:4)+' makers. Rivals are easy, normal or hard.'],
   ['row',()=>avHTML(1,56),'Friends','Hot-seat passes one device. Online, each uses their own.'],
   ['row',()=>avHTML(2,56),'Journey','20 stops, one new thing at each.'],
-  ['line','Tap a rival’s small cauldron to watch it. The lightbulb gives a hint. Lessons are in the menu.']]},
+  ['line','Tap a rival’s small cauldron to watch it. The lightbulb gives a hint. “Practise one rule” is in the menu.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','The rules follow a published push-your-luck bag game. Names, card text and art are ours.'],
   ['line','One face of the bonus die is our guess: a second face with 1 point.'],

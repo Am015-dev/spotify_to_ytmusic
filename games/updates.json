@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "cauldron-fair",
+  "title": "Learn it in four stages",
+  "items": [
+   "The nine missing cards of the second book of fortune are in: 20 of 20",
+   "The second side of the rack can be chosen, with points to buy in the shop",
+   "One green book corrected",
+   "The first game is now one real game of four days, in four visible stages.",
+   "Coins and points are explained beside the pot, and the flask says what it undoes."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "thornbound",
   "title": "One total, clearly shown",
   "items": [
@@ -347,17 +360,6 @@
    "All ten circuits are now real landscapes: mountains, harbour, desert, dunes, vineyards and more.",
    "Tunnels, a bridge, rain, and a finish with a cheering crowd.",
    "Weak devices keep the drawn table."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "cauldron-fair",
-  "title": "All fortune cards are in",
-  "items": [
-   "The nine missing cards of the second book of fortune are in: 20 of 20",
-   "The second side of the rack can be chosen, with points to buy in the shop",
-   "One green book corrected"
   ],
   "check": ""
  },
