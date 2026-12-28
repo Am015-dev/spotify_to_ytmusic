@@ -648,6 +648,7 @@ html:not(.ph) .band{font-size:max(16px,1.3em);padding:1.4em .5em .5em}
 .b3 .note~.new{top:calc(.35em + max(11px,.6em)*1.2 + .5em)}
 html.ph .band{font-size:16px}
 html.ph .b3 .upd,html.ph .b3 .new,html.ph .b3 .note{font-size:11px;width:auto;height:auto;max-width:none}
+.bt{font-style:inherit;font-weight:inherit}@media(max-width:620px){.bt{font-size:calc(1em*var(--f))}}   /* a long one-word name fits its small box on the phone */
 </style>
 </head>
 <body>
@@ -707,6 +708,10 @@ const GAMES=[
    blurb:'An evening of flicked wood at the mountain inn. Slide your disc, pull back and let go: land it in the hole for 20, or knock the other side off the board. Play the computer one against one or in pairs, or light the road in a journey of ten evenings.',
    stats:[['2 or 4','players'],['15','minutes'],['6+','ages'],['10','evenings']],
    chips:['Preview','Vs computer','Guided first game','Journey','Flicking']},
+  {id:'whisperwood',cover:'covers/whisperwood.jpg',name:'Whisperwood',src:'whisperwood/index.html',ribbon:'One hex, one secret clue each',isNew:true,
+   blurb:'A shy creature hides on one hex of the wood, and every keeper knows one true clue. Ask, listen, cross out what cannot be, and search before the others do. A new wood every day, and a journey through a year of twelve woods.',
+   stats:[['2–5','players'],['20','minutes'],['10+','ages'],['12','woods']],
+   chips:['Preview','Vs computer','Guided first game','Journey','Daily wood','Deduction']},
   {id:'crown',cover:'covers/crown.jpg',name:'Crown City Smash',src:'crown-city-smash/index.html',ribbon:'Dice brawl',
    blurb:'Giant monsters roll dice to stomp, heal, charge up and buy power cards. Hold the city for stars and try to be the last monster standing, or the first to 20 stars.',
    stats:[['2–6','players'],['30','minutes'],['8+','ages'],['3D','table']],
@@ -845,11 +850,11 @@ const GAMES=[
    chips:['4 circuits + mirror','4 weathers','Crash cam & wrecks','Baustelle smash','6-event career','Zone survival','Arena · 3 lives','Demolition derby','Crash Junction','Aftertouch','Ghost duel','Daily challenge','Traffic & near misses','Takedowns','Gamepad & touch','Settings']}
 ];
 /* box look: colour and size (em) per game; deterministic */
-const LOOK={fireside:{c:'#2f5a3c',W:13.0,H:10.8,D:3.0},hoardbreakers:{c:'#5a2f7a',W:11.4,H:10.2,D:2.8},vale:{c:'#3f6b8a',W:11.4,H:10.2,D:2.8},tessera:{c:'#a0522d',W:13.4,H:11.0,D:3.0},onyx:{c:'#2a2a3a',W:12.8,H:10.8,D:3.0},meadowfold:{c:'#6a9a4a',W:13.4,H:11.0,D:3.0},gloamwar:{c:'#4a2a2a',W:14.0,H:11.4,D:3.2},wildhaven:{c:'#3f6e3a',W:13.6,H:11.0,D:3.0},eternal:{c:'#5a3a1e',W:13.0,H:10.8,D:3.0},vinegrave:{c:'#6b2a3c',W:12.6,H:10.6,D:2.8},stitchwise:{c:'#a0527a',W:12.6,H:10.4,D:2.8},perch:{c:'#5b6b57',W:13.4,H:11.0,D:3.0},wildmark:{c:'#4a7a45',W:13.8,H:11.2,D:3.0},ochre:{c:'#b5502c',W:13.6,H:11.0,D:3.0},wickdeep:{c:'#4a3320',W:13.6,H:11.4,D:3.2},crown:{c:'#8c3f5e',W:14.6,H:11.8,D:3.4},nebula:{c:'#3c3a78',W:13.4,H:11.6,D:3.0},doorkick:{c:'#b5622a',W:13.8,H:11.0,D:3.6},shipwreck:{c:'#4f7a58',W:14.4,H:11.2,D:3.4},sands:{c:'#b8683c',W:13.6,H:11.6,D:3.0},
+const LOOK={fireside:{c:'#2f5a3c',W:13.0,H:10.8,D:3.0},whisperwood:{c:'#4b3a6e',W:13.0,H:10.8,D:3.0},hoardbreakers:{c:'#5a2f7a',W:11.4,H:10.2,D:2.8},vale:{c:'#3f6b8a',W:11.4,H:10.2,D:2.8},tessera:{c:'#a0522d',W:13.4,H:11.0,D:3.0},onyx:{c:'#2a2a3a',W:12.8,H:10.8,D:3.0},meadowfold:{c:'#6a9a4a',W:13.4,H:11.0,D:3.0},gloamwar:{c:'#4a2a2a',W:14.0,H:11.4,D:3.2},wildhaven:{c:'#3f6e3a',W:13.6,H:11.0,D:3.0},eternal:{c:'#5a3a1e',W:13.0,H:10.8,D:3.0},vinegrave:{c:'#6b2a3c',W:12.6,H:10.6,D:2.8},stitchwise:{c:'#a0527a',W:12.6,H:10.4,D:2.8},perch:{c:'#5b6b57',W:13.4,H:11.0,D:3.0},wildmark:{c:'#4a7a45',W:13.8,H:11.2,D:3.0},ochre:{c:'#b5502c',W:13.6,H:11.0,D:3.0},wickdeep:{c:'#4a3320',W:13.6,H:11.4,D:3.2},crown:{c:'#8c3f5e',W:14.6,H:11.8,D:3.4},nebula:{c:'#3c3a78',W:13.4,H:11.6,D:3.0},doorkick:{c:'#b5622a',W:13.8,H:11.0,D:3.6},shipwreck:{c:'#4f7a58',W:14.4,H:11.2,D:3.4},sands:{c:'#b8683c',W:13.6,H:11.6,D:3.0},
  sunglaze:{c:'#2a5fa8',W:14.4,H:11.4,D:3.4},rampart:{c:'#7a8a3c',W:13.6,H:11.0,D:3.0},shortfuse:{c:'#c9372c',W:14.2,H:10.8,D:3.0},tidewake:{c:'#2f6b66',W:14.6,H:11.2,D:2.8},hollowbough:{c:'#7a5a2c',W:14.4,H:11.8,D:3.2},
  thornbound:{c:'#3b2a4f',W:14.0,H:11.8,D:3.4},kaiten:{c:'#c2502e',W:13.2,H:10.6,D:3.0},lantern:{c:'#c99a2e',W:13.8,H:11.4,D:3.2},cauldron:{c:'#2e9c8f',W:14.2,H:11.0,D:3.4},approach:{c:'#7aa0c4',W:12.8,H:10.6,D:2.6},mainhattan:{c:'#6a1f6e',W:13.4,H:10.8,D:2.8},overdrive:{c:'#4a3f9a',W:14.4,H:11.4,D:3.4},redline:{c:'#2b4f8a',W:11.4,H:10.0,D:2.6},emberclimb:{c:'#8a3a22',W:11.2,H:10.2,D:2.6},twinthrones:{c:'#2f7a80',W:11.2,H:10.0,D:2.6}};
 /* board games only; video games (kind:'video') live on the TV */
-const BAYS=[['fireside','crown','nebula',['doorkick','spine'],'shipwreck','sands','redline'],['sunglaze','rampart',['shortfuse','tidewake'],'hollowbough','emberclimb'],['thornbound','kaiten',['lantern','spine'],'cauldron','approach','twinthrones'],['vinegrave','stitchwise','perch','wildmark','ochre',['wickdeep','hoardbreakers']],['tessera','onyx','meadowfold',['gloamwar','vale'],'eternal','wildhaven']];
+const BAYS=[['fireside','whisperwood','crown','nebula',['doorkick','spine'],'shipwreck','sands','redline'],['sunglaze','rampart',['shortfuse','tidewake'],'hollowbough','emberclimb'],['thornbound','kaiten',['lantern','spine'],'cauldron','approach','twinthrones'],['vinegrave','stitchwise','perch','wildmark','ochre',['wickdeep','hoardbreakers']],['tessera','onyx','meadowfold',['gloamwar','vale'],'eternal','wildhaven']];
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const $=(s,r=document)=>r.querySelector(s);
 const root=document.documentElement;
@@ -1131,7 +1136,7 @@ function buildBox(g,dims){
   const w=wearOf(getPlays()[g.id]|0);
   const b=document.createElement('span');b.className='b3';b.dataset.wear=w;
   b.style.cssText=`--W:${W};--H:${H};--D:${D};--c:${L.c}`;
-  b.innerHTML=`<span class="f front"><img src="${g.cover}" alt="" loading="lazy" decoding="async" draggable="false"><i class="wearov"></i><span class="band">${esc(t)}</span>${isPrev(g)?`<span class="note">${ST_LABEL[stOf(g).k]}</span>`:''}${g.isNew?'<span class="new">New!</span>':''}${unchk(g.id)?'<span class="upd">Updated</span>':''}</span><span class="f left"><b style="font-size:${fs}em">${esc(t)}</b></span><span class="f right"></span><span class="f top"></span><span class="f bot"><b>${esc(t)}</b></span>`;
+  b.innerHTML=`<span class="f front"><img src="${g.cover}" alt="" loading="lazy" decoding="async" draggable="false"><i class="wearov"></i><span class="band"><i class="bt" style="--f:${Math.min(1,8.7/Math.max(1,...t.split(/\s+/).map(w=>w.length))).toFixed(2)}">${esc(t)}</i></span>${isPrev(g)?`<span class="note">${ST_LABEL[stOf(g).k]}</span>`:''}${g.isNew?'<span class="new">New!</span>':''}${unchk(g.id)?'<span class="upd">Updated</span>':''}</span><span class="f left"><b style="font-size:${fs}em">${esc(t)}</b></span><span class="f right"></span><span class="f top"></span><span class="f bot"><b>${esc(t)}</b></span>`;
   return b}
 function boxBtn(g,pose,dims,tw){
   const L=LOOK[g.id],[W,H,D]=dims||[L.W,L.H,L.D];
@@ -1230,7 +1235,7 @@ function renderCoffee(ph){
   else{h+=`<div class="welcome"><h2>Pick a box from the shelf</h2><p>Look it over, turn it around, then lift the lid.</p></div>`+dieHtml(4,10,13,-10)+dieHtml(2,13.4,14.2,20)+`<i class="mee" style="left:52em;top:12.6em">${ART.mee('#d94a3a')}</i><i class="mee" style="left:55.4em;top:13.8em">${ART.mee('#3a7bd9')}</i>`}
   c.innerHTML=h}
 /* ---------- your games: saved games, statistics and achievements (the games write gns-* keys through the shared kit) ---------- */
-const SAVEKEYS={fireside:['fireside-rings-game-v1'],crown:['ccs_save2'],nebula:['na_save'],doorkick:['dkd_save2'],shipwreck:['swi_save1'],sands:['soq_save1'],sunglaze:['sgz_save1'],rampart:['rv_save1'],shortfuse:['shortfuse_save1'],tidewake:['tidewake_save1'],hollowbough:['hb_save1'],thornbound:['tb_save'],kaiten:['kk_save']};
+const SAVEKEYS={fireside:['fireside-rings-game-v1'],whisperwood:['whisperwood-1','whisperwood-first'],crown:['ccs_save2'],nebula:['na_save'],doorkick:['dkd_save2'],shipwreck:['swi_save1'],sands:['soq_save1'],sunglaze:['sgz_save1'],rampart:['rv_save1'],shortfuse:['shortfuse_save1'],tidewake:['tidewake_save1'],hollowbough:['hb_save1'],thornbound:['tb_save'],kaiten:['kk_save']};
 function savedGames(){const kit=jget('gns-saves');return GAMES.filter(g=>kit[g.id]||(SAVEKEYS[g.id]||[]).some(k=>store.get(k)))}
 function renderCont(){const r=$('#controw');if(!r)return;closeCpop(false);let L=savedGames();r.hidden=!L.length;
   if(!L.length){r.innerHTML='';return}

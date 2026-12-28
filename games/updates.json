@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "whisperwood",
+  "title": "New on the shelf: Whisperwood",
+  "items": [
+   "One creature, one hiding place, and every keeper knows one clue. Ask, think and search before the others do.",
+   "A first game in 4 stages teaches how to read a yes and a no.",
+   "A year in the wood: a story of twelve woods, and a new wood every day."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "crown-city-smash",
   "title": "First game in four stages",
   "items": [

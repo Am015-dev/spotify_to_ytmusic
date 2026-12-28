@@ -1,0 +1,11 @@
+{
+"phone": {
+"look": [],
+"axe": [],
+"axe_pages": [
+"menu-phone.json",
+"ww-first-cube-phone.json",
+"ww-notebook-phone.json"
+]
+}
+}

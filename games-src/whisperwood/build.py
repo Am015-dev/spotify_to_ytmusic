@@ -11,7 +11,7 @@ wood = '\n;\n'.join(['!' + three[three.index('),') + 2:], rd(os.path.join(S, 'wo
 M = os.path.join(SP, '..', 'games', 'whisperwood', 'models'); os.makedirs(M, exist_ok=True)
 open(os.path.join(M, 'wood3d.js'), 'w', encoding='utf-8').write(wood)
 menu = 'const GXM={' + re.search(r'^  menuList\(.*?return m\}(?=,$)', rd(SH('shell.js')), re.S | re.M).group(0) + '};'   # the shared short menu alone
-JS = ['const WW_TILES = ' + json.dumps(json.loads(rd(os.path.join(D, 'content', 'tiles.json'))), separators=(',', ':')) + ';', menu]
+JS = [rd(SH('gx-scenario.js')), rd(os.path.join(S, 'scn.js')), 'const WW_TILES = ' + json.dumps(json.loads(rd(os.path.join(D, 'content', 'tiles.json'))), separators=(',', ':')) + ';', menu]
 JS += [rd(os.path.join(D, f)) for f in ('puzzle.js', 'engine.js', 'ai.js', 'guide.js')]
 JS += [rd(os.path.join(S, f)) for f in ('signs.js', 'faces.js', 'flat.js', 'board.js', 'notes.js', 'sound.js', 'table.js')]
 two = lambda f: json.dumps(json.loads(rd(os.path.join(D, f))), separators=(',', ':'), ensure_ascii=False)

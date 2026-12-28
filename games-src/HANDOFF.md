@@ -4,6 +4,15 @@
 
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
+## 28 Dec 02:55 UTC (replaces 27 Dec 15:20)
+- Live and checked (md5 of page = `games/<slug>/index.html`): all board games on the shelf; the staged first games that the audit of 27 Dec (`REVIEWS/first-games-27dec/REPORT.md`) asked for are in; new: fireside-rings (01:54), whisperwood (02:47). Films "Watch how to play" on wildhaven and gloamwar (`shell/gx-film.js`).
+- In work: clockwork-cadets step 3 (first game, journey, partners that leave the winning deed to the player), then step 4 (brief `briefs/new-games.md`), then publish, then the shelf entry (see the two "Shelf:" commits: entry, LOOK, BAYS, SAVEKEYS; only after the page is live).
+- A new game needs `src/scn.js` with at least two scenes, else the deploy refuses it (whisperwood, 02:37).
+- True content list: `COMPLETE.md` (28 Dec). Needs photos from the owner: gloamwar towers and catapults, wildmark 6 cards, tidewake 2 tiles, wickdeep 2 adventures.
+- Owner decided 28 Dec: meadowfold and short-fuse published. Not answered: own map tiles in whisperwood (ours are in, `content/tiles.json` exchangeable).
+- Unconfirmed on a real phone: films, 3D speed, the pull in fireside-rings.
+- Owner's rule: only printed content may be playable, wording and pictures ours; what is not found is off and named on the boxes page. Mod files, scans and downloads stay outside the repo.
+
 ## 27 Dec 15:20 UTC (replaces 11:35)
 - Owner's rule: only printed content may be playable, wording and pictures ours; what is not found is off and named on the boxes page. Story modes keep our own goals.
 - Owner 27 Dec: likes the three.js looks of redline-rally and hoardbreakers ("I like the current 3js implemented"): 3D becomes their normal look, flat only as fallback. Next trial: final-approach (cockpit view). Brief: 3D files are lazy, in `games/<slug>/models/`, written by the game's build.py; drawing only, never the rules.
