@@ -5,8 +5,8 @@ from food import TAU, sm
 from kit import Kit, noise, fbm, lin
 R, H, LEG = .64, .60, .30   # radius, thickness, legs
 WHO = ['blueberry', 'matcha', 'strawberry', 'honey', 'plum', 'cocoa', 'cream']
-C = dict(blueberry=('#8fa8f2', '#c4a07e', '#7a4a32', '#17258a', '#2443a8', '#ffcf3a'), matcha=('#b4d64e', '#b0ac44', '#7a5a1c', '#f7efe0', '#4f8a24', '#e2572f'), strawberry=('#ff93a0', '#f09a78', '#ac5430', '#c00f22', '#c0203c', '#fff3e6'),
-         honey=('#ffe27a', '#efb044', '#a55a14', '#f5a800', '#b06a00', '#2b8f88'), plum=('#bd86ee', '#c69a84', '#7c4836', '#54146c', '#6a2a9a', '#f0a83a'), cocoa=('#7a4a2c', '#5a3018', '#381a0c', '#2a1006', '#3f1f10', '#e8a0b8'), cream=('#f7dfa6', '#e8b65c', '#c07e28', '#b8590c', '#a06a26', '#4c74c8'))
+C = dict(blueberry=('#8fa8f2', '#7f92e6', '#5557a8', '#17258a', '#2443a8', '#ffcf3a'), matcha=('#b4d64e', '#a4c23c', '#667f1c', '#f7efe0', '#4f8a24', '#e2572f'), strawberry=('#ff93a0', '#ff8d88', '#c8483e', '#c00f22', '#c0203c', '#fff3e6'),
+         honey=('#ffe27a', '#ffc840', '#cb7812', '#f5a800', '#b06a00', '#2b8f88'), plum=('#bd86ee', '#ab72d8', '#6c3892', '#54146c', '#6a2a9a', '#f0a83a'), cocoa=('#7a4a2c', '#5a3018', '#381a0c', '#2a1006', '#3f1f10', '#e8a0b8'), cream=('#f7dfa6', '#e8b65c', '#c07e28', '#b8590c', '#a06a26', '#4c74c8'))
 PR = np.array([(0, .5), (.45, .5), (.70, .49), (.88, .45), (.965, .33), (1, .12), (1, -.12), (.965, -.33), (.88, -.45), (.70, -.49), (.45, -.5), (0, -.5)])
 _t = np.r_[0, np.cumsum(np.hypot(*np.diff(PR, axis=0).T))]; _t /= _t[-1]
 def prof(s): s = np.asarray(s, float); a = np.stack([sum(np.interp(np.clip(s + d, 0, 1), _t, PR[:, i]) for d in (-.03, -.015, 0, .015, .03)) / 5 for i in (0, 1)], -1); a[..., 0] = np.where(s <= 0, 0, np.where(s >= 1, 0, a[..., 0])); return a
@@ -81,7 +81,7 @@ def limb(k, who, pts, r=.052, hand=True, thumb=1):
 def shoe(k, who, x, y, z, yaw=0, pitch=0):
     A = kit.mat4((x, y, z), (pitch, yaw, 0)); v, f = kit._ico(4); q = v.copy(); q[:, 1] = np.where(q[:, 1] < 0, q[:, 1] * .55, q[:, 1] * (1 - .30 * sm(v[:, 2], 0, 1))); k.raw(q * (.105, .10, .165) + (0, .065, .05), f, F.soft(C[who][5], .15, .30, .5, .02), A); v2 = np.sign(v) * np.abs(v) ** .6; k.raw(v2 * (.100, .022, .150) + (0, .018, .05), f, F.soft('#f7efe0', .1, .5), A)
 def make(who, pose):
-    i = WHO.index(who); seed = i * 1.7 + .4; wa = i > 4; root = kit.empty(); up = pose in ('stand', 'run1', 'run2', 'up'); k = Kit(); lean = dict(run1=-.10, run2=-.10).get(pose, 0)
+    i = WHO.index(who); seed = i * 1.7 + .4; wa = i > 4; root = kit.empty(); up = pose in ('stand', 'run1', 'run2', 'up', 'face'); k = Kit(); lean = dict(run1=-.10, run2=-.10).get(pose, 0)
     if up:
         cy = LEG + R * .93; T = kit.mat4((0, cy, 0), (math.pi / 2 - .36, 0, 0)) ; T = kit.mat4((0, 0, 0), (0, dict(run1=.42, run2=.42).get(pose, .0), 0)) @ kit.mat4((0, 0, 0), (0, 0, lean)) @ T; J = kit.empty((0, 0, 0), root); J.matrix_local = T; body(who, J, 0, seed); g = Kit(); h = H / 2
         if not wa: cover(g, who, seed, True)
@@ -89,6 +89,7 @@ def make(who, pose):
         ey = [(-.185, h + .07, -.13), (.185, h + .07, -.13)]; E = Kit(); eyes(E, who, [(x, -z, y) for x, y, z in ey], .175, dict(stand=(0, -.10), up=(0, .18)).get(pose, (.38, -.05)), dict(stand=.22, up=0).get(pose, .0)); V = np.concatenate(E.v)
         for mi, mm in enumerate(E.mats): g.raw(np.c_[V[:, 0], V[:, 2], -V[:, 1]], [t for t, q in zip(E.f, E.m) if q == mi], mm)
         mouth(g, who, P, .21, 'oh' if run else 'smile'); [g.ball(s * .40, h - .005, .10, .085, .02, .06, F.soft('#f4727a', .3, .6), n=2) for s in (-1, 1)]; g.obj('face', J)
+        if pose == 'face': return root
         c = np.array(T); at = lambda x, y, z: tuple((c @ (x, y, z, 1))[:3]); L, Q = at(-R * .97, 0, .05), at(R * .97, 0, .05)
         arms = dict(stand=[(-.10, -.18, .12), (-.02, -.36, .26)], up=[(-.24, .16, .06), (-.20, .46, .10)], run1=[(-.20, -.10, .16), (-.12, .12, .34)], run2=[(-.22, -.14, -.10), (-.30, -.30, -.18)])[pose]; arm2 = dict(stand=arms, up=arms, run1=[(-.22, -.14, -.10), (-.30, -.30, -.18)], run2=[(-.20, -.10, .16), (-.12, .12, .34)])[pose]
         limb(k, who, [L] + [tuple(np.add(L, q)) for q in arms], thumb=-1); limb(k, who, [Q] + [tuple(np.add(Q, (-q[0], q[1], q[2]))) for q in arm2])

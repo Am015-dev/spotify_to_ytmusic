@@ -17,16 +17,20 @@ def corners(o, M=None): return [K.ROOT.matrix_world.inverted() @ (o.matrix_world
 info = {}
 def note(n): json.dump(info, open(f'{out}/{n}.json', 'w'))
 if job == 'set': s.skin.hide_render = True; shoot(f'set-{arg}', True)
+if job == 'part':   # part:tall:x0,x1,y0,y1 again, laid over the finished set by pack.py
+    s.skin.hide_render = True; b = [float(q) for q in what.split(':')[2].split(',')]; V = s.V['box']; W, H = r.resolution_x, r.resolution_y; px = [round((b[0] - V[0]) / (V[1] - V[0]) * W), round((b[1] - V[0]) / (V[1] - V[0]) * W), round((b[2] - V[2]) / (V[3] - V[2]) * H), round((b[3] - V[2]) / (V[3] - V[2]) * H)]
+    r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = (px[0] + .01) / W, (px[1] + .01) / W, (px[2] + .01) / H, (px[3] + .01) / H; shoot(f'part-{arg}', True); info['at'] = [px[0], H - px[3]]; note(f'part-{arg}')
 if job == 'haze': haze(s); shoot(f'haze-{arg}', True)
 if job == 'front':   # what the glass throws back
     view([-3.1, 3.1, -2.2, 3.1]); s.shell.hide_render = True; only([s.skin, s.base]); s.base.is_holdout = True; s.moon.visible_glossy = False;   # no white moon in the glass
     shoot('front', True)
 if job == 'toys':
     i, n = map(int, arg.split('/')); names = [k for k in D if k not in ('coin', 'meal', 'plan', 'person', 'leave', 'agenda', 'favour', 'rule', 'idea')]; s.shell.hide_render = s.skin.hide_render = True; s.motes.hide_render = True
-    for name in sorted(names, key=lambda k: (k[0] != 'm' and k[:5] != 'robot' and k != 'crate', k))[i::n]:
+    film = lambda on: (setattr(sc.view_settings, 'view_transform', 'AgX' if on else 'Standard'), setattr(sc.view_settings, 'look', 'AgX - Medium High Contrast' if on else 'None'), setattr(sc.view_settings, 'exposure', 0 if on else EV)); EV = float(os.environ.get('EV', -1.))   # the room's soft curve makes small red things pink: the pieces get the plain one, darker
+    for name in sorted([k for k in names if not os.environ.get('ONLY') or k in os.environ['ONLY'].split(',')], key=lambda k: (k[0] != 'm' and k[:5] != 'robot' and k != 'crate', k))[i::n]:
         man = name[0] == 'm' and name[1:2].isdigit(); o, d = toy(name, D[name], s.atlas, not man, .95 if man else .47 if name == 'crate' else 1.); at = (0, ground(0, .1), .1); o.location = at; o.rotation_euler = (0, .2 if man and name[2] in 'bd' else 0, 0); bpy.context.view_layer.update()
         C = corners(o); sh = [(q[0] + (q[1] - at[1]) * .62, ground(q[0], q[2]), q[2] - (q[1] - at[1]) * .5) for q in C] + [(q[0], ground(q[0], q[2]), q[2]) for q in C]; bx = frame(C, .03); bs = frame(sh, .12)
-        only([o]); view(bx); sc.cycles.samples = sp; shoot(name); info[name] = dict(b=bx, h=float(d[1]), w=float(d[0]))
+        only([o]); view(bx); sc.cycles.samples = sp; film(0); shoot(name); film(1); info[name] = dict(b=bx, h=float(d[1]), w=float(d[0]))
         if name[-1] != 'p' or not man:
             sc.cycles.samples = 24; only([s.moon]); view(bs, PPU / 2); shoot(name + '.with'); o.hide_render = True; shoot(name + '.without'); info[name]['s'] = bs
         bpy.data.objects.remove(o); note(f'toys{i}')
@@ -47,8 +51,8 @@ if job == 'digits':
 if job == 'icons':   # the pictures on the cards: one toy each on nothing, the lamp from the same side
     i, n = map(int, arg.split('/')); J = json.load(open(HERE + '/../../media/toys.json')); VIEWS = {'echo': (.08, .26), 'dock': (.24, .26), 'coin': (.35, .2), 'agenda': (.3, .16), 'rule': (.3, .2), 'favour': (.15, .12), 'person': (.25, .2), 'leave': (.3, .14), 'robot': (.35, .24), 'robot-mad': (.35, .24)}
     for o in objs(): o.hide_render = True
-    s.pane.hide_render = False; s.inn.hide_render = s.shelfl.hide_render = True; s.front.data.energy = 900; sc.world.node_tree.nodes['Background'].inputs[1].default_value = 1.; sc.world.node_tree.nodes['Background'].inputs[0].default_value = (.5, .55, .7, 1)
-    for name in sorted(J, key=lambda k: J[k])[i::n]:
+    s.pane.hide_render = False; s.inn.hide_render = s.shelfl.hide_render = True; s.front.data.energy = 420; s.key.data.energy *= .62; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.world.node_tree.nodes['Background'].inputs[1].default_value = .42; sc.world.node_tree.nodes['Background'].inputs[0].default_value = (.5, .55, .7, 1)
+    for name in sorted([k for k in J if not os.environ.get('ONLY') or k in os.environ['ONLY'].split(',')], key=lambda k: J[k])[i::n]:
         yaw, pit = VIEWS.get(name, (.5, .36)); o, d = toy(name, D[name], s.atlas, True, 1.); o.rotation_euler = (0, -yaw * .8, 0); bpy.context.view_layer.update(); bpy.data.objects.remove(sc.camera); c = camera([-1, 1, -1, 1], 128); c.data.dof.use_dof = False; c.data.type = 'ORTHO'; c.data.shift_x = c.data.shift_y = 0
         R = Matrix.Rotation(-pit, 3, 'X'); c.rotation_euler = (-pit, 0, 0); m = K.ROOT.matrix_world.inverted() @ o.matrix_world; V = np.array([m @ v.co for v in o.data.vertices]); inv = np.array(R.inverted()); q = V @ inv.T; a, b = q.min(0), q.max(0); foot = (inv @ np.array([(V[:, 0].min() + V[:, 0].max()) / 2, 0, (V[:, 2].min() + V[:, 2].max()) / 2])); half = max(b[0] - a[0], b[1] - a[1]) / 2 * 256 / 228; mid = R @ Vector(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 20)); c.location = mid; c.data.ortho_scale = 2 * half; r.resolution_x = r.resolution_y = 256
         shoot('icon-' + name); info[name] = dict(half=float(half), foot=[float(foot[0] - (a[0] + b[0]) / 2), float(foot[1] - (a[1] + b[1]) / 2)], w=float(np.ptp(V[:, 0])), d=float(np.ptp(V[:, 2]) * math.sin(pit))); bpy.data.objects.remove(o); note(f'icons{i}')
