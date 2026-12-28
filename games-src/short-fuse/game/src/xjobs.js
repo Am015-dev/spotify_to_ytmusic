@@ -85,12 +85,12 @@ const EW_NOT=['liar','searchlight','xWire','declare','bus','persCon','globCon','
 function ewOK(n){const M=MISSIONS[n];return n<=66&&M.tok!=='false'&&M.tok!=='none'&&!M.rules.some(r=>EW_NOT.includes(r.k))}
 // ---------- the computer crew on the sheets (public facts only) ----------
 const shOf=K=>K.ms.dialGrid||K.ms.leftRight||K.ms.linkMap||null;
-function xPlan(K){return !!shOf(K)}
+function xPlan(K){return !!shOf(K)||!!K.ms.crowd}
 // what ticking box b is worth in fuse steps or freedom
 function shWorth(K,S,r,n){const D=SHEETS[S.k];if(S.t[r].filter(x=>!x).length>(n||1))return S.k==='leftRight'?.05:0;
   if(S.k==='leftRight')return .25;if(S.k==='linkMap')return .4+(D.bonus.includes(r)?.3:0)+(D.cup.includes(r)?.15:0);
   const f=D.fx[r];if(!f)return .1;if(f>0)return K.dial<=1?-BOOM:K.dial>=S.start?-.05:-1.6/(K.dial-1);return K.dial>=S.start?-BOOM:.7}
-function xBonus(K,v,n){const S=shOf(K);if(!S)return 0;const can=shOpen(S.k,S,v);const all=shOpen(S.k,S,v,true);if(!all.length)return 0;
+function xBonus(K,v,n){if(K.ms.crowd)return crBonus(K,v,n);const S=shOf(K);if(!S)return 0;const can=shOpen(S.k,S,v);const all=shOpen(S.k,S,v,true);if(!all.length)return 0;
   if(n===4&&all.length===2&&all[0].r===all[1].r)return shWorth(K,S,all[0].r,2);
   if(n===4&&all.length===2){const a=shWorth(K,S,all[0].r),b=shWorth(K,S,all[1].r);if(S.k==='dialGrid'&&a+b<-BOOM/2){const f=all.map(x=>S.t[x.r].filter(y=>!y).length>1?0:SHEETS.dialGrid.fx[x.r]);const d=K.dial-f[0]-f[1];return d<1||d>S.start?-BOOM:.2}return a+b}
   return Math.max(...(can.length?can:all).map(b=>shWorth(K,S,b.r)))}

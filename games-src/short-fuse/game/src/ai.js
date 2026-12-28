@@ -153,9 +153,9 @@ function pJoint(Z,cells,fn){if(!Z.samples.length)return 0;let n=0;for(const s of
 const BOOM=1000;
 function fuseLeft(K){if(K.dial!=null)return K.dial;if(K.ms.robotFuse)return Math.max(1,Math.floor((13-K.ms.robotFuse.at)/2));return 9}
 function missSteps(K){let s=1;const me=K.seats[K.seat];const cons=[me.con&&me.con!=='?'&&!me.conDown?me.con:null,K.ms.globCon&&K.ms.globCon.con].filter(Boolean);if(cons.includes('L'))s=2;return s}
-function missCost(K,extra){if(K.tfx.damper)return 0;const me=K.seats[K.seat];if(K.ms.rookie&&me.role==='rookie')return BOOM;if(K.rules.includes('butterfingers')&&K.seat===K.captain)return BOOM;
+function missCost(K,extra){if(K.tfx.damper)return 0;if(K.ms.crowd)return crMissCost(K);const me=K.seats[K.seat];if(K.ms.rookie&&me.role==='rookie')return BOOM;if(K.rules.includes('butterfingers')&&K.seat===K.captain)return BOOM;
   const f=fuseLeft(K)-(missSteps(K)+(extra||0));if(K.ms.robotFuse)return f<=0?BOOM:1.5+4/(f+.5);if(f<=0)return BOOM;return (1.2+4/(f+.5))*1.6}
-function redCost(K){return K.tfx.damper?0:BOOM}
+function redCost(K){return K.tfx.damper?0:K.ms.crowd?CR_BANG+1:BOOM}
 function heldCounts(K){const o={};for(const st of K.stands)if(st.mine)for(const x of st.slots)if(!x.cut&&x.v!=null&&!x.flip)o[x.v]=(o[x.v]||0)+1;return o}
 function bonusFor(K,v,n){let b=typeof xBonus==='function'?xBonus(K,v,n):0;const ms=K.ms;
   if(ms.gate&&ms.gate.vals[ms.gate.at]===v)b+=.3;if(ms.line5&&ms.line5.head===v)b+=.3;
@@ -224,7 +224,7 @@ function decide(K){const rnd=mkRng(kHash(K));const L=AILV[K.seats[K.seat].lv]||A
   if(K.q&&K.q.who===K.seat)return {a:'q',i:aiAnswer(K,rnd,L)};
   if(!K.legal)return offTurn(K,rnd,L);
   return mainDecision(K,rnd,L)}
-function offTurn(K,rnd,L){for(const m of K.off)if(m.a==='tada')return m;
+function offTurn(K,rnd,L){if(K.ms.crowd)return crOffTurn(K);for(const m of K.off)if(m.a==='tada')return m;
   if(K.off.some(m=>m.a==='signal')&&K.ms.oxygen&&K.ms.oxygen.v!=='shared'){const me=K.seats[K.seat];const held=heldCounts(K);const vals=Object.keys(held).filter(v=>v!=='R').map(v=>v==='Y'?1:+v);if(vals.length&&me.ox<Math.min(...vals))return {a:'signal'}}
   // 61: if my restriction leaves me nothing to cut, trade it (one step) just before my turn, while I still can: a blocked player is skipped
   if(L.think>=1&&K.off.some(m=>m.a==='swapCon')&&K.step==='act'&&K.actor!==K.seat&&seatsAfter(K,K.actor)[0]===K.seat&&stepCost(K)<BOOM){const me=K.seats[K.seat];const c=me.con;
