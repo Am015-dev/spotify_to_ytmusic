@@ -121,7 +121,7 @@ window.CrumbTable3D = function (host, lost) { 'use strict';
   var api = {
     flat: false, canvas: canvas, build: build, sync: sync, draw: draw, play: play, now: function (i) { nowB = i; LOOP.poke(); },
     plate: function (car) { var c = P.C[car], p = px([c[0] + (car ? -1.2 : .02), c[1] + .4, c[2] + .8]); return { x: p[0], y: p[1] }; }, place: function (car, up) { var c = P.C[car], a = car ? -1.5 : -.05, b = car ? 1.5 : 1.55, y = c[1] + (up ? CS.ROOF : CS.FLOOR), h = up ? 1.25 : 1.6, p = px([c[0] + a, y + h, c[2] + .5]), q = px([c[0] + b, y - .02, c[2] + .5]); return { x: p[0], y: p[1], w: q[0] - p[0], h: q[1] - p[1] }; },
-    fig: function (i) { var f = i === 'cat' ? cat : figs[i], h = f.tall * f.d.big * f.k, a = px([f.at[0], f.at[1], f.at[2]]), b = px([f.at[0], f.at[1] + h, f.at[2]]); return { x: a[0], y: b[1], h: a[1] - b[1] }; },
+    fig: function (i) { var f = i === 'cat' ? cat : figs[i], h = f.tall * f.d.big * f.k, o = f.fun && f.q ? [f.q.x, f.q.y, f.q.z] : f.at, a = px(o), b = px([o[0], o[1] + h, o[2]]); return { x: a[0], y: b[1], h: a[1] - b[1] }; },
     stats: function () { return { level: level, ratio: r.getPixelRatio(), calls: r.info.render.calls, tris: r.info.render.triangles, geo: r.info.memory.geometries, tex: r.info.memory.textures }; },
     close: function () { dead = true; free(); if (room3) room3.dispose(); r.dispose(); r.forceContextLoss(); canvas.remove(); }
   }; return api;

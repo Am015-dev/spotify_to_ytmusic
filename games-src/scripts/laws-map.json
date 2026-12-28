@@ -947,6 +947,7 @@
      "note": "The game prints no hint; the stand-in for a hint is the Normal rival's own thinking in my seat."
    }
  },
+ "pancake-derby": {"play": "Play: 4 seats, Normal; line, lit and go are marked by the page itself (data-law). Only my seat plays at random; won = most coins, a shared win counts as its share", "start": ["[data-t=play]"], "after": "PDT.prefs.tempo=2", "pop": "#win:not([hidden]) .wb", "popline": "h2", "pri": ".go", "skip": "^(menu|back|rules|settings|title)", "mine": "PDG.mine()||PDC.isOpen()", "move": "PDG.G()?[PDG.G().turn,PDG.G().out.length,PDG.G().leg,PDG.G().first.length,PDG.G().last.length,JSON.stringify(PDG.G().tickets),JSON.stringify(PDG.G().p[0].nap)].join():0", "over": "!!PDG.G()&&PDG.G().phase==='over'", "state": "PDG.G()?[JSON.stringify(PDD.u),PDC.isOpen(),PDG.G().rng,PDG.G().turn].join():null", "sim": {"init": "return {G:PancakeDerby.newGame({seats:4,seed:seed*7919+1}),level:level}", "mine": "S.G.turn===0", "legal": "return PancakeDerby.legal(S.G)", "rival": "PancakeRivals.choose(PancakeDerby.view(S.G,S.G.turn),S.level)", "hint": "PancakeRivals.choose(PancakeDerby.view(S.G,0),'normal')", "apply": "PancakeDerby.act(S.G,m);return 0", "over": "S.G.phase==='over'", "won": "S.G.winners.length===1&&S.G.winners[0]===0", "ms": 600000, "note": "The game prints no hint; the stand-in for a hint is the Normal rival's own thinking in my seat."}},
  "dome-sweet-dome": {
   "play": "Play: you and 3 rivals on Normal; line, lit and go are marked by the page itself (data-law)",
   "start": [
