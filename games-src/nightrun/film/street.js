@@ -1,5 +1,5 @@
 // The street of Mainhattan Nightrun, live in the page (WebGL2): the city's own shaders (city-glsl.js), drawn at eye level behind the fighters.
-//   STREET.make(gl, {quality 0..3, seed, len, edges}) -> STREET, or null      len = metres, edges = where each place begins (metres)
+//   STREET.make(gl, {quality 0..4, seed, len, edges}) -> STREET, or null      len = metres, edges = where each place begins (metres)
 //   STREET.view({x0, t0, W, H, FR, FL, yh, s, B, D0})   what the game draws, in the game's own units: left and top edge, size, back and front line of the floor, horizon, units per metre
 //   STREET.draw(t, cam)      cam = metres walked (the world x that stands at the left edge of the play field)
 //   STREET.flash(x, y, z, [r,g,b], power, t)   a shot or an explosion lights up walls, ground, air and figures for 0.35 s; never more than two and a half a second
@@ -8,7 +8,7 @@
 // the usual perspective begins. A flipped copy of the scene is the mirror picture for the wet ground, as in city.js.
 (function(){
 const G_=typeof window!=='undefined'?window:global,GL_=G_.CITYGLSL||require('./city-glsl.js'),B_=G_.CITYBUILD||require('./city-build.js'),SB=G_.STREETBUILD||require('./street-build.js'),SC=G_.STREETCARS||require('./street-cars.js');
-const STEPS=[{px:1,aa:4,rain:3,mir:2,hal:1,far:1},{px:.85,aa:4,rain:2,mir:3,hal:1,far:1},{px:.7,aa:2,rain:2,mir:4,hal:1,far:1},{px:.5,aa:0,rain:1,mir:5,hal:0,far:0}],ZB=-4,ST={};
+const STEPS=[{px:1,aa:4,rain:3,mir:2,hal:1,far:1},{px:.85,aa:4,rain:2,mir:3,hal:1,far:1},{px:.7,aa:2,rain:2,mir:4,hal:1,far:1},{px:.5,aa:0,rain:1,mir:5,hal:0,far:0},{px:.38,aa:0,rain:0,mir:12,hal:0,far:0,low:1,bl:3}],ZB=-4,ST={LAST:STEPS.length-1};
 const fract=x=>x-Math.floor(x),h1=(a,b)=>fract(Math.sin(a*127.1+b*311.7)*43758.5453);
 let st=null;
 const put=(s,a,b)=>{if(!s.includes(a))throw Error('street: the city shader has changed: '+a);return s.split(a).join(b);};   // our few changes to the city's shaders; a miss = classic look
@@ -24,7 +24,7 @@ const STEAMF=`#version 300 es
 precision highp float;in vec2 q;in vec4 c;out vec4 o;uniform sampler2D NZ;uniform float T;void main(){vec2 u=q*vec2(.10,.075)+vec2(c.w*7.,-T*.045);float n=texture(NZ,u).x*.6+texture(NZ,u*2.3+vec2(T*.013,-T*.03)).y*.4;float r=1.-smoothstep(.25,1.,length(vec2(q.x*(1.15-.35*q.y),q.y*.95)));float a=r*smoothstep(.34,.72,n+.10*(1.-q.y))*c.w*smoothstep(-1.,-.72,q.y);a*=.5;o=vec4((c.rgb*.11+vec3(.02,.022,.03))*a,a*.8);}`;
 ST.make=(gl,o={})=>{
  if(!gl||!gl.drawArraysInstanced||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')))return null;gl.getExtension('OES_texture_float_linear');
- const S=st={gl,q:Math.max(0,Math.min(3,o.quality|0)),stat:{draws:0,tris:0,flash:0},len:o.len,edges:o.edges,seed:o.seed||7,W:0,H:0,m:null};
+ const S=st={gl,q:Math.max(0,Math.min(ST.LAST,o.quality|0)),stat:{draws:0,tris:0,flash:0},len:o.len,edges:o.edges,seed:o.seed||7,W:0,H:0,m:null};
  const sh=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x)||'shader');return x;};
  const mk=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
   const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name.replace('[0]','')]=[gl.getUniformLocation(p,a.name),a.type];}
@@ -34,8 +34,9 @@ ST.make=(gl,o={})=>{
  bv=put(bv,'m=normalize(m);','m=normalize(m);if(wh)m=vec3(n.x,-n.z,n.y);');
  let gv=put(GL_.GLOWV,'uniform mat4 VP;',PJ);gv=put(gv,'gl_Position=VP*vec4(w.x,w.y*flip,w.z,1);','gl_Position=PJ(w);');gv=put(gv,'g.y/=160.;','g.y/='+LMH+';');gv=put(gv,'(g.y+40.)/80.','(g.y+20.)/32.');
  let bf=put(GL_.BOXF,'P.y/160.','P.y/'+LMH);bf=put(bf,'(P.z+40.)/80.','(P.z+20.)/32.');bf=put(bf,'pu=1.4;','pu=.4;');bf=put(bf,'if(shop)w*=1.5;','if(shop)w*=.62;');bf=put(bf,'step(.6,h.y))*.3;}','step(.6,h.y))*.05;}');
- bf=put(bf,'else if(k==2){c=col*K.z;}','else if(k==2){c=col*K.z;\n#if LOW\nif(max(S.x,S.y)>2.)c*=.3;\n#endif\n}');   // long tubes: only a hint of them in the wet ground, else a door's neon draws a hard line under the fighters
+ bf=put(bf,'else if(k==2){c=col*K.z*(max(S.x,max(S.y,S.z))>6.?mix(1.,sign,.8):1.);}','else if(k==2){c=col*K.z;\n#if LOW\nif(max(S.x,S.y)>2.)c*=.3;\n#endif\n}');   // long tubes: only a hint of them in the wet ground, else a door's neon draws a hard line under the fighters
  bf=put(bf,'bc*=.55+.8*a;','bc*=.55+.8*a;if(X.w>0.){vec2 q=L.xy+seed*9.;float r=fb(q*.31)*.62+nz(vec2(q.x*1.1,q.y*.12)).y*.38+.10*smoothstep(1.1,.2,L.y),t=.80-.25*X.w;bc=mix(bc,vec3(.115,.046,.018)*(.4+1.1*nz(q*1.7).z),smoothstep(t,t+.07,r)*(k==2?0.:1.));bc*=mix(1.,.55,smoothstep(.55,.72,nz(vec2(q.x*2.3,q.y*.15)).x)*.7);}');
+ S.lite=()=>mk(bv,bf.replace('__LOW__','1').replace('if(W.y<.03)discard;',''));
  S.P={box:mk(bv,bf.replace('__LOW__','0')),low:mk(bv,bf.replace('__LOW__','1')),sky:mk(GL_.FSV,GL_.SKYF),glow:mk(gv,GL_.GLOWF),down:mk(GL_.FSV,GL_.DOWNF),up:mk(GL_.FSV,GL_.UPF),fin:mk(GL_.FSV,GL_.FINF),steam:mk(STEAMV,STEAMF)};
  const buf=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b;};
  const bx=[];for(const[n,a,b]of[[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]],[[1,0,0],[0,0,-1],[0,1,0]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[1,0,0],[0,0,-1]]])for(const[i,j]of[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]])bx.push(...[0,1,2].map(k=>(n[k]+a[k]*i+b[k]*j)*.5+(k===1?.5:0)),...n);
@@ -60,15 +61,16 @@ ST.make=(gl,o={})=>{
  S.fly=vao(mb,[3,3],[4,4,4,4],new Float32Array(16*64));gl.bindVertexArray(null);gl.bindFramebuffer(gl.FRAMEBUFFER,null);ST.stat=S.stat;return ST;};
 ST.view=v=>{const S=st;S.v=v;const k=[v.B,v.s,v.FL,v.FR].join();if(k===S.vk)return;S.vk=k;   // the ground: three pieces, because the projection has three
  const a=S.gd;const seg=[[ZB-900,ZB],[ZB,ZB+v.B],[ZB+v.B,ZB+v.B+v.D0-.6]],d=new Float32Array(48);seg.forEach(([p,q],i)=>{d.set(a.subarray(0,16),i*16);d[i*16+2]=(p+q)/2;d[i*16+6]=q-p;});S.gl.bindBuffer(S.gl.ARRAY_BUFFER,S.ground.b);S.gl.bufferData(S.gl.ARRAY_BUFFER,d,S.gl.STATIC_DRAW);S.ground.n=3;};
-ST.quality=q=>{if(q!==undefined&&q!==st.q){st.q=Math.max(0,Math.min(3,q));st.W=0;}return st.q;};
+ST.quality=q=>{if(q!==undefined&&q!==st.q){st.q=Math.max(0,Math.min(ST.LAST,q));st.W=0;}return st.q;};
 ST.edges=e=>{st.edges=e;};ST.now=()=>st.m;
 ST.free=()=>{const S=st;if(!S)return;const gl=S.gl;for(const f of S.fbs||[]){gl.deleteFramebuffer(f.f);if(f.t)gl.deleteTexture(f.t);for(const r of f.r||[])gl.deleteRenderbuffer(r);}S.fbs=[];S.W=0;};
 function targets(S){const gl=S.gl,q=STEPS[S.q];ST.free();S.W=gl.canvas.width;S.H=gl.canvas.height;const W=Math.max(2,Math.round(S.W*q.px)),H=Math.max(2,Math.round(S.H*q.px));
  const rb=(w,h,fmt,aa,at)=>{const r=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,r);if(aa)gl.renderbufferStorageMultisample(gl.RENDERBUFFER,aa,fmt,w,h);else gl.renderbufferStorage(gl.RENDERBUFFER,fmt,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,at,gl.RENDERBUFFER,r);return r;};
  S.rw=W;S.rh=H;S.main=S.fb(W,H);if(!q.aa)S.main.r=[rb(W,H,gl.DEPTH_COMPONENT24,0,gl.DEPTH_ATTACHMENT)];S.fbs.push(S.main);S.ms=null;
  if(q.aa){const aa=Math.min(q.aa,gl.getParameter(gl.MAX_SAMPLES)),f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);S.ms={f,r:[rb(W,H,gl.RGBA16F,aa,gl.COLOR_ATTACHMENT0),rb(W,H,gl.DEPTH_COMPONENT24,aa,gl.DEPTH_ATTACHMENT)]};S.fbs.push(S.ms);}
+ if(q.low&&!S.P.lite)S.P.lite=S.lite();
  const mw=Math.max(2,W/q.mir|0),mh=Math.max(2,H/q.mir|0);S.mir=S.fb(mw,mh,true);S.mir.r=[rb(mw,mh,gl.DEPTH_COMPONENT24,0,gl.DEPTH_ATTACHMENT)];S.fbs.push(S.mir);
- S.bl=[];for(let i=1,w=W>>1,h=H>>1;i<=6&&Math.min(w,h)>3;i++,w>>=1,h>>=1){const f=S.fb(w,h);S.bl.push(f);S.fbs.push(f);}}
+ S.bl=[];for(let i=1,w=W>>1,h=H>>1;i<=(q.bl||6)&&Math.min(w,h)>3;i++,w>>=1,h>>=1){const f=S.fb(w,h);S.bl.push(f);S.fbs.push(f);}}
 // the place at x metres: the two neighbours mixed over 5 m, so the mood never jumps
 const KEYS=['fogLo','fogHi','sky','amb','low','lamp'],mixv=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
 ST.mood=x=>{const E=st.edges,P=SB.PLACE;let i=0;for(let k=0;k<E.length;k++)if(x>=E[k]-2.5)i=k;const a=P[Math.max(0,i-1)%P.length],b=P[i%P.length],k=i?Math.max(0,Math.min(1,(x-E[i]+2.5)/5)):1,s=k*k*(3-2*k),o={name:b.name,neon:b.neon.map((c,j)=>mixv(a.neon[j],c,s))};for(const q of KEYS)o[q]=mixv(a[q],b[q],s);return o;};
@@ -97,12 +99,12 @@ ST.draw=(t,cam,o={})=>{const S=st,gl=S.gl,v=S.v;if(S.W!==gl.canvas.width||S.H!==
  gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.bindFramebuffer(gl.FRAMEBUFFER,S.lm.f);gl.viewport(0,0,512,192);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
  for(const m of[1,3]){gl.viewport(0,(m-1)*64,512,64);glow(m);}gl.disable(gl.BLEND);
  const scene=(pr,flip,w,h,mir)=>{gl.viewport(0,0,w,h);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clearDepth(1);gl.clear(gl.DEPTH_BUFFER_BIT);gl.depthFunc(gl.LEQUAL);gl.enable(gl.CULL_FACE);gl.cullFace(flip<0?gl.FRONT:gl.BACK);bind(0,S.nz);bind(1,S.gt);bind(2,S.lm.t);bind(3,mir?S.nz:S.mir.t);
-  pr.use(Object.assign({flip,eye,T:t,NZ:0,GL:1,LM:2,MR:3,lx,fogLo:M.fogLo,fogHi:M.fogHi,amb:M.amb,low:M.low,dens:.0026,cx:mid,wet:1,litK:1,R:[w,h],river:[-1e6,-1e6,-1e6,-1e6],acc},V));
+  pr.use(Object.assign({flip,eye,T:t,NZ:0,GL:1,LM:2,MR:3,lx,fogLo:M.fogLo,fogHi:M.fogHi,amb:M.amb,low:M.low,dens:.0026,cx:mid,wet:1,litK:1,sign:1,R:[w,h],river:[-1e6,-1e6,-1e6,-1e6],acc},V));
   pr.set({off:[ox,0,0,0]});inst(S.near.box,S.nb);inst(S.near.cyl,S.nc);gl.disable(gl.CULL_FACE);gl.vertexAttrib4f(5,0,0,0,0);for(const m of S.cars)inst(m,m.c);gl.enable(gl.CULL_FACE);if(!mir||q.far)for(const c of S.far){if(mir&&c.row==='sky')continue;pr.set({off:[c.x-mid,0,c.z,0]});inst(c.box,S.nb);inst(c.cyl,S.nc);}
   pr.set({off:[0,0,0,0]});inst(S.fly,S.nb);if(!mir)inst(S.ground,S.nb);
   gl.disable(gl.CULL_FACE);gl.depthMask(false);const k=v.s*v.D0,my=v.t0+v.H/2;P.sky.use({rx:[v.W/2/k,0,0],uy:[0,v.H/2/k,0],fw:[0,(v.yh-my)/k,-1],T:t,cx:mid*12,flip:1,NZ:0,fogLo:M.fogLo,fogHi:M.fogHi,sky:M.sky});full();};
  gl.bindFramebuffer(gl.FRAMEBUFFER,S.mir.f);scene(P.low,-1,S.mir.w,S.mir.h,true);bind(3,S.mir.t);gl.generateMipmap(gl.TEXTURE_2D);
- gl.bindFramebuffer(gl.FRAMEBUFFER,S.ms?S.ms.f:S.main.f);scene(P.box,1,S.rw,S.rh,false);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,S.ms?S.ms.f:S.main.f);scene(q.low?P.lite:P.box,1,S.rw,S.rh,false);
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);bind(0,S.nz);P.steam.use(Object.assign({off:[ox,0,0,0],T:t,NZ:0},V));inst(S.near.steam,6);
  if(q.hal){gl.blendFunc(gl.ONE,gl.ONE);glow(0);}gl.disable(gl.BLEND);
  gl.depthMask(true);gl.disable(gl.DEPTH_TEST);if(S.ms){gl.bindFramebuffer(gl.READ_FRAMEBUFFER,S.ms.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,S.main.f);gl.blitFramebuffer(0,0,S.rw,S.rh,0,0,S.rw,S.rh,gl.COLOR_BUFFER_BIT,gl.NEAREST);}

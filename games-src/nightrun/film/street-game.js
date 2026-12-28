@@ -26,7 +26,7 @@ function look(S){const P=S.P,B=S.boss,V=FS.V,k=(SET.flash===2?1:SET.flash?.4:0)*
  const b=B&&!B.dead&&B.state==='sb_go'&&B.atk;if(b!==blow&&b==='pound')go(B.x,FL-10,B.z,COLD,2.2);blow=b;}
 // steps down between fights only, like the flight; too slow at the last step = the classic look for the whole game
 function feed(S){const n=performance.now(),d=n-(FS.ln||n);FS.ln=n;if(FILMV.pin>=0||d<=0||d>400||S.sim)return;const D=FS.dts;D.push(d);if(D.length>90)D.shift();FS.fps=1000/(D.reduce((a,b)=>a+b,0)/D.length);
- if(D.length<45||S.eb.length||S.E.some(e=>!e.dead))return;const m=D.slice().sort((a,b)=>a-b)[D.length>>1],want=L_t()?33.4:16.8;if(m>want*1.2&&FS.q<3){FS.q=STREET.quality(FS.q+1);D.length=0;}else if(FS.q>=3&&m>36)FILMV.tooSlow();}
+ if(D.length<45||S.eb.length||S.E.some(e=>!e.dead))return;const m=D.slice().sort((a,b)=>a-b)[D.length>>1],want=L_t()?33.4:16.8;if(m>want*1.2&&FS.q<STREET.LAST){FS.q=STREET.quality(FS.q+1);D.length=0;console.info('film look: street step '+FS.q+', a picture took '+m.toFixed(0)+' ms, goal '+want+' ms');}else if(FS.q>=STREET.LAST&&m>36)FILMV.tooSlow(m);}
 const L_t=()=>FOOT._in.L().touch;
 // ---- the owner's figures in the light of the street: a mirror picture on the wet ground, a contact shadow, the night over them, the lamp's colour from its side, a thin rim
 const mk=()=>{const a=document.createElement('canvas');a.id='footC';return a.getContext('2d');};let A,B,D0;
