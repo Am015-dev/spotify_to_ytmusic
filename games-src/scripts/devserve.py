@@ -137,7 +137,8 @@ class H(SimpleHTTPRequestHandler):
         super().do_GET()
 
     PRE = ("<script>/* local app only: bug button on, 3D pictures can be photographed */(()=>{const u=new URL(location.href);if(u.searchParams.get('dev')!=='1'&&!u.searchParams.has('scn')){u.searchParams.set('dev','1');history.replaceState(null,'',u)}"
-           "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,o){return/webgl/.test(k)?g.call(this,k,Object.assign({},o,{preserveDrawingBuffer:true})):g.apply(this,arguments)}})()</script>")
+           "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,o){return/webgl/.test(k)?g.call(this,k,Object.assign({},o,{preserveDrawingBuffer:true})):g.apply(this,arguments)};"
+           "for(const k of ['keydown','keyup','keypress'])addEventListener(k,e=>{if(e.key!=='Escape'&&!(e.key==='Enter'&&(e.ctrlKey||e.metaKey))&&e.target.closest&&e.target.closest('.gxdev-box'))e.stopImmediatePropagation()},true)})()</script>")   # first listener of the page: a note is typed without the game taking the space bar
 
     def html(self, s):
         b = s.encode('utf-8'); self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
