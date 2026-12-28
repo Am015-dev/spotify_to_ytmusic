@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-27",
+  "game": "stitchwise",
+  "title": "First game in four stages",
+  "items": [
+   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
+   "Boxes and cards: see every piece, box by box",
+   "Card 12 was right all along, so nothing is missing any more",
+   "The game now always looks like sewn cloth",
+   "The choice between two looks is gone",
+   "The first game now teaches in 4 short stages, each with its own goal.",
+   "Quilts, patches and buttons are now in 3D, on the phone and the laptop.",
+   "A patch in your hand lies exactly over the squares it will take."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "meadowfold",
   "title": "The valley in 3D",
   "items": [
@@ -440,19 +456,6 @@
    "Choices show their full text, and name tags say what each number means.",
    "The city is a 3D model now, with your monster in the middle. Weak devices keep the drawn city.",
    "The curse no longer covers the card you are buying."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "stitchwise",
-  "title": "All in fabric",
-  "items": [
-   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
-   "Boxes and cards: see every piece, box by box",
-   "Card 12 was right all along, so nothing is missing any more",
-   "The game now always looks like sewn cloth",
-   "The choice between two looks is gone"
   ],
   "check": ""
  },
