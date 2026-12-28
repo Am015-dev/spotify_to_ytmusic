@@ -24,7 +24,7 @@ const STEAMF=`#version 300 es
 precision highp float;in vec2 q;in vec4 c;out vec4 o;uniform sampler2D NZ;uniform float T;void main(){vec2 u=q*vec2(.10,.075)+vec2(c.w*7.,-T*.045);float n=texture(NZ,u).x*.6+texture(NZ,u*2.3+vec2(T*.013,-T*.03)).y*.4;float r=1.-smoothstep(.25,1.,length(vec2(q.x*(1.15-.35*q.y),q.y*.95)));float a=r*smoothstep(.34,.72,n+.10*(1.-q.y))*c.w*smoothstep(-1.,-.72,q.y);a*=.5;o=vec4((c.rgb*.11+vec3(.02,.022,.03))*a,a*.8);}`;
 ST.make=(gl,o={})=>{
  if(!gl||!gl.drawArraysInstanced||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')))return null;gl.getExtension('OES_texture_float_linear');
- const S=st={gl,q:Math.max(0,Math.min(3,o.quality|0)),stat:{draws:0,tris:0},len:o.len,edges:o.edges,seed:o.seed||7,W:0,H:0,m:null};
+ const S=st={gl,q:Math.max(0,Math.min(3,o.quality|0)),stat:{draws:0,tris:0,flash:0},len:o.len,edges:o.edges,seed:o.seed||7,W:0,H:0,m:null};
  const sh=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x)||'shader');return x;};
  const mk=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
   const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name.replace('[0]','')]=[gl.getUniformLocation(p,a.name),a.type];}
@@ -76,7 +76,7 @@ const L_={c:[1,1,1],side:0,k:0};
 const LIFE=.35,GAP=.4;   // GAP = seconds between two starts: under three flashes a second, whatever happens in the fight
 ST.flash=(x,y,z,c,p,t)=>{const S=st;if(!S||S.next&&S.next.p>=p&&t-S.next.t<.45)return;S.next={x,y,z,c,p,t};};
 const power=(f,t)=>{const a=(t-f.t)/LIFE;return a<0||a>=1?0:f.p*(1-a)*(1-a);};
-function flashes(S,t){if(t<S.now){S.fl=S.next=null;S.last=-9;}S.now=t;const n=S.next;if(n&&t-S.last>=GAP){S.next=null;if(t-n.t<=.45){n.t=S.last=t;S.fl=n;}}if(S.fl&&!power(S.fl,t))S.fl=null;}
+function flashes(S,t){if(t<S.now){S.fl=S.next=null;S.last=-9;}S.now=t;const n=S.next;if(n&&t-S.last>=GAP){S.next=null;if(t-n.t<=.45){n.t=S.last=t;S.fl=n;S.stat.flash++;}}if(S.fl&&!power(S.fl,t))S.fl=null;}
 ST.light=(x,z)=>{let r=0,g=0,b=0,w=0,sd=0;for(const p of st.pools){const dx=p.x-x,dz=(p.z-z)*.6,a=p.p/(1+(dx*dx+dz*dz)*.55);if(a<.03)continue;r+=p.c[0]*a;g+=p.c[1]*a;b+=p.c[2]*a;w+=a;sd+=a*Math.max(-1,Math.min(1,dx*.8));}
  const f=st.fl,q=f?power(f,st.now):0;if(q){const dx=f.x-x,dz=f.z-z,a=2.4*q/(1+(dx*dx+dz*dz)*.35);r+=f.c[0]*a;g+=f.c[1]*a;b+=f.c[2]*a;w+=a;sd+=a*Math.max(-1,Math.min(1,dx*1.5));}
  const m=Math.max(r,g,b,1e-4);L_.c[0]=r/m;L_.c[1]=g/m;L_.c[2]=b/m;L_.side=w?sd/w:0;L_.k=Math.min(1,w*.85);return L_;};
