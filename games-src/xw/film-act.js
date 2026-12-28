@@ -140,7 +140,7 @@ function tick(now,t,reduce){if(!V3.scene||!G)return;if(!inst)build();inst.n=inst
       o.x+=lx*.2*knock(g)*e;o.z+=lz*.2*knock(g)*e;o.roll+=(lz>=0?1:-1)*(.12+.5*Math.abs(lz))*wobble(g)*e;o.pitch-=lx*.3*wobble(g)*e;o.yaw+=(k.sh&&!k.hull?.12:.34)*(hash(k.seed,9)-.5)*2*knock(g)*e}
     if(D){doom(D,(now-D.t)/1000,m,mdl,U,r,o,s);live=true}
     if(live||U.act){U.act=live;Qt.setFromEuler(Eu.set(o.roll,o.yaw,o.pitch,'YZX'));if(o.q)Qt.premultiply(o.q);mdl.quaternion.copy(Qt).multiply(U.q0);mdl.position.x=o.x*r;mdl.position.z=o.z*r;mdl.position.y=(D?3.6:mdl.position.y)+o.y*r;if(live)V3.busyAct=1}
-    if(U.dm==null||!(R.aim&&R.aim.f.d===id)&&now>=(V3.hitAt[id]||0)&&!(typeof BF!=='undefined'&&BF.wave&&BF.wave.R&&BF.wave.R.d===id&&!BF.wave.gone)&&!UI.fx.some(f=>f.id===id&&f.k!=='say')){U.dm=hullDmg(s);if(mdl.damage&&!D)mdl.damage(U.dm?U.dm*2>=s.hull?2:1:0)}
+    if(U.dm==null||!(R.aim&&R.aim.f.d===id)&&now>=(V3.hitAt[id]||0)&&!(typeof BF!=='undefined'&&BF.wave&&BF.wave.R&&BF.wave.R.d===id&&!BF.wave.gone)&&!UI.fx.some(f=>f.id===id&&f.k!=='say'))U.dm=hullDmg(s);if(mdl.damage&&!D)mdl.damage(U.dm?U.dm*2>=s.hull?2:1:0);
     if(mdl.power){const g=D?(now-D.t)/1000:0;mdl.power(D?Math.max(0,1-g*2.2+.9*noise(g*17,3)):calm?1:.75+o.burn*1.5)}
     if(s.alive&&m.visible&&!calm)sick(s,m,mdl,r,t,now,o)}
   bolts(now);hits(now);dial(now,calm);
@@ -150,7 +150,7 @@ function tick(now,t,reduce){if(!V3.scene||!G)return;if(!inst)build();inst.n=inst
   X.act.busy=!!(R.aim||now-(V3.sizing||-1e9)<60||Object.keys(R.fly).length||R.shots.length||R.burst.length||R.dial||R.hits.some(h=>now-h.t<2600))}
 const _v2=new THREE.Vector2();
 // engines: they burn before the ship moves, brighter out of a hard turn, and leave a short thread of light on the way it really flew
-function trail(F,a,r,now,s){const M=F.M,c=XWF.ink(sideCol3(s.side).trim);Cc.set(c);for(let j=0;j<16;j++){const g=a-j*.026,k=(g-M.lead)/M.dur;if(g<0||k<-.4)break;const p=at(M.P,k),b=M.burn[clamp(Math.round(g*HZ),0,M.N-1)]*Math.pow(1-j/16,1.6)*(j&&(k<=0||k>=1)?0:1);if(b<.02)continue;const w=W(p[0]-Math.cos(p[2])*r*8.4,p[1]-Math.sin(p[2])*r*8.4,3.6),h=j?0:.9;dot(w.x,w.y,w.z,r*(j?.5:.85)*(1-j*.035)*(.7+.3*b),Cc.r*b*.9+h*b,Cc.g*b*.9+h*b*.8,Cc.b*b*.9+h*b*.6)}}
+function trail(F,a,r,now,s){const M=F.M,c=XWF.ink(sideCol3(s.side).trim);Cc.set(c);for(let j=0;j<16;j++){const g=a-j*.026,k=(g-M.lead)/M.dur;if(g<0||k<-.4)break;const p=at(M.P,k),b=M.burn[clamp(Math.round(g*HZ),0,M.N-1)]*Math.pow(1-j/16,1.6)*(j&&(k<=0||k>=1)?0:1);if(b<.02||!j&&M.flip&&k>.86)continue;const w=W(p[0]-Math.cos(p[2])*r*8.4,p[1]-Math.sin(p[2])*r*8.4,3.6),h=j?0:.9;dot(w.x,w.y,w.z,r*(j?.5:.85)*(1-j*.035)*(.7+.3*b),Cc.r*b*.9+h*b,Cc.g*b*.9+h*b*.8,Cc.b*b*.9+h*b*.6)}}
 // a damaged ship trails smoke, one with a single point left has an engine that coughs: always the same six puffs, nothing is born or kept
 function sick(s,m,mdl,r,t,now,o){const d=m.userData.dm,left=s.hull-d;if(!d||s.huge)return;const bad=left<=1,n=bad?7:4,e=mdl.localToWorld(V(-U0(m)*.55,.1,(hash(sid(s.id),3)-.5)*U0(m)*.5)),L=X.light(e.x,e.z,t);
   for(let i=0;i<n;i++){const u=(t/2.2+i/n)%1,k=sid(s.id)+i;dot(e.x+(hash(k,1)-.5)*r*.5*u+r*.55*u,e.y+u*r*.4,e.z-r*.35*u+(hash(k,2)-.5)*r*.4*u,r*(.22+.75*u),.05+L.r*.3,.05+L.g*.3,.055+L.b*.3,(bad?.5:.3)*(1-u)*sm(u*6))}
