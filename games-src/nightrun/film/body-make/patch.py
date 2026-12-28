@@ -54,20 +54,16 @@ def face(o,sk):   # seen from the front. u 32 = the middle, 1 = 3 mm; v from y 1
     both([(17,20),(34,14),(34,76),(12,76),(16,62),(21,48),(19,36)],c_(sk,.72));both([(8,46),(21,40),(19,50),(13,62),(9,58)],c_(sk,.64 if f.get('gaunt',1) else .78));both([(3,28),(16,26),(18,33),(12,37),(4,35)],c_(sk,.45))
     im=im.filter(ImageFilter.GaussianBlur(1.1*K));d=ImageDraw.Draw(im)
     d.polygon(q([(31,27),(33.6,27),(35,43),(32,46),(30.4,43)]),fill=c_(sk,1.16));d.polygon(q([(33.8,28),(36.6,43),(34.6,45),(34,40)]),fill=c_(sk,.55));both([(8,41),(18,37.5),(14,43)],c_(sk,1.12))
-    ey=33
+    ey=33;so=Image.new('RGB',im.size,0)
+    both([(2.6,ey-4),(10,ey-6.5),(19,ey-5),(19,ey+1.5),(11,ey+4),(4,ey+2.4)],c_(sk,.40));im=im.filter(ImageFilter.GaussianBlur(.9*K));d=ImageDraw.Draw(im)
     for s in(1,-1):
-        P=lambda L:q([(32+s*x,y) for x,y in L]);d.polygon(P([(5.2,ey+1),(8,ey-1.6),(12.5,ey-2),(16.4,ey-.4),(13,ey+2.2),(8,ey+2.4)]),fill=(196,190,180));cx=32+s*10.2
-        d.ellipse([(cx-2.3)*K,(ey-2.1)*K,(cx+2.3)*K,(ey+2.4)*K],fill=f.get('eye',(70,110,110)));d.ellipse([(cx-1.2)*K,(ey-1.2)*K,(cx+1.2)*K,(ey+1.3)*K],fill=(8,8,10));d.ellipse([(cx-.2)*K,(ey-1.3)*K,(cx+.8)*K,(ey-.3)*K],fill=(250,250,250))
-    st([(4.6,ey+1.2),(8,ey-1.9),(13,ey-2.4),(17.2,ey-.4)],1.9,blk);st([(7,ey+2.7),(12,ey+3),(15.5,ey+1.4)],.8,c_(sk,.3))
-    both([(3,ey-4),(10,ey-6),(18,ey-5),(18,ey-1.5),(12,ey-1.4),(6,ey-.2)],c_(sk,.5));st([(3.0,ey-1.9),(8,ey-4.4),(14,ey-6.4),(19,ey-5.2)],f.get('brow',3.8),c_(f.get('hair',(26,22,20))));st([(1.6,ey-7),(2.2,ey-3.4)],.8,c_(sk,.3))
+        P=lambda L:q([(32+s*x,y) for x,y in L]);d.polygon(P([(5.4,ey+1.5),(9,ey+.1),(14.6,ey-.5),(13,ey+1.8),(8.6,ey+2.4)]),fill=(186,180,170));cx=32+s*9.8;d.ellipse([(cx-1.8)*K,(ey-.3)*K,(cx+1.8)*K,(ey+2.5)*K],fill=c_(f.get('eye',(70,110,110)),.7));d.ellipse([(cx-.9)*K,(ey+.2)*K,(cx+.9)*K,(ey+1.9)*K],fill=(6,6,8));d.ellipse([(cx-.1)*K,(ey+.2)*K,(cx+.6)*K,(ey+.9)*K],fill=(240,240,240))
+    st([(4.4,ey+1.8),(9,ey-.2),(13,ey-1.1),(17,ey-1.3)],1.8,blk);st([(7,ey+2.9),(11,ey+3.2),(15,ey+1.8)],.9,c_(sk,.28))
+    st([(2.4,ey-1.2),(8,ey-3.6),(14,ey-5.8),(19.4,ey-4.6)],f.get('brow',3.8),c_(f.get('hair',(26,22,20))));st([(1.4,ey-6.4),(2.0,ey-2.2)],1.0,c_(sk,.28))
     st([(3.6,43),(4.8,45.6),(2.6,46.8)],1.1,blk);stroke(d,q([(28.8,47),(32,47.8),(35.2,47)]),1.1*K,blk);st([(6,46.5),(9,50.5),(9.4,55)],.8,c_(sk,.42))
-    stroke(d,q([(23.6,55.4),(28,54),(32,54.6),(36,54),(40.4,55.4)]),1.5*K,blk);stroke(d,q([(27,57.4),(32,58.4),(37,57.4)]),1.6*K,c_(sk*A([1,.72,.7]),.92));stroke(d,q([(28,61),(32,61.8),(36,61)]),1.1*K,c_(sk,.45))
+    stroke(d,q([(22.6,57),(27,54.6),(32,54.2),(37,54.6),(41.4,57)]),1.5*K,blk);stroke(d,q([(27,57.4),(32,58.4),(37,57.4)]),1.6*K,c_(sk,.60));stroke(d,q([(28,61),(32,61.8),(36,61)]),1.1*K,c_(sk,.45))
     if f.get('stubble'):
-        r=np.random.RandomState(1)
-        for _ in range(900):
-            x=r.rand()*42-21;y=48+r.rand()*20
-            if abs(x)<13-(y-48)*.0 and y<52 and abs(x)<8:continue
-            d.ellipse([(32+x)*K,y*K,(32+x+.45)*K,(y+.6)*K],fill=c_(sk,.42))
+        m=Image.new('L',im.size,0);md=ImageDraw.Draw(m);md.polygon(q([(9,40),(16,47),(24,49),(32,50),(40,49),(48,47),(55,40),(55,73),(9,73)]),fill=78);md.ellipse([26*K,55.5*K,38*K,60*K],fill=40);im.paste(Image.new('RGB',im.size,c_(sk*A([.8,.95,1.1]),.34)),(0,0),m.filter(ImageFilter.GaussianBlur(2.2*K)));d=ImageDraw.Draw(im);stroke(d,q([(22.6,57),(27,54.6),(32,54.2),(37,54.6),(41.4,57)]),1.6*K,blk)
         for y in(20,23.5):stroke(d,q([(22,y+1),(32,y),(42,y+1)]),.9*K,c_(sk,.4))
     for P in f.get('scars',[]):stroke(d,q(P),1.1*K,c_(sk*A([1,.55,.5]),.75))
     if 'fringe' in f:   # his hair falls over the forehead
@@ -85,7 +81,7 @@ def strip(who,w):   # his weapon laid flat: along the line p0 -> p1 in his frame
 def atlas(V,o,who):
     base=texture(V,UP,who);H=max(V.h,252);im=Image.new('RGB',((V.w+EX)*UP,H*UP),(30,32,38));im.paste(base,(0,0));C={k:(med(V,r) if len(r)==4 else A(r,float)) for k,r in o['cols'].items()};x=V.w
     def put(n,p):b=BOX[n];im.paste(p.resize(((b[2]-b[0])*UP,(b[3]-b[1])*UP),Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.5,60,2)),((x+b[0])*UP,b[1]*UP))
-    put('face',face(o,C['skin']));Q=o['cloth'];tone=lambda p,k:Image.fromarray(np.clip(np.asarray(p).astype(float)*((C[k]@A([.35,.5,.15]))*.78/(np.asarray(p).reshape(-1,3).mean(0)@A([.35,.5,.15]))),0,255).astype(np.uint8));put('coat',quilt(base,Q['coat'],3,tone=lambda p:tone(p,'coat'),band=o.get('line') if who=='kai' else None));put('pants',quilt(base,Q['pants'],5,seam=0,tone=lambda p:tone(p,'pants')));put('pack',pack(C.get('pack',C['pants']),o.get('line')));put('boot',boot(C['boot']));put('hair',quilt(base,Q.get('hood',Q['coat']),12))
+    put('face',face(o,C['skin']));Q=o['cloth'];tone=lambda p,k:Image.fromarray(np.clip(np.asarray(p).astype(float)*(lambda m:((C[k]@A([.35,.5,.15]))*.80/(m@A([.35,.5,.15])))*((C[k]/(C[k]@A([.35,.5,.15])))/(m/(m@A([.35,.5,.15]))))**.55)(np.asarray(p).reshape(-1,3).mean(0)),0,255).astype(np.uint8));put('coat',quilt(base,Q['coat'],3,calm=1. if who=='kai' else .6,tone=lambda p:tone(p,'coat'),band=o.get('line') if who=='kai' else None));put('pants',quilt(base,Q['pants'],5,seam=0,tone=lambda p:tone(p,'pants')));put('pack',pack(C.get('pack',C['pants']),o.get('line')));put('boot',boot(C['boot']));put('hair',quilt(base,Q.get('hood',Q['coat']),12))
     if 'weapon' in o:s,_=strip(who,o['weapon']);b=BOX['arms'];im.paste(s,((x+b[0])*UP,b[1]*UP))
     return im,A([V.w+EX,H],float)
 def lay(B,V,o,uv,use,nm,who=''):   # which triangle takes which patch
@@ -99,6 +95,8 @@ def lay(B,V,o,uv,use,nm,who=''):   # which triangle takes which patch
     to(has('shaft')&un,'boot',.5+(z-np.sign(c[:,2])[:,None]*.12)/.18,(.42-y)/.40);to(has('hood')&un,'hair',.5+z/.30,(1.80-y)/.32)
     ri=np.hypot(c[:,1]-1.655,c[:,2]);J=has('hood')&(c[:,0]>.03)&((ri<.108)|(np.einsum('ij,ij->i',n,np.stack([c[:,0]*0,c[:,1]-1.655,c[:,2]],1))<0));use[J]=2;to(J,'hair',.5+z/.30,(1.80-y)/.32)   # the lining of the hood
     px=np.asarray(V.im).astype(int);q=uv.mean(1);s=px[np.clip(q[:,1].astype(int),0,V.h-1),np.clip(q[:,0].astype(int),0,V.w-1)];sk=(use<4)&(s[:,0]>s[:,2]+34)&(s[:,0]>105);to(sk&has('hood')&(o.get('ownface',0)>0),'hair',.5+z/.30,(1.80-y)/.32)   # no skin on cloth
+    if o.get('jaw'):to(has('neck'),'face',.36+z*0+.02*(z>0),.60+0*y)
+    to(has('pocket')&(o.get('packall',0)>0),'pack',.5+(x+.235)/.20,.60+.36*(1.26-y)/.18)
     a=B.R['a'];sg=np.sign(c[:,2]);t=y*a[1]+z*a[2]*sg[:,None]-(B.R['S']@a);to(has('arm')&un,'coat',.5+x/.24,(t+.08)/.66)
     pk=has('pack');ba=pk&(np.abs(n[:,0])>.6)
     if pk.any():p=v[pk];to(ba,'pack',.5+z/(p[:,:,2].max()*2.1),(p[:,:,1].max()-y)/(np.ptp(p[:,:,1])))
