@@ -102,16 +102,19 @@ CY.draw=(t,scroll,o={})=>{const S=st;if(!S)return;const gl=S.gl,v=S.v,q=STEPS[S.
  const inst=(va,verts,cnt)=>{if(!cnt)return;gl.bindVertexArray(va.v);gl.drawArraysInstanced(gl.TRIANGLES,0,verts,cnt);S.stat.draws++;S.stat.tris+=verts/3*cnt;};
  const glow=(mode,extra)=>{P.glow.use({gain:S.portrait?1.7:1,VP,eye:e,rt:x,upv:y,T:t,flip:1,mode,lx:[lx[0],lx[1],0,0],...extra});for(const c of vis){if(mode&&c.row!=='near')continue;P.glow.set({off:[c.ox,0,0,0]});inst(c.glow,6,c.nGlow);}P.glow.set({off:[0,0,0,0]});inst(S.dyn.glow,6,ng);};
  const full=()=>{gl.bindVertexArray(S.tri);gl.drawArrays(gl.TRIANGLES,0,3);S.stat.draws++;S.stat.tris++;};
- // 1 light on walls and ground, from one list
- gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.bindFramebuffer(gl.FRAMEBUFFER,S.lm.f);gl.viewport(0,0,512,192);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
- for(const m of S.portrait?[1,2,3]:[1,3]){gl.viewport(0,(m-1)*64,512,64);glow(m);}gl.disable(gl.BLEND);
  // 2 the mirror picture for wet ground and river, 3 the city
  const scene=(pr,flip,w,h,mir)=>{gl.viewport(0,0,w,h);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clearDepth(1);gl.clear(gl.DEPTH_BUFFER_BIT);gl.depthFunc(gl.LEQUAL);gl.enable(gl.CULL_FACE);gl.cullFace(flip<0?gl.FRONT:gl.BACK);
   bind(0,S.nz);bind(1,S.gt);bind(2,S.lm.t);bind(3,mir?S.nz:S.mir.t);
-  pr.use({VP,flip,eye:flip<0?e:e,T:t,NZ:0,GL:1,LM:2,MR:3,lx:[lx[0],lx[1],0,0],fogLo:M.fogLo,fogHi:M.fogHi,amb:M.amb,low:M.low,dens:M.dens*(S.portrait?.8:1),cx,wet:1,litK:M.lit,R:[w,h],river:M.sea||[r1,r2,r3,r4],acc});
+  pr.use({grey:o.grey?1:0,VP,flip,eye:flip<0?e:e,T:t,NZ:0,GL:1,LM:2,MR:3,lx:[lx[0],lx[1],0,0],fogLo:M.fogLo,fogHi:M.fogHi,amb:M.amb,low:M.low,dens:M.dens*(S.portrait?.8:1),cx,wet:1,litK:M.lit,R:[w,h],river:M.sea||[r1,r2,r3,r4],acc});
   for(const c of vis){const d=S.portrait?c.ox:0,few=(S.portrait&&c.row==='near'&&d>q.far)||(mir&&c.row!=='near')||(mir&&d>100);pr.set({off:[c.ox,0,0,0]});inst(c.box,S.nb,few?c.nBig:c.nBox);inst(c.cyl,S.nc,few?c.cBig:c.nCyl);}
-  pr.set({off:[0,0,0,0]});inst(S.dyn.box,S.nb,nd);if(!mir)inst(S.ground.box,S.nb,1);
+  pr.set({off:[0,0,0,0]});inst(S.dyn.box,S.nb,nd);if(!mir)inst(S.ground.box,S.nb,1);if(o.grey)return;
   gl.disable(gl.CULL_FACE);gl.depthMask(false);P.sky.use({rx:x.map(k=>k*v.tx),uy:y.map(k=>k*v.ty),fw:z,T:t,cx,flip:1,NZ:0,fogLo:M.fogLo,fogHi:M.fogHi,sky:M.sky,star:M.dry||0});full();};
+ if(o.grey){gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,S.ms?S.ms.f:S.main.f);gl.clearColor(.6,.6,.6,1);gl.clear(gl.COLOR_BUFFER_BIT);scene(P.box,1,S.rw,S.rh,false);gl.disable(gl.CULL_FACE);gl.disable(gl.DEPTH_TEST);   // grey film: shapes only
+  if(S.ms){gl.bindFramebuffer(gl.READ_FRAMEBUFFER,S.ms.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,S.main.f);gl.blitFramebuffer(0,0,S.rw,S.rh,0,0,S.rw,S.rh,gl.COLOR_BUFFER_BIT,gl.NEAREST);}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,S.W,S.H);bind(0,S.main.t);P.fin.use({S:0,grey:1});full();done(S);return;}
+ // 1 light on walls and ground, from one list
+ gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.bindFramebuffer(gl.FRAMEBUFFER,S.lm.f);gl.viewport(0,0,512,192);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+ for(const m of S.portrait?[1,2,3]:[1,3]){gl.viewport(0,(m-1)*64,512,64);glow(m);}gl.disable(gl.BLEND);
  gl.bindFramebuffer(gl.FRAMEBUFFER,S.mir.f);scene(P.low,-1,S.mir.w,S.mir.h,true);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,S.mir.t);gl.generateMipmap(gl.TEXTURE_2D);
  gl.bindFramebuffer(gl.FRAMEBUFFER,S.ms?S.ms.f:S.main.f);scene(P.box,1,S.rw,S.rh,false);
  if(q.hal){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);glow(0);gl.disable(gl.BLEND);}

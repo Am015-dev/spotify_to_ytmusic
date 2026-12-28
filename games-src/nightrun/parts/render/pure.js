@@ -113,4 +113,5 @@ const PURL=window.PURL={K:90/520,get PK(){return wcv!==cv?2.1:1.3;},   // W215/W
     if(G.empT>0&&!film)AH.pic('fx-pw-bomb-pulse',(0.6-G.empT)*2800,P.x,P.y,0,Math.min(1,G.empT*2.2));
     ctx.restore();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
     if(PT){ctx=vctx;ctx.setTransform(0,-1,1,0,0,cv.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(wcv,0,0);ctx.imageSmoothingEnabled=true;ctx.setTransform(VS,0,0,VS,0,0);if(!film)this.air(PW_,PH_,t);if(running&&!HUDOFF)drawHUDP(t);}
-    else{if(!film)this.air(W,H,t);if(running&&!HUDOFF){drawHUD(t);PW.hud(t);}}}};
+    else{if(!film)this.air(W,H,t);if(running&&!HUDOFF){drawHUD(t);PW.hud(t);}}
+    if(film&&FILMV.grey)FILMV.over(t);}};   // ?grey=1: plain lines and the name of the moment instead of all of the above

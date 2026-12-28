@@ -6,7 +6,7 @@ const L = require('./lib.js'), { ok, done } = L, W = process.argv[2] || 'all';
   const open = (q, init, w, h, t) => L.open(b.br, b.base, w || 640, h || 360, '?nomusic=1&sim=1' + q, null, !!t, init);
   const draw = p => p.evaluate(async () => { for (let i = 0; i < 40; i++) { __mnr.render(1, 0); if (FILMV.on || (FILMV.why && i > 3)) break; await new Promise(r => setTimeout(r, 200)); } __mnr.render(1, 0); return { on: FILMV.on, live: FILMV.live, why: FILMV.why, q: FILMV.q, note: FILMV.note(), cv: !!document.getElementById('film') }; });
   if (W !== 'fall') {   // one whole stage with its boss. (1) what does drawing change in the game's state? never more than classic does. (2) the same dice give the same run, as far as two classic runs agree
-    const p = await open('&film=3'); await p.evaluate(() => { const m = __mnr; m.startStory(1); m.simOn(true); for (const k in m.ART.ANIM.s) if (/^(ship|fx|boss)/.test(k)) m.ART.anim(k); }); await draw(p); await L.sleep(3000);
+    const p = await open('&film=3&act=1'); await p.evaluate(() => { const m = __mnr; m.startStory(1); m.simOn(true); for (const k in m.ART.ANIM.s) if (/^(ship|fx|boss)/.test(k)) m.ART.anim(k); }); await draw(p); await L.sleep(3000);
     const run = async look => { await p.evaluate(l => { __mnr.abort(); __mnr.setVal('look', l); __mnr.startStory(1); }, look); if (look === 'new') await draw(p);
       return p.evaluate(() => { const m = __mnr; m.abort(); const R = Math.random, N = performance.now, D = Date.now; let sd = 99, ck = 0; Math.random = () => (sd = sd * 16807 % 2147483647) / 2147483647; performance.now = () => ck; Date.now = () => 1.7e12 + ck;
         m.startStory(1); m.simOn(true); const o = [], ch = {}; let live = 0, boss = 0;
