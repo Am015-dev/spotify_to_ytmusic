@@ -42,10 +42,11 @@ const FILMV=window.FILMV=(()=>{
       if(e.hp<m.hp&&e.flash>0&&t-m.t>.07){m.t=t;F.hits.push(push({kind:'hit',t,id:m.id,power:.3},e.x-e.r*.7,e.y+Math.sin(m.id*7+t*9)*e.r*.4,1,0));}m.hp=e.hp;}
     for(const h of F.hits)if(h.end&&h.a)L.push(h.a);
     if(!G.dead&&F.ship())L.push(push({id:'me',kind:'ship',len:PURL.pl()*U},P.x,P.y));
-    for(const b of G.pb)if(PURL.plain(b)){const a=PURL.fade(b);if(a>.3)L.push(push({kind:'shot',big:!!(b.big||b.hv)},b.x,b.y,b.vx||1,b.vy||0));}
+    for(const b of G.pb)if(PURL.plain(b)){const a=PURL.fade(b);if(a>.3)L.push(push({kind:'shot',big:!!b.hv},b.x,b.y,b.vx||1,b.vy||0));}
     F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)L.push(h);
     const s=G.scroll*U*(port?6.5:4.5);CITY.draw(t,s,{still:1});CITY.front(t,s);
     gl.clear(gl.DEPTH_BUFFER_BIT);F.A.opt.scroll=s*.004;F.A.opt.jx=sh?rnd(-sh,sh)*.4:0;F.A.opt.jy=sh?rnd(-sh,sh)*.4:0;F.A.draw(L,t,CITY.light,CITY.flash);feed();};
+  F.tone=()=>{const M=F.live&&CITY.MOODS[MOOD[G.di]],h=c=>'rgb('+c.map(v=>Math.round(255*Math.min(1,v)))+')';return M?[M.name,h(M.neon[0]),h(M.neon[2]),h(M.lamp)]:null;};   // the owner's sprites take the light of the place: sign colour from above, street lamps from below
   F.ship=()=>F.live&&shipDef().id==='std';
   // the end of an enemy: a model breaks up where it was; a sprite keeps the owner's clip and only lights up the walls
   F.end=(e,boss)=>{if(!F.live||!e)return;const t=G.t,m=K.get(e),k=F.has(e),h=push({kind:'hit',t,power:boss?2.2:e.type==='gunship'?1.5:.8,id:m?m.id:'s'+t,end:true},e.x,e.y,1,0);
