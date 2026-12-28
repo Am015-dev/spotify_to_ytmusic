@@ -7,7 +7,7 @@
   var ls = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del: function (k) { try { localStorage.removeItem(k); } catch (e) { } } };
   var N = function (n, c, c2) { return { id: 'L' + (N.i = (N.i || 0) + 1), k: 'n', n: n, c: c2 ? [c, c2] : [c] }; };
   // the four stages: [name, what is new and my goal (at most 25 words)]
-  var STG = [null, ['Wake a Sleeper', 'Together, win 4 Stars before anyone runs out of cards. Goal: fill a row and wake a Sleeper.'],
+  var STG = [null, ['Wake a Sleeper', 'Together, win 4 Stars before cards run out. Each turn, place one card. Goal: fill a row, wake a Sleeper.'],
     ['Curses', 'New: a woken Sleeper’s curse stops some cards. Goal: wake one more Sleeper.'],
     ['Gems and River', 'New: Gems stop a curse; the River takes stuck cards. Goal: make one Gem.'],
     ['Win the Stars', 'New: signal stones, Favors and power cards. Goal: win 4 Stars together.']];
