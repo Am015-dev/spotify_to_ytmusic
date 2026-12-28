@@ -9,10 +9,12 @@ const gc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getC
  this.addEventListener('webglcontextlost',()=>{if(T.mem<2e6)return;T.lost++;say('3D LOST (memory about '+Math.round(T.mem/1e6)+' MB, most '+Math.round(T.max/1e6)+')')},true);
  const w=(n,f)=>{const o=g[n];if(o)g[n]=function(...x){const r=o.apply(g,x);try{f(x,r)}catch(e){}return r}},put=(o,b)=>{if(!o)return;T.mem+=b-(sz.get(o)||0);sz.set(o,b);T.max=Math.max(T.max,T.mem)};
  let tx=null,rb=null,bf={};w('bindTexture',x=>tx=x[1]);w('bindRenderbuffer',x=>rb=x[1]);w('bindBuffer',x=>bf[x[0]]=x[1]);w('texStorage2D',x=>put(tx,x[3]*x[4]*B(x[2])*(x[1]>1?1.33:1)));w('texImage2D',x=>{if(x.length>=8&&x[1]===0)put(tx,x[3]*x[4]*B(x[2]))});w('renderbufferStorage',x=>put(rb,x[2]*x[3]*B(x[1])));w('renderbufferStorageMultisample',x=>put(rb,Math.max(1,x[1])*x[3]*x[4]*B(x[2])));w('bufferData',x=>put(bf[x[0]],x[1]&&x[1].byteLength||+x[1]||0));for(const n of['deleteTexture','deleteRenderbuffer','deleteBuffer'])w(n,x=>{if(x[0]&&sz.has(x[0])){T.mem-=sz.get(x[0]);sz.delete(x[0])}});w('linkProgram',x=>P.push([g,x[0]]));return g};
-setInterval(()=>{for(let i=0;i<12&&P.length;i++){const[g,p]=P.shift();try{if(!g.isContextLost()&&g.isProgram(p)&&!g.getProgramParameter(p,g.LINK_STATUS)){const s=g.getAttachedShaders(p)||[];say('surface refused: '+(g.getProgramInfoLog(p)||'')+' '+s.map(q=>g.getShaderInfoLog(q)||'').join(' '))}}catch(e){}}if(T.g&&!T.g.isContextLost()&&!P.length){const e=T.g.getError();if(e)say('gl error '+e)}draw()},1500);
+setInterval(()=>{for(let i=0;i<12&&P.length;i++){const[g,p]=P.shift();try{/* never ask about an unfinished program: that stops the page until it is built */const x=g.__x===undefined?g.__x=g.getExtension('KHR_parallel_shader_compile'):g.__x;if(x&&!g.isContextLost()&&g.isProgram(p)&&!g.getProgramParameter(p,x.COMPLETION_STATUS_KHR)){P.push([g,p]);continue}if(!g.isContextLost()&&g.isProgram(p)&&!g.getProgramParameter(p,g.LINK_STATUS)){const s=g.getAttachedShaders(p)||[];say('surface refused: '+(g.getProgramInfoLog(p)||'')+' '+s.map(q=>g.getShaderInfoLog(q)||'').join(' '))}}catch(e){}}if(T.g&&!T.g.isContextLost()&&!P.length){const e=T.g.getError();if(e)say('gl error '+e)}draw()},1500);
 let box;function draw(){if(!document.body)return;if(!box){box=document.createElement('div');box.style.cssText='position:fixed;z-index:2147483000;left:6px;bottom:34%;max-width:92vw;background:#000d;color:#fff;font:600 13px/1.35 system-ui;border-radius:9px;white-space:pre-wrap;word-break:break-word';box.onclick=e=>{e.stopPropagation();T.open=!T.open;draw()};document.body.append(box)}
  const g=T.g;box.style.padding=T.open?'9px 11px':'5px 7px';box.textContent=!T.open?(T.L.length?'! ':'')+'test':['Send me this box:',...T.L.map(l=>l.t+' s  '+l.s),...Object.entries(T.note).map(([k,v])=>k+': '+v),g?'3D '+T.n+', lost '+T.lost+', memory '+Math.round(T.mem/1e6)+' of '+Math.round(T.max/1e6)+' MB, limits '+[g.MAX_VARYING_VECTORS,g.MAX_TEXTURE_IMAGE_UNITS,g.MAX_TEXTURE_SIZE].map(k=>g.getParameter(k)).join(' ')+', '+innerWidth+'x'+innerHeight+' @'+devicePixelRatio:'no 3D'].join('\n')}
 })();
+/* overdrive: start times, old and new look alike */
+if(window.__T&&/overdrive-new/.test(location.pathname)){const N=window.__T.note,s=()=>(performance.now()/1000).toFixed(1)+' s';let a=0,iv=setInterval(()=>{const l=document.querySelector('#loading'),c=document.querySelector('#ld2');if(!l||!c)return;if(!N.menu&&l.hidden)N.menu=s();const d=!c.hidden&&!c.classList.contains('out');if(d&&!a)a=performance.now();if(a&&!d){N.city=((performance.now()-a)/1000).toFixed(1)+' s'+(/film=0/.test(location.search)?' (old look)':'');clearInterval(iv)}},60)}
 </script><base href="../../nebula-aces/"><!-- Copyright (c) 2026 Am015-dev. All rights reserved. Not licensed for copying, modification or redistribution; see LICENSE in the source repository. --><meta name="copyright" content="&copy; 2026 Am015-dev. All rights reserved.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1737,7 +1739,7 @@ html.ph:not(.ph-big) .ph-chip i.you{display:none}
 #bfdial .dwd .rk{margin-left:8px;background:#a01020;color:#fff}
 #bfdial .dwin .btn{flex:0 0 auto;min-height:44px}#bfdial .dwin .btn:disabled{opacity:.45}
 #bfdial .dface{border-radius:0 0 12px 12px;border:2px solid #59627e;background:#171c30;box-shadow:none;grid-template-columns:repeat(5,1fr);gap:5px;padding:7px}
-#bfdial .dface.six{grid-template-columns:repeat(6,1fr)}#bfdial .dface.seven{grid-template-columns:repeat(7,1fr)}
+html.bf:not(.bf-wide) #bfdial .dface.tall{gap:2px 5px;padding:4px 7px}#bfdial .dface.six{grid-template-columns:repeat(6,1fr)}#bfdial .dface.seven{grid-template-columns:repeat(7,1fr)}
 #bfdial .ditem,#bfdial .ditem.g,#bfdial .ditem.r{position:relative;left:auto;top:auto;width:100%;height:44px;border-radius:8px;border:0;color:#10131f;background:#e9ecf5;font:800 24px/1 "Exo 2",sans-serif;gap:2px;transition:none}
 #bfdial .ditem.g{background:#7fe0a5}#bfdial .ditem.r{background:#c62839;color:#fff}
 #bfdial .ditem b{font-size:18px}
@@ -1765,6 +1767,7 @@ html.bf-wide #bfdial .dwin{flex-wrap:wrap}html.bf-wide #bfdial .dwd{height:66px;
 html.bf-wide #bfdice,html.bf-wide #bfdice.res{bottom:auto;right:auto;margin:0;width:720px;max-width:720px;border:3px solid #59627e;border-radius:14px;padding:12px 18px}
 html.bf-wide #bfdice .die,html.bf-wide #bfdice .die svg{width:86px;height:92px}html.bf-wide #bfdice .dw em{font-size:18px}
 html.bf-wide #bfdice .dice:has(.dw:nth-child(7)) :is(.die,.die svg){width:62px;height:66px}
+html.bf-wide #bfdice.slim{width:410px}html.bf-wide #bfdice.slim :is(.die,.die svg){width:58px;height:62px}html.bf-wide #bfdice.slim .dice{flex-wrap:wrap}
 html.bf-wide .bfd-r{grid-template-columns:130px 1fr}html.bf-wide .bfd-r .who{font-size:16px}html.bf-wide .bfd-r .who b{font-size:20px}html.bf-wide .bfd-out,html.bf-wide .bfd-out b{font-size:24px!important}
 #bfside.strip{position:absolute;left:0;right:0;bottom:calc(var(--dbar,90px) + 2px);display:flex;gap:6px;padding:0 6px;box-sizing:border-box;overflow:auto;pointer-events:auto;align-items:flex-start}#bfside.strip[hidden]{display:none}
 html #bfside.strip section{position:static;width:auto;flex:min(3,var(--y,1)) 1 0;padding:5px;gap:5px;flex-direction:row;flex-wrap:wrap;border:0;border-top:4px solid #3f8cff;border-radius:10px;overflow:visible}html #bfside.strip section.e{border-top-color:#e0304a;flex-grow:min(3,var(--e,1))}
@@ -8947,8 +8950,8 @@ function placePlates(now){const cv=V3.r.domElement,Wd=cv.clientWidth,Ht=cv.clien
   // while a move is being chosen the plates also stay off the places where the moves end; and never on the line of a shot
   const ends=[],dot=q=>{const c=P(W(q.x,q.y));ends.push([c[0]-10,c[1]-10,c[0]+10,c[1]+10])};if(BF.sel&&G&&G.phase==='plan'&&!BF.wave){const s=ship(BF.sel),r=B(s)*.6;if(s)dialOf(s).forEach(m=>{const p=finalPose(s,B(s),m),a=P(W(p.x-r,p.y+r)),b=P(W(p.x+r,p.y-r));ends.push([a[0],a[1],b[0],b[1]]);tplPoints(s,B(s),m,4).slice(1).forEach(dot)})}
   if(BF.shot)for(let i=1;i<8;i++)dot({x:BF.shot[0].x+(BF.shot[1].x-BF.shot[0].x)*i/8,y:BF.shot[0].y+(BF.shot[1].y-BF.shot[0].y)*i/8});
-  const over=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1])),done=[];
-  for(const {s,c,r} of S){const el=V3.labels[s.id],off=c[0]<-r||c[0]>Wd+r||c[1]<-r||c[1]>Ht+r;el.style.display=off?'none':'';if(off)continue;const w=el.offsetWidth,h=el.offsetHeight,x=c[0],y=c[1],g=4;
+  const over=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1])),done=[],nm=BF.named&&BF.named();
+  for(const {s,c,r} of S){const el=V3.labels[s.id],off=c[0]<-r||c[0]>Wd+r||c[1]<-r||c[1]>Ht+r;el.style.display=off||nm&&!nm.has(s.id)?'none':'';if(el.style.display)continue;const w=el.offsetWidth,h=el.offsetHeight,x=c[0],y=c[1],g=4;
     const at=[[x,y+r+g],[x,y-r-g-h],[x+r+g+w/2,y-h/2],[x-r-g-w/2,y-h/2],[x+r+w/2,y+r*.6],[x-r-w/2,y+r*.6],[x+r+w/2,y-r*.6-h],[x-r-w/2,y-r*.6-h],[x,y+r+g+h],[x,y-r-g-2*h]];
     const cost=at.map((p,i)=>{const b=[p[0]-w/2,p[1],p[0]+w/2,p[1]+h];let v=i*12+(w*h-over(b,[2,2,Wd-2,Ht-2]))*4;for(const o of S)v+=over(b,[o.c[0]-o.r,o.c[1]-o.r,o.c[0]+o.r,o.c[1]+o.r])*2;for(const q of done)v+=over(b,q)*2;for(const q of V3.av)v+=over(b,q)*2;for(const q of ends)v+=over(b,q);return v});
     let k=cost.indexOf(Math.min(...cost));if(cost[0]<w*h*.3)k=0;else if(el._at!=null&&cost[el._at]<cost[k]+(/[?&]scn=/.test(location.search)?0:80))/* the test view has no memory: the same picture every time */k=el._at;el._at=k;const p=at[k];el.style.left=p[0].toFixed(1)+'px';el.style.top=p[1].toFixed(1)+'px';done.push([p[0]-w/2-2,p[1]-2,p[0]+w/2+2,p[1]+h+2])}}
@@ -9147,7 +9150,7 @@ for(const k in DESIGN)if(!MODELS[k])MODELS[k]=modelOf(k);
   const opt = X.opt || (() => true);
   const SIDE = [{ paint: 0x1a55cf, glow: 0x3f8cff }, { paint: 0xb91a24, glow: 0xff3a30 }, { paint: 0x1a9a50, glow: 0x4dff9a }], C3 = h => new THREE.Color(h);
   // paint of a fleet: P main plates, Q second plates, S bare steel
-  const PAL = { compact: [0xb8a98a, 0x857a66, 0x67645f], armada: [0x68727f, 0x464e5a, 0x3f454f], outlaw: [0x85714d, 0x585246, 0x4d4a45], steel: [0x6f7a84, 0x4c545d, 0x4a4f55], pale: [0x8f969c, 0x4a525c, 0x41474f] };
+  const PAL = { compact: [0xb8a98a, 0x857a66, 0x67645f], armada: [0x68727f, 0x464e5a, 0x3f454f], outlaw: [0x85714d, 0x585246, 0x4d4a45], steel: [0xb4c0cc, 0x8492a0, 0x5e666f], pale: [0x8f969c, 0x4a525c, 0x41474f] };
 
   // ---------- the cutter: flat areas -> plates with gaps, bent rims and a wear number at each corner ----------
   let D = 1, A0 = .2, R = rng(1), buf;   // D 1 near, 0 far; A0 largest plate
@@ -9276,7 +9279,7 @@ for(const k in DESIGN)if(!MODELS[k])MODELS[k]=modelOf(k);
       const h2 = key === 'hull2', v = .82 + t * .34; if (t > .9) return out(.36, .85, 0, 0, c.copy(P[2])); return out((h2 ? .46 : .54) + t * .12, h2 ? .5 : .25, 0, 0, c.copy((h2 ? t < .8 : t > .76) ? P[1] : P[0]).multiplyScalar(v)); }
     if (opt('ao')) corners0(pos, nor, col, E, n);
     // pale plates paler on top, dark steel stays dark: hulls stand off from the black ground. shortcut: worked out for the quality at the first sight of a class, not again when the player changes it
-    if (opt('deep')) for (let i = 0; i < n; i++) if (!E[i * 4 + 3]) { const j = i * 3, l = Math.min(1, Math.max(0, (col[j] * .3 + col[j + 1] * .6 + col[j + 2] * .1 - .12) / .28)), k = 1 + (V3.post ? .5 : 1.8) * Math.max(0, nor[j + 1]) * l; for (let c = 0; c < 3; c++) col[j + c] *= k; }
+    if (opt('deep')) for (let i = 0; i < n; i++) if (!E[i * 4 + 3]) { const j = i * 3, l = Math.min(1, Math.max(0, (col[j] * .3 + col[j + 1] * .6 + col[j + 2] * .1 - .12) / .28)), k = 1 + (V3.post ? 1 : 1.8) * Math.max(0, nor[j + 1]) * l; for (let c = 0; c < 3; c++) col[j + c] *= k; }
     const g = new THREE.BufferGeometry(); for (const [k, a, s] of [['position', pos, 3], ['normal', nor, 3], ['color', col, 3], ['aM', M, 4], ['aE', E, 4], ['uv', uv, 2]]) g.setAttribute(k, new THREE.BufferAttribute(a, s)); g.scale(k0, k0, k0); g.userData = { part, parts }; g.computeBoundingSphere(); g.computeBoundingBox(); return g; }
   // dark corners, worked out once per class: the ship as a grid of 40 cells, from every corner short rays into the open half; what is shut in (wing roots, under engines, cabin rims) gets darker paint
   function corners0(pos, nor, col, E, n) { let L = 0; for (let i = 0; i < n * 3; i++) L = Math.max(L, Math.abs(pos[i])); const N = 44, c = 2 * L / 40, at = (x, y, z) => (Math.floor(x / c + 22) * N + Math.floor(y / c + 22)) * N + Math.floor(z / c + 22), full = new Uint8Array(N * N * N);
@@ -9292,10 +9295,10 @@ for(const k in DESIGN)if(!MODELS[k])MODELS[k]=modelOf(k);
   // ---------- the material ----------
   const TIME = { value: 0 };
   function metal(side) { const H = hullMaps(), m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 1, normalMap: H.nor, normalScale: new THREE.Vector2(.35, .35), envMapIntensity: .75 });
-    const u = m.userData.u = { uSide: { value: C3(SIDE[side].paint) }, uGlow: { value: C3(SIDE[side].glow) }, uDanger: { value: C3(X.DANGER) }, uPow: { value: 1 }, uHot: { value: 0 }, uMet: { value: 1 }, uHit: { value: [0, 1, 2].map(() => new THREE.Vector4(0, 0, 0, -1)) } };
+    const u = m.userData.u = { uSide: { value: C3(SIDE[side].paint) }, uGlow: { value: C3(SIDE[side].glow) }, uDanger: { value: C3(X.DANGER) }, uPow: { value: 1 }, uRim: { value: 0 }, uHot: { value: 0 }, uMet: { value: 1 }, uHit: { value: [0, 1, 2].map(() => new THREE.Vector4(0, 0, 0, -1)) } };
     m.onBeforeCompile = sh => { Object.assign(sh.uniforms, u);
       sh.vertexShader = 'attribute vec4 aM,aE;varying vec4 vM,vE;varying vec3 vO;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvM=aM;vE=aE;vO=position;');
-      sh.fragmentShader = `uniform vec3 uSide,uGlow,uDanger;uniform float uPow,uHot,uMet;uniform vec4 uHit[3];varying vec4 vM,vE;varying vec3 vO;float fBurn,fChip,fEmb;
+      sh.fragmentShader = `uniform vec3 uSide,uGlow,uDanger;uniform float uPow,uHot,uMet,uRim;uniform vec4 uHit[3];varying vec4 vM,vE;varying vec3 vO;float fBurn,fChip,fEmb;
         float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
         float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}\n` + sh.fragmentShader
         .replace('#include <color_fragment>', `
@@ -9320,6 +9323,8 @@ for(const k in DESIGN)if(!MODELS[k])MODELS[k]=modelOf(k);
         totalEmissiveRadiance+=uGlow*vE.x*uPow*(vE.w<.5?.95:0.);
         if(vE.w>.5&&vE.w<1.5)totalEmissiveRadiance+=mix(uGlow,vec3(1.),.55)*2.6*uPow;
         if(vE.w>1.5){totalEmissiveRadiance+=vec3(.012,.03,.036);}
+        // cold light from the nebula on every edge that turns away from the eye, in the side's colour: lifts the hull out of the orange cloud
+        {float e1=1.-abs(dot(normal,normalize(vViewPosition)));totalEmissiveRadiance+=mix(uGlow,vec3(.75,.88,1.),.3)*uRim*(smoothstep(.12,.75,e1)+.35*smoothstep(.55,.95,vM.z)*step(vE.w,.5))*(1.-fBurn);}
         totalEmissiveRadiance+=mix(uDanger,vec3(1.),smoothstep(.5,1.1,fEmb)*.6)*fEmb*uHot;`); };
     m.customProgramCacheKey = () => 'xwf-ship'; return m; }
   function lightMat(side, u) { return new THREE.ShaderMaterial({ uniforms: { uGlow: u.uGlow, uPow: u.uPow, t: V3.tU || TIME }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
@@ -9342,7 +9347,7 @@ for(const k in DESIGN)if(!MODELS[k])MODELS[k]=modelOf(k);
   X.ship = (id, o = {}) => { const S = shape(id); if (!S) return null; const side = o.side || 0, g = new THREE.Group(), mat = metal(side), u = mat.userData.u, lod = new THREE.LOD(), mk = q => { const m = new THREE.Mesh(q, mat); m.castShadow = m.receiveShadow = true; return m; }, near = mk(S.near), far = mk(S.far), glow = new THREE.Mesh(S.fx, lightMat(side, u)); let pinned = null, state = 0, parts = null; glow.userData.light = true; glow.renderOrder = 4;
     lod.addLevel(near, 0); lod.addLevel(far, 90); const show = k => { near.visible = !k; far.visible = !!k; }, V = new THREE.Vector3(), W3 = new THREE.Vector3();
     // near or far by the size on the screen, not by the distance: today's loop makes ships larger when the camera is far away
-    lod.update = cam => { u.uMet.value = V3.q === 'low' ? .2 : 1; /* Low has no reflections: metal would be black */ if (pinned != null) return show(pinned); V.setFromMatrixPosition(lod.matrixWorld); const px = S.near.boundingSphere.radius * lod.getWorldScale(W3).x * cam.projectionMatrix.elements[5] * (V3.h || innerHeight) * V3.r.getPixelRatio() / Math.max(.1, V.distanceTo(cam.getWorldPosition(W3))); show(px < (near.visible ? 150 : 175)); };
+    lod.update = cam => { u.uRim.value = opt('rim') ? (V3.post ? .18 : .4) : 0; u.uMet.value = V3.q === 'low' ? .2 : 1; /* Low has no reflections: metal would be black */ if (pinned != null) return show(pinned); V.setFromMatrixPosition(lod.matrixWorld); const px = S.near.boundingSphere.radius * lod.getWorldScale(W3).x * cam.projectionMatrix.elements[5] * (V3.h || innerHeight) * V3.r.getPixelRatio() / Math.max(.1, V.distanceTo(cam.getWorldPosition(W3))); show(px < (near.visible ? 150 : 175)); };
     g.add(lod, glow); g.name = id; g.info = S.info; g.pin = k => { pinned = k; show(k || 0); };
     const spot = (n, name) => { const b = S.near.userData.parts[n], a = new THREE.Object3D(); a.name = name; a.userData.part = +n; if (b) b.getCenter(a.position).multiplyScalar(S.k0); g.add(a); return a; };
     g.hull = spot(0, 'hull'); g.wings = [1, 2].filter(n => S.near.userData.parts[n]).map(n => spot(n, 'wing')); g.cockpit = spot(3, 'cockpit'); g.engines = S.eng.map((e, i) => { const a = spot(21 + i, 'engine'); a.position.set(...e.p).multiplyScalar(S.k0); a.userData.r = e.r * S.k0; return a; }); g.guns = Object.keys(S.near.userData.parts).filter(n => n > 40).map(n => { const a = spot(n, 'gun'), b = S.near.userData.parts[n]; a.userData.muzzle = new THREE.Vector3(b.max.x * S.k0, a.position.y, a.position.z); return a; });
@@ -13099,28 +13104,30 @@ function shownXY(s){const m=V3.ships[s.id];if(!m)return {x:s.x,y:s.y};return {x:
 // ---- camera: frame the points that matter, inside the part of the board that is not under the bars ----
 function rayGround(sx,sy){const c=V3.r.domElement;const v=new THREE.Vector2(sx/c.clientWidth*2-1,-(sy/c.clientHeight)*2+1);const rc=new THREE.Raycaster();rc.setFromCamera(v,V3.camera);const p=new THREE.Vector3();return rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),p)?p:null}
 // the part of the screen the mat gets: the same through a whole battle, whatever the tray, the dial or the caption need right now
-const rows=s=>{const v=dialOf(s).map(m=>m.s);return Math.max(...v)-Math.min(...v)+1};
-function reserve(){if(WIDE())return 150;const my=alive().filter(mineS);return Math.max(256,104+47*Math.max(1,...my.map(rows)))}
+const rows=s=>{const v=dialOf(s).map(m=>m.t==='V'?-m.s:m.s)/* backwards lies under the others */;return Math.max(...v)-Math.min(...v)+1};
+function reserve(){if(WIDE())return 150;const my=alive().filter(mineS);const n=Math.max(1,...my.map(rows));return Math.max(256,n>5?364:104+47*n)}   // six speeds: a tighter dial
 // phone: the tray under the board. Its line and buttons stand at its top edge, right under the board, always in the same place; cards and dice lie below them
-const tray=()=>Math.min(reserve(),ov.clientHeight*.5);
+const tray=()=>Math.min(reserve(),ov.clientHeight*.585);   // .585: the dial with five speeds fits under the board (it covered the stern of 22 classes, 28 Dec)
 const barH=()=>{const e=[...btns.children].pop()||hint;return bar.hidden?0:Math.max(0,e.getBoundingClientRect().bottom-bar.getBoundingClientRect().top)};
 const les=()=>typeof GXST!=='undefined'&&!!GXST.active();
 const dockTop=()=>R.classList.contains('gxst-dock-top')?parseFloat(R.style.getPropertyValue('--gxst-dock-h'))||0:0;   // the lesson card above the board
 function fit(pts,minW){if(!v3()||!pts.length)return;const C=V3.cam,cam=V3.camera,from=Object.assign({},C);const c=V3.r.domElement,Wd=c.clientWidth,Ht=c.clientHeight;
   const dh=dockTop();
-  const tp=Math.max((WIDE()?64:50)+(G&&G.ms&&!WIDE()?Math.max(22,(e=>e&&!e.hidden?e.offsetTop+e.offsetHeight-60:0)($('bfms'))):0),dh+6),bt=Math.min(reserve(),Ht*.5),sd=WIDE()?6+Wd*.165:8;
+  const tp=Math.max((WIDE()?64:50)+(G&&G.ms&&!WIDE()?Math.max(22,(e=>e&&!e.hidden?e.offsetTop+e.offsetHeight-60:0)($('bfms'))):0),dh+6),bt=tray(),sd=WIDE()?6+Wd*.165:8;
   let a=1e9,b=-1e9,d=1e9,e=-1e9;for(const p of pts){a=Math.min(a,p.x);b=Math.max(b,p.x);d=Math.min(d,p.y);e=Math.max(e,p.y)}
   const grow=(l,h,M)=>{const w=Math.min(M,Math.max(minW,h-l)),m=Math.max(w/2,Math.min(M-w/2,(l+h)/2));return [m-w/2,m+w/2]};[a,b]=grow(a,b,MATX);[d,e]=grow(d,e,MAT);
   const box=[{x:a,y:d},{x:b,y:d},{x:a,y:e},{x:b,y:e}];C.tx=S3((a+b)/2);C.tz=S3(MAT-(d+e)/2);
   for(let i=0;i<24;i++){placeCam();cam.updateMatrixWorld();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of box){const q=px(p.x,p.y);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
+    for(const p of pts)if(p.hull){const q=px(p.x,p.y),r=Math.max(p.hull,shipR(p.s)*(V3.ships[p.s.id]?V3.ships[p.s.id].userData.half*20/B(p.s)+.1:1.3));x0=Math.min(x0,q[0]-r);x1=Math.max(x1,q[0]+r);y0=Math.min(y0,q[1]-r);y1=Math.max(y1,q[1]+r)}   // the drawn hull is larger than its base: whole hulls, not only bases
     const k=Math.max((x1-x0)/(Wd-2*sd),(y1-y0)/(Ht-tp-bt));C.dist=Math.max(34,Math.min(900,C.dist*Math.pow(k,.85)));
     placeCam();cam.updateMatrixWorld();const g0=rayGround((x0+x1)/2,(y0+y1)/2),g1=rayGround(Wd/2,tp+(Ht-tp-bt)/2);if(g0&&g1){C.tx+=g0.x-g1.x;C.tz+=g0.z-g1.z}if(Math.abs(k-1)<.01&&i>3)break}
-  V3.fitDist=Math.max(C.dist,V3.fitDist||0);if(ANIM&&!reduceMotion())V3.ez={from,t0:performance.now(),dur:520};else V3.ez=null}
+  V3.fitDist=Math.max(C.dist,V3.fitDist||0);if(ANIM&&!reduceMotion())V3.ez={from,t0:performance.now(),dur:520};else V3.ez=null;if(BF.sel&&BF.dial&&!BF.dial.hidden)dialSide(ship(BF.sel))}
 const XY=s=>({x:s.x,y:s.y});
 function around(s,r){r=r||B(s)*1.2;return [{x:s.x-r,y:s.y-r},{x:s.x+r,y:s.y+r}]}
 // one framing per round: every ship and every place it can fly to. Set by the player's first tap of the round, then the camera stands still
 function roundFrame(whole){BF.frR=G.round;const pts=[{x:0,y:0},{x:MATX,y:MAT}],cl=(v,M)=>Math.max(0,Math.min(M||MAT,v));
   if(!whole){pts.length=0;for(const s of alive()){const b=B(s),ps=[XY(s),...dialOf(s).map(m=>finalPose(s,b,m))];for(const p of ps)for(const q of around(p,b*.5+30))pts.push({x:cl(q.x,MATX),y:cl(q.y)})}for(const t of G.ms?satsLeft().concat(G.toks||[],afoot()):[])pts.push(...around(t,SAT_R+20))}
+  const hull=(s,p)=>({x:p.x,y:p.y,s,hull:(WIDE()?80:50)*(s.base==='L'?1.25:1)/2+3});for(const s of alive()){pts.push(hull(s,XY(s)));if(!whole)for(const m of dialOf(s)){const p=finalPose(s,B(s),m);if(!offBoard(p,B(s)))pts.push(hull(s,p))}}
   BF.fitP=1;requestAnimationFrame(()=>{BF.fitP=0;if(G&&pts.length)fit(pts,520)})}
 function tapFrame(){if(G.phase==='plan'&&G.round>1&&BF.frR!==G.round)roundFrame()}
 // ---- what is going on ----
@@ -13250,6 +13257,14 @@ BF.placeCoach=function(e){if(!e||e.hidden||!ov||!(typeof v3==='function'&&v3()&&
   const ys=[];for(let y=Math.min(Math.max(50,lo),hi);y<=hi;y+=8)ys.push(y);for(let y=Math.min(Math.max(50,lo),hi)-8;y>=lo;y-=8)ys.push(y);for(let y=hi+8;y<=hi2;y+=8)ys.push(y);
   let best=null;for(const y of ys){const a=area(y);if(best==null||a<best[0]){best=[a,y];if(!a)break}}
   e.style.top=(best?best[1]:50).toFixed(0)+'px';clearTimeout(BF.coachT);BF.coachT=setTimeout(()=>BF.placeCoach(e),100)};
+// name plates: only the ship that acts and the ship it aims at carry one; any other shows its own for a moment when it is touched (or under the mouse)
+function named(){const N=new Set(),k=ctx(),w=BF.wave,R=UI.hold&&UI.hold.R;if(BF.tagT&&performance.now()<BF.tagT.until)N.add(BF.tagT.id);
+  if(w){N.add(w.a);N.add(w.d);if(w.R){N.add(w.R.a);N.add(w.R.d)}}else if(R){N.add(R.a);N.add(R.d)}
+  else if(k==='plan'){const s=ship(BF.sel)||(BF.fingT&&BF.fingT.dataset.bfship?ship(BF.fingT.dataset.bfship):null);if(s){N.add(s.id);const m=BF.sel&&UI.draft[s.id]!=null&&dialOf(s)[UI.draft[s.id]],a=m&&!offMat(s,m)?inArcOf(s,finalPose(s,B(s),m)):[];if(a.length)N.add(a[0].e.id)}}
+  else if(G.atk){N.add(G.atk.a);N.add(G.atk.d)}else{N.add(G.cur);if(k==='target')for(const x of weaponsFor(ship(G.cur)))for(const t of x.targets)N.add(t.id);if(BF.sub&&BF.sub.targets)BF.sub.targets.forEach(i=>N.add(i))}return N}
+BF.named=()=>{const n=performance.now();if(!BF.nmT||n-BF.nmT>80||BF.nmK!==BF.key){BF.nmT=n;BF.nmK=BF.key;try{BF.nm=named()}catch(e){BF.nm=null}}return BF.nm};
+for(const ev of ['pointerdown','pointermove'])document.addEventListener(ev,e=>{if(!BF.on||!G||!ov||ev==='pointermove'&&e.pointerType!=='mouse'||e.target.closest&&e.target.closest('#modal,.gx-bar,#bfdial,#bfbar,#bfside'))return;const c=V3.r.domElement.getBoundingClientRect(),x=e.clientX-c.left,y=e.clientY-c.top;let b=null,bd=1e9;
+  for(const s of alive()){const p=shownXY(s),q=px(p.x,p.y,1),d=Math.hypot(q[0]-x,q[1]-y);if(d<Math.max(28,shipR(s)*1.3)&&d<bd){bd=d;b=s}}if(b){BF.tagT={id:b.id,until:performance.now()+(e.pointerType==='mouse'?900:2600)};BF.nmT=0;if(typeof PH!=='undefined'&&PH&&PH.wake)PH.wake()}},true);
 BF.circ=()=>{const c=V3.r.domElement.getBoundingClientRect();return alive().map(s=>{const p=XY(s),q=px(p.x,p.y,1);return[q[0]+c.left,q[1]+c.top,shipR(s)]})};
 // arrows as printed on a real dial: forward is up, left is the pilot's left. The ghost on the mat shows where the move ends
 function mvLabel(m){if(!m)return '';if(m.s===0)return '■';if(m.t==='V'&&!m.d)return rotIco('↓')+'<b>'+m.s+'</b>';const a=ARROW[m.t]||['↑','↑'];return rotIco(m.d>0?a[1]:a[0])+'<b>'+m.s+'</b>'}
@@ -13347,13 +13362,14 @@ function learnDial(s){const v=suggestDial(s);if(!G.first)return v;const L=dialOf
 function mvReason(s,m){const p=finalPose(s,B(s),m),c=exColor(s,m).c;if(offMat(s,m))return [['bad','Off the mat: ship lost']];if(offBoard(p,B(s)))return [['ok','Off this edge: you win the mission']];const a=inArcOf(s,p),t=arcsOnMe(s,p);
   return (m.hg?[['ok',`Gains ${gainOf(s,m)} energy`]]:hasFlaps(s)&&!s.stress?[['','First flies 1 ahead or a bank 1']]:[]).concat([rockHits(s,m)?['bad','Hits a rock: may lose hull']:a.length?['ok',`Shot at ${shortName(a[0].e)}, range ${a[0].rg}`]:['',noShotWhy(s,p)],
     c==='r'?['bad','Hard move: stress, no action']:c==='g'&&s.stress?['ok','Easy move: clears stress']:t.length?['bad',t.length>1?t.length+' rivals can shoot you':shortName(t[0].e)+' can shoot you']:['ok','No rival can shoot you']])}
+// a big table: the moves lie on the side of the ship that is planned, but never over that very ship (measured where the camera will stand)
+function dialSide(s){const el=BF.dial,cam=V3.camera,p0=cam.position.clone(),q0=cam.quaternion.clone();placeCam(0,0,V3.cam);cam.updateMatrixWorld();const q=px(s.x,s.y),r=Math.max(44,shipR(s)*1.3);cam.position.copy(p0);cam.quaternion.copy(q0);cam.updateMatrixWorld();
+  el.classList.toggle('rt',q[0]>ov.clientWidth/2);if(!WIDE())return;const c=V3.r.domElement.getBoundingClientRect(),f=el.getBoundingClientRect(),x=q[0]+c.left,y=q[1]+c.top;if(x>f.left-r&&x<f.right+r&&y>f.top-r)el.classList.toggle('rt')}
 function dialPlan(s){const b=B(s),L=dialList(s),pick=UI.draft[s.id];const el=dialEl(),face=el.querySelector('.dface'),key=G.round+'|'+s.id+':'+L.map(o=>o.i+(o.no?'x':'')).join(',')+'@'+[s,...enemiesOf(s),...G.rocks].map(o=>o.x.toFixed(0)+','+o.y.toFixed(0)+','+(o.h||0).toFixed(2)).join(';')+G.seed;BF.dlist=L;
   if(BF.dkey!==key){BF.dkey=key;/* loops sit at the outer ends, left and right; the K-turn shares the right end */const lp=L.some(o=>'LH'.includes(o.m.t)),dcol=m=>m.t==='V'?(lp?1:0)+3+m.d:'LH'.includes(m.t)?(m.d<0?1:7):(lp?1:0)+(m.t==='K'?6:m.t==='S'?3:m.t==='B'?(m.d<0?2:4):(m.d<0?1:5));const top=Math.max(...L.map(x=>x.m.s));face.innerHTML=L.map((o,k)=>{const m=o.m,rk=rockHits(s,m)||offMat(s,m),aim=!rk&&inArcOf(s,finalPose(s,b,m)).length;
-      return `<div class="ditem ${exColor(s,m).c}${rk?' danger':''}${o.no?' no':''}" role="button" data-k="${k}" aria-label="${esc(mvWords(m)+': '+mvReason(s,m).map(r=>r[1]).join(', '))}" style="grid-column:${dcol(m)};grid-row:${1+top-(m.t==='V'?-m.s:m.s)}">${mvLabel(m)}${m.hg?`<small class="den">⚡${m.e}</small>`:''}${offMat(s,m)?'<em class="rk om">out</em>':rk?'<em class="rk">!</em>':aim?`<em class="aim">${AIM}</em>`:''}</div>`}).join('');face.classList.toggle('six',!lp&&L.some(o=>o.m.t==='K'));face.classList.toggle('seven',lp)}
+      return `<div class="ditem ${exColor(s,m).c}${rk?' danger':''}${o.no?' no':''}" role="button" data-k="${k}" aria-label="${esc(mvWords(m)+': '+mvReason(s,m).map(r=>r[1]).join(', '))}" style="grid-column:${dcol(m)};grid-row:${1+top-(m.t==='V'?-m.s:m.s)}">${mvLabel(m)}${m.hg?`<small class="den">⚡${m.e}</small>`:''}${offMat(s,m)?'<em class="rk om">out</em>':rk?'<em class="rk">!</em>':aim?`<em class="aim">${AIM}</em>`:''}</div>`}).join('');face.classList.toggle('six',!lp&&L.some(o=>o.m.t==='K'));face.classList.toggle('seven',lp);face.classList.toggle('tall',rows(s)>5)}
   face.querySelectorAll('.ditem').forEach(it=>it.classList.toggle('on',L[+it.dataset.k].i===pick));
-  el.classList.toggle('rt',px(s.x,s.y)[0]>ov.clientWidth/2);/* a big table: the moves lie on the side of the ship that is planned */
-  el.hidden=false;const m=pick!=null&&dialOf(s)[pick];
-  if(WIDE()){const q=px(s.x,s.y),c=V3.r.domElement.getBoundingClientRect(),f=face.getBoundingClientRect(),x=q[0]+c.left,y=q[1]+c.top;if(x>f.left-30&&x<f.right+30&&y>f.top-30)el.classList.toggle('rt')}/* never over that very ship */
+  el.hidden=false;const m=pick!=null&&dialOf(s)[pick];dialSide(s);
   el.querySelector('.dwin').innerHTML=`<button class="dback" type="button" data-bf="dclose" aria-label="Back">◀</button><div class="dwd">${m?`<b>Set ${esc(mvWords(m).replace(/^./,c=>c.toLowerCase()))}?</b>`+mvReason(s,m).map(r=>`<span class="${r[0]}">${esc(r[1])}</span>`).join(''):`<b>Tap a move for ${esc(shortName(s))}</b><span class="dkey"><em class="aim">${AIM}</em> shot ahead <em class="rk">!</em> rock <em class="rk om">out</em> lost${s.huge?' ⚡ energy':''}</span><span>${s.stress?'Stressed: only green moves clear it':Math.abs(shipDeg(s))>45?'Left and right as the pilot sees them':'The rivals will move too'}</span>`}</div><button class="btn primary" type="button" data-bf="dlock" ${m?'':'disabled'}>Set ✓</button>`;
   if(m){const p=finalPose(s,b,m);pathW(tplPoints(s,b,m,4),'bfp on '+exColor(s,m).c);ghostW(s,m,exColor(s,m).c+' on',true);if(!offMat(s,m))inArcOf(s,p).forEach(x=>BF.mark[x.e.id]=GOLD)}
   BF.mark[s.id]=GOLD;setHint('');setBtns('');finger(null)}
@@ -13389,9 +13405,11 @@ function diceBox(A,res){const a=ship(A.a),d=ship(A.d);const r=res?{hits:0,crits:
   <div class="bfd-r def"><span class="who"><b class="${mineS(d)?'y':'e'}">${esc(shortName(d))}</b>dodge</span><div class="dice">${dr||(rolled?'<i class="muted">no dice</i>':'<i class="muted">rolls next</i>')}</div></div>
   <div class="bfd-out${late}">${out}</div>`}
 // on a wide table the tray stands in the middle, or the nearest free place when the shooter or the target stands there; it keeps its place for the whole shot
-function placeDice(a,d){if(!WIDE()){dice.style.top=dice.style.left='';return}const k=[G.round,a.id,d.id].join(),h=320,w=720,Wd=ov.clientWidth,Ht=ov.clientHeight-136,x0=Wd*.165+10;
+function placeDice(a,d){if(!WIDE()){dice.style.top=dice.style.left='';return}let w=720,h=320;const k=[G.round,a.id,d.id].join(),n=410,Wd=ov.clientWidth,Ht=ov.clientHeight-136,x0=Wd*.165+10;
   if(BF.dpK!==k){BF.dpK=k;const hit=(x,y)=>[a,d].reduce((n,s)=>{const p=shownXY(s),q=px(p.x,p.y,2),r=Math.max(70,shipR(s)*1.6+26);return n+Math.max(0,r-Math.hypot(q[0]-Math.max(x,Math.min(x+w,q[0])),q[1]-Math.max(y,Math.min(y+h,q[1]))))},0),all=[];
-    for(const x of [(Wd-w)/2,x0,Wd-x0-w,(Wd-w)/2-160,(Wd-w)/2+160])for(const y of [Ht-h-8,(Ht-h)*.75,(Ht-h)/2])all.push([hit(x,y),x,y]);BF.dpY=all.reduce((m,c)=>c[0]<m[0]?c:m)}dice.style.left=BF.dpY[1]+'px';dice.style.top=BF.dpY[2]+'px'}
+    for(const x of [(Wd-w)/2,x0,Wd-x0-w,(Wd-w)/2-160,(Wd-w)/2+160])for(const y of [Ht-h-8,(Ht-h)*.75,(Ht-h)/2])all.push([hit(x,y),x,y]);BF.dpY=all.reduce((m,c)=>c[0]<m[0]?c:m);
+    if(BF.dpY[0]){const sl=[];w=n;h=330;for(const x of [x0,Wd-x0-n])for(const y of [Ht-h-8,(Ht-h)/2,56])sl.push([hit(x,y),x,y,1]);BF.dpY=[BF.dpY,...sl].reduce((m,c)=>c[0]<m[0]?c:m)}/* both ships in the middle: a narrow tray beside them */}
+  dice.classList.toggle('slim',!!BF.dpY[3]);dice.style.left=BF.dpY[1]+'px';dice.style.top=BF.dpY[2]+'px'}
 function shotLine(aId,dId){const a=ship(aId),d=ship(dId);if(!a||!d)return;BF.shot=[shownXY(a),shownXY(d)];pathW(BF.shot,'bfshot fire',2.5)}
 function diceUI(){const A=G.atk;if(!A)return watchUI();const a=ship(A.a),d=ship(A.d);shotLine(A.a,A.d);if(mineS(a))G.myShot=G.round;marks(A.a,A.d);dice.innerHTML=diceBox(A);dice.hidden=false;dice.className='';placeDice(a,d);
   if(BF.wave){setHint(BF.wave.h,capSide());setBtns(skipB());return}
