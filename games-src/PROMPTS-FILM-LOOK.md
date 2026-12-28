@@ -98,5 +98,14 @@ From `3dcity` over Neon Rain Chase to "something cooler", "something cab related
 ## For the great moments (3 to 6 s, may be skipped)
 > [Boss, podium, champion, last lap]: plan it to the second as rows: who, where, when, what they want. The camera may go round here, and only here. It starts from the exact picture of the game and ends in the exact picture of the game.
 
-# The ladder prompt (28 Dec, from the owner's two links; table of words: skill `wiki/12-words.md`)
+# The ladder prompt (28 Dec, from the owner's three links; table of words: skill `wiki/12-words.md`)
 > Improve how [GAME] looks, one technique at a time, in this order: [detailed geometry on ...], [noise and roughness on ...], [ambient occlusion where ... stands on ...], [volumetric light from ...], [reflections on ...], [bloom only on ...], film curve last. Each one gets its own switch. After each: same place, same second, before beside after, how many milliseconds it costs, and what I can see now that I could not see before. If I cannot see it at play size, take it out again. Never write "realistic".
+
+**The same as six separate prompts** (third link: one prompt, one technique, one place; check the picture before the next):
+1. Give [the main figure] its real shape: [parts one would notice]. Nothing else changes.
+2. Put [bare rock, worn metal, wet stone] on [the exact place]. Nothing else changes.
+3. Put dark contact where [things] stand on [ground], and one sun with soft shadows.
+4. Low [warm, cold] light from [side], and haze in the air between [near thing] and [far thing].
+5. Let [water, road, floor] move and mirror the light.
+6. Glow only on [lamps, fire, shots]; film curve last.
+(Our own wording and order; the film's prompts could not be read. Its steps 2 and 5 were seen: material on the cliffs, clouds.)
