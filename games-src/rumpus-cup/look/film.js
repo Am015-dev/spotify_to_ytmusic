@@ -32,11 +32,12 @@ var LOOK = (function (RC, RCF, RCS) { 'use strict';
     });
   }
   function boil(n) { var k = n % 3; skinMat.userData.uBoil.value.set(.011 + k * .017, k * .013, k === 1 ? .021 : 0); }
-  function badge(m, p, n, s, on) { m.visible = !!on; if (!on) return; m.geometry = disc(n, s); m.userData.lo = m.geometry; m.position.set(p[0], p[1], p[2]); m.quaternion.copy(cam.quaternion); }
+  function badge(m, p, n, s, on) {   // s as in disc()
+    m.visible = !!on; if (!on) return; m.geometry = disc(n, s); m.userData.lo = m.geometry; m.position.set(p[0], p[1], p[2]); m.quaternion.copy(cam.quaternion); }
   var discs = {};
-  function disc(n, s) {   // s: -1 mine, 1 the rival's, 0 the sum, 2 the sum when it is enough, 3 and 4 the counter on my and the rival's bench
-    var k = n + '/' + s; if (discs[k]) return discs[k]; var tag = s > 2, big = s === 0 || s === 2, b = new RC.Lump((+n || 1) * 5 + s + 3, big ? .8 : .6), R = big ? .56 : tag ? .27 : .4, c = { '-1': '#fdf0cf', 1: '#6b3a78', 0: '#33403f', 2: '#ffc93a', 3: '#fdf0cf', 4: '#6b3a78' }[s], ink = s === -1 || s === 2 || s === 3 ? '#2b1d1a' : '#fff4d8', two = String(n).length > 1;
-    b.ball(0, 0, 0, R, R, .1, c, { d: 8, dents: 3, rough: .03 }); b.number(tag ? 'x' + n : n, 0, 0, .11, R * (tag ? .82 : two ? .92 : 1.22), ink, R * (tag ? .11 : two ? .105 : .125)); if (!big && !tag) b.roll([[0, -.36, -.05], [.01, -.62, -.08], [0, -.8, -.1]], .035, '#2b1d1a'); return (discs[k] = b.mesh(clay).geometry);
+  function disc(n, s) {   // s: -1 mine, 1 the rival's, 0 the sum, 2 the sum when it is enough, 3 and 4 the counter on my and the rival's bench, 5 and 6 the number of a small attacker
+    var k = n + '/' + s; if (discs[k]) return discs[k]; var tag = s > 2, many = s === 3 || s === 4, big = s === 0 || s === 2, b = new RC.Lump((+n || 1) * 5 + s + 3, big ? .8 : .6), R = big ? .56 : tag ? .27 : .4, c = { '-1': '#fdf0cf', 1: '#6b3a78', 0: '#33403f', 2: '#ffc93a', 3: '#fdf0cf', 4: '#6b3a78', 5: '#fdf0cf', 6: '#6b3a78' }[s], ink = s === -1 || s === 2 || s === 3 || s === 5 ? '#2b1d1a' : '#fff4d8', two = String(n).length > 1;
+    b.ball(0, 0, 0, R, R, .1, c, { d: 8, dents: 3, rough: .03 }); b.number(many ? 'x' + n : n, 0, 0, .11, R * (many ? .82 : two ? .92 : 1.22), ink, R * (many ? .11 : two ? .105 : .125)); if (!big && !tag) b.roll([[0, -.36, -.05], [.01, -.62, -.08], [0, -.8, -.1]], .035, '#2b1d1a'); return (discs[k] = b.mesh(clay).geometry);
   }
   function add(g, mat, shade) { var m = new T.Mesh(g, mat); m.castShadow = shade !== false; m.receiveShadow = true; m.visible = false; S.add(m); return m; }
   function figure(id, kind) { var f = figs[id]; if (f && f.id === kind) return f; if (f) S.remove(f.g, f.badge); f = figs[id] = RCF.build(kind, skinMat); f.badge = add(new T.BufferGeometry(), clay); S.add(f.g); return f; }
@@ -47,12 +48,12 @@ var LOOK = (function (RC, RCF, RCS) { 'use strict';
   function paint(X, t) {
     var n = Math.round(t * FPS), a = now(X.look, t)[1], hold = now(X.holds, t)[1], q = {}, at = new T.Vector3(), ids = Object.keys(X.cast), boxes = [], cast = [], line; if (reduce) n = 0; boil(n);
     var shade = function (m) { if (m.visible && m.castShadow) cast.push(m); }, low = function (m) { return m && m.userData.lo; };
-    ids.forEach(function (id) { q[id] = st.pose(X, id, t); if (!q[id].on) { delete q[id]; if (figs[id]) { figs[id].g.visible = figs[id].badge.visible = false; } } else if (q[id].badge && id !== String(hold)) line = id; });
+    ids.forEach(function (id) { q[id] = st.pose(X, id, t); if (!q[id].on) { delete q[id]; if (figs[id]) { figs[id].g.visible = figs[id].badge.visible = false; } } else if (q[id].badge === 1 && id !== String(hold)) line = id; });
     Object.keys(figs).forEach(function (id) { if (!X.cast[id]) figs[id].g.visible = figs[id].badge.visible = false; });
     ids.forEach(function (id, i) {
       if (!q[id]) return; var p = q[id], f = figure(id, X.cast[id].fig), aim = String(a) === id ? (id === String(hold) ? line : hold) : a, o = aim != null && q[aim];
       if (o) at.set(o.x, o.y + 1.1 * o.k * Math.min(1, o.sy), o.z); else at.copy(cam.position); wear(f, p, at, n, i); f.g.updateMatrix();
-      badge(f.badge, [p.x, p.y + f.d.badge * Math.min(1.05, p.sy) + .16, p.z], p.n, X.cast[id].side, p.badge); f.badge.scale.setScalar(p.pop ? 1.35 : 1); shade(f.badge); f.all.forEach(shade);
+      var sd = X.cast[id].side, two = p.badge === 2, high = tall && sd > 0 && f.d.badge > 2.25; badge(f.badge, two ? [p.x, p.y + .1, p.z + .4] : [p.x, p.y + (high ? 2.25 : f.d.badge) * Math.min(1.05, p.sy) + .16, p.z + (high ? .45 : 0)], p.n, two ? (sd < 0 ? 5 : 6) : sd, p.badge); f.badge.scale.setScalar((p.pop ? 1.35 : 1) * (two ? (sd > 0 && tall ? 1.3 : 1.12) : 1)); shade(f.badge); f.all.forEach(shade);
       var hi = (f.d.badge + (p.badge ? .7 : 0)) * p.k * Math.max(1, p.sy), wide = 1.05 * p.k * Math.max(1, Math.abs(p.sx), p.es * .5) + (p.rz ? .4 : 0); boxes.push([p.x, p.y - .2 - (p.mid ? .4 : 0), p.y + hi, p.z, wide]);
     });
     // splashes, drops, the loose things, counters, the sum, the scoreboard
@@ -110,7 +111,7 @@ var LOOK = (function (RC, RCF, RCS) { 'use strict';
   }
   /* ---- all ten with names ---- */
   function parade() {
-    var ids = Object.keys(RCF.F); ids.forEach(function (id, i) { var f = RCF.build(id, skinMat), col = tall ? i >> 1 : i >> 1, x, z; if (tall) { x = i % 2 ? 1.25 : -1.25; z = (col - 2) * 3.1; } else { x = (col - 2) * 4.3 + (i % 2 ? 1 : -1); z = .1; }
+    var ids = Object.keys(RCF.F).slice(0, 10); ids.forEach(function (id, i) { var f = RCF.build(id, skinMat), col = tall ? i >> 1 : i >> 1, x, z; if (tall) { x = i % 2 ? 1.25 : -1.25; z = (col - 2) * 3.1; } else { x = (col - 2) * 4.3 + (i % 2 ? 1 : -1); z = .1; }
       S.add(f.g); figs[id] = f; f.at = [x, .2, z]; f.badge = new T.Mesh(disc(f.d.str, -1), clay); f.badge.castShadow = true; S.add(f.badge); });
   }
   function paintParade() {
@@ -119,8 +120,23 @@ var LOOK = (function (RC, RCF, RCS) { 'use strict';
   }
 
   /* ---- running ---- */
+  var todo = [], ready = [], turnOn = 0, NEEDS = { toaster: ['toast'], teapot: ['tea', 'puddle'], cod: ['lips'], intern: ['plunger'], bucket: ['bucket'], pig: ['ring'] };
+  function warm(list) {   // onto the graphics chip now, not in the middle of a hop
+    var g = new T.Scene(), m = new T.MeshBasicMaterial(), to = new T.WebGLRenderTarget(1, 1); list.forEach(function (x) { if (x) { var o = new T.Mesh(x, m); o.frustumCulled = false; g.add(o); } }); r.setRenderTarget(to); r.render(g, cam); r.setRenderTarget(null); to.dispose(); m.dispose();
+  }
+  function make(k) { [0, 1].forEach(function (l) { var o = RCF.shapes(k, l); warm([o.body, o.extra].concat(o.arms, o.eyes)); }); (NEEDS[k] || []).forEach(function (p) { warm([thing(p).geometry]); }); }
+  /* the figures of a match, one a picture so the page never stands still for long; fresh: a new match, what it does not need is thrown away. Returns true when there is something to wait for */
+  function load(kinds, fresh, done) {
+    kinds = kinds.filter(function (k, i) { return kinds.indexOf(k) === i; });
+    if (fresh) {
+      Object.keys(figs).forEach(function (id) { S.remove(figs[id].g, figs[id].badge); }); figs = {}; THINGS.forEach(function (k) { if (props[k]) { S.remove(props[k]); props[k].geometry.dispose(); delete props[k]; } });
+      Object.keys(discs).forEach(function (k) { discs[k].dispose(); }); discs = {}; RCF.forget(kinds); todo = []; ready = [];
+    }
+    todo = todo.concat(kinds.filter(function (k) { return todo.indexOf(k) < 0 && !RCF.has(k); })); ready = [done]; if (!todo.length) { done(); return false; }
+    var me = ++turnOn, step = function () { if (me !== turnOn || !r) return; if (todo.length) { make(todo[0]); todo.shift(); } if (todo.length) requestAnimationFrame(step); else { var f = ready; ready = []; f.forEach(function (x) { x(); }); } }; requestAnimationFrame(step); return true;
+  }
   function keep() { if (scene === 'match' && !Q.has('plain')) RC.keep.make({ r: r, S: S, cam: cam, key: key, set: set, mats: [clay, skinMat, wave], lake: [P().lake[0] + .9, P().lake[1] + .8] }); }
-  function clear() { RC.keep.drop(); if (S) S.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); Object.keys(discs).forEach(function (k) { discs[k].dispose(); }); Object.keys(tallies).forEach(function (k) { tallies[k].dispose(); }); RCF.forget(); discs = {}; tallies = {}; figs = {}; props = {}; }
+  function clear() { RC.keep.drop(); if (S) S.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); Object.keys(discs).forEach(function (k) { discs[k].dispose(); }); Object.keys(tallies).forEach(function (k) { tallies[k].dispose(); }); discs = {}; tallies = {}; figs = {}; props = {}; }
   function stage() {
     W = innerWidth; H = innerHeight; tall = W < H * 1.05; if (!r) { r = new T.WebGLRenderer({ canvas: $('#film'), antialias: true, powerPreference: 'low-power' }); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.14; clay = RC.material(2.1, .5); skinMat = RC.material(2.3); wave = RC.material(1.7, .54); }
     clear(); r.shadowMap.autoUpdate = true; r.setPixelRatio(Math.min(small ? 1.5 : 2, devicePixelRatio || 1)); r.setSize(W, H, false);
@@ -144,13 +160,13 @@ var LOOK = (function (RC, RCF, RCS) { 'use strict';
     o = o || {}; var demo = !o.events && scene === 'match', still = Q.has('still') || Q.has('t'); stage(); plaque();
     if (scene === 'match') {
       if (demo) { o.score = [1, 1]; o.onEnd = function () { if (!still) setTimeout(function () { $('#cut').className = reduce ? '' : 'on'; setTimeout(function () { $('#cut').className = ''; st.play(FILM); }, reduce ? 0 : 300); }, 1500); }; }
-      st.open({ plan: P, tall: function () { return tall; }, reduced: function () { return reduce; }, paint: paint, pace: pace }, o); if (still) o.held = true; st.play(o.events || FILM); if (still) { st.pause(); if (Q.has('t')) st.seek(+Q.get('t')); }
+      st.open({ plan: P, tall: function () { return tall; }, reduced: function () { return reduce; }, paint: paint, pace: pace, load: load, busy: function () { return todo.length > 0; } }, o); if (still) o.held = true; st.play(o.events || FILM); if (still) { st.pause(); if (Q.has('t')) st.seek(+Q.get('t')); }
     } else tick();
     var w, again = function () { clearTimeout(w); w = setTimeout(function () { stage(); if (scene === 'match') st.redraw(); else tick(); }, 150); }; addEventListener('resize', again); $('#film').addEventListener('webglcontextlost', function (e) { e.preventDefault(); }); $('#film').addEventListener('webglcontextrestored', again);
-    LOOK.close = function () { removeEventListener('resize', again); clearTimeout(w); st.close(); clear(); r.dispose(); r = S = null; };
+    LOOK.close = function () { removeEventListener('resize', again); clearTimeout(w); st.close(); clear(); RCF.forget(); todo = []; ready = []; r.dispose(); r = S = null; };
   }
   function plaque() {   // the text strip is pressed from the same clay: the skin, lit from the lamp's side
     var s = RC.skin().image, c = document.createElement('canvas'); c.width = c.height = 512; var x = c.getContext('2d'), I = x.createImageData(512, 512); for (var i = 0; i < I.data.length; i += 4) { var l = 1 + (s.data[i] - 128) * .0016 + (s.data[i + 1] - 128) * .0022 + (s.data[i + 2] - 140) * .0006; I.data[i] = 251 * l; I.data[i + 1] = 236 * l; I.data[i + 2] = 203 * l; I.data[i + 3] = 255; } x.putImageData(I, 0, 0); document.documentElement.style.setProperty('--clay', 'url(' + c.toDataURL('image/jpeg', .85) + ')');
   }
-  return { start: start, film: FILM, seek: st.seek, plan: function () { return set.plan; }, stats: function () { return { draws: draws, ms: cost.reduce(function (a, b) { return a + b; }, 0) / cost.length, calls: calls, tris: tris, keep: RC.keep.info() }; } };
+  return { start: start, look: function () { return { figs: figs, cam: cam, }; }, info: function () { return r.info; }, film: FILM, seek: st.seek, plan: function () { return set.plan; }, stats: function () { return { draws: draws, ms: cost.reduce(function (a, b) { return a + b; }, 0) / cost.length, calls: calls, tris: tris, keep: RC.keep.info() }; } };
 })(RC, RCF, RCS);

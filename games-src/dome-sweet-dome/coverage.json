@@ -1,0 +1,163 @@
+{
+ "slug": "dome-sweet-dome",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2025,
+   "switch": "always",
+   "items": [
+    {
+     "what": "What Play starts: 4 seats (you and 3 rivals), two simple house rules",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Buildings, cards",
+     "published": 90,
+     "ours": 90,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Favours, cards",
+     "published": 25,
+     "ours": 25,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "House rules, cards",
+     "published": 25,
+     "ours": 25,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Ideas, cards",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Helpers, cards",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Mishaps, cards",
+     "published": 13,
+     "ours": 13,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Start cards, the one for playing alone included",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Boards",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Action marks",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up for 1 to 5 seats",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: set-up for 1 to 5"
+    },
+    {
+     "rule": "Five actions",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: Dig, Grow, Study / Stock up / Build"
+    },
+    {
+     "rule": "The Agenda is shuffled only when a card is needed",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: a new round of the Agenda"
+    },
+    {
+     "rule": "Added cards go on top, several are shuffled",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: several cards added at once"
+    },
+    {
+     "rule": "Losing people and buildings",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: people lost, three tests"
+    },
+    {
+     "rule": "Mishaps in fixed order",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: order of the mishaps"
+    },
+    {
+     "rule": "Dinner Time",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: dinner, three tests"
+    },
+    {
+     "rule": "The end: somebody is out, the others finish the card",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: the others finish the card first"
+    },
+    {
+     "rule": "The end: the last mishap",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: readme"
+    },
+    {
+     "rule": "Equal survivors share the win",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: equal survivors share the win"
+    },
+    {
+     "rule": "Alone, with score",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: alone, three tests"
+    },
+    {
+     "rule": "The long game alone",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: alone, the long game"
+    },
+    {
+     "rule": "Every card with its effect",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: one test per card, 'every card has a test' checks it"
+    }
+   ]
+  }
+ ]
+}

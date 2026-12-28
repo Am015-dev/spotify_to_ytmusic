@@ -1,24 +1,16 @@
 /* Rumpus Cup look: the eleven figures of the set Weather (slate, near black). Adds to RCF.F, key = card id; load after figures.js.
    knock: { say, hit, a, b }. a(u, q, s) poses the attacker, b(u, q, s) the holder, u 0 to 1 over about 1.4 s, q the pose of film.js, but x y z count from the
    own place; s 1 = the holder stands to the right, 1.74 away. At u = hit the blow lands, at u = 1 the usual flight into the lake begins.
-   RCF.kitWeather: the parts it shares with fig-garden.js and fig-driftwood.js, so this file loads before those two. RCF.bench(id, mat): the same figure with fewer triangles, for the bench. Drawing only. */
+   RCF.kitWeather: the parts it shares with fig-garden.js and fig-driftwood.js, so this file loads before those two. Drawing only. */
 (function (RC, RCF) { 'use strict';
   var INK = RCF.INK, CREAM = RCF.CREAM, F = RCF.F, LIGHT = '#8d97ab', PALE = '#c9d0db', ICE = '#e6eef0', DROP = '#a5d9ee', SUN = '#f9c22e', RED = '#d8321f';
   RCF.TEAMS.weather = RCF.TEAMS.weather || { name: 'Weather', col: '#39404f' };
-  var thin = 0, mine = {}, bench = RCF.bench;   // the other sets bring their own bench: hand their figures on. Load fig-orchestra.js before this file, it does not hand on
-  RCF.bench = function (id, mat) {
-    if (bench && !mine[id]) return bench(id, mat);
-    var P = RC.Lump.prototype, ball = P.ball, roll = P.roll; thin = 1;
-    P.ball = function (x, y, z, a, b, c, col, o) { var g = Math.max(a, b, c), d = (o && o.d) || (g > .4 ? 7 : g > .2 ? 4 : g > .09 ? 3 : 2); return ball.call(this, x, y, z, a, b, c, col, Object.assign({}, o, { d: d > 4 ? 2 : 1 })); };
-    P.roll = function (p, r, col, o) { o = o || {}; return roll.call(this, p, r, col, Object.assign({}, o, { n: Math.max(4, Math.round((o.n || Math.max(6, p.length * 4)) * .55)), m: Math.max(4, Math.round((o.m || 8) * .6)) })); };
-    try { return RCF.build(id, mat); } finally { thin = 0; P.ball = ball; P.roll = roll; }
-  };
   function legs(b, w, h, r, col, shoe) { [-1, 1].forEach(function (s) { b.roll([[s * w, h, 0], [s * w * 1.1, h * .5, .02], [s * w, .1, 0]], r, col); b.ball(s * w * 1.05, .1, .1, r * 1.5, .11, r * 2.1, shoe, { rough: .02 }); }); }
   function arm(col, r, l, hand, hr) { return function (a, s) { a.roll([[0, 0, 0], [s * l * .45, -l * .35, .05], [s * l * .55, -l, .12]], r, col); a.ball(s * l * .55, -l, .13, hr, hr, hr, hand); }; }
   function mouth(b, x, y, z, w, up, col) { b.roll([[x - w, y + up, z - .03], [x, y - up, z + .02], [x + w, y + up, z - .03]], .035, col || INK, { rough: 0 }); }
   function ring(b, x, y, z, r, k, th, col, flat, n) { var R = [], i; for (i = 0; i < 9; i++) { var a = i * .698, c = Math.cos(a) * r, s = Math.sin(a) * r * k; R.push(flat ? [x + c, y, z + s] : [x + c, y + s, z]); } b.roll(R, th, col, { closed: true, n: n || 22, m: 6, rough: .01 }); }
   // a shape turned round an upright axis: P = [radius, height] from the top down the outside; f(angle, radius) bends the rim
-  function turn(b, P, col, m, f) { if (thin) m >>= 1; var V = [], I = [], n = P.length - 1; P.forEach(function (p, i) { for (var j = 0; j < m; j++) { var a = j / m * 6.2832, q = f ? f(a, p) : p; V.push(Math.cos(a) * q[0], q[1], Math.sin(a) * q[0]); if (i < n) { var k = (j + 1) % m; I.push(i * m + j, i * m + k, (i + 1) * m + j, i * m + k, (i + 1) * m + k, (i + 1) * m + j); } } }); b.add(V, I, col, .03); }
+  function turn(b, P, col, m, f) { m = Math.max(8, Math.round(m * Math.sqrt(b.q))); var V = [], I = [], n = P.length - 1; P.forEach(function (p, i) { for (var j = 0; j < m; j++) { var a = j / m * 6.2832, q = f ? f(a, p) : p; V.push(Math.cos(a) * q[0], q[1], Math.sin(a) * q[0]); if (i < n) { var k = (j + 1) % m; I.push(i * m + j, i * m + k, (i + 1) * m + j, i * m + k, (i + 1) * m + k, (i + 1) * m + j); } } }); b.add(V, I, col, .03); }
   function coil(b, x, lean, y0, y1, r0, r1, turns, th, col, n) { var R = [], N = turns * 7; for (var i = 0; i <= N; i++) { var t = i / N, a = t * turns * 6.283, r = r0 + (r1 - r0) * t; R.push([x + lean * t * t + Math.cos(a) * r, y0 + (y1 - y0) * t, Math.sin(a) * r]); } b.roll(R, th, col, { n: n, m: 6 }); }
   // register a figure with a coarser ball and roll: half the triangles, same outline
   function add(id, d) {
@@ -26,7 +18,7 @@
       b.ball = function (x, y, z, a, h, w, col, o) { var g = Math.max(a, h, w), n = (o && o.d) || (g > .4 ? 7 : g > .2 ? 4 : g > .09 ? 3 : 2); return RC.Lump.prototype.ball.call(b, x, y, z, a, h, w, col, Object.assign({}, o, { d: n > 5 ? 5 : n > 3 ? 3 : n > 2 ? 2 : 1 })); };
       b.roll = function (p, r, col, o) { o = o || {}; return RC.Lump.prototype.roll.call(b, p, r, col, Object.assign({}, o, { n: Math.max(5, Math.round((o.n || Math.max(6, p.length * 4)) * .75)), m: Math.max(5, Math.round((o.m || 8) * .8)) })); };
       f(b, s, c); }; };
-    mine[id] = 1; F[id] = Object.assign(d, { body: slim(d.body), arm: slim(d.arm), extra: slim(d.extra) });
+    F[id] = Object.assign(d, { body: slim(d.body), arm: slim(d.arm), extra: slim(d.extra) });
   }
   function at(u, a, b) { return Math.max(0, Math.min(1, (u - a) / (b - a))); }
   function up(u) { return 4 * u * (1 - u); }
@@ -90,7 +82,7 @@
     arm: function (a, s) { a.roll([[0, 0, 0], [s * .28, -.02, .08], [s * .5, .16, .12]], .045, '#7a4722'); a.roll([[s * .4, .06, .1], [s * .56, .04, .16]], .032, '#7a4722', { n: 5, m: 5 }); a.roll([[s * .4, .08, .1], [s * .4, .24, .14]], .032, '#7a4722', { n: 5, m: 5 }); },
     body: function (b, c) { b.ball(0, .46, 0, .6, .5, .52, '#f4f1ea', { dents: 6 }); b.ball(0, 1.16, 0, .43, .4, .4, '#f4f1ea', { d: 6, dents: 4 }); b.roll([[0, 1.5, 0], [.03, 1.85, 0], [.1, 2.3, -.02]], [.42, .54], c, { m: 14, n: 14, rough: .04 }); b.ball(0, 1.47, .02, .74, .075, .66, c, { d: 6 }); ring(b, .0, 1.6, 0, .44, .98, .075, RED, 1); ring(b, 0, .88, .02, .38, .95, .12, c, 1); b.roll([[.2, .86, .36], [.3, .6, .48], [.26, .34, .52]], .11, c, { flat: 1 }); [[-.04, .62, .5], [-.06, .4, .53]].forEach(function (p) { b.ball(p[0], p[1], p[2], .06, .06, .04, INK, { d: 1 }); }); [-.16, -.06, .05, .15].forEach(function (x, i) { b.ball(x, .95 + (i % 3 ? .02 : 0), .4, .03, .03, .03, INK, { d: 1 }); }); },
     extra: function (b) { b.roll([[0, 1.1, .36], [-.1, 1.12, .66], [-.24, 1.03, .94]], [.11, .03], '#ee7a1c'); }, extraAt: [0, 1.1, .36],
-    knock: { say: 'A-a-a-TCHOO! Mind the carrot.', hit: .7, a: function (u, q, s) { q.face = s * 1.1; q.x = s * .3 * at(u, 0, .2); var k = Math.floor(at(u, .1, .6) * 3) / 3; q.rx = u < .62 ? -.3 * k : .55; q.sy = u < .62 ? 1 + .15 * k : .85; q.ep = u < .62 ? 1 - .3 * k : 1.3; q.es = u > .64 ? 2.6 : 1 + .3 * k; q.fl = q.fr = u < .62 ? .4 * k : 1.4; }, b: function (u, q, s) { q.ep = 1 + .3 * at(u, .2, .6); if (u >= .7) { q.sz = .4; q.rx = -.5; q.x = s * .3 * at(u, .7, 1); q.fl = q.fr = 2.4; } } } });
+    knock: { say: 'A-a-a-TCHOO! Mind the carrot.', hit: .7, a: function (u, q, s) { q.face = s * 1.45; q.x = s * .3 * at(u, 0, .2); var k = Math.floor(at(u, .1, .6) * 3) / 3; q.rx = u < .62 ? -.3 * k : .12; q.sy = u < .62 ? 1 + .15 * k : .85; q.ep = u < .62 ? 1 - .3 * k : 1.3; q.es = u > .64 ? 2.6 : 1 + .3 * k; q.fl = q.fr = u < .62 ? .4 * k : 1.4; }, b: function (u, q, s) { q.ep = 1 + .3 * at(u, .2, .6); if (u >= .7) { q.sz = .4; q.rx = -.5; q.x = s * .3 * at(u, .7, 1); q.fl = q.fr = 2.4; } } } });
 
   // an oasis that is not there when you arrive
   add('mirage', { name: 'Mirage', team: 'weather', str: 4, eyes: [[-.1, .9, .42, .19], [.28, .86, .42, .15]], arms: [.56, .62, .1], badge: 2.55,
@@ -103,7 +95,7 @@
     arm: function (a, s, c) { if (s > 0) { a.roll([[0, 0, 0], [.24, -.08, .08], [.42, .1, .14]], .1, c); a.ball(.46, .14, .15, .11, .11, .1, SUN); return; } a.roll([[0, 0, 0], [-.26, -.1, .08], [-.44, .06, .16]], .1, c); a.ball(-.46, .12, .18, .12, .12, .11, SUN); a.roll([[-.4, -.36, .2], [-.48, .2, .2], [-.58, .82, .16]], .042, '#b9783f'); var R = [], i; for (i = 0; i < 9; i++) R.push([-.64 + Math.cos(i * .698) * .38, 1.12 + Math.sin(i * .698) * .3, .16]); a.roll(R, .055, SUN, { closed: true, n: 20, m: 6 }); a.roll([[-.64, 1.12, .14], [-.72, 1.22, -.16], [-.6, 1.4, -.34]], [.35, .1], CREAM, { m: 10, n: 10 }); coil(a, -.64, .02, .98, 1.3, .03, .2, 3, .05, c, 24); },
     body: function (b, c) { b.roll([[0, .2, 0], [0, .6, 0], [-.02, 1.1, 0]], [.54, .3], c, { m: 14, n: 12, rough: .04 }); b.roll([[.3, .28, .1], [.62, .36, .04], [.86, .5, 0]], [.24, .1], c); legs(b, .22, .24, .11, SUN, SUN); [.44, .66, .88].forEach(function (y) { b.ball(-.02, y, .55 - y * .2, .05, .05, .04, SUN, { d: 1 }); }); b.ball(0, 1.34, 0, .38, .37, .34, '#eab08a', { d: 6, dents: 3 }); b.ball(.02, 1.24, .37, .1, .08, .1, '#e08a68');
       [[1.62, .1], [1.7, -.08], [1.55, -.2], [1.48, .06], [1.4, -.12]].forEach(function (p, i) { b.roll([[-.16 + i * .06, p[0] - .04, p[1]], [.24, p[0] + .1, p[1]], [.72 - i * .05, p[0] + .06 - i * .05, p[1]]], [.15, .04], '#e8691c', { n: 9, m: 6 }); }); [-.16, .18].forEach(function (x) { ring(b, x, 1.37, .34, .2, 1, .045, SUN, 0, 16); }); ring(b, 0, 1.06, 0, .3, .95, .1, RED, 1); b.roll([[.24, 1.04, .1], [.62, 1.12, .12], [.92, 1.0, .1], [1.14, 1.12, .1]], [.1, .13], RED, { n: 12 }); b.ball(.03, 1.13, .34, .13, .06, .05, '#5a1a12', { d: 2 }); },
-    knock: { say: 'Finally caught something. Wrong one.', hit: .5, a: function (u, q, s) { q.x = (s * 1.74 + 1.3) * at(u, 0, .4); q.y = 1.2 * up(at(u, 0, .4)); q.fl = u < .4 ? .4 : u < .55 ? -1 : -1 + .8 * at(u, .6, 1); q.ep = u > .5 ? 1.25 : 1; }, b: function (u, q, s) { q.ep = 1.2; if (u >= .5) { q.sy = .65; q.sx = .7; q.y = .7 * at(u, .6, 1); q.rz = .2 * shake(at(u, .5, 1), 7); q.fl = q.fr = .2; } } } });
+    knock: { say: 'Finally caught something. Wrong one.', hit: .5, a: function (u, q, s) { q.x = (s * 1.74 + 1.1) * at(u, 0, .4); q.y = 1.2 * up(at(u, 0, .4)); q.fl = u < .4 ? .4 : u < .55 ? -1 : -1 + .8 * at(u, .6, 1); q.ep = u > .5 ? 1.25 : 1; }, b: function (u, q, s) { q.ep = 1.2; if (u >= .5) { q.sy = .65; q.sx = .7; q.y = .7 * at(u, .6, 1); q.rz = .2 * shake(at(u, .5, 1), 7); q.fl = q.fr = .2; } } } });
 
   // a bank made of fog: it keeps whatever goes in
   add('fog', { name: 'Fog Bank', team: 'weather', str: 7, eyes: [[-.24, .88, .5, .21], [.24, .9, .5, .17]], arms: [.92, .7, .1], arm: arm(PALE, .13, .3, PALE, .18), badge: 2.35,

@@ -7,3 +7,4 @@ Every card of content/cards.json that has its own name gets its own clay figure;
 - One big idea and one own knock per figure, the joke comes from the thing itself and from what the card DOES (a souffle collapses, a shy doll hides). Under 8,000 triangles, bench version under 3,000.
 - Names, people and characters that belong to somebody are forbidden.
 - Prove it: `proof/figures/<set>.jpg`, all of the set in a row with name and strength, and the same row at 60 px height; under 300 KB. Known at 60 px or rebuilt.
+- On the stage since 28 Dec: `RCF.shapes` presses every figure at two finenesses (raft and bench), no file needs its own bench version. A knock is { say (45 letters), hit, d, fly: [height, spin], me, him }; the forms me/it and a/b are read too. Tilted figures are lifted so they lie on the raft, flat ones are never wider than the raft.

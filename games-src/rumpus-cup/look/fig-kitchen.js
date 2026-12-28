@@ -41,7 +41,7 @@
     },
     knock: { say: 'Sat on. Shot out like wet soap.', d: 1.5, hit: .5, fly: [.8, 10],
       me: function (u, q, s) { var a = from(u, .15, .5), z = from(u, .85, 1); if (u < .15) q.sy = .7; q.x += s * 1.7 * a * (1 - z * .3); q.y += 1.5 * 4 * a * (1 - a) * .5 + (a === 1 ? .32 * (1 - from(u, .75, .85)) : 0); if (a === 1 && u < .9) { q.sy = .68; q.sx = 1.15; } if (a > 0 && a < 1) q.fl = q.fr = 2.4; },
-      him: function (u, q, s) { if (u > .2) q.ep = 1.3; if (u > .5) { q.badge = 0; q.sy = .24; q.sx = 1.35; q.fl = q.fr = 1.5; q.x += s * .5 * from(u, .5, .75); } if (u > .78) { q.x += s * .7 * from(u, .78, 1); q.sx = 1.5; q.sz = .7; } } } });
+      him: function (u, q, s) { if (u > .2) q.ep = 1.3; if (u > .5) { q.badge = 0; q.sy = .24; q.sx = 1.35; q.z += .6; q.fl = q.fr = 1.5; q.x += s * .5 * from(u, .5, .75); } if (u > .78) { q.x += s * .7 * from(u, .78, 1); q.sx = 1.5; q.sz = .7; } } } });
 
   K.add('pin', { name: 'Rolling Pin', team: 'kitchen', str: 4, badge: 1.9, eyes: [[-.22, .98, .36, .2], [.2, 1.02, .36, .16]], arms: [1.06, .84, .02],
     arm: function (a, s) { a.roll([[-s * .3, 0, 0], [0, 0, 0], [s * .16, 0, 0]], [.1, .13], WOOD, { m: 9 }); a.ball(s * .2, 0, 0, .13, .15, .15, WOOD); a.ball(-s * .02, 0, .06, .1, .17, .15, CREAM); },

@@ -40,12 +40,12 @@ RC.KNOCKS = (function (RC) { 'use strict';
       m.seg(k.b, g + 2.32, .55, function (u, q) { q.face = v * .2; q.fl = q.fr = u < .5 ? 0 : 2.8; q.sy = u < .5 ? 1 : 1.12; q.rz = 0; });   // on air. notices
       m.seg(k.b, g + 2.87, .25, function (u, q) { q.y = mix(.24, -1.5, u * u); q.sy = 1.3; if (u >= 1) q.on = 0; }); m.drift('p:bucket', g + 3.12); m.seg(k.a, g + 3.3, .3, function (u, q) { q.ex = 1.2 * (1 - out(u)); }); return { hit: g + .7, land: g + 3.12, say: 'Who turned out the lights?' };
     },
-    crab: function (k) {   // comes sideways, pinches: straight up, out of the picture
+    crab: function (k) {   // comes sideways, pinches: straight up, hangs in the air for a moment, down
       var m = k.m, v = k.v, B = k.hold, w = m.wet(v), g; m.seg(k.a, k.t, 0, function (u, q) { q.sx = v; }); g = edge(k, 1.45, 1.1, { n: 5, h: .12, face: 0 }); var A = m.pos[k.a];
       m.seg(k.a, g, .25, function (u, q) { q.rz = v * .12 * u; q.fr = .7 * u; q.fl = 0; }); m.seg(k.a, g + .25, .5, function (u, q) { q.x = A[0] + v * .22; q.rz = -v * .16; q.fr = -.35; q.ep = .8; }); m.sound(g + .25, 'pop');
       m.seg(k.b, g + .25, .5, function (u, q) { q.badge = 0; q.sy = 1.32; q.sx = .9; q.ep = 1.7; q.fl = q.fr = 2.9; q.rz = v * .1; q.y = .3; q.ex = .3; });
-      m.seg(k.b, g + .75, .4, function (u, q) { q.y = .3 + 8 * u * u; q.sy = 1.55; q.sx = .8; q.rz = 0; if (u >= 1) q.on = 0; }); m.sound(g + .75, 'boing'); m.seg(k.a, g + .8, .3, function (u, q) { q.rz = 0; q.x = A[0]; q.fr = 1.4; q.fl = 1; q.ep = 1.1; });
-      m.seg(k.b, g + 1.65, .4, function (u, q) { q.on = u < 1; q.x = w[0]; q.z = w[2]; q.y = mix(7, -.6, u); q.mid = 1; q.rz = 3.14; q.sy = 1.25; q.sx = 1; q.ex = 0; q.ep = 1.4; }); return { hit: g + .25, land: g + 2.05, say: 'Pinched! Up it goes.' };
+      var top = m.tall ? 3.3 : 2; m.seg(k.b, g + .75, .3, function (u, q) { q.y = .3 + top * out(u); q.sy = u < 1 ? 1.45 : 1; q.sx = .85; q.rz = 0; }); m.seg(k.b, g + 1.05, .6, function (u, q, t) { q.x = mix(B[0], w[0], u); q.z = mix(B[2], w[2], u); q.fl = 2 + Math.sin(t * 30); q.fr = 2 - Math.sin(t * 30); }); m.sound(g + .75, 'boing'); m.seg(k.a, g + .8, .3, function (u, q) { q.rz = 0; q.x = A[0]; q.fr = 1.4; q.fl = 1; q.ep = 1.1; });
+      m.seg(k.b, g + 1.65, .4, function (u, q) { q.on = u < 1; q.x = w[0]; q.z = w[2]; q.y = mix(.3 + top, -.6, u * u); q.mid = 1; q.rz = 3.14; q.sy = 1.25; q.sx = 1; q.ex = 0; q.ep = 1.4; }); return { hit: g + .25, land: g + 2.05, say: 'Pinched! Up it goes.' };
     },
     cod: function (k) {   // one big wet fishy kiss; the other goes stiff as a board
       var m = k.m, v = k.v, B = k.hold, F = m.faceOf(k.b), g = edge(k, 1.3, .7, { face: v * .6, h: .6 }), A = m.pos[k.a];
@@ -92,3 +92,23 @@ RC.KNOCKS = (function (RC) { 'use strict';
     }
   };
 })(RC);
+
+/* The knocks of the fig files, one form for all: { say, hit, d seconds (1.4), fly: [height, spin], me or a, him or it or b }. u runs 0 to 1, the blow lands at u = hit, at u = 1 the flight begins.
+   me and him add to a pose that holds the figure's place already; a and b (weather, garden, driftwood) count from their own place. */
+RC.ownKnock = function (kn) { 'use strict';
+  var low = !!kn.a, me = kn.me || kn.a, him = kn.him || kn.it || kn.b, d = kn.d || 1.4, h = kn.fly || [1.6, 5];
+  return function (k) {
+    var m = k.m, v = k.v, B = k.hold, A = [B[0] - v * 1.74, .24, .2], g = k.t + .7, hit = g + d * kn.hit, end = g + d;
+    function act(fn, P, u, q) { if (low) q.x = q.y = q.z = 0; fn(u, q, v); var under = q.y - (low ? 0 : P[1]) < -.05; if (low) { q.x += P[0]; q.y += P[1]; q.z += P[2]; }
+      if (!q.mid && !under) q.y = Math.max(q.y, P[1] + q.k * (.6 * Math.abs(Math.sin(q.rz)) + 1.6 * q.sy * Math.max(0, -Math.cos(q.rz))));   // tilted: it lies on the raft, not in it
+      if (fn === him) { if (u >= kn.hit) q.badge = 0; if (q.sy < .4) { q.sx = Math.min(q.sx, 1.5 * Math.pow(q.sy, .28)); q.x = Math.max(-.45, Math.min(.45, q.x)); } }   // rolled flat: as wide as the raft, no wider
+      return q; }
+    function last(fn, P, face) { return act(fn, P, 1, Object.assign(m.blank(), { on: 1, x: P[0], y: P[1], z: P[2], face: face })); }
+    m.hop(k.a, k.t, .7, m.pos[k.a], A, 1, 1.2, { face: v * .85, badge: 0 });
+    m.seg(k.a, g, d, function (u, q) { act(me, A, u, q); }); m.seg(k.b, g, d, function (u, q) { act(him, B, u, q); }); m.sound(hit, kn.sound || 'pat');
+    var a = last(me, A, v * .85), b = last(him, B, -v * .75), land = end + .8;
+    m.fly(k.b, end, .8, [b.x, b.y, b.z], m.wet(v), h[0], function (u, q) { q.rz -= v * u * h[1]; });
+    var p = m.pos[k.a] = [Math.max(-1.4, Math.min(1.4, a.x)), .24, a.z]; m.seg(k.a, land, 0, function (u, q) { var n = q.n; Object.assign(q, m.blank(), { on: 1, n: n, x: p[0], y: p[1], z: p[2], face: v * .85 }); });
+    return { hit: hit, land: land, say: kn.say };
+  };
+};

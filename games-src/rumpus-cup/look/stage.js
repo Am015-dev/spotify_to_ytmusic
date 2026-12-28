@@ -6,7 +6,7 @@ RC.stage = (function (RC, RCF) { 'use strict';
 
   /* ---- a list of events becomes tracks: per figure or thing pieces [from, to, what it does to the pose] ---- */
   function build(list, plan, tall, score) {
-    var X = { tracks: {}, look: [[0, null]], says: [[0, '']], sums: [], holds: [[0, null]], tags: [], sounds: [], scores: [[0, score.slice()]], start: [], still: [], cast: {}, end: 0 }, m = { pos: {}, tall: tall, wet: wet }, t = 0, line = [], hold = null, under = [], bench = [[], []], free = {}, afloat = {};
+    var X = { tracks: {}, look: [[0, null]], says: [[0, '']], sums: [], holds: [[0, null]], tags: [], sounds: [], scores: [[0, score.slice()]], start: [], still: [], cast: {}, end: 0 }, m = { pos: {}, tall: tall, wet: wet }, t = 0, line = [], hold = null, under = [], bench = [[], []], free = {}, afloat = {}, small = {};
     function seg(id, a, d, fn) { (X.tracks[id] = X.tracks[id] || []).push([a, a + d, fn]); }
     function hop(id, a, d, from, to, n, h, o) {   // n hops, flat before and after each, long in the air
       n = n || 1; seg(id, a, d, function (u, q) {
@@ -25,12 +25,13 @@ RC.stage = (function (RC, RCF) { 'use strict';
     function spot(s, i) { var c = jetty(s), p = [[1.92, .25], [.72, .25], [1.32, -.62], [2.25, -.62], [.42, -.62]][Math.min(i, 4)]; return [c[0] - s * p[0] + (i > 4 ? .12 * (i - 4) : 0), .2, c[1] + p[1]]; }
     function seat(s, i) { var c = jetty(s), back = i < 3, col = i % 3; return [c[0] + s * (back ? 2.18 - col * .98 : 1.9 - col * .98), back ? 1.02 : .56, c[1] + (back ? -.5 : .4)]; }
     function centre(s) { return [s * .62, .24, .05]; }
-    function lie(s, i) { var p = [[1.42, -.72], [1.45, .78], [.72, -.95], [.7, .98], [1.5, 0]][i % 5]; return [s * p[0], .24, p[1]]; }
+    function lie(s, i) { var p = [[1.42, -.72], [1.45, .78], [.72, -.95], [.7, .98], [1.5, 0]][i % 5]; return [s * (p[0] - (i > 4 ? .3 : 0)), .24, p[1]]; }
     function wet(s, i) { var c = plan.splash[s < 0 ? 0 : 1], w = [c[0] + s * (i || 0) * (tall ? .25 : .5), -.35, c[1] + ((i || 0) % 2 ? .45 : 0)]; m.lastWet = w; return w; }
-    m.seg = seg; m.hop = hop; m.fly = fly; m.sound = sound; m.off = off; m.drift = drift;
+    function row(s, i, n) { var c = jetty(s), L = s < 0 ? 4 : 2.7, w = Math.min(.78, L / Math.max(1, n - 1)); return [c[0] + s * (2.2 - i * w), .2, c[1] + .78]; }   // the older attackers, small, along the front edge, each with its number
+    m.blank = blank; m.seg = seg; m.hop = hop; m.fly = fly; m.sound = sound; m.off = off; m.drift = drift;
     var eyes = function (id) { return RCF.F[X.cast[id].fig].eyes; };
     m.faceOf = function (id) { var e = eyes(id); return [0, (e[0][1] + e[1][1]) / 2 - .16, Math.max(e[0][2], e[1][2]) + .12]; }; m.headOf = function (id) { var e = eyes(id); return (e[0][1] + e[1][1]) / 2 - .2; }; m.waistOf = function (id) { return Math.max(.42, m.headOf(id) * .62); };
-    function fresh(e, a) { var c = X.cast[e.id] = X.cast[e.id] || { id: e.id, order: Object.keys(X.cast).length }; c.fig = e.fig; c.side = e.side; seg(e.id, a, 0, function (u, q) { Object.assign(q, blank(), { n: e.n || 0 }); }); m.pos[e.id] = gate(e.side); free[e.id] = a; afloat[e.id] = null; }
+    function fresh(e, a) { if (!RCF.F[e.fig]) throw new Error('stage: no figure called ' + e.fig); var c = X.cast[e.id] = X.cast[e.id] || { id: e.id, order: Object.keys(X.cast).length }; c.fig = e.fig; c.side = e.side; small[e.id] = 0; seg(e.id, a, 0, function (u, q) { Object.assign(q, blank(), { n: e.n || 0 }); }); m.pos[e.id] = gate(e.side); free[e.id] = a; afloat[e.id] = null; }
     function gone(id) { bench.forEach(function (b) { b.forEach(function (p, i) { if (p && p.ids.indexOf(id) >= 0) { p.ids.splice(p.ids.indexOf(id), 1); if (!p.ids.length) b[i] = null; } }); }); line = line.filter(function (x) { return x !== id; }); under = under.filter(function (x) { return x !== id; }); if (hold === id) hold = null; }
     function tag(a, s, i) { var p = bench[s < 0 ? 0 : 1][i]; X.tags.push([a, s, i, p ? p.ids.length : 0, seat(s, i)]); }
     function splash(id, a, w, i) {   // splash, gone, bobs up and waits for its bench place
@@ -50,22 +51,22 @@ RC.stage = (function (RC, RCF) { 'use strict';
     function leave(id, s, a) {   // goes home or back into the cards
       a = Math.max(a, free[id] || 0); var b = bench[s < 0 ? 0 : 1], i = b.findIndex(function (p) { return p && p.ids.indexOf(id) >= 0; }), from = m.pos[id], w = afloat[id];
       gone(id); if (i >= 0) { if (b[i]) a = Math.max(a, free[b[i].ids[0]]); tag(a, s, i); if (b[i]) { var next = b[i].ids[0], to = seat(s, i); seg(next, a, 0, function (u, q) { Object.assign(q, { on: 1, x: to[0], y: to[1], z: to[2], k: .7, rz: 0, wet: 0, face: -s * .5 }); }); } }
-      if (w) seg(id, a, 1, function (u, q) { q.on = u < 1; q.y = mix(-.6, -2.2, u * u); q.fl = q.fr = 2.9; }); else { var k = i >= 0 ? .7 : 1; hop(id, a, .8, from, gate(s), 2, .7, { k: k, badge: 0 }); off(id, a + .8); } free[id] = a + 1; afloat[id] = null; m.pos[id] = gate(s); return a + .8;
+      if (w) seg(id, a, 1, function (u, q) { q.on = u < 1; q.y = mix(-.6, -2.2, u * u); q.fl = q.fr = 2.9; }); else { var k = i >= 0 ? .7 : small[id] ? .5 : 1; hop(id, a, .8, from, gate(s), 2, .7, { k: k, badge: 0 }); off(id, a + .8); } free[id] = a + 1; afloat[id] = null; m.pos[id] = gate(s); return a + .8;
     }
 
     var DO = {
       enter: function (e) {
-        var raft = e.how === 'raft', to; fresh(e, t); if (raft) { hold = e.id; under = []; to = centre(e.side); X.holds.push([t + (e.there ? 0 : 1), e.id]); } else {   // the newest stands in front; from the third on an older one steps back, without its number (the sum counts it)
-          var i = line.length, old = line[i - 2]; to = spot(e.side, i % 2); if (i > 1) { var back = spot(e.side, i); if (e.there) seg(old, t, 0, function (u, q) { q.x = back[0]; q.z = back[2]; q.badge = 0; }); else hop(old, t, .5, m.pos[old], back, 1, .3, { badge: 0 }); m.pos[old] = back; } line.push(e.id);
+        var raft = e.how === 'raft', to; fresh(e, t); if (raft) { hold = e.id; under = []; to = centre(e.side); X.holds.push([t + (e.there ? 0 : 1), e.id]); } else {   // the two newest stand in front, large; from the third on the older ones step into the row
+          var i = line.length, old = line[i - 2]; to = spot(e.side, i % 2); if (i > 1) line.slice(0, i - 1).forEach(function (id, j) { var p = row(e.side, j, i - 1), was = m.pos[id]; if (id !== old && Math.abs(p[0] - was[0]) < .01) return; if (e.there) seg(id, t, 0, function (u, q) { Object.assign(q, { x: p[0], y: p[1], z: p[2], k: .5, badge: 2 }); }); else hop(id, t, .5, was, p, 1, .3, { k: .5, badge: 2 }); m.pos[id] = p; small[id] = 1; }); line.push(e.id);
         } var o = { face: -e.side * (raft ? .75 : .55), badge: 1 }; eye(t, e.id); say(t, e.text);
         if (e.there) { seg(e.id, t, 0, function (u, q) { Object.assign(q, { on: 1, x: to[0], y: to[1], z: to[2] }, o); }); m.pos[e.id] = to; return raft ? 1.3 : 0; } hop(e.id, t, 1.05, gate(e.side), to, 2, 1, o); return raft ? 2.2 : 1.1;
       },
       add: function (e) { say(t, e.text); eye(t, e.id); seg(e.id, t, 0, function (u, q) { q.n = e.n; }); seg(e.id, t, .5, function (u, q) { q.pop = u < .4 ? 1 : 0; q.sy = u < 1 ? 1 + .2 * Math.sin(u * 6.3) : 1; q.ep = u < 1 ? 1.15 : 1; }); sound(t, 'pop'); return e.text ? 1.1 : .6; },
       sum: function (e) { X.sums.push([t, e.side, e.got, e.ok]); say(t, e.text); sound(t, 'pat'); return e.ok ? .9 : 1.3; },
       knock: function (e) {
-        var id = hold, s = X.cast[id].side, a = line[line.length - 1], v = s, kind = RC.KNOCKS[e.kind] ? e.kind : X.cast[a].fig, all = under.slice();
+        var id = hold, s = X.cast[id].side, a = line[line.length - 1], v = s, kind = RCF.F[e.kind] ? e.kind : X.cast[a].fig, all = under.slice();
         ['toast', 'tea', 'puddle', 'lips', 'plunger', 'bucket', 'ring'].forEach(function (p) { seg('p:' + p, t, 0, function (u, q) { Object.assign(q, blank()); }); }); wet(v); eye(t, a);
-        var r = RC.KNOCKS[kind]({ a: a, b: id, v: v, t: t, hold: m.pos[id], m: m }); say(r.hit, e.text || r.say); eye(r.hit, id); X.sums.push([r.hit, 0, 0]); X.holds.push([r.hit, null]); splash(id, r.land, wet(v), 0);
+        var r = (RC.KNOCKS[kind] || RC.ownKnock(RCF.F[kind].knock))({ a: a, b: id, v: v, t: t, hold: m.pos[id], m: m }); say(r.hit, e.text || r.say); eye(r.hit, id); X.sums.push([r.hit, 0, 0]); X.holds.push([r.hit, null]); splash(id, r.land, wet(v), 0);
         all.forEach(function (h, i) { var w = wet(v, i + 1), p = m.pos[h], z = r.hit + .25 + i * .2; fly(h, z, .7, p, w, 1.1, function (u, q) { q.rz = -v * u * 5; q.k = .6; }); splash(h, z + .7, w, i + 1); });
         wet(v); X.still[X.still.length - 1] = r.hit + .15; hold = null; under = []; X.lastKnock = { hit: r.hit, land: r.land, kind: kind }; return r.land + .2 - t;
       },
@@ -105,17 +106,20 @@ RC.stage = (function (RC, RCF) { 'use strict';
   }
   function wake() { if (!frame && going) frame = requestAnimationFrame(turn); }
   function go() { if (going || !X || at >= X.end) return; going = true; real = performance.now(); wake(); }
+  function kinds(list) { return list.map(function (e) { return e.fig; }).filter(Boolean); }
+  function begin() { if (!X) return; if (at === 0) draw(); if (!O.held) go(); }
   function stop() { going = false; if (frame) cancelAnimationFrame(frame); frame = 0; }
   function seek(t) { at = clamp(Math.round(t * FPS) / FPS, 0, X.end); real = performance.now(); last = null; draw(); }
   return {
     open: function (film, o) { F = film; O = o || {}; EV = []; at = 0; last = null; seen = -1; speed = O.speed || 1; line(); },
-    play: function (list) { stop(); EV = list.slice(); at = 0; last = null; seen = -1; line(); draw(); go(); },
-    add: function (list) { EV = EV.concat(list); line(); last = null; if (!O.held) go(); },   // more of the same match, after the player has answered
+    // figs: all figures of the two decks (RC.adapter.crew); they are made before the first hop, one a picture, and those of the match before go
+    play: function (list, figs) { stop(); O.held = false; EV = list.slice(); at = 0; last = null; seen = -1; line(); F.paint(build([], F.plan(), F.tall(), O.score || [0, 0]), 0); F.load(kinds(list).concat(figs || []), true, begin); },
+    add: function (list) { EV = EV.concat(list); line(); last = null; if (F.load(kinds(list), false, begin)) stop(); },   // more of the same match, after the player has answered
     speed: function (v) { speed = v === 2 ? 2 : 1; return speed; }, pause: function () { O.held = true; stop(); }, resume: function () { O.held = false; go(); },
     skip: function () { stop(); seek(X.end); if (O.onEnd) O.onEnd(); },
     jump: function (i) { stop(); seek(i < 0 ? 0 : i >= EV.length ? X.end : (X.start[i + 1] == null ? X.end : Math.max(X.start[i], X.start[i + 1] - 1 / FPS))); if (!O.held) go(); },   // the picture at the end of event i
     seek: function (t) { stop(); seek(t); }, redraw: function () { if (!X) return; line(); at = Math.min(at, X.end); last = null; draw(); },
-    state: function () { return { t: at, end: X.end, event: index(at), events: EV.length, playing: going, start: X.start, still: X.still, speed: speed }; }, list: function () { return EV; }, close: function () { stop(); X = null; EV = []; RC.sound.close(); },
+    state: function () { return { t: at, end: X.end, event: index(at), events: EV.length, playing: going, ready: !F.busy(), start: X.start, still: X.still, speed: speed }; }, list: function () { return EV; }, close: function () { stop(); X = null; EV = []; RC.sound.close(); },
     build: build, pose: pose, blank: blank, FPS: FPS
   };
 })(RC, RCF);
