@@ -24,7 +24,7 @@ window.DSDStage = (function () { 'use strict';
   function part(n, x, y, w, h, a) { var r = A.r[size][n], i = I[size + '-pieces']; if (!r || w <= 0 || h <= 0) return; if (a != null) g.globalAlpha = a; g.drawImage(i, r[0], r[1], r[2], r[3], x, y, w, h); if (a != null) g.globalAlpha = 1; stat.calls++; }
   /* a piece standing at x, y, z: k its size, o = {sx, sy, rot, a, flip} */
   function piece(n, x, y, z, k, o) {
-    var q = P[n]; if (!q) return; o = o || {}; var p = proj(x, y, z), u = Lay.globe.px * k * p[2] / K0, b = q.b; g.save(); g.translate(X(p[0]), Y(p[1])); if (o.rot) g.rotate(o.rot); g.scale(u * (o.sx || 1) * (o.flip ? -1 : 1), u * (o.sy || 1)); part(n, b[0] - FOOT[0], FOOT[1] - b[3], b[1] - b[0], b[3] - b[2], o.a); g.restore();
+    var q = P[n]; if (!q && n[0] === 'm') q = P[n = n.slice(0, 2) + 'a']; if (!q) return; o = o || {}; var p = proj(x, y, z), u = Lay.globe.px * k * p[2] / K0, b = q.b; g.save(); g.translate(X(p[0]), Y(p[1])); if (o.rot) g.rotate(o.rot); g.scale(u * (o.sx || 1) * (o.flip ? -1 : 1), u * (o.sy || 1)); part(n, b[0] - FOOT[0], FOOT[1] - b[3], b[1] - b[0], b[3] - b[2], o.a); g.restore();
   }
   function shade(n, x, z, k, up, a) { var q = P[n]; if (!q || !q.s) return; var f = clamp(1 - up * .32, 0, 1) * (a == null ? 1 : a); if (f < .03) return; var p = proj(x + up * .35, ground(x, z), z - up * .2), u = Lay.globe.px * k * p[2] / K0 * (1 + up * .12), b = q.s; part(n + '~', X(p[0]) + (b[0] - FOOT[0]) * u, Y(p[1]) - (b[3] - FOOT[1]) * u, (b[1] - b[0]) * u, (b[3] - b[2]) * u, f); }
 
