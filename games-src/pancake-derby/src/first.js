@@ -12,8 +12,7 @@ window.PDF = (function () { 'use strict';
   function finished() { try { localStorage.setItem(KEY, '1'); } catch (e) { } }
   return {
     begin: function () { st = 0; PDG.begin({ seats: 4, level: 'easy', seed: SEED, first: 1 }); }, stage: stage, finished: finished, fresh: function () { st = 0; },
-    now: function () { return st ? '<p><b>Stage ' + st + ' of 4: ' + S[st].t + '.</b> ' + S[st].tip + '</p>' : ''; },
-    count: function (ev, over) { return { more: '<p>' + S[st].know + '</p>' }; },
+    now: function () { return st ? '<p><b>Stage ' + st + ' of 4: ' + S[st].t + '.</b> ' + S[st].know + ' ' + S[st].tip + '</p>' : ''; },
     done: function () { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
   };
 })();

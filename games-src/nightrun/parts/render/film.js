@@ -27,16 +27,19 @@ const FILMV=window.FILMV=(()=>{
   F.busy=()=>{if(!sync)return false;if(gl.getSyncParameter(sync,gl.SYNC_STATUS)!==gl.SIGNALED)return true;gl.deleteSync(sync);sync=null;return false;};
   F.sent=down=>{if(PIN>=0)return;const s=sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();setTimeout(()=>{if(document.hidden)return;if(sync!==s||!F.busy()){late=0;return;}if(++late>1){late=0;down(250);}},250);};
   F.want=()=>Q.has('look')?Q.get('look')!=='classic':SET.look!=='classic'&&!mem.slow;
+  F.load=0;F.wants=()=>!!AVE&&!AVE.OLD&&F.want()&&!F.why&&!lost;   // is the new flight coming? (art/preload.js waits for it instead of for the flat pictures)
   const drop=why=>{F.on=F.live=false;document.documentElement.classList.remove('aveF');F.why=why||'';F.C=F.A=null;if(c)c.remove();if(gl){const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();}c=gl=sync=null;F.lent=0;F.lk='';late=0;};
   function boot(){booting=0;if(F.on||F.away||document.hidden||!F.want()||lost)return;port=wcv!==cv;tall=port||!!AVE;U=tall?402/H:1440/W;
     c=document.createElement('canvas');c.id='film';lay();[c.width,c.height]=capped(cv.width*BOX[2],cv.height*BOX[3]);F.menu=false;
     gl=c.getContext('webgl2',{alpha:false,antialias:true,depth:true,powerPreference:'high-performance'});if(!gl){c=null;lost=9;F.why='no WebGL2';return;}
     const me=c;c.addEventListener('webglcontextlost',e=>{if(me!==c)return;e.preventDefault();lost++;c.remove();c=gl=sync=null;F.lent=0;F.lk='';F.on=F.live=false;F.C=F.A=null;F.why='graphics lost';});
     const o={w:tall?H*U:W*U,h:tall?W*U:H*U,portrait:tall,seed:7};F.di=G.di;
-    try{F.C=CITY.make(gl,Object.assign({mood:MOOD.get(G.di)||'bank',quality:PIN>=0?PIN:mem.q||(AVE&&port?AVE.PHONE:0)},o));F.A=F.C&&ACTORS.make(gl,Object.assign({quality:port?2:1},o));}catch(e){F.C=null;console.warn('film look: '+e.message);}
-    if(!F.C){lost=9;drop('no film look here');return;}
-    F.q=CITY.quality();cv.after(c);if(PIN<0&&F.ms===undefined&&!trial())return;F.on=true;
-    F.cold=['ship',...ACTORS.types()].filter(k=>AVE||!PLAIN.test(k)||MODELS.TYPES[k].rich);}
+    // three parts: the city, then (?sky=avenue: spread over many short steps, F.load = 0..1 for the loading screen) programs and ships, then the actors and the trial picture
+    const fail=e=>{F.C=null;console.warn('film look: '+e.message);lost=9;drop('no film look here');};
+    try{F.C=CITY.make(gl,Object.assign({mood:MOOD.get(G.di)||'bank',quality:PIN>=0?PIN:mem.q||(AVE&&port?AVE.PHONE:0)},o));}catch(e){return fail(e);}if(!F.C)return fail(Error('not possible'));
+    const end=()=>{try{F.A=ACTORS.make(gl,Object.assign({quality:port?2:1},o));}catch(e){return fail(e);}F.q=CITY.quality();cv.after(c);if(PIN<0&&F.ms===undefined&&!trial())return;F.load=1;F.on=true;
+      F.cold=['ship',...ACTORS.types()].filter(k=>AVE||!PLAIN.test(k)||MODELS.TYPES[k].rich);};
+    if(!AVE)return end();booting=1;F.load=.25;const step=()=>{if(me!==c){booting=0;return;}try{const k=AVE.load();F.load=.25+.65*k;if(k<1)return setTimeout(step,16);}catch(e){booting=0;return fail(e);}setTimeout(()=>{booting=0;if(me===c)end();},16);};setTimeout(step,16);}
   // the page tries itself once behind the title: a picture is drawn and one pixel asked for, so the time is the real one. Later (feed) it only steps down between fights
   function trial(){const px=new Uint8Array(4),one=()=>{const t=performance.now();CITY.draw(1,900,{still:1});gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return performance.now()-t;};
     for(one();;){const ms=Math.min(one(),one());F.ms=ms;if(ms<(port?24:12))break;if(F.q>=CITY.LAST){if(ms>30){slow(ms,30);return false;}break;}step(ms,port?24:12);}return true;}
@@ -53,7 +56,7 @@ const FILMV=window.FILMV=(()=>{
   F.pin=PIN;F.tooSlow=ms=>slow(ms,36);F.lend=L=>{if(!F.on&&!F.away&&F.want()&&!lost&&!F.why)boot();if(!F.on)return null;const f=L.cv,w=f.width,h=f.height;if(!F.lent){if(F.busy())return null;F.lent=1;lay();c.hidden=false;c.width=c.height=2;F.menu=false;F.C.size(tall?H*U:W*U,tall?W*U:H*U);f.before(c);}
     size(w,h,false);const s=f.style,k=[s.left,s.top,s.width,s.height].join();if(F.lk!==k){F.lk=k;c.style.cssText='position:absolute;left:'+s.left+';top:'+s.top+';width:'+s.width+';height:'+s.height;}return{gl,c,q:F.q};};
   const unlend=()=>{F.lent=0;F.lk='';if(window.STREET)STREET.free();if(window.AVST)AVST.free();lay();F.menu=undefined;cv.after(c);};
-  const go=()=>{if(F.away)return false;if(!F.on){if(!booting&&!lost&&F.want()&&!F.why){booting=1;setTimeout(boot,running?0:300);}return false;}
+  const go=()=>{if(F.away)return false;if(!F.on){if(!booting&&!lost&&F.want()&&!F.why){booting=1;if(AVE)setTimeout(()=>requestAnimationFrame(()=>setTimeout(boot,0)),running||PRELOAD.veil?0:300);else setTimeout(boot,running?0:300);}return false;}
     if(F.lent){if(FOOT.on)return false;unlend();}
     if(!F.want()){drop();return false;}if((wcv!==cv)!==port){if(still('turned'))drop();return false;}
     if(AVE&&(F.lz=(F.lz|0)+1)%20===0)lay();size(Math.round(cv.width*BOX[2]),Math.round(cv.height*BOX[3]),!running&&PIN<0);

@@ -1,6 +1,6 @@
 /* FRAMES: how many points the 3D picture has. HUD and menus are not touched.
      A computer with a mouse always keeps the window's own points.
-     A phone (owner, 28 Dec: "Very bad resolution even on iPhone 17", it was 281 x 612) draws 2 points for each point of the page, edges smoothed: 804 x 1748. A weaker one starts at 1.5. Nobody goes below 1.25.
+     A phone (owner, 28 Dec: "Very bad resolution even on iPhone 17", it was 281 x 612) draws 1.9 points for each point of the page, edges smoothed: 764 x 1661 (2 would pass 350 MB). A weaker one starts at 1.4. Nobody goes below 1.25.
      A smaller picture is enlarged by an edge-keeping filter inside the game's own last pass (no extra pass).
      Slower than 45 pictures a second: FILM.save gives up other things first, one step every half second (see below); on a phone the size is the very last step.
      ?frames=0       off, as before          ?frames=.6 .. 1   another size, to compare
@@ -14,11 +14,11 @@
   /* both of the game's own controls begin by making the picture coarser (28 Dec, owner's laptop: 2048 x 1146 on a screen of 2560 x 1432), and with quality "high" the second one then waits for a size the first never reaches: nothing else was given up at 15 pictures a second */
   if (MOUSE) { GOV_S.length = 1; const s = GOV.s; GOV.s = 1; Object.defineProperty(DRES, 's', { get: () => 1, set() { } }); if (GOV.on && s !== 1) GOV_apply(1); resize(); }
   /* every touch device started at the game's lowest level (GOV_touchBoot: size .7, level 3), quality "low" allowed one point for a point of the page, and a steady 30 pictures a second counted as "leave it alone": no way up again */
-  if (PHONE) { window.__PR = SET.res === 'std' ? 1.5 : 2; GOV_S.length = 1; Object.defineProperty(DRES, 's', { get: () => 1, set() { } }); GOV.s = 1; GOV.d = STRONG ? 2 : 3;
+  if (PHONE) { window.__PR = SET.res === 'std' ? 1.5 : 1.9; GOV_S.length = 1; Object.defineProperty(DRES, 's', { get: () => 1, set() { } }); GOV.s = 1; GOV.d = STRONG ? 2 : 3;
     if (!store.get('mho_film_ph', 0)) { store.set('mho_film_ph', 1); if (SET.qm === 'low' || SET.qm !== 'auto' && SET.q === 'low') { SET.qm = 'auto'; saveSet(); GOV_set(true); } }   // a "low" kept from earlier is thrown away once
-    applyQuality = (f => function () { const r = f.apply(this, arguments); for (const t of [composer.renderTarget1, composer.renderTarget2]) if (t.samples !== 4) { t.samples = 4; t.dispose(); } return r; })(applyQuality);
+    applyQuality = (f => function () { const r = f.apply(this, arguments); for (const t of [composer.renderTarget1, composer.renderTarget2]) if (t.samples !== 2) { t.samples = 2; t.dispose(); } return r; })(applyQuality);
     if (GOV.on) GOV_apply(1); else applyQuality();
-    /* memory: glow is off at quality "low", its eleven pictures shrink to nothing; the second buffer only ever gets finished squares and needs no depth */
+    /* memory: two samples a point (four: 32 MB more, hardly seen at three screen points for two of ours); glow is off at quality "low", its eleven pictures shrink to nothing; the second buffer only ever gets finished squares and needs no depth */
     const bs = bloom.setSize; let big = true; bloom.setSize = function (w, h) { big = bloom.enabled; return big ? bs.call(this, w, h) : bs.call(this, 8, 8); };
     composer.render = (f => function () { const A = composer.renderTarget1, B = composer.renderTarget2, two = typeof SP_S !== 'undefined' && SP_S.on; if (bloom.enabled && !big) bloom.setSize(B.width, B.height);
       if (A.depthBuffer === !two) { A.depthBuffer = A.stencilBuffer = two; if (!two && A.depthTexture) { A.depthTexture.dispose(); A.depthTexture = null; } A.dispose(); } return f.apply(this, arguments); })(composer.render); }
@@ -51,7 +51,7 @@
 }
 /* SAVE: what is given up when it is slow, in this order; every step only changes a number, no program is built, no stop
      1 river mirror half the size, every second picture   2 half the steps of haze and sun rays   3 dark corners from 5 looks instead of 12   4 sun shadow 1024 instead of 2048 (races have none: left out there)   5 far things under about 8 points
-     then, phones only: the size, from 2 points for each point of the page down to 1.25 in steps of .15; it is also the first thing to come back
+     then, phones only: the size, from 1.9 points for each point of the page down to 1.25 in steps of .14; it is also the first thing to come back
      A steady 30 a second may be the phone's own limit (iOS saving power): then steps cannot help. If all five changed nothing, everything is given back, the full size too (cap)
      FILM.save.n the step now    FILM.save.hold = 0..5 fixes it (?save=)    FILM.save.log what happened */
 const SAVE = FILM.save = { n: 0, max: 5, hold: +(new URLSearchParams(location.search).get('save') ?? -1), log: [], ms: 0 };
