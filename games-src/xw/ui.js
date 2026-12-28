@@ -266,6 +266,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-a
   if(ds.a==='snd'){toggleSound();return}if(ds.a==='mus'){toggleMusic();return}if(ds.a==='top'){UI.top=!UI.top;camView(UI.top?'top':'tilt');return}
   if(ds.a==='hints'){UI.hints=!UI.hints;$('hintbtn').textContent=UI.hints?'💡 On':'💡 Off';render();return}
   if(ds.a==='pause'){UI.paused=!UI.paused;$('pausebtn').innerHTML=UI.paused?ICON_PLAY:ICON_PAUSE;$('pausebtn').setAttribute('aria-label',UI.paused?'Resume the computer':'Pause the computer');if(!UI.paused)schedule();return}
+  if(ds.a==='look'){cycleLook();return}
   if(ds.a==='gfx'){if(typeof cycleGfx==='function')cycleGfx();return}
   if(ds.a==='menu'){toggleMenu();return}
   if(ds.a==='legend'){const l=document.querySelector('.legend');if(l)l.classList.toggle('open');return}
