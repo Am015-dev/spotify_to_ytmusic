@@ -226,7 +226,7 @@ function LAD_tick() {
     im.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); im.customDepthMaterial.onBeforeCompile = LAD_vert; }
   if (G.im.parent !== scene) scene.add(G.im);
   LAD_U.uLadEye.value.copy(camera.position); LAD_U.uLadNight.value = FILM.light.night;
-  const t0 = performance.now(), lim = G.on.length ? 3 : 12;
+  const t0 = performance.now(), lim = G.on.length ? 3 : 40;
   if (!G.job && (Math.hypot(RO.x - G.cx, RO.z - G.cz) > 14 || t0 - G.t > 2500)) { G.job = LAD_look(); G.cx = RO.x; G.cz = RO.z; }
   { const e = camera.matrixWorld.elements, l = Math.hypot(e[8], e[10]) || 1; if (G.on.length && (-e[8] * G.fx - e[10] * G.fz) / l < .985) LAD_pack(); }   // the view has turned 10 degrees
   if (G.job) { while (performance.now() - t0 < lim) if (G.job.next().done) { G.job = null; G.t = performance.now(); LAD_pack(); break; } const d = performance.now() - t0; LAD.st.ms = LAD.st.ms * .95 + d * .05; LAD.st.max = Math.max(LAD.st.max, d); }
@@ -255,16 +255,16 @@ void main(){ vec3 p=P(vUv); float z=-p.z,ao=1.,ray=0.,dust=0.,j=(mod((mod(floor(
     if(uSunV.z<0.){ vec2 s=uSunV.xy/-uSunV.z*uPrj*.5+.5,q=(s-vUv); q*=min(1.,.75/max(length(q),1e-4)); float m=0.; for(int i=0;i<RAYS;i++){ float k=(float(i)+j)/float(RAYS); vec2 t=vUv+q*k; m+=step(.99995,texture2D(tD,clamp(t,0.,1.)).r)*(1.-k*.6); } ray=m/float(RAYS)*pow(max(dot(v,uSun),0.),3.); }
     for(int i=0;i<DUST;i++){ float t=L*(float(i)+j)/float(DUST); vec3 q=e+v*t; vec2 b=vec2(dot(q,A),dot(q,B)); dust+=smoothstep(26.,2.,q.y-uGround)*smoothstep(.53,.62,BEAM)*smoothstep(13.,36.,t); } dust*=(.25+.75*L/95.)/float(DUST)*(.8+1.4*pow(max(dot(v,uSun),0.),2.)); }   // the pattern lies across the sunlight, so it stands in the air as beams
   gl_FragColor=vec4(ao,ray,dust,1.); }`, ['tD', 'uInv', 'uCam', 'uPrj', 'px', 'uSunV', 'uSun', 'uStep', 'uT', 'uGround']),
-  full: LAD_fs(`varying vec2 vUv; uniform sampler2D tH; uniform vec2 px; uniform vec3 uC; uniform float uStep;
+  full: LAD_fs(`varying vec2 vUv; uniform sampler2D tH; uniform vec2 px; uniform vec3 uC; uniform float uStep,uK;
 void main(){ vec2 u=(floor(vUv/px-.5)+1.)*px; vec3 h=(texture2D(tH,u-px).rgb+texture2D(tH,u+px*vec2(1.,-1.)).rgb+texture2D(tH,u+px*vec2(-1.,1.)).rgb+texture2D(tH,u+px).rgb)*.25;
-  float a=mix(.10,1.,h.r); vec3 c=vec3(.004,.004,.012)*(1.-h.r); if(uStep>3.5){ float b=min(.7,h.b*1.9)*.55; a*=1.-b; c+=uC*(b*.62+h.g*.5); } gl_FragColor=vec4(c,a); }`, ['tH', 'px', 'uC', 'uStep']),
+  float a=mix(.10,1.,h.r); vec3 c=vec3(.004,.004,.012)*(1.-h.r); if(uStep>3.5){ float b=min(.7,h.b*1.9)*.55*uK; a*=1.-b; c+=uC*(b*.62+h.g*.5*uK); } gl_FragColor=vec4(c,a); }`, ['tH', 'px', 'uC', 'uStep', 'uK']),
   setSize(w, h) { this.rt.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1)); this.px.set(1 / Math.max(1, w >> 1), 1 / Math.max(1, h >> 1)); },
   go(R, m, to, u) { for (const k in u) m.uniforms[k].value = u[k]; this.me.material = m; R.setRenderTarget(to); R.render(this.sc, this.cam); },
   render(R, write, read) {
     const q = FILM.q > 1 ? 5 : FILM.q > 0 ? 8 : 12, d = this.half.defines; if (d.TAPS !== q) { d.TAPS = q; d.RAYS = q; d.DUST = q > 5 ? 4 : 3; d.BEAM = q > 5 ? 'N(b*.15+uT*.02)*.75+N(b*.5-uT*.03)*.25' : 'N(b*.15+uT*.02)*.86+.07'; this.half.needsUpdate = true; }
     const e = camera.projectionMatrix.elements, s = this.sun.copy(FILM.light.sun).transformDirection(camera.matrixWorldInverse), L = moonL.color, k = moonL.intensity * .16;
     this.go(R, this.half, this.rt, { tD: read.depthTexture, uInv: camera.projectionMatrixInverse, uCam: camera.matrixWorld, uPrj: new THREE.Vector2(e[0], e[5]), px: this.px, uSunV: s, uSun: FILM.light.sun, uStep: LAD.step, uT: this.t = performance.now() / 1000 % 1000, uGround: RO.on ? RO.y : camera.position.y - 4 });
-    const ac = R.autoClear; R.autoClear = false; this.go(R, this.full, read, { tH: this.rt.texture, px: this.px, uC: new THREE.Vector3(L.r * k, L.g * k, L.b * k), uStep: LAD.step }); R.autoClear = ac;
+    const ac = R.autoClear; R.autoClear = false; this.go(R, this.full, read, { tH: this.rt.texture, px: this.px, uC: new THREE.Vector3(L.r * k, L.g * k, L.b * k), uStep: LAD.step, uK: state === 'roam' ? 1 : .45 }); R.autoClear = ac;   // a race: the next corner comes first
   },
   dispose() { this.rt.dispose(); },
 };

@@ -19346,7 +19346,7 @@ if(FILM.on)try{
 /* CARS: every car, traffic car and boat of the game in real plastic. The owner's shapes stay: only surfaces, lamps, dirt and the way the body rides on its wheels change.
    All vehicles wear the game's few shared materials, so one shader patch reaches them all. Each vertex learns which brick it belongs to (fP place in the brick, fH half size):
    seams, bevels, tint, dents and loose bricks follow the true bricks. Speeds, grip and hit boxes are never touched. */
-const FC = FILM.cars = { off: /[?&]cars=0/.test(location.search) /* plain surfaces, to compare cost */, dirt: .12, hits: [], ships: new Set(), mats: new Set(), t: 0, geo: new WeakSet(), stat: { tris: 0, ms: 0 } };
+const FC = FILM.cars = { off: /[?&]cars=0/.test(location.search) || !/[?&]cars=1/.test(location.search) && matchMedia('(pointer:coarse)').matches /* plain surfaces. Owner's iPhone, 28 Dec: his own car was not drawn at all with these surfaces; phones stay plain until ?cars=1 has been seen working there (51-carcheck.js) */, dirt: .12, hits: [], ships: new Set(), mats: new Set(), t: 0, geo: new WeakSet(), stat: { tris: 0, ms: 0 } };
 FC.lite = () => (FILM.q != null ? FILM.q >= 2 : SET.q === 'low' || lowGfx || !!LOWMEM);
 /* ---------- the plastic ---------- */
 FC.vp = `
@@ -19548,6 +19548,23 @@ composer.render = (f => function () { try { const t = performance.now(), dt = Ma
 
 }catch(e){console.error('film 50-cars.js',e)}
 
+/* 51-carcheck.js */
+if(FILM.on)try{
+/* CARCHECK (28 Dec, after the owner's iPhone drew no car): some graphics chips refuse the surfaces of 50-cars.js without saying so, the car is simply not there.
+   Once at the start one brick is drawn with them into a tiny picture and read back: nothing there = surfaces off, plain plastic, the car is seen. `?cars=1` tries them on a phone, `?carcheck=1` writes the result. */
+const FC = FILM.cars; /* every file has a scope of its own */
+FC.check = function () {
+  const N = 32, rt = new THREE.WebGLRenderTarget(N, N), sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 50), px = new Uint8Array(N * N * 4), old = renderer.getRenderTarget(), al = renderer.getClearAlpha(), col = new THREE.Color(); renderer.getClearColor(col);
+  const g = new THREE.BoxGeometry(2, 2, 2).toNonIndexed(), n = g.attributes.position.count; g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).fill(.6), 3)); FC.brick(g, null, null, 1);
+  const m = FC.own(GB_MAT, 0), o = new THREE.Mesh(g, m); o.position.z = -6; o.rotation.set(.5, .6, 0); sc.add(o, new THREE.AmbientLight(0xffffff, 3), new THREE.DirectionalLight(0xffffff, 3)); sc.fog = scene.fog; sc.environment = scene.environment;
+  let seen = 0; try { renderer.setClearColor(0x000000, 0); renderer.setRenderTarget(rt); renderer.clear(); renderer.render(sc, cam); renderer.readRenderTargetPixels(rt, 0, 0, N, N, px); for (let i = 0; i < px.length; i += 4) if (px[i] + px[i + 1] + px[i + 2] > 30) seen++; } catch (e) { console.warn('car check: ' + e.message); }
+  renderer.setRenderTarget(old); renderer.setClearColor(col, al); rt.dispose(); g.dispose(); FC.mats.delete(m); m.dispose(); return seen; };
+{ const go = () => { if (typeof booted === 'undefined' || !booted) return setTimeout(go, 300); const was = FC.off, seen = FC.check(); FC.stat.seen = seen;
+    if (!was && seen < 60) { FC.off = true; for (const m of FC.mats) m.needsUpdate = true; console.warn('car surfaces off: the test brick covers ' + seen + ' of 1024 points'); }
+    if (/[?&]carcheck=1/.test(location.search)) { const d = document.createElement('div'), gl = renderer.getContext(); d.style.cssText = 'position:fixed;z-index:9999;left:8px;bottom:40%;background:#000c;color:#fff;font:600 16px/1.4 system-ui;padding:10px 12px;border-radius:8px;pointer-events:none'; d.textContent = `Car test: ${was ? 'plain' : seen < 60 ? 'FAILS' : 'works'} (${seen}). Limits ${gl.getParameter(gl.MAX_VARYING_VECTORS)}, ${gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)}, ${gl.getParameter(gl.MAX_VERTEX_ATTRIBS)}`; document.body.appendChild(d); } }; go(); }
+
+}catch(e){console.error('film 51-carcheck.js',e)}
+
 /* 60-frames.js */
 if(FILM.on)try{
 /* FRAMES: the 3D picture is drawn at 0.7 of its width and height (half the points), then enlarged by an edge-keeping filter inside the game's own last pass.
@@ -19589,36 +19606,94 @@ if(FILM.on)try{
 if(FILM.on)try{
 /* LADDER: six named steps on top of BASE, `?step=0..6` (default 6, 0 = without this file).
    `FILM.ladder.step = n` switches while the game runs: same place, same second.
-   1 geometry: finds the bare flat parts of the house walls near the player and puts doors, frames, ledges, balconies, signs and bricks on them. */
-const LAD = FILM.ladder = { step: clamp(+(new URLSearchParams(location.search).get('step') ?? 6), 0, 6), st: { walls: 0, boxes: 0, scans: 0, ms: 0, max: 0 } };
+   1 geometry: finds the bare flat parts of the house walls near the player and puts doors, frames, ledges, balconies, signs and bricks on them.
+   2 wear: patches of a metre and more, dirt streaks down the walls, worn and fresh bricks, mended road slabs, oil and dust. Big enough to be seen while driving.
+   3 contact: dark corners and dark ground where things stand (worked out from the depth picture at half size).
+   4 light on its way: rays past houses and trees towards the sun, low dust in the street, dust behind the wheels.
+   5 mirrors: only in puddles and on the own car; dry road, walls and grass stop shining.
+   6 glow: lamps, neon and boost glow, the film curve lets the brightest parts run out softly. */
+const LAD = FILM.ladder = { step: clamp(+(new URLSearchParams(location.search).get('step') ?? 1), 0, 6), st: { walls: 0, boxes: 0, scans: 0, ms: 0, max: 0 } };
+
+/* ---- 2, 5, 6 in the shader library, after BASE's own pieces ---- one array for all materials: step, -, night, - */
+const LAD_S = new Float32Array([LAD.step, 0, 0, 0]);
+if (LAD.step > 0) {
+  for (const k of ['physical', 'basic']) THREE.ShaderLib[k].uniforms.uLad = { value: LAD_S };
+  const C = THREE.ShaderChunk; C.fog_pars_fragment += '\nuniform vec4 uLad;';
+  C.normal_fragment_maps += `
+#if defined( STANDARD ) && defined( USE_FOG ) && defined( OPAQUE ) && ! defined( FILM_GLASS )
+if(uLad.x>1.5){
+#ifdef FILM_ROAD
+  vec2 w=(cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz).xz; float dry=1.-fmPud; vec2 c=floor(w/vec2(3.84,5.12)); float h=fmH(c+7.),b,e; if(uFilm.x<1.5){ b=fmFbm(w*.31+17.); e=fmFbm(w*.17+41.); }else{ b=fmN(w*.26+17.)*.74+.13; e=1.-b; }
+  float slab=h>.84?1.5:h<.15?.62:1.,oil=smoothstep(.57,.63,b),dust=smoothstep(.50,.66,e);
+  diffuseColor.rgb*=mix(1.,slab,dry); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.27,.225,.165),dust*.42*dry); diffuseColor.rgb*=1.-dry*oil*.52;
+  roughnessFactor=mix(roughnessFactor,mix(mix(roughnessFactor,.78,dust*.8),.20,oil*.8),dry);
+#else
+  #ifdef LADDER
+  if(vLad.z<.5)
+  #endif
+  { vec3 dx=dFdx(vFilm),dy=dFdy(vFilm),a=abs(cross(dx,dy)),up=(vec4(normal,0.)*viewMatrix).xyz; vec2 u=a.y>a.x&&a.y>a.z?vFilm.xz:a.x>a.z?vFilm.zy:vFilm.xy; float px=max(length(dFdx(u)),length(dFdy(u))),f=uFilm.x<1.5?smoothstep(.9,.2,px):smoothstep(.4,.15,px),wall=step(abs(up.y),.4); if(f>.01){
+    bool fine=uFilm.x<1.5; float big=fine?fmN(u*.31+3.)*.62+fmN(u*1.05+9.)*.38:fmN(u*.42+3.)*.85+.08,run=wall<.5?.5:fine?fmN(vec2(u.x*2.1,u.y*.13)+5.)*.6+fmN(vec2(u.x*5.3,u.y*.42))*.4:fmN(vec2(u.x*2.6,u.y*.16)+5.)*.85+.08,pale=smoothstep(.57,.61,big)*mix(.3,1.,wall),dirt=smoothstep(.55,.63,mix(1.-big,run,wall*.7))*mix(.6,1.,wall),l=dot(diffuseColor.rgb,vec3(.3,.59,.11)),br=fmH(floor(u/vec2(1.92,.96))+3.);
+    #ifdef LAD_CAR
+    pale*=.25; dirt*=.6;   // the own car stays the cleanest and warmest thing
+    #endif
+    diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(l),diffuseColor.rgb,.8)*1.22+.02,pale*.75*f); diffuseColor.rgb*=mix(vec3(1.),vec3(.56,.50,.44),dirt*.8*f); if(wall>.5&&br>.86)diffuseColor.rgb*=mix(1.,br>.93?1.22:.74,f*smoothstep(.45,.15,px));
+    roughnessFactor=mix(roughnessFactor,mix(mix(.16,.72,pale),.85,dirt),f*.8); } }
+#endif
+}
+#endif
+#if defined( STANDARD ) && defined( USE_FOG ) && defined( OPAQUE )
+float ladEnv=1.;
+if(uLad.x>4.5){
+#if defined( FILM_ROAD )
+  ladEnv=mix(.12,1.7,fmPud); roughnessFactor=mix(max(roughnessFactor,.7),.03,fmPud); diffuseColor.rgb*=1.-.35*fmPud;
+#elif defined( LAD_CAR )
+  ladEnv=2.1; roughnessFactor=min(roughnessFactor,.09);
+#elif ! defined( FILM_GLASS )
+  #ifdef LADDER
+  if(vLad.z<.5)
+  #endif
+  { ladEnv=.35; roughnessFactor=max(roughnessFactor,.55); }
+#endif
+}
+#endif`;
+  C.normal_fragment_maps = C.normal_fragment_maps.replace('big=fmFbm(w*.045+3.)', 'big=uFilm.x<1.5?fmFbm(w*.045+3.):fmN(w*.045+3.)*.62+fmN(w*.13+7.)*.38').replace('(fmN(w*.9)-.5)*.10', '(uFilm.x<1.5?(fmN(w*.9)-.5)*.10:0.)').replace('fmN(w*1.7+11.)*.6', '(uFilm.x<1.5?fmN(w*1.7+11.):fmH(floor(w)))*.6');   // BASE's puddles in two sizes instead of four at quality 2 and 3: pays for the wear
+  C.lights_fragment_maps += `
+#if defined( RE_IndirectSpecular ) && defined( STANDARD ) && defined( USE_FOG ) && defined( OPAQUE )
+  radiance*=ladEnv;
+#endif`;
+  C.fog_fragment = `#if ! defined( STANDARD )
+  if(uLad.x>5.5){ float ladM=max(gl_FragColor.r,max(gl_FragColor.g,gl_FragColor.b)); gl_FragColor.rgb*=1.+(1.2+1.6*uLad.z)*smoothstep(1.45-.4*uLad.z,2.2,ladM); }
+#endif
+` + C.fog_fragment;
+}
 
 /* ---- 1: detailed geometry ---- one block with cut edges and no back (18 triangles), placed many times: one draw call for everything, one more in the shadow map */
 const LAD_WORDS = ['PLINSEL', 'KRUMPEL & CO', 'NOPPENHOF', 'WACKELWERK', 'TÜFTELEI', 'SCHNURPS', 'CAFÉ ZIPFEL', 'MURMELBAR', 'RADAU', 'KNETTEL', 'HOPPSA', 'FLITZGUMMI', 'NUDELOTTO', 'BRUMMEL', 'QUIRLIG', 'SOCKENEI'];
 function LAD_block() {
-  const P = [], C = [], N = [], f = [[-1, -1], [1, -1], [1, 1], [-1, 1]], v = (p, c, n) => { P.push(...p); C.push(...c); N.push(...n); };
-  const quad = (a, b, c, d) => { for (const q of [a, b, c, a, c, d]) v(...q); };
+  const P = [], C = [], N = [], I = [], f = [[-1, -1], [1, -1], [1, 1], [-1, 1]], v = (p, c, n) => { P.push(...p); C.push(...c); N.push(...n); };
+  const quad = (...q) => { const n = P.length / 3; for (const a of q) v(...a); I.push(n, n + 1, n + 2, n, n + 2, n + 3); };
   const F = f.map(([x, y]) => [[x / 2, y / 2, 1], [-x, -y, 0], [0, 0, 1]]); quad(...F);
   for (let i = 0; i < 4; i++) { const a = f[i], b = f[(i + 1) % 4], n = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0], m = [n[0] * .7071, n[1] * .7071, .7071];
     const at = (q, z, cx, cz, nn) => [[q[0] / 2, q[1] / 2, z], [cx ? -q[0] : 0, cx ? -q[1] : 0, cz], nn];
     quad(at(a, 0, 0, 0, n), at(b, 0, 0, 0, n), at(b, 1, 0, -1, n), at(a, 1, 0, -1, n)); quad(at(a, 1, 0, -1, m), at(b, 1, 0, -1, m), at(b, 1, 1, 0, m), at(a, 1, 1, 0, m)); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('aCut', new THREE.Float32BufferAttribute(C, 3)); return g;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('aCut', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); return g;
 }
-const LAD_U = { uLadEye: { value: new THREE.Vector3() }, uLadNight: { value: 0 }, tLadSign: { value: null } };
+const LAD_U = { uLadEye: { value: new THREE.Vector3() }, uLadNight: { value: 0 }, uLadNear: { value: 1 }, tLadSign: { value: null } };
 function LAD_signs() {
   const [c, g] = cv(1024, 1024), col = [['#c8342a', '#fff4dc'], ['#1f5fa8', '#ffe07a'], ['#f2b52c', '#4a2a14'], ['#2f8a48', '#fff4dc'], ['#f4efe2', '#c8342a'], ['#3a3550', '#ffd9a0']];
   g.textAlign = 'center'; g.textBaseline = 'middle';
   LAD_WORDS.forEach((w, i) => { const x = i % 2 * 512, y = (i >> 1) * 128, [b, t] = col[i * 5 % 6]; g.fillStyle = b; g.fillRect(x, y, 512, 128); g.strokeStyle = t; g.lineWidth = 7; g.strokeRect(x + 12, y + 12, 488, 104); g.fillStyle = t; let s = 76; do g.font = `900 ${s}px system-ui, sans-serif`; while (g.measureText(w).width > 440 && (s -= 4)); g.fillText(w, x + 256, y + 68); });
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
-const LAD_vert = sh => { Object.assign(sh.uniforms, LAD_U); sh.vertexShader = 'attribute vec3 aCut,aDim; attribute vec2 aKind; uniform vec3 uLadEye; varying vec4 vLad;\n' + sh.vertexShader.replace('#include <begin_vertex>', `
-  float ladC=min(.045,.22*min(aDim.x,min(aDim.y,aDim.z))),ladK=1.-smoothstep(aKind.y*.8,aKind.y,distance(instanceMatrix[3].xyz,uLadEye));
+const LAD_vert = sh => { Object.assign(sh.uniforms, LAD_U); sh.vertexShader = 'attribute vec3 aCut,aDim; attribute vec2 aKind; uniform vec3 uLadEye; uniform float uLadNear; varying vec4 vLad;\n' + sh.vertexShader.replace('#include <begin_vertex>', `
+  float ladC=min(.045,.22*min(aDim.x,min(aDim.y,aDim.z))),ladK=1.-smoothstep(aKind.y*.8,aKind.y,distance(instanceMatrix[3].xyz,uLadEye)/uLadNear);
   vec3 transformed=(position*aDim+aCut*ladC)*ladK; vLad=vec4(position.xy+.5,aKind.x,normal.z);`); };
-const LAD_mat = () => { const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .4 }); m.name = 'ladder';
+const LAD_mat = () => { const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .4 }); m.name = 'ladder'; m.defines.LADDER = '';
   m.onBeforeCompile = sh => { LAD_vert(sh); sh.fragmentShader = 'varying vec4 vLad; uniform sampler2D tLadSign; uniform float uLadNight;\n' + sh.fragmentShader
     .replace('#include <color_fragment>', `#include <color_fragment>
   bool ladGlass=vLad.z>.5&&vLad.z<1.5; vec3 ladGlow=vec3(0.);
   if(vLad.z>9.5&&vLad.w>.9){ float i=floor(vLad.z-10.+.5); diffuseColor.rgb=texture2D(tLadSign,vec2((mod(i,2.)+vLad.x)*.5,1.-(floor(i/2.)+1.-vLad.y)/8.)).rgb; ladGlow=diffuseColor.rgb*uLadNight*1.2; }
-  if(ladGlass){ float h=fract(sin(dot(floor(vLad.zz*991.)+diffuseColor.rg*77.,vec2(12.99,78.2)))*4375.5),c=step(abs(vLad.x-.5),.5-.16*step(.45,h)); diffuseColor.rgb=mix(vec3(.62,.50,.36),diffuseColor.rgb*(.45+.7*vLad.y),c); ladGlow=vec3(1.,.62,.28)*uLadNight*step(.35,h)*(.5+.5*c); }`)
+  if(ladGlass){ float h=fract(sin(dot(floor(vLad.zz*991.)+diffuseColor.rg*77.,vec2(12.99,78.2)))*4375.5),c=step(abs(vLad.x-.5),.5-.16*step(.45,h)); diffuseColor.rgb=mix(vec3(.62,.50,.36),diffuseColor.rgb*(.45+.7*vLad.y),c); ladGlow=mix(vec3(1.,.47,.13),vec3(1.,.66,.34),fract(h*7.))*uLadNight*step(.35,h)*(.30+.45*c)*(.55+.6*vLad.y); diffuseColor.rgb*=1.-.7*uLadNight; }`)
     .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n  if(ladGlass)roughnessFactor=.07;')
     .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance+=ladGlow;'); };
   m.customProgramCacheKey = () => 'ladder'; return m; };
@@ -19723,7 +19798,7 @@ SM_upload = (f => function () { if (LAD.step > 0 && HUB.grp) HUB.grp.traverse(o 
   const C = o.geometry.attributes.color, p = P.array.slice(), c = C && C.array.slice(); o.updateMatrixWorld();
   for (let i = 0; i < P.count; i += 36) { const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(p.subarray(i * 3, i * 3 + 108), 3)); if (c) q.setAttribute('color', new THREE.BufferAttribute(c.subarray(i * 3, i * 3 + 108), 3)); q.computeBoundingSphere(); const s = q.boundingSphere.center.clone().applyMatrix4(o.matrixWorld); LAD_BOX.push({ g: q, x: s.x, z: s.z, r: q.boundingSphere.radius, o, w: null }); } }); return f.apply(this, arguments); })(SM_upload);
 /* keeps the set round the player: a few milliseconds a picture */
-const LAD_G = { shapes: new WeakMap(), done: new Map(), hosts: [], hostT: -1e9, on: [], job: null, im: null, cx: 1e9, cz: 0, MAX: 7000 };
+const LAD_G = { shapes: new WeakMap(), done: new Map(), hosts: [], hostT: -1e9, on: [], job: null, im: null, cx: 1e9, cz: 0, fx: 0, fz: 0, MAX: 7000 };
 function LAD_hosts() { const L = []; const bad = o => { const u = o.userData; return u.sky || u.keep || o === LAD_G.im; };
   (HUB.grp || scene).traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isBatchedMesh || bad(o)) return; const m = o.material, g = o.geometry; if (!m || !m.isMeshStandardMaterial || m.transparent || !g.attributes.position || g.attributes.position.count > 90000) return; if (!g.boundingSphere) { if (!MEMF_ha(g)) return; g.computeBoundingSphere(); } if (!g.boundingSphere) return; L.push(o); }); return L; }
 function* LAD_look() {
@@ -19742,22 +19817,92 @@ function* LAD_look() {
   LAD_G.on = on;
 }
 function LAD_pack() {   // nearest walls first, until the list of blocks is full
-  const x = RO.x, z = RO.z, im = LAD_G.im, a = im.geometry.attributes, max = [7000, 5500, 4000, 2200][FILM.q] || 4000; let n = 0, w = 0;
+  const x = RO.x, z = RO.z, im = LAD_G.im, a = im.geometry.attributes, max = [7000, 5000, 1700, 1000][FILM.q] || 1700, near = LAD_U.uLadNear.value = FILM.q > 1 ? .7 : 1, least = FILM.q > 1 ? 84 : 0, e = camera.matrixWorld.elements, l = Math.hypot(e[8], e[10]) || 1, fx = -e[8] / l, fz = -e[10] / l, side = Math.tan(camera.fov / 114.6) * camera.aspect * 1.15; let n = 0, w = 0; LAD_G.fx = fx; LAD_G.fz = fz;
   for (const b of LAD_G.on) b.q = Math.hypot(b.x - x, b.z - z) - b.r; LAD_G.on.sort((p, q) => p.q - q.q);
-  for (const b of LAD_G.on) { if ((x - b.x) * b.nx + (z - b.z) * b.nz < -25) continue; let c = b.n; while (c && b.K[c * 2 - 1] < b.q - 20) c--; if (!c) continue; c = Math.min(c, max - n); if (c <= 0) break;   // walls that look away and blocks too small at this distance stay out
+  for (const b of LAD_G.on) { if ((x - b.x) * b.nx + (z - b.z) * b.nz < -25) continue; const dx = b.x - e[12], dz = b.z - e[14], go = dx * fx + dz * fz; if (go < -b.r || Math.abs(dx * fz - dz * fx) - b.r - 10 > Math.max(0, go + b.r) * side) continue;
+    let c = b.n; while (c && (b.K[c * 2 - 1] * near < b.q - 20 || b.K[c * 2 - 1] < least)) c--; if (!c) continue; c = Math.min(c, max - n); if (c <= 0) break;   // walls that look away or stand outside the view and blocks too small at this distance stay out
     im.instanceMatrix.array.set(b.M.subarray(0, c * 16), n * 16); im.instanceColor.array.set(b.C.subarray(0, c * 3), n * 3); a.aDim.array.set(b.D.subarray(0, c * 3), n * 3); a.aKind.array.set(b.K.subarray(0, c * 2), n * 2); n += c; w++; }
   for (const q of [im.instanceMatrix, im.instanceColor, a.aDim, a.aKind]) { q.clearUpdateRanges(); q.addUpdateRange(0, n * q.itemSize); q.needsUpdate = true; } im.count = n; LAD.st.walls = w; LAD.st.boxes = n;
 }
 function LAD_tick() {
+  const now = performance.now(), dt = Math.min(.05, (now - (LAD.t || now)) / 1000); LAD.t = now; LAD_S[0] = LAD.step; LAD_S[2] = FILM.light.night; FX.uniforms.uLadF.value = LAD.step >= 6 ? 1 : 0; LAD_finish(); LAD_mark(); LAD_dust(dt);
   const G = LAD_G, on = state === 'roam' && RO.on && HUB.grp && LAD.step > 0; if (G.im) G.im.visible = !!on; if (!on) return;
   if (!G.im) { const N = G.MAX, g = LAD_block(); g.setAttribute('aDim', new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3)); g.setAttribute('aKind', new THREE.InstancedBufferAttribute(new Float32Array(N * 2), 2)); LAD_U.tLadSign.value = LAD_signs();
     const im = G.im = new THREE.InstancedMesh(g, LAD_mat(), N); im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3); im.count = 0; im.frustumCulled = false; im.castShadow = im.receiveShadow = true; im.name = 'ladder'; im.userData.keep = 1; im.raycast = () => { };
     im.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); im.customDepthMaterial.onBeforeCompile = LAD_vert; }
   if (G.im.parent !== scene) scene.add(G.im);
   LAD_U.uLadEye.value.copy(camera.position); LAD_U.uLadNight.value = FILM.light.night;
-  const t0 = performance.now(), lim = G.on.length ? 3 : 12;
+  const t0 = performance.now(), lim = G.on.length ? 3 : 40;
   if (!G.job && (Math.hypot(RO.x - G.cx, RO.z - G.cz) > 14 || t0 - G.t > 2500)) { G.job = LAD_look(); G.cx = RO.x; G.cz = RO.z; }
+  { const e = camera.matrixWorld.elements, l = Math.hypot(e[8], e[10]) || 1; if (G.on.length && (-e[8] * G.fx - e[10] * G.fz) / l < .985) LAD_pack(); }   // the view has turned 10 degrees
   if (G.job) { while (performance.now() - t0 < lim) if (G.job.next().done) { G.job = null; G.t = performance.now(); LAD_pack(); break; } const d = performance.now() - t0; LAD.st.ms = LAD.st.ms * .95 + d * .05; LAD.st.max = Math.max(LAD.st.max, d); }
+}
+
+/* ---- 3 and 4: one picture of half size holds the dark corners (r), the rays towards the sun (g) and the low dust (b); one blended square lays them over the scene, before BASE's far blur ---- */
+const LAD_VS = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const LAD_fs = (fs, u) => new THREE.ShaderMaterial({ vertexShader: LAD_VS, fragmentShader: fs, uniforms: Object.fromEntries(u.map(k => [k, { value: null }])), depthTest: false, depthWrite: false, toneMapped: false });
+const LAD_POST = {
+  enabled: false, needsSwap: false, clear: false, renderToScreen: false, sc: new THREE.Scene(), cam: new THREE.Camera(), me: new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), rt: new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false }), px: new THREE.Vector2(), sun: new THREE.Vector3(), t: 0,
+  half: LAD_fs(`varying vec2 vUv; uniform sampler2D tD; uniform mat4 uInv,uCam; uniform vec2 uPrj,px; uniform vec3 uSunV,uSun; uniform float uStep,uT,uGround;
+float H(vec2 p){p=fract(p*vec2(.1031,.1030)+.013);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7+p.y);}
+float N(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+vec2(1,1)),f.x),f.y);}
+vec3 P(vec2 uv){vec4 q=uInv*vec4(vec3(uv,texture2D(tD,uv).r)*2.-1.,1.);return q.xyz/q.w;}
+void main(){ vec3 p=P(vUv); float z=-p.z,ao=1.,ray=0.,dust=0.,j=(mod((mod(floor(gl_FragCoord.x),4.)+4.*mod(floor(gl_FragCoord.y),4.))*7.,16.)+.5)/16.;   // sixteen places in a square of four: the blur below takes them out again
+  if(z<95.){ 
+#if TAPS > 5
+    vec3 a=P(vUv+vec2(px.x,0.))-p,b=p-P(vUv-vec2(px.x,0.)),c=P(vUv+vec2(0.,px.y))-p,d=p-P(vUv-vec2(0.,px.y)); vec3 n=normalize(cross(abs(a.z)<abs(b.z)?a:b,abs(c.z)<abs(d.z)?c:d));
+#else
+    vec3 n=normalize(cross(P(vUv+vec2(px.x,0.))-p,P(vUv+vec2(0.,px.y))-p));
+#endif
+    float o=0.;
+    for(int i=0;i<TAPS;i++){ float k=(float(i)+.5+j*.5)/float(TAPS),g=(float(i)*2.4+j*6.283); float R=mix(.25,2.6,k*k); vec2 s=vec2(cos(g),sin(g))*min(R/z*uPrj*.5,vec2(.16)); vec3 v=P(vUv+s)-p; float l=length(v); o+=max(0.,dot(n,v)/(l+.05)-.08)*smoothstep(4.,1.2,l); }
+    ao=1.-min(1.,o/float(TAPS)*5.2)*smoothstep(95.,50.,z); }
+  if(uStep>3.5){ vec3 w=(uCam*vec4(p,1.)).xyz,e=uCam[3].xyz,v=w-e; float L=min(length(v),95.); v=normalize(v); vec3 A=normalize(cross(uSun,vec3(0.,1.,0.))),B=cross(A,uSun);
+    if(uSunV.z<0.){ vec2 s=uSunV.xy/-uSunV.z*uPrj*.5+.5,q=(s-vUv); q*=min(1.,.75/max(length(q),1e-4)); float m=0.; for(int i=0;i<RAYS;i++){ float k=(float(i)+j)/float(RAYS); vec2 t=vUv+q*k; m+=step(.99995,texture2D(tD,clamp(t,0.,1.)).r)*(1.-k*.6); } ray=m/float(RAYS)*pow(max(dot(v,uSun),0.),3.); }
+    for(int i=0;i<DUST;i++){ float t=L*(float(i)+j)/float(DUST); vec3 q=e+v*t; vec2 b=vec2(dot(q,A),dot(q,B)); dust+=smoothstep(26.,2.,q.y-uGround)*smoothstep(.53,.62,BEAM)*smoothstep(13.,36.,t); } dust*=(.25+.75*L/95.)/float(DUST)*(.8+1.4*pow(max(dot(v,uSun),0.),2.)); }   // the pattern lies across the sunlight, so it stands in the air as beams
+  gl_FragColor=vec4(ao,ray,dust,1.); }`, ['tD', 'uInv', 'uCam', 'uPrj', 'px', 'uSunV', 'uSun', 'uStep', 'uT', 'uGround']),
+  full: LAD_fs(`varying vec2 vUv; uniform sampler2D tH; uniform vec2 px; uniform vec3 uC; uniform float uStep,uK;
+void main(){ vec2 u=(floor(vUv/px-.5)+1.)*px; vec3 h=(texture2D(tH,u-px).rgb+texture2D(tH,u+px*vec2(1.,-1.)).rgb+texture2D(tH,u+px*vec2(-1.,1.)).rgb+texture2D(tH,u+px).rgb)*.25;
+  float a=mix(.10,1.,h.r); vec3 c=vec3(.004,.004,.012)*(1.-h.r); if(uStep>3.5){ float b=min(.7,h.b*1.9)*.55*uK; a*=1.-b; c+=uC*(b*.62+h.g*.5*uK); } gl_FragColor=vec4(c,a); }`, ['tH', 'px', 'uC', 'uStep', 'uK']),
+  setSize(w, h) { this.rt.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1)); this.px.set(1 / Math.max(1, w >> 1), 1 / Math.max(1, h >> 1)); },
+  go(R, m, to, u) { for (const k in u) m.uniforms[k].value = u[k]; this.me.material = m; R.setRenderTarget(to); R.render(this.sc, this.cam); },
+  render(R, write, read) {
+    const q = FILM.q > 1 ? 5 : FILM.q > 0 ? 8 : 12, d = this.half.defines; if (d.TAPS !== q) { d.TAPS = q; d.RAYS = q; d.DUST = q > 5 ? 4 : 3; d.BEAM = q > 5 ? 'N(b*.15+uT*.02)*.75+N(b*.5-uT*.03)*.25' : 'N(b*.15+uT*.02)*.86+.07'; this.half.needsUpdate = true; }
+    const e = camera.projectionMatrix.elements, s = this.sun.copy(FILM.light.sun).transformDirection(camera.matrixWorldInverse), L = moonL.color, k = moonL.intensity * .16;
+    this.go(R, this.half, this.rt, { tD: read.depthTexture, uInv: camera.projectionMatrixInverse, uCam: camera.matrixWorld, uPrj: new THREE.Vector2(e[0], e[5]), px: this.px, uSunV: s, uSun: FILM.light.sun, uStep: LAD.step, uT: this.t = performance.now() / 1000 % 1000, uGround: RO.on ? RO.y : camera.position.y - 4 });
+    const ac = R.autoClear; R.autoClear = false; this.go(R, this.full, read, { tH: this.rt.texture, px: this.px, uC: new THREE.Vector3(L.r * k, L.g * k, L.b * k), uStep: LAD.step, uK: state === 'roam' ? 1 : .45 }); R.autoClear = ac;   // a race: the next corner comes first
+  },
+  dispose() { this.rt.dispose(); },
+};
+Object.assign(LAD_POST.full, { transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.SrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });   // light over the scene, darker by its alpha; the scene's own alpha (distance for the far blur) stays
+LAD_POST.half.defines = { TAPS: 8, RAYS: 8, DUST: 4, BEAM: 'N(b*.15+uT*.02)' }; LAD_POST.me.frustumCulled = false; LAD_POST.sc.add(LAD_POST.me);
+function LAD_finish() {   // depth as a picture: only while the step is on
+  const on = LAD.step >= 3 && !FILM_split(); if (on === LAD_POST.enabled) return; LAD_POST.enabled = on;
+  for (const t of [composer.renderTarget1, composer.renderTarget2]) { if (t.depthTexture) t.depthTexture.dispose(); t.depthTexture = on ? new THREE.DepthTexture(t.width, t.height, THREE.UnsignedInt248Type, undefined, undefined, undefined, undefined, undefined, undefined, THREE.DepthStencilFormat) : null; t.dispose(); }
+}
+const FILM_split = () => typeof SP_S !== 'undefined' && SP_S.on;
+if (LAD.step > 0) { composer.passes.splice(1, 0, LAD_POST); RZ.w = 0; resize(); }
+
+/* dust behind the wheels: 40 soft spots, one draw call */
+const LAD_D = { n: 40, i: 0, a: 0, L: [], im: null };
+function LAD_dust(dt) {
+  if (!LAD_D.im) { const g = new THREE.PlaneGeometry(1, 1), m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { c: { value: new THREE.Color() } }, vertexShader: 'attribute vec4 aP;attribute float aA;varying vec2 v;varying float a;void main(){v=uv-.5;a=aA;vec4 p=viewMatrix*vec4(aP.xyz,1.);p.xy+=position.xy*aP.w*vec2(1.25,.8);gl_Position=projectionMatrix*p;}', fragmentShader: 'uniform vec3 c;varying vec2 v;varying float a;void main(){float d=length(v)*2.;gl_FragColor=vec4(c,a*pow(max(0.,1.-d),1.5));}' });
+    const im = LAD_D.im = new THREE.InstancedMesh(g, m, LAD_D.n); g.setAttribute('aP', new THREE.InstancedBufferAttribute(new Float32Array(LAD_D.n * 4), 4)); g.setAttribute('aA', new THREE.InstancedBufferAttribute(new Float32Array(LAD_D.n), 1)); im.frustumCulled = false; im.name = 'ladder'; im.userData.keep = 1; im.raycast = () => { }; im.renderOrder = 3; for (let i = 0; i < LAD_D.n; i++) LAD_D.L.push({ t: 9 }); }
+  const D = LAD_D, on = LAD.step >= 4 && state === 'roam' && RO.on, v = Math.abs(RO.v || 0); D.im.visible = on; if (!on) return; if (D.im.parent !== scene) scene.add(D.im);
+  D.a += dt * Math.min(34, Math.max(0, v - 5) * 1.6) * (Math.abs((RO.y || 0) - groundAt(RO.x, RO.z, RO.y + .3)) < .4 ? 1 : 0);
+  while (D.a > 1) { D.a--; const o = D.L[D.i = (D.i + 1) % D.n], s = D.i % 2 ? 1 : -1, c = Math.cos(RO.h), n = Math.sin(RO.h); o.t = 0; o.x = RO.x - n * 2.1 + c * s * 1.05; o.z = RO.z - c * 2.1 - n * s * 1.05; o.y = RO.y + .3; o.vx = n * v * .3 + c * s * 1.4; o.vz = c * v * .3 - n * s * 1.4; }
+  const P = D.im.geometry.attributes.aP, A = D.im.geometry.attributes.aA; D.L.forEach((o, i) => { o.t += dt; const k = o.t / 1.1; if (k >= 1) { A.array[i] = 0; return; } o.x += o.vx * dt; o.z += o.vz * dt; o.y += .7 * dt; o.vx *= 1 - 2 * dt; o.vz *= 1 - 2 * dt; P.setXYZW(i, o.x, o.y, o.z, .7 + 2.1 * k); A.array[i] = .34 * (1 - k) * Math.min(1, o.t * 9); });
+  P.needsUpdate = A.needsUpdate = true; D.im.material.uniforms.c.value.setRGB(.86, .74, .58).multiplyScalar(1.5 - FILM.light.night);
+}
+
+/* 5: the own car is told apart from the rest. 6: glow and the end of the film curve */
+let LAD_car = null, LAD_last = 0;
+function LAD_mark() { const c = pl && pl.mesh; if (!c || LAD_car === c && LAD_last++ % 90) return; LAD_car = c; c.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m && m.isMeshStandardMaterial && !m.transparent && m.defines && !('LAD_CAR' in m.defines) && m.roughness < .5) { m.defines.LAD_CAR = ''; m.needsUpdate = true; } }); }
+if (LAD.step > 0) {
+  let str = bloom.strength; const thr = Object.getOwnPropertyDescriptor(bloom, 'threshold');
+  Object.defineProperty(bloom, 'strength', { configurable: true, get() { return LAD.step >= 6 ? str * (1.5 + FILM.light.night) : str; }, set(v) { str = v; } });
+  if (thr && thr.get) Object.defineProperty(bloom, 'threshold', { configurable: true, get() { const t = thr.get.call(bloom); return LAD.step >= 6 ? Math.min(t, 3.4) : t; }, set() { } });
+  const m = FX.material; FX.uniforms.uLadF = { value: 0 }; m.fragmentShader = 'uniform float uLadF;\n' + m.fragmentShader.replace('col=max(col,0.)*uExp;', 'col=max(col,0.)*uExp;if(uLadF>.5){float L=dot(col,vec3(.2126,.7152,.0722));col=mix(col,vec3(L),smoothstep(.9,4.,L)*.55);col*=mix(.80,1.,smoothstep(0.,.32,L));col*=mix(vec3(.94,1.,1.08),vec3(1.05,1.,.93),smoothstep(.08,.7,L));}'); m.needsUpdate = true;
 }
 LAD.reset = () => { LAD_G.done.clear(); for (const b of LAD_BOX) b.w = null; LAD_G.job = null; LAD_G.cx = 1e9; };
 if (LAD.step > 0) composer.render = (f => function () { try { LAD_tick(); } catch (e) { if (!LAD.err) console.error('film ladder', LAD.err = e); } return f.apply(this, arguments); })(composer.render);
