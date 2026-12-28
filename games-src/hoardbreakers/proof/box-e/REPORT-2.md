@@ -1,5 +1,5 @@
 # Box E (Fernhorn), step 2: on the table (28 Dec). Switch `fern`, off by default, offered on the boxes page
-Drawn by us, like box F, no outside art, so no new credits: 5 heroes, 3 animals, 3 allies, 17 monster kinds, 8 villains, 173 cards and things, 50 tile pieces, 13 places, 4 shops, map. Same drawings flat and in 3D (forest walls, palms). `r2-figures.jpg`
+Drawn by us, like box F, no outside art, so no new credits: 5 heroes, 3 animals, 3 allies, 17 monster kinds, 8 villains, all cards and things, 50 tile pieces, 13 places, 4 shops, map. Same drawings flat and in 3D (forest walls, palms). `r2-figures.jpg`
 Boxes page: 282 of 291 cards, with counts; named as missing: 9 treasures (numbers), 17 token prices. "Very hard" on the map, the place card and the shop for 6, 10, 13.
 Spells: one panel with who casts, what it does, each die, what everybody loses. It stays until I touch it if it costs a hero I play something; else 5 seconds. 22 rules are told in one line, once, when they first matter.
 By real taps to an end: 1 and 6 on 402x670, 2 and 13 on 1366x768. All four were lost (seed 7, 13 also with seed 11), none by a fault. The companions' brain chose the moves. No win was tapped; the win page is a staged picture.
