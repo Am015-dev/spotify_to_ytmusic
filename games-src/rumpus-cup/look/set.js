@@ -55,9 +55,10 @@ var RCS = (function (RC) { 'use strict';
     g.solid = b.mesh(mat); g.add(g.solid); g.plan = P; g.tall = tall; return g;
   }
   function lights(scene, tall, big) {
-    scene.background = new T.Color('#f0ac74'); var h = new T.HemisphereLight('#cfe0ff', '#c98f5c', 1.15); scene.add(h);
-    var k = new T.SpotLight('#ffdcab', 5.2, 0, .62, .9, 0); k.position.set(-9, 15, 10); k.target.position.set(0, 0, tall ? -.5 : -.6); k.castShadow = true; k.shadow.mapSize.set(big, big); k.shadow.camera.near = 6; k.shadow.camera.far = 40; k.shadow.bias = -.0006; k.shadow.normalBias = .03; k.shadow.radius = 5; scene.add(k, k.target);
-    var r = new T.DirectionalLight('#9fc0ff', .55); r.position.set(8, 5, -6); scene.add(r); return k;
+    // a lamp on an arm at the upper left, a dark room, and a window far behind: warm where the lamp looks, cool where it does not. The lake throws its blue and green back from below
+    scene.background = new T.Color('#5a3a34'); var h = new T.HemisphereLight('#9fb6e6', '#5d8f94', .85); scene.add(h);
+    var k = new T.SpotLight('#ffd29a', 7.6, 0, tall ? .56 : .6, 1, 0); k.position.set(-8.5, 14.5, 9.5); k.target.position.set(tall ? .2 : 0, 0, tall ? .4 : -.2); k.castShadow = true; k.shadow.mapSize.set(big, big); k.shadow.camera.near = 6; k.shadow.camera.far = 40; k.shadow.bias = -.0006; k.shadow.normalBias = .03; k.shadow.radius = 4; scene.add(k, k.target);
+    var r = new T.DirectionalLight('#8fb8ff', 1.5); r.position.set(6, 5, -9); scene.add(r); return k;
   }
   /* a crown of clay for the splash: three sizes are swapped, as a modeller would do */
   function crown(b, k) { var R = [], i, a, n = 11; for (i = 0; i < 14; i++) { a = i * .4488; R.push([Math.cos(a) * (.62 + k * .12), .04, Math.sin(a) * (.62 + k * .12)]); } b.roll(R, .15, '#8fcdf0', { closed: true, n: 30, m: 8 }); for (i = 0; i < n; i++) { a = i / n * 6.283; var h = (.5 + .3 * (i % 2)) * (.45 + k * .75), c = Math.cos(a), s = Math.sin(a), o = .6 + k * .1; b.roll([[c * o, 0, s * o], [c * (o + .16), h * .65, s * (o + .16)], [c * (o + .5), h, s * (o + .5)]], [.21, .1], i % 3 ? '#4397dd' : '#8fcdf0', { m: 7 }); if (k > .3) b.ball(c * (o + .66), h + .1 + k * .2 * (i % 3), s * (o + .66), .1, .12, .1, '#cbeafa', { d: 3 }); } return b; }
