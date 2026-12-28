@@ -108,10 +108,10 @@
     {
      "what": "Scenery pieces",
      "published": 10,
-     "ours": 0,
+     "ours": 10,
      "state": "look",
      "source": "rule book",
-     "note": "no rule uses them; the look brings its own"
+     "note": "no rule uses them; trees, houses and lamps stand along the track"
     }
    ],
    "rules": [

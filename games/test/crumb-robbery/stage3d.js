@@ -276,7 +276,7 @@ window.CrumbTable3D = function (host, lost) { 'use strict';
   function free() { if (!S) return; drop(S); back.userData.rt.forEach(function (t) { if (t.depthTexture) t.depthTexture.dispose(); t.dispose(); }); mat.dispose(); S = null; }
   // the loot: a paper bag, a candied cherry on its stalk, a round cake tin
   var MAKE = {
-    bag: function (b) { CC.bag(b, 0, .19, 0, .8); },
+    bag: function (b) { CC.bag(b, 0, .22, 0, .94); },
     cherry: function (b) { b.stuff = 1; b.ball(0, .17, 0, .19, .17, .18, '#e0203c', { glow: .3 }); b.ball(-.06, .25, .12, .05, .035, .03, '#ffd9dc', { lo: 1, glow: .7 }); b.stuff = 6; b.tube([[0, .3, 0], [.03, .42, 0], [.12, .52, 0]], .018, '#6f8f34', { m: 5 }); b.ball(.17, .5, 0, .09, .03, .05, '#7fb23c', { lo: 1, rz: .4 }); b.stuff = 5; for (var i = 0; i < 9; i++) b.ball(.17 * Math.cos(i * 2.4), .06 + .02 * i, .15 * Math.sin(i * 2.4) + .03, .018, .018, .018, '#fff', { lo: 1, glow: .6 }); },
     tin: function (b) { b.stuff = 1; b.can(0, .15, 0, .31, .31, .3, '#3aa7c9', { n: 26 }); b.can(0, .32, 0, .33, .33, .08, '#ffd24a', { n: 26 }); b.ring(0, .08, 0, .312, .018, '#fff4da', { rx: 1.5708, n: 24 }); b.ball(0, .4, 0, .06, .05, .06, '#c8402f'); for (var i = 0; i < 7; i++) b.ball(.31 * Math.sin(i * .9 - 2.7), .17, .31 * Math.cos(i * .9 - 2.7), .035, .035, .02, '#fff4da', { lo: 1, ry: i * .9 - 2.7 }); }
   };
@@ -287,7 +287,7 @@ window.CrumbTable3D = function (host, lost) { 'use strict';
     figs = V.b.map(function (b, i) { var f = CC.build(LOOKS[b.who], K.material()); S.add(f.m); f.i = i; f.fun = hold[i] || null; f.k = Math.min(.92, 1.5 / (f.tall * f.d.big)); return f; });
     cat = CC.build('cat', K.material()); S.add(cat.m); cat.k = .9; cat.i = 'cat'; toks = {}; Object.keys(V.kind).forEach(function (t) { toks[t] = one(MAKE[V.kind[t]], 1); toks[t].castShadow = true; });
     props.stars = one(function (b) { for (var i = 0; i < 5; i++) { var a = i * 1.2566, s = new T.Shape(); for (var j = 0; j < 10; j++) { var R = j % 2 ? .055 : .125; s[j ? 'lineTo' : 'moveTo'](Math.sin(j * .6283) * R, Math.cos(j * .6283) * R); } b.glow = .5; b.stuff = 1; b.add(new T.ExtrudeGeometry(s, { depth: .04, bevelEnabled: false }), Math.cos(a) * .48, .06 * (i % 2), Math.sin(a) * .48, '#ffd23e', { ry: 1.57 - a }); } });
-    props.cork = one(function (b) { b.stuff = 5; b.can(0, 0, 0, .13, .11, .26, '#d9a566', { n: 12 }); }, 1);
+    props.cork = one(function (b) { b.stuff = 5; b.can(0, 0, 0, .19, .16, .36, '#e2b06c', { n: 12, glow: .25 }); }, 1);
     props.puff = one(function (b) { b.stuff = 5; [[0, 0, .28], [.24, .1, .2], [-.2, .14, .2], [.05, -.2, .18], [.1, .28, .17]].forEach(function (p) { b.lump(p[0], p[1], 0, p[2], p[2], p[2], '#fff', .15, 2, { glow: .2 }); }); });
     props.down = one(function (b) { var R = K.rand(9); for (var i = 0; i < 16; i++) b.ball((R() - .5) * 1.5, (R() - .5) * 1.1, (R() - .5) * .8, .075, .028, .05, '#fffdf5', { lo: 1, rz: R() * 3, glow: .25 }); });
     props.arrow = one(function (b) { b.stuff = 1; b.glow = .7; b.can(0, .17, 0, .2, .02, .3, '#ffd24a', { n: 4 }); b.can(0, .42, 0, .07, .07, .22, '#ffd24a', { n: 4 }); });
@@ -315,7 +315,7 @@ window.CrumbTable3D = function (host, lost) { 'use strict';
     });
     if (nowB >= 0 && figs[nowB]) { var a = figs[nowB]; props.arrow.visible = true; props.arrow.position.set(a.q.x, a.q.y + (a.tall + .12) * a.d.big * a.k + .06 * Math.sin(t * 5), a.q.z); props.arrow.rotation.y = t * 1.6; } else props.arrow.visible = false;
     var t0 = performance.now(); r.render(S, cam);
-    if (!idle && now0) { var g = now - now0; if (g < 700) { slow = slow * .9 + g * .1; if (slow > 62 && level < 3 && !stepping) stepping = true; } } now0 = idle ? 0 : now; if (window.GXL3) GXL3.frame();
+    if (!idle && now0) { var g = now - now0; if (g < 700) { slow = slow * .9 + g * .1; if (slow > 62 && level < 3 && !stepping) stepping = true; } } now0 = idle ? 0 : now; if (window.GXL3) GXL3.frame(); if (api.after) api.after();
   }
   var stepping = false;
   function calm() { if (stepping) { stepping = false; slow = 0; level++; r.setPixelRatio(ratio()); r.setSize(W, H, false); if (level > 2) { r.shadowMap.enabled = false; shadowFloor.visible = false; figs.concat(cat).forEach(function (f) { f.m.material.needsUpdate = true; }); } } }   // steps down only between two plan cards
@@ -344,10 +344,10 @@ window.CrumbTable3D = function (host, lost) { 'use strict';
     if (e.e === 'inspector') { var w = f && act(f, 700, function (q, u) { q.fl = q.fr = 2.3; q.nod = -.25; q.y += .14 * Math.abs(Math.sin(u * 9.4)); }); await LOOP.wait(f ? 420 : 100); await go(cat, catHome(), 900); return w; }
     if (e.e === 'grab') { var o = toks[e.tok], a = o.position.toArray(), s = Math.sign(a[0] - f.at[0]) || 1; await act(f, 300, function (q, u) { q.sy = 1 - .25 * u; q.nod = .35 * u; q.face = s * .5; q[s > 0 ? 'fr' : 'fl'] = 1.1 * u; }); act(f, 780, function (q, u) { q.al = q.ar = 2.5; q.y += .13 * Math.abs(Math.sin(u * 9.4)); q.eyes = 1.2; }); await fly(o, a, [f.at[0], f.at[1] + f.tall * f.k * f.d.big + .1, f.at[2] + .2], 380, .25); await LOOP.wait(260); await LOOP.run(180, function (u) { o.scale.setScalar(1 - .9 * u); }); o.visible = false; o.scale.setScalar(1); delete tslot[e.tok]; return; }
     if (e.e === 'pop') {
-      dir = Math.sign(x.at[0] - f.at[0]) || 1; var tr = f.id === 'toots', yaw = Math.abs(x.at[0] - f.at[0]) < .8 ? dir * .3 : dir * 1.25, aim = function (q, u) { q.face = yaw; if (tr) { q.puff = 1 + .25 * u; q.fl = q.fr = 1.2; } else { q.gun = 1.5; q.fr = 1.5; } q.eyes = 1 - .4 * u; q.sy = 1 + .08 * u; };
-      await act(f, 460, aim); var m = chest(f, .35); m[0] += dir * .5; burst(props.puff, m, 380, 1); act(f, 420, function (q, u) { aim(q, 1 - u); q.x -= dir * .16 * (1 - u); }); var far = Math.hypot(x.at[0] - f.at[0], x.at[1] - f.at[1]); await fly(props.cork, m, chest(x), 160 + 40 * far, .1 * far, 9); props.cork.visible = false; return stars(x, 820);
+      dir = Math.sign(x.at[0] - f.at[0]) || 1; var tr = f.id === 'toots', yaw = Math.abs(x.at[0] - f.at[0]) < .8 ? dir * .3 : dir * 1.25, aim = function (q, u) { q.face = yaw; if (tr) { q.puff = 1 + .25 * u; q.fl = q.fr = 1.2; } else { q.gun = 1.9; q.fr = 1.5; } q.eyes = 1 - .4 * u; q.sy = 1 + .08 * u; };
+      await act(f, 460, aim); var m = chest(f, .35); m[0] += dir * .5; burst(props.puff, m, 380, 1); act(f, 420, function (q, u) { aim(q, 1 - u); q.x -= dir * .16 * (1 - u); }); var far = Math.hypot(x.at[0] - f.at[0], x.at[1] - f.at[1]); await fly(props.cork, m, chest(x), 300 + 60 * far, .14 * far, 9); props.cork.visible = false; return stars(x, 820);
     }
-    if (e.e === 'shove') { dir = Math.sign(x.at[0] - f.at[0]) || 1; await act(f, 420, function (q, u) { q.pillow = 1.25 * Math.min(1, u * 3); q.ar = 1.2 + 1.5 * out(u); q.face = dir * .7; q.rz = dir * -.12 * u; }); act(f, 520, function (q, u) { q.pillow = 1.25; q.ar = mix(2.7, .7, Math.min(1, u * 4)); q.face = dir * (.7 + .4 * u); q.sy = 1.05; }); await LOOP.wait(110); burst(props.down, chest(x, .4), 800, 1); return act(x, 300, function (q, u) { q.rz = -dir * .35 * u; q.eyes = 1.4; q.al = q.ar = 1.3; }); }
+    if (e.e === 'shove') { dir = Math.sign(x.at[0] - f.at[0]) || 1; await act(f, 420, function (q, u) { q.pillow = 1.6 * Math.min(1, u * 3); q.ar = 1.2 + 1.5 * out(u); q.face = dir * .7; q.rz = dir * -.12 * u; }); act(f, 520, function (q, u) { q.pillow = 1.6; q.ar = mix(2.7, .7, Math.min(1, u * 4)); q.face = dir * (.7 + .4 * u); q.sy = 1.05; }); await LOOP.wait(110); burst(props.down, chest(x, .4), 800, 1); return act(x, 300, function (q, u) { q.rz = -dir * .35 * u; q.eyes = 1.4; q.al = q.ar = 1.3; }); }
     if (e.e === 'drop') { var d = toks[e.tok]; d.scale.setScalar(1); return fly(d, chest(f, .3), tokHome(e.tok), 480, .7, 6.28); }
     if (e.e === 'tin') { var tn = toks[e.tok], p = tokHome(e.tok); return fly(tn, tn.position.toArray(), p, 900, 1.6, 0); }
     if (e.e === 'nothing' && f) { if (e.k === 'shove' || e.k === 'pop') { dir = f.i % 2 ? 1 : -1; await act(f, 900, function (q, u) { if (e.k === 'shove') q.pillow = 1.25; else if (f.id !== 'toots' && e.why !== 'no corks left') q.gun = 1.5; q.ar = q.al = 1.4; q.face = dir * 12.57 * out(u); q.eyes = 1.3; }); } return act(f, 620, function (q, u) { q.head = .5 * Math.sin(u * 9); q.nod = .25; q.sy = .94; q.al = q.ar = .5; }); }
@@ -355,11 +355,11 @@ window.CrumbTable3D = function (host, lost) { 'use strict';
     if (e.e === 'ticket' || e.e === 'fine') return act(f, 520, function (q, u) { q.nod = .4; q.head = .35 * Math.sin(u * 12); q.sy = .94; });
   }
   function px(p) { V3.fromArray(p).project(cam); return [(V3.x + 1) * W / 2, (1 - V3.y) * H / 2]; }
-  return {
+  var api = {
     flat: false, canvas: canvas, build: build, sync: sync, draw: draw, play: play, now: function (i) { nowB = i; LOOP.poke(); },
-    place: function (car, up) { var c = P.C[car], a = car ? -1.5 : -.05, b = car ? 1.5 : 1.55, y = c[1] + (up ? CS.ROOF : CS.FLOOR), h = up ? 1.25 : 1.6, p = px([c[0] + a, y + h, c[2] + .5]), q = px([c[0] + b, y - .02, c[2] + .5]); return { x: p[0], y: p[1], w: q[0] - p[0], h: q[1] - p[1] }; },
+    plate: function (car) { var c = P.C[car], p = px([c[0] + (car ? -1.2 : .02), c[1] + .4, c[2] + .8]); return { x: p[0], y: p[1] }; }, place: function (car, up) { var c = P.C[car], a = car ? -1.5 : -.05, b = car ? 1.5 : 1.55, y = c[1] + (up ? CS.ROOF : CS.FLOOR), h = up ? 1.25 : 1.6, p = px([c[0] + a, y + h, c[2] + .5]), q = px([c[0] + b, y - .02, c[2] + .5]); return { x: p[0], y: p[1], w: q[0] - p[0], h: q[1] - p[1] }; },
     fig: function (i) { var f = i === 'cat' ? cat : figs[i], h = f.tall * f.d.big * f.k, a = px([f.at[0], f.at[1], f.at[2]]), b = px([f.at[0], f.at[1] + h, f.at[2]]); return { x: a[0], y: b[1], h: a[1] - b[1] }; },
     stats: function () { return { level: level, ratio: r.getPixelRatio(), calls: r.info.render.calls, tris: r.info.render.triangles, geo: r.info.memory.geometries, tex: r.info.memory.textures }; },
     close: function () { dead = true; free(); if (room3) room3.dispose(); r.dispose(); r.forceContextLoss(); canvas.remove(); }
-  };
+  }; return api;
 };
