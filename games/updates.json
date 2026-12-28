@@ -1,6 +1,34 @@
 [
  {
   "date": "2026-12-27",
+  "game": "shipwreck-isle",
+  "title": "First game in four stages",
+  "items": [
+   "The fever island of the Survey Ship is in, with the printed rules",
+   "Seven journey stops that hardly anybody could win have new goals",
+   "Islands 3 and 4 wait: how much wins them is not known yet",
+   "Five linked islands, one after the other, as printed",
+   "New: sail and repair the ship on island 3, win over the tribes on island 4",
+   "Islands 1, 2 and 5 follow the printed goals and set-up",
+   "39 of the 52 logbook stories can be played, sorted by difficulty",
+   "The danger mark now also counts when you build or gather",
+   "The boxes page names the stories still missing",
+   "Nine more logbook stories, among them the monkey king, the walking dead and a TV island",
+   "On seven sheets a mark meant throw again, not danger: corrected",
+   "Special jobs can be done several times a day, as printed",
+   "A horror box with mind, cultists and helpers, two single islands and five linked ones with a diary",
+   "48 of 52 logbook stories; seven sheets no longer mistake throw again for danger",
+   "Switch the box on under Boxes and cards",
+   "Scouting the next lands works again when only one or two lands are left.",
+   "Morning cards are shown before you start, and wrong card texts are corrected.",
+   "Totem lands are marked, and lost mind is named at the end of the day.",
+   "The first game now teaches in 4 stages: explore, rain and camp, shelter, finish the island.",
+   "The island is now in 3D on the laptop. The phone keeps the drawn island."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "nebula-aces",
   "title": "Learn it in three stages",
   "items": [
@@ -511,32 +539,6 @@
    "All ten circuits are now real landscapes: mountains, harbour, desert, dunes, vineyards and more.",
    "Tunnels, a bridge, rain, and a finish with a cheering crowd.",
    "Weak devices keep the drawn table."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "shipwreck-isle",
-  "title": "The horror box tells you more",
-  "items": [
-   "The fever island of the Survey Ship is in, with the printed rules",
-   "Seven journey stops that hardly anybody could win have new goals",
-   "Islands 3 and 4 wait: how much wins them is not known yet",
-   "Five linked islands, one after the other, as printed",
-   "New: sail and repair the ship on island 3, win over the tribes on island 4",
-   "Islands 1, 2 and 5 follow the printed goals and set-up",
-   "39 of the 52 logbook stories can be played, sorted by difficulty",
-   "The danger mark now also counts when you build or gather",
-   "The boxes page names the stories still missing",
-   "Nine more logbook stories, among them the monkey king, the walking dead and a TV island",
-   "On seven sheets a mark meant throw again, not danger: corrected",
-   "Special jobs can be done several times a day, as printed",
-   "A horror box with mind, cultists and helpers, two single islands and five linked ones with a diary",
-   "48 of 52 logbook stories; seven sheets no longer mistake throw again for danger",
-   "Switch the box on under Boxes and cards",
-   "Scouting the next lands works again when only one or two lands are left.",
-   "Morning cards are shown before you start, and wrong card texts are corrected.",
-   "Totem lands are marked, and lost mind is named at the end of the day."
   ],
   "check": ""
  },
