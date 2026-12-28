@@ -1,0 +1,8 @@
+1. In: look/index.html plays one match of 27.5 s by itself (three knocks: toast in the face, boo, moon jump); `?scene=choose` = three clay cards to tap; `?scene=figures` = all ten; `?reduce=1` = 13 stills. Phone 402x724 and 402x670, laptop 2048x1085, no page errors.
+2. My own scores after four rounds: reads as clay 9, funny 8, teams apart at thumb size 9, strength readable 8, belongs together 9. Whether it is fun to watch is the owner's call: see phone.mp4.
+3. Weight: 742 KB for everything (three.js 652 KB of it). About 41 to 52 draw calls and 150,000 to 190,000 triangles a picture, shadow pass included (about 110,000 without it): above the 150,000 of three-d.md with the shadows counted.
+4. Frame rate: at most 12 pictures a second by design, 0 while nothing moves (choosing: 1 picture to open, 3 per tap, then none). NOT measured on a real phone or graphics chip.
+5. Weak machine, software rendering only (a hint): 0.47 s a picture on the phone size, 1.2 s on the laptop size, so 2 and 1 pictures a second. The story keeps its time and skips pictures; a slow machine drops to pixel ratio 1.5 by itself. Too slow there: next step is to keep the still set as one picture and draw only figures and water.
+6. For the rules worker: `LOOK.seek(t)`, and in film.js the building blocks hop, fly, bath, sit, say, sum. The match is a fixed script; the strengths and "the helper goes to the bench after the knock" are guesses until rules-notes.md stands.
+7. Not good yet: on the laptop the holder's badge touches the scoreboard; on the phone the bench of three is tight; only 3 of 10 figures have their own knock; no sound.
+8. Free licences: three.js (MIT), Grandstander (OFL), see look/CREDITS.md. Not published.
