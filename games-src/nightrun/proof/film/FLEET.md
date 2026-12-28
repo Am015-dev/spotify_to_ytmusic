@@ -1,5 +1,6 @@
 # FLEET: every enemy and boss of the flight, by the game's own type name (28 Dec)
 Order = when a player meets them (story stage). "Model" = drawn by code in the film look, `ACTORS.has(type)` is true. Sheets: owner's picture | model large | laptop | phone | outline.
+Test page and shooter live in `film/actor-fleet-test/` (the game build packs every `film/*.js`).
 
 | Type (`e.type`) | First met | Owner's picture | Model | Sheet |
 |---|---|---|---|---|

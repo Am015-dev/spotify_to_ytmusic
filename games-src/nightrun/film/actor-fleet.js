@@ -1,18 +1,25 @@
 /* Nightrun film look: every enemy and boss of the flight. Load after actor.js, actor-models-fleet.js, actor-models-boss.js; it wraps ACTORS.make, so the caller changes nothing.
-   ACTORS.has(type)         true for every game type name with a model (bosses by picture name: 'sek-adler', 'kronos', ...).
+   ACTORS.has(type)         true for every game type name with a model (bosses: 'boss-sek-adler', 'boss-kronos', ...). Gate and road units only once the caller uses rows().
+   ACTORS.rows(e, row, U)   the game's enemy e + the caller's row {id, kind, len, rot} -> the rows to draw, x and y still in the game's units (U = view pixels a unit): adds the tell before a shot, the golden
+                            leader, the boss phase, the height of road units, and for a gate both pylons with their beams.
    ACTORS.bodyLen(type, w)  row.len for a picture the game draws w pixels wide (its frame holds the flame too, the model's length does not).
    Extra fields of an enemy row {id, kind, x, y, len?, end?}:
      rot   turn in the picture, radians, the same number the game gives its sprite (turret aim, dives)
      arm   true on the beat before it fires: its lamps flare
      ldr   true = the golden leader of the drones
      up    gate only: one row per pylon, x, y = the edge of the gap, up true = the upper pylon
+     foot  road units: pixels from y down to the road
+     beam  gate only: [length in pixels, 1 = burning, 0 = warning]
      ph    boss phase 1..3: a plate flies off at 2 and at 3, on the game's own plate places
    The player's ship, shots, hits, sparks and smoke stay with actor.js. Enemies keep their OWN colour: a lamp of the city gives brightness and an edge, at most a third of its tint. */
 (function (ACTORS, MODELS, FILM) { 'use strict';
   var T = MODELS.TYPES, base = ACTORS.make, rx = ACTORS.rx, ry = ACTORS.ry, rz = ACTORS.rz, mul = ACTORS.mul, MAXN = 32;
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; }, app = function (m, p) { return [m[0] * p[0] + m[3] * p[1] + m[6] * p[2], m[1] * p[0] + m[4] * p[1] + m[7] * p[2], m[2] * p[0] + m[5] * p[1] + m[8] * p[2]]; };
   var MASS = { dart: .7, drone: .9, gunship: 2.4 };
-  ACTORS.has = function (type) { return type === 'ship' || Object.prototype.hasOwnProperty.call(T, type); };
+  var full = false, NEEDS = { gate: 1, gtank: 1, gturret: 1, gwalker: 1 };   // without rows() the gate would lose its beams and the road units would float: they stay sprites
+  ACTORS.has = function (type) { return type === 'ship' || Object.prototype.hasOwnProperty.call(T, type) && (full || !NEEDS[type]); };
+  ACTORS.rows = function (e, r, U) { full = true; r.x = e.x; r.y = e.y; r.arm = !!e.arm; r.ldr = !!e.ldr; if (e.ph) r.ph = e.ph; if (e.gnd) r.foot = e.r * U; if (r.kind !== 'gate') return [r];
+    var top = e.gy - e.gap / 2, bot = e.gy + e.gap / 2, on = e.on ? 1 : e.tele ? 0 : null; return [[top, true], [bot, false]].map(function (g) { return { id: r.id, kind: 'gate', len: 150 * U, x: e.x, y: g[0], up: g[1], beam: on == null ? null : [900 * U, on] }; }); };
   ACTORS.bodyLen = function (type, w) { return w * (T[type] ? T[type].share : 1); };
   ACTORS.types = function () { return Object.keys(T); };
 
@@ -56,7 +63,7 @@
     + 'c+=E;if(uGrey>.5)c=vec3(max(N.y*.45+N.x*.2+.5,.12)*ao*.42);c+=vHit*(vec3(1.,.9,.75)*.34+B);o=vec4(tone(c),1);}';
   // halo and engine flame, the same two stripes as in actor.js
   var VF = 'layout(location=0)in vec2 p;layout(location=1)in vec4 i0;layout(location=2)in vec4 i1;layout(location=3)in vec4 i2;uniform vec2 R,J;out vec2 q;flat out float L,ty,sd;flat out vec3 c;void main(){vec2 a=i0.xy,d=i0.zw-a;float l=length(d),w=i1.x;d=l>1e-3?d/l:vec2(1,0);L=l/w;q=vec2(mix(-1.,L+1.,p.x),p.y*2.-1.);vec2 x=a+d*q.x*w+vec2(-d.y,d.x)*q.y*w;ty=i1.z;sd=i1.w;c=i2.xyz;x=(x+J)/R*2.-1.;gl_Position=vec4(x.x,-x.y,1.-i1.y*2.,1);}';
-  var FF = NOISE + TONE + 'in vec2 q;flat in float L,ty,sd;flat in vec3 c;uniform float T;out vec4 o;void main(){vec3 e;if(ty<.5){float g=max(1.-length(q),0.);e=c*g*g*g;}else{float s=q.x/max(L,.001),w=mix(1.,.1,pow(clamp(s,0.,1.),.8));w*=.72+.5*vn(vec3(s*3.-T*22.,q.y*2.,sd*9.));float y=abs(q.y)/w,b=smoothstep(1.,.0,y)*smoothstep(-.6/L,.03,s)*pow(clamp(1.-s,0.,1.),1.15);e=c*b*b*2.6+vec3(1.3,1.25,1.2)*smoothstep(.5,.0,y)*smoothstep(.55,.0,s)*b*1.6;}if(uLin<.5)e=pow(1.-exp(-e*1.1),vec3(.8));o=vec4(e,0);}';
+  var FF = NOISE + TONE + 'in vec2 q;flat in float L,ty,sd;flat in vec3 c;uniform float T;out vec4 o;void main(){vec3 e;if(ty<.5){float g=max(1.-length(q),0.);e=c*g*g*g;}else{float s=q.x/max(L,.001);if(ty>1.5){float y=abs(q.y);e=c*(smoothstep(1.,.1,y)*.7+smoothstep(.4,.12,y)*2.)*(.85+.15*sin(q.x*2.-T*40.))+vec3(1.,.8,.7)*smoothstep(.22,.05,y)*c.r;if(uLin<.5)e=pow(1.-exp(-e*1.1),vec3(.8));o=vec4(e,0);return;}float w=mix(1.,.1,pow(clamp(s,0.,1.),.8));w*=.72+.5*vn(vec3(s*3.-T*22.,q.y*2.,sd*9.));float y=abs(q.y)/w,b=smoothstep(1.,.0,y)*smoothstep(-.6/L,.03,s)*pow(clamp(1.-s,0.,1.),1.15);e=c*b*b*2.6+vec3(1.3,1.25,1.2)*smoothstep(.5,.0,y)*smoothstep(.55,.0,s)*b*1.6;}if(uLin<.5)e=pow(1.-exp(-e*1.1),vec3(.8));o=vec4(e,0);}';
 
   function make(gl, o) { var A = base(gl, o), P = o.portrait, W = o.w, HH = o.h, q = o.quality > 1 ? 2 : 1, ready = {}, bodies = {}, last = -1, fx = new Float32Array(12 * 700), fn = 0, inst = new Float32Array(32 * MAXN), opt = A.opt, stat = {};
     function prog(v, f) { var p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(function (s) { var h = gl.createShader(s[0]); gl.shaderSource(h, '#version 300 es\nprecision highp float;precision highp int;\n' + s[1]); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); var u = {}; for (var i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { var a = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[a] = gl.getUniformLocation(p, a); } return { p: p, u: u }; }
@@ -69,17 +76,20 @@
     var SIDE = mul(rx(.33), ry(-.13)), TOP = mul(rx(-.5), [0, 1, 0, 0, 0, 1, 1, 0, 0]);
     var seedOf = function (id) { return FILM.hash(typeof id === 'number' ? id : String(id).split('').reduce(function (a, c) { return a * 31 + c.charCodeAt(0) | 0; }, 7), 5); };
 
-    function draw(list, t, light, flash) { var mine = [], rest = [], hits = [], byId = {}, groups = {}, t0 = performance.now(), calls = 0, tris = 0; fn = 0; if (t < last) bodies = {}; last = t;
+    // a gate that breaks comes as one row without a side: both pylons break where they stood
+    function gates(list) { return list.reduce(function (o, r) { var g = r.kind === 'gate' && r.up == null && bodies[r.id] && bodies[r.id].g; return o.concat(g ? [true, false].filter(function (u) { return g[u]; }).map(function (u) { return Object.assign({}, r, { up: u, x: g[u][0], y: g[u][1] }); }) : [r]); }, []); }
+    function draw(list, t, light, flash) { list = gates(list); var mine = [], rest = [], hits = [], byId = {}, groups = {}, t0 = performance.now(), calls = 0, tris = 0; fn = 0; if (t < last) bodies = {}; last = t;
       list.forEach(function (r) { if (r.kind !== 'ship' && T[r.kind]) return mine.push(r); rest.push(r); if (r.kind === 'hit' && t >= r.t && t - r.t < 3) { hits.push(r); (byId[r.id] = byId[r.id] || []).push(r); } });
       var lamp = function (x, y) { var c = light(x, y, t), k = c[3] == null ? 1 : c[3], r = [c[0] * k, c[1] * k, c[2] * k]; hits.forEach(function (h) { var a = t - h.t; if (a > .9) return; var d = Math.hypot(x - h.x, y - h.y), s = h.end ? (h.full ? 3.2 : .8) * (h.power || 1) * Math.exp(-a * 5) * 26000 / (26000 + d * d) : .5 * Math.exp(-a * 14) * 3000 / (3000 + d * d); r[0] += s; r[1] += s * .5; r[2] += s * .16; }); var mx = Math.max(r[0], r[1], r[2]), lim = 1.05 / (1 + .62 * mx); return opt.lin ? r : [r[0] * lim, r[1] * lim, r[2] * lim]; };
       mine.forEach(function (r, i) { var D = T[r.kind], m = model(D.m), len = r.len || D.len * (P && !D.boss ? .74 : 1), sc = len / m.len, side = !P || D.boss, brk = r.end != null && t > r.end ? t - r.end : 0; if (brk > 2.5) return;
-        var b = bodies[r.id]; if (!b || b.kind !== r.kind) { b = bodies[r.id] = new ACTORS.Body(D.f, r.x, r.y, t); b.kind = r.kind; b.ph = r.ph || 1; b.pt = -9; b.hot = -9; } if (!brk) b.step(r.x, r.y, t, !side, -1); b.seen = t; if ((r.ph || 1) !== b.ph) { b.ph = r.ph || 1; b.pt = t; }
+        var b = bodies[r.id]; if (!b || b.kind !== r.kind) { b = bodies[r.id] = new ACTORS.Body(D.f, r.x, r.y, t); b.kind = r.kind; b.ph = r.ph || 1; b.pt = -9; b.hot = -9; } if (r.kind === 'gate') { if (r.up != null) (b.g = b.g || {})[r.up] = [r.x, r.y]; } if (!brk && !D.still) b.step(r.x, r.y, t, !side, -1); b.seen = t; if ((r.ph || 1) !== b.ph) { b.ph = r.ph || 1; b.pt = t; }
         var sd = seedOf(r.id), ms = MASS[D.f] * (D.boss ? 4 : 1), calm = D.boss ? .35 : 1, roll = b.s.roll[0] * calm, nose = b.s.nose[0] * calm, tail = b.s.tail[0] * calm, ox = 0, oy = 0, glow = 0, hl = [0, 0, 0], x = r.x, y = r.y, turn = r.rot || 0;
         if (r.kind === 'gate') { if (side) y += (r.up ? -1 : 1) * len / 2; else x += (r.up ? -1 : 1) * len / 2; turn = r.up ? -Math.PI / 2 : Math.PI / 2; }
         else if (!D.still) { roll += .035 * calm * FILM.noise1(t * .9 + sd * 50, 3); nose += .02 * calm * FILM.noise1(t * .7 + sd * 90, 4); }
         (byId[r.id] || []).forEach(function (h) { var a = t - h.t, pw = (h.power || .3) / ms, dl = Math.hypot(h.dx, h.dy) || 1, k = FILM.knock(a) - FILM.knock(0) * Math.exp(-a * 30), wb = FILM.wobble(a), arm = (side ? h.y - r.y : h.x - r.x) / len; if (h.end) { hl = [(h.x - r.x) / sc, -(h.y - r.y) / sc, 0]; return; }
           ox += h.dx / dl * k * pw * 15; oy += h.dy / dl * k * pw * 15; roll += wb * pw * .3 * (arm >= 0 ? 1 : -1); nose += wb * pw * .12; if (a < .1 && (h.t - b.hot >= ACTORS.FLASH_GAP || h.t === b.hot)) { b.hot = h.t; glow = Math.max(glow, (1 - a / .1) * (D.boss ? .3 : .6)); } });
-        var R0 = mul(mul(ry(Math.PI), ry(tail)), mul(rz(nose), rx((side ? -roll : roll) - (side ? D.base : (D.baseP || 0))))), R = mul(opt.still ? mul(opt.still.view, side ? SIDE : TOP) : side ? SIDE : TOP, R0), z = D.boss ? .12 : .2 + (i % 20) * .028, d = len * .55; if (turn) R = mul(rz(-turn), R); x += ox; y += oy;
+        var R0 = mul(mul(ry(Math.PI), ry(tail)), mul(rz(nose), rx((side ? -roll : roll) - (side ? D.base : (D.baseP || 0))))), R = mul(opt.still ? mul(opt.still.view, side ? SIDE : TOP) : side ? SIDE : TOP, R0), z = D.boss ? .12 : .2 + (i % 20) * .028, d = len * .55; if (turn) R = mul(rz(-turn), R); x += ox; y += oy; if (r.foot != null) y += r.foot - m.box[1] / 2 * sc;
+        if (r.beam && !brk && opt.fx) { var bl = r.beam[0], s0 = r.up ? -1 : 1, bx = side ? r.x : r.x + s0 * bl, by = side ? r.y + s0 * bl : r.y, bw = r.beam[1] ? 13 : 3.5, bk = r.beam[1] ? 1 : .35 + .35 * Math.sin(t * 8); E(r.x, r.y, bx, by, bw, .78, 2, 0, 1.5 * bk, .16 * bk, .1 * bk); }
         if (brk) hl = app([R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]], hl);
         var l0 = lamp(x + d, y), l1 = lamp(x - d, y), l2 = lamp(x, y - d), l3 = lamp(x, y + d), g = r.kind + (r.ldr ? '*' : ''); (groups[g] = groups[g] || []).push([x, y, z, sc, R[0], R[1], R[2], sd, R[3], R[4], R[5], Math.min(glow, .9) + (r.arm ? 2 : 0), R[6], R[7], R[8], brk, l0[0], l0[1], l0[2], l3[0], l1[0], l1[1], l1[2], l3[1], l2[0], l2[1], l2[2], l3[2], hl[0], hl[1], hl[2], b.ph + clamp((t - b.pt) / 2, 0, .99)]);
         if (!opt.fx || brk || opt.grey > .5) return; var pt = function (p) { var v = app(R, p), s = sc / (1 - v[2] / 70); return [x + v[0] * s, y - v[1] * s, z + v[2] * .001 + .0015, s]; }, thr = 1 + clamp((P ? -b.vy : b.vx) * -1 / 700, -.35, .7), fc = m.fcol;
@@ -96,4 +106,4 @@
     return { draw: draw, opt: opt, warm: function (kinds) { A.draw([{ id: 'warm', kind: 'ship', x: -9999, y: -9999 }], -1, function () { return [0, 0, 0]; }); (kinds || Object.keys(T)).forEach(function (k) { if (T[k]) model(T[k].m); }); }, size: function (w, h) { W = w; HH = h; A.size(w, h); }, get stat() { return stat; } }; }
   ACTORS.make = make;
   if (typeof module !== 'undefined') module.exports = ACTORS;
-})(typeof ACTORS === 'undefined' ? require('./actor.js') : ACTORS, typeof document === 'undefined' ? (require('./actor-models-fleet.js'), require('./actor-models-boss.js')) : MODELS, typeof FILM === 'undefined' ? require('./actor-motion.js') : FILM);
+})(typeof ACTORS === 'undefined' ? require('./actor.js') : ACTORS, typeof document === 'undefined' ? require('./actor-models-fleet.js') : MODELS, typeof FILM === 'undefined' ? require('./actor-motion.js') : FILM);
