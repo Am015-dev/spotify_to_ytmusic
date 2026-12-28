@@ -17,7 +17,7 @@
 | `sniper` | one shot that counts | stands still, turned fully to me | flinches away; its own shot kicks it hardest |
 | `shielder` | keep its shield between me and the others | leaves its broadside, nose up | takes it on the flank, hardly moves |
 | `splitter` | be shot in the wrong moment | draws back like a drone | turns away, then breaks into small ones |
-| `healer` | stay behind the others and mend them | it does not shoot; keeps its side to me | turns away first of all |
+| `healer` | stay behind the others and mend them | it does not shoot; keeps its side to me | turns away |
 | `bomber` / `ebomber` | lay a row of bombs across my way | bomber: no tell in the game, only its slow pass; ebomber: lifts before the row falls | sinks and sways slowly |
 | `minelayer` | leave the road behind it closed | no tell in the game, only its slow pass | sways, keeps its course |
 | `carrier` / `ecarrier` | send others and stay far away | lifts its bow one beat before the launch | almost nothing, a long slow roll |
