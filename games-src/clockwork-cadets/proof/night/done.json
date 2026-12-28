@@ -1,12 +1,12 @@
 [
-{"id":1,"see":"the yard is the picture: it fills the whole screen behind the panels, and the board uses at least half of the laptop height","check":"measure on round-N laptop","ok":false},
-{"id":2,"see":"mission 1 is won from start to end by real taps on 1366x768 and 402x670","check":"tools/night-test.js","ok":false},
-{"id":3,"see":"first stage (practice yard) is won the same way","check":"tools/night-test.js --part first","ok":false},
-{"id":4,"see":"without ?look=night nothing changes","check":"built page differs only in the hook; play-test flat passes","ok":false},
-{"id":5,"see":"a stranger names me, partner, enemy, heart, goal from one picture","check":"judge","ok":false},
-{"id":6,"see":"a stranger says where every suit looks","check":"judge","ok":false},
-{"id":7,"see":"sign colour lies on the wet ground and on the metal near it","check":"judge","ok":false},
-{"id":8,"see":"not black: mean 60 to 90, under a third below 40","check":"still-numbers.py","ok":false},
-{"id":9,"see":"at rest at most 10 pictures a second, hidden none, one context, all given back","check":"tools/night-test.js --part safe","ok":false},
-{"id":10,"see":"judge: 7 on know what to do, tell apart, world makes sense, play on, hero, light, depth, material","check":"JUDGE.md","ok":false}
+{"id": 1, "see": "the yard is the picture: it fills the whole screen behind the panels, and the board uses at least half of the laptop height", "check": "measure on round-N laptop", "ok": true, "note": "measured: 400 of 768 px high, picture on the whole screen"},
+{"id": 2, "see": "mission 1 is won from start to end by real taps on 1366x768 and 402x670", "check": "tools/night-test.js", "ok": true, "note": "both sizes, 198 taps each, won"},
+{"id": 3, "see": "first stage (practice yard) is won the same way", "check": "tools/night-test.js --part first", "ok": true, "note": "both sizes, same run"},
+{"id": 4, "see": "without ?look=night nothing changes", "check": "built page differs only in the hook; play-test flat passes", "ok": true, "note": "no night file fetched, flat look played as before"},
+{"id": 5, "see": "a stranger names me, partner, enemy, heart, goal from one picture", "check": "judge", "ok": true, "note": "judges 2 to 4 named all; judge 4 found me only by the tag"},
+{"id": 6, "see": "a stranger says where every suit looks", "check": "judge", "ok": false, "note": "judge 4 unsure about Dorrit"},
+{"id": 7, "see": "sign colour lies on the wet ground and on the metal near it", "check": "judge", "ok": false, "note": "seen by me, no judge said it outright"},
+{"id": 8, "see": "not black: mean 60 to 90, under a third below 40", "check": "still-numbers.py", "ok": false, "note": "laptop mean 79 to 81, 21 to 23 % below 40: yes; phone mean 68, 42 % below 40: too dark"},
+{"id": 9, "see": "at rest at most 10 pictures a second, hidden none, one context, all given back", "check": "tools/night-test.js --part safe", "ok": true, "note": "tools/night-test.js safe: 11 of 11"},
+{"id": 10, "see": "judge: 7 on know what to do, tell apart, world makes sense, play on, hero, light, depth, material", "check": "JUDGE.md", "ok": false, "note": "only the world and light reached 7 in the last round"}
 ]
