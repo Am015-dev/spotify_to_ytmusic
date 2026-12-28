@@ -4,7 +4,7 @@ const GAME = (() => {
   const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, write = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
   const prefs = Object.assign({ seats: 4, level: 'normal', who: 'quickpaw', expert: false, sound: true, pace: 1, first: 0 }, read(KEY + '-prefs')), keep = () => { write(KEY + '-prefs', prefs); LOOP.rate = prefs.pace * FAST; SND.set(prefs.sound); };
   const S = { G: null, V: null, view: null, mode: 'title', gen: 0, sel: null, turn: null, asking: null, first: null, level: 'normal', faults: [], log: [], kept: new Set() }, ORDER = ['grab', 'dash', 'climb', 'pop', 'shove', 'whistle'];
-  const SEATS = [2, 4];   // shortcut: only trains of five places have pictures yet; 3, 5 and 6 seats come back with film/play/*-set4, 6, 7
+  const SEATS = CR_SEATS;   // build.py: the numbers of seats whose train has its pictures
   if (!SEATS.includes(prefs.seats)) prefs.seats = 4;
   const human = s => s === 0 && !S.auto, G = () => S.G, mineB = i => S.G.b[i].seat === 0, wait = ms => LOOP.wait(ms), GONE = { gone: 1 };
   const save = () => write(KEY + '-save', S.G && S.G.phase !== 'over' ? { G: { ...S.G, ev: [] }, first: S.first, level: S.level } : null), saved = () => { const s = read(KEY + '-save'); return s && s.G && s.G.v === 1 && s.G.b && SEATS.includes(s.G.seats) ? s : null; };
