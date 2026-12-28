@@ -18,6 +18,7 @@
 | Ship tokens, ID tokens, pegs, bases | not public | 0 | not public: forum lists disagree or omit counts; searched forum archive, fan wiki (blocked), web search | FORUM |
 | Focus, evade, stress, lock, shield, critical and mission tokens (counts) | not public | 0 | not public: same search; digital tokens are unlimited here | FORUM |
 | Missions of the core booklet | 3 | 3 | in: missions-test.js | BOOK |
+| Three missions of the core rulebook | 3 | 3 | in: set-up, special rules, reinforcements and win conditions compared with the 28-page rulebook (27 Dec): same | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -83,8 +84,8 @@
 | New mech upgrade cards | 4 | 4 | in | LIST |
 | New talent upgrade cards | 3 | 3 | in | LIST |
 | New missile upgrade cards | 2 | 2 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 23 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 23 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -110,8 +111,9 @@
 | New bomb upgrade cards | 2 | 2 | in | LIST |
 | New title upgrade cards | 2 | 2 | in | LIST |
 | New modification upgrade cards | 3 | 3 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 52 | 42 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 52 | 42 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Missions of the box | 2 | 2 | in: box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -143,8 +145,9 @@
 | New talent upgrade cards | 1 | 1 | in | LIST |
 | New title upgrade cards | 2 | 2 | in | LIST |
 | New modification upgrade cards | 1 | 1 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 44 | 34 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 44 | 34 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Missions of the box | 1 | 1 | in: box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -161,8 +164,9 @@
 | New talent upgrade cards | 1 | 1 | in | LIST |
 | New title upgrade cards | 1 | 1 | in | LIST |
 | New modification upgrade cards | 2 | 2 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 20 | 9 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 20 | 9 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Missions of the box | 1 | 1 | in: box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -183,9 +187,11 @@
 | New crew upgrade cards | 4 | 4 | in | LIST |
 | New title upgrade cards | 3 | 3 | in | LIST |
 | New modification upgrade cards | 1 | 1 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 31 | 28 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 31 | 27 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
 | Transport damage decks fore and aft | 20 | 20 | in: names and effects from a second public list; the copies of each card are not public: two of each | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Campaign missions of the large ship (H1 to H3) | 3 | 3 | in: content/missions.json, mission-big-test.js, campaign-sim.js; with the campaign sheet and both rosters | MOD |
+| Single mission of the box | 1 | 1 | in: content/missions.json, mission-big-test.js | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -218,9 +224,10 @@
 | New cargo upgrade cards | 1 | 1 | in | LIST |
 | New team upgrade cards | 3 | 3 | in | LIST |
 | New title upgrade cards | 3 | 3 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 26 | 15 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Damage decks of this huge ship | not public | all cards | ours: names and effects from a second public list; the copies of each card are not public: two of each | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 26 | 17 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Damage decks of this huge ship | 20 | 20 | in: card faces and copies read from photos; huge-test.js decks | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Campaign missions of the large ship (T1 to T4) | 6 | 6 | in: content/missions.json, mission-big-test.js, campaign-sim.js; with the campaign sheet | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -245,8 +252,8 @@
 | New mech upgrade cards | 2 | 2 | in | LIST |
 | New crew upgrade cards | 1 | 1 | in | LIST |
 | New modification upgrade cards | 3 | 3 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 36 | 27 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 36 | 27 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -266,8 +273,9 @@
 | New crew upgrade cards | 2 | 2 | in | LIST |
 | New title upgrade cards | 1 | 1 | in | LIST |
 | New modification upgrade cards | 1 | 1 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 21 | 11 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 21 | 11 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Missions of the box | 1 | 1 | in: box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -288,8 +296,9 @@
 | New torpedo upgrade cards | 1 | 1 | in | LIST |
 | New title upgrade cards | 2 | 2 | in | LIST |
 | New modification upgrade cards | 3 | 3 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 34 | 25 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 34 | 25 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Missions of the box | 2 | 2 | in: box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -320,8 +329,9 @@
 | New cannon upgrade cards | 2 | 2 | in | LIST |
 | New title upgrade cards | 5 | 5 | in | LIST |
 | New modification upgrade cards | 1 | 1 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 77 | 53 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 77 | 53 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Mission for three players | 1 | 1 | in: built: mission-three.js / mission-trade.js (41 checks pass, 28 Dec) | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -343,9 +353,11 @@
 | New hardpoint upgrade cards | 1 | 1 | in | LIST |
 | New crew upgrade cards | 5 | 5 | in | LIST |
 | New title upgrade cards | 4 | 4 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 40 | 17 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Damage decks of this huge ship | not public | all cards | ours: names and effects from a second public list; the copies of each card are not public: two of each | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 40 | 17 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Damage decks of this huge ship | 20 | 20 | in: card faces and copies read from photos; huge-test.js decks | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Campaign missions of the large ship (R1 to R4) | 5 | 5 | in: content/missions.json, mission-big-test.js, campaign-sim.js; with the campaign sheet | MOD |
+| Single mission of the box | 1 | 1 | in: content/missions.json, mission-big-test.js; needs the box Old hands, too | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -372,8 +384,9 @@
 | New turret upgrade cards | 1 | 1 | in | LIST |
 | New missile upgrade cards | 1 | 1 | in | LIST |
 | New modification upgrade cards | 4 | 4 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 53 | 34 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 53 | 34 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Missions of the box | 1 | 1 | in: box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -395,9 +408,10 @@
 | New mech upgrade cards | 2 | 2 | in | LIST |
 | New talent upgrade cards | 1 | 1 | in | LIST |
 | New tech upgrade cards | 1 | 1 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 14 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 14 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
 | Replacement damage deck (14 kinds) | 33 | 33 | in | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Missions of the box | 3 | 3 | in: box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -434,8 +448,9 @@
 | New mech upgrade cards | 1 | 1 | in | LIST |
 | New salvaged mech upgrade cards | 2 | 2 | in | LIST |
 | New bomb upgrade cards | 1 | 1 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 83 | 60 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 83 | 60 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Missions of the box | 2 | 2 | in: box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -459,9 +474,10 @@
 | New cargo upgrade cards | 3 | 3 | in | LIST |
 | New hardpoint upgrade cards | 1 | 1 | in | LIST |
 | New title upgrade cards | 3 | 3 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 39 | 19 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Damage decks of this huge ship | not public | all cards | ours: names and effects from a second public list; the copies of each card are not public: two of each | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 39 | 19 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Damage decks of this huge ship | 20 | 20 | in: card faces and copies read from photos; huge-test.js decks | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Campaign missions of the large ship (G1 to G3) | 4 | 4 | in: content/missions.json, mission-big-test.js, campaign-sim.js; with the campaign sheet and roster | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -477,8 +493,9 @@
 | New title upgrade cards | 3 | 3 | in | LIST |
 | New modification upgrade cards | 1 | 1 | in | LIST |
 | New crew upgrade cards | 1 | 1 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 21 | 11 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 21 | 11 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Missions of the box | 1 | 1 | in: box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -505,8 +522,9 @@
 | New talent upgrade cards | 1 | 1 | in | LIST |
 | New torpedo upgrade cards | 1 | 1 | in | LIST |
 | New illicit upgrade cards | 2 | 2 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 46 | 35 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 46 | 35 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Missions of the box | 1 | 1 | in: box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -527,8 +545,9 @@
 | New tech upgrade cards | 2 | 2 | in | LIST |
 | New talent upgrade cards | 2 | 2 | in | LIST |
 | New mech upgrade cards | 1 | 1 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 28 | 20 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 28 | 20 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Missions of the box | 1 | 1 | in: box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -555,8 +574,9 @@
 | New modification upgrade cards | 3 | 3 | in | LIST |
 | New tech upgrade cards | 2 | 2 | in | LIST |
 | New condition cards | 4 | 4 | in: four conditions, functions from the card list | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 65 | 49 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 65 | 49 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Missions of the box | 1 | 1 | in: box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -582,9 +602,10 @@
 | New modification upgrade cards | 1 | 1 | in | LIST |
 | New cannon upgrade cards | 2 | 2 | in | LIST |
 | New team upgrade cards | 1 | 1 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 40 | 20 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Damage decks of this huge ship | not public | all cards | ours: names and effects from a second public list; the copies of each card are not public: two of each | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 40 | 19 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Damage decks of this huge ship | 20 | 20 | in: card list and copies: shop list and fan list; huge-test.js decks | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Campaign missions of the large ship (C1 to C3) | 4 | 4 | in: built: mission-three.js / mission-trade.js (41 checks pass, 28 Dec) | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -609,8 +630,9 @@
 | New bomb upgrade cards | 1 | 1 | in: the Bomblet Rack may need two bomb slots on the printed card: not confirmed, built with one as in the list | LIST |
 | New system upgrade cards | 1 | 1 | in | LIST |
 | New salvaged mech upgrade cards | 1 | 1 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 26 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 26 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
+| Missions of the box | 1 | 1 | in: box of each sheet inferred from its ships; content/missions.json, mission-rules-test.js | MOD |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -629,8 +651,8 @@
 | New illicit upgrade cards | 1 | 1 | in | LIST |
 | New missile upgrade cards | 1 | 1 | in | LIST |
 | New condition cards | 3 | 3 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 9 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 9 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -655,8 +677,8 @@
 | New mech upgrade cards | 2 | 2 | in | LIST |
 | New missile upgrade cards | 1 | 1 | in | LIST |
 | New salvaged mech upgrade cards | 1 | 1 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 27 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 27 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -681,8 +703,8 @@
 | New modification upgrade cards | 1 | 1 | in | LIST |
 | New talent upgrade cards | 1 | 1 | in | LIST |
 | New condition cards | 1 | 1 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 33 | 18 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 33 | 16 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -706,8 +728,8 @@
 | New modification upgrade cards | 3 | 3 | in | LIST |
 | New title upgrade cards | 1 | 1 | in | LIST |
 | New condition cards | 2 | 2 | in | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 42 | 27 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
-| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 42 | 25 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed; every card compared with the card list and, where one exists, its picture (content/cards.json, card-list-test.js, 27 Dec) | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: tokens and templates: digital ones are unlimited. Mission sheets: see content/todo.md | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

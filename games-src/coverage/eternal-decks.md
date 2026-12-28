@@ -227,5 +227,5 @@
 |---|---|---|---|
 | M1 Practice (stage A): wake all nine. No Stars, no power cards, no Gem action, giving is free, rows close after lap 3. Bottom row: Clay One, Two, Three with 8 Drift cards each; waking one puts its Gem on a woken Sleeper of choice (no |  | in | rules-test.js M1 |
 | M2 Solo: one person plays three seats, all hands open, 3 player set-up. First seat refills to 3, the others to 2. Each seat has two stones; a stone is a free draw of one card for that seat, at any time, once each. "Show hands" become |  | in | rules-test.js M2 |
-| M3 Solo story: stages A to E in a row with three Clay seats (red Clay One, green Clay Two, yellow Clay Three), all refill to 3, no Brewmother in the box. |  | in: The price of each growth step: two are published, the others are ours (STAGES.md) | rules-test.js M3 |
+| M3 Solo story: stages A to E in a row with three Clay seats (red Clay One, green Clay Two, yellow Clay Three), all refill to 3, no Brewmother in the box. |  | in: Starting steps and prices as on the printed record sheet (content/base-modes.json) | rules-test.js M3 |
 | M4 Titles and achievements: personal gifts and limits, goals for all, a tick sheet. |  | in | rules-test.js M4 |

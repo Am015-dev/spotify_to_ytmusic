@@ -1102,12 +1102,12 @@
     },
     {
      "rule": "Sold crates go to the sold pile",
-     "state": "in: the sign with the crates sells one kind, the same sign as the action list on the estate boards",
+     "state": "in",
      "test": "test/box-test.js x8 R1",
      "source": "BOOK",
      "change": "they go one by one, left to right, onto the road; a crate whose number matches the space pays that reward at once",
      "kind": "replaces",
-     "note": "the crate sign is read as loading all crates of one stall, without a step on the banner track"
+     "note": "the sign with the crates sells one kind, the same sign as the action list on the estate boards; the crate sign is read as loading all crates of one stall, without a step on the banner track"
     },
     {
      "rule": "Road full",
@@ -1309,11 +1309,12 @@
     },
     {
      "rule": "Grow from any filled space",
-     "state": "in: on the harder land each landing reaches only the shores its own river runs to, as drawn on the board",
+     "state": "in",
      "test": "test/box-test.js x10 R5",
      "source": "BOOK",
      "change": "you can only spread to other regions through the river (barge) spaces",
-     "kind": "replaces"
+     "kind": "replaces",
+     "note": "on the harder land each landing reaches only the shores its own river runs to, as drawn on the board"
     },
     {
      "rule": "Barge takes one stall's goods",

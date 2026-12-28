@@ -248,7 +248,7 @@
  {"id": "x4", "name": "The Thick Logbook", "year": 2024, "switch": "no switch: every story stands in the list of stories on the title (Change), grouped by its four levels",
   "items":[
    {"what": "Stories of the book that we have from other boxes", "published": 11, "ours": 11, "state": "in", "source": "PHOTO", "note": "the 6 base islands and 5 of the Driftwood Box"},
-   {"what": "Easier and harder sheets of islands we have", "published": 18, "ours": 17, "state": "partly", "source": "PHOTO", "note": "logbook.js, facts in content/x4.json; missing: the hardest sheet of Yesterday and Today, three of its signs cannot be read in the scan"},
+   {"what": "Easier and harder sheets of islands we have", "published": 18, "ours": 17, "state": "part", "source": "PHOTO", "note": "logbook.js, facts in content/x4.json; missing: the hardest sheet of Yesterday and Today, three of its signs cannot be read in the scan"},
    {"what": "New stories", "published": 20, "ours": 20, "state": "in", "source": "PHOTO", "note": "logbook-tales.js, logbook-lands.js, logbook-folk.js, logbook-roads.js, logbook-peaks.js; facts in content/x4.json, readings of unclear words in content/differences.md"},
    {"what": "Stories of a film licence", "published": 3, "ours": 0, "state": "ours", "source": "PHOTO", "note": "not built: the sheets belong to a film licence"}],
   "rules":[

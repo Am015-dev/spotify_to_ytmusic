@@ -218,7 +218,7 @@
 | Prizes | 10 | 10 | in | BOOK |
 | Extra sea tiles | 2 | 2 | in: tiles never run out here | BOOK |
 | Extra city/greenery tiles | 13 | 13 | in: tiles never run out here | BOOK |
-| Standard project tile | 1 | 0 | not public: searched the public rule text and card lists: nothing says what is printed on it. The always-for-sale list shows every project with its price | BOOK |
+| Standard project tile | 1 | 0 | not public: searched the public rule text, card lists, six workshop mods and an open card database: nothing says what is printed on it. The always-for-sale list shows every project with its price | BOOK |
 | Longer sister-planet board | 1 | 1 | in | BOOK |
 
 | Rule | Change by this box | State | Test |

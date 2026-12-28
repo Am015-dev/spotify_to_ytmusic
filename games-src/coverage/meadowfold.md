@@ -98,7 +98,7 @@
 |---|---|---|---|
 | 10 spirit cards in the deal | adds: an 11th spirit card joins the spirit deal (2 dealt, 1 kept) | in | boxes-test.js: gift: the 11th spirit is dealt with the other ten |
 | Spirit bonuses count landscapes | adds: this bonus counts animal cubes on the 6 neighbours of the spirit cube, 2 each | in | boxes-test.js: gift spirit: 2 for each animal block on a hex next to it |
-| Solo suns: spirit adds +1 or +0 | adds: not stated | ours: the sun value stands on the card, which we have not seen; it counts pieces, not groups, so +0 like the other counting spirits | boxes-test.js: gift spirit, alone: no sun of its own |
+| Solo suns: spirit adds +1 or +0 | adds: not stated | ours: photo of the card: no sun value is printed on any spirit card. The rule book gives +1 to spirits that score groups of landscapes and +0 to those that count landscapes; this one counts animal cubes, not groups, so +0 (our reading) | boxes-test.js: gift spirit, alone: no sun of its own |
 
 ### Second picture for one base card (promo) (2025, a look the player can choose (Settings: Second pictures), off by default: it changes no rule): complete
 

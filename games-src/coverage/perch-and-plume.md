@@ -124,7 +124,7 @@
 | Goal tiles, two-sided (10 goals) | 5 | 5 | in | BOOK |
 | Egg pieces, new colour | 15 | unlimited | ours: drawn eggs in the colours of the base game; no limit in the rules | BOOK |
 | Food tokens | 38 | unlimited | ours: screen counters | BOOK |
-| Solo rival cards (2 of them solo-only bonus cards) | 4 | 2 | part: the 2 solo-only bonus cards are in (B38); not in the game yet: the 2 action cards of this box, not found | BOOK |
+| Solo rival cards (2 of them solo-only bonus cards) | 4 | 4 | in: the box holds 2 solo-only bonus cards (B38) and 2 goal-count cards (logic-test.js PHOTO); its rule book names no other solo cards | BOOK |
 | Solo goal-count cards | 2 | 2 | in: all four rounds as printed (logic-test.js PHOTO) | photo |
 | Reference tile | 1 | 1 | ours: our rules pages say the same | BOOK |
 | Score pad (multiplayer and solo sides) | 1 | 1 | ours: the live points table has the extra lines | BOOK |
@@ -183,7 +183,7 @@
 | New food dice (replace all 5) | 5 | 5 | in | BOOK |
 | Nectar tokens | 69 | unlimited | ours: screen counters | BOOK |
 | Egg pieces, new colour | 15 | unlimited | ours: drawn eggs in the colours of the base game; no limit in the rules | BOOK |
-| Solo rival cards | 7 | 5 | part: the extra action card is in (B84) and the goal counts of all rounds (logic-test.js PHOTO); the two nectar cards are in as printed (tests/box-rules.js B84, B84a, B84b); of the 7: action card, 2 nectar, 2 goal-count; not built: 2 helper cards | LIST |
+| Solo rival cards | 7 | 7 | in: the extra action card is in (B84) and the goal counts of all rounds (logic-test.js PHOTO); the two nectar cards are in as printed (tests/box-rules.js B84, B84a, B84b); the 2 helper cards are in (token values and giving things away, B84c) | LIST |
 | Reference tile | 1 | 1 | ours: our rules pages say the same | BOOK |
 | Score pad | 1 | 1 | ours: the live points table has the extra lines | BOOK |
 | Bonus: sets of all 4 nest types (1 set 3 pts, 2 sets 8) | 1 | 1 | in | BOOK |
@@ -255,11 +255,11 @@
 | Reference tile | 1 | 1 | ours: our rules pages | LIST |
 | Score pad | 1 | 1 | ours: the live table has a line for the map | LIST |
 | Pair-mode learner guides | 2 | 0 | ours: one hint when the map first lies there and a rules page; no guided game on the map | LIST |
-| Solo rival cards | 10 | 0 | part: the rival plays with its base cards here; the 10 cards of this box could not be read | BOOK |
-| Solo-only pair-mode card | 1 | 0 | part: the token search order follows the book, the drawn habitat and kind are thrown by the page (B144) | BOOK |
+| Solo rival cards | 10 | 4 | part: 4 of the 10 were seen: equal to our base cards. The other 6 are only inferred to be equal. The rival plays with the base cards | BOOK |
+| Solo-only pair-mode card | 1 | 1 | in: in the deck on the pair map, all four rounds as printed (tests/solo-printed.js) | PHOTO |
 | Solo-only bonus cards | 2 | 2 | in | BOOK |
 | Solo summary cards | 3 | 0 | ours: the rules page of the Flock | BOOK |
-| Solo tracker cards (round and map) | 2 | 0 | ours: kept by the page | BOOK |
+| Solo tracker cards (round and map) | 2 | 0 | ours: kept by the page; the map card chooses corner, kind and habitat as printed in all four rounds (tests/solo-printed.js) | PHOTO |
 | The pair-mode goals and map spaces | 12 goals, 36 spaces | 12 goals, 36 spaces | in | LIST |
 | New bonus card conditions and how many birds carry each power | card table | card table | in | LIST |
 
@@ -286,7 +286,7 @@
 | Base word cards | replaces: Name-word bonus cards are reprinted with fuller text; leave out the base person-name card when mixing | in | tests/box-rules.js B129 |
 | Power kinds | adds: New power shapes: players may pay, discard, tuck or store to join your power; give a card to draw; others keep a drawn card only if it matches; borrow another player's bonus cards or a power from a tray bird | in | tests/box-rules.js B131 B133 B134 B135 B137 |
 | Solo rival | adds: Solo: rival plays both board types, places pair tokens by map order, gets tokens when your power gives it something; at end 1 egg per 5/4/3 tokens by level | in | tests/box-rules.js B143 B144 |
-| Solo rival | adds: Solo variant: rival hoard tokens per resource (other weights) instead of the token store | part: the stored tokens are in; the other count (hoard) is not offered | tests/box-rules.js B143 |
+| Solo rival | adds: Solo variant: rival hoard tokens per resource (other weights) instead of the token store | in: the per-kind token values are used when the nectar box is on, the flat ones without it | tests/box-rules.js B143 B84c |
 | Unused nectar is discarded | combination: With x2: nectar may be stored where a bird stores any food and is not thrown away | in | tests/box-rules.js B145 |
 
 ### Guest painters pack (2023, art only, nothing to switch): not started
@@ -334,13 +334,13 @@
 | Hummingbird track boards | 5 | 5 | in | LIST |
 | Track tokens | 25 | 25 | in | LIST |
 | Bonus cards | 8 | 8 | in | LIST |
-| Goal tiles, two-sided | 5 | 4 | part: 8 of the 10 goals are in; what stands on the fifth tile could not be read in a public source | LIST |
+| Goal tiles, two-sided | 5 | 5 | in: the fifth tile (odd and even printed points) read in a workshop mod on 27 Dec; against the solo rival the goals of this box come only in rounds 1 and 3, its counts for rounds 2 and 4 are not known | PHOTO |
 | Egg pieces | 15 | unlimited | ours: drawn eggs | LIST |
-| Solo hummingbird cards | 12 | 12 | ours: 12 cards of our own that do the same work: the printed ones could not be read (B176) | LIST |
+| Solo hummingbird cards | 12 | 12 | in: all 12 as printed, by level and round (tests/solo-printed.js) | PHOTO |
 | Solo summary cards | 2 | 0 | ours: our rules page of the Flock | LIST |
 | Solo bonus card | 1 | 1 | in | LIST |
 | Solo tracker card | 1 | 0 | ours: kept by the page | LIST |
-| Solo scoring cards | 2 | 0 | ours: kept by the page | LIST |
+| Solo scoring cards | 2 | 0 | part: counts of rounds 1 and 3 as printed (tests/solo-printed.js); rounds 2 and 4 are not known, so these goals are not drawn there in solo | PHOTO |
 | Reference tile | 1 | 1 | ours: our rules pages | LIST |
 | Score pad | 1 | 1 | ours: the live table has a line for the hummingbirds | LIST |
 | Extra nectar tokens | not public | 0 | not public: listed without a number | LIST |

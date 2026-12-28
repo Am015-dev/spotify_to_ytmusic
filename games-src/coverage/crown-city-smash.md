@@ -311,9 +311,9 @@
 | Gift card: keep, cost 1: 1 star for me and for another monster each turn (2022) | 1 | 1 | in | PHOTO |
 | Gift card: keep, cost 2: 1 heart more for others, 1 star or heart for me (2022) | 1 | 1 | in | PHOTO |
 | Gift card: keep, cost 4: win with a secretly chosen player (2022). Ours: not with two monsters | 1 | 1 | in | PHOTO |
-| Gift monsters with board only, no cards | not public | 0 | not public: boards and cards of four more monsters were seen in a workshop mod on 27 Dec, not read and not built yet | FORUM |
-| Video game edition gift monster (board and figure) | 1 | 0 | not public: boards and cards of four more monsters were seen in a workshop mod on 27 Dec, not read and not built yet | LIST |
-| Its secret power cards | 8 | 0 | not public: boards and cards of four more monsters were seen in a workshop mod on 27 Dec, not read and not built yet | LIST |
+| Gift monsters with board only, no cards | not public | 0 | not public: not seen: the four monsters with cards found in mod 1202229096 are already in Eight more monsters | FORUM |
+| Video game edition gift monster (board and figure) | 1 | 1 | in: it is Emberling (Anniversary crate): all 8 cards match the card photos in mod 1202229096 | LIST |
+| Its secret power cards | 8 | 0 | not public: Emberling's eight cards (ids 161 to 168) | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -392,13 +392,13 @@
 | Secret power: If you roll at least three hearts, every other monster loses 1 heart. | 1 | 1 | in | PHOTO |
 | Secret power: If you roll at least three claws, roll a die. 1: take a power card. 2: gain 1 star. 3: lose 1 heart. Claw: add a claw. Heart: draw a secret power. Energy: gain 2 energy. | 1 | 1 | in | PHOTO |
 | Secret power: Play when you roll two 1s, two 2s and two 3s: gain 5 stars. | 1 | 1 | in | PHOTO |
-| Secret power: Play when another monster would wound you: gain 1 star instead and lose no hearts. | 1 | 1 | in | PHOTO |
+| Secret power: Play when another monster's claws would wound you: gain 1 star instead and lose no hearts. | 1 | 1 | in | PHOTO |
 | Secret power: At the start of your turn you may roll 1 die fewer and make a monster yield the city. | 1 | 1 | in | PHOTO |
 | Secret power: Your claws also wound the monsters on your left and right. | 1 | 1 | in | PHOTO |
-| Secret power: Play when another monster would wound you: roll 6 dice. With a claw you lose nothing, and the attacker loses 1 heart per claw. | 1 | 1 | in | PHOTO |
+| Secret power: Play when another monster's claws would wound you: roll 6 dice. With a claw you lose nothing, and the attacker loses 1 heart per claw. | 1 | 1 | in | PHOTO |
 | Secret power: If you roll exactly one 1, gain 1 star. | 1 | 1 | in | PHOTO |
 | Secret power: At the start of your turn, every other monster in the city loses 1 heart. | 1 | 1 | in | PHOTO |
-| Secret power: Play before resolving: your claws wound all other monsters. | 1 | 1 | in | PHOTO |
+| Secret power: Play when your dice show a claw: every other monster loses 1 heart. | 1 | 1 | in | PHOTO |
 | Secret power: A monster that claws you gets this poster. The next claws that wound it pay the attacker 1 energy per heart; you get 1 energy and the poster back. | 1 | 1 | in | PHOTO |
 | Secret power: Hang it on a monster you wound. To enter or leave the city it must pay 3 in energy or hearts; then the anchor is yours again. | 1 | 1 | in | PHOTO |
 | Secret power: On your turn with at least 3 stars: lose 3 stars and gain 5 in any mix of hearts and energy. | 1 | 1 | in | PHOTO |
@@ -407,7 +407,7 @@
 | Secret power: Put 3 energy on this card. Each one you take off stops 1 heart of loss. You may pay 3 energy to put 1 back. | 1 | 1 | in | PHOTO |
 | Secret power: If you would lose exactly 2 hearts, you lose none. | 1 | 1 | in | PHOTO |
 | Secret power: This turn each heart you roll heals 1 extra, past 10 and up to 12. | 1 | 1 | in | PHOTO |
-| Secret power: Play after a monster in the city wounds you: it swaps places with another monster, you if you like. | 1 | 1 | in | PHOTO |
+| Secret power: Play after a monster in the city claws you: it swaps places with another monster, you if you like. | 1 | 1 | in | PHOTO |
 | Secret power: When any monster, you too, gains 2 or more energy at once, 1 of it goes on this card. Discard the card to take it all. | 1 | 1 | in | PHOTO |
 | Secret power: Two or more 1s: steal 1 star from the monster with the most. Two or more 2s: steal 1 heart from the healthiest. | 1 | 1 | in | PHOTO |
 | Secret power: Play before rolling: every energy you roll this turn is taken at once and that die is rolled again for free. | 1 | 1 | in | PHOTO |
@@ -416,11 +416,11 @@
 | Secret power: Play before your turn starts: skip it, gain 3 hearts and 3 energy and draw a secret power. | 1 | 1 | in | PHOTO |
 | Secret power: Play before rolling: take two turns in a row, each with a single roll. | 1 | 1 | in | PHOTO |
 | Secret power: If you roll at least two energy, add a claw. | 1 | 1 | in | PHOTO |
-| Secret power: When wounded you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn. | 1 | 1 | in | PHOTO |
+| Secret power: When claws wound you, you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn. | 1 | 1 | in | PHOTO |
 | Secret power: Once per turn you may turn a 1 into a claw. | 1 | 1 | in | PHOTO |
 | Secret power: When you claw a monster in the city you may name a price in energy. If it pays you, it loses no hearts but must yield. | 1 | 1 | in | PHOTO |
 | Secret power: At the start of your turn you may lend 3 energy and this card to a monster in the city. Each of its turns it pays you 6 energy or loses 1 heart; paying returns the card. | 1 | 1 | in | PHOTO |
-| Secret power: When wounded you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn. | 1 | 1 | in | PHOTO |
+| Secret power: When claws wound you, you may discard this and draw a secret power. If it is Ambush Bite, the attacker loses 3 hearts. Then shuffle your discards back. Once per turn. | 1 | 1 | in | PHOTO |
 | Secret power: Roll 1 extra die. You cannot win with stars. | 1 | 1 | in | PHOTO |
 | Secret power: Each 1 you roll this turn gains 1 extra star. | 1 | 1 | in | PHOTO |
 | Secret power: In your buy step you may pay 2 energy to turn up 3 more cards for you. Those you leave are discarded at the end of the turn. | 1 | 1 | in | PHOTO |

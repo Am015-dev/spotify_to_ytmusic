@@ -1711,7 +1711,7 @@
      "what": "Level 4 of the heroes",
      "published": 5,
      "ours": 0,
-     "state": "open",
+     "state": "not public",
      "source": "NOT FOUND",
      "note": "armour, hit points and surge value of level 4 stand in no source we can read"
     },

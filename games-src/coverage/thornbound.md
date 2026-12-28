@@ -22,10 +22,10 @@
 | Supporters | 20 | 20 | in | BOOK |
 | Clash Markers | 3 | 3 | in | BOOK |
 | Favour disc with 3 uses | 1 | 1 | in | BOOK |
-| Solo: opponent faction cards (12 basic, 8 advanced) | 20 | 20 | in | LIST |
+| Solo: opponent faction cards (12 basic, 8 advanced) | 20 | 20 | in: compared card by card with the printed faces (content/solo-forge.json) | PHOTO |
 | Solo: bid tokens (2, 5, 6, 7, 8, 9, 10, 12) | 8 | 8 | in | PHOTO |
-| Solo: threat cards with a fog back | 24 | 24 | in | LIST |
-| Solo: sides of the 30 two-sided difficulty cards | 60 | 60 | in | LIST |
+| Solo: threat cards with a fog back | 24 | 24 | in: compared card by card with the printed faces (content/solo-forge.json) | PHOTO |
+| Solo: sides of the 30 two-sided difficulty cards | 60 | 60 | in: compared card by card with the printed faces (content/solo-forge.json) | PHOTO |
 | Solo: wish cards | 12 | 12 | in: regions, arrows, steal, Supporter split and backs checked against the printed faces | PHOTO |
 | Solo: plan cards | 12 | 12 | in: regions, arrows, steal, Supporter split and backs checked against the printed faces | PHOTO |
 | Solo: Herald | 1 | 1 | in | BOOK |

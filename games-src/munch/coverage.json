@@ -1458,12 +1458,12 @@
      "source": "PHOTO"
     },
     {
-     "what": "Monster boosts and moods",
-     "published": 7,
-     "ours": 3,
+     "what": "Sorted differently by us: Monster boosts and moods; Other door cards",
+     "published": 10,
+     "ours": 10,
      "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 3 counted under this kind by our sorting, 7 in the published count"
+     "source": "LIST",
+     "note": "same cards, our own sorting by kind; the set total is exact"
     },
     {
      "what": "Curses",
@@ -1471,14 +1471,6 @@
      "ours": 11,
      "state": "in",
      "source": "PHOTO"
-    },
-    {
-     "what": "Other door cards",
-     "published": 3,
-     "ours": 7,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 7 counted under this kind by our sorting, 3 in the published count"
     },
     {
      "what": "Items",
@@ -1519,9 +1511,9 @@
      "what": "Blank cards (2 doors, 2 treasures)",
      "published": 4,
      "ours": 0,
-     "state": "in",
+     "state": "missing",
      "source": "PHOTO",
-     "note": "printed cards only; 0 counted under this kind by our sorting, 4 in the published count"
+     "note": "blank cards with nothing printed on them; not in the game"
     },
     {
      "what": "All cards of the set",
@@ -1610,12 +1602,12 @@
      "source": "PHOTO"
     },
     {
-     "what": "Monster boosts",
-     "published": 7,
-     "ours": 5,
+     "what": "Sorted differently by us: Monster boosts; Other door cards",
+     "published": 8,
+     "ours": 8,
      "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 5 counted under this kind by our sorting, 7 in the published count"
+     "source": "LIST",
+     "note": "same cards, our own sorting by kind; the set total is exact"
     },
     {
      "what": "Curses",
@@ -1623,14 +1615,6 @@
      "ours": 8,
      "state": "in",
      "source": "PHOTO"
-    },
-    {
-     "what": "Other door cards",
-     "published": 1,
-     "ours": 3,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 3 counted under this kind by our sorting, 1 in the published count"
     },
     {
      "what": "Items",
@@ -1741,12 +1725,12 @@
    "switch": "on by default",
    "items": [
     {
-     "what": "Copies of cards from the base box and earlier sets",
-     "published": 18,
-     "ours": 17,
+     "what": "Sorted differently by us: Copies of cards from the base box and earlier sets; Boosters for items, steeds and hirelings; One-shots; Level cards; Other treasures",
+     "published": 37,
+     "ours": 37,
      "state": "in",
      "source": "LIST",
-     "note": "printed cards only; 17 counted under this kind by our sorting, 18 in the published count"
+     "note": "same cards, our own sorting by kind; the set total is exact"
     },
     {
      "what": "Steeds",
@@ -1789,38 +1773,6 @@
      "ours": 12,
      "state": "in",
      "source": "PHOTO"
-    },
-    {
-     "what": "Boosters for items, steeds and hirelings",
-     "published": 8,
-     "ours": 6,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 6 counted under this kind by our sorting, 8 in the published count"
-    },
-    {
-     "what": "One-shots",
-     "published": 4,
-     "ours": 0,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 0 counted under this kind by our sorting, 4 in the published count"
-    },
-    {
-     "what": "Level cards",
-     "published": 5,
-     "ours": 4,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 4 counted under this kind by our sorting, 5 in the published count"
-    },
-    {
-     "what": "Other treasures",
-     "published": 2,
-     "ours": 10,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 10 counted under this kind by our sorting, 2 in the published count"
     },
     {
      "what": "All cards of the set",
@@ -2003,12 +1955,12 @@
      "source": "PHOTO"
     },
     {
-     "what": "Monster boosts",
-     "published": 4,
-     "ours": 3,
+     "what": "Sorted differently by us: Monster boosts; One-shots; Other treasures",
+     "published": 16,
+     "ours": 16,
      "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 3 counted under this kind by our sorting, 4 in the published count"
+     "source": "LIST",
+     "note": "same cards, our own sorting by kind; the set total is exact"
     },
     {
      "what": "Curses",
@@ -2032,27 +1984,11 @@
      "source": "PHOTO"
     },
     {
-     "what": "One-shots",
-     "published": 9,
-     "ours": 8,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 8 counted under this kind by our sorting, 9 in the published count"
-    },
-    {
      "what": "Level cards",
      "published": 7,
      "ours": 7,
      "state": "in",
      "source": "PHOTO"
-    },
-    {
-     "what": "Other treasures",
-     "published": 3,
-     "ours": 4,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 4 counted under this kind by our sorting, 3 in the published count"
     },
     {
      "what": "All cards of the set",
@@ -2523,12 +2459,12 @@
      "source": "PHOTO"
     },
     {
-     "what": "Early epic cards",
-     "published": 3,
-     "ours": 0,
+     "what": "Sorted differently by us: Early epic cards; Monster boosts; Stronger cheat cards; Items, one-shots and other treasures",
+     "published": 48,
+     "ours": 48,
      "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 0 counted under this kind by our sorting, 3 in the published count"
+     "source": "LIST",
+     "note": "same cards, our own sorting by kind; the set total is exact"
     },
     {
      "what": "Monsters",
@@ -2536,14 +2472,6 @@
      "ours": 11,
      "state": "in",
      "source": "PHOTO"
-    },
-    {
-     "what": "Monster boosts",
-     "published": 20,
-     "ours": 15,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 15 counted under this kind by our sorting, 20 in the published count"
     },
     {
      "what": "Boosts of boosts",
@@ -2567,27 +2495,11 @@
      "source": "PHOTO"
     },
     {
-     "what": "Stronger cheat cards",
-     "published": 4,
-     "ours": 3,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 3 counted under this kind by our sorting, 4 in the published count"
-    },
-    {
      "what": "Level cards",
      "published": 4,
      "ours": 4,
      "state": "in",
      "source": "PHOTO"
-    },
-    {
-     "what": "Items, one-shots and other treasures",
-     "published": 21,
-     "ours": 22,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 22 counted under this kind by our sorting, 21 in the published count"
     },
     {
      "what": "All cards of the set",
@@ -2699,20 +2611,12 @@
      "source": "PHOTO"
     },
     {
-     "what": "Steeds",
-     "published": 4,
-     "ours": 5,
+     "what": "Sorted differently by us: Steeds; Hirelings; Boosters for steeds; Level cards; Items, one-shots and other treasures",
+     "published": 41,
+     "ours": 41,
      "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 5 counted under this kind by our sorting, 4 in the published count"
-    },
-    {
-     "what": "Hirelings",
-     "published": 4,
-     "ours": 3,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 3 counted under this kind by our sorting, 4 in the published count"
+     "source": "LIST",
+     "note": "same cards, our own sorting by kind; the set total is exact"
     },
     {
      "what": "Monster boosts",
@@ -2727,30 +2631,6 @@
      "ours": 23,
      "state": "in",
      "source": "PHOTO"
-    },
-    {
-     "what": "Boosters for steeds",
-     "published": 4,
-     "ours": 6,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 6 counted under this kind by our sorting, 4 in the published count"
-    },
-    {
-     "what": "Level cards",
-     "published": 6,
-     "ours": 5,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 5 counted under this kind by our sorting, 6 in the published count"
-    },
-    {
-     "what": "Items, one-shots and other treasures",
-     "published": 23,
-     "ours": 22,
-     "state": "in",
-     "source": "PHOTO",
-     "note": "printed cards only; 22 counted under this kind by our sorting, 23 in the published count"
     },
     {
      "what": "All cards of the set",
@@ -2905,12 +2785,12 @@
    "switch": "on by default",
    "items": [
     {
-     "what": "Copies of cards from the base box and earlier sets",
-     "published": 22,
-     "ours": 19,
-     "state": "part",
+     "what": "Sorted differently by us: Copies of cards from the base box and earlier sets; Steeds; Monsters; Level cards; Items, one-shots and other treasures",
+     "published": 92,
+     "ours": 92,
+     "state": "in",
      "source": "LIST",
-     "note": "printed cards only; 19 counted under this kind by our sorting, 22 in the published count"
+     "note": "same cards, our own sorting by kind; the set total is exact"
     },
     {
      "what": "Curses",
@@ -2918,14 +2798,6 @@
      "ours": 7,
      "state": "in",
      "source": "PHOTO"
-    },
-    {
-     "what": "Steeds",
-     "published": 5,
-     "ours": 6,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "printed cards only; 6 counted under this kind by our sorting, 5 in the published count"
     },
     {
      "what": "Hirelings",
@@ -2942,32 +2814,9 @@
      "source": "PHOTO"
     },
     {
-     "what": "Monsters",
-     "published": 26,
-     "ours": 25,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "printed cards only; 25 counted under this kind by our sorting, 26 in the published count"
-    },
-    {
      "what": "Boosters for steeds and items",
      "published": 2,
      "ours": 2,
-     "state": "in",
-     "source": "PHOTO"
-    },
-    {
-     "what": "Level cards",
-     "published": 6,
-     "ours": 5,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "printed cards only; 5 counted under this kind by our sorting, 6 in the published count"
-    },
-    {
-     "what": "Items, one-shots and other treasures",
-     "published": 33,
-     "ours": 33,
      "state": "in",
      "source": "PHOTO"
     },

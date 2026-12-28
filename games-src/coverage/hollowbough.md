@@ -408,40 +408,40 @@
 | X4 keepsake 10: pay 1 pearl; now: 1 good, 1 card, 1 pearl (pay the pearl first); end: 3 pts per great work you built | 1 | 1 | in: as printed, our words; tested in river-test.js | BOOK |
 | X4 keepsake 11: pay 1 pearl; now: activate up to 3 of your green cards; end: 1 pt per 2 green cards | 1 | 1 | in: as printed, our words; tested in river-test.js | BOOK |
 | X4 keepsake 12: pay 1 pearl; now: 1 good per purple card in your city; end: 1 pt per purple card | 1 | 1 | in: as printed, our words; tested in river-test.js | BOOK |
-| X4 river card 1: reveal and discard 3 green cards: 1 point token + 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 river card 2: 3 cards of different colours: 1 token + 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 river card 3: 2 governance cards: 1 token + 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 river card 4: 2 travelers: 1 token + 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 river card 5: 2 destination cards: 1 token + 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 river card 6: 1 purple card: 1 token + 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 river card 7: pay 1 point token + 1 resin: draw 3, 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 river card 8: 1 token + 1 twig: draw 2, 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 river card 9: 1 token + 1 any good: draw 2 from the Meadow, 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 river card 10: 1 token + 1 any good: draw 3, 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 river card 11: 1 token + 1 pebble: draw 4, 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 river card 12: 1 token + 1 berry: draw 3, 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 great work 1: cost 1 twig 1 resin 1 pebble 2 pearls, discard 2 cards; 10 pts | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 great work 2: cost 2 twig 2 resin 2 pebble 2 pearls, discard 2; 15 pts | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 great work 3: cost 2 twig 2 resin 2 pebble 3 pearls, discard 3; 20 pts | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 great work 4: cost 3 twig 3 resin 3 pebble 3 pearls, discard 3; 25 pts | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 card 1: blue building, 2 twig 1 pebble, 1 pt, unique; hand limit +1 per pearl you hold; each pearl gained draws 2 | 2 | 2 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 card 2: green building, 3 twig 1 resin 1 pebble, 3 pts, unique; on play and production: with 2+ pearls gain 2 any goods | 2 | 2 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 card 3: tan critter, 2 berry, 0 pts, common; played under one of your buildings: 1 point token and 1 card; takes that building colour for river visits, otherwise a tan traveler; moves to another building if it leaves | 3 | 3 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 card 4: purple critter, 4 berry, 2 pts, unique; end: 1 pt per card of this box in your city, itself included | 2 | 2 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 card 5: tan critter, 3 berry, 1 pt, common; discard up to 4, draw and reveal as many; total base value 7+ gives 1 pearl; keep them; takes no city space | 3 | 3 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 card 6: red building, free, 0 pts, common; put a worker on it and move card and worker to a rival city: 1 good + 1 token per pearl that rival has, max 3; rival may use it after you recall | 3 | 3 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 card 7: red building, 2 twig 2 resin, 2 pts, unique; your frog only: copy any revealed river card even if occupied or unmet; 1 token when an opponent visits | 3 | 3 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 card 8: green critter, 3 berry, 1 pt, unique; on play and production: with 2+ pearls gain 2 point tokens | 2 | 2 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 special event 1: needs Ferry ferret + Kindling Raft; 4 pts; tuck one of the two: ferret 2 tokens, raft 2 any goods | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 special event 2: needs Ferry + Goodman Vole; search the deck for a Goodwife and play it free, or 5 pts | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 special event 3: needs Pirate ship + Hoard Cellar; 1 point token per good on the cellar, up to 6 | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 special event 4: needs Harbour + Hostler Hedgehog; tuck up to 3 critters from the Meadow; 2 pts each | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 special event 5: needs Messenger + Midsummer Green; give up to 6 cards to opponents, 1 pt each | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| X4 special event 6: needs Pirate + Pulley Lift; play 1 Meadow card worth up to 3 pts free | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| Forest place A: 2 pebbles and 1 card | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| Forest place B: 1 resin + 1 pebble, or draw 4 | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| Forest place C: 1 berry, 1 pebble, 1 card | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
-| Forest place D: discard 2 Meadow cards, refill, take 2 from the Meadow and gain 1 any good | 1 | 1 | in: as printed, our words; tested in river-test.js | LIST |
+| X4 river card 1: reveal and discard 3 green cards: 1 point token + 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 river card 2: 3 cards of different colours: 1 token + 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 river card 3: 2 governance cards: 1 token + 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 river card 4: 2 travelers: 1 token + 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 river card 5: 2 destination cards: 1 token + 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 river card 6: 1 purple card: 1 token + 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 river card 7: pay 1 point token + 1 resin: draw 3, 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 river card 8: 1 token + 1 twig: draw 2, 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 river card 9: 1 token + 1 any good: draw 2 from the Meadow, 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 river card 10: 1 token + 1 any good: draw 3, 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 river card 11: 1 token + 1 pebble: draw 4, 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 river card 12: 1 token + 1 berry: draw 3, 1 pearl | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 great work 1: cost 1 twig 1 resin 1 pebble 2 pearls, discard 2 cards; 10 pts | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 great work 2: cost 2 twig 2 resin 2 pebble 2 pearls, discard 2; 15 pts | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 great work 3: cost 2 twig 2 resin 2 pebble 3 pearls, discard 3; 20 pts | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 great work 4: cost 3 twig 3 resin 3 pebble 3 pearls, discard 3; 25 pts | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 card 1: blue building, 2 twig 1 pebble, 1 pt, unique; hand limit +1 per pearl you hold; each pearl gained draws 2 | 2 | 2 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 card 2: green building, 3 twig 1 resin 1 pebble, 3 pts, unique; on play and production: with 2+ pearls gain 2 any goods | 2 | 2 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 card 3: tan critter, 2 berry, 0 pts, common; played under one of your buildings: 1 point token and 1 card; takes that building colour for river visits, otherwise a tan traveler; moves to another building if it leaves | 3 | 3 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 card 4: purple critter, 4 berry, 2 pts, unique; end: 1 pt per card of this box in your city, itself included | 2 | 2 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 card 5: tan critter, 3 berry, 1 pt, common; discard up to 4, draw and reveal as many; total base value 7+ gives 1 pearl; keep them; takes no city space | 3 | 3 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 card 6: red building, free, 0 pts, common; put a worker on it and move card and worker to a rival city: 1 good + 1 token per pearl that rival has, max 3; rival may use it after you recall | 3 | 3 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 card 7: red building, 2 twig 2 resin, 2 pts, unique; your frog only: copy any revealed river card even if occupied or unmet; 1 token when an opponent visits | 3 | 3 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 card 8: green critter, 3 berry, 1 pt, unique; on play and production: with 2+ pearls gain 2 point tokens | 2 | 2 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 special event 1: needs Ferry ferret + Kindling Raft; 4 pts; tuck one of the two: ferret 2 tokens, raft 2 any goods | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 special event 2: needs Ferry + Goodman Vole; search the deck for a Goodwife and play it free, or 5 pts | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 special event 3: needs Pirate ship + Hoard Cellar; 1 point token per good on the cellar, up to 6 | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 special event 4: needs Harbour + Hostler Hedgehog; tuck up to 3 critters from the Meadow; 2 pts each | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 special event 5: needs Messenger + Midsummer Green; give up to 6 cards to opponents, 1 pt each | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| X4 special event 6: needs Pirate + Pulley Lift; play 1 Meadow card worth up to 3 pts free | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| Forest place A: 2 pebbles and 1 card | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| Forest place B: 1 resin + 1 pebble, or draw 4 | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| Forest place C: 1 berry, 1 pebble, 1 card | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
+| Forest place D: discard 2 Meadow cards, refill, take 2 from the Meadow and gain 1 any good | 1 | 1 | in: as printed, our words; tested in river-test.js | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -465,19 +465,19 @@
 | Solo optional | adds: purple cards 5 pts to him; he scores 2 per empty space in your city; he takes the leftmost special event at each Prepare | in: on the title under More, each with its own button | renown-test.js: solo made harder |
 | Other boxes | combination: book advises no other expansion material with this box | in | river-test.js |
 
-### River box extras (2019, nothing to switch: the printed text is not public): not started
+### River box extras (2019, comes with the river box (they are printed in it)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Cards | 14 | 0 | missing: names and effects not public (rule book, shop listings and fan sources searched). Our add-on Further Upstream sits under "Our own extras". | LIST |
-| Extra keepsakes | 4 | 0 | missing: names and effects not public (rule book, shop listings and fan sources searched). Our add-on Further Upstream sits under "Our own extras". | LIST |
-| Extra forest places | 4 | 0 | missing: names and effects not public (rule book, shop listings and fan sources searched). Our add-on Further Upstream sits under "Our own extras". | LIST |
-| Extra special events | 6 | 0 | missing: names and effects not public (rule book, shop listings and fan sources searched). Our add-on Further Upstream sits under "Our own extras". | LIST |
-| Names and effects of all 14 | None | 0 | missing: names and effects not public (rule book, shop listings and fan sources searched). Our add-on Further Upstream sits under "Our own extras". | LIST |
+| Cards | 14 | 14 | in: part of The River Deep: content/x4.json, marked extra; tested in river-test.js | PHOTO |
+| Extra keepsakes | 4 | 4 | in: part of The River Deep: content/x4.json, marked extra; tested in river-test.js | PHOTO |
+| Extra forest places | 4 | 4 | in: part of The River Deep: content/x4.json, marked extra; tested in river-test.js | PHOTO |
+| Extra special events | 6 | 6 | in: part of The River Deep: content/x4.json, marked extra; tested in river-test.js | PHOTO |
+| Names and effects of all 14 | 14 | 14 | in: part of The River Deep: content/x4.json, marked extra; tested in river-test.js | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Needs the river box | adds: more keepsakes, forest places and special events join its piles | missing: names and effects not public (rule book, shop listings and fan sources searched). Our add-on Further Upstream sits under "Our own extras". |  |
+| Needs the river box | adds: more keepsakes, forest places and special events join its piles | in: part of The River Deep: content/x4.json, marked extra; tested in river-test.js | river-test.js |
 
 ### The jubilee box (2020, off by default (The Jubilee: the printed content in our own words; a big box, one tap)): incomplete
 
@@ -682,95 +682,95 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Station board | 1 | 0 | in: board piece: the game shows it on screen (Station yard panel) or counts it itself | BOOK |
-| Guest cards | 32 | 0 | in: played in The Station Yard (game/src/railway.js) | BOOK |
-| Forest places | 3 | 0 | in: played in The Station Yard (game/src/railway.js) | BOOK |
-| New deck cards | 59 | 0 | in: played in The Station Yard (game/src/railway.js) | BOOK |
-| New special events | 9 | 0 | in: played in The Station Yard (game/src/railway.js) | BOOK |
-| New basic events | 2 | 0 | in: played in The Station Yard (game/src/railway.js) | BOOK |
+| Station board | 1 | 1 | in: board piece: the game shows it on screen (Station yard panel) or counts it itself | BOOK |
+| Guest cards | 32 | 32 | in: played in The Station Yard (game/src/railway.js) | BOOK |
+| Forest places | 3 | 3 | in: played in The Station Yard (game/src/railway.js) | BOOK |
+| New deck cards | 59 | 59 | in: played in The Station Yard (game/src/railway.js) | BOOK |
+| New special events | 9 | 9 | in: played in The Station Yard (game/src/railway.js) | BOOK |
+| New basic events | 2 | 2 | in: played in The Station Yard (game/src/railway.js) | BOOK |
 | Train car reward tiles | 18 | 18 | in: test: railway-test.js | BOOK |
-| Station bag | 1 | 0 | in: board piece: the game shows it on screen (Station yard panel) or counts it itself | BOOK |
-| Golden occupied tokens | 18 | 0 | in: played in The Station Yard (game/src/railway.js) | BOOK |
-| Reservation tokens | 6 | 0 | in: played in The Station Yard (game/src/railway.js) | BOOK |
-| Train tickets | 6 | 0 | in: played in The Station Yard (game/src/railway.js) | BOOK |
-| 6-point tokens | 20 | 0 | in: board piece: the game shows it on screen (Station yard panel) or counts it itself | BOOK |
-| Player power cards | 4 | 0 | in: played in The Station Yard (game/src/railway.js) | BOOK |
-| Critter figures | 24 | 0 | in: board piece: the game shows it on screen (Station yard panel) or counts it itself | BOOK |
+| Station bag | 1 | 1 | in: board piece: the game shows it on screen (Station yard panel) or counts it itself | BOOK |
+| Golden occupied tokens | 18 | 18 | in: played in The Station Yard (game/src/railway.js); handed out per player, the game seats 2 to 4 | BOOK |
+| Reservation tokens | 6 | 6 | in: played in The Station Yard (game/src/railway.js); handed out per player, the game seats 2 to 4 | BOOK |
+| Train tickets | 6 | 6 | in: played in The Station Yard (game/src/railway.js); handed out per player, the game seats 2 to 4 | BOOK |
+| 6-point tokens | 20 | 20 | in: board piece: the game shows it on screen (Station yard panel) or counts it itself | BOOK |
+| Player power cards | 4 | 4 | in: played in The Station Yard (game/src/railway.js) | BOOK |
+| Critter figures | 24 | 24 | in: board piece: the game shows it on screen (Station yard panel) or counts it itself; handed out per player, the game seats 2 to 4 | BOOK |
 | Rewards on the 18 car tiles | 18 | 18 | in: test: railway-test.js | BOOK |
-| X9 card 1: tan building, 3 twig, 1 pts, golden token home: tan; on play copy a tan card in a rival city as yours (copying another of itself lets you copy your own); not jester, main street, ruin or renowned | 3 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 2: green critter, 3 berry, 2 pts, golden token home: green; end: 2 pts per leftover berry, max 6 | 2 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 3: purple building, 2 resin 2 pebble, 2 pts, golden token home: purple; on play and production 1 point token onto it; hand limit +1 per token on it | 2 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 4: red critter, 2 berry, 1 pts, golden token home: red; worker spot: activate 2 different green cards (not renowned) | 3 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 5: blue building, 2 twig 1 resin 1 pebble, 2 pts, golden token home: blue; after you play a building you may give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 6: red critter, 3 berry, 2 pts, golden token home: unique; worker spot: copy a red card in a rival city; copying a card of this same kind lets you copy your own; not graveyard, shrine, cloister, pirate ship, renowned | 2 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 7: blue critter, 3 berry, 2 pts, golden token home: blue; after you play a critter give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 8: purple building, 4 twig 4 resin 3 pebble, 6 pts, golden token home: purple; end: 2 pts per 5 filled spaces; takes no space; purple critters free onto it with a golden token | 2 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 9: building (colour see box), 1 twig 2 resin 2 pebble, 3 pts, golden token home: unique; on first play put 2 of each good on it; on play and production take any 2; leftovers are not yours; a copying mole takes 2 from a rival copy | 2 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 10: green critter, 3 berry, 1 pts, golden token home: green; on play activate up to 2 different green cards | 3 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 11: green building, 1 twig 2 resin, 2 pts, golden token home: green; may share a space with one allotment (1 per allotment); on play and production draw 1, plus 1 good when sharing | 3 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 12: red building, 2 twig 1 pebble, 1 pts, golden token home: tan; worker spot: play a card from hand for 3 fewer goods; rival visit gives 2 tokens; may play a renowned card; no other ability | 3 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 13: blue critter, 2 berry, 1 pts, golden token home: blue; discard from city when playing a card: up to 3 goods off; no other ability | 3 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 14: green critter, 1 berry, 1 pts, golden token home: common; on play and production draw 2 from deck, Meadow and/or station | 3 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 15: blue building, 2 twig 1 resin 1 pebble, 3 pts, golden token home: blue; end: 1 pt per card colour in your city (max 5) | 2 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 16: green building (colour see box), 2 twig 1 resin 1 pebble, 3 pts, golden token home: green; worker spot: play a station card for up to 3 fewer goods; no other ability | 2 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 17: red critter, 3 berry, 2 pts, golden token home: red; on play and production may discard another card of yours for 1 token + 1 good | 2 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 18: building, 1 pebble, 0 pts, golden token home: common; takes no space and gives one extra space; cannot be copied, removed or reactivated | 4 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 19: green critter, 4 berry, 1 pts, golden token home: unique; on play and production 1 token + 1 per 5 filled spaces | 2 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 20: critter, 3 berry, 2 pts, golden token home: purple; on play and production may pay 1 pebble for 3 tokens | 2 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 21: building, 1 twig 2 resin 1 pebble, 2 pts, golden token home: unique; after you play a card draw 2 | 2 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 22: purple critter, 4 berry, 2 pts, golden token home: purple; end: copy the bonus of one rival purple card, counted on your city | 2 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 23: tan critter, 3 berry, 0 pts, golden token home: common; on play name a colour, take all of it from the Meadow up to hand limit, 1 token each; refill its own spot first | 3 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 card 24: building, 2 twig 2 resin, 1 pts, golden token home: common; on play and production may give 1 card for 1 good + 1 card | 3 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Basic event: fifteen-card city: 15 cards (shared-space and no-space cards count): 5 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | BOOK |
-| Basic event: high flight: 3 purple cards: 3 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | BOOK |
-| X9 special event 1: needs 10 cards in city; on claim 1 token per basic and 2 per special event, itself included | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 special event 2: needs 9 buildings; 5 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 special event 3: needs 3 green + 2 traveler; 3 pts; discard up to 1 card per green card, 1 pt each | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 special event 4: needs 2 traveler + 2 governance; 4 pts; discard per traveler, 1 pt each | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 special event 5: needs 9 critters; 5 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 special event 6: needs 2 destination + 2 purple; 4 pts; discard per destination card | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 special event 7: needs 2 purple + 3 green; 4 pts; discard per purple card | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 special event 8: needs 2 governance + 2 destination; 4 pts; discard per governance card | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| X9 special event 9: needs 3 events achieved; 5 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 6 destination cards: 7 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 2 of each colour: 9 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 15 cards: 6 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 2 pebble left: 6 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: more buildings than critters: 5 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 6 unique cards: 5 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 4 destination cards: 5 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 6 purple cards: 6 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 4 travelers: 5 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 1 of each colour: 5 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 4 resin left: 6 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 4 purple cards: 4 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 6 travelers: 7 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 5 green cards: 5 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 2 workers on journey: 6 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: more critters than buildings: 5 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: at most 2 green cards: 10 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 5 twigs left: 6 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 4 governance cards: 5 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 6 critters and 6 buildings: 6 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 3 basic events: 7 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 6 governance cards: 7 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 2 special events: 8 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 6 common cards: 5 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 1 of each good left: 7 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 10 point tokens: 5 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 2 basic + 1 special event: 8 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 6 cards of one non-green colour: 6 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 7 unique cards: 7 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 9 common cards: 7 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 7 travelers: 7 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Guest: 3 berries left: 6 pts | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Bat power: after each card, may move 1 Meadow card to a face-down private archive; play archive cards later as hand, Meadow or station cards; cannot be discarded | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | BOOK |
-| Cat power: your worker may share an occupied basic, forest or red card (rival ones too, open or not; open owner still gets a token); not rival shrine, pirate ship, cellar, renowned | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | BOOK |
-| Bee power: after a non-green card, discard 1 to activate one of your green cards; not in autumn, not renowned | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | BOOK |
-| Snail power: 7 unseen cards in a stack; after a rival plays a green card give them 1 of these to use its effect yourself (rival city values) | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | BOOK |
-| Forest place I: 4 twigs | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Forest place J: 2 twigs and 1 resin | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
-| Forest place K: copy any forest place | 1 | 0 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 1: tan building, 3 twig, 1 pts, golden token home: tan; on play copy a tan card in a rival city as yours (copying another of itself lets you copy your own); not jester, main street, ruin or renowned | 3 | 3 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 2: green critter, 3 berry, 2 pts, golden token home: green; end: 2 pts per leftover berry, max 6 | 2 | 2 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 3: purple building, 2 resin 2 pebble, 2 pts, golden token home: purple; on play and production 1 point token onto it; hand limit +1 per token on it | 2 | 2 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 4: red critter, 2 berry, 1 pts, golden token home: red; worker spot: activate 2 different green cards (not renowned) | 3 | 3 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 5: blue building, 2 twig 1 resin 1 pebble, 2 pts, golden token home: blue; after you play a building you may give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 2 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 6: red critter, 3 berry, 2 pts, golden token home: unique; worker spot: copy a red card in a rival city; copying a card of this same kind lets you copy your own; not graveyard, shrine, cloister, pirate ship, renowned | 2 | 2 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 7: blue critter, 3 berry, 2 pts, golden token home: blue; after you play a critter give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 2 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 8: purple building, 4 twig 4 resin 3 pebble, 6 pts, golden token home: purple; end: 2 pts per 5 filled spaces; takes no space; purple critters free onto it with a golden token | 2 | 2 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 9: building (colour see box), 1 twig 2 resin 2 pebble, 3 pts, golden token home: unique; on first play put 2 of each good on it; on play and production take any 2; leftovers are not yours; a copying mole takes 2 from a rival copy | 2 | 2 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 10: green critter, 3 berry, 1 pts, golden token home: green; on play activate up to 2 different green cards | 3 | 3 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 11: green building, 1 twig 2 resin, 2 pts, golden token home: green; may share a space with one allotment (1 per allotment); on play and production draw 1, plus 1 good when sharing | 3 | 3 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 12: red building, 2 twig 1 pebble, 1 pts, golden token home: tan; worker spot: play a card from hand for 3 fewer goods; rival visit gives 2 tokens; may play a renowned card; no other ability | 3 | 3 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 13: blue critter, 2 berry, 1 pts, golden token home: blue; discard from city when playing a card: up to 3 goods off; no other ability | 3 | 3 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 14: green critter, 1 berry, 1 pts, golden token home: common; on play and production draw 2 from deck, Meadow and/or station | 3 | 3 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 15: blue building, 2 twig 1 resin 1 pebble, 3 pts, golden token home: blue; end: 1 pt per card colour in your city (max 5) | 2 | 2 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 16: green building (colour see box), 2 twig 1 resin 1 pebble, 3 pts, golden token home: green; worker spot: play a station card for up to 3 fewer goods; no other ability | 2 | 2 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 17: red critter, 3 berry, 2 pts, golden token home: red; on play and production may discard another card of yours for 1 token + 1 good | 2 | 2 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 18: building, 1 pebble, 0 pts, golden token home: common; takes no space and gives one extra space; cannot be copied, removed or reactivated | 4 | 4 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 19: green critter, 4 berry, 1 pts, golden token home: unique; on play and production 1 token + 1 per 5 filled spaces | 2 | 2 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 20: critter, 3 berry, 2 pts, golden token home: purple; on play and production may pay 1 pebble for 3 tokens | 2 | 2 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 21: building, 1 twig 2 resin 1 pebble, 2 pts, golden token home: unique; after you play a card draw 2 | 2 | 2 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 22: purple critter, 4 berry, 2 pts, golden token home: purple; end: copy the bonus of one rival purple card, counted on your city | 2 | 2 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 23: tan critter, 3 berry, 0 pts, golden token home: common; on play name a colour, take all of it from the Meadow up to hand limit, 1 token each; refill its own spot first | 3 | 3 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 card 24: building, 2 twig 2 resin, 1 pts, golden token home: common; on play and production may give 1 card for 1 good + 1 card | 3 | 3 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Basic event: fifteen-card city: 15 cards (shared-space and no-space cards count): 5 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | BOOK |
+| Basic event: high flight: 3 purple cards: 3 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | BOOK |
+| X9 special event 1: needs 10 cards in city; on claim 1 token per basic and 2 per special event, itself included | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 special event 2: needs 9 buildings; 5 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 special event 3: needs 3 green + 2 traveler; 3 pts; discard up to 1 card per green card, 1 pt each | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 special event 4: needs 2 traveler + 2 governance; 4 pts; discard per traveler, 1 pt each | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 special event 5: needs 9 critters; 5 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 special event 6: needs 2 destination + 2 purple; 4 pts; discard per destination card | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 special event 7: needs 2 purple + 3 green; 4 pts; discard per purple card | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 special event 8: needs 2 governance + 2 destination; 4 pts; discard per governance card | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| X9 special event 9: needs 3 events achieved; 5 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 6 destination cards: 7 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 2 of each colour: 9 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 15 cards: 6 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 2 pebble left: 6 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: more buildings than critters: 5 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 6 unique cards: 5 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 4 destination cards: 5 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 6 purple cards: 6 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 4 travelers: 5 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 1 of each colour: 5 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 4 resin left: 6 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 4 purple cards: 4 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 6 travelers: 7 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 5 green cards: 5 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 2 workers on journey: 6 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: more critters than buildings: 5 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: at most 2 green cards: 10 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 5 twigs left: 6 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 4 governance cards: 5 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 6 critters and 6 buildings: 6 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 3 basic events: 7 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 6 governance cards: 7 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 2 special events: 8 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 6 common cards: 5 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 1 of each good left: 7 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 10 point tokens: 5 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 2 basic + 1 special event: 8 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 6 cards of one non-green colour: 6 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 7 unique cards: 7 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 9 common cards: 7 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 7 travelers: 7 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Guest: 3 berries left: 6 pts | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Bat power: after each card, may move 1 Meadow card to a face-down private archive; play archive cards later as hand, Meadow or station cards; cannot be discarded | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | BOOK |
+| Cat power: your worker may share an occupied basic, forest or red card (rival ones too, open or not; open owner still gets a token); not rival shrine, pirate ship, cellar, renowned | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | BOOK |
+| Bee power: after a non-green card, discard 1 to activate one of your green cards; not in autumn, not renowned | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | BOOK |
+| Snail power: 7 unseen cards in a stack; after a rival plays a green card give them 1 of these to use its effect yourself (rival city values) | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | BOOK |
+| Forest place I: 4 twigs | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Forest place J: 2 twigs and 1 resin | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
+| Forest place K: copy any forest place | 1 | 1 | in: played in The Station Yard (game/src/railway.js) | LIST |
 | Ours: city cards, 5 kinds | 0 | 13 | ours: our own piece | OWN |
 | Ours: stations, 6 of 9 in play | 0 | 9 | ours: our own piece | OWN |
 | Ours: parcels, 4 open | 0 | 18 | ours: our own piece | OWN |
@@ -808,7 +808,7 @@
 | Ours: solo rival drives 1 station and delivers the dearest open parcel at each Prepare |  | ours: our own rule | rails-test.js: solo |
 | Ours: may be mixed with the other extra boxes |  | ours: our own rule | rails-test.js: 6 computer games with all boxes |
 
-### The misty wood box (2022, five switches, off by default: More Legends, Allotments of the Year, Tansy the Founder, Four More Powers (with The Jubilee); the spider rival has her own button on the title under More, solo, base box only): incomplete
+### The misty wood box (2022, five switches, off by default: More Legends, Allotments of the Year, Tansy the Founder, Four More Powers (with The Jubilee); the spider rival has her own button on the title under More, solo, with or without the other boxes): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -818,7 +818,7 @@
 | Player power cards | 4 | 4 | in: printed, in our words: content/x10.json, tested in morepow-test.js | PHOTO |
 | Critter figures (4 new kinds) | 26 | 0 | missing: not in the game: our workers have their own figures | BOOK |
 | Activity cards of the spider queen | 18 | 18 | in: printed, in our words: content/x10-spider.json, tested in spider-test.js | PHOTO |
-| Activity cards of the spider queen: the 2 for the river box | 2 | 0 | missing: read (content/x10-spider.json), not built: waits for the spider together with the other boxes | PHOTO |
+| Activity cards of the spider queen: the 2 for the river box | 2 | 2 | in: printed, in our words: content/x10-spider.json, tested in spiderbox-test.js | PHOTO |
 | Plot cards | 33 | 33 | in: printed, in our words: content/x10-spider.json, tested in spider-test.js | BOOK |
 | Plan cards | 13 | 13 | in: printed, in our words: content/x10-spider.json, tested in spider-test.js | BOOK |
 | Personality cards | 8 | 8 | in: printed, in our words: content/x10-spider.json, tested in spider-test.js | BOOK |
@@ -826,12 +826,12 @@
 | Her boards | 2 | 2 | in: drawn on the screen: her page, her figure, spiderlings, webs | BOOK |
 | Spider queen figure | 1 | 1 | in: drawn on the screen: her page, her figure, spiderlings, webs | BOOK |
 | Spider workers | 8 | 8 | in: drawn on the screen: her page, her figure, spiderlings, webs | BOOK |
-| 12-sided die | 1 | 0 | missing: only for her game with the railway box, waits for the spider together with the other boxes | BOOK |
+| 12-sided die | 1 | 1 | in: printed, in our words: content/x10-spider.json, tested in spiderbox-test.js | BOOK |
 | Season tokens (double-sided) | 2 | 2 | in: drawn on the screen: her page, her figure, spiderlings, webs | LIST |
 | Web tokens | 14 | 14 | in: drawn on the screen: her page, her figure, spiderlings, webs | LIST |
 | Function of each of the 8 new allotment cards | 8 | 8 | in: printed, in our words: content/x10.json, tested in mist-test.js | PHOTO |
 | Actions printed on each of the 20 activity cards | 18 | 18 | in: printed, in our words: content/x10-spider.json, tested in spider-test.js | PHOTO |
-| Actions printed on each of the 20 activity cards: the 2 for the river box | 2 | 0 | missing: read (content/x10-spider.json), not built: waits for the spider together with the other boxes | PHOTO |
+| Actions printed on each of the 20 activity cards: the 2 for the river box | 2 | 2 | in: printed, in our words: content/x10-spider.json, tested in spiderbox-test.js | PHOTO |
 | Cost, points and named home card of the 10 renowned cards and 5 founder cards | 15 | 15 | in: printed, in our words: content/x10.json, tested in mist-test.js | PHOTO |
 | X10 card 1: green building: free home for any green critter by occupied token; on play and production 1 berry + 1 per allotment in rival cities; those rivals draw 1 per allotment | 1 | 1 | in: printed, in our words: tested in mist-test.js | BOOK |
 | X10 card 2: tan building: free home for any tan critter; worker spot: use any rival-occupied place (not graveyard, shrine, cloister, pirate ship, renowned, events, journey); no city space | 1 | 1 | in: printed, in our words: tested in mist-test.js | BOOK |
@@ -918,12 +918,12 @@
 | Renowned cards (x3) | adds: 10 more; alone or mixed; deal 1 building + 1 critter; free only by discarding the named card (no other free play); playable into a full city; cannot be copied | in: printed | mist-test.js: setup: 1 legend building and 1 legend critter each |
 | Spring Prepare gives +1 worker | removes: with player powers none; remove one base special event (the book names the games event; ours: the two-of-each-colour one) | in: no spring worker with powers. The later complete rule book does not take out an event, so none is taken out | jubilee-test.js: off / on: no spring worker |
 | Solo opponent or 2 players | adds: new mode, for 1 person: the spider is an extra player; set up as for 2 players (3 forest places) | in: printed, in our words: content/x10-spider.json, tested in spider-test.js | spider-test.js |
-| Solo opponent or 2 players | adds: the same mode for 2 people against her (set up as for 3, her hand starts with 2, ties pick the target) | missing: not built: solo first |  |
-| (no base rule) | adds: setup: die and level 0-4 with its scoring card; her hand starts 1 card (2 with two people); 2 spider workers ready, 6 waiting | in: printed, in our words: content/x10-spider.json, tested in spider-test.js; the part for 2 people is not built | spider-test.js |
+| Solo opponent or 2 players | adds: the same mode for 2 people against her (set up as for 3, her hand starts with 2, ties pick the target) | in: two people on one screen, or one and a computer player: each plays alone, as printed (no plans, no plots) | spidertwo-test.js |
+| (no base rule) | adds: setup: die and level 0-4 with its scoring card; her hand starts 1 card (2 with two people); 2 spider workers ready, 6 waiting | in: printed, in our words: content/x10-spider.json, tested in spider-test.js, for 2 people in spidertwo-test.js | spider-test.js |
 | (no base rule) | adds: activity deck: drop 2 river cards without that box; 1 of 2 of 5 special winter cards kept, shuffled 7, the other on top or bottom as set-aside; deck of 8; later seasons wait | in: printed, in our words: content/x10-spider.json, tested in spider-test.js | spider-test.js |
 | Seat order | replaces: she starts; solo alternates | in: printed, in our words: content/x10-spider.json, tested in spider-test.js | spider-test.js |
 | Opponent rules | exception: she never gains or loses goods, cards or points by visiting, pays no costs, ignores all card text (duplicates allowed, no pairs); plays the jester into your city unless full or you have one, then discards it | in: printed, in our words: content/x10-spider.json, tested in spider-test.js | spider-test.js |
-| Giving to an opponent | exception: cards given: into her hand + 1 token each; goods: discard, she draws as many cards, no tokens; tokens: she takes them; with 2 people ties pick the target | in: printed, in our words: content/x10-spider.json, tested in spider-test.js; the part for 2 people is not built | spider-test.js |
+| Giving to an opponent | exception: cards given: into her hand + 1 token each; goods: discard, she draws as many cards, no tokens; tokens: she takes them; with 2 people ties pick the target | in: printed, in our words: content/x10-spider.json, tested in spider-test.js, for 2 people in spidertwo-test.js | spider-test.js |
 | Turn | adds: her turn: flip an activity card, take the season action left of the slash, else the right one, else as much of the default as she can | in: printed, in our words: content/x10-spider.json, tested in spider-test.js | spider-test.js |
 | (no base rule) | adds: limits: city full at 15, no card to discard, no worker, all spots blocked, one special event per season, no great work or keepsake possible | in: printed, in our words: content/x10-spider.json, tested in spider-test.js | spider-test.js |
 | (no base rule) | adds: actions: draw; discard top card for 1 token; play top of hand; die 1-8 picks a Meadow card (her own space: deck card); play+draw; play+discard; place herself on a Meadow card (not refilled until Prepare) | in: printed, in our words: content/x10-spider.json, tested in spider-test.js | spider-test.js |
@@ -937,11 +937,11 @@
 | Modules | combination: personalities; plans and plots are solo only, never both, no other boxes with them | in: printed, in our words: content/x10-spider.json, tested in spider-test.js; solo with the base box only | spider-test.js |
 | Plots | adds: new random plot at each of her Prepares (none in winter); seasonal ones bind all season, one-time ones may be foiled; the autumn one lasts to scoring; a foil is paid before other effects; copies of a place without web pay nothing | in: printed, in our words: content/x10-spider.json, tested in spider-test.js | spider-test.js |
 | Solo rival (old schemer) | combination: not combinable with her; other boxes set up for 2 (solo) or 3 players; no Spider power; she gets no power | in: printed, in our words: content/x10-spider.json, tested in spider-test.js; solo with the base box only | spider-test.js |
-| With river box | combination: river activity cards in; spring spider replaced by a frog she places on the best hidden river card (2 pearls) or best open one (1); her great work action: biggest affordable work paid with her pearls, reveals a keepsake for 1 pearl; one last work at end; scores works, keepsakes by level, 2 per pearl; the river copy building is a plain spot to her; her move-to-rival red building goes into your city | missing: not built: she plays with the base box only |  |
-| With mountain box | combination: remove the peaks find card that shows 3 cards anyone may play; she ignores weather; explores before she Prepares: map by tie-break, first find card with a spot or points; scores all her maps and finds; beasts that react to draws still work | missing: not built: she plays with the base box only |  |
-| With jubilee box | combination: 2 new + 2 base events, new ones at both ends; market tokens start in a random row on trade side; ribbon: her trophies count, a tie gives nobody the 6, second needs half the winner count (2 players normal); she always uses the market over the haven and moves a token; flower feast in the middle | missing: not built: she plays with the base box only |  |
-| With railway box | combination: 12-sided die (9-11 station cards, 12 best); she never visits basic places; only new or jubilee events; no golden tokens, ticket, reservation; guests she keeps up to level count; new cards score the purple bonus once; bonus action discards low guest and keeps high one; hotel visits give her 2 | missing: not built: she plays with the base box only |  |
-| With the river, mountain, renowned, fairground, schemer cards | combination: renowned: 1 random one into her hand at her summer and autumn Prepare, takes no space, a discarded one leaves the game; founder cards she plays become trophies only; gifts from the founder warrior: she draws per good, 1 token per card | missing: not built: she plays with the base box only |  |
+| With river box | combination: river activity cards in; spring spider replaced by a frog she places on the best hidden river card (2 pearls) or best open one (1); her great work action: biggest affordable work paid with her pearls, reveals a keepsake for 1 pearl; one last work at end; scores works, keepsakes by level, 2 per pearl; the river copy building is a plain spot to her; her move-to-rival red building goes into your city | in: printed, in our words: content/x10-spider.json, tested in spiderbox-test.js | spiderbox-test.js |
+| With mountain box | combination: remove the peaks find card that shows 3 cards anyone may play; she ignores weather; explores before she Prepares: map by tie-break, first find card with a spot or points; scores all her maps and finds; beasts that react to draws still work | in: printed, in our words: content/x10-spider.json, tested in spiderbox-test.js | spiderbox-test.js |
+| With jubilee box | combination: 2 new + 2 base events, new ones at both ends; market tokens start in a random row on trade side; ribbon: her trophies count, a tie gives nobody the 6, second needs half the winner count (2 players normal); she always uses the market over the haven and moves a token; flower feast in the middle | in: printed, in our words: content/x10-spider.json, tested in spiderbox-test.js | spiderbox-test.js |
+| With railway box | combination: 12-sided die (9-11 station cards, 12 best); she never visits basic places; only new or jubilee events; no golden tokens, ticket, reservation; guests she keeps up to level count; new cards score the purple bonus once; bonus action discards low guest and keeps high one; hotel visits give her 2 | in: printed, in our words: content/x10-spider.json, tested in spiderbox-test.js | spiderbox-test.js |
+| With the river, mountain, renowned, fairground, schemer cards | combination: renowned: 1 random one into her hand at her summer and autumn Prepare, takes no space, a discarded one leaves the game; founder cards she plays become trophies only; gifts from the founder warrior: she draws per good, 1 token per card | in: printed, in our words: content/x10-spider.json, tested in spiderbox-test.js | spiderbox-test.js |
 | Ours: set-up: fog on 2 places, 4 open wonders |  | ours: our own rule | fog-test.js: off by default; on |
 | Ours: a foggy place works as always; a candle for any 1 good gives 2 wisps and clears it |  | ours: our own rule | fog-test.js: a worker in the fog; fog on a forest place |
 | Ours: the candle may be left, then the fog stays |  | ours: our own rule | fog-test.js: the candle may be left |
