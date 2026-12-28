@@ -110,7 +110,7 @@ Names are under `games-src/`.
 | `facelift-3d` | 176.9 MB | asset-viewer and guard scripts, two notes | 2026-10-13 | ask the owner | large; 3D source models |
 | `anims` | 105.8 MB | Nightrun tools | 2026-10-22 | keep | source pictures |
 | `audio` | 531.5 MB | game builds, licences | 2026-11-07 | keep | source and licence proof |
-| `iron-meridian` | 30 KB | one old report | 2026-11-20 | delete or make private, soon | notes for a game never built; they quote its source, which the public repo must not |
+| `iron-meridian` | 30 KB | one old report | 2026-11-20 | delete or make private, soon | notes for a game never built; they say real names stand in them as references, which a public repo must not carry |
 | `kaiten` | 69.0 MB | kaiten-kitchen build | 2026-12-27 | keep | game source |
 | `sunglaze` | 11 KB | its journey files | 2026-12-27 | keep | game content |
 
