@@ -77,11 +77,12 @@ vec3 fmMirror(vec3 e){
 /* road: dry light asphalt. P in metres. The game's picture tells only where the painted lines are; grain, wear and wheel tracks are made here, each fades out before it can shimmer */
 { vec2 fmP=(cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz).xz,fmPx=dFdx(fmP),fmPy=dFdy(fmP); float px=max(length(fmPx),length(fmPy));
   vec3 c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b)),paint=smoothstep(.30,.50,hi); vec3 tar=mix(vec3(1.),c/max(hi,.02),.22)*.125; vec2 b=vec2(0.);
-  ${FILM_IF(2, `float big=fmTwo(fmP*.09+3.),mid=mix(.5,fmN(fmP*7.),smoothstep(.05,.015,px)); tar*=(.84+.32*big)*(.94+.12*mid);
+  ${FILM_IF(2, `float big=fmTwo(fmP*.09+3.),mid=mix(.5,fmN(fmP*7.),smoothstep(.05,.015,px)); tar*=(.84+.32*big)*(.97+.06*mid);
   #ifdef FILM_LANES
   { float du=dFdx(vMapUv.x),dv=dFdy(vMapUv.x),det=fmPx.x*fmPy.y-fmPx.y*fmPy.x,W=abs(det)/max(length(vec2(du*fmPy.y-dv*fmPx.y,dv*fmPx.x-du*fmPy.x)),1e-6);   // width of this road in metres
     if(W>6.&&W<45.){ float n=W<9.?2.:W<24.?4.:6.,q=abs((fract(vMapUv.x*n)-.5)*W/n)-.80,t=exp(-q*q*9.)*smoothstep(.5,.1,px); tar*=1.-t*(.11+.10*fmN(vec2(vMapUv.x*W*3.,vMapUv.y*2.))); } }   // two worn wheel tracks a lane
   #endif
+  float fw=smoothstep(.045,.014,px); if(fw>0.)tar*=1.+((fmN(fmP*21.)-.5)*.30+(fmN(fmP*37.+9.)-.5)*.22)*fw;   // coarser grain that still reads beside the car
   float f=smoothstep(.011,.004,px); if(f>0.){ float g=fmN(fmP*62.),h=fmN(fmP*97.+31.); tar*=1.+((g-.5)*.34+smoothstep(.74,.92,h)*.42-smoothstep(.26,.08,h)*.26)*f; ${FILM_IF(3, 'b=(vec2(fmN(fmP*62.+vec2(.35,0.)),fmN(fmP*62.+vec2(0.,.35)))-g)*.55*f;')} }`)}
   diffuseColor.rgb=mix(tar,c*.84,paint); roughnessFactor=${FILM_IF(4, 'mix(.93,.62,paint)', '.6')}; metalnessFactor=0.;
   normal=normalize(mix(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz,.95)+(viewMatrix*vec4(b.x,0.,b.y,0.)).xyz);   // pieces of road lie at slightly different angles: mostly lit as one
@@ -96,7 +97,7 @@ vec3 fmMirror(vec3 e){
     roughnessFactor=min(roughnessFactor,fmUp.y>.9?.62:.40);
   #endif
   ${FILM_IF(7, `#if defined( DOUBLE_SIDED ) && NUM_DIR_LIGHTS > 0
-    totalEmissiveRadiance+=diffuseColor.rgb*directionalLights[0].color*(.15*max(-dot(normal,directionalLights[0].direction),0.));   // leaves, flags, awnings: sun from behind comes through in their own colour
+    totalEmissiveRadiance+=diffuseColor.rgb*directionalLights[0].color*(.24*max(-dot(normal,directionalLights[0].direction),0.));   // leaves, flags, awnings: sun from behind comes through in their own colour
   #endif`)}
   if(fmLaid!=vec3(0.)){ vec3 fmS=normalize(cross(vec3(0.,1.,0.),fmUp)+vec3(1e-5,0.,0.)); normal=normalize(normal+(viewMatrix*vec4(fmS*(fmLaid.x*.09+fmLaid.y)+vec3(0.,fmLaid.z,0.),0.)).xyz); roughnessFactor=min(roughnessFactor,.30); }
 }
@@ -195,8 +196,8 @@ FX.uniforms.uExp = { value: .82 };
 setTimeout(() => FILM.warm([FILM_FAR.down, FILM_FAR.mix], FILM_FAR.rt[0]), 0);
 composer.passes[composer.passes.indexOf(SCRUB)] = FILM_FAR; GFX_GRADE.enabled = false; composer.passes[composer.passes.length - 1].enabled = false; RZ.w = 0; resize();
 composer.render = (f => function () { FILM_apply(); return f.apply(this, arguments); })(composer.render);
-/* a computer draws at the window's real points (pixel ratio 1.25 and more included): the speed control there lowers distance and shadows, never the size of the picture; edges stay smoothed down to its last step but one */
+/* a computer draws at the window's real points (pixel ratio 1.25 and more included): edges stay smoothed down to its last step but one */
 if (matchMedia('(pointer:fine)').matches) {
-  window.__BUD = 5.2e6; GOV_S.length = 1; GOV.s = 1; DRES.s = 1;
+  window.__BUD = 5.2e6;   // the rest of it: 60-frames.js
   applyQuality = (f => function () { const r = f.apply(this, arguments), n = LK_lvl() === 'min' ? 0 : 4; for (const t of [composer.renderTarget1, composer.renderTarget2]) if (t.samples !== n) { t.samples = n; t.dispose(); } return r; })(applyQuality); applyQuality();
 }

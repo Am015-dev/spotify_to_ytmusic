@@ -1,7 +1,7 @@
 /* The table (global SceneTable): the model train on the shelf at night. The set, the lamp light and every figure are path traced pictures (film/bake/play.py);
    this file only knows where things stand and lays the pictures on top of each other. Plain 2D canvas. At rest nothing is drawn: LOOP calls draw() only when something moved. */
 const SceneTable = host => {
-  const FLOOR = .53, ROOF = 2.22, SX = [-1.02, -.3, .42, -.66, .06, .95], EX = [.3, 1.0, .65, .12, 1.25, .85], LOOT = .8, SIZE = .87, KINDS = ['bag', 'cherry', 'tin'], WORTH = { bag: '250+', cherry: '500', tin: '1000' };
+  const FLOOR = .53, ROOF = 2.22, SX = [-1.02, -.3, .42, -.66, .06, .95], EX = [.3, 1.0, .65, .12, 1.25, .85], RX = [-.4, .32, -1.1, .95, -.02, -.75], LOOT = .8, SIZE = .87, KINDS = ['bag', 'cherry', 'tin'], WORTH = { bag: '250+', cherry: '500', tin: '1000' };
   const clamp = v => Math.max(0, Math.min(1, v)), mix = (a, b, u) => a + (b - a) * u, ease = u => u * u * (3 - 2 * u), out = u => 1 - Math.pow(1 - u, 3), mix3 = (a, b, u) => a.map((v, i) => mix(v, b[i], u));
   const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d'), veil = document.createElement('canvas'), vx = veil.getContext('2d'); canvas.className = 'stage'; canvas.setAttribute('aria-hidden', 'true'); host.prepend(canvas);
   let V = null, box = [0, 0], W = 0, H = 0, dpr = 1, A = null, F = null, I = {}, kind = '', view = { s: 1, x: 0, y: 0 }, figs = [], cat = null, toks = {}, slot = {}, fx = [], nowB = -1, lamp = null, glow = 0, draws = 0, dead = false, wake, gen = 0; const ready = new Promise(r => { wake = r; });
@@ -25,7 +25,7 @@ const SceneTable = host => {
   /* ---- places ---- */
   const key = (c, up) => c * 2 + (up ? 1 : 0), base = c => [A.C[c][0] + (c ? 0 : .72), A.C[c][1], A.C[c][2]];
   function seatOf(id, k) { const m = slot[id]; if (m && m.k === k) return m.s; const used = Object.keys(slot).filter(j => j !== String(id) && slot[j].k === k).map(j => slot[j].s); let s = 0; while (used.includes(s) && s < 5) s++; slot[id] = { k, s }; return s; }
-  function spot(c, up, s) { const o = A.C[c]; return [o[0] + (c ? SX : EX)[s], o[1] + (up ? ROOF : FLOOR), o[2] + (s < 3 && (c || s < 2) ? .33 : -.12)]; }
+  function spot(c, up, s) { const o = A.C[c]; return [o[0] + (c ? up ? RX : SX : EX)[s], o[1] + (up ? ROOF : FLOOR), o[2] + (s < 3 && (c || s < 2) ? .33 : -.12)]; }
   const home = i => { const b = i === 'cat' ? { car: V.insp, roof: false } : V.b[i]; return spot(b.car, b.roof, seatOf(i, key(b.car, b.roof))); };
   const carOf = p => A.C.reduce((a, c, i) => { const d = Math.hypot(c[0] + (i ? 0 : .72) - p[0], (c[1] + 1.2 - p[1]) * 1.1); return d < a[0] ? [d, i] : a; }, [1e9, 0])[1];
   function lay() {   // the loot of every place, side by side at the front edge, one kind after the other
