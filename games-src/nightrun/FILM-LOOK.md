@@ -32,3 +32,15 @@ Border: `ACTORS.has(type)` is true for every type that has a model. (JOIN, 28 De
 - Street levels keep their look; no visible jump of colour between flight and street.
 - Credits page: "Motion code: cab-9-chase, Ez Jones, MIT" plus licence text.
 - Finished = build passes with the new look as default, played from the title through one whole flight and a boss on phone and laptop, film under 4 MB, report of 10 lines in `proof/film/JOIN-REPORT.md`. NOT published by the worker: the coordinator looks first and publishes.
+
+# More workers (owner, 28 Dec 12:46: "Use multiple workers for nightrun")
+JOIN and FLEET go on. New, each with its own files so that nobody waits:
+| Worker | Owns | Deliverable |
+|---|---|---|
+| BOSS-A | `film/actor-boss-a.js`, `proof/film/boss-a*` | bosses `tresor-wart`, `sek-adler`, `bruecken-waechter`, `flusskrake`, `schranken-wart` |
+| BOSS-B | `film/actor-boss-b.js`, `proof/film/boss-b*` | bosses `zentral-ice`, `messe-waechter`, `kronos`, `hoplite`, `talos` |
+| ATHENS | `film/city-athens.js`, `proof/film/athens*` | the mood for Athina: rock with temple, white cube houses, harbour, warm night; `CITY.mood('athens')` |
+| SHIPS | `film/actor-ships.js`, `film/actor-weapons.js`, `proof/film/ships*` | the other player ships of the hangar, every weapon's shots, pick-ups, dash and EMP |
+| STREET | `film/street*.js`, `proof/film/street*` | the street levels: real 3D street behind and before the owner's figures, same rain, lamps and neon as the flight |
+FLEET builds the ENEMIES only; bosses belong to BOSS-A and BOSS-B. FLEET owns the renderer (`actor-fleet.js`), JOIN owns `city*.js`, `parts/render/film.js`, `parts/build.py`: whoever needs a line there asks for it in his report or adds ONE small hook line and says so in the commit.
+Same names, sizes and `ACTORS.has('boss-<name>')` as in `FLEET.md` and `parts/render/film.js`. All of "Must hold" above counts for everybody.
