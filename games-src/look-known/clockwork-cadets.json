@@ -1,0 +1,13 @@
+{
+"phone": {
+"look": [],
+"axe": [],
+"axe_pages": [
+"cc-pick-phone.json",
+"cc-slot-phone.json",
+"cc-start-phone.json",
+"cc-title-phone.json",
+"menu-phone.json"
+]
+}
+}

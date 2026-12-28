@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "clockwork-cadets",
+  "title": "New on the shelf: Clockwork Cadets",
+  "items": [
+   "Four cadets steer wind-up suits with six slots against hordes of tin beetles. You play together with computer partners.",
+   "A first game in 4 stages: one card, stack it, fight the beetles, then the first mission.",
+   "The Tin King: ten missions on one road, each with its easier version."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "whisperwood",
   "title": "New on the shelf: Whisperwood",
   "items": [

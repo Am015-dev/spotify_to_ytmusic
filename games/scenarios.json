@@ -81,6 +81,48 @@
    "mut": 0
   }
  ],
+ "clockwork-cadets": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "cc-title",
+   "name": "Title",
+   "ask": "Do you know how to start?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "cc-start",
+   "name": "Where I start",
+   "ask": "Can you see where to stand?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "cc-pick",
+   "name": "My pick",
+   "ask": "Do you know what to take?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "cc-slot",
+   "name": "Slot a card",
+   "ask": "Do you know where the card goes?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  }
+ ],
  "crown-city-smash": [
   {
    "id": "menu",
