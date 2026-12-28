@@ -23,8 +23,9 @@
     composer.render = (f => function () { const A = composer.renderTarget1, B = composer.renderTarget2, two = typeof SP_S !== 'undefined' && SP_S.on; if (bloom.enabled && !big) bloom.setSize(B.width, B.height);
       if (A.depthBuffer === !two) { A.depthBuffer = A.stencilBuffer = two; if (!two && A.depthTexture) { A.depthTexture.dispose(); A.depthTexture = null; } A.dispose(); } return f.apply(this, arguments); })(composer.render); }
   if (STRONG) resize();
+  if (PHONE) { const st = document.createElement('style'); st.textContent = 'html body.touch #touch#touch :is(#tB,#tN,#tD){font-size:13px!important;letter-spacing:0!important}'; document.head.appendChild(st); }   // BOOST and BRAKE stood over the edge of their circles
   if (want > 0) {
-    const F = FILM.frames = { k: clamp(want, .5, 1), now: 1, least: () => Math.min(1, (PHONE ? 1.25 : .6) / renderer.getPixelRatio()) }, PT = new Float32Array([1]), src = { value: new THREE.Vector2(1, 1) }, amt = { value: 0 };
+    const F = FILM.frames = { k: clamp(want, .5, 1), now: 1, least: () => Math.min(1, (PHONE ? 1.25 : .6) / renderer.getPixelRatio()) }, PT = new Float32Array([1]), src = { value: new THREE.Vector2(1, 1) }, amt = { value: PHONE ? 2 : 0 };
     /* drops of light are sized in points of the picture: they shrink with it */
     THREE.ShaderLib.points.uniforms.uFrK = { value: PT };
     THREE.ShaderLib.points.vertexShader = THREE.ShaderLib.points.vertexShader.replace('void main() {', 'uniform float uFrK[1];\nvoid main() {').replace('gl_PointSize = size;', 'gl_PointSize = size * uFrK[0];');
@@ -38,15 +39,21 @@
     vec4 r=vec4(frT(vec2(b.x,a.y)),1.)*w.x*w0.y+vec4(frT(vec2(a.x,b.y)),1.)*w0.x*w.y+vec4(frT(b),1.)*w.x*w.y+vec4(frT(vec2(d.x,b.y)),1.)*w3.x*w.y+vec4(frT(vec2(b.x,d.y)),1.)*w.x*w3.y;
     vec3 A=frT(c*px),B=frT((c+vec2(1.,0.))*px),C=frT((c+vec2(0.,1.))*px),D=frT((c+1.)*px),lo=min(min(A,B),min(C,D)),hi=max(max(A,B),max(C,D)),o=r.rgb/r.a;
     o=clamp(o+(o-(A+B+C+D)*.25)*.35,lo,hi);return o/max(1.-max(o.r,max(o.g,o.b)),1e-3);}
-  void main(){`).replace(probe, 'col/=float(TAPS);}\n    { float fk=uFrA*(1.-smoothstep(.0004,.006,k*length(d)));if(fk>0.)col=max(col+(frUp(vUv)-texture2D(tDiffuse,vUv).rgb)*fk,0.); }');
+${PHONE ? `  /* phone at full size: two samples a point leave fine steps where bright meets dark. Along the edge (never across it) the picture is taken again, half a point to both sides; surfaces without an edge stay as they are */
+  float frL(vec3 c){return sqrt(dot(c,vec3(.3,.59,.11)));}
+  vec3 frAA(vec2 uv){vec2 px=1./uFrS;vec3 m=frT(uv);float M=frL(m),a=frL(frT(uv+px*vec2(-.5,-.5))),b=frL(frT(uv+px*vec2(.5,-.5))),c=frL(frT(uv+px*vec2(-.5,.5))),d=frL(frT(uv+px*.5)),lo=min(M,min(min(a,b),min(c,d))),hi=max(M,max(max(a,b),max(c,d)));
+    if(hi-lo<max(.03,hi*.09))return m/max(1.-max(m.r,max(m.g,m.b)),1e-3);
+    vec2 t=vec2((c+d)-(a+b),(a+c)-(b+d));t=clamp(t/(min(abs(t.x),abs(t.y))+max((a+b+c+d)*.03,.008)),-6.,6.)*px;
+    vec3 A=.5*(frT(uv+t*(1./3.-.5))+frT(uv+t*(2./3.-.5))),B=A*.5+.25*(frT(uv-t*.5)+frT(uv+t*.5));float l=frL(B);if(l<lo||l>hi)B=A;return B/max(1.-max(B.r,max(B.g,B.b)),1e-3);}
+` : ''}  void main(){`).replace(probe, `col/=float(TAPS);}\n    { float fk=uFrA*(1.-smoothstep(.0004,.006,k*length(d)));if(fk>0.)col=max(col+(${PHONE ? '(uFrA>1.5?frAA(vUv):frUp(vUv))' : 'frUp(vUv)'}-texture2D(tDiffuse,vUv).rgb)*${PHONE ? 'min(fk,1.)' : 'fk'},0.); }`);
     m.needsUpdate = true;
-    const size = k => { const pr = renderer.getPixelRatio(); composer._pixelRatio = pr * k; composer.setSize(innerWidth, innerHeight); bloom.resolution.set(innerWidth * pr * k / 2, innerHeight * pr * k / 2); SPRSCALE.value = innerHeight * pr * k * .5 / Math.tan(THREE.MathUtils.degToRad(34)); PT[0] = k; F.now = k; amt.value = k < .999 ? 1 : 0; src.value.set(Math.floor(composer.renderTarget1.width), Math.floor(composer.renderTarget1.height)); };
+    const size = k => { const pr = renderer.getPixelRatio(); composer._pixelRatio = pr * k; composer.setSize(innerWidth, innerHeight); bloom.resolution.set(innerWidth * pr * k / 2, innerHeight * pr * k / 2); SPRSCALE.value = innerHeight * pr * k * .5 / Math.tan(THREE.MathUtils.degToRad(34)); PT[0] = k; F.now = k; amt.value = k < .999 ? 1 : PHONE ? 2 : 0; src.value.set(Math.floor(composer.renderTarget1.width), Math.floor(composer.renderTarget1.height)); };
     /* never under .6 points for a point of the page, on a phone 1.25 */
     const goal = () => (typeof SP_S !== 'undefined' && SP_S.on) || !(state === 'roam' || state === 'race' || state === 'countdown') ? 1 : Math.min(1, Math.max(F.k, q !== null ? 0 : F.least()));
     /* the game compares sizes before it renews its buffers: show it the ones it knows, then put ours back only if it renewed them */
     resize = (f => function () { const k = F.now, re = RZ.re; if (k !== 1) composer._pixelRatio = renderer.getPixelRatio(); const r = f.apply(this, arguments);
       if (k !== 1) { if (RZ.re !== re) size(k); else { composer._pixelRatio = renderer.getPixelRatio() * k; SPRSCALE.value *= k; } } return r; })(resize);
-    composer.render = (f => function () { const k = goal(); if (k !== F.now) size(k); return f.apply(this, arguments); })(composer.render);
+    composer.render = (f => function () { const k = goal(); if (k !== F.now || src.value.x < 2 || PHONE && src.value.x !== Math.floor(composer.renderTarget1.width)) size(k); return f.apply(this, arguments); })(composer.render);
   }
 }
 /* SAVE: what is given up when it is slow, in this order; every step only changes a number, no program is built, no stop
