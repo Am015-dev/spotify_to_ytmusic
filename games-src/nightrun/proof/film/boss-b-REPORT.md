@@ -1,0 +1,11 @@
+# BOSS-B: zentral-ice, messe-waechter, kronos, hoplite, talos by code (28 Dec)
+1. **Built:** all five in `film/actor-boss-b.js`, drawn over the pixels of the owner's pictures; the game picks them up by itself. Sheets (owner's picture, large, laptop, phone, outline): `boss-b-zentral-ice.jpg`, `boss-b-messe-waechter.jpg`, `boss-b-kronos.jpg`, `boss-b-hoplite.jpg`, `boss-b-talos.jpg`.
+2. **In the running game** (scratch build, not published): the same names with `-game.jpg`; top = laptop and phone, bottom row = phase 2, phase 3 and three moments of the end.
+3. **Moving:** ice and heart; camera head, gun, arm and hand; eight claws and the clock ring; spear, shield and skirt; arms and head. Before a shot only the lamps flare: there are no attack poses like the owner's attack sheets.
+4. **Damage, three states:** whole; at phase 2 the top middle breaks off; at phase 3 the left middle (the game's own plate places), with burning holes below. Hoplite loses his helmet, then the spear point and a shield plate. The phases and the end were set by the test, not played to.
+5. **Hits and shield:** hit circle, shield ring, shield cores and all timing stay the game's; no game file was edited.
+6. **Pink:** no paint or lamp near the shot pink; the owner's magenta lines are violet here, hoplite's visor is red-orange. `node film/actor-boss-b-check.js`: 368 of 368 (also plate places, whole models, size).
+7. **Triangles, full screen plus boss:** 156,000 to 180,000 (actor report: 237,000), 38 to 39 draw calls. Boss alone 6,300 to 18,000, twice that with its dark edge.
+8. **Time, measured in software only:** 128 to 179 ms a picture at 1280x720 with a boss; one later run with zentral-ice, three jobs at once, 390 ms. Building a model takes 45 to 160 ms once; the game does that between fights. Not measured on a graphics card or a phone.
+9. **Phone:** the game itself replaces hoplite by zentral-ice and talos by kronos in portrait, so those two are seen on the laptop only. Messe-waechter is small on both, as his sprite is.
+10. **For the coordinator:** talos looks to the right, away from the player, as in the owner's picture. The painted boss explosion plays up to about a second after the model has broken up; moving it forward is a line in JOIN's files.
