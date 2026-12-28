@@ -1,6 +1,26 @@
 [
  {
   "date": "2026-12-27",
+  "game": "wickdeep",
+  "title": "Learn it in three stages",
+  "items": [
+   "Ghouls, elite monks and two bosses now hit as the printed cards say",
+   "The road maps are still our own; we are redrawing them from the printed ones",
+   "All 25 road maps are the printed ones now, with walls and doors between the rooms",
+   "Moving traps, the current, fallen doorways and other map rules are in",
+   "Our own two heroes and old adventures are out; an old campaign is kept aside",
+   "The Hint button names one useful step: the next door, chest, card or space",
+   "No more waiting in an empty room",
+   "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
+   "The plans of all 25 adventures match the printed book",
+   "The boxes page says which two extra adventures are not public",
+   "The first fights now show three stages: move and attack, act first, two heroes.",
+   "Rooms, heroes and foes are in 3D, on the phone and the laptop."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "twin-thrones",
   "title": "Learn it in four stages",
   "items": [
@@ -390,24 +410,6 @@
    "Choices show their full text, and name tags say what each number means.",
    "The city is a 3D model now, with your monster in the middle. Weak devices keep the drawn city.",
    "The curse no longer covers the card you are buying."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wickdeep",
-  "title": "All floor plans compared",
-  "items": [
-   "Ghouls, elite monks and two bosses now hit as the printed cards say",
-   "The road maps are still our own; we are redrawing them from the printed ones",
-   "All 25 road maps are the printed ones now, with walls and doors between the rooms",
-   "Moving traps, the current, fallen doorways and other map rules are in",
-   "Our own two heroes and old adventures are out; an old campaign is kept aside",
-   "The Hint button names one useful step: the next door, chest, card or space",
-   "No more waiting in an empty room",
-   "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
-   "The plans of all 25 adventures match the printed book",
-   "The boxes page says which two extra adventures are not public"
   ],
   "check": ""
  },
