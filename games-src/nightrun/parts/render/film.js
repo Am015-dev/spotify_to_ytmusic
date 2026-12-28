@@ -10,7 +10,7 @@ const FILMV=window.FILMV=(()=>{
   const MOOD={get(di){const n=['bank','ufer','docks','messe','athens'][di];return CITY.MOODS[n]?n:null;}};   // by district; a place without a mood keeps its painted picture
   const PLAIN=/^(gtank|gturret|gwalker|efdrone|fk-crawler|fk-bait|minelayer|ebomber|bomber|ecarrier|carrier|shielder|healer)$/;   // coordinator, 28 Dec: plainer than the owner's picture, so the sprite stays until the model says rich: 1 in MODELS.TYPES
   const ACT=+(Q.get('act')||(AVE?1:0)),WARM=+(Q.get('warm')||0);   // round 2 (movement) and the warm ship: off until the owner has seen proof/film/grey-2.mp4 and warm.jpg
-  const F={grey:Q.get('grey')==='1',act:ACT,no:0,t0:0,on:false,C:null,A:null,q:0,why:'',rows:[],hits:[],n:0,last:-1,dts:[],mem};
+  const F={grey:Q.get('grey')==='1',act:ACT,no:0,t0:0,on:false,C:null,A:null,q:0,why:'',rows:[],hits:[],eb:[],hq:0,gz:null,hurt:-9,side:[0,-1],n:0,last:-1,dts:[],mem};
   const K=new WeakMap();let c=null,gl=null,port=false,tall=false,lost=0,U=1,booting=0;
   /* ---- brakes for the graphics card (owner, 28 Dec: "on exit freezes machines even powerful ones"; proof/exit-REPORT.md) ----
      size: a new size waits until it has stood still for 200 ms (leaving full screen sends many; each used to throw away and build 226 MB); never more points than CAP; behind the menus the small MENU size.
@@ -65,7 +65,11 @@ const FILMV=window.FILMV=(()=>{
   const paint=(x,p,t)=>{const o=ctx;ctx=x;try{if(p.t==='pw')PW.coin(p.k,16);else pkPaint(p,t);}finally{ctx=o;}};   // one pick-up picture of the owner on another canvas
   // ?sky=avenue: the field lies in the depth of the street, up = forward on every screen. at(): where a place of the game is seen (HUD units), pick(): where on the field a finger points
   F.up=()=>!!AVE&&F.live;F.at=(x,y)=>{const q=AVE.field(x,y);return port?[q[0]*H,q[1]*W]:[q[0]*W,q[1]*H];};F.pick=(u,v)=>AVE.game(u,v);
-  const draw=(t,sh)=>{if(t<F.last){F.hits=[];F.n=0;}F.last=t;const L=F.rows;L.length=0;if(F.cold.length&&!G.en.length&&!G.eb.length)F.A.warm([F.cold.shift()]);   // models are built one a picture, behind the title or between fights, not at first sight
+  NR.on('hurt',()=>{F.hq=1;});NR.on('graze',()=>{let d=1e9;for(const b of G.eb){const q=Math.hypot(b.x-P.x,b.y-P.y);if(q<d&&b.g){d=q;F.gz={x:b.x,y:b.y,vx:b.vx,vy:b.vy};}}});
+  // the edge of the screen on the side the shot came from glows red (Settings > Flash intensity)
+  let ed=null;const red=t=>{const a=t-F.hurt,k=a>=0&&a<.55?(1-a/.55)**1.5*(SET.flash===0?0:SET.flash===1?.6:1):0;if(!k&&!ed)return;if(!ed){ed=document.createElement('div');ed.id='hitEdge';ed.style.cssText='position:absolute;inset:0;pointer-events:none;opacity:0;z-index:2';frame.append(ed);}
+    if(k&&ed._t!==F.hurt){ed._t=F.hurt;const m=Math.max(Math.abs(F.side[0]),Math.abs(F.side[1]))||1;ed.style.background='radial-gradient(ellipse '+(Math.abs(F.side[0])>Math.abs(F.side[1])?'22% 75%':'75% 20%')+' at '+(50+50*F.side[0]/m)+'% '+(50+50*F.side[1]/m)+'%,#ff2a2ad0,#ff202070 50%,transparent)';}ed.style.opacity=k.toFixed(2);};
+  const draw=(t,sh)=>{if(t<F.last){F.hits=[];F.n=0;F.eb=[];F.hq=0;F.gz=null;F.hurt=-9;F.hp=P.hp;}F.last=t;const L=F.rows;L.length=0;if(F.cold.length&&!G.en.length&&!G.eb.length)F.A.warm([F.cold.shift()]);   // models are built one a picture, behind the title or between fights, not at first sight
    
     for(const e of G.en){const k=F.has(e);if(!k)continue;let m=K.get(e);if(!m)K.set(e,m={id:++F.n,hp:e.hp,t:-1,vx:0,x:e.x,u:t,ph:e.ph||1});
       if(t>m.u){m.vx=(e.x-m.x)/(t-m.u);m.x=e.x;m.u=t;}m.now=ACTORS.intent(e,m,t,P,e.type==='boss'&&BPL.k(e)>=1);
@@ -75,7 +79,11 @@ const FILMV=window.FILMV=(()=>{
       if(e.hp<m.hp&&e.flash>0&&t-m.t>.07){m.t=t;F.hits.push(push({kind:'hit',t,id:m.id,power:.3},e.x-e.r*.7,e.y+Math.sin(m.id*7+t*9)*e.r*.4,1,0));}m.hp=e.hp;}
     for(const h of F.hits)if(h.end&&h.a)L.push(...h.a);
     if(!G.dead&&F.ship())L.push(push({id:'me',kind:F.ship(),len:ACTORS.shipLen(shipDef().id,PURL.pl()*U),lead:lead()},P.x,P.y));
-    if(P.hp<F.hp&&!G.dead){F.hurt=t;F.hits.push(push({kind:'hit',act:1,t,id:'me',power:1.6},P.x+14,P.y+Math.sin(t*37)*12,-1,0));}F.hp=P.hp;   // my ship is hit: the same kind of row
+    // my ship is hit: a row at the place where the shot ended. own 1 = the hull took it, 2 = shield or grace took it (the shot still ends and is seen), 3 = a near miss. Shots that ended on me are found by comparing with the last picture
+    {const ends=!G.dead&&P.dashT<=0?F.eb.filter(b=>b.dead&&Math.hypot(b.x-P.x,b.y-P.y)<(b.r||5)+16):[],hull=(P.hp<F.hp||F.hq)&&!G.dead,me=(b,own)=>{const l=Math.hypot(b.vx,b.vy)||1;F.hits.push(push({kind:'hit',act:1,t,id:'me',power:own===1?1.6:.01,own},b.x,b.y,b.vx/l,b.vy/l));};
+      if(hull&&!ends.length)ends.push({x:P.x+8,y:P.y+Math.sin(t*37)*6,vx:-1,vy:0});ends.forEach((b,i)=>me(b,hull&&!i?1:2));if(F.gz&&!G.dead)me(F.gz,3);
+      if(hull){F.hurt=t;const l=Math.hypot(ends[0].vx,ends[0].vy)||1;F.side=[-ends[0].vy/l*(tall?1:0)-(tall?0:ends[0].vx/l),tall?ends[0].vx/l:-ends[0].vy/l];if(AVE&&!AVE.OLD)try{if(navigator.vibrate)navigator.vibrate(60);}catch(e){}}
+      F.hq=0;F.gz=null;F.eb=G.eb.slice();F.hp=P.hp;if(AVE&&!AVE.OLD)red(t);}
     if(!F.grey)ACTORS.arms({G,P,WP,WS,AX,SH,TP,PW,PURL,W,U,port,bolt:!!AVE},t,push,L,wall);   // film/actor-weapons.js: every own shot, blades, mines, fields, drones, pick-up stands, shield, dash, EMP
     for(let i=ART.fx.length-1;i>=0;i--){const q=ART.fx[i];if(/muzzle/.test(q.k)?F.ship():/hit/.test(q.k)&&G.en.some(e=>F.has(e)&&Math.hypot(e.x-q.x,e.y-q.y)<e.r+40))ART.fx.splice(i,1);}   // models have their own sparks; the painted ones are partly pink
     F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)if(F.act||!h.act)L.push(h);

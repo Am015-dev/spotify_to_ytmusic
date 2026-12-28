@@ -53,7 +53,7 @@ function near(s,P,t0,dur){const b=B(s),n=70;for(const o of G.ships.concat(G.rock
     const d0=Math.hypot(P[0].x-o.x,P[0].y-o.y),e=P[P.length-1],d1=Math.hypot(e.x-o.x,e.y-o.y);if(best>lim||best>Math.min(d0,d1)-4)continue;const dir=[(x[0]-o.x)/best,-(x[1]-o.y)/best],t=t0+dur*k0-60,pow=clamp(1.5-best/lim,.5,1);R.hits.push({id:s.id,t,dir,pow,near:1});if(isS)R.hits.push({id:o.id,t:t+70,dir:[-dir[0],-dir[1]],pow:pow*.8,near:1})}}
 function skip(){for(const id in R.fly)delete R.fly[id];R.dial=null;for(const a of R.shots)a.cut=1;R.shots.length=0;for(const h of R.hits)if(h.dead)over(h);R.hits=R.hits.filter(h=>!h.near&&!h.dead)}
 // ---- what the game tells: the same list three3d.js drains. true = done here
-X.act={R,bake,lean,weight,skip,fx(f,m){if(!V3.on||reduceMotion())return false;const now=performance.now();
+X.act={R,bake,lean,weight,skip,reset,fx(f,m){if(!V3.on||reduceMotion())return false;const now=performance.now();
   if(f.k==='move'&&m){const s=ship(f.id),F=R.fly[f.id];if(F&&F.path.length===f.path.length&&f.dur>200){F.lead+=now-(F.t0+F.lead);F.t0=now-F.lead;F.M.lead=F.lead/1000}else if(s&&f.dur>200)start(s,f.path,now,0,f.dur,f);else delete R.fly[f.id];return false}
   if(f.k==='shot'){R.aim={f,t:now};return true}
   if(R.aim&&R.aim.f.d===f.id&&['shield','hull','crit','boom','miss'].includes(f.k)&&!(f.k==='shield'&&f.n===0)){const p=R.aim.f,a=V3.ships[p.a];R.aim=null;const h={id:f.id,sh:0,hull:0,crit:0};// the result is known: everything it brought becomes ONE row
@@ -98,7 +98,7 @@ function shieldMat2(){return new THREE.ShaderMaterial({uniforms:{amp:{value:0},h
       #include <colorspace_fragment>
     }`})}
 // ---- the end: the hull comes apart into the parts FLEET names, else into four pieces cut from the model itself (same material, nothing to compile)
-function split(m){const mdl=m.userData.mdl,out=[];if(mdl.split){mdl.split().slice().forEach((o,k)=>{if(!o.children.length)return;const pv=o.position.clone(),h=new THREE.Group();h.userData.part=o;h.visible=false;V3.fxRoot.add(h);out.push({h,pv,k,o})});return out}
+function split(m){const mdl=m.userData.mdl,out=[];m.userData.spent=1;/* never whole again: a ship that lives needs a new model */if(mdl.split){mdl.split().slice().forEach((o,k)=>{if(!o.children.length)return;const pv=o.position.clone(),h=new THREE.Group();h.userData.part=o;h.visible=false;V3.fxRoot.add(h);out.push({h,pv,k,o})});return out}
   m.updateWorldMatrix(true,true);const inv=mdl.matrixWorld.clone().invert(),bx=new THREE.Box3();const T=[];
   mdl.traverse(o=>{if(!o.isMesh||o.isSprite||!o.geometry||!o.geometry.attributes.position||[].concat(o.material)[0].blending===THREE.AdditiveBlending)return;T.push([o,inv.clone().multiply(o.matrixWorld)])});for(const [o,M] of T){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bx.union(o.geometry.boundingBox.clone().applyMatrix4(M))}
   if(!T.length)return out;const L=bx.getSize(V(0,0,0)),C=bx.getCenter(V(0,0,0));const P=[0,1,2,3].map(()=>new THREE.Group()),p=V(0,0,0),tri=V(0,0,0);
@@ -107,6 +107,8 @@ function split(m){const mdl=m.userData.mdl,out=[];if(mdl.split){mdl.split().slic
     lists.forEach((l,k)=>{if(!l.length)return;const g2=new THREE.BufferGeometry();for(const a in G0.attributes)g2.setAttribute(a,G0.attributes[a]);g2.setIndex(l);const q2=new THREE.Mesh(g2,o.material);q2.matrixAutoUpdate=false;q2.matrix.copy(M);q2.castShadow=true;q2.frustumCulled=false;P[k].add(q2)})}
   const at0=[[.36,0],[-.05,-.32],[-.05,.32],[-.3,0]];P.forEach((o,k)=>{if(!o.children.length)return;const pv=V(C.x+at0[k][0]*L.x,C.y,C.z+at0[k][1]*L.z),h=new THREE.Group();o.position.copy(pv).multiplyScalar(-1);h.add(o);h.visible=false;V3.fxRoot.add(h);out.push({h,pv,k})});return out}
 function over(h){if(h.done)return;h.done=1;const m=V3.ships[h.id];if(m){m.visible=false;delete V3.anim[h.id]}for(const r of h.rest||[]){V3.fxRoot.remove(r.h);r.h.traverse(o=>{if(o.isMesh){const g=o.geometry;for(const a in g.attributes)delete g.attributes[a];/* shared with the living ships: only the own index goes */g.dispose()}})}h.rest=[]}
+// another battle (no id), or one ship gets a new model: its rows end here, or an old end would hide the new ship
+function reset(id){for(const h of R.hits)if(!id||h.id===id)over(h);R.hits=R.hits.filter(h=>id&&h.id!==id);if(id){delete R.fly[id];return}R.fly={};R.shots=[];R.burst=[];R.dial=R.aim=null}
 const BREAK=.62,END=2;
 // ---- drawing: one cloud of points (glow and smoke), one set of spark lines, one set of plates, two of bolts: five draws, whatever happens
 const NP=700,NL=300,NI=64,NB=24;
