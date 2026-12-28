@@ -1,0 +1,28 @@
+---
+name: film-look
+description: Use for any film-quality or advanced 3D look in our games (night, rain, neon, rust, glass, real light, weight in movement, sparks, great moments), before writing a brief, a prompt, a shader, a model by code or an animation. A wiki made from a complete reading of the owner's example (a path traced taxi chase, all by code) plus working browser code for movement and materials.
+---
+# Film look: the knowledge base (owner, 28 Dec: "look in more detail and make a full playbook and wiki of this so we can use this as knowledge")
+Example: github.com/ezjones/cab-9-chase (MIT, 2026 Ez Jones): 37.5 s of film, about 2,200 dense lines, no models, no textures, no engine. Every source file was read for this wiki on 28 Dec 2026 (some very long lines only in part).
+
+**Read only what your job needs:**
+| Your job | Page |
+|---|---|
+| Plan the work, talk with the owner, gates | `wiki/1-method.md` and `games-src/PROMPTS-FILM-LOOK.md` (the prompts word for word) |
+| Move things: weight, hits, chases, landing | `wiki/2-movement.md` + `code/motion.js` |
+| Build things by code: houses, vehicles, figures, clutter | `wiki/3-models.md` |
+| Surfaces: rust, wet road, windows, neon, screens | `wiki/4-materials.md` + `code/materials.glsl` |
+| Light, fog, mirrors, night mood | `wiki/5-light.md` |
+| Rain, sparks, bloom, film colours, camera, shake | `wiki/6-finish-and-camera.md` |
+| Bring it into a page: speed, phone, still board | `wiki/7-in-our-games.md` |
+| Check yourself before drawing; long renders | `wiki/8-checks.md` |
+| Where is what in the example | `wiki/9-index.md` |
+
+**The five rules that hold for every job**
+1. One picture first. Nothing else is built before the owner's yes.
+2. Everything is a function of time: same moment, same picture, always.
+3. One list for each hit: movement, sparks, light, sound and words read the same row.
+4. Dirt, layers and difference, never flat colours; and ONE hero that is warmer and sharper than the rest.
+5. It is a game: the camera stands still in play, spaces and numbers can be read at 402x724, nothing is drawn at rest, reduced motion gets stills, less than three flashes a second.
+Demo of the code: serve `code/` and open `demo.html` (wet street, neon, rooms, worn paint; `?n=` = pictures added up). `node code/motion.js` tests the movement part. If you use the code in a game, keep its first comment and add the credit line of `code/LICENSE-cab-9-chase` to the game's credits.
+Found something new? Add it to the page it belongs to, with date and number, instead of a new file.
