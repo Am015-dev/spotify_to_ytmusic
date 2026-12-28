@@ -2,8 +2,8 @@
 const FIRST = (() => {
   const E = CREngine, ST = [
     { name: 'Plan and grab', goal: 'Hold 2 pieces of loot', test: F => F.loot >= 2, show: F => `You hold ${F.loot} piece${F.loot === 1 ? '' : 's'} of loot, worth ${F.sum} crumbs.`, miss: 'Loot goes to whoever gets there first. More rounds are coming.' },
-    { name: 'Corks and tunnels', goal: 'Hit a rival with Pop or Shove', test: F => F.hits > 0, show: F => `You hit ${F.hits} time${F.hits === 1 ? '' : 's'}. At the table, ${F.lost} plan${F.lost === 1 ? '' : 's'} found nobody or nothing there.`, miss: 'Rivals moved away before your card ran. That is the joke of this game.' },
-    { name: 'The Inspector', goal: 'Take no ticket this round', test: F => !F.tix, show: F => F.tix ? `You took ${F.tix} ticket${F.tix === 1 ? '' : 's'}.` : 'You took no ticket.', miss: 'Tickets and corks fill your hand with cards you cannot lay.' },
+    { name: 'Corks and tunnels', goal: 'Hit a rival with Pop or Shove', tag: 'Hit a rival', test: F => F.hits > 0, show: F => `You hit ${F.hits} time${F.hits === 1 ? '' : 's'}. At the table, ${F.lost} plan${F.lost === 1 ? '' : 's'} found nobody or nothing there.`, miss: 'Rivals moved away before your card ran. That is the joke of this game.' },
+    { name: 'The Inspector', goal: 'Take no ticket this round', tag: 'Take no ticket', test: F => !F.tix, show: F => F.tix ? `You took ${F.tix} ticket${F.tix === 1 ? '' : 's'}.` : 'You took no ticket.', miss: 'Tickets and corks fill your hand with cards you cannot lay.' },
     { name: 'Two rounds on your own', goal: 'Most crumbs after round 5' }];
   const INTRO = [
     '<p>You are <b>Quickpaw</b> in red. Five rounds. <b>Most crumbs wins.</b></p><p>All raccoons lay plan cards on one pile. Then the pile runs, card by card. By then the train looks different.</p><p class="leg">' + ART.S.bag + '250 to 500' + ART.S.cherry + '500' + ART.S.tin + '1000</p>',
@@ -24,5 +24,5 @@ const FIRST = (() => {
     if (F.st === 2) return point('whistle', 'Whistle can send the Inspector to a rival.') || (q.sign === 'R' ? 'Reversed: the last player goes first now.' : '');
     return '';
   }
-  return { start() { GAME.start({ seats: 4, seed: 29, who: ['quickpaw', 'ledger', 'dimple', 'upshot'], level: 'easy', first: fresh(0), fix: { expert: false, cars: ['mail', 'fruit', 'tea', 'parlour'], rounds: ['s-bridge', 's-tunnels', 's-inspector', 's-tin', 'e-tip'] } }); }, round, see, turn, tag: F => F.st > 2 ? null : [`Stage ${F.st + 1} of 4, goal:`, ST[F.st].goal] };
+  return { start() { GAME.start({ seats: 4, seed: 29, who: ['quickpaw', 'ledger', 'dimple', 'upshot'], level: 'easy', first: fresh(0), fix: { expert: false, cars: ['mail', 'fruit', 'tea', 'parlour'], rounds: ['s-bridge', 's-tunnels', 's-inspector', 's-tin', 'e-tip'] } }); }, round, see, turn, tag: F => F.st > 2 ? null : [`Stage ${F.st + 1} of 4, goal:`, ST[F.st].tag || ST[F.st].goal] };
 })();

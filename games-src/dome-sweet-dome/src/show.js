@@ -1,9 +1,10 @@
 // show.js: what is on the table (DSDShow). `shown` follows the events one by one, never the engine's final state. All calls to the 3D table are here.
 window.DSDShow = (function () { 'use strict';
-var E = DSDEngine, K = E.K, W = DSDWords, $ = function (s) { return document.querySelector(s); }, S = null, shown = null, L = null, fast = false, hurry = false, wake = [], mine = {}, tags = [], busy = false;
+var E = DSDEngine, K = E.K, W = DSDWords, $ = function (s) { return document.querySelector(s); }, S = null, shown = null, L = null, fast = false, hurry = false, wake = [], mine = {}, born = 0, tags = [], busy = false;
 var three = function () { return window.DSDStage && DSDStage.on ? DSDStage : null; };
 function wait(ms) { if (fast || hurry) return Promise.resolve(); return new Promise(function (ok) { var t = setTimeout(end, ms * (S.first && S.first.stage < 4 ? 1.5 : 1) / S.speed); function end() { clearTimeout(t); wake.splice(wake.indexOf(end), 1); ok(); } wake.push(end); }); }
-function rush() { if (!busy) return; hurry = true; wake.slice().forEach(function (f) { f(); }); }
+function rush() { if (!busy || performance.now() - born < 120) return; // the tap that gave the answer is not a tap to hurry
+  hurry = true; wake.slice().forEach(function (f) { f(); }); }
 function seen(p) { return p && !fast ? Promise.race([p, new Promise(function (ok) { wake.push(ok); setTimeout(ok, 2600); })]) : Promise.resolve(); } // a 3D move never holds the game up
 var art = window.DSD_TOYS || null;
 function pic(id, cls) { var c = art && art[id]; return c ? '<span class="pic ' + (cls || '') + '" style="background-position:' + (c[0] * 100 / 9) + '% ' + (c[1] * 100 / (art._rows - 1)) + '%"></span>' : '<span class="pic none ' + (cls || '') + '"></span>'; }
@@ -107,7 +108,7 @@ async function flip(e) {
   await wait(k.id === 'shift' ? (known ? 260 : 900) : known ? 760 : 1900); S.met[e.id] = 1; if (big) { card(e.id); await wait(known ? 140 : 240); } var t = three(), m = k.kind === 'helper' ? 'mad' : MOOD[e.id]; if (m === 'mad') DSDSound.play('bad'); if (t && m && !hurry && !fast) { var q = t.play({ k: 'mood', m: m }); if (!known) await seen(q); }
 }
 async function play(list, hook) {
-  if (!list.length) return; busy = true; hurry = false; var open = false;
+  if (!list.length) return; busy = true; born = performance.now(); hurry = false; var open = false;
   for (var i = 0; i < list.length; i++) { var e = list[i];
     if (e.e === 'flip' || e.e === 'end') { if (open) { open = false; await rivalsMove(); await wait(shown.card === 'shift' ? 800 : 380); } if (e.e === 'flip' && S.turn && !hurry && !fast && mine.people && !mine.built) { say(W.after(shown.card, mine, S.turn)); await wait(520); } if (hook) { hurry = hurry && !(hook.stops && hook.stops(e)); await hook(e, i); } }
     if (e.e === 'flip') { apply(e); await flip(e); continue; }
