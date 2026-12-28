@@ -59,3 +59,9 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 54, 55 | overdrive-alive: part 1 drive (slide, smoke, marks, camera, rivals), part 2 picture (washed out, faults of FINISH-REPORT 5) | running | proof/alive/ about 23:58 |
 | 56 | nightrun-shots: owner 23:35 "Bullets make no sense they are everywhere"; straight lines from a seen shooter, truth, order (`?shots=2`) | running | proof/flight-shots about 00:10 |
 | 57 | overdrive-cull: owner 23:33 "Very bad rendering": road, ground, houses missing on the iPhone; repeated here, module off since 23:39, page renewed | running | cause about 00:05 |
+| 58 | nightrun-weapons: owner 23:37 "Weapons and upgrade not doing anything"; first a measured table, then each one seen | running | TABLE.md about 00:08 |
+| 48 | seen 23:43 as an iPhone: on the phone the story text and GO RIGHT lie over the hero (head behind the text), the full-screen note covers the buttons for 14 s and more; the picture ends at 600 of 874 | tell part 1 at the hand-over, else a small job | - |
+| 53 | seen 23:43: steps 1 to 3 very good on the phone; on the test page with `&shot=1`, link given to the owner without a score | judge number about 00:10 | - |
+| 50 | foot action part 3: NOT PASSED (average 4.7), stopped by the loop rule 23:46; next way: camera swings to the side at a blow, recorded blows | ready as part 6 when 48 has ended | Opus |
+| 59 | foot part 5: big foes in the look of G1 | running | proof/foot-shot/big.jpg about 00:20 |
+| 60 | full-screen note covered the buttons on foot (iPhone) | done 23:57, seen | - |

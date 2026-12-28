@@ -76,7 +76,7 @@ vec3 fmMirror(vec3 e){
 #if defined( STANDARD ) && defined( FILM_ROAD )
 /* road: dry light asphalt. P in metres. The game's picture tells only where the painted lines are; grain, wear and wheel tracks are made here, each fades out before it can shimmer */
 { vec2 fmP=(cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz).xz,fmPx=dFdx(fmP),fmPy=dFdy(fmP); float px=max(length(fmPx),length(fmPy));
-  vec3 c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b)),paint=smoothstep(.30,.50,hi); vec3 tar=mix(vec3(1.),c/max(hi,.02),.22)*.125; vec2 b=vec2(0.);
+  vec3 c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b)),paint=smoothstep(.30,.50,hi); vec3 tar=mix(vec3(1.),c/max(hi,.02),.22)*vec3(.094,.102,.120); vec2 b=vec2(0.);
   ${FILM_IF(2, `float big=fmTwo(fmP*.09+3.),mid=mix(.5,fmN(fmP*7.),smoothstep(.05,.015,px)); tar*=(.84+.32*big)*(.97+.06*mid);
   #ifdef FILM_LANES
   { float du=dFdx(vMapUv.x),dv=dFdy(vMapUv.x),det=fmPx.x*fmPy.y-fmPx.y*fmPy.x,W=abs(det)/max(length(vec2(du*fmPy.y-dv*fmPx.y,dv*fmPx.x-du*fmPy.x)),1e-6);   // width of this road in metres
@@ -129,11 +129,11 @@ loadTrack = (f => function () { const r = f.apply(this, arguments); if (WORLD) F
 /* light. Numbers of the trial; the library divides by pi, the trial did not */
 const FILM_V = (a, k = 1) => new THREE.Vector3(a[0] * k, a[1] * k, a[2] * k);
 const FILM_MOODS = {
-  day: { sunC: FILM_V([13.0, 11.4, 8.8]), skyC: FILM_V([2.1, 2.9, 4.1]), gndC: FILM_V([1.5, 1.36, 1.18]), fog: FILM_V([.66, .82, .97], .95), mid: FILM_V([.27, .56, .98], .95), top: FILM_V([.045, .22, .74], .95), glow: FILM_V([1, .86, .62], .22), far: .00045, exp: .78, env: .9, bloom: .16, thr: 4.5, n: 0 },
+  day: { sunC: FILM_V([15.5, 11.6, 7.4]), skyC: FILM_V([1.2, 1.7, 3.0]), gndC: FILM_V([1.0, .80, .62]), fog: FILM_V([.62, .74, .92], .95), mid: FILM_V([.10, .40, .98], .95), top: FILM_V([.015, .14, .66], .95), glow: FILM_V([1, .72, .40], .30), far: .00045, exp: .56, env: .7, bloom: .16, thr: 4.5, n: 0 },
   evening: { sunC: FILM_V([1, .42, .30], .9 * Math.PI), skyC: FILM_V([.34, .36, .85], .40 * Math.PI), gndC: FILM_V([.50, .32, .36], .20 * Math.PI), fog: FILM_V([.62, .30, .34], .42), mid: FILM_V([.30, .20, .46], .42), top: FILM_V([.045, .06, .22], .5), glow: FILM_V([1, .42, .30], .16), far: .0011, exp: 1.25, env: .9, bloom: .30, thr: 1.1, n: 1 },
 };
 const FILM_L = {}; for (const k in FILM_MOODS.day) { const v = FILM_MOODS.day[k]; FILM_L[k] = v.isVector3 ? v.clone() : v; }
-FILM.light = { sun: new THREE.Vector3(0, 1, 0), night: 0, wet: 0 };
+FILM.light = { sun: new THREE.Vector3(0, 1, 0), night: 0, wet: 0 }; TUNE.gfxEl = .44; TUNE.gfxAz = 2.2;   // low sun from the side: long shadows
 let FILM_name = null;
 FILM.mood = function (name) { if (name !== undefined) { if (name && !FILM_MOODS[name]) throw Error('FILM.mood: unknown mood ' + name); FILM_name = name; ENV_old.push(...ENVC.values()); ENVC.clear(); ENVD = true; } return FILM_name || (FILM.light.night > .5 ? 'evening' : 'day'); };
 /* wet only where the place itself is about rain: the storm races and the rain track. The city is always dry */
@@ -146,7 +146,7 @@ function FILM_apply() {
   const set = (c, v) => { const m = Math.max(v.x, v.y, v.z); c.setRGB(v.x / m, v.y / m, v.z / m, THREE.LinearSRGBColorSpace); return m; };
   const own = !FILM_name, grey = own ? MOOD.cloud || 0 : 0;   // storm and fog keep their weather
   moonL.intensity = set(moonL.color, L.sunC) * (1 - .7 * grey); hemi.intensity = set(hemi.color, L.skyC); hemi.groundColor.setRGB(L.gndC.x / hemi.intensity, L.gndC.y / hemi.intensity, L.gndC.z / hemi.intensity, THREE.LinearSRGBColorSpace);
-  U.uTop.value.copy(L.top); U.uMid.value.copy(L.mid); U.uHor.value.copy(L.fog); U.uGround.value.copy(L.fog).multiplyScalar(.8); U.uSun.value.copy(L.glow); U.uCloud.value = grey; U.uBand.value = n * .3; U.uStar.value = n; U.uMoon.value = n;
+  U.uTop.value.copy(L.top); U.uMid.value.copy(L.mid); U.uHor.value.copy(L.fog); U.uGround.value.copy(L.fog).multiplyScalar(.8); U.uSun.value.copy(L.glow); U.uCloud.value = grey; U.uBand.value = n * .3; U.uStar.value = U.uMoon.value = clamp(n * 2 - 1, 0, 1);
   scene.fog.color.setRGB(L.fog.x, L.fog.y, L.fog.z, THREE.LinearSRGBColorSpace); scene.fog.density = (FILM_P >= 11 ? 1 : .1) * L.far * (own ? clamp(MOOD.fogD / .0004, 1, 4) : 1); scene.environmentIntensity = L.env; bloom.strength = FILM_P >= 12 ? L.bloom : 0; bloom.radius = .45; FX.uniforms.uExp.value = L.exp;
   FILM.light.sun.copy(moonL.position).sub(moonL.target.position).normalize(); FILM.light.night = n; FILM_wet(); FILM.light.wet = FILM_U[1] = FILM_rain ? .6 : 0; FILM_U[2] = 1 - n * .5;
   FILM.q = FILM_Q >= 0 ? FILM_Q : Math.max(FILM_PH ? 2 : 0, FILM_step()); FILM_U[0] = FILM.q;
@@ -191,7 +191,7 @@ const FILM_FAR = {
 FX.uniforms.uExp = { value: .82 };
 { const m = FX.material; m.fragmentShader = 'uniform float uExp;\n' + m.fragmentShader.replace('col=grade(col);', '').replace('float ab=(', 'k=0.;float ab=(').replace('vec2 o=d*ab;', 'vec2 o=vec2(0.);').replace('col*=1.-.32*smoothstep(.28,1.,r*1.3)-uBoost*.12*smoothstep(.4,1.,r);', 'col*=1.-.10*smoothstep(.45,1.,r);').replace('col+=(h(vUv*vec2(1733.,997.)+uTime)-.5)*.018;gl_FragColor=vec4(col,1.);', `
     col=max(col,0.)*uExp;col=mix(col*vec3(.97,1.,1.05),col,smoothstep(0.,.25,dot(col,vec3(.33))));col=clamp((col*(2.51*col+.03))/(col*(2.43*col+.59)+.14),0.,1.);float fl=dot(col,vec3(.3,.59,.11));
-    col=pow(max(mix(vec3(fl),col,1.14),0.),vec3(1./2.2));gl_FragColor=vec4(col+(h(vUv*vec2(1733.,997.)+uTime)-.5)*.007,1.);`); m.needsUpdate = true;
+    col=pow(max(mix(vec3(fl),col,1.24),0.),vec3(1./2.2));gl_FragColor=vec4(col+(h(vUv*vec2(1733.,997.)+uTime)-.5)*.007,1.);`); m.needsUpdate = true;
   if (!m.fragmentShader.includes('float fl=') || !m.fragmentShader.includes('k=0.;') || !m.fragmentShader.includes('o=vec2(0.)')) throw Error('the game\'s last pass has changed'); }
 setTimeout(() => FILM.warm([FILM_FAR.down, FILM_FAR.mix], FILM_FAR.rt[0]), 0);
 composer.passes[composer.passes.indexOf(SCRUB)] = FILM_FAR; GFX_GRADE.enabled = false; composer.passes[composer.passes.length - 1].enabled = false; RZ.w = 0; resize();
