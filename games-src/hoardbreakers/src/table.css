@@ -260,7 +260,7 @@ body:has(#acts :is([data-a=undo],[data-a=again])) #foes{margin-top:44px}#hand{bo
 .hn{display:none}#dun>.hp.hero:not(.vill){display:none!important}#hb:not(.lost) #home3.on{display:none}.fig.point{outline:0}
 @media(max-width:899px){:root{--tab:#2a2140;--safe:env(safe-area-inset-bottom,0px);--row:calc(132px + var(--safe))}
 html,body,#hb{background-color:var(--tab)}html{color-scheme:dark}#ledge{height:calc(var(--row) + 62px);background:linear-gradient(#3a2f58,var(--tab) 26px)}#ledge img{display:none}
-#view{top:52px;bottom:calc(var(--row) + 58px)}
+#view{top:120px;bottom:calc(var(--row) + 18px)}/* where the camera puts the hero: low, near the strip (law 1). The dungeon is drawn up to the top edge all the same */
 /* the strip: what to do now, beside me; a touch opens goal, stage and stacks. The stack that ends my move lies on its right end */
 #say{left:104px;right:8px;bottom:var(--row);pointer-events:auto;font-size:16px;line-height:1.08}#say:not(:empty){width:auto;max-width:none;margin:0;min-height:54px;padding:5px 10px;display:grid;place-items:center}#hb:has(.pile.lit):not(:has(#stage.dice)) #say{padding-right:58px}
 #mat{left:8px;bottom:var(--row);width:90px;height:54px;background:var(--grain),#46548a;background-size:240px;border-radius:27px 6px 6px 27px;box-shadow:var(--rim),var(--up1)}.port{inset:0;width:auto;overflow:hidden;border-radius:inherit}.port .bust{width:66px;height:auto;margin:2px 0 0 -4px}.port .has{right:auto;left:7px;bottom:0;width:24px}.port .has:has([data-k=pack]){display:none}
