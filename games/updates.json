@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-27",
+  "game": "perch-and-plume",
+  "title": "Learn it in four stages",
+  "items": [
+   "Which action comes in which round is now as printed, and so are the goal counts",
+   "All rival cards of the base box and the nectar box are in",
+   "Brown powers now give the rival tokens by kind, as printed",
+   "Two more round goals in the Hummingbird Garden: birds with odd points, birds with even points",
+   "Birds, bonus cards and goals of that box are now complete",
+   "Reasons can be read, and the first plan plays a bird.",
+   "Phone cards show nest and eggs, and the final score can be opened in full.",
+   "The solo rival follows its printed cards on the map for two and in the garden.",
+   "The first game now shows four stages, one for each round, each with a goal and a result."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "onyx-atelier",
   "title": "Learn it in three stages",
   "items": [
@@ -416,22 +433,6 @@
    "Boxes and cards: see every card and piece, box by box",
    "On the laptop the board is larger, and Undo and the rival's cards show in full.",
    "On the phone everything in your hand is readable."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "perch-and-plume",
-  "title": "Clearer from the first turn",
-  "items": [
-   "Which action comes in which round is now as printed, and so are the goal counts",
-   "All rival cards of the base box and the nectar box are in",
-   "Brown powers now give the rival tokens by kind, as printed",
-   "Two more round goals in the Hummingbird Garden: birds with odd points, birds with even points",
-   "Birds, bonus cards and goals of that box are now complete",
-   "Reasons can be read, and the first plan plays a bird.",
-   "Phone cards show nest and eggs, and the final score can be opened in full.",
-   "The solo rival follows its printed cards on the map for two and in the garden."
   ],
   "check": ""
  },
