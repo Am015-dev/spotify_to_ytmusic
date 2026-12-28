@@ -275,4 +275,4 @@ html:not(.ph) #brival{left:auto;right:8px;top:80px}
 /* the line under the dice keeps two lines of room, so the dice stay where they are */
 html.ph.ph-p #ob #obline :is(#bline:not(.hid),#fgline:not([hidden])){min-height:66px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;text-align:center}
 /* phones: a short strip just under the score chips, clear of the city's middle */
-html.ph.ph-p #brival{right:8px;max-width:none;max-height:66px;top:calc(var(--sat,0px) + 54px);flex-flow:row wrap;gap:0 10px;padding:4px 10px;font-size:13px}
+html.ph.ph-p #brival{right:8px;max-width:none;max-height:34vh;top:calc(var(--sat,0px) + 54px);flex-flow:row wrap;gap:0 10px;padding:4px 10px;font-size:13px}

@@ -87,9 +87,37 @@ html.ph #ob #obown{top:48px}
 #ob.ondice #obmid{top:auto;bottom:var(--mb);transform:none}
 #ob #obmid #choice{position:relative;display:block;width:min(430px,100%);max-height:min(78%,560px);overflow:auto;overflow-x:hidden;margin:0;box-sizing:border-box;border:4px solid #1a1320;border-top-color:var(--red,#e0453a);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.6);background:var(--card,#fff6dc);color:#1a1320;overscroll-behavior:contain;padding:10px 12px 12px}
 #ob #obmid #choice.hidden{display:none}
-#ob.ondice #obmid #choice .mdice{display:none}   /* the same dice lie full size in the tray below; the small row was half hidden by the buttons */
 #ob #obmid #choice .acts{display:grid;gap:8px}
 #ob #obmid #choice .btn{min-height:50px}
+/* ONE RULE FOR EVERY QUESTION BOX (popup-test.js): it may use the whole screen under the top bar (never less, never more); it covers the dice only as far as it needs to; only a long list scrolls */
+#ob#ob #obmid:not(:has(.intro)){position:fixed;top:calc(var(--bar,56px) + 6px);bottom:calc(8px + var(--sab,0px));left:8px;right:8px;transform:none;align-items:center}
+html.ph-l #ob#ob #obmid:not(:has(.intro)){right:166px}
+html.ph-p #ob#ob #obmid:not(:has(.intro)){align-items:flex-start}
+#ob#ob #obmid:not(:has(.intro)) #choice{max-height:100%;scroll-padding:3.4em 0 8px}
+html:has(#choice:not(.hidden):not(:empty)) :is(#brival,#curse,#ccbanner,#bsub,#moment){visibility:hidden}   /* nothing lies over a question */
+#ob#ob #choice .mdice{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}
+#ob#ob #choice .mdice .die.sm{width:40px;height:40px;min-width:0;min-height:0}
+/* phones: a card's words take the full width, its picture is a thumbnail beside the name; short screens pack tighter */
+html.ph #ob#ob #choice .btn img.evopic{float:left;width:48px;max-height:none;margin:0 6px 2px 0;border-radius:6px}
+html.ph #ob#ob #choice .acts:has(.evopic) .btn{padding:5px 8px;line-height:1.15;font-size:15px}
+html.ph #ob#ob #choice .acts:has(.evopic) .btn small{font-size:14px;line-height:1.15}
+@media (max-height:700px){
+html.ph #ob#ob #choice{padding:8px 10px 10px}
+html.ph #ob#ob #choice h2{font-size:1.25rem;margin:0 0 4px}
+html.ph #ob#ob #choice p{margin:2px 0;line-height:1.2}
+html.ph #ob#ob #choice .mdice .die.sm{width:30px;height:30px}
+html.ph #ob#ob #choice .acts{gap:6px;margin-top:4px}
+html.ph #ob#ob #choice .acts .btn{min-height:44px;padding:4px 8px;line-height:1.15}
+}
+@media (max-height:600px){
+html.ph #ob#ob #obmid:not(:has(.intro)){top:calc(var(--bar,56px) + 2px);bottom:2px;left:4px;right:4px}
+html.ph #ob#ob #choice{padding:4px 8px 6px}
+html.ph #ob#ob #choice .btn img.evopic{display:none}
+html.ph #ob#ob #choice :is(p,.btn,.btn small,.recchip){font-size:14px!important;line-height:1.15}
+html.ph #ob#ob #choice .acts{gap:4px}
+html.ph #ob#ob #choice .acts .btn{padding:3px 6px}
+}
+@media (min-width:700px){html:not(.ph) #ob#ob #choice .btn img.evopic{float:left;width:120px;margin:2px 10px 2px 0}}
 /* feedback line (desktop; the phone has its own line) */
 #ob #obtoast{left:50%;top:10px;transform:translateX(-50%);max-width:calc(100% - 20px);padding:6px 14px;border-radius:999px;background:#ffd23f;color:#1a1320;border:2px solid #1a1320;font:900 15px/1.2 Nunito,sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:7}
 #ob #obtoast.on{opacity:1}

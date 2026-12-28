@@ -26,6 +26,7 @@ function obFlash(t,ms){if(phOn()&&typeof bfFlash==='function'){bfFlash(t,ms);ret
 function obPlace(){const ob=$ob('ob');if(!ob||!G)return;const bd=ob.getBoundingClientRect();if(!bd.width)return;
   let x=bd.width/2,y=bd.height*.42;
   try{if(typeof V3!=='undefined'&&V3.on&&V3.cam){const st=$ob('stage');const r=st.getBoundingClientRect();const v=new THREE.Vector3(0,6.2,0).project(V3.cam);x=r.left-bd.left+(v.x+1)/2*r.width;y=r.top-bd.top+(1-v.y)/2*r.height}}catch(e){}
+  const hd=document.querySelector('header.gx-bar');if(hd)ob.style.setProperty('--bar',Math.round(hd.getBoundingClientRect().bottom)+'px');
   const dw=$ob('dicewrap').getBoundingClientRect();ob.classList.toggle('ondice',dw.height>0&&getComputedStyle($ob('dicewrap')).visibility!=='hidden');ob.style.setProperty('--mb',Math.round(bd.bottom-dw.top+10)+'px');
   ob.style.setProperty('--obw',Math.round(bd.width)+'px');const tip=$ob('btip');if(tip&&tip.parentNode!==ob)ob.insertBefore(tip,$ob('dicewrap'));
   const pad=64;x=Math.max(pad,Math.min(bd.width-pad,x));y=Math.max(pad+36,Math.min(bd.height-pad-120,y));

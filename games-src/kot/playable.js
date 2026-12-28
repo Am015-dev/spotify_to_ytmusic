@@ -106,15 +106,30 @@
   const mine = () => ok() && G.active === meSeat() && !UI.intro && !UI.choice;
   const val = s => s.vp * 2 + s.en + s.hl + (s.targets && s.targets.length ? s.dmg * 1.5 : 0);
   // ---- live preview (above the dice)
+  // the stars these dice give me: the real engine plays them on a throwaway copy of the game, every choice made as the computer would.
+  // `leave` = what a rival in Downtown does when hit. Nothing of the real game, the screen or the dice luck changes.
+  const MUTE = { refresh() { }, render() { }, endTurn() { }, fx() { }, snd() { }, cov() { } };
+  window.dryStars = function (leave) {
+    const real = G, ui = Object.assign({}, UI), hits = HITS, pend = PENDING, luck = Math.random, fg = typeof FG !== 'undefined' && Object.assign({}, FG);
+    const mute = Object.assign({ aiYield: () => leave, confusedStep: (p, done) => done() }, MUTE), was = {};
+    for (const k in mute) { was[k] = window[k]; window[k] = mute[k] }
+    try {
+      let x = 7; Math.random = () => (x = (x * 16807) % 2147483647) / 2147483647;
+      G = JSON.parse(JSON.stringify(real)); G.log = []; HITS = []; PENDING = []; if (fg) FG.star = FG.dice = () => { };
+      G.pl.forEach(q => { q.human = false }); const p = cur(), had = p.vp; G.phase = 'resolve'; G.step = 2; doResolve(p);   // nobody is asked: every question is answered at once
+      return p.vp - had;
+    } finally { G = real; Object.assign(UI, ui); HITS = hits; PENDING = pend; Math.random = luck; if (fg) Object.assign(FG, fg); for (const k in was) window[k] = was[k] }
+  };
   function pvHTML() {
     const p = cur(), s = scoreDice(p, G.dice), chips = [];
-    if (s.vp) chips.push(`<b class="v">+${s.vp}★</b> from numbers`);
+    let stars = s.vp, more = 0; try { stars = dryStars(false); more = dryStars(true) - stars } catch (e) { console.error(e) }
+    if (stars || more > 0) chips.push(`<b class="v">${stars < 0 ? '−' : '+'}${Math.abs(stars)}★</b>${more > 0 ? ` (+${more} if they leave)` : stars === s.vp ? ' from numbers' : ' in all'}`);
     if (s.en) chips.push(`<b class="e">+${s.en}⚡</b> energy`);
     if (s.hl) chips.push(`<b class="h">+${s.hl}♥</b> heal`);
     else if (G.dice.some(d => d.f === 'H') && !canHealDice(p)) chips.push('<b class="n">♥ no heal in Downtown</b>');
     if (s.dmg && s.targets.length) chips.push(`<b class="c">−${s.dmg}♥</b> hits ${s.targets.map(q => esc(mname(q))).slice(0, 2).join(', ')}${s.targets.length > 2 ? '…' : ''}`);
     else if (G.dice.some(d => d.f === 'C')) chips.push('<b class="n">claws: nobody to hit</b>');
-    if (!inCity(p.i) && G.city === -1) chips.push('<b class="v">' + payIn() + '</b> Downtown is empty: you move in');
+    if (!inCity(p.i) && G.city === -1) chips.push('Downtown is empty: you move in');
     const om = G.dice.find(d => d.t === 'f'); if (om) return (chips.length ? chips.join(' · ') : 'Nothing scores yet') + `<span class="om">${esc(omenSays(om.f))}</span>`;
     return chips.length ? chips.join(' · ') : 'Nothing scores yet: keep dice and roll again';
   }

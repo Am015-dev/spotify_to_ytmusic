@@ -47,7 +47,9 @@ function bfLineText0(){if(!G)return '';if(G.winner)return '';const p=cur();if(UI
   return ''}
 function noBuyLine(p){const c=G.market.map(id=>costOf(p,id));if(!c.length)return 'No cards for sale: End turn';const m=Math.min(...c);
   return p.en<m?`Cards cost ${m}⚡, you have ${p.en}⚡: End turn`:(whyNot(p,G.market[c.indexOf(m)])||'Nothing to buy: End turn')}
-function bfLine(){const el=$bf('bline');if(!el)return;bfRecapWatch();if((!G||G.winner||UI.info)&&$bf('brival'))$bf('brival').remove();const fl=!!(BF.flash&&BF.flash.until>bfNow());let t=fl?BF.flash.t:bfLineText();
+function bfLine(){const el=$bf('bline');if(!el)return;
+  if((G?G.gid:0)!==BF.gid){BF.gid=G?G.gid:0;BF.rs=BF.flash=null;BF.rsA=-1;BF.recap='';BF.bought=[];if($bf('brival'))$bf('brival').remove()}   // nothing of the old game's notes goes into a new one
+  bfRecapWatch();if((!G||G.winner||UI.info)&&$bf('brival'))$bf('brival').remove();const fl=!!(BF.flash&&BF.flash.until>bfNow());let t=fl?BF.flash.t:bfLineText();
   const rv=!!(t&&G&&!G.winner&&!humanTurn()&&!NET.on&&!UI.choice&&!UI.intro&&!bfOut());
   if(!fl&&G&&humanTurn()&&G.phase==='roll'&&BF.spin&&bfNow()<BF.spin.end&&!UI.choice&&!UI.intro)t='Rolling the dice…';
   const rc=BF.recap&&!$bf('brival')&&t&&!G.tut&&(rv||(humanTurn()&&G.phase==='roll'&&G.rolls>=rerollsOf(cur())))?BF.recap:'';

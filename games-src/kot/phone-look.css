@@ -222,9 +222,6 @@ html.ph.ph-p .gx-dock #bfrace:not([hidden]){right:auto;width:100%;max-width:100v
 html.ph.ph.ph #ob #choice:not(:has(.intro))>h2{position:sticky;top:-14px;z-index:2;background:#fff6e0;padding:6px 0 4px}   /* a long question scrolls under its headline */
 html.ph-p #obcard.look{align-items:flex-end;padding-bottom:128px!important}
 /* a question never sticks out over the top of the board; one with pictures lies over the dice, which are used by then */
-html.ph-p.ph.ph #ob #obmid:not(:has(.intro)){top:6px;transform:none;align-items:flex-end}html.ph-p.ph.ph #ob:not(.ondice) #obmid:not(:has(.intro)){bottom:10px;align-items:center}
-html.ph-p.ph.ph #ob #obmid #choice:not(:has(.intro)){max-height:100%}
-html.ph-p.ph.ph #ob#ob #obmid:has(.evopic){bottom:10px}html.ph-p.ph.ph #ob:has(#choice:not(.hidden) .evopic) #dicewrap{visibility:hidden}
 
 /* choice sheets: buttons never float over the words; the whole sheet scrolls */
 html.ph.ph body #ob #obmid #choice .acts{position:static;margin-bottom:0;padding-bottom:4px}

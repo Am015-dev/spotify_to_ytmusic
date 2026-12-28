@@ -85,7 +85,7 @@ html:not(.ph) .dlg.start>.acts .btn.primary>span{font-size:26px!important}
 html:not(.ph) #tags .tag{font-size:16px}
 }
 /* ---- 19 Dec pass: the opening card is a top sheet over the skyline, never over the arena; caption readable from a chair ---- */
-html:not(.ph) #ob #obmid:has(.intro){top:auto;bottom:calc(var(--dw,96px) + 72px);left:16px;right:16px;transform:none}
+html:not(.ph) #ob #obmid:has(.intro){top:auto;bottom:calc(var(--dw,96px) + 72px);left:250px;right:16px;transform:none}
 html:not(.ph) #ob #obmid #choice.box:has(.intro){width:min(1080px,100%);max-height:none;padding:14px 20px}
 html:not(.ph) #ob #obmid #choice .intro{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr) 220px;column-gap:22px;row-gap:6px;align-items:center}
 html:not(.ph) #ob #obmid #choice .intro>h2{grid-column:1;grid-row:1;font-size:28px;margin:0}
