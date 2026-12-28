@@ -150,7 +150,7 @@
     check(G, M, s) {
       const r = M.raft, need = pow(G, M, r.side, r.x, false), got = sum(G, M, s), won = got >= need;
       if (M.ev) say(M, { e: 'sum', side: s, got, need, won, cards: M.line.map(x => ({ c: x.c, ...parts(G, M, s, x, true) })), raft: { c: r.x.c, ...parts(G, M, r.side, r.x, false) } });
-      if (won) M.q.push(['loss', 1 - s], ['splash', 1 - s], ['take', s], ['got', s], ['turn', 1 - s]); else M.q.push(['play', s]);
+      if (won) M.q.push(['loss', 1 - s], ['got', s], ['splash', 1 - s], ['take', s], ['turn', 1 - s]); else M.q.push(['play', s]);
     },
     loss(G, M, s) {
       const x = M.raft.x, k = kind(G, x.c); if (M.ev) say(M, { e: 'knock', side: s, c: x.c, by: M.line.map(y => y.c), got: sum(G, M, 1 - s), need: pow(G, M, s, x, false) }); if (k.on !== 'loss') return;
@@ -161,8 +161,8 @@
     },
     splash(G, M, s) { const r = M.raft; for (const c of [...(r.gone ? [] : [r.x.c]), ...r.under]) if (!seatOne(G, M, s, c, 'knocked')) return; },
     take(G, M, s) { const x = M.line.pop(); M.raft = { side: s, x, under: M.line.map(y => y.c) }; M.line = []; x.nx = 0; if (M.ev) say(M, { e: 'raft', side: s, c: x.c, holds: pow(G, M, s, x, false) }); },
-    got(G, M, s) {
-      const x = M.raft.x, k = kind(G, x.c); if (k.on !== 'got') return; if (k.do !== 'push') return fans(G, M, s, +k.do.slice(4), x.c);
+    got(G, M, s) { // the book: as soon as it takes the raft, so before the knocked cards look for a place; the taker is still the last card of the line then
+      const x = M.line.length ? M.line[M.line.length - 1] : M.raft.x, k = kind(G, x.c); if (k.on !== 'got') return; if (k.do !== 'push') return fans(G, M, s, +k.do.slice(4), x.c);
       const c = M.deck[1 - s].pop(); if (c != null) { say(M, { e: 'pushed', side: 1 - s, c, by: x.c }); seatOne(G, M, 1 - s, c, 'pushed'); }
     }
   };

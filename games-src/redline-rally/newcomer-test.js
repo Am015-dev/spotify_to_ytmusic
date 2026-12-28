@@ -34,10 +34,10 @@ const check = (name, ok, got) => { if (!ok) fails++; console.log(ok ? 'ok' : 'FA
     check(W + ' "1 further" shows its heat', btn.some(x => /1 further.*heat|1 further.*spin/.test(x)), btn);
     check(W + ' Boost shows what the corner may take', btn.some(x => /Boost.*(corner up to|may spin)/.test(x)), btn); await shot('prices');
     // 5: place numbers at the rivals
-    const rk = await p.evaluate(() => [...document.querySelectorAll('.rm .rk')].filter(e => e.getBoundingClientRect().width > 0 && /\d/.test(e.textContent)).length);
+    const rk = await p.evaluate(() => [...document.querySelectorAll(innerWidth < 900 ? '.rf:not(.mine) em' : '.rm .rk')].filter(e => e.getBoundingClientRect().width > 0 && /\d/.test(e.textContent)).length);
     check(W + ' every rival shows a place number', rk === 3, rk);
     // 7: "I know this" ends the lessons
-    await p.evaluate(() => { closeModal(); firstGame(1); }); await p.waitForTimeout(1500); await p.click('#skipB');
+    await p.evaluate(() => { closeModal(); firstGame(1); }); await p.waitForTimeout(1500); if (await p.isVisible('#skipB')) await p.click('#skipB'); else { await p.click('#menuB'); await p.click('#mnK'); }   /* a phone has it in the menu */
     check(W + ' "I know this" skips all lessons', await p.evaluate(() => !UI.stage && document.querySelector('#skipB').hidden), 'lesson left');
     // 6: all rivals home
     await p.evaluate(() => { G.round++; G.cars.forEach((c, i) => { if (i) { c.fin = G.round - 1; c.pos = total(G) + 2; } }); if (rivalsHome()) offerEnd(); });

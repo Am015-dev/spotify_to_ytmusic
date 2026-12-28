@@ -33,7 +33,7 @@ window.PDG = (function () { 'use strict';
     if (ev.some(function (e) { return e.e === 'shake'; })) { await TB.keep(); alive(g); var l = lead(H.track); if (l !== before) { TB.mood((function (o) { o[l] = 'up'; o[before] = 'down'; return o; })({})); if (!ev.some(function (e) { return e.e === 'cross'; })) { var mineToo = H.p[0].tickets.some(function (t) { return t.c === l; }); pop(W.R(l) + (mineToo ? ' leads: yours!' : ' leads!'), TB.head(l), mineToo ? 'good' : ''); } } }
   }
   function backs(H) { TB.mine(H.p[0].tickets.map(function (t) { return t.c; })); }   // my racers glow at their feet
-  function took(s, e) { var q = place(s), b = document.createElement('div'); b.className = 'took'; b.innerHTML = W.img(e.c) + e.v; b.style.left = q[0] + 'px'; b.style.top = q[1] + 26 + 'px'; $('#pops').appendChild(b); setTimeout(function () { b.remove(); }, 1100 / TB.speed); }   // for a second one sees which ticket went there
+  function took(s, e) { var q = place(s), b = document.createElement('div'); b.className = 'took'; b.innerHTML = W.img(e.c) + '+' + e.v; b.style.left = q[0] + 'px'; b.style.top = q[1] + 26 + 'px'; $('#pops').appendChild(b); setTimeout(function () { b.remove(); }, 1100 / TB.speed); }   // for a second one sees which ticket went there
   async function act(x) {
     var g = gen, was = JSON.parse(JSON.stringify(G)), me = G.turn === 0; my = false; busy = true; TB.light([]); if (me) TB.speed = PDT.speed(); D.set('act');
     var ev = E.act(G, x); ev.forEach(function (e) { if (e.e === 'pay') sum[e.seat][{ leg: 'ticket', napkin: 'nap', bet: 'race' }[e.why]] += e.n; if (e.e === 'pay' && e.why === 'napkin') sum[e.seat].leg = (sum[e.seat].leg || 0) + e.n; }); if (me) seen = []; seen.push({ ev: ev, was: was }); save(); D.draw(was, false);
@@ -45,9 +45,9 @@ window.PDG = (function () { 'use strict';
     } catch (e) { if (e !== 'left') throw e; }
   }
   async function count(ev, g) {
-    var over = G.phase === 'over', o = cfg.first ? PDF.count(ev, over) : {}, m = {}, L = ev.find(function (e) { return e.e === 'legend'; });
+    var over = G.phase === 'over', m = {}, L = ev.find(function (e) { return e.e === 'legend'; });
     m[L.rank[0]] = 'up'; m[L.rank[4]] = 'down'; TB.mood(m); D.line('Count your coins: ' + (over ? 'the race' : 'the leg') + ' is over.'); PDS.play('bell'); await rest(1300, g); $('#pops').innerHTML = '';
-    var H = JSON.parse(JSON.stringify(G)); await PDC.leg(ev, H, { more: o.more, nap: sum.map(function (q) { return q.leg || 0; }), go: over ? 'Open the race bets' : 'Next leg' }); alive(g); seen = []; sum.forEach(function (q) { q.leg = 0; }); if (!over) save();
+    var H = JSON.parse(JSON.stringify(G)); await PDC.leg(ev, H, { nap: sum.map(function (q) { return q.leg || 0; }), go: over ? 'Open the race bets' : 'Next leg' }); alive(g); seen = []; sum.forEach(function (q) { q.leg = 0; }); if (!over) save();
     if (over) { await PDC.open(ev, G, function (ms) { return TB.wait(ms / 1000); }); alive(g); D.draw(G, false); var first = cfg.first; if (first) PDF.finished(); var a = await PDC.end(G, sum, first); alive(g); a === 'again' ? PDT.begin(first ? null : cfg) : PDT.open(); return; }
     TB.newleg(); TB.mood({}); TB.mine(); D.draw(G, false); if (cfg.first) { await PDF.stage(G.leg); alive(g); }
   }
