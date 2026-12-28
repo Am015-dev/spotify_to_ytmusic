@@ -97,7 +97,7 @@ function menuInit() {
         [['New game', go(function () { if (G && G.scn && window.CAMP) CAMP.direct(G.scn.id); else startGame({ side: UI.side, level: UI.level }); }), !!(G && !G.over)], ['Leave', go(showTitle)]]); },
       game: function (S) { S.appendChild(GX.row('Look up', [b('Glossary', function () { glossary(); }), b('Chapters', function () { CAMP.open(); })])); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; ls('gw-snd', v); }))); S.appendChild(GX.row('Speed', GX.seg([['calm', 'Calm'], ['fast', 'Fast'], ['tap', 'Wait for my tap']], PACE.mode(), function (v) { PACE.setMode(v); DICE.setQuick(v === 'fast'); }, 'Game speed'))); },
-      help: function (S) { try { S.appendChild(GXH.settingsRow()); } catch (e) { } },
+      help: function (S) { if (window.GWFILM) S.appendChild(GX.row('Two short films', [b('Watch how to play', GWFILM.open)])); try { S.appendChild(GXH.settingsRow()); } catch (e) { } },
       about: { name: 'Basileia', version: '1.0', text: 'An original world for the Game Night Shelf. Font: IM Fell English (SIL OFL). Icons: game-icons.net by Lorc and Delapouite, CC BY 3.0. Map and tokens drawn in code.' } });
     if (GX.aiDelay && !UI.fast) AIDELAY = GX.aiDelay(700);
     GX.onPref && GX.onPref(function (k) { if (k === 'ai' && !UI.fast) AIDELAY = GX.aiDelay(700); });

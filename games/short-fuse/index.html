@@ -1548,8 +1548,8 @@ html.gx-plain body .gx-drawer kbd{border:0;padding:0;background:none;font-size:1
 #tb .trk{grid-template-columns:repeat(6,21px);grid-auto-rows:20px;gap:2px}
 #tb #track .cn12{width:21px;min-width:0;height:20px;border-radius:10px;border:0;background:#4a4138;color:#fff;font-weight:700;font-size:14px!important;line-height:20px}
 #tb #track .cn12.done{background:#1f7a33}
-#spop{position:absolute;left:0;top:0;transform:translateX(-50%);z-index:21;opacity:1;min-width:70px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#1f7a33;color:#fff;height:42px;margin-top:2px;display:grid;place-items:center;animation:none}
-#spop b{font-weight:800;font-size:22px;line-height:1;color:#fff;text-shadow:none}
+#spop{position:absolute;left:0;top:0;transform:translateX(-50%);z-index:21;opacity:1;min-width:70px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#1f7a33;color:#fff;height:20px;top:auto;bottom:3px;display:grid;place-items:center;animation:none}
+#spop b{font-weight:800;font-size:16px;line-height:1;color:#fff;text-shadow:none}
 #spop.bad{background:#b3140c}#spop.bad b{color:#fff}
 #spop.on{animation:none}
 /* the one line: who acts and what to do, or what just happened */
@@ -1828,6 +1828,12 @@ html:not(.lesson) #tb #crew:not(.two):not(.scroll):not(.zm){justify-content:safe
 .bkmap span.wr{border-right:4px solid #e0553a}.bkmap span.wb{border-bottom:4px solid #e0553a}
 /* a big screen has room: the number track, the count and the gear strip grow with the wires */
 @media (min-width:1500px) and (min-height:850px){#track{zoom:1.6}#cutc{zoom:1.25}}
+#tb .fz .mlc{position:absolute;right:38px;bottom:0;font-size:12px;line-height:14px;font-weight:700;color:var(--cream);white-space:nowrap;text-shadow:0 0 3px #000}
+@media (min-width:900px){#tb .fz .mlc{font-size:16px;line-height:18px}}
+/* the title stands once, on the title page's own bar; the line under Play is read on a busy picture */
+body:has(#start:not([hidden])) .gx-bar h1{visibility:hidden}
+#start .xon{width:fit-content;margin-inline:auto;padding:4px 12px;border-radius:8px;background:var(--panel);color:var(--cream);font-size:16px;font-weight:700;text-shadow:none}
+#start .more .xon{background:none}
 
 /* the journey's look: night blue, lamplight, cream paper (shell/gx-journey.css and gx-story.css have the layout) */
 .gxc.gxj-on{--gxj-card:#fdf6e4;--gxj-ink:#1a1f42;--gxj-dim:#4a4f78;--gxj-line:#e0d3b4;--gxj-go:#b8432c;--gxj-road:#7f88c0;--gxj-road-edge:#2c3566;--gxj-walk:#ffd05a;--gxj-walk-edge:#a86f14;--gxj-ahead:#fdf0d2;--gxj-next:#e0604a;--gxj-done:#c98a2a;--gxj-head:#232b5c}
@@ -1943,7 +1949,6 @@ html:not(.lesson) #tb #crew:not(.two):not(.scroll):not(.zm){justify-content:safe
 #gxBoxes{--bx-bg:#fff2d4;--bx-ink:#1c1838;--bx-soft:#4d4870;--bx-line:#1c1838;--bx-rule:#e6d3a8;--bx-sheet:#fff9ec;--bx-off:#f5dfb4;--bx-hover:#ffefb8;--bx-acc:#ffc928;--bx-accink:#1c1838;--bx-link:#9a2a0c;--bx-head:#1f2250;--bx-headink:#ffc928;--bx-pic:#2b2f63;--bx-font:var(--fb);user-select:text}
 #gxBoxes .bpt em,#gxBoxes .bpx,#gxBoxes .bps,#gxBoxes .bpin,#gxBoxes .bpk button{font-size:16px}
 #gxBoxes .bpp.bpf{box-sizing:border-box;display:grid;place-items:center;min-height:118px}
-#start .st-pair>[data-a=boxes]:last-child{grid-column:1/-1}
 #gxBoxes .bpm{grid-template-columns:minmax(0,1fr)}#gxBoxes .bpm>div{align-items:start}
 .bxf{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;width:78px;height:104px;box-sizing:border-box;padding:6px;border:2px solid #14110c;border-radius:9px;background:#fff6e2;color:#1c1838;font:40px/1 var(--fd)}
 #gxBoxes .bxf.num{background:linear-gradient(#2f86ff 0 18px,#fff6e2 18px)}.bxf.con{background:#ffd9d4;color:#7a0d06}.bxf.dare{background:#dff7e8}
@@ -1956,6 +1961,27 @@ html:not(.lesson) #tb #crew:not(.two):not(.scroll):not(.zm){justify-content:safe
 .bxw.r{background:linear-gradient(#ef3b2d 0 9px,#fff6e2 9px)}.bxw.y{background:linear-gradient(#ffc928 0 9px,#fff6e2 9px)}.bxw.e{background:linear-gradient(#8f5bff 0 9px,#fff6e2 9px)}
 #gxBoxes .bxbig .bxw{min-width:56px;height:72px;font-size:26px}.bxws{display:flex!important;flex-wrap:wrap;gap:3px;margin-top:6px}
 @media (max-width:899px){#gxBoxes .bpc .bxf{zoom:.9}}
+
+/* the first game in four stages (stages.js): its cards, the ring on what the line talks about, and what is explained later a little quieter */
+#fgcard{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,14,22,.55);overflow:auto}
+#fgcard .card2{margin:auto;width:min(470px,100%);max-width:none;box-sizing:border-box;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:none}
+#fgcard h2{font-size:1.6rem;line-height:1.15;text-align:center;text-wrap:balance}#fgcard ul{margin:8px 0;padding-left:20px}#fgcard li,#fgcard p{font:600 17px/1.35 var(--fb);margin:7px 0}
+#fgcard .fggoal{padding:10px 12px;border-radius:10px;background:#ffd77a}#fgcard .fgsum{font-weight:800}
+#fgcard .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}#fgcard .row .big{flex:1 1 180px;font-size:1.1rem}#fgcard .big.go{box-shadow:inset 0 0 0 100vmax rgba(60,20,0,.5);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+#fgcard table{width:100%;border-collapse:collapse;font:600 16px/1.3 var(--fb)}#fgcard th{text-align:left;padding:7px 10px 7px 0;white-space:nowrap;vertical-align:top}#fgcard td{padding:7px 0}#fgcard td b{display:block;font-size:18px}#fgcard tr+tr>*{border-top:1px solid rgba(60,30,0,.25)}
+.fgpic{display:flex;gap:8px;justify-content:center;align-items:center}.fgpic .fw{display:flex;align-items:center;justify-content:center;width:38px;height:50px;border-radius:6px;border:2px solid #14110c;background:linear-gradient(#4b93dd 0 12px,#fffdf6 12px);font:normal 22px/1 var(--fd);padding-top:8px;box-sizing:border-box;color:#1c1408}
+.fgpic .fw.y{background:linear-gradient(#f5c60a 0 12px,#fffdf6 12px)}.fgpic .fw.r{background:linear-gradient(#e0503a 0 12px,#fffdf6 12px)}.fgpic .fw.q{background:linear-gradient(90deg,transparent 45%,#d98338 45% 55%,transparent 55%),#262b5f;color:#fff;padding:0}
+.fgpic .fw[data-t]::after{content:attr(data-t);display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#1c1408;font-size:16px}.fgpic .fw.x{opacity:.75}.fgpic .fg{width:62px;height:50px;border-radius:8px;border:2px solid #14110c;background:center/cover no-repeat #2b2f63}
+.gx-bar #jobchip:has(small){min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:3px 10px;line-height:1.1;text-align:left;white-space:nowrap}#jobchip b{font:800 15px/1.15 var(--fb)}#jobchip small{font:700 14px/1.1 var(--fb);color:#ffd77a}
+html:is([data-first="1"],[data-first="2"],[data-first="3"],[data-first="4"]) .gx-bar h1{display:none}
+#tb .tile.fgring,#tb .eqk.fgring,#tb .chip.fgring,#tb .mk.fgring{outline:4px solid #ffd34d;outline-offset:2px;z-index:5;animation:fgp 1.1s ease-in-out infinite alternate}#tb .tile.fgbad{outline:3px dashed #ff6a55;outline-offset:1px;z-index:4}
+@keyframes fgp{to{outline-color:#fff6cf}}@media (prefers-reduced-motion:reduce){#tb .fgring{animation:none!important}}
+#mine:has(.tile.fgring) .tile.glow:not(.fgring){border-color:#14110c!important;box-shadow:none!important}
+html:is([data-first="1"],[data-first="2"]) #gear>:not(.fgring){opacity:.68}
+html.look3d #tb :is(.tile,.eqk).fgring{outline:4px solid #ffd34d!important;outline-offset:1px!important}html.look3d #tb .tile.fgbad{outline:3px dashed #ff6a55!important;outline-offset:1px!important}
+@media (max-width:639px){html:is([data-first="1"],[data-first="2"],[data-first="3"],[data-first="4"]) .gx-bar .gx-ibtn[data-gx=missiond]{display:none}.gx-bar #jobchip:has(small){padding:3px 8px}#fgcard h2{font-size:1.4rem}#fgcard li,#fgcard p{font-size:16px;margin:6px 0}}
+#start .st-main button.first,#start .st-main button.first span{font-size:18px;line-height:1.15}#start .st-main>:is(.btn.first,.btn.second){min-height:56px;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:8px}
+@media (min-width:1024px){#start .st-main button.first,#start .st-main button.first span,#start .st-main>.btn.second{font-size:1.5rem}}
 
 /*W663 contrast plates*/html body .gx-drawer-body li,html body .rules li,html body .row>button.btn>b{background:#1b1208!important;color:#fff4d8!important;opacity:1!important;text-shadow:none!important;border-radius:6px;padding:1px 6px;box-shadow:none!important;background-image:none!important}
 /* drawers: children never fade in from hidden, so a panel is never captured or seen empty */
@@ -7439,7 +7465,7 @@ const STORY={
  // Quick game: a one-line flavour on the brief card, a result line on the end card (voice: dry, warm, a bit smug rival)
  quick:{
   flavour:['A new device is ticking. Cut every wire together before the fuse dies.','Quill left his brass key on this one. Prove him wrong.','The crew has one chance. Talk it through, then cut.'],
-  win:['Quiet room, quiet fuse. Quill will have to try harder.','Every single wire cut. Brix nods.','Defused together. The crew earned that coffee.'],
+  win:['Quiet room, quiet fuse. Quill will have to try harder.','Every single wire cut. Brix, your boss, nods.','Defused together. The crew earned that coffee.'],
   lose:['Quill is laughing somewhere. Shake it off and go again.','That one went off. Read the tokens closer next time.','Boom. Brix says: "Everybody breathes. Again."']},
  // the tutorial is the PROLOGUE: Brix teaches on a practice rig Quill left at the shop door
  tut:{
@@ -8367,7 +8393,7 @@ function act(m,seat){if(!G||G.over)return {success:false,error:'no game'};if(sea
   const err=legal(m,seat);if(err){toast(err);sfx('buzzer');return {success:false,error:err}}
   if(isClient()){if(seat!==NET.mySeat||(NET.pend===G.logN&&Date.now()-NET.pendT<2500))return {success:false,error:'wait'};NET.pend=G.logN;NET.pendT=Date.now();UI.sel=null;sfx('click');netSend(m);refresh();return {success:true,sent:1}}
   UI.sel=null;UI.offSeat=null;UI.lastActor=seat;if(modeOf()==='solo'){UI.aiNotBefore=Date.now()+1700/UI.speed}sfx('click');return applyMove(m,seat)}
-function applyMove(m,seat){const r=performMove(m,seat);if(!r.success){console.error('move rejected: '+r.error+' '+JSON.stringify(m));refresh()}return r}
+function applyMove(m,seat){const fg=UI.first?FG.before(m,seat):null;const r=performMove(m,seat);if(fg&&r.success!==false)FG.played(fg,m,seat);if(!r.success){console.error('move rejected: '+r.error+' '+JSON.stringify(m));refresh()}return r}
 // ---------- snapshots: what changed since the last refresh (drives sounds, effects and the result banner) ----------
 function snap(){const cut=new Set(),tok={};for(const s of G.st)for(const x of s.w){if(x.cut)cut.add(x.u);tok[x.u]=x.tok.length}let side=0;for(const s of G.st)side+=s.side.length;
   return {g:G.seed+':'+G.mission,logN:G.logN,dial:G.dial,cut,tok,side,valid:G.valid.length,over:!!G.over,rf:G.ms.rf?G.ms.rf.at:null,turn:G.turn}}
@@ -8412,23 +8438,23 @@ function refresh(){if(!G||!UI.started)return;try{if(window.PerfHUD)PerfHUD.wake(
   renderTable(V);renderOpenDrawer();audioMood(V);
   const need=humanNeeded();
   if(need&&need!==UI.lastNeed){UI.lastNeed=need;if(ANIM)sfx('turn')}if(!need)UI.lastNeed=null;
-  schedule();netAfter();try{hlpAfter()}catch(e){console.error(e)}}
+  schedule();netAfter();try{hlpAfter()}catch(e){console.error(e)}if(UI.first)FG.step()}
 function humanNeeded(){if(!G||G.over)return null;const p=passTo();if(p>=0)return 'pass'+p;const v=viewer();if(v<0)return null;const s=decider();if(s===v)return 'me'+G.turn+':'+(G.q?G.q.kind:G.step);return null}
-function saveNow(){if(NET.on)return;try{if(G&&!G.over&&humans().length)localStorage.setItem(SAVE,JSON.stringify({G,ui:{holder:UI.holder,rt:UI.rt,camp:UI.camp?UI.camp.id:null}}));else if(G&&G.over)localStorage.removeItem(SAVE)}catch(e){}}
+function saveNow(){if(NET.on)return;if(UI.first){FG.store();return}try{if(G&&!G.over&&humans().length)localStorage.setItem(SAVE,JSON.stringify({G,ui:{holder:UI.holder,rt:UI.rt,camp:UI.camp?UI.camp.id:null}}));else if(G&&G.over)localStorage.removeItem(SAVE)}catch(e){}}
 // ---------- the computer crew ----------
 function aiHeld(){return !!(G&&!G.over&&UI.brief)}
 // one step of the computer crew is waiting to happen; aiNow() (a tap on the table) ends that wait, never more than one step
 function aiLater(f,ms){UI.aiFn=f;UI.aiT=setTimeout(()=>{UI.aiT=null;UI.aiFn=null;f()},ms)}
 function aiNow(){const f=UI.aiFn;if(!UI.aiT||!f)return false;clearTimeout(UI.aiT);UI.aiT=null;UI.aiFn=null;UI.aiNotBefore=0;TBL.sayT=0;f();return true}
-function schedule(){if(isClient()||UI.aiT||!G||G.over||UI.pause||!UI.started||aiHeld()||window.GXR&&GXR.isOpen())return;
+function schedule(){if(UI.first&&FG.card||isClient()||UI.aiT||!G||G.over||UI.pause||!UI.started||aiHeld()||window.GXR&&GXR.isOpen())return;
   if(UI.sel&&UI.sel.off)return;                 // a human is choosing an any-time card: wait
   const s=decider();const open=G.step==='claim'||G.step==='snip';
-  if(s>=0&&isHuman(s)&&!open){if(UI.offChecked!==G.logN){UI.offChecked=G.logN;const st=aiStep();if(st&&!isHuman(st.seat))UI.aiT=setTimeout(()=>{UI.aiT=null;if(G&&!G.over&&!UI.pause&&!legal(st.m,st.seat))applyMove(st.m,st.seat)},ANIM?AIDELAY/UI.speed:0)}return}
+  if(s>=0&&isHuman(s)&&!open){if(UI.offChecked!==G.logN){UI.offChecked=G.logN;const st=UI.first?FG.crew(aiStep()):aiStep();if(st&&!isHuman(st.seat))UI.aiT=setTimeout(()=>{UI.aiT=null;if(G&&!G.over&&!UI.pause&&!legal(st.m,st.seat))applyMove(st.m,st.seat)},ANIM?AIDELAY/UI.speed:0)}return}
   if(passTo()>=0&&!open)return;
   let d=ANIM?AIDELAY/UI.speed:0;if(open&&humans().length&&ANIM)d=Math.max(d,2200/UI.speed);if(ANIM&&UI.aiNotBefore)d+=Math.max(0,UI.aiNotBefore-Date.now());
   if(!ANIM&&open&&humans().length)d=AIDELAY;
   aiLater(()=>{if(!G||G.over||UI.pause)return;if(UI.sel&&UI.sel.off){schedule();return}
-    let st=null;try{st=aiStep()}catch(e){console.error(e);return}if(!st)return;if(isHuman(st.seat))return;
+    let st=null;try{st=UI.first?FG.crew(aiStep()):aiStep()}catch(e){console.error(e);return}if(!st)return;if(isHuman(st.seat))return;
     const go=()=>{UI.aiT=null;if(!G||G.over||UI.pause)return;if(legal(st.m,st.seat)){refresh();return}applyMove(st.m,st.seat)};
     const say=ANIM&&st.m.a!=='q'?announce(st.m,st.seat):0;if(say)aiLater(go,say);else go()},d)}
 // a narrator line of a timed job: nobody plays while it is told
@@ -8451,7 +8477,7 @@ function uOf(id){const m=/u(\d+)$/.exec(String(id));return m?+m[1]:null}
 // what the crew changed stays ringed in the actor's colour until my own next move
 function crewMarks(log,us){const l=log.find(x=>x.c!=='turn'&&x.c!=='big');const a=l&&G.seats.find(q=>q.nm===l.t.split(/[ ':]/)[0]);if(!a)return;
   if(!TBL.chg||a.i===viewer())TBL.chg=new Map();if(a.i!==viewer())us.forEach(u=>TBL.chg.set(u,SEATC[posOf(a.i)%5]))}
-function kitReset(){toldStop();TBL.chg=TBL.hot=null;TBL.sayT=0;UI.gameN=(UI.gameN||0)+1;UI.fuseG=null;UI.fuseMax=0;UI.sel=null}
+function kitReset(){if(UI.first)FG.leave();toldStop();TBL.chg=TBL.hot=null;TBL.sayT=0;UI.gameN=(UI.gameN||0)+1;UI.fuseG=null;UI.fuseMax=0;UI.sel=null}
 function shortEq(id){return ({eq1:'Tag two different neighbours',eq2:'Trade a wire face down',eq3:'Probe three wires',eq4:'Show one of your values',eq5:'Probe a whole stand',eq6:'Fuse back one step',eq7:'Wake spent tools',eq8:'Everyone says yes or no',eq9:'Your miss burns nothing',eq10:'Say two values',eq11:'Skip, pick who is next',eq12:'Tag two equal neighbours',eqY:'Two more gear cards',eq22:'Mark a lone value',eq33:'Used gear works again',eq99:'Solo-cut two',eq1010:'Cut a random number',eq1111:'Pull a crewmate wire'})[id]||''}
 function missionCards(V){const n=G.mission,M=MISSIONS[n],ms=V.ms;const o={mission:{number:n,name:M.nm,text:M.text,difficulty:Math.min(5,1+Math.floor((n-1)/13))},numbers:[],constraints:[],challenges:[]};
   if(ms.gate){o.numbers=ms.gate.vals.map((v,i)=>({value:v,done:i<ms.gate.at}));o.sequence={side:ms.gate.req===4?'B':'A',at:ms.gate.at}}
@@ -8590,7 +8616,7 @@ function renderRef(){const E=refEntries();let h='',sec='';for(const e of E){if(e
 function saveSettings(){lsSet('sf_set',{speed:UI.speed,why:UI.why})}
 function loadSettings(){const s=lsGet('sf_set',{});if(s.speed)UI.speed=s.speed;UI.why=s.why!==false}
 function renderSettings(){const sp=[[.5,'Slow'],[1,'Normal'],[2,'Fast'],[5,'Very fast']];
-  GX.short('setd',$('#setbody'),()=>[['Rules',()=>GX.show('rulesd')],['Log',()=>GX.show('logd')],['Lessons','lessons'],['Boxes and cards','boxes']].concat(isClient()?[]:[['New game','newgame']]),()=>{$('#setbody').innerHTML=`<div class="setgrid">
+  GX.short('setd',$('#setbody'),()=>[['Rules',()=>GX.show('rulesd')],['Log',()=>GX.show('logd')],['Practise one rule','lessons'],['Boxes and cards','boxes']].concat(isClient()?[]:[['New game','newgame']]),()=>{$('#setbody').innerHTML=`<div class="setgrid">
   <div><div class="lbl">Sound</div><div class="row"><button class="btn${SND.on?' on':''}" data-a="snd" id="sndbtn">${ico('snd')}Sound ${SND.on?'on':'off'}</button><button class="btn${SND.music?' on':''}" data-a="mus" id="musbtn">${ico('music')}Music ${SND.music?'on':'off'}</button><button class="btn small" data-gx="musicd">${ico('music')}Pick songs</button></div></div>
   <div><div class="lbl">Pictures</div><div class="row"><button class="btn small${LOWGFX?' on':''}" data-a="gfx" id="gfxbtn">Low graphics ${LOWGFX?'on':'off'}</button></div></div>
   <div><div class="lbl">Computer crew speed</div><div class="row">${sp.map(([v,l])=>`<button class="btn small${UI.speed===v?' on':''}" data-a="speed" data-v="${v}">${l}</button>`).join('')}</div></div>
@@ -8600,7 +8626,7 @@ function renderSettings(){const sp=[[.5,'Slow'],[1,'Normal'],[2,'Fast'],[5,'Very
 // ---------- campaign progress ----------
 function jobProg(){if(!UI.prog)UI.prog=lsGet('sf_camp',{v:1,jobs:{}});return UI.prog}
 function unlocked(n){const c=jobProg();return n===1||!!(c.jobs[n-1]&&c.jobs[n-1].w)||!!(c.jobs[n]&&c.jobs[n].p)}
-function recordResult(){if(!humans().length)return;const c=jobProg();const n=G.mission;const j=c.jobs[n]=c.jobs[n]||{p:0,w:0,best:null};j.p++;
+function recordResult(){if(!humans().length||UI.first)return;const c=jobProg();const n=G.mission;const j=c.jobs[n]=c.jobs[n]||{p:0,w:0,best:null};j.p++;
   if(G.over.win){j.w++;const r={left:G.dial,turns:G.turn,np:G.np};if(!j.best||(r.left!=null&&(j.best.left==null||r.left>j.best.left))||(r.left===j.best.left&&r.turns<j.best.turns))j.best=r}lsSet('sf_camp',c)}
 
 </script>
@@ -8675,7 +8701,7 @@ function crewOrder(V){const me=V.seat>=0?V.seat:kitMe();const o=[];for(let j=1;j
 function fuseTotal(){if(G.dial==null)return G.ms.robotFuse?13:0;const M=MISSIONS[G.mission];let st=M.dial==='players'?G.np:M.dial==='players+1'?Math.min(DIAL_MAX,G.np+1):M.dial;if(G.twist&&G.twist.id==='short-fuse')st-=G.twist.param||1;st=Math.max(1,st);UI.fuseMax=Math.max(UI.fuseMax||0,st,G.dial);if(UI.fuseG!==G.seed+':'+G.mission){UI.fuseG=G.seed+':'+G.mission;UI.fuseMax=Math.max(st,G.dial)}return UI.fuseMax}
 function fuseHTML(){const tot=fuseTotal();if(!tot)return '';const left=G.dial!=null?G.dial:Math.max(0,13-(G.ms.robotFuse?G.ms.robotFuse.at:0));const burnt=Math.max(0,Math.min(tot,tot-left));
   let seg='';for(let i=0;i<tot;i++)seg+=`<i class="${i<burnt?'ash':'rope'}${i===burnt?' next':''}"></i>`;
-  return `<div class="fz${left<=1?' danger':''}" data-left="${left}" data-tot="${tot}"><span class="lit">${ico('fuse')}</span><div class="rp">${seg}<b class="spark" style="left:${(burnt/tot*100).toFixed(1)}%"></b></div><svg class="bm" viewBox="0 0 24 24" width="26" height="26">${ICO.bomb}</svg></div>`}
+  return `<div class="fz${left<=1?' danger':''}" data-left="${left}" data-tot="${tot}"><span class="lit">${ico('fuse')}</span><div class="rp">${seg}<b class="spark" style="left:${(burnt/tot*100).toFixed(1)}%"></b></div><svg class="bm" viewBox="0 0 24 24" width="26" height="26">${ICO.bomb}</svg>${G.dial!=null?'<span class="mlc">misses left</span>':''}</div>`}
 function trackHTML(V){if(V.validOff)return '';let h='';for(let v=1;v<=12;v++){if(V.blueMax&&v>V.blueMax)break;const done=V.valid.includes(v);h+=`<i class="cn12${done?' done':''}">${done?'✓':v}</i>`}return `<div class="trk">${h}</div>`}
 // the wires the crew must cut: reds are not among them (never named, they show themselves at the end), except where the job is to grab the reds
 function wires(f){const reds=hasRule(G.mission,'redTriple');return G.st.reduce((a,s)=>a+s.w.filter(x=>(reds||!isRed(x.id))&&(!f||f(x))).length,0)}
@@ -8760,7 +8786,7 @@ function setSay(t,hold){const el=document.getElementById('say');if(!el)return;if
   el.textContent=t;el.className=hold?TBL.cap||'':'';if(!hold)TBL.cap='';const s=G&&!G.over?curSeat():-1;el.style.setProperty('--sc',s>=0?SEATC[posOf(s)%5]:'transparent')}
 function toast(t){TBL.capSeat=-1;const w=String(t).split(/\s+/).slice(0,8).join(' ');setSay(w,typeof plRead==='function'?plRead(w):4000);if(typeof plWait==='function')plWait();const l=document.getElementById('live');if(l)l.textContent=t}
 // ---------- the whole table ----------
-function renderTable(V){if(!G)return;const tb=document.getElementById('tb');if(!tb)return;
+function renderTable(V){if(!G)return;const tb=document.getElementById('tb');if(!tb)return;if(UI.first)FG.aim(V);
   if(TBL.hot&&!TBL.hotNew&&Date.now()>=TBL.sayT)TBL.hot=null;TBL.hotNew=0;const g=glowInfo(V);TBL.lastG=g;const me=V.seat>=0?V.seat:-1;
   // crew
   const order=crewOrder(V).filter(s=>V.stands.some(st=>st.owner===s));let crew='';const zm=!!TBL.zm&&order.length>0;if(zm)zoomPick(V,g,order);
@@ -8779,7 +8805,7 @@ function renderTable(V){if(!G)return;const tb=document.getElementById('tb');if(!
   tb.classList.toggle('over',!!G.over);tb.classList.toggle('pick',!!UI.sel||!!(V.q&&V.q.who===me));tb.classList.toggle('learn',G.mission<=3||!!UI.coach||!!UI.tut);tb.classList.toggle('up',!!G.up);tb.classList.toggle('mineon',!!mine);tb.classList.toggle('dng',G.dial!=null&&G.dial<=1&&!G.over);
   setSay(sayText(V));
   renderOverlays(V);
-  layoutTable();flushFx();placeGhost(V);
+  layoutTable();flushFx();placeGhost(V);if(UI.first)FG.ring();
   clearTimeout(TBL.lt);TBL.lt=setTimeout(()=>{try{layoutTable()}catch(e){}},320)}
 // ---------- short portrait screens (< 600 px tall): one crewmate zoomed to full-size wires, the others as compact rows ----------
 // The zoomed crewmate follows the move: when what glows changes and the zoomed one has nothing to tap, the zoom moves to the
@@ -8792,6 +8818,7 @@ function zoomPick(V,g,order){const cnt={};for(const s of order){let n=0;for(cons
     try{const p=ghostPlan(V);if(p&&p.u!=null)pref=seatOfU(p.u)}catch(e){}
     if(pref==null||!hot.includes(pref))try{const W=wwk(V);const m=W&&W.suggestion&&W.suggestion.m;if(m&&m.st!=null)pref=ownerOf(m.st)}catch(e){}
     UI.zoom=hot.includes(pref)?pref:hot.slice().sort((a,b)=>cnt[b]-cnt[a])[0]}}
+  if(TBL.zfix!=null&&order.includes(TBL.zfix))UI.zoom=TBL.zfix;TBL.zfix=null;   // the first game points at a wire of this crewmate
   if(UI.zoom==null)UI.zoom=hot.length?hot[0]:order[0]}
 // the zoom hint holds the message line only until the next tap, so the tap's own explanation (e.g. on a red wire) is never hidden
 document.addEventListener('pointerdown',()=>{TBL.tapAt=Date.now();if(TBL.zhintT&&TBL.sayT===TBL.zhintT)TBL.sayT=0;TBL.zhintT=0},true);
@@ -8885,7 +8912,7 @@ function renderOverlays(V){const ov=document.getElementById('over'),cv=document.
     const h=`<div class="card2 briefc"><div class="bn">${n}</div><div class="bvil" aria-hidden="true"></div><h2>Goal</h2><p class="bgoal">Cut all ${wires()} wires before the fuse (${G.dial==null?'timer':G.dial+(G.dial===1?' step':' steps')}) runs out.</p>${redRule(V)}<ul class="bpts"><li>Match a crew wire. Both wires are cut.</li><li>Wrong guess. The fuse burns one step.</li><li>Hold all of a number? Cut them alone.</li></ul>${chips.map(c=>`<p class="brule">${ico(c[0])}<b>${esc(c[1])}</b>: ${esc(c[2]||'')}</p>`).join('')}${n===1?'<p class="blg">Warm-up job: try a match, a solo cut and your Twin Probe.</p>':''}<p class="blg"><span class="star">★</span> = foreman, goes first. ${(()=>{const me=V.seat>=0?V.seats[V.seat]:null;const it=me&&me.ch&&CHARS[me.ch]&&ITEMS[CHARS[me.ch].item];return it?`<u class="tl" style="--ai:var(--a-${CHARS[me.ch].item})"></u> = your ${esc(it.n)}, once per job. `:''})()}Tap a name for help.</p><p class="bjob">Job ${n}: ${esc(M.nm)}</p>${JOBTIP[n]?`<p class="btip"><b>Tip</b> ${esc(JOBTIP[n])}</p>`:''}<p class="bstar">&#10003; Clean job: ${missCap(cleanCap(n))}</p><button class="big go" data-a="briefok">Go</button></div>`;if(cv._s!==h){cv._s=h;cv.innerHTML=paintHTML(h)}}
   else if(p>=0){cv.hidden=false;const h=`<div class="card2 pass"><h2>${esc(nm(p))}</h2><button class="big go" data-a="take" data-seat="${p}">${ico('eye')}I am ${esc(nm(p))}</button></div>`;if(cv._s!==h){cv._s=h;cv.innerHTML=h}}
   else{cv.hidden=true;cv._s=''}
-  if(G.over){if(UI.camp&&UI.campShown){ov.hidden=true}else{ov.hidden=false;const w=!!G.over.win;const next=jobStep(G.mission,1);const why=w?'':overWhy(G.over.why,G.over.by,V);const crewBlame=!w&&blameCrew(G.over.why,G.over.by,V);
+  if(G.over){if(UI.first||UI.camp&&UI.campShown){ov.hidden=true}else{ov.hidden=false;const w=!!G.over.win;const next=jobStep(G.mission,1);const why=w?'':overWhy(G.over.why,G.over.by,V);const crewBlame=!w&&blameCrew(G.over.why,G.over.by,V);
     const h=`<div class="card2 end ${w?'win':'lose'}"><div class="endart" aria-hidden="true"></div><h2>${w?'DEFUSED!':'BOOM!'}</h2>${why?`<p>${esc(why+lastMissSay(G.over,V))}</p>`:''}<p class="endline">${esc(UI.coach?(w?STORY.coach.winText:STORY.coach.loseText):(crewBlame?crewBlame:(w?STORY.quick.win:STORY.quick.lose)[G.mission%3]))}</p>${job1Check()}${!UI.coach&&w?`<p class="endstar ${(G.stats.miss||0)<=cleanCap(G.mission)?'got':''}">${(G.stats.miss||0)<=cleanCap(G.mission)?'&#10003; Clean job!':'Clean job needs '+missCap(cleanCap(G.mission))+'. Try again?'}</p>`:''}<p class="endstat">${G.stats.turns||G.turn} turns · ${G.stats.miss||0} miss${(G.stats.miss||0)===1?'':'es'} · ${wires(q=>q.cut)}/${wires()} wires cut</p>${UI.coach?`<div class="row"><button class="big go" data-ce="${UI.coach.pro?'chapter':'play'}">${ico('play')}${UI.coach.pro?'Start chapter 1':'Play a real game'}</button><button class="big" data-ce="again">${ico('flip')}Play it again</button></div>`:isClient()?'<p>Wait for the host</p>':`<div class="row">${w&&next&&!UI.camp?`<button class="big go" data-a="next">${ico('fwd')}Next job</button>`:''}<button class="big${w&&next&&!UI.camp?'':' go'}" data-a="again">${ico('flip')}Again</button><button class="big" data-a="board">${ico('map')}Jobs</button></div>`}</div>`;
     if(ov._s!==h){ov._s=h;ov.innerHTML=h}}}
   else{ov.hidden=true;ov._s=''}}
@@ -8970,7 +8997,7 @@ function placeGhost(V){const gh=document.getElementById('ghost');const tb=docume
   TBL.ghostSig=sig}
 function ghostDone(kind){if(!UI.ghost)return;if(kind==='info')UI.ghost.info=0;if(kind==='turn')UI.ghost.turn=0;lsSet('sf_ghost',{info:UI.ghost.info,turn:UI.ghost.turn});const gh=document.getElementById('ghost');if(gh)gh.remove()}
 // ---------- input ----------
-function tapTile(si,k){const V=UI.V;if(!V||V.seat<0||G.over||UI.brief)return;const own=ownerOf(si)===V.seat;
+function tapTile(si,k){if(UI.first&&FG.ended()){refresh();return}const V=UI.V;if(!V||V.seat<0||G.over||UI.brief)return;const own=ownerOf(si)===V.seat;
   if(UI.ghost&&UI.ghost.info&&V.q&&V.q.kind==='infoStd'&&own)ghostDone('info');
   if(own)onMine(si,k);else onTile(si,k)}
 function autoFire(){const sel=UI.sel,V=UI.V;if(!sel||sel.mode!=='dual'||!sel.tg.length||sel.v==null)return false;if(sel.two&&sel.v2==null)return false;const need=toolN(sel.tool);if(need!==99&&sel.tg.length<need)return false;
@@ -9073,9 +9100,9 @@ document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest
 // review R1 (row 6): job 1 is short, so its result card shows which core moves you used, and what to try next job
 function job1Check(){if(!G||G.mission!==1||UI.coach||UI.tut||UI.camp)return '';const me=UI.V&&UI.V.seat>=0?UI.V.seat:-1;if(me<0)return '';
   const H=G.hist.filter(h=>h.seat===me);const it=G.seats[me]&&G.seats[me].ch&&CHARS[G.seats[me].ch]?ITEMS[CHARS[G.seats[me].ch].item]:null;
-  const L=[['Match',H.some(h=>h.kind==='dual'&&h.ok)],['Wrong guess',H.some(h=>h.kind==='dual'&&!h.ok)],['Solo cut',H.some(h=>h.kind==='solo')]];if(it)L.push([it.n,!!G.seats[me].chUsed]);
+  const L=[['Match',H.some(h=>h.kind==='dual'&&h.ok)],...(H.some(h=>h.kind==='dual'&&!h.ok)?[['Wrong guess',true]]:[]),['Solo cut',H.some(h=>h.kind==='solo')]];if(it)L.push([it.n,!!G.seats[me].chUsed]);
   const miss=L.filter(x=>!x[1]).map(x=>x[0]);
-  return `<p class="jchk">${L.map(x=>`<span class="${x[1]?'on':''}">${x[1]?'✓':'○'} ${esc(x[0])}</span>`).join('')}</p>${miss.length?`<p class="jnext">Next job, try: ${esc(miss.filter(x=>x!=='Wrong guess').join(', ')||'reading the tokens')}.</p>`:''}`}
+  return `<p class="jchk">${L.map(x=>`<span class="${x[1]?'on':''}">${x[1]?'✓':'○'} ${esc(x[0])}</span>`).join('')}</p>${miss.length?`<p class="jnext">Next job, try: ${esc(miss.join(', ')||'reading the tokens')}.</p>`:''}`}
 // a drawer is taller than its text: a tap on its blank part closes it, like a tap outside a popup (never a silent tap over the board)
 document.addEventListener('click',e=>{const b=e.target;if(b&&b.classList&&b.classList.contains('gx-drawer-body')&&typeof GX!=='undefined'&&GX.open){GX.close()}});
 
@@ -9091,7 +9118,7 @@ const plEsc=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const signs=()=>!!G&&(hasRule(G.mission,'speech')||{}).what==='numbers';
 // "Amber" (the viewer) becomes "you"/"your": the log is written for everyone, the caption for the person holding the phone
 function plain(t){const me=plSeat();t=String(t||'');
-  t=t.replace(/All four (\S+)s are cut: validation token \S+ goes on the track\./,'All four $1s are done.').replace(/solo-cuts 2 × (\S+)\./,'cuts both $1s alone.').replace(/solo-cuts 4 × (\S+)\./,'cuts all four $1s alone.')
+  t=t.replace(/All four (\S+)s are cut: validation token \S+ goes on the track\./,'All $1s are done.').replace(/solo-cuts 2 × (\S+)\./,'cuts both $1s alone.').replace(/solo-cuts 4 × (\S+)\./,'cuts all four $1s alone.')
     .replace(/(\d+) wires of (\w+)\b/g,"$1 of $2's wires").replace(/a wire of (\w+)\b/g,"one of $1's wires").replace(/says "([^"]+)"/,(signs()?'signs':'says')+' $1');
   if(me<0)return t;const n=plEsc(nm(me));
   return t.replace(new RegExp("one of "+n+"'s wires",'g'),'one of your wires').replace(new RegExp("of "+n+"'s wires",'g'),'of your wires')
@@ -9145,7 +9172,7 @@ function plPop(big,cls){const c=document.getElementById('strip');if(!c)return;le
   if(V.q&&V.q.who===me&&V.q.kind==='infoStd')return 'Tap one of your own wires to show it to the crew.';
   if(V.legal&&s===me&&!(V.q&&V.q.who===me)){const sel=UI.sel;
     if(sel&&sel.mode==='dual'&&!sel.tool&&!sel.two){if(sel.tg.length&&sel.v==null)return 'Now tap the number you think it has.';if(sel.v!=null&&!sel.tg.length)return 'Now tap the crew wire that matches.'}
-    if(!sel&&t==='Tap a glowing wire')return plSweep()?'Your turn. '+plSweep():V.legal.solo.length?'Guess a crew wire, or cut your green ones.':'Your turn: tap a crew wire you can guess.';
+    if(!sel&&t==='Tap a glowing wire')return plSweep()?'Your turn. '+plSweep():V.legal.solo.length?'Guess a crew wire, or cut a number only you still hold.':'Your turn: tap a crew wire you can guess.';
     if(!sel&&t==='Tap your glowing wires')return 'You hold them all: tap to cut.'}
   if(V.q&&V.q.who===me&&V.q.kind==='tickBox'&&G.ms.sheet&&G.ms.sheet.k==='dialGrid')return 'Tick a pair. Full: red burns a step, green gives one back.';
   if(V.legal&&s===me&&!UI.sel&&V.legal.other.some(m=>m.a==='cup'))return 'Tap a crew wire, or the cup to pass.';
@@ -9196,7 +9223,7 @@ function noteSet(u,codes){const m=notes();if(codes.length)m[u]=codes.sort((a,b)=
 const clNm=c=>c===13?'Y':c===14?'R':c===15?'E':String(c);
 function clShort(a){const b=a.filter(c=>c<13),c=a.filter(c=>c>12).map(clNm).join(''),n=b.length,run=n>2&&b[n-1]-b[0]===n-1;
   const t=run?b[0]+'-'+b[n-1]:n>3?b.slice(0,2).join('·')+'…':b.join('·');return t+c}
-function noteBtn(){return clCan()&&!(window.GXST&&GXST.active())&&UI.V.stands.some(s=>!s.mine&&s.slots.some(x=>!x.cut))?`<button class="chip sm nb${CL.noting?' on':''}" data-note aria-pressed="${CL.noting}">${CL.noting?'Done':'Notes'}</button>`:''}
+function noteBtn(){return UI.first?FG.undoBtn():!UI.sel&&clCan()&&!(window.GXST&&GXST.active())&&UI.V.stands.some(s=>!s.mine&&s.slots.some(x=>!x.cut))?`<button class="chip sm nb${CL.noting?' on':''}" data-note aria-pressed="${CL.noting}">${CL.noting?'Done':'Notes'}</button>`:''}
 function padClose(){if(CL.pad){CL.pad.remove();CL.pad=null}}
 function padOpen(u){padClose();const f=clSlot(u),t=tileEl(u),tb=document.getElementById('tb');if(!f||!t)return;const V=UI.V;
   const codes=[];for(let v=1;v<=V.blueMax;v++)codes.push(v);if(V.tot.Y)codes.push(13);if(V.markers.redN)codes.push(14);if(V.ew)codes.push(15);
@@ -9247,6 +9274,7 @@ function clDecorate(){const tb=document.getElementById('tb');if(!tb)return;tb.qu
 (function(){const o=refresh;refresh=function(){if(CL.noting&&!clCan()){CL.noting=false;padClose()}o();try{if(G&&UI.started){const x=CL.ex;clExample();clDecorate();if(CL.ex!==x)setSay(sayText(UI.V))}}catch(e){console.error(e)}}})();
 (function(){const o=kitReset;kitReset=function(){CL.hint=CL.ex=null;CL.noting=false;padClose();return o.apply(this,arguments)}})();
 (function(){const o=sayText;sayText=function(V){const t=o(V);if(!clCan())return t;
+  if(UI.first&&FG.now&&!hintOn())return FG.now.t;
   if(CL.noting)return CL.pad?'Tap every number it could be.':'Notes: tap a crew wire, then its numbers.';
   const s=UI.sel,on=u=>!s||(s.mode==='dual'&&s.v==null&&s.tg.length===1&&G.st[s.tg[0].st].w[s.tg[0].k].u===u);
   if(hintOn()&&(!s||on(CL.hint.us[0])))return CL.hint.txt;
@@ -9268,7 +9296,7 @@ function scHint(V,m){if(!m)return '';if(m.a==='solo')return `You hold every ${VN
   const ow=ownerOf(m.st),who=ow===V.seat?'Your':nm(ow)+"'s",k=m.ks[0],kn=scKnown(V,m.st,k);
   return kn!=null?`${who} token says ${VN(kn)}: do you hold one?`:`${who} ${scOrd(k+1)} wire: which of your numbers fits?`}   // never the number to say
 // ---------- the job chip ----------
-function scPaint(){const jc=document.getElementById('jobchip');if(!jc||!G||!UI.V)return;jc.hidden=!UI.started;const t=(G.mission>90?'Lesson':'Job '+G.mission)+(G.over?' \u00b7 Done':G.phase==='turn'?' \u00b7 Turn '+Math.max(1,G.turn||1):' \u00b7 Setup');if(jc.textContent!==t)jc.textContent=t}
+function scPaint(){const jc=document.getElementById('jobchip');if(!jc||!G||!UI.V)return;jc.hidden=!UI.started||!$('#start').hidden;if(UI.first){FG.bar(jc);return}const t=(G.mission>90?'Lesson':'Job '+G.mission)+(G.over?' \u00b7 Done':G.phase==='turn'?' \u00b7 Turn '+Math.max(1,G.turn||1):' \u00b7 Setup');if(jc.textContent!==t)jc.textContent=t}
 (function(){const o=refresh;refresh=function(){o();try{if(G&&UI.started)scPaint()}catch(e){console.error(e)}}})();
 
 </script>
@@ -9763,11 +9791,14 @@ function defaultSetup(){const s=lsGet('sf_setup',null);const d={job:1,np:3,seats
 function fixSetup(s){s=s||UI.setup;if(!MISSIONS[s.job]||!jobList().includes(s.job))s.job=1;const M=MISSIONS[s.job];if(!M.pl.includes(s.np))s.np=M.pl.find(x=>x>=s.np)||M.pl[M.pl.length-1];const ok=allowedChars(s.job,s.np);s.chars=s.chars||[];for(let i=0;i<5;i++)if(s.chars[i]&&!ok.includes(s.chars[i]))s.chars[i]='';return s}
 function preset(v){const s=UI.setup;if(v==='solo')s.seats=['human','ai','ai','ai','ai'];if(v==='hot')s.seats=['human','human','human','human','human'];if(v==='watch')s.seats=['ai','ai','ai','ai','ai'];s.picked=v;renderStart()}
 function seatMode(s){const k=s.seats.slice(0,s.np).filter(x=>x==='human').length;return k===0?'watch':k===1?'solo':'hot'}
-function showStart(){if(isClient()){hideStart();return}clearTimeout(UI.aiT);UI.aiT=null;toldStop();UI.setup=UI.setup||defaultSetup();sndLoop('hum',true);musicSlot('tavern');$('#start').hidden=false;wideOff(false);renderStart();try{titleArt()}catch(e){}sndLoop('clock_loop',false)}
+function endLesson(){if(window.GXST)try{GXST.close()}catch(e){}}   // a lesson and its card never outlive the way to the title or into a real game
+function showStart(){if(UI.first)FG.toTitle();if(isClient()){hideStart();return}endLesson();$('#jobchip').hidden=true;clearTimeout(UI.aiT);UI.aiT=null;toldStop();UI.setup=UI.setup||defaultSetup();sndLoop('hum',true);musicSlot('tavern');$('#start').hidden=false;wideOff(false);renderStart();try{titleArt()}catch(e){}sndLoop('clock_loop',false)}
 // the table sizes itself on a big screen (tbl.js layoutTable); only the title uses the shared scale-up (gx-wide.js)
 function wideOff(on){const R=document.documentElement;if((R.getAttribute('data-gx-wide')==='off')===on)return;if(on)R.setAttribute('data-gx-wide','off');else R.removeAttribute('data-gx-wide');if(window.GXW)try{GXW.eval()}catch(e){}}
 function hideStart(){$('#start').hidden=true;wideOff(true);sndLoop('hum',false);if(G&&UI.started&&!G.over&&SND.slot==='tavern')musicStart()}
 function campLine(){try{if(typeof GXC==='undefined'||!window.CAMPAIGN)return '';const p=GXC.progress(),ch=window.CAMPAIGN.chapters,k=ch.findIndex(c=>!(p.ch[c.id]&&p.ch[c.id].beaten));return k<0?'All '+ch.length+' stops done':'Stop '+(k+1)+' of '+ch.length}catch(e){return ''}}
+// the way in: the first game in four stages (stages.js). The one-rule lessons are in the menu
+function firstBtn(){const s=FG.saved();return `<button class="${FG.done()?'btn':'big go'} first" data-a="first">${ico('book')}<span>${s?'First game: go on at stage '+s.f.stage:'First game: learn in 4 stages'}</span></button>${s?'<button class="btn small" data-a="firstnew">Start the first game again</button>':''}`}
 function renderStart(){const s=UI.setup,n=s.job,M=MISSIONS[n],c=jobProg();const saved=savedGame();const tutFirst=firstTime()&&typeof GXT!=='undefined'&&!GXT.isDone(TUT_GAME);const nh=s.seats.slice(0,s.np).filter(x=>x==='human').length;const more=!!(UI.moreOpen||NET.on),onl=isHost(),nOnl=onl?Math.min(s.np,NET.peers.length||1):0;
   let jobs='';for(const [a,b,label] of BOXES.concat(xBoxes())){jobs+=`<div class="box">${esc(label)}</div><div class="jobs">`;for(let k=a;k<=b;k++){const j=c.jobs[k];
       jobs+=`<button class="jt${j&&j.w?' done':''}${k===n?' sel':''}" data-a="job" data-n="${k}" aria-pressed="${k===n}" title="${esc(MISSIONS[k].nm)}"><b>${k}</b><span>${esc(MISSIONS[k].nm)}</span>${j&&j.w?'<i>✓</i>':''}${MISSIONS[k].audio||hasRule(k,'timer')?'<i class="t">⏱</i>':''}</button>`}jobs+='</div>'}
@@ -9775,12 +9806,12 @@ function renderStart(){const s=UI.setup,n=s.job,M=MISSIONS[n],c=jobProg();const 
   $('#start').innerHTML=`<div class="st-head"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true">${ICO.bomb}</svg><h1>Short Fuse</h1><span style="flex:1"></span>${G&&!G.over?'<button class="btn small" data-a="closestart">Back</button>':''}</div>
   <div class="st-body"><div class="st-main">
    <p class="st-goal">A team bomb puzzle: guess your crew's hidden wires from the clues and cut them all before the fuse burns out. Point at a red one and it explodes.</p>
+   ${firstBtn()}
    <div class="st-set"><div class="jobrow"><button class="btn" data-a="jobprev" aria-label="Previous job">${ico('back')}</button><div class="jobcur"><b>${n}</b><span>${esc(M.nm)}</span>${MISSIONS[n].audio||hasRule(n,'timer')?'<i class="t">⏱</i>':''}</div><button class="btn" data-a="jobnext" aria-label="Next job">${ico('fwd')}</button></div>
    <div class="seg" role="group" aria-label="Crew size"><span class="seglbl">Crew</span>${[2,3,4,5].map(k=>`<button class="btn small${s.np===k?' on':''}" data-a="np" data-v="${k}" ${M.pl.includes(k)?'':'disabled'}>${k}</button>`).join('')}</div>
    <div class="seg" role="group" aria-label="Computer level"><span class="seglbl">Computer</span>${['easy','normal','hard'].map(l=>`<button class="btn small${s.lv===l?' on':''}" data-a="lv" data-v="${l}">${LV_NAME[l]}</button>`).join('')}</div>${xYears(s)}</div>
-   <button class="big go" data-a="start">${ico('play')}${onl?'Start online ('+nOnl+')':nh===0?'Watch':'Play'}</button>${xTitle()}
+   <button class="${FG.done()?'big go':'btn second'}" data-a="start">${ico('play')}${onl?'Start online ('+nOnl+')':nh===0?'Watch':'Play'}</button>${xTitle()}
    <div class="st-pair"><button class="btn wide" data-a="story">${ico('map')}Journey<small>${esc(campLine())}</small><span class="cast" aria-hidden="true"><i class="c-brix"></i><i class="c-quill"></i><i class="c-mole"></i></span></button>
-   <button class="btn wide" data-a="offeryes">${ico('book')}Learn to play<small>10 short lessons</small></button>
    <button class="btn wide" data-a="boxes">${ico('cards')}Boxes and cards<small>${esc(BXP.sum())}</small></button>
    ${saved?`<button class="btn wide" data-a="resume">${ico('fwd')}Continue<small>Job ${saved.G.mission}</small></button>`:''}</div>
    <details class="more"${more?' open data-full="1"':''}><summary>More: seats, online play, all jobs <span aria-hidden="true">▾</span></summary>${more?`
@@ -9792,7 +9823,7 @@ document.addEventListener('toggle',e=>{if(e.target&&e.target.classList&&e.target
 function flashBtn(a,v){const e=document.querySelector('#start [data-a="'+a+'"][data-v="'+v+'"]');if(e){e.classList.add('tap');setTimeout(()=>e.classList.remove('tap'),260)}}
 function savedGame(){try{const s=JSON.parse(localStorage.getItem(SAVE)||'null');return s&&s.G&&!s.G.over&&!(s.G.ms.sheet&&s.G.ms.sheet.v!==2)?s:null}catch(e){return null}}
 function realtimeJob(n){const M=MISSIONS[n];return !!(M.audio||hasRule(n,'timer'))}
-function startJob(s){if(isClient())return;
+function startJob(s){if(isClient())return;endLesson();
   lsSet('sf_played',1);s=Object.assign({},s);s.names=(s.names||DEFNAMES).slice();let plan=null;
   if(isHost()){plan=netPlan(s);if(plan.err){NET.err=plan.err;UI.netOpen=true;netRender();return}NET.err='';s.np=plan.np;s.seats=plan.seats;s.names=plan.names;fixSetup(s)}
   if(!plan&&!s.camp)lsSet('sf_setup',{job:s.job,np:s.np,seats:s.seats,lv:s.lv,chars:s.chars,names:s.names,years:s.years});UI.lastSetup=s.camp?UI.lastSetup:s;
@@ -9809,7 +9840,7 @@ function startJob(s){if(isClient())return;
   if(humans().length===1&&!NET.on)UI.holder=humans()[0];
   if(window.GXW)try{GXW.eval()}catch(e){}   // wide screens: size the table now, not a second into the game
   UI.prev=snap();try{if(window.PerfHUD)PerfHUD.hitch()}catch(e){}musicStart();refresh()}
-function resumeSaved(){const s=savedGame();if(!s)return;lsSet('sf_played',1);kitReset();G=s.G;UI.holder=s.ui.holder;UI.rt=!!s.ui.rt;UI.brief=null;UI.started=true;UI.prev=snap();UI.sel=null;UI.campDone=0;UI.campShown=0;UI.camp=null;UI.ghost={info:0,turn:0};hideStart();musicStart();refresh()}
+function resumeSaved(){const s=savedGame();if(!s)return;endLesson();lsSet('sf_played',1);kitReset();G=s.G;UI.holder=s.ui.holder;UI.rt=!!s.ui.rt;UI.brief=null;UI.started=true;UI.prev=snap();UI.sel=null;UI.campDone=0;UI.campShown=0;UI.camp=null;UI.ghost={info:0,turn:0};hideStart();musicStart();refresh()}
 function renderIdle(){const say=document.getElementById('say');if(say)say.textContent='Waiting for the host';for(const id of ['crew','mine','gear','tray','fuse','track','cutc','clk']){const e=document.getElementById(id);if(e){e._s=null;e.innerHTML=''}}const ov=document.getElementById('over');if(ov)ov.hidden=true}
 // ---------- story chapters (the shared campaign kit) ----------
 function campMetrics(G){const st=G.stats||{};return {won:!!(G.over&&G.over.win),misses:st.miss||0,left:G.dial!=null?G.dial:0,turns:G.turn,solos:st.solo||0,eqUsed:st.eqUse||0}}
@@ -9894,6 +9925,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   // build one position: sp = {me:[..], s1:[..], s2:[..], dial, eq, real}
   function stack(sp) {
     try { GX.close(); } catch (e) { } try { hideStart(); } catch (e) { } try { GXH.setEnabled(false); GXH.hide(); } catch (e) { }
+    L.on = 1;   // from here on the table is the practice bomb: never saved, gone when the card closes
     var M = mission();
     UI.tut = false; UI.coach = null; kitReset(); clearTimeout(UI.aiT); UI.aiT = null; UI.rt = false; UI.started = false; UI.sel = null; UI.prev = null; UI.holder = -1; UI.offSeat = null; UI.campDone = 0; UI.campShown = 0; UI.wwk = null; UI.pause = false; UI.camp = null; UI.brief = null; UI.aiNotBefore = 0; UI.lastPrompt = null; UI.ghost = { info: 0, turn: 0 };
     UI.started = true;
@@ -9937,7 +9969,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       hints: ['One crew wire carries a token. What does it say?', { say: 'Point at the wire with the 5 token, then tap your 5.', target: two(tile(1, 5), 5) }],
       debrief: 'Token said 5, you hold a 5: both cut.' },
     { id: 'order', title: 'Read the rack', rule: 'Each rack runs low to high, left to right. A wire left of a 3 is never a 9.', par: 1,
-      goal: 'Example: right of Teal\'s 3 must be 3 or more. Now you: what is left of it? Cut that pair.',
+      goal: 'Each rack runs low to high. So right of Teal\'s 3 is 3 or more. What is left of it? Cut that pair.',
       setup: function () { return stack({ me: ['1', '9', '12'], s1: ['1', '3t', '10'], s2: ['7', '11t'] }); },
       success: function () { return cutOf(1) >= 2; },
       fail: missMsg('Racks run low to high: the wire left of the 3 is the small one, so the 1.'),
@@ -10005,15 +10037,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   // leaving the practice bomb: nothing of it is saved, and the board goes quiet
   function leave() {
-    if (!G || !UI.started || !L.on) return;
-    L.on = 0; UI.started = false; clearTimeout(UI.aiT); UI.aiT = null; UI.sel = null; UI.V = null;
+    var on = L.on; L.on = 0; if (!on || !G || !UI.started) return;
+    UI.started = false; clearTimeout(UI.aiT); UI.aiT = null; UI.sel = null; UI.V = null;
     if (L.mine) { delete MISSIONS[98]; delete BRIEFS[98]; L.mine = false; }
     G = null; try { GXH.hide(); } catch (e) { }
     ['over', 'cover'].forEach(function (id) { var e = document.getElementById(id); if (e) { e.hidden = true; e._s = ''; } });
     ['crew', 'mine', 'gear', 'tray', 'fuse', 'track', 'cutc', 'clk'].forEach(function (id) { var e = document.getElementById(id); if (e) { e._s = null; e.innerHTML = ''; } });
     try { showStart(); } catch (e) { }
   }
-  window.lessonsOpen = function () { if (!ready()) return; L.on = 1; GXST.picker(); };
+  window.lessonsOpen = function () { if (!ready()) return; GXST.picker(); };
   var go = function () {
     if (!ready() || typeof aiStep !== 'function') { setTimeout(go, 200); return; }
     // the practice crew waits for you (no misses, no cuts on your wires); the last lesson uses the real crew
@@ -10023,14 +10055,164 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       return oas.apply(this, arguments);
     };
     // lesson games are never saved over the player's real game
-    var sn = saveNow; saveNow = function () { if (!(window.GXST && GXST.active() && L.on)) return sn.apply(this, arguments); };
+    var sn = saveNow; saveNow = function () { if (!L.on) return sn.apply(this, arguments); };
     var settle = function () { if (!G) return false; if (G.logN !== L.ln) { L.ln = G.logN; L.t = Date.now(); } return Date.now() - L.t > 900; };   // the verdict comes at once: the practice crew's turn is not waited for
-    window.addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if (t === 'start' || t === 'retry') L.on = 1; if (t === 'close' && L.on) leave();
+    window.addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if (t === 'close') leave();
       document.documentElement.classList.toggle('lesson', t !== 'close' && t !== 'picker'); });
     GXST.init({ game: 'short-fuse', scenarios: lessons, noBtn: true, keepClear: ['.gx-bar', '#strip', '#say', '#tb .eqk', '#tb .tile', '#tb .plate', '#crew .sg', '#tray'], settled: settle });
   };
   setTimeout(go, 300);
 })();
+
+</script>
+<script>
+// ===================== first.js: the first game, the pure part (page: stages.js) =====================
+// One real job for three (you, Teal, Plum) in four stages: numbers 1 to 10, two yellows, one red, three gear cards. Rules and moves are the engine's.
+// Arranged so that each taught move is a good one: the deal, the crew's opening tokens, two of the crew's moves (script), and until the last stage
+// the crew leaves the taught wires to you and guesses no wrong wire (crewMove). The last stage is the normal computer crew.
+const FIRST=(function(){
+  const N=96,LAST=3,STAGES=4,blue=(v,j)=>(v-1)*4+j,Y2=60,Y4=62,R5=52;
+  const DEAL=[[1,1,2,3,4,4,5,7,8,9,10],[2,2,'y',3,4,5,6,6,8,9,10],[1,2,4,'Y',5,6,7,7,8,9,9],[1,3,3,5,'R',6,7,8,10,10]];
+  const GEAR=['eq6','eq4','eq9'],SHOW=8;   // SHOW = the wire you are pointed to for your opening token (Teal and Plum both match it)
+  function mission(){if(!MISSIONS[N])MISSIONS[N]=Object.assign({},MISSIONS[4],{n:N,nm:'First job',text:'Numbers 1 to 10, two yellows, one red, three gear cards.',pl:[3],blue:10,red:{m:'fixed',vals:[5.5]},yel:{m:'fixed',vals:[2.1,4.1]},rules:[]});
+    if(typeof BRIEFS!=='undefined')BRIEFS[N]=MISSIONS[N].text;return MISSIONS[N]}
+  function deal(){const M=mission(),used={};
+    newGame({np:3,mission:N,seats:['human','ai','ai'],level:'normal',names:typeof DEFNAMES!=='undefined'?DEFNAMES.slice(0,3):null,captain:0,seed:96});
+    G.st.forEach((s,i)=>{s.w=DEAL[i].map(v=>v==='y'?Y2:v==='Y'?Y4:v==='R'?R5:blue(v,used[v]=(used[v]==null?0:used[v]+1))).sort((a,b)=>sv(a)-sv(b)||a-b).map(newSlot)});
+    G.eq=GEAR.map(id=>({id,st:'locked',down:0,cover:null,perm:0}));G.eqPool=EQ_IDS.filter(id=>EQUIP[id].pool==='base'&&!GEAR.includes(id));G.eqOut=EQ_IDS.filter(id=>EQUIP[id].pool!=='base');
+    G.q=null;G.ag=[];G.agI=0;infoSetup(M);later('beginPlay');flow();return G}
+  const uncut=(seat,v)=>uncutOf(seat).filter(x=>cv(x.sl.id)===v);
+  const teal=()=>{for(const s of G.st)if(ownerOf(s.i)===1)return s;return null};
+  const dual=(x,v)=>({a:'dual',st:x.s,ks:[x.k],v});
+  const shown=sl=>sl.tok.some(t=>t.t==='n'||t.t==='y');
+  // stage 1: Plum tries a 1 at Teal's lowest wire. Stage 2 or 3: Plum guesses a 5 beside Teal's 6 and hits the yellow: one miss, and its token
+  function script(seat,f){if(seat!==2)return null;const t=teal();
+    if(f.stage===1&&!t.w[0].cut&&cv(t.w[0].id)===1&&uncut(2,1).length)return dual({s:t.i,k:0},1);
+    if(f.stage>=2&&f.stage<=LAST&&!f.missed&&G.dial>=2){const k=t.w.findIndex(x=>!x.cut&&!shown(x)&&cv(x.id)==='Y');if(k>=0&&uncut(2,5).length)return dual({s:t.i,k},5)}
+    return null}
+  const hits=m=>m.ks.some(k=>cv(G.st[m.st].w[k].id)===m.v);
+  const spared=m=>m.a==='eq'||m.a==='item'||!!m.tool||!!m.two||m.v==='Y'||m.a==='dual'&&(!hits(m)||cv(G.st[m.st].w[m.ks[0]].id)==='Y');
+  function crewMove(st,f){if(!st||!f||f.stage>LAST)return st;const seat=st.seat;
+    if(G.q){if(G.q.kind!=='infoStd'||G.q.who!==seat)return st;const want=seat===1?6:10,i=G.q.opts.findIndex(o=>cv(findU(o.d.u).sl.id)===want);return i<0?st:{seat,m:{a:'q',i}}}
+    const s=script(seat,f);if(s&&!legal(s,seat)){if(!hits(s))f.missed=1;return {seat,m:s}}
+    if(st.m.a==='pass'||!spared(st.m))return st;
+    const K=knowledge(seat);if(!K.legal)return st;const solo=(K.legal.solo||[]).find(m=>!spared(m));if(solo)return {seat,m:solo};
+    K.legal.plain=K.legal.plain.filter(m=>!spared(m));const m=factPick(K);return m?{seat,m}:st}
+  // what the player can use now
+  const yLeft=()=>G.st.some(s=>s.w.some(x=>!x.cut&&cv(x.id)==='Y'));
+  function over(f){const n=f.n;return f.stage===1?f.turns>=1&&!!n.hit||f.turns>=2:f.stage===2?f.turns>=2&&!!n.blind||f.turns>=3:f.stage===3?f.turns>=2&&!yLeft()||f.turns>=3:false}
+  return {N,LAST,STAGES,SHOW,mission,deal,crewMove,over,yLeft}})();
+
+</script>
+<script>
+// ===================== stages.js: the first game on the page: four visible stages on one real bomb =====================
+// Its cards, the one line, the ring, undo, "I know this", going on later. Deal and crew: first.js. UI.first is set while it runs; all other games never see it.
+const FG=(function(){
+  const F=FIRST,KEY='sf_first',NAME=['','First cut','Work out a wire','Gear and yellow','Finish the bomb'],GOAL=['','Cut your first pair','Cut a wire with no token','Cut the yellow pair',''];
+  let card=null,hist=[],now=null,zk='';
+  const on=()=>!!(UI.first&&G&&G.mission===F.N),st=()=>UI.first?UI.first.stage:0;
+  const pl=(n,w)=>n+' '+w+(n===1?'':'s'),Who=s=>nm(s)+"'s",word=v=>v==='Y'?'yellow':String(v);
+  const left=()=>wires()-wires(x=>x.cut);
+  const fresh=s=>({stage:s,turns:0,n:{},told:UI.first?UI.first.told:{},missed:UI.first?UI.first.missed:0,sum:UI.first?UI.first.sum:{}});
+  const saved=()=>{const s=lsGet(KEY,null);return s&&s.G&&s.G.st&&!s.G.over&&s.f&&s.f.stage>=1&&s.f.stage<=F.STAGES?s:null};
+  const done=()=>!!lsGet(KEY+'_done',0);
+  function store(){if(on()&&!G.over)lsSet(KEY,{f:UI.first,G})}
+  function calm(){clearTimeout(UI.aiT);UI.aiT=null;UI.aiFn=null;UI.sel=null;UI.wwk=null;UI.offChecked=null;UI.aiNotBefore=0;TBL.sayT=0;TBL.hot=TBL.chg=null;UI.campDone=0}
+  function begin(s){try{GX.close()}catch(e){}endLesson();UI.first=null;kitReset();calm();UI.started=false;UI.rt=false;UI.prev=null;UI.camp=null;UI.brief=null;UI.pause=false;UI.lastPrompt=null;UI.ghost={info:0,turn:0};UI.zoom=null;hist=[];zk='';
+    F.mission();UI.sim=1;try{if(s)G=s.G;else F.deal()}finally{UI.sim=0}
+    UI.first=s?s.f:fresh(1);UI.holder=0;UI.started=true;lsSet('sf_played',1);hideStart();if(window.GXW)try{GXW.eval()}catch(e){}UI.prev=snap();musicStart();
+    if(s&&s.f.end)stageEnd();else openCard()}
+  function start(){lsSet(KEY,null);begin(null)}
+  function resume(){begin(saved())}
+  function leave(){if(!UI.first)return;UI.first=null;document.documentElement.dataset.first='';hist=[];now=null;shut();calm()}
+  function full(){lsSet(KEY,null);lsSet(KEY+'_done',1);leave();UI.setup=Object.assign(defaultSetup(),{job:4,np:3,seats:['human','ai','ai','ai','ai']});startJob(Object.assign({},UI.setup,{captain:0}))}
+  // ---------- what I did, and the way back ----------
+  const mark=()=>JSON.stringify({f:UI.first,G});
+  function mine(m,before,dial0){const f=UI.first,n=f.n;const x=before;
+    if(m.a==='dual'||m.a==='solo'||m.a==='reveal')f.turns++;
+    if(m.a==='solo'){n.solo=(n.solo||0)+1;f.told.solo=1}
+    if(m.a==='dual'){if(m.tool)n.probe=1;if(x.hit){n.hit=(n.hit||0)+1;if(m.v==='Y')n.yellow=1;else if(!x.tok)n.blind=x.name}else n.miss=(n.miss||0)+1}
+    if(m.a==='eq'){n.gear=EQUIP[m.id].n;if(G.dial>dial0)n.back=1}
+    if(now&&now.k)f.told[now.k]=1}
+  function undo(){const u=hist.pop();if(!u)return;const s=JSON.parse(u);calm();shut();G=s.G;UI.first=s.f;UI.prev=snap();sfx('click');refresh()}
+  // ---------- the one line: a rule when it first matters, the thing itself ringed ----------
+  const tok=x=>x.tok.find(t=>t.t==='n'||t.t==='y');
+  function crewW(V){const o=[];for(const s of V.stands)if(!s.mine)s.slots.forEach((x,k)=>{if(!x.cut)o.push({x,k,si:s.i,who:s.owner,t:tok(x)})});return o}
+  const ended=()=>!G.over&&!G.q&&decider()===0&&F.over(UI.first);   // the stage is over: its card comes as soon as the caption is read
+  function due(V){if(ended())return null;const f=UI.first,s=st(),sel=UI.sel,say=(k,t,us,o)=>Object.assign({k,t,us:us||[]},o);
+    if(V.q&&V.q.who===0){if(V.q.kind!=='infoStd')return null;const w=V.stands.filter(q=>q.mine).flatMap(q=>q.slots).find(x=>x.v===F.SHOW);return say('show','Show the crew one wire to match. Tap your '+F.SHOW+'.',w?[w.u]:[])}
+    if(!V.legal||decider()!==0||V.q||s>F.LAST&&f.told.probe)return null;
+    const held=heldVals(0),W=crewW(V),my=v=>V.stands.filter(q=>q.mine).flatMap(q=>q.slots).filter(x=>!x.cut&&x.v===v).map(x=>x.u);
+    if(sel){   // the second tap: my own wire that answers the ringed one
+      if(sel.mode!=='dual'||sel.tool||sel.two||!sel.tg.length||sel.v!=null||s>F.LAST)return null;
+      const w=W.find(q=>q.si===sel.tg[0].st&&q.k===sel.tg[0].k);if(!w)return null;const r=factRead(V,w.si,w.k),one=r.vals.length===1?UNCODE(r.vals[0]):null;
+      if(one!=null&&held[one]){if(one==='Y')return say(null,'Tap your yellow: yellow matches only yellow.',my('Y').slice(0,1));return say(null,s===1?`Tap your ${one}: the same number cuts both wires.`:`Tap your ${one}.`,my(one).slice(0,1))}
+      return say(null,`This wire can be ${factList(r.vals)}. Tap yours.`,[])}
+    if(s===1){const w=W.find(q=>q.t&&held[q.t.v]);return w?say(null,`${Who(w.who)} token says ${w.t.v} and you hold one. Tap ${Who(w.who)} ${w.t.v}.`,[w.x.u]):null}
+    if(s===3){
+      const r=G.eq.find(e=>e.id==='eq6');if(r&&r.st==='ready'&&G.dial<3&&!f.n.gear)return say(null,'The fuse lost a step. Tap Rewind to win it back.',[],{el:'#gear [data-eq="eq6"]'});
+      if(F.yLeft()&&held.Y){const y=W.find(q=>q.t&&(q.t.t==='y'||q.t.v==='Y'));return y?say(null,`${Who(y.who)} wire is yellow, and you hold a yellow. Tap it.`,[y.x.u]):say('ypos','Yellow 4.1 sits right after the 4s. Which wire fits?',[],{el:'#gear .mk'})}
+      const d=W.filter(q=>factRead(V,q.si,q.k).vals.includes(14));if(d.length&&!f.told.red)return say('red','Red 5.5 sits between 5 and 6. Stay off the ringed wires.',d.map(q=>q.x.u),{bad:1})}
+    const sure=W.filter(q=>!q.t).map(q=>({q,r:factRead(V,q.si,q.k)})).filter(z=>z.r.vals.length===1&&held[UNCODE(z.r.vals[0])]&&z.r.vals[0]!==13)[0];
+    if(s===2&&!f.n.blind&&sure){const v=sure.r.vals[0],w=Who(sure.q.who),r=sure.r;return say(null,r.l&&r.l.v===V.blueMax?`Right of ${w} ${v} only ${v} fits: numbers end there. Tap it.`:`${clWhere(r,w).replace(/^./,c=>c.toUpperCase())}: only ${v} fits. Tap it.`,[sure.q.x.u])}
+    if(!f.told.solo&&s>1&&V.legal.solo.length){const v=V.legal.solo[0].v,us=my(v);return say('solo',`You hold all the ${word(v)}s left. Tap one: no risk, no partner.`,us)}
+    if(s===2&&!f.told.near){const z=W.filter(q=>!q.t).map(q=>({q,r:factRead(V,q.si,q.k)})).filter(z=>z.r.l&&z.r.r&&!z.r.vals.includes(14)&&z.r.vals.some(c=>held[UNCODE(c)])).sort((a,b)=>a.r.vals.length-b.r.vals.length)[0];
+      if(z&&z.r.vals.length<=4)return say('near',`${clWhere(z.r,Who(z.q.who)).replace(/^./,c=>c.toUpperCase())}: ${factList(z.r.vals)}. You choose.`,[z.q.x.u])}
+    if(s>F.LAST&&!f.told.probe&&!sure&&!V.legal.solo.length&&!W.some(q=>q.t&&held[q.t.v])&&V.legal.tools.dd)return say('probe','No sure wire? Twin Probe tests two at once, once a job.',[],{el:'#mine [data-chip]:not(.x)'});
+    return null}
+  function ring(){document.documentElement.dataset.first=st();document.querySelectorAll('.fgring,.fgbad').forEach(e=>e.classList.remove('fgring','fgbad'));if(!on()||!now||card||Date.now()<TBL.sayT)return;
+    for(const u of now.us){const e=tileEl(u);if(e)e.classList.add(now.bad?'fgbad':'fgring')}const e=now.el&&document.querySelector(now.el);if(e)e.classList.add('fgring')}
+  // ---------- what is explained later: one line on the first touch ----------
+  const LATER=[['#gear .eqk',3,'gear','Gear: opens when two wires of its number are cut.'],['#gear .mk',3,'mk','Where the red and yellow wires sit in the row.'],['#mine [data-chip]:not(.x):not(.fgundo)',4,'dd','Twin Probe: points at two wires at once, once a job.'],
+    ['#fuse',9,'','Each wrong guess burns a step. At 0: boom.'],['#cutc',9,'','Cut every wire and the crew wins.'],['#track',9,'','A tick means all four of that number are cut.']];
+  document.addEventListener('click',e=>{if(!on()||!e.target.closest)return;const stop=()=>{e.stopImmediatePropagation();e.preventDefault()};
+    if(e.target.closest('#jobchip')){stop();if(!card)openCard();return}
+    if(e.target.closest('.fgundo')){stop();undo();return}
+    if(card||UI.sel&&UI.sel.mode==='choose')return;
+    for(const [q,s,k,t] of LATER){const el=e.target.closest(q);if(!el)continue;if(st()>=s||k&&UI.first.told['t'+k]||el.classList.contains('fgring'))return;if(k)UI.first.told['t'+k]=1;stop();TBL.capSeat=-1;TBL.cap='';setSay(t+(s<9?' Stage '+s+' explains it.':''),plRead(t)+800);plWait();return}},true);
+  // ---------- the cards ----------
+  const wire=(v,c)=>`<i class="fw ${c||''}">${v}</i>`;
+  const PIC=[ '',()=>wire('','q" data-t="6')+'<b>+</b>'+wire(6,'b')+'<b>=</b>'+wire(6,'b x')+wire(6,'b x'),()=>wire(3,'b x')+wire('?','q')+wire(4,'b x'),()=>'<i class="fg" style="background-image:var(--a-eq6)"></i>'+wire('Y','y')+wire('Y','y')+wire('R','r'),()=>'<i class="fg" style="background-image:var(--a-dd)"></i>'+wire('?','q')+wire('?','q')];
+  const news=s=>s===1?['You and your crew win together: cut every wire on the table.','Your turn: tap a crew wire, then your wire with the same number.','Right: both wires are cut. Wrong: the fuse burns a step.','The fuse has '+pl(G.dial,'step')+'. At 0 the bomb goes off.']:
+    s===2?['Every rack runs low to high. There are four of each number.','So a cut or shown wire tells you about its neighbours.','Between a 3 and a 4 sits only a 3 or a 4.']:
+    s===3?['Gear opens when two wires of its number are cut. Each works once.','Yellow matches only yellow. 4.1 means: right after the 4s.','Red is never cut. Point at it and the bomb goes off.']:
+    ['Now you choose alone. Stuck? The bulb at the top works out one wire.','Your crew uses the gear now too. Tap a card to read it.','Twin Probe: once a job, point at two wires with one number.','Whoever holds only red shows it. All wires gone: you win.'];
+  const goalLong=s=>s===1?'cut your first pair.':s===2?'cut a wire that shows no token.':s===3?'cut the yellow pair, and stay off the red.':`cut the last ${left()} wires. The fuse has ${pl(G.dial,'step')}.`;
+  const met=()=>{const n=UI.first.n,s=st();return s===1?!!n.hit:s===2?!!n.blind:s===3?!F.yLeft():false};
+  function shut(){if(card){card.remove();card=null}}
+  function show(cls,title,html,btns){shut();clearTimeout(UI.aiT);UI.aiT=null;card=document.createElement('div');card.id='fgcard';card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-label',title);
+    card.innerHTML=`<div class="card2 ${cls}"><h2>${esc(title)}</h2>${html}<div class="row">${btns.map((b,i)=>`<button class="big${i?'':' go'}" data-fg="${i}">${esc(b[0])}</button>`).join('')}</div></div>`;
+    const born=Date.now();card.addEventListener('click',e=>{const b=e.target.closest('[data-fg]');if(!b||Date.now()-born<500)return;sfx('click');const f=btns[+b.dataset.fg][1];shut();f()});document.body.appendChild(card);refresh();card.querySelector('.go').focus({preventScroll:true})}
+  const list=a=>'<ul>'+a.filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>';
+  const title=s=>`Stage ${s} of ${F.STAGES}: ${NAME[s]}`;
+  function go(s){UI.first=fresh(s);hist=[];refresh()}
+  function openCard(){const s=st();show('fgo',title(s),`<p class="fgpic" aria-hidden="true">${PIC[s]()}</p>`+list(news(s))+`<p class="fggoal"><b>Goal:</b> ${esc(goalLong(s))}</p>`,[[UI.first.turns?'Go on':'Start',()=>refresh()]].concat(s<=F.LAST?[['I know this: skip',()=>{UI.first=fresh(s+1);hist=[];openCard()}]]:[]))}
+  const total=()=>`Together you cut ${wires(x=>x.cut)} of ${wires()} wires. The fuse has ${pl(G.dial,'step')} left.`;
+  function did(s){const n=UI.first.n,c=UI.first.sum;
+    return s===1?[n.hit?'You cut '+pl(n.hit,'pair')+' by reading a token.':'No pair yet. Tokens never lie: use them.',c.help?`${nm(c.help)} used the wire you showed.`:'',c.crew?`Your crew cut ${pl(c.crew,'more wire')}.`:'']:
+      s===2?[n.blind?`You worked out ${n.blind} with no token.`:'You can still work out wires from their neighbours.',n.solo?'You held all that was left of a number: no risk.':'',c.cm?`${nm(c.cm)} guessed wrong: one step gone, but that wire is now known.`:'']:
+      [n.yellow?'You cut the yellow pair.':F.yLeft()?'The yellow pair is still in the bomb.':'The yellow pair is gone.',n.back?'Rewind gave the fuse one step back.':'',G.st.some(q=>q.w.some(x=>!x.cut&&isRed(x.id)))?'The red wire is still in there, between 5 and 6.':'']}
+  function stageEnd(){const s=st();UI.first.end=1;store();sfx('phew');show('fgdone',`Stage ${s} done`,list(did(s))+`<p class="fgsum">${esc(total())}</p><p>Next: <b>${esc(title(s+1))}</b></p>`,[['Go on',()=>{UI.first=fresh(s+1);hist=[];store();openCard()}]].concat(s<F.LAST?[['I know this: skip stage '+(s+1),()=>{UI.first=fresh(s+2);hist=[];store();openCard()}]]:[]))}
+  function boom(){const by=G.over.by;show('fgboom','BOOM!',`<p>${esc(overWhy(G.over.why,by,UI.V)+lastMissSay(G.over,UI.V))}.</p><p>In a real job that is the end. Here you take the last move back.</p>`,hist.length?[['Take it back',undo]]:[['Start again',start]])}
+  function win(){const c=UI.first.sum,m=G.stats.miss||0,row=(a,b,t)=>`<tr><th>${a}</th><td><b>${b}</b>${esc(t)}</td></tr>`;lsSet(KEY,null);lsSet(KEY+'_done',1);
+    show('fgwin','Defused! You all win',`<table>${row('Wires cut',`${wires(x=>x.cut)} of ${wires()}`,'All cut is the only way to win.')}${row('Yours',c.mine||0,'The crew cut the rest: you win together.')}${row('Misses',m,m?'Each burnt one step and showed a wire.':'Not one step burnt.')}${row('Fuse left',G.dial,'At 0 you would all have lost.')}${row('Red','not touched','Shown at the end by whoever held it.')}</table><p>The full game starts at job 4: 12 numbers, red, yellow, three new gear cards.</p>`,[['Play the full game',full],['To the title',()=>showStart()]])}
+  // ---------- called from the files that own the table: ui.js, tbl.js, clues.js, scorecard.js, start.js ----------
+  const crew=x=>F.crewMove(x,UI.first);
+  function toTitle(){if(G&&!G.over)store();leave();tutLeave()}
+  function before(m,seat){const b={state:seat===0?mark():null,cut:wires(x=>x.cut),dial:G.dial};
+    if(m.a==='dual'){const ws=m.ks.map(k=>G.st[m.st].w[k]);Object.assign(b,{hit:ws.some(w=>cv(w.id)===m.v),tok:ws.some(w=>w.tok.length),name:Who(ownerOf(m.st))+' '+word(m.v)})}return b}
+  function played(b,m,seat){if(!UI.first)return;const c=UI.first.sum,dc=wires(x=>x.cut)-b.cut;
+    if(seat===0){hist.push(b.state);if(hist.length>20)hist.shift();c.mine=(c.mine||0)+dc;mine(m,b,b.dial)}
+    else{c.crew=(c.crew||0)+dc;if(m.a==='dual'){if(b.hit&&b.tok&&ownerOf(m.st)===0)c.help=seat;if(!b.hit)c.cm=seat}}store()}
+  const undoBtn=()=>hist.length&&!card&&!UI.sel?'<button class="chip sm fgundo">Undo</button>':'';   // in the place of the notes, which come with the full game
+  function aim(V){now=null;if(card||G.over)return;try{now=due(V)}catch(e){console.error(e)}const u=now&&now.us[0],k=G.logN+':'+(now?now.t:'');   // once per line the crew row of the ringed wire opens
+    if(u!=null&&k!==zk){zk=k;const s=seatOfU(u);if(s>0)TBL.zfix=s}}
+  function bar(jc){const s=st(),g=s===4?`${left()} wires left`:GOAL[s],h=`<b>${esc(title(s))}</b><small>${met()?'&#10003;':'Goal:'} ${esc(g)}</small>`;if(jc._f!==h||!jc.querySelector('b')){jc._f=h;jc.innerHTML=h}jc.setAttribute('aria-label',title(s)+'. Goal: '+g)}
+  function step(){if(card||!on())return;
+    if(G.over){if(!UI.first.fin){UI.first.fin=1;setTimeout(()=>{if(on()&&G.over&&!card)G.over.win?win():boom()},ANIM?2600:0)}return}
+    if(Date.now()>=TBL.sayT&&ended())stageEnd()}
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="first"],[data-a="firstnew"],[data-a="restart"]');if(!b||b.dataset.a==='restart'&&!on())return;e.stopImmediatePropagation();if(b.dataset.a==='first'&&saved())resume();else start()},true);
+  return {start,resume,saved,done,leave,toTitle,store,crew,before,played,undoBtn,aim,ring,bar,step,ended,get card(){return card},get now(){return now}}})();
 
 </script>
 <script>
@@ -10234,13 +10416,102 @@ GXR.init({key:'short-fuse',title:'How to play',pages:PAGES,drawer:'rulesd',onClo
 
 </script>
 <script>
-/* ?look=3d: the bomb as a real machine on the table (trial, off by default). This little piece is all that every player loads:
-   it fetches models/bomb3d.js (built from bomb3d.js) only when the address asks for it; three.js is already in the page.
-   No WebGL, or the file does not come: today's table stays as it is. */
+/* Shared choice of the 3D look for the games, decided once after the title by start().
+   The 3D file is fetched only when this says so; until then, and whenever 3D is not right, the flat table stays.
+   on: true, false, or 'laptop' (3D only from 1000 px width).
+   Flat at once: ?look=flat, the game has 3D off, or a slow machine was remembered within the last 7 days.
+   Flat later: no WebGL, a software renderer, a missing or late file, a lost context (lost()), or pictures that stay too slow (frame()).
+   ?look=3d tries 3D even where the machine is slow and ignores the memory.
+   The lazy 3D file asks may() first, hands over run(stop, busy), and calls frame() after each picture it draws. */
 (function () { 'use strict';
-  if (new URLSearchParams(location.search).get('look') !== '3d' || !window.THREE) return;
-  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
-  var s = document.createElement('script'); s.src = 'models/bomb3d.js?v=7456e4ac'; s.async = true; document.head.appendChild(s);
+  var m = /[?&]look=([^&#]*)/.exec(location.search || ''), Q = m ? m[1] : '';
+  var KEY = 'gx_flat3_', WEEK = 7 * 864e5;
+  var G = { state: 'idle', why: '', start: start, may: may, run: run, frame: frame, lost: lost };
+  var opts = {}, stopFn = null, busyFn = null, timer = 0, open = false, tiring = false, slow = 16, bad = 0, vis = 0;
+  window.GXL3 = G;
+  document.addEventListener('visibilitychange', function () { vis++; });
+
+  function quiet(why) { G.state = 'flat'; G.why = why; return false; }
+  function call(f, a) { try { if (typeof f === 'function') f(a); } catch (e) { } }
+  function mem() { try { var t = +localStorage.getItem(KEY + opts.id); return !!t && Date.now() - t < WEEK; } catch (e) { return false; } }
+
+  function start(o) {
+    opts = o || {}; G.state = 'idle'; G.why = '';
+    if (Q === 'flat') return quiet('asked');
+    var on = opts.on === 'laptop' ? innerWidth >= 1000 && innerHeight >= 600 : opts.on;   // 'laptop': the phone keeps the flat table
+    if (!on && Q !== '3d') return quiet('off');
+    if (Q !== '3d' && mem()) return quiet('slow before');
+    G.state = 'loading';
+    var go = function () { setTimeout(poll, 250); };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
+    return true;
+  }
+  function poll() {
+    if (G.state !== 'loading') return;
+    var ok = false; try { ok = !opts.when || !!opts.when(); } catch (e) { ok = false; }
+    if (ok) checkGL(); else setTimeout(poll, 40);
+  }
+  function checkGL() {
+    var c = null, chip = '', x = null;
+    try { c = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: Q !== '3d' }); } catch (e) { c = null; }
+    if (!c) return flat('no webgl');
+    try { var d = c.getExtension('WEBGL_debug_renderer_info'); chip = String(c.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : c.RENDERER)); } catch (e) { chip = ''; }
+    try { x = c.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { }
+    if (Q !== '3d' && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip)) return flat('software');
+    fetch3d();
+  }
+  function fetch3d() {
+    var s = document.createElement('script');
+    s.src = opts.src; s.async = true;
+    s.onload = function () { clearTimeout(timer); if (G.state === 'loading') { G.state = 'ready'; call(opts.ready); } };
+    s.onerror = function () { flat('missing'); };
+    timer = setTimeout(function () { flat('late'); }, Q === '3d' ? 60000 : 6000);
+    document.head.appendChild(s);
+  }
+  function flat(why) { if (G.state === 'flat') return; G.state = 'flat'; G.why = why; call(opts.flat, why); }
+  function may() { return G.state !== 'flat'; }
+  function run(stop, busy) { stopFn = stop; busyFn = busy; }
+  function lost() { if (G.state === 'flat') return; G.state = 'flat'; G.why = 'lost'; }
+
+  function frame() {
+    if (Q === '3d' || G.state !== 'ready' || open || tiring) return;
+    open = true;
+    var t0 = performance.now(), v = vis, hid = document.hidden, done = false;
+    var end = function () { done = true; open = false; };
+    try {
+      requestAnimationFrame(function () {
+        if (done) return;
+        var gap = performance.now() - t0; end();
+        if (!hid && !document.hidden && v === vis) sample(gap);
+      });
+    } catch (e) { end(); return; }
+    setTimeout(function () { if (done) return; end(); if (!hid && !document.hidden && v === vis) sample(900); }, 900);   // slower than one picture a second counts too
+  }
+  function sample(gap) {
+    slow = slow * .85 + gap * .15;
+    if (slow > 80) bad++; else bad = Math.max(0, bad - 2);
+    if (bad > 45) tire();
+  }
+  function tire() {
+    tiring = true;
+    try { localStorage.setItem(KEY + opts.id, String(Date.now())); } catch (e) { }
+    settle();
+  }
+  function settle() {
+    var b = false;
+    try { b = typeof busyFn === 'function' && !!busyFn(); } catch (e) { b = false; }
+    if (b) { setTimeout(settle, 200); return; }
+    if (G.state !== 'ready') return;
+    G.state = 'flat'; G.why = 'slow';
+    try { if (typeof stopFn === 'function') stopFn(); } catch (e) { }
+  }
+})();
+
+/* 3D is the normal look: the bomb as a machine on the table. The shared decision and all ways out stand in shell/gx-look3d.js; DEFAULT_3D = false makes it a trial behind ?look=3d again.
+   This little piece is all that every player loads: models/bomb3d.js (three.js is in the page already) is fetched through GXL3. */
+(function () { 'use strict';
+  var DEFAULT_3D = true;
+  GXL3.start({ id: 'short-fuse', on: DEFAULT_3D, src: 'models/bomb3d.js?v=7c4f184d' });
 })();
 
 </script>
@@ -10285,7 +10556,7 @@ GXR.init({key:'short-fuse',title:'How to play',pages:PAGES,drawer:'rulesd',onClo
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '4e3aa540268bded64f50296524e09e86', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'd55fb8cedd21294eb4d6365fb62f258e', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

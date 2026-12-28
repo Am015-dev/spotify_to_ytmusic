@@ -32,19 +32,25 @@ After 3 rounds, once, between a teammate's move and mine: "Teammates’ moves: w
 
 ## The first game: the full Beginner game for two, explained in four stages (changed 22 Dec: playbook 2.3)
 The whole real table lies there from the first second: Wren and Wren's cards, all three rows with their nine Sleepers, the waking line, River, Prisms, Crown stand,
-Gem recipes, Star board, Favors, signal stones. Nothing is hidden, locked or rigged; every legal move is allowed. A stage only decides what the one line explains.
+Gem recipes, Star board, Favors, signal stones. Nothing is hidden or locked; the deal is an ordinary shuffle, every rule, card and price is that of the full game, every legal move is allowed.
+One help, only here (src/first-deal.js): Wren is a teacher, knows the order of the cards and allows for a beginner's moves. Wren's sheet says so. The bulb never looks at hidden cards. A stage only decides what the one line explains.
 The first text is the aim, and everything that wins a Star glows on my first turn. What is explained later is a little quieter; a touch opens its sheet as always.
 
 | Stage | The line explains, when it first matters | Ends when |
 |---|---|---|
 | 1 | the aim; side by side never the same colour or number; a full row wakes a Sleeper; a power card, when I hold one | the first Sleeper wakes (for me or for Wren) |
 | 2 | the curse that is on now; Up and Down rows | a second Sleeper wakes |
-| 3 | Gems, the River and its Prisms | a Gem covers a curse AND the River has paid out a Prism (or 5 moves after the Gem) |
+| 3 | Gems, the River and its Prisms | a Gem covers a curse AND the River has paid out a Prism (or 5 moves after the Gem), never before my 3rd turn of the stage |
 | 4 | signal stones, Favors when Wren is short of cards, the ways to a Star | 4 Stars, or someone is stuck |
 
 Between stages a card over the hand says what happened, why, and what is new. "I know this" only stops the explaining; nothing is played for me.
 Undo takes back my last move and Wren's answer, in every stage. On a phone it shares one place beside the line with "I know this" (my first turn).
 Leaving keeps the stage and the game; the title then says "Go on at stage N". Help appears after 8 seconds without a move.
+
+When I could take the last space of a row but Wren has fewer cards and Wren's stone lies there, the line says: leave that space to Wren (`EDFD.leave`). It is worth about 12 wins in 100.
+A loss teaches: the window goes back over my last 16 moves with the cards as they lay and names the last one that could have saved us (it wins at least 7 of 12 replays and 3 more than mine).
+"Try again from that turn" goes back there with the better move ringed; the rest is free again. If no such move is found the stage starts again as it was.
+Measured with `node first-sim.js` (proof/staged-first-game/REPORT.md); taps to a win: `node first-stages-test.js`.
 
 ## Practise one rule (Rules window)
 Short positions with the same line and the same free taps: neighbours, two colours, wake a Sleeper, Prism, Gems, River, give a card.

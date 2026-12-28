@@ -871,6 +871,27 @@
    "note": "The hint is the lightbulb's own advice (hlpSuggest in ui10.js)."
   }
  },
+ "whisperwood": {
+  "play": "Play: three keepers, plain wood, Easy; the page marks line, lit and go itself (data-law)",
+  "start": [
+   "#playb"
+  ],
+  "pri": ".go",
+  "skip": "^(pencil|maybe|not here|×|undo|skip|go on|notebook|menu|back|title|share)",
+  "mine": "!!WW.G&&!WW.ui.busy&&!WW.ui.over&&WW.G.todo[0].seat===0",
+  "move": "WW.ui.moves.length",
+  "over": "!!WW.ui&&WW.ui.over",
+  "sim": {
+   "init": "return {G:WWEngine.newGame({seats:3,seed:seed}),n:seed}",
+   "mine": "WWEngine.sideToAct(S.G)===0",
+   "legal": "return WWEngine.validMoves(S.G)",
+   "rival": "WWAi.choose(WWEngine.view(S.G,WWEngine.sideToAct(S.G)),level,S.n+WWEngine.sideToAct(S.G))",
+   "hint": "WWAi.choose(WWEngine.view(S.G,0),'normal',S.n)",
+   "apply": "WWEngine.performMove(S.G,m);return 0",
+   "over": "S.G.winner!==null",
+   "won": "S.G.winner===0"
+  }
+ },
  "clockwork-cadets": {
   "play": "Play: mission 1, The Boiler Heart, Easy, you with 2 computer partners. Law 3: only your seat plays at random, the two partners think at the level of the game; a mission not won is lost",
   "start": [

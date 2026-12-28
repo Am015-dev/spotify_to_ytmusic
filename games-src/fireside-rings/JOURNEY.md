@@ -8,7 +8,7 @@ Table: match rules (`tour`), I am red, Korbin blue. The same table goes on from 
 
 | Stage | Opening card (goal) | What happens | Easier position after 3 misses | Closing card (what I learned, with my numbers) |
 |---|---|---|---|---|
-| 1 Your first shot | "Get a disc into the inner circle, or into the hole. Slide it along the line, pull back, let go." | Empty board, I shoot until one shot is fair. Line: "Reach the inner circle." | Three red discs stand behind the hole as a cushion: a hard shot stops against them. "Korbin puts red discs behind the hole. They stop a hard shot." | Where my disc lies and its points. Worth: hole 20, inner circle 15, middle ring 10, outer ring 5. On a line: the lower number. |
+| 1 Your first shot | "Get a disc into the inner circle, or into the hole. Slide it along the line, pull back, let go." | Empty board, I shoot until one shot is fair. Line: "Reach the inner circle." | Three red discs stand behind the hole as a cushion: a hard shot stops against them. "Three red discs stand behind the hole now. They stop a hard shot." | Where my disc lies and its points. Worth: hole 20, inner circle 15, middle ring 10, outer ring 5. On a line: the lower number. |
 | 2 Hit the blue disc | "A blue disc lies on the board. Now you must hit one. Miss, and your disc goes out." | Korbin shoots first (a shot that leaves a blue disc in plain sight). Then I must hit it. Line: "Hit a blue disc." | "Korbin moves his disc closer, straight ahead of you." Blue at (0,-190) | Hit: everything stays where it stops. Miss: my shot goes out, and every red disc it moved. No blue disc on the board: the inner circle again. |
 | 3 Out, in, and hidden | "Three shots: knock a blue disc off, shoot for the hole, hide behind a peg." | 3a "Knock the blue disc off the board. Pull far back." 3b empty board: "Shoot for the hole: 20." 3c "Hit softly, and stop behind a peg." then Korbin answers, and his way is shown | each with an easier position | Off the board = no points for them. In the hole = 20, the disc goes into my bowl, nobody can take it back. Behind a peg = hard to hit. |
 | 4 A whole short round | "Six discs each. Korbin begins, so the last shot is yours. Most points on the table take the round." | A real round: `youth`, 1 round, Korbin leads, rival level `learn`. Level = one more round, as printed. | none, it is a real round | The count row by row and who takes it, one sentence why. Then "Play the match" and "Once more". |
@@ -41,3 +41,21 @@ By day I ask at one place on the road, in the evening its people sit down by the
 Easy about 15 points up, Hard about 15 down. Difficulty = only how steady the rival's hand is (`FireAI.level(s)`, s from 0 to 4) and, for puzzles, the number of tries.
 **A shot puzzle** is the last disc of a real round: the others have shot, I have one red disc left, and the count stands against me. Win the round with this disc = solved. The engine counts. Three positions, a number of tries for all three together.
 Marks: candles (3). The game of an evening is kept when I leave it (own save, the quick game's save stays).
+
+## Measured (`node tools/journey-sim.js 40`; 28 to 160 evenings a cell; careful / clumsy hand, in %)
+The target column above is a beginner between the two hands, so the mean counts. The hands are in `tools/clumsy.js`: they miss the pull by 2.5 and 3.5 px (careful) or 5 and 6 px (clumsy), one standard deviation, on a phone.
+
+| # | Easy | Medium | mean | Hard |
+|---|---|---|---|---|
+| 1 | 100 / 75 | 100 / 55 | 77 | 83 / 38 |
+| 2 | 99 / 76 | 94 / 49 | 72 | 76 / 25 |
+| 3 | 100 / 78 | 95 / 48 | 72 | 88 / 23 |
+| 4 | 98 / 57 | 95 / 50 | 73 | 75 / 25 |
+| 5 | 86 / 71 | 79 / 46 | 63 | 54 / 32 |
+| 6 | 96 / 61 | 89 / 43 | 66 | 58 / 21 |
+| 7 | 100 / 50 | 95 / 18 | 57 | 75 / 13 |
+| 8 | 93 / 63 | 88 / 30 | 59 | 65 / 18 |
+| 9 | 83 / 41 | 65 / 29 | 47 | 53 / 21 |
+| 10 | 100 / 25 | 79 / 7 | 43 | 61 / 0 |
+
+A clumsy hand hardly wins the last evening on Medium; for it there is Easy, and after two losses "Easier game" or "Go on".

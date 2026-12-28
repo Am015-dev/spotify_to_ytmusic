@@ -30,7 +30,7 @@ const FRW = (() => {
     if (r.foul === 'no-rival-hit') return who + ' hit no ' + col[o] + ' disc: the shot is lost' + (own ? ', and ' + n1(own, 'one more disc', 'more discs') : '') + '.';
     if (r.foul) return who + ' did not reach the inner circle: the disc goes out.';
     const inn = r.facts.filter(f => f.type === 'twenty'), mine = inn.find(f => f.disc === r.id), gift = inn.filter(f => f.side === o).length;
-    if (mine) return who + (lost ? ' knocked ' + n1(lost, 'a ' + col[o] + ' disc', col[o] + ' discs') + ' off and made a 20!' : ' made a 20!');
+    if (mine) return who + (lost ? ' knocked ' + n1(lost, 'a ' + col[o] + ' disc', col[o] + ' discs') + ' off and made a 20!' : ' made a 20!') + (gift ? ' A ' + col[o] + ' disc fell in too.' : '');
     if (gift) return who + ' knocked a ' + col[o] + ' disc into the hole: 20 for ' + (you ? 'the others.' : 'you.');
     if (inn.length) return who + ' pushed ' + (you ? 'your' : 'a ' + col[side]) + ' disc into the hole: 20!';
     if (lost) return who + ' knocked ' + n1(lost, 'a ' + col[o] + ' disc', col[o] + ' discs') + ' off' + (pts ? ' and' + lies + pts : r.gone.some(g => g.id === r.id) ? ', but the shot went off too' : '') + '.';

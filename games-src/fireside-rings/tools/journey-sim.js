@@ -1,0 +1,14 @@
+// The ten evenings played by numbers: node tools/journey-sim.js [games=60] [only c1,c5]. For every level: how often the careful and the clumsy hand reach the goal (tools/clumsy.js).
+// node tools/journey-sim.js scan [ids]: the careful hand against strengths 0 to 3.5, to choose setup.s and tries.
+const { many, serve, game, player, E, A } = require('./clumsy.js'), C = require('../campaign.json').chapters;
+const table = p => { const G = E.newGame({ rules: 'tour', seed: 1, lead: 0 }); G.left = [1, 0]; G.turn = 0; G.twenties = p.t.slice(); G.discs = p.d.map(([x, y, side], i) => ({ id: i + 1, side, x, y })); G.nextId = p.d.length + 1; return G; };
+const puzzle = (P, tries, hand, seed) => { const r = E.rng(seed); let used = 0; for (const p of P) for (;;) { if (used++ >= tries) return 99; const G = table(p); G.seed = seed * 31 + used; const R = E.play(G, player(G, hand, r)); if (R.events.find(e => e.type === 'round').side === 0) break; } return used; };   // 99 = out of tries
+const one = (id, v, hand, seed) => { const s = C.find(c => c.id === id).setup; if (s.puzzle) return puzzle(s.puzzle, v, hand, seed); return game({ rules: s.rules, players: s.players, change: s.change, seed, lead: seed % s.players }, v, hand).winner === 0 ? 1 : 0; };
+if (process.argv[2] === '--part') serve(one);
+else (async () => {
+  let bad = 0; for (const c of C) for (const p of c.setup.puzzle || []) { const G = table(p), n = E.count(G.discs, G.twenties), i = E.invariants(Object.assign(G, { ditch: [0, 0] })).filter(x => !/lost/.test(x)); if (n[0] > n[1] || i.length || p.d.some(([x, y]) => Math.hypot(x, y) < 20 || E.PEG_XY.some(q => Math.hypot(q[0] - x, q[1] - y) < 20.8))) { bad++; console.log('BAD POSITION', c.id, p.line, n, i); } } if (bad) process.exit(1);
+  const scan = process.argv[2] === 'scan', only = (scan ? process.argv[3] : process.argv[3] || '') || '', N = scan ? 40 : +process.argv[2] || 60, L = C.filter(c => !only || only.split(',').includes(c.id)), jobs = [], cells = [];
+  for (const c of L) for (const h of ['careful', 'clumsy']) for (const v of c.setup.puzzle ? [99] : scan ? [0, .7, 1.4, 2, 2.6, 3.2] : ['easy', 'medium', 'hard'].map(l => c.setup.s[l])) { const n = c.setup.puzzle ? N * 4 : c.id === 'c10' || c.setup.players === 4 ? Math.ceil(N * (scan ? 1 : .7)) : N; cells.push({ id: c.id, h, v, at: jobs.length, n, puzzle: c.setup.puzzle && c.setup.tries }); for (let i = 0; i < n; i++) jobs.push([c.id, v, h, 7000 + i]); }
+  const o = await many(__filename, jobs), rate = (l, f) => Math.round(l.filter(f).length / l.length * 100);
+  for (const x of cells) { const l = o.slice(x.at, x.at + x.n); if (x.puzzle) console.log(x.id, x.h, scan ? 'tries needed, share: ' + [3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16].map(t => t + ':' + rate(l, u => u <= t)).join(' ') : ['easy', 'medium', 'hard'].map(k => k + ' ' + rate(l, u => u <= x.puzzle[k]) + ' %').join(', ')); else console.log(x.id, x.h, 'strength', x.v, rate(l, u => u === 1) + ' %'); }
+})();

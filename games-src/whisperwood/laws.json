@@ -1,0 +1,39 @@
+{
+ "slug": "whisperwood",
+ "commit": "512199b8",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 263,
+   "far": 0,
+   "worst": 547,
+   "jumps": 52,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 146,
+   "far": 0,
+   "worst": 350,
+   "jumps": 52,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 0,
+  "right": 10,
+  "who": "a fresh helper that saw only the ten new pictures (28 Dec); in picture 9 it named the right move but said it was unsure whose turn it was"
+ },
+ "emptyTouch": 28.6,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 0,
+  "hint": 27.5,
+  "empty": 0,
+  "decisions": 237
+ }
+}

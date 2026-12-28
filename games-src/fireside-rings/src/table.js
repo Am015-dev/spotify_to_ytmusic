@@ -2,7 +2,7 @@
 const FRT = (() => {
   const E = FireEngine, B = E.B, $ = s => document.querySelector(s);
   const S = { OUT: 403, WALL: B.R + B.DITCH, BOWL: 60, BOWLS: [[-306, -388], [330, 364]], STACKS: [[306, -384], [-330, 364]] };   // mm; near = mine, far = the rival's
-  const T = { items: [], hand: null, zoom: null }, L = { lit: [], ring: null, rail: null, aim: null, gauge: 0, plan: null };          // L: the light
+  const T = { items: [], hand: null, zoom: null }, L = { lit: [], was: null, ring: null, rail: null, aim: null, gauge: 0, plan: null };          // L: the light
   let V = null, box = null, dirty = true, raf = 0, jobs = [], idleTill = 0, lastIdle = 0, draws = 0, prev = 0; const over = $('#over'), ox = over.getContext('2d');
   const stackAt = (s, i) => { const [x, y] = S.STACKS[s], c = i % 3; return { x: x + [-19, 19, 0][c], y: y + [-11, -11, 22][c] * (s ? -1 : 1), z: Math.floor(i / 3) * B.THICK - 2 }; };
   const bowlAt = (s, i) => { const [x, y] = S.BOWLS[s], a = i * 2.4 + s, r = i % 5 ? 21 : 6; return { x: x + Math.cos(a) * r, y: y + Math.sin(a) * r, z: 2 + Math.floor(i / 2) * 5 }; };
@@ -19,7 +19,7 @@ const FRT = (() => {
   const inW = (w, s) => T.items.filter(d => d.where === w && (s == null || d.side === s));
   // ---- the clock: one loop, it stops when nothing moves ----
   function tick(now) {
-    raf = 0; const dt = Math.min(100, now - prev); prev = now;
+    raf = 0; const dt = Math.max(0, Math.min(100, now - prev)); prev = now;   // a frame is stamped with its start: it can be a moment BEFORE the request
     for (const j of jobs.slice()) if (!j.f(dt)) { jobs = jobs.filter(k => k !== j); j.ok(); }
     if (V && V.idle && now < idleTill && now - lastIdle > 90 && V.idle(now)) { lastIdle = now; dirty = true; }
     if (dirty && V && box) { dirty = false; V.draw(T); light(); draws++; if (window.GXL3 && !V.flat) GXL3.frame(); }
@@ -43,6 +43,7 @@ const FRT = (() => {
     const D = Math.min(2, devicePixelRatio || 1); ox.setTransform(D, 0, 0, D, 0, 0); ox.clearRect(0, 0, box.W, box.H); ox.lineCap = 'round'; ox.lineJoin = 'round'; const u = Math.hypot(at(20, -250).x - at(0, -250).x, 0) / 20;
     if (L.ring) { ox.save(); ox.beginPath(); circle(0, 0, B.RING15, 0).forEach((p, i) => i ? ox.lineTo(p.x, p.y) : ox.moveTo(p.x, p.y)); ox.fillStyle = 'rgba(255,214,110,.20)'; ox.fill(); ox.restore(); glow(circle(0, 0, B.RING15, 0), 3, '#ffd75e'); }
     if (L.rail) { const m = L.rail * Math.PI / 180; poly(circle(0, 0, B.START, 0, -Math.PI / 2 - m, -Math.PI / 2 + m), Math.max(4, 7 * u), 'rgba(255,215,94,.38)'); }
+    for (const q of L.was || []) poly(circle(q.x, q.y, B.DISC, 0), 2.5, '#ff9d6a', [5, 5]);   // where a shot that did not count had gone
     for (const l of L.lit) { const d = T.items.find(i => i.id === l.id); if (d) glow(circle(d.x, d.y, B.DISC + 4.5, d.z + B.THICK * .6), Math.max(2.5, 4 * u), l.c || '#ffd75e'); }
     for (const p of [L.plan, L.aim]) if (p) { // direction only, always the same length
       const N = 5, c = p.c || '#ffe27a'; for (let i = 0; i < N; i++) { const k = (i + .55) / N, q = at(p.x1 + (p.x2 - p.x1) * k, p.y1 + (p.y2 - p.y1) * k, 6); ox.globalAlpha = 1 - k * .55; ox.fillStyle = '#3a1a0a'; ox.beginPath(); ox.arc(q.x, q.y + 1, (5.2 - i * .4) * Math.max(.8, u * 1.1), 0, 7); ox.fill(); ox.fillStyle = c; ox.beginPath(); ox.arc(q.x, q.y, (4 - i * .4) * Math.max(.8, u * 1.1), 0, 7); ox.fill(); } ox.globalAlpha = 1;

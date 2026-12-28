@@ -43,20 +43,20 @@
 "tilo: Tuesday, between two cheeses. No sender. | tilo>letter",
 "tilo: Play me for it. Six discs, quick, I have six villages. | tilo<"],
 "won":["tilo: Fine. You carry the question, I carry the letter. | tilo!nod"],
-"big":["tilo(oh): That was faster than me. Nobody is faster than me."],
+"big":"tilo(oh): That was faster than me. Nobody is faster than me.",
 "lost":["tilo: Express delivery! Again, before the soup? | tilo!cheer"]},
 "c2":{"foe":"korbin","bg":"road","before":[
 "you: You carve the discs. Did you carve a twelfth?",
 "korbin(flat): Ask me with the board. | korbin!hips",
 "korbin: Last disc of the round. You are behind. Show me three times."],
 "won":["korbin: Straight. Good. | korbin!nod","korbin(sly): Yes, I carved one. Now ask who has it. Not me."],
-"lost":["korbin: Wood is patient. Put the disc back."]},
+"lost":["korbin: Wood is patient. So am I. Again."]},
 "c3":{"foe":"korbin","bg":"road","before":[
 "korbin: The gate shuts tonight. Snow to the hinges. | korbin!point",
 "you: Then nobody leaves with a disc in the pocket.",
 "korbin: Nobody. So: four rounds. No hurry now."],
 "won":["korbin(oh): Beaten at my own gate. | korbin!laugh"],
-"close":["korbin: By a splinter. A splinter is enough."],
+"close":"korbin: By a splinter. A splinter is enough.",
 "lost":["korbin: The gate stays shut. We have time. | korbin!shrug"],
 "post":"r2"},
 "c4":{"foe":"vroni","bg":"pass","before":[
@@ -83,7 +83,7 @@
 "you: Race me. First to nine.",
 "tilo: Nine! On a full bag? Go! | tilo!jump"],
 "won":["tilo: I feel much better. I lost, but at speed. | tilo!laugh"],
-"close":["tilo(oh): One more disc and I had you!"],
+"close":"tilo(oh): One more disc and I had you!",
 "lost":["tilo: Delivered, stamped, signed! | tilo!cheer"],
 "post":"r3"},
 "c8":{"foe":"resi","bg":"inn","before":[
@@ -105,7 +105,7 @@
 "you: Then put it on the table. Twelve each, to a hundred.",
 "jost: To a hundred. Mind the pegs, young one. | jost<"],
 "won":["jost: It is over. That did not hurt at all. | jost!laugh"],
-"close":["jost(oh): So close! She would have shouted at us both."],
+"close":"jost(oh): So close! She would have shouted at us both.",
 "lost":["jost: Not over yet. I am good at that. | jost!laugh"],
 "post":"end"}
 }}

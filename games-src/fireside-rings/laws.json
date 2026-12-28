@@ -1,25 +1,26 @@
 {
  "slug": "fireside-rings",
- "commit": "2ea8ac17",
+ "commit": "f7e21b77",
  "eye": {
   "laptop": {
-   "touches": 31,
-   "median": 279,
+   "touches": 30,
+   "median": 289,
    "far": 0,
-   "most": 512
+   "most": 441
   },
   "phone": {
-   "touches": 31,
-   "median": 143,
+   "touches": 30,
+   "median": 150,
    "far": 0,
-   "most": 215
+   "most": 212
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 34,
+  "waits": 36,
   "silent": 0,
-  "who": "not yet shown to a stranger (step 4)"
+  "who": "a fresh helper, ten pictures at 402x670 only (28 Dec): 10 right, 1 of them unsure (my shot thrown out, rival next)",
+  "right": 10
  },
  "random": {
   "games": 40,

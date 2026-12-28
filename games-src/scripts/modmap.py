@@ -56,6 +56,7 @@ GAMES = {
     "hoardbreakers":    ("Hoardbreakers",    "hoardbreakers",   "hoardbreakers"),
     "clockwork-cadets": ("Clockwork Cadets", "clockwork-cadets", "clockwork-cadets"),
     "ochre-horizon":    ("Ochre Horizon",    "ochre-horizon/game", "ochre-horizon"),
+    "whisperwood":      ("Whisperwood",      "whisperwood",     "whisperwood"),
     "fireside-rings":   ("Fireside Rings",   "fireside-rings",  "fireside-rings"),
     "mainhattan-nightrun": ("Mainhattan Nightrun", "nightrun/parts", "nightrun"),
 }
