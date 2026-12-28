@@ -1,11 +1,11 @@
 // PURPOSE: the film look (owner, 28 Dec 2026: "Nightrun replace with the new style"): the 3D city (film/city*.js) and the ships, shots and hits made by code (film/actor*.js) under the game's own canvas
-// FLAG: Settings > Look (SET.look 'new' | 'classic'), ?look=classic|new and ?film=0..3 pin it for tests; ?fps=1 shows pictures a second and the step
+// FLAG: Settings > Look (SET.look 'new' | 'classic'), ?look=classic|new and ?film=0..4 pin it for tests; ?fps=1 shows pictures a second and the step
 // TEST: node qa/film-test.js
 /* ---------- One WebGL2 canvas lies BEHIND #game; #game is cleared instead of painted, so nothing is copied or read back. Order: city, its dark edge, actors, own shots and
    hits (WebGL), then the owner's sprites, enemy shots and HUD (2D). PURL.draw asks FILMV.go(): false = classic, exactly as before. Draws only: nothing here writes to the game (e._fs is the sprite scale, read
    only by the picture code). View units: 1440 x 810 on a laptop, 402 x 715 on a phone, the sizes the models and the city were made for. ---------- */
 const FILMV=window.FILMV=(()=>{
-  const Q=new URLSearchParams(location.search),PIN=Q.has('film')?Q.get('film')|0:-1,MEM='mnr_film',mem=load(MEM,{});
+  const Q=new URLSearchParams(location.search),PIN=Q.has('film')?Q.get('film')|0:-1,MEM='mnr_film',mem=load(MEM,{});if(mem.slow===1)mem.slow=0;   // 1 = judged before step 4 existed: tried once more. 2 = also too slow at step 4
   const MOOD={get(di){const n=['bank','ufer','docks','messe','athens'][di];return CITY.MOODS[n]?n:null;}};   // by district; a place without a mood keeps its painted picture
   const PLAIN=/^(gtank|gturret|gwalker|efdrone|fk-crawler|fk-bait|minelayer|ebomber|bomber|ecarrier|carrier|shielder|healer)$/;   // coordinator, 28 Dec: plainer than the owner's picture, so the sprite stays until the model says rich: 1 in MODELS.TYPES
   const ACT=+(Q.get('act')||0),WARM=+(Q.get('warm')||0);   // round 2 (movement) and the warm ship: off until the owner has seen proof/film/grey-2.mp4 and warm.jpg
@@ -24,18 +24,18 @@ const FILMV=window.FILMV=(()=>{
     F.cold=['ship',...ACTORS.types()].filter(k=>!PLAIN.test(k)||MODELS.TYPES[k].rich);}
   // the page tries itself once behind the title: a picture is drawn and one pixel asked for, so the time is the real one. Later (feed) it only steps down between fights
   function trial(){const px=new Uint8Array(4),one=()=>{const t=performance.now();CITY.draw(1,900,{still:1});gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return performance.now()-t;};
-    for(one();;){const ms=Math.min(one(),one());F.ms=ms;if(ms<(port?24:12))break;if(F.q>=3){if(ms>30){slow();return false;}break;}step();}return true;}
-  const step=()=>{F.q=CITY.quality(F.q+1);mem.q=F.q;save(MEM,mem);F.dts.length=0;};
-  const slow=()=>{mem.slow=1;save(MEM,mem);drop('too slow');if(typeof syncSet==='function')try{syncSet();}catch(e){}};
+    for(one();;){const ms=Math.min(one(),one());F.ms=ms;if(ms<(port?24:12))break;if(F.q>=CITY.LAST){if(ms>30){slow(ms,30);return false;}break;}step(ms,port?24:12);}return true;}
+  const step=(ms,want)=>{F.q=CITY.quality(F.q+1);console.info('film look: step '+F.q+' of '+CITY.LAST+', a picture took '+ms.toFixed(0)+' ms, goal '+want+' ms');mem.q=F.q;save(MEM,mem);F.dts.length=0;};
+  const slow=(ms,max)=>{console.warn('film look: classic look from now on, the lightest step took '+ms.toFixed(0)+' ms a picture, limit '+max+' ms (Settings > Look > New tries again)');mem.slow=2;save(MEM,mem);drop('too slow');if(typeof syncSet==='function')try{syncSet();}catch(e){}};
   function feed(){const n=performance.now(),d=n-(F.ln||n);F.ln=n;if(d<=0||d>400||paused||!running)return;F.dts.push(d);if(F.dts.length>90)F.dts.shift();F.fps=1000/(F.dts.reduce((a,b)=>a+b,0)/F.dts.length);
     if(PIN>=0||F.dts.length<45||G.en.length||G.eb.length)return;   // never in the middle of a fight
-    const m=F.dts.slice().sort((a,b)=>a-b)[F.dts.length>>1],want=port||SET.fps===30?33.4:16.8;if(m>want*1.2&&F.q<3)step();else if(F.q>=3&&m>36)slow();}
+    const m=F.dts.slice().sort((a,b)=>a-b)[F.dts.length>>1],want=port||SET.fps===30?33.4:16.8;if(m>want*1.2&&F.q<CITY.LAST)step(m,want);else if(F.q>=CITY.LAST&&m>36)slow(m,36);}
   const X=(x,y)=>port?y*U:x*U,Y=(x,y)=>port?(W-x)*U:y*U,push=(o,x,y,dx,dy)=>{o.x=X(x,y);o.y=Y(x,y);if(dx!==undefined){o.dx=port?dy:dx;o.dy=port?-dx:dy;}return o;};
   F.has=e=>{if(!F.live)return'';const n=e.type==='boss'?ART.bossN[ART.artK(e)]:e.type==='gate'?'gate':FOEART.id(e);if(PLAIN.test(n)&&!(MODELS.TYPES[n]||{}).rich)return'';return ACTORS.has(n)?n:ACTORS.has('boss-'+n)?'boss-'+n:'';};   // the model's name (actor-fleet.js), or '' = the owner's sprite
   // is this picture drawn in the new look? (called once a picture by PURL.draw)
   F.go=()=>{const l=F.live=go();if(l!==F.skin){F.skin=l;applyTheme();}return l;};   // the new ships wear the bought colour themselves: no filter over the canvas, it would tint the enemy shots
   // STREET (film/street-game.js): on foot the one canvas lies behind #footC; the city keeps no pictures meanwhile and gets the canvas back with the next flight picture
-  F.pin=PIN;F.tooSlow=()=>slow();F.lend=L=>{if(!F.on&&F.want()&&!lost&&!F.why)boot();if(!F.on)return null;const f=L.cv,w=f.width,h=f.height;if(!F.lent){F.lent=1;c.hidden=false;c.width=c.height=2;F.C.size(port?H*U:W*U,port?W*U:H*U);f.before(c);}
+  F.pin=PIN;F.tooSlow=ms=>slow(ms,36);F.lend=L=>{if(!F.on&&F.want()&&!lost&&!F.why)boot();if(!F.on)return null;const f=L.cv,w=f.width,h=f.height;if(!F.lent){F.lent=1;c.hidden=false;c.width=c.height=2;F.C.size(port?H*U:W*U,port?W*U:H*U);f.before(c);}
     if(c.width!==w||c.height!==h){c.width=w;c.height=h;}const s=f.style,k=[s.left,s.top,s.width,s.height].join();if(F.lk!==k){F.lk=k;c.style.cssText='position:absolute;left:'+s.left+';top:'+s.top+';width:'+s.width+';height:'+s.height;}return{gl,c,q:F.q};};
   const unlend=()=>{F.lent=0;F.lk='';if(window.STREET)STREET.free();c.style.cssText='position:absolute;inset:0;z-index:-1';c.width=cv.width;c.height=cv.height;cv.after(c);};
   const go=()=>{if(!F.on){if(!booting&&!lost&&F.want()&&!F.why){booting=1;setTimeout(boot,running?0:300);}return false;}
@@ -94,6 +94,6 @@ const FILMV=window.FILMV=(()=>{
   F.note=()=>F.on?'':mem.slow?'This device is too slow for the new look, so the classic one is on. Tap New to try again.':F.why?'The new look does not run here: '+F.why+'.':'';
   F.set=v=>{if(v==='new'){mem.slow=0;mem.q=0;save(MEM,mem);F.why='';if(lost<9)lost=0;}};
   if(Q.get('fps')==='1'){const d=document.createElement('div');d.style.cssText='position:absolute;left:8px;top:45%;z-index:3;font:12px/1.4 monospace;color:#cfe6ff;text-shadow:0 1px 3px #000;pointer-events:none;white-space:pre';frame.append(d);
-    setInterval(()=>{d.textContent=F.on?(F.fps||0).toFixed(1)+' pictures a second\nstep '+F.q+' of 0..3':'classic '+F.why;},500);}
+    setInterval(()=>{d.textContent=F.on?(F.fps||0).toFixed(1)+' pictures a second\nstep '+F.q+' of 0..'+CITY.LAST:'classic '+F.why;},500);}
   F.twin=()=>{const o={w:port?H*U:W*U,h:port?W*U:H*U,portrait:port,quality:port?2:1};return ACTORS.make(gl,o);};   // qa/film-grey-rec.js: a second set of bodies, so that old and new movement are drawn from one and the same run
   return F;})();
