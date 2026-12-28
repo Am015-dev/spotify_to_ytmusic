@@ -35,7 +35,7 @@
       case 'start': return e.why === 'toss' ? `A toss decides: ${me ? 'you begin' : v('begin', 'begins')}.` : `${v('hold', 'holds')} the later trophy and ${me || W !== 'Driftwood' ? 'begin' : 'begins'}.`;
       case 'play': return e.how === 'open' ? `${my} ${x} stands on the raft first.` : '';
       case 'turn': return `${v('attack', 'attacks')}. The raft holds ${e.need}.`;
-      case 'bonus': return `${x} ${e.n > 0 ? '+' + e.n : e.n}: ${short(K[id(e.c)].text)}`;
+      case 'bonus': return `${x} ${e.n > 0 ? '+' + e.n : e.n}: ${me ? short(K[id(e.c)].text) : short(K[id(e.c)].text).replace(/\byour\b/g, 'their')}`;
       case 'sum': { const why = {}; e.cards.forEach(c => c.plus.forEach(([m, w]) => { if (w !== id(c.c)) why[w] = (why[w] || 0) + m; })); const P = Object.entries(why).map(([w, m]) => `${by(w)} ${m > 0 ? '+' + m : m}`), on = {}; e.raft.plus.forEach(([m, w]) => on[w] = (on[w] || 0) + m); const own = Object.entries(on).map(([w, m]) => `${by(w)} ${m > 0 ? '+' + m : m}`);
         const sum = e.cards.length > 1 ? e.cards.map(c => c.sum).join(' + ') + ' = ' + e.got : String(e.got); const who = n(e.cards[e.cards.length - 1].c); return `${who}${e.cards.length > 1 ? ' joins' : ''}: ${sum} against ${e.need}. ${e.won ? 'Enough!' : 'Not enough.'}${P.length ? ' (' + P.join(', ') + ')' : own.length && !e.won && e.cards.length === 1 ? ' (On the raft: ' + own.join(', ') + ')' : ''}`; }
       case 'knock': return '';
