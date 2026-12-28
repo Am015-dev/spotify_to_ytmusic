@@ -1,6 +1,6 @@
 1. Road: red only with solid-colour textures (`?texmode=9`, or draws switched off as in the test scripts): there the road is a shader without `emissive`, and the throw skipped the whole circuit dressing. Normal textures: no fault. Fix: `20-track.js repaint` leaves a shader road alone (its neon look stays, not repainted).
-2. Beam: the locked game's half-lap gate, crossbar at 6.0 m, camera at 5.9 m. Fix: `20-track.js liftGate` raises the bar by 5 m, posts stay grounded; it applies on every circuit (same gate).
-3. Check `node next/faults-check.cjs <dir> texmode=9` (road) and `... normal` (bar at least 2 m over the camera): both red before, green after (bar 11.0, camera 5.9). Picture: `faults-before-after.jpg`.
+2. Beam: the locked game's half-lap gate, crossbar at 6.0 m, camera at 5.9 m. Fix: `20-track.js liftGate` raises the bar by 5 m, posts stay grounded; it runs on each circuit load, with or without a film set; measured on `nord` and `synt` only.
+3. Check `node next/faults-check.cjs <dir> texmode=9` (road) and `... normal` (bar at least 2 m over the camera): red before, green after on `nord` (bar 11.0, camera 5.9; `TRK=synt`: camera 4.4). Picture: `faults-before-after.jpg`.
 4. Drive check: twice drawn 0, 59 m (wanted over 60); the build without this change gives 51 m on the same machine, so the limit is NOT met here and not a cost of the fix.
 5. Start list NOT renewed: no surface a normal player sees changed. Not published, nothing built into games/.
 6. Seen, left: `04-start-programs.js` was recorded in solid-colour mode (its programs include the shader road), so it likely misses the textured programs players use; `start-record.cjs` should keep the texture probe working, then record again.

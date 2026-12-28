@@ -14,7 +14,7 @@ srv.listen(0, async () => { fs.mkdirSync(out, { recursive: true });
   console.log(await ev("JSON.stringify({track:TRK.id,road:MAT.road.type,dressed:!!(FILM.track&&FILM.track.st&&FILM.track.st.ms!=null),st:FILM.track&&FILM.track.st})"));
   await p.screenshot({ path: path.join(out, 'road.png'), timeout: 40000 });
   console.log(bad.length ? 'road RED' : 'road GREEN');
-  await ev("(()=>{menuTrack='nord';menuTab='quick';startRace();return 0})()"); await p.waitForTimeout(8000);
+  await ev(`(()=>{menuTrack='${process.env.TRK||'nord'}';menuTab='quick';startRace();return 0})()`); await p.waitForTimeout(8000);
   const B = JSON.parse(await ev(`(()=>{const f=frameAt(TF,TF.L/2,mkF()),a=A2.race.geometry.attributes.position,h=Math.hypot(f.t.x,f.t.z);let bar=1e9;for(let i=0;i<a.count;i++){const x=a.getX(i)-f.p.x,y=a.getY(i)-f.p.y,z=a.getZ(i)-f.p.z;if(Math.abs(x*f.t.x+z*f.t.z)/h<2&&y>3)bar=Math.min(bar,y)}
     state='race';cdT=0;pl.dist=TF.L/2-12;pl.x=0;pl.v=pl.stats.top*.8;pl.dead=0;pl.air=null;posShip(pl,.033,true);for(let k=0;k<30;k++)updateCam(.033,true);return JSON.stringify({bar:+bar.toFixed(1),camera:+(camera.position.y-f.p.y).toFixed(1)})})()`));
   console.log(B, B.bar >= B.camera + 2 ? 'beam GREEN' : 'beam RED'); if (B.bar < B.camera + 2) bad.push(1);

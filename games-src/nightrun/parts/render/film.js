@@ -1,11 +1,12 @@
 // PURPOSE: the film look (owner, 28 Dec 2026: "Nightrun replace with the new style"): the 3D city (film/city*.js) and the ships, shots and hits made by code (film/actor*.js) under the game's own canvas
 // FLAG: Settings > Look (SET.look 'new' | 'classic'), ?look=classic|new and ?film=0..4 pin it for tests; ?fps=1 shows pictures a second and the step
+//       ?sky=avenue: the avenue of the still scene behind the flight (film/avenue-game.js), a trial; without it nothing changes
 // TEST: node qa/film-test.js
 /* ---------- One WebGL2 canvas lies BEHIND #game; #game is cleared instead of painted, so nothing is copied or read back. Order: city, its dark edge, actors, own shots and
    hits (WebGL), then the owner's sprites, enemy shots and HUD (2D). PURL.draw asks FILMV.go(): false = classic, exactly as before. Draws only: nothing here writes to the game (e._fs is the sprite scale, read
    only by the picture code). View units: 1440 x 810 on a laptop, 402 x 715 on a phone, the sizes the models and the city were made for. ---------- */
 const FILMV=window.FILMV=(()=>{
-  const Q=new URLSearchParams(location.search),PIN=Q.has('film')?Q.get('film')|0:-1,MEM='mnr_film',mem=load(MEM,{});if(mem.slow===1)mem.slow=0;   // 1 = judged before step 4 existed: tried once more. 2 = also too slow at step 4
+  const Q=new URLSearchParams(location.search),AVE=Q.get('sky')==='avenue'&&window.AVENUE,CITY=AVE||window.CITY,PIN=Q.has('film')?Q.get('film')|0:-1,MEM=AVE?'mnr_film_ave':'mnr_film',mem=load(MEM,{});if(mem.slow===1)mem.slow=0;   // 1 = judged before step 4 existed: tried once more. 2 = also too slow at step 4
   const MOOD={get(di){const n=['bank','ufer','docks','messe','athens'][di];return CITY.MOODS[n]?n:null;}};   // by district; a place without a mood keeps its painted picture
   const PLAIN=/^(gtank|gturret|gwalker|efdrone|fk-crawler|fk-bait|minelayer|ebomber|bomber|ecarrier|carrier|shielder|healer)$/;   // coordinator, 28 Dec: plainer than the owner's picture, so the sprite stays until the model says rich: 1 in MODELS.TYPES
   const ACT=+(Q.get('act')||0),WARM=+(Q.get('warm')||0);   // round 2 (movement) and the warm ship: off until the owner has seen proof/film/grey-2.mp4 and warm.jpg
@@ -18,7 +19,7 @@ const FILMV=window.FILMV=(()=>{
     gl=c.getContext('webgl2',{alpha:false,antialias:true,depth:true,powerPreference:'high-performance'});if(!gl){c=null;lost=9;F.why='no WebGL2';return;}
     const me=c;c.addEventListener('webglcontextlost',e=>{if(me!==c)return;e.preventDefault();lost++;c.remove();c=gl=null;F.on=F.live=false;F.C=F.A=null;F.why='graphics lost';});
     const o={w:port?H*U:W*U,h:port?W*U:H*U,portrait:port,seed:7};F.di=G.di;
-    try{F.C=CITY.make(gl,Object.assign({mood:MOOD.get(G.di)||'bank',quality:PIN>=0?PIN:mem.q||0},o));F.A=F.C&&ACTORS.make(gl,Object.assign({quality:port?2:1},o));}catch(e){F.C=null;console.warn('film look: '+e.message);}
+    try{F.C=CITY.make(gl,Object.assign({mood:MOOD.get(G.di)||'bank',quality:PIN>=0?PIN:mem.q||(AVE&&port?AVE.PHONE:0)},o));F.A=F.C&&ACTORS.make(gl,Object.assign({quality:port?2:1},o));}catch(e){F.C=null;console.warn('film look: '+e.message);}
     if(!F.C){lost=9;drop('no film look here');return;}
     F.q=CITY.quality();cv.after(c);if(PIN<0&&F.ms===undefined&&!trial())return;F.on=true;
     F.cold=['ship',...ACTORS.types()].filter(k=>!PLAIN.test(k)||MODELS.TYPES[k].rich);}
@@ -66,8 +67,8 @@ const FILMV=window.FILMV=(()=>{
     if(!F.grey)ACTORS.arms({G,P,WP,WS,AX,SH,TP,PW,PURL,W,U,port},t,push,L,wall);   // film/actor-weapons.js: every own shot, blades, mines, fields, drones, pick-up stands, shield, dash, EMP
     for(let i=ART.fx.length-1;i>=0;i--){const q=ART.fx[i];if(/muzzle/.test(q.k)?F.ship():/hit/.test(q.k)&&G.en.some(e=>F.has(e)&&Math.hypot(e.x-q.x,e.y-q.y)<e.r+40))ART.fx.splice(i,1);}   // models have their own sparks; the painted ones are partly pink
     F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)if(F.act||!h.act)L.push(h);
-    const s=G.scroll*U*(port?6.5:4.5);CITY.draw(t,s,{still:1,grey:F.grey});if(!F.grey)CITY.front(t,s);
-    gl.clear(gl.DEPTH_BUFFER_BIT);F.A.opt.scroll=s*.004;F.A.opt.grey=F.grey?1:0;F.A.opt.act=F.act;F.A.opt.warm=WARM;F.A.opt.skin=GA.theme;F.A.opt.jx=sh?rnd(-sh,sh)*.4:0;F.A.opt.jy=sh?rnd(-sh,sh)*.4:0;F.A.draw(L,t,CITY.light,wall);feed();};
+    const s=G.scroll*U*(port?6.5:4.5);if(AVE)AVE.plane([...G.en.map(e=>[X(e.x,e.y),Y(e.x,e.y),e.r*U*(e.type==='boss'?2.4:3),1,.30,.16,.06]),...G.pk.map(p=>[X(p.x,p.y),Y(p.x,p.y),(p.t==='shard'?34:58)*U,1,0,0,0]),...G.eb.map(b=>[X(b.x,b.y),Y(b.x,b.y),30*U,.8,.42,.03,.16]),[X(P.x-26,P.y),Y(P.x-26,P.y),95*U,.9,.12,.30,.42]]);CITY.draw(t,s,{still:1,grey:F.grey});if(!F.grey)CITY.front(t,s);
+    gl.clear(gl.DEPTH_BUFFER_BIT);F.A.opt.scroll=s*.004;if(AVE)F.A.opt.read=.85;F.A.opt.grey=F.grey?1:0;F.A.opt.act=F.act;F.A.opt.warm=WARM;F.A.opt.skin=GA.theme;F.A.opt.jx=sh?rnd(-sh,sh)*.4:0;F.A.opt.jy=sh?rnd(-sh,sh)*.4:0;F.A.draw(L,t,CITY.light,wall);feed();};
   // ?grey=1: the film to talk about. Own shots thin white lines, enemy shots black lines, telegraphs dashed; a letter on every enemy; number, second and name of the moment on a black bar
   const SAY=[['dive','DIVES AT ME',6],['aim','PICKS ITS LINE',5],['open','OPENS ITS PLATE',7],['wind','DRAWS BACK TO FIRE',3],['fire','FIRES',3],['flee','IS HIT AND TURNS AWAY',4],['cover','COVERS THE OTHERS',2],['dodge','DODGES',2],['back','FALLS BACK',2],['in','COMES IN',1],['out','LEAVES',1]];
   F.moment=t=>{let b=['FLIGHT',0,-9];for(const e of G.en){const m=K.get(e);if(!m||!m.now||e.type==='gate')continue;const s=SAY.find(q=>q[0]===m.act),n=m.L=m.L||(e.type==='boss'?'BOSS':String.fromCharCode(65+(F.li=((F.li===undefined?-1:F.li)+1)%26)));
