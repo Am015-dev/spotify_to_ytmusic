@@ -17,6 +17,11 @@ Numbers below are the example's own, as a starting point. Ours: skill page `wiki
 10. **It checks itself** before anything is rendered (section 5).
 
 ## 2. The way, step by step (stop at every gate)
+**Owner, 28 Dec 18:3x: "all the images on 3d now look shitty and not as the cab example, you are not using the playbook?" True: step 2 was skipped, many workers built whole games at once, and pages went online although the audit gave no game 8 everywhere.** From now on:
+- No new look work on any game before ONE real-time picture has his yes. First: Nightrun flight (`nightrun/film/still.html`, `proof/still/`). Only then the next game.
+- Every look picture is judged blind BESIDE a picture of the taxi film, not alone. 7 or more on hero, light, depth, material, colour, movement.
+- Measure brightness (0 to 255). Film: mean 65 to 86, 12 to 33 % of the picture under 40. Our flight had 30 and 81 % (too black), Overdrive by day 145 and 0 % (no dark at all).
+- Name honestly how a picture was made: calculated offline (minutes) or live.
 | Step | What | Gate |
 |---|---|---|
 | 1 Idea | pictures from Flow or one good prompt (section 6) | owner picks one |
