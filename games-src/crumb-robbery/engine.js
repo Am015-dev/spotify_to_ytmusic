@@ -124,7 +124,7 @@
       if (b.who === 'kickback') { const to = x.car + Math.sign(x.car - b.car); if (to < 0 || to >= G.train.length) ev(G, 'stay', { b: o.b, why: WHY.edge }); else { x.car = to; ev(G, 'slide', { b: o.b, to, why: 'Kickback' }); meet(G); } }
     } else {
       const x = G.b[o.b]; ev(G, 'shove', { b: i, at: o.b, to: o.car });
-      if (o.drop) { const L = x.loot.filter(t => G.tok[t].k === o.drop), t = L[Math.floor(rnd(G) * L.length)]; x.loot.splice(x.loot.indexOf(t), 1); if (o.keep) { gain(G, i, t); ev(G, 'snatch', { b: i, from: o.b, why: 'Quickpaw' }); } else { here(G, b).push(t); ev(G, 'drop', { b: o.b, tok: t, k: o.drop, car: b.car, roof: b.roof }); } }
+      if (o.drop) { const L = x.loot.filter(t => G.tok[t].k === o.drop), t = L[Math.floor(rnd(G) * L.length)]; x.loot.splice(x.loot.indexOf(t), 1); if (o.keep) { gain(G, i, t); ev(G, 'snatch', { b: i, from: o.b, tok: t, why: 'Quickpaw' }); } else { here(G, b).push(t); ev(G, 'drop', { b: o.b, tok: t, k: o.drop, car: b.car, roof: b.roof }); } }
       else ev(G, 'nodrop', { b: o.b, why: 'has no loot to drop' });
       x.car = o.car; ev(G, 'slide', { b: o.b, to: o.car, why: 'shoved' }); meet(G);
     }
