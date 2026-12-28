@@ -12,7 +12,7 @@
   // clay turned on a wheel: prof = [[radius, height]...] from the foot outward and up (and back down inside a bell), stood at `at` along `dir`
   function turn(b, prof, at, dir, col, o) {
     o = o || {}; var c = new T.SplineCurve(prof.map(function (p) { return new T.Vector2(p[0], p[1]); })), n = o.n || prof.length * 2, m = o.m || 20, P = [], I = [], v = new T.Vector3(), i, j;
-    if (low) { n = Math.ceil(n * .7); m = Math.ceil(m * .6); }
+    if (low) { n = Math.ceil(n * .7); m = Math.max(4, Math.ceil(m * .6)); }
     var q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3().fromArray(dir || [0, 1, 0]).normalize());
     for (i = 0; i <= n; i++) { var p = c.getPoint(i / n), r = Math.max(.002, p.x); for (j = 0; j < m; j++) { var a = j / m * 6.2832, j1 = (j + 1) % m; v.set(Math.cos(a) * r, p.y, Math.sin(a) * r * (o.deep || 1)).applyQuaternion(q); P.push(v.x + at[0], v.y + at[1], v.z + at[2]); if (i < n) I.push(i * m + j, (i + 1) * m + j, i * m + j1, i * m + j1, (i + 1) * m + j, (i + 1) * m + j1); } }
     return b.add(P, I, col, o.rough == null ? .03 : o.rough);
