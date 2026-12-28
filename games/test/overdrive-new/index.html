@@ -18450,7 +18450,7 @@ vec3 fmMirror(vec3 e){
   diffuseColor.rgb=mix(tar,c*.84,paint); roughnessFactor=${FILM_IF(4, 'mix(.93,.62,paint)', '.6')}; metalnessFactor=0.;
   normal=normalize(mix(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz,.95)+(viewMatrix*vec4(b.x,0.,b.y,0.)).xyz);   // pieces of road lie at slightly different angles: mostly lit as one
   #ifdef FILM_WET
-  { float w=uFilm.y*smoothstep(.42,.60,fmTwo(fmP*.16+3.)); diffuseColor.rgb*=1.-.28*w; roughnessFactor=mix(roughnessFactor,.34,w); fmPud=.30*uFilm.y*smoothstep(.62,.68,fmTwo(fmP*.16+3.)); }   // rain: a thin film, no pools
+  { float w=uFilm.y*smoothstep(.42,.60,fmTwo(fmP*.16+3.)); diffuseColor.rgb*=1.-.55*w; roughnessFactor=mix(roughnessFactor,.52,w); fmPud=.30*uFilm.y*smoothstep(.62,.68,fmTwo(fmP*.16+3.)); }   // rain: a thin film, no pools
   #endif
 }
 #endif
@@ -19822,7 +19822,7 @@ float fcKeep=1.,fcCoat=0.; if(vFH.w!=0.){ float S=abs(vFH.w); vec3 fo=normalize(
     roughnessFactor=.05; }
   else if(uFK==3.){ float f=1.-abs(dot(normalize(vViewPosition),normal)); float lens=vFH.x>0.&&max(vFH.x,max(vFH.y,vFH.z))<.68||raw.g<.36*max(raw.r,raw.b)?1.:0.; /* small coloured glass is a lamp or a beacon and keeps its colour */ diffuseColor.a=mix(mix(.26,.80,lens),.92,f*f*f); totalEmissiveRadiance+=raw*.22*lens; roughnessFactor=.05; }
   else {
-    if(rubber>.5){ float r=length(vFP.yz),w=vFH.x; diffuseColor.rgb=vec3(.030); roughnessFactor=.82; metalnessFactor=0.; fcKeep=.06;
+    if(rubber>.5){ float r=length(vFP.yz),w=vFH.x; diffuseColor.rgb=vec3(.014,.015,.017); roughnessFactor=.88; metalnessFactor=0.; fcKeep=.06;
       if(vFH.y>.3&&an.x<.6){ float g=smoothstep(.055,.03,abs(abs(vFP.x)-w*.36))+smoothstep(.055,.03,abs(vFP.x)); float an2=atan(vFP.z,vFP.y)*18./6.2832; g=max(g,smoothstep(.12,.06,abs(fract(an2+step(0.,vFP.x)*.5)-.5))*step(w*.36,abs(vFP.x))); diffuseColor.rgb*=1.-.65*g*near; }
       else if(vFH.y>.3){ float g=smoothstep(.03,.012,abs(r-vFH.y*.9))+smoothstep(.03,.012,abs(r-vFH.y*.74)); bn+=vec3(0.,vFP.yz/max(r,.01))*g*.35*near; roughnessFactor-=.12*g; } }
     else if(metal>.5){ metalnessFactor=1.; roughnessFactor=.20+.16*fcn(u*vec2(1.,14.))*near; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.88,.90),.6); float ry=(vec4(reflect(-normalize(vViewPosition),normal),0.)*viewMatrix).y; diffuseColor.rgb*=mix(.16,1.25,smoothstep(-.12,.10,ry)); }   /* dark ground and bright sky stand in it with a sharp line */
@@ -21101,11 +21101,12 @@ if(FILM.on)try{
     function dark() { const city = state === 'roam' && RO.on && HUB.grp && HUB.grp.visible, race = !city && ['countdown', 'race', 'finished'].includes(state) && !!pl; im.visible = !!(city || race) && !(typeof SP_S !== 'undefined' && SP_S.on); if (!im.visible) return; if (im.parent !== scene) scene.add(im);
       if (city) { if (Math.hypot(RO.x - cx, RO.z - cz) > 10 || props !== HUB.props) { cx = RO.x; cz = RO.z; around(); } n = still; if (Math.abs(RO.y - groundAt(RO.x, RO.z, RO.y + 1)) < .35 && (pl.boatK || 0) < .5 && (!RO.foot || RO.foot === 'car') && !RO.wk) { const s = Math.sin(RO.h) * 2.5, c = Math.cos(RO.h) * 2.5; under(RO.x, RO.y, RO.z, RO.h, .75, 1.75, .75, .85, (groundAt(RO.x + s, RO.z + c, RO.y + 1) - groundAt(RO.x - s, RO.z - c, RO.y + 1)) / 2); }
         for (const c of HUB.cars) { if (c.dead > 0 || c.x == null || Math.abs(c.x - RO.x) > 70 || Math.abs(c.z - RO.z) > 70 || n > 560) continue; const e = c.neT > NE.t - .1; under(c.x + (e ? c.neX : 0), c.y || 0, c.z + (e ? c.neZ : 0), Math.atan2(c.hdx ?? c.CVhx ?? 0, c.hdz ?? c.CVhz ?? 1), .65, 1.6, .65, .8, 2.2 * Math.sin(-(c.fsk ? c.fpt : 0))); }
+        for (const a of RO.sp && !RO.sp.done && RO.sp.ai || []) { const q = a.g; if (n < N && q && q.visible && q.position.distanceTo(pl.mesh.position) < 70) under(q.position.x, q.position.y, q.position.z, Math.atan2(q.matrixWorld.elements[8], q.matrixWorld.elements[10]), .75, 1.75, .75, .85); }   // rivals of a city race
         for (const p of HUB.peds || []) if (n < N && p._x === p._x && Math.abs(p._x - RO.x) < 45 && Math.abs(p._z - RO.z) < 45) under(p._x, p.y, p._z, 0, .15, .15, .55, p.jy > 0 ? .25 : .7); }
       else { n = 0; cx = 1e9; for (const s of ships) { if (!s.mesh.visible || s.air || s.dead > 0 || (s.boatK || 0) > .5 || Math.abs(tdd(s.dist, pl.dist)) > 90) continue; const F = frameAt(TD, s.dist, fr); V3.copy(F.p).addScaledVector(F.r, s.x); const h = Math.atan2(F.t.x, F.t.z), a = F.r.y, b = F.t.y; put(V3.x, V3.z, h, .8, 1, 2, .8, 0, V3.y - 1.8 * a - 2.8 * b, V3.y + 1.8 * a - 2.8 * b, V3.y - 1.8 * a + 2.8 * b, V3.y + 1.8 * a + 2.8 * b); } }
       g.instanceCount = n; NE.dots = n; aP.needsUpdate = aS.needsUpdate = aH.needsUpdate = true; }
-    NE.draw = dark;   // the game's own soft blobs under cars and things go: these spots do their work, and theirs were cut in half by every junction
-    composer.render = (f => function () { const t0 = performance.now(); try { dark(); if (im.visible) for (const o of [SHB.im, ART6.p]) if (o && o.isInstancedMesh) o.visible = false; } catch (e) { NE.err(e); im.visible = false; } NE.ms += performance.now() - t0; return f.apply(this, arguments); })(composer.render);
+    NE.draw = dark;   // the game's own large soft blobs go, its small ones under the wheels stay: these spots do their work, and theirs were cut in half by every junction
+    composer.render = (f => function () { const t0 = performance.now(); try { dark(); if (im.visible && SHB.im) SHB.im.visible = false; } catch (e) { NE.err(e); im.visible = false; } NE.ms += performance.now() - t0; return f.apply(this, arguments); })(composer.render);
     }
 
   NE.err = e => { if (!NE.e1) { NE.e1 = 1; console.error('film near', e); } };
@@ -21123,9 +21124,9 @@ if (FILM.ladder && FILM.ladder.step > 0 && FILM.pass >= 1) { const C = THREE.Sha
   F.mix.fragmentShader = need(need(F.mix.fragmentShader, 'mix(.25,1.,h.r)', FILM.pass < 5 ? '1.' : 'mix(.42,1.,h.r)'), 'vec3(.004,.004,.012)*(1.-h.r)', FILM.pass < 5 ? 'vec3(0.)' : 'vec3(.010,.016,.034)*(1.-h.r)').replace('if(uStep>3.5)', 'if(uStep>9.)'); L.half.needsUpdate = F.mix.needsUpdate = true;
   let puff = 0; composer.render = (f => function () { if (!puff) scene.traverse(o => { if (o.name === 'ladder' && o.isInstancedMesh && o.material.uniforms && o.material.uniforms.c) { o.count = 0; puff = 1; } }); return f.apply(this, arguments); })(composer.render);   // brown puffs behind the wheels of a car on clean asphalt
 }
-/* the game draws every car a second time, pressed flat, as its shadow. Where the real sun shadow works that is a double: grey stubs beside the blue shadow, and dozens of drawings a picture */
+/* the game draws every car a second time, pressed flat, as its shadow. Where a car also throws a real sun shadow (rivals of a city race do not) that is a double: grey stubs beside the blue shadow, and dozens of drawings a picture */
 { let L = [], n = 0, off = false; composer.render = (f => function () { const now = RO.shadowOn && moonL.castShadow && state === 'roam' && !(typeof SP_S !== 'undefined' && SP_S.on);
-  if (now || off) { if (n++ % 30 === 0 || now !== off) { L = [...ART8.ims]; for (const s of ART8.cars) if (s.mesh) s.mesh.traverse(o => { if (o.userData.a8s) L.push(o); }); } for (const o of L) o.visible = !now; off = now; } return f.apply(this, arguments); })(composer.render); }
+  if (now || off) { if (n++ % 30 === 0 || now !== off) { for (const o of L) o.visible = true; L = []; const add = o => { if (o.userData.a8s && o.parent && o.parent.castShadow) L.push(o); }; ART8.ims.forEach(add); for (const s of ART8.cars) if (s.mesh) s.mesh.traverse(add); } for (const o of L) o.visible = !now; off = now; } return f.apply(this, arguments); })(composer.render); }
 
 }catch(e){console.error('film 80-near.js',e)}
 

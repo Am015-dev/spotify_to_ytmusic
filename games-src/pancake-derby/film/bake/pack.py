@@ -6,13 +6,15 @@ def bloom(im):   # the lens: bright things glow a little
     s = im.width / 1000; hot = im.point([max(0, int((i - 205) * 2.6)) for i in range(256)] * 3); return ImageChops.screen(im, hot.resize((im.width // 4, im.height // 4)).filter(ImageFilter.GaussianBlur(5 * s)).resize(im.size, Image.BICUBIC).point(lambda v: v * .34))
 def grade(im):   # a touch more depth and colour, the same for the table and for everything that stands on it
     t = [i / 255 for i in range(256)]; t = [min(255, max(0, round(255 * (v + .42 * v * (1 - v) * (v - .40))))) for v in t]; return ImageEnhance.Color(im.point(t * 3)).enhance(1.17)
+def cool(im, k):   # shade is lit by the sky: the darker, the bluer
+    a = np.asarray(im, np.float32) / 255; l = a.mean(2, keepdims=True); return Image.fromarray((np.clip(a + (1 - l) ** 2 * k * np.array((-.030, .004, .060)), 0, 1) * 255 + .5).astype(np.uint8))
 def air(im):   # dust in the low sun: soft beams from the upper left, gone before they reach the race; and the dark corners of a lens
     a = np.asarray(im, np.float32) / 255; h, w = a.shape[:2]; y, x = np.mgrid[0:h, 0:w].astype(np.float32); u = x / w; v = y / w; d = v * .86 - u * .50; f = np.clip(1.10 - (u * .75 + v * 1.0), 0, 1) ** 1.6; b = sum(k * np.exp(-((d - c) / s) ** 2) for c, s, k in ((-.10, .045, 1.), (.045, .035, .7), (.17, .06, .85), (.31, .03, .45)))
     g = np.clip(f * (.10 + .30 * b), 0, .5)[..., None] * np.array((1., .74, .42)); a = 1 - (1 - a) * (1 - g); a *= (1 - .34 * np.clip(((u - .5) ** 2 + (y / h - .46) ** 2) / .5, 0, 1) ** 1.2)[..., None]; return grade(Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8))).filter(ImageFilter.UnsharpMask(1.6, 55, 2))
 for which, name in (('tall', 'phone'), ('wide', 'laptop')):
     for k in ('sun', 'shade'):
         f = f'{src}/{which}-{k}.png'
-        if os.path.exists(f): im = air(bloom(Image.open(f).convert('RGB'))); im.save(f'{art}/{name}-{k}.webp', quality=88 if k == 'sun' else 74, method=6)
+        if os.path.exists(f): im = air(cool(bloom(Image.open(f).convert('RGB')), 1. if k == 'sun' else 1.7)); im.save(f'{art}/{name}-{k}.webp', quality=88 if k == 'sun' else 74, method=6)
 def pack(pics, width, out, q):
     x = y = rh = 0; R = {}; big = Image.new('RGBA', (width, 5000))
     for n in sorted(pics, key=lambda n: -pics[n][0].height):
