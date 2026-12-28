@@ -217,7 +217,7 @@ void main(){vec3 q=p*B.xyz;q.xz*=1.-D.xy*p.y;vec3 m=n;m.y+=(abs(n.x)*D.x*B.x+abs
  gl_Position=VP*vec4(W.x,W.y*flip,W.z,1);}`;
 const BOXF=HEAD+`#define LOW __LOW__
 in vec3 W,L,N,Nl;in vec3 col;flat in vec4 K;flat in vec4 X;flat in vec3 S;out vec4 o;
-uniform vec3 eye;uniform float T;uniform sampler2D NZ,GL,LM,MR;uniform vec4 lx;uniform vec3 fogLo,fogHi,amb,low;uniform float dens,cx,wet,litK;uniform vec2 R;uniform vec4 river;uniform vec3 acc[5];
+uniform vec3 eye;uniform float T;uniform sampler2D NZ,GL,LM,MR;uniform vec4 lx;uniform vec3 fogLo,fogHi,amb,low;uniform float dens,cx,wet,litK;uniform vec2 R;uniform vec4 river;uniform vec3 acc[5];uniform float grey;
 `+LIB+`
 vec4 nz(vec2 p){return texture(NZ,p);}
 float fb(vec2 p){return nz(p).x*.55+nz(p*3.1+.37).y*.3+nz(p*9.7+.11).z*.15;}
@@ -236,7 +236,7 @@ vec3 lights(vec3 P,vec3 n){vec3 l=amb*(.75+.25*n.y)+low*exp(-max(P.y,0.)/24.)*(a
 vec3 env(vec3 r,vec3 P){vec3 c=mix(fogLo*1.5,fogHi*.8,smoothstep(-.1,.45,r.y));vec2 q=vec2(atan(r.x,abs(r.z)+.001)*14.+P.x*.05,r.y*26.+P.y*.04);vec3 h=hash32(q*vec2(1.,2.),9u);float s=hash32(vec2(floor(q.x*.25),3),4u).x*.55;
  return c+step(h.x,.22)*step(r.y,s)*mix(vec3(1,.6,.3),vec3(.4,.7,1),step(.6,h.y))*.3;}
 float gly(float g,vec2 f){return texture(GL,vec2((g+clamp(f.x,.02,.98))/27.,f.y)).x*2.;}
-void main(){vec3 V=W-eye;float dist=length(V);V/=dist;vec3 n=normalize(N);int k=int(K.x+.5);vec3 c;float seed=K.y;vec3 P=W;
+void main(){vec3 V=W-eye;float dist=length(V);V/=dist;vec3 n=normalize(N);if(grey>.5){o=vec4(vec3(mix(int(K.x+.5)==5?.30:.36+.15*max(n.y,0.)+.07*n.x+.05*n.z+.03*step(.5,fract(W.y/7.)),.60,1.-exp(-dist*.0016))),1);return;}int k=int(K.x+.5);vec3 c;float seed=K.y;vec3 P=W;
 #if LOW
  if(W.y<.03)discard;
 #endif
@@ -323,7 +323,7 @@ const DOWNF=HEAD+`in vec2 v;out vec4 o;uniform sampler2D S;uniform vec2 px;unifo
 const UPF=HEAD+`in vec2 v;out vec4 o;uniform sampler2D S;uniform vec2 px;uniform float k;void main(){vec2 u=v*.5+.5;vec3 c=texture(S,u).rgb*4.;for(int i=0;i<4;i++){vec2 a=i<2?vec2(i*2-1,0):vec2(0,i*2-5);c+=texture(S,u+a*px).rgb*2.;}for(int y=-1;y<=1;y+=2)for(int x=-1;x<=1;x+=2)c+=texture(S,u+vec2(x,y)*px).rgb;o=vec4(c/16.*k,1);}`;
 const FINF=HEAD+LIB+`in vec2 v;out vec4 o;uniform sampler2D S,BL,NZ;uniform vec2 R,nad;uniform float T,flow,expo,calm,grey,port;uniform int rain;uniform vec4 band;
 vec3 aces(vec3 c){c=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*c;c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.432951)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*c,0.,1.);}
-void main(){vec2 u=v*.5+.5,p=v*vec2(R.x/R.y,1.);vec2 ca=v*dot(v,v)*.0011;vec3 c=vec3(texture(S,u+ca).r,texture(S,u).g,texture(S,u-ca).b),b=texture(BL,u).rgb;c=c*.92+b*.13;
+void main(){vec2 u=v*.5+.5,p=v*vec2(R.x/R.y,1.);if(grey>.5){o=vec4(texture(S,u).rgb,1);return;}vec2 ca=v*dot(v,v)*.0011;vec3 c=vec3(texture(S,u+ca).r,texture(S,u).g,texture(S,u-ca).b),b=texture(BL,u).rgb;c=c*.92+b*.13;
  // rain: stripes in three depths, coloured by the blurred picture behind them
  float x=0.;for(int i=0;i<rain;i++){float z=float(i)+1.;vec2 a;if(port>.5){vec2 e=p-nad;a=vec2(atan(e.x,e.y)*(30.+z*22.),length(e)*z*1.1+T*(7.5-z));}else a=vec2((p.x+p.y*(.10+.03*z))*z*17.+flow*(.9-.2*z),p.y*z*1.05+T*(7.5-z*1.3));
   a.y+=hash32(vec2(a.x,3),uint(i)).x*9.;vec3 h=hash32(a,uint(40+i));vec2 f=fract(a);float w=.035+.014*z,ln=.35+.5*h.z;x+=step(port>.5?.80:.66,h.x)*smoothstep(w,0.,abs(f.x-.1-.8*h.y))*smoothstep(0.,ln*.7,f.y)*smoothstep(ln,ln*.7,f.y)*(1.35-.25*z);}
@@ -554,16 +554,19 @@ CY.draw=(t,scroll,o={})=>{const S=st;if(!S)return;const gl=S.gl,v=S.v,q=STEPS[S.
  const inst=(va,verts,cnt)=>{if(!cnt)return;gl.bindVertexArray(va.v);gl.drawArraysInstanced(gl.TRIANGLES,0,verts,cnt);S.stat.draws++;S.stat.tris+=verts/3*cnt;};
  const glow=(mode,extra)=>{P.glow.use({gain:S.portrait?1.7:1,VP,eye:e,rt:x,upv:y,T:t,flip:1,mode,lx:[lx[0],lx[1],0,0],...extra});for(const c of vis){if(mode&&c.row!=='near')continue;P.glow.set({off:[c.ox,0,0,0]});inst(c.glow,6,c.nGlow);}P.glow.set({off:[0,0,0,0]});inst(S.dyn.glow,6,ng);};
  const full=()=>{gl.bindVertexArray(S.tri);gl.drawArrays(gl.TRIANGLES,0,3);S.stat.draws++;S.stat.tris++;};
- // 1 light on walls and ground, from one list
- gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.bindFramebuffer(gl.FRAMEBUFFER,S.lm.f);gl.viewport(0,0,512,192);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
- for(const m of S.portrait?[1,2,3]:[1,3]){gl.viewport(0,(m-1)*64,512,64);glow(m);}gl.disable(gl.BLEND);
  // 2 the mirror picture for wet ground and river, 3 the city
  const scene=(pr,flip,w,h,mir)=>{gl.viewport(0,0,w,h);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clearDepth(1);gl.clear(gl.DEPTH_BUFFER_BIT);gl.depthFunc(gl.LEQUAL);gl.enable(gl.CULL_FACE);gl.cullFace(flip<0?gl.FRONT:gl.BACK);
   bind(0,S.nz);bind(1,S.gt);bind(2,S.lm.t);bind(3,mir?S.nz:S.mir.t);
-  pr.use({VP,flip,eye:flip<0?e:e,T:t,NZ:0,GL:1,LM:2,MR:3,lx:[lx[0],lx[1],0,0],fogLo:M.fogLo,fogHi:M.fogHi,amb:M.amb,low:M.low,dens:M.dens*(S.portrait?.8:1),cx,wet:1,litK:M.lit,R:[w,h],river:M.sea||[r1,r2,r3,r4],acc});
+  pr.use({grey:o.grey?1:0,VP,flip,eye:flip<0?e:e,T:t,NZ:0,GL:1,LM:2,MR:3,lx:[lx[0],lx[1],0,0],fogLo:M.fogLo,fogHi:M.fogHi,amb:M.amb,low:M.low,dens:M.dens*(S.portrait?.8:1),cx,wet:1,litK:M.lit,R:[w,h],river:M.sea||[r1,r2,r3,r4],acc});
   for(const c of vis){const d=S.portrait?c.ox:0,few=(S.portrait&&c.row==='near'&&d>q.far)||(mir&&c.row!=='near')||(mir&&d>100);pr.set({off:[c.ox,0,0,0]});inst(c.box,S.nb,few?c.nBig:c.nBox);inst(c.cyl,S.nc,few?c.cBig:c.nCyl);}
-  pr.set({off:[0,0,0,0]});inst(S.dyn.box,S.nb,nd);if(!mir)inst(S.ground.box,S.nb,1);
+  pr.set({off:[0,0,0,0]});inst(S.dyn.box,S.nb,nd);if(!mir)inst(S.ground.box,S.nb,1);if(o.grey)return;
   gl.disable(gl.CULL_FACE);gl.depthMask(false);P.sky.use({rx:x.map(k=>k*v.tx),uy:y.map(k=>k*v.ty),fw:z,T:t,cx,flip:1,NZ:0,fogLo:M.fogLo,fogHi:M.fogHi,sky:M.sky,star:M.dry||0});full();};
+ if(o.grey){gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,S.ms?S.ms.f:S.main.f);gl.clearColor(.6,.6,.6,1);gl.clear(gl.COLOR_BUFFER_BIT);scene(P.box,1,S.rw,S.rh,false);gl.disable(gl.CULL_FACE);gl.disable(gl.DEPTH_TEST);   // grey film: shapes only
+  if(S.ms){gl.bindFramebuffer(gl.READ_FRAMEBUFFER,S.ms.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,S.main.f);gl.blitFramebuffer(0,0,S.rw,S.rh,0,0,S.rw,S.rh,gl.COLOR_BUFFER_BIT,gl.NEAREST);}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,S.W,S.H);bind(0,S.main.t);P.fin.use({S:0,grey:1});full();done(S);return;}
+ // 1 light on walls and ground, from one list
+ gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.bindFramebuffer(gl.FRAMEBUFFER,S.lm.f);gl.viewport(0,0,512,192);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+ for(const m of S.portrait?[1,2,3]:[1,3]){gl.viewport(0,(m-1)*64,512,64);glow(m);}gl.disable(gl.BLEND);
  gl.bindFramebuffer(gl.FRAMEBUFFER,S.mir.f);scene(P.low,-1,S.mir.w,S.mir.h,true);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,S.mir.t);gl.generateMipmap(gl.TEXTURE_2D);
  gl.bindFramebuffer(gl.FRAMEBUFFER,S.ms?S.ms.f:S.main.f);scene(P.box,1,S.rw,S.rh,false);
  if(q.hal){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);glow(0);gl.disable(gl.BLEND);}
@@ -1185,7 +1188,7 @@ var ACTORS = (function (FILM, MODELS) { 'use strict';
     + 'L0=l0.xyz;L1=l1.xyz;L2=l2.xyz;L3=vec3(l0.w,l1.w,l2.w);float s=i0.w/(1.-vV.z*uPer);vec2 x=i0.xy+vec2(vV.x,-vV.y)*s;if(uInk>0.){vec2 e=vN.xy;x+=vec2(e.x,-e.y)/(length(e)+.15)*uInk;}'
     + 'x=(x+J)/R*2.-1.;gl_Position=vec4(x.x,-x.y,1.-i0.z*2.-vV.z*.002+(uInk>0.?.0025:0.),1);if(uShP>.5)gl_Position=vec4(dot(uSh[0].xyz,vV),dot(uSh[1].xyz,vV),-dot(uSh[2].xyz,vV),1);}';
   VS = VS.replace('b_()', 'vBrk*1.6');
-  var FS = NOISE + TONE + 'in vec3 vP,vV,vN,vOwn;in float vAo;flat in vec4 vF;flat in vec3 L0,L1,L2,L3;flat in mat3 vR;uniform vec4 uSh[3],uSun,uPal[4];uniform highp sampler2DShadow uMap;uniform float uShP;\n#define vM vF.x\n#define vSeed vF.y\n#define vHit vF.z\n#define vBrk vF.w\nuniform float T,uInk,uPer,uGlass,uRead,uWet,uGrey,uScroll;uniform vec3 uInkC;out vec4 o;'
+  var FS = NOISE + TONE + 'in vec3 vP,vV,vN,vOwn;in float vAo;flat in vec4 vF;flat in vec3 L0,L1,L2,L3;flat in mat3 vR;uniform vec4 uSh[3],uSun,uPal[4];uniform highp sampler2DShadow uMap;uniform float uShP;\n#define vM vF.x\n#define vSeed vF.y\n#define vHit vF.z\n#define vBrk vF.w\nuniform float T,uInk,uPer,uGlass,uRead,uWet,uGrey,uScroll,uWarm;uniform vec3 uInkC;out vec4 o;'
     + 'vec3 env(vec3 r,float ro){float k=mix(26.,1.6,sqrt(ro)),w=mix(2.6,.9,ro);vec3 c=mix(vec3(.05,.035,.055),vec3(.03,.035,.085),smoothstep(-.5,.7,r.y));'
     + 'c+=w*(L0*pow(max(r.x*.9+r.z*.25,0.),k)+L1*pow(max(-r.x*.9+r.z*.25,0.),k)+L2*pow(max(r.y*.9+r.z*.3,0.),k)+L3*pow(max(-r.y*.9+r.z*.3,0.),k))+.1*(L0*max(r.x,0.)+L1*max(-r.x,0.)+L2*max(r.y,0.)+L3*max(-r.y,0.));'
     + 'if(ro<.35){float u=atan(r.x,r.z+.3)*5.+uScroll,i=floor(u),h=h11(i),f=fract(u);float s=smoothstep(.5,.5-.34*(.4+ro),abs(f-.5)*(1.2+2.*h))*smoothstep(-.75,-.2,r.y)*smoothstep(.95,.35,r.y+h*.4);vec3 q=h<.4?L1:h<.72?L0:L2;c+=q*s*step(.35,h11(i+9.))*(1.-ro*2.2)*1.7;vec2 g=vec2(u*7.,r.y*22.);c+=vec3(1.,.72,.45)*.42*step(.72,h31(vec3(floor(g),3.)))*step(abs(fract(g.x)-.5),.3)*step(abs(fract(g.y)-.5),.28)*step(r.y,.55)*step(-.4,r.y)*(1.-ro*2.8);}return c;}'
@@ -1215,7 +1218,8 @@ var ACTORS = (function (FILM, MODELS) { 'use strict';
     + 'if(m==22)E=vOwn*(.35+.5*smoothstep(.2,.9,vn(vec3(atan(vP.y,vP.z)*7.,vP.x*3.,T*9.))))+vec3(.5,.2,.1);'
     + 'if(m==5||m==6||m==15||m==21){float fl=1.;E*=(.55+.75*nv)*(1.+uRead*.5);}if(m==8||m==13){float ph=m==13?.5:0.;E*=.35+.65*smoothstep(-.2,.4,sin((T*1.1+vSeed+ph)*6.283));}'
     + 'if(vBrk>0.){float ch=smoothstep(0.,.35,vBrk);E*=1.-ch;float n1=fb(vP*3.+vSeed*9.);c=mix(c,c*vec3(.16,.14,.14),ch*.9);c+=vec3(1.9,.48,.06)*smoothstep(.56,.8,n1+.25*exp(-vBrk*2.))*exp(-vBrk*1.3);if(in_)c=vec3(.03,.025,.03)+vec3(3.2,1.,.18)*exp(-vBrk*1.6)*(.3+n1);}else if(in_)c*=.3;'
-    + 'c+=E;if(uGrey>.5){float g=max(N.y*.45+N.x*.2+.5,.12);c=vec3(g*ao*.42);}c+=vHit*(vec3(1.,.9,.75)*.34+B);o=vec4(tone(c),1);}';
+    + 'if(uWarm>.5&&vF.y>=2.&&vBrk<=0.){float k=pow(max(dot(N,normalize(vec3(-.45,.75,.5))),0.),1.4),g=dot(c,vec3(.3,.5,.2));c=mix(c,g*vec3(1.55,.92,.5),.38+.3*k);c+=vec3(1.,.56,.2)*k*ao*(.10+.55*dot(B,vec3(.4)));}'   // proposal ?warm=1: a warm key from behind and above lies over the owner's paint, the shadow side stays violet
+    + 'c+=E;if(uGrey>.5){float g=clamp(N.y*.45+N.z*.25+.45,0.,1.)*ao;o=vec4(vec3(vF.y>=2.?.60+.38*g:.03+.13*g+vHit*.3),1);return;}c+=vHit*(vec3(1.,.9,.75)*.34+B);o=vec4(tone(c),1);}';
   // every effect is one stripe from a to b with a width: one draw call for all of them
   var VF = 'layout(location=0)in vec2 p;layout(location=1)in vec4 i0;layout(location=2)in vec4 i1;layout(location=3)in vec4 i2;uniform vec2 R,J;out vec2 q;flat out float L,ty,sd,k;flat out vec3 c;flat out vec2 sc;'
     + 'void main(){vec2 a=i0.xy,b=i0.zw,d=b-a;float l=length(d),w=i1.x;d=l>1e-3?d/l:vec2(1,0);vec2 n=vec2(-d.y,d.x);L=l/w;q=vec2(mix(-1.,L+1.,p.x),p.y*2.-1.);vec2 x=a+d*q.x*w+n*q.y*w;sc=x;ty=i1.z;sd=i1.w;c=i2.xyz;k=i2.w;x=(x+J)/R*2.-1.;gl_Position=vec4(x.x,-x.y,1.-i1.y*2.,1);}';
@@ -1232,7 +1236,7 @@ var ACTORS = (function (FILM, MODELS) { 'use strict';
 
   var NOPAL = new Float32Array(16);
   function make(gl, o) { var P = o.portrait, W = o.w, HH = o.h, q = o.quality > 1 ? 2 : 1, ready = {}, bodies = {}, last = -1, fx = new Float32Array(12 * 2600), fn = 0, stat = {}, inst = new Float32Array(32 * 64), hot = {}, flashes = [], seenHit = [];
-    var opt = { lin: 0, jx: 0, jy: 0, still: null, wet: 1, read: 1, grey: 0, scroll: 0, ink: P ? 1.1 : 1.25, inkC: [.004, .004, .012], fx: true, drift: 6 };
+    var opt = { lin: 0, jx: 0, jy: 0, still: null, wet: 1, read: 1, grey: 0, scroll: 0, ink: P ? 1.1 : 1.25, inkC: [.004, .004, .012], fx: true, drift: 6, act: 0, warm: 0 };
     function prog(v, f) { var p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(function (s) { var h = gl.createShader(s[0]); gl.shaderSource(h, '#version 300 es\nprecision highp float;\n' + s[1]); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (var i = 0; i < n; i++) { var a = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[a] = gl.getUniformLocation(p, a); } return { p: p, u: u }; }
     var mesh = prog(VS, FS), eff = prog(VF, FF), ibuf = gl.createBuffer(), fbuf = gl.createBuffer(), quad = gl.createBuffer(), fvao = gl.createVertexArray();
     gl.bindBuffer(gl.ARRAY_BUFFER, ibuf); gl.bufferData(gl.ARRAY_BUFFER, inst.byteLength, gl.DYNAMIC_DRAW);
@@ -1262,28 +1266,30 @@ var ACTORS = (function (FILM, MODELS) { 'use strict';
         roll += .035 * FILM.noise1(t * .9 + sd * 50, 3); nose += .02 * FILM.noise1(t * .7 + sd * 90, 4);
         (byId[r.id] || []).forEach(function (h) { var a = t - h.t, pw = (h.power || .3) / ms, dl = Math.hypot(h.dx, h.dy) || 1, k = FILM.knock(a) - FILM.knock(0) * Math.exp(-a * 30), wb = FILM.wobble(a), arm = ((h.y - r.y) * (P ? 0 : 1) + (h.x - r.x) * (P ? 1 : 0)) / len; if (h.end) { hl = [(h.x - r.x) / sc, -(h.y - r.y) / sc, 0]; return; }
           { ox += h.dx / dl * k * pw * 15; oy += h.dy / dl * k * pw * 15; } roll += wb * pw * .3 * (arm >= 0 ? 1 : -1); nose += wb * pw * .12; if (a < .1) { if (hot[r.id] == null || h.t - hot[r.id] >= FLASH_GAP || h.t === hot[r.id]) { hot[r.id] = h.t; glow = Math.max(glow, (1 - a / .1) * .75); } } });
+        var thr2 = null; if (A.act && !enemy) { thr2 = ACTORS.pose(b, r, byId[r.id] || [], t, { side: !P, len: len }); roll = thr2.roll; nose = thr2.nose; tail = thr2.tail; ox = thr2.ox; oy = thr2.oy; }   // actor-act.js
         if (!enemy) { ox = clamp(ox, -3, 3); oy = clamp(oy, -3, 3); }   // the player's place never moves more than 3 px, only after an own hit
         var R0 = mul(mul(enemy ? ry(Math.PI) : [1, 0, 0, 0, 1, 0, 0, 0, 1], ry(tail)), mul(rz(nose), rx(((enemy && !P) ? -1 : 1) * 0 + (P ? roll : (enemy ? -roll : roll)) + (BASE[kind] || 0) * (enemy ? -1 : 1)))), R = mul(A.still ? A.still.view : VIEW, A.still && A.still.pose ? mul(A.still.pose, R0) : R0), x = r.x + ox, y = r.y + oy, z = !enemy ? .8 : .2 + (i % 20) * .028, d = len * .55;
         if (brk) { var inv = [R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]]; hl = app(inv, hl); }
         var l0 = lamp(x + d, y), l1 = lamp(x - d, y), l2 = lamp(x, y - d), l3 = lamp(x, y + d); if (A.still && A.still.key) { l0 = A.still.key[0]; l1 = A.still.key[1]; l2 = A.still.key[2]; l3 = A.still.key[3]; }
-        groups[kind].push([x, y, z, sc, R[0], R[1], R[2], sd + (enemy ? 0 : 2), R[3], R[4], R[5], glow, R[6], R[7], R[8], brk, l0[0], l0[1], l0[2], l3[0], l1[0], l1[1], l1[2], l3[1], l2[0], l2[1], l2[2], l3[2], hl[0], hl[1], hl[2], A.drift]);
+        if (A.warm && !enemy) { l1 = [l1[0] * .3 + 1.15, l1[1] * .3 + .5, l1[2] * .2 + .1]; l2 = [l2[0] * .3 + 1.2, l2[1] * .3 + .68, l2[2] * .25 + .26]; l0 = [l0[0] * .5 + .25, l0[1] * .5 + .13, l0[2] * .4]; l3 = [l3[0] * .4 + .22, l3[1] * .4 + .09, l3[2] * .4]; }
+        var fcol = A.warm && !enemy ? [2.3, .95, .2] : m.fcol; groups[kind].push([x, y, z, sc, R[0], R[1], R[2], sd + (enemy ? 0 : 2), R[3], R[4], R[5], glow, R[6], R[7], R[8], brk, l0[0], l0[1], l0[2], l3[0], l1[0], l1[1], l1[2], l3[1], l2[0], l2[1], l2[2], l3[2], hl[0], hl[1], hl[2], A.drift]);
         if (!A.fx) return; var per = A.still ? A.still.per : 1 / 70, pt = function (p) { var v = app(R, p), s = sc / (1 - v[2] * per); return [x + v[0] * s, y - v[1] * s, z + v[2] * .001 + .0015, s]; };
-        if (!brk && A.grey < .5) { var thr = 1 + clamp((P ? -b.vy : b.vx) * fwd / 700, -.35, .7); m.flames.forEach(function (f, j) { var a = pt(f), e = pt([f[0] - f[4] * thr, f[1], f[2]]), w = f[3] * a[3]; a[2] -= .0012; E(a[0], a[1], a[0], a[1], w * 4.2, a[2], 0, 0, m.fcol[0] * .5, m.fcol[1] * .5, m.fcol[2] * .5, 0); E(a[0], a[1], e[0], e[1], w * 1.25, a[2], 3, sd + j, m.fcol[0], m.fcol[1], m.fcol[2], 0); });
+        if (!brk && A.grey < .5) { var thr = 1 + clamp((P ? -b.vy : b.vx) * fwd / 700, -.35, .7); m.flames.forEach(function (f, j) { var a = pt(f), e = pt([f[0] - f[4] * thr, f[1], f[2]]), w = f[3] * a[3]; a[2] -= .0012; E(a[0], a[1], a[0], a[1], w * 4.2, a[2], 0, 0, fcol[0] * .5, fcol[1] * .5, fcol[2] * .5, 0); E(a[0], a[1], e[0], e[1], w * 1.25, a[2], 3, sd + j, fcol[0], fcol[1], fcol[2], 0); });
           m.lamps.forEach(function (l) { var a = pt(l), v = app(R, [1, 0, 0]), bl = l[7] ? .3 + .7 * clamp(Math.sin((t * 1.1 + sd + (l[7] === 2 ? .5 : 0)) * 6.283) * 2 + .5, 0, 1) : 1; E(a[0], a[1], a[0], a[1], l[6] * a[3] * (A.still ? .95 : l[7] ? .9 : l[3] > .4 && l[4] > .4 ? 1.1 : 1.7), a[2] + .001, 0, 0, l[3] * bl * .8, l[4] * bl * .8, l[5] * bl * .8, 0); });
           if (m.beam) { var a = pt(m.beam), e = pt([m.beam[0] + 9, m.beam[1] - .6, 0]); E(a[0], a[1], e[0], e[1], sc * 1.5, z - .004, 7, 0, .05, .085, .1, 0); } } });
       for (var id in bodies) if (t - bodies[id].seen > 3) { delete bodies[id]; delete hot[id]; }
       // ends: smoke lit by the neon, a heart of fire. smoke lies behind every actor and every shot
-      if (A.grey < .5) hits.forEach(function (h, i) { var a = t - h.t, pw = h.power || .3, dl = Math.hypot(h.dx, h.dy) || 1, dx = h.dx / dl, dy = h.dy / dl, sd = seedOf(Math.round(h.t * 997) + i * 0), ref = (P ? .72 : 1);
-        if (h.end) { if (a < 1.7) { var L = lamp(h.x, h.y - 40); for (var s = 0; s < 9; s++) { var r = function (k) { return FILM.hash(s * 9 + k, Math.round(h.t * 997)); }, g = r(1) * 6.283, f = (14 + 34 * r(2)) * Math.sqrt(pw) * ref * (1 - Math.exp(-a * 3.2)), sx = h.x + Math.cos(g) * f + dx * 14 * a - 34 * a * ref, sy = h.y + Math.sin(g) * f * .8 - 16 * a, w = (13 + 17 * r(3)) * Math.sqrt(pw) * ref * (.55 + 1.1 * (1 - Math.exp(-a * 2.6))); E(sx, sy, sx, sy, w, .06 + s * .002, 5, r(4), L[0] * .8 + .02, L[1] * .8 + .02, L[2] * .8 + .03, a + r(5) * .12); } }
+      hits.forEach(function (h, i) { var a = t - h.t, pw = h.power || .3, dl = Math.hypot(h.dx, h.dy) || 1, dx = h.dx / dl, dy = h.dy / dl, sd = seedOf(Math.round(h.t * 997) + i * 0), ref = (P ? .72 : 1);
+        if (A.grey > .5); else if (h.end) { if (a < 1.7) { var L = lamp(h.x, h.y - 40); for (var s = 0; s < 9; s++) { var r = function (k) { return FILM.hash(s * 9 + k, Math.round(h.t * 997)); }, g = r(1) * 6.283, f = (14 + 34 * r(2)) * Math.sqrt(pw) * ref * (1 - Math.exp(-a * 3.2)), sx = h.x + Math.cos(g) * f + dx * 14 * a - 34 * a * ref, sy = h.y + Math.sin(g) * f * .8 - 16 * a, w = (13 + 17 * r(3)) * Math.sqrt(pw) * ref * (.55 + 1.1 * (1 - Math.exp(-a * 2.6))); E(sx, sy, sx, sy, w, .06 + s * .002, 5, r(4), L[0] * .8 + .02, L[1] * .8 + .02, L[2] * .8 + .03, a + r(5) * .12); } }
           if (a < .3) { var u = 1 - a / .3, k2 = h.full ? 1 : .35; E(h.x, h.y, h.x, h.y, (30 + 46 * (1 - u)) * Math.sqrt(pw) * ref, .9, 6, sd, 1.9 * u * k2, 1.05 * u * k2, .42 * u * k2, 0); } if (a < .5) E(h.x, h.y, h.x, h.y, 120 * Math.sqrt(pw) * ref, .05, 0, 0, .55 * Math.exp(-a * 7), .24 * Math.exp(-a * 7), .07 * Math.exp(-a * 7), 0); }
         else if (a < .13) { var v = 1 - a / .13; E(h.x, h.y, h.x, h.y, (9 + 8 * pw) * ref, .9, 6, sd, 1.3 * v, 1.2 * v, .9 * v, 0); }
-        if (a < 1.3) FILM.sparks({ n: h.end ? 90 : 16, at: [h.x, -h.y, 0], vel: [dx * 40, -dy * 40, 0], out: h.end ? [0, .25, 0] : [-dx * .9, dy * .9, 0], power: h.end ? Math.min(1.4, pw) : 1, scale: h.end ? 34 : 17, scrape: h.end ? .1 : .03, seed: Math.round(h.t * 997) & 65535 }, a, 1 / 45).forEach(function (s) { var c = FILM.heatColor(s[6]); E(s[0], -s[1], s[3], -s[4], .55 + .75 * s[7], .91, 4, 0, c[0] * .13, c[1] * .13, c[2] * .13, 0); }); });
+        if (a < 1.3) FILM.sparks({ n: h.end ? 90 : 16, at: [h.x, -h.y, 0], vel: [dx * 40, -dy * 40, 0], out: h.end ? [0, .25, 0] : [-dx * .9, dy * .9, 0], power: h.end ? Math.min(1.4, pw) : 1, scale: h.end ? 34 : 17, scrape: h.end ? .1 : .03, seed: Math.round(h.t * 997) & 65535 }, a, 1 / 45).forEach(function (s) { var c = A.grey > .5 ? [9, 9, 9] : FILM.heatColor(s[6]); E(s[0], -s[1], s[3], -s[4], .55 + .75 * s[7], .91, 4, 0, c[0] * .13, c[1] * .13, c[2] * .13, 0); }); });
       stat.actors = act.length; stat.shots = shots.length;
       shots.sort(function (a, b) { return (a.kind === 'eshot') - (b.kind === 'eshot'); }).forEach(function (s) { var l = Math.hypot(s.dx, s.dy) || 1, ux = s.dx / l, uy = s.dy / l, k = (P ? .85 : 1) * (s.big ? 1.5 : 1); if (s.kind === 'shot') E(s.x - ux * 40 * k, s.y - uy * 40 * k, s.x, s.y, (s.big ? 2.9 : 3.4) * (P ? .85 : 1), .93, 1, 0, .1, .8, 1.5, 0); else { E(s.x, s.y, s.x, s.y, 17 * k, .95, 0, 0, ESHOT[0] * .32, ESHOT[1] * .32, ESHOT[2] * .32, 0); E(s.x, s.y, s.x, s.y, 7.6 * k, .97, 2, 0, ESHOT[0], ESHOT[1], ESHOT[2], 0); } });
 
       if (A.still && A.still.rain) for (var ri = 0; ri < A.still.rain; ri++) { var h1 = FILM.hash(ri, 21), h2 = FILM.hash(ri, 22), h3 = FILM.hash(ri, 23), rl = (30 + 90 * h3 * h3) * W / 1600, qx = h1 * W * 1.1, qy = h2 * HH * 1.2 - rl, c0 = light(qx, qy, t), rb = .05 + .1 * h3; E(qx, qy, qx - rl * .16, qy + rl, (.7 + 1.1 * h3 * h3) * W / 1600, .985, 4, 0, (c0[0] + .25) * rb, (c0[1] + .25) * rb, (c0[2] + .3) * rb, 0); }
       // draw: enemies and ship (dark edge, body, glass), then all effects in one call
-      gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.CULL_FACE); gl.useProgram(mesh.p); var u = mesh.u; gl.uniform2f(u.R, W, HH); gl.uniform2f(u.J, A.jx, A.jy); gl.uniform1f(u.T, t); gl.uniform1f(u.uPer, A.still ? A.still.per : 1 / 70); gl.uniform1f(u.uLin, A.lin); gl.uniform1f(u.uRead, A.read); gl.uniform1f(u.uSeam, A.read > .9 ? .035 : 0); gl.uniform1f(u.uWet, A.wet); gl.uniform1f(u.uGrey, A.grey); gl.uniform1f(u.uScroll, A.scroll); gl.uniform3fv(u.uInkC, A.inkC); gl.uniform1f(u.uShP, 0); gl.uniform4f(u.uSun, 0, 0, 0, 0); gl.uniform1i(u.uMap, 3); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, one); gl.activeTexture(gl.TEXTURE0); shadow(A, u, groups, KINDS.filter(function (k) { return isShip(k) && groups[k].length; })[0]);
+      gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.CULL_FACE); gl.useProgram(mesh.p); var u = mesh.u; gl.uniform2f(u.R, W, HH); gl.uniform2f(u.J, A.jx, A.jy); gl.uniform1f(u.T, t); gl.uniform1f(u.uPer, A.still ? A.still.per : 1 / 70); gl.uniform1f(u.uLin, A.lin); gl.uniform1f(u.uRead, A.read); gl.uniform1f(u.uSeam, A.read > .9 ? .035 : 0); gl.uniform1f(u.uWet, A.wet); gl.uniform1f(u.uGrey, A.grey); gl.uniform1f(u.uWarm, A.warm ? 1 : 0); gl.uniform1f(u.uScroll, A.scroll); gl.uniform3fv(u.uInkC, A.inkC); gl.uniform1f(u.uShP, 0); gl.uniform4f(u.uSun, 0, 0, 0, 0); gl.uniform1i(u.uMap, 3); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, one); gl.activeTexture(gl.TEXTURE0); shadow(A, u, groups, KINDS.filter(function (k) { return isShip(k) && groups[k].length; })[0]);
       KINDS.forEach(function (k) { var g = groups[k]; if (!g.length) return; var m = ready[k], n = put(g, m); gl.uniform1f(u.uGlass, 0);
         if (A.ink > 0) { gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); gl.uniform1f(u.uInk, A.ink); gl.drawArraysInstanced(gl.TRIANGLES, m.solid[0], m.solid[1], n); gl.disable(gl.CULL_FACE); stat.calls++; stat.tris += m.solid[1] / 3 * n; } gl.uniform1f(u.uInk, 0); gl.drawArraysInstanced(gl.TRIANGLES, m.solid[0], m.solid[1], n); stat.calls++; stat.tris += m.solid[1] / 3 * n;
         if (m.glass[1] && A.grey < .5) { gl.depthMask(false); gl.uniform1f(u.uGlass, 1); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.drawArraysInstanced(gl.TRIANGLES, m.glass[0], m.glass[1], n); gl.disable(gl.CULL_FACE); gl.depthMask(true); stat.calls++; stat.tris += m.glass[1] / 3 * n; } });
@@ -1306,6 +1312,7 @@ if (typeof module !== 'undefined') module.exports = ACTORS;
      up    gate only: one row per pylon, x, y = the edge of the gap, up true = the upper pylon
      foot  road units: pixels from y down to the road (e.r in view pixels); without it the middle of the body sits at y
      open  boss only: true while its shield is down: the weak point flares (a lamp row with 3 at the end)
+     act, to, sh   what it does, what it looks at, when it fired (actor-act.js; only with opt.act)
      ph    boss phase 1..3: a plate flies off at 2 and at 3, on the game's own plate places
    The player's ship, shots, hits, sparks and smoke stay with actor.js. Enemies keep their OWN colour: a lamp of the city gives brightness and an edge, at most a third of its tint. */
 (function (ACTORS, MODELS, FILM) { 'use strict';
@@ -1354,7 +1361,7 @@ if (typeof module !== 'undefined') module.exports = ACTORS;
     + 'if(vM==29){c+=B*(.25+.75*pow(1.-nv,2.))*.8;c+=vec3(.35,.6,.7)*pow(1.-nv,3.);E*=.5+.9*vn(vP*3.+T*.3);}if(vM==22)E=vOwn*(.35+.5*vn(vec3(atan(vP.y,vP.z)*7.,vP.x*3.,T*9.)))+vec3(.5,.2,.1);if(vM==31){float n1=fb(vP*5.);B=vec3(.02);c*=.35;E=vec3(2.6,.62,.07)*(.05+smoothstep(.55,.85,n1+.07*sin(T*2.+vSeed)));}'
     + 'if(vM==8||vM==13)E*=.35+.65*smoothstep(-.2,.4,sin((T*1.1+vSeed+(vM==13?.5:0.))*6.283));else if(panel<.5&&vM!=22&&vM!=31)E*=(.3+.42*nv)*(1.+uRead*.25)*(1.+vF.w*.9);'
     + 'if(vBrk>0.){float ch=smoothstep(0.,.35,vBrk),n1=fb(vP*3.+vSeed*9.);E*=1.-ch;c=mix(c,c*vec3(.16,.14,.14),ch*.9);c+=vec3(1.9,.48,.06)*smoothstep(.56,.8,n1+.25*exp(-vBrk*2.))*exp(-vBrk*1.3);if(in_)c=vec3(.03,.025,.03)+vec3(3.2,1.,.18)*exp(-vBrk*1.6)*(.3+n1);}else if(in_)c*=.3;'
-    + 'c+=E;if(uGrey>.5)c=vec3(max(N.y*.45+N.x*.2+.5,.12)*ao*.42);c+=vHit*(vec3(1.,.9,.75)*.34+B);o=vec4(tone(c),1);}';
+    + 'c+=E;if(uGrey>.5){o=vec4(vec3(.03+.13*clamp(N.y*.45+N.z*.25+.45,0.,1.)*ao+vHit*.3),1);return;}c+=vHit*(vec3(1.,.9,.75)*.34+B);o=vec4(tone(c),1);}';
   // halo and engine flame, the same two stripes as in actor.js
   var VF = 'layout(location=0)in vec2 p;layout(location=1)in vec4 i0;layout(location=2)in vec4 i1;layout(location=3)in vec4 i2;uniform vec2 R,J;out vec2 q;flat out float L,ty,sd;flat out vec3 c;void main(){vec2 a=i0.xy,d=i0.zw-a;float l=length(d),w=i1.x;d=l>1e-3?d/l:vec2(1,0);L=l/w;q=vec2(mix(-1.,L+1.,p.x),p.y*2.-1.);vec2 x=a+d*q.x*w+vec2(-d.y,d.x)*q.y*w;ty=i1.z;sd=i1.w;c=i2.xyz;x=(x+J)/R*2.-1.;gl_Position=vec4(x.x,-x.y,1.-i1.y*2.,1);}';
   var FF = NOISE + TONE + 'in vec2 q;flat in float L,ty,sd;flat in vec3 c;uniform float T;out vec4 o;void main(){vec3 e;if(ty<.5){float g=max(1.-length(q),0.);e=c*g*g*g;}else{float s=q.x/max(L,.001);float w=mix(1.,.1,pow(clamp(s,0.,1.),.8));w*=.72+.5*vn(vec3(s*3.-T*22.,q.y*2.,sd*9.));float y=abs(q.y)/w,b=smoothstep(1.,.0,y)*smoothstep(-.6/L,.03,s)*pow(clamp(1.-s,0.,1.),1.15);e=c*b*b*2.6+vec3(1.3,1.25,1.2)*smoothstep(.5,.0,y)*smoothstep(.55,.0,s)*b*1.6;}if(uLin<.5)e=pow(1.-exp(-e*1.1),vec3(.8));o=vec4(e,0);}';
@@ -1380,6 +1387,8 @@ if (typeof module !== 'undefined') module.exports = ACTORS;
         else if (!D.still) { roll += .035 * calm * FILM.noise1(t * .9 + sd * 50, 3); nose += .02 * calm * FILM.noise1(t * .7 + sd * 90, 4); }
         (byId[r.id] || []).forEach(function (h) { var a = t - h.t, pw = (h.power || .3) / ms, dl = Math.hypot(h.dx, h.dy) || 1, k = FILM.knock(a) - FILM.knock(0) * Math.exp(-a * 30), wb = FILM.wobble(a), arm = (side ? h.y - r.y : h.x - r.x) / len; if (h.end) { hl = [(h.x - r.x) / sc, -(h.y - r.y) / sc, 0]; return; }
           ox += h.dx / dl * k * pw * 15; oy += h.dy / dl * k * pw * 15; roll += wb * pw * .3 * (arm >= 0 ? 1 : -1); nose += wb * pw * .12; if (a < .1 && (h.t - b.hot >= ACTORS.FLASH_GAP || h.t === b.hot)) { b.hot = h.t; glow = Math.max(glow, (1 - a / .1) * (D.boss ? .1 : .6)); } });
+        var act = opt.act && ACTORS.pose(b, r, byId[r.id] || [], t, { side: side, len: len, boss: D.boss, still: D.still });   // actor-act.js: what it wants, wind-up, recoil, thrown
+        if (act) { roll = act.roll + (D.still ? 0 : .035 * calm * FILM.noise1(t * .9 + sd * 50, 3)); nose = act.nose; tail = act.tail; ox = act.ox; oy = act.oy; turn += act.turn; brk = act.brk; sc *= 1 - Math.min(.5, act.sink); }
         var R0 = mul(mul(ry(Math.PI), ry(tail)), mul(rz(nose), rx((side ? -roll : roll) - (side ? D.base : (D.baseP || 0))))), R = mul(opt.still ? mul(opt.still.view, side ? SIDE : TOP) : side ? SIDE : TOP, R0), z = D.boss ? .12 : .2 + (i % 20) * .028, d = len * .55; if (turn) R = mul(rz(-turn), R); x += ox; y += oy; if (r.foot != null) y += r.foot - m.box[1] / 2 * sc;
         if (brk) hl = app([R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]], hl);
         var l0 = lamp(x + d, y), l1 = lamp(x - d, y), l2 = lamp(x, y - d), l3 = lamp(x, y + d), g = r.kind + (r.ldr ? '*' : ''); (groups[g] = groups[g] || []).push([x, y, z, sc, R[0], R[1], R[2], sd, R[3], R[4], R[5], Math.min(glow, .9) + (r.arm ? 2 : 0), R[6], R[7], R[8], brk, l0[0], l0[1], l0[2], l3[0], l1[0], l1[1], l1[2], l3[1], l2[0], l2[1], l2[2], l3[2], hl[0], hl[1], hl[2], b.ph + clamp((t - b.pt) / 2, 0, .99)]);
@@ -1398,6 +1407,67 @@ if (typeof module !== 'undefined') module.exports = ACTORS;
   ACTORS.make = make;
   if (typeof module !== 'undefined') module.exports = ACTORS;
 })(typeof ACTORS === 'undefined' ? require('./actor.js') : ACTORS, typeof document === 'undefined' ? require('./actor-models-fleet.js') : MODELS, typeof FILM === 'undefined' ? require('./actor-motion.js') : FILM);
+
+/* Nightrun film look, round 2: what every enemy WANTS, and the body language that shows it. Drawing only: nothing here is written to the game, the place of an actor never moves more than MAXPX.
+   Load after actor-fleet.js. ACTORS.intent(e, m, t, P) reads the game's own state of an enemy (tell, dive, cover, open ...) and says what it does and where it looks.
+   ACTORS.pose(b, r, hits, t, dt, o) turns that and ONE list of hits into lean, look, wind-up, recoil and being thrown, all through FILM.track, FILM.spring's formula, FILM.knock and FILM.wobble.
+   Needs opt.act = 1 (?act=1). Table of wants in words: proof/film/grey-WANTS.md. Test: node film/actor-act-test.js */
+(function (ACTORS, FILM) { 'use strict';
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; }, lim = function (v, m) { return m * Math.tanh(v / m); }, wrap = function (a) { return Math.atan2(Math.sin(a), Math.cos(a)); };
+  // w = quickness of the body (rad/s), z = damping under 1 rocks once, look = how far it turns to what it wants, wind = pull back before a shot, kick = recoil, m = mass (hits), gain = how far it leans
+  var LIGHT = { w: 9, z: .5, look: .75, wind: 1, kick: .7, m: .7, gain: 1.35 }, MID = { w: 6, z: .44, look: .5, wind: .9, kick: .8, m: 1, gain: 1.35 }, HEAVY = { w: 4.4, z: .42, look: .26, wind: .8, kick: 1, m: 2.6, gain: 1.6 },
+    BOSS = { w: 3.9, z: .42, look: .1, wind: .5, kick: .45, m: 7, gain: .6, boss: 1 }, SHIP = { w: 3.7, z: .42, look: 0, wind: 0, kick: 0, m: 3, gain: 1.9 };   // my ship is the slowest of all: it leans early (it knows where the finger is) and rocks once
+  var of = function (b, o) { var c = o || {}; return Object.assign({}, b, c); }, K = { ship: SHIP, drone: MID, charger: of(LIGHT, { w: 7, look: .9, m: 1 }), flank: LIGHT, swarm: of(LIGHT, { w: 12, m: .5 }), 'fk-diver': of(LIGHT, { look: 0 }), kamikaze: of(LIGHT, { look: 1.2 }), einterceptor: of(LIGHT, { look: 1 }), zdrn: of(LIGHT, { w: 11, m: .5 }), efdrone: of(LIGHT, { m: .5 }),
+    mine: of(MID, { look: 0, wind: .4, kick: 0 }), splitter: MID, sniper: of(MID, { look: .8, kick: 2, w: 5 }), healer: of(MID, { look: .15 }), 'fk-bait': of(MID, { look: .25 }), 'fk-crawler': of(MID, { look: .3 }), turret: of(HEAVY, { look: 0, w: 5.2, m: 1.8 }), shielder: of(HEAVY, { look: .35, w: 4.8, m: 2 }), gunship: HEAVY, ebomber: HEAVY, bomber: HEAVY, minelayer: HEAVY, carrier: of(HEAVY, { w: 4, look: .1, m: 4 }), ecarrier: of(HEAVY, { w: 4, look: .1, m: 4 }), ecruiser: of(HEAVY, { w: 3.9, look: .1, m: 5 }),
+    gtank: of(HEAVY, { look: .06, foot: 1 }), gturret: of(HEAVY, { look: 0, foot: 1 }), gwalker: of(HEAVY, { look: .06, foot: 1 }), gate: of(HEAVY, { look: 0, wind: 0, foot: 1 }) };
+  var STAND = Object.assign({}, BOSS, { foot: 1 }), GROUND = /tresor|bruecken|hoplite|talos/;   // bosses on the road (UIK.boss move) stay on their feet
+  var feel = function (kind, boss) { return boss ? GROUND.test(kind) ? STAND : BOSS : K[kind] || (kind.slice(0, 4) === 'ship' ? SHIP : MID); };
+  // own: every single one is up to 12 % quicker or slower, so that two of a kind never move in step
+  // rows [second, value] of one shot and of one opened plate
+  var RECOIL = [[0, 0], [.04, 1], [.15, .55], [.42, -.18], [.75, 0]], MAXPX = 6, BOSSPX = 9, FLEES = /^(drone|flank|swarm|splitter|healer|zdrn|efdrone|fk-bait|sniper)$/;
+
+  /* what does it do now? {act, to: [x, y] in the game's pixels}. m = the drawing's own memory of this enemy */
+  function intent(e, m, t, P, open) { var k = e.fk ? 'fk-' + e.fk : e.type, al = e.al, r = e.rx, a = 'hold', to = [P.x, P.y], dir = function (x, y) { to = [e.x + x, e.y + y]; }, low = FLEES.test(k) && t - m.t < .7 && (e.hp < e.max * .5);
+    if (k === 'boss') { a = open ? 'open' : e.arm ? 'wind' : e.fireT > 0 ? 'fire' : m.vx < -30 && e.t < 4 ? 'in' : 'hold'; }
+    else if (al && al.ph === 'tell') { a = 'aim'; to = [al.gx, al.gy]; } else if (al && al.ph === 'charge') { a = 'dive'; dir(al.vx, al.vy); }
+    else if (r && r.dv > 0) { a = 'dive'; dir(r.vx, r.vy); } else if (r && r.tl > 0 && r.kind === 'dive') { a = 'aim'; to = [r.lx, r.ly]; }
+    else if (k === 'kamikaze' && e.zst === 3) { a = 'dive'; dir(Math.cos(e.ang) * 99, Math.sin(e.ang) * 99); } else if (k === 'kamikaze' && e.tel) a = 'aim';
+    else if (k === 'einterceptor' && e.fs === 3) { a = 'dive'; dir(Math.cos(e.ang || Math.PI) * 99, Math.sin(e.ang || Math.PI) * 99); } else if (k === 'einterceptor' && e.fs === 2) { a = 'aim'; to = [e.p[1].x, e.p[1].y]; }
+    else if (k === 'fk-diver' && !e.ph) a = 'dive'; else if (k === 'charger' && e.aimL) a = 'aim'; else if (k === 'charger' && m.vx < -420) { a = 'dive'; dir(-99, 0); }
+    else if (e.arm) a = 'wind'; else if (low) a = 'flee'; else if (r && r.role === 'bear' || k === 'shielder') a = 'cover';
+    else if (al && al.dg) a = 'dodge'; else if (r && r.rt > 0 && e.x < 900 && m.vx > 60) a = 'back'; else if (al && (al.ph === 'in' || al.ph === 'back')) a = 'in'; else if (al && al.ph === 'out') a = 'out';
+    if (isNaN(to[0] + to[1]) || to[0] == null) to = [P.x, P.y];
+    if (a !== m.act) { m.was = m.act; m.act = a; m.at = t; }
+    // the moment of a shot: the tell ends (every enemy), or one more shot of a burst (alive.js counts them down)
+    var n = al && al.fs === 2 ? al.fn : 0; if (m.arm && !e.arm && (a !== 'dive') || n && m.fn && n < m.fn || k === 'boss' && e.fireT > (m.ft || 0) + .05) { m.sh = (m.sh || []).filter(function (s) { return t - s < 1; }); if (!m.sh.length || t - m.sh[m.sh.length - 1] > .05) m.sh.push(t); }
+    m.arm = e.arm; m.fn = n; m.ft = e.fireT || 0; return { act: a, to: to }; }
+
+  /* one body: b.p holds its springs. r.act, r.to (view pixels), r.sh (seconds of its shots), r.lead ([x, y] still to go: my ship only). side = seen from the side. hits = the list of film.js for this actor */
+  function pose(b, r, hits, t, o) { var F = feel(r.kind, o.boss), me = r.id === 'me' || r.kind.slice(0, 4) === 'ship', s = b.p || (b.p = { look: [0, 0], wind: [0, 0], open: [0, 0], roll: [0, 0], nose: [0, 0], t: t, own: .88 + .24 * FILM.hash(String(r.id).split('').reduce(function (a, c) { return a * 31 + c.charCodeAt(0) | 0; }, 7), 11) }), dt = clamp(t - s.t, 0, .1), n = Math.max(1, Math.ceil(dt * 120)), h = dt / n, side = o.side, len = o.len, act = r.act || 'hold';
+    s.t = t; var face = side ? Math.PI : Math.PI / 2, a = r.to ? wrap(Math.atan2(r.to[1] - r.y, r.to[0] - r.x) - face) : 0, dive = act === 'dive', aim = act === 'aim', flee = act === 'flee';
+    if (Math.abs(a) > 2.4) a = 0;   // what it wants lies behind it: it does not turn on its heel
+    var lk = F.look, L = lk && (dive || aim) ? Math.max(lk, F.m < 2 ? 1.2 : lk) : lk, along = side ? b.vx : b.vy, across = side ? b.vy : b.vx, ax = side ? b.ay : b.ax, g = F.gain;
+    var want = { look: r.end != null ? s.look[0] : flee ? -Math.sign(a || 1) * .5 * (lk ? 1 : 0) : act === 'cover' ? clamp(a, -L, L) : clamp(a * (act === 'hold' || act === 'in' ? .7 : 1) + (lk > .2 && act === 'hold' ? .09 * FILM.noise1(t * .8 + s.own * 90, 6) : 0), -L, L), wind: aim || act === 'wind' ? 1 : 0, open: act === 'open' ? 1 : 0,
+      roll: 0, nose: 0 };
+    if (me) { var ld = r.lead || [0, 0], sd = side ? ld[1] : ld[0], fw = side ? ld[0] : -ld[1]; want.roll = clamp(sd / 80, -1, 1) * (side ? .5 : .7) + clamp(across / 420, -1, 1) * (side ? .25 : .35); want.nose = side ? -clamp(sd / 80, -1, 1) * .2 - clamp(across / 420, -1, 1) * .1 : -clamp(fw / 90, -1, 1) * .2; }
+    else if (!o.still) { want.roll = clamp((side ? 1 : -1) * (ax / 5200 + across / 700) * g, -.75, .75) + (act === 'cover' ? .45 : 0) + (act === 'dodge' ? .5 * Math.sign(across || 1) : 0); want.nose = clamp((along * (side ? 1 : -1)) / 1500 * g, -.3, .3) + (dive ? -.12 : 0); }
+    for (var i = 0; i < n; i++) for (var k in want) { var q = s[k], w = F.w * (me ? 1 : s.own) * (k === 'look' && dive ? 1.5 : k === 'wind' ? 2 : 1), z = k === 'wind' ? .75 : F.z; q[1] += (w * w * (want[k] - q[0]) - 2 * z * w * q[1]) * h; q[0] += q[1] * h; }
+    var R = { turn: F.foot ? 0 : s.look[0], roll: s.roll[0], nose: s.nose[0], tail: clamp(-s.roll[0] * .35, -.25, .25), ox: 0, oy: 0, brk: 0, thrown: 0, sink: 0 }, dl = r.to ? Math.hypot(r.to[0] - r.x, r.to[1] - r.y) || 1 : 1, ux = r.to ? (r.to[0] - r.x) / dl : side ? -1 : 0, uy = r.to ? (r.to[1] - r.y) / dl : side ? 0 : 1;
+    // wind-up: it draws back and lifts its nose; the shot: it is kicked back and swings through
+    var back = s.wind[0] * F.wind * 4.5, kick = 0; (r.sh || []).forEach(function (q) { kick += FILM.track(RECOIL, (t - q) / (1 + .12 * F.m)); }); kick = lim(kick, 1.3); back += kick * F.kick * 6; R.nose += s.wind[0] * F.wind * .24 + kick * F.kick * .2 + s.open[0] * .2; R.roll += s.open[0] * .22;
+    if (F.foot) { R.nose *= .3; R.roll *= .3; } else if (o.boss) R.roll *= .3;   // bosses are built in layers after the owner's picture: they pitch and stagger, but do not roll
+    var px = -ux * back, py = -uy * back, tn = 0, rl = 0, ns = 0, end = null;
+    // THE list: every hit is one row, and everything the body does about it comes from that row. Heavy = less and longer
+    hits.forEach(function (q) { var a = t - q.t, pw = (q.power || .3) / F.m, d = Math.hypot(q.dx, q.dy) || 1, lv = clamp((side ? q.y - r.y : q.x - r.x) / (len * .22), -1, 1), u = a / (1 + .1 * F.m); if (q.end) { end = q; return; }
+      var kn = FILM.knock(u) - FILM.knock(0) * Math.exp(-u * 30), wb = FILM.wobble(u); px += q.dx / d * kn * pw * 14; py += q.dy / d * kn * pw * 14; tn -= lv * wb * pw * .3; rl += (lv < 0 ? -1 : 1) * wb * pw * (o.boss ? .1 : .55); ns += kn * pw * .22; });
+    R.turn += lim(tn, .4) * (F.foot ? .3 : 1); R.roll += lim(rl, .6) * (F.foot ? .3 : 1); R.nose += lim(ns, .3); var M = me ? 3 : o.boss ? BOSSPX : MAXPX * clamp(1.1 - F.m * .16, .4, 1), l = Math.hypot(px, py); if (l > 0) { l = lim(l, M) / l; R.ox = px * l; R.oy = py * l; }
+    // the end: thrown along the last shot, turning over, then it breaks up; heavy ones stagger longer and fall slowly
+    if (end) { var v = Math.max(0, t - end.t), e = Math.hypot(end.dx, end.dy) || 1, f = 90 / (.5 + F.m * .6), hold = o.boss ? .55 : clamp(.1 + F.m * .1, .12, .4), sg = FILM.hash(Math.round(end.t * 997), 3) < .5 ? -1 : 1; R.thrown = f * (1 - Math.exp(-2.4 * v)); R.ox += end.dx / e * R.thrown; R.oy += end.dy / e * R.thrown + (side ? 70 * v * v : 0); R.turn += sg * (F.foot ? .2 : 1) * (4.2 / (.6 + F.m)) * (1 - Math.exp(-1.6 * v)); R.roll += sg * 1.6 / (.6 + F.m) * v; R.sink = side ? 0 : .16 * v; R.brk = Math.max(0, v - hold); }
+    return R; }
+
+  ACTORS.intent = intent; ACTORS.pose = pose; ACTORS.feelOf = feel; ACTORS.KINDFEEL = K; ACTORS.MAXPX = MAXPX; ACTORS.BOSSPX = BOSSPX;
+  if (typeof module !== 'undefined') module.exports = ACTORS;
+})(typeof ACTORS === 'undefined' ? require('./actor-fleet.js') : ACTORS, typeof FILM === 'undefined' ? require('./actor-motion.js') : FILM);
 
 /* Nightrun film look: the bosses tresor-wart, sek-adler, bruecken-waechter, flusskrake, schranken-wart by code, each after the owner's own picture (media/spr-boss-*.webp).
    They are built in the picture's own space: x, y = pixels of the picture at double size, n = towards the viewer; the kit's map turns that into metres (100 px = 1 m, nose = +x).
@@ -2186,7 +2256,7 @@ MODELS.TRACE = {"gwalker":{"h":1560,"pal":[[0.015,0.015,0.03],[0.029,0.03,0.048]
     // stand of a pick-up: warm ring with four marks and a soft pillar of light, so that nobody takes it for a shot
     + 'else if(M==24){float an=mod(g+T*.9,1.5708)-.7854;e+=C*(.30*exp(-pow((r-S.x*.3)/(S.x*.55),2.))+.95*exp(-pow((r-S.x)/1.1,2.))+1.1*exp(-pow((r-S.x*.94)/2.,2.))*smoothstep(.34,.26,abs(an)));}'
     // dash: a bundle of cold lines that thins out to the back
-    + 'else if(M==25){float u=(x+1.)*.5,l=floor((p.y/S.y*.5+.5)*9.),z=fract((p.y/S.y*.5+.5)*9.)-.5,h=h1(l+floor(K*31.));e+=C*step(y,S.y)*exp(-z*z*14.)*smoothstep(h*.8,1.,u)*step(abs(x),1.)*A*1.1+W*exp(-p.y*p.y/9.)*pow(clamp(u,0.,1.),3.)*step(abs(x),1.)*.7;}'
+    + 'else if(M==25){float u=(x+1.)*.5,l=floor((p.y/S.y*.5+.5)*9.),z=fract((p.y/S.y*.5+.5)*9.)-.5,h=h1(l+floor(K*31.));e+=C*step(y,S.y)*exp(-z*z*14.)*smoothstep(h*.45-.1,.85,u)*step(abs(x),1.)*A*2.4+W*exp(-p.y*p.y/9.)*pow(clamp(u,0.,1.),3.)*step(abs(x),1.)*.7;}'
     // slow field
     + 'else{float q=r/S.x;e+=C*(.09*step(q,1.)+.5*exp(-pow((r-S.x)/1.6,2.))+.22*exp(-pow((r-S.x*fract(1.-T*.45))/3.,2.))*step(q,1.));}'
     + 'vec2 ed=smoothstep(vec2(0.),vec2(9.),Q-abs(p));o=vec4(e,a)*A*ed.x*ed.y;}';
@@ -2227,7 +2297,7 @@ MODELS.TRACE = {"gwalker":{"h":1560,"pal":[[0.015,0.015,0.03],[0.029,0.03,0.048]
       else if (al > .3) L.push(push({ kind: 'shot', big: !!b.big }, b.x, b.y, b.vx || 1, b.vy || 0)); }
     for (i = 0; i < e.AX.arcs.length; i++) { b = e.AX.arcs[i]; line(b.x1, b.y1, b.x2, b.y2, Math.min(1, b.l * 6), i); }
     for (i = 0; i < G.pk.length; i++) { b = G.pk[i]; var y = b.y + Math.sin(b.bob) * 3; if (b.t === 'shard') { var q = push({ kind: 'arm', s: 'neon', a: 6.5 * U * g, b: 10.5 * U * g, c: [.34, 1.25, 1.2], k: t * 3 + b.bob, z: .91 }, b.x, y); q.dx = 1; q.dy = 0; L.push(q); } else add('stand', b.x, y, 1, 0, 20 * (e.port ? 1.1 : 1), 20, PICK[b.t] || GOLD, 0, 1, .9); }
-    var S = G.ab; if (S) { S.rings.forEach(function (r) { if (r.r > 4) add('ring', r.x, r.y, 1, 0, r.r, 26, [.35, .85, 1], Math.max(0, 1 - r.t / .5), 1, .1); if (seen && !seen.has(r)) { seen.add(r); if (Math.abs(t - lastWall) > ACTORS.FLASH_GAP) { lastWall = t; var f = push({}, r.x, r.y); wall(f.x, f.y, [.35, .75, 1], 1.4, t); } } });
+    var S = G.ab; if (S) { S.rings.forEach(function (r) { if (r.r > 4) { var q = Math.max(0, 1 - r.t * r.t * 4); add('ring', r.x, r.y, 1, 0, r.r, 80, [.35, .85, 1], q, 1, .1); add('ring', r.x, r.y, 1, 0, r.r * .97, 46, [.6, .95, 1], q, 1, .1); if (r.r > 40) add('ring', r.x, r.y, 1, 0, r.r * .74, 40, [.25, .55, 1], q * .8, 1, .1); } if (seen && !seen.has(r)) { seen.add(r); if (Math.abs(t - lastWall) > ACTORS.FLASH_GAP) { lastWall = t; var f = push({}, r.x, r.y); wall(f.x, f.y, [.35, .75, 1], 1.4, t); } } });
       S.arcs.forEach(function (r, j) { line(r.x0, r.y0, r.x1, r.y1, Math.min(1, r.t * 4), j); }); if (S.bub) add('bubble', S.bub.x, S.bub.y, 1, 0, S.bub.r, 1, [.1, .9, .8], 0, Math.min(1, S.bub.t * 2), .1); if (S.dec) add('drone', S.dec.x, S.dec.y, 1, 0, 17, 13, ICE, 0, .55); for (i = 1; i < S.trail.length; i++) { var c0 = S.trail[i - 1], c1 = S.trail[i], cl = Math.hypot(c1.x - c0.x, c1.y - c0.y); if (cl > 1 && cl < 90) add('flame', (c0.x + c1.x) / 2, (c0.y + c1.y) / 2, c0.x - c1.x, c0.y - c1.y, cl, 14, W_.flame[3], .12, c1.t, .3); } }
     G.rings.forEach(function (r) { if (/^#(c08aff|7a4dff|ffa94d|5b8cff)$/i.test(r.c)) add('ring', r.x, r.y, 1, 0, 14 + 62 * (1 - r.l / r.m), 12, VIO, r.l / r.m, 1, .3); });   // the blasts of mine, well and shell
     var nv = G.p2 && G.p2.nv; if (nv) add('ring', nv.x, nv.y, 1, 0, Math.max(6, nv.r), 16, VIO, Math.max(0, 1 - nv.r / nv.R) * .9 + .1, 1, .1);
@@ -2238,9 +2308,9 @@ MODELS.TRACE = {"gwalker":{"h":1560,"pal":[[0.015,0.015,0.03],[0.029,0.03,0.048]
     var nd = e.SH.n('bd'); for (i = 0; i < nd; i++) { var an = G.bp * Math.PI / 2 + i * 6.2832 / nd; add('drone', P.x + Math.cos(an) * 46, P.y + Math.sin(an) * 46, 1, 0, 11 * g, 7.5 * g, W_.storm[3]); }
     if (has('flame') && e.WS.fa > 0) { var R = e.WS.R || 130; add('flame', P.x + 26 + R / 2, P.y, 1, 0, R / 2, R * .5, W_.flame[3], Math.tan(e.WS.half || .6) * .8, Math.min(1, e.WS.fa * 5), .85); }
     if (has('rail')) { var need = e.WP.lvOf('rail') >= 6 ? 2 : 3, fill = e.WS.rc / need; if (fill > 0) add('charge', P.x + 44, P.y, 1, 0, 14, 14, W_.rail[3], fill); } var rf = e.WS.rf; if (rf) add('rail', (rf.x + e.W) / 2, rf.y, 1, 0, (e.W - rf.x) / 2, Math.max(4, rf.w * .5), W_.rail[3], rf.l / rf.m);
-    var hull = e.PURL.pl(); if (e.SH.sh > 0) add('shield', P.x, P.y, 1, 0, hull * .56, hull * .3, ICE, 0, .8, .94); var ch = e.PW.on('chord') || G.px && G.px.chg && G.px.chg.k === 'bubble'; if (ch) add('shield', P.x, P.y, 1, 0, hull * .6, hull * .34, VIO, 0, .8, .94);
+    var hull = e.PURL.pl(); if (e.SH.sh > 0 || P.dashT > 0 && !P.dashSh) add('shield', P.x, P.y, 1, 0, hull * .56, hull * .3, ICE, 0, .8, .94); var ch = e.PW.on('chord') || G.px && G.px.chg && G.px.chg.k === 'bubble'; if (ch) add('shield', P.x, P.y, 1, 0, hull * .6, hull * .34, VIO, 0, .8, .94);
     // dash: a quarter of a second of the way flown, as lines
-    if (trail.length && t < trail[trail.length - 1].t) trail.length = 0; if (P.dashT > 0) trail.push({ x: P.x, y: P.y, t: t }); while (trail.length && t - trail[0].t > .3) trail.shift(); if (trail.length > 1) { var a0 = trail[0], a1 = trail[trail.length - 1], dl = Math.hypot(a1.x - a0.x, a1.y - a0.y); if (dl > 8) add('dash', (a0.x + a1.x) / 2, (a0.y + a1.y) / 2, a1.x - a0.x, a1.y - a0.y, dl / 2 + 10, hull * .16, ICE, hash(Math.floor(t * 30)), Math.max(0, 1 - (t - a1.t) / .3), .7); } };
+    if (trail.length && t < trail[trail.length - 1].t) trail.length = 0; if (P.dashT > 0) trail.push({ x: P.x, y: P.y, t: t }); while (trail.length && t - trail[0].t > .45) trail.shift(); if (trail.length > 1) { var a0 = trail[0], a1 = trail[trail.length - 1], dl = Math.hypot(a1.x - a0.x, a1.y - a0.y); if (dl > 8) add('dash', (a0.x + a1.x) / 2, (a0.y + a1.y) / 2, a1.x - a0.x, a1.y - a0.y, dl / 2 + 10, hull * .34, ICE, hash(Math.floor(t * 30)), Math.max(0, 1 - (t - a1.t) / .45), .7); } };
   if (typeof module !== 'undefined') module.exports = ACTORS;
 })(typeof ACTORS === 'undefined' ? require('./actor-ships.js') : ACTORS);
 
@@ -13741,11 +13811,10 @@ NR.on('tick',dt=>CTR.tick(dt));
      dead on the beat (inner 60% of the judge window) = PARRY: every marked shot due within .45 s and every bullet within 110 px flies back as a player shot (marked 40, plain 5),
        i-frames grow to .5 s and, if it caught anything, the charge comes back in full. A beat dash into empty air costs its one charge.
      in the outer part of the window = GOOD: the same short hop for one charge.
-     off the beat = emergency escape: a short unshielded hop (.09 s instead of .2 s; it still crosses laser walls), costs 2 charges (the 2nd as refill debt if there is none) and locks the dash for .45 s; no parry beyond counter.js' last-moment window.
-     late twice in a row breaks the chain (combo tier drop, CHAIN BROKEN).
+     off the beat = the same full, shielded dash for one charge, then .45 s until the next; no parry, and the run of parries starts again.
    EMP (hook in ABIL.emp): one press spends ALL held charges; the burst grows with them:
      1 = bullets within 160 px turn to shards, 2 = 320 px + slow bubble, 3 = the whole screen + elite / warden / boss-core shield strip and a screen-wide chain.
-     With < 4 bullets inside the burst (and no curtain or shield) the charges are WASTED. Meter: grazes, parries, kills (abilities.js gain, x.35 on Legend).
+     With < 4 bullets inside the burst (and no curtain or shield) it fires as a 1 and costs one charge. Meter: grazes, parries, kills (abilities.js gain, x.35 on Legend).
      The EMP button shows the held tier (data-t) and a hint (hintShow, so the hint diet applies) says when holding 3 is worth it.
    Beat cue: a closing ring on the DASH button that turns solid inside the window (reduced motion: no growth, only the colour); the ship ring in fx.js already pulses to the beat.
    Damage goes in as player shots (DMG / armour caps book it); bullets only ever leave G.eb (ebCap, BCAP untouched). */
@@ -13755,7 +13824,7 @@ const TIM=window.TIM={get on(){return!!(RET.timing&&window.ABIL&&ABIL.on);},
   R:110,PEN:.45,HOP:.04,PK:.4,ER:{1:160,2:320,3:0},PANIC:60,NEED:[4,99,12,5],PLOCK:2,WLOCK:15,GREF:.2,RF:2.4,EF:.5,CH:6,CHCD:20,   // W39: CH/CHCD = CH parries in a row (an off-beat press resets the run) repair 1 hull, once per CHCD s; RF = dash refill x2.4 (a parry still refunds its charge, so beat play stays full and spam runs dry), EF = EMP meter x.5 (owner: EMP charged too fast)
      // PK: the parry window is the inner 60% of the beat window; HOP: length of an off-beat / GOOD dash in s (a full dash is .2 s), unshielded (b.js hurt() and the bullet loop read P.dashSh); ER: EMP clear radius by charges spent (0 = whole screen)
   /* W49 (owner: "emp and dash useless... more strategic and timing"): mashing costs, EMP gets decision moments, the beat is taught.
-     HEAT: every DASH / EMP press adds heat (HD dash, HP for a dead-on-beat dash, HE EMP), it cools HC per s; above HX both buttons lock HL s (button flashes, OVERHEAT).
+     HEAT: every DASH press adds heat (HD dash, HP for a dead-on-beat dash), it cools HC per s; above HX the DASH locks HL s (button flashes, OVERHEAT).
      ASSIST: story stages 1-3 below Hard (and SET.tassist) widen the parry part of the window (PKA instead of PK).
      EMP WINDOW: every EWI s of stage time (not bosses / tutorial / Lab) an OVERLOAD: an EWT s prompt ring round the ship + the EMP button,
        a charge if none is held (below Hard), then a ring of EWN slow bullets closes in with one gap: EMP it (shards + score), parry it on the beat, or find the gap.
@@ -13764,17 +13833,17 @@ const TIM=window.TIM={get on(){return!!(RET.timing&&window.ABIL&&ABIL.on);},
   easyT(){return typeof HARDS==='undefined'||!HARDS.includes(SET.diff);},   // Hard+ get no assist and no free OVERLOAD charge (Legend must not get easier)
   pkW(){return(SET.tassist||(window.ST&&ST.on&&ST.n<=3&&this.easyT()))?this.PKA:this.PK;},
   pk(j){return SET.all||Math.abs(j.dt)<=winMs()*this.pkW()&&j.ok;},
-  /* a DASH / EMP press: k 'd' | 'e', on = dead on the beat; false = locked by heat (the press does nothing) */
-  heat(k,on){if(!this.on)return true;const T=this.st();if(T.hl>0){if(k==='d')this.stat.hot++;return false;}
-    T.h=(T.h||0)+(k==='e'?this.HE:on?this.HP:this.HD);if(T.h>this.HX){T.h=0;T.hl=this.HL;this.stat.lock++;P.emp=0;if(P.hp>1&&G.t-(T.oh||-99)>=this.OHC){T.oh=G.t;P.hp--;this.stat.burn=(this.stat.burn||0)+1;}floater(P.x,P.y-30,say('OVERHEAT'),'#ff5050');AU.sfx('heat');return false;}return true;},
+  /* a DASH press: on = dead on the beat; false = locked by heat. An EMP press is never locked: its charge is the price */
+  heat(k,on){if(!this.on||k==='e')return true;const T=this.st();if(T.hl>0){if(k==='d')this.stat.hot++;return false;}
+    T.h=(T.h||0)+(on?this.HP:this.HD);if(T.h>this.HX){T.h=0;T.hl=this.HL;this.stat.lock++;floater(P.x,P.y-30,say('OVERHEAT'),'#ff5050');AU.sfx('heat');return false;}return true;},
   
   st(){return G.tm||(G.tm={pen:0,late:0,ch:0,hint:0,em:0});},
   near(){let tg=null,bd=1e9;for(const e of G.en){if(e.dead||e.hp<=0||e.gr||e.dying)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<bd){bd=d;tg=e;}}return tg;},
   blocked(){return this.on&&G.tm&&G.tm.em>0;},
   ready(){return!this.on||!G.tm||G.tm.pen<=0;},
   /* ABIL.dashIn, after the charge is taken: j = judge(ts), S = ABIL.st() */
-  dash(j,S){const T=this.st(),mx=ABIL.max(),pk=this.pk(j);P.dashSh=pk?0:9;   // only a dead-on-beat dash is shielded
-    if(!pk){P.dashT=this.HOP;if(window.CTR)CTR.dash();}   // the rest is a short hop (b.js only calls CTR.dash for a full .2 s dash): it still vents and catches a last-moment seeker
+  dash(j,S){const T=this.st(),mx=ABIL.max(),pk=this.pk(j);P.dashSh=0;   // owner, 28 Dec ("buttons with actions don't work"): every dash is a full, shielded dash for one charge; the beat only adds the parry
+    
     if(j.ok&&!pk){T.late=0;this.stat.good++;floater(P.x,P.y-30,say('GOOD'),'#19e3ff');return;}   // GOOD: in the window but not dead on it = a short hop for one charge
     if(j.ok){this.stat.pf++;T.late=0;let n=0,mk=0;const tg=this.near();
       for(const b of G.eb){if(b.dead)continue;const d=Math.hypot(b.x-P.x,b.y-P.y),sp=Math.hypot(b.vx,b.vy)||1,tt=(d-(b.r+3))/sp;
@@ -13786,19 +13855,14 @@ const TIM=window.TIM={get on(){return!!(RET.timing&&window.ABIL&&ABIL.on);},
         G.score+=Math.round((150*n+(mk?600:0))*G.mult);ABIL.gain(.1+.02*n);floater(P.x,P.y-30,(mk?'PERFECT PARRY!':'PERFECT x'+n),'#ffffff');AU.sfx('up');if(!SET.reduce)shake(3);}
       else{this.stat.pfx++;floater(P.x,P.y-30,say('PERFECT'),'#ffffff');}
       return;}
-    this.stat.off++;T.ch=0;T.pen=this.PEN;if(this.OFFC>=2){if(S.n>=1)S.n--;else S.r=Math.min(S.r,0)-.5;}
-    const th=G.eb.some(b=>!b.dead&&Math.hypot(b.x-P.x,b.y-P.y)<this.PANIC);   // PANIC: off the beat with no bullet within PANIC px = a wasted button press, locks the dash longer
-    if(!th){this.stat.panic++;T.pen=this.PLOCK;S.n=0;S.r=Math.min(S.r,0)-.3;}
-    floater(P.x,P.y-30,say(th?'OFF BEAT':'PANIC')+(th&&this.OFFC<2?'':' -2'),'#8c86b8');
-    if(j.dt>0){this.stat.late++;if(++T.late>=2){T.late=0;this.stat.brk++;if(typeof tierDrop==='function')tierDrop('late');G.mult=Math.max(1,G.mult*.8);floater(P.x,P.y-48,say('CHAIN BROKEN'),'#ff2d78');}}else T.late=0;},
+    this.stat.off++;T.ch=0;T.pen=this.PEN;T.late=0;},
   /* the burst size an EMP press would have now (all held charges) and whether it would be worth it */
   tier(){return Math.max(0,Math.min(3,P.emp|0));},
   worth(){const t=this.tier(),R=this.ER[t]||9999,nr=o=>t>=2||Math.hypot(o.x-P.x,o.y-P.y)<=R;   // tier 1 only counts what is inside its radius; the shield / wall reasons need a bigger burst or a close target
     return G.eb.filter(b=>Math.hypot(b.x-P.x,b.y-P.y)<=R).length>=this.NEED[t]||(window.CTR&&CTR.on&&(CTR.goodAt===G.t||(t>=2&&CTR.walls.some(w=>w.cur&&w.x<W+10))||G.en.some(e=>e.ctw&&e.wsh&&e.x<W&&nr(e))))||G.en.some(e=>e.el&&(e.sh||e.shl)&&e.x<W&&nr(e))||(G.boss&&G.boss.cores&&G.boss.cores.some(c=>!c.dead&&c.hp>0)&&P.emp>=3);},
   /* ABIL.emp: spends every held charge, returns {n, M} (extra mods for the burst), or null = wasted */
-  emp(M){const n=this.tier(),ok=this.worth();P.emp=0;this.stat.emp++;this.stat.used+=n;
-    if(!ok){this.stat.waste++;const S=ABIL.st();S.m=0;this.st().em=this.WLOCK;floater(P.x,P.y-30,say('WASTED')+' x'+n,'#8c86b8');return null;}
-    this.stat['e'+n]++;{const S=ABIL.st();S.m=Math.min(.6,S.m+this.GREF*n);}   // a good EMP gives part of the meter back
+  emp(M){const ok=this.worth(),n=ok?this.tier():1;P.emp=ok?0:P.emp-1;this.stat.emp++;this.stat.used+=n;   // every press fires; with little near it costs one charge instead of all (owner, 28 Dec)
+    this.stat['e'+n]++;if(!ok)this.stat.waste++;else{const S=ABIL.st();S.m=Math.min(.6,S.m+this.GREF*n);}   // a good EMP gives part of the meter back
     M.wave=1;if(n>=2)M.bubble=1;if(n>=3){M.chain=1;M.core=1;M.wide=1;
       for(const e of G.en){if(e.dead)continue;if(e.el||e.ctw){if(e.sh)e.sh=0;if(e.shl)e.shl=0;e.flash=.3;}}}
     floater(P.x,P.y-30,'EMP x'+n,n>=3?'#ff5fd2':'#ffb020');return{n,M,R:this.ER[n]||0};},
@@ -17143,7 +17207,7 @@ if(RET.saves){
    NR_STAMP is filled by parts/build.py: short hash (the same one that names the service worker caches nr-shell-<hash>) + UTC build date.
    Title screen + Settings show it; Settings has CHECK FOR UPDATE; a new worker taking over reloads the page once, only on the title/game-over screen, never in a run.
    Saves and localStorage are never touched (the only key written is nrStampSeen, to say "Updated to ..." once). ---------- */
-const NR_STAMP='9561623447 2026-12-28 13:32 UTC';
+const NR_STAMP='717b5fb7fc 2026-12-28 13:56 UTC';
 RET.stampX=(function(){
   const X={stamp:NR_STAMP,hash:NR_STAMP.split(' ')[0],pending:false,reloaded:false};
   const sw='serviceWorker' in navigator&&location.protocol!=='file:'&&!SIM;
@@ -21939,7 +22003,8 @@ const FILMV=window.FILMV=(()=>{
   const Q=new URLSearchParams(location.search),PIN=Q.has('film')?Q.get('film')|0:-1,MEM='mnr_film',mem=load(MEM,{});
   const MOOD={get(di){const n=['bank','ufer','docks','messe','athens'][di];return CITY.MOODS[n]?n:null;}};   // by district; a place without a mood keeps its painted picture
   const PLAIN=/^(gtank|gturret|gwalker|efdrone|fk-crawler|fk-bait|minelayer|ebomber|bomber|ecarrier|carrier|shielder|healer)$/;   // coordinator, 28 Dec: plainer than the owner's picture, so the sprite stays until the model says rich: 1 in MODELS.TYPES
-  const F={on:false,C:null,A:null,q:0,why:'',rows:[],hits:[],n:0,last:-1,dts:[],mem};
+  const ACT=+(Q.get('act')||0),WARM=+(Q.get('warm')||0);   // round 2 (movement) and the warm ship: off until the owner has seen proof/film/grey-2.mp4 and warm.jpg
+  const F={grey:Q.get('grey')==='1',act:ACT,no:0,t0:0,on:false,C:null,A:null,q:0,why:'',rows:[],hits:[],n:0,last:-1,dts:[],mem};
   const K=new WeakMap();let c=null,gl=null,port=false,lost=0,U=1,booting=0;
   F.want=()=>Q.has('look')?Q.get('look')!=='classic':SET.look!=='classic'&&!mem.slow;
   const drop=why=>{F.on=F.live=false;F.why=why||'';F.C=F.A=null;if(c)c.remove();if(gl){const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();}c=gl=null;};
@@ -21976,33 +22041,56 @@ const FILMV=window.FILMV=(()=>{
     if(F.di!==G.di){F.di=G.di;CITY.mood(MOOD.get(G.di));}return true;};
   const wall=(x,y,k,p,t)=>{if(SET.flash)CITY.flash(x,y,k,SET.flash===2?p:p*.4,t);};   // Settings > Flash intensity
   // the rows of one enemy (fields: top of film/actor-fleet.js); a gate is two pylons, its beams stay with PB.gate
-  const rows=(e,k,id,t,end)=>{const B=e.type==='boss',o={id,kind:k,end,arm:!!e.arm,ldr:!!e.ldr,ph:e.ph||1,open:B&&BPL.k(e)>=1,foot:e.gnd?e.r*U:null};
+  const rows=(e,k,m,t,end)=>{const B=e.type==='boss',id=m.id,o={id,kind:k,end,arm:!!e.arm,act:m.now.act,to:[X(...m.now.to),Y(...m.now.to)],sh:m.sh,ldr:!!e.ldr,ph:e.ph||1,open:B&&BPL.k(e)>=1,foot:e.gnd?e.r*U:null};
     if(k==='gate')return[-1,1].map(s=>push(Object.assign({},o,{id:id+(s<0?'u':'d'),up:s<0,len:ACTORS.bodyLen(k,150*U)}),e.x,e.gy+s*e.gap/2));
     const q=B?{w:e._dw||e.r*4,m:{}}:PURL.foeLen(e);o.len=ACTORS.bodyLen(k,q.w*U*(B?1:1.15));o.rot=q.m.rot?q.m.rot(e,t):0;return[push(o,e.x,e.y)];};
+  // where the ship still has to go (finger, not yet there): it leans before the turn. View pixels
+  const lead=()=>{if(!touch||P.dashT>0)return[0,0];const k=SENS[SET.sens-1]||1.5,x=touch.px+(touch.x-touch.sx)*k,y=touch.py+(touch.y-touch.sy)*k;return[X(x,y)-X(P.x,P.y),Y(x,y)-Y(P.x,P.y)];};
   F.draw=(t,sh)=>{try{draw(t,sh);}catch(e){console.warn('film look: '+e.message);lost=9;drop('a drawing error');}};   // never stops the game: the next picture is classic
   const draw=(t,sh)=>{if(t<F.last){F.hits=[];F.n=0;}F.last=t;const L=F.rows;L.length=0;if(F.cold.length&&!G.en.length&&!G.eb.length)F.A.warm([F.cold.shift()]);   // models are built one a picture, behind the title or between fights, not at first sight
    
-    for(const e of G.en){const k=F.has(e);if(!k)continue;let m=K.get(e);if(!m)K.set(e,m={id:++F.n,hp:e.hp,t:-1});if(e.type!=='boss')e._fs=0;
-      L.push(...rows(e,k,m.id,t));
+    for(const e of G.en){const k=F.has(e);if(!k)continue;let m=K.get(e);if(!m)K.set(e,m={id:++F.n,hp:e.hp,t:-1,vx:0,x:e.x,u:t,ph:e.ph||1});
+      if(t>m.u){m.vx=(e.x-m.x)/(t-m.u);m.x=e.x;m.u=t;}m.now=ACTORS.intent(e,m,t,P,e.type==='boss'&&BPL.k(e)>=1);
+      if(e.type==='boss'&&e.ph>m.ph){m.ph=e.ph;m.pt=t;F.hits.push(push({kind:'hit',act:1,t,id:m.id,power:5},e.x-e.r*.6,e.y-e.r*.5,1,0));}   // a plate goes: the giant staggers
+     if(e.type!=='boss')e._fs=0;
+      L.push(...rows(e,k,m,t));
       if(e.hp<m.hp&&e.flash>0&&t-m.t>.07){m.t=t;F.hits.push(push({kind:'hit',t,id:m.id,power:.3},e.x-e.r*.7,e.y+Math.sin(m.id*7+t*9)*e.r*.4,1,0));}m.hp=e.hp;}
     for(const h of F.hits)if(h.end&&h.a)L.push(...h.a);
-    if(!G.dead&&F.ship())L.push(push({id:'me',kind:F.ship(),len:ACTORS.shipLen(shipDef().id,PURL.pl()*U)},P.x,P.y));
-    ACTORS.arms({G,P,WP,WS,AX,SH,TP,PW,PURL,W,U,port},t,push,L,wall);   // film/actor-weapons.js: every own shot, blades, mines, fields, drones, pick-up stands, shield, dash, EMP
+    if(!G.dead&&F.ship())L.push(push({id:'me',kind:F.ship(),len:ACTORS.shipLen(shipDef().id,PURL.pl()*U),lead:lead()},P.x,P.y));
+    if(P.hp<F.hp&&!G.dead){F.hurt=t;F.hits.push(push({kind:'hit',act:1,t,id:'me',power:1.6},P.x+14,P.y+Math.sin(t*37)*12,-1,0));}F.hp=P.hp;   // my ship is hit: the same kind of row
+    if(!F.grey)ACTORS.arms({G,P,WP,WS,AX,SH,TP,PW,PURL,W,U,port},t,push,L,wall);   // film/actor-weapons.js: every own shot, blades, mines, fields, drones, pick-up stands, shield, dash, EMP
     for(let i=ART.fx.length-1;i>=0;i--){const q=ART.fx[i];if(/muzzle/.test(q.k)?F.ship():/hit/.test(q.k)&&G.en.some(e=>F.has(e)&&Math.hypot(e.x-q.x,e.y-q.y)<e.r+40))ART.fx.splice(i,1);}   // models have their own sparks; the painted ones are partly pink
-    F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)L.push(h);
-    const s=G.scroll*U*(port?6.5:4.5);CITY.draw(t,s,{still:1});CITY.front(t,s);
-    gl.clear(gl.DEPTH_BUFFER_BIT);F.A.opt.scroll=s*.004;F.A.opt.jx=sh?rnd(-sh,sh)*.4:0;F.A.opt.jy=sh?rnd(-sh,sh)*.4:0;F.A.draw(L,t,CITY.light,wall);feed();};
+    F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)if(F.act||!h.act)L.push(h);
+    const s=G.scroll*U*(port?6.5:4.5);CITY.draw(t,s,{still:1,grey:F.grey});if(!F.grey)CITY.front(t,s);
+    gl.clear(gl.DEPTH_BUFFER_BIT);F.A.opt.scroll=s*.004;F.A.opt.grey=F.grey?1:0;F.A.opt.act=F.act;F.A.opt.warm=WARM;F.A.opt.jx=sh?rnd(-sh,sh)*.4:0;F.A.opt.jy=sh?rnd(-sh,sh)*.4:0;F.A.draw(L,t,CITY.light,wall);feed();};
+  // ?grey=1: the film to talk about. Own shots thin white lines, enemy shots black lines, telegraphs dashed; a letter on every enemy; number, second and name of the moment on a black bar
+  const SAY=[['dive','DIVES AT ME',6],['aim','PICKS ITS LINE',5],['open','OPENS ITS PLATE',7],['wind','DRAWS BACK TO FIRE',3],['fire','FIRES',3],['flee','IS HIT AND TURNS AWAY',4],['cover','COVERS THE OTHERS',2],['dodge','DODGES',2],['back','FALLS BACK',2],['in','COMES IN',1],['out','LEAVES',1]];
+  F.moment=t=>{let b=['FLIGHT',0,-9];for(const e of G.en){const m=K.get(e);if(!m||!m.now||e.type==='gate')continue;const s=SAY.find(q=>q[0]===m.act),n=m.L=m.L||(e.type==='boss'?'BOSS':String.fromCharCode(65+(F.li=((F.li===undefined?-1:F.li)+1)%26)));
+      if(s&&t-m.at<1.1&&(s[2]>b[1]||s[2]===b[1]&&m.at>b[2]))b=[n+' '+s[1],s[2],m.at];if(m.pt&&t-m.pt<1.2)b=['BOSS LOSES A PLATE',9,t];}
+    if(F.kd&&t-F.kd[1]<.7&&b[1]<9&&b[1]!==6)b=[F.kd[0],8,t];if(F.hurt&&t-F.hurt<.8)b=['I AM HIT',9,t];
+    if(b[0]!==F.mo&&(b[1]>=(F.mp||0)||t-F.mt>.55||t<F.mt)){F.mo=b[0];F.mp=b[1];F.mt=t;}return F.mo;};
+  if(F.grey){const s=document.createElement('style');s.textContent='#stage>div:not(#frame):not(.ov):not(#touch){visibility:hidden}';document.head.append(s);}   // no words of the game over the grey film
+  F.over=t=>{const k=cv.width/(port?H*U:W*U),w=cv.width/k,h=cv.height/k,ln=(c,wd,x,y,x2,y2,ds)=>{ctx.strokeStyle=c;ctx.lineWidth=wd;ctx.setLineDash(ds||[]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();};
+    ctx=vctx;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(k,0,0,k,0,0);ctx.lineCap='round';
+    for(const z of BMV.hz)for(const p of BMV.prims(z)){const live=!z.mk&&t>=z.on,ds=live?0:[8,8],c=live?'#000':'#222';if(p.r)for(const[a,b,d,e]of[[0,1,2,1],[0,3,2,3],[0,1,0,3],[2,1,2,3]])ln(c,live?4:1.5,X(p.r[a],p.r[b]),Y(p.r[a],p.r[b]),X(p.r[d],p.r[e]),Y(p.r[d],p.r[e]),ds);
+      else if(p.g){const[x,y,a,l]=p.g;ln(c,live?6:1.5,X(x,y),Y(x,y),X(x+Math.cos(a)*l,y+Math.sin(a)*l),Y(x+Math.cos(a)*l,y+Math.sin(a)*l),ds);}else if(p.c){ctx.strokeStyle=c;ctx.lineWidth=live?4:1.5;ctx.setLineDash(ds||[]);ctx.beginPath();ctx.arc(X(p.c[0],p.c[1]),Y(p.c[0],p.c[1]),p.c[2]*U,0,7);ctx.stroke();}}
+    const sh=(b,l,c,wd)=>{const v=Math.hypot(b.vx||0,b.vy||0)||1,x=b.x-(b.vx||0)/v*l,y=b.y-(b.vy||0)/v*l;ln(c,wd,X(x,y),Y(x,y),X(b.x,b.y),Y(b.x,b.y));};
+    for(const b of G.pb)sh(b,20,'#fff',1.6);for(const b of G.eb){sh(b,16,'#fff',7);sh(b,16,'#000',4.5);}
+    for(const p of G.pk){ctx.strokeStyle='#ddd';ctx.lineWidth=1.5;ctx.setLineDash([]);ctx.strokeRect(X(p.x,p.y)-5,Y(p.x,p.y)-5,10,10);}
+    const mo=F.moment(t),f=port?15:20,bh=f*2;ctx.textBaseline='middle';ctx.textAlign='center';ctx.font='700 '+(port?13:17)+'px monospace';for(const e of G.en){const m=K.get(e);if(!m||!m.L||m.L==='BOSS')continue;const x=X(e.x,e.y),y=Y(e.x,e.y)-e.r*U-(port?16:22);ctx.lineWidth=3;ctx.strokeStyle='#000';ctx.setLineDash([]);ctx.strokeText(m.L,x,y);ctx.fillStyle='#fff';ctx.fillText(m.L,x,y);}
+    ctx.fillStyle='#000';ctx.fillRect(0,0,w,bh);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.font='700 '+f+'px monospace';ctx.fillText(String(F.no++).padStart(4,'0')+'  '+(t-F.t0).toFixed(2)+' S  '+mo,10,bh/2+1);ctx.restore();};
   F.tone=()=>{const M=F.live&&CITY.MOODS[MOOD.get(G.di)],h=c=>'rgb('+c.map(v=>Math.round(255*Math.min(1,v)))+')';return M?[M.name,h(M.neon[0]),h(M.neon[2]),h(M.lamp)]:null;};   // the owner's sprites take the light of the place: sign colour from above, street lamps from below
   F.ship=()=>{const id=shipDef().id;return!F.live?'':id==='std'?'ship':ACTORS.has('ship-'+id)?'ship-'+id:'';};   // the player's model; '' = the owner's sprite
   // the end of an enemy: a model breaks up where it was; a sprite keeps the owner's clip and only lights up the walls
   F.end=(e,boss)=>{if(!F.live||!e)return;const t=G.t,m=K.get(e),k=F.has(e),h=push({kind:'hit',t,power:boss?2.2:e.type==='gunship'?1.5:.8,id:m?m.id:'s'+t,end:true},e.x,e.y,1,0);
-    if(k&&m){h.a=rows(e,k,m.id,t,t);const f=ART.fx,l=f[f.length-1];if(boss)ART.gh=ART.gh.filter(g=>!/^boss.*defeat$/.test(g.key));else if(l&&l.x===e.x&&l.y===e.y)f.pop();F.hits.push(h);}
+    if(k&&m){h.a=rows(e,k,m,t,t);m.end=t;const f=ART.fx,l=f[f.length-1];if(boss)ART.gh=ART.gh.filter(g=>!/^boss.*defeat$/.test(g.key));else if(l&&l.x===e.x&&l.y===e.y)f.pop();F.hits.push(h);}
     else wall(h.x,h.y,[1,.55,.2],h.power,t);};
-  NR.on('kill',d=>F.end(d.e,d.boss));
+  NR.on('kill',d=>{const m=d.e&&K.get(d.e);if(m)F.kd=[(m.L||(d.boss?'BOSS':'ONE'))+(d.boss?' BREAKS UP':' IS SHOT DOWN'),G.t];F.end(d.e,d.boss);});
   F.note=()=>F.on?'':mem.slow?'This device is too slow for the new look, so the classic one is on. Tap New to try again.':F.why?'The new look does not run here: '+F.why+'.':'';
   F.set=v=>{if(v==='new'){mem.slow=0;mem.q=0;save(MEM,mem);F.why='';if(lost<9)lost=0;}};
   if(Q.get('fps')==='1'){const d=document.createElement('div');d.style.cssText='position:absolute;left:8px;top:45%;z-index:3;font:12px/1.4 monospace;color:#cfe6ff;text-shadow:0 1px 3px #000;pointer-events:none;white-space:pre';frame.append(d);
     setInterval(()=>{d.textContent=F.on?(F.fps||0).toFixed(1)+' pictures a second\nstep '+F.q+' of 0..3':'classic '+F.why;},500);}
+  F.twin=()=>{const o={w:port?H*U:W*U,h:port?W*U:H*U,portrait:port,quality:port?2:1};return ACTORS.make(gl,o);};   // qa/film-grey-rec.js: a second set of bodies, so that old and new movement are drawn from one and the same run
   return F;})();
 
 // PURPOSE: ?pure=1: the flight frame is only the owner's pictures drawn as they are (no grade, scanlines, vignette, glows, rings, tints, play-field text)
@@ -22120,7 +22208,8 @@ const PURL=window.PURL={K:90/520,get PK(){return wcv!==cv?2.1:1.3;},   // W215/W
     if(G.empT>0&&!film)AH.pic('fx-pw-bomb-pulse',(0.6-G.empT)*2800,P.x,P.y,0,Math.min(1,G.empT*2.2));
     ctx.restore();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
     if(PT){ctx=vctx;ctx.setTransform(0,-1,1,0,0,cv.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(wcv,0,0);ctx.imageSmoothingEnabled=true;ctx.setTransform(VS,0,0,VS,0,0);if(!film)this.air(PW_,PH_,t);if(running&&!HUDOFF)drawHUDP(t);}
-    else{if(!film)this.air(W,H,t);if(running&&!HUDOFF){drawHUD(t);PW.hud(t);}}}};
+    else{if(!film)this.air(W,H,t);if(running&&!HUDOFF){drawHUD(t);PW.hud(t);}}
+    if(film&&FILMV.grey)FILMV.over(t);}};   // ?grey=1: plain lines and the name of the moment instead of all of the above
 
 // PURPOSE: the street drawn with the owner's art only: painted backdrop layers in order, Kai and the foes from their sheets at one scale, owner fx/pickup/prop pictures, a minimal edge HUD
 // FLAG: purefoot (?purefoot=0 = the old look)

@@ -15,4 +15,14 @@
 | join a look to a running game | `nightrun/parts/render/film.js` (own canvas behind, fallback, speed steps, switch) ; `overdrive-film/next/build.py` (test copy of a page whose source we do not have) | |
 | sheet: owner's picture, model, laptop, phone, outline | `nightrun/film/actor-fleet-test/actor-fleet-sheet.js` | every model job hands this in |
 | test pages for the owner | `scripts/make-test-pages.py` -> `games/test/` | own saves, not on the shelf |
+| look over a finished three.js page | `overdrive-film/next/10-base.js` (light, haze, plastic, road, steps 0 to 3) | puddles look up the last picture |
+| landmarks, crowds, corner boards | `overdrive-film/next/20-track.js`, `20-track-marks.js`; photograph any place: `next/track-shoot.cjs` | |
+| grid, passes, wreck, podium | `overdrive-film/next/30-race.js`; proof that the race is the same: `next/proof/race-check.js` | |
+| workshop, part flies in, paint runs over | `overdrive-film/next/40-garage.js` | |
+| dirt, dents, joints, leaning body | `overdrive-film/next/50-cars.js` | |
+| street in 3D behind drawn figures | `nightrun/film/street-build.js`, `street.js`, `street-game.js`; vehicles from the owner's plates `street-cars.js`, `street-cars-trace.py` | |
+| wants, wind-up, recoil, broken later | `nightrun/film/actor-act.js` | off until the owner's yes |
+| grey film with numbers | `nightrun/qa/film-grey-rec.js`, `?grey=1` | copy this for other games |
+| folded figure from an svg | `hoardbreakers/src/fold3d.js`, sheets with `fold-sheet.js` | named parts with pins: `proof/film/folk-parts.md` |
+| paper cave, torches | `hoardbreakers/src/cave3d.js` | in work |
 Better version made? Change the row, do not add a second one.

@@ -107,7 +107,7 @@ SB.draw=function(c,o){const S=F.S,e=SB.on,u=o.u,vw=o.vw,L=IN.L();if(!S)return;co
   else if(e.state==='stun'){const left=Math.max(0,e.stun-e.sT),t='OPEN ×2';const [x,y,w]=place(t,big,y0-14*u),bl=.75+.25*Math.sin(S.time*14);
     c.globalAlpha=bl;txt(c,t,x,y,'#7dff8a',big,u);c.globalAlpha=1;const bw=Math.max(w,120*u),bh=10*u,by=y+8*u;c.fillStyle='rgba(5,3,12,.8)';c.fillRect(x-bw/2-2*u,by-2*u,bw+4*u,bh+4*u);c.fillStyle='#7dff8a';c.fillRect(x-bw/2,by,bw*left/PUN,bh);
     const g=SB.fx.length&&SB.fx[SB.fx.length-1].c==='#7dff8a'&&e.sT<.7?SB.fx[SB.fx.length-1].t+' ':'';   // the right answer's word sits on the line under OPEN (above it, it hid OPEN on a short screen)
-    txt(c,g+'HIT IT NOW',x,by+bh+fsz(u,18)+4*u,'#e8ffe8',fsz(u,18),u);c.restore();return;}
+    const tx=place(g+'HIT IT NOW',fsz(u,18),0)[0];txt(c,g+'HIT IT NOW',tx,by+bh+fsz(u,18)+4*u,'#e8ffe8',fsz(u,18),u);c.restore();return;}
   for(let i=SB.fx.length-1;i>=0;i--){const f=SB.fx[i],px=f.big?mid:fsz(u,16),[x,y]=place(f.t,px,y0-(1-f.l/f.m)*14*u);c.globalAlpha=Math.min(1,f.l/f.m*3);txt(c,f.t,x,y,f.c,px,u);c.globalAlpha=1;y0=y-px-4*u;}
   c.restore();};
 // W300: the old street tips (dodge by stepping, run right, the guard tip) and the touch ghost hand tell other answers: muted while the duel is on
