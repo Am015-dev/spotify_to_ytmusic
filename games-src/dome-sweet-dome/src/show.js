@@ -57,7 +57,7 @@ function rivals() {
 }
 function goods(hot) {
   var p = shown.p[0], v = { coins: p.coins, meals: p.meals, plans: p.n, crates: crates(p), people: p.people };
-  $('#goods').innerHTML = ['coins', 'meals', 'crates', 'people'].map(function (k) { return '<button type="button" class="chip' + (hot === k ? ' hot' : '') + '" data-g="' + k + '" >' + icon(k) + '<b>' + v[k] + '</b>' + '<small>' + (k === 'people' ? 'no bed' : v[k] === 1 ? k.slice(0, -1) : k) + '</small></button>'; }).join('') + (window.DSDHand ? DSDHand.drawer() : '');
+  $('#goods').innerHTML = ['coins', 'meals', 'crates', 'people'].map(function (k) { return '<button type="button" class="chip' + (hot === k ? ' hot' : '') + '" data-g="' + k + '" >' + icon(k) + '<b>' + v[k] + '</b>' + '<small>' + (k === 'people' ? 'go first' : v[k] === 1 ? k.slice(0, -1) : k) + '</small></button>'; }).join('') + (window.DSDHand ? DSDHand.drawer() : '');
   $('#flat .num').textContent = total(p); $('#pile b').textContent = shown.deck; $('#pile span').textContent = shown.deck === 1 ? 'card left' : 'cards left'; aim(); recap();
 }
 var since = []; // what the cards did to my people since my last answer; stays in the sky of my globe until I answer
@@ -68,9 +68,9 @@ function flat() { $('#flat .town').innerHTML = shown.p[0].b.map(function (b) { r
 function table() { document.body.classList.toggle('three', !!three()); if (three()) DSDStage.show(state()); }
 function all() { rivals(); goods(); flat(); card(shown.card); table(); }
 
-var big = false;
+var big = false, KINDS = { mishap: 'A mishap hits everybody. It comes again every round.', helper: 'A helper costs everybody people. It comes again every round.', rule: 'A house rule is for everybody, once every round.', idea: 'An idea is for everybody, once every round.', favour: 'Only for you, once every round.' };
 function cardAt() { var c = $('#card'), g = L.globe, r = L.card, w = Math.min(innerWidth * .74, 330 * L.U), h = w * 1.36; box(c, big ? { x: g.cx - w / 2 - (L.tall ? Math.max(0, g.cx + w / 2 - innerWidth + 8) : 0), y: Math.max(8, g.cy - h * .5), w: w, h: h } : r); c.classList.toggle('big', big); box($('#pile'), { x: r.x, y: r.y + r.h + 8, w: r.w, h: 44 }); $('#recap').style.left = g.cx + 'px'; $('#recap').style.top = g.cy - 2.55 * g.px + 'px'; box($('#aim'), { x: r.x - 4, y: r.y + r.h + 70 * (L.U < 1.05 ? 1 : L.U), w: r.w + 8, h: 24 * L.U }); }
-function card(id, how) { var c = $('#card'), k = id && K[id]; big = how === 'big'; c.hidden = !k; if (k) { c.className = 'k-' + k.kind; c.innerHTML = '<em>' + (k.id === 'shift' ? 'Your turn' : k.kind === 'start' ? 'Everybody' : k.kind === 'favour' ? 'Only you' : W.KIND[k.kind]) + '</em><span class="art">' + face(k) + '</span><b>' + k.name + '</b><p>' + k.text + '</p>'; } cardAt(); }
+function card(id, how) { var c = $('#card'), k = id && K[id]; big = how === 'big'; c.hidden = !k; if (k) { c.className = 'k-' + k.kind; c.innerHTML = '<em>' + (k.id === 'shift' ? 'Your turn' : k.kind === 'start' ? 'Everybody' : k.kind === 'favour' ? 'Only you' : W.KIND[k.kind]) + '</em><span class="art">' + face(k) + '</span><b>' + k.name + '</b><p>' + k.text + '</p>' + (KINDS[k.kind] ? '<small>' + KINDS[k.kind] + '</small>' : ''); } cardAt(); }
 function say(t, now) { var el = $('#say'); if (el.textContent !== t) el.textContent = t; $('#line').classList.toggle('now', !!now); document.body.classList.toggle('two', !!now && el.offsetHeight > 2.6 * parseFloat(getComputedStyle(el).fontSize)); }
 function pop(text, x, y, bad) { if (fast || hurry) return; var e = document.createElement('b'); e.className = 'pop' + (bad ? ' bad' : ''); e.innerHTML = text; e.style.left = x + 'px'; e.style.top = y + 'px'; document.body.appendChild(e); setTimeout(function () { e.remove(); }, 1300 / S.speed); }
 function fly(what, n, from) { // a number goes from its cause to its place
@@ -111,7 +111,7 @@ async function play(list, hook) {
   for (var i = 0; i < list.length; i++) { var e = list[i];
     if (e.e === 'flip' || e.e === 'end') { if (open) { open = false; await rivalsMove(); await wait(shown.card === 'shift' ? 800 : 380); } if (e.e === 'flip' && S.turn && !hurry && !fast && mine.people && !mine.built) { say(W.after(shown.card, mine, S.turn)); await wait(520); } if (hook) { hurry = hurry && !(hook.stops && hook.stops(e)); await hook(e, i); } }
     if (e.e === 'flip') { apply(e); await flip(e); continue; }
-    if (e.e === 'shuffle') { apply(e); goods(); say('Round over. ' + ($('#aim').textContent.indexOf('You') === 0 ? $('#aim').textContent + '. ' : '') + e.n + ' cards again.'); await wait(1000); continue; }
+    if (e.e === 'shuffle') { apply(e); goods(); say('Round over. ' + ($('#aim').textContent.indexOf('You') === 0 ? $('#aim').textContent + '. ' : '') + e.n + ' cards again.'); await wait(1300); continue; }
     if (e.e === 'add') { apply(e); goods(); var k = K[e.id]; if (e.secret) say('A closed card joins the Agenda: ' + (k.kind === 'helper' ? 'a helper.' : 'a house rule.')); else say((e.s ? S.names[e.s] + ' adds ' : e.s === 0 ? 'You add ' : 'New in the Agenda: ') + k.name.replace('Favour: ', 'a favour, ') + '.'); $('#pile').classList.remove('hot'); void $('#pile').offsetWidth; $('#pile').classList.add('hot'); if (!e.s) await wait(e.s === 0 ? 420 : 620); continue; }
     if (e.s === 0) { var sum = e.n; if (e.e === 'gain' || e.e === 'drop') while (list[i + 1] && list[i + 1].e === e.e && list[i + 1].s === 0 && list[i + 1].what === e.what && list[i + 1].w === e.w) { apply(e); count(e); e = list[++i]; sum += e.n; } apply(e); count(e); if (hook && hook.mine) hook.mine(e); await me(e, sum); continue; }
     if (e.s > 0) { apply(e); rivalNote(e); open = true; }
