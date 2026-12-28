@@ -1,5 +1,5 @@
 # Brief: film quality in a browser game (owner, 28 Dec: "try more advanced graphics 3d for a game look")
-Start from `PROMPTS-FILM-LOOK.md` (the example's own prompts, round by round, and ours) and `PLAYBOOK-FILM-LOOK.md`; do the round you are given, no more.
+Load the skill `film-look` first and read only the pages of your job. Start from `PROMPTS-FILM-LOOK.md` (the example's own prompts, round by round, and ours) and `PLAYBOOK-FILM-LOOK.md`; do the round you are given, no more.
 His example is a path traced film (rusty flying taxi, neon rain): 1.5 to 2 seconds a picture on a strong PC, so nothing of it runs live in a page. What we take from it is the way:
 1. **Our camera stands still.** So the whole set is path traced ONCE, offline, in Blender: real bounced light, soft shadows, wet and worn materials, depth of sharpness, fog, lamps that really shine. The page shows that picture and costs the phone nothing.
 2. **What moves is live** (three.js) and must look as if it stood in that picture: the same camera, lamps measured from the bake (an environment picture and 2 to 4 lights), shadow and contact shadow caught by the set, hidden by set parts in front (depth picture or cut-out layers),
