@@ -52,3 +52,4 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 50 | part 3: action, weight, fight poses (takes over row 44) | running | same |
 | 45 | tables-calm Dome, Crumb | done 23:04 | on the test pages |
 | 33 | overdrive-finish | done 23:03, judges 5 to 7, NOT PASSED, stays on the test page; `publish.py` must switch surfaces 2 to 6 on | next: dust over the own car, pale ring (FINISH-REPORT 5) |
+| 48 to 50 | restarted 23:23 with real games as references (`knowledge/3d-look/19-references.md`, `scripts/look-refs.py`); part 2 runs on since 23:14 | running | cameras.jpg about 23:45 beside G1 |
