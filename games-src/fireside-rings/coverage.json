@@ -1,0 +1,257 @@
+{
+ "slug": "fireside-rings",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The board, house rules",
+   "year": 1876,
+   "switch": "always",
+   "offered": true,
+   "items": [
+    {
+     "what": "Discs, two colours of 12",
+     "published": 24,
+     "ours": 24,
+     "state": "in",
+     "source": "BOOK",
+     "note": "rules-test.js C4"
+    },
+    {
+     "what": "Pegs",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "ENC",
+     "note": "rules-test.js C2"
+    },
+    {
+     "what": "Circles",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK",
+     "note": "rules-test.js C1"
+    },
+    {
+     "what": "Hole",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "rules-test.js R7 R31"
+    },
+    {
+     "what": "Quadrants",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK",
+     "note": "rules-test.js R3 R4"
+    },
+    {
+     "what": "Ditch",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "rules-test.js R24"
+    },
+    {
+     "what": "Cards",
+     "published": 0,
+     "ours": 0,
+     "state": "in",
+     "source": "BOOK",
+     "note": "rules-test.js none in the box"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "House rules of the box: 2 players, 12 discs each, first to 100 (Play starts the match rules)",
+     "state": "in",
+     "test": "rules-test.js C3 C4 R38",
+     "source": "BOOK"
+    },
+    {
+     "rule": "4 players in pairs, partners opposite, 6 discs each",
+     "state": "in",
+     "test": "rules-test.js R1 C4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Clockwise, one disc a turn, first leader by lot",
+     "state": "in",
+     "test": "rules-test.js R2 R3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Start line and own quadrant",
+     "state": "in",
+     "test": "rules-test.js R4 R5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No rival disc on the board: reach the inner circle",
+     "state": "in",
+     "test": "rules-test.js R7 to R12a",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Rival disc on the board: hit one, directly, off a peg or with an own disc",
+     "state": "in",
+     "test": "rules-test.js R15 R18 R19 R20",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Miss: shot disc and own moved discs leave, no 20",
+     "state": "in",
+     "test": "rules-test.js R15 R16 R17 R17b",
+     "source": "BOOK"
+    },
+    {
+     "rule": "20s set aside for the owner of the disc",
+     "state": "in",
+     "test": "rules-test.js R7 R21 R22",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Leaning on the rim is no 20",
+     "state": "in",
+     "test": "rules-test.js R29 R30",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Over the edge or on the start line: ditch",
+     "state": "in",
+     "test": "rules-test.js R24 R25 R28",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Back from the wall: out, moved discs stay",
+     "state": "in",
+     "test": "rules-test.js R27",
+     "source": "BOOK"
+    },
+    {
+     "rule": "15, 10, 5; on a line the lower number",
+     "state": "in",
+     "test": "rules-test.js R33 R34",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The better side scores the difference",
+     "state": "in",
+     "test": "rules-test.js R35 R35b",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Next round led by the player to the left",
+     "state": "in",
+     "test": "rules-test.js R37",
+     "source": "BOOK"
+    },
+    {
+     "rule": "First to 100",
+     "state": "in",
+     "test": "rules-test.js R38",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Middle rule can be switched off",
+     "state": "in",
+     "test": "rules-test.js R13",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "name": "Match rules",
+   "year": 2026,
+   "switch": "choice before the game",
+   "offered": true,
+   "items": [
+    {
+     "what": "Discs each: 8, in pairs 6, youth 6",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "MATCH, CHAMP",
+     "note": "rules-test.js C5"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "2 points a round, 1 each when level, 4 rounds",
+     "state": "in",
+     "test": "rules-test.js R36 R39",
+     "source": "MATCH, CHAMP"
+    },
+    {
+     "rule": "Level after 4: a 5th round",
+     "state": "in",
+     "test": "rules-test.js R39",
+     "source": "CHAMP"
+    },
+    {
+     "rule": "Race to 9",
+     "state": "in",
+     "test": "rules-test.js R40",
+     "source": "MATCH"
+    },
+    {
+     "rule": "Middle rule: an own moved disc counts too, else all leave",
+     "state": "in",
+     "test": "rules-test.js R12b R12c R12d",
+     "source": "MATCH, CHAMP"
+    },
+    {
+     "rule": "Over the start line and back by itself: in play",
+     "state": "in",
+     "test": "rules-test.js R26",
+     "source": "MATCH, CHAMP"
+    },
+    {
+     "rule": "The disc may stick out over the quadrant line",
+     "state": "in",
+     "test": "rules-test.js R4b",
+     "source": "MATCH, CHAMP"
+    },
+    {
+     "rule": "Strict middle: wholly inside",
+     "state": "in",
+     "test": "rules-test.js R14",
+     "source": "ENC"
+    }
+   ]
+  },
+  {
+   "id": "extra",
+   "name": "Other ways to play",
+   "year": 2026,
+   "switch": "off, not offered",
+   "offered": false,
+   "items": [],
+   "rules": [
+    {
+     "rule": "Shot with a small stick, 6 or 5 discs",
+     "state": "missing",
+     "source": "CHAMP",
+     "note": "switched off: our input is a finger"
+    },
+    {
+     "rule": "Tie-break of 12 shots for the hole only",
+     "state": "missing",
+     "source": "CHAMP",
+     "note": "switched off: needs a tournament"
+    },
+    {
+     "rule": "Regional house rule: one chance to knock a disc out of the hole",
+     "state": "missing",
+     "source": "ENC",
+     "note": "switched off: one source, not built"
+    }
+   ]
+  }
+ ]
+}

@@ -91,6 +91,7 @@ var WHW = (function () {
         var on = !(window.WHSFX && WHSFX.muted && WHSFX.muted());
         S.appendChild(GX.row('Game sound', GX.onoff(on, function (v) { if (window.WHSFX) WHSFX.mute(!v); }, 'Game sound'), 'Card, build and turn sounds'));
       },
+      help: function (S) { var w = el('button', 'gx-sb', 'Watch how to play'); w.type = 'button'; w.onclick = function () { WHV.open(); }; S.appendChild(GX.row('Two short films', [w])); },
       speed: function (S) {
         var cur = speedGet();
         if (window.WHT && WHT.on()) { S.appendChild(GX.row('Speed', GX.seg([['tap', 'Tap'], ['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']], cur, function (v) { speedSet(v); }, 'Rival move speed'), 'Tap: the rival waits for you after each step')); return; }

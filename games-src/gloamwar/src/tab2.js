@@ -170,7 +170,7 @@ T2.pendTg = function (tg, ms, p) {
   return tg;
 };
 T2.BTOK = { field: ['Fight', 'swords'], walls: ['Walls', 'strong'], cont: ['Fight on', 'swords'], cease: ['Stop', 'broken'], stand: ['Stand', 'shield'], stop: ['Stop', 'broken'], extend: ['Press', 'swords'], stay: ['Stay', 'shield'], glory: ['Splendour', 'crown'], adv: ['Advance', 'army'] };
-T2.CAS = { r: ['Lose 1 skutatos', 'army', 'One foot soldier fewer'], e: ['Unhorse 1 cataphract', 'shield', 'He fights on as a skutatos'], E: ['Lose 1 cataphract', 'broken', 'He takes both hits'] };
+T2.CAS = { r: ['Lose 1 foot soldier', 'army', 'A skutatos: takes one hit'], e: ['Unhorse 1 rider', 'shield', 'A cataphract: fights on as a foot soldier'], E: ['Lose 1 rider', 'broken', 'A cataphract: takes both hits'] };
 T2.battleTg = function (tg, ms) {
   ms.forEach(function (m) {
     if (m.t === 'bcard') { if (m.c && T2.has('cards')) tg.card[m.c] = { m: m, battle: 1 }; else tg.bdice = { m: m }; }
@@ -606,7 +606,7 @@ T2.rivalHtml = function (big) {   // the rival's action dice (dark; spent ones t
 // ---------------------------------------------------------------- inspect cards for the tracks, the rival's seat, the turn guide (Rules icon)
 T2.trackZoom = function (k) {
   var t = SIMPLE.track(), h;
-  if (k === 'road') h = '<div class="scard"><p class="sk">Track</p><h3>Furnace Road</h3><p>The relic has walked <b>' + t.w + ' of ' + t.n + '</b> steps. Walk it all the way to the Furnace to unmake it and win.</p><p>Each step it takes, the Watch may roll to find it' + ((G.hb && G.hb.g) ? ' (' + G.hb.g + ' Watch dice are out now)' : '') + '.</p></div>';
+  if (k === 'road') h = '<div class="scard"><p class="sk">Track</p><h3>Furnace Road</h3><p>The relic has walked <b>' + t.w + ' of ' + t.n + '</b> steps. Walk it all the way to the Furnace to unmake it and win.</p><p>Each step it takes, the Watch may roll to find it' + ((G.hb && G.hb.g) ? ' (' + G.hb.g + (G.hb.g === 1 ? ' Watch die is' : ' Watch dice are') + ' out now)' : '') + '.</p></div>';
   else h = '<div class="scard"><p class="sk">Track</p><h3>Corruption</h3><p>The relic carries <b>' + G.F.taint + ' of ' + (window.TAINT_MAX || 12) + '</b> corruption. At ' + (window.TAINT_MAX || 12) + ' the relic is lost.</p><p>When the Watch finds the relic it adds corruption. Resting in a friendly city heals one.</p></div>';
   T2.zoom(h, null);
 };

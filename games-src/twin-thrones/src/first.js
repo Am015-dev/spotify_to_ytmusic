@@ -8,6 +8,11 @@
   var WONDERS = [['w-sky-tomb', 'w-beacon-isle', 'w-moon-grove', 'w-thunder-idol'], ['w-grand-arena', 'w-sunken-harbor', 'w-merchant-road', 'w-bronze-titan']];
   function newGame(seed) { return E.newGame({ seed: seed, first: 0, wonders: WONDERS }); }
 
+  // the deal of the first game: a goods card and a blue card lie free at once, and I can pay for both
+  function deal(seed) {
+    for (;; seed++) { var G = newGame(seed), c = E.available(G).map(function (x) { return D.BYID[x.id]; }).filter(function (x) { return E.buildInfo(G, 0, x).ok; }); if (c.some(function (x) { return x.col === 'brown' && x.prod; }) && c.some(function (x) { return x.col === 'blue'; })) return G; }
+  }
+
   // ---- why: one true sentence that gives a reason to want something now; the list is in order of weight, all numbers come from the table
   function n(k, w) { return k + ' ' + w + (k === 1 ? '' : 's'); }
   function needers(G, good, but) { return G.pyr.filter(function (x) { return !x.taken && x.up && x.i !== but && D.BYID[x.id].cost[good]; }).length; }
@@ -44,7 +49,7 @@
     can.filter(function (x) { return x.c.prod; }).map(function (x) { var g = Object.keys(x.c.prod)[0]; return { x: x, g: g, k: E.fixedProd(G, 0)[g] ? 0 : needers(G, g, x.i) }; }).filter(function (q) { return q.k > 1; }).sort(function (p, q) { return q.k - p.k; })
       .forEach(function (q) { add('good', q.k + ' cards here need ' + q.g + '. You make none: ' + q.x.c.nm + ' does.'); });
     by(function (c) { return c.vp >= 3 && E.buildInfo(G, 1, c).ok ? c.vp : 0; }).forEach(function (x) { add('rival', x.c.nm + ': ' + n(x.c.vp, 'point') + ' for you or the rival.'); });
-    if (stage >= 2) by(function (c) { return c.shields || 0; }).forEach(function (x) { add('red', x.c.nm + ' pushes the pawn ' + n(steps(x), 'step') + ' away.'); });
+    if (stage >= 2) by(function (c) { return c.shields || 0; }).forEach(function (x) { add('red', x.c.nm + ' pushes the pawn ' + n(steps(x), 'step') + ' toward the rival.'); });
     if (vp) add('gap', (a === b ? 'Level at ' + a : (a < b ? 'You trail ' : 'You lead ') + a + ' to ' + b) + '. ' + vp.c.nm + ': ' + n(vp.c.vp, 'point') + '.');
     by(function (c) { return c.coin || 0; }).forEach(function (x) { add('coins', 'You have ' + n(coins, 'coin') + '. ' + x.c.nm + ' pays ' + x.c.coin + ' more.'); });
     if (!can.length) add('save', 'You can pay for nothing here. Selling a card gives ' + E.discardGain(G, 0) + ' coins.');
@@ -83,6 +88,6 @@
     }
     return AI.pick(G, 'easy', rng);
   }
-  var API = { newGame: newGame, rival: rival, reasons: reasons, reason: reason, comment: comment, danger: danger };
+  var API = { newGame: newGame, deal: deal, rival: rival, reasons: reasons, reason: reason, comment: comment, danger: danger };
   if (typeof module !== 'undefined') module.exports = API; else TT.FIRST = API;
 })();

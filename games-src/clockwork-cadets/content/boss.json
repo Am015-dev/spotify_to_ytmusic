@@ -1,0 +1,30 @@
+{
+ "what": "Orders of the Tin King, 12 kinds, 2 copies each. His line has 4 slots, one per element, done in this order. An empty slot does its own small order.",
+ "count": 24,
+ "line": [
+  "coal",
+  "cam",
+  "steel",
+  "spark"
+ ],
+ "empty": {
+  "coal": ["1 damage to every suit on the 8 spaces that touch him."],
+  "cam": ["Roll the rune die. Every suit faces that way or takes 1 damage."],
+  "steel": ["1 damage to every suit on the slant from him, any distance, over anything."],
+  "spark": ["He walks 1 towards the first player."]
+ },
+ "cards": [
+  {"id": "shrap", "name": "Rune Splinters", "el": "steel", "copies": 2, "lv": ["Roll the rune die. 1 damage to every suit on or beside (4 sides) a rune of that colour.", "The same with 2 damage.", "The great gun fires. The mission is lost."], "source": "photo"},
+  {"id": "junk", "name": "Junk Cannon", "el": "steel", "copies": 2, "lv": ["Roll the rune die. 1 damage to every suit on that side of him.", "The same with 2 damage.", "The great gun fires. The mission is lost."], "source": "photo"},
+  {"id": "beams", "name": "Four Beams", "el": "steel", "copies": 2, "lv": ["1 damage to every suit in his rows and columns.", "The same with 2 damage.", "The great gun fires. The mission is lost."], "source": "photo"},
+  {"id": "magnet", "name": "Great Magnet", "el": "cam", "copies": 2, "lv": ["Roll the rune die. Every suit walks 1 that way or takes 1 damage.", "It is 2 spaces that way, or 1 damage.", "The great gun fires. The mission is lost."], "source": "photo"},
+  {"id": "scramble", "name": "Line Scrambler", "el": "cam", "copies": 2, "lv": ["Roll the number die twice. Every suit changes these two slots or takes 1 damage.", "The same, or 2 damage.", "The great gun fires. The mission is lost."], "source": "photo"},
+  {"id": "hook", "name": "Long Hook", "el": "cam", "copies": 2, "lv": ["Roll the rune die for a cadet. Pull that suit to the nearest space beside him.", "The same and 1 damage.", "The great gun fires. The mission is lost."], "source": "photo"},
+  {"id": "storm", "name": "Fire Storm", "el": "coal", "copies": 2, "lv": ["1 damage to every suit on his board tile.", "The same with 2 damage.", "The great gun fires. The mission is lost."], "source": "photo"},
+  {"id": "nova", "name": "Fire Ring", "el": "coal", "copies": 2, "lv": ["1 damage to every suit within 4 of him.", "The same with 2 damage.", "The great gun fires. The mission is lost."], "source": "photo"},
+  {"id": "strike", "name": "Wide Swing", "el": "coal", "copies": 2, "lv": ["Every suit within 2 of him: 1 damage and turn about.", "The same within 4.", "The great gun fires. The mission is lost."], "source": "photo"},
+  {"id": "leap", "name": "Thunder Leap", "el": "spark", "copies": 2, "lv": ["Roll the rune die for a cadet. He goes to the nearest space beside that suit.", "The same and 1 damage to that suit.", "The great gun fires. The mission is lost."], "source": "photo"},
+  {"id": "refill", "name": "Refill", "el": "spark", "copies": 2, "lv": ["All his rune shields come back.", "The same, and he mends 1 (never above his start).", "The great gun fires. The mission is lost."], "source": "photo"},
+  {"id": "charge", "name": "Charge", "el": "spark", "copies": 2, "lv": ["Roll the rune die. He walks 2 that way.", "He walks 4 that way.", "The great gun fires. The mission is lost."], "source": "photo"}
+ ]
+}
