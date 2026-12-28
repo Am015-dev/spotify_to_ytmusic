@@ -9,3 +9,7 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 5 | Loosened battery brake into all games, ONE build | owner | Haiku | 0 | his word on the Nebula test page |
 | 6 | Overdrive live | owner | - | 0 | question 1 |
 | 7 | Contact sheets of held back games, one deploy | ready | Sonnet | 0 | free place |
+| 8 | The avenue behind the real Nightrun flight, `?sky=avenue` | running since 18:56 | Opus | 0 | look, test page, owner |
+| 9 | Overdrive: Frankfurt circuit fault, red beam in "nord" | running since 18:56 | Sonnet | 0 | test page |
+| 10 | Hoardbreakers: box E to a win, cut heroes, cut button | running since 18:56 | Sonnet | 0 | look, publish |
+| 11 | Clockwork Cadets: show my line, larger spaces | running since 18:56 | Sonnet | 0 | look, publish |
