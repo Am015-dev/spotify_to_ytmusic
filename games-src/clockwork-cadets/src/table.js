@@ -59,7 +59,7 @@ window.CCTable = (function () { 'use strict';
 
   /* what I am asked: {line, sub, go: [{t, i | f}], marks, slots: {j: {t, i | f}}} */
   function present(run) {
-    var q = U.g.q; U.wait = true; U.V = U.g.G; U.act = q.k === 'place' || q.k === 'pick' ? null : U.act; if (q.k !== 'place') U.back = []; else if (!U.back.length) U.back = [U.g.ans.length]; if (q.k === 'place' || q.k === 'pick') U.stage = null;
+    var q = U.g.q; U.wait = true; U.say = null; U.V = U.g.G; U.act = q.k === 'place' || q.k === 'pick' ? null : U.act; if (q.k !== 'place') U.back = []; else if (!U.back.length) U.back = [U.g.ans.length]; if (q.k === 'place' || q.k === 'pick') U.stage = null;
     if (q.k === 'place') { var H = q.hand; if (H.length === 1 && !U.g.q.opts.some(function (o) { return o.plan; })) U.sel = 0; }
     U.ask = build(q, U.g.G, act); if (q.k === 'pick' && U.news.length) { var n = U.news.reduce(function (a, b) { return a + b; }, 0); U.ask.sub = 'Last round: ' + n + ' damage to you.'; } if (q.k === 'pick' && q.timed) { var t0 = Date.now() + 40000; U.until = t0; U.clock = setTimeout(function () { if (run === U.run && U.wait) { clear(); var L = E.timeUp(U.g); keep(); play(L, run).then(function () { strip(L); if (run === U.run) loop(run); }); } }, 40000); }
     refresh(); if (q.k === 'plan' || q.k === 'search') CCDock.choose(q, act);
