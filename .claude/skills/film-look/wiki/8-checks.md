@@ -14,5 +14,7 @@ Returns jerk, turning speed, nearest pairs, distance to boxes, each with its sec
 | picture at t twice | the same to the last pixel |
 ## Long renders
 Finished pictures stay, the next run skips them. Write to `.part`, then rename. Low priority. Never two heavy jobs on one graphics card (their desktop crashed after 281 pictures); send work in small portions and wait after each four. Title shows done, seconds a picture, minutes left. No film is put together while a picture is missing.
+## Before every hand-in (each found a real fault on 28 Dec)
+Look at the page while it RUNS, at least 20 s. `node --check` after the merge. Owner's art and new model at the same size with outlines. Grey values of play and background. Name the colour of danger and search the picture for it. Read every sentence at 402x670. Speed: software or device, say which.
 ## Judge a still (each 1 to 10, all at least 8)
 Would I take it for a photo? One hero? At least three layers of detail on every big surface? Lamps, not daylight, make the colours? Wear where hands, wheels and water are? Every space and number readable at phone size?

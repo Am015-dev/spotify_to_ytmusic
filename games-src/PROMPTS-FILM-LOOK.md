@@ -56,3 +56,47 @@ From `3dcity` over Neon Rain Chase to "something cooler", "something cab related
 
 **Mainhattan Nightrun** (owner, 28 Dec: "would be appropriate for this style"; the closest of all our games to the example)
 > Make a 3D Frankfurt in the year 2099 in our own code for the browser, with a courier ship flying between the towers at night in heavy rain, realistic shaders, PBR materials, dense buildings with lit rooms, neon signs, wet streets far below and lots of traffic in the air and on the ground, rusty delivery drones. The world rushes past, the play stays in one plane: my ship, the enemies and every shot are the brightest and sharpest things in the picture and always readable on the phone. Ships are heavy, they lean into every turn; hits throw sparks and light up the walls. Frantic, but never confusing. It must run live. Show me one image first, laptop size, then ten seconds of flight.
+
+# After round 1 (28 Dec): what we asked, what we got, what to ask next
+**What the comparison shows.** Our round 1 prompts named place, weather, material and wear as the example does, and the pictures came out well. Then we asked for everything at once (surface, models, movement, speed) and never sent rounds 2 and 3. The example's author gave one note a round, by picture number, on a grey film. That is what we do from now on.
+
+## Words that worked in our round 1
+- "after the owner's own picture, sheet with picture, model, phone size and outline side by side": models kept his design.
+- "first still in 30 minutes, beside today's picture": nobody ran for hours in a wrong direction.
+- "say measured or estimated": honest numbers.
+- "a real clay film under a lamp on a table, NOT a render with a finger print pattern": naming the wrong picture works as well as naming the right one.
+## Words that failed
+- "film quality" alone: means nothing. Say which material, which lamp, what is worn, what it must not look like.
+- "make all 28 enemies": the first ones were good, the last ones tubes. At most ten things a job, each beside its picture.
+- "readable": say the size, the text, the grey values.
+
+## Block for every brief (copy it)
+> Start from skill film-look, pages 10 and 11: take our own code, do not write it again. Hero of the picture (warmest): [ ]. Colour of danger (used by nothing else): [ ]. It must NOT look like: [ ]. Hand in round [1 still / 2 grey film / 3 weight / 4 full film], nothing beyond it.
+
+## Round 2, ready to send
+**Nightrun**
+> The picture is very good, now only the movement. Render 15 seconds of real play in grey without effects: my ship nearly white, enemies nearly black, shots as plain lines; picture number, second and name of the moment on it ("A DIVES", "B COVERS", "BOSS OPENS HIS PLATE"). Enemies must not feel like targets on rails: each kind wants something (dive at me, cover the others, flee when hit). Paths, hit boxes and timing are the game's and stay; what may change is how they lean into it, look at me, prepare a shot, are thrown by a hit. Phone and laptop.
+
+**Overdrive**
+> The picture is very good, now only the movement. Render in grey: a race start, one hard bend with a rival beside me, one wreck; number, second and name of the moment on it. The rivals drive like toys on a string: they should want the inside, defend it, make a mistake, squeeze me to the kerb. The camera follows like a videogame: let it fall back when I accelerate, swing out in the drift, duck in the jump, without ever hiding the road.
+
+**Rumpus Cup**
+> The clay is good, now only the movement. Render one match in grey, number, second and name on it. The figures hop like chess pieces: the attacker should want the raft, the holder should be afraid of it, the bench should follow every blow. Which picture is the funniest? Hold that one.
+
+**Redline Rally**
+> The night is good, now only the movement. Render one round in grey with all six cars. They move one after the other like pieces: brake late, look for the inside, give way, touch wheels. The one who overheats must be seen to have gone too far before the text says so.
+
+**Crumb Robbery**
+> The railway is good, now only the movement. Render one whole round in grey. Each raccoon has a plan that goes wrong: show the plan, the moment they notice, and the consequence, each at least a third of a second.
+
+## Round 3, ready to send (after the notes on round 2)
+> Better. Now weight: does it cost them effort? [heavy piece] turns, stops and falls too quickly; it should lean before the turn, squat before the start and rock once when it stops. [light piece] may be twice as quick. When [A] hits [B]: push, wobble, and [sparks, bricks, crumbs, splash] from the real point of the hit, all from the same row. Old beside new, same seconds, still grey.
+
+## Round 4
+> Render it in full: phone and laptop, 15 seconds of real play, and put the running page on the test pages with the read-out of pictures a second. My piece is the warmest thing in every picture. The world behind the play may smear, nothing in the play may.
+
+## For the great moments (3 to 6 s, may be skipped)
+> [Boss, podium, champion, last lap]: plan it to the second as rows: who, where, when, what they want. The camera may go round here, and only here. It starts from the exact picture of the game and ends in the exact picture of the game.
+
+# The ladder prompt (28 Dec, from the owner's two links; table of words: skill `wiki/12-words.md`)
+> Improve how [GAME] looks, one technique at a time, in this order: [detailed geometry on ...], [noise and roughness on ...], [ambient occlusion where ... stands on ...], [volumetric light from ...], [reflections on ...], [bloom only on ...], film curve last. Each one gets its own switch. After each: same place, same second, before beside after, how many milliseconds it costs, and what I can see now that I could not see before. If I cannot see it at play size, take it out again. Never write "realistic".

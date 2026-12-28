@@ -16,3 +16,6 @@ Owner: "Overdrive use more workers and update the races and the garage". The tri
 - Look at the running game, phone 402x670 and laptop. Buttons under the thumb, text at least 15 px, no emoji as icons in new parts.
 ## Hand in
 `next/proof/<worker>-REPORT.md` (10 lines), pictures before/after, one film under 4 MB. Not published by anybody: the coordinator plays it, the owner decides about the lock.
+
+# LADDER (28 Dec 13:50, after the owner's two links about racing games)
+| LADDER | `next/60-ladder*.js` | six named steps with `?step=0..6`, skill `wiki/12-words.md`: 1 detailed geometry on the plain house walls near the road (doors, frames, ledges, balconies, signs with invented words, all bricks), 2 wear and roughness seen at play speed, 3 ambient occlusion and contact shadows under cars, trees, people, houses, 4 light shafts and dust between the houses, dust behind wheels, 5 reflections only in puddles and on the car, 6 glow on lamps and boost, film curve. Sheet with all seven, ms and draw calls under each, phone and laptop |
