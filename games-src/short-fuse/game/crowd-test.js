@@ -2,7 +2,7 @@
 const {load}=require('./tools/load');const C4=require('../content/x4.json');
 const X=load(['data.js','engine.js','ai.js','facts.js','xjobs.js','crowd.js'],';Object.assign(globalThis,{crStep,crOn,crBand,CR_PAIRS,CR_END,CR_BACK,crDial,crEnd,crOffTurn,crFits,CR_BANDS})');const C=X.ctx,E=X.E;
 let bad=0,n=0;const J=JSON.stringify,exp=(a,b,w)=>{if(J(a)!==J(b))throw new Error((w||'')+' expected '+J(b)+', got '+J(a))},yes=(c,w)=>{if(!c)throw new Error(w)};
-const R=(name,f)=>{n++;try{f();console.log('PASS '+name)}catch(e){bad++;console.log('FAIL '+name+': '+e.message)}};
+const R=(name,f)=>{n++;try{f();console.log('PASS '+n+' '+name)}catch(e){bad++;console.log('FAIL '+n+' '+name+': '+e.message)}};
 const B=(v,c)=>(v-1)*4+(c||0),RED=v=>47+v,card=k=>C4.cards.find(c=>c.key===k),cr=()=>X.G.cr;
 function start(o,level,tables,np,seed){X.setSeed(seed||5);X.ai.setAiSeed(3);X.newGame(Object.assign({mission:72,np:np||4,mode:'ai',captain:0,seed:seed||5,crowd:{tables:tables||3,level:level||1}},o));return X.G}
 function toTurn(){let k=0;while(k++<300&&!(X.G.step==='act'&&!X.G.q)){if(C.crStep())continue;const s=X.ai.aiStep()||{m:{a:"q",i:0},seat:0};X.performMove(s.m,s.seat)}}

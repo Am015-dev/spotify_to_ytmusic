@@ -1384,55 +1384,55 @@
    "id": "x4",
    "name": "Big crowd job (12-30 players, print-and-play)",
    "year": 2025,
-   "switch": "off by default",
+   "switch": "on by default (job 72)",
    "items": [
     {
      "what": "Instruction sheets (coordinator)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": "the page does the work of the coordinator: tables, level, start, dial, call-outs, count"
     },
     {
      "what": "Job card (printed once per table plus one)",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": "job 72; every table plays by it, one card is shown"
     },
     {
      "what": "Value fuse cards, one per value 1-12",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
+     "ours": 12,
+     "state": "in",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": "dealt first, face up at the tables; test game/crowd-test.js 4"
     },
     {
      "what": "Two-value wire cards",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
+     "ours": 18,
+     "state": "in",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": "the printed pairs; test game/crowd-test.js 5"
     },
     {
      "what": "Shared dial with an end mark on both sides",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": "four steps on, two back; test game/crowd-test.js 6"
     },
     {
      "what": "Small markers per table, one per value (players supply)",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
+     "ours": 12,
+     "state": "in",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": "shown as lit or green fuses at the stations, one set for all tables"
     }
    ],
    "rules": [
@@ -1440,100 +1440,100 @@
      "rule": "2 to 5 players at one table",
      "change": "12 to 30 players at several tables of 3-5, one base box per table, one coordinator, all tables start together",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/crowd-test.js 1",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": "computer crews fill every seat but the people at one table; 3 to 6 tables of 3 to 5. Turn order is our ruling (the sheet says all at once): after each turn at my table every other table plays one turn (test 22)"
     },
     {
      "rule": "Each table has its own dial",
      "change": "One shared dial starting at a printed start space; every miss at any table advances it",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/crowd-test.js 6, 9",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": "ruling, read again in the sheet on 28 Dec: it says one explosion each time the dial reaches an end mark or should go past it, and names no reset. \"Should go past it\" can only happen when the dial stands on the mark, so it stays there; each further step that way counts again, a step away is free (test 18)"
     },
     {
      "rule": "Set-up per table",
      "change": "Normal set-up plus 1 red; the rewind card (6) and damper card (9) are swapped for others if drawn",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/crowd-test.js 2, 3",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": "cards 6 and 9 are out of the pool before the deal"
     },
     {
      "rule": "Equipment in play",
      "change": "In addition, as many special cards as players at the table: the 12 fuse cards are dealt first, the rest filled with random two-value cards",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/crowd-test.js 4, 5",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": "twelve people get the 12 fuses, 30 people all 30 cards"
     },
     {
      "rule": "Card unlock",
      "change": "A special card unlocks like equipment: a cut pair of each value shown on it (fuse cards show one value twice)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/crowd-test.js 15",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": ""
     },
     {
      "rule": "Two-value card effect",
      "change": "Any time: move the shared dial one step, either way",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/crowd-test.js 15, 16",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": "at a table with people the people play them (test 24)"
     },
     {
      "rule": "Fuse card effect",
      "change": "When the holding table finishes all four of that value the fuse is secured: dial back 1, announced, all tables remove that value marker",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/crowd-test.js 10",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": ""
     },
     {
      "rule": "Cutting the second pair of a value",
      "change": "At tables without that fuse card, doing so while the fuse is not yet secured advances the shared dial 1",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/crowd-test.js 11 to 14",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": "after the fuse is safe nothing happens; all four at once count too"
     },
     {
      "rule": "Difficulty",
      "change": "First time: special cards dealt before the opening tokens. Practised: after. Experts: after, plus 2 yellow wires per table",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/crowd-test.js 7, 8",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": ""
     },
     {
      "rule": "Lose on red or dial end",
      "change": "No instant loss: the coordinator counts 1 per red cut and 1 per time the dial reaches or would pass an end mark; play goes on",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/crowd-test.js 17, 19, 20",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": "a red cut moves no dial"
     },
     {
      "rule": "Win/lose",
      "change": "Scored by explosions: 0-4 best, 5-10 good, 11-15 fair, 16 or more poor",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/crowd-test.js 21",
      "source": "BOOK",
-     "note": "read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md)"
+     "note": "ruling: the sheet has four ratings and no winning line; the job is ticked off only with the best one, 0 to 4"
     }
    ]
   },

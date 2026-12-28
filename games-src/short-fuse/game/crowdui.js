@@ -31,8 +31,8 @@ function crPeek(t){UI.crPk=t;let p=document.getElementById('crpeek');if(t==null)
   const fs=crOn(t,()=>NUMS.filter(v=>cr.dealt&&cr.fuse[v].t===t).map(v=>({v,ok:cr.fuse[v].done,c:cutCount(v)})));
   const cs=crOn(t,()=>cr.dealt?cr.pairs.filter(c=>c.t===t).map(c=>({c,open:crReady(c)})):[]);
   p.innerHTML=`<div class="cph"><h2>${t?crNm(t):'Your table'}</h2><em>${a} of ${b} wires cut</em><button class="gx-x" data-crx aria-label="Close">×</button></div>
-   ${fs.length?`<p>${fs.map(f=>`<span class="cpf"><i class="crf${f.ok?' ok':''}">${f.v}</i>${f.ok?'safe':f.c+' of 4 cut'}</span>`).join('')}</p><p class="cpn">${fs.some(f=>!f.ok)?(t?`Wait with your last ${fs.filter(f=>!f.ok).map(f=>f.v).join(', ')} until this table has cut its four.`:'The others wait for these: cut all four of each early.'):'All its fuses are safe.'}</p>`:'<p class="cpn">No fuse lies here.</p>'}
-   ${cs.length?`<p>${cs.map(x=>`<span class="cpf"><i class="crp">${x.c.a}·${x.c.b}</i>${x.c.used?'played':x.open?'open: moves the dial 1':'closed'}</span>`).join('')}</p>`:''}${rows}`}
+   ${fs.length?`<p>${fs.map(f=>`<span class="cpf"><i class="crf${f.ok?' ok':''}">${f.v}</i>${f.ok?'safe':f.c+' of 4 cut'}</span>`).join('')}</p><p class="cpn">${fs.some(f=>!f.ok)?(t?`Keep your last pair of ${fs.filter(f=>!f.ok).map(f=>f.v+'s').join(', ')} until this table has cut all four.`:'The others wait for these: cut all four of each early.'):'All its fuses are safe.'}</p>`:'<p class="cpn">No fuse lies here.</p>'}<p class="cpn">Orange fuse: open. Green: safe. Red line: your table has one pair of it left, wait. White line: cut it.</p>
+   ${cs.length?`<p>${cs.map(x=>`<span class="cpf"><i class="crp">${x.c.a}·${x.c.b}</i>${x.c.used?'card played':x.open?'card open: moves the dial 1, once':`card opens with a cut pair of ${x.c.a} and of ${x.c.b}`}</span>`).join('')}</p>`:''}${rows}`}
 document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s);
   if(q('[data-crx]')||UI.crPk!=null&&!q('#crpeek')&&!q('[data-crt]')){const x=q('[data-crx]');crPeek(null);if(x)return}
   const s=q('[data-crt]');if(s&&crUp()){const t=+s.dataset.crt;sfx('select');crPeek(UI.crPk===t?null:t);return}
@@ -66,7 +66,7 @@ function crTold(n0){const ev=G.cr.ev.filter(e=>e.i>n0);if(!ev.length||G.over)ret
 plResult=(o=>function(log,tok,kind){if(!crUp())return o(log,tok,kind);if(G.over||UI.crStepping){if(G.over)TBL.sayT=0;return}
   const ev=G.cr.ev.filter(e=>e.i>(UI.crSeen||0)&&e.t===0);UI.crSeen=G.cr.evN;const own=log.filter(l=>!G.cr.ev.some(e=>e.x===l.t));
   o(own,tok,kind);if(!ev.length)return;const say=document.getElementById('say'),t=(own.some(l=>l.c!=='turn'&&/Hit|Miss|solo-cuts/.test(l.t))?say.textContent.split(/(?<=[.!]) (?=[A-Z])/).slice(0,/^(Match|Miss)!/.test(say.textContent)?2:1).join(' ')+' ':'')
-    +ev.filter(e=>e.k!=='clear').map(e=>e.k==='safe'?`Fuse ${/fuse (\d+)/.exec(e.x)[1]} is safe: dial back 1.`:e.k==='bang'?'An explosion!':e.k==='red'?'That was the red wire: an explosion!':e.k==='early'?'Too early: dial on 1.':e.k==='miss'?'Dial on 1.':'').join(' ')+(ev.some(e=>e.k==='clear')?' Your table is clear.':'');
+    +ev.filter(e=>e.k!=='clear').map(e=>e.k==='safe'?`Fuse ${/fuse (\d+)/.exec(e.x)[1]} is safe: dial back 1.`:e.k==='bang'?'An explosion!':e.k==='red'?'That was the red wire: an explosion!':e.k==='early'?(v=>`Too early, fuse ${v} waits at ${crNm(G.cr.fuse[v].t)}: dial on 1.`)(/fuse (\d+)/.exec(e.x)[1]):e.k==='miss'?'Dial on 1.':'').join(' ')+(ev.some(e=>e.k==='clear')?' Your table is clear.':'');
   crTold(ev[0].i-1);TBL.cap=crBad(ev)||kind==='miss'||ev.some(e=>e.k==='early')?'bad':'good';TBL.sayT=0;setSay(t.trim(),plRead(t));plWait()})(plResult);
 // ---------- pacing: the other tables play between two turns of mine, one after the other, at a pace the eye can follow ----------
 schedule=(o=>function(){if(!crUp()||!G.tfx.wait||G.q||G.over)return o();

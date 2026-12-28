@@ -98,7 +98,7 @@ function xCand(K,m){if(m.a!=='cup')return null;const nx=seatsAfter(K,K.seat);ret
 // my heart goes where my partner can cut best: how clear a wire is to them times the chance that they hold its number
 function heartBest(K,rnd,L,pick){const Z=solve(K,Math.min(L.S,40),rnd),M=sampleMasks(K,Z),Zp=solve(publicK(K),Math.min(L.S,60),rnd);const mate=K.seats.find(q=>q.i!==K.seat).i;
   return pick(d=>{let best=0,sum=0;const st=K.stands.find(s=>s.i===d.si);st.slots.forEach((x,k)=>{if(x.cut||x.v==null||x.v==='R')return;const p=pAt(Zp,d.si,k,CODE(x.v))*pHolds(M,mate,1<<CODE(x.v));if(p>best)best=p;sum+=p});return best+sum*.05+rnd()*.01})}
-function xAnswer(K,q,rnd,L,held,pick){if(q.kind==='heartPlace'||q.kind==='heartMove')return heartBest(K,rnd,L,pick);if(q.kind==='heartGear')return pick(d=>({eq6:2,eq9:1.8,eq5:1.5,eq3:1.4})[d.id]||rnd());
+function xAnswer(K,q,rnd,L,held,pick){if(q.kind==='infoStd'&&K.ms.crowd)return crToken(K,rnd,held,pick);if(q.kind==='heartPlace'||q.kind==='heartMove')return heartBest(K,rnd,L,pick);if(q.kind==='heartGear')return pick(d=>({eq6:2,eq9:1.8,eq5:1.5,eq3:1.4})[d.id]||rnd());
   const S=shOf(K);if(!S)return null;
   if(q.kind==='tickBox')return pick(d=>shWorth(K,S,d.r)+rnd()*.01);
   if(q.kind==='cupOrBurn'){const Z=solve(K,Math.min(L.S,40),rnd),M=sampleMasks(K,Z);let mask=0;for(const v of NUMS.concat(['Y']))if(shOpen(S.k,S,v).length&&!K.fin[v])mask|=1<<CODE(v);return pick(d=>d.next==null?-1:pHolds(M,d.next,mask)+rnd()*.01)}

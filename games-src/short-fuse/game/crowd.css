@@ -31,7 +31,7 @@
 @media (min-width:1500px) and (min-height:850px){#tb.crowd #strip{height:68px}.crd{min-width:440px;max-width:440px}.crd .cells i{height:36px;font-size:20px;line-height:36px}.crd>b{font-size:19px;line-height:24px}
  .crs,#crowd.n5 .crs,#crowd.n6 .crs{flex-basis:236px;padding:5px 9px 7px}.crs>span:first-child{font-size:19px;line-height:25px}.crs .crf{min-width:32px;height:30px;font-size:20px}}
 /* phones: the gear is one row that slides, cards already used are in the gear drawer; four tables or more stand in one row */
-@media (max-width:599px){#tb.crowd #gear{flex-wrap:nowrap!important;overflow-x:auto;justify-content:safe center;scrollbar-width:none}#tb.crowd #gear>*{flex:none}#tb.crowd #gear :is(.eqk,.crk).used,#tb.crowd #gear .mkl{display:none}#tb.crowd #gear .eqk,.crk{width:48px!important}.crk span{font-size:13px}
+@media (max-width:599px){#tb.crowd #gear{flex-wrap:nowrap!important;overflow-x:auto;justify-content:safe center;scrollbar-width:none}#tb.crowd #gear>*{flex:none}#tb.crowd #gear .crk.glow{order:-1}#tb.crowd #gear :is(.eqk,.crk).used,#tb.crowd #gear .mkl{display:none}#tb.crowd #gear .eqk,.crk{width:48px!important}.crk span{font-size:13px}
  #crowd.n4,#crowd.n5,#crowd.n6{--c:4;gap:3px}#crowd.n5{--c:5}#crowd.n6{--c:6}
  :is(.n4,.n5,.n6)>.crs{padding:2px 3px;gap:0;height:54px;overflow:hidden}:is(.n5,.n6)>.crs em{display:none}:is(.n5,.n6)>.crs.clear b::after{content:" ✓";color:#8cf06a}
  :is(.n4,.n5,.n6)>.crs .fs{gap:0 5px}:is(.n4,.n5,.n6)>.crs .crf{min-width:0;height:16px;padding:0 1px;background:none;color:#ffb04d;font-size:15px}:is(.n4,.n5,.n6)>.crs .crf.ok{color:#8cf06a;text-decoration:line-through}:is(.n4,.n5,.n6)>.crs :is(.crf.no,.crf.yes){outline:0;border-bottom:2px solid #ff5a48}:is(.n4,.n5,.n6)>.crs .crf.yes{border-color:#fff}

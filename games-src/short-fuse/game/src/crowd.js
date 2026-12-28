@@ -69,3 +69,6 @@ const crMissCost=K=>1+crCost(K.ms.crowd.dial,1);
 function crBonus(K,v,n){const C=K.ms.crowd,f=C.fuse[v];if(!f||f.done)return 0;const last=(K.tot[v]||0)-(K.cut[v]||0)<=(n||2);
   return f.t===C.t?(last?.8-crCost(C.dial,-1):.4):last?-crCost(C.dial,1):0}
 function crOffTurn(K){const d=K.ms.crowd.dial,s=d>=3?-1:d<=-1?1:0;return s&&K.off.find(m=>m.a==='shift'&&m.d===s)||null}
+// the opening token: a number the others hold; with the special cards on the table first (level 1) rather one of this table's own fuses
+function crToken(K,rnd,held,pick){const C=K.ms.crowd;if(!C.dealt)return null;return pick(d=>{for(const st of K.stands){const k=st.slots.findIndex(x=>x.u===d.u);if(k<0)continue;const v=st.slots[k].v,f=C.fuse[v];
+  return (K.tot[v]||0)-(held[v]||0)+(k>0&&k<st.slots.length-1?.5:0)+(f&&f.t===C.t?1.5:0)+rnd()*.4}return -1})}

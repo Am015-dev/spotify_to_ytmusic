@@ -4,7 +4,7 @@ Our own words and our own names (x1-x5, in order of year). Sources are the publi
 leaflet and answers page, plus shop lists. Printed text is not copied; the numbers on the sheets are the printed ones.
 Rows and states are in `coverage.json`. Every add-on is a switch on the start page (More, Extra boxes). x1-x3 are on by default (their jobs are open in the job list); x5 (end wires) stays off until picked; its 11 jobs are missing.
 
-**Built (22 Dec): x1, x2, x3 and the public part of x5.** Not built: x4 (needs 12 to 30 people) and the 11 kit jobs of x5 (not public).
+**Built: x1, x2, x3 and the public part of x5 (22 Dec), x4 (28 Dec).** Not built: the 11 kit jobs of x5 (not public).
 Code: `game/src/xjobs.js` (rules, data, computer crew), `game/xui.js` (page). Tests: `game/x-test.js`, `game/base-same.js`, `game/ew-sim.js`, `game/x-play.js`.
 
 ## x1 (2024): extra job 67, marked reds. No new pieces
@@ -70,7 +70,7 @@ dial, 12 small markers per table, one base box per table.
 - No instant loss. The coordinator counts 1 for each red cut and each time the dial reaches or would pass an
   end mark. Score: 0-4 best, 5-10 good, 11-15 fair, 16+ poor.
 - Level: first time, special cards before opening tokens; practised, after; experts, after plus 2 yellow per table.
-- Replaces: player count, the loss rule, the dial. Not built, see content/todo.md.
+- Replaces: player count, the loss rule, the dial. Built as job 72; our three rulings are in content/x4.json.
 
 ## x5 (2026): upright wires and end wires kit
 Pieces: 48 + 11 + 11 upright replacement tiles, 2 end wires, 3 draw bags, 11 job cards, one rule/job booklet,
