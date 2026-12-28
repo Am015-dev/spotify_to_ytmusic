@@ -34,9 +34,11 @@ def eyeclay():   # hard, wiped clean, a little shine
 @memo
 def water():
     """a film of blue clay smeared over glass, strand by strand, with a wet varnish on it"""
-    g = G('water'); c = g.X('ShaderNodeAttribute', attribute_name='Col'); st = g.noise((.6, 1, 7), 3.2, 5, .8); sm = g.noise((.35, 1, 2.2), 1.3, 4, 1.4); fine = g.noise(k=22, d=5, rough=.6)
-    b = g.mix(g.ramp(st, .32, .68), g.mix(1., c, (.62, .66, .78), 'MULTIPLY'), g.mix(.14, c, (.75, .93, 1.))); b = g.mix(g.ramp(g.noise(k=24, d=2), .75, .77, 0, .5), b, (.55, .72, .8))
-    return g.done(g.bsdf(b, g.ramp(sm, .35, .7,   .42, .62), 0., g.bump(g.math('ADD', g.math('MULTIPLY', st, .7), g.math('MULTIPLY', fine, .12)), .5, .05), Subsurface_Weight=.22, Subsurface_Radius=(.35, .7, 1.), Subsurface_Scale=.10, Coat_Weight=.26, Coat_Roughness=.2))
+    g = G('water'); c = g.X('ShaderNodeAttribute', attribute_name='Col'); da = g.math('ABSOLUTE', g.math('SUBTRACT', g.ramp(g.noise((.8, 1, 1.5), 2.6, 1, .9), .25, .75), .5)); kn = g.noise((.7, 1, 2.6), 2.2, 4, 1.5); fine = g.noise(k=20, d=3, rough=.62); mid = g.noise(k=6, d=2)
+    b = g.mix(g.ramp(kn, .32, .68), g.mix(1., c, (.62, .66, .78), 'MULTIPLY'), g.mix(.12, c, (.75, .93, 1.))); po = g.geo.outputs['Pointiness']; b = g.mix(g.ramp(po, .497, .45, 0, .6), b, g.mix(1., c, (.30, .36, .5), 'MULTIPLY')); b = g.mix(g.ramp(g.noise(k=24, d=1), .75, .77, 0, .5), b, (.55, .72, .8))
+    vo = g.t.nodes.new('ShaderNodeTexVoronoi'); g.t.links.new(g.tc.outputs['Object'], vo.inputs['Vector']); vo.inputs['Scale'].default_value = 1.5; near = g.math('MULTIPLY', g.math('GREATER_THAN', g.X('ShaderNodeSeparateColor', {0: vo.outputs['Color']}), .72), g.ramp(vo.outputs['Distance'], .30, .20)); ridge = g.math('MULTIPLY', g.math('SINE', g.math('ADD', g.math('MULTIPLY', vo.outputs['Distance'], 90.), g.math('MULTIPLY', mid, 9.))), near)
+    h = g.math('ADD', g.math('MULTIPLY', da, .8), g.math('ADD', g.math('MULTIPLY', mid, .4), g.math('ADD', g.math('MULTIPLY', fine, .16), g.math('ADD', g.math('MULTIPLY', ridge, .05), g.math('MULTIPLY', near, -.12)))))
+    return g.done(g.bsdf(b, g.ramp(mid, .3, .7, .46, .64), 0., g.bump(h, .6, .06), Subsurface_Weight=.2, Subsurface_Radius=(.35, .7, 1.), Subsurface_Scale=.10, Coat_Weight=.14, Coat_Roughness=.25))
 @memo
 def biscuit(col='#c98a43', cho=0):
     g = G('biscuit' + col); n = g.noise(k=7, d=8, rough=.7); c = lin(col); b = g.mix(g.ramp(n, .3, .7), tuple(c * .55), tuple(np.minimum(c * 1.25, 1))); b = g.mix(g.ramp(g.geo.outputs['Pointiness'], .505, .56, 0, .55), b, tuple(c * (.45, .33, .22))); return g.done(g.bsdf(b, .82 if not cho else .38, 0., g.bump(g.math('ADD', n, g.math('MULTIPLY', g.noise(k=40, d=3), .4)), .7, .045), Subsurface_Weight=.08, Subsurface_Scale=.05))
@@ -60,6 +62,19 @@ class Fig:
         s.eyes = []
         for e, q in zip(d['eyes'], d['at']['eyes']): j = empty(q[:3], s.sq); add(e, j, eyeclay()); s.eyes.append(j)
         P = np.concatenate([np.array(d['body']['p']).reshape(-1, 3)] + [np.array(x['p']).reshape(-1, 3) + ((1 if i else -1) * a[0], a[1], a[2]) for i, x in enumerate(d['arms'])]); s.low = float(P[:, 1].min()); s.top = float(P[:, 1].max()); s.mid = float(P[:, 1].max() + P[:, 1].min()) / 2
+    def scarf(s, cols):
+        """a scarf in the colour of the team, wound round whatever the body is at that height; one for each side, team(n) shows it"""
+        V = np.array(s.d['body']['p']).reshape(-1, 3); e = s.d['at']['eyes']; ey = min(q[1] for q in e); er = max(q[3] for q in e); lo, hi = s.low, s.top; h = float(np.clip(ey - 2.1 * er, lo + .26 * (hi - lo), lo + .62 * (hi - lo))); s.sc = []
+        band = V[np.abs(V[:, 1] - h) < .09][:, (0, 2)]; c = (band.max(0) + band.min(0)) / 2; A = np.linspace(0, math.tau, 26, endpoint=False); R = np.array([(((band - c) @ np.array((math.cos(a), math.sin(a)))).max()) for a in A]); R = np.convolve(np.r_[R[-3:], R, R[:3]], np.ones(5) / 5, 'same')[3:-3]
+        # support radius to a point of the outline: r and its slope along the angle
+        dR = np.gradient(np.r_[R[-1:], R, R[:1]])[1:-1] / (A[1] - A[0]); X = c[0] + R * np.cos(A) - dR * np.sin(A); Z = c[1] + R * np.sin(A) + dR * np.cos(A); T = float(np.clip(.095 * (hi - lo) / 1.7 + .02, .07, .12)); f = int(np.argmax(Z + .35 * X))
+        for col in cols:
+            k = Kit(); m = clay(col, .8, .05, name='scarf')
+            for j, dy in enumerate((-T * .55, T * .55)): P = [(X[i % 26], h + dy + .02 * math.sin(i * 1.7 + j), Z[i % 26]) for i in range(27)]; k.tube(P, T * (1.05 - .1 * j), m, 10, 3)
+            x, z = X[f], Z[f]; k.ball(x, h, z + T * .7, T * 1.25, T * 1.3, T * .9, m); k.tube([(x, h, z + T * .9), (x + T * .9, h - T * 2.2, z + T * 1.5), (x + T * 1.1, h - T * 4.4, z + T * 1.2)], [T * .9, T * 1.2, T * 1.35], m, 10, 5); k.tube([(x, h, z + T * .9), (x - T * 1.0, h - T * 1.8, z + T * 1.4), (x - T * 1.5, h - T * 3.4, z + T * 1.1)], [T * .8, T * 1.05, T * 1.2], m, 10, 5)
+            o = k.obj(s.id, s.sq); s.sc.append(o); s.objs.append(o)
+    def team(s, n):
+        for i, o in enumerate(getattr(s, "sc", [])): o.hide_render = i != n
     def pose(s, x=0, y=0, z=0, face=0, k=1., sy=1., rx=0, rz=0, fl=0, fr=0, sl=0, sr=0, ep=1., look=0, lid=0, turn=0, ex=0, mid=0, eh=1.):
         s.root.location = (x, y - s.low * k * sy, z); s.root.rotation_euler = (0, face, 0); s.root.scale = (k,) * 3; h = s.mid if mid else 0
         s.lean.location = (0, h, 0); s.lean.rotation_euler = (rx, 0, rz); w = sy ** -.5; s.sq.scale = (w, sy, w); s.sq.location = (0, -h * sy, 0)
