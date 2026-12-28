@@ -20,7 +20,7 @@ Short names used below: [PM](../games-src/PLAYBOOK-MISTAKES.md) = mistakes playb
 - Page and board never change size during a turn: 9 of 28 games rescaled by themselves ([PM 4.6b](../games-src/PLAYBOOK-MISTAKES.md)).
 - My board and hand never move away. Owner: "eyes jump around is restrictive" ([PM 4.4b, 4.4c](../games-src/PLAYBOOK-MISTAKES.md)).
 - No jumps in a moving camera: ours went from 18.6 m and 149 degrees in one picture to at most 0.4 m and 2.2 degrees ([ten](3d-look/10-what-we-learned.md)).
-- Film shots are 2 to 6 s, start and end on the table view, and can be skipped ([camera page](3d-look/6-finish-and-camera.md), [ten](3d-look/10-what-we-learned.md)).
+- Film moments are 3 to 6 s, start and end on the table view, and can be skipped ([camera page](3d-look/6-finish-and-camera.md), [ten](3d-look/10-what-we-learned.md)).
 
 ### Weight
 - Order: path, speed, clock, sideways and up, keep clear, lean, knocks, then camera and shake ([move](3d-look/2-movement.md)).
