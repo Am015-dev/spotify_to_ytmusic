@@ -1759,7 +1759,7 @@ html.bf-wide #bfdial{left:8px;bottom:8px;transform:none;width:max(330px,calc(16.
 html.bf-wide #bfdial .dwin{flex-wrap:wrap}html.bf-wide #bfdial .dwd{height:66px;flex:1 1 200px}html.bf-wide #bfdial .dwin .btn.primary{flex:1 0 100%}html.bf-wide #bfdial .ditem{height:52px}
 #bfdial .ditem.on{background:#ffc86b;color:#10131f;outline:3px solid #fff}
 #bfdial .ditem em{position:absolute;top:-4px;right:-3px;width:18px;height:18px;border-radius:50%;font:800 14px/18px "Exo 2",sans-serif;text-align:center;background:#0c0f20;color:#ffd27a}
-#bfdial .ditem em.rk{background:#a01020;color:#fff}#bfdial .ditem em.rk.om,#bfdial .dkey em.rk.om{width:auto;min-width:0;padding:0 5px;border-radius:7px;top:0;right:0}
+#bfdial .ditem em.rk{background:#a01020;color:#fff}#bfdial .ditem em.rk.om,#bfdial .dkey em.rk.om{width:auto;min-width:0;padding:0 5px;border-radius:7px;top:0;right:0}#bfdial .ditem:has(.om){align-items:flex-end;padding-bottom:2px;box-sizing:border-box}#bfdial .ditem em.om{line-height:16px;height:16px}
 #bfdial em.aim{background:#ffb84d}#bfdial em.aim svg{display:block;width:18px;height:18px;fill:none;stroke:#10131f;stroke-width:1.8}
 
 /* the dice tray: docked above the caption, never over the ships */
@@ -1950,6 +1950,8 @@ html:has(#bfban:not([hidden]) [data-keep]) #tags{visibility:hidden}
 #bfside.strip .scard{container-type:inline-size}
 @container (max-width:84px){html.ph #bfside.strip .scard .pr :is(.tok,.die,.die svg){width:14px;height:15px;margin:0 1px 0 0}html.ph #bfside.strip .scard .pr{font-size:14px;letter-spacing:-.3px}html.ph #bfside.strip .scard .pr::after{font-size:10px;margin-left:2px}}
 @media (max-width:419px){html.ph #bftop .mat{gap:2px;padding-left:2px;padding-right:2px}html.ph #bftop .mat .tok{width:18px;height:18px;margin-left:2px}}
+/* laptop: the View buttons open over the mat, not over the rival's panel and not on Show again */
+html.bf-wide .ph-ctl{right:auto!important;left:calc(16.5% + 12px)}
 
 
 /* ---- Boxes and cards (gx-boxes.js; the game sets the --bx colours): the boxes left, their cards right; on the phone one after the other ---- */
@@ -11021,8 +11023,8 @@ const _lg0=lg;lg=function(side,t){t=String(t).replace(/ jinks: /,' uses its pilo
 function noteLog(side,t){if(UI.evG!==G)resetGuide();const r=G.round;const L=(UI.ev[r]=UI.ev[r]||[]);L.push({s:side,t});if(L.length>120)L.shift();
   const P=UI.pendAtk;if(P){const d=ship(P.d);const m=d&&t.startsWith(d.name+' suffers a critical hit: ')&&t.slice(d.name.length+26).split('.')[0];if(m){const c=Object.keys(DAMAGE).find(k=>DAMAGE[k].n===m);if(c)P.crits.push(c)}}
   radioFor(side,t);
-  // the battle can end where the rules code does not redraw (a cockpit fire at the start of combat): redraw once
-  if(G.winner&&t===G.winText&&(isHuman(0)||isHuman(1)))setTimeout(()=>{try{render()}catch(e){}},0)}
+  // the rules code does not always redraw after an ending (the last shot, a cockpit fire): redraw once, whoever plays, so the win screen comes
+  if(G.winner&&t===G.winText)setTimeout(()=>{try{render()}catch(e){}},0)}
 const byName=(n,side)=>G.ships.find(s=>s.name===n&&(side==null||side<0||s.side===side));
 function say(s,lines,vars){if(!s)return;let t=pickLine(lines);for(const k in vars||{})t=t.split('{'+k+'}').join(vars[k]);UI.radio={who:shortName(s),side:s.side,t,r:G.round}}
 function radioFor(side,t){let m;
@@ -13770,7 +13772,8 @@ function onClick(e){if(e.target.closest('#bfdice')&&!e.target.closest('[data-bfq
   if(ds.bfa!=null||ds.bfarg!=null||ds.bfw!=null)forget();
   if(ds.bf==='stats'){BF.wantStats=true;UI.stats=true;render();return}
   if(ds.bf==='back'){BF.sub=null;render();return}
-  if(ds.bfship!=null){try{GX.buzz(8)}catch(e){}selShip(ds.bfship);return}
+  if(ds.bfship!=null){let id=ds.bfship,m=1e9;if(e.clientX)for(const o of lay.querySelectorAll('.bfring[data-bfship]')){const r=o.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);if(d<m&&d<r.width*.75){m=d;id=o.dataset.bfship}}   // ships side by side: the rings lie on each other, the nearest ship is meant
+    try{GX.buzz(8)}catch(e){}selShip(id);return}
   if(ds.bfm!=null){const s=ship(BF.sel);if(!s)return;UI.draft[s.id]=+ds.bfm;UI.sel=s.id;BF.selAt=performance.now();sfx('token');try{GX.buzz(12)}catch(e){}const my=planShips(s.side);const nx=my.find(x=>UI.draft[x.id]==null);BF.sel=nx?nx.id:null;render();return}
   if(ds.bfa!=null){const s=ship(G.cur);if(!s)return;if(ds.bfa==='skip'){uiAct({act:'action',a2:'skip'});return}const a=actionsFor(s).find(x=>x.a===ds.bfa);if(!a)return;
     if(a.targets&&a.targets.length===1){uiAct({act:'action',a2:a.a,arg:a.targets[0]});return}
@@ -13809,9 +13812,9 @@ function beside(Wd,Ht){const S=alive().map(s=>{const p=XY(s),q=px(p.x,p.y,1);ret
 function shipBox(s,c){const m=V3.ships[s.id],p=shownXY(s),q=px(p.x,p.y,1),r=shipR(s),x=q[0]+c.left,y=q[1]+c.top;let b=[x-r,y-r,x+r,y+r];
   if(m){const B3=new THREE.Box3().setFromObject(m),v=new THREE.Vector3();let l=1e9,t=1e9,rt=-1e9,bt=-1e9;if(!B3.isEmpty()){for(let i=0;i<8;i++){v.set(i&1?B3.max.x:B3.min.x,i&2?B3.max.y:B3.min.y,i&4?B3.max.z:B3.min.z).project(V3.camera);const X=(v.x+1)/2*c.width+c.left,Y=(1-v.y)/2*c.height+c.top;l=Math.min(l,X);rt=Math.max(rt,X);t=Math.min(t,Y);bt=Math.max(bt,Y)}
     if(rt-l<r*5&&bt-t<r*5)b=[Math.min(b[0],l),Math.min(b[1],t),Math.max(b[2],rt),Math.max(b[3],bt)]/* a glow far out is not the hull */}}return b}
-function fanTags(){const L=V3.labels;if(!L)return;V3.camera.updateMatrixWorld();const o=ov.getBoundingClientRect(),c=V3.r.domElement.getBoundingClientRect(),low=bar&&!bar.hidden?bar.getBoundingClientRect().top:o.bottom,high=Math.max(o.top,...[top,$('bfms')].filter(e=>e&&!e.hidden&&e.offsetHeight).map(e=>e.getBoundingClientRect().bottom));/* below the score bar */
+function fanTags(){const L=V3.labels;if(!L)return;V3.camera.updateMatrixWorld();const o=ov.getBoundingClientRect(),c=V3.r.domElement.getBoundingClientRect(),low=bar&&!bar.hidden?bar.getBoundingClientRect().top:o.bottom,high=Math.max(o.top,...[top,$('bfms'),$('phctl')].filter(e=>e&&!e.hidden&&e.offsetHeight).map(e=>e.getBoundingClientRect().bottom));/* below the score bar */
   const S=alive().map(s=>{const b=shipBox(s,c),it=BF.items.find(i=>i.ring&&i.ship===s.id),q=it&&it.el.getBoundingClientRect();/* the plate keeps off the ring too */return {el:L[s.id],b:q&&q.width?[Math.min(b[0],q.left),Math.min(b[1],q.top),Math.max(b[2],q.right),Math.max(b[3],q.bottom)]:b}}),got=S.map(a=>a.b);
-  for(const e of document.querySelectorAll('#bfl>:not(.bfring):not(.bfspot):not(.bfrlab),#bfdial:not([hidden]) .dwin,#bfdial:not([hidden]) .dface')){const q=e.getBoundingClientRect();if(q.width)got.push([q.left,q.top,q.right,q.bottom])}
+  for(const e of document.querySelectorAll('#bfl>:not(.bfring):not(.bfspot):not(.bfrlab),#bfdial:not([hidden]) .dwin,#bfdial:not([hidden]) .dface,#bfdice:not([hidden])')){const q=e.getBoundingClientRect();if(q.width)got.push([q.left,q.top,q.right,q.bottom])}
   const T=S.filter(a=>a.el&&a.el.offsetWidth).map(a=>({a,el:a.el,q:a.el.getBoundingClientRect()})).sort((m,n)=>n.a.b[3]-m.a.b[3]);
   for(const {a,el,q} of T){const w=q.width,h=q.height,x=q.left-(el._dx||0),y=q.top-(el._dy||0),[l0,t0,r0,b0]=a.b,mx=(l0+r0-w)/2,my=(t0+b0-h)/2;
     // only places that touch this ship, so a plate is never taken for another ship's
@@ -14502,7 +14505,7 @@ addEventListener('load',()=>{try{if(UI.info)render()}catch(e){}});
     var s = cur();
     if (S.min) { W.appendChild(btn('gxst-chip', s && S.phase === 'play' ? s.title + ': ' + txt(s.goal) : 'Lessons', 'Open lesson card', function () { S.min = false; render(); })); place(); return; }
     if (over() && S.phase === 'play') {   // one row: goal, hint, restart, close
-      var row = mk('div', 'gxst-row'); row.appendChild(mk('p', 'gxst-goal', txt(s.goal))); row.appendChild(hintBtn(s));
+      var row = mk('div', 'gxst-row'); row.appendChild(mk('p', 'gxst-goal', txt(s.goal))); if (S.hint < s.hints.length) row.appendChild(hintBtn(s));
       row.appendChild(btn('gxst-btn gxst-re', '↻', 'Restart', function () { GXST.retry(); })); row.appendChild(btn('gxst-ib', '×', 'Close', function () { GXST.close(); }));
       W.appendChild(row); if (S.hint) W.appendChild(hintP(s)); return place();
     }
