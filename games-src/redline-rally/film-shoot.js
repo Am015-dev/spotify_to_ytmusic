@@ -8,7 +8,7 @@ const VP = { phone: { width: 402, height: 670 }, laptop: { width: 1366, height: 
   for (const sz of SZ.split(',')) {
     const p = await b.newPage({ viewport: VP[sz], isMobile: sz === 'phone', hasTouch: sz === 'phone', deviceScaleFactor: +process.env.DPR || 1 }); p.on('pageerror', e => console.log('PAGE ERROR', e.message)); p.on('console', m => { if (m.type() === 'error' || /THREE|WebGL|shader/i.test(m.text())) console.log('console:', m.text().slice(0, 600)); });
     await p.route('**/models/*.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(path.join(M, path.basename(r.request().url().split('?')[0])), 'utf8') }));
-    await p.goto('file://' + path.join(__dirname, 'redline-rally.html') + '?dev=1&look=' + LK); await p.waitForFunction(() => LOOK3.state === 'ready' && ROAD3D.on, null, { timeout: 90000 }); await p.evaluate(() => { window.AIDELAY = .03; });
+    await p.goto('file://' + path.join(__dirname, 'redline-rally.html') + '?dev=1&aa=1&look=' + LK); await p.waitForFunction(() => LOOK3.state === 'ready' && ROAD3D.on, null, { timeout: 90000 }); await p.evaluate(() => { window.AIDELAY = .03; });
     const all = TR === 'all' ? await p.evaluate(() => Object.keys(PLACE3).filter(k => TRACKDEFS[k])) : TR.split(',');
     for (const t of all) {
       const s = await p.evaluate(async ([t, what]) => {
