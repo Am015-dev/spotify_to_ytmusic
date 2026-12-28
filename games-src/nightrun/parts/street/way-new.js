@@ -22,30 +22,37 @@ if(!RET.streetnew||!window.FOOT||!FOOT.S3||!FOOT.SH||!FOOT.GD||!FOOT.SB||!FOOT._
 const F=FOOT,IN=F._in,I=IN.I,ST=F.STAGES.zeil,FL=470,abs=Math.abs,sgn=v=>v<0?-1:1,clamp=(v,a,b)=>v<a?a:v>b?b:v,FE=window.FOOT_ENEMIES;
 const on=()=>F.S&&F.S.st===ST,END=ST.boss.x,PXM=34;   // PXM: road units in a metre (Kai is 64 = 1.8 m)
 /* the road: x = where Kai is when it starts; e = foes [id, seconds later, from the left]; bar = a barrier to jump; pk = lies there from the start */
-const BEATS=[{x:0,e:[['rusher',1.2]],easy:1},{x:820,bar:975},{x:1220,e:[['rusher',0],['rusher',1.1]],hold:1},{x:1900,e:[['gunner',0]],hold:1},{x:2450,e:[['guard',0]],hold:1},
-  {x:2950,bar:3130},{x:3180,e:[['gunner',0],['gunner',.8]],hold:1},{x:3950,e:[['gunner',0],['gunner',.2],['gunner',.4]],pack:1,hold:1},{x:4650,e:[['heavy',0]],hold:1},
-  {x:5350,e:[['guard',0],['rusher',2.5]],hold:1},{x:5800,bar:5980},{x:6120,e:[['gunner',0],['gunner',.2],['gunner',.4],['rusher',2.5]],pack:1,hold:1},{x:6750,e:[['heavy',0],['gunner',3]],hold:1}];
-const PK=[[2750,'heal'],[3600,'bomb'],[3680,'bomb'],[5000,'w_hmg'],[5120,'heal'],[5700,'bomb'],[7120,'heal']];
-F.WAY={BEATS,PK,PXM,barX:BEATS.filter(b=>b.bar).map(b=>b.bar)};
+const BEATS=[{x:0,e:[['rusher',1.2]],easy:1},{x:820,bar:975},{x:1220,e:[['rusher',0],['rusher',1.1]],hold:1,win:[]},{x:1900,e:[['gunner',0]],hold:1},{x:2450,e:[['guard',0]],hold:1,win:['heal']},
+  {x:2950,bar:3130},{x:3180,e:[['gunner',0],['gunner',.8]],hold:1,win:['bomb','bomb']},{x:3950,e:[['gunner',0],['gunner',.2],['gunner',.4]],pack:1,hold:1},{x:4650,e:[['heavy',0]],hold:1,win:['w_hmg','heal']},
+  {x:5350,e:[['guard',0],['rusher',2.5]],hold:1,win:['bomb','heal']},{x:5800,bar:5980},{x:6120,e:[['gunner',0],['gunner',.2],['gunner',.4],['rusher',2.5]],pack:1,hold:1},{x:6750,e:[['heavy',0],['gunner',3]],hold:1,win:['heal']}];
+/* win = what the last foe of a fight leaves behind: nothing else lies about */
+F.WAY={BEATS,PXM,barX:BEATS.filter(b=>b.bar).map(b=>b.bar)};
 RET.overdrive=false;F.SH.CALL0=1e9;F.SH.HPK.rusher=10/3;F.SH.HPK.gunner=4;F.SH.LUNGE=0;F.S3.GCD=.6;F.SH.FRONT=-.2;Object.assign(F.GD,{TIRED:1e9,TURN:.35,SPD:110,CD:1.8});FE.guard.hp=8;
 F.S3.T.boss=F.S3.T.peakT=1e6;   // no clock: the boss comes when Kai stands at the end of the road
 for(const id of ['rusher','gunner','heavy','guard'])FE[id].dropP=0;
 {const p0=FE.guard.pose;FE.guard.pose=e=>e.open&&e.state!=='dead'?'hit':p0(e);}
 IN.PROPD.jumpbar={hp:1e9,w:46,h:27,c:'#7a5a30',dr:[]};IN.PROPD.goal={hp:1e9,w:70,h:84,c:'#405060',dr:[]};
 const pic=n=>{const q=window.FA&&FA._pic?FA._pic('foot/'+n+'.webp'):null;return q&&q.width?q:null;};
-/* barrier = WORLD's striped barrier, a low slanted row across the whole road (SL = how far it slants); without WORLD the lower crate of the owner's stack; goal = the owner's door */
-const SL=150;
-const drawBar=p=>(c,K,at)=>{const b=window.WORLD&&WORLD.pic({k:'barrier'}),q=b||pic('sc-crate');if(!q)return false;at(c,p.x,FL,K);const H=b?34:27,sy=b?0:q.height*.46,w=H*q.width/(q.height-sy);if(window.FA&&FA.shadow){c.save();c.translate(p.x,FL);FA.shadow(c,w*1.2,1);c.restore();}c.drawImage(q,0,sy,q.width,q.height-sy,p.x-w/2,FL-H,w,H);c.restore();return true;};
-const drawGoal=p=>(c,K,at)=>{const q=pic('sc-door');if(!q)return false;at(c,p.x,FL,K);c.drawImage(q,p.x-42,FL-84,84,84);c.restore();return true;};
+/* barrier = the owner's striped barrier, ONE long hurdle from the kerb to the front edge (SL = how far it leans), cut in NS slices by depth so Kai stands before it and not in it (front slices are drawn after him); goal = the owner's door */
+const SL=200,NS=8;
+const drawBar=p=>(c,K)=>{const S=F.S,W=S.way,q=window.WORLD&&WORLD.pic({k:'barrier'});if(!q)return true;if(!W.ov&&window.PEOPLE&&p.z>S.P.z)return true;const G=F.look,bd=G.band||0,H=40*K,y=G.my(FL),N=NS/2,w=q.width/N,k=p.sl%N,h2=p.sl/N|0;
+  c.save();{const a=p.sl/NS,b=(p.sl+1)/NS,X=u=>p.x0-SL/2+SL*u,Y=u=>y-bd*u;c.fillStyle='rgba(2,2,8,.5)';c.beginPath();c.moveTo(X(a)-4,Y(a)+4);c.lineTo(X(b)-4,Y(b)+4);c.lineTo(X(b)+34,Y(b)+4);c.lineTo(X(a)+34,Y(a)+4);c.fill();}
+  c.transform(SL/2/q.width,-bd/2/q.width,0,H/q.height,p.x0-SL/2+h2*SL/2,y-h2*bd/2-H);c.drawImage(q,k*w,0,Math.min(w+1,q.width-k*w),q.height,k*w,0,Math.min(w+1,q.width-k*w),q.height);c.restore();return true;};
+/* the key: a gold ring, a shaft, two teeth */
+function key(c,x,y,r){c.save();c.translate(x,y);c.lineWidth=r*.62;c.strokeStyle='#3a2204';c.lineCap='round';const p=()=>{c.beginPath();c.arc(-r*.9,0,r*.62,0,6.283);c.moveTo(-r*.25,0);c.lineTo(r*1.5,0);c.moveTo(r*1.4,0);c.lineTo(r*1.4,r*.6);c.moveTo(r*.85,0);c.lineTo(r*.85,r*.6);c.stroke();};p();c.lineWidth=r*.34;c.strokeStyle='#ffd23a';p();c.restore();}
+const drawGoal=p=>(c,K,at)=>{const q=pic('sc-door');if(!q)return false;const S=F.S,W=S.way;at(c,p.x,FL,K);c.drawImage(q,p.x-42,FL-84,84,84);
+  if(W&&S.win>0){const u=clamp((S.time-(W.exit||S.time))/.7,0,1),w=21*u;const g=c.createLinearGradient(0,FL-56,0,FL);g.addColorStop(0,'#7a4a22');g.addColorStop(.7,'#e8a552');g.addColorStop(.71,'#5a3a22');g.addColorStop(1,'#a8743c');c.fillStyle='#1a1008';c.fillRect(p.x-w-2,FL-58,2*w+4,58);c.fillStyle=g;c.fillRect(p.x-w,FL-56,2*w,56);c.fillStyle='#fff3c8';c.fillRect(p.x-w*.5,FL-53,w,3);c.fillStyle='#2e1d12';c.fillRect(p.x-w*.35,FL-22,w*.7,14);c.fillStyle='rgba(255,214,130,.28)';c.beginPath();c.moveTo(p.x-w,FL);c.lineTo(p.x+w,FL);c.lineTo(p.x+w*1.5,FL+24);c.lineTo(p.x-w*2.4,FL+24);c.fill();if(!W.key&&u>.6)key(c,p.x,FL-31+Math.sin(S.time*5)*2,8);}
+  c.fillStyle='#0b0c14';c.fillRect(p.x-34,FL-74,68,15);c.strokeStyle='#b29cff';c.lineWidth=1.2;c.strokeRect(p.x-33,FL-73,66,13);c.font='900 12px monospace';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#d6c9ff';c.fillText('STATION',p.x,FL-66);
+  c.restore();return true;};
 const prop=(S,k,x,z,dr)=>{const d=IN.PROPD[k],p={x,y:FL-2,k,hp:d.hp,mhp:d.hp,w:d.w,h:d.h,c:d.c,i:0,fl:0,z,pass:true,dr:[],_wn:1};p.draw=dr(p);S.pr.push(p);return p;};
 const vwOf=()=>(IN.L()||{}).vw||960;
 function init(S){const W=S.way={done:{},next:0,bar:[],q:[],stuck:0,say:0,fr:0,log:{open:0,block:0,stab:0,bombs:0,bars:0,t:[]}};
   for(const w of S.s3.waves)w.left=[];
   S.pr=S.pr.filter(p=>p.k!=='barrier'&&!F.WAY.barX.some(x=>abs(x-p.x)<105)&&p.x<END+vwOf()/2-190);
   for(const p of S.pr)if(!solid(p)){p.cover=false;p.pass=true;p.y=FL-2;}   // scenery: no cover, no target for the automatic fire
-  for(const x of F.WAY.barX){if(x<S.P.x)continue;W.bar.push({x0:x,x,w:46,h:27});for(const z of [0,.33,.67,1])prop(S,'jumpbar',x-(z-.5)*SL,z,drawBar);}
+  for(const x of F.WAY.barX){if(x<S.P.x)continue;W.bar.push({x0:x,x,w:76,h:27});for(let i=0;i<NS;i++){const z=1-(i+.5)/NS,p=prop(S,'jumpbar',x-(z-.5)*SL,z,drawBar);p._fs=1;p.sl=i;p.x0=x;}}
   W.goal=prop(S,'goal',END+vwOf()/2-50,.05,drawGoal);W.goal.y=FL-3;
-  S.pk=PK.filter(p=>p[0]>S.P.x).map(([x,k])=>({k,x,y:FL-16,vy:0,t:0,on:true,fix:1,z:.5}));
+  S.pk=[];
   if(S.bres)W.next=BEATS.length;else S.P.bombs=0;}
 function foe(S,W,id,left,b){const vw=vwOf(),e=F.env.spawn(id,left?S.camX-40:S.camX+vw+40,null);if(!e)return null;e._b=b;if(b.easy)e.hp=e.max=e.maxHp=e.mhp=3;if(b.pack&&id==='gunner')e._pack=1;return e;}
 const learnt=(W,k)=>{W.done[k]=1;};
@@ -60,7 +67,11 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
     if(b.e){for(const [id,t,left] of b.e)W.q.push({id,at:S.time+t,left,b});if(b.hold)W.lock={cam:Math.min(vw<500?Math.max(S.camX,P.x-vw*.2):S.camX+vw*.06,END-vw/2)};}}
   else if(b&&P.x>=b.x&&!W.lock)W.lock={cam:S.camX};   // nobody runs past a fight
   if(W.q.length&&!S.bossOn)for(const q of W.q.slice())if(S.time>=q.at){W.q.splice(W.q.indexOf(q),1);foe(S,W,q.id,q.left,q.b);}
-  if(W.lock&&free()){W.lock=null;W.go=S.time;}
+  {const l=S.E.filter(e=>!e.dead&&e.seen)[0];if(l)W.lastX=l.x;}
+  if(W.lock&&free()){W.lock=null;W.go=S.time;const w=BEATS[W.next-1]&&BEATS[W.next-1].win;if(w&&!S.bossOn){W.won=S.time;const x=clamp(W.lastX||P.x+120,P.x+70,Math.max(P.x+70,Math.min(S.camX+vw-90,W.goal.x-320)));w.forEach((k,i)=>S.pk.push({k,x:x+i*115,y:FL-16,vy:0,t:0,on:true,fix:1,z:P.z}));IN.sfx('up');}}
+  S.fever=0;   // no bar without a use
+  for(const p of S.pk)p.x=Math.min(p.x,W.goal.x-170);   // nothing lies where he cannot go
+  if(!S.win&&W.goal)P.x=Math.min(P.x,W.goal.x-120);   // the boss stands between him and the door
   if(vw<500&&W.lock&&(W.q.length||S.E.some(e=>!e.dead&&!e.seen)))P.x=Math.min(P.x,Math.max(W.lock.cam+vw*.3,P.x-5));   // narrow phone: he waits on the left while they walk in
   /* barrier: nobody walks through it */
   const y=P.y;for(const q of W.bar){q.x=q.x0-(P.z-.5)*SL;const m=q.w/2+13,d=P.x-q.x;if(q.side==null)q.side=sgn(d);
@@ -93,7 +104,7 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
   if(S.zmiss)learnt(W,'step');if(S.kills)learnt(W,'shoot');
   if(P.x>400)learnt(W,'walk');
   /* the exam */
-  if(S.boss&&S.boss._sb&&!S.boss._w){S.boss._w=1;S.boss.hp=S.boss.max=S.boss.maxHp=S.boss.mhp=90;}
+  if(S.boss&&S.boss._sb&&!S.boss._w){S.boss._w=1;S.boss.bname='THE DOORMAN';S.boss.hp=S.boss.max=S.boss.maxHp=S.boss.mhp=90;}
   /* arrival: the big man is down, the door is open: walk in */
   if(S.win>0&&!W.key){W.exit=W.exit||S.time;if(P.x>W.goal.x-46||S.time-W.exit>12){W.key=S.time;S.win=2.4;IN.sfx('up');}else S.win=1.8;}
   return r;};
@@ -111,41 +122,57 @@ const ho=IN.hintOn,go=IN.ghost;IN.hintOn=function(){return !on()&&ho.apply(this,
 IN.ghost=function(){go.apply(this,arguments);const L=IN.L();if(on()&&F.S.moved>=60&&L&&L.ghost)L.ghost.hidden=true;};
 /* ===== what is drawn: the way (always the same place), the opening line, one word at the thing itself ===== */
 const KEY={shoot:'J',jump:'SPACE',knife:'L',step:'↑ ↓',guard:'I',bomb:'G',dash:'SHIFT',walk:'→'},BTN={shoot:'fire',jump:'jump',knife:'melee',guard:'guard',bomb:'bomb',dash:'dash'};
-const LINE='YOU ARE THE COURIER. THE KEY TO THE LEDGER IS BEHIND THE STATION DOOR. GET IT.';
-function txt(c,t,x,y,px,col){c.font='900 '+px+'px monospace';c.lineJoin='round';c.lineWidth=px*.2;c.strokeStyle='rgba(5,3,12,.92)';c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y);}
-/* the one thing to say now: [action, word, x, foot height, depth, height over the feet] */
-function lesson(S,W){const P=S.P,D=W.done,L=S.E.filter(e=>!e.dead&&e.seen),near=(id,d)=>L.filter(e=>e.id===id&&abs(e.x-P.x)<d).sort((a,b)=>abs(a.x-P.x)-abs(b.x-P.x))[0],A=(k,w,e)=>[k,w,e.x,e.y,e.z,e.h];let e;
-  if(!D.hit&&(e=L.find(q=>q.id==='guard'&&q.open||q.id==='heavy'&&q.state==='stun')))return A('hit','HIT HIM',e);
-  if(!D.guard&&(e=L.find(q=>q.id==='guard'&&q.state==='wind')))return A('guard','GUARD',e);
-  if(!D.dash&&(e=L.find(q=>q.id==='heavy'&&(q.state==='wind'||q.state==='charge'))))return A('dash','DASH THROUGH',e);
-  if(!D.bomb&&P.bombs>0&&L.filter(q=>q._pack).length>=3){e=L.filter(q=>q._pack)[1];return A('bomb','BOMB',e);}
-  if(!D.step&&(e=L.find(q=>q.id==='gunner'&&(q.tele>0||q.state==='pop'))))return A('step','STEP ASIDE',{x:P.x,y:P.y,z:P.z,h:P.h});
-  if(!D.knife&&W.next>2&&(e=near('rusher',135)))return A('knife','PUNCH',e);
-  const q=W.bar.find(b=>b.x>P.x&&b.x-P.x<240);if(!D.jump&&q)return ['jump','JUMP',q.x,FL,P.z,q.h];
-  if(!D.shoot&&(e=L[0])&&!(F.autoOn&&F.autoOn()))return A('shoot','SHOOT',e);
-  if(!D.walk&&S.time>.4)return A('walk','GO',{x:P.x,y:P.y,z:P.z,h:P.h});
+const LINE='YOUR LEDGER PROVES THE CITY\u2019S DEBTS ARE FAKE. IT IS LOCKED. THE KEY IS IN THE STATION.';
+/* the one thing to say now: [action, words, the thing it is about]. The words always stand in one place, under the way at the top: never over a figure or a thing; the thing itself gets a small arrow */
+function lesson(S,W){const P=S.P,D=W.done,L=S.E.filter(e=>!e.dead&&e.seen),near=(id,d)=>L.filter(e=>e.id===id&&abs(e.x-P.x)<d).sort((a,b)=>abs(a.x-P.x)-abs(b.x-P.x))[0];let e;
+  if(!D.hit&&(e=L.find(q=>q.id==='guard'&&q.open||q.id==='heavy'&&q.state==='stun')))return ['hit','HE IS OPEN: SHOOT',e];
+  if(!D.guard&&(e=L.find(q=>q.id==='guard'&&q.state==='wind')))return ['guard','GUARD HIS BLOW',e];
+  if(!D.dash&&(e=L.find(q=>q.id==='heavy'&&(q.state==='wind'||q.state==='charge'))))return ['dash','DASH THROUGH HIM',e];
+  if(!D.bomb&&P.bombs>0&&L.filter(q=>q._pack).length>=3)return ['bomb','BOMB THE GROUP',L.filter(q=>q._pack)[1]];
+  if(!D.step&&(e=L.find(q=>q.id==='gunner'&&(q.tele>0||q.state==='pop'))))return ['step','STEP OUT OF HIS LINE',e];
+  if(!D.knife&&W.next>2&&(e=near('rusher',135)))return ['knife','PUNCH HIM',e];
+  if(!D.jump&&W.bar.some(b=>b.x>P.x&&b.x-P.x<300))return ['jump','JUMP OVER THE BARRIER',null];
+  if(!D.shoot&&(e=L[0])&&!(F.autoOn&&F.autoOn()))return ['shoot','SHOOT HIM',e];
+  if(!D.walk&&S.time>.4)return ['walk','GO RIGHT',null];
   return null;}
+const ANS={swing:['guard','GUARD HIS FIST'],charge:['dash','DASH THROUGH HIM'],pound:['jump','JUMP HIS SHOCK WAVE']};
+/* the boss: his own words lay over each other above his head; the same answers, one at a time, in the one place */
+function bossWord(S){const SB=F.SB,e=SB.on;if(!e||e.dead||S.boss!==e)return null;if(e.state==='sb_tel'){const a=ANS[e.atk];return [a[0],a[1],e,clamp(e.sbT/1.1,0,1)];}if(e.state==='stun')return ['hit','HE IS OPEN: SHOOT',e,clamp(1-e.sT/e.stun,0,1)];const f=SB.fx[SB.fx.length-1];return f&&!/!$/.test(f.t)?['','THAT HURT. '+f.t.replace(/^.*: /,'')+' NEXT TIME',null]:null;}
+const NAME={heal:'HEART',bomb:'BOMBS',w_hmg:'FAST GUN',w_shot:'SHOTGUN'};
 function lamp(k){const L=IN.L();if(!L||!L.touch)return;for(const n in L.btn){const s=L.btn[n].style,v=k&&BTN[k]===n?'0 0 0 4px #fff, 0 0 22px #fff':'';if(s.boxShadow!==v)s.boxShadow=v;}}
 function wayDraw(c,o){const S=F.S,W=S&&S.way,L=IN.L();if(!W||!L)return;const u=o.u,vw=o.vw,P=S.P,cam=S.camX,touch=L.touch,t=S.time;
-  const m=lesson(S,W);lamp(m&&!S.end?m[0]:null);if(S.end)return;
+  const m=S.win>0?null:bossWord(S)||(S.bossOn?null:lesson(S,W));lamp(m&&!S.end?m[0]:null);if(S.end)return;
   c.save();c.textAlign='center';c.textBaseline='alphabetic';
   const headY=(x,y,z,h)=>{const k=o.K*(RET.footmove?.85+.15*z:.9+.1*z);return o.my(y)-(1-z)*o.band-h*k*1.04;};
-  if(m){const [k,w,x,y,z,h]=m,px=Math.max(22,touch?22:26)*u,s=touch||!KEY[k]?w:w+' ['+KEY[k]+']';c.font='900 '+px+'px monospace';const tw=c.measureText(s).width/2+8*u;
-    txt(c,s,clamp(x,cam+tw,cam+vw-tw),Math.max(o.t0+Math.max(150*u,(o.hudB||0)+26*u),headY(x,y,z==null?1:z,h)-(window.PEOPLE&&/guard|dash|hit|knife|bomb/.test(k)?24*o.K+6*u:12*u))+Math.sin(t*7)*3*u,px,'#fff');W.word=s;}else W.word='';
-  if(!window.PEOPLE)for(const e of S.E)if(!e.dead&&(e.id==='guard'&&e.open||e.id==='heavy'&&e.state==='stun'))txt(c,'OPEN',e.x,Math.max(o.t0+140*u,headY(e.x,e.y,e.z==null?1:e.z,e.h)-10*u),22*u,'#7dff8a');
-  /* the way: DOOR, metres, arrow, bar */
-  const hb=L.hud&&L.hud.hud||[],pn=hb[0]||{x:0,y:0,w:0,h:0},l=pn.x+pn.w+12*u,wide=vw-l>430*u,x0=cam+(wide?Math.max(l,vw/2-150*u):l),x1=cam+(wide?Math.min(vw-150*u,vw/2+190*u):vw-10*u),y0=o.t0+(wide?12:62)*u,w=x1-x0,big=wide?1.3:1,h=36*u*big;
-  const gx=W.goal.x-30,left=Math.max(0,Math.ceil((gx-P.x)/PXM)),hold=!!(W.lock||S.lock)&&!(S.win>0),open=!hold&&t-(W.go||0)<2.5;
-  c.fillStyle='rgba(5,3,12,.8)';c.fillRect(x0,y0,w,h);c.fillStyle='#ffffff2a';c.fillRect(x0+6*u,y0+h-9*u,w-12*u,4*u);c.fillStyle='#ffd23a';c.fillRect(x0+6*u,y0+h-9*u,(w-12*u)*clamp(P.x/gx,0,1),4*u);
-  c.font='900 '+15*u*big+'px monospace';c.textAlign='left';c.fillStyle='#fff';c.fillText(W.key?'KEY FOUND':S.win>0?'DOOR OPEN':S.bossOn?'BEAT HIM':'STATION DOOR '+left+' m',x0+8*u,y0+20*u*big);
+  const down=(x,y,r,col)=>{c.fillStyle=col;c.strokeStyle='rgba(5,3,12,.92)';c.lineWidth=4*u;c.lineJoin='round';c.beginPath();c.moveTo(x-r,y-r);c.lineTo(x+r,y-r);c.lineTo(x,y+r*.6);c.closePath();c.stroke();c.fill();};
+  /* the hearts panel in plain signs: hearts, gun, bombs (dots and x0 told nobody anything) */
+  const hb=L.hud&&L.hud.hud||[],pn=hb[0]||{x:0,y:0,w:0,h:0};if(pn.w){const x=cam+pn.x+9*u,y=o.t0+pn.y+8*u,w=pn.w-18*u,h=pn.h-16*u,s=Math.min(19*u,w/P.max);c.fillStyle='#0a0714';c.fillRect(x,y,w,h);
+    for(let i=0;i<P.max;i++){const a=x+s*(i+.5),b=y+10*u,r=s*.4;c.fillStyle=i<P.hp?'#ff4060':'#ffffff26';c.beginPath();c.moveTo(a,b+r);c.bezierCurveTo(a-r*2,b-r*.4,a-r*.8,b-r*1.5,a,b-r*.45);c.bezierCurveTo(a+r*.8,b-r*1.5,a+r*2,b-r*.4,a,b+r);c.fill();}
+    c.textAlign='left';c.font='900 '+14*u+'px monospace';c.fillStyle='#fff';const n={pistol:'PISTOL',hmg:'FAST GUN',shot:'SHOTGUN',rocket:'ROCKETS'}[P.w]||P.w.toUpperCase();c.fillText(n+(P.w==='pistol'?'':' '+P.ammo),x+2*u,y+37*u,w-2*u);c.fillStyle=P.bombs?'#ffd23a':'#ffffff66';c.fillText('BOMBS '+P.bombs+(P.bombs&&!touch?' [G]':''),x+2*u,y+56*u,w-2*u);}
+  /* the way: STATION DOOR, metres, arrow; under it the road with its places as dots */
+  const l=pn.x+pn.w+12*u,wide=vw-l>430*u,x0=cam+(wide?Math.max(l,vw/2-170*u):l),x1=cam+(wide?Math.min(vw-150*u,vw/2+210*u):vw-10*u),y0=o.t0+(wide?12:62)*u,w=x1-x0,big=wide?1.3:1,h=36*u*big;
+  const gx=W.goal.x-30,PL=window.WORLD?WORLD.PLACES:[],left=Math.max(0,Math.ceil((gx-P.x)/PXM)),hold=!!(W.lock||S.lock)&&!(S.win>0),open=!hold&&t-(W.go||0)<2.5;
+  c.fillStyle='rgba(5,3,12,.86)';c.fillRect(x0,y0,w,h);const bx=x0+10*u,bw=w-20*u,by=y0+h-8*u;c.fillStyle='#ffffff2a';c.fillRect(bx,by-2*u,bw,4*u);c.fillStyle='#ffd23a';c.fillRect(bx,by-2*u,bw*clamp(P.x/gx,0,1),4*u);
+  for(const q of PL.slice(1)){c.fillStyle=P.x>q.x?'#ffd23a':'#6d6a80';c.beginPath();c.arc(bx+bw*q.x/gx,by,4.5*u,0,6.283);c.fill();}key(c,x1-9*u,by-1*u,6*u);
+  c.font='900 '+15*u*big+'px monospace';c.textAlign='left';c.fillStyle='#fff';c.fillText(W.key?'KEY FOUND':S.win>0?'DOOR OPEN':S.bossOn?'BEAT THE DOORMAN':'STATION DOOR '+left+' m',x0+8*u,y0+20*u*big,w-60*u);
   if(!W.key&&(!S.bossOn||S.win>0)){const ax=x1-26*u+(open?Math.sin(t*10)*5*u:0),ay=y0+14*u*big;c.globalAlpha=hold?.3:1;c.fillStyle='#ffd23a';c.beginPath();c.moveTo(ax-9*u,ay-4*u);c.lineTo(ax+2*u,ay-4*u);c.lineTo(ax+2*u,ay-10*u);c.lineTo(ax+15*u,ay);c.lineTo(ax+2*u,ay+10*u);c.lineTo(ax+2*u,ay+4*u);c.lineTo(ax-9*u,ay+4*u);c.fill();c.globalAlpha=1;}
-  /* the goal itself: an arrow over the door as soon as one sees it */
-  if(!W.key&&W.goal.x<cam+vw+30&&W.goal.x>cam){const y=headY(W.goal.x,FL,.05,84)-16*u+Math.sin(t*6)*5*u,x=W.goal.x;c.fillStyle='#ffd23a';c.strokeStyle='rgba(5,3,12,.92)';c.lineWidth=4*u;c.lineJoin='round';c.beginPath();for(const [a,b] of [[-7,-30],[7,-30],[7,-14],[17,-14],[0,4],[-17,-14],[-7,-14]])c.lineTo(x+a*u,y+b*u);c.closePath();c.stroke();c.fill();}
-  /* one line: the start, the open door, the key */
-  const s=t<4.5&&!S.bres?LINE:W.key?'YOU HAVE THE KEY.':S.win>0?'THE DOOR IS OPEN. WALK IN.':'';
-  if(s){const f=(touch&&vw<600?17:20)*u,mw=Math.min(vw-24*u,560*u);c.font='900 '+f+'px monospace';c.textAlign='center';const ls=[''];for(const q of s.split(' ')){const n=ls[ls.length-1]?ls[ls.length-1]+' '+q:q;if(c.measureText(n).width<=mw-20*u)ls[ls.length-1]=n;else ls.push(q);}
-    const bh=ls.length*f*1.25+14*u,by=Math.max(o.t0+112*u,y0+h+8*u);c.fillStyle='rgba(5,3,12,.86)';c.fillRect(cam+vw/2-mw/2,by,mw,bh);c.fillStyle='#fff';ls.forEach((q,i)=>c.fillText(q,cam+vw/2,by+7*u+f*(1+i*1.25)));}
+  /* lines: the task, the one word, or what the fight brought and which place comes next */
+  let y=y0+h+6*u;if(!wide||SL2().bar)y=Math.max(y,o.t0+(o.hudB||0)+4*u);const mw=Math.min(vw-20*u,Math.max(w,600*u)),mid=wide&&!SL2().bar?Math.max((x0+x1)/2,cam+l+mw/2):cam+vw/2;
+  const row=(s,col,f,v)=>{c.font='900 '+f+'px monospace';c.textAlign='center';const ls=[''];for(const q of s.split(' ')){const n=ls[ls.length-1]?ls[ls.length-1]+' '+q:q;if(c.measureText(n).width<=mw-20*u)ls[ls.length-1]=n;else ls.push(q);}const tw=Math.max(...ls.map(a=>c.measureText(a).width))+24*u,H=ls.length*f*1.2+12*u;
+    c.fillStyle='rgba(5,3,12,.86)';c.fillRect(mid-tw/2,y,tw,H);if(v!=null){c.fillStyle=col;c.fillRect(mid-tw/2,y+H-5*u,tw*v,5*u);}c.fillStyle=col;ls.forEach((a,i)=>c.fillText(a,mid,y+4*u+f*(.95+i*1.2)));y+=H+4*u;};
+  const f=(touch&&vw<600?17:21)*u,s=t<5.5&&!S.bres?LINE:W.key?'YOU HAVE THE KEY. OPEN THE LEDGER.':S.win>0?'THE DOOR IS OPEN. TAKE THE KEY.':'';if(s)row(s,'#fff',f);
+  if(m){const [k,q,e,v]=m,word=touch||!KEY[k]?q:q+' ['+KEY[k]+']';row(word,k==='hit'?'#7dff8a':'#fff',f,v);W.word=word;if(e&&!window.PEOPLE)down(e.x,headY(e.x,e.y,e.z==null?1:e.z,e.h)-18*u,10*u,'#fff');}
+  else{W.word='';if(!s&&W.won&&t-W.won<3){const n=PL.find(q=>q.x>P.x),b=BEATS[W.next-1],g=b&&b.win&&b.win.length?'YOU WON: '+b.win.map(q=>NAME[q]).filter((a,i,q)=>q.indexOf(a)===i).join(' + ')+'. ':'ROAD CLEAR. ';row(g+(n?'NEXT: '+n.n+(wide?' '+Math.ceil((n.x-P.x)/PXM)+' m':''):'NEXT: THE DOOR'),'#ffd23a',f);}}
+  /* he holds it up */
+  if(W.key){const a=ease1((t-W.key)/.4),x=P.x-82*u,y=headY(P.x,P.y,P.z,P.h)+58*u-26*u*a;c.save();c.translate(x,y);c.globalAlpha=.8*a;c.strokeStyle='#ffe9a0';c.lineWidth=3*u;for(let i=0;i<10;i++){c.rotate(.628);c.beginPath();c.moveTo(30*u,0);c.lineTo((40+6*Math.sin(t*8+i))*u,0);c.stroke();}c.restore();key(c,x,y,15*u);}
+  /* the goal itself: an arrow over the door when it is open */
+  if(!W.key&&S.win>0){const y=headY(W.goal.x,FL,.05,84)-6*u+Math.sin(t*6)*5*u;down(W.goal.x,y,15*u,'#ffd23a');}
   c.restore();}
-const d0=F.SB.draw;F.SB.draw=function(c,o){d0.apply(this,arguments);if(on())wayDraw(c,o);};
+const SL2=()=>F.look,ease1=v=>1-(1-clamp(v,0,1))**2;
+const d0=F.SB.draw;F.SB.draw=function(c,o){if(!on())return d0.apply(this,arguments);const S=F.S,SB=F.SB,gap=S.time-(SB.t0==null?0:SB.t0)>.3,dt=clamp(S.time-(SB.t0==null?S.time:SB.t0),0,.1);SB.t0=S.time;for(const f of SB.fx)f.l-=dt;SB.fx=SB.fx.filter(f=>f.l>0);SB.flash=gap?0:Math.max(0,SB.flash-dt);if(SB.flash>0){c.save();c.globalAlpha=SB.flash;c.fillStyle='#ff1030';c.fillRect(S.camX-900,o.t0-40,o.vw+1800,2000);c.restore();}wayDraw(c,o);};
+/* over the figures: the near half of a barrier, and the leap it asks for */
+NR.on('footStart',()=>{if(!window.PEOPLE||PEOPLE._way)return;PEOPLE._way=1;const ov=PEOPLE.over;PEOPLE.over=function(c,K,at){const S=F.S,W=S.way;if(W&&on()){W.ov=1;for(const p of S.pr)if(p.k==='jumpbar'&&p.z>S.P.z)p.draw(c,K,at);W.ov=0;
+  const b=W.bar.find(q=>q.x>S.P.x-10&&q.x-S.P.x<420);if(b&&!S.E.some(e=>!e.dead)){const y=F.look.my(FL)-(1-S.P.z)*(F.look.band||0),r=Math.min(84*K*.8,vwOf()*.2),h=62*K;c.save();c.strokeStyle='#fff';c.fillStyle='#fff';c.lineWidth=3*K;c.setLineDash([8*K,6*K]);c.lineCap='round';c.globalAlpha=.9;c.beginPath();c.moveTo(b.x-r,y-14*K);c.quadraticCurveTo(b.x,y-2*h,b.x+r,y-14*K);c.stroke();c.setLineDash([]);c.beginPath();c.moveTo(b.x+r+3*K,y-3*K);c.lineTo(b.x+r-10*K,y-15*K);c.lineTo(b.x+r+7*K,y-19*K);c.fill();c.restore();}}
+  return ov.apply(this,arguments);};});   // people-new.js comes after this file
 NR.on('footEnd',()=>lamp(null));NR.on('footStart',()=>{const L=IN.L();if(L&&L.btn.melee&&on())L.btn.melee.textContent='PUNCH';});   // the owner's drawings are punches: every stranger said so
 })();
