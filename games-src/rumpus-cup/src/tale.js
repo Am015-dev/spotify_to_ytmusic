@@ -68,6 +68,12 @@
     const nb = [...ev].reverse().find(x => x.e === 'nobench'), idle = Object.keys(mine).filter(x => mine[x].p && !mine[x].k && !(nb && n(nb.c) === x)).sort((a, b) => mine[a].h - mine[b].h).slice(0, 2), wall = top(theirs, 'h'), best = top(mine, 'h'), hit = top(mine, 'k');
     if (lost && e.why === 'bench') more = idle.length ? `${and(idle)} took ${idle.length > 1 ? 'places' : 'a place'} and never knocked anybody off.` : ''; else if (lost) more = wall && theirs[wall].h > 2 ? `Their ${wall} alone cost you ${theirs[wall].h} cards.` : idle.length ? `${and(idle)} never knocked anybody off.` : '';
     else more = best && mine[best].h > 2 ? `Your ${best} alone cost them ${mine[best].h} cards.` : hit && mine[hit].k > 1 ? `Your ${hit} knocked ${mine[hit].k} off.` : '';
-    return { at, text: (e.why === 'bench' ? `${lost ? 'Lost' : 'Won'}: ${n(nb.c)} was ${lost ? 'your' : 'their'} seventh name and found no place.` : lost ? 'Lost: you ran out of cards.' : 'Won: they ran out of cards.') + (more ? ' ' + more : '') }; }
+    const short = (e.why === 'bench' ? `${lost ? 'Lost' : 'Won'}: ${n(nb.c)} was ${lost ? 'your' : 'their'} seventh name and found no place.` : lost ? 'Lost: you ran out of cards.' : 'Won: they ran out of cards.'), tip = advice(ev, id, idle);
+    return { at, short, tip, text: short + (more && !(lost && e.why === 'bench' && tip) ? ' ' + more : '') }; }
+  // one thing in my team that this match showed: the names that took a place for nothing, or the strength of both teams' cards that were played
+  function advice(ev, id, idle) { const e = ev[ev.length - 1], lost = e.side === 0, avg = s => { const C = [...new Set(ev.filter(x => x.e === 'play' && x.side === s).map(x => x.c))]; return C.length ? C.reduce((t, c) => t + (K[id(c)].p || 0), 0) / C.length : 0; }, a = avg(0), b = avg(1);
+    if (lost && e.why === 'bench') return idle.length ? `${idle.length} of your 6 places went to weak names: ${idle.join(' and ')}. Throw one out.` : 'Take names you already have: they share a place.';
+    if (lost) return a < b - .05 ? `Your cards averaged ${a.toFixed(1)}, theirs ${b.toFixed(1)}. Take stronger ones.` : 'Your cards were strong enough, but too few. Throw fewer out.';
+    return idle.length ? `Still weak: ${idle[0]} took a place and knocked nobody off.` : ''; }
   const API = { flip, prepare, start, at, step, fresh, words, reason, marks, cause }; if (node) module.exports = API; else root.RCTale = API;
 })(this);
