@@ -1,6 +1,25 @@
 [
  {
   "date": "2026-12-27",
+  "game": "gloamwar",
+  "title": "Watch how to play",
+  "items": [
+   "All 34 pieces of the governors box and all 62 of the peoples box are in",
+   "More than 20 cards and warlords corrected",
+   "Towers and catapults wait until every printed piece is found",
+   "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
+   "Switch it on or off under Boxes and cards",
+   "The victory screen always comes, also after the last step into the Furnace.",
+   "Every battle shows its result, and card texts and the lamp fit on the phone.",
+   "The first war now has four named stages, and the board shows which places score.",
+   "The map is in 3D on the laptop. The phone keeps the drawn map.",
+   "Two short films on the title show the first round, the battle and the victory.",
+   "The button on the victory page no longer covers your points."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "wickdeep",
   "title": "Learn it in three stages",
   "items": [
@@ -191,23 +210,6 @@
    "Headgear from every box can now be counted as footgear and back.",
    "The first game is now one real game in four visible stages, with a fight behind the first door.",
    "The room, its monsters and heroes are in 3D, on the phone and the laptop."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "gloamwar",
-  "title": "Learn it in four stages",
-  "items": [
-   "All 34 pieces of the governors box and all 62 of the peoples box are in",
-   "More than 20 cards and warlords corrected",
-   "Towers and catapults wait until every printed piece is found",
-   "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
-   "Switch it on or off under Boxes and cards",
-   "The victory screen always comes, also after the last step into the Furnace.",
-   "Every battle shows its result, and card texts and the lamp fit on the phone.",
-   "The first war now has four named stages, and the board shows which places score.",
-   "The map is in 3D on the laptop. The phone keeps the drawn map."
   ],
   "check": ""
  },
