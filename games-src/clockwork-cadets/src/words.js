@@ -24,7 +24,7 @@ window.CCWords = (function () { 'use strict';
       case 'tow': line = 'Walk alone, or tow a neighbour along?'; b(function (x) { return x.alone; }, 'Walk alone'); b(function (x) { return x.tow; }, function (x) { return x.tow.bomb ? 'Tow the heart' : 'Tow ' + nm(G, x.tow.suit); }); break;
       case 'origin': line = pre + 'touch the suit it starts from.'; break;
       case 'copy': line = 'Touch the slot this card copies.'; break;
-      case 'damage': line = 'You take ' + q.n + ' damage. Stop it?'; b(function (x) { return x.take; }, 'Take it'); b(function (x) { return x.boiler !== undefined; }, function (x) { return 'Burst boiler, slot ' + (x.boiler + 1); }); b(function (x) { return x.shield !== undefined; }, 'Hand in a beetle'); b(function (x) { return x.plan; }, function (x) { return cn(x.plan); }); break;
+      case 'damage': line = 'You take ' + q.n + ' damage. Stop it?'; b(function (x) { return x.take; }, 'Take the damage'); b(function (x) { return x.boiler !== undefined; }, function (x) { return 'Burst boiler, slot ' + (x.boiler + 1); }); b(function (x) { return x.shield !== undefined; }, 'Hand in a beetle'); b(function (x) { return x.plan; }, function (x) { return cn(x.plan); }); break;
       case 'repair': line = (q.why === 'pad' ? 'You are on a pad: ' : 'You may repair: ') + 'touch 1 damage plate.'; b(function (x) { return x.no; }, 'Leave it'); b(function (x) { return x.sys; }, function (x) { return cn(x.sys); }); break;
       case 'cover': line = 'Touch the slot this fault covers.'; break;
       case 'search': line = 'Take 1 card out of the deck.'; break;
@@ -118,14 +118,14 @@ window.CCWords = (function () { 'use strict';
   function aim(G) {
     var m = G.m, left = G.shards.filter(function (s) { return s.st !== 'gone'; }).length, top = G.suits.filter(function (s) { return s.r === 0; }).length, n = G.suits.length, gun = G.boss ? 'His gun: ' + Math.max.apply(null, D.BLINE.map(function (e) { return G.boss.line[e].length; })) + ' of 3 orders' : '', a = '', l = '', k = '', x = null;
     if (m === 0) { a = left ? 'Break ' + pl(left, 'glass heart') : 'Fell all beetles: ' + Object.keys(G.bt).length + ' left'; l = 'You cannot lose here'; }
-    if (m === 1) { a = 'Push the heart onto the pad'; l = 'Lost at 0'; k = 'heart'; x = G.bomb.hp; }
+    if (m === 1) { a = 'Push the heart onto the pad'; l = 'Heart lost at 0'; k = 'heart'; x = G.bomb.hp; }
     if (m === 2) { a = 'Bring glass into the school: ' + G.home + ' of 3'; l = 'Lost at 0'; k = 'heart'; x = G.hp; }
     if (m === 3) { a = 'Beat the king: ' + G.boss.hp + ' left'; l = gun; }
     if (m === 4) { a = 'All in the top row: ' + top + ' of ' + n; l = 'Lost: a beetle gets down'; }
-    if (m === 5) { a = 'Heart to the pads: ' + G.pads + ' of 3'; l = 'Lost at 0'; k = 'heart'; x = G.bomb.hp; }
+    if (m === 5) { a = 'Heart to the pads: ' + G.pads + ' of 3'; l = 'Heart lost at 0'; k = 'heart'; x = G.bomb.hp; }
     if (m === 6) { a = left ? 'Break ' + pl(left, 'glass heart') : 'All to the top row: ' + top + ' of ' + n; l = gun; }
     if (m === 7) { a = 'Glass onto the 4 middle runes: ' + G.home; l = 'Lost at 0'; k = 'heart'; x = G.hp; }
-    if (m === 8) { a = 'Push the heart onto the far pad'; l = 'Lost at 0'; k = 'heart'; x = G.bomb.hp; }
+    if (m === 8) { a = 'Push the heart onto the far pad'; l = 'Heart lost at 0'; k = 'heart'; x = G.bomb.hp; }
     if (m === 9) { a = 'All in the top row: ' + top + ' of ' + n; l = 'Lost: the slag pushes you'; }
     if (m === 10) { a = left ? 'Break ' + pl(left, 'glass heart') + ' first' : 'Beat the king: ' + G.boss.hp + ' left'; l = gun; }
     return { aim: a, lose: l, icon: k, n: x };
