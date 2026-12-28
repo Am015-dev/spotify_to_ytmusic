@@ -129,7 +129,7 @@ void main(){vec2 u=v*.5+.5,p=v*vec2(R.x/R.y,1.);vec2 ca=v*dot(v,v)*.0011;vec3 c=
   a.y+=hash32(vec2(a.x,3),uint(i)).x*9.;vec3 h=hash32(a,uint(40+i));vec2 f=fract(a);float w=.035+.014*z,ln=.35+.5*h.z;x+=step(port>.5?.80:.66,h.x)*smoothstep(w,0.,abs(f.x-.1-.8*h.y))*smoothstep(0.,ln*.7,f.y)*smoothstep(ln,ln*.7,f.y)*(1.35-.25*z);}
  c+=x*(b*.62+vec3(.010,.012,.018));
  // calm: where the play happens the city is a little darker and softer
- float pl=smoothstep(band.x,band.x+.16,u.y)*smoothstep(band.y,band.y-.12,u.y);c*=1.-calm*(.46+.12*smoothstep(.45,.1,u.y)*(1.-port))*pl;
+ float pl=smoothstep(band.x,band.x+.16,u.y)*smoothstep(band.y,band.y-.12,u.y);c*=1.-calm*(.46+.12*(1.-port)+.12*smoothstep(.45,.1,u.y)*(1.-port))*pl;
  float r2=v.x*v.x*.25+v.y*v.y*.15;c*=expo*(1.-1.05*r2*(.55+r2));float l=dot(c,vec3(.2126,.7152,.0722));c=mix(c,c*vec3(.9,1.,1.13),.55*exp(-l*5.));c=aces(max(mix(vec3(l),c,1.16-.16*calm*pl)-.006,0.));
  float m=max(c.r,max(c.g,c.b));c*=1.-port*calm*.38*smoothstep(.62,.2,u.y)*smoothstep(.16,.5,m);m=max(c.r,max(c.g,c.b));  // phone: signs beside the player's half are dimmed
  c*=mix(1.,min(1.,(.33+.30*m)/max(m,.001)),calm*step(.52,m));  // ceiling: nothing behind the play is as bright as a shot
