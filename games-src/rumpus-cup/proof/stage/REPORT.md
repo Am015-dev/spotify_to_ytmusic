@@ -1,0 +1,10 @@
+1. In: the clay look as a stage for any match (look/STAGE.md): a list of events, 1x, 2x, pause, skip, jump to any event, more events added after an answer. The old film is such a list and still plays. Nothing published.
+2. Speed, software rendering, same machine, phone 402x724 at pixel ratio 2: 715 ms a picture before, 182 now (first 2.5 s of a match 287, benches full 299). Laptop 2048x1085: 1177 before, 216 now (first 364, full 363). A real phone or graphics chip is NOT measured.
+3. Triangles with shadows: 145,000 to 198,000 before, about 25,000 now, 45,000 and 84 draw calls in the fullest real match looked at. A figure 2,600 to 7,600, on the bench 1,000 to 3,300. Paused or at the end: 0 pictures in a second.
+4. How: set, water steps and depth are kept pictures (still.js), figures and their shadows go on top. Side by side with the old picture I see no difference except what was asked (phone.jpg, laptop.jpg).
+5. Bench: two steps of three places, x2 counter for the same card. Helpers of an attack sit on the raft and fall with the holder, as the rules say.
+6. Faults: the scoreboard stands higher, no badge touches it on the pictures; the phone bench has room; the sheep has cream wool, a dark face and a pink scarf. All ten figures have their own knock (knocks.jpg).
+7. Sound: pat, squash, splash, pop, and two extra (boo, boing), made in code, off with localStorage 'rc_snd'. They run without an error; I could NOT listen to them.
+8. Tests: 400 random engine matches through the adapter (stage-test.js): both benches, holder, number and lines of 45 letters agree; every event of M.ev is known. Four sizes, no page errors.
+9. Price: the first picture comes later, 2.8 s instead of 1.4 on the phone size, 3.8 instead of 1.9 on the laptop size (software rendering); the 15 water steps take about 50 MB of graphics memory. The page with three cards still draws the whole set.
+10. Not good yet: orchestra, toy box and driftwood have no figures of their own and borrow, so two different cards can look alike on the bench; from the third attacker on, the older ones stand half hidden behind the two newest, without a number (the sum has them).
