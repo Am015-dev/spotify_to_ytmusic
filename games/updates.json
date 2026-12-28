@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-28",
+  "game": "hoardbreakers",
+  "title": "The gate no longer hides spaces",
+  "items": [
+   "The dungeon now lies in candle light. Settings, Look brings the bright paper back.",
+   "On the phone only what this moment needs is on the screen; five cards lie side by side.",
+   "Your goal: touch the line. Your hearts and things: touch your portrait.",
+   "The mouth of the cave stands lower and smaller: every space is free.",
+   "Figures and walls stand on the ground with a soft shadow.",
+   "Laptop: long card texts are no longer cut off."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-28",
   "game": "mainhattan-nightrun",
   "title": "Your ship stands out, the 3D street is back",
   "items": [
@@ -18,17 +32,6 @@
    "Calmer flying lane on the phone.",
    "On foot: the new 3D street starts again.",
    "Slow devices get a lighter version of the new look first."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-28",
-  "game": "hoardbreakers",
-  "title": "Candle light and a calm screen",
-  "items": [
-   "The dungeon now lies in candle light. Settings, Look brings the bright paper back.",
-   "On the phone only what this moment needs is on the screen; five cards lie side by side.",
-   "Your goal: touch the line. Your hearts and things: touch your portrait."
   ],
   "check": ""
  },
