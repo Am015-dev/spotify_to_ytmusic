@@ -54,6 +54,9 @@ tst('granary: the overseer in the market stops it, and nobody is asked without a
   X=barn();inQ(X,1,'market');sendF(X);act(X,{act:'skip'},0);eq('no question',false,X.G.step==='capout')});
 function sendF(X){X.G.figs=X.G.figs.filter(f=>f.k==='brn');X.P(0).sup.f++}
 tst('granary: an old save keeps the old rule',()=>{const X=barn();delete X.G.comb;inQ(X,1,'market');act(X,{act:'skip'},0);eq('no question',false,X.G.step==='capout')});
+tst('wyrm: a priory finished under it still takes figures from the minster; they are paid and go home',()=>{const X=fresh({cp:true,wy:true},3);X.G.step=null;const t=X.TT.findIndex(d=>d.set==='base'&&d.mon&&d.e.join('')==='FFFF');
+  for(let y=19;y<22;y++)for(let x=19;x<22;x++)lay(X,t,0,x,y);X.G.wyr.at='20,20';inQ(X,1,'minster');inQ(X,1,'minster');X.G.cap.ov='castle';turn(X,'21,21',0);act(X,{act:'skip'},0);act(X,{act:'capout',k:'f'},1);eq('no fault while the second is asked',[],X.checkInvariants().filter(v=>/wyrm/.test(v)));
+  act(X,{act:'capstay'},1);eq('9 points, home',[9,6],[X.P(1).score,X.P(1).sup.f])});
 // ---------- the choice of the marker
 const msg=(a,b)=>{const X=fresh({ms:true},2,3,['human','ai']);X.G.step=null;lay(X,'BA_LR',0,5,5);turn(X,'5,5',0,null);X.G.pl[0].mk=a;X.G.pl[0].score=a[0]+a[1];X.G.pl[1].mk=b||[1,1];X.G.pl[1].score=X.G.pl[1].mk[0]+X.G.pl[1].mk[1];return X};
 tst('marker: a person chooses, and the marker that stops on 5 or 0 brings a message',()=>{const X=msg([3,6]);X.pay(0,2,'road','x');X.afterKeeps();eq('asked',['mark',0,[{act:'mark',i:0},{act:'mark',i:1}]],[X.G.step,X.sideToAct(),X.validMoves(0)]);eq('sound',[],X.checkInvariants().filter(v=>/marker/.test(v)));
