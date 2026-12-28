@@ -101,17 +101,18 @@ const PURL=window.PURL={K:90/520,get PK(){return wcv!==cv?2.1:1.3;},   // W215/W
     if(PT){ctx=vctx;ctx.setTransform(VS,0,0,VS,0,0);if(film)ctx.clearRect(0,0,PW_,PH_);else this.bg(true,G.scroll);ctx=wctx;ctx.setTransform(S,0,0,S,0,0);ctx.clearRect(0,0,W,H);}
     else{ctx=vctx;ctx.setTransform(S,0,0,S,0,0);if(film)ctx.clearRect(0,0,W,H);}
     ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
-    const sh=G.shake;if(film)FILMV.draw(t,sh);ctx.save();if(sh)ctx.translate(rnd(-sh,sh)*.5,rnd(-sh,sh)*.5);
+    const sh=G.shake;if(film)FILMV.draw(t,sh);const up=film&&FILMV.up(),o_=ctx;if(up)ctx=this.NIL||(this.NIL=document.createElement('canvas').getContext('2d'));   // ?sky=avenue: everything in play is drawn in the 3D world; the lists and the boss's sums still run, onto nothing
+    ctx.save();if(sh)ctx.translate(rnd(-sh,sh)*.5,rnd(-sh,sh)*.5);
     if(!PT&&!film)this.bg(false,G.scroll);
-    PB.pickups(t);   // W302: pickups have one owner, PB.pickups (pureboss.js)
+    if(!up)PB.pickups(t);   // W302: pickups have one owner, PB.pickups (pureboss.js)
     FOEART.fr++;for(const e of G.en)if((e.type==='boss'||e.type==='gate'||!FILMV.has(e))&&!this.foe(e,t))drawEnemy(e,t);   // bosses / gate pylons: the old draw (no single sheet here yet)
     if(ART.gh.length)ART.ghosts();
-    this.shots(film);PB.ebul();
+    this.shots(film);if(!up)PB.ebul();
     for(const q of ART.fx)if(!q._h&&/muzzle/.test(q.k)){q.sz*=.5;q._h=1;}   // W219: the player's muzzle burst at half size (render-only fx list)
     ART.fxDraw();
     if(!FILMV.ship())this.player(t);
     if(G.empT>0&&!film)AH.pic('fx-pw-bomb-pulse',(0.6-G.empT)*2800,P.x,P.y,0,Math.min(1,G.empT*2.2));
-    ctx.restore();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+    ctx.restore();ctx=o_;ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
     if(PT){ctx=vctx;ctx.setTransform(0,-1,1,0,0,cv.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(wcv,0,0);ctx.imageSmoothingEnabled=true;ctx.setTransform(VS,0,0,VS,0,0);if(!film)this.air(PW_,PH_,t);if(running&&!HUDOFF)drawHUDP(t);}
     else{if(!film)this.air(W,H,t);if(running&&!HUDOFF){drawHUD(t);PW.hud(t);}}
     if(film&&FILMV.grey)FILMV.over(t);}};   // ?grey=1: plain lines and the name of the moment instead of all of the above
