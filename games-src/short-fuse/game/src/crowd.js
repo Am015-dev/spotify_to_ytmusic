@@ -71,9 +71,10 @@ function crBonus(K,v,n){const C=K.ms.crowd,f=C.fuse[v];if(!f||f.done)return 0;co
 // the crews play as ordinary people do, not as calculators. No rule, no wire is touched: only which legal cut looks best to them this turn.
 //   look: a cut that cannot fail is overlooked now and then (one with its number on a token far less often)   hunch: how far a fair guess is misjudged
 //   fair: nobody guesses below these odds while something better is there   mine: guesses at a person's wires are left to that person   fuse: how often they forget whose fuse a number is
-//   care: the more tables hang on one dial, the harder everybody looks (all lapses times (3/tables)^care)
-const CR_FOLK={look:.4,seen:.15,hunch:.5,fair:.3,mine:1,fuse:.4,care:1.6};
-function crPeople(K,cand,rnd){const F=CR_FOLK,few=(3/K.ms.crowd.n)**F.care,forgot={};
+//   care: the more tables hang on one dial, the harder everybody looks (all lapses times (3/tables)^care; less so at first time, where everybody is new)
+const CR_FOLK={look:.4,seen:.15,hunch:.5,fair:.3,mine:1,fuse:.4,care:[0,.5,1.6,1.6]};
+function crPeople(K,cand,rnd){if(K.seats[K.seat].lv==='easy')return;   // easy computers are careless enough already
+  const F=CR_FOLK,few=(3/K.ms.crowd.n)**F.care[K.ms.crowd.level],forgot={};
   for(const c of cand){const m=c.m;if(m.a!=='dual'&&m.a!=='solo')continue;
     if(forgot[m.v]==null)forgot[m.v]=rnd()<F.fuse*few;if(forgot[m.v])c.ev-=c.p*crBonus(K,m.v,m.a==='solo'?m.n:0);
     if(c.p>=.985){const x=m.a==='dual'&&K.stands[m.st].slots[m.ks[0]];if(rnd()<(x&&x.tok.some(t=>t.t==='n')?F.seen:F.look)*few)c.lost=1}
