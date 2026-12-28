@@ -47,9 +47,7 @@ On the shelf: 33 board games, 14 complete, 19 with something missing (several on
 - Deep Signal has a folder on the site but no count table: not checked.
 
 ## Playable, but not in the printed game
-- Rampart & Vine, Wagers: 1 of the 6 chip kinds is ours (the printed one is not known).
 - Whisperwood: endless puzzles of our own.
-- Tidewake: team sizes (4, 6 or 8 players) are ours.
 - Wickdeep: story and map are our own on purpose.
 - Hollowbough ✔: our older home-made add-ons cannot be chosen any more; only old saved games still open them. Same for Emberclimb's climb.
 - Doorkick ✔: our own extra cards stay out of the deck; no switch turns them on.
