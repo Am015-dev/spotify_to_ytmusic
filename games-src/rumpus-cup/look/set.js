@@ -3,15 +3,16 @@
 var RCS = (function (RC) { 'use strict';
   var T = RC.T, WOOD = ['#b9783f', '#c98a4b', '#a96a35', '#d29a5c'], DARK = '#7a4722';
   var PLAN = {
-    tall: { lake: [4.7, 6.6], my: [-.35, 4.0], his: [.5, -3.9], sum: [-2.45, .35], board: [-1.85, -6.9], dir: [0, .66, 1], splash: [[-2.1, 2.1], [2.2, -1.75]], wall: -11, in: [[-1, 9.4], [1.6, -8.6]] },
-    wide: { lake: [10.2, 3.7], my: [-5.15, .1], his: [5.15, -.4], sum: [-2.25, 1.75], board: [0, -4.9], dir: [0, .46, 1], splash: [[-2.35, 1.95], [2.35, 1.75]], wall: -9.5, in: [[-5.6, 6.6], [6.4, -6.2]] }
+    tall: { lake: [4.7, 6.6], my: [-.35, 4.0], his: [.5, -3.9], sum: [-2.5, -.6], board: [-1.85, -6.9, .75], dir: [0, .66, 1], splash: [[-2.35, 1.35], [2.2, -1.75]], wall: -11, in: [[-1, 9.4], [1.6, -8.6]] },
+    wide: { lake: [10.2, 3.7], my: [-5.15, .1], his: [5.15, -.4], sum: [-2.25, 1.75], board: [0, -4.9, .5], dir: [0, .46, 1], splash: [[-2.35, 1.95], [2.35, 1.75]], wall: -9.5, in: [[-5.6, 6.6], [6.4, -6.2]] }
   };
   function plank(b, x, y, z, w, d, i) { b.ball(x, y, z, w / 2, .1, d / 2, WOOD[i % 4], { sq: .35, d: 4, dents: 3, rough: .03, rot: [0, (b.R() - .5) * .07, (b.R() - .5) * .03] }); }
   function jetty(b, X, Z, side) {   // side -1: mine, the bench at the left end; 1: the rival's, mirrored
     for (var i = 0; i < 9; i++) plank(b, X - 2.36 + i * .59, .1, Z, .57, 1.9, i * 3 + (side > 0 ? 1 : 0));
     [-2.3, 0, 2.3].forEach(function (x) { [-.85, .85].forEach(function (z) { b.roll([[X + x, -.7, Z + z], [X + x + .02, 0, Z + z], [X + x - .02, z < 0 ? .5 : .2, Z + z]], .13, DARK); }); });
-    var bx = X + side * 1.15; b.roll([[bx - 1.25, .52, Z - .3], [bx, .5, Z - .3], [bx + 1.25, .52, Z - .3]], .17, side < 0 ? '#f6e6bd' : '#6b3a78', { n: 16, m: 9, flat: .75 }); b.roll([[bx - 1.25, .54, Z - .55], [bx, .52, Z - .57], [bx + 1.25, .54, Z - .55]], .15, side < 0 ? '#f6e6bd' : '#6b3a78', { n: 16, m: 9, flat: .75 });
-    [-1, 1].forEach(function (s) { b.roll([[bx + s, .15, Z - .4], [bx + s, .5, Z - .4]], .12, DARK); });
+    var col = side < 0 ? '#f6e6bd' : '#6b3a78', bx = X + side * 1.2, log = function (y, z, w, x) { b.roll([[x - w, y + .02, z], [x, y, z], [x + w, y + .02, z]], .17, col, { n: 16, m: 9, flat: .75 }); };   // two steps, three places on each
+    log(.86, Z - .5, 1.45, bx); log(.88, Z - .74, 1.45, bx); log(.4, Z + .36, 1.45, bx - side * .25); log(.42, Z + .13, 1.45, bx - side * .25);
+    [-1, 1].forEach(function (s) { b.roll([[bx + s * 1.15, .15, Z - .6], [bx + s * 1.15, .84, Z - .6]], .13, DARK); b.roll([[bx - side * .25 + s * 1.15, .1, Z + .26], [bx - side * .25 + s * 1.15, .38, Z + .26]], .13, DARK); });
   }
   function tree(b, x, z, k, kind) {
     b.roll([[x, -.1, z], [x + .04, .5 * k, z], [x, 1 * k, z]], [.17 * k, .12 * k], '#8a4f2a');
@@ -43,9 +44,9 @@ var RCS = (function (RC) { 'use strict';
     b.add(W, WI, ['#f3a66b', '#f0b27c'], .12); b.ball(tall ? 2.6 : 2.5, tall ? 5 : 2.75, P.wall + .3, .95, .95, .3, '#ffd95c', { d: 9 });
     (tall ? [[-2.6, 5.2], [3.8, 3.7]] : [[-8.5, 4.3], [-1.5, 4.9], [9, 4.2]]).forEach(function (c) { [[-.8, 0, .5], [0, .22, .7], [.8, 0, .55], [.2, -.15, .5]].forEach(function (p) { b.ball(c[0] + p[0], c[1] + p[1], P.wall + .4, p[2], p[2] * .75, .3, '#fff0dc', { d: 4, dents: 3 }); }); });
     // scoreboard: posts, slab, two side marks
-    var bx = P.board[0], bz = P.board[1]; [-1, 1].forEach(function (s) { b.roll([[bx + s * 1.1, 0, bz - .1], [bx + s * 1.1, 1, bz - .1], [bx + s * 1.08, 2.5, bz - .1]], .13, DARK); });
-    b.ball(bx, 1.75, bz, 1.5, .72, .16, '#33403f', { sq: .3, d: 9, dents: 6 }); b.roll([[bx - 1.5, 1, bz + .06], [bx, .98, bz + .1], [bx + 1.5, 1, bz + .06]], .1, '#d29a5c', { n: 14 }); b.roll([[bx - 1.5, 2.48, bz + .06], [bx, 2.52, bz + .1], [bx + 1.5, 2.48, bz + .06]], .1, '#d29a5c', { n: 14 });
-    b.ball(bx, 1.88, bz + .2, .07, .07, .05, '#fbeed0'); b.ball(bx, 1.58, bz + .2, .07, .07, .05, '#fbeed0'); b.ball(bx - 1.17, 1.75, bz + .17, .15, .15, .06, '#f6e6bd'); b.ball(bx + 1.17, 1.75, bz + .17, .15, .15, .06, '#8a4c9b');
+    var bx = P.board[0], bz = P.board[1], up = P.board[2]; [-1, 1].forEach(function (s) { b.roll([[bx + s * 1.1, 0, bz - .1], [bx + s * 1.1, 1, bz - .1], [bx + s * 1.08, 2.5 + up, bz - .1]], .13, DARK); });
+    b.ball(bx, 1.75 + up, bz, 1.5, .72, .16, '#33403f', { sq: .3, d: 9, dents: 6 }); b.roll([[bx - 1.5, 1 + up, bz + .06], [bx, .98 + up, bz + .1], [bx + 1.5, 1 + up, bz + .06]], .1, '#d29a5c', { n: 14 }); b.roll([[bx - 1.5, 2.48 + up, bz + .06], [bx, 2.52 + up, bz + .1], [bx + 1.5, 2.48 + up, bz + .06]], .1, '#d29a5c', { n: 14 });
+    b.ball(bx, 1.88 + up, bz + .2, .07, .07, .05, '#fbeed0'); b.ball(bx, 1.58 + up, bz + .2, .07, .07, .05, '#fbeed0'); b.ball(bx - 1.17, 1.75 + up, bz + .17, .15, .15, .06, '#f6e6bd'); b.ball(bx + 1.17, 1.75 + up, bz + .17, .15, .15, .06, '#8a4c9b');
     if (!tall) {   // what the modeller left lying in front: a wooden tool, spare clay
       b.roll([[-6.6, .3, 5.0], [-5.6, .33, 4.7], [-4.5, .3, 4.5]], [.09, .13], '#d9a566', { n: 14 }); b.ball(-6.75, .3, 5.05, .3, .05, .13, '#ecc48c', { rot: [0, .28, 0], d: 4 });
       [[5.0, 4.7, .34, '#d8321f'], [5.62, 4.95, .27, '#f7a90f'], [5.55, 4.4, .22, '#2fc3a4'], [-7.4, 4.5, .3, '#f7859c']].forEach(function (p) { b.ball(p[0], .2 + p[2] * .8, p[1], p[2], p[2] * .9, p[2], p[3], { d: 5, dents: 4 }); });
@@ -61,5 +62,13 @@ var RCS = (function (RC) { 'use strict';
   /* a crown of clay for the splash: three sizes are swapped, as a modeller would do */
   function crown(b, k) { var R = [], i, a, n = 11; for (i = 0; i < 14; i++) { a = i * .4488; R.push([Math.cos(a) * (.62 + k * .12), .04, Math.sin(a) * (.62 + k * .12)]); } b.roll(R, .15, '#8fcdf0', { closed: true, n: 30, m: 8 }); for (i = 0; i < n; i++) { a = i / n * 6.283; var h = (.5 + .3 * (i % 2)) * (.45 + k * .75), c = Math.cos(a), s = Math.sin(a), o = .6 + k * .1; b.roll([[c * o, 0, s * o], [c * (o + .16), h * .65, s * (o + .16)], [c * (o + .5), h, s * (o + .5)]], [.21, .1], i % 3 ? '#4397dd' : '#8fcdf0', { m: 7 }); if (k > .3) b.ball(c * (o + .66), h + .1 + k * .2 * (i % 3), s * (o + .66), .1, .12, .1, '#cbeafa', { d: 3 }); } return b; }
   function drips(b) { [[-.35, .75, .42], [.3, .95, .45], [.05, .5, .52], [-.15, 1.15, .46], [.42, .45, .35]].forEach(function (p) { b.ball(p[0], p[1], p[2], .07, .12, .06, '#6fb9ee', { d: 3 }); b.ball(p[0], p[1] + .13, p[2] - .01, .03, .07, .03, '#6fb9ee', { d: 2 }); }); [[-.4, .06, .3, .3], [.1, .05, .5, .38], [.5, .05, .25, .22]].forEach(function (p) { b.ball(p[0], p[1], p[2], p[3], .04, p[3] * .6, '#4397dd', { d: 4 }); }); return b; }
-  return { build: build, lights: lights, crown: crown, drips: drips, PLAN: PLAN };
+  /* the loose things of the knocks, made when a knock first needs them */
+  var LOOSE = {
+    toast: function (b) { b.ball(0, 0, 0, .34, .3, .06, '#8a4a1c', { sq: .5 }); b.ball(0, 0, .03, .27, .23, .06, '#e9b768', { sq: .5 }); },
+    tea: function (b) { b.roll([[0, 0, 0], [.17, .07, 0], [.34, -.2, .01], [.42, -.85, 0]], [.14, .2], ['#8a4517', '#b5662a'], { n: 14 }); b.ball(.2, .2, .02, .07, .08, .06, '#c47a35'); b.ball(.6, -.6, .06, .07, .09, .06, '#a55a22'); },
+    puddle: function (b) { b.ball(0, 0, 0, .8, .05, .5, ['#a55a22', '#c47a35'], { d: 6 }); b.ball(.7, 0, .3, .24, .04, .18, '#a55a22'); b.ball(-.6, 0, -.35, .2, .04, .16, '#c47a35'); },
+    lips: function (b) { b.roll([[-.2, .05, 0], [-.08, .13, .02], [0, .08, .03], [.08, .13, .02], [.2, .05, 0]], .065, '#e8455f', { n: 14 }); b.roll([[-.2, .03, 0], [0, -.1, .03], [.2, .03, 0]], .07, '#c92f4c', { n: 12 }); },
+    plunger: function (b) { b.ball(-.1, 0, 0, .19, .27, .27, '#c22f2a', { sq: .8 }); b.roll([[-.25, 0, 0], [-.6, .02, 0], [-1, 0, 0]], .055, '#a8692f'); }
+  };
+  return { LOOSE: LOOSE, build: build, lights: lights, crown: crown, drips: drips, PLAN: PLAN };
 })(RC);
