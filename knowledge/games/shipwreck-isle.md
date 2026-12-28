@@ -10,6 +10,7 @@ Wash up on a storm island and plan each day together: build, explore, hunt, inve
 3D island. Why: from the shelf text.
 
 ## What the owner said
+- 10:15 (date not written, archive handoff): "unplayable, does not feel like a game, a spreadsheet".
 - 19 Dec: "does not look like the board game its very boring there is no strategy".
 - 22 Dec: "gamers are confused what they can do and what they cant".
 

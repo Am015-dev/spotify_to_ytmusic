@@ -7,7 +7,7 @@ State (28 Dec): in work, not on the shelf.
 A co-op trick-taking game with jobs and one signal each. It is parked because it is too close to Lantern Dive. Kind: co-op trick taking.
 
 ## Look
-not known. Why: parked.
+Not known. Why: the game is parked.
 
 ## What the owner said
 - 22 Dec: "is it not exactly the same as Lantern Dive?"

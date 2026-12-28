@@ -1,7 +1,7 @@
 # Rumpus Cup
 
 Play: [Rumpus Cup](../../games/rumpus-cup/index.html)
-State (28 Dec): live, v1; oldest news note 2026-12-28 (first day live not known).
+State (28 Dec): live, v2; oldest news note 2026-12-28 (first day live not known).
 
 ## What it is
 Eight odd teams knock each other into a lake; you take new figures, keep the bench short and watch the match. Seven rounds and a final, alone or as a journey of twelve stops. Kind: auto-battle deck building.

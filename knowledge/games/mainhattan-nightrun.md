@@ -1,7 +1,7 @@
 # Mainhattan Nightrun
 
 Play: [Mainhattan Nightrun](../../games/mainhattan-nightrun/index.html)
-State (28 Dec): live, v1; oldest news note 2026-10-08 (first day live not known).
+State (28 Dec): live, v3; oldest news note 2026-10-08 (first day live not known).
 
 ## What it is
 You fly a courier over a neon Frankfurt in 2099, firing on the beat, with story, endless loops and a garage. It also has street stages on foot. Kind: neon arcade shooter, flight and on foot.

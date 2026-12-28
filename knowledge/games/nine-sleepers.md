@@ -23,9 +23,9 @@ Co-op table of cards and sleepers. Why: look history not known.
 - Content (COMPLETE.md, 28 Dec): complete
 
 ## Where to start reading
-- Folder `games-src/eternal-decks/`.
+- The source folder has a short internal name: the folder that builds `games/eternal-decks/` (list with `games-src/scripts/find.sh --maps`).
 - Read: laws.json, src/, proof/; 3 test files (*test.js).
-- Code map: `games-src/scripts/find.sh --maps`. Content count: `games-src/coverage/eternal-decks.md`.
+- Code map: `games-src/scripts/find.sh --maps`.
 
 ## Finding for other games
 Lessons rejected twice: try a staged first game before writing more lesson text.

@@ -11,7 +11,7 @@ City of wonders. Why: look history not known.
 
 ## What the owner said
 - 22 Dec: "one step actions make the user annoyed".
-- 14 Nov: yes, went live.
+- 14 Nov: yes, went live. 20 Nov: again "unplayable and not fun".
 
 ## What works
 - All four laws kept; two rule questions are our choice.
