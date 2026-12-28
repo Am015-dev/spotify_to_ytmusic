@@ -12,6 +12,9 @@ Owner notes > `git fetch origin alex/brave-carson-rbpmlk` (this branch by name, 
 for localhost > play one game by hand (gate F, rule book open) > start what is next > record it in the playbook, chapter 7 > plan the next check.
 A worker that asks or hangs is replaced (6.11). Builds and tests: several at once, each about a minute.
 
+## Working through the night (from the owner's Reddit thread, 28 Dec; ../knowledge/autonomous.md)
+Open jobs: `orch/QUEUE.md`, updated at each start and end of a job. Questions: numbered in HANDOFF.md with a recommendation; build that behind a flag and go on. Every brief ends: "last act: one message of 5 lines to the session that started you". A turn does not end with ready rows and free places without a reason in the row.
+
 ## Workers
 The owner's number is cap and target (now 50, playbook 6.8), one game and one deliverable each, model by difficulty, brief = playbook chapter 6 + the faults of this game seen by hand, with rule numbers.
 Before sending: no order in it may protect something of ours against a published rule (3.5c), and it says what to do when a gate is red (6.11).

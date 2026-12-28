@@ -30,3 +30,13 @@ The owner's Reddit thread stays closed to us (Reddit admits only approved keys).
 - **The list is locked.** Users report helpers that changed the acceptance list, and a broken test set that stayed green for three weeks. The builder never edits `done.json` or the checks; the judge first breaks one thing on purpose and must see the check go red.
 - **Checking is the narrow place, not building.** More builders than one can look at is waste. Look and feel: one builder and one judge a game.
 - **Repeated polishing can make code worse** (one user's report): two rounds without gain, change the idea.
+
+## The owner's thread (pasted 28 Dec, about 90 comments, all their own claims)
+| What they do | Who reports the most with it | We |
+|---|---|---|
+| A work list, and a stop hook that refuses to end while items are open; a second helper must approve | almost 3 days, before that never over 90 minutes; without the approver "shoddy work" | list yes (`games-src/orch/QUEUE.md`), judge yes, hook no: with many ready rows it would fire at every short answer |
+| Decide everything first: one answered 120 questions, then it ran for days | 24 to 36 hours, 7 days | one picture and one plan before the build |
+| One manager session looks after the others by the clock and answers small questions | whole nights | hourly check, waits for his yes |
+| Park questions, numbered, with a recommendation, build that and go on | most repeated idea; one agrees with about 70 % of the choices | numbered list in HANDOFF.md |
+| Short fresh helpers instead of one long session, state in files | several | already so |
+Warnings: style in games is where it "gets lazy"; hours alone make slop; limits of use stop long runs. Not taken: switching off all permission checks.
