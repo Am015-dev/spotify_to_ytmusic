@@ -1,5 +1,5 @@
 # Rumpus Cup: are the rules right? (28 Dec, independent check)
-**Answer: no wrong rule found in `engine.js` or `content/`; nothing had to be repaired. Three points are not settled by the book. Six sentences in `src/` are wrong or loose (list below).**
+**Answer: no wrong rule found in `engine.js` or `content/`; nothing had to be repaired. Point 1 below was changed later that day; two points are not settled by the book. Six sentences in `src/` are wrong or loose (list below).**
 Sources, all public: the publisher's English rule book (4th version, 4 pages) and German one (12th version), the publisher's sheet with the play example (pictures I to VII), and its later optional draw rule. Two public card lists by players (Japanese) for the card texts. No publisher's question page was found; the big public forum refuses automatic reading, so the lines marked RULING in `rules-notes.md` could not be read at their source.
 How checked: (a) line by line; (b) the book's play example is now three tests in `rules-test.js` (138 ok, 0 failed); (c) `referee.js` here works out every sum, place, order, fan and winner again from the book: 160 cups, 2859 matches, 41257 sums, 0 differences; (d) two cups by touch at 402x670 (8 decks; alone), the strip, benches and results read against the book.
 
@@ -25,7 +25,7 @@ How checked: (a) line by line; (b) the book's play example is now three tests in
 | No keyword: at once, as far as possible; its bonus stays on the raft | p4 | same | right |
 | While attacking / on the raft / from the bench, copies add up | p4 | same | right |
 | Knocked-off effect before the bench and before "takes the raft" | p4, ex. III | same | right |
-| "Takes the raft" (2 or 3 fans) when the loser's bench overflows | p4 "as soon as" the flag lies there; ex. IV | bench first, so no fans | **not confirmed**, see 1 |
+| "Takes the raft" (2 or 3 fans) when the loser's bench overflows | p4 "as soon as" the flag lies there; ex. IV | same since 28 Dec evening (before: bench first, no fans) | right, see 1 |
 | Home pile: no limit, open; all cards come back | p3, p4 | same | right |
 | Cards gained in a match stay in the deck | silent | they stay | not confirmed by the book |
 | Trophy fans hidden (open with 2) | p3, p4 | same | right |
@@ -41,7 +41,7 @@ How checked: (a) line by line; (b) the book's play example is now three tests in
 | High Tide, Full Moon, Barnacle, Wake, Gull, Warm Current, Flotsam, Message Bottle; Stick, Plank, Beam (strength) | none found | photo of an earlier worker | **not confirmed** |
 
 **Open points, engine left as it is**
-1. The book's words and picture IV point to: fans first, bench after. Our notes name a designer's answer for the opposite order; I could not find it. It matters in 29 of 2610 matches (about once in three cups, whole table of eight). To change it: move `got` before `splash` in `STEP.check` and turn the test "bench too full".
+1. **Settled, 28 Dec evening: the engine now follows the book, fans first.** What stood here: the book's words and picture IV point to: fans first, bench after. Our notes name a designer's answer for the opposite order; I could not find it. It matters in 29 of 2610 matches (about once in three cups, whole table of eight). To change it: move `got` before `splash` in `STEP.check` and turn the test "bench too full".
 2. The programmer of the licensed online version answers (seen only as a search quote): a card that Mirage gives to the stand-in has no effect at all. Ours lets effects without a choice work. Not the publisher, so not changed.
 3. Radio and Clock: "put one" (list 1) or "you may" (list 2). Ours: you must, if you can.
 

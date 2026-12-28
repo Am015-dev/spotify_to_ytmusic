@@ -2,7 +2,7 @@
 //   STREETPLACE.build(s, o) -> {box: Float32Array (20 a box), n, lamps: [{x,y,z,c,p}], cars, words}     s = road units in a metre, o = {places, bars, goal, len} in road units
 // From front to back: gutter, paving where one plays (z 2.1 .. -2.1), kerb, two lanes of cars, kerb, pavement, houses (z -13) with side streets between them that run away from the camera.
 // a box: x y z kind | sx sy sz seed | r g b glow | p0 p1 p2 p3 | turn(y) tilt(x) rough metal
-// kinds: 0 plain, 1 wall (p0 0 plaster 1 brick 2 tile 3 concrete), 2 window (p0 share lit, p1 1 = shop), 3 sign (p0 word, p1 upright, p2 letters, p3 1 = bright box 0 = bright letters), 4 lamp, 5 roller door, 6 cloth (p0-2 second colour), 7 screen, 8 planks, 9 painted metal, 10 goods, 11 far house (p0 share lit)
+// kinds: 0 plain, 1 wall (p0 0 plaster 1 brick 2 tile 3 concrete), 2 window (p0 share lit, p1 1 = shop), 3 sign (p0 word, p1 upright, p2 letters, p3 1 = bright box 0 = bright letters), 4 lamp, 5 roller door, 6 cloth (p0-2 second colour), 7 screen, 8 planks, 9 painted metal, 10 goods, 11 far house (p0 share lit), 12 poster (p0 word, p2 letters)
 (function(){
 const HW=-13,FP=-9.6,BK=-2.9,FK=2.9,LANE=2.1;
 const WORDS=['SHOPS','GARAGE','BUILDING SITE','FOOD MARKET','CROSSING','STATION','NUDELN','KAFFEE','APOTHEKE','HOTEL','RADIO','KINO','BLUMEN','SCHUHE','REIFEN','PFAND','SUPPE','FISCH','OBST','TICKETS','24H','BAR','FOTO','UHREN','OIL','TAXI','GLEIS 4','OPEN','MODE','MUSIK','BROT','TEE'];
@@ -71,6 +71,8 @@ function build(s,o){let sd=77;const r=()=>{sd=(Math.imul(sd,1664525)+1013904223)
   for(let x=x0+2.2;x<x1-1;x+=8.4)if(Math.abs(x-gx)>gw/2-.4)lampPost(x,FP-.45,i===5?VIO.map((v,k)=>v*.4+WHT[k]*.7):WHT);
   const near=x=>Math.abs(x-gx)<gw/2+.7;for(let k=0;k<4;k++){const x=x0+1+r()*(x1-x0-2);if(near(x)||i===3)continue;const q=(k+i)%4;if(q===0)bin(x,HW+1.3);else if(q===1){b(x,0,HW+.7,9,1.0,1.9,.8,[.10,.16,.24],0,undefined,[0,0,.35,.4]);b(x-.1,.75,HW+1.105,2,.62,1.0,.02,[1,1,1],0,[1,1],[0,0,.1,0]);b(x,1.72,HW+1.11,4,.86,.10,.03,HUE[i],4);lamp(x,1.2,HW+1.9,HUE[i],4);}else if(q===2){for(let n=0;n<3;n++)b(x+(n%2)*.62-.2,n>1?.55:0,HW+1.0,8,.6,.54,.55,[.36,.24,.13],0,undefined,[R(-.2,.2),0,.7,0]);}else{b(x,0,HW+.6,1,1.5,.42,.45,[.3,.3,.3],0,[3]);}}
  });
+ // posters: beside the shop doors and on the hoarding of the site
+ for(let x=1;x<L+6;x+=2.9){if(r()<.45||G.some(g=>Math.abs(x-g[0])<g[1]/2+.5))continue;const w=6+Math.floor(r()*26);for(let k=0;k<1+(r()<.5);k++)b(x+k*.66,.62+.12*r(),HW+.235,12,.60,.86,.02,[1,1,1],0,[w,0,WORDS[w].length],[0,0,.5,0]);}
  b(L+44,0,HW-6,11,36,24,12,WALLS[0].slice(0,3),0,[.4,2]);
  // kerbs of granite, one stone a metre; a gutter with drains in front
  for(let x=-22;x<L+34;x+=1.2){const c=.13+.05*r();for(const[z,h]of[[BK-.15,.15],[FP-.15,.15],[FK+.15,.15]])b(x+.6,-.14,z,1,1.19,h,.30,[c,c,c*1.02],0,[3],[0,0,.45,0]);}
@@ -98,7 +100,7 @@ function car(k){const o=[],van=k===2,pr=van?[[-2.36,.40,.98,1.98,.82],[-2.32,.32
  for(const[g,s]of[[R[0],-1],[R[R.length-1],1]])for(let i=1;i<n-1;i++)for(const q of[g[0],g[i],g[i+1]])V(q,[s,0,0],i<4||i>9?6:0);
  const B=(x,y,z,a,b,c,m)=>{for(const[N,u,v]of[[[1,0,0],[0,1,0],[0,0,1]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[0,0,1],[1,0,0]],[[0,-1,0],[1,0,0],[0,0,1]],[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[0,1,0],[1,0,0]]])for(const[i,j]of[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]])V([x+a*(N[0]+u[0]*i+v[0]*j),y+b*(N[1]+u[1]*i+v[1]*j),z+c*(N[2]+u[2]*i+v[2]*j)],N,m);};
  const wx=van?[-1.45,1.5]:[-1.38,1.40];for(const x of wx)for(const s of[-1,1]){const r=.335,z=s*.80,m=14;for(let i=0;i<m;i++){const a=i/m*2*Math.PI,b=(i+1)/m*2*Math.PI,p=(t,q,z)=>[x+Math.cos(t)*q,.335+Math.sin(t)*q,z];const z1=z+s*.11,z0=z-s*.12;for(const[q,N]of[[p(a,r,z0),a],[p(b,r,z0),b],[p(b,r,z1),b],[p(a,r,z0),a],[p(b,r,z1),b],[p(a,r,z1),a]])V(q,[Math.cos(N),Math.sin(N),0],2);for(const q of[p(a,r,z1),p(b,r,z1),[x,.335,z1]])V(q,[0,0,s],2);for(const q of[p(a,.20,z1+s*.012),p(b,.20,z1+s*.012),[x,.335,z1+s*.03]])V(q,[0,0,s],7);}}
- const xe=van?2.27:2.17,xb=van?2.33:2.25;for(const s of[-1,1]){B(xe,van?.72:.66,s*.56,.06,.075,.18,4);B(-xb,van?.95:.76,s*.60,.03,van?.18:.06,.15,3);B(.95,1.03,s*.99,.07,.06,.08,6);for(const x of van?[]:[-.75,.10])B(x,.80,s*.925,.09,.014,.012,7);B(0,.40,s*.90,1.0,.035,.02,6);}B(xb-.02,.42,0,.05,.07,.62,6);B(-xb,.46,0,.04,.08,.62,6);if(k===1)B(-.15,1.56,0,.12,.085,.32,5);
+ const xe=van?2.27:2.17,xb=van?2.33:2.25;for(const s of[-1,1]){B(xe,van?.72:.66,s*.56,.06,.075,.18,4);B(-xb,van?.95:.76,s*.60,.03,van?.18:.06,.15,3);B(.95,1.03,s*.99,.07,.06,.08,6);for(const x of van?[]:[-.75,.10])B(x,.80,s*.925,.09,.014,.012,7);B(0,.40,s*.90,1.0,.035,.02,6);}{const w=van?.86:.83;for(const s of[-1,1]){const e=s*(xb+.02);B(e,.47,0,.085,.085,w,6);B(e+s*.07,.50,0,.022,.022,w*.97,7);B(e-s*.10,.33,0,.05,.07,w*.92,6);}}if(k===1)B(-.15,1.56,0,.12,.085,.32,5);
  return new Float32Array(o);}
 window.STREETPLACE={build,car,WORDS,HW,FP,BK,FK,LANE};
 })();
