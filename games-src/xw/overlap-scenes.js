@@ -1,4 +1,4 @@
-// Scenes for scripts/overlap-check.js: every phase of a battle, the 7 lessons, the first game, 2, 4 and 6 ships, every panel. The 3D picture is not drawn, so a scene takes about half a minute.
+// Scenes for scripts/overlap-check.js: every phase of a battle, the 7 lessons, the first game, 2, 4 and 6 ships, every panel. The 3D picture is not drawn (DRAW=1 draws it, for pictures), so a scene takes about half a minute.
 const AT = `(()=>{const l=GXST.state(),les=l&&l.open?'lesson '+l.phase+(l.hint?' hint':''):'',W=BF.wave;if(typeof G==='undefined'||!G)return les||'title';if(G.winner&&!W&&!les)return window.OVend=(window.OVend||0)+1,OVend>3?'end!':'end';
  const k=W?(W.R?'hit':W.path?'move':'step'):UI.hold?'hit':BF.sel?'dial':G.phase+(document.querySelector('#bfagain:not([hidden])')?' again':'');return [les,k].filter(Boolean).join(' ')})()`;
 // the next step of a battle: whatever waits is touched
@@ -12,7 +12,7 @@ module.exports = {
   async boot(p, scene) {
     await p.waitForFunction(() => window.GXST && GXST.state() && typeof G !== 'undefined' && typeof V3 !== 'undefined' && window.GXH, null, { timeout: 30000 });
     await p.waitForFunction(() => V3.on && V3.r, null, { timeout: 15000 }).catch(() => { });
-    await p.evaluate(() => { if (V3.r) V3.r.render = () => { }; }); await p.waitForTimeout(500);
+    if (!process.env.DRAW) await p.evaluate(() => { if (V3.r) V3.r.render = () => { }; }); await p.waitForTimeout(500);
   },
   scenes: [
     ...['aim', 'range', 'focus', 'evade', 'stress', 'lock', 'edge'].map(id => ({ name: 'lesson-' + id, query: '?look=film&lesson=' + id, start: '0', at: AT, act: ACT, steps: 24, ms: 26000, each: 1,

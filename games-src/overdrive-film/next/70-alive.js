@@ -42,9 +42,11 @@ if (new URLSearchParams(location.search).get('alive') !== '0') {
     if (w === 1) return c.alT && r < 7 ? c.alT : c.alTn ? c.alLs : 0;
     if (w === 2) return c.alL > 0 ? c.alLs : c.alT && r < 48 ? (r > 22 ? -c.alT : c.alT) : c.alQ ? (c.j & 1 ? 1 : -1) : lane;
     return c.alT && r < 14 ? c.alT : c.alTn ? c.alLs : lane; };
+  /* 80-near.js moves the body of a darting car to the side: its lamps go with it */
+  const aside = c => FILM.near && c.neT > FILM.near.t - .1 ? [c.neX || 0, c.neZ || 0] : [0, 0];
   function blink(im, dt) { let n = 0; const on = (CV.t * 3 | 0) % 2 === 0, slow = (CV.t * 2.2 | 0) % 2;
-    for (const c of HUB.cars) { if (c.CViT > 0) c.CViT -= dt; if (!on || !c.CVn || gone(c) || n >= 158) continue; const s = blinks(c); if (!s) continue;
-      for (const f of [2.7, -2.7]) { M4.makeTranslation(c.x + c.CVhz * s * 1.55 + c.CVhx * f, c.y + 1.1, c.z - c.CVhx * s * 1.55 + c.CVhz * f); im.setMatrixAt(n++, M4); } }
+    for (const c of HUB.cars) { if (c.CViT > 0) c.CViT -= dt; if (!on || !c.CVn || gone(c) || n >= 158) continue; const s = blinks(c); if (!s) continue; const o = aside(c);
+      for (const f of [2.7, -2.7]) { M4.makeTranslation(c.x + o[0] + c.CVhz * s * 1.55 + c.CVhx * f, c.y + 1.1, c.z + o[1] - c.CVhx * s * 1.55 + c.CVhz * f); im.setMatrixAt(n++, M4); } }
     if (L3_ON && slow) for (const c of HUB.cars) { if (!c.pk || c.dead > 0 || (c.j * 5 + c.k) % 3 || n >= 156 || Math.abs(c.x - RO.x) > 150 || Math.abs(c.z - RO.z) > 150) continue; const A = HUB.nodes[c.a], B = HUB.nodes[c.b]; if (!A || !B) continue; const L = Math.hypot(B.x - A.x, B.z - A.z) || 1, hx = (B.x - A.x) / L, hz = (B.z - A.z) / L;
       for (const s of [1, -1]) for (const f of [2.6, -2.6]) { M4.makeTranslation(c.x + hz * s * 1.1 + hx * f, (c.y || 0) + 1.1, c.z - hx * s * 1.1 + hz * f); im.setMatrixAt(n++, M4); } }
     im.count = n; im.instanceMatrix.needsUpdate = true; }
@@ -53,7 +55,7 @@ if (new URLSearchParams(location.search).get('alive') !== '0') {
   const LN = 240, lamps = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, fog: false }), LN), RED = new THREE.Color(3.4, .12, .06), WHITE = new THREE.Color(4, 3.8, 3); lamps.name = 'alive_lamps'; lamps.frustumCulled = false; lamps.count = 0; lamps.setColorAt(0, RED);
   function lampStep(dt) { let n = 0; for (const c of HUB.cars) { const v = c.cv || 0, a = dt > 0 ? ((c.alP ?? v) - v) / dt : 0; c.alP = v; if (gone(c) || !c.CVn) { c.alB = 0; continue; } c.alB = a > 1.1 || v < .3 ? .4 : Math.max(0, (c.alB || 0) - dt);
       const fl = c.alF > AL.t && ((c.alF - AL.t) * 7 | 0) % 2 === 0; if (!(c.alB > 0) && !fl || n > LN - 4) continue; const hx = c.hdx || c.CVhx, hz = c.hdz || c.CVhz, k = clamp((Math.hypot(c.x - camera.position.x, c.z - camera.position.z) - 30) / 55, 0, 2.6); QQ.setFromAxisAngle(UP, Math.atan2(hx, hz));
-      const put = (f, s, col) => { M4.compose(P3.set(c.x + hx * f + hz * s, (c.y || 0) + 1.02, c.z + hz * f - hx * s), QQ, S3.set(.42 + .3 * k, .2 + .26 * k, .14)); lamps.setMatrixAt(n, M4); lamps.setColorAt(n++, col); };
+      const o = aside(c), put = (f, s, col) => { M4.compose(P3.set(c.x + o[0] + hx * f + hz * s, (c.y || 0) + 1.02, c.z + o[1] + hz * f - hx * s), QQ, S3.set(.42 + .3 * k, .2 + .26 * k, .14)); lamps.setMatrixAt(n, M4); lamps.setColorAt(n++, col); };
       if (c.alB > 0) { put(-2.72, .72, RED); put(-2.72, -.72, RED); } if (fl) { put(2.72, .72, WHITE); put(2.72, -.72, WHITE); } }
     lamps.count = n; lamps.instanceMatrix.needsUpdate = true; lamps.instanceColor.needsUpdate = true; }
 
