@@ -39,3 +39,8 @@
  #card.quiz{width:660px;padding:8px 12px 9px}.quiz .qh{margin-bottom:5px}.quiz .qh .btn{min-height:30px}.qs .btn{flex-direction:row;gap:8px;font-size:17px;min-height:46px}.quiz .cost{min-height:0;font-size:17px}.met{font-size:19px;text-align:left;margin-bottom:16px}
 }
 @media(min-width:1600px) and (min-height:900px){.play #stage{grid-area:3/2;align-self:start;margin-top:44px}}
+/* the lesson's words keep one height, so the notebook's rows do not jump under the finger, and all rows still fit */
+@media(min-width:1000px){.nn{min-height:116px}#book:has(.nn) .nr{flex-basis:20px;min-height:0}}
+@media(min-width:1000px) and (max-height:899px){#book:has(.nn) .np .sg{width:18px;height:18px}#book:has(.nn) .np{font-size:15px}#book:has(.nn) .nc i{width:13px;height:13px}#book:has(.nn) .nc.out i{width:16px;height:16px}#book:has(.nn) .cp1 b{font-size:11px}}
+/* phone, the end: the verdict line stays above the lifted wood */
+@media(max-width:999px){body.over.play #line{position:relative;z-index:3;background:var(--oak)}}

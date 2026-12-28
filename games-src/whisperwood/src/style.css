@@ -32,7 +32,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;margin:0;line-height:1
 .play .hx{cursor:pointer}
 .hx.can{stroke:rgba(255,248,220,.34);stroke-width:1.2}
 .hx.lit{fill:rgba(255,236,150,.1);stroke:#ffe07a;stroke-width:2.6}
-.hx.ring{stroke:#fff;stroke-width:3;stroke-dasharray:7 4}
+.hx.ring{stroke:#ffd23f;stroke-width:3;stroke-dasharray:7 4}
 .hx.sel{fill:transparent;stroke:#fff;stroke-width:4;stroke-dasharray:none;filter:drop-shadow(0 0 3px rgba(40,20,0,.9))}
 .hx:focus-visible{stroke:#fff3b0;stroke-width:4}
 @media(hover:hover){.play .hx:hover{stroke:#fff6d6;stroke-width:2.6}.play .hx.sel:hover{stroke-width:4}}
@@ -174,3 +174,5 @@ body.bookopen #whole{display:none}
 }
 @media(max-width:999px) and (max-height:700px){.play #app{grid-template-rows:46px minmax(0,1fr) 84vw 150px}#line{font-size:17px}.tl{font-size:17px}.tb{gap:7px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.hx.pulse{animation:none;stroke:#fff;stroke-width:6}}
+@media(min-width:1000px){.tb .btn small{font-size:16px}#gxBoxes .bpin,#gxBoxes .bpt em{font-size:16px}}
+@media(max-width:999px){#card.pop{z-index:7}}

@@ -1,6 +1,6 @@
 {
  "slug": "whisperwood",
- "commit": "16c24a14",
+ "commit": "512199b8",
  "eye": {
   "laptop": {
    "touches": 35,
@@ -13,8 +13,8 @@
   "phone": {
    "touches": 35,
    "median": 146,
-   "far": 2,
-   "worst": 393,
+   "far": 0,
+   "worst": 350,
    "jumps": 52,
    "scrolled": 0
   }
@@ -22,7 +22,9 @@
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 0
+  "silent": 0,
+  "right": 10,
+  "who": "a fresh helper that saw only the ten new pictures (28 Dec); in picture 9 it named the right move but said it was unsure whose turn it was"
  },
  "emptyTouch": 28.6,
  "random": {

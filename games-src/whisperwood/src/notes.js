@@ -10,7 +10,7 @@ function draw(x) { if (x) X = x; if (!X) return; X.neg = side; var b = $('#book'
   b.classList.toggle('deep', G.deep); b.classList.toggle('many', X.others.length > 2); b.classList.toggle('open', open || wide());
   var row = function (id) { return (X.fit && X.fit.has(id) ? ' fit' : '') + (mineOf(id) != null ? ' mine' : ''); };
   if (wide()) {
-    h = '<h2>My notebook</h2>' + (G.deep ? '<div class="n01"><button type="button" data-neg="0" aria-pressed="' + !X.neg + '">The clue is</button><button type="button" data-neg="1" aria-pressed="' + !!X.neg + '">The clue is not</button></div>' : '') + '<div class="nh"><span>' + (X.fit ? 'Yellow: true there' : 'Tap to cross out') + '</span>' + X.others.map(function (v) { return '<span class="nk" title="' + S.name(G.voices[v].seat) + '">' + S.badge(X.skin(v)) + '</span>'; }).join('') + '</div><div class="nl">';
+    h = '<h2>My notebook</h2>' + (G.deep ? '<div class="n01"><button type="button" data-neg="0" aria-pressed="' + !X.neg + '">The clue is</button><button type="button" data-neg="1" aria-pressed="' + !!X.neg + '">The clue is not</button></div>' : '') + '<div class="nh"><span>' + (X.fit ? 'Yellow: true on this hex' : 'Tap to cross out') + '</span>' + X.others.map(function (v) { return '<span class="nk" title="' + S.name(G.voices[v].seat) + '">' + S.badge(X.skin(v)) + '</span>'; }).join('') + '</div><div class="nl">';
     list.forEach(function (id) { var cid = X.neg && G.deep ? '!' + id : id; h += '<div class="nr' + row(cid) + '"><span class="np">' + S.cluePic(cid) + '<span>' + S.clueShort(id) + '</span></span>' + (mineOf(cid) != null ? '<em>yours</em>' : X.others.map(function (v) { return cell(v, cid); }).join('')) + '</div>'; });
     h += '</div>';
   } else {
