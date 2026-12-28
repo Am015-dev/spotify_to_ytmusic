@@ -1,17 +1,18 @@
-# HANDOFF 28 Dec, 18:30 UTC (newest first)
-## 28 Dec, 18:30 UTC (read first)
-- **Nightrun on foot** (owner: "unplayable"): plan and strangers' test in `nightrun/STREET-PLAN.md`; workers WORLD, PEOPLE, WAY since 18:28, all behind `?street=new`, only "zeil". Then: look, test page `nightrun-new`, owner's yes, publish, other streets.
-- **Overdrive test page**: car, full picture size, speed line in the box; the owner has not answered yet (laptop now on its NVIDIA card). Worker cuts the start time (`overdrive-film/next/proof/start-REPORT.md`). After merging run `next/drive-check.cjs`. Live game unchanged; publish with `next/publish.py --write`.
-- **Hoardbreakers**: live with calm phone, 60 pictures a second at rest with a mouse. **Nebula** test page: smaller ships, dark corners, loosened battery brake (`perf/perfhud.js`), roll out to all games in one build after his yes.
-- **Redline night look**: worker, `redline-rally/proof/film-game/REPORT.md`; shelf label fixed.
-- **Knowledge**: pages 15 (rules met), 16 (directing), 17 (twelve passes with values). Export: `scripts/export-playbook.py`, sent to the owner 18:28. YouTube refuses the server: no tricks, he sends files.
-- Open from the audit: Overdrive long shadows, Hoardbreakers light through paper.
+# HANDOFF 28 Dec, 21:38 UTC (newest first)
+## 28 Dec, 21:38 UTC (read first)
+- **Owner tests in the local app**: `python3 -u games-src/scripts/devserve.py --port 8810` in the background; start page = `TEST_NOW` in that file (only links photographed by the coordinator). Bug notes land in `games-src/.reports/` (Monitor on its log for REPORT). Every note goes to a worker at once.
+- **Pages** are renewed with `games-src/orch/pages/renew-*.py` (nr Nightrun, od Overdrive, red Redline, neb Nebula); tables build their own test page. Nightrun link needs `&film=0`, else a slow machine falls back to the old street.
+- **Recipe for every 3D job**: `knowledge/3d-look/18-code-only.md` (the example's own source open beside ours; camera, size, outline, light before surface). Tonight's jumps came from it: Nightrun flight and ships, Redline near camera, Nebula Ember.
+- **Running**: Nightrun flight hits (owner's note 21:34), Nightrun on foot round 2, Overdrive last faults (then `next/publish.py --write` if it says yes), Redline near, tables Rumpus, Pancake, Dome, Crumb. Job list `orch/QUEUE.md`.
+- **Nothing of tonight's looks is live**: test pages only.
+- Example code is read as text, never compiled or run here (refused 20:44).
 
-## Questions for the owner (numbered, he answers "1 yes, 3 no"; recommendation first; nobody waits for them)
-1. Overdrive test page on the NVIDIA laptop: sharp and smooth now? What does the "speed:" line say? (recommend: publish if yes)
-2. Nebula test page: runs better? (recommend: loosened battery brake into all games)
-3. Hourly check by schedule while jobs are open, off when the list is empty? (recommend: yes, trial of 2 hours)
-Open jobs: `orch/QUEUE.md`.
+## Questions for the owner (numbered; recommendation first; nobody waits for them)
+1. Player reports from the public games: private form or public GitHub issues? (recommend: private form, needs an account of the owner)
+2. Nebula: is Ember from plates good, then the enemy ships? (recommend: yes)
+3. Overdrive on the laptop now: how many pictures a second (goes along with each bug note)?
+4. Nebula's loosened battery brake into all games? (recommend: yes)
+5. Does leaving Nightrun still freeze the machine?
 
 ## 28 Dec, 16:00 UTC
 - Overdrive, owner's missing car: cause found (car built before its own brick file was there), fix `overdrive-film/next/97-carload.js`, on the test page; waits for the owner's look. Not in the test page: 65-cull, 75-hours. Live game unchanged. `50-cars.js` still keeps cars plain on phones: that was the wrong cause, can go back on after his yes.
