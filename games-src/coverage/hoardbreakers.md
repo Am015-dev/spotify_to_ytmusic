@@ -299,4 +299,4 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| The whole box: heroes, monsters, villains, tiles, cards and adventures | 9 | 0 | missing: adventures counted; see content/todo.md and BOXES.md; not started | LIST |
+| The whole box: heroes, monsters, villains, tiles, cards and adventures | 9 | 0 | missing: adventures counted; 87 of 150 cards found (28 Dec), too few to build: content/box-g.json, content/todo.md | LIST |
