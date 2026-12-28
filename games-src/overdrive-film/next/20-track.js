@@ -36,9 +36,10 @@ function plastic(night) { let m = new THREE.MeshStandardMaterial({ color: 0xffff
         transformed.y+=move*uAmp*max(0.,sin(uTk*(4.+ph*3.)+ph*6.28))*(.07+.24*near);}
       #endif`);
     /* brick joints: courses 1.2 m high, bricks 3 m long, every second course shifted; they fade before they shimmer */
-    if (!FILM.mat) sh.fragmentShader = 'varying vec3 vTkP;varying vec3 vTkN;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    sh.fragmentShader = 'varying vec3 vTkP;varying vec3 vTkN;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       {vec3 n=abs(vTkN);vec2 q=n.y>.6?vTkP.xz/vec2(3.):vec2((n.x>n.z?vTkP.z:vTkP.x)/3.,vTkP.y/1.2);if(n.y<=.6)q.x+=.5*mod(floor(q.y+.001),2.);vec2 w=fwidth(q),f=abs(fract(q+.5)-.5);vec2 l=(1.-smoothstep(vec2(.014)+w*.4,vec2(.03)+w*1.3,f))*(1.-smoothstep(.12,.4,w));
-      float id=fract(sin(dot(floor(q),vec2(12.9,78.2)))*437.5);diffuseColor.rgb*=(1.-.34*max(l.x,l.y))*(.965+.07*id*(1.-smoothstep(.12,.5,max(w.x,w.y))));}`); };
+      float id=fract(sin(dot(floor(q),vec2(12.9,78.2)))*437.5);diffuseColor.rgb*=(1.-.34*max(l.x,l.y))*(.965+.07*id*(1.-smoothstep(.12,.5,max(w.x,w.y))));
+      ${FILM.mat ? 'vec2 e=fract(q);float v=1.-smoothstep(.1,.35,max(w.x,w.y));fmLaid=vec3((id-.5)*v,(smoothstep(.95,1.,e.x)-smoothstep(.05,0.,e.x))*.4*v,n.y>.6?0.:(smoothstep(.9,1.,e.y)-smoothstep(.1,0.,e.y))*.45*v);' : ''}}`); };
   m.customProgramCacheKey = () => 'tkplastic' + (FILM.mat ? 1 : 0); return m; }
 
 /* ---- the box of pieces: everything is an instance in a 320 m cell, so far cells cost nothing ---- */
@@ -180,5 +181,10 @@ function moodOf() { if (!TK.g || TK.g.parent !== WORLD || isOpen()) return; cons
 /* our geometry and the picture sheet are shared by all circuits: the game's cleaner may not throw them away */
 { const f = disposeWorld; disposeWorld = function () { if (TK.g && TK.g.parent) { TK.g.parent.remove(TK.g); TK.g.traverse(o => { if (o.isInstancedMesh) o.dispose(); else if (o.geometry && !o.userData.tkShared) o.geometry.dispose(); }); TK.mat && TK.mat.dispose(); TK.air = null; } return f.apply(this, arguments); }; }
 { const f = updWorld; updWorld = function (dt, t) { const r = f.apply(this, arguments); if (TK.g && TK.g.parent === WORLD && WORLD.visible) { TK.u.uTk.value = t % 1000; const s = pl || ships[0]; if (s && s.mesh) TK.u.uMe.value.copy(s.mesh.position); if (TK.u.uAmp.value) for (const q of TK.spin) q(t); airStep(t); } return r; }; }
+/* in a race the next corner comes first: 10-base.js's haze and far blur thinner, its sun lower, so that walls and arrows keep their colour. Written after BASE, once a picture. */
+if (FILM.mat) { const racing = () => TK.g && TK.g.parent === WORLD && WORLD.visible && !RO.on; let due = 0; const T = TK.tone = { fog: .32, blur: .3, sun: .58, sky: .62 };
+  composer.render = (f => function () { due = 1; return f.apply(this, arguments); })(composer.render);
+  const old = scene.onBeforeRender; scene.onBeforeRender = function () { if (old) old.apply(this, arguments); if (!due || !racing()) return; due = 0; const n = FILM.light ? FILM.light.night : 0; scene.fog.density *= T.fog; moonL.intensity *= lerp(T.sun, 1, n); hemi.intensity *= lerp(T.sky, 1, n); };
+  const far = composer.passes.find(q => q.mix && q.down && q.go); if (far) { const go = far.go; far.go = function (R, m, to, u) { if (u.k && racing()) u.k *= T.blur; return go.call(this, R, m, to, u); }; } }
 dressWorld();
 }
