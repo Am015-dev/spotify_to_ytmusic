@@ -1682,7 +1682,7 @@
   {
    "id": "x4",
    "name": "Fernhorn (box E)",
-   "switch": "SET.fern, off, no button on the page: data and rules are in the engine, pictures and pages are step 2",
+   "switch": "SET.fern, off by default; its own map, a campaign with four places, or any stop alone",
    "items": [
     {
      "what": "Heroes, levels 1 and 2",

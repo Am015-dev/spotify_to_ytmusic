@@ -253,7 +253,7 @@
 | Gold belongs to all | replaces: Each hero has a purse; a shop between the adventures | in | quarrel-test.js: the long story |
 | Heroes win together | exception: In the last adventure one of them can change sides | in | quarrel-test.js: d13: who listens to the dragon |
 
-### Fernhorn (box E) (?, SET.fern, off, no button on the page: data and rules are in the engine, pictures and pages are step 2): incomplete
+### Fernhorn (box E) (?, SET.fern, off by default; its own map, a campaign with four places, or any stop alone): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
