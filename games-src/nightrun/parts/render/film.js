@@ -33,7 +33,12 @@ const FILMV=window.FILMV=(()=>{
   F.has=e=>{if(!F.live)return'';const n=e.type==='boss'?ART.bossN[ART.artK(e)]:e.type==='gate'?'gate':FOEART.id(e);if(PLAIN.test(n)&&!(MODELS.TYPES[n]||{}).rich)return'';return ACTORS.has(n)?n:ACTORS.has('boss-'+n)?'boss-'+n:'';};   // the model's name (actor-fleet.js), or '' = the owner's sprite
   // is this picture drawn in the new look? (called once a picture by PURL.draw)
   F.go=()=>F.live=go();
+  // STREET (film/street-game.js): on foot the one canvas lies behind #footC; the city keeps no pictures meanwhile and gets the canvas back with the next flight picture
+  F.pin=PIN;F.tooSlow=()=>slow();F.lend=L=>{if(!F.on&&F.want()&&!lost&&!F.why)boot();if(!F.on)return null;const f=L.cv,w=f.width,h=f.height;if(!F.lent){F.lent=1;c.hidden=false;c.width=c.height=2;F.C.size(port?H*U:W*U,port?W*U:H*U);f.before(c);}
+    if(c.width!==w||c.height!==h){c.width=w;c.height=h;}const s=f.style,k=[s.left,s.top,s.width,s.height].join();if(F.lk!==k){F.lk=k;c.style.cssText='position:absolute;left:'+s.left+';top:'+s.top+';width:'+s.width+';height:'+s.height;}return{gl,c,q:F.q};};
+  const unlend=()=>{F.lent=0;F.lk='';if(window.STREET)STREET.free();c.style.cssText='position:absolute;inset:0;z-index:-1';c.width=cv.width;c.height=cv.height;cv.after(c);};
   const go=()=>{if(!F.on){if(!booting&&!lost&&F.want()&&!F.why){booting=1;setTimeout(boot,running?0:300);}return false;}
+    if(F.lent){if(FOOT.on)return false;unlend();}
     if(!F.want()){drop();return false;}if((wcv!==cv)!==port){drop();return false;}
     if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height;}
     const old=!MOOD.get(G.di);if(c.hidden!==old)c.hidden=old;if(old)return false;

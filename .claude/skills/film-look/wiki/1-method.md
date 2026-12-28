@@ -12,6 +12,12 @@
 **For us:** every game stage gets `?grey=1`: flat greys, hero piece white, rival black, event number, time, name of the moment. Notes then read "event 14: too fast".
 ## Gates and who decides
 See `games-src/PLAYBOOK-FILM-LOOK.md` section 2. Short: idea -> ONE still (owner) -> grey movement (owner) -> weight -> hits -> full -> devices.
+## Our four hand-ins for every look job (since 28 Dec)
+1. **Still:** real table or flight, phone and laptop, beside today's picture and beside the owner's own art. Then stop.
+2. **Grey film:** `film-grey.mp4`, 10 to 20 s of real play, number, second and name of the moment on it, plus one line per rival: what does it WANT here? Sent to the owner: "tell me numbers".
+3. **Weight film:** the same seconds, his notes worked in, old beside new.
+4. **Full film** and the running page on `games/test/`, with the speed read-out. Then devices, then live.
+Rounds 2 and 3 are cheap (minutes, no materials) and may run while others build surfaces; they may not be left out.
 ## Notes that work
 Say what you see and how it feels, with a comparison ("like a videogame"), one topic a round, name what is good. Never "increase damping to 0.5": that is the builder's job.
 ## Division of work

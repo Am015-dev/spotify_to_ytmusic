@@ -65,7 +65,7 @@ vec3 fmMirror(vec3 e){ if(uFilmMir<.5||fmPud<.01)return e; vec3 V=(vec4(-vViewPo
   vec3 c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b)),paint=smoothstep(.22,.42,hi)*smoothstep(.80,.45,fmN(w*1.7+11.)*.6+mid*.5);
   vec3 tar=min(c,vec3(.17))*vec3(1.02,.99,.97)*(.72+.42*k)*(.72+.56*mid)*(.8+.4*big); if(k>.95)tar*=1.35; tar*=1.-smoothstep(.06+px*.6,0.,min(d.x,d.y))*.6*mix(.35,1.,f);
   diffuseColor.rgb=mix(tar,c*(.8+.3*mid),paint); roughnessFactor=mix(.42+.18*mid,.34,paint); metalnessFactor=0.;
-  vec2 b=(vec2(fmH(id+3.),fmH(id+6.))-.5)*.04; float fmW=0.; if(uFilm.x<.5&&px<.5)fmSkin(w,px,b,roughnessFactor,fmW); b+=sign(q)*smoothstep(.14,0.,d)*.5*f;
+  vec2 b=(vec2(fmH(id+3.),fmH(id+6.))-.5)*.04; float fmW=0.; if(uFilm.x<.5&&px<.5)fmSkin(w,px,b,roughnessFactor,fmW); b+=sign(q)*smoothstep(.14,0.,d)*.5*f*f;
   float flat_=smoothstep(.985,.996,fmUp.y),wat=big+(k-.5)*.04+(fmN(w*.9)-.5)*.10,t=mix(.70,.47,uFilm.y)+step(uFilm.y,.01); fmPud=smoothstep(t,t+.025,wat)*flat_; float damp=smoothstep(t-.13,t+.01,wat)*flat_;
   diffuseColor.rgb*=(1.-.4*damp)*(1.-.45*fmPud); roughnessFactor=mix(mix(roughnessFactor,.2,damp*.7),.04,fmPud); normal=normalize(mix(normal+(viewMatrix*vec4(b.x,0.,b.y,0.)).xyz,normal,fmPud)); }
 #endif
@@ -118,13 +118,17 @@ FILM.mood = function (name) { if (name !== undefined) { if (name && !FILM_MOODS[
 function FILM_apply() {
   const n = FILM_name ? FILM_MOODS[FILM_name].n : RO.on ? Math.min(1, FL.n || 0) : Math.min(1, MOOD.lamps || 0), A = FILM_MOODS.day, B = FILM_MOODS.evening, L = FILM_L, U = SKYU;
   for (const k in L) if (L[k].isVector3) L[k].lerpVectors(A[k], B[k], n); else L[k] = A[k] + (B[k] - A[k]) * n;
-  const set = (c, i, v) => { const m = Math.max(v.x, v.y, v.z); c.setRGB(v.x / m, v.y / m, v.z / m, THREE.LinearSRGBColorSpace); return m; };
-  moonL.intensity = set(moonL.color, 0, L.sunC); hemi.intensity = set(hemi.color, 0, L.skyC); hemi.groundColor.setRGB(L.gndC.x / hemi.intensity, L.gndC.y / hemi.intensity, L.gndC.z / hemi.intensity, THREE.LinearSRGBColorSpace);
-  U.uTop.value.copy(L.top); U.uMid.value.copy(L.mid); U.uHor.value.copy(L.fog); U.uGround.value.copy(L.fog).multiplyScalar(.8); U.uSun.value.copy(L.glow); U.uCloud.value = 0; U.uBand.value = n * .3; U.uStar.value = n; U.uMoon.value = n;
-  scene.fog.color.setRGB(L.fog.x, L.fog.y, L.fog.z, THREE.LinearSRGBColorSpace); scene.fog.density = L.far; scene.environmentIntensity = L.env; bloom.strength = L.bloom; bloom.radius = .45; FILM_FIN.uniforms.uExp.value = L.exp;
-  FILM.light.sun.copy(moonL.position).sub(moonL.target.position).normalize(); FILM.light.night = n; FILM.light.wet = FILM_U[1] = MOOD.wet > 0 ? 1 : .5; FILM_U[2] = 1 - n * .5;
-  FILM.q = FILM_Q >= 0 ? FILM_Q : LK_LV.indexOf(LK_lvl()); FILM_U[0] = FILM.q;
+  const set = (c, v) => { const m = Math.max(v.x, v.y, v.z); c.setRGB(v.x / m, v.y / m, v.z / m, THREE.LinearSRGBColorSpace); return m; };
+  const race = !RO.on && !FILM_name, grey = race ? MOOD.cloud || 0 : 0;   // storm and fog of the races keep their weather
+  moonL.intensity = set(moonL.color, L.sunC) * (1 - .7 * grey); hemi.intensity = set(hemi.color, L.skyC); hemi.groundColor.setRGB(L.gndC.x / hemi.intensity, L.gndC.y / hemi.intensity, L.gndC.z / hemi.intensity, THREE.LinearSRGBColorSpace);
+  U.uTop.value.copy(L.top); U.uMid.value.copy(L.mid); U.uHor.value.copy(L.fog); U.uGround.value.copy(L.fog).multiplyScalar(.8); U.uSun.value.copy(L.glow); U.uCloud.value = grey; U.uBand.value = n * .3; U.uStar.value = n; U.uMoon.value = n;
+  scene.fog.color.setRGB(L.fog.x, L.fog.y, L.fog.z, THREE.LinearSRGBColorSpace); scene.fog.density = L.far * (race ? clamp(MOOD.fogD / .0004, 1, 4) : 1); scene.environmentIntensity = L.env; bloom.strength = L.bloom; bloom.radius = .45; FX.uniforms.uExp.value = L.exp;
+  FILM.light.sun.copy(moonL.position).sub(moonL.target.position).normalize(); FILM.light.night = n; FILM.light.wet = FILM_U[1] = .5 + .45 * Math.min(1, MOOD.wet || 0); FILM_U[2] = 1 - n * .5;
+  FILM.q = FILM_Q >= 0 ? FILM_Q : FILM_step(); FILM_U[0] = FILM.q;
 }
+/* the game's speed control steps shadows, distance and size; 3 is for a machine that is still slower than 22 pictures a second at its lowest step */
+let FILM_slow = 0, FILM_last = 0;
+function FILM_step() { const t = performance.now(), d = t - FILM_last, l = LK_LV.indexOf(LK_lvl()); FILM_last = t; if (l < 3) FILM_slow = 0; else if (d < 1000) FILM_slow = clamp(FILM_slow + (d > 45 ? d : -d / 4), 0, 6000); return l < 3 ? l : FILM_slow > 3000 ? 3 : 2; }
 const FILM_Q = +(new URLSearchParams(location.search).get('fq') ?? -1); FILM.q = 1;
 Object.defineProperty(bloom, 'threshold', { configurable: true, get() { return FILM_L.thr; }, set() {} });
 skyMat.fragmentShader = skyMat.fragmentShader.replace('gl_FragColor=vec4(c,1.)', 'gl_FragColor=vec4(c,0.)'); skyMat.needsUpdate = true;   // the sky is as far as it gets
@@ -153,17 +157,16 @@ const FILM_FAR = {
   render(R, write, read) {
     const [half, a, b] = this.rt, on = FILM.q < 3;
     if (on) { this.go(R, this.down, half, { t: read.texture, px: this.px.set(1 / this.w, 1 / this.h) }); this.go(R, this.blur, a, { t: half.texture, px: this.px.set(3 / this.w, 0), first: 1 }); this.go(R, this.blur, b, { t: a.texture, px: this.px.set(0, 3 / this.h), first: 0 }); }
-    this.go(R, this.mix, this.renderToScreen ? null : write, { t: read.texture, far: b.texture, k: on ? .8 : 0 });
+    this.go(R, this.mix, this.renderToScreen ? null : write, { t: read.texture, far: b.texture, k: on ? .6 : 0 });
     FILM_MIR.uFilmMir.value = on && !SP_S.on ? 1 : 0; if (on) { FILM_MIR.tFilmPrev.value = half.texture; FILM_MIR.mFilmPrev.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); }
   },
   dispose() { for (const t of this.rt) t.dispose(); },
 };
-const FILM_FIN = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uExp: { value: .82 }, uTime: FX.uniforms.uTime }, vertexShader: FILM_VS,
-  fragmentShader: `varying vec2 vUv;uniform sampler2D tDiffuse;uniform float uExp,uTime;
-vec3 film(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
-void main(){vec3 c=max(texture2D(tDiffuse,vUv).rgb,0.)*uExp;c=mix(c*vec3(.97,1.,1.05),c,smoothstep(0.,.25,dot(c,vec3(.33))));c=film(c);float l=dot(c,vec3(.3,.59,.11));c=pow(max(mix(vec3(l),c,1.16),0.),vec3(1./2.2));
-c+=(fract(sin(dot(gl_FragCoord.xy+fract(uTime)*61.,vec2(12.9898,78.233)))*43758.5453)-.5)*.022*(1.2-l);gl_FragColor=vec4(c,1.);}` });
-FILM_FIN.uniforms.uTime = FX.uniforms.uTime; FILM_FIN.material.uniforms.uTime = FX.uniforms.uTime; FILM_FIN.material.toneMapped = false;
-FX.material.fragmentShader = FX.material.fragmentShader.replace('col=grade(col);', '').replace('col+=(h(vUv*vec2(1733.,997.)+uTime)-.5)*.018;', ''); FX.material.needsUpdate = true;
-composer.passes[composer.passes.indexOf(SCRUB)] = FILM_FAR; GFX_GRADE.enabled = false; composer.passes[composer.passes.length - 1].enabled = false; composer.addPass(FILM_FIN); RZ.w = 0; resize();
+/* the film curve goes into the game's own last effect pass: one full-screen pass less than today. A pass added after it gets finished screen colours */
+FX.uniforms.uExp = { value: .82 };
+{ const m = FX.material; m.fragmentShader = 'uniform float uExp;\n' + m.fragmentShader.replace('col=grade(col);', '').replace('col+=(h(vUv*vec2(1733.,997.)+uTime)-.5)*.018;gl_FragColor=vec4(col,1.);', `
+    col=max(col,0.)*uExp;col=mix(col*vec3(.97,1.,1.05),col,smoothstep(0.,.25,dot(col,vec3(.33))));col=clamp((col*(2.51*col+.03))/(col*(2.43*col+.59)+.14),0.,1.);float fl=dot(col,vec3(.3,.59,.11));
+    col=pow(max(mix(vec3(fl),col,1.16),0.),vec3(1./2.2));gl_FragColor=vec4(col+(h(vUv*vec2(1733.,997.)+uTime)-.5)*.022*(1.2-fl),1.);`); m.needsUpdate = true;
+  if (!m.fragmentShader.includes('float fl=')) throw Error('the game\'s last pass has changed'); }
+composer.passes[composer.passes.indexOf(SCRUB)] = FILM_FAR; GFX_GRADE.enabled = false; composer.passes[composer.passes.length - 1].enabled = false; RZ.w = 0; resize();
 composer.render = (f => function () { FILM_apply(); return f.apply(this, arguments); })(composer.render);
