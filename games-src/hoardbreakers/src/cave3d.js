@@ -4,7 +4,7 @@
                          HB3L.flash(x, z, colour, power, t)   a hit is a lamp too: a light at the contact for a third of a second; t = performance.now() of the hit (may lie ahead)
                          HB3L.paper(material, {fill, bump, thin})  real paper on a MeshLambertMaterial: fill = own brightness (figures .2), thin = how much light comes through */
 (function () { 'use strict';
-var T = THREE, L = window.HB3L = { on: HBLOOK.film, STEP: 1000 / 12 }, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+var T = THREE, L = window.HB3L = { on: HBLOOK.film, STEP: matchMedia('(pointer:fine)').matches ? 1 : 1000 / 12 }, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, lin = function (h) { var c = new T.Color(h); return [c.r, c.g, c.b]; }, rng = function (n) { n = n % 2147483646 + 1; return function () { return (n = n * 16807 % 2147483647) / 2147483647; }; };
 var frac = function (v) { return v - Math.floor(v); }, noise = function (n) { return frac(Math.sin(n * 127.1) * 43758.5453); };
 L.lin = lin;

@@ -27,6 +27,7 @@
   // controller
   const C={slowSince:0,fastSince:0,lastUp:-1e9,grace:0,prCap:null,log:[]};
   // idle saver
+  const MOUSE=(()=>{try{return matchMedia('(pointer:fine)').matches}catch(e){return false}})();// a computer with a mouse saves battery only after a minute without input (owner 28 Dec: low fps on a fast laptop, it was this brake)
   let idleOn=false,lastInput=now(),lastIdleDraw=0,pollT=0;const pending=new Set();
   // test
   let testing=false,testT0=0,testLen=0,collect=null;
@@ -56,7 +57,7 @@
     if(testing&&H.orbit){try{H.orbit(Math.min(1,(now()-testT0)/testLen))}catch(e){}}
     if(t-lastEval>250){lastEval=t;control(t)}
     if(hudOn&&t-lastHud>500){lastHud=t;drawHud()}
-    if(!testing&&!idleOn&&H.isAnimating&&now()-lastInput>RULE.idleAfter&&!animating())idle(true);
+    if(!testing&&!idleOn&&H.isAnimating&&now()-lastInput>(MOUSE?60000:RULE.idleAfter)&&!animating())idle(true);
   }
 
   // ---------- auto step-down / step-up ----------
