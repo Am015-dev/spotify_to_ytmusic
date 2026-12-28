@@ -27,10 +27,7 @@ Rules
   Playwright Test for scenario/phone tests, axe-core for readable text/contrast/tap size, rembg for cut-outs. Copy or adapt it.
   Write new code only for what neither covers, and say in your report what you reused.
 - Shared/shell change: deploy all affected games in ONE `build-all.py --deploy a b c ...` call, never one by one.
-- REPORT BACK THE MOMENT YOU FINISH (owner, 14 Oct 2026: "you left workers hanging"): your last action, after the push, is
-  mcp__claude-code-remote__create_trigger with persistent_session_id=<orchestrator session id>, run_once_at = now + 1 min,
-  prompt = "[DONE <title>] <your report>". That wakes the orchestrator; it archives you and tells the owner. Report EVEN IF
-  blocked or not deployed, and never end on a question (14 Oct: 6 of 15 workers went idle asking "Which do you want?" and never reported).
+- WHEN YOU FINISH: push, then end your turn with 5 plain lines (send_message to "@parent" if you have it). The coordinator looks every 10 minutes. Report EVEN IF blocked; never end on a question.
 - HARD STOP: at 30 minutes or ~150k context, stop yourself: deploy what passed, commit + push, write a HANDOFF note, stop.
 - A check failure that the LIVE game also has is not yours: deploy anyway (build-all.py already warns instead of failing).
 - DONE is decided by the independent audit (games-src/scripts/ui-audit.spec.js), not by you: run it on your game before you
@@ -78,3 +75,4 @@ Orchestrator notes
 - DATE AND TIME (owner, 24 Nov 16:05 UTC): every report starts with the date and UTC time ('24 Nov 2026, 16:05 UTC:'), and every live/deploy claim carries its own date+time.
 
 **Look or feel jobs:** work in rounds with a fresh judge, `knowledge/autonomous.md` (list first, `games-src/JUDGE.md`, at most 5 rounds, hand in the best).
+**Any 3D look, two lines that must stand in the order:** (1) "Do the twelve passes of knowledge/3d-look/17-twelve-passes.md in that order, one picture per pass (`?step=N`), table of all twelve in the report: in / does not fit, why." (2) "Drive the game by code with games-src/scripts/quick-shots.js or turbo.js. No waiting, no playing at human pace."

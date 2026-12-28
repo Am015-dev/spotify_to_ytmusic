@@ -24,6 +24,10 @@ const BOT = (kind) => { const no = kind.split('-')[1] || '', F = FOOT, R = Math.
     if (g && (g.state === 'wind' || g.state === 'bash') && react(g, 'w' + (g._n = g.state === 'wind' && g.sT < .03 ? (g._n | 0) + 1 : g._n | 0))) { face(g); if (no !== 'guard') P1(I, 'guard'); return; }
     if (h && h.state === 'charge' && react(h, 'c' + (h._n = h.sT < .03 ? (h._n | 0) + 1 : h._n | 0)) === true || h && h.state === 'charge' && seen.get(h) && seen.get(h).go && Math.abs(h.x - P.x) < 120) { face(h); if (Math.abs(h.x - P.x) < 150 && no !== 'dash') P1(I, 'dash'); return; }
     if (no !== 'bomb' && pk.length >= 3 && P.bombs > 0 && Math.abs(pk[1].x - P.x) < 275 && Math.abs(pk[1].x - P.x) > 130 && !S.bombsL.length && react(pk[0], 'b')) { face(pk[1]); P1(I, 'bomb'); return; }
+    const dog = live.find(q => q.id === 'shound'), nj = live.find(q => q.id === 'sninja');
+    if (dog && (dog.tele > 0 && dog.tele < .52) && react(dog, 'd' + (dog._n = !dog._tp ? (dog._n | 0) + 1 : dog._n))) { if (!dog._j) { dog._j = 1; I.jumpP = 1; } I.jump = 1; }
+    if (nj && nj.tele > 0 && no !== 'step' && react(nj, 'n' + (nj._n = !nj._tp ? (nj._n | 0) + 1 : nj._n)) && !nj._j) { nj._j = 1; S._to = P.z > .5 ? P.z - .35 : P.z + .35; S._tt = S.time + .5; }
+    for (const q of [dog, nj]) if (q) { q._tp = q.tele > 0; if (!q._tp && q.state !== 'pounce') q._j = 0; }
     if (no !== 'knife' && ru && Math.abs(ru.x - P.x) < 118 && react(ru, 'k')) { face(ru); P1(I, 'melee'); }
     if (gn && !ru && !g && !h && Math.abs(gn.x - P.x) > 260) I.r = gn.x > P.x ? 1 : 0; }; };
 (async () => { const g = await L.boot(SH ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : []), W = +process.env.W || 1280, H = +process.env.H || 720, q = '?nomusic=1&street=new&' + (process.env.Q || 'look=cla');

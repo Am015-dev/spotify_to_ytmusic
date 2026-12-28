@@ -22,7 +22,7 @@ p=modelMatrix*p;vP=p.xyz;vN=normalize(mat3(modelMatrix)*n);vC=color;vM=mat;vU=uv
 
   var common = `precision highp float;precision highp int;precision highp sampler2DShadow;
 #define NL ${N.NL}
-uniform vec3 uCam;uniform float uT,uMir,uShadowPass,uQ;uniform vec4 uL[NL*3];uniform sampler2D uNoise,uIcons;uniform sampler2DShadow uShadow;uniform mat4 uSM;uniform vec3 uKeyD,uKeyC;uniform vec2 uRes;
+uniform vec3 uCam,uTint;uniform vec4 uClear;uniform float uT,uMir,uShadowPass,uQ;uniform vec4 uL[NL*3];uniform sampler2D uNoise,uIcons;uniform sampler2DShadow uShadow;uniform mat4 uSM;uniform vec3 uKeyD,uKeyC;uniform vec2 uRes;
 in vec3 vP,vN,vO,vC;in vec4 vM;in vec2 vU;layout(location=0) out vec4 o;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 vec3 h23(vec2 p){float n=h21(p);return vec3(n,fract(n*57.31+p.x*.37),fract(n*113.7+p.y*.71));}
@@ -45,7 +45,7 @@ vec3 light(S s,vec3 P,vec3 V){
   return c+s.emit;}
 vec3 air(vec3 c,vec3 P){vec3 D=P-uCam;float T=length(D);D/=T;vec3 g=vec3(0);   /* damp air: what every lamp puts into it between eye and thing */
   for(int i=0;i<NL;i++){vec4 A=uL[i*3];if(A.w>1.5||uL[i*3+2].w<=0.)continue;vec3 q=A.xyz-uCam;float b=dot(q,D),h=sqrt(max(dot(q,q)-b*b,.14));g+=uL[i*3+1].xyz*(atan((T-b)/h)+atan(b/h))/h*uL[i*3+2].w;}
-  float f=1.-exp(-max(0.,T-uCam.y*1.25)*.03);return mix(c,vec3(.075,.095,.15),f)+g*.0024;}
+  float f=1.-exp(-max(0.,T-uCam.y*1.4)*.055);return mix(c,vec3(.075,.095,.15),f)+g*.0024;}
 void done(vec3 c){if(uMir<.5)c=air(c,vP);o=vec4(min(c,vec3(40.)),1.);}
 vec2 flatp(vec3 p,vec3 n){vec3 a=abs(n);return a.y>a.x&&a.y>a.z?p.xz:a.x>a.z?p.zy:p.xy;}
 void drops(inout S s,vec3 p,float k){vec2 q=flatp(p,vN)*26.;vec3 h=h23(floor(q));vec2 d=fract(q)-.5-(h.xy-.5)*.4;if(h.z<.5&&length(d)<.34)s.Nc=normalize(s.Nc+vec3(d.x,length(d)-.2,d.y)*1.5*k);}
@@ -59,8 +59,18 @@ void worn(inout S s,vec3 p,vec3 paint,float metal,float rough,float amount){   /
 `;
   N.fig = common + `
 void main(){if(uShadowPass>.5){o=vec4(1);return;}if(uMir>.5&&vP.y<.02)discard;vec3 V=normalize(uCam-vP);
+#ifdef BONES
+  if(uMir<.5&&uClear.z>0.&&length(vP-uCam)<uClear.w-.35){float k=length((gl_FragCoord.xy-uClear.xy)*vec2(1.,.85))/uClear.z;ivec2 g=ivec2(gl_FragCoord.xy);if(k<1.&&(((g.x+g.y)&1)==0||(k<.8&&((g.x&1)==0))))discard;}   /* a suit that stands before the heart lets it through */
+#endif
   if(vM.x>3.5){done(vC*vM.y*(.3+.7*pow(max(0.,dot(normalize(vN),V)),1.6)));return;}
-  S s;s.N=s.Nc=normalize(vN);s.emit=vec3(0);s.ao=.5+.5*smoothstep(0.,.55,vP.y);worn(s,vO,vC,vM.z,vM.y,vM.w);if(uQ>1.5)drops(s,vO,.55);done(light(s,vP,V));}`;
+  S s;s.N=s.Nc=normalize(vN);s.emit=vec3(0);s.ao=.5+.5*smoothstep(0.,.55,vP.y);worn(s,vO,vC,vM.z,vM.y,vM.w);if(uQ>1.5)drops(s,vO,.55);
+#ifdef BONES
+float rim=pow(1.-max(dot(normalize(vN),V),0.),2.6);s.emit+=uTint*(rim*.42+.010)+(vM.z<.5?vC*.045:vec3(0));   /* own colour at the edge, whatever lamp is near */
+#endif
+#ifdef INST
+s.emit+=vec3(.55,.68,.9)*pow(1.-max(dot(normalize(vN),V),0.),3.)*.55*step(vM.x,.5);
+#endif
+done(light(s,vP,V));}`;
 
   N.set = common + `
 vec3 room(vec2 cell,vec2 f,vec3 d,float lit){vec3 h=h23(cell+3.1);float on=step(h.x,lit);vec3 warm=mix(vec3(1,.5,.18),vec3(1,.72,.4),h.y),col=mix(warm,vec3(.6,.82,1),step(.86,h.z));float pw=on*mix(.7,2.3,h.z*h.z)+.012;d.z=max(d.z,1e-3);
@@ -83,7 +93,7 @@ void main(){if(uShadowPass>.5){o=vec4(1);return;}if(uMir>.5&&vP.y<.02)discard;ve
   done(light(s,vP,V));}`;
 
   N.ground = common.replace('#define NL', '#define GROUND\n#define NL') + `
-uniform sampler2D uCells,uMirror;uniform vec2 uSize,uRt,uUp;uniform float uMirOn;uniform vec3 uEl[4];uniform float uOn[4];uniform vec4 uBase[4];uniform vec3 uBaseC[4];uniform vec4 uOcc[12];uniform vec3 uBite[10];
+uniform sampler2D uCells,uMirror;uniform vec2 uSize,uRt,uUp;uniform float uMirOn;uniform vec3 uEl[4];uniform float uOn[4];uniform vec4 uBase[4];uniform vec3 uBaseC[4];uniform vec4 uOcc[12];uniform vec4 uBite[10];
 void ring(vec2 p,float sd,inout vec2 g){vec2 c=floor(p);for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 q=c+vec2(x,y);vec3 h=h23(q+sd);float tt=uT*1.6+h.z*9.;vec3 k=h23(q+floor(tt)*1.7+sd);float a=fract(tt);vec2 d=p-q-k.xy;float r=length(d),e=r-a*.8;g+=d/max(r,1e-3)*cos(e*42.)*exp(-e*e*220.)*(1.-a)*(1.-a);}}
 /* one stone: distance to its edge, its own number */
 float stone(vec2 f,vec2 n,out vec2 id,out vec2 gr){float row=floor(f.y*n.y);float x=f.x*n.x+(mod(row,2.)>.5?.5:0.);id=vec2(floor(x),row);float x0=max(id.x-(mod(row,2.)>.5?.5:0.),0.)/n.x,x1=min((id.x+1.-(mod(row,2.)>.5?.5:0.))/n.x,1.);vec2 a=vec2(f.x-x0,f.y-row/n.y),b=vec2(x1-f.x,(row+1.)/n.y-f.y),m=min(a,b);gr=vec2(a.x<b.x?-1.:1.,a.y<b.y?-1.:1.)*smoothstep(.075,0.,m);return min(m.x,m.y);}
@@ -94,12 +104,12 @@ void main(){vec3 V=normalize(uCam-vP);vec2 q=vP.xz;S s;s.emit=vec3(0);s.metal=0.
   if(t>.5){d=stone(f,vec2(3.,3.),id,gr);id+=cell*7.;float w=min(min(f.x,1.-f.x),min(f.y,1.-f.y));e=smoothstep(.034,.02,w);
     if(t<1.5||t>7.5){float ch=mod(cell.x+cell.y,2.);c=mix(vec3(.060,.068,.088),vec3(.118,.122,.138),ch);}else c=vec3(.07,.075,.09);
     if(t>1.5&&t<2.5){float ch=mod(cell.x+cell.y,2.);c=mix(vec3(.20,.045,.03),vec3(.19,.175,.15),ch);d=min(w,.09);gr*=.0;id=cell;}}
-  else{vec2 g=q*2.1+vec2(0.,0.);g+=(texture(uNoise,q*.02).rg-.5)*.8;d=stone(fract(g*.5),vec2(2.,2.),id,gr)*.6;id+=floor(g*.5)*5.;c=vec3(.052,.056,.070);e=0.;}
+  else{vec2 g=q*2.1+vec2(0.,0.);g+=(texture(uNoise,q*.02).rg-.5)*.8;d=stone(fract(g*.5),vec2(2.,2.),id,gr)*.6;id+=floor(g*.5)*5.;c=vec3(.034,.037,.048);e=0.;}
   vec3 h=h23(id);float top=smoothstep(.0,.05,d);c*=(.6+.75*h.x)*mix(vec3(1),vec3(1.12,.97,.82),h.y)*(.7+.6*D.r);c=mix(vec3(.014,.013,.014),c,top);
   s.N=normalize(vec3(gr.x*.75+(h.x-.5)*.16,1.,gr.y*.75+(h.y-.5)*.16)+(D.rgb-.5)*.22);
   float pud=smoothstep(.5,.6,A.r*.62+B.r*.38+(t<.5?.05:0.)-.10*top*0.);float wet=.55+.45*B.g;
   if(e>0.){c=mix(c,vec3(.30,.27,.22)*(.6+.6*D.g),e);s.N=normalize(mix(s.N,vec3(0,1,0),e));}
-  s.Nc=normalize(mix(s.N,vec3(0,1,0),mix(.42,.965,pud)));float cr=mix(.17+.1*D.b,.035,pud);s.rough=.72;s.coat=2.4;
+  s.Nc=normalize(mix(s.N,vec3(0,1,0),mix(.54,.965,pud)));float cr=mix(.17+.1*D.b,.035,pud);s.rough=.72;s.coat=2.4;
   if(uQ>.5){vec2 g=vec2(0);ring(q*2.6,1.,g);if(uQ>1.5)ring(q*4.1+7.,5.,g);s.Nc=normalize(s.Nc+vec3(g.x,0.,g.y)*mix(.05,.13,pud));}
   c*=mix(1.,.55,pud);
   if(t>2.5&&t<6.5){int i=int(t-3.+.5);float on=uOn[i];vec2 g=sc/.8;float r=length(sc),in2=smoothstep(.435,.42,r),rim=smoothstep(.485,.47,r)*(1.-in2);float m=texture(uIcons,vec2((float(i)+clamp(g.x+.5,.02,.98))/4.,clamp(g.y+.5,.02,.98))).r*step(max(abs(g.x),abs(g.y)),.5);
@@ -111,7 +121,7 @@ void main(){vec3 V=normalize(uCam-vP);vec2 q=vP.xz;S s;s.emit=vec3(0);s.metal=0.
   float occ=1.;for(int i=0;i<12;i++){vec4 k=uOcc[i];if(k.w>0.){float r=length(q-k.xy)/k.z;occ*=1.-k.w*exp(-r*r*2.2);}}s.ao=occ*mix(.6,1.,top);
   for(int i=0;i<4;i++){vec4 b=uBase[i];if(b.w<=0.)continue;vec2 r=q-b.xy;float l=length(r);if(l>1.05)continue;vec2 u=vec2(sin(b.z),-cos(b.z));float a=dot(r,u),x=abs(dot(r,vec2(-u.y,u.x)));   /* the ring under a suit; the point shows where it looks */
     float me=step(1.,b.w),rg=max(smoothstep(.028+.02*me,.012+.02*me,abs(l-.475)),me*smoothstep(.018,.008,abs(l-.39))),ar=max(step(.50,a)*step(x,(.98-a)*.80)*step(a,.98)*(1.-step(.50,a)*step(x,(.80-a)*.72)*step(a,.80)*(1.-me)),0.);float m=max(rg,ar);c=mix(c,vec3(.03),max(smoothstep(.62,.5,l)*.55,ar*.8));s.emit+=uBaseC[i]*max(rg*b.w,ar*min(b.w*1.4,1.5));}
-  for(int i=0;i<10;i++){if(uBite[i].z<=0.)continue;vec2 r=abs(q-uBite[i].xy);float m=max(r.x,r.y);if(m<.5){float g=smoothstep(.30,.5,m)*.55+smoothstep(.43,.455,m)*1.5+.10;s.emit+=vec3(1.9,.10,.03)*g*uBite[i].z;}}   /* a beetle that stands beside a suit or the heart: it bites next */
+  for(int i=0;i<10;i++){vec4 k=uBite[i];vec2 g=k.zw-k.xy;float L=length(g);if(L<.1)continue;g/=L;vec2 r=q-k.xy;float a=dot(r,g),x=abs(dot(r,vec2(-g.y,g.x)));float run=fract(a*3.-uT*1.6);float m=step(.16,a)*step(a,.52)*step(x,.085)*(.45+.55*run)+step(.52,a)*step(x,(.80-a)*.85);float v=length(q-k.zw);m+=smoothstep(.05,.02,abs(v-.55))*.8;c=mix(c,vec3(.01),min(m,1.));s.emit+=vec3(3.4,.16,.04)*m*(.7+.3*sin(uT*5.));}   /* a beetle beside its prey: the arrow runs to whom it bites */
   s.base=c;s.cr=cr;s.coat*=mix(wet,1.,pud);vec3 col=light(s,vP,V);
   float fr=.045+.955*pow(1.-max(dot(s.Nc,V),0.),5.);vec3 R=vec3(0);
   if(uMirOn>.5){vec2 uv=gl_FragCoord.xy/uRes;uv.x=1.-uv.x;vec2 n=s.Nc.xz;vec2 sl=vec2(-dot(n,uRt),dot(n,uUp))*vec2(.10,.16);float bl=cr*.30;vec2 u=uv+sl;
@@ -128,15 +138,16 @@ vec3 aces(vec3 c){c=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.8
 void main(){vec2 u=v-.5,ca=u*dot(u,u)*.006;vec3 c=vec3(texture(uA,v+ca).r,texture(uA,v).g,texture(uA,v-ca).b)+texture(uBloom,v).rgb*.55;
   if(uRain>0.){vec3 bg=texture(uBlur,v).rgb;float a=0.;vec2 p=vec2(u.x*uRes.x/uRes.y,u.y);for(int i=0;i<3;i++){float k=float(i),z=9.+k*8.;vec2 q=vec2(p.x+p.y*(.10+.02*k),p.y)*vec2(z*3.4,z*.42);float cx=floor(q.x);q.y+=uT*(3.4-.5*k)*(.8+.4*h21(vec2(cx,k)))+h21(vec2(cx,k+9.))*17.;vec2 id=vec2(cx,floor(q.y)),f=fract(q);float h=h21(id+k*31.);if(h>.72)a+=smoothstep(.16,.0,abs(f.x-.5))*smoothstep(0.,.75,f.y)*smoothstep(1.,.9,f.y)*(.9-.22*k)*fract(h*7.3);}
     c+=(bg*2.6+vec3(.05,.06,.08))*a*uRain;}
-  float r2=u.x*u.x*.8+u.y*u.y*.7;c*=uExp*(1.-1.0*r2*(.5+r2));float l=dot(c,vec3(.2126,.7152,.0722));c=mix(c,c*vec3(.9,1.,1.13),.5*exp(-l*5.));c=aces(max(mix(vec3(l),c,1.1),0.));c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));o=vec4(c+(h21(v*uRes+fract(uT)*61.)-.5)*(.016+.018*max(0.,1.-l)),1.);}`;
+  float r2=u.x*u.x*.8+u.y*u.y*.7;c*=uExp*(1.-1.35*r2*(.5+r2));float l=dot(c,vec3(.2126,.7152,.0722));c=mix(c,c*vec3(.9,1.,1.13),.5*exp(-l*5.));c=aces(max(mix(vec3(l),c,1.1),0.));c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));o=vec4(c+(h21(v*uRes+fract(uT)*61.)-.5)*(.016+.018*max(0.,1.-l)),1.);}`;
 
   /* steam: soft lumps lit by the lamps near by. sparks: straight from the row of a hit, nothing is added up */
   N.steamV = `precision highp float;in vec3 position;in vec4 iP;in vec4 iA;uniform mat4 viewMatrix,projectionMatrix;uniform vec4 uL[${N.NL * 3}];out vec2 v;out vec4 a;out vec3 c;void main(){v=position.xy;a=iA;c=vec3(.05,.06,.085);for(int i=0;i<${N.NL};i++){vec3 d=uL[i*3].xyz-iP.xyz;c+=uL[i*3+1].xyz*.05/(dot(d,d)+.6+uL[i*3+1].w)*(uL[i*3].w>1.5?.0:1.);}vec4 p=viewMatrix*vec4(iP.xyz,1.);p.xy+=position.xy*iP.w;gl_Position=projectionMatrix*p;}`;
-  N.steamF = `precision highp float;in vec2 v;in vec4 a;in vec3 c;out vec4 o;uniform sampler2D uNoise;void main(){float w=a.w,r=length(v);if(r>1.)discard;float n=texture(uNoise,v*.16+a.yz).r*.6+texture(uNoise,v*.4+a.zy).g*.4;float k=smoothstep(1.,.15,r)*smoothstep(.3,.68,n)*a.x;if(w>1.5){o=vec4(vec3(.3,.62,1.)*k*2.2,0.);return;}if(w>.5){float h=smoothstep(.25,.75,n)*(1.-r*.6);o=vec4(mix(vec3(1.,.16,.02),vec3(1.,.72,.25),h)*k*7.,k*.3);return;}o=vec4(c*k,k*.75);}`;
+  N.steamF = `precision highp float;in vec2 v;in vec4 a;in vec3 c;out vec4 o;uniform sampler2D uNoise;void main(){float w=a.w,r=length(v);if(r>1.)discard;float n=texture(uNoise,v*.16+a.yz).r*.6+texture(uNoise,v*.4+a.zy).g*.4;float k=smoothstep(1.,.15,r)*smoothstep(.3,.68,n)*a.x;if(w>1.5){o=vec4(vec3(.3,.62,1.)*k*5.,0.);return;}if(w>.5){float h=smoothstep(.25,.75,n)*(1.-r*.6);o=vec4(mix(vec3(1.,.16,.02),vec3(1.,.72,.25),h)*k*7.,k*.3);return;}o=vec4(c*k,k*.75);}`;
   N.sparkV = `precision highp float;in vec3 position;in float iI;uniform mat4 viewMatrix,projectionMatrix;uniform vec4 uH[3],uHd[3];out vec2 v;out vec3 c;float h(float n){return fract(sin(n*127.1)*43758.5453);}
 vec3 at(vec3 p,vec3 w,float t){float dr=(1.-exp(-t*1.6))/1.6;vec3 q=p+w*dr;q.y-=4.6*t*t;if(q.y<.05)q.y=.05+abs(sin(q.y*9.))*.12*exp(-t*3.);return q;}
 void main(){int s=int(iI/200.);vec4 H=uH[s],D=uHd[s];float n=iI,life=.25+.8*h(n+3.)*h(n+5.),t=H.w-h(n+9.)*.05;v=position.xy;c=vec3(0);if(H.w<0.||t<0.||t>life||h(n+1.)>D.w){gl_Position=vec4(2);return;}float a=h(n)*6.283,e=h(n+2.)*1.45;vec3 w=vec3(cos(a)*cos(e),sin(e)*1.05,sin(a)*cos(e))*(1.6+5.2*h(n+4.))+D.xyz*3.2;vec3 p0=at(H.xyz,w,t),p1=at(H.xyz,w,max(0.,t-.032));
 vec4 A=viewMatrix*vec4(p0,1.),B=viewMatrix*vec4(p1,1.);vec2 d=A.xy-B.xy;d=length(d)>1e-4?normalize(d):vec2(0,1);vec4 q=mix(B,A,position.y*.5+.5);q.xy+=vec2(-d.y,d.x)*position.x*.016;float k=t/life;c=mix(mix(vec3(1.,.85,.5),vec3(1.,.42,.08),smoothstep(0.,.5,k)),vec3(.7,.08,.02),smoothstep(.5,1.,k))*7.*(1.-k*k);gl_Position=projectionMatrix*q;}`;
   N.sparkF = `precision highp float;in vec2 v;in vec3 c;out vec4 o;void main(){o=vec4(c*smoothstep(1.,.2,abs(v.x)),0.);}`;
+  N.throughF = `precision highp float;in vec3 vP,vN,vC;in vec4 vM;out vec4 o;void main(){o=vec4(vC*vM.y*.30,0.);}`;   /* what stands behind a figure still glows through it */
   N.chalkF = `precision highp float;in vec3 vP,vN;out vec4 o;uniform vec3 uCam;void main(){float f=pow(1.-abs(dot(normalize(vN),normalize(uCam-vP))),1.5);o=vec4(vec3(.62,.8,1.)*(.25+1.5*f),.35+.4*f);}`;
 })(window.CCN);
