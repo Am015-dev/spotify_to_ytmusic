@@ -71,14 +71,31 @@ function flow() {
 H.noop = () => { };
 
 // ---------- deck / meadow / hand ----------
-function deckTake() {
+// more than 4 players: with an empty deck and no discards the meadow stands in for the deck (fill: a card for a table place, never taken from there)
+const crowd = () => G.np > 4;
+function deckTake(fill) {
   if (!G.deck.length && G.discard.length) { G.deck = G.discard; G.discard = []; shuffle(G.deck); lg('The discard pile is shuffled into a new deck.'); }
-  return G.deck.length ? G.deck.pop() : -1;
+  if (G.deck.length) return G.deck.pop();
+  if (fill || !crowd()) return -1;
+  const i = G.meadow.indexOf(meadowCards()[0]); if (i < 0) return -1;
+  const id = G.meadow[i]; G.meadow[i] = -1; use('crowd:meadow'); return id;
 }
 const JB = () => G && G.x && G.x.jubilee && BOX.jubilee, hl = s => (JB() ? BOX.jubilee.hand(s) : HAND) + (G.x && G.x.river && P(s).city.some(e => key(e.id) === 'river_bridge') ? G.x.river.pl[s].pearl : 0) + handPlus(s) - (SP() ? G.x.spider.held.length : 0);   // the river bridge and the Toll Arch raise the hand limit
 const handPlus = s => { let n = 0; for (const e of P(s).city) if (key(e.id) === 'toll_arch') n += e.tok; return n; };
-function draw(seat, n, force, inner) { const p = P(seat); let k = 0; if (!force && !inner && JB() && BOX.jubilee.draws(seat, n)) return 0; while (k < n && (force || p.hand.length < hl(seat))) { const c = force ? deckTake() : fit('hand', deckTake()); if (c < 0) break; p.hand.push(c); k++; } if (k && !force && !inner && JB()) BOX.jubilee.drawn(seat); if (k && !force && G.x && (G.x.mist || G.x.founder)) BOX.mist.drawn(seat, p.hand.slice(-k)); return k; }
-function refill() { for (let i = 0; i < G.meadow.length; i++) if (G.meadow[i] < 0 && !(SP() && G.x.spider.slot === i)) { const c = fit('meadow', deckTake()); if (c >= 0) G.meadow[i] = c; } }
+function draw(seat, n, force, inner) { const p = P(seat); let k = 0; if (!force && !inner && JB() && BOX.jubilee.draws(seat, n)) return 0; while (k < n && (force || p.hand.length < hl(seat))) { const c = force ? deckTake(true) : fit('hand', deckTake(true)); if (c < 0) break; p.hand.push(c); k++; } if (!force && k < n && crowd()) now('crowdDraw', { seat, n: n - k, first: !k && !inner }); if (k && !force && !inner && JB()) BOX.jubilee.drawn(seat); if (k && !force && G.x && (G.x.mist || G.x.founder)) BOX.mist.drawn(seat, p.hand.slice(-k)); return k; }
+// the choice of a card from the meadow while deck and discards are empty
+H.crowdDraw = d => {
+  const p = P(d.seat), c = meadowCards(); if (d.n <= 0 || p.hand.length >= hl(d.seat)) return;
+  if (G.deck.length || G.discard.length) { draw(d.seat, d.n, false, !d.first); return; }
+  ask(d.seat, 'murmur', 'The deck is empty: take a card from the meadow', c.map(id => ({ label: 'Take ' + cn(id), card: id, h: 'crowdTake', d: { seat: d.seat, n: d.n, first: d.first, id } })));
+};
+H.crowdTake = d => {
+  G.meadow[G.meadow.indexOf(d.id)] = -1; P(d.seat).hand.push(d.id); use('crowd:meadow');
+  now('crowdDraw', { seat: d.seat, n: d.n - 1 });
+  if (d.first && JB()) BOX.jubilee.drawn(d.seat); if (G.x && (G.x.mist || G.x.founder)) BOX.mist.drawn(d.seat, [d.id]);
+};
+H.crowdPass = d => { const p = P(d.seat); if (p.hand.length) { lg(p.name + ' discards the last ' + p.hand.length + (p.hand.length === 1 ? ' card.' : ' cards.')); G.discard.push(...p.hand.splice(0)); } };
+function refill() { for (let i = 0; i < G.meadow.length; i++) if (G.meadow[i] < 0 && !(SP() && G.x.spider.slot === i)) { const c = fit('meadow', deckTake(true)); if (c >= 0) G.meadow[i] = c; } }
 const blockedSlot = i => !!(G.grim && (G.grim.mb.indexOf(i) >= 0 || (SP() && BOX.spider.shut(i))));
 function meadowCards() { const o = []; for (let i = 0; i < G.meadow.length; i++) if (G.meadow[i] >= 0 && !blockedSlot(i)) o.push(G.meadow[i]); return o; }
 function gain(seat, o) { const p = P(seat); for (const r of RES) if (o[r]) p.res[r] += o[r]; }
@@ -241,6 +258,9 @@ function grimClaimBasic() {
 }
 
 // ================= setup =================
+const handAt = (np, i) => 5 + (np > 4 ? i >> 1 : i);   // 5 6 7 8, and with 5 or 6 players 5 5 6 6 7 7
+// 5 and 6 seats belong to the jubilee box; one set of legends has 5 of each kind, so 6 players use both sets
+HB.crowdBoxes = (b, np) => { const o = Object.assign({}, b, { jubilee: true }); if (np > 5 && !o.mist && (o.renown || o.renownx)) o.renown = o.renownx = true; return o; };
 function newGame(o) {
   o = o || {};
   const seed = (o.seed != null ? o.seed : Math.floor(Math.random() * 2147483647)) >>> 0;
@@ -248,7 +268,8 @@ function newGame(o) {
   let solo = o.solo || null;
   if (!solo && pl.length === 1) solo = { difficulty: 1 };
   const two = !!(solo && solo.two); if (solo) { pl = pl.slice(0, two ? 2 : 1); if (typeof solo.difficulty === 'string') solo.difficulty = Math.max(1, DATA.soloLevels.indexOf(solo.difficulty) + 1) || +solo.difficulty || 1; solo = { difficulty: Math.max(1, Math.min(3, solo.difficulty | 0 || 1)), harder: (solo.harder || []).filter(k => HB.HARDER[k]) }; }
-  else if (pl.length > 4 || pl.length < 2) throw new Error('2-4 players (or solo)');
+  else if (pl.length > 6 || pl.length < 2) throw new Error('2-6 players (or solo)');
+  if (pl.length > 4) o = Object.assign({}, o, { boxes: HB.crowdBoxes(o.boxes, pl.length) });
   const np = pl.length;
   G = {
     v: 1, seed, rng: seed, np, solo: solo ? { difficulty: solo.difficulty } : null,
@@ -263,12 +284,12 @@ function newGame(o) {
   pl.forEach((x, i) => {
     G.players.push({ name: x.name || ('Player ' + (i + 1)), ai: x.ai || null, seat: i, hand: [], city: [], res: newRes(), pts: 0, workers: 2, lost: 0, season: 0, passed: false, dep: [] });
   });
-  for (let i = 0; i < np; i++) draw(i, two ? 5 : 5 + i, true);   // two against the spider: 5 cards each
+  for (let i = 0; i < np; i++) draw(i, two ? 5 : handAt(np, i), true);   // two against the spider: 5 cards each
   const fi = []; for (let i = 0; i < DATA.forest.length; i++) if (inBox(DATA.forest[i])) fi.push(i);
   shuffle(fi); G.forest = fi.slice(0, np >= 3 || two ? 4 : 3);   // she counts as a player
   DATA.basicEvents.forEach((e, i) => { if (inBox(e)) G.bev.push({ k: i, o: -1 }); });
   const si = []; for (let i = 0; i < DATA.specialEvents.length; i++) if (inBox(DATA.specialEvents[i])) si.push(i);
-  shuffle(si); for (const i of si.slice(0, 4)) G.sev.push({ k: i, o: -1, tuck: [], hid: false, stock: newRes() });
+  shuffle(si); for (const i of si.slice(0, Math.max(4, np))) G.sev.push({ k: i, o: -1, tuck: [], hid: false, stock: newRes() });
   if (solo) G.grim = { diff: solo.difficulty, city: [], pts: 0, mb: [], fi: 0, bi: 4, ji: -1 }; if (solo && solo.harder.length) G.grim.v = solo.harder;
   lg(solo ? 'A solo game against ' + DATA.soloName + ' (' + DATA.soloLevels[solo.difficulty - 1] + ') begins.' : 'A game for ' + np + ' begins. ' + pn(0) + (pn(0) === 'You' ? ' go first.' : ' goes first.'));
   boxes('setup'); if (G.x) flow();
@@ -333,7 +354,7 @@ function locLabel(l) {
 function locOpts(seat) {
   const p = P(seat), out = [];
   DATA.basic.forEach((b, i) => { if (!b.shared && occCount('basic', i) > 0) return; out.push({ k: 'basic', i, label: b.name + ' - ' + b.text }); });
-  const cap = G.np === 4 ? 2 : 1;
+  const cap = G.np >= 4 ? 2 : 1;
   G.forest.forEach((fi, i) => {
     if (occCount('forest', i) >= cap) return;
     if (DATA.forest[fi].key === 'forest_twig_exchange' && p.res.twig < 3) return;
@@ -527,12 +548,12 @@ function doAction(seat, m) {
     lg(p.name + ' prepares for ' + SEASONS[p.season + 1] + '.');
     now('prepare', { seat });
   } else if (m.type === 'pass') {
-    p.passed = true; lg(p.name + ' passes.'); if (G.x) now('boxHook', { fn: 'passed', seat });
+    p.passed = true; lg(p.name + ' passes.'); if (G.x) now('boxHook', { fn: 'passed', seat }); if (crowd()) now('crowdPass', { seat });
   } else if (BOX[m.box] && G.x && G.x[m.box]) BOX[m.box].act(seat, m);
   else throw new Error('bad move');
 }
 H.endTurn = d => {
-  G.turn++;
+  G.turn++; if (crowd()) refill();
   if (G.players.every(p => p.passed)) { finish(); return; }
   let n = G.cur;
   for (let k = 0; k < G.np; k++) { n = (n + 1) % G.np; if (!P(n).passed) { G.cur = n; return; } }
@@ -1220,7 +1241,7 @@ function checkInvariants(g) {
   const occ = {};
   for (const p of g.players) for (const pl of p.dep) { if (pl.big === 'shadow_lynx') continue; if (pl.cat) continue; const k = pl.k + ':' + (pl.i != null ? pl.i : pl.c); occ[k] = (occ[k] || 0) + 1; }
   DATA.basic.forEach((b, i) => { if (!b.shared && (occ['basic:' + i] || 0) + ((g.grim && g.grim.bi === i) ? 1 : 0) > 1) err.push('exclusive basic overfull ' + i); });
-  g.forest.forEach((f, i) => { if ((occ['forest:' + i] || 0) + ((g.grim && g.grim.fi === i) ? 1 : 0) > (g.np === 4 ? 2 : 1)) err.push('forest overfull ' + i); });
+  g.forest.forEach((f, i) => { if ((occ['forest:' + i] || 0) + ((g.grim && g.grim.fi === i) ? 1 : 0) > (g.np >= 4 ? 2 : 1)) err.push('forest overfull ' + i); });
   return err;
 }
 
@@ -1230,7 +1251,7 @@ Object.assign(HB, {
   cardOf: id => def(id), cardKey: key, cardName: cn, NCARDS, NALL, inPlay, BOX, HAND, CITY, RES, SEASONS,
   cityCount: (g, seat) => withG(g, () => cityCount(P(seat))),
   // internals the AI and tests use
-  _: { stuck, foolTargets, giveCard, cardRecips, rn, inBox, destOK, withG, locOpts, howOptions, placeable, occTargets, rnd, shuffle, lg, now, flow, ask, H, PROD, SIMPLE, ONPLAY, later, use, gain, payRes, meadowCards, pn, cityCount, startPlay, placeInCity, evOK, destOK, availW, deckTake, draw, refill, cityEntries, grimScore, scoreOf, resRecips, cardRecips, pickRecip, giveCard, plain, lim: s => hl(s), destFx, sevScore, FOREST, EVFX, ent, def, key, cn, rsum, afford, dungeonPrisoners, judgeSwaps, queenCands, innCands, boxPay, activateProduction, removeFromCity, getG: () => G },
+  _: { stuck, foolTargets, giveCard, cardRecips, rn, inBox, destOK, withG, locOpts, howOptions, placeable, occTargets, rnd, shuffle, lg, now, flow, ask, H, PROD, SIMPLE, ONPLAY, later, use, gain, payRes, meadowCards, pn, cityCount, startPlay, placeInCity, evOK, destOK, availW, handAt, deckTake, draw, refill, cityEntries, grimScore, scoreOf, resRecips, cardRecips, pickRecip, giveCard, plain, lim: s => hl(s), destFx, sevScore, FOREST, EVFX, ent, def, key, cn, rsum, afford, dungeonPrisoners, judgeSwaps, queenCands, innCands, boxPay, activateProduction, removeFromCity, getG: () => G },
 });
 if (typeof module === 'object' && module.exports) module.exports = HB;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

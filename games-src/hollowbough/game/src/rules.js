@@ -40,7 +40,7 @@ const PAGES = () => [
   { id: 'cards', title: 'Play a card', blocks: [
     ['row', cardPic('bramble_allotment'), 'From your hand or the meadow', 'Pay the price. Eight cards lie in the meadow; a taken card is replaced.'],
     ['row', I('berry'), 'Prices', 'Paid in twigs, resin, pebbles and berries.'],
-    ['line', 'Your hand holds 8 cards. A <b>unique</b> card can be in your city once. A common card as often as you like.'],
+    ['line', 'Your hand holds ' + (G && G.np > 4 ? 7 : 8) + ' cards. A <b>unique</b> card can be in your city once. A common card as often as you like.'],
     ['note', 'No room in your city, no card. Some [[cheaper|cheaper ways]] exist.']], size: CARD },
   { id: 'goods', title: 'The four resources', blocks: [
     ['row', I('twig'), 'Twigs', 'Mostly for buildings.'],
@@ -70,7 +70,7 @@ const PAGES = () => [
     ['row', cardPic('glowworm_playhouse'), 'Purple, Prosperity', 'Bonus points at the end.']], size: CARD },
   { id: 'seasons', title: 'Seasons', blocks: [
     ['line', 'Everyone starts in Winter with 2 workers. When all are out, <b>Prepare</b>: they come home.'],
-    ['row', Se(1), 'Spring', '+1 worker. Green cards produce.'],
+    ['row', Se(1), 'Spring', (G && G.x && G.x.jubilee ? 'No new worker with powers.' : '+1 worker.') + ' Green cards produce.'],
     ['row', Se(2), 'Summer', '+1 worker. Take up to 2 meadow cards. No production.'],
     ['row', Se(3), 'Autumn', '+2 workers. Green cards produce again.'],
     ['note', 'Each player moves through seasons alone. Workers on the Long Road, the Glade and the Cloister stay.']] },

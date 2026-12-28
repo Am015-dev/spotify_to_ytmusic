@@ -114,7 +114,7 @@ Things and rules: how many are in with the published number and function. A box 
 | hollowbough | Renowned cards, first set | 12 of 13 | 7 of 13 | 0 | 7 | 0 | 0 | incomplete |
 | hollowbough | The river box | 58 of 59 | 19 of 19 | 0 | 1 | 0 | 0 | incomplete |
 | hollowbough | River box extras | 5 of 5 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
-| hollowbough | The jubilee box | 42 of 49 | 10 of 27 | 0 | 24 | 0 | 0 | incomplete |
+| hollowbough | The jubilee box | 44 of 49 | 20 of 29 | 0 | 14 | 0 | 0 | incomplete |
 | hollowbough | The mountain box | 51 of 61 | 13 of 22 | 0 | 19 | 0 | 0 | incomplete |
 | hollowbough | Mountain box extras | 4 of 9 | 1 of 7 | 0 | 11 | 0 | 0 | incomplete |
 | hollowbough | The railway box | 89 of 94 | 19 of 28 | 0 | 14 | 0 | 0 | incomplete |
