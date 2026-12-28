@@ -1,0 +1,2 @@
+// One moment as a picture: node tools/scene.js <size> <out.png> <q> '<js in the page, may be async>' [wait ms]
+const { open } = require('./page.js'); (async () => { const [, , size, out, q, js, ms] = process.argv, P = await open(size, q); await P.page.evaluate('(async()=>{' + js + '})()'); await P.page.waitForTimeout(+ms || 1200); await P.page.screenshot({ path: out, scale: 'css' }); console.log(size, P.errs.join(' ') || 'ok', JSON.stringify(await P.page.evaluate(() => TB.info()))); await P.close(); })().catch(e => { console.log('FAIL', e.message); process.exit(1); });
