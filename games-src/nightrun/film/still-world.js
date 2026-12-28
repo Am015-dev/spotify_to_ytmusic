@@ -11,9 +11,9 @@ function build(seed){
  const b=(x,y,d,k,sx,sy,sd,c,kk=0,p=[0,0,0,0])=>o.push(x,y,d,k,sx,sy,sd,r(),c[0],c[1],c[2],kk,p[0],p[1],p[2],p[3]);
  const lamp=(x,y,d,c,p)=>lamps.push({x,y,d,c,p});
  // upright board standing out from the wall; flat board on the wall
- const upright=(sd,d,y,w,c,big)=>{const i=Math.floor(r()*WD.length),n=WD[i].length,h=n*w*1.02,x=sd*(W-w*.5-.7);b(x,y,d,3,w,h,.5,c,big?1.25:3.9,[i,1,big?1:0,n]);b(sd*(W-.4),y+h*.2,d,1,.9,.16,.16,[.05,.05,.06]);b(sd*(W-.4),y+h*.8,d,1,.9,.16,.16,[.05,.05,.06]);
+ const upright=(sd,d,y,w,c,big)=>{if(big&&c===NEON[5])c=NEON[1];const i=Math.floor(r()*WD.length),n=WD[i].length,h=n*w*1.02,x=sd*(W-w*.5-.7);b(x,y,d,3,w,h,.5,c,big?1.25:3.9,[i,1,big?1:0,n]);b(sd*(W-.4),y+h*.2,d,1,.9,.16,.16,[.05,.05,.06]);b(sd*(W-.4),y+h*.8,d,1,.9,.16,.16,[.05,.05,.06]);
   for(let k=0;k<3;k++)lamp(x,y+h*(k+.5)/3,d,c,(big?26:13)*w);};
- const flat=(sd,d,y,h,c,big)=>{const i=Math.floor(r()*WD.length),w=h*2.56;b(sd*(W-.35),y,d,3,.5,h,w,c,big?1.15:3.6,[i,0,big?1:0,1]);lamp(sd*(W-1.2),y+h*.5,d-w*.25,c,(big?16:9)*h);lamp(sd*(W-1.2),y+h*.5,d+w*.25,c,(big?16:9)*h);};
+ const flat=(sd,d,y,h,c,big)=>{if(big&&c===NEON[5])c=NEON[1];const i=Math.floor(r()*WD.length),w=h*2.56;b(sd*(W-.35),y,d,3,.5,h,w,c,big?1.15:3.6,[i,0,big?1:0,1]);lamp(sd*(W-1.2),y+h*.5,d-w*.25,c,(big?16:9)*h);lamp(sd*(W-1.2),y+h*.5,d+w*.25,c,(big?16:9)*h);};
  const strip=(sd,d,y0,y1,c)=>{b(sd*(W-.25),y0,d,6,.42,y1-y0,.42,c,3.4);for(let y=y0+4;y<y1;y+=9)lamp(sd*(W-.9),y,d,c,13);};
  for(const sd of[-1,1]){let d=8,nr=0;while(d<L-6){
   const at=d%100;if(at<7){d+=7-at;continue;}const left=94-at;if(left<9){d+=left+13;continue;}
@@ -44,7 +44,7 @@ function build(seed){
   // second row: towers behind
   for(let d=20;d<L-10;d+=R(30,52)){const st=pick([1,2,1,3]),h=R(95,215),w=R(24,38);b(sd*R(66,105),0,d,0,w,h,w,WALL[pick([1,4,0])],0,[st,R(.3,.5),0,0]);if(r()<.3){const c=pick(NEON);b(sd*(W+40),h-3,d,6,1,3,w,c,2.2);}}
   // the street: lamps, posts, boxes at the kerb
-  for(let d=14;d<L;d+=25){if(d%100<8)continue;const x=sd*11.7;b(x,0,d,1,.18,8.4,.18,[.06,.065,.07],0,[1,0,0,0]);b(x-sd*1.1,8.3,d,1,2.4,.12,.14,[.06,.065,.07],0,[1,0,0,0]);b(x-sd*2.1,8.16,d,2,.9,.12,.34,[1,.74,.42],22);lamp(x-sd*2.1,8,d,[1,.70,.38],75);}
+  for(let d=14;d<L;d+=25){if(d%100<8)continue;const x=sd*11.7;b(x,0,d,1,.18,8.4,.18,[.06,.065,.07],0,[1,0,0,0]);b(x-sd*1.1,8.3,d,1,2.4,.12,.14,[.06,.065,.07],0,[1,0,0,0]);b(x-sd*2.1,8.22,d,1,1.1,.16,.5,[.05,.05,.055]);b(x-sd*2.1,8.1,d,2,.8,.11,.3,[1,.74,.42],16);lamp(x-sd*2.1,8,d,[1,.70,.38],75);}
   for(let d=0;d<L;d+=100)for(const q of[-10,10]){const e=(d+q+L)%L;b(sd*11.6,0,e,1,.2,6.4,.2,[.05,.05,.055]);b(sd*8.4,6.3,e,1,6.4,.14,.14,[.05,.05,.055]);b(sd*5.6,5.4,e,1,.42,1.15,.34,[.03,.03,.03]);b(sd*5.6,(d/100)%2?6.1:5.6,e-.2,2,.28,.28,.1,(d/100)%2?[1,.06,.03]:[.1,1,.45],12);}
   for(let i=0;i<150;i++){const e=R(0,L);if(e%100<9||e%100>91)continue;b(sd*R(12.4,15.6),0,e,1,R(.4,1.3),R(.6,1.8),R(.4,1.4),pick([[.12,.10,.08],[.05,.09,.08],[.14,.05,.04],[.10,.10,.11]]));}
  }

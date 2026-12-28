@@ -2,8 +2,8 @@
 Status: ready, running, look (coordinator looks), owner (waits for his yes), blocked, done (delete the row). Fails: after the 1st one model up, after an Opus fail: blocked. `PAUSED: no`
 | # | Job | Status | Model | Fails | Next |
 |---|---|---|---|---|---|
-| 1 | Nightrun flight: one live scene beside the taxi film | running (round 1 of 5 on `games/test/nightrun-still/`) | Opus | 0 | owner's yes, then into the real flight |
-| 2 | Nightrun on foot: WORLD done 18:47; PEOPLE and WAY | running | Opus | 0 | join, two strangers at 7 or more, test page, owner |
+| 1 | Nightrun flight scene: done 19:00 (round 5, judges 4 to 6 of 10, film 6 to 8); not a game, only the base for row 8 | done | - | 0 | row 8 |
+| 2 | Nightrun on foot: WORLD and PEOPLE done, playable at `games/test/nightrun-new/?street=new`; WAY | running | Opus | 0 | seen 19:05: a knife man runs behind me for ever, hints cover the place signs; two strangers at 7, owner |
 | 3 | Overdrive start time: done, on the test page | owner | - | 0 | question 1 |
 | 4 | Redline rainy night in the real race: done, `?look=film`, flat shapes lit differently, far from the film | blocked | - | 0 | by row 1 (no new look before his yes); not published |
 | 5 | Loosened battery brake into all games, ONE build | owner | Haiku | 0 | his word on the Nebula test page |

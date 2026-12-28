@@ -19,6 +19,7 @@ Numbers below are the example's own, as a starting point. Ours: skill page `wiki
 ## 2. The way, step by step (stop at every gate)
 **Owner, 28 Dec 18:3x: "all the images on 3d now look shitty and not as the cab example, you are not using the playbook?" True: step 2 was skipped, many workers built whole games at once, and pages went online although the audit gave no game 8 everywhere.** From now on:
 - No new look work on any game before ONE real-time picture has his yes. First: Nightrun flight (`nightrun/film/still.html`, `proof/still/`). Only then the next game.
+- **Owner, 28 Dec 19:0x: "i do not want films i want games."** The film is only a measure for light and material. A look job hands in something one PLAYS (steer, shoot, win or lose) from round 2 on; clips and scenes to watch are no result. Order: controls answer at once, one sees what to do, 60 pictures a second on the laptop, then beauty. What looks better and plays worse is thrown out.
 - Every look picture is judged blind BESIDE a picture of the taxi film, not alone. 7 or more on hero, light, depth, material, colour, movement.
 - Measure brightness (0 to 255). Film: mean 65 to 86, 12 to 33 % of the picture under 40. Our flight had 30 and 81 % (too black), Overdrive by day 145 and 0 % (no dark at all).
 - Name honestly how a picture was made: calculated offline (minutes) or live.
