@@ -19,7 +19,7 @@ How seen: the four `games/test/` pages, 402x670 (x2, touch) and 1366x768, more t
 | Film curve | partly: sky and road near white | yes: `city-glsl.js:125` | no: none found | partly: none named, nothing burnt out |
 | My piece warmest or clearest | yes: red car (tiny on laptop) | partly: violet ship, pick-ups brighter | yes: lit ring round hero | partly: my blue ships weaker than red rivals |
 | Blur of movement | partly: speed lines at 112 km/h | no: none seen | does not fit: table stands still | does not fit: table stands still |
-| Calm middle | yes: road ahead clear | partly: signs, rain, pick-ups crowd it | partly: gate covers part of the board | partly: eleven name tags on ships |
+| Calm middle | yes: road ahead clear | partly: signs, rain, pick-ups crowd it | partly: gate covers part of the board | partly: ten name tags on ships |
 | Weight in movement | partly: could not judge (`50-cars.js:174`) | partly: could not judge (`actor-motion.js:22`) | partly: could not judge (`act3d.js:2`) | partly: could not judge (`film-act.js:13`) |
 | Every press seen | yes: arrows light up | yes: DASH ring lights | yes: card rises, says why not | yes: dials, FOCUS word |
 | Under 3 flashes a second | partly: not measured, no limit found | partly: code only (`city.js:83`) | partly: code only (`cave3d.js:96`) | partly: code only (`film-space.js:6`) |
