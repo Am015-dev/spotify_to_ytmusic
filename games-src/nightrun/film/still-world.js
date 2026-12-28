@@ -11,9 +11,9 @@ function build(seed){
  const b=(x,y,d,k,sx,sy,sd,c,kk=0,p=[0,0,0,0])=>o.push(x,y,d,k,sx,sy,sd,r(),c[0],c[1],c[2],kk,p[0],p[1],p[2],p[3]);
  const lamp=(x,y,d,c,p)=>lamps.push({x,y,d,c,p});
  // upright board standing out from the wall; flat board on the wall
- const upright=(sd,d,y,w,c,big)=>{const i=Math.floor(r()*WD.length),n=WD[i].length,h=n*w*1.02,x=sd*(W-w*.5-.7);b(x,y,d,3,w,h,.5,c,big?2.1:5.5,[i,1,big?1:0,n]);b(sd*(W-.4),y+h*.2,d,1,.9,.16,.16,[.05,.05,.06]);b(sd*(W-.4),y+h*.8,d,1,.9,.16,.16,[.05,.05,.06]);
+ const upright=(sd,d,y,w,c,big)=>{const i=Math.floor(r()*WD.length),n=WD[i].length,h=n*w*1.02,x=sd*(W-w*.5-.7);b(x,y,d,3,w,h,.5,c,big?1.25:3.9,[i,1,big?1:0,n]);b(sd*(W-.4),y+h*.2,d,1,.9,.16,.16,[.05,.05,.06]);b(sd*(W-.4),y+h*.8,d,1,.9,.16,.16,[.05,.05,.06]);
   for(let k=0;k<3;k++)lamp(x,y+h*(k+.5)/3,d,c,(big?26:13)*w);};
- const flat=(sd,d,y,h,c,big)=>{const i=Math.floor(r()*WD.length),w=h*2.56;b(sd*(W-.35),y,d,3,.5,h,w,c,big?1.9:5,[i,0,big?1:0,1]);lamp(sd*(W-1.2),y+h*.5,d-w*.25,c,(big?16:9)*h);lamp(sd*(W-1.2),y+h*.5,d+w*.25,c,(big?16:9)*h);};
+ const flat=(sd,d,y,h,c,big)=>{const i=Math.floor(r()*WD.length),w=h*2.56;b(sd*(W-.35),y,d,3,.5,h,w,c,big?1.15:3.6,[i,0,big?1:0,1]);lamp(sd*(W-1.2),y+h*.5,d-w*.25,c,(big?16:9)*h);lamp(sd*(W-1.2),y+h*.5,d+w*.25,c,(big?16:9)*h);};
  const strip=(sd,d,y0,y1,c)=>{b(sd*(W-.25),y0,d,6,.42,y1-y0,.42,c,3.4);for(let y=y0+4;y<y1;y+=9)lamp(sd*(W-.9),y,d,c,13);};
  for(const sd of[-1,1]){let d=8,nr=0;while(d<L-6){
   const at=d%100;if(at<7){d+=7-at;continue;}const left=94-at;if(left<9){d+=left+13;continue;}
@@ -36,8 +36,8 @@ function build(seed){
   for(let z=d+3.4;z<d+w-2;z+=6.4){const cc=r()<.7?[1,.62,.30]:pick(NEON);lamp(sd*(W-1.6),2.6,z,cc,R(5,16));if(r()<.6){b(sd*(W-.9),3.75,z,1,2,.16,5.2,pick([[.25,.05,.04],[.05,.12,.16],[.16,.15,.13],[.05,.05,.06]]));b(sd*(W-1.86),3.5,z,2,.07,.3,5.2,pick(NEON),1.1);}if(r()<.42){const i=Math.floor(r()*WD.length),n=pick(NEON);b(sd*(W-.55),4.1,z,3,.35,1.7,4.4,n,4.6,[i,0,r()<.35?1:0,1]);lamp(sd*(W-2),4.8,z,n,9);}}
   // light: strips on the edges, boards. Strong colour, a house either has one or it has none
   const n=pick(NEON);if(r()<.52)strip(sd,d+.2,5.6,h,n);if(r()<.16)strip(sd,d+w-.3,5.6,h,n);
-  if(r()<.82)upright(sd,d+R(1,3),R(9,Math.max(10,Math.min(44,h-34))),R(2.3,4.4),pick(NEON),r()<.55);
-  if(r()<.42)upright(sd,d+w*R(.45,.7),R(7,18),R(1.4,2.2),pick(NEON),r()<.3);
+  if(r()<.82)upright(sd,d+R(1,3),R(9,Math.max(10,Math.min(44,h-34))),R(2.1,3.6),pick(NEON),r()<.4);
+  if(r()<.6)upright(sd,d+w*R(.45,.7),R(7,18),R(1.4,2.2),pick(NEON),r()<.3);
   if(r()<.42)flat(sd,m+R(-3,3),R(10,Math.max(11,Math.min(50,h-12))),R(3.2,6),pick(NEON),r()<.5);
   if(r()<.24&&w>15){const c=pick(NEON),hh=R(9,14),ww=Math.min(w-4,R(10,17)),y=R(15,Math.max(16,h*.45));b(sd*(W-.45),y,m,4,.8,hh,ww,c,1.5);lamp(sd*(W-2.5),y+hh/2,m-3,c,120);lamp(sd*(W-2.5),y+hh/2,m+3,c,120);}
   d+=w;nr++;}
