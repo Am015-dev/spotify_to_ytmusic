@@ -83,7 +83,7 @@ const PURL=window.PURL={K:90/520,get PK(){return wcv!==cv?2.1:1.3;},   // W215/W
   hot(n,v){const b=ART.bm[n];if(!b){if(b===undefined)ART.load(n);return null;}const c=document.createElement('canvas');c.width=b.width;c.height=b.height;const x=c.getContext('2d');const P_=v==='c'?Math.round(b.height*.35):0;if(P_){c.width=b.width+2*P_;c.height=b.height+2*P_;}x.filter=v==='w'?'saturate(0) brightness(1.6)':v==='c'?`sepia(1) saturate(6) hue-rotate(150deg) brightness(1.1) blur(${Math.max(2,b.height*.18)}px)`:'hue-rotate(-55deg) saturate(2.6) brightness(1.2)';x.drawImage(b,P_,P_);if(P_){x.filter='none';x.globalCompositeOperation='lighter';x.drawImage(b,P_,P_);}if(P_&&window.createImageBitmap)createImageBitmap(c).then(i=>{ART.bm[n+'~'+v]=i;},()=>{});return ART.bm[n+'~'+v]=c;},   // ~o orange-red, ~w white, ~c W329 tracer: the streak over its own soft cyan glow, baked into one picture (padded so the blur is not cut) (made once per picture)
   pic(n,x,y,w,ang,hk){const v=/~([owc])$/.exec(n),b=v?(ART.bm[n]||this.hot(n.slice(0,-2),v[1])):ART.bm[n];if(!b&&v)return false;if(!b){if(b===undefined)ART.load(n);return false;}const h=w*b.height/b.width*(hk||1);ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(x,y);if(ang)ctx.rotate(ang);ctx.drawImage(b,-w/2,-h/2,w,h);ctx.restore();return true;},
   fade:b=>b.y<12?0:Math.min(b.x>W*.7?1-(b.x-W*.7)/(W*.3):1,1-(Math.hypot(b.x-P.x,b.y-P.y)-W*.55)/(W*.25)),
-  plain(b){return!b.wid||this.WARM.test(b.wid);},   // no weapon picture of its own: the standard shot
+  plain(b){return!b.wid||this.WARM.test(b.wid)||FILMV.live&&/^(pulse|rail)$/.test(b.wid);},   // no weapon picture of its own: the standard shot (film look: the pink pictures too, pink belongs to the enemy)
   shots(film){const ph=wcv!==cv,g=ph?1.4:1;   // W302: phone player shots 1.4x and thicker (owner: 'player bullets are not visible at all'); still under the enemy shots (drawn first)
     for(const b of G.pb){const fa=this.fade(b);if(fa<.05||film&&this.plain(b))continue;ctx.globalAlpha=Math.min(1,fa);const a=(b.vx||b.vy)?Math.atan2(b.vy,b.vx):0,wn=b.wid&&!this.WARM.test(b.wid)?'fx-w-'+b.wid+'-bullet':null;   // player shots keep the cool hues (cyan / white / violet); enemy shots own lime to orange
       if(wn&&this.pic(wn,b.x,b.y,44*g,a))continue;
@@ -104,7 +104,7 @@ const PURL=window.PURL={K:90/520,get PK(){return wcv!==cv?2.1:1.3;},   // W215/W
     const sh=G.shake;if(film)FILMV.draw(t,sh);ctx.save();if(sh)ctx.translate(rnd(-sh,sh)*.5,rnd(-sh,sh)*.5);
     if(!PT&&!film)this.bg(false,G.scroll);
     PB.pickups(t);   // W302: pickups have one owner, PB.pickups (pureboss.js)
-    FOEART.fr++;for(const e of G.en)if(!FILMV.has(e)&&!this.foe(e,t))drawEnemy(e,t);   // bosses / gate pylons: the old draw (no single sheet here yet)
+    FOEART.fr++;for(const e of G.en)if((e.type==='boss'||!FILMV.has(e))&&!this.foe(e,t))drawEnemy(e,t);   // bosses / gate pylons: the old draw (no single sheet here yet)
     if(ART.gh.length)ART.ghosts();
     this.shots(film);PB.ebul();
     for(const q of ART.fx)if(!q._h&&/muzzle/.test(q.k)){q.sz*=.5;q._h=1;}   // W219: the player's muzzle burst at half size (render-only fx list)
