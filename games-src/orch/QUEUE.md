@@ -33,3 +33,7 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 39 | Rumpus Cup, Dome Sweet Dome, Crumb Robbery tables: playable, last polish cut off by the limit; same clutter check as 35 | ready | after 35 shows the way |
 
 | 40 | rumpus-aim: aim first, real round from the first minute, one rule order after the book (owner 22:20) | running | proof/aim/round-1 about 22:55 |
+| 41 | nightrun-figures part A: Kai, knife man, grunt, gunman built after the owner's sheets (owner 22:25 "way off like stick figures") | running | proof/figures/kai.jpg about 23:05, show him |
+| 42 | nightrun-figures part B: shield man, bruiser, ninja, hound | running | proof/figures/shield.jpg about 23:05 |
+| 43 | nightrun-figures part C: his own drawings in the new street, `?men=drawn` | running | playable about 23:20, he chooses |
+| 38 | bug-tool-iphone | done 22:23 | restart devserve |
