@@ -60,5 +60,14 @@
   function reason(ev, id, R, L) { const e = ev[ev.length - 1], me = e.side === 0 && !L, W = e.side === 0 ? L : R, n = c => K[id(c)].name, T = at(ev, ev.length - 1, n);
     if (e.why === 'bench') { const b = [...ev].reverse().find(x => x.e === 'nobench'); return `${me ? 'Your bench was' : 'The bench of ' + W + ' was'} full: six places, and ${n(b.c)} was the seventh name.`; }
     const need = T.sum && T.raft ? T.raft.holds : null; return `${me ? 'You' : W} had no card left to play` + (T.sum && T.sum.side === e.side && need != null ? `: ${T.sum.got} against ${need} on the raft.` : '.'); }
-  const API = { flip, prepare, start, at, step, fresh, words, reason }; if (node) module.exports = API; else root.RCTale = API;
+  // what each of my names did in this match: k = knocked off (it was the last attacker), h = cards the rival needed against it on the raft, p = took a bench place, s = was played
+  function marks(ev, name, side = 0) { const M = {}, of = c => M[name(c)] = M[name(c)] || { k: 0, h: 0, p: 0, s: 0 }; let raft = null;
+    for (const e of ev) { if (e.e === 'play') { if (e.side === side) of(e.c).s++; else if (raft != null) of(raft).h++; if (e.how === 'open') raft = e.side === side ? e.c : null; } else if (e.e === 'knock' && e.side !== side) of(e.by[e.by.length - 1]).k++; else if (e.e === 'raft') raft = e.side === side ? e.c : null; else if (e.e === 'bench' && e.side === side) of(e.c).p = 1; } return M; }
+  // why I won or lost, only from what happened; at = the attack in which it was decided
+  function cause(ev, id) { const e = ev[ev.length - 1], n = c => K[id(c)].name, lost = e.side === 0, mine = marks(ev, n), theirs = marks(ev, n, 1), top = (M, f) => Object.keys(M).sort((a, b) => M[b][f] - M[a][f])[0], and = L => L.join(' and '); let at = ev.length - 1, more = ''; while (at > 0 && ev[at].e !== 'turn') at--;
+    const nb = [...ev].reverse().find(x => x.e === 'nobench'), idle = Object.keys(mine).filter(x => mine[x].p && !mine[x].k && !(nb && n(nb.c) === x)).sort((a, b) => mine[a].h - mine[b].h).slice(0, 2), wall = top(theirs, 'h'), best = top(mine, 'h'), hit = top(mine, 'k');
+    if (lost && e.why === 'bench') more = idle.length ? `${and(idle)} took ${idle.length > 1 ? 'places' : 'a place'} and never knocked anybody off.` : ''; else if (lost) more = wall && theirs[wall].h > 2 ? `Their ${wall} alone cost you ${theirs[wall].h} cards.` : idle.length ? `${and(idle)} never knocked anybody off.` : '';
+    else more = best && mine[best].h > 2 ? `Your ${best} alone cost them ${mine[best].h} cards.` : hit && mine[hit].k > 1 ? `Your ${hit} knocked ${mine[hit].k} off.` : '';
+    return { at, text: (e.why === 'bench' ? `${lost ? 'Lost' : 'Won'}: ${n(nb.c)} was ${lost ? 'your' : 'their'} seventh name and found no place.` : lost ? 'Lost: you ran out of cards.' : 'Won: they ran out of cards.') + (more ? ' ' + more : '') }; }
+  const API = { flip, prepare, start, at, step, fresh, words, reason, marks, cause }; if (node) module.exports = API; else root.RCTale = API;
 })(this);

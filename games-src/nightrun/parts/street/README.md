@@ -9,6 +9,7 @@ Build-order parts (`build.py` finds them by name, order is in `build.py`). Files
 - `footstage.js`: the finished on-foot stage (7 sections, Warden gate)
 - `purefoot.js`: the street drawn with the owner's art only (W217, flag purefoot, ?purefoot=0 = old)
 - `streetlook.js`: on-foot street look on phones: one world scale, portrait layout, 3-layer parallax, clip-safe po
+- Film look (Settings > Look): `purefoot.js` asks `FILMST.back` (../../film/street-game.js) for the 3D street instead of the painted one; false = the painted one. Test: qa/film-street-test.js, pictures: qa/film-street-shots.js
 
 Hook homes defined here (`hookable`): none.
 Hook layers registered here (`HOOK.name(prev=>...)` / `DRAW.extra`): none.

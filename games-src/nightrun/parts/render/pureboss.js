@@ -17,18 +17,20 @@ const PB=window.PB={hud:0,   // >0 while a HUD function runs (qa/pureprobe.js co
       if(l.t<2*BT.spb)this.pic('fx-eb-aim-line',700,0,1400,10,0,.9);else this.pic('fx-eb-laser-sweep',700,0,1400,40,0,.95);ctx.restore();}
     const wd=(wcv!==cv?1.9:1.2)*(ak===6?e.r*3.6*b.width/b.height:e.r*[3.6,3.4,3,3.2,3.2,3.6,0,3.4,3.4,3.4][ak]),   // art only (e.r stays the hitbox); a phone boss body is >= 40% of the short side
       mv=UIK.boss[nm]&&UIK.boss[nm].move||'air',by=mv==='air'?Math.sin(t*1.6)*3:0,tl=mv==='air'?Math.sin(t*.9)*.035:0;
-    {const R=wd*.9,g=ctx.createRadialGradient(e.x,e.y,R*.7,e.x,e.y,R*1.9);g.addColorStop(0,'rgba(0,0,0,.2)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.save();ctx.fillStyle=g;ctx.fillRect(e.x-R*1.9,e.y-R*1.9,R*3.8,R*3.8);ctx.restore();}   // W239: a soft vignette (<= 20%) on the backdrop band behind the boss, never on its pixels (drawn before it)
+    const LT=FILMV.live?.6:undefined,spr=w=>{if(LT)ctx.filter='brightness(1.2)';SPR.boss(e,nm,w,by,tl,e.flash>0);if(LT)ctx.filter='none';};   // film look: lifted and rim-lit, so the boss stands off the dark city
+    const mod=FILMV.has(e),ink=mod?(w,h,fn)=>{const o=ctx;ctx=this.NO||(this.NO=document.createElement('canvas').getContext('2d'));try{fn();}finally{ctx=o;}}:PURL.ink.bind(PURL);   // a boss with a model of its own (film.js): the sprite still does its sums (the rules read e._dw, e._dh, e.y), but paints nothing
+    if(!mod){const R=wd*.9,g=ctx.createRadialGradient(e.x,e.y,R*.7,e.x,e.y,R*1.9);g.addColorStop(0,'rgba(0,0,0,.2)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.save();ctx.fillStyle=g;ctx.fillRect(e.x-R*1.9,e.y-R*1.9,R*3.8,R*3.8);ctx.restore();}   // W239: a soft vignette (<= 20%) on the backdrop band behind the boss, never on its pixels (drawn before it)
     ctx.save();ctx.translate(e.x,e.y);
     if(rotMode){const f=Math.min(1,PB.maxW()/(e._dw||wd*1.2));ctx.rotate(Math.PI/2);   // portrait: the world is turned upright by render(), so turn the sheet back (feet down), shrunk to fit and centred on the hitbox
-      const bw=wd*f*1.5+12;PURL.ink(bw,bw*b.height/b.width+12,()=>SPR.boss(e,nm,wd*f,by,tl,e.flash>0));const w=e._dw||0,h=e._dh||0;e._bb={x0:e.x-h/2,x1:e.x+h/2,y0:e.y-w/2,y1:e.y+w/2,cx:e.x,cy:e.y};}
-    else{const bw=wd*1.5+12;PURL.ink(bw,bw*b.height/b.width+12,()=>SPR.boss(e,nm,wd,by,tl,e.flash>0));}   // W244: boss in the same outline / shadow / lit edge as every ship
+      const bw=wd*f*1.5+12;ink(bw,bw*b.height/b.width+12,()=>spr(wd*f),LT);const w=e._dw||0,h=e._dh||0;e._bb={x0:e.x-h/2,x1:e.x+h/2,y0:e.y-w/2,y1:e.y+w/2,cx:e.x,cy:e.y};}
+    else{const bw=wd*1.5+12;ink(bw,bw*b.height/b.width+12,()=>spr(wd),LT);}   // W244: boss in the same outline / shadow / lit edge as every ship
     if(e.b2s)this.shield(e,t);ctx.restore();return true;},
   maxW(){return H*.84*.9;},   // phone: the body is at most 90% of the play width left after an 8% margin on each side
   keep(e){if(!rotMode||!e._dw)return;const hw=e._dw/2+H*.1;e.y=clamp(e.y,hw,H-hw);},   // the boss stays inside the field (its y is the screen's x)
   gate(e,t){ctx.save();ctx.translate(e.x,0);const top=e.gy-e.gap/2,bot=e.gy+e.gap/2,fl=e.flash>0;
     if(e.on){for(const [y0,y1] of[[0,top],[bot,H]])this.pic('fx-eb-laser-sweep',0,(y0+y1)/2,y1-y0,36,Math.PI/2,.95);}
     else if(e.tele){for(const [y0,y1] of[[0,top],[bot,H]])this.pic('fx-eb-aim-line',0,(y0+y1)/2,y1-y0,8,Math.PI/2,.5+.4*Math.abs(Math.sin(t*8)));}
-    for(const y of[top,bot])if(!FOEART.post(e,y,y===top,fl))gatePost(y,y===top,fl);
+    if(!FILMV.has(e))for(const y of[top,bot])if(!FOEART.post(e,y,y===top,fl))gatePost(y,y===top,fl);
     ctx.restore();return true;},
   // W302: ONE owner for every enemy shot. The owner's shot pictures (painted on black) are gradient-mapped once to the reserved enemy hue (alpha from
   // their own light: dark -> clear, mid -> danger pink, hot -> white), then each size gets a dark ink outline (8 offset copies of the silhouette) and is
@@ -57,7 +59,7 @@ const PB=window.PB={hud:0,   // >0 while a HUD function runs (qa/pureprobe.js co
       if(b.k==='r'){this.eshot('fx-bullet-rocket',b.x,b.y,Math.max(r*8,mn*1.8),0,a);continue;}
       if(b.ew||b.k==='m'){this.eshot('fx-eb-mine',b.x,b.y,Math.max(r*5,mn*1.3));continue;}
       this.eshot('fx-bullet-shell',b.x,b.y,Math.max(r*5.2,mn));}},
-  pickups(t){for(const p of G.pk){const y=p.y+Math.sin(p.bob)*3;ctx.save();ctx.translate(p.x,y);PURL.ink(56,56,()=>{if(p.t==='pw')PW.coin(p.k,16);else pkPaint(p,t);},.3,'pk|'+p.t+'|'+p.k+'|'+(p.t==='pw'?PURL.fk(SPR.PK[p.k]||'',G.t):p.t==='shard'?Math.round(Math.abs(Math.cos(t*3+p.bob))*6):Math.round(Math.sin(t*2+p.bob)*4)));ctx.restore();}},   // W244: pickups sit in the scene with the same ink shadow   // power-ups: the owner's icon only (no glow disc, dashed ring or name)
+  pickups(t){for(const p of G.pk){if(FILMV.live&&p.t==='shard')continue;const y=p.y+Math.sin(p.bob)*3;ctx.save();ctx.translate(p.x,y);PURL.ink(56,56,()=>{if(p.t==='pw')PW.coin(p.k,16);else pkPaint(p,t);},.3,'pk|'+p.t+'|'+p.k+'|'+(p.t==='pw'?PURL.fk(SPR.PK[p.k]||'',G.t):p.t==='shard'?Math.round(Math.abs(Math.cos(t*3+p.bob))*6):Math.round(Math.sin(t*2+p.bob)*4)));ctx.restore();}},   // W244: pickups sit in the scene with the same ink shadow   // power-ups: the owner's icon only (no glow disc, dashed ring or name)
   bar(w){const b=G.boss;if(!b||!(b.max>0))return;   // W324: the boss bar with its name (it was one 4 px line): shows from the moment the boss is spawned, boss and mini-boss alike
     const ph=w<600,bw=ph?w-28:Math.max(160,Math.min(480,w-424)),bh=ph?10:14,x=ph?(w-bw)/2:Math.max((w-bw)/2,400),y=ph?66:40,f=clamp(b.hp/b.max,0,1),lab=(b.mini?'MINI-BOSS · ':'BOSS · ')+b.nm,ck=(cv.getBoundingClientRect().width/cv.width||1)*Math.hypot(ctx.getTransform().a,ctx.getTransform().b)||1,fs=Math.max(ph?13:15,Math.ceil(11.2/ck));   /* W326: >= 11 px ON SCREEN (hud-cover-test: 9.2 px at 390, 7.1 at 375) */
     ctx.save();ctx.textBaseline='alphabetic';ctx.font='700 '+fs+'px "Chakra Petch",sans-serif';ctx.textAlign='left';

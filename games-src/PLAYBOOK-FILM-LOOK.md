@@ -1,7 +1,7 @@
-# Playbook: film look (owner, 28 Dec: "try more advanced graphics 3d"; second version, rebuilt from the code of his example)
+# Playbook: film look (owner, 28 Dec: "try more advanced graphics 3d"; third version, with what eight trials of 28 Dec taught us)
 Example: github.com/ezjones/cab-9-chase (MIT), a taxi chase through neon rain, 37.5 s of film. Every source file read on 28 Dec, very long lines only in part. **No Blender, no models, no textures, no engine: all is code.**
 **The full knowledge base (wiki and working code) is the skill `film-look`: `.claude/skills/film-look/`.** This file is the short way through it.
-Numbers below are the example's own, as a starting point. Ours come after the trials (`redline-rally/film-code/`, `redline-rally/film/`, `crumb-robbery/film/`). How to build: `briefs/film-look.md`.
+Numbers below are the example's own, as a starting point. Ours: skill page `wiki/10-what-we-learned.md`; our code to take over: `wiki/11-our-code.md`. How to build: `briefs/film-look.md`.
 
 ## 1. The ten things that make it good
 1. **Everything is a function of time.** place(t), lean(t), sparks(t): any picture can be made alone, in any order, and is the same each time. For us: an animation is `f(event, t)`, never "add a bit every frame". Then pause, skip, 2x, reduced motion and tests come for free.
@@ -26,6 +26,7 @@ Numbers below are the example's own, as a starting point. Ours come after the tr
 | 5 Sparks, shake, sound | read from the hit list | do they come from the real point? |
 | 6 Full picture | materials, light, water, finishing | side by side with the still of step 2 |
 | 7 On devices | size, first picture, work per picture, phone and laptop | then the gates of PLAYBOOK-MISTAKES.md |
+**Steps 3 and 4 are where we are behind the example (28 Dec): we made eight beautiful pictures and hardly one grey film with his notes. No job skips them any more.**
 One topic per round. The example needed four rounds: picture, camera, weight, render. A preview must take minutes, never the full quality.
 
 ## 3. Recipes (from its shaders)
@@ -45,8 +46,8 @@ One topic per round. The example needed four rounds: picture, camera, weight, re
 The example needs 1.5 to 2 s a picture on a strong graphics card: never live. In a board game the camera stands still, and that is our luck.
 | Way | How | Good for |
 |---|---|---|
-| **A. Code in the page** (closest to the example, on trial) | our own shaders on the player's graphics card; while the table stands still the light adds up to film quality; phones get the same materials with cheap mirrors | wet, shiny, glowing worlds; no picture files at all |
-| **B. Painted once** (on trial) | the still set calculated offline, shipped as a picture with depth; pieces live, in the same light. Our machines have no graphics card, so Blender's Cycles stands in for the example's renderer | worlds full of small things; weak phones |
+| **A. Code in the page** (closest to the example; our first choice when the camera moves or comes near) | our own shaders on the player's graphics card; while the table stands still the light adds up to film quality; phones get the same materials with cheap mirrors | wet, shiny, glowing worlds; no picture files at all |
+| **B. Painted once** (first choice when the camera never moves) | the still set calculated offline, shipped as a picture with depth; pieces live, in the same light. Our machines have no graphics card, so Blender's Cycles stands in for the example's renderer | worlds full of small things; weak phones |
 | **C. Short film** | 2 to 5 s for a great moment, by A, by B or by Flow from our own first and last picture | at most three in a game; may be skipped |
 What differs from a film, always: the camera stays (law 1), every space, number and piece can be read at 402x724, nothing is drawn at rest, reduced motion gets stills, no smear on anything I must read.
 
@@ -84,14 +85,18 @@ Ideas (world, light, material, faces), title films, and great moments between tw
 - A clip that goes into a game: cut, sound off, under 1.5 MB, listed in `credits.html`.
 - Open, look it up at Google before a game with such a clip is SOLD: the commercial terms of the owner's plan. Several sites say every clip carries an invisible mark; a visible mark may have to be switched off.
 
-## 8. What we know so far
-- What made our look trials of 28 Dec good: one material seen at first sight, one joke in every figure, one line of text, a still camera, a second worker for the rules.
-- Weak points each time: tall or many figures hide numbers; picture and line say different things; nobody tried a real phone.
-- Blender 5.3 as a Python module runs on the workers' machines: 8 s for a simple 804x1340 picture on 4 cores.
-- 28 Dec, first four hand-ins (all measured without a graphics card; real devices still open, `?fps=1`):
-  - Code only (Redline `film-code/`): 116 KB, no pictures; sharp at any zoom; overtaking film nearest to the example. Phone 86 to 170 ms a picture in software.
-  - Blender set (Redline `film/`): most like a photo from far, soft when the camera goes close. Bake the close views too, or keep the camera far.
-  - Nightrun city and ships (`nightrun/film/`): raw WebGL2 by code, about 72,000 + 237,000 triangles, 106 + 11 draw calls; calm grey values behind the play, one pink kept for enemy shots.
-- Rule of thumb until the devices say otherwise: moving camera or endless world = code; still board seen from one place = Blender set.
-- Look at the RUNNING picture, not only at stills: the city smeared from the second picture on (depth cleared while `depthMask` was false) and every still was fine. `depthMask(true)` before `clear`.
-- New game before its first publish: own title font in `src/scn.js` (`GXS.MENU_FONTS.push`), title words overlap under 30 %.
+## 8. What we know so far (28 Dec; details, faults and numbers: skill `wiki/10-what-we-learned.md`)
+- Best so far: Overdrive's brick street, Redline's close-up in the rain, Nightrun's bosses, the model railway.
+- Moving camera or endless world = code. Camera that never moves = Blender set. Nothing in between.
+- The owner's own drawing is the model: trace its plates and outline first; free invention gave smooth tubes.
+- Choose the colour of danger and the warmest thing (my piece) before anybody builds a sign.
+- Look at the RUNNING page, not only at stills; `node --check` after every merge.
+- Beauty does not replace choices: count the real choices per minute first.
+- Not known: speed on the owner's phone and laptop. Test pages with a read-out: `games/test/` (`scripts/make-test-pages.py`).
+
+## 9. Next steps, in this order
+1. Owner's numbers from `games/test/` -> budgets in `wiki/7`.
+2. Grey films with numbers: Nightrun (a wave, a boss), Overdrive (a race start, a bend, a wreck), Rumpus Cup (one knock), Redline (one overtaking). His notes, then the weight round.
+3. Nightrun: my ship becomes the warmest thing; the far city may smear, nothing in the play may.
+4. Entrances and ends of 3 to 6 s: boss, podium, champion.
+5. Wear that is seen at play size.
