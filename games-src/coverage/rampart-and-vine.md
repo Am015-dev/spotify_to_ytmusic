@@ -896,7 +896,7 @@
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Bookmaker tiles | 10 | 10 | ours: faces and chips as in the printed record | BOOK |
-| Chips | 36 | 36 | ours: 5 of the 6 chip kinds are on the sheet; the sixth (3/5) is ours | BOOK |
+| Chips | 36 | 36 | ours: all 6 chip kinds are the printed ones: 5 on the rule sheet, the sixth (3/5) seen in photos of the printed chips (two colours) | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
