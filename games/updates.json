@@ -1,6 +1,15 @@
 [
  {
   "date": "2026-12-28",
+  "game": "nebula-aces",
+  "title": "Try it: the battle in space",
+  "items": [
+   "Add ?look=film to the address: new space, ships and flight, a wider map, name plates only where needed. A first version, more to come."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-28",
   "game": "redline-rally",
   "title": "Try it: a night race in the rain",
   "items": [
