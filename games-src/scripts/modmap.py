@@ -58,6 +58,7 @@ GAMES = {
     "ochre-horizon":    ("Ochre Horizon",    "ochre-horizon/game", "ochre-horizon"),
     "whisperwood":      ("Whisperwood",      "whisperwood",     "whisperwood"),
     "fireside-rings":   ("Fireside Rings",   "fireside-rings",  "fireside-rings"),
+    "rumpus-cup":       ("Rumpus Cup",       "rumpus-cup",      "rumpus-cup"),
     "mainhattan-nightrun": ("Mainhattan Nightrun", "nightrun/parts", "nightrun"),
 }
 MAP_DIR = {"mainhattan-nightrun": "nightrun"}   # where MODULES.md goes when not the build dir

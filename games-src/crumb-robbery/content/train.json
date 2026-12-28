@@ -1,0 +1,41 @@
+{
+ "what": "The train, the loot, the six raccoons and the ten plan cards. Worth is counted in crumbs. Car 0 is the engine, the last car is the tail.",
+ "engine": { "id": "engine", "name": "The Engine", "bag": 0, "cherry": 0, "tin": 1, "source": "rule book, photo" },
+ "cars": [
+  { "id": "mail", "name": "Mail Car", "bag": 1, "cherry": 0, "source": "script text, photo" },
+  { "id": "fruit", "name": "Fruit Car", "bag": 0, "cherry": 3, "source": "script text, photo" },
+  { "id": "tea", "name": "Tea Car", "bag": 1, "cherry": 1, "source": "script text, photo" },
+  { "id": "parlour", "name": "Parlour Car", "bag": 3, "cherry": 1, "source": "script text, photo" },
+  { "id": "coats", "name": "Coat Car", "bag": 3, "cherry": 0, "source": "script text, photo" },
+  { "id": "dining", "name": "Dining Car", "bag": 4, "cherry": 1, "source": "script text, photo" }
+ ],
+ "carsFor": { "2": 4, "3": 3, "4": 4, "5": 5, "6": 6 },
+ "loot": {
+  "bag": { "name": "Crumb Bag", "hidden": true, "worth": { "250": 8, "300": 2, "350": 2, "400": 2, "450": 2, "500": 2 }, "source": "rule book (18 in all, 250 to 500), photo, script text" },
+  "cherry": { "name": "Candied Cherry", "hidden": false, "worth": { "500": 6 }, "source": "rule book" },
+  "tin": { "name": "Cake Tin", "hidden": false, "worth": { "1000": 2 }, "source": "rule book" }
+ },
+ "startBag": 250,
+ "corks": 6,
+ "tickets": 13,
+ "prize": { "name": "Top Popper", "worth": 1000 },
+ "hand": 6,
+ "draw": 3,
+ "actions": [
+  { "id": "dash", "name": "Dash", "n": 2, "duel": 1, "text": "Inside: one car either way. On the roof: one to three cars either way. Staying put is not allowed." },
+  { "id": "climb", "name": "Climb", "n": 2, "duel": 1, "text": "From inside to the roof of your car, or back in." },
+  { "id": "pop", "name": "Pop", "n": 2, "duel": 1, "text": "Inside: one raccoon in the next car. On the roof: the first raccoon you see, any distance. They get one of your corks into their cards." },
+  { "id": "grab", "name": "Grab", "n": 2, "duel": 1, "text": "Take one piece of loot lying where you stand." },
+  { "id": "shove", "name": "Shove", "n": 1, "duel": 1, "text": "A raccoon beside you drops one piece of loot you pick and lands one car away." },
+  { "id": "whistle", "name": "Whistle", "n": 1, "duel": 0, "text": "The Inspector walks one car, either way." }
+ ],
+ "duelWhistles": 1,
+ "raccoons": [
+  { "id": "hush", "name": "Hush", "text": "May lay the first card of each round face down. Drawing first gives that up for the round.", "source": "rule book, photo" },
+  { "id": "ledger", "name": "Ledger", "text": "Starts each round with seven cards, not six.", "source": "rule book, photo" },
+  { "id": "dimple", "name": "Dimple", "text": "Cannot be popped or shoved while somebody else could be picked instead.", "source": "rule book, photo" },
+  { "id": "quickpaw", "name": "Quickpaw", "text": "May keep the crumb bag a shove knocks loose. Cherries and tins still fall down.", "source": "rule book, photo" },
+  { "id": "upshot", "name": "Upshot", "text": "Can also pop straight through the ceiling or the floor of the same car.", "source": "rule book, photo" },
+  { "id": "kickback", "name": "Kickback", "text": "Whoever is popped slides one car further away, never off the train.", "source": "rule book, photo" }
+ ]
+}
