@@ -12,13 +12,13 @@ const STRETCH=[
  {co:[.16,.22,1.0],wa:[1,.16,.46],hz:[.030,.030,.140],w:['KINO','RADIO']},
  {co:[.50,.20,.07],wa:[1,.50,.10],hz:[.120,.045,.010],w:['NUDELN']},
  {co:[.05,.62,.55],wa:[.86,1,.80],hz:[.008,.085,.075],w:['APOTHEKE']},
- {co:[.10,.62,.26],wa:[.90,1,.78],hz:[.014,.085,.035],w:['STATION','GLEIS 4']}];
+ {co:[.13,.40,.24],wa:[.90,1,.78],hz:[.010,.060,.030],w:['STATION','GLEIS 4']}];
 const mix=(a,b,k)=>a+(b-a)*k,mx=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k)),clamp=(v,a,b)=>v<a?a:v>b?b:v;
 let PP=[0],FIRE=null;
 const at=x=>{let i=0;PP.forEach((p,k)=>{if(x>=p)i=k;});const a=STRETCH[i],b=STRETCH[Math.min(i+1,5)],n=PP[i+1],k=n===undefined?0:clamp((x-n+6)/6,0,1);return{co:mx(a.co,b.co,k),wa:mx(a.wa,b.wa,k),hz:mx(a.hz,b.hz,k)};};
 // called once a picture: all light, haze and signs take their two colours from here; the fire is drawn here too
 function light(U,cx,spr){const c=at(cx);U.CO=c.co;U.WA=c.wa;U.HZ=c.hz;U.TINT=c.co.map(v=>v*.8+.06);U.AM=c.co.map(v=>v*.085+.012);U.KC=c.co.map((v,i)=>mix(v*.75+.25,c.wa[i]*.8+.2,.38)*2.1);
- if(FIRE&&Math.abs(FIRE.x-cx)<40){const T=U.T,f=FIRE,fr=x=>x-Math.floor(x);for(let i=0;i<26;i++){const u=fr(T*(.9+.35*fr(i*.37))+i*.381),s=i*2.4,w=.36*(1-u)*(.7+.6*fr(i*.71)),x=f.x+(fr(i*.618)-.5)*1.5*(1-.6*u)+.10*Math.sin(T*6+s),k=(1-u)*Math.min(1,u*7);spr([x,f.y+u*1.5,f.z+(fr(i*.31)-.5)*.8],0,w+.12,[2.4*k,(.95*(1-u)+.12)*k,.16*(1-u)*k],0);}
+ if(FIRE&&Math.abs(FIRE.x-cx)<40){const T=U.T,f=FIRE,fr=x=>x-Math.floor(x);for(let i=0;i<9;i++){const q=(i-4)/4,H=(2.5-1.5*Math.abs(q))*(.75+.25*Math.sin(T*(5+i%3)+i*2.1)),x0=f.x+q*1.0,z=f.z+(i%3-1)*.35;for(let k=0;k<7;k++){const u=k/6,w=(.40-.10*Math.abs(q))*Math.pow(1-u,.8)+.05;spr([x0*1+(f.x-x0)*.35*u+.16*u*Math.sin(T*8-u*5+i*1.7),f.y-.15+H*u,z],0,w*1.5,[1.5*(1-.55*u),.62*(1-u)*(1-u)+.10,.10*(1-u)],0);}}   // nine tongues, each seven soft lights that get smaller
   for(let i=0;i<7;i++){const u=fr(T*.22+i/7);spr([f.x+u*1.6+.2*Math.sin(i*3+T),f.y+1.2+u*4.2,f.z],0,.5+u*1.5,c.hz.map(v=>v*.55*(1-u)+.004),2,.3+i*.11);}
   for(let i=0;i<12;i++){const u=fr(T*.55+i*.377),x=f.x+(fr(i*.53)-.5)*1.4+u*u*1.8+.15*Math.sin(T*5+i),y=f.y+.5+u*3.2;spr([x,y,f.z],[x+.05,y+.09,f.z],.012,[5*(1-u),1.8*(1-u),.3*(1-u)],1);}
   spr([f.x,f.y+.6,f.z+.3],0,3.4,[.30,.105,.02].map(v=>v*(.9+.1*Math.sin(T*13)+.08*Math.sin(T*29))),0);}}
@@ -74,7 +74,7 @@ function car(k){const o=[],van=k===2,UP=.14,V=(p,n,m)=>o.push(p[0],p[1]+UP,p[2],
 const cut=(t,a,e)=>{const i=t.indexOf(a),j=e?t.indexOf(e,i):t.length;if(i<0||j<0)throw Error('street set: text of avenue-street-glsl.js has changed: '+a);return t.slice(i,j);},head=(t,a)=>t.slice(0,t.length-cut(t,a).length),sub=(t,a,b)=>{if(!t.includes(a))throw Error('street set: text of avenue-street-glsl.js has changed: '+a);return t.replace(a,()=>b);};
 const TWO=`uniform vec3 CO,WA,HZ;
 // haze: cold near, warm far down the street, thicker low down
-vec3 haze(vec3 c,vec3 P){float d=length(P-eye),y=max(P.y,0.),a=1.-exp(-max(d-7.,0.)*.030*(.55+.65*exp(-y*.10)));vec3 h=mix(HZ,WA*.34,smoothstep(12.,75.,d)*exp(-y*.13)*.9)*(1.-.35*smoothstep(6.,34.,y));return mix(c,h,a);}
+vec3 haze(vec3 c,vec3 P){float d=length(P-eye),y=max(P.y,0.),a=1.-exp(-max(d-7.,0.)*.023*(.55+.65*exp(-y*.10)));vec3 h=mix(HZ,WA*.34,smoothstep(12.,75.,d)*exp(-y*.13)*.9)*(1.-.35*smoothstep(6.,34.,y));return mix(c,h,a);}
 vec3 two(vec2 c){return c.x*mix(mix(vec3(.55),CO,.72),mix(vec3(.75),WA,.8),c.y);}
 `;
 const BOXF=head(GS.BOXF,'in vec3 P,L,Nn;')+TWO+`in vec3 P,L,Nn;flat in vec3 Ln,S;flat in vec4 col,X,K;out vec4 o;uniform sampler2D WD;uniform float flip,low;
@@ -109,7 +109,7 @@ GNDF=sub(GNDF,'vec3 N=vec3(0,1,0);','pud*=smoothstep(.50,.58,nz(q*.037+.61).y);v
 GNDF=sub(GNDF,'*(lane?.34:.5)+AM;','*(lane?.34:.42)+CO*.34+.05;');
 GNDF=sub(GNDF,'*m*F*mix(.62,1.,pud)'.slice(1),'m*F*mix(.10,1.,pud)');
 GNDF=sub(GNDF,'fog(min(r','haze(min(r');
-let SKYF=head(GS.SKYF,'in vec2 v;')+TWO+cut(GS.SKYF,'in vec2 v;').replace(/\bfog\(/g,'haze(');SKYF=sub(SKYF,'mix(vec3(1.,.62,.28),vec3(.45,.68,1.),step(.6,r.y))','WA*.4');
+let SKYF=head(GS.SKYF,'in vec2 v;')+TWO+cut(GS.SKYF,'in vec2 v;').replace(/\bfog\(/g,'haze(');SKYF=sub(SKYF,'eye+d*300.','eye+d*95.');SKYF=sub(SKYF,'mix(vec3(1.,.62,.28),vec3(.45,.68,1.),step(.6,r.y))','WA*.4');
 let FIGF=GS.FIGF;if(FIGF.includes('fog(min(r')&&FIGF.includes('centroid in vec3 P,N,Q;'))FIGF=FIGF.replace('centroid in vec3 P,N,Q;',()=>TWO+'centroid in vec3 P,N,Q;').replace(/fog\(min\(r/g,'haze(min(r');   // people sink into the same air
 window.STREETPLACE={...PL0,build,car,light,STRETCH};window.STREETGLSL={...GS,BOXF,CARF,GNDF,SKYF,FIGF};
 })();
