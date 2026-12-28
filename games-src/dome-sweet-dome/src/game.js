@@ -17,7 +17,7 @@ async function loop(me) {
   }
 }
 function mine() { var G = S.G, L = E.legal(G, 0), q = G.p[0].ask; if (S.plan !== null && q.k === 'build') { var x = L.find(function (y) { return y.a === 'build' && y.c === S.plan; }); S.plan = null; if (x) return Promise.resolve(x); } S.plan = null;
-  return new Promise(function (ok) { DSDHand.ask(q, L, function (x) { if (x.plan !== undefined) { S.plan = x.plan; x = { a: 'act', act: 'build' }; } if (window.DSDGuide) DSDGuide.quiet(); ok(x); }); if (window.DSDGuide && S.first) DSDGuide.ask(S, q); }); }
+  return new Promise(function (ok) { DSDHand.ask(q, L, function (x) { if (x.plan !== undefined) { S.plan = x.plan; x = { a: 'act', act: 'build' }; } if (window.DSDGuide) DSDGuide.quiet(); H.answered(); ok(x); }); if (window.DSDGuide && S.first) DSDGuide.ask(S, q); }); }
 function stop() { run++; S = API.S = null; DSDHand.clear(); document.body.classList.remove('play'); }
 // back to a kept moment (first game: "Try again")
 function back(d) { resume(JSON.parse(JSON.stringify(d))); }
