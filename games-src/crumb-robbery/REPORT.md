@@ -1,24 +1,24 @@
 # The Great Crumb Robbery, playable table (28 Dec)
 Test page: games/test/crumb-robbery/ (build: `python3 build.py`). Not on the shelf.
 ## Missing or weak, first
-1. **Newcomers do not love it yet.** Two fresh helpers played stages 1 and 2 by pictures: marks 5/7/5/4, after the first repairs 6/6/5/5 (needs 7 each). A last round of repairs followed (rows further apart, goal in the top bar, loot explained, faster button, names on the tags); nobody new has judged that round.
+1. **The calm table (proof/calm/REPORT.md)** brought strangers to 7/7/8/7 by pictures only (before 6/6/5/5). Nobody has PLAYED it yet. What the + behind a score means, and who is who, stay unclear.
 2. No real phone and no real graphics chip was used: everything ran in software drawing. Speed on a device is unknown.
 3. Stages 3 and 4 were played by the test with random touches, not by a person or helper.
 4. Sound is made from numbers and nobody has listened to it. No music.
 5. No journey, no practice list, no test scenes (`?scn=`), not entered in build-all or on the shelf: for the coordinator.
-6. The plan pile is small on the phone with 16 cards or more; a touch on it opens it as a list.
+6. The plan pile is no longer on the table: Menu, All plans so far.
 7. With 6 raccoons on the phone the train has four rows and figures are about 35 px high.
 8. Without 3D (old or software machines) a simpler paper train appears; it plays the same but looks plainer.
 ## In
 - First game in four stages inside one real game; normal game with 2 to 6 raccoons, three levels, all six raccoons, expert play, two-seat pairs; result with every source of crumbs.
 - Live 3D table from the look trial: same material, figures and light; any train of 3 to 6 cars, every car dressed by its name, numbered.
-- Every plan is acted out: run, ladder, cork, pillow, cat, ticket, misses. One line says who and what, with a portrait.
+- Every plan is acted out: run, ladder, cork, pillow, cat, ticket, misses. One line, at most 7 words, a verb first, with a portrait.
 - Saved after every touch; Continue goes on at the same card.
 ## Measured
 | | |
 |---|---|
-| Eye stays, phone / laptop | median 58 / 91 px, most 148 / 164, far 0 / 0 |
-| What next | 10 of 10 pictures right, 2 of them unsure |
+| Eye stays, phone / laptop | median 60 / 83 px, most 295 / 486, far 0 / 0 |
+| What next | 12 of 12 pictures right |
 | Random play | wins 0 % on Normal, 0 % on Easy (40 games each); touches without a choice 1.2 % |
 | Box | all rows in; the 10 scenery pieces are our trees, houses and lamps |
 | Whole games by touches | 2, 3, 4, 5, 6 raccoons, expert and first game: finished, no page error, table equal to the engine |
