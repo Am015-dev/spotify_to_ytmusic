@@ -33,12 +33,12 @@ void main() {`);
   /* wakes: a V behind each boat, bent as the boat turns, with churned water in the middle */
   float wk=0.,sh=1.;
   for(int i=0;i<${NS};i++){ if(float(i)>=uWN)break; vec4 A=uWA[i],B=uWB[i]; vec2 d=wp-A.xy; if(dot(d,d)>B.w*B.w)continue; vec2 f=vec2(sin(A.z),cos(A.z)); float b=-dot(d,f),l=d.x*f.y-d.y*f.x+.5*B.x*b*b;
-    float str=clamp(A.w/14.,0.,1.),along=smoothstep(-B.y*1.6,0.,b)*smoothstep(B.w,B.w*.25,b),arm=abs(abs(l)-B.y*.8-max(b,0.)*.2),wide=.5+max(b,0.)*.035;
+    float str=clamp((A.w-1.)/24.,0.,1.),along=smoothstep(-B.y*1.6,0.,b)*smoothstep(B.w,B.w*.25,b),arm=abs(abs(l)-B.y*.8-max(b,0.)*.2),wide=.5+max(b,0.)*.035;
     float V=exp(-arm*arm/(wide*wide)),mid=smoothstep(B.y+max(b,0.)*.05,0.,abs(l))*exp(-max(b,0.)/(10.+A.w));
-    float n=fmN(vec2(l*2.2,b*.9)+float(i)*7.),n2=fmN(vec2(l*5.3,b*3.7)),nn=n*.55+n2*.45;
+    float n=fmN(vec2(l*2.6,b*1.2)+float(i)*7.),n2=fmN(vec2(l*7.3,b*5.1)),n3=fmN(vec2(l*17.,b*13.)),nn=n*.38+n2*.36+n3*.26,age=exp(-max(b,0.)/(4.+A.w*1.1));
     /* the hull itself: dark under its edge, a thin torn ring of foam */
     float rr=length(vec2(l/B.y,b/(B.y*1.75))); sh*=mix(.35,1.,smoothstep(.85,1.5,rr)); wk=max(wk,smoothstep(.13,.02,abs(rr-.98-.16*n))*smoothstep(.36,.6,n2+.3*str)*(.4+.45*str));
-    wk=max(wk,str*along*(smoothstep(.5,.66,nn+V*.42*exp(-max(b,0.)/60.)-.12)*smoothstep(.12,.5,V)*exp(-max(b,0.)/48.)+smoothstep(.48,.62,nn+mid*.25-.06)*smoothstep(0.,.35,mid)*.62));
+    wk=max(wk,str*along*(smoothstep(.5,.62,nn+V*.3*age-.1+.06*str)*smoothstep(.12,.5,V)*(.25+.75*age)+smoothstep(.5,.62,nn+mid*.22-.09)*smoothstep(0.,.45,mid)*.6*(.3+.7*age)));
     sl+=(vec2(f.y,-f.x)*sign(l)*.8-f*.35)*V*sin(b*.9-uWT*3.)*str*along*exp(-max(b,0.)/45.)*.34*k2; }
   vec3 wN=normalize(vec3(-sl.x,1.,-sl.y)),wV=normalize(cameraPosition-vWp); float wc=max(dot(wN,wV),0.),wF=.02+.98*pow(1.-wc,5.);
   /* depth: a bed that falls away from the wall. Light is lost on the way down and up: green first, then blue, then dark */
@@ -52,7 +52,7 @@ void main() {`);
   /* foam: a torn line where the water meets the stone, a second one drawn back from it, the wakes */
   float fn=fmN(wp*1.6+vec2(uWT*.35,-uWT*.2)),fl=fmN(wp*4.3-uWT*.3),sw=.5+.5*sin(uWT*1.3+wp.x*.21+wp.y*.17),edge=smoothstep(.75+wx*1.1+sw*.5,.08,rim+fn*.7-.2)*(.55+.45*smoothstep(.25,.6,fl));
   float back=smoothstep(.45,0.,abs(rim-1.7-sw*1.1-fn*.9))*smoothstep(.42,.75,fl*.6+fn*.5)*k2*.7; float foam=clamp(max(max(edge,back),wk),0.,1.)*mix(1.,.8,vBk.z);
-  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.8,.86,.86),foam);`);
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.8,.86,.86)*(.72+.4*fl),foam);`);
     put(sh, 'fragmentShader', '#include <metalnessmap_fragment>', 'float metalnessFactor=0.;');
     put(sh, 'fragmentShader', '#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=normalize((viewMatrix*vec4(wN,0.)).xyz);roughnessFactor=mix(.1+.12*smoothstep(.1,2.,wx),.8,foam);');
     put(sh, 'fragmentShader', '#include <opaque_fragment>', `
@@ -208,9 +208,11 @@ x+=.05*sin(t*1.7+p.x);z+=.06*sin(t*1.3+p.y);vec3 n=normalize(vec3(-x*2.,1.,-z*2.
 
   /* spray: a wall of it when one falls in, fans from the bow at speed, more on the outside of a bend */
   const COL = new THREE.Color(.5, .62, .66); let was = false, tS = 0;
-  /* the drops were soft balls of 3 m, cut off straight where they touched the surface: half as big, and tested as if 2.5 m nearer */
-  const drops = () => { const m = WATER.pts.material; if (m.userData.wa) return; m.userData.wa = 1; m.size = 1.5; m.onBeforeCompile = sh => put(sh, 'vertexShader', '#include <project_vertex>', '#include <project_vertex>\n{vec4 q=projectionMatrix*vec4(mvPosition.xyz*(1.-min(2.5/max(3.,-mvPosition.z),.8)),1.);gl_Position.z=q.z/q.w*gl_Position.w;}'); m.customProgramCacheKey = () => 'film-water-drops'; m.needsUpdate = true; };
+  /* the drops were soft balls of 3 m, cut off straight where they touched the surface: a quarter as big, and tested as if 2.5 m nearer */
+  const drops = () => { const m = WATER.pts.material; if (m.userData.wa) return; m.userData.wa = 1; m.size = .8; m.onBeforeCompile = sh => put(sh, 'vertexShader', '#include <project_vertex>', '#include <project_vertex>\n{vec4 q=projectionMatrix*vec4(mvPosition.xyz*(1.-min(2.5/max(3.,-mvPosition.z),.8)),1.);gl_Position.z=q.z/q.w*gl_Position.w;}'); m.customProgramCacheKey = () => 'film-water-drops'; m.needsUpdate = true; };
+  /* the game's old foam: 90 flat white discs at a fixed height, a grey sheet over the wake wherever a wave dips under them */
+  ART4_foam = (f => function () { const m = f.apply(this, arguments); m.material.visible = false; return m; })(ART4_foam);
   waterFx = (f => function (dt) { if (WATER) drops(); f.apply(this, arguments); const s = pl; if (!s || !RO.on) return; const boat = s.boatMode && !s.air, v = Math.abs(RO.v), fx = Math.sin(RO.h), fz = Math.cos(RO.h);
     if (boat && !was && v > 4) for (let i = 0; i < 46; i++) { const a = i / 46 * 6.283, r = 2 + Math.random(); emit(WATER, V3n(RO.x + Math.sin(a) * r, HWY + .3, RO.z + Math.cos(a) * r), V3n(Math.sin(a) * (4 + Math.random() * 5) + fx * v * .35, 6 + Math.random() * 8 + v * .12, Math.cos(a) * (4 + Math.random() * 5) + fz * v * .35), .7 + Math.random() * .6, COL); }
-    was = boat; if (!boat || v < 8) return; tS += dt * Math.min(40, v * 1.4); const h = HWY + waveH(RO.x, RO.z, T) + .15; while (tS > 1) { tS -= 1; const sd = Math.random() < .5 - clamp((RO.yr || 0) * .3, -.35, .35) ? -1 : 1; emit(WATER, V3n(RO.x + fx * 2.4 + fz * sd * 1.3, h, RO.z + fz * 2.4 - fx * sd * 1.3), V3n(fz * sd * (3 + v * .16) * (.6 + Math.random() * .6) + fx * v * .45, 2 + Math.random() * (2 + v * .1), -fx * sd * (3 + v * .16) * (.6 + Math.random() * .6) + fz * v * .45), .45 + Math.random() * .4, COL); } })(waterFx);
+    was = boat; if (!boat || v < 8) return; tS += dt * Math.min(60, v * 2); const h = HWY + waveH(RO.x, RO.z, T) + .15; while (tS > 1) { tS -= 1; const sd = Math.random() < .5 - clamp((RO.yr || 0) * .3, -.35, .35) ? -1 : 1; emit(WATER, V3n(RO.x + fx * 2.4 + fz * sd * 1.3, h, RO.z + fz * 2.4 - fx * sd * 1.3), V3n(fz * sd * (3 + v * .16) * (.6 + Math.random() * .6) + fx * v * .45, 2 + Math.random() * (2 + v * .1), -fx * sd * (3 + v * .16) * (.6 + Math.random() * .6) + fz * v * .45), .45 + Math.random() * .4, COL); } })(waterFx);
 }
