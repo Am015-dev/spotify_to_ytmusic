@@ -2,7 +2,10 @@
 // in every thought. choose(g, level) returns the index of an answer to g.q.
 const CC_AI = (() => {
 const E = typeof CC_ENGINE !== 'undefined' ? CC_ENGINE : require('./engine.js'), S = E.see, { DR, DC, K, RC } = E;
-const LEVEL = { easy: { n: 60, wild: 0.12, far: 0 }, normal: { n: 160, wild: 0, far: 1 }, hard: { n: 420, wild: 0, far: 1 } };
+// n: thoughts for one choice. wild: how often a partner answers on impulse. learn: how often a quick answer follows the best result so far
+const LEVEL = { easy: { n: 30, wild: 0.12, far: 0, learn: 0.65 }, normal: { n: 150, wild: 0, far: 1, learn: 0.8 }, hard: { n: 180, wild: 0, far: 1, learn: 0.8 } };
+// Easy partners in missions 1 to 3, set by measuring: with one careful player the team wins about 60 % there on Easy
+const EASY = { 1: { wild: 0.75 }, 2: { n: 40, wild: 0.1 }, 3: { n: 20, wild: 0.9 } };
 let seed = 7; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) | 0; return ((seed >>> 8) & 0xffff) / 65536; };
 const man = (a, b, c, d) => Math.abs(a - c) + Math.abs(b - d);
 const mapOf = (G, id, L) => { const c = CACHE[id + G.m + (G.wall < 99 ? '/' + G.wall : '')]; if (c) return c; return CACHE[id + G.m + (G.wall < 99 ? '/' + G.wall : '')] = S.flood(G, L); }, CACHE = {};
@@ -17,20 +20,29 @@ function far(G, L) {
   if (FAR.size > 4000) FAR.clear(); FAR.set(id, m); return m;
 }
 
+// the next spaces of the heart on its way to the goal, itself first, and the legs: where it turns and which way it goes on
+function road(G, b, goal) {
+  const F = mapOf(G, 'dep' + goal, [goal]), L = [[b.r, b.c]], legs = []; let [r, c] = L[0], was = -1;
+  while (L.length < 14 && F[K(r, c)] > 0) { let d = -1; for (let q = 0; q < 4; q++) if (F[K(r + DR[q], c + DC[q])] < F[K(r, c)] && (d < 0 || q === was)) d = q; if (d < 0) break; if (d !== was) legs.push([r, c, d]); was = d; r += DR[d]; c += DC[d]; L.push([r, c]); }
+  return { L, legs };
+}
+const TURN = { sickle: 1, drum: 1, boiler: 1, coil: 1, side: 1 };
+const WALK = { lance: 1, side: 1.3, dash: 1, tilt: 1.7, burner: 3, engine: 2 };
 // How good the table looks for the team. Bigger is better.
 function value(G) {
   if (G.over) return G.over.win ? 500 : -400;
   let v = 0; const m = G.m, B = Object.keys(G.bt).map(RC);
   for (const s of G.suits) {
-    for (const x of s.line) { if (x.dmg) v -= 2.2 + x.st.length; else if (x.st.length) v += 0.5 + 0.7 * x.st.length + (S.top(x).held ? 0.8 : 0); }
+    for (const x of s.line) { if (x.dmg) v -= 2.2 + x.st.length; else if (x.st.length) v += 0.5 + 0.7 * x.st.length + 2 * (x.st.length - 1) + (S.top(x).held ? 0.8 : 0); }
     v -= 1.2 * s.sys.length + 1.1 * S.beside(G, s.r, s.c, s.sys.includes('crack'));
   }
+  if (G.bomb || m === 2 || m === 7) for (const s of G.suits) { let w = 0, t = 0; for (const x of s.line) if (!x.dmg && x.st.length) { const k = S.top(x).k; w += WALK[k] ? WALK[k] * x.st.length : 0; if (TURN[k]) t += x.st.length; } v += 3 * Math.sqrt(w) + (t && w ? 3 : 0); }
   v += m ? 0.9 * (G.gears * 5 + G.kills) - 0.35 * B.length : -2 * B.length;
   const suitTo = (r, c) => G.suits.map(s => man(s.r, s.c, r, c)).sort((a, b) => a - b);
   if (G.bomb) {
     const b = G.bomb, goal = m === 1 ? [3, 9] : m === 5 ? E.D.MISSION[5].pads[Math.min(G.pads, 2)] : [10, 15];
     const F = m === 8 ? mapOf(G, 'dep', [goal]) : null, dist = (r, c) => F ? (F[K(r, c)] === undefined ? 60 : F[K(r, c)]) + (S.cell(G, r, c) === 'L' ? 1 : 0) : man(r, c, goal[0], goal[1]) + (r !== goal[0] && c !== goal[1] ? 0.5 : 0);
-    const now = dist(b.r, b.c), T = { 1: [5, 6], 5: G.easy && G.pads < 2 && G.round < 25 ? [14, 2] : [8, 5], 8: [4, 9] }[m]; v += T[0] * b.hp - (b.hp < 3 ? T[0] * (3 - b.hp) * 0.6 : 0) - T[1] * now + 60 * G.pads;
+    const now = dist(b.r, b.c), T = { 1: [5, 6], 5: G.easy && G.pads < 2 && G.round < 25 ? [14, 2] : [16, 5], 8: [20, 9] }[m]; v += T[0] * b.hp - (b.hp < 3 ? T[0] * (3 - b.hp) * 0.6 : 0) - (m === 8 ? HURRY : 1) * T[1] * now + 60 * G.pads;
     let best = 0; for (let d = 0; d < 4; d++) {   // somebody should stand behind the heart, looking the right way
       const nr = b.r + DR[d], nc = b.c + DC[d]; if (S.solid(G, nr, nc) || dist(nr, nc) >= now) continue;
       const hr = b.r - DR[d], hc = b.c - DC[d]; let q = 0;
@@ -41,6 +53,13 @@ function value(G) {
     if (F) { let [r, c] = [b.r, b.c]; for (let n = 0; n < 6; n++) { const d = [1, 3, 0, 2].find(q => F[K(r + DR[q], c + DC[q])] < F[K(r, c)]); if (d === undefined) break; const g = S.gateAt(G, r, c, d); if (g && G.rune[g]) v -= 7 - n; r += DR[d]; c += DC[d]; } }   // shut gates ahead: the heart passes, the one who shoves does not
     v += Math.min(best, 14) * (m === 8 ? 1.5 : 0.8);
     for (const [r, c] of B) { const n = man(r, c, b.r, b.c); if (n < 5) v -= [0, 5, 2.6, 1.4, 0.7][n] * (m === 5 ? 1.7 : 0.9); }
+    const { L: way, legs } = road(G, b, goal), near = far(G, way), idle = G.suits.slice();
+    legs.slice(0, 3).forEach(([r, c, d], j) => {   // one suit for each of the next three legs: it should wait behind the corner, looking along the leg
+      const back = !S.solid(G, r - DR[d], c - DC[d]), M = far(G, [back ? [r - DR[d], c - DC[d]] : [r + DR[d], c + DC[d]]]); let at = 0, m0 = 1e9;
+      idle.forEach((s, q) => { const n = Math.min(M[s.r * G.W + s.c], 15) + (s.f === d ? 0 : 1.5); if (n < m0) { m0 = n; at = q; } }); if (idle.length) { idle.splice(at, 1); v -= [1.5, 1.05, 0.7][j] * m0; } });
+    for (const s of idle) v -= 0.8 * Math.min(near[s.r * G.W + s.c], 25);
+    way.forEach(([r, c], j) => { if (j && G.bt[K(r, c)]) v -= 4 * Math.max(0, 1 - j / 10); });
+    if (m === 5 && !G.easy) { let n = now, w = G.wall, sp = G.speed, t = Math.max(0, 3 - G.round); const PD = E.D.MISSION[5].pads; for (let j = G.pads; j < 3; j++) { if (j > G.pads) n += man(...PD[j - 1], ...PD[j]); let k = t; for (let a = w, z = sp; a > PD[j][0] && k < 40; k++) { const o = a; a -= z; for (const y of [20, 12, 9, 1]) if (y < o && y >= a) z++; } v -= 10 * Math.max(0, n / 2.2 + 1.5 - k); } }
     if (m === 5) v -= Math.max(0, 5 - (G.wall - b.r)) * 4;
   }
   if (m === 0) { const L = G.shards.filter(s => s.st === 'board'); v -= 9 * L.length; const T = L.length ? L.map(s => [s.r, s.c]) : B; for (const s of G.suits) if (T.length) v -= 0.4 * Math.min(...T.map(t => man(t[0], t[1], s.r, s.c))); }
@@ -70,9 +89,27 @@ function value(G) {
   return v;
 }
 
-// quick answers inside a thought
-function quick(q) {
-  const o = q.opts, n = o.length;
+// quick answers inside a thought. MAST, kept for one round and fading: key -> option -> [sum, count] of the results of the rollouts that used it
+let ROOT = '', HURRY = 1, CRN = 0, ROUND = null, MAST = new Map(), ASKED = new Map(), USED = [], ST = 0;
+// option identity: the fields that say what it does, not where it sits
+const opt = x => { let s = ''; for (const k in x) if (k !== 'r' && k !== 'c') { const v = x[k]; s += k + (typeof v === 'object' ? Object.values(v).join(':') : v) + ';'; } return s; };
+const asked = (q, H) => { const b = [H.round, q.who, q.k, q.why].join('|'), t = ASKED.get(b) || 0; ASKED.set(b, t + 1); return b + '|' + t; };
+function quick(q, H, L) {
+  const o = q.opts, n = o.length, id = asked(q, H), seen = MAST.get(id) || new Map(); MAST.set(id, seen); let best = -1, bv = -1e9;
+  if (rnd() < L.learn) for (let i = 0; i < n; i++) { const s = seen.get(opt(o[i])); if (s && s[0] / s[1] > bv) { bv = s[0] / s[1]; best = i; } }   // untried options are left to the rules
+  const i = best >= 0 ? best : rules(q, n, H); USED.push([seen, opt(o[i])]); return i;
+}
+function goalOf(G) { const m = G.m; return m === 1 ? [3, 9] : m === 5 ? E.D.MISSION[5].pads[Math.min(G.pads, 2)] : [10, 15]; }
+// the way a sensible cadet would go in a heart mission: to the space behind the heart, then along the leg
+function wish(G, i) {
+  const s = G.suits[i], [r, c, d] = road(G, G.bomb, goalOf(G)).legs[0] || []; if (d === undefined) return -1;
+  const br = G.bomb.r - DR[d], bc = G.bomb.c - DC[d]; if (s.r === br && s.c === bc) return d; if (S.solid(G, br, bc)) return -1;
+  const M = far(G, [[br, bc]]); let w = -1, m0 = M[s.r * G.W + s.c]; for (let q = 0; q < 4; q++) { const a = s.r + DR[q], b = s.c + DC[q]; if (S.solid(G, a, b) || S.bombAt(G, a, b)) continue; const n = M[a * G.W + b]; if (n < m0) { m0 = n; w = q; } } return w;
+}
+function rules(q, n, H) {
+  const o = q.opts;
+  if (H.bomb && H.bomb.hp && q.who >= 0 && (q.k === 'turn' || q.k === 'way' || q.k === 'face') && rnd() < 0.4) { const w = wish(H, q.who), i = o.findIndex(x => (q.k === 'way' ? x.way : x.face) === w); if (i >= 0) return i; }
+  if (H.bomb && q.k === 'tow') { const j = o.findIndex(x => x.tow && x.tow.bomb), s = H.suits[q.who]; if (j > 0 && rnd() < 0.4) { const F = mapOf(H, 'dep' + goalOf(H), [goalOf(H)]); if (F[K(s.r, s.c)] < F[K(H.bomb.r, H.bomb.c)]) return j; } }
   if (q.k === 'before' || q.k === 'after') { if (rnd() < 0.55) return 0; return Math.floor(rnd() * n); }
   if (q.k === 'repair') return n > 1 ? 1 + Math.floor(rnd() * (n - 1)) : 0;
   if (q.k === 'tow') return rnd() < 0.5 ? 0 : Math.floor(rnd() * n);
@@ -80,31 +117,53 @@ function quick(q) {
   return Math.floor(rnd() * n);
 }
 const GEN = { line: (H, i) => E.gen.line(H, i), programme: (H, i) => E.gen.programme(H, i), draft: H => E.gen.draft(H, H.round === 1 && H.m > 0), beetles: H => E.gen.beetles(H), king: H => E.gen.king(H), slag: H => E.gen.slag(H) };
-const free = H => { H.rng = Math.floor(rnd() * 1e9); E.shuffle(H, H.deck); E.shuffle(H, H.ddeck); E.shuffle(H, H.bdeck); };
+const free = H => { H.rng = Math.floor(CRN * 1e9); E.shuffle(H, H.deck); E.shuffle(H, H.ddeck); E.shuffle(H, H.bdeck); };
+// one rollout: its result is added to every (key, option) it used. ST counts the stretches played, a win comes less good the later it is
+const rollout = f => { ASKED = new Map(); USED = []; ST = 0; let v; try { v = f(); } catch (e) { if (e && e.v !== undefined) v = e.v; else throw e; } for (const [seen, k] of USED) { const s = seen.get(k) || [0, 0]; s[0] += v; s[1]++; seen.set(k, s); } USED = []; return v; };
+// the game ended inside the rollout: the result is thrown to rollout(); a win is less good the later it comes
+const stop = (H, r) => { if (r === 'boom') throw { v: value(H) + 20 }; if (r === 'end') throw { v: end(H) }; return r; };
+const run = (H, gen, L) => { ST++; return stop(H, E.think(H, gen, (q, G) => quick(q, G, L))); };
+const end = H => value(H) - (H.over && H.over.win ? 20 * ST : 0);
 
 // one thought: from the start of this stretch, the answers given since, then answer a, then quick answers, then what follows
 function thought(g, a, L) {
-  const M = g.mark, H = E.clone(M.G), past = g.ans.slice(M.at); let n = 0; const me = g.q.who;
-  const pick = (q, G) => { if (n < past.length) return past[n++]; if (n++ === past.length) { free(G); return a; } return quick(q); };
-  let r = E.think(H, GEN[M.seg](H, M.i), pick); if (n <= past.length) return -1e6;   // cannot happen: the question is asked again
-  if (r === 'boom') return value(H) + 20; if (r === 'end') return value(H);
-  return after(H, M.seg, me, L);
+  const M = g.mark, H = E.clone(M.G), past = g.ans.slice(M.at), me = g.q.who; let n = 0;
+  const pick = (q, G) => { if (n < past.length) { asked(q, G); return past[n++]; } if (n++ === past.length) { ROOT = asked(q, G); free(G); return a; } return quick(q, G, L); };
+  return rollout(() => {
+    ST++; const r = E.think(H, GEN[M.seg](H, M.i), pick); if (n <= past.length) return -1e6;   // cannot happen: the question is asked again
+    stop(H, r); if (M.seg === 'beetles' || M.seg === 'king' || M.seg === 'slag') return value(H);
+    return after(H, M.seg, me, L);
+  });
 }
+// the rest of the round after a stretch. The whole team: programme of the suits after me (all suits for draft), then every line in turn order, then the danger part, then the next round
 function after(H, seg, me, L) {
-  if (seg === 'programme' && E.think(H, E.gen.line(H, me), quick) !== 'done') return value(H);
-  if (seg === 'programme' || seg === 'line') {
-    const v1 = value(H), left = (H.first - me - 1 + 2 * H.suits.length) % H.suits.length; if (!L.far) return v1;
-    if (H.m > 0 || H.waves) if (E.think(H, E.gen.beetles(H), quick) === 'end') return H.over.win ? 500 : v1 - (left ? 40 : 300);
-    const v2 = value(H); if (E.think(H, E.gen.line(H, me), quick) === 'end') return H.over.win ? v2 + 60 : v2 - 30;
-    return 0.45 * v1 + 0.3 * v2 + 0.25 * value(H);
+  const N = H.suits.length, D = E.D.MISSION[H.m]; let ord = E.see.order(H);
+  if (seg === 'programme' || seg === 'draft' || seg === 'line') {
+    const at = seg === 'draft' ? -1 : ord.indexOf(me);
+    if (seg !== 'line') for (const i of ord.slice(at + 1)) if (H.hands[i].length && run(H, E.gen.programme(H, i), L) === 'end') return end(H);
+    for (const i of seg === 'line' ? ord.slice(at + 1) : ord) if (run(H, E.gen.line(H, i), L) === 'end') return end(H);
+    if (H.m === 6 && H.shards.every(s => s.st === 'gone') && H.suits.every(s => s.r === 0)) { H.over = { win: true, why: 'door' }; return end(H); }   // the wins of the engine's player phase
+    if (H.m === 7 && H.home === 4) { H.over = { win: true, why: 'forge' }; return end(H); }
   }
-  return value(H);
+  const v1 = value(H);
+  if (H.m > 0 || H.waves) if (run(H, E.gen.beetles(H), L) === 'end') return end(H);
+  if (H.boss && run(H, E.gen.king(H), L) === 'end') return end(H);
+  if (D.wall && (H.m === 5 ? !H.easy && H.round >= 3 : H.round >= (H.easy ? 3 : 1))) H.flow = true;
+  if (run(H, E.gen.slag(H), L) === 'end') return end(H);
+  const v2 = value(H); if (!L.far) return v2;
+  H.first = (H.first + 1) % N; H.round++; H.depth = 0; ord = E.see.order(H);
+  for (const i of ord) if (run(H, E.gen.line(H, i), L) === 'end') return end(H);
+  return 0.25 * v1 + 0.4 * v2 + 0.35 * value(H);
 }
 // spends n thoughts on the options: a few on each, more on the better half
-function weigh(n, count, f) {
+function weigh(n, count, f, prior, group) {
+  const CR = Array.from({ length: 512 }, rnd);
   let L = Array.from({ length: count }, (_, i) => ({ i, v: [] })), k = Math.max(2, Math.floor(n / count / 3));
   for (;;) {
-    for (const x of L) { for (let j = 0; j < k; j++) x.v.push(f(x.i)); x.v.sort((a, b) => b - a); const t = x.v.slice(0, Math.max(1, Math.ceil(x.v.length / 3))); x.s = 0.7 * t.reduce((a, b) => a + b, 0) / t.length + 0.3 * x.v.reduce((a, b) => a + b, 0) / x.v.length; n -= k; }
+    for (const x of L) { for (let j = 0; j < k; j++) { CRN = CR[x.v.length % 512]; x.v.push(f(x.i)); } const t = x.v.slice().sort((a, b) => b - a).slice(0, Math.max(1, Math.ceil(x.v.length / 3))); x.s = 0.7 * t.reduce((a, b) => a + b, 0) / t.length + 0.3 * x.v.reduce((a, b) => a + b, 0) / x.v.length; n -= k; }
+    if (group) for (const j of [0, 1]) { const M = new Map(); for (const x of L) { const k = group(x.i)[j], m = M.get(k) || [0, 0]; m[0] += x.s; m[1]++; M.set(k, m); } for (const x of L) { const m = M.get(group(x.i)[j]); x['g' + j] = m[0] / m[1] - x.s; } }
+    if (group) for (const x of L) x.s += (x.g0 + x.g1) / (2 + x.v.length);
+    if (prior) { const Q = L.map(x => prior(x.i)), A = Q.filter(Boolean); if (A.length > 1) { const mean = A.reduce((a, q) => a + q[0] / q[1], 0) / A.length; L.forEach((x, j) => { const q = Q[j]; if (q) x.s += 0.5 * q[1] / (q[1] + x.v.length) * (q[0] / q[1] - mean); }); } }
     L.sort((a, b) => b.s - a.s); if (L.length <= 2 || n <= 0) return L; L = L.slice(0, Math.max(2, L.length >> 1)); k = Math.max(2, Math.floor(n / L.length / 2));
   }
 }
@@ -112,11 +171,11 @@ function pickCard(g, L) {
   const G = g.G, me = g.q.who, o = [];
   g.q.opts.forEach((x, i) => { for (const p of S.putOpts(G, me, x.k)) o.push({ i, k: x.k, p }); if (!(G.m === 0 && !G.waves)) for (const p of S.scrapOpts(G, me, x.k)) if (p.fix !== undefined || p.sys) o.push({ i, k: x.k, p }); });
   if (!o.length) return 0;
-  return o[weigh(L.n * 1.5, o.length, j => {
-    const H = E.dream(G, Math.floor(rnd() * 1e9)), x = o[j]; let hand = H.hands[me].slice(); H.hands[me] = [];
+  return o[weigh(L.n * 1.5, o.length, j => rollout(() => {
+    const H = E.dream(G, Math.floor(CRN * 1e9)), x = o[j]; let hand = H.hands[me].slice(); H.hands[me] = [];
     const place = function* () { yield* x.p.put !== undefined ? E.gen.put(H, me, x.k, x.p) : E.gen.scrap(H, me, x.k, x.p, 'draft'); H.hands[me] = hand; yield* E.gen.programme(H, me); };
-    if (E.think(H, place(), quick) !== 'done') return value(H); return after(H, 'programme', me, L);
-  })[0].i].i;
+    const r = run(H, place(), L); if (r === 'end') return end(H); if (r !== 'done') return value(H); return after(H, 'programme', me, L);
+  }), null, j => [o[j].k, o[j].p.put === undefined ? 'x' : o[j].p.put])[0].i].i;
 }
 // where to begin and which plans to bring
 const WISH = { 3: ['roll', 'ace', 'wrench', 'memory', 'kaboom', 'charge', 'hitme', 'scoops'] };
@@ -128,13 +187,15 @@ function begin(g) {
   const s = G.suits[i], dr = aim[0] - s.r, dc = aim[1] - s.c, d = m === 1 ? 1 : m === 8 ? 1 : Math.abs(dr) > Math.abs(dc) ? (dr < 0 ? 0 : 2) : dc > 0 ? 1 : 3; return Math.max(0, o.findIndex(x => x.face === d));
 }
 function choose(g, level = 'normal') {
-  const L = LEVEL[level], q = g.q, n = q.opts.length;
+  // mission 8: patience while the lines are weak, haste once they are strong. Set here, not inside a thought, or nobody would want gears
+  HURRY = 1 + 2.5 * Math.max(g.G.gears / 15, (g.G.round - 10) / 10); const L = level === 'easy' ? { ...LEVEL.easy, ...EASY[g.G.m] } : LEVEL[level], q = g.q, n = q.opts.length;
+  const id = g.opt.seed + '/' + g.opt.mission + '/' + g.G.round; if (id !== ROUND) { ROUND = id; MAST = new Map(); } else for (const m of MAST.values()) for (const s of m.values()) { s[0] *= 0.8; s[1] *= 0.8; }
   if (q.k === 'plan' || q.k === 'start' || q.k === 'face' && q.why === 'start') return begin(g);
-  if (L.wild && rnd() < L.wild && q.k !== 'pick') return quick(q);
+  if (L.wild && rnd() < L.wild && q.k !== 'pick') return quick(q, g.G, L);
   if (q.k === 'pick') return pickCard(g, L);
-  if (!g.mark) return quick(q);
-  return weigh(L.n, n, a => thought(g, a, L))[0].i;
+  if (!g.mark) return quick(q, g.G, L);
+  return weigh(q.k === 'place' ? L.n * 1.3 : L.n * 1.2, n, a => thought(g, a, L), i => { const m = MAST.get(ROOT); return m && m.get(opt(q.opts[i])); })[0].i;
 }
-return { choose, value, LEVEL, seed: n => { seed = n | 0; } };
+return { choose, value, LEVEL, seed: n => { seed = n | 0; ROUND = null; } };
 })();
 if (typeof module !== 'undefined') module.exports = CC_AI;
