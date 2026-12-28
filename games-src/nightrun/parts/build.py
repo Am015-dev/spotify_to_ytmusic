@@ -4,6 +4,9 @@ import re,sys,os
 P=_ROOT+'games-src/nightrun/parts/'
 IDX={f:r for r,_,fs in os.walk(P) for f in fs}   # basename -> folder (parts/<module>/<file>); names are unique across folders, build order below is unchanged
 rd=lambda n:open(os.path.join(IDX[n],n),encoding='utf8').read()
+import json as _json
+_LIC=_json.dumps('Motion code: cab-9-chase, Ez Jones, MIT\n\n'+open(_ROOT+'.claude/skills/film-look/code/LICENSE-cab-9-chase',encoding='utf8').read().replace('\n\n','\0').replace('\n',' ').replace('\0','\n\n'))
+_rd0=rd;rd=lambda n:_rd0(n).replace('__LICENCE__',_LIC) if n=='c.js' else _rd0(n)
 def rep(s,a,b,cnt=1):
     assert s.count(a)>=1,('missing',a[:60])
     return s.replace(a,b) if cnt==0 else s.replace(a,b,cnt)

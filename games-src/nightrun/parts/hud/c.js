@@ -226,7 +226,8 @@ function calFrame(){const pad=$('calPad');if(!pad||setEl.hidden||!CAL.on)return;
 $('setBack').addEventListener('click',closeSettings);
 $('setBtn').addEventListener('click',()=>openSettings('title'));
 $('pSetBtn').addEventListener('click',()=>openSettings('pause'));
-buildSettings();if(setRows.fpsc&&!FPSOK0())setRows.fpsc.hidden=true;   // the counter only draws on a PC or with ?test=1 (FPSOK): a phone must not be offered a switch that does nothing
+buildSettings();{const d=document.createElement('details');d.id='filmCred';d.className='stat';d.innerHTML='<summary style="min-height:44px;line-height:44px;cursor:pointer">Credits and licence</summary>';const p=document.createElement('p');p.style.cssText='white-space:pre-line;user-select:text;-webkit-user-select:text';p.textContent=__LICENCE__;d.append(p);$('setBody').append(d);}
+if(setRows.fpsc&&!FPSOK0())setRows.fpsc.hidden=true;   // the counter only draws on a PC or with ?test=1 (FPSOK): a phone must not be offered a switch that does nothing
 if(window.RET&&RET.assistBuild)RET.assistBuild();if(window.RET&&RET.stampX)RET.stampX.build();
 function setPause(on){if(!running||on===paused)return;if(!on&&window.NRF&&NRF.holdResume())return;paused=on;pauseEl.hidden=!on;
   if(on){const v=HUDX.vals();$('pStats').textContent=`Hull ${v.hp}/${v.max} · Shield ×${v.sh} · Dash ${v.dash}/${v.dashMax}`+(v.rev?` · Revive ×${v.rev}`:'')+(v.drones?` · Drones ×${v.drones}`:'');}   // the counters the phone HUD hides while you play (owner 22 Oct: perks/upgrades jargon dropped)

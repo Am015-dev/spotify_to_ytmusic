@@ -36,22 +36,24 @@ const FILMV=window.FILMV=(()=>{
     if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height;}
     const old=!MOOD[G.di];if(c.hidden!==old)c.hidden=old;if(old)return false;
     if(F.di!==G.di){F.di=G.di;CITY.mood(MOOD[G.di]);}return true;};
+  const wall=(x,y,k,p,t)=>{if(SET.flash)CITY.flash(x,y,k,SET.flash===2?p:p*.4,t);};   // Settings > Flash intensity
+  const len=e=>e.type==='boss'?{w:e._dw||e.r*4,m:{}}:PURL.foeLen(e);
   F.draw=(t,sh)=>{if(t<F.last){F.hits=[];F.n=0;}F.last=t;const L=F.rows;L.length=0;
-    for(const e of G.en){const k=F.has(e);if(!k)continue;let m=K.get(e);if(!m)K.set(e,m={id:++F.n,hp:e.hp,t:-1});e._fs=0;
-      const w=PURL.foeLen(e),rt=w.m.rot?w.m.rot(e,t):0;L.push(push({id:m.id,kind:k,len:w.w*U*1.1,rot:rt},e.x,e.y));
+    for(const e of G.en){const k=F.has(e);if(!k)continue;let m=K.get(e);if(!m)K.set(e,m={id:++F.n,hp:e.hp,t:-1});if(e.type!=='boss')e._fs=0;
+      const w=len(e),rt=w.m.rot?w.m.rot(e,t):0;L.push(push({id:m.id,kind:k,len:w.w*U*1.1,rot:rt},e.x,e.y));
       if(e.hp<m.hp&&e.flash>0&&t-m.t>.07){m.t=t;F.hits.push(push({kind:'hit',t,id:m.id,power:.3},e.x-e.r*.7,e.y+Math.sin(m.id*7+t*9)*e.r*.4,1,0));}m.hp=e.hp;}
     for(const h of F.hits)if(h.end&&h.a)L.push(h.a);
     if(!G.dead&&F.ship())L.push(push({id:'me',kind:'ship',len:PURL.pl()*U},P.x,P.y));
     for(const b of G.pb)if(PURL.plain(b)){const a=PURL.fade(b);if(a>.3)L.push(push({kind:'shot',big:!!b.hv},b.x,b.y,b.vx||1,b.vy||0));}
     F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)L.push(h);
     const s=G.scroll*U*(port?6.5:4.5);CITY.draw(t,s,{still:1});CITY.front(t,s);
-    gl.clear(gl.DEPTH_BUFFER_BIT);F.A.opt.scroll=s*.004;F.A.opt.jx=sh?rnd(-sh,sh)*.4:0;F.A.opt.jy=sh?rnd(-sh,sh)*.4:0;F.A.draw(L,t,CITY.light,CITY.flash);feed();};
+    gl.clear(gl.DEPTH_BUFFER_BIT);F.A.opt.scroll=s*.004;F.A.opt.jx=sh?rnd(-sh,sh)*.4:0;F.A.opt.jy=sh?rnd(-sh,sh)*.4:0;F.A.draw(L,t,CITY.light,wall);feed();};
   F.tone=()=>{const M=F.live&&CITY.MOODS[MOOD[G.di]],h=c=>'rgb('+c.map(v=>Math.round(255*Math.min(1,v)))+')';return M?[M.name,h(M.neon[0]),h(M.neon[2]),h(M.lamp)]:null;};   // the owner's sprites take the light of the place: sign colour from above, street lamps from below
   F.ship=()=>F.live&&shipDef().id==='std';
   // the end of an enemy: a model breaks up where it was; a sprite keeps the owner's clip and only lights up the walls
   F.end=(e,boss)=>{if(!F.live||!e)return;const t=G.t,m=K.get(e),k=F.has(e),h=push({kind:'hit',t,power:boss?2.2:e.type==='gunship'?1.5:.8,id:m?m.id:'s'+t,end:true},e.x,e.y,1,0);
-    if(!boss&&k&&m){h.a=push({id:m.id,kind:k,len:PURL.foeLen(e).w*U*1.1,end:t},e.x,e.y);const f=ART.fx,l=f[f.length-1];if(l&&l.x===e.x&&l.y===e.y)f.pop();F.hits.push(h);}
-    else CITY.flash(h.x,h.y,[1,.55,.2],h.power,t);};
+    if(k&&m){h.a=push({id:m.id,kind:k,len:len(e).w*U*1.1,end:t},e.x,e.y);const f=ART.fx,l=f[f.length-1];if(boss)ART.gh=ART.gh.filter(g=>!/^boss.*defeat$/.test(g.key));else if(l&&l.x===e.x&&l.y===e.y)f.pop();F.hits.push(h);}
+    else wall(h.x,h.y,[1,.55,.2],h.power,t);};
   NR.on('kill',d=>F.end(d.e,d.boss));
   F.note=()=>F.on?'':mem.slow?'This device is too slow for the new look, so the classic one is on. Tap New to try again.':F.why?'The new look does not run here: '+F.why+'.':'';
   F.set=v=>{if(v==='new'){mem.slow=0;mem.q=0;save(MEM,mem);F.why='';if(lost<9)lost=0;}};
