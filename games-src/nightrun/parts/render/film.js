@@ -20,7 +20,7 @@ const FILMV=window.FILMV=(()=>{
     try{F.C=CITY.make(gl,Object.assign({mood:MOOD.get(G.di)||'bank',quality:PIN>=0?PIN:mem.q||0},o));F.A=F.C&&ACTORS.make(gl,Object.assign({quality:port?2:1},o));}catch(e){F.C=null;console.warn('film look: '+e.message);}
     if(!F.C){lost=9;drop('no film look here');return;}
     F.q=CITY.quality();cv.after(c);if(PIN<0&&F.ms===undefined&&!trial())return;F.on=true;
-    F.cold=['ship',...ACTORS.types()].filter(k=>!PLAIN.test(k)||MODELS.TYPES[k].rich);
+    F.cold=['ship',...ACTORS.types()].filter(k=>!PLAIN.test(k)||MODELS.TYPES[k].rich);}
   // the page tries itself once behind the title: a picture is drawn and one pixel asked for, so the time is the real one. Later (feed) it only steps down between fights
   function trial(){const px=new Uint8Array(4),one=()=>{const t=performance.now();CITY.draw(1,900,{still:1});gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return performance.now()-t;};
     for(one();;){const ms=Math.min(one(),one());F.ms=ms;if(ms<(port?24:12))break;if(F.q>=3){if(ms>30){slow();return false;}break;}step();}return true;}
