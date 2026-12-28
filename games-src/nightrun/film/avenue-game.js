@@ -211,9 +211,9 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
   else if(a<.14)put(add(p,[0,.6,0]),add(p,[0,.6,0]),(.5+.5*pw)*1.3,[2.6,1.7,.8].map(c=>c*(1-a/.14)),0);
   if(a<1.3)for(const q of FILM.sparks({n:h.end?70:h.id==='me'?48:h.foe&&!OLD?24:13,at:[0,0,0],vel:[h.dx/dl*4,1,h.dy/dl*4+4],out:h.end?[0,.5,0]:[-h.dx/dl*.9,.4,-h.dy/dl*.9],power:h.end?Math.min(1.4,pw):1,scale:h.end?1.5:.9,scrape:h.end?.1:.03,seed:sd},a,1/26)){const c=FILM.heatColor(q[6]);put(add(p,[q[0],q[1],q[2]]),add(p,[q[3],q[4],q[5]]),.032+.034*q[7],c.map(v=>v*.42),3);}}
  // my shots: long white bolts with a cold skin, one shape per weapon. All of them solid
- // an enemy is drawn wider than the place that counts: a shot that will not count goes under its hull, not over it
- const under=(p,d)=>{if(!OLD)for(const a of L){if(a.a.me||a.brk||!a.a.hr)continue;const x=p[0]-a.p[0],z=p[2]-a.p[2],R=a.m.len*a.z*.6,l=Math.hypot(x,z);if(l<R&&Math.abs(x*d[2]-z*d[0])>a.a.hr*MP+4*M)return 2.8*ss(R,R*.75,l);}return 0;};
- const bolt=(r,a,b,c,al=1)=>{const l=Math.hypot(r.dx,r.dy)||1,d=[r.dx/l,0,r.dy/l],p=pos(r.x,r.y);p[1]-=under(p,d);body('ball',p,d,b,b,Math.max(a,b*1.01),c,1);put(add(p,d,-a*2.6),p,b*1.5,c.map(v=>v*.55*al),2);D.push([p,c,.30,3]);};
+ // an enemy is drawn wider than the place that counts: a shot that will not count is hidden by its hull, it never glides over it
+ const under=(p,d)=>{if(!OLD)for(const a of L){if(a.a.me||a.brk||!a.a.hr)continue;const x=p[0]-a.p[0],z=p[2]-a.p[2],R=a.m.len*a.z*.6,l=Math.hypot(x,z);if(l<R&&Math.abs(x*d[2]-z*d[0])>a.a.hr*MP+4*M)return ss(R,R*.8,l);}return 0;};
+ const bolt=(r,a,b,c,al=1)=>{const l=Math.hypot(r.dx,r.dy)||1,d=[r.dx/l,0,r.dy/l],p=pos(r.x,r.y),u=1-under(p,d);if(u<.1)return;b*=u;al*=u;body('ball',p,d,b,b,Math.max(a,b*1.01),c,1);put(add(p,d,-a*2.6),p,b*1.5,c.map(v=>v*.55*al),2);D.push([p,c,.30,3]);};
  for(const r of S.shots)bolt(r,r.big?.95:.8,r.big?.15:.12,[.10,.62,1.5]);
  const FL=S.flats=[];let muz=0;
  for(const r of S.arms){const a=r.a*MP,b=r.b*MP,p=pos(r.x,r.y),l=Math.hypot(r.dx,r.dy)||1,d=[r.dx/l,0,r.dy/l],c=r.c;
