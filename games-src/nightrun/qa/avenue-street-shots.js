@@ -11,6 +11,7 @@ const GATE = () => { window.__draw = false; for (const m of ['drawArrays', 'draw
   if (p.errs.length) console.log('ERRORS', p.errs.slice(0, 3));
   p.on('console', m => { if (/street|film|gl/i.test(m.text())) console.log('page:', m.text().slice(0, 700)); });
   await p.waitForFunction(() => { if (!window.__k) { window.__k = 1; __mnr.RET.tale = false; } return true; });
+  { const t0 = Date.now(); while (!await p.evaluate(() => !!(FILMV.on || FILMV.why))) { if (Date.now() - t0 > 60000) throw Error('the look did not load in 60 s'); await L.sleep(200); } }   // the look loads while the title is shown
   await p.evaluate(([b, seed]) => { let r = seed; Math.random = () => (r = (r * 16807) % 2147483647) / 2147483647; AVST.dry = true; FOOT.start('zeil'); FOOT.S.sim = 1; FOOT.S.paused = true; eval('(' + b + ')')('right'); }, [BOT, +process.env.SEED || 4321]);
   await p.waitForFunction(() => FILMV.on || FILMV.why || AVST.why, null, { timeout: 75000, polling: 50 }); { const w = await p.evaluate(() => AVST.why); if (w) throw Error('street: ' + w); }
   // one step of play = one look at the game without drawing, so that movement (springs, feet, sparks) is whole; AVST.dry keeps the card out of it
