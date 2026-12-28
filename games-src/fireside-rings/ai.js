@@ -3,8 +3,9 @@ const FE = typeof require !== 'undefined' ? require('./engine.js') : FireEngine;
 // aim: wobble of the direction in degrees, force: wobble of the force (0.1 = 10 %), one standard deviation each. places, offs, speeds: how many shots come to mind.
 // look: how many of the best are thought through with the own wobble, tries: how often each. guard: how much a disc in the open counts as already lost.
 const LEVELS = {
-  easy:   { aim: 2.2, force: 0.14, places: 5, offs: [0, -0.4, 0.4], speeds: [1600], look: 3, tries: 3, guard: 0 },
-  normal: { aim: 1.0, force: 0.08, places: 7, offs: [0, -0.3, 0.3, -0.65, 0.65], speeds: [900, 2200], look: 8, tries: 6, guard: 0.35 },
+  easy:   { aim: 1.7, force: 0.12, places: 5, offs: [0, -0.4, 0.4], speeds: [1600], look: 3, tries: 3, guard: 0 },
+  fair:   { aim: 1.44, force: 0.104, places: 5, offs: [0, -0.35, 0.35], speeds: [1000, 2000], look: 4, tries: 3, guard: 0.1 },
+  normal: { aim: 1.2, force: 0.094, places: 7, offs: [0, -0.3, 0.3, -0.65, 0.65], speeds: [900, 2200], look: 8, tries: 6, guard: 0.35 },
   hard:   { aim: 0.6, force: 0.055, places: 11, offs: [0, -0.2, 0.2, -0.45, 0.45, -0.7, 0.7, -0.9, 0.9], speeds: [500, 1200, 2400], look: 12, tries: 10, guard: 0.5 }
 };
 const AB = FE.B, DEG = 180 / Math.PI, slideV = mm => Math.sqrt(2 * AB.MU * AB.G * mm); // the force that dies after so many mm
@@ -49,7 +50,7 @@ function ideas(G, L) {
 }
 // { meant, shot }: what it wants (to show the plan) and what its hand does. meant.plan: hole | push-on | take-out | off-a-peg | hide | hope; meant.target: a disc id.
 function move(G, level = 'normal', noWobble) {
-  const L = typeof level === 'string' ? LEVELS[level] : level, rnd = FE.rng((G.seed ^ Math.imul(G.shots + 1, 0x9E3779B1)) >>> 0), side = G.seats[G.turn].side, last = !G.left.some((k, i) => k > 0 && G.seats[i].side !== side);
+  const L = typeof level === 'string' ? LEVELS[level] : typeof level === 'number' ? strength(level) : level, rnd = FE.rng((G.seed ^ Math.imul(G.shots + 1, 0x9E3779B1)) >>> 0), side = G.seats[G.turn].side, last = !G.left.some((k, i) => k > 0 && G.seats[i].side !== side);
   let list = ideas(G, L); // easy looks at a third of what it sees
   if (L.look <= 3 && list.length > 12) list = list.filter(() => rnd() < 0.34);
   if (!list.length) list = [Object.assign(FE.randomShot(G, rnd), { plan: 'hope' })];
@@ -61,5 +62,10 @@ function move(G, level = 'normal', noWobble) {
   if (L.guard && meant.plan === 'take-out' && mine && !last && open(G, mine, best.r.discs) <= 0.2) meant.plan = 'hide'; // hits, and stops where the rivals cannot see it
   return { meant, shot: noWobble ? meant : wobble(meant, L, rnd) };
 }
-const FireAI = { LEVELS, move, open, wobble, slideV, ideas };
+// a strength between the named ones, for the first game and the journey: 0 = below Easy, 1 = Easy, 2 = Fair, 3 = Normal, 4 = Hard. Only the hand and the care change, never a rule.
+function strength(s) {
+  const P = [Object.assign({}, LEVELS.easy, { aim: 3.6, force: 0.25 }), LEVELS.easy, LEVELS.fair, LEVELS.normal, LEVELS.hard], x = Math.max(0, Math.min(4, s)), i = Math.min(3, Math.floor(x)), k = x - i, o = Object.assign({}, P[k === 1 ? 4 : i]);
+  for (const f of ['aim', 'force', 'guard']) o[f] = P[i][f] + (P[i + 1][f] - P[i][f]) * k; return o;
+}
+const FireAI = { LEVELS, level: strength, move, open, wobble, slideV, ideas };
 if (typeof module !== 'undefined') module.exports = FireAI;

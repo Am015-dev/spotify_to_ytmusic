@@ -1,0 +1,24 @@
+/* The films window (gx-film.js). A game sets the --gxfm-* variables on its dialog. */
+dialog.gx-film { box-sizing: border-box; width: min(760px, 94vw); max-width: none; max-height: 96dvh; padding: 0; border: 6px solid var(--gxfm-edge); border-radius: var(--gxfm-radius, 26px); background: var(--gxfm-bg); color: var(--gxfm-ink); overflow: hidden; flex-direction: column; }
+dialog.gx-film[open] { display: flex; }
+dialog.gx-film::backdrop { background: var(--gxfm-veil); }
+.gxfm-hd { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 4px 20px; }
+.gxfm-hd h2 { margin: 0; font: var(--gxfm-weight, 400) var(--gxfm-t4)/1.2 var(--gxfm-head); color: var(--gxfm-title); }
+.gxfm-x { flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--gxfm-chip); color: inherit; font-size: 30px; line-height: 1; cursor: pointer; }
+.gxfm-body { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 16px; overflow: auto; }
+.gxfm-row { flex: none; display: flex; align-items: center; gap: 18px; padding: 10px; border: 0; border-radius: var(--gxfm-card, 20px); background: var(--gxfm-chip); box-shadow: 0 5px 0 var(--gxfm-chip-edge); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.gxfm-row img { flex: none; width: 45%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--gxfm-still-radius, 14px); background: var(--gxfm-still); }
+.gxfm-row b { display: block; font: var(--gxfm-weight, 400) var(--gxfm-t4)/1.2 var(--gxfm-head); }
+.gxfm-row small { display: block; margin-top: 6px; font-size: var(--gxfm-t2); }
+.gxfm-film { flex: 0 1 auto; min-height: 0; width: 100%; background: var(--gxfm-bg-flat); border-radius: 12px; object-fit: contain; }
+.gxfm-film[hidden] { display: none; }
+.gxfm-end { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.gxfm-end[hidden] { display: none; }
+.gxfm-end p { flex: 1 0 100%; margin: 20px 0; font-size: var(--gxfm-t3); text-align: center; }
+.gxfm-end button { flex: 1 1 140px; min-height: 52px; font-size: var(--gxfm-t3); }
+dialog.gx-film:has(video:not([hidden])) { width: min(1180px, 96vw); }
+@media (max-width: 899px) {
+  dialog.gx-film, dialog.gx-film:has(video:not([hidden])) { width: 100vw; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .gxfm-body { flex: 1 1 auto; } .gxfm-body:has(video) { padding: 0 0 8px; gap: 8px; } .gxfm-film { flex: 1 1 0; border-radius: 0; } .gxfm-end { padding: 0 12px; }
+  .gxfm-row { flex-direction: column; align-items: stretch; gap: 8px; } .gxfm-row img { width: 100%; }
+}

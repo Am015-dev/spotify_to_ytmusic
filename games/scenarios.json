@@ -843,6 +843,22 @@
    "mut": 0
   },
   {
+   "id": "ed-mate-ends",
+   "name": "A teammate’s move ends the game",
+   "ask": "Is the last move told, and does Go on lead to the result?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-dry",
+   "name": "Wren has no card, I picked one",
+   "ask": "Does the warning stay?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
    "id": "ed-b-board",
    "name": "Ghost Quarter",
    "ask": "Do you see the Keys, the Stage card and the rule of the top row?",
@@ -3572,7 +3588,7 @@
   },
   {
    "id": "vg-first",
-   "name": "First game: the aim and your turn",
+   "name": "First game: stage 1 and the first move",
    "ask": "Do you know how to win and what to do on your turn?",
    "sizes": "all",
    "group": "UI",

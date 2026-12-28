@@ -54,7 +54,10 @@ GAMES = {
     "meadowfold":       ("Meadowfold",       "meadowfold",      "meadowfold"),
     "via-tessera":      ("Via Tessera",      "via-tessera",     "via-tessera"),
     "hoardbreakers":    ("Hoardbreakers",    "hoardbreakers",   "hoardbreakers"),
+    "clockwork-cadets": ("Clockwork Cadets", "clockwork-cadets", "clockwork-cadets"),
     "ochre-horizon":    ("Ochre Horizon",    "ochre-horizon/game", "ochre-horizon"),
+    "whisperwood":      ("Whisperwood",      "whisperwood",     "whisperwood"),
+    "fireside-rings":   ("Fireside Rings",   "fireside-rings",  "fireside-rings"),
     "mainhattan-nightrun": ("Mainhattan Nightrun", "nightrun/parts", "nightrun"),
 }
 MAP_DIR = {"mainhattan-nightrun": "nightrun"}   # where MODULES.md goes when not the build dir

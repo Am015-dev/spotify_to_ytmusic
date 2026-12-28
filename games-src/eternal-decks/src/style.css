@@ -290,7 +290,7 @@ html #gxr#gxr.gxr { background: rgba(72,56,88,.55); font-family: 'Alegreya Sans'
 .edj-fan span:nth-child(1) { transform: translate(-88px, 8px) rotate(-8deg); z-index: 0; }
 .edj-fan span:nth-child(3) { transform: translate(88px, 8px) rotate(8deg); z-index: 0; }
 .trio { display: flex; justify-content: center; gap: 8px; margin: 2px 40px 10px 0; } .trio span { width: 84px; height: 98px; }
-.win.end { text-align: center; } .win.end .trio { margin: 6px 44px 10px; } .win.end h3 { margin: 4px 0 8px; }
+.win.end { text-align: center; } .win.end .trio { margin: 6px 44px 10px; } .win.end h3 { margin: 4px 0 8px; padding: 0 42px; text-wrap: balance; }
 /* a Sleeper's own window: the picture large, the words beside and under it */
 .spic:has(.eternal) { width: 140px; height: 190px; }
 .spic .eternal .curse { height: 30px; flex: none; } .spic .eternal .curse b { font-size: 20px; } .spic .eternal .curse :is(.no, .dot, .cs.pr) { width: 20px; height: 20px; }
@@ -386,6 +386,11 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .fbtn { flex: none; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 2px solid #c99a6c; background: var(--paper); color: var(--deep); font: 700 calc(16px * var(--tz, 1))/1 'Alegreya Sans', sans-serif; cursor: pointer; }
 .scard { z-index: 26; background: #fdf5e4; color: #2a1d12; border-radius: 14px; border: 4px solid var(--frame); box-shadow: 0 -4px 18px rgba(60,40,60,.4); padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 8px; overflow: auto; }
 .scard h4 { font: 700 calc(21px * var(--tz, 1))/1.2 'Alegreya Sans', sans-serif; margin: 0; text-wrap: balance; }
+.scard dl { margin: 2px 0 6px; display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; font-size: calc(21px * var(--tz, 1)); line-height: 1.2; }
+.port .scard { gap: 9px; padding: 10px 16px; } .land .scard dl { gap: 5px 14px; margin: 0; } .port .scard h4 { font-size: calc(27px * var(--tz, 1)); } .port .scard dl { font-size: calc(23.5px * var(--tz, 1)); } .port .scard p { font-size: calc(22px * var(--tz, 1)); } .port .sbtns .btn { min-height: 54px; font-size: calc(20px * var(--tz, 1)); }
+.scard dt { font-weight: 700; color: #9a3412; white-space: nowrap; }
+.scard dd { margin: 0; }
+.win .saver { min-height: 92px; } .win .saver b { display: block; font-size: 20px; line-height: 1.25; margin: 6px 0; } .win .saver .good { background: #e6eef0; border: 2px solid #5f9aa0; border-radius: 10px; padding: 8px 10px; } .win .saver span { display: block; }
 .scard p { margin: 0; font-size: calc(18px * var(--tz, 1)); line-height: 1.25; }
 .sbtns { display: flex; gap: 8px; margin-top: 4px; }
 .sbtns .btn { flex: 1; font-size: calc(18px * var(--tz, 1)); font-weight: 700; }
@@ -511,3 +516,8 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .plbl .laps { display: block; font-style: normal; font-size: calc(14px * var(--tz, 1)); line-height: 1; margin-top: 1px; }
 .askc.pairc { display: inline-flex; gap: 2px; }
 .plaque:has(.laps) { gap: 1px; }
+
+/* first game: the stage name sits on the Stars strip, one bar */
+.starboard.fbar{flex-wrap:wrap;align-content:center;row-gap:0}.starboard .fstg{flex:0 0 100%;text-align:center;font-style:normal;font-weight:700;font-size:13px;line-height:15px}
+@media (min-width:760px){.starboard.fbar{flex-wrap:nowrap}.starboard .fstg{flex:0 1 auto;font-size:15px;margin-right:10px}}
+#bd :is(.rec,.favor,.stone,.eternal,.card[data-what="bonus"],.lastlight,.plaque).aim { box-shadow: 0 0 0 3px #ffd35a, 0 0 14px #ffd35a; }

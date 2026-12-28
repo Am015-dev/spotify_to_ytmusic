@@ -1,6 +1,323 @@
 [
  {
   "date": "2026-12-27",
+  "game": "eternal-decks",
+  "title": "First game in four stages",
+  "items": [
+   "Green and yellow start with the printed step and prices",
+   "At most four growth points a chapter, and rare cards in the River score",
+   "The first game teaches in 4 stages: wake a Sleeper, curses, gems and river, win the Stars.",
+   "When we lose, the game names the move that would have saved us and lets you go back to it."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "shipwreck-isle",
+  "title": "First game in four stages",
+  "items": [
+   "The fever island of the Survey Ship is in, with the printed rules",
+   "Seven journey stops that hardly anybody could win have new goals",
+   "Islands 3 and 4 wait: how much wins them is not known yet",
+   "Five linked islands, one after the other, as printed",
+   "New: sail and repair the ship on island 3, win over the tribes on island 4",
+   "Islands 1, 2 and 5 follow the printed goals and set-up",
+   "39 of the 52 logbook stories can be played, sorted by difficulty",
+   "The danger mark now also counts when you build or gather",
+   "The boxes page names the stories still missing",
+   "Nine more logbook stories, among them the monkey king, the walking dead and a TV island",
+   "On seven sheets a mark meant throw again, not danger: corrected",
+   "Special jobs can be done several times a day, as printed",
+   "A horror box with mind, cultists and helpers, two single islands and five linked ones with a diary",
+   "48 of 52 logbook stories; seven sheets no longer mistake throw again for danger",
+   "Switch the box on under Boxes and cards",
+   "Scouting the next lands works again when only one or two lands are left.",
+   "Morning cards are shown before you start, and wrong card texts are corrected.",
+   "Totem lands are marked, and lost mind is named at the end of the day.",
+   "The first game now teaches in 4 stages: explore, rain and camp, shelter, finish the island.",
+   "The island is now in 3D on the laptop. The phone keeps the drawn island."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "nebula-aces",
+  "title": "Learn it in three stages",
+  "items": [
+   "The damage decks of the huge ships hold the printed cards, with the printed number of copies",
+   "About ten upgrade cards now take the slots and do what the printed cards say",
+   "The trader cruiser is out until its damage cards are found",
+   "The trader cruiser flies, with 19 cards and its own damage deck",
+   "Titles of big ships change how much energy they hold",
+   "The opening card is readable, also with many ships",
+   "Eighteen printed missions with their own way to win, sorted by box",
+   "52 cards now do what the printed card does",
+   "A question during an attack shows its whole sentence",
+   "Four campaigns with the large ships: what you lose stays lost",
+   "Every mission has its own way to win, sorted by box",
+   "A battle with three sides and the trade route campaign are in.",
+   "The ship cards no longer cover the Fly button on the phone.",
+   "Every campaign starts, and the board no longer turns black.",
+   "The first battle now shows three stages: move, shoot, finish the fight.",
+   "A shot you cannot take says why, and a red move says that it costs your action."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "wildmark",
+  "title": "Learn it in four stages",
+  "items": [
+   "Tiles with two lands were drawn mirrored; now you see exactly what is scored",
+   "The 45 tiles of the big box are the printed ones, and the missing elk card is in",
+   "Eight waymark cards of our own are out",
+   "In pairs for peak and river, Wide land for the meadow",
+   "One fox card corrected to the printed points",
+   "The first game now shows four stages, and each animal says how it scores.",
+   "The valley is in 3D, on the phone and the laptop."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "stitchwise",
+  "title": "First game in four stages",
+  "items": [
+   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
+   "Boxes and cards: see every piece, box by box",
+   "Card 12 was right all along, so nothing is missing any more",
+   "The game now always looks like sewn cloth",
+   "The choice between two looks is gone",
+   "The first game now teaches in 4 short stages, each with its own goal.",
+   "Quilts, patches and buttons are now in 3D, on the phone and the laptop.",
+   "A patch in your hand lies exactly over the squares it will take."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "meadowfold",
+  "title": "The valley in 3D",
+  "items": [
+   "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
+   "Boxes and cards: see every card and piece, box by box",
+   "On the laptop the board is larger, and Undo and the rival's cards show in full.",
+   "On the phone everything in your hand is readable.",
+   "The board, animals and landscapes are now in 3D.",
+   "When red pays nothing, the game says so."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "short-fuse",
+  "title": "First game in four stages",
+  "items": [
+   "Seven jobs now follow the printed rule exactly: 3, 12, 40, 47, 53, 59 and 65",
+   "Jobs and kits we could not check are out for now; the boxes page names them",
+   "The three pencil sheets carry the printed numbers",
+   "The upright kit with end wires can be switched on again",
+   "The first game defuses one real bomb in 4 short stages.",
+   "The table is now in 3D, on the phone and the laptop."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "gloamwar",
+  "title": "Watch how to play",
+  "items": [
+   "All 34 pieces of the governors box and all 62 of the peoples box are in",
+   "More than 20 cards and warlords corrected",
+   "Towers and catapults wait until every printed piece is found",
+   "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
+   "Switch it on or off under Boxes and cards",
+   "The victory screen always comes, also after the last step into the Furnace.",
+   "Every battle shows its result, and card texts and the lamp fit on the phone.",
+   "The first war now has four named stages, and the board shows which places score.",
+   "The map is in 3D on the laptop. The phone keeps the drawn map.",
+   "Two short films on the title show the first round, the battle and the victory.",
+   "The button on the victory page no longer covers your points."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "wickdeep",
+  "title": "Learn it in three stages",
+  "items": [
+   "Ghouls, elite monks and two bosses now hit as the printed cards say",
+   "The road maps are still our own; we are redrawing them from the printed ones",
+   "All 25 road maps are the printed ones now, with walls and doors between the rooms",
+   "Moving traps, the current, fallen doorways and other map rules are in",
+   "Our own two heroes and old adventures are out; an old campaign is kept aside",
+   "The Hint button names one useful step: the next door, chest, card or space",
+   "No more waiting in an empty room",
+   "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
+   "The plans of all 25 adventures match the printed book",
+   "The boxes page says which two extra adventures are not public",
+   "The first fights now show three stages: move and attack, act first, two heroes.",
+   "Rooms, heroes and foes are in 3D, on the phone and the laptop."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "twin-thrones",
+  "title": "Learn it in four stages",
+  "items": [
+   "The gift wonder now costs what the printed card says",
+   "Every other card was compared: all the same",
+   "The tip warns you when the rival is close to winning, also by halls.",
+   "Clearer totals and wording.",
+   "The first game now has four named stages, one for each age and one for the end.",
+   "Prices, trading and the ways to win are explained when they first matter."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "vinegrave",
+  "title": "A first game that teaches the aim",
+  "items": [
+   "The solo story now deals the 47 printed cards; our own 23 are out",
+   "Four single cards are in, with a switch of their own",
+   "The big temple tile now costs what the printed one does",
+   "All other boxes were compared with the printed cards: no wrong effect found",
+   "Two card texts and the round calendar read better now",
+   "Thirty artifacts, twenty items and three ruins, all with the printed effects",
+   "Switch it on under Boxes and cards",
+   "It mixes with every other box",
+   "The card now also works when you play alone",
+   "You see what every card does before you copy it",
+   "You may copy nothing and only put a card on top",
+   "Play its six chapters with a second person on one screen, or with a computer partner",
+   "Send goods to each other with the message birds",
+   "Three rule mistakes in the solo story corrected",
+   "In the second story for two, using a meeting your partner kept no longer stops the game.",
+   "The first game has 5 stages. It opens with every way to score, ringed on the island.",
+   "After each stage a table shows where your points and your rival's came from.",
+   "The shrines now tell the true number of points, before and after an idol."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "perch-and-plume",
+  "title": "Learn it in four stages",
+  "items": [
+   "Which action comes in which round is now as printed, and so are the goal counts",
+   "All rival cards of the base box and the nectar box are in",
+   "Brown powers now give the rival tokens by kind, as printed",
+   "Two more round goals in the Hummingbird Garden: birds with odd points, birds with even points",
+   "Birds, bonus cards and goals of that box are now complete",
+   "Reasons can be read, and the first plan plays a bird.",
+   "Phone cards show nest and eggs, and the final score can be opened in full.",
+   "The solo rival follows its printed cards on the map for two and in the garden.",
+   "The first game now shows four stages, one for each round, each with a goal and a result."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "onyx-atelier",
+  "title": "Learn it in three stages",
+  "items": [
+   "New gems now fill the board in the printed order: down first, then clockwise",
+   "The line about a long rival turn fits on a phone",
+   "The table is now in 3D, on the phone and the laptop.",
+   "Stones that cannot join your pick fade clearly; those that can keep a gold ring.",
+   "The first game now shows three stages: take gems, buy jewels, ways to win."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "hoardbreakers",
+  "title": "Learn it in three stages",
+  "items": [
+   "The mountain now holds the 13 adventures of the first box and those of the second",
+   "All tiles, tokens and doors are as printed; several cards corrected",
+   "Our own side adventures and cards are out",
+   "All 15 villains and the rules of the adventures were compared; seven adventures corrected",
+   "A missing adventure of Duskholm is in",
+   "Several choices are yours now: the order of cards, map edges, who rides along",
+   "Oskar, Nela, Runa, Pim and Ulrich join the camp with 49 powers",
+   "The Host heals only when he hits, as printed",
+   "The computer heroes play three hard adventures better",
+   "Stops 17 to 22 in Duskholm, open from the start",
+   "All 50 powers of the five new heroes are in",
+   "The chapel and robbing the Host follow the printed rules, so they are harder",
+   "The Hollow Range: nine adventures with cracks, stances and allies",
+   "The Four Quarrels: thirteen adventures as one long story, with a town, a shop and traps",
+   "Switch them on under Boxes and cards",
+   "The dungeon is now in 3D, with a real 20-sided die. Weak devices keep the flat table.",
+   "New region: The Upside-down Peak, thirteen adventures with a town and a shop. Switch it on under Boxes and cards.",
+   "Level 2 now costs its experience, and a lost game says what felled the hero.",
+   "Playing Come and Get It no longer stops the game.",
+   "Clearer 3D figures in a crowd.",
+   "The first adventure now shows three stages: walk and strike, beyond the edge, the mountain is awake."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "emberclimb",
+  "title": "Learn it in four stages",
+  "items": [
+   "The claw pack holds the eight printed claws: each one you play in a fight hits harder",
+   "Our own second box with four heroes is out, and the second chapter has a printed boss",
+   "The maps of acts 2 and 3 now have the printed rooms and paths",
+   "Foes, prices, events, two cards, a relic and a blessing corrected to the printed ones",
+   "On a phone the Join buttons no longer cover rooms",
+   "Your HP now shows at the campfire, in events, in the shop and on the map.",
+   "On the laptop a card you cannot play says why.",
+   "A full belt can swap a potion.",
+   "The first climb now shows four stages, each with a goal and a result.",
+   "Two or three foes stand side by side and never overlap on the laptop."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "cauldron-fair",
+  "title": "Learn it in four stages",
+  "items": [
+   "The nine missing cards of the second book of fortune are in: 20 of 20",
+   "The second side of the rack can be chosen, with points to buy in the shop",
+   "One green book corrected",
+   "The first game is now one real game of four days, in four visible stages.",
+   "Coins and points are explained beside the pot, and the flask says what it undoes."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "thornbound",
+  "title": "One total, clearly shown",
+  "items": [
+   "Six of the twelve plan cards had the wrong region on the back; now they are right",
+   "Boxes and cards: see every card, box by box",
+   "One threat card has one mist mark, as printed",
+   "A tied clash now shows the live totals, and says why a card falls.",
+   "The table is in 3D on the laptop. The phone keeps the flat table."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "lantern-dive",
+  "title": "Learn it in three stages",
+  "items": [
+   "With two divers you now choose the seat of the drone, as in the printed rules",
+   "All 96 job cards and 32 dives were compared: no difference",
+   "The first game now teaches tricks, jobs and signals in three visible stages.",
+   "The table is now in 3D on the laptop. The phone keeps the flat table."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "doorkick-dungeon",
   "title": "Learn it in four stages",
   "items": [
@@ -16,23 +333,6 @@
    "Headgear from every box can now be counted as footgear and back.",
    "The first game is now one real game in four visible stages, with a fight behind the first door.",
    "The room, its monsters and heroes are in 3D, on the phone and the laptop."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "gloamwar",
-  "title": "Learn it in four stages",
-  "items": [
-   "All 34 pieces of the governors box and all 62 of the peoples box are in",
-   "More than 20 cards and warlords corrected",
-   "Towers and catapults wait until every printed piece is found",
-   "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
-   "Switch it on or off under Boxes and cards",
-   "The victory screen always comes, also after the last step into the Furnace.",
-   "Every battle shows its result, and card texts and the lamp fit on the phone.",
-   "The first war now has four named stages, and the board shows which places score.",
-   "The map is in 3D on the laptop. The phone keeps the drawn map."
   ],
   "check": ""
  },
@@ -220,18 +520,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "onyx-atelier",
-  "title": "A jewel case in 3D",
-  "items": [
-   "New gems now fill the board in the printed order: down first, then clockwise",
-   "The line about a long rival turn fits on a phone",
-   "The table is now in 3D, on the phone and the laptop.",
-   "Stones that cannot join your pick fade clearly; those that can keep a gold ring."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "crown-city-smash",
   "title": "Buy is always in reach",
   "items": [
@@ -247,86 +535,6 @@
    "Choices show their full text, and name tags say what each number means.",
    "The city is a 3D model now, with your monster in the middle. Weak devices keep the drawn city.",
    "The curse no longer covers the card you are buying."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "hoardbreakers",
-  "title": "Come and Get It works",
-  "items": [
-   "The mountain now holds the 13 adventures of the first box and those of the second",
-   "All tiles, tokens and doors are as printed; several cards corrected",
-   "Our own side adventures and cards are out",
-   "All 15 villains and the rules of the adventures were compared; seven adventures corrected",
-   "A missing adventure of Duskholm is in",
-   "Several choices are yours now: the order of cards, map edges, who rides along",
-   "Oskar, Nela, Runa, Pim and Ulrich join the camp with 49 powers",
-   "The Host heals only when he hits, as printed",
-   "The computer heroes play three hard adventures better",
-   "Stops 17 to 22 in Duskholm, open from the start",
-   "All 50 powers of the five new heroes are in",
-   "The chapel and robbing the Host follow the printed rules, so they are harder",
-   "The Hollow Range: nine adventures with cracks, stances and allies",
-   "The Four Quarrels: thirteen adventures as one long story, with a town, a shop and traps",
-   "Switch them on under Boxes and cards",
-   "The dungeon is now in 3D, with a real 20-sided die. Weak devices keep the flat table.",
-   "New region: The Upside-down Peak, thirteen adventures with a town and a shop. Switch it on under Boxes and cards.",
-   "Level 2 now costs its experience, and a lost game says what felled the hero.",
-   "Playing Come and Get It no longer stops the game.",
-   "Clearer 3D figures in a crowd."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wickdeep",
-  "title": "All floor plans compared",
-  "items": [
-   "Ghouls, elite monks and two bosses now hit as the printed cards say",
-   "The road maps are still our own; we are redrawing them from the printed ones",
-   "All 25 road maps are the printed ones now, with walls and doors between the rooms",
-   "Moving traps, the current, fallen doorways and other map rules are in",
-   "Our own two heroes and old adventures are out; an old campaign is kept aside",
-   "The Hint button names one useful step: the next door, chest, card or space",
-   "No more waiting in an empty room",
-   "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
-   "The plans of all 25 adventures match the printed book",
-   "The boxes page says which two extra adventures are not public"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "stitchwise",
-  "title": "All in fabric",
-  "items": [
-   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
-   "Boxes and cards: see every piece, box by box",
-   "Card 12 was right all along, so nothing is missing any more",
-   "The game now always looks like sewn cloth",
-   "The choice between two looks is gone"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "lantern-dive",
-  "title": "Choose where the drone sits",
-  "items": [
-   "With two divers you now choose the seat of the drone, as in the printed rules",
-   "All 96 job cards and 32 dives were compared: no difference"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "thornbound",
-  "title": "Solo cards compared",
-  "items": [
-   "Six of the twelve plan cards had the wrong region on the back; now they are right",
-   "Boxes and cards: see every card, box by box",
-   "One threat card has one mist mark, as printed"
   ],
   "check": ""
  },
@@ -348,156 +556,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "cauldron-fair",
-  "title": "All fortune cards are in",
-  "items": [
-   "The nine missing cards of the second book of fortune are in: 20 of 20",
-   "The second side of the rack can be chosen, with points to buy in the shop",
-   "One green book corrected"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "short-fuse",
-  "title": "Jobs 67 to 71 as printed",
-  "items": [
-   "Seven jobs now follow the printed rule exactly: 3, 12, 40, 47, 53, 59 and 65",
-   "Jobs and kits we could not check are out for now; the boxes page names them",
-   "The three pencil sheets carry the printed numbers",
-   "The upright kit with end wires can be switched on again"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "twin-thrones",
-  "title": "Warnings before it is too late",
-  "items": [
-   "The gift wonder now costs what the printed card says",
-   "Every other card was compared: all the same",
-   "The tip warns you when the rival is close to winning, also by halls.",
-   "Clearer totals and wording."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "meadowfold",
-  "title": "A larger board and whole cards",
-  "items": [
-   "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
-   "Boxes and cards: see every card and piece, box by box",
-   "On the laptop the board is larger, and Undo and the rival's cards show in full.",
-   "On the phone everything in your hand is readable."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "emberclimb",
-  "title": "Clearer choices",
-  "items": [
-   "The claw pack holds the eight printed claws: each one you play in a fight hits harder",
-   "Our own second box with four heroes is out, and the second chapter has a printed boss",
-   "The maps of acts 2 and 3 now have the printed rooms and paths",
-   "Foes, prices, events, two cards, a relic and a blessing corrected to the printed ones",
-   "On a phone the Join buttons no longer cover rooms",
-   "Your HP now shows at the campfire, in events, in the shop and on the map.",
-   "On the laptop a card you cannot play says why.",
-   "A full belt can swap a potion."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "perch-and-plume",
-  "title": "Clearer from the first turn",
-  "items": [
-   "Which action comes in which round is now as printed, and so are the goal counts",
-   "All rival cards of the base box and the nectar box are in",
-   "Brown powers now give the rival tokens by kind, as printed",
-   "Two more round goals in the Hummingbird Garden: birds with odd points, birds with even points",
-   "Birds, bonus cards and goals of that box are now complete",
-   "Reasons can be read, and the first plan plays a bird.",
-   "Phone cards show nest and eggs, and the final score can be opened in full.",
-   "The solo rival follows its printed cards on the map for two and in the garden."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "shipwreck-isle",
-  "title": "The horror box tells you more",
-  "items": [
-   "The fever island of the Survey Ship is in, with the printed rules",
-   "Seven journey stops that hardly anybody could win have new goals",
-   "Islands 3 and 4 wait: how much wins them is not known yet",
-   "Five linked islands, one after the other, as printed",
-   "New: sail and repair the ship on island 3, win over the tribes on island 4",
-   "Islands 1, 2 and 5 follow the printed goals and set-up",
-   "39 of the 52 logbook stories can be played, sorted by difficulty",
-   "The danger mark now also counts when you build or gather",
-   "The boxes page names the stories still missing",
-   "Nine more logbook stories, among them the monkey king, the walking dead and a TV island",
-   "On seven sheets a mark meant throw again, not danger: corrected",
-   "Special jobs can be done several times a day, as printed",
-   "A horror box with mind, cultists and helpers, two single islands and five linked ones with a diary",
-   "48 of 52 logbook stories; seven sheets no longer mistake throw again for danger",
-   "Switch the box on under Boxes and cards",
-   "Scouting the next lands works again when only one or two lands are left.",
-   "Morning cards are shown before you start, and wrong card texts are corrected.",
-   "Totem lands are marked, and lost mind is named at the end of the day."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "nebula-aces",
-  "title": "Five more missions, and Fly works on the phone",
-  "items": [
-   "The damage decks of the huge ships hold the printed cards, with the printed number of copies",
-   "About ten upgrade cards now take the slots and do what the printed cards say",
-   "The trader cruiser is out until its damage cards are found",
-   "The trader cruiser flies, with 19 cards and its own damage deck",
-   "Titles of big ships change how much energy they hold",
-   "The opening card is readable, also with many ships",
-   "Eighteen printed missions with their own way to win, sorted by box",
-   "52 cards now do what the printed card does",
-   "A question during an attack shows its whole sentence",
-   "Four campaigns with the large ships: what you lose stays lost",
-   "Every mission has its own way to win, sorted by box",
-   "A battle with three sides and the trade route campaign are in.",
-   "The ship cards no longer cover the Fly button on the phone.",
-   "Every campaign starts, and the board no longer turns black."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "vinegrave",
-  "title": "Two people: no more freezing",
-  "items": [
-   "The solo story now deals the 47 printed cards; our own 23 are out",
-   "Four single cards are in, with a switch of their own",
-   "The big temple tile now costs what the printed one does",
-   "All other boxes were compared with the printed cards: no wrong effect found",
-   "Two card texts and the round calendar read better now",
-   "Thirty artifacts, twenty items and three ruins, all with the printed effects",
-   "Switch it on under Boxes and cards",
-   "It mixes with every other box",
-   "The card now also works when you play alone",
-   "You see what every card does before you copy it",
-   "You may copy nothing and only put a card on top",
-   "Play its six chapters with a second person on one screen, or with a computer partner",
-   "Send goods to each other with the message birds",
-   "Three rule mistakes in the solo story corrected",
-   "In the second story for two, using a meeting your partner kept no longer stops the game."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "final-approach",
   "title": "Rough air, as printed",
   "items": [
@@ -508,29 +566,6 @@
    "Two ability cards explain better what they do",
    "On a big screen the phrases of your partner are no longer cut off",
    "A die that is put aside no longer starts a reroll"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wildmark",
-  "title": "Three more far waymarks",
-  "items": [
-   "Tiles with two lands were drawn mirrored; now you see exactly what is scored",
-   "The 45 tiles of the big box are the printed ones, and the missing elk card is in",
-   "Eight waymark cards of our own are out",
-   "In pairs for peak and river, Wide land for the meadow",
-   "One fox card corrected to the printed points"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "eternal-decks",
-  "title": "Solo story as printed",
-  "items": [
-   "Green and yellow start with the printed step and prices",
-   "At most four growth points a chapter, and rare cards in the River score"
   ],
   "check": ""
  },

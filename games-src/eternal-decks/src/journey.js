@@ -91,7 +91,7 @@
     var learned = ls.get('ed2-learned') === '1', g = U.G, cont = g && !g.over && g.turn > 0 && !EDJ.mode;
     var tables = owned('table'), backs = owned('cardback');
     var fs = U.first.saved();
-    var first = '<button type="button" class="edj-b ' + (learned ? 'sec' : 'pri') + '" data-go="first">First game<small>' + (fs ? 'Go on at stage ' + fs + ' of 4' : 'The whole game, explained as you play') + '</small></button>';
+    var first = '<button type="button" class="edj-b ' + (learned ? 'sec' : 'pri') + '" data-go="first">First game<small>' + (fs ? 'Go on at stage ' + fs + ' of 4' : 'Learn in 4 stages') + '</small></button>';
     var quick = '<button type="button" class="edj-b ' + (learned ? 'pri' : 'sec') + '" data-go="quick">Play<small>' + chosen() + '</small></button>';
     var jour = '<button type="button" class="edj-b sec" data-go="journey">Journey<small>' + jline() + '</small></button>';
     TT.innerHTML = '<div class="edj-in"><div class="edj-hero"><div class="edj-fan" aria-hidden="true">' + [['bones', 'sleep'], ['ash', 'grump'], ['brew', 'happy']].map(function (c) { return '<span>' + U.h.emblem(c[0], c[1]) + '</span>'; }).join('') + '</div>' +

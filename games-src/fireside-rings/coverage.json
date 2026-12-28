@@ -67,7 +67,7 @@
    ],
    "rules": [
     {
-     "rule": "Play starts: 2 players, 12 discs each, first to 100",
+     "rule": "House rules of the box: 2 players, 12 discs each, first to 100 (Play starts the match rules)",
      "state": "in",
      "test": "rules-test.js C3 C4 R38",
      "source": "BOOK"

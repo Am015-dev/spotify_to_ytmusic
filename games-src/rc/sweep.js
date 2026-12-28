@@ -25,7 +25,8 @@ async function one(b,[W,H,touch],seed){const c=await b.newContext({viewport:{wid
     if(s.R){if(one.R&&one.R!==s.R&&one.k===tag)prob('the board changed size '+one.R+' to '+s.R);one.R=s.R;one.k=tag}
     if(s.sig!==last){last=s.sig;at=Date.now()}else if(Date.now()-at>8000){prob('stuck on day '+s.day+' '+JSON.stringify(s).slice(0,300));break}
     if(s.over){games++;if(s.win)wins++;days+=s.day;break}
-    try{if(s.ask)await tap(`#say [data-ans="${rnd(s.opts)}"]`);else if(s.next)await tap('[data-a=nextday]');
+    try{if(await p.locator('[data-a=stagenext],[data-a=stagego]').count())await tap('[data-a=stagenext],[data-a=stagego]');
+      else if(s.ask)await tap(`#say [data-ans="${rnd(s.opts)}"]`);else if(s.next)await tap('[data-a=nextday]');
       else if(s.plan){if(!s.need&&!s.prob){await p.evaluate(()=>{UI.open=UI.idea=null;paint()});await tap('[data-a=start-day]')}
         else if(s.lit){const L=s.lit.filter(x=>x!=='work');if(!L.length){await p.evaluate(()=>{UI.hold=null;clearPlan();refresh()});continue}const id=L[rnd(L.length)];const isle=/^[xgc]\d|^s_([a-z]{1,2}\d|turn|clear|sound|islet|temple|chart|beach|trail|dig|sh\d|v\d|city)/.test(id);if(touch)await tap(`#tabs [data-page=${isle?'isle':'camp'}]`);if(touch)await p.waitForTimeout(60);
           const el=/^c\d/.test(id)?'h'+id.slice(1):id;await p.evaluate(id=>{const e=document.querySelector(`#board [data-id="${id}"]`);e.scrollIntoView({inline:'nearest',block:'nearest',behavior:'instant'});},el);const n0=await p.evaluate(()=>placedIds().size);await p.locator(`#board [data-id="${el}"]`).first().click({timeout:4000,position:id[0]==='x'?undefined:/^c\d/.test(id)?await p.evaluate(q=>{const r=document.querySelector(`#board [data-id="${q}"]`).getBoundingClientRect();return {x:r.width/2,y:r.height*.16}},el):{x:12,y:24}});if(await p.evaluate(()=>placedIds().size)!==n0+1)prob(id+' was lit but did not take the pawn')}

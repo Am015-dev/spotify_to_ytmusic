@@ -1,0 +1,1045 @@
+{
+ "game": "fireside-rings",
+ "title": "The Twelfth Disc",
+ "journey": true,
+ "version": 1,
+ "cast": {
+  "tilo": {
+   "name": "Tilo",
+   "emoji": "",
+   "color": "#31558f"
+  },
+  "korbin": {
+   "name": "Korbin",
+   "emoji": "",
+   "color": "#4d6e42"
+  },
+  "vroni": {
+   "name": "Vroni",
+   "emoji": "",
+   "color": "#5b8d8a"
+  },
+  "resi": {
+   "name": "Resi",
+   "emoji": "",
+   "color": "#b8433f"
+  },
+  "jost": {
+   "name": "Old Jost",
+   "emoji": "",
+   "color": "#7d543a"
+  }
+ },
+ "acts": [
+  {
+   "act": 1,
+   "title": "The Valley Road",
+   "blurb": "The letter and the shut gate."
+  },
+  {
+   "act": 2,
+   "title": "The Shut Pass",
+   "blurb": "Goats, ice and a broken bridge."
+  },
+  {
+   "act": 3,
+   "title": "The Long Night",
+   "blurb": "What the old house knows."
+  }
+ ],
+ "twists": [],
+ "chapters": [
+  {
+   "id": "c1",
+   "act": 1,
+   "title": "The Letter",
+   "boss": false,
+   "stop": {
+    "line": "The post hut. One letter, and nobody to give it to.",
+    "new": "Short game: 4 rounds with 6 discs each.",
+    "after": "One window on the road is lit."
+   },
+   "opponent": {
+    "name": "Tilo",
+    "cast": "tilo",
+    "emoji": "",
+    "personality": "Fast and hard, and proud of both.",
+    "aiLevel": "easy"
+   },
+   "setup": {
+    "n": 2,
+    "rules": "youth",
+    "players": 2,
+    "change": {},
+    "who": [
+     "tilo",
+     "korbin",
+     "vroni"
+    ],
+    "s": {
+     "easy": 0.1,
+     "medium": 0.5,
+     "hard": 1.3
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Win the short game."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win the short game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "3 discs in the hole",
+     "test": {
+      "k": "twenties",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "No round lost",
+     "test": {
+      "k": "lostRounds",
+      "op": "<=",
+      "v": 0
+     }
+    }
+   ],
+   "easier": {
+    "text": "The rivals shoot with a less steady hand.",
+    "maxStars": 2,
+    "aiLevel": "easy",
+    "setup": {
+     "s": {
+      "easy": 0,
+      "medium": 0,
+      "hard": 0.6
+     }
+    }
+   },
+   "unlock": []
+  },
+  {
+   "id": "c2",
+   "act": 1,
+   "title": "Last Disc",
+   "boss": false,
+   "stop": {
+    "line": "The sawmill smells of fresh discs.",
+    "new": "Three shots, each the last disc of a round.",
+    "after": "Korbin did carve a twelfth disc. He does not have it."
+   },
+   "opponent": {
+    "name": "Korbin",
+    "cast": "korbin",
+    "emoji": "",
+    "personality": "Says little. Shoots straight.",
+    "aiLevel": "easy"
+   },
+   "setup": {
+    "n": 2,
+    "puzzle": [
+     {
+      "d": [
+       [
+        0,
+        150,
+        1
+       ],
+       [
+        -120,
+        -60,
+        0
+       ]
+      ],
+      "t": [
+       1,
+       1
+      ],
+      "line": "Knock the blue disc back or off."
+     },
+     {
+      "d": [
+       [
+        0,
+        -120,
+        1
+       ],
+       [
+        -60,
+        -20,
+        1
+       ],
+       [
+        -150,
+        40,
+        0
+       ],
+       [
+        150,
+        40,
+        0
+       ]
+      ],
+      "t": [
+       1,
+       1
+      ],
+      "line": "Hit one and stay on the board."
+     },
+     {
+      "d": [
+       [
+        0,
+        150,
+        1
+       ],
+       [
+        -120,
+        60,
+        0
+       ],
+       [
+        120,
+        60,
+        0
+       ],
+       [
+        -230,
+        -60,
+        0
+       ]
+      ],
+      "t": [
+       0,
+       1
+      ],
+      "line": "Straight again. Your disc must count too."
+     }
+    ],
+    "tries": {
+     "easy": 6,
+     "medium": 4,
+     "hard": 3
+    },
+    "who": [
+     "korbin"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Win each round with your last disc."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win each round with your last disc",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 of 3 at the first try",
+     "test": {
+      "k": "firsts",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "All 3 at the first try",
+     "test": {
+      "k": "firsts",
+      "op": ">=",
+      "v": 3
+     }
+    }
+   ],
+   "easier": {
+    "text": "You get three more tries.",
+    "maxStars": 2,
+    "aiLevel": "easy",
+    "setup": {
+     "tries": {
+      "easy": 9,
+      "medium": 7,
+      "hard": 6
+     }
+    }
+   },
+   "unlock": []
+  },
+  {
+   "id": "c3",
+   "act": 1,
+   "title": "The Gate Shuts",
+   "boss": true,
+   "stop": {
+    "line": "Snow to the hinges. Nobody leaves tonight.",
+    "new": "A match: 4 rounds, 8 discs each.",
+    "after": "The gate is shut, and the disc is on this side of it."
+   },
+   "opponent": {
+    "name": "Korbin",
+    "cast": "korbin",
+    "emoji": "",
+    "personality": "Says little. Shoots straight.",
+    "aiLevel": "easy",
+    "taunt": "The gate stays shut. We have time.",
+    "praise": "Beaten at my own gate."
+   },
+   "setup": {
+    "n": 2,
+    "rules": "tour",
+    "players": 2,
+    "change": {},
+    "who": [
+     "korbin",
+     "tilo",
+     "vroni"
+    ],
+    "s": {
+     "easy": 0.2,
+     "medium": 0.8,
+     "hard": 1.5
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Win the match."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win the match",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "4 discs in the hole",
+     "test": {
+      "k": "twenties",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "No round lost",
+     "test": {
+      "k": "lostRounds",
+      "op": "<=",
+      "v": 0
+     }
+    }
+   ],
+   "easier": {
+    "text": "The rivals shoot with a less steady hand.",
+    "maxStars": 2,
+    "aiLevel": "easy",
+    "setup": {
+     "s": {
+      "easy": 0,
+      "medium": 0.1,
+      "hard": 0.8
+     }
+    }
+   },
+   "unlock": []
+  },
+  {
+   "id": "c4",
+   "act": 2,
+   "title": "Goats Do Not Cheat",
+   "boss": false,
+   "stop": {
+    "line": "In the goat shed they play it strict.",
+    "new": "No blue disc: end wholly inside the inner circle.",
+    "after": "The old goat nodded. She never nods."
+   },
+   "opponent": {
+    "name": "Vroni",
+    "cast": "vroni",
+    "emoji": "",
+    "personality": "Loves the pegs. Blames the goats.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "n": 2,
+    "rules": "youth",
+    "players": 2,
+    "change": {
+     "hide": "inside"
+    },
+    "who": [
+     "vroni",
+     "tilo",
+     "korbin"
+    ],
+    "s": {
+     "easy": 0.35,
+     "medium": 1,
+     "hard": 1.6
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Win the strict short game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the strict short game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "3 discs in the hole",
+     "test": {
+      "k": "twenties",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "No round lost",
+     "test": {
+      "k": "lostRounds",
+      "op": "<=",
+      "v": 0
+     }
+    }
+   ],
+   "easier": {
+    "text": "The rivals shoot with a less steady hand.",
+    "maxStars": 2,
+    "aiLevel": "easy",
+    "setup": {
+     "s": {
+      "easy": 0,
+      "medium": 0.3,
+      "hard": 0.9
+     }
+    }
+   },
+   "unlock": []
+  },
+  {
+   "id": "c5",
+   "act": 2,
+   "title": "Two and Two",
+   "boss": false,
+   "stop": {
+    "line": "The lake is frozen. Vroni shoots with you.",
+    "new": "Pairs: partners sit opposite, 6 discs each.",
+    "after": "Old Jost had a partner once. Nobody says who."
+   },
+   "opponent": {
+    "name": "Korbin and Tilo",
+    "cast": "korbin",
+    "emoji": "",
+    "personality": "Says little. Shoots straight.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "n": 2,
+    "rules": "tour",
+    "players": 4,
+    "change": {},
+    "who": [
+     "korbin",
+     "vroni",
+     "tilo"
+    ],
+    "s": {
+     "easy": 0.2,
+     "medium": 1.1,
+     "hard": 2.2
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Win the match in pairs."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the match in pairs",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "5 discs in the hole",
+     "test": {
+      "k": "twenties",
+      "op": ">=",
+      "v": 5
+     }
+    },
+    {
+     "text": "No round lost",
+     "test": {
+      "k": "lostRounds",
+      "op": "<=",
+      "v": 0
+     }
+    }
+   ],
+   "easier": {
+    "text": "The rivals shoot with a less steady hand.",
+    "maxStars": 2,
+    "aiLevel": "easy",
+    "setup": {
+     "s": {
+      "easy": 0,
+      "medium": 0.4,
+      "hard": 1.5
+     }
+    }
+   },
+   "unlock": []
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "Behind the Pegs",
+   "boss": false,
+   "stop": {
+    "line": "From the bell tower you see the whole road.",
+    "new": "Three last discs, each behind a peg.",
+    "after": "J and A are carved into the beam."
+   },
+   "opponent": {
+    "name": "Vroni",
+    "cast": "vroni",
+    "emoji": "",
+    "personality": "Loves the pegs. Blames the goats.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "n": 2,
+    "puzzle": [
+     {
+      "d": [
+       [
+        39,
+        -60,
+        1
+       ],
+       [
+        -190,
+        60,
+        0
+       ]
+      ],
+      "t": [
+       1,
+       1
+      ],
+      "line": "It hides behind a peg. Find it."
+     },
+     {
+      "d": [
+       [
+        64,
+        -52,
+        1
+       ],
+       [
+        -190,
+        60,
+        0
+       ]
+      ],
+      "t": [
+       1,
+       1
+      ],
+      "line": "Between two pegs. Slide to the side."
+     },
+     {
+      "d": [
+       [
+        39,
+        -60,
+        1
+       ],
+       [
+        -39,
+        -60,
+        1
+       ],
+       [
+        190,
+        -20,
+        0
+       ],
+       [
+        -190,
+        -20,
+        0
+       ]
+      ],
+      "t": [
+       1,
+       1
+      ],
+      "line": "Two pegs, two discs. Get one out."
+     }
+    ],
+    "tries": {
+     "easy": 5,
+     "medium": 4,
+     "hard": 3
+    },
+    "who": [
+     "vroni"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Win each round with your last disc."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win each round with your last disc",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 of 3 at the first try",
+     "test": {
+      "k": "firsts",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "All 3 at the first try",
+     "test": {
+      "k": "firsts",
+      "op": ">=",
+      "v": 3
+     }
+    }
+   ],
+   "easier": {
+    "text": "You get three more tries.",
+    "maxStars": 2,
+    "aiLevel": "easy",
+    "setup": {
+     "tries": {
+      "easy": 8,
+      "medium": 7,
+      "hard": 6
+     }
+    }
+   },
+   "unlock": []
+  },
+  {
+   "id": "c7",
+   "act": 2,
+   "title": "Express",
+   "boss": true,
+   "stop": {
+    "line": "The bridge is down, and Tilo has too much time.",
+    "new": "A race: the match rules, but first to 9 points.",
+    "after": "Resi knows more than she says."
+   },
+   "opponent": {
+    "name": "Tilo",
+    "cast": "tilo",
+    "emoji": "",
+    "personality": "Fast and hard, and proud of both.",
+    "aiLevel": "normal",
+    "taunt": "Delivered, stamped, signed!",
+    "praise": "I lost, but at speed."
+   },
+   "setup": {
+    "n": 2,
+    "rules": "race",
+    "players": 2,
+    "change": {},
+    "who": [
+     "tilo",
+     "korbin",
+     "vroni"
+    ],
+    "s": {
+     "easy": 0.8,
+     "medium": 1.7,
+     "hard": 2.1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Be the first with 9 points."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Be the first with 9 points",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "6 discs in the hole",
+     "test": {
+      "k": "twenties",
+      "op": ">=",
+      "v": 6
+     }
+    },
+    {
+     "text": "Win by 4 points",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "text": "The rivals shoot with a less steady hand.",
+    "maxStars": 2,
+    "aiLevel": "easy",
+    "setup": {
+     "s": {
+      "easy": 0.1,
+      "medium": 1.0,
+      "hard": 1.4
+     }
+    }
+   },
+   "unlock": []
+  },
+  {
+   "id": "c8",
+   "act": 3,
+   "title": "House Custom",
+   "boss": false,
+   "stop": {
+    "line": "In the cellar a shot may stop anywhere.",
+    "new": "No rule of the inner circle: stop where you like.",
+    "after": "Her name was Anna. She went to see the sea."
+   },
+   "opponent": {
+    "name": "Resi",
+    "cast": "resi",
+    "emoji": "",
+    "personality": "Guards what she has.",
+    "aiLevel": "hard"
+   },
+   "setup": {
+    "n": 2,
+    "rules": "tour",
+    "players": 2,
+    "change": {
+     "hide": "off"
+    },
+    "who": [
+     "resi",
+     "tilo",
+     "korbin"
+    ],
+    "s": {
+     "easy": 0.9,
+     "medium": 1.9,
+     "hard": 2.4
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Win the match."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the match",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "4 discs in the hole",
+     "test": {
+      "k": "twenties",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "No round lost",
+     "test": {
+      "k": "lostRounds",
+      "op": "<=",
+      "v": 0
+     }
+    }
+   ],
+   "easier": {
+    "text": "The rivals shoot with a less steady hand.",
+    "maxStars": 2,
+    "aiLevel": "easy",
+    "setup": {
+     "s": {
+      "easy": 0.2,
+      "medium": 1.2,
+      "hard": 1.7
+     }
+    }
+   },
+   "unlock": []
+  },
+  {
+   "id": "c9",
+   "act": 3,
+   "title": "Sixty Winters",
+   "boss": false,
+   "stop": {
+    "line": "The attic. An old table, and three old shots.",
+    "new": "The three hardest last discs on the road.",
+    "after": "Ninety-five to ninety-five, and one disc left."
+   },
+   "opponent": {
+    "name": "Old Jost",
+    "cast": "jost",
+    "emoji": "",
+    "personality": "Sees every angle on the board.",
+    "aiLevel": "hard"
+   },
+   "setup": {
+    "n": 2,
+    "puzzle": [
+     {
+      "d": [
+       [
+        -18,
+        190,
+        1
+       ],
+       [
+        20,
+        190,
+        1
+       ],
+       [
+        -150,
+        30,
+        0
+       ],
+       [
+        60,
+        60,
+        0
+       ]
+      ],
+      "t": [
+       0,
+       1
+      ],
+      "line": "Two blue discs side by side. Get them out."
+     },
+     {
+      "d": [
+       [
+        0,
+        34,
+        1
+       ],
+       [
+        -31,
+        16,
+        1
+       ],
+       [
+        31,
+        16,
+        1
+       ]
+      ],
+      "t": [
+       1,
+       0
+      ],
+      "line": "They guard the hole. Shoot into the nest."
+     },
+     {
+      "d": [
+       [
+        39,
+        120,
+        1
+       ],
+       [
+        -39,
+        120,
+        1
+       ],
+       [
+        0,
+        -150,
+        0
+       ]
+      ],
+      "t": [
+       1,
+       1
+      ],
+      "line": "Two discs, one shot, pegs in between."
+     }
+    ],
+    "tries": {
+     "easy": 8,
+     "medium": 6,
+     "hard": 5
+    },
+    "who": [
+     "jost"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Win each round with your last disc."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win each round with your last disc",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "2 of 3 at the first try",
+     "test": {
+      "k": "firsts",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "All 3 at the first try",
+     "test": {
+      "k": "firsts",
+      "op": ">=",
+      "v": 3
+     }
+    }
+   ],
+   "easier": {
+    "text": "You get three more tries.",
+    "maxStars": 2,
+    "aiLevel": "easy",
+    "setup": {
+     "tries": {
+      "easy": 11,
+      "medium": 9,
+      "hard": 8
+     }
+    }
+   },
+   "unlock": []
+  },
+  {
+   "id": "c10",
+   "act": 3,
+   "title": "The Twelfth Disc",
+   "boss": true,
+   "stop": {
+    "line": "It was in his pocket all the time.",
+    "new": "To 100: 12 discs each, the better side scores the difference.",
+    "after": "Every window on the road is lit."
+   },
+   "opponent": {
+    "name": "Old Jost",
+    "cast": "jost",
+    "emoji": "",
+    "personality": "Sees every angle on the board.",
+    "aiLevel": "hard",
+    "taunt": "Not over yet. I am good at that.",
+    "praise": "It is over. That did not hurt at all."
+   },
+   "setup": {
+    "n": 2,
+    "rules": "home",
+    "players": 2,
+    "change": {},
+    "who": [
+     "jost",
+     "tilo",
+     "korbin"
+    ],
+    "s": {
+     "easy": 1.4,
+     "medium": 2,
+     "hard": 2.8
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Be the first with 100 points."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Be the first with 100 points",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win by 30 points",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 30
+     }
+    },
+    {
+     "text": "Win by 60 points",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 60
+     }
+    }
+   ],
+   "easier": {
+    "text": "The rivals shoot with a less steady hand.",
+    "maxStars": 2,
+    "aiLevel": "easy",
+    "setup": {
+     "s": {
+      "easy": 0.7,
+      "medium": 1.3,
+      "hard": 2.1
+     }
+    }
+   },
+   "unlock": []
+  }
+ ]
+}
