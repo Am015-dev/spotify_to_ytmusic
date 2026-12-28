@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-27",
+  "game": "short-fuse",
+  "title": "First game in four stages",
+  "items": [
+   "Seven jobs now follow the printed rule exactly: 3, 12, 40, 47, 53, 59 and 65",
+   "Jobs and kits we could not check are out for now; the boxes page names them",
+   "The three pencil sheets carry the printed numbers",
+   "The upright kit with end wires can be switched on again",
+   "The first game defuses one real bomb in 4 short stages.",
+   "The table is now in 3D, on the phone and the laptop."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "gloamwar",
   "title": "Watch how to play",
   "items": [
@@ -441,18 +455,6 @@
    "All ten circuits are now real landscapes: mountains, harbour, desert, dunes, vineyards and more.",
    "Tunnels, a bridge, rain, and a finish with a cheering crowd.",
    "Weak devices keep the drawn table."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "short-fuse",
-  "title": "Jobs 67 to 71 as printed",
-  "items": [
-   "Seven jobs now follow the printed rule exactly: 3, 12, 40, 47, 53, 59 and 65",
-   "Jobs and kits we could not check are out for now; the boxes page names them",
-   "The three pencil sheets carry the printed numbers",
-   "The upright kit with end wires can be switched on again"
   ],
   "check": ""
  },
