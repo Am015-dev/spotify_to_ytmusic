@@ -13,7 +13,7 @@ window.CCBoard = (function () { 'use strict';
   function zoomed() { return view.k > home.k * 1.02; }
   function mine() { var s = G.suits[B.me]; return [s.r, s.c]; }
   function near(p) { var F = free(), k = look.near || (look.name === '3d' ? 46 : 42), t = home.turn, c = look.name === '3d' ? Math.cos(36 * Math.PI / 180) : 1, a = W / 2 / k - .8, b = (F.b - F.t) / 2 / k / c - .8, hx = t ? b : a, hz = t ? a : b, cl = function (x, n, h) { h -= look.free ? .3 : 1.4; return h * 2 >= n ? n / 2 : Math.max(h, Math.min(n - h, x)); }; return { k: k, x: cl(p[1] + .5, G.W, hx), z: cl(p[0] + .5, G.H, hz), turn: t }; }
-  var seen = function (p, m) { var q = look.project(p[1] + .5, 0, p[0] + .5); m = m > 1 ? m : view.k * .7; var F = free(); return q.x > m && q.x < W - m && q.y > F.t + m && q.y < F.b - m && !(q.x > W - 124 && q.y < F.t + 70); };   /* the corner is under the Whole yard button */
+  var seen = function (p, m) { var q = look.project(p[1] + .5, 0, p[0] + .5); m = m > 1 ? m : view.k * .7; var F = free(); return q.x > m && q.x < W - m && q.y > F.t + m && q.y < F.b - m && !(q.x > W - 124 && (look.free ? q.y > F.b - 70 : q.y < 70)); };   /* the corner is under the Whole yard button */
   /* glide only when what matters is out of sight; any: one of them in sight is enough */
   function see(pts, any, inner) {
     if (!view || !close() || B.wide || !pts.length) return; var z = zoomed(); var ok = function (p) { return seen(p, inner ? 72 : 0); }; if (z && (any ? pts.some(ok) : pts.every(ok))) return;
@@ -26,7 +26,7 @@ window.CCBoard = (function () { 'use strict';
     list.forEach(function (m) { if (m.kind !== 'way') add(m.r, m.c, 'lit', '<b class="lit"></b>'); });
     if (G.bomb) add(G.bomb.r, G.bomb.c, 'heart', CCPics.icon('heart'));
     if (G.boss) add(G.boss.r + .5, G.boss.c + .5, 'king', CCPics.kingFace());
-    for (var k in G.bt) { var p = k.split(',').map(Number); add(p[0], p[1], 'beetle', CCPics.beetle()); }
+    if (!look.free) for (var k in G.bt) { var p = k.split(',').map(Number); add(p[0], p[1], 'beetle', CCPics.beetle()); }
     G.suits.forEach(function (s, i) { add(s.r, s.c, 'suit' + i, CCPics.face(s.id)); });
     (G.shards || []).forEach(function (s) { if (s.st === 'board' || s.st === 'locked') add(s.r, s.c, 'glass', CCPics.icon(G.m === 0 || G.m === 6 || G.m === 10 ? 'heart' : 'glass')); });
     goals().slice(0, 1).forEach(function (g) { add(g[0][0], g[0][1], 'goal', '<em>' + g[1] + '</em>'); });
@@ -34,13 +34,13 @@ window.CCBoard = (function () { 'use strict';
     el.innerHTML = Object.keys(S).map(function (i) { var s = S[i]; return '<button type="button" class="off e' + i + '" data-r="' + s.at[0] + '" data-c="' + s.at[1] + '" aria-label="Look ' + ['left', 'right', 'up', 'down'][i] + '"><i>' + '◀▶▲▼'[i] + '</i>' + Object.keys(s.k).map(function (n) { return '<span>' + s.k[n].pic + (s.k[n].n > 1 ? s.k[n].n : '') + '</span>'; }).join('') + '</button>'; }).join('');
     /* each sign stands at its edge, as near to what it points at as it can without crowding anything lit (a finger beside a lit space must not land on a sign) */
     Object.keys(S).forEach(function (i, n) { var b = el.children[n], w = b.offsetWidth, h = b.offsetHeight, side = +i < 2, len = side ? F.b - F.t - h : W - w, want = Math.max(0, Math.min(len, (side ? S[i].y / S[i].n - F.t - h / 2 : S[i].x / S[i].n - w / 2))), fix = +i === 0 ? 2 : +i === 2 ? F.t + 2 : (side ? W - w - 2 : F.b - h - 2), best = null, d = 1e9;
-      for (var p = 0; p <= len; p += 8) { var x = side ? fix : p, y = side ? F.t + p : fix, hit = x + w > W - 124 && y < F.t + 62 || list.some(function (m) { return m.at && m.at[0] > x - 30 && m.at[0] < x + w + 30 && m.at[1] > y - 30 && m.at[1] < y + h + 30; }), q = Math.abs(p - want) + (hit ? 1e4 : 0); if (q < d) { d = q; best = [x, y]; } }
+      for (var p = 0; p <= len; p += 8) { var x = side ? fix : p, y = side ? F.t + p : fix, hit = x + w > W - 124 && (look.free ? y + h > F.b - 56 : y < 62) || list.some(function (m) { return m.at && m.at[0] > x - 30 && m.at[0] < x + w + 30 && m.at[1] > y - 30 && m.at[1] < y + h + 30; }), q = Math.abs(p - want) + (hit ? 1e4 : 0); if (q < d) { d = q; best = [x, y]; } }
       if (best) { b.style.left = best[0] + 'px'; b.style.top = best[1] + 'px'; } });
   }
-  function setView(v) { view = v; var z = zoomed(), b = host.querySelector('.whole'); b.hidden = !z && !close(); b.textContent = z ? 'Whole yard' : 'Close up'; if (look.free) b.style.top = free().t + 6 + 'px'; look.setView(v, W, H); paint(); }
+  function setView(v) { view = v; var z = zoomed(), b = host.querySelector('.whole'); b.hidden = !z && !close(); b.textContent = z ? 'Whole yard' : 'Close up'; if (look.free) b.style.top = free().b - 50 + 'px'; look.setView(v, W, H); paint(); }
   function whole() { setView(Object.assign({}, home)); }
   function reset(g) { G = g; look.show(g, { ms: 0 }); view = null; B.wide = false; size(W, H); }
-  function show(g, o) { var was = G && mine().join(); G = g; paintTags(); var done = look.show(g, o), ev = look.close && o && o.ev; if (ev && ev.who >= 0 && G.suits[ev.who] && G.suits[ev.who].r >= 0) see([[G.suits[ev.who].r, G.suits[ev.who].c], mine()]); else if (mine().join() !== was && G.suits[B.me].r >= 0) see([mine()]); return done; }
+  function show(g, o) { var was = G && mine().join(); G = g; paintTags(); var done = look.show(g, o), ev = look.close && o && o.ev; if (ev) { var a = G.suits[ev.who], P = []; if (/^(hit|smash|kinghit)$/.test(ev.e) && ev.r >= 0) P.push([ev.r, ev.c]); if (a && a.r >= 0) P.push([a.r, a.c]); if (G.over && G.bomb) P = [[G.bomb.r, G.bomb.c]]; if (G.suits[B.me].r >= 0) P.push(mine()); see(P); } else if (mine().join() !== was && G.suits[B.me].r >= 0) see([mine()]); return done; }
 
   /* lit spaces: {i, r, c, t (text on it), kind: 'space' | 'hit' | 'go' | 'way' (an arrow round r,c towards d) | 'tile', d} */
   function marks(L) { list = L || []; paint(); }
