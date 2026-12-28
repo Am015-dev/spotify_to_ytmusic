@@ -36,7 +36,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;margin:0;line-height:1
 .hx.sel{fill:transparent;stroke:#fff;stroke-width:4;stroke-dasharray:none;filter:drop-shadow(0 0 3px rgba(40,20,0,.9))}
 .hx:focus-visible{stroke:#fff3b0;stroke-width:4}
 @media(hover:hover){.play .hx:hover{stroke:#fff6d6;stroke-width:2.6}.play .hx.sel:hover{stroke-width:4}}
-@keyframes pulse{0%,60%{fill:rgba(255,236,140,.85);stroke:#fff;stroke-width:6}30%,100%{fill:rgba(255,236,140,0);stroke:#fff;stroke-width:3}}
+@keyframes pulse{0%,60%{fill:rgba(255,236,140,.85);stroke:#ffd23f;stroke-width:6}30%,100%{fill:rgba(255,236,140,0);stroke:#ffd23f;stroke-width:3}}
 .hx.pulse{animation:pulse 1.6s 1}
 #pen{pointer-events:none}.pn0,.pn1{fill:none;stroke-linecap:round}.pn0{stroke:rgba(40,24,12,.6);stroke-width:4.5}.pn1{stroke:#fffbe9;stroke-width:2;stroke-dasharray:5 3}
 #whole{position:absolute;right:8px;bottom:8px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--cream);font-weight:700;box-shadow:0 3px 9px rgba(20,8,0,.5)}
@@ -84,7 +84,6 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;margin:0;line-height:1
 @media(max-width:999px){#card.pop{width:min(396px,calc(100vw - 12px));padding:0 8px 8px 10px}.pop .ch .x{margin-right:-6px}.pop .btns{gap:5px}.pop .btns .btn{padding:4px 3px;gap:4px;flex-basis:28%}.pop .btns .btn .face{margin-left:0}.pop .btns .btn .sg{width:1.35em;height:1.35em}.pop{display:flex;flex-direction:column}.pop .cost{order:1;margin:-3px 0 6px}.pop .btns{order:2}.bookopen #card.pop{display:none}
  #log:not(.open){position:relative;z-index:1;grid-row:2;height:auto;display:block;background:none;box-shadow:none;border-radius:0;min-height:0;padding:2px 6px}#log:not(.open) :is(h2,.x){display:none}#log:not(.open) #lines{height:100%;padding:0;background:rgba(243,231,203,.94);border-radius:10px}}
 /* the notebook */
-@media(min-width:1000px){#book.many :is(.nc,.nk){width:33px}#book.many .nr em{padding-right:8px}}
 #book{position:absolute;left:0;right:0;bottom:0;height:min(450px,66.5vh);z-index:8;background:var(--paper);border-radius:14px 14px 0 0;box-shadow:0 -6px 22px rgba(20,8,0,.6);display:flex;flex-direction:column;transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility .25s;background-image:linear-gradient(90deg,rgba(120,80,30,.2),transparent 14px)}
 #book.open{transform:none;visibility:visible}
 .nt{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 8px;border-bottom:1px solid var(--edge)}
