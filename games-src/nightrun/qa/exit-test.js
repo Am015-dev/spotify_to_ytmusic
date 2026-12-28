@@ -29,7 +29,7 @@ const probe = () => {
   let hid = false; Object.defineProperty(document, 'hidden', { get: () => hid }); Object.defineProperty(document, 'visibilityState', { get: () => hid ? 'hidden' : 'visible' }); window.__hide = v => { hid = v; document.dispatchEvent(new Event('visibilitychange')); };
   try { for (const k of ['mnr_tipdone']) localStorage.setItem(k, 'true'); localStorage.setItem('mnr_fscard', '99'); } catch (e) { }
 };
-// the street runs at a smaller size here: drawn without a card it makes 5 pictures a second at 2560 x 1432, too few to see a queue or a quick row of sizes
+// the test runs at a small size: drawn without a card it makes 5 pictures a second at 2560 x 1432, too few to see a queue or a quick row of sizes
 const url = '?nomusic=1', DRV = {
   async page(b, w, h, dpr) { const c = await b.br.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr || 1.25 }), p = await c.newPage();
     p.setDefaultTimeout(9000); p.errs = []; p.on('pageerror', e => p.errs.push(e.message.slice(0, 200))); await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort()); await p.addInitScript(probe); await p.goto(b.base + url); await this.title(p); return p; },
@@ -43,7 +43,11 @@ const url = '?nomusic=1', DRV = {
   async quit(p, foot) { await this.pause(p); await p.click(foot ? '#fQuit' : '#quitBtn'); },
 };
 module.exports = { probe, DRV };
-const sizes = async (p, n, gap) => { const v = p.viewportSize(); for (let i = 0; i < n; i++) { await p.setViewportSize({ width: v.width - (i % 7 + 1) * 24, height: v.height - (i % 7 + 1) * 14 }); await sleep(gap); } await p.setViewportSize(v); };
+// n sizes from inside the page (from outside each one takes as long as the machine likes). Returns how often the size of the game's own canvas really stood still for 200 ms on the way
+const sizes = (p, n, gap, id) => p.evaluate(([n, gap, id]) => new Promise(done => { const st = document.getElementById('stage'), W = innerWidth, H = innerHeight, vv = visualViewport, c = document.getElementById(id); let i = 0, k = '', t0 = performance.now(), still = 0, stop = 0;
+  const set = (w, h) => { st.style.cssText += ';right:auto;bottom:auto;width:' + w + 'px;height:' + h + 'px'; for (const [q, v] of [['width', w], ['height', h]]) Object.defineProperty(vv, q, { configurable: true, get: () => v }); dispatchEvent(new Event('resize')); };
+  const look = () => { const q = c.width + 'x' + c.height, t = performance.now(); if (q !== k) { if (k && t - t0 >= 190) still++; k = q; t0 = t; } if (!stop) requestAnimationFrame(look); }; look();
+  const tick = () => { if (i++ < n) { set(W - i * 12, H - i * 7); setTimeout(tick, gap); } else { stop = 1; delete vv.width; delete vv.height; for (const q of ['right', 'bottom', 'width', 'height']) st.style[q] = ''; dispatchEvent(new Event('resize')); done(still); } }; tick(); }), [n, gap, id]);
 async function test() {
   const b = await L.boot(['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']);
   const inout = async () => { const p = await DRV.page(b, 1024, 576), mb = [];   // ten times in and out by the real buttons, flight and street in turn
@@ -51,8 +55,9 @@ async function test() {
     const n = await DRV.num(p), full = await p.evaluate(() => { const a = document.getElementById('game'); return a.width * a.height; }), at = await p.evaluate(() => { const c = document.getElementById('film'), f = document.getElementById('footC'); return [c.width * c.height, f.width * f.height]; });
     ok('in and out 10 times: one context, made once', n.ctx === 1 && n.made === 1, JSON.stringify(n)); ok('memory level (round 3 to 10, MB): ' + mb.join(' '), Math.max(...mb.slice(3)) <= mb[2] * 1.15 + 4, mb.join());
     ok('after leaving, the 3D picture is small and the street canvas is given back', at[0] <= Math.max(6.1e5, 1) && at[0] <= full && at[1] <= 4, JSON.stringify(at)); ok('no page errors (in and out)', !p.errs.length, p.errs[0]); await p.context().close(); };
-  const brakes = async foot => { const n = foot ? 'street' : 'flight', p = await (foot ? DRV.page(b, 1024, 576, 1) : DRV.page(b, 2048, 1146)); await (foot ? DRV.walk(p) : DRV.fly(p)); await sleep(300); const base = (await DRV.num(p)).targetMB;
-    let d = await DRV.over(p, 900, () => sizes(p, 20, foot ? 110 : 50)); ok(n + ': 20 size changes build at most three times (' + Math.round(d.alloc) + ' MB asked, one set is ' + base + ')', d.alloc <= base * 3.2, d.alloc); ok(n + ': one context after the size changes', d.ctx === 1 && !d.made);
+  const brakes = async foot => { const n = foot ? 'street' : 'flight', p = await DRV.page(b, 1024, 576, 1); await (foot ? DRV.walk(p) : DRV.fly(p)); await sleep(300); const base = (await DRV.num(p)).targetMB;
+    let rest = 0, d = await DRV.over(p, 1200, async () => { rest = await sizes(p, 20, foot ? 90 : 50, foot ? 'footC' : 'game'); });   // 90: the street gathers up to 60 ms by itself
+    ok(n + ': 20 size changes build only where the size stood still (' + (d.alloc / base).toFixed(1) + ' sets built, ' + rest + ' pauses, ' + Math.round(d.alloc) + ' MB asked)', d.alloc <= base * (rest + 2.2)); ok(n + ': one context after the size changes', d.ctx === 1 && !d.made);
     await DRV.pause(p); await sleep(300); d = await DRV.over(p, 1500); ok(n + ' paused: at most 10 pictures a second', d.pic / d.s <= 10.5, d.pic / d.s);
     await p.evaluate(() => __hide(true)); await sleep(150); d = await DRV.over(p, 900); ok(n + ' hidden: no picture', !d.pic, d.pic); await p.evaluate(() => __hide(false));
     d = await DRV.over(p, 700); ok(n + ' shown again: pictures again', d.pic > 0);
