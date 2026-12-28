@@ -1,0 +1,32 @@
+/* FRAMES: the 3D picture is drawn at 0.7 of its width and height (half the points), then enlarged by an edge-keeping filter inside the game's own last pass.
+   No extra pass; HUD and menus are not touched. The game's own speed control goes on working below it.
+     ?frames=0       off, as before          ?frames=.6 .. 1   another size, to compare
+     FILM.frames.k   may be changed while the game runs. Two players on one screen, garage and menus stay at full size. */
+{
+  const q = new URLSearchParams(location.search).get('frames'), want = q === null ? .7 : +q;
+  if (want > 0) {
+    const F = FILM.frames = { k: clamp(want, .5, 1), now: 1 }, PT = new Float32Array([1]), src = { value: new THREE.Vector2(1, 1) }, amt = { value: 0 };
+    /* drops of light are sized in points of the picture: they shrink with it */
+    THREE.ShaderLib.points.uniforms.uFrK = { value: PT };
+    THREE.ShaderLib.points.vertexShader = THREE.ShaderLib.points.vertexShader.replace('void main() {', 'uniform float uFrK[1];\nvoid main() {').replace('gl_PointSize = size;', 'gl_PointSize = size * uFrK[0];');
+    const m = FX.material, u = FX.uniforms; u.uFrS = src; u.uFrA = amt; m.uniforms.uFrS = src; m.uniforms.uFrA = amt;
+    const probe = /col\/=float\(TAPS\);\}/;
+    if (!probe.test(m.fragmentShader)) throw Error('the game\'s last pass has changed');
+    /* cubic filter in five looks, held between the darkest and brightest neighbour (no bright seams), bright lamps pressed first so that they do not flood */
+    m.fragmentShader = m.fragmentShader.replace('void main(){', `uniform vec2 uFrS;uniform float uFrA;
+  vec3 frT(vec2 p){vec3 c=clamp(texture2D(tDiffuse,p).rgb,0.,256.);return c/(1.+max(c.r,max(c.g,c.b)));}
+  vec3 frUp(vec2 uv){vec2 px=1./uFrS,s=uv*uFrS,c=floor(s-.5)+.5,f=s-c,w0=f*(-.5+f*(1.-.5*f)),w1=1.+f*f*(-2.5+1.5*f),w2=f*(.5+f*(2.-1.5*f)),w3=f*f*(-.5+.5*f),w=w1+w2,a=(c-1.)*px,b=(c+w2/w)*px,d=(c+2.)*px;
+    vec4 r=vec4(frT(vec2(b.x,a.y)),1.)*w.x*w0.y+vec4(frT(vec2(a.x,b.y)),1.)*w0.x*w.y+vec4(frT(b),1.)*w.x*w.y+vec4(frT(vec2(d.x,b.y)),1.)*w3.x*w.y+vec4(frT(vec2(b.x,d.y)),1.)*w.x*w3.y;
+    vec3 A=frT(c*px),B=frT((c+vec2(1.,0.))*px),C=frT((c+vec2(0.,1.))*px),D=frT((c+1.)*px),lo=min(min(A,B),min(C,D)),hi=max(max(A,B),max(C,D)),o=r.rgb/r.a;
+    o=clamp(o+(o-(A+B+C+D)*.25)*.35,lo,hi);return o/max(1.-max(o.r,max(o.g,o.b)),1e-3);}
+  void main(){`).replace(probe, 'col/=float(TAPS);}\n    { float fk=uFrA*(1.-smoothstep(.0004,.006,k*length(d)));if(fk>0.)col=max(col+(frUp(vUv)-texture2D(tDiffuse,vUv).rgb)*fk,0.); }');
+    m.needsUpdate = true;
+    const size = k => { const pr = renderer.getPixelRatio(); composer._pixelRatio = pr * k; composer.setSize(innerWidth, innerHeight); bloom.resolution.set(innerWidth * pr * k / 2, innerHeight * pr * k / 2); SPRSCALE.value = innerHeight * pr * k * .5 / Math.tan(THREE.MathUtils.degToRad(34)); PT[0] = k; F.now = k; amt.value = k < .999 ? 1 : 0; src.value.set(Math.floor(composer.renderTarget1.width), Math.floor(composer.renderTarget1.height)); };
+    /* never under .6 points for a point of the page: the game's own control may already have made the picture small */
+    const goal = () => (typeof SP_S !== 'undefined' && SP_S.on) || !(state === 'roam' || state === 'race' || state === 'countdown') ? 1 : Math.min(1, Math.max(F.k, .6 / renderer.getPixelRatio()));
+    /* the game compares sizes before it renews its buffers: show it the ones it knows, then put ours back only if it renewed them */
+    resize = (f => function () { const k = F.now, re = RZ.re; if (k !== 1) composer._pixelRatio = renderer.getPixelRatio(); const r = f.apply(this, arguments);
+      if (k !== 1) { if (RZ.re !== re) size(k); else { composer._pixelRatio = renderer.getPixelRatio() * k; SPRSCALE.value *= k; } } return r; })(resize);
+    composer.render = (f => function () { const k = goal(); if (k !== F.now) size(k); return f.apply(this, arguments); })(composer.render);
+  }
+}

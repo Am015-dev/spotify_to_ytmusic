@@ -3,8 +3,8 @@
    ACTORS.arms(env, t, push, L, wall) turns the game's own lists into rows (called by parts/render/film.js; it only reads the game).
    Colour rule: own shots are cold and bright (cyan, ice, blue, mint, violet), pick-ups stand on warm gold, pink belongs to the enemy alone. Each weapon is known by its SHAPE first. */
 (function (ACTORS) { 'use strict';
-  var N = 520, SH = {}; ['pulse', 'laser', 'swarm', 'beat', 'bolt', 'blade', 'disc', 'mine', 'frost', 'flame', 'wave', 'shell', 'shard', 'drone', 'echo', 'well', 'rail', 'charge', 'storm', 'heavy', 'ghost', 'ring', 'shield', 'neon', 'stand', 'dash', 'bubble'].forEach(function (n, i) { SH[n] = i; });
-  var ROUND = ['well', 'storm', 'ring', 'bubble', 'charge', 'stand', 'wave', 'mine', 'disc', 'blade'].reduce(function (m, k) { return m | 1 << SH[k]; }, 0);   // these need a square
+  var N = 520, SH = {}; ['pulse', 'laser', 'swarm', 'beat', 'bolt', 'blade', 'disc', 'mine', 'frost', 'flame', 'wave', 'shell', 'shard', 'drone', 'echo', 'well', 'rail', 'charge', 'storm', 'heavy', 'ghost', 'ring', 'shield', 'neon', 'stand', 'dash', 'bubble', 'ice'].forEach(function (n, i) { SH[n] = i; });
+  var ROUND = ['well', 'storm', 'ring', 'bubble', 'charge', 'stand', 'wave', 'mine', 'disc', 'blade', 'ice'].reduce(function (m, k) { return m | 1 << SH[k]; }, 0);   // these need a square
   var VS = 'layout(location=0)in vec2 q;layout(location=1)in vec4 i0;layout(location=2)in vec4 i1;layout(location=3)in vec4 i2;layout(location=4)in vec4 i3;uniform vec2 R,J;out vec2 p;flat out vec2 S,D,Q;flat out vec3 C,L;flat out float K,A;flat out int M;'
     + 'void main(){M=int(i1.w+.5);S=i1.xy;D=i0.zw;C=i2.xyz;K=i2.w;L=i3.xyz;A=i3.w;Q=((1<<M)&' + ROUND + ')!=0?S.xx*1.08+12.:S+vec2(16.);vec2 h=Q;p=(q*2.-1.)*h;vec2 x=i0.xy+D*p.x+vec2(-D.y,D.x)*p.y;x=(x+J)/R*2.-1.;gl_Position=vec4(x.x,-x.y,1.-i1.z*2.,1);}';
   var FS = 'in vec2 p;flat in vec2 S,D,Q;flat in vec3 C,L;flat in float K,A;flat in int M;uniform float T;out vec4 o;const vec3 INK=vec3(.004,.006,.03),W=vec3(.93,.98,1.);vec3 e;float a,f;'
@@ -66,8 +66,10 @@
     + 'else if(M==23){float c=cos(K),wd=S.x*(.35+.65*abs(c));d=(abs(p.x)/wd+y/S.y-1.)*wd*.8;e+=C*.6*exp(-max(d,0.)/6.);ov(INK,.9*(1.-smoothstep(.8,2.,d)));float s=step(0.,p.x*sign(c)-wd*.25),u=step(p.y,-S.y*.2);ov(C*mix(.62,1.05,s)*mix(.8,1.2,u)+L*.15,in_(d));ov(W,in_(max((abs(p.x+wd*.3)/2.+y/S.y*1.6-1.)*1.6,d+.5))*.9);}'
     // stand of a pick-up: warm ring with four marks and a soft pillar of light, so that nobody takes it for a shot
     + 'else if(M==24){float an=mod(g+T*.9,1.5708)-.7854;e+=C*(.30*exp(-pow((r-S.x*.3)/(S.x*.55),2.))+.95*exp(-pow((r-S.x)/1.1,2.))+1.1*exp(-pow((r-S.x*.94)/2.,2.))*smoothstep(.34,.26,abs(an)));}'
-    // dash: a bundle of cold lines that thins out to the back
-    + 'else if(M==25){float u=(x+1.)*.5,l=floor((p.y/S.y*.5+.5)*9.),z=fract((p.y/S.y*.5+.5)*9.)-.5,h=h1(l+floor(K*31.));e+=C*step(y,S.y)*exp(-z*z*14.)*smoothstep(h*.45-.1,.85,u)*step(abs(x),1.)*A*2.4+W*exp(-p.y*p.y/9.)*pow(clamp(u,0.,1.),3.)*step(abs(x),1.)*.7;}'
+    // dash: cold lines behind the ship, thick at the ship, thin at the back; with age (fract K) their ends run after the ship and they get thinner. floor(K) = the dice of this dash
+    + 'else if(M==25){float t=fract(K),q=(p.y/S.y*.5+.5)*11.,l=clamp(floor(q),0.,10.),h=h1(l+floor(K)*13.),k=h1(l+floor(K)*7.+40.),u=(x+1.)*.5,hd=1.-.034*abs(l-5.)-.08*k,tl=.45*h+t*(.35+.45*k);w=(1.4+2.4*k*k)*(1.-.7*t)*smoothstep(tl-.02,hd,u);d=abs(q-l-.5)*S.y*2./11.-w;float m=smoothstep(tl,tl+.12,u)*smoothstep(hd,hd-.07,u)*step(y,S.y);e+=C*.55*exp(-max(d,0.)/3.)*m;ov(INK,.6*(1.-smoothstep(.5,2.,d))*m);ov(C,in_(d)*m);ov(W,in_(d+.8)*m*smoothstep(.15,.7,u));}'
+    // ice on a slowed enemy: claws of ice round it, pale film over it, open in the middle. K = 1: only slowed with the whole world, three short bows
+    + 'else if(M==27){float n=9.,a0=(g/6.2832+.5)*n,i=floor(a0),h=h1(i+3.),q=r/S.x,z=(fract(a0)-.5)*6.2832/n*r;if(K>.5){en(max(abs(r-S.x)-1.,(abs(fract(g*3./6.2832+T*.12)-.5)-.22)*S.x*2.),9.,3.);}else{float t0=S.x*(.66-.1*h),t1=S.x*(1.04+.26*h);w=S.x*.2*clamp((t1-r)/(t1-t0),0.,1.);d=max(abs(z)-w,t0-r);e+=C*.16*smoothstep(1.05,.6,q);e+=C*.35*exp(-max(d,0.)/4.);ov(INK,.8*(1.-smoothstep(.6,1.8,d)));ov(mix(C*.75,W,step(0.,z)*.85),in_(d));}}'
     // slow field
     + 'else{float q=r/S.x;e+=C*(.09*step(q,1.)+.5*exp(-pow((r-S.x)/1.6,2.))+.22*exp(-pow((r-S.x*fract(1.-T*.45))/3.,2.))*step(q,1.));}'
     + 'vec2 ed=smoothstep(vec2(0.),vec2(9.),Q-abs(p));o=vec4(e,a)*A*ed.x*ed.y;}';
@@ -91,7 +93,7 @@
     pulse: ['pulse', 11, 5, [.5, .55, 1]], laser: ['laser', 40, 3.4, [.16, 1, .72]], swarm: ['swarm', 19, 6, [.2, .8, 1]], beat: ['beat', 19, 11, [.3, .75, 1]], arc: ['bolt', 14, 5, [.35, .9, 1]], orbit: ['blade', 13, 13, [.35, 1, .55]], disc: ['disc', 12, 12, [.25, .95, 1]], mine: ['mine', 14, 14, [.8, .58, 1.25]],
     frost: ['frost', 31, 6.5, [.55, .88, 1]], flame: ['flame', 60, 40, [.2, .62, 1]], wave: ['wave', 14, 16, [.22, .5, 1]], shell: ['shell', 15, 7.5, [.4, 1, .9]], drone: ['echo', 13, 7, [.68, .5, 1]], well: ['well', 90, 10, [.5, .3, 1]], rail: ['rail', 400, 6, [.6, .85, 1]], storm: ['storm', 70, 5, [.3, 1, .95]] };
   var ICE = [.3, .85, 1], VIO = [.62, .5, 1], GOLD = [1, .72, .2], PICK = { hp: [.2, 1, .55], emp: [1, .7, .15], up: [.7, .5, 1] };
-  var trail = [], seen = typeof WeakSet === 'undefined' ? null : new WeakSet(), lastWall = -9;
+  var trail = null, seen = typeof WeakSet === 'undefined' ? null : new WeakSet(), lastWall = -9;
   // e = {G, P, WP, WS, AX, SH, TP, PW, ABIL, PURL, W, U, port}: read only
   ACTORS.arms = function (e, t, push, L, wall) { var G = e.G, P = e.P, U = e.U, g = e.port ? 1.4 : 1, i, b, live = !G.dead,
       add = function (s, x, y, dx, dy, a, w, c, k, al, z) { L.push(push({ kind: 'arm', s: s, a: a * U, b: w * U, c: c, k: k || 0, al: al == null ? 1 : al, z: z }, x, y, dx, dy)); },
@@ -110,9 +112,10 @@
     for (i = 0; i < G.pk.length; i++) { b = G.pk[i]; var y = b.y + Math.sin(b.bob) * 3; if (b.t === 'shard') { var q = push({ kind: 'arm', s: 'neon', a: 6.5 * U * g, b: 10.5 * U * g, c: [.34, 1.25, 1.2], k: t * 3 + b.bob, z: .91 }, b.x, y); q.dx = 1; q.dy = 0; L.push(q); } else add('stand', b.x, y, 1, 0, 20 * (e.port ? 1.1 : 1), 20, PICK[b.t] || GOLD, 0, 1, .9); }
     var S = G.ab; if (S) { S.rings.forEach(function (r) { if (r.r > 4) { var q = Math.max(0, 1 - r.t * r.t * 4); add('ring', r.x, r.y, 1, 0, r.r, 80, [.35, .85, 1], q, 1, .1); add('ring', r.x, r.y, 1, 0, r.r * .97, 46, [.6, .95, 1], q, 1, .1); if (r.r > 40) add('ring', r.x, r.y, 1, 0, r.r * .74, 40, [.25, .55, 1], q * .8, 1, .1); } if (seen && !seen.has(r)) { seen.add(r); if (Math.abs(t - lastWall) > ACTORS.FLASH_GAP) { lastWall = t; var f = push({}, r.x, r.y); wall(f.x, f.y, [.35, .75, 1], 1.4, t); } } });
       S.arcs.forEach(function (r, j) { line(r.x0, r.y0, r.x1, r.y1, Math.min(1, r.t * 4), j); }); if (S.bub) add('bubble', S.bub.x, S.bub.y, 1, 0, S.bub.r, 1, [.1, .9, .8], 0, Math.min(1, S.bub.t * 2), .1); if (S.dec) add('drone', S.dec.x, S.dec.y, 1, 0, 17, 13, ICE, 0, .55); for (i = 1; i < S.trail.length; i++) { var c0 = S.trail[i - 1], c1 = S.trail[i], cl = Math.hypot(c1.x - c0.x, c1.y - c0.y); if (cl > 1 && cl < 90) add('flame', (c0.x + c1.x) / 2, (c0.y + c1.y) / 2, c0.x - c1.x, c0.y - c1.y, cl, 14, W_.flame[3], .12, c1.t, .3); } }
+    G.en.forEach(function (o) { if (o.type === 'boss' || o.type === 'gate') return; var cold = o.chl > 0; if (cold || e.PW.wk < .97) add('ice', o.x, o.y, 1, 0, (o.r + 8) * (cold ? 1.25 : 1.35), 1, cold ? W_.frost[3] : [.3, .9, .8], cold ? 0 : 1, cold ? Math.min(1, o.chl * 5) : .6, .8); });   // what is slowed shows it (gates and bosses are never slowed)
     G.rings.forEach(function (r) { if (/^#(c08aff|7a4dff|ffa94d|5b8cff)$/i.test(r.c)) add('ring', r.x, r.y, 1, 0, 14 + 62 * (1 - r.l / r.m), 12, VIO, r.l / r.m, 1, .3); });   // the blasts of mine, well and shell
     var nv = G.p2 && G.p2.nv; if (nv) add('ring', nv.x, nv.y, 1, 0, Math.max(6, nv.r), 16, VIO, Math.max(0, 1 - nv.r / nv.R) * .9 + .1, 1, .1);
-    if (!live) { trail.length = 0; return; }
+    if (!live) { trail = null; return; }
     e.WP.bl.forEach(function (r) { own('orbit', r.x, r.y, -Math.sin(r.a), Math.cos(r.a), e.port ? 1.15 : 1); }); e.WP.mn.forEach(function (r) { own('mine', r.x, r.y, 1, 0, e.port ? 1.15 : 1, r.t > .35 ? .5 + .5 * Math.sin(t * 8 + r.x) : .1); });
     e.WS.orb.forEach(function (r) { add('well', r.x, r.y, 1, 0, r.R * (.55 + .45 * Math.min(1, r.t / r.life)), 10, W_.well[3], 0, 1, .15); }); e.WS.fld.forEach(function (r) { add('storm', r.x, r.y, 1, 0, r.R, 5, W_.storm[3], 0, Math.min(1, (r.life - r.t) * 2), .12); });
     if (has('drone')) add('drone', e.WS.dr.x, e.WS.dr.y, 1, 0, 14 * g, 9 * g, W_.drone[3]); (e.TP.drones || []).forEach(function (r) { add('drone', r.x, r.y, 1, 0, 12 * g, 8 * g, ICE); }); if (e.PW.on('wing') && G.p2 && G.p2.wm.on) G.p2.wm.forEach(function (r) { add('drone', r.x, r.y, 1, 0, 13 * g, 9 * g, VIO); });
@@ -120,7 +123,8 @@
     if (has('flame') && e.WS.fa > 0) { var R = e.WS.R || 130; add('flame', P.x + 26 + R / 2, P.y, 1, 0, R / 2, R * .5, W_.flame[3], Math.tan(e.WS.half || .6) * .8, Math.min(1, e.WS.fa * 5), .85); }
     if (has('rail')) { var need = e.WP.lvOf('rail') >= 6 ? 2 : 3, fill = e.WS.rc / need; if (fill > 0) add('charge', P.x + 44, P.y, 1, 0, 14, 14, W_.rail[3], fill); } var rf = e.WS.rf; if (rf) add('rail', (rf.x + e.W) / 2, rf.y, 1, 0, (e.W - rf.x) / 2, Math.max(4, rf.w * .5), W_.rail[3], rf.l / rf.m);
     var hull = e.PURL.pl(); if (e.SH.sh > 0 || P.dashT > 0 && !P.dashSh) add('shield', P.x, P.y, 1, 0, hull * .56, hull * .3, ICE, 0, .8, .94); var ch = e.PW.on('chord') || G.px && G.px.chg && G.px.chg.k === 'bubble'; if (ch) add('shield', P.x, P.y, 1, 0, hull * .6, hull * .34, VIO, 0, .8, .94);
-    // dash: a quarter of a second of the way flown, as lines
-    if (trail.length && t < trail[trail.length - 1].t) trail.length = 0; if (P.dashT > 0) trail.push({ x: P.x, y: P.y, t: t }); while (trail.length && t - trail[0].t > .45) trail.shift(); if (trail.length > 1) { var a0 = trail[0], a1 = trail[trail.length - 1], dl = Math.hypot(a1.x - a0.x, a1.y - a0.y); if (dl > 8) add('dash', (a0.x + a1.x) / 2, (a0.y + a1.y) / 2, a1.x - a0.x, a1.y - a0.y, dl / 2 + 10, hull * .34, ICE, hash(Math.floor(t * 30)), Math.max(0, 1 - (t - a1.t) / .45), .7); } };
+    // dash: the way flown and a piece behind it, as lines: from the first picture of the dash until .4 s after it
+    if (trail && (t < trail.t1 || t - trail.t1 > .4)) trail = null; if (P.dashT > 0) { if (!trail || t - trail.t1 > .1) trail = { x: P.x, y: P.y, t0: t, k: Math.floor(hash(t) * 60) }; trail.x1 = P.x; trail.y1 = P.y; trail.t1 = t; }
+    if (trail) { var tx = trail.x1 - trail.x, ty = trail.y1 - trail.y, tl = Math.hypot(tx, ty), age = Math.min(.99, (t - trail.t1) / .4); if (tl > 8) { var bk = Math.min(90, tl) / tl; add('dash', trail.x + tx * (1 - bk) / 2, trail.y + ty * (1 - bk) / 2, tx, ty, tl * (1 + bk) / 2, hull * .46, ICE, trail.k + age, 1 - age * age, .7); } } };
   if (typeof module !== 'undefined') module.exports = ACTORS;
 })(typeof ACTORS === 'undefined' ? require('./actor-ships.js') : ACTORS);

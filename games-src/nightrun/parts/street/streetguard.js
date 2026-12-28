@@ -16,7 +16,7 @@ let seen=0;try{seen=+localStorage.getItem('mnr_parry')||0;}catch(e){}
 /* input -> stance; called from guardHit (a hit can land in the step the key went down) and from post */
 function sync(S){const g=G(S),P=S.P;
   if(!g.cap&&S.time>3&&!S.end){g.cap=1;let n=0;try{n=+localStorage.getItem('mnr_guard')||0;}catch(e){}if(n<1){S.note={teach:1,t:3.5,txt:IN.L().touch?'GUARD: hold to block hits from the front':'GUARD: hold I to block hits from the front'};try{localStorage.setItem('mnr_guard','1');}catch(e){}}}   // W267: the teaching note moved here from the draw wrapper (purefoot skips that wrapper, so it never showed)
-  if(I.guardP&&!g.pf){g.pf=1;if(!g.on&&g.cd<=0&&g.m>.05&&P.hp>0){g.on=1;g.pd=0;g.t0=g.last=S.time;g.x=P.x;}}
+  if(I.guardP&&!g.pf){g.pf=1;if(!g.on&&g.cd<=0&&g.m>.05&&P.hp>0){g.on=1;g.pd=0;g.t0=g.last=S.time;g.x=P.x;}else if(!g.on&&window.btnNo)btnNo(IN.L()&&IN.L().btn.guard,g.cd>0?g.cd.toFixed(1)+'s':'');}
   if(g.on&&(!I.guard&&!I.guardP||S.time-g.t0>=HOLD)){g.maxOn=Math.max(g.maxOn,g.last-g.t0);g.on=0;g.cd=REST;}
   return g;}
 F.guardHit=function(n,fromX,src,b){const S=F.S;if(!S||!RET.guard2)return 0;const g=sync(S),P=S.P;src=src||'';

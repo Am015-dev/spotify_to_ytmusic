@@ -102,6 +102,9 @@ Ideas (world, light, material, faces), title films, and great moments between tw
 - Hand-in of every look job: before beside after at 402x670, speed before and after, a test with the same dice, list of the owner's props that must still be there, the weakest point first.
 - Press every action and look at .05, .15 and .3 s: wave, shield, trail must be seen.
 - One landmark a place; the way to go louder than the scenery; light of the fight on walls and ground.
+- **Page 13** has two complete six-step ladders and the way a whole game was made (grey first, chaser that watches the player, one moment at the end): every new look brief names its step from there.
+- **Page 14**, speed: over half of a picture goes into the surfaces one sees, so draw a smaller picture and enlarge it sharply first; full detail near, cheap stand-ins far; a city lives from drivers with habits and things that react.
+- **Every link is in** `knowledge/sources/README.md`: what we learned, how far it was read, where it is used.
 - Before a sale: look for real makers and protected names in models.
 
 ## 9. Next steps, in this order

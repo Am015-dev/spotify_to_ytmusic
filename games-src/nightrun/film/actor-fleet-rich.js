@@ -47,9 +47,10 @@
   // the gaps between plates hold back light, but they never go black: his picture shows machinery in them
   var fleet = MODELS.fleet; MODELS.fleet = function (k, q) { var m = fleet(k, q), v = m.v; if (!k.indexOf('rich-')) for (var i = 8; i < v.length; i += 9) v[i] = .4 + .6 * v[i]; return m; };
 
+  var LAMP = [1.6, 1.15, .6];   // rim: a thin edge of street lamp light, only on what looks up (actor-fleet.js), for the two darkest
   // 1 walker: near leg, far leg, trunk, arm gun and shoulder box are five bodies at their own depth
   use('gwalker', 'gwalker', function (K) { relief(K, 'gwalker', { z: [0, -95, 95, 70, 20], part: function (x, y, l) { return l === 0 ? (y > 640 ? 5 : x < 900 ? 0 : 6) : l === 1 ? (y > 1080 ? 7 : 1) : l === 2 ? (y > 1080 ? 8 : 2) : l; } });
-    return { flames: [], lamps: [px(806, 570, 140, 1560).concat([.8, .3, 1.7, .5])], own: [px(806, 570, 260, 1560).concat([.5, .2, 1.2]), px(1130, 380, 260, 1560).concat([.1, .4, .45])] }; }, { baseP: 1.2, base: -.12, pal: colours('gwalker', 2.1, [.9, 1.12, .95]) });
+    return { flames: [], lamps: [px(806, 570, 140, 1560).concat([.8, .3, 1.7, .5]), px(560, 300, 160, 1560).concat([1.7, 1, .35, .6]), px(1130, 380, 160, 1560).concat([1.7, 1, .35, .45])], own: [px(806, 570, 260, 1560).concat([.5, .2, 1.2]), px(1130, 380, 260, 1560).concat([.1, .4, .45])] }; }, { baseP: 1.2, base: -.12, rim: LAMP, pal: colours('gwalker', 3.7, [.95, 1.1, .95]) });
   // 2 to 13: ships and domes, both sides alike. fl = where the flames leave [x, y, radius] and lp = lamps with a halo [x, y, z, colour], in pixels of the traced picture (1560 wide)
   var grid = function (h, w) { return function (x, y) { return Math.min(4, x / (w || 300) | 0) * 2 + (y > h / 2 ? 1 : 0); }; };
   var ship = function (type, name, o, t) { var h = MODELS.TRACE[name].h; use(type, name, function (K) { relief(K, name, { sym: 1, z: o.z, part: o.part || grid(h) }); if (o.more) o.more(K, h);
@@ -58,7 +59,7 @@
   var disc = function (K, h, x, y, z, f) { [1, -1].forEach(function (s) { X.put(K, X.disc(px(x, y, z * s, h), s), f); }); };
   var teal = [.9, 1.12, .95], violet = [.8, .3, 1.8], cyan = [.1, .75, .95], amber = [1.6, .7, .12];
 
-  ship('gtank', 'gtank', { gain: 1.05, tint: teal, fl: [[1415, 180, .2], [1415, 340, .2]], fcol: [.7, .45, 1.9], own: [[1480, 260, 0, [.5, .3, 1.4]], [800, 300, 300, [.3, .12, .9]]] }, {});
+  ship('gtank', 'gtank', { gain: 2.7, tint: [1, 1.2, .85], lp: [[150, 330, 110, [1.7, 1, .35], .55], [760, 90, 110, [1.7, 1, .35], .4]], fl: [[1415, 180, .2], [1415, 340, .2]], fcol: [.7, .45, 1.9], own: [[1480, 260, 0, [.5, .3, 1.4]], [800, 300, 300, [.3, .12, .9]]] }, { rim: LAMP });
   ship('gturret', 'gturret', { gain: 1, tint: teal, part: function (x, y) { return y > 390 ? (x < 800 ? 0 : x < 1100 ? 1 : 2) : x < 400 ? 3 : x < 700 ? 4 : x < 1000 ? 5 : 6; },
     more: function (K, h) { disc(K, h, 1040, 263, 98, function () { X.ring(K.set(M.P2, 5), [0, .08, 0], 1, .3, .37, .16, 14); X.ring(K.set(M.NOZZLE, 5), [0, .1, 0], 1, .18, .27, .16, 14); X.cyl(K.set(M.DARK, 5), [0, .08, 0], 1, .1, .18, .18, 12); K.set(M.NOZZLE, 5).box([0, .14, 0], [.26, .05, .05], .01); }); },
     lp: [[870, 128, 100, [1.4, .3, .8], .35]], own: [[950, 500, 330, [.1, .5, .7]], [1050, 250, 330, [.4, .22, .1]]] }, {});
