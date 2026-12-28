@@ -1,0 +1,4 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of the inn. There are no expansions, so the two switches for all of them are gone. */
+#gxBoxes{--bx-font:var(--say);--bx-bg:#f7e6c4;--bx-ink:#33190b;--bx-soft:#6b452b;--bx-line:#6b3517;--bx-rule:#d8bd94;--bx-sheet:#fff6e2;--bx-off:#ecd9b2;--bx-hover:#ffe9b8;--bx-acc:#f0a63a;--bx-accink:#2c1305;--bx-link:#97301f;--bx-head:#4b2411;--bx-headink:#ffeccb;--bx-pic:#ecd3a4}
+#gxBoxes .bpq,#gxBoxes .bpsum{display:none}#gxBoxes .bpt em,#gxBoxes .bpin{font-size:16px}
+#gxBoxes .bpin{padding:0 8px;text-align:center}

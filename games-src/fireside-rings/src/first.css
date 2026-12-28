@@ -1,0 +1,11 @@
+/* the first game: the bar under the two round buttons (the place of the score, which one round does not need), the cards of the stages */
+#bar{position:absolute;right:8px;top:calc(60px + env(safe-area-inset-top,0px));z-index:6;display:grid;justify-items:end;gap:3px;text-align:right;padding:5px 6px 7px 10px;border-radius:12px;background:rgba(27,13,6,.8)}
+#bar b{max-width:150px;font-size:16px;line-height:1.15;text-wrap:balance}#bar .btn{min-height:44px;padding:4px 14px;font-size:16px}
+.wide #bar{right:22px;top:84px}.wide #bar b{font-size:20px;max-width:240px}.wide #bar .btn{font-size:18px}
+body.door #bar{display:none}
+#card.stage .k{margin:0;font-weight:700;color:#8a3a1c}#card.stage p{font-size:18px}#card.stage ul{margin:4px 0 0;padding-left:20px;font-size:18px;line-height:1.3}#card.stage li{margin:5px 0}
+.worth{display:flex;align-items:center;gap:16px;margin:4px 0}.worth img{width:160px;height:160px}.worth p{margin:0;line-height:1.5}.worth b{font:700 20px system-ui,sans-serif;margin-left:4px}
+.row.list{gap:10px;margin-top:12px}.more .btn{padding:8px 6px;font-size:17px}
+/* shot puzzles of the journey: the count of tries in the same place as the bar */
+#practice.shots{left:auto;right:8px;top:calc(62px + env(safe-area-inset-top,0px));padding:5px 10px;border-radius:12px;background:rgba(27,13,6,.8);text-align:right}#practice.shots #prn{display:block;max-width:120px;font-size:17px;line-height:1.2}.wide #practice.shots{left:auto;right:22px;top:88px}.wide #practice.shots #prn{max-width:none;font-size:22px}
+.wide #choose .in:has(.list){height:auto;max-height:94%}
