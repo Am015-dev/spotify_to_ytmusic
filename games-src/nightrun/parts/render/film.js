@@ -79,7 +79,7 @@ const FILMV=window.FILMV=(()=>{
     if(!F.grey)ACTORS.arms({G,P,WP,WS,AX,SH,TP,PW,PURL,W,U,port,bolt:!!AVE},t,push,L,wall);   // film/actor-weapons.js: every own shot, blades, mines, fields, drones, pick-up stands, shield, dash, EMP
     for(let i=ART.fx.length-1;i>=0;i--){const q=ART.fx[i];if(/muzzle/.test(q.k)?F.ship():/hit/.test(q.k)&&G.en.some(e=>F.has(e)&&Math.hypot(e.x-q.x,e.y-q.y)<e.r+40))ART.fx.splice(i,1);}   // models have their own sparks; the painted ones are partly pink
     F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)if(F.act||!h.act)L.push(h);
-    const s=G.scroll*U*(tall?6.5:4.5);const O=F.A.opt;O.act=F.act;O.skin=GA.theme;O.jx=sh?rnd(-sh,sh)*.4:0;O.jy=sh?rnd(-sh,sh)*.4:0;
+    const s=G.scroll*U*(tall?6.5:4.5);const O=F.A.opt;O.act=F.act;O.skin=GA.theme;O.shake=SET.rm?0:[0,.45,1][SET.shake]??1;O.jx=sh?rnd(-sh,sh)*.4:0;O.jy=sh?rnd(-sh,sh)*.4:0;
     // the avenue is a world of its own: the actors only hand over their poses, hits and shots, then everything is drawn there at once
     if(AVE){O.world=AVE.fx;O.hull=AVE.hull;O.arm=AVE.arm;O.view=AVE.view;AVE.env({G,P,hz:BMV.on?BMV.hz:[],prims:BMV.prims,hb:B2X.on?B2X.hz:[],walls:CTR.on?CTR.walls:[],col:MM.col,spb:BT.spb,paint});F.A.draw(L,t,AVE.light,wall);AVE.draw(t,s,O);feed();return;}
     CITY.draw(t,s,{still:1,grey:F.grey});if(!F.grey)CITY.front(t,s);

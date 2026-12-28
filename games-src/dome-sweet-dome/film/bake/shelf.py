@@ -8,6 +8,7 @@ P2 = math.pi / 2; DIST, PITCH = 22., .33; CP, SP = math.cos(PITCH), math.sin(PIT
 # what each picture shows, in units at the middle of the glass: left, right, bottom, top; points a unit; height of the shelf behind and its front edge
 VIEW = dict(tall=dict(box=(-6.9, 3.7, -15.2, 6.2), ppu=88, shelf=2.72), wide=dict(box=(-7.6, 10.6, -5.4, 5.6), ppu=116, shelf=.36)); BACKZ = -4.4
 class S: pass
+STEP = int(os.environ.get('STEP', 12)); on = lambda n: STEP >= n   # the twelve passes one by one (knowledge/3d-look/17): STEP=0 is flat, 12 is everything
 def ground(x, z): return -.80 - .25 * z   # one even slope: every shadow falls the same way
 def screen(x, y, z):   # -> units in the picture plane
     yv = y * CP - z * SP; d = DIST - (z * CP + y * SP); return x * DIST / d, yv * DIST / d
@@ -18,21 +19,29 @@ def camera(box, ppu, fstop=True):
 # ---------------------------------------------------------------- paint
 @M.memo
 def tin(atlas):
-    """printed sheet metal: the game's own print, lacquer on top, chipped at the edges, small dents, grime in the seams"""
+    """printed sheet metal: the game's own print, lacquer on top, chipped at the edges, dents, grime in the seams, light through awnings and flags"""
     g = M.G('tin'); im = bpy.data.images.load(atlas, check_existing=True); print_ = g.X('ShaderNodeTexImage', {0: g.X('ShaderNodeUVMap', uv_map='uv')}); g.t.nodes['Image Texture'].image = im
-    col = g.mix(1., print_, g.X('ShaderNodeAttribute', attribute_name='Col'), 'MULTIPLY'); mr = g.X('ShaderNodeSeparateXYZ', {0: g.X('ShaderNodeAttribute', attribute_name='mr', out=1)}, out=0); ro = g.X('ShaderNodeSeparateXYZ', {0: g.X('ShaderNodeAttribute', attribute_name='mr', out=1)}, out=1)
-    col0 = col; rgb = [g.X('ShaderNodeSeparateColor', {0: col}, out=q) for q in (0, 2)]; win = g.math('MULTIPLY', g.ramp(rgb[0], .93, .98), g.math('MULTIPLY', g.ramp(rgb[1], .12, .16), g.ramp(rgb[1], .40, .32)))   # the lamp yellow of the windows: somebody is at home
-    big = g.noise(k=2.6, d=3); fine = g.noise(k=16, d=7, rough=.7); col = g.mix(1., col, g.mix(g.ramp(big, .3, .7), (.72, .69, .66), (1.02, 1., .97)), 'MULTIPLY'); col = g.mix(g.ramp(g.ao(.13), .15, .85), g.mix(1., col, (.16, .11, .09), 'MULTIPLY'), col)
-    col = g.X('ShaderNodeGamma', {0: col, 1: 1.45})   # the film curve takes colour out: give it back here
-    chip = g.math('MULTIPLY', g.edge(.045), g.ramp(g.noise(k=6, d=6, rough=.7), .47, .52)); spot = g.ramp(g.noise(k=3.2, d=9, rough=.72), .665, .675); chip = g.math('MAXIMUM', chip, spot); rust = g.ramp(fine, .5, .62)
-    col = g.mix(chip, col, g.mix(rust, (.34, .30, .26), (.15, .06, .025))); scr = g.ramp(g.noise((50, 3, 24), 2.2, 3, .3), .70, .74, 0, .35); col = g.mix(scr, col, (.55, .50, .42)); col = g.mix(g.math('MULTIPLY', g.up(), g.ramp(big, .3, .75, .02, .12)), col, M.DUST)
-    met = g.math('MAXIMUM', mr, g.math('MULTIPLY', chip, .8)); r = g.math('ADD', g.math('MULTIPLY', ro, .62), g.ramp(big, .3, .8, .0, .16)); dent = g.noise(k=3.1, d=2); h = g.math('SUBTRACT', g.math('MULTIPLY', dent, 1.6), g.math('MULTIPLY', chip, .25))
-    return g.done(g.bsdf(col, r, met, g.bump(h, .5, .05, g.X('ShaderNodeBevel', {'Radius': .03}, samples=3)), Coat_Weight=.9, Coat_Roughness=.09, Emission_Color=col0, Emission_Strength=g.math('MULTIPLY', win, 2.6)))
+    col = g.mix(1., print_, g.X('ShaderNodeAttribute', attribute_name='Col'), 'MULTIPLY'); sep = lambda q: g.X('ShaderNodeSeparateXYZ', {0: g.X('ShaderNodeAttribute', attribute_name='mr', out=1)}, out=q); mr, ro, thin = sep(0), sep(1), sep(2)
+    if not on(1): return g.done(g.X('ShaderNodeEmission', {0: col, 1: 1.}))
+    col0 = col; R, G_, B = [g.X('ShaderNodeSeparateColor', {0: col}, out=q) for q in range(3)]; win = g.math('MULTIPLY', g.ramp(R, .93, .98), g.math('MULTIPLY', g.ramp(B, .12, .16), g.ramp(B, .40, .32))); bulb = g.math('MULTIPLY', g.ramp(R, .93, .98), g.math('MULTIPLY', g.ramp(G_, .60, .66), g.ramp(B, .11, .08))); em = g.math('ADD', g.math('MULTIPLY', win, .55), g.math('MULTIPLY', bulb, .7)) if on(12) else 0.   # lamp yellow: windows, bulbs
+    big = g.noise(k=2.6, d=3); fine = g.noise(k=16, d=7, rough=.7); chip = 0.; h = 0.
+    col = g.X('ShaderNodeGamma', {0: col, 1: 1.3})
+    if on(2):   # noise in three sizes, stretched scratches, chips to rust at play size
+        col = g.mix(1., col, g.mix(g.ramp(big, .3, .7), (.60, .55, .52), (1.08, 1.04, .98)), 'MULTIPLY'); col = g.mix(g.ramp(fine, .45, .75, 0, .30), col, g.mix(1., col, (.45, .36, .30), 'MULTIPLY')); chip = g.math('MULTIPLY', g.edge(.05), g.ramp(g.noise(k=6, d=6, rough=.7), .46, .51)); chip = g.math('MAXIMUM', chip, g.ramp(g.noise(k=3.2, d=9, rough=.72), .655, .665))
+        col = g.mix(chip, col, g.mix(g.ramp(fine, .5, .62), (.36, .32, .28), (.15, .06, .025))); col = g.mix(g.ramp(g.noise((50, 3, 24), 2.2, 3, .3), .68, .74, 0, .4), col, (.55, .50, .42)); col = g.mix(g.math('MULTIPLY', g.up(), g.ramp(big, .3, .75, .02, .14)), col, M.DUST)
+    if on(5): col = g.mix(g.ramp(g.ao(.2), .10, .85), g.mix(1., col, (.09, .06, .06), 'MULTIPLY'), col)   # dark corners
+    nrm = None
+    if on(3): h = g.math('SUBTRACT', g.math('ADD', g.math('MULTIPLY', g.noise(k=3.1, d=2), 2.6), g.math('MULTIPLY', fine, .10)), g.math('MULTIPLY', chip, .35)); nrm = g.bump(h, .6, .05, g.X('ShaderNodeBevel', {'Radius': .03}, samples=3))   # dents, soft edges
+    met = g.math('MAXIMUM', mr, g.math('MULTIPLY', chip, .8)) if on(4) else 0.; r = g.math('ADD', g.math('MULTIPLY', ro, .58), g.math('ADD', g.ramp(big, .3, .8, .0, .2), g.math('MULTIPLY', chip, .25))) if on(4) else .6
+    sh = g.bsdf(col, r, met, nrm, Coat_Weight=.9 if on(4) else 0., Coat_Roughness=.09, Emission_Color=col0, Emission_Strength=em)
+    if on(7): sh = g.X('ShaderNodeMixShader', {0: g.math('MULTIPLY', thin, .5), 1: sh, 2: g.X('ShaderNodeBsdfTranslucent', {0: g.X('ShaderNodeGamma', {0: col0, 1: 1.15})})})
+    return g.done(sh)
 @M.memo
 def dust(a='#6f6686', b='#38304c'):
     """moon dust: flocked, a little glitter"""
     g = M.G('moon'); n = g.noise(k=1.1, d=7, rough=.62); f = g.noise(k=34, d=5, rough=.7); c = g.mix(g.ramp(n, .36, .64), tuple(lin(b)), tuple(lin(a))); c = g.mix(g.ramp(f, .35, .7, 0, .5), c, tuple(lin(a) * 1.2)); c = g.mix(g.ramp(g.geo.outputs['Pointiness'], .505, .55, 0, .5), c, tuple(lin(a) * 1.5)); c = g.mix(g.ramp(g.geo.outputs['Pointiness'], .495, .45, 0, .7), c, tuple(lin(b) * .5)); c = g.mix(g.ramp(g.ao(.5), .1, .85), tuple(lin(b) * .22), c)
-    return g.done(g.bsdf(c, .92, 0., g.bump(g.math('ADD', f, g.math('MULTIPLY', n, 2.4)), .8, .05), Sheen_Weight=.25))
+    if not on(1): return g.done(g.X('ShaderNodeEmission', {0: tuple(lin(a) * 1.1), 1: 1.}))
+    return g.done(g.bsdf(c if on(2) else tuple(lin(a)), .92, 0., g.bump(g.math('ADD', f, g.math('MULTIPLY', n, 2.4)), .8, .05) if on(3) else None, Sheen_Weight=.25))
 @M.memo
 def shellglass():
     g = M.G('shell'); return g.done(g.X('ShaderNodeBsdfRefraction', {0: (.985, .995, 1.), 1: 0., 'IOR': 1.45}))
@@ -45,6 +54,12 @@ def turned(col='#b8842f', rough=.2):
     """turned brass: fine rings from the lathe, tarnish in the hollows, rubbed bright on the edges, a few stains"""
     g = M.G('turned' + col); c = lin(col); n = g.noise(k=1.7, d=6, rough=.6); f = g.noise((1.5, 60, 1.5), 2., 3); st = g.ramp(g.noise(k=4.5, d=8, rough=.72), .60, .72, 0, .55); b = g.mix(g.ramp(n, .35, .7), tuple(c), tuple(c * (.66, .58, .46))); b = g.mix(st, b, tuple(c * (.30, .22, .16))); b = g.mix(g.math('MULTIPLY', g.edge(.05), .7), b, tuple(M.np_min(c * 1.5 + .06))); b = g.mix(g.ramp(g.ao(.3), .15, .9), tuple(c * (.10, .07, .05)), b)
     return g.done(g.bsdf(b, g.math('ADD', g.ramp(n, .3, .75, rough, rough + .16), g.math('MULTIPLY', st, .3)), 1., g.bump(g.math('ADD', f, g.math('MULTIPLY', st, .6)), .22, .008)))
+@M.memo
+def lacquer(col='#5a0806'):
+    """thick red lacquer on the ring: deep, wet looking, worn through to brass in a few places on the edge"""
+    g = M.G('lacquer'); c = lin(col); n = g.noise(k=1.3, d=5); f = g.noise(k=9, d=8, rough=.7); b = g.mix(g.ramp(n, .3, .7), tuple(c * .65), tuple(c * 1.25)); b = g.mix(g.ramp(g.ao(.2), .1, .8), tuple(c * .1), b)
+    chip = g.math('MULTIPLY', g.ramp(f, .64, .655), g.ramp(g.noise(k=2.1, d=3), .52, .58)); b = g.mix(chip, b, tuple(lin('#a87a34'))); scr = g.ramp(g.noise((3, 60, 3), 2.4, 3), .70, .74, 0, .25); b = g.mix(scr, b, tuple(c * 3))
+    return g.done(g.bsdf(b, g.math('ADD', g.ramp(n, .3, .7, .22, .34), g.math('MULTIPLY', chip, .2)), g.math('MULTIPLY', chip, .9), g.bump(g.math('SUBTRACT', g.math('MULTIPLY', n, .4), chip), .3, .012), Coat_Weight=1., Coat_Roughness=.05))
 @M.memo
 def leather(col):
     g = M.G('book' + col); c = lin(col); n = g.noise(k=3, d=6); f = g.noise((30, 30, 30), 1.6, 3); b = g.mix(g.ramp(n, .35, .7), tuple(c * .6), tuple(c * 1.15)); b = g.mix(g.math('MULTIPLY', g.edge(.05), g.ramp(n, .35, .6)), b, tuple(c * .5 + .16)); b = g.mix(g.ramp(g.ao(.2), .1, .8), tuple(c * .1), b)
@@ -59,8 +74,9 @@ def toy(name, d, atlas, fit=True, k=1.):
     p = np.array(d['p']).reshape(-1, 3); a, b = p.min(0), p.max(0)
     if fit: p = p - ((a[0] + b[0]) / 2, a[1], (a[2] + b[2]) / 2); q = min(1.5 / (b[0] - a[0]), 1.8 / (b[1] - a[1]), 1.3 / (b[2] - a[2])) * k; p = p * q
     else: p = p * k
+    p = p + np.array(d['n']).reshape(-1, 3) * .006   # thin sheet has two sides in one place: apart a little, or each shades the other black
     f = np.array(d['i']).reshape(-1, 3); me = bpy.data.meshes.new(name); me.from_pydata(p.tolist(), [], f.tolist()); idx = np.empty(len(me.loops), int); me.loops.foreach_get('vertex_index', idx)
-    me.uv_layers.new(name='uv').data.foreach_set('uv', np.array(d['t']).reshape(-1, 2)[idx].ravel()); me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT').data.foreach_set('color', np.c_[np.array(d['c']).reshape(-1, 3), np.ones(len(p))].ravel()); mr = np.array(d['m']).reshape(-1, 2); me.attributes.new('mr', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', np.c_[mr, 0 * mr[:, :1]].ravel())
+    me.uv_layers.new(name='uv').data.foreach_set('uv', np.array(d['t']).reshape(-1, 2)[idx].ravel()); me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT').data.foreach_set('color', np.c_[np.array(d['c']).reshape(-1, 3), np.ones(len(p))].ravel()); mr = np.array(d['m']).reshape(-1, 3); me.attributes.new('mr', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', mr.ravel())
     me.materials.append(tin(atlas)); me.polygons.foreach_set('use_smooth', [True] * len(f)); me.normals_split_custom_set_from_vertices(np.array(d['n']).reshape(-1, 3).tolist()); me.update(); return link(bpy.data.objects.new(name, me)), p.max(0) - p.min(0)
 def text(s, p, size, mat, font, r=(0, 0, 0), ext=.012, align='CENTER'):
     c = bpy.data.curves.new('t', 'FONT'); c.body = s; c.size = size; c.extrude = ext; c.bevel_depth = .004; c.align_x = align; c.align_y = 'CENTER'; c.font = bpy.data.fonts.load(font, check_existing=True); c.materials.append(mat); o = link(bpy.data.objects.new('t', c)); o.location = p; o.rotation_euler = r; return o
@@ -91,7 +107,7 @@ def globe(s):
     k = Kit(); k.lathe(0, 0, 0, prof(3.) + prof(2.93)[::-1], shellglass(), n=128); s.shell = k.obj('shell'); k = Kit(); k.lathe(0, 0, 0, prof(3.004), mirror(), n=128); s.skin = k.obj('skin')
     for o in (s.shell, s.skin): o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
     # base: red lacquered ring with brass pins, turned brass foot, worn
-    red = M.paint('#420503', .16, 1.1, .2, .2); br = turned(); dk = turned('#8a5c22', .3); k = Kit(); t = lambda q, m, n=160: k.lathe(0, 0, 0, q, m, n=n)
+    red = lacquer(); br = turned(); dk = turned('#8a5c22', .3); k = Kit(); t = lambda q, m, n=160: k.lathe(0, 0, 0, q, m, n=n)
     t([(2.50, -1.80), (2.72, -1.84), (2.86, -1.80), (2.93, -1.70), (2.94, -1.56), (2.88, -1.44), (2.76, -1.38), (2.62, -1.40), (2.58, -1.52)], red)
     t([(2.60, -2.02), (2.80, -2.01), (2.86, -1.96), (2.86, -1.88), (2.78, -1.82), (2.5, -1.80)], br); t([(2.56, -2.16), (2.60, -2.10), (2.56, -2.02)], dk)
     t([(3.08, -3.238), (3.02, -3.112), (2.86, -2.958), (2.70, -2.748), (2.60, -2.538), (2.55, -2.342), (2.56, -2.16)], br); t([(3.10, DESK), (3.28, DESK + .02), (3.32, -3.36), (3.30, -3.28), (3.20, -3.235), (3.04, -3.23)], dk)
@@ -168,6 +184,8 @@ def lights(s, tall):
     s.key = area('key', (-8.2, 10.5, 8.5), 1.7, 1750, (1, .74, .46), (.3, -1.2, .3), .95); s.cool = area('cool', (8, 6, -10), 6., 1300, (.36, .54, 1), (0, 0, 0)); s.front = area('front', (6, 5, 16), 9., 300, (.55, .70, 1), (1, -1, 0)); s.key.visible_glossy = False
     s.shelfl = area('shelfl', (-1.5 if tall else 5.8, s.shelf + 5.5, 1.5), 1.6, 330, (1, .74, .46), (-2.2 if tall else 5.8, s.shelf + .6, BACKZ), 1.5); s.shelfl.visible_camera = s.shelfl.visible_glossy = False
     b = bpy.data.lights.new('in', 'POINT'); b.energy = 10; b.color = (1, .72, .42); b.shadow_soft_size = .5; s.inn = link(bpy.data.objects.new('in', b)); s.inn.location = (-.6, 2.1, .9); s.inn.visible_glossy = s.inn.visible_camera = s.inn.visible_transmission = False; s.key.visible_camera = False
+    s.key.data.use_shadow = on(6); s.key.data.color = (1, .74, .46) if on(1) else (1, 1, 1)
+    for l in (s.cool, s.front, s.inn): l.data.use_shadow = on(6)
     k = Kit(); g = M.G('pane'); e = g.done(g.X('ShaderNodeEmission', {0: (.62, .78, 1, 1), 1: 5.})); [k.box(-9.5 + x * 1.75, 8.2 + y * 2.3, 15 - x * .5, 1.6, 2.1, .05, e, (.5, .55, 0), b=0) for x in (0, 1) for y in (0, 1)]; w1 = g2 = M.G('card1'); w1 = g2.done(g2.X('ShaderNodeEmission', {0: (1, .62, .30, 1), 1: 5.5})); g3 = M.G('card2'); w2 = g3.done(g3.X('ShaderNodeEmission', {0: (.40, .56, 1, 1), 1: 2.2}))
     k.box(-15, 1.5, 7, .1, 11, 5, w1, (0, .1, 0), b=0); k.box(-4, -1.5, 23, 3.2, 9, .1, w1, (0, .3, 0), b=0); k.box(14, 3, 6, .1, 12, 3, w2, (0, -.3, 0), b=0); s.pane = k.obj('pane'); s.pane.visible_camera = s.pane.visible_diffuse = s.pane.visible_shadow = False   # a window behind us: seen only in glass and brass
 def haze(s):   # only the air in the lamp's beam, all else black; the page's picture gets it added in light
@@ -176,6 +194,10 @@ def haze(s):   # only the air in the lamp's beam, all else black; the page's pic
         if o.type in ('MESH', 'FONT'): o.data.materials.clear(); o.data.materials.append(mt); o.hide_render = o in (s.shell, s.skin, s.pane, s.motes, s.far)
         if o.type == 'LIGHT' and o is not s.key: o.hide_render = True
     g = M.G('air'); v = g.X('ShaderNodeVolumeScatter', {0: (1, .92, .8, 1), 'Density': g.math('MULTIPLY', g.ramp(g.noise(k=.35, d=5, dist=.6), .25, .8), .030), 'Anisotropy': .3}); g.t.links.new(v, g.o.inputs[1]); k = Kit(); k.box(0, 4, 2, 30, 17, 14, g.m, b=0); k.obj('air'); sc.world.node_tree.nodes['Background'].inputs[1].default_value = 0; sc.cycles.volume_step_rate = 2.
+def rim(s):
+    if not on(10): return
+    def spot(n, p, e, col): l = bpy.data.lights.new(n, 'AREA'); l.shape = 'DISK'; l.size = 2.4; l.energy = e; l.color = col; l.spread = 1.; o = link(bpy.data.objects.new(n, l)); o.location = p; o.rotation_euler = (Vector(p) - Vector((0, .1, 0))).to_track_quat('Z', 'Y').to_euler(); o.visible_camera = False
+    spot('rimc', (6.5, 4.2, -8.5), 1900, (.34, .55, 1)); spot('rimw', (-6.5, 3.4, -8), 700, (1, .62, .30))
 def build(tall, geo, ppu=None, bare=False):
     K.reset(); s = S(); s.tall = tall; V = VIEW['tall' if tall else 'wide']; s.V = V; s.shelf = V['shelf']; font = geo + '/litho.ttf'; atlas = geo + '/atlas.png'; s.font, s.atlas = font, atlas; globe(s); plate(s, font); room(s, tall, atlas, font); lamp(s, tall); lights(s, tall); s.cam = camera(V['box'], ppu or V['ppu']); return s
 def setup(sp=96, pc=100, film=True):

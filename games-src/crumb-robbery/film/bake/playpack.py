@@ -38,11 +38,10 @@ if S:
     P = {}; big = json.load(open(f'{src}/without.json')); fuzz = lambda f: np.asarray(Image.open(f'{src}/{f}.png').convert('RGB').point(T * 3).filter(ImageFilter.GaussianBlur(1.4)), float).mean(2) + 6; none = {l: fuzz('without.' + l) for l in 'ir'}; J = {}
     for n, i in S.items():
         im = Image.open(f'{src}/{n}.png').convert('RGBA').point(LIFT); b = im.getchannel('A').point(lambda q: 255 if q > 6 else 0).getbbox(); x, y, k = eye(i['p']); im = im.crop(b)
-        if i['l'] == 'i': g = [min(255, int(255 * 1.03 * (q / 255) ** .93 + .5)) for q in range(256)]; im = im.point(g * 3 + list(range(256)))   # faces under the roof must be readable at 60 px
         P[n] = im; J[n] = dict(o=[round(x - i['b'][0] - b[0], 1), round(y - i['b'][1] - b[1], 1)], k=round(k, 2))
         if has(n + '.with.png'):
-            sh = np.clip(1 - fuzz(n + '.with') / none[i['l']] - .13, 0, .8) * 1.15; h, v = sh.shape; g = np.minimum(np.minimum(np.arange(v), v - 1 - np.arange(v))[None], np.minimum(np.arange(h), h - 1 - np.arange(h))[:, None]); sh = sh * np.clip(g / 16, 0, 1)
-            yy, xx = np.mgrid[0:h, 0:v]; far = np.hypot((xx + big[i['l']][0] - x) / k, (yy + big[i['l']][1] - y) / k * 1.3); sh = sh * np.clip((1.05 - far) / .5, 0, 1)   # only near the feet: no noise from the rest of the car
+            sh = np.clip(1 - fuzz(n + '.with') / none[i['l']] - .09, 0, .75) * 1.3; h, v = sh.shape; g = np.minimum(np.minimum(np.arange(v), v - 1 - np.arange(v))[None], np.minimum(np.arange(h), h - 1 - np.arange(h))[:, None]); sh = sh * np.clip(g / 16, 0, 1)
+            yy, xx = np.mgrid[0:h, 0:v]; far = np.hypot((xx + big[i['l']][0] - x) / k, (yy + big[i['l']][1] - y) / k * 1.3); sh = sh * np.clip((1.2 - far) / .5, 0, 1)   # only near the feet: no noise from the rest of the car
             si = Image.fromarray((np.dstack([0 * sh, 0 * sh, 0 * sh, sh]) * 255 + .5).astype(np.uint8)); sb = si.getchannel('A').point(lambda q: 255 if q > 10 else 0).getbbox()
             if sb: P[n + '~'] = si.crop(sb); J[n]['so'] = [round(x - big[i['l']][0] - sb[0], 1), round(y - big[i['l']][1] - sb[1], 1)]
     im, R = sheet(P, 2048); im.save(f'{art}/{name}-fig.webp', quality=86, alpha_quality=90, method=6)
