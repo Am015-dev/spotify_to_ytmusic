@@ -5,7 +5,7 @@ var K = RCEngine.K, PL = window.RC_PLACES, A = RCArt, host = null, box = null, P
 var LEN = { start: 1100, play: 750, sum: 1150, turn: 900, knock: 950, bench: 650, raft: 900, nobench: 1100, end: 700, bonus: 1100, gift: 1000, fans: 1000, home: 900, lift: 900, pushed: 900, gone: 900, next: 1000, peek: 1000, pass: 800, skip: 1100 };
 var still = function () { return document.body.classList.contains('calm'); };
 function fit() { // the picture that is nearest in shape covers the window; its lower edge stays, there are my things
-  if (!host) return; var w = host.clientWidth, h = host.clientHeight, best = null, d = 9; Object.keys(PL).forEach(function (n) { if (n.indexOf('match-') !== 0) return; var q = Math.abs(Math.log(PL[n].w / PL[n].h / (w / h))); if (q < d) { d = q; best = n; } });
+  if (!host) return; var w = host.clientWidth, h = host.clientHeight, best = null, d = 9; if (!w || !h) return; Object.keys(PL).forEach(function (n) { if (n.indexOf('match-') !== 0) return; var q = Math.abs(Math.log(PL[n].w / PL[n].h / (w / h))); if (q < d) { d = q; best = n; } });
   if (P !== PL[best]) { P = PL[best]; at = P.at; box.style.backgroundImage = 'url(media/' + best + '.webp?v=@M@)'; } var k = Math.max(w / P.w, h / P.h); Object.assign(box.style, { width: P.w * k + 'px', height: P.h * k + 'px', left: (w - P.w * k) / 2 + 'px', top: h - P.h * k + 'px' }); box.dataset.h = P.h * k; }
 function open(h) { host = h; if (!box) { box = document.createElement('div'); box.className = 'film'; box.innerHTML = '<div class="tally"><b></b><b></b></div>'; } if (box.parentNode !== h) h.appendChild(box); P = null; fit(); }
 var mix = function (a, b, u) { return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; };
