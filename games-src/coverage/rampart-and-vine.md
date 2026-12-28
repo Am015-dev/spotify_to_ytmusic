@@ -158,7 +158,7 @@
 | Field adjacency of 7 new tiles | adds: Whether the field across a road stub touches the town | in: settled with public pictures of the tiles: the field beside a road that ends at the gate touches the town | logic-test.js R5 |
 | With x2 | combination: The champion also lets you place a mason or hog | in | exp-test.js |
 
-### Crown and outlaw (2003, on by default): incomplete
+### Crown and outlaw (2003, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -171,7 +171,7 @@
 | Finished town | adds: First to finish a town takes the crown; whoever later finishes a larger one (most tiles) takes it over | in | x7-test.js |
 | Finished road | adds: Same for the outlaw and the longest road | in | x7-test.js |
 | Final scoring | adds: Crown holder: 1 per finished town on the board; outlaw holder: 1 per finished road | in | x7-test.js |
-| With x2 | combination: No extra for a basilica or tavern; the capital's city counts for the crown | part: no extra for basilica or tavern: in; the capital is not built yet | x7-test.js |
+| With x2 | combination: No extra for a basilica or tavern; the capital's city counts for the crown | in: the capital is one closed town for the crown at the end, never the largest | x7-test.js, combo-test.js |
 | With x17 | combination: A keep is not a finished town for the crown | in | x17-test.js |
 
 ### The walled capital (2004, off by default (a start of its own)): complete
@@ -192,9 +192,10 @@
 | Abbot | exception: May enter the minster only | in | x5-test.js |
 | With x2 / x11 / x41 | combination: Champion, cart (not market), reeve (keep only), showmaster may enter | in | x5-test.js |
 | With x3 | combination: Each half of a double turn may send a figure in | in | x5-test.js |
+| With x11 | combination: Market figures may join a field just before a granary is paid, unless the overseer is there; the capital counts as a town for the granary | in | combo-test.js |
 | With x7 | combination: Wyrm, sprite and portal cannot go in | in | x5-test.js |
 | With x8 | exception: Not to be combined: the river may become impossible | in | x5-test.js |
-| With x9 | combination: No captures inside the city | in | x5-test.js |
+| With x9 | combination: No captures inside the city | in | combo-test.js |
 | With x34 | combination: No shepherd inside; a figure from a quarter may go to an unfinished hill feature and gets the hill effect | in | x5-test.js |
 
 ### Besieged towns (magazine set) (2004, on by default): complete
@@ -270,7 +271,7 @@
 | Place a follower | adds: Or: put a floor on a free base or open tower, or put a follower on top of a tower, which closes it until the end or capture | in | x9-test.js |
 | Followers stay until scoring | adds: After adding a floor you may capture 1 follower on that tile or in the 4 straight directions, as many tiles away as the floor is high (gaps and towers do not block); taking your own just returns it | in | x9-test.js |
 | Score | adds: Two players holding each other's followers swap at once; on your turn you may buy one back for 3 points (not below 0), paid to the captor | in | x9-test.js |
-| With x2/x11/abbot | combination: Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces | part: all in except the capital (x5) | x9-test.js, x11-test.js |
+| With x2/x11/abbot | combination: Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces | in: nobody inside the capital can be taken | x9-test.js, x11-test.js, combo-test.js |
 | With x41 | combination: Capturing an acrobat: pick any one in the stack; the showmaster may sit on a tower | in | x41-test.js |
 
 ### Magazine river set (second publisher) (2006, off by default): complete
@@ -455,7 +456,7 @@
 | Swap | adds: An own follower and a rival one change places; the rival may refuse by giving a follower out of the game | in | promo-test.js |
 | Town bonus | adds: When the town is finished, every seat in it counts its open towns as finished at the end | in: two sources in mods, no printed sheet read | promo-test.js |
 
-### Jubilee festival (2011, on by default): incomplete
+### Jubilee festival (2011, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -464,7 +465,7 @@
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Place a follower | adds: On a marked tile: place as usual, OR take any one own figure anywhere back to supply, OR neither | in | small-test.js |
-| With x5/x15 | combination: Figures may leave the capital's city or a crown space; prisoners not | part: prisoners and keeps are safe; the capital (x5) and the wheel (x15) are not in | small-test.js |
+| With x5/x15 | combination: Figures may leave the capital's city or a crown space; prisoners not | in: not out of the quarter where the overseer stands; the newest printing says there are no official rules for combinations | combo-test.js, small-test.js |
 
 ### The shadow helper (2011, on by default): complete
 
@@ -503,7 +504,7 @@
 |---|---|---|---|
 | Only the new tile takes a follower | exception: On a flyer tile you may launch instead: roll, move 1-3 tiles the way it points, place on any unfinished road, town or monastery there, even occupied; never a field; else the follower returns and the turn places nothing | in | small4-test.js |
 
-### Royal messengers (2012, off: not finished yet): incomplete
+### Royal messengers (2012, off by default (it asks at every scoring)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -513,8 +514,8 @@
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Score track | replaces: Each scoring moves your normal OR your messenger marker; both are added before final scoring | part: the game picks the marker for you: the one that brings a message, else the lower one | small5-test.js |
-| Scoring | adds: Ending alone on 0 or a multiple of 5 draws a message: do it or take 2; card goes to the bottom | in | small5-test.js |
+| Score track | replaces: Each scoring moves your normal OR your messenger marker; both are added before final scoring | in: a person chooses for every gain, also on the turn of a rival; computer rivals choose for themselves | combo-test.js, small5-test.js |
+| Scoring | adds: Ending alone on 0 or a multiple of 5 draws a message: do it or take 2; card goes to the bottom | in: alone: no marker of another seat on that space (later printing); one message for all features of a turn | combo-test.js, small5-test.js |
 | Message 1 | adds: Score your least valuable road you stand on, as at game end; stay | in | small5-test.js |
 | Message 2 | adds: Same for your least valuable town | in | small5-test.js |
 | Message 3 | adds: Same for your least valuable monastery | in | small5-test.js |
@@ -522,7 +523,7 @@
 | Message 5 | adds: 2 per banner in towns where you have a knight | in | small5-test.js |
 | Message 6 | adds: 2 per knight | in | small5-test.js |
 | Message 7 | adds: 2 per farmer | in | small5-test.js |
-| Message 8 | adds: Score one of your features as at game end for you alone and take the follower back (may decline points) | in | small5-test.js |
+| Message 8 | adds: Score one of your features as at game end for you alone and take the follower back (may decline points) | in: no majority needed (later printing; the first one asked for it); the points are always taken, they cannot be declined | combo-test.js, small5-test.js |
 | With x2 | combination: Tavern road/basilica town unfinished count 0 in messages; champion counts 1 in messages 6 and 7 | in | small5-test.js |
 | With x3 | combination: Each half of a double turn may draw | in | small5-test.js |
 
@@ -815,7 +816,7 @@
 | Finished road | adds: (pictures at the road + 3 a group of travellers) times 1 or 2; with travellers the house turns | in: read from the working program of a mod, no printed sheet | promo-test.js |
 | Final scoring | adds: Open roads: 1 for each picture and group | in | promo-test.js |
 
-### Country maps (2019, off by default (a start of its own)): incomplete
+### Country maps (2019, off by default (a start of its own)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -839,7 +840,6 @@
 | Border | adds: A printed road or town must be matched and counts as a tile; elsewhere any side fits and is finished | in | map-test.js |
 | Banners | exception: 2 on roads and towns, 1 at the end | in | map-test.js |
 | Priory at the border | exception: Needs and pays only the squares there are | in | map-test.js |
-| Village variants | adds: Optional ways to play | missing: optional in the rule sheet |  |
 | Ferry line | adds: Joins two squares over the sea, counts as one tile of the road, its banners pay | in | map-test.js |
 | Markers | adds: 1 or 2 points at once; first and ninth sheet: 4 points make a follower count as two; second: the isle and one more turn; third: wine for 5 or 9 | in | map-test.js |
 | Markers, fourth sheet | adds: Pay a marker of an island colour for the open tile of one of its two stacks of five | in | map-test.js |
@@ -847,8 +847,7 @@
 | Markers, sixth and seventh sheet | adds: 15 markers let you look at 15 hidden tiles; a hidden tile is turned over when a tile is laid beside it: 2 points if it fits, 2 lost if not | in | map-test.js |
 | Markers, eighth sheet | adds: Two at each of 15 places; each colour spent on a finished road pays 1 more a tile, a sight gives its colour for free | in | map-test.js |
 | Markers, tenth sheet | adds: Drawn beside cart squares, traded there for 1, 3, 6 or 10 in a turn without a follower, their numbers pay whoever builds there | in | map-test.js |
-| Sixth and seventh sheet as one map | adds: Both sheets side by side with 220 to 240 tiles | missing: each sheet is playable alone |  |
-| Village rules | adds: One of three: one more tile at once; 2 points; a finished road 2 for each open village beside it | in | promo-test.js |
+| Village rules | adds: One of three: one more tile at once; 2 points; a finished road 2 for each open village beside it | in: optional, chosen under the map on the Extras page, off by default | promo-test.js |
 | Sheets six and seven together | replaces: 346 squares with the joined half squares, four starts, 30 hidden tiles, 30 markers, tiles twice | in | promo-test.js |
 
 ### Peasant risings (2020, off by default): complete

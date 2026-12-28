@@ -88,7 +88,7 @@ function capoutPanel(){
   if(!p){p=document.createElement('div');p.id='capp';p.setAttribute('role','group');p.setAttribute('aria-label','The capital');document.body.appendChild(p)}
   const s=sideToAct(),ms=validMoves(s).filter(m=>m.act==='capout');
   const btns=ms.map(m=>`<button type="button" class="rbb" data-k="${m.k}">${fi(FIGICON[m.k]||'meeple',s)}<span>Send</span></button>`).join('');
-  p.innerHTML=`<h3 class="bzh">The capital</h3><p class="bzl">Send a follower to the finished town (road, priory) before it scores?</p><div class="bzbtns">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Stay</button></div>`;
+  p.innerHTML=`<h3 class="bzh">The capital</h3><p class="bzl">${G.cur.coq[0].q==='market'?'A granary scores this field. Send a farmer from the market first?':'Send a follower to the finished town (road, priory) before it scores?'}</p><div class="bzbtns">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Stay</button></div>`;
   p.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>performMove({act:'capout',k:b.dataset.k},s));
   p.querySelector('[data-no]').onclick=()=>performMove({act:'capstay'},s);
   const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;panelAt(p,hr)}

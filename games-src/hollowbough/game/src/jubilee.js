@@ -95,7 +95,7 @@ function ribbon(o) { if (gs().x.spider && gs().np < 2) return duel(o); const who
 
 HB.BOX.jubilee = {
   did: 'uses the market', ribbon,
-  hand: s => HB.HAND + ({ crest: 2, night: 1, murmur: 3, wings: 4 }[pow(s)] || 0),
+  hand: s => (gs().np > 4 ? 7 : HB.HAND) + ({ crest: 2, night: 1, murmur: 3, wings: 4 }[pow(s)] || 0),
   // what 1 good of a building's price may be paid with: k of res r
   subs: (s, c) => c.kind !== 'construction' ? null : ({ prickle: { r: 'berry', k: 2 }, bushy: { r: 'twig', k: 2 }, slider: { r: 'resin', k: 1 } })[pow(s)] || null,
   setup() {

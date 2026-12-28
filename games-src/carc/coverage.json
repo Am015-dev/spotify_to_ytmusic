@@ -1041,10 +1041,10 @@
      "rule": "With x2",
      "change": "No extra for a basilica or tavern; the capital's city counts for the crown",
      "kind": "combination",
-     "state": "part",
-     "test": "x7-test.js",
+     "state": "in",
+     "test": "x7-test.js, combo-test.js",
      "source": "BOOK",
-     "note": "no extra for basilica or tavern: in; the capital is not built yet"
+     "note": "the capital is one closed town for the crown at the end, never the largest"
     },
     {
      "rule": "With x17",
@@ -1151,6 +1151,14 @@
      "source": "BOOK"
     },
     {
+     "rule": "With x11",
+     "change": "Market figures may join a field just before a granary is paid, unless the overseer is there; the capital counts as a town for the granary",
+     "kind": "combination",
+     "state": "in",
+     "test": "combo-test.js",
+     "source": "BOOK"
+    },
+    {
      "rule": "With x7",
      "change": "Wyrm, sprite and portal cannot go in",
      "kind": "combination",
@@ -1171,7 +1179,7 @@
      "change": "No captures inside the city",
      "kind": "combination",
      "state": "in",
-     "test": "x5-test.js",
+     "test": "combo-test.js",
      "source": "BOOK"
     },
     {
@@ -1559,10 +1567,10 @@
      "rule": "With x2/x11/abbot",
      "change": "Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces",
      "kind": "combination",
-     "state": "part",
-     "test": "x9-test.js, x11-test.js",
+     "state": "in",
+     "test": "x9-test.js, x11-test.js, combo-test.js",
      "source": "BOOK",
-     "note": "all in except the capital (x5)"
+     "note": "nobody inside the capital can be taken"
     },
     {
      "rule": "With x41",
@@ -2453,10 +2461,10 @@
      "rule": "With x5/x15",
      "change": "Figures may leave the capital's city or a crown space; prisoners not",
      "kind": "combination",
-     "state": "part",
-     "test": "small-test.js",
+     "state": "in",
+     "test": "combo-test.js, small-test.js",
      "source": "BOOK",
-     "note": "prisoners and keeps are safe; the capital (x5) and the wheel (x15) are not in"
+     "note": "not out of the quarter where the overseer stands; the newest printing says there are no official rules for combinations"
     }
    ]
   },
@@ -2596,7 +2604,7 @@
    "id": "x25",
    "name": "Royal messengers",
    "year": 2012,
-   "switch": "off: not finished yet",
+   "switch": "off by default (it asks at every scoring)",
    "offered": true,
    "items": [
     {
@@ -2627,18 +2635,19 @@
      "rule": "Score track",
      "change": "Each scoring moves your normal OR your messenger marker; both are added before final scoring",
      "kind": "replaces",
-     "state": "part",
-     "test": "small5-test.js",
+     "state": "in",
+     "test": "combo-test.js, small5-test.js",
      "source": "BOOK",
-     "note": "the game picks the marker for you: the one that brings a message, else the lower one"
+     "note": "a person chooses for every gain, also on the turn of a rival; computer rivals choose for themselves"
     },
     {
      "rule": "Scoring",
      "change": "Ending alone on 0 or a multiple of 5 draws a message: do it or take 2; card goes to the bottom",
      "kind": "adds",
      "state": "in",
-     "test": "small5-test.js",
-     "source": "BOOK"
+     "test": "combo-test.js, small5-test.js",
+     "source": "BOOK",
+     "note": "alone: no marker of another seat on that space (later printing); one message for all features of a turn"
     },
     {
      "rule": "Message 1",
@@ -2701,8 +2710,9 @@
      "change": "Score one of your features as at game end for you alone and take the follower back (may decline points)",
      "kind": "adds",
      "state": "in",
-     "test": "small5-test.js",
-     "source": "BOOK"
+     "test": "combo-test.js, small5-test.js",
+     "source": "BOOK",
+     "note": "no majority needed (later printing; the first one asked for it); the points are always taken, they cannot be declined"
     },
     {
      "rule": "With x2",
@@ -4108,15 +4118,6 @@
      "source": "BOOK"
     },
     {
-     "rule": "Village variants",
-     "change": "Optional ways to play",
-     "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "optional in the rule sheet"
-    },
-    {
      "rule": "Ferry line",
      "change": "Joins two squares over the sea, counts as one tile of the road, its banners pay",
      "kind": "adds",
@@ -4173,21 +4174,13 @@
      "source": "BOOK"
     },
     {
-     "rule": "Sixth and seventh sheet as one map",
-     "change": "Both sheets side by side with 220 to 240 tiles",
-     "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "each sheet is playable alone"
-    },
-    {
      "rule": "Village rules",
      "change": "One of three: one more tile at once; 2 points; a finished road 2 for each open village beside it",
      "kind": "adds",
      "state": "in",
      "test": "promo-test.js",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "optional, chosen under the map on the Extras page, off by default"
     },
     {
      "rule": "Sheets six and seven together",
