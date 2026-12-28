@@ -4,15 +4,16 @@ import numpy as np, post; from PIL import Image, ImageEnhance, ImageFilter
 from shelf import VIEW, screen, ground
 src, art = sys.argv[1:3]; os.makedirs(art, exist_ok=True); T = [int(255 * (i / 255) ** .86 + .5) for i in range(256)]; T4 = T * 3 + list(range(256)); have = lambda n: os.path.exists(f'{src}/{n}')
 def save(im, n, q, **k): im.save(f'{art}/{n}', quality=q, method=6, **k)
-HAZE = .32
+HAZE = .32; TP = [int(255 * (i / 255) ** 1.0 + .5) for i in range(256)] * 3 + list(range(256))   # pieces stay a little deeper than the room
 def png(n):   # the film curve takes colour out of small bright things: a little of it back
-    im = Image.open(f'{src}/{n}.png').convert('RGBA').point(T4); a = im.getchannel('A'); im = ImageEnhance.Color(im.convert('RGB')).enhance(1.18); im.putalpha(a); return im
+    im = Image.open(f'{src}/{n}.png').convert('RGBA').point(TP); a = im.getchannel('A'); im = ImageEnhance.Color(im.convert('RGB')).enhance(1.25); im.putalpha(a); return im
 for which, name in (('tall', 'phone'), ('wide', 'laptop')):
     if not have(f'set-{which}.exr') or 'pieces' in sys.argv: continue
     a = post.load(f'{src}/set-{which}.exr'); h, w = a.shape[:2]; hz = post.load(f'{src}/haze-{which}.exr') if have(f'haze-{which}.exr') else np.zeros((8, 8, 4), np.float32); a[..., :3] = (a[..., :3] + post.glowmap(a, hz * HAZE)) * post.vig(w, h); a[..., 3] = 1; post.curve(a, f'{src}/set-{which}.png'); save(Image.open(f'{src}/set-{which}.png').convert('RGB'), f'{name}-set.webp', 94)
 def light(n):   # light only, on black: the page adds it
     a = post.load(f'{src}/{n}.exr'); a[..., :3] += .5 * post.blur(np.clip(a[..., :3], 0, 6) * (a[..., :3].max(2, keepdims=True) > .9), 9); a[..., 3] = 1; post.curve(a, f'{src}/{n}.png'); b = np.asarray(Image.open(f'{src}/{n}.png').convert('RGB'), float); return Image.fromarray(np.clip((b - 5) * 1.02, 0, 255).astype(np.uint8))
-if have('front.exr'): save(light('front'), 'glass.webp', 84)
+if have('front.exr'):   # reflections live at the rim and at the top; the middle stays clear for the pieces
+    im = light('front'); w, h = im.size; y, x = np.mgrid[0:h, 0:w]; u = x / w * 6.2 - 3.1; v = 3.1 - y / h * 5.3; q = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1)); r = np.hypot(u, v) / 3; m = np.maximum(q((r - .80) / .14), q((v - 1.1) / .7)); save(Image.fromarray((np.asarray(im) * m[..., None]).astype(np.uint8)), 'glass.webp', 88)
 info = {}; [info.update(json.load(open(f))) for f in glob.glob(f'{src}/toys*.json') + [f'{src}/rivals.json', f'{src}/digits.json'] if os.path.exists(f)]; pics = {}; out = {}; info.pop('_foot', 0); foot = [float(q) for q in screen(0, ground(0, .1), .1)]
 def shadow(n):
     w, o = [np.asarray(Image.open(f'{src}/{n}.{k}.png').convert('RGB').point(T * 3).filter(ImageFilter.GaussianBlur(.8)), float).mean(2) + 6 for k in ('with', 'without')]; s = np.clip(1 - w / o - .03, 0, .9); h, v = s.shape; x = np.arange(v)[None] + 0 * s; y = np.arange(h)[:, None] + 0 * s; s = s * np.clip(np.minimum.reduce([x, v - 1 - x, y, h - 1 - y]) / 5, 0, 1); return Image.fromarray((np.dstack([0 * s + 14, 0 * s + 8, 0 * s + 26, s * 255]) + .5).astype(np.uint8))
