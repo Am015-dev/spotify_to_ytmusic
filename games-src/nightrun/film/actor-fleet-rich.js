@@ -1,9 +1,8 @@
 /* Nightrun film look: richer models for the enemies whose first model was plainer than the owner's picture. Loaded after actor-models-fleet.js and actor-fleet-rich-data.js, before actor-fleet.js.
    The plates, seams and lamps are the owner's own: actor-fleet-test/rich-trace.py reads the areas between the ink lines of his picture (MODELS.TRACE); here they become plates with cut edges that
-   lie in layers on a dark stepped body with real depth, plus round parts by hand (barrels, engines, guns). MODELS.PLAIN[type] = still plainer than the picture: the game keeps the owner's sprite. */
+   lie in layers on a dark stepped body with real depth, plus round parts by hand (barrels, engines, guns). rich: 1 = at least as good as the picture; without it parts/render/film.js keeps the owner's sprite. */
 (function (MODELS, ACTORS) { 'use strict';
   var M = MODELS.M, X = MODELS.X, T = MODELS.TYPES, K0 = MODELS.KINDS, S = 1 / 210, A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-  MODELS.PLAIN = {}; ['gwalker', 'gtank', 'gturret', 'fk-crawler', 'minelayer', 'efdrone', 'fk-bait', 'ebomber', 'bomber', 'ecarrier', 'carrier', 'shielder', 'healer'].forEach(function (k) { MODELS.PLAIN[k] = 1; });
   var HOLD = { 'fk-bait': 1, bomber: 1, efdrone: 1 };   // after three rounds still not as good as his picture when large: his sprite stays, the model is here for the next try
   var PAINTS = ['METAL', 'NOZZLE', 'STEEL', 'P1', 'P2', 'P3', 'SLATE', 'HULL', 'CARGO', 'ORANGE'], LAMPS = ['G1', 'G2', 'G3', 'CRIM', 'AMBER'];   // METAL and NOZZLE wear rust and rain in the shader
   var at = function (s, i) { return A.indexOf(s[i]); }, two = function (s, i) { return at(s, i) * 64 + at(s, i + 1); };
@@ -42,44 +41,41 @@
   var colours = function (name, gain, tint, o) { var R = MODELS.TRACE[name], pal = {}, paint = function (c, g) { var y = c[0] * .25 + c[1] * .6 + c[2] * .15, l = gain * g * Math.pow(y, .84) / y; return c.map(function (v, k) { return Math.max(.004, y + (v - y) * 1.35) * l * tint[k]; }).concat(.25, 0); };
     R.pal.forEach(function (c, i) { pal[PAINTS[i]] = paint(c, 1); }); pal.DARK = paint(R.pal[0], .6);
     R.lit.forEach(function (c, i) { var m = Math.max(c[0], c[1], c[2]), l = c.map(function (v) { return Math.pow(v / m, 1.6) * 1.75; }); if (l[0] > .75 && l[2] > .6 && l[1] < l[2] * .75) l = [.95, .2, 2]; pal[LAMPS[i]] = l; }); return Object.assign(pal, o); };
-  var use = function (type, m, f, t) { K0['rich-' + type] = f; MODELS.OLD = MODELS.OLD || {}; MODELS.OLD[type] = T[type]; T[type] = Object.assign({}, T[type], { m: 'rich-' + type }, t); if (!HOLD[type]) delete MODELS.PLAIN[type]; };
+  var use = function (type, m, f, t) { K0['rich-' + type] = f; MODELS.OLD = MODELS.OLD || {}; MODELS.OLD[type] = T[type]; T[type] = Object.assign({}, T[type], { m: 'rich-' + type, rich: HOLD[type] ? 0 : 1 }, t); };
   var px = function (x, y, z, h) { return [(780 - x) * S, (h / 2 - y) * S, (z || 0) * S]; };
 
   // the gaps between plates hold back light, but they never go black: his picture shows machinery in them
-  var fleet = MODELS.fleet, ready = {}, turn = 0, key = function (k, q) { return k + q + !!MODELS.far; }, make = function (k, q) { var m = fleet(k, q), v = m.v; for (var i = 8; i < v.length; i += 9) v[i] = .4 + .6 * v[i]; return m; };
-  MODELS.fleet = function (k, q) { if (k.indexOf('rich-')) return fleet(k, q); var i = key(k, q), m = ready[i] || make(k, q); delete ready[i]; return m; };
-  // built one by one while the page is idle, so that no enemy costs a stutter when it first comes in
-  var ahead = function (q) { var my = ++turn, ks = Object.keys(T).filter(function (k) { return !T[k].m.indexOf('rich-') && !MODELS.PLAIN[k]; }); ready = {}; (function next() { requestIdleCallback(function () { if (my !== turn || !ks.length) return; var k = T[ks.shift()].m; if (!ready[key(k, q)]) ready[key(k, q)] = make(k, q); next(); }, { timeout: 4000 }); })(); };
+  var fleet = MODELS.fleet; MODELS.fleet = function (k, q) { var m = fleet(k, q), v = m.v; if (!k.indexOf('rich-')) for (var i = 8; i < v.length; i += 9) v[i] = .4 + .6 * v[i]; return m; };
 
   // 1 walker: near leg, far leg, trunk, arm gun and shoulder box are five bodies at their own depth
   use('gwalker', 'gwalker', function (K) { relief(K, 'gwalker', { z: [0, -95, 95, 70, 20], part: function (x, y, l) { return l === 0 ? (y > 640 ? 5 : x < 900 ? 0 : 6) : l === 1 ? (y > 1080 ? 7 : 1) : l === 2 ? (y > 1080 ? 8 : 2) : l; } });
-    return { flames: [], lamps: [px(806, 570, 140, 1560).concat([.8, .3, 1.7, .5])], own: [px(806, 570, 260, 1560).concat([.5, .2, 1.2]), px(1130, 380, 260, 1560).concat([.1, .4, .45])] }; }, { baseP: 1.2, base: -.12, pal: colours('gwalker', 1.2, [.9, 1.12, .95]) });
+    return { flames: [], lamps: [px(806, 570, 140, 1560).concat([.8, .3, 1.7, .5])], own: [px(806, 570, 260, 1560).concat([.5, .2, 1.2]), px(1130, 380, 260, 1560).concat([.1, .4, .45])] }; }, { baseP: 1.2, base: -.12, pal: colours('gwalker', 2.1, [.9, 1.12, .95]) });
   // 2 to 13: ships and domes, both sides alike. fl = where the flames leave [x, y, radius] and lp = lamps with a halo [x, y, z, colour], in pixels of the traced picture (1560 wide)
   var grid = function (h, w) { return function (x, y) { return Math.min(4, x / (w || 300) | 0) * 2 + (y > h / 2 ? 1 : 0); }; };
   var ship = function (type, name, o, t) { var h = MODELS.TRACE[name].h; use(type, name, function (K) { relief(K, name, { sym: 1, z: o.z, part: o.part || grid(h) }); if (o.more) o.more(K, h);
       return { flames: (o.fl || []).map(function (f) { return px(f[0], f[1], f[3] || 0, h).concat([f[2] || .2, o.fl.len || 1]); }), fcol: o.fcol, move: o.move, lamps: (o.lp || []).map(function (l) { return px(l[0], l[1], -l[2], h).concat(l[3], l[4] || .5); }), own: (o.own || []).map(function (l) { return px(l[0], l[1], -l[2], h).concat(l[3]); }) }; },
-    Object.assign({ base: -.12, baseP: 1.2, pal: colours(name, (o.gain || .85) * 1.25, o.tint || [.95, 1.05, .97], o.pal) }, t)); };
+    Object.assign({ base: -.12, baseP: 1.2, pal: colours(name, (o.gain || .85) * 1.8, o.tint || [.95, 1.05, .97], o.pal) }, t)); };
   var disc = function (K, h, x, y, z, f) { [1, -1].forEach(function (s) { X.put(K, X.disc(px(x, y, z * s, h), s), f); }); };
   var teal = [.9, 1.12, .95], violet = [.8, .3, 1.8], cyan = [.1, .75, .95], amber = [1.6, .7, .12];
 
-  ship('gtank', 'gtank', { tint: teal, fl: [[1415, 180, .2], [1415, 340, .2]], fcol: [.7, .45, 1.9], own: [[1480, 260, 0, [.5, .3, 1.4]], [800, 300, 300, [.3, .12, .9]]] }, {});
-  ship('gturret', 'gturret', { tint: teal, part: function (x, y) { return y > 390 ? (x < 800 ? 0 : x < 1100 ? 1 : 2) : x < 400 ? 3 : x < 700 ? 4 : x < 1000 ? 5 : 6; },
+  ship('gtank', 'gtank', { gain: 1.05, tint: teal, fl: [[1415, 180, .2], [1415, 340, .2]], fcol: [.7, .45, 1.9], own: [[1480, 260, 0, [.5, .3, 1.4]], [800, 300, 300, [.3, .12, .9]]] }, {});
+  ship('gturret', 'gturret', { gain: 1, tint: teal, part: function (x, y) { return y > 390 ? (x < 800 ? 0 : x < 1100 ? 1 : 2) : x < 400 ? 3 : x < 700 ? 4 : x < 1000 ? 5 : 6; },
     more: function (K, h) { disc(K, h, 1040, 263, 98, function () { X.ring(K.set(M.P2, 5), [0, .08, 0], 1, .3, .37, .16, 14); X.ring(K.set(M.NOZZLE, 5), [0, .1, 0], 1, .18, .27, .16, 14); X.cyl(K.set(M.DARK, 5), [0, .08, 0], 1, .1, .18, .18, 12); K.set(M.NOZZLE, 5).box([0, .14, 0], [.26, .05, .05], .01); }); },
     lp: [[870, 128, 100, [1.4, .3, .8], .35]], own: [[950, 500, 330, [.1, .5, .7]], [1050, 250, 330, [.4, .22, .1]]] }, {});
   ship('fk-crawler', 'crawler', { tint: [.95, 1.08, .8], gain: .95, z: [0, 95, 95, 95], part: function (x, y, l) { return l ? (l === 2 ? 3 : 2) : x < 330 ? 1 : x < 780 ? 0 : 4; }, fl: [[1245, 262, .13], [1250, 352, .1]], fcol: [.2, 1.6, .9],
     move: { 2: { m: 'swing', at: px(780, 440, 0, 681), ax: [0, 0, 1], r: 8, a: .1 }, 3: { m: 'swing', at: px(780, 440, 0, 681), ax: [0, 0, 1], r: 8, a: .1, p: Math.PI } }, lp: [[125, 412, 110, [.3, 1.7, .5], .4], [80, 350, 110, [1.8, .15, .1], .35], [1020, 330, 150, [.2, 1.5, 1.2], .5]], own: [[1020, 330, 330, [.1, .8, .6]], [100, 380, 260, [.7, .35, .15]], [830, 420, 340, [.1, .6, .5]]] }, {});
-  ship('minelayer', 'minelayer', { gain: 1, tint: [1, 1.03, .7], fl: [[1392, 148, .2], [1392, 345, .2]], fcol: [.7, .8, 1.6], lp: [[380, 170, 110, [.2, 1.2, 1.3], .35], [105, 215, 60, [1.8, .7, .1], .35]], own: [[1450, 250, 0, [.4, .6, 1.2]], [1330, 250, 220, [.6, .25, .08]], [420, 160, 260, [.4, .2, .08]]] }, {});
+  ship('minelayer', 'minelayer', { gain: .85, tint: [1, 1.03, .7], fl: [[1392, 148, .2], [1392, 345, .2]], fcol: [.7, .8, 1.6], lp: [[380, 170, 110, [.2, 1.2, 1.3], .35], [105, 215, 60, [1.8, .7, .1], .35]], own: [[1450, 250, 0, [.4, .6, 1.2]], [1330, 250, 220, [.6, .25, .08]], [420, 160, 260, [.4, .2, .08]]] }, {});
   ship('efdrone', 'efdrone', { gain: .85, tint: [1, 1, 1], fl: [[1300, 400, .16], [1300, 490, .16]], fcol: [.3, 1.2, 1.7], lp: [[890, 160, 150, [.1, .7, 1.1], .8]], own: [[890, 150, 300, [.06, .5, .8]], [890, 400, 300, [.08, .5, .7]], [1400, 440, 0, [.2, .8, 1.1]]] }, {});
   ship('fk-bait', 'bait', { gain: .55, tint: [.72, .3, .36], fl: [[1145, 270, .18], [1145, 535, .18]], fcol: [.8, .4, 1.9], pal: { G1: [.55, .2, 1.9], G2: [.42, .14, 1.7], G3: [.7, .3, 2], CRIM: [.36, .12, 1.4], AMBER: [.6, .24, 1.9] }, lp: [[710, 400, 200, [.5, .2, 1.6], 1], [475, 215, 170, [.5, .2, 1.6], .5]], own: [[710, 400, 380, [.5, .2, 1.5]], [40, 400, 0, [.4, .16, 1.3]], [560, 780, 100, [.4, .16, 1.3]]] }, {});
-  ship('ebomber', 'ebomber', { gain: .75, tint: [.95, 1.12, .82], fl: [[1290, 75, .2], [1290, 175, .2, 60], [1290, 345, .2, 60], [1290, 455, .2]], fcol: [.25, 1.1, 1.9], own: [[1400, 260, 0, [.3, .9, 1.7]], [760, 380, 300, [.08, .5, .6]], [300, 250, 260, [.3, .15, .7]]] }, {});
+  ship('ebomber', 'ebomber', { gain: .9, tint: [.95, 1.12, .82], fl: [[1290, 75, .2], [1290, 175, .2, 60], [1290, 345, .2, 60], [1290, 455, .2]], fcol: [.25, 1.1, 1.9], own: [[1400, 260, 0, [.3, .9, 1.7]], [760, 380, 300, [.08, .5, .6]], [300, 250, 260, [.3, .15, .7]]] }, {});
   ship('bomber', 'bomber', { gain: .9, tint: [1, 1, .95], fl: [[1420, 175, .17], [1390, 330, .17]], fcol: [1.8, .75, .12], lp: [[680, 385, 120, amber, .45]], own: [[680, 385, 300, [.7, .35, .06]], [1500, 260, 0, [1.2, .5, .1]], [840, 110, 240, [.5, .25, .05]]] }, {});
-  var car = { gain: .78, tint: [.98, 1.08, .88], fl: [[1475, 270, .19], [1475, 435, .19]], fcol: [.8, .4, 1.9], lp: [[1040, 370, 120, cyan, .5]], own: [[930, 380, 300, [.08, .75, .75]], [1560, 350, 0, [.6, .3, 1.5]], [300, 320, 260, [.2, .15, .5]]] };
+  var car = { gain: .95, tint: [.98, 1.08, .88], fl: [[1475, 270, .19], [1475, 435, .19]], fcol: [.8, .4, 1.9], lp: [[1040, 370, 120, cyan, .5]], own: [[930, 380, 300, [.08, .75, .75]], [1560, 350, 0, [.6, .3, 1.5]], [300, 320, 260, [.2, .15, .5]]] };
   ship('ecarrier', 'carrier', car, {});
   ship('carrier', 'carrier', Object.assign({}, car, { tint: [1.5, .82, .95], lp: [[1040, 370, 120, amber, .5]], own: [[930, 380, 300, [.9, .45, .1]], car.own[1], car.own[2]] }), {});
-  ship('shielder', 'shielder', { gain: .85, tint: [.8, 1.05, .95], fl: [[1262, 145, .3], [1245, 435, .3]], fcol: [1.8, .75, .12], own: [[1400, 290, 0, [1.4, .65, .12]], [940, 300, 280, [.7, .35, .06]], [350, 310, 280, [.3, .12, .8]]] }, {});
-  ship('healer', 'healer', { gain: .8, tint: [.88, 1.06, .92], fl: [[1412, 180, .17], [1412, 385, .17]], fcol: [.3, 1, 1.9], more: function (K, h) { disc(K, h, 774, 288, 112, function () { K.set(M.WHITE, 4).box([0, 0, 0], [.82, .09, .27], .03); K.box([0, 0, 0], [.27, .09, .82], .03); }); }, own: [[1500, 285, 0, [.25, .8, 1.5]], [774, 288, 330, [.25, .5, .4]], [130, 300, 200, [.2, .4, .35]]] }, {});
+  ship('shielder', 'shielder', { gain: .95, tint: [.8, 1.05, .95], fl: [[1262, 145, .3], [1245, 435, .3]], fcol: [1.8, .75, .12], own: [[1400, 290, 0, [1.4, .65, .12]], [940, 300, 280, [.7, .35, .06]], [350, 310, 280, [.3, .12, .8]]] }, {});
+  ship('healer', 'healer', { gain: .7, tint: [.88, 1.06, .92], fl: [[1412, 180, .17], [1412, 385, .17]], fcol: [.3, 1, 1.9], more: function (K, h) { disc(K, h, 774, 288, 112, function () { K.set(M.WHITE, 4).box([0, 0, 0], [.82, .09, .27], .03); K.box([0, 0, 0], [.27, .09, .82], .03); }); }, own: [[1500, 285, 0, [.25, .8, 1.5]], [774, 288, 330, [.25, .5, .4]], [130, 300, 200, [.2, .4, .35]]] }, {});
 
   // the phone gets the far version: small plates and paint are left out (they would be under a pixel)
-  if (ACTORS) { var mk = ACTORS.make; ACTORS.make = function (gl, o) { MODELS.far = !!o.portrait; if (typeof requestIdleCallback === 'function') ahead(o.quality > 1 ? 2 : 1); return mk(gl, o); }; }
+  if (ACTORS) { var mk = ACTORS.make; ACTORS.make = function (gl, o) { MODELS.far = !!o.portrait; return mk(gl, o); }; }
   if (typeof module !== 'undefined') module.exports = MODELS;
 })(typeof document === 'undefined' ? (require('./actor-models-fleet.js'), global.MODELS = require('./actor-models.js'), require('./actor-fleet-rich-data.js'), MODELS) : MODELS, typeof ACTORS === 'undefined' ? null : ACTORS);

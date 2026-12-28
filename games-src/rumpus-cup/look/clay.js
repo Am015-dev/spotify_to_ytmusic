@@ -142,8 +142,8 @@ reflectedLight.directDiffuse += inside*cone*.10*spotLights[0].color*pow(material
         for (var j = 0; j < m; j++) { var b = j / m * 6.2832, f = t < .4 ? 0 : Math.pow((t - .4) / .6, 1.4), q = k * (1 + f * .17 * Math.cos(b * w)); P.push(x + Math.cos(b) * q, y + f * .07 * Math.sin(b * w + 1), z + Math.sin(b) * q); if (i < n) { var j1 = (j + 1) % m; I.push(i * m + j, i * m + j1, (i + 1) * m + j, i * m + j1, (i + 1) * m + j1, (i + 1) * m + j); } } }
       return this.add(P, I, col, .045);
     },
-    mesh: function (mat) {
-      var g = new T.BufferGeometry(), O = nooks(this), i; for (i = 0; i < O.length; i++) { var o = Math.min(1, O[i] * 1.5), c = this.c; c[i * 3] *= 1 - .62 * o; c[i * 3 + 1] *= 1 - .74 * o; c[i * 3 + 2] *= 1 - .7 * o; }
+    mesh: function (mat, open) {   // open: nothing stands close on it (the water), so nobody looks for nooks
+      var g = new T.BufferGeometry(), O = open ? [] : nooks(this), i; for (i = 0; i < O.length; i++) { var o = Math.min(1, O[i] * 1.5), c = this.c; c[i * 3] *= 1 - .62 * o; c[i * 3 + 1] *= 1 - .74 * o; c[i * 3 + 2] *= 1 - .7 * o; }
       [['position', this.p, 3], ['normal', this.n, 3], ['color', this.c, 3], ['row', this.r, 1], ['seed', this.s, 1]].forEach(function (a) { g.setAttribute(a[0], new T.Float32BufferAttribute(a[1], a[2])); }); g.setIndex(this.ix);
       var m = new T.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m;
     }
