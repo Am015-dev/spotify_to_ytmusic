@@ -30,7 +30,7 @@ C5.coins = function (C, id, to, n) { var h = C.team[id]; if (!h || h.gold < n ||
 C5.fee = function (C, id) { var h = C.team[id], to = h.lvl + 1; return to > C5.TOP || to === 3 && C5.stage(C) < 1 ? 0 : 1000 * to; };   // 0 = not here, or not at all
 C5.choices = function (C, id, base) { var h = C.team[id], pool = function (u) { return E.pool(id).filter(function (c) { return E.kind(c) === u && base.indexOf(c) < 0 && h.add.indexOf(c) < 0; }); }; return h.lvl === 1 ? [pool('day')] : [pool('help'), pool('master')]; };   // the lists to choose one card from each
 C5.level = function (C, id, cards) { var h = C.team[id], p = C5.fee(C, id); if (!p || h.gold < p) return false; h.gold -= p; h.lvl++; h.add = h.add.concat(cards || []); return true; };
-C5.cost = function (C, w) { for (var s = 0, st = C5.stage(C), L = []; s <= st; s++) L = L.concat(C.shelf[s][w] || []); return L.length ? Math.min.apply(null, L) : undefined; };
+C5.cost = function (C, w) { for (var s = 0, st = C5.stage(C), L = []; s <= st; s++) L = L.concat((C.shelf[s] || {})[w] || []); return L.length ? Math.min.apply(null, L) : undefined; };
 C5.owns = function (h) { return KIN5.reduce(function (a, w) { return a + (h.tok[w] || 0); }, 0); };   // never more tokens than the level
 C5.full = function (h) { return C5.owns(h) >= h.lvl; }; C5.token = function (C, id, w) { var h = C.team[id], p = C5.cost(C, w), s, i; if (!h || p === undefined || h.gold < p || C5.full(h)) return false; for (s = 0; s < 3; s++) if (C.shelf[s][w] && (i = C.shelf[s][w].indexOf(p)) >= 0) { C.shelf[s][w].splice(i, 1); break; } h.gold -= p; h.tok[w] = (h.tok[w] || 0) + 1; return true; };
 return C5; }; E.Z.camp = E.Z.story(D.F, 'f');

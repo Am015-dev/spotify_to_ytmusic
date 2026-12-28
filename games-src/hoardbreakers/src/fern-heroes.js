@@ -28,7 +28,7 @@ var P = {
   'dr-cat-form': { nm: 'Striped and Fast', use: 'day', start: 1, shape: 'cat', txt: 'At the beginning of your move you are a great cat: armour 12, 2 hit points, speed 7, +6, 1 damage. After 4 spaces in a straight line 1 more, and a poor eye for it. At 0 you are yourself again, and lose 1.' },
   'dr-croc-form': { nm: 'A Log with Eyes', use: 'day', start: 1, shape: 'croc', txt: 'At the beginning of your move you are a crocodile: armour 12, 3 hit points, speed 4, +4, 2 damage, miss 1. What you hit cannot walk any more. At 0 you are yourself again, and lose 2.' },
   'dr-long-legs': { nm: 'Garden Boots', use: 'help', when: 'always', stays: 1, txt: 'Stays up: you walk 1 space more under the open sky.' },
-  'dr-bark-hide': { nm: 'Bark', use: 'help', when: 'always', stays: 1, txt: '+1 armour. A monster strikes at you with 18 or more on the die: turn it over.' },
+  'dr-bark-hide': { nm: 'Bark', use: 'help', when: 'always', txt: '+1 armour. A monster strikes at you with 18 or more on the die: turn it over.' },
   'dr-berries': { nm: 'Gooseberries', use: 'help', when: 'hero', berry: 1, txt: 'Every hero on your tile heals 1.' },
   'pa-oath-blade': { nm: 'The Boat Hook', use: 'will', rg: 'adj', atk: 9, dmg: 1, dead: 1, txt: 'A monster next to you. 1 more damage to the dead.' },
   'pa-twin-cuts': { nm: 'Port and Starboard', use: 'will', duo2: 1, rg: 'adj', atk: 4, dmg: 1, txt: 'A monster next to you, then again one next to you, the same one or another.' },
