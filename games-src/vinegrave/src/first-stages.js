@@ -1,7 +1,7 @@
 // ===================== the first game as 5 named stages, one per round: bar line, opening card, "I know this", one-time lines =====================
 /* In G.fg (saved with the game): op = the last round whose opening card was closed, skip = rounds the player knows, said = one-time lines and the turn they were said on. */
 const STG = [null,   // [name, what is new and my goal, pictures]
-  ['Explore', 'Most points after 5 rounds wins. Each turn: one main action, plus free lightning cards. Goal: score your first points.', () => PIC.temple() + PIC.guard('stone-ape') + PIC.idol('idol-sun')],
+  ['Explore', 'Most points after 5 rounds wins. Each turn: explore, fight, climb or buy. Lightning cards are free. Goal: score points.', () => PIC.temple() + PIC.guard('stone-ape') + PIC.idol('idol-sun')],
   ['Helpers', 'New: your notebook follows the magnifier up and hires helpers. Goal: climb a step.', () => PIC.glass(HEX[0]) + PIC.note(HEX[0]) + PIC.help('digger')],
   ['Idol gifts', 'New: touch an idol you found, set it in a shrine, get a gift. Goal: use one.', () => PIC.idol('idol-sun') + PIC.temple()],
   ['Count the points', 'Two rounds left. Goal: pick your points: climb, guardians, idols, or cards with stars.', () => PIC.guard('stone-ape') + PIC.temple() + PIC.idol('idol-sun')],
