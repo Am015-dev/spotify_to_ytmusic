@@ -266,5 +266,6 @@ const THING={
  shard(H){H.box([0,0,0],[1,0,0],[0,1,0],[.09,.05,.02],WOOD,0,.01);},shardr(H){H.box([0,0,0],[1,0,0],[0,1,0],[.10,.07,.008],RED,0,.003);}};
 const MEM={};
 const shell=k=>k==='shound'?hound(1):human(T[k],1);
-window.STREETCAST={take:(k,v)=>MEM[k]=MEM[k]||Object.assign({v,n:v.length/16},shell(k)),has:k=>!!MEM[k],N,ONE,HR,KINDS:[...Object.keys(T),'shound'],build(k){if(MEM[k])return MEM[k];if(THING[k]){const o=[];THING[k](hard(o));return MEM[k]={v:new Float32Array(o),n:o.length/16};}return MEM[k]=k==='shound'?hound():human(T[k]);},pose,poses:PO,tall:k=>k==='shound'?1.15:1.80};
+window.STREETCAST={take:(k,v)=>window.STREETBODY&&STREETBODY[k]?0:MEM[k]=MEM[k]||Object.assign({v,n:v.length/16},shell(k)),has:k=>!!MEM[k],N,ONE,HR,KINDS:[...Object.keys(T),'shound'],build(k){if(MEM[k])return MEM[k];const SB=window.STREETBODY&&STREETBODY[k];if(typeof SB==='function')return MEM[k]=SB({rigOf,hard,T});if(SB){const g=[],h=shell(k),R=h.rig;if(R)weapon(hard(g),T[k],add(R.W,R.a,.06),R.a,[1,0,0],R);const v=STREETFIGS.mesh(SB,g);return MEM[k]=Object.assign(h,{v,n:v.length/16,body:SB});}   // bodies from his own sheets (street-body-*.js)
+ if(THING[k]){const o=[];THING[k](hard(o));return MEM[k]={v:new Float32Array(o),n:o.length/16};}return MEM[k]=k==='shound'?hound():human(T[k]);},pose,poses:PO,tall:k=>k==='shound'?1.15:1.80};
 };STREETCAST_SRC(window);

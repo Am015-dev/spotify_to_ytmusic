@@ -92,7 +92,7 @@ float fcKeep=1.,fcCoat=0.; if(vFH.w!=0.){ float S=abs(vFH.w); vec3 fo=normalize(
     vec3 V=normalize(vViewPosition),R=(vec4(reflect(-V,normal),0.)*viewMatrix).xyz; vec2 w=cameraPosition.xz*.06; float az=atan(R.x,R.z),F=.05+.95*pow(1.-max(dot(V,normal),0.),5.);
     float line=.10+.07*sin(az*5.+w.x)+.05*sin(az*13.-w.y),sky=smoothstep(line-.015,line+.03,R.y),c=sin(R.x*6.+R.y*5.+w.x*1.4)*sin(R.z*5.-R.y*3.-w.y*1.2); c=smoothstep(.25,.75,c);
     float wall=1.-smoothstep(.3,.8,an.y),road=smoothstep(-.75,-.05,R.y),k=sin(R.x*9.+w.x*2.)*sin(R.y*8.+w.y*2.); vec3 gr=mix(vec3(.05),vec3(.62,.59,.54),road*road)+vec3(1.1)*smoothstep(.35,.8,k)*road; /* an upright panel mirrors the road: dark at its foot, lighter towards the horizon */
-    diffuseColor.rgb*=.84*mix(1.,mix(.66,1.10,smoothstep(-1.,1.,vFP.y/max(vFH.y,.05))),wall*step(.001,vFH.x)); totalEmissiveRadiance+=mix(gr*(1.+wall*.6),vec3(.50,.62,.78)+vec3(2.6,2.4,2.1)*c,sky)*(F*.9+.035)*clamp(fcKeep,0.,1.)*(.12+.88*min(uFilm.z,1.)); }
+    diffuseColor.rgb*=.84*mix(1.,mix(.66,1.10,smoothstep(-1.,1.,vFP.y/max(vFH.y,.05))),wall*step(.001,vFH.x)); totalEmissiveRadiance+=mix(gr*.55,vec3(.36,.44,.55)+vec3(2.4,2.2,1.9)*c,sky)*(F*.8+.03)*clamp(fcKeep,0.,1.)*(.12+.88*min(uFilm.z,1.)); }
   ${FILM.pass >= 10 ? 'if(uFK<1.5){ float r=1.-abs(dot(normal,normalize(vViewPosition))); r*=r*r*r*(1.-smoothstep(.35,.8,(vec4(normal,0.)*viewMatrix).y)); totalEmissiveRadiance+=vec3(.55,.76,1.)*r*(.40+.20*vFC.x)*(.15+.85*min(uFilm.z,1.)); }   /* sky along the edges: the car stands off from the road */' : ''} }
 `;
 /* the second skin: rubber and joints have none, clean plastic mirrors a little more */

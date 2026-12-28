@@ -110,7 +110,7 @@ html.bf-wide #bfdial{left:8px;bottom:8px;transform:none;width:max(330px,calc(16.
 html.bf-wide #bfdial .dwin{flex-wrap:wrap}html.bf-wide #bfdial .dwd{height:66px;flex:1 1 200px}html.bf-wide #bfdial .dwin .btn.primary{flex:1 0 100%}html.bf-wide #bfdial .ditem{height:52px}
 #bfdial .ditem.on{background:#ffc86b;color:#10131f;outline:3px solid #fff}
 #bfdial .ditem em{position:absolute;top:-4px;right:-3px;width:18px;height:18px;border-radius:50%;font:800 14px/18px "Exo 2",sans-serif;text-align:center;background:#0c0f20;color:#ffd27a}
-#bfdial .ditem em.rk{background:#a01020;color:#fff}#bfdial .ditem em.rk.om,#bfdial .dkey em.rk.om{width:auto;min-width:0;padding:0 5px;border-radius:7px;right:0}
+#bfdial .ditem em.rk{background:#a01020;color:#fff}#bfdial .ditem em.rk.om,#bfdial .dkey em.rk.om{width:auto;min-width:0;padding:0 5px;border-radius:7px;top:0;right:0}
 #bfdial em.aim{background:#ffb84d}#bfdial em.aim svg{display:block;width:18px;height:18px;fill:none;stroke:#10131f;stroke-width:1.8}
 
 /* the dice tray: docked above the caption, never over the ships */
