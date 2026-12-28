@@ -34,7 +34,7 @@ for g, n in (('hoardbreakers', 'hoardbreakers-new'), ('nebula-aces', 'nebula-new
     subprocess.run(['git', 'checkout', '-q', '--', str(live)], cwd=R, check=True); subprocess.run(['git', 'clean', '-fdq', '--', str(live)], cwd=R, check=True)
 ITEMS = [('nightrun-new/?fps=1', 'Mainhattan Nightrun, new look', 'Play it, Flight and On foot: new cities, streets, ships, enemies and ten bosses.'),
          ('nightrun-new/?fps=1&amp;film=3', 'Nightrun again, new look forced', 'Only if the first link falls back to the classic look: lightest version, stays on.'),
-         ('hoardbreakers-new/?look=film', 'Hoardbreakers, candle light', 'Play it: folded paper figures, torches, a paper die, the villain steps out of the dark.'),
+         ('hoardbreakers-new/?look=film', 'Hoardbreakers, candle light and a calm screen', 'Play it: fewer things on the screen, five cards side by side, brighter monsters.'),
          ('nebula-new/?look=film', 'Nebula Aces, in space', 'Play it: first version. New space, new ships, new flight and shots.'),
          ('overdrive-new/', 'Mainhattan Overdrive, new look', 'Play it: drive the city, race to the podium, open the garage. On a phone the cars are plain.'),
          ('overdrive-new/?cars=1&amp;carcheck=1', 'Overdrive, car test', 'On your phone: tell me what the black box says and if you see your car.'),
