@@ -7,7 +7,7 @@ State (28 Dec): live, v1; oldest news note 2026-10-08 (first day live not known)
 Anti-gravity racing over Frankfurt circuits, with career, arena and daily challenge. The live folder must not be edited. Kind: hover racing.
 
 ## Look
-Neon racer; brick-toy 3D trial. Why: live folder is locked.
+Sunny toy brick city; a new light, races and garage are on the test page. The live folder is locked by the owner.
 
 ## What the owner said
 - 28 Dec: it "can also improve"; "use more workers and update the races and the garage".
