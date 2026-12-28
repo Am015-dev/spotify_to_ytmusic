@@ -1,0 +1,85 @@
+{
+ "what": "Rounds, places and trophies. choose: pile and how many cards you may keep (one of the options). trophies: fans on the back of the four trophies of the round. plans: for 2, 4, 6, 8 decks at the table, one line of seven places per seat; G R P Y = the four rafts, L D = the two banks; same letter = they meet. Seat 0 never moves: the stand-in sits there.",
+ "source": "photo, rule book",
+ "draw": 5,
+ "bench": 6,
+ "lead": 11,
+ "fans": 40,
+ "rounds": [
+  {
+   "choose": [
+    ["A", 2]
+   ],
+   "trophies": [2, 2, 2, 3]
+  },
+  {
+   "choose": [
+    ["A", 2]
+   ],
+   "trophies": [2, 2, 3, 3]
+  },
+  {
+   "choose": [
+    ["A", 2],
+    ["B", 1]
+   ],
+   "trophies": [3, 3, 4, 4]
+  },
+  {
+   "choose": [
+    ["A", 2],
+    ["B", 2]
+   ],
+   "trophies": [5, 5, 6, 6]
+  },
+  {
+   "choose": [
+    ["B", 2]
+   ],
+   "trophies": [6, 6, 6, 7]
+  },
+  {
+   "choose": [
+    ["B", 2],
+    ["C", 1]
+   ],
+   "trophies": [7, 7, 7, 8]
+  },
+  {
+   "choose": [
+    ["C", 2]
+   ],
+   "trophies": [9, 9, 10, 10]
+  }
+ ],
+ "plans": {
+  "2": [
+   ["GL", "GL", "GL", "GL", "GL", "GL", "GL"],
+   ["GD", "GD", "GD", "GD", "GD", "GD", "GD"]
+  ],
+  "4": [
+   ["GL", "GL", "GL", "GL", "GL", "GL", "GL"],
+   ["RL", "RL", "GD", "RD", "RD", "GD", "RL"],
+   ["GD", "RD", "RD", "GD", "RL", "RL", "GD"],
+   ["RD", "GD", "RL", "RL", "GD", "RD", "RD"]
+  ],
+  "6": [
+   ["GL", "GL", "GL", "GL", "GL", "GL", "GL"],
+   ["RD", "GD", "RL", "RL", "RL", "PL", "PL"],
+   ["PD", "PD", "GD", "PL", "PL", "GD", "PD"],
+   ["GD", "PL", "PL", "RD", "GD", "RL", "RL"],
+   ["RL", "RL", "PD", "PD", "RD", "RD", "GD"],
+   ["PL", "RD", "RD", "GD", "PD", "PD", "RD"]
+  ],
+  "8": [
+   ["GL", "GL", "GL", "GL", "GL", "GL", "GL"],
+   ["RL", "RL", "PD", "PD", "RD", "RD", "GD"],
+   ["GD", "PD", "RL", "PL", "PL", "PL", "YD"],
+   ["RD", "YD", "YD", "GD", "YL", "YL", "YL"],
+   ["PL", "PL", "PL", "YD", "YD", "GD", "PL"],
+   ["PD", "RD", "RD", "RD", "GD", "YD", "RD"],
+   ["YL", "YL", "GD", "RL", "RL", "PD", "PD"],
+   ["YD", "GD", "YL", "YL", "PD", "RL", "RL"]
+  ]
+ }
+}

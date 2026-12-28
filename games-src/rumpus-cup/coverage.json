@@ -1,0 +1,248 @@
+{
+ "slug": "rumpus-cup",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2022,
+   "switch": "always",
+   "items": [
+    {
+     "what": "What Play starts: 8 decks (you and 7 rivals), 7 rounds and a final",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Start decks of 6 cards",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Shore set, cards",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "The Kitchen, cards",
+     "published": 40,
+     "ours": 40,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "The Orchestra, cards",
+     "published": 40,
+     "ours": 40,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "The Toy Box, cards",
+     "published": 40,
+     "ours": 40,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "The Attic, cards",
+     "published": 40,
+     "ours": 40,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "The Weather, cards",
+     "published": 40,
+     "ours": 40,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "The Garden, cards",
+     "published": 40,
+     "ours": 40,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Stand-in cards: start 8, spare 8, extra 3",
+     "published": 19,
+     "ours": 19,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Trophies",
+     "published": 28,
+     "ours": 28,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Plans, two-sided cards",
+     "published": 9,
+     "ours": 9,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Rafts",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Bench places per seat",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Fans",
+     "published": 40,
+     "ours": 40,
+     "state": "in",
+     "source": "BOOK",
+     "note": "pieces in the box; in play there is no limit, the book names none"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Five of six sets join the Shore",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: five of six sets, Shore always"
+    },
+    {
+     "rule": "Plans: everybody meets everybody, one side each",
+     "state": "in",
+     "source": "PHOTO",
+     "test": "rules-test.js: plan 2, 4, 6, 8"
+    },
+    {
+     "rule": "Which pile and how many cards in each round",
+     "state": "in",
+     "source": "PHOTO",
+     "test": "rules-test.js: what may be chosen"
+    },
+    {
+     "rule": "Draw 5, keep up to 2 or 1, or none",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: draw 5, keep 2 / you may keep none"
+    },
+    {
+     "rule": "One swap per round from the same pile",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: one swap"
+    },
+    {
+     "rule": "Extra card for a price when chosen",
+     "state": "in",
+     "source": "BOOK, PHOTO",
+     "test": "rules-test.js: card cloud, card chaser"
+    },
+    {
+     "rule": "Throw out any number; start cards leave the game",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: throw out any number"
+    },
+    {
+     "rule": "Empty pile is made new",
+     "state": "ours",
+     "source": "BOOK",
+     "test": "rules-test.js: an empty pile is made new",
+     "note": "The book reshuffles when its card tray is full; a tray has no number, so we do it when the pile is empty"
+    },
+    {
+     "rule": "Who starts a match",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: who starts"
+    },
+    {
+     "rule": "Attack: effect, then compare, equal is enough, stop at once",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: first card takes the raft"
+    },
+    {
+     "rule": "Order: knocked off, bench, takes the raft",
+     "state": "in",
+     "source": "BOOK, RULING",
+     "test": "rules-test.js: card fortune, card trombone"
+    },
+    {
+     "rule": "Six bench places, same name shares",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: same name shares a place / six names fit"
+    },
+    {
+     "rule": "Lost: full bench or empty deck",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: seven names do not fit / no more cards"
+    },
+    {
+     "rule": "Every card effect, one test each",
+     "state": "in",
+     "source": "PHOTO",
+     "test": "rules-test.js: card ..."
+    },
+    {
+     "rule": "Winner takes the trophy, all cards come back",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: winners take the trophy"
+    },
+    {
+     "rule": "The final of the best two, only throwing out before it",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: the final"
+    },
+    {
+     "rule": "Ties: trophies, then highest trophy",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: ties"
+    },
+    {
+     "rule": "Two decks: no final, 11 fans ahead wins",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: two decks"
+    },
+    {
+     "rule": "Stand-in for an odd number, levels 1 to 3",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: stand-in levels, odd table"
+    },
+    {
+     "rule": "Alone: levels 4 and 5, extra cards, it keeps trophies",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: stand-in levels, alone"
+    },
+    {
+     "rule": "Stand-in skips choices",
+     "state": "in",
+     "source": "RULING",
+     "test": "rules-test.js: the stand-in skips"
+    }
+   ]
+  }
+ ]
+}
