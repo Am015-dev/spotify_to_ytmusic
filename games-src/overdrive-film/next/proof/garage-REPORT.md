@@ -1,5 +1,5 @@
 # Overdrive, worker GARAGE: report (28 Dec)
-1. What it is: `next/40-garage.js`, a brick workshop at evening light with turntable, lamps, tool wall and the city in the window; open the garage in the test version. Not published, `games/mainhattan-overdrive/` only read. Alone (`build.py 40-garage.js`) and with `10-base.js` it runs.
+1. What it is: `next/40-garage.js`, a brick workshop at evening light with turntable, lamps, tool wall and the city in the window; open the garage in the test version. Not published, `games/mainhattan-overdrive/` only read. Alone (`build.py 40-garage.js`) and with `10-base.js` it runs; checked once more together with 20-track and 50-cars.
 2. Pictures: `garage-first.jpg` (first), `garage-before-after.jpg`, `garage-moments.jpg`, `garage-laptop.jpg`; film `garage.mp4` (live pictures saved one by one, phone). All functions of today and their new place: `garage-FUNCTIONS.md`.
 3. Touches: choose a car, paint or fit an owned part 1; buy 2 (the first shows it on the car and in the bars, today buys at once). Checked with real taps, phone 402x670 and laptop 1280x720, with everything open and with the real locks.
 4. Moments: the part flies in, click, small shake, light and sparks; paint runs over the car brick by brick; locked cars stand there as grey bricks with the one thing that unlocks them.
