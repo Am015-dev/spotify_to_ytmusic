@@ -454,7 +454,7 @@ function build(){if(L)return L;const st=document.createElement('style');st.textC
   return L;}
 function isTouch(){return ('ontouchstart' in window)||navigator.maxTouchPoints>0||(window.matchMedia&&matchMedia('(pointer:coarse)').matches);}
 const autoOn=()=>!!(L&&L.touch&&(SV.auto===undefined||SV.auto));   // touch: auto-fire is on unless the player turned it off in the pause menu
-function layout(){if(!L)return;const vv=window.visualViewport,W=Math.round(vv?vv.width:innerWidth),H=Math.round(vv?vv.height:innerHeight),dpr=RET.purefoot?Math.min(isTouch()||F.forceTouch?1.5:3,window.devicePixelRatio||1,isTouch()||F.forceTouch?Math.max(1,Math.sqrt(1.6e6/Math.max(1,W*H))):9):Math.min(F.dprMax||2,window.devicePixelRatio||1,RET.footcap===false||/[?&]footcap=0/.test(location.search)?9:Math.max(1,Math.sqrt(2.2e6/Math.max(1,W*H))));   /* owner 23 Oct 2026 "the game makes my super fast PC unresponsive on foot": a 4K 2x screen drew a 3040x2160 street canvas (6.6 MP, several full-screen passes a frame); capped at ~2.2 MP like the Lab viewers (?footcap=0 = old) */
+function layout(){if(!L||!F.on)return;const vv=window.visualViewport,W=Math.round(vv?vv.width:innerWidth),H=Math.round(vv?vv.height:innerHeight),dpr=RET.purefoot?Math.min(isTouch()||F.forceTouch?1.5:3,window.devicePixelRatio||1,isTouch()||F.forceTouch?Math.max(1,Math.sqrt(1.6e6/Math.max(1,W*H))):9):Math.min(F.dprMax||2,window.devicePixelRatio||1,RET.footcap===false||/[?&]footcap=0/.test(location.search)?9:Math.max(1,Math.sqrt(2.2e6/Math.max(1,W*H))));   /* owner 23 Oct 2026 "the game makes my super fast PC unresponsive on foot": a 4K 2x screen drew a 3040x2160 street canvas (6.6 MP, several full-screen passes a frame); capped at ~2.2 MP like the Lab viewers (?footcap=0 = old) */
   const T=L.touch=isTouch()||F.forceTouch;if(F.look&&F.look.layout&&F.look.layout(L,W,H,dpr,T))return;let cx=0,cy=0,cw=W,ch=H,mode='full',minVw=480,sw=0;
   if(T&&H>W*1.05){mode='port';minVw=420;ch=H-clamp(Math.round(H*.37),190,290);}   // portrait: the field takes about 63% of the height, the pad lives below it
   else if(T){mode='land';minVw=420;sw=clamp(Math.round(W*.22),160,220);cx=sw;cw=W-2*sw;}   // landscape: the field is the whole screen, the pad sits over the side bands
@@ -592,15 +592,16 @@ function leave(then){const id=S&&S.id,cl=S&&S.end&&S.end.cleared;stop();
   if(then)then();}
 
 /* ===== start / stop ===== */
+let drawT=0;   // behind a menu (pause, result) 8 pictures a second are enough; hidden none
 function loop(t){if(!F.on){raf=0;return;}const dt=Math.min(.25,(t-lastT)/1000||0);lastT=t;for(let r=F.ts?dt*F.ts:dt;r>1e-6;){const s=Math.min(r,.034);ftUpdate(s);r-=s;}   /* a slow frame catches the clock up in <= 34 ms steps (cap 250 ms) instead of slowing the game down */
-  if(F.pre)F.pre(L.ctx);draw();raf=requestAnimationFrame(loop);}
+  if(!document.hidden&&(L.menu.hidden||t-drawT>120)){drawT=t;if(F.pre)F.pre(L.ctx);draw();}raf=requestAnimationFrame(loop);}
 function begin(id,fromCp){if(F.ui){F.ui=0;if(F.hold&&F.hold(()=>begin(id,fromCp)))return;}build();newRun(id,fromCp);for(const k in I)I[k]=0;L.root.hidden=false;F.on=true;layout();hideMenu();
   try{if(typeof AU!=='undefined'&&AU.startStage&&sndF(fromCp?'f_mcp':'f_mstart'))AU.startStage(STAGES[id].song);}catch(e){}
   NR.emit('footStart',{stage:id,cp:!!fromCp,t0:S.time});lastT=performance.now();if(!raf)raf=requestAnimationFrame(loop);}
 function start(id){id=id||'street1';if(!RET.foot||!STAGES[id])return false;if(typeof running!=='undefined'&&running)return false;
   const st=STAGES[id];if(!F.lab&&RET.tale&&window.TALE&&st.tale&&!SV.seen.b){SV.seen.b=1;svSave();const ok=TALE.show(st.tale.before.map(l=>({who:l[0],text:l[1]})),0,()=>begin(id));if(ok!==false)return true;}
   begin(id);return true;}
-function stop(){if(S&&!S.end)finish(false,true);if(!F.lab&&S&&S.hintT>8&&S.moved>250&&S.shots>0&&!SV.hint){SV.hint=1;svSave();}F.on=false;if(raf)cancelAnimationFrame(raf);raf=0;if(L){L.root.hidden=true;hideMenu();}
+function stop(){if(S&&!S.end)finish(false,true);if(!F.lab&&S&&S.hintT>8&&S.moved>250&&S.shots>0&&!SV.hint){SV.hint=1;svSave();}F.on=false;if(raf)cancelAnimationFrame(raf);raf=0;if(L){L.root.hidden=true;hideMenu();L.cv.width=L.cv.height=1;}
   for(const k in I)I[k]=0;try{if(typeof AU!=='undefined'&&AU.menuMusic&&sndF('f_mmenu')&&!(typeof running!=='undefined'&&running))AU.menuMusic();}catch(e){}}
 function sim(sec,dt){dt=dt||1/60;let n=Math.round(sec/dt);if(S)S.sim=1;while(n-->0&&S&&!S.end)ftUpdate(dt);return S;}   // headless fast-forward for tests
 
