@@ -58,15 +58,25 @@ def ss(a,b,x):x=np.clip((x-a)/(b-a),0,1);return x*x*(3-2*x)
 def base(d,p):X=nrm(d);Z=nrm(np.cross(X,p));return np.stack([X,np.cross(Z,X),Z],1)
 def yaw(deg,pit=0,roll=0):   # deg: 0 = he looks to the right, 90 = at us; pit: bends forward
     t=np.radians(deg);c,s=np.cos(t),np.sin(t);Y=np.stack([[c,0,s],[0,1,0],[-s,0,c]],1);t=np.radians(-pit);c,s=np.cos(t),np.sin(t);Z=A([[c,-s,0],[s,c,0],[0,0,1.]]);t=np.radians(roll);c,s=np.cos(t),np.sin(t);return Y@Z@A([[1.,0,0],[0,c,-s],[0,s,c]])
+def erased(im,E):
+    """a weapon he drew over the clothes is painted out: (polygon, body from x, to x, take from: dx, dy | None, mirror row, squeeze)"""
+    from PIL import ImageDraw
+    a=np.asarray(im).copy()
+    for poly,x0,x1,(dx,dy,row,sq) in E:
+        m=Image.new('L',im.size,0);ImageDraw.Draw(m).polygon([tuple(p) for p in poly],fill=255,outline=255);src=a.copy()
+        for y,x in zip(*np.where(np.asarray(m)>0)):
+            if x<x0 or x>x1:a[y,x]=0;continue
+            Y=int(round(row-(y-row)*sq)) if row else y+dy;a[y,x]=src[min(max(Y,0),im.height-1),min(max(x+dx,0),im.width-1)];a[y,x,3]=255
+    return Image.fromarray(a)
 class View:
     """his frame as a camera: joints given in its pixels with their nearness d (m). Bones keep their true girth and take his length."""
-    def __init__(s,who,act,fr,x0,pitch,jt,ang,R):
-        j=json.load(open(f'{SH}{who}/{act}-strip.json'));s.j=j;im=Image.open(f'{SH}{who}/{act}-strip.webp').convert('RGBA');s.im=im.crop((fr*j['w'],0,(fr+1)*j['w'],j['h']));s.S=j['px_per_m'];s.x0=x0;s.p=np.radians(pitch);s.w,s.h=s.im.size;s.gy=s.h-1
+    def __init__(s,who,act,fr,x0,pitch,jt,ang,R,erase=()):
+        j=json.load(open(f'{SH}{who}/{act}-strip.json'));s.j=j;im=Image.open(f'{SH}{who}/{act}-strip.webp').convert('RGBA');s.im=im.crop((fr*j['w'],0,(fr+1)*j['w'],j['h']));s.S=j['px_per_m'];s.x0=x0;s.im=erased(s.im,erase);s.p=np.radians(pitch);s.w,s.h=s.im.size;s.gy=s.h-1
         W=lambda q:s.world(*q);J={k:W(q) for k,q in jt.items()};O=R['org'];s.M={}
         def rigid(b,Rm,frm,to):s.M[b]=(Rm,A(frm,float),A(to,float))
         def limb(b,r0,r1,p0,p1,pr,pp):
             d0,d1=r1-r0,p1-p0;k=np.linalg.norm(d1)/np.linalg.norm(d0);B0,B1=base(d0,pr),base(d1,pp);rigid(b,B1@np.diag([k,1,1])@B0.T,r0,p0)
-        Rh,Rc,Rd=yaw(*ang['hip']),yaw(*ang['ch']),yaw(*ang['hd']);rigid(HIP,Rh,O[HIP],J['hip']);rigid(TAIL,Rh,O[HIP],J['hip']);rigid(CH,Rc@np.diag([1,(np.linalg.norm(J['neck']-J['hip']))/.57,1]),[0,1.52,0],J['neck']);rigid(HD,Rd,[0,1.52,0],J['neck'])
+        Rh,Rc,Rd=yaw(*ang['hip']),yaw(*ang['ch']),yaw(*ang['hd']);rigid(HIP,Rh,O[HIP],J['hip']);rigid(TAIL,Rh,O[HIP],J['hip']);tp=J.get('top',J['neck']);rigid(CH,Rc@np.diag([1,(np.linalg.norm(tp-J['hip']))/.57,1]),[0,1.52,0],tp);rigid(HD,Rd,[0,1.52,0],J['neck'])
         for i,(u,f,h,t,k,o) in enumerate(((UR,FR,HR,TR,SR,OR),(UL,FL,HL,TL,SL,OL))):
             q='RL'[i];m=A([1,1,-1 if i else 1]);pr=A([-1.,0,0]);pp=Rc@pr
             if 'el'+q in ang:pp=yaw(ang['el'+q])@pr
