@@ -1,5 +1,6 @@
 // The real flight as ONE 3D world inside the avenue of the still scene (still*.js). Only with ?sky=avenue (parts/render/film.js); without it nothing here runs.
 //   The play field is a level plane HF metres above the road, between the houses, going away from the camera: the game's x = depth, its y = left and right, laptop and phone.
+//   My hull is about ten times as wide as the place that counts, so close to it the picture of an enemy shot is bent (warp): it touches the hull when it counts and flies round it when it does not (?hits=0 = without).
 //   Only the picture is projected: places, hit boxes, speeds, dice stay the game's. A level plane under one camera keeps straight lines straight, so what hits in the picture hits in the game.
 //   Order: small mirrored city | shape of all hulls from above (their shadow) | city, cars, road, sky | short blur | veil: road under the field calmer, haze, depth of the city | rain | smoke | hulls, shots, things (solid, depth tested against the city) | flames, glow | bloom | film curve.
 //   Interface as before: make, draw, light, flash, quality, size, mood, at; new: hull, fx, arm (lists handed over by actor*.js), field(x, y) = game to picture, game(u, v) = picture to game.
@@ -8,7 +9,7 @@
 const STEPS=[{px:1,low:0,mir:4,n:12,bl:6,rain:7000,sh:16,aa:4,puff:260},{px:.75,low:0,mir:4,n:8,bl:5,rain:5000,sh:8,aa:4,puff:200},{px:.6,low:1,mir:6,n:6,bl:4,rain:3000,sh:4,aa:4,puff:140},{px:.45,low:1,mir:0,n:4,bl:3,rain:1000,sh:0,aa:0,puff:80}];
 const AV={LAST:STEPS.length-1,PHONE:2,stat:{}},Q=Math.PI/180,TILE=512,GW=960,GH=540,VW=402,U=VW/GH,VH=GW*U,HF=17,M=26/GH,MP=M/U,MPS=.085;let S=null;   // M: metres for one unit of the game, MP: for one view pixel (402 x 715, the size the models were made for)
 // ?step=0..12: the twelve passes of knowledge/3d-look/17-twelve-passes.md up to N, the rest left out (qa/avenue-passes.js); without it all of them
-const STEP=new URLSearchParams(location.search),N12=STEP.has('step')?+STEP.get('step'):12,has=n=>N12>=n,off=(n,a,b)=>has(n)?[]:[[a,b]];
+const STEP=new URLSearchParams(location.search),N12=STEP.has('step')?+STEP.get('step'):12,has=n=>N12>=n,OLD=STEP.get('hits')==='0',off=(n,a,b)=>has(n)?[]:[[a,b]];
 const LOOK={name:'avenue',neon:[[.62,.84,1],[1,.66,.26],[.52,.60,.70]],lamp:[1,.80,.58]};
 AV.MOODS={};for(const k of['bank','ufer','docks','messe','athens'])AV.MOODS[k]=LOOK;
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],app=(m,p,k)=>[0,1,2].map(i=>(m[i]*p[0]+m[3+i]*p[1]+m[6+i]*p[2])*k),add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k];
@@ -46,13 +47,15 @@ void main(){vec2 u=v*.5+.5;vec4 a=texture(S,u);vec3 r=normalize(fw+rx*v.x+uy*v.y
  for(int i=0;i<3;i++){float t=(hf-2.-float(i)*5.-eye.y)/min(r.y,-.02);if(t<a.a&&t>0.){vec3 q=eye+r*t;vec2 w=vec2((q.x+20.)/40.,(10.-q.z)/90.);if(w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.){vec3 f=texture(FLD,w).rgb;c+=f*f*.16;}c=mix(c,vec3(.012,.016,.030),lay*(.03*k+.07*smoothstep(60.,150.,t)));}}
  vec3 d=P-fl.xyz;c+=fc*fl.w*(.25+c*3.)*40./(40.+dot(d,d));
  vec4 z=VP*vec4(P,1.);gl_FragDepth=clamp(z.z/z.w*.5+.5,0.,.999999);o=vec4(c,1);}`;
+// a hit on my hull: burnt plates round the point, glowing at first
+const SCOR=c=>`{float q=smoothstep(1.25,.15,length(W-SCO.xyz)+(fract(sin(dot(floor(P*9.),vec3(12.9,78.2,37.7)))*43758.5)-.5)*.35);c=mix(c,c*vec3(.07,.055,.05),q*SCO.w);c+=vec3(3.2,.62,.06)*q*q*SCE;}c+=${c==='E'?'E+':''}hit*(mix(vec3(1.,.8,.55),vec3(2.1,.34,.20),hero)*.9+`;
 /* ---- hulls: shader of the still scene for every model of the game: turning, swinging and waving parts, plates lost by a boss, lamps that flare before a shot, breaking up ---- */
 const HV=swap(STILLGLSL.HULLV,[['uniform mat4 VP;','uniform mat4 VP;uniform vec3 Cc[24];uniform float ph,arm,sd,brk;'],['vE=uE[m];','vE=uE[m];vE.rgb*=(1.+arm*.9)*(1.-min(brk*3.,1.));'],
  [/if\(j\.w>\.5&&j\.w<1\.5\)\{.*?k=rot\(k,uA\[pt\]\.xyz,g\);\}/,`vec4 kk=uK[pt];vec3 ax=uA[pt].xyz;if(j.w>.5){float s=T*kk.x+kk.z+sd*6.283;if(j.w<2.5){float g=j.w<1.5?s:kk.y*sin(s);q=j.xyz+rot(q-j.xyz,ax,g);k=rot(k,ax,g);}else{float d=length(q-j.xyz);q+=ax*kk.y*d*sin(s-d*uA[pt].w+dot(p,vec3(2.1,0.,1.7)));}}
  if(kk.w>.5&&floor(ph)>=kk.w){float b=floor(ph)>kk.w?9.:fract(ph)*2.;if(b>1.35){gl_Position=vec4(2,2,2,1);return;}vec3 c=Cc[pt],z=normalize(vec3(.4,.7,.3));q=c+rot(q-c,z,b*4.)+vec3(-c.x*.35*b,1.6*b-4.6*b*b,2.*b);k=rot(k,z,b*4.);}
  if(brk>0.){float id=a.y+floor(sd*31.);vec3 h=fract(sin(vec3(id,id+1.7,id+3.1)*127.1)*43758.5),c=Cc[pt],z=normalize(h-.48);float g=brk*(1.+5.*h.x);q=c+rot(q-c,z,g);k=rot(k,z,g);q+=(normalize(c+vec3(.01,.02,.01))*(1.5+3.*h.y)+(h-.5)*3.)*(1.-exp(-1.7*brk))*1.2;}`]],'hull');
 const cen=s=>s.replace(/(^|\n)(out|in) vec3 P,N,W,own;/,'$1centroid $2 vec3 P,N,W,own;');   // sampled inside the triangle: without it bright dots run along every edge
-const HF_=()=>swap(STILLGLSL.HULLF,[['uniform mat3 M;','uniform mat3 M;uniform float scale,lift,brk,sq;'+FIELD],
+const HF_=()=>swap(STILLGLSL.HULLF,[['uniform mat3 M;','uniform mat3 M;uniform vec4 SCO;uniform float SCE;uniform float scale,lift,brk,sq;'+FIELD],
  ['B*=mix(1.,.62,co);','B*=mix(1.,.62,co)*lift;'],['float nv=max(-dot(n,V),0.),aa=','co*=mix(.30,.8,hero);float nv=max(-dot(n,V),0.),aa='],['c=mix(min(c,vec3(2.6)),hazeC(W.y,18.),.09);','c=c/(1.+max(max(c.r,max(c.g,c.b))-.75,0.)*.75);'],
  ...off(2,'float vn(vec3 p){','float vn(vec3 p){return .5;'),...off(3,'vec3 bmp(vec3 N,vec3 X,float h){','vec3 bmp(vec3 N,vec3 X,float h){return N;'),...off(4,'float nv=max(-dot(n,V),0.),aa=','ro=.5;cr=.3;co=.5;float nv=max(-dot(n,V),0.),aa='),...off(5,'aa=ao*ao*.7+ao*.3','aa=1.'),
  ['min(env(rc,cr)*3.4+ct,vec3(14.))','min(env(rc,cr)*1.15+ct*.7,vec3(9.))'],['(env(r,ro)*1.5+sp)','(env(r,ro)*.9+sp)'],
@@ -61,7 +64,7 @@ const HF_=()=>swap(STILLGLSL.HULLF,[['uniform mat3 M;','uniform mat3 M;uniform f
  ['float shd=shade(normalize(N));D+=key*shd*pow(max(dot(n,normalize(vec3(-.35,.8,.5))),0.),1.2);','float shd=shade(normalize(N));D*=.34;D+=key*1.25*mix(.06,1.,shd)*pow(max(dot(n,normalize(vec3(-.58,.72,.38))),0.),1.1)+fieldL(W)*(.35+.5*max(-n.y,0.));'],
  ['pow(1.-nv,3.)*1.2*aa*rim','pow(1.-nv,5.)*mix(.8,1.1,hero)*aa*rim*'+(has(10)?'1.':'0.')+'+'+(has(10)?'1.':'0.')+'*mix(mix(vec3(1.5,.55,.14),vec3(2.6,1.5,.15),sq),vec3(.6,.95,1.4),hero)*pow(1.-nv,4.)*1.3*smoothstep(-.4,.6,n.y)*aa*rim*(1.-smoothstep(.25,.9,length(fwidth(N))))'],
  ['vec4(k*(.10+.10*s),.10+.08*s);return','vec4(k*.02*s,.03+.05*s);return'],
- ['c+=E+hit*(vec3(1.,.8,.55)*.5+B*2.);o=vec4(min(c,vec3(30)),1);','if(brk>0.){float n1=vn(P*3.+seed*9.);c=mix(c,c*vec3(.10,.085,.08)+vec3(.012),min(brk*5.,.96));float n2=vn(P*9.+seed*5.);float ez=(n1*.7+n2*.3-.62)/.035;c+=vec3(2.6,.62,.07)*exp(-ez*ez)*exp(-brk*1.6);if(!gl_FrontFacing)c=vec3(.02)+vec3(2.4,.6,.08)*exp(-brk*1.6)*n1*n1*2.;}c+=E+hit*(vec3(1.,.8,.55)*.9+B*2.);o=vec4(clamp(c,0.,1.9),1);'],
+ ['c+=E+hit*(vec3(1.,.8,.55)*.5+B*2.);o=vec4(min(c,vec3(30)),1);','if(brk>0.){float n1=vn(P*3.+seed*9.);c=mix(c,c*vec3(.10,.085,.08)+vec3(.012),min(brk*5.,.96));float n2=vn(P*9.+seed*5.);float ez=(n1*.7+n2*.3-.62)/.035;c+=vec3(2.6,.62,.07)*exp(-ez*ez)*exp(-brk*1.6);if(!gl_FrontFacing)c=vec3(.02)+vec3(2.4,.6,.08)*exp(-brk*1.6)*n1*n1*2.;}'+SCOR('E')+'B*2.);o=vec4(clamp(c,0.,1.9),1);'],
  ['float chip=panel*','float chip=near*panel*'],['nc=normalize(bmp(n,W,run','nc=normalize(bmp(n,W,near*run'],[/bmp\(n,W,/g,'bmp(n,W/scale,'],['W+n*.07','W+n*.07*scale'],['vec2(.00045,.00135)','vec2(.0005)']],'hull');
 /* ---- shots, pick-ups, mines, beams: real bodies. One buffer of three shapes (ball, crystal, puck), drawn by instances ---- */
 const PV=HEAD+`layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec4 A;layout(location=3)in vec4 B;layout(location=4)in vec4 C;layout(location=5)in vec4 D;uniform mat4 VP;uniform float T;out vec3 W,N,L;flat out vec3 c;flat out float ty,k,ic;flat out vec3 ax;
@@ -101,7 +104,7 @@ AV.field=(x,y)=>{const c=S?S.v:null;if(!c)return[.5,.5];const p=[(y-GH/2)*M,HF,-
 AV.game=(u,v)=>{const c=S.v,X=(u*2-1)*c.tx,Y=(1-v*2)*c.ty,r=[0,1,2].map(i=>c.fw[i]+c.rt[i]*X+c.up[i]*Y),t=(HF-c.eye[1])/Math.min(r[1],-.05);return[-(c.eye[2]+r[2]*t)/M,(c.eye[0]+r[0]*t)/M+GH/2];};   // the finger: where on the field it points
 AV.make=(gl,o)=>{const B=STILLWORLD.build,K=STILLGLSL,old={FINF:K.FINF,BOXF:K.BOXF,CARF:K.CARF,GNDF:K.GNDF};let s;try{STILLWORLD.build=n=>quiet(B(n));Object.assign(K,city());s=STILL.make(gl,{w:o.w,h:o.h,portrait:true,seed:23,bg:1});}finally{STILLWORLD.build=B;Object.assign(K,old);}if(!s)return null;
  S={gl,s,q:clamp(o.quality|0,0,AV.LAST),near:[],fl:{t:-9,k:0,p:[0,HF,0],c:[0,0,0]},blur:{},hulls:[],hits:[],shots:[],arms:[],env:null,seen:new Map(),lean:[0,0],go:[AT,0],lt:-1,v0:0,vs:36,ic:new Map()};
- S.veil=s.mk('veil',K.FSV,VEIL);S.hull=s.mk('ghull',cen(HV),cen(HF_()));S.plated=s.mk('plated',PLATED.VS,swap(PLATED.FS,[['smoothstep(.60,.76,z+.10*exp(-brk*4.))*exp(-brk*.9)','exp(-(z-.55)*(z-.55)*900.)*1.5*exp(-brk*1.6)'],['vn(P*8.+seed*5.).g*.3+vn(P*21.).b*.2','vn(P*6.+seed*5.).g*.42+vn(P*13.).b*.08'],['if(brk>0.){float z=','c+=mix(vec3(1.5,.55,.12)*.8,vec3(.40,.80,1.6),hero)*pow(1.-nv,mix(3.5,7.,hero))*smoothstep(-.2,.6,n.y)*ao*'+(has(10)?'1.1':'0.')+';if(brk>0.){float z=']],'plated'));for(const k of PLATED.KINDS)PLATED.get(gl,k);S.shad=s.mk('gshad',HV,K.SHF);S.top=s.mk('gtop',HV,HEAD+'out vec4 o;void main(){o=vec4(1);}');S.prop=s.mk('prop',PV,PF);S.puff=s.mk('puff',SV,SF);const H3='#version 300 es\nprecision highp float;precision highp int;\n';S.flat=s.mk('flat',H3+flatV(),H3+flatF());
+ S.veil=s.mk('veil',K.FSV,VEIL);S.hull=s.mk('ghull',cen(HV),cen(HF_()));S.plated=s.mk('plated',PLATED.VS,swap(PLATED.FS,[['uniform mat3 M;','uniform mat3 M;uniform vec4 SCO;uniform float SCE;'],['+hit*(vec3(1.,.8,.55)*.9+',';'+SCOR()],['smoothstep(.60,.76,z+.10*exp(-brk*4.))*exp(-brk*.9)','exp(-(z-.55)*(z-.55)*900.)*1.5*exp(-brk*1.6)'],['vn(P*8.+seed*5.).g*.3+vn(P*21.).b*.2','vn(P*6.+seed*5.).g*.42+vn(P*13.).b*.08'],['if(brk>0.){float z=','c+=mix(vec3(1.5,.55,.12)*.8,vec3(.40,.80,1.6),hero)*pow(1.-nv,mix(3.5,7.,hero))*smoothstep(-.2,.6,n.y)*ao*'+(has(10)?'1.1':'0.')+';if(brk>0.){float z=']],'plated'));for(const k of PLATED.KINDS)PLATED.get(gl,k);S.shad=s.mk('gshad',HV,K.SHF);S.top=s.mk('gtop',HV,HEAD+'out vec4 o;void main(){o=vec4(1);}');S.prop=s.mk('prop',PV,PF);S.puff=s.mk('puff',SV,SF);const H3='#version 300 es\nprecision highp float;precision highp int;\n';S.flat=s.mk('flat',H3+flatV(),H3+flatF());
  for(const n of new Set(STEPS.map(q=>q.n)))S.blur[n]=s.mk('blur'+n,K.FSV,BLUR.replace(/\bN\b/g,n));
  S.sm=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,S.sm);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,TILE*4,TILE*4);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);S.sf=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,S.sf);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,S.sm,0);
  const one=(...c)=>{const x=tex2(1,1);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(c));return x;};S.grey=one(128,128,128,128);S.black=one(0,0,0,255);S.lb=lobes();if(!has(1))S.raw=s.mk('raw',K.FSV,FSQ+'void main(){o=vec4(pow(clamp(texture(S,v*.5+.5).rgb,0.,1.),vec3(1./2.2)),1);}');S.tp=s.fb(160,360,true);S.fld=new Uint8Array(40*90*4);S.ft=tex2(40,90);S.ia=document.createElement('canvas');S.ia.width=1024;S.ia.height=512;S.ix=S.ia.getContext('2d');S.it=tex2(1024,512);bodiesOf();S.v=camera(gl.canvas.width,gl.canvas.height,0);targets();return AV;};
@@ -156,6 +159,14 @@ function heavy(b,R,t,p,[w,z,kr,kn],still){if(!b.m||t<b.mt||t-b.mt>.5){b.m=R.slic
  for(let i=0;i<9;i+=3){const x=R[i]*cr+R[i+2]*sr,k=R[i+2]*cr-R[i]*sr;G.push(x,R[i+1]*cn-k*sn,k*cn+R[i+1]*sn);}
  const n=Math.max(1,Math.ceil(dt*120)),h=dt/n;for(let k=0;k<n;k++)for(let i=0;i<9;i++){b.d[i]+=(w*w*(G[i]-b.m[i])-2*z*w*b.d[i])*h;b.m[i]+=b.d[i]*h;}}
  let x=b.m.slice(0,3),y=b.m.slice(3,6);const un=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l);};x=un(x);y=un(add(y,x,-dot(x,y)));return[...x,...y,...cross(x,y)];}
+// ---- the outline of my hull as the camera sees it, laid on the field round the place that counts (h = reach in 24 directions), and the bend of a shot's picture round it ----
+const DIR=[...Array(24)].map((_,k)=>[Math.cos(k*Math.PI/12),Math.sin(k*Math.PI/12)]);
+function outline(a,P,eye){const m=a.m;if(!m.sup){m.sup=[];const v=m.v;for(let i=0;i<27;i++){const d=[i%3-1,(i/3|0)%3-1,(i/9|0)-1];if(i===13)continue;let b=-1e9,q;for(let k=m.solid[0]*9;k<(m.solid[0]+m.solid[1])*9;k+=9){const e=v[k]*d[0]+v[k+1]*d[1]+v[k+2]*d[2];if(e>b){b=e;q=k;}}m.sup.push([v[q],v[q+1],v[q+2]]);}}
+ const x=(P.y-GH/2)*M,z=-P.x*M,h=new Array(24).fill(0);for(const q of m.sup){const w=add(a.p,app(a.M,q,a.z)),t=(HF-eye[1])/(w[1]-eye[1]),gx=eye[0]+(w[0]-eye[0])*t-x,gz=eye[2]+(w[2]-eye[2])*t-z;for(let k=0;k<24;k++)h[k]=Math.max(h[k],gx*DIR[k][0]+gz*DIR[k][1]);}return{x,z,h};}
+const edge=(c,s)=>{let e=99;for(let k=0;k<24;k++){const q=c*DIR[k][0]+s*DIR[k][1];if(q>.05)e=Math.min(e,S.sil.h[k]/q);}return e;};
+const inside=(x,z)=>{const a=x-S.sil.x,b=z-S.sil.z,l=Math.hypot(a,b);return l<1e-4||l<edge(a/l,b/l)+.05;};
+const warp=(q,r)=>{const o=S.sil;if(OLD||!o)return q;const a=q[0]-o.x,b=q[2]-o.z,l=Math.hypot(a,b),c=l>1e-4?a/l:0,s=l>1e-4?b/l:-1,R0=(r+3)*M,E=edge(c,s)+.18,S0=E*2.3;if(l>=S0)return q;const n=E+Math.max(0,l-R0)*(S0-E)/(S0-R0);return[o.x+c*n,q[1],o.z+s*n];};
+AV.sil=()=>S.sil;AV.edge=edge;AV.inside=inside;AV.see=(x,y,r)=>{const q=warp([(y-GH/2)*M,HF,-x*M],r);return[-q[2]/M,q[0]/M+GH/2];};
 // ---- everything of one picture, in metres: glow lines G, bodies B, smoke F, lamps D ----
 function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e=S.env;let n=0;
  const put=(a,b,w,c,ty,sd=0)=>{if(n<G.length/12)G.set([...a,w,...b,sd,...c,ty],n++*12);},lamp=(p,c,k,r)=>D.push([p,c,k,r]),puff=(p,r,sd,age,heat,al,c)=>F.push([p[0],p[1],p[2],r,sd,age,heat,al,...(c||[0,0,0]),0]);
@@ -164,13 +175,17 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
  const air=S.vs,L=[];   // the city passes at this speed: what is left behind stays with it
  // hulls
  S.hulls.forEach((a,i)=>{const m=a.m,boss=a.D&&a.D.boss,key=a.id;let b=S.seen.get(key);if(!b||t<b.t0)S.seen.set(key,b={t0:t});b.t=t;let brk=a.brk||0;let z=(1-.28*Math.min(1,(a.brk||0)/1.4))*a.sc*MP*(a.me?S.W<S.H?1:1.27:boss||a.D&&a.D.still?1:big());if(boss&&a.hr){const th=1-Math.min(1,m.box[2]/m.box[0]);z=3.5*a.hr*MP/(m.box[2]+(m.box[0]-m.box[2])*Math.sin(th*1.25));};const p=place(a.x,a.y,0,t-b.t0);if(boss)p[1]+=.6;
-  const R=heavy(b,boss?across(a.R,m):a.R,t,p,a.me?FEEL.me:boss||m.len*z>7?FEEL.big:FEEL.foe,boss),Mx=[];for(let c=0;c<3;c++)Mx.push(R[c*3],R[c*3+2],-R[c*3+1]);   // view right, view up, towards the reader -> x, -z, y
+  const R=heavy(b,boss?across(a.R,m):a.R,t,p,a.me?FEEL.me:boss||m.len*z>7?FEEL.big:FEEL.foe,boss),kn=a.me&&!OLD?knock(t,o,p):null,Mx=[];if(kn){p[0]+=kn.x;p[2]+=kn.z;const c=Math.cos(kn.r),s=Math.sin(kn.r);for(let i=0;i<3;i++){const x=R[i],z=R[6+i];R[i]=x*c-z*s;R[6+i]=x*s+z*c;}}for(let c=0;c<3;c++)Mx.push(R[c*3],R[c*3+2],-R[c*3+1]);   // view right, view up, towards the reader -> x, -z, y
   if(brk>0){const f=brk,side=(hsh(a.sd,5)-.5)*7;p[0]+=side*f;p[1]-=4*f+15*f*f;p[2]+=Math.min(air*.45,18)*f*f*.55;b.w={p,z,m};
    if(p[1]<1.2){const q=Math.min(1,(1.2-p[1])/9);if(q>=1)return;for(let k=0;k<5;k++)puff([p[0]+(hsh(k,a.sd)-.5)*5,1.5+3*q*hsh(k,2),p[2]+(hsh(k,3)-.5)*5],2.5+4*q,hsh(k,a.sd*9),q,1.1*(1-q),.75*(1-q));lamp([p[0],3,p[2]],[1,.45,.12],4.5*(1-q),13);p[1]=1.2;if(q>.25)return;}
    // it falls burning, its smoke stays in the air it fell through
    for(let k=0;k<8;k++){const g=f-k*.05;if(g<0)break;const u=k*.05,at=[a0(a.x)+side*g,HF-4*g-15*g*g+u*1.5,(a.y-VH)*MP+Math.min(air*.45,18)*g*g*.55+air*.35*u];puff(at,.5+z*m.len*.07+u*2.4,hsh(k,a.sd*7),u/.4,Math.max(0,1.1-u*2.6),.8*(1-u/.4));}
    lamp(p,[1,.45,.12],1.5*Math.exp(-f),7);}
   const sk=a.me&&m.plated&&(ACTORS.SKINS||{})[o.skin],P=a.me?mine(m,o.skin):{pt:boss?calm(MODELS.paint(a.D,a.ldr)):slate(MODELS.paint(a.D,a.ldr)),fc:m.fcol[2]>m.fcol[1]*1.4?[2.3,.8,.16]:m.fcol};L.push({a,m,p,z,M:Mx,P,boss,brk,i,own:sk?{c0:sk.pal.slice(0,3),g0:sk.pal.slice(4,7),c2:sk.pal.slice(12,15),g1:sk.fcol}:null});});
+ {const a=L.find(a=>a.a.me&&!a.brk);S.sil=a&&e&&S.v?outline(a,e.P,S.v.eye):null;
+  // the last two points of the hull: smoke (and fire at the last one) from the back, it stays where my ship was
+  const T=S.trail||(S.trail=[]);if(T.length&&(t<T[T.length-1][0]||t-T[T.length-1][0]>.5))T.length=0;while(T.length&&t-T[0][0]>.95)T.shift();if(a&&!OLD&&e.P.hp<=2&&e.P.max>2&&(!T.length||t-T[T.length-1][0]>=.045))T.push([t,...add(a.p,app(a.M,[-a.m.len*.36,.5,a.m.box[2]*.10],a.z)),e.P.hp<2?1:0]);
+  for(const[u,x,y,z,f]of T){const g=t-u,q=g/.95;puff([x+(hsh(u,3)-.5)*g*2.4,y+g*2.2,z+air*.17*g],.42+g*2.5,hsh(u,5),q,(f?1.35:.8)*Math.max(0,1-q*(f?2.2:3.5)),.95*(1-q*q),[10,8.5,8]);}}
  for(const[k,b]of S.seen)if(t-b.t>4||t<b.t0)S.seen.delete(k);
  for(const a of L){const{m,p,z,P,boss,brk}=a,sd=a.a.sd,w=q=>add(p,app(a.M,q,z));if(brk>0)continue;const ph=Math.floor(a.a.ph||1),me=a.a.me;let fk=0;
   for(const[k,f]of m.flames.entries()){if(f[6]&&ph<f[6])continue;const d=f[5]||[-1,0,0],l=f[4]*(me?1.5:1.1)*a.a.thr*(.9+.2*hsh(Math.floor(t*24),k+sd)),c=f[6]?[1.7,.55,.1]:P.fc.map(x=>x*1.25),q=w([f[0]-d[0]*.3,f[1]-d[1]*.3,f[2]-d[2]*.3]),r=w([f[0]+d[0]*l,f[1]+d[1]*l,f[2]+d[2]*l]);put(q,r,f[3]*z*1.15,c,1,k*.3+sd);put(q,q,f[3]*z*2.6,c.map(x=>x*.14),0);if(!fk++)lamp(r,P.fc.map(x=>Math.min(1,x*.5)),me?1.1:.45,me?5:3.5);}
@@ -184,12 +199,21 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
  const f0=glowOf(t);if(f0)lamp(S.fl.p,S.fl.c,3.2*f0,13);
  // hits: light first, then fire, then smoke that stays behind, sparks that fall
  for(const h of S.hits){const a=t-h.t,pw=h.power||.3,p=pos(h.x,h.y),sd=Math.round(h.t*997)%1009,dl=Math.hypot(h.dx,h.dy)||1;if(a<0||a>2.6)continue;
+  if(h.own&&h.p&&!OLD){const hull=h.own===1,l=hull&&S.hurt&&t-h.t<.5?S.hurt.at.slice(0,3):S.sil?[S.sil.x+h.off[0],HF+h.off[1],S.sil.z+h.off[2]]:h.p,near=add(l,S.v?S.v.fw:[0,0,0],-1.2);
+   if(h.own===3){if(a<.16){const f=1-a/.16,d=[h.dx/dl,0,h.dy/dl];put(add(near,d,-.9*f),add(near,d,.9),.07,[2.6*f,2.2*f,2.4*f],3);put(near,near,.55*f,[.9,.7,.8],0);}continue;}   // a near miss: a glint along the edge
+   const c=hull?[3.4,1.5,.8]:[.5,1.7,3.2],T=hull?.20:.24;if(a<T){const f=1-a/T;put(near,near,(hull?1.9:1.8)*(1+a*2),c.map(v=>v*f),0);put(near,near,(hull?.75:.6),[4*f,3.6*f,3.2*f],0);}lamp(l,hull?[1,.42,.16]:[.3,.7,1],(hull?3.2:1.2)*Math.exp(-a*7),hull?9:5);
+   if(hull&&a<.75)for(let k=0;k<6;k++){const q=a/(.4+.3*hsh(k,sd));if(q<1)puff([h.p[0]+(hsh(k,sd+1)-.5)*1.4*(1+a*3),h.p[1]+a*3.2,h.p[2]+(hsh(k,sd+4)-.5)+air*.12*a],.45+2.2*q*(.5+hsh(k,3)),hsh(k,sd+2),q,Math.max(0,1.2-a*3),.8*(1-q));}
+   if(a<1.1)for(const q of FILM.sparks({n:hull?84:44,at:[0,0,0],vel:[-h.dx/dl*3,2,-h.dy/dl*3+6],out:[-h.dx/dl*.8+h.off[0]*.16,.55,-h.dy/dl*.8],power:hull?1.35:1,scale:hull?1.35:1.1,scrape:.05,seed:sd},a,1/26)){const w=FILM.heatColor(q[6]);put(add(near,[q[0],q[1],q[2]]),add(near,[q[3],q[4],q[5]]),.040+.034*q[7],hull?w.map(v=>v*.62):[.22*w[0],.55*w[0],1.*w[0]],3);}
+   continue;}
   if(h.end){const r=1.5+1.5*Math.sqrt(pw);if(a<.10)put(add(p,[0,1,0]),add(p,[0,1,0]),r*2.1*(1-a*3),[3,2,1.1].map(c=>c*(1-a/.10)),0);lamp(p,[1,.52,.16],4.2*Math.sqrt(pw)*Math.exp(-a*3.8),14);
    if(a>.02&&a<.75)for(let k=0;k<11;k++){const g=hsh(k,sd)*6.283,u=hsh(k,sd+3),f=r*(.35+1.1*u)*(1-Math.exp(-a*6)),life=.38+.34*hsh(k,sd+7),q=a/life;if(q>=1)continue;puff([p[0]+Math.cos(g)*f,p[1]-1.1-2*q+(hsh(k,sd+1)-.5)*r*.7,p[2]+Math.sin(g)*f+air*.30*a*a],r*(.42+.45*u)*(.55+1.3*(1-Math.exp(-a*2.4))),hsh(k,sd+2),q,Math.max(0,1.3-a*(1.1+.9*u)),Math.min(1,(1-q)*2.6));}}
+  else if(h.foe&&!OLD){if(a<.13){const f=1-a/.13,q=add(add(p,[0,.5,0]),S.v?S.v.fw:[0,0,0],-1.4);put(q,q,1.25,[2.8*f,1.7*f,.7*f],0);put(q,q,.42,[4*f,3.8*f,3.2*f],0);lamp(p,[1,.62,.25],1.6*f,5);}}
   else if(a<.14)put(add(p,[0,.6,0]),add(p,[0,.6,0]),(.5+.5*pw)*1.3,[2.6,1.7,.8].map(c=>c*(1-a/.14)),0);
-  if(a<1.3)for(const q of FILM.sparks({n:h.end?70:h.id==='me'?48:13,at:[0,0,0],vel:[h.dx/dl*4,1,h.dy/dl*4+4],out:h.end?[0,.5,0]:[-h.dx/dl*.9,.4,-h.dy/dl*.9],power:h.end?Math.min(1.4,pw):1,scale:h.end?1.5:.9,scrape:h.end?.1:.03,seed:sd},a,1/26)){const c=FILM.heatColor(q[6]);put(add(p,[q[0],q[1],q[2]]),add(p,[q[3],q[4],q[5]]),.032+.034*q[7],c.map(v=>v*.42),3);}}
+  if(a<1.3)for(const q of FILM.sparks({n:h.end?70:h.id==='me'?48:h.foe&&!OLD?24:13,at:[0,0,0],vel:[h.dx/dl*4,1,h.dy/dl*4+4],out:h.end?[0,.5,0]:[-h.dx/dl*.9,.4,-h.dy/dl*.9],power:h.end?Math.min(1.4,pw):1,scale:h.end?1.5:.9,scrape:h.end?.1:.03,seed:sd},a,1/26)){const c=FILM.heatColor(q[6]);put(add(p,[q[0],q[1],q[2]]),add(p,[q[3],q[4],q[5]]),.032+.034*q[7],c.map(v=>v*.42),3);}}
  // my shots: long white bolts with a cold skin, one shape per weapon. All of them solid
- const bolt=(r,a,b,c,al=1)=>{const l=Math.hypot(r.dx,r.dy)||1,d=[r.dx/l,0,r.dy/l],p=pos(r.x,r.y);body('ball',p,d,b,b,Math.max(a,b*1.01),c,1);put(add(p,d,-a*2.6),p,b*1.5,c.map(v=>v*.55*al),2);D.push([p,c,.30,3]);};
+ // an enemy is drawn wider than the place that counts: a shot that will not count is hidden by its hull, it never glides over it
+ const under=(p,d)=>{if(!OLD)for(const a of L){if(a.a.me||a.brk||!a.a.hr)continue;const x=p[0]-a.p[0],z=p[2]-a.p[2],R=a.m.len*a.z*.6,l=Math.hypot(x,z);if(l<R&&Math.abs(x*d[2]-z*d[0])>a.a.hr*MP+4*M)return ss(R,R*.8,l);}return 0;};
+ const bolt=(r,a,b,c,al=1)=>{const l=Math.hypot(r.dx,r.dy)||1,d=[r.dx/l,0,r.dy/l],p=pos(r.x,r.y),u=1-under(p,d);if(u<.1)return;b*=u;al*=u;body('ball',p,d,b,b,Math.max(a,b*1.01),c,1);put(add(p,d,-a*2.6),p,b*1.5,c.map(v=>v*.55*al),2);D.push([p,c,.30,3]);};
  for(const r of S.shots)bolt(r,r.big?.95:.8,r.big?.15:.12,[.10,.62,1.5]);
  const FL=S.flats=[];let muz=0;
  for(const r of S.arms){const a=r.a*MP,b=r.b*MP,p=pos(r.x,r.y),l=Math.hypot(r.dx,r.dy)||1,d=[r.dx/l,0,r.dy/l],c=r.c;
@@ -201,7 +225,15 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
    default:FL.push(r);}}
  if(e){const{G:g,P}=e,X=y=>(y-GH/2)*M,W3=(x,y,h=0)=>[X(y),HF+h,-x*M];
   // enemy shots: balls and bolts with a white heart in a dark shell, never smaller than one can see
-  const mn=S.W<S.H?.52:.40;for(const b of g.eb){const v=Math.hypot(b.vx||0,b.vy||0)||1,d=[(b.vy||0)/v,0,-(b.vx||-1)/v],r=Math.max((b.r||5)*M*(b.hm>0?2.1:1.7),mn),p=W3(b.x,b.y);if(b.k==='n')body('ball',p,d,r*.8,r*.8,r*2.1,PINK,0);else if(b.k==='r'){body('ball',p,d,r*.95,r*.95,r*1.9,PINK,0);put(add(p,d,-r*1.6),add(p,d,-r*4.5),r*.7,[2.2,.6,.2],1,b.x);}
+  const mn=S.W<S.H?.52:.40;for(const b of g.eb){const v=Math.hypot(b.vx||0,b.vy||0)||1,d=[(b.vy||0)/v,0,-(b.vx||-1)/v],r=Math.max((b.r||5)*M*(b.hm>0?2.1:1.7),mn),p=W3(b.x,b.y),lng=!(b.ew||b.k==='m'),hl=b.k==='n'?r*2.1:b.k==='r'?r*1.9:r*clamp(v/70,2.6,6);
+   if(S.sil&&!OLD){const c=PINK,w=b.k==='n'?.8:b.k==='r'?.95:.46;let q=warp(p,b.r||5);if(!lng){body('ball',q,d,r*1.1,r*1.1,r*1.12,c,0);for(let k=0;k<3;k++){const g=t*.9+k*1.047;body('ball',q,[Math.cos(g),0,Math.sin(g)],r*.2,r*.2,r*1.9,[.16,.05,.10],2,0,0);}if(AV.log)AV.log.push({b,pts:[[q[0],q[2]]]});}
+    else{q=warp(add(p,d,r*.3),b.r||5);let len=2*hl,u;for(let i=0;i<9;i++,len*=.6){u=warp(add(p,d,-len),b.r||5);let bad=0;for(let k=1;k<=6&&!bad;k++)bad=inside(q[0]+(u[0]-q[0])*k/6,q[2]+(u[2]-q[2])*k/6);if(!bad)break;}
+     const e=sub(q,u),n=Math.hypot(...e)||1,f=n>.05?e.map(x=>x/n):d,G=b.k==='r'?r*2.6:b.k==='n'?0:r*5,z=add(u,f,-G),on=G>0&&!inside(z[0],z[2])&&!inside((z[0]+u[0])/2,(z[2]+u[2])/2);
+     body('ball',q.map((x,i)=>(x+u[i])/2),f,r*w,r*w,Math.max(n/2,r*w),c,0);if(on)put(z,add(u,f,n*.15),b.k==='r'?r*.7:r*.42,b.k==='r'?[2.2,.6,.2]:[1.5,.06,.12],b.k==='r'?1:3,b.k==='r'?b.x:0);
+     if(AV.log){const pts=[];for(let k=0;k<8;k++)pts.push([q[0]+(u[0]-q[0])*k/7,q[2]+(u[2]-q[2])*k/7]);if(on)pts.push([z[0],z[2]]);AV.log.push({b,pts});}}
+    D.push([q,[1,.10,.08],.8,3.4]);continue;}
+   if(AV.log){const pts=[];for(let k=0;k<8;k++)pts.push([p[0]+d[0]*(hl-hl*2*k/7),p[2]+d[2]*(hl-hl*2*k/7)]);if(lng&&b.k!=='n')pts.push([p[0]-d[0]*(hl+5*r),p[2]-d[2]*(hl+5*r)]);AV.log.push({b,pts:lng?pts:[[p[0],p[2]]]});}
+   if(b.k==='n')body('ball',p,d,r*.8,r*.8,r*2.1,PINK,0);else if(b.k==='r'){body('ball',p,d,r*.95,r*.95,r*1.9,PINK,0);put(add(p,d,-r*1.6),add(p,d,-r*4.5),r*.7,[2.2,.6,.2],1,b.x);}
     else if(b.ew||b.k==='m'){body('ball',p,d,r*1.1,r*1.1,r*1.12,PINK,0);for(let k=0;k<3;k++){const q=t*.9+k*1.047;body('ball',p,[Math.cos(q),0,Math.sin(q)],r*.2,r*.2,r*1.9,[.16,.05,.10],2,0,0);}}else {const l=r*clamp(v/70,2.6,6);body('ball',p,d,r*.46,r*.46,l,PINK,0);put(add(p,d,-l-r*5),add(p,d,-l*.7),r*.42,[1.5,.06,.12],3);}
     {const q=add(p,S.v.fw,r*1.3);}D.push([p,[1,.10,.08],.8,3.4]);}
   for(const p of g.pk){if(p.t==='shard')continue;const q=W3(p.x,p.y+Math.sin(p.bob)*3,.3),k=p.t+(p.k||'')+'';body('puck',q,[Math.sin(t*1.3+p.bob)*.16,.86,.5],S.W<S.H?1.42:1.25,S.W<S.H?1.42:1.25,.42,[.62,.92,1],4,0,1,icon(k,p,t));lamp(q,[.6,.8,.9],.4,3.4);}
@@ -219,6 +251,10 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
   // light of my guns at the nose
   if(!g.dead)for(const b of g.pb)if(Math.abs(b.y-P.y)<16&&b.x-P.x>0&&b.x-P.x<62)muz=1;if(muz){const q=W3(P.x+48,P.y);put(q,q,.9,[.5,1.1,1.7],0);lamp(q,[.35,.75,1],.9,4.5);}}
  return{L,B,F,D,n};}
+// my hull is hit: thrown away from the point and rolled over it, once, then it settles. h.off = the point on the hull, from the place that counts
+function knock(t,o,p){const k={x:0,z:0,r:0};S.hurt=null;for(const h of S.hits){if(!h.own)continue;const a=t-h.t,l=Math.hypot(h.dx,h.dy)||1;if(!h.off){const q=pos(h.x,h.y);let x=q[0]-p[0],z=q[2]-p[2],n=Math.hypot(x,z);if(n<.08){x=-h.dx;z=-h.dy;n=l;}x/=n;z/=n;const e=S.sil?edge(x,z):2;h.off=[x*e*.66,.45,z*e*.66];h.p=add(p,h.off);}
+  if(h.own!==1||a<0)continue;if(o.shake!==0&&a<1.4){const f=ss(-.01,.05,a)*Math.exp(-a*5)*1.15,s=Math.abs(h.off[0])>.25?Math.sign(h.off[0]):hsh(h.t*7)>.5?1:-1;k.x+=(h.dx/l*.55-s*.65)*f;k.z+=h.dy/l*f;k.r+=s*.62*Math.sin(Math.min(a*7.5,6.283))*Math.exp(-a*1.6);}
+  if(a<2.6)S.hurt={k:a<.08?.62:Math.max(0,1-(a-.08)/.07)*.25,e:Math.exp(-a*2.4),at:[p[0]+k.x+h.off[0],p[1]+h.off[1],p[2]+k.z+h.off[2],1-ss(1.4,2.6,a)]};}return k;}
 const a0=x=>(x-VW/2)*MP;
 // the owner's pictures of the pick-ups, each once in one texture
 function icon(k,p,t){let i=S.ic.get(k);if(!i)S.ic.set(k,i={n:S.ic.size%32,k:0,t:-9});if(i.k<6&&t-i.t>.4||t<i.t){i.k++;i.t=t;const x=S.ix,X=i.n%8*128,Y=(i.n>>3)*128;x.save();x.clearRect(X,Y,128,128);x.beginPath();x.rect(X,Y,128,128);x.clip();x.translate(X+64,Y+64);x.scale(2.9,2.9);try{S.env.paint(x,p,t);}catch(e){}x.restore();S.idirty=1;}return i.n;}
@@ -231,7 +267,7 @@ function dress(a,D){const{p,z,m,P,boss,brk}=a,h=a.a,C=[];for(const l of S.near){
  const LP=[],LC=[],LS=[],base=C[4]?C[4][0]:0,dir=[0,.6,.2];for(let k=0;k<4;k++){const l=C[k]||[0,[0,99,0],[0,0,0],0],e=l[0]?(1-base/l[0])*l[3]*(h.me?6.:3.):0,c=l[2];LP.push(...l[1]);LC.push((c[0]*.8+.14)*e,(c[1]*.8+.16)*e,(c[2]*.8+.14)*e);LS.push(1.2,5,1.2);const d=sub(l[1],p),q=Math.hypot(...d)||1;for(let j=0;j<3;j++)dir[j]+=d[j]/q*(l[0]-base)*3;}
  for(let k=0;k<2;k++){const l=E[k]||[0,[0,99,0],[0,0,0],0];LP.push(...l[1]);LC.push(...l[2].map(c=>c*l[3]));LS.push(.6,.6,.6);}
  const OC=Array.from(m.OC);if(P.own)for(let k=0;k<3;k++)OC[k]=P.own[k];else for(let k=0;k<9;k+=3)if(OC[k+2]>1.6*OC[k+1]&&OC[k]>1.2*OC[k+1]){OC[k]+=OC[k+2]*.5;OC[k+1]=OC[k]*.4;OC[k+2]=OC[k]*.06;}else if(OC[k]>2*OC[k+1])OC[k+1]=OC[k]*.38;if(!h.me)for(let k=0;k<9;k++)OC[k]*=.45;if(h.open||h.arm)for(let k=0;k<9;k++)OC[k]*=2;
- const u={M:a.M,pos:p,scale:z,OP:m.OP,OC,uB:P.pt.B,uE:P.pt.E,uJ:m.J||Z96,uK:m.K||Z96,uA:m.A||Z96,Cc:m.Cf,LP,LC,LS,seed:h.sd,sd:h.sd,hero:h.me?1:0,lift:h.me?S.W<S.H?1.7:1.15:boss?1.7:.62,hit:h.hit*.6,key:h.me?[1.45,1.40,1.42]:boss?[1.6,1.55,1.55]:[1.35,1.30,1.24],ph:h.ph||1,arm:h.arm,brk,sq:h.sq?1:0};
+ const u={M:a.M,pos:p,scale:z,OP:m.OP,OC,uB:P.pt.B,uE:P.pt.E,uJ:m.J||Z96,uK:m.K||Z96,uA:m.A||Z96,Cc:m.Cf,LP,LC,LS,seed:h.sd,sd:h.sd,hero:h.me?1:0,lift:h.me?S.W<S.H?1.7:1.15:boss?1.7:.62,hit:h.me&&!OLD?S.hurt?S.hurt.k:0:h.hit*.6,SCO:h.me&&S.hurt?S.hurt.at:[0,-99,0,0],SCE:h.me&&S.hurt?S.hurt.e:0,key:h.me?[1.45,1.40,1.42]:boss?[1.6,1.55,1.55]:[1.35,1.30,1.24],ph:h.ph||1,arm:h.arm,brk,sq:h.sq?1:0};
  const l=Math.hypot(...dir),f=[-.58,.72,.38],x0=cross([0,1,0],f),q=Math.hypot(...x0),x=x0.map(k=>k/q),y=cross(f,x),hh=m.len*z*.72,A=new Float32Array(16),B=new Float32Array(16),tx=a.i%4,ty=a.i>>2&3;[x,y,f].forEach((e,r)=>{const g=r===2?-1:1,w=-dot(e,p);for(let j=0;j<3;j++)A[j*4+r]=g*e[j]/hh;A[12+r]=g*w/hh;});A[15]=B[15]=1;
  for(let c=0;c<4;c++){B[c*4]=A[c*4]/8;B[c*4+1]=A[c*4+1]/8;B[c*4+2]=A[c*4+2]/2;}B[12]+=(tx+.5)/4;B[13]+=(ty+.5)/4;B[14]+=.5;u.SVP=B;u.LVP=A;u.tile=[tx,ty];return u;}
 const own=m=>{const gl=S.gl;gl.bindVertexArray(m.vao);const b=gl.getVertexAttrib(0,gl.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING);m.street=gl.createVertexArray();gl.bindVertexArray(m.street);gl.bindBuffer(gl.ARRAY_BUFFER,b);for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,i*12);}return m.street;};   // the models' own arrays also carry the old look's rows per ship
@@ -284,4 +320,4 @@ AV.draw=(t,scroll,o={})=>{const{gl,s}=S,P=s.P;if(S.W!==gl.canvas.width||S.H!==gl
  for(let i=1;i<11;i++)bind(i,null);bind(1,null,1);gl.bindVertexArray(null);gl.useProgram(null);gl.activeTexture(gl.TEXTURE0);gl.enable(gl.DITHER);gl.depthMask(true);};
 // the scene's lanes on the road; its flying cars stay away (a player takes them for enemies)
 const LANES=[[1.9,.02,13,.55],[5.35,.02,11,.55],[8.9,.02,6,.45],[-1.9,.02,-12,.55],[-5.35,.02,-10,.55],[-8.9,.02,-6,.45],[7,20,20,-1],[-10,24,-22,-1],[-12,14,16,-1],[10,17,-18,-1]].flat();
-window.AVENUE=AV;})();
+AV.OLD=OLD;window.AVENUE=AV;})();

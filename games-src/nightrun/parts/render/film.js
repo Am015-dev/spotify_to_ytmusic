@@ -10,21 +10,26 @@ const FILMV=window.FILMV=(()=>{
   const MOOD={get(di){const n=['bank','ufer','docks','messe','athens'][di];return CITY.MOODS[n]?n:null;}};   // by district; a place without a mood keeps its painted picture
   const PLAIN=/^(gtank|gturret|gwalker|efdrone|fk-crawler|fk-bait|minelayer|ebomber|bomber|ecarrier|carrier|shielder|healer)$/;   // coordinator, 28 Dec: plainer than the owner's picture, so the sprite stays until the model says rich: 1 in MODELS.TYPES
   const ACT=+(Q.get('act')||(AVE?1:0)),WARM=+(Q.get('warm')||0);   // round 2 (movement) and the warm ship: off until the owner has seen proof/film/grey-2.mp4 and warm.jpg
-  const F={grey:Q.get('grey')==='1',act:ACT,no:0,t0:0,on:false,C:null,A:null,q:0,why:'',rows:[],hits:[],n:0,last:-1,dts:[],mem};
+  const F={grey:Q.get('grey')==='1',act:ACT,no:0,t0:0,on:false,C:null,A:null,q:0,why:'',rows:[],hits:[],eb:[],pb:[],hq:0,gz:null,hurt:-9,side:[0,-1],n:0,last:-1,dts:[],mem};
+  // the new flight's DASH and EMP: picture inside the page (as files they waited behind the stage's big downloads), ring without mask and filter
+  if(AVE){document.documentElement.classList.add('ave');const s=document.createElement('style'),B='html.ave #touch button#';s.textContent=['Dash','Emp'].map((n,i)=>B+'b'+n+'{background-image:none;filter:none;border-radius:50%}'+B+'b'+n+'::after{inset:-3px;font-size:0;-webkit-mask:none;mask:none;background:url('+['@@DASHPIC@@','@@EMPPIC@@'][i]+') center/76% no-repeat,radial-gradient(farthest-side,#0a1420 calc(100% - 5px),transparent calc(100% - 4px)),conic-gradient(var(--rc,#19e3ff) calc(var(--f,1)*360deg),#ffffff30 0)}').join('')+B+'bDash.rgE::after,'+B+'bEmp.rgE::after{opacity:.6}html.aveF #stage{overflow:visible}html.aveF #stage.p:not(.sd) #frame{top:0;transform:translate(-50%,0);box-shadow:none}';document.head.append(s);}
   const K=new WeakMap();let c=null,gl=null,port=false,tall=false,lost=0,U=1,booting=0;
   /* ---- brakes for the graphics card (owner, 28 Dec: "on exit freezes machines even powerful ones"; proof/exit-REPORT.md) ----
      size: a new size waits until it has stood still for 200 ms (leaving full screen sends many; each used to throw away and build 226 MB); never more points than CAP; behind the menus the small MENU size.
      busy/sent: one unfinished picture on the card, never a queue; two pictures in a row over 250 ms = one step down at once, in menus too. A pinned step (?film=N, tests and recordings) draws every picture. */
   const CAP=3.7e6,MENU=.6e6;let sync=null,late=0;
   const capped=(w,h,m)=>{const k=Math.min(1,Math.sqrt((m?MENU:CAP)/(w*h)));return[Math.round(w*k),Math.round(h*k)];};
+  // ?sky=avenue on a phone held upright: the picture fills the whole screen, behind the score, the buttons and the safe areas; the 9:16 frame of the HUD moves to the top. BOX = the picture in shares of that frame: left, top, width, height
+  let BOX=[0,0,1,1];const lay=()=>{BOX=[0,0,1,1];const on=AVE&&port&&!AVE.OLD&&!F.lent;document.documentElement.classList.toggle('aveF',!!on);if(on){const r=frame.getBoundingClientRect(),w=innerWidth,h=innerHeight;if(r.width>2&&r.height>2)BOX=[-r.left/r.width,-r.top/r.height,w/r.width,h/r.height];}
+    if(c)c.style.cssText='position:absolute;z-index:-1;left:'+BOX[0]*100+'%;top:'+BOX[1]*100+'%;width:'+BOX[2]*100+'%;height:'+BOX[3]*100+'%';if(ed)Object.assign(ed.style,{inset:'auto',left:BOX[0]*100+'%',top:BOX[1]*100+'%',width:BOX[2]*100+'%',height:BOX[3]*100+'%'});};let ed=null;
   const still=k=>{const n=performance.now();if(F.szk!==k){F.szk=k;F.szt=n;}return n-F.szt>=200;};
   const size=(W,H,m)=>{const[w,h]=capped(W,H,m);if(c.width===w&&c.height===h){F.szk='';F.menu=m;return;}if(F.busy()||m===F.menu&&c.width>2&&!still(w+'x'+h))return;F.menu=m;F.szk='';c.width=w;c.height=h;};
   F.busy=()=>{if(!sync)return false;if(gl.getSyncParameter(sync,gl.SYNC_STATUS)!==gl.SIGNALED)return true;gl.deleteSync(sync);sync=null;return false;};
   F.sent=down=>{if(PIN>=0)return;const s=sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();setTimeout(()=>{if(document.hidden)return;if(sync!==s||!F.busy()){late=0;return;}if(++late>1){late=0;down(250);}},250);};
   F.want=()=>Q.has('look')?Q.get('look')!=='classic':SET.look!=='classic'&&!mem.slow;
-  const drop=why=>{F.on=F.live=false;F.why=why||'';F.C=F.A=null;if(c)c.remove();if(gl){const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();}c=gl=sync=null;F.lent=0;F.lk='';late=0;};
+  const drop=why=>{F.on=F.live=false;document.documentElement.classList.remove('aveF');F.why=why||'';F.C=F.A=null;if(c)c.remove();if(gl){const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();}c=gl=sync=null;F.lent=0;F.lk='';late=0;};
   function boot(){booting=0;if(F.on||F.away||document.hidden||!F.want()||lost)return;port=wcv!==cv;tall=port||!!AVE;U=tall?402/H:1440/W;
-    c=document.createElement('canvas');c.id='film';c.style.cssText='position:absolute;inset:0;z-index:-1;width:100%;height:100%';[c.width,c.height]=capped(cv.width,cv.height);F.menu=false;
+    c=document.createElement('canvas');c.id='film';lay();[c.width,c.height]=capped(cv.width*BOX[2],cv.height*BOX[3]);F.menu=false;
     gl=c.getContext('webgl2',{alpha:false,antialias:true,depth:true,powerPreference:'high-performance'});if(!gl){c=null;lost=9;F.why='no WebGL2';return;}
     const me=c;c.addEventListener('webglcontextlost',e=>{if(me!==c)return;e.preventDefault();lost++;c.remove();c=gl=sync=null;F.lent=0;F.lk='';F.on=F.live=false;F.C=F.A=null;F.why='graphics lost';});
     const o={w:tall?H*U:W*U,h:tall?W*U:H*U,portrait:tall,seed:7};F.di=G.di;
@@ -45,13 +50,13 @@ const FILMV=window.FILMV=(()=>{
   // is this picture drawn in the new look? (called once a picture by PURL.draw)
   F.go=()=>{const l=F.live=go();if(l!==F.skin){F.skin=l;applyTheme();}return l;};   // the new ships wear the bought colour themselves: no filter over the canvas, it would tint the enemy shots
   // STREET (film/street-game.js): on foot the one canvas lies behind #footC; the city keeps no pictures meanwhile and gets the canvas back with the next flight picture
-  F.pin=PIN;F.tooSlow=ms=>slow(ms,36);F.lend=L=>{if(!F.on&&!F.away&&F.want()&&!lost&&!F.why)boot();if(!F.on)return null;const f=L.cv,w=f.width,h=f.height;if(!F.lent){if(F.busy())return null;F.lent=1;c.hidden=false;c.width=c.height=2;F.menu=false;F.C.size(tall?H*U:W*U,tall?W*U:H*U);f.before(c);}
+  F.pin=PIN;F.tooSlow=ms=>slow(ms,36);F.lend=L=>{if(!F.on&&!F.away&&F.want()&&!lost&&!F.why)boot();if(!F.on)return null;const f=L.cv,w=f.width,h=f.height;if(!F.lent){if(F.busy())return null;F.lent=1;lay();c.hidden=false;c.width=c.height=2;F.menu=false;F.C.size(tall?H*U:W*U,tall?W*U:H*U);f.before(c);}
     size(w,h,false);const s=f.style,k=[s.left,s.top,s.width,s.height].join();if(F.lk!==k){F.lk=k;c.style.cssText='position:absolute;left:'+s.left+';top:'+s.top+';width:'+s.width+';height:'+s.height;}return{gl,c,q:F.q};};
-  const unlend=()=>{F.lent=0;F.lk='';if(window.STREET)STREET.free();if(window.AVST)AVST.free();c.style.cssText='position:absolute;inset:0;z-index:-1;width:100%;height:100%';F.menu=undefined;cv.after(c);};
+  const unlend=()=>{F.lent=0;F.lk='';if(window.STREET)STREET.free();if(window.AVST)AVST.free();lay();F.menu=undefined;cv.after(c);};
   const go=()=>{if(F.away)return false;if(!F.on){if(!booting&&!lost&&F.want()&&!F.why){booting=1;setTimeout(boot,running?0:300);}return false;}
     if(F.lent){if(FOOT.on)return false;unlend();}
     if(!F.want()){drop();return false;}if((wcv!==cv)!==port){if(still('turned'))drop();return false;}
-    size(cv.width,cv.height,!running&&PIN<0);
+    if(AVE&&(F.lz=(F.lz|0)+1)%20===0)lay();size(Math.round(cv.width*BOX[2]),Math.round(cv.height*BOX[3]),!running&&PIN<0);
     const old=!MOOD.get(G.di);if(c.hidden!==old)c.hidden=old;if(old)return false;
     if(F.di!==G.di){F.di=G.di;CITY.mood(MOOD.get(G.di));}return true;};
   const wall=(x,y,k,p,t)=>{if(SET.flash)CITY.flash(x,y,k,SET.flash===2?p:p*.4,t);};   // Settings > Flash intensity
@@ -64,18 +69,27 @@ const FILMV=window.FILMV=(()=>{
   F.draw=(t,sh)=>{if(F.busy())return;try{draw(t,sh);F.sent(ms=>F.q<CITY.LAST?step(ms,port?24:12):slow(ms,250));}catch(e){console.warn('film look: '+e.message);lost=9;drop('a drawing error');}};   // never stops the game: the next picture is classic
   const paint=(x,p,t)=>{const o=ctx;ctx=x;try{if(p.t==='pw')PW.coin(p.k,16);else pkPaint(p,t);}finally{ctx=o;}};   // one pick-up picture of the owner on another canvas
   // ?sky=avenue: the field lies in the depth of the street, up = forward on every screen. at(): where a place of the game is seen (HUD units), pick(): where on the field a finger points
-  F.up=()=>!!AVE&&F.live;F.at=(x,y)=>{const q=AVE.field(x,y);return port?[q[0]*H,q[1]*W]:[q[0]*W,q[1]*H];};F.pick=(u,v)=>AVE.game(u,v);
-  const draw=(t,sh)=>{if(t<F.last){F.hits=[];F.n=0;}F.last=t;const L=F.rows;L.length=0;if(F.cold.length&&!G.en.length&&!G.eb.length)F.A.warm([F.cold.shift()]);   // models are built one a picture, behind the title or between fights, not at first sight
+  F.up=()=>!!AVE&&F.live;F.at=(x,y)=>{const f=AVE.field(x,y),q=[BOX[0]+f[0]*BOX[2],BOX[1]+f[1]*BOX[3]];return port?[q[0]*H,q[1]*W]:[q[0]*W,q[1]*H];};F.pick=(u,v)=>AVE.game((u-BOX[0])/BOX[2],(v-BOX[1])/BOX[3]);
+  NR.on('hurt',()=>{F.hq=1;});NR.on('graze',()=>{let d=1e9;for(const b of G.eb){const q=Math.hypot(b.x-P.x,b.y-P.y);if(q<d&&b.g){d=q;F.gz={x:b.x,y:b.y,vx:b.vx,vy:b.vy};}}});
+  // the edge of the screen on the side the shot came from glows red (Settings > Flash intensity)
+  const red=t=>{const a=t-F.hurt,k=a>=0&&a<.55?(1-a/.55)**1.5*(SET.flash===0?0:SET.flash===1?.6:1):0;if(!k&&!ed)return;if(!ed){ed=document.createElement('div');ed.id='hitEdge';ed.style.cssText='position:absolute;inset:0;pointer-events:none;opacity:0;z-index:2';frame.append(ed);lay();}
+    if(k&&ed._t!==F.hurt){ed._t=F.hurt;const m=Math.max(Math.abs(F.side[0]),Math.abs(F.side[1]))||1;ed.style.background='radial-gradient(ellipse '+(Math.abs(F.side[0])>Math.abs(F.side[1])?'22% 75%':'75% 20%')+' at '+(50+50*F.side[0]/m)+'% '+(50+50*F.side[1]/m)+'%,#ff2a2ad0,#ff202070 50%,transparent)';}ed.style.opacity=k.toFixed(2);};
+  const draw=(t,sh)=>{if(t<F.last){F.hits=[];F.n=0;F.eb=[];F.pb=[];F.hq=0;F.gz=null;F.hurt=-9;F.hp=P.hp;}F.last=t;const L=F.rows;L.length=0;if(F.cold.length&&!G.en.length&&!G.eb.length)F.A.warm([F.cold.shift()]);   // models are built one a picture, behind the title or between fights, not at first sight
    
     for(const e of G.en){const k=F.has(e);if(!k)continue;let m=K.get(e);if(!m)K.set(e,m={id:++F.n,hp:e.hp,t:-1,vx:0,x:e.x,u:t,ph:e.ph||1});
       if(t>m.u){m.vx=(e.x-m.x)/(t-m.u);m.x=e.x;m.u=t;}m.now=ACTORS.intent(e,m,t,P,e.type==='boss'&&BPL.k(e)>=1);
       if(e.type==='boss'&&e.ph>m.ph){m.ph=e.ph;m.pt=t;F.hits.push(push({kind:'hit',act:1,t,id:m.id,power:5},e.x-e.r*.6,e.y-e.r*.5,1,0));}   // a plate goes: the giant staggers
      if(e.type!=='boss')e._fs=0;
       L.push(...rows(e,k,m,t));
-      if(e.hp<m.hp&&e.flash>0&&t-m.t>.07){m.t=t;F.hits.push(push({kind:'hit',t,id:m.id,power:.3},e.x-e.r*.7,e.y+Math.sin(m.id*7+t*9)*e.r*.4,1,0));}m.hp=e.hp;}
+      if(e.hp<m.hp&&e.flash>0&&t-m.t>.07){m.t=t;const b=F.pb.find(b=>b.dead&&Math.hypot(b.x-e.x,b.y-e.y)<e.r+(b.rad||0)+18),l=b&&Math.hypot(b.vx,b.vy)||1;   // where my shot really ended
+        F.hits.push(b?push({kind:'hit',t,id:m.id,power:.3,foe:1},b.x,b.y,b.vx/l,b.vy/l):push({kind:'hit',t,id:m.id,power:.3,foe:1},e.x-e.r*.7,e.y+Math.sin(m.id*7+t*9)*e.r*.4,1,0));}m.hp=e.hp;}F.pb=G.pb.slice();
     for(const h of F.hits)if(h.end&&h.a)L.push(...h.a);
     if(!G.dead&&F.ship())L.push(push({id:'me',kind:F.ship(),len:ACTORS.shipLen(shipDef().id,PURL.pl()*U),lead:lead()},P.x,P.y));
-    if(P.hp<F.hp&&!G.dead){F.hurt=t;F.hits.push(push({kind:'hit',act:1,t,id:'me',power:1.6},P.x+14,P.y+Math.sin(t*37)*12,-1,0));}F.hp=P.hp;   // my ship is hit: the same kind of row
+    // my ship is hit: a row at the place where the shot ended. own 1 = the hull took it, 2 = shield or grace took it (the shot still ends and is seen), 3 = a near miss. Shots that ended on me are found by comparing with the last picture
+    {const ends=!G.dead&&P.dashT<=0?F.eb.filter(b=>b.dead&&Math.hypot(b.x-P.x,b.y-P.y)<(b.r||5)+16):[],hull=(P.hp<F.hp||F.hq)&&!G.dead,me=(b,own)=>{const l=Math.hypot(b.vx,b.vy)||1;F.hits.push(push({kind:'hit',act:1,t,id:'me',power:own===1?1.6:.01,own},b.x,b.y,b.vx/l,b.vy/l));};
+      if(hull&&!ends.length)ends.push({x:P.x+8,y:P.y+Math.sin(t*37)*6,vx:-1,vy:0});ends.forEach((b,i)=>me(b,hull&&!i?1:2));if(F.gz&&!G.dead)me(F.gz,3);
+      if(hull){F.hurt=t;const l=Math.hypot(ends[0].vx,ends[0].vy)||1;F.side=[-ends[0].vy/l*(tall?1:0)-(tall?0:ends[0].vx/l),tall?ends[0].vx/l:-ends[0].vy/l];if(AVE&&!AVE.OLD)try{if(navigator.vibrate)navigator.vibrate(60);}catch(e){}}
+      F.hq=0;F.gz=null;F.eb=G.eb.slice();F.hp=P.hp;if(AVE&&!AVE.OLD)red(t);}
     if(!F.grey)ACTORS.arms({G,P,WP,WS,AX,SH,TP,PW,PURL,W,U,port,bolt:!!AVE},t,push,L,wall);   // film/actor-weapons.js: every own shot, blades, mines, fields, drones, pick-up stands, shield, dash, EMP
     for(let i=ART.fx.length-1;i>=0;i--){const q=ART.fx[i];if(/muzzle/.test(q.k)?F.ship():/hit/.test(q.k)&&G.en.some(e=>F.has(e)&&Math.hypot(e.x-q.x,e.y-q.y)<e.r+40))ART.fx.splice(i,1);}   // models have their own sparks; the painted ones are partly pink
     F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)if(F.act||!h.act)L.push(h);
