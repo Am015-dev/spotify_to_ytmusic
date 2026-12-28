@@ -36,7 +36,7 @@ def water():
     """a film of blue clay smeared over glass, strand by strand, with a wet varnish on it"""
     g = G('water'); c = g.X('ShaderNodeAttribute', attribute_name='Col'); st = g.noise((.6, 1, 7), 3.2, 5, .8); sm = g.noise((.35, 1, 2.2), 1.3, 4, 1.4); fine = g.noise(k=22, d=5, rough=.6)
     b = g.mix(g.ramp(st, .32, .68), g.mix(1., c, (.62, .66, .78), 'MULTIPLY'), g.mix(.14, c, (.75, .93, 1.))); b = g.mix(g.ramp(g.noise(k=24, d=2), .75, .77, 0, .5), b, (.55, .72, .8))
-    return g.done(g.bsdf(b, g.ramp(sm, .35, .7,   .42, .62), 0., g.bump(g.math('ADD', g.math('MULTIPLY', st, .7), g.math('MULTIPLY', fine, .12)), .5, .05), Subsurface_Weight=.22, Subsurface_Radius=(.35, .7, 1.), Subsurface_Scale=.10, Coat_Weight=.4, Coat_Roughness=.2))
+    return g.done(g.bsdf(b, g.ramp(sm, .35, .7,   .42, .62), 0., g.bump(g.math('ADD', g.math('MULTIPLY', st, .7), g.math('MULTIPLY', fine, .12)), .5, .05), Subsurface_Weight=.22, Subsurface_Radius=(.35, .7, 1.), Subsurface_Scale=.10, Coat_Weight=.26, Coat_Roughness=.2))
 @memo
 def biscuit(col='#c98a43', cho=0):
     g = G('biscuit' + col); n = g.noise(k=7, d=8, rough=.7); c = lin(col); b = g.mix(g.ramp(n, .3, .7), tuple(c * .55), tuple(np.minimum(c * 1.25, 1))); b = g.mix(g.ramp(g.geo.outputs['Pointiness'], .505, .56, 0, .55), b, tuple(c * (.45, .33, .22))); return g.done(g.bsdf(b, .82 if not cho else .38, 0., g.bump(g.math('ADD', n, g.math('MULTIPLY', g.noise(k=40, d=3), .4)), .7, .045), Subsurface_Weight=.08, Subsurface_Scale=.05))
