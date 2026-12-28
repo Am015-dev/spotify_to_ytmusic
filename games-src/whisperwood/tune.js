@@ -84,7 +84,9 @@ function child(row, N, base) {
   process.stdout.write(JSON.stringify(out));
 }
 
-if (process.argv[2] === '--row') {
+if (require.main !== module) {
+  module.exports = { careful };
+} else if (process.argv[2] === '--row') {
   child(+process.argv[3], +process.argv[4], +process.argv[5]);
 } else {
   const N = +process.argv[2] || 1200, BASE = process.argv[3] !== undefined ? +process.argv[3] : 3000000, t = Date.now();

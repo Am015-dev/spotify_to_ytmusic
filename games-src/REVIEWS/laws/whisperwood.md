@@ -1,4 +1,4 @@
-# whisperwood: laws 1 to 3, measured (scripts/measure-laws.js, 2026-12-28 00:33 UTC)
+# whisperwood: laws 1 to 3, measured (scripts/measure-laws.js, 2026-12-28 01:17 UTC)
 
 Played: Play: three keepers, plain wood, Easy; the page marks line, lit and go itself (data-law). The numbers stand in laws.json; the faults, most frequent first:
 
@@ -9,8 +9,13 @@ Played: Play: three keepers, plain wood, Easy; the page marks line, lit and go i
 
 ## phone
 
-- Law 1: 35 touches, 52 distances, median 178 px (at most 181), 0 far (over 362 px), longest 348 px.
+- Law 1: 35 touches, 52 distances, median 146 px (at most 181), 2 far (over 362 px), longest 393 px.
+  - 2 x touch to touch: "To begin, put it here or touch another hex." to go "Put it here"
 - Law 2: 35 waits, 0 silent.
+
+## Law 3
+
+- 40 games each: random wins 0 % on Normal (under 10), 0 % on Easy (under 20), always the hint wins 27.5 % on Normal (under 60). One legal move only: 0 % of 237 decisions (under 25).
 
 ## Pictures for the blind test (a stranger says what to do next; the key is here, do not show it)
 

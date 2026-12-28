@@ -246,6 +246,7 @@ html.wm-clean #cards .ladder,html.wm-clean #bulbbtn{display:none}
   #edgea .ea small{font-size:16px}
 }
 @media (min-width:1000px) and (max-width:1599px){.cc{grid-template:"n b" auto "p p" auto "l l" auto/minmax(0,1fr) auto;padding:6px 8px;gap:2px 4px}.cc b{font-size:20px}.ccn{font-size:16px}.ccp svg{height:calc(var(--ch) - 70px)}#cards{gap:6px}#cards .ladder{justify-content:center}.ladder i{line-height:20px;font-size:14px;min-width:18px;padding:0 2px}.tc{gap:8px;padding:3px 8px}.rots{grid-template-columns:repeat(6,46px)}.held svg{width:96px}.tn{gap:5px}#barstat,.acn{font-size:16px;padding:0 4px}#barstat i{font-size:16px}#corner>#acorn{flex:0 0 64px}}
+@media (min-width:1200px) and (max-width:1599px){#cards .ladder{flex-wrap:nowrap;gap:2px}#cards .ladder i:not(.txt){font-size:13px;min-width:12px;padding:0 1px}}
 @media (min-width:1000px) and (max-width:1199px){.ladder{flex-wrap:nowrap;gap:2px}.ladder i{font-size:14px;min-width:15px;padding:0 1px;white-space:nowrap;letter-spacing:-.3px}}
 /* the buttons of the tile in my hand lie at the tile */
 #gbar{position:absolute;z-index:4;display:none;flex-direction:column;gap:6px}
@@ -318,7 +319,7 @@ html.wm-placing #acts:has(.wpick){grid-template:minmax(0,1fr) auto/minmax(0,1fr)
 /* ===== the staged first game (first.js): one strip over the one line, always the same height, so nothing jumps ===== */
 #fgt{display:flex;align-items:center;gap:12px;box-sizing:border-box;height:68px;overflow:hidden;margin:0 0 6px;padding:4px 14px;border-radius:12px;background:#234f3a;color:#fff;font-size:17px;line-height:1.2}#fgt[hidden]{display:none}#fgt b{font-weight:700;font-size:16px}
 html.wm-fgcard #dock{pointer-events:none}html.wm-fgcard #dock *{pointer-events:none!important}
-.fgx{display:flex;flex-direction:column;min-width:0}.fgn{font-size:13px;font-weight:600;opacity:.9}
+.fgx{display:flex;flex-direction:column;min-width:0}.fgn{font-size:13px;font-weight:600;color:#e6efe9}
 .wm-first .tsug{outline:4px solid #ffc42e!important;outline-offset:2px;border-radius:12px;animation:fgr 1s infinite alternate}@keyframes fgr{to{outline-color:#fff3c4;outline-offset:5px}}
 .wm-first #map .tsug{outline:none!important;animation:none}
 .fgc .fgk{color:#2f6b4c;font-size:15px}.fgc .g1 span{font-weight:500}.fgc p{line-height:1.3}.fgb{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}.fgb button{margin:0;width:auto}.gcard .fgp{font-weight:500}

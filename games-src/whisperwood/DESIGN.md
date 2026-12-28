@@ -36,11 +36,11 @@ Both looks are the same kind of object, `LOOK` (the search round is drawn by tab
 Page rules: reduced motion = no falling or sliding, same waits.
 
 ## The page
-Phone (402x724, 402x670), top to bottom: a 46 px bar (keepers' faces, whose turn, List, Menu); the last lines of what was asked, always in sight; the board, the whole wood at once; directly under it the line "what to do now"; my clue on a paper strip and the Notebook button. No page scroll ever.
+Phone (402x724, 402x670), top to bottom: a 46 px bar (keepers' faces, whose turn, List, Menu); the last lines of what was asked, always in sight; the line "what to do now"; the board, the whole wood at once; my clue on a paper strip and the Notebook button. No page scroll ever.
 The notebook on the phone is a drawer over the lower part; the board moves up so that the touched hex stays seen. Keeper tabs, then all clue kinds as chips, 3 columns, 44 px high: one tap crosses out, one more brings it back.
 Laptop 1366x768: left the keepers and the list, middle the board with the line and my clue under it, right the notebook. From 1600x900: the keepers sit across the table above the board, which keeps about 640 px height so that no way of the eye is over 700 px (law 1).
 Deep wood: a switch "The clue is / is not" above the notebook.
-A touched hex shows its card beside it (laptop) or above/below it (phone), never over it: what the hex is, Pencil, what a no costs, "Ask Wren", "Ask Oake", "Search here". While a card is open the other hexes are calm but can still be touched. A button that cannot be used stays and says why when tapped. A closed hex says who closed it.
+A touched hex shows its card beside it (laptop) or over the list of what happened (phone), so the whole wood stays seen: what the hex is, Pencil, what a no costs, "Ask Wren", "Ask Oake", "Search here". While a card is open the other hexes are calm but can still be touched. A button that cannot be used stays and says why when tapped. A closed hex says who closed it.
 While a hex is touched, the notebook lights every clue kind that would be true there. That is the tool "which kinds of clue would it fit". Clue kinds already crossed out stay crossed out.
 Pencil: tap = a light ring (maybe), tap again = a light cross (not here), again = nothing. Mine only, drawn thin and pale, never like a real mark.
 The list: every line is "Wren asked Oake: no" with small signs; tap it and that hex is ringed and pulses twice.
@@ -57,6 +57,17 @@ End: "Wren found it on turn 12." or "You found it on turn 12." All clues are ope
 ## Play starts
 Play: plain wood, 3 keepers, new puzzle, Easy the first time, afterwards the level chosen last. More: keepers 2 to 5, plain or deep, level, a field for a puzzle number. Today's wood: plain, 3 keepers, seed from the date (year*10000+month*100+day through one rng step), level as chosen, same for everybody.
 Puzzle number: "3P-48213": keepers, P or D, seed below 100000. `?wood=3P-48213` opens it. The number stands at the end, in the menu and in More.
-Places left free on the title, not shown to the player: First game, Journey (step 3).
+Title (step 3): First game, Continue, Play, Journey, Today's wood, Boxes and cards, More, Help.
 Save: after every step, localStorage `whisperwood-1`; Continue on the title only if there is a game. Store the seed, the moves and my notes, not a second copy of the rules state if replaying the moves is exact (it is: engine and rivals are seeded).
 Page object for tests: `window.WW = {G, ui, table: WWTable, board: WWBoard}` (getters), `?seed=` and `?fast=1` (no waits) allowed.
+
+## Step 3: learning and the journey
+table.js calls an optional guide (`ask('turn' | 'line' | 'card' | 'answer' | 'cross' | 'end' ...)`); without one the table is unchanged. The guide speaks and points, the rules stay in engine.js.
+| File | Owns |
+|---|---|
+| guide.js | no page: distances for the reasons, the two pointed-at questions, the riddle of stage 3, strength of the friends and of the 12 stops |
+| src/stages.js | `WWStages`: first game in 4 stages (save `whisperwood-first`), Practise one rule (8), the stage card |
+| src/journeyui.js, src/place.js, journey-story.json | `WWJourney` over shell/gx-journey.js and gx-story.js: stops, saves (`whisperwood-journey`, `-game`); the drawn map, people, backdrops; the words |
+| src/boxpage.js, src/lessons.css | Boxes and cards from the clue data and coverage.json; the look of all step 3 parts and the phone's rows: list, line, wood (`--bh`), clue |
+| first-sim.js, journey-sim.js, lessons-check.js | win rate of a simple learner; win rates of the journey; everything by real taps |
+Friends in the first game do not search before stage 4; that is their choice of move, not a rule. A stop is a new wood at every try.

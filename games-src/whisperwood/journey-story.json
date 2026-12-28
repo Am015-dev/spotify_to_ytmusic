@@ -1,0 +1,48 @@
+{
+"cast":{"you":"You","wren":"Wren","oake":"Oake","linnet":"Linnet","bram":"Bram"},
+"scenes":{
+"open":{"bg":"spring","cast":"wren@22 oake@50","lines":[
+"wren: You took the leaf lantern? Nobody has wanted that one for years. | +you@80 wren!point",
+"you: The letter said: one year, one wood, four keepers and one creature.",
+"oake: A creature nobody has seen. I have written that down every year. | oake>book",
+"you(oh): Then how do you know it is there?",
+"oake(flat): Because every night one hollow is warm. We each notice one thing about it. That is a clue.",
+"wren(sly): And we do not share. Find the hollow before I do, if you can. | wren!hips"]},
+"summer":{"bg":"summer","cast":"you@20 wren@44","lines":[
+"linnet: So you are the new leaf! I heard you from the mill. You step on every twig. | +linnet@78 linnet!laugh",
+"wren(cross): Linnet hears everything and tells you none of it.",
+"linnet: I heard it breathe in May. Slow, like somebody asleep. | linnet!nod",
+"you(oh): Asleep? But the hollow is a different one each night."]},
+"autumn":{"bg":"autumn","cast":"you@18 linnet@40","lines":[
+"bram: Forty years I have carried the paw lantern. You are the first to ask me nothing. | +bram@76 bram>lamp",
+"you: Then I ask now. Have you seen it, Bram?",
+"bram(flat): No. | bram<",
+"linnet(sly): That was very quick. | linnet!nod",
+"bram(sad): It was very true. Mind the leaves, they are loud. | -bram"]},
+"winter":{"bg":"winter","cast":"you@20 oake@48 wren@78","lines":[
+"oake(oh): Snow. And look: tracks. They go from hollow to hollow, every night we searched. | oake!point",
+"wren: It runs away from us?",
+"oake(sad): It moves when the lanterns come. My own book says so. I only never read it backwards. | oake>book",
+"you: Then we have woken it. Every single night, all year. | you!sulk"]},
+"end":{"bg":"night","cast":"you@16 wren@36 oake@56 linnet@76","lines":[
+"you: Here. It is warm. It is still here. | you!point",
+"bram: Forty years ago I stood just so. I put my lantern out and closed my eyes. | +bram@92",
+"wren(oh): So you never saw it. And you knew.",
+"bram: It breathed on my hand. I thought: one of us should let it sleep. | bram!nod",
+"linnet: Then all of us. Lanterns out. | linnet!hide",
+"oake: What do I write in the book?",
+"you: Write what you always write. Nobody has seen it. | *leaf6 you!bow"]}},
+"stops":{
+"s1":{"bg":"spring","foe":"wren","pre":"open","before":["wren: The first hollow of the year is always near the gate. Or so I tell new people. | wren!laugh","you: Is that your clue?","wren(sly): Every mark I put down is true. What I say is only talk."],"won":["wren(oh): You found it? On your first night? | wren!jump","you: It is empty. But the moss is warm."],"lost":["wren: Warm moss, and I was first. Come back tomorrow, it moves. | wren!cheer"]},
+"s2":{"bg":"spring","foe":"oake","before":["oake: Blossom on the paths. I note every petal that lies the wrong way. | oake>book","you: And what does that tell you?","oake(flat): So far, that there are many petals."],"won":["oake: Second hollow, second time empty. That is a pattern. | oake!nod"],"lost":["oake: Page two: the leaf lantern came late. I am sorry. It is what happened. | oake>book"]},
+"s3":{"bg":"spring","foe":"wren","before":["wren(cross): Tonight I do not talk. Talking has cost me two hollows. | wren!hips","you: You are talking now.","wren(cross): That was the last of it."],"won":["wren(sad): I ran straight there, and you were already sitting in it. | wren!sulk","you: Something left just before me. The ferns were still moving."],"lost":["wren: Ha! Silence works. | wren!cheer"]},
+"s4":{"bg":"summer","foe":"linnet","pre":"summer","before":["linnet: Four lanterns now. That is one more pair of ears for you to listen to.","you: I would rather listen to the creature.","linnet(sly): Then be quicker with your feet and slower with your questions."],"won":["linnet: You heard what I did not say. I like that. | linnet!cheer"],"lost":["linnet: You asked beautifully. You also told us everything. | linnet!laugh"]},
+"s5":{"bg":"summer","foe":"oake","before":["oake: Midsummer. The night is only five hours long. I have made a table. | oake>book","linnet: Of what?","oake(flat): Of the nights that were too short. | oake<"],"won":["oake(oh): You were faster than the table. I must draw a new column."],"lost":["oake: The table was right. I hardly dared to hope. | oake!jump"]},
+"s6":{"bg":"summer","foe":"wren","before":["wren: Thunder over the mere. It will not stay in the open tonight.","you: You are worried about it.","wren(flat): I am worried about being second. | wren!shrug"],"won":["you: One hair, long and silver. It smells of rain. | you>hair","wren(oh): Nobody has ever found a hair. | wren!jump"],"lost":["wren: Found, and dry under the big root. It knew before we did. | wren!nod"]},
+"s7":{"bg":"autumn","foe":"bram","pre":"autumn","before":["linnet: All five lanterns lit. I have not seen that since I was small.","you: Does Bram ever win?","linnet: Bram always seems to arrive just too late. Every time."],"won":["bram: Well done. Was it still warm? | bram!nod","you: Very. You sound glad that it was empty."],"lost":["linnet(oh): Beaten to it! And Bram is smiling. Why is Bram smiling?"]},
+"s8":{"bg":"autumn","foe":"linnet","before":["linnet: The deer are shouting. I can hear nothing below them. | linnet!shake","oake: Then tonight we all have only our notes. That is fair. | +oake@52","linnet(cross): It is not fair. It is reading."],"won":["linnet(sad): Found by reading. Do not tell the millstones. | linnet!sulk"],"lost":["linnet: I put my ear to the ground and there it was. Reading! | linnet!laugh"]},
+"s9":{"bg":"autumn","foe":"bram","before":["bram(cross): Leave it for this one night. The first frost is coming.","wren: Leave it? After all this year? | +wren@50 wren!hips","bram(sad): Then at least walk softly."],"won":["you: Bram, you knew which hollow it was. You asked about every other one.","bram(flat): I asked. Every answer was true. | bram!shrug"],"lost":["bram: Gone already. Go home and get warm, all of you. | bram!nod"]},
+"s10":{"bg":"winter","foe":"oake","pre":"winter","before":["oake: The deep wood. In here a clue may tell you where it is not.","you: That sounds like less.","oake: It is exactly as much. It is only harder to like."],"won":["you: Two rings of tracks round the hollow. It waited until the last moment.","oake: I have read the book backwards twice now. | oake!sulk"],"lost":["oake: It moved on. Slowly. I think it is getting tired of us. | oake>book"]},
+"s11":{"bg":"winter","foe":"wren","before":["wren: The longest night. I used to count the days to this one. | wren!shrug","linnet: And now? | +linnet@52","wren(sad): Now I want to be first so that nobody else wakes it."],"won":["wren: You got there first and you did not raise your lantern. Thank you. | wren!bow"],"lost":["wren: I found it. I walked past and said nothing. Then I told you. | wren!sulk"]},
+"s12":{"bg":"night","foe":"bram","before":["bram: Last night of the year. One hollow, five of us. Somebody will find it.","you: And then?","bram: Then that somebody decides. I hope it is you. | bram!nod"],"won":["you: Quiet now, all of you. Come and stand close. | +wren@50"],"lost":["bram: I came too near, and it went. Once more. It is not morning yet. | bram!shake"],"post":"end"}}
+}

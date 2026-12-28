@@ -24,7 +24,7 @@
     return { hex: hex.map(x => total ? x / total : 0), w };
   }
   function choose(V, level, seed) {
-    const L = LEVELS[level], r = P.rng(((seed || 0) * 7919 + V.log.length * 104729 + V.me * 31) >>> 0), m = masks(V.board), mv = V.moves;
+    const L = LEVELS[level] || level, r = P.rng(((seed || 0) * 7919 + V.log.length * 104729 + V.me * 31) >>> 0), m = masks(V.board), mv = V.moves;
     if (mv.length < 2) return mv[0] || null;
     // Easy forgets some markers for good: the same ones every turn
     const marks = V.marks.filter((k, i) => V.voices[k.v].clue || P.rng((seed || 0) * 131 + i * 977 + V.me)() >= L.forget);
