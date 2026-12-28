@@ -87,7 +87,8 @@
     setup: function () { var P = window.__pw = {}; return learnTo('power').then(function () { var l = OA_TEST.E.card(13).lvl - 1; T().act({ t: 'buy', l: l, i: G().pyr[l].indexOf(13) }); return wait(300); }).then(function () {
       P.ring = G().pend && G().pend.h === 'tok' && !!rr(OTUT.target()); var w = twin();
       P.cover = [].some.call(document.querySelectorAll('#board .cell.glow'), function (c) { return ovl(rr(c), w); });
-      P.tno = document.getElementById('lsnbtn').textContent; OTUT.next(); return wait(600); }).then(function () { P.after = OTUT.steps[OTUT.stepNo()].key; }); },
+      P.tno = document.getElementById('lsnbtn').textContent; OTUT.next(); return wait(600); }).then(function through(n) {   // the closing card of stage 2 and the opening card of stage 3 stand between: tap them as the player does
+      if (!document.getElementById('stcard') || n > 3) return; OTUT.next(); return wait(300).then(function () { return through((n || 0) + 1); }); }).then(function () { P.after = OTUT.steps[OTUT.stepNo()].key; }); },
     checks: [
       { kind: 'fn', name: 'a gem pick is pending and ringed', fn: function () { return __pw.ring || 'no pending gem ring'; } },
       { kind: 'fn', name: 'the guide covers no glowing gem', fn: function () { return !__pw.cover || 'guide over a ringed gem'; } },

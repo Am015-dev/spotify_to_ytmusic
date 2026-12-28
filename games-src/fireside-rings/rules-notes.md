@@ -1,6 +1,6 @@
 # Fireside Rings: the rules in our words
 
-**What Play starts:** house rules, 2 players, 12 discs each, full board, first to 100 points (variant `home`). Same as the rule sheet of the box.
+**What Play starts:** match rules, 2 players, 8 discs each, full board, 4 rounds, 2 points a round (variant `tour`; decided 27 Dec: 68 shots fit a phone). The rule sheet of the box (`home`: 12 discs each, first to 100) is one tap away under "Choose a table".
 Sources: BOOK = rule sheet inside the workshop mod (the second mod holds an encyclopedia summary, ENC). MATCH = the players' federation (rules of May 2026, tournament standards of July 2026). CHAMP = rules page of the yearly championship.
 MAKER = shop pages of board makers. FILM = a player's study of 250 filmed shots. OURS = found nowhere, set by us. The number behind a rule is its test in `rules-test.js`.
 

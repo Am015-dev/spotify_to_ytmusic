@@ -1,7 +1,7 @@
 // ===================== the first game as 5 named stages, one per round: bar line, opening card, "I know this", one-time lines =====================
 /* In G.fg (saved with the game): op = the last round whose opening card was closed, skip = rounds the player knows, said = one-time lines and the turn they were said on. */
 const STG = [null,   // [name, what is new and my goal, pictures (stages 1 and 4 open with the map of points: stAim)]
-  ['Explore', 'Most points after 5 rounds wins. On your turn do one main action, then Tamsin does one. Lightning cards are free.'],
+  ['Explore', 'Most points after 5 rounds wins. Each turn do one: explore, fight, climb or buy. Then Tamsin does one. Lightning cards are free.'],
   ['Helpers', () => `New: the climb. Magnifier steps score ${V.bd(G).GLASS_VP.slice(1, TOP()).join(', ')}, temple ${templeVP()}. Notebook follows, hires helpers. Goal: climb a step.`, () => PIC.glass(HEX[0]) + PIC.note(HEX[0]) + PIC.help('digger')],
   ['Idol gifts', () => G.p[UI.view].idols.some(d => d.used) ? 'Idol gifts cost shrine points: the first 1, then 2, 3 and 4. Goal: use the next one only when it brings you more.' : VG.loose(G.p[UI.view]) ? 'New: set an idol you found in a shrine and get a gift. That shrine then gives no points. Goal: use one.' : 'New: an idol set in a shrine gives a gift. You hold none yet. Goal: pay 3 compasses, find a ruin, get one.', () => PIC.idol('idol-sun') + PIC.temple()],
   ['Count the points', 'Two rounds left. Goal: pick your points: climb, guardians, idols, or cards with stars.'],

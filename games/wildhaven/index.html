@@ -1816,7 +1816,8 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 
 /* phone: the market lies in its own row above the mat while it is in play (the board stays) */
 #wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "deck disp"; padding: 4px; gap: 4px; margin: 0 4px; }
-#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-brk, #wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-decklab { display: none; }
+#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-decklab { display: none; }
+#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-brk:not([hidden]) { display: flex; flex-direction: row; align-items: center; justify-self: center; gap: 8px; padding: 2px 8px; margin: 0; }   /* drawing cards moves this marker: a break never comes as a surprise */
 #wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-disp { grid-template-columns: repeat(6, 1fr); gap: 3px; --ch: 92px; }
 #wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-disp .wht-cname { font-size: var(--t1); bottom: 3px; }
 #wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-disp .wht-csize { display: none; }
@@ -2453,9 +2454,9 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 #wht.wht-ph .wht-hand .wht-cfv b.wht-cap, #wht.wht-ph .wht-disp .wht-cfv b.wht-cap { left: auto; top: auto; right: 0; bottom: 0; height: 18px; min-width: 28px; border-radius: 4px; }
 #wht.wht-ph .wht-hand .wht-csize, #wht.wht-ph .wht-disp .wht-csize { display: flex !important; justify-content: flex-start; left: 6px; right: 34px; bottom: 6px; gap: 1px; }
 /* the display: deck + 6 cards, the same card face, two straight rows of four */
-#wht.wht-ph.wht-mkton:not(.wht-v-disp) { --dockR: 262px; }
+#wht.wht-ph.wht-mkton:not(.wht-v-disp) { --dockR: 294px; }
 #wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-dock { display: none !important; }
-#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top { display: grid; grid-template-columns: repeat(4, min(88px, calc((100vw - 58px) / 4))); grid-auto-rows: 100px; gap: 8px; justify-content: center; padding: 4px 0; background: none; box-shadow: none; }
+#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top { display: grid; grid-template-columns: repeat(4, min(88px, calc((100vw - 58px) / 4))); grid-template-areas: "brk brk brk brk" "deck . . ."; grid-template-rows: 24px; grid-auto-rows: 100px; gap: 8px; justify-content: center; padding: 4px 0; background: none; box-shadow: none; }
 #wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top .wht-disp { display: contents; --cw: 100%; --ch: 100px; }
 #wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top .wht-dslot { height: 100px; width: 100%; box-shadow: none; }
 #wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top .wht-dslot > .wht-card { width: 100%; height: 100px; }
@@ -2798,7 +2799,7 @@ body #gxse .gxse-strip li:not(.done):not(.cur) span { background: #f3e2c0; color
 /* laptop hand: continent and kind on the picture, as projects, partner zoos and conditions ask for them */
 #wht.wht-pc:not(.wht-sl) .wht-hand .wht-card .wht-cicons { display: flex; flex-direction: row; top: 54px; right: auto; left: 0; }
 /* phone, a choice in the display: its buttons (stop, swap a hand card) stay under the cards */
-#wht.wht-ph.wht-mkton:not(.wht-v-disp):has(.wht-tray .wht-tok) { --dockR: 322px; }
+#wht.wht-ph.wht-mkton:not(.wht-v-disp):has(.wht-tray .wht-tok) { --dockR: 354px; }
 #wht.wht-ph.wht-mkton:not(.wht-v-disp):has(.wht-tray .wht-tok) .wht-dock { display: flex !important; } #wht.wht-ph.wht-mkton:has(.wht-tray .wht-tok) .wht-dock > :not(.wht-tray) { display: none !important; }
 #wht.wht-ph:has(.wht-tile) { --dockR: 262px; } #wht.wht-ph.wht-short:has(.wht-tile) { --dockR: 222px; }
 /* nine or ten starting cards on a phone: always five to a row, the buttons below stay on the screen */
@@ -2881,6 +2882,47 @@ input[type=range] { accent-color: var(--leaf) !important; }
 .wh-tiles15 { display: grid; gap: 10px; }
 .wh-tile15 { display: grid; gap: 2px; text-align: left; min-height: 60px; padding: 10px 14px; border: 3px solid #f0dcb8; border-radius: 16px; background: #fdf0dc; color: var(--ink); font: inherit; font-size: var(--t2); cursor: pointer; }
 .wh-tile15:hover, .wh-tile15:focus-visible { border-color: var(--leaf); }
+
+/* The first game in four stages (first.js): its two cards, the stage always in sight, and what is explained later is a little quieter */
+#wh-stage { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; background: rgba(255, 244, 222, .6); }
+#wh-stage ul { margin: 0 0 10px; padding-left: 20px; } #wh-stage li { margin: 6px 0; }
+#wh-stage .wh-fgoal { font-weight: 800; } #wh-stage .wh-sec { width: 100%; min-height: 44px; margin-top: 10px; }
+#wh-fg { display: flex; flex: none; align-items: center; gap: 18px; line-height: 1.25; font-size: 16px; color: #4a3540; padding: 4px 12px; border-radius: 10px; background: #fbe8cb; }
+#wh-fg b { font-weight: 900; }
+#wh-fg.wh-fgph { flex-direction: row; justify-content: space-between; gap: 8px; width: 100%; box-sizing: border-box; padding: 2px 8px; font-size: 14px; letter-spacing: -.3px; white-space: nowrap; background: none; overflow: hidden; }
+.wh-fggoals { min-height: 40px; padding: 4px 12px; border: 2px solid #e6c9a0; border-radius: 10px; background: #fffaf0; color: inherit; font: inherit; cursor: pointer; }
+body[data-fg] .gx-bar > .wht-goals { display: none; }
+body[data-fg="1"] #wht :is([data-act="cards"], [data-act="sponsors"], [data-act="assoc"], .wht-xtok, .wht-goalb, .wh-fggoals, .whm-edge):not(.wht-pulse, .wht-sel),
+body[data-fg="2"] #wht :is([data-act="assoc"], .wht-goalb, .wh-fggoals, .whm-edge):not(.wht-pulse, .wht-sel) { opacity: .72; }
+.wh-fgwhy { display: block; font-size: 14px; font-weight: 500; line-height: 1.25; }
+
+/* The two short films (film.js): the button on the title, the panel, the player */
+#wh-film { box-sizing: border-box; width: min(760px, 94vw); max-width: none; max-height: 96dvh; padding: 0; border: 6px solid #e9b777; border-radius: 26px; background: #fffaf0; color: var(--ink); overflow: hidden; flex-direction: column; }
+#wh-film[open] { display: flex; }
+#wh-film::backdrop { background: rgba(74, 53, 64, .6); }
+.whv-hd { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 4px 20px; }
+.whv-hd h2 { margin: 0; font: 400 var(--t4)/1.2 var(--head); color: #2f7642; }
+.whv-x { flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #fdeed6; color: inherit; font-size: 30px; line-height: 1; cursor: pointer; }
+.whv-body { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 16px; overflow: auto; }
+.whv-row { flex: none; display: flex; align-items: center; gap: 18px; padding: 10px; border: 0; border-radius: 20px; background: #fdeed6; box-shadow: 0 5px 0 #ecd3ae; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.whv-row img { flex: none; width: 45%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: #d9efc4; }
+.whv-row b { display: block; font: 400 var(--t4)/1.2 var(--head); }
+.whv-row small { display: block; margin-top: 6px; font-size: var(--t2); }
+.whv-film { flex: 0 1 auto; min-height: 0; width: 100%; background: #fffaf0; border-radius: 12px; object-fit: contain; }
+.whv-film[hidden] { display: none; }
+.whv-end { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.whv-end[hidden] { display: none; }
+.whv-end p { flex: 1 0 100%; margin: 20px 0; font-size: var(--t3); text-align: center; }
+.whv-end button { flex: 1 1 140px; min-height: 52px; font-size: var(--t3); }
+#wh-film:has(video:not([hidden])) { width: min(1180px, 96vw); }
+.wh-start .wh-big.wh-watch { min-height: 54px; }
+@media (max-width: 899px) {
+  #wh-film, #wh-film:has(video:not([hidden])) { width: 100vw; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .whv-body { flex: 1 1 auto; } .whv-body:has(video) { padding: 0 0 8px; gap: 8px; } .whv-film { flex: 1 1 0; border-radius: 0; } .whv-end { padding: 0 12px; }
+  .whv-row { flex-direction: column; align-items: stretch; gap: 8px; } .whv-row img { width: 100%; }
+}
+@media (max-width: 899px) and (max-height: 669px) { .wh-start .wh-tile { min-height: 80px; padding-block: 6px; gap: 2px; } .wh-start .wh-tic { width: 26px; height: 26px; } .wh-start .wh-tbox, .wh-start .wh-bigs { gap: 9px; } .wh-start .wh-big.wh-watch { min-height: 48px; padding-block: 2px; } }
+@media (max-width: 899px) and (max-height: 600px) { .wh-start .wh-big.wh-pulse { min-height: 56px; } .wh-start .wh-bigs { flex-flow: row wrap; } .wh-start .wh-big { flex: 1 1 100%; } .wh-start .wh-big.wh-watch, .wh-start .wh-watch + .wh-big { flex: 1 1 40%; min-width: 0; min-height: 60px; padding-inline: 6px; } }
 
 /* The order and its answers stand together, beside the thing to touch: card windows and the laptop table. Joined last (build.py). */
 /* a lifted card: its order and its answers sit in a footer at the lower edge; the header X is replaced by the footer's Close */
@@ -12227,7 +12269,7 @@ var WHP = (function () {
     var i = G.log.length - 1; while (i >= 0 && !/^break \d+$/.test(G.log[i].what)) i--;
     if (i < 0) return;
     var trig = G.log[i].seat, L = G.log.slice(i + 1), old = $('#wh-brkpay'); if (old) old.remove();
-    var NAME = { 'appeal income': 'visitors', 'kiosk income': 'kiosks', 'garden kitchen': 'garden kitchen', 'kiosk lane': 'kiosk lane', 'uncovered income space': 'map' };
+    var NAME = { 'appeal income': 'for your appeal', 'kiosk income': 'kiosks', 'garden kitchen': 'garden kitchen', 'kiosk lane': 'kiosk lane', 'uncovered income space': 'map' };
     var w = el('div'), c = el('div', 'wh-paycard'); w.id = 'wh-brkpay'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', 'Break');
     c.appendChild(el('h2', '', 'Break ' + G.breaks + (G.n > 1 ? ': every zoo is paid' : ': your zoo is paid')));
     for (var s = 0; s < G.n; s++) {
@@ -12240,7 +12282,7 @@ var WHP = (function () {
       l.appendChild(el('b', '', s === H ? 'You' : seatName(s))); l.appendChild(el('span', '', Object.keys(part).map(function (k) { return k + ' ' + part[k]; }).concat(more).join(', ')));
       var r = el('div', 'wh-paysum'); r.appendChild(WHR.ic('money')); r.appendChild(el('b', '', '+' + sum)); row.appendChild(l); row.appendChild(r); c.appendChild(row);
     }
-    c.appendChild(el('p', '', 'All helpers are back.' + (G.solo ? '' : ' ' + (trig === H ? 'You' : seatName(trig)) + ' filled the break track: +1 X-token.')));
+    c.appendChild(el('p', '', 'All helpers are back.' + (G.solo ? '' : ' ' + (trig === H ? 'You' : seatName(trig)) + ' filled the break track: +1 X-token.') + (WHF.on(G) && G.fg.stage < 3 ? ' More appeal, more money. The track starts again.' : '')));
     var go = el('button', 'wh-primary', 'Go on'); go.type = 'button'; go.id = 'wh-paygo'; go.setAttribute('data-gx-primary', '');
     w.onclick = function () { if (!w.isConnected) return; w.remove(); aiPause = 0; sfx('select'); render(); runAI(); };
     c.appendChild(go); w.appendChild(c); document.body.appendChild(w); sfx('coin'); aiPause = Date.now() + 864e5; try { go.focus({ preventScroll: true }); } catch (e) { }
@@ -12293,7 +12335,7 @@ var WHP = (function () {
   }
   var humanLast = false, aiPre = false, aiShots = 0, aiT0 = 0, aiAct = '';   // director: every rival step stays in view >= 1.2 s; a long turn shortens its later steps, it never hides one
   function runAI() {
-    clearTimeout(timer);
+    clearTimeout(timer); aiPre = false;   // the timer that would have ended the pause is gone: the pause is over too
     if (window.GXR && GXR.isOpen()) { timer = setTimeout(runAI, 400); return; }   // the rival waits while the rules book is open
     if (!G) return;
     if (G.over) { render(); showEnd(); return; }
@@ -12490,13 +12532,15 @@ var WHP = (function () {
     ov.appendChild(cd); document.body.appendChild(ov); if (window.WH3 && WH3.end) WH3.end(ov, G, H);   // ?look=3d: my finished zoo beside the score
     again.onclick = function () { ov.remove(); if (!ch) return newGame(Object.assign({}, opts, { coach: 0 })); if (ch.level) quick.lvl = ch.level; playWin(ch.game < 3 ? { game: ch.game + 1, total: sum, maps: ch.maps, box: WH.leftover(G) } : null); };
     tt.onclick = function () { ov.remove(); title(); };
+    if (WHF.on(G)) WHF.end(w, again, fullGame);
   }
 
   // ------------------------------------------------------------------ title, games, save
   function save() { if (opts.noSave || !G) return; try { localStorage.setItem('wh-save', WH.serialize(G)); } catch (e) { } }
   function hasSave() { try { var s = localStorage.getItem('wh-save'); return !!s && !WH.deserialize(s).over; } catch (e) { return false; } }   // a finished game is nothing to continue
   function finished() { try { var s = localStorage.getItem('wh-save'); return !!localStorage.getItem('wh-finished') || !!(s && WH.deserialize(s).over); } catch (e) { return false; } }
-  function firstGame() { newGame({ sets: {}, rivals: 1, level: 'easy', first: 0, map: 'A', maps: dealMaps('A', 1, {}), coach: 1 }); }   // a newcomer's start: nothing to choose, the line under the table names the next move
+  function firstGame() { newGame({ sets: {}, rivals: 1, level: 'easy', first: 0, map: 'A', maps: dealMaps('A', 1, {}), coach: 1, seed: 365, stages: 1 }); }   // a newcomer's start: one real game in four stages (first.js), always the deal of the tutorial film (film/SCRIPT.md)
+  function fullGame() { newGame({ sets: {}, rivals: 1, level: 'easy', first: 'random', map: 'A', maps: dealMaps('A', 1, {}) }); }
   var quick = { n: 1, lvl: 'normal', len: 0, how: null, map: null, deal: null };   // real rules by default: the game ends when the tracks meet (REAL-GAME-DIFF.md); the 18-round house rule is no longer offered
   // the boxes a player can switch on: printed content only. Every one is on from the first visit; what the player switches off is remembered (new key: an old "off" was only the old default)
   var EXTRA = [['guests', 'Guests'], ['maps', 'New maps'], ['redrawn', 'Redrawn maps'], ['pack', 'Five plots'], ['wing', 'Sea Wing']];
@@ -12509,7 +12553,7 @@ var WHP = (function () {
   var boxes = { get: function (k) { return !!quick.sets[k]; }, put: function (k, v) { if (v) quick.sets[k] = 1; else delete quick.sets[k]; }, save: saveSets };   // the same choice as in the New game window (boxpage.js)
   var SOLO = 'Solo: no rivals. 6 rounds of 7, 6, 5, 4, 3 and 2 turns with a break after each of the first five. You start with some appeal (less on Hard). You win with a score of 0 or more.';
   /* start screen: the drawn scene (animals walking to the gate), big title, Play = the full real game
-     (playbook 3.5c; Continue lies above it while a game is saved), two tiles (Journey, Lessons), settings in a window */
+     (playbook 3.5c; Continue lies above it while a game is saved), two tiles (Journey, Practise one rule), settings in a window */
   function title() {
     var T = $('#wh-title'); T.innerHTML = ''; T.style.zIndex = ''; T.className = 'ovl wh-start';
     var tall = innerHeight > innerWidth, W0 = tall ? 900 : 1600, H0 = tall ? 1620 : 900, sc = el('div', 'art' + (tall ? ' wh-tall' : '')); sc.setAttribute('role', 'img'); sc.setAttribute('aria-label', 'The animals walk to the zoo gate');
@@ -12527,15 +12571,17 @@ var WHP = (function () {
     var cont = hasSave(), big = el('div', 'wh-bigs'), go = function () { T.hidden = true; document.body.classList.remove('wh-titleon'); };
     if (cont) {
       var ct = el('button', 'wh-primary wh-big wh-pulse', 'Continue'); ct.id = 'wh-cont'; ct.type = 'button'; ct.setAttribute('data-gx-primary', '');
+      if (WHF.saved()) ct.appendChild(el('small', 'wh-withx', WHF.saved()));
       ct.onclick = function () { sfx('select'); go(); load(WH.deserialize(localStorage.getItem('wh-save')), {}); };
       big.appendChild(ct);
     }
     var fresh = !finished();   // never finished a game: "First game" leads, Play waits below it
     if (fresh) {
       var fg = el('button', 'wh-primary wh-big' + (cont ? ' wh-big2' : ' wh-pulse'), 'First game'); fg.id = 'wh-first'; fg.type = 'button'; if (!cont) fg.setAttribute('data-gx-primary', '');
-      fg.appendChild(el('small', 'wh-withx', 'Easy, basic map'));
+      fg.appendChild(el('small', 'wh-withx', 'Learn in 4 stages'));
       fg.onclick = function () { sfx('select'); go(); firstGame(); };
       big.appendChild(fg);
+      var wt = el('button', 'wh-primary wh-big wh-big2 wh-watch', 'Watch how to play'); wt.id = 'wh-watch'; wt.type = 'button'; wt.appendChild(el('small', 'wh-withx', '2 short films')); wt.onclick = function () { sfx('tap'); WHV.open(); }; big.appendChild(wt);
     }
     var st = el('button', 'wh-primary wh-big' + (cont || fresh ? ' wh-big2' : ' wh-pulse'), 'Play'); st.id = 'wh-start'; st.type = 'button'; if (!cont && !fresh) st.setAttribute('data-gx-primary', '');
     if (cont) st.textContent = 'Play a new game';
@@ -12548,7 +12594,7 @@ var WHP = (function () {
       b.appendChild(el('b', '', name)); b.appendChild(el('small', '', line)); b.onclick = function () { sfx('tap'); fn(); }; tiles.appendChild(b);
     };
     tile('wh-journey', 'Journey', '15 stops, one story', '<svg viewBox="0 0 24 24"><path d="M4 19c3-6 6 2 9-4s5-6 7-9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="3 3"/><circle cx="20" cy="6" r="2.4" fill="currentColor"/><circle cx="4" cy="19" r="2" fill="currentColor"/></svg>', function () { go(); if (window.WHJ) WHJ.open(); else newGame({}); });
-    tile('wh-lessons', 'Lessons', 'Learn in 2 minutes each', '<svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>', function () { if (window.WHL && WHL.listWin) WHL.listWin(); });
+    tile('wh-lessons', 'Practise one rule', 'Short lessons', '<svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>', function () { if (window.WHL && WHL.listWin) WHL.listWin(); });
     box.appendChild(tiles);
     var bx = el('button', 'wh-boxbtn', 'Boxes and cards'); bx.type = 'button'; bx.setAttribute('data-a', 'boxes'); box.appendChild(bx);
     T.appendChild(box); T.hidden = false;
@@ -12642,7 +12688,7 @@ var WHP = (function () {
     for (var i = 1; i < n; i++) seats.push({ ai: o.level || 'easy', name: RIVALS[i - 1] });
     var go = { players: n, seats: seats, seed: o.seed || (Date.now() % 100000) + 1, map: o.map || 'A' }; if (o.first != null) go.first = o.first === 'random' ? Math.floor(Math.random() * n) : o.first; if (o.maps) go.maps = o.maps; if (o.meet) go.meet = o.meet; if (o.roundLim) go.roundLim = o.roundLim;
     if (n === 1) go.solo = o.level || 'easy'; if (o.friendly) go.friendly = true; if (o.sets) go.sets = o.sets; if (o.chal && o.chal.box) go.box = o.chal.box;
-    var g = WH.newGame(go); if (o.coach) g.coach = 1; if (o.chal) g.chal = { game: o.chal.game, total: o.chal.total, maps: o.chal.maps, level: o.level, sets: o.chal.sets };
+    var g = WH.newGame(go); if (o.coach) g.coach = 1; if (o.chal) g.chal = { game: o.chal.game, total: o.chal.total, maps: o.chal.maps, level: o.level, sets: o.chal.sets }; if (o.stages) WHF.start(g);
     load(g, o);
   }
   function load(g, o) {
@@ -12725,7 +12771,7 @@ var WHP = (function () {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
   return {
-    tapAct: function (k) { tapAct(k); }, newGame: newGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
+    tapAct: function (k) { tapAct(k); }, newGame: newGame, firstGame: firstGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
     dispWhy: dispWhy, sponsorWhy: sponsorWhy, animalWhy: animalWhy, noUse: noUse, rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
     plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait, aiPre: aiPre, aiText: aiWait ? String(aiWait.text || '') : '', aiAct: aiWait ? aiAct : '', aiTap: !!(aiWait && aiWait.tap) }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
     boxes: boxes,
@@ -12820,7 +12866,7 @@ var WHW = (function () {
   function menuOpts() {
     return {
       id: 'setd', title: 'Menu',
-      menu: function () { return [['Rules', function () { GXR.open(); }], ['Lessons', function () { closeAll(); try { WHL.listWin(); } catch (e) { } }],
+      menu: function () { return [['Rules', function () { GXR.open(); }], ['Practise one rule', function () { closeAll(); try { WHL.listWin(); } catch (e) { } }],
         ['New game', function () { closeAll(); try { WHP.newGame(WHP.opts()); } catch (e) { } }, true], ['Leave', function () { closeAll(); try { WHP.title(); } catch (e) { } }]]; },
       game: function (S) {
         tableRows(S);
@@ -12829,6 +12875,7 @@ var WHW = (function () {
         var on = !(window.WHSFX && WHSFX.muted && WHSFX.muted());
         S.appendChild(GX.row('Game sound', GX.onoff(on, function (v) { if (window.WHSFX) WHSFX.mute(!v); }, 'Game sound'), 'Card, build and turn sounds'));
       },
+      help: function (S) { var w = el('button', 'gx-sb', 'Watch how to play'); w.type = 'button'; w.onclick = function () { WHV.open(); }; S.appendChild(GX.row('Two short films', [w])); },
       speed: function (S) {
         var cur = speedGet();
         if (window.WHT && WHT.on()) { S.appendChild(GX.row('Speed', GX.seg([['tap', 'Tap'], ['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']], cur, function (v) { speedSet(v); }, 'Rival move speed'), 'Tap: the rival waits for you after each step')); return; }
@@ -13027,6 +13074,7 @@ var WHL = (function () {
   function open(i) { var b = best(); return i === 0 || !!b[L[i - 1].id]; }
   function listWin() {
     var b = best(), w = document.createElement('div'); w.className = 'wh-lessons';
+    var fg = document.createElement('button'); fg.type = 'button'; fg.className = 'wh-primary'; fg.id = 'wh-fgagain'; fg.textContent = 'First game: learn in 4 stages'; fg.onclick = function () { try { GX.close(); } catch (e) { } WHP.firstGame(); }; w.appendChild(fg);
     L.forEach(function (l, i) {
       var r = document.createElement('div'); r.className = 'wh-lrow2'; var im = window.WHART && WHART.img(['a-450', 's-257', 'a-416', 'ui-act-cards', 's-215', 'ui-act-sponsors', 's-256', 'f-005', 's-217', 'f-009'][i] || 'a-433', 'wh-lpic', ''); if (im) r.appendChild(im);
       var t = document.createElement('div'); t.className = 'wh-ltt'; t.innerHTML = '';
@@ -13039,7 +13087,7 @@ var WHL = (function () {
       r.appendChild(p); w.appendChild(r);
     });
     var T = $('#wh-title'); if (T && !T.hidden) T.style.zIndex = '40';   // the drawer (z 41) must sit above the title screen
-    WHP.openWin('Lessons', w);
+    WHP.openWin('Practise one rule', w);
   }
   function start() { var b = best(); for (var i = 0; i < 3; i++) if (!b[L[i].id]) return play(L[i].id); WHP.newGame({}); }
   function play(id, o) {
@@ -14070,6 +14118,249 @@ var WHM = (function () {
 
 </script>
 <script>
+/* Wildhaven, the first game in four stages (global WHF): one real game on the real board, seed 365 = the deal of the tutorial film.
+   Nothing is forced: every line is worked out from the state, and every legal move stays playable.
+   All it remembers lies in G.fg, so save, Undo and Continue carry it. Hooks: play.js (firstGame, title, payDay, showEnd), table.js (caption, hintEl, onTap). */
+var WHF = (function () {
+  'use strict';
+  var N = 4, LAST = 3, NAME = [0, 'Your first animal', 'Money and a break', 'Save the wild', 'The finish'], GOAL = [0, '1st animal', '2nd animal', '1 project'];
+  var LATER = { cards: [2, 'Cards: new cards'], sponsors: [2, 'Sponsors: money'], assoc: [3, 'Association: helper tasks'] };
+  var cur = null, snaps = [], due = false, timer = 0, cache = {};
+  function el(t, c, x) { return WHR.el(t, c, x); }
+  function $(s) { return document.querySelector(s); }
+  function top(G) { return G.pend[G.pend.length - 1]; }
+  function narrow() { return innerWidth < 720 || (innerWidth < 1000 && innerHeight > innerWidth); }
+  function on(G) { G = G || WHP.game(); return !!(G && G.fg); }
+  function steps(G, s) { return WH.vp(G, s) + (G.pl[s].meet || 114); }
+  function snap(G) { var p = G.pl[0]; return { cons: p.cons, zoo: p.zoo.length, breaks: G.breaks || 0, supports: p.supports, steps: steps(G, 0), log: G.log.length }; }
+  function fresh(G, s) { return { stage: s, open: 0, turns: 0, used: {}, told: {}, s0: snap(G) }; }
+  function start(G) { G.fg = fresh(G, 1); snaps = []; var o = $('#wh-stage'); if (o) o.remove(); due = false; clearTimeout(timer); }
+  function store(G) { try { localStorage.setItem('wh-save', WH.serialize(G)); } catch (e) { } }
+  function to(G, s) {
+    G.fg = fresh(G, s); snaps = [];
+    if (s === N) { var best = Math.max.apply(null, G.pl.map(function (p, i) { return steps(G, i); })), m = Math.max(30, 5 * Math.ceil((best + 11) / 5)); G.pl.forEach(function (p) { p.meet = m; }); }   // the finish comes closer, so the end is seen in this game (the engine's own short track)
+    store(G);
+  }
+  function rival(G) { return G.seats[1].name; }
+
+  // ---------------------------------------------------------------- when a stage is over, and its two cards
+  function over(G) {
+    var f = G.fg, p = G.pl[0], a = f.s0, more = p.zoo.length > a.zoo;
+    return f.stage === 1 ? more || f.turns >= 4 : f.stage === 2 ? more && G.breaks > a.breaks || f.turns >= 6 : f.stage === 3 ? p.supports > a.supports || f.turns >= 5 : false;
+  }
+  function news(G, s) {
+    return s === 1 ? ['You build a zoo. ' + rival(G) + ' is your rival.', 'Animals bring appeal. Projects bring conservation.', 'Your two markers walk towards each other. When they meet, the game ends. Furthest past wins.'] :
+      s === 2 ? ['One action each turn. Its number is its strength. Used, it drops to 1.', 'Cards gives new cards. Sponsors gives money.', 'Both fill the break track. Full track: a break, and every zoo is paid.'] :
+      s === 3 ? ['Conservation counts double: 1 is worth 2 steps, after the tenth 3.', 'Association sends your helper to a task. A project needs strength 5.', 'A project counts signs on your animals, for example Africa.'] :
+      ['For this first game the finish line comes closer: ' + G.pl[0].meet + ' steps, not 114.', 'When the markers of one zoo meet, the other zoo gets one last turn.', 'Your 2 secret goals pay conservation at the end. Once a zoo has 10 conservation, you keep one.'];
+  }
+  function goal(G, s) { return s === 1 ? 'move one animal into its pen.' : s === 2 ? 'earn money and move in a second animal.' : s === 3 ? 'support one project.' : 'get further than ' + rival(G) + '. The line gives ideas, you decide.'; }
+  function moved(G) { var id = G.pl[0].zoo[G.pl[0].zoo.length - 1], c = WH.CARD[id], g = [c.ap && '+' + c.ap + ' appeal', c.cp && '+' + c.cp + ' conservation'].filter(Boolean).join(', '); return WHR.nm(id) + ' moved in' + (g ? ': ' + g : '') + '.'; }
+  function pay(G) { var i = G.log.length - 1, n = 0; while (i >= 0 && !/^break \d+$/.test(G.log[i].what)) i--; if (i < G.fg.s0.log) return 0; for (; i < G.log.length && !/^uses /.test(G.log[i].what); i++) { var m = /^\+(\d+) money$/.exec(G.log[i].what); if (m && G.log[i].seat === 0) n += +m[1]; } return n; }
+  function did(G) {
+    var s = G.fg.stage, a = G.fg.s0, p = G.pl[0], more = p.zoo.length > a.zoo, n;
+    if (s === 1) return more ? [moved(G), 'That is ' + (steps(G, 0) - a.steps) + ' steps' + (p.cons > a.cons ? ': conservation counts double.' : '.')] : ['No animal yet. You still can: every animal brings appeal.'];
+    if (s === 2) { n = pay(G); return [more ? moved(G) : 'No second animal yet. You still can.'].concat(n ? ['The break paid you ' + n + ' money. More appeal, more money.'] : []); }
+    n = p.cons - a.cons; return [p.supports > a.supports ? 'Your project gave conservation: +' + n + ' in this stage, ' + (steps(G, 0) - a.steps) + ' steps closer.' : 'No project yet. You still can: it needs strength 5 and the right signs.'];
+  }
+  function card(title, lis, more, btns) {
+    var w = el('div'), c = el('div', 'wh-paycard'), u = el('ul'); w.id = 'wh-stage'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', title);
+    c.appendChild(el('h2', '', title)); lis.forEach(function (t) { u.appendChild(el('li', '', t)); }); c.appendChild(u); more.forEach(function (t) { c.appendChild(el('p', 'wh-fgoal', t)); });
+    btns.forEach(function (b, i) { var e = el('button', i ? 'wh-sec' : 'wh-primary', b[0]); e.type = 'button'; e.id = i ? 'wh-fgskip' : 'wh-fggo'; if (!i) e.setAttribute('data-gx-primary', ''); e.onclick = function () { w.remove(); try { WHSFX.play('select'); } catch (x) { } b[1](); WHP.render(); WHP.runAI(); }; c.appendChild(e); });
+    w.appendChild(c); document.body.appendChild(w); try { c.querySelector('button').focus({ preventScroll: true }); } catch (x) { }
+  }
+  function openCard(G) {
+    var s = G.fg.stage, b = [[s === N ? 'Play on' : 'Start', function () { G.fg.open = 1; store(G); }]];
+    if (s <= LAST) b.push(['I know this: skip stage ' + s, function () { to(G, s + 1); }]);
+    card('Stage ' + s + ' of ' + N + ': ' + NAME[s], news(G, s), ['Goal: ' + goal(G, s)], b);
+  }
+  function doneCard(G) {
+    var s = G.fg.stage; card('Stage ' + s + ' done', did(G), ['You walked ' + steps(G, 0) + ' of 114 steps, ' + rival(G) + ' ' + steps(G, 1) + '.', 'Next: Stage ' + (s + 1) + ' of ' + N + ': ' + NAME[s + 1]], [['Go on', function () { to(G, s + 1); }]]);
+  }
+  function holds() { return due || !!$('#wh-stage'); }   // the rival waits while a card is due or open
+  function settled(G) { var t = top(G); return !(t && t.seat === 0 && t.k !== 'turn'); }
+  function later(ms) {
+    clearTimeout(timer); timer = setTimeout(function () {
+      var G = WHP.game(); if (!on(G) || G.over || document.body.classList.contains('wh-titleon')) { due = false; return; }
+      if ($('#wh-brkpay') || $('.gx-drawer.on')) return later(150);
+      if (!$('#wh-stage')) doneCard(G); due = false;
+    }, ms);
+  }
+
+  // ---------------------------------------------------------------- the line, and the one thing it points at
+  function tok(re) { return [].filter.call(document.querySelectorAll('#wht .wht-tok'), function (e) { return re.test(e.textContent); })[0] || null; }
+  function act(a) { return $('#wht [data-act="' + a + '"]'); }
+  function say(t, e) { return { t: t, el: e || null }; }
+  function cost(G, c) { return WH.animalCost(G, 0, c); }
+  function homes(G, c) { return WH.homes(G, 0, c).length; }
+  function target(G) {   // the hand animal the line speaks of
+    var l = G.pl[0].hand.map(function (id) { return WH.CARD[id]; }).filter(function (c) { return c && c.type === 'animal' && c.std && WH.reqOk(G, 0, c); });
+    if (G.fg.stage === 1) { var q = l.filter(function (c) { return c.id === 'a495'; })[0]; if (q) return q; }
+    var by = function (a, b) { return a.cost + 2 * a.size - b.cost - 2 * b.size; };
+    return l.filter(function (c) { return homes(G, c); }).sort(by)[0] || l.filter(function (c) { return !c.rock && !c.water; }).sort(by)[0] || null;
+  }
+  function fits(G) {   // would Association support a project of mine now?
+    var k = G.log.length + '|' + G.turn; if (cache.k === k) return cache.v;
+    var v = false, x = Math.max(0, 5 - WH.strength(G, 0, 'assoc')), m = { t: 'act', a: 'assoc', x: x };
+    if (WH.legal(G).some(function (q) { return q.t === 'act' && q.a === 'assoc' && (q.x || 0) === x; })) { var g = WH.clone(G); WH.apply(g, m); v = proj(g); }
+    cache = { k: k, v: v }; return v;
+  }
+  function proj(G) { return WH.legal(G).some(function (m) { return m.t === 'task' && m.k === 'proj'; }); }
+  function turnLine(G, P) {
+    var s = G.fg.stage, p = G.pl[0], U = WHP.ui(), a = U.act;
+    if (a) {
+      if (a === 'animals' && s < 3) return say('Tap Play: strength ' + (WH.strength(G, 0, a) + (U.x || 0)) + ' moves one animal in.', $('#wht .wht-tok.wht-prim'));
+      if (a === 'assoc' && s === 3 && WH.strength(G, 0, a) + (U.x || 0) < 5 && P.xstep && P.xstep.x < P.xstep.max) return say('A project needs 5. Tap an X-token: +1 strength.', $('#wht [data-xd]'));
+      return s <= LAST && p.x ? say('Tap Play. Save your X-token for later.', $('#wht .wht-tok.wht-prim')) : null;
+    }
+    if (s === 3) {
+      if (fits(G)) return say('Pick Association: your signs fit a project.', act('assoc'));
+      if (!p.wFree) return say('Your helper is out. The break brings it back.');
+      return say(WH.strength(G, 0, 'assoc') < 5 ? 'Association needs strength 5. Other cards lift it.' : 'No project fits yet. New animals bring new signs.');
+    }
+    var c = target(G); if (!c) return P.acts.cards && p.slots[0] !== 'cards' ? say('Pick Cards: draw new animals.', act('cards')) : null;
+    if (s === 2 && !G.fg.used.cards && P.acts.cards) return say('Pick Cards: new cards, and the break comes closer.', act('cards'));
+    var nm = WHR.nm(c.id), pr = cost(G, c), st = WH.strength(G, 0, 'build');
+    if (pr > p.money) return G.fg.used.sponsors && s === 2 ? say('The break pays you. Cards fills its track.', act('cards')) : say(nm + ' costs ' + pr + ', you have ' + p.money + '. Sponsors brings money.', act('sponsors'));
+    if (homes(G, c)) return !P.acts.animals ? say('Animals needs strength 2. Play another card: it grows.') : say(s === 1 && p.slots[0] === 'build' ? 'Build dropped to 1, the others grew. Now pick Animals.' : nm + ' has a pen and you can pay. Pick Animals.', act('animals'));
+    return P.acts.build && st >= c.size ? say('Pick Build: ' + nm + ' needs a size ' + c.size + ' pen.', act('build')) : say('Build is too weak for size ' + c.size + '. Play another card: it grows.');
+  }
+  function keepLine(P) {
+    var k = (WHP.ui().picks || []).map(function (id) { return WH.CARD[id].type; }), n = function (t) { var x = k.filter(function (q) { return q === t; }).length; return x ? x + ' ' + t + (x > 1 ? 's' : '') : ''; };
+    if (!k.length) return say('Keep 4 of 8 cards. Not sure? Tap Suggest.', tok(/^Suggest/));
+    return k.length === 4 ? say([n('animal'), n('sponsor')].filter(Boolean).join(', ') + ': fine. Tap Keep.', $('#wht .wht-tok.wht-prim')) : null;
+  }
+  function buildLine(G, P) {
+    var U = WHP.ui(), c = target(G); if (!c) return null;
+    if (!U.bld) return (P.chips || []).some(function (q) { return q.b === 'enc' + c.size; }) ? say('Take the size ' + c.size + ' pen: ' + 2 * c.size + ' money, 2 for each space.', $('#wht [data-chip="enc' + c.size + '"]')) : null;
+    if (P.step !== 2 || !P.ghost || !P.ghost.length) return say('The new pen must touch your zoo. Tap a lit space.', $('#wh-map .wh-hex.wh-legal'));
+    var I = WH.MAP.info(G.pl[0].map), b = P.ghost.map(function (k) { return I.cells[k] && I.cells[k].bonus; }).filter(Boolean)[0];
+    return say(b ? 'You cover a sign: ' + WHR.BONUS[b][1] + '. Tap Build here.' : 'Turn it as you like. Then tap Build here.', $('#wht .wht-tok.wht-prim'));
+  }
+  function think(G, P) {
+    var t = top(G), s = G.fg.stage, k = t && t.k; if (!t || t.seat !== 0 || G.over) return null;
+    if (k === 'leftTok') return say('Pick one bonus. Those with "every break" pay again.');
+    if (k === 'choose' && (t.opts || []).join() === 'upgrade,worker') return say('Upgrade: a stronger card. Helper: one more task before each break.');
+    if (k === 'sell') return say('Sell cards you do not need, or tap Stop.');
+    if (k === 'assoc' && s === N && G.pl[0].supports && !proj(G)) return say('No project now: each only once, and with enough signs.');
+    if (s > LAST) return null;
+    if (k === 'keep') return keepLine(P);
+    if (k === 'turn') return turnLine(G, P);
+    if (k === 'build' && s === 1) return buildLine(G, P);
+    if (k === 'animals' && s < 3 && !WHP.ui().card) { var c = target(G); return c && P.hand[c.id] ? say('Tap ' + WHR.nm(c.id) + ': it costs ' + cost(G, c) + ' money.', $('.wht-hand [data-hand="' + c.id + '"]')) : null; }
+    if (k === 'handLimit' && s === 2 && !(WHP.ui().picks || []).length) { var h = target(G), o = WH.over(G, 0); return h && homes(G, h) && o > 0 ? say('Break! Keep ' + (G.pl[0].hand.length - o) + ' cards, discard ' + o + '. ' + WHR.nm(h.id) + ' has a pen.') : null; }
+    if (k === 'cards' && s === 2) return say('Tap the deck. Drawing cards moved the break marker 2.', $('#wht [data-deck]'));
+    if (k === 'sponsors' && s === 2) return Object.keys(P.hand).length ? say('Play a lit sponsor, or take money for the break.') : say('Take the money. The break marker moves just as far.', tok(/money/));
+    if (k === 'assoc' && s === 3 && proj(G)) return say('Tap Support: your animals carry the signs it counts.', tok(/^Support/));
+    return null;
+  }
+  function line(G, P) { var d = on(G) ? think(G, P) : null; return d ? d.t : ''; }
+  function target1(G, P) { var d = on(G) ? think(G, P) : null; return d && d.el; }
+  function tapAct(k) {   // a card that is explained later says what it is; the second tap plays it
+    var G = WHP.game(), f = G && G.fg, x = LATER[k]; if (!f || !x || f.stage >= x[0] || f.told[k] || WHP.state().ai || !top(G) || top(G).seat !== 0 || top(G).k !== 'turn' || WHP.ui().xpick) return false;
+    if (!WHP.plan().acts[k]) return false; var e = target1(G, WHP.plan()); if (e && e.getAttribute('data-act') === k) return false;
+    f.told[k] = 1; WHT.say(x[1] + '. Stage ' + x[0] + ' explains it. Tap again to use it.'); return true;
+  }
+
+  // ---------------------------------------------------------------- the stage, always in sight; Undo; the cards at their moment
+  function chip(G) {
+    var c = $('#wh-fg'), s = G.fg.stage, ph = narrow(), host = ph ? $('#wht .wht-mat') : $('.gx-bar'); if (!host) return;
+    if (!c) { c = el('div'); c.id = 'wh-fg'; }
+    c.innerHTML = ''; c.className = ph ? 'wh-fgph' : ''; c.appendChild(el('b', '', 'Stage ' + s + ' of ' + N + ': ' + NAME[s])); c.appendChild(el('span', '', (ph ? '\u25C6 ' : 'Goal: ') + (GOAL[s] || 'beat ' + rival(G))));
+    if (s > 1) c.appendChild(el('span', 'wh-fgbrk', 'Break ' + G.brk + '/' + G.brkMax));
+    if (!ph) { var b = el('button', 'wh-fggoals', G.pl[0].finals.length > 1 ? '2 secret goals' : 'Secret goal'); b.type = 'button'; b.onclick = function () { WHM.goalsWin(); }; c.appendChild(b); }   // laptop: the two cards fold up, the stage needs their place
+    if (host.firstChild !== c) host.insertBefore(c, host.firstChild);
+  }
+  function undo(G, P) {
+    var t = top(G), s, back; if (!t || t.seat !== 0 || G.over || holds()) return;
+    if (t.k === 'turn' && (!snaps.length || snaps[snaps.length - 1].turn < G.turn)) { snaps.push({ turn: G.turn, log: G.log.length, s: WH.serialize(G) }); snaps = snaps.slice(-6); }
+    if (P.undoFn || !snaps.length) return;
+    s = snaps[snaps.length - 1]; back = s.log !== G.log.length ? s : snaps[snaps.length - 2]; if (!back) return;
+    P.undoFn = function () { if (back !== s) snaps.pop(); WHP.load(WH.deserialize(back.s), WHP.opts()); store(WHP.game()); };
+  }
+  function render(G, P) {
+    var c = $('#wh-fg');
+    if (!on(G) || document.body.classList.contains('wh-titleon')) { if (c) c.remove(); if (WHP.hold === holds) WHP.hold = null; document.body.removeAttribute('data-fg'); cur = null; due = false; clearTimeout(timer); var old = $('#wh-stage'); if (old) old.remove(); return; }
+    if (!cur) { cur = G; snaps = []; }   // begun, or taken up again after the title
+    WHP.hold = holds; document.body.setAttribute('data-fg', G.over ? 0 : G.fg.stage); chip(G);
+    if (G.over) return;
+    if (G.fg.open && over(G) && settled(G)) { if (!holds()) { due = true; later(window.WH_TURBO ? 0 : 1800); } }
+    else if (!G.fg.open && !holds()) { var t = top(G); if (t && t.seat === 0 && !WHP.state().ai && !WHP.state().aiPre && /^(keep|turn)$/.test(t.k) && !$('#wh-brkpay')) openCard(G); }
+    undo(G, P);
+  }
+  function acted(G, mv, s) { if (!on(G) || s !== 0) return; if (mv.t === 'act' || mv.t === 'xtok') G.fg.turns++; if (mv.t === 'act') G.fg.used[mv.a] = 1; }
+
+  // ---------------------------------------------------------------- the result, explained row by row
+  var WHY = { 'Appeal': 'from animals, buildings and sponsors', 'Conservation before the end': 'from projects and some animals', 'Final scoring card': 'your secret goals', 'Sponsor end effects': 'what sponsors pay at the end', 'Conservation points': '2 each, from the eleventh 3 each', 'Finish line': 'taken off; in the full game it is 114' };
+  function end(w, again, full) {
+    w.querySelector('.wh-rdet').open = true;
+    [].forEach.call(w.querySelectorAll('.wh-rtab th:first-child'), function (th) { var y = WHY[th.textContent]; if (y) th.appendChild(el('small', 'wh-fgwhy', y)); });
+    again.textContent = 'Play the full game'; again.onclick = function () { var o = $('#wh-final'); if (o) o.remove(); full(); };
+  }
+  function saved() { try { var f = WH.deserialize(localStorage.getItem('wh-save')).fg; return f ? 'First game, stage ' + f.stage + ' of ' + N : ''; } catch (e) { return ''; } }
+  WHP.hooks.render.push(render); WHP.hooks.act.push(acted);
+  return { on: on, start: start, line: line, el: target1, tapAct: tapAct, end: end, saved: saved };
+})();
+
+</script>
+<script>
+/* Wildhaven, the two short films (global WHV): "Watch how to play" on the title and in Menu > Settings > Help. A dialog over the page with the two films as rows; the chosen one plays in the browser's own player.
+   Files: games/wildhaven/media/film1|film2-phone|laptop.mp4 and film1|film2.webp (recorded by film/make-film.js). No byte of a film is fetched before its row is tapped. */
+var WHV = (function () {
+  'use strict';
+  var V = 'b867954d', FILMS = [['film1', 'Your first turns', '2 minutes'], ['film2', 'Cards, partners, projects', '1 minute']];
+  var box = null, video = null, back = false;
+  function el(t, c, s) { var e = document.createElement(t); if (c) e.className = c; if (s != null) e.textContent = s; if (t === 'button') e.type = 'button'; return e; }
+  function btn(c, s, fn) { var b = el('button', c, s); b.onclick = fn; return b; }
+  function file(n) { return 'media/' + n + '?v=' + V; }
+  function stop() { if (!video) return; var v = video; video = null; v.onerror = v.onended = null; v.pause(); v.removeAttribute('src'); v.load(); }   // also ends a download that still runs
+  function sound(on) {   // the game is quiet while the panel is open
+    try { WHSFX.ambient(on && !document.body.classList.contains('wh-titleon')); } catch (e) { }
+    try { GA.duckTo(on ? 1 : 0); } catch (e) { }
+  }
+  function closed() {
+    if (!box) return; stop(); box.remove(); box = null; sound(true);
+    if (back) { back = false; history.back(); }   // the step "back" was waiting for is taken away again
+  }
+  function close() { if (box) box.close(); }
+  addEventListener('popstate', function () { if (box) { back = false; close(); } });
+  function atTitle() { var T = document.getElementById('wh-title'); return !!T && !T.hidden; }
+  function onward() {   // from the title: into the first game. From a running game: back to it, never over it
+    return atTitle() ? btn('wh-primary', 'First game', function () { close(); WHP.firstGame(); }) : btn('wh-primary', 'Back to the game', close);
+  }
+  function show(title) {
+    stop(); box.innerHTML = '';
+    var hd = el('div', 'whv-hd'), x = btn('whv-x', '×', close); x.setAttribute('aria-label', 'Close'); hd.appendChild(el('h2', '', title)); hd.appendChild(x); box.appendChild(hd);
+    var b = el('div', 'whv-body'); box.appendChild(b); return b;
+  }
+  function list() {
+    var b = show('Watch how to play');
+    FILMS.forEach(function (f, i) {
+      var r = btn('whv-row', null, function () { play(i); }), im = el('img'), t = el('span'); im.alt = ''; im.src = file(f[0] + '.webp');
+      t.appendChild(el('b', '', (i + 1) + '. ' + f[1])); t.appendChild(el('small', '', f[2] + ', no sound')); r.appendChild(im); r.appendChild(t); b.appendChild(r);
+    });
+  }
+  function play(i) {
+    var f = FILMS[i], b = show(f[1]), end = el('div', 'whv-end'), v = video = el('video', 'whv-film');
+    v.controls = true; v.muted = true; v.preload = 'none'; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', 'Film: ' + f[1]);
+    var after = function (text, more) { end.innerHTML = ''; if (text) end.appendChild(el('p', '', text)); end.appendChild(more); end.appendChild(onward()); end.hidden = false; };
+    v.onended = function () { after('', i === 0 ? btn('wh-sec', 'Next film', function () { play(1); }) : btn('wh-sec', 'Both films', list)); };
+    v.onplaying = function () { end.hidden = true; };
+    v.onerror = function () { v.hidden = true; after(atTitle() ? 'The film cannot be loaded. The first game teaches you the same.' : 'The film cannot be loaded.', btn('wh-sec', 'Try again', function () { play(i); })); };
+    end.hidden = true; b.appendChild(v); b.appendChild(end);
+    v.src = file(f[0] + (matchMedia('(max-width: 899px) and (orientation: portrait)').matches ? '-phone' : '-laptop') + '.mp4');
+    var p = v.play(); if (p) p.catch(function () { });   // a browser that wants its own tap shows its play button; a missing file comes in through onerror
+  }
+  function open() {
+    if (box) return; try { GX.close(); } catch (e) { }
+    box = el('dialog'); box.id = 'wh-film'; box.setAttribute('aria-label', 'Watch how to play'); box.addEventListener('close', closed); document.body.appendChild(box);
+    list(); box.showModal(); sound(false); history.pushState({ whv: 1 }, ''); back = true;
+  }
+  return { open: open, close: close };
+})();
+
+</script>
+<script>
 /* Wildhaven tabletop (global WHT): the screen IS the board game on a table (games-src/TABLETOP-SPEC.md).
    Presentation only. The controller (play.js, WHP) still owns the game loop and the plan P (what the current decision lights);
    this layer draws the table from G + P and routes taps on table pieces to the same plan functions.
@@ -14376,6 +14667,7 @@ var WHT = (function () {
     if ((x = t.closest('[data-act]'))) {
       var k = x.getAttribute('data-act'), U = WHP.ui();
       if (window.WHL && WHL.tapAct && WHL.tapAct(k)) { stop(); return; }
+      if (WHF.tapAct(k)) { stop(); sfx('slide'); return; }
       if (U.act === k && P.primary) { stop(); sfx('slide'); P.primary.fn(); return; }
       if (!P.acts[k]) { stop(); shake(x); var tk = top(G); if (tk && tk.k === 'turn' && !WHP.state().ai) say(why(G, k)); else say(WHP.state().ai ? 'Wait: it is the rival\'s turn' : 'First: ' + lowFirst(caption(G, P, true, null, ''))); return; }
       sfx('slide'); return;   // play.js plays it (one tap) and re-renders
@@ -14726,7 +15018,7 @@ var WHT = (function () {
     if (P.acts.animals && free) return 'animals';
     var pens = p.bld.filter(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked; }).map(function (b) { return b.cells.length; });
     var cost = function (id) { try { var v = WH.animalCost(G, H, C[id], 0); return typeof v === 'number' ? v : (C[id].cost || 0); } catch (e) { return C[id].cost || 0; } };   // animalCost takes the card, not its id
-    var afford = animals.filter(function (id) { return cost(id) <= p.money; });
+    var afford = animals.filter(function (id) { return cost(id) <= p.money && WH.reqOk(G, H, C[id]); });   // a pen does not help an animal whose signs are missing
     var homeless = afford.filter(function (id) { try { return !WH.homes(G, H, C[id]).length; } catch (e) { var z = C[id].size || 1; return !pens.some(function (n) { return n >= z; }); } });   // no pen it may live in (size AND rocks/water beside it)
     var rightOf = function (target) { var ts = (p.slots || []).indexOf(target), best = null, bs = -1; ['cards', 'sponsors', 'assoc', 'build', 'animals'].forEach(function (a) { var si = p.slots.indexOf(a); if (a !== target && P.acts[a] && si > ts && si > bs) { bs = si; best = a; } }); return best; };   // playing the right-most card moves every card before it up a slot
     var bStr = (p.slots || []).indexOf('build') + 1;   // Build can make a pen up to its slot number now
@@ -14760,6 +15052,7 @@ var WHT = (function () {
     if (step === 'rival') return G.endLeft > 0 ? rname + ' plays a last turn: the end is near' : fit(rname + ' is taking a turn now');
     if (step === 'break' && !mine) return 'Break: every zoo gets income';
     if (!mine || !t) return 'The rival plays next';
+    var fg = !peek && !P.xpick && WHF.line(G, P); if (fg) return fg;   // the first game in stages
     var k = t.k;
     if ($('#wh-event')) return 'Story card: pick one of the two options';
     if (k === 'finalDrop') return '10 conservation reached: drop one secret goal';
@@ -14777,8 +15070,15 @@ var WHT = (function () {
       if (G.endLeft >= 0 && G.endBy != null && !P.xpick && !G.solo) return 'Pick an action: this is your last turn';
       if (DIET && !(G.coach && !peek && !P.xpick)) { if (peek) return 'Your hand: tap the pile to put it away'; if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Pick an action: Sponsors can take money' : 'Pick an action: its number is its strength'; }
       if (!G.coach && G.turn < 2 * G.n && !(window.WHL && WHL.cur && WHL.cur())) return 'Pick an action: its number is its strength';
-      var a = suggest(G, P), an = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; })[0];
+      var a = suggest(G, P), wait = p.hand.map(function (id) { return C[id]; }).filter(function (c) { return c && c.type === 'animal' && c.std && WH.reqOk(G, H, c) && WH.homes(G, H, c).length; });   // animals whose pen stands ready
+      if (a !== 'animals' && wait.length) {   // why it is not Animals, or what brings the animal in
+        if (WH.strength(G, H, 'animals') < (p.up.animals ? 1 : 2)) return 'Animals needs strength 2. Play another card: it grows';
+        if (a === 'sponsors' && wait.every(function (c) { return WH.animalCost(G, H, c) > p.money; })) return 'Your animal costs more than you have: Sponsors brings money';
+      }
+      var an = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; })[0];
       if (a === 'animals') return fit('Pick Animals: an empty pen is waiting');
+      var np = a === 'build' && p.hand.map(function (id) { return C[id]; }).filter(function (c) { return c && c.type === 'animal' && c.std && WH.reqOk(G, H, c) && WH.animalCost(G, H, c) <= p.money && !WH.homes(G, H, c).length && c.size <= WH.strength(G, H, 'build'); }).sort(function (x, y) { return x.size - y.size; })[0];
+      if (np) return 'Pick Build: ' + nm(np.id) + ' needs a size ' + np.size + ' pen';
       if (a === 'build') return an ? 'Pick Build: your animal needs a pen' : 'Pick Build: animals need a pen first';
       if (a === 'cards') return 'Pick Cards: draw new animals to play';
       if (a === 'sponsors') return 'Pick Sponsors: play a sponsor or take money';
@@ -14787,7 +15087,7 @@ var WHT = (function () {
     }
     var nx = /^(drop|handLimit)$/.test(k) ? k === 'drop' ? t.n || 1 : WH.over(G, H) : 0, pk = (U.picks || []).length;
     if (nx > 1 && pk) return pk < nx ? 'Discard ' + numw(nx - pk) + ' more hand card' + (nx - pk > 1 ? 's' : '') : 'Tap the button to discard them';
-    if (k === 'handLimit') { var hl = WH.over(G, H), bb = G.breakBy; return 'Break!' + (bb != null && !G.solo ? (bb === H ? ' You' : ' ' + who(G, bb)) + ' filled the track:' : '') + ' discard ' + numw(Math.max(1, hl)); }
+    if (k === 'handLimit') { var hl = WH.over(G, H), bb = G.breakBy; return 'Break!' + (bb != null && !G.solo ? (bb === H ? ' You' : ' ' + who(G, bb)) + ' filled the track:' : '') + ' keep ' + numw(p.hand.length - Math.max(1, hl)) + ', discard ' + numw(Math.max(1, hl)); }
     if (/^(drop|handLimit)$/.test(k)) { var nd = k === 'drop' ? (t.n || 1) : Math.max(1, WH.over(G, H)); return nd > 1 ? fit('Too many cards: discard ' + numw(nd)) : 'Tap the card you want to discard'; }
     if (k === 'turn' && U.act) { var s2 = p.up[U.act] && !p.upNext[U.act], two = s2 ? 'II = upgraded: ' + (p.alt && p.alt[U.act] ? altCard(p, U.act).short2 : WHR.UPWORDS[U.act]) + '. ' : '';
       if (P.sum) return 'Strength ' + P.sum + ' with X-tokens. ' + (s2 ? two : 'Tap Play');
@@ -14816,6 +15116,7 @@ var WHT = (function () {
     if (k === 'animRep') { var rp = p.rep + 1, rc = WH.folderMax({ rep: rp }); if (p.rep >= (p.up.cards ? WH.DATA.maxRep : 9)) return 'Take 1 reputation? You are at your limit'; return 'Take 1 reputation? At ' + rp + ' you reach display card' + (rc > 1 ? 's 1 to ' + rc : ' 1'); }
     if (k === 'twist') { fresh1 = 'sea2'; return t.n > 1 ? 'Pick 2 twists for your action cards' : 'Pick 1 more twist for your action cards'; }
     if (k === 'again') return 'Double token: do ' + ACT[t.a] + ' again?';
+    if (k === 'slotMove') return t.to.indexOf(5) >= 0 ? 'Free move: a card in slot 5 is strongest. Or Skip' : 'Free move: a card to slot 1, the others grow. Or Skip';
     if (k === 'target') return 'Two zoos tie: pick the one to take from';
     return /^(Bonus|Keep)/.test(P.prompt || '') ? P.prompt : fit(P.prompt || 'Tap a lit piece to continue');
   }
@@ -15010,6 +15311,7 @@ var WHT = (function () {
     var tk0 = top(G), prim0 = root.querySelector('.wht-tok.wht-prim'), pH = G.pl[WHP.seat()];
     var multi = tk0 && /^(drop|handLimit)$/.test(tk0.k) && (tk0.k === 'drop' ? (tk0.n || 1) : WH.over(G, WHP.seat())) > 1;
     if (multi && prim0 && prim0.offsetParent !== null) return prim0;   // the picks are made: the token finishes
+    var fe = !peek && !P.xpick && WHF.el(G, P); if (fe) return fe;
     var lit = [].slice.call(root.querySelectorAll('.wht-lit')).filter(function (e) { return (e.offsetParent !== null || e instanceof SVGElement) && !(multi && e.classList.contains('wht-sel')); });   // multi-pick: never point at a card already picked
     var hexLit = [].slice.call(R.board.querySelectorAll('.wh-hex.wh-legal'));
     var U0 = WHP.ui(), t0 = top(G);
@@ -15688,7 +15990,7 @@ var WHBX = (function () {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '8c5cf596912537516df754e1a13f781c', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'e5ac555791e30ac611e6fe6177afc2cd', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

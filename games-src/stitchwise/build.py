@@ -14,6 +14,7 @@ camp = 'window.CAMPAIGN = ' + json.dumps(json.load(open(os.path.join(D, 'campaig
 SRC = {'gx-scenario.js': sh('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': sh('shell.js'), 'gx-kit.js': sh('gx-kit.js'), 'gx-viewport.js': sh('gx-viewport.js'), 'gx-help.js': sh('gx-help.js'), 'gx-tutor.js': sh('gx-tutor.js'),
        'campaign-data.js': None, 'gx-music.js': sh('gx-music.js'), 'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'), 'data.js': os.path.join(S, 'data.js'), 'engine.js': os.path.join(S, 'engine.js'), 'solo.js': os.path.join(S, 'solo.js'), 'ai.js': os.path.join(S, 'ai.js'), 'art.js': os.path.join(S, 'art.js')}
 SRC['extras.js'] = os.path.join(S, 'extras.js')   # the small ribbon and the paper rival at the table
+SRC['stages.js'] = os.path.join(S, 'stages.js')   # the first game in four stages
 SRC['gx-rules.js'] = sh('gx-rules.js'); SRC['rules.js'] = os.path.join(S, 'rules.js')   # the rules book
 SRC['gx-boxes.js'] = sh('gx-boxes.js'); SRC['boxpage.js'] = os.path.join(S, 'boxpage.js')   # Boxes and cards
 SRC['journey-story.js'] = os.path.join(S, 'journey-story.js')   # the story of the journey (STORY-JOURNEY.md)

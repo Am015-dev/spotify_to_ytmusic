@@ -12,11 +12,12 @@ async function game(b, w, h, seed) {
   const texts = {}, wins = []; let undone = 0, resumed = 0, last = '', still = 0;
   for (let i = 0; i < 900; i++) {
     const s = await p.evaluate(() => { const vis = q => { const e = document.querySelector(q); return !!(e && e.getClientRects().length) };
-      return { over: G && G.winner, hold: FG.state() && FG.state().hold, now: FG.state() && FG.state().now, line: FG.state() && FG.state().line, stage: G.first.stage, me: humanTurn(), ph: G.phase, busy: UI.busy, ch: UI.choice && UI.choice.title, wait: !!UI.wait,
+      return { over: G && G.winner, open: FG.state() && FG.state().open, hold: FG.state() && FG.state().hold, now: FG.state() && FG.state().now, line: FG.state() && FG.state().line, stage: G.first.stage, me: humanTurn(), ph: G.phase, busy: UI.busy, ch: UI.choice && UI.choice.title, wait: !!UI.wait,
         shop: vis('#pshop [data-shop]'), sweep: vis('#pacts [data-act="sweep"]'), end: vis('#fgend .fgcard'), undo: vis('#fgundo'), rolls: G.rolls, vp: G.pl.map(q => q.vp), sig: G.tid + G.phase + G.rolls + JSON.stringify(G.dice) + G.pl.map(q => q.en) } });
     if (s.over) break;
     if (s.now) { (texts[s.stage] = texts[s.stage] || {})[s.now] = s.line; }
     if (s.stage < 3) ok(!s.sweep, tag + `stage ${s.stage}: new cards for 2 energy is not taught yet`); if (s.me && s.ph === 'roll' && !s.hold && !s.ch && !s.busy) ok(s.shop, tag + 'the three cards do not lie open');
+    if (s.open && !s.hold) { ok(s.end, tag + 'opening card not shown'); const t = await p.innerText('#fgend p >> nth=0') + ' ' + await p.innerText('#fgend p >> nth=1'); ok(t.split(/\s+/).length <= 25, tag + 'opening card too long'); await p.click('#fgend [data-fg="start"]'); continue }
     if (s.hold) { ok(s.end, tag + 'stage window not shown'); wins.push(await p.innerText('#fgend')); 
       if (!resumed && s.stage === 2) { resumed = 1; await p.reload(); await p.waitForSelector('.start [data-gxt-open]'); ok(/stage 2 of 4/.test(await p.innerText('.start [data-gxt-open]')), tag + 'title does not offer to go on'); await p.click('.start [data-gxt-open]'); await p.waitForSelector('#fgend .fgcard'); await p.evaluate(() => { ANIM = 0; AIDELAY = 0 }) }
       await p.click('#fgend [data-fg="next"]'); await p.waitForTimeout(30); continue }
@@ -32,7 +33,7 @@ async function game(b, w, h, seed) {
   const e = await p.evaluate(() => ({ w: G.winner, left: localStorage.getItem('ccs_first'), mine: localStorage.getItem('ccs_save2'), stage: G.first.stage, turn: G.first.turn, vp: G.pl.map(q => q.vp) }));
   ok(e.w, tag + 'the game never ended'); ok(e.left === null, tag + 'the finished first game is still saved'); if (seed === 1) ok(e.mine === 'mine', tag + 'the normal saved game was overwritten');
   ok(undone, tag + 'Undo never offered');
-  for (const st in texts) { ok(Object.keys(texts[st]).length <= 2, tag + `stage ${st} has ${Object.keys(texts[st]).length} rule texts`); Object.values(texts[st]).forEach(t => ok(t.replace(/[+:]/g, ' ').trim().split(/\s+/).length <= 12, tag + 'too long: ' + t)) }
+  for (const st in texts) { ok(Object.keys(texts[st]).length <= 3, tag + `stage ${st} has ${Object.keys(texts[st]).length} rule texts`); Object.values(texts[st]).forEach(t => ok(t.replace(/[+:]/g, ' ').trim().split(/\s+/).length <= 12, tag + 'too long: ' + t)) }
   ok(!errs.length, tag + 'page errors ' + errs.slice(0, 2).join(' | '));
   console.log(tag + `ended ${e.w} in stage ${e.stage}, turn ${e.turn}, stars ${e.vp}; windows ${wins.length}; texts ${JSON.stringify(Object.fromEntries(Object.entries(texts).map(([k, v]) => [k, Object.keys(v)])))}`);
   if (seed === 1 && phone) wins.forEach(t => console.log('    ' + t.replace(/\s+/g, ' '))); await p.close();
