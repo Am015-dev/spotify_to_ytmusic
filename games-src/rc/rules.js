@@ -107,7 +107,7 @@ const PAGES=[
   ['line','<b>Play</b> starts Marooned by the book: all piles shuffled and 2 starting items.'],
   ['table',[['Days','Weather dice'],['1 to 3','none'],['4 to 6','rain'],['7 to 12','all three']]],
   ['line','Friday comes with 1 or 2 castaways, the dog only when you are alone.'],
-  ['line','<b>First game</b> gives tips for three days.']]},
+  ['line','<b>First game</b> teaches in 4 stages.']]},
  {id:'modes',title:'Easier and harder',blocks:[
   ['line','Tap <b>Change</b> under Play.'],
   ['heading','From the rule book'],['line','<b>With help</b>, <b>Hard</b>, and a wreck drawn at random on day 1.'],
