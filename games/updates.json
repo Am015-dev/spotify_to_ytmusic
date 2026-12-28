@@ -2,11 +2,14 @@
  {
   "date": "2026-12-28",
   "game": "mainhattan-nightrun",
-  "title": "A new look for the whole game",
+  "title": "Every button press counts",
   "items": [
    "Frankfurt and Athens are now real 3D cities in rain and neon, in flight and on foot.",
    "Ships, enemies and bosses are built new after the old pictures. Rules and scores are the same.",
-   "The old look is still there: Settings, Look, Classic. A slow device takes it by itself."
+   "The old look is still there: Settings, Look, Classic. A slow device takes it by itself.",
+   "DASH: every press is now a full dash with a shield, for one charge. Before, a press off the beat used up all charges and hardly moved the ship.",
+   "EMP: every press sends out a wave. With little around you it costs one charge, not all of them.",
+   "The wave and the dash shield are easy to see in the new look."
   ],
   "check": ""
  },
