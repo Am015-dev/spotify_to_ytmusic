@@ -25,7 +25,7 @@ window.PDG = (function () { 'use strict';
       else if (e.e === 'shake') { tell(v(s) + ' the cup\u2026'); D.last(s, ''); await TB.shake(e); alive(g); tell(t); H.p[s].shakes++; H.out.push({ d: e.die, n: e.n, light: e.face === 'light' }); D.draw(H, false); await rest(e.die === 5 ? 700 : 500, g); }
       else if (e.e === 'waffle') { tell(t); await rest(1000, g); }
       else if (e.e === 'move') { if (e.why === 'die' && e.carries.length) tell(W.R(e.who) + ' carries ' + e.carries.map(W.R).join(' and ') + '.'); await TB.move(e); alive(g); H.track = TB.track(); D.draw(H, false); }
-      else if (e.e === 'napkin') { tell(t); var p = TB.at(e.at, 1.2); pop('+1 coin', p, 'good'); await rest(650, g); }
+      else if (e.e === 'napkin') { tell(t); var p = TB.at(e.at, .8); p[0] += p[0] < innerWidth / 2 ? 84 : -84; pop('+1 coin', p, 'good'); await rest(650, g); }
       else if (e.e === 'pay' && e.why === 'napkin') { H.p[e.seat].coins = e.coins; PDS.play('coin'); D.draw(H, false); var q = document.querySelector('[data-seat="' + e.seat + '"]') || $('#coins'); q.classList.add('hit'); }
       else if (e.e === 'cross') { tell(t); PDS.play('bell'); await rest(1100, g); }
       alive(g);

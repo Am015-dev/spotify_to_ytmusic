@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Moments of ONE flight in ?sky=avenue, driven by code at machine speed: same dice, same steps, nothing drawn between two pictures (as scripts/quick-shots.js does).
-// GAME_DIR=build OUT=dir [SIZE=phone,pc] [FILM=0] [Q='&step=3'] [L=1 measure hull against ground] node qa/avenue-row.js <step> [step ...]     60 steps = one second; row:N = six pictures 0.3 s apart from N on; scout = list what happens when
+// GAME_DIR=build OUT=dir [SIZE=phone,pc] [PC=2048x1146] [FILM=0] [Q='&step=3'] [L=1 measure hull against ground] node qa/avenue-row.js <step> [step ...]     60 steps = one second; row:N = six pictures 0.3 s apart from N on; scout = list what happens when
 const L = require('./lib.js'), fs = require('fs'), E = process.env, OUT = E.OUT || '/tmp/avenue-row'; fs.mkdirSync(OUT, { recursive: true });
 const SETUP = async () => { const m = __mnr, nap = () => new Promise(r => setTimeout(r, 0)); m.startStory(1); m.simOn(true); for (let i = 0; i < 400 && !FILMV.on && !FILMV.why; i++) { m.render(1, 0); await new Promise(r => setTimeout(r, 30)); } while (FILMV.cold && FILMV.cold.length) FILMV.A.warm([FILMV.cold.shift()]); m.abort();
   let sd = 99, ck = 0, i = 0; Math.random = () => (sd = sd * 16807 % 2147483647) / 2147483647; performance.now = () => ck; Date.now = () => 1.7e12 + ck; m.startStory(1); m.simOn(true);
@@ -10,7 +10,7 @@ const SETUP = async () => { const m = __mnr, nap = () => new Promise(r => setTim
   window.pic = async n => { go(n - 60); for (let a = n - 60; a < n; a += a < n - 24 ? 6 : 3) { go(a + 3); if (a >= n - 24 || a % 6 === 0) { window.__skip = 1; m.render(m.G.t, .05); window.__skip = 0; } } go(n); m.render(m.G.t, 0); m.render(m.G.t, 0); await nap(); return m.G.t; }; return FILMV.why || 'on'; };
 const SKIP = () => { for (const n of ['drawArrays', 'drawArraysInstanced', 'blitFramebuffer', 'generateMipmap']) { const o = WebGL2RenderingContext.prototype[n]; WebGL2RenderingContext.prototype[n] = function () { if (!window.__skip) return o.apply(this, arguments); }; } };
 module.exports = { SETUP, SKIP };
-if (require.main === module) (async () => { const b = await L.boot(['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']), nc = b.br.newContext.bind(b.br), sizes = [['phone', 402, 670, true], ['pc', 1366, 768, false]].filter(d => !E.SIZE || E.SIZE.split(',').includes(d[0]));
+if (require.main === module) (async () => { const b = await L.boot(['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']), nc = b.br.newContext.bind(b.br), sizes = [['phone', 402, 670, true], ['pc', ...(E.PC || '1366x768').split('x').map(Number), false]].filter(d => !E.SIZE || E.SIZE.split(',').includes(d[0]));
   const at = process.argv.slice(2).flatMap(a => a.startsWith('row:') ? [0, 18, 36, 54, 72, 90].map(k => +a.slice(4) + k) : a === 'scout' ? [] : [+a]);
   b.br.newContext = o => nc({ ...o, deviceScaleFactor: o.hasTouch ? 2 : 1 });   // as sharp as a real phone draws it (the game caps at 1.5)
   await Promise.all(sizes.map(async ([n, w, h, touch]) => { const p = await L.open(b.br, b.base, w, h, `?nomusic=1&sim=1&film=${E.FILM || 0}&sky=avenue${E.Q || ''}`, null, touch, SKIP); p.on('console', m => { if (/film look: [^s]/.test(m.text())) p.errs.push(m.text()); }); const on = await p.evaluate(SETUP); console.log(n, on, p.errs.join('|'));
