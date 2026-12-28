@@ -327,11 +327,12 @@ void main(){vec2 u=v*.5+.5,p=v*vec2(R.x/R.y,1.);if(grey>.5){o=vec4(texture(S,u).
  // rain: stripes in three depths, coloured by the blurred picture behind them
  float x=0.;for(int i=0;i<rain;i++){float z=float(i)+1.;vec2 a;if(port>.5){vec2 e=p-nad;a=vec2(atan(e.x,e.y)*(30.+z*22.),length(e)*z*1.1+T*(7.5-z));}else a=vec2((p.x+p.y*(.10+.03*z))*z*17.+flow*(.9-.2*z),p.y*z*1.05+T*(7.5-z*1.3));
   a.y+=hash32(vec2(a.x,3),uint(i)).x*9.;vec3 h=hash32(a,uint(40+i));vec2 f=fract(a);float w=.035+.014*z,ln=.35+.5*h.z;x+=step(port>.5?.80:.66,h.x)*smoothstep(w,0.,abs(f.x-.1-.8*h.y))*smoothstep(0.,ln*.7,f.y)*smoothstep(ln,ln*.7,f.y)*(1.35-.25*z);}
- c+=x*(b*.62+vec3(.010,.012,.018));
+ float lane=port*calm*smoothstep(.44,.27,abs(u.x-.5));c+=x*(b*.62+vec3(.010,.012,.018))*(1.-.8*lane);   // lane: where the phone's play happens; colour and rain stay at the edges
  // calm: where the play happens the city is a little darker and softer
  float pl=smoothstep(band.x,band.x+.16,u.y)*smoothstep(band.y,band.y-.12,u.y);c*=1.-calm*(.46+.12*(1.-port)+.12*smoothstep(.45,.1,u.y)*(1.-port))*pl;
  float r2=v.x*v.x*.25+v.y*v.y*.15;c*=expo*(1.-1.05*r2*(.55+r2));float l=dot(c,vec3(.2126,.7152,.0722));c=mix(c,c*vec3(.9,1.,1.13),.55*exp(-l*5.));c=aces(max(mix(vec3(l),c,1.16-.16*calm*pl)-.006,0.));
  float m=max(c.r,max(c.g,c.b));c*=1.-port*calm*.38*smoothstep(.62,.2,u.y)*smoothstep(.16,.5,m);m=max(c.r,max(c.g,c.b));  // phone: signs beside the player's half are dimmed
+ c=mix(c,vec3(dot(c,vec3(.2126,.7152,.0722))),.5*lane)*(1.-lane*(.2+.62*smoothstep(.02,.14,m)));m=max(c.r,max(c.g,c.b));
  c*=mix(1.,min(1.,(.33+.30*m)/max(m,.001)),calm*step(.52,m));  // ceiling: nothing behind the play is as bright as a shot
  c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));float g=hash33(ivec3(gl_FragCoord.xy,int(T*24.))).x;c+=(g-.5)*(.018+.018*(1.-l));if(grey>.5)c=vec3(dot(c,vec3(.299,.587,.114)));o=vec4(c,1);}`;
 // something dark and out of focus right before the camera, only at the very edge; drawn over the actors
@@ -451,16 +452,16 @@ function chunk(seed,row,i,mood,portrait){
 const api={MOODS,ROW,WORDS,rng,chunk,riverAt,RL};if(typeof module!=='undefined')module.exports=api;else window.CITYBUILD=api;})();
 
 // The city of Mainhattan Nightrun, live in the page (WebGL2). Behind the play plane only: draw it first, the actors on top.
-//   CITY.make(gl | three renderer, {w, h, portrait, quality: 'auto' | 0..3, seed, mood}) -> CITY, or null without WebGL2 (then keep the old look)
+//   CITY.make(gl | three renderer, {w, h, portrait, quality: 'auto' | 0..4, seed, mood}) -> CITY, or null without WebGL2 (then keep the old look)
 //   CITY.draw(t, scroll)               t = seconds, scroll = way flown in the game's pixels
 //   CITY.light(x, y, t)                -> [r, g, b, strength] of the neon at a place of the play plane (game pixels). The array is used again: copy it to keep it
 //   CITY.flash(x, y, [r,g,b], power, t)  a hit lights up the walls for 0.35 s (never more than three a second)
 //   CITY.front(t, scroll)              after the actors: something dark and out of focus at the very edge
 (function(){
 const G_=typeof window!=='undefined'?window:global,GL_=G_.CITYGLSL||require('./city-glsl.js'),B_=G_.CITYBUILD||require('./city-build.js');
-// q: 0 best .. 3 plain. px = share of the pixels, aa = samples, rain = layers, mir = mirror picture 1/n, far = metres up to which small things are drawn (canyon), hal = halos
-const STEPS=[{px:1,aa:4,rain:3,mir:2,far:420,hal:1},{px:.85,aa:4,rain:3,mir:3,far:300,hal:1},{px:.7,aa:2,rain:2,mir:4,far:200,hal:1},{px:.5,aa:0,rain:1,mir:6,far:110,hal:0}];
-const DYN=1100,CY={};let st=null;
+// q: 0 best .. 4 plainest (low = simple surfaces, mir 0 = no mirror picture, bl = sizes of glow). px = share of the pixels, aa = samples, rain = layers, mir = mirror picture 1/n, far = metres up to which small things are drawn (canyon), hal = halos
+const STEPS=[{px:1,aa:4,rain:3,mir:2,far:420,hal:1},{px:.85,aa:4,rain:3,mir:3,far:300,hal:1},{px:.7,aa:2,rain:2,mir:4,far:200,hal:1},{px:.5,aa:0,rain:1,mir:6,far:110,hal:0},{px:.38,aa:0,rain:0,mir:0,far:60,hal:0,low:1,bl:3}];
+const DYN=1100,CY={LAST:STEPS.length-1};let st=null;
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const fract=x=>x-Math.floor(x),h1=(a,b)=>fract(Math.sin(a*127.1+b*311.7)*43758.5453);
 // camera numbers are shared with the checks: play plane = D metres before the eye
@@ -471,12 +472,12 @@ CY.make=(host,o={})=>{
  const ren=host&&host.getContext&&!host.drawArrays?host:null,gl=ren?ren.getContext():host;
  if(!gl||!gl.drawArraysInstanced||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')))return null;gl.getExtension('OES_texture_float_linear');
  const S=st={gl,ren,seed:o.seed||7,mood:typeof o.mood==='object'?o.mood:B_.MOODS[o.mood||'bank'],portrait:!!o.portrait,auto:o.quality===undefined||o.quality==='auto',q:0,chunks:new Map(),flashes:[],lastFlash:-9,dts:[],stat:{draws:0,tris:0,built:0,buildMs:0},free:[]};
- S.q=S.auto?(S.portrait?1:0):Math.max(0,Math.min(3,o.quality|0));
+ S.q=S.auto?(S.portrait?1:0):Math.max(0,Math.min(CY.LAST,o.quality|0));
  const sh=(k,src)=>{const s=gl.createShader(k);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};
  const mk=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
   const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i),k=a.name.replace('[0]','');u[k]=[gl.getUniformLocation(p,a.name),a.type];}
   return{use(vals){gl.useProgram(p);if(vals)this.set(vals);},set(vals){for(const k in vals){const q=u[k];if(!q)continue;const v=vals[k];switch(q[1]){case gl.FLOAT:gl.uniform1f(q[0],v);break;case gl.INT:case gl.SAMPLER_2D:gl.uniform1i(q[0],v);break;case gl.FLOAT_VEC2:gl.uniform2fv(q[0],v);break;case gl.FLOAT_VEC3:gl.uniform3fv(q[0],v);break;case gl.FLOAT_VEC4:gl.uniform4fv(q[0],v);break;case gl.FLOAT_MAT4:gl.uniformMatrix4fv(q[0],false,v);}}}};};
- S.P={box:mk(GL_.BOXV,GL_.BOXF.replace('__LOW__','0')),low:mk(GL_.BOXV,GL_.BOXF.replace('__LOW__','1')),sky:mk(GL_.FSV,GL_.SKYF),glow:mk(GL_.GLOWV,GL_.GLOWF),down:mk(GL_.FSV,GL_.DOWNF),up:mk(GL_.FSV,GL_.UPF),fin:mk(GL_.FSV,GL_.FINF),front:mk(GL_.FSV,GL_.FRONTF)};
+ S.mk=mk;S.P={box:mk(GL_.BOXV,GL_.BOXF.replace('__LOW__','0')),low:mk(GL_.BOXV,GL_.BOXF.replace('__LOW__','1')),sky:mk(GL_.FSV,GL_.SKYF),glow:mk(GL_.GLOWV,GL_.GLOWF),down:mk(GL_.FSV,GL_.DOWNF),up:mk(GL_.FSV,GL_.UPF),fin:mk(GL_.FSV,GL_.FINF),front:mk(GL_.FSV,GL_.FRONTF)};
  // shapes: box, 20-sided cylinder, quad, triangle over the whole picture
  const buf=(d,t=gl.ARRAY_BUFFER)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b;};
  const bx=[];for(const[n,a,b]of[[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]],[[1,0,0],[0,0,-1],[0,1,0]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[1,0,0],[0,0,-1]]])for(const[i,j]of[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]])bx.push(...[0,1,2].map(k=>(n[k]+a[k]*i+b[k]*j)*.5+(k===1?.5:0)),...n);
@@ -500,13 +501,14 @@ CY.make=(host,o={})=>{
  S.fb=(w,h,mip)=>{const t=tex(w,h,gl.RGBA16F,gl.RGBA,gl.HALF_FLOAT,null,gl.CLAMP_TO_EDGE,mip),f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{t,f,w,h};};
  S.lm=S.fb(512,192);CY.size(o.w||gl.canvas.width,o.h||gl.canvas.height);CY.stat=S.stat;return CY;};
 CY.size=(w,h,dpr)=>{const S=st,gl=S.gl;S.w=w;S.h=h;S.v=CY.view(w,h,S.portrait,S.mood.pitch);S.W=gl.canvas.width;S.H=gl.canvas.height;targets(S);};
-CY.quality=q=>{if(q!==undefined&&q!==st.q){st.q=Math.max(0,Math.min(3,q));targets(st);}return st.q;};
+CY.quality=q=>{if(q!==undefined&&q!==st.q){st.q=Math.max(0,Math.min(CY.LAST,q));targets(st);}return st.q;};
 function targets(S){const gl=S.gl,q=STEPS[S.q];for(const f of S.fbs||[]){gl.deleteFramebuffer(f.f);if(f.t)gl.deleteTexture(f.t);for(const r of f.r||[])gl.deleteRenderbuffer(r);}S.fbs=[];
  const W=Math.max(2,Math.round(S.W*q.px)),H=Math.max(2,Math.round(S.H*q.px)),rb=(w,h,fmt,aa,at)=>{const r=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,r);if(aa)gl.renderbufferStorageMultisample(gl.RENDERBUFFER,aa,fmt,w,h);else gl.renderbufferStorage(gl.RENDERBUFFER,fmt,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,at,gl.RENDERBUFFER,r);return r;};
  S.rw=W;S.rh=H;S.main=S.fb(W,H);if(!q.aa)S.main.r=[rb(W,H,gl.DEPTH_COMPONENT24,0,gl.DEPTH_ATTACHMENT)];S.fbs.push(S.main);S.ms=null;
  if(q.aa){const aa=Math.min(q.aa,gl.getParameter(gl.MAX_SAMPLES)),f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);const r=[rb(W,H,gl.RGBA16F,aa,gl.COLOR_ATTACHMENT0),rb(W,H,gl.DEPTH_COMPONENT24,aa,gl.DEPTH_ATTACHMENT)];S.ms={f,r};S.fbs.push(S.ms);}
- const mw=Math.max(2,W/q.mir|0),mh=Math.max(2,H/q.mir|0);S.mir=S.fb(mw,mh,true);S.mir.r=[rb(mw,mh,gl.DEPTH_COMPONENT24,0,gl.DEPTH_ATTACHMENT)];S.fbs.push(S.mir);
- S.bl=[];for(let i=1,w=W>>1,h=H>>1;i<=6&&Math.min(w,h)>3;i++,w>>=1,h>>=1){const f=S.fb(w,h);S.bl.push(f);S.fbs.push(f);}gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
+ if(q.low&&!S.P.lite)S.P.lite=S.mk(GL_.BOXV,GL_.BOXF.replace('__LOW__','1').replace('if(W.y<.03)discard;',''));   // the mirror's simple surfaces, with the ground
+ const mw=q.mir?Math.max(2,W/q.mir|0):2,mh=q.mir?Math.max(2,H/q.mir|0):2;S.mir=S.fb(mw,mh,true);S.mir.r=[rb(mw,mh,gl.DEPTH_COMPONENT24,0,gl.DEPTH_ATTACHMENT)];S.fbs.push(S.mir);
+ S.bl=[];for(let i=1,w=W>>1,h=H>>1;i<=(q.bl||6)&&Math.min(w,h)>3;i++,w>>=1,h>>=1){const f=S.fb(w,h);S.bl.push(f);S.fbs.push(f);}gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
 // which chunks are in the picture: [row, from, to] in metres before and behind the camera
 function ranges(S){const v=S.v;if(S.portrait)return[['near',-40,640],['mid',10,820],['far',120,1150],['sky',900,2300]];const k=v.tx,f=(r,z)=>[r,-(96+z)*k-55,(96+z)*k+55];return[f('near',45),f('mid',205),f('far',560),f('sky',2100)];}
 const skyX=(S,cx)=>S.mood.slow?S.mood.slow(cx,S.portrait):S.portrait?cx*.08:cx;
@@ -541,7 +543,7 @@ CY.light=(x,y,t)=>{const S=st,p=S.v.at(x,y),a=S.mood.amb,l=S.mood.low,hg=Math.ex
 CY.mood=n=>{const S=st;S.mood=B_.MOODS[n];S.v=CY.view(S.w,S.h,S.portrait,S.mood.pitch);for(const c of S.chunks.values())S.free.push(c);S.chunks.clear();S.lcx=undefined;};   // another place: all blocks new with the next picture
 CY.at=(x,y)=>st.v.at(x,y);CY.tex=()=>({nz:st.nz,gt:st.gt});   // tex: noise and letters, for street.js
 function measure(S){const n=performance.now(),d=n-(S.last||n);S.last=n;if(d<=0||d>400)return;S.dts.push(d);if(S.dts.length>90)S.dts.shift();S.stat.fps=1000/(S.dts.reduce((a,b)=>a+b,0)/S.dts.length);
- if(!S.auto||S.q>=3)return;if((S.cool=(S.cool||0)+1)<36)return;const last=S.dts.slice(-24).sort((a,b)=>a-b)[12],want=S.portrait?33.4:16.8;if(last>want*1.2){CY.quality(S.q+1);S.cool=0;S.dts.length=0;}else if(S.cool>600)S.cool=36;}
+ if(!S.auto||S.q>=CY.LAST)return;if((S.cool=(S.cool||0)+1)<36)return;const last=S.dts.slice(-24).sort((a,b)=>a-b)[12],want=S.portrait?33.4:16.8;if(last>want*1.2){CY.quality(S.q+1);S.cool=0;S.dts.length=0;}else if(S.cool>600)S.cool=36;}
 CY.draw=(t,scroll,o={})=>{const S=st;if(!S)return;const gl=S.gl,v=S.v,q=STEPS[S.q],P=S.P,M=S.mood,cx=scroll*v.mpp;S.cx=cx;S.fr=(S.fr||0)+1;if(S.W!==gl.canvas.width||S.H!==gl.canvas.height)CY.size(S.w,S.h);if(!o.still)measure(S);
  const jump=S.lcx===undefined||Math.abs(cx-S.lcx)>40;S.lcx=cx;const vis=S.vis=ensure(S,cx,jump);S.stat.draws=S.stat.tris=0;
  const[nd,ng]=traffic(S,t,cx);gl.bindBuffer(gl.ARRAY_BUFFER,S.dyn.box.b);gl.bufferData(gl.ARRAY_BUFFER,S.da.subarray(0,nd*16),gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,S.dyn.glow.b);gl.bufferData(gl.ARRAY_BUFFER,S.dg.subarray(0,ng*10),gl.DYNAMIC_DRAW);
@@ -567,8 +569,8 @@ CY.draw=(t,scroll,o={})=>{const S=st;if(!S)return;const gl=S.gl,v=S.v,q=STEPS[S.
  // 1 light on walls and ground, from one list
  gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.bindFramebuffer(gl.FRAMEBUFFER,S.lm.f);gl.viewport(0,0,512,192);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
  for(const m of S.portrait?[1,2,3]:[1,3]){gl.viewport(0,(m-1)*64,512,64);glow(m);}gl.disable(gl.BLEND);
- gl.bindFramebuffer(gl.FRAMEBUFFER,S.mir.f);scene(P.low,-1,S.mir.w,S.mir.h,true);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,S.mir.t);gl.generateMipmap(gl.TEXTURE_2D);
- gl.bindFramebuffer(gl.FRAMEBUFFER,S.ms?S.ms.f:S.main.f);scene(P.box,1,S.rw,S.rh,false);
+ if(q.mir){gl.bindFramebuffer(gl.FRAMEBUFFER,S.mir.f);scene(P.low,-1,S.mir.w,S.mir.h,true);}gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,S.mir.t);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,S.ms?S.ms.f:S.main.f);scene(q.low?P.lite:P.box,1,S.rw,S.rh,false);
  if(q.hal){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);glow(0);gl.disable(gl.BLEND);}
  gl.depthMask(true);gl.disable(gl.DEPTH_TEST);if(S.ms){gl.bindFramebuffer(gl.READ_FRAMEBUFFER,S.ms.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,S.main.f);gl.blitFramebuffer(0,0,S.rw,S.rh,0,0,S.rw,S.rh,gl.COLOR_BUFFER_BIT,gl.NEAREST);}
  // 4 glow of bright things, 5 rain, colours, film curve
@@ -1236,7 +1238,7 @@ var ACTORS = (function (FILM, MODELS) { 'use strict';
 
   var NOPAL = new Float32Array(16);
   function make(gl, o) { var P = o.portrait, W = o.w, HH = o.h, q = o.quality > 1 ? 2 : 1, ready = {}, bodies = {}, last = -1, fx = new Float32Array(12 * 2600), fn = 0, stat = {}, inst = new Float32Array(32 * 64), hot = {}, flashes = [], seenHit = [];
-    var opt = { lin: 0, jx: 0, jy: 0, still: null, wet: 1, read: 1, grey: 0, scroll: 0, ink: P ? 1.1 : 1.25, inkC: [.004, .004, .012], fx: true, drift: 6, act: 0, warm: 0, skin: '' };
+    var opt = { lin: 0, jx: 0, jy: 0, still: null, wet: 1, read: 1, grey: 0, scroll: 0, rim: P ? 1.7 : 1.9, rimC: [1.5, .42, .03], ink: P ? 1.1 : 1.25, inkC: [.004, .004, .012], fx: true, drift: 6, act: 0, warm: 0, skin: '' };
     function prog(v, f) { var p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(function (s) { var h = gl.createShader(s[0]); gl.shaderSource(h, '#version 300 es\nprecision highp float;\n' + s[1]); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (var i = 0; i < n; i++) { var a = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[a] = gl.getUniformLocation(p, a); } return { p: p, u: u }; }
     var mesh = prog(VS, FS), eff = prog(VF, FF), ibuf = gl.createBuffer(), fbuf = gl.createBuffer(), quad = gl.createBuffer(), fvao = gl.createVertexArray();
     gl.bindBuffer(gl.ARRAY_BUFFER, ibuf); gl.bufferData(gl.ARRAY_BUFFER, inst.byteLength, gl.DYNAMIC_DRAW);
@@ -1291,7 +1293,8 @@ var ACTORS = (function (FILM, MODELS) { 'use strict';
       // draw: enemies and ship (dark edge, body, glass), then all effects in one call
       gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.CULL_FACE); gl.useProgram(mesh.p); var u = mesh.u; gl.uniform2f(u.R, W, HH); gl.uniform2f(u.J, A.jx, A.jy); gl.uniform1f(u.T, t); gl.uniform1f(u.uPer, A.still ? A.still.per : 1 / 70); gl.uniform1f(u.uLin, A.lin); gl.uniform1f(u.uRead, A.read); gl.uniform1f(u.uSeam, A.read > .9 ? .035 : 0); gl.uniform1f(u.uWet, A.wet); gl.uniform1f(u.uGrey, A.grey); gl.uniform1f(u.uWarm, A.warm ? 1 : 0); gl.uniform1f(u.uScroll, A.scroll); gl.uniform3fv(u.uInkC, A.inkC); gl.uniform1f(u.uShP, 0); gl.uniform4f(u.uSun, 0, 0, 0, 0); gl.uniform1i(u.uMap, 3); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, one); gl.activeTexture(gl.TEXTURE0); shadow(A, u, groups, KINDS.filter(function (k) { return isShip(k) && groups[k].length; })[0]);
       KINDS.forEach(function (k) { var g = groups[k]; if (!g.length) return; var m = ready[k], n = put(g, m); gl.uniform1f(u.uGlass, 0);
-        if (A.ink > 0) { gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); gl.uniform1f(u.uInk, A.ink); gl.drawArraysInstanced(gl.TRIANGLES, m.solid[0], m.solid[1], n); gl.disable(gl.CULL_FACE); stat.calls++; stat.tris += m.solid[1] / 3 * n; } gl.uniform1f(u.uInk, 0); gl.drawArraysInstanced(gl.TRIANGLES, m.solid[0], m.solid[1], n); stat.calls++; stat.tris += m.solid[1] / 3 * n;
+        if (A.ink > 0) { gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); if (isShip(k) && A.rim > 0 && A.grey < .5) { gl.uniform3fv(u.uInkC, A.rimC); gl.uniform1f(u.uInk, A.ink + A.rim); gl.drawArraysInstanced(gl.TRIANGLES, m.solid[0], m.solid[1], n); gl.uniform3fv(u.uInkC, A.inkC); stat.calls++; stat.tris += m.solid[1] / 3 * n; }   // my ship alone: a thin warm line outside the dark one
+          gl.uniform1f(u.uInk, A.ink); gl.drawArraysInstanced(gl.TRIANGLES, m.solid[0], m.solid[1], n); gl.disable(gl.CULL_FACE); stat.calls++; stat.tris += m.solid[1] / 3 * n; } gl.uniform1f(u.uInk, 0); gl.drawArraysInstanced(gl.TRIANGLES, m.solid[0], m.solid[1], n); stat.calls++; stat.tris += m.solid[1] / 3 * n;
         if (m.glass[1] && A.grey < .5) { gl.depthMask(false); gl.uniform1f(u.uGlass, 1); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.drawArraysInstanced(gl.TRIANGLES, m.glass[0], m.glass[1], n); gl.disable(gl.CULL_FACE); gl.depthMask(true); stat.calls++; stat.tris += m.glass[1] / 3 * n; } });
       if (fn) { gl.useProgram(eff.p); u = eff.u; gl.uniform2f(u.R, W, HH); gl.uniform2f(u.J, A.jx, A.jy); gl.uniform1f(u.T, t); gl.uniform1f(u.uLin, A.lin); gl.bindVertexArray(fvao); gl.bindBuffer(gl.ARRAY_BUFFER, fbuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, fx, 0, fn * 12); gl.depthMask(false); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, fn); gl.depthMask(true); stat.calls++; stat.tris += fn * 2; }
       gl.bindVertexArray(null); stat.fx = fn; stat.js = performance.now() - t0; return stat; }
@@ -2194,7 +2197,7 @@ MODELS.TRACE = {"gwalker":{"h":1560,"pal":[[0.015,0.015,0.03],[0.029,0.03,0.048]
 /* Nightrun film look: the shots of every weapon, what the weapons leave in the air, pick-ups, shield, dash and EMP. All of it is ONE draw call: a quad each, the shape is worked out in the shader.
    Load after actor-fleet.js; it wraps ACTORS.make. Row: {kind: 'arm', s: shape name, x, y, dx, dy, a, b, c, k, al, z}: middle, direction, half length, half width (view pixels), colour, free number, strength, depth.
    ACTORS.arms(env, t, push, L, wall) turns the game's own lists into rows (called by parts/render/film.js; it only reads the game).
-   Colour rule: own shots are cold and bright (cyan, ice, blue, mint, violet), pick-ups stand on warm gold, pink belongs to the enemy alone. Each weapon is known by its SHAPE first. */
+   Colour rule: own shots are cold and bright (cyan, ice, blue, mint, violet), pick-ups are pale, cool and without glow, warm light belongs to my ship, pink to the enemy alone. Each weapon is known by its SHAPE first. */
 (function (ACTORS) { 'use strict';
   var N = 520, SH = {}; ['pulse', 'laser', 'swarm', 'beat', 'bolt', 'blade', 'disc', 'mine', 'frost', 'flame', 'wave', 'shell', 'shard', 'drone', 'echo', 'well', 'rail', 'charge', 'storm', 'heavy', 'ghost', 'ring', 'shield', 'neon', 'stand', 'dash', 'bubble', 'ice'].forEach(function (n, i) { SH[n] = i; });
   var ROUND = ['well', 'storm', 'ring', 'bubble', 'charge', 'stand', 'wave', 'mine', 'disc', 'blade', 'ice'].reduce(function (m, k) { return m | 1 << SH[k]; }, 0);   // these need a square
@@ -2255,10 +2258,10 @@ MODELS.TRACE = {"gwalker":{"h":1560,"pal":[[0.015,0.015,0.03],[0.029,0.03,0.048]
     + 'else if(M==21){float n=.75+.3*sin(g*5.+K*9.),d1=r-S.x;w=2.+S.y*K;e+=(C*exp(-pow(max(d1,0.)/3.,2.))*exp(min(d1,0.)/w)*n*.8+W*.9*exp(-d1*d1/(1.+w*.35)))*K;for(int i=1;i<4;i++){float z=d1+float(i)*w*.9;e+=C*K*.35*exp(-z*z/2.);}}'
     // shield: a glass skin, strongest at its edge
     + 'else if(M==22){float q=length(p/S);vec2 v=p/7.;v.x+=.5*step(.5,fract(v.y*.5))*0.;float hx=abs(sin(v.x*1.8)+sin(v.x*-.9+v.y*1.56)+sin(v.x*-.9-v.y*1.56));e+=C*step(q,1.02)*(.07+.55*pow(q,9.)*(.7+.3*sin(g*2.+T*3.))+.10*smoothstep(.35,.0,hx));}'
-    // neon: a cut crystal that turns
-    + 'else if(M==23){float c=cos(K),wd=S.x*(.35+.65*abs(c));d=(abs(p.x)/wd+y/S.y-1.)*wd*.8;e+=C*.6*exp(-max(d,0.)/6.);ov(INK,.9*(1.-smoothstep(.8,2.,d)));float s=step(0.,p.x*sign(c)-wd*.25),u=step(p.y,-S.y*.2);ov(C*mix(.62,1.05,s)*mix(.8,1.2,u)+L*.15,in_(d));ov(W,in_(max((abs(p.x+wd*.3)/2.+y/S.y*1.6-1.)*1.6,d+.5))*.9);}'
-    // stand of a pick-up: warm ring with four marks and a soft pillar of light, so that nobody takes it for a shot
-    + 'else if(M==24){float an=mod(g+T*.9,1.5708)-.7854;e+=C*(.30*exp(-pow((r-S.x*.3)/(S.x*.55),2.))+.95*exp(-pow((r-S.x)/1.1,2.))+1.1*exp(-pow((r-S.x*.94)/2.,2.))*smoothstep(.34,.26,abs(an)));}'
+    // neon: a cut crystal that turns: dark glass with a thin pale edge, no glow
+    + 'else if(M==23){float c=cos(K),wd=S.x*(.35+.65*abs(c));d=(abs(p.x)/wd+y/S.y-1.)*wd*.8;ov(INK,.9*(1.-smoothstep(.8,2.,d)));float s=step(0.,p.x*sign(c)-wd*.25),u=step(p.y,-S.y*.2);ov(C*mix(.34,.62,s)*mix(.8,1.2,u),in_(d));ov(C,in_(abs(d+1.)-.7));}'
+    // stand of a pick-up: thin quiet ring with four marks, so that nobody takes it for a shot or for me
+    + 'else if(M==24){float an=mod(g+T*.9,1.5708)-.7854;e+=C*(.10*exp(-pow((r-S.x*.3)/(S.x*.55),2.))+.5*exp(-pow((r-S.x)/1.1,2.))+.6*exp(-pow((r-S.x*.94)/2.,2.))*smoothstep(.34,.26,abs(an)));}'
     // dash: cold lines behind the ship, thick at the ship, thin at the back; with age (fract K) their ends run after the ship and they get thinner. floor(K) = the dice of this dash
     + 'else if(M==25){float t=fract(K),q=(p.y/S.y*.5+.5)*11.,l=clamp(floor(q),0.,10.),h=h1(l+floor(K)*13.),k=h1(l+floor(K)*7.+40.),u=(x+1.)*.5,hd=1.-.034*abs(l-5.)-.08*k,tl=.45*h+t*(.35+.45*k);w=(1.4+2.4*k*k)*(1.-.7*t)*smoothstep(tl-.02,hd,u);d=abs(q-l-.5)*S.y*2./11.-w;float m=smoothstep(tl,tl+.12,u)*smoothstep(hd,hd-.07,u)*step(y,S.y);e+=C*.55*exp(-max(d,0.)/3.)*m;ov(INK,.6*(1.-smoothstep(.5,2.,d))*m);ov(C,in_(d)*m);ov(W,in_(d+.8)*m*smoothstep(.15,.7,u));}'
     // ice on a slowed enemy: claws of ice round it, pale film over it, open in the middle. K = 1: only slowed with the whole world, three short bows
@@ -2285,7 +2288,7 @@ MODELS.TRACE = {"gwalker":{"h":1560,"pal":[[0.015,0.015,0.03],[0.029,0.03,0.048]
   var W_ = ACTORS.WEAPONS = {
     pulse: ['pulse', 11, 5, [.5, .55, 1]], laser: ['laser', 40, 3.4, [.16, 1, .72]], swarm: ['swarm', 19, 6, [.2, .8, 1]], beat: ['beat', 19, 11, [.3, .75, 1]], arc: ['bolt', 14, 5, [.35, .9, 1]], orbit: ['blade', 13, 13, [.35, 1, .55]], disc: ['disc', 12, 12, [.25, .95, 1]], mine: ['mine', 14, 14, [.8, .58, 1.25]],
     frost: ['frost', 31, 6.5, [.55, .88, 1]], flame: ['flame', 60, 40, [.2, .62, 1]], wave: ['wave', 14, 16, [.22, .5, 1]], shell: ['shell', 15, 7.5, [.4, 1, .9]], drone: ['echo', 13, 7, [.68, .5, 1]], well: ['well', 90, 10, [.5, .3, 1]], rail: ['rail', 400, 6, [.6, .85, 1]], storm: ['storm', 70, 5, [.3, 1, .95]] };
-  var ICE = [.3, .85, 1], VIO = [.62, .5, 1], GOLD = [1, .72, .2], PICK = { hp: [.2, 1, .55], emp: [1, .7, .15], up: [.7, .5, 1] };
+  var ICE = [.3, .85, 1], VIO = [.62, .5, 1], PALE = [.62, .74, .8], PICK = { hp: [.3, .85, .55] };
   var trail = null, seen = typeof WeakSet === 'undefined' ? null : new WeakSet(), lastWall = -9;
   // e = {G, P, WP, WS, AX, SH, TP, PW, ABIL, PURL, W, U, port}: read only
   ACTORS.arms = function (e, t, push, L, wall) { var G = e.G, P = e.P, U = e.U, g = e.port ? 1.4 : 1, i, b, live = !G.dead,
@@ -2302,7 +2305,7 @@ MODELS.TRACE = {"gwalker":{"h":1560,"pal":[[0.015,0.015,0.03],[0.029,0.03,0.048]
       else if (b.pl || b.pn && b.len > 40) add('laser', b.x, b.y, b.vx, b.vy, 30 * g, 4 * g, ICE, 0, al);
       else if (al > .3) L.push(push({ kind: 'shot', big: !!b.big }, b.x, b.y, b.vx || 1, b.vy || 0)); }
     for (i = 0; i < e.AX.arcs.length; i++) { b = e.AX.arcs[i]; line(b.x1, b.y1, b.x2, b.y2, Math.min(1, b.l * 6), i); }
-    for (i = 0; i < G.pk.length; i++) { b = G.pk[i]; var y = b.y + Math.sin(b.bob) * 3; if (b.t === 'shard') { var q = push({ kind: 'arm', s: 'neon', a: 6.5 * U * g, b: 10.5 * U * g, c: [.34, 1.25, 1.2], k: t * 3 + b.bob, z: .91 }, b.x, y); q.dx = 1; q.dy = 0; L.push(q); } else add('stand', b.x, y, 1, 0, 20 * (e.port ? 1.1 : 1), 20, PICK[b.t] || GOLD, 0, 1, .9); }
+    for (i = 0; i < G.pk.length; i++) { b = G.pk[i]; var y = b.y + Math.sin(b.bob) * 3; if (b.t === 'shard') { var q = push({ kind: 'arm', s: 'neon', a: 6.5 * U * g, b: 10.5 * U * g, c: [.2, .85, .72], k: t * 3 + b.bob, z: .91 }, b.x, y); q.dx = 1; q.dy = 0; L.push(q); } else add('stand', b.x, y, 1, 0, 20 * (e.port ? 1.1 : 1), 20, PICK[b.t] || PALE, 0, 1, .9); }
     var S = G.ab; if (S) { S.rings.forEach(function (r) { if (r.r > 4) { var q = Math.max(0, 1 - r.t * r.t * 4); add('ring', r.x, r.y, 1, 0, r.r, 80, [.35, .85, 1], q, 1, .1); add('ring', r.x, r.y, 1, 0, r.r * .97, 46, [.6, .95, 1], q, 1, .1); if (r.r > 40) add('ring', r.x, r.y, 1, 0, r.r * .74, 40, [.25, .55, 1], q * .8, 1, .1); } if (seen && !seen.has(r)) { seen.add(r); if (Math.abs(t - lastWall) > ACTORS.FLASH_GAP) { lastWall = t; var f = push({}, r.x, r.y); wall(f.x, f.y, [.35, .75, 1], 1.4, t); } } });
       S.arcs.forEach(function (r, j) { line(r.x0, r.y0, r.x1, r.y1, Math.min(1, r.t * 4), j); }); if (S.bub) add('bubble', S.bub.x, S.bub.y, 1, 0, S.bub.r, 1, [.1, .9, .8], 0, Math.min(1, S.bub.t * 2), .1); if (S.dec) add('drone', S.dec.x, S.dec.y, 1, 0, 17, 13, ICE, 0, .55); for (i = 1; i < S.trail.length; i++) { var c0 = S.trail[i - 1], c1 = S.trail[i], cl = Math.hypot(c1.x - c0.x, c1.y - c0.y); if (cl > 1 && cl < 90) add('flame', (c0.x + c1.x) / 2, (c0.y + c1.y) / 2, c0.x - c1.x, c0.y - c1.y, cl, 14, W_.flame[3], .12, c1.t, .3); } }
     G.en.forEach(function (o) { if (o.type === 'boss' || o.type === 'gate') return; var cold = o.chl > 0; if (cold || e.PW.wk < .97) add('ice', o.x, o.y, 1, 0, (o.r + 8) * (cold ? 1.25 : 1.35), 1, cold ? W_.frost[3] : [.3, .9, .8], cold ? 0 : 1, cold ? Math.min(1, o.chl * 5) : .6, .8); });   // what is slowed shows it (gates and bosses are never slowed)
@@ -2492,7 +2495,7 @@ function make(len,edges,seed,step=4.8){   // step = metres between the lamps ove
 const api={make,PLACE,FRONT};if(typeof module!=='undefined')module.exports=api;else window.STREETBUILD=api;})();
 
 // The street of Mainhattan Nightrun, live in the page (WebGL2): the city's own shaders (city-glsl.js), drawn at eye level behind the fighters.
-//   STREET.make(gl, {quality 0..3, seed, len, edges}) -> STREET, or null      len = metres, edges = where each place begins (metres)
+//   STREET.make(gl, {quality 0..4, seed, len, edges}) -> STREET, or null      len = metres, edges = where each place begins (metres)
 //   STREET.view({x0, t0, W, H, FR, FL, yh, s, B, D0})   what the game draws, in the game's own units: left and top edge, size, back and front line of the floor, horizon, units per metre
 //   STREET.draw(t, cam)      cam = metres walked (the world x that stands at the left edge of the play field)
 //   STREET.flash(x, y, z, [r,g,b], power, t)   a shot or an explosion lights up walls, ground, air and figures for 0.35 s; never more than two and a half a second
@@ -2501,7 +2504,7 @@ const api={make,PLACE,FRONT};if(typeof module!=='undefined')module.exports=api;e
 // the usual perspective begins. A flipped copy of the scene is the mirror picture for the wet ground, as in city.js.
 (function(){
 const G_=typeof window!=='undefined'?window:global,GL_=G_.CITYGLSL||require('./city-glsl.js'),B_=G_.CITYBUILD||require('./city-build.js'),SB=G_.STREETBUILD||require('./street-build.js'),SC=G_.STREETCARS||require('./street-cars.js');
-const STEPS=[{px:1,aa:4,rain:3,mir:2,hal:1,far:1},{px:.85,aa:4,rain:2,mir:3,hal:1,far:1},{px:.7,aa:2,rain:2,mir:4,hal:1,far:1},{px:.5,aa:0,rain:1,mir:5,hal:0,far:0}],ZB=-4,ST={};
+const STEPS=[{px:1,aa:4,rain:3,mir:2,hal:1,far:1},{px:.85,aa:4,rain:2,mir:3,hal:1,far:1},{px:.7,aa:2,rain:2,mir:4,hal:1,far:1},{px:.5,aa:0,rain:1,mir:5,hal:0,far:0},{px:.38,aa:0,rain:0,mir:12,hal:0,far:0,low:1,bl:3}],ZB=-4,ST={LAST:STEPS.length-1};
 const fract=x=>x-Math.floor(x),h1=(a,b)=>fract(Math.sin(a*127.1+b*311.7)*43758.5453);
 let st=null;
 const put=(s,a,b)=>{if(!s.includes(a))throw Error('street: the city shader has changed: '+a);return s.split(a).join(b);};   // our few changes to the city's shaders; a miss = classic look
@@ -2517,7 +2520,7 @@ const STEAMF=`#version 300 es
 precision highp float;in vec2 q;in vec4 c;out vec4 o;uniform sampler2D NZ;uniform float T;void main(){vec2 u=q*vec2(.10,.075)+vec2(c.w*7.,-T*.045);float n=texture(NZ,u).x*.6+texture(NZ,u*2.3+vec2(T*.013,-T*.03)).y*.4;float r=1.-smoothstep(.25,1.,length(vec2(q.x*(1.15-.35*q.y),q.y*.95)));float a=r*smoothstep(.34,.72,n+.10*(1.-q.y))*c.w*smoothstep(-1.,-.72,q.y);a*=.5;o=vec4((c.rgb*.11+vec3(.02,.022,.03))*a,a*.8);}`;
 ST.make=(gl,o={})=>{
  if(!gl||!gl.drawArraysInstanced||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')))return null;gl.getExtension('OES_texture_float_linear');
- const S=st={gl,q:Math.max(0,Math.min(3,o.quality|0)),stat:{draws:0,tris:0,flash:0},len:o.len,edges:o.edges,seed:o.seed||7,W:0,H:0,m:null};
+ const S=st={gl,q:Math.max(0,Math.min(ST.LAST,o.quality|0)),stat:{draws:0,tris:0,flash:0},len:o.len,edges:o.edges,seed:o.seed||7,W:0,H:0,m:null};
  const sh=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x)||'shader');return x;};
  const mk=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
   const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name.replace('[0]','')]=[gl.getUniformLocation(p,a.name),a.type];}
@@ -2527,8 +2530,9 @@ ST.make=(gl,o={})=>{
  bv=put(bv,'m=normalize(m);','m=normalize(m);if(wh)m=vec3(n.x,-n.z,n.y);');
  let gv=put(GL_.GLOWV,'uniform mat4 VP;',PJ);gv=put(gv,'gl_Position=VP*vec4(w.x,w.y*flip,w.z,1);','gl_Position=PJ(w);');gv=put(gv,'g.y/=160.;','g.y/='+LMH+';');gv=put(gv,'(g.y+40.)/80.','(g.y+20.)/32.');
  let bf=put(GL_.BOXF,'P.y/160.','P.y/'+LMH);bf=put(bf,'(P.z+40.)/80.','(P.z+20.)/32.');bf=put(bf,'pu=1.4;','pu=.4;');bf=put(bf,'if(shop)w*=1.5;','if(shop)w*=.62;');bf=put(bf,'step(.6,h.y))*.3;}','step(.6,h.y))*.05;}');
- bf=put(bf,'else if(k==2){c=col*K.z;}','else if(k==2){c=col*K.z;\n#if LOW\nif(max(S.x,S.y)>2.)c*=.3;\n#endif\n}');   // long tubes: only a hint of them in the wet ground, else a door's neon draws a hard line under the fighters
+ bf=put(bf,'else if(k==2){c=col*K.z*(max(S.x,max(S.y,S.z))>6.?mix(1.,sign,.8):1.);}','else if(k==2){c=col*K.z;\n#if LOW\nif(max(S.x,S.y)>2.)c*=.3;\n#endif\n}');   // long tubes: only a hint of them in the wet ground, else a door's neon draws a hard line under the fighters
  bf=put(bf,'bc*=.55+.8*a;','bc*=.55+.8*a;if(X.w>0.){vec2 q=L.xy+seed*9.;float r=fb(q*.31)*.62+nz(vec2(q.x*1.1,q.y*.12)).y*.38+.10*smoothstep(1.1,.2,L.y),t=.80-.25*X.w;bc=mix(bc,vec3(.115,.046,.018)*(.4+1.1*nz(q*1.7).z),smoothstep(t,t+.07,r)*(k==2?0.:1.));bc*=mix(1.,.55,smoothstep(.55,.72,nz(vec2(q.x*2.3,q.y*.15)).x)*.7);}');
+ S.lite=()=>mk(bv,bf.replace('__LOW__','1').replace('if(W.y<.03)discard;',''));
  S.P={box:mk(bv,bf.replace('__LOW__','0')),low:mk(bv,bf.replace('__LOW__','1')),sky:mk(GL_.FSV,GL_.SKYF),glow:mk(gv,GL_.GLOWF),down:mk(GL_.FSV,GL_.DOWNF),up:mk(GL_.FSV,GL_.UPF),fin:mk(GL_.FSV,GL_.FINF),steam:mk(STEAMV,STEAMF)};
  const buf=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b;};
  const bx=[];for(const[n,a,b]of[[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]],[[1,0,0],[0,0,-1],[0,1,0]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[1,0,0],[0,0,-1]]])for(const[i,j]of[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]])bx.push(...[0,1,2].map(k=>(n[k]+a[k]*i+b[k]*j)*.5+(k===1?.5:0)),...n);
@@ -2553,15 +2557,16 @@ ST.make=(gl,o={})=>{
  S.fly=vao(mb,[3,3],[4,4,4,4],new Float32Array(16*64));gl.bindVertexArray(null);gl.bindFramebuffer(gl.FRAMEBUFFER,null);ST.stat=S.stat;return ST;};
 ST.view=v=>{const S=st;S.v=v;const k=[v.B,v.s,v.FL,v.FR].join();if(k===S.vk)return;S.vk=k;   // the ground: three pieces, because the projection has three
  const a=S.gd;const seg=[[ZB-900,ZB],[ZB,ZB+v.B],[ZB+v.B,ZB+v.B+v.D0-.6]],d=new Float32Array(48);seg.forEach(([p,q],i)=>{d.set(a.subarray(0,16),i*16);d[i*16+2]=(p+q)/2;d[i*16+6]=q-p;});S.gl.bindBuffer(S.gl.ARRAY_BUFFER,S.ground.b);S.gl.bufferData(S.gl.ARRAY_BUFFER,d,S.gl.STATIC_DRAW);S.ground.n=3;};
-ST.quality=q=>{if(q!==undefined&&q!==st.q){st.q=Math.max(0,Math.min(3,q));st.W=0;}return st.q;};
+ST.quality=q=>{if(q!==undefined&&q!==st.q){st.q=Math.max(0,Math.min(ST.LAST,q));st.W=0;}return st.q;};
 ST.edges=e=>{st.edges=e;};ST.now=()=>st.m;
 ST.free=()=>{const S=st;if(!S)return;const gl=S.gl;for(const f of S.fbs||[]){gl.deleteFramebuffer(f.f);if(f.t)gl.deleteTexture(f.t);for(const r of f.r||[])gl.deleteRenderbuffer(r);}S.fbs=[];S.W=0;};
 function targets(S){const gl=S.gl,q=STEPS[S.q];ST.free();S.W=gl.canvas.width;S.H=gl.canvas.height;const W=Math.max(2,Math.round(S.W*q.px)),H=Math.max(2,Math.round(S.H*q.px));
  const rb=(w,h,fmt,aa,at)=>{const r=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,r);if(aa)gl.renderbufferStorageMultisample(gl.RENDERBUFFER,aa,fmt,w,h);else gl.renderbufferStorage(gl.RENDERBUFFER,fmt,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,at,gl.RENDERBUFFER,r);return r;};
  S.rw=W;S.rh=H;S.main=S.fb(W,H);if(!q.aa)S.main.r=[rb(W,H,gl.DEPTH_COMPONENT24,0,gl.DEPTH_ATTACHMENT)];S.fbs.push(S.main);S.ms=null;
  if(q.aa){const aa=Math.min(q.aa,gl.getParameter(gl.MAX_SAMPLES)),f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);S.ms={f,r:[rb(W,H,gl.RGBA16F,aa,gl.COLOR_ATTACHMENT0),rb(W,H,gl.DEPTH_COMPONENT24,aa,gl.DEPTH_ATTACHMENT)]};S.fbs.push(S.ms);}
+ if(q.low&&!S.P.lite)S.P.lite=S.lite();
  const mw=Math.max(2,W/q.mir|0),mh=Math.max(2,H/q.mir|0);S.mir=S.fb(mw,mh,true);S.mir.r=[rb(mw,mh,gl.DEPTH_COMPONENT24,0,gl.DEPTH_ATTACHMENT)];S.fbs.push(S.mir);
- S.bl=[];for(let i=1,w=W>>1,h=H>>1;i<=6&&Math.min(w,h)>3;i++,w>>=1,h>>=1){const f=S.fb(w,h);S.bl.push(f);S.fbs.push(f);}}
+ S.bl=[];for(let i=1,w=W>>1,h=H>>1;i<=(q.bl||6)&&Math.min(w,h)>3;i++,w>>=1,h>>=1){const f=S.fb(w,h);S.bl.push(f);S.fbs.push(f);}}
 // the place at x metres: the two neighbours mixed over 5 m, so the mood never jumps
 const KEYS=['fogLo','fogHi','sky','amb','low','lamp'],mixv=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
 ST.mood=x=>{const E=st.edges,P=SB.PLACE;let i=0;for(let k=0;k<E.length;k++)if(x>=E[k]-2.5)i=k;const a=P[Math.max(0,i-1)%P.length],b=P[i%P.length],k=i?Math.max(0,Math.min(1,(x-E[i]+2.5)/5)):1,s=k*k*(3-2*k),o={name:b.name,neon:b.neon.map((c,j)=>mixv(a.neon[j],c,s))};for(const q of KEYS)o[q]=mixv(a[q],b[q],s);return o;};
@@ -2590,12 +2595,12 @@ ST.draw=(t,cam,o={})=>{const S=st,gl=S.gl,v=S.v;if(S.W!==gl.canvas.width||S.H!==
  gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.bindFramebuffer(gl.FRAMEBUFFER,S.lm.f);gl.viewport(0,0,512,192);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
  for(const m of[1,3]){gl.viewport(0,(m-1)*64,512,64);glow(m);}gl.disable(gl.BLEND);
  const scene=(pr,flip,w,h,mir)=>{gl.viewport(0,0,w,h);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clearDepth(1);gl.clear(gl.DEPTH_BUFFER_BIT);gl.depthFunc(gl.LEQUAL);gl.enable(gl.CULL_FACE);gl.cullFace(flip<0?gl.FRONT:gl.BACK);bind(0,S.nz);bind(1,S.gt);bind(2,S.lm.t);bind(3,mir?S.nz:S.mir.t);
-  pr.use(Object.assign({flip,eye,T:t,NZ:0,GL:1,LM:2,MR:3,lx,fogLo:M.fogLo,fogHi:M.fogHi,amb:M.amb,low:M.low,dens:.0026,cx:mid,wet:1,litK:1,R:[w,h],river:[-1e6,-1e6,-1e6,-1e6],acc},V));
+  pr.use(Object.assign({flip,eye,T:t,NZ:0,GL:1,LM:2,MR:3,lx,fogLo:M.fogLo,fogHi:M.fogHi,amb:M.amb,low:M.low,dens:.0026,cx:mid,wet:1,litK:1,sign:1,R:[w,h],river:[-1e6,-1e6,-1e6,-1e6],acc},V));
   pr.set({off:[ox,0,0,0]});inst(S.near.box,S.nb);inst(S.near.cyl,S.nc);gl.disable(gl.CULL_FACE);gl.vertexAttrib4f(5,0,0,0,0);for(const m of S.cars)inst(m,m.c);gl.enable(gl.CULL_FACE);if(!mir||q.far)for(const c of S.far){if(mir&&c.row==='sky')continue;pr.set({off:[c.x-mid,0,c.z,0]});inst(c.box,S.nb);inst(c.cyl,S.nc);}
   pr.set({off:[0,0,0,0]});inst(S.fly,S.nb);if(!mir)inst(S.ground,S.nb);
   gl.disable(gl.CULL_FACE);gl.depthMask(false);const k=v.s*v.D0,my=v.t0+v.H/2;P.sky.use({rx:[v.W/2/k,0,0],uy:[0,v.H/2/k,0],fw:[0,(v.yh-my)/k,-1],T:t,cx:mid*12,flip:1,NZ:0,fogLo:M.fogLo,fogHi:M.fogHi,sky:M.sky});full();};
  gl.bindFramebuffer(gl.FRAMEBUFFER,S.mir.f);scene(P.low,-1,S.mir.w,S.mir.h,true);bind(3,S.mir.t);gl.generateMipmap(gl.TEXTURE_2D);
- gl.bindFramebuffer(gl.FRAMEBUFFER,S.ms?S.ms.f:S.main.f);scene(P.box,1,S.rw,S.rh,false);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,S.ms?S.ms.f:S.main.f);scene(q.low?P.lite:P.box,1,S.rw,S.rh,false);
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);bind(0,S.nz);P.steam.use(Object.assign({off:[ox,0,0,0],T:t,NZ:0},V));inst(S.near.steam,6);
  if(q.hal){gl.blendFunc(gl.ONE,gl.ONE);glow(0);}gl.disable(gl.BLEND);
  gl.depthMask(true);gl.disable(gl.DEPTH_TEST);if(S.ms){gl.bindFramebuffer(gl.READ_FRAMEBUFFER,S.ms.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,S.main.f);gl.blitFramebuffer(0,0,S.rw,S.rh,0,0,S.rw,S.rh,gl.COLOR_BUFFER_BIT,gl.NEAREST);}
@@ -2634,7 +2639,7 @@ function look(S){const P=S.P,B=S.boss,V=FS.V,k=(SET.flash===2?1:SET.flash?.4:0)*
  const b=B&&!B.dead&&B.state==='sb_go'&&B.atk;if(b!==blow&&b==='pound')go(B.x,FL-10,B.z,COLD,2.2);blow=b;}
 // steps down between fights only, like the flight; too slow at the last step = the classic look for the whole game
 function feed(S){const n=performance.now(),d=n-(FS.ln||n);FS.ln=n;if(FILMV.pin>=0||d<=0||d>400||S.sim)return;const D=FS.dts;D.push(d);if(D.length>90)D.shift();FS.fps=1000/(D.reduce((a,b)=>a+b,0)/D.length);
- if(D.length<45||S.eb.length||S.E.some(e=>!e.dead))return;const m=D.slice().sort((a,b)=>a-b)[D.length>>1],want=L_t()?33.4:16.8;if(m>want*1.2&&FS.q<3){FS.q=STREET.quality(FS.q+1);D.length=0;}else if(FS.q>=3&&m>36)FILMV.tooSlow();}
+ if(D.length<45||S.eb.length||S.E.some(e=>!e.dead))return;const m=D.slice().sort((a,b)=>a-b)[D.length>>1],want=L_t()?33.4:16.8;if(m>want*1.2&&FS.q<STREET.LAST){FS.q=STREET.quality(FS.q+1);D.length=0;console.info('film look: street step '+FS.q+', a picture took '+m.toFixed(0)+' ms, goal '+want+' ms');}else if(FS.q>=STREET.LAST&&m>36)FILMV.tooSlow(m);}
 const L_t=()=>FOOT._in.L().touch;
 // ---- the owner's figures in the light of the street: a mirror picture on the wet ground, a contact shadow, the night over them, the lamp's colour from its side, a thin rim
 const mk=()=>{const a=document.createElement('canvas');a.id='footC';return a.getContext('2d');};let A,B,D0;
@@ -15411,7 +15416,7 @@ NR.on('tick',dt=>{if(!rotMode||!G||!G.live||G.dead)return;const B=BCL.band();
    Not touched: armour.js hull / caps, hard.js DPS ceiling, stage length (pacing), boss length cap (bossfit). ---------- */
 if(RET.legend===undefined)RET.legend=!/[?&]legend=0/.test(location.search);
 const LEG=window.LEG={WIN:.85,PK:.5,PKK:.55,HULL:0,EV:6,GAP:110,GOFF:120,WV:260,GV:45,CD2:.9,CR:46,CT:2.2,LK:3,WD:2,LX:130,LT:2,LCD:2,LSP:300,TELL:.6,FAN:3,CD:2.2,PT:50,FBW:6,FILL:.5,HOV:5,POOL:8,RGN:.5,
-  DF:{d:3.6,fr:5.6,bs:1.7,dn:1.45,sd:1.15,sbs:.85,sfr:.85,fan:3,el:1.1,aq:3,heal:.35},HPK:1,DM:{lv:.3,hp:1.1},SC:{lv:.5,hp:1.2},HK:9,WK:1.3,DK:1.15,RK:1.15,FS:2,
+  DF:{d:3.6,fr:5.6,bs:1.7,dn:1.45,sd:1.15,sbs:.85,sfr:.85,fan:3,el:1.1,aq:3,heal:.35},HPK:1,DM:{lv:.3,hp:1.1},SC:{lv:.5,hp:1.2},HK:9,WK:1.3,DK:1.15,RK:1.8,FS:2,
   stat:{lane:0,pun:0,pk:0,hp:0,verb:0,gap:0,rev:0},cz:null,
   act(){return!!RET.legend&&typeof SET==='object'&&SET.diff==='legend'&&!(typeof G==='object'&&G&&(G.lab||G.tut));}};
 if(RET.legend){
@@ -17339,7 +17344,7 @@ if(RET.saves){
    NR_STAMP is filled by parts/build.py: short hash (the same one that names the service worker caches nr-shell-<hash>) + UTC build date.
    Title screen + Settings show it; Settings has CHECK FOR UPDATE; a new worker taking over reloads the page once, only on the title/game-over screen, never in a run.
    Saves and localStorage are never touched (the only key written is nrStampSeen, to say "Updated to ..." once). ---------- */
-const NR_STAMP='a348a5678d 2026-12-28 14:26 UTC';
+const NR_STAMP='a80ab769e0 2026-12-28 16:51 UTC';
 RET.stampX=(function(){
   const X={stamp:NR_STAMP,hash:NR_STAMP.split(' ')[0],pending:false,reloaded:false};
   const sw='serviceWorker' in navigator&&location.protocol!=='file:'&&!SIM;
@@ -22126,13 +22131,13 @@ IN.drawWho=function(c,who,pose,x,y,h,flip,t,col){const e=typeof ART!=='undefined
 })();
 
 // PURPOSE: the film look (owner, 28 Dec 2026: "Nightrun replace with the new style"): the 3D city (film/city*.js) and the ships, shots and hits made by code (film/actor*.js) under the game's own canvas
-// FLAG: Settings > Look (SET.look 'new' | 'classic'), ?look=classic|new and ?film=0..3 pin it for tests; ?fps=1 shows pictures a second and the step
+// FLAG: Settings > Look (SET.look 'new' | 'classic'), ?look=classic|new and ?film=0..4 pin it for tests; ?fps=1 shows pictures a second and the step
 // TEST: node qa/film-test.js
 /* ---------- One WebGL2 canvas lies BEHIND #game; #game is cleared instead of painted, so nothing is copied or read back. Order: city, its dark edge, actors, own shots and
    hits (WebGL), then the owner's sprites, enemy shots and HUD (2D). PURL.draw asks FILMV.go(): false = classic, exactly as before. Draws only: nothing here writes to the game (e._fs is the sprite scale, read
    only by the picture code). View units: 1440 x 810 on a laptop, 402 x 715 on a phone, the sizes the models and the city were made for. ---------- */
 const FILMV=window.FILMV=(()=>{
-  const Q=new URLSearchParams(location.search),PIN=Q.has('film')?Q.get('film')|0:-1,MEM='mnr_film',mem=load(MEM,{});
+  const Q=new URLSearchParams(location.search),PIN=Q.has('film')?Q.get('film')|0:-1,MEM='mnr_film',mem=load(MEM,{});if(mem.slow===1)mem.slow=0;   // 1 = judged before step 4 existed: tried once more. 2 = also too slow at step 4
   const MOOD={get(di){const n=['bank','ufer','docks','messe','athens'][di];return CITY.MOODS[n]?n:null;}};   // by district; a place without a mood keeps its painted picture
   const PLAIN=/^(gtank|gturret|gwalker|efdrone|fk-crawler|fk-bait|minelayer|ebomber|bomber|ecarrier|carrier|shielder|healer)$/;   // coordinator, 28 Dec: plainer than the owner's picture, so the sprite stays until the model says rich: 1 in MODELS.TYPES
   const ACT=+(Q.get('act')||0),WARM=+(Q.get('warm')||0);   // round 2 (movement) and the warm ship: off until the owner has seen proof/film/grey-2.mp4 and warm.jpg
@@ -22151,18 +22156,18 @@ const FILMV=window.FILMV=(()=>{
     F.cold=['ship',...ACTORS.types()].filter(k=>!PLAIN.test(k)||MODELS.TYPES[k].rich);}
   // the page tries itself once behind the title: a picture is drawn and one pixel asked for, so the time is the real one. Later (feed) it only steps down between fights
   function trial(){const px=new Uint8Array(4),one=()=>{const t=performance.now();CITY.draw(1,900,{still:1});gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return performance.now()-t;};
-    for(one();;){const ms=Math.min(one(),one());F.ms=ms;if(ms<(port?24:12))break;if(F.q>=3){if(ms>30){slow();return false;}break;}step();}return true;}
-  const step=()=>{F.q=CITY.quality(F.q+1);mem.q=F.q;save(MEM,mem);F.dts.length=0;};
-  const slow=()=>{mem.slow=1;save(MEM,mem);drop('too slow');if(typeof syncSet==='function')try{syncSet();}catch(e){}};
+    for(one();;){const ms=Math.min(one(),one());F.ms=ms;if(ms<(port?24:12))break;if(F.q>=CITY.LAST){if(ms>30){slow(ms,30);return false;}break;}step(ms,port?24:12);}return true;}
+  const step=(ms,want)=>{F.q=CITY.quality(F.q+1);console.info('film look: step '+F.q+' of '+CITY.LAST+', a picture took '+ms.toFixed(0)+' ms, goal '+want+' ms');mem.q=F.q;save(MEM,mem);F.dts.length=0;};
+  const slow=(ms,max)=>{console.warn('film look: classic look from now on, the lightest step took '+ms.toFixed(0)+' ms a picture, limit '+max+' ms (Settings > Look > New tries again)');mem.slow=2;save(MEM,mem);drop('too slow');if(typeof syncSet==='function')try{syncSet();}catch(e){}};
   function feed(){const n=performance.now(),d=n-(F.ln||n);F.ln=n;if(d<=0||d>400||paused||!running)return;F.dts.push(d);if(F.dts.length>90)F.dts.shift();F.fps=1000/(F.dts.reduce((a,b)=>a+b,0)/F.dts.length);
     if(PIN>=0||F.dts.length<45||G.en.length||G.eb.length)return;   // never in the middle of a fight
-    const m=F.dts.slice().sort((a,b)=>a-b)[F.dts.length>>1],want=port||SET.fps===30?33.4:16.8;if(m>want*1.2&&F.q<3)step();else if(F.q>=3&&m>36)slow();}
+    const m=F.dts.slice().sort((a,b)=>a-b)[F.dts.length>>1],want=port||SET.fps===30?33.4:16.8;if(m>want*1.2&&F.q<CITY.LAST)step(m,want);else if(F.q>=CITY.LAST&&m>36)slow(m,36);}
   const X=(x,y)=>port?y*U:x*U,Y=(x,y)=>port?(W-x)*U:y*U,push=(o,x,y,dx,dy)=>{o.x=X(x,y);o.y=Y(x,y);if(dx!==undefined){o.dx=port?dy:dx;o.dy=port?-dx:dy;}return o;};
   F.has=e=>{if(!F.live)return'';const n=e.type==='boss'?ART.bossN[ART.artK(e)]:e.type==='gate'?'gate':FOEART.id(e);if(PLAIN.test(n)&&!(MODELS.TYPES[n]||{}).rich)return'';return ACTORS.has(n)?n:ACTORS.has('boss-'+n)?'boss-'+n:'';};   // the model's name (actor-fleet.js), or '' = the owner's sprite
   // is this picture drawn in the new look? (called once a picture by PURL.draw)
   F.go=()=>{const l=F.live=go();if(l!==F.skin){F.skin=l;applyTheme();}return l;};   // the new ships wear the bought colour themselves: no filter over the canvas, it would tint the enemy shots
   // STREET (film/street-game.js): on foot the one canvas lies behind #footC; the city keeps no pictures meanwhile and gets the canvas back with the next flight picture
-  F.pin=PIN;F.tooSlow=()=>slow();F.lend=L=>{if(!F.on&&F.want()&&!lost&&!F.why)boot();if(!F.on)return null;const f=L.cv,w=f.width,h=f.height;if(!F.lent){F.lent=1;c.hidden=false;c.width=c.height=2;F.C.size(port?H*U:W*U,port?W*U:H*U);f.before(c);}
+  F.pin=PIN;F.tooSlow=ms=>slow(ms,36);F.lend=L=>{if(!F.on&&F.want()&&!lost&&!F.why)boot();if(!F.on)return null;const f=L.cv,w=f.width,h=f.height;if(!F.lent){F.lent=1;c.hidden=false;c.width=c.height=2;F.C.size(port?H*U:W*U,port?W*U:H*U);f.before(c);}
     if(c.width!==w||c.height!==h){c.width=w;c.height=h;}const s=f.style,k=[s.left,s.top,s.width,s.height].join();if(F.lk!==k){F.lk=k;c.style.cssText='position:absolute;left:'+s.left+';top:'+s.top+';width:'+s.width+';height:'+s.height;}return{gl,c,q:F.q};};
   const unlend=()=>{F.lent=0;F.lk='';if(window.STREET)STREET.free();c.style.cssText='position:absolute;inset:0;z-index:-1';c.width=cv.width;c.height=cv.height;cv.after(c);};
   const go=()=>{if(!F.on){if(!booting&&!lost&&F.want()&&!F.why){booting=1;setTimeout(boot,running?0:300);}return false;}
@@ -22221,7 +22226,7 @@ const FILMV=window.FILMV=(()=>{
   F.note=()=>F.on?'':mem.slow?'This device is too slow for the new look, so the classic one is on. Tap New to try again.':F.why?'The new look does not run here: '+F.why+'.':'';
   F.set=v=>{if(v==='new'){mem.slow=0;mem.q=0;save(MEM,mem);F.why='';if(lost<9)lost=0;}};
   if(Q.get('fps')==='1'){const d=document.createElement('div');d.style.cssText='position:absolute;left:8px;top:45%;z-index:3;font:12px/1.4 monospace;color:#cfe6ff;text-shadow:0 1px 3px #000;pointer-events:none;white-space:pre';frame.append(d);
-    setInterval(()=>{d.textContent=F.on?(F.fps||0).toFixed(1)+' pictures a second\nstep '+F.q+' of 0..3':'classic '+F.why;},500);}
+    setInterval(()=>{d.textContent=F.on?(F.fps||0).toFixed(1)+' pictures a second\nstep '+F.q+' of 0..'+CITY.LAST:'classic '+F.why;},500);}
   F.twin=()=>{const o={w:port?H*U:W*U,h:port?W*U:H*U,portrait:port,quality:port?2:1};return ACTORS.make(gl,o);};   // qa/film-grey-rec.js: a second set of bodies, so that old and new movement are drawn from one and the same run
   return F;})();
 
