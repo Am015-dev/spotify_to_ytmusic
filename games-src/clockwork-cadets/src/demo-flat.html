@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>The drawn yard</title><style>html,body{margin:0;height:100%;overflow:hidden}#h{position:fixed;inset:0}</style><div id="h"></div>
+<script src="data.js"></script><script src="engine.js"></script><script src="pics.js"></script><script src="flat.js"></script>
+<script>
+/* ?mission=0..10 &rounds=2 &act=1: the yard after some random play; window.next() plays one more answer */
+var q = new URLSearchParams(location.search), g = CC_ENGINE.newGame({ mission: +(q.get('mission') || 1), level: 'easy', seed: 3 }), n = 7;
+var step = function () { n = (n * 16807) % 2147483647; return CC_ENGINE.answer(g, n % g.q.opts.length); };
+while (g.q && g.G.round <= +(q.get('rounds') || 1)) step();
+var L = CCFlat(); L.mount(document.getElementById('h'), g.G); L.setView(L.fit(innerWidth, innerHeight), innerWidth, innerHeight);
+if (q.get('act')) { var H = CC_ENGINE.clone(g.G), ks = Object.keys(H.bt).slice(0, 4), k = ks[0].split(',').map(Number); ks.forEach(function (x) { delete H.bt[x]; }); L.show(H, { ms: 900, ev: { e: 'hit', who: 0, r: k[0], c: k[1], why: q.get('act') } }); }
+</script>

@@ -2,6 +2,17 @@
 A refusal is about ONE command at ONE time. Never write "blocked" without the row it comes from.
 | When (UTC) | Command | Result |
 |---|---|---|
+| 26 Dec 01:38 | shipwreck-isle, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 01:33 | nebula-aces, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 01:25 | wildmark, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 01:11 | stitchwise, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 01:01 | meadowfold, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 00:56 | short-fuse, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 00:51 | gloamwar, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 00:43 | wickdeep, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 00:34 | twin-thrones, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 00:29 | vinegrave, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 00:23 | perch-and-plume, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
 | 26 Dec 00:18 | onyx-atelier, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
 | 26 Dec 00:13 | hoardbreakers, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
 | 26 Dec 00:06 | emberclimb, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |

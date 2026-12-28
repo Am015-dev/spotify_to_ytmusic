@@ -5,6 +5,7 @@ S = os.path.join(D, 'src'); SH = os.path.join(SP, 'shell')
 rd = lambda p: open(p, encoding='utf-8').read()
 SRC = {'gx-scenario.js': os.path.join(SH, 'gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': os.path.join(SH, 'shell.js'), 'gx-kit.js': os.path.join(SH, 'gx-kit.js'),
        'gx-viewport.js': os.path.join(SH, 'gx-viewport.js'), 'gx-help.js': os.path.join(SH, 'gx-help.js'), 'gx-tutor.js': os.path.join(SH, 'gx-tutor.js'),
+       'gx-film.js': os.path.join(SH, 'gx-film.js'), 'film.js': os.path.join(S, 'film.js'),
        'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'),
        'icons.js': os.path.join(S, 'icons.js'), 'names.js': os.path.join(S, 'names.js'), 'map.js': os.path.join(S, 'map.js'), 'data.js': os.path.join(S, 'data.js'), 'cards.js': os.path.join(S, 'cards.js'), 'boxes.js': os.path.join(S, 'boxes.js'),
        'engine.js': os.path.join(S, 'engine.js'), 'combat.js': os.path.join(S, 'combat.js'), 'effects.js': os.path.join(S, 'effects.js'), 'party.js': os.path.join(S, 'party.js'), 'keepers.js': os.path.join(S, 'keepers.js'), 'peoples.js': os.path.join(S, 'peoples.js'), 'small.js': os.path.join(S, 'small.js'), 'gov.js': os.path.join(S, 'gov.js'), 'siege.js': os.path.join(S, 'siege.js'), 'ai.js': os.path.join(S, 'ai.js'),
@@ -24,7 +25,7 @@ def art(f):  # shared painted art from Shipwreck Isle (games/shipwreck-isle/medi
 skin = re.sub(r"ART\('([\w.-]+)'\)", lambda m: art(m.group(1)), rd(os.path.join(S, 'skin.css')))
 face = lambda fam, w, f: "@font-face{font-family:'%s';font-weight:%d;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, w, base64.b64encode(open(os.path.join(SH, 'fonts', f), 'rb').read()).decode())
 menu_faces = face('Cinzel', 700, 'cinzel-700.woff2') + face('Alegreya Sans', 400, 'alegreya-sans-400.woff2') + face('Alegreya Sans', 700, 'alegreya-sans-700.woff2')   # the shelf's two menu faces, self-hosted
-h = h.replace('</head>', '<style>\n' + menu_faces + skin + '\n' + rd(os.path.join(S, 'simple.css')) + '\n' + re.sub(r"ART\('([\w.-]+)'\)", lambda m: art(m.group(1)), rd(os.path.join(S, 'table.css'))) + '\n' + rd(os.path.join(S, 'byz.css')) + '\n' + rd(os.path.join(S, 'tab2.css')) + '\n' + rd(os.path.join(S, 'look.css')) + '\n' + rd(os.path.join(S, 'desk.css')) + '\n' + rd(os.path.join(S, 'stages.css')) + '\n' + rd(os.path.join(S, 'battle.css')) + '\n' + rd(os.path.join(S, 'paper.css')) + '\n' + rbcss + '\n' + rd(os.path.join(SH, 'gx-boxes.css')) + '\n' + rd(os.path.join(S, 'boxpage.css')) + '\n</style>\n</head>', 1)
+h = h.replace('</head>', '<style>\n' + menu_faces + skin + '\n' + rd(os.path.join(S, 'simple.css')) + '\n' + re.sub(r"ART\('([\w.-]+)'\)", lambda m: art(m.group(1)), rd(os.path.join(S, 'table.css'))) + '\n' + rd(os.path.join(S, 'byz.css')) + '\n' + rd(os.path.join(S, 'tab2.css')) + '\n' + rd(os.path.join(S, 'look.css')) + '\n' + rd(os.path.join(S, 'desk.css')) + '\n' + rd(os.path.join(S, 'stages.css')) + '\n' + rd(os.path.join(SH, 'gx-film.css')) + '\n' + rd(os.path.join(S, 'film.css')) + '\n' + rd(os.path.join(S, 'battle.css')) + '\n' + rd(os.path.join(S, 'paper.css')) + '\n' + rbcss + '\n' + rd(os.path.join(SH, 'gx-boxes.css')) + '\n' + rd(os.path.join(S, 'boxpage.css')) + '\n</style>\n</head>', 1)
 body = rd(os.path.join(S, 'body.html'))
 # 3D is the normal look on the laptop: three + the 3D files go into games/gloamwar/models/war3d.js, fetched through GXL3 (shell/gx-look3d.js + src/look3d.js)
 import hashlib
@@ -39,13 +40,16 @@ assert all(s in cardimg for s in cardart.values()), 'card picture missing: run t
 SA = os.path.join(GA, 'story')   # story art slots (ASSET-SLOTS.md): src/art/story/<slot>.webp, embedded when present
 storyart = {os.path.splitext(f)[0]: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(SA, f), 'rb').read()).decode() for f in sorted(os.listdir(SA)) if f.endswith('.webp')} if os.path.isdir(SA) else {}
 MED = os.path.join(SP, '..', 'games', 'gloamwar', 'media')   # tabletop art slots (ASSET-SLOTS.md): files there replace the drawn figures/buildings
-gwslots = {os.path.splitext(f)[0]: f for f in sorted(os.listdir(MED)) if f.lower().endswith(('.webp', '.png'))} if os.path.isdir(MED) else {}
+gwslots = {os.path.splitext(f)[0]: f for f in sorted(os.listdir(MED)) if f.lower().endswith(('.webp', '.png')) and not f.startswith('film')} if os.path.isdir(MED) else {}
 body = body.replace('<script src="icons.js"></script>', '<script>var GWSLOTS=%s;var GWIMG=%s;var CARDIMG=%s;var CARDART=%s;var GWSTORYART=%s;</script>\n<script src="icons.js"></script>' % (json.dumps(gwslots), json.dumps(gwimg), json.dumps(cardimg), json.dumps(cardart), json.dumps(storyart)), 1)
+films = [os.path.join(MED, n) for i in (1, 2) for n in ('film%d-laptop.mp4' % i, 'film%d-phone.mp4' % i, 'film%d.webp' % i)]
+filmv = hashlib.md5(b''.join(open(q, 'rb').read() for q in films)).hexdigest()[:8] if all(map(os.path.isfile, films)) else ''   # new films get a new address; a missing one hides the button
 for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f; assert tag in body, f
     js = rd(p)
     if f == 'look3d.js': js = rd(os.path.join(SH, 'gx-look3d.js')) + '\n' + js
     if f == 'campaign.js': js = 'window.CAMPAIGN=' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'), encoding='utf-8')), separators=(',', ':')) + ';\n' + js
+    if f == 'film.js': js = js.replace('@FV@', filmv)
     body = body.replace(tag, '<script>\n' + js.replace('@V@', hashlib.md5(look.encode()).hexdigest()[:8]).replace('</script', '<\\/script') + '\n</script>')
 for _f in (os.path.join(S, 'dev.js'), os.path.join(SH, 'gx-devreport.js')):   # dev bug notes: inert unless ?dev=1
     body = body.replace('</body>', '<script>\n' + rd(_f).replace('</script', '<\\/script') + '\n</script>\n</body>', 1)

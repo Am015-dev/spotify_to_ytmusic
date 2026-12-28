@@ -53,6 +53,8 @@ GAMES = {
     "via-tessera":      ("via-tessera",          "python3 build.py", "via-tessera.html"),
     "hoardbreakers":    ("hoardbreakers",        "python3 build.py", "hoardbreakers.html"),   # new (22 Dec): not on the shelf, not deployed
     "ochre-horizon":    ("ochre-horizon/game",   "python3 build.py", "ochre-horizon.html"),
+    "whisperwood":      ("whisperwood",          "python3 build.py", "whisperwood.html"),   # new (28 Dec): not on the shelf, not deployed
+    "clockwork-cadets": ("clockwork-cadets",     "python3 build.py", "clockwork-cadets.html"),   # new (28 Dec): not on the shelf, not deployed
     "fireside-rings":   ("fireside-rings",       "python3 build.py", "fireside-rings.html"),   # new (27 Dec): not on the shelf, not deployed
 }
 
@@ -60,6 +62,7 @@ GAMES = {
 SWEEPS = {
     "eternal-decks":    ("eternal-decks",       ["rules-test.js"]),
     "hoardbreakers":    ("hoardbreakers",       ["rules-test.js", "first-test.js"]),
+    "clockwork-cadets": ("clockwork-cadets",    ["rules-test.js", "words-test.js"]),
     "gloamwar":         ("gloamwar",            ["rules-test.js", "cards-test.js", "challenge-test.js"]),
     "onyx-atelier":     ("onyx-atelier",        ["rules-test.js", "story-test.js"]),
     "wickdeep":         ("wickdeep",            ["rules-test.js"]),
@@ -89,6 +92,7 @@ SWEEPS = {
     "wildmark":         ("wildmark",            ["rules-test.js"]),
     "vinegrave":        ("vinegrave",           ["rules-test.js"]),
     "ochre-horizon":    ("ochre-horizon/game",  ["rules-test.js"]),
+    "whisperwood":      ("whisperwood",         ["rules-test.js"]),
     "fireside-rings":   ("fireside-rings",      ["rules-test.js"]),
 }
 PHONE_MS = {"crown-city-smash": 420000}   # its six phone scenarios need ~180 s on this machine (default limit per game is 180 s)

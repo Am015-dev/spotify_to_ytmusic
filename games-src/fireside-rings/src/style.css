@@ -37,13 +37,17 @@ button:focus-visible{outline:3px solid #ffd75e;outline-offset:2px}
 #pl1{left:12px;top:66px}
 #top.four #pl1{top:74px}
 #pl0{left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
-.tag{position:absolute;left:0;top:0;z-index:4;font-size:15px;color:#ffe9c4;text-shadow:0 1px 2px #000,0 0 6px #000;white-space:nowrap}
+.tag{position:absolute;left:0;top:0;z-index:4;padding:0 8px;border-radius:10px;background:rgba(20,8,3,.78);font-size:15px;color:#ffe9c4;text-shadow:0 1px 2px #000,0 0 6px #000;white-space:nowrap}
 .tag b{font-size:19px}
 /* the sign: one place, right under my disc */
-#sign{position:absolute;left:50%;top:calc(var(--by) + 2px);transform:translateX(-50%);z-index:7;width:min(244px,96vw);text-align:center;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.8)}
+#sign{position:absolute;left:50%;top:calc(var(--by) + 2px);transform:translateX(-50%);z-index:7;box-sizing:border-box;width:max-content;max-width:min(256px,96vw);padding:6px 10px;border-radius:12px;background:rgba(27,13,6,.84);text-align:center;text-shadow:none}
 #sign p{margin:0}
-#did{font-size:16px;color:#f3d9ae;min-height:0;text-wrap:balance}
-#say{font:700 21px/1.2 var(--say);color:#fff3d6;text-wrap:balance}
+#did{font-size:17px;font-weight:700;color:#ffe9c4;min-height:0;text-wrap:balance}
+/* while the ghost hand is on, the sign stands lower and the small line goes */
+body.pulling #sign{top:calc(var(--by) + 76px)}
+body.pulling #did{display:none}
+html:not(.wide) body.pulling #pl0 small{display:none}
+#say{font:700 20px/1.2 var(--say);color:#fff3d6;text-wrap:balance}
 #sign.mine #say{color:#ffd75e}
 #sign.shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(calc(-50% - 7px))}75%{transform:translateX(calc(-50% + 7px))}}
@@ -60,11 +64,21 @@ button:focus-visible{outline:3px solid #ffd75e;outline-offset:2px}
 html.gx-reduce .pop{animation:none;transform:translate(-50%,-90%)}
 #again{position:absolute;left:50%;top:calc(var(--by) + 4px);transform:translateX(-50%);z-index:7;text-align:center;text-shadow:0 2px 4px #000,0 0 12px #000;white-space:nowrap}
 #again b{display:block;font:700 27px/1.1 var(--big);color:#ffd75e}#again span{font-size:16px}
-#ghost{position:absolute;z-index:6;width:44px;height:58px;margin:6px 0 0 -18px;opacity:0}
+/* the pull hint: anchor at my disc; the hand pulls down, lets go, loops */
+#ghost{position:absolute;z-index:6;width:0;height:0;opacity:0}
+#ghost.on{opacity:1}
 #ghost path{fill:#fff3d6;stroke:#3a1a0a;stroke-width:2.500}
-#ghost.on{animation:ghost 2.2s .5s 4}
-@keyframes ghost{0%{opacity:0;transform:none}15%{opacity:1;transform:none}65%{opacity:1;transform:translateY(66px)}80%,100%{opacity:0;transform:translateY(66px)}}
-html.gx-reduce #ghost.on{animation:none;opacity:1;transform:translateY(40px)}
+#ghost .hw{position:absolute;left:-22px;top:6px;width:44px;height:58px;opacity:0}
+#ghost .pl{position:absolute;left:-1.5px;top:0;width:0;height:75px;border-left:3px dotted #fff3d6;transform-origin:top;transform:scaleY(.09);opacity:0;filter:drop-shadow(0 1px 1px #000)}
+#ghost .pill{position:absolute;left:38px;top:12px;padding:4px 10px;border-radius:10px;background:rgba(27,13,6,.88);color:#fff3d6;font:700 17px/1.2 var(--say);white-space:nowrap;text-shadow:none}
+#ghost.left .pill{left:auto;right:46px}
+.wide #ghost .pill{font-size:21px}
+#ghost.on .hw{animation:ghostHand 2.4s ease-in-out infinite}
+#ghost.on .pl{animation:ghostLine 2.4s ease-in-out infinite}
+@keyframes ghostHand{0%{transform:translateY(0);opacity:0}12%{transform:translateY(0);opacity:1}44%,54%{transform:translateY(60px);opacity:1}60%{transform:translateY(-5px);opacity:1}66%{transform:translateY(2px);opacity:1}72%{transform:translateY(0);opacity:1}88%,100%{transform:translateY(0);opacity:0}}
+@keyframes ghostLine{0%{transform:scaleY(.09);opacity:0}12%{transform:scaleY(.09);opacity:1}44%,54%{transform:scaleY(1);opacity:1}60%,100%{transform:scaleY(.09);opacity:0}}
+html.gx-reduce #ghost.on .hw{animation:none;opacity:1;transform:translateY(60px)}
+html.gx-reduce #ghost.on .pl{animation:none;opacity:1;transform:scaleY(1)}
 #practice{position:absolute;left:0;right:0;top:64px;z-index:5;text-align:center;text-shadow:0 1px 3px #000}
 #prn{font-size:20px}#practice .sets{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:4px;padding:0 6px}
 #practice .btn{min-height:44px;padding:4px 11px;font-size:15px}
@@ -74,8 +88,8 @@ html.gx-reduce #ghost.on{animation:none;opacity:1;transform:translateY(40px)}
 .btn.go{background:linear-gradient(#f9bf57,#df8a22);color:#2c1305;box-shadow:0 3px 0 #7d4208,0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,250,220,.7)}
 .btn:active{transform:translateY(2px)}.btn[aria-pressed=true]{background:linear-gradient(#f9bf57,#df8a22);color:#2c1305}
 /* the count: a slip of paper in the thumb room, the board stays in sight */
-#card{position:absolute;inset:0;z-index:20;display:grid;align-items:end;justify-items:center;padding:8px;background:linear-gradient(rgba(20,8,3,0) 30%,rgba(20,8,3,.6))}
-#card .in{width:min(440px,100%);box-sizing:border-box;padding:14px 18px 16px;border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 10px 34px rgba(0,0,0,.6);max-height:calc(100dvh - 16px);display:flex;flex-direction:column}
+#card{position:absolute;inset:0;z-index:20;pointer-events:none;display:grid;align-items:end;justify-items:center;padding:8px;background:linear-gradient(rgba(20,8,3,0) 30%,rgba(20,8,3,.6))}
+#card .in{pointer-events:auto;width:min(440px,100%);box-sizing:border-box;padding:14px 18px 16px;border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 10px 34px rgba(0,0,0,.6);max-height:calc(100dvh - 16px);display:flex;flex-direction:column}
 #card.end{align-items:center;background:rgba(20,8,3,.55)}
 #card h2,#choose h2{margin:0 0 6px;font:700 24px/1.15 var(--big);text-wrap:balance}
 #card p{margin:8px 0}.won{font-size:18px}.won b{font-size:22px;margin-left:6px}
@@ -96,6 +110,8 @@ html.gx-reduce #ghost.on{animation:none;opacity:1;transform:translateY(40px)}
 .doors{width:min(360px,100%);display:grid;gap:12px}#mainacts{display:grid;gap:12px}#mainacts .go{min-height:62px;font-size:23px}.more{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 body.door #top>:not(#nav),body.door .tag,body.door #sign,body.door .plate,body.door #talk{display:none}
 body.door #top{z-index:12}
+@media (max-width:899px){body.door:has(.gx-drawer.on) .doors{visibility:hidden}}
+#mainacts .btn:not(.go){font-size:17px}
 #choose{position:absolute;inset:0;z-index:15;background:rgba(20,8,3,.5);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
 #choose .in{width:min(860px,100%);height:min(900px,100%);box-sizing:border-box;display:flex;flex-direction:column;background:var(--paper);color:var(--ink)}
 #choose header{display:flex;gap:14px;align-items:center;padding:10px 14px;background:#4b2411;color:#ffeccb}#choose header h2{margin:0;font-size:22px}
@@ -113,11 +129,12 @@ body.door #top{z-index:12}
 .wide #them{left:24px;top:18px;gap:26px}.wide #pl1{left:26px;top:110px}.wide #pl0{left:26px;bottom:22px}
 .wide .plate .pt{font-size:38px}.wide .plate small{font-size:19px}.wide .plate i{width:20px;height:20px}
 .wide #score{right:26px;top:86px}.wide #score span{font-size:19px}.wide #score b{font-size:31px}.wide #nav{right:20px;top:18px;gap:10px}.wide .ib{width:54px;height:54px}
-.wide #sign{width:min(900px,60vw);top:calc(var(--by) + 6px)}.wide #did{font-size:23px}.wide #say{font-size:30px}
+.wide #sign{max-width:min(700px,34vw);padding:7px 16px;top:calc(var(--by) + 6px)}.wide #did{font-size:20px}.wide #say{font-size:30px}
+.wide body.pulling #sign{top:calc(var(--by) + 50px)}
 .wide .tag{font-size:21px}.wide .tag b{font-size:30px}.wide .pop{font-size:34px}.wide .pop.big{font-size:104px}.wide .pop.why,.wide .pop.bad,.wide .pop.good{font-size:21px}
 .wide #talk{font-size:20px;max-width:300px}.wide #again b{font-size:42px}.wide #again span{font-size:19px}
 .wide #card{align-items:center;justify-items:end;padding:24px 40px;background:none}.wide #card.end{justify-items:center;background:rgba(20,8,3,.5)}.wide #card{padding:24px 16px}.wide #card .in{width:min(500px,28vw);min-width:350px}.wide #card.end .in{width:min(680px,60vw)}.wide #card h2{font-size:30px}.wide .tally{font-size:20px}
 .wide #door{align-items:flex-start;justify-content:center;gap:34px;padding:40px 7vw;background:linear-gradient(90deg,rgba(20,8,3,.86),rgba(20,8,3,.35) 40%,rgba(20,8,3,0) 60%)}.wide #door .sign{text-align:left}.wide #door h1{font-size:clamp(64px,5.4vw,112px)}.wide #door p{font-size:22px}
 .wide .doors{width:400px}.wide #choose .in{border-radius:14px;overflow:hidden;height:min(860px,94%)}.wide .opt small,.wide .face small{font-size:16px}.wide .opt b{font-size:18px}.wide .row.two.long{grid-template-columns:repeat(4,1fr)}
 .wide #practice{left:26px;right:auto;top:100px;text-align:left}.wide #practice .sets{flex-direction:column;align-items:stretch;padding:0;margin-top:10px}.wide #prn{font-size:28px}
-@media (min-width:900px) and (max-height:820px){.wide .seat img{width:60px;height:60px}.wide #pl1{top:88px}.wide #say{font-size:25px}.wide #did{font-size:17px}.wide #door h1{font-size:58px}.wide .pop.big{font-size:80px}.wide .tag b{font-size:22px}.wide .tag{font-size:16px}}
+@media (min-width:900px) and (max-height:820px){.wide .seat img{width:60px;height:60px}.wide #pl1{top:88px}.wide #say{font-size:25px}.wide #door h1{font-size:58px}.wide .pop.big{font-size:80px}.wide .tag b{font-size:22px}.wide .tag{font-size:16px}}

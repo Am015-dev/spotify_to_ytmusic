@@ -55,6 +55,7 @@ The other pictures are reused repo art, resized to 512 px or less (webp). Per so
 - `games-src/free-library/vinegrave` (carved figures, jade frog, shell): Met Open Access (CC0), Catherwood (public domain).
 - `games-src/free-library/emberclimb` (hero portraits, frames, monsters, moss relic): KayKit, Quaternius (CC0), Met Open Access (CC0).
 - `games-src/free-library/stitchwise` (portrait paintings): Met Open Access (CC0).
+- `games-src/whisperwood/src/faces.js` (the four rivals, 160 px details of paintings): The Metropolitan Museum of Art, Open Access (CC0): Portrait of a Lady 17447 (from `free-library/wildmark` portrait-rowan), Portrait of a Young Man 459054 and 435802, Portrait of a Woman 436739 (from `free-library/perch-and-plume` portrait-mags, portrait-corvin, portrait-tobias). Everything else in the game is drawn and sounded by its own code; fonts Cinzel and Alegreya Sans (OFL), three.js r158 (MIT).
 - `games-src/free-library/deep-signal` (coral and tide plates, one icon): Haeckel plates (public domain); icon glyph is game-icons.net, CC BY 3.0 (Lorc, Delapouite).
 - `games-src/free-library/redline-rally` (one icon): game-icons.net, CC BY 3.0 (credit required: "Icons by Lorc, Delapouite, Skoll, Sbed, darkzaitzev, game-icons.net, CC BY 3.0").
 - `games/doorkick-dungeon/cards`, `games/doorkick-dungeon/media`, `games-src/wickdeep/art/cards`, `games-src/wickdeep/art/dk`, `games-src/wickdeep/art/map`: the owner's own Doorkick Dungeon art (made for this repo, not third-party); Kenney Tiny Dungeon (CC0) is not used.
@@ -65,6 +66,12 @@ The other pictures are reused repo art, resized to 512 px or less (webp). Per so
 
 ## Eternal Decks art
 - No third-party art. Every picture is the owner's own shelf art reused (Doorkick Dungeon cards/media, Sands of Qamar media, Shipwreck Isle media), copied by `eternal-decks/tools-art.py`; list in `eternal-decks/ART-MAP.md`. Music: Doorkick Dungeon tracks. Fonts: the shared shell faces (Cinzel, Alegreya Sans, SIL OFL 1.1).
+
+## Clockwork Cadets (`clockwork-cadets/`)
+
+- All pictures, figures, board models and sounds are our own, made in code (`src/pics.js`, `src/flat.js`, `src/yard3d.js`, `src/sound.js`). No downloaded picture, model or sound.
+- three.js r158, MIT, Copyright © 2010-2023 three.js authors: inside `games/clockwork-cadets/models/yard3d.js` (its own licence line is kept there).
+- Letters: Alegreya Sans and Cinzel, SIL Open Font Licence 1.1, from `shell/fonts/`.
 
 ## Fireside Rings (`fireside-rings/art`, copied by its build to `games/fireside-rings/`)
 

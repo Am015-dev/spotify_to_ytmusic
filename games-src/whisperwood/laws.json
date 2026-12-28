@@ -1,0 +1,37 @@
+{
+ "slug": "whisperwood",
+ "commit": "16c24a14",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 263,
+   "far": 0,
+   "worst": 547,
+   "jumps": 52,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 146,
+   "far": 2,
+   "worst": 393,
+   "jumps": 52,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 0
+ },
+ "emptyTouch": 28.6,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 0,
+  "hint": 27.5,
+  "empty": 0,
+  "decisions": 237
+ }
+}
