@@ -1,6 +1,6 @@
 # Pancake Derby: the playable game (test page `games/test/pancake-derby/`), 28 Dec
 ## Missing or not proven, first
-1. No real phone and no real graphics chip has been tried: speed was only seen with software drawing. The page steps down by itself (four picture sizes, then a drawn table).
+1. No real phone and no real graphics chip has been tried: speed was only seen with software drawing. The new table (28 Dec evening, `proof/film/REPORT.md`) draws pictures in 2D, no WebGL.
 2. Fun is not proven. One fresh player gave 3 of 5 on an earlier build ("outcomes happen off-screen"); "Again", the napkin coins in the count, clearer race bets and "yours!" came after that and nobody fresh has judged them.
 3. No journey, no practise-one-rule list, no sound files (all sounds are made by code), no online play.
 4. A stack of four or more on slices 1, 2, 15 or 16 goes up behind the rivals' chips. The place labels on the slips still tell the order.
@@ -9,7 +9,7 @@
 7. Hard's lead is only proven at 4 seats (step 1). Coordinator: no entry in build-all.py yet, not on the shelf; `python3 build.py <folder>` builds anywhere.
 ## What works
 - Title, First game (one whole real game in 4 stages, one per leg, everything allowed from the first turn), Play (3 to 8 seats, Easy, Normal, Hard), count of each leg, race bets opened card by card, result with where the coins came from, rules book, settings, go on after a reload.
-- The table is the look trial (`look/`), driven by the engine's events: dice, hops over heads, riders, syrup, crumbs underneath, waffles, race cards.
+- The table is `film/table.js` with path traced pictures, driven by the engine's events: dice, hops over heads, riders, syrup, crumbs underneath, waffles, race cards.
 - "Again" plays the rivals' moves since my turn once more. The rivals think in their own thread and get their seat's view only.
 ## Numbers
 | Check | Result |
@@ -24,7 +24,7 @@
 | Safety (`tools/safe-test.js`) | one context, 7 pictures a second at rest, none after 20 s, none when hidden, given back on leaving, drawn table after a lost context |
 | A picture | 47 draw calls, 43,000 triangles |
 ## For whoever rebuilds the look (queue row 18)
-Only `src/table3d.js` and `look/` draw. A new table keeps the same calls and the rest of the game stays as it is: `TB.start size sync shake keep move lay bet newleg light ghost mood wait drop calm`, places for the page `TB.at head pileAt pick onCup track`, sounds `TB.on(name)`. Every call that moves something gives back a promise. Proof: `tools/play.js` compares `TB.track()` with the engine before each touch.
+Only `film/table.js` draws (before: `src/table3d.js` and `look/`). A new table keeps the same calls and the rest of the game stays as it is: `TB.start size sync shake keep move lay bet newleg light ghost mood wait drop calm`, places for the page `TB.at head pileAt pick onCup track`, sounds `TB.on(name)`. Every call that moves something gives back a promise. Proof: `tools/play.js` compares `TB.track()` with the engine before each touch.
 ## Our choices
 - The first game has a fixed seed for the dice, so riders and waffles are sure to come. Bets change no dice; napkins can change the race.
 - The fresh player's marks (earlier build): know what to do 7, tell things apart 5, world 6, play on 6.

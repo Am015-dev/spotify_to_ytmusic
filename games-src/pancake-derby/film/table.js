@@ -76,13 +76,18 @@
     var q = tmp.getContext('2d'); q.globalCompositeOperation = 'copy'; q.drawImage(mask, 0, 0, tmp.width, tmp.height); q.globalCompositeOperation = 'source-in'; q.drawImage(dark, 0, 0); c.drawImage(tmp, 0, 0);
     glow.forEach(lit); var S = []; Object.keys(naps).forEach(function (k) { S.push([pos(naps[k].at).z - .29, function () { nap(naps[k]); }]); });
     ['first', 'last'].forEach(function (on) { piles[on].forEach(function (e, i) { S.push([P[on][1] - .9 + i * .001, function () { sprite('props', 'c' + e.s, at(P[on][0] + (i % 3 - 1) * .05, .12 + i * .035 + (e.y || 0), P[on][1] - .14 + (i % 2) * .04), 1); }]); }); });
-    S.push([P.cup[1], function () { blot(P.cup[0], 0, P.cup[1], .55, .30 * (1 - clamp(cup.y))); sprite('props', 'cup', at(P.cup[0] + cup.x, cup.y, P.cup[1]), 1, { r: cup.r, y0: .45 }); }]);
+    S.push([P.cup[1], function () { blot(P.cup[0], 0, P.cup[1], .55, .30 * (1 - clamp(cup.y))); sprite('props', 'cup', at(P.cup[0] + cup.x, cup.y, P.cup[1]), 1, { r: cup.r, y0: .45 }); inside(); }]);
     D().forEach(function (d) { S.push([d.z + (d.top ? .4 : 0), function () { if (d.y < .2) blot(d.x, 0, d.z, .42 * d.s, .35); sprite('props', d.pic, at(d.x, d.y, d.z), d.s, { r: d.r || 0 }); }]); });
     L.forEach(function (o) { S.push([o.z0 + o.i * .001 + (go && go.g.indexOf(o.id) >= 0 && go.over ? .5 : 0), function () { if (!o.i) { var h = o.y - P.top, d = 1 - h * 2; if (d > 0) { blot(o.x + .05, P.top, o.z + .04, .78 * o.s, .55 * d); if (/stand|up|run|car/.test(o.p)) blot(o.x, P.top, o.z + .05, .42 * o.s, .75 * d); else blot(o.x + .03, P.top, o.z + .10, .70 * o.s, .60 * d); } } sprite('racers', o.id + '-' + o.p + '-' + o.v, at(o.x + o.dx, o.y, o.z), o.s, { r: o.r, sq: o.sq, flip: o.flip, y0: o.p === 'stand' || o.p === 'up' ? 0 : .2 }); }]); });
     S.push([P.steam[2] + .3, steam]); S.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (s) { s[1](); }); strands(); puffs(); c.setTransform(1, 0, 0, 1, 0, 0);
   }
   function D() {   // all dice that can be seen
     var L = out.map(function (o, i) { var q = fx.land && !still ? (now - fx.land.T) / .3 : 1; return { x: P.out[i][0], z: P.out[i][1], y: q > 0 && q < 1 ? .10 * fx.land.w * Math.sin(q * Math.PI) : 0, s: .92, pic: face(o) }; }); if (die) L.push({ x: die.x, y: die.y, z: die.z, s: die.s, r: die.r || 0, top: 1, pic: die.spin >= 0 ? 't' + die.d + '-' + (die.spin | 0) % 5 : face(die) }); return L;
+  }
+  function inside() {   // the dice that are still in the cup, seen through its mouth
+    var u = A0.px, n = 0; c.save(); c.beginPath(); c.ellipse(0, -.725 * u, .445 * u, .255 * u, 0, 0, TAU); c.clip();
+    [0, 1, 2, 3, 4, 5].forEach(function (d) { if (die && die.d === d || out.some(function (o) { return o.d === d; })) return; var r = SH['t' + d + '-' + (d * 2 + n) % 5], a = n * 2.4 + .6, j = cup.y ? Math.sin(now * 38 + d * 2) * .05 : 0, x = Math.cos(a) * .22 + j, y = -.66 + Math.sin(a) * .12 - Math.abs(j) * 1.5, k = .60; c.drawImage(IMG.props, r[0], r[1], r[2], r[3], x * u - r[4] * k, y * u + .10 * u - r[5] * k + .05 * u, r[2] * k, r[3] * k); n++; });
+    c.restore();
   }
   function face(o) { return 'd' + (o.d < 5 ? o.d : o.light ? 6 : 5) + '-' + o.n; }
   function nap(n) { var p = pos(n.at), h = clamp(n.lift || 0), z = p.z - .20; blot(p.x, P.top, z, .60, .45 * (1 - h)); sprite('props', 'n' + n.s + '-' + n.side, at(p.x, P.top + (n.lift || 0), z), .86, { r: h * .12 }); }   // to the back of its slice: the number stays free
@@ -127,8 +132,8 @@
   TB.shake = function (e) {
     var x0 = P.cup[0], z0 = P.cup[1]; TB.on('rattle');
     return job(.95, function (u) { var s = Math.sin(u * Math.PI); cup.y = s * .7; cup.x = Math.sin(u * 32) * .12 * s; cup.r = Math.sin(u * 32 + 1) * .22 * s; }).then(function () {
-      die = { d: e.die, n: e.n, light: e.face === 'light', x: x0, y: .6, z: z0, s: .95, spin: 0 }; TB.on('die');
-      return job(1.05, function (u) { var tp = Math.sin(clamp(u * 1.15) * Math.PI), f = clamp((u - .12) / .88), b = Math.abs(Math.cos(Math.pow(f, .75) * Math.PI * 2.5)) * Math.pow(1 - f, 1.6), first = f < .16 ? .75 * (1 - f / .16) : 0; cup.r = 1.15 * tp; cup.y = .25 * tp; cup.x = 0; if (!die) return; die.x = lerp(x0 + .35, x0 + 1.45, ease(f * .9 + .1)); die.z = lerp(z0, z0 + .55, f); die.y = b * 1.25 + first * .3; die.s = .95 + .10 * f; die.spin = f < .86 ? Math.pow(f, .7) * 16 : -1; die.r = f < .86 ? 0 : -.35 * (1 - (f - .86) / .14); });
+      var to = P.out[Math.min(5, out.length)]; die = { d: e.die, n: e.n, light: e.face === 'light', x: x0 + .4, y: .9, z: z0, s: .95, spin: 0 }; TB.on('die');
+      return job(1.05, function (u) { var tp = Math.sin(clamp(u * 1.15) * Math.PI), f = clamp((u - .12) / .88), g = clamp((f - .2) / .66); cup.r = 1.15 * tp; cup.y = .25 * tp; cup.x = 0; if (!die) return; die.x = lerp(x0 + .4, to[0], Math.pow(f, .8)); die.z = lerp(z0, to[1], Math.pow(f, .8)); die.y = f < .2 ? .9 + 1.2 * f - 28.5 * f * f : .5 * Math.abs(Math.sin(g * Math.PI * 2.5)) * Math.pow(1 - g, 1.3); die.s = .95 + .10 * f; die.spin = f < .86 ? Math.pow(f, .7) * 16 : -1; die.r = f < .86 ? 0 : -.35 * (1 - (f - .86) / .14); });
     });
   };
   TB.keep = function () { if (!die) return Promise.resolve(); var a = [die.x, die.z], b = P.out[Math.min(5, out.length)], o = { d: die.d, n: die.n, light: die.light }; return job(.35, function (u) { if (!die) return; die.x = lerp(a[0], b[0], ease(u)); die.z = lerp(a[1], b[1], ease(u)); die.y = Math.sin(u * Math.PI) * .4; die.s = lerp(1.05, .92, u); }).then(function () { out.push(o); die = null; }); };
