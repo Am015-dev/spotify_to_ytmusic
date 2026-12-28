@@ -31,9 +31,9 @@ open(os.path.join(D, 'rumpus-cup.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script[^>]*>(.*?)</script>', out, re.S)))
 # the lamp-lit table (film/, ?look=lamp): a test page of its own, games/rumpus-cup/ knows nothing of it. python3 build.py --lamp
 if '--lamp' in sys.argv:
-    F = os.path.join(D, 'film'); T = os.path.join(SP, '..', 'games', 'test', 'rumpus-lamp'); AR = os.path.join(F, 'art'); os.makedirs(os.path.join(T, 'lamp'), exist_ok=True); art = sorted(glob.glob(os.path.join(AR, '*.webp'))); d = json.load(open(os.path.join(AR, 'lamp.json'))); d['fx'] = json.load(open(os.path.join(AR, 'fx.json')))
+    F = os.path.join(D, 'film'); T = os.path.join(SP, '..', 'games', 'test', 'rumpus-lamp'); AR = os.path.join(T, 'lamp');   # the pictures live only there: film/bake/pack.py writes them
+    art = sorted(glob.glob(os.path.join(AR, '*.webp'))); d = json.load(open(os.path.join(AR, 'lamp.json'))); d['fx'] = json.load(open(os.path.join(AR, 'fx.json')))
     d['v'] = hashlib.md5(b''.join(open(p, 'rb').read() for p in art)).hexdigest()[:8]; same = dict(beginner='pig', regular='cod', lookout='crab', oven='toaster', cousin='auntie'); d['c'] = {i: same.get(i, i) for i in {c['id'].removesuffix('S') for c in json.loads(rd(os.path.join(D, 'content/cards.json')))['cards']} if same.get(i, i) in d['f']}
-    for p in art: shutil.copyfile(p, os.path.join(T, 'lamp', os.path.basename(p)))
     q = out.replace('media/', '../../rumpus-cup/media/').replace("'models/", "'../../rumpus-cup/models/"); a = "<script>if(!/[?&]look=/.test(location.search))location.replace('?look=lamp'+location.search.replace('?','&'));window.RC_LAMP=/[?&]look=lamp/.test(location.search)?%s:null;if(window.RC_LAMP)document.documentElement.className='lamp'</script>" % json.dumps(d, separators=(',', ':'))
     live = rd(os.path.join(OUT, 'index.html')); q = q.replace('</head>', '<style>' + ''.join(re.findall(r"@font-face\{font-family:'Alegreya Sans'[^}]*\}", live)) + rd(os.path.join(F, 'lamp.css')).replace('@L@', d['v']) + '</style>\n' + a + '\n</head>', 1); k = q.index('// look3d.js:'); k = q.rindex('<script>', 0, k); q = q[:k] + '<script>if(window.RC_LAMP){\n' + rd(os.path.join(F, 'lamp.js')) + '\n}</script>\n' + q[k:]
     # own saves and the fault box of all test pages

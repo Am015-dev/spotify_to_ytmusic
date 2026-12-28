@@ -17,3 +17,4 @@
 .lamp body[data-scr=title] #place{background:#140c0a url(lamp/title-tall.webp?v=@L@) 50% calc(-25vw + max(0px,(100vh - 167vw)*.5))/100vw auto no-repeat}
 .lamp body[data-scr=title]:not(:has(.tt.more)) #place::after{display:none}.lamp .tt:not(.more) h1 span,.lamp .gang{visibility:hidden}
 @media(min-width:900px){.lamp body[data-scr=title] #place{background:#140c0a url(lamp/title-wide.webp?v=@L@) 50% 30%/cover}}
+@media(min-width:900px){.lamp [data-scr=match].turns #line,.lamp [data-scr=match].turns #line.open{font-size:28px;white-space:nowrap}.lamp [data-scr=match].turns #line:not(.open){font-size:23px}}
