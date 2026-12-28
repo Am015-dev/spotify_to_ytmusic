@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Redline Rally: night race in the rain (trial)</title>
+<style>
+html,body{margin:0;height:100%;background:#07080b;overflow:hidden}
+#fit{position:absolute;left:50%;top:50%;transform-origin:0 0;overflow:hidden;background:#07080b}
+#view{position:absolute;left:0;top:0;overflow:hidden}
+#zoom,#zoom>*,#rain,#film{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#film{object-fit:cover;opacity:0;visibility:hidden}
+#rain i{position:absolute;inset:-20% -20%;opacity:.34;animation:fall .62s linear infinite;will-change:transform}
+#rain i+i{opacity:.2;animation-duration:.45s}
+@keyframes fall{from{transform:translate3d(0,0,0)}to{transform:translate3d(-24px,192px,0)}}
+.dry #rain{display:none}
+.piece{position:absolute;inset:auto!important;width:16px!important;height:16px!important;margin:-8px;border-radius:50%;border:2px solid #fff;box-sizing:border-box}
+#zoom>#mine{z-index:2;inset:0 auto auto 0;width:0;height:0}#mine:after{content:'';position:absolute;left:-11px;top:-17px;width:22px;height:17px;background:#e2331f;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 0 2px #000)}#fit.wide #mine:after{left:-18px;top:-30px;width:36px;height:29px}
+#bar{position:absolute;right:10px;display:flex;gap:8px}
+#bar button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff6e0;color:#2a1f3d;font:700 15px/1 system-ui,sans-serif;cursor:pointer}
+#bar button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
+#bar button[hidden]{display:none}
+</style>
+<body>
+<div id="fit"><div id="view"><div id="zoom"><img id="set" alt="The whole circuit at night in the rain, seen from above, with its spaces and the corner limits 7, 3, 3 and 2"><b id="mine"></b></div><div id="rain" aria-hidden="true"><i></i><i></i></div></div><img id="hud" alt=""><video id="film" muted playsinline preload="none" aria-label="Your red car squeezes past the blue one in the corner"></video><div id="bar"><button id="skip" hidden>Skip</button><button id="wet" aria-pressed="true">Rain on</button></div></div>
+<script src="../../rumpus-cup/look/vendor/three.min.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
