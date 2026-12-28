@@ -1,0 +1,69 @@
+/* All parts together, the way of a player: start, drive in the city, a city race from the grid to the podium, garage, another car, back in the city, a second race on a track.
+   python3 next/build.py && node next/proof/join-check.js [phone|laptop|both]      fails on any page error, on a part that did not load, a shader that fails, a race that does not end, a car that is not kept. Jumps of the camera are listed, not judged (the cuts at the start and after the card are meant)
+   Two pages side by side: "city" (city, race from the grid to the podium, back in the city) and "garage" (from the menu, another car, a race with it on a circuit).
+   The middle of a race is jumped over (later with --shots or --measure). --leg=city|garage|track takes one page; --leg=tour goes the whole way in one page (minutes); --full drives the races without the jump.
+   more: --film=0 (today's game), --film=both  --shots=<folder> (pictures)  --q=fq=2,tk=0 (one page for each of these address words)  --measure (ms, draw calls, triangles; software drawing, so only today against new)  --ev=<js> (try something in the page first)
+   The game's clock is turned by hand and most pictures are not drawn, so it takes under a minute without a graphics card. */
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const R = path.join(__dirname, '../../../.staging/overdrive-next'), A = process.argv.slice(2), opt = n => { const a = A.find(q => q.startsWith('--' + n)); return a ? a.includes('=') ? a.slice(a.indexOf('=') + 1) : true : null; };
+const shots = opt('shots'), measure = opt('measure'), which = A.find(a => !a.startsWith('--')) || 'phone', T0 = Date.now();
+const TYPE = { '.html': 'text/html;charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.mp3': 'audio/mpeg' };
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), f = path.join(R, path.normalize(u === '/' ? '/index.html' : u)); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPE[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
+
+/* with --measure all pages load first, then only one works at a time: nobody disturbs the others' numbers */
+let turn = Promise.resolve(), ready = 0, pages = 0; const alone = f => { if (!measure) return f(); const t = turn.then(f); turn = t.catch(() => 0); return t; };
+async function drive(b, name, leg, film, more) {
+  const phone = name === 'phone', w = phone ? 402 : 1366, h = phone ? 670 : 768, errs = [], cam = [], nums = {}, log = (...a) => console.log(`${name} ${leg} film=${film} ${more || ''} ${((Date.now() - T0) / 1000).toFixed(0)}s`, ...a);
+  const p = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: phone, isMobile: phone })).newPage(); p.setDefaultTimeout(110000);
+  p.on('pageerror', e => errs.push('page: ' + e.message.slice(0, 300))); p.on('console', m => { const t = m.text(); if (m.type() === 'error' && !/Failed to load resource|ERR_/.test(t) || /THREE.WebGLProgram|useProgram/.test(t)) errs.push('console: ' + t.slice(0, 400)); });
+  await p.addInitScript(() => { const raf = window.requestAnimationFrame.bind(window); let q = [], id = 1e6; window.__hold = false; window.__now = 0;
+    window.requestAnimationFrame = f => window.__hold ? (q.push([++id, f]), id) : raf(t => { window.__now = Math.max(window.__now, t); window.__hold ? q.push([++id, f]) : f(t); });
+    const caf = window.cancelAnimationFrame.bind(window); window.cancelAnimationFrame = i => { q = q.filter(a => a[0] !== i); caf(i); };
+    window.__step = ms => { const a = q; q = []; window.__now += ms; for (const [, f] of a) f(window.__now); }; });
+  const ev = c => p.evaluate(s => window.__xc.ev(s), c), wait = (c, ms = 110000) => p.waitForFunction(s => { try { return window.__xc.ev(s); } catch (e) { return false; } }, c, { polling: 200, timeout: ms });
+  await p.goto(`http://localhost:${srv.address().port}/?film=${film}${more ? '&' + more : ''}`); await wait("typeof booted!=='undefined'&&booted&&!LD.on&&!LD.busy"); await p.waitForTimeout(400); log('loaded');
+  if (opt('ev')) await ev(opt('ev'));
+  /* pictures behind the loading curtain are not needed: X.q = 1 leaves the drawing out */
+  await ev(`(()=>{const X=window.__J={go:0,cam:[],q:1,p:null,sg:1};window.__r0=composer.render;composer.render=function(){if(!X.q)return window.__r0.apply(this,arguments)};const v=new THREE.Vector3();X.at=()=>{const f=camera.getWorldDirection(v),c=camera.position,r=state==='roam';return[c.x,c.y,c.z,f.x,f.y,f.z,r?RO.x:0,r?RO.z:0,r?RO.v:pl?pl.v:0,state]};return 0})()`);
+  const snap = async n => { if (shots) { fs.mkdirSync(shots, { recursive: true }); await p.screenshot({ path: path.join(shots, `${name}-f${film}-${n}.jpg`), type: 'jpeg', quality: 86 }); } };
+  await snap('0-menu'); const city = leg === 'city' || leg === 'tour', garage = leg === 'garage' || leg === 'tour'; if (city) { await p.click('#ob2Play'); await wait("state==='roam'&&!LD.on&&!LD.busy&&!!pl&&!!pl.mesh"); await p.waitForTimeout(600); log('city'); }
+  if (measure) { ready++; while (ready < pages) await new Promise(q => setTimeout(q, 200)); }
+  /* the test's driver; every step also notes how far the camera moves against the car */
+  await p.evaluate(() => { window.__hold = true; }); await p.waitForTimeout(100);
+  await ev(`(()=>{const X=window.__J;
+    ctlPlayer=(f=>function(){const c=f.apply(this,arguments);if(!X.go)return c;const S=RO.sp;c.thr=1;c.brk=0;c.boost=0;
+      if(state==='roam'&&S&&S.tk&&S.cd<=0&&!S.done){const P=tkPath({route:'A'}),q=tkPosOn(P,(S.myS||0)+14+Math.max(0,RO.v)*.5),e=angDiff(Math.atan2(q.x-RO.x,q.z-RO.z),RO.h);c.steer=clamp(e*-2.4*X.sg,-1,1);if(Math.abs(e)>.5&&RO.v>16){c.thr=0;c.brk=.6}}
+      else if((state==='race'||state==='countdown')&&pl&&TD){let km=0;for(let d=10;d<=140;d+=10)km=Math.max(km,Math.abs(kAt(TD,pl.dist+d))/Math.max(1,(d+20)/90));const vm=Math.sqrt(26/Math.max(km,1e-4));c.steer=clamp((kAt(TD,pl.dist+8)*pl.v+(Math.atan2(-pl.x,Math.max(18,pl.v*.9))-pl.beta)*4.5)/1.1,-1,1);c.thr=pl.v<vm?1:0;c.brk=pl.v>vm+4?.8:0}
+      return c})(ctlPlayer);return 0})()`);
+  const step = async (n, draw = 0, tag = '') => { const s0 = Date.now(), r = await alone(() => p.evaluate(([n, draw, tag]) => { const X = window.__J; X.q = 1; for (let i = 0; i < n; i++) { if (i >= n - draw) X.q = 0; const t0 = performance.now(); window.__step(1000 / 20); const k = tag.split(' ')[0] + (X.q ? ' script' : ' drawn'), Z = (X.ms = X.ms || {})[k] = X.ms[k] || []; Z.push(performance.now() - t0);
+      const c = X.at(); if (X.p && X.p[9] === c[9] && !(window.__ra && window.__ra.POD.on)) { const o = X.p, dc = Math.hypot(c[0] - o[0], c[1] - o[1], c[2] - o[2]), over = dc - Math.abs(c[8]) / 20, an = Math.acos(Math.min(1, c[3] * o[3] + c[4] * o[4] + c[5] * o[5])) * 57.3; if (over > 1.5 || an > 12) X.cam.push([tag, i, +dc.toFixed(1), +an.toFixed(0)]); } X.p = c; }
+      const o = X.cam; X.cam = []; return o; }, [n, draw, tag])); cam.push(...r); if (opt('trace')) log('  step', tag, n, Date.now() - s0, 'ms'); };
+  const meas = async (n, code = 'composer.render()') => { if (!measure) return; nums[n] = JSON.parse(await alone(() => ev(`(()=>{const R=renderer,i=R.info,L=[],gl=R.getContext(),px=new Uint8Array(4);let c,t3;window.__J.q=0;i.autoReset=false;for(let k=0;k<7;k++){i.reset();const t=performance.now();${code};gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);L.push(performance.now()-t);c=i.render.calls;t3=i.render.triangles}i.autoReset=true;L.sort((a,b)=>a-b);return JSON.stringify({ms:Math.round(L[2]),min:Math.round(L[0]),calls:c,ktris:Math.round(t3/1e3),q:window.FILM.q,set:SET.q,sh:renderer.shadowMap.enabled})})()`))); log(n, JSON.stringify(nums[n])); };
+  // city
+  if (city) { await p.keyboard.down('ArrowUp'); await step(45, 2, 'city'); await snap('1-city'); await meas('city'); if (shots) { await step(30, 2, 'city'); await snap('1b-city'); } await p.keyboard.up('ArrowUp'); }
+  // a race
+  const race = async (tag, start, done, max) => { await ev(start); await wait("!LD.on&&!LD.busy"); await p.waitForTimeout(100); await step(20, 2, tag + ' grid'); await snap(tag + 'a-grid'); await ev('window.__J.go=1,0'); await step(66, 2, tag + ' start'); await snap(tag + 'b-start'); await meas(tag + ' start'); let n = 0, mid = 0, S0 = -1;
+    for (; n < max; n += 45) { await step(45, 1, tag + ' race'); if (await ev(done)) break; if (n === 180 && (shots || measure)) { await step(2, 2, tag); await snap(tag + 'c-race'); await meas(tag + ' race'); } if (n === (shots || measure ? 180 : 45) && !opt('full')) { await ev(tag[0] === '2' || tag[0] === '6' ? "(()=>{const S=RO.sp,G=tkGeo();S.gi=S.G.length-1;const c=G.lenA-150,q=tkPosOn(G.pA,c);S.ai.forEach((a,i)=>a.s=c-30-i*18);RO.x=q.x;RO.z=q.z;RO.h=RO.vh=q.h;RO.y=groundAt(q.x,q.z,99);RO.v=25;camSnap=true;return 0})()" : "(()=>{const d=RC.laps*TD.L-250-pl.dist;if(d>0)for(const s of ships)s.dist+=d;return 0})()"); await p.evaluate(() => { window.__J.p = null; }); }
+      if (n === 540) await snap(tag + 'd-late');
+      const s = await ev("state==='roam'?(RO.sp&&RO.sp.myS||0):pl.dist"); if (s - S0 < 12 && state0(tag)) { await ev("(()=>{const S=RO.sp;if(!S||S.done)return 0;const g=S.G[S.gi],q=tkPosOn(tkPath({route:'A'}),(S.myS||0)+45);RO.x=q.x;RO.z=q.z;RO.h=RO.vh=q.h;RO.y=groundAt(q.x,q.z,99);RO.v=20;camSnap=true;return 0})()"); await p.evaluate(() => { window.__J.p = null; }); mid++; } S0 = s; }
+    if (n >= max) errs.push(tag + ': the race did not end in ' + max / 20 + ' s; ' + await ev("JSON.stringify([state,RO.sp&&[RO.sp.myS,RO.sp.gi,RO.sp.t],pl&&pl.dist])")); await ev('window.__J.go=0,0'); await snap(tag + 'e-finish'); await step(80, 2, tag + ' podium'); await snap(tag + 'f-podium'); await meas(tag + ' podium'); await p.waitForTimeout(300); await step(140, 2, tag + ' card'); await p.waitForTimeout(300); await snap(tag + 'g-card'); log(tag, 'race over after', ((n + 200) / 20).toFixed(0), 's of play, helped', mid, 'times'); };
+  const state0 = t => t[0] !== '5';
+  if (city) {
+  await race('2', `(()=>{menuTrack='hafen';tkStart({kind:'quick',ev:null},tkBuild(tkQuickSpec()));return 0})()`, "!RO.sp||RO.sp.done", 4000);
+  // leave the result card, as a player does
+  await ev("(()=>{const b=[...document.querySelectorAll('#r3card button')].find(b=>/Drive on/.test(b.textContent))||document.querySelector('#spOk');b&&b.click();return 0})()"); await p.waitForTimeout(300); await step(10, 1, 'back'); await snap('2h-back'); }
+  // garage
+  if (garage) {
+  const eq = () => ev("(typeof G9C_eq==='function'?String(G9C_eq('car')):'')"), car0 = await eq(); await ev('gbOpen(),0'); for (let i = 0; i < 6; i++) { await p.waitForTimeout(150); await step(6); } await snap('3-garage'); await meas('garage', 'GB.r.render(GB.sc,GB.cam)');
+  if (film !== '0') { const n = await p.$$eval('#wsK .wsC:not(.lk)[aria-pressed=false]', L => L.length ? (L.slice(-1)[0].scrollIntoView(), L.slice(-1)[0].click(), L.length) : 0); if (!n) errs.push('garage: no second car to choose'); for (let i = 0; i < 6; i++) { await p.waitForTimeout(150); await step(8); } await snap('3b-garage-changed'); if (n && await eq() === car0) errs.push('garage: the car did not change'); await p.click('#wsA .go'); } else await ev('gbClose(true),0');
+  if (city) { await wait("state==='roam'&&!LD.on&&!LD.busy"); await p.waitForTimeout(400); await p.evaluate(() => { window.__J.p = null; }); await p.keyboard.down('ArrowUp'); await step(45, 2, 'city 2'); await p.keyboard.up('ArrowUp'); await snap('4-city'); await meas('city 2'); } if (await eq() === car0 && film !== '0') errs.push('the new car was not kept'); }
+  // second race
+  if (leg === 'tour') await race('6', `(()=>{menuTrack='grand';tkStart({kind:'quick',ev:null},tkBuild(tkQuickSpec()));return 0})()`, "!RO.sp||RO.sp.done", 4000);
+  if (!city || opt('track')) await race('5', `(()=>{const t=TK.on;menuTrack='grand';menuTab='quick';TK.on=false;startRace();TK.on=t;return 0})()`, "state==='results'||state==='finished'", 4000);
+  const bad = await ev('renderer.info.programs.filter(q=>!renderer.getContext().getProgramParameter(q.program,35714)).length'); if (bad) errs.push(bad + ' shaders fail');
+  if (film !== '0') { const L = await p.evaluate(() => ['mat', 'track', 'garage', 'cars'].filter(k => !window.FILM[k]).concat(window.__ra ? [] : ['race'])); if (L.length) errs.push('parts missing: ' + L); }
+  log('ms a picture, middle and worst:', await p.evaluate(() => JSON.stringify(Object.fromEntries(Object.entries(window.__J.ms).map(([k, L]) => [k, [L.sort((a, b) => a - b)[L.length >> 1].toFixed(1), L.at(-1).toFixed(0), L.length]])))));
+  log('camera jumps (metres past the speed, degrees):', JSON.stringify(cam)); await p.context().close(); return { name: `${name} ${leg} film=${film}`, errs: [...new Set(errs)], cam, nums };
+}
+srv.listen(0, async () => { let ok = true; try { const names = which === 'both' ? ['phone', 'laptop'] : [which], legs = opt('leg') ? [opt('leg')] : ['city', 'garage'], films = opt('film') === 'both' ? ['0', '1'] : [opt('film') ?? '1'], qs = String(opt('q') || '').split(','), jobs = names.flatMap(n => legs.flatMap(l => films.flatMap(f => qs.map(q => [n, l, f, q])))); pages = jobs.length; const out = await Promise.all(jobs.map(async ([n, l, f, q]) => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-gpu-watchdog'] }); try { return await drive(b, n, l, f, q); } catch (e) { return { name: `${n} ${l} film=${f}`, errs: ['stopped: ' + e.message.slice(0, 500)] }; } finally { await b.close(); } }));
+    for (const r of out) { if (r.errs.length) ok = false; console.log(r.name, r.errs.length ? 'FAIL\n  ' + r.errs.join('\n  ') : 'ok'); } } catch (e) { ok = false; console.log(e); } console.log(ok ? 'join ok' : 'join FAIL', ((Date.now() - T0) / 1000).toFixed(0) + ' s'); process.exit(ok ? 0 : 1); });
