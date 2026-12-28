@@ -40,7 +40,7 @@ const plA=v=>(/^8|^11/.test(String(v))?'an ':'a ')+v;
 // why a shown wire helps: the stand is sorted, so it bounds its neighbours (the side it tells more about)
 function plShown(w,k){if(k.t==='y'||k.v==='Y')return 'a yellow wire: only a yellow matches it.';const st=G.st.find(s=>s.w.includes(w)),i=st.w.indexOf(w),n=st.w.length,max=MISSIONS[G.mission].blue||12;
   const left=i>0&&(i===n-1||k.v<=max+1-k.v);return `${plA(k.v)}: wires ${left?'left':'right'} of it are ${k.v} or ${left?'lower':'higher'}.`}
-function plResult(log,newTok,kind){if(G&&G.over)TBL.sayT=0;if(!G||UI.tut||G.over||(typeof NET!=='undefined'&&NET.on&&!UI.V))return;
+function plResult(log,newTok,kind){if(crUp()&&!UI.crIn)return crResult(log,newTok,kind);if(G&&G.over)TBL.sayT=0;if(!G||UI.tut||G.over||(typeof NET!=='undefined'&&NET.on&&!UI.V))return;
   const L=log.filter(l=>l.c!=='turn'&&!/fuse is lit|^Job /.test(l.t)).map(l=>l.t);if(!L.length)return;let t='';
   const op=L.map(x=>/^(\w+) places? an opening token\.$/.exec(x)).find(Boolean);
   if(op){const w=newTok.map(u=>{for(const s of G.st)for(const x of s.w)if(x.u===u)return x}).find(Boolean);const k=w&&w.tok[w.tok.length-1];const you=plain(op[1])==='you';
@@ -58,7 +58,7 @@ function plResult(log,newTok,kind){if(G&&G.over)TBL.sayT=0;if(!G||UI.tut||G.over
 function plPop(big,cls){const c=document.getElementById('strip');if(!c)return;let p=document.getElementById('spop');if(p)p.remove();p=document.createElement('div');p.id='spop';p.setAttribute('aria-hidden','true');p.setAttribute('data-help','');
   p.innerHTML='<b>'+esc(big)+'</b>';const q=document.getElementById('cutc');if(q)p.style.left=(q.offsetLeft+q.offsetWidth/2)+'px';c.appendChild(p);if(cls==='good')plTick(18);void p.offsetWidth;p.className='on '+cls;clearTimeout(PL.pt);PL.pt=setTimeout(()=>p.remove(),1600/(UI.speed||1))}
 // ---------- (b) the one instruction line, in plain words ----------
-(function(){const o=sayText;sayText=function(V){const t=o(V);if(!G||G.over||UI.brief||!V||V.seat<0)return t;const me=V.seat,s=decider();if(UI.tut)return t;
+(function(){const o=sayText;sayText=function(V){const t=o(V);if(!G||G.over||UI.brief||!V)return t;if(crUp()){const c=crSayText(V);if(c)return c}if(V.seat<0)return t;const me=V.seat,s=decider();if(UI.tut)return t;
   if(V.q&&V.q.who===me&&V.q.kind==='infoStd')return 'Tap one of your own wires to show it to the crew.';
   if(V.legal&&s===me&&!(V.q&&V.q.who===me)){const sel=UI.sel;
     if(sel&&sel.mode==='dual'&&!sel.tool&&!sel.two){if(sel.tg.length&&sel.v==null)return 'Now tap the number you think it has.';if(sel.v!=null&&!sel.tg.length)return 'Now tap the crew wire that matches.'}

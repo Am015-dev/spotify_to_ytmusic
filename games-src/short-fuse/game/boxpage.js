@@ -1,6 +1,6 @@
 // ===================== boxpage.js: "Boxes and cards" (shell/gx-boxes.js): every box, its pieces and every card =====================
 // Ids come from the game's own tables, so each count is a real count; book = the printed number (../coverage.json).
-// The switches are the start page's own (xGet, key sf_boxes2). The kit jobs (x5) and the big crowd job (x4) are said as missing.
+// The switches are the start page's own (xGet, key sf_boxes2). The kit jobs (x5) are said as missing.
 const BXP=(()=>{
   const job=n=>'j:'+n,jobs=b=>XBOX.find(x=>x.id===b).jobs.map(job);
   const g=(k,l,ids,extra,note)=>({k,l,ids,extra,note});
@@ -23,8 +23,8 @@ const BXP=(()=>{
     box('x1','Marked reds',x('x1').tx,['x1'],1,()=>[g('j','Job cards',jobs('x1'))],{what:'job card',p:'It uses only base box pieces.'}),
     box('x2','Pencil sheets',x('x2').tx,['x2'],3,()=>[g('j','Job cards',jobs('x2')),g('sh','Pencil sheets',Object.keys(SHEETS).map(k=>'sh:'+k),true,'The printed numbers. Y is the yellow pair.')],{what:'job cards',p:'The pencil is yours: you tap the boxes on the screen.'}),
     box('x3','Two hearts',x('x3').tx,['x3'],1,()=>[g('j','Job cards',jobs('x3'))],{what:'job card',p:'Also two heart-shaped position tokens.'}),
-    box('x4','Big crowd job','For 12 to 30 people at several tables.',null,48,()=>[],{say:'Not in the game yet',inL:'not yet',inT:'not in the game yet',
-      p:'Not in the game yet. Three or more tables play at the same time around one shared dial, with a coordinator. This game has one table of five.'}),
+    box('x4','Big crowd job',x('x4').tx,['x4'],31,()=>[g('j','Job card',jobs('x4')),g('fz','Fuse cards',NUMS.map(v=>'fz:'+v)),g('tw','Two-number cards',CR_PAIRS.map((p,i)=>'tw:'+i))],{what:'job, fuse and two-number cards',
+      p:'The printed job card comes four times, one for each table; here one is enough. The page does the work of the coordinator: it deals, moves the shared dial, calls out the fuses and counts the explosions. The markers on the numbers are the lit and green fuses at the tables. You sit at one table, computer crews fill the others.'}),
     box('x5',x('x5').nm,'Two end wires for jobs 1 to 66. The kit\'s own 11 jobs are not in yet.',['x5'],11,()=>[],{say:`${nW(['b','r','y','e'])} of 72 wire tiles, 0 of 11 job cards`,tilesN:nW(['b','r','y','e']),tiles:tiles(['b','r','y','e']),
       p:'In: standing wires, both end wires and their two levels. Pick the level under More on the start page. Not in the game yet: the 11 kit jobs, because their cards are not public. The page deals, so there are no draw bags.'})];
   // ---- one card
@@ -39,6 +39,8 @@ const BXP=(()=>{
     if(id==='order')return {n:RULE_DOC.gate[1],ty:'Order card, two sides: two cuts or four',x:RULE_DOC.gate[2],face:face('order',ico(RULE_DOC.gate[0]))};
     if(id==='bunker')return {n:'The bunker',ty:'Two-floor map for job 66',x:'Walls block moves. The door and the laser open with their objectives.',y:BUNKER.floors.map(f=>[f.name,[...new Set(Object.values(f.squares))].join(', ')]),
       face:face('bk',BUNKER.floors.map(f=>`<span>${[0,1,2,3].map(r=>[0,1,2].map(c=>`<i class="${f.squares[r+','+c]?'on':''}"></i>`).join('')).join('')}</span>`).join(''))};
+    if(t==='fz')return {n:'Fuse '+k,ty:'Fuse card, opens with a cut pair of '+k,x:`When its own table has cut all four ${k}s, the fuse is safe for everybody and the shared dial goes back 1. Until then a table without this card that finishes its ${k}s moves the dial on 1.`,face:face('num',k)};
+    if(t==='tw'){const p=CR_PAIRS[k];return {n:p[0]+' and '+p[1],ty:'Two-number card, opens with a cut pair of each number',x:'Play it at any time, once: the shared dial goes 1 on or 1 back, as you like.',face:face('num',p[0]+'·'+p[1])}}
     if(t==='sh'){const D=SHEETS[k],n={dialGrid:68,leftRight:69,linkMap:70}[k];return {n:MISSIONS[n].nm+' sheet',ty:'Pencil sheet for job '+n,x:MISSIONS[n].text,
       face:face('sh '+k,D.cells.map(r=>`<b>${r.map(v=>`<i>${v}</i>`).join('')}</b>`).join(''))}}
     const M=MISSIONS[k],chips=ruleChips(+k);return {n:k+'. '+M.nm,ty:'Job card'+(M.audio||hasRule(+k,'timer')?', timed':''),x:M.text,y:chips.map(c=>[c[1],c[2]]),

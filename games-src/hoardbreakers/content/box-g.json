@@ -1,0 +1,1425 @@
+{
+ "box": "g",
+ "source": "rule book and adventure book of the publisher, read as text and pictures; product photos of the publisher; one review photo",
+ "note": "Expansion, no heroes and no treasures of its own. 'no' = printed number of 148. 'double' = the same kind in another of our boxes, its orders and attack stand there. state part = some of the card is hidden in the photo; state missing or '?' = not found, never guessed. The public card index and the forum refuse automatic reading and were left alone.",
+ "cards": {
+  "printed": {
+   "monsters": 55,
+   "villains": 2,
+   "encounters": 38,
+   "adventureCards": 40,
+   "traps": 6,
+   "spells": 9
+  },
+  "found": {
+   "monsters": 48,
+   "villains": 1,
+   "encounters": 2,
+   "adventureCards": 28,
+   "traps": 3,
+   "spells": 5
+  },
+  "part": {
+   "monsters": 3,
+   "villains": 0,
+   "encounters": 8,
+   "adventureCards": 1,
+   "traps": 2,
+   "spells": 1
+  },
+  "sum": {
+   "printed": 150,
+   "found": 87,
+   "part": 15
+  },
+  "note": "found = every number of the card is known, either from a picture of this print or from the double in another of our boxes. Under the 80 % the owner asked for: no rules are built"
+ },
+ "monsters": [
+  {
+   "key": "g-tusk-archer",
+   "type": "orc-like",
+   "double": {
+    "box": "a",
+    "key": "archer"
+   },
+   "ac": 13,
+   "hp": 1,
+   "xp": 1,
+   "source": "product photo of the publisher; same numbers as the double"
+  },
+  {
+   "key": "g-tusk-brute",
+   "type": "orc-like",
+   "double": {
+    "box": "a",
+    "key": "brute"
+   },
+   "ac": 15,
+   "hp": 2,
+   "xp": 2,
+   "source": "product photo of the publisher; same numbers as the double"
+  },
+  {
+   "key": "g-viper",
+   "type": "animal",
+   "double": {
+    "box": "a",
+    "key": "viper"
+   },
+   "ac": 13,
+   "hp": 1,
+   "xp": 1,
+   "source": "double only: the book names the kind and the box it comes from, no picture of this print seen"
+  },
+  {
+   "key": "g-bones",
+   "type": "undead",
+   "double": {
+    "box": "b",
+    "key": "rattler"
+   },
+   "ac": 16,
+   "hp": 1,
+   "xp": 2,
+   "source": "double only: the book names the kind and the box it comes from, no picture of this print seen"
+  },
+  {
+   "key": "g-rats",
+   "type": "animal",
+   "double": {
+    "box": "b",
+    "key": "rats"
+   },
+   "ac": 12,
+   "hp": 1,
+   "xp": 1,
+   "source": "photo in a review; same numbers as the double"
+  },
+  {
+   "key": "g-wraith",
+   "type": "undead",
+   "double": {
+    "box": "b",
+    "key": "wraith"
+   },
+   "ac": 15,
+   "hp": 2,
+   "xp": 3,
+   "source": "double only: the book names the kind and the box it comes from, no picture of this print seen"
+  },
+  {
+   "key": "g-troll",
+   "type": "troll",
+   "double": {
+    "box": "c",
+    "key": "troll"
+   },
+   "ac": 12,
+   "hp": 4,
+   "xp": 4,
+   "copies": 1,
+   "no": [
+    60
+   ],
+   "source": "product photo of the publisher; same numbers as the double"
+  },
+  {
+   "key": "g-bowman",
+   "type": "goblin",
+   "double": {
+    "box": "c",
+    "key": "bowman"
+   },
+   "ac": 12,
+   "hp": 1,
+   "xp": 1,
+   "copies": 3,
+   "source": "photo in a review; same numbers as the double"
+  },
+  {
+   "key": "g-cutter",
+   "type": "goblin",
+   "double": {
+    "box": "c",
+    "key": "cutter"
+   },
+   "ac": 12,
+   "hp": 1,
+   "xp": 1,
+   "copies": 3,
+   "atk": 7,
+   "dmg": "?",
+   "miss": "?",
+   "lines": [
+    "within 1 tile of a hero: moves next to the closest hero and strikes",
+    "else 1 tile toward the hero with fewest hit points"
+   ],
+   "state": "part",
+   "note": "DIFFERS from the double: this print has a second, small line under the damage (a miss line), the card in box C has none (+7, 1). The digits cannot be read with certainty",
+   "source": "product photo of the publisher and photo in a review"
+  },
+  {
+   "key": "g-goblin-chief",
+   "type": "goblin",
+   "double": {
+    "box": "c",
+    "key": "grubchief"
+   },
+   "ac": 16,
+   "hp": 2,
+   "xp": 3,
+   "copies": 1,
+   "source": "double only: the book names the kind and the box it comes from, no picture of this print seen"
+  },
+  {
+   "key": "g-spider-swarm",
+   "type": "animal",
+   "double": {
+    "box": "c",
+    "key": "swarm"
+   },
+   "ac": 12,
+   "hp": 1,
+   "xp": 2,
+   "source": "double only: the book names the kind and the box it comes from, no picture of this print seen"
+  },
+  {
+   "key": "g-wellspirit",
+   "type": "elemental",
+   "double": {
+    "box": "c",
+    "key": "wellspirit"
+   },
+   "ac": 12,
+   "hp": 2,
+   "xp": 2,
+   "source": "product photo of the publisher; same numbers as the double"
+  },
+  {
+   "key": "g-hyena-archer",
+   "type": "gnoll",
+   "double": {
+    "box": "d",
+    "key": "hyena-archer"
+   },
+   "ac": 13,
+   "hp": 2,
+   "xp": 2,
+   "source": "product photo of the publisher; same numbers as the double"
+  },
+  {
+   "key": "g-drill-soldier",
+   "type": "goblin",
+   "double": {
+    "box": "d",
+    "key": "drill-soldier"
+   },
+   "ac": 15,
+   "hp": 1,
+   "xp": 2,
+   "source": "product photo of the publisher and photo in a review; same numbers as the double"
+  },
+  {
+   "key": "g-warded-bones",
+   "type": "undead",
+   "double": {
+    "box": "e",
+    "key": "warded-bones"
+   },
+   "ac": 15,
+   "hp": 2,
+   "xp": 3,
+   "source": "double only: the book names the kind and the box it comes from, no picture of this print seen"
+  },
+  {
+   "key": "g-thug",
+   "type": "human",
+   "double": {
+    "box": "f",
+    "key": "street-thug"
+   },
+   "ac": 12,
+   "hp": 1,
+   "xp": 1,
+   "source": "product photo of the publisher; same numbers as the double"
+  },
+  {
+   "key": "g-thug-boss",
+   "type": "human",
+   "double": {
+    "box": "f",
+    "key": "thug-boss"
+   },
+   "ac": 13,
+   "hp": 2,
+   "xp": 2,
+   "source": "double only: the book names the kind and the box it comes from, no picture of this print seen"
+  },
+  {
+   "key": "g-old-soldier",
+   "type": "human",
+   "double": {
+    "box": "f",
+    "key": "old-soldier"
+   },
+   "ac": 14,
+   "hp": 1,
+   "xp": 1,
+   "source": "product photo of the publisher; same numbers as the double"
+  },
+  {
+   "key": "g-soldier-captain",
+   "type": "human",
+   "double": {
+    "box": "f",
+    "key": "soldier-captain"
+   },
+   "ac": 15,
+   "hp": 2,
+   "xp": 2,
+   "source": "double only: the book names the kind and the box it comes from, no picture of this print seen"
+  },
+  {
+   "key": "g-scarred-soldier",
+   "type": "human",
+   "double": {
+    "box": "f",
+    "key": "scarred-soldier"
+   },
+   "ac": 15,
+   "hp": 2,
+   "xp": 2,
+   "source": "photo in a review; same numbers as the double"
+  },
+  {
+   "key": "fish-raider",
+   "type": "fish folk",
+   "ac": 14,
+   "hp": 1,
+   "xp": 1,
+   "copies": 3,
+   "no": [
+    89,
+    90,
+    91
+   ],
+   "lines": [
+    "within 1 tile of a hero: moves next to the closest hero and strikes",
+    "else 1 tile toward the closest hero"
+   ],
+   "atk": 6,
+   "miss": 0,
+   "dmg": 1,
+   "special": "advantage when it strikes a wounded hero",
+   "note": "small print, read from an enlarged photo; 12 more with the adventure back (25-36). One hero may hold several",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "fish-champion",
+   "type": "fish folk",
+   "copies": 1,
+   "no": [
+    92
+   ],
+   "ac": "?",
+   "hp": "?",
+   "xp": "?",
+   "atk": "?",
+   "dmg": "?",
+   "lines": "?",
+   "state": "missing",
+   "source": "the book gives kind and number only"
+  },
+  {
+   "key": "fish-blade",
+   "type": "fish folk",
+   "copies": 2,
+   "no": [93, 94],
+   "ac": "?",
+   "hp": "?",
+   "xp": "?",
+   "atk": "?",
+   "dmg": "?",
+   "lines": "?",
+   "state": "missing",
+   "source": "the book gives kind and number only; two figures"
+  },
+  {
+   "key": "tide-priestess-card",
+   "type": "fish folk",
+   "copies": 1,
+   "no": [
+    95
+   ],
+   "ac": "?",
+   "hp": "?",
+   "xp": "?",
+   "atk": "?",
+   "dmg": "?",
+   "lines": "?",
+   "state": "missing",
+   "source": "the book: cards 89-95 are used in adventure 9, where the priestess is among the attackers"
+  }
+ ],
+ "monsterNumbers": {
+  "41-88": "48 cards, the twenty shared kinds. The troll (60) and the goblin chief lie in 41-60; thugs, the thug boss and small water spirits in 61-74. Which number is which kind, and the copies of most kinds: ?",
+  "source": "book"
+ },
+ "villains": [
+  {
+   "key": "tide-king",
+   "ac": 16,
+   "hp": 15,
+   "level": 5,
+   "acts": "step 2 of each villain phase",
+   "lines": [
+    "next to a hero: trident at that hero",
+    "within 1 tile of a hero: calls a small water spirit (g-wellspirit) to the tile of the closest hero",
+    "else 1 tile toward the closest hero"
+   ],
+   "attacks": [
+    {
+     "name": "trident",
+     "atk": 8,
+     "miss": 2,
+     "dmg": 4
+    }
+   ],
+   "special": "advantage when the trident strikes a wounded hero",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "tide-priestess",
+   "ac": 14,
+   "hp": 12,
+   "level": "?",
+   "acts": "step 2 of each villain phase (book)",
+   "lines": "?",
+   "attacks": "?",
+   "state": "missing",
+   "source": "armour and hit points from our older research in BOXES.md (second hand); her orders and attack cannot be read on any open picture"
+  }
+ ],
+ "adventureCards": {
+  "rule": "A crowd card puts that many villagers and monsters into the village: one d20 for each, the number on the tile says where. Villagers on any free space, monsters from the top left free space on. Then discarded.",
+  "crowd": {
+   "no": "1-15",
+   "copies": 15,
+   "known": [
+    {
+     "key": "crowd-2-1",
+     "type": "event",
+     "no": [
+      2
+     ],
+     "villagers": 2,
+     "monsters": 1,
+     "source": "product photo of the publisher"
+    },
+    {
+     "key": "crowd-2-1",
+     "type": "event",
+     "no": "?",
+     "villagers": 2,
+     "monsters": 1,
+     "source": "product photo of the publisher"
+    },
+    {
+     "key": "crowd-2-1",
+     "type": "event",
+     "no": "?",
+     "villagers": 2,
+     "monsters": 1,
+     "source": "product photo of the publisher"
+    },
+    {
+     "key": "crowd-1-1",
+     "type": "event",
+     "no": "?",
+     "villagers": 1,
+     "monsters": 1,
+     "source": "product photo of the publisher"
+    },
+    {
+     "key": "crowd-3-2",
+     "type": "event",
+     "no": "?",
+     "villagers": 3,
+     "monsters": 2,
+     "source": "product photo of the publisher"
+    }
+   ],
+   "part": [
+    {
+     "villagers": 3,
+     "monsters": "?",
+     "source": "product photo of the publisher"
+    }
+   ],
+   "missing": 9
+  },
+  "others": [
+   {
+    "key": "thug, adventure back",
+    "no": "16-24",
+    "copies": 9,
+    "as": "g-thug",
+    "source": "book"
+   },
+   {
+    "key": "fish-raider, adventure back",
+    "no": "25-36",
+    "copies": 12,
+    "as": "fish-raider",
+    "source": "book"
+   },
+   {
+    "key": "large water spirit",
+    "no": [
+     37
+    ],
+    "copies": 1,
+    "double": {
+     "box": "d",
+     "key": "tide-wisp"
+    },
+    "ac": 14,
+    "hp": 4,
+    "xp": 4,
+    "source": "number, name, 4 experience: book; the rest: double only"
+   },
+   {
+    "key": "?",
+    "no": [
+     38
+    ],
+    "copies": 1,
+    "state": "missing",
+    "source": "named in no adventure"
+   },
+   {
+    "key": "?",
+    "no": [
+     39
+    ],
+    "copies": 1,
+    "state": "missing",
+    "source": "the book uses it in adventure 8 without a name"
+   },
+   {
+    "key": "the king comes",
+    "no": [
+     40
+    ],
+    "copies": 1,
+    "effect": "the tide-king and the large water spirit he commands are put on a random village tile",
+    "source": "product photo of the publisher"
+   }
+  ]
+ },
+ "encounters": [
+  {
+   "key": "drip",
+   "type": "event",
+   "no": [
+    110
+   ],
+   "effect": "nothing happens",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "slippery-floor",
+   "type": "event",
+   "no": [
+    112
+   ],
+   "effect": "d20 for the active hero: 10 or less = 1 damage, and then another hero on the same tile has to throw as well, and so on",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "way-from-below",
+   "type": "event",
+   "no": [
+    111
+   ],
+   "state": "part",
+   "effect": "the bottom tile of the stack is laid at the open edge nearest to the active hero; if it is the tile the adventure needs, the next one from below is taken and the first goes back under the stack",
+   "missing": "right edge of the text is cut off in the photo",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "grotto",
+   "type": "event",
+   "no": "?",
+   "state": "part",
+   "effect": "if the grotto tile is not out, it is laid at the closest open edge ...",
+   "missing": "end of both sentences",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "lucky-find",
+   "type": "event",
+   "no": "?",
+   "state": "part",
+   "effect": "one face-down trap token within 1 tile of my hero ...",
+   "missing": "what is done with it",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "loose-roof",
+   "type": "event",
+   "no": "?",
+   "state": "part",
+   "effect": "I may bring down the roof; the monster(s) and maybe more on the tile take damage",
+   "missing": "conditions and number",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "poison-arrow",
+   "type": "event attack",
+   "no": "?",
+   "state": "part",
+   "effect": "attacks the active hero",
+   "atk": 8,
+   "dmg": "?",
+   "miss": "?",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "attack-from-the-dark",
+   "type": "event attack",
+   "no": "?",
+   "state": "part",
+   "effect": "attacks each hero on a tile with an open edge",
+   "atk": "?",
+   "dmg": "?",
+   "miss": "?",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "guest-from-elsewhere",
+   "type": "event, advanced",
+   "no": "?",
+   "state": "part",
+   "effect": "a choice: a monster of another box comes, or 3 monsters of another box are shuffled into the monster deck",
+   "missing": "where the monster comes",
+   "source": "product photo of the publisher; name of the kind in the book"
+  },
+  {
+   "key": "rift",
+   "type": "event, advanced",
+   "no": "?",
+   "state": "part",
+   "effect": "a choice: a tile of another box at the closest open edge of the active hero, or 3 tiles of another box on the stack",
+   "missing": "middle of the text",
+   "source": "product photo of the publisher; name of the kind in the book"
+  }
+ ],
+ "encounterNumbers": {
+  "96-123": "sea caves (adventures 4, 5)",
+  "110-131": "lair (6, 7, 8)",
+  "advanced": "2 cards, optional in any adventure",
+  "source": "book"
+ },
+ "traps": [
+  {
+   "key": "tr3-darts",
+   "no": [
+    136
+   ],
+   "effect": "villain phase: attacks each hero on its tile",
+   "atk": 8,
+   "miss": 1,
+   "dmg": 2,
+   "onHit": "poisoned",
+   "disableFail": "attacks me",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "tr3-rockfall",
+   "no": "?",
+   "effect": "heroes on its tile are caught: nobody enters or leaves the tile until it is disabled",
+   "disableFail": "each hero on the tile takes 1",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "tr3-ward",
+   "no": "?",
+   "effect": "villain phase: shuffle the spell deck, draw the top card, cast it as if by a monster on a tile next to the trap's, at the hero with most hit points if possible",
+   "disableFail": "goes off at once",
+   "source": "product photo of the publisher (two pictures, small print)"
+  },
+  {
+   "key": "tr3-flood-gate",
+   "no": "?",
+   "state": "part",
+   "effect": "villain phase: attacks each hero on its tile",
+   "atk": 11,
+   "dmg": "?",
+   "miss": "?",
+   "disableFail": "?",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "tr3-water-slide",
+   "no": "?",
+   "state": "part",
+   "effect": "all heroes and monsters on the tile slide to the grotto; if it is not out, it is laid at the farthest edge from the heroes; then discarded",
+   "missing": "where exactly the figures are put",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "?",
+   "no": "?",
+   "state": "missing"
+  }
+ ],
+ "spells": [
+  {
+   "key": "sp3-terror",
+   "no": [
+    142
+   ],
+   "double": {
+    "box": "f",
+    "key": "sp2-terror"
+   },
+   "source": "product photo of the publisher; same as the double"
+  },
+  {
+   "key": "sp3-hold",
+   "no": "?",
+   "effect": "the hero with most hit points within 1 tile of the caster is stunned",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "sp3-frost-ray",
+   "no": "?",
+   "double": {
+    "box": "f",
+    "key": "sp2-frost-ray"
+   },
+   "source": "product photo of the publisher (name and targets); attack numbers: double only"
+  },
+  {
+   "key": "sp3-flame-ball",
+   "no": "?",
+   "double": {
+    "box": "f",
+    "key": "sp2-flame-ball"
+   },
+   "source": "product photo of the publisher (name and targets); attack numbers: double only"
+  },
+  {
+   "key": "sp3-curse",
+   "no": "?",
+   "double": {
+    "box": "f",
+    "key": "sp2-curse"
+   },
+   "source": "product photo of the publisher (name and start of the text); the rest: double only"
+  },
+  {
+   "key": "sp3-blessing",
+   "no": "?",
+   "state": "part",
+   "effect": "heroes near the caster gain advantage; cast by a monster: monsters within ? tiles",
+   "missing": "both distances",
+   "source": "product photo of the publisher"
+  },
+  {
+   "key": "?",
+   "copies": 3,
+   "no": "?",
+   "state": "missing"
+  }
+ ],
+ "tokens": {
+  "trapTokens": {
+   "draw trap card": 6,
+   "arrow": 3,
+   "water jet": 3,
+   "safe": 3,
+   "note": "damage of arrow and water jet: ?"
+  },
+  "complexTrapTokens": 4,
+  "flood": 12,
+  "monsterTokens": 54,
+  "ships": 2,
+  "guards": 6,
+  "villagers": 30,
+  "villagersWithTrident": "?",
+  "source": "book"
+ },
+ "conditions": {
+  "advantage": "next attack: two dice, the higher; heroes and monsters",
+  "disadvantage": "two dice, the lower; the two cancel out",
+  "stunned": "hero: no free move until the end of the hero phase; monster: skips one activation",
+  "poisoned": "1 damage at the start of the hero phase, before things and surges; gone on 10 or more at its end",
+  "source": "book"
+ },
+ "campaign": {
+  "needs": "heroes, powers, surges and treasures of any full box; its spells may be added to the spell deck if they are not doubles; its advance tokens may be bought. For us: box E or F (they have traps, spells, level 2 and the market)",
+  "experience": "only to cancel encounters",
+  "gold": "see each adventure; a hero who sat out a won one gets 200",
+  "carries": "treasure and gold, also after a loss; experience not",
+  "town": [
+   "swap powers",
+   "sell things (no price printed: half of the buy price)",
+   "market of 4 treasure cards, the rest goes back",
+   "trade",
+   "level 2 for 2000 (the book allows less, not under 1000)",
+   "advance tokens of the full box"
+  ],
+  "runOn": "after 6, 7 and 8 no way home: level only",
+  "source": "book"
+ },
+ "village": {
+  "note": "6 double tiles = 12 places, laid fixed, nobody explores. at = [column, row] in the grid of places, north west is 0,0. die = results of the d20 that lead there",
+  "source": "layout: book; numbers: product photo of the publisher (all 20 results are there once)",
+  "places": [
+   {
+    "no": 9,
+    "at": [0, 0],
+    "die": [
+     9
+    ],
+    "what": "the bridge"
+   },
+   {
+    "no": 10,
+    "at": [0, 1],
+    "die": [10, 18],
+    "what": "dock"
+   },
+   {
+    "no": 11,
+    "at": [0, 2],
+    "die": [11, 19],
+    "what": "dock"
+   },
+   {
+    "no": 12,
+    "at": [0, 3],
+    "die": [12, 20],
+    "what": "dock"
+   },
+   {
+    "no": 5,
+    "at": [1, 1],
+    "die": [5, 15]
+   },
+   {
+    "no": 1,
+    "at": [2, 1],
+    "die": [1, 13]
+   },
+   {
+    "no": 6,
+    "at": [1, 2],
+    "die": [6, 16]
+   },
+   {
+    "no": 2,
+    "at": [2, 2],
+    "die": [2, 14]
+   },
+   {
+    "no": 7,
+    "at": [1, 3],
+    "die": [7, 17]
+   },
+   {
+    "no": 3,
+    "at": [2, 3],
+    "die": [
+     3
+    ]
+   },
+   {
+    "no": 8,
+    "at": [1, 4],
+    "die": [
+     8
+    ]
+   },
+   {
+    "no": 4,
+    "at": [2, 4],
+    "die": [
+     4
+    ]
+   }
+  ],
+  "doubleTiles": [
+   [9, 10],
+   [11, 12],
+   [5, 1],
+   [6, 2],
+   [7, 3],
+   [8, 4]
+  ]
+ },
+ "adventures": [
+  {
+   "no": 1,
+   "heroes": [1, 5],
+   "place": "village",
+   "surges": 5,
+   "decks": {
+    "monsters": "41-60",
+    "adventure": "1-15"
+   },
+   "setup": {
+    "villagers": {
+     "1": [
+      [2, 1]
+     ],
+     "2": [
+      [0, 1],
+      [2, 1]
+     ],
+     "3": [
+      [1, 2],
+      [3, 2]
+     ],
+     "4": [
+      [2, 1]
+     ],
+     "5": [
+      [1, 1]
+     ],
+     "6": [
+      [1, 0],
+      [1, 2]
+     ],
+     "7": [
+      [0, 0],
+      [1, 1]
+     ],
+     "10": [
+      [2, 2]
+     ],
+     "11": [
+      [2, 1],
+      [2, 3]
+     ],
+     "12": [
+      [1, 1],
+      [1, 3]
+     ]
+    },
+    "villagersOutside": 9,
+    "monsters": {
+     "1": [
+      [1, 2]
+     ],
+     "2": [
+      [1, 3]
+     ],
+     "3": [
+      [0, 0]
+     ],
+     "6": [
+      [2, 1]
+     ],
+     "7": [
+      [2, 2]
+     ],
+     "12": [
+      [3, 2]
+     ]
+    },
+    "text": "the troll and the goblin chief are left out of the first 6 monster cards, then shuffled in; heroes on place 9"
+   },
+   "special": [
+    "no exploration, no treasure for monsters",
+    "villain phase: 1. the monsters act in the order the heroes choose; 2. on each place without monsters one villager leaves, back to the pile; 3. an adventure card",
+    "a monster on a place with villagers and no hero kills one villager; with neither there and no hero in reach it uses its orders on a villager in reach; otherwise heroes come first"
+   ],
+   "win": "experience in the pile: 20 with 1-2 heroes, 25 with 3, 30 with 4-5",
+   "lose": [
+    "a hero starts their turn at 0 hit points with no surge left",
+    "the last adventure card is played and the goal is not reached",
+    "no villager in the village before an adventure card is drawn"
+   ],
+   "aftermath": {
+    "gold": "1000 each, less 100 for every 4 villagers killed (rounded down), less 100 for each surge used, at least 200"
+   },
+   "easier": [
+    "goal 5 less",
+    "1 monster less on each adventure card"
+   ],
+   "harder": [
+    "goal 5 more",
+    "fewer villagers at the start",
+    "1 to 3 more monsters at the start",
+    "each monster kills one villager on its place at the start of the villain phase"
+   ],
+   "cannotPlay": "the mix of 10 of the 15 crowd cards is unknown; damage of the cutter",
+   "source": "book"
+  },
+  {
+   "no": 2,
+   "heroes": [2, 5],
+   "place": "village",
+   "decks": {
+    "monsters": "61-71",
+    "adventure": "1-15; 16-24 (thugs) set aside"
+   },
+   "people": {
+    "guard captain": {
+     "hp": 3
+    },
+    "mine mistress": {
+     "hp": 3
+    },
+    "guards": 6
+   },
+   "setup": {
+    "villagers": {
+     "1": [
+      [1, 1]
+     ],
+     "2": [
+      [0, 0],
+      [3, 2]
+     ],
+     "3": [
+      [0, 0],
+      [2, 0],
+      [1, 1]
+     ],
+     "4": [
+      [2, 1]
+     ],
+     "5": [
+      [0, 0],
+      [1, 1],
+      [2, 2]
+     ],
+     "6": [
+      [2, 0],
+      [1, 1],
+      [2, 2]
+     ],
+     "7": [
+      [2, 0],
+      [1, 1]
+     ],
+     "8": [
+      [2, 1]
+     ],
+     "9": [
+      [1, 1]
+     ],
+     "10": [
+      [2, 0],
+      [3, 1],
+      [2, 2]
+     ],
+     "11": [
+      [2, 0],
+      [2, 2],
+      [3, 2]
+     ],
+     "12": [
+      [2, 0],
+      [2, 1]
+     ]
+    },
+    "villagersOutside": 5,
+    "guards": {
+     "5": [
+      [3, 1]
+     ],
+     "6": [
+      [0, 0]
+     ],
+     "7": [
+      [0, 0]
+     ],
+     "10": [
+      [3, 3]
+     ],
+     "11": [
+      [3, 1]
+     ]
+    },
+    "group": {
+     "3": [
+      [2, 2],
+      [3, 3],
+      [0, 2]
+     ]
+    },
+    "text": "the group = heroes, captain, mine mistress and one guard, on place 3; one thug card for each hero in the display"
+   },
+   "special": [
+    "no exploration, no villain phase, no treasure for monsters",
+    "start of every hero phase: one villager on place 9",
+    "the group moves one place in a hero phase, and only for a move action; not with 5 or more villagers and monsters on its place",
+    "monsters count as next to the heroes, blows from afar reach them too",
+    "powers can heal the captain and the mine mistress",
+    "action: turn over a villager on our place. With a trident: the top monster card joins the display, the mine mistress loses 1, the token goes back face down; without: the token goes to the pile",
+    "after each hero phase the captain turns over one (a trident costs him 1), then each guard in the group (a trident removes the guard)",
+    "end of the round: each monster in the display does 1 damage, shared out among captain, mine mistress and guards of the group (a guard hit is gone); villagers and guards move one place toward the group, those on place 9 stay; an adventure card",
+    "when the group reaches place 9: every villager there becomes a thug card, the adventure deck is out of the game"
+   ],
+   "win": "the mine mistress is led off place 9 over the bridge",
+   "lose": [
+    "the captain or the mine mistress is killed",
+    "15 or more villagers and monsters on the place of the group at the end of a hero phase"
+   ],
+   "aftermath": {
+    "gold": "400 each"
+   },
+   "easier": [
+    "5 villagers fewer at the start"
+   ],
+   "harder": [
+    "7 or more villagers and monsters stop the group"
+   ],
+   "cannotPlay": "how many of the 30 villager tokens show a trident is in no source; the crowd cards as in 1",
+   "source": "book"
+  },
+  {
+   "no": 3,
+   "heroes": [2, 5],
+   "place": "village",
+   "decks": {
+    "monsters": "61-74, 37 set aside"
+   },
+   "setup": {
+    "text": "each hero on a dock of their choice (10, 11, 12); one thug card for each hero (at most 3) and the thug boss set aside; first ship by d20: 1-7 dock 10, 8-14 dock 11, 15-20 dock 12; the boss goes to one hero, a thug to each, and all strike at once"
+   },
+   "special": [
+    "no exploration, no treasure for monsters",
+    "end of round 1, 2, 3 and 4: one monster for each hero from the ship, d20 for the dock, cards shared out evenly; a second ship docks (d20) at the end of round 2; after round 1 a water spirit does not come from the ship onto the dock",
+    "end of round 5: the large water spirit on a dock by d20, its card to the hero who acts next; all small water spirits are gone at once",
+    "empty monster deck: the experience pile without water spirits becomes the new one",
+    "water spirits stay at the docks; with no hero on a dock in reach they destroy the dock and go to another"
+   ],
+   "win": "the large water spirit is beaten",
+   "lose": [
+    "a hero starts their turn at 0 hit points with no surge left",
+    "all three docks are destroyed"
+   ],
+   "aftermath": {
+    "gold": "400 each"
+   },
+   "easier": [
+    "one round less",
+    "more surges"
+   ],
+   "harder": [
+    "one round more",
+    "twice the monsters"
+   ],
+   "cannotPlay": "which monster kinds have the numbers 61 to 74, and how many of each",
+   "source": "book"
+  },
+  {
+   "no": 4,
+   "heroes": [2, 5],
+   "place": "sea caves",
+   "decks": {
+    "encounters": "96-123",
+    "monsters": "61-71, 75-88",
+    "fish folk": 3
+   },
+   "setup": {
+    "text": "heroes on the tower ruin; barred cave shuffled with 3 tiles after tile 8 (comes as tile 9 to 12)"
+   },
+   "special": [
+    "barred cave found: no monster cards; three fish-raiders on it, cards shared out from the active hero to the left"
+   ],
+   "win": "the three fish-raiders are beaten",
+   "lose": [
+    "a hero starts their turn at 0 hit points with no surge left"
+   ],
+   "aftermath": {
+    "gold": "400 each"
+   },
+   "easier": [
+    "barred cave after tile 5",
+    "without encounters 111-123"
+   ],
+   "harder": [
+    "3 fish-raiders in the monster deck",
+    "a champion for one of the three"
+   ],
+   "cannotPlay": "encounters and tiles",
+   "source": "book"
+  },
+  {
+   "no": 5,
+   "heroes": [2, 5],
+   "place": "sea caves",
+   "decks": {
+    "encounters": "96-123",
+    "monsters": "69-71, 75-88"
+   },
+   "setup": {
+    "text": "heroes on the deep cave; barred cave shuffled with 3 tiles after tile 8 (comes as tile 9 to 12); lair gate set aside"
+   },
+   "special": [
+    "barred cave found: it is replaced by the lair gate; the champion near the doors, acts like a villain in step 2 of every villain phase; two fish-raiders in front, one card to the active hero, one to the next"
+   ],
+   "win": "the champion is beaten",
+   "lose": [
+    "a hero starts their turn at 0 hit points with no surge left"
+   ],
+   "aftermath": {
+    "gold": "400 each"
+   },
+   "easier": [
+    "barred cave after tile 6",
+    "the champion acts as a monster",
+    "a fish-raider for the champion"
+   ],
+   "harder": [
+    "a blade master for the champion",
+    "more fish-raiders at the gate"
+   ],
+   "cannotPlay": "numbers of the champion; encounters and tiles",
+   "source": "book"
+  },
+  {
+   "no": 6,
+   "heroes": [2, 5],
+   "place": "sea caves and lair",
+   "decks": {
+    "encounters": "110-131",
+    "monsters": "none; fish folk 89-91 and 25-36"
+   },
+   "setup": {
+    "text": "heroes on the lair gate; first anteroom shuffled with 3 tiles after tile 8 (comes as tile 9 to 12); second anteroom set aside"
+   },
+   "special": [
+    "every monster mark brings a fish-raider",
+    "first anteroom found: the second is laid to it; the champion there, and one fish-raider for each hero"
+   ],
+   "win": "no monster on the map once the anteroom is found",
+   "lose": [
+    "a hero starts their turn at 0 hit points with no surge left"
+   ],
+   "aftermath": {
+    "gold": "400 each",
+    "town": "level only, no other town action"
+   },
+   "easier": [
+    "anteroom earlier",
+    "one or two raiders fewer there"
+   ],
+   "harder": [
+    "a blade master for the champion",
+    "more raiders there"
+   ],
+   "cannotPlay": "numbers of the champion; encounters and tiles",
+   "source": "book"
+  },
+  {
+   "no": 7,
+   "heroes": [2, 5],
+   "place": "sea caves and lair",
+   "decks": {
+    "encounters": "110-131",
+    "monsters": "none; fish folk 89-91 and 25-36"
+   },
+   "setup": {
+    "text": "heroes on the anteroom; barred cave shuffled with 3 tiles after tile 10 (comes as tile 11 to 14); unfinished barracks set aside"
+   },
+   "special": [
+    "every monster mark brings a fish-raider",
+    "barred cave found: it is replaced by the barracks; a blade master there, acts like a villain in step 2 of every villain phase; two fish-raiders, one card to the active hero, one to the next"
+   ],
+   "win": "the blade master is beaten",
+   "lose": [
+    "a hero starts their turn at 0 hit points with no surge left"
+   ],
+   "aftermath": {
+    "gold": "500 each",
+    "town": "level only, no other town action"
+   },
+   "easier": [
+    "barred cave after tile 8",
+    "the blade master acts as a monster",
+    "without the two raiders"
+   ],
+   "harder": [
+    "a champion for one raider",
+    "more raiders"
+   ],
+   "cannotPlay": "numbers of the blade master; encounters and tiles",
+   "source": "book"
+  },
+  {
+   "no": 8,
+   "heroes": [2, 5],
+   "place": "lair, with 4 sea cave tiles",
+   "decks": {
+    "encounters": "110-131",
+    "monsters": "none; fish folk 89-94, 25-36, 39"
+   },
+   "setup": {
+    "text": "heroes on the barracks; 4 random sea cave tiles are shuffled into the lair tiles; first anteroom shuffled with 3 tiles after tile 8 (comes as tile 9 to 12); throne room set aside"
+   },
+   "special": [
+    "every monster mark brings a fish-raider; every ambush mark the champion, if he is out a blade master, if all are out a raider",
+    "first anteroom found: it is replaced by the throne room; the tide-priestess there, acts in step 2 of every villain phase; both blade masters come there from wherever they are, one card to the active hero, one to the next",
+    "at 5 hit points or less she speaks (story only)"
+   ],
+   "win": "the tide-priestess is beaten",
+   "lose": [
+    "a hero starts their turn at 0 hit points with no surge left"
+   ],
+   "aftermath": {
+    "gold": "500 each",
+    "town": "level only, no other town action"
+   },
+   "easier": [
+    "raiders, or a champion and a raider, for the blade masters",
+    "only raiders on ambush marks"
+   ],
+   "harder": [
+    "a champion or more raiders in the throne room"
+   ],
+   "cannotPlay": "orders and attack of the priestess; numbers of blade master and champion; encounters and tiles",
+   "source": "book"
+  },
+  {
+   "no": 9,
+   "heroes": [2, 5],
+   "place": "village",
+   "decks": {
+    "adventure": "1-15 and 40",
+    "fish folk": "25-36, 89-95, 37"
+   },
+   "setup": {
+    "villagers": {
+     "2": [
+      [1, 0],
+      [2, 1]
+     ],
+     "3": [
+      [3, 0],
+      [3, 2]
+     ],
+     "5": [
+      [1, 0],
+      [3, 1],
+      [1, 3]
+     ],
+     "6": [
+      [0, 0],
+      [1, 1],
+      [0, 2]
+     ],
+     "7": [
+      [2, 0],
+      [0, 2]
+     ],
+     "8": [
+      [1, 0]
+     ],
+     "10": [
+      [2, 0],
+      [3, 1]
+     ],
+     "11": [
+      [3, 1],
+      [2, 2]
+     ],
+     "12": [
+      [1, 1],
+      [3, 1]
+     ]
+    },
+    "villagersOutside": 11,
+    "fish-raider": {
+     "1": [
+      [2, 1]
+     ],
+     "2": [
+      [1, 2]
+     ],
+     "3": [
+      [1, 0],
+      [1, 2]
+     ],
+     "4": [
+      [2, 0]
+     ],
+     "6": [
+      [2, 2]
+     ],
+     "10": [
+      [2, 2],
+      [3, 3]
+     ],
+     "12": [
+      [2, 0],
+      [3, 0]
+     ]
+    },
+    "fish-blade": {
+     "5": [
+      [2, 2]
+     ],
+     "6": [
+      [1, 3]
+     ]
+    },
+    "fish-champion": {
+     "11": [
+      [2, 0]
+     ]
+    },
+    "tide-priestess": {
+     "8": [
+      [2, 1]
+     ]
+    },
+    "text": "all monster cards in the display; heroes on place 9; card 40 shuffled with 3 cards after the 4th (comes as 5th to 8th)"
+   },
+   "special": [
+    "no exploration, no treasure for monsters, no villain phase until the king comes",
+    "end of the round: the monsters in the display strike in any order; on a place without a hero they kill villagers, otherwise heroes come first; killed villagers are out of the game",
+    "then an adventure card; no villagers left to place: that part is ignored; monsters come in this order: champion, blade master, priestess, raider",
+    "card 40, or no monster on the map: the adventure deck is out of the game, the tide-king and the large water spirit on a random place, their cards to the hero who acts next",
+    "at 5 hit points or less he speaks (story only)"
+   ],
+   "win": "the tide-king is beaten",
+   "lose": [
+    "a hero starts their turn at 0 hit points with no surge left",
+    "all 30 villagers are killed"
+   ],
+   "aftermath": null,
+   "easier": [
+    "adventure cards bring raiders only"
+   ],
+   "harder": [
+    "card 40 further down"
+   ],
+   "cannotPlay": "numbers of champion, blade master and priestess; the crowd cards as in 1",
+   "source": "book"
+  }
+ ],
+ "tiles": {
+  "printed": "23 single, 6 double (the village on the back)",
+  "named": [
+   "tower ruin",
+   "barred cave",
+   "deep cave",
+   "lair gate",
+   "first anteroom",
+   "second anteroom",
+   "unfinished barracks",
+   "throne room",
+   "grotto"
+  ],
+  "faces": "two anterooms and six unnamed tiles can be seen in a product photo; the other faces, and which are cave or lair: ?",
+  "source": "book"
+ }
+}

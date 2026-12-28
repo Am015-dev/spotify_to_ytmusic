@@ -1,7 +1,7 @@
 {
  "box": "x4",
  "printed": 48,
- "in_source": 0,
+ "in_source": 48,
  "source": "the publisher's free print-and-play file, 12 pages, version 1.0",
  "cards": [
   {
@@ -141,7 +141,10 @@
   "practised: after them",
   "experts: after them, and 2 yellow wires more at each table"
  ],
- "unknown": [
-  "where the dial stands after an explosion"
+ "unknown": [],
+ "rulings": [
+  "the dial stays on an end mark after an explosion: the sheet counts \"reached, or should have gone past\" and names no reset",
+  "the job is ticked off with 0 to 4 explosions only: the sheet has four ratings, no winning line",
+  "after each turn at my table every other table plays one turn: the sheet says all tables play at once"
  ]
 }

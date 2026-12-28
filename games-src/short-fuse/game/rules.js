@@ -97,6 +97,15 @@ const PAGES=[
   ['row',H('cut'),'Your own wire','It may come from either of your stands.'],
   ['row',H('turn'),'After your turn','You may move your own heart. No talking about it.'],
   ['row',H('gear'),'Gear','One random card. A couple uses its years together: 5 years is card 5, 12 years is cards 1 and 2. A zero or a double digit: the second card is your choice.']]},
+ {id:'x4',on:()=>xBook('x4'),title:'Extra: big crowd',blocks:[
+  ['line','Job 72, 12 to 30 people at 3 to 6 tables. Every table has its own 48 blue wires and one red. You sit at one, computers play the rest. After a turn at your table every other table plays one.'],
+  ['row',I('fuse'),'Shared dial','A wrong guess at any table moves it on 1. Four steps on or two steps back from the start is an end mark: one explosion. The dial stays there, and every step that would go past it is one more.'],
+  ['row',H('token',7),'Fuses','Twelve fuse cards lie at the tables. The table with fuse 7 cuts all four 7s: the fuse is safe, the dial goes back 1. A table that finishes its 7s before that moves the dial on 1. After it: nothing happens.'],
+  ['row',I('cards'),'Two-number cards','With more than 12 people. A cut pair of both numbers opens one. Once, at any time: dial 1 on or back.'],
+  ['row',H('tile','R','r'),'Red wire','One explosion. Nobody stops.'],
+  ['row',I('trophy'),'The end','All tables clear. 0 to 4 explosions: best. 5 to 10: good. 11 to 15: fair. 16 or more: poor. The job counts as done with 4 or less.'],
+  ['row',I('order'),'Levels','First time: fuses are dealt before the opening tokens. Practised: after them. Expert: after them, and two yellow wires more at each table.'],
+  ['line','Gear cards 6 and 9 are not used.']]},
  {id:'x5',on:()=>xBook('x5'),title:'Extra: upright kit',blocks:[
   ['line','The wires stand in rows on the table. A row is a stand. All cards and jobs stay the same.'],
   ['row',H('tile','E',''),'Two end wires','One sorts as 0, far left, one as 13, far right. They match only each other and go together.'],

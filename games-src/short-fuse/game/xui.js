@@ -1,8 +1,8 @@
 // ===================== xui.js: the add-on boxes on the page (switches, their jobs, their pieces) =====================
-// The extra jobs (67-71) are open in the job list until switched off on the boxes page; the end wires stay off until picked.
+// The extra jobs (67-72) are open in the job list until switched off on the boxes page; the end wires stay off until picked.
 const X_KEY='sf_boxes2';   // a new key: everybody starts with the extra jobs open once, whatever the old default stored
 const xAll=()=>Object.fromEntries(XBOX.filter(b=>b.jobs).map(b=>[b.id,1]));
-function xGet(){if(!UI.x)UI.x=lsGet(X_KEY,null)||Object.assign(xAll(),lsGet('sf_boxes',{}).x5?{x5:lsGet('sf_boxes',{}).x5}:{});return UI.x}
+function xGet(){if(!UI.x){UI.x=lsGet(X_KEY,null)||Object.assign(xAll(),lsGet('sf_boxes',{}).x5?{x5:lsGet('sf_boxes',{}).x5}:{});if(!lsGet('sf_x4',0)){lsSet('sf_x4',1);UI.x.x4=1;lsSet(X_KEY,UI.x)}}return UI.x}   // x4 came later: it is open once for old players too
 function xOn(id){return !!xGet()[id]}
 // a rules page is there while its box is on, or while the job on the table came from it (the upright kit: only as that job was dealt)
 function xBook(id){const g=UI.started&&G&&!G.over&&$('#start').hidden?G:null,b=XBOX.find(q=>q.id===id);return b.lv&&g?!!g.up:xOn(id)||!!g&&b.jobs.includes(g.mission)}
@@ -11,7 +11,7 @@ function jobStep(n,d){const l=jobList(),i=l.indexOf(n);return i<0?null:l[i+d]||n
 function xBoxes(){return XBOX.filter(b=>b.jobs&&xOn(b.id)).map(b=>[b.jobs[0],b.jobs[b.jobs.length-1],'Extra: '+b.nm])}
 function xTitle(){const on=XBOX.filter(b=>xOn(b.id)&&(!b.jobs||b.jobs.includes(UI.setup.job))).map(b=>b.lv?b.lv[xGet()[b.id]-1]:b.nm);return on.length?`<p class="xon">With ${on.length} extra${on.length===1?'':'s'}: ${esc(on.join(', '))}${xGet().x5>1&&!ewOK(UI.setup.job)?'. Not in this job: end wires':''}</p>`:`<p class="xon">${XBOX.some(b=>b.jobs&&xOn(b.id))?'This job uses the base box only.':'Base box only.'}</p>`}
 // the boxes are switched on the "Boxes and cards" page (boxpage.js); under More only the kit's level is left, while the kit is on
-function xSwitches(){const b=XBOX.find(q=>q.lv);return xOn(b.id)?`<div class="xsw">${xLevels(b)}</div>`:''}
+function xSwitches(){const b=XBOX.find(q=>q.lv);return (xOn(b.id)?`<div class="xsw">${xLevels(b)}</div>`:'')+crTables()}
 function xToggle(id,v){xGet()[id]=+v;lsSet(X_KEY,xGet());sfx('select');renderStart()}
 // ---------- the pencil sheets (68-70): they lie on the table; when a choice is asked, the boxes themselves glow and are tapped ----------
 const X_ONSHEET={tickBox:1,drawLink:1};
@@ -43,7 +43,7 @@ function xBunkerMap(V){const q=V.q,b=V.ms&&V.ms.bunker;if(!b||!q||q.who!==V.seat
 // ---------- 71: the hearts, and a couple's years together ----------
 function heartPic(){const u=typeof window!=='undefined'&&window.gxExp&&gxExp('token-heart');return u?`<img alt="" src="${u}" style="width:100%;height:100%;object-fit:contain">`:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.500 2 12 2 8a5.200 5.200 0 0 1 10-2 5.200 5.200 0 0 1 10 2c0 4-3 7.500-10 13z" fill="#e0315a" stroke="#1d1712" stroke-width="2"/></svg>'}
 function xHeart(V,st){const h=V.ms.hearts;return h&&h.at[st.owner]===st.i?`<i class="hrt" title="${st.mine?'Your heart: your partner may point here':'The heart: you may point here'}">${heartPic()}</i>`:''}
-function xYears(s){if(!hasRule(s.job,'hearts'))return '';const y=s.years||0;return `<div class="seg" role="group" aria-label="Years together"><span class="seglbl">Couple</span><button class="btn small" data-a="years" data-v="-1" aria-label="One year less"${y?'':' disabled'}>−</button><span class="xyr">${y?y+(y===1?' year':' years'):'No'}</span><button class="btn small" data-a="years" data-v="1" aria-label="One year more">+</button></div>`}
+function xYears(s){if(s.job===CR_JOB)return crLevels(s);if(!hasRule(s.job,'hearts'))return '';const y=s.years||0;return `<div class="seg" role="group" aria-label="Years together"><span class="seglbl">Couple</span><button class="btn small" data-a="years" data-v="-1" aria-label="One year less"${y?'':' disabled'}>−</button><span class="xyr">${y?y+(y===1?' year':' years'):'No'}</span><button class="btn small" data-a="years" data-v="1" aria-label="One year more">+</button></div>`}
 // ---------- the upright kit: one switch with three steps ----------
 function xLevels(b){const v=xGet()[b.id]||0;return `<div class="xrow xlv"><span><b>${esc(b.nm)}</b><small>${['The wires stand on the table, nothing else changes.','Two more wires, 0 and 13. A wrong number there is a plain miss.','Two more wires, 0 and 13. A wrong number there explodes.'][v-1]}</small></span><div class="seg" role="group" aria-label="${esc(b.nm)}">${b.lv.map((l,i)=>`<button class="btn small${v===i+1?' on':''}" data-a="xbox" data-x="${b.id}" data-v="${i+1}" aria-pressed="${v===i+1}">${esc(l)}</button>`).join('')}</div></div>`}
 const X_EWDOC={1:['probe','End wires','Two wires sort as 0 and 13: the very first or last of a stand. They match only each other. A wrong number there: no token, the owner just says so.'],

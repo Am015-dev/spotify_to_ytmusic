@@ -46,7 +46,8 @@ function lobbyPlayers(){if(isClient()&&NET.opt&&Array.isArray(NET.opt.pl))return
   return NET.peers.map(p=>{const by=p.isMe?NET.uid:(p.by||'');const i=NET.seatUid.indexOf(by);
     return {nm:cleanName(p.isMe?NET.myName:(p.presence&&p.presence.name))||'Player',by,host:p.isMe?isHost():!!(p.presence&&p.presence.role==='host'),me:!!p.isMe,seat:G&&by&&i>=0?i:-1}})}
 // who gets which seat for the job on the start screen: null + a reason when the job cannot take that many players
-function netPlan(s){const hum=NET.peers.slice(0,5).map(p=>({peer:p.peer,uid:p.isMe?NET.uid:(p.by||null),nm:cleanName(p.isMe?NET.myName:(p.presence&&p.presence.name))}));
+function netPlan(s){if(s.job===CR_JOB)return {err:'Big Crowd is not played online: the computers fill the other tables. Pick another job.'};
+  const hum=NET.peers.slice(0,5).map(p=>({peer:p.peer,uid:p.isMe?NET.uid:(p.by||null),nm:cleanName(p.isMe?NET.myName:(p.presence&&p.presence.name))}));
   if(!hum.some(h=>h.peer===NET.peer))hum.unshift({peer:NET.peer,uid:NET.uid,nm:cleanName(NET.myName)});
   const M=MISSIONS[s.job];const np=M.pl.find(x=>x>=Math.max(s.np,hum.length));
   if(!np)return {err:`Job ${s.job} takes ${M.pl[0]}-${M.pl[M.pl.length-1]} players and ${hum.length} are here. Pick another job.`};
