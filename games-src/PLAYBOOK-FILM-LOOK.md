@@ -94,6 +94,8 @@ Ideas (world, light, material, faces), title films, and great moments between tw
 - Beauty does not replace choices: count the real choices per minute first.
 - Not known: speed on the owner's phone and laptop. Test pages with a read-out: `games/test/` (`scripts/make-test-pages.py`).
 
+- Never "realistic" or "film quality" in a brief: name the technique, one at a time, same view before and after (`wiki/12-words.md`, the ladder).
+
 ## 9. Next steps, in this order
 1. Owner's numbers from `games/test/` -> budgets in `wiki/7`.
 2. Grey films with numbers: Nightrun (a wave, a boss), Overdrive (a race start, a bend, a wreck), Rumpus Cup (one knock), Redline (one overtaking). His notes, then the weight round.
