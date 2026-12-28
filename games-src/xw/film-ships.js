@@ -10,7 +10,7 @@
   const opt = X.opt || (() => true);
   const SIDE = [{ paint: 0x1648b4, glow: 0x3f8cff }, { paint: 0xb91a24, glow: 0xff3a30 }, { paint: 0x1a9a50, glow: 0x4dff9a }], C3 = h => new THREE.Color(h);
   // paint of a fleet: P main plates, Q second plates, S bare steel
-  const PAL = { compact: [0xb8a98a, 0x857a66, 0x67645f], armada: [0x68727f, 0x464e5a, 0x3f454f], outlaw: [0x85714d, 0x585246, 0x4d4a45], steel: [0xb4c0cc, 0x8492a0, 0x5e666f], pale: [0x8f969c, 0x4a525c, 0x41474f] };
+  const PAL = { compact: [0xa5876a, 0x6a625c, 0x5b554f], armada: [0x68727f, 0x464e5a, 0x3f454f], outlaw: [0x85714d, 0x585246, 0x4d4a45], steel: [0xb4c0cc, 0x8492a0, 0x5e666f], pale: [0x8f969c, 0x4a525c, 0x41474f] };
 
   // ---------- the cutter: flat areas -> plates with gaps, bent rims and a wear number at each corner ----------
   let D = 1, A0 = .2, R = rng(1), buf;   // D 1 near, 0 far; A0 largest plate
@@ -149,7 +149,7 @@
       const k = Math.min(1, shut / (all || 1) / .3), dark = 1.12 * (1 - .97 * k * (1.6 - .6 * k)); col[j] *= dark; col[j + 1] *= dark; col[j + 2] *= dark; } }
   // light of a ship in one mesh: plumes, halos, lamps
   function fxGeo(K, k0) { const p = [], off = [], uv = [], k = []; const v = (a, o, u, kk) => { p.push(...a.map(q => q * k0)); off.push(...o.map(q => q * k0)); uv.push(...u); k.push(...kk); }, card = (a, s, kind, ph) => { for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) v(a, [x * s, y * s, 0], [x, y], [kind, ph]); };
-    K.eng_.forEach((e, i) => { const a = [e.p[0] - e.r * .5, e.p[1], e.p[2]]; for (const [r, l, kind] of [[e.r * .86, e.r * 5.2, 0], [e.r * .5, e.r * 2.7, 1]]) for (let j = 0; j < 10; j++) { const A = j / 10 * PI * 2, B = (j + 1) / 10 * PI * 2, q = (t, s) => [s ? -l : 0, Math.cos(t) * r * (s ? .12 : 1), Math.sin(t) * r * (s ? .12 : 1)]; for (const [t, s] of [[A, 0], [B, 0], [B, 1], [A, 0], [B, 1], [A, 1]]) v(a, q(t, s), [0, s], [kind, i * 1.7]); } card([a[0] - e.r * .5, a[1], a[2]], e.r * 2.6, 2, i * 1.7); const q = e.r * 6.5; for (const [x, y] of [[-1, -1], [1, 1], [1, -1], [-1, -1], [-1, 1], [1, 1]]) v([a[0] - q * .75 + x * q, -1.15 / k0, a[2] + y * q], [0, 0, 0], [x, y], [4, 0]); });
+    K.eng_.forEach((e, i) => { const a = [e.p[0] - e.r * .5, e.p[1], e.p[2]]; for (const [r, l, kind] of [[e.r * .86, e.r * 5.2, 0], [e.r * .5, e.r * 2.7, 1]]) for (let j = 0; j < 10; j++) { const A = j / 10 * PI * 2, B = (j + 1) / 10 * PI * 2, q = (t, s) => [s ? -l : 0, Math.cos(t) * r * (s ? .12 : 1), Math.sin(t) * r * (s ? .12 : 1)]; for (const [t, s] of [[A, 0], [B, 0], [B, 1], [A, 0], [B, 1], [A, 1]]) v(a, q(t, s), [0, s], [kind, i * 1.7]); } card([a[0] - e.r * .5, a[1], a[2]], e.r * 1.9, 2, i * 1.7); const q = e.r * 4.6; for (const [x, y] of [[-1, -1], [1, 1], [1, -1], [-1, -1], [-1, 1], [1, 1]]) v([a[0] - q * .75 + x * q, -1.15 / k0, a[2] + y * q], [0, 0, 0], [x, y], [4, 0]); });
     for (const f of K.fx) if (f.k === 'lamp') card(f.p, .1, 3, (f.ph || 0) * 2); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('off', new THREE.Float32BufferAttribute(off, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('kind', new THREE.Float32BufferAttribute(k, 2)); g.computeBoundingSphere(); g.boundingSphere.radius += 2; return g; }
 
   // ---------- the material ----------
@@ -168,6 +168,7 @@
         // paint: sun-bleached and stained in big patches, soot drawn backwards by the drives
         diffuseColor.rgb*=mix(1.,.28+1.15*a1,.85);diffuseColor.rgb*=1.-.42*smoothstep(.52,.8,dr)*(1.-.6*vM.w);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.085,.05,.032),smoothstep(.55,.8,a1*.55+a2*.5)*.75*(1.-.55*vM.w));
+        {float big=h3(floor(vec3(q.x*uForm*1.9,0.,q.z*uForm*2.6)+.5));diffuseColor.rgb*=mix(1.,.42+1.05*big,.8*(1.-.5*vM.w));}
         // chips: rims first, then bare spots; primer shows round the steel
         float a4=n3(q*vec3(5.,58.,58.)),a5=n3(q*52.),ch=vM.z*.26+a2*.22+a3*.12+a5*.34+a4*.2-.04*vM.w;float bare=smoothstep(.735,.79,ch)*paint;float prim=smoothstep(.66,.735,ch)*paint*(1.-bare);
         diffuseColor.rgb*=1.-.5*prim;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.24,.25,.265),bare*.9);fChip=bare;
@@ -186,11 +187,14 @@
         if(vE.w>1.5){totalEmissiveRadiance+=vec3(.012,.03,.036);}
         // cold light from the nebula on every edge that turns away from the eye, in the side's colour: lifts the hull out of the orange cloud
         {float e1=1.-abs(dot(normal,normalize(vViewPosition)));totalEmissiveRadiance+=mix(uGlow,vec3(.75,.88,1.),.3)*uRim*(smoothstep(.12,.75,e1)+.35*smoothstep(.55,.95,vM.z)*step(vE.w,.5))*(1.-fBurn);}
+        #if NUM_DIR_LIGHTS > 0
+        if(vE.w<.5){float sl=dot(normal,directionalLights[0].direction);totalEmissiveRadiance+=vec3(1.,.70,.40)*pow(max(0.,sl),4.)*.42*(1.-fBurn)*(.4+.6*diffuseColor.g);float nt=smoothstep(-.25,.55,sl);diffuseColor.rgb*=.22+.78*nt;}
+        #endif
         totalEmissiveRadiance+=mix(uDanger,vec3(1.),smoothstep(.5,1.1,fEmb)*.6)*fEmb*uHot;`); };
     m.customProgramCacheKey = () => 'xwf-ship'; return m; }
   function lightMat(side, u) { return new THREE.ShaderMaterial({ uniforms: { uGlow: u.uGlow, uPow: u.uPow, t: V3.tU || TIME }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
     vertexShader: 'attribute vec3 off;attribute vec2 kind;uniform float uPow;varying vec2 vU,vK;void main(){vU=uv;vK=kind;float s=length(modelMatrix[1].xyz);vec4 v;if(kind.x<1.5||kind.x>3.5)v=modelViewMatrix*vec4(position+off*vec3(.35+.65*uPow,1.,1.),1.);else{v=modelViewMatrix*vec4(position,1.);v.xy+=off.xy*s;v.z+=.12*s;}gl_Position=projectionMatrix*v;}',
-    fragmentShader: 'uniform vec3 uGlow;uniform float uPow,t;varying vec2 vU,vK;void main(){vec3 c;if(vK.x>3.5){float d=length(vU);c=uGlow*exp(-d*d*4.)*max(0.,1.-d)*.42*min(uPow,1.6);}else if(vK.x<.5)c=uGlow*pow(1.-vU.y,1.7)*1.1;else if(vK.x<1.5)c=mix(uGlow,vec3(1.),.75)*pow(1.-vU.y,1.4)*1.3;else{float d=length(vU),a=pow(max(0.,1.-d),2.4);c=vK.x<2.5?uGlow*a*.55:vec3(1.,.96,.88)*a*(.45+.55*step(.6,sin(t*2.+vK.y)));}if(vK.x<2.5)c*=min(uPow,1.6);gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}' }); }
+    fragmentShader: 'uniform vec3 uGlow;uniform float uPow,t;varying vec2 vU,vK;void main(){vec3 c;if(vK.x>3.5){float d=length(vU);c=uGlow*exp(-d*d*4.)*max(0.,1.-d)*.34*min(uPow,1.6);}else if(vK.x<.5)c=uGlow*pow(1.-vU.y,1.7)*1.1;else if(vK.x<1.5)c=mix(uGlow,vec3(1.),.75)*pow(1.-vU.y,1.4)*1.3;else{float d=length(vU),a=pow(max(0.,1.-d),2.4);c=vK.x<2.5?uGlow*a*.55:vec3(1.,.96,.88)*a*(.45+.55*step(.6,sin(t*2.+vK.y)));}if(vK.x<2.5)c*=min(uPow,1.6);gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}' }); }
 
   // ---------- geometry of a class: built once, near inside 3,000..5,000 triangles, far under 1,200, as long and wide as today's model ----------
   const KEEP = {};
@@ -213,11 +217,13 @@
     const spot = (n, name) => { const b = S.near.userData.parts[n], a = new THREE.Object3D(); a.name = name; a.userData.part = +n; if (b) b.getCenter(a.position).multiplyScalar(S.k0); g.add(a); return a; };
     g.hull = spot(0, 'hull'); g.wings = [1, 2].filter(n => S.near.userData.parts[n]).map(n => spot(n, 'wing')); g.cockpit = spot(3, 'cockpit'); g.engines = S.eng.map((e, i) => { const a = spot(21 + i, 'engine'); a.position.set(...e.p).multiplyScalar(S.k0); a.userData.r = e.r * S.k0; return a; }); g.guns = Object.keys(S.near.userData.parts).filter(n => n > 40).map(n => { const a = spot(n, 'gun'), b = S.near.userData.parts[n]; a.userData.muzzle = new THREE.Vector3(b.max.x * S.k0, a.position.y, a.position.z); return a; });
     let k = 1; g.power = v => { if (v != null) k = v; u.uPow.value = k * [1, .85, .5][state]; return k; };
-    g.damage = n => { if (n == null) return state; state = Math.max(0, Math.min(2, n | 0)); const on = [0, 1, 3][state]; u.uHit.value.forEach((v, i) => i < on ? v.copy(S.spots[i]) : v.set(0, 0, 0, -1)); u.uHot.value = [0, 1.6, 2.6][state]; g.power(); return state; };
+    g.damage = n => { if (n == null) return state; state = Math.max(0, Math.min(2, n | 0)); const on = [0, 1, 3][state]; u.uHit.value.forEach((v, i) => i < on ? v.copy(S.spots[i]) : v.set(0, 0, 0, -1)); u.uHot.value = [0, .7, 1.1][state]; g.power(); return state; };
     g.split = () => { if (parts) return parts; parts = [g.hull, ...g.wings, g.cockpit, ...g.engines, ...g.guns]; const src = S.near, id = src.userData.part; for (const a of parts) { const ix = []; for (let i = 0; i < id.length; i++) if (id[i] === a.userData.part) ix.push(i); if (!ix.length) continue; const q = new THREE.BufferGeometry(); for (const n in src.attributes) q.setAttribute(n, src.attributes[n]); q.setIndex(ix); const m = mk(q); m.position.copy(a.position).negate(); a.add(m); } lod.visible = glow.visible = false; return parts; };
     g.dispose = () => { mat.dispose(); glow.material.dispose(); };
     // today's loop drives engines through userData.eng (scale of the plume = its length)
     g.userData.eng = [{ ph: Math.random() * 6, pl: { scale: { set: x => g.power(x) } }, s: { material: {} }, s2: { material: {} } }]; g.userData.lamps = []; g.damage(0); return g; };
+  // the great ships and mission pieces keep their own model: here their flat paint becomes worn steel under the plate maps, the side stays on a part of it. One new material for each old one, shared
+  const WORN = new Map(); X.wear = g => { const H = hullMaps(); g.traverse(o => { if (!o.isMesh || Array.isArray(o.material) || !o.material.isMeshStandardMaterial || o.material.transparent || o.material.emissiveIntensity * (o.material.emissive ? o.material.emissive.getHex() : 0)) return; let m = WORN.get(o.material); if (!m) { m = o.material.clone(); const c = {}; m.color.getHSL(c); if (c.s > .3) m.color.lerp(C3(0x4c535c), c.l > .5 ? .8 : .45).multiplyScalar(.8); else m.color.multiplyScalar(.5); if (!m.map) m.map = H.col; if (!m.normalMap) m.normalMap = H.nor; m.roughnessMap = H.rough; m.roughness = .95; m.metalness = .35; m.envMapIntensity = .4; if (m.clearcoat) m.clearcoat = 0; WORN.set(o.material, m); } o.material = m; }); };
   X.ready = id => !!shape(id);
   // the lit edge of a base (b = width of the base in units): lies on the base's own rim, never outside of it
   X.baseEdge = (b, side) => { const q = (s, r) => { const p = [], h = b / 2 - s; for (const [x, y, a] of [[1, -1, -PI / 2], [1, 1, 0], [-1, 1, PI / 2], [-1, -1, PI]]) for (let i = 0; i <= 4; i++) p.push(new THREE.Vector2(x * (h - r) + Math.cos(a + i * PI / 8) * r, y * (h - r) + Math.sin(a + i * PI / 8) * r)); return p; }, sh = new THREE.Shape(q(0, .45)); sh.holes.push(new THREE.Path(q(.24, .3))); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: C3(SIDE[side || 0].glow).multiplyScalar(.9) })); m.rotation.x = -PI / 2; m.position.y = .535; m.name = 'edge'; if (opt('ao')) m.add(contact(b)); return m; };

@@ -58,12 +58,12 @@ def cake(rim, top, brown, R, H, waffle=False):
     """pancake dough: pale soft waist with pores, both faces browned by the pan: mottled, a pale lace near the edge, dark freckles"""
     g = G('cake'); sep = g.X('ShaderNodeSeparateXYZ', {0: g.tc.outputs['Object']}); nd = sep.node; x, y, z = nd.outputs; r = g.math('DIVIDE', g.math('SQRT', g.math('ADD', g.math('MULTIPLY', x, x), g.math('MULTIPLY', z, z))), R); up = g.math('DIVIDE', g.math('ABSOLUTE', y), H / 2)
     c, t, b = lin(rim), lin(top), lin(brown); n = g.noise(k=3.2, d=6, rough=.62); m = g.noise(k=11, d=6, rough=.7); po = g.ramp(g.X('ShaderNodeTexVoronoi', {'Vector': g.tc.outputs['Object'], 'Scale': 17.}), .06, .22); rr = g.math('ADD', r, g.math('MULTIPLY', g.math('SUBTRACT', n, .5), .22))
-    waist = g.mix(g.ramp(m, .35, .7), tuple(M.np_min(c * 1.05 + .02)), tuple(c * (.90, .84, .76))); waist = g.mix(g.math('MULTIPLY', g.math('SUBTRACT', 1., po), .35), waist, tuple(c * .5))
+    waist = g.mix(g.ramp(m, .35, .7), tuple(M.np_min(c * 1.05 + .02)), tuple(c * (.90, .84, .76))); waist = g.mix(g.math('MULTIPLY', g.math('SUBTRACT', 1., po), .6), waist, tuple(c * .42))
     if waffle: face = g.mix(g.ramp(m, .3, .7), tuple(t), tuple(b)); f = g.ramp(g.noise(k=2.5), .3, .7, .35, .85); col = g.mix(f, waist, face)
     else:
-        face = g.mix(g.ramp(n, .40, .58), tuple(M.np_min(t * 1.1)), tuple(b)); face = g.mix(g.ramp(m, .60, .68, 0, .6), face, tuple(b * .45)); face = g.mix(g.math('MULTIPLY', g.ramp(rr, .74, .86), g.ramp(m, .40, .52)), face, tuple(M.np_min((c + t) * .5)))
+        face = g.mix(g.ramp(n, .42, .56), tuple(M.np_min(t * 1.15)), tuple(b)); face = g.mix(g.ramp(m, .56, .64, 0, .8), face, tuple(b * .40)); face = g.mix(g.math('MULTIPLY', g.ramp(rr, .70, .80), g.ramp(m, .36, .50)), face, tuple(M.np_min((c + (.80, .55, .25)) * .5)))
         col = g.mix(g.math('MULTIPLY', g.ramp(up, .66, .90), g.ramp(rr, 1.02, .90)), waist, face)
-    col = g.mix(g.ramp(g.ao(.12), .1, .8, .45, 0), col, tuple(b * .25)); h = g.math('ADD', g.math('MULTIPLY', m, .7), g.math('MULTIPLY', po, .35)); return g.done(g.bsdf(col, .60, 0., g.bump(h, .38, .03), Subsurface_Weight=.30, Subsurface_Radius=tuple(M.np_min(c + .15)), Subsurface_Scale=.10, Sheen_Weight=.1))
+    col = g.mix(g.ramp(g.ao(.12), .1, .8, .45, 0), col, tuple(b * .25)); h = g.math('ADD', g.math('MULTIPLY', m, .7), g.math('MULTIPLY', po, .6)); return g.done(g.bsdf(col, .64, 0., g.bump(h, .55, .035), Subsurface_Weight=.30, Subsurface_Radius=tuple(M.np_min(c + .15)), Subsurface_Scale=.10, Sheen_Weight=.1))
 @memo
 def berry(col='#28306e', bloom='#8d9cd0'):
     g = G('berry'); n = g.noise(k=3.5, d=5); return g.done(g.bsdf(g.mix(g.ramp(n, .35, .7, .08, .62), tuple(lin(col)), tuple(lin(bloom))), g.ramp(n, .3, .7, .25, .55), 0., g.bump(n, .1, .02), Subsurface_Weight=.15, Subsurface_Scale=.05))
@@ -72,18 +72,18 @@ def steel():
     g = G('steel'); s = g.noise((3, 60, 60), 2, 3); return g.done(g.bsdf((.62, .60, .57), g.ramp(s, .3, .7, .14, .26), 1., g.bump(s, .04, .004)))
 
 # ---- things ----
-def slice_(x, z, yaw, num, seed, w=1.34, d=1.30, h=.27, parent=None):
+def slice_(x, z, yaw, num, seed, w=1.32, d=1.34, h=.27, parent=None):
     """toast: bread outline, open crumb, golden to burnt, the number burnt in on the side near the lens and always upright"""
-    R = np.random.RandomState(seed); n, m = 260, 96; a = np.arange(n) / n * TAU; c, s = np.cos(a), np.sin(a); e = (np.abs(c) ** 4.6 + np.abs(s) ** 4.6) ** (-1 / 4.6); u, v = c * e, s * e
-    u = u * (1 + .055 * sm(-v, .15, .7) - .045 * np.exp(-((v + .02) / .28) ** 2)); v = v * (1 + .05 * np.cos(u * 1.5) * (v < 0)); o = 1 + .018 * noise(np.c_[c * 2, s * 2, 0 * c + seed]) ; ou, ov = u * o * w / 2, v * o * d / 2
+    R = np.random.RandomState(seed); n, m = 260, 96; a = np.arange(n) / n * TAU; c, s = np.cos(a), np.sin(a); kind = seed % 4; ex = (4.4, 5.4, 3.7, 4.8)[kind]; e = (np.abs(c) ** ex + np.abs(s) ** ex) ** (-1 / ex); u, v = c * e, s * e
+    u = u * (1 + (.055, .02, .075, .04)[kind] * sm(-v, .15, .7) - (.045, .015, .06, .07)[kind] * np.exp(-((v + .02) / .28) ** 2)); v = v * (1 + .05 * np.cos(u * 1.5) * (v < 0)); o = 1 + .030 * noise(np.c_[c * 2, s * 2, 0 * c + seed]) ; ou, ov = u * o * w / 2, v * o * d / 2
     t = np.r_[np.linspace(0, .93, 78), np.linspace(.945, 1, 6), np.ones(8), np.linspace(.985, .9, 4)]; y = np.r_[np.full(78, h), h - .045 * (np.linspace(.15, 1, 6)) ** 2, np.linspace(h - .07, .05, 8), np.linspace(.03, 0, 4)]
     U, V = (t[:, None] * ou).ravel(), (t[:, None] * ov).ravel(); T = np.repeat(t, n); Y = np.repeat(y, n); top = (np.arange(m * n) < 84 * n); side = ~top; bulge = np.repeat(np.r_[np.zeros(84), .022 * np.sin(np.linspace(0, math.pi, 8)), np.zeros(4)], n); U *= 1 + bulge; V *= 1 + bulge
     p = np.c_[U, V, 0 * U + seed * 3.1]; big, mid = fbm(p * 1.6, 4), fbm(p * 5, 5); cell = noise(p * 13) + .7 * noise(p * 29); pore = sm(cell, .34, .72); Y = Y + top * (.012 * mid - .028 * pore * sm(1 - T, .02, .12) + .02 * big)
     q = math.cos(yaw), math.sin(yaw); wx, wz = U * q[0] + V * q[1], -U * q[1] + V * q[0]   # as it lies on the table
-    brown = np.clip(.42 + .75 * big + .30 * mid + .62 * sm(T, .74, .99) - .28 * R.rand(), 0, 1.25); C = [lin(k) for k in ('#f6d28c', '#e2a044', '#a8581a', '#38170a')]; col = C[0] + (C[1] - C[0]) * sm(brown, .0, .40)[:, None]; col = col + (C[2] - col) * sm(brown, .42, .86)[:, None]; col = col + (C[3] - col) * (.85 * sm(brown, .86, 1.2))[:, None]
-    col = np.where(top[:, None], col, (lin('#a8642a') * (1 - sm(mid, -.2, .5))[:, None] + lin('#6d3712') * sm(mid, -.2, .5)[:, None])); col = col * (1 - .28 * pore * top)[:, None]
+    brown = np.clip((.30, .52, .40, .20)[(seed * 7) % 4] + 1.05 * big + .30 * mid + .30 * (R.rand() - .5) * (U + V * R.choice((-1, 1))) + .62 * sm(T, .74, .99) - .28 * R.rand(), 0, 1.25); C = [lin(k) for k in ('#f6d28c', '#e2a044', '#a8581a', '#38170a')]; col = C[0] + (C[1] - C[0]) * sm(brown, .0, .40)[:, None]; col = col + (C[2] - col) * sm(brown, .42, .86)[:, None]; col = col + (C[3] - col) * (.85 * sm(brown, .86, 1.2))[:, None]
+    col = np.where(top[:, None], col, (lin('#96561f') * (1 - sm(mid, -.2, .5))[:, None] + lin('#55290d') * sm(mid, -.2, .5)[:, None])); col = col * (1 - .28 * pore * top)[:, None]
     if num:
-        S = .74; k = pick(stamp(str(num), size=170 if num > 9 else 200), (wx + S / 2) / S, (wz - .30 + S / 2) / S) * top * ((np.abs(wx) < S / 2) & (np.abs(wz - .30) < S / 2)); k = np.clip(k * 1.15 - .12 * sm(mid, .1, .5), 0, 1); col = col + (lin('#2a1006') - col) * (k * .96)[:, None]; Y = Y - .014 * k
+        S, Q, N0 = .80, 1.0, .41; k = pick(stamp(str(num), size=170 if num > 9 else 200, blur=1.5), (wx + S / 2) / S, (wz - N0 + Q / 2) / Q) * top * ((np.abs(wx) < S / 2) & (np.abs(wz - N0) < Q / 2)); k = np.clip(k * 1.15 - .12 * sm(mid, .1, .5), 0, 1); col = col + (lin('#1c0903') - col) * (k * .98)[:, None]; Y = Y - .014 * k
     ob = skin('toast', np.c_[wx + x, Y, wz + z], polar(n, m), bread(), col, parent); return ob
 def cloth(x0, x1, z0, z1, calm, seed=3, n=620, m=560):
     """linen laid by hand: pressed creases, wrinkles that die out where things stand (calm: x, z, rx, rz)"""
@@ -100,7 +100,7 @@ def puddle(k, x, y, z, r, h, mat, seed=0, sx=1, lobes=.2):   # a drop that has r
 def strawberry(k, x, y, z, s, r=(0, 0, 0), leaf=True):
     A = kit.mat4((x, y, z), r, (s, s, s)); v, f = kit._ico(4); v = v.copy(); yy = v[:, 1]; w = 1 - .42 * sm(-yy, -.2, 1.); v = v * np.c_[w, np.full(len(v), 1.18), w] * (1 + .03 * noise(v * 2 + x))[:, None]; pits = [];
     for i in range(70): h = 1 - 2 * (i + .5) / 70; a = i * 2.39996; q = math.sqrt(1 - h * h); pits.append((q * math.cos(a), h, q * math.sin(a)))
-    P = np.array(pits); d = np.sqrt(((kit._ico(4)[0][:, None] - P[None]) ** 2).sum(2)).min(1); v *= (1 - .045 * np.exp(-(d / .05) ** 2))[:, None]; k.raw(v, f, sauce('#c40f18', .12), A)
+    P = np.array(pits); d = np.sqrt(((kit._ico(4)[0][:, None] - P[None]) ** 2).sum(2)).min(1); v *= (1 - .045 * np.exp(-(d / .05) ** 2))[:, None]; k.raw(v, f, soft('#c8141a', .22, .30, .35, .12, 6), A)
     for h in P:
         if h[1] > .9: continue
         w = 1 - .42 * float(sm(np.array(-h[1]), -.2, 1.)); sv, sf = kit._ico(1); k.raw(sv * (.022, .042, .022) + h * (w, 1.18, w) * .972, sf, soft('#e6bb55', .1, .4), A)
