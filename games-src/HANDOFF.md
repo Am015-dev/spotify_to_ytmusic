@@ -5,9 +5,9 @@
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
 ## 28 Dec 08:40 UTC (owner's order 06:42: "Yes missing printed parts")
-- Live, md5 checked 08:39: rampart-and-vine (box combinations), hollowbough (5 and 6 players, full hand on the phone), hoardbreakers (box E, switch `fern`, off by default). short-fuse with the big crowd job: pushed 08:38, page still updating.
+- Live, md5 checked 08:39: rampart-and-vine (box combinations), hollowbough (5 and 6 players, full hand on the phone), hoardbreakers (box E, switch `fern`, off by default). short-fuse with the big crowd job (balanced crews).
 - Stopped, not enough found: hoardbreakers box G, 87 of 150 cards (`hoardbreakers/proof/box-g/REPORT.md`); needs photos.
-- Open: hoardbreakers box E: no win tapped to the end yet; landscape phone cuts two camp heroes; one button at 375x553. short-fuse crowd job with 4 and 6 tables: win rates still being counted (`short-fuse/proof/crowd/REPORT.md`).
+- Open: hoardbreakers box E: no win tapped to the end yet; landscape phone cuts two camp heroes; one button at 375x553.
 
 ## 28 Dec 02:55 UTC (replaces 27 Dec 15:20)
 - Live and checked (md5 of page = `games/<slug>/index.html`): all board games on the shelf; the staged first games that the audit of 27 Dec (`REVIEWS/first-games-27dec/REPORT.md`) asked for are in; new: fireside-rings (01:54), whisperwood (02:47). Films "Watch how to play" on wildhaven and gloamwar (`shell/gx-film.js`).
