@@ -31,9 +31,9 @@ const PAGE = () => {
         const btn = e.matches('button,a[href],select,input,[role=button]'), c = getComputedStyle(e);
         const own = [...e.childNodes].filter(n => n.nodeType === 3 && n.data.trim() && parseFloat(c.fontSize) > 3);
         if (own.length) {
-          let r = null; const L = []; for (const n of own) { const g = document.createRange(); g.selectNodeContents(n); for (const q of g.getClientRects()) if (q.width > 1) L.push([q.left, q.top, q.right, q.bottom]), r = r ? [Math.min(r[0], q.left), Math.min(r[1], q.top), Math.max(r[2], q.right), Math.max(r[3], q.bottom)] : [q.left, q.top, q.right, q.bottom]; }
-          if (r) { const lh = parseFloat(c.lineHeight) || 0, pad = Math.max(0, (r[3] - r[1] - Math.max(lh, parseFloat(c.fontSize))) / 2); if (own.length === 1 && pad < 12 && r[3] - r[1] < parseFloat(c.fontSize) * 1.6) { r[1] += Math.min(pad, 4); r[3] -= Math.min(pad, 4); }   // the letters, not the air above and below them
-            const k = clip(e, r); if (big(k.q)) { items.push({ e, k: 'text', r: k.q, L: L.length > 1 ? L.map(l => cut(l, k.q)) : null });
+          let r = null; const L = [], fs = parseFloat(c.fontSize); for (const n of own) { const g = document.createRange(); g.selectNodeContents(n); for (const g0 of g.getClientRects()) if (g0.width > 1) { const air = Math.max(0, (g0.height - fs * 1.2) / 2), q = [g0.left, g0.top + air, g0.right, g0.bottom - air];   // the letters, not the air above and below them
+            L.push(q); r = r ? [Math.min(r[0], q[0]), Math.min(r[1], q[1]), Math.max(r[2], q[2]), Math.max(r[3], q[3])] : q; } }
+          if (r) { const k = clip(e, r); if (big(k.q)) { items.push({ e, k: 'text', r: k.q, L: L.length > 1 ? L.map(l => cut(l, k.q)) : null });
               if (k.hard || k.hard === null && (r[0] < -2 || r[1] < -2 || r[2] > W + 2 || r[3] > H + 2)) { const s = k.hard; if (!s || !(c.webkitLineClamp > 0 && 0)) cuts.push({ e, by: s ? nm(s) : 'the screen edge' }); } } }
         }
         if (own.length && !btn) for (let p = e.parentElement, i = 0; p && i < 4; p = p.parentElement, i++) {   // words that run out of the side of the visible box they stand in (words made by css count too)
@@ -95,11 +95,11 @@ async function run(b, base, slug, cfg, own, scene, size) {
     if (!own.boot && !(cfg.start) ) await p.evaluate(() => { const b = [...document.querySelectorAll('button')].find(b => /^(play|start|new game)/i.test(b.innerText.trim()) && b.checkVisibility()); if (b) b.click(); });
     if (cfg.after) await p.evaluate(cfg.after).catch(() => { });
     const sel = [cfg.lit, cfg.go, cfg.pop && cfg.pop.split(',').map(x => x + ' button').join(','), '[data-law=lit],[data-law=go]'].filter(Boolean).join(','), skip = cfg.skip || '^(menu|hint|undo|rules|help|back|log|show again|skip)';
-    await p.evaluate(n => OVLseed(n), +arg('seed', 1) * 7919); const end = Date.now() + (scene.ms || 42000), N = scene.steps || STEPS; const had = {};
+    await p.evaluate(n => OVLseed(n), +arg('seed', 1) * 7919); const end = Date.now() + (scene.ms || 42000), N = scene.steps || STEPS; const had = {}; let idle = 0;
     for (let i = 0; i < N && Date.now() < end; i++) {
-      await wait(scene.gap || 250); const at = scene.at ? await p.evaluate(scene.at) : 'step ' + i; if (at === 'end!') break;
+      await wait(scene.gap || 250); const at = scene.at ? await p.evaluate(scene.at) : 'step ' + done; if (at === 'end!') break;
       if (at && (had[at] = (had[at] || 0) + 1) <= (scene.each || 2)) await look(at);
-      const r = scene.act ? await p.evaluate(scene.act) : await p.evaluate(([s, k]) => OVLact(s, k), [sel, skip]); if (r) done++; else i -= .7;   // the rival is at work: wait
+      const r = scene.act ? await p.evaluate(scene.act) : await p.evaluate(([s, k]) => OVLact(s, k), [sel, skip]); if (r) { done++; idle = 0; } else { i -= .7; if (!own.boot && !cfg.go && ++idle > 3 && await p.evaluate(k => OVLact('button,[role=button]', k), skip)) done++; }   // the rival is at work: wait
     }
     if (scene.panels) for (const [n, open, close] of scene.panels) { await p.evaluate(open); await wait(450); await look('panel ' + n); await p.evaluate(close); await wait(250); }
   } catch (e) { errs.push('check: ' + e.message.split('\n')[0]); }

@@ -1,0 +1,70 @@
+# 19. Fixed references, so that no look job runs in a loop (owner's idea, 28 Dec 23:11)
+"Maybe you should provide some reference videos images so you don't end up in a loop?" Until then the workers on the street had stills of a taxi and a spaceship, and no picture of a person in a street.
+
+## The references for Nightrun on foot
+Pictures stay in your scratch folder, never in the repo (public; other people's work). Load each once, one after the other with pauses (Wikimedia answers 429 when asked quickly). Pexels and Pixabay refuse automatic access: leave them.
+| Name | What it fixes | Where |
+|---|---|---|
+| R1 TARGET STILL "Rainy night in San Francisco" (CC BY-SA 2.0) | composition and light: person from behind, a third from the left, wet pavement running into the depth, wall on one side, tram on the other; warm orange far, cold blue near, the person nearly a dark shape with one warm edge; mirror only in broken patches | commons.wikimedia.org, File:Rainy night in San Francisco (52768468996).jpg |
+| R2 MOVEMENT, taxi film | camera and speed: github.com/ezjones/cab-9-chase, docs/4-final.gif, the same seconds in grey in docs/2-grey-choreography.gif | step through the frames |
+| R3 DENSITY, space battle | how much flies about in a fight: github.com/ezjones/space-battle, docs/dogfight.gif | step through the frames |
+| R4 PEOPLE | the owner's own frames, games-src/anims/mainhattan-nightrun/sheets | in the repo |
+| R5 puddle at night: "DFC 0505 Neon-lit city street at night reflected in a rain puddle" (CC BY-SA 4.0) | the ground: mostly black, the mirror is torn, never a grey sheen | commons.wikimedia.org |
+
+## Real games of the same kind (owner, 28 Dec 23:15: "find similar video games and take screenshots of the gameplay")
+Load them, never into a repository: `python3 games-src/scripts/look-refs.py load <folder outside the repo>`; measure any picture with `look-refs.py measure`. The file knows only store page numbers; names of games stay out of repo and site. Stills of a store can be posed; the clips `G1-moving`, `G2-moving` are the real thing.
+**The owner chose G1 for Nightrun on foot (28 Dec 23:20).**
+
+| Set | What it fixes |
+|---|---|
+| **G1 fight, still and moving = TARGET FOR THE PLAY VIEW** | camera at chest height close behind the hero, who stands large at one third (60 to 80 % of the height when it fights near, about 45 % in a jump or a crowd); foes stay readable as dark shapes on a lighter ground; the WHOLE scene in two colours (blue and pink; orange and black; green); long shadows on the ground; people are SIMPLE: clean planes, strong outline, no small drawing on the cloth |
+| G2 side street, still and moving | our drawn people in a lit 3D street seen from the side (`men=drawn`): people almost black against light, one beam of light through haze, black foreground that the camera passes |
+| G3 street | wet ground and shops in ONE red, one green accent, light only where a lamp is |
+| G4 rain city | far city lost in pale rain, near things sharp |
+| G5 shot | a shot lights face, arm and room; case and smoke in the air; the hit man flies |
+Colour strength: G1 .74 to .76 (one picture .34), G2 .50 to .67, G3 .53 to .57, **ours .23**. That is the one number that really separates us, and few colours at once, not more lamps.
+**What this changes:** the target is not more detail. Less in the picture, larger people, two colours, one light, haze between the depths. This is within reach of code in a browser.
+
+## Real games for the flight (owner, 28 Dec 23:24)
+`python3 games-src/scripts/look-refs.py load <folder outside the repo> flight`
+| Set | What it fixes |
+|---|---|
+| **F1 speed, still and moving = TARGET** | camera low behind the ship, ship in the lower third, the point where all lines meet stands in the middle of the picture; ground and walls are smeared into lines that run to that point, only the ship is sharp; two or three strong colours a stretch; long bright engine trails; the picture stretches and shakes in a dash |
+| F2 city, still and moving | a night city out of simple blocks: mass in haze, whole walls dark, a few strong lamps in one colour; layers above and below, other ships as lamps; a cone of light before the ship |
+| F3 fight | a kill fills a third of the picture for a moment: white core, orange fire, pieces, blue smoke; shots as long beams; each battle has ONE colour |
+| F4 forward shooter | smoke trails that draw the way of each missile, a sight before the ship, foes read as black shapes on a bright sky |
+| F5 tall shooter | the same on a narrow picture: hits, beams and gems glow, the ground stays calm and dark |
+Our flight, 22:37 on the phone: colour strength .37 (F1 .58 to .77, F3 .55 to .80, city F2 .32 to .48). Seen: we look steeply DOWN on the street, the horizon lies at the upper edge, so speed cannot be seen; every window is sharp; kills are small orange clouds; engine flames are two thin lines; yellow, blue, orange, red all at once.
+
+## Real games for the race (28 Dec 23:30)
+`python3 games-src/scripts/look-refs.py load <folder outside the repo> race`
+| Set | What it fixes |
+|---|---|
+| **D1 drive, still and moving = TARGET for the drive** | bright, simple shapes like ours, and still alive: the car stands ACROSS the road in a slide, smoke in lumps behind the wheels, black skid marks that stay, camera low, swinging out and rolling, rivals beside the car |
+| **D2 toy cars** | our cars: small toys photographed close; deep colour, clear coat, thick tyres, blurred near and far ground |
+| D3 light | low warm sun, long shadows, cool shade; crowd and trees as calm masses |
+| D4 slide | smoke, light trails, smeared walls |
+Overdrive 23:03: median .60 to .65, **.50 to .72 of the picture brighter than .6; the games .27 to .51 and .03 to .32**. Ours is washed out: that is a measured fault, first to be repaired. Seen: the car always stands straight behind a level camera; no smoke, no marks, no lean; roadsides full of small things of the same brightness.
+
+## What the measuring said (480x270, mean of frames)
+| | median | black under .06 | bright over .6 | colour strength |
+|---|---|---|---|---|
+| taxi film | .32 | 0 % | 12 % | .29 |
+| taxi, four stills | .20 to .38 | 0 to 9 % | 5 to 12 % | .18 to .45 |
+| space battle film | .10 | 41 % | 5 % | .48 |
+| R1, the target still | .25 | 1 % | 20 % | .58 |
+| our street, six moments of 23:00 | .26 | 7 % | 6 % | .27 |
+Brightness and colour strength are already the same as the taxi's: **"make it darker" is a loop, do not start it.** Beside R1 ours lacks strength in two colours (orange against blue, .58 to .27) and real bright lamps (20 to 6 %): few lamps, but strong ones. What else differs, seen frame by frame:
+1. the horizon is never level: 10 to 25 degrees of roll, another angle every second; ours is level all the time
+2. the hero is 35 to 50 percent of the width; ours 10
+3. behind the hero nothing is sharp: lines of light along the way of the camera; ours is sharp to the last sign
+4. each moment has ONE colour over the whole picture (red, then blue, then gold), given by a lamp that passes; ours has six colours at once
+5. every frame has 50 and more small bright pieces in the air (sparks, rain, lights); ours has a few rain lines
+In a game the roll stays under 6 degrees while the player aims, more only in a dash, a hit, a landing; "less movement" switches it off.
+
+## The rule against loops
+1. Before work: name the reference and the ONE difference of this round (from the list above, largest first).
+2. After work: reference, before, after, same size, in one sheet. A fresh judge names the largest difference that is left.
+3. Two rounds without a better mark, or the same difference named twice: STOP. Not a third try with other numbers; write what you tried and choose another way (other camera, other technique, less in the picture) or hand it back.
+4. A fault that measuring shows as equal to the reference is closed.
+5. The owner's own picture of what they want, if they send one, comes before all of these.

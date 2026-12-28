@@ -1,4 +1,5 @@
 # Dome Sweet Dome: playable from menu to end (28 Dec 2026)
+**Newest: the calm table, see proof/calm/REPORT.md. What stands below was written before it; points 2, 5 and 6 are partly out of date.**
 Play: https://am015-dev.github.io/spotify_to_ytmusic/test/dome-sweet-dome/ (test page only; not on the shelf, not in games/dome-sweet-dome)
 
 ## Missing or weak, first

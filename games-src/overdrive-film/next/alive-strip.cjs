@@ -1,0 +1,13 @@
+/* One moment of a seeded race as a strip of pictures, the same steps in every build. Clock cranked by hand.
+   PAGE_DIR=<build> node alive-strip.cjs <outdir> <WxH> <track> <first step> [n=8] [every=9] [query]     one step = 1/60 s, counted from the green light
+   node alive-strip.cjs scout - <track>      where the bends, crests, jumps and touches are
+   AFTER="code" runs in the game at the first step. HUD=1 = with the instruments. */
+const { open, track, srv, chromium } = require('./drive-lab.cjs'), fs = require('fs'), path = require('path');
+const [mode, size, id = 'nord', first = '0', n = '8', every = '9', q = ''] = process.argv.slice(2), scout = mode === 'scout';
+srv.listen(0, async () => { const t0 = Date.now(), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), g = await open(b, q); if (!scout) await g.p.setViewportSize({ width: +size.split('x')[0], height: +size.split('x')[1] });
+  await track(g, id, 'good'); await g.ev("(()=>{while(state==='countdown')__step(1);return 0})()");
+  if (scout) console.log(await g.ev(`(()=>{const o=[];let y1=null,vy1=0;for(let i=1;i<4600&&state==='race';i++){__step(1);const s=pl,y=s.mesh.position.y,vy=y1==null?0:(y-y1)*60;const dvy=(vy-vy1)*60;y1=y;vy1=vy;if(i%15===0){const near=ships.filter(q=>q!==s&&!(q.dead>0)).map(q=>[+tdd(q.dist,s.dist).toFixed(0),+(q.x-s.x).toFixed(1)]).filter(q=>Math.abs(q[0])<45);o.push([i,'v'+s.v.toFixed(0),'R'+Math.round(1/kAt(TD,s.dist)),'lat'+(s.c26lat||0).toFixed(0),'cap'+(s.c26x||0).toFixed(2),'slip'+((s.yaw-s.beta)*57).toFixed(0),'vy'+vy.toFixed(1),'dvy'+dvy.toFixed(0),s.air?'AIR':'',JSON.stringify(near)].join(' '))}}return o.join('\\n')})()`));
+  else { fs.mkdirSync(mode, { recursive: true }); await g.ev(`__step(${+first - 1});${process.env.AFTER || '0'};0`);
+    for (let i = 0; i < +n; i++) { const r = await g.ev(`(async()=>{__step(${i ? +every - 1 : 0});let u;composer.render=function(){window.__draw=true;for(const l of (LKG.sl||[]))l.shadow.needsUpdate=true;for(let j=0;j<${i ? 1 : 2};j++)__cr.call(composer);u=renderer.domElement.toDataURL('image/jpeg',.93);window.__draw=false};__step(1);composer.render=()=>{};window.__u=u;return JSON.stringify(__probe())})()`);
+      fs.writeFileSync(path.join(mode, `${first}-${i}.jpg`), Buffer.from((await g.p.evaluate(() => window.__u)).split(',')[1], 'base64')); if (process.env.TALK) console.log(i, r); } }
+  if (g.errs.length) console.log('ERRORS', [...new Set(g.errs)].slice(0, 5).join('\n')); console.error(((Date.now() - t0) / 1000).toFixed(0) + ' s'); await b.close(); srv.close(); process.exit(0); });

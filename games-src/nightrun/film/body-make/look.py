@@ -1,7 +1,8 @@
 import sys,importlib
 from men import *
+from patch import atlas
 who=sys.argv[1];out=sys.argv[2];B,V,o=getattr(importlib.import_module(who),who)();print(len(B.t),'triangles',{n:int((B.part==i).sum()) for i,n in enumerate(B.names)})
-uv,use,iou,cov,m2=paint(B,V,o);print('overlap %.3f'%iou);T=texture(V,3,who);U=uv/A([V.w,V.h])
+uv,use,iou,cov,m2=paint(B,V,o);print('overlap %.3f'%iou);T,sz=atlas(V,o,who);U=uv/sz
 own=V.skin(B.v);n=np.cross(own[B.t[:,1]]-own[B.t[:,0]],own[B.t[:,2]]-own[B.t[:,0]]);N=np.zeros_like(own)
 for i in range(3):np.add.at(N,B.t[:,i],n)
 keep=B.n;B.n=N/(np.linalg.norm(N,axis=1)[:,None]+1e-9);p0=own-A([0,0,0]);ims=[]

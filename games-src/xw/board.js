@@ -397,7 +397,8 @@ function onClick(e){if(e.target.closest('#bfdice')&&!e.target.closest('[data-bfq
   if(ds.bfa!=null||ds.bfarg!=null||ds.bfw!=null)forget();
   if(ds.bf==='stats'){BF.wantStats=true;UI.stats=true;render();return}
   if(ds.bf==='back'){BF.sub=null;render();return}
-  if(ds.bfship!=null){try{GX.buzz(8)}catch(e){}selShip(ds.bfship);return}
+  if(ds.bfship!=null){let id=ds.bfship,m=1e9;if(e.clientX)for(const o of lay.querySelectorAll('.bfring[data-bfship]')){const r=o.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);if(d<m&&d<r.width*.75){m=d;id=o.dataset.bfship}}   // ships side by side: the rings lie on each other, the nearest ship is meant
+    try{GX.buzz(8)}catch(e){}selShip(id);return}
   if(ds.bfm!=null){const s=ship(BF.sel);if(!s)return;UI.draft[s.id]=+ds.bfm;UI.sel=s.id;BF.selAt=performance.now();sfx('token');try{GX.buzz(12)}catch(e){}const my=planShips(s.side);const nx=my.find(x=>UI.draft[x.id]==null);BF.sel=nx?nx.id:null;render();return}
   if(ds.bfa!=null){const s=ship(G.cur);if(!s)return;if(ds.bfa==='skip'){uiAct({act:'action',a2:'skip'});return}const a=actionsFor(s).find(x=>x.a===ds.bfa);if(!a)return;
     if(a.targets&&a.targets.length===1){uiAct({act:'action',a2:a.a,arg:a.targets[0]});return}
@@ -436,9 +437,9 @@ function beside(Wd,Ht){const S=alive().map(s=>{const p=XY(s),q=px(p.x,p.y,1);ret
 function shipBox(s,c){const m=V3.ships[s.id],p=shownXY(s),q=px(p.x,p.y,1),r=shipR(s),x=q[0]+c.left,y=q[1]+c.top;let b=[x-r,y-r,x+r,y+r];
   if(m){const B3=new THREE.Box3().setFromObject(m),v=new THREE.Vector3();let l=1e9,t=1e9,rt=-1e9,bt=-1e9;if(!B3.isEmpty()){for(let i=0;i<8;i++){v.set(i&1?B3.max.x:B3.min.x,i&2?B3.max.y:B3.min.y,i&4?B3.max.z:B3.min.z).project(V3.camera);const X=(v.x+1)/2*c.width+c.left,Y=(1-v.y)/2*c.height+c.top;l=Math.min(l,X);rt=Math.max(rt,X);t=Math.min(t,Y);bt=Math.max(bt,Y)}
     if(rt-l<r*5&&bt-t<r*5)b=[Math.min(b[0],l),Math.min(b[1],t),Math.max(b[2],rt),Math.max(b[3],bt)]/* a glow far out is not the hull */}}return b}
-function fanTags(){const L=V3.labels;if(!L)return;V3.camera.updateMatrixWorld();const o=ov.getBoundingClientRect(),c=V3.r.domElement.getBoundingClientRect(),low=bar&&!bar.hidden?bar.getBoundingClientRect().top:o.bottom,high=Math.max(o.top,...[top,$('bfms')].filter(e=>e&&!e.hidden&&e.offsetHeight).map(e=>e.getBoundingClientRect().bottom));/* below the score bar */
+function fanTags(){const L=V3.labels;if(!L)return;V3.camera.updateMatrixWorld();const o=ov.getBoundingClientRect(),c=V3.r.domElement.getBoundingClientRect(),low=bar&&!bar.hidden?bar.getBoundingClientRect().top:o.bottom,high=Math.max(o.top,...[top,$('bfms'),$('phctl')].filter(e=>e&&!e.hidden&&e.offsetHeight).map(e=>e.getBoundingClientRect().bottom));/* below the score bar */
   const S=alive().map(s=>{const b=shipBox(s,c),it=BF.items.find(i=>i.ring&&i.ship===s.id),q=it&&it.el.getBoundingClientRect();/* the plate keeps off the ring too */return {el:L[s.id],b:q&&q.width?[Math.min(b[0],q.left),Math.min(b[1],q.top),Math.max(b[2],q.right),Math.max(b[3],q.bottom)]:b}}),got=S.map(a=>a.b);
-  for(const e of document.querySelectorAll('#bfl>:not(.bfring):not(.bfspot):not(.bfrlab),#bfdial:not([hidden]) .dwin,#bfdial:not([hidden]) .dface')){const q=e.getBoundingClientRect();if(q.width)got.push([q.left,q.top,q.right,q.bottom])}
+  for(const e of document.querySelectorAll('#bfl>:not(.bfring):not(.bfspot):not(.bfrlab),#bfdial:not([hidden]) .dwin,#bfdial:not([hidden]) .dface,#bfdice:not([hidden])')){const q=e.getBoundingClientRect();if(q.width)got.push([q.left,q.top,q.right,q.bottom])}
   const T=S.filter(a=>a.el&&a.el.offsetWidth).map(a=>({a,el:a.el,q:a.el.getBoundingClientRect()})).sort((m,n)=>n.a.b[3]-m.a.b[3]);
   for(const {a,el,q} of T){const w=q.width,h=q.height,x=q.left-(el._dx||0),y=q.top-(el._dy||0),[l0,t0,r0,b0]=a.b,mx=(l0+r0-w)/2,my=(t0+b0-h)/2;
     // only places that touch this ship, so a plate is never taken for another ship's

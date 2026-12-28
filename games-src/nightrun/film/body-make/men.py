@@ -57,12 +57,14 @@ def build(o):
     # ---- head
     hs=o.get('hs',1.);hc=A([.012,1.655,0]);H=lambda q:hc+(A(q)-hc)*hs;wh=one(HD);r=[]
     prof=[(1.530,.020,.045,.040,.040),(1.545,.030,.052,.052,.049),(1.565,.026,.066,.072,.058),(1.590,.022,.072,.088,.064),(1.612,.018,.076,.100,.069),(1.640,.014,.079,.106,.073),(1.665,.012,.083,.108,.075),(1.690,.010,.088,.108,.076),(1.715,.006,.086,.104,.075),(1.740,.0,.078,.094,.069),(1.762,-.004,.060,.074,.054),(1.776,-.006,.034,.044,.030)]
+    jw=o.get('jaw',0)
     for y,x,f,b,z in prof:
+        k=1-ss(1.53,1.625,y);y=y+jw*k;z=z*(1-.9*jw/.02*.10*k)
         g=ring(H([x,y,0]),X_,Z_,f*hs,b*hs,z*hs,18,2.25);r.append(g)
     P=[p for g in r for p in g]
     B.loft(r,wh,'head','skin')
     nose=[(1.690,.090,.007,.008),(1.668,.100,.012,.010),(1.645,.111,.017,.014),(1.634,.106,.013,.015),(1.627,.094,.006,.009)]
-    B.loft([ring(H([x-.016,y,0]),X_,Z_,f*1.4*hs,.02*hs,z*hs,8) for y,x,f,z in nose],wh,'nose','skin')
+    B.loft([ring(H([x-.016,y,0]),X_,Z_,f*(1.0 if jw else 1.4)*hs,.02*hs,z*(.8 if jw else 1)*hs,8) for y,x,f,z in nose],wh,'nose','skin')
     for z,w,yy in((.031,.021,1.692),):B.loft([ring(H([.082-.010*abs(t),yy+.004*t*(1),z+w*t]),X_,Y_,.012*hs,.010*hs,.007*hs,6) for t in(-1,-.3,.4,1)],wh,'brow','skin',True)
     B.loft([ring(H([-.006,y,.074]),X_,Z_,.018*k*hs,.020*k*hs,.012*hs,7) for y,k in((1.632,.6),(1.65,1),(1.67,1.1),(1.682,.6))],wh,'ear','skin',True)
     for f in o['extra']:f(B,o,H,hs,one)
@@ -76,15 +78,16 @@ def crown(n=54,seed=1,L=.05,fwd=.03,lo=1.68,w=.022,front=0):
     r=np.random.RandomState(seed);o=[];g=np.pi*(3-5**.5)
     for i in range(n):
         u=1-(i+.5)/n*1.02;rr=np.sqrt(max(0,1-u*u));t=i*g;d=A([np.cos(t)*rr,u,np.sin(t)*rr]);p=A([-.004,1.690,0])+d*A([.088,.080,.070])
-        if p[1]<lo+(.036 if d[0]>.3 else 0) :continue
+        if p[1]<lo+(.052 if d[0]>.3 else 0) :continue
         q=p+d*A([L,L*.9,L*.8])*(.7+.6*r.rand())+A([fwd*(1 if d[0]>-.2 else -.4),-.008*(1-u),0]);o.append((p-d*.012,q,w*(.8+.4*r.rand())))
     return o
 def hood(B,o,H,hs,one):   # cloth, not a ball: a slack point behind, a seam on top, folds to the neck
     c=H([-.004,1.655,0]);n=20;rr=[];ax=nrm([1,-.02,0]);up=np.cross(Z_,ax)
-    for t,k,x in((177,1.10,0),(163,1.09,0),(145,1.05,0),(122,1.03,0),(98,1.04,0),(76,1.05,0),(60,1.04,.004),(48,.98,.004),(45,.86,-.006),(56,.70,-.022),(80,.56,-.03)):
+    for t,k,x in((178,1.0,-.012),(166,1.03,-.006),(148,1.06,0),(124,1.05,0),(98,1.05,0),(76,1.08,0),(60,1.09,.012),(48,1.03,.014),(45,.88,-.002),(56,.70,-.022),(80,.56,-.03)):
         th=np.radians(t);C,S=np.cos(th),np.sin(th);g=[]
         for i in range(n):
-            f=i/n*2*np.pi;yy=np.cos(f);zz=np.sin(f);bk=max(0,-C);sag=-.030*bk*(1-abs(yy)*.3);fold=1+.030*bk*np.sin(f*5+t*.05)-.02*(1 if t in(145,98) else 0);g.append(c+ax*(C*.150*k+x)*hs+up*((S*yy*(.126 if yy>0 else .158)*k)*fold+sag)*hs+Z_*S*zz*(.124-.012*max(0,yy))*k*fold*hs)
+            f=i/n*2*np.pi;yy=np.cos(f);zz=np.sin(f);bk=max(0,-C);fr=max(0,C);fold=1+.045*bk*np.sin(f*4+t*.04)+.030*np.sin(f*7+t*.09)*(1-fr)*(yy<.3);top=.020*max(0,yy)**6   # a seam on top, slack folds, the point hangs behind
+            g.append(c+ax*(C*(.150+.022*bk)*k+x+.018*fr*max(0,yy)**2)*hs+up*((S*yy*(.124 if yy>0 else .172)*k)*fold+top*S-.045*bk**3)*hs+Z_*S*zz*(.112+.020*max(0,-yy))*k*fold*hs)
         rr.append(g)
     B.loft(rr,one(HD),'hood','cloth',cap=(1,0))
     cw(B,o,1.485,.118,.112)
@@ -127,19 +130,23 @@ LIMB={'leg','shaft','arm'}
 FR_BACK={'trunk','hood','pelvis','collar','cowl'}
 def paint(B,V,o):
     v=B.v;t=B.t;own=V.skin(v);cand=[V.px(own),V.px(V.skin(v,True))];Q=cand[0][t];z,idn,_=raster(Q*A([2,2,1]),V.w*2,V.h*2);Np=np.cross(own[t[:,1]]-own[t[:,0]],own[t[:,2]]-own[t[:,0]]);face=[None,None];vis=[]
-    al=np.asarray(V.im.getchannel('A')).astype(float)/255;cover=idn>=0;m2=np.asarray(V.im.getchannel('A').resize((V.w*2,V.h*2),2))>110;skip=o.get('skip');hid=np.isin(np.array(B.names)[B.part],o.get('hidden',[]));cv=raster((Q*A([2,2,1]))[~hid],V.w*2,V.h*2)[1]>=0;iou=(cv&m2).sum()/(cv|m2).sum()
+    al=np.asarray(V.im.getchannel('A')).astype(float)/255;cover=idn>=0;m2=np.asarray(V.im.getchannel('A').resize((V.w*2,V.h*2),2))>110;skip=o.get('skip');hid=np.isin(np.array(B.names)[B.part],o.get('hidden',[])+['weapon']);cv=raster((Q*A([2,2,1]))[~hid],V.w*2,V.h*2)[1]>=0;iou=(cv&m2).sum()/(cv|m2).sum()
     for k,P in enumerate(cand):
         q=P[t];c=q.mean(1);W=(own if k==0 else V.skin(v,True))[t];n=np.cross(W[:,1]-W[:,0],W[:,2]-W[:,0])*(1 if k==0 else -1);n/=np.linalg.norm(n,axis=1)[:,None]+1e-12;vd=A([0,np.sin(V.p),np.cos(V.p)]);f=n@vd;xi=np.clip((c[:,0]*2).astype(int),0,V.w*2-1);yi=np.clip((c[:,1]*2).astype(int),0,V.h*2-1);vz=(c[:,2]>z[yi,xi]-.022);vis.append((f,vz))
-    S=np.where(vis[0][1],vis[0][0],-1);M=np.where(vis[1][1],vis[1][0],-1);use=np.where((S>.30)&(S>=M-.35),0,np.where(M>.30,1,2));nm=np.array(B.names)[B.part];ctr=v[:,:3][t].mean(1)
+    S=np.where(vis[0][1],vis[0][0],-1);M=np.where(vis[1][1],vis[1][0],-1);use=np.where((S>.40)&(S>=M-.35),0,np.where(M>.40,1,2));nm=np.array(B.names)[B.part];ctr=v[:,:3][t].mean(1)
     if 'hood' in B.names:
-        I=(nm=='head')&((np.abs(ctr[:,2])>.050)|(ctr[:,0]<.045))&(ctr[:,1]>1.56);o.setdefault('dark',I)
+        I=(nm=='head')&((np.abs(ctr[:,2])>.060)|(ctr[:,0]<.030))&(ctr[:,1]>1.56);o.setdefault('dark',I)
+    far=np.isin(nm,['trunk','pelvis'])&(ctr[:,2]<(-.10 if 'hood' in B.names else -.02))&(M>.25);use[far]=1   # his near half is the better one
     force=o.get('from',{})
     for k in force:use[nm==k]=force[k]
     uv=np.zeros((len(t),3,2))
     for k in(0,1):I=use==k;uv[I]=cand[k][t][I][:,:,:2]
+    EDGE(V,np.zeros((1,2)));dd=_EC[id(V)][0];q=uv.mean(1)*2;dc=dd[np.clip(q[:,1].astype(int),0,V.h*2-1),np.clip(q[:,0].astype(int),0,V.w*2-1)]
+    use[(use<2)&(dc<1.5)&np.isin(np.char.rstrip(nm.astype(str),'RL'),['arm','leg','shaft','trunk','pelvis','cowl','hood'])]=2;q=uv.mean(1);use[(use<2)&np.isin(nm,['trunk','collar'])&(q[:,0]>o.get('stop',999))]=2   # past his outline there is nothing to see
     I=np.where(use==2)[0];pv=v.copy();back=np.isin(nm,list(FR_BACK))
     # the unseen back of the trunk: his side, turned round; limbs: straight through
     for i in I:
+        if nm[i].startswith('weapon'):continue
         L=nm[i].endswith('L');k=1 if L or (nm[i] in FR_BACK and ctr[i][2]<0) else 0
         if nm[i] in force:k=force[nm[i]]
         P=v[t[i]].copy()
@@ -171,6 +178,7 @@ def paint(B,V,o):
                     e=EDGE(V,q);q=q+e
                 uv[J_]=q.reshape(-1,3,2)
     if 'dark' in o:uv[o['dark']]=A(o.get('darkpx',(74,86)))
+    import patch;patch.lay(B,V,o,uv,use,nm)
     return uv,use,iou,cover,m2
 _EC={}
 def EDGE(V,q):   # a step away from the edge of his figure, where a point lies outside or on the outer line (2.2 px)
@@ -182,7 +190,7 @@ def EDGE(V,q):   # a step away from the edge of his figure, where a point lies o
         for i in range(12):y=y&np.roll(y,1,0)&np.roll(y,-1,0)&np.roll(y,1,1)&np.roll(y,-1,1);d-=y
         d=np.asarray(Image.fromarray(((d+12)*10).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))).astype(float)/10-12;_EC[id(V)]=(d,*np.gradient(d))
     d,gy,gx=_EC[id(V)];x=np.clip((q[:,0]*2).astype(int),0,V.w*2-1);y=np.clip((q[:,1]*2).astype(int),0,V.h*2-1);g=np.stack([gx[y,x],gy[y,x]],1);l=np.linalg.norm(g,axis=1)[:,None]+1e-6;need=np.clip(4.6-d[y,x],0,6)[:,None]/2/2;return g/l*need*(l>.05)
-WHITE={'kai':[((170,205),(30,42))]};PURPLE={'gunner':0};DETEAL={'kai':197,'rusher':0,'grunt':0}
+WHITE={'kai':[((170,205),(30,42))]};PURPLE={'gunner':0};CALM={'kai':(120,197,1.,.66),'rusher':(54,130,.85,.60),'grunt':(50,130,.62,.58),'gunner':(58,122,.85,.62)};DETEAL={'kai':197,'rusher':0,'grunt':0}
 def texture(V,up=3,who='kai'):   # his frame, three times as large and crisp; colours run on beyond the edge
     im=V.im;a=np.asarray(im).astype(float);c,m=a[:,:,:3].copy(),(a[:,:,3]>150);
     white=m&(a[:,:,:3].min(2)>150);w2=white.copy()   # paper left between arm and body
@@ -191,13 +199,22 @@ def texture(V,up=3,who='kai'):   # his frame, three times as large and crisp; co
     for y,x in WHITE.get(who,[]):big[y[0]:y[1],x[0]:x[1]]=True
     m&=~(w2&big);pu=np.minimum(c[:,:,0],c[:,:,2])-c[:,:,1];e=m.copy()
     for _ in range(9):e=e&np.roll(e,1,0)&np.roll(e,-1,0)&np.roll(e,1,1)&np.roll(e,-1,1)
-    m&=~((pu>26)&~e&(PURPLE.get(who,1)>0));f=m.copy()   # his purple light on the far edge comes from our lamps instead
+    m&=~((pu>26)&~e&(PURPLE.get(who,1)>0));te=np.minimum(c[:,:,1],c[:,:,2])-c[:,:,0];e2=m.copy()
+    for _ in range(5):e2=e2&np.roll(e2,1,0)&np.roll(e2,-1,0)&np.roll(e2,1,1)&np.roll(e2,-1,1)
+    m&=~((te>16)&~e2&(np.arange(V.h)[:,None]>dict(DETEAL,gunner=0).get(who,999)));e3=m.copy()
+    for _ in range(4):e3=e3&np.roll(e3,1,0)&np.roll(e3,-1,0)&np.roll(e3,1,1)&np.roll(e3,-1,1)
+    m&=~(~e3&(c@A([.35,.5,.15])<58));f=m.copy()   # his dark outer line goes too (the shader draws it round the body); what runs on beyond the edge is cloth.  his purple light on the far edge comes from our lamps instead
     for _ in range(40):
         s=np.zeros_like(c);n=np.zeros(m.shape)
         for dy,dx in((0,1),(0,-1),(1,0),(-1,0)):r=np.roll(f,(dy,dx),(0,1));s+=np.roll(c,(dy,dx),(0,1))*r[:,:,None];n+=r
         g=(~f)&(n>0);c[g]=(s[g].T/n[g]).T;f|=g
+    CA=CALM.get(who)
+    if CA:
+        so=np.asarray(Image.fromarray(np.clip(c,0,255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))).astype(float);kk=np.where(np.arange(V.h)[:,None]<CA[0],1.,np.where(np.arange(V.h)[:,None]<CA[1],CA[2],CA[3]))[:,:,None];c=so*.96+(c-so)*kk+so*.04
     # edge light he painted for his own backdrop: taken off where it is no line of the clothes
     lu=c@A([.35,.5,.15]);te=np.minimum(c[:,:,1],c[:,:,2])-c[:,:,0];yy=np.arange(V.h)[:,None]*np.ones(V.w)
     k=ss(14,40,te)*(yy>DETEAL.get(who,999));c=c*(1-k[:,:,None])+(np.minimum(lu,95)*.62)[:,:,None]*A([.95,1.02,1.05])*k[:,:,None]
+    if who=='gunner':k=ss(10,30,te)*(yy>126)*(yy<204);c=c*(1-k[:,:,None])+(np.minimum(lu,90)*.55)[:,:,None]*A([.85,1.05,1.12])*k[:,:,None]   # no turquoise fields on the thighs
+    if who=='grunt':k=ss(4,16,te)*(yy<128)*(yy>84);c=c*(1-k[:,:,None])+(np.minimum(lu,110)*.9)[:,:,None]*A([1.75,.92,.36])*k[:,:,None]
     if PURPLE.get(who,1):k=ss(10,30,np.minimum(c[:,:,0],c[:,:,2])-c[:,:,1]);c=c*(1-k[:,:,None])+(np.minimum(lu,95)*.7)[:,:,None]*A([.85,1,1.25])*k[:,:,None]
     im=Image.fromarray(np.clip(c,0,255).astype(np.uint8)).resize((V.w*up,V.h*up),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2.2,110,2));return im

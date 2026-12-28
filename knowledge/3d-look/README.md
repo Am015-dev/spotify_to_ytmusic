@@ -20,6 +20,7 @@
 | [15 Rules met?](15-rules-met.md) | audit of the four test pages, rule by rule, with the gaps a player sees first |
 | [17 Twelve passes](17-twelve-passes.md) | from flat to real: order, start values, how to check, what to give up first |
 | [18 By code only](18-code-only.md) | no Blender, no models: how the examples build, paint and light by code; browser numbers; the loop for every look job |
+| [19 Fixed references](19-references.md) | target pictures and clips, what measuring really showed, the rule against loops |
 | [16 Directing](16-directing.md) | how notes, grey drafts and taking things back make the film; fire, size, swarms, cuts |
 
 Working code: `.claude/skills/film-look/code/`. The skill `film-look` reads these same pages (its folder `wiki` points here). Short way through: `games-src/PLAYBOOK-FILM-LOOK.md`; prompts: `games-src/PROMPTS-FILM-LOOK.md`. Back to [start](../START.md).
