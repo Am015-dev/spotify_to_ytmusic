@@ -1,0 +1,178 @@
+{
+ "slug": "pancake-derby",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2018,
+   "switch": "always",
+   "items": [
+    {
+     "what": "What Play starts: 4 seats (you and 3 rivals), the whole game",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Track spaces",
+     "published": 16,
+     "ours": 16,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Pancakes",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Waffles",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Pancake dice",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Waffle die",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Leg tickets",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Shake coins",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Finish cards",
+     "published": 40,
+     "ours": 40,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Napkins",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Partner cards",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Coins",
+     "published": 80,
+     "ours": 80,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    },
+    {
+     "what": "Shaker and starter marker",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK, PHOTO"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up for 3 to 8 seats",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: set-up for 3 to 8"
+    },
+    {
+     "rule": "Stacks, riding along, landing on top",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: who lies on top rides along; a unit lands on top"
+    },
+    {
+     "rule": "Which waffle runs, two exceptions",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: the waffles, 6 tests"
+    },
+    {
+     "rule": "Napkin: coin, syrup, crumbs, waffles the other way round",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: the napkin, 8 tests"
+    },
+    {
+     "rule": "Where a napkin may lie, moving it",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: where it may lie; lay it, move it"
+    },
+    {
+     "rule": "Tickets 5, 3, 2, 2",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: tickets come 5, 3, 2, 2"
+    },
+    {
+     "rule": "Shake: one die out, one stays inside",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: a die leaves the shaker; the leg ends with the fifth die"
+    },
+    {
+     "rule": "Finish cards 8, 5, 3, 2, 1, wrong -1",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: finish cards 8, 5, 3, 2, 1, 1"
+    },
+    {
+     "rule": "Leg count, second 1, others -1, never under 0",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: the example of the rule book; nobody falls under 0"
+    },
+    {
+     "rule": "Partners from 6 seats",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: partners, 4 tests"
+    },
+    {
+     "rule": "End by the finish or by a waffle, riders are last",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: through the finish; a waffle over the line"
+    },
+    {
+     "rule": "A tie is shared",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: a tie is shared"
+    }
+   ]
+  }
+ ]
+}

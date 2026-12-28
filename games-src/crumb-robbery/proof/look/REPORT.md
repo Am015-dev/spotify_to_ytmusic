@@ -1,0 +1,8 @@
+1. In: look/index.html plays one 26.4 s film by itself (climb, bonk into the empty place, grab, cork, guard: three on one roof). `?scene=choose` = six ticket cards to tap; `?scene=figures` = all seven; `?reduce=1` = 11 stills. Seen at 402x724, 402x670 and 2048x1085, no page errors.
+2. My own scores after three rounds: material seen at first sight 9, funny 8, figures apart at thumb size 9, numbers readable 9, belongs together 8. Whether it is fun to watch is the owner's call: see phone.mp4.
+3. Phone: three rows on a hill instead of two, so a wagon is about 185 px wide and a robber about 60 px high. In the choice scene the train is smaller (robbers about 35 px).
+4. Weight: 0.7 MB with three.js. The set is drawn once (2 draws, 89,000 to 96,000 triangles with its shadow, above the 80,000 if you count that one picture). Each picture after that: 18 to 21 draws, 79,000 to 82,000 triangles with shadows. 0 draws at rest.
+5. Speed: 19 of 24 pictures a second on the phone size with software rendering only. NOT measured on a real phone; the one-time blur (140 samples a pixel) is the heaviest moment.
+6. For the rules worker: `LOOK.seek(t)`, `CS.place(plan, car, roof, slot)` for every spot, poses in cast.js. Placeholders, not from any rule: the +3 for the bag, who stands where, the guard starting in wagon 1.
+7. Not good yet: on the phone somebody on the roof of wagon 2 stands in front of the feet in wagon 1; more than three on one roof is untested; pots, Lank and the cheese have no moment of their own; no sound.
+8. Free licences: three.js (MIT), Bree Serif (OFL), see look/CREDITS.md. Not published.

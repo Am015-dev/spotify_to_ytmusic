@@ -1,0 +1,403 @@
+{
+ "slug": "crumb-robbery",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2014,
+   "switch": "always",
+   "items": [
+    {
+     "what": "What Play starts: 4 seats (you and 3 rivals), engine and 4 cars, 5 rounds",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "rule book"
+    },
+    {
+     "what": "Cars",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "rule book, photo"
+    },
+    {
+     "what": "Engine",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "rule book, photo"
+    },
+    {
+     "what": "Crumb Bags",
+     "published": 18,
+     "ours": 18,
+     "state": "in",
+     "source": "rule book, photo"
+    },
+    {
+     "what": "Candied Cherries",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "rule book, photo"
+    },
+    {
+     "what": "Cake Tins",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "rule book, photo"
+    },
+    {
+     "what": "Round cards, 2 to 4 seats",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "rule book, photo"
+    },
+    {
+     "what": "Round cards, 5 and 6 seats",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "rule book, photo"
+    },
+    {
+     "what": "Station cards",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "rule book, photo"
+    },
+    {
+     "what": "Raccoons with a power",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "rule book, photo"
+    },
+    {
+     "what": "Plan cards, 10 per raccoon",
+     "published": 60,
+     "ours": 60,
+     "state": "in",
+     "source": "rule book, photo"
+    },
+    {
+     "what": "Corks, 6 per raccoon",
+     "published": 36,
+     "ours": 36,
+     "state": "in",
+     "source": "rule book, photo"
+    },
+    {
+     "what": "Tickets",
+     "published": 13,
+     "ours": 13,
+     "state": "in",
+     "source": "rule book"
+    },
+    {
+     "what": "Inspector",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "rule book"
+    },
+    {
+     "what": "Scenery pieces",
+     "published": 10,
+     "ours": 0,
+     "state": "look",
+     "source": "rule book",
+     "note": "no rule uses them; the look brings its own"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up for 3, 4, 5, 6 seats",
+     "state": "in",
+     "source": "rule book",
+     "test": "rules-test.js: set-up 3 to 6"
+    },
+    {
+     "rule": "Turn signs: open, tunnel, double, reverse",
+     "state": "in",
+     "source": "rule book, photo",
+     "test": "rules-test.js: turn order"
+    },
+    {
+     "rule": "Lay a card or draw three",
+     "state": "in",
+     "source": "rule book",
+     "test": "rules-test.js: lay a card or draw three"
+    },
+    {
+     "rule": "Dash, Climb, Grab, Pop, Shove, Whistle",
+     "state": "in",
+     "source": "rule book",
+     "test": "rules-test.js: one or more tests each"
+    },
+    {
+     "rule": "Inspector: roof and a ticket",
+     "state": "in",
+     "source": "rule book",
+     "test": "rules-test.js: Inspector walks in / walking in on the Inspector"
+    },
+    {
+     "rule": "Tickets run out",
+     "state": "in",
+     "source": "rule book",
+     "test": "rules-test.js: too few tickets"
+    },
+    {
+     "rule": "Six powers",
+     "state": "in",
+     "source": "rule book, photo",
+     "test": "rules-test.js: Hush, Ledger, Dimple, Quickpaw, Upshot, Kickback"
+    },
+    {
+     "rule": "Eight events",
+     "state": "in",
+     "source": "rule book, photo",
+     "test": "rules-test.js: event ..."
+    },
+    {
+     "rule": "Top Popper, ties",
+     "state": "in",
+     "source": "rule book",
+     "test": "rules-test.js: Top Popper / richest wins"
+    },
+    {
+     "rule": "Expert play",
+     "state": "in",
+     "source": "rule book",
+     "test": "rules-test.js: expert: ...",
+     "switch": "expert, off by default"
+    },
+    {
+     "rule": "Two seats",
+     "state": "in",
+     "source": "rule book",
+     "test": "rules-test.js: two seats: ...",
+     "switch": "2 seats"
+    }
+   ]
+  },
+  {
+   "id": "extra1",
+   "name": "First extra box",
+   "switch": "none",
+   "items": [
+    {
+     "what": "Coach",
+     "published": 1,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Riding cards",
+     "published": 6,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Hostages",
+     "published": 8,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Tickets",
+     "published": 3,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Round cards",
+     "published": 13,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Guard",
+     "published": 1,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Horses",
+     "published": 6,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Cake Tin",
+     "published": 1,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Flasks",
+     "published": 6,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    }
+   ]
+  },
+  {
+   "id": "extra2",
+   "name": "Second extra box",
+   "switch": "none",
+   "items": [
+    {
+     "what": "Jail car",
+     "published": 1,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Cards of the new raccoon",
+     "published": 18,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Inspector cards",
+     "published": 23,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Goal cards",
+     "published": 14,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Round cards",
+     "published": 13,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Bag of 250",
+     "published": 1,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Prisoners",
+     "published": 7,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Idea cards",
+     "published": 7,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Brawler cards",
+     "published": 3,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Posters",
+     "published": 7,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Warrants",
+     "published": 7,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Mail sacks",
+     "published": 2,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Target pieces",
+     "published": 7,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Seat sheets",
+     "published": 2,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Inspector figure",
+     "published": 1,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    },
+    {
+     "what": "Horse",
+     "published": 1,
+     "ours": 0,
+     "state": "out",
+     "source": "rule book of that box",
+     "note": "counted only, not built"
+    }
+   ]
+  }
+ ]
+}
