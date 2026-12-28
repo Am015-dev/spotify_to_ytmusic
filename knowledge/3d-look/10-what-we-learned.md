@@ -71,3 +71,5 @@
 | message cut off at the edge of the phone | longest text at 402 px in every sheet |
 | names of real makers in a model's name or file | look through names, files and parts before a game is SOLD; the owner decides |
 | "+38 %" found out at the end | speed before and after in every hand-in; first thing to take out is named there |
+| **Owner's iPhone, 28 Dec: his own car was not drawn at all**, no error anywhere; our machine without a graphics card showed it in every test | a chip can refuse a surface silently. Every new surface gets a self test: draw one piece into a 32x32 picture at the start, read it back, nothing there = the simple surface (`overdrive-film/next/51-carcheck.js`). Cause not proven yet; suspects: more than 15 values handed from corner to surface, a matrix among them (`flat varying mat3`). Keep under 12 and no matrix |
+| "all tests pass" on one kind of machine | first look on the owner's phone BEFORE five more parts are built on top |
