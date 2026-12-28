@@ -36,7 +36,7 @@
 | flying game | "but the first version looked like this." / "2/6 PBR materials: put bare rock on the cliffs" / "5/6 Volumetric clouds" |
 | motion design | "Yay or Nay?" / "Claude Drawing skill." (nothing for 3D) |
 
-Not seen: city 2, 4, 5, 6 of 6; flight 1, 3, 4, 6 of 6. Do not invent them as quotes.
+Not seen: city 2, 4, 5, 6 of 6; flight 1, 3, 4, 6 of 6. Do not invent them as quotes. (Later the same day two complete prompt guides of this kind were found: page 13.)
 **So write each step as a sentence of two halves:** `[technique]: [verb] [the exact place]`. "Volumetric fog: fills the canyon with dust", not "add fog".
 **What changes between the pictures (our reading):**
 | Seen | For us |
