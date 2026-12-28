@@ -4,7 +4,7 @@ const SAY = (() => {
   let V = null, mine = () => false; const set = (v, f) => { V = v; mine = f; };
   const me = i => i !== undefined && mine(i);
   const car = (c, roof) => c ? (roof ? 'roof ' : 'car ') + c : 'the engine', LOOT = { bag: 'a bag of crumbs', cherry: 'a cherry', tin: 'the Cake Tin' };
-  const PLAN = { dash: 'Run one car. On a roof, up to three.', climb: 'Go up to the roof, or back inside.', pop: 'Clog a rival\'s hand with your cork.', grab: 'Take one piece of loot where you stand.', shove: 'Push a raccoon beside you. They drop loot.', whistle: 'Send the Inspector one car along.' };
+  const PLAN = { dash: 'Run one car along. On a roof, up to three.', climb: 'Go up to the roof, or back inside.', pop: 'Shoot a cork at a rival. It stays in their hand as a useless card.', grab: 'Take one piece of loot from your car or roof.', shove: 'Push a raccoon beside you to the next car. They drop loot.', whistle: 'Move the cat, the Inspector, one car. Whoever he catches gets a useless card.' };
   const AFTER = { inspector: 'Avoid the Inspector\'s roof at the end.', branch: 'Expect roofs swept to the last car.', brake: 'Expect roofs to slide towards the engine.', tin: 'Expect a second Cake Tin afterwards.', uproar: 'End on a roof: tickets inside.', alone: 'End alone by a bag: free.', fine: 'Avoid the Inspector\'s roof at the end.', tip: 'End at the engine: 250 crumbs.' };
   const EVENT = {}; CREngine.R.cards.forEach(c => EVENT[c.event] = c.name.replace('Station: ', ''));
   function event(L) {

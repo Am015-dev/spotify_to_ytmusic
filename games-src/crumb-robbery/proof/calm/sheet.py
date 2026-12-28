@@ -2,7 +2,7 @@
 import sys, json, os
 from PIL import Image, ImageDraw, ImageFont
 a, b, out = sys.argv[1:4]; z = sys.argv[4] if len(sys.argv) > 4 else '402x874'
-M = [('aim', 'the first window'), ('turn', 'my turn'), ('chosen', 'a card chosen'), ('rival', 'a rival plans'), ('order', 'the plans run'), ('run', 'somebody runs'), ('car', 'which car?'), ('who', 'which rival?'), ('loot', 'which loot?'), ('hit', 'a hit'), ('stage', 'end of a stage'), ('end', 'end of the game')]
+M = [('aim', 'the first window'), ('first', 'my first turn'), ('turn', 'my turn'), ('chosen', 'a card chosen'), ('rival', 'a rival plans'), ('order', 'the plans run'), ('run', 'somebody runs'), ('car', 'which car?'), ('who', 'which rival?'), ('loot', 'which loot?'), ('hit', 'a hit'), ('stage', 'end of a stage'), ('end', 'end of the game')]
 n = [{(c['size'], c['moment']): c for c in json.load(open(f + '/counts.json'))} for f in (a, b)]; w, h = 300, round(300 * int(z.split('x')[1]) / int(z.split('x')[0])); S = Image.new('RGB', (len(M) * (w + 10) + 10, 2 * (h + 40) + 10), '#f4efe4'); d = ImageDraw.Draw(S); f = ImageFont.load_default(17)
 for r, q in enumerate((a, b)):
     for i, (m, t) in enumerate(M):

@@ -6,9 +6,9 @@ const FIRST = (() => {
     { name: 'The Inspector', goal: 'Take no ticket this round', tag: 'Take no ticket', test: F => !F.tix, show: F => F.tix ? `You took ${F.tix} ticket${F.tix === 1 ? '' : 's'}.` : 'You took no ticket.' },
     { name: 'Two rounds on your own', goal: 'Most crumbs after round 5' }];
   const INTRO = [
-    '<h2>Steal the most crumbs in five rounds</h2><p class="aim">' + ['bag', 'cherry', 'tin'].map(k => `<span>${ART.loot(k)}${{ bag: '250+', cherry: 500, tin: 1000 }[k]}</span>`).join('') + '</p><p><b>On your turn</b> lay one plan card. When everybody has planned, the cards run one after the other.</p>',
-    '<h2>Now hit a rival</h2><p><b>Pop</b> clogs a rival\'s hand with your cork for good. Fire the most corks and win 1000 crumbs at the end.</p>',
-    '<h2>Now stay away from the Inspector</h2><p>His car and, after this run, his roof cost you a <b>ticket</b>: a useless card. <b>Whistle</b> sends him one car along.</p>',
+    '<h2>Steal the most crumbs in five rounds</h2><p class="aim">' + ['bag', 'cherry', 'tin'].map(k => `<span>${ART.loot(k)}${{ bag: '250 to 500', cherry: 500, tin: 1000 }[k]}</span>`).join('') + '</p><p><b>On your turn</b> lay one card: what your raccoon will do. When all have planned, it happens, card by card.</p>',
+    '<h2>Now hit a rival</h2><p><b>Pop</b> shoots a cork at a rival: a useless card in their hand. Shoot the most corks and win 1000 crumbs at the end.</p>',
+    '<h2>Now stay away from the cat</h2><p>He is the <b>Inspector</b>. In his car, or on his roof when the round ends, you get a ticket: a useless card. <b>Whistle</b> moves him one car.</p>',
     '<h2>Now play on your own</h2><p>Two rounds are left. Most crumbs wins.</p>'];
   const fresh = st => ({ st, tip: '', turns: 0, hits: 0, tix: 0, seen: {} });
   const card = (n, done) => `${done || ''}${INTRO[n]}<div class="col"><button class="btn main" data-v="go">${n ? 'Go on' : 'Start'}</button>${n && n < 3 ? '<button class="quiet" data-v="skip">I know this, stop helping</button>' : ''}</div>`;
