@@ -81,7 +81,7 @@ button:focus-visible{outline-color:#ffd977}
 #line{filter:drop-shadow(0 4px 6px #000a)}.now #say{background:linear-gradient(165deg,#b5372a,#8e2015);color:#fff3d6;box-shadow:inset 0 0 0 3px #a52c20,inset 0 0 0 4px #e0a48a}.two #btns{margin-top:0}
 /* actions and plans: paper cards with one thin printed line */
 .go{border-radius:5px;background:var(--paper);box-shadow:inset 0 0 0 3px #f5e8c6,inset 0 0 0 4px var(--teal),var(--drop)}.go small{color:inherit;margin-top:.12rem}.go .pic.ic{width:1.6em;margin:-.2em -.1em -.25em 0}.go.main small,.menu .go small,.go em{font-family:litho,sans-serif;font-weight:900;letter-spacing:0}.go.off small{font-size:.94rem}.go.off{opacity:1;filter:brightness(.52) saturate(.5)}.go.soft{background:linear-gradient(#d9ccb0,#c5b48f);box-shadow:inset 0 0 0 3px #d9ccb0,inset 0 0 0 4px #8d7b58,var(--drop)}.go.main{background:linear-gradient(165deg,#bd3a2c,#8e2015);box-shadow:inset 0 0 0 3px #a93024,inset 0 0 0 4px #e8b296,var(--drop)}
-.plate,.rest .plate{border:0;border-radius:5px;background:var(--paper);box-shadow:inset 0 0 0 3px #f5e8c6,inset 0 0 0 4px var(--teal),var(--drop);padding-bottom:.36rem}.plate>b{padding:0 .3rem}.plate u{background:none;right:.3rem;top:.22rem;font-size:1.08rem}.plate u .pic.ic{width:1.2em}.plate{padding-top:1.55rem}.plate .pic:not(.ic){width:3rem}.tall .plate{padding-bottom:.3rem}.tall .plate>b{min-height:0;padding:0 .15rem;font-size:.94rem;line-height:.92}.tall .plate .pic:not(.ic){flex:1 1 0;min-height:0;width:auto;max-width:3.2rem;height:3rem}
+.plate,.rest .plate{border:0;border-radius:5px;background:var(--paper);box-shadow:inset 0 0 0 3px #f5e8c6,inset 0 0 0 4px var(--teal),var(--drop);padding-bottom:.36rem}.plate>b{padding:0 .3rem}.plate u{background:none;right:.3rem;top:.22rem;font-size:1.08rem}.plate u .pic.ic{width:1.2em}.plate{padding-top:1.55rem}.plate .pic:not(.ic){width:3rem}.tall .plate{padding-bottom:.3rem}.tall .plate>b{min-height:0;padding:0 .15rem;font-size:.94rem;line-height:.92}.tall .plate .pic:not(.ic){flex:0 0 auto;width:2.5rem;max-width:92%;margin:0 auto}@media(min-height:800px){.tall .plate{justify-content:center;gap:.5rem}.tall .plate .pic:not(.ic){width:4.4rem}}
 .plate.dim{filter:brightness(.66) saturate(.65);background:var(--paper)}.plate.dim .pic:not(.ic){opacity:1}.rest .plate,.rest .plate.dim{filter:none}.plate.lit{animation:none;box-shadow:inset 0 0 0 3px #f5e8c6,inset 0 0 0 4px var(--teal),0 0 0 2px #ffd36a,0 0 14px 2px #ffb84a99,0 7px 14px #0009}.plate.open{box-shadow:inset 0 0 0 3px #f5e8c6,inset 0 0 0 4px var(--red),0 0 0 3px #ffd36a,0 12px 18px #000b}
 .plate i{left:-.18rem;top:-.42rem;color:#2c1604;background:radial-gradient(circle at 35% 28%,#fff0bd,#dba23c 46%,#9a6418 82%,#6a4210);box-shadow:inset 0 0 0 2px #7d4f1455,0 2px 4px #000a}
 #detail{border:0;border-radius:6px;background:var(--paper);box-shadow:inset 0 0 0 4px #f5e8c6,inset 0 0 0 5px var(--red),0 10px 26px #000d}
@@ -98,6 +98,8 @@ button:focus-visible{outline-color:#ffd977}
 #win{background:#0a0505b8}.sheet{border:0;border-radius:8px;background:linear-gradient(165deg,#f6e9c8,#ecdab0);box-shadow:inset 0 0 0 5px #f6e9c8,inset 0 0 0 6px var(--red),0 16px 50px #000e}.x{border-radius:5px;background:#5a2a18}.seg button,nav button{border-radius:5px;background:#e0cb9a}.seg [aria-pressed=true],nav [aria-pressed=true]{background:#23130c}.rank span{border-radius:2px}
 @media(min-width:900px){#goods{padding:0 .2rem}.chip{height:auto}.chip b{font-size:2.15rem}.chip .pic.ic{width:3.2rem;margin:-.7rem 0}.plate .pic:not(.ic){width:6.4rem}.plate{padding-top:1.7rem}.plate u{top:.4rem;right:.55rem;font-size:1.4rem}.plate{padding-bottom:.6rem}#title{padding-top:2.2rem}#title h1{font-size:3.6rem}#say{font-size:1.16rem}#card em{font-size:1.15rem}#card>b{font-size:1.4rem}}
 @keyframes up{from{transform:translateY(10px)}}
+body:not(.tall) .many:not(.tiny) .plate u{top:.5rem;left:auto;right:.35rem;text-align:right;font-size:1.15rem}
+.tall .many .plate u{right:.12rem;font-size:1rem}.tall .plate{padding-top:1.42rem}.tall .plate>b{line-height:.86}
 
 </style></head>
 <body>
@@ -500,10 +502,11 @@ return { choose: choose };
 <script >
 // show.js: what is on the table (DSDShow). `shown` follows the events one by one, never the engine's final state. All calls to the 3D table are here.
 window.DSDShow = (function () { 'use strict';
-var E = DSDEngine, K = E.K, W = DSDWords, $ = function (s) { return document.querySelector(s); }, S = null, shown = null, L = null, fast = false, hurry = false, wake = [], mine = {}, tags = [], busy = false;
+var E = DSDEngine, K = E.K, W = DSDWords, $ = function (s) { return document.querySelector(s); }, S = null, shown = null, L = null, fast = false, hurry = false, wake = [], mine = {}, born = 0, tags = [], busy = false;
 var three = function () { return window.DSDStage && DSDStage.on ? DSDStage : null; };
 function wait(ms) { if (fast || hurry) return Promise.resolve(); return new Promise(function (ok) { var t = setTimeout(end, ms * (S.first && S.first.stage < 4 ? 1.5 : 1) / S.speed); function end() { clearTimeout(t); wake.splice(wake.indexOf(end), 1); ok(); } wake.push(end); }); }
-function rush() { if (!busy) return; hurry = true; wake.slice().forEach(function (f) { f(); }); }
+function rush() { if (!busy || performance.now() - born < 120) return; // the tap that gave the answer is not a tap to hurry
+  hurry = true; wake.slice().forEach(function (f) { f(); }); }
 function seen(p) { return p && !fast ? Promise.race([p, new Promise(function (ok) { wake.push(ok); setTimeout(ok, 2600); })]) : Promise.resolve(); } // a 3D move never holds the game up
 var art = window.DSD_TOYS || null;
 function pic(id, cls) { var c = art && art[id]; return c ? '<span class="pic ' + (cls || '') + '" style="background-position:' + (c[0] * 100 / 9) + '% ' + (c[1] * 100 / (art._rows - 1)) + '%"></span>' : '<span class="pic none ' + (cls || '') + '"></span>'; }
@@ -607,7 +610,7 @@ async function flip(e) {
   await wait(k.id === 'shift' ? (known ? 260 : 900) : known ? 760 : 1900); S.met[e.id] = 1; if (big) { card(e.id); await wait(known ? 140 : 240); } var t = three(), m = k.kind === 'helper' ? 'mad' : MOOD[e.id]; if (m === 'mad') DSDSound.play('bad'); if (t && m && !hurry && !fast) { var q = t.play({ k: 'mood', m: m }); if (!known) await seen(q); }
 }
 async function play(list, hook) {
-  if (!list.length) return; busy = true; hurry = false; var open = false;
+  if (!list.length) return; busy = true; born = performance.now(); hurry = false; var open = false;
   for (var i = 0; i < list.length; i++) { var e = list[i];
     if (e.e === 'flip' || e.e === 'end') { if (open) { open = false; await rivalsMove(); await wait(shown.card === 'shift' ? 800 : 380); } if (e.e === 'flip' && S.turn && !hurry && !fast && mine.people && !mine.built) { say(W.after(shown.card, mine, S.turn)); await wait(520); } if (hook) { hurry = hurry && !(hook.stops && hook.stops(e)); await hook(e, i); } }
     if (e.e === 'flip') { apply(e); await flip(e); continue; }
