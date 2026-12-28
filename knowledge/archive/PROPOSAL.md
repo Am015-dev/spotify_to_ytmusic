@@ -2,7 +2,9 @@
 A proposal, not a rule. Back to [start](../START.md). Sizes are tracked files; "who refers" is a text search of the whole repo (code and notes), so a name built at run time could be missed.
 
 ## Already moved (nothing outside the archive referred to them)
-`BRIEF-LAWS-FIX.md`, `BRIEF-PUBLISH.md` to `archive/briefs/`; `REFERENCE-UI.md`, `WORKER-COMMON.md`, `free-assets-skill-ref.md` to `archive/`.
+`BRIEF-PUBLISH.md` to `archive/briefs/`; `WORKER-COMMON.md`, `free-assets-skill-ref.md` to `archive/`.
+
+`BRIEF-LAWS-FIX.md` and `REFERENCE-UI.md` stay in `games-src/` for now: the new pages `teaching.md` and `screens.md` link to them. Archive them when those pages carry the rules themselves.
 
 ## Do first
 1. `games-src/iron-meridian/`: notes that do not belong in a public repo.
