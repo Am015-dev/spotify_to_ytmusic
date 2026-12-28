@@ -20,13 +20,16 @@ Example: github.com/ezjones/cab-9-chase (MIT, 2026 Ez Jones): 37.5 s of film, ab
 | **What our own trials taught us, where we are still behind the example** (read before every job) | `wiki/10-what-we-learned.md` |
 | **Our own code to take over**, by need | `wiki/11-our-code.md` |
 | **Words that work instead of "realistic"**, the order of steps, the ladder | `wiki/12-words.md` |
+| **Step by step prompts that work** (street, jet, a whole game), what each step asks for in detail | `wiki/13-step-prompts.md` |
 
-**The six rules that hold for every job**
+**The eight rules that hold for every job**
 1. One picture first. Nothing else is built before the owner's yes.
 2. Everything is a function of time: same moment, same picture, always.
 3. One list for each hit: movement, sparks, light, sound and words read the same row.
 4. Dirt, layers and difference, never flat colours; and ONE hero that is warmer and sharper than the rest.
 5. It is a game: the camera stands still in play, spaces and numbers can be read at 402x724, nothing is drawn at rest, reduced motion gets stills, less than three flashes a second.
 6. The picture is round 1 of 4. After it come the grey film with numbers, then weight, then the full film: a job that stops at a beautiful still is a quarter done.
+7. Every press of the player is SEEN within a tenth of a second at phone size; a new effect is never weaker than the old one.
+8. The look changes no rule: same dice with and without it, numbers compared, test handed in.
 Demo of the code: serve `code/` and open `demo.html` (wet street, neon, rooms, worn paint; `?n=` = pictures added up). `node code/motion.js` tests the movement part. If you use the code in a game, keep its first comment and add the credit line of `code/LICENSE-cab-9-chase` to the game's credits.
-Found something new? Add it to the page it belongs to, with date and number, instead of a new file.
+The pages live in `knowledge/3d-look/` (this skill's `wiki` points there; the start of all knowledge is `knowledge/START.md`). Found something new? Add it to the page it belongs to, with date and number, instead of a new file.

@@ -1,6 +1,6 @@
 # Challenge result (7 Dec 2026): after the challenge pass
 
-Before numbers: CHALLENGE-BASELINE.md. Same bots and harness (`gloamwar/bench.js`, `wildhaven/bench.js`). Sample sizes are small
+Before numbers: ../knowledge/archive/CHALLENGE-BASELINE.md. Same bots and harness (`gloamwar/bench.js`, `wildhaven/bench.js`). Sample sizes are small
 (Basileia 6 games per bot per chapter after; 1 game = 1-7 s CPU); a cell is +-20 points, the totals are the reliable part.
 
 ## Verdict

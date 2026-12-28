@@ -1,0 +1,11 @@
+# Loose ends in flight (28 Dec). Sheet: `loose-ends.jpg`, phone, same seed and same second before and after
+1. **Dash** (`actor-weapons.js`, M==25): eleven cold lines of different length behind the ship, over the way flown plus up to 90 px; their ends run after the ship and they thin out, gone .4 s after the dash ends. They lie under the ship and under every enemy shot. Shield and EMP code untouched; the shield is on the sheet, the EMP was not photographed again.
+2. **Skins** (`actor-ships.js` SKINS): the game's only skins are the bought colours of the hangar (Dusk, Lagoon, Ghost). They now paint hull, lights and flame of all nine ships. Looked at on Courier and Triplet only. Dusk on Triplet is close to its own copper: the orange flame tells them apart; Lagoon on Swing (teal by itself) is probably close too.
+3. **Slowed enemies** (M==27): nine claws of ice and a pale film while the frost lasts; gates and bosses get none, they are never slowed. When a power-up slows the whole world: three thin bows round each enemy; written, NOT yet seen in a picture.
+4. **Walker and tank** (`actor-fleet.js` rim, `actor-fleet-rich.js`): lighter paint, two warm lamps each, a thin edge of lamp light only on what looks up. Seen on phone and laptop, placed by the test, not met in a real wave.
+5. **Signs on the phone** (`city.js`, `city-glsl.js`, uniform `sign`): letters at a fifth of their light, screens and long tubes less strongly. Measured on three pictures: sign pixels from grey 37 to 22 of 100, their brightest twentieth from 67 to 43. Laptop signs unchanged. No shot was touched.
+6. **Hook lines elsewhere:** `actor.js` (paint and flame of a skin), `parts/render/film.js` (`F.A.opt.skin=GA.theme`).
+7. **Test:** `qa/film-test.js` once, on the merged branch: rules and fall, 0 failed. No rule, damage or HUD line changed.
+8. **Speed:** not compared before and after; no new draw call, at most one more quad per slowed enemy.
+9. **Found, not changed (JOIN):** a skin also puts a colour filter on the game's own canvas (`garage.js` applyTheme). In the new look that turns the enemy shots away from pink while the city stays. My pictures were taken without that filter.
+10. **Not done:** not published, `games/mainhattan-nightrun` untouched, no real phone.

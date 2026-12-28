@@ -28,7 +28,7 @@ The laptop made the pictures; the Linux session wires them in, tests and deploys
 - `forest_*` (11), `bev_*` (4) and `sev_*` (16): 256×256, for the square spot art (`kind` `forest`, `bev`, `sev`).
 - `basic_*` (8): 320×205 (100:64, the same shape as the `basic` SVG viewBox).
 - To wire them, add each key to `art/manifest.json` `items` so `build.py` `art_js()` embeds it in `HB_ART`. Then have `spotArt` return an `<img>` (or a background) from `HB_ART[key]`, and keep the SVG as the fallback when the key is missing. About 1 MB in total if every key is embedded.
-- Also see `../BOARD-ART-AUDIT.md` (the `.tbl` CSS layer hides the painted table).
+- Also see `../../knowledge/archive/BOARD-ART-AUDIT.md` (the `.tbl` CSS layer hides the painted table).
 
 ## Music
 `../audio/hollowbough/treblo/`: ten Treblo instrumentals (5 cues × a/b). See the README there.

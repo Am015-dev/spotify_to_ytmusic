@@ -1,8 +1,8 @@
 /* The films of worker ACT: 20 s of real play on a clock that is stepped picture by picture, so the seconds are the game's own even on a machine without a graphics card.
-   node proof/film/act-film.js <phone|laptop> <old|new> <grey|colour> <folder> [seconds] [first picture]   (python3 build.py first). Pictures go to <folder>, log.json tells what happened when. */
+   node proof/film/act-film.js <phone|laptop> <old|new> <grey|colour> <folder> [seconds] [first picture]   (python3 build.py first). SCENE=adventure,seed,moves played before = another moment. Pictures go to <folder>, log.json tells what happened when. */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http');
 const [size, look, tone, out, secs, from] = process.argv.slice(2), FPS = 24, MS = 1000 / FPS, phone = size === 'phone', R = path.join(__dirname, '..', '..');
-const SCENE = { adv: 'bell', seed: 15, moves: 101 };
+const [adv, seed, moves] = (process.env.SCENE || 'bell,15,101').split(','), SCENE = { adv, seed: +seed, moves: +moves };
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const srv = http.createServer((q, r) => { const u = q.url.split('?')[0], f = u === '/' ? path.join(R, 'hoardbreakers.html') : path.join(R, '..', '..', 'games', 'hoardbreakers', u); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': u.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8' }); r.end(e ? '' : b); }); }).listen(0);
@@ -10,20 +10,24 @@ const SCENE = { adv: 'bell', seed: 15, moves: 101 };
   p.on('pageerror', e => errs.push(e.message)); await p.clock.install({ time: 0 });
   await p.addInitScript(({ grey }) => {
     let s = 7; Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; localStorage.setItem('hb_set', JSON.stringify({ speed: 1, mute: true }));
-    window.LOG = []; let show; Object.defineProperty(window, 'HBSHOW', { get: () => show, set: f => { show = T => { const S = f(T); return new Proxy(S, { get: (o, k) => { const f0 = o[k]; return typeof f0 === 'function' ? function (e) { if (!LOG.some(l => l[2] === e)) { LOG.push([performance.now(), k, e]); window.EV = [k, e]; } return f0.apply(this, arguments); } : f0; } }); }; } });
+    window.LOG = []; let show; Object.defineProperty(window, 'HBSHOW', { get: () => show, set: f => { show = T => { const S = f(T); return window.SH = new Proxy(S, { get: (o, k) => { const f0 = o[k]; return typeof f0 === 'function' ? function (e) { if (!LOG.some(l => l[2] === e)) { LOG.push([performance.now(), k, e]); window.EV = [k, e]; } return f0.apply(this, arguments); } : f0; } }); }; } });
     let fig; Object.defineProperty(window, 'HB3F', { get: () => fig, set: f => { fig = K => { const r = f(K); window.FIGS = r; const t = r.tick; r.tick = function () { const q = t.apply(this, arguments); if (grey) shade(r.all()); return q; }; return r; }; } });
     function shade(F) { for (const id in F) { const o = F[id], h = id[0] === 'h'; o.g.traverse(m => { const a = m.material; if (!a || a.greyed || !a.isMeshLambertMaterial) return; const key0 = a.customProgramCacheKey(); a.greyed = 1; const old = a.onBeforeCompile; a.onBeforeCompile = function (s, r) { if (old) old(s, r); s.fragmentShader = s.fragmentShader.replace('#include <alphatest_fragment>', '#include <alphatest_fragment>\n{ float g = dot(diffuseColor.rgb, vec3(.3,.59,.11)); diffuseColor.rgb = vec3(' + (h ? '.50 + .55 * g' : '.012 + .06 * g') + '); }'); }; a.customProgramCacheKey = () => key0 + 'grey' + h; a.needsUpdate = true; }); } }
   }, { grey: tone === 'grey' });
   await p.goto('http://localhost:' + srv.address().port + '/?look=' + (look === 'new' ? 'film' : '3d')); await p.waitForTimeout(2500);
   if (look === 'new' && !(await p.evaluate(() => !!window.HB3K))) await p.addScriptTag({ url: '/models/look3d.js' });   // look=film leaves machines without a graphics card alone; this one is filmed all the same
-  await p.waitForFunction(() => window.HB3K); if (tone === 'grey') await p.addStyleTag({ content: 'html{filter:grayscale(1)}' });
+  await p.waitForFunction(() => window.HB3K); await p.evaluate(() => Object.defineProperty(HB3K, 'must', { get: () => true, set: () => { } }));   // else a slow machine goes back to the flat table
+  if (tone === 'grey') await p.addStyleTag({ content: 'html{filter:grayscale(1)}' });
   await p.evaluate(S => { HBU.fast = true; const G = HBE.newGame({ adv: S.adv, lvl: 'normal', seed: S.seed, heroes: ['fighter', 'cleric', 'rogue'].map((id, i) => ({ id, ctl: i ? 'ai' : 'me', deck: HBD.HEROES[id].strong })) }); for (let i = 0; i < S.moves && !G.over; i++) HBE.apply(G, HBAI.think(G).m); window.FILMG = G; }, SCENE);
   await p.evaluate(() => { HBU.fast = true; HB.begin(FILMG); }); const sync = () => p.evaluate(ms => document.getAnimations().forEach(a => { if (a.playState !== 'finished' || a.pending) { a.pause(); a.currentTime = (a.currentTime || 0) + ms; } if (a.effect && a.currentTime >= a.effect.getComputedTiming().endTime) a.finish(); }), MS);
   const go = () => p.evaluate(() => { HBU.fast = false; const G = HB.state(), a = HBE.actor(G); if (!HB.busy() && a >= 0 && G.heroes[a].ctl === 'me' && !G.over) HB.act(HBAI.think(G).m); });
   await p.waitForTimeout(7000);   // the clock runs while pictures are cut (they are cut by the millisecond), then it stands
-  await p.evaluate(() => { HB3K.must = true; HB3.look(HB.view().heroes[HB.view().cur], true, {}); }); await p.waitForTimeout(12000); await p.waitForFunction(() => !HB.busy()); await p.clock.pauseAt(200000); await p.clock.runFor(500); await p.evaluate(() => { HB3K.ms = 1; HB3K.gap = 34; });   // else the table spares this slow machine and leaves pictures out
+  await p.waitForFunction(() => window.HB3, null, { timeout: 90000 }); await p.evaluate(() => { HB3.look(HB.view().heroes[HB.view().cur], true, {}); }); await p.waitForTimeout(12000); await p.waitForFunction(() => !HB.busy()); await p.clock.pauseAt(200000); await p.clock.runFor(500); await p.evaluate(() => { HB3K.ms = 1; HB3K.gap = 34; });   // else the table spares this slow machine and leaves pictures out
   const bar = '<div id="FB" style="position:fixed;left:0;top:0;right:0;z-index:99999;background:#000;color:#fff;font:700 ' + (phone ? 13 : 17) + 'px monospace;padding:3px 8px;white-space:pre"></div>'; await p.evaluate(h => document.documentElement.insertAdjacentHTML('beforeend', h), bar);
   const N = Math.round((+secs || 20) * FPS); let idle = 0; await p.evaluate(() => { LOG.length = 0; window.T0 = performance.now(); });
+  if (process.env.STAGED) await p.evaluate(() => {   // STAGED=1: moments the 20 s do not have, played by the game's own event films, one after the other
+    HBU.busy = true; HBU.fast = false; const V = HB.view(), h = V.heroes[0], m = V.mons.slice().sort((a, b) => Math.hypot(a.x - h.x, a.y - h.y) - Math.hypot(b.x - h.x, b.y - h.y))[0], n = (k, x) => ({ e: 'spawn', uid: 900 + x, k, x: h.x + x, y: h.y }), blow = (uid, hit) => ({ uid, h: 0, r: hit ? 17 : 3, atk: 6, ac: 17, hit, dmg: 1 });
+    (async () => { await SH.spawn(n('jelly', 1)); await SH.spawn(n('brute', -1)); await SH.mroll(blow(m.uid, false)); await SH.mroll(blow(901, true)); await SH.hurt({ h: 0, n: 1, hp: 3, why: 'Drift Jelly' }); await SH.mroll(blow(899, false)); await SH.mroll(blow(899, true)); await SH.hurt({ h: 0, n: 3, hp: 0, down: 1, why: 'Tusk Brute' }); await SH.heal({ h: 0, n: 4, hp: 4, up: 1 }); })(); });
   for (let i = 0; i < N; i++) {
     if (await p.evaluate(() => !HB.busy())) { if (idle++ > 8) { idle = 0; await go(); } } else idle = 0;
     await p.clock.runFor(MS); await sync();
