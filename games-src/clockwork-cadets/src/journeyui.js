@@ -18,7 +18,7 @@ window.CCJourney = (function () { 'use strict';
   /* only what the engine counts: g = the table at the end, m = my own part, counted from the events */
   var AIM = [null,
     [['The heart keeps 4 or more', function (g) { return g.bomb.hp >= 4; }], ['Done by round 12', function (g) { return g.round <= 12; }]],
-    [['The school loses nothing', function (g) { return g.hp === g.max; }], ['Done by round 12', function (g) { return g.round <= 12; }]],
+    [['The school loses nothing', function (g) { return g.hp === g.max; }], ['Done by round 15', function (g) { return g.round <= 15; }]],
     [['No order of his reaches level 3', function (g, m) { return !m.gun; }], ['Done by round 7', function (g) { return g.round <= 7; }]],
     [['The team fells 25 beetles', function (g) { return g.felled >= 25; }], ['Done by round 8', function (g) { return g.round <= 8; }]],
     [['The heart keeps 3 or more', function (g) { return g.bomb.hp >= 3; }], ['The team fells 25 beetles', function (g) { return g.felled >= 25; }]],

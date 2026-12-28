@@ -911,7 +911,7 @@
    "init": "CC_AI.seed(seed);return {g:CC_ENGINE.newGame({mission:1,level:level,seed:seed,cadets:['okko','dorrit','fenja'],sand:false}),level:level}",
    "mine": "S.g.q.who===0",
    "legal": "return S.g.q.opts.map(function(x,i){return i})",
-   "rival": "CC_AI.choose(S.g,S.level)",
+   "rival": "CC_AI.choose(S.g,S.level,0)",
    "hint": "CC_AI.choose(S.g,'normal')",
    "apply": "CC_ENGINE.answer(S.g,m);return 0",
    "over": "!S.g.q",

@@ -3,10 +3,10 @@
 const CC_AI = (() => {
 const E = typeof CC_ENGINE !== 'undefined' ? CC_ENGINE : require('./engine.js'), S = E.see, { DR, DC, K, RC } = E;
 // n: thoughts for one choice. wild: how often a partner answers on impulse. learn: how often a quick answer follows the best result so far
-const LEVEL = { easy: { n: 30, wild: 0.12, far: 0, learn: 0.65 }, normal: { n: 150, wild: 0, far: 1, learn: 0.8 }, hard: { n: 180, wild: 0, far: 1, learn: 0.8 }, guard: { n: 60, wild: 0, far: 0, learn: 0.8 } };   // guard: helpers who never act on impulse, for the first game and the easier offer
+const LEVEL = { easy: { n: 30, wild: 0.12, far: 0, learn: 0.65 }, normal: { n: 150, wild: 0, far: 1, learn: 0.8 }, hard: { n: 180, wild: 0, far: 1, learn: 0.8 }, guard: { n: 60, wild: 0, far: 0, learn: 0.8 } };   // guard: the steadiest helpers, for the first game and the easier offer
 // Easy partners in missions 1 to 3, set by measuring: with one careful player the team wins about 60 % there on Easy
 const EASY = { 1: { wild: 0.75 }, 2: { n: 40, wild: 0.1 }, 3: { n: 20, wild: 0.9 } };
-const HELP = { easy: { 1: { wild: 0.7 }, 2: { n: 60, wild: 0.15, far: 1 }, 3: { wild: 0.3 } }, normal: { 1: { wild: 0.5 }, 3: { wild: 0.4 } }, guard: {} };   // the same for the helpers of a person, by level and mission: set by measuring with sim.js careful+easy, random+easy and so on
+const HELP = { easy: { 1: { wild: 0.6 }, 2: { n: 60, wild: 0.15, far: 1 }, 3: { wild: 0.6 }, 7: { n: 150, wild: 0, far: 1 }, 8: { n: 150, wild: 0, far: 1 } }, normal: { 1: { wild: 0.8 }, 3: { wild: 0.5 } }, guard: { 1: { wild: 0.3 } } };   // the same for the helpers of a person, by level and mission: set by measuring with sim.js careful+easy, random+easy and so on
 let seed = 7; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) | 0; return ((seed >>> 8) & 0xffff) / 65536; };
 const man = (a, b, c, d) => Math.abs(a - c) + Math.abs(b - d);
 const mapOf = (G, id, L) => { const c = CACHE[id + G.m + (G.wall < 99 ? '/' + G.wall : '')]; if (c) return c; return CACHE[id + G.m + (G.wall < 99 ? '/' + G.wall : '')] = S.flood(G, L); }, CACHE = {};
@@ -31,9 +31,9 @@ const TURN = { sickle: 1, drum: 1, boiler: 1, coil: 1, side: 1 };
 const WALK = { lance: 1, side: 1.3, dash: 1, tilt: 1.7, burner: 3, engine: 2 };
 // ---------- partners of a person: helpers, not winners ----------
 // LEAD: the seat of the person while a partner thinks on Easy or Normal, else -1. The deed that wins the mission is left to that seat:
-// 0 the glass hearts and the last 3 beetles; 1, 5, 8 shove or tow the heart; 2, 7 the last glass piece; 3, 10 the last hits on the king; 6 the last glass heart (and the last step into the top row); 4, 9 need every suit, so nothing to leave.
+// 0 the glass hearts and the last 3 beetles; 1 shove or tow the heart; 5 the way to the last pad; 8 the last 6 spaces; 2, 7 the last glass piece; 3, 10 the last hits on the king; 6 the last glass heart (and the last step into the top row); 4, 9 need every suit, so nothing to leave.
 let LEAD = -1, PEN = 0;
-const TOLL = { 0: 60, 1: 14, 2: 90, 3: 26, 5: 14, 6: 40, 7: 90, 8: 24, 10: 26 }, KEEP = { 2: 1, 3: 3, 6: 1, 7: 1, 10: 3 };
+const TOLL = { 0: 60, 1: 14, 2: 90, 3: 26, 5: 14, 6: 40, 7: 90, 8: 24, 10: 26 }, KEEP = { 2: 1, 3: 3, 5: 48, 6: 1, 7: 1, 8: 6, 10: 3 };
 function left(G) {   // how much of the deed is still to be done
   if (G.bomb) { const [r, c] = goalOf(G); return (G.m === 5 ? 40 * (3 - G.pads) : 0) + (G.m === 8 ? mapOf(G, 'dep' + [r, c], [[r, c]])[K(G.bomb.r, G.bomb.c)] || 0 : man(G.bomb.r, G.bomb.c, r, c)); }
   if (G.m === 2 || G.m === 7) return G.shards.filter(s => s.st === 'board' || s.st === 'carry' && s.by === LEAD).length;
@@ -43,8 +43,8 @@ function left(G) {   // how much of the deed is still to be done
 const alarm = G => G.bomb ? G.bomb.hp <= 1 : G.boss ? Object.values(G.boss.line).some(x => x.length > 2) : false;
 // one stretch of partner i inside a thought: what it takes away from the person costs PEN
 function lineBy(H, i, f) {
-  if (LEAD < 0 || i === LEAD || !TOLL[H.m]) return f(); const a = left(H), free = alarm(H);
-  try { return f(); } finally { if (!free) { const b = left(H), k = H.m === 0 && H.waves ? 3 : KEEP[H.m]; PEN += TOLL[H.m] * (H.over && H.over.win ? 40 : Math.max(0, k === undefined ? a - b : Math.min(a, k) - b)); } }
+  if (LEAD < 0 || i === LEAD || !TOLL[H.m]) return f(); const a = left(H), free = alarm(H), king = free && H.boss;   // in need the partners too hit the king, only the very last hit stays mine
+  try { return f(); } finally { if (!free || king) { const b = left(H), k = king ? 1 : H.m === 0 && H.waves ? 3 : H.m === 3 && H.easy ? 4 : KEEP[H.m]; PEN += TOLL[H.m] * (H.over && H.over.win ? 40 : Math.max(0, k === undefined ? a - b : Math.min(a, k) - b)); } }
 }
 // How good the table looks for the team. Bigger is better.
 function value(G) {

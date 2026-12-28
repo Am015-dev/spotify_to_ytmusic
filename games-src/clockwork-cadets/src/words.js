@@ -25,7 +25,7 @@ window.CCWords = (function () { 'use strict';
       case 'origin': line = pre + 'touch the suit it starts from.'; break;
       case 'copy': line = 'Touch the slot this card copies.'; break;
       case 'damage': line = 'You take ' + q.n + ' damage. Stop it?'; b(function (x) { return x.take; }, 'Take it'); b(function (x) { return x.boiler !== undefined; }, function (x) { return 'Burst boiler, slot ' + (x.boiler + 1); }); b(function (x) { return x.shield !== undefined; }, 'Hand in a beetle'); b(function (x) { return x.plan; }, function (x) { return cn(x.plan); }); break;
-      case 'repair': line = 'You may repair 1 damage. Touch it.'; b(function (x) { return x.no; }, 'Leave it'); b(function (x) { return x.sys; }, function (x) { return cn(x.sys); }); break;
+      case 'repair': line = (q.why === 'pad' ? 'You are on a pad: ' : 'You may repair: ') + 'touch 1 damage plate.'; b(function (x) { return x.no; }, 'Leave it'); b(function (x) { return x.sys; }, function (x) { return cn(x.sys); }); break;
       case 'cover': line = 'Touch the slot this fault covers.'; break;
       case 'search': line = 'Take 1 card out of the deck.'; break;
       case 'slot': line = 'Put this card in a slot.'; break;

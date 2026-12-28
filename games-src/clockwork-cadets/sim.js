@@ -12,9 +12,10 @@ if (isMainThread) {
   });
 } else {
   const E = require('./src/engine.js'), A = workerData.who === 'random' ? null : require('./src/ai.js'); if (process.env.HELP) for (const l of ['easy', 'normal']) A.HELP[l][workerData.m] = JSON.parse(process.env.HELP);   // tuning: HELP='{"wild":0.4}'
+  if (A) A.LEVEL.learner = { n: 30, wild: 0.15, far: 0, learn: 0.65 };   // somebody in the first game: sensible, short-sighted, sometimes on impulse
   const { m, lv, who, c, seeds, until } = workerData;
-  const team = /^(random|careful)\+/.test(who), help = who.split('+')[1];   // random+easy, careful+normal: seat 0 is the person, the others help at that level
-  const lvOf = w => team ? (w === 0 ? 'normal' : help) : who === 'normal+easy' ? (w === 0 ? 'normal' : 'easy') : who;   // the level of the seat that is to answer
+  const team = /^(random|careful|learner)\+/.test(who), help = who.split('+')[1];   // random+easy, careful+normal: seat 0 is the person, the others help at that level
+  const lvOf = w => team ? (w === 0 ? who[0] === 'l' ? 'learner' : 'normal' : help) : who === 'normal+easy' ? (w === 0 ? 'normal' : 'easy') : who;   // the level of the seat that is to answer
   for (const seed of seeds) {
     if (Date.now() > until) break;
     let rs = seed * 7919 + 13; const rnd = k => { rs = (Math.imul(rs, 1103515245) + 12345) & 0x7fffffff; return (rs >>> 8) % k; }; if (A) A.seed(seed);
