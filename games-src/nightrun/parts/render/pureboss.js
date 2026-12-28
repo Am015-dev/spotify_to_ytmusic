@@ -17,18 +17,20 @@ const PB=window.PB={hud:0,   // >0 while a HUD function runs (qa/pureprobe.js co
       if(l.t<2*BT.spb)this.pic('fx-eb-aim-line',700,0,1400,10,0,.9);else this.pic('fx-eb-laser-sweep',700,0,1400,40,0,.95);ctx.restore();}
     const wd=(wcv!==cv?1.9:1.2)*(ak===6?e.r*3.6*b.width/b.height:e.r*[3.6,3.4,3,3.2,3.2,3.6,0,3.4,3.4,3.4][ak]),   // art only (e.r stays the hitbox); a phone boss body is >= 40% of the short side
       mv=UIK.boss[nm]&&UIK.boss[nm].move||'air',by=mv==='air'?Math.sin(t*1.6)*3:0,tl=mv==='air'?Math.sin(t*.9)*.035:0;
-    {const R=wd*.9,g=ctx.createRadialGradient(e.x,e.y,R*.7,e.x,e.y,R*1.9);g.addColorStop(0,'rgba(0,0,0,.2)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.save();ctx.fillStyle=g;ctx.fillRect(e.x-R*1.9,e.y-R*1.9,R*3.8,R*3.8);ctx.restore();}   // W239: a soft vignette (<= 20%) on the backdrop band behind the boss, never on its pixels (drawn before it)
+    const LT=FILMV.live?.9:undefined,spr=w=>{if(LT)ctx.filter='brightness(1.45)';SPR.boss(e,nm,w,by,tl,e.flash>0);if(LT)ctx.filter='none';};   // film look: lifted and rim-lit, so the boss stands off the dark city
+    const mod=FILMV.has(e),ink=mod?(w,h,fn)=>{const o=ctx;ctx=this.NO||(this.NO=document.createElement('canvas').getContext('2d'));try{fn();}finally{ctx=o;}}:PURL.ink.bind(PURL);   // a boss with a model of its own (film.js): the sprite still does its sums (the rules read e._dw, e._dh, e.y), but paints nothing
+    if(!mod){const R=wd*.9,g=ctx.createRadialGradient(e.x,e.y,R*.7,e.x,e.y,R*1.9);g.addColorStop(0,'rgba(0,0,0,.2)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.save();ctx.fillStyle=g;ctx.fillRect(e.x-R*1.9,e.y-R*1.9,R*3.8,R*3.8);ctx.restore();}   // W239: a soft vignette (<= 20%) on the backdrop band behind the boss, never on its pixels (drawn before it)
     ctx.save();ctx.translate(e.x,e.y);
     if(rotMode){const f=Math.min(1,PB.maxW()/(e._dw||wd*1.2));ctx.rotate(Math.PI/2);   // portrait: the world is turned upright by render(), so turn the sheet back (feet down), shrunk to fit and centred on the hitbox
-      const bw=wd*f*1.5+12;PURL.ink(bw,bw*b.height/b.width+12,()=>SPR.boss(e,nm,wd*f,by,tl,e.flash>0));const w=e._dw||0,h=e._dh||0;e._bb={x0:e.x-h/2,x1:e.x+h/2,y0:e.y-w/2,y1:e.y+w/2,cx:e.x,cy:e.y};}
-    else{const bw=wd*1.5+12;PURL.ink(bw,bw*b.height/b.width+12,()=>SPR.boss(e,nm,wd,by,tl,e.flash>0));}   // W244: boss in the same outline / shadow / lit edge as every ship
+      const bw=wd*f*1.5+12;ink(bw,bw*b.height/b.width+12,()=>spr(wd*f),LT);const w=e._dw||0,h=e._dh||0;e._bb={x0:e.x-h/2,x1:e.x+h/2,y0:e.y-w/2,y1:e.y+w/2,cx:e.x,cy:e.y};}
+    else{const bw=wd*1.5+12;ink(bw,bw*b.height/b.width+12,()=>spr(wd),LT);}   // W244: boss in the same outline / shadow / lit edge as every ship
     if(e.b2s)this.shield(e,t);ctx.restore();return true;},
   maxW(){return H*.84*.9;},   // phone: the body is at most 90% of the play width left after an 8% margin on each side
   keep(e){if(!rotMode||!e._dw)return;const hw=e._dw/2+H*.1;e.y=clamp(e.y,hw,H-hw);},   // the boss stays inside the field (its y is the screen's x)
   gate(e,t){ctx.save();ctx.translate(e.x,0);const top=e.gy-e.gap/2,bot=e.gy+e.gap/2,fl=e.flash>0;
     if(e.on){for(const [y0,y1] of[[0,top],[bot,H]])this.pic('fx-eb-laser-sweep',0,(y0+y1)/2,y1-y0,36,Math.PI/2,.95);}
     else if(e.tele){for(const [y0,y1] of[[0,top],[bot,H]])this.pic('fx-eb-aim-line',0,(y0+y1)/2,y1-y0,8,Math.PI/2,.5+.4*Math.abs(Math.sin(t*8)));}
-    for(const y of[top,bot])if(!FOEART.post(e,y,y===top,fl))gatePost(y,y===top,fl);
+    if(!FILMV.has(e))for(const y of[top,bot])if(!FOEART.post(e,y,y===top,fl))gatePost(y,y===top,fl);
     ctx.restore();return true;},
   // W302: ONE owner for every enemy shot. The owner's shot pictures (painted on black) are gradient-mapped once to the reserved enemy hue (alpha from
   // their own light: dark -> clear, mid -> danger pink, hot -> white), then each size gets a dark ink outline (8 offset copies of the silhouette) and is
