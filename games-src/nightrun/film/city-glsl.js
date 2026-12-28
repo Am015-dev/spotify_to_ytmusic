@@ -17,7 +17,7 @@ void main(){vec3 q=p*B.xyz;q.xz*=1.-D.xy*p.y;vec3 m=n;m.y+=(abs(n.x)*D.x*B.x+abs
  gl_Position=VP*vec4(W.x,W.y*flip,W.z,1);}`;
 const BOXF=HEAD+`#define LOW __LOW__
 in vec3 W,L,N,Nl;in vec3 col;flat in vec4 K;flat in vec4 X;flat in vec3 S;out vec4 o;
-uniform vec3 eye;uniform float T;uniform sampler2D NZ,GL,LM,MR;uniform vec4 lx;uniform vec3 fogLo,fogHi,amb,low;uniform float dens,cx,wet,litK;uniform vec2 R;uniform vec4 river;uniform vec3 acc[5];uniform float grey;
+uniform vec3 eye;uniform float T;uniform sampler2D NZ,GL,LM,MR;uniform vec4 lx;uniform vec3 fogLo,fogHi,amb,low;uniform float dens,cx,wet,litK,sign;uniform vec2 R;uniform vec4 river;uniform vec3 acc[5];uniform float grey;
 `+LIB+`
 vec4 nz(vec2 p){return texture(NZ,p);}
 float fb(vec2 p){return nz(p).x*.55+nz(p*3.1+.37).y*.3+nz(p*9.7+.11).z*.15;}
@@ -76,16 +76,16 @@ void main(){vec3 V=W-eye;float dist=length(V);V/=dist;vec3 n=normalize(N);if(gre
    if(st==4&&e2.x>.40)c*=1.35;
   }
   c=mix(c,far_,blend);}
- else if(k==2){c=col*K.z;}
+ else if(k==2){c=col*K.z*(max(S.x,max(S.y,S.z))>6.?mix(1.,sign,.8):1.);}
  else if(k==3){vec2 f=vec2((u+wd*.5)/wd,L.y/S.y);float fc=abs(Nl.z)>.5&&X.w<.5?1.:0.;if(fc<.5&&!roof)c=col*.03;else{vec2 g=(f-.5)*1.22+.5;float in01=step(abs(g.x-.5),.5)*step(abs(g.y-.5),.5);float dd=in01>.5?gly(K.w,g):1.2;
-   float fl=seed>.93?.35+.65*step(.35,nz(vec2(T*.9,seed*7.)).x):1.;float aa=max(fwidth(dd),.02);float core=smoothstep(.16+aa,.16-aa,dd),halo=exp(-dd*5.)*.42;c=(mix(col,vec3(1),.10*core)*core*K.z*.62+col*halo*K.z*.35+col*.03)*fl+vec3(.006);}c+=vec3(.01)*lights(P,n);}
+   float fl=seed>.93?.35+.65*step(.35,nz(vec2(T*.9,seed*7.)).x):1.;float aa=max(fwidth(dd),.02);float core=smoothstep(.16+aa,.16-aa,dd),halo=exp(-dd*5.)*.42;c=(mix(col,vec3(1),.10*core)*core*K.z*.62+col*halo*K.z*.35+col*.03)*fl*sign+vec3(.006);}c+=vec3(.01)*lights(P,n);}
  else if(k==4){vec2 q=vec2((u+wd*.5),L.y);vec2 z=q/vec2(wd,S.y);vec3 sc=vec3(0);float t=T*.4+seed*20.;vec2 pc=(z-.5)*vec2(wd/S.y,1.);int m=int(K.w+.5);vec3 c1=col,c2=acc[int(seed*4.99)];
    if(m==0){float a=atan(pc.y+.35,pc.x);sc=mix(c1*.12,c2,smoothstep(.4,.6,sin(a*16.+t*2.)*.5+.5))*(.35+.65*z.y);sc=mix(sc,vec3(1),smoothstep(.26,.24,length(pc+vec2(0,.12))));}
    else if(m==1){float e=length(pc*vec2(.55,1.)*(1.+.8*abs(pc.x)));sc=c1*.18;float op=smoothstep(.36,.34,length(vec2(pc.x*.55,abs(pc.y)+.22))-.12);float r=length(pc-vec2(.12*sin(t*.7),0));sc=mix(sc,vec3(.75),op);sc=mix(sc,c2*(.5+.5*sin(atan(pc.y,pc.x)*30.)),op*smoothstep(.21,.20,r));sc=mix(sc,vec3(.01),op*smoothstep(.10,.09,r));}
    else if(m==2){sc=mix(c1*.5,vec3(.02,.01,.05),z.y);float r=length(pc-vec2(0,.05));if(r<.32)sc=mix(vec3(1,.35,.08),vec3(1,.85,.35),z.y)*step(.0,sin((pc.y+.02)*46.)+.3+pc.y*4.);if(z.y<.34){float y=.36-z.y;vec2 g=vec2(pc.x/y,1./y+t*2.);sc=c2*(.08+smoothstep(.10,.0,min(abs(fract(g.x*.8)-.5),abs(fract(g.y*.6)-.5))));}}
    else{vec2 g=floor(z*vec2(12,7));vec3 h=hash33(ivec3(g,int(floor(t+hash33(ivec3(g,7)).x))));sc=mix(c1,c2,step(.5,h.y))*step(.45,h.x)*(.3+.7*h.z);}
    if(z.y<.17){float gx=z.x*wd/(S.y*.13)+t*2.2;vec3 h=hash33(ivec3(int(floor(gx)),int(seed*99.),3));sc=vec3(.01)+smoothstep(.22,.12,gly(floor(h.x*25.99),(vec2(fract(gx),z.y/.17)-.5)*1.3+.5))*vec3(1.,.75,.35)*step(.12,h.y);}
-   vec2 px=abs(fract(q*5.)-.5);float a=smoothstep(.5,.15,fwidth(q.x)*5.);sc*=mix(1.,1.45*step(max(px.x,px.y),.41),a*.8);vec2 ed=min(q,vec2(wd,S.y)-q);bool fr=min(ed.x,ed.y)<.22||abs(Nl.z)<.5;c=fr?vec3(.012):sc*K.z;}
+   vec2 px=abs(fract(q*5.)-.5);float a=smoothstep(.5,.15,fwidth(q.x)*5.);sc*=mix(1.,1.45*step(max(px.x,px.y),.41),a*.8);vec2 ed=min(q,vec2(wd,S.y)-q);bool fr=min(ed.x,ed.y)<.22||abs(Nl.z)<.5;c=fr?vec3(.012):sc*K.z*mix(1.,sign,.6);}
  else if(k==5){ // ground: avenue, kerbs, pavement, river
    float ax=P.x+cx;bool riv=(ax>river.x&&ax<river.y)||(ax>river.z&&ax<river.w);bool onAve=abs(P.z)<15.;vec2 q=vec2(ax,P.z);bool water=riv&&!onAve;
    float az=abs(P.z),road=smoothstep(9.6,9.4,az);float nA=fb(q*.013),nB=nz(q*.12).y,nC=nz(q*1.3).z;float pud=smoothstep(.46,.60,nz(q*vec2(.018,.03)).x*.65+nA*.35+.09*exp(-pow(az-9.,2.)*.8));vec3 bc=mix(vec3(.028),vec3(.06),nB)*(.6+.8*nC);float ro=mix(.55,.06,pud);
