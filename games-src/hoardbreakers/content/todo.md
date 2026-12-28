@@ -10,8 +10,17 @@ Looked at 27 Dec: our two box files, BOXES.md (full research with sources) and a
 
 | box | pieces | new rules it needs |
 |---|---|---|
-| G, expansion (9) | 0 heroes, 55 monster cards, 2 villains, 23 tiles, 38 encounters, 40 adventure cards | needs a full box; village, traps, spells |
+| G, expansion (9) | 0 heroes, 55 monster cards, 2 villains, 23 tiles, 38 encounters, 40 adventure cards | needs a full box; village, traps, spells. Facts in box-g.json, see below |
 | new print of B (2027) | new pictures, same play | none |
+
+Box G (Gull Cliff), looked for on 28 Dec: 87 of 150 cards with all numbers (58 %), 15 more in part. Under the owner's 80 %, so no rules, no switch `gull`, no tests; facts in box-g.json. All 9 adventures, the village and the campaign rules are complete from the two books. Missing:
+- Monsters: fish-champion (92), fish-blade (93, 94), the priestess's card (95), all numbers. The cutter: this print has a miss line that box C's card has not, digits unread. Which of the numbers 41 to 88 is which kind, and how many copies of most kinds.
+- Villain: tide-priestess, orders and attack (armour 14, 12 hit points are second hand).
+- Encounters, 36 of 38. Only started: way-from-below (111), grotto, lucky-find, loose-roof, poison-arrow, attack-from-the-dark, guest-from-elsewhere, rift. The other 28 are not even known by name.
+- Adventure cards: 10 of the 15 crowd cards (no 1 to 15; one of them in part), no 38 and no 39.
+- Trap cards: flood-gate (damage), water-slide (end of the text), one unknown. Spells: blessing (distances), three unknown.
+- Tokens: how many of the 30 villagers show a trident, damage of the arrow and water jet traps. Tiles: 15 of 23 faces, and which are cave or lair.
+- What would do: photos of the cards 1-15, 38, 39, 89-148, the priestess, the villager tokens and the 23 tiles from an owned box. The public card index and the forum refuse automatic reading and were left alone; no workshop mod has this box.
 
 Box F is in (switch `peak`, off by default; facts in box-f.json): 294 cards and tiles, 13 adventures, the campaign with levels 2 and 3. Open:
 - Level 4 of the heroes: which armour, hit points and surge value it adds (a photo of the printed level 4 marker would do).
