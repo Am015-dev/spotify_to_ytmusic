@@ -1,4 +1,4 @@
-# FINISH: the battle in the new look, playable from start to win (28 Dec, 19:27 to 20:25). Weakest point first
+# FINISH: the battle in the new look, playable from start to win (28 Dec, 19:27 to 20:19). Weakest point first
 **Not reached: 7 everywhere.** Four judges, each new, saw stills from real play beside the taxi film and today's game:
 | Round | what to do | tell apart | world | play on | light | material | depth |
 |---|---|---|---|---|---|---|---|
