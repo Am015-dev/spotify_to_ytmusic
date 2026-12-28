@@ -25,6 +25,17 @@ Load them, never into a repository: `python3 games-src/scripts/look-refs.py load
 Colour strength: G1 .74 to .76 (one picture .34), G2 .50 to .67, G3 .53 to .57, **ours .23**. That is the one number that really separates us, and few colours at once, not more lamps.
 **What this changes:** the target is not more detail. Less in the picture, larger people, two colours, one light, haze between the depths. This is within reach of code in a browser.
 
+## Real games for the flight (owner, 28 Dec 23:24)
+`python3 games-src/scripts/look-refs.py load <folder outside the repo> flight`
+| Set | What it fixes |
+|---|---|
+| **F1 speed, still and moving = TARGET** | camera low behind the ship, ship in the lower third, the point where all lines meet stands in the middle of the picture; ground and walls are smeared into lines that run to that point, only the ship is sharp; two or three strong colours a stretch; long bright engine trails; the picture stretches and shakes in a dash |
+| F2 city, still and moving | a night city out of simple blocks: mass in haze, whole walls dark, a few strong lamps in one colour; layers above and below, other ships as lamps; a cone of light before the ship |
+| F3 fight | a kill fills a third of the picture for a moment: white core, orange fire, pieces, blue smoke; shots as long beams; each battle has ONE colour |
+| F4 forward shooter | smoke trails that draw the way of each missile, a sight before the ship, foes read as black shapes on a bright sky |
+| F5 tall shooter | the same on a narrow picture: hits, beams and gems glow, the ground stays calm and dark |
+Our flight, 22:37 on the phone: colour strength .37 (F1 .58 to .77, F3 .55 to .80, city F2 .32 to .48). Seen: we look steeply DOWN on the street, the horizon lies at the upper edge, so speed cannot be seen; every window is sharp; kills are small orange clouds; engine flames are two thin lines; yellow, blue, orange, red all at once.
+
 ## What the measuring said (480x270, mean of frames)
 | | median | black under .06 | bright over .6 | colour strength |
 |---|---|---|---|---|
