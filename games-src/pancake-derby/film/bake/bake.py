@@ -50,13 +50,13 @@ if job == 'props':
     r = kit.empty(); k.obj('cup', r); aim(cam, o, 37, 300, 320, 150, 260); shoot(f'{out}/cup.png'); drop(r)
     SEAT = [('Y', '#12908a'), ('D', '#e0601c'), ('B', '#4b4a78'), ('N', '#a8703a'), ('T', '#5f8fa8'), ('M', '#c03a34'), ('G', '#7f9426'), ('I', '#b8508c')]; ic = F.soft('#fffdf6', .3, .3, .5, 0); wh = M.cloth('#f7f0e0', 60); aim(cam, o, 37, 280, 260, 140, 150)
     g = M.G('icing'); big = g.done(g.X('ShaderNodeAddShader', {0: g.bsdf((.95, .93, .86), .3, Coat_Weight=.4), 1: g.X('ShaderNodeEmission', {0: (1, .93, .80), 1: .42})}))   # must be read at thumb size, also in the shade
-    for i, (ch, col) in enumerate(SEAT):   # a cloth napkin folded twice, white woven border, a paper flag with its owner; syrup or crumbs on it
-        r = kit.empty(); k = kit.Kit(); cl = M.cloth(col, 60)
+    for i, (ch, col) in enumerate(SEAT):   # a cloth napkin folded twice, darker woven border, a paper flag with its owner; syrup or crumbs on it
+        r = kit.empty(); k = kit.Kit(); cl = M.cloth(col, 60); wh = M.cloth('#' + ''.join('%02x' % int(int(col[q:q + 2], 16) * .62) for q in (1, 3, 5)), 60)
         for q, (w, d, y) in enumerate(((1.04, .80, .015), (1.0, .77, .050), (.97, .745, .085))):
             n = 70; u = np.linspace(-1, 1, n); A, B = np.meshgrid(u, u); A, B = A.ravel(), B.ravel(); e = np.maximum(np.abs(A), np.abs(B)); Y = y + .032 * np.sqrt(np.clip(1 - e ** 12, 0, 1)) + .050 * kit.noise(np.c_[A * 1.5 + q * 2, B * 1.3, 0 * A + 3 + i]) * (.5 + .5 * e); X = A * w / 2 * (1 - .03 * B * B); Z = B * d / 2 * (1 - .05 * A * A); P = np.c_[X, Y, Z]; rim = (np.maximum(np.abs(A), np.abs(B)) > .80) & (np.maximum(np.abs(A), np.abs(B)) < .90) & (q == 2)
             fs = [(a * n + b, (a + 1) * n + b, (a + 1) * n + b + 1, a * n + b + 1) for a in range(n - 1) for b in range(n - 1)]; k.raw(P, [f for f in fs if not rim[f[0]]], cl); (q == 2) and k.raw(P, [f for f in fs if rim[f[0]]], wh)
             for E in ([*range(n)], [(n - 1) * n + b for b in range(n)], [a * n for a in range(n)], [a * n + n - 1 for a in range(n)]): k.raw(np.r_[P[E], P[E] * (1, 0, 1)], [(b, b + 1, b + 1 + n, b + n) for b in range(n - 1)], cl)
-        k.can(-.43, .42, -.33, .014, .014, .84, F.soft('#e2bd84', .1, .7), n=10, b=0); v = [(-.42 + .44 * u, .84 - .34 * t, -.33 + .035 * math.sin(u * 5)) for u in np.linspace(0, 1, 12) for t in (0, 1)]; k.raw(v, [(2 * a, 2 * a + 1, 2 * a + 3, 2 * a + 2) for a in range(11)], F.soft(col, .3, .7)); k.obj('nap', r); words(ch, .34, .006, ic, r, Matrix.Translation((-.20, .665, -.285)))
+        k.can(-.43, .33, -.33, .014, .014, .66, F.soft('#e2bd84', .1, .7), n=10, b=0); v = [(-.42 + .44 * u, .66 - .30 * t, -.33 + .035 * math.sin(u * 5)) for u in np.linspace(0, 1, 12) for t in (0, 1)]; k.raw(v, [(2 * a, 2 * a + 1, 2 * a + 3, 2 * a + 2) for a in range(11)], F.soft(col, .3, .7)); k.obj('nap', r); words(ch, .31, .006, ic, r, Matrix.Translation((-.20, .505, -.285)))
         for side in ('syrup', 'crumbs'):
             a = kit.empty(None or (0, 0, 0), r); k = kit.Kit()
             if side == 'syrup': F.puddle(k, .02, .115, .03, .33, .05, F.sauce('#8a3a08', .5), 3, 1.28, .20); F.puddle(k, .40, .115, -.22, .06, .035, F.sauce('#8a3a08', .5), 5); F.puddle(k, -.36, .115, .27, .05, .03, F.sauce('#8a3a08', .5), 6)
