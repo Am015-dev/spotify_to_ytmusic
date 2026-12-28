@@ -1,12 +1,13 @@
 /* Rumpus Cup look: the eleven figures of the set Weather (slate, near black). Adds to RCF.F, key = card id; load after figures.js.
    knock: { say, hit, a, b }. a(u, q, s) poses the attacker, b(u, q, s) the holder, u 0 to 1 over about 1.4 s, q the pose of film.js, but x y z count from the
    own place; s 1 = the holder stands to the right, 1.74 away. At u = hit the blow lands, at u = 1 the usual flight into the lake begins.
-   RCF.kit: the parts it shares with fig-garden.js and fig-driftwood.js, so this file loads before those two. RCF.bench(id, mat): the same figure with fewer triangles, for the bench. Drawing only. */
+   RCF.kitWeather: the parts it shares with fig-garden.js and fig-driftwood.js, so this file loads before those two. RCF.bench(id, mat): the same figure with fewer triangles, for the bench. Drawing only. */
 (function (RC, RCF) { 'use strict';
   var INK = RCF.INK, CREAM = RCF.CREAM, F = RCF.F, LIGHT = '#8d97ab', PALE = '#c9d0db', ICE = '#e6eef0', DROP = '#a5d9ee', SUN = '#f9c22e', RED = '#d8321f';
   RCF.TEAMS.weather = RCF.TEAMS.weather || { name: 'Weather', col: '#39404f' };
-  var thin = 0;
-  RCF.bench = RCF.bench || function (id, mat) {
+  var thin = 0, mine = {}, bench = RCF.bench;   // the other sets bring their own bench: hand their figures on. Load fig-orchestra.js before this file, it does not hand on
+  RCF.bench = function (id, mat) {
+    if (bench && !mine[id]) return bench(id, mat);
     var P = RC.Lump.prototype, ball = P.ball, roll = P.roll; thin = 1;
     P.ball = function (x, y, z, a, b, c, col, o) { var g = Math.max(a, b, c), d = (o && o.d) || (g > .4 ? 7 : g > .2 ? 4 : g > .09 ? 3 : 2); return ball.call(this, x, y, z, a, b, c, col, Object.assign({}, o, { d: d > 4 ? 2 : 1 })); };
     P.roll = function (p, r, col, o) { o = o || {}; return roll.call(this, p, r, col, Object.assign({}, o, { n: Math.max(4, Math.round((o.n || Math.max(6, p.length * 4)) * .55)), m: Math.max(4, Math.round((o.m || 8) * .6)) })); };
@@ -25,13 +26,13 @@
       b.ball = function (x, y, z, a, h, w, col, o) { var g = Math.max(a, h, w), n = (o && o.d) || (g > .4 ? 7 : g > .2 ? 4 : g > .09 ? 3 : 2); return RC.Lump.prototype.ball.call(b, x, y, z, a, h, w, col, Object.assign({}, o, { d: n > 5 ? 5 : n > 3 ? 3 : n > 2 ? 2 : 1 })); };
       b.roll = function (p, r, col, o) { o = o || {}; return RC.Lump.prototype.roll.call(b, p, r, col, Object.assign({}, o, { n: Math.max(5, Math.round((o.n || Math.max(6, p.length * 4)) * .75)), m: Math.max(5, Math.round((o.m || 8) * .8)) })); };
       f(b, s, c); }; };
-    F[id] = Object.assign(d, { body: slim(d.body), arm: slim(d.arm), extra: slim(d.extra) });
+    mine[id] = 1; F[id] = Object.assign(d, { body: slim(d.body), arm: slim(d.arm), extra: slim(d.extra) });
   }
   function at(u, a, b) { return Math.max(0, Math.min(1, (u - a) / (b - a))); }
   function up(u) { return 4 * u * (1 - u); }
   function shake(u, n) { return u > 0 && u < 1 ? (Math.floor(u * n) % 2 ? 1 : -1) : 0; }
 
-  RCF.kit = { legs: legs, arm: arm, mouth: mouth, ring: ring, turn: turn, coil: coil, add: add, at: at, up: up, shake: shake };
+  RCF.kitWeather = { legs: legs, arm: arm, mouth: mouth, ring: ring, turn: turn, coil: coil, add: add, at: at, up: up, shake: shake };
 
   // came down through somebody's umbrella and still wears it
   add('hail', { name: 'Hailstone', team: 'weather', str: 1, eyes: [[-.17, 1.02, .4, .17], [.18, 1.0, .41, .13]], arms: [.42, .8, .16], arm: arm(ICE, .055, .22, ICE, .09), badge: 1.75,

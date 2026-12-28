@@ -1,7 +1,7 @@
 /* Rumpus Cup look: the eleven figures of the set Garden (lime with earth brown). Needs figures.js and then fig-weather.js, which holds the shared parts
-   (RCF.kit) and says how a knock is written. Drawing only. */
+   (RCF.kitWeather) and says how a knock is written. Drawing only. */
 (function (RC, RCF) { 'use strict';
-  var K = RCF.kit, legs = K.legs, arm = K.arm, mouth = K.mouth, ring = K.ring, turn = K.turn, add = K.add, at = K.at, up = K.up, shake = K.shake;
+  var K = RCF.kitWeather, legs = K.legs, arm = K.arm, mouth = K.mouth, ring = K.ring, turn = K.turn, add = K.add, at = K.at, up = K.up, shake = K.shake;
   var INK = RCF.INK, CREAM = RCF.CREAM, EARTH = '#7a4a28', DARK = '#54321c', LEAF = '#8fae22', RED = '#d8321f', SUN = '#f9c22e', STRAW = '#f0c95a', SKIN = '#eeb48f';
   RCF.TEAMS.garden = RCF.TEAMS.garden || { name: 'Garden', col: '#b9d532' };
   // a leaf: flat lump from p in direction [x, y, z rotation], length l, width w
