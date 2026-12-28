@@ -314,7 +314,7 @@ def dress(s, P, tall, G, flat, ys, nx):
     elif tall:
         hill(3.25, -.5, -.6, 2.3, 2.75, 1.25, 3); hill(.55, -.2, -.95, 1.1, 1.55, .7, 9, 5); tunnel(b, 1.55, .06, .78, -.12, .92); hill(4.0, -.4, .75, .95, 1.5, .8, 5, 5)
     else:
-        g = 1.7 * LG; hill(11.0 + g, -.7, -.7, 2.9, 3.6, 2.3, 3); hill(9.75 + g, -.4, -1.6, 1.6, 2.9, 1.5, 8, 5); tunnel(b, 8.98 + g, .06, .72, -.5, .95); hill(11.2 + g, -.5, 2.0, 1.5, 1.7, 1.2, 5, 5)
+        g = 1.7 * LG + P.get('gate', 0); hill(11.0 + g, -.7, -.7, 2.9, 3.6, 2.3, 3); hill(9.75 + g, -.4, -1.6, 1.6, 2.9, 1.5, 8, 5); tunnel(b, 8.98 + g, .06, .72, -.5, .95); hill(11.2 + g, -.5, 2.0, 1.5, 1.7, 1.2, 5, 5)
     # a fence, a stack of sleepers, two milk cans: what a builder adds on winter evenings
     fw = M.wood('#b9ad95', 'y', .8, wear=.6)
     for k in range(11 if tall else 0): x = -.9 + k * .2; b.box(x, .2, 1.55, .035, .34, .03, fw, (0, 0, random.uniform(-.06, .06)))

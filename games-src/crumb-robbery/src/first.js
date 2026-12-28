@@ -24,5 +24,5 @@ const FIRST = (() => {
     if (F.st === 2) return point('whistle', 'Whistle can send the Inspector to a rival.') || (q.sign === 'R' ? 'Reversed: the last player goes first now.' : '');
     return '';
   }
-  return { start() { GAME.start({ seats: 4, seed: 29, who: ['quickpaw', 'ledger', 'dimple', 'upshot'], level: 'easy', first: fresh(0), fix: { expert: false, cars: ['mail', 'fruit', 'tea', 'parlour'], rounds: ['s-bridge', 's-tunnels', 's-inspector', 's-tin', 'e-tip'] } }); }, round, see, turn, tag: F => F.st > 2 ? null : [`Stage ${F.st + 1} of 4, goal:`, ST[F.st].tag || ST[F.st].goal] };
+  return { start() { GAME.start({ seats: 4, seed: 29, who: ['quickpaw', 'ledger', 'dimple', 'upshot'], level: 'easy', first: fresh(0), fix: { expert: false, cars: ['mail', 'fruit', 'tea', 'parlour'], rounds: ['s-bridge', 's-tunnels', 's-inspector', 's-tin', 'e-tip'] } }); }, round, see, turn, tag: (F, n) => F.st > 2 ? null : [F.st === 0 && n.bag + n.cherry + n.tin > 1 || F.st === 1 && F.hits > 0 ? '✓ Goal reached:' : `Stage ${F.st + 1} of 4, goal:`, ST[F.st].tag || ST[F.st].goal] };
 })();
