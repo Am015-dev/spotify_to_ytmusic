@@ -20,7 +20,7 @@ const FILMV=window.FILMV=(()=>{
     try{F.C=CITY.make(gl,Object.assign({mood:MOOD.get(G.di)||'bank',quality:PIN>=0?PIN:mem.q||0},o));F.A=F.C&&ACTORS.make(gl,Object.assign({quality:port?2:1},o));}catch(e){F.C=null;console.warn('film look: '+e.message);}
     if(!F.C){lost=9;drop('no film look here');return;}
     F.q=CITY.quality();cv.after(c);if(PIN<0&&F.ms===undefined&&!trial())return;F.on=true;
-    F.cold=['ship',...ACTORS.types()].filter(k=>!PLAIN.test(k)||MODELS.TYPES[k].rich);
+    F.cold=['ship',...ACTORS.types()].filter(k=>!PLAIN.test(k)||MODELS.TYPES[k].rich);}
   // the page tries itself once behind the title: a picture is drawn and one pixel asked for, so the time is the real one. Later (feed) it only steps down between fights
   function trial(){const px=new Uint8Array(4),one=()=>{const t=performance.now();CITY.draw(1,900,{still:1});gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return performance.now()-t;};
     for(one();;){const ms=Math.min(one(),one());F.ms=ms;if(ms<(port?24:12))break;if(F.q>=3){if(ms>30){slow();return false;}break;}step();}return true;}
@@ -40,7 +40,7 @@ const FILMV=window.FILMV=(()=>{
     if(F.di!==G.di){F.di=G.di;CITY.mood(MOOD.get(G.di));}return true;};
   const wall=(x,y,k,p,t)=>{if(SET.flash)CITY.flash(x,y,k,SET.flash===2?p:p*.4,t);};   // Settings > Flash intensity
   // the rows of one enemy (fields: top of film/actor-fleet.js); a gate is two pylons, its beams stay with PB.gate
-  const rows=(e,k,id,t,end)=>{const B=e.type==='boss',o={id,kind:k,end,arm:!!e.arm,ldr:!!e.ldr,ph:e.ph||1,foot:e.gnd?e.r*U:null};
+  const rows=(e,k,id,t,end)=>{const B=e.type==='boss',o={id,kind:k,end,arm:!!e.arm,ldr:!!e.ldr,ph:e.ph||1,open:B&&BPL.k(e)>=1,foot:e.gnd?e.r*U:null};
     if(k==='gate')return[-1,1].map(s=>push(Object.assign({},o,{id:id+(s<0?'u':'d'),up:s<0,len:ACTORS.bodyLen(k,150*U)}),e.x,e.gy+s*e.gap/2));
     const q=B?{w:e._dw||e.r*4,m:{}}:PURL.foeLen(e);o.len=ACTORS.bodyLen(k,q.w*U*(B?1:1.15));o.rot=q.m.rot?q.m.rot(e,t):0;return[push(o,e.x,e.y)];};
   F.draw=(t,sh)=>{try{draw(t,sh);}catch(e){console.warn('film look: '+e.message);lost=9;drop('a drawing error');}};   // never stops the game: the next picture is classic
@@ -50,8 +50,8 @@ const FILMV=window.FILMV=(()=>{
       L.push(...rows(e,k,m.id,t));
       if(e.hp<m.hp&&e.flash>0&&t-m.t>.07){m.t=t;F.hits.push(push({kind:'hit',t,id:m.id,power:.3},e.x-e.r*.7,e.y+Math.sin(m.id*7+t*9)*e.r*.4,1,0));}m.hp=e.hp;}
     for(const h of F.hits)if(h.end&&h.a)L.push(...h.a);
-    if(!G.dead&&F.ship())L.push(push({id:'me',kind:F.ship(),len:PURL.pl()*U},P.x,P.y));
-    for(const b of G.pb)if(PURL.plain(b)){const a=PURL.fade(b);if(a>.3)L.push(push({kind:'shot',big:!!b.hv},b.x,b.y,b.vx||1,b.vy||0));}
+    if(!G.dead&&F.ship())L.push(push({id:'me',kind:F.ship(),len:ACTORS.shipLen(shipDef().id,PURL.pl()*U)},P.x,P.y));
+    ACTORS.arms({G,P,WP,WS,AX,SH,TP,PW,PURL,W,U,port},t,push,L,wall);   // film/actor-weapons.js: every own shot, blades, mines, fields, drones, pick-up stands, shield, dash, EMP
     for(let i=ART.fx.length-1;i>=0;i--){const q=ART.fx[i];if(/muzzle/.test(q.k)?F.ship():/hit/.test(q.k)&&G.en.some(e=>F.has(e)&&Math.hypot(e.x-q.x,e.y-q.y)<e.r+40))ART.fx.splice(i,1);}   // models have their own sparks; the painted ones are partly pink
     F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)L.push(h);
     const s=G.scroll*U*(port?6.5:4.5);CITY.draw(t,s,{still:1});CITY.front(t,s);

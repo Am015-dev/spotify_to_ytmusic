@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), { chromium } = require('playwr
 const figs = require('../src/figure-order.json').map(n => 'fig-' + n + '.js').filter(f => fs.existsSync(L(f))), cards = require('../content/cards.json').cards;
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(); p.on('pageerror', e => { console.log('page', e.message); process.exitCode = 1; });
-  await p.setContent('<canvas id=c></canvas>'); for (const f of ['vendor/three.min.js', 'clay.js', 'figures.js', ...figs, 'set.js']) await p.addScriptTag({ path: L(f) }); await p.addScriptTag({ path: path.join(D, 'src/coaches.js') }); await p.addScriptTag({ path: path.join(__dirname, 'bake-page.js') });
+  await p.setContent('<canvas id=c></canvas>'); for (const f of ['vendor/three.min.js', 'clay.js', 'figures.js', ...figs, 'set.js', 'still.js']) await p.addScriptTag({ path: L(f) }); await p.addScriptTag({ path: path.join(D, 'src/coaches.js') }); await p.addScriptTag({ path: path.join(__dirname, 'bake-page.js') });
   const put = (n, u) => fs.writeFileSync(path.join(OUT, n + '.webp'), Buffer.from(u.split(',')[1], 'base64'));
   if (all || what.includes('figs')) { const own = [], lump = []; for (const c of cards.filter(c => !/S$/.test(c.id))) { const r = await p.evaluate(c => BAKE.fig(c), c); put('f-' + c.id, r.u); (r.own ? own : lump).push(c.id); } console.log('figures', own.length, 'still a plain lump:', lump.join(' ') || 'none'); }
   if (all || what.includes('faces')) for (const id of await p.evaluate(() => Object.keys(RCC))) put('t-' + id, await p.evaluate(i => BAKE.face(i), id));
