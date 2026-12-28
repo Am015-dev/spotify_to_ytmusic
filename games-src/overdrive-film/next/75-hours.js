@@ -31,7 +31,7 @@ if (new URLSearchParams(location.search).get('hours') !== '0' && FILM.light) {
   function sky_() { const U = SKYU; U.uHor.value.fromArray(M[4]); U.uGround.value.fromArray(M[4]).multiplyScalar(.8); U.uMid.value.fromArray(M[5]); U.uTop.value.fromArray(M[6]); U.uSun.value.fromArray(M[7]); U.uStar.value = U.uMoon.value = M[15]; U.uBand.value = M[15] * .3; }
   function light_() {
     const night = M[15]; sky_(); moonL.intensity = paint(moonL.color, M[1]); hemi.intensity = paint(hemi.color, M[2]); hemi.groundColor.setRGB(M[3][0] / hemi.intensity, M[3][1] / hemi.intensity, M[3][2] / hemi.intensity, THREE.LinearSRGBColorSpace);
-    scene.fog.color.setRGB(...M[4], THREE.LinearSRGBColorSpace); scene.fog.density = M[8] * clamp((MOOD.fogD || .0004) / .0004, 1, 4); FX.uniforms.uExp.value = M[9]; scene.environmentIntensity = M[10]; bloom.strength = M[11];
+    scene.fog.color.setRGB(...M[4], THREE.LinearSRGBColorSpace); scene.fog.density = (FILM.pass >= 11 ? 1 : .1) * M[8] * clamp((MOOD.fogD || .0004) / .0004, 1, 4); FX.uniforms.uExp.value = M[9]; scene.environmentIntensity = M[10]; bloom.strength = FILM.pass >= 12 ? M[11] : 0;
     /* the game turns its sun slowly after the driver (GFX.az = 2.8 behind the view); late in the day it walks round to the front */
     if (GFX.az !== undefined) HR.az = GFX.az + 2.8; const az = (HR.az ?? 0) - lerp(.40, 2.8, M[14]), c = Math.cos(M[13]); sd.set(Math.cos(az) * c, Math.sin(M[13]), Math.sin(az) * c);
     moonL.position.copy(moonL.target.position).addScaledVector(sd, 400); moonL.updateMatrixWorld(); if (SKYU.uSunD) SKYU.uSunD.value.set(sd.x, Math.max(sd.y * .55, .05), sd.z).normalize();
