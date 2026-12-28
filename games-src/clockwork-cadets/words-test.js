@@ -1,0 +1,7 @@
+// Every question has a line of 1 to 12 words, every event a sentence or ''. Random whole games over all missions. node words-test.js
+global.window = global; global.CC_DATA = require('./src/data.js'); global.CC_ENGINE = require('./src/engine.js'); require('./src/words.js');
+const E = CC_ENGINE, W = CCWords, ks = {}, es = {}; let bad = 0, s = 11; const no = (...a) => { if (bad++ < 12) console.log('BAD', ...a); };
+for (let n = 0; n < 66; n++) { const g = E.newGame({ mission: n % 11, level: n % 2 ? 'easy' : 'normal', seed: n, cadets: ['okko', 'dorrit', 'fenja', 'wexley'].slice(0, 2 + n % 3) }); let at = 0, c = 0;
+  while (g.q && c++ < 1500) { const a = W.ask(g.q, g.G), w = a.line.split(' ').length; ks[g.q.k] = 1; if (!a.line || w > 12 || a.line === 'Choose one.' || /undefined|NaN/.test(a.line) || a.go.some(x => !x.t || /undefined/.test(x.t))) no(g.q.k, a.line, JSON.stringify(a.go)); if (g.G.phase !== 'setup') { const z = W.aim(g.G); if (!z.aim || !z.lose) no('aim', g.G.m); } s = (s * 16807) % 2147483647; E.answer(g, s % g.q.opts.length); }
+  for (const e of g.log) { es[e.e] = 1; const t = W.why(e, g.G); if (typeof t !== 'string' || /undefined|NaN|  /.test(t)) no(e.e, JSON.stringify(e), t); } if (g.G.over && !W.ended(g.G)) no('over'); }
+console.log(Object.keys(ks).length + ' kinds of question, ' + Object.keys(es).length + ' kinds of event, ' + bad + ' bad'); process.exit(bad ? 1 : 0);

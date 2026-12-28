@@ -891,5 +891,33 @@
    "over": "S.G.winner!==null",
    "won": "S.G.winner===0"
   }
+ },
+ "clockwork-cadets": {
+  "play": "Play: mission 1, The Boiler Heart, Easy, you with 2 computer partners. Law 3: only your seat plays at random, the two partners think at the level of the game; a mission not won is lost",
+  "start": [
+   "[data-a=play]"
+  ],
+  "line": "#line [data-law=line]",
+  "lit": "",
+  "go": "",
+  "pop": "#sheet:not([hidden])",
+  "pri": ".main",
+  "skip": "^(menu|undo|skip|stop|my suit|what happens|look at)",
+  "mine": "!!window.CC&&!!CC.g&&CC.ui.wait",
+  "move": "CC.g?[CC.G.round,CC.G.phase,CC.ui.act&&CC.ui.act.slot,!!CC.ui.reh]:0",
+  "over": "!!window.CC&&!!CC.g&&!!CC.G.over",
+  "state": "window.CC&&CC.g?[CC.g.ans.length,CC.ui.sel,CC.ui.hold,CC.ui.first,CC.ui.scrap,CC.ui.reh?CC.ui.reh.path.length:0]:null",
+  "sim": {
+   "init": "CC_AI.seed(seed);return {g:CC_ENGINE.newGame({mission:1,level:level,seed:seed,cadets:['okko','dorrit','fenja'],sand:false}),level:level}",
+   "mine": "S.g.q.who===0",
+   "legal": "return S.g.q.opts.map(function(x,i){return i})",
+   "rival": "CC_AI.choose(S.g,S.level)",
+   "hint": "CC_AI.choose(S.g,'normal')",
+   "apply": "CC_ENGINE.answer(S.g,m);return 0",
+   "over": "!S.g.q",
+   "won": "!!S.g.G.over&&S.g.G.over.win",
+   "ms": 120000,
+   "note": "The game prints no hint; the stand-in for a hint is the partner's own thinking in my seat."
+  }
  }
 }

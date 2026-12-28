@@ -2,6 +2,17 @@
 A refusal is about ONE command at ONE time. Never write "blocked" without the row it comes from.
 | When (UTC) | Command | Result |
 |---|---|---|
+| 26 Dec 00:34 | twin-thrones, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 00:29 | vinegrave, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 00:23 | perch-and-plume, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 00:18 | onyx-atelier, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 00:13 | hoardbreakers, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 00:06 | emberclimb, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 00:01 | cauldron-fair, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 23:55 | thornbound, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 23:49 | lantern-dive, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 23:43 | doorkick-dungeon, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 23:37 | gloamwar, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
 | 26 Dec 23:30 | wildhaven, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
 | 26 Dec 23:24 | hollowbough, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
 | 26 Dec 23:14 | rampart-and-vine, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |

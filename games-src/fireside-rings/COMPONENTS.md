@@ -1,6 +1,6 @@
 # Fireside Rings: what the box holds
 
-What Play starts: 2 players, 12 discs each, full board, first to 100. Counts are checked by `rules-test.js` (C1 to C5).
+What Play starts: match rules, 2 players, 8 of the 12 discs each, full board, 4 rounds. Counts are checked by `rules-test.js` (C1 to C5).
 
 | Piece | Box | Ours | Source |
 |---|---|---|---|
