@@ -28,7 +28,7 @@ const FILMV=window.FILMV=(()=>{
     if(PIN>=0||F.dts.length<45||G.en.length||G.eb.length)return;   // never in the middle of a fight
     const m=F.dts.slice().sort((a,b)=>a-b)[F.dts.length>>1],want=port||SET.fps===30?33.4:16.8;if(m>want*1.2&&F.q<3)step();else if(F.q>=3&&m>36)slow();}
   const X=(x,y)=>port?y*U:x*U,Y=(x,y)=>port?(W-x)*U:y*U,push=(o,x,y,dx,dy)=>{o.x=X(x,y);o.y=Y(x,y);if(dx!==undefined){o.dx=port?dy:dx;o.dy=port?-dx:dy;}return o;};
-  F.has=e=>{if(!F.live)return'';const n=e.type==='boss'?ART.bossN[ART.artK(e)]:e.type==='gate'?'gate':FOEART.id(e);return ACTORS.has(n)?n:'';};   // the model's name (actor-fleet.js), or '' = the owner's sprite
+  F.has=e=>{if(!F.live)return'';const n=e.type==='boss'?ART.bossN[ART.artK(e)]:e.type==='gate'?'gate':FOEART.id(e);return ACTORS.has(n)&&!(MODELS.PLAIN&&MODELS.PLAIN[n])?n:'';};   // the model's name (actor-fleet.js), or '' = the owner's sprite
   // is this picture drawn in the new look? (called once a picture by PURL.draw)
   F.go=()=>F.live=go();
   const go=()=>{if(!F.on){if(!booting&&!lost&&F.want()&&!F.why){booting=1;setTimeout(boot,running?0:300);}return false;}
