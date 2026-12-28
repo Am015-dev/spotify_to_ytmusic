@@ -17,8 +17,8 @@ if (new URLSearchParams(location.search).get('hours') !== '0' && FILM.light) {
     [4.6, [.36, .34, .40], [.34, .33, .48], [.22, .17, .13], [.075, .085, .16], [.030, .042, .12], [.008, .013, .05], [0, 0, 0], .0011, 1.3, .30, .30, 1.1, .75, .3, 1, 0],
     [6.2, [1.9, 1.0, .72], [.52, .56, .92], [.42, .34, .32], [.74, .52, .46], [.40, .42, .64], [.07, .13, .38], [.5, .26, .14], .0014, 1.0, .6, .22, 2, .16, .8, 0, 1],
     [8.0, [12.2, 10.0, 7.0], [2.0, 2.7, 3.9], [1.4, 1.24, 1.04], [.70, .82, .94], [.27, .54, .95], [.045, .21, .70], [.24, .19, .12], .00055, .80, .9, .16, 4.5, .50, .62, 0, 1],
-    [10, [14.0, 11.8, 8.6], [1.9, 2.75, 4.1], [1.4, 1.27, 1.1], [.63, .78, .92], [.256, .532, .93], [.043, .21, .70], [.22, .19, .136], .00045, .78, .9, .16, 4.5, .66, .62, 0, 1],
-    [15, [14.0, 11.8, 8.6], [1.9, 2.75, 4.1], [1.4, 1.27, 1.1], [.63, .78, .92], [.256, .532, .93], [.043, .21, .70], [.22, .19, .136], .00045, .78, .9, .16, 4.5, .66, .62, 0, 1],
+    [10, [14.0, 11.8, 8.6], [1.9, 2.75, 4.1], [1.4, 1.27, 1.1], [.63, .78, .92], [.256, .532, .93], [.043, .21, .70], [.22, .19, .136], .0006, .78, .9, .16, 4.5, .66, .62, 0, 1],
+    [15, [14.0, 11.8, 8.6], [1.9, 2.75, 4.1], [1.4, 1.27, 1.1], [.63, .78, .92], [.256, .532, .93], [.043, .21, .70], [.22, .19, .136], .0006, .78, .9, .16, 4.5, .66, .62, 0, 1],
     [17, [17.5, 9.4, 3.5], [1.40, 1.42, 1.85], [1.15, .80, .50], [1.06, .71, .37], [.66, .64, .62], [.06, .21, .60], [.90, .46, .15], .0013, .84, .85, .20, 3.2, .27, .13, 0, 2.6],
     [18.4, [8.0, 3.1, 1.15], [1.05, .86, 1.30], [.72, .44, .36], [.88, .40, .19], [.56, .33, .33], [.085, .12, .36], [.80, .30, .10], .0014, .95, .7, .26, 1.8, .16, .11, 0, 2.6],
     [19.5, [.80, .50, .32], [.74, .72, 1.08], [.42, .31, .24], [.44, .22, .14], [.085, .13, .30], [.012, .040, .16], [.34, .13, .04], .0012, 1.2, .5, .32, 1.1, .3, .11, .25, 1],
@@ -31,7 +31,7 @@ if (new URLSearchParams(location.search).get('hours') !== '0' && FILM.light) {
   function sky_() { const U = SKYU; U.uHor.value.fromArray(M[4]); U.uGround.value.fromArray(M[4]).multiplyScalar(.8); U.uMid.value.fromArray(M[5]); U.uTop.value.fromArray(M[6]); U.uSun.value.fromArray(M[7]); U.uStar.value = U.uMoon.value = M[15]; U.uBand.value = M[15] * .3; }
   function light_() {
     const night = M[15]; sky_(); moonL.intensity = paint(moonL.color, M[1]); hemi.intensity = paint(hemi.color, M[2]); hemi.groundColor.setRGB(M[3][0] / hemi.intensity, M[3][1] / hemi.intensity, M[3][2] / hemi.intensity, THREE.LinearSRGBColorSpace);
-    scene.fog.color.setRGB(...M[4], THREE.LinearSRGBColorSpace); scene.fog.density = M[8] * clamp((MOOD.fogD || .0004) / .0004, 1, 4); FX.uniforms.uExp.value = M[9]; scene.environmentIntensity = M[10]; bloom.strength = M[11];
+    scene.fog.color.setRGB(...M[4], THREE.LinearSRGBColorSpace); scene.fog.density = (FILM.pass >= 11 ? 1 : .1) * M[8] * clamp((MOOD.fogD || .0004) / .0004, 1, 4); FX.uniforms.uExp.value = M[9]; scene.environmentIntensity = M[10]; bloom.strength = FILM.pass >= 12 ? M[11] : 0;
     /* the game turns its sun slowly after the driver (GFX.az = 2.8 behind the view); late in the day it walks round to the front */
     if (GFX.az !== undefined) HR.az = GFX.az + 2.8; const az = (HR.az ?? 0) - lerp(.40, 2.8, M[14]), c = Math.cos(M[13]); sd.set(Math.cos(az) * c, Math.sin(M[13]), Math.sin(az) * c);
     moonL.position.copy(moonL.target.position).addScaledVector(sd, 400); moonL.updateMatrixWorld(); if (SKYU.uSunD) SKYU.uSunD.value.set(sd.x, Math.max(sd.y * .55, .05), sd.z).normalize();

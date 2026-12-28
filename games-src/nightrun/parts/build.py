@@ -5,7 +5,7 @@ P=_ROOT+'games-src/nightrun/parts/'
 IDX={f:r for r,_,fs in os.walk(P) for f in fs}   # basename -> folder (parts/<module>/<file>); names are unique across folders, build order below is unchanged
 rd=lambda n:open(os.path.join(IDX[n],n),encoding='utf8').read()
 import json as _json
-_LIC=_json.dumps('Motion code: cab-9-chase, Ez Jones, MIT\n\n'+open(_ROOT+'.claude/skills/film-look/code/LICENSE-cab-9-chase',encoding='utf8').read().replace('\n\n','\0').replace('\n',' ').replace('\0','\n\n'))
+_LIC=_json.dumps('Motion code: cab-9-chase; plated ships after space-battle; both Ez Jones, MIT\n\n'+open(_ROOT+'.claude/skills/film-look/code/LICENSE-cab-9-chase',encoding='utf8').read().replace('\n\n','\0').replace('\n',' ').replace('\0','\n\n'))
 _rd0=rd;rd=lambda n:_rd0(n).replace('__LICENCE__',_LIC) if n=='c.js' else _rd0(n)
 def rep(s,a,b,cnt=1):
     assert s.count(a)>=1,('missing',a[:60])
@@ -32,7 +32,7 @@ _FD=_ROOT+'games-src/nightrun/film/';_fs=sorted(f for f in os.listdir(_FD) if f.
 _fs=[f for f in _fs if not re.search(r'-(film|shoot|shots|sheet|stand|test|check|rec)\.js$',f)]   # stand-ins, sheets and tests stay out
 _FF=['city-glsl.js','city-build.js','city.js'];_FF+=[f for f in _fs if f.startswith('city-') and f not in _FF]+['actor-motion.js','actor-models.js'];_FF+=[f for f in _fs if f.startswith('actor-models-')]+['actor.js','actor-fleet.js'];_FF+=[f for f in _fs if f.startswith('actor-') and f not in _FF]
 _FF+=['street-cars-data.js','street-cars.js','street-build.js','street.js','street-game.js','street-world.js']   # the street levels in the film look
-_FF+=['still-world.js','still-glsl.js','still.js','avenue-game.js']   # ?sky=avenue: runs only with the switch
+_FF+=['still-world.js','still-glsl.js','still.js','plated-ships.js','avenue-game.js']   # ?sky=avenue: runs only with the switch
 _FF+=['avenue-street-cast.js','avenue-street-world.js','avenue-street-glsl.js','avenue-street.js']   # ?street=new&sky=avenue: the first street as one 3D world
 FILMJS='<script>\n'+''.join(open(_FD+f,encoding='utf8').read()+'\n' for f in _FF)+'</script>\n'
 assert FILMJS.count('</script')==1
