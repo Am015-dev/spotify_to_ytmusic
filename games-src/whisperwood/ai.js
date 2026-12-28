@@ -3,7 +3,7 @@
   const P = typeof WWPuzzle !== 'undefined' ? WWPuzzle : require('./puzzle.js');
   let key = '', M = null;
   const masks = b => { const k = JSON.stringify(b); if (k !== key) { key = k; M = P.masks(b); } return M; };
-  const LEVELS = { easy: { forget: 0.45, dare: 0.5, noise: 0.6 }, normal: { forget: 0, dare: 0.34, noise: 0.25 }, hard: { forget: 0, dare: 0.34, noise: 0, mixes: 60 } };
+  const LEVELS = { easy: { forget: 0.11, dare: 0.5, noise: 0.6, hide: 0 }, normal: { forget: 0, dare: 0.34, noise: 0.1, hide: 0.25 }, hard: { forget: 0, dare: 0.34, noise: 0, hide: 1, mixes: 60 } };   // hide: how often a price cube is chosen so that it gives little away
   // Only Hard uses the promise "exactly one hex fits all clues" and only once at most 60 clue mixes are left, as a good player with a pencil could; with thousands of mixes it won every game in three turns. Easy and Normal weigh each keeper alone.
 
   // clues each voice can still have, from its markers and the open hint; an own voice has its one clue
@@ -29,7 +29,7 @@
     // Easy forgets some markers for good: the same ones every turn
     const marks = V.marks.filter((k, i) => V.voices[k.v].clue || P.rng((seed || 0) * 131 + i * 977 + V.me)() >= L.forget);
     if (V.todo.k !== 'act') {   // a marker I must place: the one that tells the others least about my clue
-      if (level === 'easy') return mv[Math.floor(r() * mv.length)];
+      if (r() >= L.hide) return mv[Math.floor(r() * mv.length)];
       const out = clueSets(V, V.marks, true), left = x => { const h = x.t === 'pick' ? V.todo.h : x.h; return out[x.v].filter(c => !!m[c][h] === (x.t === 'yes')).length / out[x.v].length; };
       let best = null, bs = -1; mv.forEach(x => { const s = left(x) + r() * 0.05; if (s > bs) { bs = s; best = x; } }); return best;
     }
