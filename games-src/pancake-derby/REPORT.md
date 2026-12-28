@@ -23,6 +23,8 @@
 | Law 4 | `coverage.json`: nothing missing |
 | Safety (`tools/safe-test.js`) | one context, 7 pictures a second at rest, none after 20 s, none when hidden, given back on leaving, drawn table after a lost context |
 | A picture | 47 draw calls, 43,000 triangles |
+## For whoever rebuilds the look (queue row 18)
+Only `src/table3d.js` and `look/` draw. A new table keeps the same calls and the rest of the game stays as it is: `TB.start size sync shake keep move lay bet newleg light ghost mood wait drop calm`, places for the page `TB.at head pileAt pick onCup track`, sounds `TB.on(name)`. Every call that moves something gives back a promise. Proof: `tools/play.js` compares `TB.track()` with the engine before each touch.
 ## Our choices
 - The first game has a fixed seed for the dice, so riders and waffles are sure to come. Bets change no dice; napkins can change the race.
 - The fresh player's marks (earlier build): know what to do 7, tell things apart 5, world 6, play on 6.
