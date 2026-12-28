@@ -31,7 +31,7 @@ Test page and shooter live in `film/actor-fleet-test/` (the game build packs eve
 | boss `sek-adler` | 8 | spr-boss-sek-adler | yes | boss-a-sek-adler, boss-a-sek-adler-game |
 | boss `bruecken-waechter` | 13 | spr-boss-bruecken-waechter | yes | boss-a-bruecken-waechter, boss-a-bruecken-waechter-game |
 | boss `flusskrake` | 16 | spr-boss-flusskrake | yes | boss-a-flusskrake, boss-a-flusskrake-game |
-| boss `schranken-wart` | 21 | spr-boss-schranken-wart | at work: BOSS-A | |
+| boss `schranken-wart` | 21 | spr-boss-schranken-wart | yes | boss-a-schranken-wart, boss-a-schranken-wart-game |
 | boss `zentral-ice` | 24 | spr-boss-zentral-ice | at work: BOSS-B | |
 | boss `messe-waechter` | 29 | spr-boss-messe-waechter | at work: BOSS-B | |
 | boss `kronos` | 32 | spr-boss-kronos | at work: BOSS-B | |
