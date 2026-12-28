@@ -1,0 +1,34 @@
+/* Sheets of the film ships: ?s=lancer,talon (one ship a row) ; ?glb=1 the owner's models and today's shapes ; ?grid=a,b,.. many classes, both sides ; ?dmg=lancer three states */
+(async () => { const Q = new URLSearchParams(location.search), C = document.createElement('canvas'), c = C.getContext('2d'); C.id = 'sheet'; document.body.append(C); window.REPORT = {};
+  try {
+    const R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.useLegacyLights = false; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+    V3.r = R; V3.scene = new THREE.Scene(); V3.aniso = 4; const on = XWF.on; XWF.on = false; makeEnv(); XWF.on = on; const env = V3.env;
+    // stand-in for SPACE: one hard warm sun from the side, cold light of the nebula
+    const scene = (o, old) => { const s = new THREE.Scene(); s.environment = env; if (old) { s.add(new THREE.HemisphereLight(0x9fb4ff, 0x1a1420, .9)); const k = new THREE.DirectionalLight(0xfff0dc, 3.6); k.position.set(-5, 9, 7); s.add(k); }
+      else { s.add(new THREE.HemisphereLight(0x6f8fd8, 0x0c0a14, .7)); const k = new THREE.DirectionalLight(0xffe2b8, 3.7); k.position.set(6, 9, 9); k.castShadow = true; k.shadow.mapSize.set(1024, 1024); Object.assign(k.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 30 }); k.shadow.normalBias = .03; s.add(k); const r = new THREE.DirectionalLight(0x5aa8ff, 1.5); r.position.set(-7, 3, -8); s.add(r); }
+      s.add(o); return s; };
+    const shot = (o, w, h, view, opt = {}) => { const s = opt.scene || scene(o, opt.old); R.setPixelRatio(1); R.setSize(w, h); R.setClearColor(opt.bg == null ? 0x0b1020 : opt.bg, opt.alpha ? 0 : 1);
+      const box = new THREE.Box3().setFromObject(o), m = box.getCenter(new THREE.Vector3()), l = opt.len || Math.max(box.max.x - box.min.x, (box.max.z - box.min.z) * 1.35), cam = new THREE.PerspectiveCamera(24, w / h, .1, 400), d = l * (opt.k || 1) / (2 * Math.tan(12 * PI / 180)) / Math.min(1, w / h * (opt.wide || .62)), v = new THREE.Vector3(...view).normalize();
+      cam.position.copy(m).addScaledVector(v, d); if (Math.abs(v.y) > .99) cam.up.set(0, 0, -1); cam.lookAt(m); R.render(s, cam); return R.domElement; };
+    const text = (t, x, y, k = 18) => { c.fillStyle = '#dfe7f5'; c.font = '600 ' + k + 'px sans-serif'; c.fillText(t, x, y); };
+    const GAME = [0, .83, .56], BEAUTY = [.75, .55, .8], SIDE = [0, .12, 1], TOP = [0, 1, 0];
+    const col = i => SIDECOL[i], today = (id, i) => { const g = (MODELS[SHIPS[id].model] || MODELS.lance)(col(i)); return g; };
+    if (Q.get('glb')) { C.width = 1600; C.height = 1000; const n = { lancer: ['na-lancer', PI / 2, 4.6], talon: ['na-talon', -PI / 2, 4.4] }; let y = 0;
+      for (const k in n) { const src = await GXGLB.load('../../../games/nebula-aces/models/' + n[k][0] + '.glb'), P = GXGLB.prep(src, { len: n[k][2], yaw: n[k][1], env: .8 }); [TOP, SIDE, BEAUTY].forEach((v, i) => c.drawImage(shot(P.clone(true), 530, 330, v), i * 533, y)); y += 333; }
+      const o = (Q.get('old') || 'anvil,needle,razor').split(','); o.forEach((id, i) => c.drawImage(shot(today(id, 0), 530, 330, BEAUTY, { old: 1 }), i * 533, y)); }
+    else await sheets();
+    async function sheets() {
+      const img = async id => { try { const i = new Image(); i.src = '../../../games/nebula-aces/media/ship-' + id + '.webp'; await i.decode(); return i; } catch (e) { return null; } };
+      const black = (o, w, h, old) => { const m = new THREE.MeshBasicMaterial({ color: 0 }); o.traverse(q => { if (q.isSprite || q.userData.light) q.visible = false; else if (q.isMesh) { if (q.material.blending === THREE.AdditiveBlending) q.visible = false; else q.material = m; } }); return shot(o, w, h, GAME, { bg: 0xe8edf5 }); };
+      const make = (id, o) => { const s = XWF.ship(id, o); if (!s) return null; s.pin && s.pin(o.far ? 1 : 0); return s; };
+      if (Q.get('grid')) { const ids = (Q.get('grid') === 'all' ? Object.keys(SHIPS) : Q.get('grid').split(',')).filter(k => XWF.ready(k) || (REPORT[k] = 'today\'s model', 0)), W0 = 400, H0 = 280, n = 4; C.width = W0 * n; C.height = Math.ceil(ids.length / n) * H0; const mode = Q.get('m') || 'near';
+        ids.forEach((id, i) => { const x = i % n * W0, y = (i / n | 0) * H0; let g; if (mode === 'line') { g = make(id, { side: 0, far: 1 }); c.drawImage(black(g, W0 / 2, H0), x, y); c.drawImage(black(today(id, 0), W0 / 2, H0), x + W0 / 2, y); } else { g = make(id, { side: i % 2, far: mode === 'far' }); c.drawImage(shot(g, W0, H0, mode === 'far' ? GAME : BEAUTY, { k: .8 }), x, y); } text(id, x + 6, y + 16, 13); if (mode === 'line') { c.fillStyle = '#334'; c.font = '600 13px sans-serif'; c.fillText(id, x + 6, y + 16); } REPORT[id] = g.info; }); return; }
+      if (Q.get('dmg')) { const ids = Q.get('dmg').split(','); C.width = 1590; C.height = 400 * ids.length; ids.forEach((id, j) => [0, 1, 2].forEach(k => { const g = make(id, { side: j % 2 }); g.damage(k); c.drawImage(shot(g, 530, 400, BEAUTY, { k: .74 }), k * 530, j * 400); text(id + ', damage ' + k, k * 530 + 10, j * 400 + 24); })); return; }
+      const ids = Q.get('s').split(','); C.width = 1600; C.height = 720 * ids.length; c.fillStyle = '#161b2a'; c.fillRect(0, 0, C.width, C.height);
+      for (let j = 0; j < ids.length; j++) { const id = ids[j], y = j * 720, im = await img(id); if (im) { const w = im.height < 200 ? im.width * .78 : im.width, x0 = (im.width - w) / 2, k = Math.min(560 / w, 340 / im.height); c.drawImage(im, x0, 0, w, im.height, 10, y + 30 + (340 - im.height * k) / 2, w * k, im.height * k); } text(id + (im ? ': portrait of the owner' : ': no portrait, today\'s shape:'), 10, y + 22); if (!im) c.drawImage(shot(today(id, 0), 560, 340, BEAUTY, { old: 1 }), 10, y + 30);
+        const near = make(id, { side: 0 }); c.drawImage(shot(near, 1010, 690, BEAUTY, { k: .74 }), 580, y + 30); text('model, ' + near.info.near + ' triangles near, ' + near.info.far + ' far', 580, y + 22); REPORT[id] = near.info;
+        const px = 96, cell = 116; text('phone size', 10, y + 400, 15); [0, 1].forEach(s => { c.drawImage(shot(make(id, { side: s, far: 1 }), cell, cell, GAME, { wide: 1, k: cell / px * 1.12 }), 10 + s * (cell + 6), y + 410); }); [0, 1].forEach(s => c.drawImage(shot(today(id, s), cell, cell, GAME, { wide: 1, k: cell / px, old: 1 }), 10 + s * (cell + 6), y + 590)); text('today', 10, y + 582, 15);
+        text('outline new', 270, y + 400, 15); c.drawImage(black(make(id, { side: 0, far: 1 }), 290, 140), 270, y + 410); text('outline today', 270, y + 582, 15); c.drawImage(black(today(id, 0), 290, 130), 270, y + 586); }
+    }
+    document.title = 'done';
+  } catch (e) { console.error(e.stack); document.title = 'error ' + e.message; } })();

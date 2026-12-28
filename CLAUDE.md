@@ -7,7 +7,7 @@ never main. COORDINATOR: first `games-src/COORDINATOR-PROTOCOL.md`. Next: `games
 ## Hard rules
 - Never write an original game's, publisher's or designer's name in repo or site. No model names, Co-Authored-By,
   Claude-Session or other AI attribution in files, commits or PRs.
-- Don't edit Mainhattan Overdrive. Nightrun belongs to this orchestrator.
+- Mainhattan Overdrive and Nightrun: only the orchestrator edits and publishes them (owner's yes, 28 Dec); keep a copy of the last version.
 - Game workers: first load Skills boardgame-builder, fun-game-design, impeccable; read board-first-play.md.
 - FOUR LAWS (PLAYBOOK-MISTAKES.md): the eye stays, always clear what next, random taps lose, nothing missing (laws.json).
 - Never unwire owner art (assets-inbox/<game>); free art fills empty slots only.

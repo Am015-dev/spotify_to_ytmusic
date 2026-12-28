@@ -26,7 +26,7 @@ h = (d / 'index.html').read_text('utf8'); m = re.search(r'<head(\s[^>]*)?>', h);
 subprocess.run(['python3', S / 'overdrive-film/next/build.py'], check=True, stdout=subprocess.DEVNULL); d = T / 'overdrive-new'; d.mkdir(parents=True, exist_ok=True)
 h = head((S / '.staging/overdrive-next/index.html').read_text('utf8')); (d / 'index.html').write_text(h.replace(HEAD, HEAD + '<base href="../../mainhattan-overdrive/">', 1), 'utf8')
 # the build of today with its pictures; the live folder is put back afterwards
-for g, n in (('rumpus-cup', 'rumpus-new'), ('hoardbreakers', 'hoardbreakers-new')):
+for g, n in (('hoardbreakers', 'hoardbreakers-new'), ('nebula-aces', 'nebula-new')):
     live = R / 'games' / g; subprocess.run(['python3', S / 'scripts/build-all.py', g, '--no-check'], check=True, stdout=subprocess.DEVNULL)
     d = T / n; shutil.rmtree(d, ignore_errors=True); shutil.copytree(live, d); shutil.copy(S / '.staging' / g / 'index.html', d); (d / 'index.html').write_text(head((d / 'index.html').read_text('utf8')), 'utf8')
     if LIC.exists(): shutil.copy(LIC, d / 'LICENSE-cab-9-chase.txt')
@@ -34,8 +34,9 @@ for g, n in (('rumpus-cup', 'rumpus-new'), ('hoardbreakers', 'hoardbreakers-new'
 ITEMS = [('nightrun-new/?fps=1', 'Mainhattan Nightrun, new look', 'Play it, Flight and On foot: new cities, streets, ships, enemies and ten bosses.'),
          ('nightrun-new/?fps=1&amp;film=3', 'Nightrun again, new look forced', 'Only if the first link falls back to the classic look: lightest version, stays on.'),
          ('hoardbreakers-new/?look=film', 'Hoardbreakers, candle light', 'Play it: folded paper figures, torches, a paper die, the villain steps out of the dark.'),
-         ('rumpus-new/', 'Rumpus Cup, you turn the cards', 'Play it: planning table, your own hand in the match, new clay. Half finished, tell me if it feels like a game now.'),
-         ('overdrive-new/', 'Mainhattan Overdrive, new look', 'Play it: drive the city, race to the podium, open the garage.'),
+         ('nebula-new/?look=film', 'Nebula Aces, in space', 'Play it: first version. New space, new ships, new flight and shots.'),
+         ('overdrive-new/', 'Mainhattan Overdrive, new look', 'Play it: drive the city, race to the podium, open the garage. On a phone the cars are plain.'),
+         ('overdrive-new/?cars=1&amp;carcheck=1', 'Overdrive, car test', 'On your phone: tell me what the black box says and if you see your car.'),
          ('overdrive-street/?fps=1', 'Overdrive, the crash', 'Tap Drift for the crash, Evening for the lamps.'),
          ('redline-night/?fps=1', 'Redline Rally, night in the rain', 'Tap Overtake. One move, no cards yet.'),
          ('crumb-train/', 'Crumb Robbery, model railway', 'Watch the 26 second scene. Not playable yet.')]
