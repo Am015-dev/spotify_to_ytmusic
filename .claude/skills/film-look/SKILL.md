@@ -19,6 +19,7 @@ Example: github.com/ezjones/cab-9-chase (MIT, 2026 Ez Jones): 37.5 s of film, ab
 | Where is what in the example | `wiki/9-index.md` |
 | **What our own trials taught us, where we are still behind the example** (read before every job) | `wiki/10-what-we-learned.md` |
 | **Our own code to take over**, by need | `wiki/11-our-code.md` |
+| **Words that work instead of "realistic"**, the order of steps, the ladder | `wiki/12-words.md` |
 
 **The six rules that hold for every job**
 1. One picture first. Nothing else is built before the owner's yes.

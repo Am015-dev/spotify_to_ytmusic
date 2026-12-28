@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-28",
+  "game": "mainhattan-nightrun",
+  "title": "A new look for the whole game",
+  "items": [
+   "Frankfurt and Athens are now real 3D cities in rain and neon, in flight and on foot.",
+   "Ships, enemies and bosses are built new after the old pictures. Rules and scores are the same.",
+   "The old look is still there: Settings, Look, Classic. A slow device takes it by itself."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-28",
   "game": "rumpus-cup",
   "title": "Easier to read",
   "items": [
