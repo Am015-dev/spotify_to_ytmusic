@@ -32,7 +32,7 @@ function shownXY(s){const m=V3.ships[s.id];if(!m)return {x:s.x,y:s.y};return {x:
 function rayGround(sx,sy){const c=V3.r.domElement;const v=new THREE.Vector2(sx/c.clientWidth*2-1,-(sy/c.clientHeight)*2+1);const rc=new THREE.Raycaster();rc.setFromCamera(v,V3.camera);const p=new THREE.Vector3();return rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),p)?p:null}
 // the part of the screen the mat gets: the same through a whole battle, whatever the tray, the dial or the caption need right now
 const rows=s=>{const v=dialOf(s).map(m=>m.s);return Math.max(...v)-Math.min(...v)+1};
-function reserve(){if(WIDE())return 104;const my=alive().filter(mineS);return Math.max(290,82+47*Math.max(1,...my.map(rows)))}
+function reserve(){if(WIDE())return 104;const my=alive().filter(mineS);return Math.max(256,104+47*Math.max(1,...my.map(rows)))}
 // phone: the tray under the board. Its line and buttons stand at its top edge, right under the board, always in the same place; cards and dice lie below them
 const tray=()=>Math.min(reserve(),ov.clientHeight*.5);
 const barH=()=>{const e=[...btns.children].pop()||hint;return bar.hidden?0:Math.max(0,e.getBoundingClientRect().bottom-bar.getBoundingClientRect().top)};
@@ -40,7 +40,7 @@ const les=()=>typeof GXST!=='undefined'&&!!GXST.active();
 const dockTop=()=>R.classList.contains('gxst-dock-top')?parseFloat(R.style.getPropertyValue('--gxst-dock-h'))||0:0;   // the lesson card above the board
 function fit(pts,minW){if(!v3()||!pts.length)return;const C=V3.cam,cam=V3.camera,from=Object.assign({},C);const c=V3.r.domElement,Wd=c.clientWidth,Ht=c.clientHeight;
   const dh=dockTop();
-  const tp=Math.max((WIDE()?64:72)+(G&&G.ms&&!WIDE()?Math.max(22,(e=>e&&!e.hidden?e.offsetTop+e.offsetHeight-60:0)($('bfms'))):0),dh+6),bt=Math.min(reserve(),Ht*.5),sd=WIDE()?6+Wd*.165:24;
+  const tp=Math.max((WIDE()?64:50)+(G&&G.ms&&!WIDE()?Math.max(22,(e=>e&&!e.hidden?e.offsetTop+e.offsetHeight-60:0)($('bfms'))):0),dh+6),bt=Math.min(reserve(),Ht*.5),sd=WIDE()?6+Wd*.165:8;
   let a=1e9,b=-1e9,d=1e9,e=-1e9;for(const p of pts){a=Math.min(a,p.x);b=Math.max(b,p.x);d=Math.min(d,p.y);e=Math.max(e,p.y)}
   const grow=(l,h,M)=>{const w=Math.min(M,Math.max(minW,h-l)),m=Math.max(w/2,Math.min(M-w/2,(l+h)/2));return [m-w/2,m+w/2]};[a,b]=grow(a,b,MATX);[d,e]=grow(d,e,MAT);
   const box=[{x:a,y:d},{x:b,y:d},{x:a,y:e},{x:b,y:e}];C.tx=S3((a+b)/2);C.tz=S3(MAT-(d+e)/2);

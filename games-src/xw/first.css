@@ -11,3 +11,6 @@
 #narule>i{position:fixed;border:3px solid #ffd23f;border-radius:14px;box-shadow:0 0 0 3000px rgba(6,4,24,.35)}
 #narule>div{position:fixed;left:50%;transform:translateX(-50%);width:min(340px,calc(100% - 16px));padding:10px 12px;border-radius:14px;background:#fdf6e3;color:#14123a;display:flex;align-items:center;gap:10px;pointer-events:auto}
 #narule p{margin:0;flex:1;font-size:16px;line-height:1.3;font-weight:700}#narule button{min-width:64px}
+
+/* the round badge keeps its own width: it lay over the Ships button on the owner's phone */
+html.ph.ph-p:not(.ph-big) .gx-bar #phchip{flex:0 0 auto;max-width:calc(100vw - 284px);box-sizing:border-box}html.ph.ph-p:not(.ph-big) .gx-bar #phchip[data-stage]::before{white-space:normal;line-height:1.05}

@@ -598,8 +598,8 @@ function loop3D(now){(PH?PH.raf:requestAnimationFrame)(loop3D);if(!V3.on)return;
   if(V3.tU)V3.tU.value=t;
   for(let i=V3.later.length-1;i>=0;i--){if(now>=V3.later[i].t){const f=V3.later[i].fn;V3.later.splice(i,1);try{f()}catch(e){}}}
   const cur=G&&G.cur,sel=typeof UI!=='undefined'?UI.sel:null;let nMove=0,easing=false;
-  // a miniature never gets shorter than about 84 px (116 on a laptop, a big hull a quarter more), however far the camera is; its base keeps the true size
-  const pxu=(V3.h||600)/(2*Math.max(1,V3.camera.position.distanceTo(_v.set(V3.cam.tx,0,V3.cam.tz)))*Math.tan(V3.camera.fov*Math.PI/360)),mini=(U,s)=>Math.max(1,Math.min(3.4,(innerWidth>=1200?116:84)*(s&&s.base==='L'?1.25:1)/(pxu*2*U.half)));
+  // a miniature never gets shorter than about 50 px (80 on a laptop; owner 28 Dec: 84 and 116 looked huge on the map, a big hull a quarter more), however far the camera is; its base keeps the true size
+  const pxu=(V3.h||600)/(2*Math.max(1,V3.camera.position.distanceTo(_v.set(V3.cam.tx,0,V3.cam.tz)))*Math.tan(V3.camera.fov*Math.PI/360)),mini=(U,s)=>Math.max(1,Math.min(3.4,(innerWidth>=1200?80:50)*(s&&s.base==='L'?1.25:1)/(pxu*2*U.half)));
   // ships never lie over each other: two that stand close share the space between them, so the enlarged miniatures stop halfway (never smaller than the printed base)
   if(G)for(const s of G.ships){const m=V3.ships[s.id];if(!m||!s.alive)continue;const b=S3(B(s));let free=1e9;for(const o of G.ships){const n=V3.ships[o.id];if(o===s||!o.alive||!n)continue;free=Math.min(free,Math.hypot(m.position.x-n.position.x,m.position.z-n.position.z)*b/(b+S3(B(o)))*.96)}m.userData.free=Math.max(b*.48,free)}
   for(const id in V3.ships){const m=V3.ships[id],a=V3.anim[id];const s=G?ship(id):null;const U=m.userData;// G is null in an online lobby between battles
