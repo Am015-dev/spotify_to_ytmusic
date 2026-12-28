@@ -30,7 +30,7 @@ button:focus-visible{outline:3px solid #ffd75e;outline-offset:2px}
 #top.four .seat span small{display:none}#top.four .seat{flex-direction:column;gap:1px}#top.four .seat img{width:40px;height:40px}#top.four .seat b{font-size:14px}#top.four #them{gap:10px}
 .plate{position:absolute;display:flex;align-items:center;gap:7px;z-index:5;white-space:nowrap;text-shadow:0 1px 3px #000}
 .plate .pt{font:700 25px/1 var(--say);min-width:1.1em;text-align:right;display:inline-block}
-.plate .pt,.tag b,#score b,.final b,.pop,.tally .sum td{font-family:system-ui,'Segoe UI',Roboto,sans-serif}.pop.big{font-family:system-ui,'Segoe UI',Roboto,sans-serif}
+.plate .pt,.tag b,#score b,.final b,.pop,.tally td:not(:first-child){font-family:system-ui,'Segoe UI',Roboto,sans-serif}.pop.big{font-family:system-ui,'Segoe UI',Roboto,sans-serif}
 .plate small{font-size:15px;color:#f0d6ab}
 .plate.tick .pt{animation:tick .5s}
 @keyframes tick{40%{transform:scale(1.5);color:#ffd75e}}
@@ -55,6 +55,8 @@ button:focus-visible{outline:3px solid #ffd75e;outline-offset:2px}
 .pop.why,.pop.bad,.pop.good{font-size:17px;padding:6px 11px;border-radius:9px;background:#fbe9cb;color:#7c1f0d;text-shadow:none;box-shadow:0 2px 8px rgba(0,0,0,.5)}
 .pop.good{color:#24502c}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,0) scale(.5)}14%{opacity:1;transform:translate(-50%,-70%) scale(1.12)}22%{transform:translate(-50%,-70%)}78%{opacity:1;transform:translate(-50%,-90%)}100%{opacity:0;transform:translate(-50%,-150%)}}
+/* the reason stands above the disc, not on it */
+.pop.why{margin-top:-26px}
 html.gx-reduce .pop{animation:none;transform:translate(-50%,-90%)}
 #again{position:absolute;left:50%;top:calc(var(--by) + 4px);transform:translateX(-50%);z-index:7;text-align:center;text-shadow:0 2px 4px #000,0 0 12px #000;white-space:nowrap}
 #again b{display:block;font:700 27px/1.1 var(--big);color:#ffd75e}#again span{font-size:16px}
@@ -77,7 +79,7 @@ html.gx-reduce #ghost.on{animation:none;opacity:1;transform:translateY(40px)}
 #card.end{align-items:center;background:rgba(20,8,3,.55)}
 #card h2,#choose h2{margin:0 0 6px;font:700 24px/1.15 var(--big);text-wrap:balance}
 #card p{margin:8px 0}.won{font-size:18px}.won b{font-size:22px;margin-left:6px}
-.tally{width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums}
+.tally{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
 .tally td,.tally th{padding:4px 6px;border-bottom:1px solid #dcc08f;text-align:right}.tally td:first-child,.tally th:first-child{text-align:left;padding-left:0}
 .tally th.s0{color:#a42c16}.tally th.s1{color:#23487e}.tally td b{display:inline-block;min-width:2.2em}.tally i{font-style:normal;color:#80603f}
 .tally .sum td{font-weight:700;font-size:20px;border:0}
@@ -111,7 +113,7 @@ body.door #top{z-index:12}
 .wide #them{left:24px;top:18px;gap:26px}.wide #pl1{left:26px;top:110px}.wide #pl0{left:26px;bottom:22px}
 .wide .plate .pt{font-size:38px}.wide .plate small{font-size:19px}.wide .plate i{width:20px;height:20px}
 .wide #score{right:26px;top:86px}.wide #score span{font-size:19px}.wide #score b{font-size:31px}.wide #nav{right:20px;top:18px;gap:10px}.wide .ib{width:54px;height:54px}
-.wide #sign{width:min(900px,60vw);top:calc(var(--by) + 6px)}.wide #did{font-size:20px}.wide #say{font-size:30px}
+.wide #sign{width:min(900px,60vw);top:calc(var(--by) + 6px)}.wide #did{font-size:23px}.wide #say{font-size:30px}
 .wide .tag{font-size:21px}.wide .tag b{font-size:30px}.wide .pop{font-size:34px}.wide .pop.big{font-size:104px}.wide .pop.why,.wide .pop.bad,.wide .pop.good{font-size:21px}
 .wide #talk{font-size:20px;max-width:300px}.wide #again b{font-size:42px}.wide #again span{font-size:19px}
 .wide #card{align-items:center;justify-items:end;padding:24px 40px;background:none}.wide #card.end{justify-items:center;background:rgba(20,8,3,.5)}.wide #card{padding:24px 16px}.wide #card .in{width:min(500px,28vw);min-width:350px}.wide #card.end .in{width:min(680px,60vw)}.wide #card h2{font-size:30px}.wide .tally{font-size:20px}

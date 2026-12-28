@@ -36,7 +36,7 @@ const FRP = (() => {
   function seats() { // the regulars: who is who, and whose colour
     const h = i => { const p = W.PEOPLE[cfg.who[i - 1]]; return `<div class="seat s${sideOf(i)}" data-seat="${i}"><img alt="" src="media/face-${cfg.who[i - 1]}.webp"><span><b>${p.n}</b><small>${G.n === 4 && i === 2 ? 'your partner' : p.job}</small></span></div>`; };
     $('#them').innerHTML = prac ? '' : G.seats.map((s, i) => i ? h(i) : '').join(''); $('#pl1').hidden = $('#pl0').hidden = !!prac; $('#top').classList.toggle('four', G.n === 4);
-    if (FRT.view() && FRT.view().people) FRT.view().people(prac ? ['jost'] : cfg.who.slice(0, G.n - 1), G.seats.map(s => s.q));
+    if (FRT.view() && FRT.view().people) FRT.view().people(prac ? (FRT.box().wide ? ['jost'] : []) : cfg.who.slice(0, G.n - 1), G.seats.map(s => s.q));
   }
 
   // ---- a shot, step by step as the engine saw it ----
