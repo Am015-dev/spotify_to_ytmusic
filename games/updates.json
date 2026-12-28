@@ -1,6 +1,18 @@
 [
  {
   "date": "2026-12-27",
+  "game": "eternal-decks",
+  "title": "First game in four stages",
+  "items": [
+   "Green and yellow start with the printed step and prices",
+   "At most four growth points a chapter, and rare cards in the River score",
+   "The first game teaches in 4 stages: wake a Sleeper, curses, gems and river, win the Stars.",
+   "When we lose, the game names the move that would have saved us and lets you go back to it."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "shipwreck-isle",
   "title": "First game in four stages",
   "items": [
@@ -554,16 +566,6 @@
    "Two ability cards explain better what they do",
    "On a big screen the phrases of your partner are no longer cut off",
    "A die that is put aside no longer starts a reroll"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "eternal-decks",
-  "title": "Solo story as printed",
-  "items": [
-   "Green and yellow start with the printed step and prices",
-   "At most four growth points a chapter, and rare cards in the River score"
   ],
   "check": ""
  },
