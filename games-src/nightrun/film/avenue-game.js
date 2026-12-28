@@ -5,7 +5,7 @@
 (function(){
 // px share of the pixels of the street (ships are always drawn in full), low = simple walls, mir = mirror picture 1/n (0 = none), n = samples of the blur, bl = sizes of glow, rain = drops, sh = ships with a shadow, aa = samples at the edges
 const STEPS=[{px:1,low:0,mir:4,n:12,bl:6,rain:9000,sh:16,aa:4},{px:.75,low:0,mir:4,n:8,bl:5,rain:6000,sh:8,aa:4},{px:.6,low:1,mir:6,n:6,bl:4,rain:3500,sh:4,aa:4},{px:.45,low:1,mir:0,n:4,bl:3,rain:1200,sh:0,aa:0}];
-const AV={LAST:STEPS.length-1,PHONE:2,stat:{}},MPS={wide:.085,tall:.085},Q=Math.PI/180,BIG=1.18,TILE=512;let S=null;   // MPS: metres of avenue for one pixel of the game's scroll. BIG: ships in the picture against the game's size; hit boxes stay
+const AV={LAST:STEPS.length-1,PHONE:2,stat:{}},MPS={wide:.085,tall:.085},Q=Math.PI/180,BIG=1.2,TILE=512;let S=null;   // MPS: metres of avenue for one pixel of the game's scroll. BIG: ships in the picture against the game's size; hit boxes stay
 const LOOK={name:'avenue',neon:[[.62,.84,1],[1,.66,.26],[.52,.60,.70]],lamp:[1,.80,.58]};   // the light on the owner's flat pictures (pick-ups, bosses): nearly white, so that they keep their own colours
 AV.MOODS={};for(const k of['bank','ufer','docks','messe','athens'])AV.MOODS[k]=LOOK;
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],app=(m,p,k)=>[0,1,2].map(i=>(m[i]*p[0]+m[3+i]*p[1]+m[6+i]*p[2])*k),add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
@@ -20,7 +20,7 @@ void main(){vec2 u=v*.5+.5;vec4 a=texture(S,u);vec3 P=eye+normalize(fw+rx*v.x+uy
 const LANE=HEAD+`uniform sampler2D NEAR;uniform vec2 R;uniform float port,calm;uniform vec4 fl;uniform vec3 fc;
 void main(){vec2 u=v*.5+.5;vec3 c=texture(S,u).rgb;vec2 d=(u-fl.xy)*vec2(R.x/R.y,1);float g=exp(-dot(d,d)*14.);c+=fc*fl.z*g*(.5+c);
  float lane=port>.5?smoothstep(.95,.3,abs(v.x)):smoothstep(1.,.35,abs(v.y+.05));vec4 nr=texture(NEAR,vec2(u.x,1.-u.y));float k=max(lane*calm,nr.a*.95);
- float rd=clamp((c.r-max(c.g,c.b))/max(c.r,.02),0.,1.);c.g+=c.r*.10*rd;c.b*=1.-.5*rd;float m=max(c.r,max(c.g,c.b));c*=mix(1.,1./(1.+.8*m),k)*(1.-.46*k);float l=dot(c,vec3(.3,.6,.1));c=mix(c,vec3(l)*vec3(.92,.97,1.12),.3*k);
+ float rd=clamp((c.r-max(c.g,c.b))/max(c.r,.02),0.,1.);c.g+=c.r*.10*rd;c.b*=1.-.5*rd;float m=max(c.r,max(c.g,c.b));c*=mix(1.,1./(1.+1.5*m),k)*(1.-.42*k);float l=dot(c,vec3(.3,.6,.1));c=mix(c,vec3(l)*vec3(.92,.97,1.12),.3*k);
  c+=nr.rgb*nr.rgb*.16;o=vec4(c,1);}`;
 // the hull of the still scene, for every model of the game: turning, swinging and waving parts, plates lost by a boss, lamps that flare before a shot
 const HV=STILLGLSL.HULLV.replace('uniform mat4 VP;','uniform mat4 VP;uniform vec3 Cc[24];uniform float ph,arm,sd;').replace('vE=uE[m];','vE=uE[m];vE.rgb*=1.+arm*.9;')
@@ -28,9 +28,20 @@ const HV=STILLGLSL.HULLV.replace('uniform mat4 VP;','uniform mat4 VP;uniform vec
  if(kk.w>.5&&floor(ph)>=kk.w){float b=floor(ph)>kk.w?9.:fract(ph)*2.;if(b>1.35){gl_Position=vec4(2,2,2,1);return;}vec3 c=Cc[pt],z=normalize(vec3(.4,.7,.3));q=c+rot(q-c,z,b*4.)+vec3(-c.x*.35*b,1.6*b-4.6*b*b,2.*b);k=rot(k,z,b*4.);}`);
 const cen=s=>s.replace(/(^|\n)(out|in) vec3 P,N,W,own;/,'$1centroid $2 vec3 P,N,W,own;');   // sampled inside the triangle: without it bright dots run along every edge
 if(!/kk\.w/.test(HV))throw Error('avenue: hull text of still-glsl.js has changed');
-const HF=STILLGLSL.HULLF.replace('uniform mat3 M;','uniform mat3 M;uniform float scale,lift;')
- .replace('B*=mix(1.,.62,co);','B*=mix(1.,.62,co)*lift;').replace('pow(1.-nv,3.)*1.2*aa*rim','pow(1.-nv,2.2)*1.8*lift*aa*rim').replace('vec4(k*(.10+.10*s),.10+.08*s);return','vec4(k*(.02+.03*s),.05+.05*s);return').replace('o=vec4(min(c,vec3(30)),1);','o=vec4(clamp(c,0.,2.2),1);')   // enemies: brighter paint and a rim of haze, so that they stand off the street
- .replace('float chip=panel*','float chip=near*panel*').replace('nc=normalize(bmp(n,W,run','nc=normalize(bmp(n,W,near*run').replace(/bmp\(n,W,/g,'bmp(n,W/scale,').replace('W+n*.07','W+n*.07*scale').replace('vec2(.00045,.00135)','vec2(.0005)');
+// changes to the hull of the still scene. Each must find its text, otherwise the avenue does not start (and the old city flies on)
+// plain paint in the ship's own colour where it is small, no speckle | less light from everywhere, the side away from the signs falls dark | a warm rim for every enemy | rotor discs hardly seen | no glare at the edges
+const HF=[['uniform mat3 M;','uniform mat3 M;uniform float scale,lift;'],
+ ['B*=mix(1.,.62,co);','B*=mix(1.,.62,co)*lift;'],
+ ['B*=1.-.9*seam;','{float sm=smoothstep(.03,.11,fw);vec3 b0=vB.rgb;b0=max(mix(vec3(dot(b0,vec3(.33))),b0,1.3),0.);if(!lit)B=mix(B,b0*(.8+.35*ao),sm*(1.-.45*hero)*.85);}B*=1.-.9*seam;'],
+ ['float shd=shade(normalize(N));D+=key*shd','float shd=shade(normalize(N));D*=.6;D+=key*shd'],
+ ['pow(1.-nv,3.)*1.2*aa*rim','pow(1.-nv,2.2)*mix(.55,1.8,hero)*lift*aa*rim+vec3(1.,.44,.10)*pow(1.-nv,1.8)*1.1*(1.-hero)*smoothstep(-.5,.6,n.y)*aa*rim'],
+ ['vec4(k*(.10+.10*s),.10+.08*s);return','vec4(k*.02*s,.03+.05*s);return'],
+ ['o=vec4(min(c,vec3(30)),1);','o=vec4(clamp(c,0.,2.2),1);'],
+ ['float chip=panel*','float chip=near*panel*'],
+ ['nc=normalize(bmp(n,W,run','nc=normalize(bmp(n,W,near*run'],
+ [/bmp\(n,W,/g,'bmp(n,W/scale,'],
+ ['W+n*.07','W+n*.07*scale'],
+ ['vec2(.00045,.00135)','vec2(.0005)']].reduce((s,[a,b])=>{const r=s.replace(a,b);if(r===s)throw Error('avenue: hull text not found: '+a);return r;},STILLGLSL.HULLF);
 function camera(w,h,port){const c=port?{eye:[0,40,0],yaw:0,pitch:-34,fov:66,D:22}:{eye:[7.5,34,0],yaw:28,pitch:-19,fov:47,D:22},y=c.yaw*Q,p=c.pitch*Q;c.fw=[-Math.sin(y)*Math.cos(p),Math.sin(p),-Math.cos(y)*Math.cos(p)];
  const r=cross(c.fw,[0,1,0]),l=Math.hypot(...r);c.rt=r.map(k=>k/l);c.up=cross(c.rt,c.fw);c.ty=Math.tan(c.fov*Q/2);c.tx=c.ty*w/h;const n=.5,f=2700,A=(f+n)/(n-f),B=2*f*n/(n-f),M=c.VP=new Float32Array(16),row=(i,a,b)=>{for(let k=0;k<3;k++)M[k*4+i]=a[k];M[12+i]=b;};
  row(0,c.rt.map(k=>k/c.tx),-dot(c.rt,c.eye)/c.tx);row(1,c.up.map(k=>k/c.ty),-dot(c.up,c.eye)/c.ty);row(2,c.fw.map(k=>-k*A),dot(c.fw,c.eye)*A+B);row(3,c.fw,-dot(c.fw,c.eye));
@@ -71,11 +82,11 @@ const Z96=new Float32Array(96);
 function bodies(t,o){const{gl,s,v}=S,G=s.ga,L=[],port=S.port;let n=0;const put=(a,b,w,c,ty,sd=0)=>{if(n<s.ga.length/12)G.set([...a,w,...b,sd,...c,ty],n++*12);};
  S0.forEach((a,i)=>{const boss=a.D&&a.D.boss,D=v.D+(a.me?0:.6+i*.12),r=D/v.D,z=a.sc*v.wpp*r*(boss||a.D&&a.D.still?1:BIG),pos=v.at(a.x+(o.jx||0),a.y+(o.jy||0),D),M=[],m=a.m,R=a.R;for(let c=0;c<3;c++)for(let k=0;k<3;k++)M.push(v.rt[k]*R[c*3]+v.up[k]*R[c*3+1]-v.fw[k]*R[c*3+2]);
   const P=a.me?mine(m,o.skin):{pt:boss?calm(MODELS.paint(a.D,a.ldr)):MODELS.paint(a.D,a.ldr),fc:m.fcol},C=[];for(const l of S.near){if(l.y<9||l.p<20)continue;const p=[l.x,l.y,l.z],q=sub(p,pos);C.push([l.p/(dot(q,q)+30),p,l.c,l.p]);}
-  C.sort((a,b)=>b[0]-a[0]);const LP=[],LC=[],LS=[],base=C[6]?C[6][0]:0,dir=[0,0,0];for(let k=0;k<6;k++){const l=C[k]||[0,[0,99,0],[0,0,0],0],e=l[0]?(1-base/l[0])*l[3]*(a.me?4.6:3.9):0;LP.push(...l[1]);const c=l[2],red=c[0]>.8&&c[1]<.4?.22:0;LC.push((c[0]*.88+.08)*e,(c[1]*.88+.08+red)*e,(c[2]*.88+(red?.02:.08))*e);LS.push(1.2,5,1.2);const d=sub(l[1],pos),h=Math.hypot(...d)||1;for(let j=0;j<3;j++)dir[j]+=d[j]/h*(l[0]-base)**2;}
+  C.sort((a,b)=>b[0]-a[0]);const LP=[],LC=[],LS=[],base=C[6]?C[6][0]:0,dir=[0,0,0];for(let k=0;k<6;k++){const l=C[k]||[0,[0,99,0],[0,0,0],0],e=l[0]?(1-base/l[0])*l[3]*(a.me?6.2:S.port?2.8:4.6):0;LP.push(...l[1]);const c=l[2],red=c[0]>.8&&c[1]<.4?.22:0;LC.push((c[0]*.88+.08)*e,(c[1]*.88+.08+red)*e,(c[2]*.88+(red?.02:.08))*e);LS.push(1.2,5,1.2);const d=sub(l[1],pos),h=Math.hypot(...d)||1;for(let j=0;j<3;j++)dir[j]+=d[j]/h*(l[0]-base)**2;}
   const g=glowOf(t);if(g){const f=S.fl;LP.splice(15,3,...add(f.p,v.fw.map(k=>-k*1.2)));LC.splice(15,3,...f.c.map(k=>k*g*26));}
   const OC=Array.from(m.OC);if(P.own)for(let k=0;k<3;k++)OC[k]=P.own[k];else for(let k=0;k<9;k+=3)if(OC[k]>2*OC[k+1])OC[k+1]=OC[k]*.38;   // an enemy's red lamps lean to orange: pink is for shots
-  if(a.open||a.arm)for(let k=0;k<9;k++)OC[k]*=2;
-  const u={M,pos,scale:z,OP:m.OP,OC,uB:P.pt.B,uE:P.pt.E,uJ:m.J||Z96,uK:m.K||Z96,uA:m.A||Z96,Cc:m.Cf,LP,LC,LS,seed:a.sd,sd:a.sd,hero:a.me?1:0,lift:a.me?1.25:boss?.7:1.35,hit:a.hit*.5,key:a.me?[.32,.26,.27]:boss?[.13,.14,.17]:[.22,.23,.27],ph:a.ph||1,arm:a.arm};
+  if(!a.me)for(let k=0;k<9;k++)OC[k]*=.45;if(a.open||a.arm)for(let k=0;k<9;k++)OC[k]*=2;
+  const u={M,pos,scale:z,OP:m.OP,OC,uB:P.pt.B,uE:P.pt.E,uJ:m.J||Z96,uK:m.K||Z96,uA:m.A||Z96,Cc:m.Cf,LP,LC,LS,seed:a.sd,sd:a.sd,hero:a.me?1:0,lift:a.me?1.25:boss?.8:2.1,hit:a.hit*.5,key:a.me?[.32,.26,.27]:boss?[.13,.14,.17]:[.22,.23,.27],ph:a.ph||1,arm:a.arm};
   {const l=Math.hypot(...dir),f=l>1e-9?dir.map(x=>x/l):[0,1,0];let x=cross(Math.abs(f[1])>.98?[1,0,0]:[0,1,0],f);const q=Math.hypot(...x);x=x.map(k=>k/q);const y=cross(f,x),h=m.len*z*.72,A=new Float32Array(16),B=new Float32Array(16),tx=i%4,ty=i>>2&3;[x,y,f].forEach((e,r)=>{const g=r===2?-1:1,w=-dot(e,pos);for(let j=0;j<3;j++)A[j*4+r]=g*e[j]/h;A[12+r]=g*w/h;});A[15]=B[15]=1;
    for(let c=0;c<4;c++){B[c*4]=A[c*4]/8;B[c*4+1]=A[c*4+1]/8;B[c*4+2]=A[c*4+2]/2;}B[12]+=(tx+.5)/4;B[13]+=(ty+.5)/4;B[14]+=.5;u.SVP=B;u.LVP=A;u.tile=[tx,ty];}
   // engines, lamps, rain that breaks on the hull
