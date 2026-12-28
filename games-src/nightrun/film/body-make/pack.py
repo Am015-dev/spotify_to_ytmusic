@@ -5,7 +5,7 @@ import sys,importlib
 from men import *
 from patch import atlas,med
 from PIL import Image,ImageDraw
-FLAT={'kai','rusher'}   # the per-man switch: these two men only
+FLAT=set()   # the per-man switch, off until finished: {'kai','rusher'} (kai packs; rusher still lacks a hair colour)
 MAT={'cloth':0,'leather':1,'hard':2,'skin':3,'hair':4,'rubber':5,'metal':6};NOHULL={'neck','nose','browR','browL','earR','earL','hair','head','cheekR','cheekL'}
 # which flat colour a part takes (names without the side letter)
 PART={'arm':'coat','trunk':'coat','collar':'coat','cowl':'coat','hood':'hood','hair':'hair','elbow':'coat','leg':'pants','pelvis':'pants','pad':'pants','shaft':'boot','foot':'boot','sole':'sole','holster':'boot','goggle':'boot','pack':'pack','pocket':'pack','strap':'pack','phone':'pack','phoneband':'pack','band':'band','head':'skin','neck':'skin','nose':'skin','brow':'skin','ear':'skin','cheek':'skin','hand':'skin','thumb':'skin','weapon':'metal'}
