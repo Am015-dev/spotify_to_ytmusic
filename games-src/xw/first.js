@@ -44,7 +44,7 @@ function naRule(){let o=document.getElementById('narule');
 function naTick(){const chip=document.getElementById('phchip');
   if(typeof G==='undefined'||!G||!G.first||UI.info){if(chip&&chip.dataset.stage)delete chip.dataset.stage;if(document.getElementById('nacard')||document.getElementById('narule'))naClose();return}
   if(!G.na)G.na={stage:1,open:{},told:{}};
-  if(chip){const t=naTitle(G.na.stage);if(chip.dataset.stage!==t)chip.dataset.stage=t}
+  if(chip){const t=naTitle(G.na.stage).split(':')[0];/* the card has the full name; in the bar it took three lines */if(chip.dataset.stage!==t)chip.dataset.stage=t}
   if(document.getElementById('nacard'))return;
   if(G.winner){if(!G.na.ended)naEnd();return}
   if(G.phase==='plan'&&G.round>=1&&planSide()>=0&&!UI.hold){

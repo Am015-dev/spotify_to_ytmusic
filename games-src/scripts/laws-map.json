@@ -737,7 +737,7 @@
    "?[data-a=told]",
    "?[data-a=told]"
   ],
-  "line": "#say,#stage .hintl,#tale p",
+  "line": "#say,#stage .odds,#stage .hintl,#tale p",
   "lit": ".cell,.ghost,.spot,.fig.tgt,#hand .card.can,#pack .it.can,.pile.lit,.deal .pc",
   "go": "#die,#stage .btns button,#acts button,#tale [data-a=told]",
   "pop": "#tale,#peek",

@@ -1,0 +1,13 @@
+# HOURS: the free ride's own hours of the day (28 Dec)
+1. `next/75-hours.js`. `?hours=0` = without it, `?hour=0..23.99` holds an hour (saved clock untouched). Pictures: `hours-phone.jpg`, `hours-laptop.jpg` (Frankfurt and Athens at 8, 17, 19:30, 23).
+2. 17 h: sun low in front, long shadows, gold haze. 19:30: orange edge under blue. 23 h: dark blue, stars, warm windows. Windows come on block by block (75 m) from about 17:30 to 20:30, a third go out late. The far hills, bright at night before, now sink into the hour.
+3. Far cars: pairs of white and red points, one draw call: the game's cars from 50 m on, and up to 150 more on real streets 230 to 1500 m away (only lights, no cars: they fade out before one gets there).
+4. Light on things beside them: the 6 nearest lamp posts, 2 nearest signs or shop windows (the brief gave no number, more was too dear), a warm foot on walls, my head lamps; my tail lamps and the lamp posts stand in the wet tiles. No library lights.
+5. Grey values 0 to 255, phone 402x670, at 8 / 17 / 19:30 / 23 h: road (middle) 160 / 160 / 150 / 118; rival car (middle) 109 / 83 / 87 / 68; arrow board, arrow against field 246:144 / 190:89 / 223:77 / 220:65.
+6. City races use blue and white arrow boards. The RED ones stand only on closed circuits, where this file does nothing: looked at with `?hour=23`, still that track's daylight, red board 175:53, 0 lamps, 0 points. Rules, speeds, rewards untouched.
+7. Cost, SOFTWARE drawing (no graphics card), lamp light and far cars on against off in the same page, middle of 9 pairs: laptop 1024x576 +4.6 % (23 h), +2.5 % (19:30); phone +2.0 to 4.7 % (measured one step before the last saving). +1 draw call. By day no difference beyond noise. Noise is about as large as the effect; no real device tried.
+8. The reflection picture is drawn anew six times a game day: one longer picture each time, its length NOT measured.
+9. Seen moving: Frankfurt at 20 h up to 116 km/h, single pictures, no film. Not seen: a whole day running through, dawn (4:30 to 8), boats, split screen (off there).
+10. NEEDED from the coordinator: the game sets its clock to "always day" once for every player, so without `?hour=` nobody sees these hours until the setting is "cycle". I did not change it.
+11. Wish to BASE: let `FILM.mood` take a table by hour; now this file writes its light after BASE's in each picture. Wish to LADDER: its windows and signs follow the night value only, not street by street.
+12. Marks (my own): late afternoon 8, dusk 8, night 8, far cars 7 (small on the phone). `games/mainhattan-overdrive/` only read, nothing published.
