@@ -1,15 +1,15 @@
-/* CARS: every car, traffic car and boat of the game in real plastic. The owner's shapes stay: only surfaces, lamps, dirt and the way the body rides on its wheels change.
+/* CARS: every car, traffic car and boat of the game in real plastic. The owner's shapes stay: only surfaces, lamps and the way the body rides on its wheels change.
    All vehicles wear the game's few shared materials, so one shader patch reaches them all. Each vertex learns which brick it belongs to (fP place in the brick, fH half size):
    seams, bevels, tint, dents and loose bricks follow the true bricks. Speeds, grip and hit boxes are never touched. */
-const FC = FILM.cars = { off: /[?&]cars=0/.test(location.search) || !/[?&]cars=1/.test(location.search) && matchMedia('(pointer:coarse)').matches /* plain surfaces. Owner's iPhone, 28 Dec: his own car was not drawn at all with these surfaces; phones stay plain until ?cars=1 has been seen working there (99-carcheck.js looks at every material and repairs) */, dirt: .12, hits: [], ships: new Set(), mats: new Set(), t: 0, geo: new WeakSet(), stat: { tris: 0, ms: 0 } };
+const FC = FILM.cars = { off: /[?&]cars=0/.test(location.search) || !/[?&]cars=1/.test(location.search) && matchMedia('(pointer:coarse)').matches /* plain surfaces. Owner's iPhone, 28 Dec: his own car was not drawn at all with these surfaces; phones stay plain until ?cars=1 has been seen working there (99-carcheck.js looks at every material and repairs) */, hits: [], ships: new Set(), mats: new Set(), t: 0, geo: new WeakSet(), stat: { tris: 0, ms: 0 } };
 FC.lite = () => (FILM.q != null ? FILM.q >= 2 : SET.q === 'low' || lowGfx || !!LOWMEM);
 /* ---------- the plastic ---------- */
 FC.vp = `
 attribute vec4 fP; attribute vec4 fH;
 #ifdef USE_INSTANCING
-attribute vec4 fI; /* brake lamp | dirt | way driven, m | nose down +, up - */
+attribute vec4 fI; /* brake lamp | tint | way driven, m | nose down +, up - */
 #endif
-uniform vec4 uFC; /* dirt, damage, brake, time */ uniform vec4 uFHit[3]; uniform float uFK; /* 0 body 1 wheels of traffic 2 glass of traffic 3 clear glass 4 lamps */
+uniform vec4 uFC; /* 1 = the player's car, damage, brake, time */ uniform vec4 uFHit[3]; uniform float uFK; /* 0 body 1 wheels of traffic 2 glass of traffic 3 clear glass 4 lamps */
 varying vec3 vFP,vFO,vFN,vFR; flat varying vec4 vFH; flat varying mat3 vFM; flat varying vec4 vFC; flat varying float vFK;
 float fcR(float a){return fract(sin(a*91.7+3.1)*4375.85);}
 vec3 fcTurn(vec3 v,vec3 k,float a){return v*cos(a)+cross(k,v)*sin(a)+k*dot(k,v)*(1.-cos(a));}
@@ -22,7 +22,7 @@ void fcPose(inout vec3 p,inout vec3 n){ vFP=vFO=vFN=vFR=vec3(0.); vFH=vFC=vec4(0
 #endif
   vFC=vec4(uFC.xyz,fcR(fP.w)); 
 #ifdef USE_INSTANCING
-  vFC=vec4(fI.y,0.,max(fI.x,0.),fcR(fP.w)+floor(fI.y*97.));
+  vFC=vec4(0.,0.,max(fI.x,0.),fcR(fP.w)+floor(fI.y*97.));
   if(uFK==1.){ float a=fI.z/max(fH.y/512.,.05); p-=q; q=fcTurn(q,vec3(1.,0.,0.),a); p+=q; n=fcTurn(n,vec3(1.,0.,0.),a); }
   else p.y-=clamp(fI.w,-1.,1.)*.022*p.z;
 #else
@@ -52,6 +52,7 @@ FC.fm = `
 float fcKeep=1.,fcCoat=0.; if(vFH.w!=0.){ float S=abs(vFH.w); vec3 fo=normalize(vFN),an=abs(fo),raw=vFR; float px=max(length(dFdx(vFO)),length(dFdy(vFO))),hi=max(raw.r,max(raw.g,raw.b)),lo=min(raw.r,min(raw.g,raw.b)),near=smoothstep(.16,.03,px);
   float rubber=step(hi,.0145)*step(uFK,1.5),metal=0.; vec3 bn=vec3(0.); vec2 u=an.y>an.x&&an.y>an.z?vFO.xz:an.x>an.z?vFO.zy:vFO.xy; u/=.6;
   { vec3 g=raw; float m=min(min(distance(g,vec3(.584,.617,.672)),distance(g,vec3(.686,.723,.775))),min(min(distance(g,vec3(.397,.434,.479)),distance(g,vec3(.738,.768,.807))),min(distance(g,vec3(.254,.275,.318)),distance(g,vec3(.485,.527,.578))))); metal=step(m,.006); }
+  diffuseColor.rgb=fcBase; roughnessFactor=fcRough;   // walls get streaks and faded spots, vehicles stay clean
   bool lamp=hi>1.05&&uFK<1.5;
   if(lamp){ vec3 c=raw/hi; float red=step(c.g*2.,c.r)*step(c.b*2.,c.r); vec2 q=vFP.xy/max(vFH.xy,vec2(.02)); totalEmissiveRadiance+=c*(red>.5?mix(.5,3.2,vFC.z):.95)*(.35+.75*exp(-dot(q,q)*3.)); diffuseColor.rgb=c*.12; roughnessFactor=.12; }
   else if(uFK==2.&&hi>.05&&metal<.5){ /* pane of a traffic car */
@@ -60,17 +61,17 @@ float fcKeep=1.,fcCoat=0.; if(vFH.w!=0.){ float S=abs(vFH.w); vec3 fo=normalize(
 #else
     diffuseColor.rgb*=.35;
 #endif
-    roughnessFactor=.05; float du=fcn(u*2.3)*vFC.x*.5; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.22,.19,.15),du*.5); fcKeep=1.-du*.6; }
-  else if(uFK==3.){ float f=1.-abs(dot(normalize(vViewPosition),normal)); float lens=vFH.x>0.&&max(vFH.x,max(vFH.y,vFH.z))<.68||raw.g<.36*max(raw.r,raw.b)?1.:0.; /* small coloured glass is a lamp or a beacon and keeps its colour */ diffuseColor.a=mix(mix(.26,.80,lens),.92,f*f*f); totalEmissiveRadiance+=raw*.22*lens; roughnessFactor=.05; float du=smoothstep(.45,.8,fcn(u*1.7)+vFC.x*.35-.1)*vFC.x; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.26,.20),du); diffuseColor.a=mix(diffuseColor.a,.8,du*.6); fcKeep=1.-du*.8; }
+    roughnessFactor=.05; }
+  else if(uFK==3.){ float f=1.-abs(dot(normalize(vViewPosition),normal)); float lens=vFH.x>0.&&max(vFH.x,max(vFH.y,vFH.z))<.68||raw.g<.36*max(raw.r,raw.b)?1.:0.; /* small coloured glass is a lamp or a beacon and keeps its colour */ diffuseColor.a=mix(mix(.26,.80,lens),.92,f*f*f); totalEmissiveRadiance+=raw*.22*lens; roughnessFactor=.05; }
   else {
-    if(rubber>.5){ float r=length(vFP.yz),w=vFH.x; diffuseColor.rgb=vec3(.021); roughnessFactor=.74; metalnessFactor=0.; fcKeep=.06;
+    if(rubber>.5){ float r=length(vFP.yz),w=vFH.x; diffuseColor.rgb=vec3(.030); roughnessFactor=.82; metalnessFactor=0.; fcKeep=.06;
       if(vFH.y>.3&&an.x<.6){ float g=smoothstep(.055,.03,abs(abs(vFP.x)-w*.36))+smoothstep(.055,.03,abs(vFP.x)); float an2=atan(vFP.z,vFP.y)*18./6.2832; g=max(g,smoothstep(.12,.06,abs(fract(an2+step(0.,vFP.x)*.5)-.5))*step(w*.36,abs(vFP.x))); diffuseColor.rgb*=1.-.65*g*near; }
       else if(vFH.y>.3){ float g=smoothstep(.03,.012,abs(r-vFH.y*.9))+smoothstep(.03,.012,abs(r-vFH.y*.74)); bn+=vec3(0.,vFP.yz/max(r,.01))*g*.35*near; roughnessFactor-=.12*g; } }
     else if(metal>.5){ metalnessFactor=1.; roughnessFactor=.20+.16*fcn(u*vec2(1.,14.))*near; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.79,.80),.45); }
-    else { if(roughnessFactor<.5)roughnessFactor=min(roughnessFactor,.22); if(roughnessFactor<.5)fcCoat=1.; totalEmissiveRadiance-=diffuseColor.rgb*.12*fcCoat; diffuseColor.rgb*=(.94+.10*fract(vFC.w*7.31+.17))*mix(1.,.90,fcCoat); }
+    else { if(roughnessFactor<.5)roughnessFactor=min(roughnessFactor,.22); if(roughnessFactor<.5)fcCoat=1.; diffuseColor.rgb*=.97+.06*fract(vFC.w*7.31+.17)+.10*vFC.x; }
     if(vFH.x>0.&&rubber<.5){ /* the true brick: joint, rounded edge, light and shade round a stud */
       vec3 d3=vFH.xyz-abs(vFP); d3+=step(.6,an)*9.; float dm=min(d3.x,min(d3.y,d3.z)); vec3 ax=step(d3,vec3(dm+1e-5))*sign(vFP); float f=smoothstep(.30,.05,px);
-      float jo=smoothstep(.014+px*.9,.002,abs(dm))*step(max(vFH.x,max(vFH.y,vFH.z)),20.); diffuseColor.rgb*=1.-.62*jo*mix(.4,1.,f); roughnessFactor=mix(roughnessFactor,.75,jo*f); fcKeep*=1.-.8*jo*f;
+      float jo=smoothstep(.014+px*.9,.002,abs(dm))*step(max(vFH.x,max(vFH.y,vFH.z)),20.); diffuseColor.rgb*=1.-.45*jo*mix(.4,1.,f); roughnessFactor=mix(roughnessFactor,.75,jo*f); fcKeep*=1.-.8*jo*f;
       bn+=ax*smoothstep(.075,.018,dm)*(1.-jo)*.55*f;
       if(vFH.w<0.&&fo.y>.97&&abs(vFP.y-vFH.y)<.03&&f>0.){ vec2 q=(fract((vFP.xz+vFH.xz)/.6)-.5)*.6; float r=length(q); diffuseColor.rgb*=1.-.45*smoothstep(.29,.175,r)*step(.17,r)*f; } }
 #if ! defined( FC_LITE ) && ! defined( FC_BASE )
@@ -78,23 +79,15 @@ float fcKeep=1.,fcCoat=0.; if(vFH.w!=0.){ float S=abs(vFH.w); vec3 fo=normalize(
       for(int i=0;i<2;i++){ float t=float(i)*1.37+.35+vFC.w*3.; mat2 m=mat2(cos(t),sin(t),-sin(t),cos(t)); vec2 q=m*su; float g=smoothstep(.86,.93,fcn(vec2(q.x*.9+float(i)*31.,q.y*26.)))*smoothstep(.42,.68,fcn(q*vec2(.7,1.9)+float(i)*9.)); roughnessFactor+=g*.34*fs; fcKeep*=1.-.45*g*fs; diffuseColor.rgb+=g*.035*fs; }
       vec2 c=floor(su/2.6),l=fract(su/2.6)-.5; float k=fch(c+3.7); if(k>.74){ l*=2.6; float d=length(l*vec2(1.,.72)),w=smoothstep(.40,.26,d)*(.55+.45*sin(d*78.+3.*fcn(l*5.))); roughnessFactor+=w*.22*fs; fcKeep*=1.-.35*w*fs; } }
 #endif
-    float D=vFC.x; if(D>.01){ /* dirt: low down, at the back, blown along the sides; a little dust lies on top */
-      float lowd=1.-smoothstep(.15,2.1,vFO.y); if(rubber>.5||uFK==1.)lowd=.30+.45*D; 
-#ifdef FC_LITE
-      float n=fcn(u*vec2(2.1,3.6));
-#else
-      float n=fcn(u*vec2(1.1,2.6))*.6+fcn(u*vec2(4.7,7.))*.28+fcn(u*17.)*.12*near;
-#endif
-       float back=max(0.,fo.z)*.22; float k=lowd*.95+back+max(0.,fo.y)*.10+n*.75-.62; float dd=smoothstep(.98-D*.95,1.22-D*.75,k+.1)*min(1.,D*1.6);
-      dd=max(dd,D*.22*n*max(0.,fo.y)); diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.155,.118,.078),vec3(.075,.055,.037),n),dd*.88); roughnessFactor=mix(roughnessFactor,.93,dd); metalnessFactor*=1.-dd; fcKeep*=1.-dd; }
   }
   if(dot(bn,bn)>0.){ normal=normalize(normal+normalize(vFM*vec3(1.,0.,0.))*bn.x+normalize(vFM*vec3(0.,1.,0.))*bn.y+normalize(vFM*vec3(0.,0.,1.))*bn.z);
 #ifdef USE_CLEARCOAT
     clearcoatNormal=normal;
 #endif
-  } }
+  }
+  ${FILM.pass >= 10 ? 'if(uFK<1.5){ float r=1.-abs(dot(normal,normalize(vViewPosition))); r*=r*r*r*(1.-smoothstep(.35,.8,(vec4(normal,0.)*viewMatrix).y)); totalEmissiveRadiance+=vec3(.55,.76,1.)*r*(.26+.14*vFC.x)*(.15+.85*min(uFilm.z,1.)); }   /* sky along the edges: the car stands off from the road */' : ''} }
 `;
-/* the second skin: dirt and scratches take it away, clean plastic mirrors a little more */
+/* the second skin: rubber and joints have none, clean plastic mirrors a little more */
 FC.ft = `
 #ifdef USE_CLEARCOAT
 material.clearcoat*=clamp(fcKeep,0.,1.); material.clearcoatF0=mix(material.clearcoatF0,vec3(.11),fcCoat); material.clearcoatRoughness=max(material.clearcoatRoughness,mix(.05,.3,1.-clamp(fcKeep,0.,1.)));
@@ -110,7 +103,7 @@ clearcoatRadiance=mix(vec3(dot(clearcoatRadiance,vec3(.3,.55,.15))),clearcoatRad
 #endif
 `;
 FC.patch = function (m, kind, own) {
-  if (!m || FC.U.has(m)) return m; const lamp = kind === 4, U = { uFC: { value: new THREE.Vector4(own ? 0 : .22, 0, 0, 0) }, uFHit: { value: [0, 1, 2].map(() => new THREE.Vector4()) }, uFK: { value: kind } }; FC.U.set(m, U); FC.kind.set(m, kind);
+  if (!m || FC.U.has(m)) return m; const lamp = kind === 4, U = { uFC: { value: new THREE.Vector4() }, uFHit: { value: [0, 1, 2].map(() => new THREE.Vector4()) }, uFK: { value: kind } }; FC.U.set(m, U); FC.kind.set(m, kind);
   const ob = m.onBeforeCompile, pk = m.customProgramCacheKey;
   m.onBeforeCompile = function (sh, r) { if (ob) ob.call(this, sh, r); if (FC.off) return; Object.assign(sh.uniforms, FC.U.get(this) || U); const need = (s, a, b) => { if (!s.includes(a)) console.error('film cars: no ' + a); return s.replace(a, a + b); };
     let v = need(sh.vertexShader, '#include <common>', '\n' + FC.vp);
@@ -123,11 +116,11 @@ vFM=normalMatrix*mat3(instanceMatrix);
 vFM=normalMatrix;
 #endif
 `); sh.vertexShader = v;
-    let f = need(sh.fragmentShader, '#include <common>', '\n' + (FC.isLite ? '#define FC_LITE\n' : '') + (FILM.mat ? '#define FC_BASE\n' : '') + FC.fp + FC.room); f = need(f, '#include <clearcoat_normal_fragment_maps>', '\n' + FC.fm);
+    let f = need(sh.fragmentShader, '#include <common>', '\n' + (FC.isLite ? '#define FC_LITE\n' : '') + (FILM.mat ? '#define FC_BASE\n' : '') + FC.fp + FC.room); f = need(f, '#include <roughnessmap_fragment>', '\nvec3 fcBase=diffuseColor.rgb; float fcRough=roughnessFactor;'); f = need(f, '#include <clearcoat_normal_fragment_maps>', '\n' + FC.fm);
     f = need(f, '#include <lights_fragment_maps>', FC.fl); sh.fragmentShader = need(f, '#include <lights_physical_fragment>', FC.ft); };
   m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|fcar' + (FC.off ? '0' : lamp ? 'L' : FC.isLite ? '-' : '+'); }; m.needsUpdate = true; FC.mats.add(m); return m; };
 FC.U = new WeakMap(); FC.kind = new WeakMap();
-/* a copy for one car, so that dirt, dents and brake lamps are its own; the program is shared. The player's finish (gloss, matte, metal, chrome, pearl) is copied with it */
+/* a copy for one car, so that dents and brake lamps are its own; the program is shared. The player's finish (gloss, matte, metal, chrome, pearl) is copied with it */
 FC.own = function (m, kind) { const c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; if (!FC.U.has(m)) return FC.patch(c, kind, 1);
   FC.U.set(c, { uFC: { value: new THREE.Vector4() }, uFHit: { value: [0, 1, 2].map(() => new THREE.Vector4()) }, uFK: { value: kind } }); FC.kind.set(c, kind); FC.mats.add(c); return c; };
 FC.isLite = FC.lite();
@@ -190,13 +183,13 @@ FC.err = e => { if (!FC.e1) { FC.e1 = 1; console.error('film cars', e); } };
 FC.dress = function (s) { const ud = s.mesh && s.mesh.userData; if (!ud || !ud.m) return; const M = s.fcM || (s.fcM = new Map()), mine = s.fcMine || (s.fcMine = new Set());
   const sw = o => { if (!o.isMesh || !o.geometry || !o.geometry.attributes.position || !o.material.vertexColors || o.material.isShaderMaterial) return; const m = o.material; if (!mine.has(m)) { const k = m.isMeshBasicMaterial ? 4 : m.transparent ? 3 : 0; let c = M.get(m); if (!c) { M.set(m, c = FC.own(m, k)); mine.add(c); } o.material = c; } FC.fit(o); };
   for (const o of ud.gbM || []) sw(o); for (const k in ud.gbV || {}) if (ud.gbV[k].visible) ud.gbV[k].traverse(sw); };
-FC.set = (s, dirt, dmg, brake) => { for (const m of s.fcMine || []) { const u = FC.U.get(m); if (u) { u.uFC.value.set(dirt, dmg, brake, FC.t); for (let i = 0; i < 3; i++) if (s.fcHit && s.fcHit[i]) u.uFHit.value[i].copy(s.fcHit[i]); else u.uFHit.value[i].set(0, 0, 0, 0); } } };
+FC.set = (s, hero, dmg, brake) => { for (const m of s.fcMine || []) { const u = FC.U.get(m); if (u) { u.uFC.value.set(hero, dmg, brake, FC.t); for (let i = 0; i < 3; i++) if (s.fcHit && s.fcHit[i]) u.uFHit.value[i].copy(s.fcHit[i]); else u.uFHit.value[i].set(0, 0, 0, 0); } } };
 /* a hit leaves its mark where the push came from: the change of speed, seen from the car */
 FC.mark = function (s, dvx, dvz, h, power) { const c = Math.cos(h), q = Math.sin(h), side = -(dvx * c - dvz * q), ahead = dvx * q + dvz * c, l = Math.hypot(side, ahead) || 1; (s.fcHit = s.fcHit || []).unshift(new THREE.Vector4(-side / l * 2.1, ahead / l * 4.2, clamp(power, .25, 1), 0)); s.fcHit.length = Math.min(3, s.fcHit.length); };
 FC.step = function (dt) { FC.t = (FC.t + dt) % 1000; if (state === 'roam' && pl && pl.mesh) { const v = Math.abs(RO.v || 0), boat = (pl.boatK || 0) > .5, vx = Math.sin(RO.vh ?? RO.h) * (RO.v || 0), vz = Math.cos(RO.vh ?? RO.h) * (RO.v || 0), hp = RO.hp ?? 100; FC.dress(pl);
-    FC.dirt = clamp(FC.dirt + (boat ? -v * dt / 120 : v * dt * (1 + 5 * (pl.dirtK || 0)) / 2600), 0, .7); if (FC.hp != null && hp < FC.hp - 1) FC.mark(pl, vx - FC.vx, vz - FC.vz, RO.h, (FC.hp - hp) / 12); if (hp >= 99.5) pl.fcHit = null; if (FC.wk && !RO.wk) FC.dirt = Math.min(FC.dirt, .1); FC.wk = !!RO.wk; FC.hp = hp; FC.vx = vx; FC.vz = vz;
-    FC.set(pl, FC.dirt, clamp(1 - hp / 100, 0, 1), CTL.brk > .05 || v < .4 ? 1 : 0); FC.traffic(dt); }
-  else if (state === 'race' || state === 'count' || ships.length > 1) { ships.forEach((s, i) => { if (!s.mesh || !s.mesh.visible) return; FC.dress(s); const top = s.stats && s.stats.hull || 100; const d = clamp(1 - (s.hull ?? top) / top, 0, 1); if (s.fcHu != null && s.hull < s.fcHu - 2) FC.mark(s, (FC.h(s.hull) - .5) * 4, -1, 0, .6); s.fcHu = s.hull; if (d < .02) s.fcHit = null; s.fcD = clamp((s.fcD ?? .06 + .1 * FC.h(i)) + Math.abs(s.v || 0) * dt / 6500, 0, .7); s.fcB = lerp(s.fcB || 0, (s.c26aL || 0) < -6 ? 1 : 0, Math.min(1, dt * 14)); FC.set(s, s.fcD, d, s === pl && CTL.brk > .05 ? 1 : s.fcB); });
+    if (FC.hp != null && hp < FC.hp - 1) FC.mark(pl, vx - FC.vx, vz - FC.vz, RO.h, (FC.hp - hp) / 12); if (hp >= 99.5) pl.fcHit = null; FC.hp = hp; FC.vx = vx; FC.vz = vz;
+    FC.set(pl, 1, clamp(1 - hp / 100, 0, 1), CTL.brk > .05 || v < .4 ? 1 : 0); FC.traffic(dt); }
+  else if (state === 'race' || state === 'count' || ships.length > 1) { ships.forEach((s, i) => { if (!s.mesh || !s.mesh.visible) return; FC.dress(s); const top = s.stats && s.stats.hull || 100; const d = clamp(1 - (s.hull ?? top) / top, 0, 1); if (s.fcHu != null && s.hull < s.fcHu - 2) FC.mark(s, (FC.h(s.hull) - .5) * 4, -1, 0, .6); s.fcHu = s.hull; if (d < .02) s.fcHit = null; s.fcB = lerp(s.fcB || 0, (s.c26aL || 0) < -6 ? 1 : 0, Math.min(1, dt * 14)); FC.set(s, s === pl ? 1 : 0, d, s === pl && CTL.brk > .05 ? 1 : s.fcB); });
     if (!FC.trm) for (const o of TRM) { FC.trm = 1; for (const k of ['body', 'glass']) { const im = o[k]; if (!im) continue; const S = .42; FC.brick(im.geometry, im.geometry.index ? null : FC.lumps(im.geometry), null, S); FC.row(im, im.instanceMatrix.count); const a = im.userData.fcI; for (let i = 0; i < a.count; i++) a.array[i * 4 + 1] = .08 + .4 * FC.h(i + 5) ** 2; a.needsUpdate = true; } FC.patch(o.body.material, 0); } }
   const l = FC.lite(); if (l !== FC.isLite) { FC.isLite = l; for (const m of FC.mats) m.needsUpdate = true; } };
 composer.render = (f => function () { try { const t = performance.now(), dt = Math.min(.1, Math.max(0, (t - (FC.last || t)) / 1000)); FC.last = t; FC.step(dt); FC.stat.ms = FC.stat.ms * .95 + (performance.now() - t) * .05; } catch (e) { FC.err(e); } return f.apply(this, arguments); })(composer.render);
