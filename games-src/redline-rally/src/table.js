@@ -11,7 +11,11 @@ function nameOf(i) { var c = G.cars[i]; return c.human && !G.hot ? 'You' : c.nam
 
 /* the race from behind my car (road3d.js) is the normal look: one extra file, fetched after the title stands. The flat table stays for a browser without WebGL, a missing or late file,
    a machine that is too slow for it (remembered for a week), and ?look=flat. ?look=3d = 3D however slow it is (tests) */
-var LOOK3 = { film: /[?&]look=film/.test(location.search), force: /[?&]look=(3d|film)/.test(location.search), state: 'idle', wait: [] };   /* look=film: night and rain over the same race (film3d.js), on trial */
+var LOOK3 = { film: /[?&]look=(film|night)/.test(location.search) || !/[?&]look=/.test(location.search) && lsGet('rr_look') === 'night', force: /[?&]look=(3d|film|night)/.test(location.search), state: 'idle', wait: [] };   /* film: night and rain over the same race (film3d.js). Off until chosen in the settings, or with ?look=night */
+function setLook(night) {   /* Settings > Look. The race goes on where it is, only the drawing changes */
+  lsSet('rr_look', night ? 'night' : 'day'); LOOK3.film = night; if (LOOK3.state !== 'ready') return; var go = function () { if (LOOK3.film !== night) return; if (UI.busy) return setTimeout(go, 300); ROAD3D.look(night); };
+  if (!night || window.NIGHT3) return go(); var s = document.createElement('script'); s.src = 'models/film3d.js'; s.onload = function () { var N = window.NIGHT3; window.FILM3 = null; if (N) go(); }; s.onerror = function () { lsSet('rr_look', 'day'); LOOK3.film = false; if (!$('#modal').hidden && $('#lookT')) settings(); }; document.head.appendChild(s);
+}
 if (/[?&]look=flat/.test(location.search) || !LOOK3.force && Date.now() - (+lsGet('rr_flat3') || 0) < 6048e5) LOOK3.state = 'flat';
 function on3() { return !!(window.ROAD3D && ROAD3D.on); }
 function load3() {
