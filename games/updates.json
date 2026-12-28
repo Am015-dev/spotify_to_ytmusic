@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-28",
+  "game": "rumpus-cup",
+  "title": "Your own hand, new clay",
+  "items": [
+   "Clay figures knock each other off a raft. Choose new figures, keep your bench short and watch the match.",
+   "A first game in 4 stages teaches the raft, the bench, the effects and the cup.",
+   "The Borrowed Cup: a journey of twelve stops.",
+   "Sentences now stand in a clear, larger type on smooth panels.",
+   "What to do next stands in one dark strip.",
+   "You turn your cards yourself, and a planning table shows the next rival and the rounds to come.",
+   "After a match one sentence says why it was won or lost.",
+   "Cup day at the pond: new clay, new light, a duel against one rival.",
+   "What to do next always stands in the same place, and the cards lie close to it."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-28",
   "game": "mainhattan-nightrun",
   "title": "Every button press counts",
   "items": [
@@ -10,19 +27,6 @@
    "DASH: every press is now a full dash with a shield, for one charge. Before, a press off the beat used up all charges and hardly moved the ship.",
    "EMP: every press sends out a wave. With little around you it costs one charge, not all of them.",
    "The wave and the dash shield are easy to see in the new look."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-28",
-  "game": "rumpus-cup",
-  "title": "Easier to read",
-  "items": [
-   "Clay figures knock each other off a raft. Choose new figures, keep your bench short and watch the match.",
-   "A first game in 4 stages teaches the raft, the bench, the effects and the cup.",
-   "The Borrowed Cup: a journey of twelve stops.",
-   "Sentences now stand in a clear, larger type on smooth panels.",
-   "What to do next stands in one dark strip."
   ],
   "check": ""
  },

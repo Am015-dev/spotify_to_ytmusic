@@ -118,6 +118,6 @@ Tests:
 ## Briefs
 
 - `BRIEF-games.md`: the standard every new game follows.
-- `BRIEF-graphics.md`: the graphics standard.
+- `../knowledge/archive/briefs/BRIEF-graphics.md`: the graphics standard.
 - `*/GRAPHICS-REPORT.md`: what each graphics pass changed, with test and performance numbers.
 - `*/rules-notes.md`: the rules as implemented.

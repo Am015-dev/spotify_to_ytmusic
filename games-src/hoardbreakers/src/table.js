@@ -191,14 +191,14 @@ function bigCard(kind, id, nm, txt, extra) { return '<div class="bigc ' + kind +
 var sum = function (r, a, ac) { return r + (a < 0 ? ' - ' + -a : ' + ' + a) + ' = ' + (r + a) + ' against ' + ac; };
 function allOrders(M) { return M.o.concat(M.o2 || []).map(function (q, i) { return (i < M.o.length ? '' : 'When hurt: ') + q.t; }).join(' '); }
 var SHOW = HBSHOW({ allOrders: allOrders, V: function () { return V; }, now: function () { return G; }, U: U, S: S, MN: MN, NAME: NAME, ORD: ORD, WORK: WORK, big: big, bigCard: bigCard, draw: draw, drawEdge: drawEdge, f3: f3, figEl: figEl, figs: figs, find: find, fkey: fkey, floatOn: floatOn, light: light, look: look, mon: mon, nap: nap, wait: wait, placeFig: placeFig, rims: rims, say: say, setPose: setPose, show: show, sum: sum, talk: talk, thg: thg, tileEl: tileEl, tokens: tokens, tumble: tumble });   // the films: showing.js
-async function play(evs, live) { for (var i = 0, g = G, n; i < evs.length && G === g; i++) { var f = SHOW[evs[i].e]; n = 0; if (f) n = await f(evs[i], evs, i); if (live) await hear(evs[i]); if (n > 0) i += n; } }
+async function play(evs, live) { for (var i = 0, g = G, n; i < evs.length && G === g; i++) { var f = SHOW[evs[i].e]; n = 0; if (f) n = await (window.HB3M && !U.fast ? HB3M.play(evs[i], f.bind(null, evs[i], evs, i)) : f(evs[i], evs, i)); if (live) await hear(evs[i]); if (n > 0) i += n; } }
 async function act(m) {   // my move or anybody's: engine first, then the table plays it
   if (U.busy || !G || G.over) return; if ($('#tale')) $('#tale').remove(); var mine = E.actor(G) >= 0 && G.heroes[E.actor(G)].ctl === 'me', still = m.t === 'move'; if (mine && still) U.undo.push(E.clone(G)); else U.undo = [];
   if (mine && (m.t === 'end')) U.rep = { v: E.clone(G), ev: [], on: 1 }; if (mine) { U.changed = {}; } U.busy = true; if (U.zoom) { C.s = U.zoom; U.zoom = 0; } U.roll = null; U.sel = null; U.tg = []; U.up = null; U.opt = null; U.ask = null; say(''); clearHints(); $('#stage').innerHTML = ''; $('#stage').className = '';
   V = E.clone(G); var evs = E.apply(G, m); if (U.rep && U.rep.on) U.rep.ev = U.rep.ev.concat(evs); drawEdge(); var g = G; await play(evs, 1); if (G === g) await next(); }
 async function next() {   // go on until I am asked something
   if (!G) return;
-  V = E.clone(G); U.acting = null; if (G.over) { save(); U.busy = false; V = G; draw(); $('#stage').innerHTML = ''; $('#stage').className = ''; var g = G; await finale(); return G === g && over(); }
+  V = E.clone(G); U.acting = null; if (G.over) { save(); U.busy = false; V = G; draw(); $('#stage').innerHTML = ''; $('#stage').className = ''; var g = G; await (window.HB3M && !U.fast ? HB3M.over(G.over.win, finale) : finale()); return G === g && over(); }
   var c = G.phase === 'hero' && !G.pend && F.check(G); if (c) { V = E.clone(G); draw(); await stageCard(c); }
   var a = E.actor(G), fc = a >= 0 && G.heroes[a].ctl === 'me' && A.forced(G, U.undo.length); if (a >= 0 && !fc && G.heroes[a].ctl === 'me') { if (U.rep) U.rep.on = 0; U.busy = false; U.up = U.opt = null; V = G; draw(); if (G.phase === 'hero' && !G.act.mv && !G.act.atk && !U.undo.length) look(G.heroes[G.cur], false, true); save(); setTimeout(ahead, 400); return hints(); }
   while (window.GXR && GXR.isOpen()) await new Promise(function (r) { setTimeout(r, 200); });   // the table waits while the rules book is open
