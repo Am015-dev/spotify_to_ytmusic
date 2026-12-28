@@ -6,7 +6,7 @@
    only by the picture code). View units: 1440 x 810 on a laptop, 402 x 715 on a phone, the sizes the models and the city were made for. ---------- */
 const FILMV=window.FILMV=(()=>{
   const Q=new URLSearchParams(location.search),PIN=Q.has('film')?Q.get('film')|0:-1,MEM='mnr_film',mem=load(MEM,{});
-  const MOOD=['bank','ufer','docks','messe',null];   // by district: Athina has no mood yet and keeps its painted picture
+  const MOOD=['bank','ufer','docks','messe','athens'];   // by district
   const F={on:false,C:null,A:null,q:0,why:'',rows:[],hits:[],n:0,last:-1,dts:[],mem};
   const K=new WeakMap();let c=null,gl=null,port=false,lost=0,U=1,booting=0;
   F.want=()=>Q.has('look')?Q.get('look')!=='classic':SET.look!=='classic'&&!mem.slow;
