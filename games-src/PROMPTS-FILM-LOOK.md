@@ -120,3 +120,13 @@ Order inside a job: the LARGEST surface of the phone picture first (road, water,
 # Before and after every look job (28 Dec, from two complete prompt guides: skill `wiki/13-step-prompts.md`)
 > FIRST: Play, controls, camera, rules and saves stay exactly as they are. Change only what I name. After each change take a picture at 402x670, look at it, repair what looks wrong, then report.
 > LAST: List the milliseconds of every effect, dearest first. Bring the dearest down (half size, fewer steps, fewer lights, worked out once and kept) with no change one can see. Then tell me what still looks computer made, and repair that first.
+
+## Notes that work after a draft (from the space battle article, told in our words, 28 Dec; wiki page 16)
+- Grey first: "Draw it in grey, with the picture number printed on it, so I can judge the movement first."
+- Weight: "The main ship moves too quickly, it needs more weight. Let the camera fall behind now and then. Shake only when something bursts beside the picture."
+- Surface: "Up close it looks flat and like plastic. More shape in the plates, uneven shine, wear at the edges and at the engines."
+- Fire: "It looks like a sticker. Here is a picture: thick smoke in round lobes, fire only in the cracks."
+- Size: "Let it break into several large pieces, slowly, because it is huge."
+- Too much: "Around picture 637 I see swarm, shots and blasts at once. Keep one."
+- Cuts: "108 goes, 114 longer, 480 one second longer."
+- The answer we want back: every note one by one: done, how, and what is still not good enough.

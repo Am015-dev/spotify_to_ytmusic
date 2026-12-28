@@ -32,7 +32,18 @@ Never "realistic", "better graphics" or "film quality". Write **technique: verb,
 
 One prompt changes one thing. Say what must NOT change (rules, camera, sizes, texts). Say how it is checked. Whole prompts: `wiki/3d-look/13-step-prompts.md` and `wiki/playbooks/PROMPTS-FILM-LOOK.md`.
 
-## 5. Rules for play that no look may break
+## 5. Notes: how a draft gets good
+From a maker who took a space battle from first draft to finished film in 36 hours with 58 notes (`wiki/3d-look/16-directing.md`):
+- Print the picture number on every draft, then a note can be "at 412 I lose the ship".
+- Say what is wrong, not how to repair it: "looks like plastic", "needs more weight".
+- One reference picture beats a page of words.
+- The AI looks at its own test pictures first and answers every note one by one, also with what is still not good.
+- "Looks flat"? First turn the light to the side, then add shape. "Looks like plastic"? The shine is the same everywhere.
+- Explosions: thick smoke first, fire only in the cracks. Large things break slowly.
+- After "more" comes "less". Plan that round.
+- An AI sees stills, no film: rhythm, shake and weight are judged by a person.
+
+## 6. Rules for play that no look may break
 1. **The eye stays:** what to do, where to touch and the button lie close together.
 2. **Always clear what next,** also while waiting.
 3. **Random taps lose.**
@@ -43,14 +54,14 @@ One prompt changes one thing. Say what must NOT change (rules, camera, sizes, te
 8. The camera stands still while the player thinks. Under three flashes a second. "Reduced motion" gets stills.
 9. The look changes no result: same dice and numbers with and without it.
 
-## 6. Phone and speed
+## 7. Phone and speed
 - Try it on the real phone after the FIRST step, not after the fifth.
 - Dearest first when it is too slow: mirrors, fog, glow. Then draw smaller and enlarge.
 - Draw nothing while nothing moves. Step down by itself, keep a way back to the simple look.
 - Put a small fault box into test pages: it shows errors, lost 3D, memory and limits on the player's own device. Ours found in one picture what three rounds of guessing had not.
 - Test with a saved game, an unusual choice, a reload and slow files, not only with the standard start.
 
-## 7. Working with AI helpers
+## 8. Working with AI helpers
 - One helper, one job, one thing to hand in, 30 to 60 minutes. The brief holds the task, exact files, limits and how it is checked.
 - Each helper owns its files. Two never edit the same one.
 - A helper reports the weakest point first. "Finished" is decided by somebody who did not build it.
@@ -58,6 +69,6 @@ One prompt changes one thing. Say what must NOT change (rules, camera, sizes, te
 - Never test the same unchanged thing twice. Unfinished work stays behind a switch.
 - Say a cause only when it is proven. Otherwise: "my guess".
 
-## 8. Before you show it
+## 9. Before you show it
 Watch it RUN for 20 seconds. Then ask, each 1 to 10, at least 8:
 would I take the still for a photo? one hero? three layers of detail on every large surface? do lamps make the colours? wear where hands, wheels and water are? is everything readable at phone size?
