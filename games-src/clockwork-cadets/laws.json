@@ -1,6 +1,6 @@
 {
  "slug": "clockwork-cadets",
- "commit": "8f2bfb28",
+ "commit": "169ff4f1",
  "eye": {
   "laptop": {
    "touches": 35,
@@ -32,8 +32,8 @@
   "unfinished": 0,
   "normal": 0,
   "easy": 0,
-  "hint": 60,
+  "hint": 50,
   "empty": 0,
-  "decisions": 1542
+  "decisions": 1344
  }
 }
