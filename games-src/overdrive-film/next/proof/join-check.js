@@ -3,7 +3,7 @@
    Two pages side by side: "city" (city, race from the grid to the podium, back in the city) and "garage" (from the menu, another car, a race with it on a circuit).
    The middle of a race is jumped over (later with --shots or --measure). --leg=city|garage|track takes one page; --leg=tour goes the whole way in one page (minutes); --full drives the races without the jump.
    more: --film=0 (today's game), --film=both  --shots=<folder> (pictures)  --q=fq=2,tk=0 (one page for each of these address words)  --measure (ms, draw calls, triangles; software drawing, so only today against new)  --ev=<js> (try something in the page first)
-   The game's clock is turned by hand and most pictures are not drawn, so it takes under a minute without a graphics card. */
+   The game's clock is turned by hand and most pictures are not drawn, so it takes about 75 s without a graphics card; 40 of them are the game loading its city. */
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '../../../.staging/overdrive-next'), A = process.argv.slice(2), opt = n => { const a = A.find(q => q.startsWith('--' + n)); return a ? a.includes('=') ? a.slice(a.indexOf('=') + 1) : true : null; };
 const shots = opt('shots'), measure = opt('measure'), which = A.find(a => !a.startsWith('--')) || 'phone', T0 = Date.now();
