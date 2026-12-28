@@ -22,6 +22,9 @@ plain('crumb-train', S / 'crumb-robbery/film', [S / 'crumb-robbery/film/art', S 
 d = T / 'nightrun-new'; d.mkdir(parents=True, exist_ok=True); subprocess.run(['python3', S / 'nightrun/parts/build.py'], env={**os.environ, 'NR_OUT': str(d / 'index.html')}, check=True)
 h = (d / 'index.html').read_text('utf8'); m = re.search(r'<head(\s[^>]*)?>', h); assert m
 (d / 'index.html').write_text(head(h[:m.end()] + '<base href="../../mainhattan-nightrun/">' + h[m.end():]), 'utf8')
+# overdrive: test copy with next/*.js (the live folder is only read; pictures, models and music come from there)
+subprocess.run(['python3', S / 'overdrive-film/next/build.py'], check=True, stdout=subprocess.DEVNULL); d = T / 'overdrive-new'; d.mkdir(parents=True, exist_ok=True)
+h = head((S / '.staging/overdrive-next/index.html').read_text('utf8')); (d / 'index.html').write_text(h.replace(HEAD, HEAD + '<base href="../../mainhattan-overdrive/">', 1), 'utf8')
 # rumpus-cup: the build of today with its pictures; the live folder is put back afterwards
 live = R / 'games/rumpus-cup'; subprocess.run(['python3', S / 'scripts/build-all.py', 'rumpus-cup', '--no-check'], check=True, stdout=subprocess.DEVNULL)
 d = T / 'rumpus-new'; shutil.rmtree(d, ignore_errors=True); shutil.copytree(live, d); shutil.copy(S / '.staging/rumpus-cup/index.html', d); (d / 'index.html').write_text(head((d / 'index.html').read_text('utf8')), 'utf8')
@@ -29,7 +32,8 @@ subprocess.run(['git', 'checkout', '-q', '--', str(live)], cwd=R, check=True); s
 ITEMS = [('nightrun-new/?fps=1', 'Mainhattan Nightrun, new look', 'Play it, Flight and On foot: new cities, streets, ships, enemies and ten bosses.'),
          ('nightrun-new/?fps=1&amp;film=3', 'Nightrun again, new look forced', 'Only if the first link falls back to the classic look: lightest version, stays on.'),
          ('rumpus-new/', 'Rumpus Cup, you turn the cards', 'Play it: planning table, your own hand in the match, new clay. Half finished, tell me if it feels like a game now.'),
-         ('overdrive-street/?fps=1', 'Overdrive, one brick street', 'Tap Drift for the crash, Evening for the lamps. No free driving yet.'),
+         ('overdrive-new/', 'Mainhattan Overdrive, new look', 'Play it: drive the city, race, open the garage. Race feel and podium still to come.'),
+         ('overdrive-street/?fps=1', 'Overdrive, the crash', 'Tap Drift for the crash, Evening for the lamps.'),
          ('redline-night/?fps=1', 'Redline Rally, night in the rain', 'Tap Overtake. One move, no cards yet.'),
          ('crumb-train/', 'Crumb Robbery, model railway', 'Watch the 26 second scene. Not playable yet.')]
 rows = ''.join(f'<li><a href="{u}"><b>{t}</b><span>{x}</span></a></li>' for u, t, x in ITEMS)
