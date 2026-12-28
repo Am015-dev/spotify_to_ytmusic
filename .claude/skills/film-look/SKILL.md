@@ -21,6 +21,7 @@ Example: github.com/ezjones/cab-9-chase (MIT, 2026 Ez Jones): 37.5 s of film, ab
 | **Our own code to take over**, by need | `wiki/11-our-code.md` |
 | **Words that work instead of "realistic"**, the order of steps, the ladder | `wiki/12-words.md` |
 | **Step by step prompts that work** (street, jet, a whole game), what each step asks for in detail | `wiki/13-step-prompts.md` |
+| **Speed in a big world** and what makes a city feel alive (study of the big open world game of 2026) | `wiki/14-open-world-frames.md` |
 
 **The eight rules that hold for every job**
 1. One picture first. Nothing else is built before the owner's yes.
