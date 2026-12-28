@@ -1,8 +1,8 @@
 /* START ORDER (28 Dec, owner's laptop: 129 s to the city). Every surface program is translated once, slowly (150 in 24.7 s). The game asked for about 290 of them and waited for all; the first picture of the city needs 75.
    Now: a picture never waits for a program. What is not ready yet is left out of this picture (or keeps its last look, if it was seen before), and behind the loading curtain trial pictures, which draw nothing,
    ask for exactly the programs of the first view. The curtain goes when nothing is missing any more. The rest follows two at a time while the player drives.
-   Only where the browser can say "ready?" without waiting. ?late=0 = as before. The switch-over of the loader is at the end of 98-start.js */
-const LATE = window.LATE = { on: LKG.on && new URLSearchParams(location.search).get('late') !== '0' && renderer.extensions.has('KHR_parallel_shader_compile'), soft: 0, trial: 0, miss: 0, left: 0, kept: 0, pics: 0, bg: [] };
+   Only on computers (phones start as before, the list is made for quality high) and where the browser can say "ready?" without waiting. ?late=0 = as before. The switch-over of the loader is at the end of 98-start.js */
+const LATE = window.LATE = { on: LKG.on && !matchMedia('(pointer:coarse)').matches && new URLSearchParams(location.search).get('late') !== '0' && renderer.extensions.has('KHR_parallel_shader_compile'), soft: 0, trial: 0, miss: 0, left: 0, kept: 0, pics: 0, bg: [] };
 if (LATE.on) {
   const R = renderer, P = R.info.programs, push = P.push, gate = p => { if (p.type !== 'ShaderMaterial') p.usedTimes++;   /* the menu's scene goes, its programs stay: the city wants 17 of them again */ const g = p.getUniforms; p.getUniforms = function () { if (LATE.trial || LATE.soft && !p.isReady()) { if (!p.isReady()) LATE.miss++; throw LATE; } return g.call(p); }; };
   P.forEach(gate); P.push = function (p) { gate(p); return push.call(this, p); };
@@ -33,7 +33,7 @@ if (LATE.on) {
 /* the translation starts with the page, not with the city: 04-start-programs.js carries the texts of the programs the first pictures use, in the order of their first use (made by start-record.cjs from the running game).
    They are handed to the browser a few at a time; when the game asks for a program with the same text, letter by letter, it gets the finished one. Any other text goes the normal way, so an old list costs time, never a wrong picture.
    ?prep=0 = without */
-if (LATE.on && typeof LATE_LIST === 'string' && new URLSearchParams(location.search).get('prep') !== '0' && window.DecompressionStream) (async () => {
+if (LATE.on && SET.q === 'high' && typeof LATE_LIST === 'string' && new URLSearchParams(location.search).get('prep') !== '0' && window.DecompressionStream) (async () => {
   const gl = renderer.getContext(), G = Object.getPrototypeOf(gl), T = new Map(), src = new WeakMap(), sh = new WeakMap(), bind = new WeakMap(), alias = new WeakMap(), own = new WeakMap(), st = LATE.st = { list: 0, sent: 0, used: 0, other: 0 };
   // three's order of calls: createProgram, twice createShader + shaderSource + compileShader, attachShader, bindAttribLocation, linkProgram. Compiling waits until the link shows whether it is needed
   gl.shaderSource = (s, t) => { src.set(s, t); G.shaderSource.call(gl, s, t); }; gl.compileShader = s => { if (!src.has(s)) G.compileShader.call(gl, s); };
