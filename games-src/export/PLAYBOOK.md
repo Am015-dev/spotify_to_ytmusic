@@ -17,6 +17,8 @@ A job that stops at a beautiful still is a quarter done.
 
 ## 3. The ladder: one technique at a time
 1 shape > 2 material (grain, bumps, shiny here and dull there) > 3 contact (dark corners, soft shadow) > 4 light that travels (haze, shafts) > 5 mirrors and water > 6 glow, film colours, blur.
+- **Film curve and light come before all of this**: one warm sun, cool sky, no flat ambient light. Every later value is judged through them. Values, checks and traps for twelve passes: `wiki/3d-look/17-twelve-passes.md`.
+- A pass nobody sees is too weak; a pass one sees first is too strong: halve it.
 - A later step cannot repair an earlier one: glow over boxes stays boxes.
 - **Do the largest surface of the picture first.** On a phone that is usually the ground.
 - Each step gets a switch, the same view, and a sheet side by side. If nobody sees the difference at play size, it goes out again.
@@ -42,6 +44,7 @@ From a maker who took a space battle from first draft to finished film in 36 hou
 - Explosions: thick smoke first, fire only in the cracks. Large things break slowly.
 - After "more" comes "less". Plan that round.
 - An AI sees stills, no film: rhythm, shake and weight are judged by a person.
+- To let it learn from a film: `code/scripts/watch-video.py film.mp4` writes down the words with their times and makes sheets with one picture of every scene, the time printed on it.
 
 ## 6. Rules for play that no look may break
 1. **The eye stays:** what to do, where to touch and the button lie close together.

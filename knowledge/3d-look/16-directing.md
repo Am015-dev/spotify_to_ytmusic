@@ -1,5 +1,5 @@
 # 16. Directing: how notes turn a draft into a film (owner's link, 28 Dec)
-Source: [Directing a Space Battle](https://ezjones.github.io/posts/directing-a-space-battle/), 23 Dec 2026, by the maker of our taxi example. Article read in full, told in our words; its pictures and films were not opened. The code (github.com/ezjones/space-battle, MIT licence, says the article) was NOT read yet.
+Source: [Directing a Space Battle](https://ezjones.github.io/posts/directing-a-space-battle/), 23 Dec 2026, by the maker of our taxi example. Article read in full, told in our words; its pictures and films were not opened. The code (github.com/ezjones/space-battle, MIT licence, says the article) was looked at on 28 Dec: README read, source files not.
 **In one minute:** first draft after 27 minutes, finished after about 36 hours: 58 notes, 14 drafts (3 of them grey), 237 pictures the AI opened to check itself. The first draft had good light and a bad film. The notes made it.
 
 ## How a round goes
@@ -33,6 +33,15 @@ Source: [Directing a Space Battle](https://ezjones.github.io/posts/directing-a-s
 
 ## Cuts (idea for our win films and replays, not tried)
 One battle is worked out once; several cameras film the same battle, all in step, so one can cut anywhere and a blast is on the same picture in every view. Only fixed lenses (24, 35, 50 mm), no zoom inside a cut. Early shots long, later ones shorter. A person's face or visor that mirrors the battle joins inside and outside.
+
+## How it is built (README of the code)
+- Everything is a function of time, two clocks: script time and film time; a speed curve between them IS the slow motion, the shutter follows it.
+- Flight: smooth curve at 120 steps a second, then the hull follows on a damped spring. The camera chases a place beside the hero on its own spring, a second spring aims it. Shake comes from the same list of blasts that draws them.
+- The hero is drawn with the camera of the middle of the moment: it stays sharp while the background streaks.
+- Smoke: each picture point remembers how much smoke lies in 12 depths, so sparks and lamps drawn later sit behind it correctly.
+- Fire: one cloud worked out beforehand, 3 kinds in 40 steps; lobes pushed out in three sizes with creases where the fire shows.
+- Plates: squares cut again and again into rectangles, each with its own shade, shine and slight tilt. Fine detail widens and fades with distance, so nothing flickers.
+- 26 materials, no picture files. 2 to 3 seconds for ONE picture on a strong card: a look to learn from, not to copy into a game that draws 60 a second.
 
 ## Limits the article names
 The AI sees stills, no film: shake, rhythm of the cuts and the feeling of weight are for a person to judge. It guesses times badly (said 35 to 45 minutes, took 74). Two jobs on one graphics card crashed the driver: send work in small pieces.

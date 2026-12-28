@@ -1,5 +1,13 @@
-# HANDOFF 28 Dec, 14:00 UTC (newest first)
-## 28 Dec, 16:00 UTC (read first)
+# HANDOFF 28 Dec, 18:30 UTC (newest first)
+## 28 Dec, 18:30 UTC (read first)
+- **Nightrun on foot** (owner: "unplayable"): plan and strangers' test in `nightrun/STREET-PLAN.md`; workers WORLD, PEOPLE, WAY since 18:28, all behind `?street=new`, only "zeil". Then: look, test page `nightrun-new`, owner's yes, publish, other streets.
+- **Overdrive test page**: car, full picture size, speed line in the box; the owner has not answered yet (laptop now on its NVIDIA card). Worker cuts the start time (`overdrive-film/next/proof/start-REPORT.md`). After merging run `next/drive-check.cjs`. Live game unchanged; publish with `next/publish.py --write`.
+- **Hoardbreakers**: live with calm phone, 60 pictures a second at rest with a mouse. **Nebula** test page: smaller ships, dark corners, loosened battery brake (`perf/perfhud.js`), roll out to all games in one build after his yes.
+- **Redline night look**: worker, `redline-rally/proof/film-game/REPORT.md`; shelf label fixed.
+- **Knowledge**: pages 15 (rules met), 16 (directing), 17 (twelve passes with values). Export: `scripts/export-playbook.py`, sent to the owner 18:28. YouTube refuses the server: no tricks, he sends files.
+- Open from the audit: Overdrive long shadows, Hoardbreakers light through paper.
+
+## 28 Dec, 16:00 UTC
 - Overdrive, owner's missing car: cause found (car built before its own brick file was there), fix `overdrive-film/next/97-carload.js`, on the test page; waits for the owner's look. Not in the test page: 65-cull, 75-hours. Live game unchanged. `50-cars.js` still keeps cars plain on phones: that was the wrong cause, can go back on after his yes.
 - Nebula: ships 50 points instead of 84, map wider, badge fixed, test page renewed. 3D works on his phone.
 - Workers: rules audit (`knowledge/3d-look/15-rules-met.md`), Nebula dark corners, Overdrive `80-near.js`, Hoardbreakers calm phone, Nebula eye (laptop).
