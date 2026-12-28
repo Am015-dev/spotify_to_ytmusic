@@ -26,7 +26,7 @@ const HUDX={
     for(const id of SH.order){const u=UBY[id];icon(u.ic,u.c,SH.n(id));}
     c.restore();},
   // round the ship (centre sx, sy in upright screen units)
-  ship(c,sx,sy,k,t,lite){if(G.dead)return;const v=this.vals();c.save();c.lineCap='round';
+  ship(c,sx,sy,k,t,lite){if(G.dead)return;if(window.FILMV&&FILMV.up())[sx,sy]=FILMV.at(P.x,P.y);const v=this.vals();c.save();c.lineCap='round';
     if(lite){if(PW.on('bub')){c.strokeStyle='#7dffd8';c.globalAlpha=.55+.2*Math.sin(t*5);c.lineWidth=2*k;c.beginPath();c.arc(sx,sy,29*k,0,7);c.stroke();c.fillStyle='#7dffd818';c.fill();c.globalAlpha=1;}c.restore();return;}   // phone: hull, dash, shield and power-up timers live in the top strip / on the touch buttons
     // hull pips above the ship
     const pw=7*k,gap=2.5*k,w=v.max*(pw+gap)-gap;for(let i=0;i<v.max;i++){c.fillStyle=i<v.hp?(v.hp<=1?'#ff3040':'#3dffb0'):'#ffffff22';c.fillRect(sx-w/2+i*(pw+gap),sy-37*k,pw,4*k);}

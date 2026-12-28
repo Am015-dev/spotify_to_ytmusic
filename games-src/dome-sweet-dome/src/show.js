@@ -63,7 +63,7 @@ function goods(hot) {
 var since = []; // what the cards did to my people since my last answer; stays in the sky of my globe until I answer
 function recap() { $('#recap').innerHTML = since.slice(-4).map(function (x) { return '<span class="' + (x.n < 0 ? 'bad' : '') + '">' + x.t + (x.n ? ' <b>' + (x.n > 0 ? '+' : '') + x.n + '</b>' : '') + '</span>'; }).join(''); }
 function since1(w, n) { var l = since[since.length - 1], t = K[w] ? K[w].name.replace('Favour: ', 'A favour, ') : W.ACT[w] || 'You'; if (l && l.t === t && l.turn === S.turn) l.n += n; else since.push({ t: t, n: n, turn: S.turn }); }
-function aim() { var me = total(shown.p[0]), n = S.G.seats, t = S.first && window.DSDGuide && DSDGuide.aim(S), r = 1 + shown.p.filter(function (p) { return total(p) > me; }).length; $('#aim').textContent = t || (n === 1 ? 'Mishap ' + (S.G.mishap || 0) + ' of 13' : ['', 'You lead', 'You are 2nd', 'You are 3rd', 'You are 4th', 'You are 5th'][r]); }
+function aim() { var me = total(shown.p[0]), n = S.G.seats, t = S.first && window.DSDGuide && DSDGuide.aim(S), r = 1 + shown.p.filter(function (p) { return total(p) > me; }).length; $('#aim').textContent = t || (n === 1 ? 'Mishap ' + (S.G.mishap || 0) + ' of 13' : r === 1 ? 'You lead' : 'You: ' + ['', '', '2nd', '3rd', '4th', '5th'][r] + ' of ' + n); }
 function flat() { $('#flat .town').innerHTML = shown.p[0].b.map(function (b) { return '<span>' + pic(S.G.k[b.c]) + (b.cr ? '<b>' + b.cr + '</b>' : '') + '</span>'; }).join(''); }
 function table() { document.body.classList.toggle('three', !!three()); if (three()) DSDStage.show(state()); }
 function all() { rivals(); goods(); flat(); card(shown.card); table(); }
@@ -109,9 +109,9 @@ async function flip(e) {
 async function play(list, hook) {
   if (!list.length) return; busy = true; hurry = false; var open = false;
   for (var i = 0; i < list.length; i++) { var e = list[i];
-    if (e.e === 'flip' || e.e === 'end') { if (open) { open = false; await rivalsMove(); await wait(shown.card === 'shift' ? 800 : 380); } if (e.e === 'flip' && S.turn && !hurry && !fast && mine.people && !mine.built) { say(W.after('', mine, S.turn)); await wait(520); } if (hook) { hurry = hurry && !(hook.stops && hook.stops(e)); await hook(e, i); } }
+    if (e.e === 'flip' || e.e === 'end') { if (open) { open = false; await rivalsMove(); await wait(shown.card === 'shift' ? 800 : 380); } if (e.e === 'flip' && S.turn && !hurry && !fast && mine.people && !mine.built) { say(W.after(shown.card, mine, S.turn)); await wait(520); } if (hook) { hurry = hurry && !(hook.stops && hook.stops(e)); await hook(e, i); } }
     if (e.e === 'flip') { apply(e); await flip(e); continue; }
-    if (e.e === 'shuffle') { apply(e); goods(); say('The Agenda starts again. All ' + e.n + ' cards.'); await wait(650); continue; }
+    if (e.e === 'shuffle') { apply(e); goods(); say('Round over. ' + ($('#aim').textContent.indexOf('You') === 0 ? $('#aim').textContent + '. ' : '') + e.n + ' cards again.'); await wait(1000); continue; }
     if (e.e === 'add') { apply(e); goods(); var k = K[e.id]; if (e.secret) say('A closed card joins the Agenda: ' + (k.kind === 'helper' ? 'a helper.' : 'a house rule.')); else say((e.s ? S.names[e.s] + ' adds ' : e.s === 0 ? 'You add ' : 'New in the Agenda: ') + k.name.replace('Favour: ', 'a favour, ') + '.'); $('#pile').classList.remove('hot'); void $('#pile').offsetWidth; $('#pile').classList.add('hot'); if (!e.s) await wait(e.s === 0 ? 420 : 620); continue; }
     if (e.s === 0) { var sum = e.n; if (e.e === 'gain' || e.e === 'drop') while (list[i + 1] && list[i + 1].e === e.e && list[i + 1].s === 0 && list[i + 1].what === e.what && list[i + 1].w === e.w) { apply(e); count(e); e = list[++i]; sum += e.n; } apply(e); count(e); if (hook && hook.mine) hook.mine(e); await me(e, sum); continue; }
     if (e.s > 0) { apply(e); rivalNote(e); open = true; }
