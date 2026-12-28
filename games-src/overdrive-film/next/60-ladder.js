@@ -193,6 +193,7 @@ SM_upload = (f => function () { if (LAD.step > 0 && HUB.grp) HUB.grp.traverse(o 
   for (let i = 0; i < P.count; i += 36) { const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(p.subarray(i * 3, i * 3 + 108), 3)); if (c) q.setAttribute('color', new THREE.BufferAttribute(c.subarray(i * 3, i * 3 + 108), 3)); q.computeBoundingSphere(); const s = q.boundingSphere.center.clone().applyMatrix4(o.matrixWorld); LAD_BOX.push({ g: q, x: s.x, z: s.z, r: q.boundingSphere.radius, o, w: null }); } }); return f.apply(this, arguments); })(SM_upload);
 /* keeps the set round the player: a few milliseconds a picture */
 const LAD_G = { shapes: new WeakMap(), done: new Map(), hosts: [], hostT: -1e9, on: [], job: null, im: null, cx: 1e9, cz: 0, fx: 0, fz: 0, MAX: 7000 };
+FILM.ladder.walls = () => LAD_G.on;   // 85-night.js hangs its signs on these walls
 function LAD_hosts() { const L = []; const bad = o => { const u = o.userData; return u.sky || u.keep || o === LAD_G.im; };
   (HUB.grp || scene).traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isBatchedMesh || bad(o)) return; const m = o.material, g = o.geometry; if (!m || !m.isMeshStandardMaterial || m.transparent || !g.attributes.position || g.attributes.position.count > 90000) return; if (!g.boundingSphere) { if (!MEMF_ha(g)) return; g.computeBoundingSphere(); } if (!g.boundingSphere) return; L.push(o); }); return L; }
 function* LAD_look() {

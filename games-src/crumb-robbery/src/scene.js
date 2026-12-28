@@ -51,7 +51,7 @@ const SceneTable = host => {
     const all = figs.concat(cat), ids = Object.keys(toks).filter(t => toks[t].at), high = t => toks[t].fly || V.spot[t] === 'side' || (V.spot[t] || [])[1], far = (a, b) => a.at[2] - b.at[2], inside = all.filter(f => !f.front).sort(far), outside = all.filter(f => f.front).sort(far);
     inside.forEach(shade); inside.forEach(body); ids.filter(t => !high(t)).forEach(t => thing(t, 'i')); ctx.drawImage(I.front, 0, 0);
     outside.forEach(shade); outside.forEach(body); ids.filter(high).sort((a, b) => far(toks[a], toks[b])).forEach(t => thing(t, 'r')); fx.forEach(e => e.f(e.u));
-    if (document.body.dataset.mode !== 'title') tags(); if (glow > 0 && lamp) night(lit, all); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (nowB >= 0 && figs[nowB]) name(figs[nowB], nowB);
+    if (document.body.dataset.mode !== 'title') tags(); if (glow > 0 && lamp) night(lit, all); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (nowB >= 0 && figs[nowB] && V.b[nowB].seat) name(figs[nowB], nowB); if (api.after) api.after();
   }
   function night(lit, all) {   // the room goes dark, the places that can be chosen stay in the lamp light
     const w = veil.width, h = veil.height; vx.setTransform(1, 0, 0, 1, 0, 0); vx.globalCompositeOperation = 'source-over'; vx.clearRect(0, 0, w, h); vx.fillStyle = `rgba(7,9,30,${.6 * glow})`; vx.fillRect(0, 0, w, h); vx.globalCompositeOperation = 'destination-out'; const q = view; vx.setTransform(q.s / 2, 0, 0, q.s / 2, q.x / 2, q.y / 2);
@@ -61,7 +61,7 @@ const SceneTable = host => {
   }
   function label(t, x, y, px, bg, fg, edge) { ctx.font = `${px}px Bree,Georgia,serif`; const w = ctx.measureText(t).width + px * .8, h = px * 1.32; ctx.fillStyle = 'rgba(8,6,16,.55)'; ctx.beginPath(); ctx.roundRect(x - w / 2 + 1, y - h / 2 + 2, w, h, 3); ctx.fill(); ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 3); ctx.fill(); if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = 1.2; ctx.stroke(); } ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y + px * .06); return w; }
   function tags() {   // paper price tags on the sill
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const px = Math.max(12, Math.min(17, page(A.C[1])[2] * .27)); let k = -1, right = 0; ctx.font = `${px}px Bree,Georgia,serif`; lay().tags.forEach(g => { const p = page([g.x, g.y, g.z]), w = ctx.measureText(g.t).width + px * .8; let x = p[0]; if (g.k === k) x = Math.max(x, right + w / 2 + 3); k = g.k; right = x + w / 2; label(g.t, x, p[1], px, '#fff3d6', '#2a2030', '#a8324a'); });
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const px = Math.max(12, Math.min(17, page(A.C[1])[2] * .27)); let k = -1, right = 0; ctx.font = `${px}px Bree,Georgia,serif`; lay().tags.forEach(g => { const p = page([g.x, g.y, g.z]), w = ctx.measureText(g.t).width + px * .8; c = g.k >> 1, from = page([A.C[c][0] + (c ? -1.08 : .3), g.y, g.z])[0]; let x = Math.max(p[0], from + w / 2); if (g.k === k) x = Math.max(x, right + w / 2 + 3); k = g.k; right = x + w / 2; label(g.t, x, p[1], px, '#fff3d6', '#2a2030', '#a8324a'); });
   }
   function name(f, i) { const who = V.b[i].who, s = find(f.who, light(f), 'stand'), p = page(up(f.at, f.h)), px = W < 900 ? 14 : 19, y = Math.max(box[0] - 4 + px, p[1] - s.o[1] / s.k * p[2] - px * 1.25), t = SAY.n(i); ctx.fillStyle = ART.COL[who]; ctx.beginPath(); ctx.moveTo(p[0] - px * .5, y + px * .5); ctx.lineTo(p[0] + px * .5, y + px * .5); ctx.lineTo(p[0], y + px * 1.2); ctx.fill(); label(t, p[0], y, px, ART.COL[who], ART.DARK[who] ? '#2a2030' : '#fff', '#fff3d6'); }
 
@@ -113,6 +113,7 @@ const SceneTable = host => {
     light(l) { if (l) { lamp = l; glow = LOOP.still ? 1 : 0; run(260, u => { glow = u; }); } else { lamp = null; glow = 0; } LOOP.poke(); },
     place(c, up) { if (!A) return { x: 0, y: 0, w: 0, h: 0 }; const o = A.C[c], a = c ? -1.55 : -.1, b = 1.55, y = o[1] + (up ? 2.08 : .5), p = page([o[0] + a, y + (up ? 1.2 : 1.55), o[2] + .6]), q = page([o[0] + b, y, o[2] + .6]); const top = Math.max(p[1], box[0] + 6); return { x: p[0], y: top, w: q[0] - p[0], h: Math.max(44, q[1] - top) }; },
     fig(i) { const f = i === 'cat' ? cat : figs[i]; if (!A || !F || !f.at) return { x: W / 2, y: H / 2, h: 0 }; const s = find(f.who, light(f), 'stand'), p = page(f.at), h = s.o[1] / s.k * p[2]; return { x: p[0], y: p[1] - h, h }; },
+    plate(c) { if (!A) return { x: -99, y: -99 }; const o = A.C[c], p = page([o[0] + (c ? -1.3 : -.95), o[1] + .36, o[2] + .84]); return { x: p[0], y: p[1] }; },
     loot(t) { const p = toks[t] && toks[t].at && A ? page(up(toks[t].at, .2)) : [-999, -999]; return [p[0], p[1]]; },
     stats: () => ({ kind, places: A && A.C.length, draws }), close() { dead = true; canvas.remove(); } };
   return api;

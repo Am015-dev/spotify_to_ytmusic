@@ -1,0 +1,34 @@
+{
+ "slug": "crumb-robbery",
+ "commit": "test page, 28 Dec",
+ "eye": {
+  "laptop": {
+   "touches": 52,
+   "median": 91,
+   "far": 0,
+   "most": 164
+  },
+  "phone": {
+   "touches": 49,
+   "median": 58,
+   "far": 0,
+   "most": 148
+  },
+  "note": "own tool (tools/play.js), whole first game on the live table, 402x670 and 1366x768; the shared tool knows only shelf games. Where a car is far from the line, cards below the line offer the same cars; the tool takes those"
+ },
+ "next": {
+  "pictures": 10,
+  "right": 10,
+  "waits": 0,
+  "silent": 0,
+  "who": "fresh helper, ten phone pictures only, 28 Dec: 10 right, 2 of them unsure (reversed turn; roofs called cars, wording changed since). Waits and silent waits were not counted by a tool"
+ },
+ "random": {
+  "games": 40,
+  "normal": 0,
+  "easy": 0,
+  "hint": null,
+  "empty": 1.2,
+  "note": "node laws-test.js 40. No best move is ever shown, so there is no hint to measure"
+ }
+}

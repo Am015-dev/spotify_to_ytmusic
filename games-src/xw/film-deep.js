@@ -11,7 +11,9 @@ void main(){mat4 im=instanceMatrix;vec3 s=vec3(length(im[0].xyz),length(im[1].xy
 const fs=()=>`varying vec3 vN,vW,vL,vS;varying vec4 vK;varying vec2 vF;uniform vec3 sun,sunC,cold,hz,hw,core,mid;uniform sampler2D c;uniform float two,drift,pw,tight;${X.MAP}${X.SHELL}
 float h2(vec2 p){p=fract(p*vec2(.1031,.1030)+vK.z*7.13);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float n2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
-void main(){vec3 N=normalize(vN);float top=step(.5,abs(N.y)),px=max(fwidth(vF.x),fwidth(vF.y));vec2 a=vF;
+void main(){vec3 N=normalize(vN);float top=step(.5,abs(N.y)),px=max(fwidth(vF.x),fwidth(vF.y));
+  // behind the board the yard steps back: darker, softer, more haze, so that nothing there looks like a thing in play
+  vec3 r=normalize(vW-cameraPosition);vec2 b=(cameraPosition-r*cameraPosition.y/min(-1e-4,r.y)).xz;vec2 bd=abs(b-mid.xz)-vec2(mid.x,45.7);float ib=smoothstep(3.,-6.,max(bd.x,bd.y));px+=ib*1.1;vec2 a=vF;
   // plates of two sizes, seams, streaks, patches that do not match
   vec2 g=vec2(7.,5.),p0=floor(a/g),q=abs(fract(a/g)-.5)*g;float t0=h2(p0),t1=h2(floor(a/vec2(2.3,3.1))+91.);float seam=smoothstep(.35+px,.35,min(g.x*.5-q.x,g.y*.5-q.y));
   float wear=n2(a*.21)*.6+n2(a*.9)*.4,st=n2(vec2(a.x*1.7,a.y*.16));vec3 al=mix(vec3(.045,.055,.075),vec3(.15,.155,.165),vK.x*.6+t0*.4);al*=.7+.4*t1*t0+.2*t0;al=mix(al,vec3(.085,.045,.028),smoothstep(.62,.85,wear)*.7);al*=1.-.45*smoothstep(.55,.9,st);al*=1.-.45*seam;
@@ -23,13 +25,13 @@ void main(){vec3 N=normalize(vN);float top=step(.5,abs(N.y)),px=max(fwidth(vF.x)
   if(vK.y>.5&&vK.y<1.5){vec2 w=vec2(2.1,2.6),i=floor(a/w),f=abs(fract(a/w)-.5);float on=step(.62,h2(i+5.))*step(.56,h2(vec2(floor(i.x/5.),i.y)+17.));float s=smoothstep(.36+px*.5,.36-px*.25,f.x)*smoothstep(.27+px*.4,.27-px*.2,f.y);lampA=on*s*(1.-top*.85)*(.4+.9*h2(i+31.));}
   else if(vK.y>1.5&&vK.y<2.5&&top>.5){float u=vS.x>vS.z?a.x:a.y,o=vS.x>vS.z?vS.z*.5-abs(a.y):vS.x*.5-abs(a.x);float d=length(vec2((fract(u/13.)-.5)*13.,o-1.6));float al2=step(.35,h2(vec2(floor(u/13.),7.)));lampA=al2*1.3*smoothstep(.6+px*.8,.15,d);col+=al2*al*lc*pw*2.2*exp(-d*d*.07);}
   else if(vK.y>2.5){float f=smoothstep(.5,.2,abs(vL.y/vS.y))*(.55+.45*step(.3,fract(a.x*.11)));lampA=f*1.1*(1.-top)+top*.10;}
-  col+=lc*lampA*pw*2.1;
+  lampA*=1.-.72*ib;col+=lc*lampA*pw*2.1;
   if(vK.w>0.){float e=pow(n2(a*.55+9.)*.6+n2(a*1.9)*.4,3.);col*=1.-.7*vK.w;col+=vec3(1.,.27,.05)*e*vK.w*2.6;}
   // haze: thicker with distance and in banks, warm on the side of the star, then the near cloud lies over it
-  vec3 r=normalize(vW-cameraPosition);float D=length(vW-cameraPosition),bank=.55+.9*n2(vW.xz*.006+vK.z*0.+4.);float side=smoothstep(.55,.0,tight*acos(clamp(dot(r,core),-1.,1.)));
-  float f=1.-exp(-max(0.,D-250.)*.0021*bank);col=mix(col,mix(hz,hw,side),f);
+  float D=length(vW-cameraPosition),bank=.55+.9*n2(vW.xz*.006+vK.z*0.+4.);float side=smoothstep(.55,.0,tight*acos(clamp(dot(r,core),-1.,1.)));
+  float f=1.-exp(-max(0.,D-250.)*.0021*bank);f=mix(f,1.,ib*.55);col=mix(col,mix(hz,hw,side),f);
   if(two>.5){vec4 m=texture2D(c,mp(tu(at(cameraPosition-mid,r,430.),drift*2.2)));m*=1.-.45*step(1.5,tight);m.a*=.8;col=col*(1.-m.a)+m.rgb*m.rgb*1.6;}
-  gl_FragColor=vec4(col,1.);
+  gl_FragColor=vec4(col*(1.-.36*ib),1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
@@ -54,7 +56,7 @@ function make(){const R=rng(2024),L=[],E=new THREE.Euler(),Q=new THREE.Quaternio
   const g=new THREE.BoxGeometry(1,1,1),k=new Float32Array(L.length*4),U={};for(const [n,v] of Object.entries({sun:X.sun.dir,sunC:new THREE.Color(),cold:new THREE.Color(),hz:new THREE.Color(),hw:new THREE.Color(),core:V(0,-1,0),mid:V(45.7,0,45.7),c:null,two:1,drift:0,pw:1,tight:1}))U[n]={value:v};
   const m=mesh=new THREE.InstancedMesh(g,new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs(),extensions:{derivatives:true}}),L.length);L.forEach(([M,t,l,s,h],i)=>{m.setMatrixAt(i,M);k.set([t,l,s,h],i*4)});g.setAttribute('k',new THREE.InstancedBufferAttribute(k,4));m.frustumCulled=false;m.renderOrder=-7;m.raycast=()=>{};V3.scene.add(m)}
 // after every new sky: same star, same colours; laptop: across the picture, phone: along it
-X.yard=function(M,up,core,tex,two){if(!mesh)make();const u=mesh.material.uniforms;u.sunC.value.set(M.sun).multiplyScalar(1.5);u.cold.value.set(M.cold);u.hz.value.set(M.far).multiplyScalar(.055).add(new THREE.Color(M.sky).multiplyScalar(.9));u.hw.value.set(M.ramp[2]).multiplyScalar(.30);u.core.value.copy(core);u.c.value=tex;u.two.value=two;u.pw.value=V3.post?1.3:1.9;u.tight.value=up?2.4:1;
+X.yard=function(M,up,core,tex,two){if(!mesh)make();const u=mesh.material.uniforms;u.sunC.value.set(M.sun).multiplyScalar(1.5);u.cold.value.set(M.cold);u.hz.value.set(M.far).multiplyScalar(.055).add(new THREE.Color(M.sky).multiplyScalar(.9));u.hw.value.set(M.ramp[2]).multiplyScalar(up?.17:.24);u.core.value.copy(core);u.mid.value.x=MATX/20;u.c.value=tex;u.two.value=two;u.pw.value=V3.post?1.3:1.9;u.tight.value=up?2.4:1;
   const f=V(0,-.909,-.418);mesh.position.set(47,0,51).addScaledVector(f,up?640:560).add(up?V(26,0,-30):V(30,0,-18));mesh.rotation.set(.05,up?1.12:.42,-.06,'YXZ');mesh.updateMatrixWorld()};
 X.yardDrift=d=>{if(mesh)mesh.material.uniforms.drift.value=d};
 })(window.XWF);
