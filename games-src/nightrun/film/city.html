@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nightrun: the city</title>
+<style>html,body{margin:0;height:100%;background:#05060c;overflow:hidden}canvas{width:100%;height:100%;display:block}#r{position:fixed;left:12px;top:10px;font:13px/1.45 ui-monospace,monospace;color:#cfe6ff;white-space:pre;text-shadow:0 1px 3px #000}</style>
+<canvas id="c"></canvas><div id="r"></div><script src="city-glsl.js"></script><script src="city-build.js"></script><script src="city.js"></script><script>
+// ?mood=bank|docks &seed=7 &q=0..3 &t=12 (one still) &fps=1 (read-out) &grey=1 (grey picture with numbers) &raw=1 (without the calm of the play)
+const Q=new URLSearchParams(location.search),c=document.getElementById('c'),r=document.getElementById('r'),gl=c.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:Q.has('t')||Q.has('grey'),powerPreference:'high-performance'});
+let w,h;const fit=()=>{w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio||1,Q.has('t')?3:2);c.width=w*d;c.height=h*d;};fit();
+const P=h>w,C=gl&&CITY.make(gl,{w,h,portrait:P,seed:+(Q.get('seed')||7),mood:Q.get('mood')||'bank',quality:Q.has('q')?+Q.get('q'):Q.has('t')?0:'auto'}),V=P?475:720;   // V = game pixels a second
+const opt={grey:Q.get('grey')==='1',still:Q.has('t')};if(Q.has('raw'))opt.calm=0;
+function numbers(){const W=c.width,H=c.height,a=new Uint8Array(W*H*4);gl.readPixels(0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,a);const k=(y0,y1)=>{const v=[];for(let y=Math.floor(H*(1-y1));y<H*(1-y0);y+=3)for(let x=0;x<W;x+=3){const i=(y*W+x)*4;v.push(.299*a[i]+.587*a[i+1]+.114*a[i+2]);}v.sort((p,q)=>p-q);return[.5,.9,.99].map(q=>Math.round(v[Math.floor(q*(v.length-1))]/2.55));};return{play:k(.08,.75),all:k(0,1)};}
+if(!C){r.textContent='no WebGL2: the old look stays';document.title='old look';}
+else if(Q.has('t')){const t=+Q.get('t');C.draw(t,t*V,opt);C.front(t,t*V);if(opt.grey){const n=numbers();r.textContent='grey 0..100, half / 90 % / 99 % of the picture below\nplay band '+n.play.join(' / ')+'\nall       '+n.all.join(' / ');}document.title='done';}
+else{const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let t0;onresize=()=>{fit();C.size(w,h);if(still)go(0);};
+ const go=n=>{t0=t0===undefined?n:t0;const t=still?5:(n-t0)/1000;C.draw(t,t*V,opt);C.front(t,t*V);if(Q.has('fps')&&C.stat.fps){const s=C.stat;r.textContent=`${s.fps.toFixed(1)} pictures a second\nstep ${C.quality()} of 0..3\n${s.draws} draw calls, ${(s.tris/1000).toFixed(0)}k triangles\nbuilding ahead: worst ${s.buildMs.toFixed(2)} ms`;}if(!still)requestAnimationFrame(go);};requestAnimationFrame(go);}
+</script></html>
