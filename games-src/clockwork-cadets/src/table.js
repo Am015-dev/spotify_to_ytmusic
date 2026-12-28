@@ -1,20 +1,23 @@
 /* Clockwork Cadets: the game on the table. Turns, partners, playing events one after the other, asking, undo, saving. Rules: engine.js. window.CCTable */
 window.CCTable = (function () { 'use strict';
-  var E = CC_ENGINE, D = E.D, S = E.see, W = CCWords, P = CCPics, $ = function (s) { return document.querySelector(s); }, Q = new URLSearchParams(location.search), KEY = 'clockwork-1';
-  var U = { g: null, V: null, me: 0, wait: false, ask: null, sel: -1, scrap: false, first: -1, hold: null, back: [], act: null, stage: null, skip: false, hurry: null, run: 0, log: [], news: [], reh: null, set: { speed: 'normal', sound: true, sand: false, look: '3d' }, play: { mission: 1, level: 'easy', me: 'okko', seats: 3 } };
+  var E = CC_ENGINE, D = E.D, S = E.see, W = CCWords, P = CCPics, $ = function (s) { return document.querySelector(s); }, Q = new URLSearchParams(location.search), KEY = 'clockwork-1', JOB = { 1: 'You push the heart. The others guard it.', 2: 'You bring the last glass home. The others hold the gates.', 3: 'You strike the last blows. The others open his shields.', 4: 'You must reach the top row too.', 5: 'You push the heart. The others clear the lane.', 6: 'You break the last heart. Then all go up.', 7: 'You bring the last piece. The others guard the zone.', 8: 'You push the heart. The others clear the way.', 9: 'You must reach the top row too.', 10: 'You strike the last blows. The others help.' };
+  var U = { g: null, V: null, me: 0, wait: false, ask: null, sel: -1, scrap: false, first: -1, hold: null, back: [], act: null, stage: null, skip: false, hurry: null, run: 0, log: [], news: [], reh: null, key: KEY, guide: null, mean: {}, set: { speed: 'normal', sound: true, sand: false, look: '3d' }, play: { mission: 1, level: 'easy', me: 'okko', seats: 3 } };
   var SP = { calm: 1.55, normal: 1, fast: .45, touch: 1 }, fast0 = Q.get('fast') === '1';
   try { Object.assign(U.set, JSON.parse(localStorage.getItem('clockwork-set') || '{}')); Object.assign(U.play, JSON.parse(localStorage.getItem('clockwork-play') || '{}')); } catch (e) { }
   function keepSet() { try { localStorage.setItem('clockwork-set', JSON.stringify(U.set)); localStorage.setItem('clockwork-play', JSON.stringify(U.play)); } catch (e) { } }
 
   /* ---------- start, save, load ---------- */
+  function start(o, key, guide) { U.key = key || KEY; U.guide = guide || null; open(E.newGame(Object.assign({ sand: false, snap: 1 }, o)), []); }   /* the first game, the journey and the practice bring a guide and an own save */
+  function moment(x, guide) { U.key = 'none'; U.guide = guide; open(E.load(x, { snap: 1 }), []); }
+  function halt() { U.run++; U.wait = false; U.ask = null; CCBoard.marks([]); if (U.hurry) U.hurry(); }
   function begin(o) {
-    U.play = Object.assign(U.play, o || {}); keepSet(); var all = ['okko', 'dorrit', 'fenja', 'wexley'], C = [U.play.me].concat(all.filter(function (c) { return c !== U.play.me; })).slice(0, U.play.seats);
+    U.key = KEY; U.guide = null; U.play = Object.assign(U.play, o || {}); keepSet(); var all = ['okko', 'dorrit', 'fenja', 'wexley'], C = [U.play.me].concat(all.filter(function (c) { return c !== U.play.me; })).slice(0, U.play.seats);
     var seed = +(Q.get('seed') || 0) || Math.floor(Math.random() * 1e9) + 1; if (o && o.seed) seed = o.seed; open(E.newGame({ mission: U.play.mission, level: U.play.level, cadets: C, seed: seed, sand: U.set.sand, snap: 1 }), []);
   }
-  function open(g, log) { U.run++; W.me = U.me = 0; U.g = g; U.V = g.G; U.log = log || []; U.news = []; clear(); U.back = []; U.act = null; U.stage = null; U.skip = false; document.body.classList.add('playing'); CCDock.sheet(null); CCTitle.hide(); CCBoard.reset(g.G); CCDock.draw(U); CCDock.fit(); keep(); loop(U.run); }
-  function keep() { if (window.GXS && GXS.active) return; try { if (!U.g.q) localStorage.removeItem(KEY); else localStorage.setItem(KEY, JSON.stringify({ g: E.save(U.g), log: U.log.slice(-80), play: U.play })); } catch (e) { } }
-  function saved() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
-  function resume() { var s = saved(); if (!s) return false; try { Object.assign(U.play, s.play); open(E.load(s.g, { snap: 1 }), s.log); return true; } catch (e) { localStorage.removeItem(KEY); return false; } }
+  function open(g, log) { U.run++; W.me = U.me = 0; U.g = g; U.V = g.G; U.log = log || []; U.news = []; clear(); U.back = []; U.act = null; U.stage = null; U.skip = false; U.mean = {}; document.body.classList.add('playing'); CCDock.sheet(null); CCTitle.hide(); CCBoard.reset(g.G); CCDock.draw(U); CCDock.fit(); keep(); loop(U.run); }
+  function keep() { if (window.GXS && GXS.active) return; try { if (U.key === 'none') return; if (!U.g.q) localStorage.removeItem(U.key); else localStorage.setItem(U.key, JSON.stringify({ g: E.save(U.g), log: U.log.slice(-80), play: U.play, guide: U.guide ? U.guide.keep() : undefined })); } catch (e) { } }
+  function saved(k) { try { return JSON.parse(localStorage.getItem(k || KEY)); } catch (e) { return null; } }
+  function resume(k, guide) { var s = saved(k); if (!s) return false; U.key = k || KEY; U.guide = guide || null; try { if (!k) Object.assign(U.play, s.play); open(E.load(s.g, { snap: 1 }), s.log); return true; } catch (e) { localStorage.removeItem(U.key); return false; } }
   function leave() { U.run++; U.wait = false; if (U.hurry) U.hurry(); document.body.classList.remove('playing'); CCDock.sheet(null); CCBoard.marks([]); CCTitle.show(); }
 
   /* ---------- time ---------- */
@@ -28,11 +31,11 @@ window.CCTable = (function () { 'use strict';
   var MOVES = { move: 1, tow: 1, king: 1, turn: 1, switch: 1, stand: 1, slag: 1, trample: 1, hit: 1, smash: 1, take: 1, drop: 1, boom: 1 };
   async function play(L, run) {
     for (var n = 0; n < L.length; n++) {
-      if (run !== U.run) return; var e = L[n], ms = MS[e.e] || 0, me = e.who === U.me;
+      if (run !== U.run) return; var e = L[n], ms = MS[e.e] || 0, me = e.who === U.me; if (U.guide && U.guide.event) U.guide.event(e);
       if (e.e === 'beetle' || e.e === 'new' || e.e === 'walkedin') { var seen = {}, k = n; while (k + 1 < L.length && (L[k + 1].e === e.e || e.e === 'beetle' && /^(walkedin|home)$/.test(L[k + 1].e))) { seen[L[k].id] = 1; if (L[k + 1].e === 'beetle' && seen[L[k + 1].id]) break; k++; } var home = L.slice(n, k + 1).filter(function (x) { return x.e === 'home'; }).pop(), cnt = k - n + 1; if (e.e === 'new') say(cnt + (cnt === 1 ? ' new beetle comes.' : ' new beetles come.'), 'beetle'); n = k; await move(L[k], e.e === 'new' ? 620 : 640); if (home) { say(W.why(home, home.G), 'beetle'); note(W.why(home, home.G), home); await pause(900); } continue; }
       if (e.e === 'line') U.act = { who: e.who, slot: -1 }; if (e.e === 'slot' || e.e === 'faulty') U.act = { who: e.who, slot: e.slot }; if (e.e === 'phase') U.act = null;
-      if (e.e === 'hurt' && me) U.news.push(e.n); if (e.e === 'phase' && e.p === 'draft') U.act = null; if (e.e === 'line' && e.who === U.me) U.news = [];
-      U.stage = stageOf(e) || (e.e === 'phase' || e.e === 'line' ? null : U.stage); var t = W.why(e, e.G); if (t) { say(t, e.who === undefined || e.who < 0 || e.who === 'heart' ? (/^king/.test(e.e) || e.why && D.BOSS[e.why] ? 'king' : /beetle|attack|new/.test(e.e + (e.p || '')) ? 'beetle' : null) : e.who); note(t, e); }
+      if (e.e === 'hurt' && me) U.news.push(e.n); if (e.e === 'phase' && e.p === 'draft') { U.act = null; U.mean = {}; } if (e.e === 'line' && e.who === U.me) U.news = [];
+      U.stage = stageOf(e) || (e.e === 'phase' || e.e === 'line' ? null : U.stage); var t = W.why(e, e.G); if (e.e === 'line' && !me && U.mean[e.who]) t = W.name(e.G, e.who) + ': “' + U.mean[e.who] + '”'; if (t) { say(t, e.who === undefined || e.who < 0 || e.who === 'heart' ? (/^king/.test(e.e) || e.why && D.BOSS[e.why] ? 'king' : /beetle|attack|new/.test(e.e + (e.p || '')) ? 'beetle' : null) : e.who); note(t, e); }
       if (me && /^(pick|put|scrap|repair|swap)$/.test(e.e) && e.why !== 'mirror' && !D.DMG[e.why]) ms = 260; if (window.CCSound) CCSound.event(e, U.V); if (!ms) { U.V = e.G; continue; }
       if (MOVES[e.e]) { await move(e, Math.min(ms, 460)); if (ms > 460) await pause(ms - 460); } else { await move(e, e.e === 'hurt' || e.e === 'kinghit' ? 420 : 0); await pause(ms); }
       if (t && U.set.speed === 'touch' && !fast0 && !U.skip && ms >= 430) { CCDock.more(true); await touch(); CCDock.more(false); }
@@ -50,10 +53,12 @@ window.CCTable = (function () { 'use strict';
     while (run === U.run) {
       var q = U.g.q; if (!q) { U.skip = false; return end(); }
       if (q.who === U.me) { if (U.skip) { U.skip = false; CCBoard.show(U.g.G, { ms: 0 }); } return present(run); }
+      var was = q;
       U.wait = false; U.ask = null; CCDock.draw(U); await new Promise(function (r) { setTimeout(r, fast0 ? 0 : 30); }); if (run !== U.run) return;
-      var a = CC_AI.choose(U.g, U.g.opt.level === 'easy' ? 'easy' : 'normal'), L = E.answer(U.g, a); keep(); await play(L, run); strip(L);
+      var a = (U.guide && U.guide.choose || think)(U.g), L = E.answer(U.g, a); if (was.k === 'place' && (!U.g.q || U.g.q.k !== 'place' || U.g.q.who !== was.who)) U.mean[was.who] = CC_AI.plan(U.g, was.who, U.me); keep(); await play(L, run); if (run !== U.run) return; strip(L);
     }
   }
+  function think(g) { return CC_AI.choose(g, g.opt.help || g.opt.level, U.me); }
   function strip(L) { L.forEach(function (e) { delete e.G; }); }
   async function act(i) { if (!U.wait || !U.g.q || U.g.q.who !== U.me) return; var run = U.run; clear(); var L = E.answer(U.g, i); keep(); CCDock.draw(U); await play(L, run); strip(L); if (run === U.run) loop(run); }
   function clear() { U.wait = false; U.ask = null; U.sel = -1; U.scrap = false; U.first = -1; U.hold = null; U.say = null; clearTimeout(U.clock); CCBoard.marks([]); CCBoard.cross([]); }
@@ -62,10 +67,10 @@ window.CCTable = (function () { 'use strict';
   function present(run) {
     var q = U.g.q; U.wait = true; U.say = null; U.V = U.g.G; U.act = q.k === 'place' || q.k === 'pick' ? null : U.act; if (q.k !== 'place') U.back = []; else if (!U.back.length) U.back = [U.g.ans.length]; if (q.k === 'place' || q.k === 'pick') U.stage = null;
     if (q.k === 'place') { var H = q.hand; if (H.length === 1 && !U.g.q.opts.some(function (o) { return o.plan; })) U.sel = 0; }
-    U.ask = build(q, U.g.G, act); if (q.k === 'pick' && U.news.length) { var n = U.news.reduce(function (a, b) { return a + b; }, 0); U.ask.sub = 'Last round: ' + n + ' damage to you.'; } if (q.k === 'pick' && q.timed) { var t0 = Date.now() + 40000; U.until = t0; U.clock = setTimeout(function () { if (run === U.run && U.wait) { clear(); var L = E.timeUp(U.g); keep(); play(L, run).then(function () { strip(L); if (run === U.run) loop(run); }); } }, 40000); }
-    refresh(); if (q.k === 'plan' || q.k === 'search') CCDock.choose(q, act);
+    U.ask = build(q, U.g.G, act); if (U.g.G.round === 1 && /^(start|face|pick)$/.test(q.k) && U.g.opt.level !== 'hard' && JOB[U.g.G.m]) U.ask.sub = JOB[U.g.G.m]; if (q.k === 'pick' && U.news.length) { var n = U.news.reduce(function (a, b) { return a + b; }, 0); U.ask.sub = 'Last round: ' + n + ' damage to you.'; } if (q.k === 'pick' && q.timed) { var t0 = Date.now() + 40000; U.until = t0; U.clock = setTimeout(function () { if (run === U.run && U.wait) { clear(); var L = E.timeUp(U.g); keep(); play(L, run).then(function () { strip(L); if (run === U.run) loop(run); }); } }, 40000); }
+    refresh(); if (q.k === 'plan' || q.k === 'search') CCDock.choose(q, act); if (U.guide && U.guide.turn) U.guide.turn(q);
   }
-  function refresh() { CCDock.draw(U); CCBoard.marks(U.ask ? U.ask.marks : []); }
+  function refresh() { if (U.guide && U.guide.ask && U.ask && !U.reh && U.g.q) U.guide.ask(U.g.q, U.g.G, U.ask, U); CCDock.draw(U); CCBoard.marks(U.ask ? U.ask.marks : []); }
 
   function build(q, G, act) {   /* act(i) answers; the same for a rehearsal */
     var a = W.ask(q, G), i = q.who, s = G.suits[i], o = q.opts, A = { k: q.k, line: a.line, sub: '', go: a.go.map(function (x) { return { t: x.t, i: x.i }; }), marks: [], slots: {}, act: act }, M = function (f) { o.forEach(function (x, n) { var m = f(x); if (m) { m.i = n; m.kind = m.kind || 'space'; A.marks.push(m); } }); }, way = function (r, c, big) { return function (x) { var d = x.way !== undefined ? x.way : x.face; return { kind: 'way', r: r, c: c, d: d, big: big, t: x.face !== undefined && x.face === s.f ? 'stay' : W.turnOf(s.f, d) }; }; };
@@ -91,7 +96,7 @@ window.CCTable = (function () { 'use strict';
   function again() { if (!U.wait) return; var q = U.reh ? U.reh.R.q : U.g.q; U.ask = build(q, U.reh ? U.reh.R.G : U.g.G, U.reh ? U.reh.act : act); refresh(); }
   function placing(A, q, G, act) {
     var H = hand(q), k = H[U.sel], i = q.who; if (U.hold !== null) { A.line = 'Lock in your line, or show it first.'; A.go = [{ t: 'Show my line', f: showLine }, { t: 'Lock in', f: lock, main: 1 }]; return; }
-    if (k === undefined) { A.line = q.opts[0].done ? 'Play a plan card, or go on.' : 'Touch a card, then a slot.'; A.go.push({ t: 'Show my line', f: showLine }); return; }
+    if (k === undefined) { A.line = q.opts[0].done ? 'Play a plan card, or go on.' : 'Touch a card, then a slot.'; A.sub = G.suits.map(function (x, j) { return j !== i && U.mean[j] ? W.name(G, j) + ': “' + U.mean[j] + '”' : ''; }).filter(Boolean).join(' '); A.go.push({ t: 'Show my line', f: showLine }); return; }
     var L = q.opts.map(function (x, n) { return Object.assign({ n: n }, x); }).filter(function (x) { return x.k === k.k; }); if (U.scrap) { A.go = []; scrapping(A, L.filter(function (x) { return x.scrap; }), k.k, i, G, act); A.go.push({ t: 'Back', f: function () { U.scrap = false; U.first = -1; again(); } }); Object.keys(A.slots).forEach(function (j) { var z = A.slots[j]; if (z.i !== undefined) { var n = z.i; z.i = undefined; z.f = function () { put(n); }; } }); A.go.forEach(function (g) { if (g.i !== undefined) { var n = g.i; g.i = undefined; g.f = function () { put(n); }; } }); return; }
     A.line = (D.CARD[k.k] || D.PLAN[k.k]).name + ': touch a slot, or scrap it.'; A.sub = ''; L.forEach(function (x) { if (x.put === undefined) return; if (A.slots[x.put]) { A.go.push({ t: 'Under slot ' + (x.put + 1), f: function () { put(x.n); } }); return; } A.slots[x.put] = { t: W.slotSay(x, G, i), how: x.how, f: function () { put(x.n); } }; }); A.scrap = L.some(function (x) { return x.scrap; }); A.go.push({ t: 'Show my line', f: showLine });
   }
@@ -99,6 +104,7 @@ window.CCTable = (function () { 'use strict';
 
   /* a card goes into the line: at once when I still have cards, else it is only shown until I lock in */
   function put(n) {
+    if (U.guide && U.guide.put) U.guide.put(U.g.q.opts[n], U.g.G);
     var c = E.load(E.save(U.g), { snap: 1 }), L = E.answer(c, n), mine = c.q && c.q.who === U.me && /^(place|now)$/.test(c.q.k);
     if (mine) { U.back.push(U.g.ans.length); var run = U.run; clear(); L = E.answer(U.g, n); keep(); play(L, run).then(function () { strip(L); if (run === U.run) loop(run); }); return; }
     var g = null; for (var j = 0; j < L.length && /^(put|scrap|swap|repair)$/.test(L[j].e) && L[j].who === U.me; j++) g = L[j].G; if (!g) { U.back = []; return act(n); }
@@ -112,7 +118,7 @@ window.CCTable = (function () { 'use strict';
   /* ---------- Show my line: a chalk ghost walks it on the board as it stands. No advice. ---------- */
   function showLine() {
     if (!U.wait || U.reh) return; var G = U.V, s = G.suits[U.me], Z = U.reh = { keep: { sel: U.sel, hold: U.hold, scrap: U.scrap }, G: G, path: [[s.r, s.c]], hits: [], R: null, stop: false }; U.sel = -1; U.scrap = false; U.first = -1; CCBoard.marks([]);
-    Z.act = function (i) { U.ask = null; U.first = -1; CCBoard.marks([]); CCDock.draw(U); walkGhost(Z, Z.R.step(i)); }; CCBoard.ghost({ i: U.me, r: s.r, c: s.c, f: s.f, path: Z.path }); U.ask = null; walkGhost(Z, E.rehearse(G, U.me));
+    if (U.guide && U.guide.shown) U.guide.shown(); Z.act = function (i) { U.ask = null; U.first = -1; CCBoard.marks([]); CCDock.draw(U); walkGhost(Z, Z.R.step(i)); }; CCBoard.ghost({ i: U.me, r: s.r, c: s.c, f: s.f, path: Z.path }); U.ask = null; walkGhost(Z, E.rehearse(G, U.me));
   }
   async function walkGhost(Z, R) {
     Z.R = R; var T = function (ms) { return rest(U.set.speed === 'touch' ? ms : ms); }, me = U.me; for (var n = 0; n < R.L.length; n++) { if (Z.stop) return; var e = R.L[n], s = e.G.suits[me]; if (e.e === 'slot' || e.e === 'faulty') U.act = { who: me, slot: e.slot, chalk: 1 }; if (e.e === 'move' && e.who === me || e.e === 'tow' && e.whom === me) Z.path.push([s.r, s.c]); if (/^(hit|smash|trample|kinghit)$/.test(e.e) && e.r !== undefined) { Z.hits.push([e.r, e.c]); }
@@ -131,7 +137,7 @@ window.CCTable = (function () { 'use strict';
   CCBoard.onmark = function (m) { press(m); };
   CCBoard.ontap = function (c) { if (!U.wait) return hurry(); if (c) CCDock.tell(U.V, c[0], c[1]); };
 
-  function end() { U.wait = false; U.act = null; U.stage = null; CCDock.draw(U); if (window.CCSound) CCSound.play(U.g.G.over.win ? 'win' : 'lose'); CCDock.over(U); }
+  function end() { U.wait = false; U.act = null; U.stage = null; U.say = null; CCDock.draw(U); if (window.CCSound) CCSound.play(U.g.G.over.win ? 'win' : 'lose'); if (U.guide && U.guide.over) U.guide.over(U.g.G); else CCDock.over(U); }
   window.CC = { get g() { return U.g; }, get G() { return U.g && U.g.G; }, get shown() { return U.V; }, get ui() { return U; }, busy: function () { return !U.wait && !!(U.g && U.g.q); }, table: null, board: CCBoard };
-  return CC.table = { U: U, begin: begin, resume: resume, saved: saved, leave: leave, hurry: hurry, skip: skipOn, press: press, slot: slot, card: card, scrap: scrapIt, undo: undo, canUndo: canUndo, hand: hand, keepSet: keepSet, act: act, open: open, Q: Q, stopLine: stopLine };
+  return CC.table = { U: U, JOB: JOB, begin: begin, start: start, moment: moment, halt: halt, think: think, again: again, refresh: refresh, resume: resume, saved: saved, leave: leave, keep: keep, hurry: hurry, skip: skipOn, press: press, slot: slot, card: card, scrap: scrapIt, undo: undo, canUndo: canUndo, hand: hand, keepSet: keepSet, act: act, open: open, Q: Q, stopLine: stopLine };
 })();

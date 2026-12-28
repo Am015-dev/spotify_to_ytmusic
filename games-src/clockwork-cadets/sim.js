@@ -1,4 +1,4 @@
-// node sim.js <mission> <level> <player: random|easy|normal|hard|normal+easy> <games> [cadets 2-4] [first seed] [seconds, default 50]
+// node sim.js <mission> <level> <player: random|easy|normal|hard|normal+easy|random+LEVEL|careful+LEVEL> <games> [cadets 2-4] [first seed] [seconds, default 50]
 // normal+easy: seat 0 plays normal, every other seat easy. Splits the games over 4 threads; no new game starts after the time is up, and the line says how many were played.
 // slowest = the longest single choose() in ms.
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
@@ -11,13 +11,15 @@ if (isMainThread) {
     console.log(JSON.stringify({ m: +m, lv, who, cadets: +c, asked: +n, played: k, win: Math.round(100 * S(x => x.win) / k), rounds: +(S(x => x.rounds) / k).toFixed(1), most: Math.max(...R.map(x => x.rounds)), questions: Math.round(S(x => x.qs) / k), endless: S(x => x.why === 'endless'), why, slowest: +Math.max(0, ...R.map(x => x.slow)).toFixed(1), sec: +((Date.now() - t0) / 1000).toFixed(1) }));
   });
 } else {
-  const E = require('./src/engine.js'), A = workerData.who === 'random' ? null : require('./src/ai.js'), { m, lv, who, c, seeds, until } = workerData;
-  const lvOf = w => who === 'normal+easy' ? (w === 0 ? 'normal' : 'easy') : who;   // the level of the seat that is to answer
+  const E = require('./src/engine.js'), A = workerData.who === 'random' ? null : require('./src/ai.js'); if (process.env.HELP) for (const l of ['easy', 'normal']) A.HELP[l][workerData.m] = JSON.parse(process.env.HELP);   // tuning: HELP='{"wild":0.4}'
+  const { m, lv, who, c, seeds, until } = workerData;
+  const team = /^(random|careful)\+/.test(who), help = who.split('+')[1];   // random+easy, careful+normal: seat 0 is the person, the others help at that level
+  const lvOf = w => team ? (w === 0 ? 'normal' : help) : who === 'normal+easy' ? (w === 0 ? 'normal' : 'easy') : who;   // the level of the seat that is to answer
   for (const seed of seeds) {
     if (Date.now() > until) break;
     let rs = seed * 7919 + 13; const rnd = k => { rs = (Math.imul(rs, 1103515245) + 12345) & 0x7fffffff; return (rs >>> 8) % k; }; if (A) A.seed(seed);
-    const g = E.newGame({ mission: m, level: lv, seed, cadets: C.slice(0, c) }); let qs = 0, slow = 0;
-    while (g.q && qs < 30000 && g.G.round < 100) { const t = performance.now(), a = A ? A.choose(g, lvOf(g.q.who)) : rnd(g.q.opts.length); slow = Math.max(slow, performance.now() - t); E.answer(g, a); qs++; }
+    const CAP = +process.env.CAP || 100, g = E.newGame({ mission: m, level: lv, seed, cadets: C.slice(0, c) }); let qs = 0, slow = 0;
+    while (g.q && qs < 30000 && g.G.round < CAP && Date.now() < until + 25000) { const t = performance.now(), a = team && who[0] === 'r' && g.q.who === 0 ? rnd(g.q.opts.length) : A ? A.choose(g, lvOf(g.q.who), team ? 0 : -1) : rnd(g.q.opts.length); slow = Math.max(slow, performance.now() - t); E.answer(g, a); qs++; }
     parentPort.postMessage({ win: g.G.over && g.G.over.win ? 1 : 0, why: g.G.over ? g.G.over.why : 'endless', rounds: g.G.round, qs, slow });
   }
 }
