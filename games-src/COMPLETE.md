@@ -23,6 +23,8 @@ Complete = every released card, piece with a rule, and rule is playable. Cardboa
 | Cauldron Fair | Exchange Rack: 1 side missing, its prices not found |
 | Ochre Horizon | 1 standard project tile: not found what is printed on it |
 | Redline Rally | promo circuits and cards: none found |
+| Whisperwood | plays complete; the 54 printed puzzle cards and the map layouts are replaced by our own puzzles and maps |
+| Clockwork Cadets | what lies in the last envelope after mission 10: not found; 49 of 55 damage cards seen |
 | Fireside Rings | 3 other ways to play switched off (stick shot, 12-shot tie-break, 1 house rule) |
 | Doorkick Dungeon ✔ (card totals) | Out of Time set (112 cards): names not found. 4 blank cards not made (nothing printed on them) |
 | Basileia | Towers and catapults switched off: 4 die signs unknown, needs a photo of the rule page |
@@ -39,11 +41,9 @@ Complete = every released card, piece with a rule, and rule is playable. Cardboa
 | Hoardbreakers | box E and expansion G not built; 4 Allies and 4 Adventures of the third box off; 5 level-4 hero values not found |
 | Hollowbough ✔ (station box) | 5 and 6 players and the jubilee solo variants not built; spider solo with the two small card sets (prices not found); table pieces drawn on screen |
 
-On the shelf: 33 board games, 14 complete, 19 with something missing (several only promos or looks).
+On the shelf: 35 board games, 14 complete, 21 with something missing (several only promos or looks).
 
-## Built but not on the shelf yet
-- Whisperwood: complete except that the 54 printed puzzle cards and the map layouts are replaced by our own puzzles and maps.
-- Clockwork Cadets: the last envelope after mission 10 not found; 49 of 55 damage cards seen.
+## Not checked, not a board game of the shelf
 - Deep Signal has a folder on the site but no count table: not checked.
 
 ## Playable, but not in the printed game

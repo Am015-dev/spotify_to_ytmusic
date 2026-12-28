@@ -6,7 +6,7 @@ Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
 ## 28 Dec 02:55 UTC (replaces 27 Dec 15:20)
 - Live and checked (md5 of page = `games/<slug>/index.html`): all board games on the shelf; the staged first games that the audit of 27 Dec (`REVIEWS/first-games-27dec/REPORT.md`) asked for are in; new: fireside-rings (01:54), whisperwood (02:47). Films "Watch how to play" on wildhaven and gloamwar (`shell/gx-film.js`).
-- In work: clockwork-cadets step 3 (first game, journey, partners that leave the winning deed to the player), then step 4 (brief `briefs/new-games.md`), then publish, then the shelf entry (see the two "Shelf:" commits: entry, LOOK, BAYS, SAVEKEYS; only after the page is live).
+- clockwork-cadets live 04:24, on the shelf. No worker is running. Open wishes: "Show my line" should show the heart, spaces of 13 to 20 px in missions 2, 7, 8 on the phone.
 - A new game needs `src/scn.js` with at least two scenes, else the deploy refuses it (whisperwood, 02:37).
 - True content list: `COMPLETE.md` (28 Dec). Needs photos from the owner: gloamwar towers and catapults, wildmark 6 cards, tidewake 2 tiles, wickdeep 2 adventures.
 - Owner decided 28 Dec: meadowfold and short-fuse published. Not answered: own map tiles in whisperwood (ours are in, `content/tiles.json` exchangeable).
