@@ -1,32 +1,30 @@
 {
  "slug": "rumpus-cup",
- "commit": "4c70dcc8",
+ "commit": "e5959e81",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 307,
-   "far": 0,
-   "worst": 689,
-   "jumps": 43,
+   "median": 329,
+   "far": 4,
+   "worst": 1003,
+   "jumps": 60,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 117,
+   "median": 147,
    "far": 0,
-   "worst": 344,
-   "jumps": 43,
+   "worst": 349,
+   "jumps": 61,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 0,
-  "right": 10,
-  "who": "fresh helper, pictures only, 28 Dec"
+  "silent": 12
  },
- "emptyTouch": 28.6,
+ "emptyTouch": 31.4,
  "random": {
   "games": 40,
   "unfinished": 0,
@@ -35,5 +33,43 @@
   "hint": 15,
   "empty": 14.2,
   "decisions": 1690
+ },
+ "own": {
+  "commit": "4c70dcc8",
+  "eye": {
+   "laptop": {
+    "touches": 35,
+    "median": 307,
+    "far": 0,
+    "worst": 689,
+    "jumps": 43,
+    "scrolled": 0
+   },
+   "phone": {
+    "touches": 35,
+    "median": 117,
+    "far": 0,
+    "worst": 344,
+    "jumps": 43,
+    "scrolled": 0
+   }
+  },
+  "next": {
+   "pictures": 10,
+   "waits": 70,
+   "silent": 0,
+   "right": 10,
+   "who": "fresh helper, pictures only, 28 Dec"
+  },
+  "emptyTouch": 28.6,
+  "random": {
+   "games": 40,
+   "unfinished": 0,
+   "normal": 0,
+   "easy": 0,
+   "hint": 15,
+   "empty": 14.2,
+   "decisions": 1690
+  }
  }
 }
