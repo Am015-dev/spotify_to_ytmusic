@@ -64,7 +64,7 @@ function goods(hot) {
 var since = []; // what the cards did to my people since my last answer; stays in the sky of my globe until I answer
 function recap() { $('#recap').innerHTML = since.slice(-4).map(function (x) { return '<span class="' + (x.n < 0 ? 'bad' : '') + '">' + x.t + (x.n ? ' <b>' + (x.n > 0 ? '+' : '') + x.n + '</b>' : '') + '</span>'; }).join(''); }
 function since1(w, n) { var l = since[since.length - 1], t = K[w] ? K[w].name.replace('Favour: ', 'A favour, ') : W.ACT[w] || 'You'; if (l && l.t === t && l.turn === S.turn) l.n += n; else since.push({ t: t, n: n, turn: S.turn }); }
-function aim() { var me = total(shown.p[0]), n = S.G.seats, t = S.first && window.DSDGuide && DSDGuide.aim(S), r = 1 + shown.p.filter(function (p) { return total(p) > me; }).length; $('#aim').textContent = t || (n === 1 ? 'Mishap ' + (S.G.mishap || 0) + ' of 13' : r === 1 ? 'You lead' : 'You: ' + ['', '', '2nd', '3rd', '4th', '5th'][r] + ' of ' + n); }
+function aim() { var me = total(shown.p[0]), n = S.G.seats, t = S.first && window.DSDGuide && DSDGuide.aim(S), r = 1 + shown.p.filter(function (p) { return total(p) > me; }).length; $('#aim').textContent = t || (n === 1 ? 'Mishap ' + (S.G.mishap || 0) + ' of 13' : r === 1 ? (shown.p.some(function (p, i) { return i && total(p) === me; }) ? 'Shared lead' : 'You lead') : 'You: ' + ['', '', '2nd', '3rd', '4th', '5th'][r] + ' of ' + n); }
 function flat() { $('#flat .town').innerHTML = shown.p[0].b.map(function (b) { return '<span>' + pic(S.G.k[b.c]) + (b.cr ? '<b>' + b.cr + '</b>' : '') + '</span>'; }).join(''); }
 function table() { document.body.classList.toggle('three', !!three()); if (three()) DSDStage.show(state()); }
 function all() { rivals(); goods(); flat(); card(shown.card); table(); }
@@ -89,13 +89,14 @@ async function rivalsMove() { rivals(); var t = three(); if (t && !hurry && !fas
 var MOOD = { wobble: 'shake', lightsout: 'dark', dinner: 'dinner', button: 'mad', readme: 'wave' };
 async function me(e, sum) {
   var t = three(), k = e.id && K[e.id], a;
-  if (e.e === 'build') { DSDSound.play('build'); goods(); flat(); if (window.DSDHand) DSDHand.rest(); say(W.after('', { built: k.name, moved: k.people }, S.G.turn)); if (t && !hurry && !fast) { await seen(t.play({ k: 'build', c: e.c, id: e.id })); t.play({ k: 'total', n: total(shown.p[0]) }); } else await wait(300); a = spot(e.c); pop(k.name + (k.people ? ' +' + k.people + icon('people') : ''), Math.min(a.x, innerWidth - 110), a.y); await wait(480); return; }
+  if (e.e === 'build') { goods(); flat(); if (window.DSDHand) DSDHand.rest(); say(k.name + '.'); setTimeout(function () { DSDSound.play('build'); }, t && !hurry ? 400 / S.speed : 0); if (t && !hurry && !fast) { await seen(t.play({ k: 'build', c: e.c, id: e.id })); t.play({ k: 'total', n: total(shown.p[0]) }); } else await wait(300); say(W.after('', { built: k.name, moved: k.people }, S.G.turn)); a = spot(e.c); pop(k.name + (k.people ? ' +' + k.people + icon('people') : ''), Math.min(a.x, innerWidth - 110), a.y); await wait(480); return; }
   if (e.e === 'raze') { DSDSound.play('raze'); say(k.name + ' is closed.'); goods(); flat(); if (t && !hurry && !fast) await seen(t.play({ k: 'raze', c: e.c })); await wait(350); return; }
   if (e.e === 'crate' || e.e === 'spend' || e.e === 'move') { DSDSound.play('crates'); goods('crates'); flat(); a = spot(e.c); var d = e.e === 'crate' ? e.n : -1; pop((d > 0 ? '+' : '') + d + icon('crates'), a.x, a.y, d < 0); if (t && !hurry && !fast) { t.play({ k: 'crate', c: e.c, n: d }); if (e.to !== undefined) t.play({ k: 'crate', c: e.to, n: 1 }); } await wait(260); return; }
   if (e.e === 'gain' || e.e === 'drop') { var n = e.e === 'gain' ? sum : -sum;
     if (e.what === 'people') { DSDSound.play(n < 0 ? 'leave' : 'arrive'); fly('people', n, origin(e.w)); if (t && !hurry && !fast) { t.play({ k: 'total', n: total(shown.p[0]) }); await Promise.race([seen(t.play({ k: n < 0 ? 'leave' : 'arrive', n: Math.abs(n) })), wait(n < 0 ? 850 : 520)]); } else await wait(500); goods(); return; }
     if (e.w === 'dinner' && e.e === 'drop') { say('Dinner: one meal for every building.'); shown.p[0].b.slice(0, e.n).forEach(function (b, i) { var q = spot(b.c); setTimeout(function () { pop('-1' + icon('meals'), q.x, q.y, 1); }, i * 130 / S.speed); }); await wait(300 + e.n * 110); }
-    DSDSound.play(e.what); fly(e.what, n, origin(e.w)); await wait(380); goods(e.what); return; }
+    DSDSound.play(e.what); fly(e.what, n, origin(e.w) || (n < 0 && e.w !== 'dinner' ? { x: L.globe.cx, y: L.globe.cy } : null)); // paid into the dome
+    await wait(380); goods(e.what); return; }
   if (e.e === 'draw') { DSDSound.play('plans'); fly('plans', e.n, origin(e.w)); await wait(320); goods('plans'); if (window.DSDHand) DSDHand.rest(); return; }
   if (e.e === 'discard') { DSDSound.play('plans'); goods('plans'); if (window.DSDHand) DSDHand.rest(); await wait(260); return; }
   if (e.e === 'saved') { say(K[e.by].name + ' saves the day.'); await wait(900); return; } if (e.e === 'passed') { say(S.names[e.from] + ' passes you a plan.'); await wait(700); return; } if (e.e === 'out') { say('Your dome is empty.'); DSDSound.play('bad'); await wait(1400); }
@@ -110,7 +111,7 @@ async function flip(e) {
 async function play(list, hook) {
   if (!list.length) return; busy = true; born = performance.now(); hurry = false; var open = false;
   for (var i = 0; i < list.length; i++) { var e = list[i];
-    if (e.e === 'flip' || e.e === 'end') { if (open) { open = false; await rivalsMove(); await wait(shown.card === 'shift' ? 800 : 380); } if (e.e === 'flip' && S.turn && !hurry && !fast && mine.people && !mine.built) { say(W.after(shown.card, mine, S.turn)); await wait(520); } if (hook) { hurry = hurry && !(hook.stops && hook.stops(e)); await hook(e, i); } }
+    if (e.e === 'flip' || e.e === 'end') { if (open) { open = false; await rivalsMove(); await wait(shown.card === 'shift' ? 800 : 380); } if (e.e === 'flip' && S.turn && !hurry && !fast && mine.people && !mine.built) { say(W.after(shown.card, mine, S.turn)); await wait(520); } if (hook) { if (hurry) { rivals(); goods(); table(); } hurry = hurry && !(hook.stops && hook.stops(e)); await hook(e, i); } }
     if (e.e === 'flip') { apply(e); await flip(e); continue; }
     if (e.e === 'shuffle') { apply(e); goods(); say('Round over. ' + ($('#aim').textContent.indexOf('You') === 0 ? $('#aim').textContent + '. ' : '') + e.n + ' cards again.'); await wait(1300); continue; }
     if (e.e === 'add') { apply(e); goods(); var k = K[e.id]; if (e.secret) say('A closed card joins the Agenda: ' + (k.kind === 'helper' ? 'a helper.' : 'a house rule.')); else say((e.s ? S.names[e.s] + ' adds ' : e.s === 0 ? 'You add ' : 'New in the Agenda: ') + k.name.replace('Favour: ', 'a favour, ') + '.'); $('#pile').classList.remove('hot'); void $('#pile').offsetWidth; $('#pile').classList.add('hot'); if (!e.s) await wait(e.s === 0 ? 420 : 620); continue; }
