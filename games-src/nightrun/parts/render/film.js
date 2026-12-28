@@ -7,6 +7,7 @@
 const FILMV=window.FILMV=(()=>{
   const Q=new URLSearchParams(location.search),PIN=Q.has('film')?Q.get('film')|0:-1,MEM='mnr_film',mem=load(MEM,{});
   const MOOD={get(di){const n=['bank','ufer','docks','messe','athens'][di];return CITY.MOODS[n]?n:null;}};   // by district; a place without a mood keeps its painted picture
+  const PLAIN=/^(gtank|gturret|gwalker|efdrone|fk-crawler|fk-bait|minelayer|ebomber|bomber|ecarrier|carrier|shielder|healer)$/;   // coordinator, 28 Dec: plainer than the owner's picture, so the sprite stays until the model says rich: 1 in MODELS.TYPES
   const F={on:false,C:null,A:null,q:0,why:'',rows:[],hits:[],n:0,last:-1,dts:[],mem};
   const K=new WeakMap();let c=null,gl=null,port=false,lost=0,U=1,booting=0;
   F.want=()=>Q.has('look')?Q.get('look')!=='classic':SET.look!=='classic'&&!mem.slow;
@@ -18,7 +19,8 @@ const FILMV=window.FILMV=(()=>{
     const o={w:port?H*U:W*U,h:port?W*U:H*U,portrait:port,seed:7};F.di=G.di;
     try{F.C=CITY.make(gl,Object.assign({mood:MOOD.get(G.di)||'bank',quality:PIN>=0?PIN:mem.q||0},o));F.A=F.C&&ACTORS.make(gl,Object.assign({quality:port?2:1},o));}catch(e){F.C=null;console.warn('film look: '+e.message);}
     if(!F.C){lost=9;drop('no film look here');return;}
-    F.q=CITY.quality();cv.after(c);if(PIN<0&&F.ms===undefined&&!trial())return;F.on=true;}
+    F.q=CITY.quality();cv.after(c);if(PIN<0&&F.ms===undefined&&!trial())return;F.on=true;
+    F.cold=['ship',...ACTORS.types()].filter(k=>!PLAIN.test(k)||MODELS.TYPES[k].rich);}
   // the page tries itself once behind the title: a picture is drawn and one pixel asked for, so the time is the real one. Later (feed) it only steps down between fights
   function trial(){const px=new Uint8Array(4),one=()=>{const t=performance.now();CITY.draw(1,900,{still:1});gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return performance.now()-t;};
     for(one();;){const ms=Math.min(one(),one());F.ms=ms;if(ms<(port?24:12))break;if(F.q>=3){if(ms>30){slow();return false;}break;}step();}return true;}
@@ -28,7 +30,7 @@ const FILMV=window.FILMV=(()=>{
     if(PIN>=0||F.dts.length<45||G.en.length||G.eb.length)return;   // never in the middle of a fight
     const m=F.dts.slice().sort((a,b)=>a-b)[F.dts.length>>1],want=port||SET.fps===30?33.4:16.8;if(m>want*1.2&&F.q<3)step();else if(F.q>=3&&m>36)slow();}
   const X=(x,y)=>port?y*U:x*U,Y=(x,y)=>port?(W-x)*U:y*U,push=(o,x,y,dx,dy)=>{o.x=X(x,y);o.y=Y(x,y);if(dx!==undefined){o.dx=port?dy:dx;o.dy=port?-dx:dy;}return o;};
-  F.has=e=>{if(!F.live)return'';const n=e.type==='boss'?ART.bossN[ART.artK(e)]:e.type==='gate'?'gate':FOEART.id(e);return ACTORS.has(n)?n:ACTORS.has('boss-'+n)?'boss-'+n:'';};   // the model's name (actor-fleet.js), or '' = the owner's sprite
+  F.has=e=>{if(!F.live)return'';const n=e.type==='boss'?ART.bossN[ART.artK(e)]:e.type==='gate'?'gate':FOEART.id(e);if(PLAIN.test(n)&&!(MODELS.TYPES[n]||{}).rich)return'';return ACTORS.has(n)?n:ACTORS.has('boss-'+n)?'boss-'+n:'';};   // the model's name (actor-fleet.js), or '' = the owner's sprite
   // is this picture drawn in the new look? (called once a picture by PURL.draw)
   F.go=()=>F.live=go();
   const go=()=>{if(!F.on){if(!booting&&!lost&&F.want()&&!F.why){booting=1;setTimeout(boot,running?0:300);}return false;}
@@ -37,10 +39,13 @@ const FILMV=window.FILMV=(()=>{
     const old=!MOOD.get(G.di);if(c.hidden!==old)c.hidden=old;if(old)return false;
     if(F.di!==G.di){F.di=G.di;CITY.mood(MOOD.get(G.di));}return true;};
   const wall=(x,y,k,p,t)=>{if(SET.flash)CITY.flash(x,y,k,SET.flash===2?p:p*.4,t);};   // Settings > Flash intensity
-  // the rows of one enemy: place, length and turn from the game, the rest (tell, leader, phase, road, pylons and beams) from actor-fleet.js
-  const rows=(e,k,id,t,end)=>{const B=e.type==='boss',q=B?{w:e._dw||e.r*4,m:{}}:PURL.foeLen(e),o={id,kind:k,end,len:ACTORS.bodyLen(k,q.w*U*(B?1:1.15)),rot:q.m.rot?q.m.rot(e,t):0,x:e.x,y:e.y};
-    return(end!==undefined&&k==='gate'?[o]:ACTORS.rows(e,o,U)).map(r=>push(r,r.x,r.y));};
-  F.draw=(t,sh)=>{if(t<F.last){F.hits=[];F.n=0;}F.last=t;const L=F.rows;L.length=0;
+  // the rows of one enemy (fields: top of film/actor-fleet.js); a gate is two pylons, its beams stay with PB.gate
+  const rows=(e,k,id,t,end)=>{const B=e.type==='boss',o={id,kind:k,end,arm:!!e.arm,ldr:!!e.ldr,ph:e.ph||1,open:B&&BPL.k(e)>=1,foot:e.gnd?e.r*U:null};
+    if(k==='gate')return[-1,1].map(s=>push(Object.assign({},o,{id:id+(s<0?'u':'d'),up:s<0,len:ACTORS.bodyLen(k,150*U)}),e.x,e.gy+s*e.gap/2));
+    const q=B?{w:e._dw||e.r*4,m:{}}:PURL.foeLen(e);o.len=ACTORS.bodyLen(k,q.w*U*(B?1:1.15));o.rot=q.m.rot?q.m.rot(e,t):0;return[push(o,e.x,e.y)];};
+  F.draw=(t,sh)=>{try{draw(t,sh);}catch(e){console.warn('film look: '+e.message);lost=9;drop('a drawing error');}};   // never stops the game: the next picture is classic
+  const draw=(t,sh)=>{if(t<F.last){F.hits=[];F.n=0;}F.last=t;const L=F.rows;L.length=0;if(F.cold.length&&!G.en.length&&!G.eb.length)F.A.warm([F.cold.shift()]);   // models are built one a picture, behind the title or between fights, not at first sight
+   
     for(const e of G.en){const k=F.has(e);if(!k)continue;let m=K.get(e);if(!m)K.set(e,m={id:++F.n,hp:e.hp,t:-1});if(e.type!=='boss')e._fs=0;
       L.push(...rows(e,k,m.id,t));
       if(e.hp<m.hp&&e.flash>0&&t-m.t>.07){m.t=t;F.hits.push(push({kind:'hit',t,id:m.id,power:.3},e.x-e.r*.7,e.y+Math.sin(m.id*7+t*9)*e.r*.4,1,0));}m.hp=e.hp;}
