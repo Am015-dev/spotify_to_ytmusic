@@ -1,0 +1,79 @@
+{
+ "slug": "pancake-derby",
+ "commit": "b6ef07a0",
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 0,
+  "hint": 15,
+  "empty": 0,
+  "decisions": 928
+ },
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 271,
+   "far": 0,
+   "worst": 523,
+   "jumps": 51,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 163,
+   "far": 0,
+   "worst": 302,
+   "jumps": 55,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 0,
+  "right": 10,
+  "who": "a fresh helper, ten pictures only at 402x670 in the 3D look, 28 Dec: 10 of 10, all sure. Shown one build earlier; after it some lines got shorter and the sign higher"
+ },
+ "emptyTouch": 8.6,
+ "note": "eye measured on the drawn table (same page, same places of all buttons); random and hint in the engine",
+ "own": {
+  "commit": "b6ef07a0",
+  "random": {
+   "games": 40,
+   "unfinished": 0,
+   "normal": 0,
+   "easy": 0,
+   "hint": 15,
+   "empty": 0,
+   "decisions": 928
+  },
+  "eye": {
+   "laptop": {
+    "touches": 35,
+    "median": 235,
+    "far": 0,
+    "worst": 576,
+    "jumps": 52,
+    "scrolled": 0
+   },
+   "phone": {
+    "touches": 35,
+    "median": 146,
+    "far": 0,
+    "worst": 302,
+    "jumps": 54,
+    "scrolled": 0
+   }
+  },
+  "next": {
+   "pictures": 10,
+   "waits": 70,
+   "silent": 0,
+   "right": 10,
+   "who": "a fresh helper, ten pictures only at 402x670 in the 3D look, 28 Dec: 10 of 10, all sure. After it only labels changed (\"You\" at my coins, \"right pays\", \"has\")"
+  },
+  "emptyTouch": 7.1,
+  "note": "eye measured on the drawn table (same page, same places of all buttons); random and hint in the engine"
+ }
+}
