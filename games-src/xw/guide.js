@@ -8,8 +8,8 @@ const _lg0=lg;lg=function(side,t){t=String(t).replace(/ jinks: /,' uses its pilo
 function noteLog(side,t){if(UI.evG!==G)resetGuide();const r=G.round;const L=(UI.ev[r]=UI.ev[r]||[]);L.push({s:side,t});if(L.length>120)L.shift();
   const P=UI.pendAtk;if(P){const d=ship(P.d);const m=d&&t.startsWith(d.name+' suffers a critical hit: ')&&t.slice(d.name.length+26).split('.')[0];if(m){const c=Object.keys(DAMAGE).find(k=>DAMAGE[k].n===m);if(c)P.crits.push(c)}}
   radioFor(side,t);
-  // the battle can end where the rules code does not redraw (a cockpit fire at the start of combat): redraw once
-  if(G.winner&&t===G.winText&&(isHuman(0)||isHuman(1)))setTimeout(()=>{try{render()}catch(e){}},0)}
+  // the rules code does not always redraw after an ending (the last shot, a cockpit fire): redraw once, whoever plays, so the win screen comes
+  if(G.winner&&t===G.winText)setTimeout(()=>{try{render()}catch(e){}},0)}
 const byName=(n,side)=>G.ships.find(s=>s.name===n&&(side==null||side<0||s.side===side));
 function say(s,lines,vars){if(!s)return;let t=pickLine(lines);for(const k in vars||{})t=t.split('{'+k+'}').join(vars[k]);UI.radio={who:shortName(s),side:s.side,t,r:G.round}}
 function radioFor(side,t){let m;
