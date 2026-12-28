@@ -4,8 +4,8 @@
 (function () {
   'use strict';
   var A0 = window.PD_FILM, SH = A0.sheet, SW = A0.shadow, clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, lerp = function (a, b, u) { return a + (b - a) * u; }, ease = function (u) { u = clamp(u); return u * u * (3 - 2 * u); };
-  var BACK = .20, RS = .86, LAY = .564 * RS, LEG = .3 * RS, TAU = Math.PI * 2, IMG = {}, P, cv, c, WW, HH, dpr = 1, v = { k: 1, x: 0, y: 0 }, bg, dark, mask, tmp, len, raf = 0, last = 0, lastDraw = 0, now = 0, busyTo = 0, idleTo = 0, jobs = [], still = false, frames = 0;
-  var A = [], st = {}, go = null, fx = {}, mood = {}, naps = {}, out = [], piles = { first: [], last: [] }, die = null, cup = { x: 0, y: 0, r: 0 }, glow = [], bits = [], puff = null;
+  var BACK = .20, RS = .92, LAY = .564 * RS, LEG = .3 * RS, TAU = Math.PI * 2, IMG = {}, P, cv, c, WW, HH, dpr = 1, v = { k: 1, x: 0, y: 0 }, bg, dark, mask, tmp, len, raf = 0, last = 0, lastDraw = 0, now = 0, busyTo = 0, idleTo = 0, jobs = [], still = false, frames = 0;
+  var A = [], st = {}, go = null, fx = {}, mood = {}, naps = {}, out = [], piles = { first: [], last: [] }, die = null, cup = { x: 0, y: 0, r: 0 }, glow = [], bits = [], puff = null, back = [], cards = 0;   // back: racers I hold a ticket for; cards: the race bets are seen until then
   var TB = window.TB = { speed: 1, on: function () { }, flat: false, ready: false, err: '' };
   function pic(n) { return IMG[n] ? Promise.resolve(IMG[n]) : new Promise(function (ok, no) { var i = new Image(); i.onload = function () { IMG[n] = i; ok(i); }; i.onerror = function () { no(new Error(n)); }; i.src = 'art/' + n + '.webp?v=' + A0.v; }); }
   function side() { return innerWidth < innerHeight * 1.05 ? 'phone' : 'laptop'; }
@@ -72,17 +72,18 @@
     /* shadows: every outline into one mask, then the picture without sun shows through it */
     m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, mask.width, mask.height); var yr = P.top;
     L.forEach(function (o) { shadow(m, 's' + (o.id > 4 ? 5 : 0) + '-' + o.p, o.x + o.dx, o.y, o.z, yr, o.s); }); shadow(m, 's-cup', P.cup[0] + cup.x, cup.y, P.cup[1], 0); D().forEach(function (d) { shadow(m, 's-die', d.x, d.y, d.z, 0, d.s); });
-    var ma = at(P.steam[0] - .54, P.steam[1] - .10, P.steam[2]), mb = at(P.steam[0] + .54, .1, P.steam[2]); m.setTransform(1, 0, 0, 1, 0, 0); m.globalCompositeOperation = 'destination-out'; m.beginPath(); m.roundRect(ma[0], ma[1] - 4, mb[0] - ma[0], mb[1] - ma[1] + 6, 8); m.fill(); m.globalCompositeOperation = 'source-over';   // the mug stands up: a shadow on the cloth does not climb it
+    if (P.steam) { var ma = at(P.steam[0] - .54, P.steam[1] - .10, P.steam[2]), mb = at(P.steam[0] + .54, .1, P.steam[2]); m.setTransform(1, 0, 0, 1, 0, 0); m.globalCompositeOperation = 'destination-out'; m.beginPath(); m.roundRect(ma[0], ma[1] - 4, mb[0] - ma[0], mb[1] - ma[1] + 6, 8); m.fill(); m.globalCompositeOperation = 'source-over'; }   // the mug stands up: a shadow on the cloth does not climb it
     var q = tmp.getContext('2d'); q.globalCompositeOperation = 'copy'; q.drawImage(mask, 0, 0, tmp.width, tmp.height); q.globalCompositeOperation = 'source-in'; q.drawImage(dark, 0, 0); c.drawImage(tmp, 0, 0);
-    glow.forEach(lit); var S = []; Object.keys(naps).forEach(function (k) { S.push([pos(naps[k].at).z - .29, function () { nap(naps[k]); }]); });
-    ['first', 'last'].forEach(function (on) { piles[on].forEach(function (e, i) { S.push([P[on][1] - .9 + i * .001, function () { sprite('props', 'c' + e.s, at(P[on][0] + (i % 3 - 1) * .05, .12 + i * .035 + (e.y || 0), P[on][1] - .14 + (i % 2) * .04), 1); }]); }); });
+    glow.forEach(function (s) { lit(s); }); numbers(); arrows(); var S = []; Object.keys(naps).forEach(function (k) { S.push([pos(naps[k].at).z - .29, function () { nap(naps[k]); }]); });
+    if (now < cards) ['first', 'last'].forEach(function (on) { piles[on].forEach(function (e, i) { S.push([P[on][1] - .9 + i * .001, function () { sprite('props', 'c' + e.s, at(P[on][0] + (i % 3 - 1) * .05, .12 + i * .035 + (e.y || 0), P[on][1] - .14 + (i % 2) * .04), 1); }]); }); });
     S.push([P.cup[1], function () { blot(P.cup[0], 0, P.cup[1], .55, .30 * (1 - clamp(cup.y))); sprite('props', 'cup', at(P.cup[0] + cup.x, cup.y, P.cup[1]), 1, { r: cup.r, y0: .45 }); inside(); }]);
     D().forEach(function (d) { S.push([d.z + (d.top ? .4 : 0), function () { if (d.y < .2) blot(d.x, 0, d.z, .42 * d.s, .35); sprite('props', d.pic, at(d.x, d.y, d.z), d.s, { r: d.r || 0 }); }]); });
-    L.forEach(function (o) { S.push([o.z0 + o.i * .001 + (go && go.g.indexOf(o.id) >= 0 && go.over ? .5 : 0), function () { if (!o.i) { var h = o.y - P.top, d = 1 - h * 2; if (d > 0) { blot(o.x + .05, P.top, o.z + .04, .78 * o.s, .55 * d); if (/stand|up|run|car/.test(o.p)) blot(o.x, P.top, o.z + .05, .42 * o.s, .75 * d); else blot(o.x + .03, P.top, o.z + .10, .70 * o.s, .60 * d); } } sprite('racers', o.id + '-' + o.p + '-' + o.v, at(o.x + o.dx, o.y, o.z), o.s, { r: o.r, sq: o.sq, flip: o.flip, y0: o.p === 'stand' || o.p === 'up' ? 0 : .2 }); }]); });
-    S.push([P.steam[2] + .3, steam]); S.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (s) { s[1](); }); strands(); puffs(); c.setTransform(1, 0, 0, 1, 0, 0);
+    L.forEach(function (o) { S.push([o.z0 + o.i * .001 + (go && go.g.indexOf(o.id) >= 0 && go.over ? .5 : 0), function () { if (!o.i) { var h = o.y - P.top, d = 1 - h * 2; if (d > 0) { blot(o.x + .05, P.top, o.z + .04, .78 * o.s, .55 * d); if (/stand|up|run|car/.test(o.p)) blot(o.x, P.top, o.z + .05, .42 * o.s, .75 * d); else blot(o.x + .03, P.top, o.z + .10, .70 * o.s, .60 * d); } if (back.some(function (b) { return A[b].slot === A[o.id].slot; }) && !go) lit(A[o.id].slot, 1); } sprite('racers', o.id + '-' + o.p + '-' + o.v, at(o.x + o.dx, o.y, o.z), o.s, { r: o.r, sq: o.sq, flip: o.flip, y0: o.p === 'stand' || o.p === 'up' ? 0 : .2 }); }]); });
+    var K = L.filter(function (o) { return o.id < 5; }).sort(function (a, b) { return A[b.id].slot - A[a.id].slot || b.i - a.i; })[0]; if (K && !go) S.push([99, function () { crown(K); }]);
+    if (P.steam) S.push([P.steam[2] + .3, steam]); S.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (s) { s[1](); }); strands(); puffs(); c.setTransform(1, 0, 0, 1, 0, 0);
   }
   function D() {   // all dice that can be seen
-    var L = out.map(function (o, i) { var q = fx.land && !still ? (now - fx.land.T) / .3 : 1; return { x: P.out[i][0], z: P.out[i][1], y: q > 0 && q < 1 ? .10 * fx.land.w * Math.sin(q * Math.PI) : 0, s: .92, pic: face(o) }; }); if (die) L.push({ x: die.x, y: die.y, z: die.z, s: die.s, r: die.r || 0, top: 1, pic: die.spin >= 0 ? 't' + die.d + '-' + (die.spin | 0) % 5 : face(die) }); return L;
+    var L = out.map(function (o, i) { var q = fx.land && !still ? (now - fx.land.T) / .3 : 1; return { x: P.out[i][0], z: P.out[i][1], y: q > 0 && q < 1 ? .10 * fx.land.w * Math.sin(q * Math.PI) : 0, s: .74, pic: face(o) }; }); if (die) L.push({ x: die.x, y: die.y, z: die.z, s: die.s, r: die.r || 0, top: 1, pic: die.spin >= 0 ? 't' + die.d + '-' + (die.spin | 0) % 5 : face(die) }); return L;
   }
   function inside() {   // the dice that are still in the cup, seen through its mouth
     var u = A0.px, n = 0; c.save(); c.beginPath(); c.ellipse(0, -.725 * u, .445 * u, .255 * u, 0, 0, TAU); c.clip();
@@ -91,7 +92,14 @@
   }
   function face(o) { return 'd' + (o.d < 5 ? o.d : o.light ? 6 : 5) + '-' + o.n; }
   function nap(n) { var p = pos(n.at), h = clamp(n.lift || 0), z = p.z - .20; blot(p.x, P.top, z, .60, .45 * (1 - h)); sprite('props', 'n' + n.s + '-' + n.side, at(p.x, P.top + (n.lift || 0), z), .86, { r: h * .12 }); }   // to the back of its slice: the number stays free
-  function lit(s) { var p = pos(s), i, j, a = Math.cos(p.yaw), b = Math.sin(p.yaw), w = 1 + .05 * Math.sin(now * 4); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.beginPath(); for (i = 0; i <= 40; i++) { var q = i / 40 * TAU, x = Math.cos(q), z = Math.sin(q), e = Math.pow(Math.pow(Math.abs(x), 4) + Math.pow(Math.abs(z), 4), -.25) * .62 * w, u = x * e, l = z * e; j = at(p.x + u * a + l * b, P.top + .02, p.z - u * b + l * a); i ? c.lineTo(j[0], j[1]) : c.moveTo(j[0], j[1]); } c.closePath(); c.globalCompositeOperation = 'overlay'; c.fillStyle = 'rgba(255,196,60,.5)'; c.fill(); c.globalCompositeOperation = 'source-over'; c.lineJoin = 'round'; c.shadowColor = '#ffb400'; c.shadowBlur = 16 * dpr; c.strokeStyle = '#ffe27a'; c.lineWidth = 2.5; c.stroke(); c.stroke(); c.shadowBlur = 0; }
+  function crown(o) {   // who leads, seen at a glance
+    var q = at(o.x + o.dx, o.y + 1.38 * o.s, o.z), k = q[2] * .20 * dpr, i; c.setTransform(k, 0, 0, k, dpr * q[0], dpr * (q[1] + (still ? 0 : Math.sin(now * 2.2) * 1.5))); c.beginPath(); [[-1.1, 0], [-1.25, -1.15], [-.55, -.55], [0, -1.45], [.55, -.55], [1.25, -1.15], [1.1, 0]].forEach(function (p, i) { i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.closePath(); c.lineJoin = 'round'; c.lineWidth = .34; c.strokeStyle = '#3a1a05'; c.stroke(); c.fillStyle = '#ffd23f'; c.fill(); c.fillStyle = '#fff2b0'; c.fillRect(-1, -.26, 2, .16);
+  }
+  function arrows() { for (var i = 0; i < 3; i++) { var x = -.62 + i * .58, z = P.rz - 1.08, a = at(x - .17, .05, z - .27), b = at(x + .16, .05, z), d = at(x - .17, .05, z + .27); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineWidth = b[2] * .17; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#73819a'; c.stroke(); } }   // this way round
+  function numbers() {   // only where a racer stands or a napkin may lie: written on the front of the slice
+    for (var s = 1; s <= 16; s++) { if (!(st[s] || []).length && glow.indexOf(s) < 0) continue; var p = pos(s), q = at(p.x, P.top + .02, p.z + .40), k = q[2] * dpr; c.setTransform(k, 0, 0, k * .74, dpr * q[0], dpr * q[1]); c.scale(.01, .01); c.font = '46px Lilita'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(34,12,3,.88)'; c.fillText(s, 0, 0); }
+  }
+  function lit(s, soft) { var p = pos(s), i, j, a = Math.cos(p.yaw), b = Math.sin(p.yaw), w = 1 + .05 * Math.sin(now * 4); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.beginPath(); for (i = 0; i <= 40; i++) { var q = i / 40 * TAU, x = Math.cos(q), z = Math.sin(q), e = Math.pow(Math.pow(Math.abs(x), 4) + Math.pow(Math.abs(z), 4), -.25) * .62 * w, u = x * e, l = z * e; j = at(p.x + u * a + l * b, P.top + .02, p.z - u * b + l * a); i ? c.lineTo(j[0], j[1]) : c.moveTo(j[0], j[1]); } c.closePath(); if (soft) { c.shadowColor = '#ffd25a'; c.shadowBlur = 12 * dpr; c.strokeStyle = 'rgba(255,214,110,.75)'; c.lineWidth = 2; c.stroke(); c.shadowBlur = 0; return; } c.globalCompositeOperation = 'overlay'; c.fillStyle = 'rgba(255,196,60,.5)'; c.fill(); c.globalCompositeOperation = 'source-over'; c.lineJoin = 'round'; c.shadowColor = '#ffb400'; c.shadowBlur = 16 * dpr; c.strokeStyle = '#ffe27a'; c.lineWidth = 2.5; c.stroke(); c.stroke(); c.shadowBlur = 0; }
   function steam() { if (still) return frameOf(5, .8); var t = now * 9, i = Math.floor(t), u = t - i; frameOf(i, 1 - u); frameOf(i + 1, u); }
   function frameOf(i, a) { var F = A0.steam, p = at(P.steam[0], P.steam[1], P.steam[2]), n = ((i % F.n) + F.n) % F.n, h = 1.75 * p[2], w = h * F.w / F.h; c.globalAlpha = a * .8; c.setTransform(dpr, 0, 0, dpr, dpr * p[0], dpr * p[1]); c.drawImage(IMG.steam, (n % F.c) * F.w, Math.floor(n / F.c) * F.h, F.w, F.h, -w / 2, -h * .97, w, h); c.globalAlpha = 1; }
   function strands() {   // syrup holds the feet for a moment
@@ -108,7 +116,7 @@
     var n = side(), i, X = [1e9, 1e9, -1e9, -1e9], K; if (!IMG[n + '-sun']) { if (P) TB.load(n).then(function () { if (TB.box) stage(TB.box); wake(.4); }); n = n === 'phone' ? 'laptop' : 'phone'; }
     P = A0[n]; ringed(); K = P.cam; TB.reach = WW < 900 ? 36 : 60;
     function grow(x, y, z) { var q = base(x, y, z); X = [Math.min(X[0], q[0]), Math.min(X[1], q[1]), Math.max(X[2], q[0]), Math.max(X[3], q[1])]; }
-    for (i = 1; i <= 16; i++) { var p = pos(i); grow(p.x - .66, 0, p.z + .62); grow(p.x + .66, 0, p.z + .62); grow(p.x, 1.6, p.z - .2); } ['first', 'last'].forEach(function (o) { grow(P[o][0] - .5, 0, P[o][1] + .6); grow(P[o][0] + .5, 0, P[o][1] + .6); });
+    for (i = 1; i <= 16; i++) { var p = pos(i); grow(p.x - .66, 0, p.z + .62); grow(p.x + .66, 0, p.z + .62); grow(p.x, 1.6, p.z - .2); }
     v.k = Math.min((b[2] - b[0]) / (X[2] - X[0]), (b[3] - b[1]) / (X[3] - X[1])); v.k = Math.max(v.k, WW / K.w, HH / K.h); v.x = (b[0] + b[2]) / 2 - (X[0] + X[2]) / 2 * v.k; v.y = (b[1] + b[3]) / 2 - (X[1] + X[3]) / 2 * v.k; v.y += Math.max(0, Math.min(30, (b[3] - b[1] - (X[3] - X[1]) * v.k) / 2)); v.x = Math.min(0, Math.max(WW - K.w * v.k, v.x)); v.y = Math.min(0, Math.max(HH - K.h * v.k, v.y));
     dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.4e6 / (WW * HH))); var w = Math.round(WW * dpr), h = Math.round(HH * dpr); sheet(cv, w, h); bg = sheet(bg, w, h); dark = sheet(dark, w, h); tmp = sheet(tmp, w, h); mask = sheet(mask, WW, HH);
     [[bg, '-sun'], [dark, '-shade']].forEach(function (e) { var x = e[0].getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(IMG[n + e[1]], v.x * dpr, v.y * dpr, K.w * v.k * dpr, K.h * v.k * dpr); });
@@ -119,6 +127,8 @@
   TB.head = function (id) { var a = A[id]; return TB.at(a.slot, a.i * LAY + 1.2); };
   TB.pileAt = function (on) { return at(P[on][0], 0, P[on][1]).slice(0, 2); };
   TB.pick = function (x, y) { var best = 0, d = TB.reach || 34; for (var i = 1; i <= 16; i++) { var p = TB.at(i), q = Math.hypot(p[0] - x, p[1] - y); if (q < d) { d = q; best = i; } } return best; };
+  TB.who = function (x, y) { var best = -1, d = 34; A.forEach(function (_, id) { if (id > 4) return; var a = A[id], p = TB.at(a.slot, a.i * LAY + .45), q = Math.hypot(p[0] - x, p[1] - y); if (q < d) { d = q; best = id; } }); return best; };
+  TB.mine = function (L) { back = L || []; wake(.1); };
   TB.onCup = function (x, y) { var p = at(P.cup[0], .45, P.cup[1]); return Math.hypot(p[0] - x, p[1] - y) < 34; };
   TB.frames = function () { return frames; }; TB.info = function () { return { frames: frames, ratio: dpr, k: v.k, set: P === A0.phone ? 'phone' : 'laptop' }; };
 
@@ -128,7 +138,7 @@
   TB.ghost = function (at, side) { if (at) naps.ghost = { s: 0, at: at, side: side || 'syrup', lift: .12 }; else delete naps.ghost; wake(.1); };
   TB.mood = function (o) { mood = o || {}; wake(1); };
   TB.lay = function (s, at, side) { delete naps.ghost; var n = naps[s] = { s: s, at: at, side: side, lift: 2 }; return job(.45, function (u) { n.lift = 2 * (1 - u * u); }).then(function () { TB.on('cloth'); }); };
-  TB.bet = function (on, s) { var c = { s: s, y: 2 }; piles[on].push(c); return job(.45, function (u) { c.y = 2 * (1 - u * u); }).then(function () { TB.on('card'); }); };
+  TB.bet = function (on, s) { var c = { s: s, y: 2 }; piles[on].push(c); cards = now + 2.4; return job(.45, function (u) { c.y = 2 * (1 - u * u); }).then(function () { TB.on('card'); }); };
   TB.shake = function (e) {
     var x0 = P.cup[0], z0 = P.cup[1]; TB.on('rattle');
     return job(.95, function (u) { var s = Math.sin(u * Math.PI); cup.y = s * .7; cup.x = Math.sin(u * 32) * .12 * s; cup.r = Math.sin(u * 32 + 1) * .22 * s; }).then(function () {
@@ -136,7 +146,7 @@
       return job(1.05, function (u) { var tp = Math.sin(clamp(u * 1.15) * Math.PI), f = clamp((u - .12) / .88), g = clamp((f - .2) / .66); cup.r = 1.15 * tp; cup.y = .25 * tp; cup.x = 0; if (!die) return; die.x = lerp(x0 + .4, to[0], Math.pow(f, .8)); die.z = lerp(z0, to[1], Math.pow(f, .8)); die.y = f < .2 ? .9 + 1.2 * f - 28.5 * f * f : .5 * Math.abs(Math.sin(g * Math.PI * 2.5)) * Math.pow(1 - g, 1.3); die.s = .95 + .10 * f; die.spin = f < .86 ? Math.pow(f, .7) * 16 : -1; die.r = f < .86 ? 0 : -.35 * (1 - (f - .86) / .14); });
     });
   };
-  TB.keep = function () { if (!die) return Promise.resolve(); var a = [die.x, die.z], b = P.out[Math.min(5, out.length)], o = { d: die.d, n: die.n, light: die.light }; return job(.35, function (u) { if (!die) return; die.x = lerp(a[0], b[0], ease(u)); die.z = lerp(a[1], b[1], ease(u)); die.y = Math.sin(u * Math.PI) * .4; die.s = lerp(1.05, .92, u); }).then(function () { out.push(o); die = null; }); };
+  TB.keep = function () { if (!die) return Promise.resolve(); var a = [die.x, die.z], b = P.out[Math.min(5, out.length)], o = { d: die.d, n: die.n, light: die.light }; return job(.35, function (u) { if (!die) return; die.x = lerp(a[0], b[0], ease(u)); die.z = lerp(a[1], b[1], ease(u)); die.y = Math.sin(u * Math.PI) * .4; die.s = lerp(1.05, .74, u); }).then(function () { out.push(o); die = null; }); };
   /* one unit runs: hop by hop over the heads of others; syrup = a slide, crumbs = stuck, then back underneath */
   TB.move = function (e) {
     var unit = [e.who].concat(e.carries), L = st[e.from] || [], i = L.indexOf(e.who), g = L.splice(i), y0 = i * LAY, dir = e.to > e.from ? 1 : -1, steps = [], under = e.why === 'crumbs', s = e.from; if (g.length !== unit.length) TB.err = 'unit';

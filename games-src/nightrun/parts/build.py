@@ -83,6 +83,7 @@ PARTS_EXTRA.append('pureboss.js')
 PARTS_EXTRA.append('library.js')
 PARTS_EXTRA.append('world-new.js')
 out=out[:out.rindex(rd('c.js'))]+''.join(rd(p)+"\n" for p in PARTS_EXTRA)+rd('c.js')
+for _k,_f in(('@@DASHPIC@@','dash'),('@@EMPPIC@@','emp')):out=out.replace(_k,'data:image/webp;base64,'+__import__('base64').b64encode(open(_ROOT+'games/mainhattan-nightrun/media/ui-'+_f+'-icon.webp','rb').read()).decode())   # film.js: pictures of the new flight's buttons
 OUT=os.environ.get('NR_OUT',_ROOT+'games/mainhattan-nightrun/index.html')   # NR_OUT=<file> builds somewhere else (tests); default is the deploy path
 import hashlib,datetime
 _h=hashlib.sha1(out.encode('utf8')).hexdigest()[:10]   # the stamp is filled in AFTER hashing, so it is the same hash that names the service worker caches
