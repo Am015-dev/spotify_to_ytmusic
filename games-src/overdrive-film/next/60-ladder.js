@@ -17,7 +17,7 @@ if (LAD.step > 0) {
 #if defined( STANDARD ) && defined( USE_FOG ) && defined( OPAQUE ) && ! defined( FILM_GLASS )
 if(uLad.x>1.5){
 #ifdef FILM_ROAD
-  vec2 w=(cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz).xz; float dry=1.-fmPud; vec2 c=floor(w/vec2(3.84,5.12)); float h=fmH(c+7.),b,e; if(uFilm.x<1.5){ b=fmFbm(w*.31+17.); e=fmFbm(w*.17+41.); }else{ b=fmN(w*.26+17.)*.74+.13; e=1.-b; }
+  vec2 w=(cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz).xz; float dry=1.-fmPud; vec2 c=floor(w/vec2(3.84,5.12)); float h=fmH(c+7.),b,e; if(FMX<1.5){ b=fmFbm(w*.31+17.); e=fmFbm(w*.17+41.); }else{ b=fmN(w*.26+17.)*.74+.13; e=1.-b; }
   float slab=h>.84?1.5:h<.15?.62:1.,oil=smoothstep(.57,.63,b),dust=smoothstep(.50,.66,e);
   diffuseColor.rgb*=mix(1.,slab,dry); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.27,.225,.165),dust*.42*dry); diffuseColor.rgb*=1.-dry*oil*.52;
   roughnessFactor=mix(roughnessFactor,mix(mix(roughnessFactor,.78,dust*.8),.20,oil*.8),dry);
@@ -25,8 +25,8 @@ if(uLad.x>1.5){
   #ifdef LADDER
   if(vLad.z<.5)
   #endif
-  { vec3 dx=dFdx(vFilm),dy=dFdy(vFilm),a=abs(cross(dx,dy)),up=(vec4(normal,0.)*viewMatrix).xyz; vec2 u=a.y>a.x&&a.y>a.z?vFilm.xz:a.x>a.z?vFilm.zy:vFilm.xy; float px=max(length(dFdx(u)),length(dFdy(u))),f=uFilm.x<1.5?smoothstep(.9,.2,px):smoothstep(.4,.15,px),wall=step(abs(up.y),.4); if(f>.01){
-    bool fine=uFilm.x<1.5; float big=fine?fmN(u*.31+3.)*.62+fmN(u*1.05+9.)*.38:fmN(u*.42+3.)*.85+.08,run=wall<.5?.5:fine?fmN(vec2(u.x*2.1,u.y*.13)+5.)*.6+fmN(vec2(u.x*5.3,u.y*.42))*.4:fmN(vec2(u.x*2.6,u.y*.16)+5.)*.85+.08,pale=smoothstep(.57,.61,big)*mix(.3,1.,wall),dirt=smoothstep(.55,.63,mix(1.-big,run,wall*.7))*mix(.6,1.,wall),l=dot(diffuseColor.rgb,vec3(.3,.59,.11)),br=fmH(floor(u/vec2(1.92,.96))+3.);
+  { vec3 dx=dFdx(vFilm),dy=dFdy(vFilm),a=abs(cross(dx,dy)),up=(vec4(normal,0.)*viewMatrix).xyz; vec2 u=a.y>a.x&&a.y>a.z?vFilm.xz:a.x>a.z?vFilm.zy:vFilm.xy; float px=max(length(dFdx(u)),length(dFdy(u))),f=FMX<1.5?smoothstep(.9,.2,px):smoothstep(.4,.15,px),wall=step(abs(up.y),.4); if(f>.01){
+    bool fine=FMX<1.5; float big=fine?fmN(u*.31+3.)*.62+fmN(u*1.05+9.)*.38:fmN(u*.42+3.)*.85+.08,run=wall<.5?.5:fine?fmN(vec2(u.x*2.1,u.y*.13)+5.)*.6+fmN(vec2(u.x*5.3,u.y*.42))*.4:fmN(vec2(u.x*2.6,u.y*.16)+5.)*.85+.08,pale=smoothstep(.57,.61,big)*mix(.3,1.,wall),dirt=smoothstep(.55,.63,mix(1.-big,run,wall*.7))*mix(.6,1.,wall),l=dot(diffuseColor.rgb,vec3(.3,.59,.11)),br=fmH(floor(u/vec2(1.92,.96))+3.);
     #ifdef LAD_CAR
     pale*=.25; dirt*=.6;   // the own car stays the cleanest and warmest thing
     #endif
@@ -50,7 +50,7 @@ if(uLad.x>4.5){
 #endif
 }
 #endif`;
-  C.normal_fragment_maps = C.normal_fragment_maps.replace('big=fmFbm(w*.045+3.)', 'big=uFilm.x<1.5?fmFbm(w*.045+3.):fmN(w*.045+3.)*.62+fmN(w*.13+7.)*.38').replace('(fmN(w*.9)-.5)*.10', '(uFilm.x<1.5?(fmN(w*.9)-.5)*.10:0.)').replace('fmN(w*1.7+11.)*.6', '(uFilm.x<1.5?fmN(w*1.7+11.):fmH(floor(w)))*.6');   // BASE's puddles in two sizes instead of four at quality 2 and 3: pays for the wear
+  C.normal_fragment_maps = C.normal_fragment_maps.replace('big=fmFbm(w*.045+3.)', 'big=FMX<1.5?fmFbm(w*.045+3.):fmN(w*.045+3.)*.62+fmN(w*.13+7.)*.38').replace('(fmN(w*.9)-.5)*.10', '(FMX<1.5?(fmN(w*.9)-.5)*.10:0.)').replace('fmN(w*1.7+11.)*.6', '(FMX<1.5?fmN(w*1.7+11.):fmH(floor(w)))*.6');   // BASE's puddles in two sizes instead of four at quality 2 and 3: pays for the wear
   C.lights_fragment_maps += `
 #if defined( RE_IndirectSpecular ) && defined( STANDARD ) && defined( USE_FOG ) && defined( OPAQUE )
   radiance*=ladEnv;
@@ -260,8 +260,9 @@ void main(){ vec2 u=(floor(vUv/px-.5)+1.)*px; vec3 h=(texture2D(tH,u-px).rgb+tex
   float a=mix(.10,1.,h.r); vec3 c=vec3(.004,.004,.012)*(1.-h.r); if(uStep>3.5){ float b=min(.7,h.b*1.9)*.55*uK; a*=1.-b; c+=uC*(b*.62+h.g*.5*uK); } gl_FragColor=vec4(c,a); }`, ['tH', 'px', 'uC', 'uStep', 'uK']),
   setSize(w, h) { this.rt.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1)); this.px.set(1 / Math.max(1, w >> 1), 1 / Math.max(1, h >> 1)); },
   go(R, m, to, u) { for (const k in u) m.uniforms[k].value = u[k]; this.me.material = m; R.setRenderTarget(to); R.render(this.sc, this.cam); },
+  fit() { const q = FILM.q > 1 ? 5 : FILM.q > 0 ? 8 : 12, d = this.half.defines; if (d.TAPS !== q) { d.TAPS = q; d.RAYS = q; d.DUST = q > 5 ? 4 : 3; d.BEAM = q > 5 ? 'N(b*.15+uT*.02)*.75+N(b*.5-uT*.03)*.25' : 'N(b*.15+uT*.02)*.86+.07'; this.half.needsUpdate = true; } },
   render(R, write, read) {
-    const q = FILM.q > 1 ? 5 : FILM.q > 0 ? 8 : 12, d = this.half.defines; if (d.TAPS !== q) { d.TAPS = q; d.RAYS = q; d.DUST = q > 5 ? 4 : 3; d.BEAM = q > 5 ? 'N(b*.15+uT*.02)*.75+N(b*.5-uT*.03)*.25' : 'N(b*.15+uT*.02)*.86+.07'; this.half.needsUpdate = true; }
+    this.fit();
     const e = camera.projectionMatrix.elements, s = this.sun.copy(FILM.light.sun).transformDirection(camera.matrixWorldInverse), L = moonL.color, k = moonL.intensity * .16;
     this.go(R, this.half, this.rt, { tD: read.depthTexture, uInv: camera.projectionMatrixInverse, uCam: camera.matrixWorld, uPrj: new THREE.Vector2(e[0], e[5]), px: this.px, uSunV: s, uSun: FILM.light.sun, uStep: LAD.step, uT: this.t = performance.now() / 1000 % 1000, uGround: RO.on ? RO.y : camera.position.y - 4 });
     const ac = R.autoClear; R.autoClear = false; this.go(R, this.full, read, { tH: this.rt.texture, px: this.px, uC: new THREE.Vector3(L.r * k, L.g * k, L.b * k), uStep: LAD.step, uK: state === 'roam' ? 1 : .45 }); R.autoClear = ac;   // a race: the next corner comes first
@@ -275,6 +276,7 @@ function LAD_finish() {   // depth as a picture: only while the step is on
   for (const t of [composer.renderTarget1, composer.renderTarget2]) { if (t.depthTexture) t.depthTexture.dispose(); t.depthTexture = on ? new THREE.DepthTexture(t.width, t.height, THREE.UnsignedInt248Type, undefined, undefined, undefined, undefined, undefined, undefined, THREE.DepthStencilFormat) : null; t.dispose(); }
 }
 const FILM_split = () => typeof SP_S !== 'undefined' && SP_S.on;
+if (LAD.step >= 3) setTimeout(() => { LAD_POST.fit(); FILM.warm([LAD_POST.half, LAD_POST.full], LAD_POST.rt); }, 0);
 if (LAD.step > 0) { composer.passes.splice(1, 0, LAD_POST); RZ.w = 0; resize(); }
 
 /* dust behind the wheels: 40 soft spots, one draw call */

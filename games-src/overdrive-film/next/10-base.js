@@ -5,7 +5,9 @@
      FILM.light                      { sun: Vector3 to the sun, night: 0..1, wet: 0..1 } of this picture, read only
    How: the changes sit in the shader library's own pieces, so every material of the game gets them, also those that patch themselves.
    Shared numbers are Float32Arrays: the library clones vectors for each material but hands arrays on as they are, so one write reaches all. */
-const FILM_U = new Float32Array([1, .5, 1, 1]);   // quality, wet, sun in the haze, far blur
+const FILM_PH = matchMedia('(pointer:coarse)').matches && !/[?&]fq=[01]/.test(location.search);   // a phone never shows steps 0 and 1: their code is not even built there (start time)
+FILM.x = FILM_PH ? '2.' : 'uFilm.x';   // the step as the shaders read it
+const FILM_U = new Float32Array([FILM_PH ? 2 : 1, .5, 1, 1]);   // quality, wet, sun in the haze, far blur
 for (const k of ['physical', 'basic', 'lambert', 'phong']) THREE.ShaderLib[k].uniforms.uFilm = { value: FILM_U };
 {
   const C = THREE.ShaderChunk;
@@ -22,7 +24,9 @@ vFilm = vFilm * vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz
 #endif`;
   C.fog_pars_fragment += `
 #ifdef STANDARD
-varying vec3 vFilm; uniform vec4 uFilm; vec3 fmLaid=vec3(0.);   // tilt of this brick, slope at its edges along the wall and up; set where the game draws the joints
+varying vec3 vFilm; uniform vec4 uFilm;
+#define FMX ${FILM.x}
+vec3 fmLaid=vec3(0.);   // tilt of this brick, slope at its edges along the wall and up; set where the game draws the joints
 float fmH(vec2 p){p=fract(p*vec2(.1031,.1030)+.013);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7+p.y);}
 float fmN(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(fmH(i),fmH(i+vec2(1,0)),f.x),mix(fmH(i+vec2(0,1)),fmH(i+vec2(1,1)),f.x),f.y);}
 /* moulded plastic seen close: slow waves, hair scratches, a finger mark here and there. u in studs; fades out before it can shimmer */
@@ -65,12 +69,12 @@ vec3 fmMirror(vec3 e){ if(uFilmMir<.5||fmPud<.01)return e; vec3 V=(vec4(-vViewPo
   C.normal_fragment_maps += `
 #if defined( STANDARD ) && defined( FILM_ROAD )
 /* road: worn dark tiles of 4 studs, the game's own lines rubbed off in places, water where the ground is low */
-{ vec3 fmP=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz,fmUp=(vec4(normal,0.)*viewMatrix).xyz; vec2 w=fmP.xz/.32,s=vec2(4.),id=floor(w/s),q=w-id*s-s*.5,d=s*.5-abs(q); float px=max(length(dFdx(w)),length(dFdy(w))),f=smoothstep(.9,.15,px),k=fmH(id),big=uFilm.x<1.5?fmFbm(w*.045+3.):fmTwo(w*.045+3.),mid=uFilm.x<1.5?fmFbm(w*.8):.5;
-  vec3 c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b)),paint=smoothstep(.22,.42,hi)*(uFilm.x<1.5||hi>.22?smoothstep(.80,.45,fmN(w*1.7+11.)*.6+mid*.5):1.);
+{ vec3 fmP=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz,fmUp=(vec4(normal,0.)*viewMatrix).xyz; vec2 w=fmP.xz/.32,s=vec2(4.),id=floor(w/s),q=w-id*s-s*.5,d=s*.5-abs(q); float px=max(length(dFdx(w)),length(dFdy(w))),f=smoothstep(.9,.15,px),k=fmH(id),big=FMX<1.5?fmFbm(w*.045+3.):fmTwo(w*.045+3.),mid=FMX<1.5?fmFbm(w*.8):.5;
+  vec3 c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b)),paint=smoothstep(.22,.42,hi)*(FMX<1.5||hi>.22?smoothstep(.80,.45,fmN(w*1.7+11.)*.6+mid*.5):1.);
   vec3 tar=min(c,vec3(.17))*vec3(1.02,.99,.97)*(.72+.42*k)*(.72+.56*mid)*(.8+.4*big); if(k>.95)tar*=1.35; tar*=1.-smoothstep(.06+px*.6,0.,min(d.x,d.y))*.6*mix(.35,1.,f);
   diffuseColor.rgb=mix(tar,c*(.8+.3*mid),paint); roughnessFactor=mix(.42+.18*mid,.34,paint); metalnessFactor=0.;
-  vec2 b=(vec2(fmH(id+3.),fmH(id+6.))-.5)*.04; float fmW=0.; if(uFilm.x<.5&&px<.5)fmSkin(w,px,b,roughnessFactor,fmW); b+=sign(q)*smoothstep(.14,0.,d)*.5*smoothstep(.16,.05,px);
-  float flat_=smoothstep(.985,.996,fmUp.y),wat=big+(k-.5)*.04+(uFilm.x<1.5?(fmN(w*.9)-.5)*.10:0.),t=mix(.70,.47,uFilm.y)+step(uFilm.y,.01); fmPud=smoothstep(t,t+.025,wat)*flat_; float damp=smoothstep(t-.13,t+.01,wat)*flat_;
+  vec2 b=(vec2(fmH(id+3.),fmH(id+6.))-.5)*.04; float fmW=0.; if(FMX<.5&&px<.5)fmSkin(w,px,b,roughnessFactor,fmW); b+=sign(q)*smoothstep(.14,0.,d)*.5*smoothstep(.16,.05,px);
+  float flat_=smoothstep(.985,.996,fmUp.y),wat=big+(k-.5)*.04+(FMX<1.5?(fmN(w*.9)-.5)*.10:0.),t=mix(.70,.47,uFilm.y)+step(uFilm.y,.01); fmPud=smoothstep(t,t+.025,wat)*flat_; float damp=smoothstep(t-.13,t+.01,wat)*flat_;
   diffuseColor.rgb*=(1.-.4*damp)*(1.-.45*fmPud); roughnessFactor=mix(mix(roughnessFactor,.2,damp*.7),.04,fmPud); normal=normalize(mix(normal+(viewMatrix*vec4(b.x,0.,b.y,0.)).xyz,normal,fmPud)); }
 #endif
 #if defined( STANDARD ) && defined( USE_FOG ) && defined( OPAQUE ) && ! defined( FILM_ROAD )
@@ -80,7 +84,7 @@ vec3 fmMirror(vec3 e){ if(uFilmMir<.5||fmPud<.01)return e; vec3 V=(vec4(-vViewPo
     roughnessFactor=min(roughnessFactor,fmUp.y>.9?.62:.40);
   #endif
   if(fmLaid!=vec3(0.)){ vec3 fmS=normalize(cross(vec3(0.,1.,0.),fmUp)+vec3(1e-5,0.,0.)); normal=normalize(normal+(viewMatrix*vec4(fmS*(fmLaid.x*.09+fmLaid.y)+vec3(0.,fmLaid.z,0.),0.)).xyz); roughnessFactor=min(roughnessFactor,.30); }
-  if(uFilm.x<1.5&&fmPx<.5){ vec2 fmB=vec2(0.); float fmW=0.; fmSkin(fmu,fmPx,fmB,roughnessFactor,fmW); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.8+.13,min(fmW,1.)*.30);
+  if(FMX<1.5&&fmPx<.5){ vec2 fmB=vec2(0.); float fmW=0.; fmSkin(fmu,fmPx,fmB,roughnessFactor,fmW); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.8+.13,min(fmW,1.)*.30);
     vec2 fmX=dFdx(fmu),fmY=dFdy(fmu); vec3 fmPX=dFdx(-vViewPosition),fmPY=dFdy(-vViewPosition); float fmDet=fmX.x*fmY.y-fmX.y*fmY.x; vec3 fmT=(fmPX*fmY.y-fmPY*fmX.y)*sign(fmDet),fmBt=(fmPY*fmX.x-fmPX*fmY.x)*sign(fmDet);
     if(dot(fmT,fmT)>1e-20&&dot(fmBt,fmBt)>1e-20)normal=normalize(normal+normalize(fmT)*fmB.x+normalize(fmBt)*fmB.y); }
 }
@@ -128,12 +132,12 @@ function FILM_apply() {
   U.uTop.value.copy(L.top); U.uMid.value.copy(L.mid); U.uHor.value.copy(L.fog); U.uGround.value.copy(L.fog).multiplyScalar(.8); U.uSun.value.copy(L.glow); U.uCloud.value = grey; U.uBand.value = n * .3; U.uStar.value = n; U.uMoon.value = n;
   scene.fog.color.setRGB(L.fog.x, L.fog.y, L.fog.z, THREE.LinearSRGBColorSpace); scene.fog.density = L.far * (own ? clamp(MOOD.fogD / .0004, 1, 4) : 1); scene.environmentIntensity = L.env; bloom.strength = L.bloom; bloom.radius = .45; FX.uniforms.uExp.value = L.exp;
   FILM.light.sun.copy(moonL.position).sub(moonL.target.position).normalize(); FILM.light.night = n; FILM.light.wet = FILM_U[1] = .5 + .45 * Math.min(1, MOOD.wet || 0); FILM_U[2] = 1 - n * .5;
-  FILM.q = FILM_Q >= 0 ? FILM_Q : FILM_step(); FILM_U[0] = FILM.q;
+  FILM.q = FILM_Q >= 0 ? FILM_Q : Math.max(FILM_PH ? 2 : 0, FILM_step()); FILM_U[0] = FILM.q;
 }
 /* the game's speed control steps shadows, distance and size; 3 is for a machine that is still slower than 22 pictures a second at its lowest step */
 let FILM_slow = 0, FILM_last = 0;
 function FILM_step() { const t = performance.now(), d = t - FILM_last, l = LK_LV.indexOf(LK_lvl()); FILM_last = t; if (l < 3) FILM_slow = 0; else if (d < 1000) FILM_slow = clamp(FILM_slow + (d > 45 ? d : -d / 4), 0, 6000); return l < 3 ? l : FILM_slow > 3000 ? 3 : 2; }
-const FILM_Q = +(new URLSearchParams(location.search).get('fq') ?? -1); FILM.q = 1;
+const FILM_Q = +(new URLSearchParams(location.search).get('fq') ?? -1); FILM.q = FILM_PH ? 2 : 1;
 Object.defineProperty(bloom, 'threshold', { configurable: true, get() { return FILM_L.thr; }, set() {} });
 skyMat.fragmentShader = skyMat.fragmentShader.replace('gl_FragColor=vec4(c,1.)', 'gl_FragColor=vec4(c,0.)'); skyMat.needsUpdate = true;   // the sky is as far as it gets
 
@@ -150,6 +154,8 @@ skyMat.fragmentShader = skyMat.fragmentShader.replace('gl_FragColor=vec4(c,1.)',
 const FILM_VS = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const FILM_quad = { sc: new THREE.Scene(), cam: new THREE.Camera(), me: new THREE.Mesh(new THREE.PlaneGeometry(2, 2)) }; FILM_quad.me.frustumCulled = false; FILM_quad.sc.add(FILM_quad.me);
 const FILM_pass = (fs, u) => new THREE.ShaderMaterial({ vertexShader: FILM_VS, fragmentShader: fs, uniforms: Object.fromEntries(u.map(k => [k, { value: null }])), depthTest: false, depthWrite: false, toneMapped: false });
+/* a full-screen pass is built in the background while the city loads, not in the middle of the first picture, where everything waits for it */
+FILM.warm = (ms, rt) => { const old = renderer.getRenderTarget(), tm = renderer.toneMapping; renderer.setRenderTarget(rt); for (const k of [THREE.ACESFilmicToneMapping, tm]) { renderer.toneMapping = k; for (const m of ms) { FILM_quad.me.material = m; renderer.compile(FILM_quad.sc, FILM_quad.cam); } } renderer.toneMapping = tm; renderer.setRenderTarget(old); };   // city and menu use different colour curves, each needs its own
 const FILM_FAR = {
   enabled: true, needsSwap: true, clear: false, renderToScreen: false, w: 0, h: 0, px: new THREE.Vector2(),
   rt: [2, 4, 4].map(d => { const t = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false }); t.div = d; return t; }),
@@ -172,5 +178,6 @@ FX.uniforms.uExp = { value: .82 };
     col=max(col,0.)*uExp;col=mix(col*vec3(.97,1.,1.05),col,smoothstep(0.,.25,dot(col,vec3(.33))));col=clamp((col*(2.51*col+.03))/(col*(2.43*col+.59)+.14),0.,1.);float fl=dot(col,vec3(.3,.59,.11));
     col=pow(max(mix(vec3(fl),col,1.16),0.),vec3(1./2.2));gl_FragColor=vec4(col+(h(vUv*vec2(1733.,997.)+uTime)-.5)*.022*(1.2-fl),1.);`); m.needsUpdate = true;
   if (!m.fragmentShader.includes('float fl=')) throw Error('the game\'s last pass has changed'); }
+setTimeout(() => FILM.warm([FILM_FAR.down, FILM_FAR.blur, FILM_FAR.mix], FILM_FAR.rt[0]), 0);
 composer.passes[composer.passes.indexOf(SCRUB)] = FILM_FAR; GFX_GRADE.enabled = false; composer.passes[composer.passes.length - 1].enabled = false; RZ.w = 0; resize();
 composer.render = (f => function () { FILM_apply(); return f.apply(this, arguments); })(composer.render);

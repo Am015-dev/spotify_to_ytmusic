@@ -1,0 +1,3 @@
+/* test pages: how long did the start take on this device (fault box) */
+if (window.__T) { const s = t => (t / 1000).toFixed(1) + ' s'; const iv = setInterval(() => { if (booted && !window.__T.note.menu) window.__T.note.menu = s(performance.now()); }, 100);
+  roamLoad = (f => async function () { const t = performance.now(); try { return await f.apply(this, arguments); } finally { clearInterval(iv); const D = DREV; window.__T.note.city = `${s(performance.now() - t)}, wait ${D.gateMs}, link ${D.prewMs}, settle ${D.settleMs}, ${renderer.info.programs.length} surfaces${D.hard ? ', limit hit' : ''}`; } })(roamLoad); }
