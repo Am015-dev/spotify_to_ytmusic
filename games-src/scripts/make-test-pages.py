@@ -26,7 +26,7 @@ h = (d / 'index.html').read_text('utf8'); m = re.search(r'<head(\s[^>]*)?>', h);
 live = R / 'games/rumpus-cup'; subprocess.run(['python3', S / 'scripts/build-all.py', 'rumpus-cup', '--no-check'], check=True, stdout=subprocess.DEVNULL)
 d = T / 'rumpus-new'; shutil.rmtree(d, ignore_errors=True); shutil.copytree(live, d); shutil.copy(S / '.staging/rumpus-cup/index.html', d); (d / 'index.html').write_text(head((d / 'index.html').read_text('utf8')), 'utf8')
 subprocess.run(['git', 'checkout', '-q', '--', str(live)], cwd=R, check=True); subprocess.run(['git', 'clean', '-fdq', '--', str(live)], cwd=R, check=True)
-ITEMS = [('nightrun-new/?fps=1', 'Mainhattan Nightrun, new look', 'Play it: new city, new ship, new enemies. Bosses, streets and other ships are still old.'),
+ITEMS = [('nightrun-new/?fps=1', 'Mainhattan Nightrun, new look', 'Play it: new cities, all ships, enemies and ten bosses. Only the street levels are still old.'),
          ('nightrun-new/?fps=1&amp;film=3', 'Nightrun again, new look forced', 'Only if the first link falls back to the classic look: lightest version, stays on.'),
          ('rumpus-new/', 'Rumpus Cup, you turn the cards', 'Play it: planning table, your own hand in the match, new clay. Half finished, tell me if it feels like a game now.'),
          ('overdrive-street/?fps=1', 'Overdrive, one brick street', 'Tap Drift for the crash, Evening for the lamps. No free driving yet.'),
