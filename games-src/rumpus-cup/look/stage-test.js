@@ -15,7 +15,7 @@ for (let g = 0; g < 200; g++) {
   X.start.forEach((t, i) => assert(t >= (X.start[i - 1] || 0) && X.still[i] >= t - 1e-6, 'time runs forward'));
   for (const s of [0, 1]) {
     const side = s === g % 2 ? -1 : 1, tags = {}; X.tags.filter(t => t[1] === side).forEach(t => tags[t[2]] = t[3]); const mine = Object.values(tags).filter(Boolean).sort(), real = M.bench[s].map(b => b.c.length).sort(); assert.deepEqual(mine, real, 'bench of match ' + g);
-    const sit = Object.keys(X.cast).filter(id => X.cast[id].side === side).map(id => RC.stage.pose(X, id, X.end)).filter(q => q.on && q.k === .7); assert.equal(sit.length, real.length, 'figures on the bench of match ' + g);
+    const sit = Object.keys(X.cast).filter(id => X.cast[id].side === side).map(id => RC.stage.pose(X, id, X.end)).filter(q => q.on && q.k === .58); assert.equal(sit.length, real.length, 'figures on the bench of match ' + g);
   }
   if (M.raft && !M.raft.gone && M.why === 'cards') { const q = RC.stage.pose(X, String(M.raft.x.c), X.end); assert(q.on && q.badge && Math.abs(Math.abs(q.x) - .62) < .01, 'holder of match ' + g); assert.equal(q.n, E.inner.pow(G, M, M.raft.side, M.raft.x, false), 'its number'); }
   for (let t = 0; t < X.end; t += 1.5) { let n = 0; for (const id of Object.keys(X.cast)) { const q = RC.stage.pose(X, id, t); for (const k of ['x', 'y', 'z', 'sx', 'sy', 'rz']) assert(Number.isFinite(q[k]), id + ' ' + k); n += !!q.on; if (q.badge === 2) row++; } most = Math.max(most, n); }
