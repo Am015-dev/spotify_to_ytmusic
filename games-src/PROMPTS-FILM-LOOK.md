@@ -116,3 +116,7 @@ From `3dcity` over Neon Rain Chase to "something cooler", "something cab related
 - Nightrun: "Volumetric fog: lifts the towers off each other, three rows, one paler than the next."
 - Rumpus Cup: "Water caustics: dance on the pond under the raft."
 Order inside a job: the LARGEST surface of the phone picture first (road, water, ground), then the hero, then the rest.
+
+# Before and after every look job (28 Dec, from two complete prompt guides: skill `wiki/13-step-prompts.md`)
+> FIRST: Play, controls, camera, rules and saves stay exactly as they are. Change only what I name. After each change take a picture at 402x670, look at it, repair what looks wrong, then report.
+> LAST: List the milliseconds of every effect, dearest first. Bring the dearest down (half size, fewer steps, fewer lights, worked out once and kept) with no change one can see. Then tell me what still looks computer made, and repair that first.
