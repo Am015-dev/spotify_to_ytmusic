@@ -53,7 +53,7 @@ const PURP=[.62,.03,.85,.4,0,1],TEAL=[.03,.75,.80,.35,0,1],SUIT=[.026,.034,.056,
 B.guard=lib=>{const o=Object.assign({},lib.T.guard,{sw:.285,hw:.125,ua:.30,fa:.30}),R=lib.rigOf(o),K=kit(lib),Y=[0,1,0],X=[1,0,0],Zz=[0,0,1],P=(f,r,m,b,q={})=>K.plate(f,r,m,b,Object.assign({edge:m===BLUE||m===BLU2?EDGE:undefined},q));
  // trunk
  const T=K.loft([0,0,0],Y,X,Zz,[[.80,0,0,.09,.09,.13,.13,2.4],[.90,.0,0,.155,.15,.20,.20,2.5],[1.02,.01,0,.185,.16,.225,.225,2.6],[1.12,.015,0,.20,.165,.225,.225,2.6],[1.26,.02,0,.215,.175,.26,.26,2.6],[1.40,.01,0,.205,.18,.275,.275,2.5],[1.50,-.01,0,.13,.15,.20,.20,2.2],[1.58,-.01,0,.09,.10,.10,.10,2]]);
- K.tube(T,.80,1.58,8,13,SUIT,chain(CH,HIP,1.06,.05));
+ K.tube(T,.80,1.58,8,12,SUIT,chain(CH,HIP,1.06,.05));
  K.both(()=>{P(T,[[1.235,8,58],[1.27,3,74],[1.40,3,72],[1.455,10,58]],BLUE,CH,{h:.052,b:.016,nt:1,ng:4});   // breast
   P(T,[[1.075,14,48],[1.10,5,62],[1.19,5,66],[1.222,10,56]],BLU2,CH,{h:.036,b:.011});   // belly
   P(T,[[1.10,72,112],[1.16,72,118],[1.21,78,112]],BLU2,CH,{h:.024});P(T,[[1.12,122,170],[1.30,118,172],[1.44,125,170]],BLU2,CH,{h:.03});
@@ -277,4 +277,6 @@ const K_=window.STREETKEYS=window.STREETKEYS||{};
 const mul=(a,b)=>{const o=[];for(let c=0;c<3;c++)for(let r=0;r<3;r++)o[c*3+r]=a[r]*b[c*3]+a[3+r]*b[c*3+1]+a[6+r]*b[c*3+2];return o;},ap=(m,v)=>[m[0]*v[0]+m[3]*v[1]+m[6]*v[2],m[1]*v[0]+m[4]*v[1]+m[7]*v[2],m[2]*v[0]+m[5]*v[1]+m[8]*v[2]],rZ=a=>[Math.cos(a),Math.sin(a),0,-Math.sin(a),Math.cos(a),0,0,0,1],turn=(d,e)=>rZ(Math.atan2(e[1],e[0])-Math.atan2(d[1],d[0]));
 K_.dog=(M,p)=>{const O=new Float32Array(18*12),put=(b,R,f,t)=>{const q=sub(t,ap(R,f));for(let r=0;r<3;r++)O.set([R[r],R[3+r],R[6+r],q[r]],b*12+r*4);},[h,n,hd,jw]=p.b,R=rZ(n),o=[0,.70+h,0],at=v=>add(o,ap(R,sub(v,[0,.70,0])));put(0,R,[0,.70,0],o);put(1,R,[.10,.72,0],at([.10,.72,0]));put(16,R,[-.48,.74,0],at([-.48,.74,0]));const Rh=rZ(n*.4+hd),nk=at([.42,.80,0]);put(2,Rh,[.42,.80,0],nk);put(3,mul(Rh,rZ(-jw)),[.70,.90,0],add(nk,ap(Rh,sub([.70,.90,0],[.42,.80,0]))));
  M.dog.forEach((l,i)=>{const b=4+i*3,J=at(l.J),f=p.f[i],T=[l.A[0]+f[0],l.A[1]+Math.max(0,f[1]),l.J[2]],a=Math.hypot(...sub(l.K,l.J)),c=Math.hypot(...sub(l.A,l.K));let d=[T[0]-J[0],T[1]-J[1]],L=Math.hypot(...d);const L2=clamp(L,Math.abs(a-c)+.02,(a+c)*.998);d=d.map(v=>v/L);const co=clamp((a*a+L2*L2-c*c)/(2*a*L2),-1,1),g=Math.atan2(d[1],d[0])-Math.acos(co),K=[J[0]+Math.cos(g)*a,J[1]+Math.sin(g)*a,l.K[2]],A=[J[0]+d[0]*L2,J[1]+d[1]*L2,l.A[2]];put(b,turn(sub(l.K,l.J),sub(K,J)),l.J,J);put(b+1,turn(sub(l.A,l.K),sub(A,K)),l.K,K);put(b+2,rZ(f[2]),l.A,A);});return O;};
+// a body takes a tenth of a second or two: they are made one by one while the page is idle, never in the middle of a fight
+if(typeof location!=='undefined'&&/[?&]street=new/.test(location.search)&&window.STREETCAST){const L=['guard','heavy','sninja','shound','bigheavy'],idle=window.requestIdleCallback||(f=>setTimeout(f,120)),next=()=>{const k=L.shift();if(k){STREETCAST.build(k);idle(next);}};setTimeout(()=>idle(next),1500);}
 })();
