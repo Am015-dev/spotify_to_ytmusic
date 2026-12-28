@@ -7,6 +7,7 @@ import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent; SRC = HERE.parents[1]; LIVE = SRC.parent / 'games/mainhattan-overdrive'; OUT = SRC / '.staging/overdrive-next'
 ORIG = HERE.parent / 'vendor/original/index.html'   # the game of 19 Dec: always built from here, the live page already contains next/*.js since 28 Dec
 page = ORIG.read_text(encoding='utf8'); BUD = 'bud=lowGfx?3.4e6:2.8e6'; assert page.count(BUD) == 1; page = page.replace(BUD, 'bud=window.__BUD||(lowGfx?3.4e6:2.8e6)');   # points of a picture: 60-frames.js allows more on a strong graphics card
+PH = "if(lowGfx)pr=Math.min(pr,SET.q==='low'?1:2);RZ.n++;"; assert page.count(PH) == 1; page = page.replace(PH, PH.replace('RZ.n++;', 'if(window.__PR)pr=Math.min(devicePixelRatio||1,window.__PR,Math.sqrt(3.4e6/(w*h)));RZ.n++;'))   # phones: 60-frames.js sets the pixel ratio
 start = page.rindex('<script type="module">'); end = page.index('</script>', start)
 files = [f for f in sorted(HERE.glob('*.js')) if not sys.argv[1:] or f.name in sys.argv[1:]]
 code = ''.join(f"\n/* {f.name} */\nif(FILM.on)try{{\n{f.read_text(encoding='utf8')}\n}}catch(e){{console.error('film {f.name}',e)}}\n" for f in files)

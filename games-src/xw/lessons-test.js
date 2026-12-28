@@ -150,7 +150,8 @@ async function run(size, base) {
     ok(!cov.length, size + ' ' + id + ': card keeps off the ship ring and buttons' + (cov.length ? ' (covers ' + cov[0] + ')' : ''));
     // hint 1 = nudge, hint 2 = ring on a visible target
     await p.evaluate(() => GXST.hint()); await p.evaluate(() => GXST.hint()); await tick(p, 1000);
-    s = await st(); ok(s.hint >= 2 && !!s.target, size + ' ' + id + ': Show-me hint draws a ring on a target' + (s.target ? '' : ' (no target)'));
+    s = await st(); for (let i = 0; i < 40 && !s.target; i++) { await tick(p, 2500); s = await st(); }   // the opened hint moves the board: wait for its next repaint
+    ok(s.hint >= 2 && !!s.target, size + ' ' + id + ': Show-me hint draws a ring on a target' + (s.target ? '' : ' (no target)'));
     for (let i = 0; i < 8 && s.overlap; i++) { await tick(p, 300); s = await st(); }   // the card moves off the target once the board settles: wait on the state
     ok(!s.overlap, size + ' ' + id + ': card does not cover the hinted target');
     await p.evaluate(() => { GXST.retry && GXST.retry(); }); await tick(p, 1500);
