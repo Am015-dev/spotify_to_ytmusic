@@ -53,12 +53,14 @@ GAMES = {
     "via-tessera":      ("via-tessera",          "python3 build.py", "via-tessera.html"),
     "hoardbreakers":    ("hoardbreakers",        "python3 build.py", "hoardbreakers.html"),   # new (22 Dec): not on the shelf, not deployed
     "ochre-horizon":    ("ochre-horizon/game",   "python3 build.py", "ochre-horizon.html"),
+    "clockwork-cadets": ("clockwork-cadets",     "python3 build.py", "clockwork-cadets.html"),   # new (28 Dec): not on the shelf, not deployed
 }
 
 # slug -> (dir relative to games-src with the game's own sweeps, [scripts]). Full run = the script's own default size (the gate); QUICK=1 makes it 4 games.
 SWEEPS = {
     "eternal-decks":    ("eternal-decks",       ["rules-test.js"]),
     "hoardbreakers":    ("hoardbreakers",       ["rules-test.js", "first-test.js"]),
+    "clockwork-cadets": ("clockwork-cadets",    ["rules-test.js", "words-test.js"]),
     "gloamwar":         ("gloamwar",            ["rules-test.js", "cards-test.js", "challenge-test.js"]),
     "onyx-atelier":     ("onyx-atelier",        ["rules-test.js", "story-test.js"]),
     "wickdeep":         ("wickdeep",            ["rules-test.js"]),
