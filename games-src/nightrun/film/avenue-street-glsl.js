@@ -13,7 +13,7 @@ vec3 hash32(vec2 p,uint s){return hash33(ivec3(ivec2(floor(p)),int(s)));}
 `;
 // light and air for everything. LM: 0 light on the house fronts, 1 light on the ground; LP the lamps nearest to the fight; FP the flashes
 const AIR=LIB+`
-uniform vec3 eye,KD,KC,AM,TINT,FARC;uniform vec4 SHOT;uniform float T,st;uniform sampler2D NZ;uniform sampler2DArray LM;uniform sampler2DShadow SH;uniform mat4 SV;uniform vec4 LP[NL],FP[NF],LX;uniform vec3 LC[NL],FC[NF];
+uniform vec3 eye,KD,KC,AM,TINT,FARC;uniform vec4 SHOT;uniform vec3 POOL;uniform float T,st;uniform sampler2D NZ;uniform sampler2DArray LM;uniform sampler2DShadow SH;uniform mat4 SV;uniform vec4 LP[NL],FP[NF],LX;uniform vec3 LC[NL],FC[NF];
 bool on(float k){return st>k-.5;}
 vec4 nz(vec2 p){return texture(NZ,p);}
 float fb(vec2 p){return nz(p).x*.55+nz(p*3.1+.37).y*.3+nz(p*9.7+.11).z*.15;}
@@ -28,7 +28,7 @@ float ggx(float nh,float r){float a=r*r;a*=a;float d=nh*nh*(a-1.)+1.;return a/(3
 float gS=1.;   // how much of the hard light arrives here (the ground dims all its light with it, so a shadow is seen between lamps too)
 // diffuse light D and shine S
 void lights(vec3 P,vec3 N,vec3 V,float ro,float wrap,float dyn,out vec3 D,out vec3 S){ro=on(4.)?clamp(ro,.07,1.):.6;D=vec3(0);S=vec3(0);
- float k=dot(N,KD),s=(gS=k>-wrap?shadow(P,N):0.)*mix(1.,.13,smoothstep(-2.,-9.,P.z));float pl=.5+.5*sin(P.x*.7306+P.z*.12);s*=.10+1.0*smoothstep(.15,.9,pl);D+=KC*max((k+wrap)/(1.+wrap),0.)*s;if(SHOT.x>.5&&dyn>.9)D+=KC*max(s,.25)*smoothstep(-.30,.25,k)*pow(1.-max(dot(N,V),0.),2.2)*SHOT.z;S+=KC*ggx(max(dot(N,normalize(KD+V)),0.),max(ro,.22))*max(k,0.)*s*.8;
+ float k=dot(N,KD),s=(gS=k>-wrap?shadow(P,N):0.)*mix(1.,.13,smoothstep(-2.,-9.,P.z));float pl=.5+.5*sin(P.x*.7306+P.z*.12);s*=SHOT.x>.5&&dyn<.9?mix(.22,1.,exp(-dot(P.xz-POOL.xy,P.xz-POOL.xy)*POOL.z)):.10+1.0*smoothstep(.15,.9,pl);D+=KC*max((k+wrap)/(1.+wrap),0.)*s;if(SHOT.x>.5&&dyn>.9)D+=KC*max(s,.25)*smoothstep(-.30,.25,k)*pow(1.-max(dot(N,V),0.),2.2)*SHOT.z;S+=KC*ggx(max(dot(N,normalize(KD+V)),0.),max(ro,.22))*max(k,0.)*s*.8;
  for(int i=0;i<NL;i++){vec3 l=LP[i].xyz-P;float d2=dot(l,l);l/=sqrt(d2);float a=LP[i].w/(d2+.6),n=dot(N,l);D+=LC[i]*a*max((n+wrap)/(1.+wrap),0.)*dyn;S+=LC[i]*a*ggx(max(dot(N,normalize(l+V)),0.),max(ro,.16))*max(n,0.);}
  for(int i=0;i<NF;i++){if(FP[i].w<=0.)continue;vec3 l=FP[i].xyz-P;float d2=dot(l,l);l/=sqrt(d2);float a=FP[i].w/(d2+.35),n=dot(N,l);D+=FC[i]*a*max((n+.25)/1.25,0.);S+=FC[i]*a*ggx(max(dot(N,normalize(l+V)),0.),max(ro,.2))*max(n,0.);}}
 // what a shiny thing sees round itself: dark road, a band of lit shops, haze above
@@ -150,18 +150,17 @@ const RAINF=HEAD+`in vec3 c;in vec2 q;out vec4 o;void main(){o=vec4(c*(1.-q.y*q.
 const AOF=HEAD+`in vec2 v;out vec4 o;uniform sampler2D D;uniform vec2 nf,t;uniform vec2 R;float z(vec2 u){float d=texture(D,u).r*2.-1.;return 2.*nf.x*nf.y/(nf.y+nf.x-d*(nf.y-nf.x));}
 void main(){vec2 u=v*.5+.5;float c=z(u);if(c>60.){o=vec4(1);return;}vec3 P=vec3(v*t*c,c);vec2 px=1./R;float r1=z(u+vec2(px.x,0)),r2=z(u-vec2(px.x,0)),u1=z(u+vec2(0,px.y)),u2=z(u-vec2(0,px.y));vec3 dx=abs(r1-c)<abs(r2-c)?vec3((v+vec2(2.*px.x,0))*t*r1,r1)-P:P-vec3((v-vec2(2.*px.x,0))*t*r2,r2),dy=abs(u1-c)<abs(u2-c)?vec3((v+vec2(0,2.*px.y))*t*u1,u1)-P:P-vec3((v-vec2(0,2.*px.y))*t*u2,u2);vec3 N=normalize(cross(dy,dx));if(N.z>0.)N=-N;
  float a=6.283*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584)))),s=0.,W=.34;for(int i=0;i<10;i++){float r=(float(i)+.6)/10.,b=a+float(i)*2.4;vec2 w=u+vec2(cos(b),sin(b))*r*W/(t*c)*.5;float d=z(w);vec3 Q=vec3((w*2.-1.)*t*d,d)-P;float l=length(Q);s+=max(dot(Q/max(l,1e-4),N)-.12,0.)*smoothstep(W*1.6,W*.4,l);}o=vec4(vec3(clamp(1.-s*.24,.25,1.)),1);}`;
-// the lens (?shot=1), half size: what is off the distance of hero and nearest foe goes soft, what the camera runs past is smeared by its true way (PV = the camera of the picture before). People (alpha 1) are neither blurred nor smeared into it
-const LENSF=HEAD+`in vec2 v;out vec4 o;uniform sampler2D S,D;uniform mat4 PV;uniform vec3 eye,rx,uy,fw;uniform vec2 nf,R,foc;uniform float str,ap;
-float z(vec2 u){float d=texture(D,u).r*2.-1.;return 2.*nf.x*nf.y/(nf.y+nf.x-d*(nf.y-nf.x));}
-float coc(float d){return clamp((max(d-foc.y,0.)+max(foc.x-d,0.)*1.4)/d*ap,0.,1.);}
-void main(){vec2 u=v*.5+.5;float d=z(u);vec3 P=eye+(fw+rx*v.x+uy*v.y)*d;vec4 q=PV*vec4(P,1);vec2 m=q.w>.1?(v-q.xy/q.w)*.5*str:vec2(0);m*=min(1.,.06/max(length(m),1e-5));
- float c=coc(d)*.011;vec2 as=vec2(R.y/R.x,1.);float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));vec3 s=vec3(0);float w=1e-4;
- vec2 Rs=vec2(textureSize(S,0));for(int i=0;i<18;i++){float t=(float(i)+j)/18.,g=float(i)*2.4+j*6.28;vec2 p=u+m*(t-.5)+vec2(cos(g),sin(g))*sqrt(t)*c*as;p=floor(p*Rs+.5)/Rs;vec4 k=texture(S,p);float e=z(p),b=smoothstep(.06,.0,k.a)*(e<d-.6?coc(e):1.);s+=min(k.rgb,vec3(14.))*b;w+=b;}
- o=vec4(s/w,smoothstep(.4,1.6,max(length(m*R),c*R.y))*smoothstep(.3,2.,w));}`;
-const FINF=HEAD+LIB+`in vec2 v;out vec4 o;uniform sampler2D S,BL,AO,LN;uniform vec4 SHOT;uniform vec3 GA,GB;uniform vec2 R,Ra;uniform float T,expo,st,grey;
+// the lens (?shot=1), first half: the picture without its people (they weigh nothing), half size with all its smaller copies. FINF reads the copy that fits: smooth at any width, no dots
+const LENSF=HEAD+`in vec2 v;out vec4 o;uniform sampler2D S;void main(){vec4 k=texture(S,v*.5+.5);float w=smoothstep(.06,.0,k.a);o=vec4(min(k.rgb,vec3(14.))*w,w);}`;
+const FINF=HEAD+LIB+`in vec2 v;out vec4 o;uniform sampler2D S,BL,AO,LN;uniform vec4 SHOT;uniform vec3 GA,GB,eye,rx,uy,fw;uniform sampler2D DP;uniform mat4 PV;uniform vec2 nf,foc,R,Ra;uniform float str;
+// second half: off the distance of hero and nearest foe it goes soft, what the camera runs past is smeared by its true way (PV = the camera of the picture before)
+vec4 lens(vec2 u,vec2 v){float e=texture(DP,u).r*2.-1.,d=2.*nf.x*nf.y/(nf.y+nf.x-e*(nf.y-nf.x));vec4 q=PV*vec4(eye+(fw+rx*v.x+uy*v.y)*d,1);vec2 m=q.w>.1?(v-q.xy/q.w)*.5*str:vec2(0);m*=min(1.,.035/max(length(m),1e-5));
+ float c=clamp((max(d-foc.y,0.)+max(foc.x-d,0.)*1.4)/d,0.,1.)*.0042*R.y,l=log2(max(c,length(m*R)*.12)+1.);vec2 h=.75*exp2(l)/vec2(textureSize(LN,0));vec4 s=vec4(0);
+ for(int i=0;i<6;i++){vec2 p=u+m*((float(i)+.5)/6.-.5);float a=float(i)*1.047;vec2 w=vec2(cos(a),sin(a))*h;s+=textureLod(LN,p+w,l)+textureLod(LN,p-w*.5,l);}
+ return vec4(s.rgb/max(s.a,1e-3),smoothstep(.5,2.,max(c,length(m*R)))*smoothstep(.3,2.,s.a));}uniform float T,expo,st,grey;
 vec3 aces(vec3 c){c=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*c;c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.432951)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*c,0.,1.);}
 float lu(vec2 u){vec3 c=texture(S,u).rgb*expo;c=c/(1.+c);return dot(c,vec3(.3,.6,.1));}
-void main(){vec2 u=v*.5+.5;vec3 c=texture(S,u).rgb;{vec2 p=1./R;float a=lu(u+p*vec2(-1,-1)),b=lu(u+p*vec2(1,-1)),d=lu(u+p*vec2(-1,1)),e=lu(u+p),m=lu(u),hi=max(m,max(max(a,b),max(d,e))),lo=min(m,min(min(a,b),min(d,e)));if(hi-lo>max(.03,hi*.12)){vec2 g=vec2(d+e-a-b,a+d-b-e);g/=min(abs(g.x),abs(g.y))+max((a+b+d+e)*.03,.008);g=clamp(g,-6.,6.)*p;vec3 A=texture(S,u-g/6.).rgb,B=texture(S,u+g/6.).rgb;A/=1.+max(A.r,max(A.g,A.b));B/=1.+max(B.r,max(B.g,B.b));vec3 q=(A+B)*.5;c=q/max(1.-max(q.r,max(q.g,q.b)),.02);}}float soft=0.;if(SHOT.x>.5){vec2 h=1./vec2(textureSize(LN,0));vec4 k=(texture(LN,u+h)+texture(LN,u-h)+texture(LN,u+vec2(h.x,-h.y))+texture(LN,u+vec2(-h.x,h.y)))*.25;soft=k.a*(1.-clamp(texture(S,u).a,0.,1.));c=mix(c,k.rgb,soft);}
+void main(){vec2 u=v*.5+.5;vec3 c=texture(S,u).rgb;{vec2 p=1./R;float a=lu(u+p*vec2(-1,-1)),b=lu(u+p*vec2(1,-1)),d=lu(u+p*vec2(-1,1)),e=lu(u+p),m=lu(u),hi=max(m,max(max(a,b),max(d,e))),lo=min(m,min(min(a,b),min(d,e)));if(hi-lo>max(.03,hi*.12)){vec2 g=vec2(d+e-a-b,a+d-b-e);g/=min(abs(g.x),abs(g.y))+max((a+b+d+e)*.03,.008);g=clamp(g,-6.,6.)*p;vec3 A=texture(S,u-g/6.).rgb,B=texture(S,u+g/6.).rgb;A/=1.+max(A.r,max(A.g,A.b));B/=1.+max(B.r,max(B.g,B.b));vec3 q=(A+B)*.5;c=q/max(1.-max(q.r,max(q.g,q.b)),.02);}}float soft=0.;if(SHOT.x>.5){vec4 k=lens(u,v);soft=k.a*(1.-clamp(texture(S,u).a,0.,1.));c=mix(c,k.rgb,soft);}
  if(st>4.5){float a=0.;for(int i=0;i<4;i++)a+=texture(AO,u+(vec2(i&1,i>>1)*2.-1.)/Ra).r;a*=.25;a=mix(pow(a,2.1),1.,soft);float l=max(c.r,max(c.g,c.b));c*=mix(a,1.,smoothstep(.5,1.6,l));}
  if(st>11.5)c=c*.94+texture(BL,u).rgb*.15;c*=expo;float r2=dot(v*vec2(.55,.5),v*vec2(.55,.5));c*=1.-.42*r2*r2*3.;c*=mix(1.,.42,smoothstep(.70,1.,u.y));if(st>.5)c=aces(c);else c=clamp(c,0.,1.);
  // two colours for the whole picture, GA cold and GB warm; strong red stays: red is danger
