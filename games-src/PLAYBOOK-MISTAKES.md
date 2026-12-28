@@ -64,6 +64,8 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M33 | New 3D went live without a limit on the graphics card: 20 size changes asked for 4.3 GB at once | "on exit freezes machines even powerful ones" | 6.15 before any 3D goes live |
 | M34 | "Both workers have the new order" written before the messages were sent; both were refused | - | WrapUp and answer only after the last action has succeeded |
 | M35 | Reports, playbooks and tables while he waited for something to play | "NO deliverables or anything to test ???" | 6.14: a link comes before a text |
+| M36 | Tested like a human: waits of 3 to 25 seconds, clicking through menus in real time, "by real taps" in every order of 28 Dec, although turbo.js and the rule of 24 Nov were there | "did not i tell you use the code based approach !!! what is the point playing like a human ???" | games are driven by code at machine speed: `scripts/quick-shots.js` (steps, taps sent by code that also find covered buttons, pictures only at the shots). A sleep in a test is a fault |
+| M37 | The twelve passes were written down at 18:23 and then left out of the orders for Clockwork Cadets, Redline, Nebula, Overdrive and the four tables | "al your work have not follow the make it realistic playbook" | every 3D order carries the table of page 17; JUDGE.md asks for all twelve; no sheet per pass, no round |
 
 ## BEFORE I ANSWER (22 Dec; for the coordinator and every worker report)
 One cause behind all false answers: an old note was repeated as if it had just been checked. So:

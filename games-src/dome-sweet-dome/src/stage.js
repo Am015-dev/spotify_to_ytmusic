@@ -6,12 +6,12 @@ var DSDStage = (function (DS) { 'use strict';
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, mix = function (a, b, u) { return a + (b - a) * u; }, soft = function (u) { return u * u * (3 - 2 * u); }, out = function (u) { return 1 - Math.pow(1 - u, 3); }, span = function (t, a, b) { return clamp((t - a) / (b - a), 0, 1); };
   function back(u) { var c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); }
   var TINTS = [K.RED, '#46b3ad', K.SUN, '#5b9be0', '#f2efe6'], RIM = [K.RED, K.TEAL, K.SUN, '#4f8fd0'], FALL = ['dome', 'soup', 'green', 'rocket'];
-  var ROBOT = [1.72, 1.5], ROCK = [0, -1.2], MAXMEN = 40, DRAWN = MAXMEN * 2, STEPS = [2, 1.5, 1, .75, .75];
+  var ROBOT = [1.8, 1.55], ROCK = [0, -1.2], MAXMEN = 40, DRAWN = MAXMEN * 2, STEPS = [2, 1.5, 1, .75, .75];
   /* rows of slots: [scale, [z, height of the tin step, [x...]], ...] from the back */
   var TIERS = [
     { n: 1, s: 1.08, rows: [[-.7, 0, [0]]] },
-    { n: 2, s: 1.08, rows: [[-.8, 0, [-.9, .85]]] },
-    { n: 3, s: 1.05, rows: [[-1.35, 0, [0]], [-.6, 0, [-1.5, 1.45]]] },
+    { n: 2, s: 1.08, rows: [[-1.05, 0, [-.95, .65]]] },
+    { n: 3, s: 1.02, rows: [[-.7, 0, [0]], [-1.35, 0, [-1.45]], [-1.65, 0, [1.3]]] },
     { n: 4, s: .98, rows: [[-1.6, 0, [-.55, 1.45]], [-.3, 0, [-1.55, .55]]] },
     { n: 5, s: .8, rows: [[-1.55, 0, [0, -1.42, 1.42]], [-.1, 0, [-.76, .72]]] },
     { n: 9, s: .62, rows: [[-1.75, 1.0, [-.5, .5, -1.5, 1.5]], [-.55, .26, [0, -1, 1, -1.95, 1.95]]] },
@@ -26,7 +26,7 @@ var DSDStage = (function (DS) { 'use strict';
 
   var api, r, cv, S, M, cam, key, place, sheetQ, kept = null, m = {}, Lay, names = [], W, H, pr = 1, level = 0, calm = false, raf = 0, next = 0, lastT = 0, gaps = [], times = [], dirty = true, stale = true, envTex = null, dead = true;
   var st = { people: 0, total: 0, b: [], rivals: [] }, hold = {}, tier = TIERS[0], steps = null, men = [], lit = [], anims = [], seq = 0, F = {}, shown = { total: 0, rv: [] };
-  var stat = { fps: 0, calls: 0, tris: 0, level: 0 };
+  var stat = { frames: 0, fps: 0, calls: 0, tris: 0, level: 0 };
 
   /* ---- renderer, lights, the room that the tin mirrors (film.js) ---- */
   function env() {
@@ -89,7 +89,7 @@ var DSDStage = (function (DS) { 'use strict';
       var e = .04, nx = h(x - e, z) - h(x + e, z), nz = h(x, z - e) - h(x, z + e), slope = Math.hypot(nx, nz) / (2 * e); id.push(s.v(x, h(x, z), z, nx, 2 * e, nz, (i * 6 / n) % 1, (j * 4 / mm) % 1, 'clean', new T.Color('#b3a7cb').lerp(slope > .25 ? dark : light, clamp(slope > .25 ? slope * .4 : .12 + .14 * Math.sin(x * 4) * Math.sin(z * 5), 0, 1)))); }
     for (j = 0; j < mm; j++) for (i = 0; i < n; i++) { var A = id[j * (n + 1) + i], B = A + 1, C = A + n + 1; s.i.push(A, C, B, B, C, C + 1); }
     for (i = 0; i < 34; i++) { var q = (i * .61803) % 1, w = (i * .75488) % 1, rx = -2.2 + 4.4 * q, rz = -2.1 + 2.6 * w; if (Math.hypot(rx, rz) > 2.45) continue; s.at(rx, h(rx, rz) + .012, rz, 0, q * 6, 0, [1, .68, 1]).ball(.035 + ((i * .5698) % 1) * .06, { segs: 6, rows: 3, cell: 'clean', col: i % 3 ? '#a598bf' : '#8f81ad' }); }
-    [[-1.3, -1.15, .2], [.5, -1.2, .15], [1.55, -.95, .18], [-.3, -.2, .13], [-2.0, -.4, .14]].forEach(function (c) { var y = h(c[0], c[1]), tx = (h(c[0] + .1, c[1]) - h(c[0] - .1, c[1])) / .2, tz = (h(c[0], c[1] + .1) - h(c[0], c[1] - .1)) / .2; s.at(c[0], y + .02, c[1], -Math.atan(tz), 0, Math.atan(tx)).turn([[c[2] * 1.3, -.01], [c[2], .05], [c[2] * .72, .012], [0, .006]], { segs: 14, cell: 'clean', cols: ['#b9aecf', '#e2dbea', '#8a7cac', '#7c6f9f'] }); });
+    [[-1.3, -1.15, .2], [.5, -1.2, .15], [1.55, -.95, .18], [-.3, -.2, .13], [-2.0, -.4, .14]].forEach(function (c) { var y = h(c[0], c[1]), tx = (h(c[0] + .1, c[1]) - h(c[0] - .1, c[1])) / .2, tz = (h(c[0], c[1] + .1) - h(c[0], c[1] - .1)) / .2; s.at(c[0], y + .02, c[1], -Math.atan(tz), 0, Math.atan(tx)).turn([[c[2] * 1.3, -.01], [c[2], .05], [c[2] * .72, .012], [0, .006]], { segs: 14, cell: 'clean', cols: ['#b3a7cb', '#c6bdda', '#978ab6', '#8d80ad'] }); });
     s.at(); steps = s.mesh(); steps.userData = { k: k }; place.g.add(steps); stale = true;
   }
   function ground(x, z) { return set.height(x, z) + (steps ? dune(tier, x, z) : 0); }
@@ -142,7 +142,7 @@ var DSDStage = (function (DS) { 'use strict';
     place = set.build({ tall: Lay.tall, at: at, rivals: [first] }); var dummy = place.rivals[0].parent; S.add(place.g); place.g.remove(dummy); free(dummy);
     place.g.children[0].scale.set(1.5, 1.8, 1); place.g.children[1].scale.set(1.4, 1.4, 1);   // set.js desk and wall: past every edge of every screen
     if (!Lay.tall) clearRight(place.g);
-    var Z = -5.4; place.rv = names.map(function (n, i) { var q = rv[i], v = rival(i), p = at(q.x, q.foot, Z), top = at(q.x, q.foot - q.hi, Z); v.g.scale.setScalar((top.y - p.y) / 2.93); v.g.position.set(p.x, p.y, Z); place.g.add(v.g); return v; });
+    var Z = -5.4; stat.rivals = names.length; place.rv = names.map(function (n, i) { var q = rv[i], v = rival(i), p = at(q.x, q.foot, Z), top = at(q.x, q.foot - q.hi, Z); v.g.scale.setScalar((top.y - p.y) / 2.93); v.g.position.set(p.x, p.y, Z); place.g.add(v.g); return v; });
     m.robot = toys.robot(); m.robot.g.scale.setScalar(.8); M.add(still(m.robot.g));
     var sh = DS.sheet(), h = DS.sheet(); toys.body(sh); toys.hand(h); m.folk = new T.InstancedMesh(sh.geo(), DS.mat(), DRAWN); m.arms = new T.InstancedMesh(h.geo(), DS.mat(), DRAWN * 2); [m.folk, m.arms].forEach(function (x) { x.frustumCulled = false; x.receiveShadow = true; x.setColorAt(0, new T.Color()); M.add(x); });
     m.chute = still(toys.parachute(DS.sheet()).mesh()); m.chute.matrixAutoUpdate = false; M.add(m.chute);
@@ -157,7 +157,7 @@ var DSDStage = (function (DS) { 'use strict';
   function clearRight(g) {   // the player's cards lie at the right: the box of spare people, pencil and bolts of set.js go
     g.children.slice().forEach(function (o) {
       if (!o.isMesh) return; if (o.position.x > 4.5 && o.position.y < -1) { g.remove(o); o.geometry.dispose(); return; }
-      var G = o.geometry; G.computeBoundingBox(); var box = G.boundingBox; if (!(box.min.x < -4 && box.max.x > 5 && box.max.y < 1)) return;
+      var G = o.geometry; if (G.type !== 'BufferGeometry') return; G.computeBoundingBox(); var box = G.boundingBox; if (!(box.min.x < -4 && box.max.x > 5 && box.max.y < 1)) return;
       var p = G.attributes.position, ix = G.index.array, keep = []; for (var i = 0; i < ix.length; i += 3) if (p.getX(ix[i]) < 3.4 && p.getX(ix[i + 1]) < 3.4 && p.getX(ix[i + 2]) < 3.4) keep.push(ix[i], ix[i + 1], ix[i + 2]); G.setIndex(keep);
     });
   }
@@ -218,15 +218,15 @@ var DSDStage = (function (DS) { 'use strict';
     m.night.visible = F.night > .01; m.night.material.opacity = F.night * .82;
     var tot = F.total || [shown.total, 0]; wheel(place.wheels, tot[0], tot[1]);
     place.rv.forEach(function (v, i) { var q = F.rv[i] || [shown.rv[i] || 0, 0]; wheel(v.wheels, q[0], q[1]); });
-    r.info.reset(); r.render(S, cam); stat.calls = r.info.render.calls; stat.tris = r.info.render.triangles; dirty = false;
+    r.info.reset(); r.render(S, cam); stat.frames++; stat.calls = r.info.render.calls; stat.tris = r.info.render.triangles; dirty = false;
   }
 
-  /* ---- the loop: 24 while something moves, 8 at rest, 0 when calm or hidden ---- */
+  /* ---- the loop: 30 while something moves, 8 at rest, 0 when calm or hidden ---- */
   function loop(now) {
     raf = requestAnimationFrame(loop); while (times[0] < now - 1000) times.shift(); stat.fps = times.length; if (!api.on || document.hidden) { lastT = 0; return; }
     var moving = anims.length > 0, rest = calm ? 0 : level > 3 ? 2 : 8;
     if (!moving && !rest && !dirty && !stale) { lastT = 0; return; }
-    var gap = 1000 / (moving ? 24 : rest || 8); if (!dirty && now < next - 4 && next - now < 600) return;
+    var gap = 1000 / (moving ? 30 : rest || 8); if (!dirty && now < next - 4 && next - now < 600) return;
     next = Math.max(next + gap, now + gap - 17); frame(now);
     times.push(now); stat.fps = times.length;
     if (moving && lastT && now - lastT < 1500) { gaps.push(now - lastT); if (gaps.length >= 30) { var avg = gaps.reduce(function (a, b) { return a + b; }) / gaps.length; gaps = []; if (avg > 45 && level < 4) { level++; stat.level = level; if (level < 4) { size(); if (m.dust) m.dust.material.uniforms.k.value = Lay.globe.px * .085 * pr; stale = true; } } } } else if (!moving) gaps = [];
@@ -270,7 +270,7 @@ var DSDStage = (function (DS) { 'use strict';
       if (!h) return run(.1); live(h, 1); shuffle(aside); if (s.total !== undefined) setTotal(s.total);
       var y = h.g.position.y, at = h.slot, near = Object.keys(hold).filter(function (c) { var o = hold[c]; return o !== h && !o.ghost && Math.hypot(o.slot.x - at.x, o.slot.z - at.z) < 2.3 * h.s + .4; }).map(function (c) { return { h: hold[c], y: hold[c].g.position.y }; });
       near.forEach(function (o) { live(o.h, 1); });
-      var LAND = .44, ring = new T.Mesh(new T.RingGeometry(.72, 1, 40).rotateX(-PI / 2), new T.MeshBasicMaterial({ color: '#fffaf0', transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); ring.position.set(at.x, GY + at.h + .09, at.z + .1); ring.renderOrder = 2; M.add(ring);
+      var LAND = .44, ring = new T.Mesh(new T.RingGeometry(.6, 1, 40).rotateX(-PI / 2), new T.MeshBasicMaterial({ color: '#fff0cc', transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); ring.position.set(at.x, GY + at.h + .09, at.z + .1); ring.renderOrder = 2; M.add(ring);
       return run(1.1, function (t) {
         var g = hold[s.c] || h, d = span(t, 0, LAND), flat = t < LAND ? 0 : t < LAND + .08 ? 1 : Math.exp(-(t - LAND - .08) * 9) * Math.cos((t - LAND - .08) * 24), stretch = t < LAND ? .16 * d : 0;
         g.g.position.y = y + 2.4 * (1 - d * d); g.t.scale.set(g.s * (1 + .3 * flat - stretch * .5), g.s * (1 - .36 * flat + stretch), g.s * (1 + .3 * flat - stretch * .5));
@@ -330,12 +330,12 @@ var DSDStage = (function (DS) { 'use strict';
   function boot() {
     r = new T.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true }); r.toneMapping = T.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; r.info.autoReset = false;
     envTex = env(); if (!DS.mat()) DS.material(envTex); else DS.mat().envMap = envTex;
-    size(); dead = false; S = null; anims.length = 0; build(); apply(); api.on = true; next = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+    size(); dead = false; S = null; anims.length = 0; build(); apply(); api.on = true; next = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); if (api.changed) api.changed();
   }
-  function lost(e) { e.preventDefault(); if (dead) return; api.on = false; finishAll(); unkeep(); }
+  function lost(e) { e.preventDefault(); if (dead) return; api.on = false; finishAll(); unkeep(); if (api.changed) api.changed(); }
   function restored() {
     if (dead) { if (cv.dsdWake) { cv.dsdWake = false; try { boot(); } catch (e) { api.on = false; } } return; }
-    envTex.dispose(); envTex = env(); DS.mat().envMap = envTex; DS.mat().needsUpdate = true; kept = null; api.on = true; stale = dirty = true;
+    envTex.dispose(); envTex = env(); DS.mat().envMap = envTex; DS.mat().needsUpdate = true; kept = null; api.on = true; stale = dirty = true; if (api.changed) api.changed();
   }
   api = {
     on: false, speed: 1, stat: stat,
@@ -346,7 +346,7 @@ var DSDStage = (function (DS) { 'use strict';
       if (cv.dsdLose) { var x = cv.dsdLose; cv.dsdLose = null; cv.dsdWake = true; x.restoreContext(); return true; }   // the context we gave back comes again
       try { boot(); return true; } catch (e) { api.on = false; dead = true; if (window.console) console.warn('3D table off: ' + e.message); return false; }
     },
-    resize: function (layout) { Lay = layout; if (dead || !api.on) return; finishAll(); size(); build(); apply(); },
+    resize: function (layout, list) { Lay = layout; if (list) names = list.slice(0, 4); if (dead || !api.on) return; finishAll(); size(); build(); apply(); },
     stop: function () {
       if (dead) return; finishAll(); cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', hidden); api.on = false; dead = true; unkeep(); free(S); if (key.shadow.map) key.shadow.map.dispose(); envTex.dispose(); hold = {}; men = []; S = place = null; steps = null;
       var x = r.getContext().getExtension('WEBGL_lose_context'); r.dispose(); if (x) { cv.dsdLose = x; x.loseContext(); }

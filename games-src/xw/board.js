@@ -187,8 +187,8 @@ BF.placeCoach=function(e){if(!e||e.hidden||!ov||!(typeof v3==='function'&&v3()&&
 // name plates: only the ship that acts and the ship it aims at carry one; any other shows its own for a moment when it is touched (or under the mouse)
 function named(){const N=new Set(),k=ctx(),w=BF.wave,R=UI.hold&&UI.hold.R;if(BF.tagT&&performance.now()<BF.tagT.until)N.add(BF.tagT.id);
   if(w){N.add(w.a);N.add(w.d);if(w.R){N.add(w.R.a);N.add(w.R.d)}}else if(R){N.add(R.a);N.add(R.d)}
-  else if(k==='plan'){const s=ship(BF.sel)||(BF.fingT&&BF.fingT.dataset.bfship?ship(BF.fingT.dataset.bfship):null);if(s){N.add(s.id);const m=BF.sel&&UI.draft[s.id]!=null&&dialOf(s)[UI.draft[s.id]],a=m&&!offMat(s,m)?inArcOf(s,finalPose(s,B(s),m)):[];if(a.length)N.add(a[0].e.id)}}
-  else if(G.atk){N.add(G.atk.a);N.add(G.atk.d)}else{N.add(G.cur);if(k==='target')for(const x of weaponsFor(ship(G.cur)))for(const t of x.targets)N.add(t.id);if(BF.sub&&BF.sub.targets)BF.sub.targets.forEach(i=>N.add(i))}return N}
+  else if(k==='plan'){const s=ship(BF.sel)||(BF.fingT&&BF.fingT.dataset.bfship?ship(BF.fingT.dataset.bfship):null);if(s){N.add(s.id);const m=BF.sel&&UI.draft[s.id]!=null&&dialOf(s)[UI.draft[s.id]],a=m&&!offMat(s,m)?inArcOf(s,finalPose(s,B(s),m)):[];if(a.length)N.add(a[0].e.id);if(m&&window.XWF&&XWF.on)N.delete(s.id)/* the way it flies is not covered by its own name */}}
+  else if(G.atk){N.add(G.atk.a);N.add(G.atk.d)}else{if(!(k==='target'&&window.XWF&&XWF.on))N.add(G.cur);if(k==='target')for(const x of weaponsFor(ship(G.cur)))for(const t of x.targets)N.add(t.id);if(BF.sub&&BF.sub.targets)BF.sub.targets.forEach(i=>N.add(i))}return N}
 BF.named=()=>{const n=performance.now();if(!BF.nmT||n-BF.nmT>80||BF.nmK!==BF.key){BF.nmT=n;BF.nmK=BF.key;try{BF.nm=named()}catch(e){BF.nm=null}}return BF.nm};
 for(const ev of ['pointerdown','pointermove'])document.addEventListener(ev,e=>{if(!BF.on||!G||!ov||ev==='pointermove'&&e.pointerType!=='mouse'||e.target.closest&&e.target.closest('#modal,.gx-bar,#bfdial,#bfbar,#bfside'))return;const c=V3.r.domElement.getBoundingClientRect(),x=e.clientX-c.left,y=e.clientY-c.top;let b=null,bd=1e9;
   for(const s of alive()){const p=shownXY(s),q=px(p.x,p.y,1),d=Math.hypot(q[0]-x,q[1]-y);if(d<Math.max(28,shipR(s)*1.3)&&d<bd){bd=d;b=s}}if(b){BF.tagT={id:b.id,until:performance.now()+(e.pointerType==='mouse'?900:2600)};BF.nmT=0;if(typeof PH!=='undefined'&&PH&&PH.wake)PH.wake()}},true);
@@ -210,8 +210,8 @@ function ghostW(s,m,cls,solid){const b=B(s),p=finalPose(s,b,m),c=corners(p,b),f=
 let GHM=null;
 function ghost3D(){const want=BF.g3w||[];BF.g3w=[];const key=want.map(g=>g.id+':'+g.p.x.toFixed(1)+','+g.p.y.toFixed(1)+','+g.p.h.toFixed(2)).join('|');if(BF.g3k===key)return;BF.g3k=key;
   for(const o of (BF.g3||[]))if(o.parent)o.parent.remove(o);BF.g3=[];if(!v3()||typeof W!=='function')return;
-  if(!GHM)GHM=new THREE.MeshBasicMaterial({color:0x1457d9,transparent:true,opacity:.42,depthWrite:false});
-  for(const g of want){const src=V3.ships[g.id];if(!src||!src.parent||!src.userData.mdl)continue;const mdl=src.userData.mdl,c=new THREE.Group(),mc=mdl.clone(true);mc.position.copy(mdl.position);mc.rotation.copy(mdl.rotation);mc.scale.copy(mdl.scale);c.add(mc);c.traverse(o=>{if(o.isMesh){o.material=GHM;o.castShadow=false;o.receiveShadow=false}else if(o.isSprite||o.isPoints||o.isLight)o.visible=false});
+  const film=window.XWF&&XWF.on;if(!GHM)GHM=new THREE.MeshBasicMaterial({color:film?0x4f8fd8:0x1457d9,transparent:true,opacity:film?.22:.42,depthWrite:false,blending:film?THREE.AdditiveBlending:THREE.NormalBlending});
+  for(const g of want){const src=V3.ships[g.id];if(!src||!src.parent||!src.userData.mdl)continue;const mdl=src.userData.mdl,c=new THREE.Group(),mc=mdl.clone(true);mc.position.copy(mdl.position);mc.rotation.copy(mdl.rotation);mc.scale.copy(mdl.scale);c.add(mc);c.traverse(o=>{if(o.isMesh){o.material=GHM;o.castShadow=false;o.receiveShadow=false}else if(o.isSprite||o.isPoints||o.isLight)o.visible=false;if(o.userData.light)o.visible=false});
     c.position.copy(W(g.p.x,g.p.y));c.rotation.y=g.p.h;c.userData.bfGhost=1;c.userData.src=src;src.parent.add(c);BF.g3.push(c)}}
 function sideCol(s){return s.side===me()?'mine':'foe'}
 function bfRender(){dropOld();const on=want();if(on!==BF.on){BF.on=on;R.classList.toggle('bf',on);if(!on){R.classList.remove('bf-play','bf-sheet');if(ov)ov.hidden=true;flush()}requestAnimationFrame(()=>{try{resize3D()}catch(e){}BF.key='';BF.fkey='';if(BF.on)bfRender()})}
@@ -332,10 +332,10 @@ function diceBox(A,res){const a=ship(A.a),d=ship(A.d);const r=res?{hits:0,crits:
   <div class="bfd-r def"><span class="who"><b class="${mineS(d)?'y':'e'}">${esc(shortName(d))}</b>dodge</span><div class="dice">${dr||(rolled?'<i class="muted">no dice</i>':'<i class="muted">rolls next</i>')}</div></div>
   <div class="bfd-out${late}">${out}</div>`}
 // on a wide table the tray stands in the middle, or the nearest free place when the shooter or the target stands there; it keeps its place for the whole shot
-function placeDice(a,d){if(!WIDE()){dice.style.top=dice.style.left='';return}let w=720,h=320;const k=[G.round,a.id,d.id].join(),n=410,Wd=ov.clientWidth,Ht=ov.clientHeight-136,x0=Wd*.165+10;
+function placeDice(a,d){if(!WIDE()){dice.style.top=dice.style.left='';return}let w=720,h=320;const k=[G.round,a.id,d.id].join(),F=window.XWF&&XWF.on,n=F?350:410,Wd=ov.clientWidth,Ht=ov.clientHeight-136,x0=Wd*.165+10;
   if(BF.dpK!==k){BF.dpK=k;const hit=(x,y)=>[a,d].reduce((n,s)=>{const p=shownXY(s),q=px(p.x,p.y,2),r=Math.max(70,shipR(s)*1.6+26);return n+Math.max(0,r-Math.hypot(q[0]-Math.max(x,Math.min(x+w,q[0])),q[1]-Math.max(y,Math.min(y+h,q[1]))))},0),all=[];
     for(const x of [(Wd-w)/2,x0,Wd-x0-w,(Wd-w)/2-160,(Wd-w)/2+160])for(const y of [Ht-h-8,(Ht-h)*.75,(Ht-h)/2])all.push([hit(x,y),x,y]);BF.dpY=all.reduce((m,c)=>c[0]<m[0]?c:m);
-    if(BF.dpY[0]){const sl=[];w=n;h=330;for(const x of [x0,Wd-x0-n])for(const y of [Ht-h-8,(Ht-h)/2,56])sl.push([hit(x,y),x,y,1]);BF.dpY=[BF.dpY,...sl].reduce((m,c)=>c[0]<m[0]?c:m)}/* both ships in the middle: a narrow tray beside them */}
+    if(BF.dpY[0]||F){if(F)BF.dpY=[1e9];const sl=[];w=n;h=F?215:330;for(const x of [x0,Wd-x0-n])for(const y of [Ht-h-8,(Ht-h)/2,56])sl.push([hit(x,y),x,y,1]);BF.dpY=[BF.dpY,...sl].reduce((m,c)=>c[0]<m[0]?c:m)}/* both ships in the middle: a narrow tray beside them */}
   dice.classList.toggle('slim',!!BF.dpY[3]);dice.style.left=BF.dpY[1]+'px';dice.style.top=BF.dpY[2]+'px'}
 function shotLine(aId,dId){const a=ship(aId),d=ship(dId);if(!a||!d)return;BF.shot=[shownXY(a),shownXY(d)];pathW(BF.shot,'bfshot fire',2.5)}
 function diceUI(){const A=G.atk;if(!A)return watchUI();const a=ship(A.a),d=ship(A.d);shotLine(A.a,A.d);if(mineS(a))G.myShot=G.round;marks(A.a,A.d);dice.innerHTML=diceBox(A);dice.hidden=false;dice.className='';placeDice(a,d);
@@ -364,7 +364,7 @@ function critCards(R){if(!R.crits||!R.crits.length||BF.critT===R.t||typeof DAMAG
   if(hurt&&mineS(hurt)){const el=document.createElement('div');el.className='na-crit';el.setAttribute('data-keep','');el.setAttribute('role','alert');el.innerHTML=`<b>${esc(shortName(hurt))}: ${esc(D.n)}</b><span>${esc(critPlain(c,hurt).replace(/^./,x=>x.toUpperCase()))}</span><button type="button" class="btn primary">OK</button>`;el.querySelector('button').onclick=()=>el.remove();document.body.appendChild(el);return}
   const it=item(`<div class="in" style="animation-delay:${(.45+i*.5).toFixed(2)}s"><div class="cb">✦</div><div class="cf"><b>${esc(D.n)}</b><span>${esc(String(D.t).split('. ')[0].slice(0,70))}</span></div></div>`,'bfcard',{ship:R.d,dy:-1.9-i*1.2,tag:'div',tmp:true});
   setTimeout(()=>{it.el.remove();BF.items=BF.items.filter(x=>x!==it)},5200)})}
-function resUI(){const R=(UI.hold&&UI.hold.R)||BF.wave.R;try{critCards(R)}catch(e){console.error(e)}shotLine(R.a,R.d);marks(R.a,R.d);dice.innerHTML=diceBox({a:R.a,d:R.d,dice:R.dice,def:R.def,step:'done'},R);dice.hidden=false;dice.className='res';placeDice(ship(R.a),ship(R.d));setHint(resWords(R),mineS(ship(R.a))?'mine':'foe');setBtns('')}
+function resUI(){const R=(UI.hold&&UI.hold.R)||BF.wave.R;try{critCards(R)}catch(e){console.error(e)}if(!(window.XWF&&XWF.on))shotLine(R.a,R.d);else BF.shot=null;/* the volley itself is the line */marks(R.a,R.d);dice.innerHTML=diceBox({a:R.a,d:R.d,dice:R.dice,def:R.def,step:'done'},R);dice.hidden=false;dice.className='res';placeDice(ship(R.a),ship(R.d));setHint(resWords(R),mineS(ship(R.a))?'mine':'foe');setBtns('')}
 const capSide=()=>{const s=BF.wave&&ship(BF.wave.a||BF.wave.d);return s?mineS(s)?'mine':'foe':''};
 // a square under the base: gold = acting or tap me, white = the one it happens to
 function marks(a,d){if(a&&ship(a))BF.mark[a]=GOLD;if(d&&ship(d))BF.mark[d]='#ffffff'}
