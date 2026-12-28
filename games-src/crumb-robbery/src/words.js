@@ -1,38 +1,39 @@
-/* Every sentence of the table (global SAY). One line, at most 12 words, who and why. */
+/* Every sentence of the table (global SAY). One line, at most 7 words, a verb first; the picture shows the rest. tools/play.js checks it. */
 const SAY = (() => {
   const T = CREngine.T, NAME = {}, ACT = {}; T.raccoons.forEach(r => NAME[r.id] = r.name); T.actions.forEach(a => ACT[a.id] = a);
   let V = null, mine = () => false; const set = (v, f) => { V = v; mine = f; };
-  const me = i => mine(i), n = i => me(i) ? 'You' : NAME[V.b[i].who], o = i => me(i) ? 'you' : NAME[V.b[i].who], v = (i, a, b) => me(i) ? a : b || a + 's';
-  const car = c => c ? 'car ' + c : 'the engine', LOOT = { bag: 'a bag of crumbs', cherry: 'a cherry, 500', tin: 'the Cake Tin, 1000' }, list = L => { const N = L.map(n); return N.length < 2 ? N[0] : N.slice(0, -1).join(', ') + ' and ' + N[N.length - 1]; }, pl = (L, a, b) => L.length > 1 || me(L[0]) ? a : b;
-  const PLAN = { dash: 'Dash: one car inside, or up to three on a roof.', climb: 'Climb: from inside to the roof, or back in.', pop: 'Pop: put one of your corks into a rival\'s cards.', grab: 'Grab: take one piece of loot where you stand.', shove: 'Shove: a raccoon beside you drops loot and moves a car.', whistle: 'Whistle: the Inspector walks one car.' };
+  const me = i => i !== undefined && mine(i);
+  const car = (c, roof) => c ? (roof ? 'roof ' : 'car ') + c : 'the engine', LOOT = { bag: 'a bag of crumbs', cherry: 'a cherry', tin: 'the Cake Tin' };
+  const PLAN = { dash: 'Run one car along. On a roof, up to three.', climb: 'Go up to the roof, or back inside.', pop: 'Shoot a cork at a rival. It stays in their hand as a useless card.', grab: 'Take one piece of loot from your car or roof.', shove: 'Push a raccoon beside you to the next car. They drop loot.', whistle: 'Move the cat, the Inspector, one car. Whoever he catches gets a useless card.' };
+  const AFTER = { inspector: 'Avoid the Inspector\'s roof at the end.', branch: 'Expect roofs swept to the last car.', brake: 'Expect roofs to slide towards the engine.', tin: 'Expect a second Cake Tin afterwards.', uproar: 'End on a roof: tickets inside.', alone: 'End alone by a bag: free.', fine: 'Avoid the Inspector\'s roof at the end.', tip: 'End at the engine: 250 crumbs.' };
   const EVENT = {}; CREngine.R.cards.forEach(c => EVENT[c.event] = c.name.replace('Station: ', ''));
-  const NONE = { grab: i => `${n(i)} ${v(i, 'grab')} at nothing: no loot here.`, pop: (i, w) => /cork/.test(w) ? `${n(i)} ${v(i, 'have', 'has')} no corks left.` : `${n(i)} ${v(i, 'aim')}, but nobody is in sight.`, shove: i => `${n(i)} ${v(i, 'shove')} the air: nobody stands here.` };
   function event(L) {
-    const e = L[0], B = L.map(x => x.b), i = e.b;
+    const e = L[0], B = L.map(x => x.b), my = B.some(me), i = my ? B.find(me) : e.b, w = 'Watch ' + (B.length > 1 ? B.length + ' raccoons' : i === undefined ? '' : NAME[V.b[i].who]), N = j => NAME[V.b[j].who];
     switch (e.e) {
-      case 'step': return me(i) ? `Your card: ${ACT[e.k].name}!` : `${n(i)}: ${ACT[e.k].name}.`;
-      case 'dash': return `${n(i)} ${v(i, 'run')} to ${e.roof ? 'the roof of ' : ''}${car(e.to)}.`;
-      case 'climb': return e.roof ? `${n(i)} ${v(i, 'climb')} onto the roof of ${car(e.car)}.` : `${n(i)} ${v(i, 'climb')} down into ${car(e.car)}.`;
-      case 'flee': return `The Inspector! ${list(B)} ${pl(B, 'flee', 'flees')} to the roof.`;
-      case 'ticket': return e.why === 'met the Inspector' ? `${list(B)} ${pl(B, 'get', 'gets')} a ticket: one useless card.` : `${list(B)} ${pl(B, 'get', 'gets')} a ticket: ${e.why.replace('the Inspector\'s', 'his')}.`;
-      case 'noticket': return 'Not enough tickets left, so nobody gets one.';
-      case 'grab': return `${n(i)} ${v(i, 'grab')} ${LOOT[e.k]}.`;
-      case 'pop': return `Pop! ${n(i)} ${v(i, 'hit')} ${o(e.at)}: a cork in ${me(e.at) ? 'your' : 'their'} cards.`;
-      case 'shove': return `${n(i)} ${v(i, 'shove')} ${o(e.at)} over to ${V.b[e.at].roof ? 'the roof of ' : ''}${car(e.to)}.`;
-      case 'drop': return `${n(i)} ${v(i, 'drop')} ${LOOT[e.k]}.`;
-      case 'nodrop': return `${n(i)} ${v(i, 'have', 'has')} no loot to drop.`;
-      case 'snatch': return `Quick paws: ${o(i)} ${v(i, 'keep')} the bag from ${o(e.from)}.`;
-      case 'stay': return /is there/.test(e.why) ? '' : `${list(B)} ${pl(B, 'stay', 'stays')}: the train ends here.`;
-      case 'slide': return e.why === 'shoved' ? '' : e.why === 'Kickback' ? `Kickback! ${n(i)} ${v(i, 'slide')} to ${car(e.to)}.` : e.why === 'branch' ? `${list(B)} ${pl(B, 'are', 'is')} swept to the last roof.` : `${list(B)} ${pl(B, 'slide', 'slides')} one car towards the engine.`;
-      case 'inspector': return e.b === undefined ? `The Inspector walks to ${car(e.to)}.` : `${n(i)} ${v(i, 'whistle')}: the Inspector goes to ${car(e.to)}.`;
-      case 'spared': return 'Dimple\'s gift: you must pick somebody else in reach.';
-      case 'nothing': return e.k ? NONE[e.k](i, e.why) : e.b !== undefined ? `Nothing for ${o(i)}: ${e.why}.` : `Nothing happens: ${e.why}.`;
-      case 'event': return `${EVENT[e.id]}!`;
-      case 'tin': return 'The second Cake Tin lands in the Inspector\'s car.';
-      case 'fine': return `${list(B)} ${pl(B, 'lose', 'loses')} the smallest bag as a fine.`;
-      case 'tip': return `The driver tips ${list(B).replace('You', 'you')} 250 crumbs.`;
-      case 'mix': return ''; default: return '';
+      case 'step': return my ? `Run your plan: ${ACT[e.k].name}.` : `${w}: ${ACT[e.k].name}.`;
+      case 'dash': return (my ? 'Run' : w + ' run') + ` to ${car(e.to, e.roof)}.`;
+      case 'climb': return (my ? 'Climb' : w + ' climb') + (e.roof ? ' onto the roof.' : ' down inside.');
+      case 'flee': return my ? 'Flee! The Inspector caught you.' : `${w} flee from the Inspector.`;
+      case 'ticket': return my ? 'Take a ticket: one useless card.' : `${w} get ${B.length > 1 ? 'tickets' : 'a ticket'}.`;
+      case 'noticket': return 'Skip the tickets: too few are left.';
+      case 'grab': return `${my ? 'Grab' : w + ' grab'} ${LOOT[e.k]}.`;
+      case 'pop': return my ? `Hit ${N(e.at)} with your cork!` : me(e.at) ? `Take a cork: ${N(i)} hit you.` : `${w} hit ${N(e.at)}.`;
+      case 'shove': return my ? `Shove ${N(e.at)} over to ${car(e.to, V.b[e.at].roof)}.` : me(e.at) ? `Fall back: ${N(i)} shoved you.` : `${w} shove ${N(e.at)}.`;
+      case 'drop': return `${my ? 'Lose' : w + ' lose'} ${LOOT[e.k]}.`;
+      case 'nodrop': return my ? 'Drop nothing: you have no loot.' : `${w} drop nothing.`;
+      case 'snatch': return my ? 'Keep the bag: quick paws!' : me(e.from) ? `Lose your bag: ${N(i)} keeps it.` : `${w} keep the bag.`;
+      case 'stay': return /is there/.test(e.why) ? '' : my ? 'Stay here: the train ends.' : `${w} stay put.`;
+      case 'slide': return e.why === 'shoved' ? '' : e.why === 'branch' ? (my ? 'Hold on: swept to the last roof.' : `${w} swept off to the tail.`) : my ? `Slide to ${car(e.to, V.b[i].roof)}.` : `${w} slide one car.`;
+      case 'inspector': return my && e.b !== undefined ? `Send the Inspector to ${car(e.to)}.` : `Watch the Inspector walk to ${car(e.to)}.`;
+      case 'spared': return 'Pick somebody else: Dimple is protected.';
+      case 'nothing': if (e.k === 'pop' && /cork/.test(e.why)) return my ? 'Fire nothing: no corks left.' : `${w} fire nothing: no corks.`;
+        return my && e.k ? { grab: 'Grab nothing: no loot here.', pop: 'Fire nothing: nobody in sight.', shove: 'Shove nobody: you stand alone.' }[e.k] || 'Do nothing: it cannot be done.' : e.k ? { grab: `${w} grab at nothing.`, pop: `${w} find no target.`, shove: `${w} shove the air.` }[e.k] || `${w} do nothing.` : e.b === undefined ? 'Relax: nothing happens.' : my ? 'Get nothing this time.' : `${w} get nothing.`;
+      case 'event': return `Watch: ${EVENT[e.id]}!`;
+      case 'tin': return 'Watch the second Cake Tin arrive.';
+      case 'fine': return my ? 'Pay a fine: your smallest bag.' : `${w} pay a bag.`;
+      case 'tip': return my ? 'Take the driver\'s tip: 250.' : `${w} get 250 as tip.`;
+      default: return '';
     }
   }
-  return { set, event, PLAN, NAME, ACT, n, o, v, me, EVENT };
+  return { set, event, PLAN, AFTER, NAME, ACT, EVENT };
 })();

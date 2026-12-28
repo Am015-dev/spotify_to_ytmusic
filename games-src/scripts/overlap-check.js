@@ -50,11 +50,12 @@ const PAGE = () => {
       const under = i => { const [x0, y0, x1, y1] = i.r; let n = 0; for (const [fx, fy] of [[.5, .5], [.1, .2], [.9, .2], [.1, .8], [.9, .8]]) { const l = at(x0 + (x1 - x0) * fx, y0 + (y1 - y0) * fy), t = l[0]; if (!t || i.e.contains(t) || t.contains(i.e)) continue; const w = layer(t); if (w && !w.contains(i.e)) n++; } return n >= 4; };
       const I = items.filter(i => !under(i)), out = new Map();
       for (let a = 0; a < I.length; a++) for (let b = a + 1; b < I.length; b++) {
-        const x = I[a], y = I[b]; if (x.e.contains(y.e) || y.e.contains(x.e) || x.k === 'box' && y.k === 'box' || layer(x.e) !== layer(y.e)) continue;
+        const x = I[a], y = I[b]; if (x.e.contains(y.e) || y.e.contains(x.e) || x.k === 'box' && y.k === 'box') continue;
         let q = cut(x.r, y.r); if (!big(q)) continue;
         if (x.L || y.L) { q = null; for (const m of x.L || [x.r]) for (const n of y.L || [y.r]) { const t = cut(m, n); if (big(t) && !q) q = t; } if (!q) continue; }   // text over several lines: line by line
         const bx = x.e.closest('button,[role=button]'), by = y.e.closest('button,[role=button]'); if (bx && bx === by) { if (x.k !== 'text' || y.k !== 'text') continue; }
-        const l = at((q[0] + q[2]) / 2, (q[1] + q[3]) / 2), rx = rank(l, x.e), ry = rank(l, y.e);
+        const l = at((q[0] + q[2]) / 2, (q[1] + q[3]) / 2), rx = rank(l, x.e), ry = rank(l, y.e), up = rx >= 0 && (ry < 0 || rx < ry) ? [x, y] : [y, x], w = layer(up[0].e);
+        if (w && !w.contains(up[1].e)) continue;   // an open window may lie on the game; the game may not lie on the window
         if (x.k === 'box' && !(rx >= 0 && (ry < 0 || rx < ry)) || y.k === 'box' && !(ry >= 0 && (rx < 0 || ry < rx))) continue;   // a box under a text is its ground
         const top = e => { let p = e.closest('button,[role=button]') || e; return p; }, X = top(x.e), Y = top(y.e), P = [X, Y].sort((m, n) => named(m) < named(n) ? -1 : 1), key = P.map(named).join(' x '), s = P.map(label).join(' x ') + ' ' + Math.round(q[2] - q[0]) + 'x' + Math.round(q[3] - q[1]);
         if (!out.has(key) || out.get(key).ar < (q[2] - q[0]) * (q[3] - q[1])) out.set(key, { key, s, ar: (q[2] - q[0]) * (q[3] - q[1]) });
@@ -104,12 +105,29 @@ async function run(b, base, slug, cfg, own, scene, size) {
   } catch (e) { errs.push('check: ' + e.message.split('\n')[0]); }
   await c.close(); return { size, scene: name, looks, done, found: [...found.values()], errs: [...new Set(errs)].slice(0, 3) };
 }
+const launch = () => chromium.launch(fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {});
 const SHOTS = arg('shots'), STEPS = +arg('steps', 25), V = A.includes('-v'); if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+// node overlap-check.js --self-test: faults it must find, and things it must leave alone
+async function selfTest(b) {
+  const p = await b.newPage({ viewport: { width: 400, height: 700 } }), box = (id, x, y, w, h, t, more) => `<div id="${id}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:#ccc;${more || ''}">${t}</div>`;
+  const app = t => `<div id="app" style="position:fixed;inset:0;background:#fff">${t}</div><div id="scrim" style="position:fixed;inset:0;opacity:0;background:#000;pointer-events:none"></div>`;
+  const T = [
+    ['a box over a button', app('<button id="go" style="position:absolute;left:20px;top:300px;width:200px;height:60px">Go on</button>' + box('dice', 10, 330, 200, 90, 'dice', 'padding-top:40px')), 'over #dice x #go'],
+    ['a lesson card over the score', app('<p id="score" style="position:absolute;left:20px;top:20px;margin:0">You 3</p>') + `<div id="card" class="gxst-card" role="dialog" style="position:fixed;left:0;top:0;width:400px;height:90px;background:#ffd;padding-top:50px;box-sizing:border-box">Not quite</div>`, 'over #card x #score'],
+    ['a text cut off', app(box('chip', 20, 20, 60, 20, '<span id="t">A very long name</span>', 'overflow:hidden;white-space:nowrap')), 'cut #t by #chip'],
+    ['a text out of the side of its box', app(box('chip', 20, 20, 60, 20, '<span id="t">A very long name</span>', 'white-space:nowrap')), 'cut #t by the side of #chip'],
+    ['an open window over the game', app('<button id="go">Go on</button>') + '<div id="menu" role="dialog" style="position:fixed;left:0;top:0;width:300px;height:200px;background:#eee">Menu</div>', ''],
+    ['a list that scrolls', app(box('list', 20, 20, 200, 40, '<p>one</p><p>two</p><p>three</p>', 'overflow:auto')), ''],
+    ['a text on its own ground', app(box('bg', 20, 20, 200, 60, '') + '<p id="t" style="position:absolute;left:40px;top:30px;margin:0">Fine</p>'), '']];
+  let bad = 0; for (const [n, html, want] of T) { await p.goto('about:blank'); await p.setContent(html); await p.evaluate(PAGE); const o = await p.evaluate(() => OVL()), got = [...o.over.map(x => 'over ' + x.key), ...o.cut.map(x => 'cut ' + x.key)], ok = want ? got.includes(want) : !got.length; if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + n + (ok ? '' : ': ' + (got.join(', ') || 'nothing found'))); }
+  return bad;
+}
 (async () => {
+  if (A.includes('--self-test')) process.exit(await selfTest(await launch()) ? 1 : 0);
   const slug = A[0], cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'laws-map.json'), 'utf8'))[path.basename(slug)] || {}, m = new RegExp('"' + slug + '":\\s*\\("([^"]+)",\\s*"[^"]*",\\s*"([^"]+)"').exec(fs.readFileSync(path.join(__dirname, 'build-all.py'), 'utf8'));
   const dir = m && path.join(SRC, m[1]), html = arg('html') || (m && fs.existsSync(path.join(dir, m[2])) ? path.join(dir, m[2]) : null), of = dir && path.join(dir, 'overlap-scenes.js'), own = of && fs.existsSync(of) ? require(of) : {};
   const s = await gx.startServer(html ? { overrides: { [slug]: path.resolve(html) } } : {}), base = s.base.replace(/\/*$/, '/'), pick = arg('scenes'), scenes = (own.scenes || [{ name: 'play' }]).filter(x => !pick || pick.split(',').includes(x.name));
-  const b = await chromium.launch(fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}), jobs = [], res = [];
+  const b = await launch(), jobs = [], res = [];
   for (const z of arg('sizes', ALL).split(',')) for (const c of scenes) jobs.push([c, z]);
   await Promise.all([...Array(+arg('jobs', 4))].map(async () => { let j; while ((j = jobs.shift())) res.push(await run(b, base, slug, cfg, own, j[0], j[1])); }));
   await b.close(); await s.close(); const F = res.flatMap(r => r.found), uniq = k => new Set(F.filter(f => f.kind === k).map(f => f.size + f.key)).size;
