@@ -6,7 +6,7 @@
    "name": "The box",
    "year": 2016,
    "switch": "always",
-   "offered": false,
+   "offered": true,
    "items": [
     {
      "what": "What Play starts: mission 1 on the printed map, 5 health (Easy 7), 4 suits, double draft",
