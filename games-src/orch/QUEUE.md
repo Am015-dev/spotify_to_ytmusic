@@ -54,3 +54,6 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 33 | overdrive-finish | done 23:03, judges 5 to 7, NOT PASSED, stays on the test page; `publish.py` must switch surfaces 2 to 6 on | next: dust over the own car, pale ring (FINISH-REPORT 5) |
 | 48 to 50 | restarted 23:23 with real games as references (`knowledge/3d-look/19-references.md`, `scripts/look-refs.py`); part 2 runs on since 23:14 | running | cameras.jpg about 23:45 beside G1 |
 | 49, 51 | part 2 set (new text) and part 4 people, both after G1, the look the owner chose 23:20 | running | proof/foot-shot/ about 23:50 |
+| 52 | Nightrun: ON FOOT pressed before loading ended restarted the loading for ever (stuck at 25 %, old drawing stayed) | done 23:26, shown old against new page (`!booting` in F.lend, film.js) | - |
+| 53 | nightrun-flight-shot: first 25 s of the flight beside real games (F1, F3), `?shot=1` | running | proof/flight-shot/cameras.jpg about 23:55 |
+| 54, 55 | overdrive-alive: part 1 drive (slide, smoke, marks, camera, rivals), part 2 picture (washed out, faults of FINISH-REPORT 5) | running | proof/alive/ about 23:58 |
