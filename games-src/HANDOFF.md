@@ -11,7 +11,7 @@
 
 **Before publishing (guard accepted these for the proof only, 22 Dec 19:37):** perch-and-plume `src/comic.js`, `src/toon.js` are override layers behind `?look=`. (Stitchwise keeps BOTH looks, owner 19:43: the layer `src/fabric.js` stays, the player chooses on the title.) When the look becomes the default, fold them into the files that own the functions and drop the old look.
 
-Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
+Older notes: ../knowledge/archive/HANDOFF-OLD.md (history, Nightrun entries included).
 
 ## 28 Dec 12:10 UTC: new games and the film look
 - rumpus-cup (clay look, owner's yes): live 12:16, on the shelf 12:17 (md5 checked). Open points: its REPORT.md 8 to 11.
