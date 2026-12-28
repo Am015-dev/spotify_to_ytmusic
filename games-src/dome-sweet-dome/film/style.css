@@ -35,3 +35,5 @@ body:not(.tall) .many:not(.tiny) .plate u{top:.5rem;left:auto;right:.35rem;text-
 #detail p,#detail .note,#card.big p,#card:not(.big) p,#bubble,.sheet p{font-family:litho,sans-serif;font-weight:900;letter-spacing:.012em}#detail p{font-size:1rem;line-height:1.16}#detail .have{font:900 .94rem/1 litho;letter-spacing:0}.tall #detail{padding:.6rem .7rem .55rem}.tall #detail h3{font-size:1.2rem}#bubble{font-size:1.02rem;line-height:1.2;padding:.5rem .7rem}.tall #title .tl,.menu>p,#title .tl{font:900 1.05rem/1.1 litho;letter-spacing:.01em}
 @media(min-width:900px){.plate{flex-basis:7.5rem}.plate .pic:not(.ic){width:6.6rem}}
 #card p,#detail p{text-wrap:balance}
+/* the aim stands above the card, where no hint covers it; a lifted plan keeps its price */
+.tall #aim{margin-top:-238px;font-size:1.06rem}.tall .plate.open{transform:none}#bubble{background:#1d1210}.go em{white-space:normal!important;line-height:.9!important}.tall .plate>b{font-size:.92rem;letter-spacing:-.015em}.go.soft{background:var(--paper);box-shadow:inset 0 0 0 3px #f5e8c6,inset 0 0 0 4px #8d6b3a,var(--drop)}
