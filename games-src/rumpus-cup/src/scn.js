@@ -1,6 +1,7 @@
 // Rumpus Cup for the test tools (shell/gx-scenario.js): how to open the table without playing, and moments that must work.
 (function () {
   if (!window.GXS) return;
+  if (GXS.MENU_FONTS) GXS.MENU_FONTS.push('Grandstander');   // this game's own face, inlined by the build; the check still proves that it loads
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, up = function () { return !!(window.RCTitle && document.querySelector('[data-t=play]')); };
   var SETS = ['kitchen', 'orchestra', 'toybox', 'attic', 'garden'], G = function () { return RCGame.S.G; }, deck = function () { return G().p[0].deck.length; };
   function play(n) { RCTitle.begin({ seats: n || 8, level: 'easy', seed: 88, sets: SETS }); return wait(500); }

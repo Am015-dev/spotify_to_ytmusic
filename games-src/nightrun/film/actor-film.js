@@ -1,0 +1,3 @@
+/* node actor-film.js <dir> <part> <parts> : pictures of the 8 s film, 30 a second; run the parts side by side, then ffmpeg. Finished pictures stay. */
+const open = require('./actor-shoot.js'), fs = require('fs'), [, , dir, part, parts] = process.argv, N = 240, n = Math.ceil(N / parts), a = part * n, b = Math.min(N, a + n);
+(async () => { const s = await open('play', 1264, 540); await s.p.evaluate(i => warmTo(i), a); for (let i = a; i < b; i++) { const f = `${dir}/${String(i).padStart(4, '0')}.jpg`, d = await s.p.evaluate(i => frame(i), i); if (fs.existsSync(f)) continue; fs.writeFileSync(f + '.part', Buffer.from(d.split(',')[1], 'base64')); fs.renameSync(f + '.part', f); } await s.close(); })();

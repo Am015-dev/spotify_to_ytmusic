@@ -4,6 +4,12 @@
 
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
+## 28 Dec 12:10 UTC: new games and the film look
+- rumpus-cup (clay look, owner's yes): live 12:16, on the shelf 12:17 (md5 checked). Open points: its REPORT.md 8 to 11.
+- pancake-derby, crumb-robbery, dome-sweet-dome: rules done, look trials shown, no table yet; owner has not chosen the looks.
+- Film look (skill `film-look`, `PLAYBOOK-FILM-LOOK.md`): handed in: redline-rally `film-code/`, nightrun `film/` (city and ships, not joined, live game untouched). Still rendering: redline-rally `film/`, crumb-robbery `film/`.
+- Waits for the owner: yes or no to the Nightrun film look; then join CITY and ACTORS behind a flag. Speed on a real phone.
+
 ## 28 Dec 08:40 UTC (owner's order 06:42: "Yes missing printed parts")
 - Live, md5 checked 08:39: rampart-and-vine (box combinations), hollowbough (5 and 6 players, full hand on the phone), hoardbreakers (box E, switch `fern`, off by default). short-fuse with the big crowd job (balanced crews).
 - Stopped, not enough found: hoardbreakers box G, 87 of 150 cards (`hoardbreakers/proof/box-g/REPORT.md`); needs photos.

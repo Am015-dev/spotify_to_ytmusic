@@ -37,7 +37,7 @@ function carModel() {
   var K = 22, rim = function (k, q, dy) { var a = k / K * 6.2832, x = -.52 + Math.cos(a) * .42 * q, z = Math.sin(a) * .30 * q; return [x, top(x) - .30 * z * z / .2 + dy, z]; };
   for (i = 0; i < K; i++) { o.tube(rim(i, 1, .015), rim(i + 1, 1, .015), .032, 6, MAT.LEATHER, W); o.quad(rim(i, 1, .012), rim(i + 1, 1, .012), rim(i + 1, .3, .02), rim(i, .3, .02), MAT.BOARD, W); }
   o.ball([-1.12, .90, 0], .2, 8, P, W, [2.0, 1.05, .85]);
-  for (i = 0; i < 9; i++) { var a0 = -1.05 + i * 2.1 / 9, a1 = a0 + 2.1 / 9, e = function (a, y, r) { return [-.42 + Math.cos(a) * r, y, Math.sin(a) * r * .82]; }; o.quad(e(a0, .89, .42), e(a1, .89, .42), e(a1, 1.08, .36), e(a0, 1.08, .36), MAT.GLASS, W); o.tube(e(a0, 1.08, .36), e(a1, 1.08, .36), .011, 5, MAT.CHROME, W); }
+  for (i = 0; i < 9; i++) { var a0 = -1.05 + i * 2.1 / 9, a1 = a0 + 2.1 / 9, e = function (a, y, r) { return [-.42 + Math.cos(a) * r, y, Math.sin(a) * r * .82]; }; o.quad(e(a0, .89, .42), e(a1, .89, .42), e(a1, 1.0, .37), e(a0, 1.0, .37), MAT.GLASS, W); o.tube(e(a0, 1.0, .37), e(a1, 1.0, .37), .013, 5, MAT.CHROME, W); }
   o.ball([-.70, .98, 0], .2, 8, MAT.CLOTH, packC([.55, .5, .42]), [.8, .9, 1.25]); o.ball([-.64, 1.27, 0], .145, 10, P + 64, W, [1.08, 1.02, .95]); o.ball([-.57, 1.23, 0], .112, 8, MAT.LEATHER, W, [.95, .9, .95]); [-1, 1].forEach(function (s) { o.ball([-.475, 1.255, s * .052], .043, 6, MAT.GLASS, W, [.6, 1, 1]); o.tube([-.66, 1.03, s * .2], [-.28, .99, s * .15], .05, 7, MAT.CLOTH, packC([.55, .5, .42])); });
   for (i = 0; i < 14; i++) { var q = function (k) { var a = k / 14 * 6.2832; return [-.24 + Math.cos(a) * .05, .97 + Math.cos(a) * .15, Math.sin(a) * .17]; }; o.tube(q(i), q(i + 1), .014, 5, MAT.LEATHER, W); }
   /* running gear */

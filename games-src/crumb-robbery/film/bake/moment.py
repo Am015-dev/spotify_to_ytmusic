@@ -21,7 +21,7 @@ def rock(f):
     y = z = 0
     for h, k, sd in HIT:
         t = (f - h) / 24
-        if t > 0: d = math.exp(-5.2 * t); y -= .034 * k * d * abs(math.cos(13 * t)) * min(1, t * 24); z -= .0125 * k * (sd or .3) * math.exp(-3.4 * t) * math.sin(15 * t)
+        if t > 0: d = math.exp(-5.2 * t); y -= .055 * k * d * abs(math.cos(13 * t)) * min(1, t * 24); z -= .021 * k * (sd or .3) * math.exp(-3.4 * t) * math.sin(15 * t)
     fade = 1 - sm(min(1, max(0, (f - 66) / 12))); return y * fade, z * fade
 def door(f):
     if f < 10: return .05 * math.sin(f * 2.4) * (4 <= f)
@@ -33,7 +33,7 @@ g = M.G('speck'); dm = g.done(g.X('ShaderNodeMixShader', {0: g.X('ShaderNodeObje
 R = random.Random(6); D = []; k = kit.Kit(); k.ball(0, 0, 0, 1, 1, 1, dm, n=1); m1 = k.mesh('s'); k = kit.Kit(); k.lump(0, 0, 0, 1, .7, .8, cm, .25, 4, 1.4); m2 = k.mesh('c')
 for h, x, y, z, c in ((17, cs.x, cs.y + .03, cs.z + .3, 26), (37, r1.x, r1.y + .02, r1.z + .25, 48), (41, r2.x, r2.y + .02, r2.z + .25, 44), (37, C[0], C[1] + 1.95, C[2] + .5, 34)):
     for q in range(c + 5):
-        big = q >= c; o = kit.link(bpy.data.objects.new('d', m2 if big else m1)); a = R.uniform(0, 6.28); D.append((o, h, V((x + R.uniform(-.25, .25) * (3 if y < r1.y - .1 and c == 34 else 1), y, z + R.uniform(-.2, .2))), V((math.cos(a) * R.uniform(.3, 1.2), R.uniform(.2, 1.1) if c != 34 else -.2, abs(math.sin(a)) * R.uniform(.1, .7))), R.uniform(.12, .22) if big else R.uniform(.005, .013), big))
+        big = q >= c; o = kit.link(bpy.data.objects.new('d', m2 if big else m1)); a = R.uniform(0, 6.28); D.append((o, h, V((x + R.uniform(-.25, .25) * (3 if y < r1.y - .1 and c == 34 else 1), y, z + R.uniform(-.2, .2))), V((math.cos(a) * R.uniform(.3, 1.2), R.uniform(.2, 1.1) if c != 34 else -.2, abs(math.sin(a)) * R.uniform(.1, .7))), R.uniform(.13, .26) if big else R.uniform(.007, .016), big))
 def frame(f):
     y, z = rock(f); X = Matrix.Translation(V((C[0], C[1] + .2, C[2]))) @ Matrix.Translation((0, y, 0)) @ Matrix.Rotation(z, 4, 'Z') @ Matrix.Translation(-V((C[0], C[1] + .2, C[2]))); car = s.cars[2]; car.location = V((C[0], C[1] + .2 + y, C[2])); car.rotation_euler = (0, 0, z); s.door.rotation_euler = (0, 1.0 * -door(f) * -1 * -1, 0); done = [car, s.door, bg]
     b = 0
@@ -44,7 +44,7 @@ def frame(f):
         for c in [fg.props['pillow'], *fg.props['bag'].children]: c.hide_render = True
         for c in fg.stars.children: c.hide_render = w != 'sackville'
     for o, h, p, v, sz, big in D:
-        t = (f - h) / 24; on = 0 < t < 1.5; dr = (1 - math.exp(-4 * t)) / 4 if on else 0; o.location = p + v * dr + V((0, (-.10 * t * t if not big else .06 * t) if on else -90, 0)); sc_ = (sz * (1 + 5.5 * dr) if big else sz) if on else 1e-4; o.scale = (sc_,) * 3; o.color = (1, 1, 1, 1); o.pass_index = 0; o['a'] = 0; o.color[3] = (max(0, 1 - t / 1.3) ** 1.5 * (.55 if big else .9)) if on else 0; done.append(o)
+        t = (f - h) / 24; on = 0 < t < 1.5; dr = (1 - math.exp(-4 * t)) / 4 if on else 0; o.location = p + v * dr + V((0, (-.10 * t * t if not big else .06 * t) if on else -90, 0)); sc_ = (sz * (1 + 5.5 * dr) if big else sz) if on else 1e-4; o.scale = (sc_,) * 3; o.color = (1, 1, 1, 1); o.pass_index = 0; o['a'] = 0; o.color[3] = (max(0, 1 - t / 1.3) ** 1.5 * (.34 if big else .95)) if on else 0; done.append(o)
     return done
 for f in range(-1, N + 1):
     for o in frame(max(0, min(N - 1, f))):
