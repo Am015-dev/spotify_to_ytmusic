@@ -926,7 +926,7 @@
      "[data-t=play]"
    ],
    "after": "RCTitle.prefs.speed=8",
-   "pop": "body[data-scr=match] #app:has(.ask)",
+   "pop": "body[data-scr=match] #app:has(.ask),body[data-scr=cup] #app,body[data-scr=after] #app",
    "popline": "#line",
    "pri": ".go",
    "skip": "^(menu|undo|keep|swap|watch again|last standings|to the title|close|pause|1x|2x|how to|boxes)",

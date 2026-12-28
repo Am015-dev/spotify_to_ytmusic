@@ -9,8 +9,8 @@ bridge = os.path.join(S, 'stage3d.js'); has3d = os.path.exists(os.path.join(L, '
 for d in ('models', 'media'): os.makedirs(os.path.join(OUT, d), exist_ok=True)
 if has3d:
     three = rd(os.path.join(L, 'vendor', 'three.min.js')); three = '!' + three[three.index('),') + 2:]
-    film = rd(os.path.join(L, 'film.js'))   # the look page's own film; four seams for our page (see src/stage3d.js). A change there that moves a seam stops the build
-    for a, b in (("$ = function (s) { return document.querySelector(s); }", "$ = RCV.el"), ("tall ? [16, 4, foot, 4] : [40, 30, foot, 30]", "RCV.pad(tall)"), ("stage(); plaque();", "stage();"), ("return { start: start,", "return { cam: function () { return cam; }, start: start,")):
+    film = rd(os.path.join(L, 'film.js'))   # the look page's own film; three seams for our page (see src/stage3d.js). A change there that moves a seam stops the build
+    for a, b in (("$ = function (s) { return document.querySelector(s); }", "$ = RCV.el"), ("tall ? [16, 4, foot, 4] : [40, 30, foot, 30]", "RCV.pad(tall)"), ("stage(); plaque();", "stage();")):
         assert film.count(a) == 1, 'look/film.js changed, seam not found: ' + a
         film = film.replace(a, b)
     lazy = '\n;\n'.join([three] + [rd(os.path.join(L, f)) for f in ['clay.js', 'figures.js'] + figs + ['set.js', 'still.js', 'sound.js', 'knocks.js', 'stage.js', 'adapter.js']] + [rd(bridge), film]) + '\n'
