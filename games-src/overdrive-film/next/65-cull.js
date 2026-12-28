@@ -5,7 +5,8 @@
      The game's own lists are never changed: a short copy takes their place while a picture is drawn.
    2 The shadow of still things is drawn once and kept; each picture copies it and adds only what moves. New when the sun, the place or a still thing changes.
    3 Races (28 Dec, owner's laptop, 15 pictures a second): the river's mirror drew the whole race a second time even when no river was in sight; all 192 places of the traffic were sent, 48 of them used; hidden parts of the cars were moved twice a picture. */
-if (new URLSearchParams(location.search).get('cull') !== '0') {
+/* OFF everywhere until repaired (owner's note 28 Dec 23:33, proof/iphone/note-2333.jpg): road and ground missing on the phone, windows and shop fronts on the laptop; ?cull=1 switches it on for tests */
+if (new URLSearchParams(location.search).get('cull') === '1') {
   const Q = FILM.cull = { on: true, keep: true, step: 250, st: { sets: 0, inst: 0, seen: 0, tests: 0, ms: 0, max: 0, still: 0, live: 0, redraw: 0, prep: 0 } }, gl = renderer.getContext(), V = new THREE.Vector3(), M4 = new THREE.Matrix4(), SPH = new THREE.Sphere();
   const main = c => c === camera && !(typeof SP_S !== 'undefined' && SP_S.on);
   const solid = m => m && !Array.isArray(m) && !m.transparent && !m.isShaderMaterial && m.visible;

@@ -57,3 +57,5 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 52 | Nightrun: ON FOOT pressed before loading ended restarted the loading for ever (stuck at 25 %, old drawing stayed) | done 23:26, shown old against new page (`!booting` in F.lend, film.js) | - |
 | 53 | nightrun-flight-shot: first 25 s of the flight beside real games (F1, F3), `?shot=1` | running | proof/flight-shot/cameras.jpg about 23:55 |
 | 54, 55 | overdrive-alive: part 1 drive (slide, smoke, marks, camera, rivals), part 2 picture (washed out, faults of FINISH-REPORT 5) | running | proof/alive/ about 23:58 |
+| 56 | nightrun-shots: owner 23:35 "Bullets make no sense they are everywhere"; straight lines from a seen shooter, truth, order (`?shots=2`) | running | proof/flight-shots about 00:10 |
+| 57 | overdrive-cull: owner 23:33 "Very bad rendering": road, ground, houses missing on the iPhone; repeated here, module off since 23:39, page renewed | running | cause about 00:05 |
