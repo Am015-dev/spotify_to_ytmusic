@@ -1,0 +1,11 @@
+# Round 2, movement only (28 Dec). NOT published. Everything new is OFF until the owner says yes: `?grey=1` grey view, `?act=1` new movement, `?warm=1` warm ship
+1. **Grey view:** `?grey=1` in the running flight, phone and laptop: my ship white, enemies black with a letter, own shots thin white lines, enemy shots black lines, warnings dashed; picture number, second, name of the moment on top. No rain, neon or game text.
+2. **Before:** `grey-1.mp4`, 18.5 s of stage 8 (wave, then the eagle boss), laptop and phone side by side, 3.1 MB. Phone and laptop are two runs, not the same fight.
+3. **Wants:** `grey-WANTS.md`, one line for each enemy and boss.
+4. **After:** `grey-2.mp4`, same seconds, before beside after, drawn from ONE run. New: look, lean before the turn, wind-up, recoil, one list for each hit, thrown and broken later when heavy. Files: `film/actor-act.js`, hooks in `actor.js`, `actor-fleet.js`, `parts/render/film.js`.
+5. **Weight:** my ship is the slowest body of all (3.7 rad/s; bosses 3.9, gunship 4.4, drone 6, flank 9, swarm 12). The picture leaves its hit box by at most 6 px (small), 9 px (boss), 3 px (mine).
+6. **The game is untouched:** `qa/film-test.js` all pass with `act=1`; drawing changed places, speeds, hit boxes, shots or hull in 0 of 278 pictures, on both devices. Phone runs sometimes split by two own shots, with the OLD movement too (2 of 4 repeats): an old drift of the game, cause not found.
+7. **Warm ship, a proposal:** `warm.jpg`, before beside after. Warm key light from behind and above, warm engines, shadow side stays violet. The phone changes a lot, the laptop less. Only the courier and the other code ships; colours in the files are the owner's.
+8. **Speed:** not measured again. The movement is plain sums per enemy, no new draw call; estimated under 0.2 ms a picture. No graphics card here.
+9. **Weak, own judgement:** on the phone the lean of my ship is easier to miss than on the laptop; bosses only pitch, because they are built in layers and show gaps when they roll; heavy wrecks fall a bit far. Seen on film: about a dozen kinds and one boss; all others only passed `film/actor-act-test.js` (69 checks).
+10. **Next:** the owner's notes by picture number. To switch it on: `ACT` and `WARM` in `parts/render/film.js`. Film again: `qa/film-grey-rec.js` (its first lines say how).
