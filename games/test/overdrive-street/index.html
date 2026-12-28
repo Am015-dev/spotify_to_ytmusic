@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><script>{const p="test:",s=Storage.prototype,g=s.getItem,t=s.setItem,r=s.removeItem;s.getItem=function(k){return g.call(this,p+k)};s.setItem=function(k,v){return t.call(this,p+k,v)};s.removeItem=function(k){return r.call(this,p+k)}}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Overdrive film look: one brick street</title>
+<style>
+html,body{margin:0;height:100%;background:#4a7fc0;overflow:hidden;font:800 italic 17px/1.25 Inter,system-ui,sans-serif;color:#fff}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+#say{margin:0 auto 0 0;max-width:24ch;padding:8px 12px;background:#141414e0;border-radius:8px}
+button{flex:none;min-height:50px;padding:0 18px;border:3px solid #141414;border-radius:12px;background:#ffd100;color:#141414;font:inherit;font-size:19px;cursor:pointer;box-shadow:0 4px 0 #141414}
+#eve{background:#6a35b4;color:#fff}
+button:hover{filter:brightness(1.08)}button:active{transform:translateY(3px);box-shadow:0 1px 0 #141414}button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{background:#d8c98a;cursor:default}
+.off button{display:none}
+#fps{position:fixed;left:8px;top:calc(8px + env(safe-area-inset-top));margin:0;padding:5px 9px;background:#141414cc;border-radius:6px;font:500 13px/1.3 ui-monospace,monospace}
+@media (max-width:520px){#bar{flex-wrap:wrap}#say{flex:1 1 100%;max-width:none;box-sizing:border-box}button{flex:1}}
+@media (min-width:900px){#bar{padding:18px 28px 26px}#say{font-size:20px}button{font-size:22px;min-height:58px;padding:0 26px}}
+</style>
+<canvas id="view" role="img" aria-label="A sunny street of toy bricks after a shower, a red open racer seen from behind, three towers at the end"></canvas>
+<p id="fps" hidden></p>
+<div id="bar"><p id="say" aria-live="polite">The corner is wet. The kiosk is open.</p><button id="eve" type="button" aria-pressed="false">Evening</button><button id="go" type="button">Drift</button></div>
+<script src="three.min.js"></script>
+<script src="motion.js"></script><script src="shaders.js"></script><script src="build.js"></script><script src="actors.js"></script><script src="engine.js"></script><script src="main.js"></script>
+</html>
+<a href="../" style="position:fixed;z-index:99999;right:8px;top:calc(56px + env(safe-area-inset-top));background:#000b;color:#fff;font:600 15px/1 system-ui;padding:13px 14px;border-radius:9px;text-decoration:none">Tests</a>
