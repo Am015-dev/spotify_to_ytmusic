@@ -6,7 +6,7 @@ State (28 Dec): in work, not on the shelf.
 Rival rail builders lay track across a continent to complete contracts. Only rules notes and a map file exist. Kind: railway route building.
 
 ## Look
-not known. Why: not known.
+Not known. Why: nothing drawn yet.
 
 ## What the owner said
 - Nothing about this game found in our notes (28 Dec).

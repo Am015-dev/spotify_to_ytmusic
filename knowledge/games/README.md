@@ -51,5 +51,5 @@ One page a game. Facts as of 28 Dec. "Not known" means we did not find it. Back 
 | Pancake Derby | betting race | Look trial shown | in work | A playable table; the owner has not chosen a look | [notes](pancake-derby.md) |
 | The Great Crumb Robbery | plan-then-play heist | Model railway; film look trial | in work | A playable table | [notes](crumb-robbery.md) |
 | Dome Sweet Dome | colony building | Look trial shown | in work | A playable table; the owner has not chosen a look | [notes](dome-sweet-dome.md) |
-| Iron Meridian | railway route building | not known | in work | Everything after the notes: no page, engine or table | [notes](iron-meridian.md) |
-| [Deep Signal](../../games/deep-signal/index.html) | co-op trick taking | not known | in work | A reason to exist beside Lantern Dive | [notes](deep-signal.md) |
+| Iron Meridian | railway route building | Not known | in work | Everything after the notes: no page, engine or table | [notes](iron-meridian.md) |
+| [Deep Signal](../../games/deep-signal/index.html) | co-op trick taking | Not known | in work | A reason to exist beside Lantern Dive | [notes](deep-signal.md) |
