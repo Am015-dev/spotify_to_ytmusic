@@ -150,7 +150,7 @@ class H(SimpleHTTPRequestHandler):
         h = h[:i] + self.PRE + h[i:]; j = h.rfind('</body>'); self.html(h[:j] + tool + h[j:] if j > 0 else h + tool)
 
     def work_list(self):   # the first page: what is in work, newest first, then every game
-        T = os.path.join(self.directory, 'test'); ext = {'nightrun-new': [('Nightrun, flight', '?look=new&sky=avenue'), ('Nightrun, on foot', '?look=new&street=new&sky=avenue')], 'clockwork-night': [('Clockwork Cadets by night', '?look=night')], 'redline-rally': [('Redline Rally by night', '?look=film')], 'nebula-aces': [('Nebula Aces, new look', '?look=film')], 'overdrive-new': [('Overdrive by night', '?night=1'), ('Overdrive by day', '')]}
+        T = os.path.join(self.directory, 'test'); ext = {'nightrun-new': [('Nightrun, flight', '?look=new&sky=avenue'), ('Nightrun, on foot', '?look=new&street=new&sky=avenue')], 'clockwork-night': [('Clockwork Cadets by night', '?look=night')], 'redline-rally': [('Redline Rally by night', '?look=film')], 'nebula-aces': [('Nebula Aces, new look', '?look=film')], 'overdrive-new': [('Overdrive (rejected 20:20, new one in work)', '')]}
         def when(d): return max((os.path.getmtime(os.path.join(d, f)) for f in os.listdir(d)), default=0)
         ds = [('test/' + d, os.path.join(T, d)) for d in os.listdir(T) if os.path.isfile(os.path.join(T, d, 'index.html'))] + [(d, os.path.join(self.directory, d)) for d in ('redline-rally', 'nebula-aces')]
         rows = ''.join('<a href="%s/%s">%s<i>%s UTC</i></a>' % (u, q, n, time.strftime('%d %b %H:%M', time.gmtime(when(d)))) for u, d in sorted(ds, key=lambda x: -when(x[1])) for n, q in ext.get(u.split('/')[-1], [(u.split('/')[-1].replace('-', ' ').title(), '')]))
