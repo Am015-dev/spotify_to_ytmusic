@@ -24,7 +24,7 @@ const TUT_S=[
   init(){this.f=0;this.tl=0;},
   beat(i){if(i%2||this.f>=4)return;this.f++;const x=W-50,y=clamp(P.y+rnd(-60,60),60,H-80),a=Math.atan2(P.y-y,P.x-x);for(let k=-2;k<=2;k++)tutEb(x,y,a+k*.2,150);AU.sfx('warn');},
   tick(dt){if(this.f>=4){this.tl+=dt;if(!G.eb.some(b=>b.tut)||this.tl>4)return true;}return false;}},
- {id:'dash',say:()=>tutKB()?'Press SHIFT right on the pulse':'Tap DASH right on the pulse',
+ {id:'dash',say:()=>tutKB()?'Press SHIFT on the pulse for a bonus':'Tap DASH on the pulse for a bonus',
   init(){this.ok=false;},tgt(){return {x:P.x,y:P.y,r:34,pulse:1};},
   perfect(k){if(k==='dash')this.ok=true;},tick(){return this.ok;}},
  {id:'pick',say:()=>'Grab both pickups',

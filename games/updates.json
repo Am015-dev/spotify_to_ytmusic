@@ -2,27 +2,35 @@
  {
   "date": "2026-12-28",
   "game": "mainhattan-nightrun",
-  "title": "Every button press counts",
+  "title": "Your colours, clearer buttons",
   "items": [
    "Frankfurt and Athens are now real 3D cities in rain and neon, in flight and on foot.",
    "Ships, enemies and bosses are built new after the old pictures. Rules and scores are the same.",
    "The old look is still there: Settings, Look, Classic. A slow device takes it by itself.",
    "DASH: every press is now a full dash with a shield, for one charge. Before, a press off the beat used up all charges and hardly moved the ship.",
    "EMP: every press sends out a wave. With little around you it costs one charge, not all of them.",
-   "The wave and the dash shield are easy to see in the new look."
+   "The wave and the dash shield are easy to see in the new look.",
+   "Bought ship colours now paint the new ships too.",
+   "The dash leaves a long trail, slowed enemies wear ice, and the signs in the city are calmer on a phone.",
+   "A button that cannot fire says so: red ring and the time left. On foot, a press during a hit is no longer lost.",
+   "Street: new parked vehicles, steam and lanterns, and shots light up the walls."
   ],
   "check": ""
  },
  {
   "date": "2026-12-28",
   "game": "rumpus-cup",
-  "title": "Easier to read",
+  "title": "Your own hand, new clay",
   "items": [
    "Clay figures knock each other off a raft. Choose new figures, keep your bench short and watch the match.",
    "A first game in 4 stages teaches the raft, the bench, the effects and the cup.",
    "The Borrowed Cup: a journey of twelve stops.",
    "Sentences now stand in a clear, larger type on smooth panels.",
-   "What to do next stands in one dark strip."
+   "What to do next stands in one dark strip.",
+   "You turn your cards yourself, and a planning table shows the next rival and the rounds to come.",
+   "After a match one sentence says why it was won or lost.",
+   "Cup day at the pond: new clay, new light, a duel against one rival.",
+   "What to do next always stands in the same place, and the cards lie close to it."
   ],
   "check": ""
  },

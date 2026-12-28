@@ -191,6 +191,9 @@
     return { flames: F, fcol: [1.5, .95, .5], lamps: [[2.55, -.32, .46, 1.2, 1.1, .8, .55], [2.55, -.32, -.46, 1.2, 1.1, .8, .55], [-2.02, 2.08, .87, 1.5, .1, .1, .35], [-2.8, 0, 0, .7, .5, .3, 2.6]], beam: [2.6, -.32, 0], own: [[-3, 0, 0, 2.4, 1.5, .7], [2.3, .7, 0, .1, .7, .9], [0, .5, 2, .1, .5, .6]], len: 5.4 }; };
 
   Object.keys(S).forEach(function (id) { var kind = 'ship-' + id, d = S[id], f = K0[kind], pal = new Float32Array(d.hull.concat(1, d.a, 1, d.b, 1, d.trim || [.62, .2, .03], 1)); K0[kind] = function (K) { var r = f(K); r.pal = pal; return r; }; ACTORS.add(kind, { len: 130 * d.share, lenP: 90 * d.share, feel: d.feel, mass: 1, base: d.base, names: [] }); });
+  // the bought colours of the hangar (garage.js THEMES) as paint of the hull, for all nine ships: hull, first light, second light, trim, flame. No pink: that is the enemy's. 'neon' = the ship's own paint
+  var skin = function (h, a, b, tr, f) { return { pal: new Float32Array(h.concat(1, a, 1, b, 1, tr, 1)), fcol: f }; };
+  ACTORS.SKINS = { dusk: skin([.5, .2, .025], [.8, .3, 2.3], [2.2, 1.2, .15], [.25, .08, .5], [2.1, .85, .14]), lagoon: skin([.02, .36, .31], [2.3, 1, .12], [.1, 1.5, 1.5], [.85, .32, .03], [.12, 1.6, 1.3]), ghost: skin([.5, .55, .62], [.8, 1.1, 1.4], [.6, .8, 1.2], [.12, .14, .18], [1, 1.2, 1.5]) };
   var has = ACTORS.has; ACTORS.has = function (t) { return S[String(t).slice(5)] && String(t).slice(0, 5) === 'ship-' ? t : has(t); };
   ACTORS.shipKind = function (id) { return id === 'std' ? 'ship' : S[id] ? 'ship-' + id : ''; };
   ACTORS.shipLen = function (id, w) { return w * (S[id] ? S[id].share : 1); };

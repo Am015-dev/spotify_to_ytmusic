@@ -181,7 +181,7 @@ if(RET.nolist===undefined)RET.nolist=!/[?&]nolist=0/.test(location.search);   //
 /* #11 hint strip: keep the whole sentence (HINT.draw wraps it); only a text over 14 words is cut, at its last ':' or '.' */
 if(window.HINT){const so=HINT.short;HINT.short=function(s){if(!EX10.on)return so.apply(this,arguments);const w=String(s==null?'':s).trim().split(/\s+/).filter(Boolean);if(w.length<=14)return w.join(' ');
   const t=w.slice(0,14).join(' '),i=Math.max(t.lastIndexOf(': '),t.lastIndexOf('. '));return i>8?t.slice(0,i):so.apply(this,arguments);};}
-if(window.ABIL&&ABIL.tip){const tp=ABIL.tip,SH={'EMP spends all charges: hold 3 for the big burst':'EMP uses every charge: wait for 3 = big burst','Crowded screen: EMP x3 now':'Crowded screen: use EMP now (3 charges)'};
+if(window.ABIL&&ABIL.tip){const tp=ABIL.tip,SH={'EMP: one charge, or all when it is crowded':'EMP: crowded screen = all charges, big blast','Crowded screen: EMP x3 now':'Crowded screen: use EMP now (3 charges)'};
   ABIL.tip=function(t){return tp.call(this,EX10.on&&SH[t]||t);};}
 /* #11 the power-up chip ("TAP: use SLOW now") moves to the first spot that covers no button and stays on screen */
 EX10.chip=function(){const b=document.getElementById('bPwr'),cp=b&&b.querySelector('.cp');if(!cp||!b.classList.contains('cap'))return;
