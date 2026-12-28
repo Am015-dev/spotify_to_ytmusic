@@ -19,7 +19,8 @@ def note(n): json.dump(info, open(f'{out}/{n}.json', 'w'))
 if job == 'set': s.skin.hide_render = True; shoot(f'set-{arg}', True)
 if job == 'haze': haze(s); shoot(f'haze-{arg}', True)
 if job == 'front':   # what the glass throws back
-    view([-3.1, 3.1, -2.2, 3.1]); s.shell.hide_render = True; only([s.skin, s.base]); s.base.is_holdout = True; shoot('front', True)
+    view([-3.1, 3.1, -2.2, 3.1]); s.shell.hide_render = True; only([s.skin, s.base]); s.base.is_holdout = True; s.moon.visible_glossy = False;   # no white moon in the glass
+    shoot('front', True)
 if job == 'toys':
     i, n = map(int, arg.split('/')); names = [k for k in D if k not in ('coin', 'meal', 'plan', 'person', 'leave', 'agenda', 'favour', 'rule', 'idea')]; s.shell.hide_render = s.skin.hide_render = True; s.motes.hide_render = True
     for name in sorted(names, key=lambda k: (k[0] != 'm' and k[:5] != 'robot' and k != 'crate', k))[i::n]:
