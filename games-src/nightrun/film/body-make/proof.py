@@ -15,6 +15,6 @@ d.text((10,H+6),'OUR BODY, same pose (left), turned round. Outline overlap with 
 for nm,box in(('near',(300,0,800,620)),('run',(300,0,800,620)),('far',None)):
     s=Image.open(f'{sd}/{nm}.png').convert('RGB');s=s.crop(box) if box else s
     if nm=='far':
-        j,f=sheet('idle');f=f.crop((0,0,j['w'],j['h']));h=258;f=f.resize((int(f.width*h/ (f.getchannel('A').getbbox()[3]-f.getchannel('A').getbbox()[1])),int(f.height*h/(f.getchannel('A').getbbox()[3]-f.getchannel('A').getbbox()[1]))),3);s.paste(f,(150,545-f.height),f);s=s.crop((90,120,910,620))
+        j,f=sheet('idle');f=f.crop((0,0,j['w'],j['h']));h=258;f=f.resize((int(f.width*h/ (f.getchannel('A').getbbox()[3]-f.getchannel('A').getbbox()[1])),int(f.height*h/(f.getchannel('A').getbbox()[3]-f.getchannel('A').getbbox()[1]))),3);s.paste(f,(150,545-f.height),f);s=s.crop((60,120,880,620))
     r=min((H)/s.height,1.15);s=s.resize((int(s.width*r),int(s.height*r)),3);im.paste(s,(x,2*H+20));x+=s.width+8
 d.text((10,2*H+6),'IN THE REAL STREET, close, running; right: his drawing (left) and our body at game size',fill=(255,255,255));os.makedirs(os.path.dirname(out),exist_ok=True);im.save(out,quality=88)

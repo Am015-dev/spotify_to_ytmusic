@@ -56,3 +56,7 @@ body:not(.tall) .many:not(.tiny) .plate u{top:.5rem;left:auto;right:.35rem;text-
 @media(min-width:900px){#panel.nop #btns{grid-auto-rows:minmax(4rem,8.5rem);align-content:start}.p-jobs #btns{grid-auto-rows:minmax(4rem,6.4rem)!important}#plates{max-height:13rem}.duo #plates{max-height:19rem}#detail{max-height:14rem}.duo .plate .pic:not(.ic){width:4.2rem!important}#line{padding-left:0}}
 .gain{margin:0;max-width:15rem;font:900 1rem/1.08 litho,sans-serif;color:#fbeecb;text-shadow:0 1px 2px #000,0 0 8px #000}
 .tall #plates .plate{flex:1 1 0;min-width:0;max-width:7rem;justify-content:center;gap:.35rem}.tall #plates{justify-content:center}.tall .many:not(.duo):not(.tiny) #plates,.tall .duo #plates{justify-content:stretch}.tall #panel:not(.duo):not(.tiny) .plate .pic:not(.ic){width:3.6rem}
+.see{position:relative;display:block;width:5rem;min-height:44px}.see .pic{display:block;width:5rem}.see span:last-child:not(.pic){display:block;font:900 .94rem/1 litho;text-decoration:underline;text-underline-offset:2px;color:#7a3c06}.sheet .note{border-top:2px dashed #c9b382;padding-top:.5rem;text-align:center}
+.tag{font-size:1.12rem}#card.big{padding-top:1.2rem}#card.big small{font:900 1rem/1.15 litho;letter-spacing:0}.plate u .pic.ic{width:1.45em}.p-jobs .go small{font-size:1rem}
+.p-jobs .go em{display:block;line-height:1.1!important}
+@media(max-height:760px) and (max-width:899px){#card.big small{display:none}#card.big>b{font-size:1.6rem}#card.big{padding-bottom:.8rem}}
