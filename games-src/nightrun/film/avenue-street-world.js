@@ -71,6 +71,8 @@ function build(s,o){let sd=77;const r=()=>{sd=(Math.imul(sd,1664525)+1013904223)
   for(let x=x0+2.2;x<x1-1;x+=8.4)if(Math.abs(x-gx)>gw/2-.4)lampPost(x,FP-.45,i===5?VIO.map((v,k)=>v*.4+WHT[k]*.7):WHT);
   const near=x=>Math.abs(x-gx)<gw/2+.7;for(let k=0;k<4;k++){const x=x0+1+r()*(x1-x0-2);if(near(x)||i===3)continue;const q=(k+i)%4;if(q===0)bin(x,HW+1.3);else if(q===1){b(x,0,HW+.7,9,1.0,1.9,.8,[.10,.16,.24],0,undefined,[0,0,.35,.4]);b(x-.1,.75,HW+1.105,2,.62,1.0,.02,[1,1,1],0,[1,1],[0,0,.1,0]);b(x,1.72,HW+1.11,4,.86,.10,.03,HUE[i],4);lamp(x,1.2,HW+1.9,HUE[i],4);}else if(q===2){for(let n=0;n<3;n++)b(x+(n%2)*.62-.2,n>1?.55:0,HW+1.0,8,.6,.54,.55,[.36,.24,.13],0,undefined,[R(-.2,.2),0,.7,0]);}else{b(x,0,HW+.6,1,1.5,.42,.45,[.3,.3,.3],0,[3]);}}
  });
+ // low things along the near kerb, outside the field: rubbish, crates, concrete blocks with a warning lamp. Low, so nobody is hidden
+ for(let x=3,i=0;x<o.goal/s+14;x+=5.4,i++){const z=3.55+.35*r();if(i%3===0){b(x,0,z,1,1.5,.42,.42,[.24,.24,.23],0,[3],[.06,0,.7,0]);b(x+.5,.42,z,4,.12,.14,.12,ORG,7);lamp(x+.5,.6,z,ORG,3);}else if(i%3===1){b(x,0,z,8,.55,.34,.42,[.36,.24,.13],0,undefined,[.3,0,.7,0]);b(x+.62,0,z+.1,8,.5,.30,.4,[.30,.20,.11],0,undefined,[-.2,0,.7,0]);b(x+.1,.34,z,8,.44,.26,.36,[.34,.23,.12],0,undefined,[.6,0,.7,0]);}else for(let k=0;k<4;k++)b(x+(k%3)*.42,k>2?.26:0,z+.12*(k%2),0,.44,.32,.40,[.025,.027,.032],0,undefined,[r()*3,.12,.28,0]);}
  // posters: beside the shop doors and on the hoarding of the site
  for(let x=1;x<L+6;x+=2.9){if(r()<.45||G.some(g=>Math.abs(x-g[0])<g[1]/2+.5))continue;const w=6+Math.floor(r()*26);for(let k=0;k<1+(r()<.5);k++)b(x+k*.66,.62+.12*r(),HW+.235,12,.60,.86,.02,[1,1,1],0,[w,0,WORDS[w].length],[0,0,.5,0]);}
  b(L+44,0,HW-6,11,36,24,12,WALLS[0].slice(0,3),0,[.4,2]);

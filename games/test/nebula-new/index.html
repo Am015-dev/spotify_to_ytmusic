@@ -1645,6 +1645,7 @@ html.gxst-rest .gx-board{opacity:.4}
 .gxst-row .gxst-goal{flex:1;min-width:0;margin:0;font-size:15px;line-height:1.3}
 .gxst-row .gxst-btn,.gxst-row .gxst-ib{flex:none;min-width:44px;min-height:44px}
 .gxst-row .gxst-ib{color:var(--gxst-ink)}.gxst-row .gxst-re{font-size:20px;padding:0}
+.gxst-picker .gxst-hd b{white-space:normal}   /* a narrow slot: the title takes two lines instead of dots */
 
 /* ===== The table (last sheet, wins over the older ones): one type scale, one die, one token family, one caption line, a docked dice tray ===== */
 /* type scale on the board: 14 (plates, small labels) / 16 (body) / 18 (caption, buttons) / 22 (dice result) */
@@ -1758,14 +1759,14 @@ html.bf-wide #bfdial{left:8px;bottom:8px;transform:none;width:max(330px,calc(16.
 html.bf-wide #bfdial .dwin{flex-wrap:wrap}html.bf-wide #bfdial .dwd{height:66px;flex:1 1 200px}html.bf-wide #bfdial .dwin .btn.primary{flex:1 0 100%}html.bf-wide #bfdial .ditem{height:52px}
 #bfdial .ditem.on{background:#ffc86b;color:#10131f;outline:3px solid #fff}
 #bfdial .ditem em{position:absolute;top:-4px;right:-3px;width:18px;height:18px;border-radius:50%;font:800 14px/18px "Exo 2",sans-serif;text-align:center;background:#0c0f20;color:#ffd27a}
-#bfdial .ditem em.rk{background:#a01020;color:#fff}#bfdial .ditem em.rk.om,#bfdial .dkey em.rk.om{width:auto;min-width:0;padding:0 5px;border-radius:7px;right:-3px}
+#bfdial .ditem em.rk{background:#a01020;color:#fff}#bfdial .ditem em.rk.om,#bfdial .dkey em.rk.om{width:auto;min-width:0;padding:0 5px;border-radius:7px;right:0}
 #bfdial em.aim{background:#ffb84d}#bfdial em.aim svg{display:block;width:18px;height:18px;fill:none;stroke:#10131f;stroke-width:1.8}
 
 /* the dice tray: docked above the caption, never over the ships */
 #bfdice,#bfdice.res{left:0;right:0;top:auto;bottom:calc(var(--dbar,70px) - 1px);transform:none;transition:none;animation:none;min-width:0;max-width:520px;margin:0 auto;border-radius:14px 14px 0 0;border:3px solid #59627e;border-bottom:0;background:#141a33;box-shadow:inset 0 6px 14px rgba(0,0,0,.55);padding:10px 12px;display:grid;gap:6px;text-align:left}
 #bfdice[hidden]{display:none}
 #bfdice{contain:paint}/* tumbling dice stay inside the tray (their layers blanked a strip of the mat for a moment) */
-.bfd-r{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center;justify-content:stretch}
+.bfd-r{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;justify-content:stretch}
 .bfd-r .who{width:auto;text-align:left;font:600 14px/1.2 "Exo 2",sans-serif;color:#dfe3f2;white-space:normal}
 .bfd-r .who b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis}
 .bfd-r .dice{min-height:50px;gap:4px;margin:0}
@@ -1939,6 +1940,12 @@ html.bf-wide #bfdial.rt .dface{left:auto;right:max(16.5% + 8px,50% - 660px)}
 html.bf-wide #bfbtns:has(.btn:nth-child(7)) .btn{flex:0 1 166px;max-width:166px;min-height:44px;font-size:16px;padding:2px 4px;border-width:8px}
 html.bf #bftap .bfgo{flex:0 0 260px}
 #bfside .scard small{white-space:nowrap}
+
+/* small phones: the round and its phase stand one above the other, the badge never reaches the Ships button */
+@media (max-width:419px){html.ph.ph-p .gx-bar #phchip{flex-wrap:wrap;gap:0 4px;line-height:1.1;white-space:nowrap}}
+@media (max-width:389px){#bfdial .dwd{font-size:14px}#bfdial .dwd .rk{margin-left:4px}}
+/* the end card: no name plates through it */
+html:has(#bfban:not([hidden]) [data-keep]) #tags{visibility:hidden}
 
 
 /* ---- Boxes and cards (gx-boxes.js; the game sets the --bx colours): the boxes left, their cards right; on the phone one after the other ---- */
@@ -12019,7 +12026,7 @@ PHN.build=function(){if(PHN.built)return;PHN.built=true;
     c.innerHTML=`<button class="gx-ibtn" id="ph-focus" data-ph="focus" aria-pressed="false" aria-label="Focus on the active ship">${IC.focus}<small>Ship</small></button><button class="gx-ibtn" data-ph="zin" aria-label="Zoom in">${IC.plus}<small>Closer</small></button><button class="gx-ibtn" data-ph="zout" aria-label="Zoom out">${IC.minus}<small>Farther</small></button><button class="gx-ibtn" data-ph="fit" aria-label="Show the whole mat">${IC.fit}<small>All</small></button>`;head.insertBefore(c,head.firstChild);PHN.placeCtl()}
   {const bar=document.querySelector('.gx-bar'),sp=bar&&bar.querySelector('.gx-sp');if(sp&&!$('phcam')){const b=document.createElement('button');b.id='phcam';b.type='button';b.className='btn gx-tb ph-cam';b.setAttribute('aria-label','Camera: focus, zoom, whole mat');b.setAttribute('aria-expanded','false');b.innerHTML=IC.focus;bar.insertBefore(b,sp);
     let t=0;const R=document.documentElement;const close=()=>{R.classList.remove('camopen');b.setAttribute('aria-expanded','false')};const arm=()=>{clearTimeout(t);t=setTimeout(close,10000)};
-    b.addEventListener('click',()=>{if(R.classList.toggle('camopen')){const r=bar.getBoundingClientRect();R.style.setProperty('--cam-top',(r.bottom+4)+'px');b.setAttribute('aria-expanded','true');arm()}else close()});
+    b.addEventListener('click',()=>{if(R.classList.toggle('camopen')){const r=bar.getBoundingClientRect();const t=$('bftop');R.style.setProperty('--cam-top',(Math.max(r.bottom,t&&t.offsetHeight?t.getBoundingClientRect().bottom:0)+4)+'px');b.setAttribute('aria-expanded','true');arm()}else close()});
     document.addEventListener('pointerdown',e=>{if(!R.classList.contains('camopen'))return;if(e.target.closest('#phctl')){arm();return}if(e.target.closest('#phcam'))return;close()},true)}}
   const bar=document.querySelector('.gx-bar');if(bar&&!$('phchip')){const c=document.createElement('div');c.id='phchip';c.className='ph-chip';c.setAttribute('aria-live','polite');bar.insertBefore(c,bar.firstChild)}
   const dock=document.querySelector('.gx-dock');if(dock){const top=dock.querySelector('.gx-dock-top');
@@ -13394,7 +13401,7 @@ function shownXY(s){const m=V3.ships[s.id];if(!m)return {x:s.x,y:s.y};return {x:
 function rayGround(sx,sy){const c=V3.r.domElement;const v=new THREE.Vector2(sx/c.clientWidth*2-1,-(sy/c.clientHeight)*2+1);const rc=new THREE.Raycaster();rc.setFromCamera(v,V3.camera);const p=new THREE.Vector3();return rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),p)?p:null}
 // the part of the screen the mat gets: the same through a whole battle, whatever the tray, the dial or the caption need right now
 const rows=s=>{const v=dialOf(s).map(m=>m.t==='V'?-m.s:m.s)/* backwards lies under the others */;return Math.max(...v)-Math.min(...v)+1};
-function reserve(){if(WIDE())return 150;const my=alive().filter(mineS);const n=Math.max(1,...my.map(rows));return Math.max(340,n>5?364:104+47*n)/* 340: two-line buttons and the dice box, one under the other */}   // six speeds: a tighter dial
+function reserve(){if(WIDE())return 150;const my=alive().filter(mineS);const n=Math.max(1,...my.map(rows));return Math.max(G&&G.ships.length>4?400:340/* 5 ships and more: two rows of ship cards */,n>5?364:104+47*n)/* 340: two-line buttons and the dice box, one under the other */}   // six speeds: a tighter dial
 // phone: the tray under the board. Its line and buttons stand at its top edge, right under the board, always in the same place; cards and dice lie below them
 const tray=()=>Math.min(reserve(),ov.clientHeight*.585);   // .585: the dial with five speeds fits under the board (it covered the stern of 22 classes, 28 Dec)
 const barH=()=>{const e=[...btns.children].pop()||hint;return bar.hidden?0:Math.max(0,e.getBoundingClientRect().bottom-bar.getBoundingClientRect().top)};
@@ -13402,7 +13409,7 @@ const les=()=>typeof GXST!=='undefined'&&!!GXST.active();
 const dockTop=()=>R.classList.contains('gxst-dock-top')?parseFloat(R.style.getPropertyValue('--gxst-dock-h'))||0:0;   // the lesson card above the board
 function fit(pts,minW){if(!v3()||!pts.length)return;const C=V3.cam,cam=V3.camera,from=Object.assign({},C);const c=V3.r.domElement,Wd=c.clientWidth,Ht=c.clientHeight;
   const dh=dockTop();
-  const tp=Math.max((WIDE()?64:50)+(G&&G.ms&&!WIDE()?Math.max(22,(e=>e&&!e.hidden?e.offsetTop+e.offsetHeight-60:0)($('bfms'))):0),dh+6),bt=tray(),sd=WIDE()?6+Wd*.165:8;
+  const tp=Math.max((WIDE()?64:50)+(G&&G.ms&&!WIDE()?Math.max(22,(e=>e&&!e.hidden?e.offsetTop+e.offsetHeight-60:0)($('bfms'))):0),dh+6),bt=tray()+(WIDE()?0:12)/* a ship's ring is wider than its hull */,sd=WIDE()?6+Wd*.165:8;
   let a=1e9,b=-1e9,d=1e9,e=-1e9;for(const p of pts){a=Math.min(a,p.x);b=Math.max(b,p.x);d=Math.min(d,p.y);e=Math.max(e,p.y)}
   const grow=(l,h,M)=>{const w=Math.min(M,Math.max(minW,h-l)),m=Math.max(w/2,Math.min(M-w/2,(l+h)/2));return [m-w/2,m+w/2]};[a,b]=grow(a,b,MATX);[d,e]=grow(d,e,MAT);
   const box=[{x:a,y:d},{x:b,y:d},{x:a,y:e},{x:b,y:e}];C.tx=S3((a+b)/2);C.tz=S3(MAT-(d+e)/2);
@@ -13659,7 +13666,7 @@ function dialPlan(s){const b=B(s),L=dialList(s),pick=UI.draft[s.id];const el=dia
       return `<div class="ditem ${exColor(s,m).c}${rk?' danger':''}${o.no?' no':''}" role="button" data-k="${k}" aria-label="${esc(mvWords(m)+': '+mvReason(s,m).map(r=>r[1]).join(', '))}" style="grid-column:${dcol(m)};grid-row:${1+top-(m.t==='V'?-m.s:m.s)}">${mvLabel(m)}${m.hg?`<small class="den">⚡${m.e}</small>`:''}${offMat(s,m)?'<em class="rk om">out</em>':rk?'<em class="rk">!</em>':aim?`<em class="aim">${AIM}</em>`:''}</div>`}).join('');face.classList.toggle('six',!lp&&L.some(o=>o.m.t==='K'));face.classList.toggle('seven',lp);face.classList.toggle('tall',rows(s)>5)}
   face.querySelectorAll('.ditem').forEach(it=>it.classList.toggle('on',L[+it.dataset.k].i===pick));
   el.hidden=false;const m=pick!=null&&dialOf(s)[pick];dialSide(s);
-  el.querySelector('.dwin').innerHTML=`<button class="dback" type="button" data-bf="dclose" aria-label="Back">◀</button><div class="dwd">${m?`<b>Set ${esc(mvWords(m).replace(/^./,c=>c.toLowerCase()))}?</b>`+mvReason(s,m).map(r=>`<span class="${r[0]}">${esc(r[1])}</span>`).join(''):`<b>Tap a move for ${esc(shortName(s))}</b><span class="dkey"><em class="aim">${AIM}</em> shot ahead <em class="rk">!</em> rock <em class="rk om">out</em> lost${s.huge?' ⚡ energy':''}</span><span>${s.stress?'Stressed: only green moves clear it':Math.abs(shipDeg(s))>45?'Left and right as the pilot sees them':'The rivals will move too'}</span>`}</div><button class="btn primary" type="button" data-bf="dlock" ${m?'':'disabled'}>Set ✓</button>`;
+  el.querySelector('.dwin').innerHTML=`<button class="dback" type="button" data-bf="dclose" aria-label="Back">◀</button><div class="dwd">${m?`<b>Set ${esc(mvWords(m).replace(/^./,c=>c.toLowerCase()))}?</b>`+mvReason(s,m).map(r=>`<span class="${r[0]}">${esc(r[1])}</span>`).join(''):`<b>Tap a move for ${esc(shortName(s))}</b><span class="dkey"><em class="aim">${AIM}</em> shot <em class="rk">!</em> rock <em class="rk om">out</em> lost${s.huge?' ⚡ energy':''}</span><span>${s.stress?'Stressed: only green clears it':Math.abs(shipDeg(s))>45?'Sides as the pilot sees them':'The rivals will move too'}</span>`}</div><button class="btn primary" type="button" data-bf="dlock" ${m?'':'disabled'}>Set ✓</button>`;
   if(m){const p=finalPose(s,b,m);pathW(tplPoints(s,b,m,4),'bfp on '+exColor(s,m).c);ghostW(s,m,exColor(s,m).c+' on',true);if(!offMat(s,m))inArcOf(s,p).forEach(x=>BF.mark[x.e.id]=GOLD)}
   BF.mark[s.id]=GOLD;setHint('');setBtns('');finger(null)}
 function actionUI(s){if(!s)return;BF.mark[s.id]=GOLD;const acts=actionsFor(s);const rec=recAct(s);
@@ -13799,7 +13806,7 @@ function shipBox(s,c){const m=V3.ships[s.id],p=shownXY(s),q=px(p.x,p.y,1),r=ship
   if(m){const B3=new THREE.Box3().setFromObject(m),v=new THREE.Vector3();let l=1e9,t=1e9,rt=-1e9,bt=-1e9;if(!B3.isEmpty()){for(let i=0;i<8;i++){v.set(i&1?B3.max.x:B3.min.x,i&2?B3.max.y:B3.min.y,i&4?B3.max.z:B3.min.z).project(V3.camera);const X=(v.x+1)/2*c.width+c.left,Y=(1-v.y)/2*c.height+c.top;l=Math.min(l,X);rt=Math.max(rt,X);t=Math.min(t,Y);bt=Math.max(bt,Y)}
     if(rt-l<r*5&&bt-t<r*5)b=[Math.min(b[0],l),Math.min(b[1],t),Math.max(b[2],rt),Math.max(b[3],bt)]/* a glow far out is not the hull */}}return b}
 function fanTags(){const L=V3.labels;if(!L)return;V3.camera.updateMatrixWorld();const o=ov.getBoundingClientRect(),c=V3.r.domElement.getBoundingClientRect(),low=bar&&!bar.hidden?bar.getBoundingClientRect().top:o.bottom,high=Math.max(o.top,...[top,$('bfms')].filter(e=>e&&!e.hidden&&e.offsetHeight).map(e=>e.getBoundingClientRect().bottom));/* below the score bar */
-  const S=alive().map(s=>({el:L[s.id],b:shipBox(s,c)})),got=S.map(a=>a.b);
+  const S=alive().map(s=>{const b=shipBox(s,c),it=BF.items.find(i=>i.ring&&i.ship===s.id),q=it&&it.el.getBoundingClientRect();/* the plate keeps off the ring too */return {el:L[s.id],b:q&&q.width?[Math.min(b[0],q.left),Math.min(b[1],q.top),Math.max(b[2],q.right),Math.max(b[3],q.bottom)]:b}}),got=S.map(a=>a.b);
   for(const e of document.querySelectorAll('#bfl>:not(.bfring):not(.bfspot):not(.bfrlab),#bfdial:not([hidden]) .dwin,#bfdial:not([hidden]) .dface')){const q=e.getBoundingClientRect();if(q.width)got.push([q.left,q.top,q.right,q.bottom])}
   const T=S.filter(a=>a.el&&a.el.offsetWidth).map(a=>({a,el:a.el,q:a.el.getBoundingClientRect()})).sort((m,n)=>n.a.b[3]-m.a.b[3]);
   for(const {a,el,q} of T){const w=q.width,h=q.height,x=q.left-(el._dx||0),y=q.top-(el._dy||0),[l0,t0,r0,b0]=a.b,mx=(l0+r0-w)/2,my=(t0+b0-h)/2;
@@ -14480,7 +14487,7 @@ addEventListener('load',()=>{try{if(UI.info)render()}catch(e){}});
   function over() { return C.dock === 'top' && !!C.overBar; }
   // overBar: the card stands in the top bar's place, and the game rests whenever the card asks something (picker, win, fail): one voice at a time
   function rest() {
-    if (!C.overBar) return; var on = S.open && over(), r = on && S.phase !== 'play', de = D.documentElement, app = $('.gx-app');
+    if (!C.overBar) return; var on = S.open && over(), r = S.open && S.phase !== 'play', de = D.documentElement, app = $('.gx-app');
     de.classList.toggle('gxst-over-bar', on); de.classList.toggle('gxst-rest', r); if (app) app.inert = r;
   }
   function render() {
@@ -14498,7 +14505,7 @@ addEventListener('load',()=>{try{if(UI.info)render()}catch(e){}});
     var hd = mk('div', 'gxst-hd');
     hd.appendChild(mk('b', null, S.phase === 'picker' ? 'Learn by playing' : (S.i + 1) + '/' + C.scenarios.length + ' ' + s.title));
     hd.appendChild(mk('span', 'gxst-sp'));
-    if (!over()) hd.appendChild(btn('gxst-ib', '–', 'Minimise', function () { S.min = true; render(); }));
+    if (!C.overBar || S.phase === 'play') hd.appendChild(btn('gxst-ib', '–', 'Minimise', function () { S.min = true; render(); }));
     hd.appendChild(btn('gxst-ib', '×', 'Close', function () { GXST.close(); }));
     W.appendChild(hd);
     var ft = mk('div', 'gxst-ft');

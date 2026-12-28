@@ -41,3 +41,5 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 35 | pancake-clutter | done 22:34 | on the test page, seen on the phone size |
 | 44 | Nightrun fight moves (punch, lunge, charge, hit, turn, heavy) from the owner's frames; owns avenue-street-cast.js | ready after 41 and 42 hand over STREETKEYS | Opus |
 | 45 | tables-calm: Dome Sweet Dome and Crumb Robbery as calm as Pancake Derby (Rumpus is row 40) | running | proof/calm/round-1.jpg about 23:10 |
+| 32, 34 | nightrun-hits, redline-clutter | done 22:40 | on the test pages |
+| 43 | drawn figures `?men=drawn` | playable 22:41, seen on laptop and phone, link sent; worker still polishing (pale halo round the figures too strong) | owner chooses: his drawings or 3D bodies (41, 42) |
