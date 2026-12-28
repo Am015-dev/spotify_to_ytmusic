@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex"><script>{const p="test:",s=Storage.prototype,g=s.getItem,t=s.setItem,r=s.removeItem;s.getItem=function(k){return g.call(this,p+k)};s.setItem=function(k,v){return t.call(this,p+k,v)};s.removeItem=function(k){return r.call(this,p+k)}}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Great Crumb Robbery: film quality</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Bree;src:url(bree-serif.woff2) format('woff2');font-display:block}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b1020}
+body{font:400 19px/1.2 Bree,Georgia,serif;color:#2a2030;--w:72px;--h:94px;--gap:5px}
+#stage,#ui{position:fixed;bottom:0;left:50%;transform-origin:50% 100%}#ui{height:0}#stage>*{position:absolute}
+#set,#film{left:0;top:0;width:100%;height:100%;display:block}
+#moment{opacity:0;object-fit:fill;-webkit-mask:linear-gradient(#0000,#000 12px,#000 calc(100% - 12px),#0000),linear-gradient(90deg,#0000,#000 12px);-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#000 12px,#000 calc(100% - 12px),#0000) intersect,linear-gradient(90deg,#0000,#000 12px)}
+#cut{position:fixed;inset:0;background:#0b1020;opacity:0;pointer-events:none;transition:opacity .25s}#cut.on{opacity:1}
+/* thick cardboard: grey core at the lower edge, printed cream face, two half holes like an old railway ticket */
+.card,#line{background:#f3e4c2;box-shadow:inset 0 0 0 3px #f3e4c2,inset 0 0 0 4.5px var(--c,#a8324a),0 3px 0 #a18f6c,0 8px 14px #05081499}
+#line{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:64px;margin:0;display:grid;place-items:center;text-align:center;text-wrap:balance;padding:4px 26px;border-radius:5px;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat}
+#cards{position:absolute;left:0;right:0;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 74px);display:flex;justify-content:center;gap:var(--gap)}
+.card{position:relative;flex:none;width:var(--w);height:var(--h);border-radius:5px;overflow:hidden}
+.card img{transform:scale(1.28) translateY(2%);-webkit-mask:linear-gradient(#000 77%,#0000 83%);mask:linear-gradient(#000 77%,#0000 83%)}.card svg{stroke-opacity:.9}.card img,.card svg{position:absolute;left:4%;top:3%;width:92%;height:auto;aspect-ratio:1;display:block}.card svg{fill:none;stroke:#a8324a;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;z-index:-1}.card{isolation:isolate}.card b{position:absolute;left:0;right:0;bottom:7px;font-weight:400;font-size:16px;line-height:1;text-align:center}
+.card i{position:absolute;inset:0;font-style:normal;display:grid;place-items:center;font-size:44px;color:#fff;background:repeating-linear-gradient(135deg,#0000 0 7px,#0002 7px 9px),var(--c);box-shadow:inset 0 0 0 4px var(--c),inset 0 0 0 6px #fff6}.card i.dark{color:#2a2030}
+.card.up i{display:none}.card.done:after{content:'';position:absolute;right:7px;top:7px;width:13px;height:13px;border-radius:50%;background:#2a2438;box-shadow:inset 0 2px 2px #000b}
+#tag{transform:translate(-50%,-100%);background:#ffd24a;color:#2a2030;font-size:24px;line-height:1;padding:6px 10px;border-radius:5px;box-shadow:0 3px 0 #a87a14,0 6px 10px #05081488;display:none}
+body.wide{font-size:30px;--w:158px;--h:200px;--gap:16px}.wide #line{left:50%;right:auto;transform:translateX(-50%);width:880px;height:78px;bottom:24px}.wide #cards{bottom:120px}.wide .card b{font-size:30px;bottom:14px}.wide .card i{font-size:92px}.wide .card.done:after{width:22px;height:22px;right:12px;top:12px}.wide #tag{font-size:40px;padding:8px 16px}
+</style></head><body>
+<div id="stage" role="img" aria-label="A model railway at night on a hobby table: small painted raccoon robbers raid a tin train and their plans go wrong"><img id="set" alt=""><video id="moment" muted playsinline preload="auto" aria-hidden="true"></video><canvas id="film"></canvas><div id="tag">+3</div></div>
+<div id="ui"><div id="cards"></div><p id="line"><span id="say" role="status">&nbsp;</span></p></div><div id="cut"></div>
+<script src="film.js"></script><script>FILM.start()</script>
+</body></html>
+<a href="../" style="position:fixed;z-index:99999;right:8px;top:calc(56px + env(safe-area-inset-top));background:#000b;color:#fff;font:600 15px/1 system-ui;padding:13px 14px;border-radius:9px;text-decoration:none">Tests</a>

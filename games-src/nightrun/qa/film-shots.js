@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Pictures of the running flight in the film look: OUT=dir FILE=index.html Q='&film=0' AT=12,30 ST=1 [BOSS=1] [DI=0..4 district] [TAG=name] [ONLY=phone|pc] NODE_PATH=$(npm root -g) node qa/film-shots.js
+// Pictures of the running flight in the film look: OUT=dir FILE=index.html Q='&film=0' AT=12,30 ST=1 [BOSS=1] [DI=0..4 district] [TAG=name] [W=2048 H=1085 laptop size] [ONLY=phone|pc] NODE_PATH=$(npm root -g) node qa/film-shots.js
 const L = require('./lib.js'), E = process.env, OUT = E.OUT || '/tmp/film', at = (E.AT || '14').split(',').map(Number); require('fs').mkdirSync(OUT, { recursive: true });
 (async () => {
   const b = await L.boot(['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']), base = b.base.replace('index.html', E.FILE || 'index.html');
-  await Promise.all([['phone', 402, 874, true], ['pc', 1440, 860, false]].filter(d => !E.ONLY || d[0] === E.ONLY).map(async ([n, w, h, touch]) => {
+  await Promise.all([['phone', 402, 874, true], ['pc', +(E.W || 1440), +(E.H || 860), false]].filter(d => !E.ONLY || d[0] === E.ONLY).map(async ([n, w, h, touch]) => {
     const p = await L.open(b.br, base, w, h, '?nomusic=1&sim=1' + (E.Q === undefined ? '&film=0' : E.Q), null, touch);
     await p.evaluate(async st => { const m = __mnr; m.startStory(st); m.simOn(true); for (const k in m.ART.ANIM.s) if (/^(ship|fx|boss)/.test(k)) m.ART.anim(k); await new Promise(r => setTimeout(r, 3500)); }, +(E.ST || 1));
     for (let i = 0; i < 40 && !await p.evaluate(() => { __mnr.render(__mnr.G.t, 0); return FILMV.on || FILMV.why || SET_classic(); function SET_classic() { return __mnr.SET.look === 'classic' || /classic/.test(location.search); } }); i++) await L.sleep(200);
