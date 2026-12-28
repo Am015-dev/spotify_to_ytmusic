@@ -6,7 +6,7 @@
 // An overlap = two visible texts, buttons or boxes, neither inside the other, that share more than 2 x 2 points, still there a second later (so nothing that only flies by or settles).
 //   A box counts only when it lies ON a text or button. What lies under an open window (role=dialog, or a sheet over 45 % of the screen) is not on the screen.
 //   The lesson card (gx-scenario-tutor) is no window while a lesson runs: it may cover nothing.
-// Cut = text that runs out of a box that hides the rest (a box that scrolls is fine) or over the edge of the screen. Exit 1 when anything was found.
+// Cut = text that runs out of a box that hides the rest (a box that scrolls is fine), over the edge of the screen, or out of the side of its visible box. Exit 1 when anything was found.
 'use strict';
 const fs = require('fs'), path = require('path'), gx = require('./gx-serve.js'), { chromium } = require('playwright');
 const SRC = path.resolve(__dirname, '..'), A = process.argv.slice(2), arg = (k, d) => { const i = A.indexOf('--' + k); return i < 0 ? d : A[i + 1]; };
@@ -35,6 +35,10 @@ const PAGE = () => {
           if (r) { const lh = parseFloat(c.lineHeight) || 0, pad = Math.max(0, (r[3] - r[1] - Math.max(lh, parseFloat(c.fontSize))) / 2); if (own.length === 1 && pad < 12 && r[3] - r[1] < parseFloat(c.fontSize) * 1.6) { r[1] += Math.min(pad, 4); r[3] -= Math.min(pad, 4); }   // the letters, not the air above and below them
             const k = clip(e, r); if (big(k.q)) { items.push({ e, k: 'text', r: k.q, L: L.length > 1 ? L.map(l => cut(l, k.q)) : null });
               if (k.hard || k.hard === null && (r[0] < -2 || r[1] < -2 || r[2] > W + 2 || r[3] > H + 2)) { const s = k.hard; if (!s || !(c.webkitLineClamp > 0 && 0)) cuts.push({ e, by: s ? nm(s) : 'the screen edge' }); } } }
+        }
+        if (own.length && !btn) for (let p = e.parentElement, i = 0; p && i < 4; p = p.parentElement, i++) {   // words that run out of the side of the visible box they stand in (words made by css count too)
+          const pc = getComputedStyle(p), bg = (pc.backgroundColor.match(/[\d.]+/g) || []).map(Number); if (c.position === 'absolute' || c.position === 'fixed') break; if (!(bg.length === 3 || bg[3] > .5 || parseFloat(pc.borderLeftWidth) > 0)) continue;
+          const o = R(e), b = R(p); if (big(clip(e, o).q) && (o[2] > b[2] + 1 || o[0] < b[0] - 1)) cuts.push({ e, by: 'the side of ' + nm(p) }); break;
         }
         if (btn) { const k = clip(e, R(e)); if (big(k.q)) items.push({ e, k: 'button', r: k.q }); continue; }
         const a = (c.backgroundColor.match(/[\d.]+/g) || []).map(Number), solid = (a.length === 3 || a[3] > .5) || c.borderImageSource !== 'none' || c.backgroundImage !== 'none';
