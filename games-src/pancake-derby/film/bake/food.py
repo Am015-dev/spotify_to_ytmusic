@@ -43,7 +43,7 @@ def soft(col, sss=.3, rough=.5, coat=0., bump=.15, k=9.):   # butter, cream, dou
 def bread():
     g = G('bread'); c = g.X('ShaderNodeAttribute', attribute_name='Col'); n = g.noise(k=16, d=7, rough=.72); fine = g.noise(k=48, d=3, rough=.6); c = g.mix(g.ramp(n, .42, .66, 0, .5), c, g.mix(1., c, (.62, .48, .36), 'MULTIPLY')); return g.done(g.bsdf(c, .82, 0., g.bump(g.math('ADD', g.math('MULTIPLY', n, .5), g.math('MULTIPLY', fine, .6)), .40, .018), Subsurface_Weight=.12, Subsurface_Radius=(.5, .25, .1), Subsurface_Scale=.05, Sheen_Weight=.15))
 @memo
-def linen(base='#ddd0b8', band='#4f7590'):
+def linen(base='#d6c8ae', band='#2f618c'):
     """woven cloth: single threads, crossing bands (where two bands cross it is darkest), slubs"""
     g = G('linen'); X = g.X('ShaderNodeSeparateXYZ', {0: g.tc.outputs['Object']}, out=0); Z = g.X('ShaderNodeSeparateXYZ', {0: g.tc.outputs['Object']}, out=2); K = 150.
     def stripes(v):
@@ -61,7 +61,7 @@ def cake(rim, top, brown, R, H, waffle=False):
     waist = g.mix(g.ramp(m, .35, .7), tuple(M.np_min(c * 1.05 + .02)), tuple(c * (.90, .84, .76))); waist = g.mix(g.math('MULTIPLY', g.math('SUBTRACT', 1., po), .6), waist, tuple(c * .42))
     if waffle: face = g.mix(g.ramp(m, .3, .7), tuple(t), tuple(b)); f = g.ramp(g.noise(k=2.5), .3, .7, .35, .85); col = g.mix(f, waist, face)
     else:
-        face = g.mix(g.ramp(n, .42, .56), tuple(M.np_min(t * 1.15)), tuple(b)); face = g.mix(g.ramp(m, .56, .64, 0, .8), face, tuple(b * .40)); face = g.mix(g.math('MULTIPLY', g.ramp(rr, .70, .80), g.ramp(m, .36, .50)), face, tuple(M.np_min((c + (.80, .55, .25)) * .5)))
+        face = g.mix(g.ramp(n, .42, .60, 0, .75), tuple(M.np_min(t * 1.1)), tuple(b)); face = g.mix(g.ramp(m, .56, .64, 0, .8), face, tuple(b * .40)); face = g.mix(g.math('MULTIPLY', g.ramp(rr, .70, .80), g.ramp(m, .36, .50)), face, tuple(M.np_min((c + (.80, .55, .25)) * .5)))
         col = g.mix(g.math('MULTIPLY', g.ramp(up, .66, .90), g.ramp(rr, 1.02, .90)), waist, face)
     col = g.mix(g.ramp(g.ao(.12), .1, .8, .45, 0), col, tuple(b * .25)); h = g.math('ADD', g.math('MULTIPLY', m, .7), g.math('MULTIPLY', po, .6)); return g.done(g.bsdf(col, .64, 0., g.bump(h, .55, .035), Subsurface_Weight=.30, Subsurface_Radius=tuple(M.np_min(c + .15)), Subsurface_Scale=.10, Sheen_Weight=.1))
 @memo
