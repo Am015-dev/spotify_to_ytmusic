@@ -97,3 +97,12 @@
   NE.err = e => { if (!NE.e1) { NE.e1 = 1; console.error('film near', e); } };
   hubTrafficStep = (f => function (dt) { NE.t += dt; NE.n++; return f.apply(this, arguments); })(hubTrafficStep);
 }
+/* DRY AND CLEAN (owner, 28 Dec: "enough with the wet roads", "dark muddy cars"): takes back what 60-ladder.js lays over the road, the walls and the picture. Its houses, dark corners and glow stay */
+if (FILM.ladder && FILM.ladder.step > 0 && FILM.pass >= 1) { const C = THREE.ShaderChunk, need = (s, a, b) => { if (!s.includes(a)) throw Error('near: 60-ladder.js has changed: ' + a.slice(0, 50)); return s.replace(a, () => b); };
+  let s = C.normal_fragment_maps; const a = s.indexOf('  vec2 w=(cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz).xz; float dry'), b = s.indexOf('#else', a); if (a < 0 || b < 0) throw Error('near: the ladder\'s road has changed');
+  s = s.slice(0, a) + s.slice(b);   // slabs, oil and brown dust on the road
+  s = need(s, 'pale*=.25; dirt*=.6;', 'pale=dirt=0.;'); C.normal_fragment_maps = need(s, 'diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(l)', 'pale*=.4; dirt*=.18; diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(l)');   // streaks down the walls: a hint
+  const m = FX.material; m.fragmentShader = need(m.fragmentShader, 'if(uLadF>.5){', 'if(uLadF>9.){'); m.needsUpdate = true;   // a second film curve on top of BASE's: darker shadows, yellow lights
+  const L = composer.passes.find(p => p.half && p.full); if (L) { L.half.fragmentShader = need(L.half.fragmentShader, 'if(uStep>3.5){', 'if(uStep>9.){'); L.full.fragmentShader = need(need(L.full.fragmentShader, 'mix(.25,1.,h.r)', 'mix(.42,1.,h.r)'), 'vec3(.004,.004,.012)', 'vec3(.010,.016,.034)'); L.half.needsUpdate = L.full.needsUpdate = true; }   // low dust and rays lay a beige veil over the street
+  let puff = 0; composer.render = (f => function () { if (!puff) scene.traverse(o => { if (o.name === 'ladder' && o.isInstancedMesh && o.material.uniforms && o.material.uniforms.c) { o.count = 0; puff = 1; } }); return f.apply(this, arguments); })(composer.render);   // brown puffs behind the wheels of a car on clean asphalt
+}
