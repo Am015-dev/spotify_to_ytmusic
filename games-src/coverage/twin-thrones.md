@@ -88,12 +88,12 @@
 | Fleet guild: one single city for brown and grey together |  | in | logic-test.js R95 |
 | Coin effects of yellow cards count only when built |  | in | cards-test.js |
 
-### The far-row wonder (small gift card) (2015, on by default): incomplete
+### The far-row wonder (small gift card) (2015, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Wonder card, 2 points | 1 | 1 | in | BOOK |
-| Its build cost | 1 | 0 | not public: searched the publisher's leaflet (effect and points only, no cost), retailer pages, fan listings; ours has the cost of the nearest wonder, 2 clay 2 glass 1 papyrus | FORUM |
+| Its build cost | 1 | 1 | in: 1 wood, 2 clay, 1 glass, 1 papyrus, read on the card in a workshop mod (27 Dec, content/differences.md) | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

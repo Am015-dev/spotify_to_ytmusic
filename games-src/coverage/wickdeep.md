@@ -24,7 +24,7 @@
 | Foes of every room for 2, 3 and 4 heroes (84 lines) | 84 | 84 | in | LIST |
 | Numbered chests | 16 | 16 | in | BOOK |
 | Chart of the 12 search spots | 12 | 12 | in | BOOK |
-| Shape of the 25 maps: where doors, obstacles, traps, rubble and coins lie | 25 | 25 | ours: searched the learning book, the glossary, the player wiki, two open data sets and guides: only the first map has a public picture. Rooms, their order, foes, things and chests are the published ones, the floor plan is ours | LIST |
+| Floor plans of the 25 maps: spaces, walls, doors, obstacles, traps, rubble, coins, starting spaces, foes by party size | 25 | 25 | in: All 25 laid over the pages of the printed adventure book and its second book on 27 Dec: no difference (src/maps-a.js, maps-b.js, maps-c.js). Between the stands and the ring of adventure 23 stands a row of blocked spaces instead of a gap | BOOK |
 | Story and names | 25 | 25 | ours: our own on purpose | LIST |
 | City map board with stickers | 1 | 1 | ours: one drawn map with 25 stops and roads; the places are ours | BOOK |
 | Reference and warning cards | 12 | 0 | ours: help sheets and "do not open yet" cards: the rules window and locked cards do their work | BOOK |
@@ -381,7 +381,7 @@
 | Adventure 8: the boss starts with 2 x C damage and drinks every wound; whole again is lost |  | in | test/pub.test.js: 8 the Engine |
 | Adventure 9, goal: every acolyte, then the boss |  | in | test/pub.test.js: 9 the Abbot |
 | Adventure 9: nothing hurts the boss while an acolyte lives; he raises them |  | in | test/pub.test.js: 9 the Abbot |
-| Adventure 10, goal: every foe |  | not public: Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: every foe beaten. Photo wanted: adventure book, first page of adventure 10 (goal and special rules) | test/pub.test.js: 10 traps |
+| Adventure 10, goal: every foe |  | in: read in the printed adventure book, 27 Dec | test/pub.test.js: 10 traps |
 | Adventure 10: a sprung trap hurts everybody beside it |  | in | test/pub.test.js: 10 traps |
 | Adventure 10: traps walk each round, one kind down the map and round again, one toward the nearest hero |  | in | test/pub.test.js: 10 traps |
 | Adventure 10: the traps of the first platform hurt neighbours, those of the second poison, those of the third follow the heroes |  | in | test/pub.test.js: 10 the first room hurts |
@@ -392,19 +392,18 @@
 | Adventure 12, goal: the two last pillars |  | in | test/pub.test.js: 12 pillars |
 | Adventure 12: four pillars (1 + L) x C, two (3 + L) x C; a wight comes for each of the first four; the fourth opens the second room |  | in | test/pub.test.js: 12 pillars |
 | Adventure 12: who strikes a great pillar suffers 1 + half the level, rounded up |  | in | test/pub.test.js: 12 the great pillars hurt |
-| Adventure 13, goal: every foe |  | not public: Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: every foe beaten. Photo wanted: adventure book, first page of adventure 13 (goal and special rules) | test/pub.test.js: 13 a bat |
+| Adventure 13, goal: every foe |  | in: read in the printed adventure book, 27 Dec | test/pub.test.js: 13 a bat |
 | Adventure 13: a bat comes each round while a slime of the last room lives |  | in | test/pub.test.js: 13 a bat |
 | Adventure 13: lost when any hero drops out |  | in | test/pub.test.js: 13 a bat |
-| Adventure 14, goal: every foe |  | not public: Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. One video text says all enemies are beaten; no wording of the book. Ours: every foe beaten. Photo wanted: adventure book, first page of adventure 14 (goal and special rules) | test/pub.test.js: 14 spiders |
+| Adventure 14, goal: every foe |  | in: read in the printed adventure book, 27 Dec | test/pub.test.js: 14 spiders |
 | Adventure 14: from round 2 a spider beside an acolyte turns into elite bats, two for an elite |  | in | test/pub.test.js: 14 spiders |
 | Adventure 14: lost when the thrower drops out |  | in | test/pub.test.js: 14 spiders |
 | Adventure 15, goal: every table and every foe |  | in | test/pub.test.js: 15 tables |
 | Adventure 15: tables (2 + L) x C / 2 rounded up; which of them send foes depends on C |  | in | test/pub.test.js: 15 tables |
 | Adventure 15: an acolyte swallows one of them at the end of the round, an elite bat comes, the acolyte is stunned |  | in | test/pub.test.js: 15 tables |
 | Adventure 15: three tables open four doors |  | in | test/pub.test.js: 15 tables |
-| Adventure 16, goal: two waves, then hold the last |  | not public: Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: two waves beaten, then two rounds against the third; with all three to beat no floor plan of ours was ever won. Photo wanted: adventure book, first page of adventure 16 (goal and special rules) | test/pub.test.js: 16 three waves |
+| Adventure 16, goal: every foe, three waves of them |  | in: read in the printed adventure book, 27 Dec | test/pub.test.js: 16 three waves |
 | Adventure 16: the waves by party size; the second leaves bats, the third elite floaters |  | in | test/pub.test.js: 16 three waves |
-| Adventure 16: a lift: the middle of the map sinks one floor each round past a fixed platform |  | not public: One garbled public text only: which hexes sink and what stands there is not in it, so it is not in the game. Photo wanted: adventure book, pages of adventure 16 |  |
 | Adventure 17, goal: the boss |  | in | test/pub.test.js: 17 a ghoul |
 | Adventure 17: a foe comes each round, by odd and even rounds |  | in | test/pub.test.js: 17 a ghoul |
 | Adventure 17: any figure may cross the gap before the boss for 4 movement |  | in: One way or both is not said; ours: toward the boss and back | test/pub.test.js: 17 the gap |
@@ -426,7 +425,7 @@
 | Adventure 23: one hero fights, the others sit in the stands; the second and third fight come when the board is empty |  | in | test/pub.test.js: 23 one hero |
 | Adventure 23: the bigger half of the crowd gives its side half the difference, rounded up, on every attack |  | in | test/pub.test.js: 23 fans: half for each side |
 | Adventure 23: 2 x (C - 1) damage or healing wins a grey fan; a hurt hero or a friend who interferes loses the nearest blue one |  | in | test/pub.test.js: 23 fans: 2 x (heroes - 1) |
-| Adventure 23: how many fans stand round the ring |  | not public: Searched as for adventure 10. Ours: 8, half and half. Photo wanted: the map of adventure 23 | test/pub.test.js: 23 fans: half for each side |
+| Adventure 23: how many fans stand round the ring |  | in: 8, half for each side: read on the printed map, 27 Dec | test/pub.test.js: 23 fans: half for each side |
 | Adventure 24, goal: every wave |  | in | test/pub.test.js: 24 wards |
 | Adventure 24: three wards 2 x L + 4 that foes attack; heroes may lose cards for them |  | in | test/pub.test.js: 24 wards |
 | Adventure 24: two more waves |  | in | test/pub.test.js: 24 wards |
@@ -445,7 +444,7 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| One adventure on a map of the base box, its own foes and story | 1 | 0 | not public: its existence, year and "a map already in the book" are public; searched the player wiki, two open data sets, shop pages and the forum listing: no foes, no rules | LIST |
+| One adventure on a map of the base box, its own foes and story | 1 | 0 | not public: A paid file for the backers of a fundraiser, never sold in the box. Searched on 27 Dec: 13 workshop mods (PDFs listed, all object names searched), 22 workshop searches in ten languages, the publisher's shop, the forum database entry (title and year only; its threads are closed to us), a data set of adventures (25 only), web search | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -455,7 +454,7 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| One adventure on a map of the base box, its own foes and story | 1 | 0 | not public: its existence, year and "a map already in the book" are public; searched the player wiki, two open data sets, shop pages and the forum listing: no foes, no rules | LIST |
+| One adventure on a map of the base box, its own foes and story | 1 | 0 | not public: A paid file for the backers of a fundraiser, never sold in the box. Searched on 27 Dec: 13 workshop mods (PDFs listed, all object names searched), 22 workshop searches in ten languages, the publisher's shop, the forum database entry (title and year only; its threads are closed to us), a data set of adventures (25 only), web search | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

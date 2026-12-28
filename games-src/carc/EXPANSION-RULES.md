@@ -459,7 +459,7 @@ Pieces: Land tiles (each shows 2 arrows at its road ends, of 3 kinds): 12.
 - [exception, BOOK] Combinations: None official
 
 ## x49: Wagers (2022)
-Pieces: Betting tiles: 10 (all 10 faces read from pictures); Chips: 36, six a seat: 2/6, 3/6, 4, 4/7+, 5/8+ (on the sheet) and 3/5 (ours).
+Pieces: Betting tiles: 10 (all 10 faces read from pictures); Chips: 36, six a seat: 2/6, 3/6, 4, 4/7+, 5/8+ (on the sheet) and 3/5 (printed chip, seen in photos).
 
 - [adds, BOOK] After scoring: After the complete turn with a betting tile everybody may lay one chip face down on it; not when all its roads and towns are finished, not on the last tile
 - [adds, BOOK] Settling: When a road or town of the tile is finished, after the usual scoring, the chips are turned: the number of tiles on the chip brings that many points; the single 4 brings 8; a plus means that number or more, for the printed number

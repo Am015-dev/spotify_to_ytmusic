@@ -24,7 +24,7 @@
 | Breeding projects (123-127) | 5 | 5 | in | PHOTO |
 | Other zoo-deck projects (128-132) | 5 | 5 | in | PHOTO |
 | Final scoring cards (001-011) | 11 | 11 | in: test: logic-test.js R370-R380 | PHOTO |
-| Action cards (5 types, 2 sides, 4 colours) | 20 | 20 | in: test: logic-test.js R22-R70 | BOOK |
+| Action cards (5 types, 2 sides, 4 colours) | 20 | 20 | in: test: logic-test.js R22-R70 | PHOTO |
 | Universities: kinds (4 tiles each) | 3 | 3 | in: test: logic-test.js R381-R383 | BOOK |
 | Partner zoos: continents (4 tiles each) | 5 | 5 | in: test: logic-test.js R384-R388 | BOOK |
 | Bonus tiles (9, 4 per game) | 9 | 9 | in | PHOTO |
@@ -266,9 +266,9 @@
 | Rock/water need of an animal | adds: applies to every aquarium holding its tokens | in: every tank with a token of it | tests/wing-test.js A15 |
 | Enclosure size decides where an animal fits | exception: a red size means aquarium only (still counts as small/large) | in: most sea animals live only in a tank | tests/wing-test.js T1 |
 | New special enclosure takes animals in | exception: only the first aquarium, once; the second takes none; reptiles may move back with a later reptile house | in: first tank only | tests/sea-test.js S10 |
-| Release returns enclosure spaces | adds: choose which kind of special enclosure gives the tokens back | partly: leaves the tanks it lives in; no choice between tank and reptile house | tests/wing-test.js A15 |
+| Release returns enclosure spaces | adds: choose which kind of special enclosure gives the tokens back | part: leaves the tanks it lives in; no choice between tank and reptile house | tests/wing-test.js A15 |
 | Refill of the display | exception: a wave card pushes out folder 1 and refills again; not at set-up | in: every card with the wave mark | tests/wing-test.js B3 |
-| Each ability fires once for its own card | adds: playing a reef animal fires the reef effects of all reef animals in the zoo | partly: the newest first, no choice of order | tests/wing-test.js A0-A14 |
+| Each ability fires once for its own card | adds: playing a reef animal fires the reef effects of all reef animals in the zoo | part: the newest first, no choice of order | tests/wing-test.js A0-A14 |
 | Take a university from the board | adds: animal university only while the generic tile is there, one per player, one per break | in: one per zoo, one between two breaks | tests/wing-test.js U1 |
 | University gives its printed bonus | adds: animal university: its animal icon, 1 research, search the deck for a card with that icon | in: as printed | tests/wing-test.js U1 |
 | Action powers are the same for everyone | replaces: 2 of your 5 cards have their own bonus or numbers | in: 20 cards | tests/wing-test.js x-* |

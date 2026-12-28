@@ -45,7 +45,7 @@
 | Two players use the normal rules |  | in | tidewake/logic-test.js R84 |
 | Solo: two-player set-up, survive all 10 leviathans |  | in | tidewake/logic-test.js R80 |
 | Easy solo: destroyed tiles discarded, survive all wake tiles |  | ours: the 4 starting leviathans and 24-turn goal are ours: searched, no public source gives either; switched off for now (not in the game yet) | tidewake/logic-test.js R81, tidewake/game/rules-test.js |
-| Teams: place ahead of your own or a mate ship; last team wins; mates do not show tiles |  | ours: 4, 6 or 8 players is ours: searched, published team sizes not found | tidewake/logic-test.js R82, R83 |
+| Teams: place ahead of your own or a mate ship; last team wins; mates do not show tiles |  | ours: printed variant: the publisher's variants page leaves the number and size of teams to the players; we offer two equal teams (4, 6 or 8) | tidewake/logic-test.js R82, R83 |
 
 ### Deepwater Perils (2013, own switch per piece under Play, off until chosen): complete
 

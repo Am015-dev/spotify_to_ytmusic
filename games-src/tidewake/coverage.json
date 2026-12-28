@@ -262,7 +262,7 @@
      "state": "ours",
      "test": "tidewake/logic-test.js R82, R83",
      "source": "LIST",
-     "note": "4, 6 or 8 players is ours: searched, published team sizes not found"
+     "note": "printed variant: the publisher's variants page leaves the number and size of teams to the players; we offer two equal teams (4, 6 or 8)"
     }
    ]
   },

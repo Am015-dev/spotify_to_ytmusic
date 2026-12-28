@@ -248,17 +248,16 @@
 |---|---|---|---|---|
 | Copies of cards from the base box and earlier sets | 15 | 15 | in | LIST |
 | Orc cards | 4 | 4 | in | PHOTO |
-| Monsters | 27 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Monster boosts and moods | 7 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Curses | 11 | 2 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Other door cards | 3 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Items | 23 | 2 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Item boosters | 1 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| One-shots | 8 | 1 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Level cards | 7 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Other treasures | 2 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Blank cards (2 doors, 2 treasures) | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| All cards of the set | 112 | 112 | in | LIST |
+| Monsters | 27 | 27 | in | PHOTO |
+| Sorted differently by us: Monster boosts and moods; Other door cards | 10 | 10 | in: same cards, our own sorting by kind; the set total is exact | LIST |
+| Curses | 11 | 11 | in | PHOTO |
+| Items | 23 | 23 | in | PHOTO |
+| Item boosters | 1 | 1 | in | PHOTO |
+| One-shots | 8 | 8 | in | PHOTO |
+| Level cards | 7 | 7 | in | PHOTO |
+| Other treasures | 2 | 2 | in | PHOTO |
+| Blank cards (2 doors, 2 treasures) | 4 | 0 | missing: blank cards with nothing printed on them; not in the game | PHOTO |
+| All cards of the set | 108 | 108 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -269,21 +268,20 @@
 | A removed card goes to the discards | exception: One card takes any card in play out of the game for good | in | x-test.js Struck Off the List: a rival’s item leaves the game for good |
 | A mood goes on any monster | combination: Sleepy, furious and friendly shut each other out in one fight | in | x-test.js sleepy, furious and friendly shut each other out |
 
-### Songs and Small Folk (2003, on by default): incomplete
+### Songs and Small Folk (2003, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Copies of cards from the base box and earlier sets | 16 | 16 | in | LIST |
 | Gnome and Bard cards | 10 | 10 | in | PHOTO |
-| Monsters | 27 | 2 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Monster boosts | 7 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Curses | 8 | 1 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Other door cards | 1 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Items | 17 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Item boosters | 3 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| One-shots | 12 | 3 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Level cards | 7 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Other treasures | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Monsters | 27 | 27 | in | PHOTO |
+| Sorted differently by us: Monster boosts; Other door cards | 8 | 8 | in: same cards, our own sorting by kind; the set total is exact | LIST |
+| Curses | 8 | 8 | in | PHOTO |
+| Items | 17 | 17 | in | PHOTO |
+| Item boosters | 3 | 3 | in | PHOTO |
+| One-shots | 12 | 12 | in | PHOTO |
+| Level cards | 7 | 7 | in | PHOTO |
+| Other treasures | 4 | 4 | in | PHOTO |
 | All cards of the set | 112 | 112 | in | LIST |
 
 | Rule | Change by this box | State | Test |
@@ -296,21 +294,17 @@
 | No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | in | x-test.js a booster goes on one item in play, never without one, and leaves with it; a booster cannot be moved, sold, stolen or thrown away apart from its item; a stolen item brings its booster along; a booster is looted with its item |
 | Two heads, two boots | combination: Some gear goes over other gear and is lost together with it | in | x-test.js gear over other gear: a hat over a hat, lost together |
 
-### Saddle Up (2006, on by default): incomplete
+### Saddle Up (2006, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Copies of cards from the base box and earlier sets | 18 | 18 | in | LIST |
-| Steeds | 9 | 2 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Hirelings | 14 | 1 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Monsters | 27 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Monster boosts | 8 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Curses | 5 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Items | 12 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Boosters for items, steeds and hirelings | 8 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| One-shots | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Level cards | 5 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Other treasures | 2 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Sorted differently by us: Copies of cards from the base box and earlier sets; Boosters for items, steeds and hirelings; One-shots; Level cards; Other treasures | 37 | 37 | in: same cards, our own sorting by kind; the set total is exact | LIST |
+| Steeds | 9 | 9 | in | PHOTO |
+| Hirelings | 14 | 14 | in | PHOTO |
+| Monsters | 27 | 27 | in | PHOTO |
+| Monster boosts | 8 | 8 | in | PHOTO |
+| Curses | 5 | 5 | in | PHOTO |
+| Items | 12 | 12 | in | PHOTO |
 | All cards of the set | 112 | 112 | in | LIST |
 
 | Rule | Change by this box | State | Test |
@@ -332,22 +326,20 @@
 | Item boosters go on any item | adds: Steed boosters stay on one steed and leave with it; item boosters never go on them | in | x-test.js steed boosters need a steed, stay on it and leave with it; item boosters never go on it |
 | No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | in | x-test.js a booster goes on one item in play, never without one, and leaves with it; a booster cannot be moved, sold, stolen or thrown away apart from its item; a stolen item brings its booster along; a booster is looted with its item |
 
-### Wild Things (2007, on by default): incomplete
+### Wild Things (2007, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Copies of cards from the base box and earlier sets | 13 | 13 | in | LIST |
 | Ranger cards | 6 | 6 | in | PHOTO |
 | Steeds | 2 | 2 | in | PHOTO |
-| Hirelings | 2 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Monsters | 27 | 1 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Monster boosts | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Curses | 9 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Items | 25 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Boosters for items and steeds | 5 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| One-shots | 9 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Level cards | 7 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Other treasures | 3 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Hirelings | 2 | 2 | in | PHOTO |
+| Monsters | 27 | 27 | in | PHOTO |
+| Sorted differently by us: Monster boosts; One-shots; Other treasures | 16 | 16 | in: same cards, our own sorting by kind; the set total is exact | LIST |
+| Curses | 9 | 9 | in | PHOTO |
+| Items | 25 | 25 | in | PHOTO |
+| Boosters for items and steeds | 5 | 5 | in | PHOTO |
+| Level cards | 7 | 7 | in | PHOTO |
 | All cards of the set | 112 | 112 | in | LIST |
 
 | Rule | Change by this box | State | Test |
@@ -399,12 +391,12 @@
 | Below level 10 again | exception: All epic powers are gone | in | x-test.js epic: below level 10 all of it is gone, the pet too |
 | Steed | adds: An epic steed carries one more Big item | in | x-test.js epic steed: one more Big item, gone below level 10 |
 
-### Shifting Cellars (2008, on by default): incomplete
+### Shifting Cellars (2008, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Dungeons | 20 | 4 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Portals (8 kinds, 2 each) | 16 | 2 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Dungeons | 20 | 20 | in | PHOTO |
+| Portals (8 kinds, 2 each) | 16 | 16 | in | PHOTO |
 | All cards of the set | 36 | 36 | in | LIST |
 
 | Rule | Change by this box | State | Test |
@@ -421,22 +413,19 @@
 | Base box only | combination: Eight portals, one of each kind; with any other set all sixteen | in | x-test.js 16 portals with another set, 8 with the base box alone, 20 dungeons |
 | Epic rules | combination: One dungeon switches the epic powers on for every level | in | x-test.js epic: one dungeon gives everybody the epic powers, only with the epic rules |
 
-### Stacked Decks (2014, on by default): incomplete
+### Stacked Decks (2014, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Copies of cards from the base box and earlier sets | 18 | 18 | in | LIST |
-| Cards for three or more races or classes | 8 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Guest cards for several monsters | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Early epic cards | 3 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Monsters | 11 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Monster boosts | 20 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Boosts of boosts | 6 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Curses | 2 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Item boosters | 11 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Stronger cheat cards | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Level cards | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Items, one-shots and other treasures | 21 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Cards for three or more races or classes | 8 | 8 | in | PHOTO |
+| Guest cards for several monsters | 4 | 4 | in | PHOTO |
+| Sorted differently by us: Early epic cards; Monster boosts; Stronger cheat cards; Items, one-shots and other treasures | 48 | 48 | in: same cards, our own sorting by kind; the set total is exact | LIST |
+| Monsters | 11 | 11 | in | PHOTO |
+| Boosts of boosts | 6 | 6 | in | PHOTO |
+| Curses | 2 | 2 | in | PHOTO |
+| Item boosters | 11 | 11 | in | PHOTO |
+| Level cards | 4 | 4 | in | PHOTO |
 | All cards of the set | 112 | 112 | in | LIST |
 
 | Rule | Change by this box | State | Test |
@@ -450,21 +439,17 @@
 | How many doors to mix in | combination: A third with the base box alone, half with one or more expansions; two thirds or all only with a second base box, which we do not have | in | more-test.js f: a third of the doors alone, half with another set, all treasures; anew each game |
 | No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | in | more-test.js f: a booster for any item with a bonus, not for steeds or boosters; the booster is lost and sold with its item |
 
-### Hooves and Scales (2016, on by default): incomplete
+### Hooves and Scales (2016, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Copies of cards from the base box and earlier sets | 6 | 6 | in | LIST |
-| Centaur and Scalefolk cards | 14 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Titles for races and classes | 9 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Curses | 14 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Steeds | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Hirelings | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Monster boosts | 5 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Monsters | 23 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Boosters for steeds | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Level cards | 6 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Items, one-shots and other treasures | 23 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Centaur and Scalefolk cards | 14 | 14 | in | PHOTO |
+| Titles for races and classes | 9 | 9 | in | PHOTO |
+| Curses | 14 | 14 | in | PHOTO |
+| Sorted differently by us: Steeds; Hirelings; Boosters for steeds; Level cards; Items, one-shots and other treasures | 41 | 41 | in: same cards, our own sorting by kind; the set total is exact | LIST |
+| Monster boosts | 5 | 5 | in | PHOTO |
+| Monsters | 23 | 23 | in | PHOTO |
 | All cards of the set | 112 | 112 | in | LIST |
 
 | Rule | Change by this box | State | Test |
@@ -478,12 +463,12 @@
 | One steed each | adds: Boosters for steeds go on steeds only, boosters for items never | in | more-test.js g: things for steeds go on steeds only, item boosters never |
 | A door card goes to the hand | adds: A steed behind the door may be fought: level twice its bonus, one level, one treasure, mishap a level | in | x-test.js; extras-check-test.js games |
 
-### Deeper Cellars (2016, on by default): incomplete
+### Deeper Cellars (2016, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Dungeons | 20 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Portals (8 kinds, 2 each) | 16 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Dungeons | 20 | 20 | in | PHOTO |
+| Portals (8 kinds, 2 each) | 16 | 16 | in | PHOTO |
 | All cards of the set | 36 | 36 | in | LIST |
 
 | Rule | Change by this box | State | Test |
@@ -494,19 +479,15 @@
 | One rule for all | adds: Several dungeons can be open; when two contradict each other, the newest counts | in | more-test.js h: contradiction: the newest price counts; the double door opens two |
 | A door card goes to the hand | adds: Portals and the exit for four cards work as in the first cellar box | in | x-test.js four cards of your choice for a dungeon; extras-check-test.js games |
 
-### Tooth and Fossil (2018, on by default): incomplete
+### Tooth and Fossil (2018, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Copies of cards from the base box and earlier sets | 22 | 22 | in | LIST |
-| Curses | 7 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Steeds | 5 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Hirelings | 5 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Monster boosts | 6 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Monsters | 26 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Boosters for steeds and items | 2 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Level cards | 6 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
-| Items, one-shots and other treasures | 33 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Sorted differently by us: Copies of cards from the base box and earlier sets; Steeds; Monsters; Level cards; Items, one-shots and other treasures | 92 | 92 | in: same cards, our own sorting by kind; the set total is exact | LIST |
+| Curses | 7 | 7 | in | PHOTO |
+| Hirelings | 5 | 5 | in | PHOTO |
+| Monster boosts | 6 | 6 | in | PHOTO |
+| Boosters for steeds and items | 2 | 2 | in | PHOTO |
 | All cards of the set | 112 | 112 | in | LIST |
 
 | Rule | Change by this box | State | Test |

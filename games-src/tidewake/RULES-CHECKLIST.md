@@ -150,6 +150,6 @@ Source tags: base = base game, exp-gate / exp-wave / exp-mael / exp-cannon = the
 - Which leviathan has which arrows and corner numbers, and the exact 21 repeated wake tiles: not published in the text found; our own layouts (`src/data.js`).
 - What happens when two ships are forced onto one wake in one direction: sources only forbid placing it; we eliminate both.
 - Easy solo: the sources give no start count or turn goal; the engine starts with 4 leviathans and adds a 24-turn win.
-- Teams: published team sizes not found; we allow 4, 6 or 8 players.
+- Teams: the published variant leaves number and size of teams to the players; we allow two equal teams of 4, 6 or 8.
 - A ship carried by the gate that holds no current: empty squares are rolled again.
 - Maelstrom arrows (which die face goes where) and Rogue Wave tile arrows: our own layout.

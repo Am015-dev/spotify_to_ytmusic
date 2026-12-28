@@ -27,10 +27,10 @@
 | Robot standee | 1 | 1 | in: test game/rules-test.js 43, 53, 59 | PHOTO |
 | Hero standee (last job) | 1 | 1 | in: test game/rules-test.js 66 | BOOK |
 | Two-floor bunker card | 1 | 1 | in: test game/rules-test.js 66 | PHOTO |
-| Unsorted-wire X tokens | not public | as needed | not public: count not printed; searched rule book and card scans. Behaviour built (test game/rules-test.js 20, 35) | PHOTO |
-| Even/odd tokens | not public | as needed | not public: count not printed; same search. Behaviour built (test game/rules-test.js 21) | PHOTO |
-| x1/x2/x3 count tokens | not public | as needed | not public: count not printed; same search. Behaviour built (test game/rules-test.js 24) | PHOTO |
-| Oxygen tokens | not public | as needed | not public: count not printed; job cards imply at least 30. Behaviour built (test game/rules-test.js 44, 49, 63) | PHOTO |
+| Unsorted-wire X tokens | 5 | 5 | in: 5 in the workshop mod (the rule book prints no number); the page never runs out of them. Behaviour built (test game/rules-test.js 20, 35) | PHOTO |
+| Even/odd tokens | 22 | 22 | in: 11 even and 11 odd in the workshop mods (the rule book prints no number); the page never runs out of them. Behaviour built (test game/rules-test.js 21) | PHOTO |
+| x1/x2/x3 count tokens | 21 | 21 | in: 8, 8 and 5 in the workshop mods (the rule book prints no number); the page never runs out of them. Behaviour built (test game/rules-test.js 24) | PHOTO |
+| Oxygen tokens | 32 | 32 | in: 32 in the workshop mods (the rule book prints no number); the page never runs out of them. Behaviour built (test game/rules-test.js 44, 49, 63) | PHOTO |
 | Mission cards in the open box (1-8) | 8 | 8 | in: test logic-test.js R7; per job rows below | BOOK |
 | Mission cards in sealed boxes (9-66) | 58 | 58 | in: test game/rules-test.js job scenarios (all but 25); per job rows below | PHOTO |
 | Sealed surprise boxes | 5 | 0 | ours: no boxes to open: cards and tools arrive by job number (9, 31, 55) | BOOK |
@@ -154,7 +154,7 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Job card 67 | 1 | 1 | in: test game/x-test.js x1-1 | BOOK |
+| Job card 67 | 1 | 1 | in: compared with the free card, both sides; test game/x-test.js x1-1 | BOOK |
 | New pieces needed (base pieces only) | 0 | 0 | in: no new pieces; nothing to build. test logic-test.js R1 | BOOK |
 
 | Rule | Change by this box | State | Test |
@@ -170,9 +170,9 @@
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Job cards 68, 69, 70 | 3 | 3 | in: test game/x-test.js x2-1 x2-8 x2-14 | BOOK |
-| Tracking sheet for job 68 (13 two-box rows) | 1 | 1 | in: our own grid, same counts; test game/x-test.js x2-1 x2-2 | BOOK |
-| Tracking sheet for job 69 (5 rows of 5 boxes, 6 break cups) | 1 | 1 | in: our own grid, same counts; test game/x-test.js x2-8 x2-11 | BOOK |
-| Tracking sheet for job 70 (13 two-box nodes, 4 break cups, 3 bonus links) | 1 | 1 | in: our own map, same counts; test game/x-test.js x2-14 | BOOK |
+| Tracking sheet for job 68 (13 two-box rows) | 1 | 1 | in: the printed numbers, row by row: content/x2.json, publisher's free sheet, compared with the same sheet in the workshop mods; test game/x-test.js x2-1 | PHOTO |
+| Tracking sheet for job 69 (5 rows of 5 boxes, 6 break cups) | 1 | 1 | in: the printed numbers, row by row: content/x2.json, publisher's free sheet, compared with the same sheet in the workshop mods; test game/x-test.js x2-1 | PHOTO |
+| Tracking sheet for job 70 (13 two-box nodes, 4 break cups, 3 bonus links) | 1 | 1 | in: the printed numbers, row by row: content/x2.json, publisher's free sheet, compared with the same sheet in the workshop mods; test game/x-test.js x2-1. One cup hangs on no pair; the sheet does not say how it opens. Ours: an earned link may go to it (x2-19) | PHOTO |
 | Pencil (players supply) | 1 | 1 | in: the page ticks the boxes you choose; test game/x-test.js x2-3 | BOOK |
 
 | Rule | Change by this box | State | Test |
@@ -195,7 +195,7 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Job card 71 | 1 | 1 | in: test game/x-test.js x3-1 | BOOK |
+| Job card 71 | 1 | 1 | in: compared with the free card; test game/x-test.js x3-1 | BOOK |
 | Heart-shaped position tokens | 2 | 2 | in: test game/x-test.js x3-3 | BOOK |
 
 | Rule | Change by this box | State | Test |
@@ -212,28 +212,28 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Instruction sheets (coordinator) | 1 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
-| Job card (printed once per table plus one) | 4 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
-| Value fuse cards, one per value 1-12 | 12 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
-| Two-value wire cards | 18 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
-| Shared dial with an end mark on both sides | 1 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
-| Small markers per table, one per value (players supply) | 12 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
+| Instruction sheets (coordinator) | 1 | 0 | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) | BOOK |
+| Job card (printed once per table plus one) | 4 | 0 | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) | BOOK |
+| Value fuse cards, one per value 1-12 | 12 | 0 | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) | BOOK |
+| Two-value wire cards | 18 | 0 | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) | BOOK |
+| Shared dial with an end mark on both sides | 1 | 0 | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) | BOOK |
+| Small markers per table, one per value (players supply) | 12 | 0 | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 2 to 5 players at one table | replaces: 12 to 30 players at several tables of 3-5, one base box per table, one coordinator, all tables start together | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
-| Each table has its own dial | replaces: One shared dial starting at a printed start space; every miss at any table advances it | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
-| Set-up per table | exception: Normal set-up plus 1 red; the rewind card (6) and damper card (9) are swapped for others if drawn | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
-| Equipment in play | adds: In addition, as many special cards as players at the table: the 12 fuse cards are dealt first, the rest filled with random two-value cards | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
-| Card unlock | adds: A special card unlocks like equipment: a cut pair of each value shown on it (fuse cards show one value twice) | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
-| Two-value card effect | adds: Any time: move the shared dial one step, either way | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
-| Fuse card effect | adds: When the holding table finishes all four of that value the fuse is secured: dial back 1, announced, all tables remove that value marker | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
-| Cutting the second pair of a value | adds: At tables without that fuse card, doing so while the fuse is not yet secured advances the shared dial 1 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
-| Difficulty | adds: First time: special cards dealt before the opening tokens. Practised: after. Experts: after, plus 2 yellow wires per table | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
-| Lose on red or dial end | replaces: No instant loss: the coordinator counts 1 per red cut and 1 per time the dial reaches or would pass an end mark; play goes on | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
-| Win/lose | replaces: Scored by explosions: 0-4 best, 5-10 good, 11-15 fair, 16 or more poor | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| 2 to 5 players at one table | replaces: 12 to 30 players at several tables of 3-5, one base box per table, one coordinator, all tables start together | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) |  |
+| Each table has its own dial | replaces: One shared dial starting at a printed start space; every miss at any table advances it | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) |  |
+| Set-up per table | exception: Normal set-up plus 1 red; the rewind card (6) and damper card (9) are swapped for others if drawn | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) |  |
+| Equipment in play | adds: In addition, as many special cards as players at the table: the 12 fuse cards are dealt first, the rest filled with random two-value cards | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) |  |
+| Card unlock | adds: A special card unlocks like equipment: a cut pair of each value shown on it (fuse cards show one value twice) | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) |  |
+| Two-value card effect | adds: Any time: move the shared dial one step, either way | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) |  |
+| Fuse card effect | adds: When the holding table finishes all four of that value the fuse is secured: dial back 1, announced, all tables remove that value marker | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) |  |
+| Cutting the second pair of a value | adds: At tables without that fuse card, doing so while the fuse is not yet secured advances the shared dial 1 | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) |  |
+| Difficulty | adds: First time: special cards dealt before the opening tokens. Practised: after. Experts: after, plus 2 yellow wires per table | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) |  |
+| Lose on red or dial end | replaces: No instant loss: the coordinator counts 1 per red cut and 1 per time the dial reaches or would pass an end mark; play goes on | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) |  |
+| Win/lose | replaces: Scored by explosions: 0-4 best, 5-10 good, 11-15 fair, 16 or more poor | missing: read in full from the free print-and-play file (content/x4.json). Not built: at least three tables play at once round one shared dial with a coordinator; the engine holds one table of five (content/todo.md) |  |
 
-### Upright wires and end wires kit (2026, off: not finished yet (the kit jobs are not public)): incomplete
+### Upright wires and end wires kit (2026, off by default: end wires for jobs 1-66 are in; the 11 kit jobs are not (their cards are not public)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -242,19 +242,19 @@
 | Replacement upright wire tiles, yellow | 11 | 11 | in: as above; test game/x-test.js x5-2 | BOOK |
 | End wires (one sorts as 0, one as 13) | 2 | 2 | in: test game/x-test.js x5-1 | BOOK |
 | Draw bags (red, yellow, black) | 3 | 0 | ours: the page mixes and deals; there is nothing to draw from by hand | BOOK |
-| Rule and job booklet | 1 | 0 | part: the public rules are on our own page (game/rules.js, page x5); the job part is not public | BOOK |
+| Rule and job booklet | 1 | 0 | part: the leaflet is on our own page (game/rules.js, page x5), compared line by line in two languages; the job cards are not public | BOOK |
 | Score sheet | 1 | 0 | ours: the job list on the start page ticks what you have won | LIST |
-| Kit job 1 of 11 (end wires may be swapped by the swap or hook cards) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops. The 11 kit job rows are the only rows for the 11 new job cards (a summary row counted them twice and was removed) | BOOK |
-| Kit job 2 of 11 (end wires must be a player's last cut) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
-| Kit job 3 of 11 (end wires may be swapped by the swap or hook cards) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
-| Kit job 4 of 11 (an orphan wire exists; dual or solo cuts allowed) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
-| Kit job 5 of 11 (some wires lie over others) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
-| Kit job 6 of 11 (holder of both end wires solo cuts them last) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
-| Kit job 7 of 11 (columns of wires; both end wires solo cut last) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
-| Kit job 8 of 11 (nothing published) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
-| Kit job 9 of 11 (an end wire copies a blue value) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
-| Kit job 10 of 11 (wires stand or lie down) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
-| Kit job 11 of 11 (two towers of wires) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
+| Kit job 1 of 11 (end wires may be swapped by the swap or hook cards) | 1 | 0 | part: set-up side read on a product photo: 1 red, 2 of 3 yellow, both end wires, 0 and 13. The rules side is not shown, so it is not built. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German | PHOTO |
+| Kit job 2 of 11 (end wires must be a player's last cut) | 1 | 0 | not public: only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German | BOOK |
+| Kit job 3 of 11 (end wires may be swapped by the swap or hook cards) | 1 | 0 | not public: only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German | BOOK |
+| Kit job 4 of 11 (an orphan wire exists; dual or solo cuts allowed) | 1 | 0 | not public: only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German | BOOK |
+| Kit job 5 of 11 (some wires lie over others) | 1 | 0 | not public: only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German | BOOK |
+| Kit job 6 of 11 (holder of both end wires solo cuts them last) | 1 | 0 | not public: only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German | BOOK |
+| Kit job 7 of 11 (columns of wires; both end wires solo cut last) | 1 | 0 | not public: only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German | BOOK |
+| Kit job 8 of 11 (wires stacked: a wire under another is blocked) | 1 | 0 | not public: hints only: probes need free wires, tags go on one row, a sweep also counts blocked wires. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German | BOOK |
+| Kit job 9 of 11 (an end wire copies a blue value) | 1 | 0 | not public: only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German | BOOK |
+| Kit job 10 of 11 (wires stand or lie down) | 1 | 0 | not public: only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German | BOOK |
+| Kit job 11 of 11 (two towers of wires) | 1 | 0 | not public: only hints on the official answers page. Looked (27 Dec): the 10 workshop mods of the game, every object (none newer than the kit); the free leaflet in two languages; the official answers page of Oct 2026; the publisher's product photos; shops, reviews and forums in English, French and German | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -264,7 +264,7 @@
 | Wire values: 1-12, red, yellow | adds: Once play starts both end wires share one value of their own and must be cut together | in | game/x-test.js x5-3 |
 | Jobs 1-66 (optional spice, level 1) | combination: End wires may be added; they act like blue, but a miss on one places no token: the holder just says it is an end wire | in | game/x-test.js x5-4 |
 | Jobs 1-66 (optional spice, level 2) | combination: As level 1, and naming a wrong value on an end wire explodes, like red | in | game/x-test.js x5-5 |
-| Some jobs | exception: Jobs with very special rules do not allow the added end wires (list not public) | ours: which jobs is not public; ours: jobs whose own rule picks the number, turns wires round or changes what a token means (32 of 66) | game/x-test.js x5-6 |
+| Some jobs | exception: Jobs with very special rules do not allow the added end wires (list not public) | ours: the leaflet says that some jobs do not allow them but names none; ours: jobs whose own rule picks the number, turns wires round or changes what a token means (32 of 66) | game/x-test.js x5-6 |
 | Multi-wire probes | exception: May search for an end wire. Aimed with another value at only end and red wires: owner says end wire (level 1) or boom (level 2) | in | game/x-test.js x5-7 x5-8 |
 | Note card (4) | exception: May not be used on an end wire | in | game/x-test.js x5-9 |
 | Sweep card (8) | exception: Asks only blue 1-12, never end wires | in | game/x-test.js x5-10 |

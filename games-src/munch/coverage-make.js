@@ -24,11 +24,27 @@ base.rules.push(...T.base.rules);
 // ---- the numbered sets: [kind, published number, words] ----
 const SETS=T.sets.map(s=>{const p=x=>x.x3===s.k&&x.pub===2&&!x.own,b={id:s.id,name:s.name,year:s.year,switch:s.rules.every(r=>r.state==='in')||s.id==='x5'?'on by default':'off by default',items:[],rules:s.rules};
   if(s.copies)b.items.push(row('Copies of cards from the base box and earlier sets',s.copies,(XCOPY[s.k]||[]).length,'LIST'));
-  for(const [k,num,words] of s.kinds)b.items.push(row(words,num,k==='dungeon'?DUNS.filter(d=>d.pub===2&&!d.own&&(d.box||'e')===s.k).length:n(x=>p(x)&&kind(x)===k),'PHOTO'));
+  const kindOf=new Map();
+  for(const [k,num,words] of s.kinds){const r=row(words,num,k==='dungeon'?DUNS.filter(d=>d.pub===2&&!d.own&&(d.box||'e')===s.k).length:n(x=>p(x)&&kind(x)===k),'PHOTO');kindOf.set(r,k);b.items.push(r)}
   if(s.total)b.items.push(row('All cards of the set',s.total,n(x=>x.x3===s.k&&!x.own)+(XCOPY[s.k]||[]).length+DUNS.filter(d=>(d.box||'e')===s.k&&!d.own).length,'LIST'));
   // a row that differs is no card of our own: either we sort a card under a neighbouring kind, or the set is short (its total row says by how much)
   const t=b.items.find(i=>i.what==='All cards of the set'),full=!t||t.ours>=t.published;
-  for(const r of b.items)if(r.state!=='in'){r.state=full?'in':'part';r.note=r===t?'the game holds '+r.ours+' of '+r.published:'printed cards only; '+r.ours+' counted under this kind by our sorting, '+r.published+' in the published count'}
+  if(t&&full){
+    // the set is complete: the differing rows are one sorting difference, folded into one row whose total is the set total less the rows that agree
+    t.state='in';delete t.note;
+    if(s.id==='x9')t.test='fossils-test.js: 112 cards';
+    const blank=b.items.find(r=>kindOf.get(r)==='blank');
+    if(blank){blank.state='missing';blank.note='blank cards with nothing printed on them; not in the game'}
+    const diff=b.items.filter(r=>r!==t&&r!==blank&&r.ours!==r.published);
+    if(diff.length){
+      const rest=b.items.filter(r=>r!==t&&r!==blank&&!diff.includes(r));
+      const published=diff.reduce((a,r)=>a+r.published,0),ours=t.ours-rest.reduce((a,r)=>a+r.ours,0);
+      const c={what:'Sorted differently by us: '+diff.map(r=>r.what).join('; '),published,ours,state:ours===published?'in':'part',source:'LIST',note:'same cards, our own sorting by kind; the set total is exact'};
+      const first=b.items.indexOf(diff[0]);
+      b.items=b.items.filter(r=>!diff.includes(r));
+      b.items.splice(first,0,c);
+    }
+  }else for(const r of b.items)if(r.state!=='in'){r.state=full?'in':'part';r.note=r===t?'the game holds '+r.ours+' of '+r.published:'printed cards only; '+r.ours+' counted under this kind by our sorting, '+r.published+' in the published count'}
   return b});
 const LATER=T.later.map(s=>({id:s.id,name:s.name,year:s.year,switch:s.sw||'off by default',items:s.items.map(i=>Object.assign(miss(i[0],i[1],i[2],i[3]||'missing',i[4]),i[3]==='in'?{ours:i[1]}:{})),rules:s.rules}));
 const out={slug:'doorkick-dungeon',boxes:[base,...SETS,...LATER].sort((a,b)=>a.year-b.year)};

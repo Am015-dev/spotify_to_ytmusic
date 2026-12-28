@@ -2054,7 +2054,7 @@
      "what": "Dice of the brave deed",
      "published": 3,
      "ours": 0,
-     "state": "partly",
+     "state": "part",
      "source": "PHOTO",
      "note": "Signs read on the workshop die: 2 hits, hit with a sword, horn, broken helm, shield. What the last four do is in the rule book only, which no open source shows. The box is not offered"
     },
@@ -2069,7 +2069,7 @@
      "what": "Friendship tokens (second side: seeing glass)",
      "published": 2,
      "ours": 0,
-     "state": "partly",
+     "state": "part",
      "source": "PHOTO",
      "note": "Both sides seen: the Court side draws an event card (known sign); the Empire side shows the ring of the company and two arrows, its action is not confirmed. Not in the game"
     },
@@ -2152,7 +2152,7 @@
      "rule": "A battle card each round",
      "change": "A brave deed takes its place: leaders and heroes of the garrison leave the army for up to 3 special dice; it lasts for later rounds of the storm",
      "kind": "adds",
-     "state": "partly",
+     "state": "part",
      "test": "siege-test.js",
      "source": "PHOTO",
      "note": "Card and die signs read; four signs without a known effect; the box is not offered"

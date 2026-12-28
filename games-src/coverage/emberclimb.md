@@ -5,52 +5,52 @@
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Player cards in all | 381 | 381 | in: test: rules-test.js "cards in the box" | BOOK |
-| warrior: all cards | 85 | 85 | in: test: rules-test.js "cards in the box" | BOOK |
-| warrior: starter cards | 10 | 10 | in: starter size from the card list in rules-notes.md; test: rules-test.js "starter decks and HP" | LIST |
-| warrior: common cards (15 kinds, 2 copies) | 30 | 30 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| warrior: uncommon cards | 28 | 28 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| warrior: rare cards | 15 | 15 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| warrior: upgraded sides (distinct cards) | 61 | 61 | in: every card has an upgraded back (book); card numbers from the card list; test: rules-test.js "every card line is 9 words or fewer, every upgrade changes the card" | LIST |
-| rogue: all cards | 87 | 87 | in: test: rules-test.js "cards in the box" | BOOK |
-| rogue: starter cards | 12 | 12 | in: starter size from the card list in rules-notes.md; test: rules-test.js "starter decks and HP" | LIST |
-| rogue: common cards (13 kinds, 2 copies) | 26 | 26 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| rogue: uncommon cards | 32 | 32 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| rogue: rare cards | 15 | 15 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| rogue: upgraded sides (distinct cards) | 64 | 64 | in: every card has an upgraded back (book); card numbers from the card list; test: rules-test.js "every card line is 9 words or fewer, every upgrade changes the card" | LIST |
-| automaton: all cards | 85 | 85 | in: test: rules-test.js "cards in the box" | BOOK |
-| automaton: starter cards | 10 | 10 | in: starter size from the card list in rules-notes.md; test: rules-test.js "starter decks and HP" | LIST |
-| automaton: common cards (16 kinds, 2 copies) | 32 | 32 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| automaton: uncommon cards | 26 | 26 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| automaton: rare cards | 15 | 15 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| automaton: upgraded sides (distinct cards) | 61 | 61 | in: every card has an upgraded back (book); card numbers from the card list; test: rules-test.js "every card line is 9 words or fewer, every upgrade changes the card" | LIST |
-| monk: all cards | 85 | 85 | in: test: rules-test.js "cards in the box" | BOOK |
-| monk: starter cards | 10 | 10 | in: starter size from the card list in rules-notes.md; test: rules-test.js "starter decks and HP" | LIST |
-| monk: common cards (13 kinds, 2 copies) | 26 | 26 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| monk: uncommon cards | 32 | 32 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| monk: rare cards | 15 | 15 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| monk: upgraded sides (distinct cards) | 64 | 64 | in: every card has an upgraded back (book); card numbers from the card list; test: rules-test.js "every card line is 9 words or fewer, every upgrade changes the card" | LIST |
+| warrior: all cards | 85 | 85 | in: test: rules-test.js "cards in the box" | PHOTO |
+| warrior: starter cards | 10 | 10 | in: starter size from the card list in rules-notes.md; test: rules-test.js "starter decks and HP" | PHOTO |
+| warrior: common cards (15 kinds, 2 copies) | 30 | 30 | in: compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js | PHOTO |
+| warrior: uncommon cards | 28 | 28 | in: compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js | PHOTO |
+| warrior: rare cards | 15 | 15 | in: compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js | PHOTO |
+| warrior: upgraded sides (distinct cards) | 61 | 61 | in: every card has an upgraded back (book); card numbers from the card list; test: rules-test.js "every card line is 9 words or fewer, every upgrade changes the card" | PHOTO |
+| rogue: all cards | 87 | 87 | in: test: rules-test.js "cards in the box" | PHOTO |
+| rogue: starter cards | 12 | 12 | in: starter size from the card list in rules-notes.md; test: rules-test.js "starter decks and HP" | PHOTO |
+| rogue: common cards (13 kinds, 2 copies) | 26 | 26 | in: compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js | PHOTO |
+| rogue: uncommon cards | 32 | 32 | in: compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js | PHOTO |
+| rogue: rare cards | 15 | 15 | in: compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js | PHOTO |
+| rogue: upgraded sides (distinct cards) | 64 | 64 | in: every card has an upgraded back (book); card numbers from the card list; test: rules-test.js "every card line is 9 words or fewer, every upgrade changes the card" | PHOTO |
+| automaton: all cards | 85 | 85 | in: test: rules-test.js "cards in the box" | PHOTO |
+| automaton: starter cards | 10 | 10 | in: starter size from the card list in rules-notes.md; test: rules-test.js "starter decks and HP" | PHOTO |
+| automaton: common cards (16 kinds, 2 copies) | 32 | 32 | in: compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js | PHOTO |
+| automaton: uncommon cards | 26 | 26 | in: compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js | PHOTO |
+| automaton: rare cards | 15 | 15 | in: compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js | PHOTO |
+| automaton: upgraded sides (distinct cards) | 61 | 61 | in: every card has an upgraded back (book); card numbers from the card list; test: rules-test.js "every card line is 9 words or fewer, every upgrade changes the card" | PHOTO |
+| monk: all cards | 85 | 85 | in: test: rules-test.js "cards in the box" | PHOTO |
+| monk: starter cards | 10 | 10 | in: starter size from the card list in rules-notes.md; test: rules-test.js "starter decks and HP" | PHOTO |
+| monk: common cards (13 kinds, 2 copies) | 26 | 26 | in: compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js | PHOTO |
+| monk: uncommon cards | 32 | 32 | in: compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js | PHOTO |
+| monk: rare cards | 15 | 15 | in: compared card by card with pictures of the printed cards on 27 Dec; test: printed-test.js | PHOTO |
+| monk: upgraded sides (distinct cards) | 64 | 64 | in: every card has an upgraded back (book); card numbers from the card list; test: rules-test.js "every card line is 9 words or fewer, every upgrade changes the card" | PHOTO |
 | Gilded Tokens in the reward decks (2 per hero) | 8 | 8 | in: test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| Curse cards | 17 | 17 | in: test: rules-test.js "cards in the box" | BOOK |
-| Colourless cards | 22 | 22 | in: 17 uncommon, 5 rare; test: rules-test.js "cards in the box" | BOOK |
+| Curse cards | 17 | 17 | in: test: rules-test.js "cards in the box" | PHOTO |
+| Colourless cards | 22 | 22 | in: 17 uncommon, 5 rare; test: rules-test.js "cards in the box" | PHOTO |
 | Status cards (two-sided: burn or slime) | 36 | 36 | in: test: rules-test.js "10 Daze and 36 Status cards in the box" | BOOK |
 | Daze cards | 10 | 10 | in: test: rules-test.js "10 Daze and 36 Status cards in the box" | BOOK |
-| First-encounter cards | 4 | 4 | in: test: rules-test.js "encounter, elite and boss decks" | BOOK |
-| Encounter cards, acts 1/2/3 | 34 | 34 | in: 12/12/10; test: rules-test.js "encounter, elite and boss decks" | BOOK |
-| Encounter cards added by ascension | 9 | 9 | in: 3/3/3; test: rules-test.js "encounter, elite and boss decks" | BOOK |
-| Summon cards (35/31/20 and 0/2/1) | 89 | 89 | in: Table SUMMONS in foes.js; test: rules-test.js "Summons decks". The totals per act are printed; how the 8 acolytes split between act 2 and 3 is worked out from them | BOOK |
-| Elite cards, base (3 per act) | 9 | 9 | in: test: rules-test.js "encounter, elite and boss decks" | BOOK |
-| Elite cards of ascension 1 and 12 (harder faces) | 18 | 18 | in: test: rules-test.js "elites: 9 cards, 18 harder ones for ascension 1 and 12, all different" | BOOK |
-| Event cards | 51 | 51 | in: 12/14/11, ascension 6/5/2, 1 in the unlock deck; test: rules-test.js "relics, boss relics, potions, blessings, events" | BOOK |
-| Boss cards (11; 26 including unlocks) | 26 | 26 | in: 11 cards (one pair, one second life as a card of its own), 11 harder ones, 2 of the last boss, the 2 elites of act 4; test: rules-test.js "boss cards" | BOOK |
-| Blessing cards | 20 | 20 | in: 14 + 6 unlocks; test: rules-test.js "relics, boss relics, potions, blessings, events" | BOOK |
-| Relic cards | 58 | 58 | in: test: rules-test.js "relics, boss relics, potions, blessings, events" | BOOK |
-| Boss relic cards | 20 | 20 | in: one die face of one relic disputed between sources; test: rules-test.js "relics, boss relics, potions, blessings, events" | BOOK |
-| Potion cards | 29 | 29 | in: test: rules-test.js "relics, boss relics, potions, blessings, events" | BOOK |
+| First-encounter cards | 4 | 4 | in: test: rules-test.js "encounter, elite and boss decks" | PHOTO |
+| Encounter cards, acts 1/2/3 | 34 | 34 | in: 12/12/10; test: rules-test.js "encounter, elite and boss decks" | PHOTO |
+| Encounter cards added by ascension | 9 | 9 | in: 3/3/3; test: rules-test.js "encounter, elite and boss decks" | PHOTO |
+| Summon cards (35/31/20 and 0/2/1) | 89 | 89 | in: Table SUMMONS in foes.js; test: rules-test.js "Summons decks". The totals per act are printed; how the 8 acolytes split between act 2 and 3 is worked out from them | PHOTO |
+| Elite cards, base (3 per act) | 9 | 9 | in: test: rules-test.js "encounter, elite and boss decks" | PHOTO |
+| Elite cards of ascension 1 and 12 (harder faces) | 18 | 18 | in: test: rules-test.js "elites: 9 cards, 18 harder ones for ascension 1 and 12, all different" | PHOTO |
+| Event cards | 52 | 52 | in: 12/14/11, ascension 6/5/3, 1 in the unlock deck; test: rules-test.js "relics, boss relics, potions, blessings, events" | PHOTO |
+| Boss cards (11; 26 including unlocks) | 26 | 26 | in: 11 cards (one pair, one second life as a card of its own), 11 harder ones, 2 of the last boss, the 2 elites of act 4; test: rules-test.js "boss cards" | PHOTO |
+| Blessing cards | 20 | 20 | in: 14 + 6 unlocks; test: rules-test.js "relics, boss relics, potions, blessings, events" | PHOTO |
+| Relic cards | 58 | 58 | in: test: rules-test.js "relics, boss relics, potions, blessings, events" | PHOTO |
+| Boss relic cards | 20 | 20 | in: compared with pictures on 27 Dec; test: printed-test.js | PHOTO |
+| Potion cards | 29 | 29 | in: test: rules-test.js "relics, boss relics, potions, blessings, events" | PHOTO |
 | Solo relic (die) | 1 | 1 | in: test: rules-test.js "solo: 2 gold and the solo die" | BOOK |
 | Relic for using another hero's orbs or stances (indicator cards) | 4 | 4 | in: 2 orb slots and a stance mark, read from the card picture on the component page; test: rules-test.js "orbs of another hero" | BOOK |
 | Act boards (2 main boards) | 2 | 2 | in: two boards, four sides; test: rules-test.js "two boards, four sides" and tools/objects-test.js | BOOK |
-| Act 1 map layouts | 2 | 2 | in: layouts from a card/board copy listed in rules-notes.md; test: rules-test.js "the act boards: rows, printed rooms, links and the token supply" | LIST |
-| Map tokens (dark 3 fights, 3 elites, 2 events; light 3 campfires, 2 merchants, 2 treasures) | 15 | 15 | in: test: rules-test.js "the act boards: rows, printed rooms, links and the token supply" | LIST |
+| Act 1 map layouts | 2 | 2 | in: rooms and links read from photos of the four printed boards, 27 Dec; test: rules-test.js "the act boards: rows, printed rooms, links and the token supply" | LIST |
+| Map tokens (dark 3 fights, 3 elites, 2 events; light 3 campfires, 2 merchants, 1 event, 1 fight) | 15 | 15 | in: test: rules-test.js "the act boards: rows, printed rooms, links and the token supply" | LIST |
 | Burning-elite map token | 1 | 1 | in: test: rules-test.js "finale: three keys, rest, merchant, heart" | BOOK |
 | Hero boards (HP track, energy, block, starting ability) | 4 | 4 | in: on the table; test: tools/objects-test.js "hero boards" | BOOK |
 | Hero miniatures | 4 | 4 | in: on the table; test: tools/objects-test.js "figures" | BOOK |

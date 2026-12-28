@@ -5,17 +5,17 @@
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Heroes, two levels each | 5 | 5 | in | LIST |
-| Power cards, ten a hero | 50 | 50 | in | LIST |
-| Monster cards and figures, 10 kinds | 30 | 30 | in | LIST |
-| Villains | 7 | 7 | in | LIST |
-| Encounters: attacks | 14 | 14 | in | LIST |
-| Encounters: events | 18 | 18 | in | LIST |
-| Encounters: curses | 8 | 8 | in | LIST |
-| Encounters: environments | 6 | 6 | in | LIST |
-| Encounters: hazards | 3 | 3 | in | LIST |
-| Encounters: traps | 4 | 4 | in | LIST |
-| Adventure encounters | 4 | 4 | in | LIST |
-| Treasure cards, 29 kinds | 33 | 33 | in | LIST |
+| Power cards, ten a hero | 50 | 50 | in | PHOTO |
+| Monster cards and figures, 10 kinds | 30 | 30 | in | PHOTO |
+| Villains | 7 | 7 | in | PHOTO |
+| Encounters: attacks | 14 | 14 | in | PHOTO |
+| Encounters: events | 18 | 18 | in | PHOTO |
+| Encounters: curses | 8 | 8 | in | PHOTO |
+| Encounters: environments | 6 | 6 | in | PHOTO |
+| Encounters: hazards | 3 | 3 | in | PHOTO |
+| Encounters: traps | 4 | 4 | in | PHOTO |
+| Adventure encounters | 4 | 4 | in | PHOTO |
+| Treasure cards, 29 kinds | 33 | 33 | in | PHOTO |
 | Chamber cards | 14 | 14 | in | LIST |
 | Boon cards | 6 | 6 | in | LIST |
 | Villager cards | 5 | 5 | in | LIST |
@@ -32,7 +32,7 @@
 | Surges | 5 | 5 | in: Two or three in a game; all five in the three linked adventures of both boxes | BOOK |
 | Closed doors | 8 | 8 | in | BOOK |
 | Which doors are open, trapped, locked | 8 | 8 | in: 4 open, 2 trapped, 2 locked | LIST |
-| Treasure tokens | 33 | 33 | in | LIST |
+| Treasure tokens | 33 | 33 | in | PHOTO |
 | Gold on each token | 28 | 28 | in: 100x9, 200x11, 300x5, 400x2, 500x1 | LIST |
 | Candles (time tokens) | 5 | 5 | in | BOOK |
 | Things that break: altar, gate | 2 | 2 | in | BOOK |
@@ -92,26 +92,26 @@
 | The nearest hero in a tie is chosen by the player |  | in: Asked only when the choice changes something; a button ends the asking. Companions decide for themselves | look-test.js: two heroes equally near: the player says whom it takes |
 | Cards that let the player choose a card, monster or treasure |  | in | look-test.js: a card names one of several |
 
-### Duskholm (box B) (2010, its own stops on the map, open from the first day): incomplete
+### Duskholm (box B) (2010, its own stops on the map, open from the first day): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Monster cards and figures, 10 kinds | 30 | 30 | in | LIST |
-| Encounters: events | 30 | 30 | in | LIST |
-| Encounters: attacks | 15 | 15 | in | LIST |
-| Encounters: environments | 8 | 8 | in | LIST |
-| Encounters: traps | 7 | 7 | in | LIST |
-| Treasures: things | 20 | 20 | in | LIST |
-| Treasures: luck, works at once | 20 | 20 | in | LIST |
-| Treasures: blessings | 5 | 5 | in | LIST |
-| Treasures of the adventures | 10 | 7 | part: Not in: holy sign, holy book, sun sword (content/b.json); only the extra adventures use them | LIST |
-| Villains | 8 | 8 | in | LIST |
+| Monster cards and figures, 10 kinds | 30 | 30 | in | PHOTO |
+| Encounters: events | 30 | 30 | in | PHOTO |
+| Encounters: attacks | 15 | 15 | in | PHOTO |
+| Encounters: environments | 8 | 8 | in | PHOTO |
+| Encounters: traps | 7 | 7 | in | PHOTO |
+| Treasures: things | 20 | 20 | in | PHOTO |
+| Treasures: luck, works at once | 20 | 20 | in | PHOTO |
+| Treasures: blessings | 5 | 5 | in | PHOTO |
+| Treasures of the adventures | 10 | 10 | in: No adventure of the book, the web, the demo or the contest asks for the holy sign and the holy book: only on the boxes page | PHOTO |
+| Villains | 8 | 8 | in | PHOTO |
 | Heroes, two levels each | 5 | 5 | in: Oskar, Nela, Runa, Pim, Ulrich. Chosen together with the heroes of the first box, one to five go in | LIST |
-| Power cards, ten a hero | 50 | 49 | part: w-crowd is left out: the facts do not say who stands next to a marker that fills a tile, or who may enter it | LIST |
+| Power cards, ten a hero | 50 | 50 | in: w-crowd follows the maker's answer in the rule book; on which space of its tile the crowd stands is ours | PHOTO |
 | Tiles of the stack | 40 | 40 | in | BOOK |
 | Walls and arrow of each tile | 40 | 40 | in: As printed, from pictures (content/b.json) | LIST |
 | Adventures of the box | 13 | 13 | in | BOOK |
-| Extra adventures, published on the web and in a contest | 6 | 0 | missing | BOOK |
+| Extra adventures, published on the web and in a contest | 6 | 6 | in | BOOK |
 | Adventures for this box and the first together | 3 | 3 | in: Mixed decks of ten kinds, 15 encounters of each box and both treasure decks as published. Which 15, and the corner where the giant wakes, are ours: the sheet leaves them to chance or to the table | BOOK |
 | Promo monster of this box | 1 | 1 | in: The row said 2: the second one is the promo monster of the first box, listed there | LIST |
 | Sun token | 1 | 1 | in | BOOK |
@@ -125,7 +125,7 @@
 | What the other five coffins show | 5 | 5 | in: Two treasures, three traps, a monster, the bottle, one empty: with the villain and the stake ten | LIST |
 | Time tokens | 5 | 5 | in | BOOK |
 | Monster number tokens | 40 | 40 | in: 20 in stop 8, 20 in stop 9 | BOOK |
-| Item tokens | 17 | 12 | part: The six of stop 12 and the six of stop 11; the others belong to the extra adventures | BOOK |
+| Item tokens | 17 | 17 | in: Those of stops 11, 12, 18, 19 and 21; the water of 20 | BOOK |
 | Reaction tokens | 6 | 6 | in | BOOK |
 | How many reactions are calm | 1 | 1 | in: 3 calm, 3 rage (the six tokens in three mods) | BOOK |
 
@@ -180,7 +180,7 @@
 | Stop 11: a beaten monster leaves a treasure | adds: Or one of six things, if I like | in | dusk-test.js: the friend: a thing instead |
 | Stop 11: beat the villain | adds: Or show him three things he likes, instead of blows on his tile; a wrong one costs all there 1; 5 experience tells before | in | dusk-test.js: the friend: shown on his tile |
 | Stop 4: no clock | adds: After the seventh white arrow an encounter every turn | in | dusk-test.js: Robbing the Host |
-| Stops 14 to 19: the usual goal | adds: Six extra adventures | missing |  |
+| Stops 17 to 22: the usual goal | adds: Six extra adventures | in | web-test.js |
 | Both boxes: the usual goal | combination: Three adventures with a mixed deck of both, five surges for all three | in | dusk-test.js: both boxes: the published mix |
 | Both boxes, the circle: beat a villain | adds: Bring one villager back to the stairs; a hero may lead one instead of a blow; a fallen villager becomes a draught | in | dusk-test.js: the circle: a villager by the stairs |
 | Both boxes, the trap: one villain | adds: Four corners among the first eight tiles, the workshop 9 to 12 with her, three fiends at the stairs | in | dusk-test.js: the trap: four corners |
@@ -189,3 +189,99 @@
 | A promo monster acts like the others | adds: Then its card goes to the second player on the left | in | dusk-test.js: the two rare guests |
 | Each hero takes one card of his own, 1 that helps, 2 for every turn, 1 for once | exception: Runa has no card of her own: four cards. Heroes of both boxes go in together, one to five | in | heroes-test.js: the hand |
 | Heroes have one gift | adds: Five new gifts: armour or +1 on the die for the others on the tile, healing without a blow, opening any edge of the tile, +5 against traps | in | heroes-test.js: ferryman, midwife, poacher, sweep, clockmaker |
+
+### The Hollow Range (box C) (2011, SET.hollow, off by default; its own nine stops on the map): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Heroes, two levels each | 8 | 8 | in | PHOTO |
+| Power cards, ten a hero | 80 | 80 | in | PHOTO |
+| Monster cards | 30 | 30 | in: 11 kinds and two event cards of 2 each. The base size of the Eight-Legged Clerk was not found: played on 1 space | PHOTO |
+| Villains | 7 | 7 | in | PHOTO |
+| Encounters: events | 19 | 19 | in | PHOTO |
+| Encounters: attacks | 9 | 9 | in | PHOTO |
+| Encounters: curses | 8 | 8 | in | PHOTO |
+| Encounters: traps | 6 | 6 | in | PHOTO |
+| Treasure cards | 36 | 36 | in | PHOTO |
+| Tiles of the stack | 32 | 32 | in: The partly walled spaces of four tiles are read as wall | PHOTO |
+| Large tiles | 3 | 3 | in | PHOTO |
+| Way in | 1 | 1 | in | BOOK |
+| Edge pieces, four of them cracks | 22 | 22 | in | BOOK |
+| Marks | 4 | 4 | in | BOOK |
+| Allies | 7 | 3 | part: The other four are called by no hero, card or adventure that is in the game | PHOTO |
+| Adventures | 13 | 9 | part: 5, 6, 9 and 11 are played against each other (one hidden enemy, two teams twice, everyone alone): off, named on the boxes page | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| One deck of monsters, encounters, treasures and tiles | replaces: This place has its own decks; the first two boxes are played exactly as before | in | hollow-test.js: 30 monster cards |
+| All cards from the start | exception: Stops 1 to 4 use the first hundred cards only | in | hollow-test.js: first hundred cards only in 1 to 4 |
+| An edge without a tile is open | adds: An edge piece closes it; four of the 22 are cracks between two edges | in | hollow-test.js: four cracks: built, close one |
+| A power card works once or every turn | adds: A stance lasts until another one is taken or the hero falls | in | hollow-test.js: m-shield +2, m-hurry +2, one stance at a time |
+| Only heroes and monsters stand on the board | adds: Allies: a figure with armour, hit points and orders of its own, acting after its owner | in | hollow-test.js: allies |
+| One villain | adds: Two or more at once, each acting in turn | in | hollow-test.js: four cracks: built, close one, she comes after two |
+| Every space of a tile is the same | adds: Tight tiles: 4 less armour. Dry cave: no encounter. Water and depth: only a large figure | in | hollow-test.js: tight tiles: 4 less armour; the dry cave |
+| Armour is printed | adds: A mark takes 4 armour off; four marks in all | in | hollow-test.js: g-mark, v-mark |
+| A figure has one space | adds: 2 x 2 and 3 x 3 figures | in | hollow-test.js: Old Furnace: 3 x 3 |
+| A drawn monster comes | exception: Two cards: nobody comes, or two come | in | hollow-test.js: Only a Stone brings nobody |
+| A monster stays with who drew it | exception: Clerk and troll go on to the right after acting | in | hollow-test.js: half spider, troll |
+| Goal of the stop | adds: Nine goals and set-ups of the book | in | hollow-test.js: the goal tile brings what the book says; walls; bowls; how deep |
+
+### The Four Quarrels (box D) (2015, SET.quarrels, off by default; its own map, a campaign with a town, or any stop alone): complete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Heroes, two levels each | 5 | 5 | in: Thea, Ambros, Silke, Florian, Ottilie | PHOTO |
+| Power cards, ten a hero | 50 | 50 | in | PHOTO |
+| Monster cards, 18 kinds | 46 | 46 | in | PHOTO |
+| Villains | 8 | 8 | in | PHOTO |
+| Allies: prisoners, a small dragon, the runner | 7 | 7 | in | PHOTO |
+| Encounters, 41 kinds | 45 | 45 | in | PHOTO |
+| Treasures, 27 kinds | 47 | 47 | in | PHOTO |
+| Trap tokens | 44 | 44 | in | PHOTO |
+| Advance tokens, 4 kinds | 24 | 24 | in | BOOK |
+| Tiles (halves), 32 and 5 double ones | 42 | 42 | in | PHOTO |
+| The town, backs of the double tiles | 10 | 10 | in | BOOK |
+| Adventures | 13 | 13 | in | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| One deck of monsters, encounters, treasures and tiles | replaces: This place has its own decks, and the campaign changes them after every adventure | in | quarrel-test.js: aftermath of every adventure, both ways |
+| A new tile brings one monster | replaces: One for every mark, none without; a trap on every trap space | in | quarrel-test.js: one monster for every mark |
+| A space is empty or not | adds: Trap tokens lie face down; 11 or more instead of a blow takes one away | in | quarrel-test.js: a trap; stop a trap |
+| One die for a blow | adds: A good or a poor eye: two dice, the better or the worse | in | quarrel-test.js: good eye: two dice |
+| Experience and a 20 buy level 2 | replaces: Level 2 is bought in the town, a 20 does 1 more damage | in | quarrel-test.js: a natural 20 does 1 more; gold, level 2, tokens |
+| Gold belongs to all | replaces: Each hero has a purse; a shop between the adventures | in | quarrel-test.js: the long story |
+| Heroes win together | exception: In the last adventure one of them can change sides | in | quarrel-test.js: d13: who listens to the dragon |
+
+### Box E (?, ?): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| The whole box: heroes, monsters, villains, tiles, cards and adventures | 13 | 0 | missing: adventures counted; see content/todo.md and BOXES.md; not started | LIST |
+
+### The Upside-down Peak (box F) (?, SET.peak, off by default; its own map, a campaign with a market, or any stop alone): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Heroes, levels 1 to 3 | 5 | 5 | in: Walburga, Konrad, Lorenz, Agathe, Till | PHOTO |
+| Level 4 of the heroes | 5 | 0 | not public: armour, hit points and surge value of level 4 stand in no source we can read | NOT FOUND |
+| Power cards, 13 a hero | 65 | 65 | in | PHOTO |
+| Monster cards, 24 kinds | 49 | 49 | in | PHOTO |
+| Villains | 8 | 8 | in: the sting of the Scorpion has no number for a hit on the card: played as its miss, 1 | PHOTO |
+| Ally | 1 | 1 | in | PHOTO |
+| Encounters, 24 kinds | 34 | 34 | in | PHOTO |
+| Trap cards | 8 | 8 | in | PHOTO |
+| Runes | 10 | 10 | in | PHOTO |
+| Spells | 15 | 15 | in | PHOTO |
+| Treasures, 20 kinds | 38 | 38 | in | PHOTO |
+| Trap tokens | 32 | 32 | in | PHOTO |
+| Advance tokens, 5 kinds | 20 | 20 | in | PHOTO |
+| Tiles, 40 and 4 double ones | 44 | 44 | in | PHOTO |
+| Adventures | 13 | 13 | in | BOOK |
+| Campaign | 1 | 1 | in | BOOK |
+
+### Expansion G (needs a full box) (?, ?): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| The whole box: heroes, monsters, villains, tiles, cards and adventures | 9 | 0 | missing: adventures counted; see content/todo.md and BOXES.md; not started | LIST |

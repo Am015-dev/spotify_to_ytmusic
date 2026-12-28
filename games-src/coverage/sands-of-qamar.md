@@ -79,7 +79,7 @@
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Promo djinn A (ours Amir): points on the card (6) | 1 | 1 | in | LIST |
-| Promo djinn B (ours Majlis): bonus per djinn you own, itself included (5) | 1 | 1 | in | LIST |
+| Promo djinn B (ours Majlis): bonus per other djinn you own (5) | 1 | 1 | in | LIST |
 | Promo djinn B: points printed on the card | 1 | 1 | in: 5 points | PHOTO |
 | Promo djinn C (ours Dukkan): points on the card (0) | 1 | 1 | in | PHOTO |
 

@@ -167,7 +167,7 @@
 | Set-up: tile bags | adds: 9 tiles mixed in: 6 building, 1 lore, 2 back lane | in | test/box-test.js x5 R0 |
 | Pale hall | adds: when placed take an action with the white die value at once; workers may change it, the white die itself stays | in | test/box-test.js x5 R1 |
 | Lore 29 | adds: 4 points per pale hall on your estate at game end | in | test/box-test.js x5 R2 |
-| Placement of pale halls | adds: they are building-bag tiles; whether the one-per-quarter limit applies is not written | ours: no book says it: we treat a pale hall like every building, one in a field unless the lore tile allows more | test/box-test.js x5 R3 |
+| Placement of pale halls | adds: they are building-bag tiles; whether the one-per-quarter limit applies is not written | ours: no book says it (looked at again 27 Dec: the rule texts in three workshop mods): we treat a pale hall like every building, one in a field unless the lore tile allows more | test/box-test.js x5 R3 |
 
 ### Waystations (2015, on by default): complete
 
@@ -205,7 +205,7 @@
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Set-up | adds: each player draws road tiles: 5 with 2, 4 with 3, 3 with 4 players, laid in random order (optional: chosen order) | in | test/box-test.js x8 R0 |
-| Sold crates go to the sold pile | replaces: they go one by one, left to right, onto the road; a crate whose number matches the space pays that reward at once | in: the sign with the crates sells one kind, the same sign as the action list on the estate boards: the crate sign is read as loading all crates of one stall, without a step on the banner track | test/box-test.js x8 R1 |
+| Sold crates go to the sold pile | replaces: they go one by one, left to right, onto the road; a crate whose number matches the space pays that reward at once | in: the sign with the crates sells one kind, the same sign as the action list on the estate boards; the crate sign is read as loading all crates of one stall, without a step on the banner track | test/box-test.js x8 R1 |
 | Road full | adds: further sold crates go to the sold pile | in | test/box-test.js x8 R2 |
 | Combination | combination: the paper steward uses no road; it gets 1 extra point per sale | in | test/box-test.js x8 R3 |
 

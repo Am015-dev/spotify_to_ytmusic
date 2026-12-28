@@ -83,7 +83,7 @@
 | Planning deck (budget shown on the backs) | 12 | 12 | in: test R90, R91 | BOOK |
 | Difficulty levels | 5 | 5 | in: test R92, R100 | BOOK |
 | Choice filters on the cards | 4 | 4 | in: test R96 | BOOK |
-| Budget, filter order and income printed on each of the 24 cards | 24 | 24 | in: test R90: every card against content/x3.json. Card 12: the first two rules could not be read and are left out; only the last one (distance, on every card) is in. It can pay 0 and one patch is free, so they never matter | PHOTO |
+| Budget, filter order and income printed on each of the 24 cards | 24 | 24 | in: test R90: every card against content/x3.json. Card 12 prints no rule rows (read again on the face): ours matches, it can pay 0 and one patch is free | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

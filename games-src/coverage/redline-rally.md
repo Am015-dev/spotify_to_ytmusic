@@ -179,14 +179,14 @@
 | A season has 3 or 4 races of the base events | adds: season 6: four new events | in | exp-test.js season 6 |
 | Boxes 1 to 3 together | combination: every card on every circuit, piles and stress add up, up to 9 cars; no box prints an exception for another one | in | exp-test.js all boxes |
 
-### The rivals box (2026, on by default (automated rivals in a full race or a season; its sponsor cards in a season)): incomplete
+### The rivals box (2026, on by default (automated rivals in a full race or a season; its sponsor cards in a season)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Automated rival cards (three packs, 12 colours, with stars) | 36 | 36 | ours: numbers 9 to 20 once for every colour, corner numbers and stars as on nine photographed cards; six of the twelve rows are read, how the other six fall together is ours. The list is not public (EXPANSION-RULES.md) | BOOK, PHOTO |
-| Ability cards | 36 | 36 | ours: all abilities of the book; six pairs seen in photos are in; the shares of the other 30 cards are ours. The list is not public | BOOK, PHOTO |
+| Automated rival cards (three packs, 12 colours, with stars) | 36 | 36 | in: 36 card photos; rows and stars in content/x4.json, the same in the game | BOOK, PHOTO |
+| Ability cards | 36 | 36 | in: 18 pairs, two cards of each, from the card sheets (content/x4.json) | BOOK, PHOTO |
 | Sponsor cards | 21 | 21 | in: three kinds, seven of each; firms are our names | BOOK, PHOTO |
-| Rival marker cards | 12 | 12 | ours: the names of the two arch-rivals stand in the race info and on their page, instead of a card | BOOK |
+| Rival marker cards | 12 | 12 | in: they carry no numbers: the names stand in the race info and on the rival's page | BOOK, PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -202,4 +202,4 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Promo circuits, promo cards | unknown | 0 | not public: none found on the publisher's pages, in shops, reviews or two searches | LIST |
+| Promo circuits, promo cards | unknown | 0 | not public: none found on the publisher's pages, in shops, reviews, two searches, or in the object lists of nine tabletop simulator mods (27 Dec; fan-made circuits only) | LIST |

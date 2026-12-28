@@ -1893,10 +1893,11 @@
         {
           "what": "Mission for three players",
           "published": 1,
-          "ours": 0,
-          "state": "missing",
+          "ours": 1,
+          "state": "in",
           "source": "MOD",
-          "note": "needs exactly three sides; content/todo.md"
+          "note": "built: mission-three.js / mission-trade.js (41 checks pass, 28 Dec)",
+          "test": "mission-three-test.js"
         }
       ],
       "rules": [
@@ -3437,10 +3438,11 @@
         {
           "what": "Campaign missions of the large ship (C1 to C3)",
           "published": 4,
-          "ours": 0,
-          "state": "missing",
+          "ours": 4,
+          "state": "in",
           "source": "MOD",
-          "note": "sheets read (content/missions.json); not built: needs three sides, two tables at once and rosters with a reserve (content/todo.md)"
+          "note": "built: mission-three.js / mission-trade.js (41 checks pass, 28 Dec)",
+          "test": "mission-three-test.js"
         }
       ],
       "rules": [

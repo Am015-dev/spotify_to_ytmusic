@@ -333,18 +333,29 @@
 | Hands are secret | adds: The Court holds the capital (or its governor is corrupted): it sees the hand, one card back into its deck, or away when the second glass is in play; draws when the first is | in: With the second lamp on the table the seen card leaves play (small box of the governors, built) | small-test.js |
 | Leaders roll again | adds: Battle half: up to 5 rider leadership rests, the Empire has as much less | in | small-test.js |
 
+### The masked rider (small set) (2026, on by default in the full war): complete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Event card of the Empire | 1 | 1 | in | PHOTO |
+| Hero card | 1 | 1 | in | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Cards raise troops | adds: A leader of the horse nation joins an army with a unit of that nation, also behind besieged walls; then that army may march or attack | in | small-test.js |
+| Leaders | exception: In that attack one of these leaders is a hero of level 2 and leadership 1 until the battle ends; battle cards count a companion | in | small-test.js |
+
 ### Towers and catapults (2026, not offered): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Siege towers | 6 | 6 | in | GUIDE |
 | Catapults | 6 | 6 | in | GUIDE |
-| Dice of the brave deed | 3 | 0 | not public: The six faces are not known. The box is not offered | GUIDE |
+| Dice of the brave deed | 3 | 0 | part: Signs read on the workshop die: 2 hits, hit with a sword, horn, broken helm, shield. What the last four do is in the rule book only, which no open source shows. The box is not offered | PHOTO |
 | Despair markers | 12 | 12 | in | GUIDE |
-| Friendship tokens (second side: seeing glass) | 2 | 0 | not public: Known: the Empire uses one, then it is a seeing token of the Court. What either side gets is not public (searched 22 and 23 Dec; the publisher's page refuses programs). Not in the game, not replaced | GUIDE |
-| Event cards | 2 | 0 | not public: Their words are not public (searched as above). Not in the game | GUIDE |
-| Card of the brave deed | 1 | 1 | ours: Its printed words are not known. The box is not offered | GUIDE |
-| Small set with it: event card and hero card | 2 | 0 | not public: Its words are not public (searched as above). Not in the game | GUIDE |
+| Friendship tokens (second side: seeing glass) | 2 | 0 | part: Both sides seen: the Court side draws an event card (known sign); the Empire side shows the ring of the company and two arrows, its action is not confirmed. Not in the game | PHOTO |
+| Event cards | 2 | 2 | in: Built (siege-test.js): both replace a card of the Court. Not offered, because the box waits for the die | PHOTO |
+| Card of the brave deed | 1 | 1 | in: Read: works as built. The box is not offered | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -355,5 +366,6 @@
 | A storm ends | adds: Each catapult leaves a despair marker, 5 in a region at most; they go when the siege ends | in | siege-test.js |
 | A 1 always misses | exception: A despair marker turns a 1 into a 6 in a later storm or sortie | in | siege-test.js |
 | Attack by a battle | adds: A catapult is given up: battle dice by the markers there, no cards, no answer | ours: The box is not offered (26 Dec) | siege-test.js |
-| A battle card each round | adds: A brave deed takes its place: leaders and heroes of the garrison leave the army for up to 3 special dice; it lasts for later rounds of the storm | not public: Die faces not known; the box is not offered | siege-test.js |
-| Tokens | adds: Used by the Empire they become a gift for the Court | not public: What they give is not public: not in the game |  |
+| A battle card each round | adds: A brave deed takes its place: leaders and heroes of the garrison leave the army for up to 3 special dice; it lasts for later rounds of the storm | part: Card and die signs read; four signs without a known effect; the box is not offered | siege-test.js |
+| Tokens | adds: Used by the Empire they become a gift for the Court | not public: Court side: draw an event card. Empire side not confirmed: not in the game |  |
+| Event cards | exception: Two cards of the Court are replaced: up to 2 engines join a siege, then a storm; in its first round no battle card without a companion and no brave deed | in | siege-test.js |

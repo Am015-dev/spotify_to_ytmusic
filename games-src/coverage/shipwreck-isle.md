@@ -33,7 +33,7 @@
 | Weather marks, one of each kind | 3 | 3 | in | BOOK |
 | Adventure marks, one for each job | 3 | 3 | in | BOOK |
 | Scenario sheet 7, a licensed film story | 1 | 0 | ours: Not built: the sheet belongs to a film licence. Its rules are known; a version with our own giant beast could be made if the owner wants it. | PHOTO |
-| Two portrait sides of each castaway sheet | 8 | 4 | ours: The two sides play the same. We show one portrait for each castaway. | PHOTO |
+| Two portrait sides of each castaway sheet | 8 | 8 | in: the two sides play the same; the player turns a sheet over under Change on the title screen | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -91,16 +91,16 @@
 | Variant: random wreckage card |  | in | logic-test.js PB57 |
 | Scenario 1: pile stage by stage, win on days 10 to 12 at once |  | in | logic-test.js V1 to V8, PB36, PB37 |
 | Scenario 2: fog, five crosses to the end of the round, totems |  | in | logic-test.js V9 to V20, V14 |
-| Scenario 3: rescue, storm on the book sign, four totems |  | not public: not offered: what wins this island is not public; kept for old saves |  |
-| Scenario 4: lava, ash, shrines, new lands, boat |  | not public: not offered: what wins this island is not public; kept for old saves |  |
-| Scenario 5: villages, fort, raids |  | not public: not offered: what wins this island is not public; kept for old saves |  |
+| Scenario 3: rescue, storm on the book sign, four totems |  | in | logic-test.js |
+| Scenario 4: lava, ash, shrines, new lands, boat |  | in | logic-test.js |
+| Scenario 5: villages, fort, raids |  | in | logic-test.js |
 | Scenario 6: nine inventions, children, bad crops, wasteland, reclaim |  | in | logic-test.js V29 to V40, V35, PB41, PB42 |
 | Points of the scenario sheets |  | in | logic-test.js PB58 |
 | Finds, items, skills and treasures can be used at almost any time, also to meet a sudden demand |  | in | logic-test.js PB60, P15, R4, R5 |
 | Jobs of one kind are done in the order we like |  | in | logic-test.js PB61 |
 | Saving 1 wood (carpenter) when planning or when the job is resolved |  | in | logic-test.js P5, PB62 |
 
-### The Survey Ship (2013, on by default (mornings, Missionary); crew helpers off, they make it easier; all five linked islands are in the choice of islands): incomplete
+### The Survey Ship (2013, on by default (mornings, Missionary); crew helpers off, they make it easier; all five linked islands are in the choice of islands, as printed): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -115,16 +115,16 @@
 | Cages, chests and red numbers | 13 | 13 | in: 4 cages, 3 chests; the board shows the numbers itself | BOOK |
 | Ship board (2 sides) and 6 part tiles | 7 | 7 | in | PHOTO |
 | Barrels and big trees | 11 | 11 | in | BOOK |
-| Oars (2) and protection tokens (3) | 5 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | BOOK |
-| Tools of the sea that turn into threats | 6 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | PHOTO |
-| Risk cards at sea | 3 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | PHOTO |
-| Encounters at sea (11 kinds) | 16 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | PHOTO |
-| Islets, turn token, ship pawn, six-sided die | 6 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | BOOK |
-| Tribe table | 1 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | PHOTO |
+| Oars (2) and protection tokens (3) | 5 | 5 | in | BOOK |
+| Tools of the sea that turn into threats | 6 | 6 | in | PHOTO |
+| Risk cards at sea | 3 | 3 | in | PHOTO |
+| Encounters at sea (11 kinds) | 16 | 16 | in | PHOTO |
+| Islets, turn token, ship pawn, six-sided die | 6 | 6 | in | BOOK |
+| Tribe table | 1 | 1 | in | PHOTO |
 | Disease cards | 5 | 5 | in | PHOTO |
 | Beach cards (4 pairs and 1) | 9 | 9 | in | PHOTO |
 | Cabin board | 1 | 1 | in | PHOTO |
-| Linked scenarios | 5 | 3 | part: islands 1, 2 and 5; islands 3 and 4: the number of shoals and of secrets needed to win is printed nowhere we could read (content/islands.json) | PHOTO |
+| Linked scenarios | 5 | 5 | in: the goals of islands 3 and 4 were read on 27 Dec from the scenario sheets of a workshop mod (content/islands.json) | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -144,65 +144,65 @@
 | Scenario 1: a beast lair on new land | adds: The hunting card as always, and a rare beast on the land | in | logic-test.js X1-49 |
 | Scenario 2: set-up | replaces: Goes on from the end of scenario 1: a storm takes roof, palisade, tokens, treasures and half of the tools, then the ship comes and heals | in | logic-test.js X1-71, 80, 81, 84 |
 | Scenario 2: jobs | adds: Six ship parts, small or best repair; barrels, big trees, searching for beasts | in | logic-test.js X1-72 to 77 |
-| Scenario 3: the island | replaces: No island: 12 sea places, a ship that sails 1 place each night in the direction it looks | not public: not offered: what wins this island is not public; kept for old saves |  |
-| Scenario 3: the jobs | replaces: Only Tidy and Rest stay as they are; hunt, build, gather and explore are replaced by jobs of the ship | not public: not offered: what wins this island is not public; kept for old saves |  |
-| Scenario 3: weather | replaces: Two ship dice a day damage two of six parts; damage beyond the last space sinks the ship | not public: not offered: what wins this island is not public; kept for old saves |  |
-| Scenario 3: fighting | replaces: Three wound dice minus the weapon, then the weapon drops by 1 | not public: not offered: what wins this island is not public; kept for old saves |  |
-| Scenario 3: food spoils | removes: Nothing spoils at sea | not public: not offered: what wins this island is not public; kept for old saves |  |
-| Scenario 4: a day | adds: Tribes move each morning; ideas can be bought; at night the camp moves, we trade, give gifts and the tribes react | not public: not offered: what wins this island is not public; kept for old saves |  |
-| Scenario 4: the animal die | replaces: Lowers the mood of one tribe instead of hurting us | not public: not offered: what wins this island is not public; kept for old saves |  |
+| Scenario 3: the island | replaces: No island: 12 sea places, a ship that sails 1 place each night in the direction it looks | in | logic-test.js X1-200 to X1-247 |
+| Scenario 3: the jobs | replaces: Only Tidy and Rest stay as they are; hunt, build, gather and explore are replaced by jobs of the ship | in | logic-test.js X1-200 to X1-247 |
+| Scenario 3: weather | replaces: Two ship dice a day damage two of six parts; damage beyond the last space sinks the ship | in | logic-test.js X1-200 to X1-247 |
+| Scenario 3: fighting | replaces: Three wound dice minus the weapon, then the weapon drops by 1 | in | logic-test.js X1-200 to X1-247 |
+| Scenario 3: food spoils | removes: Nothing spoils at sea | in | logic-test.js X1-200 to X1-247 |
+| Scenario 4: a day | adds: Tribes move each morning; ideas can be bought; at night the camp moves, we trade, give gifts and the tribes react | in | logic-test.js X1-200 to X1-247 |
+| Scenario 4: the animal die | replaces: Lowers the mood of one tribe instead of hurting us | in | logic-test.js X1-200 to X1-247 |
 | Scenario 5: weather | replaces: A six-sided die with six troubles; a herb stops it | in | logic-test.js X1-140 to X1-156 |
 | Scenario 5: morning cards | adds: A disease works at once and another card is drawn | in | logic-test.js X1-140 to X1-156 |
 | Scenario 5: the finds of the campaign | replaces: Lose their worth and must be healed, restored or fed again by the Naturalist | in | logic-test.js X1-140 to X1-156 |
 | Together with the Driftwood Box | combination: The trait of the Moaner cannot be used in this campaign | in | logic-test.js X1-86 |
 
-### The Whispering Dark (2019, not finished yet, not offered): not started
+### The Whispering Dark (2019, off by default; on under Change > Extras or in Boxes and cards; it replaces the other extras. Its own islands switch it on for themselves): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Castaways as cards, with a helper side | 9 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: all 9 helper sides can be read; of the player sides 6 first skills and 3 second skills are hidden behind other cards | BOOK |
-| Surprise cards | 60 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 9 of 60 can be read | BOOK |
-| Madness cards | 27 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 3 of 27 can be read | BOOK |
-| Morning cards of the horror mode | 48 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 2 of 48 can be read | BOOK |
-| Morning cards of the campaign | 34 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 5 of 34 can be read | BOOK |
-| Mystery cards (curse, spell, magic beast, clue) | 24 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 4 of 24 can be read, one of each kind | BOOK |
-| Cultist cards | 10 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 3 of 10 can be read | BOOK |
-| Condition cards | 8 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 3 of 8 can be read | BOOK |
-| Equipment cards | 17 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 3 of 17 can be read | BOOK |
-| Wreck cards | 3 | 0 | missing | BOOK |
-| Native cards | 2 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: both can be read | BOOK |
-| Local guide (2 sides) | 1 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: one side can be read (3 castaways) | BOOK |
-| New ideas | 3 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: all 3 can be read | BOOK |
-| Lair cards | 5 | 0 | missing | BOOK |
-| Convict cards | 9 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 3 of 9 can be read | BOOK |
-| New lands (2 sides) | 10 | 0 | missing | BOOK |
-| Die stickers | 5 | 0 | missing | BOOK |
-| Tokens: madness, breakdown, delusion, stone, danger, determination, torch, amulet, paint, numbers, finds | 70 | 0 | missing | BOOK |
-| Linked scenarios of the campaign | 5 | 0 | missing | BOOK |
-| Single scenarios | 2 | 0 | missing | BOOK |
-| Diary of the campaign | 1 | 0 | missing | BOOK |
+| Castaways as cards, with a helper side | 9 | 9 | in: dark-cards.js; facts: content/whispering-dark.json | PHOTO |
+| Surprise cards | 60 | 60 | in: facts: content/whispering-dark.json | PHOTO |
+| Madness cards | 27 | 26 | part: missing: the exploring card of the Novelist, our source shows another card twice; facts: content/whispering-dark.json | PHOTO |
+| Morning cards of the horror mode | 48 | 47 | part: missing: 1 card our source does not show; facts: content/whispering-dark.json | PHOTO |
+| Morning cards of the campaign | 34 | 34 | in: facts: content/whispering-dark.json | PHOTO |
+| Mystery cards (curse, spell, magic beast, clue) | 24 | 24 | in: facts: content/whispering-dark.json | PHOTO |
+| Cultist cards | 11 | 11 | in: the book says 10, the card sheet has 11 (4 + 4 + 3 single ones); facts: content/whispering-dark.json | PHOTO |
+| Condition cards | 8 | 8 | in: facts: content/whispering-dark.json | PHOTO |
+| Equipment cards | 17 | 17 | in: facts: content/whispering-dark.json | PHOTO |
+| Wreck cards | 3 | 3 | in: facts: content/whispering-dark.json | PHOTO |
+| Native cards | 2 | 2 | in: facts: content/whispering-dark.json | PHOTO |
+| Local guide (2 sides) | 1 | 1 | in: facts: content/whispering-dark.json | PHOTO |
+| New ideas | 3 | 3 | in: facts: content/whispering-dark.json | PHOTO |
+| Lair cards | 5 | 5 | in: facts: content/whispering-dark.json | PHOTO |
+| Convict cards | 9 | 8 | part: missing: 1 card our source does not show; not made up; facts: content/whispering-dark.json | PHOTO |
+| New lands (2 sides) | 10 | 10 | in: facts: content/whispering-dark.json | PHOTO |
+| Die stickers | 5 | 5 | in: one on each hurt die, one on the animal die, one spare; facts: content/whispering-dark.json | PHOTO |
+| Tokens: madness, breakdown, delusion, stone, danger, determination, torch, amulet, paint, numbers, finds | 70 | 66 | part: missing: 4 painted signs, no card we have says what they do; 16 determination marks are what is left of the 70 of the book; facts: content/whispering-dark.json | PHOTO |
+| Linked scenarios of the campaign | 5 | 5 | in: facts: content/whispering-dark.json | PHOTO |
+| Single scenarios | 2 | 2 | in: facts: content/whispering-dark.json | PHOTO |
+| Diary of the campaign | 1 | 1 | in: dark-diary.js, 73 pages; facts: content/whispering-dark.json | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Together with other expansions | combination: The book advises against it | missing |  |
-| Life | adds: Sanity beside it, with its own track; its mark brings a breakdown at night | missing |  |
-| If anyone dies, all lose | replaces: Go on with one of the helpers; the game is lost only when no helper is left; a death costs 2 morale | missing |  |
-| Losing all sanity | adds: The three madness cards of that castaway go into the surprise piles for good | missing |  |
-| Night | adds: A breakdown takes 2 resources or tokens before supper, else everyone loses sanity | missing |  |
-| Weapon | adds: A second, magic weapon; magic fights cost sanity instead of life | missing |  |
-| The hunting grounds | adds: Cultists hide among the beasts; 3 pawns may scout: draw 2, choose 1 | missing |  |
-| Food, wood and fur | adds: Stone: from mountains in the horror mode, a building material | missing |  |
-| Three kinds of mystery cards | adds: Seven kinds | missing |  |
-| Wound dice | adds: One side costs 1 sanity; white paint stops it; one side of the animal die is a magic beast | missing |  |
-| Fish and birds give food | exception: In the campaign only after we have learned to set traps for them | missing |  |
-| A surprise pile with a madness token | adds: Whoever takes that job loses 1 sanity, dice or not | missing |  |
-| A castaway with a delusion token | adds: Loses sanity faster: each loss counts more | missing |  |
-| Conditions | adds: At most one card each, with a lasting harm | missing |  |
-| No morning card on day 1 | replaces: In the campaign there is one, but not in its first scenario | missing |  |
-| Friday comes with 1 or 2 castaways | replaces: The local guide with 1, 2 or 3; alone he comes back after 2 days | missing |  |
-| One scenario is one game | adds: Five scenarios; life, sanity, things and levels are carried over; a new event pile each time | missing |  |
-| The morning pile | replaces: Horror mode: half of the days (rounded up) from the book cards and half from the others, all new cards | missing |  |
-| The surprise cards of the base box | removes: Not used in campaign and horror mode | missing |  |
+| Together with other expansions | combination: The book advises against it | in | dark-test.js |
+| Life | adds: Sanity beside it, with its own track; its mark brings a breakdown at night | in | dark-test.js |
+| If anyone dies, all lose | replaces: Go on with one of the helpers; the game is lost only when no helper is left; a death costs 2 morale | in | dark-test.js |
+| Losing all sanity | adds: The three madness cards of that castaway go into the surprise piles for good | in | dark-test.js |
+| Night | adds: A breakdown takes 2 resources or tokens before supper; what is missing costs life | in | dark-test.js |
+| Weapon | adds: A second, magic weapon; magic fights cost sanity instead of life | in | dark-test.js |
+| The hunting grounds | adds: Cultists hide among the beasts; 3 pawns may scout: draw 2, choose 1 | in | dark-test.js |
+| Food, wood and fur | adds: Stone: from mountains in the horror mode, a building material | in | dark-test.js |
+| Three kinds of mystery cards | adds: Seven kinds | in | dark-test.js |
+| Wound dice | adds: One side costs 1 sanity; white paint stops it; one side of the animal die is a magic beast | in | dark-test.js |
+| Fish and birds give food | exception: In the campaign only after we have learned to set traps for them | in | dark-test.js |
+| A surprise pile with a madness token | adds: Whoever takes that job loses 1 sanity, dice or not | in | dark-test.js |
+| A castaway with a delusion token | adds: Many cards have a harder effect for whoever carries one | in | dark-test.js |
+| Conditions | adds: At most one card each, with a lasting harm | in | dark-test.js |
+| No morning card on day 1 | replaces: In the campaign there is one, but not in its first scenario | in | dark-test.js |
+| Friday comes with 1 or 2 castaways | replaces: The local guide with 1, 2 or 3; alone he comes back after 2 days | in | dark-test.js |
+| One scenario is one game | adds: Five scenarios; life, sanity, things and levels are carried over; a new event pile each time | in | dark-test.js |
+| The morning pile | replaces: Horror mode: half of the days (rounded up) from the book cards and half from the others, all new cards | in | dark-test.js |
+| The surprise cards of the base box | removes: Not used in campaign and horror mode | in | dark-test.js |
 
 ### The Driftwood Box (2020, on by default; the one crew member and the hunting dog off, they make it easier): incomplete
 
@@ -226,8 +226,8 @@
 | The Gamer, a castaway | 1 | 1 | in | PHOTO |
 | The Sailor, a castaway | 1 | 1 | in | PHOTO |
 | Scenarios | 5 | 5 | in | PHOTO |
-| Blank cards to write on | 9 | 0 | ours: no rules; a computer game has nothing to write on | BOOK |
-| Coloured food pieces | 16 | 0 | ours: only another look: both kinds count as food | BOOK |
+| Blank cards to write on | 9 | 0 | ours: seen in a workshop mod on 27 Dec: 3 morning cards and 6 surprise cards (2 for each job) with nothing printed on them, so there is nothing to build | BOOK |
+| Coloured food pieces | 16 | 16 | in: 8 fish and 8 parrots, only another look; they lie in the food store while the box is on. One later edition prints 8 bananas, 6 dry food, 8 fur and 20 wood pieces and a sheet of stickers too, all without rules | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -266,12 +266,15 @@
 | Scenario: The Old Captain’s Chart | adds: Digging, 32 cards of finds, 8 letters over several games, animals attack instead of being hunted, gold to leave | in | logic-test.js X3-220 to 232 |
 | Scenario: The Missing Surgeon | adds: Five old camps, a story of 30 pages and 16 endings, rain hurts people, ideas must be thought up | in | logic-test.js X3-240 to 278 |
 
-### The Thick Logbook (2024, not public, not offered): not started
+### The Thick Logbook (2024, no switch: every story stands in the list of stories on the title (Change), grouped by its four levels): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Stories of the book | 0 | 0 | not public: a book of scenarios sold on its own; no public rule text or card list found, only shop texts; not taken from scans | LIST |
+| Stories of the book that we have from other boxes | 11 | 11 | in: the 6 base islands and 5 of the Driftwood Box | PHOTO |
+| Easier and harder sheets of islands we have | 18 | 17 | part: logbook.js, facts in content/x4.json; missing: the hardest sheet of Yesterday and Today, three of its signs cannot be read in the scan | PHOTO |
+| New stories | 20 | 20 | in: logbook-tales.js, logbook-lands.js, logbook-folk.js, logbook-roads.js, logbook-peaks.js; facts in content/x4.json, readings of unclear words in content/differences.md | PHOTO |
+| Stories of a film licence | 3 | 0 | ours: not built: the sheets belong to a film licence | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| The base rules | adds: Not public which of them the book changes | not public: searched on 22 Dec 2026: shop pages and announcements only |  |
+| The base rules | adds: Each story brings its own goal, days, weather, finds, tools and special jobs; the base rules stay | in: 28 of the 38 sheets we did not have; a story is offered only when it is complete | logic-test.js X4-01 to X4-30 |

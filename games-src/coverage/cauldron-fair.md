@@ -15,7 +15,7 @@
 | Score track of 50 spaces with 23 rat tails, and the day lamps 1 to 9 | 1 | 1 | in | PHOTO |
 | Day marker | 1 | 1 | in | BOOK |
 | Rubies | 20 | 20 | in: the book gives no rule for running out, so ours do not run out | BOOK |
-| Bonus die: 6 faces, 5 of them known (1 point, 2 points, ruby, droplet, orange chip) | 6 | 5 | not public: which face is there twice is printed nowhere; searched: the rule books of 2018 and 2024 in English and German, three rules sites, two fan programs (both guess, and differently). We repeat 1 point. | BOOK |
+| Bonus die: 6 faces (1 point twice, 2 points, ruby, droplet, orange chip) | 6 | 6 | in | PHOTO |
 | White chips: 20 x 1, 8 x 2, 4 x 3 | 32 | 32 | in | BOOK, PHOTO |
 | Orange chips: 20 x 1 | 20 | 20 | in | PHOTO |
 | Green chips: 15 x 1, 10 x 2, 13 x 4 | 38 | 38 | in | PHOTO |

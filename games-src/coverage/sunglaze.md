@@ -159,13 +159,13 @@
 | Any kiln may be taken from | exception: big kiln may not be taken from while any other kiln still has tiles (the middle does not block it) | in | sim/boxes.test.js M3 |
 | Both special kilns in one game | combination: the sheet speaks of replacing one kiln with one of your choice; two at once is not stated | not public: searched the promo rule sheet; ours: one of the two at a time, as the sheet words it |  |
 
-### Cosmetic extras (not public, off: not finished yet): not started
+### Cosmetic extras (not public, off: a look, chosen on the Boxes page (it changes no rule)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Alternate tile sets, 20 tiles each, that replace one colour | 6 | 0 | missing: number of sets from shop listings only | LIST |
+| Alternate tile sets, 20 tiles each, that replace one colour | 6 | 2 | part: two looks (blue, red), our own patterns, checked by azul/game/sim/look.test.js; a workshop mod shows these two, the count of 6 is from shop listings only; the other 4 looks were not found in 5 mods | LIST |
 | Resin first-player marker (replaces the card one of the first print) | 1 | 1 | ours: our sun token is already a solid piece | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Tile look | replaces: a set only replaces the look of one colour; no rule changes | missing |  |
+| Tile look | replaces: a set only replaces the look of one colour; no rule changes | part: switch on the Boxes page; 2 of 6 looks |  |

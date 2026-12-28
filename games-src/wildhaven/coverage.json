@@ -1643,7 +1643,7 @@
     },
     {
      "rule": "Release returns enclosure spaces",
-     "state": "partly",
+     "state": "part",
      "test": "tests/wing-test.js A15",
      "source": "BOOK",
      "change": "choose which kind of special enclosure gives the tokens back",
@@ -1661,7 +1661,7 @@
     },
     {
      "rule": "Each ability fires once for its own card",
-     "state": "partly",
+     "state": "part",
      "test": "tests/wing-test.js A0-A14",
      "source": "BOOK",
      "change": "playing a reef animal fires the reef effects of all reef animals in the zoo",

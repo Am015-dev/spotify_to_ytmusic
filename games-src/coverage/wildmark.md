@@ -70,12 +70,12 @@
 | Limit 10: one secret card each, open once an acorn is spent |  | in | base-box-test.js: limit 10 |
 | Every tick is one step on the trail |  | in | base-box-test.js: trail |
 
-### Rare Visitors (small card pack) (2021, on by default): incomplete
+### Rare Visitors (small card pack) (2021, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Card P: bear, elk, salmon, hawk, fox | 5 | 5 | in | PHOTO |
-| Rule sheet | 1 | 0 | not public: only its front is pictured | LIST |
+| Rule sheet | 1 | 1 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -99,7 +99,7 @@
 | Bears score by groups | replaces: bears beside a salmon and beside no other bear, 1 to 7: 3 6 9 13 17 22 27 | in | x-test.js: bear T table / bear T: a salmon beside |
 | Hawks score by number or sight | replaces: hawks that see an elk and a fox in a line, 1 to 7: 3 6 9 13 17 22 27; only a hawk blocks | in | x-test.js: hawk T table / hawk T: both |
 
-### Waymarks (the big box) (2023, on by default; quick rules = another way to play, offered in the set-up, off): incomplete
+### Waymarks (the big box) (2023, on by default; quick rules = another way to play, offered in the set-up, off): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -110,7 +110,7 @@
 | Acorns | 15 | 15 | in | BOOK |
 | Scoring cards E, F, G | 15 | 15 | in | BOOK, PHOTO |
 | Waymark pieces, 6 per land | 30 | 30 | in | BOOK |
-| Waymark cards, 12 per land | 60 | 60 | not public: all 12 kinds and 60 cards are in the game; which animals stand on 8 of the 60 (meadow B D, marsh C D, river B C D, forest D) is hidden in every picture and follows the pattern of the others | BOOK, PHOTO |
+| Waymark cards, 12 per land | 60 | 60 | in: all 60 cards seen in full | BOOK, PHOTO |
 | Scenarios | 20 | 20 | in | BOOK |
 | Season goals with waymarks | 20 | 20 | in | BOOK |
 | Trail: steps to walk | 40 | 40 | in | BOOK |
@@ -149,14 +149,15 @@
 | Scenarios 11 to 20: a card taken is gone | exception: two players may take the same one | in | x-test.js: scen same card |
 | Goals: one tick for the winner | replaces: with waymarks everybody who reaches a goal may tick one, solo too | in | x-test.js: goals |
 
-### Far Waymarks (small card pack) (2024, on by default, needs Waymarks (9 cards are not in the game yet and are named on the boxes page)): incomplete
+### Far Waymarks (small card pack) (2024, on by default, needs Waymarks (6 cards are not in the game yet and are named on the boxes page)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Waymark cards P1: peak, forest, marsh, river | 4 | 4 | in | PHOTO |
-| Waymark card P1: meadow | 1 | 0 | not public: half hidden in every picture; searched 23 Dec: 7 shops, publisher, two catalogues | PHOTO |
+| Waymark card P1: meadow | 1 | 0 | not public: no picture shows it; searched 23 and 27 Dec: workshop mods, shops, publisher, catalogues | PHOTO |
 | Waymark cards P2, P3: forest | 2 | 2 | in | PHOTO |
-| Waymark cards P2, P3: the other four lands | 8 | 0 | not public: not in the game yet, named on the boxes page: the texts of these eight are not on record | PHOTO |
+| Waymark cards P2 peak, P2 river, P3 meadow | 3 | 3 | in | PHOTO |
+| Waymark cards P2 meadow and marsh, P3 peak, marsh and river | 5 | 0 | not public: not in the game yet, named on the boxes page: no picture of these five has been seen | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
