@@ -97,3 +97,6 @@ From `3dcity` over Neon Rain Chase to "something cooler", "something cab related
 
 ## For the great moments (3 to 6 s, may be skipped)
 > [Boss, podium, champion, last lap]: plan it to the second as rows: who, where, when, what they want. The camera may go round here, and only here. It starts from the exact picture of the game and ends in the exact picture of the game.
+
+# The ladder prompt (28 Dec, from the owner's two links; table of words: skill `wiki/12-words.md`)
+> Improve how [GAME] looks, one technique at a time, in this order: [detailed geometry on ...], [noise and roughness on ...], [ambient occlusion where ... stands on ...], [volumetric light from ...], [reflections on ...], [bloom only on ...], film curve last. Each one gets its own switch. After each: same place, same second, before beside after, how many milliseconds it costs, and what I can see now that I could not see before. If I cannot see it at play size, take it out again. Never write "realistic".
