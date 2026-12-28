@@ -287,7 +287,9 @@ const capoutOK=(e,f)=>f.p===e.p&&(G.fd[find(e.r)].ty!=='G'||f.k==='abb');
 function capoutNext(){const c=G.cur;while(c.coq.length&&!G.cap.q[c.coq[0].q].some(f=>capoutOK(c.coq[0],f)))c.coq.shift();
   if(c.coq.length)return;c.coq=null;G.step=null;scoreDone()}
 function capoutMoves(){const e=G.cur.coq[0];const ks=[...new Set(G.cap.q[e.q].filter(f=>capoutOK(e,f)).map(f=>f.k))];return ks.map(k=>({act:'capout',k})).concat([{act:'capstay'}])}
-function doCapout(m){const c=G.cur,e=c.coq[0],i=G.cap.q[e.q].findIndex(f=>f.p===e.p&&f.k===m.k);G.cap.q[e.q].splice(i,1);G.figs.push({p:e.p,k:m.k,s:e.r});
+function doCapout(m){const c=G.cur,e=c.coq[0],i=G.cap.q[e.q].findIndex(f=>f.p===e.p&&f.k===m.k);G.cap.q[e.q].splice(i,1);
+  const r=find(e.r),free=G.wyr&&G.sk[e.r]===G.wyr.at?G.par.findIndex((_,j)=>find(j)===r&&G.sk[j]!==G.wyr.at):-1;   // not on the wyrm's own tile
+  G.figs.push({p:e.p,k:m.k,s:free<0?e.r:free});
   lg(`${P(e.p).nm}’s ${FIGN[m.k]} leaves the ${e.q} of the capital for the feature.`,'good');fx('capout',{p:e.p,q:e.q,k:m.k,r:e.r});capoutNext()}
 // step capend (the end of the game, when the market holds figures and the overseer is not in it): one figure at a time, round the table
 function capEndStart(){if(!G.cap||G.cap.ov==='market'||!G.cap.q.market.length)return false;

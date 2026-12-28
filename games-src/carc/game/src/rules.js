@@ -168,7 +168,7 @@ const PAGES=[
          ['row',()=>xpSvg('shrine'),'Shrine','Works like a priory. No tile may put two shrines beside one priory, or two priories beside one shrine.'],
          ['line','Followers on a shrine and a priory side by side race. The first finished scores 9, the other gets nothing.'],
          ['line','With the sixth shrine box the priory may stand beside any tile of the besieged town.'],
-         ['row',()=>xpSvg('firework'),'Festival','After a firework tile, place a follower as usual, or take any one figure of yours home.']]},
+         ['row',()=>xpSvg('firework'),'Festival','After a firework tile, place a follower as usual, or take any one figure of yours home, also from the capital or the wheel.']]},
          {id:'small2',title:'Signs, shadow, houses',blocks:[
           ['row',()=>xpSvg('meeple'),'Field signs','On a sign tile, all players add a follower beside one of their own, or all take one home.'],
           ['line','More field signs follow the same rule on six more tiles.'],
@@ -197,7 +197,8 @@ const PAGES=[
             ['line','You have two score markers. Points move one of them.'],
             ['line','On your turn, if a marker stops on a number that ends in 5 or 0, a royal message comes.'],
             ['line','Do what it says, or take 2 points instead. The points may bring one more message.'],
-             ['line','The game moves the marker that brings a message, else the lower one.']]},
+             ['line','For every gain you choose the marker. A space with a marker of somebody else brings no message.'],
+             ['line','“One follower” pays without a majority. Computer rivals choose for themselves.']]},
             {id:'small9',title:'Orchards',blocks:[
              ['line','Four fruit tokens lie on each tree tile, worth 5, 4, 3 and 2.'],
              ['line','Put a follower on the tree tile or on a tile beside it, and you may pick one token or sell.'],
@@ -338,7 +339,8 @@ const PAGES=[
   ['line','When your tile gives points to others and none to you, put a follower in one of four quarters and move the overseer.'],
   ['line','Before a town is finished and paid, everybody may send followers from the castle there. The smithy serves roads, the minster priories.'],
   ['line','Nobody leaves the quarter where the overseer stands.'],
-  ['line','At the end the market sends farmers to the fields.']]},
+  ['line','At the end, and before a granary is paid, the market may send farmers to the fields.'],
+  ['line','With the crown: the capital is one closed town at the end, but never the largest. No tower, wyrm, sprite or gate reaches inside.']]},
  {id:'market',title:'The market city',blocks:[
   ['line','Four roads leave the city. When a road that leads there is finished, over crossroads too, whoever scores it may send one follower from it to a trade. Without another follower on the road you give up its points.'],
   ['line','Wagons: 1 more for each tile of every road you finish. Mint: 3 for each banner of a finished town you stand in.'],

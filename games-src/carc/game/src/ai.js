@@ -245,6 +245,7 @@ function escMove(s,lv){if(lv==='easy'||!(G.ex.sg||G.ex.sk)||P(s).sup.f>2)return 
 // festival (switch fe): a figure of seat s goes home instead of placing one. Value: 1.2 with no followers in supply, .6 with one, plus (1.5 - w) when the figure's feature is worth w < 1.5 and the bag is deep enough; the cheapest figure (w times chance) is the one taken; never on easy
 function backBest(s,lv){if(lv==='easy'||!G.ex.fe||tilesLeft()<=0)return null;const p=P(s);let best=null,bw=Infinity;
   for(const m of figMoves(s)){if(m.act!=='back')continue;const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===s);if(!f)continue;const r=find(f.s),d=descRoot(r,lv);const w=worth(d,lv)*(d.p!=null?d.p:1);if(w<bw){bw=w;best=m}}
+  if(!best&&!p.sup.f){const m=figMoves(s).find(q=>q.act==='back'&&q.s==null);if(m)return {m,v:1.2}}   // nobody left in hand: out of the capital or off the wheel
   if(!best)return null;let v=p.sup.f===0?1.2:p.sup.f===1?.6:0;
   if(bw<1.5&&tilesLeft()>4*G.np)v+=1.5-bw;
   return v>0?{m:best,v}:null}
@@ -349,6 +350,7 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;if(G.co)return ai
     const fit=segs.find(g=>{const n=G.fd[find(g)].tiles.length;return ch.some(x=>x.n.includes(n)||(x.plus&&n>x.n[x.n.length-1]))});
     return {act:'betw',s:fit!=null?fit:segs[0]}}
   if(G.step==='keep')return aiKeep(s,lvOf(s));
+  if(G.step==='mark')return {act:'mark',i:mkPick(s,G.mkq[0][1])};
   if(G.step==='flock')return aiFlock(s,lvOf(s));
   if(G.step==='baz')return aiBaz(s);
   if(G.step==='sign'){const ms=validMoves(s);if(G.sq.add==null)return G.sq.kind==='a'?ms.filter(m=>m.add===1).sort((a,b)=>sgFigs(s,b.kind).length-sgFigs(s,a.kind).length)[0]:{act:'sign',add:1};const sad=ms.find(m=>m.act==='sadd');return sad||ms[0]||null}

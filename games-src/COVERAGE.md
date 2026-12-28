@@ -15,12 +15,12 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | River (first set) | 4 of 5 | 6 of 7 | 0 | 1 | 0 | 1 | incomplete |
 | rampart-and-vine | Taverns and basilicas | 6 of 8 | 8 of 8 | 0 | 2 | 0 | 0 | incomplete |
 | rampart-and-vine | Merchants and masons | 7 of 8 | 12 of 12 | 0 | 1 | 0 | 0 | incomplete |
-| rampart-and-vine | Crown and outlaw | 3 of 3 | 4 of 5 | 1 | 0 | 0 | 0 | incomplete |
-| rampart-and-vine | The walled capital | 2 of 2 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
+| rampart-and-vine | Crown and outlaw | 3 of 3 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
+| rampart-and-vine | The walled capital | 2 of 2 | 14 of 14 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Besieged towns (magazine set) | 1 of 1 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | The wyrm and the lady | 7 of 7 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | River (second set) | 4 of 4 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | Watch keeps and hostages | 2 of 3 | 5 of 6 | 1 | 1 | 0 | 0 | incomplete |
+| rampart-and-vine | Watch keeps and hostages | 2 of 3 | 6 of 6 | 0 | 1 | 0 | 0 | incomplete |
 | rampart-and-vine | Magazine river set (second publisher) | 2 of 2 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Abbeys and reeves | 5 of 5 | 12 of 12 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Shrines and heretics | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
@@ -32,11 +32,11 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Field signs (first set) | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | The fever (magazine set) | 3 of 3 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | The arcade (single tile) | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | Jubilee festival | 1 of 1 | 1 of 2 | 1 | 0 | 0 | 0 | incomplete |
+| rampart-and-vine | Jubilee festival | 1 of 1 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | The shadow helper | 1 of 1 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | The schoolhouse | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Gliders | 3 of 3 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | Royal messengers | 3 of 3 | 11 of 12 | 1 | 0 | 0 | 0 | incomplete |
+| rampart-and-vine | Royal messengers | 3 of 3 | 12 of 12 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | River crossings by ferry | 3 of 3 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Buried silver-and-gold | 4 of 4 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | The two spellcasters | 4 of 4 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
@@ -56,7 +56,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Fair-city markets | 1 of 1 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Orchards | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Toll houses | 2 of 2 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | Country maps | 11 of 11 | 15 of 17 | 0 | 0 | 2 | 0 | incomplete |
+| rampart-and-vine | Country maps | 11 of 11 | 15 of 15 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Peasant risings | 2 of 2 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Gift cards | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Way markers | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |

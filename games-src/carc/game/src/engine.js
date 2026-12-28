@@ -226,7 +226,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
     G.pl.push({i,nm:(o.names&&o.names[i])||PNAMES[i],human:seat==='human'&&i<hands,lv:(o.lv&&o.lv[i%hands])||'normal',score:0,brg:ex.sp?brN:0,kee:ex.sp?brN:0,
       sup:{f:ex.co&&hands<3?3:ex.gh?STOCK.gh[0]:ex.mp?9:STOCK.fol,...(ex.gh&&!ex.co?{grd:STOCK.gh[1]}:{}),big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0,may:ex.ab?1:0,car:ex.ab?1:0,brn:ex.ab?1:0,...(ex.hi?{shp:1}:{}),shw:ex.ci?1:0,...(ex.ph?{ph:1}:{})},...(ex.rb?{rob:null}:{}),abbey:ex.ab?1:0,goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
   // the royal messages (switch ms): the eight messages are shuffled into G.msg; each seat has two score markers p.mk=[a,b], a+b=score
-  if(ex.ms){G.msg=shuffle(STOCK.msgs.slice());G.msgUp=null;for(const p of G.pl)p.mk=[0,0]}
+  if(ex.ms){G.msg=shuffle(STOCK.msgs.slice());G.msgUp=null;G.mkq=[];for(const p of G.pl)p.mk=[0,0]}   // G.mkq: gains whose marker a person still has to choose, [seat, points]; a save without it keeps the old rule (the game chooses)
   // gift cards (switch gi): the deck G.gft and the discard G.gfd; each seat holds p.gf (kinds), none at the start
   if(ex.gi){G.gft=shuffle(GIFTK.flatMap(k=>Array(STOCK.gifts).fill(k)));G.gfd=[];for(const p of G.pl)p.gf=[]}
   for(const p of G.pl){if(o.sk&&o.sk[p.i]!=null)p.sk=o.sk[p.i];if(o.style&&o.style[p.i])p.style=o.style[p.i]}
@@ -284,9 +284,9 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   else if(scOn){place(start,0,0,0);place(TT.findIndex(d=>d.id==='SC_W'),0,1,0);place(TT.findIndex(d=>d.id==='SC_E'),0,2,0);G.tea={at:'school',done:0}}
   else if(ex.mp)mapLay(start);
   else if(ex.gh){for(const q of ['00','10','01','11'])place(TT.findIndex(d=>d.id==='GH_'+q),0,+q[0],+q[1])}
-  else if(cpOn){G.cap={q:{castle:[],market:[],smithy:[],minster:[]},ov:'castle'};cpLay()}
+  else if(cpOn){G.cap={q:{castle:[],market:[],smithy:[],minster:[]},ov:'castle'};G.comb=1;cpLay()}   // G.comb: the printed rules between the capital or the wheel and other boxes (granary, festival); a save without it plays on without them
   else if(fmOn){G.mkt={q:{wagon:[],mint:[],binder:[],tanner:[]}};fmLay()}
-  else if(wfOn){G.whl={at:0,cr:[[],[],[],[],[],[]]};wheelLay()}
+  else if(wfOn){G.whl={at:0,cr:[[],[],[],[],[],[]]};G.comb=1;wheelLay()}
   else place(start,0,0,0);
   if(ex.co)coInit(hands);
   if(ex.sl)G.fair=null;
@@ -472,7 +472,7 @@ function goldPts(b){const r=b>=10?4:b>=7?3:b>=4?2:1;return b*r}
 // why 'rob' marks points won by robbing: they rob nothing, and robbers at the robbing seat's old score move on with it.
 function pay(seat,pts,cat,why){const o=P(seat),old=o.score;o.score+=pts;o.sc[cat]+=pts;
   // the messages (switch ms): one marker of the seat moves; the active seat's message is due when that marker stands on a multiple of 5
-  if(G.ex.ms&&pts>0){const i=mkPick(seat,pts);o.mk[i]+=pts;if(G.cur&&seat===G.cur.p&&o.mk[i]%5===0)G.cur.msgDue=1}
+  if(G.ex.ms&&pts>0){if(G.mkq&&o.human&&!G.over)G.mkq.push([seat,pts]);else mkAdd(seat,mkPick(seat,pts),pts)}
   else if(G.ex.ms&&pts<0)mkMove(seat,pts);
   if(!G.ex.rb||!(pts>0))return;
   if(why==='rob'){for(const q of G.pl)if(q.rob===old)q.rob=old+pts;return}
@@ -481,12 +481,20 @@ function pay(seat,pts,cat,why){const o=P(seat),old=o.score;o.score+=pts;o.sc[cat
   for(const w of owners){const half=Math.ceil(pts/2);lg(`${P(w).nm}’s robber takes ${half} from ${o.nm}.`,'good');fx('score',{r:-1,pts:half,win:[w],by:seat,fs:[],extra:'rob'});pay(w,half,'extra','rob')}}
 // the royal messages (switch ms). mkPick: which marker a gain of pts moves. The active seat: the one that lands on a multiple of 5;
 // when both or none does, the lower one. Other seats: the lower one (a tie takes marker 0).
-function mkPick(seat,pts){const o=P(seat),hit=[0,1].filter(i=>(o.mk[i]+pts)%5===0);
+function mkAdd(seat,i,pts){const o=P(seat);o.mk[i]+=pts;if(G.cur&&seat===G.cur.p&&msgAt(seat,o.mk[i]))G.cur.msgDue=1}
+// a marker that stops at v brings a message: a multiple of 5, and no marker of another seat on that space of the 50-space track
+function msgAt(seat,v){return v%5===0&&!(G.mkq&&G.pl.some(q=>q.i!==seat&&q.mk.some(n=>(n-v)%50===0)))}
+// the next gain that needs a choice becomes the step 'mark'; two markers on one space need none
+function mkAsk(){const q=G.mkq;while(q&&q.length){const [s,n]=q[0],o=P(s);if(o.mk[0]!==o.mk[1]){G.step='mark';return true}q.shift();mkAdd(s,0,n)}return false}
+function doMark(m){const [s,n]=G.mkq.shift();mkAdd(s,m.i,n);lg(`${P(s).nm} moves the ${m.i?'messenger':'marker'} to ${P(s).mk[m.i]}.`);G.step=null;afterKeeps()}
+function mkPick(seat,pts){const o=P(seat),hit=[0,1].filter(i=>msgAt(seat,o.mk[i]+pts));
   if(G.cur&&seat===G.cur.p&&hit.length===1)return hit[0];
   return o.mk[0]<=o.mk[1]?0:1}
 // points that change a score outside pay (bazaar, buy-back, sprite, final scoring): a gain moves marker 0; a loss comes off the higher marker first (a score below 0 stays on marker 0)
 function mkMove(seat,d){const o=P(seat);if(d>=0){o.mk[0]+=d;return}
-  let need=-d;for(const i of [0,1].sort((a,b)=>o.mk[b]-o.mk[a])){const t=Math.min(need,o.mk[i]);o.mk[i]-=t;need-=t}o.mk[0]-=need}
+  let need=-d;for(const i of [0,1].sort((a,b)=>o.mk[b]-o.mk[a])){const t=Math.min(need,o.mk[i]);o.mk[i]-=t;need-=t}
+  if(need>0&&G.mkq)for(const q of G.mkq)if(q[0]===seat){const t=Math.min(need,q[1]);q[1]-=t;need-=t}   // points not on the track yet
+  o.mk[0]-=need}
 // a message of the active seat is due: draw the front message into G.msgUp and run the 'msg' step (at most 10 in a turn)
 function msgNext(){const c=G.cur;if(!G.ex.ms||!c||!c.msgDue)return false;c.msgDue=0;
   if((c.msgN||0)>=10)return false;c.msgN=(c.msgN||0)+1;
@@ -513,7 +521,7 @@ function msgEnd(w){G.msg.push(w);G.msgUp=null;G.step=null;afterKeeps()}
 // the seat's followers on the map: the 'msg1' step lists one move for each
 function m1Own(p){return G.figs.filter(f=>f.p===p&&isFol(f.k))}
 // the points of a feature for message 'one', as in the final scoring (the seat holds the majority; once per feature)
-function m1Pts(F,r,fs,p){if(F.done||!majority(fs).includes(p))return 0;
+function m1Pts(F,r,fs,p){if(F.done||!(G.mkq||majority(fs).includes(p)))return 0;   // the later printing asks for no majority
   if(F.ty==='F'){const {n,q}=fieldCount(F);if(!n)return 0;const hb=G.ex.lb?houseSum(F.tiles):0;return n*(fs.some(f=>f.p===p&&f.k==='pig')?4:3)+q+hb}
   let pts=featPoints(F,false);if(G.mag&&(F.ty==='C'||F.ty==='R')&&magOn(r).length)pts=magPts(pts,F,magOn(r));if(G.ex.lb&&pts>0)pts+=houseSum(houseKeys(F));return pts}
 // the 'msg1' step: one own follower on the map goes home; the seat with the majority on its feature gets the feature's points (once per feature). The step ends with the last follower.
@@ -654,7 +662,7 @@ function finish(p){if(G.over)return;if(G.co){coEnd(false,'tiles');return}if(G.ba
   if(G.bets)betEnd();
   if(G.cap&&capEndStart())return;
   endGame()}
-function endGame(){G.step=null;
+function endGame(){G.step=null;while(G.mkq&&G.mkq.length){const [s,n]=G.mkq.shift();P(s).mk[0]+=n}if(G.mkq)G.mkq=null;   // both markers are added up now, nothing is asked any more
   // the circus: the tent's value is scored once more (see finish); the tent leaves the board
   if(G.cir&&G.cir.at!=null){scoreCircus();G.cir.at=null;G.cir.val=null}
   // an unpaid keep lets its follower go home (supply); the keep itself scores nothing
@@ -697,7 +705,7 @@ function probe(t,r,x,y){const k=key(x,y),J=G.tiles[k],segs=segsOf(t),n=segs.leng
   const mons=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const N=G.tiles[key(x+dx,y+dy)];if(!N||!ring(N.t)||abbotAt(key(x+dx,y+dy)))continue;const mi=TSEG[N.t].findIndex(s=>s.ty==='M'||s.ty==='G');const rt=find(N.s0+mi);if(!G.fd[rt].done&&!J&&nbrCount(x+dx,y+dy)===nbrFull(x+dx,y+dy)-1)mons.push(rt)}
   return {groups:out,segGroup,mons}}
 // ---------- the move list ----------
-function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='arcr')return G.arc.sw.p2;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];if(G.step==='rob')return G.rq[0];if(G.step==='wplag')return G.wq[0];if(G.step==='bet')return G.cur.betQ[0];if(G.step==='fairk')return G.fair.by;if(G.step==='throw'||G.step==='swapw'||G.step==='toss')return G.fair.q[0];if(G.step==='grab')return (G.fair.q[0]+1)%G.pl.length;if(G.step==='capout')return G.cur.coq[0].p;if(G.step==='capend')return G.cap.eq[0];if(G.step==='mkt')return G.cur.mq[0].p;if(G.step==='norse')return G.mk.nq[0].p;return G.cur.p}
+function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='arcr')return G.arc.sw.p2;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];if(G.step==='rob')return G.rq[0];if(G.step==='wplag')return G.wq[0];if(G.step==='bet')return G.cur.betQ[0];if(G.step==='fairk')return G.fair.by;if(G.step==='throw'||G.step==='swapw'||G.step==='toss')return G.fair.q[0];if(G.step==='grab')return (G.fair.q[0]+1)%G.pl.length;if(G.step==='capout')return G.cur.coq[0].p;if(G.step==='capend')return G.cap.eq[0];if(G.step==='mkt')return G.cur.mq[0].p;if(G.step==='norse')return G.mk.nq[0].p;if(G.step==='mark')return G.mkq[0][0];return G.cur.p}
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s!==sideToAct()||s<0)return[];
   if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));
     o.push(...bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).map(q=>({act:'place',x:q.x,y:q.y,r:q.r,b:q.b})));
@@ -717,6 +725,7 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='capin')return capinMoves();if(G.step==='capov')return CPQ.map(q=>({act:'capov',q}));
   if(G.step==='capout')return capoutMoves();if(G.step==='capend')return capEndMoves(G.cap.eq[0]);
   if(G.step==='mkt')return mktMoves();
+  if(G.step==='mark')return [{act:'mark',i:0},{act:'mark',i:1}];
   if(G.step==='msg')return [{act:'msg',do:1},{act:'msg',do:0}];
   if(G.step==='msg1'){const o=[],seen=new Set();for(const f of m1Own(G.cur.p)){const id=f.s+'|'+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'msg1',s:f.s,k:f.k})}}return o}
   if(G.step==='ferry')return ferryMoves();
@@ -791,6 +800,7 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'capstay':doCapstay();break;
     case 'mkt':doMkt(m);break;
     case 'mktno':doMktno();break;
+    case 'mark':doMark(m);break;
     case 'msg':doMsg(m);break;
     case 'msg1':doMsg1(m);break;
     case 'wplag':doWplag(m);break;
@@ -863,7 +873,7 @@ function checkInvariants(){const v=[];if(!G)return v;if(G.fv)fevInv(v);
   if(G.ex.sp){const on=G.order.filter(k=>TT[G.tiles[k].t].br).length;const hand=G.pl.reduce((a,p)=>a+p.brg,0);if(hand+on!==G.brTotal)v.push(`bridges ${hand}+${on} != ${G.brTotal}`)}
   for(const p of G.pl){const s=Object.values(p.sc).reduce((a,b)=>a+b,0)+Object.values(p.end).reduce((a,b)=>a+b,0);if(s!==p.score)v.push(`${p.nm} score ${p.score} != parts ${s}`)}
   // the royal messages (switch ms): two markers per seat that add up to the score; the eight messages are all there
-  if(G.ex.ms){for(const p of G.pl){if(p.mk[0]+p.mk[1]!==p.score)v.push(`${p.nm} markers ${p.mk[0]}+${p.mk[1]} != score ${p.score}`)}
+  if(G.ex.ms){for(const p of G.pl){const w=(G.mkq||[]).reduce((a,q)=>a+(q[0]===p.i?q[1]:0),0);if(p.mk[0]+p.mk[1]+w!==p.score)v.push(`${p.nm} markers ${p.mk[0]}+${p.mk[1]} != score ${p.score}`)}
     const ms=[...G.msg,...(G.msgUp?[G.msgUp]:[])].sort().join(',');if(ms!==['road','town','priory','pen','kn','fa','tile','one'].sort().join(','))v.push('messages are not eight: '+ms)}
   if(G.ex.tb){const held=G.pl.reduce((a,p)=>a+GOODS.reduce((b,g)=>b+p.goods[g],0),0);let inDone=0;for(const r in G.fd){const F=G.fd[r];if(F.ty==='C'&&F.done)inDone+=GOODS.reduce((b,g)=>b+F.gd[g],0)}if(held!==inDone)v.push(`goods ${held} != ${inDone} in closed towns`)}
   // the wyrm lies on its tile: nothing stands there except a figure put there after it woke (skipped while it walks)

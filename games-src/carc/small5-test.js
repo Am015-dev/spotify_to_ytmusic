@@ -40,7 +40,7 @@ tst('one do:1: step msg1 for each own follower, then the turn goes on',()=>{cons
   putFig(X,0,sOf(X,'0,0','R'));msgStep(X,'one',['town']);X.performMove({act:'msg',do:1},0);
   eqT('step msg1',"msg1",X.G.step);eqT('one move per follower',[{act:'msg1',s:sOf(X,'0,0','R'),k:'f'}],X.validMoves(0));
   X.performMove({act:'msg1',s:sOf(X,'0,0','R'),k:'f'},0);eqT('follower home',0,X.G.figs.length);eqT('back in supply',7,X.G.pl[0].sup.f);eqT('no msg1 left',true,X.G.step!=='msg1');});
-tst('one do:1: a seat without the majority gets no points but the follower goes home',()=>{const X=fresh({ms:true},2,17);clear(X);lay(X,'FL_R4',0,0,0);turnOn(X,'0,0',0);
+tst('one do:1 in an old save (no G.mkq): without the majority no points, the follower goes home',()=>{const X=fresh({ms:true},2,17);delete X.G.mkq;clear(X);lay(X,'FL_R4',0,0,0);turnOn(X,'0,0',0);
   const s=sOf(X,'0,0','R');putFig(X,0,s);putFig(X,1,s);putFig(X,1,s);msgStep(X,'one',['town']);X.performMove({act:'msg',do:1},0);
   const s0=X.G.pl[0].score;X.performMove({act:'msg1',s,k:'f'},0);eqT('no points',s0,X.G.pl[0].score);eqT('one follower of seat 0 left the map',true,X.G.figs.every(f=>f.p!==0));});
 tst('one do:1: the majority seat gets the feature points once',()=>{const X=fresh({ms:true},2,18);clear(X);lay(X,'FL_R4',0,0,0);turnOn(X,'0,0',0);
