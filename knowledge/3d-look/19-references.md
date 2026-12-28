@@ -13,6 +13,8 @@ Pictures stay in your scratch folder, never in the repo (public; other people's 
 
 ## Real games of the same kind (owner, 28 Dec 23:15: "find similar video games and take screenshots of the gameplay")
 Load them, never into a repository: `python3 games-src/scripts/look-refs.py load <folder outside the repo>`; measure any picture with `look-refs.py measure`. The file knows only store page numbers; names of games stay out of repo and site. Stills of a store can be posed; the clips `G1-moving`, `G2-moving` are the real thing.
+**The owner chose G1 for Nightrun on foot (28 Dec 23:20).**
+
 | Set | What it fixes |
 |---|---|
 | **G1 fight, still and moving = TARGET FOR THE PLAY VIEW** | camera at chest height close behind the hero, who stands large at one third (60 to 80 % of the height when it fights near, about 45 % in a jump or a crowd); foes stay readable as dark shapes on a lighter ground; the WHOLE scene in two colours (blue and pink; orange and black; green); long shadows on the ground; people are SIMPLE: clean planes, strong outline, no small drawing on the cloth |
