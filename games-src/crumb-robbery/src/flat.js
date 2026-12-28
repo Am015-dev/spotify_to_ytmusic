@@ -9,9 +9,10 @@ const FlatTable = host => {
   function build(v, box) {
     V = v; pad = box; W = host.clientWidth; H = host.clientHeight; tall = W < H * 1.05; root.innerHTML = ''; const n = V.cars.length, rows = tall ? Math.ceil(n / 2) : 1, top = pad[0], h = H - pad[0] - pad[1]; const rh = Math.min(h / (rows + .35), 330); ch = rh * .56; cw = tall ? Math.min(W * .44, ch * 2.1) : Math.min(W * .96 / n - 10, ch * 2.1); if (!tall) ch = Math.min(ch, cw * .75);
     C = V.cars.map((id, i) => { const r = tall ? i >> 1 : 0; return [tall ? W / 2 + X[i] * (cw / 2 + 5) : W / 2 + (i - (n - 1) / 2) * (cw + 10), tall ? top + rh * (r + 1.2) - 14 : top + h * .72]; });
-    V.cars.forEach((id, i) => { const e = document.createElement('div'); e.className = 'fcar'; e.style.cssText = `left:${C[i][0] - cw / 2}px;top:${C[i][1] - ch}px;width:${cw}px;height:${ch}px;--k:${COL[id]}`; root.append(e); });
-    const add = (html, w, z) => { const e = document.createElement('div'); e.className = 'fig'; e.innerHTML = html; e.style.width = w + 'px'; e.style.zIndex = z; root.append(e); return e; }, fw = ch * .98;
-    figs = V.b.map((b, i) => add(`<img alt="" src="${ART.src(b.who, 'stand')}">`, fw, 3)); cat = add(`<img alt="" src="${ART.src('insp', 'stand')}">`, fw * 1.05, 3); toks = {}; for (const t in V.kind) toks[t] = add(ART.S[V.kind[t]], ch * .27, 5); arrow = add('<b class="mark"></b>', 20, 6); arrow.hidden = true; U = ch; sync(V);
+    [...new Set(C.map(c => c[1]))].forEach(y => { const e = document.createElement('div'); e.className = 'frail'; e.style.cssText = `top:${y + ch * .1}px;height:${ch * .34}px`; root.append(e); });
+    V.cars.forEach((id, i) => { const e = document.createElement('div'); e.className = 'fcar' + (i ? '' : ' fengine'); e.style.cssText = `left:${C[i][0] - cw / 2}px;top:${C[i][1] - ch}px;width:${cw}px;height:${ch}px;--k:${COL[id]}`; root.append(e); });
+    const add = (html, w, z) => { const e = document.createElement('div'); e.className = 'fig'; e.innerHTML = html; e.style.width = w + 'px'; e.style.zIndex = z; root.append(e); return e; }, fw = ch * 1.42;
+    figs = V.b.map((b, i) => add(`<img alt="" src="${ART.src(b.who, 'stand')}">`, fw, 3)); cat = add(`<img alt="" src="${ART.src('insp', 'stand')}">`, fw * 1.05, 3); toks = {}; for (const t in V.kind) toks[t] = add(ART.S[V.kind[t]], ch * .33, 5); arrow = add('<b class="mark"></b>', 20, 6); arrow.hidden = true; U = ch; sync(V);
   }
   function sync(v) { V = v; slot = {}; tslot = {}; figs.forEach((e, i) => put(e, home(i))); put(cat, home('cat')); for (const t in toks) { toks[t].hidden = !V.spot[t]; if (V.spot[t]) put(toks[t], tokHome(t)); } }
   const pose = (e, who, p) => { e.firstChild.src = ART.src(who, p); }, mix = (a, b, u) => a + (b - a) * u;
@@ -21,7 +22,7 @@ const FlatTable = host => {
     const as = async (p, ms, el = f, who = w) => { pose(el, who, p); await LOOP.wait(ms); pose(el, who, 'stand'); };
     if (['dash', 'slide', 'flee', 'climb'].includes(e.e)) { pose(f, w, e.e === 'climb' ? 'climb' : 'run'); await move(f, home(e.b), 720); pose(f, w, 'stand'); }
     else if (e.e === 'inspector') { pose(cat, 'insp', 'run'); await move(cat, home('cat'), 900, 12); pose(cat, 'insp', 'stand'); }
-    else if (e.e === 'grab') { pose(f, w, 'grab'); await move(toks[e.tok], [f.p[0], f.p[1] - U * .8], 520); toks[e.tok].hidden = true; delete tslot[e.tok]; await LOOP.wait(300); pose(f, w, 'stand'); }
+    else if (e.e === 'grab') { pose(f, w, 'grab'); await move(toks[e.tok], [f.p[0], f.p[1] - U * .9], 520); toks[e.tok].hidden = true; delete tslot[e.tok]; await LOOP.wait(300); pose(f, w, 'stand'); }
     else if (e.e === 'pop') { const k = document.createElement('div'); k.className = 'fig'; k.style.width = U * .16 + 'px'; k.innerHTML = ART.S.cork; root.append(k); k.p = [f.p[0], f.p[1] - U * .35]; await LOOP.wait(300); await move(k, [x.p[0], x.p[1] - U * .4], 420, 14); k.remove(); await as('stars', 850, x, xw); }
     else if (e.e === 'shove') await as('bonk', 620);
     else if (e.e === 'drop' || e.e === 'tin') { const t = toks[e.tok]; t.hidden = false; if (f) put(t, [f.p[0], f.p[1] - U * .5]); await move(t, tokHome(e.tok), 520, 40); }
@@ -29,5 +30,5 @@ const FlatTable = host => {
     if (f) f.style.zIndex = 3;
   }
   let nowB = -1;
-  return { flat: true, build, sync, play, draw() { arrow.hidden = nowB < 0; if (nowB >= 0) put(arrow, [figs[nowB].p[0], figs[nowB].p[1] - U * .82], 6); }, now(i) { nowB = i; LOOP.poke(); }, place(car, up) { const c = C[car]; return up ? { x: c[0] - cw / 2, y: c[1] - ch - Math.min(56, U * .8), w: cw, h: Math.min(56, U * .8) } : { x: c[0] - cw / 2, y: c[1] - ch, w: cw, h: ch }; }, fig(i) { const e = i === 'cat' ? cat : figs[i]; return { x: e.p[0], y: e.p[1] - U * .75, h: U * .75 }; }, stats: () => ({ flat: 1 }), close() { root.remove(); } };
+  return { flat: true, build, sync, play, draw() { arrow.hidden = nowB < 0; if (nowB >= 0) put(arrow, [figs[nowB].p[0], figs[nowB].p[1] - U * .98], 6); }, now(i) { nowB = i; LOOP.poke(); }, place(car, up) { const c = C[car]; return up ? { x: c[0] - cw / 2, y: c[1] - ch - Math.min(56, U * .8), w: cw, h: Math.min(56, U * .8) } : { x: c[0] - cw / 2, y: c[1] - ch, w: cw, h: ch }; }, fig(i) { const e = i === 'cat' ? cat : figs[i]; return { x: e.p[0], y: e.p[1] - U * .9, h: U * .9 }; }, stats: () => ({ flat: 1 }), close() { root.remove(); } };
 };
