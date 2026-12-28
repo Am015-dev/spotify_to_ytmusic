@@ -5,7 +5,7 @@
 (function(){
 // px share of the pixels, low = simple walls, mir = mirror picture 1/n (0 = none), n = samples of the blur, bl = sizes of glow, rain = drops
 const STEPS=[{px:1,low:0,mir:4,n:16,bl:5,rain:3500},{px:.75,low:0,mir:4,n:12,bl:4,rain:1500},{px:.55,low:1,mir:6,n:8,bl:3,rain:0},{px:.42,low:1,mir:0,n:5,bl:3,rain:0}];
-const AV={LAST:STEPS.length-1,PHONE:2,stat:{}},MPS={wide:.062,tall:.085},Q=Math.PI/180;let S=null;   // MPS: metres of avenue for one pixel of the game's scroll
+const AV={LAST:STEPS.length-1,PHONE:2,stat:{}},MPS={wide:.085,tall:.085},Q=Math.PI/180;let S=null;   // MPS: metres of avenue for one pixel of the game's scroll
 const LOOK={name:'avenue',neon:[[.62,.84,1],[1,.66,.26],[.52,.60,.70]],lamp:[1,.80,.58]};   // the light on the owner's flat pictures (pick-ups, bosses): nearly white, so that they keep their own colours
 AV.MOODS={};for(const k of['bank','ufer','docks','messe','athens'])AV.MOODS[k]=LOOK;
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -22,20 +22,26 @@ const CALM=HEAD+`uniform sampler2D BL,NEAR;uniform vec2 R,px;uniform float expo,
 void main(){vec2 u=v*.5+.5;vec3 c=vec3(0);for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++)c+=texture(S,u+vec2(x,y)*px).rgb;c=c/9.*.88+texture(BL,u).rgb*.10;vec2 d=(u-fl.xy)*vec2(R.x/R.y,1);c+=fc*fl.z*exp(-dot(d,d)*14.);
  float lane=port>.5?smoothstep(1.02,.35,abs(v.x)):smoothstep(1.1,.45,abs(v.y+.05));vec4 nr=texture(NEAR,vec2(u.x,1.-u.y));c=max(c-floor_,0.)*expo*(1.-.5*lane)*(1.-.72*nr.a);
  float l=dot(c,vec3(.3,.6,.1));float rd=clamp((c.r-max(c.g,c.b))/max(c.r,.02),0.,1.);c.g+=c.r*.16*rd;c.b*=1.-.65*rd;float m=max(c.r,max(c.g,c.b));c*=1./(1.+m*2.8);   // the brightest channel bends, so a sign stays coloured and never turns white
- c=pow(c,vec3(1./2.2));vec3 gl=nr.rgb*nr.rgb;float pk=max(min(c.r,c.b)-c.g,0.);c+=vec3(-.9,.05,-.25)*pk;l=dot(c,vec3(.3,.6,.1));c=mix(c,c*vec3(.80,.98,1.20),.75*(1.-smoothstep(.0,.35,l)));c+=gl*.42;
+ c=pow(c,vec3(1./2.2));vec3 gl=nr.rgb*nr.rgb;float pk=max(min(c.r,c.b)-c.g,0.);c+=vec3(-.9,.05,-.25)*pk;l=dot(c,vec3(.3,.6,.1));c=mix(c,c*vec3(.70,.96,1.32),(.5+.5*lane)*(1.-smoothstep(.15,.6,l)));c+=gl*(port>.5?.25:.42);
  c+=(fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))-.5)/255.;o=vec4(max(c,0.),1);}`;
-function camera(w,h,port){const c=port?{eye:[0,46,0],yaw:0,pitch:-40,fov:64,D:24}:{eye:[6,36,0],yaw:31,pitch:-19,fov:50,D:20},y=c.yaw*Q,p=c.pitch*Q;c.fw=[-Math.sin(y)*Math.cos(p),Math.sin(p),-Math.cos(y)*Math.cos(p)];
+function camera(w,h,port){const c=port?{eye:[0,46,0],yaw:0,pitch:-40,fov:64,D:24}:{eye:[38,30,0],yaw:64,pitch:-13,fov:46,D:42},y=c.yaw*Q,p=c.pitch*Q;c.fw=[-Math.sin(y)*Math.cos(p),Math.sin(p),-Math.cos(y)*Math.cos(p)];
  const r=cross(c.fw,[0,1,0]),l=Math.hypot(...r);c.rt=r.map(k=>k/l);c.up=cross(c.rt,c.fw);c.ty=Math.tan(c.fov*Q/2);c.tx=c.ty*w/h;const n=.5,f=2700,A=(f+n)/(n-f),B=2*f*n/(n-f),M=c.VP=new Float32Array(16),row=(i,a,b)=>{for(let k=0;k<3;k++)M[k*4+i]=a[k];M[12+i]=b;};
  row(0,c.rt.map(k=>k/c.tx),-dot(c.rt,c.eye)/c.tx);row(1,c.up.map(k=>k/c.ty),-dot(c.up,c.eye)/c.ty);row(2,c.fw.map(k=>-k*A),dot(c.fw,c.eye)*A+B);row(3,c.fw,-dot(c.fw,c.eye));
  c.at=(x,y)=>[0,1,2].map(i=>c.eye[i]+c.D*(c.fw[i]+c.rt[i]*(x/w*2-1)*c.tx+c.up[i]*(1-y/h*2)*c.ty));return c;}
 function prog(gl,v,f){const p=gl.createProgram();for(const[k,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error('avenue: '+gl.getShaderInfoLog(h));gl.attachShader(p,h);}gl.linkProgram(p);const u=k=>gl.getUniformLocation(p,k);
  return(num,vec)=>{gl.useProgram(p);for(const k in num)gl[k==='S'||k==='BL'||k==='NEAR'?'uniform1i':'uniform1f'](u(k),num[k]);for(const k in vec){const a=vec[k];a.length===16?gl.uniformMatrix4fv(u(k),false,a):gl['uniform'+a.length+'fv'](u(k),a);}};}
-AV.make=(gl,o)=>{const s=STILL.make(gl,{w:o.w,h:o.h,portrait:o.portrait,seed:23,px:.02,bg:1});if(!s)return null;   // px .02: the scene's own large pictures are not used here
+AV.make=(gl,o)=>{const B=STILLWORLD.build;let s;try{STILLWORLD.build=n=>quiet(B(n),!!o.portrait);s=STILL.make(gl,{w:o.w,h:o.h,portrait:o.portrait,seed:23,px:.02,bg:1});}finally{STILLWORLD.build=B;}if(!s)return null;   // px .02: the scene's own large pictures are not used here
  S={gl,s,w:o.w,h:o.h,port:!!o.portrait,q:Math.max(0,Math.min(AV.LAST,o.quality|0)),near:[],fl:{t:-9,k:0,p:[0,0,0],c:[0,0,0],x:0,y:0},blur:{},s0:0};S.calm=prog(gl,STILLGLSL.FSV,CALM);for(const n of new Set(STEPS.map(q=>q.n)))S.blur[n]=prog(gl,STILLGLSL.FSV,BLUR.replace(/\bN\b/g,n));
- S.v=camera(o.w,o.h,S.port);targets();quiet();map();return AV;};
-// the scene is made to be looked at, this one to be flown in: boards at a third, signs a little lower, cyan and teal signs to blue (teal belongs to the crystals)
-function quiet(){const{gl,s}=S,b=STILLWORLD.build(23).box;for(let i=0;i<b.length;i+=16){const k=b[i+3];if(k===4)b[i+11]*=.3;else if(k===3||k===6){b[i+11]*=.8;if(b[i+9]>.7&&b[i+8]<.3){b[i+8]=.10;b[i+9]=.50;b[i+10]=1;}}}
- gl.bindVertexArray(s.city);const u=gl.getVertexAttrib(2,gl.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING);gl.bindVertexArray(null);gl.bindBuffer(gl.ARRAY_BUFFER,u);gl.bufferData(gl.ARRAY_BUFFER,b,gl.STATIC_DRAW);}
+ S.v=camera(o.w,o.h,S.port);targets();map();return AV;};
+// the scene is made to be looked at, this one to be flown in. Changed before the light is baked, so walls and signs agree: boards at a third, signs lower, cyan and teal to blue (teal belongs to the crystals).
+// Laptop: we look across the avenue, so the near side is open and the far side is low, with the towers behind it. x y d kind | sx sy sd seed | r g b k | p0..p3
+function quiet(wd,port){const b=wd.box,H=[],blue=c=>{if(c[1]>.7&&c[0]<.3){c[0]=.10;c[1]=.50;c[2]=1;}return c;};let top=0,h0=0;const o=[];
+ for(let i=0;i<b.length;i+=16){const q=Array.from(b.subarray(i,i+16)),k=q[3];if(k===3||k===6){const c=blue(q.slice(8,11));q.splice(8,3,...c);q[11]*=port?.6:.55;}else if(k===4)q[11]*=.3;
+  if(!port){if(q[0]>12.2)continue;
+   if(q[0]>-46&&q[0]<-11.9){if(k===0&&q[1]===0){h0=q[5];top=q[5]=15+(h0-34)*.24;H.push([q[2]-q[6]/2,q[2]+q[6]/2,top]);}else if(k===0)continue;else if(q[1]>=h0-.01)q[1]+=top-h0;else if(q[0]<-15){if(q[1]>top-1)continue;if(q[1]+q[5]>top){if(k===3||k===4)continue;q[5]=top-q[1];}}
+    if(k===3&&q[13]>.5){const w=q[4];q[4]*=1.7;q[0]+=w*.35;}}}
+  o.push(...q);}
+ wd.lamps=wd.lamps.filter(l=>{blue(l.c=l.c.slice());if(port)return true;if(l.x>12.2)return false;const h=H.find(a=>l.d>=a[0]&&l.d<=a[1]);return!h||l.x>-13||l.y<h[2];});wd.box=new Float32Array(o);wd.n=o.length/16;return wd;}
 function map(){const gl=S.gl,w=S.mw=S.port?36:80,h=S.mh=S.port?64:45;S.md=new Uint8Array(w*h*4);S.mt=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,S.mt);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,w,h);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);}
 // what is in play, before draw: rows of [x, y, radius, how dark 0..1, r, g, b] in view pixels
 AV.plane=L=>{const{md,mw,mh}=S,kx=mw/S.w,ky=mh/S.h;md.fill(0);for(const[x,y,R,a,r,g,b]of L){const X=x*kx-.5,Y=y*ky-.5,q=R*kx;for(let j=Math.max(0,Math.ceil(Y-q));j<=Math.min(mh-1,Y+q);j++)for(let i=Math.max(0,Math.ceil(X-q));i<=Math.min(mw-1,X+q);i++){const e=1-((i-X)**2+(j-Y)**2)/(q*q);if(e<=0)continue;const o=(j*mw+i)*4,f=e*e*(3-2*e);
@@ -64,12 +70,12 @@ AV.draw=(t,scroll,o={})=>{const{gl,s,v}=S,P=s.P;if(S.W!==gl.canvas.width||S.H!==
  gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.disable(gl.SCISSOR_TEST);gl.disable(gl.DITHER);gl.colorMask(true,true,true,true);gl.blendEquation(gl.FUNC_ADD);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.depthFunc(gl.LEQUAL);gl.clearDepth(1);gl.clearColor(.06,.05,.08,1);
  to(S.mir);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(q.mir)city('low',-1);bind(4,S.mir.t);gl.generateMipmap(gl.TEXTURE_2D);
  to(A);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);city(q.low?'low':'box',1);P.gnd(air);inst(s.sq,6,1);P.sky({...air,...rays});gl.depthMask(false);full();gl.depthMask(true);gl.disable(gl.DEPTH_TEST);
- to(S.B);bind(6,A.t);S.blur[q.n]({S:6,amt:S.port?1.1:1.0,soft:A.h*(S.port?.0040:.0052)},{rx:rays.rx,uy:rays.uy,fw:v.fw,eye:v.eye,VP:v.VP,R});full();
+ to(S.B);bind(6,A.t);S.blur[q.n]({S:6,amt:S.port?.8:.9,soft:A.h*(S.port?.0022:.0020)},{rx:rays.rx,uy:rays.uy,fw:v.fw,eye:v.eye,VP:v.VP,R});full();
  let src=S.B;S.bl.forEach((b,i)=>{to(b);bind(6,src.t);P.down({S:6,px:[.5/src.w,.5/src.h],first:i?0:1});full();src=b;});gl.enable(gl.BLEND);
  if(q.rain){gl.blendFunc(gl.ONE,gl.ONE);to(S.B);bind(5,S.bl[S.bl.length-1].t);P.rain({...air,fw:v.fw,wind:[3,-10,1],shut:1/52});inst(s.rain,6,q.rain);}
  gl.blendColor(0,0,0,.55);gl.blendFunc(gl.ONE,gl.CONSTANT_ALPHA);for(let i=S.bl.length-1;i>0;i--){const a=S.bl[i],b=S.bl[i-1];to(b);bind(6,a.t);P.up({S:6,px:[1/a.w,1/a.h],k:.62});full();}gl.disable(gl.BLEND);
- to(null);bind(7,S.mt);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,S.mw,S.mh,gl.RGBA,gl.UNSIGNED_BYTE,S.md);bind(5,S.bl[0].t);bind(6,S.B.t);const k=glowOf(t);S.calm({S:6,BL:5,NEAR:7,expo:S.port?.40:.55,floor_:S.port?.070:.040,port:S.port?1:0},{R:[S.W,S.H],px:[1/A.w,1/A.h],fl:[S.fl.x,S.fl.y,k*.35,0],fc:S.fl.c});full();
+ to(null);bind(7,S.mt);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,S.mw,S.mh,gl.RGBA,gl.UNSIGNED_BYTE,S.md);bind(5,S.bl[0].t);bind(6,S.B.t);const k=glowOf(t);S.calm({S:6,BL:5,NEAR:7,expo:S.port?.27:.55,floor_:S.port?.070:.040,port:S.port?1:0},{R:[S.W,S.H],px:[1/A.w,1/A.h],fl:[S.fl.x,S.fl.y,k*.35,0],fc:S.fl.c});full();
  for(let i=1;i<8;i++)bind(i,null);bind(1,null,1);gl.bindVertexArray(null);gl.useProgram(null);gl.activeTexture(gl.TEXTURE0);gl.enable(gl.DITHER);};
 // the scene's lanes on the road; its flying cars stay away (a player takes them for enemies)
-const LANES=[[1.9,.02,13,.8],[5.35,.02,11,.8],[8.9,.02,6,.7],[-1.9,.02,-12,.8],[-5.35,.02,-10,.8],[-8.9,.02,-6,.7],[7,20,20,-1],[-10,24,-22,-1],[-12,14,16,-1],[10,17,-18,-1]].flat();
+const LANES=[[1.9,.02,13,.55],[5.35,.02,11,.55],[8.9,.02,6,.45],[-1.9,.02,-12,.55],[-5.35,.02,-10,.55],[-8.9,.02,-6,.45],[7,20,20,-1],[-10,24,-22,-1],[-12,14,16,-1],[10,17,-18,-1]].flat();
 window.AVENUE=AV;})();
