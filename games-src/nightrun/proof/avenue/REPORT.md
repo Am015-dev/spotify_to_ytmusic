@@ -1,5 +1,5 @@
 # Second job: the playable flight close to round-5.jpg, `?sky=avenue` (28 Dec, rounds 4 to 6)
-**Result: a big step, the flight now looks like the still scene, but the goal of 7 in every row is NOT reached.** 7 on the laptop only for hero and depth; on the phone no row in the last round. Not published, nothing built into `games/`.
+**Result: a big step, the flight now looks like the still scene, but the goal of 7 in every row is NOT reached.** 7 on the laptop only for hero and depth; on the phone no row in the last round. This job published nothing. But the Nightrun release of 19:41 (freeze repair, another worker) was built from the branch and carries the code of round 5, off without `?sky=avenue`; round 6 is not in it.
 See it: `round-6-pc.jpg` and `round-6-phone.jpg` (on top the taxi film and round-5.jpg, under them six moments of one flight). Build with `NR_OUT=<file> python3 parts/build.py`, open with `?sky=avenue`; `&film=0..3` pins the step.
 
 ## Marks (a new helper each time, shown beside round-5.jpg; laptop / phone; stills only, nobody has judged it moving)
@@ -29,7 +29,7 @@ Round 6 was judged twice: a comment in the middle of a line had switched off thr
 ## Checks
 - Same run with and without the switch: 252 checks over 7,560 steps, start to boss. Phone identical. Laptop identical up to the last check, where the score differs by 4 between sessions; the old look alone gives both results too.
 - A press is in the same picture: ship moved, one picture drawn, body stands at the new place (4 places, both sizes).
-- Green, each run alone: `avenue-test`, `film-street-test`, `exit-test`. `film-test` green too; it ran before the last repair, which touches only the avenue's hull text. Three suites at once gave false reds here (no graphics card).
+- Green, each run alone: `avenue-test`, `film-street-test`, `exit-test`, `film-test`. Three suites at once gave false reds here (no graphics card).
 - `avenue-test` now waits for each picture, because the new brake against freezing draws only one at a time. What it asks for is unchanged.
 
 ## Cost, counted, not timed (no graphics card here): NO speed is claimed
